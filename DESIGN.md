@@ -331,10 +331,16 @@ to the next, so a new player always knows where to go and never has to look up a
 - Each account has a Gear Locker beside its Kafra storage: 600 more slots shared by its characters. It's meant for
   gear they swap often but takes any item, and opens sorted like storage. Players open it with @locker or at a camp
   Kafra, though not during the War of Emperium or on PvP and GvG maps.
-- In towns and camps, Quick Stash (@stash, or a camp Kafra) puts the bag's loot away in one go: gear to the Gear
-  Locker, everything else to Kafra storage. It leaves equipped gear, favorites, supplies, chest keys and the items on
-  the character's Restock list. Restock (@restock, or a camp Kafra) tops each Restock item back up to its amount from
-  Kafra storage. Players set the list in game from what they carry, or item by item on their character's portal page
+- Accounts can buy up to five more lockers (#150): each unlocks for 250 Marks with 100 slots and grows 100 at a time to
+  600, for 1M, 2M, 4M, 8M and 16M zeny. Each has a name and rules for the kinds of item Quick Stash puts in it (cards,
+  supplies, materials and loot, gear, uniques with set items and mythics, costumes). @locker and the camp Kafras open,
+  buy and manage them. Hand-ins (F_Have and F_Take, storagecountitem) don't count what's in a locker, and the rules
+  menu says so.
+- In towns and camps, Quick Stash (@stash, or a camp Kafra) puts the bag's loot away in one go: each item to the first
+  bought locker whose rules take its kind, then gear to the Gear Locker and everything else to Kafra storage. It
+  leaves equipped gear, favorites and chest keys, and leaves supplies and the items on the character's Restock list
+  (up to their amounts) unless a locker takes their kind. Restock (@restock, or a camp Kafra) tops each Restock item
+  back up to its amount from the lockers that take its kind, then Kafra storage. Players set the list in game from what they carry, or item by item on their character's portal page
   (npc/custom/stash.txt).
 - Act 1 takes a character from level 1 to about 30 in two or three hours. It starts in Hunter's Rest, a camp with
   the Kafra, Healer, Job Master, shops and the Artisan, who does every gear job, in small groups around its fire, and

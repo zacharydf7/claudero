@@ -138,11 +138,11 @@ function	script	F_Kafra	{
 			case 9: setarray .@K_Menu0$[0],"Use Storage","Rent a Pushcart","Use Teleport Service","Check Other Information","Cancel"; break;
 			// Storage, Save, and Pushcart (Dewata, reorder of case 7)
 			case 10: setarray .@K_Menu0$[0],"Use Storage","Save","Rent a Pushcart","Cancel"; break;
-			// The default menu with Gear Locker, Identify Items and Sort Storage, for the act camps' Kafras
-			// (F_GearLocker, F_Magnify and F_StorageSort in npc/custom/commands.txt), and Quick Stash and Restock
+			// The default menu with Lockers (F_LockerMenu in npc/custom/lockers.txt), Identify Items and Sort
+			// Storage (F_Magnify and F_StorageSort in npc/custom/commands.txt), and Quick Stash and Restock
 			// (F_StashMenu in npc/custom/stash.txt)
 			case 11:
-				setarray .@K_Menu0$[0],"Save","Use Storage","Use Gear Locker","Quick Stash and Restock",
+				setarray .@K_Menu0$[0],"Save","Use Storage","Use Lockers","Quick Stash and Restock",
 					"Use Teleport Service","Rent a Pushcart","Identify Items","Sort Storage","Check Other Information",
 					"Cancel";
 				break;
@@ -189,12 +189,8 @@ function	script	F_Kafra	{
 			callfunc "F_KafInfo",getarg(2);
 			next;
 		}
-		else if (.@K_Menu0$[.@j] == "Use Gear Locker") {
-			cutin "", 255;
-			close2;
-			callfunc "F_GearLocker";
-			end;
-		}
+		else if (.@K_Menu0$[.@j] == "Use Lockers")
+			callfunc "F_LockerMenu", "[Kafra Employee]";
 		else if (.@K_Menu0$[.@j] == "Quick Stash and Restock") {
 			if (callfunc("F_StashMenu", "[Kafra Employee]"))
 				next;

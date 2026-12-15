@@ -37,13 +37,19 @@ Every command the server adds for players, in one place. Type them in the chat b
 
 ## Items and storage
 
-- `@locker`: opens the Gear Locker, 600 slots shared by your account's characters, separate from your Kafra storage.
-  It won't open during the War of Emperium, on PvP and GvG maps, or while your storage or a shop is open.
+- `@locker`: opens the locker menu, where you can open, buy and manage your lockers. They're separate from your Kafra
+  storage and shared by all your account's characters: the free Gear Locker (600 slots) and up to five more you can
+  buy for 250 Marks each. A bought locker starts with 100 slots and can grow to 600 for zeny. You can name each one
+  and choose what Quick Stash puts in it. Items in a locker don't count for quests, recipes, the Album or Guild Hall
+  donations until you take them out. Lockers won't open during the War of Emperium, on PvP and GvG maps, or while
+  your storage or a shop is open.
 - `@stash`: in a town or camp, puts away everything you carry except equipped gear, favorites, supplies (potions,
-  wings, ammo and other usable items), chest keys and the items on your Restock list. Gear goes to the Gear Locker
-  and the rest to your Kafra storage. Mark an item as a favorite to keep it in your bag.
-- `@restock`: in a town or camp, refills the items on your Restock list from your Kafra storage. Set up the list at
-  a camp Kafra or on your character's page.
+  wings, ammo and other usable items), chest keys and the items on your Restock list. Each item goes to the first
+  locker you've set to take its kind. Other gear goes to the Gear Locker and the rest to your Kafra storage. If a
+  locker takes their kind, supplies and the items on your Restock list go there too, keeping as many as your Restock
+  list asks for. Mark an item as a favorite to keep it in your bag.
+- `@restock`: in a town or camp, refills the items on your Restock list, first from your lockers that take them, then
+  from your Kafra storage. Set up the list at a camp Kafra or on your character's page.
 - `@storagesort`: picks the order your storage opens in: by kind and then A to Z, A to Z only, or by item number. It
   applies to the whole account.
 - `@refined`: your worn gear's bonuses at their refined values, which the item descriptions don't show.

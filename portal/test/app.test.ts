@@ -1878,7 +1878,7 @@ test("character_ShouldShowTheRestockListWithStorageCounts_WhenItHasOne", async (
     { ...STACK, itemId: 4001, amount: 8 }, { ...STACK, itemId: 1201 }]);
   const body = await (await get("/characters/150000", await signIn())).text();
   assert.match(body, /Jellopy<\/a><\/td>\s*<td><input type="number"\s+name="amount-909" value="50" min="0"[^>]*><\/td>\s*<td>150<\/td>/);
-  assert.match(body, /<option value="4001">Poring Card \(8 in storage\)<\/option>/);
+  assert.match(body, /<option value="4001">Poring Card \(8 in Kafra storage\)<\/option>/);
   assert.doesNotMatch(body, /<option value="(909|1201)"/);
 });
 

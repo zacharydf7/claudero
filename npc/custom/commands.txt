@@ -10,9 +10,6 @@ OnInit:
 	bindatcmd "rareloot", strnpcinfo(3) + "::OnRareLoot";
 	bindatcmd "magnify", strnpcinfo(3) + "::OnMagnify";
 	bindatcmd "storagesort", strnpcinfo(3) + "::OnStorageSort";
-	bindatcmd "locker", strnpcinfo(3) + "::OnLocker";
-	// The Gear Locker's table (conf/import/inter_server.yml), with the same columns as `storage`.
-	query_sql "CREATE TABLE IF NOT EXISTS `gear_locker` LIKE `storage`";
 	bindatcmd "rates", strnpcinfo(3) + "::OnRates";
 	bindatcmd "qamode", strnpcinfo(3) + "::OnQAMode";
 	bindatcmd "setexprate", strnpcinfo(3) + "::OnSetRate";
@@ -56,10 +53,6 @@ OnStorageSort:
 	dispbottom callfunc("F_StorageSort");
 	end;
 
-// @locker: opens the Gear Locker (F_GearLocker).
-OnLocker:
-	callfunc "F_GearLocker";
-	end;
 
 // @rates: the server's rates (the GM command, lent to everyone), then this character's own multipliers in QA mode.
 OnRates:
@@ -180,17 +173,6 @@ function	script	F_Magnify	{
 	return "Identified " + .@count + " item" + (.@count > 1 ? "s" : "") + " for " +
 		(.@magnifiers ? .@magnifiers + " Magnifier" + (.@magnifiers > 1 ? "s" : "") : "") +
 		(.@magnifiers && .@cost ? " and " : "") + (.@cost ? .@cost + " zeny" : "") + ".";
-}
-
-// F_GearLocker: opens the attached player's Gear Locker, storage 4 in conf/import/inter_server.yml: 600 slots shared
-// by the account's characters, sorted like Kafra storage. During the War of Emperium, on a PvP or GvG map, or while
-// another storage or a shop is open, it tells the player why it won't open instead. @locker and the camp Kafras use it.
-function	script	F_GearLocker	{
-	if (agitcheck() || agitcheck2() || getmapflag(strcharinfo(3), MF_PVP) || getmapflag(strcharinfo(3), MF_GVG))
-		dispbottom "The Gear Locker can't be opened during the War of Emperium or on PvP and GvG maps.";
-	else if (!openstorage2(4, STOR_MODE_ALL))
-		dispbottom "Close your storage or shop first.";
-	return;
 }
 
 // F_StorageSort: lets the attached player pick the order their storage opens in, for the whole account, and returns a

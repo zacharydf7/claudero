@@ -7,6 +7,7 @@
 #include <cstdlib>
 #include <cstring>
 #include <map>
+#include <string>
 
 #include <common/cbasetypes.hpp>
 #include <common/nullpo.hpp>
@@ -1160,12 +1161,30 @@ void storage_guild_storage_quit(map_session_data* sd, int32 flag)
 }
 
 /**
+ * Custom (#150): sizes a locker a player bought (npc/custom/lockers.txt), storages 5 to 9 in
+ * conf/import/inter_server.yml. The file gives each its most slots; the account variable #LockerSlots<id> holds how
+ * many the account has (0 while it's locked).
+ * @param sd Player whose premium storage is loaded
+ **/
+static void storage_premiumStorage_size(map_session_data& sd) {
+	uint8 id = sd.premiumStorage.stor_id;
+
+	if (id < 5 || id > 9 || !storage_exists(id))
+		return;
+	std::string slots = "#LockerSlots" + std::to_string(id);
+	int64 bought = pc_readreg2(&sd, slots.c_str());
+
+	sd.premiumStorage.max_amount = static_cast<uint16>(std::clamp<int64>(bought, 0, storage_db[id]->max_num));
+}
+
+/**
  * Open premium storage
  * @param sd Player
  **/
 void storage_premiumStorage_open(map_session_data *sd) {
 	nullpo_retv(sd);
 
+	storage_premiumStorage_size(*sd); // Custom (#150)
 	sd->state.storage_flag = 3;
 	storage_sortitem(*sd, sd->premiumStorage.u.items_storage, ARRAYLENGTH(sd->premiumStorage.u.items_storage));
 	clif_storagelist(sd, sd->premiumStorage.u.items_storage, ARRAYLENGTH(sd->premiumStorage.u.items_storage), storage_getName(sd->premiumStorage.stor_id));
@@ -1222,8 +1241,10 @@ bool storage_premiumStorage_load(map_session_data *sd, uint8 num, uint8 mode) {
 bool storage_premiumStorage_loadquiet(map_session_data& sd, uint8 num) {
 	int64 loading = pc_readreg2(&sd, STORAGE_QUIET_VAR);
 
-	if (sd.premiumStorage.stor_id == num && !loading)
+	if (sd.premiumStorage.stor_id == num && !loading) {
+		storage_premiumStorage_size(sd);
 		return true;
+	}
 	if (loading == num)
 		return false;
 	if (sd.premiumStorage.dirty)
@@ -1264,25 +1285,26 @@ bool storage_stashitem(map_session_data& sd, s_storage& stor, int32 index, int32
 }
 
 /**
- * Custom (#150): moves up to an amount of an item from the player's Kafra storage, with its window closed, to their
+ * Custom (#150): moves up to an amount of an item from one of the player's storages, with its window closed, to their
  * bag (restockitem), stopping when the bag is full or too heavy. Call storage_canstash first.
  * @param sd Player
+ * @param stor Their Kafra storage or loaded premium storage
  * @param nameid Item to move
  * @param amount Most to move
  * @return how many moved
  **/
-int32 storage_restockitem(map_session_data& sd, t_itemid nameid, int32 amount) {
+int32 storage_restockitem(map_session_data& sd, s_storage& stor, t_itemid nameid, int32 amount) {
 	int32 moved = 0;
 
-	for (int32 i = 0; i < ARRAYLENGTH(sd.storage.u.items_storage) && moved < amount; i++) {
-		item& it = sd.storage.u.items_storage[i];
+	for (int32 i = 0; i < ARRAYLENGTH(stor.u.items_storage) && moved < amount; i++) {
+		item& it = stor.u.items_storage[i];
 
 		if (it.nameid != nameid)
 			continue;
 		int32 take = std::min(amount - moved, static_cast<int32>(it.amount));
 		if (pc_additem(&sd, &it, take, LOG_TYPE_STORAGE) != ADDITEM_SUCCESS)
 			break;
-		storage_delitem(&sd, &sd.storage, i, take);
+		storage_delitem(&sd, &stor, i, take);
 		moved += take;
 	}
 	return moved;

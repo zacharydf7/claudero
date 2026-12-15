@@ -362,12 +362,13 @@ function restockCard(character: AccountCharacter, database: Database, list: Rest
   const choices = restockChoices(database, list, inventory, storage);
   return html`<div class="card" id="restock">
     <h2>Restock</h2>
-    <p class="muted">Restock refills each item here to its amount from your Kafra storage. Use it in a town or camp: ask
-      a camp Kafra, or type @restock. Quick Stash (also at camp Kafras, or @stash) puts your loot away and leaves these
-      items in your bag.</p>
+    <p class="muted">Restock refills each item here to its amount, first from your lockers that take it, then from your
+      Kafra storage. Use it in a town or camp: ask a camp Kafra, or type @restock. Quick Stash (also at camp Kafras, or
+      @stash) puts your loot away and keeps these amounts in your bag. Anything above these amounts goes to a locker
+      you've set to take its kind, or stays in your bag if none does.</p>
     ${list.length ? html`<form method="post" action="${action}">
       <input type="hidden" name="do" value="save">
-      <table class="data"><thead><tr><th></th><th>Item</th><th>Keep</th><th>In storage</th></tr></thead><tbody>
+      <table class="data"><thead><tr><th></th><th>Item</th><th>Keep</th><th>In Kafra storage</th></tr></thead><tbody>
         ${[...list].sort((a, b) => name(a.itemId).localeCompare(name(b.itemId))).map((entry) => {
           const item = database.item.get(entry.itemId);
           return html`<tr><td class="pic">${item ? itemIcon(item) : ""}</td>
@@ -382,7 +383,7 @@ function restockCard(character: AccountCharacter, database: Database, list: Rest
     ${choices.length ? html`<form method="post" action="${action}" class="row">
       <input type="hidden" name="do" value="add">
       <select name="item" aria-label="Item to add">${choices.map((item) => html`<option value="${item.id}">${
-        item.name}${stored.has(item.id) ? ` (${count(stored.get(item.id)!)} in storage)` : ""}</option>`)}</select>
+        item.name}${stored.has(item.id) ? ` (${count(stored.get(item.id)!)} in Kafra storage)` : ""}</option>`)}</select>
       ${amountInput("amount", 1, 1, "How many to keep")}
       <button type="submit">Add</button>
     </form>` : ""}
@@ -448,7 +449,7 @@ export function restockCopyPage(character: AccountCharacter, database: Database,
     <p>The list will keep these on hand, in place of what's on it now:</p>
     <ul>${list.map((entry) => html`<li>${database.item.get(entry.itemId)?.name ?? `Item ${entry.itemId}`}
       x${count(entry.amount)}</li>`)}</ul>
-    <p class="muted">Quick Stash leaves these items in your bag, so take any loot off the list afterward.</p>
+    <p class="muted">Quick Stash keeps these amounts in your bag, so take any loot off the list afterward.</p>
     <form method="post" action="/characters/${character.charId}/restock" class="actions">
       <input type="hidden" name="do" value="copy"><input type="hidden" name="confirm" value="1">
       <input type="hidden" name="shown" value="${restockShown(list)}">

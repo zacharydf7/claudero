@@ -61,3 +61,25 @@ Body:
     Name: "Gear Locker"
     Table: gear_locker
     Max: 600
+  # The lockers players buy (npc/custom/lockers.txt). Each can grow to 600 slots; src/map/storage.cpp sizes it from
+  # the account variable #LockerSlots<ID>.
+  - ID: 5
+    Name: "Locker 1"
+    Table: locker1
+    Max: 600
+  - ID: 6
+    Name: "Locker 2"
+    Table: locker2
+    Max: 600
+  - ID: 7
+    Name: "Locker 3"
+    Table: locker3
+    Max: 600
+  - ID: 8
+    Name: "Locker 4"
+    Table: locker4
+    Max: 600
+  - ID: 9
+    Name: "Locker 5"
+    Table: locker5
+    Max: 600

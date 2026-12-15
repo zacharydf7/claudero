@@ -107,7 +107,7 @@ void storage_premiumStorage_quit(map_session_data *sd);
 bool storage_premiumStorage_loadquiet(map_session_data& sd, uint8 num);
 bool storage_canstash(const map_session_data& sd);
 bool storage_stashitem(map_session_data& sd, s_storage& stor, int32 index, int32 amount);
-int32 storage_restockitem(map_session_data& sd, t_itemid nameid, int32 amount);
+int32 storage_restockitem(map_session_data& sd, s_storage& stor, t_itemid nameid, int32 amount);
 
 int32 compare_item(struct item *a, struct item *b);
 
