@@ -330,7 +330,8 @@ def armory(tables):
 
 def meals(tables):
     body = bodies('meals.txt')['F_CampMeal']
-    for key, name in (('@ingA', 'meals'), ('@ingB', 'meals'), ('@rare', 'the feast')):
+    # The rare ingredient ('@rare') was only the feast's, retired in #138.
+    for key, name in (('@ingA', 'meals'), ('@ingB', 'meals')):
         for act, item in enumerate(array(body, key)):
             if act:
                 tables.uses[item].append(row('Camp Cook', f'Act {act} camp', name=name,

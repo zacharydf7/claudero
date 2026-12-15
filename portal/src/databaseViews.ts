@@ -340,7 +340,7 @@ function yourHunting(db: Database, monster: DbMonster, you: MonsterYou) {
     ${you.bonuses ? html`<p>What raises ${name}'s chances${you.map ? ` on ${db.mapNames[you.map] ?? you.map}` : ""},
       added together:</p>
       ${bonusList(db, you)}
-      <p class="muted">Item Find and streaks are as of ${name}'s last save. Not counted: a Camp Cook meal, Bubble Gum,
+      <p class="muted">Item Find and streaks are as of ${name}'s last save. Not counted: Bubble Gum,
         the Haunted Woods' Witching Hour and an elite's higher drop rates. Bonuses can't raise a chance past
         ${you.dropCap / 100}%, unless the drop's listed chance is already higher. Item Find from Legacy, the card album,
         the Storehouse, mastery and collections isn't in the list above: it raises only this monster's exclusive

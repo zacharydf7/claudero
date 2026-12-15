@@ -608,10 +608,10 @@ to the next, so a new player always knows where to go and never has to look up a
   pictures, monster sprites, minimaps) into deploy/generated/images, which stays out of the repo:
   deploy/database/publish.sh uploads them, and Caddy serves them under /img/.
 - Every camp has a Camp Cook (npc/custom/meals.txt) selling hour-long meals made from the act's common drops plus
-  zeny, as a zeny sink. A stew raises every stat and a broth resists every element, Neutral included; a feast gives
-  +40% experience and drops and also takes two Eluniums or Oridecons. Later cooks add one dish each (#64): HIT, FLEE
+  zeny, as a zeny sink. A stew raises every stat and a broth resists every element, Neutral included. A feast that gave
+  +40% experience and drops was retired (#138) and no cook offers it. Later cooks add one dish each (#64): HIT, FLEE
   and CRIT from Act 2, ATK and MATK from Act 3, Max HP and SP (with recovery) from Act 4, and +40% healing received in
-  Act 5. Prices and every boost but experience, drops and healing grow with the act. A player can order everything a
+  Act 5. Prices and every boost but healing grow with the act. A player can order everything a
   cook makes at once, or a usual of their own choosing (#91).
 - Every camp has a Hire Master who rents Peco Pecos, falcons and pushcarts, and hires out one mercenary
   (npc/custom/mercenaries.txt, #61) for 30 minutes of play, priced by the act the owner's level belongs to: 2,000 zeny

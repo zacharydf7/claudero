@@ -18,14 +18,12 @@ Unless noted below, a dish takes 5 of each drop and the act's price. The prices,
 - **Act 4:** Little Evil Horn and Burning Heart.
 - **Act 5:** Dragon Scale and Ice Cubic.
 
-Each later act's cook adds a dish, and every boost except experience, drops and healing grows with the act:
+Each later act's cook adds a dish, and every boost except healing grows with the act:
 
 - **Hearty stew** (every act): every stat +5 in Act 1, up to +25 in Act 5. Takes 10 of the first drop and three times
   the act's price.
 - **Warding broth** (every act): 15% less damage from every element, Neutral included, in Act 1, up to 35% in Act 5.
   Takes 5 of the second drop and the act's price. It wears off if you die.
-- **Camp feast** (every act): experience and drops +40%. Takes 15 of each drop, 2 Eluniums (Acts 1 and 2) or 2
-  Oridecons (Acts 3 to 5), and twenty times the act's price.
 - **Scout's platter** (from Act 2): HIT +30, FLEE +20 and CRIT +6 in Act 2, up to HIT +60, FLEE +50 and CRIT +12 in
   Act 5.
 - **Warlord's roast** (from Act 3): ATK and MATK +40 in Act 3, +60 in Act 4 and +80 in Act 5.

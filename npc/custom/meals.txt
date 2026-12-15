@@ -1,10 +1,12 @@
 //===== Camp Meals ===========================================
 //= Each act's Camp Cook sells hour-long meals made from the act's monster drops plus zeny, as a zeny sink (#17 on the
-//= request board). A stew raises every stat and a broth resists every element, Neutral included (#64); a pricey feast
-//= gives experience and drops. Each later act's cook adds one dish to the menu (#52, #64): HIT, FLEE and CRIT from Act
-//= 2, ATK and MATK from Act 3, Max HP and SP with their recovery from Act 4, and more healing received in Act 5. Prices
-//= and every boost but experience, drops and healing grow with the act. A player can order everything the cook makes at
-//= once, or a usual of their own choosing, and the stew and the feast cost more for their strength (#91).
+//= request board). A stew raises every stat and a broth resists every element, Neutral included (#64). A pricey feast
+//= gave experience and drops until the owners retired it (#138); it stays in the list, offered by no cook, so the
+//= dishes keep their numbers in each player's usual and it can come back. Each later act's cook adds one dish to the
+//= menu (#52, #64): HIT, FLEE and CRIT from Act 2, ATK and MATK from Act 3, Max HP and SP with their recovery from Act
+//= 4, and more healing received in Act 5. Prices and every boost but experience, drops and healing grow with the act. A
+//= player can order everything the cook makes at once, or a usual of their own choosing, and the stew costs more for
+//= its strength (#91).
 //= Act 1's cook is the one with the Spoiled Rations quest (act1_side.txt); the others are below.
 //= Meals use their own statuses or ones the Cash Shop's items don't (#54), so they stack with the +10 stat foods,
 //= resist potions, Battle Manuals and Bubble Gum. A stew is ordinary stat food, which stacks with the Cash Shop's;
@@ -80,6 +82,8 @@ function	script	F_CampMeal	{
 			.@zeny[.@d] = 20 * .@p;
 			setarray .@sc[.@s], SC_CAMP_EXP, SC_CAMP_DROP;
 			setarray .@val[.@s], .@feast, .@feast;
+			// Retired (#138): an act past the last one, so no cook offers it, orders it or lists it in a usual.
+			.@from[.@d] = getarraysize(.@price);
 			break;
 		case 3:
 			.@name$[.@d] = "Scout's platter";
@@ -118,7 +122,11 @@ function	script	F_CampMeal	{
 		}
 		.@count[.@d] = getarraysize(.@sc) - .@s;
 		.@s += .@count[.@d];
+		if (.@from[.@d] < getarraysize(.@price))
+			.@served = .@served | (1 << .@d);
 	}
+	// A retired dish leaves a usual, which the player couldn't otherwise clear.
+	CampUsual = CampUsual & .@served;
 
 	mes "[Camp Cook]";
 	mes "Sit down and eat something. A good meal keeps a hunter going for an hour.";
