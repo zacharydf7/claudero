@@ -1014,6 +1014,7 @@ OnInit:
 	callsub S_Card, 32167, 0, 1, 2, 3, 8, 1, 2, 3, 63, 2, 4, 6, 17, 1, 2, 3, 27, 1, 1, 1;	// Fallen Valkyrie Card
 	callsub S_Card, 32168, 4, 1, 2, 3, 3, 1, 2, 3, 100, 2, 3, 5, 23, 1, 2, 3, 16, 1, 2, 3;	// Hlidskjalf Watcher Card
 	callsub S_Card, 32169, 49, 2, 3, 5, 102, 1, 2, 3, 0, 1, 2, 3, 13, 2, 4, 6, 20, 1, 2, 3;	// Einherjar Warlord Card
+	callsub S_Card, 32170, 123, 1000, 2000, 3000, 112, 1, 2, 3, 8, 1, 2, 3, 143, 100, 200, 300;	// Dreadmare Card
 	end;
 
 // getarg: how it applies, its type, its argument, its display divisor, whether it shows as a
