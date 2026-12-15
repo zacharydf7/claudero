@@ -6,8 +6,8 @@ import { deleteCookie, getSignedCookie, setSignedCookie } from "hono/cookie";
 import { csrf } from "hono/csrf";
 import { characterPage, charactersPage, storagePage } from "./accountViews.ts";
 import {
-  fusionRecipe, isCrafting, isTrade, materialIds, POOLS, pullCost, refineTry, salvageAll, salvageYield, shardTrade,
-  type CraftingData,
+  craftChoices, fusionRecipe, haveIn, isCrafting, isTrade, materialIds, POOLS, pullCost, refineTry, salvageAll,
+  salvageYield, shardTrade, type CraftingData,
 } from "./crafting.ts";
 import { craftingPage, pullConfirmPage, refineConfirmPage, salvageConfirmPage } from "./craftingViews.ts";
 import type { ActsData } from "./acts.ts";
@@ -641,6 +641,48 @@ export function createApp(options: AppOptions): Hono<Env> {
     }
     return sendCrafting(c, accountId, character.charId, "PullCards",
       `${stack.equip},${stack.itemId},${stack.uniqueId},${safe ? 1 : 0},${safe ? cost.safe : cost.quick}`);
+  });
+
+  // A shard button on a worn item: an Awakening, Growth, Ascension, Turmoil or Radiant Shard, with the bonus lock and
+  // catalyst picked beside it. The form carries the item's bonuses and the prices it showed, so a change since is
+  // refused.
+  app.post("/crafting/craft", async (c) => {
+    const { accountId } = me(c);
+    const form = await c.req.parseBody();
+    const [charId, slots, item, shard] = [form.char, form.slots, form.item, form.shard].map(wholeNumber);
+    const [lock, catalyst] = [form.lock, form.catalyst].map((value) =>
+      value === undefined || value === "-1" ? -1 : wholeNumber(value));
+    const character = (await store.accountCharacters(accountId)).find((ch) => ch.charId === charId);
+    const [inventory, holdings] = character ? await Promise.all([
+      store.characterItems(accountId, character.charId, "inventory"),
+      store.itemHoldings(accountId, materialIds(crafting))]) : [[], []];
+    const stack = inventory.find((s) => s.equip !== 0 && s.equip === slots && s.itemId === item
+      && s.uniqueId === form.uid);
+    const choices = character && stack ? craftChoices(crafting, database, stack, haveIn(holdings, character)) : null;
+    if (!character || !stack || !choices || shard === null || !choices.shards.includes(shard) || lock === null
+      || catalyst === null) {
+      return showCrafting(c, charId, "That craft isn't valid. Reload the page and try again.");
+    }
+    if (stack.options.flat().join(",") !== form.options || String(choices.lockPrice ?? "") !== form.lockPrice
+      || String(choices.offering ?? "") !== form.offerPrice) {
+      return showCrafting(c, charId, `${character.name}'s gear or its prices changed since the page was shown. Check `
+        + "them and try again.");
+    }
+    const [, , , turmoil, radiant] = crafting.materials.shards;
+    const offering = crafting.catalysts.length;
+    if (lock >= 0 && (choices.lockPrice === null || lock >= stack.options.length
+      || (shard !== turmoil && shard !== radiant))) {
+      return showCrafting(c, charId, "A lock only works with a Turmoil or Radiant Shard. Pick No lock for the others.");
+    }
+    if (catalyst >= 0 && shard === radiant) {
+      return showCrafting(c, charId, "A Radiant Shard only rerolls values, so it takes no catalyst.");
+    }
+    if (catalyst >= 0 && !(catalyst === offering ? choices.offering !== null : choices.catalysts.includes(catalyst))) {
+      return showCrafting(c, charId, "That craft isn't valid. Reload the page and try again.");
+    }
+    const zeny = (lock >= 0 ? choices.lockPrice ?? 0 : 0) + (catalyst === offering ? choices.offering ?? 0 : 0);
+    return sendCrafting(c, accountId, character.charId, "Craft",
+      [stack.equip, stack.itemId, stack.uniqueId, shard, lock, catalyst, zeny, ...stack.options.flat()].join(","));
   });
 
   // A salvage button: everything carried with at most some bonuses, or one item. A salvage can't be undone, so it

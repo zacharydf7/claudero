@@ -139,7 +139,9 @@ const HALL: HallData = { ...loadHall(), bonuses: ["+# STR", "+#% ATK"], tabBonus
 // The real bonus families and refining table, with Jellopy as the only shard, Poring Cards as dust and Knives as the
 // only catalyst (Formless).
 const CRAFTING: CraftingData = { ...loadCrafting(),
-  materials: { shards: [909], dust: 4001, essences: [], stones: [], seal: 0 }, catalysts: [[1201, [97, 107, 87]]],
+  // Jellopy plays the Awakening Shard; the Growth, Ascension, Turmoil and Radiant Shards keep their own IDs.
+  materials: { shards: [909, 60002, 60003, 60004, 60005], dust: 4001, essences: [], stones: [], seal: 0 },
+  catalysts: [[1201, [97, 107, 87]]],
   // Jellopy costs 10 Poring Cards (the dust), and 4 Jellopys make a Knife.
   dustPrices: [[909, 10]], tradeUp: { line: [909, 1201], cost: 4 },
   // A Knife with two Poring Cards fuses into Jellopy.
@@ -911,6 +913,41 @@ test("crafting_ShouldAskBeforeAQuickPullAndSendASafeOne_WhenGivenWornGearWithCar
   assert.deepEqual(store.requests.map((r) => r.arg), ["2,1201,5,1,196020", "2,1201,5,0,49005"]);
 });
 
+test("crafting_ShouldSendAShardCraftWithThePricesShown_WhenGivenWornGear", async () => {
+  const { get, post, signIn, store } = setup();
+  const cookie = await signIn();
+  store.characters = [{ ...CHARACTER, accountId: 2000000 }];
+  // Jellopy plays the Awakening Shard, which works on a Normal item.
+  store.inventories.set(150000, [{ ...STACK, itemId: 1201, equip: 2, uniqueId: "77" }, { ...STACK, amount: 3 }]);
+  const card = await (await get("/crafting", cookie)).text();
+  assert.match(card, /Use\s+a Jellopy<\/button> <span class="muted">3 in the bag<\/span>/);
+  const offerPrice = /name="offerPrice"\s+value="(\d*)"/.exec(card)?.[1] ?? "missing";
+  const fields = { char: "150000", slots: "2", item: "1201", uid: "77", options: "", lockPrice: "", offerPrice,
+    shard: "909" };
+  assert.match(await (await post("/crafting/craft", { ...fields, offerPrice: "1" }, cookie)).text(),
+    /Suyin&#39;s gear or its prices changed since the page was shown/);
+  assert.match(await (await post("/crafting/craft", { ...fields, lock: "0" }, cookie)).text(),
+    /A lock only works with a Turmoil or Radiant Shard/);
+  assert.equal(store.requests.length, 0);
+  assert.equal((await post("/crafting/craft", fields, cookie)).status, 302);
+  assert.deepEqual(store.requests.map((r) => [r.kind, r.arg]), [["Craft", "2,1201,77,909,-1,-1,0"]]);
+  assert.match(await (await get("/crafting", cookie)).text(), /Use a Jellopy on the Knife<\/span>/);
+});
+
+test("crafting_ShouldSendTheLockAndOfferingPricesTogether_WhenGivenATurmoilCraft", async () => {
+  const { post, signIn, store } = setup();
+  const cookie = await signIn();
+  store.characters = [{ ...CHARACTER, accountId: 2000000 }];
+  // A tier 1 Knife with two bonuses: a lock costs 5,000 zeny and the offering (catalyst 1, after the Knife) 10,000.
+  store.inventories.set(150000, [{ ...STACK, itemId: 1201, equip: 2, uniqueId: "77", options: [[1, 5], [9, 3]] }]);
+  const fields = { char: "150000", slots: "2", item: "1201", uid: "77", options: "1,5,9,3", lockPrice: "5000",
+    offerPrice: "10000" };
+  assert.match(await (await post("/crafting/craft", { ...fields, shard: "60005", catalyst: "1" }, cookie)).text(),
+    /A Radiant Shard only rerolls values, so it takes no catalyst/);
+  await post("/crafting/craft", { ...fields, shard: "60004", lock: "0", catalyst: "1" }, cookie);
+  assert.deepEqual(store.requests.map((r) => r.arg), ["2,1201,77,60004,0,1,15000,1,5,9,3"]);
+});
+
 test("crafting_ShouldAskBeforeSalvagingAndSendIt_WhenGivenCarriedLootGear", async () => {
   const { get, post, signIn, store } = setup();
   const cookie = await signIn();
@@ -1483,7 +1520,7 @@ const CHARACTER = { charId: 150000, name: "Suyin", classId: 4010, baseLevel: 99,
   map: "a1_rift3", online: true, power: 2450, stats: [1, 80, 30, 99, 60, 5], maxHp: 5000, maxSp: 1200,
   statusPoints: 3, skillPoints: 0, playMinutes: 3192 };
 const STACK = { itemId: 909, amount: 1, equip: 0, identified: true, refine: 0, broken: false, cards: [0, 0, 0, 0],
-  options: [] as [number, number][], uniqueId: "0", favorite: false, rental: false };
+  options: [] as [number, number][], uniqueId: "0", favorite: false, rental: false, locks: 0 };
 
 test("characters_ShouldListOnlyTheAccountsCharacters_WhenSignedIn", async () => {
   const { get, signIn, store } = setup();

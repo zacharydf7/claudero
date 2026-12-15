@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { slotCards } from "./accountViews.ts";
 import type { Database } from "./database.ts";
-import type { ItemStack } from "./store.ts";
+import type { AccountCharacter, ItemHolding, ItemStack } from "./store.ts";
 
 /** A family of bonuses as bonuses.txt adds it. */
 export interface AffixFamily {
@@ -27,6 +27,8 @@ export interface CraftingData {
   catalysts: [number, number[]][];
   /** The offering of zeny: its options and its price at tiers 1 to 4. */
   offering: { options: number[]; prices: number[] };
+  /** The bonus lock's price at tiers 1 to 4, doubled for each lock already on the item (F_LockPrice). */
+  lockPrices: number[];
   /** By target level 0 to 10: the chance and the Tempering Stone (an index into materials.stones). Each try costs
    * `fee` times the square of the target level; up to `safe` it always works. */
   refine: { chance: number[]; stoneTier: number[]; fee: number; safe: number };
@@ -107,10 +109,79 @@ export function reviewGear(data: CraftingData, db: Database, stack: ItemStack): 
 /** Whether a web request's kind is a shard trade. */
 export const isTrade = (kind: string): kind is "ShardBuy" | "ShardUp" => kind === "ShardBuy" || kind === "ShardUp";
 
-/** Whether a web request's kind is one the Crafting page sends: a shard trade, a refine, a fusion, a card pull or a
- * salvage. */
+/** Whether a web request's kind is one the Crafting page sends: a shard trade, a refine, a fusion, a card pull, a
+ * salvage or a shard spent on gear. */
 export const isCrafting = (kind: string) => isTrade(kind) || kind === "Refine" || kind === "Fuse"
-  || kind === "PullCards" || kind === "Salvage" || kind === "SalvageOne";
+  || kind === "PullCards" || kind === "Salvage" || kind === "SalvageOne" || kind === "Craft";
+
+// The weapon types whose bonuses roll from the ranged and the magic weapons' pools, and the shadow slots in the order
+// of the charms' pools (F_AffixPool), as the item database names them.
+const RANGED = ["Bow", "Musical", "Whip", "Revolver", "Rifle", "Gatling", "Shotgun", "Grenade"];
+const MAGIC = ["Staff", "2hStaff", "Book"];
+const SHADOW = ["Shadow_Weapon", "Shadow_Shield", "Shadow_Armor", "Shadow_Shoes", "Shadow_Right_Accessory",
+  "Shadow_Left_Accessory"];
+const ACCESSORY = ["Right_Accessory", "Left_Accessory", "Both_Accessory"];
+
+/** The pool an item's bonuses roll from, an index into POOLS (F_AffixPool). */
+export function affixPool(db: Database, itemId: number) {
+  const item = db.item.get(itemId);
+  const locations = item?.locations ?? [];
+  const shadow = SHADOW.findIndex((place) => locations.includes(place));
+  if (item?.type === "ShadowGear" && shadow >= 0) return 5 + shadow;
+  if (item?.type !== "Weapon") return locations.some((place) => ACCESSORY.includes(place)) ? 4 : 3;
+  return RANGED.includes(item.sub ?? "") ? 1 : MAGIC.includes(item.sub ?? "") ? 2 : 0;
+}
+
+/**
+ * Whether an item with the options `held` can still roll one of a catalyst group's options (F_GroupPick): one its
+ * pool rolls and it doesn't have, of a family it holds none of when the family allows only one.
+ */
+export function groupOpen(data: CraftingData, pool: number, held: number[], group: number[]) {
+  return group.some((option) => {
+    const family = data.families.find((f) => f.options.includes(option));
+    return !!family && family.weights[pool] > 0 && !held.includes(option)
+      && !(family.exclusive && family.options.some((o) => held.includes(o)));
+  });
+}
+
+/** What the Artificer can do with shards to a worn item (crafting.txt), when its power isn't set and it isn't
+ * corrupted. */
+export interface CraftChoices {
+  /** The Awakening, Growth, Ascension, Turmoil and Radiant Shards that work on it now (F_CraftRule). */
+  shards: number[];
+  /** A bonus lock's price, when it has 2 or more bonuses for a Turmoil or Radiant Shard to leave one alone; else
+   * null. */
+  lockPrice: number | null;
+  /** The catalysts the character has whose group it can still roll, as indexes into the crafting data's catalysts. */
+  catalysts: number[];
+  /** The offering's price, when it can still roll from the offering's group; else null. */
+  offering: number | null;
+}
+
+/** How many of an item `character` has in its bag and Kafra storage, as F_Have counts them. */
+export const haveIn = (holdings: ItemHolding[], character: AccountCharacter) => (id: number) => holdings
+  .filter((h) => h.itemId === id && (h.place === "storage" || (h.place === "inventory"
+    && h.character === character.name))).reduce((sum, h) => sum + h.amount, 0);
+
+/** The Artificer's choices for a worn item, with `have` counting a catalyst in the bag and Kafra storage (F_Have). */
+export function craftChoices(data: CraftingData, db: Database, stack: ItemStack, have: (id: number) => number):
+  CraftChoices | null {
+  const review = reviewGear(data, db, stack);
+  if (review.fixed || review.corruption) return null;
+  const count = stack.options.length;
+  const [awakening, growth, ascension, turmoil, radiant] = data.materials.shards;
+  const shards = [[awakening, count === 0], [growth, count === 1], [ascension, count === 2 || count === 3],
+    [turmoil, count >= 1], [radiant, count >= 1]].flatMap(([shard, works]) => (works ? [Number(shard)] : []));
+  const tier = itemTier(data, db, stack.itemId);
+  const pool = affixPool(db, stack.itemId);
+  const held = stack.options.map(([option]) => option);
+  return {
+    shards,
+    lockPrice: count >= 2 ? data.lockPrices[tier - 1] * 2 ** Math.min(stack.locks, 10) : null,
+    catalysts: data.catalysts.flatMap(([id, group], i) => (have(id) && groupOpen(data, pool, held, group) ? [i] : [])),
+    offering: groupOpen(data, pool, held, data.offering.options) ? data.offering.prices[tier - 1] : null,
+  };
+}
 
 /**
  * The recipe a carried item matches, as F_FuseMatch checks it: an unworn weapon or piece of armor with no bonuses or

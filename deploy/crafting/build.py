@@ -1,15 +1,14 @@
 """Writes portal/src/crafting.json for the portal's Crafting page (#117): the materials the Artisan, the Refiner and
 their helpers use, the bonus families shards roll and their weights in each gear pool, the catalysts' groups, the
-offering of zeny, the refining table, the items whose power is set, the corruptions, the items a Socket Shard takes,
-the original of each copied item, the shards the Artisan trades for dust or trades up, with the most one portal
-trade asks for, the Card Fuser's recipes and card-pulling fee and chances, and the items the Salvager takes. It
-reads:
+offering of zeny, the bonus lock's price, the refining table, the items whose power is set, the corruptions, the items a
+Socket Shard takes, the original of each copied item, the shards the Artisan trades for dust or trades up, with the most
+one portal trade asks for, the Card Fuser's recipes and card-pulling fee and chances, and the items the Salvager takes.
+It reads:
 - npc/custom/bonuses.txt: the Affixes NPC's S_Family, S_Skill and S_Charm calls (the families, their weights in the
   eleven pools of F_AffixPool and their value range at each tier) and F_ItemTier's shop prices;
-- npc/custom/crafting.txt: the Artificer's shards and offering, the Salvager's Shard Dust and dust prices, the Shard
-  Exchange's line, F_WebTradeMost, the Essences, the item
-  ranges of F_FixedPower, the option range of F_IsCorrupted and the uniques' range, which F_Corrupt rerolls with
-  F_RollUnique;
+- npc/custom/crafting.txt: the Artificer's shards and offering, F_LockPrice's prices, the Salvager's Shard Dust and dust
+  prices, the Shard Exchange's line, F_WebTradeMost, the Essences, the item ranges of F_FixedPower, the option range of
+  F_IsCorrupted and the uniques' range, which F_Corrupt rerolls with F_RollUnique;
 - npc/custom/refiner.txt: the chances, stone tiers, stones, fee and Warding Seal;
 - npc/custom/fusion.txt: the Card Fuser's recipes, with each weapon type and equipment slot named as the portal's item
   database names it (FAMILY_NAMES), and its card-pulling fee and chances;
@@ -180,6 +179,8 @@ def render():
         'catalysts': catalyst_groups(),
         'offering': {'options': numbers(re.search(r'\.Group\$\[20\] = "([\d ]+)";', artificer)[1]),
                      'prices': array(artificer, 'OfferPrice')[1:]},
+        'lockPrices': array(re.search(r'function\tscript\tF_LockPrice\t\{(.*?)\n\}', script, re.S)[1],
+                            '@lockprice')[1:],
         'refine': {'chance': array(refiner, 'Chance'), 'stoneTier': array(refiner, 'StoneTier'),
                    'fee': int(re.search(r'\.Fee = (\d+);', refiner)[1]),
                    'safe': int(re.search(r'\.Safe = (\d+);', refiner)[1])},

@@ -1,8 +1,8 @@
 import { html, raw } from "hono/html";
 import { optionText, slotCards, slotName, slotOrder } from "./accountViews.ts";
 import {
-  craftedRange, dropRange, fusionRecipe, isTrade, materialIds, POOLS, poolShares, pullCost, refineTry, reviewGear,
-  salvageAll, salvageYield, shardTrade, type AffixFamily, type CraftingData, type GearReview,
+  craftChoices, craftedRange, dropRange, fusionRecipe, haveIn, isTrade, materialIds, POOLS, poolShares, pullCost,
+  refineTry, reviewGear, salvageAll, salvageYield, shardTrade, type AffixFamily, type CraftingData, type GearReview,
 } from "./crafting.ts";
 import type { Database } from "./database.ts";
 import { holdingPlaces, itemIcon, itemLink } from "./databaseViews.ts";
@@ -42,6 +42,9 @@ export interface CraftingPick {
 const percent = (share: number) => `${(share * 100).toFixed(1)}%`;
 
 const itemName = (db: Database, id: number) => db.item.get(id)?.name ?? `item ${id}`;
+
+/** "a" or "an" before `name`. */
+const article = (name: string) => (/^[aeiou]/i.test(name) ? "an" : "a");
 
 /** Each material with how many the account has and where; catalysts only once it has some. */
 function materialsCard(data: CraftingData, db: Database, holdings: ItemHolding[] | null) {
@@ -214,9 +217,46 @@ function pullForm(data: CraftingData, db: Database, stack: ItemStack, character:
     <button type="submit">Quick pull</button> <span class="muted">${count(cost.quick)} zeny</span></form>`;
 }
 
-/** A worn item's card: its tier, rarity, card slots, bonuses (each with the best shards give) and next steps. */
+const ORDINALS = ["1st", "2nd", "3rd", "4th", "5th"];
+
+/**
+ * A worn item's shard buttons, one for each shard that works on it now with how many `character`'s bag holds, and
+ * the bonus lock and catalyst to pick first when they apply. `have` counts a catalyst in the bag and Kafra storage.
+ */
+function craftForm(data: CraftingData, db: Database, stack: ItemStack, character: AccountCharacter,
+  inventory: ItemStack[], have: (id: number) => number) {
+  const choices = craftChoices(data, db, stack, have);
+  if (!choices?.shards.length) return "";
+  const bag = (id: number) => inventory.filter((s) => s.itemId === id && !s.equip).reduce((n, s) => n + s.amount, 0);
+  const id = `craft-${stack.equip}`;
+  return html`<form method="post" action="/crafting/craft" class="gear-act">
+    <input type="hidden" name="char" value="${character.charId}"><input type="hidden" name="slots"
+      value="${stack.equip}"><input type="hidden" name="item" value="${stack.itemId}"><input type="hidden" name="uid"
+      value="${stack.uniqueId}"><input type="hidden" name="options" value="${stack.options.flat().join(",")}">
+    <input type="hidden" name="lockPrice" value="${choices.lockPrice ?? ""}"><input type="hidden" name="offerPrice"
+      value="${choices.offering ?? ""}">
+    ${choices.lockPrice === null ? "" : html`<label for="${id}-lock">Lock a bonus so a
+      ${itemName(db, data.materials.shards[3])} or ${itemName(db, data.materials.shards[4])} leaves it alone
+      (${count(choices.lockPrice)} zeny)</label><select id="${id}-lock"
+      name="lock"><option value="-1">No lock</option>${stack.options.map(([option, value], i) =>
+        html`<option value="${i}">The ${ORDINALS[i]} bonus: ${optionText(db, option, value)}</option>`)}</select>`}
+    ${choices.catalysts.length || choices.offering !== null ? html`<label for="${id}-catalyst">Catalyst, for any
+      shard but a ${itemName(db, data.materials.shards[4])}</label><select id="${id}-catalyst" name="catalyst">
+      <option value="-1">No catalyst</option>${choices.catalysts.map((i) => html`<option value="${i}">${itemName(db,
+        data.catalysts[i][0])} (you have ${count(have(data.catalysts[i][0]))})</option>`)}${choices.offering === null
+        ? "" : html`<option value="${data.catalysts.length}">An offering of ${count(choices.offering)} zeny</option>`}
+      </select>` : ""}
+    ${choices.shards.map((shard) => {
+      const name = itemName(db, shard);
+      return html`<button type="submit" name="shard" value="${shard}"${bag(shard) ? "" : raw(" disabled")}>Use
+        ${article(name)} ${name}</button> <span class="muted">${count(bag(shard))} in the bag</span>`;
+    })}</form>`;
+}
+
+/** A worn item's card: its tier, rarity, card slots, bonuses (each with the best shards give), next steps and the
+ * forms that work on it. */
 function gearCard(data: CraftingData, db: Database, stack: ItemStack, character: AccountCharacter,
-  hallBonus: number) {
+  inventory: ItemStack[], have: (id: number) => number, hallBonus: number) {
   const item = db.item.get(stack.itemId);
   const review = reviewGear(data, db, stack);
   const held = review.bonuses.length;
@@ -234,12 +274,16 @@ function gearCard(data: CraftingData, db: Database, stack: ItemStack, character:
     <ul>${nextSteps(data, db, stack, review, hallBonus).map((step) => html`<li>${step}</li>`)}</ul>
     ${refineForm(data, db, stack, character.charId, hallBonus)}
     ${pullForm(data, db, stack, character)}
+    ${craftForm(data, db, stack, character, inventory, have)}
   </section>`;
 }
 
-/** The chosen character's worn gear, each piece with what the Artisan can do next; a sign-in prompt for a visitor. */
+/**
+ * The chosen character's worn gear, each piece with what the Artisan can do next, counting materials in `holdings`;
+ * a sign-in prompt for a visitor.
+ */
 function arsenalCard(data: CraftingData, db: Database, pick: CraftingPick, arsenal: ArsenalView | null,
-  hallBonus: number) {
+  holdings: ItemHolding[], hallBonus: number) {
   if (!arsenal) {
     return html`<div class="card" id="arsenal"><h2>Arsenal</h2><p class="muted"><a href="/login">Sign in</a> to see
       each of your characters' gear and what the Artisan can do for it next.</p></div>`;
@@ -255,7 +299,8 @@ function arsenalCard(data: CraftingData, db: Database, pick: CraftingPick, arsen
     ${character ? worn.length
       ? html`<p class="muted">What ${character.name} wears, as the game last saved it. Next to each bonus, "shards: up
           to" is the best value a shard can roll for it at the item's tier.</p>
-        <div class="arsenal">${worn.map((stack) => gearCard(data, db, stack, character, hallBonus))}</div>`
+        <div class="arsenal">${worn.map((stack) => gearCard(data, db, stack, character, inventory,
+          haveIn(holdings, character), hallBonus))}</div>`
       : html`<p class="muted">${character.name} isn't wearing anything the Artisan works on.</p>` : ""}
   </div>`;
 }
@@ -263,9 +308,17 @@ function arsenalCard(data: CraftingData, db: Database, pick: CraftingPick, arsen
 /**
  * What a crafting request asked for, as text: a trade (arg "<shard>,<amount>", as shardTrade takes them), a refine
  * (arg "<slots>,<item>,<level>,<seal>,<go>,<unique ID>", as F_WebRefine takes them), a fusion (F_WebFuse), a card
- * pull (F_WebPullCards) or a salvage (F_WebSalvage, F_WebSalvageOne).
+ * pull (F_WebPullCards), a salvage (F_WebSalvage, F_WebSalvageOne) or a shard spent on gear (F_WebCraft).
  */
 function requestText(data: CraftingData, db: Database, request: WebRequest) {
+  if (request.kind === "Craft") {
+    const [, item, , shard, lock, catalyst] = request.arg.split(",").map(Number);
+    const catalystName = itemName(db, data.catalysts[catalyst]?.[0] ?? 0);
+    const added = catalyst === data.catalysts.length ? "an offering"
+      : catalyst >= 0 ? `${article(catalystName)} ${catalystName}` : "";
+    return `Use ${article(itemName(db, shard))} ${itemName(db, shard)} on the ${itemName(db, item)}`
+      + `${lock >= 0 ? `, locking its ${ORDINALS[lock]} bonus` : ""}${added ? `, with ${added}` : ""}`;
+  }
   if (request.kind === "Salvage") {
     const [most, items, dust] = request.arg.split(",").map(Number);
     return `${SALVAGE_CHOICES.find(([max]) => max === most)?.[1] ?? `Salvage everything with up to ${most} bonuses`}: `
@@ -278,7 +331,8 @@ function requestText(data: CraftingData, db: Database, request: WebRequest) {
   if (request.kind === "Fuse") {
     const [item, card1, card2, card3, refine] = request.arg.split(",").map(Number);
     const recipe = fusionRecipe(data, db, { itemId: item, amount: 1, equip: 0, identified: true, refine,
-      broken: false, cards: [card1, card2, card3, 0], options: [], uniqueId: "0", favorite: false, rental: false });
+      broken: false, cards: [card1, card2, card3, 0], options: [], uniqueId: "0", favorite: false, rental: false,
+      locks: 0 });
     return `Fuse the ${refine ? `+${refine} ` : ""}${itemName(db, item)}`
       + (recipe ? ` into ${itemName(db, recipe.item)}` : " with its cards");
   }
@@ -411,7 +465,7 @@ function fusionCard(data: CraftingData, db: Database, character: AccountCharacte
       : html`<p class="muted">Nothing ${character.name} carries matches a recipe yet.</p>`}
     <details><summary>The recipes</summary><ul>${data.fusion.recipes.map((recipe) => html`<li>
       ${itemName(db, recipe.item)}: ${recipe.cards.filter(Boolean).map((card) => itemName(db, card)).join(", ")} in
-      ${/^[aeiou]/.test(recipe.familyName) ? "an" : "a"} ${recipe.familyName}</li>`)}</ul></details>
+      ${article(recipe.familyName)} ${recipe.familyName}</li>`)}</ul></details>
   </div>`;
 }
 
@@ -484,7 +538,7 @@ export function craftingPage(data: CraftingData, db: Database, pick: CraftingPic
     <p>The Artisan in every camp does this work; the <a href="/guide/crafting">Crafting guide</a> explains each
       step.</p>
     ${materialsCard(data, db, holdings)}
-    ${arsenalCard(data, db, pick, arsenal, hallBonus ?? 0)}
+    ${arsenalCard(data, db, pick, arsenal, holdings ?? [], hallBonus ?? 0)}
     ${arsenal?.character && arsenal.requests.length ? html`<div class="card" id="requests">${requestLog(
       "Sent to the game", arsenal.requests, (request) => requestText(data, db, request), arsenal.character.online,
       `Waiting for ${arsenal.character.name} to log in.`, "/crafting/cancel")}</div>` : ""}

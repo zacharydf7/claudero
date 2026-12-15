@@ -128,6 +128,7 @@ const toItemStack = (row: RowDataPacket): ItemStack => ({
   // Only the inventory table has a favorite column.
   favorite: Boolean(row.favorite),
   rental: row.expire_time !== 0,
+  locks: row.option_parm0,
 });
 
 // Number variables' rows, as each variable's values by index, with 0 where an index is unset.

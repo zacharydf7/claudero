@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
-  craftedRange, fusionRecipe, loadCrafting, poolShares, pullCost, refineTry, reviewGear, salvageAll, salvageYield,
-  shardTrade, type AffixFamily, type CraftingData,
+  affixPool, craftChoices, craftedRange, fusionRecipe, groupOpen, loadCrafting, poolShares, pullCost, refineTry,
+  reviewGear, salvageAll, salvageYield, shardTrade, type AffixFamily, type CraftingData,
 } from "../src/crafting.ts";
 import { indexDatabase } from "../src/database.ts";
 
@@ -19,7 +19,7 @@ const DB = indexDatabase({ items: [
   { id: 680012, name: "Stepless Sandals", type: "Armor", buy: 400, slots: 2, weight: 1, description: [] },
 ], monsters: [], maps: [], options: {}, mapNames: {}, acts: [], riftWeekly: 0 });
 const STACK = { itemId: 2201, amount: 1, equip: 0x200, identified: true, refine: 0, broken: false,
-  cards: [0, 0, 0, 0], options: [] as [number, number][], uniqueId: "0", favorite: false, rental: false };
+  cards: [0, 0, 0, 0], options: [] as [number, number][], uniqueId: "0", favorite: false, rental: false, locks: 0 };
 
 const near = (actual: number, expected: number) => assert.ok(Math.abs(actual - expected) < 1e-9, `${actual}`);
 
@@ -153,4 +153,55 @@ test("salvageAll_ShouldTakeItemsUpToTheBonusesButNoMasterworks_WhenGivenABag", (
   const bag = [CARRIED, plain, { ...plain, itemId: 67000 }, { ...plain, equip: 0x200 }];
   assert.deepEqual(salvageAll(loadCrafting(), SALVAGE_DB, bag, 0), { stacks: [plain], dust: 1 });
   assert.deepEqual(salvageAll(loadCrafting(), SALVAGE_DB, bag, 2), { stacks: [CARRIED, plain], dust: 4 });
+});
+
+const POOL_DB = indexDatabase({ items: [
+  { id: 1201, name: "Knife", type: "Weapon", sub: "Dagger", locations: ["Right_Hand"], buy: 50, weight: 1,
+    description: [] },
+  { id: 1601, name: "Rod", type: "Weapon", sub: "Staff", locations: ["Right_Hand"], weight: 1, description: [] },
+  { id: 1701, name: "Bow", type: "Weapon", sub: "Bow", locations: ["Both_Hand"], weight: 1, description: [] },
+  { id: 2301, name: "Cotton Shirt", type: "Armor", locations: ["Armor"], weight: 1, description: [] },
+  { id: 2601, name: "Ring", type: "Armor", locations: ["Both_Accessory"], weight: 1, description: [] },
+  { id: 64101, name: "Faint Fang Charm", type: "ShadowGear", locations: ["Shadow_Weapon"], weight: 0, description: [] },
+  { id: 64136, name: "Blazing Star Charm", type: "ShadowGear", locations: ["Shadow_Left_Accessory"], weight: 0,
+    description: [] },
+], monsters: [], maps: [], options: {}, mapNames: {}, acts: [], riftWeekly: 0 });
+
+test("affixPool_ShouldPickThePoolByWeaponTypeSlotOrCharmSlot_WhenGivenGear", () => {
+  assert.deepEqual([1201, 1701, 1601, 2301, 2601, 64101, 64136].map((id) => affixPool(POOL_DB, id)),
+    [0, 1, 2, 3, 4, 5, 10]);
+});
+
+test("groupOpen_ShouldNeedAnOptionThePoolRollsNotHeldOrBarredByItsFamily_WhenGivenAGroup", () => {
+  assert.equal(groupOpen(DATA, 0, [], [3]), true);
+  assert.equal(groupOpen(DATA, 0, [3], [3]), false);
+  // C never rolls in pool 0.
+  assert.equal(groupOpen(DATA, 0, [], [4]), false);
+  const exclusive = { ...DATA, families: [{ ...family("X", [1, 2], 1), exclusive: true }] };
+  assert.equal(groupOpen(exclusive, 0, [1], [2]), false);
+  assert.equal(groupOpen(exclusive, 0, [], [2]), true);
+});
+
+// Catalyst 909's group is option 3 (family B), 910's is option 4 (C, which pool 0 never rolls), and the offering's is
+// option 1 (family A).
+const CRAFT_DATA: CraftingData = { ...DATA, catalysts: [[909, [3]], [910, [4]]],
+  offering: { options: [1], prices: [100, 200, 300, 400] } };
+const WORN_KNIFE = { ...STACK, itemId: 1201, equip: 2 };
+const both = (id: number) => (id === 909 || id === 910 ? 1 : 0);
+
+test("craftChoices_ShouldOfferAwakeningAndTheOpenGroups_WhenGivenANormalItem", () => {
+  assert.deepEqual(craftChoices(CRAFT_DATA, POOL_DB, WORN_KNIFE, both),
+    { shards: [60001], lockPrice: null, catalysts: [0], offering: 100 });
+  assert.deepEqual(craftChoices(CRAFT_DATA, POOL_DB, WORN_KNIFE, () => 0)?.catalysts, []);
+});
+
+test("craftChoices_ShouldDoubleTheLockAndCloseHeldGroups_WhenGivenAnItemWithTwoBonusesAndALock", () => {
+  // The Knife is tier 1, and one lock is on it already.
+  assert.deepEqual(craftChoices(CRAFT_DATA, POOL_DB, { ...WORN_KNIFE, options: [[1, 5], [3, 2]], locks: 1 }, both),
+    { shards: [60003, 60004, 60005], lockPrice: 10000, catalysts: [], offering: null });
+});
+
+test("craftChoices_ShouldGiveNothing_WhenGivenASetPowerOrCorruptedItem", () => {
+  assert.equal(craftChoices(CRAFT_DATA, POOL_DB, { ...WORN_KNIFE, itemId: 61001 }, both), null);
+  assert.equal(craftChoices(CRAFT_DATA, POOL_DB, { ...WORN_KNIFE, options: [[245, 1]] }, both), null);
 });

@@ -33,6 +33,7 @@ class CraftingTests(unittest.TestCase):
         self.assertEqual(self.DATA['dustPrices'][0], [60001, 10])
         self.assertEqual(self.DATA['tradeUp'], {'line': [60001, 60002, 60003, 60005], 'cost': 4})
         self.assertEqual(self.DATA['tradeMost'], 30000)
+        self.assertEqual(self.DATA['lockPrices'], [5000, 20000, 60000, 150000])
 
     def test_render_should_read_the_card_fusers_recipes_and_fees_when_given_fusion_txt(self):
         fusion = self.DATA['fusion']

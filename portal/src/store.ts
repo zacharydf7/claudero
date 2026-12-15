@@ -57,7 +57,7 @@ export interface WebRequest {
   id: number;
   charId: number;
   kind: "ParagonSpend" | "ParagonReset" | "HallDonate" | "ShardBuy" | "ShardUp" | "Refine" | "Fuse" | "PullCards"
-    | "Salvage" | "SalvageOne";
+    | "Salvage" | "SalvageOne" | "Craft";
   arg: string;
   createdAt: Date;
   state: "pending" | "done" | "refused";
@@ -156,6 +156,8 @@ export interface ItemStack {
   favorite: boolean;
   /** A rental, which expires. */
   rental: boolean;
+  /** How many bonus locks the Artificer has put on it, kept in its first bonus's param. */
+  locks: number;
 }
 
 /** Some of an item that an account owns, and where it is. */
