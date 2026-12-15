@@ -11,6 +11,9 @@ New characters start in Hunter's Rest, the camp of Act 1. Everything you need is
 - **East:** the Artisan, who handles crafting, refining, salvaging and card fusion for your gear.
 - **Southwest:** the Gambler.
 
+The [Camp services guide](/guide/camp) covers the Camp Cook's meals, the Shrine of Plenty and the Hire Master's
+mercenaries.
+
 ## Acts and areas
 
 The story runs through five acts, each a region with its own camp and areas. When you enter an area, its name and

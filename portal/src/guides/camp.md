@@ -1,0 +1,92 @@
+# Camp services
+
+Every act's camp has a cook who sells hour-long meals, a Shrine of Plenty that blesses the whole server, and a Hire
+Master who hires out mercenaries.
+
+## The Camp Cook
+
+Each meal lasts an hour and takes zeny plus monster drops from the cook's act. Ingredients in your Kafra storage count
+too. You can order a single dish, everything the cook makes at once, or your usual: a set of dishes you choose for
+each character and can change at any cook. Every cook makes the ones on their menu.
+
+Unless noted below, a dish takes 5 of each drop and the act's price. The prices, by act, are 1,500, 6,000, 15,000,
+30,000 and 50,000 zeny. The drops:
+
+- **Act 1:** Sticky Webfoot and Mushroom Spore.
+- **Act 2:** Shining Scale and White Herb.
+- **Act 3:** Meat and Turtle Shell.
+- **Act 4:** Little Evil Horn and Burning Heart.
+- **Act 5:** Dragon Scale and Ice Cubic.
+
+Each later act's cook adds a dish, and every boost except experience, drops and healing grows with the act:
+
+- **Hearty stew** (every act): every stat +5 in Act 1, up to +25 in Act 5. Takes 10 of the first drop and three times
+  the act's price.
+- **Warding broth** (every act): 15% less damage from every element, Neutral included, in Act 1, up to 35% in Act 5.
+  Takes 5 of the second drop and the act's price. It wears off if you die.
+- **Camp feast** (every act): experience and drops +40%. Takes 15 of each drop, 2 Eluniums (Acts 1 and 2) or 2
+  Oridecons (Acts 3 to 5), and twenty times the act's price.
+- **Scout's platter** (from Act 2): HIT +30, FLEE +20 and CRIT +6 in Act 2, up to HIT +60, FLEE +50 and CRIT +12 in
+  Act 5.
+- **Warlord's roast** (from Act 3): ATK and MATK +40 in Act 3, +60 in Act 4 and +80 in Act 5.
+- **Iron porridge** (from Act 4): Max HP and SP +10% and HP and SP recovery +20% in Act 4, or +14% and +30% in Act 5.
+- **Healer's broth** (Act 5): healing from potions and skills +40%. Takes 5 of each drop and twice the act's price.
+
+Meals stack with the Cash Shop's stat foods, resist potions, Battle Manuals and Bubble Gum. Every meal but the
+warding broth lasts through death. Eating a meal again while it's working starts its hour over, but the cook won't
+serve a dish while something stronger is already giving you the same boost.
+
+## The Shrine of Plenty
+
+Every camp has a Shrine of Plenty, and all of them share one offering bowl. Offer 1,000 zeny or more at any of them. The
+bowl holds 1,000,000 zeny, and whoever fills it picks the blessing: experience +10% or drops +10% for everyone on the
+server for an hour. The server announces it, with thanks to the top donors. Players who log in while it lasts get it
+too, and picking a blessing that's still running adds an hour to it. Blessings stack with meals, items and every other
+boost.
+
+## The Hire Master
+
+The Hire Master hires out one mercenary at a time for 30 minutes of play, matched to your base level:
+
+- **Guardian:** takes the hits meant for you with Devotion. Devotion can't reach a Crusader, or anyone more than
+  10 levels from the Guardian's level, so the Hire Master won't hire one out to them. The lowest Guardian is level 22,
+  so that includes anyone under level 12.
+- **Hunter:** fights at range.
+- **Cleric:** heals you below 70% HP, cures poison, blindness, silence and confusion, and keeps Blessing and Increase
+  AGI on you.
+
+Every camp charges the same, by your base level: 2,000 zeny up to level 36, 8,000 up to 56, 20,000 up to 72, 40,000
+up to 86, and 70,000 above that. Hiring again sends your current mercenary home. Instances don't get harder for a
+mercenary.
+
+### Ranks
+
+Each role has a rank from 1 to 10, shared by all your characters. Every kill you or your mercenary makes while it's
+hired trains its role: 1 XP for a monster, 3 for an elite and 10 for an MVP. Ranks 2 to 10 need 100, 300, 700, 1,300,
+2,200, 3,500, 5,300, 7,700 and 11,000 XP in total.
+
+Each rank above 1 makes that role's mercenaries 5% stronger (Max HP, ATK and MDEF), keeps them 2 minutes longer and
+takes 3% off their price. Ranks 3, 5, 7 and 10 each add a perk.
+
+The Guardian's perks:
+
+- **Taunt (rank 3):** every 5 seconds, up to 3 monsters attacking you turn on the Guardian.
+- **Second Wind (rank 5):** once a minute, below 30% HP, the Guardian recovers 40% of its HP.
+- **Sweep (rank 7):** every 6 seconds, with two or more monsters beside it, the Guardian swings Brandish Spear.
+- **Unbreakable (rank 10):** in a fight, for 15 seconds out of every 30, the Guardian and you take half damage.
+
+The Hunter's perks:
+
+- **Mark (rank 3):** every 6 seconds, the Hunter puts Lex Aeterna on a monster attacking you.
+- **Pin (rank 5):** every 10 seconds, the Hunter traps a monster attacking you so it can't move for 3 seconds.
+- **Volley (rank 7):** every 8 seconds, with two or more monsters attacking you, the Hunter calls an Arrow Shower.
+- **Falcon (rank 10):** every 4 seconds, a falcon's Blitz Beat strikes a monster attacking you.
+
+The Cleric's perks:
+
+- **Kyrie (rank 3):** the Cleric keeps Kyrie Eleison on you.
+- **Hymns (rank 5):** the Cleric keeps Magnificat and Gloria on you.
+- **Holy Arms (rank 7):** against Undead and Demons, the Cleric blesses your weapon with Aspersio.
+- **Saving Grace (rank 10):** once every 2 minutes, when you drop below 25% HP, the Cleric heals you fully.
+
+"Ranks and perks" at the Hire Master shows your ranks and the XP toward the next.
