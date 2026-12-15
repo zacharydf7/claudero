@@ -256,7 +256,8 @@ test("home_ShouldShowReleasesAndOpenBoardItems_WhenSignedIn", async () => {
     const body = await (await get("/", cookie)).text();
     assert.match(body, /Welcome back, <span>zach<\/span>/);
     assert.match(body, /<p class="tagline">TestRO — A classic Ragnarok Online experience, reimagined\.<\/p>/);
-    assert.match(body, /^(?:(?!class="card tile")[^])*<h2>Server status<\/h2>/);
+    assert.match(body,
+      /<aside class="rail"><div class="card status">\s*<div class="home-title">[^]*?<h2>Server status<\/h2>/);
     assert.match(body, /<div>Add the Monastery<\/div>/);
     assert.match(body, /<a href="\/issues\/1">Poring bites<\/a>/);
     assert.doesNotMatch(body, /Long done/);
@@ -2324,11 +2325,16 @@ test("events_ShouldShowWhenTheEventStartsAndOnlyWhatLasts_WhenItIsNotRunning", a
   assert.doesNotMatch(body, /aria-label="Character"/);
 });
 
-test("home_ShouldShowABannerForEachRunningEvent_WhenSignedIn", async () => {
-  for (const [now, shown] of [[DECEMBER, true], [MARCH, false]] as const) {
+test("home_ShouldShowEachEventsDatesAndDaysLeftInTheRail_WhenSignedIn", async () => {
+  for (const [now, tag, dates] of [[DECEMBER, `<span class="pill up">17 days left</span>`, "On until Dec 31"],
+    [Date.UTC(2026, 11, 31, 12) / 1000, `<span class="pill up">1 day left</span>`, "On until Dec 31"],
+    [Date.UTC(2026, 10, 30, 12) / 1000, `<span class="pill muted">Tomorrow</span>`, "Starts Dec 1"],
+    [MARCH, `<span class="pill muted">In 275 days</span>`, "Starts Dec 1"]] as const) {
     const { get, signIn } = setup(undefined, undefined, () => now);
     const body = await (await get("/", await signIn())).text();
-    assert.equal(/<strong>Christmas<\/strong> is on until Dec 31\./.test(body), shown);
+    const rail = body.slice(body.indexOf(`<aside class="rail">`));
+    assert.ok(rail.includes(`<strong>Christmas</strong> ${tag}`), tag);
+    assert.ok(rail.includes(`<div class="muted">${dates}</div>`), dates);
   }
 });
 

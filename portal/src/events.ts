@@ -42,12 +42,11 @@ export function eventState(month: number, now: number): EventState {
   return { running: false, from: new Date(Date.UTC(date.getUTCMonth() < month ? year : year + 1, month, 1)) };
 }
 
-/** The events running at `now`, with the last day of each. */
-export function runningEvents(data: EventsData, now: number) {
-  return data.events.flatMap((event) => {
-    const state = eventState(CALENDAR[event.key].month, now);
-    return state.running ? [{ name: CALENDAR[event.key].name, last: state.last }] : [];
-  });
+/** Every event with its state at `now`: the running ones first, then the rest by when they start. */
+export function calendarEvents(data: EventsData, now: number) {
+  const order = (state: EventState) => state.running ? 0 : state.from.getTime();
+  return data.events.map(({ key }) => ({ name: CALENDAR[key].name, state: eventState(CALENDAR[key].month, now) }))
+    .sort((a, b) => order(a.state) - order(b.state));
 }
 
 /** A monster card's bit in the album's bit fields (F_CardBit): the cards of `ranges` in order, or -1 for none. */

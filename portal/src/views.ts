@@ -10,6 +10,7 @@ import { isClosed, STATUSES, statusLabel, type Issue, type Kind, type Status } f
 import { jobName } from "./jobs.ts";
 import { paragonLevel, type ParagonData } from "./paragon.ts";
 import type { ServerState } from "./probe.ts";
+import type { EventState } from "./events.ts";
 import { riftDate } from "./rifts.ts";
 import type { OnlineCharacter, ParagonCharacter, VentureRecord, WaystoneRecord, WebRequest } from "./store.ts";
 import { splitIssueReferences, type Updates } from "./updates.ts";
@@ -184,6 +185,11 @@ href='%23w' transform='matrix(-1 0 0 1 64 0)'/%3E%3Cpath d='M32 6l4 6-4 6-4-6Z'/
     background: linear-gradient(180deg, #fffdf6, #f8efdb);
     box-shadow: inset 0 0 0 4px #fffdf6, inset 0 0 0 5px #ead7a4, 0 4px 14px rgb(40 60 100 / 18%); }
   .home .card h2 { font: italic 700 1.4rem/1.2 var(--display); color: #1c3f8f; }
+  .with-rail { display: grid; gap: 0 1.25rem; }
+  @media (min-width: 1000px) { .with-rail { grid-template-columns: minmax(0, 1fr) 19rem; align-items: start; } }
+  @media (max-width: 999px) { .with-rail .rail { order: -1; } }
+  ul.events { list-style: none; margin: 0 0 .5rem; padding: 0; }
+  ul.events li { padding: .4rem 0; border-top: 1px solid var(--line); }
   .home-title { display: flex; align-items: center; justify-content: center; gap: .35rem; margin-bottom: .5rem; }
   .home-title h2 { margin: 0; }
   .home .grid { display: flex; flex-wrap: wrap; justify-content: center; margin-bottom: 1.5rem; }
@@ -589,19 +595,33 @@ export function welcomePage(serverName: string, servers: ServerState[], onlineCo
   </div></div>`;
 }
 
+/** The home page's card for the calendar events: each one's dates, and how many days until it starts or ends. */
+function eventsCard(events: { name: string; state: EventState }[], now: number) {
+  const day = 24 * 60 * 60;
+  return html`<div class="card">${homeTitle("Events")}<ul class="events">${events.map(({ name, state }) => {
+    const until = state.running ? state.last.getTime() / 1000 + day : state.from.getTime() / 1000;
+    const days = Math.ceil((until - now) / day);
+    return html`<li><strong>${name}</strong> <span class="pill ${state.running ? "up" : "muted"}">${state.running
+      ? `${days} ${days === 1 ? "day" : "days"} left` : days === 1 ? "Tomorrow" : `In ${days} days`}</span>
+      <div class="muted">${state.running ? `On until ${riftDate(state.last)}` : `Starts ${riftDate(state.from)}`}</div>
+    </li>`;
+  })}</ul><a href="/events">The events and your progress</a></div>`;
+}
+
 /** How many releases and board items the home page shows. */
 const HOME_RELEASES = 3;
 const HOME_ISSUES = 5;
 
-/** The front page for a signed-in player: the server, the newest releases and the board's latest activity. */
+/**
+ * The front page for a signed-in player: the server, the calendar events, the newest releases and the board's latest
+ * activity.
+ */
 export function homePage(serverName: string, userid: string, servers: ServerState[], online: OnlineCharacter[],
-  updates: Updates, issues: Issue[], events: { name: string; last: Date }[]) {
+  updates: Updates, issues: Issue[], events: { name: string; state: EventState }[], now: number) {
   const active = issues.filter((issue) => !isClosed(issue.status)).slice(0, HOME_ISSUES);
   return html`<div class="home">${banner(html`Welcome back, <span>${userid}</span>`,
     html`<p class="tagline">${serverName} — A classic Ragnarok Online experience, reimagined.</p>`)}
-  ${events.map((event) => html`<div class="card"><p><strong>${event.name}</strong> is on until ${riftDate(event.last)}.
-    <a href="/events">See the event and where your characters stand</a>.</p></div>`)}
-  ${serverCard(servers, online)}
+  <div class="with-rail"><div>
   <div class="grid">
     ${tile("/paragon", "Paragon", "Your characters' Paragon levels, XP and board.", "paragon")}
     ${tile("/hunt", "Hunt planner", "Where every unique, set piece and card drops.", "hunt")}
@@ -622,7 +642,8 @@ export function homePage(serverName: string, userid: string, servers: ServerStat
       <h2 style="margin-right: auto;">Board activity</h2><a href="/board">The whole board</a>
     </div>
     ${active.length ? issueList(active) : html`<p class="muted">Nothing open on the board.</p>`}
-  </div></div>`;
+  </div></div>
+  <aside class="rail">${serverCard(servers, online)}${eventsCard(events, now)}</aside></div></div>`;
 }
 
 function releaseList(released: Updates["released"]) {

@@ -19,7 +19,7 @@ import {
 } from "./craftingViews.ts";
 import type { ActRespawn, ActsData } from "./acts.ts";
 import { actsPage, listedRespawns } from "./actsViews.ts";
-import { CALENDAR, eventState, runningEvents, type EventsData } from "./events.ts";
+import { CALENDAR, calendarEvents, eventState, type EventsData } from "./events.ts";
 import { eventsPage } from "./eventsViews.ts";
 import type { AdventureData } from "./adventures.ts";
 import { searchByName, type Database, type DbMonster } from "./database.ts";
@@ -209,7 +209,7 @@ export function createApp(options: AppOptions): Hono<Env> {
     if (!account) return page(c, "Welcome", welcomePage(serverName, servers, online.length));
     const [updates, issues] = await Promise.all([readUpdates(), store.listIssues()]);
     return page(c, "Home", homePage(serverName, account.userid, servers, online, updates, issues,
-      runningEvents(events, now())));
+      calendarEvents(events, now()), now()));
   });
 
   app.get("/hunt", (c) => {
