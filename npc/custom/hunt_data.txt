@@ -102,10 +102,10 @@ OnInit:
 		61459, 61460, 61461, 61462, 61463, 61464, 61465, 61466, 61467, 61468, 61469, 61470, 61471, 61472,
 		61473, 61474, 61475, 61476, 61477, 61478, 61479, 61480, 61481, 61482, 61483, 61484, 61485, 61486,
 		61487, 61488, 61489, 61490, 61491, 61492, 61493, 61494, 61495, 61496, 61497, 61498, 61499, 61500,
-		62001, 62002, 62003, 62004, 62005, 62006, 62007, 62008, 62009, 62010, 62011, 62012, 62013, 62014,
-		62015, 62016, 62017, 62018, 62019, 62020, 62021, 62022, 62023, 62024, 62025, 62026, 62027, 62028,
-		62029, 62030, 62031, 62032, 62033, 62034, 62035, 62036, 62037, 62038, 62039, 62040, 62041, 62042,
-		62043, 62044, 62045, 62046;
+		61501, 61502, 62001, 62002, 62003, 62004, 62005, 62006, 62007, 62008, 62009, 62010, 62011, 62012,
+		62013, 62014, 62015, 62016, 62017, 62018, 62019, 62020, 62021, 62022, 62023, 62024, 62025, 62026,
+		62027, 62028, 62029, 62030, 62031, 62032, 62033, 62034, 62035, 62036, 62037, 62038, 62039, 62040,
+		62041, 62042, 62043, 62044, 62045, 62046;
 	setarray $@HuntName$,
 		"Poring Card",
 		"Fabre Card",
@@ -1423,6 +1423,8 @@ OnInit:
 		"Litany Vestment",
 		"Abbot's Rosary",
 		"Tolling Bell",
+		"Forager's Harness",
+		"Bondkeeper's Locket",
 		"Wanderer's Hat",
 		"Wanderer's Hood",
 		"Wanderer's Shoes",
@@ -4796,58 +4798,58 @@ OnInit:
 		"Also in the Cash Shop for 250 Marks.";
 	setarray $@Hunt_61173$,
 		"Tier 2 Veteran unique",
-		"Embalmer, 20%, in Embalmer's Crypt (Act 2, power 935).";
+		"Embalmer, 5%, in Embalmer's Crypt (Act 2, power 935).";
 	setarray $@Hunt_61174$,
 		"Tier 3 Heroic unique",
-		"Hive Mother, 20%, in The Burrow F2 (Act 2, power 836).";
+		"Hive Mother, 5%, in The Burrow F2 (Act 2, power 836).";
 	setarray $@Hunt_61175$,
 		"Tier 3 Heroic unique",
-		"Sun King, 25%, in Sun King's Sanctum (Act 2, power 1015).";
+		"Sun King, 8%, in Sun King's Sanctum (Act 2, power 1015).";
 	setarray $@Hunt_61176$,
 		"Tier 1 Wayfarer unique",
-		"Pack Leader, 20%, in Wolfrun Hills (Act 1, power 398).";
+		"Pack Leader, 5%, in Wolfrun Hills (Act 1, power 398).";
 	setarray $@Hunt_61177$,
 		"Tier 1 Wayfarer unique",
 		"Hill Wolf, 0.06%, in Wolfrun Hills (Act 1, power 398).";
 	setarray $@Hunt_61178$,
 		"Tier 2 Veteran unique",
-		"Moonlit Lady, 20%, in Moonlit Hollows F4 (Act 1, power 679).";
+		"Moonlit Lady, 8%, in Moonlit Hollows F4 (Act 1, power 679).";
 	setarray $@Hunt_61179$,
 		"Tier 4 Legendary unique",
-		"Rotheart, 20%, in The Rootdeep F2 (Act 3, power 980).";
+		"Rotheart, 5%, in The Rootdeep F2 (Act 3, power 980).";
 	setarray $@Hunt_61180$,
 		"Tier 4 Legendary unique",
-		"Chief Ironhide, 20%, in Deep Jungle (Act 3, power 952).";
+		"Chief Ironhide, 5%, in Deep Jungle (Act 3, power 952).";
 	setarray $@Hunt_61181$,
 		"Tier 4 Legendary unique",
-		"Captain Saltbones, 20%, in Smugglers' Cove (Act 3, power 1131).";
+		"Captain Saltbones, 5%, in Smugglers' Cove (Act 3, power 1131).";
 	setarray $@Hunt_61182$,
 		"Tier 4 Legendary unique",
-		"Drowned Tyrant, 25%, in Tyrant's Throne (Act 3, power 1221).";
+		"Drowned Tyrant, 8%, in Tyrant's Throne (Act 3, power 1221).";
 	setarray $@Hunt_61183$,
 		"Tier 4 Legendary unique",
-		"Headless Rider, 20%, in Gallows Heath (Act 4, power 1564).";
+		"Headless Rider, 5%, in Gallows Heath (Act 4, power 1564).";
 	setarray $@Hunt_61184$,
 		"Tier 4 Legendary unique",
-		"Ash Bishop, 20%, in Ashen Cathedral F2 (Act 4, power 1637).";
+		"Ash Bishop, 5%, in Ashen Cathedral F2 (Act 4, power 1637).";
 	setarray $@Hunt_61185$,
 		"Tier 4 Legendary unique",
-		"Emberlord, 20%, in Burning Deep F2 (Act 4, power 1943).";
+		"Emberlord, 5%, in Burning Deep F2 (Act 4, power 1943).";
 	setarray $@Hunt_61186$,
 		"Tier 4 Legendary unique",
-		"Pale King, 25%, in Pale Throne (Act 4, power 2003).";
+		"Pale King, 8%, in Pale Throne (Act 4, power 2003).";
 	setarray $@Hunt_61187$,
 		"Tier 4 Legendary unique",
-		"Stormwing, 20%, in Cloudbreak Ridge (Act 5, power 1837).";
+		"Stormwing, 5%, in Cloudbreak Ridge (Act 5, power 1837).";
 	setarray $@Hunt_61188$,
 		"Tier 4 Legendary unique",
-		"Rimefang, 20%, in Rimeholt F3 (Act 5, power 2081).";
+		"Rimefang, 5%, in Rimeholt F3 (Act 5, power 2081).";
 	setarray $@Hunt_61189$,
 		"Tier 4 Legendary unique",
-		"Elder Wyrm, 20%, in Wyrm's Roost F2 (Act 5, power 2121).";
+		"Elder Wyrm, 5%, in Wyrm's Roost F2 (Act 5, power 2121).";
 	setarray $@Hunt_61190$,
 		"Tier 4 Legendary unique",
-		"Valkyrie Queen, 25%, in Hall of the Slain (Act 5, power 2475).";
+		"Valkyrie Queen, 8%, in Hall of the Slain (Act 5, power 2475).";
 	setarray $@Hunt_61191$,
 		"Tier 3 Heroic unique",
 		"Krampus, 10%, in Toy Factory F2 (power 922).";
@@ -4938,10 +4940,10 @@ OnInit:
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61209$,
 		"Tier 2 Veteran unique",
-		"Headless Horseman, 10%, in Haunted Woods (Act 1, power 487).";
+		"Headless Horseman, 3%, in Haunted Woods (Act 1, power 487).";
 	setarray $@Hunt_61210$,
 		"Tier 2 Veteran unique",
-		"Hollow King, 10%, in Haunted Woods (Act 1, power 487).";
+		"Hollow King, 8%, in Haunted Woods (Act 1, power 487).";
 	setarray $@Hunt_61211$,
 		"Tier 1 Wayfarer unique",
 		"Lost Woodsman, 0.1%, in Haunted Woods (Act 1, power 487).";
@@ -4987,7 +4989,7 @@ OnInit:
 		"Old Tusker, 1.4%, in Greenwood Road (Act 1, power 202).";
 	setarray $@Hunt_61225$,
 		"Tier 1 Wayfarer unique",
-		"Briar Matron, 10%, in Greenwood Road (Act 1, power 202).";
+		"Briar Matron, 3%, in Greenwood Road (Act 1, power 202).";
 	setarray $@Hunt_61226$,
 		"Tier 1 Wayfarer unique",
 		"Capspore, 0.1%, in Spore Hollow (Act 1, power 249).";
@@ -5005,7 +5007,7 @@ OnInit:
 		"Bloodwing, 1.4%, in Spore Hollow (Act 1, power 249).";
 	setarray $@Hunt_61231$,
 		"Tier 1 Wayfarer unique",
-		"Glowfly Queen, 10%, in Spore Hollow (Act 1, power 249).";
+		"Glowfly Queen, 3%, in Spore Hollow (Act 1, power 249).";
 	setarray $@Hunt_61232$,
 		"Tier 1 Wayfarer unique",
 		"Brood Soldier, 0.1%, in Rotwood Den (Act 1, power 307).";
@@ -5023,7 +5025,7 @@ OnInit:
 		"Delver Foreman, 1.4%, in Rotwood Den (Act 1, power 307).";
 	setarray $@Hunt_61237$,
 		"Tier 1 Wayfarer unique",
-		"Brood Queen, 10%, in Rotwood Den (Act 1, power 307).";
+		"Brood Queen, 3%, in Rotwood Den (Act 1, power 307).";
 	setarray $@Hunt_61238$,
 		"Tier 1 Wayfarer unique",
 		"Cairn Golem, 0.1%, in Wolfrun Hills (Act 1, power 398).";
@@ -5086,7 +5088,7 @@ OnInit:
 		"Moon Hermit, 1.4%, in Moonlit Hollows F3 (Act 1, power 546).";
 	setarray $@Hunt_61253$,
 		"Tier 2 Veteran unique",
-		"Crypt Warden, 10%, in Moonlit Hollows F3 (Act 1, power 546).";
+		"Crypt Warden, 3%, in Moonlit Hollows F3 (Act 1, power 546).";
 	setarray $@Hunt_61254$,
 		"Tier 2 Veteran unique",
 		"Dune Crawler, 0.1%, in Sunscorch Flats (Act 2, power 631).";
@@ -5104,7 +5106,7 @@ OnInit:
 		"Gilded Scarab, 2%, in Sunscorch Flats (Act 2, power 631).";
 	setarray $@Hunt_61259$,
 		"Tier 2 Veteran unique",
-		"Dune Wyrm, 10%, in Sunscorch Flats (Act 2, power 631).";
+		"Dune Wyrm, 3%, in Sunscorch Flats (Act 2, power 631).";
 	setarray $@Hunt_61260$,
 		"Tier 2 Veteran unique",
 		"Embalmer's Acolyte, 0.1%, in Embalmer's Crypt (Act 2, power 935).";
@@ -5146,7 +5148,7 @@ OnInit:
 		"Chirring Elder, 2%, in Chittering Canyon (Act 2, power 714).";
 	setarray $@Hunt_61273$,
 		"Tier 2 Veteran unique",
-		"Canyon Chimera, 10%, in Chittering Canyon (Act 2, power 714).";
+		"Canyon Chimera, 3%, in Chittering Canyon (Act 2, power 714).";
 	setarray $@Hunt_61274$,
 		"Tier 2 Veteran unique",
 		"Burrow Roller, 0.1%, in The Burrow F1 (Act 2, power 836), The Burrow F2 (Act 2, power 836).";
@@ -5188,7 +5190,7 @@ OnInit:
 		"Tempest Drake, 2%, in Windswept Wastes (Act 2, power 770).";
 	setarray $@Hunt_61287$,
 		"Tier 3 Heroic unique",
-		"Gale Serpent, 10%, in Windswept Wastes (Act 2, power 770).";
+		"Gale Serpent, 3%, in Windswept Wastes (Act 2, power 770).";
 	setarray $@Hunt_61288$,
 		"Tier 3 Heroic unique",
 		"Mire Toad, 0.1%, in Mirage Oasis (Act 2, power 789).";
@@ -5230,7 +5232,7 @@ OnInit:
 		"Tomb Hierophant, 2%, in Valley of Kings (Act 2, power 814).";
 	setarray $@Hunt_61301$,
 		"Tier 3 Heroic unique",
-		"Pharaoh's Shade, 10%, in Valley of Kings (Act 2, power 814).";
+		"Pharaoh's Shade, 3%, in Valley of Kings (Act 2, power 814).";
 	setarray $@Hunt_61302$,
 		"Tier 3 Heroic unique",
 		"Cinder Scorpion, 0.1%, in Sun King's Descent F1 (Act 2, power 739), Sun King's Descent F2 (Act 2, power 842).";
@@ -5830,6 +5832,16 @@ OnInit:
 	setarray $@Hunt_61500$,
 		"Tier 4 Legendary unique",
 		"The Spirit of the Abbey leaves it only in an Empowered run of the Fallen Monastery: 1% of the time at Tier 1, up to 3% at Tier 5.";
+	setarray $@Hunt_61501$,
+		"Tier 2 Veteran unique",
+		"Any monster of level 30 to 60.",
+		"Easiest: Memory Rift: Geffen Field 10 (Act 1, power 470), Memory Rift: Payon Cave F3 (Act 1, power 540), Moonlit Hollows F3 (Act 1, power 546).",
+		"Also in the Cash Shop for 200 Marks.";
+	setarray $@Hunt_61502$,
+		"Tier 3 Heroic unique",
+		"Any monster of level 45 to 80.",
+		"Easiest: Sun King's Descent F1 (Act 2, power 739), Memory Rift: West Orc Village (Act 2, power 760), Memory Rift: Kiel Hyre's Academy (Act 2, power 788).",
+		"Also in the Cash Shop for 275 Marks.";
 	setarray $@Hunt_62001$,
 		"Tier 1 Wayfarer set piece",
 		"Any monster of level 1 to 40.",

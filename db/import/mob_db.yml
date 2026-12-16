@@ -1203,7 +1203,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Moonlit_Ladys_Veil
-        Rate: 2000
+        Rate: 800
   # The Pack Leader (npc/custom/act1.txt and act1_quests.txt): the Vagabond Wolf made fit for one player in the middle
   # of the act. It has about half the HP, comes with four Hill Wolves and howls for two more at half HP, and never
   # teleports away or keeps refilling its pack (mob_skill_db.txt).
@@ -1256,7 +1256,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Ulles_Cap
-        Rate: 2000
+        Rate: 500
   # Act 1's side quests (npc/custom/act1_side.txt). The Den Thief, a Smokie that stole the Salvager's tools, hides in
   # the Rotwood Den with three more Smokies. The Grave Warden, a Wraith scaled down to the Haunted Woods, ends the
   # ward fire's last wave. Both are fights for one player at the quests' levels.
@@ -2168,7 +2168,7 @@ Body:
     Class: Boss
     Drops:
       - Item: Embalmers_Wrappings
-        Rate: 2000
+        Rate: 500
       - Item: Rotten_Bandage
         Rate: 5000
       - Item: Elunium
@@ -2215,7 +2215,7 @@ Body:
     Class: Boss
     Drops:
       - Item: Hive_Mothers_Carapace
-        Rate: 2000
+        Rate: 500
       - Item: Elunium
         Rate: 1500
       - Item: Oridecon
@@ -2309,7 +2309,7 @@ Body:
         Rate: 2000
     Drops:
       - Item: Sun_Kings_Crown
-        Rate: 2500
+        Rate: 800
       - Item: Elunium
         Rate: 3000
       - Item: Oridecon
@@ -3447,7 +3447,7 @@ Body:
     Class: Boss
     Drops:
       - Item: Rothearts_Bark
-        Rate: 2000
+        Rate: 500
       - Item: Elunium
         Rate: 2000
       - Item: Oridecon
@@ -3491,7 +3491,7 @@ Body:
     Class: Boss
     Drops:
       - Item: Ironhides_War_Mask
-        Rate: 2000
+        Rate: 500
       - Item: Elunium
         Rate: 2000
       - Item: Oridecon
@@ -3535,7 +3535,7 @@ Body:
     Class: Boss
     Drops:
       - Item: Saltbones_Cutlass
-        Rate: 2000
+        Rate: 500
       - Item: Elunium
         Rate: 2500
       - Item: Oridecon
@@ -3584,7 +3584,7 @@ Body:
         Rate: 3000
     Drops:
       - Item: Drowned_Tyrants_Shell
-        Rate: 2500
+        Rate: 800
       - Item: Elunium
         Rate: 3500
       - Item: Oridecon
@@ -4046,7 +4046,7 @@ Body:
     Class: Boss
     Drops:
       - Item: Headless_Riders_Mantle
-        Rate: 2000
+        Rate: 500
       - Item: Elunium
         Rate: 2000
       - Item: Oridecon
@@ -4087,7 +4087,7 @@ Body:
     Class: Boss
     Drops:
       - Item: Ash_Bishops_Crozier
-        Rate: 2000
+        Rate: 500
       - Item: Elunium
         Rate: 2000
       - Item: Oridecon
@@ -4128,7 +4128,7 @@ Body:
     Class: Boss
     Drops:
       - Item: Emberlords_Heart
-        Rate: 2000
+        Rate: 500
       - Item: Elunium
         Rate: 2500
       - Item: Oridecon
@@ -4177,7 +4177,7 @@ Body:
         Rate: 3000
     Drops:
       - Item: Pale_Kings_Reaper
-        Rate: 2500
+        Rate: 800
       - Item: Elunium
         Rate: 3500
       - Item: Oridecon
@@ -5107,7 +5107,7 @@ Body:
     Class: Boss
     Drops:
       - Item: Stormwings_Plume
-        Rate: 2000
+        Rate: 500
       - Item: Elunium
         Rate: 2500
       - Item: Oridecon
@@ -5148,7 +5148,7 @@ Body:
     Class: Boss
     Drops:
       - Item: Rimefangs_Pelt
-        Rate: 2000
+        Rate: 500
       - Item: Elunium
         Rate: 3000
       - Item: Oridecon
@@ -5189,7 +5189,7 @@ Body:
     Class: Boss
     Drops:
       - Item: Elder_Wyrms_Scale
-        Rate: 2000
+        Rate: 500
       - Item: Elunium
         Rate: 3000
       - Item: Oridecon
@@ -5238,7 +5238,7 @@ Body:
         Rate: 4000
     Drops:
       - Item: Valkyrie_Queens_Brand
-        Rate: 2500
+        Rate: 800
       - Item: Elunium
         Rate: 4000
       - Item: Oridecon
@@ -6065,7 +6065,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Wardens_Shroud
-        Rate: 1000
+        Rate: 300
   # Expedition recruits who want a duel first (npc/custom/expedition_recruits.txt), one for each class, looking like a
   # player of it (mob_avail.yml). The script sets the level, HP, attack, defense and stats from the map's strongest
   # monster when it spawns one, so they're left out here. They give no experience and drop nothing.
@@ -6928,7 +6928,7 @@ Body:
       NoRandomWalk: true
     Drops:
       - Item: Horsemans_Lantern
-        Rate: 1000
+        Rate: 300
       - Item: Ectoplasm
         Rate: 3000
       - Item: Cursed_Bark
@@ -6978,7 +6978,7 @@ Body:
         Rate: 3000
     Drops:
       - Item: Hollow_Kings_Crown
-        Rate: 1000
+        Rate: 800
       - Item: Hollow_Crown_Shard
         Rate: 10000
       - Item: Hollow_Crown_Shard
@@ -7731,7 +7731,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Matrons_Silk_Shawl
-        Rate: 1000
+        Rate: 300
   # Spore Hollow (npc/custom/act1.txt): its own monsters for levels 12 to 18, with looks that fit a damp,
   # fungal forest (mob_avail.yml), with behaviors (mob_skill_db.txt, mob_chat_db.yml) and their own cards.
   # The official monsters they replace live on in Act 1's Memory Rift.
@@ -8296,7 +8296,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Glowsilk_Robe
-        Rate: 1000
+        Rate: 300
   # Rotwood Den (npc/custom/act1.txt): its own monsters for levels 15 to 20, an ant brood nesting in a cave of
   # rotting roots among dead miners and scavengers, with their looks (mob_avail.yml), behaviors (mob_skill_db.txt) and
   # their own cards.
@@ -8803,7 +8803,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Brood_Queens_Carapace
-        Rate: 1000
+        Rate: 300
   # Wolfrun Hills (npc/custom/act1.txt): its own monsters for levels 18 to 24, the beasts of the rocky hills and the
   # poachers who hunt them (mob_avail.yml, mob_skill_db.txt), each with its own card. The official monsters they
   # replace live on in Act 1's Memory Rift.
@@ -9772,7 +9772,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Wyrmscale_Mail
-        Rate: 1000
+        Rate: 300
   # The Embalmer's Crypt (npc/custom/act2.txt): its own monsters for levels 35 to 39, the Embalmer's acolytes
   # and priests and the beasts that guard the tombs (mob_avail.yml, mob_skill_db.txt), each with its own card.
   # They spawn beside the retuned Crypt Mummy, Bound Servant and Crypt Ghoul.
@@ -10590,7 +10590,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Chimera_Mane_Manteau
-        Rate: 1000
+        Rate: 300
   # The Burrow (npc/custom/act2.txt): its own monsters for levels 43 to 48, the hive's insects
   # (mob_avail.yml, mob_skill_db.txt), each with its own card.
   - Id: 31201
@@ -11555,7 +11555,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Gale_Serpents_Crown
-        Rate: 1000
+        Rate: 300
   # The Mirage Oasis (npc/custom/act2.txt): its own monsters for levels 45 to 50, the creatures of its
   # pools and reeds (mob_avail.yml, mob_skill_db.txt), each with its own card.
   - Id: 31221
@@ -12567,7 +12567,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Pharaohs_Diadem
-        Rate: 1000
+        Rate: 300
   # The Sun King's Descent (npc/custom/act2.txt): its own monsters for levels 49 to 54, the fire that
   # guards the way down to the Sun King (mob_avail.yml, mob_skill_db.txt), each with its own card.
   - Id: 31242

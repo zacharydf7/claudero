@@ -34731,7 +34731,7 @@
     {
      "name": "Embalmer",
      "level": 40,
-     "chance": 20.0,
+     "chance": 5.0,
      "boss": true,
      "places": [
       {
@@ -34754,7 +34754,7 @@
     {
      "name": "Hive Mother",
      "level": 48,
-     "chance": 20.0,
+     "chance": 5.0,
      "boss": true,
      "places": [
       {
@@ -34777,7 +34777,7 @@
     {
      "name": "Sun King",
      "level": 56,
-     "chance": 25.0,
+     "chance": 8.0,
      "boss": true,
      "places": [
       {
@@ -34800,7 +34800,7 @@
     {
      "name": "Pack Leader",
      "level": 24,
-     "chance": 20.0,
+     "chance": 5.0,
      "boss": true,
      "places": [
       {
@@ -34846,7 +34846,7 @@
     {
      "name": "Moonlit Lady",
      "level": 36,
-     "chance": 20.0,
+     "chance": 8.0,
      "boss": true,
      "places": [
       {
@@ -34869,7 +34869,7 @@
     {
      "name": "Rotheart",
      "level": 63,
-     "chance": 20.0,
+     "chance": 5.0,
      "boss": true,
      "places": [
       {
@@ -34892,7 +34892,7 @@
     {
      "name": "Chief Ironhide",
      "level": 63,
-     "chance": 20.0,
+     "chance": 5.0,
      "boss": true,
      "places": [
       {
@@ -34915,7 +34915,7 @@
     {
      "name": "Captain Saltbones",
      "level": 68,
-     "chance": 20.0,
+     "chance": 5.0,
      "boss": true,
      "places": [
       {
@@ -34938,7 +34938,7 @@
     {
      "name": "Drowned Tyrant",
      "level": 72,
-     "chance": 25.0,
+     "chance": 8.0,
      "boss": true,
      "places": [
       {
@@ -34961,7 +34961,7 @@
     {
      "name": "Headless Rider",
      "level": 77,
-     "chance": 20.0,
+     "chance": 5.0,
      "boss": true,
      "places": [
       {
@@ -34984,7 +34984,7 @@
     {
      "name": "Ash Bishop",
      "level": 80,
-     "chance": 20.0,
+     "chance": 5.0,
      "boss": true,
      "places": [
       {
@@ -35007,7 +35007,7 @@
     {
      "name": "Emberlord",
      "level": 84,
-     "chance": 20.0,
+     "chance": 5.0,
      "boss": true,
      "places": [
       {
@@ -35030,7 +35030,7 @@
     {
      "name": "Pale King",
      "level": 87,
-     "chance": 25.0,
+     "chance": 8.0,
      "boss": true,
      "places": [
       {
@@ -35053,7 +35053,7 @@
     {
      "name": "Stormwing",
      "level": 90,
-     "chance": 20.0,
+     "chance": 5.0,
      "boss": true,
      "places": [
       {
@@ -35076,7 +35076,7 @@
     {
      "name": "Rimefang",
      "level": 93,
-     "chance": 20.0,
+     "chance": 5.0,
      "boss": true,
      "places": [
       {
@@ -35099,7 +35099,7 @@
     {
      "name": "Elder Wyrm",
      "level": 95,
-     "chance": 20.0,
+     "chance": 5.0,
      "boss": true,
      "places": [
       {
@@ -35122,7 +35122,7 @@
     {
      "name": "Valkyrie Queen",
      "level": 99,
-     "chance": 25.0,
+     "chance": 8.0,
      "boss": true,
      "places": [
       {
@@ -36222,7 +36222,7 @@
     {
      "name": "Headless Horseman",
      "level": 30,
-     "chance": 10.0,
+     "chance": 3.0,
      "boss": true,
      "places": [
       {
@@ -36245,7 +36245,7 @@
     {
      "name": "Hollow King",
      "level": 38,
-     "chance": 10.0,
+     "chance": 8.0,
      "boss": true,
      "places": [
       {
@@ -36573,7 +36573,7 @@
     {
      "name": "Briar Matron",
      "level": 16,
-     "chance": 10.0,
+     "chance": 3.0,
      "boss": true,
      "places": [
       {
@@ -36711,7 +36711,7 @@
     {
      "name": "Glowfly Queen",
      "level": 20,
-     "chance": 10.0,
+     "chance": 3.0,
      "boss": true,
      "places": [
       {
@@ -36849,7 +36849,7 @@
     {
      "name": "Brood Queen",
      "level": 22,
-     "chance": 10.0,
+     "chance": 3.0,
      "boss": true,
      "places": [
       {
@@ -37508,7 +37508,7 @@
     {
      "name": "Crypt Warden",
      "level": 34,
-     "chance": 10.0,
+     "chance": 3.0,
      "boss": true,
      "places": [
       {
@@ -37646,7 +37646,7 @@
     {
      "name": "Dune Wyrm",
      "level": 40,
-     "chance": 10.0,
+     "chance": 3.0,
      "boss": true,
      "places": [
       {
@@ -37968,7 +37968,7 @@
     {
      "name": "Canyon Chimera",
      "level": 44,
-     "chance": 10.0,
+     "chance": 3.0,
      "boss": true,
      "places": [
       {
@@ -38302,7 +38302,7 @@
     {
      "name": "Gale Serpent",
      "level": 47,
-     "chance": 10.0,
+     "chance": 3.0,
      "boss": true,
      "places": [
       {
@@ -38624,7 +38624,7 @@
     {
      "name": "Pharaoh's Shade",
      "level": 52,
-     "chance": 10.0,
+     "chance": 3.0,
      "boss": true,
      "places": [
       {
@@ -43339,6 +43339,130 @@
      "power": null
     }
    }
+  },
+  {
+   "id": 61501,
+   "name": "Forager's Harness",
+   "kind": "unique",
+   "tier": 2,
+   "roll": {
+    "low": 30,
+    "high": 60,
+    "places": [
+     {
+      "map": "a1_rift097",
+      "name": "Memory Rift: Geffen Field 10",
+      "act": 1,
+      "power": 470
+     },
+     {
+      "map": "a1_rift092",
+      "name": "Memory Rift: Payon Cave F3",
+      "act": 1,
+      "power": 540
+     },
+     {
+      "map": "a1_dun03",
+      "name": "Moonlit Hollows F3",
+      "act": 1,
+      "power": 546
+     },
+     {
+      "map": "a1_rift114",
+      "name": "Memory Rift: Hoomga Jungle",
+      "act": 1,
+      "power": 571
+     },
+     {
+      "map": "a2_fild01",
+      "name": "Sunscorch Flats",
+      "act": 2,
+      "power": 631
+     },
+     {
+      "map": "a1_rift100",
+      "name": "Memory Rift: Geffen Field 8",
+      "act": 1,
+      "power": 639
+     },
+     {
+      "map": "a1_rift122",
+      "name": "Memory Rift: Kordt Forest",
+      "act": 1,
+      "power": 639
+     },
+     {
+      "map": "a2_rift009",
+      "name": "Memory Rift: Ancient Shrine Maze",
+      "act": 2,
+      "power": 658
+     }
+    ],
+    "total": 130
+   },
+   "marks": 200
+  },
+  {
+   "id": 61502,
+   "name": "Bondkeeper's Locket",
+   "kind": "unique",
+   "tier": 3,
+   "roll": {
+    "low": 45,
+    "high": 80,
+    "places": [
+     {
+      "map": "a2_dun01",
+      "name": "Sun King's Descent F1",
+      "act": 2,
+      "power": 739
+     },
+     {
+      "map": "a2_rift040",
+      "name": "Memory Rift: West Orc Village",
+      "act": 2,
+      "power": 760
+     },
+     {
+      "map": "a2_rift022",
+      "name": "Memory Rift: Kiel Hyre's Academy",
+      "act": 2,
+      "power": 788
+     },
+     {
+      "map": "a2_fild04",
+      "name": "Mirage Oasis",
+      "act": 2,
+      "power": 789
+     },
+     {
+      "map": "a2_fild05",
+      "name": "Valley of Kings",
+      "act": 2,
+      "power": 814
+     },
+     {
+      "map": "a2_rift051",
+      "name": "Memory Rift: Einbroch Field 1",
+      "act": 2,
+      "power": 832
+     },
+     {
+      "map": "a2_rift032",
+      "name": "Memory Rift: Battle Field in the Underground Forest",
+      "act": 2,
+      "power": 835
+     },
+     {
+      "map": "a2_hive02",
+      "name": "The Burrow F2",
+      "act": 2,
+      "power": 836
+     }
+    ],
+    "total": 147
+   },
+   "marks": 275
   },
   {
    "id": 62001,
