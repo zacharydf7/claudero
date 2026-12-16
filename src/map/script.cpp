@@ -14905,7 +14905,7 @@ BUILDIN_FUNC(foilcard)
 	map_session_data* sd = map_id2sd(st->rid);
 
 	if (result != card && sd != nullptr)
-		mob_foil_announce(*sd, result);
+		mob_copy_announce(*sd, result, false);
 	script_pushint(st, result);
 	return SCRIPT_CMD_SUCCESS;
 }

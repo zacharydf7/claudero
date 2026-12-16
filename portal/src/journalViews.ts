@@ -1,6 +1,7 @@
 import { html, raw } from "hono/html";
 import {
-  cardBonusTexts, christmasBonuses, mvpCard, rankFrom, setCards, setStage, tradeCards, tradeOffer, type AlbumData,
+  type AlbumCopy, cardBonusTexts, christmasBonuses, copyName, mvpCard, rankFrom, setCards, setStage, topRank, tradeCards,
+  tradeOffer, type AlbumData,
 } from "./album.ts";
 import type { Database, DbMonster } from "./database.ts";
 import { itemLink, monsterLink } from "./databaseViews.ts";
@@ -95,8 +96,10 @@ export const JOURNAL_STYLE = `
   @media (prefers-reduced-motion: reduce) { .foil::after { animation: none; background-position: 40% 0; } }
   .ribbon { position: absolute; top: .45rem; right: -1.7rem; padding: 0 1.8rem; transform: rotate(35deg);
     font-size: .6rem; font-weight: 700; color: #1d2433; background: linear-gradient(90deg, #7fd8ff, #f7a8ff); }
+  .elite { box-shadow: 0 0 0 2px #ff9a3c, 0 0 8px rgb(255 140 40 / 60%); }
+  .elite .ribbon { background: linear-gradient(90deg, #ffc46b, #ff7a45); }
   #binder-held:checked ~ * .sleeve:not(.held), #binder-missing:checked ~ * .sleeve.held,
-    #binder-foil:checked ~ * .sleeve:not(.foil) { opacity: .15; }
+    #binder-foil:checked ~ * .sleeve:not(.foil), #binder-elite:checked ~ * .sleeve:not(.elite) { opacity: .15; }
   .binder-card .art-frame { position: relative; max-width: 240px; margin: 0 auto .5rem; border-radius: 6px;
     overflow: hidden; }
   .binder-card .art-frame img { display: block; width: 100%; height: auto; }
@@ -398,8 +401,10 @@ export interface AlbumView {
   taken: (card: number) => number;
   /** The album's cards in the account's Kafra storage, by ID, with how many of each. */
   stored: Map<number, number>;
-  /** The foils of the album's cards in the account's Kafra storage, each with its card (#158). */
-  foils: Map<number, number>;
+  /** The foils and elite cards of the album's cards in the account's Kafra storage, by ID (#158). */
+  copies: Map<number, AlbumCopy>;
+  /** The album's cards that have an elite version, so can reach rank 5. */
+  elites: Set<number>;
   december: boolean;
   /** The account's latest album requests from this tab. */
   requests: WebRequest[];
@@ -425,7 +430,7 @@ function albumRequestText(database: Database, request: WebRequest) {
   if (request.kind === "AlbumRegister") return first ? `Register ${name(first)}` : "Register every new card";
   if (request.kind === "AlbumRank") return first ? `Rank up ${name(first)}` : "Rank up with every spare";
   if (request.kind === "AlbumTrade") return `Trade spares for ${name(first)}`;
-  return first === "rank3" ? "Salvage all spares of cards at rank 3 or 4" : `Salvage ${second} × ${name(first)}`;
+  return first === "rank3" ? "Salvage all spares of cards at rank 3 or higher" : `Salvage ${second} × ${name(first)}`;
 }
 
 /** What `count` spares would do for a card in the album: its rank now, and its rank after taking as many as it still
@@ -443,8 +448,9 @@ function albumSummary(album: AlbumView, database: Database) {
   const actSets = data.sets.map((set, s) => ({ set, s })).filter(({ set }) => set.act > 0);
   const acts = data.acts.filter((_, a) => actSets.every(({ set, s }) => set.act !== a + 1 || stages[s] >= 4));
   const atRank = (rank: number) => [...held].filter((card) => rankFrom(data, album.taken(card)) === rank).length;
-  const [rank3, rank4] = [atRank(3), atRank(4)];
-  const foilsReady = [...album.foils].filter(([, card]) => held.has(card) && rankFrom(data, album.taken(card)) === 3);
+  const [rank3, rank4, rank5] = [atRank(3), atRank(4), atRank(5)];
+  const copiesReady = [...album.copies].filter(([, { card, rank }]) => held.has(card)
+    && rankFrom(data, album.taken(card)) === rank - 1);
   const name = (card: number) => database.item.get(card)?.name ?? `Card ${card}`;
   const fresh = [...stored.keys()].filter((card) => !held.has(card));
   const ranking = [...stored].filter(([card]) => held.has(card)).map(([card, n]) => rankUp(album, card, n))
@@ -469,9 +475,9 @@ function albumSummary(album: AlbumView, database: Database) {
       ? `rank up ${cards(up)}${partway ? `, and bring ${partway} more partway to the next rank` : ""}`
       : `bring ${cards(partway)} partway to the next rank`}.
       ${albumButton({ action: "rank" }, "Use them", "Rank up with every spare", true)}</li>` : "",
-    foilsReady.length ? html`<li><strong>Rank 4:</strong> foils in your Kafra storage can take
-      ${cards(foilsReady.length)} from rank 3 to rank 4: ${foilsReady.map(([foil]) => name(foil)).sort().join(", ")}.
-      Each has its button under Foils below.</li>` : "",
+    copiesReady.length ? html`<li><strong>Ranks 4 and 5:</strong> foils and elite cards in your Kafra storage can
+      rank up ${cards(copiesReady.length)}: ${copiesReady.map(([copy]) => name(copy)).sort().join(", ")}. Each has its
+      button under Foils and elite cards below.</li>` : "",
     trades.length ? html`<li><strong>Trade:</strong> ${data.trade} spares from one set trade for any regular card of
       that set, and your Kafra storage has enough for ${trades.map(({ set, spares }) => `${set.name} (${spares})`)
         .join(", ")}: pick the card you want in that set's section below.</li>` : "",
@@ -490,6 +496,7 @@ function albumSummary(album: AlbumView, database: Database) {
       <div><strong>${acts.length} of ${data.acts.length}</strong> acts with every set full</div>
       <div><strong>${count(rank3)}</strong> card${rank3 === 1 ? "" : "s"} at rank 3</div>
       <div><strong>${count(rank4)}</strong> card${rank4 === 1 ? "" : "s"} at rank 4</div>
+      <div><strong>${count(rank5)}</strong> card${rank5 === 1 ? "" : "s"} at rank 5</div>
     </div>
     ${steps.length ? html`<h3>Next steps</h3><ul class="album-steps">${steps}</ul>` : ""}
     ${requestLog("Your album requests", album.requests, (request) => albumRequestText(database, request), album.online,
@@ -523,19 +530,20 @@ function albumStorage(album: AlbumView, database: Database) {
   };
   const topSpares = spares.filter(({ card }) => rankFrom(data, album.taken(card)) >= 3)
     .reduce((sum, { n }) => sum + n, 0);
-  // A foil works only on a card at rank 3 (0 when it isn't in the album); the rest say why not.
-  const foils = [...album.foils].map(([foil, card]) => ({ foil, card, item: database.item.get(foil),
+  // A copy works only on a card at the rank below the one it gives (0 when it isn't in the album); the rest say why not.
+  const copies = [...album.copies].map(([copy, { card, rank: to }]) => ({ copy, card, to, item: database.item.get(copy),
     rank: held.has(card) ? rankFrom(data, album.taken(card)) : 0 }))
     .sort((a, b) => (a.item?.name ?? "").localeCompare(b.item?.name ?? ""));
-  const foilNote = (rank: number) => (!rank ? "its card isn't in your album" : rank === 3 ? "rank 3 to 4"
-    : rank === 4 ? "its card is already at rank 4" : `its card is at rank ${rank}; rank 3 first`);
+  const copyNote = (rank: number, to: number) => (!rank ? "its card isn't in your album"
+    : rank === to - 1 ? `rank ${rank} to ${to}` : rank >= to ? `its card is already at rank ${rank}`
+    : `its card is at rank ${rank}; rank ${to - 1} first`);
   const newNote = (card: number, n: number) =>
     `${setName.get(card) ?? "no set"}${n > 1 ? `, ${n - 1} spare${n === 2 ? "" : "s"} once it's in` : ""}`;
   return html`<section class="card">
     <h2>Cards in Kafra storage</h2>
     <p class="muted">Only cards the album takes. A spare is a copy of a card your album already holds. Spares rank
       their card up to rank 3, trade ${data.trade} at a time for any regular card of their set, or break down into
-      Shard Dust. A foil copy then takes a rank 3 card to rank 4.</p>
+      Shard Dust. A foil copy then takes a rank 3 card to rank 4, and an elite copy a rank 4 card to rank 5.</p>
     <div class="stars-grid">
       <div><h3>New to your album (${fresh.length})</h3>${fresh.length ? html`<ul class="album-cards">${fresh.map(
         (entry) => line(entry, newNote(entry.card, entry.n), albumButton({ action: "register", card: entry.card },
@@ -545,13 +553,14 @@ function albumStorage(album: AlbumView, database: Database) {
           ? albumButton({ action: "rank", card: entry.card }, "Rank up", `Rank up ${name(entry)}`) : ""}
           ${salvage(entry)}`))}</ul>` : html`<p class="muted">None.</p>`}</div>
     </div>
-    ${foils.length ? html`<h3>Foils (${foils.length})</h3><ul class="album-cards">${foils.map(
-      ({ foil, card, item, rank }) => html`<li><span>${item ? itemLink(item) : `Card ${foil}`}</span><span>
-        <span class="muted">${foilNote(rank)}</span> ${rank === 3 ? albumButton({ action: "rank", card: foil },
-          "Rank up", `Rank up ${database.item.get(card)?.name ?? `Card ${card}`} with its foil`) : ""}</span></li>`)}
+    ${copies.length ? html`<h3>Foils and elite cards (${copies.length})</h3><ul class="album-cards">${copies.map(
+      ({ copy, card, to, item, rank }) => html`<li><span>${item ? itemLink(item) : `Card ${copy}`}</span><span>
+        <span class="muted">${copyNote(rank, to)}</span> ${rank === to - 1 ? albumButton({ action: "rank", card: copy },
+          "Rank up", `Rank up ${database.item.get(card)?.name ?? `Card ${card}`} with its ${copyName(to)}`) : ""}
+        </span></li>`)}
       </ul>` : ""}
     ${topSpares ? html`<p>${albumButton({ action: "salvage", card: "rank3" },
-      `Salvage all spares of cards at rank 3 or 4 (${topSpares})`, "", true)}</p>` : ""}
+      `Salvage all spares of cards at rank 3 or higher (${topSpares})`, "", true)}</p>` : ""}
   </section>`;
 }
 
@@ -642,7 +651,7 @@ function binderSpreads(data: AlbumData, database: Database): Spread[] {
 const BINDER_TABS: [number, string][] = [[1, "Act 1"], [2, "Act 2"], [3, "Act 3"], [4, "Act 4"], [5, "Act 5"],
   [0, "Christmas"], [6, "Other cards"]];
 const BINDER_FILTERS: [string, string][] = [["all", "All"], ["held", "Collected"], ["missing", "Missing"],
-  ["foil", "Foil"]];
+  ["foil", "Foil"], ["elite", "Elite"]];
 
 /** A card's sleeve: its art and name, and its rank as pips, or a silhouette of its art when the album lacks it. A
  * link to the card's panel, which the page's script loads in place. */
@@ -650,15 +659,15 @@ function binderSleeve(album: AlbumView, database: Database, card: number, boss: 
   const item = database.item.get(card);
   const name = item?.name ?? `Card ${card}`;
   const rank = album.held.has(card) ? rankFrom(album.data, album.taken(card)) : 0;
-  const ranks = album.data.rankSpares.length;
-  const classes = ["sleeve", rank ? "held" : "", boss ? "boss" : "", rank === ranks ? "foil" : "",
+  const ranks = topRank(album.data, album.elites, card);
+  const classes = ["sleeve", rank ? "held" : "", boss ? "boss" : "", rank >= 4 ? "foil" : "", rank === 5 ? "elite" : "",
     picked ? "picked" : ""].filter((c) => c);
   return html`<li><a class="${classes.join(" ")}" href="/journal?tab=album&card=${card}#binder" data-card="${card}">${
     item?.art ? html`<img src="/img/card/${item.art}.webp" alt="" width="150" height="200" loading="lazy">` : ""}<span
     class="sleeve-name">${name}</span>${rank ? html`<span class="pips" role="img" aria-label="rank ${rank}">${
     "●".repeat(rank)}${"○".repeat(ranks - rank)}</span>` : html`<span class="visually-hidden">, missing</span>`}${
     boss ? html`<span class="visually-hidden">, boss card</span>` : ""}${
-    rank === ranks ? html`<span class="ribbon">Foil</span>` : ""}</a></li>`;
+    rank >= 4 ? html`<span class="ribbon">${rank === 5 ? "Elite" : "Foil"}</span>` : ""}</a></li>`;
 }
 
 /** A spread: its heading with the arrows to the spread before and after it, and its two pages of sleeves. */
@@ -688,8 +697,8 @@ function binderSpread(album: AlbumView, database: Database, spreads: Spread[], i
 
 /**
  * The selected card's panel (#137): its art, set and rank, what it gives the album at each rank, where it drops, what
- * Kafra storage holds of it and its foil, and the buttons that register or rank it up. Empty `card` gives the hint
- * shown before one is picked.
+ * Kafra storage holds of it and its foil or elite card, and the buttons that register or rank it up. Empty `card`
+ * gives the hint shown before one is picked.
  */
 export function binderPanel(album: AlbumView, database: Database, card: number | null) {
   if (card === null) {
@@ -703,9 +712,12 @@ export function binderPanel(album: AlbumView, database: Database, card: number |
   const has = held.has(card);
   const taken = album.taken(card);
   const rank = has ? rankFrom(data, taken) : 0;
-  const top = data.rankSpares.length;
+  const top = topRank(data, album.elites, card);
   const n = stored.get(card) ?? 0;
-  const foil = [...album.foils].find(([, base]) => base === card)?.[0];
+  // Spares take a card to rank 3, then a foil and an elite card each take it a rank higher (F_AlbCopyRank).
+  const spareTop = 3;
+  const copy = [...album.copies].find(([, c]) => c.card === card && c.rank === rank + 1)?.[0];
+  const copyKind = copyName(rank + 1);
   const kind = set?.bosses.includes(card) ? "boss card" : mvpCard(data, card) ? "MVP card" : "";
   const where = [set ? `${set.name} set, ${set.act ? `Act ${set.act}` : "Christmas"}` : "In no set", kind,
     has ? `rank ${rank} of ${top}` : "missing"].filter((part) => part).join(" · ");
@@ -713,14 +725,15 @@ export function binderPanel(album: AlbumView, database: Database, card: number |
   const next = !has
     ? html`<p>${n ? `${copies(n)} in your Kafra storage.` : "None in your Kafra storage."}</p>${n
       ? albumButton({ action: "register", card, back: card }, "Register it", `Register ${name}`, true) : ""}`
-    : rank < top - 1
+    : rank < spareTop
       ? html`<p>${n ? `${n} ${n === 1 ? "spare" : "spares"} in your Kafra storage.`
         : "No spares in your Kafra storage."} Rank ${rank + 1} takes ${data.rankSpares[rank] - taken} more.</p>${n
         ? albumButton({ action: "rank", card, back: card }, "Rank up", `Rank up ${name}`, true) : ""}`
-      : rank === top - 1
-        ? html`<p>${foil ? "Its foil is in your Kafra storage." : `A foil copy takes it to rank ${top}.`}</p>${foil
-          ? albumButton({ action: "rank", card: foil, back: card }, "Rank up with the foil",
-            `Rank up ${name} with its foil`, true)
+      : rank < top
+        ? html`<p>${copy ? `Its ${copyKind} is in your Kafra storage.`
+          : `${copyKind === "foil" ? "A foil" : "An elite"} copy takes it to rank ${rank + 1}.`}</p>${copy
+          ? albumButton({ action: "rank", card: copy, back: card }, `Rank up with the ${copyKind}`,
+            `Rank up ${name} with its ${copyKind}`, true)
           : ""}`
         : html`<p>At rank ${top}, the highest.${n ? ` ${n} ${n === 1 ? "spare" : "spares"} in your Kafra storage, to
           trade or salvage in the List view.` : ""}</p>`;
@@ -729,14 +742,15 @@ export function binderPanel(album: AlbumView, database: Database, card: number |
     return monster ? [html`<li>${monsterLink(monster)} <span class="muted">${chance}%</span></li>`] : [];
   });
   return html`<div class="binder-card">
-    ${item?.art ? html`<div class="art-frame${rank === top ? " foil" : ""}"><img src="/img/card/${item.art}.webp" alt=""
+    ${item?.art ? html`<div class="art-frame${rank >= 4 ? " foil" : ""}${rank === 5 ? " elite" : ""}"><img
+      src="/img/card/${item.art}.webp" alt=""
       width="300" height="400"></div>` : ""}
     <h3>${item ? itemLink(item) : name}</h3>
     <p class="muted">${where}</p>
     <h4>Its album bonus</h4>
     <ol class="binder-ranks">${Array.from({ length: top }, (_, r) => html`<li${r + 1 === rank ? raw(' class="here"')
-      : ""}><strong>Rank ${r + 1}${r + 1 === top ? " (foil)" : ""}:</strong> ${cardBonusTexts(data, card, r + 1)
-      .join(", ")}</li>`)}</ol>
+      : ""}><strong>Rank ${r + 1}${r + 1 > spareTop ? ` (${copyName(r + 1)})` : ""}:</strong> ${
+      cardBonusTexts(data, card, r + 1).join(", ")}</li>`)}</ol>
     <h4>Dropped by</h4>
     ${drops.length ? html`<ul class="binder-drops">${drops}</ul>`
       : html`<p class="muted">No monster on the maps drops it.</p>`}

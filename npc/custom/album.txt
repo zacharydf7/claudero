@@ -14,8 +14,8 @@
 //= 3, raising its own bonus (album_bonuses.txt has each rank's values) and paying its Marks again; three spares from
 //= one set trade for any regular card of that set the player picks (#97; no boss, MVP or event cards); and any spare
 //= breaks down into Shard Dust ($@AlbCardDust). A foil copy (deploy/foils/build.py) then takes a rank 3 card to rank 4
-//= (#158), with the card's own numbers, not the foil's. #AlbSpare[<bit>] counts the spares each card has taken, and
-//= the foil one more.
+//= (#158), and an elite copy a rank 4 card to rank 5, with the card's own numbers, not the copy's. #AlbSpare[<bit>]
+//= counts the spares each card has taken, and the foil and the elite card one more each.
 //=
 //= The album is the account bit field #AlbC (31 cards a word, numbered by F_CardBit). F_AlbRecount works out the rest
 //= from it, at login and after each registration, so the counts follow the current sets and card list: #AlbN, each
@@ -38,8 +38,9 @@ a1_camp,82,146,3	script	Album Keeper	1_F_LIBRARYGIRL,{
 	while (true) {
 		mes "[Album Keeper]";
 		mes "Cards in your album: ^0000FF" + #AlbN + "^000000.";
-		switch (select("Register my cards:Rank up with spares:Rank 4 with a foil:Trade spares for a new card"
-			+ ":Salvage spare cards:The sets:Card bonuses:Other bonuses:How it works:Leave")) {
+		switch (select("Register my cards:Rank up with spares:Rank up with a foil or elite card"
+			+ ":Trade spares for a new card:Salvage spare cards:The sets:Card bonuses:Other bonuses:How it works"
+			+ ":Leave")) {
 		case 1:
 			callsub S_Register;
 			break;
@@ -47,7 +48,7 @@ a1_camp,82,146,3	script	Album Keeper	1_F_LIBRARYGIRL,{
 			callsub S_Rank;
 			break;
 		case 3:
-			callsub S_Foil;
+			callsub S_Copy;
 			break;
 		case 4:
 			callsub S_Exchange;
@@ -87,9 +88,10 @@ a1_camp,82,146,3	script	Album Keeper	1_F_LIBRARYGIRL,{
 			mes "Spare copies of a card your album holds aren't wasted.";
 			mes "A card takes " + $@AlbRankSpares[1] + ($@AlbRankSpares[1] == 1 ? " spare" : " spares")
 				+ " to reach rank 2 and " + ($@AlbRankSpares[2] - $@AlbRankSpares[1]) + " more to reach rank 3.";
-			mes "At rank 3, a foil copy of the card takes it to rank 4. Rank 4's bonus uses the card's own numbers, not"
-				+ " the foil's.";
-			mes "Each rank raises its bonus, and each spare or foil pays the card's Marks again.";
+			mes "At rank 3, a foil copy of the card takes it to rank 4, and at rank 4 an elite copy takes it to rank 5."
+				+ " Boss and MVP cards have no elite copy, so they stop at rank 4.";
+			mes "Ranks 4 and 5 take their bonuses from the card's own numbers, not the copy's.";
+			mes "Each rank raises its bonus, and each spare, foil or elite card pays the card's Marks again.";
 			mes $@AlbTrade + " spares from one set trade for any regular card of that set you pick, even one your album"
 				+ " already holds. Boss, MVP and event cards can't be had this way.";
 			mes "And any spare breaks down into Shard Dust, more for a boss or MVP card.";
@@ -175,27 +177,27 @@ S_Rank:
 	next;
 	return;
 
-// Takes the album's cards from rank 3 to rank 4 with a foil copy of each the player carries (#158). A favorite stays
-// out, as with spares.
-S_Foil:
+// Ranks up the album's cards with a foil or elite copy of each the player carries (#158): a foil takes a card from
+// rank 3 to rank 4, an elite card from rank 4 to rank 5. A favorite stays out, as with spares.
+S_Copy:
 	getinventorylist;
 	for (.@i = 0; .@i < @inventorylist_count; .@i++) {
 		.@id = @inventorylist_id[.@i];
-		.@base = originalitem(.@id);
-		if (.@base == .@id || !$@AlbCard[.@base] || @inventorylist_favorite[.@i] || inarray(.@ids[0], .@id) >= 0)
+		.@to = callfunc("F_AlbCopyRank", .@id);
+		if (!.@to || @inventorylist_favorite[.@i] || inarray(.@ids[0], .@id) >= 0)
 			continue;
-		if (callfunc("F_AlbRank", .@base) == 3)
+		if (callfunc("F_AlbRank", originalitem(.@id)) == .@to - 1)
 			.@ids[getarraysize(.@ids)] = .@id;
 	}
 	mes "[Album Keeper]";
 	if (!getarraysize(.@ids)) {
-		mes "You aren't carrying a foil of any card your album holds at rank 3.";
+		mes "You aren't carrying a foil of any card your album holds at rank 3, or an elite card of one at rank 4.";
 		next;
 		return;
 	}
-	mes "These foils can take cards in your album to rank 4:";
+	mes "These can take cards in your album up a rank:";
 	for (.@i = 0; .@i < getarraysize(.@ids); .@i++)
-		mes "- " + getitemname(.@ids[.@i]);
+		mes "- " + getitemname(.@ids[.@i]) + ", to rank " + callfunc("F_AlbCopyRank", .@ids[.@i]);
 	mes "Use them? I keep one of each.";
 	next;
 	if (select("Use them:Not now") == 2)
@@ -327,7 +329,7 @@ S_Exchange:
 	return;
 
 // Breaks spare cards the album already holds down into Shard Dust (#60): some copies of one card, or every spare of
-// the cards already at rank 3 or 4. A boss or MVP card pays more, as with Marks.
+// the cards already at rank 3 or higher. A boss or MVP card pays more, as with Marks.
 S_Salvage:
 	callsub S_Spares;
 	for (.@i = 0; .@i < getarraysize(@AlbSpare); .@i++)
@@ -344,7 +346,7 @@ S_Salvage:
 		if (callfunc("F_AlbRank", @AlbSpare[.@i]) >= 3)
 			.@full += @AlbSpareN[.@i] * .@each[.@i];
 	}
-	.@menu$[.@i] = "All spares of cards at rank 3 or 4" + (.@full ? " (" + .@full + " dust)" : "");
+	.@menu$[.@i] = "All spares of cards at rank 3 or higher" + (.@full ? " (" + .@full + " dust)" : "");
 	.@menu$[.@i + 1] = "Never mind";
 	mes "Which spares should I break down into Shard Dust?";
 	.@c = select(implode(.@menu$, ":")) - 1;
@@ -352,12 +354,12 @@ S_Salvage:
 		return;
 	if (.@c == getarraysize(@AlbSpare)) {
 		if (!.@full) {
-			mes "None of the cards you carry is at rank 3 or 4 yet.";
+			mes "None of the cards you carry is at rank 3 or higher yet.";
 			next;
 			return;
 		}
-		mes "Break down all your spares of cards at rank 3 or 4 for " + .@full + " Shard Dust? There's no getting them"
-			+ " back.";
+		mes "Break down all your spares of cards at rank 3 or higher for " + .@full + " Shard Dust? There's no getting"
+			+ " them back.";
 		next;
 		if (select("Break them down:Not now") == 2)
 			return;
@@ -605,9 +607,11 @@ OnInit:
 	$@AlbStep = 100;
 	// The most EXP, and the most Item Find, the cards' own bonuses give together (#53).
 	$@AlbBonCap = 25;
-	// The spares a card has taken by the time it reaches ranks 1, 2 and 3 (#60), and 4, the last being its foil copy
-	// (#158); and further down, the spares a trade takes.
-	setarray $@AlbRankSpares, 0, 1, 3, 4;
+	// The spares a card has taken by the time it reaches ranks 1, 2 and 3 (#60), then 4 and 5 with its foil and elite
+	// copies (#158); and further down, the spares a trade takes.
+	setarray $@AlbRankSpares, 0, 1, 3, 4, 5;
+	// What an elite card adds to its card's ID, in each card ID range (deploy/foils/build.py's ELITE).
+	setarray $@AlbEliteOffset, 80000, 53000;
 	setarray $@AlbCardDust, 15, 40;	// the Shard Dust a spare salvages for, and for a boss or MVP card
 	$@AlbTrade = 3;
 	end;
@@ -728,7 +732,8 @@ function	script	F_AlbHas	{
 	return (#AlbC[.@i / 31] & (1 << (.@i % 31))) != 0;
 }
 
-// A card's album rank, 1 to 4, from the spares it has taken (#60) and its foil copy (#158). getarg(0): its ID.
+// A card's album rank, 1 to 5, from the spares it has taken (#60) and its foil and elite copies (#158). getarg(0): its
+// ID.
 function	script	F_AlbRank	{
 	return callfunc("F_AlbRankAfter", getarg(0), 0);
 }
@@ -736,7 +741,18 @@ function	script	F_AlbRank	{
 // The rank a card would reach with more spares. getarg(0): its ID, getarg(1): the spares to add.
 function	script	F_AlbRankAfter	{
 	.@spares = #AlbSpare[callfunc("F_CardBit", getarg(0))] + getarg(1);
-	return 1 + (.@spares >= $@AlbRankSpares[1]) + (.@spares >= $@AlbRankSpares[2]) + (.@spares >= $@AlbRankSpares[3]);
+	return 1 + (.@spares >= $@AlbRankSpares[1]) + (.@spares >= $@AlbRankSpares[2]) + (.@spares >= $@AlbRankSpares[3])
+		+ (.@spares >= $@AlbRankSpares[4]);
+}
+
+// The rank a copy of an album card takes it to (#158): 4 for a foil, 5 for an elite card, and 0 for anything else.
+// getarg(0): its ID.
+function	script	F_AlbCopyRank	{
+	.@id = getarg(0);
+	.@card = originalitem(.@id);
+	if (.@card == .@id || !$@AlbCard[.@card])
+		return 0;
+	return 4 + (inarray($@AlbEliteOffset[0], .@id - .@card) >= 0);
 }
 
 // A card bonus's value at an album rank (album_bonuses.txt, #60). getarg(0): its index in $@AlbBonK, getarg(1): the
@@ -744,6 +760,8 @@ function	script	F_AlbRankAfter	{
 function	script	F_AlbValue	{
 	.@i = getarg(0);
 	switch (getarg(1)) {
+	case 5:
+		return $@AlbBonV5[.@i];
 	case 4:
 		return $@AlbBonV4[.@i];
 	case 3:
@@ -950,8 +968,8 @@ function	script	F_AlbBind	{
 
 // Ranks up the album's cards with the spares in @AlbIds, @AlbUse of each, from the bag or, getarg(0) true, from Kafra
 // storage (#60): each spare pays the card's Marks again, and a card takes no more than it still needs, however many it
-// was offered. A foil in @AlbIds takes its card from rank 3 to rank 4 (#158). Leaves what the Album Keeper says about
-// it in @AlbSaid$, without the cards' bonuses from storage.
+// was offered. A foil in @AlbIds takes its card from rank 3 to rank 4, an elite card from 4 to 5 (#158). Leaves what
+// the Album Keeper says about it in @AlbSaid$, without the cards' bonuses from storage.
 function	script	F_AlbSpend	{
 	.@store = getarg(0);
 	deletearray @AlbSaid$;
@@ -964,8 +982,9 @@ function	script	F_AlbSpend	{
 		.@card = originalitem(.@id);
 		.@bit = callfunc("F_CardBit", .@card);
 		.@use = @AlbUse[.@i];	// min() would read the rest of @AlbUse from .@i on
-		if (.@card != .@id)
-			.@room = #AlbSpare[.@bit] == $@AlbRankSpares[2];
+		.@to = callfunc("F_AlbCopyRank", .@id);
+		if (.@to)
+			.@room = #AlbSpare[.@bit] == $@AlbRankSpares[.@to - 2];
 		else
 			.@room = $@AlbRankSpares[2] - #AlbSpare[.@bit];
 		.@use = min(.@use, .@have, .@room);
@@ -976,8 +995,8 @@ function	script	F_AlbSpend	{
 		else
 			delitem .@id, .@use;
 		#AlbSpare[.@bit] += .@use;
-		if (.@card != .@id)
-			.@foiled$[getarraysize(.@foiled$)] = getitemname(.@card);
+		if (.@to)
+			.@raised$[getarraysize(.@raised$)] = getitemname(.@card) + " to rank " + .@to;
 		.@marks += .@use * $@AlbCardMarks[$@AlbCard[.@card] > 30 || $@AlbBossCard[.@card]];
 		.@got[.@done] = .@card;
 		.@done++;
@@ -985,12 +1004,12 @@ function	script	F_AlbSpend	{
 	callfunc "F_AlbRecount";
 	recalculatestat;
 	#CASHPOINTS += .@marks;
-	.@foils = getarraysize(.@foiled$);
-	callfunc "F_AlbSay", (.@foils ? (.@done == 1 ? "Foil" : "Foils") : "Spares") + " added to " + .@done
-		+ (.@done == 1 ? " card" : " cards") + ": +" + .@marks + " Marks.";
-	// From storage the cards' bonuses aren't listed, so the portal says which reached rank 4 here.
-	if (.@foils && .@store)
-		callfunc "F_AlbSay", "Now at rank 4: " + implode(.@foiled$, ", ") + ".";
+	.@copies = getarraysize(.@raised$);
+	callfunc "F_AlbSay", (.@copies ? "Ranked up " : "Spares added to ") + .@done + (.@done == 1 ? " card" : " cards")
+		+ ": +" + .@marks + " Marks.";
+	// From storage the cards' bonuses aren't listed, so the portal says which ranks the copies reached here.
+	if (.@copies && .@store)
+		callfunc "F_AlbSay", "Raised " + implode(.@raised$, ", ") + ".";
 	if (.@done > 10 && !.@store)
 		callfunc "F_AlbSay", "The Card bonuses page lists what they give now.";
 	for (.@i = 0; .@i < .@done && .@done <= 10 && !.@store; .@i++) {
@@ -1099,7 +1118,7 @@ function	script	F_WebAlbumRegister	{
 }
 
 // F_WebAlbumRank <card, or empty for all>: ranks up the album's cards with their spares in Kafra storage, each taking
-// as many as it still can. Given a foil, it takes the foil's card from rank 3 to rank 4 (#158).
+// as many as it still can. Given a foil or an elite card, it takes that card up a rank (#158).
 function	script	F_WebAlbumRank	{
 	.@only = atoi(getarg(0));
 	.@card = originalitem(.@only);
@@ -1110,8 +1129,10 @@ function	script	F_WebAlbumRank	{
 	if (storagecountitem($@CardFirst[0]) < 0)
 		return "Close your Kafra storage in the game, then try again.";
 	if (.@card != .@only) {
-		if (callfunc("F_AlbRank", .@card) != 3)
-			return getitemname(.@card) + " takes a foil only at rank 3 in your album, and only one.";
+		.@to = callfunc("F_AlbCopyRank", .@only);
+		if (callfunc("F_AlbRank", .@card) != .@to - 1)
+			return getitemname(.@card) + " takes " + (.@to == 5 ? "an elite card" : "a foil") + " only at rank "
+				+ (.@to - 1) + " in your album, and only one.";
 		if (storagecountitem(.@only) < 1)
 			return "Your Kafra storage has no " + getitemname(.@only) + ".";
 		deletearray @AlbIds;
@@ -1181,7 +1202,7 @@ function	script	F_WebAlbumTrade	{
 }
 
 // F_WebAlbumSalvage <card>,<count>, or rank3: breaks spares in Kafra storage down into Shard Dust, some copies of one
-// card or every spare of the cards already at rank 3 or 4, as S_Salvage does.
+// card or every spare of the cards already at rank 3 or higher, as S_Salvage does.
 function	script	F_WebAlbumSalvage	{
 	if (storagecountitem($@CardFirst[0]) < 0)
 		return "Close your Kafra storage in the game, then try again.";
@@ -1195,7 +1216,7 @@ function	script	F_WebAlbumSalvage	{
 			.@counts[.@n] = @AlbHave[.@i];
 		}
 		if (!getarraysize(.@ids))
-			return "Your Kafra storage has no spares of cards at rank 3 or 4.";
+			return "Your Kafra storage has no spares of cards at rank 3 or higher.";
 	} else {
 		explode(.@arg$, getarg(0), ",");
 		.@id = atoi(.@arg$[0]);

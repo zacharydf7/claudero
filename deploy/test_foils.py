@@ -16,6 +16,16 @@ class FoilTests(unittest.TestCase):
         self.assertEqual(script, 'bonus bDef,9; bonus bVit,3; bonus2 bSubEle,Ele_Neutral,48;')
         self.assertEqual(changes, [(8, 9, 1, False), (2, 3, 1, False), (40, 48, 1, False)])
 
+    def test_scale_script_should_raise_by_two_fifths_when_given_an_elite_cards_scale(self):
+        self.assertEqual(foils.scale_script('bonus bDef,10; bonus bVit,2; bonus2 bAddEff,Eff_Stun,300;', 140)[0],
+                         'bonus bDef,14; bonus bVit,3; bonus2 bAddEff,Eff_Stun,420;')
+
+    def test_regular_should_leave_out_boss_and_mvp_cards_when_given_the_item_database(self):
+        cards = foils.regular(*foils.hunt_build.item_table())
+        # The Poring Card is a normal monster's; Baphomet's and Mistress's are an MVP's, the Angeling Card a boss's.
+        self.assertIn(4001, cards)
+        self.assertFalse({4147, 4132, 4054} & set(cards))
+
     def test_scale_script_should_keep_drawbacks_and_ceilings_when_given_them(self):
         # ATK -25 is a drawback; cast time -10% is a benefit, so it falls further; full resistance and all of a
         # target's MDEF ignored stay.
@@ -74,25 +84,29 @@ class FoilTests(unittest.TestCase):
         self.assertIn('"Foil Withered Willow Card"', foil)
         self.assertIn('{ "VIT +3", "^2E8B57Witchwalker set: AGI +2^000000", "Weight:^009900 1^000000" }', foil)
 
-    def test_foil_offset_should_match_the_map_server_when_given_mob_cpp(self):
+    def test_offsets_should_match_the_map_server_and_the_album_when_given_mob_cpp_and_album_txt(self):
         code = (foils.ROOT / 'src/map/mob.cpp').read_text(encoding='utf-8')
-        ranges = re.search(r'ranges\[\] = \{(.*?)\};', code)[1]
-        self.assertEqual([tuple(int(n) for n in m) for m in re.findall(r'\{ (\d+), (\d+), (\d+) \}', ranges)],
-                         [(ids.start, ids.stop - 1, offset) for ids, offset in foils.FOIL_OFFSET])
+        ranges = re.search(r'ranges\[\] = \{(.*?)\};', code, re.S)[1]
+        self.assertEqual([tuple(int(n) for n in m) for m in re.findall(r'\{ (\d+), (\d+), (\d+), (\d+) \}', ranges)],
+                         [(ids.start, ids.stop - 1, offset, elite) for (ids, offset), (_, elite)
+                          in zip(foils.FOIL.offset, foils.ELITE.offset)])
+        album = (foils.ROOT / 'npc/custom/album.txt').read_text(encoding='utf-8')
+        self.assertEqual(re.search(r'setarray \$@AlbEliteOffset, ([\d, ]+);', album)[1],
+                         ', '.join(str(offset) for _, offset in foils.ELITE.offset))
 
-    def test_foil_descriptions_should_show_the_scripts_chances_and_raised_amounts_when_given_every_foil(self):
+    def test_copy_descriptions_should_show_the_scripts_chances_and_raised_amounts_when_given_every_copy(self):
         items, aegis = foils.hunt_build.item_table()
         info = foils.ITEM_INFO.read_bytes().decode('cp949')
         official = foils.translation_files(foils.ROOT / 'deploy/generated/translation')[
             'SystemEN/LuaFiles514/itemInfo.lua'].decode('cp949')
         description = r'\bidentifiedDescriptionName = \{(.*?)\}'
         number = r'(?<![\w.])[+-]?(\d+(?:\.\d+)?)%?(?![\w.])'
-        for card in foils.obtainable(items, aegis):
-            script, changes = foils.scale_script(items[card].get('Script', ''))
-            entry = re.search(r'\n\t\[%d\] = \{(.*?)\n\t\}' % foils.foil_id(card), info, re.S)[1]
+        for kind, card in [(kind, card) for kind, cards in foils.copies(items, aegis) for card in cards]:
+            script, changes = foils.scale_script(items[card].get('Script', ''), kind.scale)
+            entry = re.search(r'\n\t\[%d\] = \{(.*?)\n\t\}' % kind.id(card), info, re.S)[1]
             text = re.search(description, entry, re.S)[1]
             # A number changes in the text no more often than bonuses with that number were raised, so an amount
-            # the foil keeps isn't shown raised.
+            # the copy keeps isn't shown raised.
             source = info if re.search(r'\n\t?\[%d\] = \{' % card, info) else official
             card_text = re.search(description, foils.sockets_build.client_entry(source, card), re.S)[1]
             swaps = Counter((old, new) for card_line, line in zip(card_text.split('\n'), text.split('\n'))
@@ -110,15 +124,16 @@ class FoilTests(unittest.TestCase):
 
     def test_written_files_should_match_the_cards_when_called(self):
         items, aegis = foils.hunt_build.item_table()
-        cards = foils.obtainable(items, aegis)
-        stale = 'the foil cards are stale: run python deploy/foils/build.py'
-        self.assertIn(foils.item_db_block(items, cards), foils.ITEM_DB.read_text(encoding='utf-8'), stale)
+        stale = 'the foil and elite cards are stale: run python deploy/foils/build.py'
+        db = foils.ITEM_DB.read_text(encoding='utf-8')
         info = foils.ITEM_INFO.read_bytes().decode('cp949')
         official = foils.translation_files(foils.ROOT / 'deploy/generated/translation')[
             'SystemEN/LuaFiles514/itemInfo.lua'].decode('cp949')
-        self.assertIn(foils.item_info_block(info, official, items, cards), info, stale)
         illust = foils.ILLUST.read_bytes().decode('cp949')
-        self.assertTrue(all('\r\n%d#' % foils.foil_id(card) in illust for card in cards), stale)
+        for kind, cards in foils.copies(items, aegis):
+            self.assertIn(foils.item_db_block(items, cards, kind), db, stale)
+            self.assertIn(foils.item_info_block(info, official, items, cards, kind), info, stale)
+            self.assertTrue(all('\r\n%d#' % kind.id(card) in illust for card in cards), stale)
 
 
 if __name__ == '__main__':

@@ -63,7 +63,7 @@ class BonusesTests(unittest.TestCase):
         album = self.DATA['album']
         self.assertEqual(set(album['own']), set(album['cards']))
         self.assertEqual(album['kinds'][0], {'div': 1, 'less': False, 'group': 0, 'text': 'STR', 'unit': ''})
-        self.assertEqual(album["rankSpares"], [0, 1, 3, 4])
+        self.assertEqual(album["rankSpares"], [0, 1, 3, 4, 5])
 
     def test_written_file_should_match_the_scripts_when_called(self):
         self.assertEqual(bonuses.OUT.read_text(encoding='utf-8'), bonuses.render(),

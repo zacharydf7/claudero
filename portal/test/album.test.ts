@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
-  albumBonuses, albumCards, albumFoils, albumRequest, cardBonusTexts, cardRank, christmasBonuses, ownBonuses, setStage,
-  tradeOffer,
+  albumBonuses, albumCards, albumCopies, albumRequest, cardBonusTexts, cardRank, christmasBonuses, ownBonuses, setStage,
+  topRank, tradeOffer,
   type AlbumData,
 } from "../src/album.ts";
 
@@ -21,13 +21,14 @@ const ALBUM: AlbumData = {
     { div: 100, less: false, group: 0, text: "Poison resistance", unit: "%" },
     { div: 1, less: false, group: 1, text: "EXP from Brutes", unit: "%" },
     { div: 1, less: true, group: 0, text: "Damage from Insects", unit: "%" }],
-  own: { 11: [[0, 1, 2, 3, 4], [1, 150, 300, 450, 600]], 12: [[2, 20, 25, 30, 35]],
-    13: [[2, 10, 12, 15, 20], [3, 3, 6, 9, 12]] },
+  own: { 11: [[0, 1, 2, 3, 4, 5], [1, 150, 300, 450, 600, 750]], 12: [[2, 20, 25, 30, 35, 40]],
+    13: [[2, 10, 12, 15, 20, 25], [3, 3, 6, 9, 12, 15]] },
   elements: ["Neutral", "Water", "Earth", "Fire", "Wind", "Poison", "Holy", "Dark", "Ghost", "Undead"],
-  elementBonus: 3, sizeBonus: 5, sizeCards: 2, mvpCards: 1, step: 2, cap: 25, rankSpares: [0, 1, 3, 4], trade: 3,
+  elementBonus: 3, sizeBonus: 5, sizeCards: 2, mvpCards: 1, step: 2, cap: 25, rankSpares: [0, 1, 3, 4, 5], trade: 3,
+  eliteOffsets: [80000, 53000],
 };
-// Card 11's foil.
-const FOILS = new Map([[70011, 11]]);
+// Card 11's foil and elite card.
+const COPIES = new Map([[70011, { card: 11, rank: 4 }], [80011, { card: 11, rank: 5 }]]);
 
 test("setStage_ShouldCountQuartersAndTheBossCards_WhenGivenCards", () => {
   assert.equal(setStage(ALBUM.sets[1], new Set([11])), 1);
@@ -59,20 +60,26 @@ test("ownBonuses_ShouldAddEachKindAtItsRankAndCapExp_WhenGivenCards", () => {
 const RANGES: [number, number][] = [[4001, 4999], [32001, 32999]];
 
 test("cardRank_ShouldCountSparesByCardBit_WhenGivenSpares", () => {
-  // 4803 (bit 802) has its foil in too.
-  const spares = Object.assign(Array(1000).fill(0), { 800: 1, 802: 4, 999: 3 });
-  assert.deepEqual([4802, 4801, 32001, 4803].map((card) => cardRank(ALBUM, spares, RANGES, card)), [1, 2, 3, 4]);
+  // 4803 (bit 802) has its foil in too, and 4804 (bit 803) its foil and elite card.
+  const spares = Object.assign(Array(1000).fill(0), { 800: 1, 802: 4, 803: 5, 999: 3 });
+  assert.deepEqual([4802, 4801, 32001, 4803, 4804].map((card) => cardRank(ALBUM, spares, RANGES, card)),
+    [1, 2, 3, 4, 5]);
 });
 
 test("cardBonusTexts_ShouldDescribeOneCardsBonusesAtARank_WhenGivenARank", () => {
   assert.deepEqual(cardBonusTexts(ALBUM, 11, 1), ["STR +1", "Poison resistance +1.5%"]);
-  assert.deepEqual(cardBonusTexts(ALBUM, 13, 4), ["EXP from Brutes +20%", "Damage from Insects -12%"]);
+  assert.deepEqual(cardBonusTexts(ALBUM, 13, 5), ["EXP from Brutes +25%", "Damage from Insects -15%"]);
   assert.deepEqual(cardBonusTexts(ALBUM, 21, 1), []);
 });
 
-test("albumFoils_ShouldKeepOnlyCopiesOfAlbumCards_WhenGivenCopiedItems", () => {
+test("albumCopies_ShouldKeepCopiesOfAlbumCardsWithTheRankEachGives_WhenGivenCopiedItems", () => {
   // 1201 is a copy of an item the album doesn't take, such as a unique with more slots.
-  assert.deepEqual(albumFoils(ALBUM, [[70011, 11], [70012, 12], [1201, 1200]]), new Map([[70011, 11], [70012, 12]]));
+  assert.deepEqual(albumCopies(ALBUM, [[70011, 11], [80011, 11], [70012, 12], [1201, 1200]]),
+    new Map([...COPIES, [70012, { card: 12, rank: 4 }]]));
+});
+
+test("topRank_ShouldBeFiveOnlyForCardsWithAnEliteVersion_WhenGivenCards", () => {
+  assert.deepEqual([11, 12].map((card) => topRank(ALBUM, new Set([11]), card)), [5, 4]);
 });
 
 test("albumCards_ShouldSkipCardsTheAlbumNoLongerTakes_WhenGivenAlbumBits", () => {
@@ -94,33 +101,34 @@ test("albumBonuses_ShouldGiveTheSetsActsAndEveryCardsBonuses_WhenGivenAFullAct",
 });
 
 test("albumRequest_ShouldGiveTheGamesRequest_WhenGivenEachKindOfAlbumForm", () => {
-  assert.deepEqual(albumRequest(ALBUM, FOILS, { action: "register" }), { kind: "AlbumRegister", arg: "" });
-  assert.deepEqual(albumRequest(ALBUM, FOILS, { action: "register", card: "12" }),
+  assert.deepEqual(albumRequest(ALBUM, COPIES, { action: "register" }), { kind: "AlbumRegister", arg: "" });
+  assert.deepEqual(albumRequest(ALBUM, COPIES, { action: "register", card: "12" }),
     { kind: "AlbumRegister", arg: "12" });
-  assert.deepEqual(albumRequest(ALBUM, FOILS, { action: "rank", card: "" }), { kind: "AlbumRank", arg: "" });
-  assert.deepEqual(albumRequest(ALBUM, FOILS, { action: "rank", card: "70011" }), { kind: "AlbumRank", arg: "70011" });
-  assert.deepEqual(albumRequest(ALBUM, FOILS,
+  assert.deepEqual(albumRequest(ALBUM, COPIES, { action: "rank", card: "" }), { kind: "AlbumRank", arg: "" });
+  assert.deepEqual(albumRequest(ALBUM, COPIES, { action: "rank", card: "70011" }), { kind: "AlbumRank", arg: "70011" });
+  assert.deepEqual(albumRequest(ALBUM, COPIES, { action: "rank", card: "80011" }), { kind: "AlbumRank", arg: "80011" });
+  assert.deepEqual(albumRequest(ALBUM, COPIES,
     { action: "trade", want: "13", spare1: "11", spare2: "11", spare3: "15" }),
     { kind: "AlbumTrade", arg: "13,11,11,15" });
-  assert.deepEqual(albumRequest(ALBUM, FOILS, { action: "salvage", card: "rank3" }),
+  assert.deepEqual(albumRequest(ALBUM, COPIES, { action: "salvage", card: "rank3" }),
     { kind: "AlbumSalvage", arg: "rank3" });
-  assert.deepEqual(albumRequest(ALBUM, FOILS, { action: "salvage", card: "11", count: "4" }),
+  assert.deepEqual(albumRequest(ALBUM, COPIES, { action: "salvage", card: "11", count: "4" }),
     { kind: "AlbumSalvage", arg: "11,4" });
 });
 
 test("albumRequest_ShouldRefuseIt_WhenGivenAFormTheGameWouldNotTake", () => {
   const trade = { action: "trade", want: "13", spare1: "11", spare2: "12", spare3: "14" };
-  // A foil only ranks its card up: the album never takes one in.
+  // A foil or elite card only ranks its card up: the album never takes one in.
   for (const form of [{ action: "register", card: "99" }, { action: "rank", card: "toString" }, { action: "burn" },
-    { action: "register", card: "70011" }, { action: "rank", card: "70012" },
+    { action: "register", card: "70011" }, { action: "register", card: "80011" }, { action: "rank", card: "70012" },
     // A boss card, a Christmas card, a spare from another set and the wanted card itself as a spare.
     { ...trade, want: "15" }, { ...trade, want: "2", spare1: "1", spare2: "3", spare3: "4" },
     { ...trade, spare3: "21" }, { ...trade, spare3: "13" }, { ...trade, spare3: undefined },
     { action: "salvage", card: "11", count: "0" }, { action: "salvage", card: "11" }]) {
-    assert.equal(albumRequest(ALBUM, FOILS, form), null, JSON.stringify(form));
+    assert.equal(albumRequest(ALBUM, COPIES, form), null, JSON.stringify(form));
   }
   // An MVP's regular card can't be had in a trade either.
-  assert.equal(albumRequest({ ...ALBUM, cards: { ...ALBUM.cards, 13: 31 } }, FOILS, trade), null);
+  assert.equal(albumRequest({ ...ALBUM, cards: { ...ALBUM.cards, 13: 31 } }, COPIES, trade), null);
 });
 
 test("tradeOffer_ShouldPickACardTheSparesCanPayFor_WhenGivenStoredSpares", () => {

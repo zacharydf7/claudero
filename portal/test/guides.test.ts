@@ -86,8 +86,10 @@ test("albumGuide_ShouldMatchTheGamesAlbum_WhenGivenItsAlbumData", () => {
   assert.match(text, new RegExp(`stop at ${album.cap}% each`));
   const [, rank2, rank3] = album.rankSpares;
   assert.match(text, new RegExp(`${rank2} spare takes the card to rank 2, and ${rank3 - rank2} more to rank 3`));
-  assert.ok(text.includes("takes one foil copy of it to reach rank 4, the highest"));
-  assert.deepEqual(album.rankSpares.slice(3), [rank3 + 1], "one foil reaches rank 4, and no rank comes after it");
+  assert.ok(text.includes("takes one foil copy of it to reach rank 4."));
+  assert.ok(text.includes("takes one elite copy of it to reach rank 5, the highest"));
+  assert.deepEqual(album.rankSpares.slice(3), [rank3 + 1, rank3 + 2],
+    "a foil reaches rank 4 and an elite card rank 5, and no rank comes after it");
 });
 
 test("legacyGuide_ShouldMatchTheGamesLegacy_WhenGivenItsLegacyData", () => {

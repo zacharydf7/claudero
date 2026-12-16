@@ -97,7 +97,7 @@ def album(base, sets_script, cards_script, bonuses_script):
     own = {}
     for card, values in re.findall(r'callsub S_Card, (\d+), ([-\d,\s]+);', bonuses_script):
         values = [int(v) for v in values.split(',')]
-        own[card] = [values[i:i + 5] for i in range(0, len(values), 5)]
+        own[card] = [values[i:i + 6] for i in range(0, len(values), 6)]
     def setting(name):
         return int(re.search(r'\$@%s = (\d+);' % name, base)[1])
     return {
@@ -110,6 +110,7 @@ def album(base, sets_script, cards_script, bonuses_script):
         'elementBonus': setting('AlbElementBonus'), 'sizeBonus': setting('AlbSizeBonus'),
         'sizeCards': setting('AlbSizeCards'), 'mvpCards': setting('AlbMvpCards'), 'step': setting('AlbStep'),
         'cap': setting('AlbBonCap'), 'rankSpares': numbers(base, '$@AlbRankSpares'), 'trade': setting('AlbTrade'),
+        'eliteOffsets': numbers(base, '$@AlbEliteOffset'),
     }
 
 

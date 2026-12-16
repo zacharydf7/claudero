@@ -2460,7 +2460,7 @@ test("journal_ShouldShowTheAlbumsSetsAndWhatItsStoredCardsCanDo_WhenGivenTheAlbu
   assert.equal(body.match(/<option value="4801" selected>Card 4801 ×\s+5<\/option>/g)?.length, 3);
 });
 
-test("journal_ShouldOfferEachStoredFoilForItsCard_WhenGivenTheAlbumTab", async () => {
+test("journal_ShouldOfferEachStoredFoilAndEliteCardForItsCard_WhenGivenTheAlbumTab", async () => {
   const { get, post, signIn, store } = setup();
   // The album holds 4801 at rank 3 (three spares taken) and 4803 at rank 4 (its foil in too).
   const spares = Array(803).fill(0);
@@ -2468,21 +2468,26 @@ test("journal_ShouldOfferEachStoredFoilForItsCard_WhenGivenTheAlbumTab", async (
   spares[802] = 4;
   store.accountNumberVars.set(2000000, new Map([["#AlbC", [...Array(25).fill(0), (1 << 25) | (1 << 27)]],
     ["#AlbSpare", spares]]));
-  // The foils of 4801, of 4803 and of the Poring Card, which isn't in the album.
-  store.storages.set(2000000, [{ ...STACK, itemId: 74801 }, { ...STACK, itemId: 74803 }, { ...STACK, itemId: 74001 }]);
+  // The foils of 4801, of 4803 and of the Poring Card, which isn't in the album, and the elite cards of 4801 and 4803.
+  store.storages.set(2000000, [74801, 74803, 74001, 84801, 84803].map((itemId) => ({ ...STACK, itemId })));
   const cookie = await signIn();
   const body = await (await get("/journal?tab=album", cookie)).text();
-  assert.match(body, /<strong>1<\/strong> card at rank 3<\/div>\s*<div><strong>1<\/strong> card at rank 4/);
-  assert.match(body,
-    /Rank 4:<\/strong> foils in your Kafra storage can take\s+1 card from rank 3 to rank 4: Card 74801\./);
-  assert.match(body, /<h3>Foils \(3\)<\/h3>/);
+  assert.match(body, new RegExp(/<strong>1<\/strong> card at rank 3<\/div>\s*<div><strong>1<\/strong> card at rank 4/
+    .source + /<\/div>\s*<div><strong>0<\/strong> cards at rank 5/.source));
+  assert.match(body, new RegExp(/Ranks 4 and 5:<\/strong> foils and elite cards in your Kafra storage can\s+/.source
+    + /rank up 2 cards: Card 74801, Card 84803\./.source));
+  assert.match(body, /<h3>Foils and elite cards \(5\)<\/h3>/);
   assert.match(body,
     /name="card" value="74801"><button type="submit" class="link" aria-label="Rank up Card 4801 with its foil">/);
+  assert.match(body,
+    /name="card" value="84803"><button type="submit" class="link" aria-label="Rank up Card 4803 with its elite card">/);
   assert.match(body, /its card is already at rank 4/);
+  assert.match(body, /its card is at rank 3; rank 4 first/);
   assert.match(body, /its card isn&#39;t in your album/);
-  assert.doesNotMatch(body, /value="74803"|value="74001"|new to your album/);
+  assert.doesNotMatch(body, /value="74803"|value="74001"|value="84801"|new to your album/);
   await post("/journal/album", { action: "rank", card: "74801" }, cookie);
-  assert.deepEqual(store.requests.map((r) => [r.kind, r.arg]), [["AlbumRank", "74801"]]);
+  await post("/journal/album", { action: "rank", card: "84803" }, cookie);
+  assert.deepEqual(store.requests.map((r) => [r.kind, r.arg]), [["AlbumRank", "74801"], ["AlbumRank", "84803"]]);
 });
 
 test("journal_ShouldShowTheBinderAndThePickedCardsPanel_WhenGivenACard", async () => {
@@ -2499,7 +2504,7 @@ test("journal_ShouldShowTheBinderAndThePickedCardsPanel_WhenGivenACard", async (
   const spread = /<input type="radio" class="switch" name="spread" id="spread-(\d+)" checked>/.exec(body)?.[1];
   assert.match(body, new RegExp(`id="spread-${spread}-pane">[^]*?<h3>Greenwood Road</h3>`));
   assert.match(body, /<a class="sleeve held picked" href="\/journal\?tab=album&card=4801#binder" data-card="4801">/);
-  assert.match(body, /<span class="pips" role="img" aria-label="rank 3">●●●○<\/span>/);
+  assert.match(body, /<span class="pips" role="img" aria-label="rank 3">●●●○○<\/span>/);
   assert.match(body, /<a class="sleeve" href="\/journal\?tab=album&card=4802#binder" data-card="4802">/);
   assert.match(body, /<h3>Other cards: [^<]+ to [^<]+<\/h3>/);
   assert.match(body,
@@ -2507,7 +2512,7 @@ test("journal_ShouldShowTheBinderAndThePickedCardsPanel_WhenGivenACard", async (
   assert.equal(body.match(/<a class="sleeve/g)?.length, 817);
   // The panel: its rank's bonus marked, and the button that ranks it up with the foil.
   assert.match(body, /<li class="here"><strong>Rank 3:<\/strong>/);
-  assert.match(body, /<strong>Rank 4 \(foil\):<\/strong>/);
+  assert.match(body, /<strong>Rank 4 \(foil\):<\/strong>[^]*?<strong>Rank 5 \(elite card\):<\/strong>/);
   assert.match(body, new RegExp(/Its foil is in your Kafra storage\.[^]*?name="card" value="74801"><input /.source
     + /type="hidden" name="back" value="4801"><button type="submit"\s+aria-label="Rank up Card 4801 with its foil">/
       .source));
@@ -2529,8 +2534,10 @@ test("journal_ShouldSayWhatEachCardCanDoNext_WhenGivenCardsAtEachStanding", asyn
   const panel = async (card: number) => (await (await get(`/journal/album/card/${card}`, cookie)).text())
     .replace(/\s+/g, " ");
   assert.match(await panel(4801), /2 spares in your Kafra storage\. Rank 2 takes 1 more\.[^]*name="back" value="4801"/);
-  assert.match(await panel(4803), /At rank 4, the highest\./);
+  assert.match(await panel(4803), /An elite copy takes it to rank 5\./);
   assert.match(await panel(4802), /1 copy in your Kafra storage\.[^]*Register it/);
+  spares[802] = 5;
+  assert.match(await panel(4803), /At rank 5, the highest\./);
 });
 
 test("journal_ShouldOpenTheActsFirstSpreadAndComeBackToTheCard_WhenGivenAnActOrAPanelButton", async () => {

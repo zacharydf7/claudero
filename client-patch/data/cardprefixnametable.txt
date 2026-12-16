@@ -2834,3 +2834,730 @@
 75168#Watchful#
 75169#Warbound#
 75170#Dreadful#
+84001#Lucky#
+84002#Vital#
+84003#Hard#
+84004#Dexterous#
+84006#Lucky#
+84007#Beholder#
+84008#Extra#
+84009#Light#
+84010#Wise#
+84011#Dynamic#
+84012#Rigid#
+84013#Excellent#
+84014#of Champion#
+84015#Quick#
+84016#Speedy#
+84017#Stun#
+84019#Martyr#
+84020#Blink#
+84021#Skillful#
+84022#of Spore#
+84023#of Desert#
+84024#Drowsy#
+84025#Keen#
+84026#Shrewd#
+84027#Athletic#
+84028#Double-forced#
+84029#Wolverine#
+84030#Windy#
+84031#of Mars#
+84032#of Athena#
+84033#Detoxication#
+84034#Clever#
+84035#Bloody#
+84036#Robust#
+84037#Untouchable#
+84038#Healthy#
+84039#of Aristotle#
+84040#Teleport#
+84041#of Sandman#
+84042#of Heman#
+84043#Hurricane#
+84044#Hiding#
+84045#Heavy#
+84046#of Cleric#
+84048#Poison#
+84049#Flammable#
+84050#of Hermes#
+84051#of Flash#
+84052#Erudite#
+84053#Healing#
+84055#Ice#
+84056#of Warmth#
+84057#Silence#
+84058#Cranial#
+84060#Clamorous#
+84061#Immortal#
+84062#Envenom#
+84063#Insecticide#
+84064#Nimble#
+84065#Underneath#
+84066#Brutal#
+84067#Atomic#
+84068#Chemical#
+84069#Saharic#
+84070#of Witch#
+84071#Angelic#
+84072#Solid#
+84073#Discount#
+84074#of Gargantua#
+84075#Hypnotic#
+84076#Cursing#
+84077#Under a Cast#
+84078#of Recovery#
+84079#of Muscle#
+84080#Fisher#
+84081#Glorious#
+84082#Gigantic#
+84083#Homer's#
+84084#Blast#
+84085#Damned#
+84086#Critical#
+84087#Order#
+84088#Guard#
+84089#Aqua#
+84090#Amulet#
+84091#of Counter#
+84092#Boned#
+84093#Cure#
+84094#Kingbird#
+84095#Genie's#
+84096#Venomous#
+84097#Green#
+84098#of Zephyrus#
+84099#of Ifrit#
+84100#Soul-Enchanted#
+84101#of Gnome#
+84102#Mocking#
+84103#Clairvoyant#
+84104#Chaos#
+84105#Unfrozen#
+84106#Ancient#
+84107#Fledged#
+84108#Innoxious#
+84109#Flameguard#
+84110#Viper's#
+84111#Decussate#
+84112#Peerless#
+84113#of Ghost#
+84114#Poisoning#
+84115#Malicious#
+84116#Divine#
+84117#Hybrid#
+84118#Dragoon#
+84119#Evil#
+84120#of Dragoon#
+84122#Adurate#
+84124#Plasterer's#
+84125#Aqua#
+84126#Titan#
+84127#Insomniac#
+84129#of Rogue#
+84133#Immune#
+84136#from Hell#
+84138#Satanic#
+84139#of Moonlight#
+84140#Liberation#
+84141#Deadly#
+84149#of Clear Sky#
+84150#of Resist Spell Power#
+84151#of Nature Destroyer#
+84152#Juicy#
+84153#Cancer#
+84154#of Candy Smell#
+84155#Fatal Goblin#
+84156#Fatal Frame#
+84157#Hard Hit#
+84158#of Slaughter#
+84159#High Level#
+84160#High Level#
+84161#Anti-Magic#
+84162#of Blind#
+84164#Fisherman's#
+84165#Insect Soul Gain#
+84166#of Jinx#
+84167#Beast Soul Gain#
+84170#of Hardening#
+84172#Slash#
+84173#of Hypnotism#
+84175#Pushing#
+84176#Fatal Serpent#
+84177#of Green Stone#
+84178#of Bow Master#
+84180#Dragonic Soul Gain#
+84181#of Silence#
+84182#Demonic Soul Gain#
+84184#Break#
+84185#of Wisdom#
+84186#Strenuous#
+84187#of Gloomy Night#
+84188#of Red Stone#
+84189#of Misfortune#
+84190#of Laugh Maker#
+84191#of Life Stream#
+84192#Fatal Pisces#
+84193#of Patience#
+84194#of Stun#
+84195#of Blue Stone#
+84196#of Jellopy#
+84199#of Dash#
+84200#of Resist Spell Power#
+84201#Binding Stun#
+84202#Exorcism#
+84204#Poacher's#
+84205#of Blue Cubic#
+84206#Cubic#
+84208#of Full-energy#
+84209#of Crack#
+84210#Pressure#
+84211#Expert#
+84212#Knock-Back#
+84213#of Silence#
+84214#Man Eater#
+84215#of Food#
+84216#of Freeze#
+84217#Auto Healing#
+84218#Nightmare#
+84219#of Magic Stone#
+84220#Faithful#
+84221#Insect Collector's#
+84222#of Sleep#
+84223#Resist Stun#
+84224#of Rainy Day#
+84225#Shooting#
+84226#High Level#
+84227#of Meat Smell#
+84228#of Siesta#
+84229#Faster#
+84230#of Coward#
+84231#Charging#
+84232#Refresh#
+84233#Petit Luck#
+84234#of Stainless Mirror#
+84235#Fallen Angel's#
+84240#of Resist Spell Power#
+84242#High Level#
+84244#of Seeker#
+84245#Assassin's#
+84246#Kill#
+84247#Starfish#
+84248#Shining Cross#
+84249#Exorcist's#
+84251#Invade#
+84252#of Four Leaf Clover#
+84253#of Royal Guard#
+84255#Smash#
+84256#Desired#
+84257#Wing#
+84258#Prodigy#
+84259#of Nature#
+84260#Confusion Guard#
+84261#Bleeding Guard#
+84262#of Cloudy Day#
+84264#Thunderbolt#
+84265#of Dawn#
+84267#Dragon Slayer's#
+84268#Extending#
+84269#of Nightmare#
+84270#of Venom#
+84271#of Yellow Stone#
+84272#Swift#
+84273#Shell#
+84274#Undead Soul Gain#
+84275#Undead Slayer's#
+84277#of Shooting Master#
+84278#of Resist Spell Power#
+84279#of Soul Collector#
+84280#of Great Blessing#
+84281#Hard Working#
+84282#of Potion#
+84283#Mana Sphere#
+84284#Gentle Touch#
+84285#Casted by Elf#
+84286#of Panic#
+84287#of Resist Spell Power#
+84288#High Level#
+84289#Plant Soul Gain#
+84291#Fatal Kobold#
+84292#Fatal Plant#
+84293#Chance#
+84294#Sneaky#
+84295#of Blackout#
+84296#Greed#
+84297#Poaching#
+84298#of Chaos#
+84299#Guardian#
+84301#of Bleeding#
+84303#Mystic#
+84304#of Shield Master#
+84307#Seaforce Soul Gain#
+84308#Force Drain#
+84309#Hard Covering#
+84310#Fatal Evil#
+84311#Anti Evil Power#
+84312#Spirit#
+84313#of Bog#
+84314#Frame Guard#
+84315#of Stone Curse#
+84316#Angelic Soul Gain#
+84317#Aural#
+84319#of Sword Master#
+84320#Meteoric#
+84321#of Polymorph#
+84322#of Retaliation#
+84323#Frost#
+84325#Vicious#
+84326#of Fish Smell#
+84327#Spell Flow#
+84328#Hyper#
+84329#Soul Gain#
+84331#of Evade#
+84332#of Talent#
+84333#of Chaotic Venom#
+84334#Anti-Sniping#
+84335#Gnome#
+84336#of Vitality#
+84337#of Wild Cat#
+84338#of Vital Switching#
+84339#of Stone Wall#
+84340#of Requiem#
+84341#Disarm#
+84343#of Creator#
+84344#of Value#
+84345#Sylph#
+84346#of Power Switching#
+84347#Stamina#
+84348#Gangster#
+84349#Anti Arrow#
+84350#Undine#
+84351#Low Level#
+84353#of Rejuvenation#
+84355#Healthy#
+84356#Magic Cancel#
+84358#Lost-Power#
+84360#Assassin#
+84362#Hit#
+84364#of Magic Sealing#
+84366#of Caster#
+84368#Rapid#
+84369#of Luck Switching#
+84370#Weaken#
+84371#of Paladin#
+84373#Cursed#
+84375#Extra High Level#
+84377#of Sweety#
+84378#Low Level#
+84379#Low Level#
+84380#Salamander#
+84381#of Wanderer#
+84382#of Scholar#
+84383#Chaotic#
+84385#Drink#
+84387#of Agility Switching#
+84388#Soul#
+84389#Elemental#
+84390#Bleeding#
+84400#of Temptation#
+84401#Swift#
+84402#Strange#
+84404#of Chaotic Bleeding#
+84405#of Magic Mirror#
+84409#Panic#
+84410#Madness#
+84411#Arta's#
+84412#Aria#
+84413#Resistance#
+84414#Gorgon's#
+84415#Sweet#
+84416#of Yana#
+84417#of Flow#
+84418#of Hail#
+84420#of Comfort#
+84421#Chain Hook#
+84422#Breeze#
+84424#Stony#
+84432#Scorching#
+84433#of Ignis#
+84434#Miner's#
+84435#Outrageous#
+84436#Lunatic#
+84437#Rabid#
+84438#Mental#
+84439#of Anathema#
+84442#of Basis#
+84443#of Saharic#
+84444#of Underneath#
+84445#of Windy#
+84447#of Envenom#
+84448#of Damned#
+84450#Surplus#
+84452#Magical#
+84453#Violent#
+84786#Barkskin#
+84787#Lost#
+84788#Graveborn#
+84789#Wispy#
+84790#Spectral#
+84791#Grinning#
+84792#Hollow#
+84793#Weeping#
+84794#Kindling#
+84795#Hanged#
+84796#Lantern#
+84797#Galloping#
+84798#Wraithbound#
+84799#Wailing#
+84801#Dewy#
+84802#Four-Leaf#
+84803#Bristling#
+84804#Dusky#
+84805#Brookside#
+84806#Thornback#
+84807#Stinging#
+84808#Cutpurse's#
+84809#Burrowing#
+84810#Nimble#
+84811#Briar#
+84812#Fortunate#
+84813#Tusked#
+84815#Capped#
+84816#Scuttling#
+84817#Mossy#
+84818#Thieving#
+84819#Glimmering#
+84820#Wriggling#
+84821#Rooted#
+84822#Blooming#
+84823#Bloodthirsty#
+84824#Shelled#
+84825#Nocturnal#
+84827#Toiling#
+84828#Putrid#
+84829#Mandibled#
+84830#Tending#
+84831#Delving#
+84832#Lurking#
+84833#Buzzing#
+84834#Encased#
+84835#Overseeing#
+84837#Howling#
+84838#Ursine#
+84839#Coiled#
+84840#Scrounging#
+84841#Soaring#
+84842#Trapping#
+84843#Stony#
+84844#Lulling#
+84845#Grizzled#
+84846#Toxic#
+84847#Scurrying#
+84848#Drifting#
+84849#Hardshell#
+84850#Inky#
+84851#Shocking#
+84852#Wrestling#
+84853#Sheltered#
+84854#Misty#
+84855#Frostproof#
+84856#Pilfering#
+84857#Runaway#
+84858#Shaggy#
+84859#Sugared#
+84860#Startling#
+84861#Marching#
+84862#Kindled#
+84865#Chilling#
+84866#Stitched#
+84867#Hopping#
+84868#Drowned#
+84869#Puppeteer's#
+84870#Sentinel#
+84871#Acolyte's#
+84872#Chained#
+84873#Vulpine#
+84874#Foxfire#
+84875#Masked#
+84876#Sworn#
+84877#Deadeye#
+84878#Hermit's#
+84880#Dune#
+84881#Sunscale#
+84882#Scrapper's#
+84883#Slinger's#
+84884#Glass#
+84885#Shimmering#
+84886#Whirling#
+84887#Carrion#
+84888#Sunbacked#
+84889#Gilded#
+84891#Anointed#
+84892#Warden's#
+84893#Matron's#
+84894#Sunlit#
+84895#Embalmed#
+84896#Bound#
+84897#Ghoulish#
+84898#Jackal's#
+84899#Guardian's#
+84901#Chittering#
+84902#Spined#
+84903#Stinging#
+84904#Shellbacked#
+84905#Dusty#
+84906#Striding#
+84907#Mantis'#
+84908#Brutish#
+84909#Matriarch's#
+84910#Elder's#
+84912#Rolling#
+84913#Droning#
+84914#Cocooned#
+84915#Glowing#
+84916#Thieving#
+84917#Soldierly#
+84918#Ironclad#
+84919#Crimson#
+84920#Broodmaw#
+84922#Scaled#
+84923#Fleet#
+84924#Gusting#
+84925#Drakehide#
+84926#Thorned#
+84927#Skyborne#
+84928#Howling#
+84929#Stormmaned#
+84930#Galefanged#
+84931#Tempest#
+84933#Croaking#
+84934#Sticky#
+84935#Pincered#
+84936#Shimmering#
+84937#Pilfering#
+84938#Miasmic#
+84939#Siren#
+84940#Bladed#
+84941#Croaking#
+84942#Abyssal#
+84944#Legion#
+84945#Bony#
+84946#Porcelain#
+84947#Monolithic#
+84948#Wraithlike#
+84949#Galloping#
+84950#Petrifying#
+84951#Royal#
+84952#Championed#
+84953#Hierophantic#
+84955#Smoldering#
+84956#Scorched#
+84957#Kindled#
+84958#Djinni#
+84959#Ashen#
+84960#Pyric#
+84961#Branding#
+84962#Molten#
+84963#Salamandrine#
+84964#Wyrmling#
+84965#Courtly#
+84966#Gilt#
+84967#Entombed#
+84968#Counterfeit#
+84970#Vinescaled#
+84971#Stalking#
+84972#Quilled#
+84973#Carapaced#
+84974#Rosethorn#
+84975#Shrieking#
+84976#Strangling#
+84977#Brambled#
+84978#Weevil#
+84979#Drilling#
+84980#Blindroot#
+84981#Rotting#
+84982#Digging#
+84983#Gnomish#
+84984#Bloodroot#
+84985#Fetid#
+84987#Wormwood#
+84988#Gravebound#
+84989#Tribal#
+84990#Slingshot#
+84991#Swinging#
+84992#Viperine#
+84993#Orcish#
+84994#Mudback#
+84995#Bog#
+84996#Totemic#
+84998#Dreaming#
+84999#Bloodsucking#
+85001#Weaving#
+85002#Many-Legged#
+85003#Barkbound#
+85004#Lichenback#
+85005#Matriarchal#
+85006#Cocoonborn#
+85007#Cavern#
+85008#Brooding#
+85009#Silkwinged#
+85010#Hundred-Legged#
+85011#Waspish#
+85012#Sporeborn#
+85013#Hatching#
+85014#Devouring#
+85015#Gaseous#
+85016#Warding#
+85017#Plundering#
+85018#Bedrock#
+85019#Mossgrown#
+85020#Vinebound#
+85021#Overgrown#
+85022#Forsaken#
+85023#Heretical#
+85024#Cutthroat#
+85025#Blubbered#
+85026#Tidal#
+85027#Barnacled#
+85028#Tangling#
+85029#Gull-Eyed#
+85030#Beaconlit#
+85031#Driftborne#
+85032#Scurvy#
+85033#Reefborn#
+85034#Lookout's#
+85035#Powderproof#
+85036#Slick#
+85037#Clamshell#
+85038#Volatile#
+85039#Piking#
+85040#Smuggled#
+85041#Brawny#
+85042#Pilgrim#
+85043#Hymnless#
+85044#Bonefin#
+85045#Saltmarsh#
+85046#Briny#
+85047#Gunner's#
+85048#Faithless#
+85049#Tyrant#
+85050#Choral#
+85051#Penitent#
+85052#Hopping#
+85053#Baptismal#
+85054#Abyssal#
+85055#Reliquary#
+85056#Tidebound#
+85057#Abbess's#
+85058#Belfry#
+85059#Devouring#
+85060#Vanguard#
+85061#Coral#
+85062#Abyssal#
+85063#Tidal#
+85064#Noosed#
+85065#Headless#
+85066#Butchering#
+85067#Grave-Dug#
+85068#Gibbeted#
+85069#Lanternlit#
+85070#Hexing#
+85071#Night-Ridden#
+85072#Veiled#
+85073#Widowed#
+85074#Riverborn#
+85075#Grief-Rooted#
+85076#Wayworn#
+85077#Sorrowing#
+85078#Ferried#
+85079#Sunken#
+85080#Gnawing#
+85081#Keening#
+85082#Crabshell#
+85083#Saltworn#
+85084#Riptide#
+85085#Siren's#
+85086#Charred#
+85087#Pious#
+85088#Scourging#
+85089#Sooty#
+85090#Vigilant#
+85091#Censing#
+85092#Haloed#
+85093#Fallen#
+85094#Impish#
+85095#Mercenary#
+85096#Hounding#
+85097#Jesting#
+85098#Dueling#
+85099#Sanguine#
+85100#Warden#
+85101#Seared#
+85102#Cindering#
+85103#Emberbone#
+85104#Infernal#
+85105#Forged#
+85106#Slagged#
+85107#Flickering#
+85108#Pyre#
+85109#Ashbound#
+85110#Lamenting#
+85111#Warded#
+85112#Grieving#
+85113#Despairing#
+85114#Feathered#
+85115#Hornhide#
+85116#Galeborne#
+85117#Surefooted#
+85118#Thunderous#
+85119#Farseeing#
+85120#Frostbitten#
+85121#Wintry#
+85122#Icebound#
+85123#Witching#
+85124#Glinting#
+85125#Tuskborn#
+85126#Snowbound#
+85127#Wyrmhide#
+85128#Venomscaled#
+85129#Hatchling#
+85130#Goldhide#
+85131#Tyrannical#
+85132#Oathsworn#
+85133#Shieldwall#
+85134#Tempestuous#
+85135#Watchful#
+85136#Runed#
+85137#Heralding#
+85138#Ravenous#
+85139#Valiant#
+85140#Shadowed#
+85141#Smithing#
+85142#Blessed#
+85143#Farshot#
+85144#Arcane#
+85145#Shrouded#
+85146#Barrow#
+85147#Omen#
+85148#Marshlit#
+85149#Inkveiled#
+85150#Keelhauled#
+85151#Pyrebound#
+85152#Tolling#
+85153#Shackled#
+85154#Gilded#
+85155#Headsman's#
+85156#Slagforged#
+85157#Molten#
+85158#Courtly#
+85159#Thunderhead#
+85160#Squallborn#
+85161#Frostvein#
+85162#Rimemane#
+85163#Fimbulwinter#
+85164#Greenscale#
+85165#Thrice-Crowned#
+85166#Valhall#
+85167#Fallen#
+85168#Watchful#
+85169#Warbound#
