@@ -378,11 +378,13 @@ function	script	F_StarData	{
 	$@StarMaps$[60] = "a1_ember01"; $@StarNames$[60] = "Emberfall Road";
 	$@StarRegion[60] = 7; $@StarHunt[60] = 500; $@StarTier[60] = 3;
 	$@StarMobs$[60] = " 31487 31488 31489 31490 31491 ";
+	$@StarBosses$[60] = " 31499 ";
 	$@StarChests[60] = 1;
 	setarray $@StarSpotX[480], 219, 109, 79, 184; setarray $@StarSpotY[480], 67, 303, 116, 217; $@StarSpots[120] = 4;
 	$@StarMaps$[61] = "a1_ember02"; $@StarNames$[61] = "Emberfall Hollow";
 	$@StarRegion[61] = 7; $@StarHunt[61] = 500; $@StarTier[61] = 3;
 	$@StarMobs$[61] = " 31492 31493 31494 31495 31496 ";
+	$@StarBosses$[61] = " 31502 ";
 	$@StarChests[61] = 1;
 	setarray $@StarSpotX[488], 36, 351, 207, 227; setarray $@StarSpotY[488], 164, 15, 288, 95; $@StarSpots[122] = 4;
 	return;

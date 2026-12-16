@@ -1365,3 +1365,15 @@ Body:
     Sprite: GEOGRAPHER
   - Mob: A1_UNFINISHED_ARCHER
     Sprite: SHECIL
+  - Mob: A1_MOLTEN_HARE
+    Sprite: ECLIPSE
+  - Mob: A1_SLAG_TUSKER
+    Sprite: MAJORUROS
+  - Mob: A1_EMBER_MATRON
+    Sprite: ARGOS
+  - Mob: A1_CINDERDROP
+    Sprite: MAGMARING
+  - Mob: A1_ASHWING
+    Sprite: DRAINLIAR
+  - Mob: A1_KINDLED_QUEEN
+    Sprite: MAYA

@@ -666,6 +666,66 @@
      ]
     },
     {
+     "map": "a1_ember01",
+     "place": "Emberfall Road",
+     "mob": 31497,
+     "amount": 1,
+     "minutes": [
+      30,
+      50
+     ]
+    },
+    {
+     "map": "a1_ember01",
+     "place": "Emberfall Road",
+     "mob": 31498,
+     "amount": 1,
+     "minutes": [
+      20,
+      30
+     ]
+    },
+    {
+     "map": "a1_ember01",
+     "place": "Emberfall Road",
+     "mob": 31499,
+     "amount": 1,
+     "minutes": [
+      45,
+      60
+     ]
+    },
+    {
+     "map": "a1_ember02",
+     "place": "Emberfall Hollow",
+     "mob": 31500,
+     "amount": 1,
+     "minutes": [
+      30,
+      50
+     ]
+    },
+    {
+     "map": "a1_ember02",
+     "place": "Emberfall Hollow",
+     "mob": 31501,
+     "amount": 1,
+     "minutes": [
+      20,
+      30
+     ]
+    },
+    {
+     "map": "a1_ember02",
+     "place": "Emberfall Hollow",
+     "mob": 31502,
+     "amount": 1,
+     "minutes": [
+      45,
+      60
+     ]
+    },
+    {
      "map": "a1_rift001",
      "place": "Memory Rift: Geffen Field 0",
      "mob": 1079,

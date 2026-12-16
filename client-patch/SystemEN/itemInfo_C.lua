@@ -5794,6 +5794,72 @@ tbl_custom = {
 		ClassNum = 8,
 		costume = false
 	},
+	[61503] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "링",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Molten Hare's Foot",
+		identifiedResourceName = "브로치",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Still warm. It has never once stopped being lucky.", "^C47A00LUK +5, Perfect Dodge +5^000000", "^C47A00Critical +8^000000", "^C47A00Damage taken from Fire attacks -15%^000000", "^C47A00Max HP +12%^000000", "^C47A00When hit, 8% chance to bolt for 5 seconds: FLEE +30 and movement speed +25%^000000", "^C47A00LUK +12~24^000000", "^C47A00Critical +11~22^000000", "^C47A00MDEF +10~16^000000", "AGI +2", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 96^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61504] = {
+		unidentifiedDisplayName = "Unique Shield",
+		unidentifiedResourceName = "가드",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Slagtusk Guard",
+		identifiedResourceName = "쉴드",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "The tusk cooled into the shape of a shield. It still remembers charging.", "^C47A00VIT +4, Max HP +8%^000000", "^C47A00Damage taken from Fire and Earth attacks -15%^000000", "^C47A00Reflects 10% of melee physical damage taken^000000", "^C47A00Max HP +12%^000000", "^C47A00When hit, 8% chance to brace behind the slag for 5 seconds: damage taken -15%, and you can't be knocked back^000000", "^C47A00VIT +12~24^000000", "^C47A00Max HP +900~1800^000000", "^C47A00MDEF +10~16^000000", "Class:^6666CC Shield^000000", "Defense:^0000FF 6^000000", "Weight:^009900 130^000000", "Level Requirement:^009900 98^000000", "Jobs:^6666CC Swordman^000000" },
+		slotCount = 0,
+		ClassNum = 3,
+		costume = false
+	},
+	[61505] = {
+		unidentifiedDisplayName = "Unique Garment",
+		unidentifiedResourceName = "후드",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Embersilk Shawl",
+		identifiedResourceName = "망토",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Spun from threads that glow like a banked fire.", "^C47A00AGI +3, FLEE +12^000000", "^C47A00Damage taken from Fire attacks -20%^000000", "^C47A00Damage taken from Insect monsters -20%^000000", "^C47A00Max HP +15%^000000", "^C47A00When hit in melee, 10% chance to cast Spider Web on the attacker^000000", "^C47A00AGI +12~24^000000", "^C47A00FLEE +30~60^000000", "^C47A00MDEF +10~16^000000", "Class:^6666CC Garment^000000", "Defense:^0000FF 4^000000", "Weight:^009900 60^000000", "Level Requirement:^009900 99^000000", "Jobs:^6666CC Swordman, Merchant, Thief Classes, and Taekwon Boy/Girl, Taekwon Master^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61506] = {
+		unidentifiedDisplayName = "Unique Staff",
+		unidentifiedResourceName = "롯드",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Cinderdrop Wand",
+		identifiedResourceName = "아크완드",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "A drop of the fallen forge, caught before it could flee.", "^C47A00INT +3, Max SP +5%^000000", "^C47A00Fire magic damage +15%^000000", "^C47A00Cast time -8%^000000", "^C47A00Spells have an 8% chance to boil over for 5 seconds: Fire magic damage +20% and cast time -10%^000000", "^C47A00INT +12~24^000000", "^C47A00Max SP +160~320^000000", "^C47A00MDEF +10~16^000000", "INT +3", "MATK +15%", "Class:^6666CC One-Handed Staff^000000", "Attack:^CC0000 60^000000", "Weight:^009900 40^000000", "Weapon Level:^009900 4^000000", "Level Requirement:^009900 96^000000", "Jobs:^6666CC Mage, Acolyte Classes, and Soul Linker^000000" },
+		slotCount = 1,
+		ClassNum = 69,
+		costume = false
+	},
+	[61507] = {
+		unidentifiedDisplayName = "Unique Bow",
+		unidentifiedResourceName = "보우",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Ashwing Bow",
+		identifiedResourceName = "컴포지트보우",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Strung with a sinew that leaves a trail of ash in the air.", "^C47A00DEX +3, ATK +10^000000", "^C47A00Ranged physical damage +8%^000000", "^C47A00Damage against Plant and Insect monsters +10%^000000", "^C47A00ATK +13%^000000", "^C47A00Attacks have an 8% chance to scatter ash for 5 seconds: ranged physical damage +10% and ASPD +10%^000000", "^C47A00DEX +12~24^000000", "^C47A00ATK +60~120^000000", "^C47A00AGI +12~24^000000", "Class:^6666CC Bow^000000", "Attack:^CC0000 175^000000", "Weight:^009900 60^000000", "Weapon Level:^009900 4^000000", "Level Requirement:^009900 98^000000", "Jobs:^6666CC Archer Class, Thief and Rogue Jobs^000000" },
+		slotCount = 4,
+		ClassNum = 11,
+		costume = false
+	},
+	[61508] = {
+		unidentifiedDisplayName = "Unique Helmet",
+		unidentifiedResourceName = "헬름",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Kindled Crown",
+		identifiedResourceName = "크라운",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Every kindlefly in the hollow bows to whoever wears it.", "^C47A00INT +4, DEX +2^000000", "^C47A00MATK +10%^000000", "^C47A00Fire magic damage +15%^000000", "^C47A00Cast time -8%^000000", "^C47A00Magic attacks have a 10% chance to cast Fire Ball Lv 5 at the target^000000", "^C47A00INT +12~24^000000", "^C47A00Max SP +13~26%^000000", "^C47A00MDEF +10~16^000000", "INT +2", "Class:^6666CC Headgear^000000", "Defense:^0000FF 6^000000", "Position:^6666CC Upper^000000", "Weight:^009900 40^000000", "Level Requirement:^009900 99^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 0,
+		ClassNum = 45,
+		costume = false
+	},
 	[61192] = {
 		unidentifiedDisplayName = "Unique Garment",
 		unidentifiedResourceName = "후드",
@@ -22414,6 +22480,138 @@ tbl_custom = {
 		ClassNum = 8,
 		costume = false
 	},
+	[685031] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "링",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Molten Hare's Foot",
+		identifiedResourceName = "브로치",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Still warm. It has never once stopped being lucky.", "^C47A00LUK +5, Perfect Dodge +5^000000", "^C47A00Critical +8^000000", "^C47A00Damage taken from Fire attacks -15%^000000", "^C47A00Max HP +12%^000000", "^C47A00When hit, 8% chance to bolt for 5 seconds: FLEE +30 and movement speed +25%^000000", "^C47A00LUK +12~24^000000", "^C47A00Critical +11~22^000000", "^C47A00MDEF +10~16^000000", "AGI +2", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 96^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[685032] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "링",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Molten Hare's Foot",
+		identifiedResourceName = "브로치",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Still warm. It has never once stopped being lucky.", "^C47A00LUK +5, Perfect Dodge +5^000000", "^C47A00Critical +8^000000", "^C47A00Damage taken from Fire attacks -15%^000000", "^C47A00Max HP +12%^000000", "^C47A00When hit, 8% chance to bolt for 5 seconds: FLEE +30 and movement speed +25%^000000", "^C47A00LUK +12~24^000000", "^C47A00Critical +11~22^000000", "^C47A00MDEF +10~16^000000", "AGI +2", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 96^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 2,
+		ClassNum = 0,
+		costume = false
+	},
+	[685041] = {
+		unidentifiedDisplayName = "Unique Shield",
+		unidentifiedResourceName = "가드",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Slagtusk Guard",
+		identifiedResourceName = "쉴드",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "The tusk cooled into the shape of a shield. It still remembers charging.", "^C47A00VIT +4, Max HP +8%^000000", "^C47A00Damage taken from Fire and Earth attacks -15%^000000", "^C47A00Reflects 10% of melee physical damage taken^000000", "^C47A00Max HP +12%^000000", "^C47A00When hit, 8% chance to brace behind the slag for 5 seconds: damage taken -15%, and you can't be knocked back^000000", "^C47A00VIT +12~24^000000", "^C47A00Max HP +900~1800^000000", "^C47A00MDEF +10~16^000000", "Class:^6666CC Shield^000000", "Defense:^0000FF 6^000000", "Weight:^009900 130^000000", "Level Requirement:^009900 98^000000", "Jobs:^6666CC Swordman^000000" },
+		slotCount = 1,
+		ClassNum = 3,
+		costume = false
+	},
+	[685042] = {
+		unidentifiedDisplayName = "Unique Shield",
+		unidentifiedResourceName = "가드",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Slagtusk Guard",
+		identifiedResourceName = "쉴드",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "The tusk cooled into the shape of a shield. It still remembers charging.", "^C47A00VIT +4, Max HP +8%^000000", "^C47A00Damage taken from Fire and Earth attacks -15%^000000", "^C47A00Reflects 10% of melee physical damage taken^000000", "^C47A00Max HP +12%^000000", "^C47A00When hit, 8% chance to brace behind the slag for 5 seconds: damage taken -15%, and you can't be knocked back^000000", "^C47A00VIT +12~24^000000", "^C47A00Max HP +900~1800^000000", "^C47A00MDEF +10~16^000000", "Class:^6666CC Shield^000000", "Defense:^0000FF 6^000000", "Weight:^009900 130^000000", "Level Requirement:^009900 98^000000", "Jobs:^6666CC Swordman^000000" },
+		slotCount = 2,
+		ClassNum = 3,
+		costume = false
+	},
+	[685043] = {
+		unidentifiedDisplayName = "Unique Shield",
+		unidentifiedResourceName = "가드",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Slagtusk Guard",
+		identifiedResourceName = "쉴드",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "The tusk cooled into the shape of a shield. It still remembers charging.", "^C47A00VIT +4, Max HP +8%^000000", "^C47A00Damage taken from Fire and Earth attacks -15%^000000", "^C47A00Reflects 10% of melee physical damage taken^000000", "^C47A00Max HP +12%^000000", "^C47A00When hit, 8% chance to brace behind the slag for 5 seconds: damage taken -15%, and you can't be knocked back^000000", "^C47A00VIT +12~24^000000", "^C47A00Max HP +900~1800^000000", "^C47A00MDEF +10~16^000000", "Class:^6666CC Shield^000000", "Defense:^0000FF 6^000000", "Weight:^009900 130^000000", "Level Requirement:^009900 98^000000", "Jobs:^6666CC Swordman^000000" },
+		slotCount = 3,
+		ClassNum = 3,
+		costume = false
+	},
+	[685051] = {
+		unidentifiedDisplayName = "Unique Garment",
+		unidentifiedResourceName = "후드",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Embersilk Shawl",
+		identifiedResourceName = "망토",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Spun from threads that glow like a banked fire.", "^C47A00AGI +3, FLEE +12^000000", "^C47A00Damage taken from Fire attacks -20%^000000", "^C47A00Damage taken from Insect monsters -20%^000000", "^C47A00Max HP +15%^000000", "^C47A00When hit in melee, 10% chance to cast Spider Web on the attacker^000000", "^C47A00AGI +12~24^000000", "^C47A00FLEE +30~60^000000", "^C47A00MDEF +10~16^000000", "Class:^6666CC Garment^000000", "Defense:^0000FF 4^000000", "Weight:^009900 60^000000", "Level Requirement:^009900 99^000000", "Jobs:^6666CC Swordman, Merchant, Thief Classes, and Taekwon Boy/Girl, Taekwon Master^000000" },
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[685052] = {
+		unidentifiedDisplayName = "Unique Garment",
+		unidentifiedResourceName = "후드",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Embersilk Shawl",
+		identifiedResourceName = "망토",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Spun from threads that glow like a banked fire.", "^C47A00AGI +3, FLEE +12^000000", "^C47A00Damage taken from Fire attacks -20%^000000", "^C47A00Damage taken from Insect monsters -20%^000000", "^C47A00Max HP +15%^000000", "^C47A00When hit in melee, 10% chance to cast Spider Web on the attacker^000000", "^C47A00AGI +12~24^000000", "^C47A00FLEE +30~60^000000", "^C47A00MDEF +10~16^000000", "Class:^6666CC Garment^000000", "Defense:^0000FF 4^000000", "Weight:^009900 60^000000", "Level Requirement:^009900 99^000000", "Jobs:^6666CC Swordman, Merchant, Thief Classes, and Taekwon Boy/Girl, Taekwon Master^000000" },
+		slotCount = 2,
+		ClassNum = 0,
+		costume = false
+	},
+	[685062] = {
+		unidentifiedDisplayName = "Unique Staff",
+		unidentifiedResourceName = "롯드",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Cinderdrop Wand",
+		identifiedResourceName = "아크완드",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "A drop of the fallen forge, caught before it could flee.", "^C47A00INT +3, Max SP +5%^000000", "^C47A00Fire magic damage +15%^000000", "^C47A00Cast time -8%^000000", "^C47A00Spells have an 8% chance to boil over for 5 seconds: Fire magic damage +20% and cast time -10%^000000", "^C47A00INT +12~24^000000", "^C47A00Max SP +160~320^000000", "^C47A00MDEF +10~16^000000", "INT +3", "MATK +15%", "Class:^6666CC One-Handed Staff^000000", "Attack:^CC0000 60^000000", "Weight:^009900 40^000000", "Weapon Level:^009900 4^000000", "Level Requirement:^009900 96^000000", "Jobs:^6666CC Mage, Acolyte Classes, and Soul Linker^000000" },
+		slotCount = 2,
+		ClassNum = 69,
+		costume = false
+	},
+	[685063] = {
+		unidentifiedDisplayName = "Unique Staff",
+		unidentifiedResourceName = "롯드",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Cinderdrop Wand",
+		identifiedResourceName = "아크완드",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "A drop of the fallen forge, caught before it could flee.", "^C47A00INT +3, Max SP +5%^000000", "^C47A00Fire magic damage +15%^000000", "^C47A00Cast time -8%^000000", "^C47A00Spells have an 8% chance to boil over for 5 seconds: Fire magic damage +20% and cast time -10%^000000", "^C47A00INT +12~24^000000", "^C47A00Max SP +160~320^000000", "^C47A00MDEF +10~16^000000", "INT +3", "MATK +15%", "Class:^6666CC One-Handed Staff^000000", "Attack:^CC0000 60^000000", "Weight:^009900 40^000000", "Weapon Level:^009900 4^000000", "Level Requirement:^009900 96^000000", "Jobs:^6666CC Mage, Acolyte Classes, and Soul Linker^000000" },
+		slotCount = 3,
+		ClassNum = 69,
+		costume = false
+	},
+	[685064] = {
+		unidentifiedDisplayName = "Unique Staff",
+		unidentifiedResourceName = "롯드",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Cinderdrop Wand",
+		identifiedResourceName = "아크완드",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "A drop of the fallen forge, caught before it could flee.", "^C47A00INT +3, Max SP +5%^000000", "^C47A00Fire magic damage +15%^000000", "^C47A00Cast time -8%^000000", "^C47A00Spells have an 8% chance to boil over for 5 seconds: Fire magic damage +20% and cast time -10%^000000", "^C47A00INT +12~24^000000", "^C47A00Max SP +160~320^000000", "^C47A00MDEF +10~16^000000", "INT +3", "MATK +15%", "Class:^6666CC One-Handed Staff^000000", "Attack:^CC0000 60^000000", "Weight:^009900 40^000000", "Weapon Level:^009900 4^000000", "Level Requirement:^009900 96^000000", "Jobs:^6666CC Mage, Acolyte Classes, and Soul Linker^000000" },
+		slotCount = 4,
+		ClassNum = 69,
+		costume = false
+	},
+	[685081] = {
+		unidentifiedDisplayName = "Unique Helmet",
+		unidentifiedResourceName = "헬름",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Kindled Crown",
+		identifiedResourceName = "크라운",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Every kindlefly in the hollow bows to whoever wears it.", "^C47A00INT +4, DEX +2^000000", "^C47A00MATK +10%^000000", "^C47A00Fire magic damage +15%^000000", "^C47A00Cast time -8%^000000", "^C47A00Magic attacks have a 10% chance to cast Fire Ball Lv 5 at the target^000000", "^C47A00INT +12~24^000000", "^C47A00Max SP +13~26%^000000", "^C47A00MDEF +10~16^000000", "INT +2", "Class:^6666CC Headgear^000000", "Defense:^0000FF 6^000000", "Position:^6666CC Upper^000000", "Weight:^009900 40^000000", "Level Requirement:^009900 99^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 1,
+		ClassNum = 45,
+		costume = false
+	},
+	[685082] = {
+		unidentifiedDisplayName = "Unique Helmet",
+		unidentifiedResourceName = "헬름",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Kindled Crown",
+		identifiedResourceName = "크라운",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Every kindlefly in the hollow bows to whoever wears it.", "^C47A00INT +4, DEX +2^000000", "^C47A00MATK +10%^000000", "^C47A00Fire magic damage +15%^000000", "^C47A00Cast time -8%^000000", "^C47A00Magic attacks have a 10% chance to cast Fire Ball Lv 5 at the target^000000", "^C47A00INT +12~24^000000", "^C47A00Max SP +13~26%^000000", "^C47A00MDEF +10~16^000000", "INT +2", "Class:^6666CC Headgear^000000", "Defense:^0000FF 6^000000", "Position:^6666CC Upper^000000", "Weight:^009900 40^000000", "Level Requirement:^009900 99^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 2,
+		ClassNum = 45,
+		costume = false
+	},
 	[681921] = {
 		unidentifiedDisplayName = "Unique Garment",
 		unidentifiedResourceName = "후드",
@@ -37409,6 +37607,78 @@ tbl_custom = {
 		costume = false,
 		EffectID = 1186
 	},
+	[75181] = {
+		unidentifiedDisplayName = "Foil Molten Hare Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "LUK +7, Perfect Dodge +7, Critical +6", "When hit, 6% chance to bolt for 5 seconds: movement speed +30% and FLEE +36", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Molten Hare Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "LUK +7, Perfect Dodge +7, Critical +6", "When hit, 6% chance to bolt for 5 seconds: movement speed +30% and FLEE +36", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75182] = {
+		unidentifiedDisplayName = "Foil Slag Tusker Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +18%, VIT +5", "You can't be knocked back", "Damage taken from Fire attacks -12%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Slag Tusker Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +18%, VIT +5", "You can't be knocked back", "Damage taken from Fire attacks -12%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75183] = {
+		unidentifiedDisplayName = "Foil Ember Matron Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Fire attacks -30%", "FLEE +18, Max HP +9%", "When hit, 12% chance to cast Fire Bolt level 5 on the attacker", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Ember Matron Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Fire attacks -30%", "FLEE +18, Max HP +9%", "When hit, 12% chance to cast Fire Bolt level 5 on the attacker", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75184] = {
+		unidentifiedDisplayName = "Foil Cinderdrop Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage against Plant and Earth monsters +18%", "ATK +18, MATK +6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Cinderdrop Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage against Plant and Earth monsters +18%", "ATK +18, MATK +6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75185] = {
+		unidentifiedDisplayName = "Foil Ashwing Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "AGI +5, FLEE +12, Max HP +6%", "Damage taken from Dark attacks -18%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Ashwing Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "AGI +5, FLEE +12, Max HP +6%", "Damage taken from Dark attacks -18%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75186] = {
+		unidentifiedDisplayName = "Foil Kindled Queen Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "INT +5, Fire magic damage +18%", "Cast time -9%", "Immune to Sleep", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Kindled Queen Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "INT +5, Fire magic damage +18%", "Cast time -9%", "Immune to Sleep", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
 	-- End of foil cards.
 	-- Elite cards, written by deploy/foils/build.py.
 	[84001] = {
@@ -48456,6 +48726,54 @@ tbl_custom = {
 		costume = false,
 		EffectID = 1186
 	},
+	[85181] = {
+		unidentifiedDisplayName = "Elite Molten Hare Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "LUK +8, Perfect Dodge +8, Critical +7", "When hit, 7% chance to bolt for 5 seconds: movement speed +35% and FLEE +42", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Molten Hare Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "LUK +8, Perfect Dodge +8, Critical +7", "When hit, 7% chance to bolt for 5 seconds: movement speed +35% and FLEE +42", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[85182] = {
+		unidentifiedDisplayName = "Elite Slag Tusker Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +21%, VIT +6", "You can't be knocked back", "Damage taken from Fire attacks -14%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Slag Tusker Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +21%, VIT +6", "You can't be knocked back", "Damage taken from Fire attacks -14%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[85184] = {
+		unidentifiedDisplayName = "Elite Cinderdrop Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage against Plant and Earth monsters +21%", "ATK +21, MATK +7%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Cinderdrop Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage against Plant and Earth monsters +21%", "ATK +21, MATK +7%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[85185] = {
+		unidentifiedDisplayName = "Elite Ashwing Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "AGI +6, FLEE +14, Max HP +7%", "Damage taken from Dark attacks -21%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Ashwing Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "AGI +6, FLEE +14, Max HP +7%", "Damage taken from Dark attacks -21%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
 	-- End of elite cards.
 	-- Card albums, written by deploy/album/books.py.
 
@@ -54802,6 +55120,78 @@ tbl_override = {
 		identifiedDisplayName = "Unfinished Archer Card",
 		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = { "Ranged physical damage +10%", "DEX +3", "HIT +10", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[32181] = {
+		unidentifiedDisplayName = "Molten Hare Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "LUK +6, Perfect Dodge +6, Critical +5", "When hit, 5% chance to bolt for 5 seconds: movement speed +25% and FLEE +30", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Molten Hare Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "LUK +6, Perfect Dodge +6, Critical +5", "When hit, 5% chance to bolt for 5 seconds: movement speed +25% and FLEE +30", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[32182] = {
+		unidentifiedDisplayName = "Slag Tusker Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +15%, VIT +4", "You can't be knocked back", "Damage taken from Fire attacks -10%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Slag Tusker Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +15%, VIT +4", "You can't be knocked back", "Damage taken from Fire attacks -10%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[32183] = {
+		unidentifiedDisplayName = "Ember Matron Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Fire attacks -25%", "FLEE +15, Max HP +8%", "When hit, 10% chance to cast Fire Bolt level 5 on the attacker", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Ember Matron Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Fire attacks -25%", "FLEE +15, Max HP +8%", "When hit, 10% chance to cast Fire Bolt level 5 on the attacker", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[32184] = {
+		unidentifiedDisplayName = "Cinderdrop Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage against Plant and Earth monsters +15%", "ATK +15, MATK +5%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Cinderdrop Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage against Plant and Earth monsters +15%", "ATK +15, MATK +5%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[32185] = {
+		unidentifiedDisplayName = "Ashwing Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "AGI +4, FLEE +10, Max HP +5%", "Damage taken from Dark attacks -15%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Ashwing Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "AGI +4, FLEE +10, Max HP +5%", "Damage taken from Dark attacks -15%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[32186] = {
+		unidentifiedDisplayName = "Kindled Queen Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "INT +4, Fire magic damage +15%", "Cast time -8%", "Immune to Sleep", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Kindled Queen Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "INT +4, Fire magic damage +15%", "Cast time -8%", "Immune to Sleep", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false,

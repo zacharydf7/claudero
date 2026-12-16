@@ -24047,3 +24047,294 @@ Body:
       - Item: Unfinished_Archer_Card
         Rate: 1
         StealProtected: true
+  # Emberfall's rare monsters and bosses (npc/custom/act1.txt).
+  - Id: 31497
+    AegisName: A1_MOLTEN_HARE
+    Name: Molten Hare
+    Level: 96
+    Hp: 60000
+    BaseExp: 90000
+    JobExp: 58500
+    Attack: 1800
+    Attack2: 2300
+    Defense: 40
+    MagicDefense: 50
+    Str: 80
+    Agi: 140
+    Vit: 70
+    Int: 40
+    Dex: 110
+    Luk: 120
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Brute
+    Element: Fire
+    ElementLevel: 2
+    WalkSpeed: 150
+    AttackDelay: 1456
+    AttackMotion: 456
+    ClientAttackMotion: 264
+    DamageMotion: 336
+    Ai: 01
+    Drops:
+      - Item: Smoldering_Hide
+        Rate: 5000
+      - Item: Four_Leaf_Clover
+        Rate: 500
+      - Item: Gold_Chest_Key
+        Rate: 1500
+      - Item: Old_Violet_Box
+        Rate: 300
+      - Item: Elunium
+        Rate: 500
+      - Item: Molten_Hares_Foot
+        Rate: 100
+      - Item: Molten_Hare_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31498
+    AegisName: A1_SLAG_TUSKER
+    Name: Slag Tusker
+    Level: 98
+    Hp: 160000
+    BaseExp: 140000
+    JobExp: 91000
+    Attack: 2700
+    Attack2: 3400
+    Defense: 80
+    MagicDefense: 30
+    Str: 140
+    Agi: 70
+    Vit: 140
+    Int: 20
+    Dex: 120
+    Luk: 40
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Brute
+    Element: Earth
+    ElementLevel: 3
+    WalkSpeed: 200
+    AttackDelay: 1100
+    AttackMotion: 960
+    ClientAttackMotion: 1728
+    DamageMotion: 780
+    Ai: 03
+    Drops:
+      - Item: Slag_Chitin
+        Rate: 5000
+      - Item: Smoldering_Hide
+        Rate: 3000
+      - Item: Forge_Heartcoal
+        Rate: 2000
+      - Item: Oridecon
+        Rate: 300
+      - Item: Elunium
+        Rate: 300
+      - Item: Old_Violet_Box
+        Rate: 200
+      - Item: Slagtusk_Guard
+        Rate: 70
+      - Item: Slag_Tusker_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31499
+    AegisName: A1_EMBER_MATRON
+    Name: Ember Matron
+    Level: 99
+    Hp: 420000
+    BaseExp: 230000
+    JobExp: 149500
+    Attack: 2800
+    Attack2: 3600
+    Defense: 70
+    MagicDefense: 60
+    Str: 130
+    Agi: 90
+    Vit: 120
+    Int: 80
+    Dex: 140
+    Luk: 60
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Insect
+    Element: Fire
+    ElementLevel: 3
+    WalkSpeed: 200
+    AttackDelay: 1468
+    AttackMotion: 468
+    ClientAttackMotion: 216
+    DamageMotion: 768
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Smoldering_Hide
+        Rate: 5000
+      - Item: Slag_Chitin
+        Rate: 5000
+      - Item: Forge_Heartcoal
+        Rate: 3000
+      - Item: Gold_Chest_Key
+        Rate: 3000
+      - Item: Elunium
+        Rate: 1500
+      - Item: Oridecon
+        Rate: 1000
+      - Item: Old_Violet_Box
+        Rate: 1000
+      - Item: Embersilk_Shawl
+        Rate: 150
+      - Item: Ember_Matron_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31500
+    AegisName: A1_CINDERDROP
+    Name: Cinderdrop
+    Level: 96
+    Hp: 55000
+    BaseExp: 85000
+    JobExp: 55250
+    Attack: 1700
+    Attack2: 2200
+    Defense: 50
+    MagicDefense: 60
+    Str: 60
+    Agi: 120
+    Vit: 80
+    Int: 90
+    Dex: 110
+    Luk: 110
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Formless
+    Element: Fire
+    ElementLevel: 3
+    WalkSpeed: 150
+    AttackDelay: 1472
+    AttackMotion: 384
+    ClientAttackMotion: 336
+    DamageMotion: 288
+    Ai: 01
+    Drops:
+      - Item: Soulfire_Spore
+        Rate: 5000
+      - Item: Blazeroot_Fiber
+        Rate: 2000
+      - Item: Gold_Chest_Key
+        Rate: 1500
+      - Item: Old_Violet_Box
+        Rate: 300
+      - Item: Oridecon
+        Rate: 500
+      - Item: Cinderdrop_Wand
+        Rate: 100
+      - Item: Cinderdrop_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31501
+    AegisName: A1_ASHWING
+    Name: Ashwing
+    Level: 98
+    Hp: 140000
+    BaseExp: 130000
+    JobExp: 84500
+    Attack: 2600
+    Attack2: 3300
+    Defense: 50
+    MagicDefense: 40
+    Str: 120
+    Agi: 130
+    Vit: 100
+    Int: 50
+    Dex: 130
+    Luk: 50
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Brute
+    Element: Dark
+    ElementLevel: 3
+    WalkSpeed: 150
+    AttackDelay: 1276
+    AttackMotion: 576
+    ClientAttackMotion: 288
+    DamageMotion: 384
+    Ai: 04
+    Drops:
+      - Item: Kindled_Wing
+        Rate: 5000
+      - Item: Soulfire_Spore
+        Rate: 3000
+      - Item: Forge_Heartcoal
+        Rate: 2000
+      - Item: Oridecon
+        Rate: 300
+      - Item: Elunium
+        Rate: 300
+      - Item: Old_Violet_Box
+        Rate: 200
+      - Item: Ashwing_Bow
+        Rate: 70
+      - Item: Ashwing_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31502
+    AegisName: A1_KINDLED_QUEEN
+    Name: Kindled Queen
+    Level: 99
+    Hp: 440000
+    BaseExp: 240000
+    JobExp: 156000
+    Attack: 2700
+    Attack2: 3500
+    Defense: 75
+    MagicDefense: 70
+    Str: 120
+    Agi: 80
+    Vit: 130
+    Int: 100
+    Dex: 140
+    Luk: 60
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Insect
+    Element: Fire
+    ElementLevel: 3
+    WalkSpeed: 200
+    AttackDelay: 864
+    AttackMotion: 1000
+    ClientAttackMotion: 624
+    DamageMotion: 480
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Kindled_Wing
+        Rate: 5000
+      - Item: Soulfire_Spore
+        Rate: 5000
+      - Item: Blazeroot_Fiber
+        Rate: 3000
+      - Item: Gold_Chest_Key
+        Rate: 3000
+      - Item: Elunium
+        Rate: 1500
+      - Item: Oridecon
+        Rate: 1000
+      - Item: Old_Violet_Box
+        Rate: 1000
+      - Item: Kindled_Crown
+        Rate: 150
+      - Item: Kindled_Queen_Card
+        Rate: 1
+        StealProtected: true

@@ -9798,6 +9798,97 @@ Body:
       bonus bLongAtkRate,10;
       bonus bDex,3;
       bonus bHit,10;
+  - Id: 32181
+    AegisName: Molten_Hare_Card
+    Name: Molten Hare Card
+    Type: Card
+    Buy: 19200
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bLuk,6;
+      bonus bFlee2,6;
+      bonus bCritical,5;
+      autobonus2 "{ bonus bSpeedRate,25; bonus bFlee,30; }",50,5000,BF_WEAPON|BF_MAGIC,
+        "{ specialeffect2 EF_INCAGILITY; }";
+  - Id: 32182
+    AegisName: Slag_Tusker_Card
+    Name: Slag Tusker Card
+    Type: Card
+    Buy: 19600
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,15;
+      bonus bVit,4;
+      bonus bNoKnockback;
+      bonus2 bSubEle,Ele_Fire,10;
+  - Id: 32183
+    AegisName: Ember_Matron_Card
+    Name: Ember Matron Card
+    Type: Card
+    Buy: 19800
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubEle,Ele_Fire,25;
+      bonus bFlee,15;
+      bonus bMaxHPrate,8;
+      bonus3 bAutoSpellWhenHit,"MG_FIREBOLT",5,100;
+  - Id: 32184
+    AegisName: Cinderdrop_Card
+    Name: Cinderdrop Card
+    Type: Card
+    Buy: 19200
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bAddRace,RC_Plant,15;
+      bonus2 bAddEle,Ele_Earth,15;
+      bonus bBaseAtk,15;
+      bonus bMatkRate,5;
+  - Id: 32185
+    AegisName: Ashwing_Card
+    Name: Ashwing Card
+    Type: Card
+    Buy: 19600
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAgi,4;
+      bonus bFlee,10;
+      bonus bMaxHPrate,5;
+      bonus2 bSubEle,Ele_Dark,15;
+  - Id: 32186
+    AegisName: Kindled_Queen_Card
+    Name: Kindled Queen Card
+    Type: Card
+    Buy: 19800
+    Weight: 10
+    Locations:
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bInt,4;
+      bonus2 bMagicAtkEle,Ele_Fire,15;
+      bonus bCastrate,-8;
+      bonus2 bResEff,Eff_Sleep,10000;
 
   # Uniques: fixed powers on an existing base, with its stats and sprite. They use IDs 61000-61999 (crafting.txt
   # refuses that range), drop unidentified from npc/custom/loot.txt with a server announcement, and show a red pillar.
@@ -23461,6 +23552,192 @@ Body:
       bonus2 bIgnoreDefRaceRate,RC_All,20;
       bonus3 bAutoSpell,"PR_LEXAETERNA",1,150;
       bonus bAtkRate,2*@charge61500;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61503
+    AegisName: Molten_Hares_Foot
+    Name: Molten Hare's Foot
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 96
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2;
+      bonus bLuk,5; bonus bFlee2,5;
+      bonus bCritical,8;
+      bonus2 bSubEle,Ele_Fire,15;
+      bonus bMaxHPrate,12;
+      autobonus2 "{ bonus bFlee,30; bonus bSpeedRate,25; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_INCAGILITY; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61504
+    AegisName: Slagtusk_Guard
+    Name: Slagtusk Guard
+    Type: Armor
+    Buy: 56000
+    Weight: 1300
+    Defense: 6
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 3
+    EquipLevelMin: 98
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,4; bonus bMaxHPrate,8;
+      bonus2 bSubEle,Ele_Fire,15; bonus2 bSubEle,Ele_Earth,15;
+      bonus bShortWeaponDamageReturn,10;
+      bonus bMaxHPrate,12;
+      autobonus2 "{ bonus2 bSubRace,RC_All,15; bonus bNoKnockback; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_GUARD; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61505
+    AegisName: Embersilk_Shawl
+    Name: Embersilk Shawl
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,3; bonus bFlee,12;
+      bonus2 bSubEle,Ele_Fire,20;
+      bonus2 bSubRace,RC_Insect,20;
+      bonus bMaxHPrate,15;
+      bonus5 bAutoSpellWhenHit,"PF_SPIDERWEB",1,100,BF_WEAPON|BF_SHORT,1;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61506
+    AegisName: Cinderdrop_Wand
+    Name: Cinderdrop Wand
+    Type: Weapon
+    SubType: Staff
+    Buy: 45000
+    Weight: 400
+    Attack: 60
+    Range: 1
+    Slots: 1
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Wizard: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 96
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,3;
+      bonus bMatkRate,15;
+      bonus bInt,3; bonus bMaxSPrate,5;
+      bonus2 bMagicAtkEle,Ele_Fire,15;
+      bonus bCastrate,-8;
+      autobonus "{ bonus2 bMagicAtkEle,Ele_Fire,20; bonus bCastrate,-10; }",80,5000,BF_MAGIC,"{ specialeffect2 EF_ENERGYCOAT; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61507
+    AegisName: Ashwing_Bow
+    Name: Ashwing Bow
+    Type: Weapon
+    SubType: Bow
+    Buy: 2500
+    Weight: 600
+    Attack: 175
+    Range: 5
+    Slots: 4
+    Jobs:
+      Archer: true
+      BardDancer: true
+      Hunter: true
+      Rogue: true
+      Thief: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 98
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,3; bonus bBaseAtk,10;
+      bonus bLongAtkRate,8;
+      bonus2 bAddRace,RC_Plant,10; bonus2 bAddRace,RC_Insect,10;
+      bonus bAtkRate,13;
+      autobonus "{ bonus bLongAtkRate,10; bonus bAspdRate,10; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_SIGHT; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61508
+    AegisName: Kindled_Crown
+    Name: Kindled Crown
+    Type: Armor
+    Buy: 20
+    Weight: 400
+    Defense: 6
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 45
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      bonus bInt,4; bonus bDex,2;
+      bonus bMatkRate,10;
+      bonus2 bMagicAtkEle,Ele_Fire,15;
+      bonus bCastrate,-8;
+      bonus5 bAutoSpell,"MG_FIREBALL",5,100,BF_MAGIC,1;
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -60720,6 +60997,398 @@ Body:
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 685031
+    AegisName: Molten_Hares_Foot_S1
+    Original: Molten_Hares_Foot
+    Name: Molten Hare's Foot
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 96
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2;
+      bonus bLuk,5; bonus bFlee2,5;
+      bonus bCritical,8;
+      bonus2 bSubEle,Ele_Fire,15;
+      bonus bMaxHPrate,12;
+      autobonus2 "{ bonus bFlee,30; bonus bSpeedRate,25; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_INCAGILITY; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 685032
+    AegisName: Molten_Hares_Foot_S2
+    Original: Molten_Hares_Foot
+    Name: Molten Hare's Foot
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 96
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2;
+      bonus bLuk,5; bonus bFlee2,5;
+      bonus bCritical,8;
+      bonus2 bSubEle,Ele_Fire,15;
+      bonus bMaxHPrate,12;
+      autobonus2 "{ bonus bFlee,30; bonus bSpeedRate,25; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_INCAGILITY; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 685041
+    AegisName: Slagtusk_Guard_S1
+    Original: Slagtusk_Guard
+    Name: Slagtusk Guard
+    Type: Armor
+    Buy: 56000
+    Weight: 1300
+    Defense: 6
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 1
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 3
+    EquipLevelMin: 98
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,4; bonus bMaxHPrate,8;
+      bonus2 bSubEle,Ele_Fire,15; bonus2 bSubEle,Ele_Earth,15;
+      bonus bShortWeaponDamageReturn,10;
+      bonus bMaxHPrate,12;
+      autobonus2 "{ bonus2 bSubRace,RC_All,15; bonus bNoKnockback; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_GUARD; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 685042
+    AegisName: Slagtusk_Guard_S2
+    Original: Slagtusk_Guard
+    Name: Slagtusk Guard
+    Type: Armor
+    Buy: 56000
+    Weight: 1300
+    Defense: 6
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 2
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 3
+    EquipLevelMin: 98
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,4; bonus bMaxHPrate,8;
+      bonus2 bSubEle,Ele_Fire,15; bonus2 bSubEle,Ele_Earth,15;
+      bonus bShortWeaponDamageReturn,10;
+      bonus bMaxHPrate,12;
+      autobonus2 "{ bonus2 bSubRace,RC_All,15; bonus bNoKnockback; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_GUARD; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 685043
+    AegisName: Slagtusk_Guard_S3
+    Original: Slagtusk_Guard
+    Name: Slagtusk Guard
+    Type: Armor
+    Buy: 56000
+    Weight: 1300
+    Defense: 6
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 3
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 3
+    EquipLevelMin: 98
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,4; bonus bMaxHPrate,8;
+      bonus2 bSubEle,Ele_Fire,15; bonus2 bSubEle,Ele_Earth,15;
+      bonus bShortWeaponDamageReturn,10;
+      bonus bMaxHPrate,12;
+      autobonus2 "{ bonus2 bSubRace,RC_All,15; bonus bNoKnockback; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_GUARD; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 685051
+    AegisName: Embersilk_Shawl_S1
+    Original: Embersilk_Shawl
+    Name: Embersilk Shawl
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,3; bonus bFlee,12;
+      bonus2 bSubEle,Ele_Fire,20;
+      bonus2 bSubRace,RC_Insect,20;
+      bonus bMaxHPrate,15;
+      bonus5 bAutoSpellWhenHit,"PF_SPIDERWEB",1,100,BF_WEAPON|BF_SHORT,1;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 685052
+    AegisName: Embersilk_Shawl_S2
+    Original: Embersilk_Shawl
+    Name: Embersilk Shawl
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,3; bonus bFlee,12;
+      bonus2 bSubEle,Ele_Fire,20;
+      bonus2 bSubRace,RC_Insect,20;
+      bonus bMaxHPrate,15;
+      bonus5 bAutoSpellWhenHit,"PF_SPIDERWEB",1,100,BF_WEAPON|BF_SHORT,1;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 685062
+    AegisName: Cinderdrop_Wand_S2
+    Original: Cinderdrop_Wand
+    Name: Cinderdrop Wand
+    Type: Weapon
+    SubType: Staff
+    Buy: 45000
+    Weight: 400
+    Attack: 60
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Wizard: true
+    Slots: 2
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 96
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,3;
+      bonus bMatkRate,15;
+      bonus bInt,3; bonus bMaxSPrate,5;
+      bonus2 bMagicAtkEle,Ele_Fire,15;
+      bonus bCastrate,-8;
+      autobonus "{ bonus2 bMagicAtkEle,Ele_Fire,20; bonus bCastrate,-10; }",80,5000,BF_MAGIC,"{ specialeffect2 EF_ENERGYCOAT; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 685063
+    AegisName: Cinderdrop_Wand_S3
+    Original: Cinderdrop_Wand
+    Name: Cinderdrop Wand
+    Type: Weapon
+    SubType: Staff
+    Buy: 45000
+    Weight: 400
+    Attack: 60
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Wizard: true
+    Slots: 3
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 96
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,3;
+      bonus bMatkRate,15;
+      bonus bInt,3; bonus bMaxSPrate,5;
+      bonus2 bMagicAtkEle,Ele_Fire,15;
+      bonus bCastrate,-8;
+      autobonus "{ bonus2 bMagicAtkEle,Ele_Fire,20; bonus bCastrate,-10; }",80,5000,BF_MAGIC,"{ specialeffect2 EF_ENERGYCOAT; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 685064
+    AegisName: Cinderdrop_Wand_S4
+    Original: Cinderdrop_Wand
+    Name: Cinderdrop Wand
+    Type: Weapon
+    SubType: Staff
+    Buy: 45000
+    Weight: 400
+    Attack: 60
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Wizard: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 96
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,3;
+      bonus bMatkRate,15;
+      bonus bInt,3; bonus bMaxSPrate,5;
+      bonus2 bMagicAtkEle,Ele_Fire,15;
+      bonus bCastrate,-8;
+      autobonus "{ bonus2 bMagicAtkEle,Ele_Fire,20; bonus bCastrate,-10; }",80,5000,BF_MAGIC,"{ specialeffect2 EF_ENERGYCOAT; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 685081
+    AegisName: Kindled_Crown_S1
+    Original: Kindled_Crown
+    Name: Kindled Crown
+    Type: Armor
+    Buy: 20
+    Weight: 400
+    Defense: 6
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 45
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      bonus bInt,4; bonus bDex,2;
+      bonus bMatkRate,10;
+      bonus2 bMagicAtkEle,Ele_Fire,15;
+      bonus bCastrate,-8;
+      bonus5 bAutoSpell,"MG_FIREBALL",5,100,BF_MAGIC,1;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 685082
+    AegisName: Kindled_Crown_S2
+    Original: Kindled_Crown
+    Name: Kindled Crown
+    Type: Armor
+    Buy: 20
+    Weight: 400
+    Defense: 6
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 45
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      bonus bInt,4; bonus bDex,2;
+      bonus bMatkRate,10;
+      bonus2 bMagicAtkEle,Ele_Fire,15;
+      bonus bCastrate,-8;
+      bonus5 bAutoSpell,"MG_FIREBALL",5,100,BF_MAGIC,1;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 681921
     AegisName: Second_Wind_Sash_S1
     Original: Second_Wind_Sash
@@ -96674,6 +97343,410 @@ Body:
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 615031
+    AegisName: Molten_Hares_Foot_S1_Old
+    AliasName: Molten_Hares_Foot_S1
+    Original: Molten_Hares_Foot
+    Name: Molten Hare's Foot
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 96
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2;
+      bonus bLuk,5; bonus bFlee2,5;
+      bonus bCritical,8;
+      bonus2 bSubEle,Ele_Fire,15;
+      bonus bMaxHPrate,12;
+      autobonus2 "{ bonus bFlee,30; bonus bSpeedRate,25; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_INCAGILITY; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 615032
+    AegisName: Molten_Hares_Foot_S2_Old
+    AliasName: Molten_Hares_Foot_S2
+    Original: Molten_Hares_Foot
+    Name: Molten Hare's Foot
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 96
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2;
+      bonus bLuk,5; bonus bFlee2,5;
+      bonus bCritical,8;
+      bonus2 bSubEle,Ele_Fire,15;
+      bonus bMaxHPrate,12;
+      autobonus2 "{ bonus bFlee,30; bonus bSpeedRate,25; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_INCAGILITY; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 615041
+    AegisName: Slagtusk_Guard_S1_Old
+    AliasName: Slagtusk_Guard_S1
+    Original: Slagtusk_Guard
+    Name: Slagtusk Guard
+    Type: Armor
+    Buy: 56000
+    Weight: 1300
+    Defense: 6
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 1
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 3
+    EquipLevelMin: 98
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,4; bonus bMaxHPrate,8;
+      bonus2 bSubEle,Ele_Fire,15; bonus2 bSubEle,Ele_Earth,15;
+      bonus bShortWeaponDamageReturn,10;
+      bonus bMaxHPrate,12;
+      autobonus2 "{ bonus2 bSubRace,RC_All,15; bonus bNoKnockback; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_GUARD; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 615042
+    AegisName: Slagtusk_Guard_S2_Old
+    AliasName: Slagtusk_Guard_S2
+    Original: Slagtusk_Guard
+    Name: Slagtusk Guard
+    Type: Armor
+    Buy: 56000
+    Weight: 1300
+    Defense: 6
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 2
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 3
+    EquipLevelMin: 98
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,4; bonus bMaxHPrate,8;
+      bonus2 bSubEle,Ele_Fire,15; bonus2 bSubEle,Ele_Earth,15;
+      bonus bShortWeaponDamageReturn,10;
+      bonus bMaxHPrate,12;
+      autobonus2 "{ bonus2 bSubRace,RC_All,15; bonus bNoKnockback; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_GUARD; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 615043
+    AegisName: Slagtusk_Guard_S3_Old
+    AliasName: Slagtusk_Guard_S3
+    Original: Slagtusk_Guard
+    Name: Slagtusk Guard
+    Type: Armor
+    Buy: 56000
+    Weight: 1300
+    Defense: 6
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 3
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 3
+    EquipLevelMin: 98
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,4; bonus bMaxHPrate,8;
+      bonus2 bSubEle,Ele_Fire,15; bonus2 bSubEle,Ele_Earth,15;
+      bonus bShortWeaponDamageReturn,10;
+      bonus bMaxHPrate,12;
+      autobonus2 "{ bonus2 bSubRace,RC_All,15; bonus bNoKnockback; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_GUARD; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 615051
+    AegisName: Embersilk_Shawl_S1_Old
+    AliasName: Embersilk_Shawl_S1
+    Original: Embersilk_Shawl
+    Name: Embersilk Shawl
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,3; bonus bFlee,12;
+      bonus2 bSubEle,Ele_Fire,20;
+      bonus2 bSubRace,RC_Insect,20;
+      bonus bMaxHPrate,15;
+      bonus5 bAutoSpellWhenHit,"PF_SPIDERWEB",1,100,BF_WEAPON|BF_SHORT,1;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 615052
+    AegisName: Embersilk_Shawl_S2_Old
+    AliasName: Embersilk_Shawl_S2
+    Original: Embersilk_Shawl
+    Name: Embersilk Shawl
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,3; bonus bFlee,12;
+      bonus2 bSubEle,Ele_Fire,20;
+      bonus2 bSubRace,RC_Insect,20;
+      bonus bMaxHPrate,15;
+      bonus5 bAutoSpellWhenHit,"PF_SPIDERWEB",1,100,BF_WEAPON|BF_SHORT,1;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 615062
+    AegisName: Cinderdrop_Wand_S2_Old
+    AliasName: Cinderdrop_Wand_S2
+    Original: Cinderdrop_Wand
+    Name: Cinderdrop Wand
+    Type: Weapon
+    SubType: Staff
+    Buy: 45000
+    Weight: 400
+    Attack: 60
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Wizard: true
+    Slots: 2
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 96
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,3;
+      bonus bMatkRate,15;
+      bonus bInt,3; bonus bMaxSPrate,5;
+      bonus2 bMagicAtkEle,Ele_Fire,15;
+      bonus bCastrate,-8;
+      autobonus "{ bonus2 bMagicAtkEle,Ele_Fire,20; bonus bCastrate,-10; }",80,5000,BF_MAGIC,"{ specialeffect2 EF_ENERGYCOAT; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 615063
+    AegisName: Cinderdrop_Wand_S3_Old
+    AliasName: Cinderdrop_Wand_S3
+    Original: Cinderdrop_Wand
+    Name: Cinderdrop Wand
+    Type: Weapon
+    SubType: Staff
+    Buy: 45000
+    Weight: 400
+    Attack: 60
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Wizard: true
+    Slots: 3
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 96
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,3;
+      bonus bMatkRate,15;
+      bonus bInt,3; bonus bMaxSPrate,5;
+      bonus2 bMagicAtkEle,Ele_Fire,15;
+      bonus bCastrate,-8;
+      autobonus "{ bonus2 bMagicAtkEle,Ele_Fire,20; bonus bCastrate,-10; }",80,5000,BF_MAGIC,"{ specialeffect2 EF_ENERGYCOAT; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 615064
+    AegisName: Cinderdrop_Wand_S4_Old
+    AliasName: Cinderdrop_Wand_S4
+    Original: Cinderdrop_Wand
+    Name: Cinderdrop Wand
+    Type: Weapon
+    SubType: Staff
+    Buy: 45000
+    Weight: 400
+    Attack: 60
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Wizard: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 96
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,3;
+      bonus bMatkRate,15;
+      bonus bInt,3; bonus bMaxSPrate,5;
+      bonus2 bMagicAtkEle,Ele_Fire,15;
+      bonus bCastrate,-8;
+      autobonus "{ bonus2 bMagicAtkEle,Ele_Fire,20; bonus bCastrate,-10; }",80,5000,BF_MAGIC,"{ specialeffect2 EF_ENERGYCOAT; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 615081
+    AegisName: Kindled_Crown_S1_Old
+    AliasName: Kindled_Crown_S1
+    Original: Kindled_Crown
+    Name: Kindled Crown
+    Type: Armor
+    Buy: 20
+    Weight: 400
+    Defense: 6
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 45
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      bonus bInt,4; bonus bDex,2;
+      bonus bMatkRate,10;
+      bonus2 bMagicAtkEle,Ele_Fire,15;
+      bonus bCastrate,-8;
+      bonus5 bAutoSpell,"MG_FIREBALL",5,100,BF_MAGIC,1;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 615082
+    AegisName: Kindled_Crown_S2_Old
+    AliasName: Kindled_Crown_S2
+    Original: Kindled_Crown
+    Name: Kindled Crown
+    Type: Armor
+    Buy: 20
+    Weight: 400
+    Defense: 6
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 45
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      bonus bInt,4; bonus bDex,2;
+      bonus bMatkRate,10;
+      bonus2 bMagicAtkEle,Ele_Fire,15;
+      bonus bCastrate,-8;
+      bonus5 bAutoSpell,"MG_FIREBALL",5,100,BF_MAGIC,1;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 611921
     AegisName: Second_Wind_Sash_S1_Old
     AliasName: Second_Wind_Sash_S1
@@ -115675,6 +116748,109 @@ Body:
       bonus bLongAtkRate,12;
       bonus bDex,4;
       bonus bHit,12;
+  - Id: 75181
+    AegisName: Foil_Molten_Hare_Card
+    Name: Foil Molten Hare Card
+    Original: Molten_Hare_Card
+    Type: Card
+    Buy: 19200
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bLuk,7;
+      bonus bFlee2,7;
+      bonus bCritical,6;
+      autobonus2 "{ bonus bSpeedRate,30; bonus bFlee,36; }",60,5000,BF_WEAPON|BF_MAGIC,
+        "{ specialeffect2 EF_INCAGILITY; }";
+  - Id: 75182
+    AegisName: Foil_Slag_Tusker_Card
+    Name: Foil Slag Tusker Card
+    Original: Slag_Tusker_Card
+    Type: Card
+    Buy: 19600
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHPrate,18;
+      bonus bVit,5;
+      bonus bNoKnockback;
+      bonus2 bSubEle,Ele_Fire,12;
+  - Id: 75183
+    AegisName: Foil_Ember_Matron_Card
+    Name: Foil Ember Matron Card
+    Original: Ember_Matron_Card
+    Type: Card
+    Buy: 19800
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Fire,30;
+      bonus bFlee,18;
+      bonus bMaxHPrate,9;
+      bonus3 bAutoSpellWhenHit,"MG_FIREBOLT",5,120;
+  - Id: 75184
+    AegisName: Foil_Cinderdrop_Card
+    Name: Foil Cinderdrop Card
+    Original: Cinderdrop_Card
+    Type: Card
+    Buy: 19200
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bAddRace,RC_Plant,18;
+      bonus2 bAddEle,Ele_Earth,18;
+      bonus bBaseAtk,18;
+      bonus bMatkRate,6;
+  - Id: 75185
+    AegisName: Foil_Ashwing_Card
+    Name: Foil Ashwing Card
+    Original: Ashwing_Card
+    Type: Card
+    Buy: 19600
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAgi,5;
+      bonus bFlee,12;
+      bonus bMaxHPrate,6;
+      bonus2 bSubEle,Ele_Dark,18;
+  - Id: 75186
+    AegisName: Foil_Kindled_Queen_Card
+    Name: Foil Kindled Queen Card
+    Original: Kindled_Queen_Card
+    Type: Card
+    Buy: 19800
+    Weight: 10
+    Locations:
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bInt,5;
+      bonus2 bMagicAtkEle,Ele_Fire,18;
+      bonus bCastrate,-9;
+      bonus2 bResEff,Eff_Sleep,10000;
   # End of foil cards.
   # Elite cards: each regular card, with its bonuses about two fifths stronger, from elites (board #158).
   # Written by deploy/foils/build.py; their client entries are in tbl_custom in itemInfo_C.lua.
@@ -127566,6 +128742,75 @@ Body:
       bonus bLongAtkRate,14;
       bonus bDex,5;
       bonus bHit,14;
+  - Id: 85181
+    AegisName: Elite_Molten_Hare_Card
+    Name: Elite Molten Hare Card
+    Original: Molten_Hare_Card
+    Type: Card
+    Buy: 19200
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bLuk,8;
+      bonus bFlee2,8;
+      bonus bCritical,7;
+      autobonus2 "{ bonus bSpeedRate,35; bonus bFlee,42; }",70,5000,BF_WEAPON|BF_MAGIC,
+        "{ specialeffect2 EF_INCAGILITY; }";
+  - Id: 85182
+    AegisName: Elite_Slag_Tusker_Card
+    Name: Elite Slag Tusker Card
+    Original: Slag_Tusker_Card
+    Type: Card
+    Buy: 19600
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,21;
+      bonus bVit,6;
+      bonus bNoKnockback;
+      bonus2 bSubEle,Ele_Fire,14;
+  - Id: 85184
+    AegisName: Elite_Cinderdrop_Card
+    Name: Elite Cinderdrop Card
+    Original: Cinderdrop_Card
+    Type: Card
+    Buy: 19200
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bAddRace,RC_Plant,21;
+      bonus2 bAddEle,Ele_Earth,21;
+      bonus bBaseAtk,21;
+      bonus bMatkRate,7;
+  - Id: 85185
+    AegisName: Elite_Ashwing_Card
+    Name: Elite Ashwing Card
+    Original: Ashwing_Card
+    Type: Card
+    Buy: 19600
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,6;
+      bonus bFlee,14;
+      bonus bMaxHPrate,7;
+      bonus2 bSubEle,Ele_Dark,21;
   # End of elite cards.
   # Card albums: box items that open into a regular card (board #158). Written by deploy/album/books.py;
   # their client entries are in tbl_custom in itemInfo_C.lua.

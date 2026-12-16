@@ -1025,6 +1025,12 @@ OnInit:
 	callsub S_Card, 32178, 93, 2, 4, 6, 8, 10, 29, 1, 2, 3, 4, 5, 8, 1, 2, 3, 3, 3;	// Coal Roach Card
 	callsub S_Card, 32179, 3, 1, 2, 3, 3, 3, 15, 1, 2, 3, 4, 5, 86, 1, 2, 3, 4, 5;	// Blazeroot Card
 	callsub S_Card, 32180, 23, 1, 2, 3, 4, 5, 4, 1, 2, 3, 3, 3, 16, 1, 2, 3, 4, 5;	// Unfinished Archer Card
+	callsub S_Card, 32181, 36, 1, 2, 3, 4, 5, 29, 1, 2, 3, 4, 5, 5, 1, 2, 3, 4, 5, 30, 1, 2, 3, 4, 5, 17, 1, 2, 3, 4, 5;	// Molten Hare Card
+	callsub S_Card, 32182, 8, 2, 3, 5, 6, 8, 2, 1, 2, 3, 4, 4, 27, 1, 2, 3, 4, 5, 93, 1, 2, 3, 4, 5;	// Slag Tusker Card
+	callsub S_Card, 32183, 93, 3, 5, 8, 10, 13, 29, 2, 3, 5, 6, 8, 8, 1, 2, 3, 4, 5, 86, 1, 2, 3, 4, 5;	// Ember Matron Card
+	callsub S_Card, 32184, 55, 2, 3, 5, 6, 8, 76, 2, 3, 5, 6, 8, 13, 2, 3, 5, 6, 8, 15, 1, 2, 3, 4, 5;	// Cinderdrop Card
+	callsub S_Card, 32185, 1, 1, 2, 3, 4, 4, 29, 1, 2, 3, 4, 5, 8, 1, 2, 3, 4, 5, 91, 2, 3, 5, 6, 8;	// Ashwing Card
+	callsub S_Card, 32186, 3, 1, 2, 3, 4, 4, 86, 2, 3, 5, 6, 8, 24, -1, -2, -3, -4, -5, 123, 1000, 2000, 3000, 4000, 5000;	// Kindled Queen Card
 	end;
 
 // getarg: how it applies, its type, its argument, its display divisor, whether it shows as a

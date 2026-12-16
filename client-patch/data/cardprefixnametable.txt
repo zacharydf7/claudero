@@ -2011,6 +2011,12 @@
 32178#Coal#
 32179#Blazing#
 32180#Fletched#
+32181#Molten#
+32182#Slagtusk#
+32183#Matron's#
+32184#Molten-Core#
+32185#Ashen#
+32186#Kindled-Crown#
 74001#Lucky#
 74002#Vital#
 74003#Hard#
@@ -2854,6 +2860,12 @@
 75178#Coal#
 75179#Blazing#
 75180#Fletched#
+75181#Molten#
+75182#Slagtusk#
+75183#Matron's#
+75184#Molten-Core#
+75185#Ashen#
+75186#Kindled-Crown#
 84001#Lucky#
 84002#Vital#
 84003#Hard#
@@ -3591,3 +3603,7 @@
 85178#Coal#
 85179#Blazing#
 85180#Fletched#
+85181#Molten#
+85182#Slagtusk#
+85184#Molten-Core#
+85185#Ashen#
