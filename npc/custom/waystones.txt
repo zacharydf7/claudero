@@ -14,8 +14,9 @@
 //=   objective (F_WayGuardian). Its kill earns the first Honor (honors.txt).
 //= - The Atlas uses up a Waystone for each run. It always opens a plain Tier 1 for free, and sells a plain Waystone
 //=   of any tier up to one past the account's best clear (#WayBest) for Marks.
-//= - A run's monsters are raised to level 98 + 4 per tier, with the ATK, MATK, HIT and FLEE of a typical monster of
-//=   that level (area_power.txt) in proportion to their own and HP to match, and then by the modifiers (F_WayScale).
+//= - A run's monsters are raised to level 98 + 4 per tier, with the HIT and FLEE of a typical monster of that level
+//=   (area_power.txt) in proportion to their own; their HP, ATK and MATK grow along the power curve. The modifiers
+//=   apply after that (F_WayScale).
 //=   Party scaling works as in the acts.
 //= - The chest is Act 5's with EXP that grows with the tier and the modifiers, an extra find for each modifier and a
 //=   Waystone back most of the time: the same tier, plus one a tier higher a third of the time after a boss
@@ -230,14 +231,16 @@ function	script	F_WayStart	{
 }
 
 // F_WayScale <count>: raises the <count> monsters just spawned ($@mobid) to the run's level ('WayLevel), then applies
-// its modifiers. A monster below that level gets the ATK, MATK, HIT and FLEE of a typical monster of the run's level in
-// proportion to its own, and its HP grows as the power curve does, since power counts the damage it takes to kill a
-// monster (its HP) apart from the damage it deals (deploy/power/areas.py). Monsters that carry the run's event label
-// get the usual kill rewards (loot, uniques and the kill hooks) through UMOB_KILLEVENT. Nothing a run spawns is immune
-// to an element (ENDGAME.md's immunity rule; db/pre-re/attr_fix.yml): Neutral, Water, Fire and Wind become immune to
-// something at level 2 and Earth and Ghost at level 3, so their level is capped there; Poison, Holy, Dark and Undead
-// are immune at every level, so Poison becomes Earth and the rest Neutral 1. Spawns that set their own element
-// afterward (the Feast's kinglets) are optional.
+// its modifiers. A monster below that level gets the HIT and FLEE of a typical monster of the run's level in proportion
+// to its own. Power counts the damage it takes to kill a monster (its HP) and the damage to take to outlast it (its
+// ATK) apart, a typical monster of each level splitting them by RefSplit (deploy/power/areas.py). Its ATK grows as the
+// curve times that split, so the damage it deals keeps its place on the curve, and MATK grows alongside. HP grows as
+// the curve alone: the split barely changes over the levels a run raises, so leaving it out costs a few percent at
+// most. Monsters that carry the run's event label get the usual kill rewards (loot, uniques and the kill hooks) through
+// UMOB_KILLEVENT. Nothing a run spawns is immune to an element (ENDGAME.md's immunity rule; db/pre-re/attr_fix.yml):
+// Neutral, Water, Fire and Wind become immune to something at level 2 and Earth and Ghost at level 3, so their level
+// is capped there; Poison, Holy, Dark and Undead are immune at every level, so Poison becomes Earth and the rest
+// Neutral 1. Spawns that set their own element afterward (the Feast's kinglets) are optional.
 function	script	F_WayScale	{
 	.@to = 'WayLevel;
 	for (.@i = 0; .@i < getarg(0); .@i++) {
@@ -262,7 +265,7 @@ function	script	F_WayScale	{
 		.@hit = .@u[UMOB_HIT];
 		.@flee = .@u[UMOB_FLEE];
 		if (.@lv < .@to) {
-			.@atk = $@RefAtk[.@to] * 100 / $@RefAtk[.@lv];
+			.@atk = $@PowerCurve[.@to] * $@RefSplit[.@to] / $@RefSplit[.@lv] * 100 / $@PowerCurve[.@lv];
 			.@hp = .@hp * $@PowerCurve[.@to] / $@PowerCurve[.@lv];
 			.@hit = .@hit * $@RefHit[.@to] / $@RefHit[.@lv];
 			.@flee = .@flee * $@RefFlee[.@to] / $@RefFlee[.@lv];
