@@ -274,6 +274,19 @@ class JobsTests(unittest.TestCase):
         self.assertIn('"Jobs:^6666CC Alchemist^000000" }', entry)
 
 
+class RefineableTests(unittest.TestCase):
+    def test_item_db_should_make_every_unique_and_mythic_refineable_when_built(self):
+        # Charms (ShadowGear) are left out: the Refiner works on the ten gear slots only.
+        db = uniques.yaml.safe_load(uniques.ITEM_DB.read_text(encoding='utf-8'))['Body']
+        ids = {item['AegisName']: item['Id'] for item in db if 'AegisName' in item}
+        scaled = [item for item in db if item.get('Type') in ('Weapon', 'Armor')
+                  and (61000 <= ids.get(item.get('Original'), item['Id']) < 62000
+                       or 66000 <= ids.get(item.get('Original'), item['Id']) < 67000)]
+
+        self.assertGreater(len(scaled), 2000)
+        self.assertEqual([item['Name'] for item in scaled if not item.get('Refineable')], [])
+
+
 class ConstantsTests(unittest.TestCase):
     def test_spec_should_use_only_exported_constants_when_built(self):
         # The script engine reads an unknown word as a variable worth 0, so a misspelled constant loads without an

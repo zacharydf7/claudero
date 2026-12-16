@@ -393,6 +393,7 @@ def item_db_block(equip):
             if key not in ('Id', 'AegisName', 'Name', 'Script', 'Flags', 'EquipLevelMin', 'Trade'):
                 item[key] = value
         item['EquipLevelMin'] = u.level
+        item['Refineable'] = True  # whatever the base, since refining scales a unique's bonuses (#154)
         if u.jobs:
             item.pop('Jobs', None)
             item.update({'Jobs': JOBS[u.jobs]} if JOBS[u.jobs] else {})
