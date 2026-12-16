@@ -43,7 +43,7 @@ import { hallPage } from "./hallViews.ts";
 import type { JournalData } from "./journal.ts";
 import {
   bestiaryAreas, binderPanel, CODEX_KINDS, CODEX_SORTS, CODEX_STATES, elsewhereGroups, JOURNAL_SHOWS, JOURNAL_TABS,
-  journalPage, type AlbumView,
+  journalPage, PIN_LIMIT, type AlbumView,
 } from "./journalViews.ts";
 import { GEAR_LOCKER, LOCKER_MARKS, lockerRequest, nextLocker } from "./lockers.ts";
 import type { LooksData } from "./looks.ts";
@@ -464,6 +464,10 @@ export function createApp(options: AppOptions): Hono<Env> {
       reloadSeconds: !error && online && mine.some(settling) ? PENDING_REFRESH_SECONDS : 0 };
   };
 
+  // The monsters the account pinned that the bestiary still lists: one that left it no longer takes a slot.
+  const listedPins = async (accountId: number) => (await store.bestiaryPins(accountId))
+    .filter((id) => journal.bestiary.monsters.some((m) => m.id === id));
+
   // The Journal's tabs, each narrowed to one act if `act` names one of its filters: 0 is the bestiary's monsters
   // outside the acts or the album's Christmas set, 6 the Map Stars of Lutie. `show` picks which Map Stars maps show,
   // and in what order, and `area` one area of the act for the Bestiary, or one group of the monsters outside the acts.
@@ -475,8 +479,9 @@ export function createApp(options: AppOptions): Hono<Env> {
     const tab = error ? "album" : JOURNAL_TABS.find((t) => t === c.req.query("tab")) ?? "bestiary";
     const act = Number(c.req.query("act") ?? "-1");
     const acts = tab === "stars" ? [1, 2, 3, 4, 5, 6] : [0, 1, 2, 3, 4, 5];
-    const [record, streaks, album] = await Promise.all([store.accountJournal(accountId),
-      store.accountStreaks(accountId), tab === "album" ? loadAlbum(accountId, error) : undefined]);
+    const [record, streaks, album, log, pins] = await Promise.all([store.accountJournal(accountId),
+      store.accountStreaks(accountId), tab === "album" ? loadAlbum(accountId, error) : undefined,
+      tab === "bestiary" ? store.bestiaryLog(accountId) : [], tab === "bestiary" ? listedPins(accountId) : []]);
     const show = JOURNAL_SHOWS.find((s) => s.show === c.req.query("show"))?.show ?? "all";
     const chosen = acts.includes(act) ? act : null;
     const area = chosen === null ? null : (chosen === 0
@@ -489,10 +494,26 @@ export function createApp(options: AppOptions): Hono<Env> {
     const search = (c.req.query("q") ?? "").trim();
     const monster = journal.bestiary.monsters.find((m) => String(m.id) === c.req.query("monster"))?.id ?? null;
     return page(c, "Journal", journalPage(journal, database, record, streaks, { tab, act: chosen, area, show, card,
-      state, kind, search, sort, monster }, now(), album), error ? 400 : 200, album?.reloadSeconds ?? 0);
+      state, kind, search, sort, monster }, now(), { log, pins }, album), error ? 400 : 200, album?.reloadSeconds ?? 0);
   };
 
   app.get("/journal", (c) => showJournal(c));
+
+  // Pins a monster to the Bestiary's front page, up to PIN_LIMIT, or unpins it (#163), then goes back to the Journal
+  // page in `back`.
+  app.post("/journal/pin", async (c) => {
+    const { accountId } = me(c);
+    const form = await c.req.parseBody();
+    const back = typeof form.back === "string" && /^\/journal\?[\w&=%.~!*'()-]*$/.test(form.back) ? form.back
+      : "/journal?tab=bestiary";
+    const monster = journal.bestiary.monsters.find((m) => String(m.id) === form.monster)?.id;
+    if (monster === undefined) return notFound(c);
+    const pin = form.pin === "1";
+    if (!pin || (await listedPins(accountId)).length < PIN_LIMIT) {
+      await store.setBestiaryPin(accountId, monster, pin);
+    }
+    return c.redirect(`${back}#monster`);
+  });
 
   // The binder's panel for one album card (#137), for the page's script.
   app.get("/journal/album/card/:card", async (c) => {

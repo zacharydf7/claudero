@@ -9,9 +9,9 @@ import {
   bestiarySteps, bestiaryTier, MASTERED_STEP, MASTERED_TIER, mapStars, streakBonus, streakLeft, type Bestiary,
   type BestiaryMonster, type JournalData, type JournalRecord, type StarMap, type Stars,
 } from "./journal.ts";
-import type { Streak, WebRequest } from "./store.ts";
+import type { BestiaryEvent, Streak, WebRequest } from "./store.ts";
 import { CALENDAR } from "./events.ts";
-import { count, requestLog, switchInput, switchRules } from "./views.ts";
+import { count, requestLog, switchInput, switchRules, time } from "./views.ts";
 
 /** The Journal's styles, which the Guild Hall page shares. */
 export const JOURNAL_STYLE = `
@@ -31,6 +31,7 @@ export const JOURNAL_STYLE = `
   .codex-search { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1rem; }
   .codex-search input[type="search"] { flex: 1 1 200px; }
   .monster-panel .row { justify-content: space-between; }
+  .monster-panel form { display: inline; margin: 0; }
   .bestiary { display: grid; gap: .6rem; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); list-style: none;
     margin: 0; padding: 0; }
   .bestiary a { display: flex; flex-direction: column; align-items: center; gap: .2rem; height: 100%;
@@ -282,18 +283,20 @@ function bestiarySummary(bestiary: Bestiary, record: JournalRecord) {
   </section>`;
 }
 
+/** An act area's regular monsters, which all need Mastery IV for Devoted, and how many have it. */
+function areaMastery(bestiary: Bestiary, record: JournalRecord, map: string) {
+  const top = bestiary.tierNames.length - 1;
+  const regular = bestiary.monsters.filter((monster) => monster.kind === "normal" && monster.maps.includes(map));
+  const done = regular.filter((monster) =>
+    bestiaryTier(bestiary, monster, record.kills.get(monster.id) ?? 0).tier === top).length;
+  return { regular, done, needed: regular.length };
+}
+
 /** Each act area's regular monsters at Mastery IV, toward Devoted, with its badge once earned. */
 function areasCard(bestiary: Bestiary, database: Database, record: JournalRecord, view: JournalView) {
   const { act } = view;
-  const top = bestiary.tierNames.length - 1;
   const areas = bestiaryAreas(bestiary, database, act).filter((area) => !view.area || area.map === view.area)
-    .map((area) => {
-      const regular = bestiary.monsters.filter((monster) => monster.kind === "normal"
-        && monster.maps.includes(area.map));
-      const done = regular.filter((monster) =>
-        bestiaryTier(bestiary, monster, record.kills.get(monster.id) ?? 0).tier === top);
-      return { ...area, done: done.length, needed: regular.length };
-    }).filter((area) => area.needed);
+    .map((area) => ({ ...area, ...areaMastery(bestiary, record, area.map) })).filter((area) => area.needed);
   if (!areas.length) return "";
   return html`<section class="card">
     <h2>Areas</h2>
@@ -317,13 +320,16 @@ function tierBonusText(bestiary: Bestiary, tier: number) {
     + (elite[tier] ? `, +${elite[tier]}% elite spawns` : "") : "";
 }
 
+/** The link that opens a monster's details panel and keeps the page's filters. */
+const panelHref = (view: JournalView, monster: number) => `${journalHref({ ...view, monster })}#monster`;
+
 /** A monster's tile, which opens its details panel and keeps the page's filters: its picture in a ring that fills
  * toward the next tier, darkened until it's discovered. */
 function monsterTile(bestiary: Bestiary, database: Database, record: JournalRecord, view: JournalView,
   monster: BestiaryMonster) {
   const info = database.monster.get(monster.id);
   const kills = record.kills.get(monster.id) ?? 0;
-  const href = `${journalHref({ ...view, monster: monster.id })}#monster`;
+  const href = panelHref(view, monster.id);
   const { tier, next } = bestiaryTier(bestiary, monster, kills);
   const name = info?.name ?? `Monster ${monster.id}`;
   const p = next === null ? 100 : percent(kills, next);
@@ -402,7 +408,7 @@ const PANEL_NEIGHBORS = 8;
  * the other monsters of its act areas.
  */
 function monsterPanel(bestiary: Bestiary, database: Database, record: JournalRecord, view: JournalView,
-  monster: BestiaryMonster) {
+  monster: BestiaryMonster, home: BestiaryHome) {
   const info = database.monster.get(monster.id);
   const kills = record.kills.get(monster.id) ?? 0;
   const { tier, next } = bestiaryTier(bestiary, monster, kills);
@@ -414,12 +420,19 @@ function monsterPanel(bestiary: Bestiary, database: Database, record: JournalRec
     && areas.some((area) => other.maps.includes(area.map)))
     .sort((a, b) => (database.monster.get(a.id)?.level ?? 0) - (database.monster.get(b.id)?.level ?? 0));
   const close = { ...view, monster: null };
+  const pinned = home.pins.includes(monster.id);
+  const full = !pinned && home.pins.length >= PIN_LIMIT;
   return html`<section class="card monster-panel" id="monster">
     <div class="row"><h2>${info ? monsterLink(info) : `Monster ${monster.id}`}</h2>
-      <a href="${journalHref(close)}">Close</a></div>
+      <span>${full ? "" : html`<form method="post" action="/journal/pin"><input type="hidden" name="monster"
+        value="${monster.id}"><input type="hidden" name="pin" value="${pinned ? 0 : 1}"><input type="hidden"
+        name="back" value="${journalHref(view)}"><button type="submit" class="link">${pinned ? "Unpin" : "Pin"
+        }</button></form>`}
+        <a href="${journalHref(close)}">Close</a></span></div>
     <p>${bestiary.tierNames[tier]}${monster.kind === "normal" ? "" : monster.kind === "boss" ? " boss" : " rare spawn"},
       ${count(kills)} ${kills === 1 ? "kill" : "kills"}${next === null ? "."
         : `: ${count(next - kills)} more for ${bestiary.tierNames[tier + 1]}.`}</p>
+    ${full ? html`<p class="muted">You've pinned ${PIN_LIMIT} monsters. Unpin one to pin this one.</p>` : ""}
     <ol class="binder-ranks">${bestiarySteps(bestiary, monster).map((needed, i) => {
       const bonuses = tierBonusText(bestiary, i + 1);
       return html`<li${i + 1 === tier ? raw(' class="here"') : ""}><strong>${bestiary.tierNames[i + 1]}</strong>
@@ -441,9 +454,105 @@ function monsterPanel(bestiary: Bestiary, database: Database, record: JournalRec
   </section>`;
 }
 
-function bestiaryTab(bestiary: Bestiary, database: Database, record: JournalRecord, view: JournalView) {
+/** The account's own Bestiary data for the tab's front page (#163): its newest progress, newest first, and the
+ * monsters it pinned, in the order pinned. */
+export interface BestiaryHome {
+  log: BestiaryEvent[];
+  pins: number[];
+}
+
+/** The most monsters an account can pin; how many the front page shows as closest to their next tier, and how many
+ * of the act bosses not discovered yet its goals name. */
+export const PIN_LIMIT = 5;
+const CLOSEST_SHOWN = 5;
+const GOAL_BOSSES = 3;
+
+const monsterName = (database: Database, monster: number) =>
+  database.monster.get(monster)?.name ?? `Monster ${monster}`;
+
+/**
+ * The front page's goals: the act area closest to Devoted, with its regular monster closest to Mastery IV, and the act
+ * bosses not discovered yet, lowest level first.
+ */
+function goalsCard(bestiary: Bestiary, database: Database, record: JournalRecord, view: JournalView) {
+  const top = bestiary.tierNames.length - 1;
+  const kills = (monster: BestiaryMonster) => record.kills.get(monster.id) ?? 0;
+  const level = (monster: BestiaryMonster) => database.monster.get(monster.id)?.level ?? 0;
+  const area = bestiaryAreas(bestiary, database, null).filter((a) => !record.devoted.get(a.map))
+    .map((a) => ({ ...a, ...areaMastery(bestiary, record, a.map) })).filter((a) => a.needed)
+    .sort((a, b) => b.done / b.needed - a.done / a.needed)[0];
+  const next = area?.regular.map((monster) => ({ monster, left: bestiarySteps(bestiary, monster)[top - 1]
+    - kills(monster) })).filter((m) => m.left > 0).sort((a, b) => a.left - b.left)[0];
+  const bosses = bestiary.monsters.filter((monster) => monster.kind === "boss" && !inAct(monster, database, 0)
+    && bestiaryTier(bestiary, monster, kills(monster)).tier === 0).sort((a, b) => level(a) - level(b));
+  const named = bosses.slice(0, GOAL_BOSSES);
+  const rest = bosses.length - named.length;
+  return html`<section class="card">
+    <h2>Goals</h2>
+    <ul class="star-goals">
+      <li>${area ? html`<div class="row"><span>Closest to Devoted: <a href="${journalHref({ ...view, act: area.act,
+        area: area.map })}">Act ${area.act}: ${area.name}</a></span><span>${area.done} of ${area.needed}</span></div>
+        ${meter(area.done, area.needed, `${area.done} of ${area.needed} at Mastery IV`)}
+        ${next ? html`<div class="muted">Next: <a href="${panelHref(view, next.monster.id)}">${monsterName(database,
+          next.monster.id)}</a>, ${count(next.left)} more ${next.left === 1 ? "kill" : "kills"} for Mastery IV.</div>`
+          : ""}` : "Every act area is Devoted."}</li>
+      <li>${bosses.length ? html`${bosses.length} act ${bosses.length === 1 ? "boss" : "bosses"} not discovered yet:
+        ${named.map((boss, i) => html`${i === 0 ? "" : i === named.length - 1 && !rest ? " and " : ", "}<a
+          href="${panelHref(view, boss.id)}">${monsterName(database, boss.id)}</a>`)}${rest ? ` and ${rest} more`
+          : ""}.` : "Every act boss is discovered."}</li>
+    </ul>
+  </section>`;
+}
+
+/** The monsters the account pinned, or how to pin one. */
+function pinsCard(bestiary: Bestiary, database: Database, record: JournalRecord, view: JournalView,
+  home: BestiaryHome) {
+  const pinned = home.pins.flatMap((id) => bestiary.monsters.filter((monster) => monster.id === id));
+  return html`<section class="card">
+    <h2>Pinned</h2>
+    ${pinned.length ? html`<ul class="bestiary">${pinned.map((monster) =>
+      monsterTile(bestiary, database, record, view, monster))}</ul>`
+      : html`<p class="muted">Pick a monster and choose Pin to keep it here.</p>`}
+  </section>`;
+}
+
+/** The discovered monsters closest to their next tier. */
+function closestCard(bestiary: Bestiary, database: Database, record: JournalRecord, view: JournalView) {
+  const close = codexMonsters(bestiary, database, record, { ...view, sort: "closest" }).filter((monster) => {
+    const { tier, next } = bestiaryTier(bestiary, monster, record.kills.get(monster.id) ?? 0);
+    return tier > 0 && next !== null;
+  }).slice(0, CLOSEST_SHOWN);
+  if (!close.length) return "";
+  return html`<section class="card">
+    <h2>Closest to the next tier</h2>
+    <ul class="bestiary">${close.map((monster) => monsterTile(bestiary, database, record, view, monster))}</ul>
+  </section>`;
+}
+
+/** The account's newest bestiary progress: the tiers its characters reached and the areas they turned Devoted or
+ * Exalted. */
+function recentCard(bestiary: Bestiary, database: Database, view: JournalView, home: BestiaryHome) {
+  const areaName = (map: string) => database.acts.flatMap((a) => a.areas).find(([m]) => m === map)?.[1]
+    ?? database.mapNames[map] ?? map;
+  return html`<section class="card">
+    <h2>Recent progress</h2>
+    ${home.log.length ? html`<ul class="streaks">${home.log.map((event) => html`<li><strong>${event.character}</strong>
+      <span>${event.monster ? html`${event.tier === 1 ? "discovered" : "brought"} <a
+        href="${panelHref(view, event.monster)}">${monsterName(database, event.monster)}</a>${event.tier === 1 ? ""
+        : ` to ${bestiary.tierNames[event.tier]}`}` : `turned ${areaName(event.map)} ${event.tier === 2 ? "Exalted"
+        : "Devoted"}`}</span>
+      <span class="muted">${time(event.at)}</span></li>`)}</ul>`
+      : html`<p class="muted">Nothing yet. New discoveries, new tiers and areas turned Devoted or Exalted show up
+        here.</p>`}
+  </section>`;
+}
+
+function bestiaryTab(bestiary: Bestiary, database: Database, record: JournalRecord, view: JournalView,
+  home: BestiaryHome) {
   const shown = codexMonsters(bestiary, database, record, view);
   const picked = bestiary.monsters.find((monster) => monster.id === view.monster);
+  // With no act, tier, kind or search picked, the tab opens on the account's goals, pins and progress.
+  const front = view.act === null && view.state === "all" && view.kind === "all" && !view.search;
   // An act narrows to one of its areas, and the monsters outside the acts to one of their groups.
   const narrow = view.act === 0 ? [{ key: null, name: "Everything" }, ...elsewhereGroups(bestiary, database)]
     : view.act ? [{ key: null, name: "Whole act" }, ...bestiaryAreas(bestiary, database, view.act)
@@ -453,8 +562,10 @@ function bestiaryTab(bestiary: Bestiary, database: Database, record: JournalReco
     ${narrow.length ? html`<nav class="journal-filters" aria-label="${view.act ? "Area" : "Group"}">${narrow.map(({ key,
       name }) => html`<a href="${journalHref({ ...view, area: key })}"${key === view.area
         ? raw(' class="here" aria-current="page"') : ""}>${name}</a>`)}</nav>` : ""}
+    ${front ? html`${goalsCard(bestiary, database, record, view)}${pinsCard(bestiary, database, record, view, home)}${
+      closestCard(bestiary, database, record, view)}${recentCard(bestiary, database, view, home)}` : ""}
     ${view.act === 0 ? "" : areasCard(bestiary, database, record, view)}
-    ${picked ? monsterPanel(bestiary, database, record, view, picked) : ""}
+    ${picked ? monsterPanel(bestiary, database, record, view, picked, home) : ""}
     <section class="card">
       <h2>Monsters</h2>
       <p class="muted">Kills by any character on your account count here. From Studied on, each tier gives more of the
@@ -1012,14 +1123,14 @@ function albumTab(album: AlbumView, database: Database, view: JournalView) {
  * hunting streaks as of their last saves. `album` is only needed on the Album tab.
  */
 export function journalPage(journal: JournalData, database: Database, record: JournalRecord, streaks: Streak[],
-  view: JournalView, nowSeconds: number, album?: AlbumView) {
+  view: JournalView, nowSeconds: number, home: BestiaryHome, album?: AlbumView) {
   const tab = (name: JournalTab, label: string) => html`<a href="/journal?tab=${name}"${view.tab === name
     ? raw(' class="here" aria-current="page"') : ""}>${label}</a>`;
   return html`<style>${raw(JOURNAL_STYLE)}</style>
     ${streaksCard(journal.stars, streaks, record, database, nowSeconds)}
     <nav class="tabs" aria-label="Journal">${tab("bestiary", "Bestiary")}${tab("stars", "Map Stars")}${
       tab("album", "Album")}</nav>
-    ${view.tab === "bestiary" ? bestiaryTab(journal.bestiary, database, record, view)
+    ${view.tab === "bestiary" ? bestiaryTab(journal.bestiary, database, record, view, home)
       : view.tab === "album" ? albumTab(album!, database, view) : starsTab(journal.stars, record, view)}
     <script>${raw(COUNTDOWN_SCRIPT)}</script>`;
 }

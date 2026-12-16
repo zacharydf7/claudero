@@ -2360,8 +2360,9 @@ test("journal_ShouldNarrowTheMonstersOutsideTheActsToAGroup_WhenGivenOne", async
   assert.deepEqual((await monsters("christmas")).sort(), [1004, 1031, 1063]);
 });
 
-/** The monsters a Bestiary page's tiles show, in order. */
-const codexTiles = (body: string) => [...body.matchAll(/monster=(\d+)#monster"/g)].map((m) => Number(m[1]));
+/** The monsters the Bestiary page's Monsters card shows, in order. */
+const codexTiles = (body: string) => [...body.split("<h2>Monsters</h2>")[1].matchAll(/monster=(\d+)#monster"/g)]
+  .map((m) => Number(m[1]));
 
 test("journal_ShouldShowOnlyTheTierAndKindPicked_WhenGivenAStateOrKind", async () => {
   const { get, signIn, store } = setup();
@@ -2430,6 +2431,87 @@ test("journal_ShouldOrderTheMonstersByNameOrKills_WhenGivenThatOrder", async () 
   // 1004 and 1031 have no name in the fixture's database, so they come first by name and last by kills.
   assert.deepEqual(codexTiles(await (await get("/journal?sort=name", cookie)).text()), [1004, 1031, 1063, 1002]);
   assert.deepEqual(codexTiles(await (await get("/journal?sort=kills", cookie)).text()), [1063, 1002, 1004, 1031]);
+});
+
+test("journal_ShouldShowTheAccountsGoalsAndClosestMonsters_WhenOnTheBestiaryFrontPage", async () => {
+  const { get, signIn, store } = setup();
+  const cookie = await signIn();
+  JOURNAL.bestiary.monsters.push({ id: 1005, kind: "boss", maps: ["a1_rift3"] });
+  try {
+    store.journals.set(2000000, { ...journalRecord([]), kills: new Map([[1002, 990], [1004, 1], [1063, 2]]) });
+    const body = await (await get("/journal", cookie)).text();
+    assert.match(body,
+      /Closest to Devoted: <a\s+href="\/journal\?tab=bestiary&amp;act=1&amp;area=a1_fild01">Act 1: Greenwood/);
+    assert.match(body, /Next: <a href="[^"]*monster=1002#monster">Poring<\/a>, 10 more kills for Mastery IV\./);
+    assert.match(body, /1 act boss not discovered yet:\s+<a\s+href="[^"]*monster=1005#monster">Monster 1005<\/a>\./);
+    // Closest goes by progress through the current step: 1063 is 2 of 3 to Studied, 1002 at 990 of 1000 to Mastery IV.
+    const closest = body.split("<h2>Closest to the next tier</h2>")[1].split("</section>")[0];
+    assert.deepEqual([...closest.matchAll(/monster=(\d+)#monster"/g)].map((m) => Number(m[1])), [1002, 1063, 1004]);
+    // Narrowed to an act, tier, kind or search, the page shows the monsters alone.
+    for (const narrowed of ["act=1", "state=studied", "kind=boss", "q=por"]) {
+      assert.doesNotMatch(await (await get(`/journal?${narrowed}`, cookie)).text(), /<h2>Goals<\/h2>/);
+    }
+  } finally {
+    JOURNAL.bestiary.monsters.pop();
+  }
+  store.journals.set(2000000, { ...journalRecord([]), devoted: new Map([["a1_fild01", 1], ["a1_den", 1]]) });
+  assert.match(await (await get("/journal", cookie)).text(),
+    /Every act area is Devoted\.[^]*Every act boss is discovered\./);
+});
+
+test("journal_ShouldPinAndUnpinMonstersUpToTheLimit_WhenGivenPinRequests", async () => {
+  const { get, post, signIn, store } = setup();
+  const cookie = await signIn();
+  const pin = (monster: number, on: boolean, back = "/journal?tab=bestiary&monster=1002") =>
+    post("/journal/pin", { monster: String(monster), pin: on ? "1" : "0", back }, cookie);
+  assert.match(await (await get("/journal", cookie)).text(), /Pick a monster and choose Pin to keep it here\./);
+  const response = await pin(1004, true);
+  assert.equal(response.status, 302);
+  assert.equal(response.headers.get("location"), "/journal?tab=bestiary&monster=1002#monster");
+  await pin(1002, true);
+  const pinned = (await (await get("/journal", cookie)).text()).split("<h2>Pinned</h2>")[1].split("</section>")[0];
+  assert.deepEqual([...pinned.matchAll(/monster=(\d+)#monster"/g)].map((m) => Number(m[1])), [1004, 1002]);
+  assert.match(await (await get("/journal?monster=1002", cookie)).text(), /name="pin" value="0">[^]*?>Unpin<\/button>/);
+  await pin(1004, false);
+  assert.deepEqual(store.pins.get(2000000), [1002]);
+  // Pins of monsters the bestiary no longer lists take no slot; past the limit, a pin changes nothing and the panel
+  // says why.
+  store.pins.set(2000000, [1, 2, 3, 4, 5]);
+  await pin(1002, true);
+  assert.deepEqual(store.pins.get(2000000), [1, 2, 3, 4, 5, 1002]);
+  JOURNAL.bestiary.monsters.push({ id: 1005, kind: "normal", maps: [] }, { id: 1006, kind: "normal", maps: [] });
+  try {
+    store.pins.set(2000000, [1004, 1005, 1006, 1031, 1063]);
+    await pin(1002, true);
+    assert.deepEqual(store.pins.get(2000000), [1004, 1005, 1006, 1031, 1063]);
+    const full = await (await get("/journal?monster=1002", cookie)).text();
+    assert.match(full, /You've pinned 5 monsters\. Unpin one to pin this one\./);
+    assert.doesNotMatch(full, /action="\/journal\/pin"/);
+  } finally {
+    JOURNAL.bestiary.monsters.splice(-2);
+  }
+  // Anywhere but the Journal, the request goes back to the Bestiary instead; a monster it doesn't list isn't found.
+  assert.equal((await pin(1002, false, "https://example.com/")).headers.get("location"),
+    "/journal?tab=bestiary#monster");
+  assert.equal((await pin(9999, true)).status, 404);
+});
+
+test("journal_ShouldListTheAccountsRecentProgress_WhenGivenBestiaryEvents", async () => {
+  const { get, signIn, store } = setup();
+  const cookie = await signIn();
+  assert.match(await (await get("/journal", cookie)).text(),
+    /<h2>Recent progress<\/h2>\s*<p class="muted">Nothing yet\./);
+  const at = new Date("2026-12-16T18:30:00Z");
+  store.bestiaryEvents.set(2000000, [{ at, character: "Zach", monster: 1002, tier: 4, map: "" },
+    { at, character: "Zach", monster: 0, tier: 2, map: "a1_fild01" },
+    { at, character: "Kit", monster: 1002, tier: 1, map: "" }]);
+  const recent = (await (await get("/journal", cookie)).text()).split("<h2>Recent progress</h2>")[1]
+    .split("</section>")[0];
+  assert.match(recent,
+    /<strong>Zach<\/strong>\s*<span>brought <a\s+href="[^"]*monster=1002#monster">Poring<\/a> to Mastery II<\/span>/);
+  assert.match(recent, /<span>turned Greenwood Road Exalted<\/span>/);
+  assert.match(recent, /<strong>Kit<\/strong>\s*<span>discovered <a\s+href="[^"]*">Poring<\/a><\/span>/);
+  assert.match(recent, /<time datetime="2026-12-16T18:30:00.000Z">2026-12-16 18:30 UTC<\/time>/);
 });
 
 test("journal_ShouldShowEarnedStarsAndTheirDropBonus_WhenGivenStarProgress", async () => {

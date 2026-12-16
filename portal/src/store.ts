@@ -68,6 +68,16 @@ export interface WebRequest {
   doneAt: Date | null;
 }
 
+/** A step of an account's bestiary progress (bestiary_log, F_BestLog in npc/custom/bestiary.txt): the tier a monster
+ * reached, or for monster 0 the act area `map` turning Devoted (tier 1) or Exalted (tier 2). */
+export interface BestiaryEvent {
+  at: Date;
+  character: string;
+  monster: number;
+  tier: number;
+  map: string;
+}
+
 /** A character's hunting streak on one map (StreakMap$, StreakKills and StreakLast in npc/custom/stars.txt). */
 export interface Streak {
   name: string;
@@ -311,6 +321,12 @@ export interface Store {
   accountJournal(accountId: number): Promise<JournalRecord>;
   /** The streaks the account's characters keep, as of each character's last save, lapsed ones included. */
   accountStreaks(accountId: number): Promise<Streak[]>;
+  /** The account's latest bestiary progress, newest first (#163). */
+  bestiaryLog(accountId: number): Promise<BestiaryEvent[]>;
+  /** The monsters the account pinned to its Bestiary (#163), in the order it pinned them. */
+  bestiaryPins(accountId: number): Promise<number[]>;
+  /** Pins a monster to the account's Bestiary, or unpins it; pinning a pinned monster changes nothing. */
+  setBestiaryPin(accountId: number, monster: number, pinned: boolean): Promise<void>;
   addWebRequest(accountId: number, charId: number, kind: WebRequest["kind"], arg: string): Promise<void>;
   /** The account's latest requests, newest first: at most `limit`, and every one still pending besides. */
   webRequests(accountId: number, limit: number): Promise<WebRequest[]>;

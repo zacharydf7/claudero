@@ -4,9 +4,9 @@ import type { Attachment, NewFile } from "./files.ts";
 import type { Comment, Issue, Kind, Status } from "./issues.ts";
 import { GM_GROUP } from "./auth.ts";
 import type {
-  Account, AccountCharacter, ActProgress, Author, CharacterQuest, HallRecord, ItemHolding, ItemStack, Listing,
-  Locker, OnlineCharacter, MonsterRecord, OwnParagonCharacter, ParagonCharacter, RespawnTimer, RestockEntry, Sale,
-  ServerCounts, Store, Streak, VentureRecord, WaystoneProgress, WaystoneRecord, WebRequest,
+  Account, AccountCharacter, ActProgress, Author, BestiaryEvent, CharacterQuest, HallRecord, ItemHolding, ItemStack,
+  Listing, Locker, OnlineCharacter, MonsterRecord, OwnParagonCharacter, ParagonCharacter, RespawnTimer, RestockEntry,
+  Sale, ServerCounts, Store, Streak, VentureRecord, WaystoneProgress, WaystoneRecord, WebRequest,
 } from "./store.ts";
 import { monsterRecord } from "./drops.ts";
 import { journalRecord, type JournalRecord } from "./journal.ts";
@@ -54,6 +54,13 @@ const SCHEMA = [
   ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
   // Widens content_type, which was VARCHAR(20) when only images could be attached.
   "ALTER TABLE portal_image MODIFY content_type VARCHAR(100) NOT NULL",
+  // The monsters each account pinned to its Bestiary (#163), in the order pinned.
+  `CREATE TABLE IF NOT EXISTS portal_bestiary_pin (
+    account_id INT UNSIGNED NOT NULL,
+    mob_id INT UNSIGNED NOT NULL,
+    pinned_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    PRIMARY KEY (account_id, mob_id)
+  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
 ];
 
 export interface DbConfig {
@@ -366,6 +373,27 @@ export class MariaDbStore implements Store {
       "SELECT `key`, `index`, value FROM acc_reg_num WHERE account_id = ? AND (`key` IN ('#BestKill', '#BestFound', "
       + "'#BestMastered') OR `key` LIKE '#BestDevoted\\_%' OR `key` LIKE '#Star%')", [accountId]);
     return journalRecord(rows.map((row) => ({ key: row.key, index: Number(row.index), value: Number(row.value) })));
+  }
+
+  // The game makes bestiary_log when the map server starts (npc/custom/bestiary.txt).
+  async bestiaryLog(accountId: number): Promise<BestiaryEvent[]> {
+    const [rows] = await this.pool.query<RowDataPacket[]>(
+      "SELECT `time`, char_name, mob_id, tier, map FROM bestiary_log WHERE account_id = ? ORDER BY id DESC",
+      [accountId]);
+    return rows.map((row) => ({ at: row.time, character: row.char_name, monster: Number(row.mob_id),
+      tier: Number(row.tier), map: row.map }));
+  }
+
+  async bestiaryPins(accountId: number): Promise<number[]> {
+    const [rows] = await this.pool.query<RowDataPacket[]>(
+      "SELECT mob_id FROM portal_bestiary_pin WHERE account_id = ? ORDER BY pinned_at, mob_id", [accountId]);
+    return rows.map((row) => Number(row.mob_id));
+  }
+
+  async setBestiaryPin(accountId: number, monster: number, pinned: boolean): Promise<void> {
+    await this.pool.query(pinned
+      ? "INSERT IGNORE INTO portal_bestiary_pin (account_id, mob_id) VALUES (?, ?)"
+      : "DELETE FROM portal_bestiary_pin WHERE account_id = ? AND mob_id = ?", [accountId, monster]);
   }
 
   async accountStreaks(accountId: number): Promise<Streak[]> {

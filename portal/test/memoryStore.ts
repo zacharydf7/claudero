@@ -2,8 +2,8 @@ import { md5Hex } from "../src/auth.ts";
 import type { Attachment, NewFile } from "../src/files.ts";
 import type { Comment, Issue, Kind, Status } from "../src/issues.ts";
 import type {
-  Account, AccountCharacter, ActProgress, Author, CharacterQuest, HallRecord, ItemHolding, ItemStack, Listing, Locker,
-  OnlineCharacter, OwnParagonCharacter, RespawnTimer, RestockEntry, Sale, ServerCounts, Store,
+  Account, AccountCharacter, ActProgress, Author, BestiaryEvent, CharacterQuest, HallRecord, ItemHolding, ItemStack,
+  Listing, Locker, OnlineCharacter, OwnParagonCharacter, RespawnTimer, RestockEntry, Sale, ServerCounts, Store,
   Streak, VentureRecord, WaystoneProgress, WaystoneRecord, WebRequest,
 } from "../src/store.ts";
 import { monsterRecord } from "../src/drops.ts";
@@ -67,6 +67,9 @@ export class MemoryStore implements Store {
   /** Accounts' bestiary and Map Stars records, and their characters' hunting streaks, by account id. */
   journals = new Map<number, JournalRecord>();
   streaks = new Map<number, Streak[]>();
+  /** Accounts' bestiary progress, newest first, and pinned monsters, by account id. */
+  bestiaryEvents = new Map<number, BestiaryEvent[]>();
+  pins = new Map<number, number[]>();
   private clock = Date.UTC(2026, 11, 1);
 
   addAccount(userid: string, password: string, extra: Partial<Account> = {}): Account {
@@ -183,6 +186,21 @@ export class MemoryStore implements Store {
 
   async accountStreaks(accountId: number) {
     return this.streaks.get(accountId) ?? [];
+  }
+
+  async bestiaryLog(accountId: number) {
+    return this.bestiaryEvents.get(accountId) ?? [];
+  }
+
+  async bestiaryPins(accountId: number) {
+    return this.pins.get(accountId) ?? [];
+  }
+
+  async setBestiaryPin(accountId: number, monster: number, pinned: boolean) {
+    const pins = this.pins.get(accountId) ?? [];
+    if (pinned !== pins.includes(monster)) {
+      this.pins.set(accountId, pinned ? [...pins, monster] : pins.filter((id) => id !== monster));
+    }
   }
 
   async addWebRequest(accountId: number, charId: number, kind: WebRequest["kind"], arg: string) {

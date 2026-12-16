@@ -23,6 +23,8 @@
 //= @bestiary opens it anywhere, as does the Bestiary Keeper in each camp. The monsters it lists, with their maps, are
 //= in bestiary_spawns.txt (deploy/bestiary/build.py). Kills are kept in #BestKill[<monster>], and the mastered
 //= monsters in #BestMastered. The map server applies each tier's bonuses (pc_bestiary_bonus in src/map/pc.cpp).
+//= Each tier reached and each area turned Devoted or Exalted goes into bestiary_log too, which the portal's Bestiary
+//= shows as the account's recent progress (#163, F_BestLog).
 //============================================================
 
 -	script	Bestiary	-1,{
@@ -48,6 +50,11 @@ OnInit:
 	$@BestAreaMarks = 30;
 	$@BestEchoChance = 100;	// 1 elite in this many, on an Exalted map, calls up an Echo of one of its bosses (#99)
 	$@BestEchoDropRate = 50;	// the percent of its boss's drop chances an Echo keeps
+	$@BestLogKept = 20;	// the most recent bestiary_log rows kept for each account
+	query_sql "CREATE TABLE IF NOT EXISTS `bestiary_log` (`id` INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY, "
+		+ "`account_id` INT UNSIGNED NOT NULL, `char_name` VARCHAR(30) NOT NULL, `mob_id` INT UNSIGNED NOT NULL, "
+		+ "`tier` TINYINT UNSIGNED NOT NULL, `map` VARCHAR(16) NOT NULL DEFAULT '', "
+		+ "`time` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP, KEY `account` (`account_id`, `id`))";
 	setarray $@BestRace$, "Formless", "Undead", "Brute", "Plant", "Insect", "Fish", "Demon", "Demihuman", "Angel",
 		"Dragon";
 	setarray $@BestElement$, "Neutral", "Water", "Earth", "Fire", "Wind", "Poison", "Holy", "Shadow", "Ghost",
@@ -148,6 +155,7 @@ function	script	F_BestReach	{
 	.@mob = getarg(0);
 	.@name$ = getmonsterinfo(.@mob, MOB_NAME);
 	for (.@new = getarg(1) + 1; .@new <= getarg(2); .@new++) {
+		callfunc "F_BestLog", .@mob, .@new, "";
 		if (.@new == 1) {
 			if (getmonsterinfo(.@mob, MOB_MVPEXP) > 0)
 				callfunc "F_LegacyAddXP", $@LegacyMvp, "first kill of " + .@name$;
@@ -185,6 +193,21 @@ function	script	F_BestReach	{
 		callfunc "F_BestAreas", .@mob;
 		recalculatestat;
 	}
+	return;
+}
+
+// F_BestLog <monster>, <tier>, <map>: logs progress of the attached player's account for the portal (bestiary_log):
+// the tier the monster reached, or for monster 0 the act area <map> turning Devoted (tier 1) or Exalted (tier 2). Only
+// each account's latest $@BestLogKept rows stay.
+function	script	F_BestLog	{
+	.@aid = getcharid(3);
+	query_sql "INSERT INTO `bestiary_log` (`account_id`, `char_name`, `mob_id`, `tier`, `map`) VALUES (" + .@aid + ", '"
+		+ escape_sql(strcharinfo(0)) + "', " + getarg(0) + ", " + getarg(1) + ", '" + escape_sql(getarg(2)) + "')";
+	// The newest row past the ones kept, and every older one; MariaDB needs the inner query wrapped to read the table
+	// it deletes from.
+	query_sql "DELETE FROM `bestiary_log` WHERE `account_id` = " + .@aid + " AND `id` <= (SELECT `id` FROM ("
+		+ "SELECT `id` FROM `bestiary_log` WHERE `account_id` = " + .@aid + " ORDER BY `id` DESC LIMIT 1 OFFSET "
+		+ $@BestLogKept + ") AS `old`)";
 	return;
 }
 
@@ -282,6 +305,7 @@ function	script	F_BestDevotion	{
 			if (.@now <= .@had)
 				continue;
 			setd "#BestDevoted_" + .@map$, .@now;
+			callfunc "F_BestLog", 0, .@now, .@map$;
 			.@name$ = getd("$@A" + .@act + "Names$[" + .@a + "]");
 			.@text$ = .@now == 2
 				? "Exalted in " + .@name$ + ": every monster there, bosses and rare ones included, at Mastery IV"
