@@ -82,6 +82,18 @@ Every hat also carries bonuses of its own; the site's Database shows them.
 ### Act 5 camp
 
 - **Angel Wing Ears:** 30 Harpy Feather, 20 Soft Feather and 3 Valhalla's Flower, plus 200,000 zeny.
+- **Winter Hat:** 30 Rime Splinter and 30 Winter Tear, plus 180,000 zeny.
+- **Shafka:** 30 Tusk Sliver and 30 Antelope Skin, plus 190,000 zeny.
+- **Angel Spirit:** 20 Soft Feather and 30 Herald's Plume, plus 200,000 zeny.
+- **Ice Wing Ear:** 40 Rime Splinter, 40 Ice Cubic and 25 Winter Tear, plus 240,000 zeny.
+- **Dark Blinder:** 30 Fallen Memory, 30 Rune of Darkness and 25 Venom Pouch, plus 250,000 zeny.
+- **Odin Mask:** 40 Rune of Darkness, 30 Greedwolf Fang and 25 Stormquill, plus 260,000 zeny.
+- **Wandering Wolf Helm:** 40 Greedwolf Fang, 20 Bloody Rune and 30 Antelope Horn, plus 260,000 zeny.
+- **Dark Randgris Helm:** 30 Runeblade Shard, 30 Herald's Plume and 30 Handcuffs, plus 280,000 zeny.
+- **Valkyrie Helm:** 60 Herald's Plume, 50 Runeblade Shard, 50 Forge Heartcoal and 3 Valhalla's Flower, plus 380,000
+  zeny.
+- **Helm of Dragon:** 80 Dragon Scale, 60 Hatchling Tooth, 50 Goldscale Pearl and 5 Tyrant Scale, plus 400,000 zeny.
+- **Valkyrie Circlet:** 50 Crystal Mirror, 50 Winter Tear, 50 Fallen Memory and 2 Frozen Rose, plus 420,000 zeny.
 
 ## Costumes
 

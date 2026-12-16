@@ -236,12 +236,14 @@ OnInit:
 	.Quest = 96001;
 	setarray .Hats, 5147, 2214, 2213, 5108, 5075, 5030, 5188, 2280, 2287, 2270, 2269, 5068, 5074, 5029, 2237, 5004,
 		18536, 5971, 18527, 5069, 2276, 5067, 5245, 2292, 5411, 5490, 5080, 5054, 5403, 5078, 5305, 5447, 5071, 5397,
-		5130, 5359, 5972, 5135, 5028, 5530, 5667, 5102, 2295, 5314, 5091, 5294, 5038, 5121, 5131;
+		5130, 5359, 5972, 5135, 5028, 5530, 5667, 5102, 2295, 5314, 5091, 5294, 5038, 5121, 5131, 5115, 5243, 5389,
+		5610, 5104, 5483, 5498, 5373, 5171, 5467, 18827;
 	setarray .Where$, "Act 1", "Act 1", "Act 1", "Act 1", "Act 2", "Act 2", "Act 2", "Act 3", "Act 3", "Act 2", "Act 3",
 		"Act 4", "Act 5", "Act 1", "Act 1", "Act 1", "Act 1", "Act 1", "Act 1", "Act 1", "Act 2", "Act 2", "Act 2",
 		"Act 2", "Act 2", "Act 2", "Act 2", "Act 2", "Act 3", "Act 3", "Act 3", "Act 3", "Act 3", "Act 3", "Act 3",
 		"Act 3", "Act 3", "Act 3", "Act 4", "Act 4", "Act 4", "Act 4", "Act 4", "Act 4", "Act 4", "Act 4", "Act 4",
-		"Act 4", "Act 4";
+		"Act 4", "Act 4", "Act 5", "Act 5", "Act 5", "Act 5", "Act 5", "Act 5", "Act 5", "Act 5", "Act 5", "Act 5",
+		"Act 5";
 	setarray .Mats$,
 		"919,30,914,50,1025,20",	// Baseball Cap: Animal Skin, Fluff, Cobweb
 		"914,40,905,30,945,20",	// Bunny Band: Fluff, Stem, Raccoon Leaf
@@ -291,16 +293,28 @@ OnInit:
 		"7220,40,60135,30,60163,25",	// Whisper Mask: Ectoplasm, Lantern Wick, Widow's Lace
 		"1038,60,1039,50,60159,50,984,5",	// Deviruchi Hat: Little Evil Horn and Wing, Hellfire Fang, Oridecon
 		"60158,60,7216,50,1059,50,1049,2",	// Zealotus Mask: Hexed Soulstone, Red Muffler, Fabric, Skirt of Virgin
-		"7209,60,7210,50,60157,50,731,2";	// Close Helmet: Dullahan Helm and Armor, Sellsword Rivet, Diamond
+		"7209,60,7210,50,60157,50,731,2",	// Close Helmet: Dullahan Helm and Armor, Sellsword Rivet, Diamond
+		"60169,30,60170,30",	// Winter Hat: Rime Splinter, Winter Tear
+		"60171,30,7107,30",	// Shafka: Tusk Sliver, Antelope Skin
+		"7063,20,60176,30",	// Angel Spirit: Soft Feather, Herald's Plume
+		"60169,40,7066,40,60170,25",	// Ice Wing Ear: Rime Splinter, Ice Cubic, Winter Tear
+		"60180,30,7511,30,60179,25",	// Dark Blinder: Fallen Memory, Rune of Darkness, Venom Pouch
+		"7511,40,60177,30,60166,25",	// Odin Mask: Rune of Darkness, Greedwolf Fang, Stormquill
+		"60177,40,7563,20,7106,30",	// Wandering Wolf Helm: Greedwolf Fang, Bloody Rune, Antelope Horn
+		"60175,30,60176,30,7345,30",	// Dark Randgris Helm: Runeblade Shard, Herald's Plume, Handcuffs
+		"60176,60,60175,50,60178,50,7510,3",	// Valkyrie Helm: Plume, Runeblade Shard, Heartcoal, Valhalla's Flower
+		"1036,80,60172,60,60173,50,60174,5",	// Helm of Dragon: Dragon Scale, Tooth, Goldscale Pearl, Tyrant Scale
+		"747,50,60170,50,60180,50,749,2";	// Valkyrie Circlet: Crystal Mirror, Winter Tear, Fallen Memory, Frozen Rose
 	setarray .Zeny, 20000, 15000, 15000, 40000, 60000, 60000, 80000, 100000, 100000, 60000, 100000, 150000, 200000,
 		15000, 15000, 25000, 30000, 35000, 50000, 60000, 40000, 50000, 60000, 80000, 70000, 80000, 120000, 120000,
 		70000, 80000, 80000, 110000, 110000, 120000, 130000, 180000, 180000, 200000, 120000, 120000, 130000, 160000,
-		160000, 170000, 170000, 190000, 260000, 260000, 280000;
+		160000, 170000, 170000, 190000, 260000, 260000, 280000, 180000, 190000, 200000, 240000, 250000, 260000, 260000,
+		280000, 380000, 400000, 420000;
 	// Each hat's costume (db/import/item_db.yml), in the same order.
 	setarray .Costume, 60137, 60138, 60139, 60140, 60141, 60142, 60143, 60144, 60145, 60148, 60149, 60150, 60151, 60223,
 		60224, 60225, 60226, 60227, 60228, 60229, 60230, 60231, 60232, 60233, 60234, 60235, 60236, 60237, 60238, 60239,
 		60240, 60241, 60242, 60243, 60244, 60245, 60246, 60247, 60248, 60249, 60250, 60251, 60252, 60253, 60254, 60255,
-		60256, 60257, 60258;
+		60256, 60257, 60258, 60259, 60260, 60261, 60262, 60263, 60264, 60265, 60266, 60267, 60268, 60269;
 	// Each Venture's mastery costume (L_Venture), by the Venture's number (ventures.txt).
 	setarray .VenCostume[1], 60214, 60215, 60216, 60217, 60218, 60219, 60220, 60221;
 	.AlbumCostume = 60222;	// for every album set of all five acts full (L_Venture)

@@ -18595,32 +18595,6 @@ Body:
     Script: |
       bonus bAgi,2;
       skill "AL_TELEPORT",1;
-  - Id: 5467
-    AegisName: Helm_Of_Dragoon
-    Name: Helm Of Dragon
-    Type: Armor
-    Buy: 20
-    Weight: 1000
-    Defense: 10
-    Slots: 1
-    Locations:
-      Head_Top: true
-    ArmorLevel: 1
-    EquipLevelMin: 1
-    Refineable: true
-    View: 464
-    Trade:
-      NoDrop: true
-    Script: |
-      bonus bStr,2;
-      bonus bInt,2;
-      bonus bDex,2;
-      .@r = getrefine();
-      if (.@r>=7)
-         bonus2 bExpAddRace,RC_Dragon,3;
-      if (.@r>=9)
-         bonus2 bExpAddRace,RC_Dragon,5;
-      bonus3 bAutoSpell,"NPC_DRAGONFEAR",1,30;
   - Id: 5468
     AegisName: Parade_Cap
     Name: Parade Hat
@@ -19080,19 +19054,6 @@ Body:
       bonus bLuk,3;
       bonus bMdef,4;
       bonus3 bAutoSpellWhenHit,"MC_MAMMONITE",5,5;
-  - Id: 5610
-    AegisName: Ice_Wing_Ear
-    Name: Ice Wing Ear
-    Type: Armor
-    Weight: 100
-    Locations:
-      Head_Mid: true
-    ArmorLevel: 1
-    EquipLevelMin: 10
-    View: 584
-    Script: |
-      bonus bLuk,1;
-      bonus3 bAutoSpellWhenHit,"MG_COLDBOLT",5,5;
   - Id: 5611
     AegisName: Turtle_Hat
     Name: Turtle Hat
@@ -84583,22 +84544,6 @@ Body:
     Script: |
       bonus bInt,1;
       bonus bDex,1;
-  - Id: 18827
-    AegisName: Valkyrie_Circlet
-    Name: Valkyrie Circlet
-    Type: Armor
-    Weight: 300
-    Defense: 10
-    Slots: 1
-    Locations:
-      Head_Top: true
-    ArmorLevel: 1
-    Refineable: true
-    View: 940
-    Script: |
-      bonus bStr,3;
-      bonus2 bAddEle,Ele_Dark,10;
-      bonus2 bAddRace,RC_Demon,10;
   - Id: 18828
     AegisName: 2012RMSCNO1
     Name: 2012 RWC Winners Helmet

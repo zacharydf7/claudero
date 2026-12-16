@@ -871,3 +871,80 @@ QuestInfoList[96049] = {
 	},
 	Summary = "Act 4"
 }
+QuestInfoList[96050] = {
+	Title = "Hat: Winter Hat",
+	Description = {
+		"The Hatter in the Act 5 camp will make you a Winter Hat for 30 Rime Splinter, 30 Winter Tear and 180,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "Act 5"
+}
+QuestInfoList[96051] = {
+	Title = "Hat: Shafka",
+	Description = {
+		"The Hatter in the Act 5 camp will make you a Shafka for 30 Tusk Sliver, 30 Antelope Skin and 190,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "Act 5"
+}
+QuestInfoList[96052] = {
+	Title = "Hat: Angel Spirit",
+	Description = {
+		"The Hatter in the Act 5 camp will make you an Angel Spirit for 20 Soft Feather, 30 Herald's Plume and 200,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "Act 5"
+}
+QuestInfoList[96053] = {
+	Title = "Hat: Ice Wing Ear",
+	Description = {
+		"The Hatter in the Act 5 camp will make you an Ice Wing Ear for 40 Rime Splinter, 40 Ice Cubic, 25 Winter Tear and 240,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "Act 5"
+}
+QuestInfoList[96054] = {
+	Title = "Hat: Dark Blinder",
+	Description = {
+		"The Hatter in the Act 5 camp will make you a Dark Blinder for 30 Fallen Memory, 30 Rune of Darkness, 25 Venom Pouch and 250,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "Act 5"
+}
+QuestInfoList[96055] = {
+	Title = "Hat: Odin Mask",
+	Description = {
+		"The Hatter in the Act 5 camp will make you an Odin Mask for 40 Rune of Darkness, 30 Greedwolf Fang, 25 Stormquill and 260,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "Act 5"
+}
+QuestInfoList[96056] = {
+	Title = "Hat: Wandering Wolf Helm",
+	Description = {
+		"The Hatter in the Act 5 camp will make you a Wandering Wolf Helm for 40 Greedwolf Fang, 20 Bloody Rune, 30 Antelope Horn and 260,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "Act 5"
+}
+QuestInfoList[96057] = {
+	Title = "Hat: Dark Randgris Helm",
+	Description = {
+		"The Hatter in the Act 5 camp will make you a Dark Randgris Helm for 30 Runeblade Shard, 30 Herald's Plume, 30 Handcuffs and 280,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "Act 5"
+}
+QuestInfoList[96058] = {
+	Title = "Hat: Valkyrie Helm",
+	Description = {
+		"The Hatter in the Act 5 camp will make you a Valkyrie Helm for 60 Herald's Plume, 50 Runeblade Shard, 50 Forge Heartcoal, 3 Valhalla's Flower and 380,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "Act 5"
+}
+QuestInfoList[96059] = {
+	Title = "Hat: Helm of Dragon",
+	Description = {
+		"The Hatter in the Act 5 camp will make you a Helm of Dragon for 80 Dragon Scale, 60 Hatchling Tooth, 50 Goldscale Pearl, 5 Tyrant Scale and 400,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "Act 5"
+}
+QuestInfoList[96060] = {
+	Title = "Hat: Valkyrie Circlet",
+	Description = {
+		"The Hatter in the Act 5 camp will make you a Valkyrie Circlet for 50 Crystal Mirror, 50 Winter Tear, 50 Fallen Memory, 2 Frozen Rose and 420,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "Act 5"
+}

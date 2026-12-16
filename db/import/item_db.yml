@@ -1297,6 +1297,132 @@ Body:
       bonus bVit,2;
       bonus bMaxHPrate,8;
       bonus2 bSubEle,Ele_Neutral,5;
+  - Id: 5115
+    Script: |
+      bonus bVit,1;
+      bonus bMaxHPrate,5;
+      bonus2 bSubEle,Ele_Water,10;
+      bonus2 bResEff,Eff_Freeze,3000;
+  - Id: 5243
+    Trade:
+      NoDrop: false
+      NoSell: false
+      NoGuildStorage: false
+    Script: |
+      bonus bStr,1;
+      bonus bVit,1;
+      bonus bMaxHPrate,5;
+      bonus2 bResEff,Eff_Freeze,3000;
+  - Id: 5389
+    EquipLevelMin: 0
+    Trade:
+      NoDrop: false
+      NoSell: false
+      NoGuildStorage: false
+    Script: |
+      bonus bInt,2;
+      bonus bDex,1;
+      bonus bHealPower,8;
+      bonus bMaxSPrate,5;
+  - Id: 5610
+    AegisName: Ice_Wing_Ear
+    Name: Ice Wing Ear
+    Type: Armor
+    Weight: 100
+    Locations:
+      Head_Mid: true
+    ArmorLevel: 1
+    View: 584
+    Script: |
+      bonus bInt,2;
+      bonus bMatkRate,6;
+      bonus2 bMagicAtkEle,Ele_Water,15;
+      bonus bCastrate,-3;
+  - Id: 5104
+    Jobs:
+      All: true
+    Script: |
+      bonus bAgi,1;
+      bonus bLuk,2;
+      bonus bCritical,8;
+      bonus2 bResEff,Eff_Blind,10000;
+  - Id: 5483
+    EquipLevelMin: 0
+    Trade:
+      NoDrop: false
+      NoGuildStorage: false
+    Script: |
+      bonus bInt,2;
+      bonus bMdef,5;
+      bonus bMatkRate,4;
+      bonus bCastrate,-5;
+  - Id: 5498
+    Jobs:
+      All: true
+    EquipLevelMin: 0
+    Trade:
+      NoDrop: false
+      NoSell: false
+      NoGuildStorage: false
+    Script: |
+      bonus bStr,2;
+      bonus bBaseAtk,20;
+      bonus bCritical,5;
+  - Id: 5373
+    Trade:
+      NoDrop: false
+      NoSell: false
+      NoGuildStorage: false
+    Script: |
+      bonus bVit,2;
+      bonus bDef,3;
+      bonus bMaxHPrate,6;
+      bonus2 bSubEle,Ele_Neutral,5;
+  - Id: 5171
+    Jobs:
+      All: true
+    Classes:
+      All: true
+    Script: |
+      bonus bStr,2;
+      bonus bVit,2;
+      bonus bAspdRate,5;
+      bonus2 bSubRace,RC_DemiHuman,10;
+  - Id: 5467
+    AegisName: Helm_Of_Dragoon
+    Name: Helm of Dragon
+    Type: Armor
+    Buy: 20
+    Weight: 1000
+    Defense: 5
+    Slots: 1
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 464
+    Script: |
+      bonus bStr,2;
+      bonus bBaseAtk,25;
+      bonus2 bAddRace,RC_Dragon,15;
+      bonus2 bSubRace,RC_Dragon,10;
+  - Id: 18827
+    AegisName: Valkyrie_Circlet
+    Name: Valkyrie Circlet
+    Type: Armor
+    Weight: 300
+    Defense: 4
+    Slots: 1
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 940
+    Script: |
+      bonus bInt,3;
+      bonus bDex,2;
+      bonus bMatkRate,8;
+      bonus bMaxSPrate,8;
   # Crafting shards (npc/custom/crafting.txt), dropped by npc/custom/loot.txt; also a currency between players, so NPC
   # shops don't buy them. Client names and sprites are in client-patch/SystemEN/itemInfo_C.lua. Shards show a pillar
   # of light when dropped: blue for the common Awakening Shard, green for rarer ones and red for the rarest.
@@ -3497,6 +3623,109 @@ Body:
       Costume_Head_Low: true
     ArmorLevel: 1
     View: 203
+  - Id: 60259
+    AegisName: C_Winter_Hat_Sewn
+    Name: Costume Winter Hat
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+    ArmorLevel: 1
+    View: 196
+  - Id: 60260
+    AegisName: C_Chullos_Sewn
+    Name: Costume Shafka
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+      Costume_Head_Mid: true
+    ArmorLevel: 1
+    View: 287
+  - Id: 60261
+    AegisName: C_Angel_Spirit_Sewn
+    Name: Costume Angel Spirit
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Mid: true
+    ArmorLevel: 1
+    View: 394
+  - Id: 60262
+    AegisName: C_Ice_Wing_Ear_Sewn
+    Name: Costume Ice Wing Ear
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Mid: true
+    ArmorLevel: 1
+    View: 584
+  - Id: 60263
+    AegisName: C_Dark_Blindfold_Sewn
+    Name: Costume Dark Blinder
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Mid: true
+    ArmorLevel: 1
+    View: 187
+  - Id: 60264
+    AegisName: C_Odin_Mask_Sewn
+    Name: Costume Odin Mask
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Mid: true
+      Costume_Head_Low: true
+    ArmorLevel: 1
+    View: 480
+  - Id: 60265
+    AegisName: C_Wondering_Wolf_Helm_Sewn
+    Name: Costume Wandering Wolf Helm
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+      Costume_Head_Mid: true
+    ArmorLevel: 1
+    View: 490
+  - Id: 60266
+    AegisName: C_Darkness_Helm_Sewn
+    Name: Costume Dark Randgris Helm
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+      Costume_Head_Mid: true
+    ArmorLevel: 1
+    View: 379
+  - Id: 60267
+    AegisName: C_Valkyrie_Helm_Sewn
+    Name: Costume Valkyrie Helm
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+    ArmorLevel: 1
+    View: 225
+  - Id: 60268
+    AegisName: C_Helm_Of_Dragoon_Sewn
+    Name: Costume Helm of Dragon
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+    ArmorLevel: 1
+    View: 464
+  - Id: 60269
+    AegisName: C_Valkyrie_Circlet_Sewn
+    Name: Costume Valkyrie Circlet
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+    ArmorLevel: 1
+    View: 940
   # The Ventures' mastery costumes (npc/custom/hatter.txt): the Hatter sews one free for an account with all five of a
   # Venture's stars. They can go in Kafra storage, so the account's characters can share them, but can't be traded.
   - Id: 60214
