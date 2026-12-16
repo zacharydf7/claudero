@@ -187,6 +187,12 @@ export function streakLeft(data: Stars, streak: Streak, nowSeconds: number) {
   return Math.floor(streak.last.getTime() / 1000 + data.streakHold - until);
 }
 
+/** How many act areas the account made Devoted, and how many of those it made Exalted too. */
+export function devotedCounts(record: JournalRecord) {
+  const levels = [...record.devoted.values()];
+  return { devoted: levels.filter((level) => level >= 1).length, exalted: levels.filter((level) => level >= 2).length };
+}
+
 /** A hunting streak's drop bonus, in percent, from its kills: capped higher on an act area the account made Devoted. */
 export function streakBonus(data: Stars, kills: number, devoted: boolean) {
   return Math.min(Math.floor(kills / data.streakStep), devoted ? data.streakMaxDevoted : data.streakMax);

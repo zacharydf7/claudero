@@ -7,7 +7,7 @@ import {
 } from "./bonuses.ts";
 import { bonusesAt, levelText, MAX_LEVEL, type HallData } from "./hall.ts";
 import {
-  bestiaryTier, mapStars, streakBonus, streakLeft, type JournalData, type JournalRecord,
+  bestiaryTier, devotedCounts, mapStars, streakBonus, streakLeft, type JournalData, type JournalRecord,
 } from "./journal.ts";
 import { JOURNAL_STYLE, meter, REGION_NAMES } from "./journalViews.ts";
 import { paragonLevel, type ParagonData } from "./paragon.ts";
@@ -300,8 +300,7 @@ function bestiaryCard(journal: JournalData, record: JournalRecord) {
   const perks = (t: number) => [drop[t] ? `its drops +${drop[t]}%` : "", damage[t] ? `damage to it +${damage[t]}%` : "",
     defense[t] ? `damage from it -${defense[t]}%` : "", exp[t] ? `EXP from it +${exp[t]}%` : "",
     elite[t] ? `its elite spawns +${elite[t]}%` : ""].filter(Boolean);
-  const devoted = [...record.devoted.values()].filter((v) => v >= 1).length;
-  const exalted = [...record.devoted.values()].filter((v) => v >= 2).length;
+  const { devoted, exalted } = devotedCounts(record);
   return html`<section class="card"><h3>Bestiary</h3>
     <p class="muted">What you get against a monster once your account's kills of it reach each tier.</p>
     <ul>${bestiary.tierNames.slice(1).map((name, i) => html`<li${counts[i + 1] ? "" : raw(' class="left"')}>

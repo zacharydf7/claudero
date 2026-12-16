@@ -6,8 +6,8 @@ import {
 import type { Database } from "./database.ts";
 import { itemLink, monsterLink } from "./databaseViews.ts";
 import {
-  bestiarySteps, bestiaryTier, MASTERED_STEP, MASTERED_TIER, mapStars, streakBonus, streakLeft, type Bestiary,
-  type BestiaryMonster, type JournalData, type JournalRecord, type StarMap, type Stars,
+  bestiarySteps, bestiaryTier, devotedCounts, MASTERED_STEP, MASTERED_TIER, mapStars, streakBonus, streakLeft,
+  type Bestiary, type BestiaryMonster, type JournalData, type JournalRecord, type StarMap, type Stars,
 } from "./journal.ts";
 import type { BestiaryEvent, Streak, WebRequest } from "./store.ts";
 import { CALENDAR } from "./events.ts";
@@ -259,14 +259,15 @@ function streaksCard(stars: Stars, streaks: Streak[], record: JournalRecord, dat
 }
 
 /**
- * The bestiary's totals, as the game counts them: monsters discovered and mastered, the next milestone and the damage
- * bonus.
+ * The bestiary's totals, as the game counts them: monsters discovered and mastered, the next milestone, the damage
+ * bonus and the act areas Devoted and Exalted.
  */
 function bestiarySummary(bestiary: Bestiary, record: JournalRecord) {
   const { found: discovered, mastered } = record;
   const total = bestiary.monsters.length;
   const milestone = bestiary.foundAt.findIndex((needed) => discovered < needed);
   const damage = Math.floor(mastered / MASTERED_STEP);
+  const { devoted, exalted } = devotedCounts(record);
   return html`<section class="card">
     <h2>Bestiary</h2>
     <div class="summary">
@@ -279,23 +280,79 @@ function bestiarySummary(bestiary: Bestiary, record: JournalRecord) {
         ? html`<strong>All milestones</strong> reached`
         : html`<strong>${bestiary.foundAt[milestone] - discovered} more</strong> to discover:
           ${bestiary.foundAt[milestone]} discovered pays ${bestiary.foundMarks[milestone]} Marks`}</div>
+      <div><strong>${devoted}</strong> ${devoted === 1 ? "area" : "areas"} Devoted (${exalted} Exalted)</div>
     </div>
   </section>`;
 }
 
-/** An act area's regular monsters, which all need Mastery IV for Devoted, and how many have it. */
+/** The kills a monster still needs for Mastery IV: none once it has it. */
+function killsToTop(bestiary: Bestiary, record: JournalRecord, monster: BestiaryMonster) {
+  const steps = bestiarySteps(bestiary, monster);
+  return Math.max(0, steps[steps.length - 1] - (record.kills.get(monster.id) ?? 0));
+}
+
+/** The monsters still short of Mastery IV, with the kills each needs, closest first. */
+function closestToTop(bestiary: Bestiary, record: JournalRecord, monsters: BestiaryMonster[]) {
+  return monsters.map((monster) => ({ monster, left: killsToTop(bestiary, record, monster) })).filter((t) => t.left)
+    .sort((a, b) => a.left - b.left);
+}
+
+/**
+ * An act area's regular monsters, which all need Mastery IV for Devoted, and its bosses and rare spawns, which all
+ * need it too for Exalted, with how many of each have it.
+ */
 function areaMastery(bestiary: Bestiary, record: JournalRecord, map: string) {
-  const top = bestiary.tierNames.length - 1;
-  const regular = bestiary.monsters.filter((monster) => monster.kind === "normal" && monster.maps.includes(map));
-  const done = regular.filter((monster) =>
-    bestiaryTier(bestiary, monster, record.kills.get(monster.id) ?? 0).tier === top).length;
-  return { regular, done, needed: regular.length };
+  const here = bestiary.monsters.filter((monster) => monster.maps.includes(map));
+  const regular = here.filter((monster) => monster.kind === "normal");
+  const rare = here.filter((monster) => monster.kind !== "normal");
+  const done = (monsters: BestiaryMonster[]) =>
+    monsters.filter((monster) => !killsToTop(bestiary, record, monster)).length;
+  return { regular, done: done(regular), needed: regular.length, rare, rareDone: done(rare) };
+}
+
+/** How many monsters an area's guide names to hunt next. */
+const GUIDE_TARGETS = 5;
+
+/**
+ * An act area's guide (#163): its progress toward Devoted and Exalted, what each gives there, and the monsters to
+ * hunt next, those closest to Mastery IV first: its regular monsters until it's Devoted, then its bosses and rare
+ * spawns.
+ */
+function areaGuide(bestiary: Bestiary, stars: Stars, database: Database, record: JournalRecord, view: JournalView,
+  area: ReturnType<typeof bestiaryAreas>[number]) {
+  const { regular, done, needed, rare, rareDone } = areaMastery(bestiary, record, area.map);
+  const goal = done < needed ? regular : rare;
+  const targets = closestToTop(bestiary, record, goal).slice(0, GUIDE_TARGETS);
+  const bosses = rare.some((monster) => monster.kind === "boss");
+  const rares = rare.some((monster) => monster.kind === "rare");
+  return html`<section class="card">
+    <div class="row"><h2>Act ${area.act}: ${area.name}</h2> ${devotedBadge(record.devoted.get(area.map))}</div>
+    <div class="summary">
+      <div><strong>${done} of ${needed}</strong> regular monsters at Mastery IV, for Devoted
+        ${meter(done, needed, `${done} of ${needed} regular monsters at Mastery IV`)}</div>
+      ${rare.length ? html`<div><strong>${rareDone} of ${rare.length}</strong> bosses and rare spawns at Mastery IV,
+        for Exalted ${meter(rareDone, rare.length,
+          `${rareDone} of ${rare.length} bosses and rare spawns at Mastery IV`)}</div>` : ""}
+    </div>
+    <p class="muted">Once this area turns Devoted, hunting streaks here reach +${stars.streakMaxDevoted}% instead of
+      +${stars.streakMax}%${rares ? "," : " and"} elites come 100% more often${rares
+        ? " and rare spawns return in half the time" : ""}.${rare.length ? html` Once it turns Exalted, elites come
+      200% more often and roll at least two modifiers, and an elite killed here can call up an Echo of one of this
+      area's ${bosses ? "bosses" : "rare spawns"}.`
+      : " It has no bosses or rare spawns, so Devoted is as far as it goes."}</p>
+    <h3>Hunt next${targets.length ? `, for ${goal === regular ? "Devoted" : "Exalted"}` : ""}</h3>
+    ${targets.length ? html`<ul class="star-goals">${targets.map(({ monster, left }) => html`<li><a
+      href="${panelHref(view, monster.id)}">${monsterName(database, monster.id)}</a>${monster.kind === "normal" ? ""
+      : monster.kind === "boss" ? " (boss)" : " (rare spawn)"}: ${count(left)} more ${left === 1 ? "kill" : "kills"}
+      for Mastery IV</li>`)}</ul>`
+      : html`<p>Every monster here is at Mastery IV.</p>`}
+  </section>`;
 }
 
 /** Each act area's regular monsters at Mastery IV, toward Devoted, with its badge once earned. */
 function areasCard(bestiary: Bestiary, database: Database, record: JournalRecord, view: JournalView) {
   const { act } = view;
-  const areas = bestiaryAreas(bestiary, database, act).filter((area) => !view.area || area.map === view.area)
+  const areas = bestiaryAreas(bestiary, database, act)
     .map((area) => ({ ...area, ...areaMastery(bestiary, record, area.map) })).filter((area) => area.needed);
   if (!areas.length) return "";
   return html`<section class="card">
@@ -475,14 +532,12 @@ const monsterName = (database: Database, monster: number) =>
  * bosses not discovered yet, lowest level first.
  */
 function goalsCard(bestiary: Bestiary, database: Database, record: JournalRecord, view: JournalView) {
-  const top = bestiary.tierNames.length - 1;
   const kills = (monster: BestiaryMonster) => record.kills.get(monster.id) ?? 0;
   const level = (monster: BestiaryMonster) => database.monster.get(monster.id)?.level ?? 0;
   const area = bestiaryAreas(bestiary, database, null).filter((a) => !record.devoted.get(a.map))
     .map((a) => ({ ...a, ...areaMastery(bestiary, record, a.map) })).filter((a) => a.needed)
     .sort((a, b) => b.done / b.needed - a.done / a.needed)[0];
-  const next = area?.regular.map((monster) => ({ monster, left: bestiarySteps(bestiary, monster)[top - 1]
-    - kills(monster) })).filter((m) => m.left > 0).sort((a, b) => a.left - b.left)[0];
+  const next = area && closestToTop(bestiary, record, area.regular)[0];
   const bosses = bestiary.monsters.filter((monster) => monster.kind === "boss" && !inAct(monster, database, 0)
     && bestiaryTier(bestiary, monster, kills(monster)).tier === 0).sort((a, b) => level(a) - level(b));
   const named = bosses.slice(0, GOAL_BOSSES);
@@ -547,10 +602,11 @@ function recentCard(bestiary: Bestiary, database: Database, view: JournalView, h
   </section>`;
 }
 
-function bestiaryTab(bestiary: Bestiary, database: Database, record: JournalRecord, view: JournalView,
+function bestiaryTab(bestiary: Bestiary, stars: Stars, database: Database, record: JournalRecord, view: JournalView,
   home: BestiaryHome) {
   const shown = codexMonsters(bestiary, database, record, view);
   const picked = bestiary.monsters.find((monster) => monster.id === view.monster);
+  const area = view.act ? bestiaryAreas(bestiary, database, view.act).find((a) => a.map === view.area) : undefined;
   // With no act, tier, kind or search picked, the tab opens on the account's goals, pins and progress.
   const front = view.act === null && view.state === "all" && view.kind === "all" && !view.search;
   // An act narrows to one of its areas, and the monsters outside the acts to one of their groups.
@@ -564,7 +620,8 @@ function bestiaryTab(bestiary: Bestiary, database: Database, record: JournalReco
         ? raw(' class="here" aria-current="page"') : ""}>${name}</a>`)}</nav>` : ""}
     ${front ? html`${goalsCard(bestiary, database, record, view)}${pinsCard(bestiary, database, record, view, home)}${
       closestCard(bestiary, database, record, view)}${recentCard(bestiary, database, view, home)}` : ""}
-    ${view.act === 0 ? "" : areasCard(bestiary, database, record, view)}
+    ${view.act === 0 ? "" : area ? areaGuide(bestiary, stars, database, record, view, area)
+      : areasCard(bestiary, database, record, view)}
     ${picked ? monsterPanel(bestiary, database, record, view, picked, home) : ""}
     <section class="card">
       <h2>Monsters</h2>
@@ -1130,7 +1187,7 @@ export function journalPage(journal: JournalData, database: Database, record: Jo
     ${streaksCard(journal.stars, streaks, record, database, nowSeconds)}
     <nav class="tabs" aria-label="Journal">${tab("bestiary", "Bestiary")}${tab("stars", "Map Stars")}${
       tab("album", "Album")}</nav>
-    ${view.tab === "bestiary" ? bestiaryTab(journal.bestiary, database, record, view, home)
+    ${view.tab === "bestiary" ? bestiaryTab(journal.bestiary, journal.stars, database, record, view, home)
       : view.tab === "album" ? albumTab(album!, database, view) : starsTab(journal.stars, record, view)}
     <script>${raw(COUNTDOWN_SCRIPT)}</script>`;
 }
