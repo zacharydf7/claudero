@@ -84,7 +84,7 @@ class FoilTests(unittest.TestCase):
         self.assertIn('"Foil Withered Willow Card"', foil)
         self.assertIn('{ "VIT +3", "^2E8B57Witchwalker set: AGI +2^000000", "Weight:^009900 1^000000" }', foil)
 
-    def test_offsets_should_match_the_map_server_and_the_album_when_given_mob_cpp_and_album_txt(self):
+    def test_offsets_should_match_the_map_server_and_the_scripts_when_given_mob_cpp_and_the_album_scripts(self):
         code = (foils.ROOT / 'src/map/mob.cpp').read_text(encoding='utf-8')
         ranges = re.search(r'ranges\[\] = \{(.*?)\};', code, re.S)[1]
         self.assertEqual([tuple(int(n) for n in m) for m in re.findall(r'\{ (\d+), (\d+), (\d+), (\d+) \}', ranges)],
@@ -93,6 +93,9 @@ class FoilTests(unittest.TestCase):
         album = (foils.ROOT / 'npc/custom/album.txt').read_text(encoding='utf-8')
         self.assertEqual(re.search(r'setarray \$@AlbEliteOffset, ([\d, ]+);', album)[1],
                          ', '.join(str(offset) for _, offset in foils.ELITE.offset))
+        bounties = (foils.ROOT / 'npc/custom/card_bounties.txt').read_text(encoding='utf-8')
+        self.assertEqual(re.search(r'setarray \$@CBFoilOffset, ([\d, ]+);', bounties)[1],
+                         ', '.join(str(offset) for _, offset in foils.FOIL.offset))
 
     def test_copy_descriptions_should_show_the_scripts_chances_and_raised_amounts_when_given_every_copy(self):
         items, aegis = foils.hunt_build.item_table()

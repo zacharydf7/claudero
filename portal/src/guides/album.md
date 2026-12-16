@@ -103,3 +103,15 @@ Monsters in the five acts sometimes drop an Album Page, and the Album Keeper's *
 from your bag and Kafra storage, into a Worn Album. Silver chests and Silver or Gold expeditions sometimes give a Worn
 Album, and a Gold chest sometimes holds its area's Regional Album. She also sells them for Marks: a Worn Album for 20, a
 Collector's Album for 75, and a Regional Album for 40 for any area your album holds a card of.
+
+## Weekly card bounties
+
+Every camp's Bounty Board also posts your account's card bounties, picked each Monday from the monsters of the sets
+your album has started, favoring monsters whose cards it doesn't hold yet. Three bounties each ask for kills of one
+monster: 300 for a monster up to level 40, 500 up to level 70 and 750 above that. The fourth asks for 15 elites of
+another monster. Kills count from every character on your account, and a party member's kill counts for you too when
+you're on the same map.
+
+Each finished bounty pays at any Bounty Board: its monster's card, a foil 10% of the time, or the elite card for the
+elite bounty, plus 5 Marks. Once a week you can swap one bounty for a new one, and a bounty you finish but don't
+collect by Monday is paid the next time you visit a board.

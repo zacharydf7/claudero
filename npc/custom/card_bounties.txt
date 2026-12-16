@@ -1,0 +1,192 @@
+//===== Card bounties ========================================
+//= Weekly card bounties (#158), at every camp's Bounty Board beside the daily elite bounty (BountyBoard in
+//= act1_side.txt). Each week, from Monday 00:00 UTC, an account gets three bounties to kill a number of one
+//= monster and one bounty to kill 15 elites of another. The monsters are those of regular cards in the album's sets
+//= the account has started (album_sets.txt's $@AlbMobOf), each card it hasn't registered three times as likely. A
+//= finished bounty pays at the board: its monster's card, a foil 10% of the time, or the elite card for the elite
+//= bounty, and Marks. One bounty a week can be swapped for a new one. Kills count from every character on the
+//= account, and for each party member on the map (F_CardBountyKill, a kill hook in killhook.txt).
+//=
+//= Account variables: #CBWeek, the week the bounties are for (F_CardBountyWeek); #CBMob, #CBCard, #CBNeed and
+//= #CBKills, each bounty's monster, card, kills needed and kills so far (the elite bounty last, at $@CBElite); #CBPaid,
+//= a bit for each bounty paid; and #CBSwap, 1 once this week's swap is used.
+//============================================================
+
+-	script	CardBounties	-1,{
+	end;
+
+OnInit:
+	$@CBElite = 3;	// the elite bounty's index; the ones before it are the kill bounties
+	setarray $@CBLevels, 40, 70;	// the monster levels up to which the kill bounties take $@CBKills[0] and [1]
+	setarray $@CBKills, 300, 500, 750;
+	$@CBEliteKills = 15;
+	$@CBFoil = 10;	// the percent chance a kill bounty's card is its foil
+	setarray $@CBFoilOffset, 70000, 43000;	// what a foil adds to its card's ID (deploy/foils/build.py's FOIL)
+	$@CBMarks = 5;
+	end;
+}
+
+// F_CardBountyWeek(): the number of the week, as in F_HallWeekly (hall.txt): weeks start on Monday at 00:00 UTC.
+function	script	F_CardBountyWeek	{
+	return (gettimetick(2) + 3 * 86400) / 604800;	// 1 January 1970 was a Thursday
+}
+
+// F_CardBounties: the Bounty Board's weekly card bounties for the attached player. A new week first pays any bounty
+// finished last week, then picks this week's.
+function	script	F_CardBounties	{
+	.@week = callfunc("F_CardBountyWeek");
+	if (#CBWeek != .@week) {
+		if (#CBWeek)	// not a ?:, which would call F_CardBountyPay on an account that never had bounties
+			.@paid = callfunc("F_CardBountyPay");
+		if (.@paid < 0)
+			end;
+		if (.@paid)
+			next;
+		if (!callfunc("F_CardBountyPick", -1)) {
+			mes "[Bounty Board]";
+			mes "No card bounties for you yet. They name monsters from the areas your card album holds cards of, so"
+				+ " register a card at the Album Keeper first.";
+			close;
+		}
+		#CBWeek = .@week;
+		#CBPaid = 0;
+		#CBSwap = 0;
+	}
+	while (1) {
+		mes "[Bounty Board]";
+		mes "This week's card bounties:";
+		.@done = 0;
+		for (.@b = 0; .@b <= $@CBElite; .@b++) {
+			.@what$ = (.@b == $@CBElite ? "Elite " : "") + getmonsterinfo(#CBMob[.@b], MOB_NAME);
+			if (#CBPaid & 1 << .@b)
+				mes "^777777" + .@what$ + ": paid.^000000";
+			else
+				mes .@what$ + ": " + #CBKills[.@b] + " of " + #CBNeed[.@b] + ", for "
+					+ getitemname(.@b == $@CBElite ? callfunc("F_CardBountyCopy", #CBCard[.@b], $@AlbEliteOffset)
+					: #CBCard[.@b]) + ".";
+			.@done += !(#CBPaid & 1 << .@b) && #CBKills[.@b] >= #CBNeed[.@b];
+		}
+		mes "^777777(New bounties every Monday. Kills count from every character on your account.)^000000";
+		switch (select((.@done ? "Collect the rewards" : "") + ":" + (#CBSwap ? "" : "Swap a bounty for a new one")
+			+ ":Leave")) {
+		case 1:
+			if (callfunc("F_CardBountyPay") < 0)
+				end;
+			next;
+			break;
+		case 2:
+			// A finished bounty can't be swapped away unpaid. Its option stays as an empty, hidden one, so the others
+			// keep their numbers (implode would drop empty entries at the end).
+			.@swap$ = "";
+			for (.@b = 0; .@b <= $@CBElite; .@b++)
+				.@swap$ += (#CBPaid & 1 << .@b || #CBKills[.@b] >= #CBNeed[.@b] ? ""
+					: (.@b == $@CBElite ? "Elite " : "") + getmonsterinfo(#CBMob[.@b], MOB_NAME)) + ":";
+			mes "Which bounty will you swap? The new one starts from zero kills, and you get one swap a week.";
+			.@b = select(.@swap$ + "Never mind") - 1;
+			if (.@b > $@CBElite)
+				break;
+			callfunc "F_CardBountyPick", .@b;
+			#CBSwap = 1;
+			mes "The notice comes down, and a new one goes up: " + (.@b == $@CBElite ? "Elite " : "")
+				+ getmonsterinfo(#CBMob[.@b], MOB_NAME) + ".";
+			next;
+			break;
+		default:
+			close;
+		}
+	}
+}
+
+// F_CardBountyPick(<bounty>): picks a new target for one bounty, or for all of them with -1, from the regular cards
+// of the album's started sets, and resets its kills. Returns 0 when the album has started no set.
+function	script	F_CardBountyPick	{
+	freeloop(1);	// the cards of every started set take more loop jumps than one script run allows
+	for (.@s = 1; .@s < $@AlbSets; .@s++) {
+		if (!(#AlbSet[.@s] + #AlbBoss[.@s]))
+			continue;
+		for (.@i = $@AlbFirst[.@s]; .@i < $@AlbFirst[.@s] + $@AlbRegular[.@s]; .@i++) {
+			.@card = $@AlbCards[.@i];
+			for (.@w = callfunc("F_AlbHas", .@card) ? 1 : 3; .@w > 0; .@w--)
+				.@pool[.@n++] = .@card;
+		}
+	}
+	if (!.@n)
+		return 0;
+	.@first = getarg(0) < 0 ? 0 : getarg(0);
+	.@last = getarg(0) < 0 ? $@CBElite : getarg(0);
+	for (.@b = .@first; .@b <= .@last; .@b++) {
+		// A card no other bounty names; a few tries, then any card. Every regular card has a monster ($@AlbMobOf) and
+		// an elite version (deploy/foils/build.py), from the same spawn scan.
+		for (.@try = 0; .@try < 50; .@try++) {
+			.@card = .@pool[rand(.@n)];
+			if (inarray(#CBCard[0], .@card) < 0)
+				break;
+		}
+		#CBCard[.@b] = .@card;
+		#CBMob[.@b] = $@AlbMobOf[.@card];
+		.@level = getmonsterinfo(#CBMob[.@b], MOB_LV);
+		#CBNeed[.@b] = .@b == $@CBElite ? $@CBEliteKills
+			: $@CBKills[(.@level > $@CBLevels[0]) + (.@level > $@CBLevels[1])];
+		#CBKills[.@b] = 0;
+	}
+	return 1;
+}
+
+// F_CardBountyCopy(<card>, <offsets>): the ID of a card's foil or elite copy, from that copy's two offsets (cards
+// 4001-4999, then 32001-32999).
+function	script	F_CardBountyCopy	{
+	return getarg(0) + getelementofarray(getarg(1), getarg(0) > 4999);
+}
+
+// F_CardBountyPay(): pays the attached player's finished, unpaid card bounties. Returns how many it paid, or -1 when
+// the bag has no room for their cards (the player is told).
+function	script	F_CardBountyPay	{
+	for (.@b = 0; .@b <= $@CBElite; .@b++)
+		.@n += !(#CBPaid & 1 << .@b) && #CBKills[.@b] >= #CBNeed[.@b];
+	if (!.@n)
+		return 0;
+	mes "[Bounty Board]";
+	if (!checkweight(2631, .@n)) {	// a Celebration Ring: unstackable, and as heavy as a card
+		mes "Your bag has no room for the cards from your finished bounties. Make some room first.";
+		close2;
+		return -1;
+	}
+	for (.@b = 0; .@b <= $@CBElite; .@b++) {
+		if (#CBPaid & 1 << .@b || #CBKills[.@b] < #CBNeed[.@b])
+			continue;
+		if (.@b == $@CBElite)
+			.@card = callfunc("F_CardBountyCopy", #CBCard[.@b], $@AlbEliteOffset);
+		else if (rand(100) < $@CBFoil)
+			.@card = callfunc("F_CardBountyCopy", #CBCard[.@b], $@CBFoilOffset);
+		else
+			.@card = #CBCard[.@b];
+		getitem .@card, 1;
+		#CBPaid = #CBPaid | 1 << .@b;
+		#CASHPOINTS += $@CBMarks;
+		mes "Bounty paid: " + getitemname(.@card) + " and " + $@CBMarks + " Marks.";
+	}
+	return .@n;
+}
+
+// F_CardBountyKill (a kill hook, killhook.txt): a kill of a card bounty's monster counts for the killer and each party
+// member on the map who has that bounty this week; an elite counts for the elite bounty too.
+function	script	F_CardBountyKill	{
+	.@week = callfunc("F_CardBountyWeek");
+	for (.@i = 0; .@i < getarg(5); .@i++) {
+		attachrid getelementofarray(getarg(4), .@i);
+		if (#CBWeek != .@week)
+			continue;
+		for (.@b = 0; .@b <= $@CBElite; .@b++) {
+			if (#CBMob[.@b] != getarg(0) || #CBKills[.@b] >= #CBNeed[.@b] || .@b == $@CBElite && getarg(3) != 1)
+				continue;
+			#CBKills[.@b]++;
+			if (#CBKills[.@b] == #CBNeed[.@b])
+				dispbottom "Card bounty done: " + (.@b == $@CBElite ? "Elite " : "")
+					+ getmonsterinfo(getarg(0), MOB_NAME) + ". Collect it at any Bounty Board.";
+			else if (.@b == $@CBElite || #CBKills[.@b] % 50 == 0)
+				dispbottom "Card bounty: " + #CBKills[.@b] + " of " + #CBNeed[.@b] + " "
+					+ (.@b == $@CBElite ? "Elite " : "") + getmonsterinfo(getarg(0), MOB_NAME) + ".";
+		}
+	}
+	return;
+}

@@ -607,7 +607,7 @@ OnInit:
 // Every camp's Bounty Board, the act's number after its "#a" (Bounty Board#a2 is Act 2's): five elites anywhere in that
 // act, counted in A<act>Elites. After the first bounty, a new one can be taken once a day (A<act>BountyDay, the day the
 // last one was handed in), for shards and zeny rather than EXP. Each act's bounty is its own quest: 91005 for Act 1,
-// 92005 for Act 2 and so on.
+// 92005 for Act 2 and so on. Every board also has the account's weekly card bounties (card_bounties.txt).
 
 -	script	BountyBoard	-1,{
 	.@act = atoi(charat(strnpcinfo(2), 1));
@@ -615,6 +615,12 @@ OnInit:
 	.@elites$ = "A" + .@act + "Elites";
 	.@day$ = "A" + .@act + "BountyDay";
 	.@wanted$ = "WANTED: 5 elites, anywhere in the lands around " + getd("$@A" + .@act + "Names$[0]") + ".";
+	mes "[Bounty Board]";
+	mes "Notices crowd the board: the camp's daily elite bounty, and the week's card bounties.";
+	if (select("Daily elite bounty:Weekly card bounties") == 2) {
+		callfunc "F_CardBounties";
+		end;
+	}
 	mes "[Bounty Board]";
 	.@today = gettime(DT_YYYYMMDD);
 	switch (checkquest(.@quest)) {

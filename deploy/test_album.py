@@ -89,6 +89,13 @@ class AreaCardsTests(unittest.TestCase):
 
         self.assertEqual(sets.area_cards(spawns, mobs, self.CARDS)[0], ([2, 1], [3]))
 
+    def test_area_drops_should_name_each_card_once_with_its_first_monster_when_given_two_droppers(self):
+        # Monster 13 drops card 1 too, but monster 10 spawns first; the card bounties hunt monster 10 for it.
+        spawns = {'a1_fild01': [10, 13], 'a1_fild02': [11]}
+        mobs = {10: mob(5, 'Wolf_Card'), 11: mob(3, 'Moth_Card'), 13: mob(7, 'Wolf_Card')}
+
+        self.assertEqual(list(sets.area_drops(spawns, mobs, self.CARDS)), [(0, 10, 1), (1, 11, 2)])
+
 
 class DescribeTests(unittest.TestCase):
     def test_describe_should_raise_by_half_toward_zero_when_given_boost(self):

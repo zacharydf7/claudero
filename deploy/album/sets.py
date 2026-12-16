@@ -121,22 +121,26 @@ def commands(bonuses):
     return out
 
 
-def area_cards(spawns, mobs, cards):
-    """Each area's regular and boss cards, in AREAS order. spawns: the monster IDs spawning on each map, in order;
-    mobs: the monster database by ID; cards: card item IDs by AegisName."""
-    seen, out = set(), []
-    for _, _, _, maps, _ in AREAS:
-        regular, bosses = [], []
+def area_drops(spawns, mobs, cards):
+    """(area index, monster ID, card) for each area's cards, in AREAS order: the first monster on the area's maps whose
+    first card is it, each card once. spawns: the monster IDs spawning on each map, in order; mobs: the monster
+    database by ID; cards: card item IDs by AegisName."""
+    seen = set()
+    for i, (_, _, _, maps, _) in enumerate(AREAS):
         for name in maps:
             for mob_id in dict.fromkeys(spawns.get(name, [])):
-                mob = mobs[mob_id]
-                found = [cards[drop['Item']] for drop in mob.get('Drops') or [] if drop['Item'] in cards]
-                if not found or found[0] in seen:
-                    continue
-                seen.add(found[0])
-                (bosses if bestiary.is_boss(mob) else regular).append((mob.get('Level', 1), found[0]))
-        out.append(([card for _, card in sorted(regular)], [card for _, card in sorted(bosses)]))
-    return out
+                found = [cards[drop['Item']] for drop in mobs[mob_id].get('Drops') or [] if drop['Item'] in cards]
+                if found and found[0] not in seen:
+                    seen.add(found[0])
+                    yield i, mob_id, found[0]
+
+
+def area_cards(spawns, mobs, cards):
+    """Each area's regular and boss cards, in AREAS order (area_drops has the arguments)."""
+    out = [([], []) for _ in AREAS]
+    for i, mob_id, card in area_drops(spawns, mobs, cards):
+        out[i][bestiary.is_boss(mobs[mob_id])].append((mobs[mob_id].get('Level', 1), card))
+    return [([card for _, card in sorted(regular)], [card for _, card in sorted(bosses)]) for regular, bosses in out]
 
 
 def spawns_by_map(mobs):
@@ -184,7 +188,8 @@ def arrays(prefix, groups, first_index):
 def write(mobs, cards):
     """mobs: the monster database by ID; cards: card item IDs by AegisName (build.py has both). Returns each set's
     (regular cards, boss cards), in AREAS order."""
-    sets = area_cards(spawns_by_map(mobs), mobs, cards)
+    spawns = spawns_by_map(mobs)
+    sets = area_cards(spawns, mobs, cards)
     lines = ['//===== Album sets ==========================================',
              '//= Written by deploy/album/sets.py: the card album\'s area sets (album.txt, #97), each with its act,',
              "//= name, title, regular card count and cards, then each set's and each act's bonuses. Don't edit it;",
@@ -207,6 +212,13 @@ def write(mobs, cards):
         if bosses:
             lines.append('\t$@AlbComplete$[.@first + %d] = %s;' % (i, quote(describe([bonus], True) + ' instead.')))
     lines += arrays('$@AlbSB', [commands([b]) for *_, b in AREAS], '.@first')
+    lines.append("\t// Each regular card and its monster, for the weekly card bounties (card_bounties.txt).")
+    pairs = [str(n) for _, mob_id, card in area_drops(spawns, mobs, cards) if not bestiary.is_boss(mobs[mob_id])
+             for n in (card, mob_id)]
+    lines += wrap('setarray .@mob, ', pairs)
+    lines += ['\tfreeloop(1);\t// with the Album NPC\'s other OnInit work, more loop jumps than one script run allows',
+              '\tfor (.@i = 0; .@i < getarraysize(.@mob); .@i += 2)', '\t\t$@AlbMobOf[.@mob[.@i]] = .@mob[.@i + 1];',
+              '\tfreeloop(0);']
     lines.append("\t// Each act's set, from 1: its name, title, bonus text and bonuses.")
     lines += wrap('setarray $@AlbActName$[1], ', [quote(a[0]) for a in ACTS])
     lines += wrap('setarray $@AlbActTitle$[1], ', [quote(a[1]) for a in ACTS])
