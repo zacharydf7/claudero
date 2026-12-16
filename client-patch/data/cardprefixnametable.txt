@@ -2017,6 +2017,7 @@
 32184#Molten-Core#
 32185#Ashen#
 32186#Kindled-Crown#
+32187#Forgeborn#
 74001#Lucky#
 74002#Vital#
 74003#Hard#
@@ -2866,6 +2867,7 @@
 75184#Molten-Core#
 75185#Ashen#
 75186#Kindled-Crown#
+75187#Forgeborn#
 84001#Lucky#
 84002#Vital#
 84003#Hard#

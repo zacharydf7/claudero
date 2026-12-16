@@ -1377,3 +1377,5 @@ Body:
     Sprite: DRAINLIAR
   - Mob: A1_KINDLED_QUEEN
     Sprite: MAYA
+  - Mob: A1_HEARTFIRE
+    Sprite: IFRIT

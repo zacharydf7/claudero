@@ -476,6 +476,26 @@
      ],
      "items": [],
      "counters": []
+    },
+    {
+     "id": 91021,
+     "title": "Where the Fire Fell",
+     "kind": "side",
+     "daily": false,
+     "giver": "Scout Ylva",
+     "place": "Hunter's Rest",
+     "area": "Emberfall",
+     "description": "Find the three pieces of Cooling Slag, one in the middle of Emberfall Road and two in Emberfall Hollow, and return to Scout Ylva in Hunter's Rest.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A1Slag",
+       "count": 3,
+       "label": "slag",
+       "bits": true
+      }
+     ]
     }
    ],
    "respawns": [
@@ -767,6 +787,16 @@
      "minutes": [
       45,
       60
+     ]
+    },
+    {
+     "map": "a1_ember03",
+     "place": "Forgefall Crater",
+     "mob": 31503,
+     "amount": 1,
+     "minutes": [
+      60,
+      90
      ]
     },
     {

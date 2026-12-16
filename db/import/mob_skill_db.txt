@@ -10739,3 +10739,7 @@
 31502,Kindled Queen@NPC_FIREATTACK,attack,186,3,1000,0,5000,yes,target,always,0,,,,,,,
 31502,Kindled Queen@NPC_SLEEPATTACK,attack,182,2,1000,0,5000,yes,target,always,0,,,,,,,
 31502,Kindled Queen@NPC_SUMMONSLAVE,attack,196,3,10000,0,30000,no,self,slavele,1,31493,,,,,,
+31503,Heartfire@NPC_FIREATTACK,attack,186,5,1000,0,5000,yes,target,always,0,,,,,,,
+31503,Heartfire@SM_MAGNUM,attack,7,10,1000,0,8000,yes,self,always,0,,,,,,,
+31503,Heartfire@WZ_METEOR,attack,83,5,500,1500,20000,no,target,always,0,,,,,,,
+31503,Heartfire@NPC_SUMMONSLAVE,anytarget,196,3,10000,1000,600000,no,self,myhpltmaxrate,50,31491,,,,,,

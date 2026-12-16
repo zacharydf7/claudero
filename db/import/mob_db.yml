@@ -24338,3 +24338,51 @@ Body:
       - Item: Kindled_Queen_Card
         Rate: 1
         StealProtected: true
+  # Forgefall Crater's guardian (npc/custom/act1.txt).
+  - Id: 31503
+    AegisName: A1_HEARTFIRE
+    Name: Heartfire
+    Level: 99
+    Hp: 1200000
+    BaseExp: 600000
+    JobExp: 390000
+    Attack: 3200
+    Attack2: 4200
+    Defense: 90
+    MagicDefense: 80
+    Str: 160
+    Agi: 100
+    Vit: 150
+    Int: 120
+    Dex: 150
+    Luk: 70
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Formless
+    Element: Fire
+    ElementLevel: 4
+    WalkSpeed: 150
+    AttackDelay: 212
+    AttackMotion: 384
+    ClientAttackMotion: 288
+    DamageMotion: 360
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Forge_Heartcoal
+        Rate: 8000
+      - Item: Gold_Chest_Key
+        Rate: 5000
+      - Item: Oridecon
+        Rate: 2500
+      - Item: Elunium
+        Rate: 2500
+      - Item: Old_Violet_Box
+        Rate: 2000
+      - Item: Heartfire_Plate
+        Rate: 150
+      - Item: Heartfire_Card
+        Rate: 1
+        StealProtected: true

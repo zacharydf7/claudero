@@ -480,8 +480,14 @@ to the next, so a new player always knows where to go and never has to look up a
   (deploy/uniques/spec.py): Molten Hare's Foot, Slagtusk Guard, Embersilk Shawl, Cinderdrop Wand, Ashwing Bow and
   Kindled Crown. Each map also has a side quest whose giver stands by its waypoint: Brandr, an Einherjar who woke
   half-made, wants Forge Heartcoal and Smoldering Hide on the road (Unfinished Business), and Scout Eir, Ylva's
-  partner, sends players after Blazeroots and Kindleflies in the hollow (Roots of Fire). A hidden crater comes next,
-  then the Camp Cook's Emberfall dishes, a Hatter look and the Bestiary's unfound monsters.
+  partner, sends players after Blazeroots and Kindleflies in the hollow (Roots of Fire). Once The Falling Star is done,
+  Ylva sends players after three pieces of cooling slag, one on the road and two in the hollow (Where the Fire Fell).
+  Finishing it opens a cleft in the hollow's south-west roots into Forgefall Crater (levels 97 to 99), the cave where
+  the piece came down, with Unfinished Einherjar, Unfinished Archers, Cinderwasps, Blazeroots and its own waypoint.
+  The Heartfire, the forge's living fire, spawns in its deepest chamber every 60 to 90 minutes. It casts Meteor Storm
+  and calls Unfinished Einherjar at half health. It drops the Heartfire Card and the Heartfire Plate, a unique, and has a trophy
+  in the Hall of Trophies. The Camp Cook's Emberfall dishes come next, then a Hatter look and the Bestiary's unfound
+  monsters.
 - Every act map is a clone of an official map with its own name, monsters and NPCs, so official content stays where
   it was and can be replaced piece by piece. deploy/maps.py builds the clones on the server and in the client.
 - Each area shows its name and recommended power when a player walks in.

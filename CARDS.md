@@ -892,6 +892,7 @@ rules above:
 | Cinderdrop | Emberfall Hollow | Weapon | Damage against Plant and Earth monsters +15%; ATK +15; MATK +5% |
 | Ashwing | Emberfall Hollow | Footgear | AGI +4; FLEE +10; Max HP +5%; Damage taken from Dark attacks -15% |
 | Kindled Queen (chase) | Emberfall Hollow | Headgear | INT +4; Fire magic damage +15%; Cast time -8%; Immune to Sleep |
+| Heartfire (chase) | Forgefall Crater | Accessory | All stats +3; ATK +3%; MATK +3% |
 
 The endgame's guardians (ENDGAME.md) drop cards of their own, a step above the act bosses' cards:
 

@@ -1732,4 +1732,5 @@ a3_temple.rsw#The Sunken Temple#
 a5_abbey.rsw#The Fallen Monastery#
 a1_ember01.rsw#Emberfall Road#
 a1_ember02.rsw#Emberfall Hollow#
+a1_ember03.rsw#Forgefall Crater#
 // --- End of custom maps ---

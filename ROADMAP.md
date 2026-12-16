@@ -13,8 +13,9 @@ item on the board.
   fewer NPCs, starting with Act 2's Sunscorch Flats.
 - Emberfall (#164): a pilot of the world changing after Act 5, starting with Act 1. First, two burned copies of
   Greenwood Road and Spore Hollow open for characters who have beaten the Valkyrie Queen, with new monsters and cards,
-  then rare monsters and bosses with uniques of their own, and a side quest on each map. A hidden crater comes next,
-  and after that new dishes, a Hatter look and Bestiary entries for monsters you haven't found yet.
+  then rare monsters and bosses with uniques of their own, a side quest on each map, and Forgefall Crater, a hidden
+  cave where the forge's heart came down, with its own boss. New dishes come next, then a Hatter look and Bestiary
+  entries for monsters you haven't found yet.
 
 ## Next
 

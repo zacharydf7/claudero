@@ -166,6 +166,8 @@ Body:
         Count: 15
       - Mob: A1_KINDLEFLY
         Count: 20
+  - Id: 91021
+    Title: Where the Fire Fell
   # Act 2's side quests (npc/custom/act2_side.txt).
   - Id: 92001
     Title: The Silted Well

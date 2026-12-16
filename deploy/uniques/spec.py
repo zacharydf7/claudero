@@ -3894,6 +3894,14 @@ uniquecastpos "AM_DEMONSTRATION", 5, @skillx, @skilly;''', exclusive=True),
         ('Magic attacks have a 10% chance to cast Fire Ball Lv 5 at the target',
          'bonus5 bAutoSpell,"MG_FIREBALL",5,100,BF_MAGIC,1;'),
     ], [(6, 12, 24), (10, 13, 26), (21, 10, 16)], exclusive=True),
+    Unique(61509, 'Heartfire Plate', 2316, 99, [], 'Hammered from the forge that fell. It never quite cools.', [
+        ('VIT +5, Max HP +10%', 'bonus bVit,5; bonus bMaxHPrate,10;'),
+        ('Damage taken from Fire attacks -20%', 'bonus2 bSubEle,Ele_Fire,20;'),
+        ('DEF +8', 'bonus bDef,8;'),
+        ('ATK +5%, MATK +5%', 'bonus bAtkRate,5; bonus bMatkRate,5;'),
+        ('When hit by a melee attack, 10% chance to cast Fire Wall Lv 5 under the attacker',
+         'bonus5 bAutoSpellWhenHit,"MG_FIREWALL",5,100,BF_WEAPON|BF_SHORT,1;'),
+    ], [(5, 12, 24), (1, 900, 1800), (21, 10, 16)], exclusive=True),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),

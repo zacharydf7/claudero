@@ -9889,6 +9889,21 @@ Body:
       bonus2 bMagicAtkEle,Ele_Fire,15;
       bonus bCastrate,-8;
       bonus2 bResEff,Eff_Sleep,10000;
+  - Id: 32187
+    AegisName: Heartfire_Card
+    Name: Heartfire Card
+    Type: Card
+    Buy: 19800
+    Weight: 10
+    Locations:
+      Left_Accessory: true
+      Right_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAllStats,3;
+      bonus bAtkRate,3;
+      bonus bMatkRate,3;
 
   # Uniques: fixed powers on an existing base, with its stats and sprite. They use IDs 61000-61999 (crafting.txt
   # refuses that range), drop unidentified from npc/custom/loot.txt with a server announcement, and show a red pillar.
@@ -23738,6 +23753,33 @@ Body:
       bonus2 bMagicAtkEle,Ele_Fire,15;
       bonus bCastrate,-8;
       bonus5 bAutoSpell,"MG_FIREBALL",5,100,BF_MAGIC,1;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61509
+    AegisName: Heartfire_Plate
+    Name: Heartfire Plate
+    Type: Armor
+    Buy: 80000
+    Weight: 4500
+    Defense: 10
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,5; bonus bMaxHPrate,10;
+      bonus2 bSubEle,Ele_Fire,20;
+      bonus bDef,8;
+      bonus bAtkRate,5; bonus bMatkRate,5;
+      bonus5 bAutoSpellWhenHit,"MG_FIREWALL",5,100,BF_WEAPON|BF_SHORT,1;
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -61389,6 +61431,93 @@ Body:
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 685091
+    AegisName: Heartfire_Plate_S1
+    Original: Heartfire_Plate
+    Name: Heartfire Plate
+    Type: Armor
+    Buy: 80000
+    Weight: 4500
+    Defense: 10
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 1
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,5; bonus bMaxHPrate,10;
+      bonus2 bSubEle,Ele_Fire,20;
+      bonus bDef,8;
+      bonus bAtkRate,5; bonus bMatkRate,5;
+      bonus5 bAutoSpellWhenHit,"MG_FIREWALL",5,100,BF_WEAPON|BF_SHORT,1;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 685092
+    AegisName: Heartfire_Plate_S2
+    Original: Heartfire_Plate
+    Name: Heartfire Plate
+    Type: Armor
+    Buy: 80000
+    Weight: 4500
+    Defense: 10
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 2
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,5; bonus bMaxHPrate,10;
+      bonus2 bSubEle,Ele_Fire,20;
+      bonus bDef,8;
+      bonus bAtkRate,5; bonus bMatkRate,5;
+      bonus5 bAutoSpellWhenHit,"MG_FIREWALL",5,100,BF_WEAPON|BF_SHORT,1;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 685093
+    AegisName: Heartfire_Plate_S3
+    Original: Heartfire_Plate
+    Name: Heartfire Plate
+    Type: Armor
+    Buy: 80000
+    Weight: 4500
+    Defense: 10
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 3
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,5; bonus bMaxHPrate,10;
+      bonus2 bSubEle,Ele_Fire,20;
+      bonus bDef,8;
+      bonus bAtkRate,5; bonus bMatkRate,5;
+      bonus5 bAutoSpellWhenHit,"MG_FIREWALL",5,100,BF_WEAPON|BF_SHORT,1;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 681921
     AegisName: Second_Wind_Sash_S1
     Original: Second_Wind_Sash
@@ -97747,6 +97876,96 @@ Body:
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 615091
+    AegisName: Heartfire_Plate_S1_Old
+    AliasName: Heartfire_Plate_S1
+    Original: Heartfire_Plate
+    Name: Heartfire Plate
+    Type: Armor
+    Buy: 80000
+    Weight: 4500
+    Defense: 10
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 1
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,5; bonus bMaxHPrate,10;
+      bonus2 bSubEle,Ele_Fire,20;
+      bonus bDef,8;
+      bonus bAtkRate,5; bonus bMatkRate,5;
+      bonus5 bAutoSpellWhenHit,"MG_FIREWALL",5,100,BF_WEAPON|BF_SHORT,1;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 615092
+    AegisName: Heartfire_Plate_S2_Old
+    AliasName: Heartfire_Plate_S2
+    Original: Heartfire_Plate
+    Name: Heartfire Plate
+    Type: Armor
+    Buy: 80000
+    Weight: 4500
+    Defense: 10
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 2
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,5; bonus bMaxHPrate,10;
+      bonus2 bSubEle,Ele_Fire,20;
+      bonus bDef,8;
+      bonus bAtkRate,5; bonus bMatkRate,5;
+      bonus5 bAutoSpellWhenHit,"MG_FIREWALL",5,100,BF_WEAPON|BF_SHORT,1;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 615093
+    AegisName: Heartfire_Plate_S3_Old
+    AliasName: Heartfire_Plate_S3
+    Original: Heartfire_Plate
+    Name: Heartfire Plate
+    Type: Armor
+    Buy: 80000
+    Weight: 4500
+    Defense: 10
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 3
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,5; bonus bMaxHPrate,10;
+      bonus2 bSubEle,Ele_Fire,20;
+      bonus bDef,8;
+      bonus bAtkRate,5; bonus bMatkRate,5;
+      bonus5 bAutoSpellWhenHit,"MG_FIREWALL",5,100,BF_WEAPON|BF_SHORT,1;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 611921
     AegisName: Second_Wind_Sash_S1_Old
     AliasName: Second_Wind_Sash_S1
@@ -116851,6 +117070,23 @@ Body:
       bonus2 bMagicAtkEle,Ele_Fire,18;
       bonus bCastrate,-9;
       bonus2 bResEff,Eff_Sleep,10000;
+  - Id: 75187
+    AegisName: Foil_Heartfire_Card
+    Name: Foil Heartfire Card
+    Original: Heartfire_Card
+    Type: Card
+    Buy: 19800
+    Weight: 10
+    Locations:
+      Left_Accessory: true
+      Right_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAllStats,4;
+      bonus bAtkRate,4;
+      bonus bMatkRate,4;
   # End of foil cards.
   # Elite cards: each regular card, with its bonuses about two fifths stronger, from elites (board #158).
   # Written by deploy/foils/build.py; their client entries are in tbl_custom in itemInfo_C.lua.

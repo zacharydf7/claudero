@@ -225,6 +225,7 @@ CLONES += [
 CLONES += [
     ("a1_ember01", "pay_fild08", "Emberfall Road", 159),  # the volcano theme (moro_vol)
     ("a1_ember02", "pay_fild01", "Emberfall Hollow", 159),
+    ("a1_ember03", "mag_dun03", "Forgefall Crater", 159),  # where the forge's heart came down
 ]
 
 BEGIN = "// --- Custom maps, written by deploy/maps.py ---"

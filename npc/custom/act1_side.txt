@@ -18,7 +18,8 @@
 //= Fletcher's Order (Fletcher, Wolfrun Hills and the Haunted Woods), Poachers in the Hills (Game Warden, Wolfrun
 //= Hills), Mending the Cairns (Stonecutter, Wolfrun Hills), The Lost Expedition (Scholar, Moonlit Hollows), The
 //= Crypt Warden (Scholar, Moonlit Hollows F3), The Falling Star (Scout Ylva, Emberfall Road), Unfinished Business
-//= (Brandr, Emberfall Road) and Roots of Fire (Scout Eir, Emberfall Hollow)
+//= (Brandr, Emberfall Road), Roots of Fire (Scout Eir, Emberfall Hollow) and Where the Fire Fell (Scout Ylva,
+//= Emberfall Road and Hollow)
 //============================================================
 
 // F_SideGear <bonuses>{, <heaviest>{, <kind>{, <top>{, <option>}}}}: gives the attached player a random piece of gear
@@ -1255,16 +1256,77 @@ a1_camp,76,117,6	script	Scout Ylva	4_F_JOB_HUNTER,{
 		getitem 60003, 2;	// Ascension Shard
 		getitem 60005, 1;	// Radiant Shard
 		close;
+	}
+	switch (checkquest(91021)) {
+	case -1:
+		mes "Something still burns at the heart of it. We haven't found exactly where the piece came down.";
+		mes "But it shed slag as it fell, and the slag is still cooling. There are three pieces we know of: one in " +
+			"the middle of Emberfall Road, and two in the hollow past it. Each one is stretched out along the line " +
+			"the fire fell.";
+		mes "Find all three and tell me which way they point.";
+		mes "^777777(" + callfunc("F_PowerLine", 95, 99) + ")^000000";
+		next;
+		if (select("I'll find them:Not now") == 2)
+			close;
+		setquest 91021;
+		mes "[Scout Ylva]";
+		mes "Look for the red glow. Slag doesn't cool like rock does.";
+		close;
+	case 1:
+		if (A1Slag != 7) {
+			mes "You've found " + callfunc("F_BitCount", A1Slag) + " of the 3 pieces of slag. Still out there: " +
+				callfunc("F_PiecesLeft", 91021) + ".";
+			close;
+		}
+		completequest 91021;
+		mes "All three lean toward the same place: the hollow's south-west roots, where they grow thickest. There's " +
+			"a cleft in them there, and you can feel the heat coming out of it from ten paces away.";
+		mes "That's where it fell. Whatever's down there is what keeps all of this burning. Go and put it out.";
+		getexp 3000000, 2100000;
+		Zeny += 40000;
+		close;
 	default:
-		mes "Something still burns at the heart of it. We haven't found exactly where the piece came down. Not yet.";
+		mes "The Heartfire is down in that crater. While it burns, Emberfall burns.";
 		close;
 	}
 
 OnInit:
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90404) == 2 && checkquest(91018) == -1";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91018) == 1 && checkquest(91018, HUNTING) == 2";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91018) == 2 && checkquest(91021) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91021) == 1 && A1Slag == 7";
 	end;
 }
+
+// Where the Fire Fell: the three pieces of Cooling Slag Scout Ylva sends characters to find, bits in A1Slag. Finding
+// all three opens Forgefall Crater (act1.txt).
+-	script	CoolingSlag	-1,{
+	.@bit = atoi(strnpcinfo(2));
+	if (checkquest(91021) != 1 || A1Slag & 1 << .@bit) {
+		mes "A long smear of slag, still glowing red underneath its crust.";
+		close;
+	}
+	mes "A long smear of slag, still glowing red underneath its crust. It drew out as it fell, like a comet's tail, " +
+		"and the head of it points the way the fire was falling.";
+	A1Slag |= 1 << .@bit;
+	questinfo_refresh;
+	close2;
+	dispbottom "Cooling slag found: " + callfunc("F_BitCount", A1Slag) + " of 3.";
+	if (A1Slag != 7)
+		dispbottom "Still out there: " + callfunc("F_PiecesLeft", 91021) + ".";
+	end;
+
+OnInit:
+	// A mark over each one still to find while the quest is active (the template itself has no place on a map).
+	if (strnpcinfo(2) != "")
+		questinfo QTYPE_CLICKME, QMARK_PURPLE,
+			"checkquest(91021) == 1 && !(A1Slag & " + (1 << atoi(strnpcinfo(2))) + ")";
+	end;
+}
+
+a1_ember01,150,200,4	duplicate(CoolingSlag)	Cooling Slag#0	4_ENERGY_RED
+a1_ember02,250,250,4	duplicate(CoolingSlag)	Cooling Slag#1	4_ENERGY_RED
+a1_ember02,190,170,4	duplicate(CoolingSlag)	Cooling Slag#2	4_ENERGY_RED
 
 //===== Unfinished Business ==================================
 // Emberfall Road, for characters who have beaten the Valkyrie Queen: Brandr, one of the Einherjar who fell with the

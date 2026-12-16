@@ -115,6 +115,13 @@ QuestInfoList[91020] = {
 	},
 	Summary = "Emberfall Hollow"
 }
+QuestInfoList[91021] = {
+	Title = "Where the Fire Fell",
+	Description = {
+		"Find the three pieces of Cooling Slag, one in the middle of Emberfall Road and two in Emberfall Hollow, and return to Scout Ylva in Hunter's Rest."
+	},
+	Summary = "Emberfall"
+}
 QuestInfoList[91009] = {
 	Title = "The Stolen Stash",
 	Description = {

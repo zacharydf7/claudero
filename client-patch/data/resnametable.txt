@@ -3980,4 +3980,8 @@ a1_ember01.gnd#pay_fild08.gnd#
 a1_ember02.gat#pay_fild01.gat#
 a1_ember02.gnd#pay_fild01.gnd#
 유저인터페이스\map\a1_ember02.bmp#유저인터페이스\map\pay_fild01.bmp#
+a1_ember03.rsw#mag_dun03.rsw#
+a1_ember03.gat#mag_dun03.gat#
+a1_ember03.gnd#mag_dun03.gnd#
+유저인터페이스\map\a1_ember03.bmp#유저인터페이스\map\mag_dun03.bmp#
 // --- End of custom maps ---
