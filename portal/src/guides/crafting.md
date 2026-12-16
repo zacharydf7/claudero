@@ -85,6 +85,13 @@ An Essence takes one of the item's 4 bonus slots, and an item holds one at most.
 Turmoil Shard can reroll it away unless you lock it. Essences don't go into uniques, set items, mythics or corrupted
 gear.
 
+## Attuning a Masterwork
+
+Choose **Attune a Masterwork** while you wear one. Each Masterwork can carry one of two foci, named in its description,
+and attuning turns it into the focused form: Ironstride Boots become Ironstride Boots of Might (ATK +3%) or Ironstride
+Boots of Endurance (Max HP +5%). It costs 1 Ascension Shard and 100 Shard Dust, and changing the focus later costs the
+same. The item keeps its refine and bonuses, and pair bonuses still work whichever focus either piece carries.
+
 ## Salvaging
 
 **Salvage gear for Shard Dust** breaks gear and charms that monsters drop into Shard Dust: the item's tier in dust, and

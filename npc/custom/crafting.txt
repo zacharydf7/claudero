@@ -30,10 +30,10 @@
 	end;
 
 OnInit:
-	setarray .Npc$, "Artificer#camp", "Essences#camp", "Refiner#camp", "Salvager#camp", "Shard Exchange#camp",
-		"Card Remover#camp", "Shard Broker#camp";
-	setarray .Job$, "Craft with shards", "Make or set Essences", "Refine gear", "Salvage gear for Shard Dust",
-		"Trade shards up", "Pull cards out of gear", "Sell shards for Marks";
+	setarray .Npc$, "Artificer#camp", "Essences#camp", "Attuner#camp", "Refiner#camp", "Salvager#camp",
+		"Shard Exchange#camp", "Card Remover#camp", "Shard Broker#camp";
+	setarray .Job$, "Craft with shards", "Make or set Essences", "Attune a Masterwork", "Refine gear",
+		"Salvage gear for Shard Dust", "Trade shards up", "Pull cards out of gear", "Sell shards for Marks";
 	end;
 }
 a1_camp,80,136,2	duplicate(Artisan)	Artisan#a1	4_M_JOB_BLACKSMITH
@@ -406,11 +406,17 @@ function	script	F_CraftApply	{
 }
 
 // callfunc("F_SocketApply", <slot>, <next>): takes a Socket Shard from the attached player's bag and then Kafra
-// storage (F_Take) and swaps the item worn at
-// <slot> (an EQI_ constant) for <next>, its version with one more card slot (F_NextSocket), keeping its refine, cards
-// and bonuses. Returns whether <next> went back on: equip takes an item ID, so it can only put the new piece on when
-// there's no other piece like it to pick.
+// storage (F_Take) and swaps the item worn at <slot> (an EQI_ constant) for <next>, its version with one more card slot
+// (F_NextSocket), with F_SwapWorn. Returns whether <next> went back on.
 function	script	F_SocketApply	{
+	F_Take(60008, 1);
+	return callfunc("F_SwapWorn", getarg(0), getarg(1));
+}
+
+// callfunc("F_SwapWorn", <slot>, <next>): swaps the item the attached player wears at <slot> (an EQI_ constant) for
+// <next>, keeping its refine, cards and bonuses. Returns whether <next> went back on: equip takes an item ID, so it can
+// only put the new piece on when there's no other piece like it to pick.
+function	script	F_SwapWorn	{
 	.@slot = getarg(0);
 	.@next = getarg(1);
 	.@refine = getequiprefinerycnt(.@slot);
@@ -422,7 +428,6 @@ function	script	F_SocketApply	{
 		.@optionparam[.@i] = getequiprandomoption(.@slot, .@i, ROA_PARAM);
 	}
 	.@alone = countitem(.@next) == 0;
-	F_Take(60008, 1);
 	delequip .@slot;
 	// getitem3 refuses an option array that was never set.
 	if (getarraysize(.@option))
@@ -739,7 +744,8 @@ function	script	F_DustTrade	{
 // The Salvager breaks unwanted gear into Shard Dust and trades the dust for shards, so plain drops are worth picking
 // up. It only takes the loot's own gear (Loot's .Bases in loot.txt), never uniques or set items, and leaves anything
 // worn, marked as a favorite, refined, carded or rented. An item gives its tier (F_ItemTier) times 1 plus its bonuses.
-// Masterwork bases (Loot's .Masterworks, #96) give twice that, and only one at a time, never in the bulk options.
+// Masterwork bases (Loot's .Masterworks, #96) and their focused forms (.MwForms) give twice that, and only one at a
+// time, never in the bulk options.
 
 // callfunc("F_ItemBonuses", <entry>): the number of bonuses on inventory entry <entry> (from getinventorylist).
 function	script	F_ItemBonuses	{
@@ -763,6 +769,8 @@ function	script	F_SalvageYield	{
 			.Base[getelementofarray(getvariableofnpc(.Bases, "Loot"), .@i)] = 1;
 		for (.@i = 0; .@i < getarraysize(getvariableofnpc(.Masterworks, "Loot")); .@i++)
 			.Base[getelementofarray(getvariableofnpc(.Masterworks, "Loot"), .@i)] = 2;
+		for (.@i = 0; .@i < getarraysize(getvariableofnpc(.MwForms, "Loot")); .@i++)
+			.Base[getelementofarray(getvariableofnpc(.MwForms, "Loot"), .@i)] = 2;
 		for (.@t = 0; .@t < getarraysize(getvariableofnpc(.TierMinLevel, "Loot")); .@t++) {
 			for (.@s = 0; .@s < getvariableofnpc(.CharmSlots, "Loot"); .@s++)
 				.Base[getvariableofnpc(.CharmFirst, "Loot") + .@t * 10 + .@s] = 1;
@@ -1080,6 +1088,83 @@ OnInit:
 	setarray .Line, 60001, 60002, 60003, 60005;	// Awakening, Growth, Ascension and Radiant Shards
 	.Cost = 4;
 	end;
+}
+
+// Attuning (#96 phase 3): the Artisan turns a worn Masterwork into one of its two focused forms (Loot's .MwForms, two
+// to a Masterwork in .Masterworks order, with their focus lines in .MwFocus$), or a focused form into the other, for
+// .Cost: an Ascension Shard and 100 Shard Dust, from Kafra storage too (F_Have, F_Take). F_SwapWorn keeps the
+// piece's refine and bonuses.
+-	script	Attuner#camp	-1,{
+OnTalk:
+	mes "[Artisan]";
+	mes "Every Masterwork can carry one of two foci. Attuning it costs " + .Cost[1] + " " + getitemname(.Cost[0])
+		+ " and " + .Cost[3] + " " + getitemname(.Cost[2]) + ", and changing the focus later costs the same. Its "
+		+ "refine and bonuses stay as they are.";
+	next;
+	setarray .@slots, EQI_SHOES, EQI_GARMENT, EQI_ACC_L, EQI_ACC_R, EQI_ARMOR, EQI_HEAD_TOP, EQI_HAND_L;
+	for (.@i = 0; .@i < getarraysize(.@slots); .@i++) {
+		if (getequipisequiped(.@slots[.@i]) && callfunc("F_MwIndex", getequipid(.@slots[.@i])) >= 0) {
+			.@menu$ += F_getpositionname(.@slots[.@i]) + " - " + getequipname(.@slots[.@i]);
+			.@any = 1;
+		}
+		.@menu$ += ":";
+	}
+	if (!.@any) {
+		mes "[Artisan]";
+		mes "You aren't wearing a Masterwork. Put on the one you want attuned.";
+		close;
+	}
+	.@choice = select(.@menu$ + "Never mind") - 1;
+	if (.@choice == getarraysize(.@slots))
+		close;
+	.@slot = .@slots[.@choice];
+	.@item = getequipid(.@slot);
+	.@k = callfunc("F_MwIndex", .@item);
+	for (.@f = 0; .@f < 2; .@f++) {
+		.@form[.@f] = getelementofarray(getvariableofnpc(.MwForms, "Loot"), .@k * 2 + .@f);
+		// The form it already is stays off the menu: select hides an empty choice.
+		if (.@form[.@f] != .@item)
+			.@focusmenu$ += getelementofarray(getvariableofnpc(.MwFocus$, "Loot"), .@k * 2 + .@f);
+		.@focusmenu$ += ":";
+	}
+	mes "[Artisan]";
+	mes "Which focus should your " + getequipname(.@slot) + " carry?";
+	next;
+	.@pick = select(.@focusmenu$ + "Never mind") - 1;
+	if (.@pick > 1)
+		close;
+	if (F_Have(.Cost[0]) < .Cost[1] || F_Have(.Cost[2]) < .Cost[3]) {
+		mes "[Artisan]";
+		mes "Attuning takes " + .Cost[1] + " " + getitemname(.Cost[0]) + " and " + .Cost[3] + " "
+			+ getitemname(.Cost[2]) + ", and you don't have enough.";
+		close;
+	}
+	if (getequipid(.@slot) != .@item) {
+		mes "[Artisan]";
+		mes "Keep the item on while I work on it.";
+		close;
+	}
+	F_Take(.Cost[0], .Cost[1]);
+	F_Take(.Cost[2], .Cost[3]);
+	.@alone = callfunc("F_SwapWorn", .@slot, .@form[.@pick]);
+	specialeffect2 EF_REFINEOK;
+	mes "[Artisan]";
+	mes "Done. It's " + getitemname(.@form[.@pick]) + " now" + (.@alone ? "." : ". Put it back on when you're ready.");
+	close;
+
+OnInit:
+	setarray .Cost, 60003, 1, 60006, 100;	// item, amount: an Ascension Shard and 100 Shard Dust
+	end;
+}
+
+// callfunc("F_MwIndex", <item>): the index in Loot's .Masterworks of the Masterwork <item> is, or is a focused form
+// of, or -1 when it's neither.
+function	script	F_MwIndex	{
+	.@i = inarray(getvariableofnpc(.Masterworks, "Loot"), getarg(0));
+	if (.@i >= 0)
+		return .@i;
+	.@i = inarray(getvariableofnpc(.MwForms, "Loot"), getarg(0));
+	return .@i < 0 ? -1 : .@i / 2;
 }
 
 // Essences (#73) add a bonus that no drop or shard rolls (bonuses.txt): movement speed on shoes, a bolt cast on

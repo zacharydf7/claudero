@@ -124,7 +124,10 @@ and exciting to see.
   accessories pair with a garment as well as their stat's boots. Accessories can't be refined, so they have no refine
   steps. The Spiritual family (a robe, a hood, a shield and sandals, built around SP, healing and ranged skills, with
   pairs among themselves) is the Fallen Monastery's reward: its chest gives one in place of its piece of gear one
-  time in three, and monsters never drop it.
+  time in three, and monsters never drop it. Attuning gives each Masterwork a choice of two foci, one-line bonuses
+  shared across the families (spec.py's FOCI): the Artisan turns it into its focused form, '<name> of <focus>', an
+  item of its own so the client's tooltip shows the focus, for an Ascension Shard and 100 Shard Dust, and changing the
+  focus costs the same. A pair bonus counts any form of its partner.
 - The shared pools drop the server's own Health and Mana Potions, sized by monster level, rather than official
   potions, so loot doesn't flood the market with valuable ones like Blue Potions. Potions are common: a Health
   Potion about every four kills and a Mana Potion about every eight, enough to carry a hunt without a trip to town.

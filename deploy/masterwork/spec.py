@@ -195,3 +195,41 @@ PAIRS = [
     (67015, 67017, [('bonus bMaxHPrate,5;', 'Max HP +5%')]),
     (67018, 67016, [('bonus bAspdRate,3;', 'ASPD +3%')]),
 ]
+
+# The foci a Masterwork can be attuned to (#96 phase 3), each a (script, client line) bonus. The Artisan turns a
+# Masterwork into its focused form, '<name> of <focus>', which has everything the Masterwork has plus the focus.
+FOCI = {
+    'Might': ('bonus bAtkRate,3;', 'ATK +3%'),
+    'Endurance': ('bonus bMaxHPrate,5;', 'Max HP +5%'),
+    'Flurry': ('bonus bAspdRate,3;', 'ASPD +3%'),
+    'Evasion': ('bonus bFlee,12;', 'FLEE +12'),
+    'Resilience': ('bonus2 bSubRace,RC_All,3;', 'Damage taken from all monsters -3%'),
+    'Arcana': ('bonus bMatkRate,3;', 'MATK +3%'),
+    'Clarity': ('bonus bCastrate,-5;', 'Cast time -5%'),
+    'Precision': ('bonus bLongAtkRate,3;', 'Ranged physical damage +3%'),
+    'Aim': ('bonus bHit,15;', 'HIT +15'),
+    'Fortune': ('bonus bCritAtkRate,8;', 'Critical damage +8%'),
+    'Mercy': ('bonus bHealPower,8;', 'Healing skills +8%'),
+    'Thrift': ('bonus bUseSPrate,-5;', 'SP consumption -5%'),
+}
+
+# Each Masterwork's two foci, by ID.
+FOCUS = {
+    67000: ('Might', 'Endurance'), 67001: ('Flurry', 'Evasion'), 67002: ('Endurance', 'Resilience'),
+    67003: ('Arcana', 'Clarity'), 67004: ('Precision', 'Aim'), 67005: ('Fortune', 'Flurry'),
+    67006: ('Endurance', 'Resilience'), 67007: ('Precision', 'Evasion'), 67008: ('Clarity', 'Thrift'),
+    67009: ('Might', 'Flurry'), 67010: ('Flurry', 'Evasion'), 67011: ('Endurance', 'Resilience'),
+    67012: ('Arcana', 'Thrift'), 67013: ('Precision', 'Aim'), 67014: ('Fortune', 'Might'),
+    67015: ('Mercy', 'Clarity'), 67016: ('Precision', 'Thrift'), 67017: ('Resilience', 'Endurance'),
+    67018: ('Flurry', 'Might'),
+}
+
+# The focused forms are numbered from FORM_FIRST, two to a Masterwork in MASTERWORKS order: its first focus's form,
+# then its second's. A form keeps its ID once given, so add new Masterworks at the end of MASTERWORKS.
+FORM_FIRST = 67100
+
+
+def forms():
+    """Every focused form as (form ID, Masterwork ID, focus)."""
+    return [(FORM_FIRST + 2 * i + k, masterwork[0], focus) for i, masterwork in enumerate(MASTERWORKS)
+            for k, focus in enumerate(FOCUS[masterwork[0]])]

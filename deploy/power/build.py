@@ -24,6 +24,8 @@ masterwork_spec = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(masterwork_spec)
 MASTERWORKS = masterwork_spec.MASTERWORKS
 PAIRS = masterwork_spec.PAIRS
+FOCI = masterwork_spec.FOCI
+FORMS = masterwork_spec.forms()
 NPC = ROOT / 'npc/custom/power.txt'
 UNIQUES_NPC = ROOT / 'npc/custom/uniques.txt'
 POWER_START = '\t// Power values, written by deploy/power/build.py.\n'
@@ -201,8 +203,16 @@ def main():
     db = items()
     unknown = {}
     out = {'Item': {}, 'Scale': {}, 'Card': {}}
-    masterworks = {m[0]: m[-4:] for m in MASTERWORKS}
-    steps = []
+    # Each Masterwork and focused form by ID: the Masterwork it is, and its inherent bonuses with the form's focus.
+    masterworks = {m[0]: (m[0], m[-3], m[-2], m[-1]) for m in MASTERWORKS}
+    for form_id, base, focus in FORMS:
+        _, inherent, requires, refine = masterworks[base]
+        masterworks[form_id] = (base, inherent + [FOCI[focus]], requires, refine)
+    # .MwBase[<form>] is the Masterwork a focused form is, whose steps F_MwPower reads, and .MwForm[<Masterwork>] its
+    # first focused form, the second being the next ID, so F_MwPower can count a pair bonus while any form of the
+    # partner is worn.
+    steps = ['\t.MwBase[%d] = %d;\n' % (form_id, base) for form_id, base, _ in FORMS]
+    steps += ['\t.MwForm[%d] = %d;\n' % (base, form_id) for form_id, base, _ in FORMS[::2]]
     for i, item in db.items():
         kind = item.get('Type')
         # A copy with more card slots counts as its original (originalitem in power.txt); a foil card has power of its
@@ -211,14 +221,17 @@ def main():
             continue
         if i in masterworks:
             # A Masterwork's inherent bonuses always count; its steps count once they're active (.MwStats, .MwRefines).
-            _, inherent, requires, refine = masterworks[i]
+            base, inherent, requires, refine = masterworks[i]
             p = script_power(' '.join(script for script, _ in inherent), unknown)
+            if base != i:
+                # A focused form's steps are its Masterwork's (.MwBase).
+                requires, refine = None, []
             if requires:
                 steps += ['\t.MwStat[%d] = %s;\n' % (i, requires[0]),
                           '\tsetarray .MwStats%d, %s;\n' % (i, step_powers(requires[1], unknown))]
             if refine:
                 steps.append('\tsetarray .MwRefines%d, %s;\n' % (i, step_powers(refine, unknown)))
-            if any(piece == i for piece, _, _ in PAIRS):
+            if base == i and any(piece == i for piece, _, _ in PAIRS):
                 steps.append('\tsetarray .MwPairs%d, %s;\n' % (i, pair_powers(i, unknown)))
         else:
             p = script_power(item.get('Script'), unknown)

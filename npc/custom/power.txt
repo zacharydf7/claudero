@@ -2527,6 +2527,44 @@ OnInit:
 	.Item[67016] = 55;
 	.Item[67017] = 88;
 	.Item[67018] = 74;
+	.Item[67100] = 100;
+	.Item[67101] = 105;
+	.Item[67102] = 100;
+	.Item[67103] = 100;
+	.Item[67104] = 106;
+	.Item[67105] = 98;
+	.Item[67106] = 93;
+	.Item[67107] = 98;
+	.Item[67108] = 90;
+	.Item[67109] = 93;
+	.Item[67110] = 80;
+	.Item[67111] = 82;
+	.Item[67112] = 116;
+	.Item[67113] = 108;
+	.Item[67114] = 90;
+	.Item[67115] = 96;
+	.Item[67116] = 90;
+	.Item[67117] = 75;
+	.Item[67118] = 85;
+	.Item[67119] = 88;
+	.Item[67120] = 82;
+	.Item[67121] = 82;
+	.Item[67122] = 82;
+	.Item[67123] = 74;
+	.Item[67124] = 65;
+	.Item[67125] = 55;
+	.Item[67126] = 74;
+	.Item[67127] = 77;
+	.Item[67128] = 66;
+	.Item[67129] = 65;
+	.Item[67130] = 106;
+	.Item[67131] = 110;
+	.Item[67132] = 67;
+	.Item[67133] = 60;
+	.Item[67134] = 100;
+	.Item[67135] = 108;
+	.Item[67136] = 92;
+	.Item[67137] = 89;
 	.Scale[61001] = 70;
 	.Scale[61003] = 32;
 	.Scale[61004] = 60;
@@ -5683,6 +5721,63 @@ OnInit:
 	.OptFlat[182] = 20;
 	.OptFlat[183] = 20;
 	.OptFlat[184] = 20;
+	.MwBase[67100] = 67000;
+	.MwBase[67101] = 67000;
+	.MwBase[67102] = 67001;
+	.MwBase[67103] = 67001;
+	.MwBase[67104] = 67002;
+	.MwBase[67105] = 67002;
+	.MwBase[67106] = 67003;
+	.MwBase[67107] = 67003;
+	.MwBase[67108] = 67004;
+	.MwBase[67109] = 67004;
+	.MwBase[67110] = 67005;
+	.MwBase[67111] = 67005;
+	.MwBase[67112] = 67006;
+	.MwBase[67113] = 67006;
+	.MwBase[67114] = 67007;
+	.MwBase[67115] = 67007;
+	.MwBase[67116] = 67008;
+	.MwBase[67117] = 67008;
+	.MwBase[67118] = 67009;
+	.MwBase[67119] = 67009;
+	.MwBase[67120] = 67010;
+	.MwBase[67121] = 67010;
+	.MwBase[67122] = 67011;
+	.MwBase[67123] = 67011;
+	.MwBase[67124] = 67012;
+	.MwBase[67125] = 67012;
+	.MwBase[67126] = 67013;
+	.MwBase[67127] = 67013;
+	.MwBase[67128] = 67014;
+	.MwBase[67129] = 67014;
+	.MwBase[67130] = 67015;
+	.MwBase[67131] = 67015;
+	.MwBase[67132] = 67016;
+	.MwBase[67133] = 67016;
+	.MwBase[67134] = 67017;
+	.MwBase[67135] = 67017;
+	.MwBase[67136] = 67018;
+	.MwBase[67137] = 67018;
+	.MwForm[67000] = 67100;
+	.MwForm[67001] = 67102;
+	.MwForm[67002] = 67104;
+	.MwForm[67003] = 67106;
+	.MwForm[67004] = 67108;
+	.MwForm[67005] = 67110;
+	.MwForm[67006] = 67112;
+	.MwForm[67007] = 67114;
+	.MwForm[67008] = 67116;
+	.MwForm[67009] = 67118;
+	.MwForm[67010] = 67120;
+	.MwForm[67011] = 67122;
+	.MwForm[67012] = 67124;
+	.MwForm[67013] = 67126;
+	.MwForm[67014] = 67128;
+	.MwForm[67015] = 67130;
+	.MwForm[67016] = 67132;
+	.MwForm[67017] = 67134;
+	.MwForm[67018] = 67136;
 	.MwStat[67000] = bStr;
 	setarray .MwStats67000, 50, 20, 70, 20, 90, 25;
 	setarray .MwRefines67000, 5, 10, 7, 16, 9, 20;
@@ -5851,24 +5946,30 @@ function	script	F_HitWarning	{
 // callfunc("F_MwPower", <item>, <refine>): the power of the Masterwork <item>'s steps (#96) that are active: those the
 // attached character's base stat (.MwStat and .MwStats<item>) or the item's <refine> (.MwRefines<item>) reaches. Each
 // array holds pairs of the level a step needs and its power. Its pair bonuses (.MwPairs<item>, pairs of a partner item
-// and the bonus's power) count while the character wears that partner.
+// and the bonus's power) count while the character wears that partner or one of its focused forms (.MwForm).
 function	script	F_MwPower	{
-	.@stat = getelementofarray(getvariableofnpc(.MwStat, "Power"), getarg(0));
+	// A focused form has its Masterwork's steps and pair bonuses (.MwBase).
+	.@id = getarg(0);
+	if (getelementofarray(getvariableofnpc(.MwBase, "Power"), .@id))
+		.@id = getelementofarray(getvariableofnpc(.MwBase, "Power"), .@id);
+	.@stat = getelementofarray(getvariableofnpc(.MwStat, "Power"), .@id);
 	if (.@stat)
 		.@reach[0] = readparam(.@stat);
 	.@reach[1] = getarg(1);
 	setarray .@name$, ".MwStats", ".MwRefines";
 	for (.@k = 0; .@k < 2; .@k++) {
-		.@n = getarraysize(getvariableofnpc(getd(.@name$[.@k] + getarg(0)), "Power"));
+		.@n = getarraysize(getvariableofnpc(getd(.@name$[.@k] + .@id), "Power"));
 		for (.@i = 0; .@i < .@n; .@i += 2) {
-			if (.@reach[.@k] >= getelementofarray(getvariableofnpc(getd(.@name$[.@k] + getarg(0)), "Power"), .@i))
-				.@p += getelementofarray(getvariableofnpc(getd(.@name$[.@k] + getarg(0)), "Power"), .@i + 1);
+			if (.@reach[.@k] >= getelementofarray(getvariableofnpc(getd(.@name$[.@k] + .@id), "Power"), .@i))
+				.@p += getelementofarray(getvariableofnpc(getd(.@name$[.@k] + .@id), "Power"), .@i + 1);
 		}
 	}
-	.@n = getarraysize(getvariableofnpc(getd(".MwPairs" + getarg(0)), "Power"));
+	.@n = getarraysize(getvariableofnpc(getd(".MwPairs" + .@id), "Power"));
 	for (.@i = 0; .@i < .@n; .@i += 2) {
-		if (isequipped(getelementofarray(getvariableofnpc(getd(".MwPairs" + getarg(0)), "Power"), .@i)))
-			.@p += getelementofarray(getvariableofnpc(getd(".MwPairs" + getarg(0)), "Power"), .@i + 1);
+		.@partner = getelementofarray(getvariableofnpc(getd(".MwPairs" + .@id), "Power"), .@i);
+		.@form = getelementofarray(getvariableofnpc(.MwForm, "Power"), .@partner);
+		if (isequipped(.@partner) || isequipped(.@form) || isequipped(.@form + 1))
+			.@p += getelementofarray(getvariableofnpc(getd(".MwPairs" + .@id), "Power"), .@i + 1);
 	}
 	return .@p;
 }

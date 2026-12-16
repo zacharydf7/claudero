@@ -155,11 +155,12 @@ def pull():
 
 def salvage():
     """The items the Salvager takes, as F_SalvageYield reads them from Loot: its gear bases and charms (ten numbers
-    a tier from .CharmFirst, .CharmSlots of them), and its Masterworks, which give twice the dust."""
+    a tier from .CharmFirst, .CharmSlots of them), and its Masterworks and their focused forms, which give twice the
+    dust."""
     loot = (CUSTOM / 'loot.txt').read_text(encoding='utf-8')
     first, slots = (int(re.search(r'\.%s = (\d+);' % name, loot)[1]) for name in ('CharmFirst', 'CharmSlots'))
     charms = [first + tier * 10 + slot for tier in range(len(array(loot, 'TierMinLevel'))) for slot in range(slots)]
-    return {'bases': array(loot, 'Bases') + charms, 'masterworks': array(loot, 'Masterworks')}
+    return {'bases': array(loot, 'Bases') + charms, 'masterworks': array(loot, 'Masterworks') + array(loot, 'MwForms')}
 
 
 def unique_rolls():
