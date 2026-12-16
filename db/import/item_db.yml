@@ -1204,6 +1204,99 @@ Body:
       bonus bDex,2;
       bonus bMatkRate,7;
       bonus bMaxSPrate,8;
+  - Id: 5028
+    Script: |
+      bonus bInt,2;
+      bonus bMaxSPrate,5;
+      bonus bMdef,3;
+      bonus2 bSubEle,Ele_Dark,10;
+  - Id: 5530
+    EquipLevelMin: 0
+    Trade:
+      NoDrop: false
+      NoSell: false
+      NoGuildStorage: false
+    Script: |
+      bonus bAgi,1;
+      bonus bFlee,5;
+  - Id: 5667
+    EquipLevelMin: 0
+    Trade:
+      NoDrop: false
+      NoSell: false
+      NoGuildStorage: false
+    Script: |
+      bonus bVit,1;
+      bonus bMaxHPrate,5;
+      bonus2 bSubRace,RC_Undead,10;
+  - Id: 5102
+    Script: |
+      bonus bInt,1;
+      bonus bDex,1;
+      bonus bMatkRate,5;
+      bonus2 bResEff,Eff_Curse,3000;
+  - Id: 2295
+    Jobs:
+      All: true
+    Script: |
+      bonus bLuk,2;
+      bonus bCritical,7;
+      bonus2 bResEff,Eff_Blind,10000;
+  - Id: 5314
+    EquipLevelMin: 0
+    Trade:
+      NoDrop: false
+      NoSell: false
+      NoGuildStorage: false
+    Script: |
+      bonus bStr,2;
+      bonus bBaseAtk,20;
+      bonus2 bAddRace,RC_DemiHuman,8;
+  - Id: 5091
+    Jobs:
+      All: true
+    EquipLevelMin: 0
+    Script: |
+      bonus bVit,1;
+      bonus bInt,1;
+      bonus bHealPower,6;
+      bonus bMaxSPrate,5;
+  - Id: 5294
+    Trade:
+      NoDrop: false
+      NoSell: false
+      NoGuildStorage: false
+    Script: |
+      bonus bAgi,2;
+      bonus bFlee,8;
+      bonus bFlee2,3;
+      bonus bAspdRate,3;
+  - Id: 5038
+    Jobs:
+      All: true
+    EquipLevelMin: 0
+    Script: |
+      bonus bStr,2;
+      bonus bInt,2;
+      bonus2 bAddRace,RC_Angel,15;
+      bonus2 bSubRace,RC_Demon,15;
+  - Id: 5121
+    Jobs:
+      All: true
+    EquipLevelMin: 0
+    Script: |
+      bonus bAgi,2;
+      bonus bDex,2;
+      bonus bAspdRate,4;
+      bonus bLongAtkRate,6;
+  - Id: 5131
+    Jobs:
+      All: true
+    EquipLevelMin: 0
+    Script: |
+      bonus bVit,2;
+      bonus bMaxHPrate,8;
+      bonus2 bSubEle,Ele_Neutral,5;
   # Crafting shards (npc/custom/crafting.txt), dropped by npc/custom/loot.txt; also a currency between players, so NPC
   # shops don't buy them. Client names and sprites are in client-patch/SystemEN/itemInfo_C.lua. Shards show a pillar
   # of light when dropped: blue for the common Awakening Shard, green for rarer ones and red for the rarest.
@@ -3297,6 +3390,113 @@ Body:
       Costume_Head_Mid: true
     ArmorLevel: 1
     View: 207
+  - Id: 60248
+    AegisName: C_Candle_Sewn
+    Name: Costume Candle
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+    ArmorLevel: 1
+    View: 113
+  - Id: 60249
+    AegisName: C_Raven_Cap_Sewn
+    Name: Costume Raven Cap
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+    ArmorLevel: 1
+    View: 524
+  - Id: 60250
+    AegisName: C_Skull_Hood_Sewn
+    Name: Costume Skull Hood
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+      Costume_Head_Mid: true
+    ArmorLevel: 1
+    View: 598
+  - Id: 60251
+    AegisName: C_Round_Eyes_Sewn
+    Name: Costume Blank Eyes
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Mid: true
+    ArmorLevel: 1
+    View: 185
+  - Id: 60252
+    AegisName: C_Blinker_Sewn
+    Name: Costume Blinker
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Mid: true
+    ArmorLevel: 1
+    View: 82
+  - Id: 60253
+    AegisName: C_Hockey_Mask_Sewn
+    Name: Costume Hockey Mask
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Mid: true
+      Costume_Head_Low: true
+    ArmorLevel: 1
+    View: 336
+  - Id: 60254
+    AegisName: C_Big_Golden_Bell_Sewn
+    Name: Costume Decorative Golden Bell
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+      Costume_Head_Mid: true
+    ArmorLevel: 1
+    View: 175
+  - Id: 60255
+    AegisName: C_Whisper_Mask_Sewn
+    Name: Costume Whisper Mask
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+      Costume_Head_Mid: true
+      Costume_Head_Low: true
+    ArmorLevel: 1
+    View: 321
+  - Id: 60256
+    AegisName: C_Deviruchi_Cap_Sewn
+    Name: Costume Deviruchi Hat
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+    ArmorLevel: 1
+    View: 123
+  - Id: 60257
+    AegisName: C_Zherlthsh_Mask_Sewn
+    Name: Costume Zealotus Mask
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+      Costume_Head_Mid: true
+    ArmorLevel: 1
+    View: 200
+  - Id: 60258
+    AegisName: C_Close_Helmet_Sewn
+    Name: Costume Close Helmet
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+      Costume_Head_Mid: true
+      Costume_Head_Low: true
+    ArmorLevel: 1
+    View: 203
   # The Ventures' mastery costumes (npc/custom/hatter.txt): the Hatter sews one free for an account with all five of a
   # Venture's stars. They can go in Kafra storage, so the account's characters can share them, but can't be traded.
   - Id: 60214

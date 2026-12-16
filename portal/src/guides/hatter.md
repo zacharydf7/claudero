@@ -66,6 +66,18 @@ Every hat also carries bonuses of its own; the site's Database shows them.
 ### Act 4 camp
 
 - **Evil Wing Ears:** 10 Little Evil Wing, 30 Little Evil Horn and 30 Wing of Red Bat, plus 150,000 zeny.
+- **Candle:** 30 Lantern Wick and 30 Votive Ash, plus 120,000 zeny.
+- **Raven Cap:** 30 Black Crepe and 30 Decomposed Rope, plus 120,000 zeny.
+- **Skull Hood:** 30 Skull and 30 Clattering Skull, plus 130,000 zeny.
+- **Blank Eyes:** 30 Grief Mote, 30 Old White Cloth and 25 River Mist, plus 160,000 zeny.
+- **Blinker:** 30 Black Crepe, 30 Sea Glass and 20 Old White Cloth, plus 160,000 zeny.
+- **Hockey Mask:** 30 White Mask, 25 Cleaver Shard and 15 Rusty Kitchen Knife, plus 170,000 zeny.
+- **Decorative Golden Bell:** 40 Bell Bronze, 30 Votive Ash and 20 Memento, plus 170,000 zeny.
+- **Whisper Mask:** 40 Ectoplasm, 30 Lantern Wick and 25 Widow's Lace, plus 190,000 zeny.
+- **Deviruchi Hat:** 60 Little Evil Horn, 50 Little Evil Wing, 50 Hellfire Fang and 5 Oridecon, plus 260,000 zeny.
+- **Zealotus Mask:** 60 Hexed Soulstone, 50 Red Muffler, 50 Fabric and 2 Skirt of Virgin, plus 260,000 zeny.
+- **Close Helmet:** 60 Helm of Dullahan, 50 Armor Piece of Dullahan, 50 Sellsword Rivet and 2 2carat Diamond, plus
+  280,000 zeny.
 
 ### Act 5 camp
 

@@ -794,3 +794,80 @@ QuestInfoList[96038] = {
 	},
 	Summary = "Act 3"
 }
+QuestInfoList[96039] = {
+	Title = "Hat: Candle",
+	Description = {
+		"The Hatter in the Act 4 camp will make you a Candle for 30 Lantern Wick, 30 Votive Ash and 120,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "Act 4"
+}
+QuestInfoList[96040] = {
+	Title = "Hat: Raven Cap",
+	Description = {
+		"The Hatter in the Act 4 camp will make you a Raven Cap for 30 Black Crepe, 30 Decomposed Rope and 120,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "Act 4"
+}
+QuestInfoList[96041] = {
+	Title = "Hat: Skull Hood",
+	Description = {
+		"The Hatter in the Act 4 camp will make you a Skull Hood for 30 Skull, 30 Clattering Skull and 130,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "Act 4"
+}
+QuestInfoList[96042] = {
+	Title = "Hat: Blank Eyes",
+	Description = {
+		"The Hatter in the Act 4 camp will make you a pair of Blank Eyes for 30 Grief Mote, 30 Old White Cloth, 25 River Mist and 160,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "Act 4"
+}
+QuestInfoList[96043] = {
+	Title = "Hat: Blinker",
+	Description = {
+		"The Hatter in the Act 4 camp will make you a Blinker for 30 Black Crepe, 30 Sea Glass, 20 Old White Cloth and 160,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "Act 4"
+}
+QuestInfoList[96044] = {
+	Title = "Hat: Hockey Mask",
+	Description = {
+		"The Hatter in the Act 4 camp will make you a Hockey Mask for 30 White Mask, 25 Cleaver Shard, 15 Rusty Kitchen Knife and 170,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "Act 4"
+}
+QuestInfoList[96045] = {
+	Title = "Hat: Decorative Golden Bell",
+	Description = {
+		"The Hatter in the Act 4 camp will make you a Decorative Golden Bell for 40 Bell Bronze, 30 Votive Ash, 20 Memento and 170,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "Act 4"
+}
+QuestInfoList[96046] = {
+	Title = "Hat: Whisper Mask",
+	Description = {
+		"The Hatter in the Act 4 camp will make you a Whisper Mask for 40 Ectoplasm, 30 Lantern Wick, 25 Widow's Lace and 190,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "Act 4"
+}
+QuestInfoList[96047] = {
+	Title = "Hat: Deviruchi Hat",
+	Description = {
+		"The Hatter in the Act 4 camp will make you a Deviruchi Hat for 60 Little Evil Horn, 50 Little Evil Wing, 50 Hellfire Fang, 5 Oridecon and 260,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "Act 4"
+}
+QuestInfoList[96048] = {
+	Title = "Hat: Zealotus Mask",
+	Description = {
+		"The Hatter in the Act 4 camp will make you a Zealotus Mask for 60 Hexed Soulstone, 50 Red Muffler, 50 Fabric, 2 Skirt of Virgin and 260,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "Act 4"
+}
+QuestInfoList[96049] = {
+	Title = "Hat: Close Helmet",
+	Description = {
+		"The Hatter in the Act 4 camp will make you a Close Helmet for 60 Helm of Dullahan, 50 Armor Piece of Dullahan, 50 Sellsword Rivet, 2 2carat Diamond and 280,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "Act 4"
+}
