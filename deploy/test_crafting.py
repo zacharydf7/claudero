@@ -1,6 +1,7 @@
 """Run with: python -m unittest discover -s deploy -p "test_*.py" """
 import importlib.util
 import json
+import re
 import unittest
 from pathlib import Path
 
@@ -82,6 +83,18 @@ class CraftingTests(unittest.TestCase):
         # The Flowstep Treads' kill effect gives ASPD +10%, FLEE +30 and cast time -15% as a bonus_script, which
         # refining doesn't raise, so 10 is left out though its item script's FLEE +10 scales.
         self.assertNotIn(10, refine['amounts']['61201'])
+        # The Forager's Harness's Weight limit +500 is bAddMaxWeight,5000, listed as the description shows it.
+        self.assertEqual(refine['amounts']['61501'], [500])
+        # The Bondkeeper's Locket's Bond amounts scale too (SCRIPT_SCALED).
+        self.assertEqual(refine['amounts']['61502'], [3, 10, 15, 25])
+
+    def test_script_scaled_should_name_amounts_the_bond_gives_when_given_uniques_txt(self):
+        text = (crafting.CUSTOM / 'uniques.txt').read_text(encoding='utf-8')
+        bond = text[text.index('\nOnBond:'):]
+        bond = bond[:bond.index('sc_start SC_INCDEFRATE')]
+        # Each amount the Bond scales by the refine, and nothing else, is listed.
+        scaled = re.findall(r'\(\.@loyal \? (\d+) : (\d+)\) \* \(10 \+ \.@refine\)', bond)
+        self.assertEqual({int(n) for pair in scaled for n in pair}, set(crafting.SCRIPT_SCALED[61502]))
 
     def test_written_file_should_match_the_scripts_when_called(self):
         self.assertEqual(crafting.OUT.read_text(encoding='utf-8'), crafting.render(),

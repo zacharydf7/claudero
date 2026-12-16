@@ -64,6 +64,12 @@ items_build = _module('items_build', 'deploy/items/build.py')
 array, bodies = items_build.array, items_build.bodies
 # The hunt planner's builder, for its item table
 hunt_build = _module('hunt_build', 'deploy/hunt/build.py')
+# The album's bonus kinds, for the divisor each bonus's amount is shown with (bAddMaxWeight's 5000 reads +500)
+album_bonuses = _module('album_bonuses', 'deploy/album/bonuses.py')
+
+# The amounts of a unique's scripted effects that refining raises too, though no bonus call gives them: the
+# Bondkeeper's Locket's Bond (uniques.txt's OnBond).
+SCRIPT_SCALED = {61502: (10, 15, 25)}
 
 
 def numbers(text):
@@ -277,9 +283,11 @@ def refine_scaling(scales):
         for m in SCALED.finditer(item['Script']):
             amount = scaled_amount(m, scaled)
             if amount is not None and re.fullmatch(r'-?\d+', amount):
-                amounts.add(abs(int(amount)))
+                kind = album_bonuses.KIND.get((m[2], bool(m[1])))
+                amounts.add(abs(int(amount)) // (kind[3] if kind else 1))
             else:
                 others.update(abs(int(n)) for n in NUMBER.findall(m[3]))
+        amounts.update(SCRIPT_SCALED.get(item_id, ()))
         if amounts - others:
             uniques[str(item_id)] = sorted(amounts - others)
     return sorted(set(options)), uniques
