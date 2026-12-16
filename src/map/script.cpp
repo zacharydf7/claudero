@@ -14894,6 +14894,22 @@ BUILDIN_FUNC(originalitem)
 	return SCRIPT_CMD_SUCCESS;
 }
 
+/*==========================================
+ * foilcard(<card>): the card a script hands out, which is its foil 2% of the time (mob_foil_card, board #158). A foil
+ * is announced with the attached player's name.
+ *------------------------------------------*/
+BUILDIN_FUNC(foilcard)
+{
+	t_itemid card = script_getnum(st, 2);
+	t_itemid result = mob_foil_card(card);
+	map_session_data* sd = map_id2sd(st->rid);
+
+	if (result != card && sd != nullptr)
+		mob_foil_announce(*sd, result);
+	script_pushint(st, result);
+	return SCRIPT_CMD_SUCCESS;
+}
+
 // TODO: add matk here if needed/once we get rid of RENEWAL
 
 /*==========================================
@@ -28590,6 +28606,7 @@ struct script_function buildin_func[] = {
 	BUILDIN_DEF(getitemname,"v"),
 	BUILDIN_DEF(getitemslots,"i"),
 	BUILDIN_DEF(originalitem,"i"),
+	BUILDIN_DEF(foilcard,"i"),
 	BUILDIN_DEF(makepet,"i"),
 	BUILDIN_DEF(getexp,"ii?"),
 	BUILDIN_DEF(getinventorylist,"?"),

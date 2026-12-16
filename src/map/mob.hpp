@@ -627,6 +627,8 @@ void mvptomb_create(mob_data *md, char *killer, time_t time);
 void mvptomb_destroy(mob_data *md);
 
 void mob_setdropitem_option( item& itm, const std::shared_ptr<s_mob_drop>& mobdrop );
+t_itemid mob_foil_card( t_itemid nameid );
+void mob_foil_announce( const map_session_data& sd, t_itemid nameid );
 
 #define CHK_MOBSIZE(size) ((size) >= SZ_SMALL && (size) < SZ_MAX) /// Check valid Monster Size
 

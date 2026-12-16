@@ -3961,7 +3961,7 @@ void ComboDatabase::loadingFinished() {
 		}
 	}
 
-	// A copy with more card slots completes the original's combos.
+	// A copy with more card slots, or a foil card, completes the original's combos.
 	for (const auto &entry : item_db) {
 		if (entry.second->original == 0)
 			continue;

@@ -258,7 +258,7 @@ S_Roll:
 				.@own = 1;
 		}
 		if (.@own && rand(10000) < .FusionCardChance[.@i] * .@findboost / 100) {
-			makeitem .FusionCards[.@i], 1, "this", .@x, .@y, true, .@owner, .FusionCardChance[.@i];
+			makeitem foilcard(.FusionCards[.@i]), 1, "this", .@x, .@y, true, .@owner, .FusionCardChance[.@i];
 			if (.@i >= 8)
 				announce strcharinfo(0) + " found a fusion card: " + getitemname(.FusionCards[.@i]) + " (" + (.@i + 1)
 					+ " of 12)!",

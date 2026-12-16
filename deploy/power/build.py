@@ -205,8 +205,9 @@ def main():
     steps = []
     for i, item in db.items():
         kind = item.get('Type')
-        # A copy with more card slots counts as its original (originalitem in power.txt).
-        if kind not in ('Weapon', 'Armor', 'Card', 'ShadowGear') or 'Original' in item:
+        # A copy with more card slots counts as its original (originalitem in power.txt); a foil card has power of its
+        # own, from its raised bonuses.
+        if kind not in ('Weapon', 'Armor', 'Card', 'ShadowGear') or ('Original' in item and kind != 'Card'):
             continue
         if i in masterworks:
             # A Masterwork's inherent bonuses always count; its steps count once they're active (.MwStats, .MwRefines).

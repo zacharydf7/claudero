@@ -155,6 +155,10 @@ test("fusionRecipe_ShouldFindTheRecipe_WhenGivenAPlainCarriedItemWithItsCardsInO
   assert.equal(fused({ ...KNIFE, itemId: 2601, cards: [4001, 4001, 0, 0] }), 63114);
 });
 
+test("fusionRecipe_ShouldCountAFoilAsItsCard_WhenGivenAFoilInTheRecipe", () => {
+  assert.equal(fused({ ...KNIFE, cards: [74001, 4004, 4006, 0] }), 63001);
+});
+
 test("fusionRecipe_ShouldFindNone_WhenGivenAWornItemBonusesOtherCardsOrAFourthCard", () => {
   assert.equal(fused({ ...KNIFE, equip: 2 }), null);
   assert.equal(fused({ ...KNIFE, options: [[1, 10]] }), null);

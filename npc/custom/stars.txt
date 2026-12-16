@@ -519,7 +519,7 @@ S_Loot:
 	if (.@tier == 3 && rand(100) < 10)
 		getitem 617, 1;	// Old Purple Box
 	if (.@tier == 3 && rand(100) < 1 && getarraysize(.@cards))
-		getitem .@cards[rand(getarraysize(.@cards))], 1;
+		getitem foilcard(.@cards[rand(getarraysize(.@cards))]), 1;
 	setarray .@odds, 30000, 0, 0, 0, 50000, 30000, 0, 0, 0, 50000, 20000, 2000;	// out of 1000000, Tiers 1-4 by chest
 	for (.@m = 0; .@m < getarraysize(.@mobs); .@m++)
 		.@top = max(.@top, getmonsterinfo(.@mobs[.@m], MOB_LV));

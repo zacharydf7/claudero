@@ -485,7 +485,7 @@ function	script	F_XmasUnique	{
 // F_XmasCard: one of the cards of the event's regular and rare monsters (not the two bosses') at random.
 function	script	F_XmasCard	{
 	setarray .@cards, 4855, 4856, 4857, 4858, 4859, 4860, 4861, 4862, 4865, 4866;
-	return .@cards[rand(getarraysize(.@cards))];
+	return foilcard(.@cards[rand(getarraysize(.@cards))]);
 }
 
 // F_XmasPresent: opens a Christmas Present for the attached player. Out of 1000: 450 for 3 to 5 of one of the six

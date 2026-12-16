@@ -279,7 +279,8 @@ export function craftChoices(data: CraftingData, db: Database, stack: ItemStack,
 
 /**
  * The recipe a carried item matches, as F_FuseMatch checks it: an unworn weapon or piece of armor with no bonuses or
- * set power, of the recipe's family, with the recipe's cards in order from its first slot and the rest empty.
+ * set power, of the recipe's family, with the recipe's cards in order from its first slot and the rest empty. A foil
+ * card counts as its card.
  */
 export function fusionRecipe(data: CraftingData, db: Database, stack: ItemStack) {
   const item = db.item.get(stack.itemId);
@@ -290,7 +291,7 @@ export function fusionRecipe(data: CraftingData, db: Database, stack: ItemStack)
   const family = item.type === "Weapon" ? [item.sub] : (item.locations ?? [])
     .flatMap((place) => place === "Both_Accessory" ? ["Left_Accessory", "Right_Accessory"] : [place]);
   return data.fusion.recipes.find((recipe) => recipe.armor === (item.type === "Armor")
-    && recipe.family.some((name) => family.includes(name)) && recipe.cards.every((card, i) => stack.cards[i] === card))
+    && recipe.family.some((name) => family.includes(name)) && recipe.cards.every((card, i) => originalOf(data, stack.cards[i]) === card))
     ?? null;
 }
 

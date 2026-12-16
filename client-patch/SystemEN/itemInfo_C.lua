@@ -23825,6 +23825,12770 @@ tbl_custom = {
 		costume = false
 	},
 	-- End of socketed uniques and set items.
+	-- Foil cards, written by deploy/foils/build.py.
+	[74001] = {
+		unidentifiedDisplayName = "Foil Poring Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Poring Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"LUK +7",
+			"Perfect Dodge +7",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Any equipment^000000",
+			"^B05A00Fusion card 1 of 12^000000: socket cards into a weapon or armor in the order of one of the Artisan\'s recipes (any camp) to fuse it.",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74002] = {
+		unidentifiedDisplayName = "Foil Fabre Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Fabre Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"VIT +5",
+			"Max HP +480",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Any equipment^000000",
+			"^B05A00Fusion card 2 of 12^000000: socket cards into a weapon or armor in the order of one of the Artisan\'s recipes (any camp) to fuse it.",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74003] = {
+		unidentifiedDisplayName = "Foil Pupa Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Pupa Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Max HP +1800",
+			"DEF +5",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74004] = {
+		unidentifiedDisplayName = "Foil Drops Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Drops Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"DEX +5",
+			"HIT +14",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Any equipment^000000",
+			"^B05A00Fusion card 3 of 12^000000: socket cards into a weapon or armor in the order of one of the Artisan\'s recipes (any camp) to fuse it.",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74005] = {
+		unidentifiedDisplayName = "Foil Santa Poring Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Santa Poring Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Damage against Shadow monsters +36%",
+			"Damage against Undead monsters +18%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74006] = {
+		unidentifiedDisplayName = "Foil Lunatic Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Lunatic Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"LUK +5",
+			"Critical +7",
+			"Perfect Dodge +4",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Any equipment^000000",
+			"^B05A00Fusion card 4 of 12^000000: socket cards into a weapon or armor in the order of one of the Artisan\'s recipes (any camp) to fuse it.",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74007] = {
+		unidentifiedDisplayName = "Foil Peco Peco Egg Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Peco Peco Egg Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Damage against Formless monsters +36%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74008] = {
+		unidentifiedDisplayName = "Foil Picky Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Picky Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"STR +5",
+			"ATK +36",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Any equipment^000000",
+			"^B05A00Fusion card 6 of 12^000000: socket cards into a weapon or armor in the order of one of the Artisan\'s recipes (any camp) to fuse it.",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74009] = {
+		unidentifiedDisplayName = "Foil Chonchon Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Chonchon Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"AGI +6",
+			"FLEE +14",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Any equipment^000000",
+			"^B05A00Fusion card 5 of 12^000000: socket cards into a weapon or armor in the order of one of the Artisan\'s recipes (any camp) to fuse it.",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74010] = {
+		unidentifiedDisplayName = "Foil Willow Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Willow Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Max SP +240",
+			"Natural SP recovery +36%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Any equipment^000000",
+			"^B05A00Fusion card 7 of 12^000000: socket cards into a weapon or armor in the order of one of the Artisan\'s recipes (any camp) to fuse it.",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74011] = {
+		unidentifiedDisplayName = "Foil Picky Egg Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Picky Egg Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"VIT +6",
+			"Max HP +600",
+			"Natural HP recovery +36%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74012] = {
+		unidentifiedDisplayName = "Foil Thief Bug Egg Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Thief Bug Egg Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Max HP +1200",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Shield^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74013] = {
+		unidentifiedDisplayName = "Foil Andre Egg Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Andre Egg Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Max HP +14%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Shield^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74014] = {
+		unidentifiedDisplayName = "Foil Roda Frog Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Roda Frog Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Max HP +1200",
+			"Max SP +180",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Any equipment^000000",
+			"^B05A00Fusion card 12 of 12^000000: socket cards into a weapon or armor in the order of one of the Artisan\'s recipes (any camp) to fuse it.",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74015] = {
+		unidentifiedDisplayName = "Foil Condor Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Condor Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"FLEE +30",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Garment^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74016] = {
+		unidentifiedDisplayName = "Foil Thief Bug Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Thief Bug Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"AGI +7",
+			"FLEE +14",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Any equipment^000000",
+			"^B05A00Fusion card 8 of 12^000000: socket cards into a weapon or armor in the order of one of the Artisan\'s recipes (any camp) to fuse it.",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74017] = {
+		unidentifiedDisplayName = "Foil Savage Babe Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Savage Babe Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"ATK +18",
+			"18% chance to Stun the target on attack",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74019] = {
+		unidentifiedDisplayName = "Foil Hornet Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Hornet Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"STR +5",
+			"ATK +18",
+			"12% chance to Poison the target on attack",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Any equipment^000000",
+			"^B05A00Fusion card 10 of 12^000000: socket cards into a weapon or armor in the order of one of the Artisan\'s recipes (any camp) to fuse it.",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74020] = {
+		unidentifiedDisplayName = "Foil Familiar Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Familiar Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"ATK +12",
+			"12% chance to Blind the target on attack",
+			"18% chance to drain 6% of damage dealt as HP",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74021] = {
+		unidentifiedDisplayName = "Foil Rocker Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Rocker Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"DEX +5",
+			"ATK +24",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Any equipment^000000",
+			"^B05A00Fusion card 9 of 12^000000: socket cards into a weapon or armor in the order of one of the Artisan\'s recipes (any camp) to fuse it.",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74022] = {
+		unidentifiedDisplayName = "Foil Spore Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Spore Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"VIT +6",
+			"Resistance to Poison +60%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Accessory^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74023] = {
+		unidentifiedDisplayName = "Foil Baby Desert Wolf Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Baby Desert Wolf Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"INT +6",
+			"MATK +9%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Any equipment^000000",
+			"^B05A00Fusion card 11 of 12^000000: socket cards into a weapon or armor in the order of one of the Artisan\'s recipes (any camp) to fuse it.",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74024] = {
+		unidentifiedDisplayName = "Foil Plankton Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Plankton Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"ATK +24",
+			"18% chance to put the target to Sleep on attack",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74025] = {
+		unidentifiedDisplayName = "Foil Skeleton Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Skeleton Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"ATK +36",
+			"12% chance to Stun the target on attack",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74026] = {
+		unidentifiedDisplayName = "Foil Female Thief Bug Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Female Thief Bug Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"AGI +5",
+			"6% chance on attack to gain ASPD +30% for 5 seconds",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74027] = {
+		unidentifiedDisplayName = "Foil Kukre Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Kukre Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"AGI +6",
+			"FLEE +9",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Accessory^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74028] = {
+		unidentifiedDisplayName = "Foil Tarou Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Tarou Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"STR +6",
+			"ATK +12",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Accessory^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74029] = {
+		unidentifiedDisplayName = "Foil Wolf Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Wolf Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"ATK +48",
+			"Critical +18",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74030] = {
+		unidentifiedDisplayName = "Foil Mandragora Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Mandragora Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Damage against Wind monsters +36%",
+			"12% chance to cast Earth Spike level 5 on attack",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74031] = {
+		unidentifiedDisplayName = "Foil Peco Peco Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Peco Peco Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Max HP +24%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74032] = {
+		unidentifiedDisplayName = "Foil Ambernite Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Ambernite Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"DEF +7",
+			"Damage taken from melee attacks and close-range spells -18%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Shield^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74033] = {
+		unidentifiedDisplayName = "Foil Poporing Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Poporing Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Enables Detoxify",
+			"Immune to Poison",
+			"Damage taken from Poison attacks -30%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Accessory^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74034] = {
+		unidentifiedDisplayName = "Foil Wormtail Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Wormtail Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"DEX +6",
+			"HIT +12",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Accessory^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74035] = {
+		unidentifiedDisplayName = "Foil Hydra Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Hydra Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Damage against Demi-Human monsters and players +36%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74036] = {
+		unidentifiedDisplayName = "Foil Muka Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Muka Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Natural HP recovery +60%",
+			"Max HP +360",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Accessory^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74037] = {
+		unidentifiedDisplayName = "Foil Boa Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Boa Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"ATK +18",
+			"18% chance to Poison the target on attack",
+			"12% chance to cast Envenom level 10 on attack",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74038] = {
+		unidentifiedDisplayName = "Foil Zombie Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Zombie Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Max HP +600",
+			"Natural HP recovery +120%",
+			"Gain 60 HP for each monster you kill",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Footgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74039] = {
+		unidentifiedDisplayName = "Foil Stainer Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Stainer Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Resistance to Silence +72%",
+			"DEF +4",
+			"MDEF +4",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Headgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74040] = {
+		unidentifiedDisplayName = "Foil Creamy Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Creamy Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Enables Teleport level 1",
+			"AGI +4",
+			"FLEE +9",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Accessory^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74041] = {
+		unidentifiedDisplayName = "Foil Coco Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Coco Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Resistance to Sleep +72%",
+			"DEF +4",
+			"AGI +4",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Headgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74042] = {
+		unidentifiedDisplayName = "Foil Steel Chonchon Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Steel Chonchon Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Damage taken from Wind attacks -30%",
+			"DEF +7",
+			"Reflects 12% of melee physical damage taken",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74043] = {
+		unidentifiedDisplayName = "Foil Andre Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Andre Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"ATK +60",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74044] = {
+		unidentifiedDisplayName = "Foil Smokie Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Smokie Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Enables Hiding",
+			"AGI +4",
+			"Perfect Dodge +5",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Accessory^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74045] = {
+		unidentifiedDisplayName = "Foil Horn Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Horn Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Damage taken from ranged attacks, spells included, -48%",
+			"DEF +4",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Shield^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74046] = {
+		unidentifiedDisplayName = "Foil Martin Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Martin Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Resistance to Blind +72%",
+			"DEF +4",
+			"HIT +9",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Headgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74047] = {
+		unidentifiedDisplayName = "Foil Ghostring Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Ghostring Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Armor becomes Ghost element",
+			"FLEE +24",
+			"Max HP +12%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74048] = {
+		unidentifiedDisplayName = "Foil Poison Spore Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Poison Spore Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Enables Envenom level 10",
+			"6% chance to Poison the target on attack",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Accessory^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74049] = {
+		unidentifiedDisplayName = "Foil Vadon Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Vadon Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Damage against Fire monsters +36%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74050] = {
+		unidentifiedDisplayName = "Foil Male Thief Bug Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Male Thief Bug Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"AGI +6",
+			"FLEE +12",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Footgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74051] = {
+		unidentifiedDisplayName = "Foil Yoyo Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Yoyo Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Perfect Dodge +9",
+			"AGI +5",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Accessory^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74052] = {
+		unidentifiedDisplayName = "Foil Elder Willow Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Elder Willow Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"INT +6",
+			"Max SP +180",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Headgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74053] = {
+		unidentifiedDisplayName = "Foil Vitata Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Vitata Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Enables Heal level 5",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Accessory^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74054] = {
+		unidentifiedDisplayName = "Foil Angeling Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Angeling Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Armor becomes Holy element",
+			"Max HP +18%",
+			"When hit, 6% chance to cast Heal level 10 on yourself",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74055] = {
+		unidentifiedDisplayName = "Foil Marina Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Marina Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"ATK +24",
+			"18% chance to Freeze the target on attack",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74056] = {
+		unidentifiedDisplayName = "Foil Dustiness Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Dustiness Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Damage taken from Wind attacks -48%",
+			"FLEE +18",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Garment^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74057] = {
+		unidentifiedDisplayName = "Foil Metaller Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Metaller Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"ATK +24",
+			"18% chance to Silence the target on attack",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74058] = {
+		unidentifiedDisplayName = "Foil Thara Frog Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Thara Frog Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Damage taken from Demi-Human monsters and players -42%",
+			"Max HP +360",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Shield^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74060] = {
+		unidentifiedDisplayName = "Foil Goblin Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Goblin Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Damage against Brute monsters and Doram players +36%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74061] = {
+		unidentifiedDisplayName = "Foil Cornutus Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Cornutus Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Armor is indestructible",
+			"DEF +7",
+			"Max HP +6%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74062] = {
+		unidentifiedDisplayName = "Foil Anacondaq Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Anacondaq Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Damage against Poison monsters +36%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74063] = {
+		unidentifiedDisplayName = "Foil Caramel Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Caramel Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Damage against Insect monsters +36%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74064] = {
+		unidentifiedDisplayName = "Foil Zerom Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Zerom Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"DEX +7",
+			"HIT +6",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Accessory^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74065] = {
+		unidentifiedDisplayName = "Foil Kaho Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Kaho Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Damage against Earth monsters +36%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74066] = {
+		unidentifiedDisplayName = "Foil Orc Warrior Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Orc Warrior Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Damage taken from Brute monsters and Doram players -42%",
+			"Max HP +360",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Shield^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74067] = {
+		unidentifiedDisplayName = "Foil Megalodon Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Megalodon Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Resistance to Freeze +72%",
+			"DEF +5",
+			"Damage taken from Water attacks -12%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Shield^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74068] = {
+		unidentifiedDisplayName = "Foil Scorpion Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Scorpion Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Damage against Plant monsters +36%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74069] = {
+		unidentifiedDisplayName = "Foil Drainliar Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Drainliar Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Damage against Water monsters +36%",
+			"12% chance to drain 6% of damage dealt as HP",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74070] = {
+		unidentifiedDisplayName = "Foil Eggyra Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Eggyra Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Natural SP recovery +60%",
+			"Max SP +120",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Footgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74071] = {
+		unidentifiedDisplayName = "Foil Orc Zombie Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Orc Zombie Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Damage taken from Undead attacks -48%",
+			"FLEE +18",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Garment^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74072] = {
+		unidentifiedDisplayName = "Foil Golem Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Golem Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Weapon is indestructible",
+			"ATK +42",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74073] = {
+		unidentifiedDisplayName = "Foil Pirate Skeleton Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Pirate Skeleton Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Enables Discount level 10 and Overcharge level 10",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Accessory^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74074] = {
+		unidentifiedDisplayName = "Foil Bigfoot Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Bigfoot Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Damage taken from Insect monsters -42%",
+			"Max HP +720",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Shield^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74075] = {
+		unidentifiedDisplayName = "Foil Argos Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Argos Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Resistance to Stone Curse and Poison +72%",
+			"DEF +5",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Shield^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74076] = {
+		unidentifiedDisplayName = "Foil Magnolia Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Magnolia Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"ATK +24",
+			"18% chance to Curse the target on attack",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74077] = {
+		unidentifiedDisplayName = "Foil Phen Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Phen Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Casting is never interrupted",
+			"INT +3",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Accessory^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74078] = {
+		unidentifiedDisplayName = "Foil Savage Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Savage Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"VIT +8",
+			"Max HP +6%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74079] = {
+		unidentifiedDisplayName = "Foil Mantis Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Mantis Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"STR +7",
+			"ATK +18",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Accessory^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74080] = {
+		unidentifiedDisplayName = "Foil Flora Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Flora Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Damage against Fish monsters +48%",
+			"Damage against Water monsters +24%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74081] = {
+		unidentifiedDisplayName = "Foil Hode Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Hode Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Damage taken from Earth attacks -48%",
+			"FLEE +18",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Garment^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74082] = {
+		unidentifiedDisplayName = "Foil Desert Wolf Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Desert Wolf Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Damage against small monsters +30%",
+			"ATK +12",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74083] = {
+		unidentifiedDisplayName = "Foil Rafflesia Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Rafflesia Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Damage taken from Fish monsters -42%",
+			"Damage taken from Water attacks -18%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Shield^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74084] = {
+		unidentifiedDisplayName = "Foil Marine Sphere Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Marine Sphere Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Enables Magnum Break level 5",
+			"6% chance to cast Magnum Break level 5 on attack",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Accessory^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74085] = {
+		unidentifiedDisplayName = "Foil Orc Skeleton Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Orc Skeleton Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Damage against Holy monsters +36%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74086] = {
+		unidentifiedDisplayName = "Foil Soldier Skeleton Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Soldier Skeleton Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Critical +24",
+			"Critical damage +24%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74087] = {
+		unidentifiedDisplayName = "Foil Giearth Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Giearth Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Immune to Confusion",
+			"Damage taken from Earth attacks -24%",
+			"VIT +3",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Headgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74088] = {
+		unidentifiedDisplayName = "Foil Frilldora Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Frilldora Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Enables Cloaking level 10",
+			"AGI +4",
+			"FLEE +12",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Garment^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74089] = {
+		unidentifiedDisplayName = "Foil Swordfish Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Swordfish Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Armor becomes Water element",
+			"DEF +5",
+			"Max HP +12%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74090] = {
+		unidentifiedDisplayName = "Foil Munak Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Munak Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Immune to Stone Curse and Freeze",
+			"Damage taken from Undead monsters -24%",
+			"DEF +4",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Shield^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74091] = {
+		unidentifiedDisplayName = "Foil Kobold Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Kobold Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"STR +5",
+			"Critical +7",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Accessory^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74092] = {
+		unidentifiedDisplayName = "Foil Skeleton Worker Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Skeleton Worker Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Damage against medium monsters +30%",
+			"ATK +12",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74093] = {
+		unidentifiedDisplayName = "Foil Obeaune Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Obeaune Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Enables Cure",
+			"Resistance to Silence and Blind +60%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Accessory^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74094] = {
+		unidentifiedDisplayName = "Foil Archer Skeleton Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Archer Skeleton Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Ranged physical damage +30%",
+			"HIT +18",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74095] = {
+		unidentifiedDisplayName = "Foil Marse Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Marse Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Damage taken from Water attacks -48%",
+			"FLEE +18",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Garment^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74096] = {
+		unidentifiedDisplayName = "Foil Zenorc Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Zenorc Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"ATK +30",
+			"18% chance to Poison the target on attack",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74097] = {
+		unidentifiedDisplayName = "Foil Matyr Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Matyr Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Max HP +18%",
+			"AGI +5",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Footgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74098] = {
+		unidentifiedDisplayName = "Foil Dokebi Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Dokebi Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Armor becomes Wind element",
+			"DEF +5",
+			"Max HP +12%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74099] = {
+		unidentifiedDisplayName = "Foil Pasana Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Pasana Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Armor becomes Fire element",
+			"DEF +5",
+			"Max HP +12%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74100] = {
+		unidentifiedDisplayName = "Foil Sohee Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Sohee Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Max SP +30%",
+			"Natural SP recovery +60%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Footgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74101] = {
+		unidentifiedDisplayName = "Foil Sandman Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Sandman Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Armor becomes Earth element",
+			"DEF +5",
+			"Max HP +12%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74102] = {
+		unidentifiedDisplayName = "Foil Whisper Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Whisper Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"FLEE +36",
+			"Perfect Dodge +4",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Garment^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74103] = {
+		unidentifiedDisplayName = "Foil Horong Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Horong Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Enables Sight",
+			"9.6% chance to cast Fire Bolt level 5 on attack",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Accessory^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74104] = {
+		unidentifiedDisplayName = "Foil Requiem Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Requiem Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"ATK +24",
+			"18% chance to Confuse the target on attack",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74105] = {
+		unidentifiedDisplayName = "Foil Marc Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Marc Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Immune to Freeze",
+			"Damage taken from Water attacks -18%",
+			"Max HP +6%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74106] = {
+		unidentifiedDisplayName = "Foil Mummy Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Mummy Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"HIT +30",
+			"ATK +18",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74107] = {
+		unidentifiedDisplayName = "Foil Verit Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Verit Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Max HP +14%",
+			"Max SP +14%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Footgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74108] = {
+		unidentifiedDisplayName = "Foil Myst Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Myst Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Damage taken from Poison attacks -48%",
+			"FLEE +18",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Garment^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74109] = {
+		unidentifiedDisplayName = "Foil Jakk Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Jakk Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Damage taken from Fire attacks -48%",
+			"FLEE +18",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Garment^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74110] = {
+		unidentifiedDisplayName = "Foil Ghoul Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Ghoul Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Resistance to Poison +72%",
+			"DEF +4",
+			"Max HP +6%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Headgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74111] = {
+		unidentifiedDisplayName = "Foil Strouf Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Strouf Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Damage against Demon monsters +36%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74112] = {
+		unidentifiedDisplayName = "Foil Marduk Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Marduk Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Immune to Silence",
+			"INT +4",
+			"MDEF +4",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Headgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74113] = {
+		unidentifiedDisplayName = "Foil Marionette Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Marionette Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Damage taken from Ghost attacks -48%",
+			"FLEE +18",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Garment^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74114] = {
+		unidentifiedDisplayName = "Foil Argiope Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Argiope Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Armor becomes Poison element",
+			"DEF +5",
+			"Max HP +12%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74115] = {
+		unidentifiedDisplayName = "Foil Hunter Fly Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Hunter Fly Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"9.6% chance to drain 18% of damage dealt as HP",
+			"ATK +12",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74116] = {
+		unidentifiedDisplayName = "Foil Isis Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Isis Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Damage taken from Shadow attacks -48%",
+			"FLEE +18",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Garment^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74117] = {
+		unidentifiedDisplayName = "Foil Sidewinder Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Sidewinder Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"12% chance to attack twice, with any weapon",
+			"ATK +12",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74118] = {
+		unidentifiedDisplayName = "Foil Earth Petite Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Earth Petite Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Damage against Dragon monsters +36%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74119] = {
+		unidentifiedDisplayName = "Foil Bathory Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Bathory Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Armor becomes Shadow element",
+			"DEF +5",
+			"Max HP +12%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74120] = {
+		unidentifiedDisplayName = "Foil Sky Petite Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Sky Petite Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Damage taken from Dragon monsters -42%",
+			"Max HP +360",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Shield^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74121] = {
+		unidentifiedDisplayName = "Foil Phreeoni Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Phreeoni Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"HIT +120",
+			"Critical +12",
+			"ATK +24",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74122] = {
+		unidentifiedDisplayName = "Foil Deviruchi Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Deviruchi Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"STR +5",
+			"Immune to Blind",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Headgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74123] = {
+		unidentifiedDisplayName = "Foil Eddga Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Eddga Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Never flinches when hit, as with Endure",
+			"Max HP +12%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Footgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74124] = {
+		unidentifiedDisplayName = "Foil Medusa Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Medusa Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Damage taken from Demon monsters -24%",
+			"Immune to Stone Curse",
+			"MDEF +6",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Shield^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74125] = {
+		unidentifiedDisplayName = "Foil Deviace Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Deviace Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Damage against Demi-Human, Brute, Plant and Insect monsters and against players +14%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74126] = {
+		unidentifiedDisplayName = "Foil Minorous Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Minorous Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Damage against large monsters +30%",
+			"ATK +12",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74127] = {
+		unidentifiedDisplayName = "Foil Nightmare Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Nightmare Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"AGI +5",
+			"Immune to Sleep",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Headgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74128] = {
+		unidentifiedDisplayName = "Foil Golden Thief Bug Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Golden Thief Bug Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Immune to magic, including healing and support",
+			"DEF +6",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Shield^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74129] = {
+		unidentifiedDisplayName = "Foil Bapho Jr. Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Bapho Jr. Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"AGI +8",
+			"Critical +6",
+			"FLEE +12",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Garment^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74131] = {
+		unidentifiedDisplayName = "Foil Moonlight Flower Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Moonlight Flower Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Movement speed +30%",
+			"AGI +9",
+			"FLEE +24",
+			"When hit, 6% chance to cast Increase AGI level 10 on yourself",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Footgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74132] = {
+		unidentifiedDisplayName = "Foil Mistress Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Mistress Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Skills need no gemstones",
+			"INT +4",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Headgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74133] = {
+		unidentifiedDisplayName = "Foil Raydric Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Raydric Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Damage taken from Neutral attacks -36%",
+			"FLEE +12",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Garment^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74134] = {
+		unidentifiedDisplayName = "Foil Dracula Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Dracula Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"18% chance to drain 12% of damage dealt as SP",
+			"18% chance to drain 6% of damage dealt as HP",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74135] = {
+		unidentifiedDisplayName = "Foil Orc Lord Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Orc Lord Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Reflects 48% of melee physical damage taken",
+			"DEF +6",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74136] = {
+		unidentifiedDisplayName = "Foil Khalitzburg Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Khalitzburg Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Damage taken from Demon monsters -42%",
+			"Max HP +6%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Shield^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74137] = {
+		unidentifiedDisplayName = "Foil Drake Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Drake Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Full damage against monsters of every size",
+			"ATK +12%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74138] = {
+		unidentifiedDisplayName = "Foil Anubis Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Anubis Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Damage taken from Angel monsters -42%",
+			"Max HP +360",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Shield^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74139] = {
+		unidentifiedDisplayName = "Foil Joker Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Joker Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Enables Steal level 10",
+			"LUK +4",
+			"DEX +3",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Accessory^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74140] = {
+		unidentifiedDisplayName = "Foil Abysmal Knight Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Abysmal Knight Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Damage against boss monsters +36%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74141] = {
+		unidentifiedDisplayName = "Foil Evil Druid Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Evil Druid Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Armor becomes Undead element",
+			"INT +4",
+			"DEF +5",
+			"Max HP +12%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74142] = {
+		unidentifiedDisplayName = "Foil Doppelganger Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Doppelganger Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"ASPD +24%",
+			"12% chance to attack twice, with any weapon",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74143] = {
+		unidentifiedDisplayName = "Foil Orc Hero Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Orc Hero Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"VIT +7",
+			"Immune to Stun",
+			"Max HP +12%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Headgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74144] = {
+		unidentifiedDisplayName = "Foil Osiris Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Osiris Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Respawn with full HP and SP",
+			"Max HP +12%",
+			"VIT +5",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Accessory^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74145] = {
+		unidentifiedDisplayName = "Foil Berzebub Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Berzebub Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Cast time -48%",
+			"MATK +6%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Accessory^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74146] = {
+		unidentifiedDisplayName = "Foil Maya Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Maya Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"60% chance to reflect single-target spells back at the caster",
+			"MDEF +12",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Shield^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74147] = {
+		unidentifiedDisplayName = "Foil Baphomet Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Baphomet Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Normal attacks also hit every enemy around the target",
+			"ATK +12%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74148] = {
+		unidentifiedDisplayName = "Foil Pharaoh Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Pharaoh Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"SP costs -42%",
+			"INT +4",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Headgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74149] = {
+		unidentifiedDisplayName = "Foil Gargoyle Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Gargoyle Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"DEX +5",
+			"AGI +4",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Accessory^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74150] = {
+		unidentifiedDisplayName = "Foil Goat Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Goat Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"DEF +6",
+			"MDEF +7",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74151] = {
+		unidentifiedDisplayName = "Foil Gajomart Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Gajomart Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Experience from Plant monsters +18%",
+			"INT +4",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Footgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74152] = {
+		unidentifiedDisplayName = "Foil Galapago Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Galapago Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Potions and food heal 24% more",
+			"VIT +4",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Accessory^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74153] = {
+		unidentifiedDisplayName = "Foil Crab Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Crab Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"ATK +30",
+			"Damage against Fish monsters +18%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74154] = {
+		unidentifiedDisplayName = "Foil Dumpling Child Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Dumpling Child Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Potions and food heal 30% more",
+			"VIT +3",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Accessory^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74155] = {
+		unidentifiedDisplayName = "Foil Goblin Leader Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Goblin Leader Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"ATK +6%",
+			"ATK +24",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74156] = {
+		unidentifiedDisplayName = "Foil Goblin Steamrider Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Goblin Steamrider Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Critical damage +18%",
+			"ASPD +9%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74157] = {
+		unidentifiedDisplayName = "Foil Goblin Archer Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Goblin Archer Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Critical +12",
+			"Critical damage +18%",
+			"Ranged physical damage +12%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74158] = {
+		unidentifiedDisplayName = "Foil Sky Deleter Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Sky Deleter Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Gain 180 HP for each monster you kill",
+			"Max HP +6%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74159] = {
+		unidentifiedDisplayName = "Foil Nine Tail Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Nine Tail Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"AGI +6",
+			"FLEE +18",
+			"At refine +9 or higher: FLEE +24 more",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Garment^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74160] = {
+		unidentifiedDisplayName = "Foil Firelock Soldier Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Firelock Soldier Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"STR +5",
+			"Max HP +12%",
+			"Max SP +12%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Footgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74161] = {
+		unidentifiedDisplayName = "Foil Grand Peco Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Grand Peco Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"When hit, 12% chance to cast Gloria level 5 on yourself",
+			"LUK +4",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Headgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74162] = {
+		unidentifiedDisplayName = "Foil Grizzly Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Grizzly Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"When hit, 18% chance to Blind the attacker",
+			"Max HP +12%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74163] = {
+		unidentifiedDisplayName = "Foil Gryphon Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Gryphon Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Critical +18",
+			"FLEE +12",
+			"12% chance to cast Bowling Bash level 5 on attack",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74164] = {
+		unidentifiedDisplayName = "Foil Gullinbursti Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Gullinbursti Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Experience from Fish monsters +18%",
+			"STR +4",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Footgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74165] = {
+		unidentifiedDisplayName = "Foil Gig Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Gig Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"ATK +24",
+			"12% chance to cast Fire Bolt level 5 on attack",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74166] = {
+		unidentifiedDisplayName = "Foil Nightmare Terror Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Nightmare Terror Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"When hit, 18% chance to put the attacker to Sleep",
+			"Immune to Sleep",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74167] = {
+		unidentifiedDisplayName = "Foil Nereid Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Nereid Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"MATK +6%",
+			"Gain 12 SP for each monster you kill",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74168] = {
+		unidentifiedDisplayName = "Foil Dark Lord Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Dark Lord Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"When hit, 12% chance to cast Meteor Storm level 10",
+			"INT +6",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Footgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74169] = {
+		unidentifiedDisplayName = "Foil Dark Illusion Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Dark Illusion Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Cast time -18%",
+			"MATK +6%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Headgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74170] = {
+		unidentifiedDisplayName = "Foil Dark Frame Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Dark Frame Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"When hit, 18% chance to Stone Curse the attacker",
+			"DEF +4",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74171] = {
+		unidentifiedDisplayName = "Foil Dark Priest Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Dark Priest Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"12% chance to cast Soul Strike level 10 on attack",
+			"12% chance to Curse the target on attack",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74172] = {
+		unidentifiedDisplayName = "Foil The Paper Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil The Paper Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Critical damage +36%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74173] = {
+		unidentifiedDisplayName = "Foil Demon Pungus Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Demon Pungus Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"When hit, 18% chance to put the attacker to Sleep",
+			"DEF +4",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74174] = {
+		unidentifiedDisplayName = "Foil Deviling Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Deviling Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Damage taken from Neutral attacks -48%",
+			"FLEE +18",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Garment^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74175] = {
+		unidentifiedDisplayName = "Foil Poisonous Toad Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Poisonous Toad Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"12% chance to Poison the target on attack",
+			"12% chance to cast Envenom level 10 on attack",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Accessory^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74176] = {
+		unidentifiedDisplayName = "Foil Dullahan Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Dullahan Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Critical damage +30%",
+			"Critical +6",
+			"ATK +18",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74177] = {
+		unidentifiedDisplayName = "Foil Dryad Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Dryad Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Damage taken from Earth attacks -24%",
+			"VIT +4",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Headgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74178] = {
+		unidentifiedDisplayName = "Foil Dragon Tail Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Dragon Tail Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"AGI +5",
+			"FLEE +18",
+			"Double Strafe and Arrow Shower damage +30%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Garment^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74179] = {
+		unidentifiedDisplayName = "Foil Dragon Fly Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Dragon Fly Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"AGI +9",
+			"ASPD +9%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Garment^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74180] = {
+		unidentifiedDisplayName = "Foil Driller Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Driller Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"ATK +36",
+			"Gain 6 SP for each monster you kill",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74181] = {
+		unidentifiedDisplayName = "Foil Disguise Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Disguise Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"When hit, 18% chance to Curse the attacker",
+			"Max HP +6%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74182] = {
+		unidentifiedDisplayName = "Foil Diabolic Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Diabolic Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"ATK +48",
+			"12% chance to Curse the target on attack",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74183] = {
+		unidentifiedDisplayName = "Foil Vagabond Wolf Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Vagabond Wolf Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"STR +9",
+			"Damage against Brute monsters +30%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Garment^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74184] = {
+		unidentifiedDisplayName = "Foil Lava Golem Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Lava Golem Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"ATK +36",
+			"Damage against Formless monsters +24%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74185] = {
+		unidentifiedDisplayName = "Foil Rideword Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Rideword Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"INT +6",
+			"MDEF +4",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Headgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74186] = {
+		unidentifiedDisplayName = "Foil Raggler Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Raggler Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"STR +5",
+			"VIT +5",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Footgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74187] = {
+		unidentifiedDisplayName = "Foil Raydric Archer Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Raydric Archer Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"DEX +5",
+			"Ranged physical damage +9%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Accessory^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74188] = {
+		unidentifiedDisplayName = "Foil Leib Olmai Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Leib Olmai Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Damage taken from Fire attacks -24%",
+			"STR +4",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Headgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74189] = {
+		unidentifiedDisplayName = "Foil Wraith Dead Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Wraith Dead Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"When hit, 18% chance to Curse the attacker",
+			"Max HP +12%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74190] = {
+		unidentifiedDisplayName = "Foil Wraith Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Wraith Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"9.6% chance to drain 6% of damage dealt as HP",
+			"6% chance to drain 4% of damage dealt as SP",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Accessory^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74191] = {
+		unidentifiedDisplayName = "Foil Loli Ruri Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Loli Ruri Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"When hit, 12% chance to cast Heal level 10 on yourself",
+			"Max HP +12%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74192] = {
+		unidentifiedDisplayName = "Foil Rotar Zairo Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Rotar Zairo Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Critical damage +24%",
+			"Critical +9",
+			"ASPD +6%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74193] = {
+		unidentifiedDisplayName = "Foil Lude Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Lude Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"FLEE +12",
+			"When hit, 6% chance to cast Endure level 10 on yourself",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Accessory^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74194] = {
+		unidentifiedDisplayName = "Foil Rybio Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Rybio Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"When hit, 18% chance to Stun the attacker",
+			"DEX +4",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74195] = {
+		unidentifiedDisplayName = "Foil Leaf Cat Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Leaf Cat Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Damage taken from Water attacks -24%",
+			"AGI +4",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Headgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74196] = {
+		unidentifiedDisplayName = "Foil Marin Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Marin Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"LUK +5",
+			"Max HP +600",
+			"Resistance to Freeze +60%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Accessory^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74197] = {
+		unidentifiedDisplayName = "Foil Mastering Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Mastering Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"LUK +9",
+			"Perfect Dodge +9",
+			"FLEE +18",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Garment^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74198] = {
+		unidentifiedDisplayName = "Foil Maya Purple Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Maya Purple Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"See hidden enemies",
+			"DEX +5",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Headgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74199] = {
+		unidentifiedDisplayName = "Foil Merman Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Merman Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Natural HP and SP recovery +60%",
+			"Max HP +6%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Footgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74200] = {
+		unidentifiedDisplayName = "Foil Megalith Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Megalith Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"MDEF +9",
+			"DEF +6",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Footgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74201] = {
+		unidentifiedDisplayName = "Foil Majoruros Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Majoruros Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"When hit, 18% chance to Stun the attacker",
+			"STR +5",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74202] = {
+		unidentifiedDisplayName = "Foil Mao Guai Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Mao Guai Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Damage against Ghost monsters +36%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74203] = {
+		unidentifiedDisplayName = "Foil Mutant Dragonoid Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Mutant Dragonoid Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"ATK +36",
+			"18% chance to cast Fire Ball level 10 on attack",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74204] = {
+		unidentifiedDisplayName = "Foil Mini Demon Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Mini Demon Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Experience from Brute monsters +18%",
+			"AGI +4",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Footgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74205] = {
+		unidentifiedDisplayName = "Foil Mimic Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Mimic Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Monsters drop an Old Blue Box 0.6% of the time",
+			"LUK +4",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Accessory^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74206] = {
+		unidentifiedDisplayName = "Foil Myst Case Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Myst Case Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"LUK +5",
+			"Monsters drop a Gift Box 1.2% of the time",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Headgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74207] = {
+		unidentifiedDisplayName = "Foil Mysteltainn Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Mysteltainn Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Damage taken from small monsters -42%",
+			"DEF +5",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Shield^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74208] = {
+		unidentifiedDisplayName = "Foil Miyabi Doll Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Miyabi Doll Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Max SP +18%",
+			"Frost Diver damage +30%",
+			"Cast time -6%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Footgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74209] = {
+		unidentifiedDisplayName = "Foil Violy Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Violy Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"12% chance to cast Frost Joker level 5 on attack",
+			"DEX +4",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Accessory^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74210] = {
+		unidentifiedDisplayName = "Foil Wanderer Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Wanderer Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"AGI +6",
+			"FLEE +24",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Garment^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74211] = {
+		unidentifiedDisplayName = "Foil Vocal Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Vocal Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"MDEF +9",
+			"Max SP +180",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Garment^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74212] = {
+		unidentifiedDisplayName = "Foil Bongun Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Bongun Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"STR +4",
+			"9.6% chance to cast Bash level 10 on attack",
+			"Bash pushes the target back 5 cells",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Accessory^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74213] = {
+		unidentifiedDisplayName = "Foil Brilight Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Brilight Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"When hit, 18% chance to Silence the attacker",
+			"MDEF +4",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74214] = {
+		unidentifiedDisplayName = "Foil Bloody Murderer Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Bloody Murderer Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Critical damage +36%",
+			"12% chance to make the target Bleed on attack",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74215] = {
+		unidentifiedDisplayName = "Foil Blazer Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Blazer Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"INT +3",
+			"9.6% chance to cast Fire Ball level 5 on attack",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Accessory^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74216] = {
+		unidentifiedDisplayName = "Foil Sasquatch Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Sasquatch Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"When hit, 18% chance to Freeze the attacker",
+			"Max HP +600",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74217] = {
+		unidentifiedDisplayName = "Foil Enchanted Peach Tree Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Enchanted Peach Tree Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"12% chance to cast Heal level 10 on yourself on attack",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Shield^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74218] = {
+		unidentifiedDisplayName = "Foil Succubus Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Succubus Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Max HP +1800",
+			"12% chance to drain 6% of damage dealt as HP",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74219] = {
+		unidentifiedDisplayName = "Foil Sage Worm Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Sage Worm Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"INT +5",
+			"Cast time -6%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Accessory^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74220] = {
+		unidentifiedDisplayName = "Foil Solider Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Solider Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"DEF +7",
+			"MDEF +7",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74221] = {
+		unidentifiedDisplayName = "Foil Skeleton General Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Skeleton General Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Experience from Insect monsters +18%",
+			"DEX +4",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Footgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74222] = {
+		unidentifiedDisplayName = "Foil Skeleton Prisoner Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Skeleton Prisoner Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"When hit, 18% chance to put the attacker to Sleep",
+			"Max HP +600",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74223] = {
+		unidentifiedDisplayName = "Foil Stalactic Golem Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Stalactic Golem Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Resistance to Stun +72%",
+			"DEF +5",
+			"VIT +3",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Headgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74224] = {
+		unidentifiedDisplayName = "Foil Stem Worm Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Stem Worm Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"STR +4",
+			"DEX +4",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Accessory^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74225] = {
+		unidentifiedDisplayName = "Foil Stone Shooter Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Stone Shooter Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"ATK +24",
+			"HIT +24",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74226] = {
+		unidentifiedDisplayName = "Foil Sting Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Sting Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"DEF +6",
+			"MDEF +6",
+			"Max HP +6%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Shield^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74227] = {
+		unidentifiedDisplayName = "Foil Spring Rabbit Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Spring Rabbit Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"AGI +4",
+			"Potions and food heal 18% more",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Accessory^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74228] = {
+		unidentifiedDisplayName = "Foil Sleeper Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Sleeper Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"INT +5",
+			"Damage taken from Earth attacks -18%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Accessory^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74229] = {
+		unidentifiedDisplayName = "Foil Tower Keeper Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Tower Keeper Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"INT +4",
+			"Cast time -12%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Headgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74230] = {
+		unidentifiedDisplayName = "Foil Shinobi Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Shinobi Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"AGI +6",
+			"Perfect Dodge +4",
+			"When hit, 6% chance to cast Cloaking level 10 on yourself",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Accessory^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74231] = {
+		unidentifiedDisplayName = "Foil Mi Gao Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Mi Gao Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Max HP +14%",
+			"DEF +4",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Shield^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74232] = {
+		unidentifiedDisplayName = "Foil Hermit Plant Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Hermit Plant Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Potions and food heal 24% more",
+			"Natural HP recovery +36%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Accessory^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74233] = {
+		unidentifiedDisplayName = "Foil Baby Leopard Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Baby Leopard Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"LUK +8",
+			"Critical +6",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74234] = {
+		unidentifiedDisplayName = "Foil Anolian Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Anolian Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"When hit, 12% chance to cast Improve Concentration level 10 on yourself",
+			"DEX +4",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74235] = {
+		unidentifiedDisplayName = "Foil Christmas Cookie Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Christmas Cookie Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Max HP +600",
+			"Max SP +120",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Footgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74236] = {
+		unidentifiedDisplayName = "Foil Amon Ra Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Amon Ra Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"All stats +5",
+			"When hit, 12% chance to cast Kyrie Eleison level 10 on yourself",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Footgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74237] = {
+		unidentifiedDisplayName = "Foil Owl Duke Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Owl Duke Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"6% chance on attack to cast Impositio Manus level 5 on yourself",
+			"STR +4",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Accessory^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74238] = {
+		unidentifiedDisplayName = "Foil Owl Baron Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Owl Baron Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"12% chance to cast Lex Aeterna on attack",
+			"INT +4",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Accessory^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74239] = {
+		unidentifiedDisplayName = "Foil Iron Fist Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Iron Fist Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Experience from Formless monsters +18%",
+			"VIT +4",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Footgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74240] = {
+		unidentifiedDisplayName = "Foil Arclouze Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Arclouze Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"DEF +5",
+			"MDEF +6",
+			"Max HP +6%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Shield^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74241] = {
+		unidentifiedDisplayName = "Foil Arc Angeling Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Arc Angeling Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Max HP +12%",
+			"Natural HP and SP recovery +120%",
+			"Healing skills heal 24% more",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Headgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74242] = {
+		unidentifiedDisplayName = "Foil Apocalipse Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Apocalipse Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"VIT +7",
+			"Max HP +1200",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74243] = {
+		unidentifiedDisplayName = "Foil Antonio Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Antonio Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Max HP +600",
+			"When hit, 12% chance to cast Heal level 5 on yourself",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74244] = {
+		unidentifiedDisplayName = "Foil Alarm Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Alarm Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Max HP +960",
+			"VIT +5",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Footgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74245] = {
+		unidentifiedDisplayName = "Foil Am Mut Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Am Mut Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Experience from Demi-Human monsters +18%",
+			"LUK +4",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Footgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74246] = {
+		unidentifiedDisplayName = "Foil Assaulter Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Assaulter Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Critical damage +30%",
+			"Critical +9",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74247] = {
+		unidentifiedDisplayName = "Foil Aster Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Aster Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"ATK +24",
+			"Critical +9",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74248] = {
+		unidentifiedDisplayName = "Foil Ancient Mummy Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Ancient Mummy Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"When hit, 12% chance to cast Signum Crucis level 10",
+			"Damage taken from Undead monsters -18%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Shield^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74249] = {
+		unidentifiedDisplayName = "Foil Ancient Worm Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Ancient Worm Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Experience from Demon monsters +18%",
+			"VIT +4",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Footgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74250] = {
+		unidentifiedDisplayName = "Foil Executioner Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Executioner Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Damage taken from large monsters -42%",
+			"DEF +5",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Shield^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74251] = {
+		unidentifiedDisplayName = "Foil Elder Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Elder Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"MATK +12%",
+			"INT +4",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74252] = {
+		unidentifiedDisplayName = "Foil Alligator Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Alligator Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Damage taken from ranged attacks, spells included, -18%",
+			"VIT +4",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Accessory^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74253] = {
+		unidentifiedDisplayName = "Foil Alice Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Alice Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Damage taken from boss monsters -48%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Shield^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74254] = {
+		unidentifiedDisplayName = "Foil Ogretooth Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Ogretooth Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Damage taken from medium monsters -42%",
+			"DEF +5",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Shield^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74255] = {
+		unidentifiedDisplayName = "Foil Orc Lady Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Orc Lady Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"ATK +24",
+			"Damage against Demi-Human and Brute monsters +18%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74256] = {
+		unidentifiedDisplayName = "Foil Orc Archer Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Orc Archer Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"HIT +18",
+			"Critical +6",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Accessory^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74257] = {
+		unidentifiedDisplayName = "Foil Wild Rose Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Wild Rose Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"AGI +6",
+			"Perfect Dodge +6",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Footgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74258] = {
+		unidentifiedDisplayName = "Foil Evil Nymph Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Evil Nymph Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"INT +6",
+			"Max SP +180",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Headgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74259] = {
+		unidentifiedDisplayName = "Foil Wooden Golem Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Wooden Golem Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"DEF +6",
+			"Natural HP recovery +72%",
+			"Max HP +6%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74260] = {
+		unidentifiedDisplayName = "Foil Wootan Shooter Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Wootan Shooter Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Resistance to Confusion +72%",
+			"DEF +4",
+			"HIT +9",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Headgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74261] = {
+		unidentifiedDisplayName = "Foil Wootan Fighter Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Wootan Fighter Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Resistance to Bleeding +72%",
+			"DEF +4",
+			"STR +4",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Headgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74262] = {
+		unidentifiedDisplayName = "Foil Cloud Hermit Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Cloud Hermit Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"INT +5",
+			"Natural SP recovery +36%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Accessory^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74263] = {
+		unidentifiedDisplayName = "Foil Samurai Spector Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Samurai Spector Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Ignores the DEF of normal monsters",
+			"ATK +12",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74264] = {
+		unidentifiedDisplayName = "Foil Wind Ghost Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Wind Ghost Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"12% chance to cast Jupitel Thunder level 5 on attack",
+			"INT +3",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Accessory^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74265] = {
+		unidentifiedDisplayName = "Foil Jing Guai Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Jing Guai Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"STR +4",
+			"ATK +4%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Accessory^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74266] = {
+		unidentifiedDisplayName = "Foil Eclipse Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Eclipse Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"VIT +9",
+			"Max HP +18%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Garment^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74267] = {
+		unidentifiedDisplayName = "Foil Explosion Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Explosion Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Experience from Dragon monsters +18%",
+			"STR +4",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Footgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74268] = {
+		unidentifiedDisplayName = "Foil Injustice Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Injustice Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"12% chance to cast Sonic Blow level 5 on attack",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74269] = {
+		unidentifiedDisplayName = "Foil Incubus Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Incubus Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Max SP +300",
+			"INT +4",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Headgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74270] = {
+		unidentifiedDisplayName = "Foil Giant Spider Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Giant Spider Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"When hit, 24% chance to Poison the attacker",
+			"DEF +4",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74271] = {
+		unidentifiedDisplayName = "Foil Giant Hornet Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Giant Hornet Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Damage taken from Wind attacks -24%",
+			"AGI +4",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Headgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74272] = {
+		unidentifiedDisplayName = "Foil Zhu Po Long Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Zhu Po Long Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"AGI +5",
+			"Critical +7",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Accessory^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74273] = {
+		unidentifiedDisplayName = "Foil Shell Fish Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Shell Fish Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"ATK +30",
+			"Damage against Water monsters +18%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74274] = {
+		unidentifiedDisplayName = "Foil Zombie Master Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Zombie Master Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"ATK +24",
+			"Gain 96 HP for each monster you kill",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74275] = {
+		unidentifiedDisplayName = "Foil Zombie Prisoner Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Zombie Prisoner Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Experience from Undead monsters +18%",
+			"Max HP +6%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Footgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74276] = {
+		unidentifiedDisplayName = "Foil Lord of the Dead Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Lord of the Dead Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"12% chance each to Stun, Curse, Silence, Poison and make the target Bleed with melee attacks",
+			"0.1% chance to drop a normal monster to 1 HP",
+			"ATK +6%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74277] = {
+		unidentifiedDisplayName = "Foil Zealotus Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Zealotus Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"LUK +6",
+			"Musical Strike and Slinging Arrow damage +48%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Shield^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74278] = {
+		unidentifiedDisplayName = "Foil Gibbet Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Gibbet Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"MDEF +7",
+			"Max HP +6%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Headgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74279] = {
+		unidentifiedDisplayName = "Foil Earth Deleter Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Earth Deleter Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Gain 18 SP for each monster you kill",
+			"Max SP +12%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74280] = {
+		unidentifiedDisplayName = "Foil Geographer Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Geographer Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"When hit, 12% chance to cast Heal level 7 on yourself",
+			"Max HP +6%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74281] = {
+		unidentifiedDisplayName = "Foil Zipper Bear Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Zipper Bear Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"ATK +54",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74282] = {
+		unidentifiedDisplayName = "Foil Tengu Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Tengu Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Monsters drop recovery items",
+			"STR +4",
+			"VIT +4",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Accessory^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74283] = {
+		unidentifiedDisplayName = "Foil Greatest General Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Greatest General Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"STR +3",
+			"6% chance on attack to gain ATK +18% for 10 seconds",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Accessory^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74284] = {
+		unidentifiedDisplayName = "Foil Chepet Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Chepet Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"12% chance to cast Heal level 5 on yourself on attack",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74285] = {
+		unidentifiedDisplayName = "Foil Choco Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Choco Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Perfect Dodge +9",
+			"FLEE +24",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Garment^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74286] = {
+		unidentifiedDisplayName = "Foil Karakasa Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Karakasa Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"When hit, 18% chance to Confuse the attacker",
+			"FLEE +12",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74287] = {
+		unidentifiedDisplayName = "Foil Kapha Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Kapha Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"MDEF +12",
+			"Damage taken from Water attacks -18%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Garment^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74288] = {
+		unidentifiedDisplayName = "Foil Carat Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Carat Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"INT +6",
+			"Max SP +180",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Headgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74289] = {
+		unidentifiedDisplayName = "Foil Caterpillar Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Caterpillar Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"ATK +36",
+			"Gain 12 SP for each monster you kill",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74290] = {
+		unidentifiedDisplayName = "Foil Cat O' Nine Tails Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Cat O' Nine Tails Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"MDEF +9",
+			"18% chance to reflect single-target spells back at the caster",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Footgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74291] = {
+		unidentifiedDisplayName = "Foil Kobold Leader Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Kobold Leader Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Critical +12",
+			"ATK +5%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74292] = {
+		unidentifiedDisplayName = "Foil Kobold Archer Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Kobold Archer Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Ranged physical damage +18%",
+			"DEX +5",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74293] = {
+		unidentifiedDisplayName = "Foil Cookie Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Cookie Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"LUK +6",
+			"Holy Light damage +36%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Accessory^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74294] = {
+		unidentifiedDisplayName = "Foil Quve Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Quve Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"DEX +3",
+			"When hit, 12% chance to cast Blessing level 10 on yourself",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Accessory^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74295] = {
+		unidentifiedDisplayName = "Foil Kraben Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Kraben Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"When hit, 18% chance to Blind the attacker",
+			"FLEE +12",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74296] = {
+		unidentifiedDisplayName = "Foil Cramp Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Cramp Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"10% chance to gain up to 1000 zeny for each monster you kill",
+			"LUK +3",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Headgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74297] = {
+		unidentifiedDisplayName = "Foil Cruiser Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Cruiser Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Critical damage +24%",
+			"Critical +12",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74298] = {
+		unidentifiedDisplayName = "Foil Creamy Fear Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Creamy Fear Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"When hit, 18% chance to Confuse the attacker",
+			"AGI +4",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74299] = {
+		unidentifiedDisplayName = "Foil Clock Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Clock Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"When hit, 12% chance to cast Auto Guard level 10 on yourself",
+			"Max HP +6%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74300] = {
+		unidentifiedDisplayName = "Foil Chimera Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Chimera Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"When hit, 30% chance to Poison the attacker",
+			"Immune to Poison",
+			"Max HP +12%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74301] = {
+		unidentifiedDisplayName = "Foil Killer Mantis Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Killer Mantis Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"When hit, 18% chance to make the attacker Bleed",
+			"STR +4",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74302] = {
+		unidentifiedDisplayName = "Foil Tao Gunka Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Tao Gunka Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Max HP +120%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74303] = {
+		unidentifiedDisplayName = "Foil Giant Whisper Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Giant Whisper Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"FLEE +30",
+			"With base STR 60 or more: ATK +60",
+			"With base VIT 60 or more: Max HP +12%",
+			"With base LUK 60 or more: Critical +12",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Garment^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74304] = {
+		unidentifiedDisplayName = "Foil Tamruan Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Tamruan Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"DEF +5",
+			"Shield Charge and Shield Boomerang damage +48%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Shield^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74305] = {
+		unidentifiedDisplayName = "Foil Turtle General Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Turtle General Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Damage against every monster and player +30%",
+			"12% chance to cast Magnum Break level 10 on attack",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74306] = {
+		unidentifiedDisplayName = "Foil Toad Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Toad Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"LUK +7",
+			"Perfect Dodge +12",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Garment^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74307] = {
+		unidentifiedDisplayName = "Foil Beetle King Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Beetle King Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"ATK +24",
+			"Heals 12 HP with each weapon hit",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74308] = {
+		unidentifiedDisplayName = "Foil Tri Joint Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Tri Joint Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"ATK +18",
+			"Gain 9 SP for each monster you kill",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74309] = {
+		unidentifiedDisplayName = "Foil Parasite Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Parasite Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Damage taken from Plant monsters -36%",
+			"DEF +5",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Shield^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74310] = {
+		unidentifiedDisplayName = "Foil Panzer Goblin Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Panzer Goblin Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Critical damage +24%",
+			"Critical +12",
+			"ATK +12",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74311] = {
+		unidentifiedDisplayName = "Foil Permeter Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Permeter Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Damage taken from Shadow and Undead attacks -30%",
+			"DEF +3",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Headgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74312] = {
+		unidentifiedDisplayName = "Foil Seal Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Seal Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"HIT +24",
+			"FLEE +12",
+			"Critical +6",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74313] = {
+		unidentifiedDisplayName = "Foil Punk Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Punk Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"AGI +5",
+			"When hit, 12% chance to cast Quagmire level 5 on the attacker",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Garment^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74314] = {
+		unidentifiedDisplayName = "Foil Penomena Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Penomena Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Damage taken from Formless monsters -42%",
+			"Max HP +360",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Shield^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74315] = {
+		unidentifiedDisplayName = "Foil Pest Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Pest Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"When hit, 18% chance to Stone Curse the attacker",
+			"INT +4",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74316] = {
+		unidentifiedDisplayName = "Foil False Angel Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil False Angel Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"MATK +9%",
+			"Gain 12 SP for each monster you kill",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74317] = {
+		unidentifiedDisplayName = "Foil Mobster Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Mobster Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Critical damage +30%",
+			"Critical +12",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74318] = {
+		unidentifiedDisplayName = "Foil Stormy Knight Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Stormy Knight Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"9.6% chance to cast Storm Gust level 10 on attack",
+			"24% chance to Freeze the target on attack",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74319] = {
+		unidentifiedDisplayName = "Foil Freezer Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Freezer Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Max HP +960",
+			"Bash damage +36%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Footgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74320] = {
+		unidentifiedDisplayName = "Foil Bloody Knight Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Bloody Knight Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"ATK +24",
+			"9.6% chance to cast Meteor Storm level 10 on attack",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74321] = {
+		unidentifiedDisplayName = "Foil Hylozoist Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Hylozoist Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"3.6% chance on attack to transform the target into another monster",
+			"LUK +4",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Accessory^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74322] = {
+		unidentifiedDisplayName = "Foil High Orc Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil High Orc Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Reflects 18% of melee physical damage taken",
+			"DEF +5",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Shield^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74323] = {
+		unidentifiedDisplayName = "Foil Hatii Babe Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Hatii Babe Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"ATK +24",
+			"12% chance to cast Frost Diver level 10 on attack",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74324] = {
+		unidentifiedDisplayName = "Foil Hatii Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Hatii Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"When hit, 60% chance to Freeze the attacker",
+			"Immune to Freeze",
+			"Damage taken from Water attacks -24%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74325] = {
+		unidentifiedDisplayName = "Foil Harpy Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Harpy Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Damage taken from Neutral attacks -24%",
+			"FLEE +18",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Garment^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74326] = {
+		unidentifiedDisplayName = "Foil Sea-Otter Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Sea-Otter Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"VIT +4",
+			"Damage taken from Water attacks -12%",
+			"Potions and food heal 12% more",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Accessory^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74327] = {
+		unidentifiedDisplayName = "Foil Bloody Butterfly Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Bloody Butterfly Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Casting is never interrupted",
+			"Fire Wall damage +48%",
+			"INT +3",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Accessory^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74328] = {
+		unidentifiedDisplayName = "Foil Yao Jun Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Yao Jun Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"FLEE +30",
+			"Critical +6",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Garment^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74329] = {
+		unidentifiedDisplayName = "Foil Phendark Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Phendark Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Gain 18 SP for each monster you kill",
+			"INT +4",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74330] = {
+		unidentifiedDisplayName = "Foil Evil Snake Lord Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Evil Snake Lord Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"INT +6",
+			"Immune to Blind and Curse",
+			"MDEF +6",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Headgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74331] = {
+		unidentifiedDisplayName = "Foil Heater Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Heater Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Critical +9",
+			"STR +3",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Accessory^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74332] = {
+		unidentifiedDisplayName = "Foil Waste Stove Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Waste Stove Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"ATK +30",
+			"INT +5",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74333] = {
+		unidentifiedDisplayName = "Foil Venomous Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Venomous Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"When hit, 24% chance to Poison the attacker",
+			"Immune to Poison",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74334] = {
+		unidentifiedDisplayName = "Foil Noxious Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Noxious Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Damage taken from ranged attacks, spells included, -24%",
+			"Damage taken from Neutral attacks -12%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Garment^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74335] = {
+		unidentifiedDisplayName = "Foil Pitman Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Pitman Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Earth Spike and Heaven's Drive damage +24%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74336] = {
+		unidentifiedDisplayName = "Foil Ungoliant Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Ungoliant Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Immune to Bleeding",
+			"Natural HP recovery +48%",
+			"VIT +4",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Headgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74337] = {
+		unidentifiedDisplayName = "Foil Porcellio Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Porcellio Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"ATK +48",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74338] = {
+		unidentifiedDisplayName = "Foil Obsidian Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Obsidian Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"VIT +1 for every 10 base DEX",
+			"DEF +4",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74339] = {
+		unidentifiedDisplayName = "Foil Mineral Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Mineral Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"DEF +9",
+			"Damage taken from melee attacks and close-range spells -12%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74340] = {
+		unidentifiedDisplayName = "Foil Teddy Bear Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Teddy Bear Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Damage taken from Undead monsters -42%",
+			"Max HP +360",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Shield^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74341] = {
+		unidentifiedDisplayName = "Foil Metaling Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Metaling Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"ATK +18",
+			"12% chance to cast Strip Armor level 5 on attack",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74342] = {
+		unidentifiedDisplayName = "Foil RSX-0806 Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil RSX-0806 Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"VIT +7",
+			"Armor is indestructible",
+			"Cannot be knocked back",
+			"Max HP +12%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74343] = {
+		unidentifiedDisplayName = "Foil Holden Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Holden Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"LUK +6",
+			"Perfect Dodge +4",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Headgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74344] = {
+		unidentifiedDisplayName = "Foil Anopheles Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Anopheles Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"AGI +4",
+			"12% chance to drain 4% of damage dealt as HP",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Accessory^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74345] = {
+		unidentifiedDisplayName = "Foil Hill Wind Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Hill Wind Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Thunderstorm, Jupitel Thunder and Lord of Vermilion damage +24%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74346] = {
+		unidentifiedDisplayName = "Foil Egnigem Cenia Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Egnigem Cenia Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"STR +1 for every 10 base INT",
+			"ATK +12",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74347] = {
+		unidentifiedDisplayName = "Foil Armeyer Dinze Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Armeyer Dinze Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"STR +5",
+			"Critical +6",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Accessory^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74348] = {
+		unidentifiedDisplayName = "Foil Wickebine Tres Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Wickebine Tres Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"12% chance to cast Strip Weapon level 5 on attack",
+			"AGI +4",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Accessory^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74349] = {
+		unidentifiedDisplayName = "Foil Errende Ebecee Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Errende Ebecee Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"When hit, 12% chance to cast Pneuma on yourself",
+			"Max HP +360",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Accessory^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74350] = {
+		unidentifiedDisplayName = "Foil Laurell Weinder Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Laurell Weinder Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Frost Nova and Storm Gust damage +30%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74351] = {
+		unidentifiedDisplayName = "Foil Kavach Icarus Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Kavach Icarus Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"FLEE +30",
+			"Perfect Dodge +6",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Garment^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74352] = {
+		unidentifiedDisplayName = "Foil General Egnigem Cenia Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil General Egnigem Cenia Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Max HP and Max SP +18%",
+			"Recover 240 HP and 24 SP every 5 seconds",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Footgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74353] = {
+		unidentifiedDisplayName = "Foil Remover Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Remover Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Max HP +1920",
+			"Natural HP recovery +36%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74354] = {
+		unidentifiedDisplayName = "Foil Gemini-S58 Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Gemini-S58 Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Resistance to Silence, Stun, Stone Curse and Sleep +60%",
+			"AGI +4",
+			"VIT +4",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Headgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74355] = {
+		unidentifiedDisplayName = "Foil Gremlin Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Gremlin Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"AGI +3",
+			"ASPD +6%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Accessory^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74356] = {
+		unidentifiedDisplayName = "Foil Beholder Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Beholder Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Enables Cast Cancel",
+			"Max SP +12%",
+			"Cast time -6%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Accessory^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74357] = {
+		unidentifiedDisplayName = "Foil Lord Knight Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Lord Knight Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Enables Frenzy",
+			"STR +6",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Headgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74358] = {
+		unidentifiedDisplayName = "Foil Seyren Windsor Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Seyren Windsor Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"STR +6",
+			"STR +1 more for each refine level",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Headgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74359] = {
+		unidentifiedDisplayName = "Foil Assassin Cross Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Assassin Cross Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Enables Cloaking level 10",
+			"AGI +7",
+			"Critical +12",
+			"Perfect Dodge +6",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Garment^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74360] = {
+		unidentifiedDisplayName = "Foil Eremes Guile Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Eremes Guile Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Critical +18",
+			"Critical damage +24%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74361] = {
+		unidentifiedDisplayName = "Foil MasterSmith Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil MasterSmith Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Weapon is indestructible",
+			"ATK +12%",
+			"ATK +24",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74362] = {
+		unidentifiedDisplayName = "Foil Howard Alt-Eisen Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Howard Alt-Eisen Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"HIT +48",
+			"ATK +36",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74363] = {
+		unidentifiedDisplayName = "Foil High Priest Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil High Priest Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"When hit, 12% chance to cast Assumptio level 5 on yourself",
+			"Max HP +12%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74364] = {
+		unidentifiedDisplayName = "Foil Margaretha Sorin Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Margaretha Sorin Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"INT +6",
+			"When hit by magic, 18% chance to cast Lex Divina level 5 on the attacker",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Headgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74365] = {
+		unidentifiedDisplayName = "Foil High Wizard Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil High Wizard Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Magic ignores normal monsters' MDEF",
+			"INT +4",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Headgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74366] = {
+		unidentifiedDisplayName = "Foil Kathryne Keyron Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Kathryne Keyron Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Cast time -6%, and -1% more for each refine level",
+			"MATK +6%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Headgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74367] = {
+		unidentifiedDisplayName = "Foil Sniper Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Sniper Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"12% chance to drain 24% of damage dealt as HP",
+			"Ranged physical damage +12%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74368] = {
+		unidentifiedDisplayName = "Foil Cecil Damon Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Cecil Damon Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"ASPD +12%",
+			"Ranged physical damage +18%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74369] = {
+		unidentifiedDisplayName = "Foil Venatu Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Venatu Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"LUK +1 for every 10 base AGI",
+			"AGI +4",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74370] = {
+		unidentifiedDisplayName = "Foil Dimik Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Dimik Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"VIT +5",
+			"VIT +1 more for each refine level",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74371] = {
+		unidentifiedDisplayName = "Foil Archdam Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Archdam Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"ATK +48",
+			"DEF +6",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74372] = {
+		unidentifiedDisplayName = "Foil White Lady Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil White Lady Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Healing skills heal 48% more",
+			"INT +4",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Headgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74373] = {
+		unidentifiedDisplayName = "Foil Green Maiden Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Green Maiden Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"LUK +5",
+			"Critical +6",
+			"LUK and Critical +1 more for each refine level",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Garment^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74374] = {
+		unidentifiedDisplayName = "Foil Vesper Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Vesper Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"DEX +6",
+			"Magic ignores 60% of boss monsters' MDEF and 24% of normal monsters'",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Headgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74375] = {
+		unidentifiedDisplayName = "Foil Orc Baby Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Orc Baby Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Damage taken from Neutral attacks -18%",
+			"FLEE +24",
+			"At refine +9 or higher: Neutral damage taken -24% and FLEE +30 instead",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Garment^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74376] = {
+		unidentifiedDisplayName = "Foil Lady Tanee Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Lady Tanee Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Max SP +60%",
+			"Potions and food heal 36% more",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Footgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74377] = {
+		unidentifiedDisplayName = "Foil Grove Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Grove Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"VIT +5",
+			"Natural HP recovery +36%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Accessory^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74378] = {
+		unidentifiedDisplayName = "Foil Gold Acidus Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Gold Acidus Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Max HP and Max SP +14%",
+			"Natural HP and SP recovery +36%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Footgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74379] = {
+		unidentifiedDisplayName = "Foil Blue Acidus Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Blue Acidus Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Max SP +14%",
+			"Natural SP recovery +36%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Headgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74380] = {
+		unidentifiedDisplayName = "Foil Red Ferus Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Red Ferus Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Fire Pillar and Meteor Storm damage +30%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74381] = {
+		unidentifiedDisplayName = "Foil Green Ferus Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Green Ferus Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"VIT +6",
+			"Max HP +18%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Footgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74382] = {
+		unidentifiedDisplayName = "Foil Yellow Novus Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Yellow Novus Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Max HP +1800",
+			"Natural HP recovery +48%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74383] = {
+		unidentifiedDisplayName = "Foil Red Novus Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Red Novus Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Max HP +12%",
+			"Damage taken from Fire attacks -18%",
+			"Damage taken from Dragon monsters -18%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74384] = {
+		unidentifiedDisplayName = "Foil Hydrolancer Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Hydrolancer Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"12% chance to cast Spell Breaker on attack",
+			"All stats +3",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Accessory^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74385] = {
+		unidentifiedDisplayName = "Foil Dragon Egg Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Dragon Egg Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"VIT +5",
+			"Max HP +6%",
+			"DEF +3",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Accessory^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74386] = {
+		unidentifiedDisplayName = "Foil Detardeurus Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Detardeurus Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Immune to Freeze",
+			"When hit by magic, 12% chance to cast Land Protector level 5",
+			"MDEF +12",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74387] = {
+		unidentifiedDisplayName = "Foil Ancient Mimic Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Ancient Mimic Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"AGI +1 for every 10 base LUK",
+			"LUK +4",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74388] = {
+		unidentifiedDisplayName = "Foil Death Word Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Death Word Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Napalm Beat, Soul Strike and Napalm Vulcan damage +30%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74389] = {
+		unidentifiedDisplayName = "Foil Plasma Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Plasma Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"MATK +6%",
+			"9.6% chance to cast Soul Strike level 5 on attack",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Accessory^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74390] = {
+		unidentifiedDisplayName = "Foil Breeze Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Breeze Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"ATK +30",
+			"18% chance to make the target Bleed on attack",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74391] = {
+		unidentifiedDisplayName = "Foil Baroness of Retribution Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Baroness of Retribution Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"ATK +6%",
+			"MATK +6%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Accessory^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74392] = {
+		unidentifiedDisplayName = "Foil Dame of Sentinel Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Dame of Sentinel Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"DEX +1 for every 10 base VIT",
+			"VIT +4",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74393] = {
+		unidentifiedDisplayName = "Foil Mistress of Shelter Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Mistress of Shelter Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"INT +1 for every 10 base STR",
+			"MATK +6%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74394] = {
+		unidentifiedDisplayName = "Foil Lady Solace Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Lady Solace Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"9.6% chance to cast Grand Cross level 5 on attack (it costs 20% of your HP, as usual)",
+			"INT +4",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74395] = {
+		unidentifiedDisplayName = "Foil Maero of Thanatos Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Maero of Thanatos Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"ATK +36",
+			"12% chance to cast Decrease AGI level 10 on attack",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74396] = {
+		unidentifiedDisplayName = "Foil Odium of Thanatos Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Odium of Thanatos Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"AGI +6",
+			"AGI +1 more for each refine level",
+			"FLEE +12",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Footgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74397] = {
+		unidentifiedDisplayName = "Foil Despero of Thanatos Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Despero of Thanatos Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"INT +6",
+			"INT +1 more for each refine level",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Shield^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74398] = {
+		unidentifiedDisplayName = "Foil Dolor of Thanatos Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Dolor of Thanatos Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Magic damage against Angel monsters +36%",
+			"MATK +9%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74399] = {
+		unidentifiedDisplayName = "Foil Memory of Thanatos Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Memory of Thanatos Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Deals more damage the higher the target's DEF",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74400] = {
+		unidentifiedDisplayName = "Foil Aliza Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Aliza Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"When hit, 12% chance to cast Charming Wink on the attacker",
+			"LUK +4",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74401] = {
+		unidentifiedDisplayName = "Foil Alicel Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Alicel Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"FLEE +24",
+			"DEF +4",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74402] = {
+		unidentifiedDisplayName = "Foil Aliot Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Aliot Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"All stats +3",
+			"Max HP +6%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Garment^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74403] = {
+		unidentifiedDisplayName = "Foil Kiel-D-01 Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Kiel-D-01 Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"After-cast delay -42%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Headgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74404] = {
+		unidentifiedDisplayName = "Foil Skogul Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Skogul Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"When hit, 24% chance to make the attacker Bleed",
+			"AGI +4",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74405] = {
+		unidentifiedDisplayName = "Foil Frus Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Frus Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"12% chance, plus 2% for each refine level, to reflect single-target spells back at the caster",
+			"MDEF +4",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74406] = {
+		unidentifiedDisplayName = "Foil Skeggiold Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Skeggiold Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Magic damage against Demon monsters +36%",
+			"MATK +6%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74407] = {
+		unidentifiedDisplayName = "Foil Randgris Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Randgris Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Weapon is indestructible",
+			"Damage against every monster and player +24%",
+			"6% chance to cast Dispell on attack",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74408] = {
+		unidentifiedDisplayName = "Foil Gloom Under Night Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Gloom Under Night Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Damage against Holy and Shadow monsters +48%",
+			"Damage against Angel and Demon monsters +48%",
+			"Max HP +12%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74409] = {
+		unidentifiedDisplayName = "Foil Agav Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Agav Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"MATK +12%",
+			"Max SP +120",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74410] = {
+		unidentifiedDisplayName = "Foil Echio Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Echio Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"ATK +48",
+			"Max HP +600",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74411] = {
+		unidentifiedDisplayName = "Foil Vanberk Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Vanberk Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"STR +5",
+			"3.6% chance on attack to gain Critical +120 for 5 seconds",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Headgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74412] = {
+		unidentifiedDisplayName = "Foil Isilla Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Isilla Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"INT +5",
+			"12% chance on magic attacks to gain cast time -60% and FLEE +36 for 5 seconds",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Headgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74413] = {
+		unidentifiedDisplayName = "Foil Hodremlin Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Hodremlin Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Damage taken from monsters of every size -18%",
+			"When hit, 6% chance to gain Perfect Dodge +36 for 10 seconds",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Shield^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74414] = {
+		unidentifiedDisplayName = "Foil Seeker Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Seeker Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Enables Stone Curse level 5",
+			"Immune to Stone Curse",
+			"MDEF +12",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Shield^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74415] = {
+		unidentifiedDisplayName = "Foil Snowier Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Snowier Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"INT +4",
+			"9.6% chance to cast Frost Diver level 5 on attack",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Accessory^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74416] = {
+		unidentifiedDisplayName = "Foil Siroma Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Siroma Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Cold Bolt damage +60%",
+			"Cold Bolt cast time -60%",
+			"INT +3",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Accessory^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74417] = {
+		unidentifiedDisplayName = "Foil Ice Titan Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Ice Titan Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"VIT +6",
+			"When hit, 6% chance to gain DEF +24 for 10 seconds",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Footgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74418] = {
+		unidentifiedDisplayName = "Foil Gazeti Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Gazeti Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"12% chance to cast Cold Bolt level 5 on attack",
+			"INT +3",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Accessory^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74419] = {
+		unidentifiedDisplayName = "Foil Ktullanux Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Ktullanux Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Damage against Fire monsters +60%",
+			"When hit, 6% chance to cast Frost Nova level 10",
+			"Immune to Freeze",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74420] = {
+		unidentifiedDisplayName = "Foil Muscipular Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Muscipular Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"When hit, 12% chance to cast Heal level 5 on yourself",
+			"When hit, 12% chance to cast Increase AGI level 5 on yourself",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Shield^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74421] = {
+		unidentifiedDisplayName = "Foil Drosera Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Drosera Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Critical +24 with ranged attacks",
+			"Ranged physical damage +12%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74422] = {
+		unidentifiedDisplayName = "Foil Roween Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Roween Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"FLEE +18",
+			"Perfect Dodge +7",
+			"Critical +6",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Garment^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74423] = {
+		unidentifiedDisplayName = "Foil Galion Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Galion Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"ATK +6%",
+			"ASPD +6%",
+			"HIT +12",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Accessory^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74424] = {
+		unidentifiedDisplayName = "Foil Stapo Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Stapo Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Enables Find Stone and Stone Fling",
+			"VIT +4",
+			"Max HP +360",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Accessory^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74425] = {
+		unidentifiedDisplayName = "Foil Atroce Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Atroce Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"ATK +48",
+			"3.6% chance on attack to gain ASPD +120% for 10 seconds",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74426] = {
+		unidentifiedDisplayName = "Foil Byorgue Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Byorgue Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Damage against every monster and player +12%",
+			"MATK +12%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74427] = {
+		unidentifiedDisplayName = "Foil Sword Guardian Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Sword Guardian Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"ATK +6%",
+			"Critical +12",
+			"HIT +12",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74428] = {
+		unidentifiedDisplayName = "Foil Bow Guardian Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Bow Guardian Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Ranged physical damage +24%",
+			"Double Strafe damage +60%",
+			"HIT +12",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74429] = {
+		unidentifiedDisplayName = "Foil Salamander Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Salamander Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Fire Pillar and Meteor Storm damage +72%",
+			"Damage taken from Fire attacks -24%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Garment^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74430] = {
+		unidentifiedDisplayName = "Foil Ifrit Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Ifrit Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"ATK, Critical and HIT +1 for every 5 job levels",
+			"When hit, 6% chance to cast Earthquake level 2",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Accessory^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74431] = {
+		unidentifiedDisplayName = "Foil Kasa Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Kasa Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"12% chance each to cast Fire Ball level 10 and Fire Bolt level 10 on attack",
+			"Damage taken from Fire attacks -24%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Garment^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74432] = {
+		unidentifiedDisplayName = "Foil Magmaring Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Magmaring Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"ATK +24",
+			"Critical +9",
+			"Damage taken from Fire attacks -18%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Garment^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74433] = {
+		unidentifiedDisplayName = "Foil Imp Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Imp Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Fire Bolt damage +60%",
+			"Fire Bolt cast time -60%",
+			"INT +3",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Accessory^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74434] = {
+		unidentifiedDisplayName = "Foil Knocker Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Knocker Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Damage against Formless monsters +18%",
+			"DEF +3",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Headgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74435] = {
+		unidentifiedDisplayName = "Foil Zombie Slaughter Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Zombie Slaughter Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Gain 180 HP for each monster you kill",
+			"Max HP +6%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Footgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74436] = {
+		unidentifiedDisplayName = "Foil Ragged Zombie Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Ragged Zombie Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Critical +9",
+			"Damage against Demi-Human monsters and players +12%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Accessory^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74437] = {
+		unidentifiedDisplayName = "Foil Hell Poodle Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Hell Poodle Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"HIT +12",
+			"12% chance to make the target Bleed with melee attacks",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Accessory^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74438] = {
+		unidentifiedDisplayName = "Foil Banshee Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Banshee Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"INT +6",
+			"MATK +6%",
+			"Napalm Beat and Soul Strike damage +24%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Headgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74439] = {
+		unidentifiedDisplayName = "Foil Flame Skull Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Flame Skull Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Resistance to Blind, Stun, Curse and Stone Curse +72%",
+			"Damage taken from Fire attacks -18%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Shield^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74440] = {
+		unidentifiedDisplayName = "Foil Necromancer Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Necromancer Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"INT +6",
+			"Magic ignores 24% of the MDEF of every monster and player",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74441] = {
+		unidentifiedDisplayName = "Foil Fallen Bishop Hibram Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Fallen Bishop Hibram Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"MATK +18%",
+			"Magic damage against Angel and Demi-Human monsters and Demi-Human players +60%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Footgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74442] = {
+		unidentifiedDisplayName = "Foil Tatacho Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Tatacho Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Damage taken from Neutral attacks -36%",
+			"Damage against Neutral monsters +18%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Shield^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74443] = {
+		unidentifiedDisplayName = "Foil Aqua Elemental Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Aqua Elemental Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Damage taken from Water attacks -36%",
+			"Damage against Water monsters +18%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Shield^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74444] = {
+		unidentifiedDisplayName = "Foil Draco Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Draco Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Damage taken from Earth attacks -36%",
+			"Damage against Earth monsters +18%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Shield^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74445] = {
+		unidentifiedDisplayName = "Foil Luciola Vespa Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Luciola Vespa Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Damage taken from Wind attacks -36%",
+			"Damage against Wind monsters +18%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Shield^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74447] = {
+		unidentifiedDisplayName = "Foil Centipede Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Centipede Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Damage taken from Poison attacks -36%",
+			"Damage against Poison monsters +18%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Shield^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74448] = {
+		unidentifiedDisplayName = "Foil Cornus Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Cornus Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Damage taken from Holy attacks -36%",
+			"Damage against Holy monsters +18%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Shield^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74449] = {
+		unidentifiedDisplayName = "Foil Dark Shadow Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Dark Shadow Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Damage taken from Shadow attacks -36%",
+			"Damage against Shadow monsters +18%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Shield^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74450] = {
+		unidentifiedDisplayName = "Foil Banshee Master Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Banshee Master Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"INT +6",
+			"MATK +9%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74451] = {
+		unidentifiedDisplayName = "Foil Entweihen Crothen Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Entweihen Crothen Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"MATK +120",
+			"INT +6",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74452] = {
+		unidentifiedDisplayName = "Foil Centipede Larva Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Centipede Larva Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"INT +6",
+			"MATK +9%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74453] = {
+		unidentifiedDisplayName = "Foil Hillsrion Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Foil Hillsrion Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"ATK +72",
+			"ASPD +6%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74786] = {
+		unidentifiedDisplayName = "Foil Withered Willow Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +14%", "VIT +3", "^2E8B57Witchwalker set, with the Wisp and Pumpkin Wraith Cards: AGI +3, FLEE +10, damage taken from Ghost and Shadow attacks -15%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Withered Willow Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +14%", "VIT +3", "^2E8B57Witchwalker set, with the Wisp and Pumpkin Wraith Cards: AGI +3, FLEE +10, damage taken from Ghost and Shadow attacks -15%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74787] = {
+		unidentifiedDisplayName = "Foil Lost Woodsman Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Undead monsters -42%", "Max HP +360", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Lost Woodsman Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Undead monsters -42%", "Max HP +360", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74788] = {
+		unidentifiedDisplayName = "Foil Grave Spore Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "ATK +24", "18% chance to Poison the target on attack", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Grave Spore Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "ATK +24", "18% chance to Poison the target on attack", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74789] = {
+		unidentifiedDisplayName = "Foil Wisp Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "FLEE +24", "Damage taken from Ghost attacks -18%", "^2E8B57Witchwalker set, with the Withered Willow and Pumpkin Wraith Cards: AGI +3, FLEE +10, damage taken from Ghost and Shadow attacks -15%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Wisp Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "FLEE +24", "Damage taken from Ghost attacks -18%", "^2E8B57Witchwalker set, with the Withered Willow and Pumpkin Wraith Cards: AGI +3, FLEE +10, damage taken from Ghost and Shadow attacks -15%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74790] = {
+		unidentifiedDisplayName = "Foil Ghost Wolf Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage against Ghost monsters +36%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Ghost Wolf Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage against Ghost monsters +36%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74791] = {
+		unidentifiedDisplayName = "Foil Pumpkin Wraith Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "AGI +5", "FLEE +12", "^2E8B57Witchwalker set, with the Withered Willow and Wisp Cards: AGI +3, FLEE +10, damage taken from Ghost and Shadow attacks -15%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Pumpkin Wraith Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "AGI +5", "FLEE +12", "^2E8B57Witchwalker set, with the Withered Willow and Wisp Cards: AGI +3, FLEE +10, damage taken from Ghost and Shadow attacks -15%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74792] = {
+		unidentifiedDisplayName = "Foil Hollow Elder Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "ATK +24", "18% chance to Curse the target on attack", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Hollow Elder Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "ATK +24", "18% chance to Curse the target on attack", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74793] = {
+		unidentifiedDisplayName = "Foil Weeping Maiden Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max SP +12%", "12% chance to drain 6% of damage dealt as SP", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Weeping Maiden Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max SP +12%", "12% chance to drain 6% of damage dealt as SP", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74794] = {
+		unidentifiedDisplayName = "Foil Jack-o'-Lurker Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage against Earth monsters +36%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Jack-o'-Lurker Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage against Earth monsters +36%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74795] = {
+		unidentifiedDisplayName = "Foil Hanging Tree Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Demon monsters -42%", "Max HP +360", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Hanging Tree Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Demon monsters -42%", "Max HP +360", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74796] = {
+		unidentifiedDisplayName = "Foil Lantern Ghost Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "LUK +6", "Perfect Dodge +6", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Lantern Ghost Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "LUK +6", "Perfect Dodge +6", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74797] = {
+		unidentifiedDisplayName = "Foil Night Mare Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "AGI +4", "ASPD +6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Night Mare Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "AGI +4", "ASPD +6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74798] = {
+		unidentifiedDisplayName = "Foil Forest Wraith Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "VIT +5", "Max HP +12%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Forest Wraith Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "VIT +5", "Max HP +12%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74799] = {
+		unidentifiedDisplayName = "Foil Wailing Banshee Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Resistance to Silence and Curse +72%", "MDEF +6", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Wailing Banshee Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Resistance to Silence and Curse +72%", "MDEF +6", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74800] = {
+		unidentifiedDisplayName = "Foil Hollow King Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Immune to Curse", "When hit, 6% chance to cast Soul Strike Lv 5 on the attacker", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Hollow King Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Immune to Curse", "When hit, 6% chance to cast Soul Strike Lv 5 on the attacker", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74801] = {
+		unidentifiedDisplayName = "Foil Dew Slime Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +12%", "Natural HP recovery +60%", "Gain 36 HP for each monster you kill", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Dew Slime Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +12%", "Natural HP recovery +60%", "Gain 36 HP for each monster you kill", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74802] = {
+		unidentifiedDisplayName = "Foil Clover Grub Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "LUK +6", "Critical +6", "Perfect Dodge +4", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Clover Grub Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "LUK +6", "Critical +6", "Perfect Dodge +4", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74803] = {
+		unidentifiedDisplayName = "Foil Hedge Piglet Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Brute monsters and Doram players -36%", "Max HP +600", "^2E8B57Road Warden set, with the Thornback Beetle and Brook Toad Cards: VIT +3, Max HP +10%, natural HP and SP recovery +30%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Hedge Piglet Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Brute monsters and Doram players -36%", "Max HP +600", "^2E8B57Road Warden set, with the Thornback Beetle and Brook Toad Cards: VIT +3, Max HP +10%, natural HP and SP recovery +30%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74804] = {
+		unidentifiedDisplayName = "Foil Dust Moth Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "FLEE +18", "Damage taken from Wind attacks -30%", "When hit, 12% chance to Blind the attacker", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Dust Moth Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "FLEE +18", "Damage taken from Wind attacks -30%", "When hit, 12% chance to Blind the attacker", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74805] = {
+		unidentifiedDisplayName = "Foil Brook Toad Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max SP +14%", "Natural SP recovery +48%", "AGI +3", "^2E8B57Road Warden set, with the Thornback Beetle and Hedge Piglet Cards: VIT +3, Max HP +10%, natural HP and SP recovery +30%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Brook Toad Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max SP +14%", "Natural SP recovery +48%", "AGI +3", "^2E8B57Road Warden set, with the Thornback Beetle and Hedge Piglet Cards: VIT +3, Max HP +10%, natural HP and SP recovery +30%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74806] = {
+		unidentifiedDisplayName = "Foil Thornback Beetle Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "DEF +5", "Reflects 18% of melee physical damage taken", "Max HP +360", "^2E8B57Road Warden set, with the Hedge Piglet and Brook Toad Cards: VIT +3, Max HP +10%, natural HP and SP recovery +30%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Thornback Beetle Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "DEF +5", "Reflects 18% of melee physical damage taken", "Max HP +360", "^2E8B57Road Warden set, with the Hedge Piglet and Brook Toad Cards: VIT +3, Max HP +10%, natural HP and SP recovery +30%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74807] = {
+		unidentifiedDisplayName = "Foil Nettle Wasp Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "ATK +24", "18% chance to Poison the target on attack", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Nettle Wasp Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "ATK +24", "18% chance to Poison the target on attack", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74808] = {
+		unidentifiedDisplayName = "Foil Roadside Cutpurse Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "AGI +4", "DEX +4", "20% chance to gain 1 to 100 zeny for each monster you kill", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Roadside Cutpurse Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "AGI +4", "DEX +4", "20% chance to gain 1 to 100 zeny for each monster you kill", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74809] = {
+		unidentifiedDisplayName = "Foil Burrow Mole Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage against small monsters +30%", "ATK +12", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Burrow Mole Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage against small monsters +30%", "ATK +12", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74810] = {
+		unidentifiedDisplayName = "Foil Grove Monkey Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "AGI +5", "ASPD +6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Grove Monkey Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "AGI +5", "ASPD +6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74811] = {
+		unidentifiedDisplayName = "Foil Briar Spider Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Poison attacks -42%", "When hit, 12% chance to Poison the attacker", "DEF +3", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Briar Spider Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Poison attacks -42%", "When hit, 12% chance to Poison the attacker", "DEF +3", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74812] = {
+		unidentifiedDisplayName = "Foil Lucky Hare Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "AGI +6", "Perfect Dodge +6", "When hit, 6% chance to gain movement speed +30% and FLEE +36 for 5 seconds", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Lucky Hare Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "AGI +6", "Perfect Dodge +6", "When hit, 6% chance to gain movement speed +30% and FLEE +36 for 5 seconds", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74813] = {
+		unidentifiedDisplayName = "Foil Old Tusker Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +18%", "VIT +5", "Cannot be knocked back", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Old Tusker Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +18%", "VIT +5", "Cannot be knocked back", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74814] = {
+		unidentifiedDisplayName = "Foil Briar Matron Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Insect monsters -36%", "FLEE +18", "Max HP +9%", "When hit, 12% chance to cast Decrease AGI level 5 on the attacker", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Briar Matron Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Insect monsters -36%", "FLEE +18", "Max HP +9%", "When hit, 12% chance to cast Decrease AGI level 5 on the attacker", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74815] = {
+		unidentifiedDisplayName = "Foil Capspore Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Resistance to Poison +72%", "DEF +4", "Max HP +360", "^2E8B57Sporecaller set, with the Glowfly and Rot Roach Cards: INT +3, MATK +5%, cast time -5%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Capspore Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Resistance to Poison +72%", "DEF +4", "Max HP +360", "^2E8B57Sporecaller set, with the Glowfly and Rot Roach Cards: INT +3, MATK +5%, cast time -5%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74816] = {
+		unidentifiedDisplayName = "Foil Rot Roach Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Poison attacks -48%", "FLEE +18", "^2E8B57Sporecaller set, with the Glowfly and Capspore Cards: INT +3, MATK +5%, cast time -5%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Rot Roach Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Poison attacks -48%", "FLEE +18", "^2E8B57Sporecaller set, with the Glowfly and Capspore Cards: INT +3, MATK +5%, cast time -5%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74817] = {
+		unidentifiedDisplayName = "Foil Mosshopper Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +12%", "Damage taken from Earth attacks -24%", "DEF +3", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Mosshopper Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +12%", "Damage taken from Earth attacks -24%", "DEF +3", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74818] = {
+		unidentifiedDisplayName = "Foil Nutthief Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "DEX +6", "AGI +3", "HIT +6", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Nutthief Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "DEX +6", "AGI +3", "HIT +6", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74819] = {
+		unidentifiedDisplayName = "Foil Glowfly Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "ATK +18", "INT +3", "18% chance to put the target to Sleep on attack", "^2E8B57Sporecaller set, with the Capspore and Rot Roach Cards: INT +3, MATK +5%, cast time -5%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Glowfly Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "ATK +18", "INT +3", "18% chance to put the target to Sleep on attack", "^2E8B57Sporecaller set, with the Capspore and Rot Roach Cards: INT +3, MATK +5%, cast time -5%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74820] = {
+		unidentifiedDisplayName = "Foil Rootworm Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage against Plant monsters +36%", "ATK +12", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Rootworm Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage against Plant monsters +36%", "ATK +12", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74821] = {
+		unidentifiedDisplayName = "Foil Shriekroot Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Plant monsters -42%", "MDEF +6", "When hit, 12% chance to Silence the attacker", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Shriekroot Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Plant monsters -42%", "MDEF +6", "When hit, 12% chance to Silence the attacker", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74822] = {
+		unidentifiedDisplayName = "Foil Bloomtrap Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +960", "DEF +4", "When hit, 12% chance to Stun the attacker", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Bloomtrap Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +960", "DEF +4", "When hit, 12% chance to Stun the attacker", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74823] = {
+		unidentifiedDisplayName = "Foil Hollow Bat Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "ATK +12", "18% chance to drain 9% of damage dealt as HP", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Hollow Bat Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "ATK +12", "18% chance to drain 9% of damage dealt as HP", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74824] = {
+		unidentifiedDisplayName = "Foil Pearl Snail Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "DEF +6", "Damage taken from ranged attacks, spells included, -42%", "Max HP +600", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Pearl Snail Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "DEF +6", "Damage taken from ranged attacks, spells included, -42%", "Max HP +600", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74825] = {
+		unidentifiedDisplayName = "Foil Bloodwing Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Shadow attacks -36%", "FLEE +18", "6% chance to drain 12% of damage dealt as HP", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Bloodwing Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Shadow attacks -36%", "FLEE +18", "6% chance to drain 12% of damage dealt as HP", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74826] = {
+		unidentifiedDisplayName = "Foil Glowfly Queen Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Immune to Sleep", "INT +5", "Cast time -9%", "When hit, 12% chance to put the attacker to Sleep", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Glowfly Queen Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Immune to Sleep", "INT +5", "Cast time -9%", "When hit, 12% chance to put the attacker to Sleep", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74827] = {
+		unidentifiedDisplayName = "Foil Brood Worker Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Weight limit +1200", "Max HP +12%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Brood Worker Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Weight limit +1200", "Max HP +12%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74828] = {
+		unidentifiedDisplayName = "Foil Corpse Bloom Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage against Undead monsters +36%", "12% chance to Poison the target on attack", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Corpse Bloom Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage against Undead monsters +36%", "12% chance to Poison the target on attack", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74829] = {
+		unidentifiedDisplayName = "Foil Brood Soldier Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "STR +5", "DEF +6", "^2E8B57Deep Delver set, with the Dead Delver and Carrion Fly Cards: STR +3, Critical +5, critical damage +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Brood Soldier Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "STR +5", "DEF +6", "^2E8B57Deep Delver set, with the Dead Delver and Carrion Fly Cards: STR +3, Critical +5, critical damage +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74830] = {
+		unidentifiedDisplayName = "Foil Brood Nurse Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Potions and food heal 30% more", "VIT +4", "Natural HP recovery +30%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Brood Nurse Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Potions and food heal 30% more", "VIT +4", "Natural HP recovery +30%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74831] = {
+		unidentifiedDisplayName = "Foil Dead Delver Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Critical +14", "Critical damage +24%", "^2E8B57Deep Delver set, with the Brood Soldier and Carrion Fly Cards: STR +3, Critical +5, critical damage +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Dead Delver Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Critical +14", "Critical damage +24%", "^2E8B57Deep Delver set, with the Brood Soldier and Carrion Fly Cards: STR +3, Critical +5, critical damage +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74832] = {
+		unidentifiedDisplayName = "Foil Root Lurker Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "FLEE +18", "Damage taken from Brute monsters -24%", "Enables Hiding", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Root Lurker Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "FLEE +18", "Damage taken from Brute monsters -24%", "Enables Hiding", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74833] = {
+		unidentifiedDisplayName = "Foil Carrion Fly Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Resistance to Blind +72%", "DEX +4", "DEF +4", "^2E8B57Deep Delver set, with the Dead Delver and Brood Soldier Cards: STR +3, Critical +5, critical damage +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Carrion Fly Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Resistance to Blind +72%", "DEX +4", "DEF +4", "^2E8B57Deep Delver set, with the Dead Delver and Brood Soldier Cards: STR +3, Critical +5, critical damage +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74834] = {
+		unidentifiedDisplayName = "Foil Amber Egg Sac Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "MDEF +6", "Damage taken from Earth attacks -36%", "Max HP +14%", "VIT +4", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Amber Egg Sac Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "MDEF +6", "Damage taken from Earth attacks -36%", "Max HP +14%", "VIT +4", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74835] = {
+		unidentifiedDisplayName = "Foil Delver Foreman Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage against medium monsters +30%", "ATK +18", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Delver Foreman Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage against medium monsters +30%", "ATK +18", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74836] = {
+		unidentifiedDisplayName = "Foil Brood Queen Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +14%", "Max SP +14%", "When hit, 12% chance to Stun the attacker", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Brood Queen Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +14%", "Max SP +14%", "When hit, 12% chance to Stun the attacker", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74837] = {
+		unidentifiedDisplayName = "Foil Hill Wolf Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage against Brute monsters and Doram players +36%", "HIT +12", "^2E8B57Hillstalker set, with the Poacher and Crag Condor Cards: DEX +3, ranged physical damage +8%, HIT +10^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Hill Wolf Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage against Brute monsters and Doram players +36%", "HIT +12", "^2E8B57Hillstalker set, with the Poacher and Crag Condor Cards: DEX +3, ranged physical damage +8%, HIT +10^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74838] = {
+		unidentifiedDisplayName = "Foil Cave Bear Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "VIT +6", "Max HP +12%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Cave Bear Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "VIT +6", "Max HP +12%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74839] = {
+		unidentifiedDisplayName = "Foil Rock Adder Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Immune to Poison", "FLEE +18", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Rock Adder Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Immune to Poison", "FLEE +18", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74840] = {
+		unidentifiedDisplayName = "Foil Scrub Raccoon Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "AGI +4", "LUK +6", "Enables Stone Fling", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Scrub Raccoon Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "AGI +4", "LUK +6", "Enables Stone Fling", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74841] = {
+		unidentifiedDisplayName = "Foil Crag Condor Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "HIT +12", "Damage taken from Wind attacks -24%", "DEX +3", "^2E8B57Hillstalker set, with the Hill Wolf and Poacher Cards: DEX +3, ranged physical damage +8%, HIT +10^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Crag Condor Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "HIT +12", "Damage taken from Wind attacks -24%", "DEX +3", "^2E8B57Hillstalker set, with the Hill Wolf and Poacher Cards: DEX +3, ranged physical damage +8%, HIT +10^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74842] = {
+		unidentifiedDisplayName = "Foil Poacher Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "DEX +4", "Ranged physical damage +14%", "Double Strafe damage +30%", "^2E8B57Hillstalker set, with the Hill Wolf and Crag Condor Cards: DEX +3, ranged physical damage +8%, HIT +10^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Poacher Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "DEX +4", "Ranged physical damage +14%", "Double Strafe damage +30%", "^2E8B57Hillstalker set, with the Hill Wolf and Crag Condor Cards: DEX +3, ranged physical damage +8%, HIT +10^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74843] = {
+		unidentifiedDisplayName = "Foil Cairn Golem Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "DEF +7", "Max HP +9%", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Cairn Golem Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "DEF +7", "Max HP +9%", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74844] = {
+		unidentifiedDisplayName = "Foil Poacher Chief Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "ATK +30", "DEX +5", "18% chance to put the target to Sleep on attack", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Poacher Chief Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "ATK +30", "DEX +5", "18% chance to put the target to Sleep on attack", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74845] = {
+		unidentifiedDisplayName = "Foil Old Greyback Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +14%", "Damage taken from Brute monsters -24%", "When hit, 6% chance to gain ATK +24% for 10 seconds", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Old Greyback Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +14%", "Damage taken from Brute monsters -24%", "When hit, 6% chance to gain ATK +24% for 10 seconds", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74846] = {
+		unidentifiedDisplayName = "Foil Pale Newt Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "ATK +18", "18% chance to Poison the target on attack", "HIT +6", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Pale Newt Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "ATK +18", "18% chance to Poison the target on attack", "HIT +6", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74847] = {
+		unidentifiedDisplayName = "Foil Bog Rat Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "AGI +5", "FLEE +12", "^2E8B57Tidewalker set, with the Mossback Turtle and Silt Crab Cards: DEF +3, MDEF +3, damage taken from Water attacks -15%, Max HP +8%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Bog Rat Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "AGI +5", "FLEE +12", "^2E8B57Tidewalker set, with the Mossback Turtle and Silt Crab Cards: DEF +3, MDEF +3, damage taken from Water attacks -15%, Max HP +8%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74848] = {
+		unidentifiedDisplayName = "Foil Moon Jelly Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Resistance to Sleep +72%", "Max SP +12%", "INT +3", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Moon Jelly Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Resistance to Sleep +72%", "Max SP +12%", "INT +3", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74849] = {
+		unidentifiedDisplayName = "Foil Silt Crab Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Fish monsters -42%", "DEF +5", "^2E8B57Tidewalker set, with the Mossback Turtle and Bog Rat Cards: DEF +3, MDEF +3, damage taken from Water attacks -15%, Max HP +8%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Silt Crab Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Fish monsters -42%", "DEF +5", "^2E8B57Tidewalker set, with the Mossback Turtle and Bog Rat Cards: DEF +3, MDEF +3, damage taken from Water attacks -15%, Max HP +8%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74850] = {
+		unidentifiedDisplayName = "Foil Ink Squid Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Resistance to Blind +72%", "Damage taken from ranged attacks, spells included, -18%", "FLEE +12", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Ink Squid Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Resistance to Blind +72%", "Damage taken from ranged attacks, spells included, -18%", "FLEE +12", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74851] = {
+		unidentifiedDisplayName = "Foil Gloom Eel Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage against Water monsters +36%", "Critical +6", "12% chance to cast Lightning Bolt level 5 on attack", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Gloom Eel Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage against Water monsters +36%", "Critical +6", "12% chance to cast Lightning Bolt level 5 on attack", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74852] = {
+		unidentifiedDisplayName = "Foil Mire Kappa Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "STR +5", "Melee physical damage +9%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Mire Kappa Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "STR +5", "Melee physical damage +9%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74853] = {
+		unidentifiedDisplayName = "Foil Mossback Turtle Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "DEF +7", "Damage taken from Water attacks -24%", "Max HP +6%", "^2E8B57Tidewalker set, with the Silt Crab and Bog Rat Cards: DEF +3, MDEF +3, damage taken from Water attacks -15%, Max HP +8%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Mossback Turtle Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "DEF +7", "Damage taken from Water attacks -24%", "Max HP +6%", "^2E8B57Tidewalker set, with the Silt Crab and Bog Rat Cards: DEF +3, MDEF +3, damage taken from Water attacks -15%, Max HP +8%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74854] = {
+		unidentifiedDisplayName = "Foil Fen Drake Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "INT +4", "Cold Bolt and Frost Diver damage +30%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Fen Drake Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "INT +4", "Cold Bolt and Frost Diver damage +30%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74855] = {
+		unidentifiedDisplayName = "Foil Snowdrop Jelly Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Immune to Freeze", "INT +4", "Max SP +12%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Snowdrop Jelly Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Immune to Freeze", "INT +4", "Max SP +12%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74856] = {
+		unidentifiedDisplayName = "Foil Present Thief Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "AGI +5", "FLEE +12", "In December, monsters drop a Candy Cane 3.6% of the time", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Present Thief Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "AGI +5", "FLEE +12", "In December, monsters drop a Candy Cane 3.6% of the time", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74857] = {
+		unidentifiedDisplayName = "Foil Gingerbread Man Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "AGI +5", "FLEE +12", "Movement speed +12%", "Class:^6666CC Card^000000", "Compound on:^6666CC Shoes^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Gingerbread Man Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "AGI +5", "FLEE +12", "Movement speed +12%", "Class:^6666CC Card^000000", "Compound on:^6666CC Shoes^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74858] = {
+		unidentifiedDisplayName = "Foil Frostback Yeti Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "VIT +5", "Max HP +14%", "Damage taken from the Water element -18%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Frostback Yeti Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "VIT +5", "Max HP +14%", "Damage taken from the Water element -18%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74859] = {
+		unidentifiedDisplayName = "Foil Frosted Cookie Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "INT +4", "Healing skills heal 30% more", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Frosted Cookie Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "INT +4", "Healing skills heal 30% more", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74860] = {
+		unidentifiedDisplayName = "Foil Jack-in-the-Box Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "ATK +30", "18% chance to Stun the target on attack", "Critical damage +18%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Jack-in-the-Box Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "ATK +30", "18% chance to Stun the target on attack", "Critical damage +18%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74861] = {
+		unidentifiedDisplayName = "Foil Toy Soldier Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "DEF +6", "Damage taken from ranged physical attacks -30%", "Max HP +6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Toy Soldier Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "DEF +6", "Damage taken from ranged physical attacks -30%", "Max HP +6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74862] = {
+		unidentifiedDisplayName = "Foil Clockwork Doll Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "AGI +5", "ASPD +9%", "FLEE +12", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Clockwork Doll Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "AGI +5", "ASPD +9%", "FLEE +12", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74863] = {
+		unidentifiedDisplayName = "Foil Blizzard Knight Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from the Wind element -30%", "Max HP +12%", "When hit, 12% chance to cast Storm Gust level 5 on the attacker", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Blizzard Knight Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from the Wind element -30%", "Max HP +12%", "When hit, 12% chance to cast Storm Gust level 5 on the attacker", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74864] = {
+		unidentifiedDisplayName = "Foil Krampus Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage against Demi-Human monsters and players +36%", "ATK +6%", "12% chance to cast Frost Diver level 10 on attack", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Krampus Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage against Demi-Human monsters and players +36%", "ATK +6%", "12% chance to cast Frost Diver level 10 on attack", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74865] = {
+		unidentifiedDisplayName = "Foil Wicked Snowman Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "VIT +6", "Max HP +12%", "When hit, 12% chance to cast Frost Nova level 5", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Wicked Snowman Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "VIT +6", "Max HP +12%", "When hit, 12% chance to cast Frost Nova level 5", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74866] = {
+		unidentifiedDisplayName = "Foil Patchwork Bear Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "STR +5", "Max HP +9%", "When hit, 12% chance to cast Heal level 5 on yourself", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Patchwork Bear Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "STR +5", "Max HP +9%", "When hit, 12% chance to cast Heal level 5 on yourself", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74867] = {
+		unidentifiedDisplayName = "Foil Tomb Hopper Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "ATK +30", "18% chance to Stun the target on attack", "^2E8B57Gravebound set, with the Chained Mourner and Drowned Prisoner Cards: STR +3, Max HP +8%, damage taken from Undead monsters -15%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Tomb Hopper Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "ATK +30", "18% chance to Stun the target on attack", "^2E8B57Gravebound set, with the Chained Mourner and Drowned Prisoner Cards: STR +3, Max HP +8%, damage taken from Undead monsters -15%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74868] = {
+		unidentifiedDisplayName = "Foil Drowned Prisoner Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +14%", "Damage taken from Water attacks -24%", "AGI +4", "^2E8B57Gravebound set, with the Tomb Hopper and Chained Mourner Cards: STR +3, Max HP +8%, damage taken from Undead monsters -15%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Drowned Prisoner Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +14%", "Damage taken from Water attacks -24%", "AGI +4", "^2E8B57Gravebound set, with the Tomb Hopper and Chained Mourner Cards: STR +3, Max HP +8%, damage taken from Undead monsters -15%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74869] = {
+		unidentifiedDisplayName = "Foil Funeral Puppet Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "INT +4", "Soul Strike and Napalm Beat damage +48%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Funeral Puppet Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "INT +4", "Soul Strike and Napalm Beat damage +48%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74870] = {
+		unidentifiedDisplayName = "Foil Moonstone Sentinel Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "DEF +7", "Damage taken from ranged attacks, spells included, -30%", "Max HP +600", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Moonstone Sentinel Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "DEF +7", "Damage taken from ranged attacks, spells included, -30%", "Max HP +600", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74871] = {
+		unidentifiedDisplayName = "Foil Moon Acolyte Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "INT +4", "Healing skills heal 24% more", "Max SP +12%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Moon Acolyte Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "INT +4", "Healing skills heal 24% more", "Max SP +12%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74872] = {
+		unidentifiedDisplayName = "Foil Chained Mourner Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +12%", "VIT +5", "When hit, 12% chance to Curse the attacker", "^2E8B57Gravebound set, with the Tomb Hopper and Drowned Prisoner Cards: STR +3, Max HP +8%, damage taken from Undead monsters -15%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Chained Mourner Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +12%", "VIT +5", "When hit, 12% chance to Curse the attacker", "^2E8B57Gravebound set, with the Tomb Hopper and Drowned Prisoner Cards: STR +3, Max HP +8%, damage taken from Undead monsters -15%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74873] = {
+		unidentifiedDisplayName = "Foil Moon Fox Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "ATK +18", "12% chance on attack to gain ASPD +24% and Critical +24 for 5 seconds", "^2E8B57Moonsworn set, with the Foxfire and Lady's Sworn Cards: damage against Demon monsters +15%, FLEE +10, Max HP +5%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Moon Fox Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "ATK +18", "12% chance on attack to gain ASPD +24% and Critical +24 for 5 seconds", "^2E8B57Moonsworn set, with the Foxfire and Lady's Sworn Cards: damage against Demon monsters +15%, FLEE +10, Max HP +5%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74874] = {
+		unidentifiedDisplayName = "Foil Foxfire Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Fire attacks -48%", "FLEE +18", "When hit, 12% chance to cast Fire Bolt level 3 on the attacker", "^2E8B57Moonsworn set, with the Moon Fox and Lady's Sworn Cards: damage against Demon monsters +15%, FLEE +10, Max HP +5%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Foxfire Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Fire attacks -48%", "FLEE +18", "When hit, 12% chance to cast Fire Bolt level 3 on the attacker", "^2E8B57Moonsworn set, with the Moon Fox and Lady's Sworn Cards: damage against Demon monsters +15%, FLEE +10, Max HP +5%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74875] = {
+		unidentifiedDisplayName = "Foil Masked Dancer Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "AGI +5", "Perfect Dodge +7", "When hit, 6% chance to gain Perfect Dodge +36 for 5 seconds", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Masked Dancer Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "AGI +5", "Perfect Dodge +7", "When hit, 6% chance to gain Perfect Dodge +36 for 5 seconds", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74876] = {
+		unidentifiedDisplayName = "Foil Lady's Sworn Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "DEF +6", "Max HP +14%", "Damage taken from Demon monsters -18%", "^2E8B57Moonsworn set, with the Moon Fox and Foxfire Cards: damage against Demon monsters +15%, FLEE +10, Max HP +5%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Lady's Sworn Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "DEF +6", "Max HP +14%", "Damage taken from Demon monsters -18%", "^2E8B57Moonsworn set, with the Moon Fox and Foxfire Cards: damage against Demon monsters +15%, FLEE +10, Max HP +5%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74877] = {
+		unidentifiedDisplayName = "Foil Deadeye Warden Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "DEX +4", "Ranged physical damage +14%", "FLEE +12", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Deadeye Warden Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "DEX +4", "Ranged physical damage +14%", "FLEE +12", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74878] = {
+		unidentifiedDisplayName = "Foil Moon Hermit Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "INT +4", "DEX +4", "Cast time -12%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Moon Hermit Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "INT +4", "DEX +4", "Cast time -12%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74879] = {
+		unidentifiedDisplayName = "Foil Crypt Warden Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +18%", "DEF +6", "Damage taken from Shadow and Undead attacks -30%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Crypt Warden Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +18%", "DEF +6", "Damage taken from Shadow and Undead attacks -30%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74880] = {
+		unidentifiedDisplayName = "Foil Dune Crawler Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +14%", "DEF +5", "Damage taken from Earth attacks -30%", "^2E8B57Desert Walker set, with the Sunscale Lizard and Dust Devil Cards: movement speed +10%, damage taken from Fire and Earth attacks -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Dune Crawler Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +14%", "DEF +5", "Damage taken from Earth attacks -30%", "^2E8B57Desert Walker set, with the Sunscale Lizard and Dust Devil Cards: movement speed +10%, damage taken from Fire and Earth attacks -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74881] = {
+		unidentifiedDisplayName = "Foil Sunscale Lizard Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "AGI +6", "FLEE +14", "ASPD +6%", "^2E8B57Desert Walker set, with the Dune Crawler and Dust Devil Cards: movement speed +10%, damage taken from Fire and Earth attacks -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Sunscale Lizard Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "AGI +6", "FLEE +14", "ASPD +6%", "^2E8B57Desert Walker set, with the Dune Crawler and Dust Devil Cards: movement speed +10%, damage taken from Fire and Earth attacks -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74882] = {
+		unidentifiedDisplayName = "Foil Scrapper Kobold Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "ATK +18", "Damage against Insect monsters +36%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Scrapper Kobold Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "ATK +18", "Damage against Insect monsters +36%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74883] = {
+		unidentifiedDisplayName = "Foil Kobold Slinger Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from ranged physical attacks -30%", "DEX +4", "FLEE +9", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Kobold Slinger Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from ranged physical attacks -30%", "DEX +4", "FLEE +9", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74884] = {
+		unidentifiedDisplayName = "Foil Glass Scorpion Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Critical +14", "Critical damage +24%", "12% chance to Poison the target on attack", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Glass Scorpion Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Critical +14", "Critical damage +24%", "12% chance to Poison the target on attack", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74885] = {
+		unidentifiedDisplayName = "Foil Heat Shimmer Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "FLEE +18", "Perfect Dodge +5", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Heat Shimmer Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "FLEE +18", "Perfect Dodge +5", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74886] = {
+		unidentifiedDisplayName = "Foil Dust Devil Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Cannot be knocked back", "DEF +5", "Max HP +600", "^2E8B57Desert Walker set, with the Dune Crawler and Sunscale Lizard Cards: movement speed +10%, damage taken from Fire and Earth attacks -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Dust Devil Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Cannot be knocked back", "DEF +5", "Max HP +600", "^2E8B57Desert Walker set, with the Dune Crawler and Sunscale Lizard Cards: movement speed +10%, damage taken from Fire and Earth attacks -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74887] = {
+		unidentifiedDisplayName = "Foil Carrion Bat Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "AGI +5", "18% chance to drain 7% of damage dealt as HP", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Carrion Bat Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "AGI +5", "18% chance to drain 7% of damage dealt as HP", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74888] = {
+		unidentifiedDisplayName = "Foil Old Sunback Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +18%", "Damage taken from Fire attacks -36%", "When hit, 6% chance to cast Fire Bolt level 5 on the attacker", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Old Sunback Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +18%", "Damage taken from Fire attacks -36%", "When hit, 6% chance to cast Fire Bolt level 5 on the attacker", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74889] = {
+		unidentifiedDisplayName = "Foil Gilded Scarab Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "LUK +6", "Critical +6", "10% chance to gain up to 500 zeny for each monster you kill", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Gilded Scarab Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "LUK +6", "Critical +6", "10% chance to gain up to 500 zeny for each monster you kill", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74890] = {
+		unidentifiedDisplayName = "Foil Dune Wyrm Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "ATK +30", "Damage against Earth monsters +30%", "12% chance to cast Heaven's Drive level 3 on attack", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Dune Wyrm Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "ATK +30", "Damage against Earth monsters +30%", "12% chance to cast Heaven's Drive level 3 on attack", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74891] = {
+		unidentifiedDisplayName = "Foil Embalmer's Acolyte Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "INT +4", "Max SP +12%", "Cast time -6%", "^2E8B57Rites of the Embalmer set, with the Sun Priest and Bound Servant Cards: cast time -10%, SP cost -10%, INT +2^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Embalmer's Acolyte Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "INT +4", "Max SP +12%", "Cast time -6%", "^2E8B57Rites of the Embalmer set, with the Sun Priest and Bound Servant Cards: cast time -10%, SP cost -10%, INT +2^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74892] = {
+		unidentifiedDisplayName = "Foil Jackal Warden Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage against Undead monsters +36%", "HIT +12", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Jackal Warden Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage against Undead monsters +36%", "HIT +12", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74893] = {
+		unidentifiedDisplayName = "Foil Asp Matron Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Immune to Poison and Curse", "FLEE +12", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Asp Matron Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Immune to Poison and Curse", "FLEE +12", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74894] = {
+		unidentifiedDisplayName = "Foil Sun Priest Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "INT +3", "MATK +4%", "Fire magic damage +12%", "^2E8B57Rites of the Embalmer set, with the Embalmer's Acolyte and Bound Servant Cards: cast time -10%, SP cost -10%, INT +2^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Sun Priest Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "INT +3", "MATK +4%", "Fire magic damage +12%", "^2E8B57Rites of the Embalmer set, with the Embalmer's Acolyte and Bound Servant Cards: cast time -10%, SP cost -10%, INT +2^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74895] = {
+		unidentifiedDisplayName = "Foil Crypt Mummy Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +12%", "Damage taken from Shadow attacks -18%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Crypt Mummy Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +12%", "Damage taken from Shadow attacks -18%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74896] = {
+		unidentifiedDisplayName = "Foil Bound Servant Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "VIT +4", "Max HP +480", "6% chance to Curse the attacker when hit by a physical attack", "^2E8B57Rites of the Embalmer set, with the Embalmer's Acolyte and Sun Priest Cards: cast time -10%, SP cost -10%, INT +2^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Bound Servant Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "VIT +4", "Max HP +480", "6% chance to Curse the attacker when hit by a physical attack", "^2E8B57Rites of the Embalmer set, with the Embalmer's Acolyte and Sun Priest Cards: cast time -10%, SP cost -10%, INT +2^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74897] = {
+		unidentifiedDisplayName = "Foil Crypt Ghoul Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +9%", "Damage taken from Undead monsters -18%", "6% chance to Poison the attacker when hit by a physical attack", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Crypt Ghoul Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +9%", "Damage taken from Undead monsters -18%", "6% chance to Poison the attacker when hit by a physical attack", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74898] = {
+		unidentifiedDisplayName = "Foil Jackal Lord Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "STR +3", "AGI +3", "ASPD +6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Jackal Lord Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "STR +3", "AGI +3", "ASPD +6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74899] = {
+		unidentifiedDisplayName = "Foil Tomb Guardian Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "ATK +24", "6% chance to cast Magnum Break level 5 on attack", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Tomb Guardian Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "ATK +24", "6% chance to cast Magnum Break level 5 on attack", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74900] = {
+		unidentifiedDisplayName = "Foil Embalmer Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "VIT +4", "Max HP +12%", "Restores 2% of Max HP every 5 seconds", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Embalmer Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "VIT +4", "Max HP +12%", "Restores 2% of Max HP every 5 seconds", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74901] = {
+		unidentifiedDisplayName = "Foil Canyon Chitterer Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "AGI +3", "VIT +3", "Max HP +9%", "^2E8B57Canyon Hunter set, with the Cliff Hornet and Shellback Beetle Cards: HIT +10, FLEE +10, damage against Insect monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Canyon Chitterer Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "AGI +3", "VIT +3", "Max HP +9%", "^2E8B57Canyon Hunter set, with the Cliff Hornet and Shellback Beetle Cards: HIT +10, FLEE +10, damage against Insect monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74902] = {
+		unidentifiedDisplayName = "Foil Spine Cactus Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Reflects 6% of melee damage taken", "DEF +4", "Damage taken from Insect monsters -18%", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Spine Cactus Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Reflects 6% of melee damage taken", "DEF +4", "Damage taken from Insect monsters -18%", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74903] = {
+		unidentifiedDisplayName = "Foil Cliff Hornet Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "AGI +4", "FLEE +12", "Damage taken from Wind attacks -18%", "^2E8B57Canyon Hunter set, with the Canyon Chitterer and Shellback Beetle Cards: HIT +10, FLEE +10, damage against Insect monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Cliff Hornet Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "AGI +4", "FLEE +12", "Damage taken from Wind attacks -18%", "^2E8B57Canyon Hunter set, with the Canyon Chitterer and Shellback Beetle Cards: HIT +10, FLEE +10, damage against Insect monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74904] = {
+		unidentifiedDisplayName = "Foil Shellback Beetle Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "VIT +4", "DEF +5", "Max HP +360", "^2E8B57Canyon Hunter set, with the Canyon Chitterer and Cliff Hornet Cards: HIT +10, FLEE +10, damage against Insect monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Shellback Beetle Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "VIT +4", "DEF +5", "Max HP +360", "^2E8B57Canyon Hunter set, with the Canyon Chitterer and Cliff Hornet Cards: HIT +10, FLEE +10, damage against Insect monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74905] = {
+		unidentifiedDisplayName = "Foil Dustwing Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Immune to Sleep", "AGI +3", "FLEE +6", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Dustwing Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Immune to Sleep", "AGI +3", "FLEE +6", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74906] = {
+		unidentifiedDisplayName = "Foil Canyon Strider Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "AGI +4", "ASPD +4%", "HIT +12", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Canyon Strider Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "AGI +4", "ASPD +4%", "HIT +12", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74907] = {
+		unidentifiedDisplayName = "Foil Ridge Mantis Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage against Brute monsters +36%", "Critical +9", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Ridge Mantis Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage against Brute monsters +36%", "Critical +9", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74908] = {
+		unidentifiedDisplayName = "Foil Canyon Brute Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "STR +5", "ATK +6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Canyon Brute Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "STR +5", "ATK +6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74909] = {
+		unidentifiedDisplayName = "Foil Scythe Matriarch Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "DEX +4", "Critical damage +18%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Scythe Matriarch Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "DEX +4", "Critical damage +18%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74910] = {
+		unidentifiedDisplayName = "Foil Chirring Elder Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "AGI +5", "FLEE +9", "Max HP +6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Chirring Elder Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "AGI +5", "FLEE +9", "Max HP +6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74911] = {
+		unidentifiedDisplayName = "Foil Canyon Chimera Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "ATK +24", "Damage against Insect monsters +24%", "12% chance to cast Fire Ball level 5 on attack", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Canyon Chimera Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "ATK +24", "Damage against Insect monsters +24%", "12% chance to cast Fire Ball level 5 on attack", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74912] = {
+		unidentifiedDisplayName = "Foil Burrow Roller Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "DEF +5", "VIT +3", "Damage taken from Insect monsters -12%", "^2E8B57Hive Guard set, with the Hive Drone and Hive Soldier Cards: DEF +5, ATK +5%, damage taken from Insect monsters -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Burrow Roller Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "DEF +5", "VIT +3", "Damage taken from Insect monsters -12%", "^2E8B57Hive Guard set, with the Hive Drone and Hive Soldier Cards: DEF +5, ATK +5%, damage taken from Insect monsters -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74913] = {
+		unidentifiedDisplayName = "Foil Hive Drone Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "AGI +3", "HIT +9", "ASPD +3%", "^2E8B57Hive Guard set, with the Burrow Roller and Hive Soldier Cards: DEF +5, ATK +5%, damage taken from Insect monsters -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Hive Drone Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "AGI +3", "HIT +9", "ASPD +3%", "^2E8B57Hive Guard set, with the Burrow Roller and Hive Soldier Cards: DEF +5, ATK +5%, damage taken from Insect monsters -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74914] = {
+		unidentifiedDisplayName = "Foil Brood Pupa Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "VIT +3", "Max HP +6%", "HP recovery +12%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Brood Pupa Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "VIT +3", "Max HP +6%", "HP recovery +12%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74915] = {
+		unidentifiedDisplayName = "Foil Glowback Beetle Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Immune to Blind", "INT +4", "Damage taken from Fire attacks -18%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Glowback Beetle Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Immune to Blind", "INT +4", "Damage taken from Fire attacks -18%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74916] = {
+		unidentifiedDisplayName = "Foil Chitin Thief Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "AGI +3", "LUK +4", "FLEE +9", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Chitin Thief Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "AGI +3", "LUK +4", "FLEE +9", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74917] = {
+		unidentifiedDisplayName = "Foil Hive Soldier Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage against Earth monsters +18%", "ATK +12", "^2E8B57Hive Guard set, with the Burrow Roller and Hive Drone Cards: DEF +5, ATK +5%, damage taken from Insect monsters -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Hive Soldier Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage against Earth monsters +18%", "ATK +12", "^2E8B57Hive Guard set, with the Burrow Roller and Hive Drone Cards: DEF +5, ATK +5%, damage taken from Insect monsters -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74918] = {
+		unidentifiedDisplayName = "Foil Ironclaw Scorpion Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "STR +4", "VIT +4", "DEF +6", "Damage taken from Insect monsters -12%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Ironclaw Scorpion Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "STR +4", "VIT +4", "DEF +6", "Damage taken from Insect monsters -12%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74919] = {
+		unidentifiedDisplayName = "Foil Crimson Moth Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "INT +4", "Immune to Sleep", "Damage taken from Wind attacks -24%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Crimson Moth Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "INT +4", "Immune to Sleep", "Damage taken from Wind attacks -24%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74920] = {
+		unidentifiedDisplayName = "Foil Broodmaw Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "VIT +5", "Max HP +12%", "Damage taken from Poison attacks -30%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Broodmaw Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "VIT +5", "Max HP +12%", "Damage taken from Poison attacks -30%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74921] = {
+		unidentifiedDisplayName = "Foil Hive Mother Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "All stats +3", "Damage taken from Insect monsters -18%", "Damage against Insect monsters +18%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Hive Mother Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "All stats +3", "Damage taken from Insect monsters -18%", "Damage against Insect monsters +18%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74922] = {
+		unidentifiedDisplayName = "Foil Gravel Viper Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "VIT +3", "Damage taken from Poison attacks -24%", "Max HP +240", "^2E8B57Wastes Wanderer set, with the Scrub Drake and Sky Drake Cards: AGI +3, Max HP +8%, damage taken from Wind attacks -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Gravel Viper Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "VIT +3", "Damage taken from Poison attacks -24%", "Max HP +240", "^2E8B57Wastes Wanderer set, with the Scrub Drake and Sky Drake Cards: AGI +3, Max HP +8%, damage taken from Wind attacks -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74923] = {
+		unidentifiedDisplayName = "Foil Dune Runner Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "AGI +4", "FLEE +9", "Max SP +60", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Dune Runner Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "AGI +4", "FLEE +9", "Max SP +60", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74924] = {
+		unidentifiedDisplayName = "Foil Gale Hound Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "AGI +3", "DEX +3", "Damage against Brute monsters +6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Gale Hound Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "AGI +3", "DEX +3", "Damage against Brute monsters +6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74925] = {
+		unidentifiedDisplayName = "Foil Scrub Drake Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "VIT +4", "Damage taken from Dragon monsters -18%", "Max HP +6%", "^2E8B57Wastes Wanderer set, with the Gravel Viper and Sky Drake Cards: AGI +3, Max HP +8%, damage taken from Wind attacks -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Scrub Drake Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "VIT +4", "Damage taken from Dragon monsters -18%", "Max HP +6%", "^2E8B57Wastes Wanderer set, with the Gravel Viper and Sky Drake Cards: AGI +3, Max HP +8%, damage taken from Wind attacks -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74926] = {
+		unidentifiedDisplayName = "Foil Thornwhip Vine Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "DEX +4", "Ranged physical damage +6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Thornwhip Vine Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "DEX +4", "Ranged physical damage +6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74927] = {
+		unidentifiedDisplayName = "Foil Sky Drake Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "AGI +4", "Damage taken from Wind attacks -18%", "FLEE +6", "^2E8B57Wastes Wanderer set, with the Gravel Viper and Scrub Drake Cards: AGI +3, Max HP +8%, damage taken from Wind attacks -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Sky Drake Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "AGI +4", "Damage taken from Wind attacks -18%", "FLEE +6", "^2E8B57Wastes Wanderer set, with the Gravel Viper and Scrub Drake Cards: AGI +3, Max HP +8%, damage taken from Wind attacks -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74928] = {
+		unidentifiedDisplayName = "Foil Howling Shade Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage against Wind monsters +30%", "ATK +12", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Howling Shade Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage against Wind monsters +30%", "ATK +12", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74929] = {
+		unidentifiedDisplayName = "Foil Stormmane Wolf Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "STR +4", "AGI +4", "ASPD +6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Stormmane Wolf Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "STR +4", "AGI +4", "ASPD +6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74930] = {
+		unidentifiedDisplayName = "Foil Old Galefang Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "AGI +4", "Max HP +6%", "When hit, 6% chance to gain ASPD +12% for 5 seconds", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Old Galefang Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "AGI +4", "Max HP +6%", "When hit, 6% chance to gain ASPD +12% for 5 seconds", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74931] = {
+		unidentifiedDisplayName = "Foil Tempest Drake Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Wind attacks -30%", "Damage taken from Dragon monsters -12%", "MDEF +4", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Tempest Drake Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Wind attacks -30%", "Damage taken from Dragon monsters -12%", "MDEF +4", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74932] = {
+		unidentifiedDisplayName = "Foil Gale Serpent Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "AGI +4", "Damage taken from Wind attacks -18%", "12% chance to cast Lightning Bolt level 5 on attack", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Gale Serpent Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "AGI +4", "Damage taken from Wind attacks -18%", "12% chance to cast Lightning Bolt level 5 on attack", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74933] = {
+		unidentifiedDisplayName = "Foil Mire Toad Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "AGI +3", "Max HP +360", "Damage taken from Water attacks -12%", "^2E8B57Oasis Dweller set, with the Shore Crab and Date Thief Cards: Max HP +8%, DEF +3, damage taken from Water attacks -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Mire Toad Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "AGI +3", "Max HP +360", "Damage taken from Water attacks -12%", "^2E8B57Oasis Dweller set, with the Shore Crab and Date Thief Cards: Max HP +8%, DEF +3, damage taken from Water attacks -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74934] = {
+		unidentifiedDisplayName = "Foil Oasis Sundew Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Immune to Poison", "VIT +3", "Max HP +4%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Oasis Sundew Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Immune to Poison", "VIT +3", "Max HP +4%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74935] = {
+		unidentifiedDisplayName = "Foil Shore Crab Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "DEF +4", "Damage taken from Fish monsters -18%", "VIT +3", "^2E8B57Oasis Dweller set, with the Mire Toad and Date Thief Cards: Max HP +8%, DEF +3, damage taken from Water attacks -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Shore Crab Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "DEF +4", "Damage taken from Fish monsters -18%", "VIT +3", "^2E8B57Oasis Dweller set, with the Mire Toad and Date Thief Cards: Max HP +8%, DEF +3, damage taken from Water attacks -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74936] = {
+		unidentifiedDisplayName = "Foil Mirage Mote Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "INT +4", "MATK +4%", "Max SP +6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Mirage Mote Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "INT +4", "MATK +4%", "Max SP +6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74937] = {
+		unidentifiedDisplayName = "Foil Date Thief Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "LUK +4", "Perfect Dodge +4", "AGI +3", "^2E8B57Oasis Dweller set, with the Mire Toad and Shore Crab Cards: Max HP +8%, DEF +3, damage taken from Water attacks -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Date Thief Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "LUK +4", "Perfect Dodge +4", "AGI +3", "^2E8B57Oasis Dweller set, with the Mire Toad and Shore Crab Cards: Max HP +8%, DEF +3, damage taken from Water attacks -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74938] = {
+		unidentifiedDisplayName = "Foil Miasma Cloud Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "INT +3", "MDEF +6", "Damage taken from Poison attacks -18%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Miasma Cloud Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "INT +3", "MDEF +6", "Damage taken from Poison attacks -18%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74939] = {
+		unidentifiedDisplayName = "Foil Reed Siren Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "INT +4", "Cast time -6%", "Magic attacks have a 12% chance to put the target to Sleep", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Reed Siren Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "INT +4", "Cast time -6%", "Magic attacks have a 12% chance to put the target to Sleep", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74940] = {
+		unidentifiedDisplayName = "Foil Bladefin Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage against Fire monsters +30%", "ATK +12", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Bladefin Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage against Fire monsters +30%", "ATK +12", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74941] = {
+		unidentifiedDisplayName = "Foil Grand Toad Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "STR +5", "HIT +18", "Max HP +6%", "Attacks have a 12% chance to Poison the target", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Grand Toad Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "STR +5", "HIT +18", "Max HP +6%", "Attacks have a 12% chance to Poison the target", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74942] = {
+		unidentifiedDisplayName = "Foil Oasis Leviathan Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "DEX +5", "FLEE +14", "When hit, 12% chance to gain FLEE +36 for 5 seconds", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Oasis Leviathan Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "DEX +5", "FLEE +14", "When hit, 12% chance to gain FLEE +36 for 5 seconds", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74943] = {
+		unidentifiedDisplayName = "Foil Old Sawtooth Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "STR +4", "Damage against Water monsters +36%", "Attacks have a 12% chance to Stun the target", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Old Sawtooth Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "STR +4", "Damage against Water monsters +36%", "Attacks have a 12% chance to Stun the target", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74944] = {
+		unidentifiedDisplayName = "Foil Tomb Legionnaire Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "STR +3", "Max HP +240", "Damage taken from Undead monsters -12%", "^2E8B57Valley Delver set, with the Bone Archer and Tomb Wraith Cards: Max HP +8%, damage against Undead monsters +10%, damage taken from Undead monsters -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Tomb Legionnaire Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "STR +3", "Max HP +240", "Damage taken from Undead monsters -12%", "^2E8B57Valley Delver set, with the Bone Archer and Tomb Wraith Cards: Max HP +8%, damage against Undead monsters +10%, damage taken from Undead monsters -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74945] = {
+		unidentifiedDisplayName = "Foil Bone Archer Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from ranged physical attacks -12%", "DEX +3", "AGI +2", "^2E8B57Valley Delver set, with the Tomb Legionnaire and Tomb Wraith Cards: Max HP +8%, damage against Undead monsters +10%, damage taken from Undead monsters -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Bone Archer Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from ranged physical attacks -12%", "DEX +3", "AGI +2", "^2E8B57Valley Delver set, with the Tomb Legionnaire and Tomb Wraith Cards: Max HP +8%, damage against Undead monsters +10%, damage taken from Undead monsters -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74946] = {
+		unidentifiedDisplayName = "Foil Burial Doll Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "INT +3", "DEX +3", "Max SP +120", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Burial Doll Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "INT +3", "DEX +3", "Max SP +120", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74947] = {
+		unidentifiedDisplayName = "Foil Obelisk Golem Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "DEF +4", "VIT +3", "Damage taken from Earth attacks -12%", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Obelisk Golem Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "DEF +4", "VIT +3", "Damage taken from Earth attacks -12%", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74948] = {
+		unidentifiedDisplayName = "Foil Tomb Wraith Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Immune to Curse", "INT +3", "Max SP +6%", "^2E8B57Valley Delver set, with the Tomb Legionnaire and Bone Archer Cards: Max HP +8%, damage against Undead monsters +10%, damage taken from Undead monsters -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Tomb Wraith Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Immune to Curse", "INT +3", "Max SP +6%", "^2E8B57Valley Delver set, with the Tomb Legionnaire and Bone Archer Cards: Max HP +8%, damage against Undead monsters +10%, damage taken from Undead monsters -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74949] = {
+		unidentifiedDisplayName = "Foil Tomb Charger Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "AGI +3", "FLEE +6", "Damage taken from Dark attacks -18%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Tomb Charger Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "AGI +3", "FLEE +6", "Damage taken from Dark attacks -18%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74950] = {
+		unidentifiedDisplayName = "Foil Gorgon Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "ATK +18", "Attacks have a 12% chance to Stone Curse the target", "Damage against Demi-Human monsters and players +18%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Gorgon Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "ATK +18", "Attacks have a 12% chance to Stone Curse the target", "Damage against Demi-Human monsters and players +18%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74951] = {
+		unidentifiedDisplayName = "Foil Royal Guard Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "VIT +4", "Reflects 18% of melee physical damage taken", "Damage taken from Demi-Human monsters and players -18%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Royal Guard Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "VIT +4", "Reflects 18% of melee physical damage taken", "Damage taken from Demi-Human monsters and players -18%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74952] = {
+		unidentifiedDisplayName = "Foil Tomb Champion Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "DEF +5", "MDEF +4", "Damage taken from Undead monsters -24%", "When hit, 12% chance to Stun the attacker", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Tomb Champion Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "DEF +5", "MDEF +4", "Damage taken from Undead monsters -24%", "When hit, 12% chance to Stun the attacker", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74953] = {
+		unidentifiedDisplayName = "Foil Tomb Hierophant Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "INT +5", "MATK +7%", "Max SP +9%", "Magic attacks have a 12% chance to Curse the target", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Tomb Hierophant Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "INT +5", "MATK +7%", "Max SP +9%", "Magic attacks have a 12% chance to Curse the target", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74954] = {
+		unidentifiedDisplayName = "Foil Pharaoh's Shade Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "VIT +4", "MDEF +6", "Max HP +9%", "When hit, 12% chance to cast Soul Strike level 5 on the attacker", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Pharaoh's Shade Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "VIT +4", "MDEF +6", "Max HP +9%", "When hit, 12% chance to cast Soul Strike level 5 on the attacker", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74955] = {
+		unidentifiedDisplayName = "Foil Ember Wisp Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "DEX +3", "MATK +4%", "Max SP +60", "^2E8B57Descent Walker set, with the Cinder Scorpion and Furnace Hound Cards: Max HP +8%, damage taken from Fire attacks -10%, damage against Demon monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Ember Wisp Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "DEX +3", "MATK +4%", "Max SP +60", "^2E8B57Descent Walker set, with the Cinder Scorpion and Furnace Hound Cards: Max HP +8%, damage taken from Fire attacks -10%, damage against Demon monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74956] = {
+		unidentifiedDisplayName = "Foil Cinder Scorpion Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Fire attacks -18%", "AGI +3", "FLEE +6", "^2E8B57Descent Walker set, with the Ember Wisp and Furnace Hound Cards: Max HP +8%, damage taken from Fire attacks -10%, damage against Demon monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Cinder Scorpion Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Fire attacks -18%", "AGI +3", "FLEE +6", "^2E8B57Descent Walker set, with the Ember Wisp and Furnace Hound Cards: Max HP +8%, damage taken from Fire attacks -10%, damage against Demon monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74957] = {
+		unidentifiedDisplayName = "Foil Furnace Hound Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "AGI +3", "Max HP +6%", "DEX +2", "^2E8B57Descent Walker set, with the Ember Wisp and Cinder Scorpion Cards: Max HP +8%, damage taken from Fire attacks -10%, damage against Demon monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Furnace Hound Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "AGI +3", "Max HP +6%", "DEX +2", "^2E8B57Descent Walker set, with the Ember Wisp and Cinder Scorpion Cards: Max HP +8%, damage taken from Fire attacks -10%, damage against Demon monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74958] = {
+		unidentifiedDisplayName = "Foil Sun Djinn Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "INT +3", "Attacks have a 6% chance to cast Fire Bolt level 3", "MDEF +3", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Sun Djinn Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "INT +3", "Attacks have a 6% chance to cast Fire Bolt level 3", "MDEF +3", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74959] = {
+		unidentifiedDisplayName = "Foil Ash Drake Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "STR +3", "ATK +12", "Damage against Dragon monsters +18%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Ash Drake Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "STR +3", "ATK +12", "Damage against Dragon monsters +18%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74960] = {
+		unidentifiedDisplayName = "Foil Pyre Spirit Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Fire attacks -24%", "MDEF +4", "INT +2", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Pyre Spirit Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Fire attacks -24%", "MDEF +4", "INT +2", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74961] = {
+		unidentifiedDisplayName = "Foil Brand Imp Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "ATK +12", "Damage against Earth monsters +24%", "Attacks have a 6% chance to cast Fire Bolt level 5", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Brand Imp Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "ATK +12", "Damage against Earth monsters +24%", "Attacks have a 6% chance to cast Fire Bolt level 5", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74962] = {
+		unidentifiedDisplayName = "Foil Magma Colossus Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Armor becomes Fire element", "VIT +4", "Max HP +6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Magma Colossus Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Armor becomes Fire element", "VIT +4", "Max HP +6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74963] = {
+		unidentifiedDisplayName = "Foil Molten Salamander Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Fire attacks -30%", "Max HP +9%", "FLEE +12", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Molten Salamander Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Fire attacks -30%", "Max HP +9%", "FLEE +12", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74964] = {
+		unidentifiedDisplayName = "Foil Ember Wyrm Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "AGI +4", "DEX +3", "Max HP +9%", "Max SP +9%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Ember Wyrm Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "AGI +4", "DEX +3", "Max HP +9%", "Max SP +9%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74965] = {
+		unidentifiedDisplayName = "Foil Sun Courtier Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "INT +3", "Resistance to Sleep +60%", "Max SP +6%", "^2E8B57Sun Court set, with the Gilded Sentinel and Royal Mummy Cards: Max SP +8%, damage taken from Fire attacks -10%, damage against Undead monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Sun Courtier Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "INT +3", "Resistance to Sleep +60%", "Max SP +6%", "^2E8B57Sun Court set, with the Gilded Sentinel and Royal Mummy Cards: Max SP +8%, damage taken from Fire attacks -10%, damage against Undead monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74966] = {
+		unidentifiedDisplayName = "Foil Gilded Sentinel Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "VIT +3", "DEF +3", "Damage taken from Neutral attacks -6%", "^2E8B57Sun Court set, with the Sun Courtier and Royal Mummy Cards: Max SP +8%, damage taken from Fire attacks -10%, damage against Undead monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Gilded Sentinel Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "VIT +3", "DEF +3", "Damage taken from Neutral attacks -6%", "^2E8B57Sun Court set, with the Sun Courtier and Royal Mummy Cards: Max SP +8%, damage taken from Fire attacks -10%, damage against Undead monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74967] = {
+		unidentifiedDisplayName = "Foil Royal Mummy Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +9%", "Damage taken from Undead monsters -24%", "When hit, 6% chance to Curse the attacker", "^2E8B57Sun Court set, with the Sun Courtier and Gilded Sentinel Cards: Max SP +8%, damage taken from Fire attacks -10%, damage against Undead monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Royal Mummy Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +9%", "Damage taken from Undead monsters -24%", "When hit, 6% chance to Curse the attacker", "^2E8B57Sun Court set, with the Sun Courtier and Gilded Sentinel Cards: Max SP +8%, damage taken from Fire attacks -10%, damage against Undead monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74968] = {
+		unidentifiedDisplayName = "Foil Gilded Mimic Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "LUK +5", "Critical +9", "Damage against Formless monsters +24%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Gilded Mimic Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "LUK +5", "Critical +9", "Damage against Formless monsters +24%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74969] = {
+		unidentifiedDisplayName = "Foil Sun King Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "STR +4", "ATK +6%", "Damage against Undead monsters +24%", "Attacks have a 6% chance to cast Fire Bolt level 5", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Sun King Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "STR +4", "ATK +6%", "Damage against Undead monsters +24%", "Attacks have a 6% chance to cast Fire Bolt level 5", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74970] = {
+		unidentifiedDisplayName = "Foil Vine Iguana Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "AGI +4", "Max HP +7%", "FLEE +6", "^2E8B57Path Strider set, with the Leafcat Stalker and Thornrose Cards: Max HP +8%, damage against Brute monsters +10%, damage taken from Brute monsters -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Vine Iguana Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "AGI +4", "Max HP +7%", "FLEE +6", "^2E8B57Path Strider set, with the Leafcat Stalker and Thornrose Cards: Max HP +8%, damage against Brute monsters +10%, damage taken from Brute monsters -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74971] = {
+		unidentifiedDisplayName = "Foil Leafcat Stalker Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "AGI +3", "Critical +9", "Damage against Brute monsters +18%", "^2E8B57Path Strider set, with the Vine Iguana and Thornrose Cards: Max HP +8%, damage against Brute monsters +10%, damage taken from Brute monsters -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Leafcat Stalker Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "AGI +3", "Critical +9", "Damage against Brute monsters +18%", "^2E8B57Path Strider set, with the Vine Iguana and Thornrose Cards: Max HP +8%, damage against Brute monsters +10%, damage taken from Brute monsters -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74972] = {
+		unidentifiedDisplayName = "Foil Quillback Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "VIT +4", "DEF +5", "When hit, 6% chance to make the attacker bleed", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Quillback Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "VIT +4", "DEF +5", "When hit, 6% chance to make the attacker bleed", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74973] = {
+		unidentifiedDisplayName = "Foil Canopy Beetle Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "DEF +2", "Damage taken from Insect monsters -24%", "Max HP +5%", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Canopy Beetle Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "DEF +2", "Damage taken from Insect monsters -24%", "Max HP +5%", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74974] = {
+		unidentifiedDisplayName = "Foil Thornrose Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Wind attacks -24%", "FLEE +9", "AGI +3", "^2E8B57Path Strider set, with the Vine Iguana and Leafcat Stalker Cards: Max HP +8%, damage against Brute monsters +10%, damage taken from Brute monsters -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Thornrose Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Wind attacks -24%", "FLEE +9", "AGI +3", "^2E8B57Path Strider set, with the Vine Iguana and Leafcat Stalker Cards: Max HP +8%, damage against Brute monsters +10%, damage taken from Brute monsters -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74975] = {
+		unidentifiedDisplayName = "Foil Mandrake Shrieker Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "INT +3", "Resistance to Silence +60%", "Max SP +6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Mandrake Shrieker Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "INT +3", "Resistance to Silence +60%", "Max SP +6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74976] = {
+		unidentifiedDisplayName = "Foil Strangler Vine Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "STR +4", "DEX +4", "Attacks have a 12% chance to Poison the target", "Damage against Plant monsters +24%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Strangler Vine Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "STR +4", "DEX +4", "Attacks have a 12% chance to Poison the target", "Damage against Plant monsters +24%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74977] = {
+		unidentifiedDisplayName = "Foil Bramble Bear Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "VIT +4", "Max HP +9%", "Damage taken from Brute monsters -18%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Bramble Bear Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "VIT +4", "Max HP +9%", "Damage taken from Brute monsters -18%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74978] = {
+		unidentifiedDisplayName = "Foil Root Weevil Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "VIT +4", "Max HP +7%", "DEF +2", "^2E8B57Rootdeep Digger set, with the Rootborer and Lost Digger Cards: Max HP +8%, damage against Earth monsters +10%, damage taken from Earth attacks -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Root Weevil Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "VIT +4", "Max HP +7%", "DEF +2", "^2E8B57Rootdeep Digger set, with the Rootborer and Lost Digger Cards: Max HP +8%, damage against Earth monsters +10%, damage taken from Earth attacks -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74979] = {
+		unidentifiedDisplayName = "Foil Rootborer Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "STR +3", "Damage against Earth monsters +18%", "ATK +12", "HIT +6", "^2E8B57Rootdeep Digger set, with the Root Weevil and Lost Digger Cards: Max HP +8%, damage against Earth monsters +10%, damage taken from Earth attacks -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Rootborer Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "STR +3", "Damage against Earth monsters +18%", "ATK +12", "HIT +6", "^2E8B57Rootdeep Digger set, with the Root Weevil and Lost Digger Cards: Max HP +8%, damage against Earth monsters +10%, damage taken from Earth attacks -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74980] = {
+		unidentifiedDisplayName = "Foil Blindroot Mole Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "DEX +4", "Resistance to Blind +60%", "HIT +6", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Blindroot Mole Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "DEX +4", "Resistance to Blind +60%", "HIT +6", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74981] = {
+		unidentifiedDisplayName = "Foil Rot Nymph Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Dark attacks -24%", "MDEF +4", "INT +3", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Rot Nymph Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Dark attacks -24%", "MDEF +4", "INT +3", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74982] = {
+		unidentifiedDisplayName = "Foil Lost Digger Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "VIT +3", "DEF +4", "Damage taken from Undead monsters -12%", "^2E8B57Rootdeep Digger set, with the Root Weevil and Rootborer Cards: Max HP +8%, damage against Earth monsters +10%, damage taken from Earth attacks -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Lost Digger Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "VIT +3", "DEF +4", "Damage taken from Undead monsters -12%", "^2E8B57Rootdeep Digger set, with the Root Weevil and Rootborer Cards: Max HP +8%, damage against Earth monsters +10%, damage taken from Earth attacks -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74983] = {
+		unidentifiedDisplayName = "Foil Root Gnome Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Earth attacks -24%", "Max HP +5%", "VIT +2", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Root Gnome Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Earth attacks -24%", "Max HP +5%", "VIT +2", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74984] = {
+		unidentifiedDisplayName = "Foil Bloodroot Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "VIT +5", "Max HP +9%", "Attacks have a 12% chance to restore 12% of the damage dealt as HP", "Damage taken from Fire attacks -12%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Bloodroot Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "VIT +5", "Max HP +9%", "Attacks have a 12% chance to restore 12% of the damage dealt as HP", "Damage taken from Fire attacks -12%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74985] = {
+		unidentifiedDisplayName = "Foil Rot Miasma Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "STR +3", "Attacks have a 12% chance to Poison the target and a 6% chance to Curse it", "Damage against Plant and Brute monsters +18%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Rot Miasma Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "STR +3", "Attacks have a 12% chance to Poison the target and a 6% chance to Curse it", "Damage against Plant and Brute monsters +18%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74986] = {
+		unidentifiedDisplayName = "Foil Rotheart Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "VIT +4", "Max HP +12%", "Damage taken from Earth attacks -24%", "When hit, 6% chance to cast Heaven's Drive level 3 on the attacker", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Rotheart Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "VIT +4", "Max HP +12%", "Damage taken from Earth attacks -24%", "When hit, 6% chance to cast Heaven's Drive level 3 on the attacker", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74987] = {
+		unidentifiedDisplayName = "Foil Elder Rootworm Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "AGI +2", "Max HP +9%", "Damage taken from Earth attacks -30%", "Damage taken from Plant monsters -18%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Elder Rootworm Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "AGI +2", "Max HP +9%", "Damage taken from Earth attacks -30%", "Damage taken from Plant monsters -18%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74988] = {
+		unidentifiedDisplayName = "Foil Grave Collector Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "STR +4", "DEX +4", "Damage against Undead monsters +24%", "Attacks have a 12% chance to Curse the target", "Gain 36 HP for each monster you kill", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Grave Collector Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "STR +4", "DEX +4", "Damage against Undead monsters +24%", "Attacks have a 12% chance to Curse the target", "Gain 36 HP for each monster you kill", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74989] = {
+		unidentifiedDisplayName = "Foil Wootan Warrior Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "STR +3", "ATK +12", "HIT +12", "Damage against Demi-Human monsters and players +12%", "^2E8B57Wootan Raider set, with the Wootan Hunter and Vine Orc Cards: Max HP +8%, damage against Demi-Human monsters and players +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Wootan Warrior Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "STR +3", "ATK +12", "HIT +12", "Damage against Demi-Human monsters and players +12%", "^2E8B57Wootan Raider set, with the Wootan Hunter and Vine Orc Cards: Max HP +8%, damage against Demi-Human monsters and players +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74990] = {
+		unidentifiedDisplayName = "Foil Wootan Hunter Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "DEX +5", "Ranged physical damage +6%", "HIT +6", "^2E8B57Wootan Raider set, with the Wootan Warrior and Vine Orc Cards: Max HP +8%, damage against Demi-Human monsters and players +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Wootan Hunter Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "DEX +5", "Ranged physical damage +6%", "HIT +6", "^2E8B57Wootan Raider set, with the Wootan Warrior and Vine Orc Cards: Max HP +8%, damage against Demi-Human monsters and players +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74991] = {
+		unidentifiedDisplayName = "Foil Canopy Ape Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "AGI +5", "FLEE +12", "Critical +6", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Canopy Ape Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "AGI +5", "FLEE +12", "Critical +6", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74992] = {
+		unidentifiedDisplayName = "Foil Jungle Viper Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Poison attacks -24%", "Resistance to Poison +60%", "AGI +2", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Jungle Viper Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Poison attacks -24%", "Resistance to Poison +60%", "AGI +2", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74993] = {
+		unidentifiedDisplayName = "Foil Vine Orc Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "VIT +4", "Max HP +7%", "DEF +2", "^2E8B57Wootan Raider set, with the Wootan Warrior and Wootan Hunter Cards: Max HP +8%, damage against Demi-Human monsters and players +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Vine Orc Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "VIT +4", "Max HP +7%", "DEF +2", "^2E8B57Wootan Raider set, with the Wootan Warrior and Wootan Hunter Cards: Max HP +8%, damage against Demi-Human monsters and players +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74994] = {
+		unidentifiedDisplayName = "Foil Mudback Bear Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Brute monsters -24%", "Max HP +5%", "VIT +2", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Mudback Bear Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Brute monsters -24%", "Max HP +5%", "VIT +2", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74995] = {
+		unidentifiedDisplayName = "Foil Bog Hydra Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage against Earth and Fire monsters +18%", "Attacks have a 12% chance to cast Cold Bolt level 3", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Bog Hydra Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage against Earth and Fire monsters +18%", "Attacks have a 12% chance to cast Cold Bolt level 3", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74996] = {
+		unidentifiedDisplayName = "Foil War Totem Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "STR +4", "ATK +12", "Attacks have a 12% chance to Stun the target", "Damage against Demi-Human monsters and players +24%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil War Totem Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "STR +4", "ATK +12", "Attacks have a 12% chance to Stun the target", "Damage against Demi-Human monsters and players +24%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74997] = {
+		unidentifiedDisplayName = "Foil Chief Ironhide Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "STR +5", "ATK +6%", "Max HP +12%", "Damage taken from Demi-Human monsters and players -12%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Chief Ironhide Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "STR +5", "ATK +6%", "Max HP +12%", "Damage taken from Demi-Human monsters and players -12%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74998] = {
+		unidentifiedDisplayName = "Foil Silk Moth Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "INT +3", "Resistance to Sleep +60%", "MDEF +4", "^2E8B57Silkbinder set, with the Webwood Weaver and Webwood Centipede Cards: Max HP +6%, damage taken from Poison attacks -10%, damage against Insect monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Silk Moth Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "INT +3", "Resistance to Sleep +60%", "MDEF +4", "^2E8B57Silkbinder set, with the Webwood Weaver and Webwood Centipede Cards: Max HP +6%, damage taken from Poison attacks -10%, damage against Insect monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[74999] = {
+		unidentifiedDisplayName = "Foil Blood Gnat Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "AGI +5", "FLEE +12", "Critical +6", "Attacks have a 6% chance to restore 6% of the damage dealt as HP", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Blood Gnat Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "AGI +5", "FLEE +12", "Critical +6", "Attacks have a 6% chance to restore 6% of the damage dealt as HP", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75001] = {
+		unidentifiedDisplayName = "Foil Webwood Weaver Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Poison attacks -24%", "VIT +3", "Max HP +4%", "^2E8B57Silkbinder set, with the Silk Moth and Webwood Centipede Cards: Max HP +6%, damage taken from Poison attacks -10%, damage against Insect monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Webwood Weaver Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Poison attacks -24%", "VIT +3", "Max HP +4%", "^2E8B57Silkbinder set, with the Silk Moth and Webwood Centipede Cards: Max HP +6%, damage taken from Poison attacks -10%, damage against Insect monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75002] = {
+		unidentifiedDisplayName = "Foil Webwood Centipede Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Attacks have a 6% chance to Poison the target", "Damage against Insect monsters +24%", "ATK +12", "^2E8B57Silkbinder set, with the Silk Moth and Webwood Weaver Cards: Max HP +6%, damage taken from Poison attacks -10%, damage against Insect monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Webwood Centipede Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Attacks have a 6% chance to Poison the target", "Damage against Insect monsters +24%", "ATK +12", "^2E8B57Silkbinder set, with the Silk Moth and Webwood Weaver Cards: Max HP +6%, damage taken from Poison attacks -10%, damage against Insect monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75003] = {
+		unidentifiedDisplayName = "Foil Webbed Treant Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +9%", "Damage taken from Earth attacks -12%", "VIT +2", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Webbed Treant Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +9%", "Damage taken from Earth attacks -12%", "VIT +2", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75004] = {
+		unidentifiedDisplayName = "Foil Lichenback Tortoise Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "DEF +4", "VIT +3", "Max HP +5%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Lichenback Tortoise Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "DEF +4", "VIT +3", "Max HP +5%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75005] = {
+		unidentifiedDisplayName = "Foil Silk Matriarch Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Insect monsters -24%", "Max HP +6%", "Resistance to Poison +60%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Silk Matriarch Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Insect monsters -24%", "Max HP +6%", "Resistance to Poison +60%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75006] = {
+		unidentifiedDisplayName = "Foil Cocoon Imp Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Attacks have a 12% chance to Curse the target", "Damage against Demon monsters +24%", "INT +4", "DEX +4", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Cocoon Imp Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Attacks have a 12% chance to Curse the target", "Damage against Demon monsters +24%", "INT +4", "DEX +4", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75007] = {
+		unidentifiedDisplayName = "Foil Grotto Spider Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "AGI +4", "FLEE +12", "Max HP +6%", "^2E8B57Broodkeeper set, with the Brood Crawler and Spider Egg Sac Cards: Max HP +6%, damage taken from Insect monsters -10%, damage against Insect monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Grotto Spider Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "AGI +4", "FLEE +12", "Max HP +6%", "^2E8B57Broodkeeper set, with the Brood Crawler and Spider Egg Sac Cards: Max HP +6%, damage taken from Insect monsters -10%, damage against Insect monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75008] = {
+		unidentifiedDisplayName = "Foil Brood Crawler Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Attacks have a 6% chance to Blind the target", "Damage against Shadow monsters +24%", "ATK +12", "^2E8B57Broodkeeper set, with the Grotto Spider and Spider Egg Sac Cards: Max HP +6%, damage taken from Insect monsters -10%, damage against Insect monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Brood Crawler Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Attacks have a 6% chance to Blind the target", "Damage against Shadow monsters +24%", "ATK +12", "^2E8B57Broodkeeper set, with the Grotto Spider and Spider Egg Sac Cards: Max HP +6%, damage taken from Insect monsters -10%, damage against Insect monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75009] = {
+		unidentifiedDisplayName = "Foil Silkfly Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Resistance to Silence +60%", "AGI +4", "FLEE +9", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Silkfly Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Resistance to Silence +60%", "AGI +4", "FLEE +9", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75010] = {
+		unidentifiedDisplayName = "Foil Grotto Centipede Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Poison attacks -18%", "Max HP +8%", "VIT +2", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Grotto Centipede Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Poison attacks -18%", "Max HP +8%", "VIT +2", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75011] = {
+		unidentifiedDisplayName = "Foil Grotto Hornet Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "DEX +4", "ASPD +6%", "HIT +12", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Grotto Hornet Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "DEX +4", "ASPD +6%", "HIT +12", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75012] = {
+		unidentifiedDisplayName = "Foil Venom Spore Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Demon monsters -18%", "Resistance to Confusion +60%", "VIT +2", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Venom Spore Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Demon monsters -18%", "Resistance to Confusion +60%", "VIT +2", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75013] = {
+		unidentifiedDisplayName = "Foil Spider Egg Sac Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +8%", "Natural HP recovery +36%", "VIT +4", "^2E8B57Broodkeeper set, with the Grotto Spider and Brood Crawler Cards: Max HP +6%, damage taken from Insect monsters -10%, damage against Insect monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Spider Egg Sac Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +8%", "Natural HP recovery +36%", "VIT +4", "^2E8B57Broodkeeper set, with the Grotto Spider and Brood Crawler Cards: Max HP +6%, damage taken from Insect monsters -10%, damage against Insect monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75014] = {
+		unidentifiedDisplayName = "Foil Pitcher Trap Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage against Insect monsters +30%", "ATK +24", "Attacks have a 12% chance to Poison the target", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Pitcher Trap Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage against Insect monsters +30%", "ATK +24", "Attacks have a 12% chance to Poison the target", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75015] = {
+		unidentifiedDisplayName = "Foil Grotto Miasma Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Poison attacks -24%", "Resistance to Curse +60%", "Max HP +4%", "VIT +2", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Grotto Miasma Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Poison attacks -24%", "Resistance to Curse +60%", "Max HP +4%", "VIT +2", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75016] = {
+		unidentifiedDisplayName = "Foil Temple Warden Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Resistance to Stun +60%", "Max HP +4%", "DEF +3", "^2E8B57Templeguard set, with the Mossy Colossus and Vine-Choked Statue Cards: DEF +3, Resistance to Stun +30%, damage taken from Formless monsters -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Temple Warden Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Resistance to Stun +60%", "Max HP +4%", "DEF +3", "^2E8B57Templeguard set, with the Mossy Colossus and Vine-Choked Statue Cards: DEF +3, Resistance to Stun +30%, damage taken from Formless monsters -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75017] = {
+		unidentifiedDisplayName = "Foil Ruin Raider Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "ATK +24", "Critical +6", "ASPD +4%", "Attacks have a 6% chance to make the target Bleed", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Ruin Raider Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "ATK +24", "Critical +6", "ASPD +4%", "Attacks have a 6% chance to make the target Bleed", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75018] = {
+		unidentifiedDisplayName = "Foil Rubble Crawler Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Earth attacks -18%", "VIT +4", "Max HP +5%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Rubble Crawler Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Earth attacks -18%", "VIT +4", "Max HP +5%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75019] = {
+		unidentifiedDisplayName = "Foil Mossy Colossus Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Formless monsters -18%", "DEF +4", "VIT +3", "^2E8B57Templeguard set, with the Temple Warden and Vine-Choked Statue Cards: DEF +3, Resistance to Stun +30%, damage taken from Formless monsters -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Mossy Colossus Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Formless monsters -18%", "DEF +4", "VIT +3", "^2E8B57Templeguard set, with the Temple Warden and Vine-Choked Statue Cards: DEF +3, Resistance to Stun +30%, damage taken from Formless monsters -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75020] = {
+		unidentifiedDisplayName = "Foil Vine Dryad Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Resistance to Sleep +60%", "INT +4", "Natural SP recovery +24%", "Max SP +4%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Vine Dryad Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Resistance to Sleep +60%", "INT +4", "Natural SP recovery +24%", "Max SP +4%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75021] = {
+		unidentifiedDisplayName = "Foil Vine-Choked Statue Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from ranged attacks -12%", "Resistance to Blind +60%", "VIT +2", "^2E8B57Templeguard set, with the Temple Warden and Mossy Colossus Cards: DEF +3, Resistance to Stun +30%, damage taken from Formless monsters -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Vine-Choked Statue Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from ranged attacks -12%", "Resistance to Blind +60%", "VIT +2", "^2E8B57Templeguard set, with the Temple Warden and Mossy Colossus Cards: DEF +3, Resistance to Stun +30%, damage taken from Formless monsters -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75022] = {
+		unidentifiedDisplayName = "Foil Lost Temple Blade Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Critical +14", "ATK +18", "Damage against Demon monsters +24%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Lost Temple Blade Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Critical +14", "ATK +18", "Damage against Demon monsters +24%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75023] = {
+		unidentifiedDisplayName = "Foil Cursed Scripture Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "INT +4", "MATK +6%", "Resistance to Curse +60%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Cursed Scripture Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "INT +4", "MATK +6%", "Resistance to Curse +60%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75024] = {
+		unidentifiedDisplayName = "Foil Wrecker Cutthroat Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "ATK +24", "Damage against Demi-Human monsters +18%", "Critical +6", "^2E8B57Wreckers set, with the Bull Seal and Barnacle Crawler Cards: Max HP +6%, damage taken from Water attacks -10%, damage against Fish monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Wrecker Cutthroat Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "ATK +24", "Damage against Demi-Human monsters +18%", "Critical +6", "^2E8B57Wreckers set, with the Bull Seal and Barnacle Crawler Cards: Max HP +6%, damage taken from Water attacks -10%, damage against Fish monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75025] = {
+		unidentifiedDisplayName = "Foil Bull Seal Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +7%", "Damage taken from Water attacks -12%", "VIT +4", "^2E8B57Wreckers set, with the Wrecker Cutthroat and Barnacle Crawler Cards: Max HP +6%, damage taken from Water attacks -10%, damage against Fish monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Bull Seal Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +7%", "Damage taken from Water attacks -12%", "VIT +4", "^2E8B57Wreckers set, with the Wrecker Cutthroat and Barnacle Crawler Cards: Max HP +6%, damage taken from Water attacks -10%, damage against Fish monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75026] = {
+		unidentifiedDisplayName = "Foil Rockpool Star Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Resistance to Freeze +60%", "AGI +3", "FLEE +9", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Rockpool Star Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Resistance to Freeze +60%", "AGI +3", "FLEE +9", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75027] = {
+		unidentifiedDisplayName = "Foil Barnacle Crawler Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Fish monsters -18%", "DEF +4", "VIT +3", "^2E8B57Wreckers set, with the Wrecker Cutthroat and Bull Seal Cards: Max HP +6%, damage taken from Water attacks -10%, damage against Fish monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Barnacle Crawler Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Fish monsters -18%", "DEF +4", "VIT +3", "^2E8B57Wreckers set, with the Wrecker Cutthroat and Bull Seal Cards: Max HP +6%, damage taken from Water attacks -10%, damage against Fish monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75028] = {
+		unidentifiedDisplayName = "Foil Tidewrack Lurker Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Resistance to Poison +60%", "Damage taken from Poison attacks -12%", "Max HP +4%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Tidewrack Lurker Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Resistance to Poison +60%", "Damage taken from Poison attacks -12%", "Max HP +4%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75029] = {
+		unidentifiedDisplayName = "Foil Wreck Gull Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "DEX +5", "HIT +12", "AGI +3", "Critical +4", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Wreck Gull Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "DEX +5", "HIT +12", "AGI +3", "Critical +4", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75030] = {
+		unidentifiedDisplayName = "Foil Beacon Keeper Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "INT +5", "MATK +8%", "Fire Bolt damage +12%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Beacon Keeper Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "INT +5", "MATK +8%", "Fire Bolt damage +12%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75031] = {
+		unidentifiedDisplayName = "Foil Drift Kraken Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Ghost attacks -24%", "Resistance to Curse +60%", "Max HP +6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Drift Kraken Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Ghost attacks -24%", "Resistance to Curse +60%", "Max HP +6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75032] = {
+		unidentifiedDisplayName = "Foil Drowned Pirate Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "ATK +24", "Damage against Water monsters +18%", "STR +3", "^2E8B57Smugglers' Run set, with the Reef Merman and Smuggler Lookout Cards: AGI +4, FLEE +12, damage taken from Water attacks -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Drowned Pirate Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "ATK +24", "Damage against Water monsters +18%", "STR +3", "^2E8B57Smugglers' Run set, with the Reef Merman and Smuggler Lookout Cards: AGI +4, FLEE +12, damage taken from Water attacks -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75033] = {
+		unidentifiedDisplayName = "Foil Reef Merman Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Water attacks -24%", "MDEF +6", "INT +3", "^2E8B57Smugglers' Run set, with the Drowned Pirate and Smuggler Lookout Cards: AGI +4, FLEE +12, damage taken from Water attacks -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Reef Merman Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Water attacks -24%", "MDEF +6", "INT +3", "^2E8B57Smugglers' Run set, with the Drowned Pirate and Smuggler Lookout Cards: AGI +4, FLEE +12, damage taken from Water attacks -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75034] = {
+		unidentifiedDisplayName = "Foil Smuggler Lookout Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "DEX +5", "Damage with ranged physical attacks +8%", "HIT +6", "^2E8B57Smugglers' Run set, with the Drowned Pirate and Reef Merman Cards: AGI +4, FLEE +12, damage taken from Water attacks -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Smuggler Lookout Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "DEX +5", "Damage with ranged physical attacks +8%", "HIT +6", "^2E8B57Smugglers' Run set, with the Drowned Pirate and Reef Merman Cards: AGI +4, FLEE +12, damage taken from Water attacks -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75035] = {
+		unidentifiedDisplayName = "Foil Powder Imp Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Fire attacks -24%", "FLEE +9", "AGI +3", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Powder Imp Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Fire attacks -24%", "FLEE +9", "AGI +3", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75036] = {
+		unidentifiedDisplayName = "Foil Cove Otter Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "AGI +4", "ASPD +5%", "FLEE +9", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Cove Otter Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "AGI +4", "ASPD +5%", "FLEE +9", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75037] = {
+		unidentifiedDisplayName = "Foil Bilge Clam Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "VIT +3", "DEF +4", "Resistance to Stun +36%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Bilge Clam Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "VIT +3", "DEF +4", "Resistance to Stun +36%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75038] = {
+		unidentifiedDisplayName = "Foil Smugglers' Mine Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "STR +4", "ATK +18", "Resistance to Stun +36%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Smugglers' Mine Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "STR +4", "ATK +18", "Resistance to Stun +36%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75039] = {
+		unidentifiedDisplayName = "Foil Grotto Pike Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "ATK +24", "Attacks have a 6% chance to make the target Bleed", "HIT +12", "Damage against Fish monsters +12%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Grotto Pike Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "ATK +24", "Attacks have a 6% chance to make the target Bleed", "HIT +12", "Damage against Fish monsters +12%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75040] = {
+		unidentifiedDisplayName = "Foil Drowned Smuggler Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Undead monsters -24%", "Max SP +12%", "Resistance to Confusion +60%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Drowned Smuggler Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Undead monsters -24%", "Max SP +12%", "Resistance to Confusion +60%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75041] = {
+		unidentifiedDisplayName = "Foil Cargo Brute Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "STR +6", "Max HP +12%", "Attacks have a 6% chance to Stun the target", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Cargo Brute Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "STR +6", "Max HP +12%", "Attacks have a 6% chance to Stun the target", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75042] = {
+		unidentifiedDisplayName = "Foil Drowned Pilgrim Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "VIT +3", "Max HP +5%", "Resistance to Curse +60%", "^2E8B57Drowned Order set, with the Hymnless Acolyte and Drowned Gunner Cards: Max HP +6%, damage taken from Undead monsters -10%, MDEF +3^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Drowned Pilgrim Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "VIT +3", "Max HP +5%", "Resistance to Curse +60%", "^2E8B57Drowned Order set, with the Hymnless Acolyte and Drowned Gunner Cards: Max HP +6%, damage taken from Undead monsters -10%, MDEF +3^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75043] = {
+		unidentifiedDisplayName = "Foil Hymnless Acolyte Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "INT +4", "MDEF +4", "Resistance to Silence +60%", "^2E8B57Drowned Order set, with the Drowned Pilgrim and Drowned Gunner Cards: Max HP +6%, damage taken from Undead monsters -10%, MDEF +3^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Hymnless Acolyte Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "INT +4", "MDEF +4", "Resistance to Silence +60%", "^2E8B57Drowned Order set, with the Drowned Pilgrim and Drowned Gunner Cards: Max HP +6%, damage taken from Undead monsters -10%, MDEF +3^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75044] = {
+		unidentifiedDisplayName = "Foil Bonefin Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "ATK +24", "Damage against Undead monsters +12%", "HIT +12", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Bonefin Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "ATK +24", "Damage against Undead monsters +12%", "HIT +12", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75045] = {
+		unidentifiedDisplayName = "Foil Saltmarsh Toad Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "AGI +3", "Max HP +6%", "Resistance to Poison +60%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Saltmarsh Toad Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "AGI +3", "Max HP +6%", "Resistance to Poison +60%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75046] = {
+		unidentifiedDisplayName = "Foil Brine Whelp Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "AGI +3", "FLEE +9", "Resistance to Freeze +60%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Brine Whelp Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "AGI +3", "FLEE +9", "Resistance to Freeze +60%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75047] = {
+		unidentifiedDisplayName = "Foil Drowned Gunner Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "DEX +4", "HIT +12", "Ranged physical damage +6%", "^2E8B57Drowned Order set, with the Drowned Pilgrim and Hymnless Acolyte Cards: Max HP +6%, damage taken from Undead monsters -10%, MDEF +3^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Drowned Gunner Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "DEX +4", "HIT +12", "Ranged physical damage +6%", "^2E8B57Drowned Order set, with the Drowned Pilgrim and Hymnless Acolyte Cards: Max HP +6%, damage taken from Undead monsters -10%, MDEF +3^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75048] = {
+		unidentifiedDisplayName = "Foil Faithless Templar Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "STR +4", "Damage against Undead monsters +18%", "Ignores 36% of Undead monsters' DEF", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Faithless Templar Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "STR +4", "Damage against Undead monsters +18%", "Ignores 36% of Undead monsters' DEF", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75049] = {
+		unidentifiedDisplayName = "Foil Tyrant's Hound Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "AGI +5", "ASPD +6%", "FLEE +12", "Attacks have a 6% chance to Freeze the target", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Tyrant's Hound Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "AGI +5", "ASPD +6%", "FLEE +12", "Attacks have a 6% chance to Freeze the target", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75050] = {
+		unidentifiedDisplayName = "Foil Drowned Chorister Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "INT +3", "Max SP +6%", "Resistance to Sleep +60%", "^2E8B57Temple Choir set, with the Bell-Bound Penitent and Abyssal Deacon Cards: Max SP +8%, INT +3, Resistance to Silence +50%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Drowned Chorister Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "INT +3", "Max SP +6%", "Resistance to Sleep +60%", "^2E8B57Temple Choir set, with the Bell-Bound Penitent and Abyssal Deacon Cards: Max SP +8%, INT +3, Resistance to Silence +50%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75051] = {
+		unidentifiedDisplayName = "Foil Bell-Bound Penitent Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "VIT +3", "MDEF +4", "Resistance to Curse +60%", "^2E8B57Temple Choir set, with the Drowned Chorister and Abyssal Deacon Cards: Max SP +8%, INT +3, Resistance to Silence +50%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Bell-Bound Penitent Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "VIT +3", "MDEF +4", "Resistance to Curse +60%", "^2E8B57Temple Choir set, with the Drowned Chorister and Abyssal Deacon Cards: Max SP +8%, INT +3, Resistance to Silence +50%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75052] = {
+		unidentifiedDisplayName = "Foil Ossuary Hopper Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "VIT +3", "Max HP +6%", "Resistance to Stun +36%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Ossuary Hopper Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "VIT +3", "Max HP +6%", "Resistance to Stun +36%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75053] = {
+		unidentifiedDisplayName = "Foil Font Horror Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +5%", "Damage taken from Water attacks -12%", "Resistance to Poison +60%", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Font Horror Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +5%", "Damage taken from Water attacks -12%", "Resistance to Poison +60%", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75054] = {
+		unidentifiedDisplayName = "Foil Abyssal Deacon Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "INT +4", "MATK +5%", "MDEF +4", "^2E8B57Temple Choir set, with the Drowned Chorister and Bell-Bound Penitent Cards: Max SP +8%, INT +3, Resistance to Silence +50%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Abyssal Deacon Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "INT +4", "MATK +5%", "MDEF +4", "^2E8B57Temple Choir set, with the Drowned Chorister and Bell-Bound Penitent Cards: Max SP +8%, INT +3, Resistance to Silence +50%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75055] = {
+		unidentifiedDisplayName = "Foil Reliquary Doll Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "ATK +30", "Damage against Demon monsters +12%", "Critical +6", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Reliquary Doll Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "ATK +30", "Damage against Demon monsters +12%", "Critical +6", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75056] = {
+		unidentifiedDisplayName = "Foil Tidebound Knight Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "VIT +5", "Max HP +12%", "Reflects 12% of melee damage taken", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Tidebound Knight Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "VIT +5", "Max HP +12%", "Reflects 12% of melee damage taken", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75057] = {
+		unidentifiedDisplayName = "Foil Drowned Abbess Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "INT +3", "MATK +6%", "Cast time -9%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Drowned Abbess Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "INT +3", "MATK +6%", "Cast time -9%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75058] = {
+		unidentifiedDisplayName = "Foil Belfry Gremlin Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "AGI +4", "FLEE +18", "Damage taken from Demon monsters -24%", "Resistance to Silence +60%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Belfry Gremlin Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "AGI +4", "FLEE +18", "Damage taken from Demon monsters -24%", "Resistance to Silence +60%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75059] = {
+		unidentifiedDisplayName = "Foil Font Devourer Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "STR +4", "Damage against Water monsters +30%", "Damage against Demon monsters +18%", "Gain 24 HP for each monster you kill", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Font Devourer Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "STR +4", "Damage against Water monsters +30%", "Damage against Demon monsters +18%", "Gain 24 HP for each monster you kill", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75060] = {
+		unidentifiedDisplayName = "Foil Shell Vanguard Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "AGI +4", "FLEE +12", "Max HP +6%", "^2E8B57Tyrant's Court set, with the Coral Bulwark and Knight of the Deep Cards: Max HP +8%, DEF +5, Damage taken from Water attacks -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Shell Vanguard Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "AGI +4", "FLEE +12", "Max HP +6%", "^2E8B57Tyrant's Court set, with the Coral Bulwark and Knight of the Deep Cards: Max HP +8%, DEF +5, Damage taken from Water attacks -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75061] = {
+		unidentifiedDisplayName = "Foil Coral Bulwark Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "DEF +4", "VIT +2", "Damage taken from Water attacks -18%", "^2E8B57Tyrant's Court set, with the Shell Vanguard and Knight of the Deep Cards: Max HP +8%, DEF +5, Damage taken from Water attacks -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Coral Bulwark Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "DEF +4", "VIT +2", "Damage taken from Water attacks -18%", "^2E8B57Tyrant's Court set, with the Shell Vanguard and Knight of the Deep Cards: Max HP +8%, DEF +5, Damage taken from Water attacks -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75062] = {
+		unidentifiedDisplayName = "Foil Knight of the Deep Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "STR +3", "ATK +18", "Damage against Large monsters +12%", "Damage against Water monsters +18%", "^2E8B57Tyrant's Court set, with the Shell Vanguard and Coral Bulwark Cards: Max HP +8%, DEF +5, Damage taken from Water attacks -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Knight of the Deep Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "STR +3", "ATK +18", "Damage against Large monsters +12%", "Damage against Water monsters +18%", "^2E8B57Tyrant's Court set, with the Shell Vanguard and Coral Bulwark Cards: Max HP +8%, DEF +5, Damage taken from Water attacks -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75063] = {
+		unidentifiedDisplayName = "Foil Tide Elemental Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "INT +4", "MATK +7%", "Water magic damage +18%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Tide Elemental Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "INT +4", "MATK +7%", "Water magic damage +18%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75064] = {
+		unidentifiedDisplayName = "Foil Gallows Tree Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Resistance to Curse +60%", "Max HP +5%", "Damage taken from Shadow attacks -12%", "^2E8B57Gallows set, with the Headless Knight and Heath Butcher Cards: Max HP +6%, damage against Undead monsters +10%, damage taken from Undead monsters -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Gallows Tree Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Resistance to Curse +60%", "Max HP +5%", "Damage taken from Shadow attacks -12%", "^2E8B57Gallows set, with the Headless Knight and Heath Butcher Cards: Max HP +6%, damage against Undead monsters +10%, damage taken from Undead monsters -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75065] = {
+		unidentifiedDisplayName = "Foil Headless Knight Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "VIT +4", "Max HP +6%", "Resistance to Stun +36%", "^2E8B57Gallows set, with the Gallows Tree and Heath Butcher Cards: Max HP +6%, damage against Undead monsters +10%, damage taken from Undead monsters -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Headless Knight Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "VIT +4", "Max HP +6%", "Resistance to Stun +36%", "^2E8B57Gallows set, with the Gallows Tree and Heath Butcher Cards: Max HP +6%, damage against Undead monsters +10%, damage taken from Undead monsters -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75066] = {
+		unidentifiedDisplayName = "Foil Heath Butcher Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "ATK +24", "Damage against Undead monsters +18%", "Attacks have a 6% chance to make the target Bleed", "^2E8B57Gallows set, with the Gallows Tree and Headless Knight Cards: Max HP +6%, damage against Undead monsters +10%, damage taken from Undead monsters -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Heath Butcher Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "ATK +24", "Damage against Undead monsters +18%", "Attacks have a 6% chance to make the target Bleed", "^2E8B57Gallows set, with the Gallows Tree and Headless Knight Cards: Max HP +6%, damage against Undead monsters +10%, damage taken from Undead monsters -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75067] = {
+		unidentifiedDisplayName = "Foil Grave Robber Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Resistance to Poison +60%", "VIT +3", "Max HP +5%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Grave Robber Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Resistance to Poison +60%", "VIT +3", "Max HP +5%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75068] = {
+		unidentifiedDisplayName = "Foil Hanged Man Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Resistance to Curse and Silence +36%", "INT +3", "MDEF +4", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Hanged Man Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Resistance to Curse and Silence +36%", "INT +3", "MDEF +4", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75069] = {
+		unidentifiedDisplayName = "Foil Lantern Lad Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Undead monsters -18%", "DEF +4", "VIT +3", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Lantern Lad Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Undead monsters -18%", "DEF +4", "VIT +3", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75070] = {
+		unidentifiedDisplayName = "Foil Gallows Witch Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "INT +5", "MATK +6%", "Shadow magic damage +18%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Gallows Witch Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "INT +5", "MATK +6%", "Shadow magic damage +18%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75071] = {
+		unidentifiedDisplayName = "Foil Heath Nightmare Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "AGI +5", "FLEE +14", "Max HP +6%", "Attacks have a 12% chance to put the target to Sleep", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Heath Nightmare Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "AGI +5", "FLEE +14", "Max HP +6%", "Attacks have a 12% chance to put the target to Sleep", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75072] = {
+		unidentifiedDisplayName = "Foil Veiled Mourner Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Earth attacks -18%", "Max HP +5%", "FLEE +14", "^2E8B57Mourning set, with the Weeping Widow and Grief Willow Cards: Max HP +6%, damage taken from Shadow attacks -10%, damage against Undead monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Veiled Mourner Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Earth attacks -18%", "Max HP +5%", "FLEE +14", "^2E8B57Mourning set, with the Weeping Widow and Grief Willow Cards: Max HP +6%, damage taken from Shadow attacks -10%, damage against Undead monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75073] = {
+		unidentifiedDisplayName = "Foil Weeping Widow Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Resistance to Curse and Blind +36%", "Max SP +6%", "INT +3", "^2E8B57Mourning set, with the Veiled Mourner and Grief Willow Cards: Max HP +6%, damage taken from Shadow attacks -10%, damage against Undead monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Weeping Widow Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Resistance to Curse and Blind +36%", "Max SP +6%", "INT +3", "^2E8B57Mourning set, with the Veiled Mourner and Grief Willow Cards: Max HP +6%, damage taken from Shadow attacks -10%, damage against Undead monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75074] = {
+		unidentifiedDisplayName = "Foil River Wraith Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +7%", "Damage taken from Undead monsters -12%", "VIT +3", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil River Wraith Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +7%", "Damage taken from Undead monsters -12%", "VIT +3", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75075] = {
+		unidentifiedDisplayName = "Foil Grief Willow Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Water attacks -18%", "DEF +4", "Max HP +4%", "^2E8B57Mourning set, with the Veiled Mourner and Weeping Widow Cards: Max HP +6%, damage taken from Shadow attacks -10%, damage against Undead monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Grief Willow Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Water attacks -18%", "DEF +4", "Max HP +4%", "^2E8B57Mourning set, with the Veiled Mourner and Weeping Widow Cards: Max HP +6%, damage taken from Shadow attacks -10%, damage against Undead monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75076] = {
+		unidentifiedDisplayName = "Foil Mire Pilgrim Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "VIT +4", "Max HP +6%", "Resistance to Poison +36%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Mire Pilgrim Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "VIT +4", "Max HP +6%", "Resistance to Poison +36%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75077] = {
+		unidentifiedDisplayName = "Foil Lady of Sorrows Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "ATK +24", "Damage against Undead monsters +30%", "Attacks have a 6% chance to turn 6% of the damage dealt into HP", "Attacks have a 12% chance to Silence the target", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Lady of Sorrows Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "ATK +24", "Damage against Undead monsters +30%", "Attacks have a 6% chance to turn 6% of the damage dealt into HP", "Attacks have a 12% chance to Silence the target", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75078] = {
+		unidentifiedDisplayName = "Foil Ferryman's Shade Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "AGI +4", "ASPD +6%", "Attacks have a 3.6% chance to cast Soul Strike level 3 on the target", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Ferryman's Shade Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "AGI +4", "ASPD +6%", "Attacks have a 3.6% chance to cast Soul Strike level 3 on the target", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75079] = {
+		unidentifiedDisplayName = "Foil Drowned Dead Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +7%", "Damage taken from Water attacks -18%", "VIT +3", "^2E8B57Shore set, with the Shore Ghoul and Wailing Wife Cards: Max HP +6%, damage taken from Water attacks -10%, damage against Undead monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Drowned Dead Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +7%", "Damage taken from Water attacks -18%", "VIT +3", "^2E8B57Shore set, with the Shore Ghoul and Wailing Wife Cards: Max HP +6%, damage taken from Water attacks -10%, damage against Undead monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75080] = {
+		unidentifiedDisplayName = "Foil Shore Ghoul Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +6%", "HP recovery +48%", "Resistance to Stun +36%", "^2E8B57Shore set, with the Drowned Dead and Wailing Wife Cards: Max HP +6%, damage taken from Water attacks -10%, damage against Undead monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Shore Ghoul Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +6%", "HP recovery +48%", "Resistance to Stun +36%", "^2E8B57Shore set, with the Drowned Dead and Wailing Wife Cards: Max HP +6%, damage taken from Water attacks -10%, damage against Undead monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75081] = {
+		unidentifiedDisplayName = "Foil Wailing Wife Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Resistance to Silence and Sleep +36%", "Max SP +6%", "DEX +3", "^2E8B57Shore set, with the Drowned Dead and Shore Ghoul Cards: Max HP +6%, damage taken from Water attacks -10%, damage against Undead monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Wailing Wife Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Resistance to Silence and Sleep +36%", "Max SP +6%", "DEX +3", "^2E8B57Shore set, with the Drowned Dead and Shore Ghoul Cards: Max HP +6%, damage taken from Water attacks -10%, damage against Undead monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75082] = {
+		unidentifiedDisplayName = "Foil Shellback Crawler Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "DEF +4", "Damage taken from Water attacks -12%", "Damage taken from Fish monsters -18%", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Shellback Crawler Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "DEF +4", "Damage taken from Water attacks -12%", "Damage taken from Fish monsters -18%", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75083] = {
+		unidentifiedDisplayName = "Foil Salt Wight Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Water attacks -12%", "Resistance to Blind +60%", "FLEE +12", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Salt Wight Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Water attacks -12%", "Resistance to Blind +60%", "FLEE +12", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75084] = {
+		unidentifiedDisplayName = "Foil Tide Revenant Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "ATK +24", "Damage against Undead monsters +24%", "Attacks have a 3.6% chance to cast Fire Bolt level 3 on the target", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Tide Revenant Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "ATK +24", "Damage against Undead monsters +24%", "Attacks have a 3.6% chance to cast Fire Bolt level 3 on the target", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75085] = {
+		unidentifiedDisplayName = "Foil Bell Siren Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "INT +4", "Cast time -6%", "Max SP +6%", "Magic attacks have a 6% chance to cast Cold Bolt level 3 on the target", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Bell Siren Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "INT +4", "Cast time -6%", "Max SP +6%", "Magic attacks have a 6% chance to cast Cold Bolt level 3 on the target", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75086] = {
+		unidentifiedDisplayName = "Foil Charred Monk Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +6%", "Damage taken from Fire attacks -18%", "STR +3", "^2E8B57Cathedral set, with the Cinder Nun and Flagellant Cards: Max HP +5%, damage taken from Fire attacks -10%, damage taken from Undead monsters -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Charred Monk Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +6%", "Damage taken from Fire attacks -18%", "STR +3", "^2E8B57Cathedral set, with the Cinder Nun and Flagellant Cards: Max HP +5%, damage taken from Fire attacks -10%, damage taken from Undead monsters -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75087] = {
+		unidentifiedDisplayName = "Foil Cinder Nun Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Resistance to Blind and Curse +36%", "INT +3", "Max SP +6%", "^2E8B57Cathedral set, with the Charred Monk and Flagellant Cards: Max HP +5%, damage taken from Fire attacks -10%, damage taken from Undead monsters -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Cinder Nun Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Resistance to Blind and Curse +36%", "INT +3", "Max SP +6%", "^2E8B57Cathedral set, with the Charred Monk and Flagellant Cards: Max HP +5%, damage taken from Fire attacks -10%, damage taken from Undead monsters -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75088] = {
+		unidentifiedDisplayName = "Foil Flagellant Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +7%", "AGI +3", "FLEE +12", "^2E8B57Cathedral set, with the Charred Monk and Cinder Nun Cards: Max HP +5%, damage taken from Fire attacks -10%, damage taken from Undead monsters -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Flagellant Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +7%", "AGI +3", "FLEE +12", "^2E8B57Cathedral set, with the Charred Monk and Cinder Nun Cards: Max HP +5%, damage taken from Fire attacks -10%, damage taken from Undead monsters -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75089] = {
+		unidentifiedDisplayName = "Foil Soot Gargoyle Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from ranged attacks -12%", "Damage taken from Wind attacks -18%", "DEX +4", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Soot Gargoyle Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from ranged attacks -12%", "Damage taken from Wind attacks -18%", "DEX +4", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75090] = {
+		unidentifiedDisplayName = "Foil Relic Keeper Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "DEF +3", "Damage taken from Undead monsters -18%", "Resistance to Stone +36%", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Relic Keeper Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "DEF +3", "Damage taken from Undead monsters -18%", "Resistance to Stone +36%", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75091] = {
+		unidentifiedDisplayName = "Foil Censer Bearer Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "ATK +24", "Damage against Demon monsters +24%", "Damage against Shadow monsters +12%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Censer Bearer Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "ATK +24", "Damage against Demon monsters +24%", "Damage against Shadow monsters +12%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75092] = {
+		unidentifiedDisplayName = "Foil Ashen Saint Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "INT +4", "Fire magic damage +18%", "Max SP +6%", "Magic attacks have a 6% chance to cast Fire Ball level 3 on the target", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Ashen Saint Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "INT +4", "Fire magic damage +18%", "Max SP +6%", "Magic attacks have a 6% chance to cast Fire Ball level 3 on the target", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75093] = {
+		unidentifiedDisplayName = "Foil Fallen Seraph Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "DEF +3", "Damage taken from Demon monsters -18%", "Resistance to Silence +36%", "^2E8B57Damned set, with the Pit Imp and Damned Sellsword Cards: Max HP +5%, damage taken from Demon monsters -10%, damage taken from Shadow attacks -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Fallen Seraph Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "DEF +3", "Damage taken from Demon monsters -18%", "Resistance to Silence +36%", "^2E8B57Damned set, with the Pit Imp and Damned Sellsword Cards: Max HP +5%, damage taken from Demon monsters -10%, damage taken from Shadow attacks -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75094] = {
+		unidentifiedDisplayName = "Foil Pit Imp Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Resistance to Confusion and Sleep +36%", "DEX +3", "Max SP +6%", "^2E8B57Damned set, with the Fallen Seraph and Damned Sellsword Cards: Max HP +5%, damage taken from Demon monsters -10%, damage taken from Shadow attacks -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Pit Imp Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Resistance to Confusion and Sleep +36%", "DEX +3", "Max SP +6%", "^2E8B57Damned set, with the Fallen Seraph and Damned Sellsword Cards: Max HP +5%, damage taken from Demon monsters -10%, damage taken from Shadow attacks -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75095] = {
+		unidentifiedDisplayName = "Foil Damned Sellsword Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +6%", "Resistance to Bleeding +36%", "STR +3", "VIT +2", "^2E8B57Damned set, with the Fallen Seraph and Pit Imp Cards: Max HP +5%, damage taken from Demon monsters -10%, damage taken from Shadow attacks -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Damned Sellsword Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +6%", "Resistance to Bleeding +36%", "STR +3", "VIT +2", "^2E8B57Damned set, with the Fallen Seraph and Pit Imp Cards: Max HP +5%, damage taken from Demon monsters -10%, damage taken from Shadow attacks -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75096] = {
+		unidentifiedDisplayName = "Foil Gate Hound Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +6%", "Damage taken from Fire attacks -18%", "AGI +3", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Gate Hound Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +6%", "Damage taken from Fire attacks -18%", "AGI +3", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75097] = {
+		unidentifiedDisplayName = "Foil Hell's Jester Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "LUK +4", "Perfect Dodge +5", "Resistance to Curse +36%", "Critical +6", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Hell's Jester Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "LUK +4", "Perfect Dodge +5", "Resistance to Curse +36%", "Critical +6", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75098] = {
+		unidentifiedDisplayName = "Foil Ash Duelist Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Perfect Dodge +5", "DEX +4", "Damage taken from melee attacks -12%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Ash Duelist Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Perfect Dodge +5", "DEX +4", "Damage taken from melee attacks -12%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75099] = {
+		unidentifiedDisplayName = "Foil Blood Countess Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Physical attacks have a 12% chance to restore 6% of the damage dealt as HP", "Attack speed +6%", "STR +4", "Damage against Demi-Human monsters +18%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Blood Countess Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Physical attacks have a 12% chance to restore 6% of the damage dealt as HP", "Attack speed +6%", "STR +4", "Damage against Demi-Human monsters +18%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75100] = {
+		unidentifiedDisplayName = "Foil Hell Warden Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "ATK +24", "Damage against large monsters +24%", "Physical attacks have a 6% chance to Stun the target", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Hell Warden Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "ATK +24", "Damage against large monsters +24%", "Physical attacks have a 6% chance to Stun the target", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75101] = {
+		unidentifiedDisplayName = "Foil Hellhound Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +6%", "Damage taken from Fire attacks -18%", "VIT +3", "^2E8B57Brimstone set, with the Cinder Fiend and Ember Skull Cards: Damage taken from Fire attacks -10%, Max HP +5%, damage against Fire monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Hellhound Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +6%", "Damage taken from Fire attacks -18%", "VIT +3", "^2E8B57Brimstone set, with the Cinder Fiend and Ember Skull Cards: Damage taken from Fire attacks -10%, Max HP +5%, damage against Fire monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75102] = {
+		unidentifiedDisplayName = "Foil Cinder Fiend Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage against Water monsters +12%", "Damage against Demon monsters +12%", "ATK +24", "^2E8B57Brimstone set, with the Hellhound and Ember Skull Cards: Damage taken from Fire attacks -10%, Max HP +5%, damage against Fire monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Cinder Fiend Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage against Water monsters +12%", "Damage against Demon monsters +12%", "ATK +24", "^2E8B57Brimstone set, with the Hellhound and Ember Skull Cards: Damage taken from Fire attacks -10%, Max HP +5%, damage against Fire monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75103] = {
+		unidentifiedDisplayName = "Foil Ember Skull Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Fire attacks -18%", "Damage taken from Demon monsters -18%", "MDEF +4", "^2E8B57Brimstone set, with the Hellhound and Cinder Fiend Cards: Damage taken from Fire attacks -10%, Max HP +5%, damage against Fire monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Ember Skull Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Fire attacks -18%", "Damage taken from Demon monsters -18%", "MDEF +4", "^2E8B57Brimstone set, with the Hellhound and Cinder Fiend Cards: Damage taken from Fire attacks -10%, Max HP +5%, damage against Fire monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75104] = {
+		unidentifiedDisplayName = "Foil Hellfire Mule Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "STR +3", "VIT +3", "Max HP +6%", "Damage taken from Demon monsters -12%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Hellfire Mule Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "STR +3", "VIT +3", "Max HP +6%", "Damage taken from Demon monsters -12%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75105] = {
+		unidentifiedDisplayName = "Foil Forge Bull Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Fire attacks -12%", "DEF +3", "Resistance to Stun +36%", "VIT +2", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Forge Bull Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Fire attacks -12%", "DEF +3", "Resistance to Stun +36%", "VIT +2", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75106] = {
+		unidentifiedDisplayName = "Foil Slag Construct Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "DEF +3", "Max HP +6%", "Damage taken from large monsters -12%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Slag Construct Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "DEF +3", "Max HP +6%", "Damage taken from large monsters -12%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75107] = {
+		unidentifiedDisplayName = "Foil Magma Sprite Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "INT +3", "MATK +6%", "Max SP +6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Magma Sprite Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "INT +3", "MATK +6%", "Max SP +6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75108] = {
+		unidentifiedDisplayName = "Foil Pyre Knight Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +6%", "Damage taken from Fire attacks -24%", "STR +4", "DEF +2", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Pyre Knight Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +6%", "Damage taken from Fire attacks -24%", "STR +4", "DEF +2", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75109] = {
+		unidentifiedDisplayName = "Foil Ashbound Ronin Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Critical +12", "Critical damage +18%", "Damage against Demi-Human monsters +12%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Ashbound Ronin Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Critical +12", "Critical damage +18%", "Damage against Demi-Human monsters +12%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75110] = {
+		unidentifiedDisplayName = "Foil Wailing Matron Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "INT +3", "Damage taken from Shadow attacks -18%", "Resistance to Silence +36%", "MDEF +3", "^2E8B57Pale Court set, with the Throne Guard and Grief Shade Cards: Damage taken from Undead monsters -10%, Max HP +5%, damage taken from Shadow attacks -12%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Wailing Matron Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "INT +3", "Damage taken from Shadow attacks -18%", "Resistance to Silence +36%", "MDEF +3", "^2E8B57Pale Court set, with the Throne Guard and Grief Shade Cards: Damage taken from Undead monsters -10%, Max HP +5%, damage taken from Shadow attacks -12%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75111] = {
+		unidentifiedDisplayName = "Foil Throne Guard Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "DEF +3", "Damage taken from Undead monsters -18%", "Max HP +6%", "^2E8B57Pale Court set, with the Wailing Matron and Grief Shade Cards: Damage taken from Undead monsters -10%, Max HP +5%, damage taken from Shadow attacks -12%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Throne Guard Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "DEF +3", "Damage taken from Undead monsters -18%", "Max HP +6%", "^2E8B57Pale Court set, with the Wailing Matron and Grief Shade Cards: Damage taken from Undead monsters -10%, Max HP +5%, damage taken from Shadow attacks -12%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75112] = {
+		unidentifiedDisplayName = "Foil Grief Shade Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Ghost attacks -18%", "Flee +12", "AGI +4", "^2E8B57Pale Court set, with the Wailing Matron and Throne Guard Cards: Damage taken from Undead monsters -10%, Max HP +5%, damage taken from Shadow attacks -12%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Grief Shade Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Ghost attacks -18%", "Flee +12", "AGI +4", "^2E8B57Pale Court set, with the Wailing Matron and Throne Guard Cards: Damage taken from Undead monsters -10%, Max HP +5%, damage taken from Shadow attacks -12%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75113] = {
+		unidentifiedDisplayName = "Foil Despair Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage against Undead monsters +18%", "Damage against Ghost monsters +18%", "STR +3", "ATK +18", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Despair Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage against Undead monsters +18%", "Damage against Ghost monsters +18%", "STR +3", "ATK +18", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75114] = {
+		unidentifiedDisplayName = "Foil Storm Harpy Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Wind attacks -18%", "Flee +12", "AGI +3", "Max HP +4%", "^2E8B57Windscar set, with the Thundergoat and Gale Spirit Cards: ASPD +3%, damage taken from Wind attacks -10%, Max HP +5%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Storm Harpy Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Wind attacks -18%", "Flee +12", "AGI +3", "Max HP +4%", "^2E8B57Windscar set, with the Thundergoat and Gale Spirit Cards: ASPD +3%, damage taken from Wind attacks -10%, Max HP +5%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75115] = {
+		unidentifiedDisplayName = "Foil Thundergoat Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +7%", "DEF +3", "Damage taken from Wind attacks -12%", "^2E8B57Windscar set, with the Storm Harpy and Gale Spirit Cards: ASPD +3%, damage taken from Wind attacks -10%, Max HP +5%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Thundergoat Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +7%", "DEF +3", "Damage taken from Wind attacks -12%", "^2E8B57Windscar set, with the Storm Harpy and Gale Spirit Cards: ASPD +3%, damage taken from Wind attacks -10%, Max HP +5%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75116] = {
+		unidentifiedDisplayName = "Foil Gale Spirit Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "ASPD +6%", "AGI +3", "DEX +3", "Flee +4", "^2E8B57Windscar set, with the Storm Harpy and Thundergoat Cards: ASPD +3%, damage taken from Wind attacks -10%, Max HP +5%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Gale Spirit Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "ASPD +6%", "AGI +3", "DEX +3", "Flee +4", "^2E8B57Windscar set, with the Storm Harpy and Thundergoat Cards: ASPD +3%, damage taken from Wind attacks -10%, Max HP +5%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75117] = {
+		unidentifiedDisplayName = "Foil Cliffhoof Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +8%", "AGI +4", "Flee +9", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Cliffhoof Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +8%", "AGI +4", "Flee +9", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75118] = {
+		unidentifiedDisplayName = "Foil Thunderbeak Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage against Water monsters +18%", "Damage against Brute monsters +12%", "ATK +18", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Thunderbeak Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage against Water monsters +18%", "Damage against Brute monsters +12%", "ATK +18", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75119] = {
+		unidentifiedDisplayName = "Foil Storm Eye Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "DEX +4", "INT +4", "Ranged physical damage +12%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Storm Eye Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "DEX +4", "INT +4", "Ranged physical damage +12%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75120] = {
+		unidentifiedDisplayName = "Foil Frost Troll Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "DEF +3", "Damage taken from Water attacks -18%", "Max HP +6%", "^2E8B57Rimebound set, with the Hoarfrost Wraith and Rime Giant Cards: Damage taken from Water attacks -10%, Max HP +5%, damage against Fire monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Frost Troll Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "DEF +3", "Damage taken from Water attacks -18%", "Max HP +6%", "^2E8B57Rimebound set, with the Hoarfrost Wraith and Rime Giant Cards: Damage taken from Water attacks -10%, Max HP +5%, damage against Fire monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75121] = {
+		unidentifiedDisplayName = "Foil Hoarfrost Wraith Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Water attacks -18%", "Damage taken from Demon monsters -12%", "Flee +9", "AGI +3", "^2E8B57Rimebound set, with the Frost Troll and Rime Giant Cards: Damage taken from Water attacks -10%, Max HP +5%, damage against Fire monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Hoarfrost Wraith Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Water attacks -18%", "Damage taken from Demon monsters -12%", "Flee +9", "AGI +3", "^2E8B57Rimebound set, with the Frost Troll and Rime Giant Cards: Damage taken from Water attacks -10%, Max HP +5%, damage against Fire monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75122] = {
+		unidentifiedDisplayName = "Foil Rime Giant Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +9%", "VIT +3", "Damage taken from Water attacks -12%", "^2E8B57Rimebound set, with the Frost Troll and Hoarfrost Wraith Cards: Damage taken from Water attacks -10%, Max HP +5%, damage against Fire monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Rime Giant Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +9%", "VIT +3", "Damage taken from Water attacks -12%", "^2E8B57Rimebound set, with the Frost Troll and Hoarfrost Wraith Cards: Damage taken from Water attacks -10%, Max HP +5%, damage against Fire monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75123] = {
+		unidentifiedDisplayName = "Foil Frost Hag Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "INT +4", "MATK +7%", "Max SP +6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Frost Hag Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "INT +4", "MATK +7%", "Max SP +6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75124] = {
+		unidentifiedDisplayName = "Foil Rime Shard Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "INT +3", "DEX +4", "Cast time -6%", "Max SP +4%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Rime Shard Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "INT +3", "DEX +4", "Cast time -6%", "Max SP +4%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75125] = {
+		unidentifiedDisplayName = "Foil Rime Mammoth Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage against Fire monsters +18%", "Damage against large monsters +12%", "ATK +12", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Rime Mammoth Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage against Fire monsters +18%", "Damage against large monsters +12%", "ATK +12", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75126] = {
+		unidentifiedDisplayName = "Foil Snow Maiden Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +8%", "Max SP +8%", "AGI +4", "Damage taken from Water attacks -12%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Snow Maiden Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +8%", "Max SP +8%", "AGI +4", "Damage taken from Water attacks -12%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75127] = {
+		unidentifiedDisplayName = "Foil Roost Drake Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +6%", "Damage taken from Fire attacks -18%", "DEF +3", "^2E8B57Roostbound set, with the Venom Wyrm and Roost Wyrmling Cards: Damage taken from Dragon monsters -10%, Max HP +5%, damage against Dragon monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Roost Drake Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +6%", "Damage taken from Fire attacks -18%", "DEF +3", "^2E8B57Roostbound set, with the Venom Wyrm and Roost Wyrmling Cards: Damage taken from Dragon monsters -10%, Max HP +5%, damage against Dragon monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75128] = {
+		unidentifiedDisplayName = "Foil Venom Wyrm Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Poison attacks -18%", "Resistance to Poison +36%", "Flee +6", "AGI +3", "^2E8B57Roostbound set, with the Roost Drake and Roost Wyrmling Cards: Damage taken from Dragon monsters -10%, Max HP +5%, damage against Dragon monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Venom Wyrm Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Poison attacks -18%", "Resistance to Poison +36%", "Flee +6", "AGI +3", "^2E8B57Roostbound set, with the Roost Drake and Roost Wyrmling Cards: Damage taken from Dragon monsters -10%, Max HP +5%, damage against Dragon monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75129] = {
+		unidentifiedDisplayName = "Foil Roost Wyrmling Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +7%", "AGI +3", "VIT +3", "Flee +7", "^2E8B57Roostbound set, with the Roost Drake and Venom Wyrm Cards: Damage taken from Dragon monsters -10%, Max HP +5%, damage against Dragon monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Roost Wyrmling Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +7%", "AGI +3", "VIT +3", "Flee +7", "^2E8B57Roostbound set, with the Roost Drake and Venom Wyrm Cards: Damage taken from Dragon monsters -10%, Max HP +5%, damage against Dragon monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75130] = {
+		unidentifiedDisplayName = "Foil Goldscale Drake Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Dragon monsters -18%", "DEF +3", "Max HP +6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Goldscale Drake Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Dragon monsters -18%", "DEF +3", "Max HP +6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75131] = {
+		unidentifiedDisplayName = "Foil Roost Tyrant Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage against Dragon monsters +18%", "Damage against large monsters +12%", "STR +3", "ATK +18", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Roost Tyrant Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage against Dragon monsters +18%", "Damage against large monsters +12%", "STR +3", "ATK +18", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75132] = {
+		unidentifiedDisplayName = "Foil Einherjar Thrall Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +7%", "VIT +4", "DEF +3", "^2E8B57Allfather's Guard set, with the Shieldmaiden and Storm Spirit Cards: Damage taken from Demon monsters -10%, Max HP +5%, damage against Angel monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Einherjar Thrall Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +7%", "VIT +4", "DEF +3", "^2E8B57Allfather's Guard set, with the Shieldmaiden and Storm Spirit Cards: Damage taken from Demon monsters -10%, Max HP +5%, damage against Angel monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75133] = {
+		unidentifiedDisplayName = "Foil Shieldmaiden Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Demon monsters -18%", "DEF +3", "Max HP +6%", "^2E8B57Allfather's Guard set, with the Einherjar Thrall and Storm Spirit Cards: Damage taken from Demon monsters -10%, Max HP +5%, damage against Angel monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Shieldmaiden Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Demon monsters -18%", "DEF +3", "Max HP +6%", "^2E8B57Allfather's Guard set, with the Einherjar Thrall and Storm Spirit Cards: Damage taken from Demon monsters -10%, Max HP +5%, damage against Angel monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75134] = {
+		unidentifiedDisplayName = "Foil Storm Spirit Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Wind attacks -18%", "Flee +7", "AGI +3", "ASPD +4%", "^2E8B57Allfather's Guard set, with the Einherjar Thrall and Shieldmaiden Cards: Damage taken from Demon monsters -10%, Max HP +5%, damage against Angel monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Storm Spirit Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Wind attacks -18%", "Flee +7", "AGI +3", "ASPD +4%", "^2E8B57Allfather's Guard set, with the Einherjar Thrall and Shieldmaiden Cards: Damage taken from Demon monsters -10%, Max HP +5%, damage against Angel monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75135] = {
+		unidentifiedDisplayName = "Foil Valkyrie Sentinel Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Angel monsters -12%", "MDEF +6", "INT +3", "Max SP +7%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Valkyrie Sentinel Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Angel monsters -12%", "MDEF +6", "INT +3", "Max SP +7%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75136] = {
+		unidentifiedDisplayName = "Foil Runeblade Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "STR +4", "Critical +6", "ATK +12", "ASPD +4%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Runeblade Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "STR +4", "Critical +6", "ATK +12", "ASPD +4%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75137] = {
+		unidentifiedDisplayName = "Foil Temple Herald Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max SP +9%", "INT +3", "DEX +3", "Max HP +5%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Temple Herald Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max SP +9%", "INT +3", "DEX +3", "Max HP +5%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75138] = {
+		unidentifiedDisplayName = "Foil Greedwolf Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage against Angel monsters +18%", "Damage against medium monsters +12%", "STR +3", "ATK +18", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Greedwolf Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage against Angel monsters +18%", "Damage against medium monsters +12%", "STR +3", "ATK +18", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75139] = {
+		unidentifiedDisplayName = "Foil Einherjar Knight Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "STR +4", "VIT +3", "Max HP +6%", "DEF +2", "^2E8B57Forgeborn set, with the Einherjar Assassin and Einherjar Smith Cards: Max HP +5%, ATK +3%, DEF +2^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Einherjar Knight Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "STR +4", "VIT +3", "Max HP +6%", "DEF +2", "^2E8B57Forgeborn set, with the Einherjar Assassin and Einherjar Smith Cards: Max HP +5%, ATK +3%, DEF +2^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75140] = {
+		unidentifiedDisplayName = "Foil Einherjar Assassin Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Critical +7", "AGI +4", "Flee +6", "ASPD +4%", "^2E8B57Forgeborn set, with the Einherjar Knight and Einherjar Smith Cards: Max HP +5%, ATK +3%, DEF +2^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Einherjar Assassin Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Critical +7", "AGI +4", "Flee +6", "ASPD +4%", "^2E8B57Forgeborn set, with the Einherjar Knight and Einherjar Smith Cards: Max HP +5%, ATK +3%, DEF +2^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75141] = {
+		unidentifiedDisplayName = "Foil Einherjar Smith Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "ATK +18", "STR +3", "Damage against large monsters +9%", "Max HP +4%", "^2E8B57Forgeborn set, with the Einherjar Knight and Einherjar Assassin Cards: Max HP +5%, ATK +3%, DEF +2^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Einherjar Smith Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "ATK +18", "STR +3", "Damage against large monsters +9%", "Max HP +4%", "^2E8B57Forgeborn set, with the Einherjar Knight and Einherjar Assassin Cards: Max HP +5%, ATK +3%, DEF +2^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75142] = {
+		unidentifiedDisplayName = "Foil Einherjar Priestess Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Heal power +9%", "INT +3", "Max SP +7%", "MDEF +5", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Einherjar Priestess Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Heal power +9%", "INT +3", "Max SP +7%", "MDEF +5", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75143] = {
+		unidentifiedDisplayName = "Foil Einherjar Archer Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Ranged damage +9%", "DEX +4", "HIT +7", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Einherjar Archer Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Ranged damage +9%", "DEX +4", "HIT +7", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75144] = {
+		unidentifiedDisplayName = "Foil Einherjar Sorceress Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "MATK +8%", "Jupitel Thunder damage +30%", "INT +4", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Einherjar Sorceress Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "MATK +8%", "Jupitel Thunder damage +30%", "INT +4", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75145] = {
+		unidentifiedDisplayName = "Foil Gallows Shroud Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Undead monsters -24%", "Max HP +7%", "Resistance to Curse and Blind +60%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Gallows Shroud Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Undead monsters -24%", "Max HP +7%", "Resistance to Curse and Blind +60%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75146] = {
+		unidentifiedDisplayName = "Foil Barrow King Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "STR +4", "Damage against Undead monsters +30%", "Damage against Shadow monsters +18%", "Attacks have a 3.6% chance to Stun the target", "Max HP +6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Barrow King Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "STR +4", "Damage against Undead monsters +30%", "Damage against Shadow monsters +18%", "Attacks have a 3.6% chance to Stun the target", "Max HP +6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75147] = {
+		unidentifiedDisplayName = "Foil Barghest Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "AGI +4", "FLEE +14", "Damage taken from Shadow attacks -18%", "Max HP +7%", "ASPD +5%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Barghest Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "AGI +4", "FLEE +14", "Damage taken from Shadow attacks -18%", "Max HP +7%", "ASPD +5%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75148] = {
+		unidentifiedDisplayName = "Foil Will-o'-the-Mire Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "INT +4", "Damage taken from Water attacks -18%", "MATK +7%", "Resistance to Blind +60%", "Max SP +6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Will-o'-the-Mire Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "INT +4", "Damage taken from Water attacks -18%", "MATK +7%", "Resistance to Blind +60%", "Max SP +6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75149] = {
+		unidentifiedDisplayName = "Foil Inkmaw Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "DEX +5", "HIT +21", "Resistance to Blind and Poison +60%", "Max SP +6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Inkmaw Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "DEX +5", "HIT +21", "Resistance to Blind and Poison +60%", "Max SP +6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75150] = {
+		unidentifiedDisplayName = "Foil Drowned Bosun Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +9%", "Damage taken from Undead monsters -18%", "Damage taken from melee attacks -7%", "Resistance to Stun +60%", "VIT +3", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Drowned Bosun Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +9%", "Damage taken from Undead monsters -18%", "Damage taken from melee attacks -7%", "Resistance to Stun +60%", "VIT +3", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75151] = {
+		unidentifiedDisplayName = "Foil Pyre Abbot Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +9%", "Max SP +9%", "Damage taken from Fire attacks -12%", "INT +3", "Resistance to Silence +60%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Pyre Abbot Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +9%", "Max SP +9%", "Damage taken from Fire attacks -12%", "INT +3", "Resistance to Silence +60%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75152] = {
+		unidentifiedDisplayName = "Foil Bellwarden Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "DEF +3", "Damage taken from Shadow attacks -18%", "Damage taken from Undead monsters -12%", "Resistance to Stun and Blind +60%", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Bellwarden Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "DEF +3", "Damage taken from Shadow attacks -18%", "Damage taken from Undead monsters -12%", "Resistance to Stun and Blind +60%", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75153] = {
+		unidentifiedDisplayName = "Foil Iron Turnkey Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +9%", "DEF +4", "Damage taken from Demon monsters -18%", "Resistance to Stun +60%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Iron Turnkey Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +9%", "DEF +4", "Damage taken from Demon monsters -18%", "Resistance to Stun +60%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75154] = {
+		unidentifiedDisplayName = "Foil Painted Duchess Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Ghost attacks -24%", "Resistance to Curse +60%", "INT +4", "Max SP +9%", "FLEE +12", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Painted Duchess Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Ghost attacks -24%", "Resistance to Curse +60%", "INT +4", "Max SP +9%", "FLEE +12", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75155] = {
+		unidentifiedDisplayName = "Foil Pyre Executioner Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "STR +5", "HIT +7", "Critical +9", "Critical damage +18%", "Resistance to Stun +60%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Pyre Executioner Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "STR +5", "HIT +7", "Critical +9", "Critical damage +18%", "Resistance to Stun +60%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75156] = {
+		unidentifiedDisplayName = "Foil Slagforged Colossus Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "DEF +3", "Damage taken from Fire attacks -24%", "Max HP +9%", "Resistance to Stun +60%", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Slagforged Colossus Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "DEF +3", "Damage taken from Fire attacks -24%", "Max HP +9%", "Resistance to Stun +60%", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75157] = {
+		unidentifiedDisplayName = "Foil Magma Matriarch Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +9%", "Max SP +9%", "Damage taken from Fire attacks -18%", "AGI +4", "FLEE +12", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Magma Matriarch Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +9%", "Max SP +9%", "Damage taken from Fire attacks -18%", "AGI +4", "FLEE +12", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75158] = {
+		unidentifiedDisplayName = "Foil Pale Chamberlain Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +9%", "Damage taken from Demon monsters -18%", "Damage taken from Shadow attacks -12%", "VIT +4", "MDEF +6", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Pale Chamberlain Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +9%", "Damage taken from Demon monsters -18%", "Damage taken from Shadow attacks -12%", "VIT +4", "MDEF +6", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75159] = {
+		unidentifiedDisplayName = "Foil Thunderhead Owl Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "DEX +5", "INT +4", "Damage taken from Wind attacks -24%", "Max SP +9%", "Cast time -6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Thunderhead Owl Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "DEX +5", "INT +4", "Damage taken from Wind attacks -24%", "Max SP +9%", "Cast time -6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75160] = {
+		unidentifiedDisplayName = "Foil Squall Strider Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "DEF +3", "Damage taken from Wind attacks -24%", "Max HP +9%", "Resistance to Stun +60%", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Squall Strider Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "DEF +3", "Damage taken from Wind attacks -24%", "Max HP +9%", "Resistance to Stun +60%", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75161] = {
+		unidentifiedDisplayName = "Foil Frostvein Mineral Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "DEX +5", "INT +5", "Damage taken from Water attacks -18%", "Max SP +8%", "Cast time -7%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Frostvein Mineral Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "DEX +5", "INT +5", "Damage taken from Water attacks -18%", "Max SP +8%", "Cast time -7%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75162] = {
+		unidentifiedDisplayName = "Foil Rimemane Prowler Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "AGI +5", "Max HP +9%", "Damage taken from Water attacks -18%", "Flee +9", "Resistance to Bleeding +36%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Rimemane Prowler Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "AGI +5", "Max HP +9%", "Damage taken from Water attacks -18%", "Flee +9", "Resistance to Bleeding +36%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75163] = {
+		unidentifiedDisplayName = "Foil Fimbul Shade Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Water attacks -24%", "Damage taken from Demon monsters -18%", "Max HP +8%", "Resistance to Freeze +60%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Fimbul Shade Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Water attacks -24%", "Damage taken from Demon monsters -18%", "Max HP +8%", "Resistance to Freeze +60%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75164] = {
+		unidentifiedDisplayName = "Foil Greenscale Broodmother Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "STR +4", "VIT +4", "Damage taken from Earth attacks -18%", "Damage taken from Dragon monsters -12%", "Max HP +10%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Greenscale Broodmother Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "STR +4", "VIT +4", "Damage taken from Earth attacks -18%", "Damage taken from Dragon monsters -12%", "Max HP +10%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75165] = {
+		unidentifiedDisplayName = "Foil Thrice-Crowned Wyrm Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Fire attacks -18%", "Damage taken from Water attacks -18%", "Damage taken from Wind attacks -18%", "Max HP +9%", "DEF +2", "MDEF +2", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Thrice-Crowned Wyrm Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Fire attacks -18%", "Damage taken from Water attacks -18%", "Damage taken from Wind attacks -18%", "Max HP +9%", "DEF +2", "MDEF +2", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75166] = {
+		unidentifiedDisplayName = "Foil Valhall Warden Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "VIT +4", "Max HP +8%", "Damage taken from Dark attacks -18%", "Natural HP recovery +48%", "MDEF +7", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Valhall Warden Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "VIT +4", "Max HP +8%", "Damage taken from Dark attacks -18%", "Natural HP recovery +48%", "MDEF +7", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75167] = {
+		unidentifiedDisplayName = "Foil Fallen Valkyrie Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "STR +4", "Max HP +12%", "Damage taken from Angel monsters -24%", "Critical +6", "DEF +2", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Fallen Valkyrie Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "STR +4", "Max HP +12%", "Damage taken from Angel monsters -24%", "Critical +6", "DEF +2", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75168] = {
+		unidentifiedDisplayName = "Foil Hlidskjalf Watcher Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "DEX +5", "INT +4", "Damage taken from Wind attacks -18%", "Ranged physical damage +9%", "HIT +12", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Hlidskjalf Watcher Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "DEX +5", "INT +4", "Damage taken from Wind attacks -18%", "Ranged physical damage +9%", "HIT +12", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75169] = {
+		unidentifiedDisplayName = "Foil Einherjar Warlord Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage against Demi-Human monsters +18%", "Damage against large monsters +12%", "STR +4", "ATK +24", "ASPD +4%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Einherjar Warlord Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage against Demi-Human monsters +18%", "Damage against large monsters +12%", "STR +4", "ATK +24", "ASPD +4%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[75170] = {
+		unidentifiedDisplayName = "Foil Dreadmare Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Immune to Sleep", "Damage taken from Boss monsters -12%", "Max HP +9%", "12% chance to put the attacker to Sleep when hit", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Dreadmare Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Immune to Sleep", "Damage taken from Boss monsters -12%", "Max HP +9%", "12% chance to put the attacker to Sleep when hit", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	-- End of foil cards.
 }
 
 -- Table for Official Overrides

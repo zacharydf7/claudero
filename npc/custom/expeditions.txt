@@ -761,7 +761,7 @@ function	script	F_ExpLoot	{
 		.@purple = .@tier == 3 && rand(1000) < getelementofarray(getvariableofnpc(.PurpleChance, .@npc$), .@d);
 		.@cardchance = getelementofarray(getvariableofnpc(.CardChance, .@npc$), .@d) * (.@trait & 1 << 2 ? 3 : 2) / 2;
 		if (getarraysize(.@cards) && rand(1000) < .@cardchance)
-			.@card = .@cards[rand(getarraysize(.@cards))];
+			.@card = foilcard(.@cards[rand(getarraysize(.@cards))]);
 	}
 	// The materials' Supplies, by building.
 	for (.@b = 0; .@b < 5; .@b++) {

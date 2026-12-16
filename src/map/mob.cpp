@@ -2769,6 +2769,31 @@ void mob_setdropitem_option( item& item, const std::shared_ptr<s_mob_drop>& mobd
 	}
 }
 
+/// Foil cards (board #158): a card's foil, written by deploy/foils/build.py, has the card's ID plus its range's offset
+/// (FOIL_OFFSET there). Returns <nameid>'s foil 2% of the time when <nameid> is a card with one, and <nameid> otherwise.
+t_itemid mob_foil_card( t_itemid nameid ){
+	static constexpr int32 foil_chance = 200;	// in 10000ths
+	static constexpr struct { t_itemid first, last, offset; } ranges[] = { { 4001, 4999, 70000 }, { 32001, 32999, 43000 } };
+
+	for( const auto& range : ranges ){
+		if( nameid < range.first || nameid > range.last )
+			continue;
+		if( rnd() % 10000 < foil_chance && item_db.find( nameid + range.offset ) != nullptr )
+			return nameid + range.offset;
+		break;
+	}
+	return nameid;
+}
+
+/// Tells everyone online that <sd> found the foil card <nameid>.
+void mob_foil_announce( const map_session_data& sd, t_itemid nameid ){
+	std::shared_ptr<item_data> data = item_db.find( nameid );
+	char message[CHAT_SIZE_MAX];
+
+	safesnprintf( message, sizeof( message ), "A foil card glimmers! %s found a %s.", sd.status.name, data->ename.c_str() );
+	intif_broadcast( message, strlen( message ) + 1, BC_DEFAULT );
+}
+
 /*==========================================
  * Initializes the delay drop structure for mob-dropped items.
  *------------------------------------------*/
@@ -3743,6 +3768,9 @@ int32 mob_dead(mob_data *md, block_list *src, int32 type)
 
 				std::shared_ptr<s_item_drop> ditem = mob_setdropitem(entry, 1, md->mob_id);
 				ditem->owner = roller != nullptr ? roller->status.char_id : 0;
+				ditem->item_data.nameid = mob_foil_card(entry->nameid);
+				if (owner_sd != nullptr && ditem->item_data.nameid != entry->nameid)
+					mob_foil_announce(*owner_sd, ditem->item_data.nameid);
 
 				//A Rare Drop Global Announce by Lupus
 				if (owner_sd != nullptr && entry->rate <= battle_config.rare_drop_announce) {
@@ -3912,11 +3940,13 @@ int32 mob_dead(mob_data *md, block_list *src, int32 type)
 				}
 
 				struct item item = {};
-				item.nameid=entry->nameid;
+				item.nameid = mob_foil_card(entry->nameid);
 				item.identify= itemdb_isidentified(item.nameid);
+				if (item.nameid != entry->nameid)
+					mob_foil_announce(*mvp_sd, item.nameid);
 				clif_mvp_item(mvp_sd,item.nameid);
 				log_mvp_nameid = item.nameid;
-				mob_count_drop(*mvp_sd, "#DropM_", md->mob_id, item.nameid, 1);
+				mob_count_drop(*mvp_sd, "#DropM_", md->mob_id, entry->nameid, 1);
 
 				//A Rare MVP Drop Global Announce by Lupus
 				if(temp<=battle_config.rare_drop_announce) {

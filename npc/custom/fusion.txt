@@ -11,7 +11,8 @@
 
 // F_FuseMatch <entry>: the Card Fuser's recipe (an index into its .Words) that inventory entry <entry> (from the
 // attached player's getinventorylist) matches, or -1: an unworn weapon or piece of armor with no bonuses or set power,
-// of the recipe's family, with the recipe's cards in order from its first slot and the rest empty.
+// of the recipe's family, with the recipe's cards in order from its first slot and the rest empty. A foil card counts
+// as its card.
 function	script	F_FuseMatch	{
 	.@e = getarg(0);
 	.@id = @inventorylist_id[.@e];
@@ -31,8 +32,10 @@ function	script	F_FuseMatch	{
 	copyarray .@card2, getvariableofnpc(.Card2, .@npc$), .@n;
 	copyarray .@card3, getvariableofnpc(.Card3, .@npc$), .@n;
 	for (.@w = 0; .@w < .@n; .@w++) {
-		if (.@armors[.@w] == .@armor && (.@types[.@w] & .@family) && @inventorylist_card1[.@e] == .@card1[.@w]
-			&& @inventorylist_card2[.@e] == .@card2[.@w] && @inventorylist_card3[.@e] == .@card3[.@w])
+		if (.@armors[.@w] == .@armor && (.@types[.@w] & .@family)
+			&& originalitem(@inventorylist_card1[.@e]) == .@card1[.@w]
+			&& originalitem(@inventorylist_card2[.@e]) == .@card2[.@w]
+			&& originalitem(@inventorylist_card3[.@e]) == .@card3[.@w])
 			return .@w;
 	}
 	return -1;

@@ -13,8 +13,9 @@ had when:
 - it's gear every kill can roll (loot.txt's .Bases, which the Gambler and side quests also give), or a charm (loot.txt
   numbers them from .CharmFirst, ten a tier for each of .TierMinLevel's tiers, .CharmSlots of each);
 - every new character starts with it (start_items_pre in deploy/render-config.sh);
-- the Socket Shard turns an item that can be had into it (sockets.txt's .From and .To), or a box that can be had holds
-  it (the item groups its script opens).
+- the Socket Shard turns an item that can be had into it (sockets.txt's .From and .To), a box that can be had holds
+  it (the item groups its script opens), or it's the foil of a card that can be had (a card naming that card as its
+  Original, deploy/foils/build.py), which any card can drop as.
 
 An entry belongs to an event when everything that brings it does: monsters whose every map is one of the event's
 (events.json's slow spawns), and items only those monsters, the event's script and the event's place (EVENT_PLACES)
@@ -125,7 +126,7 @@ def render():
         if item_id in known:
             had[item_id].add(NORMAL)
 
-    # What else an item leads to: its next socket, and what a box holds.
+    # What else an item leads to: its next socket, what a box holds, and a card's foil.
     leads = defaultdict(set)
     sockets = (ROOT / 'npc/custom/sockets.txt').read_text(encoding='utf-8')
     for before, after in zip(array(sockets, 'From'), array(sockets, 'To')):
@@ -134,6 +135,8 @@ def render():
     for item_id, item in items.items():
         for group in OPENS.findall(item.get('Script') or ''):
             leads[item_id] |= contents.get(group, set())
+        if item.get('Type') == 'Card' and 'Original' in item:
+            leads[by_aegis[item['Original']]].add(item_id)
     queue = list(had)
     while queue:
         item_id = queue.pop()

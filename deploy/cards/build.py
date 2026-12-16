@@ -4,11 +4,12 @@ what its description says, so the build also empties the official unequip penalt
 comes off), except those that end a status the card's skill started. It also clears, in db/import/item_combos.yml,
 every official cards-only set that has a reworked or fusion card in it. A set that includes other gear stays, since
 that gear's description covers it. It keeps the hand-written act card sets at the end of that file, everything from
-their '# Act card sets' comment down.
+their '# Act card sets' comment down. Then it runs deploy/foils/build.py, so each card's foil follows its changes.
 
 Run it from anywhere after changing spec.py: python deploy/cards/build.py
 """
 import re
+import runpy
 import sys
 from pathlib import Path
 
@@ -118,3 +119,4 @@ if __name__ == '__main__':
     write_item_info()
     write_cards_md()
     print('%d cards written, %d official card sets cleared' % (len(SPEC), write_combos(official)))
+    runpy.run_path(str(ROOT / 'deploy/foils/build.py'), run_name='__main__')

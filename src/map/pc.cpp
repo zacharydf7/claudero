@@ -12152,8 +12152,14 @@ static int32 pc_checkcombo(map_session_data *sd, item_data *data) {
 					for (uint8 z = 0; z < MAX_SLOTS; z++) {
 						do_continue = false;
 
-						if (sd->inventory.u.items_inventory[index].card[z] != id)
-							continue;
+						// A foil card counts as its card (its Original, deploy/foils/build.py).
+						t_itemid card = sd->inventory.u.items_inventory[index].card[z];
+						if (card != id) {
+							std::shared_ptr<item_data> card_data = item_db.find(card);
+
+							if (card_data == nullptr || itemdb_original(card_data) != id)
+								continue;
+						}
 
 						if (j > 0) {
 							for (size_t c1 = 0; c1 < nb_itemCombo - 1; c1++) {

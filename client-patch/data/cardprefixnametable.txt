@@ -2001,3 +2001,836 @@
 32168#Watchful#
 32169#Warbound#
 32170#Dreadful#
+74001#Lucky#
+74002#Vital#
+74003#Hard#
+74004#Dexterous#
+74005#Hallowed#
+74006#Lucky#
+74007#Beholder#
+74008#Extra#
+74009#Light#
+74010#Wise#
+74011#Dynamic#
+74012#Rigid#
+74013#Excellent#
+74014#of Champion#
+74015#Quick#
+74016#Speedy#
+74017#Stun#
+74019#Martyr#
+74020#Blink#
+74021#Skillful#
+74022#of Spore#
+74023#of Desert#
+74024#Drowsy#
+74025#Keen#
+74026#Shrewd#
+74027#Athletic#
+74028#Double-forced#
+74029#Wolverine#
+74030#Windy#
+74031#of Mars#
+74032#of Athena#
+74033#Detoxication#
+74034#Clever#
+74035#Bloody#
+74036#Robust#
+74037#Untouchable#
+74038#Healthy#
+74039#of Aristotle#
+74040#Teleport#
+74041#of Sandman#
+74042#of Heman#
+74043#Hurricane#
+74044#Hiding#
+74045#Heavy#
+74046#of Cleric#
+74047#Ghost#
+74048#Poison#
+74049#Flammable#
+74050#of Hermes#
+74051#of Flash#
+74052#Erudite#
+74053#Healing#
+74054#Holy#
+74055#Ice#
+74056#of Warmth#
+74057#Silence#
+74058#Cranial#
+74060#Clamorous#
+74061#Immortal#
+74062#Envenom#
+74063#Insecticide#
+74064#Nimble#
+74065#Underneath#
+74066#Brutal#
+74067#Atomic#
+74068#Chemical#
+74069#Saharic#
+74070#of Witch#
+74071#Angelic#
+74072#Solid#
+74073#Discount#
+74074#of Gargantua#
+74075#Hypnotic#
+74076#Cursing#
+74077#Under a Cast#
+74078#of Recovery#
+74079#of Muscle#
+74080#Fisher#
+74081#Glorious#
+74082#Gigantic#
+74083#Homer's#
+74084#Blast#
+74085#Damned#
+74086#Critical#
+74087#Order#
+74088#Guard#
+74089#Aqua#
+74090#Amulet#
+74091#of Counter#
+74092#Boned#
+74093#Cure#
+74094#Kingbird#
+74095#Genie's#
+74096#Venomous#
+74097#Green#
+74098#of Zephyrus#
+74099#of Ifrit#
+74100#Soul-Enchanted#
+74101#of Gnome#
+74102#Mocking#
+74103#Clairvoyant#
+74104#Chaos#
+74105#Unfrozen#
+74106#Ancient#
+74107#Fledged#
+74108#Innoxious#
+74109#Flameguard#
+74110#Viper's#
+74111#Decussate#
+74112#Peerless#
+74113#of Ghost#
+74114#Poisoning#
+74115#Malicious#
+74116#Divine#
+74117#Hybrid#
+74118#Dragoon#
+74119#Evil#
+74120#of Dragoon#
+74121#Perfect#
+74122#Adurate#
+74123#Bearer's#
+74124#Plasterer's#
+74125#Aqua#
+74126#Titan#
+74127#Insomniac#
+74128#of Deaf#
+74129#of Rogue#
+74131#Hasty#
+74132#of Gemstone#
+74133#Immune#
+74134#Spiritual#
+74135#Mirror#
+74136#from Hell#
+74137#of Infinity#
+74138#Satanic#
+74139#of Moonlight#
+74140#Liberation#
+74141#Deadly#
+74142#of Berserk#
+74143#Neutral#
+74144#of Eternity#
+74145#of Bigmouth#
+74146#Reflect#
+74147#Scythelike#
+74148#of Kirin#
+74149#of Clear Sky#
+74150#of Resist Spell Power#
+74151#of Nature Destroyer#
+74152#Juicy#
+74153#Cancer#
+74154#of Candy Smell#
+74155#Fatal Goblin#
+74156#Fatal Frame#
+74157#Hard Hit#
+74158#of Slaughter#
+74159#High Level#
+74160#High Level#
+74161#Anti-Magic#
+74162#of Blind#
+74163#Wild#
+74164#Fisherman's#
+74165#Insect Soul Gain#
+74166#of Jinx#
+74167#Beast Soul Gain#
+74168#of Doom#
+74169#of Spell Master#
+74170#of Hardening#
+74171#Soul Drain#
+74172#Slash#
+74173#of Hypnotism#
+74174#Deviant#
+74175#Pushing#
+74176#Fatal Serpent#
+74177#of Green Stone#
+74178#of Bow Master#
+74179#of Highlight#
+74180#Dragonic Soul Gain#
+74181#of Silence#
+74182#Demonic Soul Gain#
+74183#Werewolf#
+74184#Break#
+74185#of Wisdom#
+74186#Strenuous#
+74187#of Gloomy Night#
+74188#of Red Stone#
+74189#of Misfortune#
+74190#of Laugh Maker#
+74191#of Life Stream#
+74192#Fatal Pisces#
+74193#of Patience#
+74194#of Stun#
+74195#of Blue Stone#
+74196#of Jellopy#
+74197#High Luck#
+74198#of True Sight#
+74199#of Dash#
+74200#of Resist Spell Power#
+74201#Binding Stun#
+74202#Exorcism#
+74203#Burning#
+74204#Poacher's#
+74205#of Blue Cubic#
+74206#Cubic#
+74207#Anti-Small#
+74208#of Full-energy#
+74209#of Crack#
+74210#Pressure#
+74211#Expert#
+74212#Knock-Back#
+74213#of Silence#
+74214#Man Eater#
+74215#of Food#
+74216#of Freeze#
+74217#Auto Healing#
+74218#Nightmare#
+74219#of Magic Stone#
+74220#Faithful#
+74221#Insect Collector's#
+74222#of Sleep#
+74223#Resist Stun#
+74224#of Rainy Day#
+74225#Shooting#
+74226#High Level#
+74227#of Meat Smell#
+74228#of Siesta#
+74229#Faster#
+74230#of Coward#
+74231#Charging#
+74232#Refresh#
+74233#Petit Luck#
+74234#of Stainless Mirror#
+74235#Fallen Angel's#
+74236#of Protection#
+74237#of God's Wrath#
+74238#of Double Power#
+74239#Veteran Hunter's#
+74240#of Resist Spell Power#
+74241#Two Lucky Seven#
+74242#High Level#
+74243#of Escape#
+74244#of Seeker#
+74245#Assassin's#
+74246#Kill#
+74247#Starfish#
+74248#Shining Cross#
+74249#Exorcist's#
+74250#Anti-Large#
+74251#Invade#
+74252#of Four Leaf Clover#
+74253#of Royal Guard#
+74254#Anti-Medium#
+74255#Smash#
+74256#Desired#
+74257#Wing#
+74258#Prodigy#
+74259#of Nature#
+74260#Confusion Guard#
+74261#Bleeding Guard#
+74262#of Cloudy Day#
+74263#Bloodlust#
+74264#Thunderbolt#
+74265#of Dawn#
+74266#Resist Magic#
+74267#Dragon Slayer's#
+74268#Extending#
+74269#of Nightmare#
+74270#of Venom#
+74271#of Yellow Stone#
+74272#Swift#
+74273#Shell#
+74274#Undead Soul Gain#
+74275#Undead Slayer's#
+74276#Crisis#
+74277#of Shooting Master#
+74278#of Resist Spell Power#
+74279#of Soul Collector#
+74280#of Great Blessing#
+74281#Hard Working#
+74282#of Potion#
+74283#Mana Sphere#
+74284#Gentle Touch#
+74285#Casted by Elf#
+74286#of Panic#
+74287#of Resist Spell Power#
+74288#High Level#
+74289#Plant Soul Gain#
+74290#Reflect#
+74291#Fatal Kobold#
+74292#Fatal Plant#
+74293#Chance#
+74294#Sneaky#
+74295#of Blackout#
+74296#Greed#
+74297#Poaching#
+74298#of Chaos#
+74299#Guardian#
+74300#of Poison Charge#
+74301#of Bleeding#
+74302#of High Risk#
+74303#Mystic#
+74304#of Shield Master#
+74305#Explosive#
+74306#of King#
+74307#Seaforce Soul Gain#
+74308#Force Drain#
+74309#Hard Covering#
+74310#Fatal Evil#
+74311#Anti Evil Power#
+74312#Spirit#
+74313#of Bog#
+74314#Frame Guard#
+74315#of Stone Curse#
+74316#Angelic Soul Gain#
+74317#Aural#
+74318#Storm-Bringer#
+74319#of Sword Master#
+74320#Meteoric#
+74321#of Polymorph#
+74322#of Retaliation#
+74323#Frost#
+74324#Arctic#
+74325#Vicious#
+74326#of Fish Smell#
+74327#Spell Flow#
+74328#Hyper#
+74329#Soul Gain#
+74330#Curse Lift#
+74331#of Evade#
+74332#of Talent#
+74333#of Chaotic Venom#
+74334#Anti-Sniping#
+74335#Gnome#
+74336#of Vitality#
+74337#of Wild Cat#
+74338#of Vital Switching#
+74339#of Stone Wall#
+74340#of Requiem#
+74341#Disarm#
+74342#Mammoth#
+74343#of Creator#
+74344#of Value#
+74345#Sylph#
+74346#of Power Switching#
+74347#Stamina#
+74348#Gangster#
+74349#Anti Arrow#
+74350#Undine#
+74351#Low Level#
+74352#of Regeneration#
+74353#of Rejuvenation#
+74354#of Stability#
+74355#Healthy#
+74356#Magic Cancel#
+74357#of Fury#
+74358#Lost-Power#
+74359#of Shadow#
+74360#Assassin#
+74361#of Holgren#
+74362#Hit#
+74363#Protection#
+74364#of Magic Sealing#
+74365#of Tempest#
+74366#of Caster#
+74367#of Squeezing#
+74368#Rapid#
+74369#of Luck Switching#
+74370#Weaken#
+74371#of Paladin#
+74372#Life Stream#
+74373#Cursed#
+74374#of Vision#
+74375#Extra High Level#
+74376#Mana Pool#
+74377#of Sweety#
+74378#Low Level#
+74379#Low Level#
+74380#Salamander#
+74381#of Wanderer#
+74382#of Scholar#
+74383#Chaotic#
+74384#Magic Eater#
+74385#Drink#
+74386#of Magic Shelter#
+74387#of Agility Switching#
+74388#Soul#
+74389#Elemental#
+74390#Bleeding#
+74391#Snack#
+74392#of Dexterity Switching#
+74393#of Intelligence Switching#
+74394#Divine Cross#
+74395#Slug#
+74396#Dull#
+74397#Thickheaded#
+74398#Darkness#
+74399#Penetration#
+74400#of Temptation#
+74401#Swift#
+74402#Strange#
+74403#of Reload#
+74404#of Chaotic Bleeding#
+74405#of Magic Mirror#
+74406#Twinkle#
+74407#of Elimination#
+74408#Abyss#
+74409#Panic#
+74410#Madness#
+74411#Arta's#
+74412#Aria#
+74413#Resistance#
+74414#Gorgon's#
+74415#Sweet#
+74416#of Yana#
+74417#of Flow#
+74418#of Hail#
+74419#Jack Frost's#
+74420#of Comfort#
+74421#Chain Hook#
+74422#Breeze#
+74423#of Sharkia#
+74424#Stony#
+74425#Beast#
+74426#Exceeding#
+74427#Force#
+74428#Shaft#
+74429#Nessus#
+74430#of Inferno#
+74431#Stygian#
+74432#Scorching#
+74433#of Ignis#
+74434#Miner's#
+74435#Outrageous#
+74436#Lunatic#
+74437#Rabid#
+74438#Mental#
+74439#of Anathema#
+74440#Ignore#
+74441#Arrogant#
+74442#of Basis#
+74443#of Saharic#
+74444#of Underneath#
+74445#of Windy#
+74447#of Envenom#
+74448#of Damned#
+74449#of Hallowed#
+74450#Surplus#
+74451#of Excess#
+74452#Magical#
+74453#Violent#
+74786#Barkskin#
+74787#Lost#
+74788#Graveborn#
+74789#Wispy#
+74790#Spectral#
+74791#Grinning#
+74792#Hollow#
+74793#Weeping#
+74794#Kindling#
+74795#Hanged#
+74796#Lantern#
+74797#Galloping#
+74798#Wraithbound#
+74799#Wailing#
+74800#Kingly#
+74801#Dewy#
+74802#Four-Leaf#
+74803#Bristling#
+74804#Dusky#
+74805#Brookside#
+74806#Thornback#
+74807#Stinging#
+74808#Cutpurse's#
+74809#Burrowing#
+74810#Nimble#
+74811#Briar#
+74812#Fortunate#
+74813#Tusked#
+74814#Snaring#
+74815#Capped#
+74816#Scuttling#
+74817#Mossy#
+74818#Thieving#
+74819#Glimmering#
+74820#Wriggling#
+74821#Rooted#
+74822#Blooming#
+74823#Bloodthirsty#
+74824#Shelled#
+74825#Nocturnal#
+74826#Queenly#
+74827#Toiling#
+74828#Putrid#
+74829#Mandibled#
+74830#Tending#
+74831#Delving#
+74832#Lurking#
+74833#Buzzing#
+74834#Encased#
+74835#Overseeing#
+74836#Regal#
+74837#Howling#
+74838#Ursine#
+74839#Coiled#
+74840#Scrounging#
+74841#Soaring#
+74842#Trapping#
+74843#Stony#
+74844#Lulling#
+74845#Grizzled#
+74846#Toxic#
+74847#Scurrying#
+74848#Drifting#
+74849#Hardshell#
+74850#Inky#
+74851#Shocking#
+74852#Wrestling#
+74853#Sheltered#
+74854#Misty#
+74855#Frostproof#
+74856#Pilfering#
+74857#Runaway#
+74858#Shaggy#
+74859#Sugared#
+74860#Startling#
+74861#Marching#
+74862#Kindled#
+74863#Tempest#
+74864#Punishing#
+74865#Chilling#
+74866#Stitched#
+74867#Hopping#
+74868#Drowned#
+74869#Puppeteer's#
+74870#Sentinel#
+74871#Acolyte's#
+74872#Chained#
+74873#Vulpine#
+74874#Foxfire#
+74875#Masked#
+74876#Sworn#
+74877#Deadeye#
+74878#Hermit's#
+74879#Warden#
+74880#Dune#
+74881#Sunscale#
+74882#Scrapper's#
+74883#Slinger's#
+74884#Glass#
+74885#Shimmering#
+74886#Whirling#
+74887#Carrion#
+74888#Sunbacked#
+74889#Gilded#
+74890#Wyrm's#
+74891#Anointed#
+74892#Warden's#
+74893#Matron's#
+74894#Sunlit#
+74895#Embalmed#
+74896#Bound#
+74897#Ghoulish#
+74898#Jackal's#
+74899#Guardian's#
+74900#Preserved#
+74901#Chittering#
+74902#Spined#
+74903#Stinging#
+74904#Shellbacked#
+74905#Dusty#
+74906#Striding#
+74907#Mantis'#
+74908#Brutish#
+74909#Matriarch's#
+74910#Elder's#
+74911#Chimeric#
+74912#Rolling#
+74913#Droning#
+74914#Cocooned#
+74915#Glowing#
+74916#Thieving#
+74917#Soldierly#
+74918#Ironclad#
+74919#Crimson#
+74920#Broodmaw#
+74921#Matronly#
+74922#Scaled#
+74923#Fleet#
+74924#Gusting#
+74925#Drakehide#
+74926#Thorned#
+74927#Skyborne#
+74928#Howling#
+74929#Stormmaned#
+74930#Galefanged#
+74931#Tempest#
+74932#Serpentine#
+74933#Croaking#
+74934#Sticky#
+74935#Pincered#
+74936#Shimmering#
+74937#Pilfering#
+74938#Miasmic#
+74939#Siren#
+74940#Bladed#
+74941#Croaking#
+74942#Abyssal#
+74943#Sawtoothed#
+74944#Legion#
+74945#Bony#
+74946#Porcelain#
+74947#Monolithic#
+74948#Wraithlike#
+74949#Galloping#
+74950#Petrifying#
+74951#Royal#
+74952#Championed#
+74953#Hierophantic#
+74954#Pharaonic#
+74955#Smoldering#
+74956#Scorched#
+74957#Kindled#
+74958#Djinni#
+74959#Ashen#
+74960#Pyric#
+74961#Branding#
+74962#Molten#
+74963#Salamandrine#
+74964#Wyrmling#
+74965#Courtly#
+74966#Gilt#
+74967#Entombed#
+74968#Counterfeit#
+74969#Enthroned#
+74970#Vinescaled#
+74971#Stalking#
+74972#Quilled#
+74973#Carapaced#
+74974#Rosethorn#
+74975#Shrieking#
+74976#Strangling#
+74977#Brambled#
+74978#Weevil#
+74979#Drilling#
+74980#Blindroot#
+74981#Rotting#
+74982#Digging#
+74983#Gnomish#
+74984#Bloodroot#
+74985#Fetid#
+74986#Heartrot#
+74987#Wormwood#
+74988#Gravebound#
+74989#Tribal#
+74990#Slingshot#
+74991#Swinging#
+74992#Viperine#
+74993#Orcish#
+74994#Mudback#
+74995#Bog#
+74996#Totemic#
+74997#Warlord#
+74998#Dreaming#
+74999#Bloodsucking#
+75001#Weaving#
+75002#Many-Legged#
+75003#Barkbound#
+75004#Lichenback#
+75005#Matriarchal#
+75006#Cocoonborn#
+75007#Cavern#
+75008#Brooding#
+75009#Silkwinged#
+75010#Hundred-Legged#
+75011#Waspish#
+75012#Sporeborn#
+75013#Hatching#
+75014#Devouring#
+75015#Gaseous#
+75016#Warding#
+75017#Plundering#
+75018#Bedrock#
+75019#Mossgrown#
+75020#Vinebound#
+75021#Overgrown#
+75022#Forsaken#
+75023#Heretical#
+75024#Cutthroat#
+75025#Blubbered#
+75026#Tidal#
+75027#Barnacled#
+75028#Tangling#
+75029#Gull-Eyed#
+75030#Beaconlit#
+75031#Driftborne#
+75032#Scurvy#
+75033#Reefborn#
+75034#Lookout's#
+75035#Powderproof#
+75036#Slick#
+75037#Clamshell#
+75038#Volatile#
+75039#Piking#
+75040#Smuggled#
+75041#Brawny#
+75042#Pilgrim#
+75043#Hymnless#
+75044#Bonefin#
+75045#Saltmarsh#
+75046#Briny#
+75047#Gunner's#
+75048#Faithless#
+75049#Tyrant#
+75050#Choral#
+75051#Penitent#
+75052#Hopping#
+75053#Baptismal#
+75054#Abyssal#
+75055#Reliquary#
+75056#Tidebound#
+75057#Abbess's#
+75058#Belfry#
+75059#Devouring#
+75060#Vanguard#
+75061#Coral#
+75062#Abyssal#
+75063#Tidal#
+75064#Noosed#
+75065#Headless#
+75066#Butchering#
+75067#Grave-Dug#
+75068#Gibbeted#
+75069#Lanternlit#
+75070#Hexing#
+75071#Night-Ridden#
+75072#Veiled#
+75073#Widowed#
+75074#Riverborn#
+75075#Grief-Rooted#
+75076#Wayworn#
+75077#Sorrowing#
+75078#Ferried#
+75079#Sunken#
+75080#Gnawing#
+75081#Keening#
+75082#Crabshell#
+75083#Saltworn#
+75084#Riptide#
+75085#Siren's#
+75086#Charred#
+75087#Pious#
+75088#Scourging#
+75089#Sooty#
+75090#Vigilant#
+75091#Censing#
+75092#Haloed#
+75093#Fallen#
+75094#Impish#
+75095#Mercenary#
+75096#Hounding#
+75097#Jesting#
+75098#Dueling#
+75099#Sanguine#
+75100#Warden#
+75101#Seared#
+75102#Cindering#
+75103#Emberbone#
+75104#Infernal#
+75105#Forged#
+75106#Slagged#
+75107#Flickering#
+75108#Pyre#
+75109#Ashbound#
+75110#Lamenting#
+75111#Warded#
+75112#Grieving#
+75113#Despairing#
+75114#Feathered#
+75115#Hornhide#
+75116#Galeborne#
+75117#Surefooted#
+75118#Thunderous#
+75119#Farseeing#
+75120#Frostbitten#
+75121#Wintry#
+75122#Icebound#
+75123#Witching#
+75124#Glinting#
+75125#Tuskborn#
+75126#Snowbound#
+75127#Wyrmhide#
+75128#Venomscaled#
+75129#Hatchling#
+75130#Goldhide#
+75131#Tyrannical#
+75132#Oathsworn#
+75133#Shieldwall#
+75134#Tempestuous#
+75135#Watchful#
+75136#Runed#
+75137#Heralding#
+75138#Ravenous#
+75139#Valiant#
+75140#Shadowed#
+75141#Smithing#
+75142#Blessed#
+75143#Farshot#
+75144#Arcane#
+75145#Shrouded#
+75146#Barrow#
+75147#Omen#
+75148#Marshlit#
+75149#Inkveiled#
+75150#Keelhauled#
+75151#Pyrebound#
+75152#Tolling#
+75153#Shackled#
+75154#Gilded#
+75155#Headsman's#
+75156#Slagforged#
+75157#Molten#
+75158#Courtly#
+75159#Thunderhead#
+75160#Squallborn#
+75161#Frostvein#
+75162#Rimemane#
+75163#Fimbulwinter#
+75164#Greenscale#
+75165#Thrice-Crowned#
+75166#Valhall#
+75167#Fallen#
+75168#Watchful#
+75169#Warbound#
+75170#Dreadful#

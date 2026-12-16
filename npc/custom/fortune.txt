@@ -51,7 +51,7 @@ function	script	F_FortuneCache	{
 					.@cards[getarraysize(.@cards)] = $@MobDrop_item[.@d];
 		}
 		if (getarraysize(.@cards)) {
-			getitem .@cards[rand(getarraysize(.@cards))], 1;
+			getitem foilcard(.@cards[rand(getarraysize(.@cards))]), 1;
 			return;
 		}
 		mes "None of this memory's monsters drop a card, so the cache holds shards instead.";

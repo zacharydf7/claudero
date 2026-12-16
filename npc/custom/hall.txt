@@ -229,7 +229,7 @@ function	script	F_HallKill	{
 			// (percent).
 			if (getiteminfo($@MobDrop_item[.@i], ITEMINFO_TYPE) == IT_CARD
 				&& rand(1000000) < $@MobDrop_rate[.@i] * .@card)
-				makeitem $@MobDrop_item[.@i], 1, "this", getarg(1), getarg(2), true, getcharid(0),
+				makeitem foilcard($@MobDrop_item[.@i]), 1, "this", getarg(1), getarg(2), true, getcharid(0),
 					$@MobDrop_rate[.@i];
 		}
 	}
