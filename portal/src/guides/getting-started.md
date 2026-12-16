@@ -8,8 +8,7 @@ New characters start in Hunter's Rest, the camp of Act 1. Everything you need is
 
 - **West:** the Kafra, the Hire Master and the Tool Dealer.
 - **By the fire:** the Healer and the Job Master.
-- **East:** the Artisan, who handles crafting, refining, salvaging and card pulling for your gear.
-- **Southwest:** the Gambler.
+- **East:** the Artisan, who handles crafting, refining, salvaging and card pulling for your gear, and the Gambler.
 
 The [Camp services guide](/guide/camp) covers the Camp Cook's meals, the Shrine of Plenty and the Hire Master's
 mercenaries.

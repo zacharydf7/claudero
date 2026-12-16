@@ -45,7 +45,7 @@ OnInit:
 	end;
 }
 
-a1_camp,54,120,7	script	Gambler#camp	4_M_ROGUE,{
+a1_camp,86,137,2	script	Gambler#camp	4_M_ROGUE,{
 	// Picking from every base item takes more loop steps than the script engine's runaway-loop guard allows.
 	freeloop(1);
 	.@price = .ZenyPrice + .ZenyPerLevel * BaseLevel;

@@ -109,7 +109,7 @@ OnCommand:
 	close;
 }
 
-a1_camp,57,137,4	duplicate(AdventureBoard)	Adventure Board#1	4_BULLETIN_BOARD2
+a1_camp,86,131,4	duplicate(AdventureBoard)	Adventure Board#1	4_BULLETIN_BOARD2
 a2_camp,332,213,4	duplicate(AdventureBoard)	Adventure Board#2	4_BULLETIN_BOARD2
 a3_camp,130,82,4	duplicate(AdventureBoard)	Adventure Board#3	4_BULLETIN_BOARD2
 a4_camp,200,182,4	duplicate(AdventureBoard)	Adventure Board#4	4_BULLETIN_BOARD2

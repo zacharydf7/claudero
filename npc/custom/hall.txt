@@ -700,7 +700,7 @@ guild_hall,220,82,4	duplicate(HallDecor)	Trader#hd430	4_EP18_MERCHANT
 guild_hall,221,88,4	duplicate(HallDecor)	Strongbox#hd431	4_STEELBOX
 guild_hall,215,80,4	duplicate(HallDecor)	Treasure Hoard#hd440	4_TREASURE_BOX
 
-// The way in: a porter beside each camp's waypoint stone, clicked rather than walked into, so nobody crossing the camp
+// The way in: a porter in each camp, clicked rather than walked into, so nobody crossing the camp
 // ends up in the hall by accident. The hall's own waypoint stone is the way out.
 -	script	HallPorter	-1,{
 	mes "[Hall Porter]";
@@ -716,7 +716,7 @@ guild_hall,215,80,4	duplicate(HallDecor)	Treasure Hoard#hd440	4_TREASURE_BOX
 	end;
 }
 
-a1_camp,60,137,5	duplicate(HallPorter)	Hall Porter#1	4_M_KNIGHT_GOLD
+a1_camp,84,132,2	duplicate(HallPorter)	Hall Porter#1	4_M_KNIGHT_GOLD
 a2_camp,335,213,4	duplicate(HallPorter)	Hall Porter#2	4_M_KNIGHT_GOLD
 a3_camp,133,82,4	duplicate(HallPorter)	Hall Porter#3	4_M_KNIGHT_GOLD
 a4_camp,197,182,1	duplicate(HallPorter)	Hall Porter#4	4_M_KNIGHT_GOLD

@@ -5,7 +5,7 @@ trophy room for the bosses you've beaten, and the way into the endgame.
 
 ## Getting there
 
-A Hall Porter beside the waypoint stone in every act's camp takes you in, or type `@hall` from anywhere. The hall's own
+A Hall Porter in every act's camp takes you in, or type `@hall` from anywhere. The hall's own
 waypoint stone, by the entrance, takes you back out. Each account has its own hall: what you build there is yours
 alone, and every character on the account shares it.
 
