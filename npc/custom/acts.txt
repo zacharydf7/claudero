@@ -155,13 +155,11 @@ function	script	F_PiecesLeft	{
 	return implode(.@left$, ", ") + " and " + .@last$;
 }
 
-// F_ActArea <act>, "<map>": the map's index in the act's $@A<act>Maps$, or -1.
+// F_ActArea <act>, "<map>": the map's index in the act's $@A<act>Maps$, or -1. inarray searches without a script
+// loop, whose jumps count toward the engine's per-run limit (check_gotocount): F_ExpOpen calls this for every map of
+// every region.
 function	script	F_ActArea	{
-	.@maps$ = "$@A" + getarg(0) + "Maps$";
-	for (.@i = 0; .@i < getarraysize(getd(.@maps$)); .@i++)
-		if (getd(.@maps$ + "[" + .@i + "]") == getarg(1))
-			return .@i;
-	return -1;
+	return inarray(getd("$@A" + getarg(0) + "Maps$"), getarg(1));
 }
 
 // F_CampsOpen: opens each camp for this character once it has finished the previous act's last quest. It
