@@ -30,6 +30,12 @@ Each later act's cook adds a dish, and every boost except healing grows with the
 - **Iron porridge** (from Act 4): Max HP and SP +10% and HP and SP recovery +20% in Act 4, or +14% and +30% in Act 5.
 - **Healer's broth** (Act 5): healing from potions and skills +40%. Takes 5 of each drop and twice the act's price.
 
+Once you've beaten the Valkyrie Queen, Hunter's Rest's cook also makes two dishes from Emberfall's drops, at 150,000
+zeny each:
+
+- **Forgefire roast:** ATK and MATK +5%. Takes 5 Forge Heartcoal and 5 Smoldering Hide.
+- **Ashcap broth:** 10% less damage from boss monsters. Takes 5 Soulfire Spores and 5 Blazeroot Fiber.
+
 Meals stack with the Cash Shop's stat foods, resist potions, Battle Manuals and Bubble Gum. Every meal but the
 warding broth lasts through death. Eating a meal again while it's working starts its hour over, but the cook won't
 serve a dish while something stronger is already giving you the same boost.

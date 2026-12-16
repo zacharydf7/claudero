@@ -193,3 +193,20 @@ Body:
       NoDispell: true
     Script: |
       bonus2 bSubEle,Ele_All, getstatus(SC_CAMP_WARD, 1);
+  # Emberfall's dishes (#164): the roast's ATK and MATK and the broth's guard against bosses, which last through death
+  # like the other meals.
+  - Status: Camp_Forge
+    Icon: EFST_MTF_MATK
+    Flags:
+      NoRemoveOnDead: true
+      NoDispell: true
+    Script: |
+      bonus bAtkRate, getstatus(SC_CAMP_FORGE, 1);
+      bonus bMatkRate, getstatus(SC_CAMP_FORGE, 1);
+  - Status: Camp_Ash
+    Icon: EFST_MTF_MLEATKED
+    Flags:
+      NoRemoveOnDead: true
+      NoDispell: true
+    Script: |
+      bonus2 bSubClass,Class_Boss, getstatus(SC_CAMP_ASH, 1);

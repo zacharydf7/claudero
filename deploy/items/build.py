@@ -320,6 +320,11 @@ def meals(tables):
             if act:
                 tables.uses[item].append(row('Camp Cook', f'Act {act} camp', name=name,
                                              note='the amount depends on the dish'))
+    # Emberfall's two dishes, two drops each, from Act 1's cook once the Valkyrie Queen is beaten.
+    for i, item in enumerate(array(body, '@ember')):
+        dish = ('the forgefire roast', 'the ashcap broth')[i // 2]
+        tables.uses[item].append(row('Camp Cook', 'Act 1 camp', name=dish, amount=5,
+                                     note='after beating the Valkyrie Queen'))
 
 
 def album(tables):

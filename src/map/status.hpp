@@ -1450,6 +1450,8 @@ enum sc_type : int16 {
 	SC_CAMP_EXP,
 	SC_CAMP_DROP,
 	SC_CAMP_WARD,
+	SC_CAMP_FORGE,
+	SC_CAMP_ASH,
 
 	SC_MAX, //Automatically updated max, used in for's to check we are within bounds.
 };

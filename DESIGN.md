@@ -485,9 +485,10 @@ to the next, so a new player always knows where to go and never has to look up a
   Finishing it opens a cleft in the hollow's south-west roots into Forgefall Crater (levels 97 to 99), the cave where
   the piece came down, with Unfinished Einherjar, Unfinished Archers, Cinderwasps, Blazeroots and its own waypoint.
   The Heartfire, the forge's living fire, spawns in its deepest chamber every 60 to 90 minutes. It casts Meteor Storm
-  and calls Unfinished Einherjar at half health. It drops the Heartfire Card and the Heartfire Plate, a unique, and has a trophy
-  in the Hall of Trophies. The Camp Cook's Emberfall dishes come next, then a Hatter look and the Bestiary's unfound
-  monsters.
+  and calls Unfinished Einherjar at half health. It drops the Heartfire Card and the Heartfire Plate, a unique, and has
+  a trophy in the Hall of Trophies. Hunter's Rest's Camp Cook makes two dishes from Emberfall drops for characters who
+  have beaten the Queen (meals.txt): a forgefire roast (ATK and MATK +5%) and an ashcap broth (10% less damage from
+  bosses). A Hatter look and the Bestiary's unfound monsters come next.
 - Every act map is a clone of an official map with its own name, monsters and NPCs, so official content stays where
   it was and can be replaced piece by piece. deploy/maps.py builds the clones on the server and in the client.
 - Each area shows its name and recommended power when a player walks in.
