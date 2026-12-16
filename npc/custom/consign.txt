@@ -1,0 +1,728 @@
+//===== Consignment ==========================================
+//= Players of any class sell their own items in the Market Square (#153, step 2). The Consignment Clerk takes an
+//= item from the bag with its price and a fee of $@ConsignFee percent of what it's listed for, and the listing stays on
+//= sale for .Days days, whether the seller is online or not. Each seller with something on sale gets a stall in the
+//= square, which looks like the selling character and has the sign they chose, as long as one of the $@ConsignStalls
+//= is free. Anyone can also browse every seller at the clerk, and the portal's Market page lists them all.
+//=
+//= The `consign` table holds each listing with the item as it was in the bag, and `consign_sale` each sale. A sale's
+//= zeny goes straight to the selling character if it's online, and waits at the clerk if not. Listings that run out
+//= of time or that the seller takes back wait at the clerk too. The portal's character pages take listings back and
+//= lower prices by changing `consign` directly, so a purchase claims its listing with one UPDATE that checks the
+//= listing is still on sale at the price the buyer saw.
+//============================================================
+
+// F_ConsignName <item>, <refine>, <identified>, <card 1>, <card 2>, <card 3>, <card 4>: the item's name for menus,
+// with its refine, slots and cards.
+function	script	F_ConsignName	{
+	.@id = getarg(0);
+	.@name$ = (getarg(1) ? "+" + getarg(1) + " " : "") + getitemname(.@id);
+	.@slots = getiteminfo(.@id, ITEMINFO_SLOT);
+	if (.@slots)
+		.@name$ += " [" + .@slots + "]";
+	if (!getarg(2))
+		return .@name$ + " (unidentified)";
+	// Forged and named items keep their maker in the card slots, behind 255 or 254 in the first.
+	if (getarg(3) == 254 || getarg(3) == 255)
+		return .@name$ + " (crafted)";
+	for (.@i = 3; .@i <= 6; .@i++)
+		if (getarg(.@i))
+			.@cards$[getarraysize(.@cards$)] = getitemname(getarg(.@i));
+	// Not with ?:, which would implode an empty array too.
+	if (getarraysize(.@cards$))
+		.@name$ += " with " + implode(.@cards$, ", ");
+	return .@name$;
+}
+
+// F_ConsignFee <zeny>: the clerk's $@ConsignFee percent of <zeny>, rounded up, without passing the largest int.
+function	script	F_ConsignFee	{
+	.@v = getarg(0);
+	return .@v / 100 * $@ConsignFee + (.@v % 100 * $@ConsignFee + 99) / 100;
+}
+
+// F_ConsignGive <listing>, <amount>: gives the attached player <amount> of the listing's item, as it was listed.
+function	script	F_ConsignGive	{
+	query_sql "SELECT `nameid`, `refine`, `identify`, `card0`, `card1`, `card2`, `card3`, `option_id0`, `option_val0`, "
+		+ "`option_parm0`, `option_id1`, `option_val1`, `option_parm1`, `option_id2`, `option_val2`, `option_parm2`, "
+		+ "`option_id3`, `option_val3`, `option_parm3`, `option_id4`, `option_val4`, `option_parm4` FROM `consign` "
+		+ "WHERE `id` = " + getarg(0), .@id, .@refine, .@identify, .@c0, .@c1, .@c2, .@c3, .@i0, .@v0, .@p0, .@i1, .@v1,
+		.@p1, .@i2, .@v2, .@p2, .@i3, .@v3, .@p3, .@i4, .@v4, .@p4;
+	setarray .@oid, .@i0, .@i1, .@i2, .@i3, .@i4;
+	setarray .@oval, .@v0, .@v1, .@v2, .@v3, .@v4;
+	setarray .@oparm, .@p0, .@p1, .@p2, .@p3, .@p4;
+	getitem3 .@id, getarg(1), .@identify, .@refine, 0, .@c0, .@c1, .@c2, .@c3, .@oid, .@oval, .@oparm;
+	return;
+}
+
+// F_ConsignZeny <direct only>: pays the attached character the zeny its sales made, or with 1 only those sold while
+// it was online, as far as MAX_ZENY allows, and returns the zeny paid. Sets @ConsignFull to 1 when some had to stay
+// at the clerk because the character's zeny would pass the maximum; those sales then wait there like any other.
+function	script	F_ConsignZeny	{
+	@ConsignFull = 0;
+	.@n = query_sql("SELECT `id`, `zeny` FROM `consign_sale` WHERE `char_id` = " + getcharid(0) + " AND `paid` "
+		+ (getarg(0) ? "= 2" : "IN (0, 2)") + " ORDER BY `id`", .@id, .@zeny);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (.@zeny[.@i] > MAX_ZENY - Zeny) {
+			@ConsignFull = 1;
+			query_sql "UPDATE `consign_sale` SET `paid` = 0 WHERE `char_id` = " + getcharid(0) + " AND `paid` = 2";
+			break;
+		}
+		// Claims the sale before paying it, so a sale is never paid twice and never paid without being marked.
+		query_sql "UPDATE `consign_sale` SET `paid` = 1 WHERE `id` = " + .@id[.@i] + " AND `paid` IN (0, 2)";
+		.@ok = 0;		// stays 0 if the query fails
+		query_sql "SELECT ROW_COUNT()", .@ok;
+		if (.@ok < 1)
+			continue;
+		Zeny += .@zeny[.@i];
+		.@paid += .@zeny[.@i];
+	}
+	if (.@paid)
+		savechar;
+	return .@paid;
+}
+
+// F_ConsignCollect: gives the attached character what waits for it at the clerk, its sales' zeny and the listings
+// that came back, and returns what the clerk says about it.
+function	script	F_ConsignCollect	{
+	.@zeny = callfunc("F_ConsignZeny", 0);
+	if (.@zeny)
+		.@msg$ = "Here's " + callfunc("F_InsertComma", .@zeny) + " zeny from your sales. ";
+	if (@ConsignFull)
+		.@msg$ += "You can't carry any more zeny, so the rest of your sales' zeny waits here. ";
+	.@n = query_sql("SELECT `id`, `nameid`, `amount` FROM `consign` WHERE `char_id` = " + getcharid(0)
+		+ " AND `state` = 1 ORDER BY `id` LIMIT 100", .@lid, .@id, .@amount);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!checkweight(.@id[.@i], .@amount[.@i])) {
+			.@kept++;
+			continue;
+		}
+		// Marked first, so that nothing can hand the same listing over twice.
+		query_sql "UPDATE `consign` SET `state` = 2 WHERE `id` = " + .@lid[.@i] + " AND `state` = 1";
+		// ROW_COUNT() is -1 after a failed UPDATE.
+		.@ok = 0;		// stays 0 if the query fails
+		query_sql "SELECT ROW_COUNT()", .@ok;
+		if (.@ok < 1)
+			continue;
+		callfunc "F_ConsignGive", .@lid[.@i], .@amount[.@i];
+		.@given++;
+	}
+	if (.@given) {
+		savechar;
+		.@msg$ += "Here " + (.@given == 1 ? "is the item" : "are the " + .@given + " items") + " that came back. ";
+	}
+	if (.@kept)
+		.@msg$ += .@kept + (.@kept == 1 ? " item doesn't" : " items don't") + " fit in your bag, so I'll keep "
+			+ (.@kept == 1 ? "it" : "them") + " until you make room.";
+	return .@msg$ == "" ? "Nothing's waiting for you right now." : .@msg$;
+}
+
+// F_ConsignStalls {<all>}: gives the $@ConsignStalls stalls to the sellers with something on sale, first come first
+// served, and has each stall that changed hands redraw itself, or with 1 every stall.
+function	script	F_ConsignStalls	{
+	// Joined with `char`, so a deleted character's listings get no stall.
+	.@n = query_sql("SELECT l.`char_id` FROM `consign` l JOIN `char` c ON c.`char_id` = l.`char_id` "
+		+ "WHERE l.`state` = 0 GROUP BY l.`char_id` ORDER BY MIN(l.`id`) LIMIT " + $@ConsignStalls, .@cid);
+	for (.@s = 0; .@s < $@ConsignStalls; .@s++) {
+		.@new = .@s < .@n ? .@cid[.@s] : 0;
+		if (getarg(0, 0) || .@new != $@ConsignSpot[.@s]) {
+			$@ConsignSpot[.@s] = .@new;
+			donpcevent "Stall#" + .@s + "::OnRefresh";
+		}
+	}
+	return;
+}
+
+// F_ConsignTell <account>, <character>, <text>: tells the seller something in chat if any of the account's characters
+// is online, naming the selling character when it's another one.
+function	script	F_ConsignTell	{
+	.@n = query_sql("SELECT `char_id`, `name` FROM `char` WHERE `account_id` = " + getarg(0) + " AND `online` = 1",
+		.@cid, .@name$);
+	if (!.@n)
+		return;
+	if (.@cid == getarg(1)) {
+		message .@name$, getarg(2);
+		return;
+	}
+	query_sql "SELECT `name` FROM `char` WHERE `char_id` = " + getarg(1), .@seller$;
+	message .@name$, .@seller$ + ": " + getarg(2);
+	return;
+}
+
+// F_ConsignShop <seller>, <speaker>: the seller's listings, for the attached player to buy from. Returns when the
+// player leaves, with the dialog still open.
+function	script	F_ConsignShop	{
+	.@cid = getarg(0);
+	query_sql "SELECT `account_id`, `name` FROM `char` WHERE `char_id` = " + .@cid, .@aid, .@seller$;
+	while (true) {
+		deletearray .@menu$;
+		.@n = query_sql("SELECT `id`, `nameid`, `amount`, `refine`, `identify`, `card0`, `card1`, `card2`, `card3`, "
+			+ "`price` FROM `consign` WHERE `char_id` = " + .@cid + " AND `state` = 0 ORDER BY `id`", .@lid, .@id,
+			.@left, .@refine, .@identify, .@c0, .@c1, .@c2, .@c3, .@price);
+		mes getarg(1);
+		if (!.@n) {
+			mes "Nothing here is on sale anymore.";
+			return;
+		}
+		mes .@seller$ + " has " + .@n + (.@n == 1 ? " thing" : " things") + " for sale.";
+		for (.@i = 0; .@i < .@n; .@i++) {
+			.@menu$[.@i] = callfunc("F_ConsignName", .@id[.@i], .@refine[.@i], .@identify[.@i], .@c0[.@i], .@c1[.@i],
+				.@c2[.@i], .@c3[.@i]) + ": " + callfunc("F_InsertComma", .@price[.@i]) + "z";
+			if (.@left[.@i] > 1)
+				.@menu$[.@i] += " each, " + .@left[.@i] + " left";
+		}
+		.@menu$[.@n] = "Leave";
+		.@pick = select(implode(.@menu$, ":")) - 1;
+		if (.@pick == .@n)
+			return;
+		.@item = .@id[.@pick];
+		.@have = .@left[.@pick];
+		.@each = .@price[.@pick];
+		.@name$ = callfunc("F_ConsignName", .@item, .@refine[.@pick], .@identify[.@pick], .@c0[.@pick], .@c1[.@pick],
+			.@c2[.@pick], .@c3[.@pick]);
+		mes getarg(1);
+		if (.@cid == getcharid(0)) {
+			mes "That's yours. To take it back or change its price, see the Consignment Clerk.";
+			next;
+			continue;
+		}
+		.@amount = 1;
+		if (.@have > 1) {
+			mes "How many? There are " + .@have + ".";
+			input .@amount, 0, .@have;
+			if (!.@amount)
+				continue;
+		}
+		.@cost = .@each * .@amount;
+		.@level = getiteminfo(.@item, ITEMINFO_EQUIPLEVELMIN);
+		mes .@amount + " x " + .@name$ + (.@level > 1 ? ", needs level " + .@level : "") + ", for "
+			+ callfunc("F_InsertComma", .@cost) + " zeny.";
+		if (select("Buy:Not now") == 2)
+			continue;
+		mes getarg(1);
+		if (Zeny < .@cost) {
+			mes "You don't have enough zeny.";
+			next;
+			continue;
+		}
+		if (!checkweight(.@item, .@amount)) {
+			mes "You can't carry that much.";
+			next;
+			continue;
+		}
+		// Claims the listing only if it's still on sale, with enough left, at the price shown: someone else may have
+		// bought it, or its seller taken it back or changed its price, while this buyer read.
+		query_sql "UPDATE `consign` SET `amount` = `amount` - " + .@amount + ", `state` = IF(`amount` = 0, 2, 0) "
+			+ "WHERE `id` = " + .@lid[.@pick] + " AND `state` = 0 AND `amount` >= " + .@amount + " AND `price` = "
+			+ .@each;
+		.@ok = 0;		// stays 0 if the query fails
+		query_sql "SELECT ROW_COUNT()", .@ok;
+		if (.@ok < 1) {
+			mes "Sorry, that's changed since you looked. Have another look.";
+			next;
+			continue;
+		}
+		// The zeny goes straight to the seller if the selling character is online, and waits at the clerk if not.
+		// The sale is recorded before anything changes hands, and the claim undone if it can't be.
+		.@online = isloggedin(.@aid, .@cid);
+		if (query_sql("INSERT INTO `consign_sale` (`listing_id`, `account_id`, `char_id`, `buyer`, `nameid`, "
+			+ "`amount`, `zeny`, `sold`, `paid`) VALUES (" + .@lid[.@pick] + ", " + .@aid + ", " + .@cid + ", '"
+			+ escape_sql(strcharinfo(0)) + "', " + .@item + ", " + .@amount + ", " + .@cost + ", NOW(), "
+			+ (.@online ? 2 : 0) + ")") < 0) {
+			query_sql "UPDATE `consign` SET `amount` = `amount` + " + .@amount + ", `state` = 0 WHERE `id` = "
+				+ .@lid[.@pick];
+			mes "Sorry, something went wrong on my end. Nothing changed hands; try again in a moment.";
+			next;
+			continue;
+		}
+		Zeny -= .@cost;
+		callfunc "F_ConsignGive", .@lid[.@pick], .@amount;
+		savechar;
+		callfunc "F_ConsignTell", .@aid, .@cid, strcharinfo(0) + " bought " + .@amount + " x " + .@name$ + " from your "
+			+ "stall for " + callfunc("F_InsertComma", .@cost) + " zeny." + (.@online ? "" : " The zeny waits for you "
+			+ "at the Consignment Clerk.");
+		if (.@online)
+			donpcevent "Consignment Clerk#mk::OnPay";
+		if (.@have == .@amount)
+			callfunc "F_ConsignStalls";
+		mes "Done. Enjoy it!";
+		next;
+	}
+}
+
+// F_ConsignList <speaker>, <most>, <days>: lists an item from the attached player's bag.
+function	script	F_ConsignList	{
+	.@me$ = getarg(0);
+	query_sql "SELECT COUNT(*) FROM `consign` WHERE `char_id` = " + getcharid(0) + " AND `state` = 0", .@on;
+	mes .@me$;
+	if (.@on >= getarg(1)) {
+		mes "You have " + .@on + " listings on sale, the most I take. Wait for some to sell, or take one back.";
+		next;
+		return;
+	}
+	getinventorylist;
+	for (.@i = 0; .@i < @inventorylist_count; .@i++) {
+		if (@inventorylist_equip[.@i] || @inventorylist_bound[.@i] || @inventorylist_expire[.@i]
+			|| !@inventorylist_tradable[.@i] || @inventorylist_favorite[.@i] || @inventorylist_attribute[.@i]
+			|| getiteminfo(@inventorylist_id[.@i], ITEMINFO_TYPE) == IT_PETEGG)
+			continue;
+		.@idx[.@n] = @inventorylist_idx[.@i];
+		.@item[.@n] = @inventorylist_id[.@i];
+		.@have[.@n] = @inventorylist_amount[.@i];
+		.@name$[.@n] = callfunc("F_ConsignName", .@item[.@n], @inventorylist_refine[.@i], @inventorylist_identify[.@i],
+			@inventorylist_card1[.@i], @inventorylist_card2[.@i], @inventorylist_card3[.@i], @inventorylist_card4[.@i]);
+		.@n++;
+	}
+	if (!.@n) {
+		mes "You have nothing I can take. Equipped, favorite, broken, bound, rental and untradable items, and pet "
+			+ "eggs, stay with you.";
+		next;
+		return;
+	}
+	mes "What would you like to sell?";
+	// 15 to a page, so the menu stays short.
+	.@page = 0;
+	while (true) {
+		deletearray .@menu$;
+		.@from = .@page * 15;
+		.@to = .@from + 15;
+		if (.@to > .@n)
+			.@to = .@n;
+		for (.@j = .@from; .@j < .@to; .@j++)
+			.@menu$[.@j - .@from] = .@name$[.@j] + (.@have[.@j] > 1 ? " x " + .@have[.@j] : "");
+		.@k = .@to - .@from;
+		.@menu$[.@k] = .@to < .@n ? "Next page" : "";
+		.@menu$[.@k + 1] = .@page ? "Previous page" : "";
+		.@menu$[.@k + 2] = "Never mind";
+		.@sel = select(implode(.@menu$, ":")) - 1;
+		if (.@sel < .@k)
+			break;
+		if (.@sel == .@k + 2)
+			return;
+		.@page += .@sel == .@k ? 1 : -1;
+		mes .@me$;
+		mes "What would you like to sell?";
+	}
+	.@j = .@from + .@sel;
+	.@amount = 1;
+	mes .@me$;
+	if (.@have[.@j] > 1) {
+		mes "How many " + .@name$[.@j] + "? You have " + .@have[.@j] + ".";
+		input .@amount, 0, .@have[.@j];
+		if (!.@amount)
+			return;
+	}
+	mes "What's your price for " + (.@amount > 1 ? "each one" : "it") + ", in zeny?";
+	if (input(.@price, 1, 1000000000) || .@price > 2000000000 / .@amount) {
+		mes .@me$;
+		mes "I can't take that price. Prices run from 1 to 1,000,000,000 zeny each, and a listing can come to at "
+			+ "most 2,000,000,000 zeny in all.";
+		next;
+		return;
+	}
+	.@fee = callfunc("F_ConsignFee", .@price * .@amount);
+	mes .@me$;
+	mes .@amount + " x " + .@name$[.@j] + " at " + callfunc("F_InsertComma", .@price) + " zeny"
+		+ (.@amount > 1 ? " each" : "") + ", for " + getarg(2) + " days. My fee is "
+		+ callfunc("F_InsertComma", .@fee) + " zeny, paid now and not refunded.";
+	if (select("List it:Never mind") == 2)
+		return;
+	mes .@me$;
+	if (Zeny < .@fee) {
+		mes "You don't have enough zeny for the fee.";
+		next;
+		return;
+	}
+	// The bag may have changed while the player chose, so the item is found again by its place in the bag.
+	getinventorylist;
+	.@at = -1;
+	for (.@i = 0; .@i < @inventorylist_count; .@i++)
+		if (@inventorylist_idx[.@i] == .@idx[.@j])
+			.@at = .@i;
+	.@gone = .@at < 0;
+	if (!.@gone)
+		.@gone = @inventorylist_id[.@at] != .@item[.@j] || @inventorylist_amount[.@at] < .@amount
+			|| @inventorylist_equip[.@at] || @inventorylist_favorite[.@at];
+	if (.@gone) {
+		mes "You don't have that anymore.";
+		next;
+		return;
+	}
+	if (query_sql("INSERT INTO `consign` (`account_id`, `char_id`, `nameid`, `amount`, `refine`, `identify`, `card0`, "
+		+ "`card1`, `card2`, `card3`, `option_id0`, `option_val0`, `option_parm0`, `option_id1`, `option_val1`, "
+		+ "`option_parm1`, `option_id2`, `option_val2`, `option_parm2`, `option_id3`, `option_val3`, `option_parm3`, "
+		+ "`option_id4`, `option_val4`, `option_parm4`, `price`, `listed`, `expires`) VALUES (" + getcharid(3) + ", "
+		+ getcharid(0) + ", " + .@item[.@j] + ", " + .@amount + ", " + @inventorylist_refine[.@at] + ", "
+		+ @inventorylist_identify[.@at] + ", " + @inventorylist_card1[.@at] + ", " + @inventorylist_card2[.@at] + ", "
+		+ @inventorylist_card3[.@at] + ", " + @inventorylist_card4[.@at] + ", " + @inventorylist_option_id1[.@at] + ", "
+		+ @inventorylist_option_value1[.@at] + ", " + @inventorylist_option_parameter1[.@at] + ", "
+		+ @inventorylist_option_id2[.@at] + ", " + @inventorylist_option_value2[.@at] + ", "
+		+ @inventorylist_option_parameter2[.@at] + ", " + @inventorylist_option_id3[.@at] + ", "
+		+ @inventorylist_option_value3[.@at] + ", " + @inventorylist_option_parameter3[.@at] + ", "
+		+ @inventorylist_option_id4[.@at] + ", " + @inventorylist_option_value4[.@at] + ", "
+		+ @inventorylist_option_parameter4[.@at] + ", " + @inventorylist_option_id5[.@at] + ", "
+		+ @inventorylist_option_value5[.@at] + ", " + @inventorylist_option_parameter5[.@at] + ", " + .@price
+		+ ", NOW(), NOW() + INTERVAL " + getarg(2) + " DAY)") < 0) {
+		mes "Something went wrong, so I've left it with you. Try again in a moment.";
+		next;
+		return;
+	}
+	query_sql "SELECT LAST_INSERT_ID()", .@lid;
+	// Inserted before the item leaves the bag, so a failed insert loses nothing; a failed delete takes the row back.
+	if (!delitemidx(@inventorylist_idx[.@at], .@amount)) {
+		query_sql "DELETE FROM `consign` WHERE `id` = " + .@lid;
+		mes "You don't have that anymore.";
+		next;
+		return;
+	}
+	Zeny -= .@fee;
+	savechar;
+	callfunc "F_ConsignStalls";
+	mes "It's on sale for " + getarg(2) + " days. When it sells, the zeny goes straight to you if you're online, or "
+		+ "waits here if not.";
+	if (inarray($@ConsignSpot, getcharid(0)) < 0)
+		mes "All " + $@ConsignStalls + " stalls are taken for now, so buyers will find it here and on the website "
+			+ "until one frees up.";
+	next;
+	return;
+}
+
+// F_ConsignMine <speaker>: the attached player's listings on sale, to reprice or take back.
+function	script	F_ConsignMine	{
+	.@me$ = getarg(0);
+	while (true) {
+		deletearray .@menu$;
+		.@n = query_sql("SELECT `id`, `nameid`, `amount`, `refine`, `identify`, `card0`, `card1`, `card2`, `card3`, "
+			+ "`price`, TIMESTAMPDIFF(HOUR, NOW(), `expires`) FROM `consign` WHERE `char_id` = " + getcharid(0)
+			+ " AND `state` = 0 ORDER BY `id`", .@lid, .@id, .@left, .@refine, .@identify, .@c0, .@c1, .@c2, .@c3,
+			.@price, .@hours);
+		mes .@me$;
+		if (!.@n) {
+			mes "You have nothing on sale.";
+			next;
+			return;
+		}
+		mes "Which one?";
+		for (.@i = 0; .@i < .@n; .@i++) {
+			.@name$[.@i] = callfunc("F_ConsignName", .@id[.@i], .@refine[.@i], .@identify[.@i], .@c0[.@i], .@c1[.@i],
+				.@c2[.@i], .@c3[.@i]);
+			.@menu$[.@i] = .@name$[.@i] + (.@left[.@i] > 1 ? " x " + .@left[.@i] : "") + ": "
+				+ callfunc("F_InsertComma", .@price[.@i]) + "z" + (.@left[.@i] > 1 ? " each" : "") + ", "
+				+ (.@hours[.@i] >= 24 ? (.@hours[.@i] / 24) + "d" : (.@hours[.@i] < 1 ? "<1" : .@hours[.@i]) + "h")
+				+ " left";
+		}
+		.@menu$[.@n] = "Back";
+		.@pick = select(implode(.@menu$, ":")) - 1;
+		if (.@pick == .@n)
+			return;
+		.@listing = .@lid[.@pick];
+		.@old = .@price[.@pick];
+		.@amount = .@left[.@pick];
+		mes .@me$;
+		mes .@name$[.@pick] + (.@amount > 1 ? " x " + .@amount : "") + " at " + callfunc("F_InsertComma", .@old)
+			+ " zeny" + (.@amount > 1 ? " each" : "") + ".";
+		.@do = select("Change its price:Take it back:Back");
+		if (.@do == 3)
+			continue;
+		mes .@me$;
+		if (.@do == 2) {
+			query_sql "UPDATE `consign` SET `state` = 1 WHERE `id` = " + .@listing + " AND `state` = 0";
+			.@ok = 0;		// stays 0 if the query fails
+			query_sql "SELECT ROW_COUNT()", .@ok;
+			if (.@ok < 1)
+				mes "That one's no longer on sale.";
+			else {
+				callfunc "F_ConsignStalls";
+				mes callfunc("F_ConsignCollect");
+			}
+			next;
+			continue;
+		}
+		mes "The new price" + (.@amount > 1 ? " for each one" : "") + ", in zeny? Lowering it is free; raising it "
+			+ "costs " + $@ConsignFee + "% of the difference.";
+		if (input(.@new, 1, 1000000000) || .@new > 2000000000 / .@amount) {
+			mes .@me$;
+			mes "I can't take that price. Prices run from 1 to 1,000,000,000 zeny each, and a listing can come to at "
+				+ "most 2,000,000,000 zeny in all.";
+			next;
+			continue;
+		}
+		.@fee = .@new > .@old ? callfunc("F_ConsignFee", (.@new - .@old) * .@amount) : 0;
+		mes .@me$;
+		if (.@fee) {
+			mes "That's " + callfunc("F_InsertComma", .@fee) + " zeny for the raise.";
+			if (select("Pay it:Never mind") == 2)
+				continue;
+			mes .@me$;
+			if (Zeny < .@fee) {
+				mes "You don't have enough zeny for the fee.";
+				next;
+				continue;
+			}
+		}
+		// Only if nothing sold meanwhile, since the fee counted what's left.
+		query_sql "UPDATE `consign` SET `price` = " + .@new + " WHERE `id` = " + .@listing + " AND `state` = 0 "
+			+ "AND `price` = " + .@old + " AND `amount` = " + .@amount;
+		.@ok = 0;		// stays 0 if the query fails
+		query_sql "SELECT ROW_COUNT()", .@ok;
+		if (.@ok < 1) {
+			mes "That one's changed since you looked. Have another look.";
+			next;
+			continue;
+		}
+		if (.@fee) {
+			Zeny -= .@fee;
+			savechar;
+		}
+		mes "Done. It's " + callfunc("F_InsertComma", .@new) + " zeny" + (.@amount > 1 ? " each" : "") + " now.";
+		next;
+	}
+}
+
+// F_ConsignSign <speaker>: sets the sign over the attached player's stall.
+function	script	F_ConsignSign	{
+	.@me$ = getarg(0);
+	query_sql "SELECT `title` FROM `consign_stall` WHERE `char_id` = " + getcharid(0), .@title$;
+	mes .@me$;
+	mes "Your stall's sign reads \"" + (.@title$ == "" ? strcharinfo(0) + "'s Stall" : .@title$) + "\".";
+	.@do = select("Write a new sign:Use my name:Back");
+	if (.@do == 3)
+		return;
+	if (.@do == 2)
+		query_sql "DELETE FROM `consign_stall` WHERE `char_id` = " + getcharid(0);
+	else {
+		mes .@me$;
+		mes "What should it say? Up to 30 characters.";
+		if (input(.@new$, 1, 30) || strpos(.@new$, ":") >= 0 || strpos(.@new$, "^") >= 0) {
+			mes .@me$;
+			mes "Signs can be 1 to 30 characters long, without : or ^. Your stall keeps its old sign.";
+			next;
+			return;
+		}
+		query_sql "REPLACE INTO `consign_stall` (`char_id`, `title`) VALUES (" + getcharid(0) + ", '"
+			+ escape_sql(.@new$) + "')";
+	}
+	.@s = inarray($@ConsignSpot, getcharid(0));
+	if (.@s >= 0)
+		donpcevent "Stall#" + .@s + "::OnRefresh";
+	mes .@me$;
+	mes "Done.";
+	next;
+	return;
+}
+
+// F_ConsignBrowse <speaker>: every seller with something on sale, stall or not, to buy from.
+function	script	F_ConsignBrowse	{
+	while (true) {
+		deletearray .@menu$;
+		.@n = query_sql("SELECT l.`char_id`, c.`name`, IFNULL(s.`title`, ''), COUNT(*) FROM `consign` l "
+			+ "JOIN `char` c ON c.`char_id` = l.`char_id` LEFT JOIN `consign_stall` s ON s.`char_id` = l.`char_id` "
+			+ "WHERE l.`state` = 0 GROUP BY l.`char_id` ORDER BY c.`name` LIMIT 60", .@cid, .@name$, .@title$, .@count);
+		mes getarg(0);
+		if (!.@n) {
+			mes "Nobody has anything on sale right now.";
+			next;
+			return;
+		}
+		mes "Whose stall?";
+		for (.@i = 0; .@i < .@n; .@i++)
+			.@menu$[.@i] = .@name$[.@i] + (.@title$[.@i] == "" ? "" : ", \"" + .@title$[.@i] + "\"") + " ("
+				+ .@count[.@i] + ")";
+		.@menu$[.@n] = "Back";
+		.@pick = select(implode(.@menu$, ":")) - 1;
+		if (.@pick == .@n)
+			return;
+		callfunc "F_ConsignShop", .@cid[.@pick], "[" + .@name$[.@pick] + "'s Stall]";
+		next;
+	}
+}
+
+// The clerk, with the 60-second timer that ends listings whose .Days are up and the payments for sales whose seller
+// was online.
+market,122,99,3	script	Consignment Clerk#mk	4_M_MIDDLE1,{
+	.@me$ = "[Consignment Clerk]";
+	while (true) {
+		query_sql "SELECT COUNT(*) FROM `consign` WHERE `char_id` = " + getcharid(0) + " AND `state` = 0", .@on;
+		query_sql "SELECT COUNT(*), IFNULL(SUM(`zeny`), 0) FROM `consign_sale` WHERE `char_id` = " + getcharid(0)
+			+ " AND `paid` IN (0, 2)", .@sales, .@zeny;
+		query_sql "SELECT COUNT(*) FROM `consign` WHERE `char_id` = " + getcharid(0) + " AND `state` = 1", .@back;
+		mes .@me$;
+		mes "Selling something? For " + $@ConsignFee + "% of its price, I'll put it on your own stall for " + .Days
+			+ " days.";
+		if (.@sales || .@back)
+			mes "I have " + (.@sales ? callfunc("F_InsertComma", .@zeny) + " zeny" : "") + (.@sales && .@back ? " and "
+				: "") + (.@back ? .@back + (.@back == 1 ? " item" : " items") : "") + " waiting for you.";
+		.@pick = select("List an item:My listings (" + .@on + "):" + (.@sales || .@back ? "Collect what's waiting" : "")
+			+ ":Change my stall's sign:Browse every seller:How does this work?:Leave");
+		switch (.@pick) {
+		case 1:
+			callfunc "F_ConsignList", .@me$, .Most, .Days;
+			break;
+		case 2:
+			callfunc "F_ConsignMine", .@me$;
+			break;
+		case 3:
+			mes .@me$;
+			mes callfunc("F_ConsignCollect");
+			next;
+			break;
+		case 4:
+			callfunc "F_ConsignSign", .@me$;
+			break;
+		case 5:
+			callfunc "F_ConsignBrowse", .@me$;
+			break;
+		case 6:
+			mes .@me$;
+			mes "Hand me something from your bag and name your price. While one of the " + $@ConsignStalls
+				+ " stalls is free, it goes on a stall that looks like you, under a sign you choose. Either way, it "
+				+ "stays on sale for " + .Days + " days, even while you're logged out or playing someone else.";
+			mes "My fee is " + $@ConsignFee + "% of the price, paid when you list. Each character can have " + .Most
+				+ " listings on sale at once.";
+			next;
+			mes .@me$;
+			mes "When something sells, you hear about it in chat. The zeny goes straight to you if that character's "
+				+ "online, or waits here if not. Anything that doesn't sell in time comes back here for you to "
+				+ "collect.";
+			mes "You can change prices or take listings back here, or from your character's page on the website. "
+				+ "The website's Market page shows every stall.";
+			next;
+			break;
+		default:
+			close;
+		}
+	}
+
+OnInit:
+	query_sql "CREATE TABLE IF NOT EXISTS `consign` (`id` INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY, "
+		+ "`account_id` INT UNSIGNED NOT NULL, `char_id` INT UNSIGNED NOT NULL, `nameid` INT UNSIGNED NOT NULL, "
+		+ "`amount` INT UNSIGNED NOT NULL, `refine` TINYINT UNSIGNED NOT NULL DEFAULT 0, "
+		+ "`identify` TINYINT NOT NULL DEFAULT 1, `card0` INT UNSIGNED NOT NULL DEFAULT 0, "
+		+ "`card1` INT UNSIGNED NOT NULL DEFAULT 0, `card2` INT UNSIGNED NOT NULL DEFAULT 0, "
+		+ "`card3` INT UNSIGNED NOT NULL DEFAULT 0, `option_id0` SMALLINT NOT NULL DEFAULT 0, "
+		+ "`option_val0` SMALLINT NOT NULL DEFAULT 0, `option_parm0` TINYINT NOT NULL DEFAULT 0, "
+		+ "`option_id1` SMALLINT NOT NULL DEFAULT 0, `option_val1` SMALLINT NOT NULL DEFAULT 0, "
+		+ "`option_parm1` TINYINT NOT NULL DEFAULT 0, `option_id2` SMALLINT NOT NULL DEFAULT 0, "
+		+ "`option_val2` SMALLINT NOT NULL DEFAULT 0, `option_parm2` TINYINT NOT NULL DEFAULT 0, "
+		+ "`option_id3` SMALLINT NOT NULL DEFAULT 0, `option_val3` SMALLINT NOT NULL DEFAULT 0, "
+		+ "`option_parm3` TINYINT NOT NULL DEFAULT 0, `option_id4` SMALLINT NOT NULL DEFAULT 0, "
+		+ "`option_val4` SMALLINT NOT NULL DEFAULT 0, `option_parm4` TINYINT NOT NULL DEFAULT 0, "
+		+ "`price` INT UNSIGNED NOT NULL, `listed` DATETIME NOT NULL, `expires` DATETIME NOT NULL, "
+		// 0 on sale, 1 back at the clerk (its time ran out or the seller took it back), 2 done (sold out or collected).
+		+ "`state` TINYINT NOT NULL DEFAULT 0, KEY `seller` (`char_id`, `state`), KEY `open` (`state`, `expires`))";
+	query_sql "CREATE TABLE IF NOT EXISTS `consign_sale` (`id` INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY, "
+		+ "`listing_id` INT UNSIGNED NOT NULL, `account_id` INT UNSIGNED NOT NULL, `char_id` INT UNSIGNED NOT NULL, "
+		+ "`buyer` VARCHAR(30) NOT NULL, `nameid` INT UNSIGNED NOT NULL, `amount` INT UNSIGNED NOT NULL, "
+		+ "`zeny` INT UNSIGNED NOT NULL, `sold` DATETIME NOT NULL, "
+		// 0 waiting at the clerk, 1 paid, 2 to pay straight to the selling character, which was online.
+		+ "`paid` TINYINT NOT NULL DEFAULT 0, KEY `seller` (`char_id`, `paid`))";
+	query_sql "CREATE TABLE IF NOT EXISTS `consign_stall` (`char_id` INT UNSIGNED NOT NULL PRIMARY KEY, "
+		+ "`title` VARCHAR(30) NOT NULL)";
+	$@ConsignStalls = 12;
+	$@ConsignFee = 2; // percent
+	.Days = 7;
+	.Most = 10;		// listings on sale at once, per character
+	sleep 1;		// after every other OnInit, the stalls' included
+	callfunc "F_ConsignStalls", 1;
+	initnpctimer;
+	end;
+
+OnTimer60000:
+	initnpctimer;
+	// Listings whose time ran out go back to the clerk.
+	.@n = query_sql("SELECT `account_id`, `char_id`, COUNT(*) FROM `consign` WHERE `state` = 0 AND `expires` < NOW() "
+		+ "GROUP BY `account_id`, `char_id`", .@aid, .@cid, .@count);
+	if (.@n) {
+		query_sql "UPDATE `consign` SET `state` = 1 WHERE `state` = 0 AND `expires` < NOW()";
+		for (.@i = 0; .@i < .@n; .@i++)
+			callfunc "F_ConsignTell", .@aid[.@i], .@cid[.@i], (.@count[.@i] == 1 ? "A listing" : .@count[.@i]
+				+ " listings") + " of yours ran out of time and " + (.@count[.@i] == 1 ? "waits" : "wait")
+				+ " for you at the Consignment Clerk.";
+	}
+	// Also catches the listings that the portal took back.
+	callfunc "F_ConsignStalls";
+	// Falls through to OnPay, for any payment that missed its seller.
+
+// Pays each sale whose seller was online, once that character is online.
+OnPay:
+	.@n = query_sql("SELECT DISTINCT s.`account_id`, s.`char_id` FROM `consign_sale` s JOIN `char` c "
+		+ "ON c.`char_id` = s.`char_id` WHERE s.`paid` = 2 AND c.`online` = 1", .@aid, .@cid);
+	for (.@i = 0; .@i < .@n; .@i++)
+		if (isloggedin(.@aid[.@i], .@cid[.@i]))
+			if (attachrid(.@aid[.@i])) {
+				.@zeny = callfunc("F_ConsignZeny", 1);
+				if (.@zeny)
+					dispbottom "You got " + callfunc("F_InsertComma", .@zeny) + " zeny from your stall.";
+				if (@ConsignFull)
+					dispbottom "You can't carry any more zeny, so your stall's zeny waits at the Consignment Clerk.";
+				detachrid;
+			}
+	end;
+
+OnPCLoginEvent:
+	.@zeny = callfunc("F_ConsignZeny", 1);
+	if (.@zeny)
+		dispbottom "You got " + callfunc("F_InsertComma", .@zeny) + " zeny from your stall.";
+	query_sql "SELECT COUNT(*), IFNULL(SUM(`zeny`), 0) FROM `consign_sale` WHERE `char_id` = " + getcharid(0)
+		+ " AND `paid` IN (0, 2)", .@sales, .@waiting;
+	query_sql "SELECT COUNT(*) FROM `consign` WHERE `char_id` = " + getcharid(0) + " AND `state` = 1", .@back;
+	if (.@sales)
+		dispbottom .@sales + (.@sales == 1 ? " sale" : " sales") + " from your stall made "
+			+ callfunc("F_InsertComma", .@waiting) + " zeny, which waits for you at the Consignment Clerk.";
+	if (.@back)
+		dispbottom .@back + (.@back == 1 ? " item waits" : " items wait") + " for you at the Consignment Clerk.";
+	end;
+}
+
+// A seller's stall. Hidden while nobody has it; F_ConsignStalls gives it a seller in $@ConsignSpot, and it takes on
+// their name, looks and sign. The number after # is the stall.
+-	script	ConsignStall	-1,{
+	.@cid = $@ConsignSpot[atoi(strnpcinfo(2))];
+	if (.@cid)
+		callfunc "F_ConsignShop", .@cid, "[" + strnpcinfo(1) + "]";
+	close;
+
+OnInit:
+	if (strnpcinfo(2) == "")
+		end;
+	disablenpc strnpcinfo(3);
+	end;
+
+OnRefresh:
+	.@cid = $@ConsignSpot[atoi(strnpcinfo(2))];
+	delwaitingroom;
+	if (!.@cid) {
+		disablenpc strnpcinfo(3);
+		end;
+	}
+	query_sql "SELECT c.`name`, c.`class`, c.`sex`, c.`hair`, c.`hair_color`, c.`clothes_color`, c.`head_top`, "
+		+ "c.`head_mid`, c.`head_bottom`, IFNULL(s.`title`, '') FROM `char` c LEFT JOIN `consign_stall` s "
+		+ "ON s.`char_id` = c.`char_id` WHERE c.`char_id` = " + .@cid, .@name$, .@class, .@sex$, .@hair, .@hairColor,
+		.@clothColor, .@top, .@mid, .@bottom, .@title$;
+	// The display name keeps the stall's number after the #, which the client hides, for strnpcinfo(2).
+	setnpcdisplay strnpcinfo(3), .@name$ + "#" + strnpcinfo(2), .@class;
+	enablenpc strnpcinfo(3);
+	.@gid = getnpcid(0);
+	setunitdata .@gid, UNPC_SEX, .@sex$ == "M";
+	setunitdata .@gid, UNPC_HAIRSTYLE, .@hair;
+	setunitdata .@gid, UNPC_HAIRCOLOR, .@hairColor;
+	setunitdata .@gid, UNPC_CLOTHCOLOR, .@clothColor;
+	setunitdata .@gid, UNPC_HEADTOP, .@top;
+	setunitdata .@gid, UNPC_HEADMIDDLE, .@mid;
+	setunitdata .@gid, UNPC_HEADBOTTOM, .@bottom;
+	setunitdata .@gid, UNPC_DEADSIT, 2;
+	waitingroom .@title$ == "" ? .@name$ + "'s Stall" : .@title$, 0;
+	end;
+}
+
+market,112,107,4	duplicate(ConsignStall)	Stall#0	4_M_MIDDLE1
+market,116,107,4	duplicate(ConsignStall)	Stall#1	4_M_MIDDLE1
+market,120,107,4	duplicate(ConsignStall)	Stall#2	4_M_MIDDLE1
+market,124,107,4	duplicate(ConsignStall)	Stall#3	4_M_MIDDLE1
+market,128,107,4	duplicate(ConsignStall)	Stall#4	4_M_MIDDLE1
+market,132,107,4	duplicate(ConsignStall)	Stall#5	4_M_MIDDLE1
+market,112,85,0	duplicate(ConsignStall)	Stall#6	4_M_MIDDLE1
+market,116,85,0	duplicate(ConsignStall)	Stall#7	4_M_MIDDLE1
+market,120,85,0	duplicate(ConsignStall)	Stall#8	4_M_MIDDLE1
+market,124,85,0	duplicate(ConsignStall)	Stall#9	4_M_MIDDLE1
+market,128,85,0	duplicate(ConsignStall)	Stall#10	4_M_MIDDLE1
+market,132,85,0	duplicate(ConsignStall)	Stall#11	4_M_MIDDLE1

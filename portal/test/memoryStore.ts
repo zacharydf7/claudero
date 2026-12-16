@@ -2,8 +2,8 @@ import { md5Hex } from "../src/auth.ts";
 import type { Attachment, NewFile } from "../src/files.ts";
 import type { Comment, Issue, Kind, Status } from "../src/issues.ts";
 import type {
-  Account, AccountCharacter, ActProgress, Author, CharacterQuest, HallRecord, ItemHolding, ItemStack, Locker,
-  OnlineCharacter, OwnParagonCharacter, RespawnTimer, RestockEntry, ServerCounts, Store,
+  Account, AccountCharacter, ActProgress, Author, CharacterQuest, HallRecord, ItemHolding, ItemStack, Listing, Locker,
+  OnlineCharacter, OwnParagonCharacter, RespawnTimer, RestockEntry, Sale, ServerCounts, Store,
   Streak, VentureRecord, WaystoneProgress, WaystoneRecord, WebRequest,
 } from "../src/store.ts";
 import { monsterRecord } from "../src/drops.ts";
@@ -50,6 +50,10 @@ export class MemoryStore implements Store {
   storages = new Map<number, ItemStack[]>();
   /** Characters' Restock lists, by character id. */
   restocks = new Map<number, RestockEntry[]>();
+  /** The Consignment Clerk's listings on sale or back at the clerk, oldest first, and sales, oldest first, each with
+   * its seller. */
+  listings: Listing[] = [];
+  sales: (Sale & { charId: number })[] = [];
   /** Items in accounts' other storages, by account id, then storage id less one: 1 to 3 for the Storehouse storage
    * tabs, 4 for the Gear Locker and 5 to 9 for the bought lockers. */
   storageTabs = new Map<number, ItemStack[][]>();
@@ -227,6 +231,39 @@ export class MemoryStore implements Store {
 
   async saveRestock(accountId: number, charId: number, entries: RestockEntry[]) {
     if (this.characters.some((c) => c.accountId === accountId && c.charId === charId)) this.restocks.set(charId, entries);
+  }
+
+  async marketListings() {
+    return this.listings.filter((l) => l.onSale).sort((a, b) => a.seller.localeCompare(b.seller));
+  }
+
+  async characterMarket(accountId: number, charId: number, limit: number) {
+    if (!this.characters.some((c) => c.accountId === accountId && c.charId === charId)) {
+      return { listings: [], sales: [] };
+    }
+    const sales = this.sales.filter((s) => s.charId === charId).reverse();
+    return {
+      listings: this.listings.filter((l) => l.charId === charId),
+      sales: sales.filter((s, i) => s.waiting || i < limit).map(({ charId: _, ...sale }) => sale),
+    };
+  }
+
+  private ownListing(accountId: number, charId: number, id: number) {
+    return this.characters.some((c) => c.accountId === accountId && c.charId === charId)
+      ? this.listings.find((l) => l.id === id && l.charId === charId && l.onSale) : undefined;
+  }
+
+  async takeBackListing(accountId: number, charId: number, id: number) {
+    const listing = this.ownListing(accountId, charId, id);
+    if (listing) listing.onSale = false;
+    return !!listing;
+  }
+
+  async lowerListingPrice(accountId: number, charId: number, id: number, price: number) {
+    const listing = this.ownListing(accountId, charId, id);
+    if (!listing || listing.price <= price) return false;
+    listing.price = price;
+    return true;
   }
 
   async characterSkills(accountId: number, charId: number) {

@@ -345,6 +345,16 @@ to the next, so a new player always knows where to go and never has to look up a
   back up to its amount from the lockers that take its kind, then Kafra storage, and with the character's opt-in
   setting buys what's still short from the Tool Dealer's stock at its prices. Players set the list in game from what
   they carry, or item by item on their character's portal page (npc/custom/stash.txt).
+- The Market Square (#153; `market`, a clone of Mora, reached from each camp's Hall Porter or @market) has eight NPC
+  stalls whose shared stock of regular-monster gear, cards, materials, potions and ammo rerolls every 3 hours
+  (npc/custom/market.txt). Players sell their own items there through the Consignment Clerk (npc/custom/consign.txt):
+  any class, up to 10 listings per character, each on sale for 7 days for a fee of 2% of its price, whether the
+  seller is online or not. Twelve stalls go to the sellers with something on sale, first come first served, each
+  taking on its seller's name, looks and chosen sign; the clerk and the portal's Market page show every seller. A
+  sale's zeny goes straight to the selling character if it's online and otherwise waits at the clerk, as do listings
+  that run out or are taken back. Prices can be lowered and listings taken back at the clerk or on the character's
+  portal page, but raising a price costs 2% of the raise and happens only at the clerk. Equipped, favorite, broken,
+  bound, rental and untradable items and pet eggs can't be listed.
 - Act 1 takes a character from level 1 to about 30 in two or three hours. It starts in Hunter's Rest, a camp with
   the Kafra, Healer, Job Master, shops and the Artisan, who does every gear job, in small groups around its fire, and
   leads out through Greenwood Road, Spore Hollow, Wolfrun Hills and the Haunted Woods into the Moonlit Hollows.

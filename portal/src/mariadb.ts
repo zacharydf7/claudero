@@ -4,9 +4,9 @@ import type { Attachment, NewFile } from "./files.ts";
 import type { Comment, Issue, Kind, Status } from "./issues.ts";
 import { GM_GROUP } from "./auth.ts";
 import type {
-  Account, AccountCharacter, ActProgress, Author, CharacterQuest, HallRecord, ItemHolding, ItemStack, Locker,
-  OnlineCharacter, MonsterRecord, OwnParagonCharacter, ParagonCharacter, RespawnTimer, RestockEntry, ServerCounts,
-  Store, Streak, VentureRecord, WaystoneProgress, WaystoneRecord, WebRequest,
+  Account, AccountCharacter, ActProgress, Author, CharacterQuest, HallRecord, ItemHolding, ItemStack, Listing,
+  Locker, OnlineCharacter, MonsterRecord, OwnParagonCharacter, ParagonCharacter, RespawnTimer, RestockEntry, Sale,
+  ServerCounts, Store, Streak, VentureRecord, WaystoneProgress, WaystoneRecord, WebRequest,
 } from "./store.ts";
 import { monsterRecord } from "./drops.ts";
 import { journalRecord, type JournalRecord } from "./journal.ts";
@@ -135,6 +135,23 @@ const toItemStack = (row: RowDataPacket): ItemStack => ({
   favorite: Boolean(row.favorite),
   rental: row.expire_time !== 0,
   locks: row.option_parm0,
+});
+
+// A listing with its seller's name and stall sign, in the columns toItemStack reads; consign has no equip, attribute,
+// expire_time or unique_id, since only unequipped, unbroken, lasting items are listed and a bought one gets a new ID.
+const LISTING_SELECT = "SELECT l.*, 0 AS equip, 0 AS attribute, 0 AS expire_time, '0' AS unique_text, "
+  + "c.name AS seller, IFNULL(s.title, '') AS sign FROM consign l JOIN `char` c ON c.char_id = l.char_id "
+  + "LEFT JOIN consign_stall s ON s.char_id = l.char_id";
+
+const toListing = (row: RowDataPacket): Listing => ({
+  id: row.id,
+  charId: row.char_id,
+  seller: row.seller,
+  sign: row.sign,
+  stack: toItemStack(row),
+  price: row.price,
+  expires: row.expires,
+  onSale: row.state === 0,
 });
 
 // Number variables' rows, as each variable's values by index, with 0 where an index is unset.
@@ -449,6 +466,42 @@ export class MariaDbStore implements Store {
     return ids.filter((id) => Number(value.get(`#LockerSlots${id}`) ?? 0) > 0).map((id) => ({ id,
       name: value.get(`#LockerName${id}$`) ?? lockerDefaultName(id), slots: Number(value.get(`#LockerSlots${id}`)),
       kinds: Number(value.get(`#LockerKinds${id}`) ?? 0) }));
+  }
+
+  // npc/custom/consign.txt creates consign, consign_sale and consign_stall.
+  async marketListings(): Promise<Listing[]> {
+    const [rows] = await this.pool.query<RowDataPacket[]>(`${LISTING_SELECT} WHERE l.state = 0 ORDER BY c.name, l.id`);
+    return rows.map(toListing);
+  }
+
+  async characterMarket(accountId: number, charId: number, limit: number) {
+    const [[listings], [sales]] = await Promise.all([
+      this.pool.query<RowDataPacket[]>(`${LISTING_SELECT} WHERE l.char_id = ? AND c.account_id = ? AND l.state < 2 `
+        + "ORDER BY l.id", [charId, accountId]),
+      this.pool.query<RowDataPacket[]>("SELECT s.nameid, s.amount, s.zeny, s.buyer, s.sold, s.paid FROM consign_sale s "
+        + "JOIN `char` c ON c.char_id = s.char_id WHERE s.char_id = ? AND c.account_id = ? AND (s.paid = 0 OR s.id IN "
+        + "(SELECT id FROM (SELECT id FROM consign_sale WHERE char_id = ? ORDER BY id DESC LIMIT ?) latest)) "
+        + "ORDER BY s.id DESC", [charId, accountId, charId, limit])]);
+    return {
+      listings: listings.map(toListing),
+      sales: sales.map((row): Sale => ({ itemId: row.nameid, amount: row.amount, zeny: row.zeny, buyer: row.buyer,
+        sold: row.sold, waiting: row.paid === 0 })),
+    };
+  }
+
+  // The game claims a listing with an UPDATE that checks its state and price, so these can't undo a sale.
+  async takeBackListing(accountId: number, charId: number, id: number) {
+    const [result] = await this.pool.query<mysql.ResultSetHeader>("UPDATE consign l JOIN `char` c "
+      + "ON c.char_id = l.char_id SET l.state = 1 WHERE l.id = ? AND l.char_id = ? AND c.account_id = ? "
+      + "AND l.state = 0", [id, charId, accountId]);
+    return result.affectedRows > 0;
+  }
+
+  async lowerListingPrice(accountId: number, charId: number, id: number, price: number) {
+    const [result] = await this.pool.query<mysql.ResultSetHeader>("UPDATE consign l JOIN `char` c "
+      + "ON c.char_id = l.char_id SET l.price = ? WHERE l.id = ? AND l.char_id = ? AND c.account_id = ? "
+      + "AND l.state = 0 AND l.price > ?", [price, id, charId, accountId, price]);
+    return result.affectedRows > 0;
   }
 
   // npc/custom/stash.txt creates restock.

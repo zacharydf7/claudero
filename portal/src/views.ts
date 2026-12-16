@@ -430,6 +430,10 @@ const NAV: { href: string; label: string; signedIn: boolean; icon: string; headi
   { href: "/updates", label: "Updates", signedIn: true, parent: "/community",
     about: "What's been released, what's being worked on and what's next.",
     icon: "M6 9a6 6 0 0 1 12 0c0 6 3 8 3 8H3s3-2 3-8Zm4 11a2 2 0 0 0 4 0" },
+  { href: "/market", label: "Market", signedIn: true, more: true,
+    about: "What players have on sale at their stalls in the Market Square.",
+    icon: "M3 9l2-5h14l2 5M3 9h18M3 9c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3M5 "
+      + "12v9h14v-9" },
   { href: "/download", label: "Download", signedIn: true, more: true,
     about: "The game client and its launcher, with steps to install them and fix common problems.",
     icon: "M12 3v12m-5-5 5 5 5-5M4 19h16" },

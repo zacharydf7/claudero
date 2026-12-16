@@ -298,7 +298,7 @@ test("board_ShouldHideClosedItemsUntilAsked_WhenSignedIn", async () => {
   assert.match(item, /<p class="band-title">Board<\/p>/);
 });
 
-test("layout_ShouldListCommunityBonusesAndDownloadUnderMore_WhenSignedIn", async () => {
+test("layout_ShouldListCommunityBonusesMarketAndDownloadUnderMore_WhenSignedIn", async () => {
   const { get, signIn } = setup();
   const cookie = await signIn();
   const body = await (await get("/updates", cookie)).text();
@@ -307,7 +307,7 @@ test("layout_ShouldListCommunityBonusesAndDownloadUnderMore_WhenSignedIn", async
   // Acts, Hall and Ranking are there too, shown only when the bar is too narrow for them.
   assert.deepEqual([...more.matchAll(/<a href="([^"]+)"( class="squeeze")?/g)].map((link) => link[1] + (link[2] ?? "")),
     ['/acts class="squeeze"', '/hall class="squeeze"', '/records class="squeeze"', "/community", "/bonuses",
-      "/download"]);
+      "/market", "/download"]);
   // Board, Events and Updates are reached from the Community page, which is marked while you're on one of them.
   assert.match(more, /<a href="\/community" aria-current="page">Community<\/a>/);
   assert.doesNotMatch(body, /<a href="\/(board|events|updates)"[^>]*><svg/);
@@ -1987,6 +1987,62 @@ test("character_ShouldCountTheLockersRestockTakesFrom_WhenTheAccountHasLockers",
   const body = await (await get("/characters/150000", await signIn())).text();
   assert.match(body, /name="amount-909" value="50" min="0"[^>]*><\/td>\s*<td>120<\/td>/);
   assert.match(body, /<option value="4001">Poring Card \(3 in storage\)<\/option>/);
+});
+
+// Three days and five hours before the listings below run out.
+const MARKET_NOW = 1_800_000_000;
+const LISTING = { id: 1, charId: 150000, seller: "Suyin", sign: "", price: 5000, onSale: true,
+  expires: new Date((MARKET_NOW + 3 * 86400 + 5 * 3600) * 1000), stack: { ...STACK, itemId: 909, amount: 40 } };
+
+test("market_ShouldListEachStallsListings_WhenSignedIn", async () => {
+  const { get, signIn, store } = setup(undefined, PARAGON, () => MARKET_NOW);
+  store.listings = [LISTING, { ...LISTING, id: 2, stack: { ...STACK, itemId: 1201, refine: 7, cards: [4001, 0, 0, 0] },
+    price: 250000 }, { ...LISTING, id: 3, charId: 150001, seller: "Mags", sign: "Magpie's Nest", price: 9 },
+    { ...LISTING, id: 4, onSale: false }];
+  const cookie = await signIn();
+  const body = await (await get("/market", cookie)).text();
+  assert.match(body, /<h2>Suyin&#39;s Stall<\/h2>[^]*Jellopy<\/a><\/td><td>40<\/td>\s*<td>5,000<\/td><td>3d 5h<\/td>/);
+  assert.match(body, /\+7 <a[^>]*>Knife<\/a> <span class="muted">with <a[^>]*>Poring Card<\/a><\/span>[^]*250,000/);
+  assert.match(body, /<h2>Magpie&#39;s Nest<\/h2>\s*<p class="muted">Mags<\/p>/);
+  assert.equal(body.match(/Jellopy<\/a>/g)?.length, 2);
+  const knives = await (await get("/market?q=knif", cookie)).text();
+  assert.match(knives, /Knife/);
+  assert.doesNotMatch(knives, /Jellopy<\/a>|Magpie/);
+  assert.match(await (await get("/market?q=sword", cookie)).text(), /Nothing on sale has "sword" in its name/);
+});
+
+test("character_ShouldShowTheMarketStall_WhenTheCharacterHasListingsOrSales", async () => {
+  const { get, signIn, store } = setup(undefined, PARAGON, () => MARKET_NOW);
+  store.characters = [{ ...CHARACTER, accountId: 2000000 }];
+  const cookie = await signIn();
+  assert.doesNotMatch(await (await get("/characters/150000", cookie)).text(), /Market stall/);
+  store.listings = [LISTING, { ...LISTING, id: 2, onSale: false, stack: { ...STACK, itemId: 1201 } }];
+  store.sales = [{ charId: 150000, itemId: 909, amount: 2, zeny: 10000, buyer: "Mags", sold: new Date(0), waiting: true },
+    { charId: 150000, itemId: 909, amount: 1, zeny: 5000, buyer: "Rook", sold: new Date(0), waiting: false }];
+  const body = await (await get("/characters/150000", cookie)).text();
+  assert.match(body, /<h2>Market stall<\/h2>[^]*Jellopy<\/a><\/td><td>40<\/td>[^]*name="price" value="5000" min="1" max="5000"/);
+  assert.match(body, /Waiting at the Consignment Clerk<\/h3>\s*<ul><li>10,000 zeny from sales<\/li><li><a[^>]*>Knife<\/a>/);
+  assert.match(body, /<td>Rook<\/td><td>5,000<\/td>[^]*<td>Mags<\/td><td>10,000 <span class="muted">\(at the clerk\)/);
+});
+
+test("character_ShouldTakeBackAndLowerListings_WhenGivenTheMarketCard", async () => {
+  const { post, signIn, store } = setup(undefined, PARAGON, () => MARKET_NOW);
+  store.characters = [{ ...CHARACTER, accountId: 2000000 }, { ...CHARACTER, charId: 150001, accountId: 2000001 }];
+  store.listings = [{ ...LISTING }, { ...LISTING, id: 2 }, { ...LISTING, id: 3, charId: 150001 }];
+  const cookie = await signIn();
+  const lowered = await post("/characters/150000/market", { do: "lower", listing: "1", price: "4000" }, cookie);
+  assert.equal(lowered.headers.get("location"), "/characters/150000#market");
+  const raised = await post("/characters/150000/market", { do: "lower", listing: "1", price: "4500" }, cookie);
+  assert.equal(raised.status, 400);
+  assert.match(await raised.text(), /To raise a price, see the Consignment Clerk/);
+  await post("/characters/150000/market", { do: "back", listing: "2" }, cookie);
+  const again = await post("/characters/150000/market", { do: "back", listing: "2" }, cookie);
+  assert.match(await again.text(), /That listing isn&#39;t on sale anymore/);
+  const stranger = await post("/characters/150001/market", { do: "back", listing: "3" }, cookie);
+  assert.equal(stranger.status, 404);
+  assert.equal((await post("/characters/150000/market", { do: "back", listing: "3" }, cookie)).status, 400);
+  assert.deepEqual(store.listings.map((l) => [l.id, l.price, l.onSale]), [[1, 4000, true], [2, 5000, false],
+    [3, 5000, true]]);
 });
 
 test("character_ShouldChangeTheRestockList_WhenGivenEachForm", async () => {

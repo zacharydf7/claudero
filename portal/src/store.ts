@@ -194,6 +194,33 @@ export interface ItemStack {
   locks: number;
 }
 
+/** An item on sale at the Market Square's Consignment Clerk (npc/custom/consign.txt). Its stack's amount is how many
+ * are left. */
+export interface Listing {
+  id: number;
+  charId: number;
+  seller: string;
+  /** The sign over the seller's stall, or "" while it shows the seller's name. */
+  sign: string;
+  stack: ItemStack;
+  /** The zeny for each one. */
+  price: number;
+  expires: Date;
+  /** False once it's back at the clerk, because its time ran out or the seller took it back. */
+  onSale: boolean;
+}
+
+/** A sale from a character's stall. */
+export interface Sale {
+  itemId: number;
+  amount: number;
+  zeny: number;
+  buyer: string;
+  sold: Date;
+  /** Its zeny waits at the clerk, because the selling character was offline. */
+  waiting: boolean;
+}
+
 /** Some of an item that an account owns, and where it is. */
 export interface ItemHolding {
   itemId: number;
@@ -311,6 +338,15 @@ export interface Store {
   restockList(accountId: number, charId: number): Promise<RestockEntry[]>;
   /** Replaces a character's Restock list, if the character is the account's. */
   saveRestock(accountId: number, charId: number, entries: RestockEntry[]): Promise<void>;
+  /** Every listing on sale at the Consignment Clerk, by seller, then oldest first. */
+  marketListings(): Promise<Listing[]>;
+  /** The character's listings on sale or back at the clerk, and its latest sales (at most `limit`, plus every one whose
+   * zeny waits at the clerk), newest first, if the character is the account's; else none. */
+  characterMarket(accountId: number, charId: number, limit: number): Promise<{ listings: Listing[]; sales: Sale[] }>;
+  /** Takes the character's listing back to the clerk, if it's on sale, and says whether it did. */
+  takeBackListing(accountId: number, charId: number, id: number): Promise<boolean>;
+  /** Lowers the price of the character's listing to `price`, if it's on sale for more, and says whether it did. */
+  lowerListingPrice(accountId: number, charId: number, id: number, price: number): Promise<boolean>;
   /** A character's skills with their levels, by skill ID, if the character is the account's; else none. */
   characterSkills(accountId: number, charId: number): Promise<Map<number, number>>;
   /** The quests in a character's quest log, if the character is the account's; else none. */

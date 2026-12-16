@@ -45,6 +45,7 @@ import { bestiaryAreas, elsewhereGroups, JOURNAL_SHOWS, JOURNAL_TABS, journalPag
   "./journalViews.ts";
 import { GEAR_LOCKER, LOCKER_MARKS, lockerRequest, nextLocker } from "./lockers.ts";
 import type { LooksData } from "./looks.ts";
+import { marketCard, marketPage, SALES_SHOWN } from "./marketViews.ts";
 import { paragonTotal, type ParagonData } from "./paragon.ts";
 import { PARAGON_HEAD, paragonCard, paragonPage } from "./paragonViews.ts";
 import type { Probe, ServerState } from "./probe.ts";
@@ -349,6 +350,9 @@ export function createApp(options: AppOptions): Hono<Env> {
   // Caddy asks this before serving /downloads/*; reaching it means the session above was valid.
   app.get("/auth/check", (c) => c.body(null, 204));
 
+  app.get("/market", async (c) =>
+    page(c, "Market", marketPage(database, await store.marketListings(), (c.req.query("q") ?? "").trim(), now())));
+
   app.get("/download", async (c) => page(c, "Download", downloadPage(serverName, await listDownloads())));
 
   app.get("/updates", async (c) => {
@@ -530,18 +534,20 @@ export function createApp(options: AppOptions): Hono<Env> {
     const character = await pathCharacter(c);
     if (!character) return notFound(c);
     const { charId } = character;
-    const [inventory, cart, learned, all, restock, storage, lockers, numbers] = await Promise.all([
+    const [inventory, cart, learned, all, restock, storage, lockers, numbers, market] = await Promise.all([
       store.characterItems(accountId, charId, "inventory"), store.characterItems(accountId, charId, "cart"),
       store.characterSkills(accountId, charId), store.webRequests(accountId, REQUESTS_READ),
       store.restockList(accountId, charId), store.storageItems(accountId), store.accountLockers(accountId),
-      store.characterNumbers(accountId, charId, ["RestockBuy"])]);
+      store.characterNumbers(accountId, charId, ["RestockBuy"]),
+      store.characterMarket(accountId, charId, SALES_SHOWN)]);
     const inLockers = await Promise.all(lockers.filter((locker) => locker.kinds & RESTOCK_KINDS)
       .map(async (locker) => ({ kinds: locker.kinds, stored: await store.storageItems(accountId, locker.id) })));
     const requests = all.filter((r) => TRAINING_KINDS.includes(r.kind) && r.charId === charId);
     const reload = !error && character.online && requests.some(settling) ? PENDING_REFRESH_SECONDS : 0;
     return page(c, character.name, characterPage(character, inventory, cart, database, skills, learned, looks,
       requests, error, restock, restockSources(database, storage, inLockers),
-      numbers.get("RestockBuy") === 1 ? restockPurchases(database, itemUses, restock) : null, c.req.query("skills")),
+      numbers.get("RestockBuy") === 1 ? restockPurchases(database, itemUses, restock) : null,
+      marketCard(character, database, market.listings, market.sales, now()), c.req.query("skills")),
       error ? 400 : 200, reload);
   };
 
@@ -654,6 +660,27 @@ export function createApp(options: AppOptions): Hono<Env> {
     }
     await store.saveRestock(accountId, charId, changed);
     return c.redirect(`/characters/${charId}#restock`);
+  });
+
+  // The Market stall card's forms: take a listing back to the clerk, or lower its price. The game claims a listing
+  // only while it's on sale at the price its buyer saw, so neither can undo a sale.
+  app.post("/characters/:char/market", async (c) => {
+    const character = await pathCharacter(c);
+    if (!character) return notFound(c);
+    const form = await c.req.parseBody();
+    const [id, price] = [form.listing, form.price].map(wholeNumber);
+    if (id === null) return showCharacter(c, "That listing isn't valid. Reload the page and try again.");
+    if (form.do === "back") {
+      if (!await store.takeBackListing(me(c).accountId, character.charId, id)) {
+        return showCharacter(c, "That listing isn't on sale anymore. Reload the page to see where it stands.");
+      }
+    } else if (price === null || price < 1) {
+      return showCharacter(c, "Prices are whole numbers of zeny, 1 or more.");
+    } else if (!await store.lowerListingPrice(me(c).accountId, character.charId, id, price)) {
+      return showCharacter(c, "That listing isn't on sale anymore, or the new price isn't below its current one. To "
+        + "raise a price, see the Consignment Clerk.");
+    }
+    return c.redirect(`/characters/${character.charId}#market`);
   });
 
   app.post("/characters/:char/cancel", async (c) => {

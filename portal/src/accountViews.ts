@@ -99,13 +99,13 @@ export function slotName(equip: number) {
 export const slotOrder = (equip: number) => SLOTS.findIndex(([bit]) => equip & bit);
 
 /** An item's icon cell. */
-function stackIcon(database: Database, stack: ItemStack) {
+export function stackIcon(database: Database, stack: ItemStack) {
   const item = database.item.get(stack.itemId);
   return html`<td class="pic">${item ? itemIcon(item) : ""}</td>`;
 }
 
 /** An item with its refine, cards, random options and state. */
-function stackCell(database: Database, stack: ItemStack) {
+export function stackCell(database: Database, stack: ItemStack) {
   const item = database.item.get(stack.itemId);
   const name = item ? itemLink(item) : `Item ${stack.itemId}`;
   const cards = slotCards(stack).map((id) => database.item.get(id));
@@ -422,12 +422,12 @@ function buyingText(purchases: RestockPurchase[] | null) {
 
 /** A character's facts, the stat and skill changes sent to the game (`requests`), its stats, skills, equipment,
  * inventory, Restock list (`restock`, with the stacks in `storage` it can take from, and `restockBuys`, what it buys
- * from the Tool Dealer, null while that's off) and cart, the refusal of a change just sent
- * (`error`), and the skills tab to show (`skillView`). */
+ * from the Tool Dealer, null while that's off), Market stall (`market`, the card from marketCard) and cart, the
+ * refusal of a change just sent (`error`), and the skills tab to show (`skillView`). */
 export function characterPage(character: AccountCharacter, inventory: ItemStack[], cart: ItemStack[],
   database: Database, skills: SkillData, learned: Map<number, number>, looks: LooksData, requests: WebRequest[],
   error: string | null, restock: RestockEntry[], storage: ItemStack[], restockBuys: RestockPurchase[] | null,
-  skillView?: string) {
+  market: unknown, skillView?: string) {
   const equipped = inventory.filter((stack) => stack.equip).sort((a, b) => slotOrder(a.equip) - slotOrder(b.equip));
   const carried = shown(inventory.filter((stack) => !stack.equip));
   return html`<div class="card">
@@ -462,6 +462,7 @@ export function characterPage(character: AccountCharacter, inventory: ItemStack[
     ${carried.length ? stackTable(database, carried) : html`<p class="muted">The inventory is empty.</p>`}
   </div>
   ${restockCard(character, database, restock, inventory, storage, restockBuys)}
+  ${market}
   ${shown(cart).length ? html`<div class="card"><h2>Cart</h2>${stackTable(database, shown(cart))}</div>` : ""}`;
 }
 
