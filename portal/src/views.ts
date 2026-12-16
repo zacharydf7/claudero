@@ -324,6 +324,54 @@ const PASTE_SCRIPT = `document.querySelectorAll("textarea").forEach(area => area
   input.files = files.files;
 }));`;
 
+// A link or form that comes back to the same page (a filter, a sort, a button) keeps the reader's place instead of
+// opening at the top: the block they used (an element with an id, a labeled nav, or a card found again by its heading)
+// comes back to where it was on screen, even when the blocks above it changed. A page without that block opens as it
+// would without this script, and a link to an anchor goes to the anchor; a form keeps its place even when the page it
+// comes back to names an anchor, as most of the site's buttons do.
+const KEEP_PLACE_SCRIPT = `(() => {
+  const holderOf = el => el.closest("[id], nav[aria-label], section, .card");
+  const keyOf = holder => holder.id ? "#" + holder.id : holder.matches("nav[aria-label]")
+    ? "nav:" + holder.getAttribute("aria-label")
+    : "card:" + (holder.querySelector("h1, h2, h3")?.textContent.trim() ?? "");
+  const find = key => [...document.querySelectorAll("[id], nav[aria-label], section, .card")]
+    .find(holder => keyOf(holder) === key);
+  // How long after the click the next page load still counts as the click's: a page script that handled the click
+  // itself leaves an entry no page load used.
+  const freshFor = 30000;
+  const save = el => {
+    const holder = holderOf(el);
+    const key = holder && keyOf(holder);
+    if (key && key !== "card:") sessionStorage.setItem("keepPlace", JSON.stringify({ path: location.pathname,
+      at: Date.now(), key, top: holder.getBoundingClientRect().top, form: el.tagName !== "A" }));
+  };
+  document.addEventListener("click", event => {
+    const link = event.target.closest("a[href]");
+    if (link && !event.defaultPrevented && !event.button && !event.metaKey && !event.ctrlKey && !event.shiftKey
+      && !event.altKey && !link.target && !link.hasAttribute("download") && link.origin === location.origin) save(link);
+  });
+  document.addEventListener("submit", event => { if (!event.defaultPrevented) save(event.submitter ?? event.target); });
+  const saved = JSON.parse(sessionStorage.getItem("keepPlace") ?? "null");
+  sessionStorage.removeItem("keepPlace");
+  if (!saved || saved.path !== location.pathname || location.hash && !saved.form || Date.now() - saved.at > freshFor) {
+    return;
+  }
+  const restore = () => {
+    const holder = find(saved.key);
+    if (holder) scrollTo(0, scrollY + holder.getBoundingClientRect().top - saved.top);
+  };
+  restore();
+  // The browser jumps to an anchor after this script runs, so a form's place is restored again once the page is in,
+  // unless the reader has started scrolling by then.
+  if (location.hash) {
+    let moved = false;
+    for (const type of ["wheel", "touchmove", "keydown"]) {
+      addEventListener(type, () => { moved = true; }, { once: true });
+    }
+    addEventListener("load", () => requestAnimationFrame(() => moved || restore()));
+  }
+})();`;
+
 /** CSS that shows each radio's pane while it's checked and marks the radio's label. No shared rule can pair a radio
  * with its pane, so each gets its own: radio `id` pairs with the label for it and the element `<id>-pane`. */
 export const switchRules = (ids: string[]) => ids.map((id) => `#${id}:checked ~ * #${id}-pane { display: block; }
@@ -545,7 +593,7 @@ export function layout(serverName: string, title: string, userid: string | null,
   </div></header>
   ${head ?? band}
   <main>${content}</main>
-  <script>${raw(LOCAL_TIME_SCRIPT)}${raw(PASTE_SCRIPT)}</script>
+  <script>${raw(LOCAL_TIME_SCRIPT)}${raw(PASTE_SCRIPT)}${raw(KEEP_PLACE_SCRIPT)}</script>
 </body>
 </html>`;
 }
