@@ -10,15 +10,13 @@ import { facts, holdingPlaces, itemIcon, itemLink } from "./databaseViews.ts";
 import { JOURNAL_STYLE, meter } from "./journalViews.ts";
 import type { LooksData } from "./looks.ts";
 import type { AccountCharacter, ItemHolding, ItemStack, WebRequest } from "./store.ts";
-import { count, requestLog } from "./views.ts";
+import { count, requestLog, switchInput, switchRules } from "./views.ts";
 
 const STYLE = `
   .picker { display: grid; gap: .5rem 1rem; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
     align-items: end; margin-bottom: 1rem; }
   .picker label { margin: 0 0 .25rem; }
   form.gear-act { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: .5rem 0 0; }
-  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
-    white-space: nowrap; }
   ul.carried { list-style: none; margin: .5rem 0 0; padding: 0; }
   ul.carried li { display: flex; flex-wrap: wrap; gap: .25rem 1rem; align-items: center; padding: .3rem 0;
     border-top: 1px solid var(--line); }
@@ -28,8 +26,6 @@ const STYLE = `
     max-width: 8rem; padding: .4rem .3rem; border: 1px solid var(--line); border-radius: 8px; background: var(--raised);
     font-size: .8rem; text-align: center; line-height: 1.2; }
   ul.pouch strong { font-size: 1rem; }
-  input.switch { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
-  .pane { display: none; }
   .bench { display: grid; gap: 1rem; grid-template-columns: minmax(200px, 17rem) 1fr; align-items: start; }
   .bench h3, .bench h4 { margin: 0 0 .4rem; }
   .bench h4 { margin-top: .8rem; font-size: .95rem; }
@@ -225,16 +221,6 @@ export interface BenchView {
 /** A link back to a worn item's job on the workbench. */
 const benchLink = (charId: number, stack: ItemStack, job: string) =>
   `/crafting?char=${charId}&gear=${stack.equip}&job=${job}#arsenal`;
-
-/** CSS that shows each radio's pane while it's checked and marks the radio's label. No shared rule can pair a radio
- * with its pane, so each gets its own: radio `id` pairs with the label for it and the element `<id>-pane`. */
-const switchRules = (ids: string[]) => ids.map((id) => `#${id}:checked ~ * #${id}-pane { display: block; }
-  #${id}:checked ~ * label[for="${id}"] { border-color: var(--accent); background: var(--soft); }
-  #${id}:focus-visible ~ * label[for="${id}"] { outline: 2px solid var(--accent); }`).join("\n");
-
-/** A radio in `group` that shows its pane (switchRules), checked when `on`. */
-const switchInput = (group: string, id: string, on: boolean) =>
-  html`<input type="radio" class="switch" name="${group}" id="${id}"${on ? raw(" checked") : ""}>`;
 
 const rarity = (held: number) => (held === 0 ? "Normal" : held <= 2 ? "Magic" : "Rare");
 

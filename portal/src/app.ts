@@ -8,7 +8,7 @@ import {
   characterPage, charactersPage, learnConfirmPage, resetConfirmPage, resetPrice, restockCopyPage, STAT_STEPS,
   storagePage,
 } from "./accountViews.ts";
-import { albumCards, albumFoils, albumRequest, cardRank, sparesTaken } from "./album.ts";
+import { albumCardId, albumCards, albumFoils, albumRequest, cardRank, sparesTaken } from "./album.ts";
 import type { BonusData } from "./bonuses.ts";
 import { bonusesPage } from "./bonusesViews.ts";
 import { COMMUNITY_PLAYERS, communityPage } from "./communityViews.ts";
@@ -41,7 +41,7 @@ import { parseNewComment, parseNewIssue } from "./issues.ts";
 import { hallBonus, STOREHOUSE, storageTabs, trophiesHave, type HallData } from "./hall.ts";
 import { hallPage } from "./hallViews.ts";
 import type { JournalData } from "./journal.ts";
-import { bestiaryAreas, elsewhereGroups, JOURNAL_SHOWS, JOURNAL_TABS, journalPage, type AlbumView } from
+import { bestiaryAreas, binderPanel, elsewhereGroups, JOURNAL_SHOWS, JOURNAL_TABS, journalPage, type AlbumView } from
   "./journalViews.ts";
 import { GEAR_LOCKER, LOCKER_MARKS, lockerRequest, nextLocker } from "./lockers.ts";
 import type { LooksData } from "./looks.ts";
@@ -464,8 +464,10 @@ export function createApp(options: AppOptions): Hono<Env> {
   // The Journal's tabs, each narrowed to one act if `act` names one of its filters: 0 is the bestiary's monsters
   // outside the acts or the album's Christmas set, 6 the Map Stars of Lutie. `show` picks which Map Stars maps show,
   // and in what order, and `area` one area of the act for the Bestiary, or one group of the monsters outside the acts.
-  // A refused album request shows the Album tab with its `error`.
-  const showJournal = async (c: Context<Env>, error: string | null = null) => {
+  // `card` (by default the address's) is the album card the binder opens on (#137). A refused album request shows the
+  // Album tab with its `error`.
+  const showJournal = async (c: Context<Env>, error: string | null = null,
+    card = albumCardId(bonuses.album, c.req.query("card"))) => {
     const { accountId } = me(c);
     const tab = error ? "album" : JOURNAL_TABS.find((t) => t === c.req.query("tab")) ?? "bestiary";
     const act = Number(c.req.query("act") ?? "-1");
@@ -478,26 +480,35 @@ export function createApp(options: AppOptions): Hono<Env> {
       ? elsewhereGroups(journal.bestiary, database).map((g) => g.key)
       : bestiaryAreas(journal.bestiary, database, chosen).map((a) => a.map)).find((key) => key === c.req.query("area"))
       ?? null;
-    return page(c, "Journal", journalPage(journal, database, record, streaks, { tab, act: chosen, area, show }, now(),
-      album), error ? 400 : 200, album?.reloadSeconds ?? 0);
+    return page(c, "Journal", journalPage(journal, database, record, streaks, { tab, act: chosen, area, show, card },
+      now(), album), error ? 400 : 200, album?.reloadSeconds ?? 0);
   };
 
   app.get("/journal", (c) => showJournal(c));
 
+  // The binder's panel for one album card (#137), for the page's script.
+  app.get("/journal/album/card/:card", async (c) => {
+    const card = albumCardId(bonuses.album, c.req.param("card"));
+    if (card === null) return notFound(c);
+    return c.html(binderPanel(await loadAlbum(me(c).accountId, null), database, card));
+  });
+
   // An Album tab button: the game registers, ranks up, trades or salvages with the cards in the account's Kafra
-  // storage.
+  // storage. A button in the binder's panel names its card in `back`, so the page comes back to it (#137).
   app.post("/journal/album", async (c) => {
     const { accountId } = me(c);
-    const request = albumRequest(bonuses.album, foils, await c.req.parseBody());
-    if (!request) return showJournal(c, "That album request isn't valid. Reload the page and try again.");
+    const form = await c.req.parseBody();
+    const back = albumCardId(bonuses.album, form.back);
+    const request = albumRequest(bonuses.album, foils, form);
+    if (!request) return showJournal(c, "That album request isn't valid. Reload the page and try again.", back);
     const pending = (await store.webRequests(accountId, REQUESTS_READ))
       .filter((r) => ALBUM_KINDS.includes(r.kind) && r.state === "pending").length;
     if (pending >= MAX_PENDING) {
       return showJournal(c, `You have ${pending} album requests waiting for the game. Take some back, or try again `
-        + "once they're applied.");
+        + "once they're applied.", back);
     }
     await store.addWebRequest(accountId, 0, request.kind, request.arg);
-    return c.redirect("/journal?tab=album#album");
+    return c.redirect(back === null ? "/journal?tab=album#album" : `/journal?tab=album&card=${back}#binder`);
   });
 
   // Takes back a waiting album request. While a character is online, the game applies them within seconds.

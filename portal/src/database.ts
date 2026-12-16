@@ -22,6 +22,8 @@ export type DbItem = {
   /** The item whose icon (and picture) it shows, under /img. */
   icon?: number;
   picture?: number;
+  /** For a card, the card whose full art it shows, under /img/card (#137). */
+  art?: number;
   /** [monster ID, chance in percent] for each monster that spawns somewhere and drops it, likeliest first. */
   drops?: [number, number][];
   /** [monster ID, chance in percent, quest title] for each monster that drops it to players on that quest. */

@@ -58,6 +58,10 @@ export function tradeOffer(data: AlbumData, set: AlbumData["sets"][number], held
   return want === undefined ? null : { want, pay: spares.filter((spare) => spare !== want), spares: spares.length };
 }
 
+/** A card the album takes, from a form's or an address's value, or null. */
+export const albumCardId = (data: AlbumData, value: unknown) =>
+  (typeof value === "string" && /^\d+$/.test(value) && Object.hasOwn(data.cards, value) ? Number(value) : null);
+
 /** The album's foils, each with its card (#158), from the items copied from another ([copy, original]). */
 export const albumFoils = (data: AlbumData, originals: [number, number][]) =>
   new Map(originals.filter(([, card]) => Object.hasOwn(data.cards, card)));
@@ -70,8 +74,7 @@ export const albumFoils = (data: AlbumData, originals: [number, number][]) =>
  */
 export function albumRequest(data: AlbumData, foils: Map<number, number>, form: Record<string, unknown>)
   : { kind: WebRequest["kind"]; arg: string } | null {
-  const card = (value: unknown) =>
-    (typeof value === "string" && /^\d+$/.test(value) && Object.hasOwn(data.cards, value) ? Number(value) : null);
+  const card = (value: unknown) => albumCardId(data, value);
   const foil = (value: unknown) => (typeof value === "string" && /^\d+$/.test(value) && foils.has(Number(value))
     ? Number(value) : null);
   if (form.action === "register" || form.action === "rank") {
@@ -126,6 +129,10 @@ function kindText(kind: AlbumData["kinds"][number], value: number) {
   const amount = String(Math.abs(v) / kind.div);
   return `${kind.text} ${v < 0 ? "-" : "+"}${amount}${kind.unit}`;
 }
+
+/** One card's own bonuses at an album rank, as text (#137's binder). */
+export const cardBonusTexts = (data: AlbumData, card: number, rank: number) =>
+  (data.own[card] ?? []).map(([kind, ...values]) => kindText(data.kinds[kind], values[rank - 1]));
 
 /** The cards' own bonuses at their ranks, added up by kind in kind order, with EXP and Item Find each capped
  * (F_AlbRecount). */

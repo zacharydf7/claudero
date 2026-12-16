@@ -177,6 +177,10 @@ href='%23w' transform='matrix(-1 0 0 1 64 0)'/%3E%3Cpath d='M32 6l4 6-4 6-4-6Z'/
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.25rem;
     margin-bottom: 1rem; box-shadow: var(--shadow); }
   .lead { color: var(--muted); max-width: 70ch; }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
+    white-space: nowrap; }
+  input.switch { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+  .pane { display: none; }
   .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-bottom: 1rem; }
   .grid > .card { margin-bottom: 0; }
   .home .card { --text: #1d2433; --muted: #5b6476; --line: #e6d4a6; --accent: #2a62c4; --bug: #c2410c;
@@ -319,6 +323,16 @@ const PASTE_SCRIPT = `document.querySelectorAll("textarea").forEach(area => area
   [...input.files, ...pasted].forEach(file => files.items.add(file));
   input.files = files.files;
 }));`;
+
+/** CSS that shows each radio's pane while it's checked and marks the radio's label. No shared rule can pair a radio
+ * with its pane, so each gets its own: radio `id` pairs with the label for it and the element `<id>-pane`. */
+export const switchRules = (ids: string[]) => ids.map((id) => `#${id}:checked ~ * #${id}-pane { display: block; }
+  #${id}:checked ~ * label[for="${id}"] { border-color: var(--accent); background: var(--soft); }
+  #${id}:focus-visible ~ * label[for="${id}"] { outline: 2px solid var(--accent); }`).join("\n");
+
+/** A radio in `group` that shows its pane (switchRules), checked when `on`. */
+export const switchInput = (group: string, id: string, on: boolean) =>
+  html`<input type="radio" class="switch" name="${group}" id="${id}"${on ? raw(" checked") : ""}>`;
 
 export function time(date: Date) {
   return html`<time datetime="${date.toISOString()}">${date.toISOString().slice(0, 16).replace("T", " ")} UTC</time>`;

@@ -1,14 +1,16 @@
 import { html, raw } from "hono/html";
-import { christmasBonuses, rankFrom, setCards, setStage, tradeCards, tradeOffer, type AlbumData } from "./album.ts";
+import {
+  cardBonusTexts, christmasBonuses, mvpCard, rankFrom, setCards, setStage, tradeCards, tradeOffer, type AlbumData,
+} from "./album.ts";
 import type { Database, DbMonster } from "./database.ts";
-import { itemLink } from "./databaseViews.ts";
+import { itemLink, monsterLink } from "./databaseViews.ts";
 import {
   bestiaryTier, MASTERED_STEP, MASTERED_TIER, mapStars, streakBonus, streakLeft, type Bestiary, type BestiaryMonster,
   type JournalData, type JournalRecord, type StarMap, type Stars,
 } from "./journal.ts";
 import type { Streak, WebRequest } from "./store.ts";
 import { CALENDAR } from "./events.ts";
-import { count, requestLog } from "./views.ts";
+import { count, requestLog, switchInput, switchRules } from "./views.ts";
 
 /** The Journal's styles, which the Guild Hall page shares. */
 export const JOURNAL_STYLE = `
@@ -60,6 +62,52 @@ export const JOURNAL_STYLE = `
   .album-trade { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; margin: .6rem 0 0;
     font-size: .85rem; }
   .album-steps li { margin-bottom: .35rem; }
+  .pills { display: flex; flex-wrap: wrap; gap: .25rem; }
+  .pills label { margin: 0; padding: .15rem .65rem; border: 1px solid var(--line); border-radius: 999px;
+    font-size: .85rem; font-weight: 400; color: var(--muted); cursor: pointer; }
+  .album-views { margin: 0 0 1rem; }
+  .binder-bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; margin-bottom: .75rem; }
+  .binder-body { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 1rem; align-items: start; }
+  .spread-head { display: grid; grid-template-columns: auto 1fr auto; gap: .75rem; align-items: center;
+    margin-bottom: .6rem; }
+  .spread-head h3 { margin: 0; }
+  .page-turn { display: flex; align-items: center; justify-content: center; width: 2.4rem; height: 2.4rem; margin: 0;
+    border: 1px solid var(--line); border-radius: 999px; font-size: 1.5rem; cursor: pointer; }
+  .pages { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; padding: .9rem; border-radius: 10px;
+    background: var(--raised); box-shadow: inset 0 0 0 1px var(--line); }
+  ol.page { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; list-style: none; margin: 0;
+    padding: 0; }
+  .sleeve, .empty-sleeve { position: relative; display: flex; flex-direction: column; align-items: center; gap: .15rem;
+    aspect-ratio: 5 / 9; padding: .3rem; border: 1px solid var(--line); border-radius: 6px; background: var(--card);
+    overflow: hidden; color: var(--text); text-decoration: none; }
+  .empty-sleeve { border-style: dashed; background: none; }
+  .sleeve img { display: block; width: 100%; height: auto; border-radius: 3px; }
+  .sleeve:not(.held) img { filter: grayscale(1) opacity(.22); }
+  .sleeve:not(.held) .sleeve-name { color: var(--muted); }
+  .sleeve.boss { border-color: #c99a3c; box-shadow: inset 0 0 0 1px #f0c060; }
+  .sleeve.picked { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .sleeve-name { font-size: .72rem; line-height: 1.15; text-align: center; }
+  .pips { font-size: .62rem; letter-spacing: .12em; color: var(--accent); }
+  .foil::after { content: ""; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen;
+    background: linear-gradient(115deg, transparent 30%, rgb(255 255 255 / 45%) 45%, rgb(120 220 255 / 35%) 50%,
+      rgb(255 170 255 / 35%) 55%, transparent 70%) 0 0 / 250% 100%; animation: foil-shine 3.5s linear infinite; }
+  @keyframes foil-shine { from { background-position: 100% 0; } to { background-position: -150% 0; } }
+  @media (prefers-reduced-motion: reduce) { .foil::after { animation: none; background-position: 40% 0; } }
+  .ribbon { position: absolute; top: .45rem; right: -1.7rem; padding: 0 1.8rem; transform: rotate(35deg);
+    font-size: .6rem; font-weight: 700; color: #1d2433; background: linear-gradient(90deg, #7fd8ff, #f7a8ff); }
+  #binder-held:checked ~ * .sleeve:not(.held), #binder-missing:checked ~ * .sleeve.held,
+    #binder-foil:checked ~ * .sleeve:not(.foil) { opacity: .15; }
+  .binder-card .art-frame { position: relative; max-width: 240px; margin: 0 auto .5rem; border-radius: 6px;
+    overflow: hidden; }
+  .binder-card .art-frame img { display: block; width: 100%; height: auto; }
+  .binder-card h3 { margin: 0; }
+  .binder-card h4 { margin: .8rem 0 .3rem; font-size: .9rem; }
+  ol.binder-ranks, ul.binder-drops { margin: 0; padding-left: 1.1rem; font-size: .85rem; }
+  ol.binder-ranks { list-style: none; padding: 0; }
+  ol.binder-ranks li.here { padding: 0 .3rem; border-radius: 4px; color: var(--heading); background: var(--soft); }
+  .binder-card form { margin: .3rem 0 0; }
+  @media (max-width: 900px) { .binder-body { grid-template-columns: 1fr; } }
+  @media (max-width: 600px) { .pages { grid-template-columns: 1fr; } }
 `;
 
 // Each countdown shows the time left until its streak lapses, and says so once it has.
@@ -87,6 +135,8 @@ export interface JournalView {
   /** On the Map Stars tab: every map, the maps not mastered yet, or those in one list across the acts, ordered by the
    * star closest to earned. */
   show: JournalShow;
+  /** On the Album tab: the card the binder's panel shows, if one is picked (#137). */
+  card: number | null;
 }
 
 export type JournalShow = "all" | "open" | "closest";
@@ -561,14 +611,236 @@ function albumTrade(album: AlbumView, set: AlbumData["sets"][number], database: 
   </form>`;
 }
 
+/** The cards on a binder page and on a spread (#137): two pages of 3 × 3 sleeves. */
+const PAGE_SLEEVES = 9;
+const SPREAD_SLEEVES = 2 * PAGE_SLEEVES;
+
+/** One spread of the binder: a set's cards, or a run of the cards in no set, by name. */
+interface Spread {
+  title: string;
+  /** The act tab it's under: an act, 0 for Christmas or 6 for the cards in no set. */
+  tab: number;
+  cards: number[];
+  set?: AlbumData["sets"][number];
+}
+
+/** The binder's spreads: each act's sets in order, the Christmas set, then the cards in no set, by name. */
+function binderSpreads(data: AlbumData, database: Database): Spread[] {
+  const name = (card: number) => database.item.get(card)?.name ?? `Card ${card}`;
+  const sets = [...data.sets.filter((set) => set.act > 0), ...data.sets.filter((set) => set.act === 0)];
+  const inSets = new Set(data.sets.flatMap(setCards));
+  const others = Object.keys(data.cards).map(Number).filter((card) => !inSets.has(card))
+    .sort((a, b) => name(a).localeCompare(name(b)));
+  const runs = Math.ceil(others.length / SPREAD_SLEEVES);
+  return [...sets.map((set) => ({ title: set.name, tab: set.act, cards: setCards(set), set })),
+    ...Array.from({ length: runs }, (_, i) => {
+      const cards = others.slice(i * SPREAD_SLEEVES, (i + 1) * SPREAD_SLEEVES);
+      return { title: `Other cards: ${name(cards[0])} to ${name(cards[cards.length - 1])}`, tab: 6, cards };
+    })];
+}
+
+const BINDER_TABS: [number, string][] = [[1, "Act 1"], [2, "Act 2"], [3, "Act 3"], [4, "Act 4"], [5, "Act 5"],
+  [0, "Christmas"], [6, "Other cards"]];
+const BINDER_FILTERS: [string, string][] = [["all", "All"], ["held", "Collected"], ["missing", "Missing"],
+  ["foil", "Foil"]];
+
+/** A card's sleeve: its art and name, and its rank as pips, or a silhouette of its art when the album lacks it. A
+ * link to the card's panel, which the page's script loads in place. */
+function binderSleeve(album: AlbumView, database: Database, card: number, boss: boolean, picked: boolean) {
+  const item = database.item.get(card);
+  const name = item?.name ?? `Card ${card}`;
+  const rank = album.held.has(card) ? rankFrom(album.data, album.taken(card)) : 0;
+  const ranks = album.data.rankSpares.length;
+  const classes = ["sleeve", rank ? "held" : "", boss ? "boss" : "", rank === ranks ? "foil" : "",
+    picked ? "picked" : ""].filter((c) => c);
+  return html`<li><a class="${classes.join(" ")}" href="/journal?tab=album&card=${card}#binder" data-card="${card}">${
+    item?.art ? html`<img src="/img/card/${item.art}.webp" alt="" width="150" height="200" loading="lazy">` : ""}<span
+    class="sleeve-name">${name}</span>${rank ? html`<span class="pips" role="img" aria-label="rank ${rank}">${
+    "●".repeat(rank)}${"○".repeat(ranks - rank)}</span>` : html`<span class="visually-hidden">, missing</span>`}${
+    boss ? html`<span class="visually-hidden">, boss card</span>` : ""}${
+    rank === ranks ? html`<span class="ribbon">Foil</span>` : ""}</a></li>`;
+}
+
+/** A spread: its heading with the arrows to the spread before and after it, and its two pages of sleeves. */
+function binderSpread(album: AlbumView, database: Database, spreads: Spread[], i: number, picked: number | null) {
+  const { title, tab, cards, set } = spreads[i];
+  const { held } = album;
+  const turn = (to: number, label: string, arrow: string) => html`<label for="spread-${
+    (to + spreads.length) % spreads.length}" class="page-turn ${arrow === "‹" ? "prev" : "next"}"
+    title="${label}"><span aria-hidden="true">${arrow}</span><span class="visually-hidden">${label}</span></label>`;
+  const have = cards.filter((card) => held.has(card)).length;
+  const page = (from: number) => {
+    const on = cards.slice(from, from + PAGE_SLEEVES);
+    return html`<ol class="page">${on.map((card) => binderSleeve(album, database, card,
+      !!set?.bosses.includes(card), card === picked))}${Array.from({ length: PAGE_SLEEVES - on.length },
+      () => html`<li class="empty-sleeve" aria-hidden="true"></li>`)}</ol>`;
+  };
+  const where = tab === 6 ? "Cards in no set" : tab ? `Act ${tab}` : "Christmas";
+  return html`<div class="pane spread" id="spread-${i}-pane">
+    <div class="spread-head">${turn(i - 1, "Previous spread", "‹")}<div><h3>${title}</h3><span class="muted">${where}
+      · spread ${i + 1} of ${spreads.length} · ${have} of ${cards.length} cards</span>${meter(have, cards.length,
+      `${have} of ${cards.length} cards`)}</div>${turn(i + 1, "Next spread", "›")}</div>
+    <div class="pages">${page(0)}${page(PAGE_SLEEVES)}</div>
+    ${set ? html`<p class="muted">${set.act ? `Full: ${set.full}${set.complete ? `; with its boss cards: ${
+      set.complete}` : ""}. Title: ${set.title}.` : `Title: ${set.title}.`}</p>` : ""}
+  </div>`;
+}
+
+/**
+ * The selected card's panel (#137): its art, set and rank, what it gives the album at each rank, where it drops, what
+ * Kafra storage holds of it and its foil, and the buttons that register or rank it up. Empty `card` gives the hint
+ * shown before one is picked.
+ */
+export function binderPanel(album: AlbumView, database: Database, card: number | null) {
+  if (card === null) {
+    return html`<p class="muted">Pick a card to see what it gives at each rank, where it drops and what your Kafra
+      storage holds of it.</p>`;
+  }
+  const { data, held, stored } = album;
+  const item = database.item.get(card);
+  const name = item?.name ?? `Card ${card}`;
+  const set = data.sets.find((s) => setCards(s).includes(card));
+  const has = held.has(card);
+  const taken = album.taken(card);
+  const rank = has ? rankFrom(data, taken) : 0;
+  const top = data.rankSpares.length;
+  const n = stored.get(card) ?? 0;
+  const foil = [...album.foils].find(([, base]) => base === card)?.[0];
+  const kind = set?.bosses.includes(card) ? "boss card" : mvpCard(data, card) ? "MVP card" : "";
+  const where = [set ? `${set.name} set, ${set.act ? `Act ${set.act}` : "Christmas"}` : "In no set", kind,
+    has ? `rank ${rank} of ${top}` : "missing"].filter((part) => part).join(" · ");
+  const copies = (k: number) => `${k} ${k === 1 ? "copy" : "copies"}`;
+  const next = !has
+    ? html`<p>${n ? `${copies(n)} in your Kafra storage.` : "None in your Kafra storage."}</p>${n
+      ? albumButton({ action: "register", card, back: card }, "Register it", `Register ${name}`, true) : ""}`
+    : rank < top - 1
+      ? html`<p>${n ? `${n} ${n === 1 ? "spare" : "spares"} in your Kafra storage.`
+        : "No spares in your Kafra storage."} Rank ${rank + 1} takes ${data.rankSpares[rank] - taken} more.</p>${n
+        ? albumButton({ action: "rank", card, back: card }, "Rank up", `Rank up ${name}`, true) : ""}`
+      : rank === top - 1
+        ? html`<p>${foil ? "Its foil is in your Kafra storage." : `A foil copy takes it to rank ${top}.`}</p>${foil
+          ? albumButton({ action: "rank", card: foil, back: card }, "Rank up with the foil",
+            `Rank up ${name} with its foil`, true)
+          : ""}`
+        : html`<p>At rank ${top}, the highest.${n ? ` ${n} ${n === 1 ? "spare" : "spares"} in your Kafra storage, to
+          trade or salvage in the List view.` : ""}</p>`;
+  const drops = (item?.drops ?? []).slice(0, 5).flatMap(([id, chance]) => {
+    const monster = database.monster.get(id);
+    return monster ? [html`<li>${monsterLink(monster)} <span class="muted">${chance}%</span></li>`] : [];
+  });
+  return html`<div class="binder-card">
+    ${item?.art ? html`<div class="art-frame${rank === top ? " foil" : ""}"><img src="/img/card/${item.art}.webp" alt=""
+      width="300" height="400"></div>` : ""}
+    <h3>${item ? itemLink(item) : name}</h3>
+    <p class="muted">${where}</p>
+    <h4>Its album bonus</h4>
+    <ol class="binder-ranks">${Array.from({ length: top }, (_, r) => html`<li${r + 1 === rank ? raw(' class="here"')
+      : ""}><strong>Rank ${r + 1}${r + 1 === top ? " (foil)" : ""}:</strong> ${cardBonusTexts(data, card, r + 1)
+      .join(", ")}</li>`)}</ol>
+    <h4>Dropped by</h4>
+    ${drops.length ? html`<ul class="binder-drops">${drops}</ul>`
+      : html`<p class="muted">No monster on the maps drops it.</p>`}
+    <h4>Your copies</h4>
+    ${next}
+  </div>`;
+}
+
+/** The binder (#137): one spread per set, then the cards in no set, with act tabs and filters as radios that work
+ * without the page's script, and the selected card's panel beside it. It opens on the selected card's spread, else
+ * the first of the act picked, else the first. */
+function albumBinder(album: AlbumView, database: Database, view: JournalView) {
+  const spreads = binderSpreads(album.data, database);
+  const opened = Math.max(0, view.card !== null ? spreads.findIndex((s) => s.cards.includes(view.card!))
+    : spreads.findIndex((s) => s.tab === (view.act ?? 1)));
+  const ids = spreads.map((_, i) => `spread-${i}`);
+  const filterIds = BINDER_FILTERS.map(([key]) => `binder-${key}`);
+  const firstOf = (tab: number) => spreads.findIndex((s) => s.tab === tab);
+  // Each spread's act tab shows as picked while the spread is open.
+  const tabRules = spreads.map((s, i) => `#spread-${i}:checked ~ * .binder-tab-${s.tab} { border-color: var(--accent);
+    background: var(--soft); }`).join("\n");
+  return html`<section class="card binder" id="binder">
+    <style>${raw(switchRules([...ids, ...filterIds]))}${raw(tabRules)}</style>
+    ${BINDER_FILTERS.map(([key], i) => switchInput("binder-filter", `binder-${key}`, i === 0))}
+    ${spreads.map((_, i) => switchInput("spread", `spread-${i}`, i === opened))}
+    <div>
+      <div class="binder-bar">
+        <div class="pills">${BINDER_TABS.filter(([tab]) => firstOf(tab) >= 0).map(([tab, label]) =>
+          html`<label for="spread-${firstOf(tab)}" class="binder-tab-${tab}">${label}</label>`)}</div>
+        <div class="pills">${BINDER_FILTERS.map(([key, label]) => html`<label for="binder-${key}">${label}</label>`)}
+        </div>
+      </div>
+      <div class="binder-body">
+        <div>${spreads.map((_, i) => binderSpread(album, database, spreads, i, view.card))}</div>
+        <aside id="binder-panel" aria-live="polite">${binderPanel(album, database, view.card)}</aside>
+      </div>
+    </div>
+    <script>${raw(BINDER_SCRIPT)}</script>
+  </section>`;
+}
+
+// The binder's page script (#137): a sleeve loads its card's panel in place (only the last one clicked shows, and a
+// failed load or a lapsed sign-in follows the sleeve's link instead), the arrow keys turn the spreads, and the spread
+// open stays open through the reloads album requests send, unless the address picks a card. Without it, sleeves are
+// links and the arrows labels.
+const BINDER_SCRIPT = `(() => {
+  const binder = document.getElementById("binder");
+  const panel = document.getElementById("binder-panel");
+  if (!new URLSearchParams(location.search).has("card")) {
+    const saved = document.getElementById(sessionStorage.getItem("albumSpread") || "");
+    if (saved && saved.name === "spread") saved.checked = true;
+  }
+  binder.addEventListener("change", (e) => {
+    if (e.target.name === "spread") sessionStorage.setItem("albumSpread", e.target.id);
+  });
+  let clicks = 0;
+  binder.addEventListener("click", async (e) => {
+    const sleeve = e.target.closest("a.sleeve");
+    if (!sleeve || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    const click = ++clicks;
+    binder.querySelector("a.sleeve.picked")?.classList.remove("picked");
+    sleeve.classList.add("picked");
+    let response;
+    try { response = await fetch("/journal/album/card/" + sleeve.dataset.card); } catch { response = null; }
+    if (click !== clicks) return;
+    if (!response || !response.ok || response.redirected) { location.href = sleeve.href; return; }
+    const text = await response.text();
+    if (click === clicks) panel.innerHTML = text;
+  });
+  document.addEventListener("keydown", (e) => {
+    if ((e.key !== "ArrowLeft" && e.key !== "ArrowRight") || e.target.closest("input, select, textarea")
+      || binder.offsetParent === null) return;
+    const open = binder.querySelector("input[name=spread]:checked");
+    binder.querySelector("#" + open.id + "-pane .page-turn." + (e.key === "ArrowLeft" ? "prev" : "next")).click();
+  });
+})();`;
+
+// Keeps the Binder or List view picked across reloads (#137), as the Crafting page's workbench does; an address that
+// picks a card opens the binder.
+const ALBUM_VIEW_SCRIPT = `(() => {
+  const list = document.getElementById("album-list");
+  if (localStorage.getItem("albumView") === list.id && !new URLSearchParams(location.search).has("card")) {
+    list.checked = true;
+  }
+  for (const id of ["album-binder", "album-list"]) {
+    document.getElementById(id).addEventListener("change", () => localStorage.setItem("albumView", id));
+  }
+})();`;
+
 function albumTab(album: AlbumView, database: Database, view: JournalView) {
   const { data, held } = album;
   const acts = view.act === null ? [1, 2, 3, 4, 5, 0] : [view.act];
   const stages = data.sets.map((set) => setStage(set, held));
   return html`${albumSummary(album, database)}
-    ${albumStorage(album, database)}
     ${album.reloadSeconds
       ? html`<script>setTimeout(() => location.reload(), ${album.reloadSeconds * 1000});</script>` : ""}
+    <style>${raw(switchRules(["album-binder", "album-list"]))}</style>
+    ${switchInput("album-view", "album-binder", true)}${switchInput("album-view", "album-list", false)}
+    <div>
+    <div class="pills album-views"><label for="album-binder">Binder</label><label for="album-list">List</label></div>
+    <div class="pane" id="album-binder-pane">${albumBinder(album, database, view)}</div>
+    <div class="pane" id="album-list-pane">
+    ${albumStorage(album, database)}
     ${filters(view, [0, "Christmas"])}
     ${acts.map((act) => {
       const sets = data.sets.map((set, s) => ({ set, s })).filter(({ set }) => set.act === act);
@@ -579,7 +851,9 @@ function albumTab(album: AlbumView, database: Database, view: JournalView) {
             full; all of them give ${info.bonuses.join(", ")} and the title ${info.title}</span>` : ""}</div>
         <div class="stars-grid">${sets.map(({ set }) => albumSetCard(album, set, database))}</div>
       </section>`;
-    })}`;
+    })}
+    </div></div>
+    <script>${raw(ALBUM_VIEW_SCRIPT)}</script>`;
 }
 
 /**

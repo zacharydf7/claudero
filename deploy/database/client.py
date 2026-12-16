@@ -21,6 +21,7 @@ UI = 'data\\texture\\유저인터페이스\\'
 JOB_NAMES = 'data\\luafiles514\\lua files\\datainfo\\jobname.lub'
 NPC_IDENTITY = 'data\\luafiles514\\lua files\\datainfo\\npcidentity.lub'
 ENUM_VAR = 'data\\luafiles514\\lua files\\datainfo\\enumvar.lub'
+CARD_ART = 'data\\num2cardillustnametable.txt'
 # Lua 5.1 opcodes that build the tables: LOADK, GETTABLE, SETTABLE.
 LOADK, GETTABLE, SETTABLE, NEWTABLE, SETLIST = 1, 6, 9, 10, 34
 
@@ -57,6 +58,13 @@ class Client:
 
     def item_picture(self, resource):
         return self.bitmap(UI + 'collection\\' + resource + '.bmp')
+
+    def card_art_names(self):
+        return card_art_names(self.read(CARD_ART))
+
+    def card_art(self, name):
+        """A card's full art, the picture the game shows when a card is right-clicked."""
+        return self.bitmap(UI + 'cardbmp\\' + name + '.bmp')
 
     def minimap(self, resource):
         return self.bitmap(UI + 'map\\' + resource + '.bmp')
@@ -117,6 +125,12 @@ def _chunk_main(data):
         else:
             constants.append(None)
     return code, constants
+
+
+def card_art_names(data):
+    """{card ID: the name of its full art}, from the client's num2cardillustnametable (cp949 rows of ID#name#)."""
+    rows = (line.split('#') for line in data.decode('cp949').splitlines())
+    return {int(row[0]): row[1] for row in rows if len(row) > 1 and row[0].strip().isdigit()}
 
 
 def table_entries(data):

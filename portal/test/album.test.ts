@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
-  albumBonuses, albumCards, albumFoils, albumRequest, cardRank, christmasBonuses, ownBonuses, setStage, tradeOffer,
+  albumBonuses, albumCards, albumFoils, albumRequest, cardBonusTexts, cardRank, christmasBonuses, ownBonuses, setStage,
+  tradeOffer,
   type AlbumData,
 } from "../src/album.ts";
 
@@ -61,6 +62,12 @@ test("cardRank_ShouldCountSparesByCardBit_WhenGivenSpares", () => {
   // 4803 (bit 802) has its foil in too.
   const spares = Object.assign(Array(1000).fill(0), { 800: 1, 802: 4, 999: 3 });
   assert.deepEqual([4802, 4801, 32001, 4803].map((card) => cardRank(ALBUM, spares, RANGES, card)), [1, 2, 3, 4]);
+});
+
+test("cardBonusTexts_ShouldDescribeOneCardsBonusesAtARank_WhenGivenARank", () => {
+  assert.deepEqual(cardBonusTexts(ALBUM, 11, 1), ["STR +1", "Poison resistance +1.5%"]);
+  assert.deepEqual(cardBonusTexts(ALBUM, 13, 4), ["EXP from Brutes +20%", "Damage from Insects -12%"]);
+  assert.deepEqual(cardBonusTexts(ALBUM, 21, 1), []);
 });
 
 test("albumFoils_ShouldKeepOnlyCopiesOfAlbumCards_WhenGivenCopiedItems", () => {

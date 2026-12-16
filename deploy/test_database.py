@@ -1,13 +1,14 @@
 """Run with: python -m unittest discover -s deploy -p "test_*.py" """
 import importlib.util
 import json
+import re
 import struct
 import sys
 import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / 'database'))
-from client import act_standing, first_frame, sprite_frames, table_entries  # noqa: E402
+from client import act_standing, card_art_names, first_frame, sprite_frames, table_entries  # noqa: E402
 
 spec = importlib.util.spec_from_file_location('database_build', Path(__file__).resolve().parent / 'database/build.py')
 build = importlib.util.module_from_spec(spec)
@@ -143,6 +144,23 @@ class TableEntriesTests(unittest.TestCase):
         ]
 
         self.assertEqual(table_entries(lua_chunk(code, constants)), [(b'VAR_MAXHPAMOUNT', [1.0, 109.0])])
+
+
+class CardArtNamesTests(unittest.TestCase):
+    def test_card_art_names_should_read_each_cards_art_and_skip_other_lines_when_given_the_table(self):
+        data = '// comment\r\n4001#포링카드#\r\n\r\n32001#아르고스카드#\r\n'.encode('cp949')
+        self.assertEqual(card_art_names(data), {4001: '포링카드', 32001: '아르고스카드'})
+
+
+class AlbumArtTests(unittest.TestCase):
+    def test_written_items_should_give_every_album_card_its_art_when_called(self):
+        # Rebuilding database.json needs the game client, so a new album card can leave it without art for the binder.
+        written = {item['id']: item for item in json.loads(build.JSON_OUT.read_text(encoding='utf-8'))['items']}
+        cards = Path(__file__).resolve().parents[1] / 'npc/custom/album_cards.txt'
+        album = [int(card) for card in re.findall(r'\$@AlbCard\[(\d+)\]', cards.read_text(encoding='utf-8'))]
+        self.assertTrue(album)
+        self.assertEqual([card for card in album if 'art' not in written.get(card, {})], [],
+                         'rerun python deploy/database/build.py')
 
 
 class ReadItemInfoTests(unittest.TestCase):

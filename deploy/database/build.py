@@ -4,8 +4,8 @@
   options gear rolls, for every map, each act's areas and waypoints, and its Memory Rift's maps in the order the weekly
   rotation opens them;
 - deploy/generated/images/: the pictures those pages show, from the game client: item icons (item/<id>.png) and
-  pictures (picture/<id>.webp), monsters (monster/<id>.png), minimaps (map/<name>.webp) and class icons
-  (class/<class ID>.png). Items or monsters that look
+  pictures (picture/<id>.webp), cards' full art (card/<id>.webp, for the album binder, #137), monsters
+  (monster/<id>.png), minimaps (map/<name>.webp) and class icons (class/<class ID>.png). Items or monsters that look
   alike share the picture named after the first of them. deploy/database/publish.sh uploads them to the server.
 
 Drop chances are scaled by the battle settings and places come from the hunt planner's tables (deploy/hunt/build.py).
@@ -139,7 +139,7 @@ def minimap_names():
 
 
 # The larger pictures, without sharp edges or transparency to keep, go out as lossy WebP: minimaps are 84 MB as PNG.
-LOSSY = {'picture', 'map'}
+LOSSY = {'picture', 'card', 'map'}
 
 
 def save(image, kind, key, written):
@@ -227,6 +227,8 @@ def main():
         monsters.append(entry)
 
     first_resource = {}
+    art_names = client.card_art_names()
+    first_art = {}
     on_quest = quest_drops(mobs, by_aegis)
     entries = []
     for item_id, item in sorted(items.items()):
@@ -249,6 +251,10 @@ def main():
                 entry['icon'] = look
             if save(client.item_picture(resource), 'picture', look, written):
                 entry['picture'] = look
+        if item_id in art_names:
+            look = first_art.setdefault(art_names[item_id], item_id)
+            if save(client.card_art(art_names[item_id]), 'card', look, written):
+                entry['art'] = look
         if item_id in drops:
             entry['drops'] = sorted(drops[item_id], key=lambda d: -d[1])
         if item_id in on_quest:

@@ -2485,6 +2485,64 @@ test("journal_ShouldOfferEachStoredFoilForItsCard_WhenGivenTheAlbumTab", async (
   assert.deepEqual(store.requests.map((r) => [r.kind, r.arg]), [["AlbumRank", "74801"]]);
 });
 
+test("journal_ShouldShowTheBinderAndThePickedCardsPanel_WhenGivenACard", async () => {
+  const { get, signIn, store } = setup();
+  // The album holds Greenwood Road's 4801 at rank 3, with its foil in storage.
+  const spares = Array(801).fill(0);
+  spares[800] = 3;
+  store.accountNumberVars.set(2000000, new Map([["#AlbC", [...Array(25).fill(0), 1 << 25]], ["#AlbSpare", spares]]));
+  store.storages.set(2000000, [{ ...STACK, itemId: 74801 }]);
+  const cookie = await signIn();
+  const body = await (await get("/journal?tab=album&card=4801", cookie)).text();
+  // The binder opens on the card's spread, with its sleeve picked, a silhouette for a missing card, and every card in
+  // no set on the spreads after the sets.
+  const spread = /<input type="radio" class="switch" name="spread" id="spread-(\d+)" checked>/.exec(body)?.[1];
+  assert.match(body, new RegExp(`id="spread-${spread}-pane">[^]*?<h3>Greenwood Road</h3>`));
+  assert.match(body, /<a class="sleeve held picked" href="\/journal\?tab=album&card=4801#binder" data-card="4801">/);
+  assert.match(body, /<span class="pips" role="img" aria-label="rank 3">●●●○<\/span>/);
+  assert.match(body, /<a class="sleeve" href="\/journal\?tab=album&card=4802#binder" data-card="4802">/);
+  assert.match(body, /<h3>Other cards: [^<]+ to [^<]+<\/h3>/);
+  assert.match(body,
+    /<a class="sleeve boss"[^]*?<span class="visually-hidden">, missing<\/span><span\s+class="visually-hidden">, boss/);
+  assert.equal(body.match(/<a class="sleeve/g)?.length, 817);
+  // The panel: its rank's bonus marked, and the button that ranks it up with the foil.
+  assert.match(body, /<li class="here"><strong>Rank 3:<\/strong>/);
+  assert.match(body, /<strong>Rank 4 \(foil\):<\/strong>/);
+  assert.match(body, new RegExp(/Its foil is in your Kafra storage\.[^]*?name="card" value="74801"><input /.source
+    + /type="hidden" name="back" value="4801"><button type="submit"\s+aria-label="Rank up Card 4801 with its foil">/
+      .source));
+  // The script loads the same panel for any card, and refuses one the album doesn't take.
+  const panel = await (await get("/journal/album/card/4801", cookie)).text();
+  assert.match(panel, /^<div class="binder-card">[^]*Rank up with the foil/);
+  assert.equal((await get("/journal/album/card/501", cookie)).status, 404);
+});
+
+test("journal_ShouldSayWhatEachCardCanDoNext_WhenGivenCardsAtEachStanding", async () => {
+  const { get, post, signIn, store } = setup();
+  // 4801 at rank 1 with two spares stored, 4803 at rank 4, and 4802 missing with a copy stored.
+  const spares = Array(803).fill(0);
+  spares[802] = 4;
+  store.accountNumberVars.set(2000000, new Map([["#AlbC", [...Array(25).fill(0), (1 << 25) | (1 << 27)]],
+    ["#AlbSpare", spares]]));
+  store.storages.set(2000000, [{ ...STACK, itemId: 4801, amount: 2 }, { ...STACK, itemId: 4802 }]);
+  const cookie = await signIn();
+  const panel = async (card: number) => (await (await get(`/journal/album/card/${card}`, cookie)).text())
+    .replace(/\s+/g, " ");
+  assert.match(await panel(4801), /2 spares in your Kafra storage\. Rank 2 takes 1 more\.[^]*name="back" value="4801"/);
+  assert.match(await panel(4803), /At rank 4, the highest\./);
+  assert.match(await panel(4802), /1 copy in your Kafra storage\.[^]*Register it/);
+});
+
+test("journal_ShouldOpenTheActsFirstSpreadAndComeBackToTheCard_WhenGivenAnActOrAPanelButton", async () => {
+  const { get, post, signIn } = setup();
+  const cookie = await signIn();
+  const body = await (await get("/journal?tab=album&act=2", cookie)).text();
+  const spread = /<input type="radio" class="switch" name="spread" id="spread-(\d+)" checked>/.exec(body)?.[1];
+  assert.match(body, new RegExp(`id="spread-${spread}-pane">[^]*?<span class="muted">Act 2\\s+· spread`));
+  const response = await post("/journal/album", { action: "rank", card: "4801", back: "4801" }, cookie);
+  assert.equal(response.headers.get("location"), "/journal?tab=album&card=4801#binder");
+});
+
 test("journal_ShouldQueueAlbumRequestsForTheWholeAccount_WhenGivenAlbumForms", async () => {
   const { post, signIn, store } = setup();
   const cookie = await signIn();
