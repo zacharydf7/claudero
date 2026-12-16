@@ -1891,6 +1891,21 @@ Body:
       EliteLure = gettimetick(2) + 1800;
       dispbottom "Elite Lure: +" + $@EliteLureBoost + "% elite spawns on whatever map you're on, for 30 minutes.";
       specialeffect2 EF_BLOODDRAIN;
+  # The Herb Pouch: the Alchemy Supplier sells it, and for an hour, which another adds to, the monsters its user's
+  # party kills may drop herbs (F_HerbKill in npc/custom/market.txt). Its client name and sprite are in
+  # client-patch/SystemEN/itemInfo_C.lua.
+  - Id: 60273
+    AegisName: Herb_Pouch
+    Name: Herb Pouch
+    Type: Usable
+    Buy: 1500
+    Weight: 10
+    Trade:
+      NoSell: true
+    Script: |
+      HerbPouch = max(HerbPouch, gettimetick(2)) + 3600;
+      dispbottom "Herb Pouch: monsters you and your party kill may drop herbs for the next " +
+        ((HerbPouch - gettimetick(2)) / 60) + " minutes.";
 
   # Health and Mana Potions, dropped by npc/custom/loot.txt in sizes that grow with the monster's level, in place of the
   # official potions (Blue Potions especially), so drops don't flood the market. NPCs pay little for them. Client names
@@ -3975,8 +3990,11 @@ Body:
       NoAuction: true
   # Every HP potion heals half again as much as the official one (DESIGN.md). The ones Alchemists brew (Red, Yellow,
   # White and Blue Potions and the Slim ones) heal more again and weigh less, so brewing is worth it (#140). Their
-  # client descriptions are in tbl_override in client-patch/SystemEN/itemInfo_C.lua.
+  # client descriptions are in tbl_override in client-patch/SystemEN/itemInfo_C.lua. Red, Yellow, White and Blue
+  # Potions sell to NPCs for less than the Alchemy Supplier's herbs, bottles and bowls for them cost, even with
+  # Discount and Overcharge, so brewing them to sell makes no zeny (deploy/test_brewing.py).
   - Id: 501
+    Sell: 15
     Weight: 20
     Script: |
       itemheal rand(115,165),0;
@@ -3984,14 +4002,17 @@ Body:
     Script: |
       itemheal rand(158,218),0;
   - Id: 503
+    Sell: 75
     Weight: 30
     Script: |
       itemheal rand(440,590),0;
   - Id: 504
+    Sell: 150
     Weight: 40
     Script: |
       itemheal rand(815,1015),0;
   - Id: 505
+    Sell: 400
     Weight: 40
     Script: |
       itemheal 0,rand(120,170);

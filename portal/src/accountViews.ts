@@ -348,13 +348,13 @@ function requestText(data: SkillData, request: WebRequest) {
     : request.kind === "SkillUp" ? `Raise ${data.skills[first] ?? `Skill ${first}`} by 1`
     : request.kind === "SkillPlan" ? learnText(data, request.arg)
     : request.kind === "RestockBuy"
-      ? (first ? "Turn on buying from the Tool Dealer" : "Turn off buying from the Tool Dealer")
+      ? (first ? "Turn on buying from the shops" : "Turn off buying from the shops")
     : `Reset ${RESETS[first]} for ${count(second)} zeny`;
 }
 
 /** The character's Restock list, with forms to change it, how many of each item `storage` holds (the stacks Restock
- * can take from), and what Restock buys from the Tool Dealer when storage lacks it (`purchases`, null while that's
- * off). */
+ * can take from), and what Restock buys from the Tool Dealer and Alchemy Supplier when storage lacks it
+ * (`purchases`, null while that's off). */
 function restockCard(character: AccountCharacter, database: Database, list: RestockEntry[], inventory: ItemStack[],
   storage: ItemStack[], purchases: RestockPurchase[] | null) {
   const stored = new Map<number, number>();
@@ -396,7 +396,7 @@ function restockCard(character: AccountCharacter, database: Database, list: Rest
     <form method="post" action="${action}" class="checks">
       <input type="hidden" name="do" value="buy">
       <label><input type="checkbox" name="buy" value="1"${purchases ? raw(" checked") : ""}> Buy what storage lacks from
-        the Tool Dealer</label>
+        the Tool Dealer and Alchemy Supplier</label>
       ${buyingText(purchases)}
       <button type="submit">Save</button>
     </form>
@@ -409,21 +409,24 @@ function restockCard(character: AccountCharacter, database: Database, list: Rest
   </div>`;
 }
 
-/** What Restock's Tool Dealer buying does: what it buys (`purchases`), or null while it's off. */
+/** What Restock's buying from the shops does: what it buys (`purchases`), or null while it's off. */
 function buyingText(purchases: RestockPurchase[] | null) {
   if (!purchases) {
     return html`<p class="muted">With this on, Restock buys what your lockers and storage lack, at the Tool Dealer's
-      prices, with the zeny the character carries.</p>`;
+      and Alchemy Supplier's prices, with the zeny the character carries.</p>`;
   }
-  if (!purchases.length) return html`<p class="muted">The Tool Dealer sells nothing on this list.</p>`;
-  return html`<p class="muted">When your lockers and storage run short, Restock buys these from the Tool Dealer:
+  if (!purchases.length) {
+    return html`<p class="muted">Neither the Tool Dealer nor the Alchemy Supplier sells anything on this list.</p>`;
+  }
+  return html`<p class="muted">When your lockers and storage run short, Restock buys these from the Tool Dealer and
+    Alchemy Supplier:
     ${purchases.map(({ item, price }, i) => html`${i ? ", " : ""}${item.name} (${count(price)} zeny each)`)}.</p>`;
 }
 
 /** A character's facts, the stat and skill changes sent to the game (`requests`), its stats, skills, equipment,
  * inventory, Restock list (`restock`, with the stacks in `storage` it can take from, and `restockBuys`, what it buys
- * from the Tool Dealer, null while that's off), Market stall (`market`, the card from marketCard) and cart, the
- * refusal of a change just sent (`error`), and the skills tab to show (`skillView`). */
+ * from the Tool Dealer and Alchemy Supplier, null while that's off), Market stall (`market`, the card from
+ * marketCard) and cart, the refusal of a change just sent (`error`), and the skills tab to show (`skillView`). */
 export function characterPage(character: AccountCharacter, inventory: ItemStack[], cart: ItemStack[],
   database: Database, skills: SkillData, learned: Map<number, number>, looks: LooksData, requests: WebRequest[],
   error: string | null, restock: RestockEntry[], storage: ItemStack[], restockBuys: RestockPurchase[] | null,

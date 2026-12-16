@@ -116,6 +116,17 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[60273] = {
+		unidentifiedDisplayName = "Herb Pouch",
+		unidentifiedResourceName = "주머니",
+		unidentifiedDescriptionName = { "A gatherer's pouch that keeps an eye out for herbs.", "For an hour, monsters you and your party kill have an ^0000FF8%^000000 chance to drop an herb for their level: Red below level 30, Yellow below 60 and White from 60. From level 40, one herb in four is a Blue Herb instead. Another pouch adds an hour, and the time runs while you're logged out. Monsters that give no experience drop none, and neither do event maps.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Herb Pouch",
+		identifiedResourceName = "주머니",
+		identifiedDescriptionName = { "A gatherer's pouch that keeps an eye out for herbs.", "For an hour, monsters you and your party kill have an ^0000FF8%^000000 chance to drop an herb for their level: Red below level 30, Yellow below 60 and White from 60. From level 40, one herb in four is a Blue Herb instead. Another pouch adds an hour, and the time runs while you're logged out. Monsters that give no experience drop none, and neither do event maps.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[60181] = {
 		unidentifiedDisplayName = "Essence of Haste",
 		unidentifiedResourceName = "마력의니브",

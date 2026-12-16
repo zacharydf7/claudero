@@ -24,6 +24,11 @@ own, so one kill can drop several. The chances are before Item Find and other bo
 Monsters that give no experience, such as plants and eggs, drop nothing extra. Event hunting maps give coins, chest keys
 and the event's own loot instead.
 
+A **Herb Pouch** from the Alchemy Supplier in the Market Square adds herbs for an hour: each monster you or your party
+kills on your map has an 8% chance to drop one for its level, and the herb drops for you. Red Herbs come from monsters
+below level 30, Yellow below 60 and White from 60, and from level 40 one herb in four is a Blue Herb instead. Another
+pouch adds an hour, and the time runs while you're logged out. Event hunting maps drop no herbs.
+
 In a party, each member on the same map who's alive rolls a kill's extra loot for themselves, with their own Item Find.
 Your drops are yours alone for a minute, unless the party shares item pickup. Drops stay on the ground for five minutes.
 

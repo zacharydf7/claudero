@@ -68,12 +68,14 @@ class PoolsTests(unittest.TestCase):
 
 
 class ShopsTests(unittest.TestCase):
-    def test_shops_should_read_prices_and_gated_ammo_when_given_the_tool_dealer_and_armory(self):
-        camp = 'a1_camp,50,132,6\tshop\tTool Dealer#camp\t53,611:-1,60010:50'
+    def test_shops_should_read_prices_and_gated_ammo_when_given_the_tool_dealer_alchemy_supplier_and_armory(self):
+        npcs = ('a1_camp,50,132,6\tshop\tTool Dealer#camp\t53,611:-1,60010:50\n'
+                'market,150,95,2\tshop\tAlchemy Supplier#mk\t4_F_ALCHE_A,508:150')
         armory = ('\tcallsub S_Ammo, 1750, 1, -1, 1, 12004;\t// Arrow\n\tcallsub S_Ammo, 1753, 2, -1, 5, 12006;\n'
                   '\tcallsub S_Ammo, 1752, 1, 0, 5, 12008;')
 
-        self.assertEqual(market.shops(camp, armory), ({611: None, 60010: 50, 1750: 1, 1753: 5, 1752: 5}, {1753, 1752}))
+        self.assertEqual(market.shops(npcs, armory),
+                         ({611: None, 60010: 50, 508: 150, 1750: 1, 1753: 5, 1752: 5}, {1753, 1752}))
 
 
 class SetarrayTests(unittest.TestCase):

@@ -9,8 +9,9 @@ The pools come from the portal's database (portal/src/database.json), so they ho
   shards, dust, essences, stones, seal and catalysts;
 - supplies: the potions and cures in SUPPLIES, and the ammunition that has a buy price, leaving out what the Armory
   (npc/custom/armory.txt) sells only from a Marksman rank or trial on (#86).
-Gear, materials and supplies cost 75% of what the camp Tool Dealer (npc/custom/starter_camp.txt) or the Armory charges
-for them, or of the item's buy price when neither sells it, at least 1 zeny; items without a buy price are left out.
+Gear, materials and supplies cost 75% of what the camp Tool Dealer (npc/custom/starter_camp.txt), the Alchemy Supplier
+(npc/custom/market.txt) or the Armory charges for them, or of the item's buy price when none sells it, at least 1
+zeny; items without a buy price are left out.
 A card costs by the level of the weakest monster that drops it (CARD_BASE plus CARD_PER_LEVEL a level). Items
 obtainable.json hides or ties to an event are left out, and so is the Emperium, which founds guilds.
 
@@ -33,17 +34,18 @@ CARD_KINDS = [('Right_Hand', 'Both_Hand'), ('Left_Hand',), ('Armor',), ('Garment
               ('Head_Top', 'Head_Mid', 'Head_Low'), ('Both_Accessory', 'Right_Accessory', 'Left_Accessory')]
 ACT_MAP = re.compile(r'a[1-5]_(?!rift)')
 EMPERIUM = 714
-TOOL_DEALER = re.compile(r'\tshop\tTool Dealer#camp\t\d+,(.*)')
+SHOPS = re.compile(r'\tshop\t(?:Tool Dealer#camp|Alchemy Supplier#mk)\t[^,]+,(.*)')
 ARMORY_AMMO = re.compile(r'callsub S_Ammo, (\d+), (\d+), (-?\d+), (\d+)')
 
 
-def shops(starter_camp, armory):
-    """What the camp Tool Dealer and the Armory charge, by item (None where the item's buy price applies), and the
-    ammo the Armory sells only from a Marksman rank above 1 or a trial on."""
+def shops(npcs, armory):
+    """What the camp Tool Dealer and the Alchemy Supplier (both in <npcs>) and the Armory charge, by item (None where
+    the item's buy price applies), and the ammo the Armory sells only from a Marksman rank above 1 or a trial on."""
     prices, gated = {}, set()
-    for entry in TOOL_DEALER.search(starter_camp)[1].split(','):
-        item, cost = map(int, entry.split(':'))
-        prices[item] = cost if cost >= 0 else None
+    for stock in SHOPS.findall(npcs):
+        for entry in stock.split(','):
+            item, cost = map(int, entry.split(':'))
+            prices[item] = cost if cost >= 0 else None
     for item, rank, trial, cost in ARMORY_AMMO.findall(armory):
         prices[int(item)] = int(cost)
         if int(rank) > 1 or int(trial) >= 0:
@@ -128,7 +130,7 @@ def render(database, obtainable, crafting, prices, gated):
 def read_shops():
     npc = ROOT / 'npc/custom'
     read = lambda name: (npc / name).read_text(encoding='utf-8')  # noqa: E731
-    return shops(read('starter_camp.txt'), read('armory.txt'))
+    return shops(read('starter_camp.txt') + read('market.txt'), read('armory.txt'))
 
 
 def main():

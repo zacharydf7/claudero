@@ -132,8 +132,6 @@ a1_camp,48,140,5	script	Hire Master#camp	105,{
 
 // Stocks what Prontera's indoor Tool Dealer (npc/merchants/shops.txt) does, but with the custom Health and Mana Potions
 // (db/import/item_db.yml) in place of Red, Orange, Yellow and White Potions. Health Potions cost what the Red, Yellow
-// and White Potions they match do; Mana Potions cost less than a Blue Potion (5000). Since Al de Baran's alchemist shops
-// are out of reach, it also sells the Embryo, for what its Seed of Life, Morning Dew of Yggdrasil and Glass Tube cost
-// there, each homunculus's food (Pet Food, Garlet, Scell and Zargon), and what Prepare Potion needs besides monster
-// drops: Empty Bottles, Empty Potion Bottles, Empty Test Tubes, Medicine Bowls and the nine creation guides (#140).
-a1_camp,50,132,6	shop	Tool Dealer#camp	53,611:-1,1750:-1,60010:50,60011:550,60012:1200,60013:500,60014:1500,60015:3000,506:-1,645:-1,656:-1,601:-1,602:-1,1065:-1,2239:-1,7142:85000,537:-1,910:-1,911:-1,912:-1,713:-1,1093:-1,1092:-1,7134:-1,7144:-1,7127:-1,7128:-1,7129:-1,7130:-1,7131:-1,7132:-1,7133:-1,7434:-1
+// and White Potions they match do; Mana Potions cost less than a Blue Potion (5000). The Alchemy Supplier in the Market
+// Square (market.txt) sells what alchemists and homunculus owners need.
+a1_camp,50,132,6	shop	Tool Dealer#camp	53,611:-1,1750:-1,60010:50,60011:550,60012:1200,60013:500,60014:1500,60015:3000,506:-1,645:-1,656:-1,601:-1,602:-1,1065:-1,2239:-1
