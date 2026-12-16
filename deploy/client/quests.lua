@@ -976,3 +976,10 @@ QuestInfoList[96060] = {
 	},
 	Summary = "Act 5"
 }
+QuestInfoList[96061] = {
+	Title = "Hat: Camp Fire Hat",
+	Description = {
+		"The Hatter in the Act 1 camp will make you a Camp Fire Hat for 40 Forge Heartcoal, 30 Smoldering Hide, 30 Kindled Wing and 300,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "Act 1"
+}

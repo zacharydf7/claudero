@@ -1423,6 +1423,14 @@ Body:
       bonus bDex,2;
       bonus bMatkRate,8;
       bonus bMaxSPrate,8;
+  - Id: 5414
+    Script: |
+      bonus bVit,2;
+      bonus bMaxHPrate,5;
+      bonus bAtkRate,3;
+      bonus bMatkRate,3;
+      bonus2 bSubEle,Ele_Fire,15;
+      bonus4 bAutoSpellWhenHit,"MG_FIREBALL",5,100,1;
   # Crafting shards (npc/custom/crafting.txt), dropped by npc/custom/loot.txt; also a currency between players, so NPC
   # shops don't buy them. Client names and sprites are in client-patch/SystemEN/itemInfo_C.lua. Shards show a pillar
   # of light when dropped: blue for the common Awakening Shard, green for rarer ones and red for the rarest.
@@ -3798,6 +3806,15 @@ Body:
       Costume_Head_Top: true
     ArmorLevel: 1
     View: 940
+  - Id: 60274
+    AegisName: C_Campfire_Hat_Sewn
+    Name: Costume Camp Fire Hat
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+    ArmorLevel: 1
+    View: 416
   # The Ventures' mastery costumes (npc/custom/hatter.txt): the Hatter sews one free for an account with all five of a
   # Venture's stars. They can go in Kafra storage, so the account's characters can share them, but can't be traded.
   - Id: 60214

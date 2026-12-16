@@ -15,7 +15,7 @@ item on the board.
   Greenwood Road and Spore Hollow open for characters who have beaten the Valkyrie Queen, with new monsters and cards,
   then rare monsters and bosses with uniques of their own, a side quest on each map, and Forgefall Crater, a hidden
   cave where the forge's heart came down, with its own boss. Hunter's Rest's Camp Cook makes two dishes from Emberfall
-  drops. A Hatter look comes next, then Bestiary entries for monsters you haven't found yet.
+  drops, and its Hatter a Camp Fire Hat. Bestiary entries for monsters you haven't found yet come next.
 
 ## Next
 

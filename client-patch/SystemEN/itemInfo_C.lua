@@ -11390,6 +11390,17 @@ tbl_custom = {
 		ClassNum = 940,
 		costume = true
 	},
+	[60274] = {
+		unidentifiedDisplayName = "Costume Camp Fire Hat",
+		unidentifiedResourceName = "캠프파이어모자",
+		unidentifiedDescriptionName = { "A costume the Hatter made from a Camp Fire Hat.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
+		identifiedDisplayName = "Costume Camp Fire Hat",
+		identifiedResourceName = "캠프파이어모자",
+		identifiedDescriptionName = { "A costume the Hatter made from a Camp Fire Hat.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
+		slotCount = 0,
+		ClassNum = 416,
+		costume = true
+	},
 	[60214] = {
 		unidentifiedDisplayName = "Costume Poring Hat",
 		unidentifiedResourceName = "포링모자",
@@ -50374,6 +50385,17 @@ tbl_override = {
 		identifiedDescriptionName = { "A silver circlet set with frozen roses, the kind the Valkyrie Queen gives her chosen. Spells come easily under it. The Act 5 camp's Hatter can sew one.", "INT +3", "DEX +2", "MATK +8%", "Max SP +8%", "Class:^6666CC Headgear^000000", "Defense:^0000FF 4^000000", "Position:^6666CC Upper^000000", "Weight:^009900 30^000000", "Jobs:^6666CC All^000000" },
 		slotCount = 1,
 		ClassNum = 940,
+		costume = false
+	},
+	[5414] = {
+		unidentifiedDisplayName = "Hat",
+		unidentifiedResourceName = "캠프파이어모자",
+		unidentifiedDescriptionName = { "" },
+		identifiedDisplayName = "Camp Fire Hat",
+		identifiedResourceName = "캠프파이어모자",
+		identifiedDescriptionName = { "A hat with a little fire on top that never goes out, sewn from what Emberfall left behind. The Act 1 camp's Hatter can sew one.", "VIT +2", "Max HP +5%", "ATK +3%, MATK +3%", "Damage taken from Fire attacks -15%", "When hit, 10% chance to cast Fire Ball Lv 5 on the attacker", "Class:^6666CC Headgear^000000", "Defense:^0000FF 2^000000", "Position:^6666CC Upper^000000", "Weight:^009900 30^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 416,
 		costume = false
 	},
 	[2628] = {
