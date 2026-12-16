@@ -107,9 +107,9 @@ skip_teleport_lv1_menu: yes
 // --- Homunculi ---
 // A homunculus also gets 25% of the base experience for its owner's own share of a kill's damage, counted before
 // party sharing, on top of the full experience for its own share (src/map/mob.cpp; official pre-renewal gives it none
-// of the owner's), and feeding it gives twice the official intimacy (#140).
+// of the owner's), and feeding it gives four times the official intimacy (#140).
 homunculus_exp_gain: 25
-homunculus_friendly_rate: 200
+homunculus_friendly_rate: 400
 // A homunculus also gets this percent of its owner's max HP, ATK, MATK, DEF, MDEF, HIT and FLEE from stats, gear,
 // passive skills, Paragon and scripted bonuses (status changes that raise stats directly, such as Blessing, don't
 // count), so it keeps up as its owner grows (src/map/status.cpp). A status change's Max HP, such as Apple of Idun's,
