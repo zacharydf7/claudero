@@ -2698,6 +2698,10 @@ guild_hall.rsw#prtg_cas05.rsw#
 guild_hall.gat#prtg_cas05.gat#
 guild_hall.gnd#prtg_cas05.gnd#
 유저인터페이스\map\guild_hall.bmp#유저인터페이스\map\prtg_cas05.bmp#
+market.rsw#mora.rsw#
+market.gat#mora.gat#
+market.gnd#mora.gnd#
+유저인터페이스\map\market.bmp#유저인터페이스\map\mora.bmp#
 a1_deep.rsw#bra_dun01.rsw#
 a1_deep.gat#bra_dun01.gat#
 a1_deep.gnd#bra_dun01.gnd#

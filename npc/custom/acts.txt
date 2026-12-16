@@ -247,8 +247,8 @@ function	script	F_ActPower	{
 -	script	Waypoint	-1,{
 	.@id = atoi(strnpcinfo(2));
 	mes "[Waypoint]";
-	// The Guild Hall's stone (npc/custom/hall.txt), Waypoint#-1, belongs to no act and can't be discovered: like the
-	// Caravan Masters, it rides to any open camp.
+	// The Guild Hall's stone (npc/custom/hall.txt), Waypoint#-1, and the Market Square's (npc/custom/market.txt),
+	// Waypoint#-2, belong to no act and can't be discovered: like the Caravan Masters, they ride to any open camp.
 	if (.@id < 0) {
 		mes "Where to?";
 		callfunc "F_CampsOpen";

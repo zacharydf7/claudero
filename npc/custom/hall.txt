@@ -698,11 +698,15 @@ guild_hall,215,80,4	duplicate(HallDecor)	Treasure Hoard#hd440	4_TREASURE_BOX
 // ends up in the hall by accident. The hall's own waypoint stone is the way out.
 -	script	HallPorter	-1,{
 	mes "[Hall Porter]";
-	mes "Your Guild Hall is just through here. Shall I take you?";
-	if (select("Go to the Guild Hall:Not now") == 2)
+	mes "Your Guild Hall is just through here, and the Market Square isn't far either. Where can I take you?";
+	.@pick = select("Go to the Guild Hall:Go to the Market Square:Not now");
+	if (.@pick == 3)
 		close;
 	close2;
-	warp "guild_hall", 244, 6;
+	if (.@pick == 2)
+		warp "market", 135, 95;
+	else
+		warp "guild_hall", 244, 6;
 	end;
 }
 
