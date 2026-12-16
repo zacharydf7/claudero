@@ -157,6 +157,15 @@ Body:
         Count: 15
       - Mob: A1_UNFINISHED_EINHERJAR
         Count: 15
+  - Id: 91019
+    Title: Unfinished Business
+  - Id: 91020
+    Title: Roots of Fire
+    Targets:
+      - Mob: A1_BLAZEROOT
+        Count: 15
+      - Mob: A1_KINDLEFLY
+        Count: 20
   # Act 2's side quests (npc/custom/act2_side.txt).
   - Id: 92001
     Title: The Silted Well

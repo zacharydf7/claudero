@@ -101,6 +101,20 @@ QuestInfoList[91018] = {
 	},
 	Summary = "Emberfall Road"
 }
+QuestInfoList[91019] = {
+	Title = "Unfinished Business",
+	Description = {
+		"Brandr is an Einherjar who woke up half-made when the forge fell. Bring him 10 Forge Heartcoal and 15 Smoldering Hide from Emberfall Road's monsters so he can finish his armor. He waits by the road's waypoint."
+	},
+	Summary = "Emberfall Road"
+}
+QuestInfoList[91020] = {
+	Title = "Roots of Fire",
+	Description = {
+		"The fire is spreading through Emberfall Hollow. Defeat 15 Blazeroots and 20 Kindleflies, then return to Scout Eir by the hollow's waypoint."
+	},
+	Summary = "Emberfall Hollow"
+}
 QuestInfoList[91009] = {
 	Title = "The Stolen Stash",
 	Description = {

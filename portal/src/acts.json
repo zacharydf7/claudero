@@ -432,6 +432,50 @@
      ],
      "items": [],
      "counters": []
+    },
+    {
+     "id": 91019,
+     "title": "Unfinished Business",
+     "kind": "side",
+     "daily": false,
+     "giver": "Brandr the Unfinished",
+     "place": "Emberfall Road",
+     "area": "Emberfall Road",
+     "description": "Brandr is an Einherjar who woke up half-made when the forge fell. Bring him 10 Forge Heartcoal and 15 Smoldering Hide from Emberfall Road's monsters so he can finish his armor. He waits by the road's waypoint.",
+     "targets": [],
+     "items": [
+      [
+       60178,
+       10
+      ],
+      [
+       60401,
+       15
+      ]
+     ],
+     "counters": []
+    },
+    {
+     "id": 91020,
+     "title": "Roots of Fire",
+     "kind": "side",
+     "daily": false,
+     "giver": "Scout Eir",
+     "place": "Emberfall Hollow",
+     "area": "Emberfall Hollow",
+     "description": "The fire is spreading through Emberfall Hollow. Defeat 15 Blazeroots and 20 Kindleflies, then return to Scout Eir by the hollow's waypoint.",
+     "targets": [
+      {
+       "count": 15,
+       "mob": 31495
+      },
+      {
+       "count": 20,
+       "mob": 31493
+      }
+     ],
+     "items": [],
+     "counters": []
     }
    ],
    "respawns": [
