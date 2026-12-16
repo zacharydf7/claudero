@@ -1222,7 +1222,10 @@ bool storage_premiumStorage_load(map_session_data *sd, uint8 num, uint8 mode) {
 		if (sd->premiumStorage.dirty)
 			storage_premiumStorage_save(sd);
 		pc_setreg2(sd, STORAGE_QUIET_VAR, 0);
-		return intif_storage_request(sd, TABLE_STORAGE, num, mode);
+		if (!intif_storage_request(sd, TABLE_STORAGE, num, mode))
+			return 0;
+		pc_setreg2(sd, STORAGE_LOADING_VAR, num); // Custom: hand-ins leave lockers alone until it arrives
+		return 1;
 	} else {
 		sd->premiumStorage.state.put = (mode&STOR_MODE_PUT) ? 1 : 0;
 		sd->premiumStorage.state.get = (mode&STOR_MODE_GET) ? 1 : 0;
@@ -1282,6 +1285,57 @@ bool storage_stashitem(map_session_data& sd, s_storage& stor, int32 index, int32
 		return false;
 	pc_delitem(&sd, index, amount, 0, 4, LOG_TYPE_STORAGE);
 	return true;
+}
+
+/**
+ * Custom: whether a stored item is a plain copy, the only kind hand-ins use from a locker: not refined, carded, broken
+ * or with random options, so a hand-in never uses up anything better. F_LockerHave and F_LockerSqlTake in
+ * npc/custom/fetch.txt pick the same rows.
+ **/
+static bool storage_isplain(const item& it) {
+	return it.refine == 0 && it.attribute == 0 && it.option[0].id == 0 && it.card[0] == 0 && it.card[1] == 0
+		&& it.card[2] == 0 && it.card[3] == 0;
+}
+
+/**
+ * Custom: how many plain copies of an item a storage holds (lockercountitem, for hand-ins).
+ * @param stor The player's loaded premium storage
+ * @param nameid Item to count
+ **/
+int32 storage_countplain(const s_storage& stor, t_itemid nameid) {
+	int32 count = 0;
+
+	for (int32 i = 0; i < ARRAYLENGTH(stor.u.items_storage); i++) {
+		if (stor.u.items_storage[i].nameid == nameid && storage_isplain(stor.u.items_storage[i]))
+			count += stor.u.items_storage[i].amount;
+	}
+	return count;
+}
+
+/**
+ * Custom: removes up to an amount of plain copies of an item (storage_isplain) from one of the player's storages, with
+ * its window closed (lockerdelitem, for hand-ins). Call storage_canstash first.
+ * @param sd Player
+ * @param stor Their Kafra storage or loaded premium storage
+ * @param nameid Item to remove
+ * @param amount Most to remove
+ * @return how many it removed
+ **/
+int32 storage_takeitem(map_session_data& sd, s_storage& stor, t_itemid nameid, int32 amount) {
+	int32 taken = 0;
+
+	for (int32 i = 0; i < ARRAYLENGTH(stor.u.items_storage) && taken < amount; i++) {
+		item& it = stor.u.items_storage[i];
+
+		if (it.nameid != nameid || !storage_isplain(it))
+			continue;
+		int32 take = std::min(amount - taken, static_cast<int32>(it.amount));
+
+		log_pick_pc(&sd, LOG_TYPE_SCRIPT, -take, &it);
+		storage_delitem(&sd, &stor, i, take);
+		taken += take;
+	}
+	return taken;
 }
 
 /**

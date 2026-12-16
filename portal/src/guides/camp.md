@@ -5,9 +5,9 @@ Master who hires out mercenaries.
 
 ## The Camp Cook
 
-Each meal lasts an hour and takes zeny plus monster drops from the cook's act. Ingredients in your Kafra storage count
-too. You can order a single dish, everything the cook makes at once, or your usual: a set of dishes you choose for
-each character and can change at any cook. Every cook makes the ones on their menu.
+Each meal lasts an hour and takes zeny plus monster drops from the cook's act. Ingredients in your Kafra storage and
+bought lockers count too. You can order a single dish, everything the cook makes at once, or your usual: a set of dishes
+you choose for each character and can change at any cook. Every cook makes the ones on their menu.
 
 Unless noted below, a dish takes 5 of each drop and the act's price. The prices, by act, are 1,500, 6,000, 15,000,
 30,000 and 50,000 zeny. The drops:

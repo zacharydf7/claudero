@@ -108,7 +108,7 @@ a1_camp,54,128,6	script	Camp Cook	1_F_MERCHANT_01,{
 
 OnInit:
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91001) == -1";
-	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91001) == 1 && F_Have(6249) >= 10";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91001) == 1 && F_Have(6249, 1) >= 10";
 	end;
 }
 
@@ -154,7 +154,7 @@ a1_fild02,368,206,6	script	Herbalist	2_M_ALCHE,{
 
 OnInit:
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91002) == -1 && Power >= 200";
-	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91002) == 1 && F_Have(921) >= 20 && F_Have(7033) >= 10";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91002) == 1 && F_Have(921, 1) >= 20 && F_Have(7033, 1) >= 10";
 	end;
 }
 
@@ -198,7 +198,7 @@ a1_fild02,362,208,4	script	Forager	4_F_HUGRANMA,{
 
 OnInit:
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91009) == -1 && Power >= 240";
-	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91009) == 1 && F_Have(60044) >= 5";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91009) == 1 && F_Have(60044, 1) >= 5";
 	end;
 }
 
@@ -416,7 +416,7 @@ a1_fild01,33,67,2	script	Weaver	4_F_01,{
 
 OnInit:
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91012) == -1 && Power >= 160";
-	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91012) == 1 && F_Have(60040) >= 5";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91012) == 1 && F_Have(60040, 1) >= 5";
 	end;
 }
 
@@ -466,7 +466,7 @@ a1_den,42,160,4	script	Salvager's Apprentice	4_M_04,{
 
 OnInit:
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91004) == -1 && Power >= 240";
-	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91004) == 1 && F_Have(6076) >= 1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91004) == 1 && F_Have(6076, 1) >= 1";
 	end;
 }
 
@@ -506,7 +506,7 @@ OnInit:
 OnInit:
 	// A mark over each stash until the toolbox is found (the template itself has no place on a map).
 	if (strnpcinfo(2) != "")
-		questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91004) == 1 && !F_Have(6076)";
+		questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91004) == 1 && !F_Have(6076, 1)";
 	end;
 }
 
@@ -599,7 +599,7 @@ a1_den,46,157,2	script	Shieldwright	4_M_JOB_BLACKSMITH,{
 
 OnInit:
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91014) == -1 && Power >= 260";
-	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91014) == 1 && F_Have(60045) >= 12";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91014) == 1 && F_Have(60045, 1) >= 12";
 	end;
 }
 
@@ -981,7 +981,7 @@ a1_fild03,83,377,5	script	Fletcher	4_F_JOB_HUNTER,{
 OnInit:
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91007) == -1 && Power >= 360";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW,
-		"checkquest(91007) == 1 && F_Have(920) >= 20 && F_Have(948) >= 10 && F_Have(907) >= 15";
+		"checkquest(91007) == 1 && F_Have(920, 1) >= 20 && F_Have(948, 1) >= 10 && F_Have(907, 1) >= 15";
 	end;
 }
 
@@ -1068,7 +1068,7 @@ a1_fild03,96,372,4	script	Stonecutter	4_M_DWARF,{
 
 OnInit:
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91016) == -1 && Power >= 360";
-	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91016) == 1 && F_Have(60048) >= 4";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91016) == 1 && F_Have(60048, 1) >= 4";
 	end;
 }
 

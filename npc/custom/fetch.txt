@@ -1,25 +1,108 @@
 //===== Fetch helpers ========================================
-//= Fetch quests, recipe NPCs and a few trades (DESIGN.md lists them) count the player's Kafra storage as well as the
-//= inventory, so players don't have to carry materials around. Every new hand-in should use these. They load before
-//= the other scripts in npc/custom, so those can call them by name; npc/other/gympass.txt loads earlier and uses
-//= callfunc. Closing storage refreshes quest marks
+//= Fetch quests, recipe NPCs and a few trades (DESIGN.md lists them) count the player's Kafra storage and bought
+//= lockers (lockers.txt) as well as the inventory, so players don't have to carry materials around. Every new hand-in
+//= should use these. They load before the other scripts in npc/custom, so those can call them by name;
+//= npc/other/gympass.txt loads earlier and uses callfunc. Closing storage refreshes quest marks
 //= (clif_parse_CloseKafra in src/map/clif.cpp).
 //============================================================
 
-// F_Have(<item>): how many of <item> the attached player has in the inventory and Kafra storage together. While any
-// storage window is open, storagecountitem returns -1, so only the inventory counts then.
+// F_Have(<item>{, <cached>}): how many of <item> the attached player has in the inventory, Kafra storage and bought
+// lockers together. While any storage window is open, storagecountitem returns -1 and lockers can't be taken from, so
+// only the inventory counts then. Quest-mark conditions pass <cached> 1: marks are checked on every item gained or
+// lost, so they reuse F_LockerHave's recent count of the saved lockers instead of asking the database each time.
 function	script	F_Have	{
-	return countitem(getarg(0)) + max(storagecountitem(getarg(0)), 0);
+	.@stored = storagecountitem(getarg(0));
+	if (.@stored < 0)
+		return countitem(getarg(0));
+	return countitem(getarg(0)) + .@stored + callfunc("F_LockerHave", getarg(0), getarg(1, 0));
 }
 
-// F_Take(<item>, <amount>): takes <amount> of <item> from the attached player, from the inventory first and the rest
-// from Kafra storage. Check F_Have first.
+// F_LockerHave(<item>{, <cached>}): how many plain copies of <item> (not refined, carded, broken or with random
+// options, the only ones F_Take uses) the attached player's bought lockers hold: the loaded one as it is in memory, the
+// others as last saved. None count while lockercountitem says no locker may be used (-2), as F_Take takes none then.
+// With <cached> 1, the saved lockers' count found within the last 30 seconds is reused while the same locker stays
+// loaded; the loaded one always counts as it is now.
+function	script	F_LockerHave	{
+	for (.@id = $@LockerFirst; .@id <= $@LockerLast; .@id++) {
+		if (!getd("#LockerSlots" + .@id))
+			continue;
+		.@mem = lockercountitem(getarg(0), .@id);
+		if (.@mem == -2)
+			return 0;
+		if (.@mem >= 0) {
+			.@held = .@mem;
+			.@loaded = .@id;
+		} else
+			.@from$ += (.@from$ == "" ? "" : " UNION ALL ") + "SELECT `amount` FROM `locker"
+				+ (.@id - $@LockerFirst + 1) + "` WHERE `account_id` = " + getcharid(3) + " AND `nameid` = " + getarg(0)
+				+ " AND `refine` = 0 AND `attribute` = 0 AND `card0` = 0 AND `card1` = 0 AND `card2` = 0"
+				+ " AND `card3` = 0 AND `option_id0` = 0";
+	}
+	if (.@from$ == "")
+		return .@held;
+	.@var$ = "@LockerHave" + getarg(0);
+	if (getarg(1, 0) && getd(.@var$ + "At") > gettimetick(2) - 30 && getd(.@var$ + "Loaded") == .@loaded)
+		return .@held + getd(.@var$);
+	query_sql "SELECT COALESCE(SUM(`amount`), 0) FROM (" + .@from$ + ") AS `held`", .@saved;
+	setd .@var$, .@saved;
+	setd .@var$ + "At", gettimetick(2);
+	setd .@var$ + "Loaded", .@loaded;
+	return .@held + .@saved;
+}
+
+// F_Take(<item>, <amount>): takes <amount> of <item> from the attached player. What the inventory and Kafra storage
+// can't cover comes from the bought lockers, then the rest from the inventory and then Kafra storage. Check F_Have
+// first. It never waits: the loaded locker changes in memory (lockerdelitem), and the others, which no copy in memory
+// could save over, change in the database directly. Those database changes leave no pick log entry.
 function	script	F_Take	{
+	.@item = getarg(0);
 	.@need = getarg(1);	// callers pass array elements, and min() would read the rest of the array
-	.@bag = min(countitem(getarg(0)), .@need);
+	.@stored = storagecountitem(.@item);
+	.@locker = .@need - countitem(.@item) - .@stored;
+	if (.@locker > 0 && .@stored >= 0) {
+		for (.@id = $@LockerFirst; .@id <= $@LockerLast && .@locker > 0; .@id++) {
+			if (!getd("#LockerSlots" + .@id))
+				continue;
+			.@mem = lockercountitem(.@item, .@id);
+			if (.@mem == -2)
+				break;
+			if (.@mem >= 0) {
+				.@took = lockerdelitem(.@item, .@locker, .@id);
+				if (.@took)
+					.@save = 1;
+			} else
+				.@took = callfunc("F_LockerSqlTake", .@item, .@locker, .@id - $@LockerFirst + 1);
+			.@locker -= .@took;
+			.@need -= .@took;
+		}
+		if (.@save)
+			savestorage;
+		setd "@LockerHave" + .@item + "At", 0;
+	}
+	.@bag = min(countitem(.@item), .@need);
 	if (.@bag)
-		delitem getarg(0), .@bag;
-	if (getarg(1) > .@bag)
-		storagedelitem getarg(0), getarg(1) - .@bag;
+		delitem .@item, .@bag;
+	if (.@need > .@bag)
+		storagedelitem .@item, .@need - .@bag;
 	return;
+}
+
+// F_LockerSqlTake(<item>, <amount>, <locker number>): removes up to <amount> plain copies of <item> from the attached
+// player's bought locker table locker<number>, which must not be the locker in memory. Returns how many it removed.
+function	script	F_LockerSqlTake	{
+	.@table$ = "`locker" + getarg(2) + "`";
+	.@n = query_sql("SELECT `id`, `amount` FROM " + .@table$ + " WHERE `account_id` = " + getcharid(3)
+		+ " AND `nameid` = " + getarg(0) + " AND `refine` = 0 AND `attribute` = 0 AND `card0` = 0 AND `card1` = 0"
+		+ " AND `card2` = 0 AND `card3` = 0 AND `option_id0` = 0", .@row, .@amount);
+	.@left = getarg(1);
+	for (.@i = 0; .@i < .@n && .@left > 0; .@i++) {
+		if (.@amount[.@i] <= .@left) {
+			query_sql "DELETE FROM " + .@table$ + " WHERE `id` = " + .@row[.@i];
+			.@left -= .@amount[.@i];
+		} else {
+			query_sql "UPDATE " + .@table$ + " SET `amount` = `amount` - " + .@left + " WHERE `id` = " + .@row[.@i];
+			.@left = 0;
+		}
+	}
+	return getarg(1) - .@left;
 }

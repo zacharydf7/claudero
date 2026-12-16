@@ -1275,7 +1275,7 @@ L_Set:
 	}
 	if (!.@held) {
 		mes "[Artisan]";
-		mes "You don't have an Essence in your bag or Kafra storage.";
+		mes "You don't have an Essence in your bag, Kafra storage or bought lockers.";
 		close;
 	}
 	.@e = select(.@menu$ + "Never mind") - 1;
@@ -1346,7 +1346,7 @@ L_Set:
 		close;
 	if (getequipid(.@slot) != .@item || F_Have(.Essence[.@e]) < 1) {
 		mes "[Artisan]";
-		mes "Keep the item on, and the Essence in your bag or Kafra storage, while I work.";
+		mes "Keep the item on, and the Essence in your bag, Kafra storage or bought lockers, while I work.";
 		close;
 	}
 	.@value = callfunc("F_BonusValue", .Option[.@e], callfunc("F_ItemTier", .@item), .@count + 1 >= 3, 1);

@@ -25535,6 +25535,52 @@ BUILDIN_FUNC(restockitem) {
 	return SCRIPT_CMD_SUCCESS;
 }
 
+// Custom: whether hand-ins may use the player's lockers: not while a storage, trade or shop window is open
+// (storage_canstash), nor while a storage is loading, which could bring back a copy older than its table.
+static bool script_lockerusable(map_session_data* sd) {
+	return storage_canstash(*sd) && !pc_readreg2(sd, STORAGE_QUIET_VAR) && !pc_readreg2(sd, STORAGE_LOADING_VAR);
+}
+
+// Custom: lockercountitem(<item id>, <storage id>); how many plain copies of the item (the ones lockerdelitem takes)
+// the storage loadstorage loaded holds, for hand-ins (F_LockerHave and F_Take in npc/custom/fetch.txt). Returns -1
+// when that storage isn't the one loaded, and -2 when no locker may be used at all (script_lockerusable).
+BUILDIN_FUNC(lockercountitem) {
+	map_session_data* sd;
+
+	if (!script_rid2sd(sd))
+		return SCRIPT_CMD_FAILURE;
+
+	int32 stor_id = script_getnum(st, 3);
+
+	if (!script_lockerusable(sd))
+		script_pushint(st, -2);
+	else if (stor_id == 0 || sd->premiumStorage.stor_id != stor_id)
+		script_pushint(st, -1);
+	else
+		script_pushint(st, storage_countplain(sd->premiumStorage, script_getnum(st, 2)));
+	return SCRIPT_CMD_SUCCESS;
+}
+
+// Custom: lockerdelitem(<item id>, <amount>, <storage id>); removes up to that many plain copies of the item (not
+// refined, carded, broken or with random options) from the attached player's Kafra storage (id 0) or the storage
+// loadstorage loaded, without opening a window, for hand-ins (F_Take in npc/custom/fetch.txt). Returns how many it
+// removed, or -1 when no locker may be used (script_lockerusable). Call savestorage after the last one.
+BUILDIN_FUNC(lockerdelitem) {
+	map_session_data* sd;
+
+	if (!script_rid2sd(sd))
+		return SCRIPT_CMD_FAILURE;
+
+	int32 amount = script_getnum(st, 3);
+	s_storage* stor = script_stashstorage(sd, script_getnum(st, 4), "lockerdelitem");
+
+	if (stor == nullptr)
+		return SCRIPT_CMD_FAILURE;
+	script_pushint(st, !script_lockerusable(sd) ? -1
+		: amount > 0 ? storage_takeitem(*sd, *stor, script_getnum(st, 2), amount) : 0);
+	return SCRIPT_CMD_SUCCESS;
+}
+
 // Custom (#150): savestorage; saves the attached player's bag, cart and storages together, as closing a storage window
 // does, after storeitem or restockitem.
 BUILDIN_FUNC(savestorage) {
@@ -28963,6 +29009,8 @@ struct script_function buildin_func[] = {
 	BUILDIN_DEF(loadstorage,"i"),
 	BUILDIN_DEF(storeitem,"iii"),
 	BUILDIN_DEF(restockitem,"ii?"),
+	BUILDIN_DEF(lockercountitem,"ii"),
+	BUILDIN_DEF(lockerdelitem,"iii"),
 	BUILDIN_DEF(savestorage,""),
 	BUILDIN_DEF(unloadnpc, "s"),
 	BUILDIN_DEF(duplicate, "ssii?????"),

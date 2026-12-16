@@ -5,8 +5,8 @@ How the Artisan in every camp adds bonuses to your gear, refines and salvages it
 ## The Artisan
 
 Every act's camp has an Artisan, and all of its gear jobs are on one menu. Most of them work on gear you're wearing, so
-put the piece on first. Salvaging works on gear in your bag instead. The Artisan counts the shards,
-catalysts, Essences, Shard Dust, stones and seals it uses in your Kafra storage as well as your bag, and takes them from
+put the piece on first. Salvaging works on gear in your bag instead. The Artisan counts the shards, catalysts, Essences,
+Shard Dust, stones and seals it uses in your Kafra storage and bought lockers as well as your bag, and takes them from
 the bag first.
 
 Crafting shards, catalysts, Tempering Stones and Warding Seals drop from monsters; see the [Loot guide](/guide/loot).
@@ -132,4 +132,5 @@ time the item breaks and the cards come out whole. A safe pull costs four times 
 
 ## Selling shards for Marks
 
-**Sell shards for Marks** buys your shards, counting your Kafra storage; see the [Marks guide](/guide/marks).
+**Sell shards for Marks** buys your shards, counting your Kafra storage and bought lockers; see the
+[Marks guide](/guide/marks).

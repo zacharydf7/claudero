@@ -10,7 +10,8 @@ from that act, but any Hatter makes costumes, changes your look and sews earned 
 ## Hats
 
 Pick **Make a hat** to see the camp's hats and what each one takes. The Hatter counts the materials in your Kafra
-storage as well as in your bag, and takes them from your bag first. The zeny comes from the character you're playing.
+storage and bought lockers as well as in your bag, and takes them from your bag first. The zeny comes from the character
+you're playing.
 
 Choose **Track it in my quest log** to keep a hat in your quest log. Type `@hats` anywhere to see every hat you're
 tracking, with the materials and zeny it takes and how many you have. A hat stops being tracked once it's sewn.

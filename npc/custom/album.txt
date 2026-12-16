@@ -231,8 +231,8 @@ S_Books:
 	case 1:
 		mes "[Album Keeper]";
 		if (.@pages < $@AlbPages) {
-			mes "A Worn Album takes " + $@AlbPages + " Album Pages, and your bag and Kafra storage hold " + .@pages
-				+ ". Monsters in the five acts drop them now and then.";
+			mes "A Worn Album takes " + $@AlbPages + " Album Pages, and your bag, Kafra storage and bought lockers "
+				+ "hold " + .@pages + ". Monsters in the five acts drop them now and then.";
 			next;
 			return;
 		}

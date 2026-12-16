@@ -38,11 +38,12 @@ Every command the server adds for players, in one place. Type them in the chat b
 ## Items and storage
 
 - `@locker`: opens the locker menu, where you can open, buy and manage your lockers. They're separate from your Kafra
-  storage and shared by all your account's characters: the free Gear Locker (600 slots) and up to five more you can
-  buy for 250 Marks each. A bought locker starts with 100 slots and can grow to 600 for zeny. You can name each one
-  and choose what Quick Stash puts in it. Items in a locker don't count for quests, recipes, the Album or Guild Hall
-  donations until you take them out. Lockers won't open during the War of Emperium, on PvP and GvG maps, or while
-  your storage or a shop is open.
+  storage and shared by all your account's characters: the free Gear Locker (600 slots) and up to five more you can buy
+  for 250 Marks each. A bought locker starts with 100 slots and can grow to 600 for zeny. You can name each one and
+  choose what Quick Stash puts in it. Quests, recipes and trades count what's in your bought lockers as well as your
+  Kafra storage, but not refined, carded, broken or random-option copies in a locker. The Gear Locker doesn't count,
+  and no locker counts for registering cards in the Album or for Guild Hall donations. Lockers won't open during the
+  War of Emperium, on PvP and GvG maps, or while your storage or a shop is open.
 - `@stash`: in a town or camp, puts away everything you carry except equipped gear, favorites, supplies (potions,
   wings, ammo and other usable items), chest keys and the items on your Restock list. Each item goes to the first
   locker you've set to take its kind. Other gear goes to the Gear Locker and the rest to your Kafra storage. If a

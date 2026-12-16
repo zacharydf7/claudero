@@ -235,9 +235,8 @@ function	script	F_LockerRules	{
 		mes "Pick a kind to switch it on or off for " + getd("#LockerName" + getarg(1) + "$") + ".";
 		mes "Supplies are potions, wings, ammo and other usable items. Quick Stash keeps as many as your Restock " +
 			"list asks for and puts away the rest.";
-		// Hand-ins (F_Have and F_Take in fetch.txt, storagecountitem) only count the bag and Kafra storage.
-		mes "^FF0000Items in a locker don't count for quests, recipes, the Album or Guild Hall donations until you " +
-			"take them out.^000000";
+		mes "Quests, recipes and trades count the items in your bought lockers too, apart from refined, carded, broken "
+			+ "or random-option copies. Album card registration and Guild Hall donations still need them taken out.";
 		.@menu$ = "";
 		for (.@k = 0; .@k < getarraysize($@LockerKind$); .@k++) {
 			// Quick Stash fills lockers in order, so an earlier locker that takes this kind gets it first.

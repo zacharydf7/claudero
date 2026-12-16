@@ -315,20 +315,20 @@ to the next, so a new player always knows where to go and never has to look up a
   gets the reward at its next login (npc/custom/boons.txt). The act quests' skill points last too: rebirth and the
   Baby change take them with the rest, and they come back with the second class (or an expanded Baby class such as
   Baby Taekwon).
-- Fetch quests, recipe NPCs and a few trades count the items in Kafra storage too, so players don't have to carry
-  materials around: the side quests, the Hatter, the Camp Cook, the Woods Hermit, the expedition recruits and Santa's
-  Workshop Elf, the trades of the Woods Hermit, Santa and the Star Atlas, the Shard Dust trades at the Artisan and the
-  Refiners, the Artisan's Shard Exchange and trade of shards for Marks, and the Tempering Stones and Warding Seals that
-  refining uses. They take from the inventory first, then from storage. Every new hand-in works the same way
-  (npc/custom/fetch.txt).
+- Fetch quests, recipe NPCs and a few trades count the items in Kafra storage and bought lockers too, so players don't
+  have to carry materials around: the side quests, the Hatter, the Camp Cook, the Woods Hermit, the expedition recruits
+  and Santa's Workshop Elf, the trades of the Woods Hermit, Santa and the Star Atlas, the Shard Dust trades at the
+  Artisan and the Refiners, the Artisan's Shard Exchange and trade of shards for Marks, and the Tempering Stones and
+  Warding Seals that refining uses. What the inventory and storage can't cover comes from the lockers (plain copies
+  only: not refined, carded, broken or with random options), then the rest from the inventory and then storage. Every
+  new hand-in works the same way (npc/custom/fetch.txt).
 - Each account has a Gear Locker beside its Kafra storage: 600 more slots shared by its characters. It's meant for
   gear they swap often but takes any item, and opens sorted like storage. Players open it with @locker or at a camp
   Kafra, though not during the War of Emperium or on PvP and GvG maps.
 - Accounts can buy up to five more lockers (#150): each unlocks for 250 Marks with 100 slots and grows 100 at a time to
   600, for 1M, 2M, 4M, 8M and 16M zeny. Each has a name and rules for the kinds of item Quick Stash puts in it (cards,
   supplies, materials and loot, gear, uniques with set items and mythics, costumes). @locker and the camp Kafras open,
-  buy and manage them. Hand-ins (F_Have and F_Take, storagecountitem) don't count what's in a locker, and the rules
-  menu says so.
+  buy and manage them. Hand-ins count what's in them (above), and the rules menu says so.
 - In towns and camps, Quick Stash (@stash, or a camp Kafra) puts the bag's loot away in one go: each item to the first
   bought locker whose rules take its kind, then gear to the Gear Locker and everything else to Kafra storage. It
   leaves equipped gear, favorites and chest keys, and leaves supplies and the items on the character's Restock list

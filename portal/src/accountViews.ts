@@ -553,8 +553,9 @@ function lockerCard(view: StorageView, locker: Locker) {
       })}
       <p class="muted">Supplies are potions, wings, ammo and other usable items. Quick Stash keeps as many as your
         Restock list asks for and puts away the rest.</p>
-      <p class="error">Items in a locker don't count for quests, recipes, the Album or Guild Hall donations until you
-        take them out.</p>
+      <p class="muted">Quests, recipes and trades count the items in your bought lockers too, apart from refined,
+        carded, broken or random-option copies. Album card registration and Guild Hall donations still need them taken
+        out.</p>
       <button type="submit">Save</button>
     </form>
     <h3>Slots</h3>

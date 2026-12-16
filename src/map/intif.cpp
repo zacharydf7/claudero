@@ -3437,8 +3437,10 @@ static bool intif_parse_StorageReceived(int32 fd)
 
 	if (!RFIFOB(fd, 9)) {
 		ShowError("intif_parse_StorageReceived: Failed to load! (AID: %d, type: %d)\n", account_id, type);
-		if (type == TABLE_STORAGE)
+		if (type == TABLE_STORAGE) {
 			pc_setreg2(sd, STORAGE_QUIET_VAR, 0); // Custom (#150): so a script may ask again
+			pc_setreg2(sd, STORAGE_LOADING_VAR, 0);
+		}
 		return false;
 	}
 
@@ -3451,8 +3453,11 @@ static bool intif_parse_StorageReceived(int32 fd)
 		case TABLE_STORAGE:
 			if (p->stor_id == 0)
 				stor = &sd->storage;
-			else
+			else {
 				stor = &sd->premiumStorage;
+				if (pc_readreg2(sd, STORAGE_LOADING_VAR) == p->stor_id)
+					pc_setreg2(sd, STORAGE_LOADING_VAR, 0); // Custom: the window's storage arrived
+			}
 			break;
 		case TABLE_CART:
 			stor = &sd->cart;

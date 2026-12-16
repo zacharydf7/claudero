@@ -30,8 +30,8 @@ The log's bonuses go to every character on your account. Talk to the Collector t
 
 ## Selling shards
 
-Pick **Sell shards for Marks** at the Artisan. It counts the shards in your Kafra storage as well as in your bag, and
-pays for each:
+Pick **Sell shards for Marks** at the Artisan. It counts the shards in your Kafra storage and bought lockers as well as
+in your bag, and pays for each:
 
 - **Awakening Shard:** 1 Mark.
 - **Growth Shard:** 3 Marks.
@@ -73,7 +73,7 @@ The Database page of any item the Cash Shop sells shows its price.
 - **Elite Lure:** 25 Marks. Elite spawns +100% on whatever map you're on for 30 minutes, for everyone there (see the
   [Loot guide](/guide/loot)).
 - **Gym Pass:** 30 Marks. Ripped Cabus in Payon trades each one for +200 weight limit, up to 10 passes, and takes them
-  from your Kafra storage too.
+  from your Kafra storage and bought lockers too.
 - **Steamed Tongue:** 8 Marks. STR +10 for 30 minutes.
 - **Steamed Scorpion:** 8 Marks. AGI +10 for 30 minutes.
 - **Stew Of Immortality:** 8 Marks. VIT +10 for 30 minutes.

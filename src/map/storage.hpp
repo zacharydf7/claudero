@@ -66,6 +66,7 @@ void storage_storageclose(map_session_data *sd);
 // Custom (#150): the character variable naming the premium storage on its way for a script (loadstorage), which loads
 // without opening its window, or 0.
 #define STORAGE_QUIET_VAR "@QuietStorage"
+#define STORAGE_LOADING_VAR "@LoadingStorage" // Custom: the premium storage a window asked for, until it arrives
 
 // The orders storage can open in, the values of STORAGE_SORT_VAR.
 enum e_storage_sort : int64 {
@@ -108,6 +109,8 @@ bool storage_premiumStorage_loadquiet(map_session_data& sd, uint8 num);
 bool storage_canstash(const map_session_data& sd);
 bool storage_stashitem(map_session_data& sd, s_storage& stor, int32 index, int32 amount);
 int32 storage_restockitem(map_session_data& sd, s_storage& stor, t_itemid nameid, int32 amount);
+int32 storage_countplain(const s_storage& stor, t_itemid nameid); // Custom: hand-ins
+int32 storage_takeitem(map_session_data& sd, s_storage& stor, t_itemid nameid, int32 amount); // Custom: hand-ins
 
 int32 compare_item(struct item *a, struct item *b);
 

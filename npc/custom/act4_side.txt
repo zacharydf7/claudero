@@ -54,8 +54,8 @@ a4_fild01,370,230,4	script	Gravedigger	4_M_EINMINER,{
 
 OnInit:
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(94001) == -1 && Power >= 1460";
-	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(94001) == 1 && F_Have(7218) >= 20 && F_Have(7207) >= 12 " +
-		"&& F_Have(7212) >= 8";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(94001) == 1 && F_Have(7218, 1) >= 20 && F_Have(7207, 1) >= 12 " +
+		"&& F_Have(7212, 1) >= 8";
 	end;
 }
 
@@ -105,8 +105,8 @@ a4_fild02,338,317,4	script	Bonesmith	4_M_JOB_BLACKSMITH,{
 
 OnInit:
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(94002) == -1 && Power >= 1500";
-	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(94002) == 1 && F_Have(7209) >= 15 && F_Have(7210) >= 15 " +
-		"&& F_Have(7221) >= 10";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(94002) == 1 && F_Have(7209, 1) >= 15 && F_Have(7210, 1) >= 15 " +
+		"&& F_Have(7221, 1) >= 10";
 	end;
 }
 

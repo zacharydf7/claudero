@@ -54,8 +54,8 @@ a5_fild01,205,361,4	script	Huntmaster	4_M_JOB_HUNTER,{
 
 OnInit:
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(95001) == -1 && Power >= 1740";
-	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(95001) == 1 && F_Have(7115) >= 20 && F_Have(7116) >= 12 " +
-		"&& F_Have(7106) >= 15";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(95001) == 1 && F_Have(7115, 1) >= 20 && F_Have(7116, 1) >= 12 " +
+		"&& F_Have(7106, 1) >= 15";
 	end;
 }
 
@@ -189,8 +189,8 @@ a5_ice01,160,20,4	script	Rimesmith	4_M_DWARF,{
 
 OnInit:
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(95003) == -1 && Power >= 1780";
-	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(95003) == 1 && F_Have(7561) >= 15 && F_Have(7066) >= 15 " +
-		"&& F_Have(1036) >= 8";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(95003) == 1 && F_Have(7561, 1) >= 15 && F_Have(7066, 1) >= 15 " +
+		"&& F_Have(1036, 1) >= 8";
 	end;
 }
 

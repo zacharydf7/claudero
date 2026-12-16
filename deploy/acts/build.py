@@ -112,9 +112,10 @@ def fetch_items(scripts, qid):
     """The items quest <qid> takes, as [item id, amount], from its "?" marker's F_Have checks."""
     for _place, _name, _copied, body in scripts:
         for text in statements(body, 'QTYPE_QUEST2'):
-            clause = re.search(rf'checkquest\({qid}\) == 1 && ((?:F_Have\(\d+\) >= \d+(?: && )?)+)', text)
+            clause = re.search(rf'checkquest\({qid}\) == 1 && ((?:F_Have\(\d+, 1\) >= \d+(?: && )?)+)', text)
             if clause:
-                return [[int(item), int(amount)] for item, amount in re.findall(r'F_Have\((\d+)\) >= (\d+)', clause[1])]
+                return [[int(item), int(amount)]
+                        for item, amount in re.findall(r'F_Have\((\d+), 1\) >= (\d+)', clause[1])]
     return []
 
 

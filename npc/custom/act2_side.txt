@@ -55,7 +55,7 @@ a2_fild01,46,242,1	script	Well Digger	4_M_DSTMAN,{
 
 OnInit:
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(92001) == -1 && Power >= 660";
-	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(92001) == 1 && F_Have(1056) >= 20 && F_Have(1034) >= 15";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(92001) == 1 && F_Have(1056, 1) >= 20 && F_Have(1034, 1) >= 15";
 	end;
 }
 
@@ -210,7 +210,7 @@ a2_fild02,57,244,1	script	Tanner	4_F_DESERT,{
 OnInit:
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(92003) == -1 && Power >= 760";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW,
-		"checkquest(92003) == 1 && F_Have(919) >= 10 && F_Have(7012) >= 8 && F_Have(943) >= 10";
+		"checkquest(92003) == 1 && F_Have(919, 1) >= 10 && F_Have(7012, 1) >= 8 && F_Have(943, 1) >= 10";
 	end;
 }
 
@@ -262,7 +262,7 @@ a2_fild05,44,257,1	script	Tomb Warden	4_M_MOC_SOLDIER,{
 
 OnInit:
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(92004) == -1 && Power >= 940";
-	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(92004) == 1 && F_Have(7113) >= 1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(92004) == 1 && F_Have(7113, 1) >= 1";
 	end;
 }
 
@@ -318,7 +318,7 @@ OnInit:
 	// A mark over the next tomb on the robber's trail. The last one, where he hides, stays marked until the emblem
 	// is found (the template itself has no place on a map).
 	if (strnpcinfo(2) != "")
-		questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(92004) == 1 && !F_Have(7113) && A2Trail "
+		questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(92004) == 1 && !F_Have(7113, 1) && A2Trail "
 			+ (strnpcinfo(2) == "2" ? ">= 2" : "== " + strnpcinfo(2));
 	end;
 }

@@ -100,9 +100,9 @@ pick.
   it opens as a Worn Album, and the Album Keeper won't sell you one.
 
 Monsters in the five acts sometimes drop an Album Page, and the Album Keeper's **Card albums** choice binds 10 pages,
-from your bag and Kafra storage, into a Worn Album. Silver chests and Silver or Gold expeditions sometimes give a Worn
-Album, and a Gold chest sometimes holds its area's Regional Album. She also sells them for Marks: a Worn Album for 20, a
-Collector's Album for 75, and a Regional Album for 40 for any area your album holds a card of.
+from your bag, Kafra storage and bought lockers, into a Worn Album. Silver chests and Silver or Gold expeditions
+sometimes give a Worn Album, and a Gold chest sometimes holds its area's Regional Album. She also sells them for Marks:
+a Worn Album for 20, a Collector's Album for 75, and a Regional Album for 40 for any area your album holds a card of.
 
 ## Weekly card bounties
 

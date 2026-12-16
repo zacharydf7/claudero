@@ -53,7 +53,7 @@ A Waystone carries up to four modifiers:
 ## Working a Waystone
 
 Choose **Work a Waystone from my bag** at the Atlas. It takes the same shards as the Artisan does for gear (see
-[Crafting](/guide/crafting)), counting your Kafra storage:
+[Crafting](/guide/crafting)), counting your Kafra storage and bought lockers:
 
 - **Awakening Shards** (two for each tier) add a first modifier.
 - **A Growth Shard** adds a second, and **an Ascension Shard** a third or fourth.
