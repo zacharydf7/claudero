@@ -34731,7 +34731,7 @@
     {
      "name": "Embalmer",
      "level": 40,
-     "chance": 5.0,
+     "chance": 2.5,
      "boss": true,
      "places": [
       {
@@ -34754,7 +34754,7 @@
     {
      "name": "Hive Mother",
      "level": 48,
-     "chance": 5.0,
+     "chance": 2.5,
      "boss": true,
      "places": [
       {
@@ -34777,7 +34777,7 @@
     {
      "name": "Sun King",
      "level": 56,
-     "chance": 8.0,
+     "chance": 4.0,
      "boss": true,
      "places": [
       {
@@ -34800,7 +34800,7 @@
     {
      "name": "Pack Leader",
      "level": 24,
-     "chance": 5.0,
+     "chance": 2.5,
      "boss": true,
      "places": [
       {
@@ -34846,7 +34846,7 @@
     {
      "name": "Moonlit Lady",
      "level": 36,
-     "chance": 8.0,
+     "chance": 4.0,
      "boss": true,
      "places": [
       {
@@ -34869,7 +34869,7 @@
     {
      "name": "Rotheart",
      "level": 63,
-     "chance": 5.0,
+     "chance": 2.5,
      "boss": true,
      "places": [
       {
@@ -34892,7 +34892,7 @@
     {
      "name": "Chief Ironhide",
      "level": 63,
-     "chance": 5.0,
+     "chance": 2.5,
      "boss": true,
      "places": [
       {
@@ -34915,7 +34915,7 @@
     {
      "name": "Captain Saltbones",
      "level": 68,
-     "chance": 5.0,
+     "chance": 2.5,
      "boss": true,
      "places": [
       {
@@ -34938,7 +34938,7 @@
     {
      "name": "Drowned Tyrant",
      "level": 72,
-     "chance": 8.0,
+     "chance": 4.0,
      "boss": true,
      "places": [
       {
@@ -34961,7 +34961,7 @@
     {
      "name": "Headless Rider",
      "level": 77,
-     "chance": 5.0,
+     "chance": 2.5,
      "boss": true,
      "places": [
       {
@@ -34984,7 +34984,7 @@
     {
      "name": "Ash Bishop",
      "level": 80,
-     "chance": 5.0,
+     "chance": 2.5,
      "boss": true,
      "places": [
       {
@@ -35007,7 +35007,7 @@
     {
      "name": "Emberlord",
      "level": 84,
-     "chance": 5.0,
+     "chance": 2.5,
      "boss": true,
      "places": [
       {
@@ -35030,7 +35030,7 @@
     {
      "name": "Pale King",
      "level": 87,
-     "chance": 8.0,
+     "chance": 4.0,
      "boss": true,
      "places": [
       {
@@ -35053,7 +35053,7 @@
     {
      "name": "Stormwing",
      "level": 90,
-     "chance": 5.0,
+     "chance": 2.5,
      "boss": true,
      "places": [
       {
@@ -35076,7 +35076,7 @@
     {
      "name": "Rimefang",
      "level": 93,
-     "chance": 5.0,
+     "chance": 2.5,
      "boss": true,
      "places": [
       {
@@ -35099,7 +35099,7 @@
     {
      "name": "Elder Wyrm",
      "level": 95,
-     "chance": 5.0,
+     "chance": 2.5,
      "boss": true,
      "places": [
       {
@@ -35122,7 +35122,7 @@
     {
      "name": "Valkyrie Queen",
      "level": 99,
-     "chance": 8.0,
+     "chance": 4.0,
      "boss": true,
      "places": [
       {
@@ -36222,7 +36222,7 @@
     {
      "name": "Headless Horseman",
      "level": 30,
-     "chance": 3.0,
+     "chance": 1.5,
      "boss": true,
      "places": [
       {
@@ -36245,7 +36245,7 @@
     {
      "name": "Hollow King",
      "level": 38,
-     "chance": 8.0,
+     "chance": 4.0,
      "boss": true,
      "places": [
       {
@@ -36573,7 +36573,7 @@
     {
      "name": "Briar Matron",
      "level": 16,
-     "chance": 3.0,
+     "chance": 1.5,
      "boss": true,
      "places": [
       {
@@ -36711,7 +36711,7 @@
     {
      "name": "Glowfly Queen",
      "level": 20,
-     "chance": 3.0,
+     "chance": 1.5,
      "boss": true,
      "places": [
       {
@@ -36849,7 +36849,7 @@
     {
      "name": "Brood Queen",
      "level": 22,
-     "chance": 3.0,
+     "chance": 1.5,
      "boss": true,
      "places": [
       {
@@ -37508,7 +37508,7 @@
     {
      "name": "Crypt Warden",
      "level": 34,
-     "chance": 3.0,
+     "chance": 1.5,
      "boss": true,
      "places": [
       {
@@ -37646,7 +37646,7 @@
     {
      "name": "Dune Wyrm",
      "level": 40,
-     "chance": 3.0,
+     "chance": 1.5,
      "boss": true,
      "places": [
       {
@@ -37968,7 +37968,7 @@
     {
      "name": "Canyon Chimera",
      "level": 44,
-     "chance": 3.0,
+     "chance": 1.5,
      "boss": true,
      "places": [
       {
@@ -38302,7 +38302,7 @@
     {
      "name": "Gale Serpent",
      "level": 47,
-     "chance": 3.0,
+     "chance": 1.5,
      "boss": true,
      "places": [
       {
@@ -38624,7 +38624,7 @@
     {
      "name": "Pharaoh's Shade",
      "level": 52,
-     "chance": 3.0,
+     "chance": 1.5,
      "boss": true,
      "places": [
       {

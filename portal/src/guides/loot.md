@@ -61,8 +61,8 @@ Uniques come in four tiers. Each tier rolls once per kill, but only on monsters 
 - **Tier 4, Legendary** (orange): monsters of level 60 and up, about one kill in 100,000.
 
 Each unique also has a lowest monster level, so a monster drops only uniques it's high enough level for. Elites roll
-0.5% for each of the first three tiers and 0.1% for Tier 4. Mini-bosses roll 3% for Tier 2, 2% for Tier 3 and 0.5%
-for Tier 4, and MVPs 8% for Tier 3 and 3% for Tier 4.
+0.5% for each of the first three tiers and 0.1% for Tier 4. Mini-bosses roll 1.5% for Tier 2, 1% for Tier 3 and
+0.25% for Tier 4, and MVPs 4% for Tier 3 and 1.5% for Tier 4.
 
 Set items roll separately, at the same chance as their tier's uniques. When you find either, a message in the
 tier's color tells you, and only you. Six times in ten, it's picked from those your job can wear. A unique drops

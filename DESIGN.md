@@ -82,9 +82,10 @@ and exciting to see.
   One with more than twice the next tier's floor belongs a tier up, and deploy/test_uniques.py flags it. Set pieces have
   no bonus floor: their strength is the set. A kill rolls once for each tier its monster's level allows, from about one
   Tier 1 unique in 10,000 kills to one Tier 4 in 100,000. Elites have far better odds at every tier, mini-bosses from
-  Tier 2 (3% at Tier 2 down to 0.5% at Tier 4) and MVPs from Tier 3 (8% and 3%). A field boss drops its own unique 3
-  to 5% of the time and an MVP 8% (#155). Map Stars chests can hold uniques and set pieces too. Set pieces get a
-  separate roll at the same chance. More uniques in a tier share its drops rather than adding to them.
+  Tier 2 (1.5% at Tier 2 down to 0.25% at Tier 4) and MVPs from Tier 3 (4% and 1.5%). A field boss drops its own
+  unique 1.5 to 2.5% of the time and an act MVP 4% (#155); instance and Venture bosses keep 8%. Map Stars chests can
+  hold uniques and set pieces too. Set pieces get a separate roll at the same chance. More uniques in a tier share its
+  drops rather than adding to them.
   A tier's chance doubles after twice its expected kills without a unique, and one drops for sure at three times. At
   least 60% of drops are ones the finder's job can wear, and the tier shows in the description and in the announcement,
   which only the finder sees. Uniques that drop only from their own monsters also come with their bonuses rolled and are

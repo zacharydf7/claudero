@@ -410,8 +410,8 @@ OnInit:
 	// in 12500, one Tier 3 in 20000 and one Tier 4 in 100000.
 	setarray .ChaseChance, 0, 100, 80, 50, 10;
 	setarray .EliteChase, 0, 5000, 5000, 5000, 1000;
-	setarray .BossChase, 0, 0, 30000, 20000, 5000;	// mini-bosses: monsters immune to status effects, but not MVPs
-	setarray .MvpChase, 0, 0, 0, 80000, 30000;
+	setarray .BossChase, 0, 0, 15000, 10000, 2500;	// mini-bosses: monsters immune to status effects, but not MVPs
+	setarray .MvpChase, 0, 0, 0, 40000, 15000;
 	.SetRate = 100;	// percent of a tier's chance, for its set pieces
 	.SmartLoot = 60;	// percent of drops picked from what the finder's job can wear
 	setarray .Uniques,        61001, 61002, 61003, 61004, 61005, 61006, 61007, 61008, 61009, 61010, 61011, 61012, 61013,
