@@ -108,7 +108,7 @@ Collector's Album for 75, and a Regional Album for 40 for any area your album ho
 
 Every camp's Bounty Board also posts your account's card bounties, picked each Monday from the monsters of the sets
 your album has started, favoring monsters whose cards it doesn't hold yet. Three bounties each ask for kills of one
-monster: 300 for a monster up to level 40, 500 up to level 70 and 750 above that. The fourth asks for 15 elites of
+monster: 300 for a monster up to level 40, 500 up to level 70 and 750 above that. The fourth asks for 10 elites of
 another monster. Kills count from every character on your account, and a party member's kill counts for you too when
 you're on the same map.
 

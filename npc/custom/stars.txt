@@ -95,7 +95,9 @@ OnPCLoadMapEvent:
 	if (getd("@StarSeen_" + $@StarMaps$[.@i]))
 		end;
 	setd "@StarSeen_" + $@StarMaps$[.@i], 1;
-	dispbottom $@StarNames$[.@i] + ": " + callfunc("F_StarSummary", .@i) + ". @stars shows what's left.";
+	// The summary already says when the map is mastered, with nothing left to show.
+	dispbottom $@StarNames$[.@i] + ": " + callfunc("F_StarSummary", .@i) + "."
+		+ (callfunc("F_StarGot", .@i) == callfunc("F_StarAll", .@i) ? "" : " @stars shows what's left.");
 	end;
 
 // Logging back in moves each streak's last kill on by the time away, so the streaks pick up where they left off. A

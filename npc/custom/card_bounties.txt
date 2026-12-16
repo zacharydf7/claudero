@@ -1,7 +1,7 @@
 //===== Card bounties ========================================
 //= Weekly card bounties (#158), at every camp's Bounty Board beside the daily elite bounty (BountyBoard in
 //= act1_side.txt). Each week, from Monday 00:00 UTC, an account gets three bounties to kill a number of one
-//= monster and one bounty to kill 15 elites of another. The monsters are those of regular cards in the album's sets
+//= monster and one bounty to kill 10 elites of another. The monsters are those of regular cards in the album's sets
 //= the account has started (album_sets.txt's $@AlbMobOf), each card it hasn't registered three times as likely. A
 //= finished bounty pays at the board: its monster's card, a foil 10% of the time, or the elite card for the elite
 //= bounty, and Marks. One bounty a week can be swapped for a new one. Kills count from every character on the
@@ -21,7 +21,7 @@ OnInit:
 	$@CBElite = 3;	// the elite bounty's index; the ones before it are the kill bounties
 	setarray $@CBLevels, 40, 70;	// the monster levels up to which the kill bounties take $@CBKills[0] and [1]
 	setarray $@CBKills, 300, 500, 750;
-	$@CBEliteKills = 15;
+	$@CBEliteKills = 10;
 	$@CBEliteBoost = 100;
 	$@CBFoil = 10;	// the percent chance a kill bounty's card is its foil
 	setarray $@CBFoilOffset, 70000, 43000;	// what a foil adds to its card's ID (deploy/foils/build.py's FOIL)
