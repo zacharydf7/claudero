@@ -327,6 +327,7 @@ function	script	F_RecShow	{
 function	script	F_RecDaily	{
 	if (!#ExpInit || #ExpRecDay == gettime(DT_YYYYMMDD))
 		return;
+	freeloop(1);	// every region's maps, through F_ExpOpen and F_RecPlace, take more loop jumps than one run allows
 	callfunc "F_RecShow";
 	for (.@i = 0; .@i < 2; .@i++) {
 		if (#ExpRecMap$[.@i] != "") {
