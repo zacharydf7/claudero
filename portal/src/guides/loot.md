@@ -93,6 +93,22 @@ minions one and a half times, and each modifier past the first adds half again. 
 chances above instead. An elite always drops gear a tier higher, with at least one bonus per modifier, and its charms
 are a tier higher too. Possessed elites shed Wisps: kill every Wisp before the elite dies for one more piece of gear.
 
+The boosts below make elites spawn more often on the map you're on. They add up, and they count for everyone hunting
+there:
+
+- **Mastery IV** on a monster in the bestiary: +50% elites of that monster.
+- **A Devoted or Exalted area:** +100% elites there, or +200% where it's Exalted (see the
+  [Stars guide](/guide/stars)).
+- **A mastered map**, with every one of its stars: +50% elites there.
+- **Your weekly elite card bounty:** +100% elites of its monster while the bounty is open (see the
+  [Album guide](/guide/album)).
+- **The Guild Hall's Barracks:** +5% at every even level, up to +50% at level 20.
+- **An Elite Lure** from the Cash Shop: +100% elites on whatever map you're on, for 30 minutes.
+
+For example, on a Devoted map you've mastered, hunting a monster at Mastery IV, elites come 1.5% × (1 + 1 + 0.5 +
+0.5) = 4.5% of the time. When several players hunt the same map, the one whose boosts add up highest sets the
+chance.
+
 ## Raising your chances
 
 - **Item Find:** raises everything above except coins and supplies. It comes from gear bonuses, Rogue mastery, the

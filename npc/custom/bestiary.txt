@@ -8,13 +8,15 @@
 //=   its own drops
 //= - Mastery I to IV: every drop, card included, more of its own drops, more damage to it, less damage from it, more
 //=   experience from it, and Marks ($@BestDrop and the other arrays below). Each tier replaces the one before.
+//=   Mastery IV also makes it spawn as an elite more often while a character of the account is on its map ($@BestElite,
+//=   #162; mob_elite_rate in mob.cpp adds it to the other elite boosts).
 //= A monster counts as mastered from Mastery I. Milestones pay Marks: 50, 100 and 250 monsters discovered, and every
 //= monster of an act's area mastered. Every 50 monsters mastered give +1% damage against all monsters.
 //= An act area is Devoted for the account once every monster there but its bosses and rare spawns is at Mastery IV,
 //= and Exalted once its bosses and rare spawns are too, on areas that have any (#99, F_BestDevotion; #BestDevoted_<map>
 //= is 1 or 2). A Devoted area raises the hunting streak's cap there (stars.txt). While a character of the account is
-//= on its map, its elites come twice as often, three times with at least two modifiers where it's Exalted, and its
-//= rare spawns return in half the time (mob.cpp, with the rates in the battle config). An elite killed on an Exalted
+//= on its map, its elites come 100% more often, 200% with at least two modifiers where it's Exalted (added to the
+//= other elite boosts, #162), and its rare spawns return in half the time (mob.cpp, with the rates in the battle config). An elite killed on an Exalted
 //= map calls up, 1 time in $@BestEchoChance, an Echo of one of the area's bosses with half its drop chances
 //= (F_BestEcho).
 //=
@@ -34,11 +36,12 @@ OnInit:
 	setarray $@BestEventTier, 1, 2, 5, 10, 15, 25;
 	setarray $@BestTierName$, "", "Discovered", "Studied", "Mastery I", "Mastery II", "Mastery III", "Mastery IV";
 	// Each tier's bonuses against its monster in percent, indexed from 0 (undiscovered) and read by pc_bestiary_bonus:
-	// drop rate, damage to it, less damage from it and experience from it.
+	// drop rate, damage to it, less damage from it, experience from it and its elite spawns.
 	setarray $@BestDrop, 0, 0, 10, 20, 30, 40, 50;
 	setarray $@BestDamage, 0, 0, 0, 2, 3, 4, 5;
 	setarray $@BestDefense, 0, 0, 0, 2, 3, 4, 5;
 	setarray $@BestExp, 0, 0, 0, 3, 5, 7, 10;
+	setarray $@BestElite, 0, 0, 0, 0, 0, 0, 50;
 	setarray $@BestMarks, 0, 0, 0, 2, 3, 5, 10;		// paid on reaching each tier
 	setarray $@BestFoundAt, 50, 100, 250;
 	setarray $@BestFoundMarks, 25, 50, 100;
@@ -208,7 +211,10 @@ function	script	F_BestPerks	{
 	.@perks$ = "it drops its items " + $@BestDrop[.@t] + "% more often for you";
 	if ($@BestDamage[.@t])
 		.@perks$ = "+" + $@BestDrop[.@t] + "% to its drop rates, +" + $@BestDamage[.@t] + "% damage to it, -"
-			+ $@BestDefense[.@t] + "% damage from it and +" + $@BestExp[.@t] + "% experience from it";
+			+ $@BestDefense[.@t] + "% damage from it" + ($@BestElite[.@t] ? ", +" : " and +") + $@BestExp[.@t]
+			+ "% experience from it";
+	if ($@BestElite[.@t])
+		.@perks$ += " and +" + $@BestElite[.@t] + "% to its elite spawns";
 	return .@perks$;
 }
 

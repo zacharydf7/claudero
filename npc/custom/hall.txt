@@ -29,7 +29,7 @@ OnInit:
 	setarray .Stat$, "STR", "AGI", "VIT", "INT", "DEX", "LUK", "ATK", "MATK", "CRIT", "HIT", "REFINE", "FORGE",
 		"POTION", "REGEN", "BREW", "POISON", "BLEED", "CURSE", "STUN", "FREEZE", "STONE", "SILENCE", "SLEEP", "HP",
 		"MELEE", "RANGED", "MONSTER", "PD", "SPCOST", "CAST", "HEAL", "CARD", "WEIGHT", "FIND", "STEAL", "TAB",
-		"UNBREAKW", "UNBREAKA", "OVERFLOW";
+		"UNBREAKW", "UNBREAKA", "OVERFLOW", "ELITE";
 	setarray .Text$, "+# STR", "+# AGI", "+# VIT", "+# INT", "+# DEX", "+# LUK", "+#% ATK", "+#% MATK",
 		"+#% critical damage", "+# HIT", "+#% refine success", "+#% forging success", "+#% potion healing",
 		"+#% HP and SP regen", "+#% Prepare Potion success",
@@ -38,7 +38,8 @@ OnInit:
 		"+#% Max HP", "-#% melee damage taken", "-#% ranged damage taken", "-#% damage taken from monsters",
 		"+# Perfect Dodge", "-#% SP cost", "-#% cast time", "+#% heal power", "+#% card drop chance",
 		"+# weight limit", "+#% Item Find", "+#% Steal success", "+# storage tab(s)",
-		"Weapon can't break", "Armor can't break", "Supplies past level 20 pay out as shards";
+		"Weapon can't break", "Armor can't break", "Supplies past level 20 pay out as shards",
+		"+#% elite spawns where you hunt";
 	.Stats = getarraysize(.Stat$);
 	// .Level$[<building> * 20 + <level> - 1]: the level's bonuses, "<name> <amount>" separated by |.
 	setarray .Level$[0], "STR 1", "ATK 1", "REFINE 1", "DEX 1", "FORGE 2|CRIT 2", "ATK 1", "REFINE 1", "STR 1",
@@ -47,9 +48,11 @@ OnInit:
 	setarray .Level$[20], "POTION 3", "VIT 1", "BREW 1", "POTION 3", "REGEN 3|POISON 10", "INT 1", "BREW 1",
 		"POTION 3", "BLEED 10", "BREW 2|POTION 3|REGEN 3", "VIT 1", "CURSE 10", "BREW 1", "POTION 3", "INT 1|REGEN 3",
 		"POISON 10", "BREW 2", "POTION 3", "BLEED 10", "BREW 3|POTION 2|REGEN 3";
-	setarray .Level$[40], "VIT 1", "HP 1", "MELEE 1", "STUN 10", "PD 1|HP 1", "AGI 1", "RANGED 1", "FREEZE 10",
-		"HP 1", "MONSTER 1|PD 1|MELEE 1", "VIT 1", "STONE 10", "RANGED 1", "HP 1", "AGI 1|PD 1", "STUN 10",
-		"MELEE 1", "HP 1", "RANGED 1", "UNBREAKA 1|MONSTER 1|HP 1";
+	// The Barracks' elite spawns (#162): +5% at every even level, read by the map server through @HallElite.
+	setarray .Level$[40], "VIT 1", "HP 1|ELITE 5", "MELEE 1", "STUN 10|ELITE 5", "PD 1|HP 1", "AGI 1|ELITE 5",
+		"RANGED 1", "FREEZE 10|ELITE 5", "HP 1", "MONSTER 1|PD 1|MELEE 1|ELITE 5", "VIT 1", "STONE 10|ELITE 5",
+		"RANGED 1", "HP 1|ELITE 5", "AGI 1|PD 1", "STUN 10|ELITE 5", "MELEE 1", "HP 1|ELITE 5", "RANGED 1",
+		"UNBREAKA 1|MONSTER 1|HP 1|ELITE 5";
 	setarray .Level$[60], "INT 1", "MATK 1", "SPCOST 1", "HEAL 2", "CARD 5|DEX 1", "SILENCE 10", "CAST 1",
 		"MATK 1", "SLEEP 10", "CARD 5|SPCOST 1|HEAL 2", "INT 1", "CAST 1", "MATK 1", "SPCOST 1", "CARD 5|DEX 1",
 		"HEAL 2", "CAST 1", "SILENCE 10", "MATK 1", "CARD 5|SPCOST 2|CAST 1|HEAL 4";
@@ -145,10 +148,12 @@ OnPCStatCalcEvent:
 		for (.@s = 0; .@s < .Stats; .@s++)
 			.@t[.@s] += .Tot[.@at + .@s];
 	}
-	// The engine reads these when it rolls refining, forging and Prepare Potion (HALL_*_VAR in src/map/pc.hpp).
+	// The engine reads these when it rolls refining, forging, Prepare Potion and elite spawns (HALL_*_VAR in
+	// src/map/pc.hpp).
 	@HallRefine = .@t[10];
 	@HallForge = .@t[11];
 	@HallBrew = .@t[14];
+	@HallElite = .@t[39];
 	if (!getarraysize(.@t))
 		end;
 	setarray .@stat, bStr, bAgi, bVit, bInt, bDex, bLuk;

@@ -296,9 +296,10 @@ function bestiaryCard(journal: JournalData, record: JournalRecord) {
   for (const monster of bestiary.monsters) {
     counts[bestiaryTier(bestiary, monster, record.kills.get(monster.id) ?? 0).tier]++;
   }
-  const { drop, damage, defense, exp } = bestiary.bonuses;
+  const { drop, damage, defense, exp, elite } = bestiary.bonuses;
   const perks = (t: number) => [drop[t] ? `its drops +${drop[t]}%` : "", damage[t] ? `damage to it +${damage[t]}%` : "",
-    defense[t] ? `damage from it -${defense[t]}%` : "", exp[t] ? `EXP from it +${exp[t]}%` : ""].filter(Boolean);
+    defense[t] ? `damage from it -${defense[t]}%` : "", exp[t] ? `EXP from it +${exp[t]}%` : "",
+    elite[t] ? `its elite spawns +${elite[t]}%` : ""].filter(Boolean);
   const devoted = [...record.devoted.values()].filter((v) => v >= 1).length;
   const exalted = [...record.devoted.values()].filter((v) => v >= 2).length;
   return html`<section class="card"><h3>Bestiary</h3>
@@ -307,8 +308,8 @@ function bestiaryCard(journal: JournalData, record: JournalRecord) {
       <strong>${name}</strong>, ${count(counts[i + 1])} monster${counts[i + 1] === 1 ? "" : "s"}${perks(i + 1).length
         ? `: ${perks(i + 1).join(", ")}` : ""}</li>`)}
       <li${devoted ? "" : raw(' class="left"')}><strong>Devoted areas</strong>, ${devoted} (${exalted} Exalted): their
-        elites come twice as often, their rare spawns return in half the time, and hunting streaks there reach
-        +${stars.streakMaxDevoted}%</li></ul>
+        elites come 100% more often (200% in Exalted ones) on top of your other elite boosts, their rare spawns
+        return in half the time, and hunting streaks there reach +${stars.streakMaxDevoted}%</li></ul>
     <p><a href="/journal?tab=bestiary">See each monster in the Journal</a></p>
   </section>`;
 }

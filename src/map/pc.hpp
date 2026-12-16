@@ -64,11 +64,14 @@ class MapGuild;
 #define ATTENDANCE_DATE_VAR "#AttendanceDate"
 #define ATTENDANCE_COUNT_VAR "#AttendanceCounter"
 #define ACHIEVEMENTLEVEL "AchievementLevel"
-// The Guild Hall's refine, forging and Prepare Potion success bonuses in whole percent, set by npc/custom/hall.txt on
-// each stat recalculation
+// The Guild Hall's refine, forging and Prepare Potion success bonuses in whole percent, and the Barracks' elite spawn
+// boost (#162, mob_elite_rate in mob.cpp), set by npc/custom/hall.txt on each stat recalculation
 #define HALL_REFINE_VAR "@HallRefine"
 #define HALL_FORGE_VAR "@HallForge"
 #define HALL_BREW_VAR "@HallBrew"
+#define HALL_ELITE_VAR "@HallElite"
+// The Unix time a character's Elite Lure (#162, item 60009) runs out
+#define ELITE_LURE_VAR "EliteLure"
 // The base EXP a character has earned at Paragon, banked for the endgame's Paragon levels (ENDGAME.md, section 4)
 #define PARAGON_XP_VAR "ParagonXP"
 
@@ -1491,6 +1494,7 @@ enum e_bestiary_bonus : uint8 {
 	BESTIARY_DAMAGE,	///< More damage to it
 	BESTIARY_DEFENSE,	///< Less damage from it
 	BESTIARY_EXP,	///< More experience from it
+	BESTIARY_ELITE,	///< It spawns as an elite more often (#162)
 };
 
 int32 pc_bestiary_bonus(const map_session_data& sd, uint32 mob_id, e_bestiary_bonus bonus);

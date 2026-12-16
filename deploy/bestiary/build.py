@@ -139,7 +139,7 @@ def main():
         'eventTiers': table(script, 'BestEventTier'),
         # The script's name for tier 0 is empty.
         'tierNames': ['Undiscovered'] + texts(script, 'BestTierName')[1:],
-        'bonuses': {key.lower(): table(script, 'Best' + key) for key in ('Drop', 'Damage', 'Defense', 'Exp')},
+        'bonuses': {key.lower(): table(script, 'Best' + key) for key in ('Drop', 'Damage', 'Defense', 'Exp', 'Elite')},
         'foundAt': table(script, 'BestFoundAt'),
         'foundMarks': table(script, 'BestFoundMarks'),
         'monsters': [dict({'id': i, 'kind': kind(i), 'maps': list(dict.fromkeys(maps.get(i, [])))},

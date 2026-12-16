@@ -17,8 +17,9 @@ Each building has 20 levels, and every level adds a bonus for all of your charac
   break.
 - **Alchemy Lab:** VIT, INT, potion healing, HP and SP regen, Prepare Potion success, and resistance to poison,
   bleeding and curse.
-- **Barracks:** VIT, AGI, Max HP, Perfect Dodge, less damage from melee attacks, ranged attacks and monsters, and
-  resistance to stun, freeze and stone curse. At level 20, your armor can't break.
+- **Barracks:** VIT, AGI, Max HP, Perfect Dodge, less damage from melee attacks, ranged attacks and monsters,
+  resistance to stun, freeze and stone curse, and more elite spawns where you hunt. At level 20, your armor can't
+  break.
 - **Arcanum:** INT, DEX, MATK, heal power, card drop chance, lower SP cost and cast time, and resistance to silence and
   sleep.
 - **Storehouse:** LUK, weight limit, Item Find, Steal success, and an extra storage tab at levels 4, 10 and 16.

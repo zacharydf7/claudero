@@ -105,6 +105,17 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[60009] = {
+		unidentifiedDisplayName = "Elite Lure",
+		unidentifiedResourceName = "¸ÚÀïÀÌÁö··ÀÌ",
+		unidentifiedDescriptionName = { "A scent no strong monster can resist.", "For 30 minutes, elites spawn ^0000FF100%^000000 more often on whatever map you're on, for everyone hunting there. Using another starts the 30 minutes over, and the time runs while you're logged out.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Lure",
+		identifiedResourceName = "¸ÚÀïÀÌÁö··ÀÌ",
+		identifiedDescriptionName = { "A scent no strong monster can resist.", "For 30 minutes, elites spawn ^0000FF100%^000000 more often on whatever map you're on, for everyone hunting there. Using another starts the 30 minutes over, and the time runs while you're logged out.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[60181] = {
 		unidentifiedDisplayName = "Essence of Haste",
 		unidentifiedResourceName = "¸¶·ÂÀÇ´Ïºê",

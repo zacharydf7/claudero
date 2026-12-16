@@ -1876,6 +1876,22 @@ Body:
     Flags:
       DropEffect: PURPLE_PILLAR
 
+  # Elite Lure (#162), sold in the Cash Shop: for 30 minutes, elites spawn more often on the map its user is on
+  # (ELITE_LURE_VAR and mob_elite_rate in src/map/mob.cpp, $@EliteLureBoost in npc/custom/stars.txt). Its client name
+  # and sprite are in client-patch/SystemEN/itemInfo_C.lua.
+  - Id: 60009
+    AegisName: Elite_Lure
+    Name: Elite Lure
+    Type: Usable
+    Buy: 2
+    Weight: 10
+    Trade:
+      NoSell: true
+    Script: |
+      EliteLure = gettimetick(2) + 1800;
+      dispbottom "Elite Lure: +" + $@EliteLureBoost + "% elite spawns on whatever map you're on, for 30 minutes.";
+      specialeffect2 EF_BLOODDRAIN;
+
   # Health and Mana Potions, dropped by npc/custom/loot.txt in sizes that grow with the monster's level, in place of the
   # official potions (Blue Potions especially), so drops don't flood the market. NPCs pay little for them. Client names
   # and sprites are in client-patch/SystemEN/itemInfo_C.lua.

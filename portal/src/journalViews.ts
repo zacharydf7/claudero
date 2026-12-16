@@ -289,9 +289,10 @@ function monsterTile(bestiary: Bestiary, monster: BestiaryMonster, info: DbMonst
   const { tier, next } = bestiaryTier(bestiary, monster, kills);
   const name = info?.name ?? `Monster ${monster.id}`;
   const p = next === null ? 100 : percent(kills, next);
-  const { drop, damage, defense, exp } = bestiary.bonuses;
+  const { drop, damage, defense, exp, elite } = bestiary.bonuses;
   const bonuses = drop[tier] ? `+${drop[tier]}% drops` + (tier >= MASTERED_TIER
-    ? `, +${damage[tier]}% damage, -${defense[tier]}% damage taken, +${exp[tier]}% EXP` : "") : "";
+    ? `, +${damage[tier]}% damage, -${defense[tier]}% damage taken, +${exp[tier]}% EXP` : "")
+    + (elite[tier] ? `, +${elite[tier]}% elite spawns` : "") : "";
   return html`<li><a href="/database/monsters/${monster.id}"${tier ? "" : raw(' class="unseen"')}>
     <span class="ring" style="--p: ${p}; --ring: ${next === null ? "var(--gold)" : "var(--accent)"}"><span>${
       info?.picture ? html`<img src="/img/monster/${info.picture}.png" alt="" loading="lazy">` : ""}</span></span>

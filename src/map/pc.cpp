@@ -8552,7 +8552,7 @@ int32 pc_checkjoblevelup(map_session_data *sd)
 int32 pc_bestiary_bonus(const map_session_data& sd, uint32 mob_id, e_bestiary_bonus bonus)
 {
 	// The script's array for each bonus, by e_bestiary_bonus
-	static const char* arrays[] = { "$@BestDrop", "$@BestDamage", "$@BestDefense", "$@BestExp" };
+	static const char* arrays[] = { "$@BestDrop", "$@BestDamage", "$@BestDefense", "$@BestExp", "$@BestElite" };
 
 	int64 kills = pc_readaccountreg(&sd, reference_uid(add_str("#BestKill"), mob_id));
 

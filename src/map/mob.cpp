@@ -1081,6 +1081,58 @@ static int32 mob_map_devotion(int16 m)
 	return devotion;
 }
 
+/// The percent of elite_chance a monster from the map's spawn list rolls at (#162). Each character on the map brings
+/// 100 plus its account's boosts, added up: its Devoted or Exalted mark for the area (devoted_elite_rate or
+/// exalted_elite_rate, less 100), the monster's bestiary tier ($@BestElite), the map's mastery in Map Stars
+/// ($@StarEliteBoost, once the mastery has paid out: the $@StarPaid bit, which stays if a rebuilt stars_maps.txt gives
+/// the map another star), an open weekly elite card bounty on the monster ($@CBEliteBoost), the Guild Hall's Barracks
+/// (HALL_ELITE_VAR) and an Elite Lure in use (ELITE_LURE_VAR, $@EliteLureBoost). The best character's total counts.
+static int32 mob_elite_rate(const mob_data& md)
+{
+	const struct map_data* mapdata = map_getmapdata(md.m);
+
+	if (mapdata == nullptr || mapdata->users == 0)
+		return 100;
+
+	const std::string name = mapdata->name;
+	const int32 devoted_reg = add_str(("#BestDevoted_" + name).c_str());
+	const int32 stars_reg = add_str(("#StarGot_" + name).c_str());
+	const int64 star_paid = mapreg_readreg(add_str("$@StarPaid"));
+	const int64 star_boost = mapreg_readreg(add_str("$@StarEliteBoost"));
+	const uint32 bounty = static_cast<uint32>(mapreg_readreg(add_str("$@CBElite")));
+	const int64 bounty_boost = mapreg_readreg(add_str("$@CBEliteBoost"));
+	const int64 lure_boost = mapreg_readreg(add_str("$@EliteLureBoost"));
+	const int64 now = static_cast<int64>(time(nullptr));
+	const int64 week = (now + 3 * 86400) / 604800;	// F_CardBountyWeek: weeks start on Monday at 00:00 UTC
+	int64 rate = 100;
+	s_mapiterator* iter = mapit_getallusers();
+
+	for (map_session_data* sd = (map_session_data*)mapit_first(iter); mapit_exists(iter);
+		sd = (map_session_data*)mapit_next(iter)) {
+		if (sd->m != md.m)
+			continue;
+
+		const int64 mark = pc_readaccountreg(sd, devoted_reg);
+		int64 boost = (mark == 2 ? battle_config.exalted_elite_rate : mark == 1 ? battle_config.devoted_elite_rate
+			: 100) - 100;
+
+		boost += pc_bestiary_bonus(*sd, md.mob_id, BESTIARY_ELITE);
+		if (pc_readaccountreg(sd, stars_reg) & star_paid)
+			boost += star_boost;
+		if (pc_readaccountreg(sd, add_str("#CBWeek")) == week
+			&& pc_readaccountreg(sd, reference_uid(add_str("#CBMob"), bounty)) == md.mob_id
+			&& pc_readaccountreg(sd, reference_uid(add_str("#CBKills"), bounty))
+				< pc_readaccountreg(sd, reference_uid(add_str("#CBNeed"), bounty)))
+			boost += bounty_boost;
+		boost += pc_readreg2(sd, HALL_ELITE_VAR);
+		if (pc_readglobalreg(sd, add_str(ELITE_LURE_VAR)) > now)
+			boost += lure_boost;
+		rate = std::max<int64>(rate, 100 + boost);
+	}
+	mapit_free(iter);
+	return static_cast<int32>(rate);
+}
+
 /*==========================================
  * spawn timing calculation
  *------------------------------------------*/
@@ -1177,10 +1229,9 @@ static void mob_roll_elite(mob_data& md)
 	if (md.spawn->state.boss || md.db->get_bosstype() != BOSSTYPE_NONE || md.db->base_exp == 0)
 		return;
 
-	// More elites, and Exalted ones with more modifiers, while an account that made the area Devoted is there (#99)
+	// More elites while boosted accounts are on the map (#99, #162), and Exalted ones with more modifiers
 	const int32 devotion = mob_map_devotion(md.m);
-	const int32 rate = devotion == 2 ? battle_config.exalted_elite_rate : devotion == 1 ? battle_config.devoted_elite_rate
-		: 100;
+	const int32 rate = mob_elite_rate(md);
 	const int32 least_mods = devotion == 2 ? battle_config.exalted_elite_modifiers : 1;
 
 	if (!rnd_chance(battle_config.elite_chance * rate / 100, 10000))

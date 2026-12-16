@@ -70,6 +70,8 @@ The Database page of any item the Cash Shop sells shows its price.
 - **Battle Manual:** 20 Marks. Experience +50% for 30 minutes.
 - **JOB Battle Manual:** 15 Marks. Job experience +50% for 30 minutes.
 - **Bubble Gum:** 25 Marks. Item drops +100% for 30 minutes.
+- **Elite Lure:** 25 Marks. Elite spawns +100% on whatever map you're on for 30 minutes, for everyone there (see the
+  [Loot guide](/guide/loot)).
 - **Gym Pass:** 30 Marks. Ripped Cabus in Payon trades each one for +200 weight limit, up to 10 passes, and takes them
   from your Kafra storage too.
 - **Steamed Tongue:** 8 Marks. STR +10 for 30 minutes.

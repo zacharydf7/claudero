@@ -6,8 +6,9 @@
 //=   Bestiary      50 bestiary kills (bestiary.txt) of every normal monster that spawns on the map
 //=   Conqueror     kill each of the map's bosses once, on maps that have one
 //= Each star raises every drop on its map by 4%, cards included (Conqueror 8%), and mastering the map (every star it
-//= has) adds 10% more. Mastering a map gives 1,000 Legacy XP (2,000 with a Conqueror star), and mastering every map of
-//= an act (or Lutie) gives 5,000 and 2% more on all of them.
+//= has) adds 10% more, and makes its elites come $@StarEliteBoost percent more often while a character of the account
+//= is there (#162, mob_elite_rate in mob.cpp, which goes by the $@StarPaid bit below). Mastering a map gives 1,000 Legacy XP (2,000 with a Conqueror star),
+//= and mastering every map of an act (or Lutie) gives 5,000 and 2% more on all of them.
 //= Hunting streak: every 50 kills on one star map add 1% to its drops, up to 15% at 750. Each character keeps a streak
 //= on up to 5 maps at once (#102), each for an hour after its last kill there: StreakMap$, StreakKills and StreakLast
 //= (the time of that kill) hold them, by slot. A kill on a new map takes a free slot, else the one hunted longest ago.
@@ -38,6 +39,9 @@ OnInit:
 	$@StarElites = 10;		// elite kills for the Elite Slayer star
 	$@StarBestiary = 50;	// bestiary kills of each monster for the Bestiary star
 	$@StarPaid = 1 << 5;	// in #StarGot_<map>, past the stars' bits: the map's mastery has paid out
+	// Percent more elites on a mastered map, and on the map an Elite Lure's (item 60009) user is on (#162)
+	$@StarEliteBoost = 50;
+	$@EliteLureBoost = 100;
 	setarray $@StarKey[1], 60022, 60023, 60024;			// Bronze, Silver and Gold Keys
 	setarray $@StarKeyLevel[1], 1, 40, 70;				// the lowest monster level that drops each
 	setarray $@StarKeyChance[1], 300, 150, 50;			// out of 100000, before Item Find

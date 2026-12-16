@@ -14,9 +14,9 @@ Every act area has stars to earn, counted for the whole account:
 - **Conqueror:** kill each of the map's bosses once, on maps that have one.
 
 Each star raises every drop on its map by 4%, and the Conqueror star by 8%. Earning every star on a map masters it,
-for 10% more there and 1,000 Legacy XP (2,000 on a map with a Conqueror star). Mastering every map of an act adds 2%
-on all of them and 5,000 Legacy XP. Lutie's maps have stars too while Christmas runs, and count as a region of their
-own.
+for 10% more drops there, 50% more elite spawns and 1,000 Legacy XP (2,000 on a map with a Conqueror star). Mastering
+every map of an act adds 2% on all of them and 5,000 Legacy XP. Lutie's maps have stars too while Christmas runs, and
+count as a region of their own.
 
 `@stars` shows the stars of the map you're on, and the Star Atlas in the Guild Hall shows every map's. `@drops` lists
 everything that raises your drops where you stand.
@@ -55,7 +55,7 @@ map. Talk to the Bestiary Keeper in any act's camp, or type `@bestiary` from any
   the time, the items it drops more than 1% of the time and +10% to its drops.
 - **Mastery I to IV** (100, 250, 500 and 1,000 kills): every drop, cards included, plus bonuses against it that grow
   with each tier: +20% to +50% to its drops, +2% to +5% damage to it, -2% to -5% damage from it and +3% to +10% EXP
-  from it.
+  from it. Mastery IV also makes it spawn as an elite 50% more often while you're on its map.
 
 Bosses and rare spawns need fewer kills for the same tiers: 1, 3, 10, 25, 50 and 100. Event bosses, such as the Blizzard
 Knight and Krampus in the [Christmas event](/guide/christmas), only visit for a few weeks and need fewer still: 1, 2,
@@ -75,11 +75,11 @@ An act area is Devoted for your account once every monster there other than its 
 IV, and Exalted once its bosses and rare spawns do too. An area with no bosses or rare spawns can't be Exalted. While
 one of your characters is on a Devoted map:
 
-- Elites come twice as often.
+- Elites come 100% more often, on top of your other elite boosts (see the [Loot guide](/guide/loot)).
 - Rare spawns come back in half the time.
 - Its hunting streak goes up to 25%.
 
-On an Exalted map, elites come three times as often, each with at least two modifiers, and 1 elite in 100 calls up an
+On an Exalted map, elites come 200% more often instead, each with at least two modifiers, and 1 elite in 100 calls up an
 Echo of one of the area's bosses (or a rare spawn where it has no boss), with half that monster's drop chances.
 
 Once you're signed in, the site's [Journal](/journal) shows your bestiary, your map stars and the hunting streaks your

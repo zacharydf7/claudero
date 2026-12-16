@@ -115,3 +115,6 @@ you're on the same map.
 Each finished bounty pays at any Bounty Board: its monster's card, a foil 10% of the time, or the elite card for the
 elite bounty, plus 5 Marks. Once a week you can swap one bounty for a new one, and a bounty you finish but don't
 collect by Monday is paid the next time you visit a board.
+
+While your elite bounty is open, its monster spawns as an elite 100% more often on any map you're on (see the
+[Loot guide](/guide/loot)).

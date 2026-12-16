@@ -23,8 +23,8 @@ export interface Bestiary {
   /** Each tier's name, Undiscovered first. */
   tierNames: string[];
   /** Each tier's bonuses against its monster, in percent: more of its drops, more damage to it, less from it, more
-   * EXP. */
-  bonuses: { drop: number[]; damage: number[]; defense: number[]; exp: number[] };
+   * EXP, more elite spawns. */
+  bonuses: { drop: number[]; damage: number[]; defense: number[]; exp: number[]; elite: number[] };
   /** Monsters discovered for each milestone, and the Marks each pays. */
   foundAt: number[];
   foundMarks: number[];

@@ -9,7 +9,9 @@
 //=
 //= Account variables: #CBWeek, the week the bounties are for (F_CardBountyWeek); #CBMob, #CBCard, #CBNeed and
 //= #CBKills, each bounty's monster, card, kills needed and kills so far (the elite bounty last, at $@CBElite); #CBPaid,
-//= a bit for each bounty paid; and #CBSwap, 1 once this week's swap is used.
+//= a bit for each bounty paid; and #CBSwap, 1 once this week's swap is used. While the elite bounty is open, its
+//= monster spawns as an elite $@CBEliteBoost percent more often where a character of the account is (#162,
+//= mob_elite_rate in mob.cpp).
 //============================================================
 
 -	script	CardBounties	-1,{
@@ -20,6 +22,7 @@ OnInit:
 	setarray $@CBLevels, 40, 70;	// the monster levels up to which the kill bounties take $@CBKills[0] and [1]
 	setarray $@CBKills, 300, 500, 750;
 	$@CBEliteKills = 15;
+	$@CBEliteBoost = 100;
 	$@CBFoil = 10;	// the percent chance a kill bounty's card is its foil
 	setarray $@CBFoilOffset, 70000, 43000;	// what a foil adds to its card's ID (deploy/foils/build.py's FOIL)
 	$@CBMarks = 5;

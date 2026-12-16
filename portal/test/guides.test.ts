@@ -55,6 +55,12 @@ test("hallGuide_ShouldMatchTheGamesHall_WhenGivenItsHallData", () => {
   assert.match(text, new RegExp(`storage tab at levels ${tabs.slice(0, -1).join(", ")} and ${tabs.at(-1)}\\.`));
   assert.match(text, /Every five trophies/);
   assert.equal(data.trophyStep, 5);
+  const elite = data.bonuses.findIndex((bonus) => bonus.includes("elite spawns"));
+  const barracks = data.levels[data.names.indexOf("Barracks")].map((level) => level.find(([bonus]) => bonus === elite));
+  const step = barracks[1]![1];
+  assert.ok(barracks.every((found, i) => (i % 2 ? found?.[1] === step : !found)));
+  const loot = readFileSync(new URL("../src/guides/loot.md", import.meta.url), "utf8").replace(/\s+/g, " ");
+  assert.ok(loot.includes(`+${step}% at every even level, up to +${step * MAX_LEVEL / 2}% at level ${MAX_LEVEL}`));
 });
 
 test("venturesGuide_ShouldListEveryActVentureAsTheGameDoes_WhenGivenItsAdventureData", () => {
@@ -129,7 +135,7 @@ test("starsGuide_ShouldMatchTheGamesStarsAndBestiary_WhenGivenItsJournalData", (
   assert.ok(text.includes(`reach ${stars.bestiary} bestiary kills`));
   assert.ok(text.includes(`every drop on its map by ${stars.drop}%, and the Conqueror star by `
     + `${stars.drop + stars.conquerorDrop}%`));
-  assert.ok(text.includes(`for ${stars.masteredDrop}% more there`));
+  assert.ok(text.includes(`for ${stars.masteredDrop}% more drops there`));
   assert.ok(text.includes(`adds ${stars.regionDrop}% on all`));
   assert.ok(text.includes(`Every ${stars.streakStep} kills on one star map add 1% to its drops, up to `
     + `${stars.streakMax}% at ${kills(stars.streakStep * stars.streakMax)} kills (${stars.streakMaxDevoted}%`));
@@ -138,8 +144,9 @@ test("starsGuide_ShouldMatchTheGamesStarsAndBestiary_WhenGivenItsJournalData", (
   assert.ok(text.includes(`**Mastery I to IV** (${list(bestiary.tiers.slice(2).map(kills))} kills)`));
   assert.ok(text.includes(`same tiers: ${list(bestiary.bossTiers)}.`));
   assert.ok(text.includes(`need fewer still: ${list(bestiary.eventTiers)}.`));
-  const { drop, damage, defense, exp } = bestiary.bonuses;
+  const { drop, damage, defense, exp, elite } = bestiary.bonuses;
   assert.ok(text.includes(`and +${drop[2]}% to its drops`));
+  assert.ok(text.includes(`Mastery IV also makes it spawn as an elite ${elite[6]}% more often`));
   assert.ok(text.includes(`+${drop[3]}% to +${drop[6]}% to its drops, +${damage[3]}% to +${damage[6]}% damage to it, `
     + `-${defense[3]}% to -${defense[6]}% damage from it and +${exp[3]}% to +${exp[6]}% EXP`));
   const found = bestiary.foundMarks.map((marks, i) => `${marks}${i ? "" : " Marks"} at ${bestiary.foundAt[i]}`);
