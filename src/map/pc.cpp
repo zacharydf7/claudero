@@ -6265,9 +6265,11 @@ bool pc_dropitem(map_session_data *sd,int32 n,int32 amount)
  * Attempt to pick up an item.
  * @param sd
  * @param fitem Item that will be picked
+ * @param picker Custom: the player's homunculus when it picks the item up for them (pc_homforage), which keeps the
+ * player attacking and shows the homunculus picking it up; nullptr when the player does
  * @return False = fail; True = success
  *------------------------------------------*/
-bool pc_takeitem(map_session_data *sd,flooritem_data *fitem, bool any_distance)
+bool pc_takeitem(map_session_data *sd,flooritem_data *fitem, bool any_distance, block_list *picker)
 {
 	int32 flag = 0;
 	t_tick tick = gettick();
@@ -6335,8 +6337,9 @@ bool pc_takeitem(map_session_data *sd,flooritem_data *fitem, bool any_distance)
 	}
 
 	//Display pickup animation.
-	unit_stop_attack( sd );
-	clif_takeitem(*sd, *fitem);
+	if (picker == nullptr)
+		unit_stop_attack( sd );
+	clif_takeitem(picker != nullptr ? *picker : *sd, *fitem);
 
 	if (fitem->mob_id &&
 		(itemdb_search(fitem->item.nameid))->flag.broadcast &&
@@ -6388,6 +6391,41 @@ void pc_takeitem_area(map_session_data *sd, int16 m, int16 x, int16 y)
 
 	if (range > 0 && pc_readglobalreg(sd, add_str("AreaLootOff")) == 0)
 		map_foreachinallarea(pc_takeitem_area_sub, m, x - range, y - range, x + range, y + range, BL_ITEM, sd);
+}
+
+static int32 pc_homforage_sub(block_list *bl, va_list ap)
+{
+	map_session_data *sd = va_arg(ap, map_session_data *);
+	flooritem_data *fitem = reinterpret_cast<flooritem_data *>(bl);
+	t_itemid nameid = fitem->item.nameid;
+	char fits = pc_checkadditem(sd, nameid, fitem->item.amount);
+
+	// Only monster drops: an item a player dropped stays where they left it.
+	if (fitem->mob_id == 0)
+		return 0;
+	// Leave what doesn't fit on the floor without a word, as pc_takeitem would tell the player every time, and stop
+	// short of 90% weight, where the player can no longer attack.
+	if (fits == CHKADDITEM_OVERAMOUNT || (fits == CHKADDITEM_NEW && pc_inventoryblank(sd) == 0)
+		|| (sd->weight + itemdb_search(nameid)->weight * fitem->item.amount) * 10 >= sd->max_weight * 9)
+		return 0;
+	pc_takeitem(sd, fitem, true, sd->hd);
+	return 0;
+}
+
+/*==========================================
+ * Custom: the player's homunculus picks up the monster drops within range cells of it that the player may take, for
+ * the player, like area loot (homforage in script.cpp, for the Forager's Harness). Drops that don't fit in the bag or
+ * would bring it to 90% weight stay on the floor, and so does everything for players who turned area loot off with
+ * @arealoot.
+ *------------------------------------------*/
+void pc_homforage(map_session_data &sd, int32 range)
+{
+	homun_data *hd = sd.hd;
+
+	if (!hom_is_active(hd) || range <= 0 || pc_readglobalreg(&sd, add_str("AreaLootOff")) != 0)
+		return;
+	map_foreachinallarea(pc_homforage_sub, hd->m, hd->x - range, hd->y - range, hd->x + range, hd->y + range, BL_ITEM,
+		&sd);
 }
 
 /*==========================================

@@ -12038,6 +12038,47 @@ Body:
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61501
+    AegisName: Foragers_Harness
+    Name: Forager's Harness
+    Type: Armor
+    Buy: 20
+    Weight: 200
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 30
+    Jobs:
+      Alchemist: true
+    Defense: 4
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAddMaxWeight,5000;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61502
+    AegisName: Bondkeepers_Locket
+    Name: Bondkeeper's Locket
+    Type: Armor
+    Weight: 100
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 45
+    Jobs:
+      Alchemist: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,3; bonus bVit,3;
+      bonus bSPrecovRate,10;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61141
     AegisName: Fleecers_Ring
     Name: Fleecer's Ring
@@ -36420,6 +36461,73 @@ Body:
     Script: |
       autobonus3 "{}",1000,1,"AM_POTIONPITCHER","{ callfunc \"F_UniqueEvent\",61140; }";
       bonus bAtkRate,11;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 685011
+    AegisName: Foragers_Harness_S1
+    Original: Foragers_Harness
+    Name: Forager's Harness
+    Type: Armor
+    Buy: 20
+    Weight: 200
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 30
+    Jobs:
+      Alchemist: true
+    Defense: 4
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAddMaxWeight,5000;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 685012
+    AegisName: Foragers_Harness_S2
+    Original: Foragers_Harness
+    Name: Forager's Harness
+    Type: Armor
+    Buy: 20
+    Weight: 200
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 30
+    Jobs:
+      Alchemist: true
+    Defense: 4
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAddMaxWeight,5000;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 685022
+    AegisName: Bondkeepers_Locket_S2
+    Original: Bondkeepers_Locket
+    Name: Bondkeeper's Locket
+    Type: Armor
+    Weight: 100
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 45
+    Jobs:
+      Alchemist: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,3; bonus bVit,3;
+      bonus bSPrecovRate,10;
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -71401,6 +71509,76 @@ Body:
     Script: |
       autobonus3 "{}",1000,1,"AM_POTIONPITCHER","{ callfunc \"F_UniqueEvent\",61140; }";
       bonus bAtkRate,11;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 615011
+    AegisName: Foragers_Harness_S1_Old
+    AliasName: Foragers_Harness_S1
+    Original: Foragers_Harness
+    Name: Forager's Harness
+    Type: Armor
+    Buy: 20
+    Weight: 200
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 30
+    Jobs:
+      Alchemist: true
+    Defense: 4
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAddMaxWeight,5000;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 615012
+    AegisName: Foragers_Harness_S2_Old
+    AliasName: Foragers_Harness_S2
+    Original: Foragers_Harness
+    Name: Forager's Harness
+    Type: Armor
+    Buy: 20
+    Weight: 200
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 30
+    Jobs:
+      Alchemist: true
+    Defense: 4
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAddMaxWeight,5000;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 615022
+    AegisName: Bondkeepers_Locket_S2_Old
+    AliasName: Bondkeepers_Locket_S2
+    Original: Bondkeepers_Locket
+    Name: Bondkeeper's Locket
+    Type: Armor
+    Weight: 100
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 45
+    Jobs:
+      Alchemist: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,3; bonus bVit,3;
+      bonus bSPrecovRate,10;
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";

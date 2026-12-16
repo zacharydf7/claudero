@@ -1988,6 +1988,28 @@ tbl_custom = {
 		ClassNum = 6,
 		costume = false
 	},
+	[61501] = {
+		unidentifiedDisplayName = "Unique Garment",
+		unidentifiedResourceName = "후드",
+		unidentifiedDescriptionName = { "An unidentified ^1E64D2Tier 2 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Forager's Harness",
+		identifiedResourceName = "턱받침",
+		identifiedDescriptionName = { "^1E64D2Tier 2 Veteran Unique^000000", "Straps, pouches and a little bell, sized for something not quite an animal.", "^C47A00Weight limit +500^000000", "^C47A00Your homunculus forages: every 2 seconds it picks up the monster drops within 3 cells of it that you're allowed to loot. Turning area loot off with @arealoot stops it too^000000", "^C47A00Outside towns, when your bag is 80% full by weight, your homunculus takes a load to storage following your Quick Stash rules, at most once a minute^000000", "^C47A00Your homunculus gets hungry half as fast and never starves^000000", "^C47A00Your homunculus's loyalty gains are doubled^000000", "^C47A00VIT +7~14^000000", "^C47A00Max HP +7~14%^000000", "^C47A00FLEE +15~30^000000", "Class:^6666CC Garment^000000", "Defense:^0000FF 4^000000", "Weight:^009900 20^000000", "Level Requirement:^009900 30^000000", "Jobs:^6666CC Alchemist^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61502] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "링",
+		unidentifiedDescriptionName = { "An unidentified ^8A2BC2Tier 3 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Bondkeeper's Locket",
+		identifiedResourceName = "신기한팬던트",
+		identifiedDescriptionName = { "^8A2BC2Tier 3 Heroic Unique^000000", "Two portraits inside: you, and what you made.", "^C47A00INT +3, VIT +3^000000", "^C47A00SP recovery +10%^000000", "^C47A00Bond: while your homunculus is within 9 cells of you, it gets ATK and MATK +15% and DEF +10% (+25% and +15% once it's Loyal)^000000", "^C47A00Lif casts Healing Hands on you when your HP falls below 40%, at most once every 10 seconds^000000", "^C47A00Amistr keeps Bulwark up on itself and you, at no SP cost, and doubles the Bond's DEF bonus^000000", "^C47A00Filir casts Moonlight on the monster it's fighting every 8 seconds, and Vanilmirth casts Caprice every 6^000000", "^C47A00Each casts at the level it has learned. Healing Hands, Moonlight and Caprice cost their usual SP, and Healing Hands still uses a Condensed Red Potion^000000", "^C47A00Kills have a 10% chance to restore 25% of your homunculus's HP and SP^000000", "^C47A00INT +9~18^000000", "^C47A00VIT +9~18^000000", "^C47A00Max SP +100~200^000000", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 45^000000", "Jobs:^6666CC Alchemist^000000" },
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
 	[61141] = {
 		unidentifiedDisplayName = "Unique Accessory",
 		unidentifiedResourceName = "링",
@@ -13702,6 +13724,39 @@ tbl_custom = {
 		identifiedDescriptionName = { "^1E64D2Tier 2 Veteran Unique^000000", "Something always sprouts where it lands.", "^C47A00Kills have a 20% chance to sprout a plant that fights for you for 30 seconds (up to 4): a Mandragora, a Flora or a Geographer as you level^000000", "^C47A00Aid Potion splashes, also restoring 5% of Max HP to you and your party nearby^000000", "^C47A00ATK +11%^000000", "^C47A00STR +7~14^000000", "^C47A00INT +7~14^000000", "^C47A00Natural HP recovery +30~60%^000000", "Class:^6666CC One-Handed Axe^000000", "Attack:^CC0000 115^000000", "Weight:^009900 80^000000", "Weapon Level:^009900 2^000000", "Level Requirement:^009900 40^000000", "Jobs:^6666CC Novice, Swordman, Merchant and Thief Classes^000000" },
 		slotCount = 4,
 		ClassNum = 6,
+		costume = false
+	},
+	[685011] = {
+		unidentifiedDisplayName = "Unique Garment",
+		unidentifiedResourceName = "후드",
+		unidentifiedDescriptionName = { "An unidentified ^1E64D2Tier 2 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Forager's Harness",
+		identifiedResourceName = "턱받침",
+		identifiedDescriptionName = { "^1E64D2Tier 2 Veteran Unique^000000", "Straps, pouches and a little bell, sized for something not quite an animal.", "^C47A00Weight limit +500^000000", "^C47A00Your homunculus forages: every 2 seconds it picks up the monster drops within 3 cells of it that you're allowed to loot. Turning area loot off with @arealoot stops it too^000000", "^C47A00Outside towns, when your bag is 80% full by weight, your homunculus takes a load to storage following your Quick Stash rules, at most once a minute^000000", "^C47A00Your homunculus gets hungry half as fast and never starves^000000", "^C47A00Your homunculus's loyalty gains are doubled^000000", "^C47A00VIT +7~14^000000", "^C47A00Max HP +7~14%^000000", "^C47A00FLEE +15~30^000000", "Class:^6666CC Garment^000000", "Defense:^0000FF 4^000000", "Weight:^009900 20^000000", "Level Requirement:^009900 30^000000", "Jobs:^6666CC Alchemist^000000" },
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[685012] = {
+		unidentifiedDisplayName = "Unique Garment",
+		unidentifiedResourceName = "후드",
+		unidentifiedDescriptionName = { "An unidentified ^1E64D2Tier 2 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Forager's Harness",
+		identifiedResourceName = "턱받침",
+		identifiedDescriptionName = { "^1E64D2Tier 2 Veteran Unique^000000", "Straps, pouches and a little bell, sized for something not quite an animal.", "^C47A00Weight limit +500^000000", "^C47A00Your homunculus forages: every 2 seconds it picks up the monster drops within 3 cells of it that you're allowed to loot. Turning area loot off with @arealoot stops it too^000000", "^C47A00Outside towns, when your bag is 80% full by weight, your homunculus takes a load to storage following your Quick Stash rules, at most once a minute^000000", "^C47A00Your homunculus gets hungry half as fast and never starves^000000", "^C47A00Your homunculus's loyalty gains are doubled^000000", "^C47A00VIT +7~14^000000", "^C47A00Max HP +7~14%^000000", "^C47A00FLEE +15~30^000000", "Class:^6666CC Garment^000000", "Defense:^0000FF 4^000000", "Weight:^009900 20^000000", "Level Requirement:^009900 30^000000", "Jobs:^6666CC Alchemist^000000" },
+		slotCount = 2,
+		ClassNum = 0,
+		costume = false
+	},
+	[685022] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "링",
+		unidentifiedDescriptionName = { "An unidentified ^8A2BC2Tier 3 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Bondkeeper's Locket",
+		identifiedResourceName = "신기한팬던트",
+		identifiedDescriptionName = { "^8A2BC2Tier 3 Heroic Unique^000000", "Two portraits inside: you, and what you made.", "^C47A00INT +3, VIT +3^000000", "^C47A00SP recovery +10%^000000", "^C47A00Bond: while your homunculus is within 9 cells of you, it gets ATK and MATK +15% and DEF +10% (+25% and +15% once it's Loyal)^000000", "^C47A00Lif casts Healing Hands on you when your HP falls below 40%, at most once every 10 seconds^000000", "^C47A00Amistr keeps Bulwark up on itself and you, at no SP cost, and doubles the Bond's DEF bonus^000000", "^C47A00Filir casts Moonlight on the monster it's fighting every 8 seconds, and Vanilmirth casts Caprice every 6^000000", "^C47A00Each casts at the level it has learned. Healing Hands, Moonlight and Caprice cost their usual SP, and Healing Hands still uses a Condensed Red Potion^000000", "^C47A00Kills have a 10% chance to restore 25% of your homunculus's HP and SP^000000", "^C47A00INT +9~18^000000", "^C47A00VIT +9~18^000000", "^C47A00Max SP +100~200^000000", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 45^000000", "Jobs:^6666CC Alchemist^000000" },
+		slotCount = 2,
+		ClassNum = 0,
 		costume = false
 	},
 	[681411] = {

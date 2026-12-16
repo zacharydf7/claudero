@@ -19,7 +19,8 @@ Each Unique has:
 - exclusive: True for one that drops only from the monsters that list it (db/import/mob_db.yml or a script), never at
   random, from the Cash Shop or the Gambler, or as a quest reward;
 - look: an official item whose look (sprite and icon) it takes in place of its base's;
-- stats: item_db fields that replace its base's, such as {'Attack': 55}.
+- stats: item_db fields that replace its base's, such as {'Attack': 55};
+- jobs: None for its base's jobs, or a key of build.py's JOBS, such as 'alchemist' for Alchemists only.
 """
 from dataclasses import dataclass, field
 
@@ -40,6 +41,7 @@ class Unique:
     exclusive: bool = False
     look: int = 0
     stats: dict = field(default_factory=dict)
+    jobs: str = None
 
 
 def lv(skill, least=1):
@@ -490,6 +492,128 @@ for (.@i = 0; .@i < .@n; .@i++)
 	percentheal 5, 0, .@ally[.@i];''',
         kill='if (rand(100) < 20)\n\tcallfunc "F_UniqueSummon", "@sprouts", 4,\n\t\t'
              'BaseLevel < 45 ? 1020 : (BaseLevel < 65 ? 1118 : 1368), 30000;'),
+    # Uniques.txt's OnRollEquipped starts their loops.
+    Unique(61501, "Forager's Harness", 2550, 30, ['AM_CALLHOMUN'],
+           'Straps, pouches and a little bell, sized for something not quite an animal.', [
+        ('Weight limit +500', 'bonus bAddMaxWeight,5000;'),
+        ('Your homunculus forages: every 2 seconds it picks up the monster drops within 3 cells of it that you\'re '
+         'allowed to loot. Turning area loot off with @arealoot stops it too', None),
+        ('Outside towns, when your bag is 80% full by weight, your homunculus takes a load to storage following your '
+         'Quick Stash rules, at most once a minute', None),
+        ('Your homunculus gets hungry half as fast and never starves', None),
+        ("Your homunculus's loyalty gains are doubled", None),
+    ], [(5, 7, 14), (9, 7, 14), (22, 15, 30)], jobs='alchemist',
+        labels='''// Forager's Harness: every 2 seconds the wearer's homunculus picks up loot near it and, when the bag gets heavy
+// outside towns, takes it to storage. Its hunger falls half as fast and never to starving, and its loyalty gains
+// count twice.
+OnForage:
+	@forage = 0;
+	if (!isequipped(61501)) {
+		@foragehom = 0;
+		end;
+	}
+	@forage = 1;
+	addtimer 2000, "Uniques::OnForage";
+	// Nothing happens while the homunculus rests, when the engine's hunger stops too.
+	if (!homactive() || isdead())
+		end;
+	.@hom = gethominfo(0);
+	// Each gain since the last check is added again. addhomintimacy multiplies by homunculus_friendly_rate, so the
+	// gain is divided by it first.
+	.@loyalty = gethominfo(3);
+	if (@foragehom == .@hom && .@loyalty > @forageloyalty) {
+		addhomintimacy (.@loyalty - @forageloyalty) * 100 / getbattleflag("homunculus_friendly_rate");
+		.@loyalty = gethominfo(3);
+	}
+	@foragehom = .@hom;
+	@forageloyalty = .@loyalty;
+	// The engine takes 1 hunger a minute, and this gives 1 back every 2 minutes. Starving starts at 10.
+	.@hunger = gethominfo(4);
+	if (gettimetick(2) >= @foragefed) {
+		@foragefed = gettimetick(2) + 120;
+		.@hunger++;
+	}
+	.@hunger = max(11, min(.@hunger, 100));
+	if (.@hunger != gethominfo(4))
+		setunitdata gethominfo(7), UHOM_HUNGER, .@hunger;
+	homforage 3;
+	// Quick Stash waits for the lockers to load, so the courier goes last.
+	if (Weight * 5 >= MaxWeight * 4 && gettimetick(2) >= @foragecourier && !getmapflag(strcharinfo(3), MF_TOWN)) {
+		@foragecourier = gettimetick(2) + 60;
+		.@weight = Weight;
+		.@msg$ = callfunc("F_QuickStash", 1);
+		if (Weight < .@weight)
+			dispbottom "Your homunculus took a load to storage. " + .@msg$;
+	}
+	end;'''),
+    Unique(61502, "Bondkeeper's Locket", 2714, 45, ['AM_CALLHOMUN'], 'Two portraits inside: you, and what you made.', [
+        ('INT +3, VIT +3', 'bonus bInt,3; bonus bVit,3;'),
+        ('SP recovery +10%', 'bonus bSPrecovRate,10;'),
+        ("Bond: while your homunculus is within 9 cells of you, it gets ATK and MATK +15% and DEF +10% (+25% and "
+         "+15% once it's Loyal)", None),
+        ('Lif casts Healing Hands on you when your HP falls below 40%, at most once every 10 seconds', None),
+        ("Amistr keeps Bulwark up on itself and you, at no SP cost, and doubles the Bond's DEF bonus", None),
+        ("Filir casts Moonlight on the monster it's fighting every 8 seconds, and Vanilmirth casts Caprice every 6",
+         None),
+        ('Each casts at the level it has learned. Healing Hands, Moonlight and Caprice cost their usual SP, and '
+         'Healing Hands still uses a Condensed Red Potion', None),
+        ("Kills have a 10% chance to restore 25% of your homunculus's HP and SP", None),
+    ], [(6, 9, 18), (5, 9, 18), (2, 100, 200)], jobs='alchemist',
+        kill='if (rand(100) < 10)\n\thomheal 25, 25;',
+        labels='''// Bondkeeper's Locket: every 2 seconds, the wearer's living homunculus within 9 cells gets the Bond and its kind's
+// signature.
+OnBond:
+	@bond = 0;
+	if (!isequipped(61502))
+		end;
+	@bond = 1;
+	addtimer 2000, "Uniques::OnBond";
+	.@class = gethominfo(1);
+	if (!homactive() || .@class < 6001 || .@class > 6016 || isdead())
+		end;
+	.@gid = gethominfo(7);
+	getunitdata .@gid, .@unit;
+	getmapxy(.@map$, .@x, .@y);
+	if (distance(.@x, .@y, .@unit[UHOM_X], .@unit[UHOM_Y]) > 9)
+		end;
+	.@loyal = gethominfo(3) >= 91100;
+	.@atk = .@loyal ? 25 : 15;
+	.@def = .@loyal ? 15 : 10;
+	// Lif, Amistr, Filir and Vanilmirth, then each one's evolved form, in turn
+	.@kind = (.@class - 6001) % 4;
+	if (.@kind == 1) {
+		.@def *= 2;
+		.@lv = homskilllv("HAMI_DEFENCE");
+		if (.@lv) {
+			sc_start SC_DEFENCE, 4000, .@lv, 10000, SCSTART_NOAVOID, .@gid;
+			sc_start SC_DEFENCE, 4000, .@lv, 10000, SCSTART_NOAVOID;
+		}
+	}
+	sc_start SC_INCATKRATE, 4000, .@atk, 10000, SCSTART_NOAVOID, .@gid;
+	sc_start SC_INCMATKRATE, 4000, .@atk, 10000, SCSTART_NOAVOID, .@gid;
+	sc_start SC_INCDEFRATE, 4000, .@def, 10000, SCSTART_NOAVOID, .@gid;
+	if (.@kind == 0) {
+		.@lv = homskilllv("HLIF_HEAL");
+		// Healing Hands always targets the homunculus's master.
+		if (.@lv && Hp * 5 < MaxHp * 2 && gettimetick(2) >= @bondheal) {
+			@bondheal = gettimetick(2) + 10;
+			unitskilluseid .@gid, "HLIF_HEAL", .@lv;
+		}
+	}
+	if (.@kind < 2 || gettimetick(2) < @bondcast)
+		end;
+	.@skill$ = .@kind == 2 ? "HFLI_MOON" : "HVAN_CAPRICE";
+	.@lv = homskilllv(.@skill$);
+	.@target = .@unit[UHOM_TARGETID];
+	// A monster that just died can still be the target, and getunittype logs an error for a unit that's gone. The
+	// script engine evaluates both sides of &&, so this comes first.
+	if (!.@lv || !unitexists(.@target))
+		end;
+	if (getunittype(.@target) == BL_MOB) {
+		@bondcast = gettimetick(2) + (.@kind == 2 ? 8 : 6);
+		unitskilluseid .@gid, .@skill$, .@lv, .@target;
+	}
+	end;'''),
 
     # Rogue
     Unique(61141, "Fleecer's Ring", 2611, 40, ['RG_STRIPWEAPON', 'RG_STRIPSHIELD', 'RG_STRIPARMOR', 'RG_STRIPHELM'],
@@ -3780,8 +3904,9 @@ uniquecastpos "AM_DEMONSTRATION", 5, @skillx, @skilly;''', exclusive=True),
 OnQuaff:
 	if (isdead() || !isequipped(61200))
 		end;
-	// Biggest first: Large Health, White, Medium Health, Yellow, Orange, Health and Red Potions
-	setarray .@potions, 60012, 504, 60011, 503, 502, 60010, 501;
+	// Biggest first: White, Condensed White, Large Health, Yellow, Condensed Yellow, Medium Health, Orange, Red,
+	// Condensed Red and Health Potions
+	setarray .@potions, 504, 547, 60012, 503, 546, 60011, 502, 501, 545, 60010;
 	for (.@i = 0; .@i < getarraysize(.@potions); .@i++) {
 		if (countitem(.@potions[.@i])) {
 			delitem .@potions[.@i], 1;

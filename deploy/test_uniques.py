@@ -12,6 +12,7 @@ _spec = importlib.util.spec_from_file_location('uniques_build', UNIQUES / 'build
 uniques = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(uniques)
 TIER4 = uniques.tiers()[0][4]  # the lowest monster level of Tier 4
+TRANSLATION = UNIQUES.parent / 'generated' / 'translation'
 
 
 class FloorsTests(unittest.TestCase):
@@ -253,6 +254,24 @@ class ProcFloorTests(unittest.TestCase):
                 if int(level) < min(5, max_level[skill])]
 
         self.assertEqual([proc for proc in low if proc not in self.BASE_PROCS], [], 'raise these procs to 8% and Lv 5')
+
+
+class JobsTests(unittest.TestCase):
+    def test_item_db_block_should_replace_base_jobs_when_given_unique_with_jobs(self):
+        block = uniques.item_db_block(uniques.equip_db())
+        entry = block[block.index('  - Id: 61501\n'):block.index('  - Id: 61502\n')]  # Forager's Harness
+
+        self.assertIn('    Jobs:\n      Alchemist: true\n', entry)
+
+    # The official translation is downloaded once into deploy/generated/ (gitignored); a test shouldn't fetch it.
+    @unittest.skipUnless(TRANSLATION.is_dir(), 'needs the translation build.py downloads')
+    def test_item_info_block_should_show_alchemist_jobs_line_when_given_alchemist_unique(self):
+        official = uniques.translation_files(TRANSLATION)[
+            'SystemEN/LuaFiles514/itemInfo.lua'].decode('cp949')
+        block = uniques.item_info_block(official)
+        entry = block[block.index('\t[61501] = {'):block.index('\t[61502] = {')]  # Forager's Harness
+
+        self.assertIn('"Jobs:^6666CC Alchemist^000000" }', entry)
 
 
 class ConstantsTests(unittest.TestCase):

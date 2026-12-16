@@ -55,6 +55,15 @@ OnRollEquipped:
 		@uniqueaura = 1;
 		addtimer 100, "Uniques::OnAura";
 	}
+	// Forager's Harness and Bondkeeper's Locket: their loops are in the skill uniques' labels.
+	if (!@forage && isequipped(61501)) {
+		@forage = 1;
+		addtimer 100, "Uniques::OnForage";
+	}
+	if (!@bond && isequipped(61502)) {
+		@bond = 1;
+		addtimer 100, "Uniques::OnBond";
+	}
 	end;
 
 // A script can only set the bonuses of an equipped item, so an unrolled unique in the inventory is swapped for a
@@ -223,6 +232,11 @@ OnNPCKillEvent:
 		if (rand(100) < 20)
 			callfunc "F_UniqueSummon", "@sprouts", 4,
 				BaseLevel < 45 ? 1020 : (BaseLevel < 65 ? 1118 : 1368), 30000;
+	}
+	// Bondkeeper's Locket
+	if (isequipped(61502)) {
+		if (rand(100) < 10)
+			homheal 25, 25;
 	}
 	// Juggernaut's Axe
 	if (isequipped(61152)) {
@@ -853,6 +867,105 @@ OnZoneFollow:
 		addtimer 4000, "Uniques::OnZoneFollow";
 	end;
 
+// Forager's Harness: every 2 seconds the wearer's homunculus picks up loot near it and, when the bag gets heavy
+// outside towns, takes it to storage. Its hunger falls half as fast and never to starving, and its loyalty gains
+// count twice.
+OnForage:
+	@forage = 0;
+	if (!isequipped(61501)) {
+		@foragehom = 0;
+		end;
+	}
+	@forage = 1;
+	addtimer 2000, "Uniques::OnForage";
+	// Nothing happens while the homunculus rests, when the engine's hunger stops too.
+	if (!homactive() || isdead())
+		end;
+	.@hom = gethominfo(0);
+	// Each gain since the last check is added again. addhomintimacy multiplies by homunculus_friendly_rate, so the
+	// gain is divided by it first.
+	.@loyalty = gethominfo(3);
+	if (@foragehom == .@hom && .@loyalty > @forageloyalty) {
+		addhomintimacy (.@loyalty - @forageloyalty) * 100 / getbattleflag("homunculus_friendly_rate");
+		.@loyalty = gethominfo(3);
+	}
+	@foragehom = .@hom;
+	@forageloyalty = .@loyalty;
+	// The engine takes 1 hunger a minute, and this gives 1 back every 2 minutes. Starving starts at 10.
+	.@hunger = gethominfo(4);
+	if (gettimetick(2) >= @foragefed) {
+		@foragefed = gettimetick(2) + 120;
+		.@hunger++;
+	}
+	.@hunger = max(11, min(.@hunger, 100));
+	if (.@hunger != gethominfo(4))
+		setunitdata gethominfo(7), UHOM_HUNGER, .@hunger;
+	homforage 3;
+	// Quick Stash waits for the lockers to load, so the courier goes last.
+	if (Weight * 5 >= MaxWeight * 4 && gettimetick(2) >= @foragecourier && !getmapflag(strcharinfo(3), MF_TOWN)) {
+		@foragecourier = gettimetick(2) + 60;
+		.@weight = Weight;
+		.@msg$ = callfunc("F_QuickStash", 1);
+		if (Weight < .@weight)
+			dispbottom "Your homunculus took a load to storage. " + .@msg$;
+	}
+	end;
+
+// Bondkeeper's Locket: every 2 seconds, the wearer's living homunculus within 9 cells gets the Bond and its kind's
+// signature.
+OnBond:
+	@bond = 0;
+	if (!isequipped(61502))
+		end;
+	@bond = 1;
+	addtimer 2000, "Uniques::OnBond";
+	.@class = gethominfo(1);
+	if (!homactive() || .@class < 6001 || .@class > 6016 || isdead())
+		end;
+	.@gid = gethominfo(7);
+	getunitdata .@gid, .@unit;
+	getmapxy(.@map$, .@x, .@y);
+	if (distance(.@x, .@y, .@unit[UHOM_X], .@unit[UHOM_Y]) > 9)
+		end;
+	.@loyal = gethominfo(3) >= 91100;
+	.@atk = .@loyal ? 25 : 15;
+	.@def = .@loyal ? 15 : 10;
+	// Lif, Amistr, Filir and Vanilmirth, then each one's evolved form, in turn
+	.@kind = (.@class - 6001) % 4;
+	if (.@kind == 1) {
+		.@def *= 2;
+		.@lv = homskilllv("HAMI_DEFENCE");
+		if (.@lv) {
+			sc_start SC_DEFENCE, 4000, .@lv, 10000, SCSTART_NOAVOID, .@gid;
+			sc_start SC_DEFENCE, 4000, .@lv, 10000, SCSTART_NOAVOID;
+		}
+	}
+	sc_start SC_INCATKRATE, 4000, .@atk, 10000, SCSTART_NOAVOID, .@gid;
+	sc_start SC_INCMATKRATE, 4000, .@atk, 10000, SCSTART_NOAVOID, .@gid;
+	sc_start SC_INCDEFRATE, 4000, .@def, 10000, SCSTART_NOAVOID, .@gid;
+	if (.@kind == 0) {
+		.@lv = homskilllv("HLIF_HEAL");
+		// Healing Hands always targets the homunculus's master.
+		if (.@lv && Hp * 5 < MaxHp * 2 && gettimetick(2) >= @bondheal) {
+			@bondheal = gettimetick(2) + 10;
+			unitskilluseid .@gid, "HLIF_HEAL", .@lv;
+		}
+	}
+	if (.@kind < 2 || gettimetick(2) < @bondcast)
+		end;
+	.@skill$ = .@kind == 2 ? "HFLI_MOON" : "HVAN_CAPRICE";
+	.@lv = homskilllv(.@skill$);
+	.@target = .@unit[UHOM_TARGETID];
+	// A monster that just died can still be the target, and getunittype logs an error for a unit that's gone. The
+	// script engine evaluates both sides of &&, so this comes first.
+	if (!.@lv || !unitexists(.@target))
+		end;
+	if (getunittype(.@target) == BL_MOB) {
+		@bondcast = gettimetick(2) + (.@kind == 2 ? 8 : 6);
+		unitskilluseid .@gid, .@skill$, .@lv, .@target;
+	}
+	end;
+
 // Chanter's Plate: while the wearer chants Battle Chant, they and their party nearby recover.
 OnChanter:
 	if (isdead() || !isequipped(61155) || !getstatus(SC_GOSPEL)) {
@@ -1071,6 +1184,8 @@ OnInit:
 	.Rolls$[61138] = "6 7 14 7 7 14 12 30 60";
 	.Rolls$[61139] = "6 9 18 5 9 18 9 9 18";
 	.Rolls$[61140] = "3 7 14 6 7 14 11 30 60";
+	.Rolls$[61501] = "5 7 14 9 7 14 22 15 30";
+	.Rolls$[61502] = "6 9 18 5 9 18 2 100 200";
 	.Rolls$[61141] = "7 7 14 4 7 14 243 65 130";
 	.Rolls$[61142] = "4 7 14 3 7 14 24 6 12";
 	.Rolls$[61143] = "6 7 14 8 7 14 168 12 24";

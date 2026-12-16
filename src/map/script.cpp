@@ -16190,6 +16190,54 @@ BUILDIN_FUNC(addhomintimacy)
 	return SCRIPT_CMD_SUCCESS;
 }
 
+// Custom: homforage <cells>; the attached player's homunculus picks up the monster drops within that many cells of it
+// that the player may take, for the player (pc_homforage).
+BUILDIN_FUNC(homforage)
+{
+	map_session_data *sd;
+
+	if (!script_rid2sd(sd))
+		return SCRIPT_CMD_FAILURE;
+	pc_homforage(*sd, script_getnum(st, 2));
+	return SCRIPT_CMD_SUCCESS;
+}
+
+// Custom: homactive(); 1 while the attached player's homunculus is out and alive, 0 when it's resting, dead or there
+// is none. checkhomcall can't tell a dead one, and getunitdata's UHOM_HP is the last saved value.
+BUILDIN_FUNC(homactive)
+{
+	map_session_data *sd;
+
+	if (!script_rid2sd(sd))
+		return SCRIPT_CMD_FAILURE;
+	script_pushint(st, hom_is_active(sd->hd));
+	return SCRIPT_CMD_SUCCESS;
+}
+
+// Custom: homheal <hp percent>, <sp percent>; restores that share of the attached player's homunculus's Max HP and Max
+// SP while it's out and alive.
+BUILDIN_FUNC(homheal)
+{
+	map_session_data *sd;
+
+	if (!script_rid2sd(sd))
+		return SCRIPT_CMD_FAILURE;
+	if (hom_is_active(sd->hd))
+		status_percent_heal(sd->hd, script_getnum(st, 2), script_getnum(st, 3));
+	return SCRIPT_CMD_SUCCESS;
+}
+
+// Custom: homskilllv("<skill name>"); the level the attached player's homunculus has learned a skill at, 0 for none.
+BUILDIN_FUNC(homskilllv)
+{
+	map_session_data *sd;
+
+	if (!script_rid2sd(sd))
+		return SCRIPT_CMD_FAILURE;
+	script_pushint(st, hom_checkskill(sd->hd, skill_name2id(script_getstr(st, 2))));
+	return SCRIPT_CMD_SUCCESS;
+}
+
 /// Retrieves information about character's mercenary
 /// getmercinfo <type>[,<char id>];
 BUILDIN_FUNC(getmercinfo)
@@ -28612,6 +28660,10 @@ struct script_function buildin_func[] = {
 	BUILDIN_DEF(getpetinfo,"i?"),
 	BUILDIN_DEF(gethominfo,"i?"),
 	BUILDIN_DEF(addhomintimacy,"i?"),
+	BUILDIN_DEF(homforage,"i"),
+	BUILDIN_DEF(homactive,""),
+	BUILDIN_DEF(homheal,"ii"),
+	BUILDIN_DEF(homskilllv,"s"),
 	BUILDIN_DEF(getmercinfo,"i?"),
 	BUILDIN_DEF(checkequipedcard,"i"),
 	BUILDIN_DEF(jump_zero,"il"), //for future jA script compatibility

@@ -269,6 +269,8 @@ Body:
         Price: 190
       - Item: Silent_Order_Cowl
         Price: 200
+      - Item: Foragers_Harness
+        Price: 200
       - Item: Shadowveil_Mask
         Price: 200
       - Item: Sunflare_Hat
@@ -414,6 +416,8 @@ Body:
         Price: 250
       - Item: Fleecers_Ring
         Price: 250
+      - Item: Bondkeepers_Locket
+        Price: 275
       - Item: Scroll_of_Three_Storms
         Price: 275
       - Item: Apothecarys_Bandolier

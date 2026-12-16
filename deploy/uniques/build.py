@@ -371,8 +371,9 @@ def set_script_lines(s, i):
     return lines
 
 
-JOBS = {'all': None, 'nonovice': {'All': True, 'Novice': False, 'SuperNovice': False}}
-JOBS_TEXT = {'all': 'Jobs:^6666CC All^000000', 'nonovice': 'Jobs:^6666CC All except Novice^000000'}
+JOBS = {'all': None, 'nonovice': {'All': True, 'Novice': False, 'SuperNovice': False}, 'alchemist': {'Alchemist': True}}
+JOBS_TEXT = {'all': 'Jobs:^6666CC All^000000', 'nonovice': 'Jobs:^6666CC All except Novice^000000',
+             'alchemist': 'Jobs:^6666CC Alchemist^000000'}
 
 
 class Literal(str):
@@ -392,6 +393,9 @@ def item_db_block(equip):
             if key not in ('Id', 'AegisName', 'Name', 'Script', 'Flags', 'EquipLevelMin', 'Trade'):
                 item[key] = value
         item['EquipLevelMin'] = u.level
+        if u.jobs:
+            item.pop('Jobs', None)
+            item.update({'Jobs': JOBS[u.jobs]} if JOBS[u.jobs] else {})
         item.update(unique_stats(u))
         if u.look and 'View' in equip[u.look]:
             item['View'] = equip[u.look]['View']
@@ -524,7 +528,7 @@ def item_info_block(official):
         lines += base_text(u, equip_db()[u.base]) + stat_lines(base.stats, unique_stats(u))
         lines += [] if base.stats else accessory_stats(equip_db()[u.base])
         lines += ['Level Requirement:^009900 %d^000000' % u.level]
-        lines += base_jobs(base, equip_db()[u.base])
+        lines += [JOBS_TEXT[u.jobs]] if u.jobs else base_jobs(base, equip_db()[u.base])
         kind = 'Unique %s' % base.get('unidentifiedDisplayName').strip('"')
         look = Official(official, u.look) if u.look else None
         out += info_entry(u.id, u.name, kind, tier_word(u.level, 'unique'), lines, base, look)

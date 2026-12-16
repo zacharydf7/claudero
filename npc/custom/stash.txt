@@ -35,13 +35,14 @@ OnRestock:
 	end;
 }
 
-// F_StashLoad <storage id>: loads one of the attached player's lockers for storeitem and restockitem, waiting for the
-// char server, which takes a moment. Returns 1 once it's loaded, 0 when it didn't answer, -1 while a storage, trade
-// or shop window is open, or -2 when the player left town meanwhile: they can use the bag and move while it waits.
+// F_StashLoad <storage id>{, <anywhere>}: loads one of the attached player's lockers for storeitem and restockitem,
+// waiting for the char server, which takes a moment. Returns 1 once it's loaded, 0 when it didn't answer, -1 while a
+// storage, trade or shop window is open, or -2 when the player left town meanwhile, unless anywhere is 1: they can use
+// the bag and move while it waits.
 function	script	F_StashLoad	{
 	for (.@t = 0; .@t < 30 && !loadstorage(getarg(0)); .@t++)
 		sleep2 100;
-	if (!getmapflag(strcharinfo(3), MF_TOWN))
+	if (!getarg(1, 0) && !getmapflag(strcharinfo(3), MF_TOWN))
 		return -2;
 	return loadstorage(getarg(0));
 }
@@ -51,9 +52,10 @@ function	script	F_StashLoad	{
 // (storage 4) and anything else to Kafra storage. Equipped gear, favorites and chest keys ($@StarKey in stars.txt)
 // stay in the bag. So do supplies (healing, usable, delayed-use and cash shop items, and ammo) and the items on the
 // character's Restock list, up to their Restock amounts, unless a locker takes their kind. Whatever can't be stored
-// or doesn't fit stays in the bag.
+// or doesn't fit stays in the bag. F_QuickStash(1) works outside towns too, for the Forager's Harness (uniques.txt).
 function	script	F_QuickStash	{
-	if (!getmapflag(strcharinfo(3), MF_TOWN))
+	.@anywhere = getarg(0, 0);
+	if (!.@anywhere && !getmapflag(strcharinfo(3), MF_TOWN))
 		return "Quick Stash only works in towns and camps.";
 	query_sql "SELECT `nameid`, `amount` FROM `restock` WHERE `char_id` = " + getcharid(0), .@keep, .@keepAmount;
 	for (.@i = 1; .@i < getarraysize($@StarKey); .@i++)
@@ -107,7 +109,7 @@ function	script	F_QuickStash	{
 		if (!getarraysize(.@take))
 			continue;
 		if (.@stor) {
-			.@loaded = callfunc("F_StashLoad", .@stor);
+			.@loaded = callfunc("F_StashLoad", .@stor, .@anywhere);
 			if (.@loaded == -2)
 				return "Quick Stash only works in towns and camps.";
 			if (.@loaded < 0)
@@ -145,7 +147,8 @@ function	script	F_QuickStash	{
 	}
 	.@msg$ += ".";
 	if (getarraysize(.@quiet$))
-		.@msg$ += " No answer from " + implode(.@quiet$, " or ") + ". Try again in a moment.";
+		.@msg$ += " No answer from " + implode(.@quiet$, " or ") + "."
+			+ (.@anywhere ? "" : " Try again in a moment.");
 	// A silent locker's items may have stayed only for that reason, so then the count gives no cause.
 	.@left = .@n - .@stored;
 	if (.@left && getarraysize(.@quiet$))

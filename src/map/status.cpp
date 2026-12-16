@@ -6444,6 +6444,11 @@ void status_calc_bl_main(block_list& bl, std::bitset<SCB_MAX> flag)
 				matk_min += (master->base_status.matk_min + flat) * battle_config.homunculus_owner_share / 100;
 				matk_max += (master->base_status.matk_max + flat) * battle_config.homunculus_owner_share / 100;
 			}
+			// Custom: players get SC_INCMATKRATE through matk_rate; a homunculus gets it here (Bondkeeper's Locket).
+			if (sc && sc->getSCE(SC_INCMATKRATE)) {
+				matk_min += matk_min * sc->getSCE(SC_INCMATKRATE)->val1 / 100;
+				matk_max += matk_max * sc->getSCE(SC_INCMATKRATE)->val1 / 100;
+			}
 		}
 
 		// Apply Recognized Spell buff - custom support (renewal status change)
