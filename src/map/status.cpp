@@ -6580,7 +6580,8 @@ void status_calc_bl_main(block_list& bl, std::bitset<SCB_MAX> flag)
 #endif
 
 			amotion = status_calc_fix_aspd(&bl, sc, amotion);
-			status->amotion = cap_value(amotion, MAX_ASPD_NOPC/AMOTION_DIVIDER_NOPC, MIN_ASPD/AMOTION_DIVIDER_NOPC);
+			// Homunculi share the players' max_aspd (#161), which battle.cpp stores as an attack delay.
+			status->amotion = cap_value(amotion, battle_config.max_aspd/AMOTION_DIVIDER_NOPC, MIN_ASPD/AMOTION_DIVIDER_NOPC);
 
 			status->adelay = AMOTION_DIVIDER_NOPC * status->amotion;
 		} else if ( bl.type == BL_PC ) {
@@ -6618,7 +6619,9 @@ void status_calc_bl_main(block_list& bl, std::bitset<SCB_MAX> flag)
 			amotion = amotion*status->aspd_rate/1000;
 
 			amotion = status_calc_fix_aspd(&bl, sc, amotion);
-			status->amotion = cap_value(amotion, MAX_ASPD_NOPC/AMOTION_DIVIDER_NOPC, MIN_ASPD/AMOTION_DIVIDER_NOPC);
+			// Mercenaries share the players' max_aspd, like homunculi (#161); monsters keep the fixed cap.
+			int32 max_aspd = bl.type == BL_MER ? battle_config.max_aspd : MAX_ASPD_NOPC;
+			status->amotion = cap_value(amotion, max_aspd/AMOTION_DIVIDER_NOPC, MIN_ASPD/AMOTION_DIVIDER_NOPC);
 
 			// FIXME: Officially, adelay only considers a few buffs and is not affected by ASPD debuffs at all
 			// The only way to make monsters slower is to increase their amotion above their adelay

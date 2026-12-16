@@ -875,7 +875,7 @@ uint64 MercenaryDatabase::parseBodyNode(const ryml::NodeRef& node) {
 		if (!this->asUInt16(node, "AttackMotion", speed))
 			return 0;
 
-		// amotion is only capped to MAX_ASPD_NOPC when receiving buffs/debuffs
+		// amotion is only capped (to the players' max_aspd, status.cpp) when receiving buffs/debuffs
 		mercenary->status.amotion = cap_value(speed, 1, MIN_ASPD/AMOTION_DIVIDER_NOPC);
 	} else {
 		if (!exists)
