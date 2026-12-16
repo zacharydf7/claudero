@@ -7,18 +7,18 @@
 //= Act 5 has only seven, so its rift always opens onto all of them.
 //============================================================
 
-// Memory Rift#a<act>: the rift in an act's camp. It has no portal of its own: the camp's instance guide (instances.txt,
-// #92) opens it at OnTalk, and its exits in rift_maps.txt land beside the guide.
--	script	Memory Rift	-1,{
-OnTalk:
-	.@act = atoi(charat(strnpcinfo(2), 1));
+// F_MemoryRift <act>: the rift in an act's camp. It has no portal of its own: the camp's instance guide (instances.txt,
+// #92) opens it, and its exits in rift_maps.txt land beside the guide.
+function	script	F_MemoryRift	{
+	.@act = getarg(0);
+	.@weekly = 10;	// maps open each week
 	.@start = $@RiftStart[.@act];
 	.@count = $@RiftCount[.@act];
-	.@shown = min(.Weekly, .@count);
+	.@shown = min(.@weekly, .@count);
 	.@week = (gettimetick(2) + 3 * 86400) / 604800;	// as in F_HallWeekly: 1 January 1970 was a Thursday
 	// This week's maps, sorted by level.
 	for (.@k = 0; .@k < .@shown; .@k++) {
-		.@r = .@start + (.@week * .Weekly + .@k) % .@count;
+		.@r = .@start + (.@week * .@weekly + .@k) % .@count;
 		for (.@j = .@k; .@j > 0; .@j--) {
 			if ($@RiftLevel[.@open[.@j - 1]] <= $@RiftLevel[.@r])
 				break;
@@ -50,13 +50,4 @@ OnTalk:
 	close2;
 	warp $@RiftMaps$[.@r], $@RiftX[.@r], $@RiftY[.@r];
 	end;
-
-OnInit:
-	.Weekly = 10;	// maps open each week
-	end;
 }
--	duplicate(Memory Rift)	Memory Rift#a1	-1
--	duplicate(Memory Rift)	Memory Rift#a2	-1
--	duplicate(Memory Rift)	Memory Rift#a3	-1
--	duplicate(Memory Rift)	Memory Rift#a4	-1
--	duplicate(Memory Rift)	Memory Rift#a5	-1

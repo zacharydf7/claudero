@@ -1039,10 +1039,8 @@ function	script	F_GuideMenu	{
 	case 1:
 		return;
 	case 2:
-		close2;
-		// doevent runs once this script ends.
-		doevent "Memory Rift#a" + getarg(0) + "::OnTalk";
-		end;
+		clear;
+		callfunc "F_MemoryRift", getarg(0);
 	}
 	close;
 }
