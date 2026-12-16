@@ -114381,7 +114381,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bVit,5;
+      bonus bVit,6;
       bonus bMaxHP,560;
   - Id: 84003
     AegisName: Elite_Pupa_Card
@@ -114397,7 +114397,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bMaxHP,2100;
-      bonus bDef,5;
+      bonus bDef,6;
   - Id: 84004
     AegisName: Elite_Drops_Card
     Name: Elite Drops Card
@@ -114419,7 +114419,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bDex,5;
+      bonus bDex,6;
       bonus bHit,16;
   - Id: 84006
     AegisName: Elite_Lunatic_Card
@@ -114442,9 +114442,9 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bLuk,5;
+      bonus bLuk,6;
       bonus bCritical,8;
-      bonus bFlee2,4;
+      bonus bFlee2,5;
   - Id: 84007
     AegisName: Elite_Pecopeco_Egg_Card
     Name: Elite Peco Peco Egg Card
@@ -114480,7 +114480,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bStr,5;
+      bonus bStr,6;
       bonus bBaseAtk,42;
   - Id: 84009
     AegisName: Elite_Chonchon_Card
@@ -114668,7 +114668,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bStr,5;
+      bonus bStr,6;
       bonus bBaseAtk,21;
       bonus2 bAddEff,Eff_Poison,1400;
   - Id: 84020
@@ -114708,7 +114708,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bDex,5;
+      bonus bDex,6;
       bonus bBaseAtk,28;
   - Id: 84022
     AegisName: Elite_Spore_Card
@@ -114791,7 +114791,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAgi,5;
+      bonus bAgi,6;
       autobonus "{ bonus bAspdRate,35; }",70,5000,BF_WEAPON,"{ specialeffect2 EF_TWOHANDQUICKEN; }";
   - Id: 84027
     AegisName: Elite_Kukre_Card
@@ -114993,8 +114993,8 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus2 bResEff,Eff_Silence,8400;
-      bonus bDef,4;
-      bonus bMdef,4;
+      bonus bDef,5;
+      bonus bMdef,5;
   - Id: 84040
     AegisName: Elite_Creamy_Card
     Name: Elite Creamy Card
@@ -115009,7 +115009,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       skill "AL_TELEPORT",1;
-      bonus bAgi,4;
+      bonus bAgi,5;
       bonus bFlee,11;
   - Id: 84041
     AegisName: Elite_Coco_Card
@@ -115027,8 +115027,8 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus2 bResEff,Eff_Sleep,8400;
-      bonus bDef,4;
-      bonus bAgi,4;
+      bonus bDef,5;
+      bonus bAgi,5;
   - Id: 84042
     AegisName: Elite_Steel_Chonchon_Card
     Name: Elite Steel Chonchon Card
@@ -115073,8 +115073,8 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       skill "TF_HIDING",1;
-      bonus bAgi,4;
-      bonus bFlee2,5;
+      bonus bAgi,5;
+      bonus bFlee2,6;
     UnEquipScript: |
       sc_end SC_HIDING;
   - Id: 84045
@@ -115091,7 +115091,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bLongAtkDef,56;
-      bonus bDef,4;
+      bonus bDef,5;
   - Id: 84046
     AegisName: Elite_Martin_Card
     Name: Elite Martin Card
@@ -115108,7 +115108,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus2 bResEff,Eff_Blind,8400;
-      bonus bDef,4;
+      bonus bDef,5;
       bonus bHit,11;
   - Id: 84048
     AegisName: Elite_Poison_Spore_Card
@@ -115168,7 +115168,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bFlee2,11;
-      bonus bAgi,5;
+      bonus bAgi,6;
   - Id: 84052
     AegisName: Elite_Elder_Wilow_Card
     Name: Elite Elder Willow Card
@@ -115379,7 +115379,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus2 bResEff,Eff_Freeze,8400;
-      bonus bDef,5;
+      bonus bDef,6;
       bonus2 bSubEle,Ele_Water,14;
   - Id: 84068
     AegisName: Elite_Scorpion_Card
@@ -115500,7 +115500,7 @@ Body:
     Script: |
       bonus2 bResEff,Eff_Stone,8400;
       bonus2 bResEff,Eff_Poison,8400;
-      bonus bDef,5;
+      bonus bDef,6;
   - Id: 84076
     AegisName: Elite_Magnolia_Card
     Name: Elite Magnolia Card
@@ -115530,7 +115530,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bNoCastCancel;
-      bonus bInt,3;
+      bonus bInt,4;
   - Id: 84078
     AegisName: Elite_Savage_Card
     Name: Elite Savage Card
@@ -115682,7 +115682,7 @@ Body:
     Script: |
       bonus2 bResEff,Eff_Confusion,10000;
       bonus2 bSubEle,Ele_Earth,28;
-      bonus bVit,3;
+      bonus bVit,4;
   - Id: 84088
     AegisName: Elite_Frilldora_Card
     Name: Elite Frilldora Card
@@ -115697,7 +115697,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       skill "AS_CLOAKING",10;
-      bonus bAgi,4;
+      bonus bAgi,5;
       bonus bFlee,14;
     UnEquipScript: |
       sc_end SC_CLOAKING;
@@ -115715,7 +115715,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bDefEle,Ele_Water;
-      bonus bDef,5;
+      bonus bDef,6;
       bonus bMaxHPrate,14;
   - Id: 84090
     AegisName: Elite_Munak_Card
@@ -115733,7 +115733,7 @@ Body:
       bonus2 bResEff,Eff_Stone,10000;
       bonus2 bResEff,Eff_Freeze,10000;
       bonus2 bSubRace,RC_Undead,28;
-      bonus bDef,4;
+      bonus bDef,5;
   - Id: 84091
     AegisName: Elite_Kobold_Card
     Name: Elite Kobold Card
@@ -115747,7 +115747,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bStr,5;
+      bonus bStr,6;
       bonus bCritical,8;
   - Id: 84092
     AegisName: Elite_Skel_Worker_Card
@@ -115839,7 +115839,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bMaxHPrate,21;
-      bonus bAgi,5;
+      bonus bAgi,6;
   - Id: 84098
     AegisName: Elite_Dokebi_Card
     Name: Elite Dokebi Card
@@ -115854,7 +115854,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bDefEle,Ele_Wind;
-      bonus bDef,5;
+      bonus bDef,6;
       bonus bMaxHPrate,14;
   - Id: 84099
     AegisName: Elite_Pasana_Card
@@ -115870,7 +115870,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bDefEle,Ele_Fire;
-      bonus bDef,5;
+      bonus bDef,6;
       bonus bMaxHPrate,14;
   - Id: 84100
     AegisName: Elite_Sohee_Card
@@ -115901,7 +115901,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bDefEle,Ele_Earth;
-      bonus bDef,5;
+      bonus bDef,6;
       bonus bMaxHPrate,14;
   - Id: 84102
     AegisName: Elite_Whisper_Card
@@ -115917,7 +115917,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bFlee,42;
-      bonus bFlee2,4;
+      bonus bFlee2,5;
   - Id: 84103
     AegisName: Elite_Horong_Card
     Name: Elite Horong Card
@@ -116042,7 +116042,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus2 bResEff,Eff_Poison,8400;
-      bonus bDef,4;
+      bonus bDef,5;
       bonus bMaxHPrate,7;
   - Id: 84111
     AegisName: Elite_Strouf_Card
@@ -116074,8 +116074,8 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus2 bResEff,Eff_Silence,10000;
-      bonus bInt,4;
-      bonus bMdef,4;
+      bonus bInt,5;
+      bonus bMdef,5;
   - Id: 84113
     AegisName: Elite_Marionette_Card
     Name: Elite Marionette Card
@@ -116105,7 +116105,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bDefEle,Ele_Poison;
-      bonus bDef,5;
+      bonus bDef,6;
       bonus bMaxHPrate,14;
   - Id: 84115
     AegisName: Elite_Hunter_Fly_Card
@@ -116180,7 +116180,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bDefEle,Ele_Dark;
-      bonus bDef,5;
+      bonus bDef,6;
       bonus bMaxHPrate,14;
   - Id: 84120
     AegisName: Elite_Petit__Card
@@ -116212,7 +116212,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bStr,5;
+      bonus bStr,6;
       bonus2 bResEff,Eff_Blind,10000;
   - Id: 84124
     AegisName: Elite_Medusa_Card
@@ -116279,7 +116279,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAgi,5;
+      bonus bAgi,6;
       bonus2 bResEff,Eff_Sleep,10000;
   - Id: 84129
     AegisName: Elite_Baphomet__Card
@@ -116356,8 +116356,8 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       skill "TF_STEAL",10;
-      bonus bLuk,4;
-      bonus bDex,3;
+      bonus bLuk,5;
+      bonus bDex,4;
   - Id: 84140
     AegisName: Elite_Knight_Of_Abyss_Card
     Name: Elite Abysmal Knight Card
@@ -116386,8 +116386,8 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bDefEle,Ele_Undead;
-      bonus bInt,4;
-      bonus bDef,5;
+      bonus bInt,5;
+      bonus bDef,6;
       bonus bMaxHPrate,14;
   - Id: 84149
     AegisName: Elite_Gargoyle_Card
@@ -116402,8 +116402,8 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bDex,5;
-      bonus bAgi,4;
+      bonus bDex,6;
+      bonus bAgi,5;
   - Id: 84150
     AegisName: Elite_Goat_Card
     Name: Elite Goat Card
@@ -116433,7 +116433,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus2 bExpAddRace,RC_Plant,21;
-      bonus bInt,4;
+      bonus bInt,5;
   - Id: 84152
     AegisName: Elite_Galapago_Card
     Name: Elite Galapago Card
@@ -116449,7 +116449,7 @@ Body:
     Script: |
       bonus bAddItemHealRate,28;
       bonus bAddItemSPHealRate,28;
-      bonus bVit,4;
+      bonus bVit,5;
   - Id: 84153
     AegisName: Elite_Crab_Card
     Name: Elite Crab Card
@@ -116480,7 +116480,7 @@ Body:
     Script: |
       bonus bAddItemHealRate,35;
       bonus bAddItemSPHealRate,35;
-      bonus bVit,3;
+      bonus bVit,4;
   - Id: 84155
     AegisName: Elite_Goblin_Leader_Card
     Name: Elite Goblin Leader Card
@@ -116573,7 +116573,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bStr,5;
+      bonus bStr,6;
       bonus bMaxHPrate,14;
       bonus bMaxSPrate,14;
   - Id: 84161
@@ -116592,7 +116592,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus4 bAutoSpellWhenHit,"PR_GLORIA",5,140,0;
-      bonus bLuk,4;
+      bonus bLuk,5;
   - Id: 84162
     AegisName: Elite_Grizzly_Card
     Name: Elite Grizzly Card
@@ -116622,7 +116622,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus2 bExpAddRace,RC_Fish,21;
-      bonus bStr,4;
+      bonus bStr,5;
   - Id: 84165
     AegisName: Elite_Gig_Card
     Name: Elite Gig Card
@@ -116688,7 +116688,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus2 bAddEffWhenHit,Eff_Stone,2100;
-      bonus bDef,4;
+      bonus bDef,5;
   - Id: 84172
     AegisName: Elite_The_Paper_Card
     Name: Elite The Paper Card
@@ -116717,7 +116717,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus2 bAddEffWhenHit,Eff_Sleep,2100;
-      bonus bDef,4;
+      bonus bDef,5;
   - Id: 84175
     AegisName: Elite_Poison_Toad_Card
     Name: Elite Poisonous Toad Card
@@ -116765,7 +116765,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus2 bSubEle,Ele_Earth,28;
-      bonus bVit,4;
+      bonus bVit,5;
   - Id: 84178
     AegisName: Elite_Dragon_Tail_Card
     Name: Elite Dragon Tail Card
@@ -116779,7 +116779,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAgi,5;
+      bonus bAgi,6;
       bonus bFlee,21;
       bonus2 bSkillAtk,"AC_DOUBLE",35;
       bonus2 bSkillAtk,"AC_SHOWER",35;
@@ -116865,7 +116865,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bInt,7;
-      bonus bMdef,4;
+      bonus bMdef,5;
   - Id: 84186
     AegisName: Elite_Raggler_Card
     Name: Elite Raggler Card
@@ -116879,8 +116879,8 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bStr,5;
-      bonus bVit,5;
+      bonus bStr,6;
+      bonus bVit,6;
   - Id: 84187
     AegisName: Elite_Raydric_Archer_Card
     Name: Elite Raydric Archer Card
@@ -116894,7 +116894,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bDex,5;
+      bonus bDex,6;
       bonus bLongAtkRate,11;
   - Id: 84188
     AegisName: Elite_Leib_Olmai_Card
@@ -116912,7 +116912,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus2 bSubEle,Ele_Fire,28;
-      bonus bStr,4;
+      bonus bStr,5;
   - Id: 84189
     AegisName: Elite_Wraith_Dead_Card
     Name: Elite Wraith Dead Card
@@ -116942,7 +116942,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus2 bHPDrainRate,112,7;
-      bonus2 bSPDrainRate,70,4;
+      bonus2 bSPDrainRate,70,5;
   - Id: 84191
     AegisName: Elite_Loli_Ruri_Card
     Name: Elite Loli Ruri Card
@@ -117003,7 +117003,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus2 bAddEffWhenHit,Eff_Stun,2100;
-      bonus bDex,4;
+      bonus bDex,5;
   - Id: 84195
     AegisName: Elite_Leaf_Cat_Card
     Name: Elite Leaf Cat Card
@@ -117020,7 +117020,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus2 bSubEle,Ele_Water,28;
-      bonus bAgi,4;
+      bonus bAgi,5;
   - Id: 84196
     AegisName: Elite_Marin_Card
     Name: Elite Marin Card
@@ -117034,7 +117034,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bLuk,5;
+      bonus bLuk,6;
       bonus bMaxHP,700;
       bonus2 bResEff,Eff_Freeze,7000;
   - Id: 84199
@@ -117082,7 +117082,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus2 bAddEffWhenHit,Eff_Stun,2100;
-      bonus bStr,5;
+      bonus bStr,6;
   - Id: 84202
     AegisName: Elite_Civil_Servant_Card
     Name: Elite Mao Guai Card
@@ -117111,7 +117111,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus2 bExpAddRace,RC_Brute,21;
-      bonus bAgi,4;
+      bonus bAgi,5;
   - Id: 84205
     AegisName: Elite_Mimic_Card
     Name: Elite Mimic Card
@@ -117126,7 +117126,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus2 bAddMonsterDropItem,603,70;
-      bonus bLuk,4;
+      bonus bLuk,5;
   - Id: 84206
     AegisName: Elite_Mystcase_Card
     Name: Elite Myst Case Card
@@ -117142,7 +117142,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bLuk,5;
+      bonus bLuk,6;
       bonus2 bAddMonsterDropItem,644,140;
   - Id: 84208
     AegisName: Elite_Miyabi_Ningyo_Card
@@ -117174,7 +117174,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus3 bAutoSpell,"BA_FROSTJOKER",5,140;
-      bonus bDex,4;
+      bonus bDex,5;
   - Id: 84210
     AegisName: Elite_Wander_Man_Card
     Name: Elite Wanderer Card
@@ -117218,7 +117218,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bStr,4;
+      bonus bStr,5;
       bonus3 bAutoSpell,"SM_BASH",10,112;
       bonus2 bAddSkillBlow,"SM_BASH",5;
   - Id: 84213
@@ -117235,7 +117235,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus2 bAddEffWhenHit,Eff_Silence,2100;
-      bonus bMdef,4;
+      bonus bMdef,5;
   - Id: 84214
     AegisName: Elite_Bloody_Murderer_Card
     Name: Elite Bloody Murderer Card
@@ -117264,7 +117264,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bInt,3;
+      bonus bInt,4;
       bonus3 bAutoSpell,"MG_FIREBALL",5,112;
   - Id: 84216
     AegisName: Elite_Sasquatch_Card
@@ -117323,7 +117323,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bInt,5;
+      bonus bInt,6;
       bonus bCastrate,-7;
   - Id: 84220
     AegisName: Elite_Solider_Card
@@ -117354,7 +117354,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus2 bExpAddRace,RC_Insect,21;
-      bonus bDex,4;
+      bonus bDex,5;
   - Id: 84222
     AegisName: Elite_Skel_Prisoner_Card
     Name: Elite Skeleton Prisoner Card
@@ -117386,8 +117386,8 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus2 bResEff,Eff_Stun,8400;
-      bonus bDef,5;
-      bonus bVit,3;
+      bonus bDef,6;
+      bonus bVit,4;
   - Id: 84224
     AegisName: Elite_Stem_Worm_Card
     Name: Elite Stem Worm Card
@@ -117401,8 +117401,8 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bStr,4;
-      bonus bDex,4;
+      bonus bStr,5;
+      bonus bDex,5;
   - Id: 84225
     AegisName: Elite_Stone_Shooter_Card
     Name: Elite Stone Shooter Card
@@ -117447,7 +117447,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAgi,4;
+      bonus bAgi,5;
       bonus bAddItemHealRate,21;
       bonus bAddItemSPHealRate,21;
   - Id: 84228
@@ -117463,7 +117463,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bInt,5;
+      bonus bInt,6;
       bonus2 bSubEle,Ele_Earth,21;
   - Id: 84229
     AegisName: Elite_C_Tower_Manager_Card
@@ -117480,7 +117480,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bInt,4;
+      bonus bInt,5;
       bonus bCastrate,-14;
   - Id: 84230
     AegisName: Elite_Shinobi_Card
@@ -117496,7 +117496,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bAgi,7;
-      bonus bFlee2,4;
+      bonus bFlee2,5;
       bonus4 bAutoSpellWhenHit,"AS_CLOAKING",10,70,0;
   - Id: 84231
     AegisName: Elite_Increase_Soil_Card
@@ -117512,7 +117512,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bMaxHPrate,16;
-      bonus bDef,4;
+      bonus bDef,5;
   - Id: 84232
     AegisName: Elite_Wild_Ginseng_Card
     Name: Elite Hermit Plant Card
@@ -117558,7 +117558,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus4 bAutoSpellWhenHit,"AC_CONCENTRATION",10,140,0;
-      bonus bDex,4;
+      bonus bDex,5;
   - Id: 84235
     AegisName: Elite_Cookie_XMAS_Card
     Name: Elite Christmas Cookie Card
@@ -117587,7 +117587,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bDef,5;
+      bonus bDef,6;
       bonus bMdef,7;
       bonus bMaxHPrate,7;
   - Id: 84242
@@ -117619,7 +117619,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bMaxHP,1120;
-      bonus bVit,5;
+      bonus bVit,6;
   - Id: 84245
     AegisName: Elite_Am_Mut_Card
     Name: Elite Am Mut Card
@@ -117634,7 +117634,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus2 bExpAddRace,RC_DemiHuman,21;
-      bonus bLuk,4;
+      bonus bLuk,5;
   - Id: 84246
     AegisName: Elite_Assulter_Card
     Name: Elite Assaulter Card
@@ -117694,7 +117694,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus2 bExpAddRace,RC_Demon,21;
-      bonus bVit,4;
+      bonus bVit,5;
   - Id: 84251
     AegisName: Elite_Elder_Card
     Name: Elite Elder Card
@@ -117709,7 +117709,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bMatkRate,14;
-      bonus bInt,4;
+      bonus bInt,5;
   - Id: 84252
     AegisName: Elite_Alligator_Card
     Name: Elite Alligator Card
@@ -117724,7 +117724,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bLongAtkDef,21;
-      bonus bVit,4;
+      bonus bVit,5;
   - Id: 84253
     AegisName: Elite_Alice_Card
     Name: Elite Alice Card
@@ -117834,7 +117834,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus2 bResEff,Eff_Confusion,8400;
-      bonus bDef,4;
+      bonus bDef,5;
       bonus bHit,11;
   - Id: 84261
     AegisName: Elite_Wootan_Fighter_Card
@@ -117852,8 +117852,8 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus2 bResEff,Eff_Bleeding,8400;
-      bonus bDef,4;
-      bonus bStr,4;
+      bonus bDef,5;
+      bonus bStr,5;
   - Id: 84262
     AegisName: Elite_Evil_Cloud_Hermit_Card
     Name: Elite Cloud Hermit Card
@@ -117867,7 +117867,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bInt,5;
+      bonus bInt,6;
       bonus bSPrecovRate,42;
   - Id: 84264
     AegisName: Elite_Wind_Ghost_Card
@@ -117883,7 +117883,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus3 bAutoSpell,"WZ_JUPITEL",5,140;
-      bonus bInt,3;
+      bonus bInt,4;
   - Id: 84265
     AegisName: Elite_Li_Me_Mang_Ryang_Card
     Name: Elite Jing Guai Card
@@ -117897,8 +117897,8 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bStr,4;
-      bonus bAtkRate,4;
+      bonus bStr,5;
+      bonus bAtkRate,5;
   - Id: 84267
     AegisName: Elite_Explosion_Card
     Name: Elite Explosion Card
@@ -117913,7 +117913,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus2 bExpAddRace,RC_Dragon,21;
-      bonus bStr,4;
+      bonus bStr,5;
   - Id: 84268
     AegisName: Elite_Injustice_Card
     Name: Elite Injustice Card
@@ -117944,7 +117944,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bMaxSP,350;
-      bonus bInt,4;
+      bonus bInt,5;
   - Id: 84270
     AegisName: Elite_Giant_Spider_Card
     Name: Elite Giant Spider Card
@@ -117959,7 +117959,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus2 bAddEffWhenHit,Eff_Poison,2800;
-      bonus bDef,4;
+      bonus bDef,5;
   - Id: 84271
     AegisName: Elite_Giant_Honet_Card
     Name: Elite Giant Hornet Card
@@ -117976,7 +117976,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus2 bSubEle,Ele_Wind,28;
-      bonus bAgi,4;
+      bonus bAgi,5;
   - Id: 84272
     AegisName: Elite_Dancing_Dragon_Card
     Name: Elite Zhu Po Long Card
@@ -117990,7 +117990,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAgi,5;
+      bonus bAgi,6;
       bonus bCritical,8;
   - Id: 84273
     AegisName: Elite_Shellfish_Card
@@ -118136,8 +118136,8 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus2 bAddMonsterDropItemGroup,IG_Recovery,10000;
-      bonus bStr,4;
-      bonus bVit,4;
+      bonus bStr,5;
+      bonus bVit,5;
   - Id: 84283
     AegisName: Elite_Greatest_General_Card
     Name: Elite Greatest General Card
@@ -118151,7 +118151,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bStr,3;
+      bonus bStr,4;
       autobonus "{ bonus bAtkRate,21; }",70,10000,BF_WEAPON,"{ specialeffect2 EF_BEGINSPELL2; }";
   - Id: 84284
     AegisName: Elite_Chepet_Card
@@ -118262,7 +118262,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bCritical,14;
-      bonus bAtkRate,5;
+      bonus bAtkRate,6;
   - Id: 84292
     AegisName: Elite_Kobold_Archer_Card
     Name: Elite Kobold Archer Card
@@ -118277,7 +118277,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bLongAtkRate,21;
-      bonus bDex,5;
+      bonus bDex,6;
   - Id: 84293
     AegisName: Elite_Cookie_Card
     Name: Elite Cookie Card
@@ -118306,7 +118306,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bDex,3;
+      bonus bDex,4;
       bonus4 bAutoSpellWhenHit,"AL_BLESSING",10,140,0;
   - Id: 84295
     AegisName: Elite_Kraben_Card
@@ -118339,7 +118339,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus2 bGetZenyNum,1000,10;
-      bonus bLuk,3;
+      bonus bLuk,4;
   - Id: 84297
     AegisName: Elite_Cruiser_Card
     Name: Elite Cruiser Card
@@ -118369,7 +118369,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus2 bAddEffWhenHit,Eff_Confusion,2100;
-      bonus bAgi,4;
+      bonus bAgi,5;
   - Id: 84299
     AegisName: Elite_Clock_Card
     Name: Elite Clock Card
@@ -118399,7 +118399,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus2 bAddEffWhenHit,Eff_Bleeding,2100;
-      bonus bStr,4;
+      bonus bStr,5;
   - Id: 84303
     AegisName: Elite_Whisper_Boss_Card
     Name: Elite Giant Whisper Card
@@ -118430,7 +118430,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bDef,5;
+      bonus bDef,6;
       bonus2 bSkillAtk,"CR_SHIELDCHARGE",56;
       bonus2 bSkillAtk,"CR_SHIELDBOOMERANG",56;
   - Id: 84307
@@ -118483,7 +118483,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus2 bSubRace,RC_Plant,42;
-      bonus bDef,5;
+      bonus bDef,6;
   - Id: 84310
     AegisName: Elite_Panzer_Goblin_Card
     Name: Elite Panzer Goblin Card
@@ -118517,7 +118517,7 @@ Body:
     Script: |
       bonus2 bSubEle,Ele_Dark,35;
       bonus2 bSubEle,Ele_Undead,35;
-      bonus bDef,3;
+      bonus bDef,4;
   - Id: 84312
     AegisName: Elite_Fur_Seal_Card
     Name: Elite Seal Card
@@ -118547,7 +118547,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAgi,5;
+      bonus bAgi,6;
       bonus4 bAutoSpellWhenHit,"WZ_QUAGMIRE",5,140,1;
   - Id: 84314
     AegisName: Elite_Penomena_Card
@@ -118578,7 +118578,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus2 bAddEffWhenHit,Eff_Stone,2100;
-      bonus bInt,4;
+      bonus bInt,5;
   - Id: 84316
     AegisName: Elite_Fake_Angel_Card
     Name: Elite False Angel Card
@@ -118657,7 +118657,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bClassChange,420;
-      bonus bLuk,4;
+      bonus bLuk,5;
   - Id: 84322
     AegisName: Elite_High_Orc_Card
     Name: Elite High Orc Card
@@ -118672,7 +118672,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bShortWeaponDamageReturn,21;
-      bonus bDef,5;
+      bonus bDef,6;
   - Id: 84323
     AegisName: Elite_Garm_Baby_Card
     Name: Elite Hatii Babe Card
@@ -118716,7 +118716,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bVit,4;
+      bonus bVit,5;
       bonus2 bSubEle,Ele_Water,14;
       bonus bAddItemHealRate,14;
       bonus bAddItemSPHealRate,14;
@@ -118735,7 +118735,7 @@ Body:
     Script: |
       bonus bNoCastCancel;
       bonus2 bSkillAtk,"MG_FIREWALL",56;
-      bonus bInt,3;
+      bonus bInt,4;
   - Id: 84328
     AegisName: Elite_Hyegun_Card
     Name: Elite Yao Jun Card
@@ -118767,7 +118767,7 @@ Body:
       bonus bSPGainValue,21;
       bonus bLongSPGainValue,21;
       bonus bMagicSPGainValue,21;
-      bonus bInt,4;
+      bonus bInt,5;
     UnEquipScript: |
       end;
   - Id: 84331
@@ -118784,7 +118784,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bCritical,11;
-      bonus bStr,3;
+      bonus bStr,4;
   - Id: 84332
     AegisName: Elite_Waste_Stove_Card
     Name: Elite Waste Stove Card
@@ -118799,7 +118799,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bBaseAtk,35;
-      bonus bInt,5;
+      bonus bInt,6;
   - Id: 84333
     AegisName: Elite_Venomous_Card
     Name: Elite Venomous Card
@@ -118864,7 +118864,7 @@ Body:
     Script: |
       bonus2 bResEff,Eff_Bleeding,10000;
       bonus bHPrecovRate,56;
-      bonus bVit,4;
+      bonus bVit,5;
   - Id: 84337
     AegisName: Elite_Porcellio_Card
     Name: Elite Porcellio Card
@@ -118893,7 +118893,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bVit,readparam(bDex)/10;
-      bonus bDef,4;
+      bonus bDef,5;
   - Id: 84339
     AegisName: Elite_Mineral_Card
     Name: Elite Mineral Card
@@ -118955,7 +118955,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bLuk,7;
-      bonus bFlee2,4;
+      bonus bFlee2,5;
   - Id: 84344
     AegisName: Elite_Anopheles_Card
     Name: Elite Anopheles Card
@@ -118969,8 +118969,8 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAgi,4;
-      bonus2 bHPDrainRate,140,4;
+      bonus bAgi,5;
+      bonus2 bHPDrainRate,140,5;
   - Id: 84345
     AegisName: Elite_Hill_Wind_Card
     Name: Elite Hill Wind Card
@@ -119017,7 +119017,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bStr,5;
+      bonus bStr,6;
       bonus bCritical,7;
   - Id: 84348
     AegisName: Elite_Whikebain_Card
@@ -119033,7 +119033,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus3 bAutoSpell,"RG_STRIPWEAPON",5,140;
-      bonus bAgi,4;
+      bonus bAgi,5;
   - Id: 84349
     AegisName: Elite_Erend_Card
     Name: Elite Errende Ebecee Card
@@ -119109,7 +119109,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAgi,3;
+      bonus bAgi,4;
       bonus bAspdRate,7;
   - Id: 84356
     AegisName: Elite_Beholder_Card
@@ -119236,7 +119236,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bLuk,readparam(bAgi)/10;
-      bonus bAgi,4;
+      bonus bAgi,5;
   - Id: 84370
     AegisName: Elite_Dimik_Card
     Name: Elite Dimik Card
@@ -119250,7 +119250,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bVit,5+getrefine();
+      bonus bVit,6+getrefine();
   - Id: 84371
     AegisName: Elite_Archdam_Card
     Name: Elite Archdam Card
@@ -119279,7 +119279,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bLuk,5+getrefine();
+      bonus bLuk,6+getrefine();
       bonus bCritical,7+getrefine();
   - Id: 84375
     AegisName: Elite_Orc_Baby_Card
@@ -119309,7 +119309,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bVit,5;
+      bonus bVit,6;
       bonus bHPrecovRate,42;
   - Id: 84378
     AegisName: Elite_Acidus_Card
@@ -119421,9 +119421,9 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bVit,5;
+      bonus bVit,6;
       bonus bMaxHPrate,7;
-      bonus bDef,3;
+      bonus bDef,4;
   - Id: 84387
     AegisName: Elite_Ancient_Mimic_Card
     Name: Elite Ancient Mimic Card
@@ -119438,7 +119438,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bAgi,readparam(bLuk)/10;
-      bonus bLuk,4;
+      bonus bLuk,5;
   - Id: 84388
     AegisName: Elite_Deathword_Card
     Name: Elite Death Word Card
@@ -119501,7 +119501,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus4 bAutoSpellWhenHit,"DC_WINKCHARM",1,140,1;
-      bonus bLuk,4;
+      bonus bLuk,5;
   - Id: 84401
     AegisName: Elite_Alicel_Card
     Name: Elite Alicel Card
@@ -119516,7 +119516,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bFlee,28;
-      bonus bDef,4;
+      bonus bDef,5;
   - Id: 84402
     AegisName: Elite_Aliot_Card
     Name: Elite Aliot Card
@@ -119530,7 +119530,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAllStats,3;
+      bonus bAllStats,4;
       bonus bMaxHPrate,7;
   - Id: 84404
     AegisName: Elite_Skogul_Card
@@ -119546,7 +119546,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus2 bAddEffWhenHit,Eff_Bleeding,2800;
-      bonus bAgi,4;
+      bonus bAgi,5;
   - Id: 84405
     AegisName: Elite_Frus_Card
     Name: Elite Frus Card
@@ -119561,7 +119561,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bMagicDamageReturn,14+getrefine()*2;
-      bonus bMdef,4;
+      bonus bMdef,5;
   - Id: 84409
     AegisName: Elite_Agav_Card
     Name: Elite Agav Card
@@ -119607,7 +119607,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bStr,5;
+      bonus bStr,6;
       autobonus "{ bonus bCritical,140; }",42,5000,BF_WEAPON,"{ specialeffect2 EF_ENHANCE; }";
   - Id: 84412
     AegisName: Elite_Isilla_Card
@@ -119624,7 +119624,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bInt,5;
+      bonus bInt,6;
       autobonus "{ bonus bCastrate,-70; bonus bFlee,42; }",140,5000,BF_MAGIC,"{ specialeffect2 EF_SUFFRAGIUM; }";
   - Id: 84413
     AegisName: Elite_Hodremlin_Card
@@ -119670,7 +119670,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bInt,4;
+      bonus bInt,5;
       bonus3 bAutoSpell,"MG_FROSTDIVER",5,112;
   - Id: 84416
     AegisName: Elite_Siroma_Card
@@ -119687,7 +119687,7 @@ Body:
     Script: |
       bonus2 bSkillAtk,"MG_COLDBOLT",70;
       bonus2 bCastrate,"MG_COLDBOLT",-70;
-      bonus bInt,3;
+      bonus bInt,4;
   - Id: 84417
     AegisName: Elite_Ice_Titan_Card
     Name: Elite Ice Titan Card
@@ -119717,7 +119717,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus3 bAutoSpell,"MG_COLDBOLT",5,140;
-      bonus bInt,3;
+      bonus bInt,4;
   - Id: 84420
     AegisName: Elite_Muscipular_Card
     Name: Elite Muscipular Card
@@ -119779,7 +119779,7 @@ Body:
     Script: |
       skill "TF_PICKSTONE",1;
       skill "TF_THROWSTONE",1;
-      bonus bVit,4;
+      bonus bVit,5;
       bonus bMaxHP,420;
   - Id: 84432
     AegisName: Elite_Magmaring_Card
@@ -119812,7 +119812,7 @@ Body:
     Script: |
       bonus2 bSkillAtk,"MG_FIREBOLT",70;
       bonus2 bCastrate,"MG_FIREBOLT",-70;
-      bonus bInt,3;
+      bonus bInt,4;
   - Id: 84434
     AegisName: Elite_Knocker_Card
     Name: Elite Knocker Card
@@ -119829,7 +119829,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus2 bAddRace,RC_Formless,21;
-      bonus bDef,3;
+      bonus bDef,4;
   - Id: 84435
     AegisName: Elite_Zombie_Slaughter_Card
     Name: Elite Zombie Slaughter Card
@@ -120064,7 +120064,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bMaxHPrate,16;
-      bonus bVit,3;
+      bonus bVit,4;
   - Id: 84787
     AegisName: Elite_Lost_Woodsman_Card
     Name: Elite Lost Woodsman Card
@@ -120137,7 +120137,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAgi,5;
+      bonus bAgi,6;
       bonus bFlee,14;
   - Id: 84792
     AegisName: Elite_Hollow_Elder_Card
@@ -120226,7 +120226,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAgi,4;
+      bonus bAgi,5;
       bonus bAspdRate,7;
   - Id: 84798
     AegisName: Elite_Forest_Wraith_Card
@@ -120241,7 +120241,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bVit,5;
+      bonus bVit,6;
       bonus bMaxHPrate,14;
   - Id: 84799
     AegisName: Elite_Wailing_Banshee_Card
@@ -120294,7 +120294,7 @@ Body:
     Script: |
       bonus bLuk,7;
       bonus bCritical,7;
-      bonus bFlee2,4;
+      bonus bFlee2,5;
   - Id: 84803
     AegisName: Elite_Hedge_Piglet_Card
     Name: Elite Hedge Piglet Card
@@ -120342,7 +120342,7 @@ Body:
     Script: |
       bonus bMaxSPrate,16;
       bonus bSPrecovRate,56;
-      bonus bAgi,3;
+      bonus bAgi,4;
   - Id: 84806
     AegisName: Elite_Thornback_Beetle_Card
     Name: Elite Thornback Beetle Card
@@ -120356,7 +120356,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bDef,5;
+      bonus bDef,6;
       bonus bShortWeaponDamageReturn,21;
       bonus bMaxHP,420;
   - Id: 84807
@@ -120387,8 +120387,8 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAgi,4;
-      bonus bDex,4;
+      bonus bAgi,5;
+      bonus bDex,5;
       bonus2 bGetZenyNum,100,20;
   - Id: 84809
     AegisName: Elite_Burrow_Mole_Card
@@ -120418,7 +120418,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAgi,5;
+      bonus bAgi,6;
       bonus bAspdRate,7;
   - Id: 84811
     AegisName: Elite_Briar_Spider_Card
@@ -120435,7 +120435,7 @@ Body:
     Script: |
       bonus2 bSubEle,Ele_Poison,49;
       bonus2 bAddEffWhenHit,Eff_Poison,1400;
-      bonus bDef,3;
+      bonus bDef,4;
   - Id: 84812
     AegisName: Elite_Lucky_Hare_Card
     Name: Elite Lucky Hare Card
@@ -120467,7 +120467,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bMaxHPrate,21;
-      bonus bVit,5;
+      bonus bVit,6;
       bonus bNoKnockback;
   - Id: 84815
     AegisName: Elite_Capspore_Card
@@ -120485,7 +120485,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus2 bResEff,Eff_Poison,8400;
-      bonus bDef,4;
+      bonus bDef,5;
       bonus bMaxHP,420;
   - Id: 84816
     AegisName: Elite_Rot_Roach_Card
@@ -120517,7 +120517,7 @@ Body:
     Script: |
       bonus bMaxHPrate,14;
       bonus2 bSubEle,Ele_Earth,28;
-      bonus bDef,3;
+      bonus bDef,4;
   - Id: 84818
     AegisName: Elite_Nutthief_Card
     Name: Elite Nutthief Card
@@ -120532,7 +120532,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bDex,7;
-      bonus bAgi,3;
+      bonus bAgi,4;
       bonus bHit,7;
   - Id: 84819
     AegisName: Elite_Glowfly_Card
@@ -120548,7 +120548,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bBaseAtk,21;
-      bonus bInt,3;
+      bonus bInt,4;
       bonus2 bAddEff,Eff_Sleep,2100;
   - Id: 84820
     AegisName: Elite_Rootworm_Card
@@ -120595,7 +120595,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bMaxHP,1120;
-      bonus bDef,4;
+      bonus bDef,5;
       bonus2 bAddEffWhenHit,Eff_Stun,1400;
   - Id: 84823
     AegisName: Elite_Hollow_Bat_Card
@@ -120687,7 +120687,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bStr,5;
+      bonus bStr,6;
       bonus bDef,7;
   - Id: 84830
     AegisName: Elite_Brood_Nurse_Card
@@ -120703,7 +120703,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bAddItemHealRate,35;
-      bonus bVit,4;
+      bonus bVit,5;
       bonus bHPrecovRate,35;
   - Id: 84831
     AegisName: Elite_Dead_Delver_Card
@@ -120752,8 +120752,8 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus2 bResEff,Eff_Blind,8400;
-      bonus bDex,4;
-      bonus bDef,4;
+      bonus bDex,5;
+      bonus bDef,5;
   - Id: 84834
     AegisName: Elite_Amber_Egg_Sac_Card
     Name: Elite Amber Egg Sac Card
@@ -120770,7 +120770,7 @@ Body:
       bonus bMdef,7;
       bonus2 bSubEle,Ele_Earth,42;
       bonus bMaxHPrate,16;
-      bonus bVit,4;
+      bonus bVit,5;
   - Id: 84835
     AegisName: Elite_Delver_Foreman_Card
     Name: Elite Delver Foreman Card
@@ -120845,7 +120845,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAgi,4;
+      bonus bAgi,5;
       bonus bLuk,7;
       skill "TF_THROWSTONE",1;
   - Id: 84841
@@ -120865,7 +120865,7 @@ Body:
     Script: |
       bonus bHit,14;
       bonus2 bSubEle,Ele_Wind,28;
-      bonus bDex,3;
+      bonus bDex,4;
   - Id: 84842
     AegisName: Elite_Poacher_Card
     Name: Elite Poacher Card
@@ -120879,7 +120879,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bDex,4;
+      bonus bDex,5;
       bonus bLongAtkRate,16;
       bonus2 bSkillAtk,"AC_DOUBLE",35;
   - Id: 84843
@@ -120911,7 +120911,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bBaseAtk,35;
-      bonus bDex,5;
+      bonus bDex,6;
       bonus2 bAddEff,Eff_Sleep,2100;
   - Id: 84845
     AegisName: Elite_Old_Greyback_Card
@@ -120958,7 +120958,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAgi,5;
+      bonus bAgi,6;
       bonus bFlee,14;
   - Id: 84848
     AegisName: Elite_Moon_Jelly_Card
@@ -120977,7 +120977,7 @@ Body:
     Script: |
       bonus2 bResEff,Eff_Sleep,8400;
       bonus bMaxSPrate,14;
-      bonus bInt,3;
+      bonus bInt,4;
   - Id: 84849
     AegisName: Elite_Silt_Crab_Card
     Name: Elite Silt Crab Card
@@ -120992,7 +120992,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus2 bSubRace,RC_Fish,49;
-      bonus bDef,5;
+      bonus bDef,6;
   - Id: 84850
     AegisName: Elite_Ink_Squid_Card
     Name: Elite Ink Squid Card
@@ -121038,7 +121038,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bStr,5;
+      bonus bStr,6;
       bonus bShortAtkRate,11;
   - Id: 84853
     AegisName: Elite_Mossback_Turtle_Card
@@ -121069,7 +121069,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bInt,4;
+      bonus bInt,5;
       bonus2 bSkillAtk,"MG_COLDBOLT",35;
       bonus2 bSkillAtk,"MG_FROSTDIVER",35;
   - Id: 84855
@@ -121088,7 +121088,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus2 bResEff,Eff_Freeze,10000;
-      bonus bInt,4;
+      bonus bInt,5;
       bonus bMaxSPrate,14;
   - Id: 84856
     AegisName: Elite_Present_Thief_Card
@@ -121103,7 +121103,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAgi,5;
+      bonus bAgi,6;
       bonus bFlee,14;
       // Candy Canes can only be spent in December (christmas.txt), so the card only adds them to drops then.
       if (gettime(DT_MONTH) == DECEMBER)
@@ -121121,7 +121121,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAgi,5;
+      bonus bAgi,6;
       bonus bFlee,14;
       bonus bSpeedRate,14;
   - Id: 84858
@@ -121137,7 +121137,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bVit,5;
+      bonus bVit,6;
       bonus bMaxHPrate,16;
       bonus2 bSubEle,Ele_Water,21;
   - Id: 84859
@@ -121153,7 +121153,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bInt,4;
+      bonus bInt,5;
       bonus bHealPower,35;
   - Id: 84860
     AegisName: Elite_Jack_In_The_Box_Card
@@ -121200,7 +121200,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAgi,5;
+      bonus bAgi,6;
       bonus bAspdRate,11;
       bonus bFlee,14;
   - Id: 84865
@@ -121234,7 +121234,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bStr,5;
+      bonus bStr,6;
       bonus bMaxHPrate,11;
       bonus4 bAutoSpellWhenHit,"AL_HEAL",5,140,0;
   - Id: 84867
@@ -121267,7 +121267,7 @@ Body:
     Script: |
       bonus bMaxHPrate,16;
       bonus2 bSubEle,Ele_Water,28;
-      bonus bAgi,4;
+      bonus bAgi,5;
   - Id: 84869
     AegisName: Elite_Funeral_Puppet_Card
     Name: Elite Funeral Puppet Card
@@ -121281,7 +121281,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bInt,4;
+      bonus bInt,5;
       bonus2 bSkillAtk,"MG_SOULSTRIKE",56;
       bonus2 bSkillAtk,"MG_NAPALMBEAT",56;
   - Id: 84870
@@ -121315,7 +121315,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bInt,4;
+      bonus bInt,5;
       bonus bHealPower,28;
       bonus bMaxSPrate,14;
   - Id: 84872
@@ -121332,7 +121332,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bMaxHPrate,14;
-      bonus bVit,5;
+      bonus bVit,6;
       bonus2 bAddEffWhenHit,Eff_Curse,1400;
   - Id: 84873
     AegisName: Elite_Moon_Fox_Card
@@ -121379,7 +121379,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAgi,5;
+      bonus bAgi,6;
       bonus bFlee2,8;
       autobonus2 "{ bonus bFlee2,42; }",70,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_WIND; }";
   - Id: 84876
@@ -121411,7 +121411,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bDex,4;
+      bonus bDex,5;
       bonus bLongAtkRate,16;
       bonus bFlee,14;
   - Id: 84878
@@ -121427,8 +121427,8 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bInt,4;
-      bonus bDex,4;
+      bonus bInt,5;
+      bonus bDex,5;
       bonus bCastrate,-14;
   - Id: 84880
     AegisName: Elite_Dune_Crawler_Card
@@ -121444,7 +121444,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bMaxHPrate,16;
-      bonus bDef,5;
+      bonus bDef,6;
       bonus2 bSubEle,Ele_Earth,35;
   - Id: 84881
     AegisName: Elite_Sunscale_Lizard_Card
@@ -121491,7 +121491,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bLongAtkDef,35;
-      bonus bDex,4;
+      bonus bDex,5;
       bonus bFlee,11;
   - Id: 84884
     AegisName: Elite_Glass_Scorpion_Card
@@ -121525,7 +121525,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bFlee,21;
-      bonus bFlee2,5;
+      bonus bFlee2,6;
   - Id: 84886
     AegisName: Elite_Dust_Devil_Card
     Name: Elite Dust Devil Card
@@ -121540,7 +121540,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bNoKnockback;
-      bonus bDef,5;
+      bonus bDef,6;
       bonus bMaxHP,700;
   - Id: 84887
     AegisName: Elite_Carrion_Bat_Card
@@ -121555,7 +121555,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAgi,5;
+      bonus bAgi,6;
       bonus2 bHPDrainRate,210,8;
   - Id: 84888
     AegisName: Elite_Old_Sunback_Card
@@ -121604,7 +121604,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bInt,4;
+      bonus bInt,5;
       bonus bMaxSPrate,14;
       bonus bCastrate,-7;
   - Id: 84892
@@ -121651,8 +121651,8 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bInt,3;
-      bonus bMatkRate,4;
+      bonus bInt,4;
+      bonus bMatkRate,5;
       bonus2 bMagicAtkEle,Ele_Fire,14;
   - Id: 84895
     AegisName: Elite_Crypt_Mummy_Card
@@ -121682,7 +121682,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bVit,4;
+      bonus bVit,5;
       bonus bMaxHP,560;
       bonus2 bAddEffWhenHit,Eff_Curse,700;
   - Id: 84897
@@ -121714,8 +121714,8 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bStr,3;
-      bonus bAgi,3;
+      bonus bStr,4;
+      bonus bAgi,4;
       bonus bAspdRate,7;
   - Id: 84899
     AegisName: Elite_Tomb_Guardian_Card
@@ -121745,8 +121745,8 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAgi,3;
-      bonus bVit,3;
+      bonus bAgi,4;
+      bonus bVit,4;
       bonus bMaxHPrate,11;
   - Id: 84902
     AegisName: Elite_Spine_Cactus_Card
@@ -121762,7 +121762,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bShortWeaponDamageReturn,7;
-      bonus bDef,4;
+      bonus bDef,5;
       bonus2 bSubRace,RC_Insect,21;
   - Id: 84903
     AegisName: Elite_Cliff_Hornet_Card
@@ -121777,7 +121777,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAgi,4;
+      bonus bAgi,5;
       bonus bFlee,14;
       bonus2 bSubEle,Ele_Wind,21;
   - Id: 84904
@@ -121793,8 +121793,8 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bVit,4;
-      bonus bDef,5;
+      bonus bVit,5;
+      bonus bDef,6;
       bonus bMaxHP,420;
   - Id: 84905
     AegisName: Elite_Dustwing_Card
@@ -121812,7 +121812,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus2 bResEff,Eff_Sleep,10000;
-      bonus bAgi,3;
+      bonus bAgi,4;
       bonus bFlee,7;
   - Id: 84906
     AegisName: Elite_Canyon_Strider_Card
@@ -121827,8 +121827,8 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAgi,4;
-      bonus bAspdRate,4;
+      bonus bAgi,5;
+      bonus bAspdRate,5;
       bonus bHit,14;
   - Id: 84907
     AegisName: Elite_Ridge_Mantis_Card
@@ -121858,7 +121858,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bStr,5;
+      bonus bStr,6;
       bonus bAtkRate,7;
   - Id: 84909
     AegisName: Elite_Scythe_Matriarch_Card
@@ -121873,7 +121873,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bDex,4;
+      bonus bDex,5;
       bonus bCritAtkRate,21;
   - Id: 84910
     AegisName: Elite_Chirring_Elder_Card
@@ -121888,7 +121888,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAgi,5;
+      bonus bAgi,6;
       bonus bFlee,11;
       bonus bMaxHPrate,7;
   - Id: 84912
@@ -121904,8 +121904,8 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bDef,5;
-      bonus bVit,3;
+      bonus bDef,6;
+      bonus bVit,4;
       bonus2 bSubRace,RC_Insect,14;
   - Id: 84913
     AegisName: Elite_Hive_Drone_Card
@@ -121920,9 +121920,9 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAgi,3;
+      bonus bAgi,4;
       bonus bHit,11;
-      bonus bAspdRate,3;
+      bonus bAspdRate,4;
   - Id: 84914
     AegisName: Elite_Brood_Pupa_Card
     Name: Elite Brood Pupa Card
@@ -121938,7 +121938,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bVit,3;
+      bonus bVit,4;
       bonus bMaxHPrate,7;
       bonus bHPrecovRate,14;
   - Id: 84915
@@ -121955,7 +121955,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus2 bResEff,Eff_Blind,10000;
-      bonus bInt,4;
+      bonus bInt,5;
       bonus2 bSubEle,Ele_Fire,21;
   - Id: 84916
     AegisName: Elite_Chitin_Thief_Card
@@ -121970,8 +121970,8 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAgi,3;
-      bonus bLuk,4;
+      bonus bAgi,4;
+      bonus bLuk,5;
       bonus bFlee,11;
   - Id: 84917
     AegisName: Elite_Hive_Soldier_Card
@@ -122001,8 +122001,8 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bStr,4;
-      bonus bVit,4;
+      bonus bStr,5;
+      bonus bVit,5;
       bonus bDef,7;
       bonus2 bSubRace,RC_Insect,14;
   - Id: 84919
@@ -122018,7 +122018,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bInt,4;
+      bonus bInt,5;
       bonus2 bResEff,Eff_Sleep,10000;
       bonus2 bSubEle,Ele_Wind,28;
   - Id: 84920
@@ -122034,7 +122034,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bVit,5;
+      bonus bVit,6;
       bonus bMaxHPrate,14;
       bonus2 bSubEle,Ele_Poison,35;
   - Id: 84922
@@ -122050,7 +122050,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bVit,3;
+      bonus bVit,4;
       bonus2 bSubEle,Ele_Poison,28;
       bonus bMaxHP,280;
   - Id: 84923
@@ -122066,7 +122066,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAgi,4;
+      bonus bAgi,5;
       bonus bFlee,11;
       bonus bMaxSP,70;
   - Id: 84924
@@ -122082,8 +122082,8 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAgi,3;
-      bonus bDex,3;
+      bonus bAgi,4;
+      bonus bDex,4;
       bonus2 bAddRace,RC_Brute,7;
   - Id: 84925
     AegisName: Elite_Scrub_Drake_Card
@@ -122098,7 +122098,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bVit,4;
+      bonus bVit,5;
       bonus2 bSubRace,RC_Dragon,21;
       bonus bMaxHPrate,7;
   - Id: 84926
@@ -122116,7 +122116,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bDex,4;
+      bonus bDex,5;
       bonus bLongAtkRate,7;
   - Id: 84927
     AegisName: Elite_Sky_Drake_Card
@@ -122131,7 +122131,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAgi,4;
+      bonus bAgi,5;
       bonus2 bSubEle,Ele_Wind,21;
       bonus bFlee,7;
   - Id: 84928
@@ -122162,8 +122162,8 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bStr,4;
-      bonus bAgi,4;
+      bonus bStr,5;
+      bonus bAgi,5;
       bonus bAspdRate,7;
   - Id: 84930
     AegisName: Elite_Old_Galefang_Card
@@ -122178,7 +122178,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAgi,4;
+      bonus bAgi,5;
       bonus bMaxHPrate,7;
       autobonus2 "{ bonus bAspdRate,14; }",70,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_WIND; }";
   - Id: 84931
@@ -122196,7 +122196,7 @@ Body:
     Script: |
       bonus2 bSubEle,Ele_Wind,35;
       bonus2 bSubRace,RC_Dragon,14;
-      bonus bMdef,4;
+      bonus bMdef,5;
   - Id: 84933
     AegisName: Elite_Mire_Toad_Card
     Name: Elite Mire Toad Card
@@ -122210,7 +122210,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAgi,3;
+      bonus bAgi,4;
       bonus bMaxHP,420;
       bonus2 bSubEle,Ele_Water,14;
   - Id: 84934
@@ -122229,8 +122229,8 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus2 bResEff,Eff_Poison,10000;
-      bonus bVit,3;
-      bonus bMaxHPrate,4;
+      bonus bVit,4;
+      bonus bMaxHPrate,5;
   - Id: 84935
     AegisName: Elite_Shore_Crab_Card
     Name: Elite Shore Crab Card
@@ -122244,9 +122244,9 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bDef,4;
+      bonus bDef,5;
       bonus2 bSubRace,RC_Fish,21;
-      bonus bVit,3;
+      bonus bVit,4;
   - Id: 84936
     AegisName: Elite_Mirage_Mote_Card
     Name: Elite Mirage Mote Card
@@ -122260,8 +122260,8 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bInt,4;
-      bonus bMatkRate,4;
+      bonus bInt,5;
+      bonus bMatkRate,5;
       bonus bMaxSPrate,7;
   - Id: 84937
     AegisName: Elite_Date_Thief_Card
@@ -122276,9 +122276,9 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bLuk,4;
-      bonus bFlee2,4;
-      bonus bAgi,3;
+      bonus bLuk,5;
+      bonus bFlee2,5;
+      bonus bAgi,4;
   - Id: 84938
     AegisName: Elite_Miasma_Cloud_Card
     Name: Elite Miasma Cloud Card
@@ -122292,7 +122292,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bInt,3;
+      bonus bInt,4;
       bonus bMdef,7;
       bonus2 bSubEle,Ele_Poison,21;
   - Id: 84939
@@ -122308,7 +122308,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bInt,4;
+      bonus bInt,5;
       bonus bCastrate,-7;
       bonus3 bAddEff,Eff_Sleep,1400,ATF_MAGIC;
   - Id: 84940
@@ -122339,7 +122339,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bStr,5;
+      bonus bStr,6;
       bonus bHit,21;
       bonus bMaxHPrate,7;
       bonus2 bAddEff,Eff_Poison,1400;
@@ -122356,7 +122356,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bDex,5;
+      bonus bDex,6;
       bonus bFlee,16;
       autobonus2 "{ bonus bFlee,42; }",140,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_FROSTWEAPON; }";
   - Id: 84944
@@ -122372,7 +122372,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bStr,3;
+      bonus bStr,4;
       bonus bMaxHP,280;
       bonus2 bSubRace,RC_Undead,14;
   - Id: 84945
@@ -122389,8 +122389,8 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bLongAtkDef,14;
-      bonus bDex,3;
-      bonus bAgi,2;
+      bonus bDex,4;
+      bonus bAgi,3;
   - Id: 84946
     AegisName: Elite_Burial_Doll_Card
     Name: Elite Burial Doll Card
@@ -122404,8 +122404,8 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bInt,3;
-      bonus bDex,3;
+      bonus bInt,4;
+      bonus bDex,4;
       bonus bMaxSP,140;
   - Id: 84947
     AegisName: Elite_Obelisk_Golem_Card
@@ -122420,8 +122420,8 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bDef,4;
-      bonus bVit,3;
+      bonus bDef,5;
+      bonus bVit,4;
       bonus2 bSubEle,Ele_Earth,14;
   - Id: 84948
     AegisName: Elite_Tomb_Wraith_Card
@@ -122439,7 +122439,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus2 bResEff,Eff_Curse,10000;
-      bonus bInt,3;
+      bonus bInt,4;
       bonus bMaxSPrate,7;
   - Id: 84949
     AegisName: Elite_Tomb_Charger_Card
@@ -122454,7 +122454,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAgi,3;
+      bonus bAgi,4;
       bonus bFlee,7;
       bonus2 bSubEle,Ele_Dark,21;
   - Id: 84950
@@ -122487,7 +122487,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bVit,4;
+      bonus bVit,5;
       bonus bShortWeaponDamageReturn,21;
       bonus2 bSubRace,RC_DemiHuman,21;
       bonus2 bSubRace,RC_Player_Human,21;
@@ -122504,8 +122504,8 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bDef,5;
-      bonus bMdef,4;
+      bonus bDef,6;
+      bonus bMdef,5;
       bonus2 bSubRace,RC_Undead,28;
       bonus2 bAddEffWhenHit,Eff_Stun,1400;
   - Id: 84953
@@ -122521,7 +122521,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bInt,5;
+      bonus bInt,6;
       bonus bMatkRate,8;
       bonus bMaxSPrate,11;
       bonus3 bAddEff,Eff_Curse,1400,ATF_MAGIC;
@@ -122538,8 +122538,8 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bDex,3;
-      bonus bMatkRate,4;
+      bonus bDex,4;
+      bonus bMatkRate,5;
       bonus bMaxSP,70;
   - Id: 84956
     AegisName: Elite_Cinder_Scorpion_Card
@@ -122555,7 +122555,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus2 bSubEle,Ele_Fire,21;
-      bonus bAgi,3;
+      bonus bAgi,4;
       bonus bFlee,7;
   - Id: 84957
     AegisName: Elite_Furnace_Hound_Card
@@ -122570,9 +122570,9 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAgi,3;
+      bonus bAgi,4;
       bonus bMaxHPrate,7;
-      bonus bDex,2;
+      bonus bDex,3;
   - Id: 84958
     AegisName: Elite_Sun_Djinn_Card
     Name: Elite Sun Djinn Card
@@ -122588,9 +122588,9 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bInt,3;
+      bonus bInt,4;
       bonus3 bAutoSpell,"MG_FIREBOLT",3,70;
-      bonus bMdef,3;
+      bonus bMdef,4;
   - Id: 84959
     AegisName: Elite_Ash_Drake_Card
     Name: Elite Ash Drake Card
@@ -122604,7 +122604,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bStr,3;
+      bonus bStr,4;
       bonus bBaseAtk,14;
       bonus2 bAddRace,RC_Dragon,21;
   - Id: 84960
@@ -122621,8 +122621,8 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus2 bSubEle,Ele_Fire,28;
-      bonus bMdef,4;
-      bonus bInt,2;
+      bonus bMdef,5;
+      bonus bInt,3;
   - Id: 84961
     AegisName: Elite_Brand_Imp_Card
     Name: Elite Brand Imp Card
@@ -122653,7 +122653,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bDefEle,Ele_Fire;
-      bonus bVit,4;
+      bonus bVit,5;
       bonus bMaxHPrate,7;
   - Id: 84963
     AegisName: Elite_Molten_Salamander_Card
@@ -122684,8 +122684,8 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAgi,4;
-      bonus bDex,3;
+      bonus bAgi,5;
+      bonus bDex,4;
       bonus bMaxHPrate,11;
       bonus bMaxSPrate,11;
   - Id: 84965
@@ -122703,7 +122703,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bInt,3;
+      bonus bInt,4;
       bonus2 bResEff,Eff_Sleep,7000;
       bonus bMaxSPrate,7;
   - Id: 84966
@@ -122719,8 +122719,8 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bVit,3;
-      bonus bDef,3;
+      bonus bVit,4;
+      bonus bDef,4;
       bonus2 bSubEle,Ele_Neutral,7;
   - Id: 84967
     AegisName: Elite_Royal_Mummy_Card
@@ -122751,7 +122751,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bLuk,5;
+      bonus bLuk,6;
       bonus bCritical,11;
       bonus2 bAddRace,RC_Formless,28;
   - Id: 84970
@@ -122767,7 +122767,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAgi,4;
+      bonus bAgi,5;
       bonus bMaxHPrate,8;
       bonus bFlee,7;
   - Id: 84971
@@ -122783,7 +122783,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAgi,3;
+      bonus bAgi,4;
       bonus bCritical,11;
       bonus2 bAddRace,RC_Brute,21;
   - Id: 84972
@@ -122799,8 +122799,8 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bVit,4;
-      bonus bDef,5;
+      bonus bVit,5;
+      bonus bDef,6;
       bonus2 bAddEffWhenHit,Eff_Bleeding,700;
   - Id: 84973
     AegisName: Elite_Canopy_Beetle_Card
@@ -122815,9 +122815,9 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bDef,2;
+      bonus bDef,3;
       bonus2 bSubRace,RC_Insect,28;
-      bonus bMaxHPrate,5;
+      bonus bMaxHPrate,6;
   - Id: 84974
     AegisName: Elite_Thornrose_Card
     Name: Elite Thornrose Card
@@ -122833,7 +122833,7 @@ Body:
     Script: |
       bonus2 bSubEle,Ele_Wind,28;
       bonus bFlee,11;
-      bonus bAgi,3;
+      bonus bAgi,4;
   - Id: 84975
     AegisName: Elite_Mandrake_Shrieker_Card
     Name: Elite Mandrake Shrieker Card
@@ -122849,7 +122849,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bInt,3;
+      bonus bInt,4;
       bonus2 bResEff,Eff_Silence,7000;
       bonus bMaxSPrate,7;
   - Id: 84976
@@ -122865,8 +122865,8 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bStr,4;
-      bonus bDex,4;
+      bonus bStr,5;
+      bonus bDex,5;
       bonus2 bAddEff,Eff_Poison,1400;
       bonus2 bAddRace,RC_Plant,28;
   - Id: 84977
@@ -122882,7 +122882,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bVit,4;
+      bonus bVit,5;
       bonus bMaxHPrate,11;
       bonus2 bSubRace,RC_Brute,21;
   - Id: 84978
@@ -122898,9 +122898,9 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bVit,4;
+      bonus bVit,5;
       bonus bMaxHPrate,8;
-      bonus bDef,2;
+      bonus bDef,3;
   - Id: 84979
     AegisName: Elite_Rootborer_Card
     Name: Elite Rootborer Card
@@ -122914,7 +122914,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bStr,3;
+      bonus bStr,4;
       bonus2 bAddEle,Ele_Earth,21;
       bonus bBaseAtk,14;
       bonus bHit,7;
@@ -122933,7 +122933,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bDex,4;
+      bonus bDex,5;
       bonus2 bResEff,Eff_Blind,7000;
       bonus bHit,7;
   - Id: 84981
@@ -122950,8 +122950,8 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus2 bSubEle,Ele_Dark,28;
-      bonus bMdef,4;
-      bonus bInt,3;
+      bonus bMdef,5;
+      bonus bInt,4;
   - Id: 84982
     AegisName: Elite_Lost_Digger_Card
     Name: Elite Lost Digger Card
@@ -122965,8 +122965,8 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bVit,3;
-      bonus bDef,4;
+      bonus bVit,4;
+      bonus bDef,5;
       bonus2 bSubRace,RC_Undead,14;
   - Id: 84983
     AegisName: Elite_Root_Gnome_Card
@@ -122982,8 +122982,8 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus2 bSubEle,Ele_Earth,28;
-      bonus bMaxHPrate,5;
-      bonus bVit,2;
+      bonus bMaxHPrate,6;
+      bonus bVit,3;
   - Id: 84984
     AegisName: Elite_Bloodroot_Card
     Name: Elite Bloodroot Card
@@ -122997,7 +122997,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bVit,5;
+      bonus bVit,6;
       bonus bMaxHPrate,11;
       bonus2 bHPDrainRate,140,14;
       bonus2 bSubEle,Ele_Fire,14;
@@ -123014,7 +123014,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bStr,3;
+      bonus bStr,4;
       bonus2 bAddEff,Eff_Poison,1400;
       bonus2 bAddEff,Eff_Curse,700;
       bonus2 bAddRace,RC_Plant,21;
@@ -123032,7 +123032,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAgi,2;
+      bonus bAgi,3;
       bonus bMaxHPrate,11;
       bonus2 bSubEle,Ele_Earth,35;
       bonus2 bSubRace,RC_Plant,21;
@@ -123049,8 +123049,8 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bStr,4;
-      bonus bDex,4;
+      bonus bStr,5;
+      bonus bDex,5;
       bonus2 bAddRace,RC_Undead,28;
       bonus2 bAddEff,Eff_Curse,1400;
       bonus bHPGainValue,42;
@@ -123069,7 +123069,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bStr,3;
+      bonus bStr,4;
       bonus bBaseAtk,14;
       bonus bHit,14;
       bonus2 bAddRace,RC_DemiHuman,14;
@@ -123089,7 +123089,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bDex,5;
+      bonus bDex,6;
       bonus bLongAtkRate,7;
       bonus bHit,7;
   - Id: 84991
@@ -123105,7 +123105,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAgi,5;
+      bonus bAgi,6;
       bonus bFlee,14;
       bonus bCritical,7;
   - Id: 84992
@@ -123123,7 +123123,7 @@ Body:
     Script: |
       bonus2 bSubEle,Ele_Poison,28;
       bonus2 bResEff,Eff_Poison,7000;
-      bonus bAgi,2;
+      bonus bAgi,3;
   - Id: 84993
     AegisName: Elite_Vine_Orc_Card
     Name: Elite Vine Orc Card
@@ -123137,9 +123137,9 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bVit,4;
+      bonus bVit,5;
       bonus bMaxHPrate,8;
-      bonus bDef,2;
+      bonus bDef,3;
   - Id: 84994
     AegisName: Elite_Mudback_Bear_Card
     Name: Elite Mudback Bear Card
@@ -123154,8 +123154,8 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus2 bSubRace,RC_Brute,28;
-      bonus bMaxHPrate,5;
-      bonus bVit,2;
+      bonus bMaxHPrate,6;
+      bonus bVit,3;
   - Id: 84995
     AegisName: Elite_Bog_Hydra_Card
     Name: Elite Bog Hydra Card
@@ -123185,7 +123185,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bStr,4;
+      bonus bStr,5;
       bonus bBaseAtk,14;
       bonus2 bAddEff,Eff_Stun,1400;
       bonus2 bAddRace,RC_DemiHuman,28;
@@ -123205,9 +123205,9 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bInt,3;
+      bonus bInt,4;
       bonus2 bResEff,Eff_Sleep,7000;
-      bonus bMdef,4;
+      bonus bMdef,5;
   - Id: 84999
     AegisName: Elite_Blood_Gnat_Card
     Name: Elite Blood Gnat Card
@@ -123221,7 +123221,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAgi,5;
+      bonus bAgi,6;
       bonus bFlee,14;
       bonus bCritical,7;
       bonus2 bHPDrainRate,70,7;
@@ -123239,8 +123239,8 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus2 bSubEle,Ele_Poison,28;
-      bonus bVit,3;
-      bonus bMaxHPrate,4;
+      bonus bVit,4;
+      bonus bMaxHPrate,5;
   - Id: 85002
     AegisName: Elite_Webwood_Centipede_Card
     Name: Elite Webwood Centipede Card
@@ -123272,7 +123272,7 @@ Body:
     Script: |
       bonus bMaxHPrate,11;
       bonus2 bSubEle,Ele_Earth,14;
-      bonus bVit,2;
+      bonus bVit,3;
   - Id: 85004
     AegisName: Elite_Lichenback_Tortoise_Card
     Name: Elite Lichenback Tortoise Card
@@ -123286,9 +123286,9 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bDef,4;
-      bonus bVit,3;
-      bonus bMaxHPrate,5;
+      bonus bDef,5;
+      bonus bVit,4;
+      bonus bMaxHPrate,6;
   - Id: 85005
     AegisName: Elite_Silk_Matriarch_Card
     Name: Elite Silk Matriarch Card
@@ -123320,8 +123320,8 @@ Body:
     Script: |
       bonus2 bAddEff,Eff_Curse,1400;
       bonus2 bAddRace,RC_Demon,28;
-      bonus bInt,4;
-      bonus bDex,4;
+      bonus bInt,5;
+      bonus bDex,5;
   - Id: 85007
     AegisName: Elite_Grotto_Spider_Card
     Name: Elite Grotto Spider Card
@@ -123335,7 +123335,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAgi,4;
+      bonus bAgi,5;
       bonus bFlee,14;
       bonus bMaxHPrate,7;
   - Id: 85008
@@ -123370,7 +123370,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus2 bResEff,Eff_Silence,7000;
-      bonus bAgi,4;
+      bonus bAgi,5;
       bonus bFlee,11;
   - Id: 85010
     AegisName: Elite_Grotto_Centipede_Card
@@ -123387,7 +123387,7 @@ Body:
     Script: |
       bonus2 bSubEle,Ele_Poison,21;
       bonus bMaxHPrate,9;
-      bonus bVit,2;
+      bonus bVit,3;
   - Id: 85011
     AegisName: Elite_Grotto_Hornet_Card
     Name: Elite Grotto Hornet Card
@@ -123401,7 +123401,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bDex,4;
+      bonus bDex,5;
       bonus bAspdRate,7;
       bonus bHit,14;
   - Id: 85012
@@ -123419,7 +123419,7 @@ Body:
     Script: |
       bonus2 bSubRace,RC_Demon,21;
       bonus2 bResEff,Eff_Confusion,7000;
-      bonus bVit,2;
+      bonus bVit,3;
   - Id: 85013
     AegisName: Elite_Spider_Egg_Sac_Card
     Name: Elite Spider Egg Sac Card
@@ -123435,7 +123435,7 @@ Body:
     Script: |
       bonus bMaxHPrate,9;
       bonus bHPrecovRate,42;
-      bonus bVit,4;
+      bonus bVit,5;
   - Id: 85014
     AegisName: Elite_Pitcher_Trap_Card
     Name: Elite Pitcher Trap Card
@@ -123467,8 +123467,8 @@ Body:
     Script: |
       bonus2 bSubEle,Ele_Poison,28;
       bonus2 bResEff,Eff_Curse,7000;
-      bonus bMaxHPrate,4;
-      bonus bVit,2;
+      bonus bMaxHPrate,5;
+      bonus bVit,3;
   - Id: 85016
     AegisName: Elite_Temple_Warden_Card
     Name: Elite Temple Warden Card
@@ -123483,8 +123483,8 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus2 bResEff,Eff_Stun,7000;
-      bonus bMaxHPrate,4;
-      bonus bDef,3;
+      bonus bMaxHPrate,5;
+      bonus bDef,4;
   - Id: 85017
     AegisName: Elite_Ruin_Raider_Card
     Name: Elite Ruin Raider Card
@@ -123500,7 +123500,7 @@ Body:
     Script: |
       bonus bBaseAtk,28;
       bonus bCritical,7;
-      bonus bAspdRate,4;
+      bonus bAspdRate,5;
       bonus2 bAddEff,Eff_Bleeding,700;
   - Id: 85018
     AegisName: Elite_Rubble_Crawler_Card
@@ -123516,8 +123516,8 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus2 bSubEle,Ele_Earth,21;
-      bonus bVit,4;
-      bonus bMaxHPrate,5;
+      bonus bVit,5;
+      bonus bMaxHPrate,6;
   - Id: 85019
     AegisName: Elite_Mossy_Colossus_Card
     Name: Elite Mossy Colossus Card
@@ -123532,8 +123532,8 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus2 bSubRace,RC_Formless,21;
-      bonus bDef,4;
-      bonus bVit,3;
+      bonus bDef,5;
+      bonus bVit,4;
   - Id: 85020
     AegisName: Elite_Vine_Dryad_Card
     Name: Elite Vine Dryad Card
@@ -123550,9 +123550,9 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus2 bResEff,Eff_Sleep,7000;
-      bonus bInt,4;
+      bonus bInt,5;
       bonus bSPrecovRate,28;
-      bonus bMaxSPrate,4;
+      bonus bMaxSPrate,5;
   - Id: 85021
     AegisName: Elite_Vine_Statue_Card
     Name: Elite Vine-Choked Statue Card
@@ -123568,7 +123568,7 @@ Body:
     Script: |
       bonus bLongAtkDef,14;
       bonus2 bResEff,Eff_Blind,7000;
-      bonus bVit,2;
+      bonus bVit,3;
   - Id: 85022
     AegisName: Elite_Lost_Temple_Blade_Card
     Name: Elite Lost Temple Blade Card
@@ -123598,7 +123598,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bInt,4;
+      bonus bInt,5;
       bonus bMatkRate,7;
       bonus2 bResEff,Eff_Curse,7000;
   - Id: 85024
@@ -123632,7 +123632,7 @@ Body:
     Script: |
       bonus bMaxHPrate,8;
       bonus2 bSubEle,Ele_Water,14;
-      bonus bVit,4;
+      bonus bVit,5;
   - Id: 85026
     AegisName: Elite_Rockpool_Star_Card
     Name: Elite Rockpool Star Card
@@ -123647,7 +123647,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus2 bResEff,Eff_Freeze,7000;
-      bonus bAgi,3;
+      bonus bAgi,4;
       bonus bFlee,11;
   - Id: 85027
     AegisName: Elite_Barnacle_Crawler_Card
@@ -123663,8 +123663,8 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus2 bSubRace,RC_Fish,21;
-      bonus bDef,4;
-      bonus bVit,3;
+      bonus bDef,5;
+      bonus bVit,4;
   - Id: 85028
     AegisName: Elite_Tidewrack_Lurker_Card
     Name: Elite Tidewrack Lurker Card
@@ -123680,7 +123680,7 @@ Body:
     Script: |
       bonus2 bResEff,Eff_Poison,7000;
       bonus2 bSubEle,Ele_Poison,14;
-      bonus bMaxHPrate,4;
+      bonus bMaxHPrate,5;
   - Id: 85029
     AegisName: Elite_Wreck_Gull_Card
     Name: Elite Wreck Gull Card
@@ -123696,10 +123696,10 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bDex,5;
+      bonus bDex,6;
       bonus bHit,14;
-      bonus bAgi,3;
-      bonus bCritical,4;
+      bonus bAgi,4;
+      bonus bCritical,5;
   - Id: 85030
     AegisName: Elite_Beacon_Keeper_Card
     Name: Elite Beacon Keeper Card
@@ -123713,7 +123713,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bInt,5;
+      bonus bInt,6;
       bonus bMatkRate,9;
       bonus2 bSkillAtk,"MG_FIREBOLT",14;
   - Id: 85031
@@ -123747,7 +123747,7 @@ Body:
     Script: |
       bonus bBaseAtk,28;
       bonus2 bAddEle,Ele_Water,21;
-      bonus bStr,3;
+      bonus bStr,4;
   - Id: 85033
     AegisName: Elite_Reef_Merman_Card
     Name: Elite Reef Merman Card
@@ -123763,7 +123763,7 @@ Body:
     Script: |
       bonus2 bSubEle,Ele_Water,28;
       bonus bMdef,7;
-      bonus bInt,3;
+      bonus bInt,4;
   - Id: 85034
     AegisName: Elite_Smuggler_Lookout_Card
     Name: Elite Smuggler Lookout Card
@@ -123779,7 +123779,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bDex,5;
+      bonus bDex,6;
       bonus bLongAtkRate,9;
       bonus bHit,7;
   - Id: 85035
@@ -123797,7 +123797,7 @@ Body:
     Script: |
       bonus2 bSubEle,Ele_Fire,28;
       bonus bFlee,11;
-      bonus bAgi,3;
+      bonus bAgi,4;
   - Id: 85036
     AegisName: Elite_Cove_Otter_Card
     Name: Elite Cove Otter Card
@@ -123811,8 +123811,8 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAgi,4;
-      bonus bAspdRate,5;
+      bonus bAgi,5;
+      bonus bAspdRate,6;
       bonus bFlee,11;
   - Id: 85037
     AegisName: Elite_Bilge_Clam_Card
@@ -123827,8 +123827,8 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bVit,3;
-      bonus bDef,4;
+      bonus bVit,4;
+      bonus bDef,5;
       bonus2 bResEff,Eff_Stun,4200;
   - Id: 85038
     AegisName: Elite_Smugglers_Mine_Card
@@ -123843,7 +123843,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bStr,4;
+      bonus bStr,5;
       bonus bBaseAtk,21;
       bonus2 bResEff,Eff_Stun,4200;
   - Id: 85039
@@ -123908,8 +123908,8 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bVit,3;
-      bonus bMaxHPrate,5;
+      bonus bVit,4;
+      bonus bMaxHPrate,6;
       bonus2 bResEff,Eff_Curse,7000;
   - Id: 85043
     AegisName: Elite_Hymnless_Acolyte_Card
@@ -123926,8 +123926,8 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bInt,4;
-      bonus bMdef,4;
+      bonus bInt,5;
+      bonus bMdef,5;
       bonus2 bResEff,Eff_Silence,7000;
   - Id: 85044
     AegisName: Elite_Bonefin_Card
@@ -123958,7 +123958,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAgi,3;
+      bonus bAgi,4;
       bonus bMaxHPrate,7;
       bonus2 bResEff,Eff_Poison,7000;
   - Id: 85046
@@ -123974,7 +123974,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAgi,3;
+      bonus bAgi,4;
       bonus bFlee,11;
       bonus2 bResEff,Eff_Freeze,7000;
   - Id: 85047
@@ -123990,7 +123990,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bDex,4;
+      bonus bDex,5;
       bonus bHit,14;
       bonus bLongAtkRate,7;
   - Id: 85048
@@ -124006,7 +124006,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bStr,4;
+      bonus bStr,5;
       bonus2 bAddRace,RC_Undead,21;
       bonus2 bIgnoreDefRaceRate,RC_Undead,42;
   - Id: 85049
@@ -124022,7 +124022,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAgi,5;
+      bonus bAgi,6;
       bonus bAspdRate,7;
       bonus bFlee,14;
       bonus2 bAddEff,Eff_Freeze,700;
@@ -124041,7 +124041,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bInt,3;
+      bonus bInt,4;
       bonus bMaxSPrate,7;
       bonus2 bResEff,Eff_Sleep,7000;
   - Id: 85051
@@ -124057,8 +124057,8 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bVit,3;
-      bonus bMdef,4;
+      bonus bVit,4;
+      bonus bMdef,5;
       bonus2 bResEff,Eff_Curse,7000;
   - Id: 85052
     AegisName: Elite_Ossuary_Hopper_Card
@@ -124073,7 +124073,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bVit,3;
+      bonus bVit,4;
       bonus bMaxHPrate,7;
       bonus2 bResEff,Eff_Stun,4200;
   - Id: 85053
@@ -124089,7 +124089,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bMaxHPrate,5;
+      bonus bMaxHPrate,6;
       bonus2 bSubEle,Ele_Water,14;
       bonus2 bResEff,Eff_Poison,7000;
   - Id: 85054
@@ -124105,9 +124105,9 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bInt,4;
-      bonus bMatkRate,5;
-      bonus bMdef,4;
+      bonus bInt,5;
+      bonus bMatkRate,6;
+      bonus bMdef,5;
   - Id: 85055
     AegisName: Elite_Reliquary_Doll_Card
     Name: Elite Reliquary Doll Card
@@ -124137,7 +124137,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bVit,5;
+      bonus bVit,6;
       bonus bMaxHPrate,14;
       bonus bShortWeaponDamageReturn,14;
   - Id: 85057
@@ -124153,7 +124153,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bInt,3;
+      bonus bInt,4;
       bonus bMatkRate,7;
       bonus bCastrate,-11;
   - Id: 85058
@@ -124169,7 +124169,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAgi,4;
+      bonus bAgi,5;
       bonus bFlee,21;
       bonus2 bSubRace,RC_Demon,28;
       bonus2 bResEff,Eff_Silence,7000;
@@ -124186,7 +124186,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bStr,4;
+      bonus bStr,5;
       bonus2 bAddEle,Ele_Water,35;
       bonus2 bAddRace,RC_Demon,21;
       bonus bHPGainValue,28;
@@ -124205,7 +124205,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAgi,4;
+      bonus bAgi,5;
       bonus bFlee,14;
       bonus bMaxHPrate,7;
   - Id: 85061
@@ -124221,8 +124221,8 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bDef,4;
-      bonus bVit,2;
+      bonus bDef,5;
+      bonus bVit,3;
       bonus2 bSubEle,Ele_Water,21;
   - Id: 85062
     AegisName: Elite_Deep_Knight_Card
@@ -124237,7 +124237,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bStr,3;
+      bonus bStr,4;
       bonus bBaseAtk,21;
       bonus2 bAddSize,Size_Large,14;
       bonus2 bAddEle,Ele_Water,21;
@@ -124256,7 +124256,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bInt,4;
+      bonus bInt,5;
       bonus bMatkRate,8;
       bonus2 bMagicAtkEle,Ele_Water,21;
   - Id: 85064
@@ -124273,7 +124273,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus2 bResEff,Eff_Curse,7000;
-      bonus bMaxHPrate,5;
+      bonus bMaxHPrate,6;
       bonus2 bSubEle,Ele_Dark,14;
   - Id: 85065
     AegisName: Elite_Headless_Knight_Card
@@ -124288,7 +124288,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bVit,4;
+      bonus bVit,5;
       bonus bMaxHPrate,7;
       bonus2 bResEff,Eff_Stun,4200;
   - Id: 85066
@@ -124321,8 +124321,8 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus2 bResEff,Eff_Poison,7000;
-      bonus bVit,3;
-      bonus bMaxHPrate,5;
+      bonus bVit,4;
+      bonus bMaxHPrate,6;
   - Id: 85068
     AegisName: Elite_Hanged_Man_Card
     Name: Elite Hanged Man Card
@@ -124339,8 +124339,8 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus2 bResEff,Eff_Curse,4200; bonus2 bResEff,Eff_Silence,4200;
-      bonus bInt,3;
-      bonus bMdef,4;
+      bonus bInt,4;
+      bonus bMdef,5;
   - Id: 85069
     AegisName: Elite_Lantern_Lad_Card
     Name: Elite Lantern Lad Card
@@ -124355,8 +124355,8 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus2 bSubRace,RC_Undead,21;
-      bonus bDef,4;
-      bonus bVit,3;
+      bonus bDef,5;
+      bonus bVit,4;
   - Id: 85070
     AegisName: Elite_Gallows_Witch_Card
     Name: Elite Gallows Witch Card
@@ -124370,7 +124370,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bInt,5;
+      bonus bInt,6;
       bonus bMatkRate,7;
       bonus2 bMagicAtkEle,Ele_Dark,21;
   - Id: 85071
@@ -124386,7 +124386,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAgi,5;
+      bonus bAgi,6;
       bonus bFlee,16;
       bonus bMaxHPrate,7;
       bonus2 bAddEff,Eff_Sleep,1400;
@@ -124404,7 +124404,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus2 bSubEle,Ele_Earth,21;
-      bonus bMaxHPrate,5;
+      bonus bMaxHPrate,6;
       bonus bFlee,16;
   - Id: 85073
     AegisName: Elite_Weeping_Widow_Card
@@ -124423,7 +124423,7 @@ Body:
     Script: |
       bonus2 bResEff,Eff_Curse,4200; bonus2 bResEff,Eff_Blind,4200;
       bonus bMaxSPrate,7;
-      bonus bInt,3;
+      bonus bInt,4;
   - Id: 85074
     AegisName: Elite_River_Wraith_Card
     Name: Elite River Wraith Card
@@ -124439,7 +124439,7 @@ Body:
     Script: |
       bonus bMaxHPrate,8;
       bonus2 bSubRace,RC_Undead,14;
-      bonus bVit,3;
+      bonus bVit,4;
   - Id: 85075
     AegisName: Elite_Grief_Willow_Card
     Name: Elite Grief Willow Card
@@ -124454,8 +124454,8 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus2 bSubEle,Ele_Water,21;
-      bonus bDef,4;
-      bonus bMaxHPrate,4;
+      bonus bDef,5;
+      bonus bMaxHPrate,5;
   - Id: 85076
     AegisName: Elite_Mire_Pilgrim_Card
     Name: Elite Mire Pilgrim Card
@@ -124469,7 +124469,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bVit,4;
+      bonus bVit,5;
       bonus bMaxHPrate,7;
       bonus2 bResEff,Eff_Poison,4200;
   - Id: 85077
@@ -124502,7 +124502,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAgi,4;
+      bonus bAgi,5;
       bonus bAspdRate,7;
       bonus3 bAutoSpell,"MG_SOULSTRIKE",3,42;
   - Id: 85079
@@ -124520,7 +124520,7 @@ Body:
     Script: |
       bonus bMaxHPrate,8;
       bonus2 bSubEle,Ele_Water,21;
-      bonus bVit,3;
+      bonus bVit,4;
   - Id: 85080
     AegisName: Elite_Shore_Ghoul_Card
     Name: Elite Shore Ghoul Card
@@ -124554,7 +124554,7 @@ Body:
     Script: |
       bonus2 bResEff,Eff_Silence,4200; bonus2 bResEff,Eff_Sleep,4200;
       bonus bMaxSPrate,7;
-      bonus bDex,3;
+      bonus bDex,4;
   - Id: 85082
     AegisName: Elite_Shellback_Crawler_Card
     Name: Elite Shellback Crawler Card
@@ -124568,7 +124568,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bDef,4;
+      bonus bDef,5;
       bonus2 bSubEle,Ele_Water,14;
       bonus2 bSubRace,RC_Fish,21;
   - Id: 85083
@@ -124616,7 +124616,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bInt,4;
+      bonus bInt,5;
       bonus bCastrate,-7;
       bonus bMaxSPrate,7;
       bonus5 bAutoSpell,"MG_COLDBOLT",3,70,BF_MAGIC,1;
@@ -124635,7 +124635,7 @@ Body:
     Script: |
       bonus bMaxHPrate,7;
       bonus2 bSubEle,Ele_Fire,21;
-      bonus bStr,3;
+      bonus bStr,4;
   - Id: 85087
     AegisName: Elite_Cinder_Nun_Card
     Name: Elite Cinder Nun Card
@@ -124652,7 +124652,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus2 bResEff,Eff_Blind,4200; bonus2 bResEff,Eff_Curse,4200;
-      bonus bInt,3;
+      bonus bInt,4;
       bonus bMaxSPrate,7;
   - Id: 85088
     AegisName: Elite_Flagellant_Card
@@ -124668,7 +124668,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bMaxHPrate,8;
-      bonus bAgi,3;
+      bonus bAgi,4;
       bonus bFlee,14;
   - Id: 85089
     AegisName: Elite_Soot_Gargoyle_Card
@@ -124685,7 +124685,7 @@ Body:
     Script: |
       bonus bLongAtkDef,14;
       bonus2 bSubEle,Ele_Wind,21;
-      bonus bDex,4;
+      bonus bDex,5;
   - Id: 85090
     AegisName: Elite_Relic_Keeper_Card
     Name: Elite Relic Keeper Card
@@ -124699,7 +124699,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bDef,3;
+      bonus bDef,4;
       bonus2 bSubRace,RC_Undead,21;
       bonus2 bResEff,Eff_Stone,4200;
   - Id: 85091
@@ -124731,7 +124731,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bInt,4;
+      bonus bInt,5;
       bonus2 bMagicAtkEle,Ele_Fire,21;
       bonus bMaxSPrate,7;
       bonus5 bAutoSpell,"MG_FIREBALL",3,70,BF_MAGIC,1;
@@ -124748,7 +124748,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bDef,3;
+      bonus bDef,4;
       bonus2 bSubRace,RC_Demon,21;
       bonus2 bResEff,Eff_Silence,4200;
   - Id: 85094
@@ -124767,7 +124767,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus2 bResEff,Eff_Confusion,4200; bonus2 bResEff,Eff_Sleep,4200;
-      bonus bDex,3;
+      bonus bDex,4;
       bonus bMaxSPrate,7;
   - Id: 85095
     AegisName: Elite_Damned_Sellsword_Card
@@ -124784,8 +124784,8 @@ Body:
     Script: |
       bonus bMaxHPrate,7;
       bonus2 bResEff,Eff_Bleeding,4200;
-      bonus bStr,3;
-      bonus bVit,2;
+      bonus bStr,4;
+      bonus bVit,3;
   - Id: 85096
     AegisName: Elite_Gate_Hound_Card
     Name: Elite Gate Hound Card
@@ -124801,7 +124801,7 @@ Body:
     Script: |
       bonus bMaxHPrate,7;
       bonus2 bSubEle,Ele_Fire,21;
-      bonus bAgi,3;
+      bonus bAgi,4;
   - Id: 85097
     AegisName: Elite_Hells_Jester_Card
     Name: Elite Hell's Jester Card
@@ -124815,8 +124815,8 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bLuk,4;
-      bonus bFlee2,5;
+      bonus bLuk,5;
+      bonus bFlee2,6;
       bonus2 bResEff,Eff_Curse,4200;
       bonus bCritical,7;
   - Id: 85098
@@ -124832,8 +124832,8 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bFlee2,5;
-      bonus bDex,4;
+      bonus bFlee2,6;
+      bonus bDex,5;
       bonus bNearAtkDef,14;
   - Id: 85099
     AegisName: Elite_Blood_Countess_Card
@@ -124850,7 +124850,7 @@ Body:
     Script: |
       bonus2 bHPDrainRate,140,7;
       bonus bAspdRate,7;
-      bonus bStr,4;
+      bonus bStr,5;
       bonus2 bAddRace,RC_DemiHuman,21;
   - Id: 85100
     AegisName: Elite_Hell_Warden_Card
@@ -124883,7 +124883,7 @@ Body:
     Script: |
       bonus bMaxHPrate,7;
       bonus2 bSubEle,Ele_Fire,21;
-      bonus bVit,3;
+      bonus bVit,4;
   - Id: 85102
     AegisName: Elite_Cinder_Fiend_Card
     Name: Elite Cinder Fiend Card
@@ -124915,7 +124915,7 @@ Body:
     Script: |
       bonus2 bSubEle,Ele_Fire,21;
       bonus2 bSubRace,RC_Demon,21;
-      bonus bMdef,4;
+      bonus bMdef,5;
   - Id: 85104
     AegisName: Elite_Hellfire_Mule_Card
     Name: Elite Hellfire Mule Card
@@ -124929,8 +124929,8 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bStr,3;
-      bonus bVit,3;
+      bonus bStr,4;
+      bonus bVit,4;
       bonus bMaxHPrate,7;
       bonus2 bSubRace,RC_Demon,14;
   - Id: 85105
@@ -124947,9 +124947,9 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus2 bSubEle,Ele_Fire,14;
-      bonus bDef,3;
+      bonus bDef,4;
       bonus2 bResEff,Eff_Stun,4200;
-      bonus bVit,2;
+      bonus bVit,3;
   - Id: 85106
     AegisName: Elite_Slag_Construct_Card
     Name: Elite Slag Construct Card
@@ -124963,7 +124963,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bDef,3;
+      bonus bDef,4;
       bonus bMaxHPrate,7;
       bonus2 bSubSize,Size_Large,14;
   - Id: 85107
@@ -124981,7 +124981,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bInt,3;
+      bonus bInt,4;
       bonus bMatkRate,7;
       bonus bMaxSPrate,7;
   - Id: 85108
@@ -124999,8 +124999,8 @@ Body:
     Script: |
       bonus bMaxHPrate,7;
       bonus2 bSubEle,Ele_Fire,28;
-      bonus bStr,4;
-      bonus bDef,2;
+      bonus bStr,5;
+      bonus bDef,3;
   - Id: 85109
     AegisName: Elite_Ashbound_Ronin_Card
     Name: Elite Ashbound Ronin Card
@@ -125032,10 +125032,10 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bInt,3;
+      bonus bInt,4;
       bonus2 bSubEle,Ele_Dark,21;
       bonus2 bResEff,Eff_Silence,4200;
-      bonus bMdef,3;
+      bonus bMdef,4;
   - Id: 85111
     AegisName: Elite_Throne_Guard_Card
     Name: Elite Throne Guard Card
@@ -125049,7 +125049,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bDef,3;
+      bonus bDef,4;
       bonus2 bSubRace,RC_Undead,21;
       bonus bMaxHPrate,7;
   - Id: 85112
@@ -125067,7 +125067,7 @@ Body:
     Script: |
       bonus2 bSubEle,Ele_Ghost,21;
       bonus bFlee,14;
-      bonus bAgi,4;
+      bonus bAgi,5;
   - Id: 85113
     AegisName: Elite_Despair_Card
     Name: Elite Despair Card
@@ -125083,7 +125083,7 @@ Body:
     Script: |
       bonus2 bAddRace,RC_Undead,21;
       bonus2 bAddEle,Ele_Ghost,21;
-      bonus bStr,3;
+      bonus bStr,4;
       bonus bBaseAtk,21;
   - Id: 85114
     AegisName: Elite_Storm_Harpy_Card
@@ -125100,8 +125100,8 @@ Body:
     Script: |
       bonus2 bSubEle,Ele_Wind,21;
       bonus bFlee,14;
-      bonus bAgi,3;
-      bonus bMaxHPrate,4;
+      bonus bAgi,4;
+      bonus bMaxHPrate,5;
   - Id: 85115
     AegisName: Elite_Thundergoat_Card
     Name: Elite Thundergoat Card
@@ -125116,7 +125116,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bMaxHPrate,8;
-      bonus bDef,3;
+      bonus bDef,4;
       bonus2 bSubEle,Ele_Wind,14;
   - Id: 85116
     AegisName: Elite_Gale_Spirit_Card
@@ -125132,9 +125132,9 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bAspdRate,7;
-      bonus bAgi,3;
-      bonus bDex,3;
-      bonus bFlee,4;
+      bonus bAgi,4;
+      bonus bDex,4;
+      bonus bFlee,5;
   - Id: 85117
     AegisName: Elite_Cliffhoof_Card
     Name: Elite Cliffhoof Card
@@ -125149,7 +125149,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bMaxHPrate,9;
-      bonus bAgi,4;
+      bonus bAgi,5;
       bonus bFlee,11;
   - Id: 85118
     AegisName: Elite_Thunderbeak_Card
@@ -125182,8 +125182,8 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bDex,4;
-      bonus bInt,4;
+      bonus bDex,5;
+      bonus bInt,5;
       bonus bLongAtkRate,14;
   - Id: 85120
     AegisName: Elite_Frost_Troll_Card
@@ -125198,7 +125198,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bDef,3;
+      bonus bDef,4;
       bonus2 bSubEle,Ele_Water,21;
       bonus bMaxHPrate,7;
   - Id: 85121
@@ -125217,7 +125217,7 @@ Body:
       bonus2 bSubEle,Ele_Water,21;
       bonus2 bSubRace,RC_Demon,14;
       bonus bFlee,11;
-      bonus bAgi,3;
+      bonus bAgi,4;
   - Id: 85122
     AegisName: Elite_Rime_Giant_Card
     Name: Elite Rime Giant Card
@@ -125232,7 +125232,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bMaxHPrate,11;
-      bonus bVit,3;
+      bonus bVit,4;
       bonus2 bSubEle,Ele_Water,14;
   - Id: 85123
     AegisName: Elite_Frost_Hag_Card
@@ -125249,7 +125249,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bInt,4;
+      bonus bInt,5;
       bonus bMatkRate,8;
       bonus bMaxSPrate,7;
   - Id: 85124
@@ -125265,10 +125265,10 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bInt,3;
-      bonus bDex,4;
+      bonus bInt,4;
+      bonus bDex,5;
       bonus bCastrate,-7;
-      bonus bMaxSPrate,4;
+      bonus bMaxSPrate,5;
   - Id: 85125
     AegisName: Elite_Rime_Mammoth_Card
     Name: Elite Rime Mammoth Card
@@ -125300,7 +125300,7 @@ Body:
     Script: |
       bonus bMaxHPrate,9;
       bonus bMaxSPrate,9;
-      bonus bAgi,4;
+      bonus bAgi,5;
       bonus2 bSubEle,Ele_Water,14;
   - Id: 85127
     AegisName: Elite_Roost_Drake_Card
@@ -125317,7 +125317,7 @@ Body:
     Script: |
       bonus bMaxHPrate,7;
       bonus2 bSubEle,Ele_Fire,21;
-      bonus bDef,3;
+      bonus bDef,4;
   - Id: 85128
     AegisName: Elite_Venom_Wyrm_Card
     Name: Elite Venom Wyrm Card
@@ -125334,7 +125334,7 @@ Body:
       bonus2 bSubEle,Ele_Poison,21;
       bonus2 bResEff,Eff_Poison,4200;
       bonus bFlee,7;
-      bonus bAgi,3;
+      bonus bAgi,4;
   - Id: 85129
     AegisName: Elite_Roost_Wyrmling_Card
     Name: Elite Roost Wyrmling Card
@@ -125349,8 +125349,8 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bMaxHPrate,8;
-      bonus bAgi,3;
-      bonus bVit,3;
+      bonus bAgi,4;
+      bonus bVit,4;
       bonus bFlee,8;
   - Id: 85130
     AegisName: Elite_Goldscale_Drake_Card
@@ -125366,7 +125366,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus2 bSubRace,RC_Dragon,21;
-      bonus bDef,3;
+      bonus bDef,4;
       bonus bMaxHPrate,7;
   - Id: 85131
     AegisName: Elite_Roost_Tyrant_Card
@@ -125383,7 +125383,7 @@ Body:
     Script: |
       bonus2 bAddRace,RC_Dragon,21;
       bonus2 bAddSize,Size_Large,14;
-      bonus bStr,3;
+      bonus bStr,4;
       bonus bBaseAtk,21;
   - Id: 85132
     AegisName: Elite_Einherjar_Thrall_Card
@@ -125399,8 +125399,8 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bMaxHPrate,8;
-      bonus bVit,4;
-      bonus bDef,3;
+      bonus bVit,5;
+      bonus bDef,4;
   - Id: 85133
     AegisName: Elite_Shieldmaiden_Card
     Name: Elite Shieldmaiden Card
@@ -125415,7 +125415,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus2 bSubRace,RC_Demon,21;
-      bonus bDef,3;
+      bonus bDef,4;
       bonus bMaxHPrate,7;
   - Id: 85134
     AegisName: Elite_Storm_Spirit_Card
@@ -125432,8 +125432,8 @@ Body:
     Script: |
       bonus2 bSubEle,Ele_Wind,21;
       bonus bFlee,8;
-      bonus bAgi,3;
-      bonus bAspdRate,4;
+      bonus bAgi,4;
+      bonus bAspdRate,5;
   - Id: 85135
     AegisName: Elite_Valkyrie_Sentinel_Card
     Name: Elite Valkyrie Sentinel Card
@@ -125451,7 +125451,7 @@ Body:
     Script: |
       bonus2 bSubRace,RC_Angel,14;
       bonus bMdef,7;
-      bonus bInt,3;
+      bonus bInt,4;
       bonus bMaxSPrate,8;
   - Id: 85136
     AegisName: Elite_Runeblade_Card
@@ -125466,10 +125466,10 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bStr,4;
+      bonus bStr,5;
       bonus bCritical,7;
       bonus bBaseAtk,14;
-      bonus bAspdRate,4;
+      bonus bAspdRate,5;
   - Id: 85137
     AegisName: Elite_Temple_Herald_Card
     Name: Elite Temple Herald Card
@@ -125484,9 +125484,9 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bMaxSPrate,11;
-      bonus bInt,3;
-      bonus bDex,3;
-      bonus bMaxHPrate,5;
+      bonus bInt,4;
+      bonus bDex,4;
+      bonus bMaxHPrate,6;
   - Id: 85138
     AegisName: Elite_Greedwolf_Card
     Name: Elite Greedwolf Card
@@ -125502,7 +125502,7 @@ Body:
     Script: |
       bonus2 bAddRace,RC_Angel,21;
       bonus2 bAddSize,Size_Medium,14;
-      bonus bStr,3;
+      bonus bStr,4;
       bonus bBaseAtk,21;
   - Id: 85139
     AegisName: Elite_Einherjar_Knight_Card
@@ -125517,10 +125517,10 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bStr,4;
-      bonus bVit,3;
+      bonus bStr,5;
+      bonus bVit,4;
       bonus bMaxHPrate,7;
-      bonus bDef,2;
+      bonus bDef,3;
   - Id: 85140
     AegisName: Elite_Einherjar_Assassin_Card
     Name: Elite Einherjar Assassin Card
@@ -125535,9 +125535,9 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bCritical,8;
-      bonus bAgi,4;
+      bonus bAgi,5;
       bonus bFlee,7;
-      bonus bAspdRate,4;
+      bonus bAspdRate,5;
   - Id: 85141
     AegisName: Elite_Einherjar_Smith_Card
     Name: Elite Einherjar Smith Card
@@ -125552,9 +125552,9 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bBaseAtk,21;
-      bonus bStr,3;
+      bonus bStr,4;
       bonus2 bAddSize,Size_Large,11;
-      bonus bMaxHPrate,4;
+      bonus bMaxHPrate,5;
   - Id: 85142
     AegisName: Elite_Einherjar_Priestess_Card
     Name: Elite Einherjar Priestess Card
@@ -125571,9 +125571,9 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bHealPower,11;
-      bonus bInt,3;
+      bonus bInt,4;
       bonus bMaxSPrate,8;
-      bonus bMdef,5;
+      bonus bMdef,6;
   - Id: 85143
     AegisName: Elite_Einherjar_Archer_Card
     Name: Elite Einherjar Archer Card
@@ -125588,7 +125588,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bLongAtkRate,11;
-      bonus bDex,4;
+      bonus bDex,5;
       bonus bHit,8;
   - Id: 85144
     AegisName: Elite_Einherjar_Sorceress_Card
@@ -125605,7 +125605,7 @@ Body:
     Script: |
       bonus bMatkRate,9;
       bonus2 bSkillAtk,"WZ_JUPITEL",35;
-      bonus bInt,4;
+      bonus bInt,5;
   - Id: 85145
     AegisName: Elite_Gallows_Shroud_Card
     Name: Elite Gallows Shroud Card
@@ -125636,7 +125636,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bStr,4;
+      bonus bStr,5;
       bonus2 bAddRace,RC_Undead,35;
       bonus2 bAddEle,Ele_Dark,21;
       bonus2 bAddEff,Eff_Stun,420;
@@ -125654,11 +125654,11 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAgi,4;
+      bonus bAgi,5;
       bonus bFlee,16;
       bonus2 bSubEle,Ele_Dark,21;
       bonus bMaxHPrate,8;
-      bonus bAspdRate,5;
+      bonus bAspdRate,6;
   - Id: 85148
     AegisName: Elite_Mire_Lantern_Card
     Name: Elite Will-o'-the-Mire Card
@@ -125672,7 +125672,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bInt,4;
+      bonus bInt,5;
       bonus2 bSubEle,Ele_Water,21;
       bonus bMatkRate,8;
       bonus2 bResEff,Eff_Blind,7000;
@@ -125692,7 +125692,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bDex,5;
+      bonus bDex,6;
       bonus bHit,25;
       bonus2 bResEff,Eff_Blind,7000;
       bonus2 bResEff,Eff_Poison,7000;
@@ -125714,7 +125714,7 @@ Body:
       bonus2 bSubRace,RC_Undead,21;
       bonus bNearAtkDef,8;
       bonus2 bResEff,Eff_Stun,7000;
-      bonus bVit,3;
+      bonus bVit,4;
   - Id: 85151
     AegisName: Elite_Pyre_Abbot_Card
     Name: Elite Pyre Abbot Card
@@ -125731,7 +125731,7 @@ Body:
       bonus bMaxHPrate,11;
       bonus bMaxSPrate,11;
       bonus2 bSubEle,Ele_Fire,14;
-      bonus bInt,3;
+      bonus bInt,4;
       bonus2 bResEff,Eff_Silence,7000;
   - Id: 85152
     AegisName: Elite_Bellwarden_Card
@@ -125746,7 +125746,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bDef,3;
+      bonus bDef,4;
       bonus2 bSubEle,Ele_Dark,21;
       bonus2 bSubRace,RC_Undead,14;
       bonus2 bResEff,Eff_Stun,7000;
@@ -125765,7 +125765,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bMaxHPrate,11;
-      bonus bDef,4;
+      bonus bDef,5;
       bonus2 bSubRace,RC_Demon,21;
       bonus2 bResEff,Eff_Stun,7000;
   - Id: 85154
@@ -125783,7 +125783,7 @@ Body:
     Script: |
       bonus2 bSubEle,Ele_Ghost,28;
       bonus2 bResEff,Eff_Curse,7000;
-      bonus bInt,4;
+      bonus bInt,5;
       bonus bMaxSPrate,11;
       bonus bFlee,14;
   - Id: 85155
@@ -125801,7 +125801,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bStr,5;
+      bonus bStr,6;
       bonus bHit,8;
       bonus bCritical,11;
       bonus bCritAtkRate,21;
@@ -125819,7 +125819,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bDef,3;
+      bonus bDef,4;
       bonus2 bSubEle,Ele_Fire,28;
       bonus bMaxHPrate,11;
       bonus2 bResEff,Eff_Stun,7000;
@@ -125839,7 +125839,7 @@ Body:
       bonus bMaxHPrate,11;
       bonus bMaxSPrate,11;
       bonus2 bSubEle,Ele_Fire,21;
-      bonus bAgi,4;
+      bonus bAgi,5;
       bonus bFlee,14;
   - Id: 85158
     AegisName: Elite_Pale_Chamberlain_Card
@@ -125857,7 +125857,7 @@ Body:
       bonus bMaxHPrate,11;
       bonus2 bSubRace,RC_Demon,21;
       bonus2 bSubEle,Ele_Dark,14;
-      bonus bVit,4;
+      bonus bVit,5;
       bonus bMdef,7;
   - Id: 85159
     AegisName: Elite_Thunderhead_Owl_Card
@@ -125874,8 +125874,8 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bDex,5;
-      bonus bInt,4;
+      bonus bDex,6;
+      bonus bInt,5;
       bonus2 bSubEle,Ele_Wind,28;
       bonus bMaxSPrate,11;
       bonus bCastrate,-7;
@@ -125892,7 +125892,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bDef,3;
+      bonus bDef,4;
       bonus2 bSubEle,Ele_Wind,28;
       bonus bMaxHPrate,11;
       bonus2 bResEff,Eff_Stun,7000;
@@ -125910,8 +125910,8 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bDex,5;
-      bonus bInt,5;
+      bonus bDex,6;
+      bonus bInt,6;
       bonus2 bSubEle,Ele_Water,21;
       bonus bMaxSPrate,9;
       bonus bCastrate,-8;
@@ -125928,7 +125928,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAgi,5;
+      bonus bAgi,6;
       bonus bMaxHPrate,11;
       bonus2 bSubEle,Ele_Water,21;
       bonus bFlee,11;
@@ -125965,8 +125965,8 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bStr,4;
-      bonus bVit,4;
+      bonus bStr,5;
+      bonus bVit,5;
       bonus2 bSubEle,Ele_Earth,21;
       bonus2 bSubRace,RC_Dragon,14;
       bonus bMaxHPrate,12;
@@ -125987,8 +125987,8 @@ Body:
       bonus2 bSubEle,Ele_Water,21;
       bonus2 bSubEle,Ele_Wind,21;
       bonus bMaxHPrate,11;
-      bonus bDef,2;
-      bonus bMdef,2;
+      bonus bDef,3;
+      bonus bMdef,3;
   - Id: 85166
     AegisName: Elite_Valhall_Warden_Card
     Name: Elite Valhall Warden Card
@@ -126002,7 +126002,7 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bVit,4;
+      bonus bVit,5;
       bonus bMaxHPrate,9;
       bonus2 bSubEle,Ele_Dark,21;
       bonus bHPrecovRate,56;
@@ -126020,11 +126020,11 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bStr,4;
+      bonus bStr,5;
       bonus bMaxHPrate,14;
       bonus2 bSubRace,RC_Angel,28;
       bonus bCritical,7;
-      bonus bDef,2;
+      bonus bDef,3;
   - Id: 85168
     AegisName: Elite_Hlidskjalf_Watcher_Card
     Name: Elite Hlidskjalf Watcher Card
@@ -126040,8 +126040,8 @@ Body:
       BuyingStore: true
       DropEffect: RED_PILLAR
     Script: |
-      bonus bDex,5;
-      bonus bInt,4;
+      bonus bDex,6;
+      bonus bInt,5;
       bonus2 bSubEle,Ele_Wind,21;
       bonus bLongAtkRate,11;
       bonus bHit,14;
@@ -126060,9 +126060,9 @@ Body:
     Script: |
       bonus2 bAddRace,RC_DemiHuman,21;
       bonus2 bAddSize,Size_Large,14;
-      bonus bStr,4;
+      bonus bStr,5;
       bonus bBaseAtk,28;
-      bonus bAspdRate,4;
+      bonus bAspdRate,5;
   # End of elite cards.
   # Card albums: box items that open into a regular card (board #158). Written by deploy/album/books.py;
   # their client entries are in tbl_custom in itemInfo_C.lua.

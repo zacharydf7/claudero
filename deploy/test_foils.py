@@ -16,9 +16,17 @@ class FoilTests(unittest.TestCase):
         self.assertEqual(script, 'bonus bDef,9; bonus bVit,3; bonus2 bSubEle,Ele_Neutral,48;')
         self.assertEqual(changes, [(8, 9, 1, False), (2, 3, 1, False), (40, 48, 1, False)])
 
-    def test_scale_script_should_raise_by_two_fifths_when_given_an_elite_cards_scale(self):
-        self.assertEqual(foils.scale_script('bonus bDef,10; bonus bVit,2; bonus2 bAddEff,Eff_Stun,300;', 140)[0],
-                         'bonus bDef,14; bonus bVit,3; bonus2 bAddEff,Eff_Stun,420;')
+    def test_scale_script_should_raise_by_two_fifths_and_at_least_two_when_given_the_elite_kind(self):
+        self.assertEqual(foils.scale_script('bonus bDef,10; bonus bVit,2; bonus2 bAddEff,Eff_Stun,300;', foils.ELITE)[0],
+                         'bonus bDef,14; bonus bVit,4; bonus2 bAddEff,Eff_Stun,420;')
+
+    def test_scale_script_should_raise_each_elite_amount_above_the_foils_when_given_every_regular_card(self):
+        items, aegis = foils.hunt_build.item_table()
+        for card in foils.regular(items, aegis):
+            script = items[card].get('Script', '')
+            for (_, foil, *_), (_, elite, *_) in zip(foils.scale_script(script, foils.FOIL)[1],
+                                                     foils.scale_script(script, foils.ELITE)[1]):
+                self.assertGreater(abs(elite), abs(foil), items[card]['Name'])
 
     def test_regular_should_leave_out_boss_and_mvp_cards_when_given_the_item_database(self):
         cards = foils.regular(*foils.hunt_build.item_table())
@@ -105,7 +113,7 @@ class FoilTests(unittest.TestCase):
         description = r'\bidentifiedDescriptionName = \{(.*?)\}'
         number = r'(?<![\w.])[+-]?(\d+(?:\.\d+)?)%?(?![\w.])'
         for kind, card in [(kind, card) for kind, cards in foils.copies(items, aegis) for card in cards]:
-            script, changes = foils.scale_script(items[card].get('Script', ''), kind.scale)
+            script, changes = foils.scale_script(items[card].get('Script', ''), kind)
             entry = re.search(r'\n\t\[%d\] = \{(.*?)\n\t\}' % kind.id(card), info, re.S)[1]
             text = re.search(description, entry, re.S)[1]
             # A number changes in the text no more often than bonuses with that number were raised, so an amount

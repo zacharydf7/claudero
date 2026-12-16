@@ -18,7 +18,8 @@ Then it runs deploy/power/build.py, so each copy's power follows its raised scri
 
 Raising an amount: a bonus's amount, when refining would raise it (script_refine_scaled in src/map/script.cpp) and
 it's a benefit rather than a drawback, becomes the kind's percent of itself (120 for a foil, 140 for an elite card)
-rounded down, and at least 1 more. A chance to cause a status, cast a skill, drain or drop an item is raised the same
+rounded down, and at least 1 more for a foil and 2 more for an elite card, so an elite card's amount is above the
+foil's unless both reach a ceiling. A chance to cause a status, cast a skill, drain or drop an item is raised the same
 way, but never past twice the card's or past certain. A drain's share rises with its chance, like any amount.
 Immunities, skill levels, conditions and amounts worked out as you play stay as they are.
 
@@ -63,10 +64,11 @@ MOST = 200	# the most a chance can reach, in percent of the card's
 class Kind(NamedTuple):
     """A kind of copy: its name, what it adds to a card's ID in each of the card ID ranges (the album's, F_CardBit in
     npc/custom/album.txt, and src/map/mob.cpp's mob_card_copy), the percent its amounts rise to, its drop pillar, and
-    what its items' blocks are about."""
+    what its items' blocks are about. An amount rises by at least <least>."""
     name: str
     offset: tuple
     scale: int
+    least: int
     pillar: str
     about: str
 
@@ -83,9 +85,9 @@ class Kind(NamedTuple):
                 '\t-- %s cards, written by deploy/foils/build.py.\r\n' % self.name, '\t-- End of %s cards.\r\n' % lower)
 
 
-FOIL = Kind('Foil', ((range(4001, 5000), 70000), (range(32001, 33000), 43000)), 120, 'GREEN_PILLAR',
+FOIL = Kind('Foil', ((range(4001, 5000), 70000), (range(32001, 33000), 43000)), 120, 1, 'GREEN_PILLAR',
             'each card players can get, with its bonuses about a fifth stronger')
-ELITE = Kind('Elite', ((range(4001, 5000), 80000), (range(32001, 33000), 53000)), 140, 'RED_PILLAR',
+ELITE = Kind('Elite', ((range(4001, 5000), 80000), (range(32001, 33000), 53000)), 140, 2, 'RED_PILLAR',
              'each regular card, with its bonuses about two fifths stronger, from elites')
 # Chances, by bonus and argument count: the index of the chance among the arguments after the bonus's name.
 CHANCES = {('bAddEff', 2): 1, ('bAddEff', 3): 1, ('bAddEff2', 2): 1, ('bAddEff2', 3): 1, ('bAddEffWhenHit', 2): 1,
@@ -123,10 +125,10 @@ def split_args(text):
     return args + [text[start:]]
 
 
-def raised(value, scale, most=None):
-    """<value> raised to <scale> percent, rounded toward zero, at least 1 further from zero, and no further than
-    <most>."""
-    size = max(abs(value) * scale // 100, abs(value) + 1)
+def raised(value, scale, least, most=None):
+    """<value> raised to <scale> percent, rounded toward zero, at least <least> further from zero, and no further
+    than <most>."""
+    size = max(abs(value) * scale // 100, abs(value) + least)
     if most is not None:
         size = min(size, most)
     return size if value > 0 else -size
@@ -136,9 +138,9 @@ class Scaler:
     """Raises the amounts of a card's script (scale), keeping each change (old, new, divisor, whether it's a chance) for
     its description."""
 
-    def __init__(self, scale):
+    def __init__(self, kind):
         self.one, self.two, self.two_first = crafting_build.refine_scaled_types()
-        self.scale_percent = scale
+        self.kind = kind
         self.changes = []
 
     def amount_index(self, count, name, args):
@@ -178,7 +180,7 @@ class Scaler:
         value = int(literal[0])
         if value == 0 or (value < 0) != better_negative or (full is not None and value >= full):
             return False
-        new = raised(value, self.scale_percent, None if most is None else most * abs(value) // 100)
+        new = raised(value, self.kind.scale, self.kind.least, None if most is None else most * abs(value) // 100)
         if full is not None:
             new = min(new, full)
         self.changes.append((value, new, divisor, chance))
@@ -199,10 +201,10 @@ class Scaler:
         return ''.join(out) + BONUS.sub(self.bonus, script[at:])
 
 
-def scale_script(script, scale=FOIL.scale):
-    """(<script> with its amounts raised to <scale> percent, [(old, new, divisor, whether it's a chance)] for each one
-    raised)."""
-    scaler = Scaler(scale)
+def scale_script(script, kind=FOIL):
+    """(<script> with its amounts raised as <kind> raises them, [(old, new, divisor, whether it's a chance)] for each
+    one raised)."""
+    scaler = Scaler(kind)
     return scaler.scale(script), scaler.changes
 
 
@@ -290,7 +292,7 @@ def item_db_block(items, cards, kind):
             if key in copy or key == 'AliasName':
                 continue
             if key == 'Script':
-                value = scale_script(value, kind.scale)[0]
+                value = scale_script(value, kind)[0]
             if key in ('Script', 'EquipScript', 'UnEquipScript'):
                 value = sockets_build.Literal(value)
             copy[key] = value
@@ -304,7 +306,7 @@ def item_info_block(info, official, items, cards, kind):
     out = [kind.markers()[2]]
     for card in cards:
         source = info if re.search(r'\n\t?\[%d\] = \{' % card, info) else official
-        changes = scale_script(items[card].get('Script', ''), kind.scale)[1]
+        changes = scale_script(items[card].get('Script', ''), kind)[1]
         entry = foil_entry(sockets_build.client_entry(source, card), card, kind.id(card), changes, kind)
         out.append('\t' + entry.replace('\n', '\r\n') + '\r\n')
     return ''.join(out) + kind.markers()[3]
@@ -347,7 +349,7 @@ def main():
     for path in (ILLUST, PREFIX):
         card_table(path, [(kind.id(card), card) for kind, cards in kinds for card in cards])
     for kind, cards in kinds:
-        raised_count = sum(1 for card in cards if scale_script(items[card].get('Script', ''), kind.scale)[1])
+        raised_count = sum(1 for card in cards if scale_script(items[card].get('Script', ''), kind)[1])
         print('%d %s cards written, %d with raised bonuses' % (len(cards), kind.name.lower(), raised_count))
     runpy.run_path(str(ROOT / 'deploy/power/build.py'), run_name='__main__')
 
