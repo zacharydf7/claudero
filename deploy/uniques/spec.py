@@ -1178,7 +1178,8 @@ for (.@i = 0; .@i < .@n; .@i++)
          'bonus2 bSubRace,RC_Formless,10; bonus2 bSubRace,RC_DemiHuman,10;'),
         ('Kills have a 5% chance to bake a Gingerbread Cookie', None),
     ], [(7, 7, 14), (1, 300, 600), (18, 15, 30)],
-        kill='if (rand(100) < 5)\n\tmakeitem 60064, 1, .@map$, .@x, .@y;', exclusive=True, look=5260),
+        kill='if (rand(100) < 5)\n\tmakeitem 60064, 1, .@map$, .@x, .@y, false, getcharid(0);', exclusive=True,
+        look=5260),
 
     # Act 1's boss, the Moonlit Lady (npc/custom/act1.txt), the only monster that drops it.
     Unique(61178, "Moonlit Lady's Veil", 5214, 32, [], 'Moonlight pools in its folds, even at noon.', [
@@ -1218,7 +1219,7 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Attacks have a 10% chance to cast Quagmire Lv 5 on the target', 'bonus3 bAutoSpell,"WZ_QUAGMIRE",5,100;'),
         ('Kills have a 10% chance to dig up Grave Moss', None),
     ], [(3, 5, 10), (17, 15, 30), (18, 10, 20)],
-        kill='if (rand(100) < 10)\n\tmakeitem 60028, 1, .@map$, .@x, .@y;', exclusive=True),
+        kill='if (rand(100) < 10)\n\tmakeitem 60028, 1, .@map$, .@x, .@y, false, getcharid(0);', exclusive=True),
     Unique(61212, 'Weeping Veil', 5043, 25, [], 'Damp, always, though no one has seen it rain.', [
         ('INT +2, MDEF +3', 'bonus bInt,2; bonus bMdef,3;'),
         ('Resistance to Curse +30%', 'bonus2 bResEff,Eff_Curse,3000;'),
@@ -1403,7 +1404,7 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Attacks have an 8% chance to cast Hammer Fall Lv 5 on the target', 'bonus3 bAutoSpell,"BS_HAMMERFALL",5,80;'),
     ], [(3, 5, 10), (17, 15, 30), (18, 10, 20)],
         kill='if (rand(100) < 20) {\n\tsetarray .@ore, 1002, 1002, 1003, 1003, 757;\n'
-             '\tmakeitem .@ore[rand(5)], 1, .@map$, .@x, .@y;\n}', exclusive=True),
+             '\tmakeitem .@ore[rand(5)], 1, .@map$, .@x, .@y, false, getcharid(0);\n}', exclusive=True),
     Unique(61237, "Brood Queen's Carapace", 2314, 22, [], 'The brood still answers to whoever wears it.', [
         ('DEF +2, VIT +2', 'bonus bDef,2; bonus bVit,2;'),
         ('Damage taken from Insect and Brute monsters -10%',
@@ -1459,7 +1460,7 @@ for (.@i = 0; .@i < .@n; .@i++)
         ("Killing a Brute monster has a 20% chance to skin it for an Animal's Skin", None),
     ], [(7, 5, 10), (18, 10, 20), (17, 15, 30)],
         kill='if (getmonsterinfo(killedrid, MOB_RACE) == RC_Brute) {\n\tif (rand(100) < 20)\n'
-             '\t\tmakeitem 919, 1, .@map$, .@x, .@y;\n}', exclusive=True),
+             '\t\tmakeitem 919, 1, .@map$, .@x, .@y, false, getcharid(0);\n}', exclusive=True),
     Unique(61241, 'Greyback Hide', 2309, 24, [], 'Scarred by every poacher who came for it.', [
         ('VIT +2, Max HP +200', 'bonus bVit,2; bonus bMaxHP,200;'),
         ('Damage taken from Demi-Human and Brute monsters -10%',
@@ -2037,7 +2038,7 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Kills have a 1% chance to cough up an Old Blue Box',
          None),
     ], [(8, 9, 18), (24, 8, 16), (17, 40, 80)],
-        kill='if (rand(100) < 1)\n\tmakeitem 603, 1, .@map$, .@x, .@y;', exclusive=True),
+        kill='if (rand(100) < 1)\n\tmakeitem 603, 1, .@map$, .@x, .@y, false, getcharid(0);', exclusive=True),
     # Strangler's Path (npc/custom/act3.txt): the Vine Iguanas drop the boots, the Leafcat Stalkers the stiletto, the
     # Quillbacks the bow, the Canopy Beetles the buckler, the Thornroses the ring, the Mandrake Shriekers the necklace
     # and the Bramble Bears drop the manteau.
@@ -2142,7 +2143,8 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Kills have a 5% chance to dig up an Elunium or an Oridecon',
          None),
     ], [(3, 12, 24), (5, 12, 24), (1, 900, 1800)],
-        kill='if (rand(100) < 5)\n\tmakeitem rand(2) ? 985 : 984, 1, .@map$, .@x, .@y;', exclusive=True),
+        kill='if (rand(100) < 5)\n\tmakeitem rand(2) ? 985 : 984, 1, .@map$, .@x, .@y, false, getcharid(0);',
+        exclusive=True),
     Unique(61323, "Gnome's Pointed Cap", 2211, 62, [], 'The point always leans toward buried things.', [
         ('INT +2, DEX +2', 'bonus bInt,2; bonus bDex,2;'),
         ('Cast time -5%', 'bonus bCastrate,-5;'),
@@ -2391,7 +2393,7 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Kills have a 10% chance to pry loose a Blue, Red or Yellow Gemstone',
          None),
     ], [(3, 12, 24), (17, 60, 120), (24, 11, 22)],
-        kill='if (rand(100) < 10)\n\tmakeitem 715 + rand(3), 1, .@map$, .@x, .@y;',
+        kill='if (rand(100) < 10)\n\tmakeitem 715 + rand(3), 1, .@map$, .@x, .@y, false, getcharid(0);',
         exclusive=True, stats={'Attack': 130}),
     Unique(61349, 'Bedrock Bracer', 2604, 64, [], 'Grit works its way into every joint, and the joints hold.', [
         ('VIT +3, Max HP +5%', 'bonus bVit,3; bonus bMaxHPrate,5;'),

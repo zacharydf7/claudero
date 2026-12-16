@@ -157,7 +157,7 @@ OnNPCKillEvent:
 	if (isequipped(61101) && rand(100) < 3) {
 		.@r = rand(100);
 		.@shard = .@r < 50 ? 60001 : (.@r < 75 ? 60002 : (.@r < 90 ? 60004 : (.@r < 97 ? 60003 : 60005)));
-		makeitem .@shard, 1, .@map$, .@x, .@y, true;
+		makeitem .@shard, 1, .@map$, .@x, .@y, true, getcharid(0);
 	}
 
 	// Emberfang: the corpse explodes
@@ -364,7 +364,7 @@ OnNPCKillEvent:
 	// Gingersnap Cap
 	if (isequipped(61247)) {
 		if (rand(100) < 5)
-			makeitem 60064, 1, .@map$, .@x, .@y;
+			makeitem 60064, 1, .@map$, .@x, .@y, false, getcharid(0);
 	}
 	// Moonlit Lady's Veil
 	if (isequipped(61178)) {
@@ -379,7 +379,7 @@ OnNPCKillEvent:
 	// Gravedigger's Spade
 	if (isequipped(61211)) {
 		if (rand(100) < 10)
-			makeitem 60028, 1, .@map$, .@x, .@y;
+			makeitem 60028, 1, .@map$, .@x, .@y, false, getcharid(0);
 	}
 	// Jack's Grin
 	if (isequipped(61213)) {
@@ -435,7 +435,7 @@ OnNPCKillEvent:
 	if (isequipped(61236)) {
 		if (rand(100) < 20) {
 			setarray .@ore, 1002, 1002, 1003, 1003, 757;
-			makeitem .@ore[rand(5)], 1, .@map$, .@x, .@y;
+			makeitem .@ore[rand(5)], 1, .@map$, .@x, .@y, false, getcharid(0);
 		}
 	}
 	// Ulle's Cap
@@ -446,7 +446,7 @@ OnNPCKillEvent:
 	if (isequipped(61240)) {
 		if (getmonsterinfo(killedrid, MOB_RACE) == RC_Brute) {
 			if (rand(100) < 20)
-				makeitem 919, 1, .@map$, .@x, .@y;
+				makeitem 919, 1, .@map$, .@x, .@y, false, getcharid(0);
 		}
 	}
 	// Gilded Carapace
@@ -563,12 +563,12 @@ OnNPCKillEvent:
 	// Snapjaw Knuckles
 	if (isequipped(61311)) {
 		if (rand(100) < 1)
-			makeitem 603, 1, .@map$, .@x, .@y;
+			makeitem 603, 1, .@map$, .@x, .@y, false, getcharid(0);
 	}
 	// Digger's Work Gloves
 	if (isequipped(61322)) {
 		if (rand(100) < 5)
-			makeitem rand(2) ? 985 : 984, 1, .@map$, .@x, .@y;
+			makeitem rand(2) ? 985 : 984, 1, .@map$, .@x, .@y, false, getcharid(0);
 	}
 	// Pitcher-Vine Robe
 	if (isequipped(61346)) {
@@ -578,7 +578,7 @@ OnNPCKillEvent:
 	// Raider's Hatchet
 	if (isequipped(61348)) {
 		if (rand(100) < 10)
-			makeitem 715 + rand(3), 1, .@map$, .@x, .@y;
+			makeitem 715 + rand(3), 1, .@map$, .@x, .@y, false, getcharid(0);
 	}
 	// Toadstone Ring
 	if (isequipped(61372)) {

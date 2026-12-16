@@ -6400,20 +6400,23 @@ static int32 pc_homforage_sub(block_list *bl, va_list ap)
 	t_itemid nameid = fitem->item.nameid;
 	char fits = pc_checkadditem(sd, nameid, fitem->item.amount);
 
-	// Only monster drops: an item a player dropped stays where they left it.
-	if (fitem->mob_id == 0)
+	// Only loot: monster drops and the extra loot scripts give a player (loot.txt's makeitem calls name an owner). An
+	// item a player dropped has neither, and stays where they left it.
+	if (fitem->mob_id == 0 && fitem->first_get_charid == 0)
 		return 0;
 	// Leave what doesn't fit on the floor without a word, as pc_takeitem would tell the player every time, and stop
-	// short of 90% weight, where the player can no longer attack.
-	if (fits == CHKADDITEM_OVERAMOUNT || (fits == CHKADDITEM_NEW && pc_inventoryblank(sd) == 0)
-		|| (sd->weight + itemdb_search(nameid)->weight * fitem->item.amount) * 10 >= sd->max_weight * 9)
+	// short of 90% weight, where the player can no longer attack. Coins go straight into zeny (pc_additem), so they
+	// always fit.
+	bool coins = battle_config.zeny_item_id != 0 && nameid == static_cast<t_itemid>(battle_config.zeny_item_id);
+	if (!coins && (fits == CHKADDITEM_OVERAMOUNT || (fits == CHKADDITEM_NEW && pc_inventoryblank(sd) == 0)
+		|| (sd->weight + itemdb_search(nameid)->weight * fitem->item.amount) * 10 >= sd->max_weight * 9))
 		return 0;
 	pc_takeitem(sd, fitem, true, sd->hd);
 	return 0;
 }
 
 /*==========================================
- * Custom: the player's homunculus picks up the monster drops within range cells of it that the player may take, for
+ * Custom: the player's homunculus picks up the loot within range cells of it that the player may take, for
  * the player, like area loot (homforage in script.cpp, for the Forager's Harness). Drops that don't fit in the bag or
  * would bring it to 90% weight stay on the floor, and so does everything for players who turned area loot off with
  * @arealoot.
