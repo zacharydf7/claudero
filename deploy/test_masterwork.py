@@ -24,6 +24,10 @@ class MasterworkTests(unittest.TestCase):
         text = (ROOT / 'npc/custom/loot.txt').read_text(encoding='utf-8').replace('\r\n', '\n')
         self.assertIn(masterwork.npc_block(), text, 'rerun python deploy/masterwork/build.py')
 
+    def test_guide_should_list_what_the_builder_writes_when_called(self):
+        text = (ROOT / 'portal/src/guides/masterworks.md').read_text(encoding='utf-8')
+        self.assertTrue(text.endswith(masterwork.guide_block()), 'rerun python deploy/masterwork/build.py')
+
     def test_power_should_hold_every_masterwork_step_when_called(self):
         text = (ROOT / 'npc/custom/power.txt').read_text(encoding='utf-8').replace('\r\n', '\n')
         for item_id, *_, requires, refine in masterwork.MASTERWORKS:

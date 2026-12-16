@@ -38,7 +38,7 @@ About one kill in 25 drops a piece of gear, unidentified. Use a Magnifier on it,
 everything you carry at once. Its tier follows the monster's level: tier 1 below level 25, tier 2 from 25, tier 3 from
 45 and tier 4 from 65. Higher tiers roll bigger bonuses. Now and then a **Masterwork**, a base with fixed properties of
 its own, drops in place of a plain piece. The Artisan can attune it to one of two foci, each an extra
-bonus (see the [Crafting guide](/guide/crafting)).
+bonus. The [Masterworks guide](/guide/masterworks) lists every Masterwork.
 
 A piece rolls no bonuses 55% of the time, one 28%, two 12%, three 4% and four 1%. An item with no bonuses is **Normal**,
 with one or two **Magic**, and with three or more **Rare**. A Rare item rolls each bonus twice and keeps the better

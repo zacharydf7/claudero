@@ -5,7 +5,8 @@
 - npc/custom/loot.txt: their IDs in .Masterworks, between NPC_START and NPC_END, which F_LootGear drops in place of a
   plain base of the same tier now and then, the Fallen Monastery's Spiritual family in .MwMonastery, which it
   leaves out, and the focused forms in .MwForms with their focus lines in .MwFocus$, two to a Masterwork in
-  .Masterworks order, for the Artisan's attuning (crafting.txt) and the Salvager.
+  .Masterworks order, for the Artisan's attuning (crafting.txt) and the Salvager;
+- portal/src/guides/masterworks.md: the lists of pieces, from the heading after GUIDE_HEAD_LAST to the end.
 A headgear or shield takes its look item's sprite: its View in item_db and its ClassNum in the client.
 
 Run deploy/power/build.py after it. Run it from anywhere after changing the spec: python deploy/masterwork/build.py
@@ -13,6 +14,7 @@ Run deploy/power/build.py after it. Run it from anywhere after changing the spec
 import importlib.util
 import re
 import sys
+import textwrap
 from pathlib import Path
 
 import yaml
@@ -36,6 +38,9 @@ ITEM_DB = ROOT / 'db/import/item_db.yml'
 EQUIP_DB = ROOT / 'db/pre-re/item_db_equip.yml'
 ITEM_INFO = ROOT / 'client-patch/SystemEN/itemInfo_C.lua'
 LOOT_NPC = ROOT / 'npc/custom/loot.txt'
+GUIDE = ROOT / 'portal/src/guides/masterworks.md'
+# The hand-written part of the guide ends with this section; the builder writes everything after it.
+GUIDE_HEAD_LAST = '\n## Where they drop\n'
 DB_START = '\n  # Masterwork bases: '
 DB_END = '\n  # End of Masterwork bases.\n'
 INFO_START = '\t-- Masterwork bases, written by deploy/masterwork/build.py.\r\n'
@@ -88,11 +93,15 @@ def script_lines(item_id, inherent, requires, refine, focus=None):
     return lines
 
 
+def partners(item_id):
+    """Each item <item_id> pairs with, as (name, its pair bonus lines joined)."""
+    return [(NAMES[partner if piece == item_id else piece], ', '.join(line for _, line in bonuses))
+            for piece, partner, bonuses in PAIRS if item_id in (piece, partner)]
+
+
 def pair_lines(item_id):
     """The description's line for each item <item_id> pairs with."""
-    return ['^777777Worn with %s (any focus):^000000 %s' % (NAMES[partner if piece == item_id else piece],
-                                                ', '.join(line for _, line in bonuses))
-            for piece, partner, bonuses in PAIRS if item_id in (piece, partner)]
+    return ['^777777Worn with %s (any focus):^000000 %s' % pair for pair in partners(item_id)]
 
 
 _equip = None
@@ -180,6 +189,30 @@ def npc_block():
                         '\tsetarray .MwFocus$, %s;\n' % (ids, monastery, forms, foci)) + NPC_END
 
 
+def guide_block():
+    """The guide's lists: a heading per group, then each piece with its bonuses, foci and pair bonuses."""
+    groups = [('Boots', lambda m: m[3] == 'shoes' and m[0] not in MONASTERY),
+              ('Garments', lambda m: m[3] == 'garment'),
+              ('Accessories', lambda m: m[3] == 'accessory'),
+              ('The Fallen Monastery', lambda m: m[0] in MONASTERY)]
+    assert sum(sum(1 for m in MASTERWORKS if keep(m)) for _, keep in groups) == len(MASTERWORKS), \
+        'a Masterwork is in no guide group, or in two'
+    text = ''
+    for title, keep in groups:
+        members = list(filter(keep, MASTERWORKS))
+        tiers, levels = {m[5] for m in members}, {m[8] for m in members}
+        assert len(tiers) == len(levels) == 1, 'the guide group %s mixes tiers or levels' % title
+        text += '\n## %s (tier %d, worn from level %d)\n\n' % (title, *tiers, *levels)
+        for item_id, _, name, *_, inherent, _, _ in members:
+            line = '- **[%s](/database/items/%d):** %s. Foci: %s.' % (
+                name, item_id, ', '.join(t for _, t in inherent),
+                ' or '.join('%s (%s)' % (f, FOCI[f][1]) for f in masterwork_spec.FOCUS[item_id]))
+            line += ''.join(' Worn with %s: %s.' % pair for pair in partners(item_id))
+            text += '\n'.join(textwrap.wrap(line, 120, subsequent_indent='  ', break_long_words=False,
+                                             break_on_hyphens=False)) + '\n'
+    return text
+
+
 def replace_between(text, start, end, block, anchor):
     if start in text:
         return text[:text.index(start)] + block + text[text.index(end) + len(end):]
@@ -215,6 +248,10 @@ def main():
     npc = replace_between(npc, NPC_START, NPC_END, npc_block(),
                           '\t// .TierBases holds .Bases grouped by tier')
     LOOT_NPC.write_text(npc, encoding='utf-8', newline='')
+
+    guide = GUIDE.read_text(encoding='utf-8')
+    head = guide[:guide.index('\n## ', guide.index(GUIDE_HEAD_LAST) + len(GUIDE_HEAD_LAST))]
+    GUIDE.write_text(head + guide_block(), encoding='utf-8', newline='')
     print('%d Masterwork bases and %d focused forms written' % (len(MASTERWORKS), len(FORMS)))
 
 
