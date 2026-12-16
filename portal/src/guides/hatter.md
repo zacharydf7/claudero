@@ -52,6 +52,16 @@ Every hat also carries bonuses of its own; the site's Database shows them.
 - **Sakkat:** 40 Maneater Root, 10 Tengu Nose and 20 Broken Liquor Jar, plus 100,000 zeny.
 - **Pirate Bandana:** 30 Skel-Bone, 30 Cyfar and 20 Broken Liquor Jar, plus 100,000 zeny.
 - **Romantic Flower:** 5 Singing Plant, 30 Maneater Blossom and 20 Hinalle Leaflet, plus 100,000 zeny.
+- **Fish In Mouth:** 30 Fin, 15 Gill and 20 Pike Fang, plus 70,000 zeny.
+- **Sea-Otter Hat:** 30 Sea-Otter Fur and 30 Clam Shell, plus 80,000 zeny.
+- **Pirate Dagger:** 30 Brigan and 30 Skel-Bone, plus 80,000 zeny.
+- **Frog Hat:** 40 Scale Shell, 40 Sticky Mucus and 25 Jungle Venom, plus 110,000 zeny.
+- **Indian Headband:** 40 Feather of Birds, 20 Shoulder Protector and 20 Elastic Band, plus 110,000 zeny.
+- **Scuba Gear:** 30 Abyssal Brine, 15 Coral Reef and 30 Clam Shell, plus 120,000 zeny.
+- **Lion Mask:** 30 Smoldering Fur, 40 Claw of Monkey and 30 Black Bear Skin, plus 130,000 zeny.
+- **Ship Captain Hat:** 60 Lantern Soot, 50 Blasting Powder, 50 Kraken Ink and 5 Elunium, plus 180,000 zeny.
+- **Chatty Parrot:** 80 Feather of Birds, 50 Brigan and 3 Pearl, plus 180,000 zeny.
+- **Cyclop's Eye:** 40 Ancient Lips, 20 Crystalized Teardrop, 50 Abyssal Brine and 3 Mystic Frozen, plus 200,000 zeny.
 
 ### Act 4 camp
 

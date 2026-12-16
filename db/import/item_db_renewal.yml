@@ -23876,19 +23876,6 @@ Body:
          autobonus3 "{ bonus3 bAutoSpellWhenHit,\"RK_MILLENNIUMSHIELD\",1,20; }",1000,60000,"RK_MILLENNIUMSHIELD";
       if(.@r>=8)
          autobonus3 "{ bonus3 bAutoSpellWhenHit,\"RK_MILLENNIUMSHIELD\",1,30; }",1000,60000,"RK_MILLENNIUMSHIELD";
-  - Id: 5972
-    AegisName: Chatty_Parrot
-    Name: Chatty Parrot
-    Type: Armor
-    Weight: 100
-    Locations:
-      Head_Low: true
-    ArmorLevel: 1
-    EquipLevelMin: 80
-    View: 1116
-    Script: |
-      bonus bMatkRate,BaseLevel/50;
-      bonus bVariableCastrate,-readparam(bInt)/30;
   - Id: 5973
     AegisName: Ancient_Elven_Ear_J
     Name: Ancient Elven Ear

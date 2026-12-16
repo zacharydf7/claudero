@@ -235,10 +235,12 @@ OnInit:
 	// Tracking hat i uses quest .Quest + i. New hats go at the end: quest IDs are saved on characters.
 	.Quest = 96001;
 	setarray .Hats, 5147, 2214, 2213, 5108, 5075, 5030, 5188, 2280, 2287, 2270, 2269, 5068, 5074, 5029, 2237, 5004,
-		18536, 5971, 18527, 5069, 2276, 5067, 5245, 2292, 5411, 5490, 5080, 5054;
+		18536, 5971, 18527, 5069, 2276, 5067, 5245, 2292, 5411, 5490, 5080, 5054, 5403, 5078, 5305, 5447, 5071, 5397,
+		5130, 5359, 5972, 5135;
 	setarray .Where$, "Act 1", "Act 1", "Act 1", "Act 1", "Act 2", "Act 2", "Act 2", "Act 3", "Act 3", "Act 2", "Act 3",
 		"Act 4", "Act 5", "Act 1", "Act 1", "Act 1", "Act 1", "Act 1", "Act 1", "Act 1", "Act 2", "Act 2", "Act 2",
-		"Act 2", "Act 2", "Act 2", "Act 2", "Act 2";
+		"Act 2", "Act 2", "Act 2", "Act 2", "Act 2", "Act 3", "Act 3", "Act 3", "Act 3", "Act 3", "Act 3", "Act 3",
+		"Act 3", "Act 3", "Act 3";
 	setarray .Mats$,
 		"919,30,914,50,1025,20",	// Baseball Cap: Animal Skin, Fluff, Cobweb
 		"914,40,905,30,945,20",	// Bunny Band: Fluff, Stem, Raccoon Leaf
@@ -267,12 +269,24 @@ OnInit:
 		"926,40,60087,30,904,30",	// White Snake Hat: Snake Scale, Viper Fang, Scorpion Tail
 		"60093,30,930,40,60095,20",	// Anubis Helm: Grave Linen, Rotten Bandage, Obelisk Shard
 		"1060,60,60095,50,954,40,7113,2",	// Crown of Ancient Queen: Golden Hair, Obelisk Shard, Scale, Emblem
-		"904,60,60087,50,60083,30,997,2";	// Assassin Mask: Scorpion Tail, Viper Fang, Brute Horn, Great Nature
+		"904,60,60087,50,60083,30,997,2",	// Assassin Mask: Scorpion Tail, Viper Fang, Brute Horn, Great Nature
+		"951,30,956,15,60124,20",	// Fish In Mouth: Fin, Gill, Pike Fang
+		"7065,30,965,30",	// Sea-Otter Hat: Sea-Otter Fur, Clam Shell
+		"7054,30,932,30",	// Pirate Dagger: Brigan, Skel-Bone
+		"936,40,938,40,60108,25",	// Frog Hat: Scale Shell, Sticky Mucus, Jungle Venom
+		"916,40,7196,20,7200,20",	// Indian Headband: Feather of Birds, Shoulder Protector, Elastic Band
+		"60133,30,7013,15,965,30",	// Scuba Gear: Abyssal Brine, Coral Reef, Clam Shell
+		"60109,30,7011,40,7161,30",	// Lion Mask: Smoldering Fur, Claw of Monkey, Black Bear Skin
+		"60125,60,60123,50,60122,50,985,5",	// Ship Captain Hat: Lantern Soot, Blasting Powder, Kraken Ink, Elunium
+		"916,80,7054,50,722,3",	// Chatty Parrot: Feather of Birds, Brigan, Pearl
+		"1054,40,6075,20,60133,50,995,3";	// Cyclop's Eye: Ancient Lips, Teardrop, Abyssal Brine, Mystic Frozen
 	setarray .Zeny, 20000, 15000, 15000, 40000, 60000, 60000, 80000, 100000, 100000, 60000, 100000, 150000, 200000,
-		15000, 15000, 25000, 30000, 35000, 50000, 60000, 40000, 50000, 60000, 80000, 70000, 80000, 120000, 120000;
+		15000, 15000, 25000, 30000, 35000, 50000, 60000, 40000, 50000, 60000, 80000, 70000, 80000, 120000, 120000,
+		70000, 80000, 80000, 110000, 110000, 120000, 130000, 180000, 180000, 200000;
 	// Each hat's costume (db/import/item_db.yml), in the same order.
 	setarray .Costume, 60137, 60138, 60139, 60140, 60141, 60142, 60143, 60144, 60145, 60148, 60149, 60150, 60151, 60223,
-		60224, 60225, 60226, 60227, 60228, 60229, 60230, 60231, 60232, 60233, 60234, 60235, 60236, 60237;
+		60224, 60225, 60226, 60227, 60228, 60229, 60230, 60231, 60232, 60233, 60234, 60235, 60236, 60237, 60238, 60239,
+		60240, 60241, 60242, 60243, 60244, 60245, 60246, 60247;
 	// Each Venture's mastery costume (L_Venture), by the Venture's number (ventures.txt).
 	setarray .VenCostume[1], 60214, 60215, 60216, 60217, 60218, 60219, 60220, 60221;
 	.AlbumCostume = 60222;	// for every album set of all five acts full (L_Venture)

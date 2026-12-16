@@ -1108,6 +1108,102 @@ Body:
       bonus bCritical,7;
       bonus bAspdRate,5;
       bonus bBaseAtk,10;
+  - Id: 5403
+    EquipLevelMin: 0
+    Trade:
+      NoDrop: false
+      NoSell: false
+      NoGuildStorage: false
+    Script: |
+      bonus bVit,1;
+      bonus bMaxHP,300;
+      bonus2 bSubRace,RC_Fish,10;
+  - Id: 5078
+    EquipLevelMin: 0
+    Script: |
+      bonus bVit,1;
+      bonus bMaxHPrate,3;
+      bonus2 bSubEle,Ele_Water,10;
+  - Id: 5305
+    Trade:
+      NoDrop: false
+      NoTrade: false
+      NoSell: false
+      NoCart: false
+      NoGuildStorage: false
+      NoMail: false
+      NoAuction: false
+    Script: |
+      bonus bStr,1;
+      bonus bBaseAtk,15;
+      bonus bCritical,5;
+  - Id: 5447
+    EquipLevelMin: 0
+    Script: |
+      bonus bAgi,1;
+      bonus bDex,1;
+      bonus bFlee,5;
+      bonus2 bResEff,Eff_Poison,3000;
+  - Id: 5071
+    Jobs:
+      All: true
+    Script: |
+      bonus bDex,2;
+      bonus bHit,8;
+      bonus bLongAtkRate,5;
+  - Id: 5397
+    Trade:
+      NoDrop: false
+      NoSell: false
+      NoGuildStorage: false
+    Script: |
+      bonus bVit,1;
+      bonus bMdef,3;
+      bonus bMaxHPrate,3;
+      bonus2 bSubEle,Ele_Water,15;
+  - Id: 5130
+    Jobs:
+      All: true
+    EquipLevelMin: 0
+    Script: |
+      bonus bStr,2;
+      bonus bBaseAtk,15;
+      bonus2 bAddRace,RC_Brute,10;
+  - Id: 5359
+    EquipLevelMin: 0
+    Trade:
+      NoDrop: false
+      NoSell: false
+      NoGuildStorage: false
+    Script: |
+      bonus bStr,2;
+      bonus bLuk,2;
+      bonus bBaseAtk,15;
+      bonus2 bAddRace,RC_Fish,10;
+  - Id: 5972
+    AegisName: Chatty_Parrot
+    Name: Chatty Parrot
+    Type: Armor
+    Weight: 100
+    Locations:
+      Head_Low: true
+    ArmorLevel: 1
+    View: 1116
+    Script: |
+      bonus bDex,2;
+      bonus bLuk,3;
+      bonus bCritical,7;
+      bonus bBaseAtk,10;
+      bonus bFlee2,3;
+  - Id: 5135
+    Jobs:
+      All: true
+    EquipLevelMin: 0
+    Script: |
+      bonus bInt,3;
+      bonus bDex,2;
+      bonus bMatkRate,7;
+      bonus bMaxSPrate,8;
   # Crafting shards (npc/custom/crafting.txt), dropped by npc/custom/loot.txt; also a currency between players, so NPC
   # shops don't buy them. Client names and sprites are in client-patch/SystemEN/itemInfo_C.lua. Shards show a pillar
   # of light when dropped: blue for the common Awakening Shard, green for rarer ones and red for the rarest.
@@ -3110,6 +3206,97 @@ Body:
       Costume_Head_Low: true
     ArmorLevel: 1
     View: 180
+  - Id: 60238
+    AegisName: C_Fish_In_Mouth_Sewn
+    Name: Costume Fish In Mouth
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Low: true
+    ArmorLevel: 1
+    View: 406
+  - Id: 60239
+    AegisName: C_Sea_Otter_Cap_Sewn
+    Name: Costume Sea-Otter Hat
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+    ArmorLevel: 1
+    View: 162
+  - Id: 60240
+    AegisName: C_Pirate_Dagger_Sewn
+    Name: Costume Pirate Dagger
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Low: true
+    ArmorLevel: 1
+    View: 327
+  - Id: 60241
+    AegisName: C_Frog_Cap_Sewn
+    Name: Costume Frog Hat
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+    ArmorLevel: 1
+    View: 448
+  - Id: 60242
+    AegisName: C_Indian_Headband_Sewn
+    Name: Costume Indian Headband
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+    ArmorLevel: 1
+    View: 155
+  - Id: 60243
+    AegisName: C_Scuba_Mask_Sewn
+    Name: Costume Scuba Gear
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Mid: true
+    ArmorLevel: 1
+    View: 400
+  - Id: 60244
+    AegisName: C_Lion_Mask_Sewn
+    Name: Costume Lion Mask
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+      Costume_Head_Mid: true
+    ArmorLevel: 1
+    View: 202
+  - Id: 60245
+    AegisName: C_J_Captain_Hat_Sewn
+    Name: Costume Ship Captain Hat
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+    ArmorLevel: 1
+    View: 367
+  - Id: 60246
+    AegisName: C_Chatty_Parrot_Sewn
+    Name: Costume Chatty Parrot
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Low: true
+    ArmorLevel: 1
+    View: 1116
+  - Id: 60247
+    AegisName: C_Cyclops_Visor_Sewn
+    Name: Costume Cyclop's Eye
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Mid: true
+    ArmorLevel: 1
+    View: 207
   # The Ventures' mastery costumes (npc/custom/hatter.txt): the Hatter sews one free for an account with all five of a
   # Venture's stars. They can go in Kafra storage, so the account's characters can share them, but can't be traded.
   - Id: 60214

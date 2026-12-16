@@ -724,3 +724,73 @@ QuestInfoList[96028] = {
 	},
 	Summary = "Act 2"
 }
+QuestInfoList[96029] = {
+	Title = "Hat: Fish In Mouth",
+	Description = {
+		"The Hatter in the Act 3 camp will make you a Fish In Mouth for 30 Fin, 15 Gill, 20 Pike Fang and 70,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "Act 3"
+}
+QuestInfoList[96030] = {
+	Title = "Hat: Sea-Otter Hat",
+	Description = {
+		"The Hatter in the Act 3 camp will make you a Sea-Otter Hat for 30 Sea-Otter Fur, 30 Clam Shell and 80,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "Act 3"
+}
+QuestInfoList[96031] = {
+	Title = "Hat: Pirate Dagger",
+	Description = {
+		"The Hatter in the Act 3 camp will make you a Pirate Dagger for 30 Brigan, 30 Skel-Bone and 80,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "Act 3"
+}
+QuestInfoList[96032] = {
+	Title = "Hat: Frog Hat",
+	Description = {
+		"The Hatter in the Act 3 camp will make you a Frog Hat for 40 Scale Shell, 40 Sticky Mucus, 25 Jungle Venom and 110,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "Act 3"
+}
+QuestInfoList[96033] = {
+	Title = "Hat: Indian Headband",
+	Description = {
+		"The Hatter in the Act 3 camp will make you an Indian Headband for 40 Feather of Birds, 20 Shoulder Protector, 20 Elastic Band and 110,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "Act 3"
+}
+QuestInfoList[96034] = {
+	Title = "Hat: Scuba Gear",
+	Description = {
+		"The Hatter in the Act 3 camp will make you Scuba Gear for 30 Abyssal Brine, 15 Coral Reef, 30 Clam Shell and 120,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "Act 3"
+}
+QuestInfoList[96035] = {
+	Title = "Hat: Lion Mask",
+	Description = {
+		"The Hatter in the Act 3 camp will make you a Lion Mask for 30 Smoldering Fur, 40 Claw of Monkey, 30 Black Bear Skin and 130,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "Act 3"
+}
+QuestInfoList[96036] = {
+	Title = "Hat: Ship Captain Hat",
+	Description = {
+		"The Hatter in the Act 3 camp will make you a Ship Captain Hat for 60 Lantern Soot, 50 Blasting Powder, 50 Kraken Ink, 5 Elunium and 180,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "Act 3"
+}
+QuestInfoList[96037] = {
+	Title = "Hat: Chatty Parrot",
+	Description = {
+		"The Hatter in the Act 3 camp will make you a Chatty Parrot for 80 Feather of Birds, 50 Brigan, 3 Pearl and 180,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "Act 3"
+}
+QuestInfoList[96038] = {
+	Title = "Hat: Cyclop's Eye",
+	Description = {
+		"The Hatter in the Act 3 camp will make you a Cyclop's Eye for 40 Ancient Lips, 20 Crystalized Teardrop, 50 Abyssal Brine, 3 Mystic Frozen and 200,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "Act 3"
+}
