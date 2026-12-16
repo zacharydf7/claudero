@@ -87,3 +87,19 @@ elite copy, so they stop at rank 4.
 
 Ranks 4 and 5 take their bonuses from the card's own numbers, not the copy's, and each copy pays the card's Marks
 again. She never takes a foil or elite card from your inventory's Favorites tab.
+
+## Card albums
+
+A card album opens into one regular card, never a boss, MVP or elite card, with the usual small chance of a foil.
+When a Worn or Regional Album gives a card your album already holds, a second card slips out, and you keep the one you
+pick.
+
+- **Worn Album:** a card from monsters up to level 50.
+- **Regional Album:** a card from one area's set, like the Haunted Woods Album.
+- **Collector's Album:** a card your album is missing, from a set it already holds a card of. With no such card left,
+  it opens as a Worn Album, and the Album Keeper won't sell you one.
+
+Monsters in the five acts sometimes drop an Album Page, and the Album Keeper's **Card albums** choice binds 10 pages,
+from your bag and Kafra storage, into a Worn Album. Silver chests and Silver or Gold expeditions sometimes give a Worn
+Album, and a Gold chest sometimes holds its area's Regional Album. She also sells them for Marks: a Worn Album for 20, a
+Collector's Album for 75, and a Regional Album for 40 for any area your album holds a card of.

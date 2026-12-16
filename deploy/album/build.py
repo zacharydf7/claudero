@@ -1,7 +1,8 @@
 """Writes npc/custom/album_cards.txt, the cards the card album (npc/custom/album.txt) takes: every monster card that a
 monster in the bestiary (npc/custom/bestiary_spawns.txt) drops, with the element and size of the lowest-level such
 monster and whether any is an MVP, for the album's element, size and MVP bonuses. It also writes the area sets
-(sets.py), checks that every card in the album's sets is one of them, and writes each card's own bonus (bonuses.py).
+(sets.py) and the card albums that open into their cards (books.py), checks that every card in the album's sets is one
+of them, and writes each card's own bonus (bonuses.py).
 
 Rerun it after deploy/bestiary/build.py or a change to a card's script, from anywhere:
 python deploy/album/build.py
@@ -9,7 +10,8 @@ python deploy/album/build.py
 import re
 
 from bonuses import ROOT, load, write as write_bonuses
-from sets import write as write_sets
+from books import write as write_books
+from sets import AREAS, write as write_sets
 
 OUT = ROOT / 'npc/custom/album_cards.txt'
 ELEMENTS = ['Neutral', 'Water', 'Earth', 'Fire', 'Wind', 'Poison', 'Holy', 'Dark', 'Ghost', 'Undead']
@@ -46,7 +48,8 @@ def main():
     lines += ['\tend;', '}', '']
     OUT.write_text('\n'.join(lines), encoding='utf-8', newline='\n')
     print('%d cards written' % len(found))
-    write_sets(mobs, cards)
+    sets = write_sets(mobs, cards)
+    write_books(sets, [area[1] for area in AREAS], mobs, cards)
     album = ''.join((ROOT / 'npc/custom' / name).read_text(encoding='utf-8')
                     for name in ('album.txt', 'album_sets.txt'))
     for name, args in re.findall(r'callfunc "F_AlbSet", \d+, "([^"]+)", "[^"]+", ((?:[^;])+);', album):

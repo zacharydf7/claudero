@@ -1,10 +1,12 @@
 """Run with: python -m unittest discover -s deploy -p "test_*.py" """
+import re
 import sys
 import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / 'album'))
 import bonuses  # noqa: E402
+import books  # noqa: E402
 import sets  # noqa: E402
 
 SKILLS = {s['Name']: s for s in bonuses.load('db/pre-re/skill_db.yml')}
@@ -103,6 +105,53 @@ class DescribeTests(unittest.TestCase):
     def test_describe_should_list_with_and_when_given_three_bonuses(self):
         self.assertEqual(sets.describe([('exp', None, 5), ('atk', None, 2), ('matk', None, 2)]),
                          'EXP +5%, ATK +2% and MATK +2%')
+
+
+class BookTests(unittest.TestCase):
+    def test_worn_cards_should_keep_regular_cards_up_to_level_50_when_given_area_sets(self):
+        mobs = {1: {'Level': 50, 'Drops': [{'Item': 'A'}]}, 2: {'Level': 51, 'Drops': [{'Item': 'B'}]},
+                3: {'Level': 70, 'Drops': [{'Item': 'C'}]}, 4: {'Level': 20, 'Class': 'Boss', 'Drops': [{'Item': 'C'}]}}
+        cards = {'A': 4001, 'B': 4002, 'C': 4003}
+        # A boss dropping card C at level 20 doesn't make C a Worn Album card; boss cards never are.
+        self.assertEqual(books.worn_cards([([4001, 4002], []), ([4003], [4004])], mobs, cards), [4001])
+
+    def test_settings_should_match_the_album_script_and_the_guide_when_given_album_txt(self):
+        album = (books.ROOT / 'npc/custom/album.txt').read_text(encoding='utf-8')
+        self.assertIn('setarray $@AlbBook, %d, %d, %d, %d;' % (books.PAGE, books.WORN, books.COLLECTOR, books.REGIONAL),
+                      album)
+        self.assertIn('$@AlbPages = %d;' % books.PAGES, album)
+        prices = re.search(r'setarray \$@AlbBookMarks, (\d+), (\d+), (\d+);', album).groups()
+        guide = ' '.join((books.ROOT / 'portal/src/guides/album.md').read_text(encoding='utf-8').split())
+        self.assertIn('binds %d pages' % books.PAGES, guide)
+        self.assertIn('monsters up to level %d' % books.WORN_LEVEL, guide)
+        self.assertIn("a Worn Album for %s, a Collector's Album for %s, and a Regional Album for %s" % (
+            prices[0], prices[2], prices[1]), guide)
+
+    def test_written_files_should_match_the_album_sets_when_called(self):
+        stale = 'the card albums are stale: run python deploy/album/build.py'
+        mobs = sets.bestiary.monsters()
+        cards = {item['AegisName']: item['Id'] for db in ('db/pre-re/item_db_etc.yml', 'db/import/item_db.yml')
+                 for item in bonuses.load(db) if item.get('Type') == 'Card' and 'AegisName' in item}
+        area_sets = sets.area_cards(sets.spawns_by_map(mobs), mobs, cards)
+        self.assertIn(books.item_db_block(books.items([area[1] for area in sets.AREAS])),
+                      books.ITEM_DB.read_text(encoding='utf-8'), stale)
+        self.assertEqual(books.OUT.read_text(encoding='utf-8'), books.script(books.worn_cards(area_sets, mobs, cards)),
+                         stale)
+
+    def test_album_sets_should_give_each_map_its_own_area_set_when_called(self):
+        # A Gold Map Star chest gives the Regional Album of the set its map's $@AlbMap_ variable names (stars.txt).
+        script = (books.ROOT / 'npc/custom/album_sets.txt').read_text(encoding='utf-8')
+        found, area = {}, None
+        for line in script.splitlines():
+            named = re.search(r'callfunc "F_AlbSet", \d+, "([^"]+)"', line)
+            area = named[1] if named else area
+            mapped = re.search(r'setd "\$@AlbMap_(\w+)", \$@AlbSets - 1;', line)
+            if mapped:
+                found[mapped[1]] = area
+        self.assertEqual(found, {m: name for _, name, _, maps, _ in sets.AREAS for m in maps},
+                         'album_sets.txt is stale: run python deploy/album/build.py')
+        self.assertIn('getd("$@AlbMap_" + $@StarMaps$[.@i])',
+                      (books.ROOT / 'npc/custom/stars.txt').read_text(encoding='utf-8'))
 
 
 if __name__ == '__main__':

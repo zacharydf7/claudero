@@ -182,7 +182,8 @@ def arrays(prefix, groups, first_index):
 
 
 def write(mobs, cards):
-    """mobs: the monster database by ID; cards: card item IDs by AegisName (build.py has both)."""
+    """mobs: the monster database by ID; cards: card item IDs by AegisName (build.py has both). Returns each set's
+    (regular cards, boss cards), in AREAS order."""
     sets = area_cards(spawns_by_map(mobs), mobs, cards)
     lines = ['//===== Album sets ==========================================',
              '//= Written by deploy/album/sets.py: the card album\'s area sets (album.txt, #97), each with its act,',
@@ -198,6 +199,8 @@ def write(mobs, cards):
         lines.append('\t// %s: %s' % (name, ', '.join(maps)))
         lines += wrap('callfunc "F_AlbSet", %d, %s, %s, %d, 0, 0, ' % (act, quote(name), quote(title), len(regular)),
                       [str(c) for c in regular + bosses])
+        # Each map's set, for the Regional Album a Gold Map Star chest gives (stars.txt).
+        lines += ['\tsetd "$@AlbMap_%s", $@AlbSets - 1;' % m for m in maps]
     lines.append("\t// What each set gives when full, and with its boss cards (F_AlbStage), from .@first on.")
     for i, ((_, _, _, _, bonus), (_, bosses)) in enumerate(zip(AREAS, sets)):
         lines.append('\t$@AlbFull$[.@first + %d] = %s;' % (i, quote(describe([bonus]) + '.')))
@@ -211,3 +214,4 @@ def write(mobs, cards):
     lines += arrays('$@AlbAB', [commands(a[2]) for a in ACTS], '1')
     lines += ['\t$@AlbActs = %d;' % len(ACTS), '\treturn;', '}', '']
     OUT.write_text('\n'.join(lines), encoding='utf-8', newline='\n')
+    return sets

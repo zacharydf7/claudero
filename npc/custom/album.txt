@@ -39,8 +39,8 @@ a1_camp,82,146,3	script	Album Keeper	1_F_LIBRARYGIRL,{
 		mes "[Album Keeper]";
 		mes "Cards in your album: ^0000FF" + #AlbN + "^000000.";
 		switch (select("Register my cards:Rank up with spares:Rank up with a foil or elite card"
-			+ ":Trade spares for a new card:Salvage spare cards:The sets:Card bonuses:Other bonuses:How it works"
-			+ ":Leave")) {
+			+ ":Trade spares for a new card:Salvage spare cards:Card albums:The sets:Card bonuses:Other bonuses"
+			+ ":How it works:Leave")) {
 		case 1:
 			callsub S_Register;
 			break;
@@ -57,15 +57,18 @@ a1_camp,82,146,3	script	Album Keeper	1_F_LIBRARYGIRL,{
 			callsub S_Salvage;
 			break;
 		case 6:
-			callsub S_Sets;
+			callsub S_Books;
 			break;
 		case 7:
-			callsub S_Bonuses;
+			callsub S_Sets;
 			break;
 		case 8:
-			callsub S_Other;
+			callsub S_Bonuses;
 			break;
 		case 9:
+			callsub S_Other;
+			break;
+		case 10:
 			mes "[Album Keeper]";
 			mes "Each card can go into your album once, and I keep it: a duplicate stays with you.";
 			mes "Each card pays " + $@AlbCardMarks[0] + " Marks, or " + $@AlbCardMarks[1] + " for a boss or MVP card.";
@@ -211,6 +214,93 @@ S_Copy:
 	mes "[Album Keeper]";
 	for (.@i = 0; .@i < getarraysize(@AlbSaid$); .@i++)
 		mes @AlbSaid$[.@i];
+	next;
+	return;
+
+// Card albums (#158, album_books.txt): binds Album Pages, from the bag and Kafra storage, into a Worn Album, and sells
+// albums for Marks: a Regional Album for each area set the album holds a card of.
+S_Books:
+	.@pages = callfunc("F_Have", $@AlbBook[0]);
+	mes "[Album Keeper]";
+	mes "A card album opens into a regular card. If your album already holds it, a second card is rolled and you"
+		+ " keep the one you pick.";
+	mes "You have ^0000FF" + #CASHPOINTS + "^000000 Marks and ^0000FF" + .@pages + "^000000 Album Pages.";
+	switch (select("Bind " + $@AlbPages + " Album Pages into a Worn Album:Buy a Worn Album (" + $@AlbBookMarks[0]
+		+ " Marks):Buy a Regional Album (" + $@AlbBookMarks[1] + " Marks):Buy a Collector's Album ("
+		+ $@AlbBookMarks[2] + " Marks):Never mind")) {
+	case 1:
+		mes "[Album Keeper]";
+		if (.@pages < $@AlbPages) {
+			mes "A Worn Album takes " + $@AlbPages + " Album Pages, and your bag and Kafra storage hold " + .@pages
+				+ ". Monsters in the five acts drop them now and then.";
+			next;
+			return;
+		}
+		if (!checkweight($@AlbBook[1], 1)) {
+			mes "You can't carry any more. Make some room first.";
+			next;
+			return;
+		}
+		callfunc "F_Take", $@AlbBook[0], $@AlbPages;
+		getitem $@AlbBook[1], 1;
+		mes "There: " + $@AlbPages + " pages, bound into a Worn Album.";
+		next;
+		return;
+	case 2:
+		.@item = $@AlbBook[1];
+		.@price = $@AlbBookMarks[0];
+		break;
+	case 3:
+		for (.@s = 1; .@s < $@AlbSets; .@s++) {
+			if (#AlbSet[.@s] + #AlbBoss[.@s]) {
+				.@sets[.@n] = .@s;
+				.@menu$[.@n] = getitemname($@AlbBook[3] + .@s - 1);
+				.@n++;
+			}
+		}
+		mes "[Album Keeper]";
+		if (!.@n) {
+			mes "I sell an area's album once your album holds one of its cards.";
+			next;
+			return;
+		}
+		mes "Which area's album would you like?";
+		.@c = select(implode(.@menu$, ":") + ":Never mind") - 1;
+		if (.@c == .@n)
+			return;
+		.@item = $@AlbBook[3] + .@sets[.@c] - 1;
+		.@price = $@AlbBookMarks[1];
+		break;
+	case 4:
+		for (.@s = 1; .@s < $@AlbSets; .@s++)
+			.@open += #AlbSet[.@s] + #AlbBoss[.@s] && #AlbSet[.@s] < $@AlbRegular[.@s];
+		if (!.@open) {
+			mes "[Album Keeper]";
+			mes "A Collector's Album finds a card missing from a set your album has started, and none of those is"
+				+ " missing a regular card. It would open as a Worn Album, so buy one of those instead.";
+			next;
+			return;
+		}
+		.@item = $@AlbBook[2];
+		.@price = $@AlbBookMarks[2];
+		break;
+	default:
+		return;
+	}
+	mes "[Album Keeper]";
+	if (#CASHPOINTS < .@price) {
+		mes "That takes " + .@price + " Marks, and you have " + #CASHPOINTS + ".";
+		next;
+		return;
+	}
+	if (!checkweight(.@item, 1)) {
+		mes "You can't carry any more. Make some room first.";
+		next;
+		return;
+	}
+	#CASHPOINTS -= .@price;
+	getitem .@item, 1;
+	mes "Here's your " + getitemname(.@item) + ", for " + .@price + " Marks.";
 	next;
 	return;
 
@@ -614,6 +704,11 @@ OnInit:
 	setarray $@AlbEliteOffset, 80000, 53000;
 	setarray $@AlbCardDust, 15, 40;	// the Shard Dust a spare salvages for, and for a boss or MVP card
 	$@AlbTrade = 3;
+	// Card albums (#158, deploy/album/books.py): the Album Page, the Worn and Collector's Albums and the first area
+	// set's Regional Album, then the pages a Worn Album takes and the Marks a Worn, Regional and Collector's Album cost.
+	setarray $@AlbBook, 60270, 60271, 60272, 60280;
+	$@AlbPages = 10;
+	setarray $@AlbBookMarks, 20, 40, 75;
 	end;
 
 OnPCLoginEvent:
@@ -730,6 +825,66 @@ function	script	F_AlbHas	{
 	if (.@i < 0)
 		return 0;
 	return (#AlbC[.@i / 31] & (1 << (.@i % 31))) != 0;
+}
+
+// F_AlbBook <kind>[, <set>]: opens a card album (#158, album_books.txt) for the attached player: kind 0 a Worn Album, 1
+// a Collector's Album, 2 the Regional Album of area set <set>. Each gives a regular card, a foil 2% of the time. A Worn
+// or Regional Album that rolls a card the album holds rolls a second, and the player keeps the one they pick. The
+// first card goes into the bag before the pick, which only trades it for the second, so a pick that ends any other way
+// (a closed window, a timeout, death, a warp or a disconnect) keeps it. A Collector's Album gives a regular card missing
+// from a set the album holds a card of, or opens as a Worn Album when there's none. An album opened with no room in the
+// bag for a card goes back unopened: the engine deletes it before its script runs, and getitem drops nothing that
+// doesn't fit.
+function	script	F_AlbBook	{
+	.@kind = getarg(0);
+	.@set = getarg(1, 0);
+	if (!checkweight(2631, 1)) {	// a Celebration Ring: unstackable, and as heavy as a card
+		getitem .@kind == 2 ? $@AlbBook[3] + .@set - 1 : $@AlbBook[.@kind + 1], 1;
+		dispbottom "Your bag has no room for a card. Make some room first.";
+		end;
+	}
+	if (.@kind == 1) {
+		freeloop(1);	// the missing cards of every started set take more loop jumps than one script run allows
+		for (.@s = 1; .@s < $@AlbSets; .@s++) {
+			if (!(#AlbSet[.@s] + #AlbBoss[.@s]) || #AlbSet[.@s] >= $@AlbRegular[.@s])
+				continue;
+			for (.@i = $@AlbFirst[.@s]; .@i < $@AlbFirst[.@s] + $@AlbRegular[.@s]; .@i++)
+				if (!callfunc("F_AlbHas", $@AlbCards[.@i]))
+					.@missing[getarraysize(.@missing)] = $@AlbCards[.@i];
+		}
+		if (getarraysize(.@missing)) {
+			getitem foilcard(.@missing[rand(getarraysize(.@missing))]), 1;
+			return;
+		}
+		.@kind = 0;
+	}
+	.@card = callfunc("F_AlbBookRoll", .@kind, .@set);
+	.@other = callfunc("F_AlbBookRoll", .@kind, .@set);
+	.@got = foilcard(.@card);
+	getitem .@got, 1;
+	if (!callfunc("F_AlbHas", .@card) || .@other == .@card)
+		return;
+	mes "[Card Album]";
+	mes "Your album already holds " + getitemname(.@card) + ". A second card slips out: " + getitemname(.@other)
+		+ (callfunc("F_AlbHas", .@other) ? ", which it holds too." : ", new to your album.");
+	mes "Which one do you keep?";
+	if (prompt(getitemname(.@got) + ":" + getitemname(.@other)) != 2)
+		close;
+	delitem .@got, 1;
+	if (!checkweight(2631, 1)) {
+		getitem .@got, 1;	// back into the room it just left
+		mes "Your bag has no room for the second card, so you keep the first.";
+		close;
+	}
+	getitem foilcard(.@other), 1;
+	close;
+}
+
+// F_AlbBookRoll(<kind>, <set>): a random card from a Worn Album (kind 0) or from area set <set>'s regular cards.
+function	script	F_AlbBookRoll	{
+	if (getarg(0) == 0)
+		return $@AlbWorn[rand(getarraysize($@AlbWorn))];
+	return $@AlbCards[$@AlbFirst[getarg(1)] + rand($@AlbRegular[getarg(1)])];
 }
 
 // A card's album rank, 1 to 5, from the spares it has taken (#60) and its foil and elite copies (#158). getarg(0): its

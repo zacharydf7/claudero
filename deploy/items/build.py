@@ -333,6 +333,19 @@ def album(tables):
                            (complete, f'for every card of the {name} set, boss cards included')):
             if int(item):
                 tables.sources[int(item)].append(row('Card Album', ALBUM, note=note))
+    # The card albums (#158): Album Pages bind into a Worn Album, and the Album Keeper sells every album for Marks.
+    page, worn, collector, regional = array(text, '$@AlbBook')
+    pages = int(re.search(r'\$@AlbPages = (\d+);', text)[1])
+    worn_marks, regional_marks, collector_marks = array(text, '$@AlbBookMarks')
+    tables.uses[page].append(row('Card Album', ALBUM, item=worn, amount=pages))
+    chance = int(re.search(r'\.AlbumPageChance = (\d+);', bodies('loot.txt')['Loot'])[1])
+    tables.sources[page].append(row('Monsters', 'Act maps', note=f'{chance / 100:g}% from any monster in the five acts'))
+    tables.sources[worn] += [row('Card Album', ALBUM, cost=[[page, pages]]), row('Card Album', ALBUM, marks=worn_marks)]
+    tables.sources[collector].append(row('Card Album', ALBUM, marks=collector_marks))
+    areas = len(re.findall(r'callfunc "F_AlbSet", [1-9]', text))
+    for item in range(regional, regional + areas):
+        tables.sources[item].append(row('Card Album', ALBUM, marks=regional_marks,
+                                        note='once your album holds a card of its area'))
 
 
 def woods_hermit(tables, names):

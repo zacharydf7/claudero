@@ -10,109 +10,166 @@ function	script	F_AlbAreaSets	{
 	// Greenwood Road: a1_fild01
 	callfunc "F_AlbSet", 1, "Greenwood Road", "Roadwarden", 13, 0, 0, 4801, 4802, 4803, 4804, 4805, 4806, 4807, 4808,
 		4809, 4810, 4812, 4811, 4813, 4814;
+	setd "$@AlbMap_a1_fild01", $@AlbSets - 1;
 	// Spore Hollow: a1_fild02
 	callfunc "F_AlbSet", 1, "Spore Hollow", "Sporecaller", 11, 0, 0, 4815, 4816, 4817, 4818, 4819, 4820, 4821, 4824,
 		4822, 4823, 4825, 4826;
+	setd "$@AlbMap_a1_fild02", $@AlbSets - 1;
 	// Rotwood Den: a1_den
 	callfunc "F_AlbSet", 1, "Rotwood Den", "Broodbane", 9, 0, 0, 4827, 4828, 4829, 4830, 4831, 4834, 4832, 4833, 4835,
 		4836;
+	setd "$@AlbMap_a1_den", $@AlbSets - 1;
 	// Wolfrun Hills: a1_fild03
 	callfunc "F_AlbSet", 1, "Wolfrun Hills", "Packrunner", 9, 0, 0, 4840, 4839, 4837, 4841, 4838, 4842, 4844, 4843,
 		4845, 4183;
+	setd "$@AlbMap_a1_fild03", $@AlbSets - 1;
 	// Haunted Woods: a1_fild04
 	callfunc "F_AlbSet", 1, "Haunted Woods", "Ghostwalker", 14, 0, 0, 4786, 4787, 4788, 4789, 4790, 4791, 4792, 4793,
 		4794, 4796, 4795, 4797, 4798, 4799, 4800;
+	setd "$@AlbMap_a1_fild04", $@AlbSets - 1;
 	// Moonlit Waters: a1_dun01
 	callfunc "F_AlbSet", 1, "Moonlit Waters", "Fenwader", 9, 0, 0, 4846, 4847, 4848, 4849, 4850, 4851, 4852, 4853, 4854,
 		4179;
+	setd "$@AlbMap_a1_dun01", $@AlbSets - 1;
 	// Moonlit Hollows: a1_dun02, a1_dun03, a1_dun04
 	callfunc "F_AlbSet", 1, "Moonlit Hollows", "Moonwarden", 12, 0, 0, 4868, 4867, 4872, 4869, 4870, 4871, 4877, 4878,
 		4873, 4874, 4875, 4876, 4879, 4131;
+	setd "$@AlbMap_a1_dun02", $@AlbSets - 1;
+	setd "$@AlbMap_a1_dun03", $@AlbSets - 1;
+	setd "$@AlbMap_a1_dun04", $@AlbSets - 1;
 	// Sunscorch Flats: a2_fild01
 	callfunc "F_AlbSet", 2, "Sunscorch Flats", "Sunscorched", 10, 0, 0, 4880, 4881, 4882, 4883, 4884, 4885, 4886, 4887,
 		4889, 4888, 4890;
+	setd "$@AlbMap_a2_fild01", $@AlbSets - 1;
 	// Embalmer's Crypt: a2_crypt
 	callfunc "F_AlbSet", 2, "Embalmer's Crypt", "Embalmer's Bane", 9, 0, 0, 4891, 4892, 4895, 4893, 4896, 4894, 4899,
 		4897, 4898, 4900;
+	setd "$@AlbMap_a2_crypt", $@AlbSets - 1;
 	// Chittering Canyon: a2_fild02
 	callfunc "F_AlbSet", 2, "Chittering Canyon", "Canyon Stalker", 10, 0, 0, 4901, 4902, 4903, 4904, 4905, 4906, 4910,
 		4907, 4909, 4908, 4911;
+	setd "$@AlbMap_a2_fild02", $@AlbSets - 1;
 	// The Burrow: a2_hive01, a2_hive02
 	callfunc "F_AlbSet", 2, "The Burrow", "Hive Mind", 9, 0, 0, 4912, 4913, 4914, 4915, 4916, 4919, 4917, 4920, 4918,
 		4921;
+	setd "$@AlbMap_a2_hive01", $@AlbSets - 1;
+	setd "$@AlbMap_a2_hive02", $@AlbSets - 1;
 	// Windswept Wastes: a2_fild03
 	callfunc "F_AlbSet", 2, "Windswept Wastes", "Galerider", 10, 0, 0, 4922, 4923, 4924, 4925, 4926, 4930, 4927, 4928,
 		4929, 4931, 4932;
+	setd "$@AlbMap_a2_fild03", $@AlbSets - 1;
 	// Mirage Oasis: a2_fild04
 	callfunc "F_AlbSet", 2, "Mirage Oasis", "Mirage Seeker", 10, 0, 0, 4933, 4934, 4935, 4936, 4937, 4941, 4938, 4939,
 		4942, 4940, 4943;
+	setd "$@AlbMap_a2_fild04", $@AlbSets - 1;
 	// Valley of Kings: a2_fild05
 	callfunc "F_AlbSet", 2, "Valley of Kings", "Tomb Raider", 10, 0, 0, 4944, 4945, 4946, 4947, 4948, 4949, 4952, 4950,
 		4953, 4951, 4954;
+	setd "$@AlbMap_a2_fild05", $@AlbSets - 1;
 	// Sun King's Descent: a2_dun01, a2_dun02, a2_dun03, a2_dun04
 	callfunc "F_AlbSet", 2, "Sun King's Descent", "Kingslayer", 14, 0, 0, 4955, 4956, 4957, 4958, 4959, 4960, 4961,
 		4963, 4962, 4964, 4965, 4968, 4966, 4967, 4969;
+	setd "$@AlbMap_a2_dun01", $@AlbSets - 1;
+	setd "$@AlbMap_a2_dun02", $@AlbSets - 1;
+	setd "$@AlbMap_a2_dun03", $@AlbSets - 1;
+	setd "$@AlbMap_a2_dun04", $@AlbSets - 1;
 	// Strangler's Path: a3_fild01
 	callfunc "F_AlbSet", 3, "Strangler's Path", "Pathfinder", 8, 0, 0, 4970, 4971, 4972, 4973, 4974, 4975, 4976, 4977;
+	setd "$@AlbMap_a3_fild01", $@AlbSets - 1;
 	// The Rootdeep: a3_root01, a3_root02
 	callfunc "F_AlbSet", 3, "The Rootdeep", "Rootdelver", 10, 0, 0, 4978, 4980, 4979, 4981, 4982, 4983, 4984, 4987,
 		4985, 4988, 4986;
+	setd "$@AlbMap_a3_root01", $@AlbSets - 1;
+	setd "$@AlbMap_a3_root02", $@AlbSets - 1;
 	// Deep Jungle: a3_fild02
 	callfunc "F_AlbSet", 3, "Deep Jungle", "Totem Breaker", 8, 0, 0, 4991, 4990, 4992, 4989, 4993, 4994, 4995, 4996,
 		4997;
+	setd "$@AlbMap_a3_fild02", $@AlbSets - 1;
 	// Webwood: a3_fild03
 	callfunc "F_AlbSet", 3, "Webwood", "Silkcutter", 8, 0, 0, 4998, 4999, 32001, 32002, 32003, 32004, 32005, 32006;
+	setd "$@AlbMap_a3_fild03", $@AlbSets - 1;
 	// Spider Grotto: a3_nest
 	callfunc "F_AlbSet", 3, "Spider Grotto", "Spiderbane", 9, 0, 0, 32008, 32009, 32013, 32007, 32010, 32012, 32011,
 		32014, 32015;
+	setd "$@AlbMap_a3_nest", $@AlbSets - 1;
 	// Overgrown Ruins: a3_fild04
 	callfunc "F_AlbSet", 3, "Overgrown Ruins", "Ruin Seeker", 8, 0, 0, 32018, 32021, 32017, 32020, 32016, 32023, 32019,
 		32022;
+	setd "$@AlbMap_a3_fild04", $@AlbSets - 1;
 	// Wreckers' Coast: a3_fild05
 	callfunc "F_AlbSet", 3, "Wreckers' Coast", "Wreckhunter", 8, 0, 0, 32026, 32029, 32025, 32027, 32024, 32028, 32031,
 		32030;
+	setd "$@AlbMap_a3_fild05", $@AlbSets - 1;
 	// Smugglers' Cove: a3_cove
 	callfunc "F_AlbSet", 3, "Smugglers' Cove", "Seafarer", 10, 0, 0, 32033, 32035, 32036, 32037, 32039, 32032, 32034,
 		32038, 32040, 32041;
+	setd "$@AlbMap_a3_cove", $@AlbSets - 1;
 	// Drowned Isle: a3_isle
 	callfunc "F_AlbSet", 3, "Drowned Isle", "Isle Pilgrim", 8, 0, 0, 32042, 32044, 32045, 32043, 32046, 32047, 32048,
 		32049;
+	setd "$@AlbMap_a3_isle", $@AlbSets - 1;
 	// Drowned Temple: a3_dun01, a3_dun02, a3_dun03
 	callfunc "F_AlbSet", 3, "Drowned Temple", "Tidebreaker", 14, 0, 0, 32050, 32051, 32052, 32053, 32054, 32055, 32058,
 		32060, 32061, 32056, 32057, 32059, 32062, 32063;
+	setd "$@AlbMap_a3_dun01", $@AlbSets - 1;
+	setd "$@AlbMap_a3_dun02", $@AlbSets - 1;
+	setd "$@AlbMap_a3_dun03", $@AlbSets - 1;
 	// Gallows Heath: a4_fild01
 	callfunc "F_AlbSet", 4, "Gallows Heath", "Gallows Walker", 10, 0, 0, 32067, 32069, 32064, 32068, 32066, 32145,
 		32065, 32070, 32071, 32146;
+	setd "$@AlbMap_a4_fild01", $@AlbSets - 1;
 	// Weeping Fields: a4_fild02
 	callfunc "F_AlbSet", 4, "Weeping Fields", "Mourners' Friend", 9, 0, 0, 32075, 32073, 32076, 32072, 32074, 32147,
 		32077, 32078, 32148;
+	setd "$@AlbMap_a4_fild02", $@AlbSets - 1;
 	// Nameless Shore: a4_shore
 	callfunc "F_AlbSet", 4, "Nameless Shore", "Shorewalker", 9, 0, 0, 32080, 32082, 32079, 32081, 32083, 32149, 32084,
 		32085, 32150;
+	setd "$@AlbMap_a4_shore", $@AlbSets - 1;
 	// Ashen Cathedral: a4_abbey01, a4_abbey02
 	callfunc "F_AlbSet", 4, "Ashen Cathedral", "Exorcist", 10, 0, 0, 32087, 32103, 32086, 32088, 32089, 32090, 32091,
 		32092, 32151, 32152, 4440;
+	setd "$@AlbMap_a4_abbey01", $@AlbSets - 1;
+	setd "$@AlbMap_a4_abbey02", $@AlbSets - 1;
 	// Damned City: a4_dun01, a4_dun02, a4_dun03
 	callfunc "F_AlbSet", 4, "Damned City", "Knight of the Abyss", 11, 0, 0, 32093, 32096, 32094, 32095, 32097, 32153,
 		32098, 32099, 32154, 32100, 32155;
+	setd "$@AlbMap_a4_dun01", $@AlbSets - 1;
+	setd "$@AlbMap_a4_dun02", $@AlbSets - 1;
+	setd "$@AlbMap_a4_dun03", $@AlbSets - 1;
 	// Burning Deep: a4_fire01, a4_fire02
 	callfunc "F_AlbSet", 4, "Burning Deep", "Flamewalker", 10, 0, 0, 32101, 32104, 32105, 32107, 32102, 32106, 32108,
 		32156, 32109, 32157;
+	setd "$@AlbMap_a4_fire01", $@AlbSets - 1;
+	setd "$@AlbMap_a4_fire02", $@AlbSets - 1;
 	// Pale Throne: a4_dun04
 	callfunc "F_AlbSet", 4, "Pale Throne", "Throne Breaker", 6, 0, 0, 4320, 32112, 32110, 32111, 32113, 32158;
+	setd "$@AlbMap_a4_dun04", $@AlbSets - 1;
 	// Storm Peaks: a5_fild01, a5_fild02
 	callfunc "F_AlbSet", 5, "Storm Peaks", "Stormchaser", 8, 0, 0, 32114, 32115, 32116, 32118, 32159, 32117, 32160,
 		32119;
+	setd "$@AlbMap_a5_fild01", $@AlbSets - 1;
+	setd "$@AlbMap_a5_fild02", $@AlbSets - 1;
 	// Wyrm's Roost: a5_wyrm01, a5_wyrm02
 	callfunc "F_AlbSet", 5, "Wyrm's Roost", "Wyrmslayer", 7, 0, 0, 32129, 32127, 32128, 32130, 32164, 32131, 32165;
+	setd "$@AlbMap_a5_wyrm01", $@AlbSets - 1;
+	setd "$@AlbMap_a5_wyrm02", $@AlbSets - 1;
 	// Rimeholt: a5_ice01, a5_ice02, a5_ice03
 	callfunc "F_AlbSet", 5, "Rimeholt", "Frostborn", 10, 0, 0, 32120, 32124, 32121, 32123, 32161, 32122, 32125, 32162,
 		32126, 32163;
+	setd "$@AlbMap_a5_ice01", $@AlbSets - 1;
+	setd "$@AlbMap_a5_ice02", $@AlbSets - 1;
+	setd "$@AlbMap_a5_ice03", $@AlbSets - 1;
 	// Allfather's Temple: a5_tem01, a5_tem02, a5_tem03
 	callfunc "F_AlbSet", 5, "Allfather's Temple", "Valkyrie's Chosen", 10, 0, 0, 32136, 32132, 32133, 32137, 32166,
 		32134, 32167, 32135, 32138, 32168;
+	setd "$@AlbMap_a5_tem01", $@AlbSets - 1;
+	setd "$@AlbMap_a5_tem02", $@AlbSets - 1;
+	setd "$@AlbMap_a5_tem03", $@AlbSets - 1;
 	// Einherjar Forge: a5_forge, a5_dun04
 	callfunc "F_AlbSet", 5, "Einherjar Forge", "Einherjar", 7, 0, 0, 32140, 32141, 32143, 32139, 32142, 32144, 32169;
+	setd "$@AlbMap_a5_forge", $@AlbSets - 1;
+	setd "$@AlbMap_a5_dun04", $@AlbSets - 1;
 	// What each set gives when full, and with its boss cards (F_AlbStage), from .@first on.
 	$@AlbFull$[.@first + 0] = "+4% damage against Insects.";
 	$@AlbComplete$[.@first + 0] = "+6% damage against Insects instead.";

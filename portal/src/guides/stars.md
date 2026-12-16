@@ -37,9 +37,9 @@ Atlas trades 3 keys for 1 of the next tier.
 Chests hold loot from the map's own monsters:
 
 - **Bronze:** potions, common materials and a 10% chance of gear.
-- **Silver:** rare materials, a 25% chance of gear and 5% of an Old Blue Box.
-- **Gold:** rare materials, gear one tier higher with at least one bonus, and a 10% chance of an Old Purple Box and
-  1% of a card.
+- **Silver:** rare materials, a 25% chance of gear, 5% of an Old Blue Box and 5% of a Worn Album.
+- **Gold:** rare materials, gear one tier higher with at least one bonus, and a 10% chance of an Old Purple Box, 5% of
+  the area's Regional Album and 1% of a card.
 
 Every chest also gives crafting materials (Shard Dust and the act's Tempering Stone, though a Bronze chest gives the
 stone only half the time) and has a small chance of a unique or set piece. Chests on Lutie's maps hold the event's own

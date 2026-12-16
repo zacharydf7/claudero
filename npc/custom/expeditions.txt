@@ -759,6 +759,7 @@ function	script	F_ExpLoot	{
 			.@gear += rand(1000) < getelementofarray(getvariableofnpc(.GearChance, .@npc$), .@d);
 		.@blue = .@tier >= 2 && rand(1000) < getelementofarray(getvariableofnpc(.BlueChance, .@npc$), .@d);
 		.@purple = .@tier == 3 && rand(1000) < getelementofarray(getvariableofnpc(.PurpleChance, .@npc$), .@d);
+		.@worn = .@tier >= 2 && rand(1000) < 50;	// a Worn Album (#158), 5% from Silver and Gold
 		.@cardchance = getelementofarray(getvariableofnpc(.CardChance, .@npc$), .@d) * (.@trait & 1 << 2 ? 3 : 2) / 2;
 		if (getarraysize(.@cards) && rand(1000) < .@cardchance)
 			.@card = foilcard(.@cards[rand(getarraysize(.@cards))]);
@@ -777,6 +778,8 @@ function	script	F_ExpLoot	{
 		callsub S_Item, 617, 1;	// Old Purple Box
 	if (.@card)
 		callsub S_Item, .@card, 1;
+	if (.@worn)
+		callsub S_Item, $@AlbBook[1], .@worn;
 	if (.@keys)
 		callsub S_Item, $@StarKey[.@tier], .@keys;
 	// Gear of the region's level, with one more bonus from a Mage and two from a Wizard.

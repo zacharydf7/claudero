@@ -126064,6 +126064,408 @@ Body:
       bonus bBaseAtk,28;
       bonus bAspdRate,4;
   # End of elite cards.
+  # Card albums: box items that open into a regular card (board #158). Written by deploy/album/books.py;
+  # their client entries are in tbl_custom in itemInfo_C.lua.
+  - Id: 60270
+    AegisName: Album_Page
+    Name: Album Page
+    Type: Etc
+    Buy: 20
+    Weight: 1
+    Flags:
+      BuyingStore: true
+  - Id: 60271
+    AegisName: Worn_Album
+    Name: Worn Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 0;
+  - Id: 60272
+    AegisName: Collectors_Album
+    Name: Collector's Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 1;
+  - Id: 60280
+    AegisName: Album_GreenwoodRoad
+    Name: Greenwood Road Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 1;
+  - Id: 60281
+    AegisName: Album_SporeHollow
+    Name: Spore Hollow Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 2;
+  - Id: 60282
+    AegisName: Album_RotwoodDen
+    Name: Rotwood Den Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 3;
+  - Id: 60283
+    AegisName: Album_WolfrunHills
+    Name: Wolfrun Hills Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 4;
+  - Id: 60284
+    AegisName: Album_HauntedWoods
+    Name: Haunted Woods Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 5;
+  - Id: 60285
+    AegisName: Album_MoonlitWaters
+    Name: Moonlit Waters Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 6;
+  - Id: 60286
+    AegisName: Album_MoonlitHollows
+    Name: Moonlit Hollows Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 7;
+  - Id: 60287
+    AegisName: Album_SunscorchFlats
+    Name: Sunscorch Flats Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 8;
+  - Id: 60288
+    AegisName: Album_EmbalmerSCrypt
+    Name: Embalmer's Crypt Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 9;
+  - Id: 60289
+    AegisName: Album_ChitteringCanyon
+    Name: Chittering Canyon Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 10;
+  - Id: 60290
+    AegisName: Album_TheBurrow
+    Name: The Burrow Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 11;
+  - Id: 60291
+    AegisName: Album_WindsweptWastes
+    Name: Windswept Wastes Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 12;
+  - Id: 60292
+    AegisName: Album_MirageOasis
+    Name: Mirage Oasis Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 13;
+  - Id: 60293
+    AegisName: Album_ValleyOfKings
+    Name: Valley of Kings Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 14;
+  - Id: 60294
+    AegisName: Album_SunKingSDescent
+    Name: Sun King's Descent Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 15;
+  - Id: 60295
+    AegisName: Album_StranglerSPath
+    Name: Strangler's Path Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 16;
+  - Id: 60296
+    AegisName: Album_TheRootdeep
+    Name: The Rootdeep Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 17;
+  - Id: 60297
+    AegisName: Album_DeepJungle
+    Name: Deep Jungle Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 18;
+  - Id: 60298
+    AegisName: Album_Webwood
+    Name: Webwood Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 19;
+  - Id: 60299
+    AegisName: Album_SpiderGrotto
+    Name: Spider Grotto Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 20;
+  - Id: 60300
+    AegisName: Album_OvergrownRuins
+    Name: Overgrown Ruins Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 21;
+  - Id: 60301
+    AegisName: Album_WreckersCoast
+    Name: Wreckers' Coast Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 22;
+  - Id: 60302
+    AegisName: Album_SmugglersCove
+    Name: Smugglers' Cove Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 23;
+  - Id: 60303
+    AegisName: Album_DrownedIsle
+    Name: Drowned Isle Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 24;
+  - Id: 60304
+    AegisName: Album_DrownedTemple
+    Name: Drowned Temple Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 25;
+  - Id: 60305
+    AegisName: Album_GallowsHeath
+    Name: Gallows Heath Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 26;
+  - Id: 60306
+    AegisName: Album_WeepingFields
+    Name: Weeping Fields Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 27;
+  - Id: 60307
+    AegisName: Album_NamelessShore
+    Name: Nameless Shore Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 28;
+  - Id: 60308
+    AegisName: Album_AshenCathedral
+    Name: Ashen Cathedral Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 29;
+  - Id: 60309
+    AegisName: Album_DamnedCity
+    Name: Damned City Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 30;
+  - Id: 60310
+    AegisName: Album_BurningDeep
+    Name: Burning Deep Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 31;
+  - Id: 60311
+    AegisName: Album_PaleThrone
+    Name: Pale Throne Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 32;
+  - Id: 60312
+    AegisName: Album_StormPeaks
+    Name: Storm Peaks Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 33;
+  - Id: 60313
+    AegisName: Album_WyrmSRoost
+    Name: Wyrm's Roost Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 34;
+  - Id: 60314
+    AegisName: Album_Rimeholt
+    Name: Rimeholt Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 35;
+  - Id: 60315
+    AegisName: Album_AllfatherSTemple
+    Name: Allfather's Temple Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 36;
+  - Id: 60316
+    AegisName: Album_EinherjarForge
+    Name: Einherjar Forge Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 37;
+  # End of card albums.
+
 
 
 

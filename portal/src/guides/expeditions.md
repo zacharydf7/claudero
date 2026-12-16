@@ -56,6 +56,7 @@ elite that drives the crew off.
   your bag, unless a Merchant on the crew sells them or an Alchemist brews them into potions.
 - **Bonus finds:** on a success or great success, a key of the region's tier, gear of the region's level, an Old Blue
   Box (Silver and Gold regions), an Old Purple Box (Gold regions) and a card from one of the region's monsters.
+  Silver and Gold regions also give a Worn Album 5% of the time, at any length.
 
 The chance of each bonus find, by length:
 

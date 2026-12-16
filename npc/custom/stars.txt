@@ -459,9 +459,10 @@ function	script	F_StarKeys	{
 
 // S_Loot <map index>, <tier>: gives the attached player a chest's loot, from the map's own monsters. Bronze: potions,
 // common materials, and a 10% chance of gear. Silver: rare materials, 25% gear and 5% an Old Blue Box. Gold: rare
-// materials, gear one tier higher with at least one bonus, 10% an Old Purple Box and 1% a card. Every chest also gives
-// crafting materials (#73): the act's Tempering Stone (Bronze half the time, Silver one, Gold two) and Shard Dust
-// (Bronze 5-10, Silver 10-20, Gold 20-40). Each can also hold
+// materials, gear one tier higher with at least one bonus, 10% an Old Purple Box and 1% a card. Silver also has a 5%
+// chance of a Worn Album, and Gold 5% of the Regional Album of the map's area set (#158). Every
+// chest also gives crafting materials (#73): the act's Tempering Stone (Bronze half the time, Silver one, Gold two)
+// and Shard Dust (Bronze 5-10, Silver 10-20, Gold 20-40). Each can also hold
 // uniques and set pieces whose minimum monster level the map's strongest monster meets (F_ChaseItem in loot.txt):
 // Bronze a 3% chance of Tier 1, Silver 5% of Tier 1 and 3% of Tier 2, and Gold 5% of Tier 2, 2% of Tier 3 and 0.2% of
 // Tier 4. Set pieces get a separate roll at the Loot NPC's .SetRate percent of the chance. The Christmas event's
@@ -520,6 +521,11 @@ S_Loot:
 		getitem 617, 1;	// Old Purple Box
 	if (.@tier == 3 && rand(100) < 1 && getarraysize(.@cards))
 		getitem foilcard(.@cards[rand(getarraysize(.@cards))]), 1;
+	if (.@tier == 2 && rand(100) < 5)
+		getitem $@AlbBook[1], 1;	// Worn Album
+	.@area = getd("$@AlbMap_" + $@StarMaps$[.@i]);	// the map's album set (album_sets.txt), 0 off the album's areas
+	if (.@tier == 3 && .@area && rand(100) < 5)
+		getitem $@AlbBook[3] + .@area - 1, 1;	// the area's Regional Album
 	setarray .@odds, 30000, 0, 0, 0, 50000, 30000, 0, 0, 0, 50000, 20000, 2000;	// out of 1000000, Tiers 1-4 by chest
 	for (.@m = 0; .@m < getarraysize(.@mobs); .@m++)
 		.@top = max(.@top, getmonsterinfo(.@mobs[.@m], MOB_LV));
