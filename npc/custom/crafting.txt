@@ -75,6 +75,8 @@ OnTalk:
 		mes "That " + getequipname(.@slot) + " is corrupted. Nothing I do will change it now.";
 		close;
 	}
+	// The menus below wait on the player, and a portal craft meanwhile may change the item (F_BonusSig).
+	.@sig$ = callfunc("F_BonusSig", .@slot);
 	if (callfunc("F_FixedPower", .@base))
 		goto L_Special;
 
@@ -195,6 +197,24 @@ OnTalk:
 		mes "Keep the item on while I work on it.";
 		close;
 	}
+	// The menus wait on the player, and a portal craft meanwhile may have changed the item or spent the shard, the
+	// catalyst or the zeny, so check them all again with nothing left to wait on. An unchanged item still has the
+	// lock count the lock was priced at.
+	if (callfunc("F_BonusSig", .@slot) != .@sig$)
+		goto L_Changed;
+	.@cost = 0;
+	if (.@lock >= 0)
+		.@cost = .@price;
+	.@catheld = 1;
+	if (.@catalyst == .@offering)
+		.@cost += .@offer;
+	else if (.@catalyst >= 0)
+		.@catheld = F_Have(.CatalystItem[.@catalyst]);
+	if (F_Have(.@shard) < 1 || .@catheld < 1 || Zeny < .@cost) {
+		mes "[Artisan]";
+		mes "Something's gone missing: the shard, the catalyst or the zeny. I haven't used any of it.";
+		close;
+	}
 
 	.@count = callfunc("F_CraftApply", .@slot, .@shard, .@lock, .@catalyst);
 	specialeffect2 EF_REFINEOK;
@@ -223,6 +243,8 @@ L_Socket:
 		mes "Keep the item on while I work on it.";
 		close;
 	}
+	if (callfunc("F_BonusSig", .@slot) != .@sig$)
+		goto L_Changed;
 	.@alone = callfunc("F_SocketApply", .@slot, .@next);
 	specialeffect2 EF_REFINEOK;
 	mes "[Artisan]";
@@ -265,6 +287,8 @@ L_Special:
 		mes "Keep the item on while I work on it.";
 		close;
 	}
+	if (callfunc("F_BonusSig", .@slot) != .@sig$)
+		goto L_Changed;
 	if (!callfunc("F_RerollUnique", .@slot, .@base)) {
 		mes "[Artisan]";
 		mes "Its bonuses are as high as they go. A " + getitemname(60005) + " can't do any more for it.";
@@ -273,6 +297,12 @@ L_Special:
 	specialeffect2 EF_REFINEOK;
 	mes "[Artisan]";
 	mes "Done. Take a look.";
+	close;
+
+// A portal craft changed the item while a menu waited on the player (F_BonusSig).
+L_Changed:
+	mes "[Artisan]";
+	mes "Your " + getequipname(.@slot) + " changed while we talked, so I haven't used anything. Let's start again.";
 	close;
 
 // The Corruption Shard: a warning first, since there's no going back.
@@ -291,6 +321,14 @@ L_Corrupt:
 	if (getequipid(.@slot) != .@item) {
 		mes "[Artisan]";
 		mes "Keep the item on while I work on it.";
+		close;
+	}
+	// As for the other shards: a portal craft during the menu may have corrupted the item or spent the shard.
+	if (callfunc("F_BonusSig", .@slot) != .@sig$)
+		goto L_Changed;
+	if (F_Have(60007) < 1) {
+		mes "[Artisan]";
+		mes "Your " + getitemname(60007) + " has gone missing, so I haven't done anything.";
 		close;
 	}
 	F_Take(60007, 1);
@@ -338,6 +376,15 @@ function	script	F_CraftRule	{
 	}
 	// Turmoil: reroll one bonus; Radiant: reroll every bonus's value
 	return getarg(1) >= 1 ? "" : "an item with bonuses";
+}
+
+// callfunc("F_BonusSig", <slot>): the attached player's item worn at <slot> (an EQI_ constant) as a string of its five
+// random option slots and its lock count, so a check after a menu can tell whether something changed the item.
+function	script	F_BonusSig	{
+	for (.@i = 0; .@i < 5; .@i++)
+		.@sig$ += getequiprandomoption(getarg(0), .@i, ROA_ID) + ":" + getequiprandomoption(getarg(0), .@i, ROA_VALUE)
+			+ " ";
+	return .@sig$ + getequiprandomoption(getarg(0), 0, ROA_PARAM);
 }
 
 // callfunc("F_LockPrice", <item>, <locks>): the zeny a bonus lock costs on <item> after <locks> locks on it. Each lock
