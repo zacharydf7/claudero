@@ -9,6 +9,8 @@
 #include <cstdlib>
 #include <cstring>
 #include <ctime>
+#include <map>
+#include <string>
 
 #include <common/cbasetypes.hpp>
 #include <common/ers.hpp>
@@ -12765,6 +12767,33 @@ void skill_unit_move_unit_group(std::shared_ptr<s_skill_unit_group> group, int16
 }
 
 /**
+ * Whether a produce entry belongs to the list a trigger asks for ('ItemLv').
+ * @param entry Produce entry
+ * @param trigger Trigger criteria, as skill_can_produce_mix takes it (negative matches every entry)
+ */
+static bool skill_produce_matches_trigger(const s_skill_produce_db& entry, int32 trigger) {
+	if (trigger < 0)
+		return true;
+	if (trigger > 20) // Non-weapon, non-food item (itemlv must match)
+		return entry.itemlv == trigger;
+	if (trigger > 10) // Food (any item level between 10 and 20 will do)
+		return entry.itemlv > 10 && entry.itemlv <= 20;
+	return entry.itemlv <= trigger; // Weapon (itemlv must be higher or equal)
+}
+
+/**
+ * How many of an item the player's bag holds, over all its stacks.
+ */
+static int32 skill_produce_amount(const map_session_data& sd, t_itemid nameid) {
+	int32 amount = 0;
+
+	for (int32 i = 0; i < MAX_INVENTORY; i++)
+		if (sd.inventory.u.items_inventory[i].nameid == nameid)
+			amount += sd.inventory.u.items_inventory[i].amount;
+	return amount;
+}
+
+/**
  * Checking product requirement in player's inventory.
  * Checking if player has the item or not, the amount, and the weight limit.
  * @param sd Player
@@ -12806,18 +12835,8 @@ int16 skill_can_produce_mix(map_session_data *sd, t_itemid nameid, int32 trigger
 		return 0;
 
 	// Matching the requested produce list
-	if (trigger >= 0) {
-		if (trigger > 20) { // Non-weapon, non-food item (itemlv must match)
-			if (skill_produce_db[i].itemlv != trigger)
-				return 0;
-		} else if (trigger > 10) { // Food (any item level between 10 and 20 will do)
-			if (skill_produce_db[i].itemlv <= 10 || skill_produce_db[i].itemlv > 20)
-				return 0;
-		} else { // Weapon (itemlv must be higher or equal)
-			if (skill_produce_db[i].itemlv > trigger)
-				return 0;
-		}
-	}
+	if (!skill_produce_matches_trigger(skill_produce_db[i], trigger))
+		return 0;
 
 	// Check on player's inventory
 	for (j = 0; j < MAX_PRODUCE_RESOURCE; j++) {
@@ -12828,17 +12847,86 @@ int16 skill_can_produce_mix(map_session_data *sd, t_itemid nameid, int32 trigger
 		if (skill_produce_db[i].mat_amount[j] == 0) {
 			if (pc_search_inventory(sd,nameid_produce) < 0)
 				return 0;
-		} else {
-			uint16 idx, amt;
-
-			for (idx = 0, amt = 0; idx < MAX_INVENTORY; idx++)
-				if (sd->inventory.u.items_inventory[idx].nameid == nameid_produce)
-					amt += sd->inventory.u.items_inventory[idx].amount;
-			if (amt < qty * skill_produce_db[i].mat_amount[j])
-				return 0;
-		}
+		} else if (skill_produce_amount(*sd, nameid_produce) < qty * skill_produce_db[i].mat_amount[j])
+			return 0;
 	}
 	return i + 1;
+}
+
+/**
+ * Custom: when a produce skill's list comes up empty, tells the player in chat what's missing, since the client's own
+ * message doesn't say. For each creation guide in the bag (and once for recipes that need none), it names the recipe
+ * closest to ready, the one missing the fewest items, and what it lacks. With no guide at all, it says so.
+ * @param sd Player
+ * @param skill_id Skill whose list was empty
+ * @param trigger Trigger criteria, as skill_can_produce_mix takes it
+ */
+void skill_produce_explain(map_session_data& sd, uint16 skill_id, int32 trigger) {
+	// For each guide (0 for recipes without one): the closest recipe and how many items it's missing.
+	std::map<t_itemid, std::pair<int32, int32>> best;
+	bool any = false;
+
+	for (int32 i = 0; i < MAX_SKILL_PRODUCE_DB; i++) {
+		const s_skill_produce_db& entry = skill_produce_db[i];
+
+		if (entry.nameid == 0 || entry.req_skill != skill_id || pc_checkskill(&sd, skill_id) < entry.req_skill_lv
+			|| !skill_produce_matches_trigger(entry, trigger) || !item_db.exists(entry.nameid))
+			continue;
+		any = true;
+		t_itemid guide = 0;
+		int32 missing = 0;
+
+		for (int32 j = 0; j < MAX_PRODUCE_RESOURCE; j++) {
+			if (entry.mat_id[j] == 0)
+				continue;
+			if (entry.mat_amount[j] == 0)
+				guide = entry.mat_id[j];
+			else
+				missing += std::max(0, entry.mat_amount[j] - skill_produce_amount(sd, entry.mat_id[j]));
+		}
+		if (guide != 0 && pc_search_inventory(&sd, guide) < 0)
+			continue;
+		auto found = best.find(guide);
+
+		if (found == best.end() || missing < found->second.second)
+			best[guide] = { i, missing };
+	}
+	if (!any)
+		return;
+	if (best.empty()) {
+		clif_displaymessage(sd.fd, "Nothing to make: you have no creation guide in your bag.");
+		return;
+	}
+	for (const auto& [guide, pick] : best) {
+		const s_skill_produce_db& entry = skill_produce_db[pick.first];
+		std::string line = item_db.find(entry.nameid)->ename + ": ";
+
+		if (pick.second == 0) {
+			// Nothing's missing, so it's left off the list for another reason: say so only for a full stack.
+			if (pc_checkadditem(&sd, entry.nameid, 1) != CHKADDITEM_OVERAMOUNT)
+				continue;
+			line += "you can't carry any more of it.";
+		} else {
+			line += "missing";
+			const char* separator = " ";
+
+			for (int32 j = 0; j < MAX_PRODUCE_RESOURCE; j++) {
+				if (entry.mat_id[j] == 0 || entry.mat_amount[j] == 0)
+					continue;
+				int32 lack = entry.mat_amount[j] - skill_produce_amount(sd, entry.mat_id[j]);
+
+				if (lack <= 0)
+					continue;
+				std::shared_ptr<item_data> material = item_db.find(entry.mat_id[j]);
+
+				line += separator + std::to_string(lack) + " "
+					+ (material ? material->ename : std::to_string(entry.mat_id[j]));
+				separator = ", ";
+			}
+			line += ".";
+		}
+		clif_displaymessage(sd.fd, line.c_str());
+	}
 }
 
 /**

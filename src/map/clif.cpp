@@ -6399,6 +6399,8 @@ void clif_skill_produce_mix_list( map_session_data& sd, int32 skill_id, int32 tr
 	if( count > 0 ){
 		sd.menuskill_id = skill_id;
 		sd.menuskill_val = trigger;
+	}else if( skill_id > 0 ){
+		skill_produce_explain( sd, static_cast<uint16>( skill_id ), trigger ); // Custom: say what's missing
 	}
 }
 
