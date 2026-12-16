@@ -12,6 +12,9 @@ from client import act_standing, first_frame, sprite_frames, table_entries  # no
 spec = importlib.util.spec_from_file_location('database_build', Path(__file__).resolve().parent / 'database/build.py')
 build = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(build)
+spec = importlib.util.spec_from_file_location('uniques_spec', Path(__file__).resolve().parent / 'uniques/spec.py')
+uniques = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(uniques)
 
 
 def lua_chunk(code, constants):
@@ -167,6 +170,16 @@ class RiftTests(unittest.TestCase):
         self.assertEqual([act['rifts'] for act in written['acts']], [act['rifts'] for act in build.acts()],
                          'rerun python deploy/database/build.py')
         self.assertEqual(written['riftWeekly'], build.rift_weekly())
+
+
+class UniquesTests(unittest.TestCase):
+    def test_written_items_should_name_every_unique_and_set_piece_when_called(self):
+        # Rebuilding database.json needs the game client, so new or renamed uniques can leave it behind.
+        written = {item['id']: item['name'] for item in json.loads(build.JSON_OUT.read_text(encoding='utf-8'))['items']}
+        expected = [(u.id, u.name) for u in uniques.UNIQUES] + [(p.id, p.name) for s in uniques.SETS for p in s.pieces]
+
+        self.assertEqual([e for e in expected if written.get(e[0]) != e[1]], [],
+                         'rerun python deploy/database/build.py')
 
 
 if __name__ == '__main__':
