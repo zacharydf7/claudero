@@ -1,8 +1,9 @@
 """Writes npc/custom/album_bonuses.txt, each album card's own small bonus (board #53): a tenth of what the card does
 when socketed, rounded up to the smallest step so no card gives nothing. Every character on the account gets the
 bonuses of every card in the album, added up by kind (album.txt, F_AlbRecount). Spare copies rank a card up (#60):
-rank 2 gives two tenths and rank 3 three, each at least a step more than the rank before but never more than the card
-does in a socket, and a close match (below) grows by its own size with each rank.
+rank 2 gives two tenths and rank 3 three, and a foil copy then takes it to rank 4 and four tenths (#158). Each rank
+gives at least a step more than the rank before but never more than the card does in a socket, and a close match
+(below) grows by its own size with each rank.
 
 What can't shrink gets a close match instead: an auto-cast gives a little magic damage of its skill's element (or a
 little damage with a weapon skill, or a bonus that fits a buff), an armor element change a little resistance to that
@@ -194,7 +195,7 @@ class Card:
 
 
 def parse(script, skills, rank=1):
-    """A card's album bonuses at an album rank (1 to 3) from its item script."""
+    """A card's album bonuses at an album rank (1 to 4) from its item script."""
     card = Card(skills, rank)
     script = re.sub(r'//[^\n]*|/\*.*?\*/', '', script, flags=re.S)
     for inner in re.findall(r'autobonus\d?\s+"\{(.*?)\}"', script, flags=re.S):
@@ -252,15 +253,15 @@ def write(card_ids):
         bonuses = parse(script, skills)
         if not bonuses:
             raise SystemExit('%d %s gives no album bonus' % (card, items[card]['Name']))
-        ranked = [parse(script, skills, rank) for rank in (2, 3)]
-        cards[card] = {key: (value, ranked[0][key], ranked[1][key]) for key, value in bonuses.items()}
+        ranked = [parse(script, skills, rank) for rank in (2, 3, 4)]
+        cards[card] = {key: (value, *(r[key] for r in ranked)) for key, value in bonuses.items()}
     used = sorted({key for bonuses in cards.values() for key in bonuses},
                   key=lambda k: (ORDER[(k[0], k[1] is not None)], k[1] or ''))
     index = {key: i for i, key in enumerate(used)}
     lines = ['//===== Album card bonuses ==================================',
              '//= Written by deploy/album/build.py (bonuses.py): what each album card gives everyone on its',
-             "//= account at album ranks 1, 2 and 3: a tenth of the card's own effect or a close match (#53), and more",
-             "//= at the higher ranks (#60). Don't edit it; rerun the script after the item database changes.",
+             "//= account at album ranks 1 to 4: a tenth of the card's own effect or a close match (#53), and more at",
+             "//= the higher ranks (#60, #158). Don't edit it; rerun the script after the item database changes.",
              '//============================================================', '',
              '-\tscript\tAlbum Bonuses\t-1,{', '\tend;', '', 'OnInit:',
              "\t// A thousand calls take more loop jumps than one script run allows.", '\tfreeloop(1);',
@@ -278,9 +279,9 @@ def write(card_ids):
         lines.append('\tcallsub S_Kind, %d, %s, %s, %d, %d, %d, "%s", "%s";'
                      % (form, '0' if form == 0 else type_, arg_text, kind[3], kind[5], GROUPS.get(kind[7], 0), text,
                         kind[4]))
-    lines.append('\t// Each card: its kinds and their values at ranks 1, 2 and 3.')
+    lines.append('\t// Each card: its kinds and their values at ranks 1 to 4.')
     for card, bonuses in cards.items():
-        values = ', '.join('%d, %d, %d, %d' % ((index[key],) + ranks) for key, ranks in bonuses.items())
+        values = ', '.join('%d, %d, %d, %d, %d' % ((index[key],) + ranks) for key, ranks in bonuses.items())
         lines.append('\tcallsub S_Card, %d, %s;\t// %s' % (card, values, items[card]['Name']))
     lines += ['\tend;', '',
               '// getarg: how it applies, its type, its argument, its display divisor, whether it shows as a',
@@ -297,18 +298,19 @@ def write(card_ids):
               '\t$@AlbBonUnit$[.@k] = getarg(7);',
               '\t$@AlbBonKinds = .@k + 1;',
               '\treturn;', '',
-              '// getarg: the card, then each kind and its values at ranks 1, 2 and 3.',
+              '// getarg: the card, then each kind and its values at ranks 1 to 4.',
               'S_Card:',
               '\t.@c = getarg(0);',
               '\t$@AlbBonFirst[.@c] = $@AlbBonN;',
-              '\tfor (.@i = 1; .@i < getargcount(); .@i += 4) {',
+              '\tfor (.@i = 1; .@i < getargcount(); .@i += 5) {',
               '\t\t$@AlbBonK[$@AlbBonN] = getarg(.@i);',
               '\t\t$@AlbBonV[$@AlbBonN] = getarg(.@i + 1);',
               '\t\t$@AlbBonV2[$@AlbBonN] = getarg(.@i + 2);',
               '\t\t$@AlbBonV3[$@AlbBonN] = getarg(.@i + 3);',
+              '\t\t$@AlbBonV4[$@AlbBonN] = getarg(.@i + 4);',
               '\t\t$@AlbBonN++;',
               '\t}',
-              '\t$@AlbBonCount[.@c] = (getargcount() - 1) / 4;',
+              '\t$@AlbBonCount[.@c] = (getargcount() - 1) / 5;',
               '\treturn;',
               '}', '']
     OUT.write_text('\n'.join(lines), encoding='utf-8', newline='\n')

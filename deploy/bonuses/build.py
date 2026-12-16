@@ -97,7 +97,7 @@ def album(base, sets_script, cards_script, bonuses_script):
     own = {}
     for card, values in re.findall(r'callsub S_Card, (\d+), ([-\d,\s]+);', bonuses_script):
         values = [int(v) for v in values.split(',')]
-        own[card] = [values[i:i + 4] for i in range(0, len(values), 4)]
+        own[card] = [values[i:i + 5] for i in range(0, len(values), 5)]
     def setting(name):
         return int(re.search(r'\$@%s = (\d+);' % name, base)[1])
     return {

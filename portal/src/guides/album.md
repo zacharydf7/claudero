@@ -68,7 +68,14 @@ A copy of a card your album already holds is a spare, and the Album Keeper has t
 - **Trade spares for a new card:** 3 spares from one set trade for any regular card of that set you pick, even one
   your album already holds. Boss, MVP and event cards can't be had this way.
 - **Salvage spare cards:** each spare breaks down into 15 Shard Dust, or 40 for a boss or MVP card. One choice breaks
-  down all your spares of cards already at rank 3.
+  down all your spares of cards already at rank 3 or 4.
 
 She only ever takes spares, so a first copy is never lost. Cards in your inventory's Favorites tab never count as
 spares.
+
+## Foil cards
+
+Any card has a small chance to drop as its foil, a copy with stronger numbers. Once a card is at rank 3, **Rank
+4 with a foil** takes one foil copy of it to reach rank 4, the highest. The rank's bonus comes from the card's own
+numbers, not the foil's, and the foil pays the card's Marks again. She never takes a foil from your inventory's
+Favorites tab.

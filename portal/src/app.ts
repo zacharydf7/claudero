@@ -8,7 +8,7 @@ import {
   characterPage, charactersPage, learnConfirmPage, resetConfirmPage, resetPrice, restockCopyPage, STAT_STEPS,
   storagePage,
 } from "./accountViews.ts";
-import { albumCards, albumRequest, cardRank, sparesTaken } from "./album.ts";
+import { albumCards, albumFoils, albumRequest, cardRank, sparesTaken } from "./album.ts";
 import type { BonusData } from "./bonuses.ts";
 import { bonusesPage } from "./bonusesViews.ts";
 import { COMMUNITY_PLAYERS, communityPage } from "./communityViews.ts";
@@ -140,6 +140,7 @@ export function createApp(options: AppOptions): Hono<Env> {
     obtainable, crafting, bonuses, skills, looks, guides, serverName, secret,
   } = options;
   const now = options.now ?? (() => Math.floor(Date.now() / 1000));
+  const foils = albumFoils(bonuses.album, crafting.originals);
   const limiter = options.limiter ?? new FailedLoginLimiter();
   const app = new Hono<Env>();
 
@@ -449,11 +450,13 @@ export function createApp(options: AppOptions): Hono<Env> {
     for (const stack of storage.filter((s) => s.itemId in bonuses.album.cards)) {
       stored.set(stack.itemId, (stored.get(stack.itemId) ?? 0) + stack.amount);
     }
+    const storedFoils = new Map(storage.filter((s) => foils.has(s.itemId))
+      .map((s) => [s.itemId, foils.get(s.itemId)!]));
     const spares = numbers.get("#AlbSpare") ?? [];
     const mine = requests.filter((r) => ALBUM_KINDS.includes(r.kind));
     const online = characters.some((ch) => ch.online);
     return { data: bonuses.album, held: albumCards(bonuses.album, numbers.get("#AlbC") ?? [], events.cardRanges),
-      taken: (card) => sparesTaken(spares, events.cardRanges, card), stored,
+      taken: (card) => sparesTaken(spares, events.cardRanges, card), stored, foils: storedFoils,
       december: eventState(CALENDAR.christmas.month, now()).running, requests: mine, online, error,
       reloadSeconds: !error && online && mine.some(settling) ? PENDING_REFRESH_SECONDS : 0 };
   };
@@ -485,7 +488,7 @@ export function createApp(options: AppOptions): Hono<Env> {
   // storage.
   app.post("/journal/album", async (c) => {
     const { accountId } = me(c);
-    const request = albumRequest(bonuses.album, await c.req.parseBody());
+    const request = albumRequest(bonuses.album, foils, await c.req.parseBody());
     if (!request) return showJournal(c, "That album request isn't valid. Reload the page and try again.");
     const pending = (await store.webRequests(accountId, REQUESTS_READ))
       .filter((r) => ALBUM_KINDS.includes(r.kind) && r.state === "pending").length;

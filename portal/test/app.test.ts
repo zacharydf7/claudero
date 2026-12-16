@@ -2460,6 +2460,31 @@ test("journal_ShouldShowTheAlbumsSetsAndWhatItsStoredCardsCanDo_WhenGivenTheAlbu
   assert.equal(body.match(/<option value="4801" selected>Card 4801 ×\s+5<\/option>/g)?.length, 3);
 });
 
+test("journal_ShouldOfferEachStoredFoilForItsCard_WhenGivenTheAlbumTab", async () => {
+  const { get, post, signIn, store } = setup();
+  // The album holds 4801 at rank 3 (three spares taken) and 4803 at rank 4 (its foil in too).
+  const spares = Array(803).fill(0);
+  spares[800] = 3;
+  spares[802] = 4;
+  store.accountNumberVars.set(2000000, new Map([["#AlbC", [...Array(25).fill(0), (1 << 25) | (1 << 27)]],
+    ["#AlbSpare", spares]]));
+  // The foils of 4801, of 4803 and of the Poring Card, which isn't in the album.
+  store.storages.set(2000000, [{ ...STACK, itemId: 74801 }, { ...STACK, itemId: 74803 }, { ...STACK, itemId: 74001 }]);
+  const cookie = await signIn();
+  const body = await (await get("/journal?tab=album", cookie)).text();
+  assert.match(body, /<strong>1<\/strong> card at rank 3<\/div>\s*<div><strong>1<\/strong> card at rank 4/);
+  assert.match(body,
+    /Rank 4:<\/strong> foils in your Kafra storage can take\s+1 card from rank 3 to rank 4: Card 74801\./);
+  assert.match(body, /<h3>Foils \(3\)<\/h3>/);
+  assert.match(body,
+    /name="card" value="74801"><button type="submit" class="link" aria-label="Rank up Card 4801 with its foil">/);
+  assert.match(body, /its card is already at rank 4/);
+  assert.match(body, /its card isn&#39;t in your album/);
+  assert.doesNotMatch(body, /value="74803"|value="74001"|new to your album/);
+  await post("/journal/album", { action: "rank", card: "74801" }, cookie);
+  assert.deepEqual(store.requests.map((r) => [r.kind, r.arg]), [["AlbumRank", "74801"]]);
+});
+
 test("journal_ShouldQueueAlbumRequestsForTheWholeAccount_WhenGivenAlbumForms", async () => {
   const { post, signIn, store } = setup();
   const cookie = await signIn();

@@ -348,6 +348,8 @@ export interface AlbumView {
   taken: (card: number) => number;
   /** The album's cards in the account's Kafra storage, by ID, with how many of each. */
   stored: Map<number, number>;
+  /** The foils of the album's cards in the account's Kafra storage, each with its card (#158). */
+  foils: Map<number, number>;
   december: boolean;
   /** The account's latest album requests from this tab. */
   requests: WebRequest[];
@@ -373,7 +375,7 @@ function albumRequestText(database: Database, request: WebRequest) {
   if (request.kind === "AlbumRegister") return first ? `Register ${name(first)}` : "Register every new card";
   if (request.kind === "AlbumRank") return first ? `Rank up ${name(first)}` : "Rank up with every spare";
   if (request.kind === "AlbumTrade") return `Trade spares for ${name(first)}`;
-  return first === "rank3" ? "Salvage all spares of rank 3 cards" : `Salvage ${second} × ${name(first)}`;
+  return first === "rank3" ? "Salvage all spares of cards at rank 3 or 4" : `Salvage ${second} × ${name(first)}`;
 }
 
 /** What `count` spares would do for a card in the album: its rank now, and its rank after taking as many as it still
@@ -390,7 +392,9 @@ function albumSummary(album: AlbumView, database: Database) {
   const stages = data.sets.map((set) => setStage(set, held));
   const actSets = data.sets.map((set, s) => ({ set, s })).filter(({ set }) => set.act > 0);
   const acts = data.acts.filter((_, a) => actSets.every(({ set, s }) => set.act !== a + 1 || stages[s] >= 4));
-  const topRank = [...held].filter((card) => rankFrom(data, album.taken(card)) === 3).length;
+  const atRank = (rank: number) => [...held].filter((card) => rankFrom(data, album.taken(card)) === rank).length;
+  const [rank3, rank4] = [atRank(3), atRank(4)];
+  const foilsReady = [...album.foils].filter(([, card]) => held.has(card) && rankFrom(data, album.taken(card)) === 3);
   const name = (card: number) => database.item.get(card)?.name ?? `Card ${card}`;
   const fresh = [...stored.keys()].filter((card) => !held.has(card));
   const ranking = [...stored].filter(([card]) => held.has(card)).map(([card, n]) => rankUp(album, card, n))
@@ -415,6 +419,9 @@ function albumSummary(album: AlbumView, database: Database) {
       ? `rank up ${cards(up)}${partway ? `, and bring ${partway} more partway to the next rank` : ""}`
       : `bring ${cards(partway)} partway to the next rank`}.
       ${albumButton({ action: "rank" }, "Use them", "Rank up with every spare", true)}</li>` : "",
+    foilsReady.length ? html`<li><strong>Rank 4:</strong> foils in your Kafra storage can take
+      ${cards(foilsReady.length)} from rank 3 to rank 4: ${foilsReady.map(([foil]) => name(foil)).sort().join(", ")}.
+      Each has its button under Foils below.</li>` : "",
     trades.length ? html`<li><strong>Trade:</strong> ${data.trade} spares from one set trade for any regular card of
       that set, and your Kafra storage has enough for ${trades.map(({ set, spares }) => `${set.name} (${spares})`)
         .join(", ")}: pick the card you want in that set's section below.</li>` : "",
@@ -431,7 +438,8 @@ function albumSummary(album: AlbumView, database: Database) {
         ${meter(held.size, total, `${held.size} of ${total} cards`)}</div>
       <div><strong>${full} of ${actSets.length}</strong> act sets full</div>
       <div><strong>${acts.length} of ${data.acts.length}</strong> acts with every set full</div>
-      <div><strong>${count(topRank)}</strong> card${topRank === 1 ? "" : "s"} at rank 3</div>
+      <div><strong>${count(rank3)}</strong> card${rank3 === 1 ? "" : "s"} at rank 3</div>
+      <div><strong>${count(rank4)}</strong> card${rank4 === 1 ? "" : "s"} at rank 4</div>
     </div>
     ${steps.length ? html`<h3>Next steps</h3><ul class="album-steps">${steps}</ul>` : ""}
     ${requestLog("Your album requests", album.requests, (request) => albumRequestText(database, request), album.online,
@@ -463,15 +471,21 @@ function albumStorage(album: AlbumView, database: Database) {
     return after > rank ? `rank ${rank} to ${after} with ${uses} of them`
       : uses ? `rank ${rank}, partway to ${rank + 1}` : `rank ${rank}`;
   };
-  const topSpares = spares.filter(({ card }) => rankFrom(data, album.taken(card)) === 3)
+  const topSpares = spares.filter(({ card }) => rankFrom(data, album.taken(card)) >= 3)
     .reduce((sum, { n }) => sum + n, 0);
+  // A foil works only on a card at rank 3 (0 when it isn't in the album); the rest say why not.
+  const foils = [...album.foils].map(([foil, card]) => ({ foil, card, item: database.item.get(foil),
+    rank: held.has(card) ? rankFrom(data, album.taken(card)) : 0 }))
+    .sort((a, b) => (a.item?.name ?? "").localeCompare(b.item?.name ?? ""));
+  const foilNote = (rank: number) => (!rank ? "its card isn't in your album" : rank === 3 ? "rank 3 to 4"
+    : rank === 4 ? "its card is already at rank 4" : `its card is at rank ${rank}; rank 3 first`);
   const newNote = (card: number, n: number) =>
     `${setName.get(card) ?? "no set"}${n > 1 ? `, ${n - 1} spare${n === 2 ? "" : "s"} once it's in` : ""}`;
   return html`<section class="card">
     <h2>Cards in Kafra storage</h2>
     <p class="muted">Only cards the album takes. A spare is a copy of a card your album already holds. Spares rank
       their card up to rank 3, trade ${data.trade} at a time for any regular card of their set, or break down into
-      Shard Dust.</p>
+      Shard Dust. A foil copy then takes a rank 3 card to rank 4.</p>
     <div class="stars-grid">
       <div><h3>New to your album (${fresh.length})</h3>${fresh.length ? html`<ul class="album-cards">${fresh.map(
         (entry) => line(entry, newNote(entry.card, entry.n), albumButton({ action: "register", card: entry.card },
@@ -481,8 +495,13 @@ function albumStorage(album: AlbumView, database: Database) {
           ? albumButton({ action: "rank", card: entry.card }, "Rank up", `Rank up ${name(entry)}`) : ""}
           ${salvage(entry)}`))}</ul>` : html`<p class="muted">None.</p>`}</div>
     </div>
+    ${foils.length ? html`<h3>Foils (${foils.length})</h3><ul class="album-cards">${foils.map(
+      ({ foil, card, item, rank }) => html`<li><span>${item ? itemLink(item) : `Card ${foil}`}</span><span>
+        <span class="muted">${foilNote(rank)}</span> ${rank === 3 ? albumButton({ action: "rank", card: foil },
+          "Rank up", `Rank up ${database.item.get(card)?.name ?? `Card ${card}`} with its foil`) : ""}</span></li>`)}
+      </ul>` : ""}
     ${topSpares ? html`<p>${albumButton({ action: "salvage", card: "rank3" },
-      `Salvage all spares of rank 3 cards (${topSpares})`, "", true)}</p>` : ""}
+      `Salvage all spares of cards at rank 3 or 4 (${topSpares})`, "", true)}</p>` : ""}
   </section>`;
 }
 

@@ -284,8 +284,8 @@ function albumCard(data: BonusData, view: BonusesView) {
     <details><summary>Each card's own bonus, added up (${own.length})</summary>
       ${own.length ? html`<ul>${own.map((text) => html`<li>${text}</li>`)}</ul>` : html`<p class="muted">None
         yet.</p>`}
-      <p class="muted">Spare copies rank a card up to 3, raising its bonus. EXP and Item Find from cards stop at
-        +${album.cap}% each.</p></details>
+      <p class="muted">Spare copies rank a card up to 3, and then a foil copy to 4, each rank raising its bonus. EXP
+        and Item Find from cards stop at +${album.cap}% each.</p></details>
   </section>`;
 }
 

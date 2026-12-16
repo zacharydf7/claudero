@@ -14,13 +14,13 @@ export interface AlbumData {
   /** Each kind of card bonus (album_bonuses.txt): its divisor for display, whether it shows as a cut, its capped
    * group (1 EXP, 2 Item Find), its name and its unit. */
   kinds: { div: number; less: boolean; group: number; text: string; unit: string }[];
-  /** Each card's own bonuses, by ID: [kind, value at rank 1, at rank 2, at rank 3]. */
+  /** Each card's own bonuses, by ID: [kind, value at rank 1, at rank 2, at rank 3, at rank 4]. */
   own: Record<string, number[][]>;
   elements: string[];
   /** The percent against each element with a card in, the percent against a size once `sizeCards` of its cards are
    * in, the cards for each All stats +1 from MVP cards, the cards for each EXP and Item Find +1%, the most EXP and the
-   * most Item Find the cards' own bonuses give, the spares a card has taken at ranks 1, 2 and 3, and the spares from
-   * one set that trade for a regular card of it. */
+   * most Item Find the cards' own bonuses give, the spares a card has taken at ranks 1, 2 and 3 and at rank 4, the last
+   * being its foil copy (#158), and the spares from one set that trade for a regular card of it. */
   elementBonus: number;
   sizeBonus: number;
   sizeCards: number;
@@ -58,17 +58,25 @@ export function tradeOffer(data: AlbumData, set: AlbumData["sets"][number], held
   return want === undefined ? null : { want, pay: spares.filter((spare) => spare !== want), spares: spares.length };
 }
 
+/** The album's foils, each with its card (#158), from the items copied from another ([copy, original]). */
+export const albumFoils = (data: AlbumData, originals: [number, number][]) =>
+  new Map(originals.filter(([, card]) => Object.hasOwn(data.cards, card)));
+
 /**
  * The web request an Album tab form asks for (#126), or null if it isn't a valid one: register or rank up one card or
- * every one in storage (an empty `card`), trade `trade` spares of a set for a card of it, or salvage some copies of a
- * card or every spare of a card at rank 3. The game checks the rest, such as what storage holds.
+ * every one in storage (an empty `card`), or rank one up to 4 with a foil (#158); trade `trade` spares of a set for a
+ * card of it; or salvage some copies of a card or every spare of a card at rank 3 or 4. The game checks the rest, such
+ * as what storage holds.
  */
-export function albumRequest(data: AlbumData, form: Record<string, unknown>)
+export function albumRequest(data: AlbumData, foils: Map<number, number>, form: Record<string, unknown>)
   : { kind: WebRequest["kind"]; arg: string } | null {
   const card = (value: unknown) =>
     (typeof value === "string" && /^\d+$/.test(value) && Object.hasOwn(data.cards, value) ? Number(value) : null);
+  const foil = (value: unknown) => (typeof value === "string" && /^\d+$/.test(value) && foils.has(Number(value))
+    ? Number(value) : null);
   if (form.action === "register" || form.action === "rank") {
-    const one = form.card === undefined || form.card === "" ? 0 : card(form.card);
+    const one = form.card === undefined || form.card === "" ? 0
+      : card(form.card) ?? (form.action === "rank" ? foil(form.card) : null);
     if (one === null) return null;
     return { kind: form.action === "register" ? "AlbumRegister" : "AlbumRank", arg: one ? String(one) : "" };
   }
@@ -104,11 +112,11 @@ export const albumCards = (data: AlbumData, words: number[], ranges: [number, nu
 export const sparesTaken = (spares: number[], ranges: [number, number][], card: number) =>
   spares[cardBit(ranges, card)] ?? 0;
 
-/** A card's album rank, 1 to 3, from the spares it has taken (F_AlbRank). */
+/** A card's album rank, 1 to 4, from the spares it has taken and its foil copy (F_AlbRank). */
 export const rankFrom = (data: AlbumData, taken: number) =>
-  1 + (taken >= data.rankSpares[1] ? 1 : 0) + (taken >= data.rankSpares[2] ? 1 : 0);
+  1 + data.rankSpares.slice(1).filter((spares) => taken >= spares).length;
 
-/** A card's album rank, 1 to 3, from the account's #AlbSpare. */
+/** A card's album rank, 1 to 4, from the account's #AlbSpare. */
 export const cardRank = (data: AlbumData, spares: number[], ranges: [number, number][], card: number) =>
   rankFrom(data, sparesTaken(spares, ranges, card));
 
