@@ -23876,19 +23876,6 @@ Body:
          autobonus3 "{ bonus3 bAutoSpellWhenHit,\"RK_MILLENNIUMSHIELD\",1,20; }",1000,60000,"RK_MILLENNIUMSHIELD";
       if(.@r>=8)
          autobonus3 "{ bonus3 bAutoSpellWhenHit,\"RK_MILLENNIUMSHIELD\",1,30; }",1000,60000,"RK_MILLENNIUMSHIELD";
-  - Id: 5971
-    AegisName: Moon_Eyepatch
-    Name: Moon Eyepatch
-    Type: Armor
-    Weight: 100
-    Slots: 1
-    Locations:
-      Head_Mid: true
-    ArmorLevel: 1
-    EquipLevelMin: 10
-    View: 1370
-    Script: |
-      bonus2 bSubEle,Ele_Water,5;
   - Id: 5972
     AegisName: Chatty_Parrot
     Name: Chatty Parrot
@@ -79525,22 +79512,6 @@ Body:
       bonus bAspd,1;
       bonus bFixedCastrate,-20;
       bonus bHealPower,5;
-  - Id: 18527
-    AegisName: Gloomy_Pumpkin_Hat
-    Name: Dark Pumpkin-head
-    Type: Armor
-    Buy: 20
-    Weight: 500
-    Defense: 5
-    Locations:
-      Head_Top: true
-    ArmorLevel: 1
-    EquipLevelMin: 45
-    Refineable: true
-    View: 691
-    Script: |
-      bonus2 bAddMonsterDropItem,12192,10;
-      bonus bMdef,5;
   - Id: 18528
     AegisName: Tare_Neko_Cru
     Name: Drooping Neko Crew
@@ -79691,21 +79662,6 @@ Body:
     ArmorLevel: 1
     Refineable: true
     View: 206
-  - Id: 18536
-    AegisName: Foxtail
-    Name: Foxtail
-    Type: Armor
-    Buy: 20
-    Weight: 100
-    Locations:
-      Head_Low: true
-    ArmorLevel: 1
-    View: 711
-    Trade:
-      NoDrop: true
-    Script: |
-      bonus bMatk,10;
-      bonus bFixedCast,-100;
   - Id: 18537
     AegisName: Malangdo_Hat
     Name: Malangdo Hat

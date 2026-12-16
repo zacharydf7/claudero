@@ -23,6 +23,13 @@ Every hat also carries bonuses of its own; the site's Database shows them.
 - **Bunny Band:** 40 Fluff, 30 Stem and 20 Raccoon Leaf, plus 15,000 zeny.
 - **Kitty Band:** 30 Yoyo Tail, 30 Fluff and 20 Animal Skin, plus 15,000 zeny.
 - **Renown Detective's Cap:** 30 Black Hair, 20 Decayed Nail and 30 Fabric, plus 40,000 zeny.
+- **Spore Hat:** 25 Poison Spore and 20 Puffcap Dust, plus 15,000 zeny.
+- **Bandit Beard:** 25 Wolf Claw and 15 Briar Silk, plus 15,000 zeny.
+- **Oxygen Mask:** 40 Poison Spore, 40 Sticky Mucus and 25 Brood Chitin, plus 25,000 zeny.
+- **Foxtail:** 40 Nine Tails and 25 Foxfire Ember, plus 30,000 zeny.
+- **Moon Eyepatch:** 30 Moonstone Chip, 30 Mourning Veil and 30 Tarnished Silver, plus 35,000 zeny.
+- **Dark Pumpkin-head:** 60 Pumpkin Lantern, 40 Jack o' Pumpkin, 60 Cursed Bark and 2 Silver Key, plus 50,000 zeny.
+- **Kitsune Mask:** 80 Nine Tails, 50 Foxfire Ember, 50 Lacquer Shard and 5 Elunium, plus 60,000 zeny.
 
 ### Act 2 camp
 
@@ -30,6 +37,15 @@ Every hat also carries bonuses of its own; the site's Database shows them.
 - **Panda Hat:** 50 Tough Scalelike Stem, 20 Frill and 30 Sprout, plus 60,000 zeny.
 - **Wandering Minstrel Hat:** 30 Fabric, 30 Frill and 5 Memento, plus 80,000 zeny.
 - **Romantic Leaf:** 5 Huge Leaf, 30 Soft Blade of Grass and 30 Stem, plus 60,000 zeny.
+- **Angled Glasses:** 25 Glass Barb and 20 Grit, plus 40,000 zeny.
+- **Sombrero:** 30 Grit and 20 Whirlwind Grit, plus 50,000 zeny.
+- **Elven Sunglasses:** 30 Sunscale Plate, 25 Mirage Frost and 30 Frill, plus 60,000 zeny.
+- **Welding Mask:** 30 Gilt Rivet, 30 Metal Fragment and 25 Brimstone Lump, plus 80,000 zeny.
+- **White Snake Hat:** 40 Snake Scale, 30 Viper Fang and 30 Scorpion Tail, plus 70,000 zeny.
+- **Anubis Helm:** 30 Grave Linen, 40 Rotten Bandage and 20 Obelisk Shard, plus 80,000 zeny.
+- **Crown of Ancient Queen:** 60 Golden Hair, 50 Obelisk Shard, 40 Shining Scale and 2 Broken Pharaoh Emblem, plus
+  120,000 zeny.
+- **Assassin Mask:** 60 Scorpion Tail, 50 Viper Fang, 30 Brute Horn and 2 Great Nature, plus 120,000 zeny.
 
 ### Act 3 camp
 

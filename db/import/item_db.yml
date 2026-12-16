@@ -911,8 +911,9 @@ Body:
       bonus bFlee,10;
       bonus bBaseAtk,.@l / 2;
       callfunc "F_AdventurerKit", 13040;
-  # The Hatter's hats (npc/custom/hatter.txt): official headgear with a bonus of its own. Client descriptions are in
-  # tbl_override in client-patch/SystemEN/itemInfo_C.lua.
+  # The Hatter's hats (npc/custom/hatter.txt): official headgear with a bonus of its own, and no class, level or trade
+  # limit for those added in #160. A renewal look's whole entry is here (deploy/renewal/build.py then leaves it
+  # out). Client descriptions are in tbl_override in client-patch/SystemEN/itemInfo_C.lua.
   - Id: 5147
     Script: |
       bonus bDex,1;
@@ -979,6 +980,134 @@ Body:
       bonus bStr,1;
       bonus bMdef,3;
       bonus2 bAddRace,RC_Demon,5;
+  - Id: 5029
+    Jobs:
+      All: true
+    EquipLevelMin: 0
+    Script: |
+      bonus bVit,1;
+      bonus2 bResEff,Eff_Poison,2000;
+  - Id: 2237
+    Script: |
+      bonus bStr,1;
+      bonus bBaseAtk,10;
+  - Id: 5004
+    Jobs:
+      All: true
+    Script: |
+      bonus bVit,1;
+      bonus2 bResEff,Eff_Poison,3000;
+      bonus2 bSubEle,Ele_Poison,10;
+  - Id: 18536
+    AegisName: Foxtail
+    Name: Foxtail
+    Type: Armor
+    Buy: 20
+    Weight: 100
+    Locations:
+      Head_Low: true
+    ArmorLevel: 1
+    View: 711
+    Script: |
+      bonus bAgi,2;
+      bonus bFlee,8;
+      bonus bFlee2,1;
+  - Id: 5971
+    AegisName: Moon_Eyepatch
+    Name: Moon Eyepatch
+    Type: Armor
+    Weight: 100
+    Slots: 1
+    Locations:
+      Head_Mid: true
+    ArmorLevel: 1
+    View: 1370
+    Script: |
+      bonus bDex,2;
+      bonus bHit,8;
+      bonus bCritical,3;
+  - Id: 18527
+    AegisName: Gloomy_Pumpkin_Hat
+    Name: Dark Pumpkin-head
+    Type: Armor
+    Buy: 20
+    Weight: 500
+    Defense: 5
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 691
+    Script: |
+      bonus bInt,2;
+      bonus bMdef,3;
+      bonus2 bSubRace,RC_Undead,10;
+      bonus2 bAddRace,RC_Undead,10;
+  - Id: 5069
+    Jobs:
+      All: true
+    Script: |
+      bonus bInt,2;
+      bonus bDex,2;
+      bonus bMatkRate,5;
+      bonus bCastrate,-5;
+  - Id: 2276
+    Script: |
+      bonus bInt,1;
+      bonus bDex,1;
+  - Id: 5067
+    Jobs:
+      All: true
+    Script: |
+      bonus bAgi,1;
+      bonus2 bSubEle,Ele_Fire,10;
+  - Id: 5245
+    Script: |
+      bonus bDex,2;
+      bonus bHit,5;
+      bonus2 bResEff,Eff_Blind,5000;
+  - Id: 2292
+    Jobs:
+      All: true
+    EquipLevelMin: 0
+    Script: |
+      bonus bVit,1;
+      bonus bDef,2;
+      bonus2 bSubEle,Ele_Fire,10;
+  - Id: 5411
+    Script: |
+      bonus bStr,1;
+      bonus bBaseAtk,10;
+      bonus2 bAddEff,Eff_Poison,300;
+  - Id: 5490
+    EquipLevelMin: 0
+    Trade:
+      NoDrop: false
+      NoSell: false
+      NoGuildStorage: false
+      NoMail: false
+      NoAuction: false
+    Script: |
+      bonus bInt,1;
+      bonus bLuk,1;
+      bonus bMdef,3;
+      bonus bMaxSPrate,5;
+  - Id: 5080
+    EquipLevelMin: 0
+    Script: |
+      bonus bInt,2;
+      bonus bMdef,5;
+      bonus bMaxSPrate,8;
+      bonus bMatkRate,4;
+  - Id: 5054
+    Jobs:
+      All: true
+    EquipLevelMin: 0
+    Script: |
+      bonus bAgi,2;
+      bonus bCritical,7;
+      bonus bAspdRate,5;
+      bonus bBaseAtk,10;
   # Crafting shards (npc/custom/crafting.txt), dropped by npc/custom/loot.txt; also a currency between players, so NPC
   # shops don't buy them. Client names and sprites are in client-patch/SystemEN/itemInfo_C.lua. Shards show a pillar
   # of light when dropped: blue for the common Awakening Shard, green for rarer ones and red for the rarest.
@@ -2845,6 +2974,142 @@ Body:
       Costume_Head_Mid: true
     ArmorLevel: 1
     View: 158
+  - Id: 60223
+    AegisName: C_Spore_Hat_Sewn
+    Name: Costume Spore Hat
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+    ArmorLevel: 1
+    View: 114
+  - Id: 60224
+    AegisName: C_Weird_Goatee_Sewn
+    Name: Costume Bandit Beard
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Low: true
+    ArmorLevel: 1
+    View: 21
+  - Id: 60225
+    AegisName: C_Oxygen_Mask_Sewn
+    Name: Costume Oxygen Mask
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Low: true
+    ArmorLevel: 1
+    View: 90
+  - Id: 60226
+    AegisName: C_Foxtail_Sewn
+    Name: Costume Foxtail
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Low: true
+    ArmorLevel: 1
+    View: 711
+  - Id: 60227
+    AegisName: C_Moon_Eyepatch_Sewn
+    Name: Costume Moon Eyepatch
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Mid: true
+    ArmorLevel: 1
+    View: 1370
+  - Id: 60228
+    AegisName: C_Gloomy_Pumpkin_Hat_Sewn
+    Name: Costume Dark Pumpkin-head
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+    ArmorLevel: 1
+    View: 691
+  - Id: 60229
+    AegisName: C_Mask_Of_Fox_Sewn
+    Name: Costume Kitsune Mask
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+    ArmorLevel: 1
+    View: 153
+  - Id: 60230
+    AegisName: C_Eagle_Eyes_Sewn
+    Name: Costume Angled Glasses
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Mid: true
+    ArmorLevel: 1
+    View: 63
+  - Id: 60231
+    AegisName: C_Sombrero_Sewn
+    Name: Costume Sombrero
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+    ArmorLevel: 1
+    View: 151
+  - Id: 60232
+    AegisName: C_Elven_Sunglasses_Sewn
+    Name: Costume Elven Sunglasses
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Mid: true
+    ArmorLevel: 1
+    View: 289
+  - Id: 60233
+    AegisName: C_Welding_Mask_Sewn
+    Name: Costume Welding Mask
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Mid: true
+      Costume_Head_Low: true
+    ArmorLevel: 1
+    View: 79
+  - Id: 60234
+    AegisName: C_White_Snake_Hat_Sewn
+    Name: Costume White Snake Hat
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+    ArmorLevel: 1
+    View: 413
+  - Id: 60235
+    AegisName: C_Anubis_Helm_Sewn
+    Name: Costume Anubis Helm
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+    ArmorLevel: 1
+    View: 485
+  - Id: 60236
+    AegisName: C_Headgear_Of_Queen_Sewn
+    Name: Costume Crown of Ancient Queen
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+    ArmorLevel: 1
+    View: 164
+  - Id: 60237
+    AegisName: C_Assassin_Mask_Sewn
+    Name: Costume Assassin Mask
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Low: true
+    ArmorLevel: 1
+    View: 180
   # The Ventures' mastery costumes (npc/custom/hatter.txt): the Hatter sews one free for an account with all five of a
   # Venture's stars. They can go in Kafra storage, so the account's characters can share them, but can't be traded.
   - Id: 60214

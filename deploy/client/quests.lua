@@ -619,3 +619,108 @@ QuestInfoList[96013] = {
 	},
 	Summary = "Act 5"
 }
+QuestInfoList[96014] = {
+	Title = "Hat: Spore Hat",
+	Description = {
+		"The Hatter in the Act 1 camp will make you a Spore Hat for 25 Poison Spore, 20 Puffcap Dust and 15,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "Act 1"
+}
+QuestInfoList[96015] = {
+	Title = "Hat: Bandit Beard",
+	Description = {
+		"The Hatter in the Act 1 camp will make you a Bandit Beard for 25 Wolf Claw, 15 Briar Silk and 15,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "Act 1"
+}
+QuestInfoList[96016] = {
+	Title = "Hat: Oxygen Mask",
+	Description = {
+		"The Hatter in the Act 1 camp will make you an Oxygen Mask for 40 Poison Spore, 40 Sticky Mucus, 25 Brood Chitin and 25,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "Act 1"
+}
+QuestInfoList[96017] = {
+	Title = "Hat: Foxtail",
+	Description = {
+		"The Hatter in the Act 1 camp will make you a Foxtail for 40 Nine Tails, 25 Foxfire Ember and 30,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "Act 1"
+}
+QuestInfoList[96018] = {
+	Title = "Hat: Moon Eyepatch",
+	Description = {
+		"The Hatter in the Act 1 camp will make you a Moon Eyepatch for 30 Moonstone Chip, 30 Mourning Veil, 30 Tarnished Silver and 35,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "Act 1"
+}
+QuestInfoList[96019] = {
+	Title = "Hat: Dark Pumpkin-head",
+	Description = {
+		"The Hatter in the Act 1 camp will make you a Dark Pumpkin-head for 60 Pumpkin Lantern, 40 Jack o' Pumpkin, 60 Cursed Bark, 2 Silver Key and 50,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "Act 1"
+}
+QuestInfoList[96020] = {
+	Title = "Hat: Kitsune Mask",
+	Description = {
+		"The Hatter in the Act 1 camp will make you a Kitsune Mask for 80 Nine Tails, 50 Foxfire Ember, 50 Lacquer Shard, 5 Elunium and 60,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "Act 1"
+}
+QuestInfoList[96021] = {
+	Title = "Hat: Angled Glasses",
+	Description = {
+		"The Hatter in the Act 2 camp will make you a pair of Angled Glasses for 25 Glass Barb, 20 Grit and 40,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "Act 2"
+}
+QuestInfoList[96022] = {
+	Title = "Hat: Sombrero",
+	Description = {
+		"The Hatter in the Act 2 camp will make you a Sombrero for 30 Grit, 20 Whirlwind Grit and 50,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "Act 2"
+}
+QuestInfoList[96023] = {
+	Title = "Hat: Elven Sunglasses",
+	Description = {
+		"The Hatter in the Act 2 camp will make you a pair of Elven Sunglasses for 30 Sunscale Plate, 25 Mirage Frost, 30 Frill and 60,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "Act 2"
+}
+QuestInfoList[96024] = {
+	Title = "Hat: Welding Mask",
+	Description = {
+		"The Hatter in the Act 2 camp will make you a Welding Mask for 30 Gilt Rivet, 30 Metal Fragment, 25 Brimstone Lump and 80,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "Act 2"
+}
+QuestInfoList[96025] = {
+	Title = "Hat: White Snake Hat",
+	Description = {
+		"The Hatter in the Act 2 camp will make you a White Snake Hat for 40 Snake Scale, 30 Viper Fang, 30 Scorpion Tail and 70,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "Act 2"
+}
+QuestInfoList[96026] = {
+	Title = "Hat: Anubis Helm",
+	Description = {
+		"The Hatter in the Act 2 camp will make you an Anubis Helm for 30 Grave Linen, 40 Rotten Bandage, 20 Obelisk Shard and 80,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "Act 2"
+}
+QuestInfoList[96027] = {
+	Title = "Hat: Crown of Ancient Queen",
+	Description = {
+		"The Hatter in the Act 2 camp will make you a Crown of Ancient Queen for 60 Golden Hair, 50 Obelisk Shard, 40 Shining Scale, 2 Broken Pharaoh Emblem and 120,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "Act 2"
+}
+QuestInfoList[96028] = {
+	Title = "Hat: Assassin Mask",
+	Description = {
+		"The Hatter in the Act 2 camp will make you an Assassin Mask for 60 Scorpion Tail, 50 Viper Fang, 30 Brute Horn, 2 Great Nature and 120,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "Act 2"
+}
