@@ -43,7 +43,7 @@ export interface CraftingData {
     options: number[];
     amounts: Record<string, number[]>;
   };
-  /** The [first, last] item IDs whose power is set (uniques, set items, fused items, mythics and Waystones). */
+  /** The [first, last] item IDs whose power is set (uniques, set items, mythics and Waystones). */
   fixedPower: [number, number][];
   /** The [first, last] option IDs of the corruptions, which a Corruption Shard writes. */
   corruptions: [number, number];
@@ -61,22 +61,10 @@ export interface CraftingData {
   tradeUp: { line: number[]; cost: number };
   /** The most shards one trade on the portal asks for (F_WebTradeMost). */
   tradeMost: number;
-  /** The Card Fuser's recipes, and its fee per card (times the base level squared) and chances for pulling cards. */
-  fusion: { recipes: FusionRecipe[]; extractRate: number; safeFactor: number; crumble: number; break: number };
+  /** The Card Remover's fee per card (times the base level squared) and chances for pulling cards. */
+  pull: { extractRate: number; safeFactor: number; crumble: number; break: number };
   /** The items the Salvager takes: the loot's gear bases and charms, and its Masterworks, which give twice the dust. */
   salvage: { bases: number[]; masterworks: number[] };
-}
-
-/** A fusion recipe (fusion.txt): a plain item of its family with its cards in order becomes its fused item. */
-export interface FusionRecipe {
-  item: number;
-  armor: boolean;
-  /** The weapon types, or the places armor is worn, it takes, as the item database names them. */
-  family: string[];
-  /** The family as the Card Fuser words it, such as "dagger" or "piece of body armor". */
-  familyName: string;
-  /** The cards in the first three slots, in order; 0 for none. */
-  cards: number[];
 }
 
 export function loadCrafting(): CraftingData {
@@ -192,9 +180,9 @@ export function refineGain(data: CraftingData, db: Database, itemId: number, lev
 /** Whether a web request's kind is a shard trade. */
 export const isTrade = (kind: string): kind is "ShardBuy" | "ShardUp" => kind === "ShardBuy" || kind === "ShardUp";
 
-/** Whether a web request's kind is one the Crafting page sends: a shard trade, a refine, a fusion, a card pull, a
- * salvage or a shard spent on gear. */
-export const isCrafting = (kind: string) => isTrade(kind) || kind === "Refine" || kind === "Fuse"
+/** Whether a web request's kind is one the Crafting page sends: a shard trade, a refine, a card pull, a salvage or
+ * a shard spent on gear. */
+export const isCrafting = (kind: string) => isTrade(kind) || kind === "Refine"
   || kind === "PullCards" || kind === "Salvage" || kind === "SalvageOne" || kind === "Craft";
 
 // The weapon types whose bonuses roll from the ranged and the magic weapons' pools, and the shadow slots in the order
@@ -278,24 +266,6 @@ export function craftChoices(data: CraftingData, db: Database, stack: ItemStack,
 }
 
 /**
- * The recipe a carried item matches, as F_FuseMatch checks it: an unworn weapon or piece of armor with no bonuses or
- * set power, of the recipe's family, with the recipe's cards in order from its first slot and the rest empty. A foil
- * card counts as its card.
- */
-export function fusionRecipe(data: CraftingData, db: Database, stack: ItemStack) {
-  const item = db.item.get(stack.itemId);
-  const original = originalOf(data, stack.itemId);
-  if (!item || stack.equip || (item.type !== "Weapon" && item.type !== "Armor") || stack.options.length
-    || stack.cards[3] || data.fixedPower.some((range) => within(original, range))) return null;
-  // Both_Accessory is the database's name for both accessory slots.
-  const family = item.type === "Weapon" ? [item.sub] : (item.locations ?? [])
-    .flatMap((place) => place === "Both_Accessory" ? ["Left_Accessory", "Right_Accessory"] : [place]);
-  return data.fusion.recipes.find((recipe) => recipe.armor === (item.type === "Armor")
-    && recipe.family.some((name) => family.includes(name)) && recipe.cards.every((card, i) => originalOf(data, stack.cards[i]) === card))
-    ?? null;
-}
-
-/**
  * The Shard Dust the Salvager gives for a carried item (F_SalvageYield): its tier times 1 plus its bonuses, twice that
  * for a Masterwork; 0 when it isn't the loot's or is worn, a favorite, refined, carded or rented. With `bulk`, 0 for
  * a Masterwork too, since the Salvager takes those one at a time.
@@ -321,8 +291,8 @@ export function salvageAll(data: CraftingData, db: Database, inventory: ItemStac
 export function pullCost(data: CraftingData, db: Database, stack: ItemStack, baseLevel: number) {
   const count = slotCards(stack).filter((card) => db.item.get(card)?.type === "Card").length;
   if (!count) return null;
-  const quick = count * baseLevel * baseLevel * data.fusion.extractRate;
-  return { count, quick, safe: quick * data.fusion.safeFactor };
+  const quick = count * baseLevel * baseLevel * data.pull.extractRate;
+  return { count, quick, safe: quick * data.pull.safeFactor };
 }
 
 /**

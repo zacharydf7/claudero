@@ -646,8 +646,7 @@ them as Ancient rather than as errors.
 
 The album keeps one copy of each card. Duplicates can then rank that entry: ranks 2 and 3 raise the card's album
 bonus from a tenth of its socket effect to two- and three-tenths, with the album's existing caps still applying.
-This gives every duplicate card a lasting use and costs only data. A second tier of card fusion (stronger fusions
-from three inputs) can follow later, once there's demand. This part is built, ahead of phase 3 (#60): the Album
+This gives every duplicate card a lasting use and costs only data. This part is built, ahead of phase 3 (#60): the Album
 Keeper ranks cards up with spares, trades three spares for a missing card and salvages spares into Shard Dust.
 
 ### Mythics

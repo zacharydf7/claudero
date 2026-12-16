@@ -40,7 +40,7 @@ a1_camp,60,128,7	script	Camp Elder	1_M_PAY_ELDER,{
 		mes "Good to see you, " + strcharinfo(0) + ".";
 	while (1) {
 		.@task$ = .@next < getarraysize(.@quests) ? "Your task (" + .@names$[.@next] + ")" : "";
-		switch (select(.@task$ + ":About the camp:Getting around:Loot:Elites:Crafting and charms:Card fusion:Marks:Leave")) {
+		switch (select(.@task$ + ":About the camp:Getting around:Loot:Elites:Crafting and charms:Marks:Leave")) {
 		case 1:
 			callsub S_Task, .@next;
 			close;
@@ -55,7 +55,7 @@ a1_camp,60,128,7	script	Camp Elder	1_M_PAY_ELDER,{
 			mes "^0000FFTool Dealer^000000, west of the fire: potions, wings and Magnifiers.";
 			mes "^0000FFGambler^000000, southwest: a gamble on rare gear for Marks or zeny.";
 			mes "^0000FFArtisan^000000, east of the fire: every gear job, from crafting with shards to refining, " +
-				"salvaging, card fusion and trading shards for Marks.";
+				"salvaging, pulling cards out of gear and trading shards for Marks.";
 			mes "^0000FFHatter^000000, beside the Artisan: sews hats from monster drops and makes costumes of them.";
 			next;
 			break;
@@ -121,17 +121,6 @@ a1_camp,60,128,7	script	Camp Elder	1_M_PAY_ELDER,{
 			next;
 			break;
 		case 7:
-			mes "[Camp Elder]";
-			mes "Twelve common cards are fusion cards, numbered 1 to 12 in their descriptions. Only their own " +
-				"monsters drop them, and the higher the number, the rarer. The Old Delver can open the Memory " +
-				"Rift, which leads to those monsters' old haunts, a different few each week.";
-			next;
-			mes "[Camp Elder]";
-			mes "Socket the right cards into a plain weapon, in order, and the Artisan turns it into a named " +
-				"weapon far stronger than the one you started with. He'll tell you the recipes.";
-			next;
-			break;
-		case 8:
 			mes "[Camp Elder]";
 			mes "Marks are the Cash Shop's coin, shared by all your characters. The Artisan pays them for " +
 				"shards. Spend them in the Cash Shop on uniques, set items and shards, or with the Gambler, whose " +

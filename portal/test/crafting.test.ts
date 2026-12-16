@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
-  affixPool, craftChoices, craftedRange, fusionRecipe, groupOpen, loadCrafting, ownEffects, poolShares, pullCost,
+  affixPool, craftChoices, craftedRange, groupOpen, loadCrafting, ownEffects, poolShares, pullCost,
   refinedOption, refineGain, refineTry, reviewGear, salvageAll, salvageYield, scaleAmount, shardTrade,
   type AffixFamily, type CraftingData,
 } from "../src/crafting.ts";
@@ -139,39 +139,20 @@ test("refineTry_ShouldRefuse_WhenGivenTheTopLevelOrAOneGoTryTooCloseToTheSafeLev
   assert.equal(refineTry(DATA, 3, true, 0), null);
 });
 
-// The real recipes: Whisper is a dagger with the Poring, Drops and Lunatic Cards; the Clover Ring is an accessory with
-// two Poring Cards.
-const FUSION_DB = indexDatabase({ items: [
+// A Knife and two cards the database knows.
+const PULL_DB = indexDatabase({ items: [
   { id: 1201, name: "Knife", type: "Weapon", sub: "Dagger", slots: 3, weight: 1, description: [] },
-  { id: 2601, name: "Ring", type: "Armor", locations: ["Both_Accessory"], slots: 1, weight: 1, description: [] },
   { id: 4001, name: "Poring Card", type: "Card", weight: 1, description: [] },
   { id: 4004, name: "Drops Card", type: "Card", weight: 1, description: [] },
 ], monsters: [], maps: [], options: {}, mapNames: {}, acts: [], riftWeekly: 0 });
 const KNIFE = { ...STACK, itemId: 1201, equip: 0, cards: [4001, 4004, 4006, 0] };
-const fused = (stack: typeof STACK) => fusionRecipe(loadCrafting(), FUSION_DB, stack)?.item ?? null;
-
-test("fusionRecipe_ShouldFindTheRecipe_WhenGivenAPlainCarriedItemWithItsCardsInOrder", () => {
-  assert.equal(fused(KNIFE), 63001);
-  assert.equal(fused({ ...KNIFE, itemId: 2601, cards: [4001, 4001, 0, 0] }), 63114);
-});
-
-test("fusionRecipe_ShouldCountAFoilAsItsCard_WhenGivenAFoilInTheRecipe", () => {
-  assert.equal(fused({ ...KNIFE, cards: [74001, 4004, 4006, 0] }), 63001);
-});
-
-test("fusionRecipe_ShouldFindNone_WhenGivenAWornItemBonusesOtherCardsOrAFourthCard", () => {
-  assert.equal(fused({ ...KNIFE, equip: 2 }), null);
-  assert.equal(fused({ ...KNIFE, options: [[1, 10]] }), null);
-  assert.equal(fused({ ...KNIFE, cards: [4004, 4001, 4006, 0] }), null);
-  assert.equal(fused({ ...KNIFE, cards: [4001, 4004, 4006, 4001] }), null);
-});
 
 test("pullCost_ShouldChargePerCardByTheBaseLevelSquared_WhenGivenWornGearWithCards", () => {
-  const { extractRate, safeFactor } = loadCrafting().fusion;
+  const { extractRate, safeFactor } = loadCrafting().pull;
   // Card 4006 isn't in this database, so it isn't counted as a card.
-  assert.deepEqual(pullCost(loadCrafting(), FUSION_DB, { ...KNIFE, equip: 2 }, 10),
+  assert.deepEqual(pullCost(loadCrafting(), PULL_DB, { ...KNIFE, equip: 2 }, 10),
     { count: 2, quick: 2 * 100 * extractRate, safe: 2 * 100 * extractRate * safeFactor });
-  assert.equal(pullCost(loadCrafting(), FUSION_DB, { ...KNIFE, cards: [0, 0, 0, 0] }, 10), null);
+  assert.equal(pullCost(loadCrafting(), PULL_DB, { ...KNIFE, cards: [0, 0, 0, 0] }, 10), null);
 });
 
 // The real Salvager lists: Sunglasses are tier 1 loot gear, Ironstride Boots a tier 3 Masterwork, and Jellopy isn't

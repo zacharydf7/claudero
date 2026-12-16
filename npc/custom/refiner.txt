@@ -86,7 +86,7 @@ function	script	F_RefinedBonuses	{
 }
 
 // F_SlotOf <slots>: the equipment slot (EQI_*) of a worn item that covers <slots> (the inventory's equip bits): the
-// first one it covers, as F_WornParts lists it, or -1 for slots the Refiner and the Card Fuser don't work on.
+// first one it covers, as F_WornParts lists it, or -1 for slots the Refiner and the Card Remover don't work on.
 function	script	F_SlotOf	{
 	// EQI_ACC_L is 0, so it's left out of .@eqi's size; .@eqp's sets the loop.
 	setarray .@eqp, EQP_HEAD_TOP, EQP_HEAD_MID, EQP_HEAD_LOW, EQP_ARMOR, EQP_HAND_R, EQP_HAND_L, EQP_GARMENT,

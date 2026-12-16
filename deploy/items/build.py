@@ -4,7 +4,7 @@ it ("Used for") and where it comes from besides the monsters' drop lists ("Obtai
 - portal/src/hall.json (deploy/hall/build.py): the Guild Hall's materials and their Supplies;
 - portal/src/adventures.json and database.json: the Ventures' names, map names and shop prices;
 - the scripts npc/scripts_custom.conf loads: quest rewards (the bounties and wave events too), the Hatter, the
-  Artisan's jobs (crafting.txt, refiner.txt, fusion.txt, marks.txt), the Armory, the Camp Cooks, the card album,
+  Artisan's jobs (crafting.txt, refiner.txt, marks.txt), the Armory, the Camp Cooks, the card album,
   Christmas, the Woods Hermit, Map Stars' keys and chests, the Star Atlas's Waystone work, @magnify, the NPC shops and
   loot.txt's extra monster loot;
 - db/import/item_cash.yml: the Cash Shop.
@@ -282,23 +282,6 @@ def artisan(tables):
                                       amount=1))
 
 
-def article(noun):
-    """"a" or "an" for <noun>: "an" before a vowel's sound, which "one" doesn't start with."""
-    return 'an' if noun[0] in 'aeiou' and not noun.startswith('one') else 'a'
-
-
-def fusion(tables):
-    text = (CUSTOM / 'fusion.txt').read_text(encoding='utf-8')
-    for fused, family, *cards in re.findall(r'callsub S_(?:Word|Armor), (\d+), [^"]*"([^"]+)", (\d+), (\d+), (\d+);',
-                                            text):
-        counts = defaultdict(int)
-        for card in map(int, cards):
-            if card:
-                counts[card] += 1
-        tables.trade('Card Fuser', EVERY_CAMP, [list(pair) for pair in counts.items()], int(fused),
-                     note=f'fused into {article(family)} {family} that holds the cards')
-
-
 def armory(tables):
     body = bodies('armory.txt')
     armory_npc = next(text for text in body.values() if 'callsub S_Trial' in text)
@@ -443,9 +426,6 @@ def loot(tables):
     for item, low, odds in zip(array(body, 'RefineStones'), array(body, 'RefineStoneLevel'),
                                array(body, 'RefineStoneChance')):
         tables.sources[item].append(row('Monsters', 'Any map', note=f'{chance(odds)} from {levels(low, 999)}'))
-    for item, odds in zip(array(body, 'FusionCards'), array(body, 'FusionCardChance')):
-        tables.sources[item].append(row('Monsters', 'Any map',
-                                        note=f'an extra {chance(odds)} from each monster that drops it'))
     def scalar(name):
         return int(re.search(r'\.%s = (\d+);' % name, body)[1])
 
@@ -486,7 +466,6 @@ def render():
     christmas(tables)
     hall(tables, load('hall.json'))
     artisan(tables)
-    fusion(tables)
     armory(tables)
     meals(tables)
     album(tables)

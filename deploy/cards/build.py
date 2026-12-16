@@ -2,7 +2,7 @@
 their descriptions in tbl_override in client-patch/SystemEN/itemInfo_C.lua, and CARDS.md's table. Each card does only
 what its description says, so the build also empties the official unequip penalties (such as losing SP when the card
 comes off), except those that end a status the card's skill started. It also clears, in db/import/item_combos.yml,
-every official cards-only set that has a reworked or fusion card in it. A set that includes other gear stays, since
+every official cards-only set that has a reworked or common card in it. A set that includes other gear stays, since
 that gear's description covers it. It keeps the hand-written act card sets at the end of that file, everything from
 their '# Act card sets' comment down. Then it runs deploy/foils/build.py, so each card's foil follows its changes.
 
@@ -16,7 +16,7 @@ from pathlib import Path
 import yaml
 
 sys.path.insert(0, str(Path(__file__).parent))
-from spec import FUSION, SPEC  # noqa: E402
+from spec import COMMON, SPEC  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 ITEM_DB = ROOT / 'db/import/item_db.yml'
@@ -29,7 +29,7 @@ ACT_SETS = '\n\n  # Act card sets'
 CARDS_MD = ROOT / 'CARDS.md'
 SLOTS = {'w': 'Weapon', 's': 'Shield', 'a': 'Armor', 'g': 'Garment', 'f': 'Footgear', 'c': 'Accessory', 'h': 'Headgear'}
 DB_START = '\n  # Cards reworked in the card pass'
-DB_END = '\n  # Fused weapons: the Card Fuser'
+DB_END = '\n  # Test charm:'
 CARD_RESOURCE = '이름없는카드'  # the client's card sprite
 
 
@@ -83,8 +83,8 @@ def write_item_info():
 
 
 def write_combos(official):
-    """Clears each official cards-only set that has a reworked or fusion card in it."""
-    reworked = {official[cid]['AegisName'] for cid in [card[0] for card in SPEC] + list(FUSION)}
+    """Clears each official cards-only set that has a reworked or common card in it."""
+    reworked = {official[cid]['AegisName'] for cid in [card[0] for card in SPEC] + list(COMMON)}
     cards = {item['AegisName'] for item in official.values() if item.get('Type') == 'Card'}
     out = []
     for entry in load(OFFICIAL_COMBOS):
@@ -95,7 +95,7 @@ def write_combos(official):
     text = COMBOS.read_text(encoding='utf-8')
     head = text[:text.index(COMBOS_START)] if COMBOS_START in text else text.rstrip('\n')
     tail = text[text.index(ACT_SETS):]
-    body = ['', '', '# Official card sets with a reworked or fusion card in them, cleared by deploy/cards/build.py so',
+    body = ['', '', '# Official card sets with a reworked or common card in them, cleared by deploy/cards/build.py so',
             '# each card does only what its description says.', 'Body:'] + out
     COMBOS.write_text(head + '\n'.join(body) + tail, encoding='utf-8', newline='')
     return out.count('    Clear: true')
@@ -119,4 +119,5 @@ if __name__ == '__main__':
     write_item_info()
     write_cards_md()
     print('%d cards written, %d official card sets cleared' % (len(SPEC), write_combos(official)))
+    sys.modules.pop('spec')  # The uniques builder, which the foils builder reaches, has a spec module of its own.
     runpy.run_path(str(ROOT / 'deploy/foils/build.py'), run_name='__main__')

@@ -29,7 +29,7 @@ later if things get too easy.
   tuned over time from how play feels.
 - New characters start with a starter kit, official novice gear reworked with bonuses: a dagger, armor, shield, shoes,
   garment, hat and armlet, plus potions, wings and Magnifiers. The Job Master adds a first-job weapon with 3 slots,
-  ready for card fusion. Both the kit's and the weapons' bonuses grow with base level up to 40. The kit is also a set,
+  ready for cards. Both the kit's and the weapons' bonuses grow with base level up to 40. The kit is also a set,
   with the first-job weapon counting as its weapon: 4 pieces add experience and all 7 add damage and recovery. With
   uniques rare, it carries a character through Act 1 and into Act 2, where tiered drops and rolled gear replace it
   piece by piece.
@@ -194,15 +194,15 @@ random, so gear keeps improving between drops and there's a reason to keep every
   on uniques). A lock costs 5,000 to 150,000 zeny by the item's tier, doubling with each earlier lock on the same item,
   so the more a player chases one perfect piece, the more zeny it drains.
 - Shards are also the currency between players, so NPC shops don't buy them or Shard Dust.
-- The Corruption Shard, like Path of Exile's Vaal Orb, is a last gamble on any item, uniques, set items and fused
-  weapons included: nothing else (25%), an extra bonus no other shard gives (35%), every bonus half again past its
+- The Corruption Shard, like Path of Exile's Vaal Orb, is a last gamble on any item, uniques and set items
+  included: nothing else (25%), an extra bonus no other shard gives (35%), every bonus half again past its
   range (20%), every bonus rerolled (10%) or a curse (10%). Its line takes the item's fifth bonus slot, shows in the
   item's bonuses as "Corrupted", and no shard changes a corrupted item again.
 - Rarer shards drop less often. Shards show a pillar of light: blue for the common Awakening Shard (the same as
   gear with 1 bonus), green for rarer ones and red for the rarest. Tempering Stones show the same colors by rarity:
   blue for Rough and plain, green for Fine and Flawless, and red for Divine.
 - One Artisan in each camp does every gear job from one menu: crafting with shards, refining, salvaging, trading four
-  of a shard for one of the next kind up, card fusion and trading shards for Marks. Shard crafting works on equipped
+  of a shard for one of the next kind up, pulling cards and trading shards for Marks. Shard crafting works on equipped
   items for now; a proper item window can come later.
 - The Artisan also breaks unwanted loot gear into Shard Dust, more for higher tiers and more bonuses, and trades the
   dust for shards. It gives every drop some worth, and it never takes anything worn, favorited, refined or carded.
@@ -240,21 +240,8 @@ The server's own cards sell for about as much as the best regular drop (a listed
 monsters that drop them, kept between 100 and 300 zeny per monster level. Boss cards sell for twice that. Official
 cards keep their official 10 zeny.
 
-## Card Fusion
+## Card Slots
 
-Card fusion gives common cards a purpose and gives players recipes to work toward, like Diablo 2's runewords. It
-uses its own names, since not every player knows Diablo 2, and calls cards cards, as RO players know them.
-
-- Twelve common cards are fusion cards, numbered 1 to 12. They fit any equipment and still give their own bonuses.
-  Only their own monsters drop them, as RO players expect, but more often than other cards: an extra chance on top
-  of every card's 0.1% makes card 1 drop about once in 170 kills and card 12 once in 670. The top four are announced.
-- The Artisan turns a plain weapon or piece of armor of a recipe's family with its cards in order from the first
-  slot into a named fused item: its own item with a stronger base's stats and sprite, the cards' bonuses and a bigger
-  one of its own. It keeps the refine. Fused items never drop, and only a Corruption Shard changes them.
-- A weapon's family is its type; an armor piece's is where it's worn. Fused armor gives the same fusion cards a
-  second use, with 3-card recipes for body armor and shields and 2-card ones for the rest, and its own bonuses lean
-  on mechanics: Heal when hit, reflected spells, no knockback. deploy/fusion/build.py writes them from one list.
-- Cheap weapons have the most slots, so card fusion turns plain early bases into endgame-worthy weapons.
 - The Artisan also pulls cards out of worn gear for zeny, so a card can move on to better gear. Each card costs 5
   times the square of the player's level. A quick pull crumbles the cards 15% of the time, and 10% of the time breaks
   the item but saves the cards; a safe pull costs four times as much and always works. It's a zeny sink.
@@ -411,9 +398,9 @@ to the next, so a new player always knows where to go and never has to look up a
 - Memory Rifts (npc/custom/rifts.txt): as the act maps get monsters of their own, the classic ones live on in the rifts.
   Each camp has one, opened by the camp's instance guide, leading onto copies of the official maps whose levels
   fit the act, kept apart from the rest of the world: 140 in Act 1, 81 in Act 2, 44 in Act 3, 19 in Act 4 and 7 in Act
-  5. Each copy has its official spawns exactly, MVPs included, so the album's sets and the fusion cards stay
-  collectible. A rift opens onto ten of its act's maps a week, a new ten every Monday, and works through them all (Act 5
-  has only seven, so its rift opens onto every one); its menu gives each map's recommended power (from its
+  5. Each copy has its official spawns exactly, MVPs included, so the album's sets and the twelve common cards
+  stay collectible. A rift opens onto ten of its act's maps a week, a new ten every Monday, and works through them all
+  (Act 5 has only seven, so its rift opens onto every one); its menu gives each map's recommended power (from its
   monsters' stats, see Power) and whether an MVP lives there.
 - The Haunted Woods is the act's darkest field: dim, blue-green light, fog and Niflheim's music, with ten regular
   monsters cloned from official ones and given new names, elements and behaviors. Withered Willows stand still until
@@ -1258,8 +1245,7 @@ Difficulty as places rather than a game-wide setting: harder versions of familia
   - Corrupted versions of monsters (a Nightmare Poring) as new monster entries that reuse existing sprites, with
     their own stats, element and skills; the client patch adds their names and sprites.
   - Immunities like Diablo 2's Hell, which RO already has: monsters with level 4 elements (Ghost 4 shrugs off
-    Neutral, Fire 4 ignores Fire), forcing a second damage type or a weapon swap. Card fusion and elemental bonuses
-    matter more.
+    Neutral, Fire 4 ignores Fire), forcing a second damage type or a weapon swap. Elemental bonuses matter more.
   - A named champion roaming the map, rare MVP spawns, and invasions: an announced pack from another region.
 - Experience and loot scale with the difficulty: the per-map bexp and jexp settings for experience (say 150% in
   Nightmare and 250% in Hell); loot.txt reading the map's difficulty for higher chances, a higher gear tier (a fifth

@@ -52,9 +52,6 @@ class ItemUseTests(unittest.TestCase):
     def test_written_file_should_leave_out_shops_a_script_fills_when_given_the_armorys_arrow(self):
         self.assertEqual([r['name'] for r in self.rows('sources', 1750) if r['how'] == 'Shop'], ['Tool Dealer'])
 
-    def test_article_should_say_a_before_one_when_given_a_one_handed_sword(self):
-        self.assertEqual([items.article(n) for n in ('one-handed sword', 'accessory', 'dagger')], ['a', 'an', 'a'])
-
     def test_written_file_should_list_each_bountys_rewards_when_given_its_shards(self):
         self.assertIn({'how': 'Quest', 'where': "Bounty Board, Hunter's Rest", 'name': 'Wanted: Elites', 'amount': 2,
                        'note': 'each bounty after the first'}, self.rows('sources', 60001))

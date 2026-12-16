@@ -50,7 +50,6 @@ ITEM_DB = ROOT / 'db/import/item_db.yml'
 ITEM_INFO = ROOT / 'client-patch/SystemEN/itemInfo_C.lua'
 ILLUST = ROOT / 'client-patch/data/num2cardillustnametable.txt'
 PREFIX = ROOT / 'client-patch/data/cardprefixnametable.txt'
-LOOT = ROOT / 'npc/custom/loot.txt'
 MOB_DBS = ('db/pre-re/mob_db.yml', 'db/import/mob_db.yml')
 # The card ID ranges (the album's, F_CardBit in npc/custom/album.txt) and what a foil adds to a card's ID in each.
 # src/map/mob.cpp's mob_foil_card has the same table.
@@ -224,7 +223,7 @@ def foil_entry(entry, card, foil, changes):
 
 
 def obtainable(items, aegis):
-    """The cards players can get: those a monster drops, and the fusion cards the loot script hands out."""
+    """The cards players can get: those a monster drops."""
     cards = set()
     for path in MOB_DBS:
         for mob in hunt_build.load(path):
@@ -232,8 +231,6 @@ def obtainable(items, aegis):
                 card = aegis.get(drop['Item'])
                 if card is not None and items[card].get('Type') == 'Card':
                     cards.add(card)
-    fusion = re.search(r'setarray \.FusionCards,([^;]*);', LOOT.read_text(encoding='utf-8'))[1]
-    cards.update(int(n) for n in re.findall(r'\d+', fusion))
     return sorted(card for card in cards if foil_id(card) is not None)
 
 

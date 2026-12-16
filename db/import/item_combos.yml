@@ -33,7 +33,7 @@ Header:
   Type: COMBO_DB
   Version: 1
 
-# Official card sets with a reworked or fusion card in them, cleared by deploy/cards/build.py so
+# Official card sets with a reworked or common card in them, cleared by deploy/cards/build.py so
 # each card does only what its description says.
 Body:
   - Combos:

@@ -31,8 +31,8 @@ bestiary, and monsters drop loot as they do anywhere.
 - **Cards:** most classic monsters live only in the rifts, so this is where their cards drop. Cards found only in
   rifts belong to no album set, but still count toward the album's bonuses for every card (see the
   [Card album guide](/guide/album)).
-- **Fusion cards:** the twelve common cards the Card Fuser uses come from classic monsters, so they're found here
-  too (see the [Crafting guide](/guide/crafting)).
+- **Common cards:** the Poring, Fabre and other common cards that fit any equipment come from classic monsters, so
+  they're found here too.
 - **MVPs:** 45 rift maps have one, and the first kill of each MVP pays 1,000 Legacy XP (see the
   [Legacy guide](/guide/legacy)).
 - **Waystones:** elites and MVPs in Act 4's and Act 5's rifts sometimes drop a Waystone for each party member at

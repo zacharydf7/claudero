@@ -158,10 +158,7 @@ const CRAFTING: CraftingData = { ...loadCrafting(),
   materials: { shards: [909, 60002, 60003, 60004, 60005, 60007, 60008], dust: 4001, essences: [], stones: [], seal: 0 },
   catalysts: [[1201, [97, 107, 87]]],
   // Jellopy costs 10 Poring Cards (the dust), and 4 Jellopys make a Knife.
-  dustPrices: [[909, 10]], tradeUp: { line: [909, 1201], cost: 4 },
-  // A Knife with two Poring Cards fuses into Jellopy.
-  fusion: { ...loadCrafting().fusion,
-    recipes: [{ item: 909, armor: false, family: ["Dagger"], familyName: "dagger", cards: [4001, 4001, 0] }] } };
+  dustPrices: [[909, 10]], tradeUp: { line: [909, 1201], cost: 4 } };
 
 // One path, with a base small enough to count by hand: level n costs 10 + n XP.
 const PARAGON: ParagonData = {
@@ -999,22 +996,6 @@ test("crafting_ShouldRefuseTheRefine_WhenGivenALevelOrUniqueIdTheWornItemDoesntH
     assert.match(await response.text(), /That refine isn&#39;t valid/);
   }
   assert.equal(store.requests.length, 0);
-});
-
-test("crafting_ShouldListACarriedItemThatFusesAndSendItsFusion_WhenGivenAMatchingItem", async () => {
-  const { get, post, signIn, store } = setup();
-  const cookie = await signIn();
-  store.characters = [{ ...CHARACTER, accountId: 2000000, online: false }];
-  store.inventories.set(150000, [{ ...STACK, itemId: 1201, cards: [4001, 4001, 0, 0] }]);
-  assert.match(await (await get("/crafting", cookie)).text(), /<span>Knife: becomes\s+Jellopy<\/span>/);
-  const fields = { char: "150000", item: "1201", refine: "0", card1: "4001", card2: "4001", card3: "0" };
-  const refused = await post("/crafting/fuse", { ...fields, card2: "0" }, cookie);
-  assert.equal(refused.status, 400);
-  assert.match(await refused.text(), /id="tab-fusion" checked>/);
-  const response = await post("/crafting/fuse", fields, cookie);
-  assert.equal(response.headers.get("location"), "/crafting?char=150000&tab=fusion#requests");
-  assert.deepEqual(store.requests.map((r) => [r.kind, r.arg]), [["Fuse", "1201,4001,4001,0,0"]]);
-  assert.match(await (await get("/crafting", cookie)).text(), /Fuse the Knife into Jellopy<\/span>/);
 });
 
 test("crafting_ShouldAskBeforeAQuickPullAndSendASafeOne_WhenGivenWornGearWithCards", async () => {

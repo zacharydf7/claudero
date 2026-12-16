@@ -37,7 +37,7 @@ here first when a mythic shows they're wrong.
   finding one is announced to the whole server in that color.
 - **Where they live.** IDs 66000-66999 in db/import/item_db.yml and client-patch/SystemEN/itemInfo_C.lua, written by
   hand. Crafting treats them like uniques (F_FixedPower in npc/custom/crafting.txt): shards and Essences add no
-  bonuses, and fusion won't take them. The signatures are item bonuses, so a later mythic can reuse one when it
+  bonuses. The signatures are item bonuses, so a later mythic can reuse one when it
   truly fits: bSkillReap, bSkillEcho (for single-target skills: it repeats each hit), and each mythic's own, such as
   bBreakerWill or Tenfold Fury's bUnboundSpirit, bHundredBeads and bFistOfFury.
 

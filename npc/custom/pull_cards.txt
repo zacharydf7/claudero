@@ -1,0 +1,149 @@
+//===== Card Remover =========================================
+//= The Card Remover, one of the Artisan's jobs (crafting.txt), pulls cards back out of worn gear for zeny,
+//= so a card can move to a better piece instead of staying locked in the first one.
+//============================================================
+
+// F_WebPullCards "<slots>,<item>,<unique ID>,<safe>,<price>": pulls the cards out of the attached player's worn <item>
+// in <slots> (the inventory's equip bits), as the Card Remover does: a safe pull when <safe> is 1, else a quick one,
+// which can crumble the cards or destroy the item. For the portal (webrequests.txt), which sends the gear and the
+// <price> as the player saw them, so anything changed since is refused: a gained level or another card changes the
+// price.
+function	script	F_WebPullCards	{
+	explode(.@arg$, getarg(0), ",");
+	.@id = atoi(.@arg$[1]);
+	.@safe = atoi(.@arg$[3]);
+	.@part = callfunc("F_SlotOf", atoi(.@arg$[0]));
+	if (.@part < 0)
+		return "The Artisan can't pull cards out of that.";
+	// An empty slot reads as item -1. getequipuniqueid fails on an empty slot, so it gets its own check.
+	.@changed$ = "Your gear changed since you sent this, so nothing was pulled or paid.";
+	if (getequipid(.@part) != .@id)
+		return .@changed$;
+	if (getequipuniqueid(.@part) != .@arg$[2])
+		return .@changed$;
+	.@name$ = getitemname(.@id);
+	.@count = getequipcardcnt(.@part);
+	if (!.@count)
+		return "Your " + .@name$ + " has no cards in it.";
+	.@npc$ = "Card Remover#camp";
+	.@price = .@count * BaseLevel * BaseLevel * getvariableofnpc(.ExtractRate, .@npc$);
+	if (.@safe)
+		.@price *= getvariableofnpc(.SafeFactor, .@npc$);
+	if (.@price != atoi(.@arg$[4]))
+		return "That pull costs " + callfunc("F_InsertComma", .@price) + " zeny now, not the "
+			+ callfunc("F_InsertComma", atoi(.@arg$[4])) + " the site showed, so nothing was pulled or paid. The site "
+			+ "shows the new price once the game saves " + strcharinfo(0) + ", within a few minutes.";
+	if (Zeny < .@price)
+		return "That pull costs " + callfunc("F_InsertComma", .@price) + " zeny, and you have "
+			+ callfunc("F_InsertComma", Zeny) + ".";
+	// The engine hands over the cards one at a time before it replaces the item, so make sure they all fit first.
+	for (.@i = 0; .@i < getitemslots(.@id); .@i++) {
+		.@card = getequipcardid(.@part, .@i);
+		if (.@card && getiteminfo(.@card, ITEMINFO_TYPE) == IT_CARD) {
+			.@cards[getarraysize(.@cards)] = .@card;
+			.@ones[getarraysize(.@ones)] = 1;
+		}
+	}
+	if (!checkweight2(.@cards, .@ones))
+		return strcharinfo(0) + " is carrying too much to take the cards, so nothing was pulled or paid. Make some room "
+			+ "first.";
+	Zeny -= .@price;
+	@web_ok = 1;
+	.@crumble = getvariableofnpc(.CrumbleChance, .@npc$);
+	.@roll = .@safe ? 100 : rand(100);
+	if (.@roll < .@crumble) {
+		failedremovecards .@part, 1;
+		return "The cards crumbled as they came out. The " + .@name$ + " is fine, and in your bag.";
+	}
+	if (.@roll < .@crumble + getvariableofnpc(.BreakChance, .@npc$)) {
+		failedremovecards .@part, 2;
+		return "The " + .@name$ + " broke apart, but the cards came out whole and are in your bag.";
+	}
+	successremovecards .@part;
+	return "The cards are in your bag, and so is the " + .@name$ + ".";
+}
+
+-	script	Card Remover#camp	-1,{
+OnTalk:
+	mes "[Artisan]";
+	mes "I can pull cards out of something you're wearing, for a fee.";
+	// The engine's card removal works on equipment slots, and keeps the item's refine and bonuses.
+	setarray .@slots, EQI_HEAD_TOP, EQI_ARMOR, EQI_HAND_L, EQI_HAND_R, EQI_GARMENT, EQI_SHOES, EQI_ACC_L, EQI_ACC_R,
+		EQI_HEAD_MID, EQI_HEAD_LOW;
+	for (.@i = 0; .@i < getarraysize(.@slots); .@i++) {
+		if (getequipcardcnt(.@slots[.@i])) {
+			.@menu$ += F_getpositionname(.@slots[.@i]) + " - " + getequipname(.@slots[.@i]);
+			.@carded = 1;
+		}
+		.@menu$ += ":";
+	}
+	if (!.@carded) {
+		mes "[Artisan]";
+		mes "You aren't wearing anything with cards in it. Put the piece on and come back.";
+		close;
+	}
+	.@choice = select(.@menu$ + "Never mind") - 1;
+	if (.@choice == getarraysize(.@slots))
+		close;
+	.@slot = .@slots[.@choice];
+	.@item = getequipid(.@slot);
+	.@count = getequipcardcnt(.@slot);
+	.@quick = .@count * BaseLevel * BaseLevel * .ExtractRate;
+	.@safe = .@quick * .SafeFactor;
+	mes "[Artisan]";
+	mes "Your " + getitemname(.@item) + " has " + .@count + (.@count == 1 ? " card" : " cards") + " in it.";
+	mes "A quick pull costs " + callfunc("F_InsertComma", .@quick) + " zeny, but " + .CrumbleChance + "% of the time "
+		+ "the cards crumble, and " + .BreakChance + "% of the time the item breaks, though the cards come out whole.";
+	mes "A safe pull costs " + callfunc("F_InsertComma", .@safe) + " zeny and always works.";
+	next;
+	.@pick = select("Quick pull:Safe pull:Never mind");
+	if (.@pick == 3)
+		close;
+	.@price = .@pick == 1 ? .@quick : .@safe;
+	if (Zeny < .@price) {
+		mes "[Artisan]";
+		mes "That's " + callfunc("F_InsertComma", .@price) + " zeny, and you don't have it.";
+		close;
+	}
+	if (getequipid(.@slot) != .@item || getequipcardcnt(.@slot) != .@count) {
+		mes "[Artisan]";
+		mes "Keep the item on while I work on it.";
+		close;
+	}
+	// The engine hands over the cards one at a time before it replaces the item, so make sure they all fit first.
+	for (.@i = 0; .@i < getitemslots(.@item); .@i++) {
+		.@card = getequipcardid(.@slot, .@i);
+		if (.@card && getiteminfo(.@card, ITEMINFO_TYPE) == IT_CARD) {
+			.@cards[getarraysize(.@cards)] = .@card;
+			.@ones[getarraysize(.@ones)] = 1;
+		}
+	}
+	if (!checkweight2(.@cards, .@ones)) {
+		mes "[Artisan]";
+		mes "You're carrying too much to take the cards. Make some room first.";
+		close;
+	}
+	Zeny -= .@price;
+	.@roll = .@pick == 2 ? 100 : rand(100);
+	mes "[Artisan]";
+	if (.@roll < .CrumbleChance) {
+		failedremovecards .@slot, 1;
+		mes "Ah... the cards crumbled as they came out. Your " + getitemname(.@item) + " is fine, at least, and back in "
+			+ "your bag.";
+	} else if (.@roll < .CrumbleChance + .BreakChance) {
+		failedremovecards .@slot, 2;
+		mes "Ah... your " + getitemname(.@item) + " broke apart, but the cards came out whole.";
+	} else {
+		successremovecards .@slot;
+		mes "Done. The cards are in your bag, and so is your " + getitemname(.@item) + ". Put it back on when you're "
+			+ "ready.";
+	}
+	close;
+
+OnInit:
+	.ExtractRate = 5;
+	.SafeFactor = 4;
+	.CrumbleChance = 15;
+	.BreakChance = 10;
+	end;
+}

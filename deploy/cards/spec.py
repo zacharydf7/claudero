@@ -1,10 +1,10 @@
-"""The card pass (CARDS.md): every reworked card but the fusion cards, as data for build.py.
+"""The card pass (CARDS.md): every reworked card but the twelve common cards, as data for build.py.
 
 Each entry is (id, name, slot, level, was, script lines, description lines). Slots: w weapon, s shield, a armor,
 g garment, f footgear, c accessory, h headgear. Level is the lowest level of a monster that drops the card; was is the
-official effect, for CARDS.md. The fusion cards are in FUSION: the fused weapons in db/import/item_db.yml copy their
-scripts, so a change to one is made by hand in both places, with their client descriptions, and then
-deploy/fusion/build.py rewrites the fused armor.
+official effect, for CARDS.md. The twelve common cards are in COMMON: they fit any equipment, which SPEC's slots
+can't say, so their entries in db/import/item_db.yml and their client descriptions are written by hand, and a change
+to one is made there too.
 """
 
 SPEC = [
@@ -1356,19 +1356,6 @@ SPEC = [
      ['Enables Frenzy', 'STR +5']),
 ]
 
-# The fusion cards: name, official effect and script.
-FUSION = {
-    4001: ('Poring', 'LUK +2, Perfect Dodge +1', ['bonus bLuk,6;', 'bonus bFlee2,6;']),
-    4002: ('Fabre', 'VIT +1, Max HP +100', ['bonus bVit,4;', 'bonus bMaxHP,400;']),
-    4004: ('Drops', 'DEX +1, HIT +3', ['bonus bDex,4;', 'bonus bHit,12;']),
-    4006: ('Lunatic', 'LUK +1, Critical +1, Perfect Dodge +1',
-           ['bonus bLuk,4;', 'bonus bCritical,6;', 'bonus bFlee2,3;']),
-    4009: ('Chonchon', 'AGI +1, FLEE +2', ['bonus bAgi,5;', 'bonus bFlee,12;']),
-    4008: ('Picky', 'STR +1, ATK +10', ['bonus bStr,4;', 'bonus bBaseAtk,30;']),
-    4010: ('Willow', 'Max SP +80', ['bonus bMaxSP,200;', 'bonus bSPrecovRate,30;']),
-    4016: ('Thief Bug', 'AGI +1', ['bonus bAgi,6;', 'bonus bFlee,12;']),
-    4021: ('Rocker', 'DEX +1, ATK +5', ['bonus bDex,4;', 'bonus bBaseAtk,20;']),
-    4019: ('Hornet', 'STR +1, ATK +3', ['bonus bStr,4;', 'bonus bBaseAtk,15;', 'bonus2 bAddEff,Eff_Poison,1000;']),
-    4023: ('Baby Desert Wolf', 'INT +1', ['bonus bInt,5;', 'bonus bMatkRate,8;']),
-    4014: ('Roda Frog', 'Max HP +400, Max SP +50', ['bonus bMaxHP,1000;', 'bonus bMaxSP,150;']),
-}
+# The twelve common cards: Poring, Fabre, Drops, Lunatic, Chonchon, Picky, Willow, Thief Bug, Rocker, Hornet, Baby
+# Desert Wolf and Roda Frog.
+COMMON = {4001, 4002, 4004, 4006, 4009, 4008, 4010, 4016, 4021, 4019, 4023, 4014}

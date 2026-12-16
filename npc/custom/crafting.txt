@@ -2,8 +2,8 @@
 //= The Artificer, one of the Artisan's jobs (below), spends crafting shards (db/import/item_db.yml, dropped by
 //= loot.txt) to add random bonuses (bonuses.txt) to an equipped item, in the spirit of Path of Exile 2's currencies
 //= (see DESIGN.md). An item is Normal with no bonuses, Magic with 1 or 2 and Rare with 3 or more, up to 4. The
-//= Corruption Shard, like Path of Exile's Vaal Orb, is a last gamble that also works on uniques, set items and fused
-//= items: it writes a corruption (db/import/item_randomopt_db.yml, IDs 245 to 256) in the fifth option slot, which
+//= Corruption Shard, like Path of Exile's Vaal Orb, is a last gamble that also works on uniques and set items:
+//= it writes a corruption (db/import/item_randomopt_db.yml, IDs 245 to 256) in the fifth option slot, which
 //= nothing else uses, and no shard changes a corrupted item again (F_Corrupt). The Socket Shard opens another card slot
 //= in the loot's armor and in uniques and set items (sockets.txt). Bonuses a shard adds or rerolls use the crafted
 //= range (F_BonusValue), which runs higher than the drop range. The Salvager, below, breaks gear into Shard Dust that
@@ -11,8 +11,8 @@
 //============================================================
 
 // The Artisan in each camp does every gear job from one menu: shard crafting, Essences, salvaging and the shard
-// exchange (below), refining (refiner.txt), card fusion (fusion.txt) and selling shards for Marks (marks.txt). The
-// Hatter beside it (hatter.txt) handles hats and costumes.
+// exchange (below), refining (refiner.txt), pulling cards (pull_cards.txt) and selling shards for Marks (marks.txt).
+// The Hatter beside it (hatter.txt) handles hats and costumes.
 // Each job is a floating NPC that the Artisan hands the player to at its OnTalk label.
 -	script	Artisan	-1,{
 	mes "[Artisan]";
@@ -31,9 +31,9 @@
 
 OnInit:
 	setarray .Npc$, "Artificer#camp", "Essences#camp", "Refiner#camp", "Salvager#camp", "Shard Exchange#camp",
-		"Card Fuser#camp", "Shard Broker#camp";
+		"Card Remover#camp", "Shard Broker#camp";
 	setarray .Job$, "Craft with shards", "Make or set Essences", "Refine gear", "Salvage gear for Shard Dust",
-		"Trade shards up", "Fuse or pull cards", "Sell shards for Marks";
+		"Trade shards up", "Pull cards out of gear", "Sell shards for Marks";
 	end;
 }
 a1_camp,80,136,2	duplicate(Artisan)	Artisan#a1	4_M_JOB_BLACKSMITH
@@ -230,11 +230,11 @@ L_Socket:
 		+ (.@alone ? "." : ". Put it back on when you're ready.");
 	close;
 
-// A unique's, set item's, fused item's or mythic's power is set, but a Radiant Shard rerolls a unique's rolled bonuses within
+// A unique's, set item's or mythic's power is set, but a Radiant Shard rerolls a unique's rolled bonuses within
 // their ranges (uniques.txt), each keeping the higher of its old and new value, and a Socket Shard opens another card
 // slot in a unique or set item. A Corruption Shard takes to anything.
 L_Special:
-	.@kind$ = .@base < 62000 ? "unique" : (.@base < 63000 ? "set item" : (.@base < 64000 ? "fused item" : "mythic"));
+	.@kind$ = .@base < 62000 ? "unique" : (.@base < 63000 ? "set item" : "mythic");
 	.@rolled = .@base < 62000 && getelementofarray(getvariableofnpc(.Rolls$, "Uniques"), .@base) != "";
 	.@socket = callfunc("F_NextSocket", .@item) != 0;
 	mes "[Artisan]";
@@ -608,10 +608,10 @@ function	script	F_WebCraft	{
 }
 
 // callfunc("F_FixedPower", <item ID>): whether the item's power is set, so shards and Essences don't add bonuses to
-// it and fusion won't take it: uniques (61000-61999), set items (62000-62999), fused items (63000-63999), mythics
-// (66000-66999) and Waystones (60209-60213, waystones.txt).
+// it: uniques (61000-61999), set items (62000-62999), mythics (66000-66999) and Waystones (60209-60213,
+// waystones.txt).
 function	script	F_FixedPower	{
-	return (getarg(0) >= 61000 && getarg(0) < 64000) || (getarg(0) >= 66000 && getarg(0) < 67000)
+	return (getarg(0) >= 61000 && getarg(0) < 63000) || (getarg(0) >= 66000 && getarg(0) < 67000)
 		|| (getarg(0) >= 60209 && getarg(0) <= 60213);
 }
 
@@ -637,7 +637,7 @@ function	script	F_Corrupt	{
 	}
 	.@count = getarraysize(.@id);
 	if (callfunc("F_FixedPower", .@item)) {
-		// Uniques and set items by the level they drop from; fused items and mythics are tier 4.
+		// Uniques and set items by the level they drop from; mythics are tier 4.
 		.@tier = 4;
 		.@level = 999;
 		.@uniques = getarraysize(getvariableofnpc(.Uniques, "Loot"));
@@ -1086,7 +1086,7 @@ OnInit:
 // attack on a weapon, or Kyrie Eleison cast when hit on body armor or a shield. The Artisan makes them from shards and
 // Shard Dust, taking those from Kafra storage too (F_Have, F_Take), and sets one into worn gear that has room for
 // another bonus and no Essence yet. Its value rolls in the crafted range for the item's tier, like a shard's bonus.
-// Uniques, set items and fused items keep their fixed power, and corrupted items can't change.
+// Uniques, set items and mythics keep their fixed power, and corrupted items can't change.
 -	script	Essences#camp	-1,{
 OnTalk:
 	mes "[Artisan]";
@@ -1182,7 +1182,7 @@ L_Set:
 	.@base = originalitem(.@item);
 	if (callfunc("F_FixedPower", .@base)) {
 		mes "[Artisan]";
-		mes "Uniques, set items, fused items and mythics have fixed power. An Essence won't take to them.";
+		mes "Uniques, set items and mythics have fixed power. An Essence won't take to them.";
 		close;
 	}
 	if (callfunc("F_IsCorrupted", getequiprandomoption(.@slot, 4, ROA_ID))) {

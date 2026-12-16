@@ -13,7 +13,7 @@ import type { BonusData } from "./bonuses.ts";
 import { bonusesPage } from "./bonusesViews.ts";
 import { COMMUNITY_PLAYERS, communityPage } from "./communityViews.ts";
 import {
-  craftChoices, fusionRecipe, haveIn, isCrafting, isTrade, materialIds, POOLS, pullCost, refineTry, salvageAll,
+  craftChoices, haveIn, isCrafting, isTrade, materialIds, POOLS, pullCost, refineTry, salvageAll,
   salvageYield, shardTrade, type CraftingData,
 } from "./crafting.ts";
 import {
@@ -978,23 +978,6 @@ export function createApp(options: AppOptions): Hono<Env> {
     }
     return sendCrafting(c, accountId, character.charId, "Refine",
       `${stack.equip},${stack.itemId},${stack.refine},${seal ? 1 : 0},${go ? 1 : 0},${stack.uniqueId}`, back);
-  });
-
-  // A Fuse button on a carried item: the game fuses the first carried item alike in base, refine and cards.
-  app.post("/crafting/fuse", async (c) => {
-    const { accountId } = me(c);
-    const form = await c.req.parseBody();
-    const [charId, item, refine, card1, card2, card3] =
-      [form.char, form.item, form.refine, form.card1, form.card2, form.card3].map(wholeNumber);
-    const character = (await store.accountCharacters(accountId)).find((ch) => ch.charId === charId);
-    const stack = character && (await store.characterItems(accountId, character.charId, "inventory")).find((s) =>
-      s.itemId === item && s.refine === refine && s.cards[0] === card1 && s.cards[1] === card2 && s.cards[2] === card3
-      && fusionRecipe(crafting, database, s));
-    if (!character || !stack) {
-      return showCrafting(c, charId, "That fusion isn't valid. Reload the page and try again.", { tab: "fusion" });
-    }
-    return sendCrafting(c, accountId, character.charId, "Fuse",
-      `${stack.itemId},${stack.cards.slice(0, 3).join(",")},${stack.refine}`, { tab: "fusion" });
   });
 
   // A card pull button on a worn item. A quick pull, which can crumble the cards or destroy the item, first shows a

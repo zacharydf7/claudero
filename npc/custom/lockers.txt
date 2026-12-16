@@ -47,10 +47,9 @@ function	script	F_LockerKind	{
 		return 1;
 	if (.@type != IT_WEAPON && .@type != IT_ARMOR && .@type != IT_SHADOWGEAR && .@type != IT_PETARMOR)
 		return 2;
-	// Uniques, set items, fused items and mythics, as in F_FixedPower (crafting.txt). A socketed copy counts as its
-	// original.
+	// Uniques, set items and mythics, as in F_FixedPower (crafting.txt). A socketed copy counts as its original.
 	.@base = originalitem(getarg(0));
-	if ((.@base >= 61000 && .@base < 64000) || (.@base >= 66000 && .@base < 67000))
+	if ((.@base >= 61000 && .@base < 63000) || (.@base >= 66000 && .@base < 67000))
 		return 4;
 	if (getiteminfo(getarg(0), ITEMINFO_LOCATIONS) & (EQP_COSTUME_HEAD_TOP | EQP_COSTUME_HEAD_MID
 		| EQP_COSTUME_HEAD_LOW | EQP_COSTUME_GARMENT))

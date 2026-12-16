@@ -2,7 +2,7 @@
 //= The first act, like Diablo 2's: new characters start in a camp, Hunter's Rest, with every service they need, and
 //= walk out through connected fields and a dungeon to about level 30. Every Act 1 map is a clone of an official one
 //= (deploy/maps.py), so the official NPCs, warps and spawns of the original stay where they are. The camp's NPCs live
-//= in their own files (starter_camp.txt, jobmaster.txt, healer.txt, crafting.txt, fusion.txt and marks.txt).
+//= in their own files (starter_camp.txt, jobmaster.txt, healer.txt, crafting.txt, pull_cards.txt and marks.txt).
 //=
 //= Hunter's Rest > Greenwood Road > Spore Hollow > Wolfrun Hills > Haunted Woods > Moonlit Hollows, with side ways:
 //= Rotwood Den is a cave passage from Spore Hollow to Wolfrun Hills, Greenwood Road's south edge leads into the
@@ -83,7 +83,7 @@ a1_dun01,17,35,0	warp	a1_dun01_camp	1,1,a1_camp,40,131
 // and the Briar Spiders attack on sight.
 // Two rare ones respawn slowly: the Lucky Hare every 30 to 50 minutes and the Old Tusker every 20 to 30. The
 // road's boss, the Briar Matron, comes every 45 to 60 minutes.
-// The official monsters that drop the fusion cards (fusion.txt) moved to the Memory Rift.
+// The official monsters that drop the twelve common cards (Poring, Fabre and the rest) moved to the Memory Rift.
 a1_fild01,0,0	monster	Dew Slime	31117,30
 a1_fild01,0,0	monster	Clover Grub	31118,25
 a1_fild01,0,0	monster	Hedge Piglet	31119,20

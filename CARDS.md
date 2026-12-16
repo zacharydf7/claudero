@@ -19,18 +19,16 @@ when in doubt a card takes the stronger version.
 - Old downsides go, like Ghostring's slower HP recovery or Vitata's SP cost.
 - A card does only what its description says. The build empties official unequip penalties (like losing SP when
   the card comes off) and, in [db/import/item_combos.yml](db/import/item_combos.yml), clears every official set of
-  cards that has a reworked or fusion card in it.
+  cards that has a reworked or common card in it.
 - Boss and MVP cards come closer to a unique.
 - Damage against a race or element, which a weapon can stack four of, goes to about 30%.
-- The fusion cards (1 to 12) change together with the fused items that copy their bonuses.
 
 ## Drop rates
 
 Every card drops at 0.1% from normal monsters, 0.5% from minibosses and 1% from MVPs (`item_rate_card*` in
-[conf/import/battle_conf.txt](conf/import/battle_conf.txt); official rates are 0.01%). The fusion cards' extra chance
-in [npc/custom/loot.txt](npc/custom/loot.txt) comes on top. The Christmas event's own cards (4855 to 4866) drop more
-often, so they can be collected within the month: 0.2% from its regular monsters and 10% from its two rare monsters and
-its two bosses, the Blizzard Knight and Krampus.
+[conf/import/battle_conf.txt](conf/import/battle_conf.txt); official rates are 0.01%). The Christmas event's own cards
+(4855 to 4866) drop more often, so they can be collected within the month: 0.2% from its regular monsters and 10%
+from its two rare monsters and its two bosses, the Blizzard Knight and Krampus.
 
 A card on the ground shows a pillar of light colored by the strongest monster that drops it (#56,
 `mob_set_card_drop_effect` in [src/map/mob.cpp](src/map/mob.cpp)): yellow if that's a normal monster, purple if it's a
@@ -38,8 +36,8 @@ miniboss and red if it's an MVP. The client has only five pillar colors, so card
 
 ## Reworked cards
 
-Every card that drops, 437 besides the fusion cards. Level is the lowest level of a monster that drops it; the Moonlight
-Flower Card's is the Moonlit Lady's.
+Every card that drops, 437 besides the twelve common cards. Level is the lowest level of a monster that drops it; the
+Moonlight Flower Card's is the Moonlit Lady's.
 
 | Card | Level | Slot | Was | Now |
 |---|---|---|---|---|
@@ -481,25 +479,24 @@ Flower Card's is the Moonlit Lady's.
 | Centipede | 110 | Shield | -20% Poison damage taken, +5% against Poison | Damage taken from Poison attacks -30%; Damage against Poison monsters +15% |
 | Dark Shadow | 114 | Shield | -20% Shadow damage taken, +5% against Shadow | Damage taken from Shadow attacks -30%; Damage against Shadow monsters +15% |
 
-## Fusion cards
+## Common cards
 
-The twelve fusion cards fit any equipment and are the commonest cards, so they stay mostly stats. Each fused weapon
-copies its cards' bonuses, so all thirteen grew with them; their own bonuses didn't change.
+The twelve common cards fit any equipment and are the commonest cards, so they stay mostly stats.
 
-| Card | Fusion card | Was | Now |
-|---|---|---|---|
-| Poring | 1 | LUK +2, Perfect Dodge +1 | LUK +6; Perfect Dodge +6 |
-| Fabre | 2 | VIT +1, Max HP +100 | VIT +4; Max HP +400 |
-| Drops | 3 | DEX +1, HIT +3 | DEX +4; HIT +12 |
-| Lunatic | 4 | LUK +1, Critical +1, Perfect Dodge +1 | LUK +4; Critical +6; Perfect Dodge +3 |
-| Chonchon | 5 | AGI +1, FLEE +2 | AGI +5; FLEE +12 |
-| Picky | 6 | STR +1, ATK +10 | STR +4; ATK +30 |
-| Willow | 7 | Max SP +80 | Max SP +200; Natural SP recovery +30% |
-| Thief Bug | 8 | AGI +1 | AGI +6; FLEE +12 |
-| Rocker | 9 | DEX +1, ATK +5 | DEX +4; ATK +20 |
-| Hornet | 10 | STR +1, ATK +3 | STR +4; ATK +15; 10% chance to Poison the target on attack |
-| Baby Desert Wolf | 11 | INT +1 | INT +5; MATK +8% |
-| Roda Frog | 12 | Max HP +400, Max SP +50 | Max HP +1000; Max SP +150 |
+| Card | Was | Now |
+|---|---|---|
+| Poring | LUK +2, Perfect Dodge +1 | LUK +6; Perfect Dodge +6 |
+| Fabre | VIT +1, Max HP +100 | VIT +4; Max HP +400 |
+| Drops | DEX +1, HIT +3 | DEX +4; HIT +12 |
+| Lunatic | LUK +1, Critical +1, Perfect Dodge +1 | LUK +4; Critical +6; Perfect Dodge +3 |
+| Chonchon | AGI +1, FLEE +2 | AGI +5; FLEE +12 |
+| Picky | STR +1, ATK +10 | STR +4; ATK +30 |
+| Willow | Max SP +80 | Max SP +200; Natural SP recovery +30% |
+| Thief Bug | AGI +1 | AGI +6; FLEE +12 |
+| Rocker | DEX +1, ATK +5 | DEX +4; ATK +20 |
+| Hornet | STR +1, ATK +3 | STR +4; ATK +15; 10% chance to Poison the target on attack |
+| Baby Desert Wolf | INT +1 | INT +5; MATK +8% |
+| Roda Frog | Max HP +400, Max SP +50 | Max HP +1000; Max SP +150 |
 
 ## Act cards
 

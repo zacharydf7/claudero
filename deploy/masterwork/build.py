@@ -167,12 +167,12 @@ def main():
     official = translation_files(ROOT / 'deploy/generated/translation')['SystemEN/LuaFiles514/itemInfo.lua']
 
     text = ITEM_DB.read_text(encoding='utf-8')
-    text = replace_between(text, DB_START, DB_END, item_db_block(), '\n  # Fused armor: ')
+    text = replace_between(text, DB_START, DB_END, item_db_block(), '\n  # Socketed armor: ')
     ITEM_DB.write_text(text, encoding='utf-8', newline='')
 
     info = ITEM_INFO.read_bytes().decode('cp949')
     info = replace_between(info, INFO_START, INFO_END, item_info_block(official.decode('cp949')),
-                           '\t-- Fused armor, written by deploy/fusion/build.py.\r\n')
+                           '\t-- Socketed armor, written by deploy/sockets/build.py.\r\n')
     ITEM_INFO.write_bytes(info.encode('cp949'))
 
     npc = LOOT_NPC.read_text(encoding='utf-8')

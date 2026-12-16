@@ -1,11 +1,11 @@
 # Crafting
 
-How the Artisan in every camp adds bonuses to your gear, refines and salvages it, and fuses and pulls cards.
+How the Artisan in every camp adds bonuses to your gear, refines and salvages it, and pulls cards out of it.
 
 ## The Artisan
 
 Every act's camp has an Artisan, and all of its gear jobs are on one menu. Most of them work on gear you're wearing, so
-put the piece on first. Salvaging and card fusion work on gear in your bag instead. The Artisan counts the shards,
+put the piece on first. Salvaging works on gear in your bag instead. The Artisan counts the shards,
 catalysts, Essences, Shard Dust, stones and seals it uses in your Kafra storage as well as your bag, and takes them from
 the bag first.
 
@@ -47,7 +47,7 @@ catalyst is used up whatever the bonus turns out to be.
 - **An offering of zeny:** Experience, Zeny Find, Item Find or Shard Find, for 10,000 to 300,000 zeny by the item's
   tier.
 
-**Uniques, set items, fused items and mythics** have set power, so most shards won't take to them. A Radiant Shard
+**Uniques, set items and mythics** have set power, so most shards won't take to them. A Radiant Shard
 rerolls a unique's rolled bonuses within their ranges, and none comes out lower. The Socket and Corruption Shards work
 on them as below.
 
@@ -82,8 +82,8 @@ bonus no drop or shard rolls:
 - **Essence of Warding:** a chance to cast Kyrie Eleison on you when you're hit, in body armor or a shield.
 
 An Essence takes one of the item's 4 bonus slots, and an item holds one at most. Its value rolls in the crafted range. A
-Turmoil Shard can reroll it away unless you lock it. Essences don't go into uniques, set items, fused items, mythics or
-corrupted gear.
+Turmoil Shard can reroll it away unless you lock it. Essences don't go into uniques, set items, mythics or corrupted
+gear.
 
 ## Salvaging
 
@@ -117,17 +117,11 @@ from Rough to Divine.
 On a unique or mythic, each level also adds a tenth of every bonus, so +10 doubles them. Tooltips show base values, so
 ask the Artisan for your gear's refined bonuses, or type `@refined`.
 
-## Card fusion
+## Pulling cards
 
-Choose **Fuse or pull cards**. Put the two or three cards a recipe calls for, in order from the first slot, into a plain
-weapon or piece of armor of the right kind, with no bonuses and the other slots empty. Take it off, and the Artisan
-fuses it into a stronger fused item that keeps its refine. Ask to see the weapon and armor recipes. Recipes use twelve
-common cards: Poring, Fabre, Drops, Lunatic, Chonchon, Picky, Willow, Thief Bug, Rocker, Hornet, Baby Desert Wolf and
-Roda Frog.
-
-The same menu pulls cards out of worn gear, keeping its refine and bonuses. A quick pull costs 5 zeny per card times
-your base level squared, but 15% of the time the cards crumble, and 10% of the time the item breaks and the cards come
-out whole. A safe pull costs four times as much and always works.
+Choose **Pull cards out of gear** to take the cards out of a piece you're wearing, keeping its refine and bonuses. A
+quick pull costs 5 zeny per card times your base level squared, but 15% of the time the cards crumble, and 10% of the
+time the item breaks and the cards come out whole. A safe pull costs four times as much and always works.
 
 ## Selling shards for Marks
 

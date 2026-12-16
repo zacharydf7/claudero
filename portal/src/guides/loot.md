@@ -18,8 +18,6 @@ own, so one kill can drop several. The chances are before Item Find and other bo
 - **Warding Seals:** about one kill in 3,300, but 2% from elites, 10% from mini-bosses and 40% from MVPs.
 - **Catalysts:** one for the monster's race and one for its element, each about one kill in 330. Elites drop each one 4%
   of the time, mini-bosses 15%, and MVPs always drop both.
-- **Fusion cards:** each of the twelve fusion cards has an extra chance to drop from the monsters that carry it. The
-  higher the card, the rarer it is, and the top four are announced to everyone.
 - **Chest keys:** Bronze Keys from any monster, Silver from level 40 and Gold from level 70. Elites sometimes drop a key
   a tier above, and MVPs always drop a Gold Key.
 

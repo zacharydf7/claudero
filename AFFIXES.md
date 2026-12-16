@@ -124,7 +124,7 @@ pool has the same weight, and values use the table's ranges for the charm's tier
 
 Bonuses only crafting gives (#73). The Artisan makes an Essence from 2 Growth Shards, 1 Ascension Shard and 50 Shard
 Dust, and sets it into worn gear that has room for another bonus. It uses one of the item's 4 bonus slots, an item holds
-one Essence at most, and uniques, set items and fused items don't take them. Values roll in the crafted range for the
+one Essence at most, and uniques, set items and mythics don't take them. Values roll in the crafted range for the
 item's tier, from the ranges below; no pool rolls these families, so drops never have them.
 
 | Essence | IDs | Goes into | Bonus | Tier 1 | Tier 2 | Tier 3 | Tier 4 |
@@ -192,39 +192,3 @@ toward the reward rates.
 
 Ideas: extra minions, aura modifiers that buff minions, an explosion on death.
 
-## Card fusion
-
-Fusion cards are cards that fit any equipment (db/import/item_db.yml). Only their own monsters drop them, but
-npc/custom/loot.txt gives those monsters an extra roll, and npc/custom/fusion.txt fuses weapons with them. Chances are
-per kill of one of the card's monsters, before elite and Item Find boosts and on top of its usual 1 in 10,000.
-
-| Fusion card | Card | Chance |
-| --- | --- | --- |
-| 1 | Poring | 1 in 200 |
-| 2 | Fabre | 1 in 220 |
-| 3 | Drops | 1 in 250 |
-| 4 | Lunatic | 1 in 290 |
-| 5 | Chonchon | 1 in 330 |
-| 6 | Picky | 1 in 400 |
-| 7 | Willow | 1 in 500 |
-| 8 | Thief Bug | 1 in 670 |
-| 9 | Rocker | 1 in 830 |
-| 10 | Hornet | 1 in 1,000 |
-| 11 | Baby Desert Wolf | 1 in 1,250 |
-| 12 | Roda Frog | 1 in 2,000 |
-
-| Fused weapon | Weapon | Cards | Base | Own bonus (on top of the cards') |
-| --- | --- | --- | --- | --- |
-| Whisper | Dagger | Poring, Drops, Lunatic | Stiletto | AGI +3, Critical +5, ASPD +5% |
-| Valor | One-handed sword | Fabre, Drops, Fabre | Scimitar | VIT +2, Max HP +5%, ATK +15, Bash +20% |
-| Kindling | Staff | Drops, Poring, Lunatic | Staff | INT +3, MATK +10%, cast time -5% |
-| Gale | Bow | Drops, Drops, Lunatic | Crossbow | DEX +3, ranged damage +5%, ASPD +5% |
-| Penance | Mace | Picky, Willow, Chonchon | Morning Star | STR +3, INT +3, heals +10%, +15% vs Undead and Demon |
-| Lancefall | Spear | Chonchon, Picky, Thief Bug | Trident | STR +4, ATK +25, +15% vs large, Pierce +25% |
-| Ironpalm | Knuckle | Lunatic, Picky, Thief Bug | Finger | STR +3, AGI +3, ASPD +8%, Max SP +60 |
-| Encore | Instrument | Willow, Lunatic, Chonchon | Gumoongoh | DEX +3, AGI +2, Musical Strike +30%, Max SP +10% |
-| Snarecord | Whip | Willow, Chonchon, Lunatic | Whip (Lv 3) | DEX +3, AGI +2, Slinging Arrow +30%, Max SP +10% |
-| Anvilsong | Axe | Picky, Thief Bug, Picky | Buster | STR +4, ATK +30, Cart Revolution +30%, indestructible |
-| Kingsbane | Two-handed sword | Rocker, Hornet, Thief Bug | Two-Handed Sword | STR +5, ATK +40, +12% vs all, Bowling Bash +30% |
-| Silent Verdict | Katar | Hornet, Rocker | Jamadhar | AGI +4, Critical +10, critical damage +20%, Sonic Blow +20% |
-| Grand Treatise | Book | Baby Desert Wolf, Willow, Roda Frog | Tablet | INT +5, MATK +15%, cast time -10%, Max SP +10% |

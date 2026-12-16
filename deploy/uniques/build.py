@@ -52,10 +52,10 @@ INFO_END = '\t-- End of skill uniques.\r\n'
 INFO_BEFORE = '\t[62001] = {\r\n'
 SET_DB_START = '  # Sets, written by deploy/uniques/build.py from deploy/uniques/spec.py.\n'
 SET_DB_END = '  # End of sets.\n'
-SET_DB_BEFORE = '\n  # Fusion cards:'
+SET_DB_BEFORE = '\n  # Common cards:'
 SET_INFO_START = '\t-- Sets, written by deploy/uniques/build.py.\r\n'
 SET_INFO_END = '\t-- End of sets.\r\n'
-SET_INFO_BEFORE = '\t[63001] = {\r\n'
+SET_INFO_BEFORE = '\t[64001] = {\r\n'
 U, G, GRAY, E = '^C47A00', '^2E8B57', '^777777', '^000000'
 # The tiers' description colors, by tier: green, blue, purple and orange.
 TIER_COLORS = [None, '^1E9E1E', '^1E64D2', '^8A2BC2', '^D2691E']
