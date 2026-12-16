@@ -7,8 +7,9 @@
 //=   Conqueror     kill each of the map's bosses once, on maps that have one
 //= Each star raises every drop on its map by 4%, cards included (Conqueror 8%), and mastering the map (every star it
 //= has) adds 10% more, and makes its elites come $@StarEliteBoost percent more often while a character of the account
-//= is there (#162, mob_elite_rate in mob.cpp, which goes by the $@StarPaid bit below). Mastering a map gives 1,000 Legacy XP (2,000 with a Conqueror star),
-//= and mastering every map of an act (or Lutie) gives 5,000 and 2% more on all of them.
+//= is there (#162, mob_elite_rate in mob.cpp, which goes by the $@StarPaid bit below). Mastering a map gives 1,000
+//= Legacy XP (2,000 with a Conqueror star), and mastering every map of an act (or Lutie) gives 5,000 and 2% more on all
+//= of them.
 //= Hunting streak: every 50 kills on one star map add 1% to its drops, up to 15% at 750. Each character keeps a streak
 //= on up to 5 maps at once (#102), each for an hour after its last kill there: StreakMap$, StreakKills and StreakLast
 //= (the time of that kill) hold them, by slot. A kill on a new map takes a free slot, else the one hunted longest ago.
@@ -83,13 +84,17 @@ S_Hide:
 	}
 	return;
 
-// Entering a map shows its stars. The check also catches bestiary kills, which another script counts.
+// Entering a map shows its stars, the first time each login (@StarSeen_<map>), so warping back and forth doesn't
+// repeat it; a newly earned star has its own line. The check also catches bestiary kills, which another script counts.
 OnPCLoadMapEvent:
 	callfunc "F_DropBonus", 1;
 	.@i = callfunc("F_StarAt", strcharinfo(3));
 	if (.@i < 0)
 		end;
 	callfunc "F_StarCheck", .@i;
+	if (getd("@StarSeen_" + $@StarMaps$[.@i]))
+		end;
+	setd "@StarSeen_" + $@StarMaps$[.@i], 1;
 	dispbottom $@StarNames$[.@i] + ": " + callfunc("F_StarSummary", .@i) + ". @stars shows what's left.";
 	end;
 
@@ -246,12 +251,14 @@ function	script	F_StarGot	{
 	return getd("#StarGot_" + $@StarMaps$[getarg(0)]) & ~$@StarPaid;
 }
 
-// F_StarSummary <map index>: "<n> of <m> stars, +<n>% drops", for the attached player.
+// F_StarSummary <map index>: "<n> of <m> stars, +<n>% drops", for the attached player, with a mastered map's elite
+// boost (#162), which goes by the $@StarPaid bit, as mob_elite_rate in mob.cpp does.
 function	script	F_StarSummary	{
 	.@all = callfunc("F_StarAll", getarg(0));
 	.@got = callfunc("F_StarGot", getarg(0));
 	return callfunc("F_BitCount", .@got) + " of " + callfunc("F_BitCount", .@all) + " stars"
-		+ (.@got == .@all ? ", mastered" : "") + ", +" + callfunc("F_StarFind", getarg(0)) + "% drops";
+		+ (.@got == .@all ? ", mastered" : "") + ", +" + callfunc("F_StarFind", getarg(0)) + "% drops"
+		+ (getd("#StarGot_" + $@StarMaps$[getarg(0)]) & $@StarPaid ? ", +" + $@StarEliteBoost + "% elite spawns" : "");
 }
 
 // F_StarFind {<map index>}: how much the attached player's stars raise every drop on the map (by default the one
@@ -381,6 +388,8 @@ function	script	F_StarCheck	{
 	if (!.@paid) {
 		setd "#StarGot_" + .@map$, .@got | $@StarPaid;
 		announce strcharinfo(0) + " has mastered " + $@StarNames$[.@i] + "!", bc_all, 0x66CCFF;
+		dispbottom $@StarNames$[.@i] + " mastered: its elites now spawn " + $@StarEliteBoost
+			+ "% more often while you're here.";
 		callfunc "F_LegacyAddXP", .@all & 16 ? 2000 : 1000, "mastering " + $@StarNames$[.@i];
 	}
 	// The region: every one of its maps mastered.
