@@ -12930,6 +12930,36 @@ void skill_produce_explain(map_session_data& sd, uint16 skill_id, int32 trigger)
 }
 
 /**
+ * Custom (#166): how many of a produce entry the player can make at once: as many as the bag's materials allow, up to
+ * a cap, and no more than the player can carry once the materials are used up.
+ * @param sd Player
+ * @param idx Index of the produce entry in skill_produce_db[]
+ * @param cap Most to make at once
+ * @return At least 1
+ */
+int32 skill_produce_batch(map_session_data& sd, int16 idx, int32 cap) {
+	const s_skill_produce_db& entry = skill_produce_db[idx];
+	int32 qty = cap, materials = 0; // materials: the weight one product's materials free up
+
+	for (int32 j = 0; j < MAX_PRODUCE_RESOURCE; j++) {
+		std::shared_ptr<item_data> material = item_db.find(entry.mat_id[j]);
+
+		if (material == nullptr || entry.mat_amount[j] == 0)
+			continue;
+		qty = std::min(qty, skill_produce_amount(sd, entry.mat_id[j]) / entry.mat_amount[j]);
+		materials += material->weight * entry.mat_amount[j];
+	}
+	int32 gain = item_db.find(entry.nameid)->weight - materials;
+	int64 room = static_cast<int64>(sd.max_weight) - sd.weight;
+
+	if (gain > 0)
+		qty = static_cast<int32>(std::min<int64>(qty, std::max<int64>(room, 0) / gain));
+	while (qty > 1 && pc_checkadditem(&sd, entry.nameid, qty) == CHKADDITEM_OVERAMOUNT)
+		qty--;
+	return std::max(qty, 1);
+}
+
+/**
  * Attempt to produce an item
  * @param sd Player
  * @param skill_id Skill used
@@ -13432,7 +13462,14 @@ bool skill_produce_mix(map_session_data *sd, uint16 skill_id, t_itemid nameid, i
 
 			if (fame)
 				pc_addfame(*sd, fame);
+			if (skill_id == AM_PHARMACY && qty > 1) { // Custom (#166): say how the batch went
+				std::string line = item_db.find(nameid)->ename + ": " + std::to_string(tmp_item.amount) + " of "
+					+ std::to_string(qty) + " brewed.";
+
+				clif_displaymessage(sd->fd, line.c_str());
+			}
 			//Visual effects and the like.
+			if (tmp_item.amount > 0) // Custom (#166): a batch that all failed shows the failure effect below instead
 			switch (skill_id) {
 				case AM_PHARMACY:
 				case AM_TWILIGHT1:
@@ -13493,6 +13530,10 @@ bool skill_produce_mix(map_session_data *sd, uint16 skill_id, t_itemid nameid, i
 				clif_additem(sd,0,0,flag);
 				if( battle_config.skill_drop_items_full ){
 					map_addflooritem(&tmp_item,tmp_item.amount,sd->m,sd->x,sd->y,0,0,0,4,0);
+				}else if( skill_id == AM_PHARMACY && qty > 1 ){
+					// Custom (#166): a batch that doesn't fit, for want of a free bag slot, goes on the ground for
+					// the brewer to pick up rather than being lost.
+					map_addflooritem(&tmp_item,tmp_item.amount,sd->m,sd->x,sd->y,sd->status.char_id,0,0,4,0);
 				}
 			}
 			switch (skill_id) {

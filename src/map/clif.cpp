@@ -13233,8 +13233,14 @@ void clif_parse_ProduceMix(int32 fd,map_session_data *sd){
 
 	int32 produce_idx;
 
-	if( (produce_idx = skill_can_produce_mix(sd,p->itemId,sd->menuskill_val, 1)) )
-		skill_produce_mix(sd,0,p->itemId,p->material[0],p->material[1],p->material[2],1,produce_idx-1);
+	if( (produce_idx = skill_can_produce_mix(sd,p->itemId,sd->menuskill_val, 1)) ){
+		// Custom (#166): Prepare Potion brews a batch, as many as the materials allow, up to 100.
+		// The recipe decides, not the menu: the cooking menu opens under AM_PHARMACY too.
+		int32 qty = skill_produce_db[produce_idx - 1].req_skill == AM_PHARMACY
+			? skill_produce_batch( *sd, produce_idx - 1, 100 ) : 1;
+
+		skill_produce_mix(sd,0,p->itemId,p->material[0],p->material[1],p->material[2],qty,produce_idx-1);
+	}
 	clif_menuskill_clear(sd);
 }
 
