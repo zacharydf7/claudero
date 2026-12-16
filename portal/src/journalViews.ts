@@ -3,11 +3,11 @@ import {
   type AlbumCopy, cardBonusTexts, christmasBonuses, copyName, mvpCard, rankFrom, setCards, setStage, topRank, tradeCards,
   tradeOffer, type AlbumData,
 } from "./album.ts";
-import type { Database, DbMonster } from "./database.ts";
+import type { Database } from "./database.ts";
 import { itemLink, monsterLink } from "./databaseViews.ts";
 import {
-  bestiaryTier, MASTERED_STEP, MASTERED_TIER, mapStars, streakBonus, streakLeft, type Bestiary, type BestiaryMonster,
-  type JournalData, type JournalRecord, type StarMap, type Stars,
+  bestiarySteps, bestiaryTier, MASTERED_STEP, MASTERED_TIER, mapStars, streakBonus, streakLeft, type Bestiary,
+  type BestiaryMonster, type JournalData, type JournalRecord, type StarMap, type Stars,
 } from "./journal.ts";
 import type { Streak, WebRequest } from "./store.ts";
 import { CALENDAR } from "./events.ts";
@@ -28,6 +28,9 @@ export const JOURNAL_STYLE = `
     list-style: none; margin: 0; padding: 0; }
   .areas li { min-width: 0; }
   .areas .row { justify-content: space-between; }
+  .codex-search { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1rem; }
+  .codex-search input[type="search"] { flex: 1 1 200px; }
+  .monster-panel .row { justify-content: space-between; }
   .bestiary { display: grid; gap: .6rem; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); list-style: none;
     margin: 0; padding: 0; }
   .bestiary a { display: flex; flex-direction: column; align-items: center; gap: .2rem; height: 100%;
@@ -140,15 +143,37 @@ export interface JournalView {
   show: JournalShow;
   /** On the Album tab: the card the binder's panel shows, if one is picked (#137). */
   card: number | null;
+  /** On the Bestiary tab (#163): the tier and kind of the monsters shown, the search on their names, their order, and
+   * the monster the details panel shows, if one is picked. */
+  state: CodexState;
+  kind: CodexKind;
+  search: string;
+  sort: CodexSort;
+  monster: number | null;
 }
 
 export type JournalShow = "all" | "open" | "closest";
 export const JOURNAL_SHOWS: { show: JournalShow; label: string }[] = [{ show: "all", label: "Every map" },
   { show: "open", label: "Not mastered" }, { show: "closest", label: "Closest to a star" }];
 
+/** The Bestiary's filters by tier (Mastered is Mastery I or better) and by kind, and its orders (#163). */
+export const CODEX_STATES = [{ state: "all", label: "Every tier" }, { state: "undiscovered", label: "Undiscovered" },
+  { state: "discovered", label: "Discovered" }, { state: "studied", label: "Studied" },
+  { state: "mastered", label: "Mastered" }] as const;
+export type CodexState = (typeof CODEX_STATES)[number]["state"];
+export const CODEX_KINDS = [{ kind: "all", label: "Every kind" }, { kind: "boss", label: "Bosses" },
+  { kind: "rare", label: "Rare spawns" }] as const;
+export type CodexKind = (typeof CODEX_KINDS)[number]["kind"];
+export const CODEX_SORTS = [{ sort: "level", label: "Level" }, { sort: "name", label: "Name" },
+  { sort: "closest", label: "Closest to the next tier" }, { sort: "kills", label: "Most kills" }] as const;
+export type CodexSort = (typeof CODEX_SORTS)[number]["sort"];
+
 const journalHref = (view: JournalView) => `/journal?tab=${view.tab}${view.act === null ? "" : `&act=${view.act}`}${
   view.tab === "stars" && view.show !== "all" ? `&show=${view.show}` : ""}${
-  view.tab === "bestiary" && view.area ? `&area=${view.area}` : ""}`;
+  view.tab === "bestiary" ? `${view.area ? `&area=${view.area}` : ""}${view.state === "all" ? ""
+    : `&state=${view.state}`}${view.kind === "all" ? "" : `&kind=${view.kind}`}${view.search
+    ? `&q=${encodeURIComponent(view.search)}` : ""}${view.sort === "level" ? "" : `&sort=${view.sort}`}${
+    view.monster === null ? "" : `&monster=${view.monster}`}` : ""}`;
 
 /** The act areas that have monsters in the bestiary, with their act, map and name. */
 export function bestiaryAreas(bestiary: Bestiary, database: Database, act: number | null) {
@@ -284,16 +309,26 @@ function areasCard(bestiary: Bestiary, database: Database, record: JournalRecord
   </section>`;
 }
 
-/** A monster's tile: its picture in a ring that fills toward the next tier, darkened until it's discovered. */
-function monsterTile(bestiary: Bestiary, monster: BestiaryMonster, info: DbMonster | undefined, kills: number) {
+/** What a bestiary tier gives against its monster, or "" for nothing. */
+function tierBonusText(bestiary: Bestiary, tier: number) {
+  const { drop, damage, defense, exp, elite } = bestiary.bonuses;
+  return drop[tier] ? `+${drop[tier]}% drops` + (tier >= MASTERED_TIER
+    ? `, +${damage[tier]}% damage, -${defense[tier]}% damage taken, +${exp[tier]}% EXP` : "")
+    + (elite[tier] ? `, +${elite[tier]}% elite spawns` : "") : "";
+}
+
+/** A monster's tile, which opens its details panel and keeps the page's filters: its picture in a ring that fills
+ * toward the next tier, darkened until it's discovered. */
+function monsterTile(bestiary: Bestiary, database: Database, record: JournalRecord, view: JournalView,
+  monster: BestiaryMonster) {
+  const info = database.monster.get(monster.id);
+  const kills = record.kills.get(monster.id) ?? 0;
+  const href = `${journalHref({ ...view, monster: monster.id })}#monster`;
   const { tier, next } = bestiaryTier(bestiary, monster, kills);
   const name = info?.name ?? `Monster ${monster.id}`;
   const p = next === null ? 100 : percent(kills, next);
-  const { drop, damage, defense, exp, elite } = bestiary.bonuses;
-  const bonuses = drop[tier] ? `+${drop[tier]}% drops` + (tier >= MASTERED_TIER
-    ? `, +${damage[tier]}% damage, -${defense[tier]}% damage taken, +${exp[tier]}% EXP` : "")
-    + (elite[tier] ? `, +${elite[tier]}% elite spawns` : "") : "";
-  return html`<li><a href="/database/monsters/${monster.id}"${tier ? "" : raw(' class="unseen"')}>
+  const bonuses = tierBonusText(bestiary, tier);
+  return html`<li><a href="${href}"${tier ? "" : raw(' class="unseen"')}>
     <span class="ring" style="--p: ${p}; --ring: ${next === null ? "var(--gold)" : "var(--accent)"}"><span>${
       info?.picture ? html`<img src="/img/monster/${info.picture}.png" alt="" loading="lazy">` : ""}</span></span>
     <span class="name">${name}</span>
@@ -304,13 +339,111 @@ function monsterTile(bestiary: Bestiary, monster: BestiaryMonster, info: DbMonst
   </a></li>`;
 }
 
-function bestiaryTab(bestiary: Bestiary, database: Database, record: JournalRecord, view: JournalView) {
+/** Which tiers each CODEX_STATES filter keeps. */
+const STATE_TIERS: Record<CodexState, (tier: number) => boolean> = { all: () => true,
+  undiscovered: (tier) => tier === 0, discovered: (tier) => tier === 1, studied: (tier) => tier === 2,
+  mastered: (tier) => tier >= MASTERED_TIER };
+
+/**
+ * The monsters the Bestiary shows: those of the act, area or group picked, then of the tier and kind picked and whose
+ * names hold the search, in the order picked. Closest to the next tier goes by how far each monster is through its
+ * current step, then by the kills it still needs; monsters at the top tier come last.
+ */
+function codexMonsters(bestiary: Bestiary, database: Database, record: JournalRecord, view: JournalView) {
+  const wanted = view.search.toLowerCase();
   const shown = bestiary.monsters.filter((monster) => view.area
     ? view.act === 0 ? inGroup(monster, database, view.area) : monster.maps.includes(view.area)
     : view.act === null || inAct(monster, database, view.act))
-    .map((monster) => ({ monster, info: database.monster.get(monster.id) }))
-    .sort((a, b) => (a.info?.level ?? 0) - (b.info?.level ?? 0)
-      || (a.info?.name ?? "").localeCompare(b.info?.name ?? ""));
+    .filter((monster) => view.kind === "all" || monster.kind === view.kind)
+    .map((monster) => {
+      const info = database.monster.get(monster.id);
+      const kills = record.kills.get(monster.id) ?? 0;
+      const { tier, next } = bestiaryTier(bestiary, monster, kills);
+      const from = bestiarySteps(bestiary, monster)[tier - 1] ?? 0;
+      return { monster, name: info?.name ?? "", level: info?.level ?? 0, kills, tier,
+        progress: next === null ? -1 : (kills - from) / (next - from), left: next === null ? 0 : next - kills };
+    })
+    .filter((m) => STATE_TIERS[view.state](m.tier) && m.name.toLowerCase().includes(wanted));
+  const byLevel = (a: (typeof shown)[number], b: (typeof shown)[number]) => a.level - b.level
+    || a.name.localeCompare(b.name);
+  return shown.sort(view.sort === "name" ? (a, b) => a.name.localeCompare(b.name)
+    : view.sort === "kills" ? (a, b) => b.kills - a.kills || byLevel(a, b)
+    : view.sort === "closest" ? (a, b) => b.progress - a.progress || a.left - b.left || byLevel(a, b)
+    : byLevel).map((m) => m.monster);
+}
+
+/** The Bestiary's tier and kind filters, and the search box with the order. */
+function codexControls(view: JournalView) {
+  const pill = (label: string, picked: boolean, change: Partial<JournalView>) => html`<a
+    href="${journalHref({ ...view, ...change })}"${picked ? raw(' class="here" aria-current="page"') : ""}>${label
+    }</a>`;
+  const kept: [string, string | number | null][] = [["tab", "bestiary"], ["act", view.act], ["area", view.area],
+    ["state", view.state === "all" ? null : view.state], ["kind", view.kind === "all" ? null : view.kind]];
+  return html`<nav class="journal-filters" aria-label="Tier">${CODEX_STATES.map(({ state, label }) =>
+      pill(label, state === view.state, { state }))}</nav>
+    <nav class="journal-filters" aria-label="Kind">${CODEX_KINDS.map(({ kind, label }) =>
+      pill(label, kind === view.kind, { kind }))}</nav>
+    <form class="codex-search" method="get" action="/journal">
+      ${kept.filter(([, value]) => value !== null).map(([name, value]) => html`<input type="hidden" name="${name}"
+        value="${value}">`)}
+      <input type="search" name="q" value="${view.search}" placeholder="Search by name" aria-label="Search by name">
+      <select name="sort" aria-label="Order">${CODEX_SORTS.map(({ sort, label }) => html`<option value="${sort}"${
+        sort === view.sort ? raw(" selected") : ""}>${label}</option>`)}</select>
+      <button type="submit">Show</button>
+    </form>`;
+}
+
+/** How many of a monster's other maps, and of the other monsters of its act areas, its details panel lists. */
+const PANEL_MAPS = 10;
+const PANEL_NEIGHBORS = 8;
+
+/**
+ * A monster's details (#163): its tiers with the kills and bonuses of each, the account's kills, where it spawns, and
+ * the other monsters of its act areas.
+ */
+function monsterPanel(bestiary: Bestiary, database: Database, record: JournalRecord, view: JournalView,
+  monster: BestiaryMonster) {
+  const info = database.monster.get(monster.id);
+  const kills = record.kills.get(monster.id) ?? 0;
+  const { tier, next } = bestiaryTier(bestiary, monster, kills);
+  const areas = database.acts.flatMap((a) => a.areas.filter(([map]) => monster.maps.includes(map))
+    .map(([map, name]) => ({ act: a.act, map, name })));
+  const elsewhere = monster.maps.filter((map) => !areas.some((area) => area.map === map))
+    .map((map) => database.mapNames[map] ?? map);
+  const neighbors = bestiary.monsters.filter((other) => other.id !== monster.id
+    && areas.some((area) => other.maps.includes(area.map)))
+    .sort((a, b) => (database.monster.get(a.id)?.level ?? 0) - (database.monster.get(b.id)?.level ?? 0));
+  const close = { ...view, monster: null };
+  return html`<section class="card monster-panel" id="monster">
+    <div class="row"><h2>${info ? monsterLink(info) : `Monster ${monster.id}`}</h2>
+      <a href="${journalHref(close)}">Close</a></div>
+    <p>${bestiary.tierNames[tier]}${monster.kind === "normal" ? "" : monster.kind === "boss" ? " boss" : " rare spawn"},
+      ${count(kills)} ${kills === 1 ? "kill" : "kills"}${next === null ? "."
+        : `: ${count(next - kills)} more for ${bestiary.tierNames[tier + 1]}.`}</p>
+    <ol class="binder-ranks">${bestiarySteps(bestiary, monster).map((needed, i) => {
+      const bonuses = tierBonusText(bestiary, i + 1);
+      return html`<li${i + 1 === tier ? raw(' class="here"') : ""}><strong>${bestiary.tierNames[i + 1]}</strong>
+        (${count(needed)} ${needed === 1 ? "kill" : "kills"}): ${bonuses || "no bonus"}</li>`;
+    })}</ol>
+    <h3>Where it spawns</h3>
+    ${areas.length || elsewhere.length ? html`<ul class="binder-drops">${areas.map((area) => html`<li><a
+      href="${journalHref({ ...close, act: area.act, area: area.map })}">Act ${area.act}: ${area.name}</a></li>`)}${
+      elsewhere.slice(0, PANEL_MAPS).map((name) => html`<li>${name}</li>`)}${elsewhere.length > PANEL_MAPS
+        ? html`<li class="muted">and ${elsewhere.length - PANEL_MAPS} more ${elsewhere.length - PANEL_MAPS === 1 ? "map"
+          : "maps"}</li>` : ""}</ul>`
+      : html`<p class="muted">It doesn't spawn naturally on any map: it comes from an event, a quest or an
+        instance.</p>`}
+    ${neighbors.length ? html`<h3>Also in these areas</h3>
+      <ul class="bestiary">${neighbors.slice(0, PANEL_NEIGHBORS).map((other) =>
+        monsterTile(bestiary, database, record, view, other))}</ul>${neighbors.length > PANEL_NEIGHBORS
+        ? html`<p class="muted">Plus ${neighbors.length - PANEL_NEIGHBORS} more: pick an area above to see its
+          monsters.</p>` : ""}` : ""}
+  </section>`;
+}
+
+function bestiaryTab(bestiary: Bestiary, database: Database, record: JournalRecord, view: JournalView) {
+  const shown = codexMonsters(bestiary, database, record, view);
+  const picked = bestiary.monsters.find((monster) => monster.id === view.monster);
   // An act narrows to one of its areas, and the monsters outside the acts to one of their groups.
   const narrow = view.act === 0 ? [{ key: null, name: "Everything" }, ...elsewhereGroups(bestiary, database)]
     : view.act ? [{ key: null, name: "Whole act" }, ...bestiaryAreas(bestiary, database, view.act)
@@ -321,12 +454,15 @@ function bestiaryTab(bestiary: Bestiary, database: Database, record: JournalReco
       name }) => html`<a href="${journalHref({ ...view, area: key })}"${key === view.area
         ? raw(' class="here" aria-current="page"') : ""}>${name}</a>`)}</nav>` : ""}
     ${view.act === 0 ? "" : areasCard(bestiary, database, record, view)}
+    ${picked ? monsterPanel(bestiary, database, record, view, picked) : ""}
     <section class="card">
       <h2>Monsters</h2>
       <p class="muted">Kills by any character on your account count here. From Studied on, each tier gives more of the
-        monster's drops, and from Mastery I on, more damage to it, less damage from it and more EXP.</p>
-      ${shown.length ? html`<ul class="bestiary">${shown.map(({ monster, info }) =>
-        monsterTile(bestiary, monster, info, record.kills.get(monster.id) ?? 0))}</ul>`
+        monster's drops, and from Mastery I on, more damage to it, less damage from it and more EXP. Pick a monster to
+        see its tiers and where it spawns.</p>
+      ${codexControls(view)}
+      ${shown.length ? html`<ul class="bestiary">${shown.map((monster) =>
+        monsterTile(bestiary, database, record, view, monster))}</ul>`
         : html`<p>No monsters here.</p>`}
     </section>`;
 }

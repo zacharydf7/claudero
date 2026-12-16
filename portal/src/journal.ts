@@ -84,9 +84,13 @@ export function loadJournal(): JournalData {
 export const MASTERED_TIER = 3;
 export const MASTERED_STEP = 50;
 
+/** The kills each of a monster's tiers takes, Discovered to Mastery IV. */
+export const bestiarySteps = (bestiary: Bestiary, monster: Pick<BestiaryMonster, "kind" | "event">) =>
+  monster.event ? bestiary.eventTiers : monster.kind === "normal" ? bestiary.tiers : bestiary.bossTiers;
+
 /** The tier a monster's kills reach (0 undiscovered to Mastery IV), and the kills the next tier takes, if any. */
 export function bestiaryTier(bestiary: Bestiary, monster: Pick<BestiaryMonster, "kind" | "event">, kills: number) {
-  const steps = monster.event ? bestiary.eventTiers : monster.kind === "normal" ? bestiary.tiers : bestiary.bossTiers;
+  const steps = bestiarySteps(bestiary, monster);
   const tier = steps.filter((needed) => kills >= needed).length;
   return { tier, next: steps[tier] ?? null };
 }

@@ -41,8 +41,10 @@ import { parseNewComment, parseNewIssue } from "./issues.ts";
 import { hallBonus, STOREHOUSE, storageTabs, trophiesHave, type HallData } from "./hall.ts";
 import { hallPage } from "./hallViews.ts";
 import type { JournalData } from "./journal.ts";
-import { bestiaryAreas, binderPanel, elsewhereGroups, JOURNAL_SHOWS, JOURNAL_TABS, journalPage, type AlbumView } from
-  "./journalViews.ts";
+import {
+  bestiaryAreas, binderPanel, CODEX_KINDS, CODEX_SORTS, CODEX_STATES, elsewhereGroups, JOURNAL_SHOWS, JOURNAL_TABS,
+  journalPage, type AlbumView,
+} from "./journalViews.ts";
 import { GEAR_LOCKER, LOCKER_MARKS, lockerRequest, nextLocker } from "./lockers.ts";
 import type { LooksData } from "./looks.ts";
 import { marketCard, marketPage, SALES_SHOWN } from "./marketViews.ts";
@@ -481,8 +483,13 @@ export function createApp(options: AppOptions): Hono<Env> {
       ? elsewhereGroups(journal.bestiary, database).map((g) => g.key)
       : bestiaryAreas(journal.bestiary, database, chosen).map((a) => a.map)).find((key) => key === c.req.query("area"))
       ?? null;
-    return page(c, "Journal", journalPage(journal, database, record, streaks, { tab, act: chosen, area, show, card },
-      now(), album), error ? 400 : 200, album?.reloadSeconds ?? 0);
+    const state = CODEX_STATES.find((s) => s.state === c.req.query("state"))?.state ?? "all";
+    const kind = CODEX_KINDS.find((k) => k.kind === c.req.query("kind"))?.kind ?? "all";
+    const sort = CODEX_SORTS.find((s) => s.sort === c.req.query("sort"))?.sort ?? "level";
+    const search = (c.req.query("q") ?? "").trim();
+    const monster = journal.bestiary.monsters.find((m) => String(m.id) === c.req.query("monster"))?.id ?? null;
+    return page(c, "Journal", journalPage(journal, database, record, streaks, { tab, act: chosen, area, show, card,
+      state, kind, search, sort, monster }, now(), album), error ? 400 : 200, album?.reloadSeconds ?? 0);
   };
 
   app.get("/journal", (c) => showJournal(c));

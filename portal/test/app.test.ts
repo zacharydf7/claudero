@@ -2296,8 +2296,9 @@ test("journal_ShouldShowEachMonstersTierAndTheAreasProgress_WhenGivenKills", asy
   store.journals.set(2000000, { ...journalRecord([]), kills: new Map([[1002, 1000]]),
     devoted: new Map([["a1_fild01", 1]]) });
   const body = await (await get("/journal", await signIn())).text();
-  assert.match(body, /<a href="\/database\/monsters\/1002">[^]*?Poring[^]*?Mastery IV<\/span>/);
-  assert.match(body, /<a href="\/database\/monsters\/1063" class="unseen">[^]*?Undiscovered · Rare/);
+  assert.match(body, /<a href="\/journal\?tab=bestiary&amp;monster=1002#monster">[^]*?Poring[^]*?Mastery IV<\/span>/);
+  assert.match(body,
+    /<a href="\/journal\?tab=bestiary&amp;monster=1063#monster" class="unseen">[^]*?Undiscovered · Rare/);
   assert.match(body, /<a href="\/journal\?tab=bestiary&amp;act=1&amp;area=a1_fild01">Act 1: Greenwood Road<\/a>/);
   assert.match(body, /Greenwood Road<\/a>\s*<span class="badge">Devoted<\/span>[^]*?1 of 1 at Mastery IV/);
 });
@@ -2318,10 +2319,10 @@ test("journal_ShouldListOnlyTheAreasMonsters_WhenGivenAnArea", async () => {
   const body = await (await get("/journal?act=1&area=a1_fild01", await signIn())).text();
   assert.match(body,
     /<a\s+href="\/journal\?tab=bestiary&amp;act=1&amp;area=a1_fild01" class="here" aria-current="page">Greenwood Road/);
-  assert.match(body, /\/database\/monsters\/1002/);
+  assert.match(body, /monster=1002#monster/);
   const den = await (await get("/journal?act=1&area=a1_den", await signIn())).text();
-  assert.match(den, /\/database\/monsters\/1004/);
-  assert.doesNotMatch(den, /\/database\/monsters\/1002/);
+  assert.match(den, /monster=1004#monster/);
+  assert.doesNotMatch(den, /monster=1002#monster/);
 });
 
 test("journal_ShouldIgnoreTheArea_WhenGivenOneOutsideTheActOrWithoutMonsters", async () => {
@@ -2329,15 +2330,15 @@ test("journal_ShouldIgnoreTheArea_WhenGivenOneOutsideTheActOrWithoutMonsters", a
   for (const area of ["prt_fild08", "a1_camp"]) {
     const body = await (await get(`/journal?act=1&area=${area}`, await signIn())).text();
     assert.match(body, /<a\s+href="\/journal\?tab=bestiary&amp;act=1" class="here" aria-current="page">Whole act/);
-    assert.match(body, /\/database\/monsters\/1002/);
+    assert.match(body, /monster=1002#monster/);
   }
 });
 
 test("journal_ShouldListOnlyMonstersOutsideTheActs_WhenGivenActZero", async () => {
   const { get, signIn } = setup();
   const body = await (await get("/journal?act=0", await signIn())).text();
-  assert.match(body, /\/database\/monsters\/1063/);
-  assert.doesNotMatch(body, /\/database\/monsters\/1002/);
+  assert.match(body, /monster=1063#monster/);
+  assert.doesNotMatch(body, /monster=1002#monster/);
   assert.doesNotMatch(body, /<h2>Areas<\/h2>/);
 });
 
@@ -2351,12 +2352,84 @@ test("journal_ShouldNarrowTheMonstersOutsideTheActsToAGroup_WhenGivenOne", async
   assert.deepEqual([...all.matchAll(/act=0&amp;area=(\w+)"[^>]*>([^<]+)</g)].map((m) => [m[1], m[2]]),
     [["rifts", "Memory Rifts"], ["ventures", "Ventures"], ["other", "Other"]]);
   const monsters = async (area: string) => [...(await (await get(`/journal?act=0&area=${area}`, cookie)).text())
-    .matchAll(/href="\/database\/monsters\/(\d+)"/g)].map((m) => Number(m[1]));
+    .matchAll(/monster=(\d+)#monster"/g)].map((m) => Number(m[1]));
   assert.deepEqual(await monsters("rifts"), [1002]);
   assert.deepEqual(await monsters("ventures"), [1031]);
   assert.deepEqual((await monsters("other")).sort(), [1004, 1063]);
   // A group without monsters shows them all.
   assert.deepEqual((await monsters("christmas")).sort(), [1004, 1031, 1063]);
+});
+
+/** The monsters a Bestiary page's tiles show, in order. */
+const codexTiles = (body: string) => [...body.matchAll(/monster=(\d+)#monster"/g)].map((m) => Number(m[1]));
+
+test("journal_ShouldShowOnlyTheTierAndKindPicked_WhenGivenAStateOrKind", async () => {
+  const { get, signIn, store } = setup();
+  const cookie = await signIn();
+  store.journals.set(2000000, { ...journalRecord([]), kills: new Map([[1002, 1000], [1004, 1]]) });
+  assert.deepEqual(codexTiles(await (await get("/journal?state=mastered", cookie)).text()), [1002]);
+  assert.deepEqual(codexTiles(await (await get("/journal?state=discovered", cookie)).text()), [1004]);
+  assert.deepEqual(codexTiles(await (await get("/journal?state=undiscovered", cookie)).text()).sort(), [1031, 1063]);
+  assert.deepEqual(codexTiles(await (await get("/journal?kind=rare", cookie)).text()), [1063]);
+  // An unknown choice shows every monster.
+  assert.deepEqual(codexTiles(await (await get("/journal?state=nope&kind=nope", cookie)).text()).length, 4);
+});
+
+test("journal_ShouldFindMonstersByName_WhenGivenASearch", async () => {
+  const { get, signIn } = setup();
+  const body = await (await get("/journal?state=undiscovered&q=LUN", await signIn())).text();
+  assert.deepEqual(codexTiles(body), [1063]);
+  assert.match(body, /<input type="search" name="q" value="LUN"/);
+  assert.match(body, /<input type="hidden" name="state"\s+value="undiscovered">/);
+});
+
+test("journal_ShouldPutTheMonstersClosestToTheirNextTierFirst_WhenSortedByClosest", async () => {
+  const { get, signIn, store } = setup();
+  // Poring is 19 of the 24 kills from Discovered to Studied, the rare Lunatic 1 of 2, and 1004 1 of 24.
+  store.journals.set(2000000, { ...journalRecord([]), kills: new Map([[1002, 20], [1063, 2], [1004, 2]]) });
+  const body = await (await get("/journal?sort=closest", await signIn())).text();
+  assert.deepEqual(codexTiles(body), [1002, 1063, 1004, 1031]);
+  assert.match(body, /<option value="closest" selected>/);
+});
+
+test("journal_ShouldShowTheMonstersTiersAndWhereItSpawns_WhenGivenAMonster", async () => {
+  const { get, signIn, store } = setup();
+  const cookie = await signIn();
+  store.journals.set(2000000, { ...journalRecord([]), kills: new Map([[1002, 30]]) });
+  const body = await (await get("/journal?act=1&monster=1002", cookie)).text();
+  assert.match(body, /<section class="card monster-panel" id="monster">[^]*?Poring/);
+  assert.match(body, /Studied,\s+30 kills: \d+ more for Mastery I\./);
+  assert.match(body, /<li class="here"><strong>Studied<\/strong>/);
+  assert.match(body, /<a\s+href="\/journal\?tab=bestiary&amp;act=1&amp;area=a1_fild01">Act 1: Greenwood Road<\/a>/);
+  assert.match(body, /<a href="\/journal\?tab=bestiary&amp;act=1">Close<\/a>/);
+  assert.match(body, /<li>a1_rift3<\/li>/);
+  // A monster the bestiary doesn't list opens no panel.
+  assert.doesNotMatch(await (await get("/journal?monster=9999", cookie)).text(), /id="monster"/);
+});
+
+test("journal_ShouldListTheOtherMonstersOfItsAreas_WhenGivenAMonster", async () => {
+  const { get, signIn } = setup();
+  const cookie = await signIn();
+  JOURNAL.bestiary.monsters.push({ id: 1005, kind: "normal", maps: ["a1_den"] });
+  try {
+    const panel = (await (await get("/journal?monster=1004", cookie)).text()).split('id="monster"')[1]
+      .split("<h2>Monsters</h2>")[0];
+    assert.match(panel, /Also in these areas[^]*?monster=1005#monster/);
+    assert.doesNotMatch(panel, /monster=1004#monster/);
+  } finally {
+    JOURNAL.bestiary.monsters.pop();
+  }
+  // A monster with no map of its own says where it comes from instead.
+  assert.match(await (await get("/journal?monster=1063", cookie)).text(), /doesn't spawn naturally on any map/);
+});
+
+test("journal_ShouldOrderTheMonstersByNameOrKills_WhenGivenThatOrder", async () => {
+  const { get, signIn, store } = setup();
+  const cookie = await signIn();
+  store.journals.set(2000000, { ...journalRecord([]), kills: new Map([[1002, 5], [1063, 9]]) });
+  // 1004 and 1031 have no name in the fixture's database, so they come first by name and last by kills.
+  assert.deepEqual(codexTiles(await (await get("/journal?sort=name", cookie)).text()), [1004, 1031, 1063, 1002]);
+  assert.deepEqual(codexTiles(await (await get("/journal?sort=kills", cookie)).text()), [1063, 1002, 1004, 1031]);
 });
 
 test("journal_ShouldShowEarnedStarsAndTheirDropBonus_WhenGivenStarProgress", async () => {
