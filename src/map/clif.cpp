@@ -350,17 +350,21 @@ static inline unsigned char clif_bl_type(const block_list* bl, bool walking) {
 	case BL_SKILL: return 0x3; //SKILL_TYPE
 	case BL_CHAT:  return 0x4; //UNKNOWN_TYPE
 	case BL_MOB:
+// Sent as a player, a monster with a player's look can't be attacked with a plain click, so clients from 2017-07-26 on,
+// which draw player sprites on NPC units too (BL_NPC below), get it as a monster. Whether they also draw and animate it
+// right as a monster (walking, attacking, dying) was still to be checked in the client when this changed.
+#if PACKETVER < 20170726
 		if( pcdb_checkid( status_get_viewdata( bl )->look[LOOK_BASE] ) ){
 			return 0x0; //PC_TYPE
-		}else{
-			switch( ( (mob_data*)bl )->special_state.ai ){
-				case AI_ABR:
-					return 0xd; //NPC_ABR_TYPE
-				case AI_BIONIC:
-					return 0xe; //NPC_BIONIC_TYPE
-				default:
-					return 0x5; //NPC_MOB_TYPE
-			}
+		}
+#endif
+		switch( ( (mob_data*)bl )->special_state.ai ){
+			case AI_ABR:
+				return 0xd; //NPC_ABR_TYPE
+			case AI_BIONIC:
+				return 0xe; //NPC_BIONIC_TYPE
+			default:
+				return 0x5; //NPC_MOB_TYPE
 		}
 	case BL_NPC:
 // From 2017-07-26 on NPC type units can also use player sprites.
