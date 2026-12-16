@@ -74,10 +74,11 @@ OnInit:
 		31039, 31387, 31389, 31416, 31480, 1639, 1704, 1709, 31040, 31392, 31443, 31446, 31447, 31448,
 		31449, 31450, 31451, 31452, 31453, 1157, 31041, 31042, 31053, 31388, 31390, 31417, 31418, 31479,
 		31043, 31090, 31393, 31420, 31044, 31054, 31391, 31419, 31421, 31444, 31454, 31455, 31456, 31457,
-		31458, 31459, 31460, 31461, 31462, 31482, 31483, 31484, 1920, 31045, 31047, 31048, 31050, 31394,
-		31422, 1312, 1685, 1918, 1919, 31046, 31049, 31051, 1921, 31398, 31423, 31485, 1640, 1641,
-		1642, 1643, 1644, 1645, 1751, 1765, 1832, 1917, 31055, 31424, 2024, 1994, 1989, 1986,
-		2017, 2018, 1992, 1987, 1993, 1991, 1990;
+		31458, 31459, 31460, 31461, 31462, 31482, 31483, 31484, 31487, 31489, 1920, 31045, 31047, 31048,
+		31050, 31394, 31422, 31488, 31490, 31492, 31493, 1312, 1685, 1918, 1919, 31046, 31049, 31051,
+		31491, 31494, 1921, 31398, 31423, 31485, 31495, 31496, 1640, 1641, 1642, 1643, 1644, 1645,
+		1751, 1765, 1832, 1917, 31055, 31424, 2024, 1994, 1989, 1986, 2017, 2018, 1992, 1987,
+		1993, 1991, 1990;
 	$@BestMaps$[1002] = " sec_in02 new_1-3 prt_maze01 xmas_dun01 ein_fild07 ein_fild08 gef_fild00 gef_fild04 gef_fild05 gef_fild07 hu_fild06 mjolnir_08 moc_fild01 mosk_fild02 pay_fild01 pay_fild03 pay_fild04 pay_fild08 prt_fild00 prt_fild01 prt_fild02 prt_fild04 prt_fild05 prt_fild06 prt_fild08 yuno_fild01 yuno_fild03 yuno_fild04 a1_rift a1_rift001 a1_rift002 a1_rift003 a1_rift004 a1_rift005 a1_rift006 a1_rift007 a1_rift010 a1_rift011 a1_rift012 a1_rift014 a1_rift017 a1_rift018 a1_rift021 a1_rift023 a1_rift029 a1_rift030 a1_rift034 a1_rift044 a1_rift062 a1_rift073 a1_rift078 a1_rift082 a1_rift083 a1_rift095 ";
 	$@BestMaps$[1184] = " job_sword1 job_thief1 new_1-3 new_2-3 new_3-3 new_4-3 new_5-3 ";
 	$@BestMaps$[31117] = " a1_fild01 ";
@@ -1153,6 +1154,8 @@ OnInit:
 	$@BestBoss[31482] = 1;
 	$@BestBoss[31483] = 1;
 	$@BestBoss[31484] = 1;
+	$@BestMaps$[31487] = " a1_ember01 ";
+	$@BestMaps$[31489] = " a1_ember01 ";
 	$@BestMaps$[1920] = " moc_fild20 moc_fild21 moc_fild22 a1_rift039 a4_rift005 a5_rift003 ";
 	$@BestBoss[1920] = 1;
 	$@BestMaps$[31045] = " a5_tem03 a5_dun04 ";
@@ -1162,6 +1165,10 @@ OnInit:
 	$@BestMaps$[31394] = " a5_tem03 ";
 	$@BestMaps$[31422] = " a5_tem03 ";
 	$@BestRare[31422] = 1;
+	$@BestMaps$[31488] = " a1_ember01 ";
+	$@BestMaps$[31490] = " a1_ember01 ";
+	$@BestMaps$[31492] = " a1_ember02 ";
+	$@BestMaps$[31493] = " a1_ember02 ";
 	$@BestMaps$[1312] = " tur_dun04 a3_rift039 ";
 	$@BestBoss[1312] = 1;
 	$@BestMaps$[1685] = " jupe_core a4_rift016 ";
@@ -1173,12 +1180,16 @@ OnInit:
 	$@BestMaps$[31046] = " a5_forge a5_dun04 ";
 	$@BestMaps$[31049] = " a5_forge ";
 	$@BestMaps$[31051] = " a5_forge ";
+	$@BestMaps$[31491] = " a1_ember01 ";
+	$@BestMaps$[31494] = " a1_ember02 ";
 	$@BestMaps$[1921] = " moc_fild20 moc_fild21 moc_fild22 a1_rift039 a4_rift005 a5_rift003 ";
 	$@BestBoss[1921] = 1;
 	$@BestBoss[31398] = 1;
 	$@BestMaps$[31423] = " a5_forge ";
 	$@BestRare[31423] = 1;
 	$@BestBoss[31485] = 1;
+	$@BestMaps$[31495] = " a1_ember02 ";
+	$@BestMaps$[31496] = " a1_ember02 ";
 	$@BestMaps$[1640] = " lhz_dun03 a5_rift000 ";
 	$@BestBoss[1640] = 1;
 	$@BestMaps$[1641] = " lhz_dun03 a5_rift000 ";

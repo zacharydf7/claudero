@@ -7,7 +7,8 @@ CLONES; it rewrites, from db/map_cache.dat and the client tables in client-patch
 - the block between the markers in client-patch/data/resnametable.txt, which points the client at the original
   map's files (ground, cells, minimap), mapnametable.txt (the name shown) and mp3nametable.txt (the music)
 A copy that has its own client-patch/data/<map>.rsw uses that file instead of pointing at the original's.
-a1_fild04.rsw is pay_fild07.rsw with darker, blue-green diffuse and ambient light.
+a1_fild04.rsw is pay_fild07.rsw with darker, blue-green diffuse and ambient light, and a1_ember01.rsw and
+a1_ember02.rsw are pay_fild08.rsw and pay_fild01.rsw with ember-red light.
 """
 import struct
 from pathlib import Path
@@ -218,6 +219,12 @@ CLONES += [
 # guild's mountain monastery.
 CLONES += [
     ("a5_abbey", "prt_monk", "The Fallen Monastery", None),
+]
+# Emberfall (npc/custom/act1.txt): Greenwood Road and Spore Hollow burned by a piece of the Einherjar Forge, for
+# characters who have beaten Act 5. They're Act 1's areas, last for the same reason.
+CLONES += [
+    ("a1_ember01", "pay_fild08", "Emberfall Road", 159),  # the volcano theme (moro_vol)
+    ("a1_ember02", "pay_fild01", "Emberfall Hollow", 159),
 ]
 
 BEGIN = "// --- Custom maps, written by deploy/maps.py ---"

@@ -3201,6 +3201,47 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
+  # Emberfall's materials (npc/custom/act1.txt).
+  - Id: 60401
+    AegisName: Smoldering_Hide
+    Name: Smoldering Hide
+    Type: Etc
+    Buy: 1000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60402
+    AegisName: Slag_Chitin
+    Name: Slag Chitin
+    Type: Etc
+    Buy: 1000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60403
+    AegisName: Soulfire_Spore
+    Name: Soulfire Spore
+    Type: Etc
+    Buy: 1000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60404
+    AegisName: Kindled_Wing
+    Name: Kindled Wing
+    Type: Etc
+    Buy: 1000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60405
+    AegisName: Blazeroot_Fiber
+    Name: Blazeroot Fiber
+    Type: Etc
+    Buy: 1000
+    Weight: 10
+    Flags:
+      BuyingStore: true
   # The Hatter's costumes (npc/custom/hatter.txt): each shows one hat's look over the wearer's real headgear,
   # and the Hatter makes it from a plain copy of that hat.
   - Id: 60137
@@ -9614,6 +9655,149 @@ Body:
       bonus2 bSubClass,Class_Boss,10;
       bonus bMaxHPrate,8;
       bonus2 bAddEffWhenHit,Eff_Sleep,1000;
+  # Emberfall's cards (npc/custom/act1.txt).
+  - Id: 32171
+    AegisName: Ember_Boar_Card
+    Name: Ember Boar Card
+    Type: Card
+    Buy: 19000
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,7;
+      bonus2 bSubEle,Ele_Fire,15;
+      bonus bVit,3;
+  - Id: 32172
+    AegisName: Slagback_Beetle_Card
+    Name: Slagback Beetle Card
+    Type: Card
+    Buy: 19200
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bDef,4;
+      bonus bShortWeaponDamageReturn,15;
+      bonus bMaxHPrate,5;
+  - Id: 32173
+    AegisName: Cinderwasp_Card
+    Name: Cinderwasp Card
+    Type: Card
+    Buy: 19000
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bBaseAtk,20;
+      bonus3 bAutoSpell,"MG_FIREBOLT",5,100;
+  - Id: 32174
+    AegisName: Scorched_Ape_Card
+    Name: Scorched Ape Card
+    Type: Card
+    Buy: 19200
+    Weight: 10
+    Locations:
+      Left_Accessory: true
+      Right_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAgi,3;
+      bonus bDex,2;
+      bonus bAspdRate,5;
+  - Id: 32175
+    AegisName: Unfinished_Einherjar_Card
+    Name: Unfinished Einherjar Card
+    Type: Card
+    Buy: 19400
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bBaseAtk,25;
+      bonus2 bAddRace,RC_Demon,20;
+      bonus2 bHPDrainRate,50,5;
+  - Id: 32176
+    AegisName: Soulcap_Card
+    Name: Soulcap Card
+    Type: Card
+    Buy: 19200
+    Weight: 10
+    Locations:
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bResEff,Eff_Sleep,4000;
+      bonus2 bResEff,Eff_Stun,4000;
+      bonus bMaxSPrate,6;
+      bonus bInt,2;
+  - Id: 32177
+    AegisName: Kindlefly_Card
+    Name: Kindlefly Card
+    Type: Card
+    Buy: 19200
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,6;
+      bonus bAgi,3;
+      bonus2 bSubEle,Ele_Fire,10;
+  - Id: 32178
+    AegisName: Coal_Roach_Card
+    Name: Coal Roach Card
+    Type: Card
+    Buy: 19400
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubEle,Ele_Fire,20;
+      bonus bFlee,10;
+      bonus bMaxHPrate,3;
+  - Id: 32179
+    AegisName: Blazeroot_Card
+    Name: Blazeroot Card
+    Type: Card
+    Buy: 19600
+    Weight: 10
+    Locations:
+      Left_Accessory: true
+      Right_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bInt,3;
+      bonus bMatkRate,7;
+      bonus5 bAutoSpell,"MG_FIREBALL",5,50,BF_MAGIC,1;
+  - Id: 32180
+    AegisName: Unfinished_Archer_Card
+    Name: Unfinished Archer Card
+    Type: Card
+    Buy: 19600
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bLongAtkRate,10;
+      bonus bDex,3;
+      bonus bHit,10;
 
   # Uniques: fixed powers on an existing base, with its stats and sprite. They use IDs 61000-61999 (crafting.txt
   # refuses that range), drop unidentified from npc/custom/loot.txt with a server announcement, and show a red pillar.
@@ -115329,6 +115513,168 @@ Body:
       bonus2 bSubClass,Class_Boss,12;
       bonus bMaxHPrate,9;
       bonus2 bAddEffWhenHit,Eff_Sleep,1200;
+  - Id: 75171
+    AegisName: Foil_Ember_Boar_Card
+    Name: Foil Ember Boar Card
+    Original: Ember_Boar_Card
+    Type: Card
+    Buy: 19000
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHPrate,8;
+      bonus2 bSubEle,Ele_Fire,18;
+      bonus bVit,4;
+  - Id: 75172
+    AegisName: Foil_Slagback_Beetle_Card
+    Name: Foil Slagback Beetle Card
+    Original: Slagback_Beetle_Card
+    Type: Card
+    Buy: 19200
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bDef,5;
+      bonus bShortWeaponDamageReturn,18;
+      bonus bMaxHPrate,6;
+  - Id: 75173
+    AegisName: Foil_Cinderwasp_Card
+    Name: Foil Cinderwasp Card
+    Original: Cinderwasp_Card
+    Type: Card
+    Buy: 19000
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bBaseAtk,24;
+      bonus3 bAutoSpell,"MG_FIREBOLT",5,120;
+  - Id: 75174
+    AegisName: Foil_Scorched_Ape_Card
+    Name: Foil Scorched Ape Card
+    Original: Scorched_Ape_Card
+    Type: Card
+    Buy: 19200
+    Weight: 10
+    Locations:
+      Left_Accessory: true
+      Right_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAgi,4;
+      bonus bDex,3;
+      bonus bAspdRate,6;
+  - Id: 75175
+    AegisName: Foil_Unfinished_Einherjar_Card
+    Name: Foil Unfinished Einherjar Card
+    Original: Unfinished_Einherjar_Card
+    Type: Card
+    Buy: 19400
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bBaseAtk,30;
+      bonus2 bAddRace,RC_Demon,24;
+      bonus2 bHPDrainRate,60,6;
+  - Id: 75176
+    AegisName: Foil_Soulcap_Card
+    Name: Foil Soulcap Card
+    Original: Soulcap_Card
+    Type: Card
+    Buy: 19200
+    Weight: 10
+    Locations:
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bResEff,Eff_Sleep,4800;
+      bonus2 bResEff,Eff_Stun,4800;
+      bonus bMaxSPrate,7;
+      bonus bInt,3;
+  - Id: 75177
+    AegisName: Foil_Kindlefly_Card
+    Name: Foil Kindlefly Card
+    Original: Kindlefly_Card
+    Type: Card
+    Buy: 19200
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHPrate,7;
+      bonus bAgi,4;
+      bonus2 bSubEle,Ele_Fire,12;
+  - Id: 75178
+    AegisName: Foil_Coal_Roach_Card
+    Name: Foil Coal Roach Card
+    Original: Coal_Roach_Card
+    Type: Card
+    Buy: 19400
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Fire,24;
+      bonus bFlee,12;
+      bonus bMaxHPrate,4;
+  - Id: 75179
+    AegisName: Foil_Blazeroot_Card
+    Name: Foil Blazeroot Card
+    Original: Blazeroot_Card
+    Type: Card
+    Buy: 19600
+    Weight: 10
+    Locations:
+      Left_Accessory: true
+      Right_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bInt,4;
+      bonus bMatkRate,8;
+      bonus5 bAutoSpell,"MG_FIREBALL",5,60,BF_MAGIC,1;
+  - Id: 75180
+    AegisName: Foil_Unfinished_Archer_Card
+    Name: Foil Unfinished Archer Card
+    Original: Unfinished_Archer_Card
+    Type: Card
+    Buy: 19600
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bLongAtkRate,12;
+      bonus bDex,4;
+      bonus bHit,12;
   # End of foil cards.
   # Elite cards: each regular card, with its bonuses about two fifths stronger, from elites (board #158).
   # Written by deploy/foils/build.py; their client entries are in tbl_custom in itemInfo_C.lua.
@@ -127058,6 +127404,168 @@ Body:
       bonus bStr,5;
       bonus bBaseAtk,28;
       bonus bAspdRate,5;
+  - Id: 85171
+    AegisName: Elite_Ember_Boar_Card
+    Name: Elite Ember Boar Card
+    Original: Ember_Boar_Card
+    Type: Card
+    Buy: 19000
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,9;
+      bonus2 bSubEle,Ele_Fire,21;
+      bonus bVit,5;
+  - Id: 85172
+    AegisName: Elite_Slagback_Beetle_Card
+    Name: Elite Slagback Beetle Card
+    Original: Slagback_Beetle_Card
+    Type: Card
+    Buy: 19200
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDef,6;
+      bonus bShortWeaponDamageReturn,21;
+      bonus bMaxHPrate,7;
+  - Id: 85173
+    AegisName: Elite_Cinderwasp_Card
+    Name: Elite Cinderwasp Card
+    Original: Cinderwasp_Card
+    Type: Card
+    Buy: 19000
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bBaseAtk,28;
+      bonus3 bAutoSpell,"MG_FIREBOLT",5,140;
+  - Id: 85174
+    AegisName: Elite_Scorched_Ape_Card
+    Name: Elite Scorched Ape Card
+    Original: Scorched_Ape_Card
+    Type: Card
+    Buy: 19200
+    Weight: 10
+    Locations:
+      Left_Accessory: true
+      Right_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,5;
+      bonus bDex,4;
+      bonus bAspdRate,7;
+  - Id: 85175
+    AegisName: Elite_Unfinished_Einherjar_Card
+    Name: Elite Unfinished Einherjar Card
+    Original: Unfinished_Einherjar_Card
+    Type: Card
+    Buy: 19400
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bBaseAtk,35;
+      bonus2 bAddRace,RC_Demon,28;
+      bonus2 bHPDrainRate,70,7;
+  - Id: 85176
+    AegisName: Elite_Soulcap_Card
+    Name: Elite Soulcap Card
+    Original: Soulcap_Card
+    Type: Card
+    Buy: 19200
+    Weight: 10
+    Locations:
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bResEff,Eff_Sleep,5600;
+      bonus2 bResEff,Eff_Stun,5600;
+      bonus bMaxSPrate,8;
+      bonus bInt,4;
+  - Id: 85177
+    AegisName: Elite_Kindlefly_Card
+    Name: Elite Kindlefly Card
+    Original: Kindlefly_Card
+    Type: Card
+    Buy: 19200
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,8;
+      bonus bAgi,5;
+      bonus2 bSubEle,Ele_Fire,14;
+  - Id: 85178
+    AegisName: Elite_Coal_Roach_Card
+    Name: Elite Coal Roach Card
+    Original: Coal_Roach_Card
+    Type: Card
+    Buy: 19400
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Fire,28;
+      bonus bFlee,14;
+      bonus bMaxHPrate,5;
+  - Id: 85179
+    AegisName: Elite_Blazeroot_Card
+    Name: Elite Blazeroot Card
+    Original: Blazeroot_Card
+    Type: Card
+    Buy: 19600
+    Weight: 10
+    Locations:
+      Left_Accessory: true
+      Right_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,5;
+      bonus bMatkRate,9;
+      bonus5 bAutoSpell,"MG_FIREBALL",5,70,BF_MAGIC,1;
+  - Id: 85180
+    AegisName: Elite_Unfinished_Archer_Card
+    Name: Elite Unfinished Archer Card
+    Original: Unfinished_Archer_Card
+    Type: Card
+    Buy: 19600
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bLongAtkRate,14;
+      bonus bDex,5;
+      bonus bHit,14;
   # End of elite cards.
   # Card albums: box items that open into a regular card (board #158). Written by deploy/album/books.py;
   # their client entries are in tbl_custom in itemInfo_C.lua.

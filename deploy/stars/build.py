@@ -45,7 +45,10 @@ PLACED = re.compile(r'^([\w@-]+),(\d+),(\d+)(?:,\d+)?\t(?:script|warp|warp2|dupl
 # Lutie's maps (npc/custom/christmas.txt), with where its warps from town land as each map's starting point.
 EVENT_MAPS = [('xm_fild01', 'Lutie Snowfield', (80, 248)), ('xm_toy01', 'Toy Factory F1', (205, 16)),
               ('xm_toy02', 'Toy Factory F2', (131, 130))]
-FIELDS = ('fild', 'shore', 'isle')                    # every other area is a dungeon floor, with two chests
+# The region of the act areas that a quest unlocks ($@A<act>Unlock), Emberfall's after Act 5, so that mastering an act
+# doesn't wait on them. It's stars.txt's last region name.
+UNLOCKED_REGION = 7
+FIELDS = ('fild', 'shore', 'isle', 'ember')           # every other area is a dungeon floor, with two chests
 # Bosses that a quest script spawns rather than a spawn line, by map.
 SCRIPT_BOSSES = {'a2_fild04': [31005]}                 # Old Sawtooth (act2_quests.txt)
 SPOTS = (4, 3)            # hiding spots for a map's first and second chest
@@ -70,8 +73,10 @@ def map_cells(name):
 
 
 def act_areas():
-    """[(map, name, act, waypoint)] for every act area but the camps, in the acts' order, then Lutie's (act 6)."""
-    areas = []
+    """[(map, name, region, waypoint)] for every act area but the camps, in the acts' order (the region is the act's),
+    then Lutie's (region 6), then the areas a quest unlocks (UNLOCKED_REGION). They come last so that adding one
+    doesn't move the chests' saved spots ($StarSpot, by map index) on the maps after it."""
+    areas, unlocked = [], []
     for act in range(1, 6):
         text = (ROOT / f'npc/custom/act{act}.txt').read_text(encoding='utf-8')
 
@@ -79,8 +84,14 @@ def act_areas():
             body = re.search(r'setarray \$@A%d%s,(.*?);' % (act, re.escape(name)), text, re.S)[1]
             return [v.strip().strip('"') for v in body.split(',')]
         waypoints = dict(zip(array('WaypointMaps$'), zip(map(int, array('WaypointX')), map(int, array('WaypointY')))))
-        areas += [(m, n, act, waypoints[m]) for m, n in zip(array('Maps$')[1:], array('Names$')[1:])]
-    return areas + [(m, n, 6, at) for m, n, at in EVENT_MAPS]
+        locked = set()
+        for start, quests in re.findall(r'setarray \$@A%dUnlock(?:\[(\d+)\])?,(.*?);' % act, text, re.S):
+            locked |= {int(start or 0) + i for i, q in enumerate(quests.split(',')) if int(q)}
+        for i, (m, n) in enumerate(zip(array('Maps$'), array('Names$'))):
+            if i:
+                (unlocked if i in locked else areas).append((m, n, act, waypoints[m]))
+    return (areas + [(m, n, 6, at) for m, n, at in EVENT_MAPS]
+            + [(m, n, UNLOCKED_REGION, at) for m, n, _, at in unlocked])
 
 
 def pick_spots(grid, start, avoid, count, far, gap, rng, taken):

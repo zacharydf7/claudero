@@ -150,6 +150,13 @@ Body:
     Targets:
       - Mob: A1_CRYPT_WARDEN
         Count: 1
+  - Id: 91018
+    Title: The Falling Star
+    Targets:
+      - Mob: A1_EMBER_BOAR
+        Count: 15
+      - Mob: A1_UNFINISHED_EINHERJAR
+        Count: 15
   # Act 2's side quests (npc/custom/act2_side.txt).
   - Id: 92001
     Title: The Silted Well

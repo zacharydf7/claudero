@@ -469,8 +469,9 @@ export function createApp(options: AppOptions): Hono<Env> {
     .filter((id) => journal.bestiary.monsters.some((m) => m.id === id));
 
   // The Journal's tabs, each narrowed to one act if `act` names one of its filters: 0 is the bestiary's monsters
-  // outside the acts or the album's Christmas set, 6 the Map Stars of Lutie. `show` picks which Map Stars maps show,
-  // and in what order, and `area` one area of the act for the Bestiary, or one group of the monsters outside the acts.
+  // outside the acts or the album's Christmas set, 6 and 7 the Map Stars of Lutie and Emberfall. `show` picks which
+  // Map Stars maps show, and in what order, and `area` one area of the act for the Bestiary, or one group of the
+  // monsters outside the acts.
   // `card` (by default the address's) is the album card the binder opens on (#137). A refused album request shows the
   // Album tab with its `error`.
   const showJournal = async (c: Context<Env>, error: string | null = null,
@@ -478,7 +479,7 @@ export function createApp(options: AppOptions): Hono<Env> {
     const { accountId } = me(c);
     const tab = error ? "album" : JOURNAL_TABS.find((t) => t === c.req.query("tab")) ?? "bestiary";
     const act = Number(c.req.query("act") ?? "-1");
-    const acts = tab === "stars" ? [1, 2, 3, 4, 5, 6] : [0, 1, 2, 3, 4, 5];
+    const acts = tab === "stars" ? [1, 2, 3, 4, 5, 6, 7] : [0, 1, 2, 3, 4, 5];
     const [record, streaks, album, log, pins] = await Promise.all([store.accountJournal(accountId),
       store.accountStreaks(accountId), tab === "album" ? loadAlbum(accountId, error) : undefined,
       tab === "bestiary" ? store.bestiaryLog(accountId) : [], tab === "bestiary" ? listedPins(accountId) : []]);

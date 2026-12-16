@@ -410,6 +410,28 @@
      ],
      "items": [],
      "counters": []
+    },
+    {
+     "id": 91018,
+     "title": "The Falling Star",
+     "kind": "side",
+     "daily": false,
+     "giver": "Scout Ylva",
+     "place": "Hunter's Rest",
+     "area": "Emberfall Road",
+     "description": "A burning piece of the Valkyrie Queen's forge fell into the Greenwood's north-west corner, and the woods there burn without burning out. Go through the scorched trail at the top of Greenwood Road, defeat 15 Ember Boars and 15 Unfinished Einherjar on Emberfall Road, then return to Scout Ylva in Hunter's Rest.",
+     "targets": [
+      {
+       "count": 15,
+       "mob": 31487
+      },
+      {
+       "count": 15,
+       "mob": 31491
+      }
+     ],
+     "items": [],
+     "counters": []
     }
    ],
    "respawns": [

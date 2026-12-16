@@ -94,6 +94,13 @@ QuestInfoList[91017] = {
 	},
 	Summary = "Moonlit Hollows F3"
 }
+QuestInfoList[91018] = {
+	Title = "The Falling Star",
+	Description = {
+		"A burning piece of the Valkyrie Queen's forge fell into the Greenwood's north-west corner, and the woods there burn without burning out. Go through the scorched trail at the top of Greenwood Road, defeat 15 Ember Boars and 15 Unfinished Einherjar on Emberfall Road, then return to Scout Ylva in Hunter's Rest."
+	},
+	Summary = "Emberfall Road"
+}
 QuestInfoList[91009] = {
 	Title = "The Stolen Stash",
 	Description = {

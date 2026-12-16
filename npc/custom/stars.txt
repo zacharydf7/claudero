@@ -36,7 +36,7 @@ OnInit:
 	for (.@i = 0; .@i < getarraysize($@StarMaps$); .@i++)
 		setd "$@StarAt_" + $@StarMaps$[.@i], .@i + 1;
 	setarray $@StarStar$, "Hunter", "Elite Slayer", "Explorer", "Bestiary", "Conqueror";
-	setarray $@StarRegionName$[1], "Act 1", "Act 2", "Act 3", "Act 4", "Act 5", "Lutie";
+	setarray $@StarRegionName$[1], "Act 1", "Act 2", "Act 3", "Act 4", "Act 5", "Lutie", "Emberfall";
 	$@StarElites = 10;		// elite kills for the Elite Slayer star
 	$@StarBestiary = 50;	// bestiary kills of each monster for the Bestiary star
 	$@StarPaid = 1 << 5;	// in #StarGot_<map>, past the stars' bits: the map's mastery has paid out
@@ -515,7 +515,8 @@ S_Loot:
 	.@level = getmonsterinfo(.@mobs[rand(getarraysize(.@mobs))], MOB_LV);
 	if (.@tier == 1)
 		getitem (.@level < 30 ? 60010 : 60011), 3;	// Health Potions
-	// The act's Tempering Stone (refiner.txt's .Stones; none for Lutie's maps, past Act 5) and Shard Dust.
+	// The act's Tempering Stone (refiner.txt's .Stones; none for Lutie's or Emberfall's maps, past Act 5) and Shard
+	// Dust.
 	.@stone = getelementofarray(getvariableofnpc(.Stones, "Refiner#camp"), $@StarRegion[.@i] - 1);
 	setarray .@stones, 0, rand(2), 1, 2;
 	setarray .@dust, 0, rand(5, 10), rand(10, 20), rand(20, 40);

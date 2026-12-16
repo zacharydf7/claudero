@@ -1877,4 +1877,6 @@ tou_ring.rsw#bgm\\103.mp3#
 a2_caravan.rsw#bgm\\37.mp3#
 a3_temple.rsw#bgm\\151.mp3#
 a5_abbey.rsw#bgm\\28.mp3#
+a1_ember01.rsw#bgm\\159.mp3#
+a1_ember02.rsw#bgm\\159.mp3#
 // --- End of custom maps ---

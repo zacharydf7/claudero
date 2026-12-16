@@ -456,6 +456,25 @@ to the next, so a new player always knows where to go and never has to look up a
   in the crypt and the court: the Tomb Seal from the Tomb Hoppers, the Puppeteer's Strings from the Funeral Puppets, the
   Foxfur Wrap from the Moon Foxes, the Deadeye's Longbow from the Deadeye Warden, the Moon Hermit's Staff from the Moon
   Hermit and the Warden's Shroud from the Crypt Warden.
+- Emberfall (#164) is the pilot of a world that changes after Act 5: rather than more acts, the acts players already
+  know change, with new monsters, quests and secrets for levels 95 to 99. When the Valkyrie Queen falls, a burning
+  piece of her Einherjar Forge comes down in the Greenwood. Emberfall Road (levels 95 to 97) and Emberfall Hollow (96
+  to 99) are Greenwood Road and Spore Hollow where it burned, with ember-red light and the volcano's music, and they
+  are Act 1's areas like the rest, with waypoints, Map Stars and the Bestiary's Devoted and Exalted. A scorched trail in
+  Greenwood Road's north-west corner leads in, and the way back stands on the same spot of the burned copy. Only
+  characters who have beaten the Valkyrie Queen get through or travel there by waypoint (F_ActLocked in acts.txt, from
+  $@A1Unlock), and everyone else is turned back by the heat. Scout Ylva, a Skyreach scout camped on the road south out
+  of Hunter's Rest, tells everyone where the smoke rises and sends those who have beaten the Queen in (The Falling
+  Star: 15 Ember Boars and 15 Unfinished Einherjar). The road has forged versions of Greenwood Road's beasts (Ember
+  Boars, Slagback Beetles, Cinderwasps and Scorched Apes) and the Unfinished Einherjar who fell with the forge; the
+  hollow has Soulcaps, Kindleflies, Coal Roaches, rooted Blazeroots that cast Fire Ball and Unfinished Archers. Fire
+  mixes with Earth and Ghost, so no one weapon element answers everything. Each has a card; the chase cards are the
+  Slagback Beetle's and the Unfinished Einherjar's on the road and the Blazeroot's in the hollow, and each map has a
+  three-card set. They drop Smoldering Hide, Slag Chitin, Soulfire Spores, Kindled Wings and Blazeroot Fiber, and all
+  of them Forge Heartcoal, the Einherjar most often. Map Stars gives Emberfall a region of its own after Lutie, so
+  mastering Act 1 never waits on it; @act 1 does count its waypoints, monsters and The Falling Star, so Act 1 shows
+  what's left for after Act 5. Rare monsters, bosses, uniques, side quests and a hidden crater come next, then the
+  Camp Cook's Emberfall dishes, a Hatter look and the Bestiary's unfound monsters.
 - Every act map is a clone of an official map with its own name, monsters and NPCs, so official content stays where
   it was and can be replaced piece by piece. deploy/maps.py builds the clones on the server and in the client.
 - Each area shows its name and recommended power when a player walks in.
@@ -1392,7 +1411,8 @@ in depth; a few starting points:
   elites), Explorer (open each of its chests once), Bestiary (50 bestiary kills of each of its monsters) and Conqueror
   (each of its bosses once). Each star raises every drop on its map by 4%, cards included (Conqueror 8%), and mastering
   the map adds 10% more. Mastering a map gives 1,000 Legacy XP (2,000 with a boss), and mastering every map of an act
-  gives 5,000 and another 2% on all of them. A hunting streak adds 1% to a map's drops for every 50 kills there, up to
+  gives 5,000 and another 2% on all of them (Emberfall's maps are a region of their own, not Act 1's). A hunting
+  streak adds 1% to a map's drops for every 50 kills there, up to
   15% (25% where the account is Devoted). A character keeps a streak on up to five maps at once, each for an hour after
   its last kill there (#102), so hunting elsewhere while a boss respawns doesn't lose it; the hour doesn't run while the
   character is logged out (#109). Each field hides one treasure

@@ -23645,3 +23645,405 @@ Body:
     Name: Bakonawa
     Level: 1
     Hp: 1
+  # Emberfall (npc/custom/act1.txt): Greenwood Road and Spore Hollow burned by a piece of the
+  # Einherjar Forge, for characters who have beaten Act 5.
+  - Id: 31487
+    AegisName: A1_EMBER_BOAR
+    Name: Ember Boar
+    Level: 95
+    Hp: 84000
+    BaseExp: 76000
+    JobExp: 49400
+    Attack: 2300
+    Attack2: 2900
+    Defense: 65
+    MagicDefense: 25
+    Str: 120
+    Agi: 80
+    Vit: 115
+    Int: 30
+    Dex: 115
+    Luk: 40
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Brute
+    Element: Fire
+    ElementLevel: 2
+    WalkSpeed: 160
+    AttackDelay: 1960
+    AttackMotion: 960
+    ClientAttackMotion: 192
+    DamageMotion: 384
+    Ai: 13
+    Drops:
+      - Item: Smoldering_Hide
+        Rate: 3000
+      - Item: Slag_Chitin
+        Rate: 800
+      - Item: Forge_Heartcoal
+        Rate: 300
+      - Item: Ember_Boar_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31488
+    AegisName: A1_SLAGBACK_BEETLE
+    Name: Slagback Beetle
+    Level: 96
+    Hp: 100000
+    BaseExp: 90000
+    JobExp: 58500
+    Attack: 2200
+    Attack2: 2800
+    Defense: 75
+    MagicDefense: 35
+    Str: 115
+    Agi: 60
+    Vit: 140
+    Int: 20
+    Dex: 110
+    Luk: 30
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Insect
+    Element: Earth
+    ElementLevel: 3
+    WalkSpeed: 220
+    AttackDelay: 1528
+    AttackMotion: 528
+    ClientAttackMotion: 336
+    DamageMotion: 288
+    Ai: 04
+    Drops:
+      - Item: Slag_Chitin
+        Rate: 3000
+      - Item: Smoldering_Hide
+        Rate: 800
+      - Item: Forge_Heartcoal
+        Rate: 300
+      - Item: Slagback_Beetle_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31489
+    AegisName: A1_CINDERWASP
+    Name: Cinderwasp
+    Level: 95
+    Hp: 68000
+    BaseExp: 61000
+    JobExp: 39650
+    Attack: 2450
+    Attack2: 3050
+    Defense: 35
+    MagicDefense: 20
+    Str: 110
+    Agi: 120
+    Vit: 80
+    Int: 30
+    Dex: 130
+    Luk: 50
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Insect
+    Element: Fire
+    ElementLevel: 2
+    WalkSpeed: 140
+    AttackDelay: 1292
+    AttackMotion: 792
+    ClientAttackMotion: 648
+    DamageMotion: 216
+    Ai: 13
+    Drops:
+      - Item: Slag_Chitin
+        Rate: 3000
+      - Item: Smoldering_Hide
+        Rate: 800
+      - Item: Forge_Heartcoal
+        Rate: 300
+      - Item: Cinderwasp_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31490
+    AegisName: A1_SCORCHED_APE
+    Name: Scorched Ape
+    Level: 96
+    Hp: 86000
+    BaseExp: 77000
+    JobExp: 50050
+    Attack: 2400
+    Attack2: 3050
+    Defense: 50
+    MagicDefense: 25
+    Str: 125
+    Agi: 110
+    Vit: 95
+    Int: 25
+    Dex: 120
+    Luk: 60
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Brute
+    Element: Fire
+    ElementLevel: 1
+    WalkSpeed: 160
+    AttackDelay: 1054
+    AttackMotion: 54
+    ClientAttackMotion: 360
+    DamageMotion: 384
+    Ai: 07
+    Drops:
+      - Item: Smoldering_Hide
+        Rate: 3000
+      - Item: Slag_Chitin
+        Rate: 800
+      - Item: Forge_Heartcoal
+        Rate: 300
+      - Item: Scorched_Ape_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31491
+    AegisName: A1_UNFINISHED_EINHERJAR
+    Name: Unfinished Einherjar
+    Level: 97
+    Hp: 96000
+    BaseExp: 87000
+    JobExp: 56550
+    Attack: 2600
+    Attack2: 3300
+    Defense: 70
+    MagicDefense: 30
+    Str: 130
+    Agi: 95
+    Vit: 110
+    Int: 50
+    Dex: 130
+    Luk: 60
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demon
+    Element: Ghost
+    ElementLevel: 2
+    WalkSpeed: 170
+    AttackDelay: 1000
+    AttackMotion: 384
+    ClientAttackMotion: 288
+    DamageMotion: 288
+    Ai: 09
+    Drops:
+      - Item: Forge_Heartcoal
+        Rate: 1000
+      - Item: Smoldering_Hide
+        Rate: 800
+      - Item: Slag_Chitin
+        Rate: 800
+      - Item: Unfinished_Einherjar_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31492
+    AegisName: A1_SOULCAP
+    Name: Soulcap
+    Level: 96
+    Hp: 80000
+    BaseExp: 72000
+    JobExp: 46800
+    Attack: 2250
+    Attack2: 2850
+    Defense: 55
+    MagicDefense: 45
+    Str: 105
+    Agi: 70
+    Vit: 110
+    Int: 70
+    Dex: 115
+    Luk: 40
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Plant
+    Element: Fire
+    ElementLevel: 1
+    WalkSpeed: 200
+    AttackDelay: 1872
+    AttackMotion: 672
+    ClientAttackMotion: 576
+    DamageMotion: 288
+    Ai: 01
+    Drops:
+      - Item: Soulfire_Spore
+        Rate: 3000
+      - Item: Blazeroot_Fiber
+        Rate: 800
+      - Item: Forge_Heartcoal
+        Rate: 300
+      - Item: Soulcap_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31493
+    AegisName: A1_KINDLEFLY
+    Name: Kindlefly
+    Level: 96
+    Hp: 66000
+    BaseExp: 60000
+    JobExp: 39000
+    Attack: 2400
+    Attack2: 3000
+    Defense: 30
+    MagicDefense: 25
+    Str: 110
+    Agi: 135
+    Vit: 75
+    Int: 40
+    Dex: 135
+    Luk: 60
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Insect
+    Element: Fire
+    ElementLevel: 2
+    WalkSpeed: 140
+    AttackDelay: 1076
+    AttackMotion: 576
+    ClientAttackMotion: 288
+    DamageMotion: 480
+    Ai: 13
+    Drops:
+      - Item: Kindled_Wing
+        Rate: 3000
+      - Item: Soulfire_Spore
+        Rate: 800
+      - Item: Forge_Heartcoal
+        Rate: 300
+      - Item: Kindlefly_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31494
+    AegisName: A1_COAL_ROACH
+    Name: Coal Roach
+    Level: 97
+    Hp: 96000
+    BaseExp: 86000
+    JobExp: 55900
+    Attack: 2350
+    Attack2: 2950
+    Defense: 75
+    MagicDefense: 30
+    Str: 120
+    Agi: 100
+    Vit: 120
+    Int: 20
+    Dex: 120
+    Luk: 40
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Insect
+    Element: Earth
+    ElementLevel: 2
+    WalkSpeed: 150
+    AttackDelay: 988
+    AttackMotion: 288
+    ClientAttackMotion: 720
+    DamageMotion: 768
+    Ai: 07
+    Drops:
+      - Item: Blazeroot_Fiber
+        Rate: 3000
+      - Item: Kindled_Wing
+        Rate: 800
+      - Item: Forge_Heartcoal
+        Rate: 300
+      - Item: Coal_Roach_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31495
+    AegisName: A1_BLAZEROOT
+    Name: Blazeroot
+    Level: 98
+    Hp: 100000
+    BaseExp: 90000
+    JobExp: 58500
+    Attack: 2500
+    Attack2: 3150
+    Defense: 60
+    MagicDefense: 60
+    Str: 110
+    Agi: 50
+    Vit: 120
+    Int: 110
+    Dex: 140
+    Luk: 40
+    AttackRange: 9
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Plant
+    Element: Fire
+    ElementLevel: 3
+    WalkSpeed: 1000
+    AttackDelay: 1308
+    AttackMotion: 1008
+    ClientAttackMotion: 480
+    DamageMotion: 480
+    Ai: 10
+    Drops:
+      - Item: Blazeroot_Fiber
+        Rate: 3000
+      - Item: Soulfire_Spore
+        Rate: 800
+      - Item: Forge_Heartcoal
+        Rate: 300
+      - Item: Blazeroot_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31496
+    AegisName: A1_UNFINISHED_ARCHER
+    Name: Unfinished Archer
+    Level: 98
+    Hp: 78000
+    BaseExp: 71000
+    JobExp: 46150
+    Attack: 2550
+    Attack2: 3200
+    Defense: 45
+    MagicDefense: 35
+    Str: 100
+    Agi: 120
+    Vit: 90
+    Int: 50
+    Dex: 160
+    Luk: 60
+    AttackRange: 12
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demon
+    Element: Ghost
+    ElementLevel: 2
+    WalkSpeed: 180
+    AttackDelay: 1000
+    AttackMotion: 384
+    ClientAttackMotion: 288
+    DamageMotion: 288
+    Ai: 09
+    Drops:
+      - Item: Forge_Heartcoal
+        Rate: 1000
+      - Item: Kindled_Wing
+        Rate: 800
+      - Item: Soulfire_Spore
+        Rate: 800
+      - Item: Unfinished_Archer_Card
+        Rate: 1
+        StealProtected: true

@@ -8,6 +8,12 @@
 //= Rotwood Den is a cave passage from Spore Hollow to Wolfrun Hills, Greenwood Road's south edge leads into the
 //= Haunted Woods, the camp's north gate into Spore Hollow, and the camp's cave into the Moonlit Hollows once a player
 //= has found them.
+//=
+//= Emberfall, for characters who have beaten Act 5 (the Valkyrie Queen, quest 90404): when the Queen fell, a burning
+//= piece of her Einherjar Forge came down in the Greenwood. Emberfall Road and Emberfall Hollow are Greenwood Road and
+//= Spore Hollow where it burned, with forged versions of their monsters and the unfinished Einherjar who fell with
+//= it. A scorched trail in Greenwood Road's north-west corner leads in, and Scout Ylva in Hunter's Rest
+//= (act1_side.txt) sends players there.
 //============================================================
 
 a1_camp	mapflag	town
@@ -25,6 +31,8 @@ a1_dun01	mapflag	loadevent
 a1_dun02	mapflag	loadevent
 a1_dun03	mapflag	loadevent
 a1_dun04	mapflag	loadevent
+a1_ember01	mapflag	loadevent
+a1_ember02	mapflag	loadevent
 
 //===== Warps ================================================
 // Each warp sits where the original map's own warp was, with the same size, so every exit the minimaps mark leads
@@ -75,6 +83,24 @@ OnTouch:
 	end;
 }
 a1_dun01,17,35,0	warp	a1_dun01_camp	1,1,a1_camp,40,131
+
+// Emberfall: the scorched trail in Greenwood Road's north-west corner and the way back stand on the same spot of the
+// two copies of the map, so walking through feels like stepping into the same woods, burned. Only characters who have
+// beaten the Valkyrie Queen get through (F_ActLocked in acts.txt). Emberfall Road leads on to Emberfall Hollow by the
+// same exit as Greenwood Road to Spore Hollow; the copies' other exits stay closed until Emberfall spreads further.
+a1_fild01,49,352,0	script	Scorched Trail	WARPNPC,1,1,{
+OnTouch:
+	if (callfunc("F_ActLocked", 1, inarray($@A1Maps$, "a1_ember01"))) {
+		dispbottom "Smoke pours out of the trees here, and the heat drives you back. Only those who have stood " +
+			"at the top of the world could walk into that.";
+		end;
+	}
+	warp "a1_ember01", 49, 348;
+	end;
+}
+a1_ember01,49,352,0	warp	a1_ember01_fild01	1,1,a1_fild01,49,348
+a1_ember01,262,91,0	warp	a1_ember01_ember02	2,4,a1_ember02,373,201
+a1_ember02,379,201,0	warp	a1_ember02_ember01	2,6,a1_ember01,256,91
 
 //===== Spawns ===============================================
 
@@ -224,6 +250,26 @@ a1_dun04,0,0	monster	Masked Dancer	31168,12
 a1_dun04,0,0	monster	Lady's Sworn	31169,12
 a1_dun04,55,247,15,7	boss_monster	Moonlit Lady	31001,1,600000,300000
 
+// Emberfall Road (95-97): Greenwood Road's beasts, forged by the fallen fire, and the unfinished Einherjar who fell
+// with it (db/import/mob_db.yml). Ember Boars and Cinderwasps attack on sight and come to their own kind's aid;
+// Slagback Beetles turn on whoever comes close; Scorched Apes pick up loot, help their kind and throw Fire Bolts; and
+// the Unfinished Einherjar hunt anyone they see.
+a1_ember01,0,0	monster	Ember Boar	31487,30
+a1_ember01,0,0	monster	Slagback Beetle	31488,20
+a1_ember01,0,0	monster	Cinderwasp	31489,25
+a1_ember01,0,0	monster	Scorched Ape	31490,20
+a1_ember01,0,0	monster	Unfinished Einherjar	31491,15
+
+// Emberfall Hollow (96-99): Spore Hollow's growths and swarms, kindled by soul-fire, and the Einherjar archers.
+// Soulcaps put their prey to sleep; Kindleflies attack on sight, blind and help their kind; Coal Roaches pick up loot
+// and help their kind; Blazeroots stay rooted, casting Fire Ball and silencing whoever comes close; and the
+// Unfinished Archers shoot from range.
+a1_ember02,0,0	monster	Soulcap	31492,30
+a1_ember02,0,0	monster	Kindlefly	31493,25
+a1_ember02,0,0	monster	Coal Roach	31494,20
+a1_ember02,0,0	monster	Blazeroot	31495,12
+a1_ember02,0,0	monster	Unfinished Archer	31496,15
+
 //===== Areas ================================================
 // Act 1's areas and waypoints, for the area banners and waypoints in acts.txt.
 
@@ -232,18 +278,22 @@ a1_dun04,55,247,15,7	boss_monster	Moonlit Lady	31001,1,600000,300000
 
 OnInit:
 	setarray $@A1Maps$, "a1_camp", "a1_fild01", "a1_fild02", "a1_den", "a1_fild03", "a1_fild04", "a1_dun01", "a1_dun02",
-		"a1_dun03", "a1_dun04";
+		"a1_dun03", "a1_dun04", "a1_ember01", "a1_ember02";
 	setarray $@A1Names$, "Hunter's Rest", "Greenwood Road", "Spore Hollow", "Rotwood Den", "Wolfrun Hills",
-		"Haunted Woods", "Moonlit Hollows F1", "Moonlit Hollows F2", "Moonlit Hollows F3", "Moonlit Hollows F4";
+		"Haunted Woods", "Moonlit Hollows F1", "Moonlit Hollows F2", "Moonlit Hollows F3", "Moonlit Hollows F4",
+		"Emberfall Road", "Emberfall Hollow";
 	// 0 for the camp, which has no monsters.
-	setarray $@A1MinLevel, 0, 1, 12, 15, 18, 18, 16, 28, 28, 32;
-	setarray $@A1MaxLevel, 0, 12, 19, 20, 24, 28, 24, 29, 32, 36;
+	setarray $@A1MinLevel, 0, 1, 12, 15, 18, 18, 16, 28, 28, 32, 95, 96;
+	setarray $@A1MaxLevel, 0, 12, 19, 20, 24, 28, 24, 29, 32, 36, 97, 99;
+	// The quest a character must have finished to travel to an area, 0 for none (F_ActLocked in acts.txt): Emberfall
+	// opens with the Valkyrie Queen's.
+	setarray $@A1Unlock[10], 90404, 90404;
 	// Waypoints, one on every map, in the order of their bits in #A1Waypoints (new ones go at the end, so accounts
 	// keep the ones they found): the map and where travel lands, next to its stone.
 	setarray $@A1WaypointMaps$, "a1_camp", "a1_fild02", "a1_fild03", "a1_fild04", "a1_dun02", "a1_fild01", "a1_den",
-		"a1_dun01", "a1_dun03", "a1_dun04";
-	setarray $@A1WaypointX, 66, 375, 90, 22, 214, 28, 36, 44, 281, 160;
-	setarray $@A1WaypointY, 129, 201, 371, 202, 195, 70, 162, 19, 19, 38;
+		"a1_dun01", "a1_dun03", "a1_dun04", "a1_ember01", "a1_ember02";
+	setarray $@A1WaypointX, 66, 375, 90, 22, 214, 28, 36, 44, 281, 160, 53, 375;
+	setarray $@A1WaypointY, 129, 201, 371, 202, 195, 70, 162, 19, 19, 38, 347, 201;
 	end;
 
 // The camp's cave opens once the account has been in the Moonlit Hollows.
@@ -286,6 +336,8 @@ a1_den,36,165,4	duplicate(Waypoint)	Waypoint#6	1_JOURNEY_STONE_D,3,3
 a1_dun01,44,22,4	duplicate(Waypoint)	Waypoint#7	1_JOURNEY_STONE_D,3,3
 a1_dun03,281,22,4	duplicate(Waypoint)	Waypoint#8	1_JOURNEY_STONE_D,3,3
 a1_dun04,160,41,4	duplicate(Waypoint)	Waypoint#9	1_JOURNEY_STONE_D,3,3
+a1_ember01,53,350,4	duplicate(Waypoint)	Waypoint#10	1_JOURNEY_STONE_F,3,3
+a1_ember02,375,204,4	duplicate(Waypoint)	Waypoint#11	1_JOURNEY_STONE_F,3,3
 
 //===== Prontera =============================================
 

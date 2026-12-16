@@ -126,7 +126,7 @@ const tick = () => countdowns.forEach(el => {
 tick();
 setInterval(tick, 1000);`;
 
-export const REGION_NAMES = ["", "Act 1", "Act 2", "Act 3", "Act 4", "Act 5", "Lutie"];
+export const REGION_NAMES = ["", "Act 1", "Act 2", "Act 3", "Act 4", "Act 5", "Lutie", "Emberfall"];
 
 export const JOURNAL_TABS = ["bestiary", "stars", "album"] as const;
 export type JournalTab = (typeof JOURNAL_TABS)[number];
@@ -221,10 +221,10 @@ function devotedBadge(level: number | undefined) {
     : level === 1 ? html`<span class="badge">Devoted</span>` : "";
 }
 
-/** The filter links: every act, then the extra choice the tab has. */
-function filters(view: JournalView, extra: [number, string]) {
+/** The filter links: every act, then the extra choices the tab has. */
+function filters(view: JournalView, ...extra: [number, string][]) {
   const choices: [number | null, string][] = [[null, "All"], [1, "Act 1"], [2, "Act 2"], [3, "Act 3"], [4, "Act 4"],
-    [5, "Act 5"], extra];
+    [5, "Act 5"], ...extra];
   return html`<nav class="journal-filters" aria-label="Act">${choices.map(([act, label]) => html`<a
     href="${journalHref({ ...view, act, area: null })}"${act === view.act
       ? raw(' class="here" aria-current="page"') : ""}>${label
@@ -663,10 +663,11 @@ function closeness(stars: ReturnType<typeof mapStars>["stars"]) {
 }
 
 function starsTab(data: Stars, record: JournalRecord, view: JournalView) {
-  const regions = [1, 2, 3, 4, 5, 6].filter((region) => view.act === null || region === view.act);
+  const regions = REGION_NAMES.map((_, region) => region).slice(1)
+    .filter((region) => view.act === null || region === view.act);
   const entries = data.maps.filter((map) => regions.includes(map.region))
     .map((map) => ({ map, ...mapStars(data, map, record.stars.get(map.map), record.kills, false) }));
-  const nav = html`${filters(view, [6, "Lutie"])}
+  const nav = html`${filters(view, [6, "Lutie"], [7, "Emberfall"])}
     <nav class="journal-filters" aria-label="Show">${JOURNAL_SHOWS.map(({ show, label }) => html`<a
       href="${journalHref({ ...view, show })}"${show === view.show ? raw(' class="here" aria-current="page"') : ""}>${
       label}</a>`)}</nav>`;

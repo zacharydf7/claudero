@@ -871,6 +871,22 @@ Haunted Woods' cards were already at this level and didn't change. The other act
 | Einherjar Sorceress (chase) | Einherjar Forge | Footgear | MATK +7%; Jupitel Thunder damage +25%; INT +3 |
 | Einherjar Warlord | Einherjar Forge | Weapon | Damage against Demi-Human monsters +15%; Damage against large monsters +10%; STR +3; ATK +20; ASPD +3% |
 
+Emberfall, Act 1's areas for characters who have beaten Act 5, has cards at the end of Act 5's level, made to the
+rules above:
+
+| Card | Map | Slot | Bonuses |
+|---|---|---|---|
+| Ember Boar | Emberfall Road | Armor | Max HP +7%; Damage taken from Fire attacks -15%; VIT +3 |
+| Slagback Beetle (chase) | Emberfall Road | Shield | DEF +4; Reflects 15% of melee physical damage taken; Max HP +5% |
+| Cinderwasp | Emberfall Road | Weapon | ATK +20; Attacks have a 10% chance to cast Fire Bolt level 5 on the target |
+| Scorched Ape | Emberfall Road | Accessory | AGI +3; DEX +2; ASPD +5% |
+| Unfinished Einherjar (chase) | Emberfall Road | Weapon | ATK +25; Damage against Demon monsters +20%; Attacks have a 5% chance to turn 5% of the damage dealt into HP |
+| Soulcap | Emberfall Hollow | Headgear | Resistance to Sleep and Stun +40%; Max SP +6%; INT +2 |
+| Kindlefly | Emberfall Hollow | Footgear | Max HP +6%; AGI +3; Damage taken from Fire attacks -10% |
+| Coal Roach | Emberfall Hollow | Garment | Damage taken from Fire attacks -20%; FLEE +10; Max HP +3% |
+| Blazeroot (chase) | Emberfall Hollow | Accessory | INT +3; MATK +7%; Magic attacks have a 5% chance to cast Fire Ball level 5 on the target |
+| Unfinished Archer | Emberfall Hollow | Weapon | Ranged physical damage +10%; DEX +3; HIT +10 |
+
 The endgame's guardians (ENDGAME.md) drop cards of their own, a step above the act bosses' cards:
 
 | Card | Source | Slot | Bonuses |
@@ -923,6 +939,8 @@ cards and the bonus.
 | Roostbound | Wyrm's Roost | Roost Drake, Venom Wyrm, Roost Wyrmling | Damage taken from Dragon monsters -10%, Max HP +5%, damage against Dragon monsters +10% |
 | Allfather's Guard | Allfather's Temple | Einherjar Thrall, Shieldmaiden, Storm Spirit | Damage taken from Demon monsters -10%, Max HP +5%, damage against Angel monsters +10% |
 | Forgeborn | Einherjar Forge | Einherjar Knight, Einherjar Assassin, Einherjar Smith | Max HP +5%, ATK +3%, DEF +2 |
+| Forged | Emberfall Road | Ember Boar, Slagback Beetle, Scorched Ape | Max HP +6%, damage taken from Fire attacks -10%, damage against Demon monsters +10% |
+| Soulfire | Emberfall Hollow | Soulcap, Kindlefly, Coal Roach | Max HP +5%, Max SP +5%, damage taken from Fire attacks -10% |
 
 ## Next
 

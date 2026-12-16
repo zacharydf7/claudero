@@ -385,3 +385,5 @@ tou_ring
 a2_caravan
 a3_temple
 a5_abbey
+a1_ember01
+a1_ember02

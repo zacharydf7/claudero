@@ -1345,3 +1345,23 @@ Body:
     Sprite: DARK_PRIEST
   - Mob: VEN_ABBEY_SPIRIT_FIRST
     Sprite: DARK_PRIEST
+  - Mob: A1_EMBER_BOAR
+    Sprite: SAVAGE
+  - Mob: A1_SLAGBACK_BEETLE
+    Sprite: HORN
+  - Mob: A1_CINDERWASP
+    Sprite: HORNET
+  - Mob: A1_SCORCHED_APE
+    Sprite: YOYO
+  - Mob: A1_UNFINISHED_EINHERJAR
+    Sprite: SEYREN
+  - Mob: A1_SOULCAP
+    Sprite: SPORE
+  - Mob: A1_KINDLEFLY
+    Sprite: HUNTER_FLY
+  - Mob: A1_COAL_ROACH
+    Sprite: THIEF_BUG__
+  - Mob: A1_BLAZEROOT
+    Sprite: GEOGRAPHER
+  - Mob: A1_UNFINISHED_ARCHER
+    Sprite: SHECIL
