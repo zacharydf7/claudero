@@ -11,7 +11,8 @@ palette of COLORS colors, plus color 0, the transparent one.
 The .act has the client's five monster actions (idle, walk, attack, hurt, die), each facing the eight directions
 from south going clockwise: south, southwest, west, northwest, north, northeast, east, southeast. The east-facing
 ones mirror the west-facing pictures. The attack marks the .json's hit frame, when the client shows the damage, and
-plays its sound on the next frame; the hurt and die sounds play on their second frame, as official sprites' do.
+plays its sound on the next frame; the hurt and die sounds play on their second frame, as official sprites' do. A
+.json that gives a move sound plays it on the walk's step frame, as a Poring's hop does.
 """
 import json
 import math
@@ -155,14 +156,22 @@ def pack(drawn, palette, feet):
     return images, placed
 
 
+def picture_count(action):
+    """How many pictures render.py drew of the action: one for each of its motion's frames or, with no motion, one for
+    each entry of its lists of moves."""
+    if 'motion' in action:
+        return len(action['frames'])
+    return len(next(action[move] for move in ('lean', 'stretch', 'lift', 'reach') if move in action))
+
+
 def animation(monster, placed):
     """The .act's actions, event names and delays, from where each picture is placed: {(action name, side, frame
     index): (image index, x, y, width, height)}."""
     sounds = monster['sounds']
-    events = ['atk', sounds['attack'], sounds['hurt'], sounds['die']]
+    events = ['atk', sounds['attack'], sounds['hurt'], sounds['die']] + ([sounds['move']] if 'move' in sounds else [])
     actions, delays = [], []
     for action in monster['actions']:
-        count = len(action['frames'])
+        count = picture_count(action)
         frame_events = [-1] * count
         if action['name'] == 'attack':
             frame_events[action['hit']] = 0
@@ -170,6 +179,8 @@ def animation(monster, placed):
                 frame_events[action['hit'] + 1] = 1
         elif action['name'] in ('hurt', 'die'):
             frame_events[min(1, count - 1)] = 2 if action['name'] == 'hurt' else 3
+        elif action['name'] == 'walk' and 'move' in sounds:
+            frame_events[action['step']] = 4
         for side, mirrored in DIRECTIONS:
             frames = []
             for index in range(count):
@@ -191,7 +202,7 @@ def main(definition, render_folder, out):
     drawn = {}
     for action in monster['actions']:
         for side, _mirrored in DIRECTIONS[:5]:
-            for index in range(len(action['frames'])):
+            for index in range(picture_count(action)):
                 picture = outline(shrink(Image.open(render_folder / action['name'] / f'{side}_{index:02d}.png'),
                                          supersample))
                 left, top, right, bottom = picture.getbbox()

@@ -1,13 +1,18 @@
-"""Renders a rigged, animated 3D model as the frames of a monster sprite, for deploy/sprites/build.py to pack.
+"""Renders a 3D model as the frames of a monster sprite, for deploy/sprites/build.py to pack.
 
 Run inside Blender, which reads the model:
     blender -b --factory-startup -P deploy/sprites/render.py -- <monster>.json <model folder> <output folder>
 
-The .json names the model file (an FBX with the motions in it), its color texture, and for each of the sprite's
-actions in the order the client plays them (idle, walk, attack, hurt, die), the motion and the frames of it to draw,
-optionally leaning the body back by some degrees on each. It may also give an exposure, in stops, that brightens a
-dark texture to match official sprites. Every frame is drawn from five sides, facing south, southwest, west, northwest
-and north, under a camera tilted down like the game's; build.py mirrors the west-facing ones for the east.
+The .json names the model file (an FBX), its color texture, and the sprite's actions in the order the client plays
+them (idle, walk, attack, hurt, die). An action of a rigged model names a motion in the FBX and the frames of it to
+draw. Each action may also move the whole body, frame by frame, with lists as long as its frames: lean (degrees back),
+stretch (its height, as a share of its own; the width eases in or out to keep the volume), lift (up) and reach
+(forward), these two as shares of the model's height. A model with no armature has no motions: each of its actions
+draws the model as it was made, one picture for each entry of those lists, which is how a slime or another body with
+no limbs is animated. The .json may also give an exposure, in stops, that brightens a dark texture to match official
+sprites, and a shine for a glossy body such as a slime's: how bright a small band facing the light is, a highlight like
+official slimes have. Every frame is drawn from five sides, facing south, southwest, west, northwest and north, under a
+camera tilted down like the game's; build.py mirrors the west-facing ones for the east.
 
 The model is drawn in the flat colors of the texture deploy/sprites/flatten.py made, shaded in a few hard bands of
 light from one side (toon shading) rather than lit smoothly, as hand-drawn sprites are.
@@ -35,10 +40,12 @@ LIGHT = Vector((-0.55, -0.65, 0.75)).normalized()
 # The bands of light, from the shadowed side to the lit one: where each starts, from 0 (facing away from the light)
 # to 1 (facing it), and how bright it leaves the texture.
 BANDS = [(0.0, 0.62), (0.42, 0.85), (0.62, 1.0), (0.86, 1.12)]
+SHINE = 0.95            # where a glossy body's shine starts, on the same scale
 
 
-def toon(material, texture):
-    """Makes the material show the texture lit in BANDS by how much each surface faces LIGHT, with no other light."""
+def toon(material, texture, levels):
+    """Makes the material show the texture lit in levels, bands like BANDS, by how much each surface faces LIGHT, with no
+    other light."""
     nodes, links = material.node_tree.nodes, material.node_tree.links
     output = next(node for node in nodes if node.type == 'OUTPUT_MATERIAL')
     image = nodes.new('ShaderNodeTexImage')
@@ -55,10 +62,10 @@ def toon(material, texture):
     bands.color_ramp.interpolation = 'CONSTANT'
     # The ramp starts with two elements; the ones added in between take their place in order of position.
     elements = bands.color_ramp.elements
-    elements[0].position, elements[-1].position = BANDS[0][0], BANDS[-1][0]
-    for start, _brightness in BANDS[1:-1]:
+    elements[0].position, elements[-1].position = levels[0][0], levels[-1][0]
+    for start, _brightness in levels[1:-1]:
         elements.new(start)
-    for element, (_start, brightness) in zip(elements, BANDS, strict=True):
+    for element, (_start, brightness) in zip(elements, levels, strict=True):
         element.color = (brightness, brightness, brightness, 1)
     links.new(halved.outputs['Value'], bands.inputs['Fac'])
     lit = nodes.new('ShaderNodeMix')
@@ -92,41 +99,64 @@ def stage(model_height, height, exposure):
     return scene, camera
 
 
+def poses(action):
+    """Each picture of the action: its motion frame (None without a motion), lean, stretch, lift and reach."""
+    moves = {'lean': 0, 'stretch': 1, 'lift': 0, 'reach': 0}
+    count = len(action['frames'] if 'motion' in action else next(action[move] for move in moves if move in action))
+    columns = [action.get(move, [still] * count) for move, still in moves.items()]
+    return list(zip(action['frames'] if 'motion' in action else [None] * count, *columns, strict=True))
+
+
 def main(definition, model_folder, out):
     monster = json.loads(open(definition, encoding='utf-8').read())
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.ops.import_scene.fbx(filepath=os.path.join(model_folder, monster['model']))
-    armature = next(o for o in bpy.data.objects if o.type == 'ARMATURE')
+    armature = next((o for o in bpy.data.objects if o.type == 'ARMATURE'), None)
+    if armature and any('motion' not in action for action in monster['actions']):
+        raise ValueError('every action of a rigged model needs a motion: without one it keeps the last pose drawn')
     meshes = [o for o in bpy.data.objects if o.type == 'MESH']
     motions = {action.name.split('|')[1]: action for action in bpy.data.actions}
-    # Turning and leaning happen on a pivot at the feet, after the importer's own rotation of the armature.
+    # Turning, leaning and the other moves happen on a pivot at the feet, after the importer's own rotation.
+    roots = [o for o in bpy.data.objects if o.parent is None]
     pivot = bpy.data.objects.new('Pivot', None)
+    for model in roots:
+        model.parent = pivot
     bpy.context.scene.collection.objects.link(pivot)
-    armature.parent = pivot
 
     # The model's height standing in the first frame drawn, which the .json's height in pixels scales to. That's its
-    # upright height: the camera's tilt shortens it on screen, by about a fifth at 35 degrees.
+    # upright height: the camera's tilt shortens it on screen, by about a fifth at 35 degrees. The model is stood on
+    # the ground there, as a rigged model's feet already are, though some models are centered on their origin.
     first = monster['actions'][0]
-    armature.animation_data.action = motions[first['motion']]
-    bpy.context.scene.frame_set(first['frames'][0])
+    if 'motion' in first:
+        armature.animation_data.action = motions[first['motion']]
+        bpy.context.scene.frame_set(first['frames'][0])
     depsgraph = bpy.context.evaluated_depsgraph_get()
-    model_height = max((mesh.evaluated_get(depsgraph).matrix_world @ v.co).z
-                       for mesh in meshes for v in mesh.evaluated_get(depsgraph).data.vertices)
+    heights = [(mesh.evaluated_get(depsgraph).matrix_world @ v.co).z
+               for mesh in meshes for v in mesh.evaluated_get(depsgraph).data.vertices]
+    model_height = max(heights) - min(heights)
+    for model in roots:
+        model.location.z -= min(heights)
     scene, camera = stage(model_height, monster['height'], monster.get('exposure', 0))
     flat = bpy.data.images.load(os.path.join(model_folder, os.path.splitext(monster['texture'])[0] + '_flat.png'))
     for material in bpy.data.materials:
-        toon(material, flat)
+        toon(material, flat, BANDS + ([(SHINE, monster['shine'])] if 'shine' in monster else []))
     bpy.context.view_layer.update()     # places the new camera, which the projection reads
     u, v, _ = world_to_camera_view(scene, camera, Vector((0, 0, 0)))
     size = CANVAS * SUPERSAMPLE
 
     for action in monster['actions']:
-        armature.animation_data.action = motions[action['motion']]
-        leans = action.get('lean', [0] * len(action['frames']))
+        if 'motion' in action:
+            armature.animation_data.action = motions[action['motion']]
         for side, turn in SIDES.items():
-            for index, (frame, lean) in enumerate(zip(action['frames'], leans, strict=True)):
-                pivot.rotation_euler = (-math.radians(lean), 0, math.radians(turn))
-                scene.frame_set(frame)
+            facing = math.radians(turn)
+            for index, (frame, lean, stretch, lift, reach) in enumerate(poses(action)):
+                pivot.rotation_euler = (-math.radians(lean), 0, facing)
+                pivot.scale = (1 / math.sqrt(stretch), 1 / math.sqrt(stretch), stretch)
+                # Forward is toward the camera (-y) turned by the side's angle.
+                pivot.location = (reach * model_height * math.sin(facing), -reach * model_height * math.cos(facing),
+                                  lift * model_height)
+                if frame is not None:
+                    scene.frame_set(frame)
                 scene.render.filepath = os.path.join(out, action['name'], f'{side}_{index:02d}.png')
                 bpy.ops.render.render(write_still=True)
 

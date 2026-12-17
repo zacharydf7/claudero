@@ -25,11 +25,11 @@ tables = _load('tables')
 
 RED, BLUE, CLEAR = (255, 0, 0, 255), (0, 0, 255, 255), (0, 0, 0, 0)
 MONSTER = {'sounds': {'attack': 'a.wav', 'hurt': 'h.wav', 'die': 'd.wav'},
-           'actions': [{'name': 'idle', 'frames': [1], 'delay': 100},
-                       {'name': 'walk', 'frames': [1], 'delay': 75},
-                       {'name': 'attack', 'frames': [1, 2, 3], 'delay': 50, 'hit': 1},
-                       {'name': 'hurt', 'frames': [1, 2], 'delay': 50},
-                       {'name': 'die', 'frames': [1, 2], 'delay': 50}]}
+           'actions': [{'name': 'idle', 'motion': 'Idle', 'frames': [1], 'delay': 100},
+                       {'name': 'walk', 'motion': 'Walking', 'frames': [1], 'delay': 75},
+                       {'name': 'attack', 'motion': 'Attack', 'frames': [1, 2, 3], 'delay': 50, 'hit': 1},
+                       {'name': 'hurt', 'motion': 'Idle', 'frames': [1, 2], 'delay': 50},
+                       {'name': 'die', 'motion': 'Dead', 'frames': [1, 2], 'delay': 50}]}
 
 
 class SprTests(unittest.TestCase):
@@ -90,6 +90,18 @@ class AnimationTests(unittest.TestCase):
         actions, _events, _delays = build.animation(monster, self.placed)
 
         self.assertEqual([event for _layers, event in actions[24]], [2])
+
+    def test_animation_should_play_the_move_sound_on_the_step_when_given_a_hopping_walk_without_a_motion(self):
+        walk = {'name': 'walk', 'stretch': [0.8, 1.1, 1.0], 'lift': [0, 0.2, 0], 'delay': 25, 'step': 2}
+        monster = dict(MONSTER, sounds=dict(MONSTER['sounds'], move='m.wav'),
+                       actions=[walk if a['name'] == 'walk' else a for a in MONSTER['actions']])
+        placed = self.placed | {('walk', side, index): (0, 0, 0, 1, 1)
+                                for side in ('S', 'SW', 'W', 'NW', 'N') for index in range(3)}
+
+        actions, events, _delays = build.animation(monster, placed)
+
+        self.assertEqual(events[4], 'm.wav')
+        self.assertEqual([event for _layers, event in actions[8]], [-1, -1, 4])
 
     def test_animation_should_mark_only_the_hit_when_given_a_hit_on_the_last_frame(self):
         monster = dict(MONSTER, actions=[dict(a, hit=2) if a['name'] == 'attack' else a for a in MONSTER['actions']])
