@@ -7,8 +7,8 @@ It reads:
   SkillTreeDatabase::loadingFinished);
 - db/re/skill_db.yml and db/import/skill_db.yml: each skill's name, which skills a character's spent skill
   points leave out (quest skills, and wedding skills other than the Soul Linker's spirits, as pc.cpp's
-  pc_calc_skillpoint counts), and which no skill point can teach from level 0 (quest, wedding and spirit skills, as
-  pc_calc_skilltree has it);
+  pc_calc_skillpoint counts), and which no skill point can teach from level 0 (quest skills, which come with the
+  class, and wedding and spirit skills, as pc_calc_skilltree has it);
 - db/re/job_exp.yml and db/import/job_exp.yml: each job's max job level, and the EXP each base and job level
   takes to the next (each distinct table once, in expTables). An entry's EXP list is taken whole, so an import entry
   replaces a job's table rather than changing single levels as pc.cpp's loader does;

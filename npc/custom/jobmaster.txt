@@ -686,7 +686,7 @@ OnInit:
 	.BabySummoner = true;				// Enable Baby Summoner?
 	.LastJob = true;					// Enforce linear class changes?
 	.SkillPointCheck = true;			// Force player to use up all skill points?
-	.Platinum = true;					// Get platinum skills automatically?
+	.Platinum = false;					// The classes have these already (pc_give_quest_skill in pc.cpp).
 	.GetJobEquip = true;				// Get job equipment (mostly weapons) on job change?
 	.ResetCost = 500;					// Zeny per base level for a stat or skill reset (twice that for both)
 

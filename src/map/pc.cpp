@@ -2602,6 +2602,17 @@ static bool pc_grant_allskills(map_session_data *sd, bool addlv) {
 	return true;
 }
 
+// Custom: a class's quest skills come with it, as soon as its tree shows them, instead of from their quests. A skill
+// reset hides the second class's tree until the first's points are spent, and a save drops the skills it hides. With
+// quest_skill_learn on, they take skill points instead.
+static void pc_give_quest_skill(map_session_data& sd, const s_skill_db& skill)
+{
+	uint16 idx = skill_get_index(skill.nameid);
+
+	if (skill.inf2[INF2_ISQUEST] && !battle_config.quest_skill_learn && sd.status.skill[idx].lv == 0)
+		sd.status.skill[idx].lv = 1;
+}
+
 /*==========================================
  * Calculation of skill level.
  * @param sd
@@ -2741,13 +2752,13 @@ void pc_calc_skilltree(map_session_data *sd)
 				std::shared_ptr<s_skill_db> skill = skill_db.find(skid);
 
 				if (!sd->status.skill[sk_idx].lv && (
-					(skill->inf2[INF2_ISQUEST] && !battle_config.quest_skill_learn) ||
 					skill->inf2[INF2_ISWEDDING] ||
 					(skill->inf2[INF2_ISSPIRIT] && !sd->sc.getSCE(SC_SPIRIT))
 				))
 					continue; //Cannot be learned via normal means. Note this check DOES allows raising already known skills.
 
 				sd->status.skill[sk_idx].id = skid;
+				pc_give_quest_skill(*sd, *skill);
 
 				if(skill->inf2[INF2_ISSPIRIT]) { //Spirit skills cannot be learned, they will only show up on your tree when you get buffed.
 					sd->status.skill[sk_idx].lv = 1; // need to manually specify a skill level
@@ -2868,13 +2879,13 @@ static void pc_check_skilltree(map_session_data *sd)
 			std::shared_ptr<s_skill_db> skill = skill_db.find(skid);
 
 			if( !sd->status.skill[sk_idx].lv && (
-				(skill->inf2[INF2_ISQUEST] && !battle_config.quest_skill_learn) ||
 				skill->inf2[INF2_ISWEDDING] ||
 				(skill->inf2[INF2_ISSPIRIT] && !sd->sc.getSCE(SC_SPIRIT))
 			) )
 				continue; //Cannot be learned via normal means.
 
 			sd->status.skill[sk_idx].id = skid;
+			pc_give_quest_skill(*sd, *skill);
 			flag = 1;
 		}
 	} while(flag);

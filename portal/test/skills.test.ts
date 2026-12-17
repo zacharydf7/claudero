@@ -120,6 +120,14 @@ test("skillPlan_ShouldKeepASkillsFirstPlace_WhenALaterNeedRaisesItFurther", () =
     [["Fire Bolt", 0, 5], ["Sightrasher", 0, 1], ["Fire Pillar", 0, 1]]);
 });
 
+test("skillPlan_ShouldTakeAQuestSkillAsGiven_WhenASkillNeedsIt", () => {
+  // Fire Pillar needs First Aid, which the game gives.
+  const trees: SkillData["jobs"][string]["trees"] = [...DATA.jobs[9].trees.slice(0, 2), [9, [[80, 10, [[142, 1]], 0]]]];
+  const data: SkillData = { ...DATA, jobs: { ...DATA.jobs, 9: { ...DATA.jobs[9], trees } } };
+  assert.deepEqual(skillPlan(data, WIZARD, OPEN, 80, 1),
+    { points: 1, steps: [{ id: 80, name: "Fire Pillar", from: 0, to: 1 }] });
+});
+
 test("skillPlan_ShouldRaiseTheEarlierTreesFirst_WhenALaterTreesNeedComesFirst", () => {
   // Fire Pillar needs Sightrasher 1 (its own tree), then Fire Bolt 5, whose points open the Wizard tree.
   const trees: SkillData["jobs"][string]["trees"] = [...DATA.jobs[9].trees.slice(0, 2),

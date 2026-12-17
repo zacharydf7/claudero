@@ -10,8 +10,8 @@ export interface SkillData {
   /** The skills that don't count toward a character's spent skill points: quest skills, and wedding skills other than
    * the Soul Linker's spirits (pc.cpp's pc_calc_skillpoint). */
   unspent: number[];
-  /** The skills no skill point can teach from level 0: quest, wedding and spirit skills (pc.cpp's
-   * pc_calc_skilltree). */
+  /** The skills no skill point can teach from level 0: quest skills, which come with the class, and wedding and spirit
+   * skills (pc.cpp's pc_calc_skilltree). */
   unlearnable: number[];
   /** The zeny a stat or skill reset costs per base level, twice that for both. */
   resetCost: number;
@@ -141,6 +141,8 @@ export function skillPlan(data: SkillData, character: Trainee, learned: Map<numb
     if (!from && unlearnable.has(skill)) return `${name(skill)} can't be learned with skill points.`;
     if (character.jobLevel < info.jobLevel) return `${name(skill)} needs job level ${info.jobLevel}.`;
     for (const [need, needed] of info.needs) {
+      // A quest skill, which the game gives once its tree opens.
+      if (unlearnable.has(need)) continue;
       const error = raise(need, needed);
       if (error) return error;
     }
