@@ -264,6 +264,7 @@ href='%23w' transform='matrix(-1 0 0 1 64 0)'/%3E%3Cpath d='M32 6l4 6-4 6-4-6Z'/
   .text { white-space: pre-wrap; overflow-wrap: anywhere; }
   label { display: block; font-weight: 600; margin: .75rem 0 .25rem; }
   form.checks label { display: flex; gap: .4rem; align-items: center; font-weight: 400; margin: .3rem 0; }
+  form.checks input[type=checkbox] { width: auto; }
   input, textarea, select { width: 100%; font: inherit; padding: .45rem .6rem; border: 1px solid var(--line);
     border-radius: 6px; background: var(--bg); color: inherit; }
   textarea { min-height: 8rem; resize: vertical; }

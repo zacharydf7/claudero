@@ -563,7 +563,8 @@ function lockerCard(view: StorageView, locker: Locker) {
       : !view.characters.length ? html`<p class="muted">A character pays for more slots, so make one first.</p>`
       : html`<form method="post" action="/storage/locker" class="row">${fields("grow")}
           <input type="hidden" name="slots" value="${locker.slots}">
-          <select name="char" aria-label="Who pays">${view.characters.map((ch) => html`<option value="${ch.charId}">${ch.name}
+          <select name="char" aria-label="Who pays" style="flex: 1; width: auto; max-width: 100%;">${
+            view.characters.map((ch) => html`<option value="${ch.charId}">${ch.name}
             (${count(ch.zeny)} zeny)</option>`)}</select>
           <button type="submit">Add 100 slots for ${count(cost)} zeny</button>
         </form>
