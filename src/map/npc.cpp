@@ -5858,7 +5858,7 @@ void npc_script_statcalc( map_session_data& sd ){
 
 /**
  * Runs the OnNPCKillEvent labels at once for the kill in sd's KILLEDRID and KILLEDGID, even while sd has a script
- * open. Queued like other events, kills past the queue's two slots would be dropped, and the queued ones would read
+ * open. Queued like other events, kills past the queue's slots would be dropped, and the queued ones would read
  * the last kill's KILLEDRID and KILLEDGID when they ran. Custom. The labels must not pause.
  */
 void npc_script_killevent( map_session_data& sd ){
