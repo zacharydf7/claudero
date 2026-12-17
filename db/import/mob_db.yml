@@ -7077,9 +7077,9 @@ Body:
       - Item: Wisp_Essence
         Rate: 500
 
-  # Greenwood Road (npc/custom/act1.txt): its own monsters for levels 1 to 12, with looks that fit a
-  # sunlit forest road (mob_avail.yml), with behaviors (mob_skill_db.txt, mob_chat_db.yml) and their own
-  # cards. The official monsters they replace live on in Act 1's Memory Rift.
+  # Greenwood Road (npc/custom/act1.txt): its own monsters for levels 1 to 12, with looks that fit a sunlit forest
+  # road (borrowed in mob_avail.yml, or their own sprites in deploy/sprites), with behaviors (mob_skill_db.txt,
+  # mob_chat_db.yml) and their own cards. The official monsters they replace live on in Act 1's Memory Rift.
   - Id: 31117
     AegisName: A1_DEW_SLIME
     Name: Dew Slime

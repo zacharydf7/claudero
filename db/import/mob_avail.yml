@@ -417,13 +417,8 @@ Body:
     Sprite: MIMIC
   - Mob: A1_MOURNING_SPIRIT
     Sprite: DARK_PRIEST
-  # Greenwood Road's monsters (mob_db.yml).
-  - Mob: A1_DEW_SLIME
-    Sprite: MARIN
-  - Mob: A1_CLOVER_GRUB
-    Sprite: CATERPILLAR
-  - Mob: A1_HEDGE_PIGLET
-    Sprite: SAVAGE_BABE
+  # Greenwood Road's monsters (mob_db.yml). The Dew Slime, Clover Grub and Hedge Piglet draw their own sprites
+  # (deploy/sprites).
   - Mob: A1_DUST_MOTH
     Sprite: DUSTINESS
   - Mob: A1_BROOK_TOAD
