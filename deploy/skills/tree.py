@@ -59,7 +59,7 @@ def main():
     build = _module('skills_build', 'deploy/skills/build.py')
     job_names = {class_id: name for name, class_id
                  in build.class_ids((ROOT / 'src/common/mmo.hpp').read_text(encoding='utf-8')).items()}
-    skill_ids = {entry['Name']: entry['Id'] for entry in build.body(ROOT / 'db/pre-re/skill_db.yml',
+    skill_ids = {entry['Name']: entry['Id'] for entry in build.body(ROOT / 'db/re/skill_db.yml',
                                                                     ROOT / 'db/import/skill_db.yml')}
     skill_names = {skill_id: name for name, skill_id in skill_ids.items()}
     layouts = client_layouts(client.read(TREE_VIEW).decode('cp949'))

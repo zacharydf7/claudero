@@ -673,17 +673,17 @@ a5_camp,84,147,6	duplicate(Album Keeper)	Album Keeper#a5	1_F_LIBRARYGIRL
 	end;
 
 OnInit:
-	// The monster card ID ranges F_CardBit numbers, in bit order: 32001 to 32999 were added when 4001 to 4999 ran out.
+	// The monster card ID ranges F_CardBit numbers, in bit order: the official cards, then this server's own.
 	// A new range goes at the end, so the bits already saved keep their cards.
-	setarray $@CardFirst, 4001, 32001;
-	setarray $@CardLast, 4999, 32999;
+	setarray $@CardFirst, 4001, 63001;
+	setarray $@CardLast, 4999, 63999;
 	$@CardBits = 0;
 	for (.@r = 0; .@r < getarraysize($@CardFirst); .@r++)
 		$@CardBits += $@CardLast[.@r] - $@CardFirst[.@r] + 1;
 	// The Christmas set first, then the area sets (album_sets.txt). The Christmas set's bonuses are in
 	// OnPCStatCalcEvent below.
-	callfunc "F_AlbSet", 0, "Christmas", "Santa's Helper", 10, 61247, 61246, 4855, 4856, 4857, 4858, 4859, 4860, 4861,
-		4862, 4865, 4866, 4863, 4864;
+	callfunc "F_AlbSet", 0, "Christmas", "Santa's Helper", 10, 61247, 61246, 63855, 63856, 63857, 63858, 63859, 63860, 63861,
+		63862, 63865, 63866, 63863, 63864;
 	$@AlbNoTrade[0] = 1;	// an event set: its cards come only from the event, never from a trade
 	$@AlbHalf$[0] = "+10% damage against Demi-Human and Formless.";
 	$@AlbFull$[0] = "a 1% chance on each kill of a Christmas Present, and +20% healing from items.";
@@ -708,7 +708,7 @@ OnInit:
 	// copies (#158); and further down, the spares a trade takes.
 	setarray $@AlbRankSpares, 0, 1, 3, 4, 5;
 	// What an elite card adds to its card's ID, in each card ID range (deploy/foils/build.py's ELITE).
-	setarray $@AlbEliteOffset, 80000, 53000;
+	setarray $@AlbEliteOffset, 80000, 20000;
 	setarray $@AlbCardDust, 15, 40;	// the Shard Dust a spare salvages for, and for a boss or MVP card
 	$@AlbTrade = 3;
 	// Card albums (#158, deploy/album/books.py): the Album Page, the Worn and Collector's Albums and the first area

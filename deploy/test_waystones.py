@@ -82,7 +82,7 @@ class WaystoneMapsTest(unittest.TestCase):
         # F_WayScale sets every endgame spawn's element to one without an immunity (ENDGAME.md's immunity rule), but a
         # monster's own element-change skill would undo it. An import 'clear' line replaces a monster's official skills.
         skills = {}
-        for path in ('db/pre-re/mob_skill_db.txt', 'db/import/mob_skill_db.txt'):
+        for path in ('db/re/mob_skill_db.txt', 'db/import/mob_skill_db.txt'):
             for line in (ROOT / path).read_text(encoding='utf-8').splitlines():
                 fields = line.split(',')
                 if line.startswith('//') or len(fields) < 10:

@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 
 /** Each job's skill trees, job bonus, stat cap, max job level and EXP tables, each skill's name, and the Job Master's
  * reset price
- * (db/pre-re/skill_tree.yml, skill_db.yml, job_stats.yml and job_exp.yml, conf/battle/player.conf and
+ * (db/re/skill_tree.yml, skill_db.yml, job_stats.yml and job_exp.yml, conf/battle/player.conf and
  * conf/import/battle_conf.txt, npc/custom/jobmaster.txt), written by deploy/skills/build.py. */
 export interface SkillData {
   /** Each skill's name, by skill ID. */
@@ -64,10 +64,10 @@ export function expNeeded(data: SkillData, classId: number, kind: "baseExp" | "j
   return table && level < table.length ? table[level - 1] : null;
 }
 
-/** The status points that raising a stat from `value` to `value + 1` costs (pc.cpp's pre-renewal
+/** The status points that raising a stat from `value` to `value + 1` costs (pc.cpp's
  * PC_STATUS_POINT_COST). */
 export function statCost(value: number) {
-  return 1 + Math.floor((value + 9) / 10);
+  return value < 100 ? 2 + Math.floor((value - 1) / 10) : 16 + 4 * Math.floor((value - 100) / 5);
 }
 
 /**

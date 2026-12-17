@@ -8754,8 +8754,8 @@ void pc_gainexp_disp(map_session_data *sd, t_exp base_exp, t_exp next_base_exp, 
 
 /**
  * Whether a character has reached Paragon (ENDGAME.md, section 4), by class mastery's rank 3 rule (mastery.txt):
- * base level 99 as a transcendent second class, or, for a job line that can't be reborn, base level 99 at its highest
- * job level. Super Babies count as Super Novices, as they do in mastery.
+ * the highest base level as a transcendent second class or a class past it, or, for a job line that can't be reborn, the
+ * highest base and job levels. Super Babies count as Super Novices, as they do in mastery.
  * @param sd: Player
  * @return True at Paragon
  */
@@ -8764,13 +8764,16 @@ static bool pc_is_paragon(const map_session_data* sd) {
 		return false;
 	switch (sd->class_ & MAPID_SECONDMASK) {
 		case MAPID_GUNSLINGER:
+		case MAPID_REBELLION:
 		case MAPID_NINJA:
+		case MAPID_KAGEROUOBORO:
 		case MAPID_SUPER_NOVICE:
 		case MAPID_STAR_GLADIATOR:
 		case MAPID_SOUL_LINKER:
 			return pc_is_maxjoblv(sd);
 		default:
-			return (sd->class_ & JOBL_UPPER) && (sd->class_ & JOBL_2);
+			// A fourth class's ID leaves out the transcendent bit.
+			return pc_is_primary_fourth(sd->class_) || ((sd->class_ & JOBL_UPPER) && (sd->class_ & JOBL_2));
 	}
 }
 

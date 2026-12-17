@@ -119,7 +119,7 @@ def write(sets, names, mobs, cards):
     text = sockets_build.put_block(text, DB_START, DB_END, item_db_block(books), len(text.rstrip('\n')))
     ITEM_DB.write_text(text, encoding='utf-8', newline='')
     info = ITEM_INFO.read_bytes().decode('cp949')
-    block = item_info_block(official.decode('cp949'), books)
+    block = item_info_block(official.decode('cp949', 'replace'), books)
     end = info.index('}\r\n\r\n-- Table for Official Overrides')
     info = sockets_build.put_block(info, INFO_START, INFO_END, block, end)
     ITEM_INFO.write_bytes(info.encode('cp949'))

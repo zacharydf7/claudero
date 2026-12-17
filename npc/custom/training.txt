@@ -16,7 +16,7 @@
 	end;
 
 OnInit:
-	// Each first class's job bonus at job level 50 (db/pre-re/job_stats.yml), EAJ_SWORDMAN (1) to EAJ_TAEKWON (7), as
+	// Each first class's job bonus at job level 50 (db/re/job_stats.yml), EAJ_SWORDMAN (1) to EAJ_TAEKWON (7), as
 	// STR, AGI, VIT, INT, DEX and LUK starting at index class * 6.
 	setarray $@TrainStat[6], 7, 2, 4, 0, 3, 2,	// Swordman
 		0, 4, 0, 8, 3, 3,	// Mage

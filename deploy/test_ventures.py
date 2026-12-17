@@ -12,17 +12,18 @@ class VentureMonstersTest(unittest.TestCase):
         # ENDGAME.md's immunity rule. Normal Venture runs spawn their monsters (VEN_ in db/import/mob_db.yml) as the
         # database has them; only Empowered runs go through F_WayScale (npc/custom/waystones.txt), which caps elements.
         table = {}
-        for entry in yaml.safe_load((ROOT / 'db/pre-re/attr_fix.yml').read_text(encoding='utf-8'))['Body']:
-            for attack, row in entry.items():
-                if attack != 'Level':
-                    for defense, rate in row.items():
-                        table.setdefault((defense, entry['Level']), []).append((attack, rate))
+        for path in ('db/re/attr_fix.yml', 'db/import/attr_fix.yml'):
+            for entry in yaml.safe_load((ROOT / path).read_text(encoding='utf-8'))['Body']:
+                for attack, row in entry.items():
+                    if attack != 'Level':
+                        for defense, rate in row.items():
+                            table.setdefault((defense, entry['Level']), {})[attack] = rate
         mobs = yaml.safe_load((ROOT / 'db/import/mob_db.yml').read_text(encoding='utf-8'))['Body']
         for mob in mobs:
             if str(mob.get('AegisName', '')).startswith('VEN_'):
                 with self.subTest(mob=mob['Name']):
                     rates = table[(mob.get('Element', 'Neutral'), mob.get('ElementLevel', 1))]
-                    self.assertEqual([attack for attack, rate in rates if rate <= 0], [])
+                    self.assertEqual([attack for attack, rate in rates.items() if rate <= 0], [])
 
 
 if __name__ == '__main__':

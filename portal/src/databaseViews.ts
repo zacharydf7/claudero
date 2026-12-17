@@ -457,8 +457,8 @@ export function monsterPage(db: Database, monster: DbMonster, you: MonsterYou | 
           monster.kind === "normal" ? "" : ` · ${KINDS[monster.kind]}`} · ID ${monster.id}</p>
         ${hiddenNote(seen, "This monster doesn't appear anywhere in the game")}
         ${facts([["HP", count(monster.hp)], ["SP", count(monster.sp)], ["Base experience", count(monster.exp)],
-          ["Job experience", count(monster.jobExp)], ["Attack", `${count(monster.attack[0])} to ${
-            count(monster.attack[1])}`], ["Defense", monster.defense], ["Magic defense", monster.magicDefense],
+          ["Job experience", count(monster.jobExp)], ["Attack", count(monster.attack[0])],
+          ["Magic attack", count(monster.attack[1])], ["Defense", monster.defense], ["Magic defense", monster.magicDefense],
           ["Attack range", monster.range], ["Walk speed", `${monster.speed} ms a step`]])}
         ${facts(["STR", "AGI", "VIT", "INT", "DEX", "LUK"].map((stat, i) => [stat, monster.stats[i]]))}
       </div>

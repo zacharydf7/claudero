@@ -27,10 +27,10 @@ test("CALENDAR_ShouldHaveAGuideForEachEvent_WhenCalled", () => {
 });
 
 test("albumHas_ShouldCountBitsAcrossRanges_WhenGivenACardInALaterRange", () => {
-  const ranges: [number, number][] = [[4001, 4999], [32001, 32999]];
-  // 32002 is bit 1000: word 32, bit 8.
+  const ranges: [number, number][] = [[4001, 4999], [63001, 63999]];
+  // 63002 is bit 1000: word 32, bit 8.
   const words = Object.assign(Array(33).fill(0), { 32: 1 << 8 });
-  assert.equal(albumHas(words, ranges, 32002), true);
-  assert.equal(albumHas(words, ranges, 32001), false);
+  assert.equal(albumHas(words, ranges, 63002), true);
+  assert.equal(albumHas(words, ranges, 63001), false);
   assert.equal(albumHas(words, ranges, 5000), false);
 });

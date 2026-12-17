@@ -152,7 +152,7 @@ def area_cards(spawns, mobs, cards):
 def spawns_by_map(mobs):
     """The monster IDs spawning on each map, in the order the scripts spawn them."""
     spawns = {}
-    for path in bestiary.loaded_files('npc/pre-re/scripts_main.conf', set()):
+    for path in bestiary.loaded_files('npc/re/scripts_main.conf', set()):
         for line in (ROOT / path).read_text(encoding='utf-8', errors='replace').splitlines():
             m = bestiary.SPAWN.match(line)
             if m and int(m[2]) in mobs:

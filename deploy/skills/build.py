@@ -1,18 +1,18 @@
 """Writes portal/src/skills.json for the character page's stats and skills (#123, portal/src/skills.ts).
 It reads:
 - src/common/mmo.hpp: each job's class ID (enum e_job), to match the databases' job names to the game's class IDs;
-- db/pre-re/skill_tree.yml and db/import/skill_tree.yml: each job's skill trees, its own and those it inherits, with
+- db/re/skill_tree.yml and db/import/skill_tree.yml: each job's skill trees, its own and those it inherits, with
   each skill's max level and what learning it needs (other skills' levels and a job level), a skill going to the
   job's own tree before an inherited one and to the last parent that passes it on (pc.cpp's
   SkillTreeDatabase::loadingFinished);
-- db/pre-re/skill_db.yml and db/import/skill_db.yml: each skill's name, which skills a character's spent skill
+- db/re/skill_db.yml and db/import/skill_db.yml: each skill's name, which skills a character's spent skill
   points leave out (quest skills, and wedding skills other than the Soul Linker's spirits, as pc.cpp's
   pc_calc_skillpoint counts), and which no skill point can teach from level 0 (quest, wedding and spirit skills, as
   pc_calc_skilltree has it);
-- db/pre-re/job_exp.yml and db/import/job_exp.yml: each job's max job level, and the EXP each base and job level
+- db/re/job_exp.yml and db/import/job_exp.yml: each job's max job level, and the EXP each base and job level
   takes to the next (each distinct table once, in expTables). An entry's EXP list is taken whole, so an import entry
   replaces a job's table rather than changing single levels as pc.cpp's loader does;
-- db/pre-re/job_stats.yml and db/import/job_stats.yml: the stats each job level adds (the job bonus);
+- db/re/job_stats.yml and db/import/job_stats.yml: the stats each job level adds (the job bonus);
 - conf/battle/player.conf and conf/import/battle_conf.txt: the highest a stat can be raised to, for baby,
   transcendent and other classes (as pc.cpp's job database load sets it; no job in job_stats.yml sets its own
   MaxStats), and whether quest skills are learned with skill points like the others (quest_skill_learn);
@@ -31,6 +31,8 @@ OUT = ROOT / 'portal/src/skills.json'
 STATS = ['Str', 'Agi', 'Vit', 'Int', 'Dex', 'Luk']
 # The databases' job names that differ from enum e_job's JOB_ names.
 ALIASES = {'SUPERNOVICE': 'SUPER_NOVICE'}
+# The baby third classes' IDs: the six lines' and their mounted forms, then Super Baby, Star Emperor and Soul Reaper.
+BABY_THIRD = {*range(4096, 4113), 4191, 4241, 4242, 4244}
 
 
 def class_ids(mmo):
@@ -52,7 +54,7 @@ def body(*files):
 def render():
     ids = class_ids((ROOT / 'src/common/mmo.hpp').read_text(encoding='utf-8'))
     job_id = lambda name: ids[ALIASES.get(name.upper(), name.upper())]
-    skill_db = body(ROOT / 'db/pre-re/skill_db.yml', ROOT / 'db/import/skill_db.yml')
+    skill_db = body(ROOT / 'db/re/skill_db.yml', ROOT / 'db/import/skill_db.yml')
     names = {entry['Name']: (entry['Id'], entry.get('Description', entry['Name'])) for entry in skill_db}
     settings = ''.join((ROOT / path).read_text(encoding='utf-8') for path in ('conf/battle/player.conf',
                                                                              'conf/import/battle_conf.txt'))
@@ -69,7 +71,7 @@ def render():
     # value, and a required level of 0 takes that requirement away.
     own = {}
     inherits = {}
-    for entry in body(ROOT / 'db/pre-re/skill_tree.yml', ROOT / 'db/import/skill_tree.yml'):
+    for entry in body(ROOT / 'db/re/skill_tree.yml', ROOT / 'db/import/skill_tree.yml'):
         tree = own.setdefault(entry['Job'], {})
         for skill in entry.get('Tree') or []:
             level, passed, needs, job_level = tree.get(skill['Name'], (0, True, {}, 0))
@@ -93,10 +95,13 @@ def render():
             trees.insert(0, [job_id(parent), [node(own[parent], skill) for skill in passed_on
                                               if skill not in taken and own[parent][skill][0]]])
             taken.update(passed_on)
-        # Babies first, as pc.cpp's job database load checks them; the pre-renewal transcendent classes are 4001 to
-        # 4022.
-        stat_cap = cap('max_baby_parameter') if job.startswith(('Baby', 'Super_Baby')) \
-            else cap('max_trans_parameter') if 4001 <= job_id(job) <= 4022 else cap('max_parameter')
+        # Babies first, as pc.cpp's job database load checks them. The transcendent classes are 4001 to 4022, and the
+        # third classes, 4054 on, share their cap with the extended, Doram and fourth classes after them.
+        if job.startswith(('Baby', 'Super_Baby')):
+            stat_cap = cap('max_baby_third_parameter' if job_id(job) in BABY_THIRD else 'max_baby_parameter')
+        else:
+            stat_cap = cap('max_third_parameter' if job_id(job) >= 4054 else
+                           'max_trans_parameter' if 4001 <= job_id(job) <= 4022 else 'max_parameter')
         jobs[job_id(job)] = {'trees': [t for t in trees if t[1]], 'bonus': [], 'statCap': stat_cap,
                              'maxJobLevel': 0}
     tables = []
@@ -107,7 +112,7 @@ def render():
         if exp not in tables:
             tables.append(exp)
         return tables.index(exp)
-    for entry in body(ROOT / 'db/pre-re/job_exp.yml', ROOT / 'db/import/job_exp.yml'):
+    for entry in body(ROOT / 'db/re/job_exp.yml', ROOT / 'db/import/job_exp.yml'):
         for job, on in entry['Jobs'].items():
             if not on or job_id(job) not in jobs:
                 continue
@@ -117,7 +122,7 @@ def render():
                 jobs[job_id(job)]['baseExp'] = table(entry['BaseExp'])
             if 'JobExp' in entry:
                 jobs[job_id(job)]['jobExp'] = table(entry['JobExp'])
-    for entry in body(ROOT / 'db/pre-re/job_stats.yml', ROOT / 'db/import/job_stats.yml'):
+    for entry in body(ROOT / 'db/re/job_stats.yml', ROOT / 'db/import/job_stats.yml'):
         if 'BonusStats' not in entry:
             continue
         bonus = [[step['Level'], STATS.index(stat)] for step in entry['BonusStats'] for stat in STATS

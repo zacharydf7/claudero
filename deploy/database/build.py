@@ -56,7 +56,7 @@ def item_info():
     own entries (client-patch/SystemEN/itemInfo_C.lua) on top."""
     official = translation_files(ROOT / 'deploy/generated/translation')['SystemEN/LuaFiles514/itemInfo.lua']
     info = {}
-    for text in (official.decode('cp949'), CUSTOM_INFO.read_bytes().decode('cp949')):
+    for text in (official.decode('cp949', 'ignore'), CUSTOM_INFO.read_bytes().decode('cp949')):
         read_item_info(text, info)
     return info
 

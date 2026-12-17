@@ -8,7 +8,7 @@ An item drops in one or more of these ways:
   monster from its minimum level up to its tier's .ChaseMax. The places listed are the hunting maps where most of the
   regular monsters fall in that range, easiest first. The Christmas event's maps (F_XmasMap in christmas.txt) don't
   roll them: they give the event's own loot instead, which is how the event's uniques drop;
-- a monster's drop list (db/pre-re and db/import mob_db.yml), scaled by the battle settings as the map server does: the
+- a monster's drop list (db/re and db/import mob_db.yml), scaled by the battle settings as the map server does: the
   exclusive uniques and the cards. The places listed are the maps each monster spawns on;
 - a script: the few exclusive uniques in SCRIPT_DROPS and CRAFTED, and the drop lists of the monsters that only an
   instance's script spawns (INSTANCE_MOBS), listed on that instance's map.
@@ -44,7 +44,7 @@ JSON_OUT = ROOT / 'portal/src/hunt.json'
 NPC_OUT = ROOT / 'npc/custom/hunt_data.txt'
 LOOT = ROOT / 'npc/custom/loot.txt'
 CHRISTMAS = ROOT / 'npc/custom/christmas.txt'
-ITEM_DBS = ('db/pre-re/item_db_equip.yml', 'db/pre-re/item_db_etc.yml', 'db/pre-re/item_db_usable.yml',
+ITEM_DBS = ('db/re/item_db_equip.yml', 'db/re/item_db_etc.yml', 'db/re/item_db_usable.yml',
             'db/import/item_db.yml')
 # The tier rolls list a map when at least this share of its regular monsters can drop the item.
 MAP_SHARE = 0.5

@@ -55,6 +55,15 @@ OnPCLoginEvent:
 	end;
 
 OnQuestCheck:
+	// The move to renewal (renewal/convert.py) gives each character there was then a free stat and skill reset.
+	if (RenewalReset) {
+		RenewalReset = 0;
+		resetstatus;
+		QuestStatPoints = 0;
+		resetskill;
+		dispbottom "EvermoreRO now runs on renewal rules. Your stats and skills have been reset for free, so you can spend "
+			+ "all of their points again.";
+	}
 	callfunc "F_QuestPoints";
 	callfunc "F_ActSkillPoints";
 	if (checkquest(92001) == 2 || checkquest(94007) == 2 || checkquest(95008) == 2)

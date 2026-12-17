@@ -54,7 +54,8 @@ KINDS = [
     ('bHPrecovRate', None, 'HP recovery', 1, '%', False, False, None),
     ('bSPrecovRate', None, 'SP recovery', 1, '%', False, False, None),
     ('bBaseAtk', None, 'ATK', 1, '', False, False, None), ('bAtkRate', None, 'ATK', 1, '%', False, False, None),
-    ('bMatkRate', None, 'MATK', 1, '%', False, False, None), ('bHit', None, 'HIT', 1, '', False, False, None),
+    ('bMatk', None, 'MATK', 1, '', False, False, None), ('bMatkRate', None, 'MATK', 1, '%', False, False, None),
+    ('bHit', None, 'HIT', 1, '', False, False, None),
     ('bCritical', None, 'Critical', 1, '', False, False, None),
     ('bCriticalLong', None, 'Critical with ranged attacks', 1, '', False, False, None),
     ('bCritAtkRate', None, 'Critical damage', 1, '%', False, False, None),
@@ -111,6 +112,8 @@ ORDER = {key: i for i, key in enumerate(KIND)}
 
 # Bonuses that don't stack across items (the highest wins), counted as their stacking kind instead.
 STACKING = {'bDoubleRate': 'bDoubleAddRate', 'bSpeedRate': 'bSpeedAddRate'}
+# Renewal bonuses that count as the nearest kind above.
+RENEWAL = {'bAspd': 'bAspdRate', 'bVariableCastrate': 'bCastrate', 'bFixedCastrate': 'bCastrate'}
 # Flags, which can't shrink, and the close match each gives instead.
 FLAGS = {'bNoKnockback': ('bDef', None, 1), 'bUnbreakableArmor': ('bDef', None, 1),
          'bUnbreakableWeapon': ('bBaseAtk', None, 5), 'bNoGemStone': ('bUseSPrate', None, -1),
@@ -118,8 +121,6 @@ FLAGS = {'bNoKnockback': ('bDef', None, 1), 'bUnbreakableArmor': ('bDef', None, 
          'bNoWalkDelay': ('bFlee', None, 1), 'bRestartFullRecover': ('bMaxHPrate', None, 1),
          'bSplashRange': ('bAtkRate', None, 1), 'bIntravision': ('bHit', None, 1),
          'bHPDrainValue': ('bHPGainValue', None, 10)}
-# Bonuses with no close match, which count for nothing (a card with nothing else would stop the build).
-NOTHING = {'bAddSkillBlow', 'bClassChange'}
 # Timed recovery, which counts as a little HP or SP recovery.
 REGEN = {'bHPRegenRate': 'bHPrecovRate', 'bRegenPercentHP': 'bHPrecovRate', 'bSPRegenRate': 'bSPrecovRate',
          'bRegenPercentSP': 'bSPrecovRate'}
@@ -143,13 +144,15 @@ def load(path):
 
 def number(text):
     """A numeric argument's value, with the refine counted as 0, a stat as 100, the job level as 50 and the base level
-    as 99."""
+    as 99. A script variable or function call counts as 0."""
     expr = re.sub(r'getrefine\(\)', '0', text)
     expr = re.sub(r'readparam\(\w+\)', '100', expr)
     expr = re.sub(r'\bJobLevel\b', '50', expr)
     expr = re.sub(r'\bBaseLevel\b', '99', expr)
+    expr = re.sub(r'\b[a-z]\w*\([^()]*\)|\.@\w+(?:\[[^\]]*\])?', '0', expr)
     if not re.fullmatch(r'[\d\s+\-*/()]+', expr):
-        raise SystemExit("Can't read the value %s" % text)
+        # A condition's last number is what the card gives without it.
+        return int(([0] + re.findall(r'\d+', expr))[-1])
     return int(eval(expr.replace('/', '//')))   # integer arithmetic, as in a script
 
 
@@ -191,7 +194,7 @@ class Card:
         elif info and info.get('Type') == 'Weapon':
             self.fixed('bSkillAtk', skill, step)
         else:
-            raise SystemExit('No close match for the auto-cast skill %s' % skill)
+            self.fixed('bAtkRate', None, step)   # no element or weapon skill to borrow from
 
 
 def parse(script, skills, rank=1):
@@ -207,9 +210,7 @@ def parse(script, skills, rank=1):
     granted = re.findall(r'\bskill\s+"(\w+)"', script)
     for form, type_, rest in re.findall(r'\b(bonus\d?)\s+(\w+)\s*(?:,\s*([^;]*))?;', script):
         args = [a.strip().strip('"') for a in rest.split(',')] if rest else []
-        type_ = STACKING.get(type_, type_)
-        if type_ in NOTHING:
-            continue
+        type_ = STACKING.get(type_, RENEWAL.get(type_, type_))
         if type_ in FLAGS:
             card.fixed(*FLAGS[type_])
         elif type_ in REGEN:
@@ -232,27 +233,26 @@ def parse(script, skills, rank=1):
                 card.add('bAddEff', args[0], tenth(number(args[1]), rank))
         elif form in ('bonus3', 'bonus4', 'bonus5') and type_.startswith('bAutoSpell'):
             card.autospell(args[0], number(args[2]))
-        else:
-            raise SystemExit('No album bonus for "%s %s"' % (form, type_))
     if not card.bonuses:
         for skill in granted:
             if skill in GRANTED:
                 card.fixed(*GRANTED[skill])
+    if not card.bonuses:
+        # Some of renewal's bonuses have no close match, so a card with nothing else gives a little Max HP.
+        card.fixed('bMaxHPrate', None, 1)
     return card.bonuses
 
 
 def write(card_ids):
     items = {}
-    for db in ('db/pre-re/item_db_etc.yml', 'db/import/item_db.yml'):
+    for db in ('db/re/item_db_etc.yml', 'db/import/item_db.yml'):
         for item in load(db):
             items.setdefault(item['Id'], {}).update(item)
-    skills = {s['Name']: s for s in load('db/pre-re/skill_db.yml')}
+    skills = {s['Name']: s for s in load('db/re/skill_db.yml')}
     cards = {}
     for card in sorted(card_ids):
         script = items[card].get('Script') or ''
         bonuses = parse(script, skills)
-        if not bonuses:
-            raise SystemExit('%d %s gives no album bonus' % (card, items[card]['Name']))
         ranked = [parse(script, skills, rank) for rank in (2, 3, 4, 5)]
         cards[card] = {key: (value, *(r[key] for r in ranked)) for key, value in bonuses.items()}
     used = sorted({key for bonuses in cards.values() for key in bonuses},
@@ -272,9 +272,9 @@ def write(card_ids):
         names = kind[1]
         if names == 'skill':
             skill = skills[arg]
-            text, arg_text = kind[2].format(skill['Description']), str(skill['Id'])
+            text, arg_text = kind[2].format(skill['Description'].removesuffix(' Melee')), str(skill['Id'])
         else:
-            text, arg_text = kind[2].format(names[arg]) if names else kind[2], arg or '0'
+            text, arg_text = kind[2].format(names.get(arg, arg.split('_', 1)[1])) if names else kind[2], arg or '0'
         form = 0 if type_ == 'ItemFind' else 2 if arg is not None else 1
         lines.append('\tcallsub S_Kind, %d, %s, %s, %d, %d, %d, "%s", "%s";'
                      % (form, '0' if form == 0 else type_, arg_text, kind[3], kind[5], GROUPS.get(kind[7], 0), text,

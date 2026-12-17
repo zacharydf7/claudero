@@ -669,8 +669,8 @@ OnInit:
 OnInit:
 	// Rewards by act: EXP for the first bounty, zeny for every bounty, and Awakening Shards and Shard Dust for each one
 	// after the first.
-	setarray .FirstExp[1], 2500, 30000, 200000, 1000000, 4000000;
-	setarray .FirstJobExp[1], 1800, 20000, 140000, 700000, 2800000;
+	setarray .FirstExp[1], 2500, 30000, 110000, 260000, 560000;
+	setarray .FirstJobExp[1], 1800, 20000, 88000, 210000, 460000;
 	setarray .Zeny[1], 3000, 10000, 25000, 50000, 100000;
 	setarray .Awakening[1], 2, 3, 4, 5, 6;
 	setarray .Dust[1], 1, 2, 3, 4, 5;
@@ -778,19 +778,19 @@ S_Reward:
 		getitem 60005, 1;	// Radiant Shard
 		break;
 	case 3:
-		getexp 300000, 210000;
+		getexp 130000, 110000;
 		Zeny += 25000;
 		getitem 60007, 1;	// Corruption Shard
 		getitem 60003, 2;	// Ascension Shard
 		break;
 	case 4:
-		getexp 1400000, 1000000;
+		getexp 310000, 260000;
 		Zeny += 40000;
 		getitem 60004, 2;	// Turmoil Shard
 		getitem 60005, 2;	// Radiant Shard
 		break;
 	case 5:
-		getexp 5000000, 3500000;
+		getexp 630000, 520000;
 		Zeny += 80000;
 		getitem 60007, 1;	// Corruption Shard
 		getitem 60004, 2;	// Turmoil Shard
@@ -1250,7 +1250,7 @@ a1_camp,76,117,6	script	Scout Ylva	4_F_JOB_HUNTER,{
 		mes "Then you've seen it. It's spreading, slowly. The road east of the trail leads into a hollow where " +
 			"even the mushrooms glow with it.";
 		mes "Take this. Skyreach sent it with us for whoever could walk in there and come back.";
-		getexp 4000000, 2800000;
+		getexp 560000, 460000;
 		Zeny += 60000;
 		getitem 60006, 8;	// Shard Dust
 		getitem 60003, 2;	// Ascension Shard
@@ -1282,7 +1282,7 @@ a1_camp,76,117,6	script	Scout Ylva	4_F_JOB_HUNTER,{
 		mes "All three lean toward the same place: the hollow's south-west roots, where they grow thickest. There's " +
 			"a cleft in them there, and you can feel the heat coming out of it from ten paces away.";
 		mes "That's where it fell. Whatever's down there is what keeps all of this burning. Go and put it out.";
-		getexp 3000000, 2100000;
+		getexp 480000, 390000;
 		Zeny += 40000;
 		close;
 	default:
@@ -1367,7 +1367,7 @@ a1_ember01,57,345,6	script	Brandr the Unfinished	4_M_KNIGHT_SILVER,{
 		completequest 91019;
 		mes "There. Whole at last, or as whole as I'll ever be. Take this, from what the forge dropped around me.";
 		callfunc "F_SideGear", 4;
-		getexp 3600000, 2500000;
+		getexp 530000, 430000;
 		Zeny += 50000;
 		mes "^777777(The gear is unidentified: a Magnifier shows its bonuses.)^000000";
 		close;
@@ -1413,7 +1413,7 @@ a1_ember02,370,206,6	script	Scout Eir	4_F_JOB_HUNTER,{
 		}
 		completequest 91020;
 		mes "It's slower now. Not out, but slower. Skyreach would want you to have these.";
-		getexp 4000000, 2800000;
+		getexp 560000, 460000;
 		Zeny += 60000;
 		getitem 60006, 8;	// Shard Dust
 		getitem 60003, 2;	// Ascension Shard

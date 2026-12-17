@@ -45,8 +45,9 @@ test("jobBonus_ShouldAddNothing_WhenGivenAClassWithoutData", () => {
   assert.deepEqual(jobBonus(DATA, 4046, 50), [0, 0, 0, 0, 0, 0]);
 });
 
-test("statCost_ShouldFollowThePreRenewalFormula_WhenGivenAStatsValue", () => {
-  assert.deepEqual([1, 10, 11, 20, 21, 90, 91, 98].map(statCost), [2, 2, 3, 3, 4, 10, 11, 11]);
+test("statCost_ShouldFollowRenewalsFormula_WhenGivenAStatsValue", () => {
+  assert.deepEqual([1, 10, 11, 20, 21, 90, 91, 99, 100, 104, 105].map(statCost),
+    [2, 2, 3, 3, 4, 10, 11, 11, 16, 16, 20]);
 });
 
 test("skillTrees_ShouldGiveEachTreesLevelsAndTheSkillsOutsideThem_WhenGivenLearnedSkills", () => {

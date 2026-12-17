@@ -11,7 +11,7 @@ It reads:
   prices, the Shard Exchange's line, F_WebTradeMost, the Essences, the item ranges of F_FixedPower, the option range of
   F_IsCorrupted and the uniques' range, which F_Corrupt rerolls with F_RollUnique;
 - npc/custom/refiner.txt: the chances, stone tiers, stones, fee and Warding Seal;
-- db/pre-re/refine.yml: the ATK or DEF each refine level adds (#137);
+- db/re/refine.yml: the ATK or DEF each refine level adds (#137);
 - npc/custom/bonuses.txt's F_RefineScales: the items whose bonuses refining raises too;
 - src/map/script.cpp's script_refine_scaled and src/map/script_constants.hpp: the bonus types whose amount refining
   raises, to tell which rolled options (db/import/item_randomopt_db.yml, and those npc/custom/loot.txt adds up with
@@ -174,9 +174,9 @@ def unique_rolls():
 def refine_bonuses():
     """What refining adds by refine level 0 to 10, in hundredths: 'armor' DEF, and by weapon level 1 to 4 'weapon'
     ATK and 'weaponRandom', the most a hit adds on top of it past refine.yml's safe level for that weapon level
-    (db/pre-re/refine.yml)."""
+    (db/re/refine.yml)."""
     groups = {group['Group']: group['Levels'] for group in
-              yaml.safe_load((ROOT / 'db/pre-re/refine.yml').read_text(encoding='utf-8'))['Body']}
+              yaml.safe_load((ROOT / 'db/re/refine.yml').read_text(encoding='utf-8'))['Body']}
 
     def by_level(levels, key):
         values = {row['Level']: row.get(key, 0) for row in levels['RefineLevels']}

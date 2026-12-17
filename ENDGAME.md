@@ -199,9 +199,8 @@ for each area and @power. The plan is to extend it rather than replace it:
   the recommended attack and defense for a Waystone from the bag (also while working it) and the plain power of each
   tier it sells, and the Waykeeper repeats it in the run's brief, with the character's own and a warning naming each
   side below 80% of it. A run's monsters are raised to a typical area of its level, so each side starts at that
-  level's power (2040 at Tier 1, 80 more a tier); Hardened and Armored raise the attack needed (Armored only for
-  the share of a character's damage that isn't critical, since criticals ignore DEF), and Savage and Hasty the
-  defense, along the power curve.
+  level's power (2040 at Tier 1, 80 more a tier); Hardened and Armored raise the attack needed, and Savage
+  and Hasty the defense, along the power curve.
 - **No scaling to power.** Monster strength doesn't follow the character's power (section 6). The one exception is
   the Proving Hall's ease setting.
 - **Record it.** Each character's power is saved once a day, and the portal draws its history. It's cheap to build,

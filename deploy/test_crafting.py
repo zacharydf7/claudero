@@ -55,7 +55,6 @@ class CraftingTests(unittest.TestCase):
         self.assertEqual(self.DATA['uniqueRolls']['61001'], [[4, 10], [22, 20], [1, 300]])
         self.assertEqual(self.DATA['socketable'][0], 2201)
         # A unique's 2-slot copy (Stepless Sandals) and its copy made from the old 1-slot copy both lead to the unique.
-        self.assertIn([610011, 61001], self.DATA['originals'])
         self.assertIn([680012, 61001], self.DATA['originals'])
 
     def test_refine_scaled_types_should_name_every_listed_bonus_when_given_script_cpp(self):

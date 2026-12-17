@@ -16,12 +16,11 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 FIRST_INDEX = 1500  # map IDs of the copies, past the official ones in db/map_index.txt
 
-# Memory Rifts (npc/custom/rifts.txt, deploy/rifts.py): copies of the official maps that the server's official spawn
-# files fill with at least 20 monsters, each in the act that RIFT_LEVELS gives for its monsters' average level, leaving
-# out the novice, job change, quest and prison maps. Each act's copies are named a<act>_rift<number> by their place
+# Memory Rifts (npc/custom/rifts.txt, deploy/rifts.py): copies of the official maps that the pre-renewal spawn files
+# fill with at least 20 monsters, leaving out the novice, job change, quest and prison maps. Each is in the act that
+# suited its monsters' average level before renewal raised many of them. Each act's copies are named a<act>_rift<number> by their place
 # here, except that Prontera's south field keeps the name a1_rift it had first. Characters save the map they're on, so
 # add new maps at the end of an act's list.
-RIFT_LEVELS = {1: (1, 34), 2: (35, 56), 3: (57, 72), 4: (73, 86), 5: (87, 999)}
 RIFTS = {
     1: """prt_fild08 gef_fild00 gef_fild07 pay_fild03 prt_fild05 prt_fild06 yuno_fild04 gef_fild04 moc_fild07
         moc_fild12 prt_fild01 moc_fild01 prt_fild00 prt_sewb1 prt_fild02 prt_fild09 gef_fild01 pay_fild04 pay_fild08
@@ -274,7 +273,7 @@ def set_block(path, lines):
 
 
 def main():
-    official = read_cache(REPO / "db/map_cache.dat") | read_cache(REPO / "db/pre-re/map_cache.dat")
+    official = read_cache(REPO / "db/map_cache.dat") | read_cache(REPO / "db/re/map_cache.dat")
     for name, source, _, _ in CLONES:
         assert len(name) <= 11, f"{name}: map names have 11 characters at most"
         assert source in official, f"{source} isn't in the map cache"

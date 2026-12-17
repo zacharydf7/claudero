@@ -1,6 +1,6 @@
-# EvermoreRO — Pre-Renewal rAthena Server (Docker)
+# EvermoreRO — Renewal rAthena Server (Docker)
 
-A pre-renewal Ragnarok Online private server built on [rAthena](https://github.com/rathena/rathena),
+A renewal Ragnarok Online private server built on [rAthena](https://github.com/rathena/rathena),
 running fully in Docker (3 game servers + MariaDB).
 
 ## What's configured
@@ -8,7 +8,7 @@ running fully in Docker (3 game servers + MariaDB).
 | Setting            | Value                                              |
 |--------------------|----------------------------------------------------|
 | Emulator           | rAthena (latest)                                   |
-| Mode               | **Pre-Renewal** (`#define PRERE` in `src/config/renewal.hpp`) |
+| Mode               | **Renewal** (`PRERE` commented out in `src/config/renewal.hpp`) |
 | Server name        | `EvermoreRO` (`tools/docker/asset/char_conf.txt`)  |
 | Self-registration  | Enabled (`conf/import/login_conf.txt`)             |
 | Rates              | 5x EXP / 3x drop (`conf/import/battle_conf.txt`)   |
@@ -72,7 +72,7 @@ map servers use it to log in to the login server, so the game client can't use i
 
 ## Connecting a client
 
-The server is only half of the setup — you also need a **pre-renewal RO client**
+The server is only half of the setup — you also need a **renewal RO client**
 configured to point at this server. In short:
 
 1. Get a pre-packaged client kit compatible with packetver `20260219` (the value

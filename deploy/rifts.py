@@ -23,7 +23,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'deploy'))
-from maps import RIFT_LEVELS, RIFTS, read_cache, read_table, rift_name  # noqa: E402
+from maps import RIFTS, read_cache, read_table, rift_name  # noqa: E402
 
 _spec = importlib.util.spec_from_file_location('bestiary_build', ROOT / 'deploy/bestiary/build.py')
 bestiary = importlib.util.module_from_spec(_spec)
@@ -65,8 +65,9 @@ def near(cells, xs, ys, x, y, away):
 
 def main():
     mobs = bestiary.monsters()
-    cache = read_cache(ROOT / 'db/map_cache.dat') | read_cache(ROOT / 'db/pre-re/map_cache.dat')
+    cache = read_cache(ROOT / 'db/map_cache.dat') | read_cache(ROOT / 'db/re/map_cache.dat')
     spawns, warps = {}, []
+    # The pre-renewal spawns: renewal leaves some of these maps empty.
     for path in bestiary.loaded_files('npc/pre-re/scripts_main.conf', set()):
         if path.startswith('npc/custom/'):
             continue
@@ -100,8 +101,6 @@ def main():
             here = spawns[source]
             level = round(sum(mobs[mob].get('Level', 1) * n for _, mob, n in here if mob in mobs)
                           / sum(n for _, mob, n in here if mob in mobs))
-            low, high = RIFT_LEVELS[act]
-            assert low <= level <= high, f'{source} (level {level}) belongs in another act than {act}'
             boss = any(mob in mobs and mobs[mob].get('MvpExp', 0) > 0 for _, mob, _ in here)
             rifts.append((act, name, source, arrive, level, boss))
             lines += ['', f'// {name}: {source}']

@@ -48,7 +48,7 @@ BUILDINGS = {
     ],
     LAB: [
         703, 705, 706, 707, 709, 710, 711, 712, 713, 748, 749, 902, 905, 907, 908, 921, 924, 937, 938, 939, 945,
-        970, 971, 972, 979, 1019, 1032, 1033, 1066, 1067, 1068, 7012, 7033, 7068, 7154, 7158, 7182, 7186, 7193, 7194,
+        970, 971, 972, 1019, 1032, 1033, 1066, 1067, 1068, 7012, 7033, 7068, 7154, 7158, 7182, 7186, 7193, 7194,
         7198, 7220, 7222, 7326, 7510, 7565,
     ],
     BARRACKS: [
@@ -111,7 +111,7 @@ def main():
     # out, since they respawn too seldom to farm.
     steady = set()
     sold = set()    # items an NPC shop sells, which zeny could otherwise turn into Supplies
-    for path in bestiary.loaded_files('npc/pre-re/scripts_main.conf', set()):
+    for path in bestiary.loaded_files('npc/re/scripts_main.conf', set()):
         for line in (ROOT / path).read_text(encoding='utf-8', errors='replace').splitlines():
             m = bestiary.SPAWN.match(line)
             if m and m[1] in ours and int(m[2]) in mobs:
@@ -122,9 +122,9 @@ def main():
             if m:
                 sold.update(int(entry.split(':')[0]) for entry in m[1].split(','))
     listed = {item for items in BUILDINGS.values() for item in items}
-    etc = {item['AegisName']: item['Id'] for db in ('db/pre-re/item_db_etc.yml', 'db/import/item_db.yml')
+    etc = {item['AegisName']: item['Id'] for db in ('db/re/item_db_etc.yml', 'db/import/item_db.yml')
            for item in yaml.safe_load((ROOT / db).read_text(encoding='utf-8'))['Body']
-           if 'AegisName' in item and item.get('Type', 'Etc') == 'Etc' and (db.startswith('db/pre-re')
+           if 'AegisName' in item and item.get('Type', 'Etc') == 'Etc' and (db.startswith('db/re')
                                                                              or item['Id'] in listed)}
     best = {}   # item ID: its best drop rate on a monster other than a boss
     best_steady = {}    # the same, on the act maps

@@ -88,7 +88,7 @@ def piece(client, path, palette=None):
 def headgear_views():
     """The views of every headgear in the server's item databases."""
     views = set()
-    for name in ('db/pre-re/item_db_equip.yml', 'db/import/item_db.yml'):
+    for name in ('db/re/item_db_equip.yml', 'db/import/item_db.yml'):
         for item in yaml.safe_load((ROOT / name).read_text(encoding='utf-8')).get('Body') or []:
             slots = item.get('Locations', {})
             if item.get('View') and any(slot.startswith(('Head_', 'Costume_Head')) for slot in slots):

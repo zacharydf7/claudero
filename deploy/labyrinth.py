@@ -42,7 +42,7 @@ def nearest(cells, xs, ys, reach, target, taken):
 
 def main():
     mobs = bestiary.monsters()
-    cache = read_cache(ROOT / 'db/map_cache.dat') | read_cache(ROOT / 'db/pre-re/map_cache.dat')
+    cache = read_cache(ROOT / 'db/map_cache.dat') | read_cache(ROOT / 'db/re/map_cache.dat')
     found = {}
     for m in spawn_lines(mobs, 'act*.txt'):
         found.setdefault(m[1], []).append((int(m[2]), int(m[3])))

@@ -28,7 +28,7 @@ const ALBUM: AlbumData = {
     13: [[2, 10, 12, 15, 20, 25], [3, 3, 6, 9, 12, 15]] },
   elements: ["Neutral", "Water", "Earth", "Fire", "Wind", "Poison", "Holy", "Dark", "Ghost", "Undead"],
   elementBonus: 3, sizeBonus: 5, sizeCards: 2, mvpCards: 1, step: 2, cap: 25, rankSpares: [0, 1, 3, 4, 5], trade: 3,
-  eliteOffsets: [80000, 53000],
+  eliteOffsets: [80000, 20000],
 };
 // Card 11's foil and elite card.
 const COPIES = new Map([[70011, { card: 11, rank: 4 }], [80011, { card: 11, rank: 5 }]]);
@@ -59,13 +59,13 @@ test("ownBonuses_ShouldAddEachKindAtItsRankAndCapExp_WhenGivenCards", () => {
   assert.deepEqual(ownBonuses(ALBUM, new Set([11]), () => 1), ["STR +1", "Poison resistance +1.5%"]);
 });
 
-// The game's two card ID ranges (album.txt's $@CardFirst and $@CardLast): 4801 is bit 800 and 32001 bit 999.
-const RANGES: [number, number][] = [[4001, 4999], [32001, 32999]];
+// The game's two card ID ranges (album.txt's $@CardFirst and $@CardLast): 4801 is bit 800 and 63001 bit 999.
+const RANGES: [number, number][] = [[4001, 4999], [63001, 63999]];
 
 test("cardRank_ShouldCountSparesByCardBit_WhenGivenSpares", () => {
   // 4803 (bit 802) has its foil in too, and 4804 (bit 803) its foil and elite card.
   const spares = Object.assign(Array(1000).fill(0), { 800: 1, 802: 4, 803: 5, 999: 3 });
-  assert.deepEqual([4802, 4801, 32001, 4803, 4804].map((card) => cardRank(ALBUM, spares, RANGES, card)),
+  assert.deepEqual([4802, 4801, 63001, 4803, 4804].map((card) => cardRank(ALBUM, spares, RANGES, card)),
     [1, 2, 3, 4, 5]);
 });
 

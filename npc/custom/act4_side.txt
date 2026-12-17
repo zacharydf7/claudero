@@ -41,7 +41,7 @@ a4_fild01,370,230,4	script	Gravedigger	4_M_EINMINER,{
 		F_Take(7212, 8);	// Hung Doll
 		completequest 94001;
 		mes "Enough for a row of graves. Here, the dead left these behind, and the living need them more.";
-		getexp 850000, 600000;
+		getexp 240000, 200000;
 		Zeny += 25000;
 		getitem 60012, 15;	// Large Health Potion
 		getitem 60015, 8;	// Large Mana Potion
@@ -93,7 +93,7 @@ a4_fild02,338,317,4	script	Bonesmith	4_M_JOB_BLACKSMITH,{
 		completequest 94002;
 		mes "Old plate, new shape. Here's the best of it, and something to see what you've got.";
 		callfunc "F_SideGear", 3;
-		getexp 1000000, 700000;
+		getexp 260000, 210000;
 		Zeny += 30000;
 		getitem 611, 5;	// Magnifier
 		mes "^777777(The gear is unidentified: a Magnifier shows its bonuses.)^000000";
@@ -135,7 +135,7 @@ a4_shore,250,205,4	script	Shore Warden	4_M_NFDEADSWDMAN,{
 		}
 		completequest 94003;
 		mes "The new souls are walking up the beach on their own. Take these: the dead pay their passage in odd coin.";
-		getexp 1200000, 850000;
+		getexp 290000, 240000;
 		Zeny += 35000;
 		getitem 60006, 5;	// Shard Dust
 		getitem 60002, 3;	// Growth Shard
@@ -187,7 +187,7 @@ a4_dun02,198,39,4	script	Grieving Grandmother	4_F_HUGRANMA,{
 		completequest 94004;
 		mes "He's here, he's holding my hand! We'll go up together now. Take what I was buried with. I won't need it.";
 		callfunc "F_SideGear", 4;
-		getexp 1900000, 1300000;
+		getexp 370000, 300000;
 		Zeny += 50000;
 		mes "^777777(The gear is unidentified: a Magnifier shows its bonuses.)^000000";
 		close;
@@ -301,7 +301,7 @@ a4_camp,182,177,4	script	Lamplighter	4_M_03,{
 			"two Socket Shards from the lantern fund.";
 		mes "^0000FF(The lanterns' light stays with you: Max SP +3% for good.)^000000";
 		recalculatestat;
-		getexp 1100000, 770000;
+		getexp 270000, 220000;
 		Zeny += 100000;
 		getitem 60008, 2;	// Socket Shard
 		close;
@@ -462,7 +462,7 @@ a4_dun04,206,43,4	script	Nameless Tomb	4_NFCOFFIN,{
 	mes "\"Aurelian.\" The lid grinds aside on its own, and a voice like dry leaves says the name back to you. " +
 		"Inside lies the treasure of a king who once wore the sun.";
 	callfunc "F_QuestReward", 94008, 78, 86;
-	getexp 2200000, 1500000;
+	getexp 400000, 320000;
 	Zeny += 60000;
 	close;
 

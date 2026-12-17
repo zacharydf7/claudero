@@ -43,7 +43,7 @@ a3_fild01,214,327,4	script	Jungle Medic	2_M_ALCHE,{
 		completequest 93001;
 		mes "That's enough antivenom for every scout in the village. Take some of my stock, and two berries I was " +
 			"saving for a bad day.";
-		getexp 140000, 100000;
+		getexp 88000, 73000;
 		Zeny += 12000;
 		getitem 60012, 10;	// Large Health Potion
 		getitem 60015, 5;	// Large Mana Potion
@@ -95,7 +95,7 @@ a3_fild02,199,364,4	script	Outfitter	4_M_COWRAIDERS1,{
 		completequest 93002;
 		mes "Wootan work, every piece. Here's the best I've made from it, and something to see what you've got.";
 		callfunc "F_SideGear", 3;
-		getexp 180000, 125000;
+		getexp 100000, 83000;
 		Zeny += 15000;
 		getitem 611, 5;	// Magnifier
 		mes "^777777(The gear is unidentified: a Magnifier shows its bonuses.)^000000";
@@ -141,7 +141,7 @@ a3_fild03,357,281,4	script	Webwood Ranger	4_F_JOB_HUNTER,{
 		}
 		completequest 93003;
 		mes "All four home, and only one of them screaming in his sleep! They pooled what they had left for you.";
-		getexp 260000, 180000;
+		getexp 120000, 100000;
 		Zeny += 20000;
 		getitem 60006, 4;	// Shard Dust
 		getitem 60002, 2;	// Growth Shard
@@ -234,7 +234,7 @@ a3_fild04,45,144,4	script	Big-Game Hunter	4_M_JOB_HUNTER,{
 		mes "That's the Man-Eater's hide, scars and all. My bearers can rest now. Take the pick of what I brought " +
 			"for the hunt.";
 		callfunc "F_SideGear", 4;
-		getexp 380000, 260000;
+		getexp 150000, 120000;
 		Zeny += 30000;
 		mes "^777777(The gear is unidentified: a Magnifier shows its bonuses.)^000000";
 		close;
@@ -325,7 +325,7 @@ a3_fild05,69,354,4	script	Wreck Diver	4_M_SEAMAN,{
 		completequest 93007;
 		mes "All four ships named. The families will know, and the salvage rights are mine. Here's your share, and a " +
 			"Socket Shard from the Saltpenny's strongbox.";
-		getexp 200000, 140000;
+		getexp 110000, 88000;
 		Zeny += 60000;
 		getitem 60008, 1;	// Socket Shard
 		close;
@@ -482,7 +482,7 @@ a3_dun03,170,30,4	script	Reliquary	4_TREASURE_BOX,{
 	mes "^0000FF(The hymns stay with you: you gain 5 stat points.)^000000";
 	callfunc "F_QuestPoints";
 	callfunc "F_QuestReward", 93008, 64, 72;
-	getexp 450000, 300000;
+	getexp 170000, 130000;
 	Zeny += 40000;
 	close;
 

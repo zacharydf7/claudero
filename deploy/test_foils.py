@@ -85,10 +85,10 @@ class FoilTests(unittest.TestCase):
             foils.scale_text('MATK +3', [(3, 4, 1, False), (300, 360, 100, False)])
 
     def test_foil_entry_should_rename_and_keep_set_lines_when_given_a_card_entry(self):
-        entry = ('[4786] = {\n\t\tidentifiedDisplayName = "Withered Willow Card",\n\t\tidentifiedDescriptionName = '
+        entry = ('[63786] = {\n\t\tidentifiedDisplayName = "Withered Willow Card",\n\t\tidentifiedDescriptionName = '
                  '{ "VIT +2", "^2E8B57Witchwalker set: AGI +2^000000", "Weight:^009900 1^000000" },\n\t}')
-        foil = foils.foil_entry(entry, 4786, 74786, [(2, 3, 1, False)])
-        self.assertIn('[74786] = {', foil)
+        foil = foils.foil_entry(entry, 63786, 73786, [(2, 3, 1, False)])
+        self.assertIn('[73786] = {', foil)
         self.assertIn('"Foil Withered Willow Card"', foil)
         self.assertIn('{ "VIT +3", "^2E8B57Witchwalker set: AGI +2^000000", "Weight:^009900 1^000000" }', foil)
 
@@ -109,10 +109,12 @@ class FoilTests(unittest.TestCase):
         items, aegis = foils.hunt_build.item_table()
         info = foils.ITEM_INFO.read_bytes().decode('cp949')
         official = foils.translation_files(foils.ROOT / 'deploy/generated/translation')[
-            'SystemEN/LuaFiles514/itemInfo.lua'].decode('cp949')
+            'SystemEN/LuaFiles514/itemInfo.lua'].decode('cp949', 'replace')
         description = r'\bidentifiedDescriptionName = \{(.*?)\}'
-        number = r'(?<![\w.])[+-]?(\d+(?:\.\d+)?)%?(?![\w.])'
-        for kind, card in [(kind, card) for kind, cards in foils.copies(items, aegis) for card in cards]:
+        number = r'(?<![\w.])[+-]?(\d+(?:\.\d+)?)%?(?!\w|\.\d)'
+        # This server's own cards: the translation's text leaves numbers out of some official ones and gives others'
+        # once for several bonuses.
+        for kind, card in [(kind, card) for kind, cards in foils.copies(items, aegis) for card in cards if card > 4999]:
             script, changes = foils.scale_script(items[card].get('Script', ''), kind)
             entry = re.search(r'\n\t\[%d\] = \{(.*?)\n\t\}' % kind.id(card), info, re.S)[1]
             text = re.search(description, entry, re.S)[1]
@@ -139,7 +141,7 @@ class FoilTests(unittest.TestCase):
         db = foils.ITEM_DB.read_text(encoding='utf-8')
         info = foils.ITEM_INFO.read_bytes().decode('cp949')
         official = foils.translation_files(foils.ROOT / 'deploy/generated/translation')[
-            'SystemEN/LuaFiles514/itemInfo.lua'].decode('cp949')
+            'SystemEN/LuaFiles514/itemInfo.lua'].decode('cp949', 'replace')
         illust = foils.ILLUST.read_bytes().decode('cp949')
         for kind, cards in foils.copies(items, aegis):
             self.assertIn(foils.item_db_block(items, cards, kind), db, stale)

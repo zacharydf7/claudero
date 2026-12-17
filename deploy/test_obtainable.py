@@ -16,15 +16,13 @@ class ObtainableTests(unittest.TestCase):
     HIDDEN_MONSTERS = set(DATA['hidden']['monsters'])
 
     def test_written_file_should_show_items_with_a_source_when_given_drops_shops_and_random_rewards(self):
-        # Jellopy (drops), Red Potion (shop), a tier unique and its socketed copy, a charm, a Venture's unique, gear
-        # only the loot's bases give (Arm Guard) and a starting item (Adventurer's Traveling Clothes).
-        for item in (909, 501, 61001, 680012, 64101, 61470, 2117, 2393):
+        # Jellopy (drops), a tier unique and its socketed copy, a charm, a Venture's unique, gear only the loot's bases
+        # give (Arm Guard) and a starting item (Adventurer's Traveling Clothes).
+        for item in (909, 61001, 680012, 64101, 61470, 2117, 2393):
             self.assertNotIn(item, self.HIDDEN_ITEMS, item)
 
-    def test_written_file_should_hide_items_nothing_gives_when_given_old_copies_and_undropped_mythics(self):
-        # An old socketed copy of a unique (deploy/sockets/build.py) and the mythic Last Rite, which drops nowhere yet.
-        for item in (610054, 66001):
-            self.assertIn(item, self.HIDDEN_ITEMS, item)
+    def test_written_file_should_hide_items_nothing_gives_when_given_undropped_mythics(self):
+        self.assertIn(66001, self.HIDDEN_ITEMS)   # the mythic Last Rite, which drops nowhere yet
 
     def test_written_file_should_show_this_servers_monsters_when_given_ones_only_scripts_spawn(self):
         # A Venture boss (Dreadmare) and a spawned one (Poring) show; Santa Poring, which nothing spawns here, doesn't.

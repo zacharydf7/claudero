@@ -56,7 +56,7 @@ class ActQuestTests(unittest.TestCase):
 
     def test_album_set_should_split_regular_and_boss_cards_when_given_the_christmas_set(self):
         found = acts.album_set('Christmas')
-        self.assertEqual((len(found['regular']), found['boss']), (10, [4863, 4864]))
+        self.assertEqual((len(found['regular']), found['boss']), (10, [63863, 63864]))
 
     def test_card_ranges_should_pair_each_first_card_with_its_last_when_called(self):
         self.assertEqual(acts.card_ranges()[0], [4001, 4999])

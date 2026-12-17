@@ -24,7 +24,7 @@ OnInit:
 	$@CBEliteKills = 10;
 	$@CBEliteBoost = 100;
 	$@CBFoil = 10;	// the percent chance a kill bounty's card is its foil
-	setarray $@CBFoilOffset, 70000, 43000;	// what a foil adds to its card's ID (deploy/foils/build.py's FOIL)
+	setarray $@CBFoilOffset, 70000, 10000;	// what a foil adds to its card's ID (deploy/foils/build.py's FOIL)
 	$@CBMarks = 5;
 	end;
 }
@@ -136,7 +136,7 @@ function	script	F_CardBountyPick	{
 }
 
 // F_CardBountyCopy(<card>, <offsets>): the ID of a card's foil or elite copy, from that copy's two offsets (cards
-// 4001-4999, then 32001-32999).
+// 4001-4999, then 63001-63999).
 function	script	F_CardBountyCopy	{
 	return getarg(0) + getelementofarray(getarg(1), getarg(0) > 4999);
 }

@@ -1,6 +1,6 @@
 //===== Memory Rifts =========================================
 //= The act maps get monsters of their own, so the classic ones live on through a rift in each camp. It opens onto
-//= copies of the official maps whose levels fit the act (rift_maps.txt, written by deploy/rifts.py), kept apart from
+//= copies of the official maps, each act with its own set (rift_maps.txt, written by deploy/rifts.py), kept apart from
 //= the rest of the world, each with its official spawns: the same monsters, counts, respawn times and MVPs. The album's
 //= sets of official cards and the twelve common cards stay collectible there.
 //= Each rift opens onto ten of its act's maps a week, a new ten every Monday at 00:00 UTC, working through them all;

@@ -43,6 +43,14 @@ a1_camp,64,150,4	script	Mastery Keeper	4_M_SAGE_A,{
 		mes "Ranks 1 and 2: " + sprintf(.@bonus$[.@line], .@per[.@line]) + " each" + (.@rank ? ", now "
 			+ sprintf(.@bonus$[.@line], .@per[.@line] * min(.@rank, 2)) : "") + ".";
 		mes "Rank 3: " + .@perk$[.@line] + (.@rank >= 3 ? " (earned)." : ".");
+		// The perks S_Grant holds back, and those that skip the classes that can learn the skill.
+		if (.@line == 10 || .@line == 11 || .@line == 15)
+			mes "A class that can learn " + (.@line == 11 ? "Gank" : "the skill") + " itself has to learn part of it " +
+				"before the perk raises it.";
+		if (.@line == 11)
+			mes "Steal adds nothing for classes that can learn it themselves.";
+		else if (.@line == 4 || .@line == 6 || .@line == 9)
+			mes "It adds nothing for classes that can learn the " + (.@line == 9 ? "skills" : "skill") + " themselves.";
 		mes "Ranks come from " + .@earn$[.@line] + ".";
 		next;
 	}
@@ -130,7 +138,19 @@ S_Check:
 		callfunc "F_LegacyAddXP", .@legacy, .Name$[.@line] + " mastery rank " + .@rank;
 	return;
 
+// S_Grant <skill>, <level>, <learned first>, <own>: a perk's skill. When the character's class can learn it (<own>), it
+// waits until they've learned <learned first> levels: a skill can't be raised while something grants it, and granted
+// levels don't count toward the skills that need it. Merchants and Thieves are never granted their first class's
+// skills: it has too few to leave one unfinished, and they can't change class until their points are spent.
+S_Grant:
+	if (!getarg(3) || getskilllv(getarg(0)) >= getarg(2))
+		skill getarg(0), getarg(1);
+	return;
+
 OnPCStatCalcEvent:
+	.@base = eaclass() & EAJ_BASEMASK;
+	.@line = eaclass() & EAJ_UPPERMASK;
+	.@super = .@line == EAJ_SUPER_NOVICE;
 	if (#Mastery[0]) {	// Knight
 		bonus bMaxHPrate, 3 * cap_value(#Mastery[0], 0, 2);
 		if (#Mastery[0] >= 3)
@@ -156,14 +176,14 @@ OnPCStatCalcEvent:
 	}
 	if (#Mastery[4]) {	// Hunter
 		bonus bLongAtkRate, 3 * cap_value(#Mastery[4], 0, 2);
-		if (#Mastery[4] >= 3)
+		if (#Mastery[4] >= 3 && !.@super && .@base != EAJ_ARCHER)	// an Archer learns more than Lv 5
 			skill "AC_CONCENTRATION", 5;
 	}
 	if (#Mastery[5])	// Bard; the perk is on kill
 		bonus bDelayrate, -3 * cap_value(#Mastery[5], 0, 2);
 	if (#Mastery[6]) {	// Priest
 		bonus bHealPower2, 5 * cap_value(#Mastery[6], 0, 2);
-		if (#Mastery[6] >= 3)
+		if (#Mastery[6] >= 3 && !.@super && .@base != EAJ_ACOLYTE && .@line != EAJ_CRUSADER)
 			skill "AL_HEAL", 5;
 	}
 	if (#Mastery[7])	// Monk; the perk is on kill
@@ -175,7 +195,7 @@ OnPCStatCalcEvent:
 	}
 	if (#Mastery[9]) {	// Alchemist
 		bonus bAddItemHealRate, 5 * cap_value(#Mastery[9], 0, 2);
-		if (#Mastery[9] >= 3) {
+		if (#Mastery[9] >= 3 && !.@super && .@base != EAJ_MERCHANT) {
 			skill "MC_DISCOUNT", 10;
 			skill "MC_OVERCHARGE", 10;
 		}
@@ -183,11 +203,12 @@ OnPCStatCalcEvent:
 	if (#Mastery[10]) {	// Assassin
 		bonus bCritical, 3 * cap_value(#Mastery[10], 0, 2);
 		if (#Mastery[10] >= 3)
-			skill "AS_CLOAKING", 10;
+			callsub S_Grant, "AS_CLOAKING", 10, 3, .@line == EAJ_ASSASSIN;
 	}
 	if (#Mastery[11] >= 3) {	// Rogue; its Item Find is in loot.txt
-		skill "TF_STEAL", 10;
-		skill "RG_SNATCHER", 10;
+		if (!.@super && .@base != EAJ_THIEF)
+			skill "TF_STEAL", 10;
+		callsub S_Grant, "RG_SNATCHER", 10, 4, .@line == EAJ_ROGUE || (.@super && (eaclass() & EAJL_THIRD));
 	}
 	if (#Mastery[12]) {	// Star Gladiator
 		bonus2 bAddClass, Class_Boss, 3 * cap_value(#Mastery[12], 0, 2);
@@ -201,7 +222,7 @@ OnPCStatCalcEvent:
 	if (#Mastery[15]) {	// Ninja
 		bonus bFlee, 5 * cap_value(#Mastery[15], 0, 2);
 		if (#Mastery[15] >= 3)
-			skill "NJ_UTSUSEMI", 5;
+			callsub S_Grant, "NJ_UTSUSEMI", 5, 4, .@line == EAJ_NINJA || .@line == EAJ_KAGEROUOBORO;
 	}
 	if (#Mastery[16]) {	// Super Novice
 		bonus bAllStats, 2 * cap_value(#Mastery[16], 0, 2);

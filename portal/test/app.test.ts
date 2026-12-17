@@ -103,7 +103,7 @@ const EVENTS: EventsData = { events: [{ key: "christmas",
   quests: [{ ...QUEST, id: 90501, title: "The Stolen Presents", giver: "Santa Claus", place: "Lutie",
     area: "Lutie Snowfield", targets: [{ count: 30, mob: 1002 }] }],
   respawns: [{ map: "xm_fild01", place: "Lutie Snowfield", mob: 1002, amount: 3, minutes: [5, 5] }],
-  album: { regular: [4001], boss: [909] } }], cardRanges: [[4001, 4999]] };
+  album: { regular: [4001], boss: [909] } }], cardRanges: [[4001, 4999], [63001, 63999]] };
 
 // Nothing gives the Knife or spawns the Poring, and the Lunatic and the Poring Card come only with Christmas.
 const OBTAINABLE = new Obtainable({ hidden: { monsters: [1002], items: [1201] },
@@ -1749,8 +1749,8 @@ test("characters_ShouldListOnlyTheAccountsCharacters_WhenSignedIn", async () => 
 
 test("characters_ShouldShowEachLevelsEXP_WhenBelowTheHighestLevel", async () => {
   const { get, signIn, store } = setup();
-  // A High Wizard's base level 50 takes 213,220 EXP and job level 30 takes 479,053 (db/pre-re/job_exp.yml).
-  store.characters = [{ ...CHARACTER, baseLevel: 50, jobLevel: 30, baseExp: 106610, jobExp: 431147, accountId: 2000000 },
+  // A High Wizard's base level 50 takes 59,031 EXP and job level 30 takes 89,932 (db/re/job_exp.yml).
+  store.characters = [{ ...CHARACTER, baseLevel: 50, jobLevel: 30, baseExp: 29516, jobExp: 80849, accountId: 2000000 },
     { ...CHARACTER, charId: 150001, name: "Capped", accountId: 2000000 }];
   const body = await (await get("/characters", await signIn())).text();
   assert.match(body, /<span aria-hidden="true">Base EXP 50\.0%<\/span><div class="meter" role="img" aria-label="Base EXP 50\.0%"><span\s+style="width: 50%"><\/span><\/div><\/div>/);
@@ -2626,78 +2626,78 @@ test("journal_ShouldHoldTheTimeLeft_WhenGivenStreaksOfLoggedOutCharacters", asyn
 
 test("journal_ShouldShowTheAlbumsSetsAndWhatItsStoredCardsCanDo_WhenGivenTheAlbumTab", async () => {
   const { get, signIn, store } = setup();
-  // The album holds Greenwood Road's cards 4801 and 4803 (bits 800 and 802: word 25, bits 25 and 27), each at rank 2
+  // The album holds Greenwood Road's cards 63801 and 63803 (bits 1799 and 1801: word 58, bits 1 and 3), each at rank 2
   // from one spare taken.
-  const spares = Array(803).fill(0);
-  spares[800] = 1;
-  spares[802] = 1;
-  store.accountNumberVars.set(2000000, new Map([["#AlbC", [...Array(25).fill(0), (1 << 25) | (1 << 27)]],
+  const spares = Array(1802).fill(0);
+  spares[1799] = 1;
+  spares[1801] = 1;
+  store.accountNumberVars.set(2000000, new Map([["#AlbC", [...Array(58).fill(0), (1 << 1) | (1 << 3)]],
     ["#AlbSpare", spares]]));
-  // Five spares of 4801, which it takes two of, and one of 4803, which takes it only partway to rank 3. Then the
-  // set's card 4802 and the Poring Card, which is in no set, both new to the album.
-  store.storages.set(2000000, [{ ...STACK, itemId: 4801, amount: 5 }, { ...STACK, itemId: 4803 },
-    { ...STACK, itemId: 4802 }, { ...STACK, itemId: 4001, amount: 2 }, { ...STACK, amount: 7 }]);
+  // Five spares of 63801, which it takes two of, and one of 63803, which takes it only partway to rank 3. Then the
+  // set's card 63802 and the Poring Card, which is in no set, both new to the album.
+  store.storages.set(2000000, [{ ...STACK, itemId: 63801, amount: 5 }, { ...STACK, itemId: 63803 },
+    { ...STACK, itemId: 63802 }, { ...STACK, itemId: 4001, amount: 2 }, { ...STACK, amount: 7 }]);
   const body = await (await get("/journal?tab=album&act=1", await signIn())).text();
   assert.match(body, /<a href="\/journal\?tab=album" class="here" aria-current="page">Album<\/a>/);
-  assert.match(body, /<strong>2 of 834<\/strong> cards in your album/);
+  assert.match(body, /<strong>2 of 945<\/strong> cards in your album/);
   assert.match(body,
-    /Register:<\/strong> 2 cards in your\s+Kafra storage are new to your album: Card 4802, Poring Card\./);
+    /Register:<\/strong> 2 cards in your\s+Kafra storage are new to your album: Card 63802, Poring Card\./);
   assert.match(body,
     /Rank up:<\/strong> spares in your Kafra storage can rank up 1 card, and bring 1 more partway to the next rank\./);
   assert.match(body,
     /your Kafra storage has enough for Greenwood Road \(6\): pick the card you want in that set's section below\./);
   assert.match(body, /Poring Card<\/a> × 2<\/span><span><span class="muted">no set, 1 spare once it&#39;s in</);
-  assert.match(body, /Card 4801 × 5<\/span><span><span class="muted">rank 2 to 3 with 2 of them</);
-  assert.match(body, /Card 4803 × 1<\/span><span><span class="muted">rank 2, partway to 3</);
+  assert.match(body, /Card 63801 × 5<\/span><span><span class="muted">rank 2 to 3 with 2 of them</);
+  assert.match(body, /Card 63803 × 1<\/span><span><span class="muted">rank 2, partway to 3</);
   assert.match(body, /<h2>Act 1: Greenwood<\/h2>/);
-  assert.match(body, /Card 4801<\/span><span class="muted">rank 2, 5 in storage</);
-  assert.match(body, /<li class="missing"><span>Card 4802<\/span><span class="muted">missing, 1 in storage</);
+  assert.match(body, /Card 63801<\/span><span class="muted">rank 2, 5 in storage</);
+  assert.match(body, /<li class="missing"><span>Card 63802<\/span><span class="muted">missing, 1 in storage</);
   assert.doesNotMatch(body, /<h2>Christmas<\/h2>|Jellopy/);
   // The buttons send requests for the cards in storage, and the trade form picks a missing card to get and three spares
   // that aren't it.
   assert.match(body, /name="action" value="register"><button type="submit">Register them all<\/button>/);
-  assert.match(body, /name="card" value="4802"><button type="submit" class="link" aria-label="Register Card 4802">/);
-  assert.match(body, /name="card" value="4801"><button type="submit" class="link" aria-label="Rank up Card 4801">/);
-  assert.match(body, /<input type="number" name="count" min="1" max="5" value="5"\s+aria-label="Copies of Card 4801/);
-  assert.match(body, /<option value="4802" selected>Card 4802 \(missing\)<\/option>/);
-  assert.equal(body.match(/<option value="4801" selected>Card 4801 ×\s+5<\/option>/g)?.length, 3);
+  assert.match(body, /name="card" value="63802"><button type="submit" class="link" aria-label="Register Card 63802">/);
+  assert.match(body, /name="card" value="63801"><button type="submit" class="link" aria-label="Rank up Card 63801">/);
+  assert.match(body, /<input type="number" name="count" min="1" max="5" value="5"\s+aria-label="Copies of Card 63801/);
+  assert.match(body, /<option value="63802" selected>Card 63802 \(missing\)<\/option>/);
+  assert.equal(body.match(/<option value="63801" selected>Card 63801 ×\s+5<\/option>/g)?.length, 3);
 });
 
 test("journal_ShouldOfferEachStoredFoilAndEliteCardForItsCard_WhenGivenTheAlbumTab", async () => {
   const { get, post, signIn, store } = setup();
-  // The album holds 4801 at rank 3 (three spares taken) and 4803 at rank 4 (its foil in too).
-  const spares = Array(803).fill(0);
-  spares[800] = 3;
-  spares[802] = 4;
-  store.accountNumberVars.set(2000000, new Map([["#AlbC", [...Array(25).fill(0), (1 << 25) | (1 << 27)]],
+  // The album holds 63801 at rank 3 (three spares taken) and 63803 at rank 4 (its foil in too).
+  const spares = Array(1802).fill(0);
+  spares[1799] = 3;
+  spares[1801] = 4;
+  store.accountNumberVars.set(2000000, new Map([["#AlbC", [...Array(58).fill(0), (1 << 1) | (1 << 3)]],
     ["#AlbSpare", spares]]));
-  // The foils of 4801, of 4803 and of the Poring Card, which isn't in the album, and the elite cards of 4801 and 4803.
-  store.storages.set(2000000, [74801, 74803, 74001, 84801, 84803].map((itemId) => ({ ...STACK, itemId })));
+  // The foils of 63801, of 63803 and of the Poring Card, which isn't in the album, and the elite cards of 63801 and 63803.
+  store.storages.set(2000000, [73801, 73803, 74001, 83801, 83803].map((itemId) => ({ ...STACK, itemId })));
   const cookie = await signIn();
   const body = await (await get("/journal?tab=album", cookie)).text();
   assert.match(body, new RegExp(/<strong>1<\/strong> card at rank 3<\/div>\s*<div><strong>1<\/strong> card at rank 4/
     .source + /<\/div>\s*<div><strong>0<\/strong> cards at rank 5/.source));
   assert.match(body, new RegExp(/Ranks 4 and 5:<\/strong> foils and elite cards in your Kafra storage can\s+/.source
-    + /rank up 2 cards: Card 74801, Card 84803\./.source));
+    + /rank up 2 cards: Card 73801, Card 83803\./.source));
   assert.match(body, /<h3>Foils and elite cards \(5\)<\/h3>/);
   assert.match(body,
-    /name="card" value="74801"><button type="submit" class="link" aria-label="Rank up Card 4801 with its foil">/);
+    /name="card" value="73801"><button type="submit" class="link" aria-label="Rank up Card 63801 with its foil">/);
   assert.match(body,
-    /name="card" value="84803"><button type="submit" class="link" aria-label="Rank up Card 4803 with its elite card">/);
+    /name="card" value="83803"><button type="submit" class="link" aria-label="Rank up Card 63803 with its elite card">/);
   assert.match(body, /its card is already at rank 4/);
   assert.match(body, /its card is at rank 3; rank 4 first/);
   assert.match(body, /its card isn&#39;t in your album/);
-  assert.doesNotMatch(body, /value="74803"|value="74001"|value="84801"|new to your album/);
-  await post("/journal/album", { action: "rank", card: "74801" }, cookie);
-  await post("/journal/album", { action: "rank", card: "84803" }, cookie);
-  assert.deepEqual(store.requests.map((r) => [r.kind, r.arg]), [["AlbumRank", "74801"], ["AlbumRank", "84803"]]);
+  assert.doesNotMatch(body, /value="73803"|value="74001"|value="83801"|new to your album/);
+  await post("/journal/album", { action: "rank", card: "73801" }, cookie);
+  await post("/journal/album", { action: "rank", card: "83803" }, cookie);
+  assert.deepEqual(store.requests.map((r) => [r.kind, r.arg]), [["AlbumRank", "73801"], ["AlbumRank", "83803"]]);
 });
 
 test("journal_ShouldShowEmberfallsSetsUnderTheirOwnHeading_WhenGivenItsFilter", async () => {
   const { get, signIn } = setup();
   const cookie = await signIn();
   // Its cards' panels and the Bonuses page name the heading, not an act.
-  const panel = await (await get("/journal?tab=album&card=32171", cookie)).text();
+  const panel = await (await get("/journal?tab=album&card=63171", cookie)).text();
   assert.match(panel, /Emberfall Road set, Emberfall/);
   assert.doesNotMatch(panel, /Act 6/);
   const bonuses = await (await get("/bonuses", cookie)).text();
@@ -2712,52 +2712,52 @@ test("journal_ShouldShowEmberfallsSetsUnderTheirOwnHeading_WhenGivenItsFilter", 
 
 test("journal_ShouldShowTheBinderAndThePickedCardsPanel_WhenGivenACard", async () => {
   const { get, signIn, store } = setup();
-  // The album holds Greenwood Road's 4801 at rank 3, with its foil in storage.
-  const spares = Array(801).fill(0);
-  spares[800] = 3;
-  store.accountNumberVars.set(2000000, new Map([["#AlbC", [...Array(25).fill(0), 1 << 25]], ["#AlbSpare", spares]]));
-  store.storages.set(2000000, [{ ...STACK, itemId: 74801 }]);
+  // The album holds Greenwood Road's 63801 at rank 3, with its foil in storage.
+  const spares = Array(1800).fill(0);
+  spares[1799] = 3;
+  store.accountNumberVars.set(2000000, new Map([["#AlbC", [...Array(58).fill(0), 1 << 1]], ["#AlbSpare", spares]]));
+  store.storages.set(2000000, [{ ...STACK, itemId: 73801 }]);
   const cookie = await signIn();
-  const body = await (await get("/journal?tab=album&card=4801", cookie)).text();
+  const body = await (await get("/journal?tab=album&card=63801", cookie)).text();
   // The binder opens on the card's spread, with its sleeve picked, a silhouette for a missing card, and every card in
   // no set on the spreads after the sets.
   const spread = /<input type="radio" class="switch" name="spread" id="spread-(\d+)" checked>/.exec(body)?.[1];
   assert.match(body, new RegExp(`id="spread-${spread}-pane">[^]*?<h3>Greenwood Road</h3>`));
-  assert.match(body, /<a class="sleeve held picked" href="\/journal\?tab=album&card=4801#binder" data-card="4801">/);
+  assert.match(body, /<a class="sleeve held picked" href="\/journal\?tab=album&card=63801#binder" data-card="63801">/);
   assert.match(body, /<span class="pips" role="img" aria-label="rank 3">●●●○○<\/span>/);
-  assert.match(body, /<a class="sleeve" href="\/journal\?tab=album&card=4802#binder" data-card="4802">/);
+  assert.match(body, /<a class="sleeve" href="\/journal\?tab=album&card=63802#binder" data-card="63802">/);
   assert.match(body, /<h3>Other cards: [^<]+ to [^<]+<\/h3>/);
   assert.match(body,
     /<a class="sleeve boss"[^]*?<span class="visually-hidden">, missing<\/span><span\s+class="visually-hidden">, boss/);
-  assert.equal(body.match(/<a class="sleeve/g)?.length, 834);
+  assert.equal(body.match(/<a class="sleeve/g)?.length, 945);
   // The panel: its rank's bonus marked, and the button that ranks it up with the foil.
   assert.match(body, /<li class="here"><strong>Rank 3:<\/strong>/);
   assert.match(body, /<strong>Rank 4 \(foil\):<\/strong>[^]*?<strong>Rank 5 \(elite card\):<\/strong>/);
-  assert.match(body, new RegExp(/Its foil is in your Kafra storage\.[^]*?name="card" value="74801"><input /.source
-    + /type="hidden" name="back" value="4801"><button type="submit"\s+aria-label="Rank up Card 4801 with its foil">/
+  assert.match(body, new RegExp(/Its foil is in your Kafra storage\.[^]*?name="card" value="73801"><input /.source
+    + /type="hidden" name="back" value="63801"><button type="submit"\s+aria-label="Rank up Card 63801 with its foil">/
       .source));
   // The script loads the same panel for any card, and refuses one the album doesn't take.
-  const panel = await (await get("/journal/album/card/4801", cookie)).text();
+  const panel = await (await get("/journal/album/card/63801", cookie)).text();
   assert.match(panel, /^<div class="binder-card">[^]*Rank up with the foil/);
   assert.equal((await get("/journal/album/card/501", cookie)).status, 404);
 });
 
 test("journal_ShouldSayWhatEachCardCanDoNext_WhenGivenCardsAtEachStanding", async () => {
   const { get, post, signIn, store } = setup();
-  // 4801 at rank 1 with two spares stored, 4803 at rank 4, and 4802 missing with a copy stored.
-  const spares = Array(803).fill(0);
-  spares[802] = 4;
-  store.accountNumberVars.set(2000000, new Map([["#AlbC", [...Array(25).fill(0), (1 << 25) | (1 << 27)]],
+  // 63801 at rank 1 with two spares stored, 63803 at rank 4, and 63802 missing with a copy stored.
+  const spares = Array(1802).fill(0);
+  spares[1801] = 4;
+  store.accountNumberVars.set(2000000, new Map([["#AlbC", [...Array(58).fill(0), (1 << 1) | (1 << 3)]],
     ["#AlbSpare", spares]]));
-  store.storages.set(2000000, [{ ...STACK, itemId: 4801, amount: 2 }, { ...STACK, itemId: 4802 }]);
+  store.storages.set(2000000, [{ ...STACK, itemId: 63801, amount: 2 }, { ...STACK, itemId: 63802 }]);
   const cookie = await signIn();
   const panel = async (card: number) => (await (await get(`/journal/album/card/${card}`, cookie)).text())
     .replace(/\s+/g, " ");
-  assert.match(await panel(4801), /2 spares in your Kafra storage\. Rank 2 takes 1 more\.[^]*name="back" value="4801"/);
-  assert.match(await panel(4803), /An elite copy takes it to rank 5\./);
-  assert.match(await panel(4802), /1 copy in your Kafra storage\.[^]*Register it/);
-  spares[802] = 5;
-  assert.match(await panel(4803), /At rank 5, the highest\./);
+  assert.match(await panel(63801), /2 spares in your Kafra storage\. Rank 2 takes 1 more\.[^]*name="back" value="63801"/);
+  assert.match(await panel(63803), /An elite copy takes it to rank 5\./);
+  assert.match(await panel(63802), /1 copy in your Kafra storage\.[^]*Register it/);
+  spares[1801] = 5;
+  assert.match(await panel(63803), /At rank 5, the highest\./);
 });
 
 test("journal_ShouldOpenTheActsFirstSpreadAndComeBackToTheCard_WhenGivenAnActOrAPanelButton", async () => {
@@ -2766,8 +2766,8 @@ test("journal_ShouldOpenTheActsFirstSpreadAndComeBackToTheCard_WhenGivenAnActOrA
   const body = await (await get("/journal?tab=album&act=2", cookie)).text();
   const spread = /<input type="radio" class="switch" name="spread" id="spread-(\d+)" checked>/.exec(body)?.[1];
   assert.match(body, new RegExp(`id="spread-${spread}-pane">[^]*?<span class="muted">Act 2\\s+· spread`));
-  const response = await post("/journal/album", { action: "rank", card: "4801", back: "4801" }, cookie);
-  assert.equal(response.headers.get("location"), "/journal?tab=album&card=4801#binder");
+  const response = await post("/journal/album", { action: "rank", card: "63801", back: "63801" }, cookie);
+  assert.equal(response.headers.get("location"), "/journal?tab=album&card=63801#binder");
 });
 
 test("journal_ShouldQueueAlbumRequestsForTheWholeAccount_WhenGivenAlbumForms", async () => {
@@ -2776,17 +2776,17 @@ test("journal_ShouldQueueAlbumRequestsForTheWholeAccount_WhenGivenAlbumForms", a
   const response = await post("/journal/album", { action: "register" }, cookie);
   assert.equal(response.status, 302);
   assert.equal(response.headers.get("location"), "/journal?tab=album#album");
-  await post("/journal/album", { action: "trade", want: "4802", spare1: "4801", spare2: "4801", spare3: "4803" },
+  await post("/journal/album", { action: "trade", want: "63802", spare1: "63801", spare2: "63801", spare3: "63803" },
     cookie);
-  await post("/journal/album", { action: "salvage", card: "4801", count: "2" }, cookie);
+  await post("/journal/album", { action: "salvage", card: "63801", count: "2" }, cookie);
   assert.deepEqual(store.requests.map((r) => [r.accountId, r.charId, r.kind, r.arg]), [
-    [2000000, 0, "AlbumRegister", ""], [2000000, 0, "AlbumTrade", "4802,4801,4801,4803"],
-    [2000000, 0, "AlbumSalvage", "4801,2"]]);
+    [2000000, 0, "AlbumRegister", ""], [2000000, 0, "AlbumTrade", "63802,63801,63801,63803"],
+    [2000000, 0, "AlbumSalvage", "63801,2"]]);
 });
 
 test("journal_ShouldRefuseTheAlbumRequest_WhenGivenATradeOfSparesFromAnotherSet", async () => {
   const { post, signIn, store } = setup();
-  const response = await post("/journal/album", { action: "trade", want: "4802", spare1: "4801", spare2: "4801",
+  const response = await post("/journal/album", { action: "trade", want: "63802", spare1: "63801", spare2: "63801",
     spare3: "4001" }, await signIn());
   assert.equal(response.status, 400);
   const body = await response.text();
@@ -2799,9 +2799,9 @@ test("journal_ShouldTakeBackAWaitingAlbumRequest_WhenNoCharacterIsOnline", async
   const { get, post, signIn, store } = setup();
   const cookie = await signIn();
   store.characters = [{ ...CHARACTER, online: false, accountId: 2000000 }];
-  await post("/journal/album", { action: "rank", card: "4801" }, cookie);
+  await post("/journal/album", { action: "rank", card: "63801" }, cookie);
   assert.match(await (await get("/journal?tab=album", cookie)).text(),
-    /Rank up Card 4801<\/span>\s*<span class="muted">Waiting for one of your characters to log in\./);
+    /Rank up Card 63801<\/span>\s*<span class="muted">Waiting for one of your characters to log in\./);
   const response = await post("/journal/album/cancel", { request: String(store.requests[0].id) }, cookie);
   assert.equal(response.status, 302);
   assert.equal(store.requests.length, 0);
@@ -2974,8 +2974,8 @@ test("bonuses_ShouldTotalEachSourceAndAddThePickedCharactersOwn_WhenSignedIn", a
     rested: 0, power: null, ranks: [1] })];
   store.accountNumberVars.set(you, new Map([["#LegacyLv", [12]], ["#LegacyXP", [100]], ["#Mastery", [2]],
     ["#Honor", [0, 1]], ["#CollUN", [10]], ["#CollCN", [25]], ["#CollSets", [1]], ["#MarkXP", [8000]],
-    // The album holds card 4801 (bit 800: word 25, bit 25), a Water monster's card giving Max HP +1%.
-    ["#AlbC", [...Array(25).fill(0), 1 << 25]]]));
+    // The album holds card 63801 (bit 1799: word 58, bit 1), a Water monster's card giving Max HP +1%.
+    ["#AlbC", [...Array(58).fill(0), 1 << 1]]]));
   // Suyin finished The Silted Well and left Swordman at job level 50.
   store.quests.set(150000, [{ questId: 92001, state: 2, counts: [] }]);
   store.numbers.set(150000, new Map([["JobTrained", 1], ["JobTrainedCls", 1]]));

@@ -139,8 +139,8 @@ function	script	F_VenSetup	{
 			"Lanternhold.";
 		'ChestText$ = "Coins, shard dust and a few finds, with your share of the haul.";
 		// Each level deeper adds to these (F_MineDrill).
-		'RewardExp = 400000;
-		'RewardJobExp = 280000;
+		'RewardExp = 160000;
+		'RewardJobExp = 130000;
 		'RewardZeny = 20000;
 		'RewardPotion = 60012;	// Large Health Potion
 		'FirstGift = 617;	// Old Violet Box
@@ -306,8 +306,8 @@ function	script	F_VenSetup	{
 		'ZealotId = 31469;	// Sun Zealot
 		'Done$ = "We made it! Take your share of the cargo from the chest. It'll send you back to Dunewatch.";
 		'ChestText$ = "Coins, shard dust and a few finds, with your share of the cargo.";
-		'RewardExp = 75000;
-		'RewardJobExp = 52000;
+		'RewardExp = 62000;
+		'RewardJobExp = 51000;
 		'RewardZeny = 15000;
 		'RewardPotion = 60011;	// Medium Health Potion
 		'FirstGift = 9010;	// Baby Desert Wolf Egg
@@ -368,8 +368,8 @@ function	script	F_VenSetup	{
 		'WillId = 31478;	// Bakonawa's Will
 		'Done$ = "The lake is quiet again. Take your share from the chest; it'll send you back to Vinehaven.";
 		'ChestText$ = "Coins, shard dust and a few finds, with the temple's thanks.";
-		'RewardExp = 180000;
-		'RewardJobExp = 125000;
+		'RewardExp = 100000;
+		'RewardJobExp = 83000;
 		'RewardZeny = 18000;
 		'RewardPotion = 60012;	// Large Health Potion
 		'FirstGift = 9050;	// Medusa Egg
@@ -427,8 +427,8 @@ function	script	F_VenSetup	{
 		'BossFirst = 31486;	// its first life in an Empowered run, without drops
 		'Done$ = "The abbey is at peace. Take your share from the chest; it'll send you back to Skyreach.";
 		'ChestText$ = "Coins, shard dust and a few finds, from the abbey's offering box.";
-		'RewardExp = 3600000;
-		'RewardJobExp = 2500000;
+		'RewardExp = 530000;
+		'RewardJobExp = 430000;
 		'RewardZeny = 54000;
 		'RewardPotion = 60012;	// Large Health Potion
 		'FirstGift = 9020;	// Sohee Egg

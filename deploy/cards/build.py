@@ -21,8 +21,8 @@ from spec import COMMON, SPEC  # noqa: E402
 ROOT = Path(__file__).resolve().parents[2]
 ITEM_DB = ROOT / 'db/import/item_db.yml'
 ITEM_INFO = ROOT / 'client-patch/SystemEN/itemInfo_C.lua'
-OFFICIAL_CARDS = ROOT / 'db/pre-re/item_db_etc.yml'
-OFFICIAL_COMBOS = ROOT / 'db/pre-re/item_combos.yml'
+OFFICIAL_CARDS = ROOT / 'db/re/item_db_etc.yml'
+OFFICIAL_COMBOS = ROOT / 'db/re/item_combos.yml'
 COMBOS = ROOT / 'db/import/item_combos.yml'
 COMBOS_START = '\n\n# Official card sets'
 ACT_SETS = '\n\n  # Act card sets'

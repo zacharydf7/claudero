@@ -279,8 +279,8 @@ function	script	F_DeepSetup	{
 		'BossCall$ = "Brood, rise!";
 		'BossRage$ = "The sea takes all!";
 		'ChestText$ = "Coins, shard dust and a few finds, washed down from the wrecks above.";
-		'RewardExp = 200000;
-		'RewardJobExp = 140000;
+		'RewardExp = 110000;
+		'RewardJobExp = 88000;
 		'RewardZeny = 20000;
 		'RewardPotion = 60012;	// Large Health Potion
 		break;
@@ -322,8 +322,8 @@ function	script	F_DeepSetup	{
 		'BossCall$ = "Prisoners, to me!";
 		'BossRage$ = "No one leaves my jail!";
 		'ChestText$ = "Coins, shard dust and a few finds, left in the jailers' strongbox.";
-		'RewardExp = 1000000;
-		'RewardJobExp = 700000;
+		'RewardExp = 260000;
+		'RewardJobExp = 210000;
 		'RewardZeny = 30000;
 		'RewardPotion = 60012;	// Large Health Potion
 		break;
@@ -363,8 +363,8 @@ function	script	F_DeepSetup	{
 		'BossCall$ = "Children, wake!";
 		'BossRage$ = "My gold! Mine!";
 		'ChestText$ = "Coins, shard dust and a few finds, scraped from the Hoardmother's gold.";
-		'RewardExp = 4000000;
-		'RewardJobExp = 2800000;
+		'RewardExp = 560000;
+		'RewardJobExp = 460000;
 		'RewardZeny = 60000;
 		'RewardPotion = 60012;	// Large Health Potion
 		break;

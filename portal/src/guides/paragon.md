@@ -8,8 +8,9 @@ reset your points.
 A character reaches Paragon at base level 99 on a transcendent second class. Gunslingers, Ninjas, Super Novices, Star
 Gladiators and Soul Linkers can't be reborn, so for them it starts at base level 99 and the highest job level.
 
-From then on, every point of base EXP the character earns goes into Paragon XP. The first Paragon level takes 11% of the
-EXP a transcendent class needs from base level 98 to 99, and each level after that takes 1% more: 12%, 13% and so on.
+While the character is at its class's highest base level, every point of base EXP it earns goes into Paragon XP. A third
+or fourth class has a higher limit, so changing to one pauses Paragon XP until the character reaches it; the board keeps
+working meanwhile. The first Paragon level takes 1,258,400 XP, and each level after that takes 114,400 more than the last.
 Levels stop at 50 for now, but the XP keeps adding up and will count toward new levels when the limit rises.
 
 Each Paragon level gives one point to spend on the board and adds 1,000 Legacy XP to your account. Once you're signed

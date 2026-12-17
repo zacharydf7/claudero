@@ -20,10 +20,10 @@ SIZES = ['Small', 'Medium', 'Large']
 
 def main():
     mobs = {}
-    for db in ('db/pre-re/mob_db.yml', 'db/import/mob_db.yml'):
+    for db in ('db/re/mob_db.yml', 'db/import/mob_db.yml'):
         for mob in load(db):
             mobs.setdefault(mob['Id'], {}).update(mob)   # an import entry may change only a few fields
-    cards = {item['AegisName']: item['Id'] for db in ('db/pre-re/item_db_etc.yml', 'db/import/item_db.yml')
+    cards = {item['AegisName']: item['Id'] for db in ('db/re/item_db_etc.yml', 'db/import/item_db.yml')
              for item in load(db) if item.get('Type') == 'Card' and 'AegisName' in item}
     spawns = (ROOT / 'npc/custom/bestiary_spawns.txt').read_text(encoding='utf-8')
     listed = [int(i) for i in re.findall(r'\d+', spawns.split('setarray $@BestMobs,')[1].split(';')[0])]
@@ -33,7 +33,7 @@ def main():
         for drop in mob.get('Drops') or []:
             card = cards.get(drop['Item'])
             # The ranges in album.txt's $@CardFirst and $@CardLast: keep them in step.
-            if card is None or not (4001 <= card <= 4999 or 32001 <= card <= 32999):
+            if card is None or not (4001 <= card <= 4999 or 63001 <= card <= 63999):
                 continue
             element, size, mvp = found.get(card, (ELEMENTS.index(mob.get('Element', 'Neutral')),
                                                   SIZES.index(mob.get('Size', 'Small')), 0))

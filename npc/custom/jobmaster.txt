@@ -177,7 +177,7 @@ function	Can_Change_Fourth	{
 		return false; // Not Transcendent Third Class
 	if( eaclass()&EAJL_FOURTH )
 		return false; // Already Fourth Class
-	if( roclass(eaclass()|EAJL_FOURTH) < 0 )
+	if( roclass((eaclass()&(~EAJL_UPPER))|EAJL_FOURTH) < 0 )
 		return false; // Job has no Fourth Class
 	return true;
 }
@@ -199,6 +199,8 @@ function	Can_Change_Third	{
 		return false; // Job has no third Class
 	if( (eaclass()&EAJ_UPPERMASK) == EAJ_SUPER_NOVICE )
 		return false; // Exp. Super Novice equals 3rd Cls, but has it's own case
+	if( eaclass() == EAJ_REBELLION || eaclass() == EAJ_KAGEROUOBORO )
+		return false; // Their next class needs the fourth class levels and has its own case
 	if( Is_Baby() && (!.BabyClass || !.BabyThird) )
 		return false; // No Baby (Third) change allowed
 	return true;
@@ -299,7 +301,8 @@ function	Job_Options	{
 	if( .@fourth_possible ) {
 		// Fourth Job change (displayed below rebirth)
 		Require_Level(.Req_Fourth[0], .Req_Fourth[1]);
-		Job_Options(.@job_opt, roclass(.@eac|EAJL_FOURTH));
+		// A fourth class's constant leaves out the transcendent bit its third class has.
+		Job_Options(.@job_opt, roclass((.@eac&(~EAJL_UPPER))|EAJL_FOURTH));
 	}
 	 
 	if (.SecondExpanded && 
@@ -321,12 +324,17 @@ function	Job_Options	{
 
 	if (.FourthExpanded && .@eac == EAJ_KAGEROUOBORO) {
 		Require_Level(.Req_Fourth[0], .Req_Fourth[1]);
-		Job_Options(.@job_opt, roclass(EAJ_SHINKIRO_SHIRANUI));
+		Job_Options(.@job_opt, roclass(EAJ_SHINKIROSHIRANUI));
 	}
 
 	if (.FourthExpanded && .@eac == EAJ_SUPER_NOVICE_E) {
 		Require_Level(.Req_Fourth[0], .Req_Fourth[1]);
 		Job_Options(.@job_opt, roclass(EAJ_HYPER_NOVICE));
+	}
+
+	if (.FourthExpanded && (.@eac == EAJ_STAR_EMPEROR || .@eac == EAJ_SOUL_REAPER)) {
+		Require_Level(.Req_Fourth[0], .Req_Fourth[1]);
+		Job_Options(.@job_opt, roclass(.@eac|EAJL_FOURTH));
 	}
 	
 	if (.FourthExpanded && .@eac == EAJ_SUMMONER) {
@@ -666,11 +674,11 @@ OnInit:
 	.NPCName$ = "[Job Master]";
 	
 	// Settings
-	.FourthClass = false;				// Enable fourth classes?
-	.FourthExpanded = false;				// Enable new expanded fourth classes: Ex. Hyper Novice, Rebellion, Shinkiro/Shiranui?
-	.ThirdClass = false;					// Enable third classes?
+	.FourthClass = true;				// Enable fourth classes?
+	.FourthExpanded = true;				// Enable new expanded fourth classes: Ex. Hyper Novice, Rebellion, Shinkiro/Shiranui?
+	.ThirdClass = true;					// Enable third classes?
 	.RebirthClass = true;				// Enable rebirth classes?
-	.SecondExpanded = false;				// Enable new expanded second classes: Ex. Super Novice, Kagerou/Oboro, Rebellion?
+	.SecondExpanded = true;				// Enable new expanded second classes: Ex. Super Novice, Kagerou/Oboro, Rebellion?
 	.BabyNovice = true;					// Enable Baby novice classes? Disable it if you like player must have parent to get job baby.
 	.BabyClass = true;					// Enable Baby classes?
 	.BabyThird = true;					// Enable Baby third classes?

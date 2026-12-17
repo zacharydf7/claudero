@@ -220,7 +220,7 @@ function	script	F_WayStart	{
 		case 7: 'WayTimed = .@v; break;
 		}
 	}
-	'RewardExp = 5000000 * ('WayTier + 1) * (10 + 'WayMods) / 10;
+	'RewardExp = 500000 * ('WayTier + 1) * (10 + 'WayMods) / 10;
 	'RewardJobExp = 'RewardExp * 7 / 10;
 	'RewardZeny = 60000 + 20000 * 'WayTier;
 	if ('Venture) {
@@ -237,7 +237,7 @@ function	script	F_WayStart	{
 // curve times that split, so the damage it deals keeps its place on the curve, and MATK grows alongside. HP grows as
 // the curve alone: the split barely changes over the levels a run raises, so leaving it out costs a few percent at
 // most. Monsters that carry the run's event label get the usual kill rewards (loot, uniques and the kill hooks) through
-// UMOB_KILLEVENT. Nothing a run spawns is immune to an element (ENDGAME.md's immunity rule; db/pre-re/attr_fix.yml):
+// UMOB_KILLEVENT. Nothing a run spawns is immune to an element (ENDGAME.md's immunity rule; db/re/attr_fix.yml and db/import/attr_fix.yml):
 // Neutral, Water, Fire and Wind become immune to something at level 2 and Earth and Ghost at level 3, so their level
 // is capped there; Poison, Holy, Dark and Undead are immune at every level, so Poison becomes Earth and the rest
 // Neutral 1. Spawns that set their own element afterward (the Feast's kinglets) are optional.
@@ -281,9 +281,8 @@ function	script	F_WayScale	{
 		setunitdata .@gid, UMOB_MATKMAX, min(65535, .@u[UMOB_MATKMAX] * .@atk / 100);
 		setunitdata .@gid, UMOB_HIT, .@hit * (100 + 'WayHit) / 100;
 		setunitdata .@gid, UMOB_FLEE, .@flee * (100 + 'WayFlee) / 100;
-		// Pre-renewal DEF and MDEF are percentages, so they stop at 99.
-		setunitdata .@gid, UMOB_DEF, min(99, .@u[UMOB_DEF] * (100 + 'WayDef) / 100);
-		setunitdata .@gid, UMOB_MDEF, min(99, .@u[UMOB_MDEF] * (100 + 'WayDef) / 100);
+		setunitdata .@gid, UMOB_DEF, min(32767, .@u[UMOB_DEF] * (100 + 'WayDef) / 100);
+		setunitdata .@gid, UMOB_MDEF, min(32767, .@u[UMOB_MDEF] * (100 + 'WayDef) / 100);
 		if ('WaySpeed) {
 			setunitdata .@gid, UMOB_SPEED, .@u[UMOB_SPEED] * 100 / (100 + 'WaySpeed);
 			setunitdata .@gid, UMOB_ADELAY, .@u[UMOB_ADELAY] * 100 / (100 + 'WaySpeed);
@@ -319,7 +318,7 @@ function	script	F_WayBrief	{
 // Advice only: nothing checks it. A run's monsters are raised to a typical area of its level (F_WayScale), so each side
 // starts at that level's power. Along the power curve, Hardened raises the attack it takes by the HP it adds, and
 // Armored by how much less of the character's damage a typical monster of that level takes through its raised DEF
-// (as F_Power counts DEF; criticals ignore it); Savage and Hasty raise the defense it takes. Swarming, Evasive and
+// (as F_Power counts DEF); Savage and Hasty raise the defense it takes. Swarming, Evasive and
 // Accurate aren't counted: they don't scale one monster's HP or hits in a way the power model can follow.
 function	script	F_WayRec	{
 	.@lv = callfunc("F_WayLevel", getarg(0));
@@ -333,10 +332,8 @@ function	script	F_WayRec	{
 		case 2:
 		case 3: .@hits = .@hits * (100 + .@v) / 100; break;
 		case 5:
-			// The % of the character's damage that still lands: criticals in full, other hits cut by the raise.
 			.@def = $@RefDef[.@lv];
-			.@left = (100 - @power_crit) * (100 - min(99, .@def * (100 + .@v) / 100)) / (100 - .@def) + @power_crit;
-			.@hp = .@hp * 100 / max(.@left, 1);
+			.@hp = .@hp * callfunc("F_DefLeft", .@def) / callfunc("F_DefLeft", .@def * (100 + .@v) / 100);
 			break;
 		}
 	}
@@ -587,7 +584,7 @@ function	script	F_WayKill	{
 	.@id = callfunc("F_WayHere");
 	if (.@id) {
 		.@got = getmonsterinfo(.@mob, MOB_BASEEXP) * getbattleflag("base_exp_rate") / 100;
-		.@want = 400000 + 100000 * getinstancevar('WayTier, .@id);
+		.@want = 14000 + 3500 * getinstancevar('WayTier, .@id);
 		if (.@got >= .@want)
 			return;
 		.@each = (.@want - .@got) / .@n;

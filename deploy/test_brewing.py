@@ -30,7 +30,7 @@ class BrewingTests(unittest.TestCase):
             return min(prices) if prices else None
 
         checked = []
-        for line in (ROOT / 'db/pre-re/produce_db.txt').read_text(encoding='utf-8').splitlines():
+        for line in (ROOT / 'db/re/produce_db.txt').read_text(encoding='utf-8').splitlines():
             fields = [int(n) for n in line.split('//')[0].split(',') if n.strip()]
             if len(fields) < 7 or fields[3] != PHARMACY:
                 continue

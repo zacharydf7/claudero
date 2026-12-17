@@ -12,9 +12,9 @@ characters.
 
 ## Earning Legacy XP
 
-- **Kills:** 0.1% of the monster's base EXP, or 0.05% for a character at base level 99. In a party, every member alive
-  on the same map gets Legacy XP for the kill too, each 105% of that amount. Wearing the Heirloom Signet unique adds
-  25%.
+- **Kills:** 0.1% of the monster's base EXP, plus 0.01% for each of the character's base levels, or 1% from base level
+  99 on. In a party, every member alive on the same map gets Legacy XP for the kill too, each 105% of that amount.
+  Wearing the Heirloom Signet unique adds 25%.
 - **Class mastery:** 5,000 for each job line's mastery rank 2 and 3,000 for its rank 3. The Mastery Keeper in each
   camp shows the ranks.
 - **The first kill of each MVP:** 1,000.

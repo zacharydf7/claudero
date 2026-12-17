@@ -621,10 +621,10 @@ function	script	F_BestEntry	{
 	if (.@tier >= 2) {
 		mes "HP " + getmonsterinfo(.@mob, MOB_MAXHP) + ", DEF " + getmonsterinfo(.@mob, MOB_DEF) + ", MDEF "
 			+ getmonsterinfo(.@mob, MOB_MDEF);
-		// Hit chance is 80% + HIT - the monster's FLEE (level + AGI), and dodge chance 80% + FLEE - its HIT (level +
-		// DEX), at most 95%.
-		mes "HIT for 100%: " + (.@lv + getmonsterinfo(.@mob, MOB_AGI) + 20) + ", FLEE for 95%: "
-			+ (.@lv + getmonsterinfo(.@mob, MOB_DEX) + 15);
+		// Hit chance is HIT - the monster's FLEE (level + AGI + 100), and a monster's is its HIT (level + DEX + 150) -
+		// FLEE, at least 5%.
+		mes "HIT for 100%: " + (.@lv + getmonsterinfo(.@mob, MOB_AGI) + 200) + ", FLEE for 95%: "
+			+ (.@lv + getmonsterinfo(.@mob, MOB_DEX) + 145);
 		if (getmobdrops(.@mob)) {
 			.@drops$ = "";
 			for (.@d = 0; .@d < $@MobDrop_count; .@d++) {

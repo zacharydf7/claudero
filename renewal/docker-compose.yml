@@ -1,0 +1,44 @@
+# The local renewal test server: renewal/compose.sh layers this on tools/docker/docker-compose.yml. It has its own
+# containers and database, and listens only on this PC. Relative paths resolve from tools/docker.
+
+x-conf: &conf
+    - "../../renewal/conf/inter_conf.txt:/rathena/conf/import/inter_conf.txt"
+    - "../../renewal/conf/char_conf.txt:/rathena/conf/import/char_conf.txt"
+
+services:
+    db:
+        container_name: "renewal-db"
+        ports: !override
+            - "127.0.0.1:3307:3306"
+    builder:
+        container_name: "renewal-builder"
+        profiles: ["build"]
+    login:
+        container_name: "renewal-login"
+        volumes: *conf
+        ports: !override
+            - "127.0.0.1:6900:6900"
+    char:
+        container_name: "renewal-char"
+        volumes: *conf
+        ports: !override
+            - "127.0.0.1:6121:6121"
+    map:
+        container_name: "renewal-map"
+        volumes: *conf
+        ports: !override
+            - "127.0.0.1:5121:5121"
+        stop_grace_period: 1m
+    # rAthena's HTTP API, which the client calls for settings saved to the account and for guild emblems.
+    web:
+        image: "rathena:local"
+        container_name: "renewal-web"
+        command: sh -c "/bin/wait-for db:3306 -- /rathena/web-server"
+        ports:
+            - "127.0.0.1:8888:8888"
+        volumes:
+            - "../..:/rathena"
+            - "../../renewal/conf/inter_conf.txt:/rathena/conf/import/inter_conf.txt"
+        init: true
+        depends_on:
+            - db

@@ -66,8 +66,9 @@ Thumbs.db
 # /db/
 /db/import/*
 # Customized for this server, so tracked:
+!/db/import/attr_fix.yml
+!/db/import/skill_db.yml
 !/db/import/item_db.yml
-!/db/import/item_db_renewal.yml
 !/db/import/item_randomopt_db.yml
 !/db/import/item_combos.yml
 !/db/import/item_cash.yml
@@ -75,7 +76,6 @@ Thumbs.db
 !/db/import/map_index.txt
 !/db/import/quest_db.yml
 !/db/import/mob_db.yml
-!/db/import/mob_db_renewal.yml
 !/db/import/mob_avail.yml
 !/db/import/mob_skill_db.txt
 !/db/import/mob_chat_db.yml

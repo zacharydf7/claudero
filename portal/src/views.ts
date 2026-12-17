@@ -661,7 +661,7 @@ function banner(heading: unknown, content: unknown) {
 /** The front page for a visitor who isn't signed in: what's open to everyone, and the server's state. */
 export function welcomePage(serverName: string, servers: ServerState[], onlineCount: number) {
   return html`<div class="home">${banner(serverName, html`
-    <p class="lead">A pre-renewal server with five story acts, Ventures and a Paragon endgame. Sign in with your game
+    <p class="lead">A renewal server with third and fourth jobs, five story acts, Ventures and a Paragon endgame. Sign in with your game
       account to see your characters, the request board and the downloads.</p>
     <a class="button" href="/login">Sign in</a>`)}
   ${serverCard(servers, onlineCount)}

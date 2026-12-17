@@ -65,7 +65,7 @@ def map_cache(path):
 
 def map_cells(name):
     """The map's size and its cells' types, from the first map cache that has it."""
-    for path in ('db/import/map_cache.dat', 'db/map_cache.dat', 'db/pre-re/map_cache.dat'):
+    for path in ('db/import/map_cache.dat', 'db/map_cache.dat', 'db/re/map_cache.dat'):
         if name in (maps := map_cache(path)):
             xs, ys, cells = maps[name]
             return xs, ys, zlib.decompress(cells)
@@ -129,7 +129,7 @@ def pick_spots(grid, start, avoid, count, far, gap, rng, taken):
 def main():
     mobs = bestiary.monsters()
     spawns, placed = {}, {}
-    for path in bestiary.loaded_files('npc/pre-re/scripts_main.conf', set()):
+    for path in bestiary.loaded_files('npc/re/scripts_main.conf', set()):
         if ROOT / path == OUT:
             continue
         for line in (ROOT / path).read_text(encoding='utf-8', errors='replace').splitlines():

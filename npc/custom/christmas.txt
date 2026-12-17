@@ -282,7 +282,7 @@ S_Reward:
 		break;
 	case 3:
 		mes "Krampus, beaten! Christmas is saved, and you've earned a hat like mine.";
-		getexp 70000, 48000;
+		getexp 60000, 48000;
 		getitem 60016, 50;	// Candy Cane
 		getitem 60017, 1;	// Costume Santa Hat
 		announce strcharinfo(0) + " has beaten Krampus and saved Christmas in Lutie!", bc_all, 0xFFE070;
@@ -484,7 +484,7 @@ function	script	F_XmasUnique	{
 
 // F_XmasCard: one of the cards of the event's regular and rare monsters (not the two bosses') at random.
 function	script	F_XmasCard	{
-	setarray .@cards, 4855, 4856, 4857, 4858, 4859, 4860, 4861, 4862, 4865, 4866;
+	setarray .@cards, 63855, 63856, 63857, 63858, 63859, 63860, 63861, 63862, 63865, 63866;
 	return foilcard(.@cards[rand(getarraysize(.@cards))]);
 }
 

@@ -1,0 +1,12 @@
+# Custom changes to db/re/skill_db.yml.
+
+Header:
+  Type: SKILL_DB
+  Version: 4
+
+Body:
+  # A homunculus stays until it's put to rest, as before renewal, which sends it away after 30 minutes.
+  - Id: 243
+    Name: AM_CALLHOMUN
+    Description: Call Homunculus
+    Duration1: -1

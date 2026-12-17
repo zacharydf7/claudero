@@ -12,7 +12,7 @@ had when:
   gives any more, and the uniques' rolls and power list every unique and mythic);
 - it's gear every kill can roll (loot.txt's .Bases, which the Gambler and side quests also give), or a charm (loot.txt
   numbers them from .CharmFirst, ten a tier for each of .TierMinLevel's tiers, .CharmSlots of each);
-- every new character starts with it (start_items_pre in deploy/render-config.sh);
+- every new character starts with it (start_items in deploy/render-config.sh);
 - the Socket Shard turns an item that can be had into it (sockets.txt's .From and .To), a box that can be had holds
   it (the item groups its script opens), or it's the foil of a card that can be had (a card naming that card as its
   Original, deploy/foils/build.py), which any card can drop as.
@@ -46,7 +46,7 @@ NUMBER = re.compile(r'\b(\d{5,6})\b')
 OPENS = re.compile(r'\bget(?:rand)?groupitem\s*\(?\s*(IG_\w+)')
 # Scripts that list items as data, not as rewards.
 DATA_TABLES = {'sockets.txt', 'uniques.txt', 'power.txt', 'hunt_data.txt'}
-GROUP_DBS = ['db/pre-re/item_group_db.yml', 'db/import/item_group_db.yml']
+GROUP_DBS = ['db/re/item_group_db.yml', 'db/import/item_group_db.yml']
 NORMAL = ''
 
 
@@ -121,7 +121,7 @@ def render():
     loot = (ROOT / 'npc/custom/loot.txt').read_text(encoding='utf-8')
     first, slots = (int(re.search(r'\.%s = (\d+);' % name, loot)[1]) for name in ('CharmFirst', 'CharmSlots'))
     charms = [first + tier * 10 + slot for tier in range(len(array(loot, 'TierMinLevel'))) for slot in range(slots)]
-    starting = re.search(r'^start_items_pre: (\S+)', RENDER_CONFIG.read_text(encoding='utf-8'), re.M)[1]
+    starting = re.search(r'^start_items: (\S+)', RENDER_CONFIG.read_text(encoding='utf-8'), re.M)[1]
     for item_id in charms + array(loot, 'Bases') + [int(entry.split(',')[0]) for entry in starting.split(':')]:
         if item_id in known:
             had[item_id].add(NORMAL)

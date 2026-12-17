@@ -5,17 +5,15 @@ from translation import SYSTEM_NAMES, add_system_copies, client_files, layer
 
 
 class LayerTests(unittest.TestCase):
-    def test_layer_should_apply_pre_renewal_and_dated_folders_over_renewal_when_given_overlapping_files(self):
+    def test_layer_should_apply_dated_folders_over_renewal_when_given_overlapping_files(self):
         layered = layer({
             "Renewal/data/a.txt": b"renewal",
-            "Renewal/data/b.txt": b"renewal",
             "Renewal/data/c.txt": b"renewal",
-            "Pre-Renewal/data/b.txt": b"pre-renewal",
             "Compatibility/2017-06-14/data/c.txt": b"2017",
             "Compatibility/2025-09-02/data/C.TXT": b"2025",
         })
 
-        self.assertEqual(layered, {"data/a.txt": b"renewal", "data/b.txt": b"pre-renewal", "data/c.txt": b"2025"})
+        self.assertEqual(layered, {"data/a.txt": b"renewal", "data/c.txt": b"2025"})
 
     def test_layer_should_use_only_the_mode_subfolder_when_a_dated_folder_has_one(self):
         layered = layer({
@@ -24,11 +22,11 @@ class LayerTests(unittest.TestCase):
             "Compatibility/2017-12-13/data/b.txt": b"shared",
         })
 
-        self.assertEqual(layered, {"data/a.txt": b"pre-renewal"})
+        self.assertEqual(layered, {"data/a.txt": b"renewal"})
 
-    def test_layer_should_skip_renewal_files_when_a_dated_folder_has_no_mode_subfolder(self):
+    def test_layer_should_skip_the_other_modes_files_when_a_dated_folder_has_no_mode_subfolder(self):
         layered = layer({
-            "Compatibility/2025-12-17/Renewal/data/a.txt": b"renewal",
+            "Compatibility/2025-12-17/Pre-Renewal/data/a.txt": b"pre-renewal",
             "Compatibility/2025-12-17/data/b.txt": b"shared",
         })
 

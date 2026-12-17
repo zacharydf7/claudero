@@ -251,7 +251,7 @@ a2_fild05,44,257,1	script	Tomb Warden	4_M_MOC_SOLDIER,{
 		mes "The emblem! Cracked, but whole enough to go back where it belongs. The tomb's keepers left a reward for " +
 			"whoever brought it home.";
 		callfunc "F_SideGear", 3;
-		getexp 60000, 40000;
+		getexp 55000, 40000;
 		Zeny += 20000;
 		mes "^777777(The gear is unidentified: a Magnifier shows its bonuses.)^000000";
 		close;
@@ -506,7 +506,7 @@ a2_dun03,260,250,4	script	Sealed Vault	4_TREASURE_BOX,{
 	completequest 92008;
 	mes "The sun mark gives under your hand, as the last tablet promised. Inside lies the king's own treasure.";
 	callfunc "F_QuestReward", 92008, 45, 56;
-	getexp 90000, 60000;
+	getexp 69000, 55000;
 	Zeny += 20000;
 	close;
 

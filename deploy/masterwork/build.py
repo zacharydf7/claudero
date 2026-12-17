@@ -35,7 +35,7 @@ FORMS = masterwork_spec.forms()
 NAMES = {masterwork[0]: masterwork[2] for masterwork in MASTERWORKS}
 
 ITEM_DB = ROOT / 'db/import/item_db.yml'
-EQUIP_DB = ROOT / 'db/pre-re/item_db_equip.yml'
+EQUIP_DB = ROOT / 'db/re/item_db_equip.yml'
 ITEM_INFO = ROOT / 'client-patch/SystemEN/itemInfo_C.lua'
 LOOT_NPC = ROOT / 'npc/custom/loot.txt'
 GUIDE = ROOT / 'portal/src/guides/masterworks.md'
@@ -240,7 +240,7 @@ def main():
     ITEM_DB.write_text(text, encoding='utf-8', newline='')
 
     info = ITEM_INFO.read_bytes().decode('cp949')
-    info = replace_between(info, INFO_START, INFO_END, item_info_block(official.decode('cp949')),
+    info = replace_between(info, INFO_START, INFO_END, item_info_block(official.decode('cp949', 'replace')),
                            '\t-- Socketed armor, written by deploy/sockets/build.py.\r\n')
     ITEM_INFO.write_bytes(info.encode('cp949'))
 

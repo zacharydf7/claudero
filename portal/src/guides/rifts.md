@@ -12,13 +12,13 @@ started guide](/guide/getting-started)) and whether an MVP spawns there. A map's
 
 ## The maps
 
-Each act's rift holds the classic maps whose monsters' average level falls in the act's range:
+Each act's rift holds its own set of classic maps. Their monsters' average levels overlap from act to act:
 
-- **Act 1:** 140 maps, from level 2 to 34.
-- **Act 2:** 81 maps, from level 35 to 56.
-- **Act 3:** 44 maps, from level 57 to 72.
-- **Act 4:** 19 maps, from level 73 to 83.
-- **Act 5:** 7 maps, from level 87 to 107.
+- **Act 1:** 140 maps, from level 2 to 97.
+- **Act 2:** 81 maps, from level 49 to 122.
+- **Act 3:** 44 maps, from level 71 to 133.
+- **Act 4:** 19 maps, from level 106 to 131.
+- **Act 5:** 7 maps, from level 112 to 141.
 
 Each rift opens 10 of its maps at a time and moves on to the next 10 every Monday at 00:00 UTC, working through all
 of them in turn. Act 5's rift has only 7, so they're always open.

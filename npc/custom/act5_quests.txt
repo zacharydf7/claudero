@@ -122,25 +122,25 @@ S_Reward:
 	switch (getarg(0)) {
 	case 0:
 		mes "The sky over the ridge is empty again. I saw that you would bring something back. Here.";
-		getexp 400000, 280000;
+		getexp 160000, 130000;
 		callfunc "F_QuestReward", 90401, 75, 99;
 		break;
 	case 1:
 		mes "Rimefang is dead? Then the way up is open. Here is what the mountain taught me, as I promised.";
 		mes "^0000FF(You gain a skill point.)^000000";
 		SkillPoint += 1;
-		getexp 500000, 350000;
+		getexp 180000, 150000;
 		getitem 60002, 1;	// Growth Shard
 		break;
 	case 2:
 		mes "The wyrm will not wake now. It kept this in its hoard for a thousand years, and now it is yours.";
-		getexp 650000, 450000;
+		getexp 200000, 170000;
 		callfunc "F_QuestReward", 90403, 70, 99, true;
 		break;
 	case 3:
 		mes "The Queen has stopped choosing. I saw this day, and I still did not believe it. Take the best Skyreach " +
 			"has, " + strcharinfo(0) + ". You have earned it.";
-		getexp 1000000, 700000;
+		getexp 260000, 210000;
 		callfunc "F_QuestReward", 90404, 75, 99;
 		getitem 60003, 1;	// Ascension Shard
 		getitem 60004, 1;	// Turmoil Shard

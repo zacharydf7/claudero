@@ -110,7 +110,7 @@ class OptionsTests(unittest.TestCase):
 
 
 class AreaPowerTests(unittest.TestCase):
-    MOB = {'Hp': 1000, 'Attack': 80, 'Attack2': 120, 'AttackDelay': 1000, 'Ai': 2}
+    MOB = {'Level': 6, 'Hp': 1000, 'Str': 4, 'Attack': 90, 'Attack2': 500, 'AttackDelay': 1000, 'Ai': 2}
 
     def test_needs_should_cap_skill_boost_when_given_skill_heavy_monster(self):
         capped = areas.needs(self.MOB, 5)

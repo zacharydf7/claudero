@@ -142,6 +142,7 @@ def spread(candidates, chosen, count):
 
 def spawn_lines(mobs, acts):
     """The SPAWN matches in the official spawn files and the act scripts in npc/custom/ that <acts> matches."""
+    # The pre-renewal spawns, which the rifts keep too.
     files = [ROOT / path for path in bestiary.loaded_files('npc/pre-re/scripts_main.conf', set())
              if not path.startswith('npc/custom/')] + sorted((ROOT / 'npc/custom').glob(acts))
     for path in files:
@@ -161,7 +162,7 @@ def spawns(mobs):
 def catalyst_pools(mobs):
     """Each catalyst's monsters (CATALYSTS' order), strongest first: those of its race or element that spawn regularly
     in the world or an act, drop a card and aren't bosses."""
-    cards = {item['AegisName'] for db in ('db/pre-re/item_db_etc.yml', 'db/import/item_db.yml')
+    cards = {item['AegisName'] for db in ('db/re/item_db_etc.yml', 'db/import/item_db.yml')
              for item in yaml.safe_load((ROOT / db).read_text(encoding='utf-8'))['Body'] if item.get('Type') == 'Card'}
     total = {}
     for m in spawn_lines(mobs, 'act*.txt'):
@@ -186,7 +187,7 @@ def strength(mob):
 
 def main():
     mobs = bestiary.monsters()
-    cache = read_cache(ROOT / 'db/map_cache.dat') | read_cache(ROOT / 'db/pre-re/map_cache.dat')
+    cache = read_cache(ROOT / 'db/map_cache.dat') | read_cache(ROOT / 'db/re/map_cache.dat')
     found = spawns(mobs)
     setup, places, instances = [], [], []
     names, shown = [], []

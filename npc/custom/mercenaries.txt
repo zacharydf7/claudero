@@ -192,7 +192,7 @@ function	script	F_MercRank	{
 
 // F_MercBoost <mercenary>, <rank>: makes the attached player's hired mercenary 5% stronger for each rank above 1. The
 // base stats are kept from the first time it's seen (@MercBoosted), so a new rank mid-hire starts from them again. DEF
-// stays as it is: the top Guardians would pass pre-renewal's cap of 100, where physical hits do nothing.
+// stays as it is.
 function	script	F_MercBoost	{
 	.@gid = getarg(0);
 	if (@MercBoosted != .@gid) {

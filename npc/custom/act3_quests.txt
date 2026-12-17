@@ -126,24 +126,24 @@ S_Reward:
 		mes "The roots are clean? Then here is what the elders taught me.";
 		mes "^0000FF(You gain a skill point.)^000000";
 		SkillPoint += 1;
-		getexp 60000, 40000;
+		getexp 55000, 40000;
 		getitem 60002, 1;	// Growth Shard
 		break;
 	case 1:
 		mes "Ironhide is beaten, and his tribes will think twice before raiding us again. Take the best of the " +
 			"village's stores.";
-		getexp 90000, 60000;
+		getexp 69000, 55000;
 		callfunc "F_QuestReward", 90202, 50, 66;
 		break;
 	case 2:
 		mes "Saltbones is at the bottom of the sea for good. He hoarded this for years, and now it is yours.";
-		getexp 120000, 80000;
+		getexp 81000, 65000;
 		callfunc "F_QuestReward", 90203, 50, 72, true;
 		break;
 	case 3:
 		mes "The Tyrant has gone back to the deep? Then the coast is ours again, and the jungle will heal. Take the " +
 			"best Vinehaven has.";
-		getexp 200000, 140000;
+		getexp 110000, 88000;
 		callfunc "F_QuestReward", 90204, 60, 75;
 		getitem 60003, 1;	// Ascension Shard
 		getitem 60004, 1;	// Turmoil Shard

@@ -35,8 +35,8 @@ sys.path.insert(0, str(ROOT / 'deploy/uniques'))
 from translation import translation_files  # noqa: E402
 from spec import HAND_WRITTEN, SETS, TARGETS, UNIQUES  # noqa: E402
 
-EQUIP_DB = ROOT / 'db/pre-re/item_db_equip.yml'
-SKILL_DB = ROOT / 'db/pre-re/skill_db.yml'
+EQUIP_DB = ROOT / 'db/re/item_db_equip.yml'
+SKILL_DB = ROOT / 'db/re/skill_db.yml'
 ITEM_DB = ROOT / 'db/import/item_db.yml'
 ITEM_INFO = ROOT / 'client-patch/SystemEN/itemInfo_C.lua'
 UNIQUES_NPC = ROOT / 'npc/custom/uniques.txt'
@@ -95,6 +95,7 @@ BASE_TEXT = [
 STAT_LINES = ('Class:', 'Attack:', 'Defense:', 'Position:', 'Weight:', 'Weapon Level:')
 # Stat lines for the item_db fields a unique's stats can replace.
 STAT_TEXT = {'Attack': lambda v: 'Attack:^CC0000 %d^000000' % v, 'Defense': lambda v: 'Defense:^0000FF %d^000000' % v,
+             'MagicAttack': lambda v: 'MATK:^CC0000 %d^000000' % v,
              'WeaponLevel': lambda v: 'Weapon Level:^009900 %d^000000' % v}
 # The minimum base Attack for a weapon, by weapon type and tier (1 to 4): mostly about the median Attack of official
 # pre-renewal weapons of that type at the tier's weapon level, set by hand where there are few of them, and never below
@@ -107,10 +108,11 @@ ATTACK_FLOOR = {'Dagger': (39, 73, 114, 114), '1hSword': (39, 85, 120, 140), '2h
                 'Katar': (105, 125, 125, 140), 'Revolver': (30, 57, 68, 68), 'Rifle': (50, 120, 160, 160),
                 'Gatling': (30, 50, 75, 75), 'Shotgun': (135, 195, 195, 200), 'Grenade': (150, 220, 220, 220),
                 'Huuma': (30, 45, 55, 55)}
-# The minimum Defense for an armor piece, by slot and tier. Official armor barely rises with level, so these values
-# make the step between tiers. Accessories have none.
-DEFENSE_FLOOR = {'Armor': (3, 5, 7, 9), 'Left_Hand': (2, 3, 6, 6), 'Garment': (1, 2, 3, 4), 'Shoes': (1, 2, 3, 4),
-                 'Head': (1, 2, 3, 4)}
+# The minimum MATK for a staff, by type and tier, on the scale of renewal's staves.
+MAGIC_FLOOR = {'Staff': (50, 110, 145, 170), '2hStaff': (60, 140, 190, 215)}
+# The minimum Defense for an armor piece, by slot and tier, on the scale of renewal's armor. Accessories have none.
+DEFENSE_FLOOR = {'Armor': (25, 40, 55, 75), 'Left_Hand': (25, 45, 70, 90), 'Garment': (10, 14, 18, 24),
+                 'Shoes': (8, 12, 17, 22), 'Head': (4, 6, 8, 12)}
 # The least power a unique's own bonuses add, by slot kind and tier (1 to 4), scored as npc/custom/power.txt scores them
 # (deploy/power): its script plus its rolls at their midpoints, leaving out what its base item gives (own_lines,
 # hand_written_own) and the base Attack or Defense set above. Each was set in #48 at 10% over the median of the tier
@@ -241,6 +243,9 @@ def floors(item, level):
         out['WeaponLevel'] = t
     if stat and item.get(stat[0], 0) < _lift.get((stat, t), table_floor(stat, t)):
         out[stat[0]] = _lift.get((stat, t), table_floor(stat, t))
+    magic = MAGIC_FLOOR.get(item.get('SubType'), (0, 0, 0, 0))[t - 1]
+    if item.get('MagicAttack', 0) < magic:
+        out['MagicAttack'] = magic
     return out
 
 
@@ -450,6 +455,36 @@ def lua_string(text):
     return '"%s"' % text
 
 
+# The translation's renewal names for classes and gear types, and this server's.
+CLASSIC = (('Swordsman', 'Swordman'), ('Taekwon Boy/Girl', 'Taekwon'), ('All Jobs except', 'All except'),
+           ('All classes except', 'All except'))
+CLASSIC_TYPES = {'Shoes': 'Footgear', 'Knuckle': 'Claw'}
+
+
+def classic_lines(lines):
+    """A renewal description's stat and requirement lines in the wording this server's own items use."""
+    def jobs(text):
+        for official, ours in CLASSIC:
+            text = text.replace(official, ours)
+        return re.sub(r', ([\w ]+) and Druid classes', r' and \1 classes', text)   # Druids can't be played here
+
+    out, required = [], False
+    for line in lines:
+        m = re.fullmatch(r'\^0000CC(Type|Attack|Defense|Position|Weight|Weapon Level|Requirement):\^000000 ?(.*)', line)
+        if not m:
+            # Under "Requirement:" come a level, if any, and the jobs.
+            out.append('Jobs:^6666CC %s^000000' % jobs(line) if required and not line.startswith('Base Level') else line)
+        elif m[1] == 'Requirement':
+            required = True
+            if m[2]:
+                out.append('Jobs:^6666CC %s^000000' % jobs(m[2].replace('None', 'All')))
+        else:
+            name, color = {'Type': ('Class', '6666CC'), 'Attack': ('Attack', 'CC0000'), 'Position': ('Position', '6666CC'),
+                           'Defense': ('Defense', '0000FF')}.get(m[1], (m[1], '009900'))
+            out.append('%s:^%s %s^000000' % (name, color, CLASSIC_TYPES.get(m[2], m[2]) if name == 'Class' else m[2]))
+    return out
+
+
 class Official:
     """An item's entry in the official translation's itemInfo.lua: its fields, stat lines and Jobs line."""
 
@@ -457,7 +492,7 @@ class Official:
         self.entry = re.search(r'\n\t?\[%d\] = \{\r?\n(.*?)\r?\n\t\},' % item_id, official, re.S).group(1)
         description = re.search(r'identifiedDescriptionName = \{(.*?)\}',
                                 self.entry.split('\tidentifiedDisplayName')[1], re.S).group(1)
-        lines = [line.strip().rstrip(',').strip('"') for line in description.splitlines() if line.strip()]
+        lines = classic_lines([line.strip().rstrip(',').strip('"') for line in description.splitlines() if line.strip()])
         self.stats = [line for line in lines if line.startswith(STAT_LINES)]
         self.jobs = [line for line in lines if line.startswith('Jobs:')][:1]  # 5214's description lists the Jobs line twice
 
@@ -495,7 +530,7 @@ def set_info_block(official):
             level = required_level(s.level, equip_db()[piece.base].get('EquipLevelMin'))
             lines += ['Level Requirement:^009900 %d^000000' % level] if level > 1 else []
             lines += [JOBS_TEXT[s.jobs]] if s.jobs else base.jobs
-            kind = 'Set %s' % base.get('unidentifiedDisplayName').strip('"')
+            kind = 'Set %s' % base.get('unidentifiedDisplayName').strip('"').removeprefix('Unidentified ')
             out += info_entry(piece.id, piece.name, kind, tier_word(s.level, 'set'), lines, base)
     return SET_INFO_START + '\r\n'.join(out) + '\r\n' + SET_INFO_END
 
@@ -530,7 +565,7 @@ def item_info_block(official):
         lines += [] if base.stats else accessory_stats(equip_db()[u.base])
         lines += ['Level Requirement:^009900 %d^000000' % u.level]
         lines += [JOBS_TEXT[u.jobs]] if u.jobs else base_jobs(base, equip_db()[u.base])
-        kind = 'Unique %s' % base.get('unidentifiedDisplayName').strip('"')
+        kind = 'Unique %s' % base.get('unidentifiedDisplayName').strip('"').removeprefix('Unidentified ')
         look = Official(official, u.look) if u.look else None
         out += info_entry(u.id, u.name, kind, tier_word(u.level, 'unique'), lines, base, look)
     return INFO_START + '\r\n'.join(out) + '\r\n' + INFO_END
@@ -841,11 +876,11 @@ def main():
     if INFO_START in info:
         info = info[:info.index(INFO_START)] + info[info.index(INFO_END) + len(INFO_END):]
     at = info.index(INFO_BEFORE)
-    info = info[:at] + item_info_block(official.decode('cp949')) + info[at:]
+    info = info[:at] + item_info_block(official.decode('cp949', 'replace')) + info[at:]
     if SET_INFO_START in info:
         info = info[:info.index(SET_INFO_START)] + info[info.index(SET_INFO_END) + len(SET_INFO_END):]
     at = info.index(SET_INFO_BEFORE)
-    info = info[:at] + set_info_block(official.decode('cp949')) + info[at:]
+    info = info[:at] + set_info_block(official.decode('cp949', 'replace')) + info[at:]
     ITEM_INFO.write_bytes(info.encode('cp949'))
 
     write_npc()

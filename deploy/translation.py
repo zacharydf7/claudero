@@ -1,9 +1,8 @@
 """Lays out the English fan translation (github.com/llchrisll/ROenglishRE) for this client.
 
-The project's Tools/ClientGenerator.bat builds a client folder from Translation/: the Renewal files, the Pre-Renewal
-files over them, then each Compatibility/<date> folder up to the client's date (its Pre-Renewal subfolder when it
-has one). translation_files() does the same for this client from the pinned commit, which is downloaded once into a
-cache folder.
+The project's Tools/ClientGenerator.bat builds a client folder from Translation/: the Renewal files, then each
+Compatibility/<date> folder up to the client's date (its Renewal subfolder when it has one). translation_files()
+does the same for this client from the pinned commit, which is downloaded once into a cache folder.
 
 The translation keeps its Lua files in SystemEN/. This Ragexe is packed and can't be patched, and it loads some of
 them from SystemEN/ (itemInfo.lua) and others from their kRO System/ names, so each file ships under both. Lua loads
@@ -19,7 +18,7 @@ from pathlib import Path
 
 REPOSITORY = "llchrisll/ROenglishRE"
 COMMIT = "0684eddba47f87f6c77a14c25416e86a35d30461"
-MODE = "Pre-Renewal"
+MODE = "Renewal"
 # The bat's chain for a 2025-12-17 client, the newest it offers that isn't newer than this 2026-02-19 Ragexe.
 # Compatibility folders for older clients (and 2020-01-22, which the bat never applies) are left out.
 COMPATIBILITY = [
@@ -41,7 +40,6 @@ SYSTEM_NAMES = {
     "SystemEN/OngoingQuests.lub": "System/OngoingQuestInfoList_True.lub",
     "SystemEN/RecommendedQuests.lub": "System/RecommendedQuestInfoList_True.lub",
     "SystemEN/QuestClassificationInfo.lub": "System/QuestClassificationInfo.lub",
-    "SystemEN/PrivateAirplane.lub": "System/PrivateAirplane_true.lub",
     "SystemEN/Rune/desc.lub": "System/Rune/rune_desc.lub",
     "SystemEN/Rune/set_desc.lub": "System/Rune/runeset_desc.lub",
 }
@@ -51,17 +49,17 @@ def layer(translation: dict[str, bytes]) -> dict[str, bytes]:
     """Applies the folders to {Translation-relative path: content} in ClientGenerator.bat's order; later ones win.
 
     A Compatibility folder with a subfolder for this mode contributes only that subfolder; otherwise it contributes
-    everything but its Renewal/ subfolder. Paths match without regard to case, like on Windows.
+    everything but its Pre-Renewal/ subfolder. Paths match without regard to case, like on Windows.
     """
     def files_in(folder: str) -> dict[str, bytes]:
         prefix = folder + "/"
         return {path[len(prefix):]: content for path, content in translation.items() if path.startswith(prefix)}
 
-    overlays = [files_in("Renewal"), files_in(MODE)]
+    overlays = [files_in(MODE)]
     for date in COMPATIBILITY:
         folder = f"Compatibility/{date}"
         overlays.append(files_in(f"{folder}/{MODE}") or {
-            path: content for path, content in files_in(folder).items() if not path.startswith("Renewal/")
+            path: content for path, content in files_in(folder).items() if not path.startswith("Pre-Renewal/")
         })
 
     result: dict[str, tuple[str, bytes]] = {}
@@ -100,7 +98,7 @@ def download(cache: Path) -> Path:
 
 def read_translation(archive: Path) -> dict[str, bytes]:
     """Reads the files under Translation/ that layer() uses from the GitHub tarball."""
-    wanted = ("Renewal/", MODE + "/") + tuple(f"Compatibility/{date}/" for date in COMPATIBILITY)
+    wanted = (MODE + "/",) + tuple(f"Compatibility/{date}/" for date in COMPATIBILITY)
     files = {}
     with tarfile.open(archive, "r:gz") as tar:
         for member in tar:

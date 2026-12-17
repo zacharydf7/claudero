@@ -3,8 +3,8 @@
 //= A character reaches Paragon at base level 99 on a transcendent second class, or at base 99 and the highest job
 //= level on a class that can't be reborn (F_ParagonReady, as pc_is_paragon in src/map/pc.cpp decides). From then on
 //= the engine banks every point of base EXP in the character variable ParagonXP, and the levels come from it:
-//= level n costs (10 + n)% of the transcendent 98-to-99 requirement. Levels stop at $@ParagonCap for now, while the
-//= XP keeps banking for when the cap rises.
+//= level n costs (10 + n)% of $@ParagonBase. A class past those keeps the board, but banks XP only at its own highest
+//= base level. Levels stop at $@ParagonCap for now, while the XP keeps banking for when the cap rises.
 //=
 //= On top of the engine's XP, the kill hook (F_ParagonKill) settles what each character on the killer's party gained
 //= since the last kill and adds:
@@ -34,8 +34,9 @@ OnInit:
 	// 0 makes every reset free while the owners test the board, and those resets don't count toward the five free
 	// ones; 1 charges Marks after a character's fifth reset.
 	$@ParagonFees = 0;
-	// Base EXP from 98 to 99 on a transcendent class (db/pre-re/job_exp.yml).
-	$@ParagonBase = 343210000;
+	// What a Paragon level's cost is a share of (F_ParagonNeed). It's a thirtieth of pre-renewal's 98-to-99 EXP, as
+	// renewal's monsters give a thirtieth of the EXP at these levels.
+	$@ParagonBase = 11440000;
 	$@ParagonLegacy = 1000;
 	setarray $@ParagonPath$, "Might", "Sorcery", "Precision", "Bulwark", "Flow";
 	// Five nodes per path, in path order. %d is the node's bonus for the points spent on it.
@@ -152,7 +153,8 @@ OnPCStatCalcEvent:
 	end;
 }
 
-// F_ParagonReady: whether the attached character is at Paragon, as pc_is_paragon in src/map/pc.cpp decides.
+// F_ParagonReady: whether the attached character has reached Paragon. It stays true for a class past that, whose XP
+// waits for its own highest base level (pc_is_paragon in src/map/pc.cpp).
 function	script	F_ParagonReady	{
 	if (BaseLevel < 99)
 		return false;
@@ -161,12 +163,16 @@ function	script	F_ParagonReady	{
 	case EAJ_NINJA:
 		return JobLevel >= 70;
 	case EAJ_SUPER_NOVICE:
-		return JobLevel >= 99;
+		return JobLevel >= 99 || (eaclass() & EAJL_THIRD);
 	case EAJ_STAR_GLADIATOR:
 	case EAJ_SOUL_LINKER:
-		return JobLevel >= 50;
+		return JobLevel >= 50 || (eaclass() & EAJL_THIRD);
+	case EAJ_REBELLION:
+	case EAJ_KAGEROUOBORO:
+		return true;	// the job change took the highest job level
 	}
-	return (eaclass() & EAJL_UPPER) && (eaclass() & EAJL_2);
+	// A fourth class's ID leaves out the transcendent bit.
+	return (eaclass() & EAJL_FOURTH) || ((eaclass() & EAJL_UPPER) && (eaclass() & EAJL_2));
 }
 
 // F_ParagonNeed <level>: the Paragon XP from the level before to <level>.

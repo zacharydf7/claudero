@@ -2,7 +2,7 @@
 from its monsters' real stats, and what npc/custom/power.txt needs to put a character on the same scale.
 
 Beating a monster takes two things: the damage a second that kills it in KILL_SECONDS (attack) and the damage a
-character must be able to take to last SURVIVE_SECONDS against its attacks (defense: its middle ATK at its attack
+character must be able to take to last SURVIVE_SECONDS against its attacks (defense: its middle hit at its attack
 speed, raised for damaging skills, and none for a monster that never attacks). A typical monster of each level splits
 the two in a set way (RefSplit, fitted over the act maps' monsters), so each side becomes a raw strength as if the
 other matched that split. A map needs, on each side, the lowest within the strongest TOP_SHARE of its regular spawns,
@@ -47,7 +47,7 @@ def load(path):
     return yaml.safe_load((ROOT / path).read_text(encoding='utf-8'))['Body'] or []
 
 
-def skill_uses(skills, paths=('db/pre-re/mob_skill_db.txt', 'db/import/mob_skill_db.txt')):
+def skill_uses(skills, paths=('db/re/mob_skill_db.txt', 'db/import/mob_skill_db.txt')):
     """Each monster's damaging skill uses in attack or chase, as the share of its turns (rate / 10000) summed."""
     by_id = {str(s['Id']): s for s in skills.values()}
     uses = defaultdict(float)
@@ -66,14 +66,19 @@ def skill_uses(skills, paths=('db/pre-re/mob_skill_db.txt', 'db/import/mob_skill
     return uses
 
 
+def swing(mob, percent=100):
+    """A normal attack's damage before DEF in renewal (status_base_atk and status_weapon_atk): level and STR, plus its
+    ATK, which rolls from 80 to 120 <percent>."""
+    return mob.get('Level', 1) + mob.get('Str', 1) + mob.get('Attack', 0) * percent / 100
+
+
 def needs(mob, skill_use):
     """The damage a second that kills the monster in KILL_SECONDS and the damage to take to last SURVIVE_SECONDS. A
     monster of AI type 06, the default (plants, mushrooms, Pupa), never attacks, so it needs no damage taken."""
     kill = mob.get('Hp', 1) / KILL_SECONDS
     if int(mob.get('Ai', 6)) == 6:
         return kill, 0
-    atk = (mob.get('Attack', 0) + mob.get('Attack2', mob.get('Attack', 0))) / 2
-    per_second = atk * 1000 / (mob.get('AttackDelay') or 1500) * (1 + min(SKILL_MOST, skill_use * SKILL_BOOST))
+    per_second = swing(mob) * 1000 / (mob.get('AttackDelay') or 1500) * (1 + min(SKILL_MOST, skill_use * SKILL_BOOST))
     return kill, per_second * SURVIVE_SECONDS
 
 
@@ -120,10 +125,10 @@ def wrapped(first, values, indent='\t'):
 
 def main():
     mobs = {}
-    for db in ('db/pre-re/mob_db.yml', 'db/import/mob_db.yml'):
+    for db in ('db/re/mob_db.yml', 'db/import/mob_db.yml'):
         for mob in load(db):
             mobs.setdefault(mob['Id'], {}).update(mob)   # an import entry may change only a few fields
-    skills = {s['Name']: s for s in load('db/pre-re/skill_db.yml')}
+    skills = {s['Name']: s for s in load('db/re/skill_db.yml')}
     uses = skill_uses(skills)
     spawns = defaultdict(list)
     for path in sorted((ROOT / 'npc/custom').glob('*.txt')):
@@ -140,19 +145,18 @@ def main():
                 continue
             level = mob.get('Level', 1)
             sides.append(needs(mob, uses[mob_id]) + (level, n))
-            hit = max(hit, mob.get('Attack2', mob.get('Attack', 0)))
+            hit = max(hit, round(swing(mob, 120)))
             count += n
             levels += level * n
             if ACT_MAP.match(name):
                 kill, take = sides[-1][:2]
                 if take > 0:
                     ref['split'].append((math.log(level), math.log(take / kill) / 2, n))
-                ref['hit'].append((level, level + mob.get('Dex', 0), n))
-                ref['flee'].append((level, level + mob.get('Agi', 0), n))
+                ref['hit'].append((level, level + mob.get('Dex', 0) + 150, n))
+                ref['flee'].append((level, level + mob.get('Agi', 0) + 100, n))
                 ref['def'].append((level, mob.get('Defense', 0), n))
                 ref['mdef'].append((level, mob.get('MagicDefense', 0), n))
-                atk = (mob.get('Attack', 0) + mob.get('Attack2', mob.get('Attack', 0))) / 2
-                ref['atk'].append((math.log(level), math.log(max(atk, 1)), n))
+                ref['atk'].append((math.log(level), math.log(swing(mob)), n))
         if count:
             maps[name] = (levels / count, hit, sides)
     fits = {key: fit_line(points) for key, points in ref.items()}
@@ -176,7 +180,7 @@ def main():
             return round(math.exp(a) * level ** b)
         if key == 'split':
             return round(100 * split(level))
-        return max(0, min(99 if key in ('def', 'mdef') else 9999, round(a + b * level)))
+        return max(0, round(a + b * level))
 
     lines = ['//===== Area power =========================================',
              "//= Written by deploy/power/areas.py (#69): each hunting map's recommended power from its monsters'",

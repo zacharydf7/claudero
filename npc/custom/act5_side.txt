@@ -41,7 +41,7 @@ a5_fild01,205,361,4	script	Huntmaster	4_M_JOB_HUNTER,{
 		F_Take(7106, 15);	// Antelope Horn
 		completequest 95001;
 		mes "That'll keep the hunters out all winter. Take these from the stores. Up here, you'll need them.";
-		getexp 3000000, 2100000;
+		getexp 480000, 390000;
 		Zeny += 50000;
 		getitem 60012, 20;	// Large Health Potion
 		getitem 60015, 10;	// Large Mana Potion
@@ -89,7 +89,7 @@ a5_fild02,343,135,4	script	Mountain Guide	4_M_04,{
 		}
 		completequest 95002;
 		mes "All four alive! Cold and cursing, but alive. They chipped in what they carried for you.";
-		getexp 3500000, 2450000;
+		getexp 520000, 430000;
 		Zeny += 50000;
 		getitem 60006, 6;	// Shard Dust
 		getitem 60002, 4;	// Growth Shard
@@ -177,7 +177,7 @@ a5_ice01,160,20,4	script	Rimesmith	4_M_DWARF,{
 		completequest 95003;
 		mes "Rime steel, the real thing. Here's the best of it, and something to see what you've got.";
 		callfunc "F_SideGear", 3;
-		getexp 4500000, 3150000;
+		getexp 590000, 490000;
 		Zeny += 60000;
 		getitem 611, 5;	// Magnifier
 		mes "^777777(The gear is unidentified: a Magnifier shows its bonuses.)^000000";
@@ -230,7 +230,7 @@ a5_ice03,156,30,4	script	Rune-Reader	4_M_SAGE_A,{
 		completequest 95004;
 		mes "The warden's down and the vault's open! I only wanted to read the walls inside. The rest is yours.";
 		callfunc "F_SideGear", 4;
-		getexp 7000000, 4900000;
+		getexp 760000, 620000;
 		Zeny += 80000;
 		mes "^777777(The gear is unidentified: a Magnifier shows its bonuses.)^000000";
 		close;
@@ -356,7 +356,7 @@ a5_camp,105,125,2	script	Featherwright	4_F_DESERT,{
 		completequest 95007;
 		mes "All four, and not a barb bent! The buyers will fight over these. Here's your share, and the best of " +
 			"what I took in trade.";
-		getexp 6000000, 4200000;
+		getexp 700000, 570000;
 		Zeny += 150000;
 		getitem 60008, 2;	// Socket Shard
 		getitem 60007, 1;	// Corruption Shard
@@ -510,7 +510,7 @@ a5_dun04,44,32,4	script	Allfather's Hoard	4_TREASURE_BOX,{
 	mes "^0000FF(The Allfather's wisdom stays with you: all stats +1 for good.)^000000";
 	recalculatestat;
 	callfunc "F_QuestReward", 95008, 90, 99;
-	getexp 10000000, 7000000;
+	getexp 920000, 760000;
 	Zeny += 200000;
 	close;
 

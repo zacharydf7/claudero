@@ -124,25 +124,25 @@ S_Reward:
 	switch (getarg(0)) {
 	case 0:
 		mes "The Rider is gone? Then the dead on the heath will reach the lanterns again. Take this, with our thanks.";
-		getexp 150000, 100000;
+		getexp 91000, 73000;
 		callfunc "F_QuestReward", 90301, 65, 80;
 		break;
 	case 1:
 		mes "The bishop is quiet at last. Here is what the dead remember, as I promised.";
 		mes "^0000FF(You gain a skill point.)^000000";
 		SkillPoint += 1;
-		getexp 180000, 120000;
+		getexp 100000, 81000;
 		getitem 60002, 1;	// Growth Shard
 		break;
 	case 2:
 		mes "The fires are dying down already. The Emberlord kept this close, and now it is yours.";
-		getexp 220000, 150000;
+		getexp 110000, 91000;
 		callfunc "F_QuestReward", 90303, 60, 86, true;
 		break;
 	case 3:
 		mes "The Pale King is gone, and the dead will find their lanterns again. Take the best Lanternhold has, and " +
 			"go back to the sun.";
-		getexp 350000, 240000;
+		getexp 150000, 120000;
 		callfunc "F_QuestReward", 90304, 70, 86;
 		getitem 60003, 1;	// Ascension Shard
 		getitem 60004, 1;	// Turmoil Shard

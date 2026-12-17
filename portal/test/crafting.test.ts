@@ -126,10 +126,10 @@ test("refineGain_ShouldGiveTheLevelsAtkOrDefAndAUniquesShare_WhenGivenARefinedIt
     { id: 2202, name: "Glasses", type: "Armor", buy: 10, weight: 1, description: [] }],
   monsters: [], maps: [], options: {}, mapNames: {}, acts: [], riftWeekly: 0 });
   assert.equal(refineGain(DATA, db, 1201, 4), "+8 ATK");
-  assert.equal(refineGain(DATA, db, 1999, 5), "+35 ATK (up to 13 more a hit)");
-  assert.equal(refineGain(DATA, db, 2201, 4), "+2.8 DEF");
+  assert.equal(refineGain(DATA, db, 1999, 5), "+35 ATK (up to 14 more a hit)");
+  assert.equal(refineGain(DATA, db, 2201, 4), "+4 DEF");
   assert.equal(refineGain(DATA, db, 680012, 3),
-    "+2.1 DEF, +30% to its own bonuses (proc and autospell chances stay the same)");
+    "+3 DEF, +30% to its own bonuses (proc and autospell chances stay the same)");
   assert.equal(refineGain(DATA, db, 2201, 0), "");
   assert.equal(refineGain(DATA, db, 2202, 4), "");
 });

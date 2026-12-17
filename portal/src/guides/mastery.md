@@ -18,7 +18,10 @@ Ranks 1 and 2 each give the class's bonus, so it doubles at rank 2. Rank 3 adds 
 5,000 Legacy XP and rank 3 another 3,000 (see the [Legacy guide](/guide/legacy)).
 
 Every character on your account gets every bonus and perk the account has earned, whatever its own class, including
-the perks that are skills. The Mastery Keeper in each act's camp shows your ranks and what each class gives.
+the perks that are skills. If a character's own class can learn Cloaking, Gank or Cicada Skin Shed, that perk waits until
+the character has learned some of the skill: Lv 3 for Cloaking, Lv 4 for the other two. The Heal, Improve Concentration,
+Discount, Overcharge and Steal perks add nothing for classes that can learn those skills themselves. The Mastery Keeper
+in each act's camp shows your ranks and what each class gives.
 
 ## Each class
 

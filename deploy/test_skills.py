@@ -65,10 +65,10 @@ class SkillsTests(unittest.TestCase):
 
     def test_render_should_give_each_job_its_exp_tables_when_given_job_exp(self):
         tables, novice, swordman = self.DATA['expTables'], self.DATA['jobs']['0'], self.DATA['jobs']['1']
-        # A novice's base level 1 takes 9 EXP and job level 1 takes 10; a first class's job level 1 takes 30.
-        self.assertEqual(tables[novice['baseExp']][:3], [9, 16, 25])
+        # A novice's base level 1 takes 548 EXP and job level 1 takes 10; a first class's job level 1 takes 60.
+        self.assertEqual(tables[novice['baseExp']][:3], [548, 894, 1486])
         self.assertEqual(tables[novice['jobExp']][:2], [10, 18])
-        self.assertEqual(tables[swordman['jobExp']][0], 30)
+        self.assertEqual(tables[swordman['jobExp']][0], 60)
         self.assertEqual(novice['baseExp'], swordman['baseExp'])
         self.assertEqual(len(tables), len({tuple(table) for table in tables}))
 

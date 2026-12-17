@@ -1,0 +1,81 @@
+# Where renewal makes a monster immune to an element, it takes 25% instead, so no build meets a monster it can't hurt
+# (ENDGAME.md's immunity rule). Everything else is db/re/attr_fix.yml's.
+Header:
+  Type: ATTRIBUTE_DB
+  Version: 1
+
+Body:
+  - Level: 1
+    Poison:
+      Poison: 25
+    Holy:
+      Holy: 25
+    Dark:
+      Dark: 25
+      Undead: 25
+    Undead:
+      Dark: 25
+      Undead: 25
+  - Level: 2
+    Water:
+      Water: 25
+    Earth:
+      Earth: 25
+    Fire:
+      Fire: 25
+    Wind:
+      Wind: 25
+    Poison:
+      Poison: 25
+    Holy:
+      Holy: 25
+    Dark:
+      Dark: 25
+      Undead: 25
+    Undead:
+      Dark: 25
+      Undead: 25
+  - Level: 3
+    Water:
+      Water: 25
+    Earth:
+      Earth: 25
+    Fire:
+      Fire: 25
+    Wind:
+      Wind: 25
+    Poison:
+      Poison: 25
+    Holy:
+      Holy: 25
+    Dark:
+      Dark: 25
+      Undead: 25
+    Undead:
+      Dark: 25
+      Undead: 25
+  - Level: 4
+    Neutral:
+      Ghost: 25
+    Water:
+      Water: 25
+    Earth:
+      Earth: 25
+    Fire:
+      Fire: 25
+    Wind:
+      Wind: 25
+    Poison:
+      Poison: 25
+      Undead: 25
+    Holy:
+      Holy: 25
+    Dark:
+      Dark: 25
+      Undead: 25
+    Ghost:
+      Neutral: 25
+    Undead:
+      Poison: 25
+      Dark: 25
+      Undead: 25

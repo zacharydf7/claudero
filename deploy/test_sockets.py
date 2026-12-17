@@ -42,13 +42,13 @@ class UniqueChainsTests(unittest.TestCase):
 
 
 class SocketsScriptTests(unittest.TestCase):
-    def test_sockets_script_should_lead_old_copy_to_new_copy_with_one_more_slot_when_given_unique(self):
+    def test_sockets_script_should_lead_each_piece_to_the_copy_with_one_more_slot_when_given_unique(self):
         uniques = sockets.unique_chains({61001: item(61001, 'Weapon', 2)})
 
-        script = sockets.sockets_script(uniques, uniques)
+        script = sockets.sockets_script(uniques)
 
-        self.assertIn('setarray .From, 61001, 680013, 610013;', script)
-        self.assertIn('setarray .To, 680013, 680014, 680014;', script)
+        self.assertIn('setarray .From, 61001, 680013;', script)
+        self.assertIn('setarray .To, 680013, 680014;', script)
 
 
 class CopiesTests(unittest.TestCase):
@@ -56,12 +56,6 @@ class CopiesTests(unittest.TestCase):
         lines = sockets.copies({61001: item(61001, 'Weapon', 3)}, [(61001, [(4, 680014, False)])], True)
 
         self.assertEqual(lines[:3], ['  - Id: 680014', '    AegisName: Item_61001_S4', '    Original: Item_61001'])
-
-    def test_copies_should_alias_new_copy_when_given_old_copy(self):
-        lines = sockets.copies({61001: item(61001, 'Weapon', 3)}, [(61001, [(4, 610014, False)])], True, True)
-
-        self.assertEqual(lines[:4], ['  - Id: 610014', '    AegisName: Item_61001_S4_Old',
-                                     '    AliasName: Item_61001_S4', '    Original: Item_61001'])
 
     def test_copies_should_leave_out_original_when_given_armor_base(self):
         lines = sockets.copies({2301: item(2301, 'Armor', 0, 'Armor')}, [(2301, [(1, 65001, False)])], False)
@@ -78,17 +72,6 @@ class SocketedUniquesTests(unittest.TestCase):
             for _, copy, _ in steps:
                 with self.subTest(copy=copy):
                     self.assertEqual(custom.get(copy, {}).get('Original'), custom[base]['AegisName'])
-
-    def test_item_db_should_keep_every_old_copy_after_its_new_copy_when_called(self):
-        # The engine resolves an AliasName while loading, so an old copy listed before its new copy fails to load.
-        body = yaml.safe_load(sockets.ITEM_DB.read_text(encoding='utf-8'))['Body']
-        index = {entry['Id']: i for i, entry in enumerate(body)}
-        chains = sockets.unique_chains({entry['Id']: entry for entry in body})
-        for (_, steps), (_, old_steps) in zip(chains, sockets.old_chains(chains)):
-            for (_, copy, _), (_, old, _) in zip(steps, old_steps):
-                with self.subTest(old=old):
-                    self.assertEqual(body[index[old]].get('AliasName'), body[index[copy]]['AegisName'])
-                    self.assertGreater(index[old], index[copy])
 
 
 class PutBlockTests(unittest.TestCase):

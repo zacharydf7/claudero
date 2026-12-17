@@ -57,7 +57,7 @@ def load(path):
 def items():
     merged = {}
     for name in ('item_db_equip.yml', 'item_db_etc.yml'):
-        merged.update(load(ROOT / 'db/pre-re' / name))
+        merged.update(load(ROOT / 'db/re' / name))
     for i, item in load(ROOT / 'db/import/item_db.yml').items():
         merged[i] = {**merged.get(i, {}), **item}
     return merged

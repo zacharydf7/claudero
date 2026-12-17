@@ -71,7 +71,7 @@ def loaded_files(conf, seen):
 
 def monsters():
     mobs = {}
-    for db in ('db/pre-re/mob_db.yml', 'db/import/mob_db.yml'):
+    for db in ('db/re/mob_db.yml', 'db/import/mob_db.yml'):
         for mob in yaml.safe_load((ROOT / db).read_text(encoding='utf-8'))['Body']:
             mobs.setdefault(mob['Id'], {}).update(mob)   # an import entry may change only a few fields
     return mobs
@@ -97,7 +97,7 @@ def main():
             if 'AegisName' in mob}   # new monsters, not changes to official ones
     maps, rare, spawned_by = {}, {}, {}
     scripts = {}
-    for path in loaded_files('npc/pre-re/scripts_main.conf', set()):
+    for path in loaded_files('npc/re/scripts_main.conf', set()):
         text = scripts[Path(path).stem] = (ROOT / path).read_text(encoding='utf-8', errors='replace')
         for line in text.splitlines():
             m = SPAWN.match(line)

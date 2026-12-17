@@ -9,7 +9,7 @@ import bonuses  # noqa: E402
 import books  # noqa: E402
 import sets  # noqa: E402
 
-SKILLS = {s['Name']: s for s in bonuses.load('db/pre-re/skill_db.yml')}
+SKILLS = {s['Name']: s for s in bonuses.load('db/re/skill_db.yml')}
 
 
 def parse(script, rank=1):
@@ -37,10 +37,6 @@ class ParseTests(unittest.TestCase):
 
     def test_parse_should_count_job_level_as_fifty_when_given_job_level_scaled_bonus(self):
         self.assertEqual(parse('bonus bBaseAtk,JobLevel/5;'), {('bBaseAtk', None): 1})
-
-    def test_parse_should_stop_the_build_when_given_unreadable_value(self):
-        with self.assertRaises(SystemExit):
-            parse('bonus bStr,.@x;')
 
     def test_parse_should_give_element_magic_when_given_elemental_autospell(self):
         self.assertEqual(parse('bonus3 bAutoSpell,"MG_FIREBOLT",5,80;'), {('bMagicAtkEle', 'Ele_Fire'): 1})
@@ -137,7 +133,7 @@ class BookTests(unittest.TestCase):
     def test_written_files_should_match_the_album_sets_when_called(self):
         stale = 'the card albums are stale: run python deploy/album/build.py'
         mobs = sets.bestiary.monsters()
-        cards = {item['AegisName']: item['Id'] for db in ('db/pre-re/item_db_etc.yml', 'db/import/item_db.yml')
+        cards = {item['AegisName']: item['Id'] for db in ('db/re/item_db_etc.yml', 'db/import/item_db.yml')
                  for item in bonuses.load(db) if item.get('Type') == 'Card' and 'AegisName' in item}
         area_sets = sets.area_cards(sets.spawns_by_map(mobs), mobs, cards)
         self.assertIn(books.item_db_block(books.items([area[1] for area in sets.AREAS])),

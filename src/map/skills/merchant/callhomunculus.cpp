@@ -3,8 +3,6 @@
 
 #include "callhomunculus.hpp"
 
-#include <config/core.hpp>
-
 #include "map/clif.hpp"
 #include "map/homunculus.hpp"
 #include "map/pc.hpp"
@@ -17,8 +15,4 @@ void SkillCallHomunculus::castendNoDamageId(block_list* src, block_list* target,
 
 	if (sd && !hom_call(sd))
 		clif_skill_fail( *sd, getSkillId() );
-#ifdef RENEWAL
-	else if (sd && hom_is_active(sd->hd))
-		skill_area_temp[0] = 1; // Already passed pre-cast checks
-#endif
 }

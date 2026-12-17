@@ -427,7 +427,7 @@ export const PARAGON_HEAD = html`<div class="page-head paragon">
   <img class="art-right" src="/static/paragon/head-right.jpg" alt="">
   <div class="inner"><div class="head-text">
     <h1>Paragon Board</h1>${FLOURISH}
-    <p>Advance beyond level 99. Earn Paragon XP, unlock gradual bonuses and strengthen all of your characters.</p>
+    <p>Keep growing at your class's level cap. Earn Paragon XP, unlock gradual bonuses and strengthen all of your characters.</p>
   </div></div>
 </div>`;
 

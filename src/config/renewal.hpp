@@ -5,8 +5,8 @@
 #define CONFIG_RENEWAL_HPP
 
 //quick option to disable all renewal option, used by ./configure
-// EvermoreRO: pre-renewal enabled (max base/job 99/50, classic mechanics)
-#define PRERE
+// EvermoreRO: renewal, with third and fourth jobs
+//#define PRERE
 #ifndef PRERE
 /**
  * rAthena configuration file (http://rathena.org)

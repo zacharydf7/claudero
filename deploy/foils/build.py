@@ -56,7 +56,7 @@ ITEM_DB = ROOT / 'db/import/item_db.yml'
 ITEM_INFO = ROOT / 'client-patch/SystemEN/itemInfo_C.lua'
 ILLUST = ROOT / 'client-patch/data/num2cardillustnametable.txt'
 PREFIX = ROOT / 'client-patch/data/cardprefixnametable.txt'
-MOB_DBS = ('db/pre-re/mob_db.yml', 'db/import/mob_db.yml')
+MOB_DBS = ('db/re/mob_db.yml', 'db/import/mob_db.yml')
 BESTIARY = ROOT / 'npc/custom/bestiary_spawns.txt'
 MOST = 200	# the most a chance can reach, in percent of the card's
 
@@ -85,9 +85,9 @@ class Kind(NamedTuple):
                 '\t-- %s cards, written by deploy/foils/build.py.\r\n' % self.name, '\t-- End of %s cards.\r\n' % lower)
 
 
-FOIL = Kind('Foil', ((range(4001, 5000), 70000), (range(32001, 33000), 43000)), 120, 1, 'GREEN_PILLAR',
+FOIL = Kind('Foil', ((range(4001, 5000), 70000), (range(63001, 64000), 10000)), 120, 1, 'GREEN_PILLAR',
             'each card players can get, with its bonuses about a fifth stronger')
-ELITE = Kind('Elite', ((range(4001, 5000), 80000), (range(32001, 33000), 53000)), 140, 2, 'RED_PILLAR',
+ELITE = Kind('Elite', ((range(4001, 5000), 80000), (range(63001, 64000), 20000)), 140, 2, 'RED_PILLAR',
              'each regular card, with its bonuses about two fifths stronger, from elites')
 # Chances, by bonus and argument count: the index of the chance among the arguments after the bonus's name.
 CHANCES = {('bAddEff', 2): 1, ('bAddEff', 3): 1, ('bAddEff2', 2): 1, ('bAddEff2', 3): 1, ('bAddEffWhenHit', 2): 1,
@@ -230,12 +230,13 @@ def scale_text(line, changes):
         if len(found) > 1:
             raise ValueError('%s in %s could become any of %s' % (m[2], line, ', '.join(sorted(found))))
         return m[1] + next(iter(found)) + m[3] if found else m[0]
-    return re.sub(r'(?<![\w.])([+-]?)(\d+(?:\.\d+)?)(%?)(?![\w.])', swap, line)
+    return re.sub(r'(?<![\w.])([+-]?)(\d+(?:\.\d+)?)(%?)(?!\w|\.\d)', swap, line)
 
 
-# Description lines a copy keeps as they are: a card set's bonus (green, item_combos.yml's, which a copy shares) and
-# the lines about the card itself.
-KEEP = re.compile(r'"(\^2E8B57|Class:|Compound on:|Weight:|Jobs:)')
+# Description lines a copy keeps as they are: a card set's bonus (item_combos.yml's, which a copy shares: green, or the
+# lines to the next divider after SET) and the lines about the card itself.
+KEEP = re.compile(r'"(\^2E8B57|Class:|Compound on:|Weight:|Jobs:|(\^0000FF)?Refine Level)')
+SET = re.compile(r'"When equipped with (?!.*class weapon)')
 
 
 def foil_entry(entry, card, foil, changes, kind=FOIL):
@@ -244,7 +245,13 @@ def foil_entry(entry, card, foil, changes, kind=FOIL):
     entry = re.sub(r'(identifiedDisplayName|unidentifiedDisplayName) = "', r'\1 = "%s ' % kind.name, entry)
 
     def lines(m):
-        return re.sub(r'"(?:[^"\\]|\\.)*"', lambda q: q[0] if KEEP.match(q[0]) else scale_text(q[0], changes), m[0])
+        in_set = False
+
+        def line(q):
+            nonlocal in_set
+            in_set = bool(SET.match(q[0])) or in_set and not q[0].startswith('"___')
+            return q[0] if in_set or KEEP.match(q[0]) else scale_text(q[0], changes)
+        return re.sub(r'"(?:[^"\\]|\\.)*"', line, m[0])
     return re.sub(r'DescriptionName = \{.*?\}', lines, entry, flags=re.S)
 
 
@@ -342,7 +349,7 @@ def main():
     info = ITEM_INFO.read_bytes().decode('cp949')
     for kind, cards in kinds:
         start, end = kind.markers()[2:]
-        block = item_info_block(info, official.decode('cp949'), items, cards, kind)
+        block = item_info_block(info, official.decode('cp949', 'replace'), items, cards, kind)
         info = sockets_build.put_block(info, start, end, block, info.index('}\r\n\r\n-- Table for Official Overrides'))
     ITEM_INFO.write_bytes(info.encode('cp949'))
 

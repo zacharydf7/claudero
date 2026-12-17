@@ -9886,30 +9886,12 @@ struct s_skill_condition skill_get_requirement(map_session_data* sd, uint16 skil
 							if (i != skill_lv%11 - 1)
 								continue;
 							break;
-#ifdef RENEWAL
 						case AM_CALLHOMUN:
-							// Player has no homunculus, only requires first item
-							if (i > 0 && sd->hd == nullptr) {
-								i = MAX_SKILL_ITEM_REQUIRE;
-								continue;
-							}
-
-							// Recalling from Rest state has a different consume item (stored as second item)
-							if (skill_area_temp[0] == 1 || (sd->hd != nullptr && sd->hd->homunculus.vaporize == HOM_ST_REST)) {
-								req.itemid[0] = skill->require.itemid[1];
-								req.amount[0] = skill->require.amount[1];
-								if (skill_area_temp[0] == 1 && hom_is_active(sd->hd))
-									skill_area_temp[0] = 0;
-								i = MAX_SKILL_ITEM_REQUIRE;
-								continue;
-							}
-							break;
-#else
-						case AM_CALLHOMUN:
-							if (sd->status.hom_id) //Don't delete items when hom is already out.
+							// Custom: only making a homunculus takes an item (the first, an Embryo). Calling it back
+							// takes none, as before renewal.
+							if (sd->status.hom_id || i > 0)
 								continue;
 							break;
-#endif
 						case AB_ADORAMUS:
 							if( itemdb_group.item_exists(IG_GEMSTONE, skill->require.itemid[i]) && (sd->special_state.no_gemstone == 2 || skill_check_pc_partner(sd,skill_id,&skill_lv, 1, 2)) )
 								continue;

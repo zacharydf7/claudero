@@ -21,9 +21,10 @@ pincode_enabled: no
 
 // New characters start in Hunter's Rest, the Act 1 camp (npc/custom/act1.txt and starter_camp.txt), with the starter
 // kit equipped (reworked novice gear, db/import/item_db.yml), potions, wings and Magnifiers.
-start_point_pre: a1_camp,66,128
+start_point: a1_camp,66,128
 start_point_doram: a1_camp,66,128
-start_items_pre: 13041,1,2:2393,1,16:2113,1,32:2416,1,64:2512,1,4:5119,1,256:2628,1,8:60010,50,0:60013,20,0:601,10,0:602,2,0:611,10,0
+start_items_doram: 1681,1,2:2301,1,16:60010,50,0:60013,20,0:601,10,0:602,2,0:611,10,0
+start_items: 13041,1,2:2393,1,16:2113,1,32:2416,1,64:2512,1,4:5119,1,256:2628,1,8:60010,50,0:60013,20,0:601,10,0:602,2,0:611,10,0
 CONF
 
 cat > "$out/map_conf.txt" <<CONF
