@@ -527,7 +527,8 @@ function	script	F_XmasLoot	{
 	.@chance = 200;	// out of 1000000
 	if (getarg(1) == 1)
 		.@chance = 10000;
-	if (getmonsterinfo(.@mob, MOB_MODE) & MD_STATUSIMMUNE)
+	// A crowd of boss-class monsters (MD_CROWD in db/import/mob_db.yml) drops like normal monsters.
+	if ((getmonsterinfo(.@mob, MOB_MODE) & (MD_STATUSIMMUNE | MD_CROWD)) == MD_STATUSIMMUNE)
 		.@chance = 50000;
 	if (getmonsterinfo(.@mob, MOB_MVPEXP) > 0)
 		.@chance = 300000;

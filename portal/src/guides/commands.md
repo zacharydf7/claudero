@@ -30,7 +30,7 @@ Every command the server adds for players, in one place. Type them in the chat b
 - `@drops`: what raises your drops on this map, and your card luck for the monster you last killed.
 - `@bestiary`: the monsters your account has killed, and what each one's bestiary tier shows and gives.
 - `@adventure`: the Ventures you can run now and where to find them. See the [Ventures guide](/guide/ventures).
-- `@arealoot`: picking up an item also picks up the loot within 3 cells of it. This turns that off or back on.
+- `@arealoot`: picking up an item also picks up the loot within 2 cells of it. This turns that off or back on.
 - `@lootgear`: chooses what area loot, or a homunculus that gathers loot for you, does with the gear monsters drop. For
   plain, Magic and Rare gear separately, it can pick the gear up (the default), turn it into Shard Dust or leave it on
   the ground. Uniques, set items, mythics, Masterworks, charms and any gear the Artisan doesn't salvage are always

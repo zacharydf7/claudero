@@ -2112,7 +2112,7 @@ OnInit:
 		"Mao Guai, 0.1%, in Memory Rift: Suei Long Gon (Act 3, power 1484).";
 	setarray $@Hunt_4203$,
 		"Card",
-		"Mutant Dragonoid, 0.5%, in Memory Rift: Zenhai Marsh (Act 2, power 2239), Memory Rift: Hugel Abyss Lake (Act 2, power 2832).";
+		"Mutant Dragonoid, 0.1%, in Memory Rift: Zenhai Marsh (Act 2, power 2239), Memory Rift: Hugel Abyss Lake (Act 2, power 2832).";
 	setarray $@Hunt_4204$,
 		"Card",
 		"Mini Demon, 0.1%, in Memory Rift: Britoniah Guild Dungeon (Act 3, power 2576), Memory Rift: Geffenia F1 (Act 3, power 2576), Memory Rift: Geffenia F2 (Act 4, power 2576).";
@@ -2214,10 +2214,10 @@ OnInit:
 		"Amon Ra, 1%, in Memory Rift: Inside Pyramid B2 (Act 2, power 2187).";
 	setarray $@Hunt_4237$,
 		"Card",
-		"Owl Duke, 0.5%, in Memory Rift: Clock Tower F4 (Act 3, power 1777), Memory Rift: Glastheim F1 (Act 2, power 1986), Memory Rift: Thanatos Tower Lower Level - Abandoned Place (Act 3, power 6004).";
+		"Owl Duke, 0.1%, in Memory Rift: Clock Tower F4 (Act 3, power 1777), Memory Rift: Glastheim F1 (Act 2, power 1986), Memory Rift: Thanatos Tower Lower Level - Abandoned Place (Act 3, power 6004).";
 	setarray $@Hunt_4238$,
 		"Card",
-		"Owl Baron, 0.5%, in Memory Rift: Glastheim F1 (Act 2, power 1986), Memory Rift: Luina Guild Dungeon (Act 3, power 4971), Memory Rift: Thanatos Tower Lower Level - Abandoned Place (Act 3, power 6004).";
+		"Owl Baron, 0.1%, in Memory Rift: Glastheim F1 (Act 2, power 1986), Memory Rift: Luina Guild Dungeon (Act 3, power 4971), Memory Rift: Thanatos Tower Lower Level - Abandoned Place (Act 3, power 6004).";
 	setarray $@Hunt_4240$,
 		"Card",
 		"Arclouze, 0.1%, in Memory Rift: Clock Tower B1 (Act 2, power 2187), Memory Rift: Clock Tower B2 (Act 2, power 2187), Memory Rift: Glastheim Underground Waterway B1 (Act 2, power 2187).";
@@ -2556,7 +2556,7 @@ OnInit:
 		"Remover, 0.1%, in Memory Rift: Somatology Laboratory F1 (Act 2, power 4989), Memory Rift: Somatology Laboratory F2 (Act 3, power 6349).";
 	setarray $@Hunt_4354$,
 		"Card",
-		"Gemini-S58, 0.5%, in Memory Rift: Somatology Laboratory F1 (Act 2, power 4989), Memory Rift: Somatology Laboratory F2 (Act 3, power 6349).";
+		"Gemini-S58, 0.1%, in Memory Rift: Somatology Laboratory F1 (Act 2, power 4989), Memory Rift: Somatology Laboratory F2 (Act 3, power 6349).";
 	setarray $@Hunt_4355$,
 		"Card",
 		"Gremlin, 0.1%, in Memory Rift: Freya's Sacred Precinct F3 (Act 3, power 3664), Memory Rift: Freya's Sacred Precinct F1 (Act 3, power 3875), Memory Rift: Freya's Sacred Precinct F2 (Act 3, power 3875).";
@@ -2655,16 +2655,16 @@ OnInit:
 		"Breeze, 0.1%, in Memory Rift: Hugel Field 7 (Act 2, power 2832), Memory Rift: Hugel Field 1 (Act 2, power 3328), Memory Rift: Hugel Field (Act 2, power 4293).";
 	setarray $@Hunt_4391$,
 		"Card",
-		"Baroness of Retribution, 0.5%, in Memory Rift: Thanatos Tower Lower Level - Museum (Act 3, power 4838), Memory Rift: Thanatos Tower Upper Level - Room of Agony (Act 4, power 5252), Memory Rift: Thanatos Tower Upper Level - Room of Despair (Act 4, power 5252).";
+		"Baroness of Retribution, 0.1%, in Memory Rift: Thanatos Tower Lower Level - Museum (Act 3, power 4838), Memory Rift: Thanatos Tower Upper Level - Room of Agony (Act 4, power 5252), Memory Rift: Thanatos Tower Upper Level - Room of Despair (Act 4, power 5252).";
 	setarray $@Hunt_4392$,
 		"Card",
-		"Dame of Sentinel, 0.5%, in Memory Rift: Thanatos Tower Upper Level - Room of Agony (Act 4, power 5252), Memory Rift: Thanatos Tower Upper Level - Room of Despair (Act 4, power 5252), Memory Rift: Thanatos Tower Upper Level - Room of Sorrow (Act 4, power 5252).";
+		"Dame of Sentinel, 0.1%, in Memory Rift: Thanatos Tower Upper Level - Room of Agony (Act 4, power 5252), Memory Rift: Thanatos Tower Upper Level - Room of Despair (Act 4, power 5252), Memory Rift: Thanatos Tower Upper Level - Room of Sorrow (Act 4, power 5252).";
 	setarray $@Hunt_4393$,
 		"Card",
-		"Mistress of Shelter, 0.5%, in Memory Rift: Thanatos Tower Upper Level - Room of Agony (Act 4, power 5252), Memory Rift: Thanatos Tower Upper Level - Room of Despair (Act 4, power 5252), Memory Rift: Thanatos Tower Upper Level - Room of Sorrow (Act 4, power 5252).";
+		"Mistress of Shelter, 0.1%, in Memory Rift: Thanatos Tower Upper Level - Room of Agony (Act 4, power 5252), Memory Rift: Thanatos Tower Upper Level - Room of Despair (Act 4, power 5252), Memory Rift: Thanatos Tower Upper Level - Room of Sorrow (Act 4, power 5252).";
 	setarray $@Hunt_4394$,
 		"Card",
-		"Lady Solace, 0.5%, in Memory Rift: Thanatos Tower Lower Level - Museum entrance (Act 2, power 3231), Memory Rift: Thanatos Tower Upper Level - Room of Agony (Act 4, power 5252), Memory Rift: Thanatos Tower Upper Level - Room of Despair (Act 4, power 5252).";
+		"Lady Solace, 0.1%, in Memory Rift: Thanatos Tower Lower Level - Museum entrance (Act 2, power 3231), Memory Rift: Thanatos Tower Upper Level - Room of Agony (Act 4, power 5252), Memory Rift: Thanatos Tower Upper Level - Room of Despair (Act 4, power 5252).";
 	setarray $@Hunt_4395$,
 		"Card",
 		"Maero of Thanatos, 0.5%, in Memory Rift: Thanatos Tower Upper Level - Room of Sorrow (Act 4, power 5252), Memory Rift: Thanatos Tower Upper Level (Act 3, power 6004).";
@@ -2697,8 +2697,8 @@ OnInit:
 		"Frus, 0.1%, in Memory Rift: Odin Shrine F1 (Act 2, power 4739), Memory Rift: Odin Shrine F2 (Act 3, power 5013), Memory Rift: Odin Shrine F3 (Act 2, power 5013).";
 	setarray $@Hunt_4406$,
 		"Card",
-		"Skeggiold, 0.5%, in Memory Rift: Odin Shrine F2 (Act 3, power 5013), Memory Rift: Odin Shrine F3 (Act 2, power 5013).",
-		"Skeggiold, 0.5%, in Memory Rift: Odin Shrine F2 (Act 3, power 5013), Memory Rift: Odin Shrine F3 (Act 2, power 5013).";
+		"Skeggiold, 0.1%, in Memory Rift: Odin Shrine F2 (Act 3, power 5013), Memory Rift: Odin Shrine F3 (Act 2, power 5013).",
+		"Skeggiold, 0.1%, in Memory Rift: Odin Shrine F2 (Act 3, power 5013), Memory Rift: Odin Shrine F3 (Act 2, power 5013).";
 	setarray $@Hunt_4407$,
 		"Card",
 		"Valkyrie Randgris, 1%, in Memory Rift: Odin Shrine F3 (Act 2, power 5013).";
@@ -2746,7 +2746,7 @@ OnInit:
 		"Roween, 0.1%, in Memory Rift: Audumra Grass Land (Act 1, power 1405), Memory Rift: Beach of Tears (Act 1, power 1405), Memory Rift: Ida Plane (Act 1, power 1405).";
 	setarray $@Hunt_4423$,
 		"Card",
-		"Galion, 0.5%, in Memory Rift: Audumra Grass Land (Act 1, power 1405), Memory Rift: Oz Gorge (Act 1, power 2343), Memory Rift: Oz Gorge (Act 1, power 2343).";
+		"Galion, 0.1%, in Memory Rift: Audumra Grass Land (Act 1, power 1405), Memory Rift: Oz Gorge (Act 1, power 2343), Memory Rift: Oz Gorge (Act 1, power 2343).";
 	setarray $@Hunt_4424$,
 		"Card",
 		"Stapo, 0.1%, in Memory Rift: Audumra Grass Land (Act 1, power 1405), Memory Rift: Beach of Tears (Act 1, power 1405), Memory Rift: Ida Plane (Act 1, power 1405).";
@@ -2755,22 +2755,22 @@ OnInit:
 		"Atroce, 1%, in Memory Rift: Audumra Grass Land (Act 1, power 1405), Memory Rift: Veins Field 1 (Act 1, power 1405), Memory Rift: Veins Field 2 (Act 1, power 1405).";
 	setarray $@Hunt_4426$,
 		"Card",
-		"Byrogue, 0.5%, in Memory Rift: Thor Volcano Dungeon (Act 4, power 14227), Memory Rift: Thor Volcano Dungeon (Act 5, power 14450).";
+		"Byrogue, 0.1%, in Memory Rift: Thor Volcano Dungeon (Act 4, power 14227), Memory Rift: Thor Volcano Dungeon (Act 5, power 14450).";
 	setarray $@Hunt_4427$,
 		"Card",
-		"Sword Guardian, 0.5%, in Memory Rift: Thor Volcano Dungeon (Act 2, power 3733), Memory Rift: Thor Volcano Dungeon (Act 4, power 14227), Memory Rift: Thor Volcano Dungeon (Act 5, power 14450).";
+		"Sword Guardian, 0.1%, in Memory Rift: Thor Volcano Dungeon (Act 2, power 3733), Memory Rift: Thor Volcano Dungeon (Act 4, power 14227), Memory Rift: Thor Volcano Dungeon (Act 5, power 14450).";
 	setarray $@Hunt_4428$,
 		"Card",
-		"Bow Guardian, 0.5%, in Memory Rift: Thor Volcano Dungeon (Act 2, power 3733), Memory Rift: Thor Volcano Dungeon (Act 4, power 14227), Memory Rift: Thor Volcano Dungeon (Act 5, power 14450).";
+		"Bow Guardian, 0.1%, in Memory Rift: Thor Volcano Dungeon (Act 2, power 3733), Memory Rift: Thor Volcano Dungeon (Act 4, power 14227), Memory Rift: Thor Volcano Dungeon (Act 5, power 14450).";
 	setarray $@Hunt_4429$,
 		"Card",
-		"Salamander, 0.5%, in Memory Rift: Thor Volcano Dungeon (Act 2, power 3733), Memory Rift: Thor Volcano Dungeon (Act 4, power 14227), Memory Rift: Thor Volcano Dungeon (Act 5, power 14450).";
+		"Salamander, 0.1%, in Memory Rift: Thor Volcano Dungeon (Act 2, power 3733), Memory Rift: Thor Volcano Dungeon (Act 4, power 14227), Memory Rift: Thor Volcano Dungeon (Act 5, power 14450).";
 	setarray $@Hunt_4430$,
 		"Card",
 		"Ifrit, 1%, in Memory Rift: Thor Volcano Dungeon (Act 5, power 14450).";
 	setarray $@Hunt_4431$,
 		"Card",
-		"Kasa, 0.5%, in Memory Rift: Thor Volcano Dungeon (Act 4, power 14227), Memory Rift: Thor Volcano Dungeon (Act 5, power 14450).";
+		"Kasa, 0.1%, in Memory Rift: Thor Volcano Dungeon (Act 4, power 14227), Memory Rift: Thor Volcano Dungeon (Act 5, power 14450).";
 	setarray $@Hunt_4432$,
 		"Card",
 		"Magmaring, 0.1%, in Memory Rift: Veins Field 3 (Act 1, power 1705), Memory Rift: Thor Volcano Dungeon (Act 2, power 3733), Memory Rift: Thor Volcano Dungeon (Act 4, power 14227).";
@@ -2797,8 +2797,8 @@ OnInit:
 		"Flame Skull, 0.1%, in Memory Rift: Cursed Abbey Dungeon F2 (Act 4, power 3388), Memory Rift: Cursed Abbey Dungeon F1 (Act 3, power 4244), Memory Rift: Cursed Abbey Dungeon F3 (Act 4, power 4244).";
 	setarray $@Hunt_4440$,
 		"Card",
-		"Necromancer, 0.5%, in Memory Rift: Cursed Abbey Dungeon F2 (Act 4, power 3388), Memory Rift: Arunafeltz Guild Dungeon (Act 4, power 4002), Memory Rift: Cursed Abbey Dungeon F3 (Act 4, power 4244).",
-		"Ash Necromancer, 0.5%, in Ashen Cathedral F2 (Act 4, power 1470).";
+		"Necromancer, 0.1%, in Memory Rift: Cursed Abbey Dungeon F2 (Act 4, power 3388), Memory Rift: Arunafeltz Guild Dungeon (Act 4, power 4002), Memory Rift: Cursed Abbey Dungeon F3 (Act 4, power 4244).",
+		"Ash Necromancer, 0.1%, in Ashen Cathedral F2 (Act 4, power 1470).";
 	setarray $@Hunt_4441$,
 		"Card",
 		"Falling Bishop, 1%, in Memory Rift: Cursed Abbey Dungeon F2 (Act 4, power 3388).";

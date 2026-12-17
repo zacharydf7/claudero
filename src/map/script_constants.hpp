@@ -10302,6 +10302,7 @@
 	export_constant(MD_DETECTOR);
 	export_constant(MD_STATUSIMMUNE);
 	export_constant(MD_SKILLIMMUNE);
+	export_constant(MD_CROWD);
 
 	/* guild storage flags */
 	export_constant(GSTORAGE_OPEN);

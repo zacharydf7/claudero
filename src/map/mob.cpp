@@ -7308,7 +7308,7 @@ static void mob_set_card_drop_effect(const s_mob_db &mob, item_data *id) {
 
 	if (mob.get_bosstype() == BOSSTYPE_MVP)
 		effect = DROPEFFECT_RED_PILLAR;
-	else if (mob.get_bosstype() == BOSSTYPE_MINIBOSS)
+	else if (mob.get_bosstype() == BOSSTYPE_MINIBOSS && !status_has_mode(&mob.status, MD_CROWD))
 		effect = DROPEFFECT_PURPLE_PILLAR;
 	if (id->flag.dropEffect < effect)
 		id->flag.dropEffect = effect;
@@ -7404,7 +7404,8 @@ static void mob_drop_ratio_adjust(void){
 				ratemax = battle_config.item_drop_treasure_max;
 			} else {
 				bool is_mvp = mob->get_bosstype() == BOSSTYPE_MVP;
-				bool is_boss = mob->get_bosstype() == BOSSTYPE_MINIBOSS;
+				// Custom: a crowd of boss-class monsters drops like normal ones (MD_CROWD).
+				bool is_boss = mob->get_bosstype() == BOSSTYPE_MINIBOSS && !status_has_mode(&mob->status, MD_CROWD);
 
 				is_treasurechest = false;
 

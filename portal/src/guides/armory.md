@@ -25,7 +25,8 @@ while a ranged weapon is equipped. Each new rank also pays 500 Legacy XP (see th
 ## Earning Marksman XP
 
 - **Kills:** with a bow, instrument, whip or gun equipped (any weapon for Ninjas), every 4 kills give 1 Marksman XP. An
-  elite gives 20 more, a mini-boss 100 and an MVP 300. Monsters that give no EXP, such as plants, count for nothing.
+  elite gives 20 more, a mini-boss 100 and an MVP 300. A boss counts as a normal monster here if any map has four or
+  more of it or brings it back in under 5 minutes. Monsters that give no EXP, such as plants, count for nothing.
 - **Trials:** each pays Marksman XP when you finish it (below).
 - **Donations:** the Armory takes act materials for 3 Marksman XP each, Awakening Shards for 5 and Growth Shards for
   10, from your bag, Kafra storage or bought lockers.

@@ -5,7 +5,10 @@ What monsters drop on top of their own drop lists, how uniques and bonuses work,
 ## Every kill
 
 Every monster that gives experience rolls extra loot for you, on top of its own drop list. Each kind below rolls on its
-own, so one kill can drop several. The chances are before Item Find and other bonuses.
+own, so one kill can drop several. The chances are before Item Find and other bonuses. Mini-bosses are bosses that
+appear one to three to a map and take 5 minutes or more to come back. A boss that any map has four or more of, or brings
+back in under 5 minutes, still fights like a boss but drops like a normal monster everywhere, as the Incarnations of
+Morocc do.
 
 - **Coins:** about one kill in three. They go straight into your zeny when you pick them up, and higher-level monsters
   drop more.
@@ -132,7 +135,7 @@ dust as it picks it up.
 
 ## Useful commands
 
-- `@arealoot`: picking up an item also picks up the loot within 3 cells of it. This turns that off or back on.
+- `@arealoot`: picking up an item also picks up the loot within 2 cells of it. This turns that off or back on.
 - `@lootgear`: chooses what area loot, or a homunculus that gathers loot for you, does with the gear monsters drop. For
   plain, Magic and Rare gear separately, it can pick the gear up (the default), turn it into Shard Dust or leave it on
   the ground. Uniques, set items, mythics, Masterworks, charms and any gear the Artisan doesn't salvage are always

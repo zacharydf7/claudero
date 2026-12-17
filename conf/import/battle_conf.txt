@@ -56,7 +56,7 @@ max_hair_style: 45
 // Coins dropped by npc/custom/loot.txt (item 60000 in db/import/item_db.yml) go straight into zeny when picked up.
 zeny_item_id: 60000
 // Picking up an item also picks up the loot within this many cells of it.
-area_loot_range: 3
+area_loot_range: 2
 // Each bonus on an item adds 50% of its sell value, plus 50 zeny, to what NPCs pay for it.
 option_sell_rate: 50
 option_sell_zeny: 50

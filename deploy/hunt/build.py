@@ -111,7 +111,8 @@ def drop_rate(rate, item, mob, mvp_prize, settings):
         kind, suffix = 'mvp', ''
     else:
         kind = RATE_KINDS.get(item.get('Type'), 'common')
-        suffix = '_mvp' if (mob.get('Modes') or {}).get('Mvp') else '_boss' if mob.get('Class') == 'Boss' else ''
+        modes = mob.get('Modes') or {}
+        suffix = '_mvp' if modes.get('Mvp') else '_boss' if mob.get('Class') == 'Boss' and not modes.get('Crowd') else ''
     adjust = settings['item_rate_%s%s' % (kind, suffix)]
     low, high = settings['item_drop_%s_min' % kind], settings['item_drop_%s_max' % kind]
     return min(max(rate * adjust // 100, low), high)

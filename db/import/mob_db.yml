@@ -3997,6 +3997,8 @@ Body:
     DamageMotion: 420
     Ai: 21
     Class: Boss
+    Modes:
+      Crowd: true
     Drops:
       - Item: Clattering_Skull
         Rate: 3000
@@ -24352,3 +24354,72 @@ Body:
       - Item: Heartfire_Card
         Rate: 1
         StealProtected: true
+  # Official boss-class monsters that our maps spawn in crowds (4 or more on a map) or that come back within 5 minutes
+  # (deploy/test_hunt.py checks the list). They fight like bosses but drop loot like normal monsters, since the boss
+  # drop rates, uniques, Warding Seals and catalysts are for the few true mini-bosses (MD_CROWD in src/common/mmo.hpp).
+  - Id: 1262  # Mutant Dragonoid
+    Modes:
+      Crowd: true
+  - Id: 1295  # Owl Baron
+    Modes:
+      Crowd: true
+  - Id: 1320  # Owl Duke
+    Modes:
+      Crowd: true
+  - Id: 1681  # Gemini-S58
+    Modes:
+      Crowd: true
+  - Id: 1700  # Dame of Sentinel
+    Modes:
+      Crowd: true
+  - Id: 1701  # Mistress of Shelter
+    Modes:
+      Crowd: true
+  - Id: 1702  # Baroness of Retribution
+    Modes:
+      Crowd: true
+  - Id: 1703  # Lady Solace
+    Modes:
+      Crowd: true
+  - Id: 1709  # Odium of Thanatos
+    Modes:
+      Crowd: true
+  - Id: 1754  # Skeggiold
+    Modes:
+      Crowd: true
+  - Id: 1755  # Skeggiold
+    Modes:
+      Crowd: true
+  - Id: 1783  # Galion
+    Modes:
+      Crowd: true
+  - Id: 1829  # Sword Guardian
+    Modes:
+      Crowd: true
+  - Id: 1830  # Bow Guardian
+    Modes:
+      Crowd: true
+  - Id: 1831  # Salamander
+    Modes:
+      Crowd: true
+  - Id: 1833  # Kasa
+    Modes:
+      Crowd: true
+  - Id: 1839  # Byrogue
+    Modes:
+      Crowd: true
+  - Id: 1870  # Necromancer
+    Modes:
+      Crowd: true
+  - Id: 1918  # Incarnation of Morocc
+    Modes:
+      Crowd: true
+  - Id: 1919  # Incarnation of Morocc
+    Modes:
+      Crowd: true
+  - Id: 1920  # Incarnation of Morocc
+    Modes:
+      Crowd: true
+  - Id: 1921  # Incarnation of Morocc
+    Modes:
+      Crowd: true

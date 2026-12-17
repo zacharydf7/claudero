@@ -264,7 +264,7 @@ enum e_mode {
 	MD_IGNOREMISC			= 0x0100000,
 	MD_KNOCKBACKIMMUNE		= 0x0200000,
 	MD_TELEPORTBLOCK		= 0x0400000,
-	//FREE					= 0x0800000,
+	MD_CROWD				= 0x0800000, // Custom: a boss-class monster that drops loot like a normal one (mob.cpp)
 	MD_FIXEDITEMDROP		= 0x1000000,
 	MD_DETECTOR				= 0x2000000,
 	MD_STATUSIMMUNE			= 0x4000000,
