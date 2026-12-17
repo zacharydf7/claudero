@@ -4,13 +4,14 @@ instead of the original so the sprite looks hand-painted rather than shrunk from
 python deploy/sprites/flatten.py <monster>.json <model folder>
 
 The .json's texture names the color texture in the model folder (Meshy saves it beside the FBX, under the FBX's name
-with .png). Writes <texture>_flat.png beside it.
+with .png). Writes <texture>_flat.png beside it. The .json may give a saturation below 1 that mutes a texture whose
+colors are brighter than official sprites' earthy and pastel ones.
 """
 import json
 import sys
 from pathlib import Path
 
-from PIL import Image, ImageFilter
+from PIL import Image, ImageEnhance, ImageFilter
 
 COLORS = 24             # colors left in the texture
 UNUSED = 24             # a pixel whose channels add up to no more than this is a gap between the texture's pieces
@@ -43,7 +44,8 @@ def flatten(texture):
 def main(definition, model_folder):
     monster = json.loads(Path(definition).read_text(encoding='utf-8'))
     texture = Path(model_folder) / monster['texture']
-    flatten(Image.open(texture)).save(texture.with_name(texture.stem + '_flat.png'))
+    muted = ImageEnhance.Color(Image.open(texture)).enhance(monster.get('saturation', 1))
+    flatten(muted).save(texture.with_name(texture.stem + '_flat.png'))
 
 
 if __name__ == '__main__':

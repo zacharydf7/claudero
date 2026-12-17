@@ -5,8 +5,8 @@ python deploy/sprites/build.py <monster>.json <render folder> <output folder>
 
 Each picture is shrunk to sprite size, each pixel taking the main color of the pixels it replaces rather than their
 average, so it keeps crisp edges and flat areas as pixel art has. It's made fully opaque or fully transparent, given
-an outline in a darker shade of the colors it borders, as official sprites have, and cropped. All of them share one
-palette of COLORS colors, plus color 0, the transparent one.
+a darker edge on its shadowed sides, below and to the right, and none on its lit ones, as official sprites have, and
+cropped. All of them share one palette of COLORS colors, plus color 0, the transparent one.
 
 The .act has the client's five monster actions (idle, walk, attack, hurt, die), each facing the eight directions
 from south going clockwise: south, southwest, west, northwest, north, northeast, east, southeast. The east-facing
@@ -25,7 +25,7 @@ from PIL import Image
 # The picture each direction shows, and whether it's mirrored.
 DIRECTIONS = [('S', False), ('SW', False), ('W', False), ('NW', False), ('N', False), ('NW', True), ('W', True),
               ('SW', True)]
-OUTLINE = 0.55          # how dark the outline is, as a share of the color it borders
+OUTLINE = 0.6           # how dark the shadowed edge is, as a share of the color it borders
 COLORS = 40             # colors in the palette, besides the transparent one
 TICK = 25               # milliseconds in one unit of an .act's delays
 
@@ -70,7 +70,8 @@ def shrink(picture, supersample):
 
 
 def outline(picture):
-    """Colors each transparent pixel beside an opaque one with a darker shade of the darkest of them."""
+    """Colors each transparent pixel just below or right of an opaque one with a darker shade of the darkest of them,
+    leaving the lit upper and left edges without a line."""
     pixels = picture.load()
     width, height = picture.size
     edge = {}
@@ -78,7 +79,7 @@ def outline(picture):
         for x in range(width):
             if pixels[x, y][3]:
                 continue
-            borders = [pixels[nx, ny] for nx, ny in ((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1))
+            borders = [pixels[nx, ny] for nx, ny in ((x - 1, y), (x, y - 1))
                        if 0 <= nx < width and 0 <= ny < height and pixels[nx, ny][3]]
             if borders:
                 darkest = min(borders, key=sum)
@@ -161,7 +162,7 @@ def picture_count(action):
     each entry of its lists of moves."""
     if 'motion' in action:
         return len(action['frames'])
-    return len(next(action[move] for move in ('lean', 'stretch', 'lift', 'reach') if move in action))
+    return len(next(action[move] for move in ('lean', 'roll', 'stretch', 'lift', 'reach') if move in action))
 
 
 def animation(monster, placed):

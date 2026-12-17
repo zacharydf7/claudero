@@ -1,0 +1,27 @@
+{
+  "sprite": "CLOVER_GRUB",
+  "id": 31118,
+  "model": "model.fbx",
+  "texture": "texture_base_color.png",
+  "height": 34,
+  "saturation": 0.55,
+  "shine": 1.9,
+  "sounds": {"attack": "fabre_attack.wav", "hurt": "fabre_damage.wav", "die": "fabre_die.wav"},
+  "actions": [
+    {"name": "idle", "delay": 100, "stretch": [1.0, 0.97, 0.95, 0.97]},
+    {"name": "walk", "delay": 75,
+     "stretch": [1.0, 0.93, 0.87, 0.92, 1.0, 1.05, 1.06, 1.03],
+     "reach": [0, -0.02, -0.03, 0, 0.04, 0.06, 0.04, 0.02],
+     "lean": [0, 2, 4, 2, 0, -2, -3, -1]},
+    {"name": "attack", "delay": 80, "hit": 4,
+     "stretch": [1.0, 0.92, 0.85, 1.05, 1.1, 1.05, 1.0, 1.0],
+     "lean": [0, 6, 12, 0, -14, -16, -8, 0],
+     "reach": [0, -0.03, -0.06, 0.1, 0.28, 0.3, 0.15, 0],
+     "lift": [0, 0, 0, 0.05, 0.06, 0.02, 0, 0]},
+    {"name": "hurt", "delay": 100, "stretch": [0.8, 0.86, 0.92, 0.97, 1.0], "lean": [12, 8, 4, 1, 0]},
+    {"name": "die", "delay": 90,
+     "roll": [0, 0, 20, 50, 80, 95, 90, 90, 90, 90],
+     "lift": [0.08, 0.15, 0.18, 0.22, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+     "stretch": [1.05, 1.0, 1.0, 1.0, 0.95, 0.9, 0.92, 0.9, 0.9, 0.9]}
+  ]
+}

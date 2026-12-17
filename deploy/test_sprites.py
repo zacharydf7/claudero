@@ -2,6 +2,7 @@
 import importlib.util
 import struct
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -103,6 +104,16 @@ class AnimationTests(unittest.TestCase):
         self.assertEqual(events[4], 'm.wav')
         self.assertEqual([event for _layers, event in actions[8]], [-1, -1, 4])
 
+    def test_animation_should_draw_a_picture_for_each_roll_when_given_a_death_that_only_rolls(self):
+        die = {'name': 'die', 'roll': [0, 45, 90], 'delay': 90}
+        monster = dict(MONSTER, actions=[die if a['name'] == 'die' else a for a in MONSTER['actions']])
+        placed = self.placed | {('die', side, index): (0, 0, 0, 1, 1)
+                                for side in ('S', 'SW', 'W', 'NW', 'N') for index in range(3)}
+
+        actions, _events, _delays = build.animation(monster, placed)
+
+        self.assertEqual([event for _layers, event in actions[32]], [-1, 3, -1])
+
     def test_animation_should_mark_only_the_hit_when_given_a_hit_on_the_last_frame(self):
         monster = dict(MONSTER, actions=[dict(a, hit=2) if a['name'] == 'attack' else a for a in MONSTER['actions']])
 
@@ -184,13 +195,15 @@ class TablesTests(unittest.TestCase):
 
 
 class OutlineTests(unittest.TestCase):
-    def test_outline_should_darken_the_pixels_around_the_picture_when_given_a_lone_pixel(self):
-        picture = Image.new('RGBA', (3, 1))
-        picture.putpixel((1, 0), (200, 100, 40, 255))
+    def test_outline_should_darken_only_the_pixels_below_and_right_when_given_a_lone_pixel(self):
+        picture = Image.new('RGBA', (3, 3))
+        picture.putpixel((1, 1), (200, 100, 40, 255))
 
-        outlined = list(build.outline(picture).get_flattened_data())
+        outlined = build.outline(picture)
 
-        self.assertEqual(outlined, [(110, 55, 22, 255), (200, 100, 40, 255), (110, 55, 22, 255)])
+        edge = (120, 60, 24, 255)
+        self.assertEqual([outlined.getpixel(p) for p in ((2, 1), (1, 2))], [edge, edge])
+        self.assertEqual([outlined.getpixel(p)[3] for p in ((0, 1), (1, 0), (0, 0), (2, 2))], [0, 0, 0, 0])
 
 
 class ShrinkTests(unittest.TestCase):
@@ -226,6 +239,17 @@ class FlattenTests(unittest.TestCase):
         self.assertEqual(filled[:2] + filled[3:], [(255, 0, 0), (255, 0, 0), (0, 0, 255), (0, 0, 255)])
         self.assertEqual(filled[2][1], 0)
         self.assertGreater(min(filled[2][0], filled[2][2]), 100)
+
+    def test_main_should_write_a_gray_texture_when_given_a_saturation_of_0(self):
+        with tempfile.TemporaryDirectory() as folder:
+            Image.new('RGB', (16, 16), (200, 60, 40)).save(Path(folder) / 'color.png')
+            (Path(folder) / 'monster.json').write_text('{"texture": "color.png", "saturation": 0}', encoding='utf-8')
+
+            flatten.main(Path(folder) / 'monster.json', folder)
+
+            red, green, blue = Image.open(Path(folder) / 'color_flat.png').convert('RGB').getpixel((8, 8))
+            self.assertEqual(red, green)
+            self.assertEqual(green, blue)
 
 
 if __name__ == '__main__':

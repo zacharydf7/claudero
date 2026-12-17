@@ -3,19 +3,20 @@
 Run inside Blender, which reads the model:
     blender -b --factory-startup -P deploy/sprites/render.py -- <monster>.json <model folder> <output folder>
 
-The .json names the model file (an FBX), its color texture, and the sprite's actions in the order the client plays
-them (idle, walk, attack, hurt, die). An action of a rigged model names a motion in the FBX and the frames of it to
-draw. Each action may also move the whole body, frame by frame, with lists as long as its frames: lean (degrees back),
-stretch (its height, as a share of its own; the width eases in or out to keep the volume), lift (up) and reach
-(forward), these two as shares of the model's height. A model with no armature has no motions: each of its actions
-draws the model as it was made, one picture for each entry of those lists, which is how a slime or another body with
-no limbs is animated. The .json may also give an exposure, in stops, that brightens a dark texture to match official
-sprites, and a shine for a glossy body such as a slime's: how bright a small band facing the light is, a highlight like
-official slimes have. Every frame is drawn from five sides, facing south, southwest, west, northwest and north, under a
-camera tilted down like the game's; build.py mirrors the west-facing ones for the east.
+The .json names the model file (an FBX), its color texture, and the sprite's actions in the order the client plays them
+(idle, walk, attack, hurt, die). An action of a rigged model names a motion in the FBX and the frames of it to draw.
+Each action may also move the whole body, frame by frame, with lists as long as its frames: lean (degrees back), roll
+(degrees onto its left side), stretch (its height, as a share of its own; the width eases in or out to keep the volume),
+lift (up) and reach (forward), these two as shares of the model's height. A model with no armature has no motions: each
+of its actions draws the model as it was made, one picture for each entry of those lists, which is how a slime or
+another body with no limbs is animated. The .json may also give an exposure, in stops, that brightens a dark texture to
+match official sprites, and a shine for a glossy body such as a slime's: how bright a small band facing the light is, a
+highlight like official slimes have. Every frame is drawn from five sides, facing south, southwest, west, northwest and
+north, under a camera tilted down like the game's; build.py mirrors the west-facing ones for the east.
 
 The model is drawn in the flat colors of the texture deploy/sprites/flatten.py made, shaded in a few hard bands of
-light from one side (toon shading) rather than lit smoothly, as hand-drawn sprites are.
+light from one side (toon shading) rather than lit smoothly, as hand-drawn sprites are: cool, dark shadows and warm
+light, as official sprites have, with folds and creases darkened where the body hides them from the light.
 
 Writes <output>/<action>/<side>_<frame>.png, drawn SUPERSAMPLE times larger than the sprite, with a transparent
 background, and <output>/render.json: how many times larger, and where the model's feet are in each picture.
@@ -38,14 +39,16 @@ SIDES = {'S': 0, 'SW': -45, 'W': -90, 'NW': -135, 'N': 180}
 # turns, so every side is lit from the same corner of the screen.
 LIGHT = Vector((-0.55, -0.65, 0.75)).normalized()
 # The bands of light, from the shadowed side to the lit one: where each starts, from 0 (facing away from the light)
-# to 1 (facing it), and how bright it leaves the texture.
-BANDS = [(0.0, 0.62), (0.42, 0.85), (0.62, 1.0), (0.86, 1.12)]
+# to 1 (facing it), and what it multiplies the texture's red, green and blue by: bluish in the shade, warm in the light.
+BANDS = [(0.0, (0.26, 0.32, 0.52)), (0.3, (0.55, 0.62, 0.78)), (0.48, (0.86, 0.9, 0.95)), (0.66, (1.08, 1.07, 1.0)),
+         (0.86, (1.32, 1.28, 1.12))]
 SHINE = 0.95            # where a glossy body's shine starts, on the same scale
+CREASE = 0.2            # how far a fold or crease shades the surface around it, as a share of the model's height
 
 
-def toon(material, texture, levels):
-    """Makes the material show the texture lit in levels, bands like BANDS, by how much each surface faces LIGHT, with no
-    other light."""
+def toon(material, texture, levels, crease):
+    """Makes the material show the texture lit in levels, bands like BANDS, by how much each surface faces LIGHT and how
+    open it is (ambient occlusion within crease, a distance), with no other light."""
     nodes, links = material.node_tree.nodes, material.node_tree.links
     output = next(node for node in nodes if node.type == 'OUTPUT_MATERIAL')
     image = nodes.new('ShaderNodeTexImage')
@@ -58,16 +61,22 @@ def toon(material, texture, levels):
     halved.operation = 'MULTIPLY_ADD'
     halved.inputs[1].default_value = halved.inputs[2].default_value = 0.5
     links.new(facing.outputs['Value'], halved.inputs[0])
+    occlusion = nodes.new('ShaderNodeAmbientOcclusion')
+    occlusion.inputs['Distance'].default_value = crease
+    shaded = nodes.new('ShaderNodeMath')
+    shaded.operation = 'MULTIPLY'
+    links.new(halved.outputs['Value'], shaded.inputs[0])
+    links.new(occlusion.outputs['AO'], shaded.inputs[1])
     bands = nodes.new('ShaderNodeValToRGB')
     bands.color_ramp.interpolation = 'CONSTANT'
     # The ramp starts with two elements; the ones added in between take their place in order of position.
     elements = bands.color_ramp.elements
     elements[0].position, elements[-1].position = levels[0][0], levels[-1][0]
-    for start, _brightness in levels[1:-1]:
+    for start, _color in levels[1:-1]:
         elements.new(start)
-    for element, (_start, brightness) in zip(elements, levels, strict=True):
-        element.color = (brightness, brightness, brightness, 1)
-    links.new(halved.outputs['Value'], bands.inputs['Fac'])
+    for element, (_start, color) in zip(elements, levels, strict=True):
+        element.color = (*color, 1)
+    links.new(shaded.outputs['Value'], bands.inputs['Fac'])
     lit = nodes.new('ShaderNodeMix')
     lit.data_type = 'RGBA'
     lit.blend_type = 'MULTIPLY'
@@ -100,8 +109,8 @@ def stage(model_height, height, exposure):
 
 
 def poses(action):
-    """Each picture of the action: its motion frame (None without a motion), lean, stretch, lift and reach."""
-    moves = {'lean': 0, 'stretch': 1, 'lift': 0, 'reach': 0}
+    """Each picture of the action: its motion frame (None without a motion), lean, roll, stretch, lift and reach."""
+    moves = {'lean': 0, 'roll': 0, 'stretch': 1, 'lift': 0, 'reach': 0}
     count = len(action['frames'] if 'motion' in action else next(action[move] for move in moves if move in action))
     columns = [action.get(move, [still] * count) for move, still in moves.items()]
     return list(zip(action['frames'] if 'motion' in action else [None] * count, *columns, strict=True))
@@ -139,7 +148,8 @@ def main(definition, model_folder, out):
     scene, camera = stage(model_height, monster['height'], monster.get('exposure', 0))
     flat = bpy.data.images.load(os.path.join(model_folder, os.path.splitext(monster['texture'])[0] + '_flat.png'))
     for material in bpy.data.materials:
-        toon(material, flat, BANDS + ([(SHINE, monster['shine'])] if 'shine' in monster else []))
+        shine = [(SHINE, (monster['shine'],) * 3)] if 'shine' in monster else []
+        toon(material, flat, BANDS + shine, CREASE * model_height)
     bpy.context.view_layer.update()     # places the new camera, which the projection reads
     u, v, _ = world_to_camera_view(scene, camera, Vector((0, 0, 0)))
     size = CANVAS * SUPERSAMPLE
@@ -149,8 +159,8 @@ def main(definition, model_folder, out):
             armature.animation_data.action = motions[action['motion']]
         for side, turn in SIDES.items():
             facing = math.radians(turn)
-            for index, (frame, lean, stretch, lift, reach) in enumerate(poses(action)):
-                pivot.rotation_euler = (-math.radians(lean), 0, facing)
+            for index, (frame, lean, roll, stretch, lift, reach) in enumerate(poses(action)):
+                pivot.rotation_euler = (-math.radians(lean), math.radians(roll), facing)
                 pivot.scale = (1 / math.sqrt(stretch), 1 / math.sqrt(stretch), stretch)
                 # Forward is toward the camera (-y) turned by the side's angle.
                 pivot.location = (reach * model_height * math.sin(facing), -reach * model_height * math.cos(facing),
