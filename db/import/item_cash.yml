@@ -575,6 +575,8 @@ Body:
         Price: 2
       - Item: Neuralizer
         Price: 30
+      - Item: CharSlot_Open_Card
+        Price: 250
       - Item: Speed_Up_Potion
         Price: 3
       - Item: Resist_Fire

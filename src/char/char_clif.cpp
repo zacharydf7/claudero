@@ -394,7 +394,7 @@ void chclif_charlist_notify( int32 fd, struct char_session_data* sd ){
 	PACKET_HC_CHARLIST_NOTIFY p = {};
 
 	p.packetType = HEADER_HC_CHARLIST_NOTIFY;
-	p.total = std::max( sd->char_slots / 3, 1 );
+	p.total = std::max( ( sd->char_slots + 2 ) / 3, 1 ); // Custom: round up, or a last page that isn't full is never sent
 #if PACKETVER_RE_NUM >= 20151001 && PACKETVER_RE_NUM < 20180103
 	p.slots = sd->char_slots;
 #endif
@@ -417,9 +417,9 @@ int32 chclif_mmo_send006b( int32 fd, struct char_session_data& sd ){
 	// Max slots.
 	p->total = MAX_CHARS;
 	// Available slots. (PremiumStartSlot)
-	p->premium_start = MIN_CHARS;
+	p->premium_start = sd.char_slots; // Custom: the account's own slots (F_CharSlotCard), not MIN_CHARS
 	// Premium slots. (Any existent chars past sd->char_slots but within MAX_CHARS will show a 'Premium Service' in red)
-	p->premium_end = MIN_CHARS + sd.chars_vip;
+	p->premium_end = sd.char_slots + sd.chars_vip;
 #endif
 	safestrncpy( p->extension, "", sizeof( p->extension ) );
 	p->packetLength += char_mmo_chars_fromsql( sd, p->characters );
@@ -440,7 +440,7 @@ void chclif_mmo_send082d( int32 fd, char_session_data& sd){
 
 	p->packetType = HEADER_HC_ACCEPT_ENTER2;
 	p->packetLength = sizeof( *p );
-	p->normal = MIN_CHARS; // normal_slot
+	p->normal = sd.char_slots; // normal_slot. Custom: the account's own slots (F_CharSlotCard), not MIN_CHARS
 	p->premium = sd.chars_vip; // premium_slot
 	p->billing = sd.chars_billing; // billing_slot
 	p->producible = sd.char_slots; // producible_slot

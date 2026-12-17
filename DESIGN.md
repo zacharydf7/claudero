@@ -1318,8 +1318,8 @@ in depth; a few starting points:
   and Dancer apart) has three ranks: its second job, base level 99, and base 99 and job 70 as its transcendent class
   (#101). Ranks 1 and 2 each give about 3% of something (Knight Max HP, Wizard MATK, Hunter ranged damage), and rank 3 a
   perk: a borrowed skill (Priest's Heal, Assassin's Cloaking), a passive (Blacksmith's attacks ignore size) or an effect
-  on kill or death. The Mastery Keeper in the camp shows the ranks. Each account has 18 character slots, one for every
-  final class.
+  on kill or death. The Mastery Keeper in the camp shows the ranks. Each account starts with 15 character slots
+  and can buy up to 15 more, 250 Marks each, as Character Slot Expansion Cards in the Cash Shop.
 - Legacy (npc/custom/legacy.txt): an account-wide level that every character feeds. Legacy XP comes from kills (0.1% of
   the monster's base EXP, half that at base level 99; in a party, each member on the map gets 105% of that), mastery
   ranks, each MVP's first kill, waypoints and album set tiers. Each level up to 100 gives every character on the account

@@ -45,6 +45,27 @@ OnInit:
 	end;
 }
 
+// F_CharSlotCard (the Character Slot Expansion Card's script): takes one card and gives the attached player's account one
+// more character slot, unless it has them all.
+function	script	F_CharSlotCard	{
+	// Accounts made on the website have character_slots 0, for MIN_CHARS, until their first card.
+	query_sql "UPDATE `login` SET `character_slots` = GREATEST(`character_slots`, " + MIN_CHARS + ") + 1 "
+		+ "WHERE `account_id` = " + getcharid(3) + " AND `character_slots` < " + MAX_CHARS;
+	.@ok = -1;		// as ROW_COUNT() is after a failed UPDATE
+	query_sql "SELECT ROW_COUNT()", .@ok;
+	if (.@ok < 1) {
+		dispbottom .@ok ? "Something went wrong, so the card wasn't used. Please try again."
+			: "Your account already has all " + MAX_CHARS + " character slots, so the card wasn't used.";
+		return;
+	}
+	delitem 103307, 1;
+	savechar;		// so a crash can't bring the card back
+	query_sql "SELECT `character_slots` FROM `login` WHERE `account_id` = " + getcharid(3), .@slots;
+	dispbottom "Your account now has " + .@slots + " character slots. The new one opens when you return to character select.";
+	specialeffect2 EF_BLESSING;
+	return;
+}
+
 a1_camp,86,137,2	script	Gambler#camp	4_M_ROGUE,{
 	// Picking from every base item takes more loop steps than the script engine's runaway-loop guard allows.
 	freeloop(1);

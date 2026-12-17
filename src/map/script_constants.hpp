@@ -19,6 +19,8 @@
 	/* server defines */
 	export_constant(PACKETVER);
 	export_constant(MAX_LEVEL);
+	export_constant(MIN_CHARS);
+	export_constant(MAX_CHARS);
 	export_constant(MAX_STORAGE);
 	export_constant(MAX_INVENTORY);
 	export_constant(MAX_CART);

@@ -1883,6 +1883,12 @@ Body:
     Flags:
       DropEffect: PURPLE_PILLAR
 
+  # The official Character Slot Expansion Card, sold in the Cash Shop. F_CharSlotCard (npc/custom/marks.txt) takes it.
+  - Id: 103307
+    Flags:
+      NoConsume: true
+    Script: |
+      callfunc "F_CharSlotCard";
   # Elite Lure (#162), sold in the Cash Shop: for 30 minutes, elites spawn more often on the map its user is on
   # (ELITE_LURE_VAR and mob_elite_rate in src/map/mob.cpp, $@EliteLureBoost in npc/custom/stars.txt). Its client name
   # and sprite are in client-patch/SystemEN/itemInfo_C.lua.

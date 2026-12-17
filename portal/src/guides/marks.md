@@ -84,6 +84,8 @@ The Database page of any item the Cash Shop sells shows its price.
 - **Token Of Siegfried:** 10 Marks. Revives you where you fell.
 - **Neuralizer:** 30 Marks. Resets your skills, but only on a character past Novice carrying and wearing nothing
   (0 weight), with no cart, falcon or mount.
+- **Character Slot Expansion Card:** 250 Marks. One more character slot for your account, up to 30. Accounts start with
+  15.
 - **Speed Potion:** 3 Marks.
 - **Giant Fly Wing, Kafra Card, LV10 Blessing Scroll and LV10 Agil Scroll:** 2 Marks each.
 
