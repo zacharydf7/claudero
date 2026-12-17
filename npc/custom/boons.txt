@@ -6,15 +6,15 @@
 //= changes and rebirth.
 //= QuestStatPoints holds the stat points already given: F_QuestPoints adds whatever the finished quests owe beyond
 //= that, just after login (so characters who finished a quest before it gave points get them) and when a quest is
-//= handed in.
+//= handed in. It also counts the 48 stat points a reborn character gets (rebirth.txt).
 //= Rebirth and the Baby change reset stat points (jobmaster.txt), so they call F_QuestRebirth, which gives back the
 //= quests' stat points. They also take the act quests' skill points (one in each act), which F_ActSkillPoints gives
 //= back once the character reaches its second class (or an expanded Baby class).
 //============================================================
 
-// callfunc "F_QuestPoints": gives the stat points the attached character's finished quests owe it.
+// callfunc "F_QuestPoints": gives the stat points the attached character's finished quests and rebirth owe it.
 function	script	F_QuestPoints	{
-	.@due = 2 * (checkquest(91002) == 2) + 5 * (checkquest(93008) == 2);
+	.@due = 2 * (checkquest(91002) == 2) + 5 * (checkquest(93008) == 2) + 48 * callfunc("F_Reborn");
 	if (.@due > QuestStatPoints) {
 		StatusPoint += .@due - QuestStatPoints;
 		QuestStatPoints = .@due;

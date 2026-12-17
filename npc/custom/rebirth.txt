@@ -1,0 +1,47 @@
+//===== Rebirth ==============================================
+//= What a reborn (transcendent) character gets on top of renewal's own 52 stat points, Max HP and SP +25% and the
+//= transcendent skills (#171):
+//= - 48 more stat points, so rebirth gives 100. F_QuestPoints (boons.txt) counts them with the quests' points, so they
+//=   come back after every stat reset.
+//= - Double base and job EXP until it's back to base level 99 (OnPCStatCalcEvent).
+//= - Below base level 99, each act boss's first kill after rebirth fills the current base and job level
+//=   (F_RebirthBossKill, a kill hook). RebirthBosses holds the bosses beaten, and the Job Master clears it at rebirth.
+//============================================================
+
+// callfunc("F_Reborn"): whether the attached character is transcendent, as pc.cpp's pc_resetstate counts it: a
+// transcendent class, or a fourth class that comes after one (pc_is_primary_fourth), which leaves out the expanded
+// fourth classes from Job_Sky_Emperor on.
+function	script	F_Reborn	{
+	return (eaclass() & EAJL_UPPER) || (eaclass() & EAJL_FOURTH) && Class < Job_Sky_Emperor;
+}
+
+// F_RebirthBossKill (a kill hook, killhook.txt): each act boss's first kill after rebirth gives the killer and each
+// party member on the map who is reborn, alive and below base level 99 the rest of their current base and job level.
+function	script	F_RebirthBossKill	{
+	// The Moonlit Lady, the Sun King, the Drowned Tyrant, the Pale King and the Valkyrie Queen
+	setarray .@boss, 31001, 31006, 31021, 31033, 31055;
+	.@b = inarray(.@boss, getarg(0));
+	if (.@b < 0)
+		return;
+	for (.@i = 0; .@i < getarg(5); .@i++) {
+		attachrid getelementofarray(getarg(4), .@i);
+		if (!callfunc("F_Reborn") || BaseLevel >= 99 || isdead() || RebirthBosses & (1 << .@b))
+			continue;
+		RebirthBosses |= 1 << .@b;
+		// getexp2 gives the exact amount: no guild tax and no EXP boosts. At a maxed job level NextJobExp is the engine's
+		// job EXP cap, which pc_gainexp clamps to and the next job change clears.
+		getexp2 NextBaseExp - BaseExp, NextJobExp - JobExp;
+		dispbottom "Your second journey: beating " + getmonsterinfo(getarg(0), MOB_NAME) + " again completes your "
+			+ "current base and job levels.";
+	}
+	return;
+}
+
+-	script	Rebirth	-1,{
+	end;
+
+OnPCStatCalcEvent:
+	if (callfunc("F_Reborn") && BaseLevel < 99)
+		bonus2 bExpAddRace, RC_All, 100;
+	end;
+}

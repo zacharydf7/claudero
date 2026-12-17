@@ -1,7 +1,7 @@
 # Lasting bonuses
 
-Three kinds of reward stay with you for good: full training in your first class, one side quest in each act, and
-Honors for endgame feats.
+Four kinds of reward stay with you for good: full training in your first class, one side quest in each act, rebirth,
+and Honors for endgame feats.
 
 ## Full training
 
@@ -29,6 +29,26 @@ come back after rebirth, and the other rewards last through job changes and rebi
 - **The Drowned Hymns** (the Pilgrim on the Drowned Isle, Act 3): 5 stat points.
 - **The Lantern Road** (the Lamplighter in Lanternhold, Act 4): Max SP +3%.
 - **The Allfather's Questions** (the Skald in the Allfather's Temple, Act 5): All stats +1.
+
+## Rebirth
+
+A second class at base level 99 and job level 50 can go straight on to its third class, or be reborn first. The Job
+Master starts a reborn character again as a High Novice at level 1, and it levels back to 99 through the transcendent
+classes. Classes with no transcendent class can't be reborn: Star Gladiators, Soul Linkers, Super Novices, Kagerous,
+Oboros, Rebellions and baby classes. A reborn character keeps these for good, including in its transcendent third class:
+
+- **100 more stat points** than a character that wasn't reborn. They come back after every stat reset.
+- **Max HP and SP +25%.**
+- **The transcendent class's skills**, such as a Lord Knight's Spiral Pierce, which a Rune Knight that wasn't reborn
+  doesn't have.
+
+The trip back to 99 is quicker the second time:
+
+- **Double experience:** a reborn character gets double base and job experience from monsters until it's back to base
+  level 99.
+- **Act bosses:** the first time a reborn character below base level 99 beats each act's boss again, it finishes its
+  current base level and job level. Reborn party members on the same map get the same, if it's their first kill of
+  that boss since rebirth.
 
 ## Honors
 
