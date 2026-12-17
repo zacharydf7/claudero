@@ -2,6 +2,7 @@
   "sprite": "EMBER_IMP",
   "id": 3990,
   "model": "Meshy_AI_Emberhorn_20261216_animated_mixamo_All_animation.fbx",
+  "texture": "Meshy_AI_Emberhorn_20261216_animated_mixamo_All_animation.png",
   "height": 58,
   "exposure": 0.5,
   "sounds": {"attack": "imp_attack.wav", "hurt": "imp_damage.wav", "die": "imp_die.wav"},

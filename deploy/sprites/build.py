@@ -3,13 +3,15 @@ and <sprite>.act (which picture each action shows, where, for how long, and when
 
 python deploy/sprites/build.py <monster>.json <render folder> <output folder>
 
-Each picture is shrunk to sprite size, made fully opaque or fully transparent, given a dark outline as official
-sprites have, and cropped. All of them share one 256-color palette, color 0 being the transparent one.
+Each picture is shrunk to sprite size, each pixel taking the main color of the pixels it replaces rather than their
+average, so it keeps crisp edges and flat areas as pixel art has. It's made fully opaque or fully transparent, given
+an outline in a darker shade of the colors it borders, as official sprites have, and cropped. All of them share one
+palette of COLORS colors, plus color 0, the transparent one.
 
 The .act has the client's five monster actions (idle, walk, attack, hurt, die), each facing the eight directions
 from south going clockwise: south, southwest, west, northwest, north, northeast, east, southeast. The east-facing
 ones mirror the west-facing pictures. The attack marks the .json's hit frame, when the client shows the damage, and
-plays its sound on the next frame; the hurt and die sounds play on their first frame.
+plays its sound on the next frame; the hurt and die sounds play on their second frame, as official sprites' do.
 """
 import json
 import math
@@ -22,15 +24,47 @@ from PIL import Image
 # The picture each direction shows, and whether it's mirrored.
 DIRECTIONS = [('S', False), ('SW', False), ('W', False), ('NW', False), ('N', False), ('NW', True), ('W', True),
               ('SW', True)]
-OUTLINE = 0.35          # how dark the outline is, as a share of the color it borders
+OUTLINE = 0.55          # how dark the outline is, as a share of the color it borders
+COLORS = 40             # colors in the palette, besides the transparent one
 TICK = 25               # milliseconds in one unit of an .act's delays
 
 
+def main_color(colors):
+    """The mean of the larger of two groups the colors split into, the darker group winning a tie."""
+    def luma(color):
+        return 299 * color[0] + 587 * color[1] + 114 * color[2]
+
+    def mean(group):
+        return tuple(sum(channel) / len(group) for channel in zip(*group))
+
+    def distance(a, b):
+        return sum((x - y) ** 2 for x, y in zip(a, b))
+
+    dark, light = min(colors, key=luma), max(colors, key=luma)
+    for _ in range(4):
+        darker = [color for color in colors if distance(color, dark) <= distance(color, light)]
+        lighter = [color for color in colors if distance(color, dark) > distance(color, light)]
+        if not lighter:
+            break
+        dark, light = mean(darker), mean(lighter)
+    return tuple(int(channel + 0.5) for channel in (dark if len(darker) >= len(lighter) else light))
+
+
 def shrink(picture, supersample):
-    """The picture at sprite size, each pixel fully opaque or fully transparent."""
-    small = picture.convert('RGBa').resize((picture.width // supersample, picture.height // supersample),
-                                           Image.LANCZOS).convert('RGBA')
-    small.putdata([pixel[:3] + (255,) if pixel[3] >= 128 else (0, 0, 0, 0) for pixel in small.get_flattened_data()])
+    """The picture at sprite size: each pixel is the main color of the block of supersample x supersample pixels it
+    replaces, opaque when at least half of them are."""
+    picture = picture.convert('RGBA')
+    width, height = picture.width // supersample, picture.height // supersample
+    pixels = picture.get_flattened_data()
+    small = Image.new('RGBA', (width, height))
+    left, top, right, bottom = picture.getchannel('A').getbbox() or (0, 0, 0, 0)
+    for y in range(top // supersample, min(height, -(-bottom // supersample))):
+        for x in range(left // supersample, min(width, -(-right // supersample))):
+            block = [pixels[(y * supersample + dy) * picture.width + x * supersample + dx]
+                     for dy in range(supersample) for dx in range(supersample)]
+            colors = [pixel[:3] for pixel in block if pixel[3] >= 128]
+            if len(colors) * 2 >= supersample * supersample:
+                small.putpixel((x, y), main_color(colors) + (255,))
     return small
 
 
@@ -54,11 +88,11 @@ def outline(picture):
 
 
 def palette_of(pictures):
-    """255 colors that best cover every opaque pixel of the pictures, as a palette image to map them onto."""
+    """COLORS colors that best cover every opaque pixel of the pictures, as a palette image to map them onto."""
     opaque = [pixel[:3] for picture in pictures for pixel in picture.get_flattened_data() if pixel[3]]
     sample = Image.new('RGB', (len(opaque), 1))
     sample.putdata(opaque)
-    return sample.quantize(255, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
+    return sample.quantize(COLORS, method=Image.Quantize.MEDIANCUT, kmeans=2, dither=Image.Dither.NONE)
 
 
 def indexed(picture, palette):
@@ -135,7 +169,7 @@ def animation(monster, placed):
             if action['hit'] + 1 < count:
                 frame_events[action['hit'] + 1] = 1
         elif action['name'] in ('hurt', 'die'):
-            frame_events[0] = 2 if action['name'] == 'hurt' else 3
+            frame_events[min(1, count - 1)] = 2 if action['name'] == 'hurt' else 3
         for side, mirrored in DIRECTIONS:
             frames = []
             for index in range(count):

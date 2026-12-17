@@ -20,6 +20,7 @@ def _load(name):
 
 
 build = _load('build')
+flatten = _load('flatten')
 tables = _load('tables')
 
 RED, BLUE, CLEAR = (255, 0, 0, 255), (0, 0, 255, 255), (0, 0, 0, 0)
@@ -80,8 +81,15 @@ class AnimationTests(unittest.TestCase):
         self.assertEqual(len(actions), 40)
         self.assertEqual(events, ['atk', 'a.wav', 'h.wav', 'd.wav'])
         self.assertEqual([[event for _layers, event in actions[group * 8]] for group in range(5)],
-                         [[-1], [-1], [-1, 0, 1], [2, -1], [3, -1]])
+                         [[-1], [-1], [-1, 0, 1], [-1, 2], [-1, 3]])
         self.assertEqual(delays[::8], [4.0, 3.0, 2.0, 2.0, 2.0])
+
+    def test_animation_should_play_the_hurt_sound_on_its_only_frame_when_given_a_one_frame_hurt(self):
+        monster = dict(MONSTER, actions=[dict(a, frames=[1]) if a['name'] == 'hurt' else a for a in MONSTER['actions']])
+
+        actions, _events, _delays = build.animation(monster, self.placed)
+
+        self.assertEqual([event for _layers, event in actions[24]], [2])
 
     def test_animation_should_mark_only_the_hit_when_given_a_hit_on_the_last_frame(self):
         monster = dict(MONSTER, actions=[dict(a, hit=2) if a['name'] == 'attack' else a for a in MONSTER['actions']])
@@ -170,7 +178,7 @@ class OutlineTests(unittest.TestCase):
 
         outlined = list(build.outline(picture).get_flattened_data())
 
-        self.assertEqual(outlined, [(70, 35, 14, 255), (200, 100, 40, 255), (70, 35, 14, 255)])
+        self.assertEqual(outlined, [(110, 55, 22, 255), (200, 100, 40, 255), (110, 55, 22, 255)])
 
 
 class ShrinkTests(unittest.TestCase):
@@ -181,6 +189,31 @@ class ShrinkTests(unittest.TestCase):
             picture.putpixel((x, y), RED)
 
         self.assertEqual(list(build.shrink(picture, 2).get_flattened_data()), [RED, CLEAR])
+
+    def test_shrink_should_keep_the_main_color_rather_than_blend_when_given_a_block_of_two_colors(self):
+        picture = solid(2, 2)
+        picture.putpixel((1, 1), BLUE)
+
+        self.assertEqual(list(build.shrink(picture, 2).get_flattened_data()), [RED])
+
+    def test_shrink_should_keep_the_darker_color_when_given_a_block_split_evenly(self):
+        picture = solid(2, 2)
+        picture.putpixel((0, 1), BLUE)
+        picture.putpixel((1, 1), BLUE)
+
+        self.assertEqual(list(build.shrink(picture, 2).get_flattened_data()), [BLUE])
+
+
+class FlattenTests(unittest.TestCase):
+    def test_padded_should_fill_each_gap_from_the_pieces_beside_it_when_given_a_texture_with_black_gaps(self):
+        texture = Image.new('RGB', (5, 1))
+        texture.putdata([(255, 0, 0), (0, 0, 0), (0, 0, 0), (0, 0, 0), (0, 0, 255)])
+
+        filled = list(flatten.padded(texture).get_flattened_data())
+
+        self.assertEqual(filled[:2] + filled[3:], [(255, 0, 0), (255, 0, 0), (0, 0, 255), (0, 0, 255)])
+        self.assertEqual(filled[2][1], 0)
+        self.assertGreater(min(filled[2][0], filled[2][2]), 100)
 
 
 if __name__ == '__main__':

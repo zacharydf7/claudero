@@ -3,11 +3,14 @@
 Run inside Blender, which reads the model:
     blender -b --factory-startup -P deploy/sprites/render.py -- <monster>.json <model folder> <output folder>
 
-The .json names the model file (an FBX with the motions in it) and, for each of the sprite's actions in the order the
-client plays them (idle, walk, attack, hurt, die), the motion and the frames of it to draw, optionally leaning the
-body back by some degrees on each. It may also give an exposure, in stops, that brightens a dark texture to match
-official sprites. Every frame is drawn from five sides, facing south, southwest, west, northwest and north, under a
-camera tilted down like the game's; build.py mirrors the west-facing ones for the east.
+The .json names the model file (an FBX with the motions in it), its color texture, and for each of the sprite's
+actions in the order the client plays them (idle, walk, attack, hurt, die), the motion and the frames of it to draw,
+optionally leaning the body back by some degrees on each. It may also give an exposure, in stops, that brightens a
+dark texture to match official sprites. Every frame is drawn from five sides, facing south, southwest, west, northwest
+and north, under a camera tilted down like the game's; build.py mirrors the west-facing ones for the east.
+
+The model is drawn in the flat colors of the texture deploy/sprites/flatten.py made, shaded in a few hard bands of
+light from one side (toon shading) rather than lit smoothly, as hand-drawn sprites are.
 
 Writes <output>/<action>/<side>_<frame>.png, drawn SUPERSAMPLE times larger than the sprite, with a transparent
 background, and <output>/render.json: how many times larger, and where the model's feet are in each picture.
@@ -26,6 +29,47 @@ CANVAS = 128            # each picture's width and height in sprite pixels
 ELEVATION = 35          # how far the camera looks down, in degrees
 # Which way the model is turned to face each side; it faces the camera (south) unturned.
 SIDES = {'S': 0, 'SW': -45, 'W': -90, 'NW': -135, 'N': 180}
+# Toward the light: from above, in front and to the left, as official sprites are lit. It stays put as the model
+# turns, so every side is lit from the same corner of the screen.
+LIGHT = Vector((-0.55, -0.65, 0.75)).normalized()
+# The bands of light, from the shadowed side to the lit one: where each starts, from 0 (facing away from the light)
+# to 1 (facing it), and how bright it leaves the texture.
+BANDS = [(0.0, 0.62), (0.42, 0.85), (0.62, 1.0), (0.86, 1.12)]
+
+
+def toon(material, texture):
+    """Makes the material show the texture lit in BANDS by how much each surface faces LIGHT, with no other light."""
+    nodes, links = material.node_tree.nodes, material.node_tree.links
+    output = next(node for node in nodes if node.type == 'OUTPUT_MATERIAL')
+    image = nodes.new('ShaderNodeTexImage')
+    image.image = texture
+    facing = nodes.new('ShaderNodeVectorMath')
+    facing.operation = 'DOT_PRODUCT'
+    facing.inputs[1].default_value = LIGHT
+    links.new(nodes.new('ShaderNodeNewGeometry').outputs['Normal'], facing.inputs[0])
+    halved = nodes.new('ShaderNodeMath')            # from -1..1 to 0..1
+    halved.operation = 'MULTIPLY_ADD'
+    halved.inputs[1].default_value = halved.inputs[2].default_value = 0.5
+    links.new(facing.outputs['Value'], halved.inputs[0])
+    bands = nodes.new('ShaderNodeValToRGB')
+    bands.color_ramp.interpolation = 'CONSTANT'
+    # The ramp starts with two elements; the ones added in between take their place in order of position.
+    elements = bands.color_ramp.elements
+    elements[0].position, elements[-1].position = BANDS[0][0], BANDS[-1][0]
+    for start, _brightness in BANDS[1:-1]:
+        elements.new(start)
+    for element, (_start, brightness) in zip(elements, BANDS, strict=True):
+        element.color = (brightness, brightness, brightness, 1)
+    links.new(halved.outputs['Value'], bands.inputs['Fac'])
+    lit = nodes.new('ShaderNodeMix')
+    lit.data_type = 'RGBA'
+    lit.blend_type = 'MULTIPLY'
+    lit.inputs['Factor'].default_value = 1
+    links.new(image.outputs['Color'], lit.inputs['A'])
+    links.new(bands.outputs['Color'], lit.inputs['B'])
+    emission = nodes.new('ShaderNodeEmission')
+    links.new(lit.outputs['Result'], emission.inputs['Color'])
+    links.new(emission.outputs['Emission'], output.inputs['Surface'])
 
 
 def stage(model_height, height, exposure):
@@ -36,16 +80,6 @@ def stage(model_height, height, exposure):
     scene.render.resolution_x = scene.render.resolution_y = CANVAS * SUPERSAMPLE
     scene.view_settings.view_transform = 'Standard'
     scene.view_settings.exposure = exposure
-
-    world = bpy.data.worlds.new('World')
-    world.use_nodes = True
-    world.node_tree.nodes['Background'].inputs[1].default_value = 2.6
-    scene.world = world
-    # From above, in front and to the left, as official sprites are lit.
-    sun = bpy.data.objects.new('Sun', bpy.data.lights.new('Sun', 'SUN'))
-    sun.data.energy = 3.2
-    sun.rotation_euler = (math.radians(50), 0, math.radians(-35))
-    scene.collection.objects.link(sun)
 
     camera = bpy.data.objects.new('Camera', bpy.data.cameras.new('Camera'))
     camera.data.type = 'ORTHO'
@@ -79,6 +113,9 @@ def main(definition, model_folder, out):
     model_height = max((mesh.evaluated_get(depsgraph).matrix_world @ v.co).z
                        for mesh in meshes for v in mesh.evaluated_get(depsgraph).data.vertices)
     scene, camera = stage(model_height, monster['height'], monster.get('exposure', 0))
+    flat = bpy.data.images.load(os.path.join(model_folder, os.path.splitext(monster['texture'])[0] + '_flat.png'))
+    for material in bpy.data.materials:
+        toon(material, flat)
     bpy.context.view_layer.update()     # places the new camera, which the projection reads
     u, v, _ = world_to_camera_view(scene, camera, Vector((0, 0, 0)))
     size = CANVAS * SUPERSAMPLE
