@@ -959,8 +959,11 @@ function	script	F_AlbAt	{
 }
 
 // " (<set>)" for a card in a set, or "" for one that counts only toward the other bonuses. getarg(0): the card.
+// Not ?:, which reads both sides, and index -1 for a card in no set ends the script (#167).
 function	script	F_AlbSetOf	{
-	return $@AlbIn[getarg(0)] ? " (" + $@AlbName$[$@AlbIn[getarg(0)] - 1] + ")" : "";
+	if (!$@AlbIn[getarg(0)])
+		return "";
+	return " (" + $@AlbName$[$@AlbIn[getarg(0)] - 1] + ")";
 }
 
 // The Item Find the album gives, in percent, for loot.txt.
