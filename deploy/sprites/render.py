@@ -134,7 +134,7 @@ def main(definition, model_folder, out):
 
     # The model's height standing in the first frame drawn, which the .json's height in pixels scales to. That's its
     # upright height: the camera's tilt shortens it on screen, by about a fifth at 35 degrees. The model is stood on
-    # the ground there, as a rigged model's feet already are, though some models are centered on their origin.
+    # the ground there, as many models, rigged ones too, are centered on their origin.
     first = monster['actions'][0]
     if 'motion' in first:
         armature.animation_data.action = motions[first['motion']]
@@ -144,7 +144,7 @@ def main(definition, model_folder, out):
                for mesh in meshes for v in mesh.evaluated_get(depsgraph).data.vertices]
     model_height = max(heights) - min(heights)
     for model in roots:
-        model.location.z -= min(heights)
+        model.delta_location.z -= min(heights)     # which a rigged model's motions, setting its location, leave alone
     scene, camera = stage(model_height, monster['height'], monster.get('exposure', 0))
     flat = bpy.data.images.load(os.path.join(model_folder, os.path.splitext(monster['texture'])[0] + '_flat.png'))
     for material in bpy.data.materials:
