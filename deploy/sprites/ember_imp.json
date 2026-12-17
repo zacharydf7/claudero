@@ -1,0 +1,15 @@
+{
+  "sprite": "EMBER_IMP",
+  "id": 3990,
+  "model": "Meshy_AI_Emberhorn_20261216_animated_mixamo_All_animation.fbx",
+  "height": 58,
+  "exposure": 0.5,
+  "sounds": {"attack": "imp_attack.wav", "hurt": "imp_damage.wav", "die": "imp_die.wav"},
+  "actions": [
+    {"name": "idle", "motion": "Idle", "frames": [103, 107, 111, 115, 119, 1, 5, 9, 13], "delay": 100},
+    {"name": "walk", "motion": "Walking", "frames": [1, 5, 9, 13, 17, 21, 25, 29], "delay": 75},
+    {"name": "attack", "motion": "Attack", "frames": [7, 16, 25, 31, 37, 41, 45, 51, 61, 73], "delay": 60, "hit": 6},
+    {"name": "hurt", "motion": "Idle", "frames": [1, 1, 1], "lean": [16, 9, 3], "delay": 60},
+    {"name": "die", "motion": "Dead", "frames": [43, 49, 55, 58, 61, 67, 76, 85], "delay": 90}
+  ]
+}

@@ -31,6 +31,7 @@ class Client:
         folder = Path(folder)
         order = [line.split('=', 1)[1].strip() for line in (folder / 'DATA.INI').read_text().splitlines()
                  if '=' in line and line.split('=', 1)[0].strip().isdigit()]
+        self.names = order
         self.archives = [ClientGrf(folder / name) for name in order]
 
     def read(self, name):
@@ -135,7 +136,10 @@ def card_art_names(data):
 
 def table_entries(data):
     """(key, value) for each table entry a compiled Lua table file sets, a key given as jobtbl.X read as X and a
-    table value as the list of its array items."""
+    table value as the list of its array items. A Lua source file, such as deploy/sprites/tables.py writes, is read by
+    text_table_entries."""
+    if not data.startswith(b'\x1bLua'):
+        return text_table_entries(data)
     code, constants = _chunk_main(data)
     registers = {}
 
@@ -157,6 +161,16 @@ def table_entries(data):
         elif op == SETTABLE:
             entries.append((operand(b), operand(c)))
     return entries
+
+
+TEXT_ENTRY = re.compile(rb'^\s*(?:\[jobtbl\.(\w+)\]|(\w+))\s*=\s*(?:"((?:[^"\\]|\\.)*)"|(\d+)),\s*$', re.M)
+
+
+def text_table_entries(data):
+    """(key, value) for each line of a Lua table in source form that sets one entry, `KEY = 1002,` or
+    `[jobtbl.KEY] = "NAME",`: a number as a float and a string as its bytes, as table_entries reads them compiled."""
+    return [(name or key, float(number) if number else re.sub(rb'\\(.)', rb'\1', string))
+            for name, key, string, number in TEXT_ENTRY.findall(data)]
 
 
 def sprite_frames(data, palette=None):

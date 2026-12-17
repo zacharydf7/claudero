@@ -23645,6 +23645,37 @@ Body:
     Name: Bakonawa
     Level: 1
     Hp: 1
+  # The first sprite drawn from a 3D model (deploy/sprites/ember_imp.json), on 3990, an ID the client draws from its
+  # monster sprites; act monsters can borrow it through mob_avail.yml. Nothing spawns it, and it gives nothing: summon
+  # it with @monster 3990 to look at it. Fights like Emberfall's Cinderwasp.
+  - Id: 3990
+    AegisName: EMBER_IMP
+    Name: Ember Imp
+    Level: 95
+    Hp: 68000
+    Attack: 2450
+    Attack2: 3050
+    Defense: 35
+    MagicDefense: 20
+    Str: 110
+    Agi: 120
+    Vit: 80
+    Int: 30
+    Dex: 130
+    Luk: 50
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Demon
+    Element: Fire
+    ElementLevel: 2
+    WalkSpeed: 140
+    AttackDelay: 1292
+    AttackMotion: 792
+    ClientAttackMotion: 648
+    DamageMotion: 216
+    Ai: 13
   # Emberfall (npc/custom/act1.txt): Greenwood Road and Spore Hollow burned by a piece of the
   # Einherjar Forge, for characters who have beaten Act 5.
   - Id: 31487

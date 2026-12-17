@@ -145,6 +145,13 @@ class TableEntriesTests(unittest.TestCase):
 
         self.assertEqual(table_entries(lua_chunk(code, constants)), [(b'VAR_MAXHPAMOUNT', [1.0, 109.0])])
 
+    def test_table_entries_should_read_each_entry_line_when_given_a_table_in_lua_source(self):
+        source = (b'jobtbl = {\n\tJT_PORING = 1002,\n}\n'
+                  b'JobNameTable = {\n\t[jobtbl.JT_WOLF] = "Wolf",\n\t[jobtbl.JT_GIRL] = "\xbf\xa9\\\\a\\"b",\n}\n')
+
+        self.assertEqual(table_entries(source), [(b'JT_PORING', 1002.0), (b'JT_WOLF', b'Wolf'),
+                                                 (b'JT_GIRL', b'\xbf\xa9\\a"b')])
+
 
 class CardArtNamesTests(unittest.TestCase):
     def test_card_art_names_should_read_each_cards_art_and_skip_other_lines_when_given_the_table(self):
