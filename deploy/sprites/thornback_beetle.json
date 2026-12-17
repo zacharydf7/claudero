@@ -1,0 +1,15 @@
+{
+  "sprite": "THORNBACK_BEETLE", "id": 31122, "model": "model.fbx", "texture": "texture_base_color.png", "height": 32,
+  "saturation": 0.9,
+  "sounds": {"attack": "horn_attack.wav", "hurt": "monster_insect.wav", "die": "horn_die.wav", "move": "horn_move.wav"},
+  "actions": [
+    {"name": "idle", "delay": 110, "stretch": [1.0, 0.98, 0.97, 0.98], "lift": [0, 0, 0, 0]},
+    {"name": "walk", "delay": 60, "step": 0, "lift": [0, 0.02, 0, 0.02, 0, 0.02, 0, 0.02],
+     "roll": [-3, 0, 3, 0, -3, 0, 3, 0], "lean": [0, -2, 0, -2, 0, -2, 0, -2]},
+    {"name": "attack", "delay": 80, "hit": 5, "lean": [0, 8, 16, 22, 10, -10, -6, 0],
+     "lift": [0, 0.03, 0.08, 0.12, 0.06, 0, 0, 0], "reach": [0, -0.02, -0.04, -0.05, 0.08, 0.2, 0.1, 0]},
+    {"name": "hurt", "delay": 90, "lean": [12, 8, 4, 0], "stretch": [0.88, 0.93, 0.97, 1.0]},
+    {"name": "die", "delay": 90, "roll": [0, 30, 70, 110, 150, 180, 180, 180, 180, 180],
+     "lift": [0.05, 0.5, 0.85, 1.17, 1.31, 1.05, 1.0, 1.0, 1.0, 1.0]}
+  ]
+}

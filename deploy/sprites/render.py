@@ -7,8 +7,11 @@ The .json names the model file (an FBX), its color texture, and the sprite's act
 (idle, walk, attack, hurt, die). An action of a rigged model names a motion in the FBX and the frames of it to draw.
 Each action may also move the whole body, frame by frame, with lists as long as its frames: lean (degrees back), roll
 (degrees onto its left side), stretch (its height, as a share of its own; the width eases in or out to keep the volume),
-lift (up) and reach (forward), these two as shares of the model's height. A model with no armature has no motions: each
-of its actions draws the model as it was made, one picture for each entry of those lists, which is how a slime or
+lift (up) and reach (forward), these two as shares of the model's height, and flap (degrees the wings swing back). A
+winged model's .json gives a wing_hinge for flap: how far from its middle, as a share of its width, the wings start; the
+parts beyond it on either side, in the back half of the model, where wings grow, swing about upright lines there. Legs
+and antennae, in front of the middle or beside it, stay put. A model with no armature has no motions: each of its
+actions draws the model as it was made, one picture for each entry of those lists, which is how a slime, a flyer or
 another body with no limbs is animated. The .json may also give an exposure, in stops, that brightens a dark texture to
 match official sprites, and a shine for a glossy body such as a slime's: how bright a small band facing the light is, a
 highlight like official slimes have. Every frame is drawn from five sides, facing south, southwest, west, northwest and
@@ -52,6 +55,7 @@ LINE_COLOR = (0.16, 0.1, 0.1)
 LINE_ALPHA = 0.45
 LINE_WIDTH = SUPERSAMPLE
 LINE_FOLD = 140
+WING_EASE = 0.05        # how far past the hinge, as a share of the model's width or depth, a wing eases into its swing
 
 
 def toon(material, texture, levels, crease):
@@ -127,9 +131,52 @@ def stage(model_height, height, exposure):
     return scene, camera
 
 
+def wings(meshes, hinge_share):
+    """What flap needs to swing a model's wings: each mesh with its vertices' rest positions, the hinge's distance from
+    the middle, where the back half starts, the hinge's place front to back (the wings' mean), and the distances across
+    and front to back over which a wing eases into its swing, in the model's own space."""
+    rest = [(mesh, mesh.matrix_world.copy(), [mesh.matrix_world @ v.co for v in mesh.data.vertices]) for mesh in meshes]
+    positions = [position for _mesh, _matrix, positions in rest for position in positions]
+    width = max(p.x for p in positions) - min(p.x for p in positions)
+    depth = max(p.y for p in positions) - min(p.y for p in positions)
+    hinge = hinge_share * width
+    back = (max(p.y for p in positions) + min(p.y for p in positions)) / 2      # back is away from the camera, +y
+    wing = [p.y for p in positions if abs(p.x) > hinge and p.y > back]
+    if not wing:
+        raise ValueError(f'nothing lies beyond a wing_hinge of {hinge_share} in the back half: give a smaller one')
+    return rest, hinge, back, sum(wing) / len(wing), WING_EASE * width, WING_EASE * depth
+
+
+def eased(share):
+    """0 up to 0, 1 from 1, and a smooth curve between."""
+    share = min(max(share, 0), 1)
+    return share * share * (3 - 2 * share)
+
+
+def flap(wing_rest, degrees):
+    """Swings the parts of the model beyond the hinge on either side, in its back half, back by degrees, about upright
+    lines through the hinge, as wings beat. Near the hinge and the middle they swing less, so a wing bends into the body
+    rather than tearing from it."""
+    rest, hinge, back, hinge_y, ease_across, ease_back = wing_rest
+    for mesh, matrix, positions in rest:
+        inverse = matrix.inverted()
+        for vertex, position in zip(mesh.data.vertices, positions, strict=True):
+            side = math.copysign(1, position.x)
+            out = abs(position.x) - hinge
+            # Each side turns its own way to swing back.
+            angle = (side * math.radians(degrees) * eased(out / ease_across)
+                     * eased((position.y - back) / ease_back))
+            dx, dy = side * out, position.y - hinge_y
+            swung = Vector((side * hinge + dx * math.cos(angle) - dy * math.sin(angle),
+                            hinge_y + dx * math.sin(angle) + dy * math.cos(angle), position.z))
+            vertex.co = inverse @ swung
+        mesh.data.update()
+
+
 def poses(action):
-    """Each picture of the action: its motion frame (None without a motion), lean, roll, stretch, lift and reach."""
-    moves = {'lean': 0, 'roll': 0, 'stretch': 1, 'lift': 0, 'reach': 0}
+    """Each picture of the action: its motion frame (None without a motion), lean, roll, stretch, lift, reach and
+    flap."""
+    moves = {'lean': 0, 'roll': 0, 'stretch': 1, 'lift': 0, 'reach': 0, 'flap': 0}
     count = len(action['frames'] if 'motion' in action else next(action[move] for move in moves if move in action))
     columns = [action.get(move, [still] * count) for move, still in moves.items()]
     return list(zip(action['frames'] if 'motion' in action else [None] * count, *columns, strict=True))
@@ -172,13 +219,16 @@ def main(definition, model_folder, out):
     bpy.context.view_layer.update()     # places the new camera, which the projection reads
     u, v, _ = world_to_camera_view(scene, camera, Vector((0, 0, 0)))
     size = CANVAS * SUPERSAMPLE
+    if any('flap' in action for action in monster['actions']) and 'wing_hinge' not in monster:
+        raise ValueError('a .json whose actions flap needs a wing_hinge: without one the wings stay still')
+    wing_rest = wings(meshes, monster['wing_hinge']) if 'wing_hinge' in monster else None
 
     for action in monster['actions']:
         if 'motion' in action:
             armature.animation_data.action = motions[action['motion']]
         for side, turn in SIDES.items():
             facing = math.radians(turn)
-            for index, (frame, lean, roll, stretch, lift, reach) in enumerate(poses(action)):
+            for index, (frame, lean, roll, stretch, lift, reach, wingbeat) in enumerate(poses(action)):
                 pivot.rotation_euler = (-math.radians(lean), math.radians(roll), facing)
                 pivot.scale = (1 / math.sqrt(stretch), 1 / math.sqrt(stretch), stretch)
                 # Forward is toward the camera (-y) turned by the side's angle.
@@ -186,6 +236,8 @@ def main(definition, model_folder, out):
                                   lift * model_height)
                 if frame is not None:
                     scene.frame_set(frame)
+                if wing_rest:
+                    flap(wing_rest, wingbeat)
                 scene.render.filepath = os.path.join(out, action['name'], f'{side}_{index:02d}.png')
                 bpy.ops.render.render(write_still=True)
 

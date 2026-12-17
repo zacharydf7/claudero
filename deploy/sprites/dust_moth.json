@@ -1,0 +1,18 @@
+{
+  "sprite": "DUST_MOTH", "id": 31120, "model": "model.fbx", "texture": "texture_base_color.png", "height": 34,
+  "saturation": 0.85, "wing_hinge": 0.2,
+  "sounds": {"attack": "creamy_attack.wav", "hurt": "creamy_damage.wav", "die": "creamy_die.wav",
+             "move": "creamy_move.wav"},
+  "actions": [
+    {"name": "idle", "delay": 80, "flap": [0, 20, 40, 50, 40, 20, 0, -10],
+     "lift": [0.3, 0.31, 0.33, 0.35, 0.36, 0.35, 0.33, 0.31]},
+    {"name": "walk", "delay": 70, "step": 0, "flap": [0, 25, 45, 55, 45, 25, 0, -10],
+     "lift": [0.3, 0.31, 0.33, 0.35, 0.36, 0.35, 0.33, 0.31], "lean": [-6, -6, -6, -6, -6, -6, -6, -6]},
+    {"name": "attack", "delay": 70, "hit": 4, "flap": [0, 30, 55, 0, -15, 30, 50, 20],
+     "lean": [6, 10, 12, -10, -18, -12, -4, 0], "reach": [0, -0.03, -0.05, 0.12, 0.25, 0.18, 0.08, 0],
+     "lift": [0.3, 0.32, 0.34, 0.28, 0.24, 0.26, 0.29, 0.3]},
+    {"name": "hurt", "delay": 90, "lean": [14, 9, 4, 0], "flap": [55, 40, 20, 0], "lift": [0.34, 0.32, 0.31, 0.3]},
+    {"name": "die", "delay": 90, "flap": [30, 15, 0, 0, 0, 0, 0, 0, 0, 0], "lean": [0, 10, 25, 45, 65, 80, 85, 85, 85, 85],
+     "lift": [0.3, 0.26, 0.22, 0.22, 0.26, 0.29, 0.31, 0.31, 0.31, 0.31]}
+  ]
+}
