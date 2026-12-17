@@ -1,0 +1,47 @@
+name: Compile the release servers
+# Compiles the servers that deploy/release.sh installs, because the live server is too small to compile them while it
+# runs the game. Every push runs this, and it stops early when that source is already compiled.
+
+# One at a time, so a push that changes no source waits for the compile it can reuse.
+concurrency:
+  group: release-servers
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - master
+
+permissions:
+  contents: write
+
+jobs:
+  compile:
+    runs-on: ubuntu-24.04
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Look for servers already compiled from this source
+        id: archive
+        run: |
+          url="$(deploy/servers-url.sh)"
+          echo "name=$(basename "$url")" >> "$GITHUB_OUTPUT"
+          if curl -fsIL "$url" > /dev/null; then echo "exists=true" >> "$GITHUB_OUTPUT"; fi
+      - name: Compile
+        if: steps.archive.outputs.exists != 'true'
+        run: |
+          docker compose -f tools/docker/docker-compose.yml run --rm --no-deps -T builder bash /rathena/deploy/build.sh
+      - name: Publish
+        if: steps.archive.outputs.exists != 'true'
+        env:
+          ARCHIVE: ${{ steps.archive.outputs.name }}
+        run: |
+          tar -czf "$ARCHIVE" login-server char-server map-server web-server
+          gh release view servers > /dev/null 2>&1 ||
+            gh release create servers --prerelease --title "Compiled servers" \
+              --notes "Installed by deploy/release.sh. Each archive is named by a hash of the source it came from."
+          gh release upload servers "$ARCHIVE" --clobber
+          # A release holds at most 1,000 files, so keep the newest 20.
+          gh release view servers --json assets -q '.assets | sort_by(.createdAt) | .[:-20][].name' |
+            xargs -r -I{} gh release delete-asset servers {} --yes

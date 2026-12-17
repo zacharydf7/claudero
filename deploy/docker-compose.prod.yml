@@ -16,12 +16,9 @@ services:
             MYSQL_PASSWORD: ${DB_PASSWORD:?}
         restart: unless-stopped
 
-    # One-off compiler (deploy/compose.sh run --rm builder ...); the profile keeps `up` from starting it.
-    # The limits make a large compile swap itself out (2 GB of RAM, then 2 GB of swap) rather than the running game.
+    # Only builds the image the game servers share; the profile keeps `up` from starting it.
     builder:
         profiles: ["build"]
-        mem_limit: 2g
-        memswap_limit: 4g
 
     login:
         volumes: *rathena-conf

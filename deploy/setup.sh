@@ -33,9 +33,9 @@ python3 -I deploy/build-patch.py
 mkdir -p /srv/claudero/downloads
 dc() { deploy/compose.sh "$@"; }
 
-echo ">> Building images and compiling the servers (the first build takes a while)"
+echo ">> Building images and installing the compiled servers"
 dc build
-dc run --rm -T builder bash /rathena/deploy/build.sh
+deploy/fetch-servers.sh
 
 echo ">> Starting the database"
 dc up -d db

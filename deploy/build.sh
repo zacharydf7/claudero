@@ -1,11 +1,6 @@
 #!/usr/bin/env bash
-# Compiles the servers inside the builder container, reconfiguring only when BUILDER_CONFIGURE changes.
+# Compiles the servers in a fresh checkout, inside the builder container (.github/workflows/release_servers.yml).
 set -euo pipefail
 cd /rathena
-if [ ! -f Makefile ] || [ "$(cat .configure-args 2>/dev/null)" != "$BUILDER_CONFIGURE" ]; then
-    ./configure $BUILDER_CONFIGURE
-    echo "$BUILDER_CONFIGURE" > .configure-args
-    make clean
-fi
-# skill.cpp alone takes about 3.5 GB, close to the builder's 4 GB (docker-compose.prod.yml), so compile one at a time.
-make server -j"${BUILD_JOBS:-1}"
+./configure $BUILDER_CONFIGURE
+make server -j"$(nproc)"

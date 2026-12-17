@@ -180,7 +180,6 @@ generated
 /.claude/
 CLAUDE.md
 CLAUDE.local.md
-/.configure-args
 /client/*
 !/client/CLIENT_SETUP.md
 !/client/clientinfo.xml

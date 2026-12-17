@@ -1,19 +1,18 @@
 #!/usr/bin/env bash
 # Applies what changed since <old-commit> (deploy/release.sh pulls first, then runs this):
-# recompiles when server code changed and restarts the game servers only when they need it. Before a restart it warns
-# anyone online in game and waits 30 seconds, unless --now is given.
-#   deploy/update.sh <old-commit> [--rebuild] [--restart] [--now]
+# installs newly compiled servers when server code changed and restarts the game servers only when they need it.
+# Before a restart it warns anyone online in game and waits 30 seconds, unless --now is given.
+#   deploy/update.sh <old-commit> [--restart] [--now]
 set -euo pipefail
 repo="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$repo"
-old="${1:?Usage: deploy/update.sh <old-commit> [--rebuild] [--restart] [--now]}"
+old="${1:?Usage: deploy/update.sh <old-commit> [--restart] [--now]}"
 shift
-rebuild=0
+fetch=0
 restart=0
 now=0
 for flag in "$@"; do
     case "$flag" in
-        --rebuild) rebuild=1; restart=1 ;;
         --restart) restart=1 ;;
         --now) now=1 ;;
         *) echo "Unknown flag: $flag" >&2; exit 1 ;;
@@ -22,7 +21,7 @@ done
 dc() { deploy/compose.sh "$@"; }
 
 changed="$(git diff --name-only "$old" HEAD)"
-if grep -qE '^(src/|3rdparty/|configure|Makefile\.in|tools/docker/(Dockerfile|docker-compose\.yml))' <<<"$changed"; then rebuild=1; restart=1; fi
+if [ "$(cat deploy/generated/servers-url 2>/dev/null)" != "$(deploy/servers-url.sh)" ]; then fetch=1; restart=1; fi
 if grep -qE '^(conf/|db/|npc/|deploy/conf/|deploy/docker-compose\.prod\.yml)' <<<"$changed"; then restart=1; fi
 
 before="$(cat deploy/generated/*.txt 2>/dev/null | sha256sum)"
@@ -37,9 +36,9 @@ mkdir -p deploy/generated/updates
 # it (disconnecting players), so only rebuild the images whose inputs changed.
 if grep -qE '^portal/' <<<"$changed"; then dc build --quiet portal; fi
 if grep -qE '^tools/docker/Dockerfile' <<<"$changed"; then dc build --quiet builder; fi
-if [ "$rebuild" = 1 ]; then
-    echo ">> Compiling the servers"
-    dc run --rm -T builder bash /rathena/deploy/build.sh
+if [ "$fetch" = 1 ]; then
+    echo ">> Installing the compiled servers"
+    deploy/fetch-servers.sh
 fi
 # `up` can recreate the game servers too, so the warning comes before it.
 if [ "$restart" = 1 ] && [ "$now" = 0 ]; then

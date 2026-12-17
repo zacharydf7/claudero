@@ -19,7 +19,7 @@ if ! command -v docker >/dev/null; then
 fi
 systemctl enable --now docker fail2ban
 
-# Linking the map-server needs more memory than a small server has free.
+# Room for a small server to run short of memory without stopping a program.
 if ! swapon --show | grep -q /swapfile; then
     fallocate -l 2G /swapfile
     chmod 600 /swapfile

@@ -32,8 +32,7 @@ deploy/provision.sh <server-ip>
 
 This installs Docker, adds swap, enables the firewall (SSH, 80/443 and the game ports 6900/6121/5121/8888 only),
 gives the server a read-only deploy key for the GitHub repo, then runs [setup.sh](setup.sh): it generates
-secrets, compiles the servers, replaces rAthena's default `s1`/`p1` server-link login and starts everything. The first
-compile takes several minutes.
+secrets, installs the compiled servers, replaces rAthena's default `s1`/`p1` server-link login and starts everything.
 
 Then create the player accounts (self-registration is off in production):
 
@@ -98,7 +97,7 @@ their `Launcher.exe` with the one on the Download page.
 | Task | From your PC |
 |---|---|
 | Deploy what's pushed to `master` | `deploy/release.sh` |
-| Force a recompile / game-server restart | `deploy/release.sh --rebuild` / `--restart` |
+| Force a game-server restart | `deploy/release.sh --restart` |
 | Restart without warning players first | `deploy/release.sh --now` |
 | Announce something to everyone in game | `deploy/board.sh announce "Double EXP this weekend!"` |
 | Save the board to `ISSUES.local.md` | `deploy/board.sh pull` |
@@ -107,9 +106,13 @@ their `Launcher.exe` with the one on the Download page.
 | Accounts | `deploy/board.sh account list`, `account reset-password <name>` |
 | Shell on the server | `ssh root@$(cat deploy/.server)` |
 
-`release.sh` recompiles only when server code changed, and restarts the game servers (disconnecting players) only
-when code, config, scripts or the database files changed. Before a restart it announces it in game and waits 30
-seconds, if anyone is online.
+`release.sh` restarts the game servers (disconnecting players) only when code, config, scripts or the database files
+changed. Before a restart it announces it in game and waits 30 seconds, if anyone is online.
+
+The live server is too small to compile the servers while it runs the game, so GitHub does it: each push to `master`
+runs [release_servers.yml](../.github/workflows/release_servers.yml), which publishes the result to the repo's
+`servers` release, and `release.sh` waits for it before it changes anything. GitHub Actions has to be enabled in the
+repo's settings.
 
 On the server, `deploy/compose.sh` is `docker compose` with the production settings, so for example
 `/opt/claudero/deploy/compose.sh logs -f map` follows the map-server log.
