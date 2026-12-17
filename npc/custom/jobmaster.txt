@@ -494,6 +494,7 @@ function	Job_Change	{
 		resetlvl(1);
 		callfunc "F_QuestRebirth";
 		RebirthBosses = 0;	// Each act boss fills a level again (rebirth.txt).
+		callfunc "F_RebirthMarks";
 	} else if (.@to_cls == Job_Baby) {
 		resetstatus;
 		resetskill;

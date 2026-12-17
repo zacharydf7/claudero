@@ -66,7 +66,7 @@ enum e_achievement_info {
 enum e_title_table : uint16 {
 	TITLE_NONE = 0,
 	TITLE_BASE = 1000,
-	TITLE_MAX = 1046,
+	TITLE_MAX = 1199, // Custom: 1046 officially; ours start at 1100 (db/import/achievement_db.yml)
 };
 
 struct achievement_target {

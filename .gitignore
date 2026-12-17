@@ -83,6 +83,7 @@ Thumbs.db
 !/db/import/status.yml
 !/db/import/create_arrow_db.yml
 !/db/import/mercenary_db.yml
+!/db/import/achievement_db.yml
 
 # /conf/
 /conf/import/*

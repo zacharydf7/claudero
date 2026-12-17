@@ -41,6 +41,9 @@ Oboros, Rebellions and baby classes. A reborn character keeps these for good, in
 - **Max HP and SP +25%.**
 - **The transcendent class's skills**, such as a Lord Knight's Spiral Pierce, which a Rune Knight that wasn't reborn
   doesn't have.
+- **The title Twice-Born.** Claim it in the achievement window, then choose it in the equipment window to show it
+  with your name.
+- **A faint white aura.** `@aura` hides it or shows it again.
 
 The trip back to 99 is quicker the second time:
 

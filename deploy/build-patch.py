@@ -8,7 +8,8 @@ loose.
 
 The English translation's SystemEN/ files (see translation.py) ship too, unless client-patch/ has a file at the same
 path, and then each is copied to the System/ name this Ragexe loads. The server's own quests (deploy/client/quests.lua)
-are appended to the translation's quest list, so the quest window shows their titles and descriptions.
+are appended to the translation's quest list, so the quest window shows their titles and descriptions, and its own
+achievements (deploy/client/achievements.lua) to the achievement list.
 
 Run by setup.sh and update.sh with deploy/.env loaded into the environment. Files are synced in place
 (never by replacing the output folder) because Caddy bind-mounts it, and manifest.json is written last.
@@ -30,6 +31,7 @@ output = repo / "deploy" / "generated" / "patch"
 files_dir = output / "files"
 EXTERNAL_SETTINGS = "data/luafiles514/lua files/service_korea/ExternalSettings_kr.lub"
 QUESTS = "SystemEN/OngoingQuests.lub"
+ACHIEVEMENTS = "SystemEN/achievements.lub"
 GENERATED = {"patch.grf", "data.ini", "data/clientinfo.xml", "data/sclientinfo.xml", EXTERNAL_SETTINGS.lower()}
 
 
@@ -63,6 +65,7 @@ def wanted_files() -> dict[str, bytes]:
     # Its AssistAddr is where the client finds rAthena's web server, which keeps account settings and guild emblems.
     packed[EXTERNAL_SETTINGS.replace("/", "\\")] = render("ExternalSettings_kr.lub").encode("ascii")
     loose[QUESTS] = loose[QUESTS] + b"\n" + (client_config / "quests.lua").read_bytes()
+    loose[ACHIEVEMENTS] = loose[ACHIEVEMENTS] + b"\n" + (client_config / "achievements.lua").read_bytes()
     add_system_copies(loose)
     loose["patch.grf"] = build_grf(packed)
     loose["DATA.INI"] = (client_config / "DATA.INI").read_bytes()

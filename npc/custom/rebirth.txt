@@ -6,6 +6,7 @@
 //= - Double base and job EXP until it's back to base level 99 (OnPCStatCalcEvent).
 //= - Below base level 99, each act boss's first kill after rebirth fills the current base and job level
 //=   (F_RebirthBossKill, a kill hook). RebirthBosses holds the bosses beaten, and the Job Master clears it at rebirth.
+//= - The title Twice-Born (achievement 290001) and a faint white aura, which @aura turns off or on (F_RebirthMarks).
 //============================================================
 
 // callfunc("F_Reborn"): whether the attached character is transcendent, as pc.cpp's pc_resetstate counts it: a
@@ -37,7 +38,44 @@ function	script	F_RebirthBossKill	{
 	return;
 }
 
+// callfunc "F_RebirthMarks": gives a reborn character the Twice-Born title, and its aura unless RebirthAuraOff is set.
+// The Job Master calls it at rebirth, and each login does too: the aura lasts only the session, and characters reborn
+// before the title existed get it.
+function	script	F_RebirthMarks	{
+	if (!callfunc("F_Reborn"))
+		return;
+	if (!achievementexists(290001))
+		achievementcomplete 290001;
+	if (!RebirthAuraOff)
+		hateffect HAT_EF_SUBJECT_AURA_WHITE_ALPHA, true;
+	return;
+}
+
 -	script	Rebirth	-1,{
+	end;
+
+OnInit:
+	bindatcmd "aura", strnpcinfo(3) + "::OnAura";
+	end;
+
+// hateffect sends nothing during the login event (connect_new is still set), so a timer runs it once the map load
+// is done.
+OnPCLoginEvent:
+	addtimer 1, strnpcinfo(3) + "::OnLoginMarks";
+	end;
+
+OnLoginMarks:
+	callfunc "F_RebirthMarks";
+	end;
+
+OnAura:
+	if (!callfunc("F_Reborn")) {
+		dispbottom "Only a reborn character has an aura to show.";
+		end;
+	}
+	RebirthAuraOff = !RebirthAuraOff;
+	hateffect HAT_EF_SUBJECT_AURA_WHITE_ALPHA, !RebirthAuraOff;
+	dispbottom "Your rebirth aura is now " + (RebirthAuraOff ? "hidden" : "shown") + ".";
 	end;
 
 OnPCStatCalcEvent:
