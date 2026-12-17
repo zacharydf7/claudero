@@ -417,22 +417,7 @@ Body:
     Sprite: MIMIC
   - Mob: A1_MOURNING_SPIRIT
     Sprite: DARK_PRIEST
-  # Greenwood Road's monsters (mob_db.yml). The Dew Slime, Clover Grub, Hedge Piglet, Dust Moth, Brook Toad,
-  # Thornback Beetle and Nettle Wasp draw their own sprites (deploy/sprites).
-  - Mob: A1_ROADSIDE_CUTPURSE
-    Sprite: KOBOLD_1
-  - Mob: A1_BURROW_MOLE
-    Sprite: MARTIN
-  - Mob: A1_GROVE_MONKEY
-    Sprite: YOYO
-  - Mob: A1_BRIAR_SPIDER
-    Sprite: ARGOS
-  - Mob: A1_LUCKY_HARE
-    Sprite: LUNATIC
-  - Mob: A1_OLD_TUSKER
-    Sprite: SAVAGE
-  - Mob: A1_BRIAR_MATRON
-    Sprite: ARGIOPE
+  # Greenwood Road's monsters (mob_db.yml) all draw their own sprites (deploy/sprites).
   # Spore Hollow's monsters (mob_db.yml).
   - Mob: A1_CAPSPORE
     Sprite: SPORE
