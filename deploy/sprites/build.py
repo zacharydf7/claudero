@@ -26,7 +26,7 @@ from PIL import Image
 DIRECTIONS = [('S', False), ('SW', False), ('W', False), ('NW', False), ('N', False), ('NW', True), ('W', True),
               ('SW', True)]
 OUTLINE = 0.6           # how dark the shadowed edge is, as a share of the color it borders
-COLORS = 40             # colors in the palette, besides the transparent one
+COLORS = 96             # colors in the palette, besides the transparent one
 TICK = 25               # milliseconds in one unit of an .act's delays
 
 

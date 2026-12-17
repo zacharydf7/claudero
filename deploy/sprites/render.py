@@ -16,7 +16,9 @@ north, under a camera tilted down like the game's; build.py mirrors the west-fac
 
 The model is drawn in the flat colors of the texture deploy/sprites/flatten.py made, shaded in a few hard bands of
 light from one side (toon shading) rather than lit smoothly, as hand-drawn sprites are: cool, dark shadows and warm
-light, as official sprites have, with folds and creases darkened where the body hides them from the light.
+light, as official sprites have, with folds and creases darkened where the body hides them from the light. Thin, faint
+dark lines mark where one part overlaps another or the surface folds sharply, such as a snout, a leg or a leaf, as
+official sprites' details are.
 
 Writes <output>/<action>/<side>_<frame>.png, drawn SUPERSAMPLE times larger than the sprite, with a transparent
 background, and <output>/render.json: how many times larger, and where the model's feet are in each picture.
@@ -40,10 +42,16 @@ SIDES = {'S': 0, 'SW': -45, 'W': -90, 'NW': -135, 'N': 180}
 LIGHT = Vector((-0.55, -0.65, 0.75)).normalized()
 # The bands of light, from the shadowed side to the lit one: where each starts, from 0 (facing away from the light)
 # to 1 (facing it), and what it multiplies the texture's red, green and blue by: bluish in the shade, warm in the light.
-BANDS = [(0.0, (0.26, 0.32, 0.52)), (0.3, (0.55, 0.62, 0.78)), (0.48, (0.86, 0.9, 0.95)), (0.66, (1.08, 1.07, 1.0)),
-         (0.86, (1.32, 1.28, 1.12))]
+BANDS = [(0.0, (0.24, 0.3, 0.5)), (0.22, (0.42, 0.48, 0.66)), (0.36, (0.6, 0.66, 0.8)), (0.48, (0.8, 0.84, 0.92)),
+         (0.6, (0.96, 0.97, 0.98)), (0.72, (1.1, 1.08, 1.02)), (0.88, (1.3, 1.26, 1.12))]
 SHINE = 0.95            # where a glossy body's shine starts, on the same scale
 CREASE = 0.2            # how far a fold or crease shades the surface around it, as a share of the model's height
+# The detail lines: their color, how opaque they are, how wide in rendered pixels (one sprite pixel at SUPERSAMPLE),
+# and the widest angle, in degrees, between two faces that still counts as a fold and gets a line.
+LINE_COLOR = (0.16, 0.1, 0.1)
+LINE_ALPHA = 0.45
+LINE_WIDTH = SUPERSAMPLE
+LINE_FOLD = 140
 
 
 def toon(material, texture, levels, crease):
@@ -105,6 +113,17 @@ def stage(model_height, height, exposure):
     camera.rotation_euler = (math.radians(90) - tilt, 0, 0)
     scene.collection.objects.link(camera)
     scene.camera = camera
+
+    scene.render.use_freestyle = True
+    scene.render.line_thickness_mode = 'ABSOLUTE'
+    lines = bpy.context.view_layer.freestyle_settings
+    lines.crease_angle = math.radians(LINE_FOLD)
+    lineset = lines.linesets[0] if lines.linesets else lines.linesets.new('Lines')
+    lineset.select_silhouette = lineset.select_border = lineset.select_crease = lineset.select_contour = True
+    lineset.linestyle = lineset.linestyle or bpy.data.linestyles.new('Lines')
+    lineset.linestyle.color = LINE_COLOR
+    lineset.linestyle.alpha = LINE_ALPHA
+    lineset.linestyle.thickness = LINE_WIDTH
     return scene, camera
 
 

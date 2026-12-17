@@ -1,5 +1,6 @@
-"""Flattens a monster's color texture into a few large areas of flat color, which deploy/sprites/render.py draws
-instead of the original so the sprite looks hand-painted rather than shrunk from a detailed 3D model.
+"""Flattens a monster's color texture into areas of flat color that keep its painted details, which
+deploy/sprites/render.py draws instead of the original so the sprite looks hand-painted rather than shrunk from a 3D
+model.
 
 python deploy/sprites/flatten.py <monster>.json <model folder>
 
@@ -13,7 +14,7 @@ from pathlib import Path
 
 from PIL import Image, ImageEnhance, ImageFilter
 
-COLORS = 24             # colors left in the texture
+COLORS = 64             # colors left in the texture
 UNUSED = 24             # a pixel whose channels add up to no more than this is a gap between the texture's pieces
 
 
@@ -37,7 +38,7 @@ def padded(texture):
 
 
 def flatten(texture):
-    smooth = padded(texture.convert('RGB')).filter(ImageFilter.MedianFilter(9)).filter(ImageFilter.ModeFilter(5))
+    smooth = padded(texture.convert('RGB')).filter(ImageFilter.MedianFilter(3))
     return smooth.quantize(COLORS, method=Image.Quantize.MEDIANCUT, kmeans=3, dither=Image.Dither.NONE).convert('RGB')
 
 
