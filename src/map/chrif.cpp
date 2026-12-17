@@ -15,6 +15,7 @@
 #include <common/strlib.hpp>
 #include <common/timer.hpp>
 
+#include "achievement.hpp"
 #include "battle.hpp"
 #include "clan.hpp"
 #include "clif.hpp"
@@ -133,6 +134,27 @@ struct auth_node* chrif_auth_check(uint32 account_id, uint32 char_id, enum sd_st
 	return ( node && node->char_id == char_id && node->state == state ) ? node : nullptr;
 }
 
+/**
+ * Frees a logged-off player's data. Custom: the quest log and achievements are freed here rather than in unit_free,
+ * since chrif_save sends them again when the char server didn't confirm the final save, and an empty list would erase
+ * the saved one.
+ */
+static void chrif_free_sd(map_session_data *sd) {
+	if (sd->regs.vars)
+		sd->regs.vars->destroy(sd->regs.vars, script_reg_destroy);
+
+	if (sd->regs.arrays)
+		sd->regs.arrays->destroy(sd->regs.arrays, script_free_array_db);
+
+	if (sd->quest_log != nullptr)
+		aFree(sd->quest_log);
+
+	achievement_free(sd);
+
+	sd->~map_session_data();
+	aFree(sd);
+}
+
 bool chrif_auth_delete(uint32 account_id, uint32 char_id, enum sd_state state) {
 	struct auth_node *node;
 
@@ -145,16 +167,8 @@ bool chrif_auth_delete(uint32 account_id, uint32 char_id, enum sd_state state) {
 		if ( node->char_dat )
 			aFree(node->char_dat);
 
-		if ( node->sd ) {
-			if (node->sd->regs.vars)
-				node->sd->regs.vars->destroy(node->sd->regs.vars, script_reg_destroy);
-
-			if (node->sd->regs.arrays)
-				node->sd->regs.arrays->destroy(node->sd->regs.arrays, script_free_array_db);
-
-			node->sd->~map_session_data();
-			aFree(node->sd);
-		}
+		if ( node->sd )
+			chrif_free_sd(node->sd);
 
 		ers_free(auth_db_ers, node);
 		idb_remove(auth_db,account_id);
@@ -1903,16 +1917,8 @@ int32 auth_db_final(DBKey key, DBData *data, va_list ap) {
 	if (node->char_dat)
 		aFree(node->char_dat);
 
-	if (node->sd) {
-		if (node->sd->regs.vars)
-			node->sd->regs.vars->destroy(node->sd->regs.vars, script_reg_destroy);
-
-		if (node->sd->regs.arrays)
-			node->sd->regs.arrays->destroy(node->sd->regs.arrays, script_free_array_db);
-
-		node->sd->~map_session_data();
-		aFree(node->sd);
-	}
+	if (node->sd)
+		chrif_free_sd(node->sd);
 
 	ers_free(auth_db_ers, node);
 

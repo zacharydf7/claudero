@@ -16,7 +16,6 @@
 #include <common/timer.hpp>
 #include <common/utils.hpp>
 
-#include "achievement.hpp"
 #include "battle.hpp"
 #include "battleground.hpp"
 #include "channel.hpp"
@@ -4020,16 +4019,7 @@ int32 unit_free(block_list *bl, clr_type clrtype)
 				sd->sc_display = nullptr;
 			}
 
-			if( sd->quest_log != nullptr ) {
-				aFree(sd->quest_log);
-				sd->quest_log = nullptr;
-				sd->num_quests = sd->avail_quests = 0;
-			}
-
 			sd->qi_display.clear();
-
-			if (sd->achievement_data.achievements)
-				achievement_free(sd);
 
 			// Clearing...
 			if (sd->bonus_script.head)
