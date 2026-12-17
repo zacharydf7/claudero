@@ -1,0 +1,16 @@
+{
+  "sprite": "GROVE_MONKEY",
+  "id": 31126,
+  "model": "animated.fbx",
+  "texture": "texture_base_color.png",
+  "height": 48,
+  "saturation": 0.8,
+  "sounds": {"attack": "yoyo_attack.wav", "hurt": "yoyo_damage.wav", "die": "yoyo_die.wav"},
+  "actions": [
+    {"name": "idle", "motion": "Idle", "frames": [1, 16, 31, 46, 61, 76, 91, 106], "delay": 140},
+    {"name": "walk", "motion": "Casual_Walk_inplace", "frames": [1, 6, 11, 17, 22, 27, 33, 38], "delay": 80},
+    {"name": "attack", "motion": "Kung_Fu_Punch", "frames": [19, 25, 28, 31, 34, 37, 40, 43], "delay": 65, "hit": 4},
+    {"name": "hurt", "motion": "Idle", "frames": [1, 1, 1, 1], "lean": [14, 9, 4, 0], "delay": 70},
+    {"name": "die", "motion": "Knock_Down", "frames": [1, 7, 13, 19, 25, 31, 37, 49, 61, 76], "delay": 90}
+  ]
+}

@@ -28,6 +28,8 @@ DIRECTIONS = [('S', False), ('SW', False), ('W', False), ('NW', False), ('N', Fa
 OUTLINE = 0.6           # how dark the shadowed edge is, as a share of the color it borders
 COLORS = 96             # colors in the palette, besides the transparent one
 TICK = 25               # milliseconds in one unit of an .act's delays
+BELOW = 16              # the most pixels an idle or walk picture may reach below the feet; the client hides what the
+                        # ground covers
 
 
 def main_color(colors):
@@ -157,6 +159,15 @@ def pack(drawn, palette, feet):
     return images, placed
 
 
+def raised(drawn, feet_y):
+    """Where the feet go in the pictures, so that no idle or walk picture reaches more than BELOW pixels below them.
+    Moving the feet down draws the monster higher, every picture by the same amount, when its legs reach far toward the
+    viewer, as a spider's do. A brief attack or death picture that reaches further is left to show cut off."""
+    lowest = max(top + picture.height for (action, _side, _index), (picture, _left, top) in drawn.items()
+                 if action in ('idle', 'walk'))
+    return max(feet_y, lowest - BELOW)
+
+
 def picture_count(action):
     """How many pictures render.py drew of the action: one for each of its motion's frames or, with no motion, one for
     each entry of its lists of moves."""
@@ -212,7 +223,7 @@ def main(definition, render_folder, out):
     raw = palette.getpalette()
     colors = [tuple(raw[i:i + 3]) for i in range(0, len(raw), 3)][:255]
 
-    images, placed = pack(drawn, palette, (feet_x, feet_y))
+    images, placed = pack(drawn, palette, (feet_x, raised(drawn, feet_y)))
     actions, events, delays = animation(monster, placed)
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)

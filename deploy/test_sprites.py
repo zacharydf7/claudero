@@ -154,6 +154,23 @@ class PackTests(unittest.TestCase):
         self.assertEqual([placed[key][0] for key in ('tall', 'wide', 'again')], [0, 1, 0])
 
 
+class RaisedTests(unittest.TestCase):
+    def test_raised_should_keep_the_feet_when_given_pictures_that_reach_less_than_below_pixels_below_them(self):
+        drawn = {('idle', 'S', 0): (solid(1, 10), 0, 0), ('walk', 'S', 0): (solid(1, 10), 0, 2 + build.BELOW)}
+
+        self.assertEqual(build.raised(drawn, 16.0), 16.0)
+
+    def test_raised_should_move_the_feet_down_by_the_overreach_when_given_a_walk_picture_that_reaches_further(self):
+        drawn = {('idle', 'S', 0): (solid(1, 10), 0, 0), ('walk', 'S', 0): (solid(1, 10), 0, 9 + build.BELOW)}
+
+        self.assertEqual(build.raised(drawn, 16.0), 19.0)
+
+    def test_raised_should_keep_the_feet_when_given_a_death_picture_that_reaches_further(self):
+        drawn = {('idle', 'S', 0): (solid(1, 10), 0, 0), ('die', 'S', 0): (solid(1, 10), 0, 30 + build.BELOW)}
+
+        self.assertEqual(build.raised(drawn, 16.0), 16.0)
+
+
 class IndexedTests(unittest.TestCase):
     def test_indexed_should_keep_0_for_transparent_and_shift_colors_up_one_when_given_a_picture(self):
         picture = Image.new('RGBA', (3, 1))

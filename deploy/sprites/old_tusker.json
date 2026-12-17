@@ -1,0 +1,17 @@
+{
+  "sprite": "OLD_TUSKER",
+  "id": 31129,
+  "model": "animated.fbx",
+  "texture": "texture_base_color.png",
+  "height": 62,
+  "saturation": 0.7,
+  "sounds": {"attack": "savage_attack.wav", "hurt": "savage_attack.wav", "die": "savage_die.wav", "move": "savage_move.wav"},
+  "actions": [
+    {"name": "idle", "motion": "cattle_idle", "frames": [1, 7, 13, 19, 25, 31, 37, 43], "delay": 170},
+    {"name": "walk", "motion": "cattle_Fwalk", "frames": [1, 6, 11, 16, 21, 26, 31, 36], "delay": 100, "step": 2},
+    {"name": "attack", "motion": "cattle_Frun", "frames": [1, 3, 5, 7, 9, 11, 13, 15], "delay": 80, "hit": 5,
+     "reach": [0, -0.04, -0.02, 0.12, 0.26, 0.32, 0.18, 0.05], "lean": [0, 8, 4, -6, -12, -10, -4, 0]},
+    {"name": "hurt", "motion": "cattle_idle", "frames": [1, 1, 1, 1], "lean": [10, 7, 3, 0], "delay": 90},
+    {"name": "die", "motion": "cattle_dead", "frames": [1, 6, 11, 16, 21, 26, 31, 36, 41, 46, 51], "delay": 100}
+  ]
+}

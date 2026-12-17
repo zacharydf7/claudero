@@ -1,0 +1,17 @@
+{
+  "sprite": "LUCKY_HARE",
+  "id": 31128,
+  "model": "animated.fbx",
+  "texture": "texture_base_color.png",
+  "height": 46,
+  "saturation": 0.8,
+  "sounds": {"attack": "lunatic_attack.wav", "hurt": "lunatic_attack.wav", "die": "lunatic_die.wav", "move": "kocot_foot1.wav"},
+  "actions": [
+    {"name": "idle", "motion": "rabbit_Idle", "frames": [1, 4, 7, 10, 13, 16, 19], "delay": 130},
+    {"name": "walk", "motion": "rabbit_ANIM_Rabbit_Walk", "frames": [1, 4, 7, 10, 13, 16, 19], "delay": 80, "step": 0},
+    {"name": "attack", "motion": "rabbit_ANIM_Rabbit_1Hop", "frames": [1, 5, 9, 13, 17, 21, 25, 29], "delay": 70, "hit": 4,
+     "reach": [0, 0, 0.08, 0.18, 0.22, 0.14, 0.05, 0]},
+    {"name": "hurt", "motion": "rabbit_Idle", "frames": [1, 1, 1, 1], "lean": [14, 9, 4, 0], "delay": 80},
+    {"name": "die", "motion": "rabbit_ANIM_Rabbit_Death", "frames": [1, 4, 7, 10, 13, 16, 19, 22], "delay": 90}
+  ]
+}

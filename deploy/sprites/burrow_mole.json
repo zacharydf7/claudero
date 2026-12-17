@@ -1,0 +1,15 @@
+{
+  "sprite": "BURROW_MOLE", "id": 31125, "model": "model.fbx", "texture": "texture_base_color.png", "height": 34,
+  "saturation": 0.8,
+  "sounds": {"attack": "martin_attack.wav", "hurt": "monster_feather.wav", "die": "martin_die.wav", "move": "martin_move.wav"},
+  "actions": [
+    {"name": "idle", "delay": 120, "stretch": [1.0, 0.98, 0.96, 0.97, 0.99, 1.0], "lean": [0, -2, -4, -4, -2, 0]},
+    {"name": "walk", "delay": 70, "step": 0, "roll": [-4, -2, 0, 2, 4, 2, 0, -2],
+     "lift": [0, 0.02, 0.04, 0.02, 0, 0.02, 0.04, 0.02], "lean": [-3, -3, -3, -3, -3, -3, -3, -3]},
+    {"name": "attack", "delay": 75, "hit": 4, "lean": [0, 6, 12, -8, -16, -10, -4, 0],
+     "lift": [0, 0.03, 0.06, 0.04, 0, 0, 0, 0], "reach": [0, -0.04, -0.06, 0.12, 0.22, 0.14, 0.05, 0]},
+    {"name": "hurt", "delay": 90, "lean": [12, 8, 4, 0], "stretch": [0.88, 0.93, 0.97, 1.0]},
+    {"name": "die", "delay": 90, "roll": [0, 20, 45, 70, 90, 90, 90, 90],
+     "lift": [0, 0.19, 0.4, 0.53, 0.57, 0.57, 0.57, 0.57], "stretch": [1.0, 0.98, 0.96, 0.95, 0.94, 0.93, 0.93, 0.93]}
+  ]
+}

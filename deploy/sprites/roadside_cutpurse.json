@@ -1,0 +1,16 @@
+{
+  "sprite": "ROADSIDE_CUTPURSE",
+  "id": 31124,
+  "model": "animated.fbx",
+  "texture": "texture_base_color.png",
+  "height": 60,
+  "sounds": {"attack": "kobold_attack.wav", "hurt": "kobold_damage.wav", "die": "kobold_die.wav"},
+  "actions": [
+    {"name": "idle", "motion": "Idle", "frames": [1, 16, 31, 46, 61, 76, 91, 106], "delay": 140},
+    {"name": "walk", "motion": "Sneaky_Walk_inplace", "frames": [1, 12, 23, 34, 45, 56, 67, 78], "delay": 90},
+    {"name": "attack", "motion": "Right_Hand_Sword_Slash", "frames": [1, 7, 10, 13, 16, 19, 22, 28, 34, 40], "delay": 60,
+     "hit": 5},
+    {"name": "hurt", "motion": "Idle", "frames": [1, 1, 1, 1], "lean": [14, 9, 4, 0], "delay": 70},
+    {"name": "die", "motion": "Dead", "frames": [1, 13, 28, 40, 46, 52, 58, 64, 76, 88], "delay": 90}
+  ]
+}
