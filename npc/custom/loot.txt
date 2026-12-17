@@ -877,7 +877,8 @@ OnInit:
 	setarray .MwFocus$, "Might (ATK +3%)", "Endurance (Max HP +5%)", "Flurry (ASPD +3%)", "Evasion (FLEE +12)", "Endurance (Max HP +5%)", "Resilience (Damage taken from all monsters -3%)", "Arcana (MATK +3%)", "Clarity (Cast time -5%)", "Precision (Ranged physical damage +3%)", "Aim (HIT +15)", "Fortune (Critical damage +8%)", "Flurry (ASPD +3%)", "Endurance (Max HP +5%)", "Resilience (Damage taken from all monsters -3%)", "Precision (Ranged physical damage +3%)", "Evasion (FLEE +12)", "Clarity (Cast time -5%)", "Thrift (SP consumption -8%)", "Might (ATK +3%)", "Flurry (ASPD +3%)", "Flurry (ASPD +3%)", "Evasion (FLEE +12)", "Endurance (Max HP +5%)", "Resilience (Damage taken from all monsters -3%)", "Arcana (MATK +3%)", "Thrift (SP consumption -8%)", "Precision (Ranged physical damage +3%)", "Aim (HIT +15)", "Fortune (Critical damage +8%)", "Might (ATK +3%)", "Mercy (Healing skills +8%)", "Clarity (Cast time -5%)", "Precision (Ranged physical damage +3%)", "Thrift (SP consumption -8%)", "Resilience (Damage taken from all monsters -3%)", "Endurance (Max HP +5%)", "Flurry (ASPD +3%)", "Might (ATK +3%)";
 	// End of Masterwork bases.
 	// .TierBases holds .Bases grouped by tier: tier t's are the .TierCount[t] starting at .TierFirst[t].
-	// .TierMasterworks, .MwCount and .MwFirst hold .Masterworks the same way.
+	// .TierMasterworks, .MwCount and .MwFirst hold .Masterworks the same way. $@LootGear[<base>] is each base's tier,
+	// for @lootgear (src/map/pc.cpp).
 	// The sort takes more loop steps than the script engine's runaway-loop guard allows, so lift the guard for it.
 	freeloop(1);
 	deletearray .TierBases;
@@ -885,8 +886,10 @@ OnInit:
 	for (.@tier = 1; .@tier <= getarraysize(.TierMinLevel); .@tier++) {
 		.TierFirst[.@tier] = getarraysize(.TierBases);
 		for (.@i = 0; .@i < getarraysize(.Bases); .@i++) {
-			if (callfunc("F_ItemTier", .Bases[.@i]) == .@tier)
+			if (callfunc("F_ItemTier", .Bases[.@i]) == .@tier) {
 				.TierBases[getarraysize(.TierBases)] = .Bases[.@i];
+				$@LootGear[.Bases[.@i]] = .@tier;
+			}
 		}
 		.TierCount[.@tier] = getarraysize(.TierBases) - .TierFirst[.@tier];
 		.MwFirst[.@tier] = getarraysize(.TierMasterworks);

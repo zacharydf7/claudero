@@ -7,6 +7,7 @@
 
 OnInit:
 	bindatcmd "arealoot", strnpcinfo(3) + "::OnAreaLoot";
+	bindatcmd "lootgear", strnpcinfo(3) + "::OnLootGear";
 	bindatcmd "rareloot", strnpcinfo(3) + "::OnRareLoot";
 	bindatcmd "magnify", strnpcinfo(3) + "::OnMagnify";
 	bindatcmd "storagesort", strnpcinfo(3) + "::OnStorageSort";
@@ -33,6 +34,34 @@ OnAreaLoot:
 	AreaLootOff = !AreaLootOff;
 	dispbottom "Area loot is now " + (AreaLootOff ? "off" : "on") + ".";
 	end;
+
+// @lootgear: chooses what area loot and a foraging homunculus do with each quality of the gear monsters drop, for this
+// character: pick it up, salvage it or leave it. src/map/pc.cpp reads LootPlain, LootMagic and LootRare (e_loot_gear).
+OnLootGear:
+	setarray .@var$, "LootPlain", "LootMagic", "LootRare";
+	setarray .@gear$, "Plain gear (no bonuses)", "Magic gear (1 or 2 bonuses)", "Rare gear (3 or more bonuses)";
+	setarray .@does$, "pick up", "turn into Shard Dust", "leave on the ground";
+	while (true) {
+		mes "[Area Loot]";
+		mes "Choose what area loot and a homunculus that gathers loot for you do with the gear around you. It's saved "
+			+ "for this character.";
+		mes "Any piece you click yourself is always picked up as it is. Uniques, set items, mythics, "
+			+ "Masterworks, charms and gear the Artisan doesn't salvage are always picked up.";
+		if (AreaLootOff)
+			mes "^FF0000Area loot is off, so none of this applies until you turn it on with @arealoot.^000000";
+		next;
+		.@menu$ = "";
+		for (.@i = 0; .@i < 3; .@i++)
+			.@menu$ += .@gear$[.@i] + " - ^0000FF" + .@does$[getd(.@var$[.@i])] + "^000000:";
+		.@q = select(.@menu$ + "Done") - 1;
+		if (.@q == 3)
+			close;
+		mes "[Area Loot]";
+		mes .@gear$[.@q] + ": what should happen to it?";
+		mes "Salvaging gives the same Shard Dust as the Artisan, and there's no getting the gear back.";
+		next;
+		setd .@var$[.@q], select("Pick it up:Turn it into Shard Dust:Leave it on the ground") - 1;
+	}
 
 // @rareloot: turns on or off a chat line for each item this character gets that drops less than 1% of the time.
 // src/map/pc.cpp reads RareLoot.

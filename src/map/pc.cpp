@@ -6261,10 +6261,93 @@ bool pc_dropitem(map_session_data *sd,int32 n,int32 amount)
 	return true;
 }
 
+// What @lootgear (npc/custom/commands.txt) does with a quality of gear, as in LootPlain, LootMagic and LootRare.
+enum e_loot_gear : int64 {
+	LOOTGEAR_PICKUP = 0,
+	LOOTGEAR_SALVAGE,
+	LOOTGEAR_LEAVE,
+};
+
+/// How many random bonuses an item has.
+static int32 pc_item_bonuses(const struct item& item)
+{
+	return static_cast<int32>(std::count_if(std::begin(item.option), std::end(item.option),
+		[](const s_item_randomoption& option) { return option.id != 0; }));
+}
+
+/// The gear tier of a base the monster loot rolls ($@LootGear, npc/custom/loot.txt), or 0 for any other item.
+static int32 pc_loot_tier(const struct item& item)
+{
+	return static_cast<int32>(mapreg_readreg(reference_uid(add_str("$@LootGear"), item.nameid)));
+}
+
+/**
+ * What a player's @lootgear settings do with a piece of loot that they don't pick up by hand. Only the gear the
+ * monster loot rolls can be salvaged or left, never uniques, set items, mythics, Masterworks or charms, nor a piece
+ * that was refined or carded before a monster looted it. A player's own plain or crafted gear that a monster looted
+ * can't be told from its drops, so it follows the settings too.
+ */
+static int64 pc_lootgear(const map_session_data& sd, const struct item& item)
+{
+	if (pc_loot_tier(item) == 0 || item.refine != 0)
+		return LOOTGEAR_PICKUP;
+	// By index: item is packed, so references to its cards, as std::begin takes, may be to a copy.
+	for (int32 i = 0; i < MAX_SLOTS; i++) {
+		if (item.card[i] != 0)
+			return LOOTGEAR_PICKUP;
+	}
+
+	int32 bonuses = pc_item_bonuses(item);
+
+	return pc_readglobalreg(&sd, add_str(bonuses == 0 ? "LootPlain" : bonuses < 3 ? "LootMagic" : "LootRare"));
+}
+
+/// The Shard Dust a piece of loot salvages into: what the Salvager gives (F_SalvageYield, npc/custom/crafting.txt).
+static struct item pc_loot_dust(const struct item& item)
+{
+	constexpr t_itemid SHARD_DUST = 60006;
+	struct item dust = {};
+
+	dust.nameid = SHARD_DUST;
+	dust.identify = 1;
+	dust.amount = static_cast<int16>(pc_loot_tier(item) * (1 + pc_item_bonuses(item)));
+	return dust;
+}
+
+/**
+ * Gives a player a piece of loot, or the Shard Dust it salvages into.
+ * @param sd: Player who gets it
+ * @param loot: The item
+ * @param by_hand: Whether a player picked it up by hand, which never salvages it
+ * @param salvaged: Set to true if the player got the dust
+ * @return ADDITEM_SUCCESS, or why the player can't take the item
+ */
+e_additem_result pc_addloot(map_session_data& sd, struct item& loot, bool by_hand, bool& salvaged)
+{
+	if (!by_hand && pc_lootgear(sd, loot) == LOOTGEAR_SALVAGE) {
+		struct item dust = pc_loot_dust(loot);
+
+		if (pc_additem(&sd, &dust, dust.amount, LOG_TYPE_PICKDROP_PLAYER) == ADDITEM_SUCCESS) {
+			salvaged = true;
+			return ADDITEM_SUCCESS;
+		}
+	}
+	return pc_additem(&sd, &loot, loot.amount, LOG_TYPE_PICKDROP_PLAYER);
+}
+
+/// Whether an item on the floor is loot: a monster's drop, or the extra loot scripts give a player (loot.txt's makeitem
+/// calls name an owner). An item a player dropped is neither.
+static bool pc_is_loot(const flooritem_data& fitem)
+{
+	return fitem.mob_id != 0 || fitem.first_get_charid != 0;
+}
+
 /*==========================================
  * Attempt to pick up an item.
  * @param sd
  * @param fitem Item that will be picked
+ * @param any_distance Custom: whether area loot or the homunculus picks it up, from any distance, rather than the
+ * player by hand
  * @param picker Custom: the player's homunculus when it picks the item up for them (pc_homforage), which keeps the
  * player attacking and shows the homunculus picking it up; nullptr when the player does
  * @return False = fail; True = success
@@ -6331,7 +6414,8 @@ bool pc_takeitem(map_session_data *sd,flooritem_data *fitem, bool any_distance, 
 		return false;
 
 	//This function takes care of giving the item to whoever should have it, considering party-share options.
-	if ((flag = party_share_loot(p,sd,&fitem->item, fitem->first_get_charid, fitem->drop_rate))) {
+	if ((flag = party_share_loot(p, sd, &fitem->item, fitem->first_get_charid, fitem->drop_rate,
+		!any_distance || !pc_is_loot(*fitem)))) {
 		clif_additem(sd,0,0,flag);
 		return true;
 	}
@@ -6375,15 +6459,18 @@ void pc_rareloot_notice(map_session_data& sd, t_itemid nameid, uint32 drop_rate)
 static int32 pc_takeitem_area_sub(block_list *bl, va_list ap)
 {
 	map_session_data *sd = va_arg(ap, map_session_data *);
+	flooritem_data *fitem = reinterpret_cast<flooritem_data *>(bl);
 
-	pc_takeitem(sd, reinterpret_cast<flooritem_data *>(bl), true);
+	if (!pc_is_loot(*fitem) || pc_lootgear(*sd, fitem->item) != LOOTGEAR_LEAVE)
+		pc_takeitem(sd, fitem, true);
 	return 0;
 }
 
 /*==========================================
  * Area loot: picks up the items within area_loot_range cells of an item the player just picked up at (x, y).
  * Items the player may not take yet, such as another player's loot, stay on the floor.
- * Players turn it off with @arealoot (npc/custom/commands.txt), which sets AreaLootOff.
+ * Players turn it off with @arealoot (npc/custom/commands.txt), which sets AreaLootOff, and choose what it does with
+ * gear with @lootgear.
  *------------------------------------------*/
 void pc_takeitem_area(map_session_data *sd, int16 m, int16 x, int16 y)
 {
@@ -6397,19 +6484,26 @@ static int32 pc_homforage_sub(block_list *bl, va_list ap)
 {
 	map_session_data *sd = va_arg(ap, map_session_data *);
 	flooritem_data *fitem = reinterpret_cast<flooritem_data *>(bl);
-	t_itemid nameid = fitem->item.nameid;
-	char fits = pc_checkadditem(sd, nameid, fitem->item.amount);
 
-	// Only loot: monster drops and the extra loot scripts give a player (loot.txt's makeitem calls name an owner). An
-	// item a player dropped has neither, and stays where they left it.
-	if (fitem->mob_id == 0 && fitem->first_get_charid == 0)
+	// Only loot: an item a player dropped stays where they left it.
+	if (!pc_is_loot(*fitem))
 		return 0;
+
+	int64 lootgear = pc_lootgear(*sd, fitem->item);
+
+	if (lootgear == LOOTGEAR_LEAVE)
+		return 0;
+
+	struct item gets = lootgear == LOOTGEAR_SALVAGE ? pc_loot_dust(fitem->item) : fitem->item;
+	t_itemid nameid = gets.nameid;
+	char fits = pc_checkadditem(sd, nameid, gets.amount);
+
 	// Leave what doesn't fit on the floor without a word, as pc_takeitem would tell the player every time, and stop
 	// short of 90% weight, where the player can no longer attack. Coins go straight into zeny (pc_additem), so they
 	// always fit.
 	bool coins = battle_config.zeny_item_id != 0 && nameid == static_cast<t_itemid>(battle_config.zeny_item_id);
 	if (!coins && (fits == CHKADDITEM_OVERAMOUNT || (fits == CHKADDITEM_NEW && pc_inventoryblank(sd) == 0)
-		|| (sd->weight + itemdb_search(nameid)->weight * fitem->item.amount) * 10 >= sd->max_weight * 9))
+		|| (sd->weight + itemdb_search(nameid)->weight * gets.amount) * 10 >= sd->max_weight * 9))
 		return 0;
 	pc_takeitem(sd, fitem, true, sd->hd);
 	return 0;
@@ -6419,7 +6513,7 @@ static int32 pc_homforage_sub(block_list *bl, va_list ap)
  * Custom: the player's homunculus picks up the loot within range cells of it that the player may take, for
  * the player, like area loot (homforage in script.cpp, for the Forager's Harness). Drops that don't fit in the bag or
  * would bring it to 90% weight stay on the floor, and so does everything for players who turned area loot off with
- * @arealoot.
+ * @arealoot. Gear follows @lootgear.
  *------------------------------------------*/
 void pc_homforage(map_session_data &sd, int32 range)
 {

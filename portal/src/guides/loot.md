@@ -127,11 +127,16 @@ chance.
 ## Salvaging
 
 The Artisan breaks the gear and charms monsters drop into Shard Dust, which buys crafting shards. The [Crafting
-guide](/guide/crafting) has what it takes and what it gives.
+guide](/guide/crafting) has what it takes and what it gives. With `@lootgear`, area loot can turn gear into
+dust as it picks it up.
 
 ## Useful commands
 
 - `@arealoot`: picking up an item also picks up the loot within 3 cells of it. This turns that off or back on.
+- `@lootgear`: chooses what area loot, or a homunculus that gathers loot for you, does with the gear monsters drop. For
+  plain, Magic and Rare gear separately, it can pick the gear up (the default), turn it into Shard Dust or leave it on
+  the ground. Uniques, set items, mythics, Masterworks, charms and any gear the Artisan doesn't salvage are always
+  picked up, and so is any piece you click yourself. Each character has its own settings.
 - `@rareloot`: turns on or off a chat line for each item you get that drops less than 1% of the time, with its chance.
 - `@magnify`: identifies everything you carry, using a Magnifier each and paying zeny for any you're short of.
 - `@drops`: what raises your drops on this map, and your card luck for the monster you last killed.
