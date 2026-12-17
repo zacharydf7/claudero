@@ -479,7 +479,8 @@ export function createApp(options: AppOptions): Hono<Env> {
     const { accountId } = me(c);
     const tab = error ? "album" : JOURNAL_TABS.find((t) => t === c.req.query("tab")) ?? "bestiary";
     const act = Number(c.req.query("act") ?? "-1");
-    const acts = tab === "stars" ? [1, 2, 3, 4, 5, 6, 7] : [0, 1, 2, 3, 4, 5];
+    const acts = tab === "stars" ? [1, 2, 3, 4, 5, 6, 7]
+      : tab === "album" ? [0, ...bonuses.album.sets.map((set) => set.act)] : [0, 1, 2, 3, 4, 5];
     const [record, streaks, album, log, pins] = await Promise.all([store.accountJournal(accountId),
       store.accountStreaks(accountId), tab === "album" ? loadAlbum(accountId, error) : undefined,
       tab === "bestiary" ? store.bestiaryLog(accountId) : [], tab === "bestiary" ? listedPins(accountId) : []]);

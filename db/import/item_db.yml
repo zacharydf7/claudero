@@ -129465,6 +129465,26 @@ Body:
       BuyingStore: true
     Script: |
       callfunc "F_AlbBook", 2, 37;
+  - Id: 60317
+    AegisName: Album_EmberfallRoad
+    Name: Emberfall Road Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 38;
+  - Id: 60318
+    AegisName: Album_EmberfallHollow
+    Name: Emberfall Hollow Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 39;
   # End of card albums.
 
 

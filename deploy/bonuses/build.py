@@ -89,8 +89,8 @@ def album(base, sets_script, cards_script, bonuses_script):
     for kind, key, suffix in (('Full', 'full', ''), ('Complete', 'complete', ' instead')):
         for i, text in re.findall(r'\$@Alb%s\$\[\.@first \+ (\d+)\] = "([^"]*)%s\.";' % (kind, suffix), sets_script):
             sets[int(i) + 1][key] = text
-    acts = zip(texts(sets_script, '$@AlbActName$[1]'), texts(sets_script, '$@AlbActTitle$[1]'),
-               texts(sets_script, '$@AlbActText$[1]'))
+    acts = list(zip(texts(sets_script, '$@AlbActName$[1]'), texts(sets_script, '$@AlbActTitle$[1]'),
+                    texts(sets_script, '$@AlbActText$[1]')))
     kinds = [{'div': int(div), 'less': less == '1', 'group': int(group), 'text': text, 'unit': unit}
              for div, less, group, text, unit in re.findall(
                  r'callsub S_Kind, \d+, \w+, [\w-]+, (\d+), (\d), (\d), "([^"]*)", "([^"]*)";', bonuses_script)]
@@ -104,6 +104,8 @@ def album(base, sets_script, cards_script, bonuses_script):
         'sets': sets,
         'acts': [{'name': name, 'title': title, 'bonuses': re.split(r', | and ', text.rstrip('.'))}
                  for name, title, text in acts],
+        # The headings after the acts, for the sets in no act.
+        'groups': texts(sets_script, '$@AlbActName$[%d]' % (len(acts) + 1)),
         # Each card the album takes: its monster's element + 10 * its size, + 30 if an MVP drops it.
         'cards': {card: int(v) - 1 for card, v in re.findall(r'\$@AlbCard\[(\d+)\] = (\d+);', cards_script)},
         'kinds': kinds, 'own': own, 'elements': texts(base, '$@AlbElement$'),

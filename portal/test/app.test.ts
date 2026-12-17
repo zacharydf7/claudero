@@ -2693,6 +2693,23 @@ test("journal_ShouldOfferEachStoredFoilAndEliteCardForItsCard_WhenGivenTheAlbumT
   assert.deepEqual(store.requests.map((r) => [r.kind, r.arg]), [["AlbumRank", "74801"], ["AlbumRank", "84803"]]);
 });
 
+test("journal_ShouldShowEmberfallsSetsUnderTheirOwnHeading_WhenGivenItsFilter", async () => {
+  const { get, signIn } = setup();
+  const cookie = await signIn();
+  // Its cards' panels and the Bonuses page name the heading, not an act.
+  const panel = await (await get("/journal?tab=album&card=32171", cookie)).text();
+  assert.match(panel, /Emberfall Road set, Emberfall/);
+  assert.doesNotMatch(panel, /Act 6/);
+  const bonuses = await (await get("/bonuses", cookie)).text();
+  assert.match(bonuses, /<strong>Emberfall<\/strong>, 0 of\s+2 sets full: these sets belong to no act/);
+  const body = await (await get("/journal?tab=album&act=6", cookie)).text();
+  assert.match(body, /<a\s+href="\/journal\?tab=album&amp;act=6"\s+class="here" aria-current="page">Emberfall<\/a>/);
+  assert.match(body, /<h2>Emberfall<\/h2>\s*<span class="muted">0 of 2 sets full; they belong to no act<\/span>/);
+  assert.match(body, /Emberfall Road/);
+  assert.match(body, /<label for="spread-\d+" class="binder-tab-6">Emberfall<\/label>/);
+  assert.doesNotMatch(body, /<h2>Act 1: Greenwood<\/h2>/);
+});
+
 test("journal_ShouldShowTheBinderAndThePickedCardsPanel_WhenGivenACard", async () => {
   const { get, signIn, store } = setup();
   // The album holds Greenwood Road's 4801 at rank 3, with its foil in storage.

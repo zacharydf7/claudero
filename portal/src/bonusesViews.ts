@@ -244,7 +244,8 @@ function trainingCard(data: BonusData, view: BonusesView) {
   </section>`;
 }
 
-/** The card album: each act's sets, the Christmas set, the bonuses of every card and each card's own. */
+/** The card album: each act's sets, those under the headings after the acts, the Christmas set, the bonuses of every
+ * card and each card's own. */
 function albumCard(data: BonusData, view: BonusesView) {
   const album = data.album;
   const { held, rank } = view.album;
@@ -258,11 +259,12 @@ function albumCard(data: BonusData, view: BonusesView) {
     <p class="muted">The Album Keeper in each camp binds monster cards into your album for good. An act's set
       gives its bonus once all its regular cards are in, and half again with its boss cards; an act gives its own once
       every one of its sets is full. The Christmas set's bonuses build up as its cards come in.</p>
-    <ul>${album.acts.map((act, a) => {
+    <ul>${[...album.acts, ...album.groups].map((act, a) => {
       const sets = album.sets.map((set, s) => ({ set, s })).filter(({ set }) => set.act === a + 1);
       const done = sets.filter(({ s }) => full(s)).length;
-      return html`<li${done === sets.length ? "" : raw(' class="left"')}><strong>${act.name}</strong>, ${done} of
-        ${sets.length} sets full: ${act.bonuses.join(", ")} and the title ${act.title}
+      return html`<li${done === sets.length ? "" : raw(' class="left"')}><strong>${typeof act === "string" ? act
+        : act.name}</strong>, ${done} of ${sets.length} sets full: ${typeof act === "string"
+        ? "these sets belong to no act" : `${act.bonuses.join(", ")} and the title ${act.title}`}
         <details><summary>Its sets</summary><ul>${sets.map(({ set, s }) => html`<li${full(s) ? ""
           : raw(' class="left"')}><strong>${set.name}</strong>, ${has(set.regular)} of ${set.regular.length}
           cards${set.bosses.length ? `, ${has(set.bosses)} of ${set.bosses.length} boss card${set.bosses.length === 1

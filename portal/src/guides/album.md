@@ -14,8 +14,8 @@ Each card pays 5 Marks, or 10 for a boss or MVP card.
 
 ## Sets
 
-Every place you hunt in the five acts has a set of the cards its monsters drop: 37 sets in all. A set pays Marks as
-you fill in its regular cards:
+Every place you hunt in the five acts and Emberfall has a set of the cards its monsters drop: 39 sets in all. A set pays
+Marks as you fill in its regular cards:
 
 - **A quarter:** 10 Marks.
 - **Half:** 25 Marks.
@@ -37,6 +37,9 @@ Fill every set of an act, and the album adds the act's title, a bonus and 300 Ma
 - **Act 3, Jungle Stalker:** EXP +5% and FLEE +5.
 - **Act 4, Lightbringer:** EXP +5%, and 5% less damage from Demons and the Undead.
 - **Act 5, Skybreaker:** EXP +5%, and ATK and MATK +2%.
+
+Emberfall's two sets, Emberfall Road and Emberfall Hollow, have a heading of their own after Act 5. They belong to no
+act: each gives its own title and bonus when full, but they don't count toward any act's title and bonus.
 
 Fill every set in all five acts for the title Master Archivist, and the Hatter will sew you the Costume Spare Card for
 free.

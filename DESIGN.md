@@ -489,7 +489,10 @@ to the next, so a new player always knows where to go and never has to look up a
   a trophy in the Hall of Trophies. Hunter's Rest's Camp Cook makes two dishes from Emberfall drops for characters who
   have beaten the Queen (meals.txt): a forgefire roast (ATK and MATK +5%) and an ashcap broth (10% less damage from
   bosses). The camp's Hatter sews those characters a Camp Fire Hat from Emberfall drops (VIT, Max HP, ATK and MATK, fire
-  resistance and a Fire Ball when hit). The Bestiary's unfound monsters come next.
+  resistance and a Fire Ball when hit). The card album lists two Emberfall sets, Emberfall Road and Emberfall Hollow
+  (which takes in the crater's cards), under an Emberfall heading after Act 5: they belong to no act, so they don't
+  hold back Act 1's title and bonus. Emberfall's unfound monsters already show as ??? in the Bestiary, like every
+  area's.
 - Every act map is a clone of an official map with its own name, monsters and NPCs, so official content stays where
   it was and can be replaced piece by piece. deploy/maps.py builds the clones on the server and in the client.
 - Each area shows its name and recommended power when a player walks in.
@@ -1379,9 +1382,10 @@ in depth; a few starting points:
 - Card album (npc/custom/album.txt): where the Collector logs the cards found, the album takes them for good. The Album
   Keeper in each camp registers each card once per account and keeps it. Each field and named area of the five acts has
   a set of the cards its monsters drop, a dungeon's floors sharing one (37 sets, #97; npc/custom/album_sets.txt, written
-  by deploy/album/sets.py). A monster found in several areas belongs to the first one players meet, and bosses' cards
-  are a set's boss cards. All of a set's regular cards give a small bonus and a title, and its boss cards raise the
-  bonus by half. Every set of an act full gives the act's title, a bigger bonus (EXP +5% and one or two more) and 300
+  by deploy/album/sets.py). Emberfall has two more, under a heading of their own and in no act (#164). A monster found
+  in several areas belongs to the first one players meet, and bosses' cards are a set's boss cards. All of a set's
+  regular cards give a small bonus and a title, and its boss cards raise the bonus by half.
+  Every set of an act full gives the act's title, a bigger bonus (EXP +5% and one or two more) and 300
   Marks, and every act's the title Master Archivist and the Costume Spare Card at the Hatter. Cards found only in rifts
   and Waystones are in no set. The Christmas set, made of the event's own cards, gives a bonus at half its regular
   cards, a bigger one and a title at all of them, and a third with its boss cards; half of the first comes at a quarter

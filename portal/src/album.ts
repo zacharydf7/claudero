@@ -9,6 +9,8 @@ export interface AlbumData {
     complete?: string }[];
   /** Each act from 1: its name, title, and the bonuses it gives once every one of its sets is full. */
   acts: { name: string; title: string; bonuses: string[] }[];
+  /** The headings after the acts, for the area sets that belong to no act: a set's act is past the last act's. */
+  groups: string[];
   /** Each card the album takes, by ID: its monster's element + 10 * its size, + 30 if an MVP drops it. */
   cards: Record<string, number>;
   /** Each kind of card bonus (album_bonuses.txt): its divisor for display, whether it shows as a cut, its capped

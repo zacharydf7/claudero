@@ -13,10 +13,13 @@ const ALBUM: AlbumData = {
     { act: 1, name: "Road", title: "Roadwarden", regular: [11, 12, 13, 14], bosses: [15],
       full: "+4% damage against Insects", complete: "+6% damage against Insects" },
     { act: 1, name: "Den", title: "Broodbane", regular: [21, 22], bosses: [], full: "+20% resistance to Poison" },
+    // Under the heading after the acts, so it belongs to no act.
+    { act: 2, name: "Ember Road", title: "Emberwalker", regular: [31], bosses: [], full: "ATK +2%" },
   ],
   acts: [{ name: "Greenwood", title: "Warden", bonuses: ["EXP +5%", "Max HP +3%"] }],
+  groups: ["Emberfall"],
   // 11 and 12 are Fire, small and medium; 15 is a Dark MVP card; the rest are small.
-  cards: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 11: 3, 12: 13, 13: 1, 14: 1, 15: 37, 21: 0, 22: 0 },
+  cards: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 11: 3, 12: 13, 13: 1, 14: 1, 15: 37, 21: 0, 22: 0, 31: 0 },
   kinds: [{ div: 1, less: false, group: 0, text: "STR", unit: "" },
     { div: 100, less: false, group: 0, text: "Poison resistance", unit: "%" },
     { div: 1, less: false, group: 1, text: "EXP from Brutes", unit: "%" },
@@ -88,6 +91,7 @@ test("albumCards_ShouldSkipCardsTheAlbumNoLongerTakes_WhenGivenAlbumBits", () =>
   assert.deepEqual([...albumCards({ ...ALBUM, cards: { 4801: 0, 4802: 0 } }, words, RANGES)], [4801, 4802]);
 });
 
+// The Ember Road set, which belongs to no act, is empty and doesn't hold back the act's bonus.
 test("albumBonuses_ShouldGiveTheSetsActsAndEveryCardsBonuses_WhenGivenAFullAct", () => {
   const { texts, mvps, elements, sizes } = albumBonuses(ALBUM, new Set([11, 12, 13, 14, 15, 21, 22]), () => 1, false);
   assert.equal(mvps, 1);

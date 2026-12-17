@@ -18,8 +18,8 @@ _spec.loader.exec_module(bestiary)
 
 OUT = ROOT / 'npc/custom/album_sets.txt'
 
-# Each area: its act, its set's name and title, its maps, and the bonus its set gives when full (a kind of BONUSES and
-# a value).
+# Each area: its act (past the acts, its heading in GROUPS), its set's name and title, its maps, and the bonus its set
+# gives when full (a kind of BONUSES and a value).
 AREAS = [
     (1, 'Greenwood Road', 'Roadwarden', ['a1_fild01'], ('race', 'Insect', 4)),
     (1, 'Spore Hollow', 'Sporecaller', ['a1_fild02'], ('race', 'Plant', 4)),
@@ -58,6 +58,8 @@ AREAS = [
     (5, 'Rimeholt', 'Frostborn', ['a5_ice01', 'a5_ice02', 'a5_ice03'], ('ele', 'Water', 4)),
     (5, "Allfather's Temple", "Valkyrie's Chosen", ['a5_tem01', 'a5_tem02', 'a5_tem03'], ('race', 'Angel', 4)),
     (5, 'Einherjar Forge', 'Einherjar', ['a5_forge', 'a5_dun04'], ('cast', None, 3)),
+    (6, 'Emberfall Road', 'Emberwalker', ['a1_ember01'], ('atk', None, 2)),
+    (6, 'Emberfall Hollow', 'Heartfire Hunter', ['a1_ember02', 'a1_ember03'], ('matk', None, 2)),
 ]
 
 # Each act's set, done when every area set of the act is full: its name, title and bonuses.
@@ -68,6 +70,10 @@ ACTS = [
     ('Underworld', 'Lightbringer', [('exp', None, 5), ('subrace', 'Demon', 5), ('subrace', 'Undead', 5)]),
     ('Summit', 'Skybreaker', [('exp', None, 5), ('atk', None, 2), ('matk', None, 2)]),
 ]
+
+# The headings after the acts, for area sets that belong to no act (numbered on from the last act in AREAS), so their
+# sets don't hold back an act's title and bonus: Emberfall (#164) opens only after Act 5.
+GROUPS = ['Emberfall']
 
 RACES = {'Insect': 'Insects', 'Plant': 'Plants', 'Brute': 'Brutes', 'Fish': 'Fish', 'DemiHuman': 'Demi-Humans',
          'Undead': 'the Undead', 'Demon': 'Demons', 'Formless': 'Formless', 'Dragon': 'Dragons', 'Angel': 'Angels'}
@@ -224,6 +230,9 @@ def write(mobs, cards):
     lines += wrap('setarray $@AlbActTitle$[1], ', [quote(a[1]) for a in ACTS])
     lines += wrap('setarray $@AlbActText$[1], ', [quote(describe(a[2]) + '.') for a in ACTS])
     lines += arrays('$@AlbAB', [commands(a[2]) for a in ACTS], '1')
-    lines += ['\t$@AlbActs = %d;' % len(ACTS), '\treturn;', '}', '']
+    lines.append("\t// The headings after the acts, whose sets give no act bonus.")
+    lines += wrap('setarray $@AlbActName$[%d], ' % (len(ACTS) + 1), [quote(g) for g in GROUPS])
+    lines += ['\t$@AlbActs = %d;' % len(ACTS), '\t$@AlbHeadings = %d;' % (len(ACTS) + len(GROUPS)), '\treturn;', '}',
+              '']
     OUT.write_text('\n'.join(lines), encoding='utf-8', newline='\n')
     return sets

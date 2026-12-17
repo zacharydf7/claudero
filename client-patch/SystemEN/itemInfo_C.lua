@@ -49284,6 +49284,28 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[60317] = {
+		unidentifiedDisplayName = "Emberfall Road Album",
+		unidentifiedResourceName = "³°ÀºÄ«µåÃ¸",
+		unidentifiedDescriptionName = { "A card album from Emberfall Road with one card still tucked inside.", "Opens into a random regular card from the Emberfall Road set. If your album already holds the card, a second one is rolled and you keep the one you pick.", "Weight:^009900 2^000000" },
+		identifiedDisplayName = "Emberfall Road Album",
+		identifiedResourceName = "³°ÀºÄ«µåÃ¸",
+		identifiedDescriptionName = { "A card album from Emberfall Road with one card still tucked inside.", "Opens into a random regular card from the Emberfall Road set. If your album already holds the card, a second one is rolled and you keep the one you pick.", "Weight:^009900 2^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60318] = {
+		unidentifiedDisplayName = "Emberfall Hollow Album",
+		unidentifiedResourceName = "³°ÀºÄ«µåÃ¸",
+		unidentifiedDescriptionName = { "A card album from Emberfall Hollow with one card still tucked inside.", "Opens into a random regular card from the Emberfall Hollow set. If your album already holds the card, a second one is rolled and you keep the one you pick.", "Weight:^009900 2^000000" },
+		identifiedDisplayName = "Emberfall Hollow Album",
+		identifiedResourceName = "³°ÀºÄ«µåÃ¸",
+		identifiedDescriptionName = { "A card album from Emberfall Hollow with one card still tucked inside.", "Opens into a random regular card from the Emberfall Hollow set. If your album already holds the card, a second one is rolled and you keep the one you pick.", "Weight:^009900 2^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	-- End of card albums.
 }
 
