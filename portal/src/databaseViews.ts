@@ -69,10 +69,13 @@ export const itemLink = (item: DbItem) => html`<a href="/database/items/${item.i
 export const monsterLink = (monster: DbMonster) => html`<a href="/database/monsters/${monster.id}">${monster.name}</a>`;
 const mapLink = (place: DbMap) => html`<a href="/database/maps/${place.map}">${huntPlace(place)}</a>`;
 
-// An event's own monster's or item's pill: whether the event is running.
+// An event's own monster's or item's pill: whether the event is running, or else whether the entry stays all year.
+const EVENT_PILL = { running: "running", open: "over, still here", over: "over" };
+
 function eventPill(seen: Seen) {
-  return seen.event ? html` <span class="pill ${seen.event.running ? "up" : "muted"}">${seen.event.name} event ${
-    seen.event.running ? "running" : "over"}</span>` : "";
+  if (!seen.event) return "";
+  const { name, state } = seen.event;
+  return html` <span class="pill ${state === "over" ? "muted" : "up"}">${name} event ${EVENT_PILL[state]}</span>`;
 }
 
 // The note on a page search leaves out, since players can't come across what it shows.

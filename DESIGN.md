@@ -1235,9 +1235,10 @@ to the next, so a new player always knows where to go and never has to look up a
 
 ## Events
 
-- Christmas runs through December for levels 40 to 50, made for a pair. A Sleigh Driver in every camp rides to Lutie,
-  where Santa Claus gives four quests: the Present Thieves in the snowfield, the Jacks-in-the-Box of the Toy Factory,
-  the Blizzard Knight and Krampus. Lutie, the snowfield and both Toy Factory floors have waypoint stones like the acts':
+- Christmas runs through December for levels 40 to 50, made for a pair. An Event Courier in every camp rides to Lutie
+  in any month, where Santa Claus gives four quests in December: the Present Thieves in the snowfield, the
+  Jacks-in-the-Box of the Toy Factory, the Blizzard Knight and Krampus. Lutie, the snowfield and both Toy Factory
+  floors have waypoint stones like the acts':
   once found, each one can be reached from the others. Every event monster drops candy canes, which Santa trades for
   costume hats, Christmas Presents and the event's uniques, and he hands out a daily present. Krampus drops his Bell,
   a unique, and always two
@@ -1270,7 +1271,10 @@ to the next, so a new player always knows where to go and never has to look up a
   place of the act uniques, 0.02% of the time (1% from elites, 5% from the Blizzard Knight and 30% from Krampus). The
   Map Stars chests there hold materials, treats, candy canes and a Christmas Present, and sometimes a unique (2%) or a
   card (1%); only the keys that open them are the server's usual ones. Zeny coins drop there as on every other map,
-  and every future event's monsters will drop them too (#55).
+  and every future event's monsters will drop them too (#55). The maps stay open all year (#179): only Santa's quests,
+  present and trades and the Workshop Elf wait for December. The Events page lists, for each character, his quests and
+  the seven items only he and the Elf give (the four costume hats and the Elf's three pieces of gear), marking the ones
+  the character or its storage has. Candy canes, materials and Krampus's Horns drop all year and keep until December.
 
 ## Direction
 

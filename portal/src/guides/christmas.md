@@ -8,8 +8,8 @@ The [Events](/events) page shows where each of your characters stands.
 
 ## Getting there
 
-All December, a Sleigh Driver stands in every act's camp and rides to Lutie for free. Lutie's own Sleigh Driver rides
-back to any camp your character has opened, in any month, so nobody gets stuck there.
+The Event Courier in every act's camp rides to Lutie for free, in any month: Lutie and its monsters are there all
+year. Lutie's own Courier rides back to any camp your character has opened.
 
 Lutie has a Healer, a Tool Dealer and a waypoint stone. The road south of town leads to the **Lutie Snowfield**
 (levels 40 to 44), and the north end of town to the **Toy Factory**: its first floor is for levels 43 to 46 and its
@@ -94,5 +94,9 @@ Killing the Blizzard Knight or Krampus earns its trophy in your account's Guild 
 
 ## After December
 
-Santa, his shop, the Workshop Elf and the camps' sleighs rest until next December, but Lutie's Sleigh Driver still
-rides home. Your album cards, trophies, uniques and costumes stay.
+Only Santa and the Workshop Elf rest until next December, so Santa's quests, his daily present and candy cane trades
+and the Elf's crafting wait until then. The four costume hats and the Elf's three pieces of gear come only from them,
+so the [Events](/events) page lists them and marks the ones each character or your Kafra storage already has.
+Everything else stays all year: Lutie, the Snowfield and the Toy Factory, their monsters and everything they drop
+(candy canes and Krampus's Horns included, for next December), the Map Stars chests, the album set and the trophies.
+Your uniques and costumes stay too.

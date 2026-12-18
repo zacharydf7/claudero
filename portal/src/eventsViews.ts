@@ -85,7 +85,34 @@ function trophyLine(view: EventsView, database: Database) {
 }
 
 /**
- * Christmas: Santa's quests for the character, and what the account has of the event, while it runs; else what lasts.
+ * What the character can only get while Christmas runs: Santa's quests, and the items only he and the Workshop Elf
+ * give, marked once the character or Kafra storage has one.
+ */
+function endsWithEvent(event: EventData, view: EventsView, database: Database, running: boolean) {
+  const name = view.character?.name;
+  if (!name) return "";
+  const done = event.quests.filter((quest) => statusOf(quest, view).state === "done");
+  return html`<section class="card"><h2>Ends with the event</h2>
+    <ul class="progress">
+      <li><strong>Santa's quests:</strong> ${done.length} of ${event.quests.length} done by ${name}${done.length
+        ? html` (${done.map((quest) => quest.title).join(", ")})` : ""}.</li>
+      <li><strong>Only from Santa and the Workshop Elf:</strong>
+        <ul class="album">${CALENDAR[event.key].ends.map((itemId) => {
+          const item = database.item.get(itemId);
+          const held = have(view, itemId) > 0;
+          return html`<li${held ? raw(' class="up"') : ""}>${item ? itemLink(item) : `Item ${itemId}`}${held
+            ? ` (${name} or storage has one)` : ""}</li>`;
+        })}</ul></li>
+    </ul>
+    <p class="muted">${running ? "Santa and the Elf leave when December ends and come back next December."
+      : "Santa and the Elf come back next December."} Everything else, from Lutie's monsters and their drops to
+      the album and the trophies, stays all year.</p>
+  </section>`;
+}
+
+/**
+ * Christmas: Santa's quests for the character while it runs, what the account has of the event, what ends with it,
+ * and the respawns of its maps, which stay open all year.
  */
 function christmas(event: EventData, data: EventsData, view: EventsView, database: Database, running: boolean,
   now: number) {
@@ -114,13 +141,14 @@ function christmas(event: EventData, data: EventsData, view: EventsView, databas
         : "Santa's quests and the daily present come back with the event; the album and the trophies stay. "}Everything
         here is as the game last saved it.</p>
     </section>
-    ${running ? html`<section class="card"><h2>Respawns</h2>
+    ${endsWithEvent(event, view, database, running)}
+    <section class="card"><h2>Respawns</h2>
       <table class="data"><thead><tr><th>Monster</th><th>Where</th><th>Comes back in</th><th>Now</th></tr></thead>
         <tbody>
         ${event.respawns.map((spawn) => respawnRow(null, spawn, view.respawns, database))}</tbody></table>
       <p class="muted">The event's monsters that take 5 minutes or more to come back. A server restart brings them all
         back.</p>
-      <script>${raw(RESPAWN_SCRIPT)}</script></section>` : ""}`;
+      <script>${raw(RESPAWN_SCRIPT)}</script></section>`;
 }
 
 /** Each calendar event: whether it's running and till when, or when it starts, and the chosen character's progress. */
@@ -136,7 +164,7 @@ export function eventsPage(data: EventsData, database: Database, view: EventsVie
           : html`<span class="pill muted">Starts ${riftDate(state.from)}</span>`}</h2>
         <p>Levels ${about.levels[0]}–${about.levels[1]}, in ${about.where}. The
           <a href="/guide/${event.key}">${about.name} guide</a> explains how it works.</p>
-        ${!state.running ? "" : view.characters.length ? html`<nav class="journal-filters" aria-label="Character">${
+        ${view.characters.length ? html`<nav class="journal-filters" aria-label="Character">${
           view.characters.map((ch) => html`<a href="${eventsHref(ch.charId)}"${ch.charId === charId
             ? raw(' class="here" aria-current="page"') : ""}>${ch.name}</a>`)}</nav>`
           : html`<p class="muted">Make a character in the game to follow its quests here.</p>`}

@@ -22,14 +22,19 @@ export function loadEvents(): EventsData {
 
 /**
  * What the Events and Community pages say about each event: its name, the month it runs (0 for January), its levels,
- * where and its rewards. Its guide in src/guides is named after its key.
+ * where and its rewards, and the items that end with it: the ones only its NPCs give, which the Events page lists and
+ * the database marks as over out of season (its maps, monsters and drops stay all year, #179). Its guide in src/guides
+ * is named after its key.
  */
 export const CALENDAR: Record<string, { name: string; month: number; levels: [number, number]; where: string;
-  rewards: string }> = {
+  rewards: string; ends: number[] }> = {
   christmas: { name: "Christmas", month: 11, levels: [40, 50],
-    where: "Lutie; the Sleigh Driver in every camp rides there all December",
+    where: "Lutie, whose maps stay open all year; the Event Courier in every camp rides there",
     rewards: "Six uniques and Krampus's Bell, four costume headgears, crafted gear and treats, a card album set and "
-      + "two Guild Hall trophies" },
+      + "two Guild Hall trophies",
+    // Santa Claus's Costume Santa Hat for his last quest and the three costume hats in his candy cane shop, and the
+    // Workshop Elf's three pieces of gear (npc/custom/christmas.txt).
+    ends: [60017, 60018, 60019, 60020, 60066, 60067, 60068] },
 };
 
 /**

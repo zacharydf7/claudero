@@ -1,6 +1,6 @@
 //===== Christmas ============================================
-//= A December event for about levels 40 to 50, made for a pair. A Sleigh Driver in every camp rides to Lutie in
-//= December, and the one in Lutie rides back year-round to any camp the character has opened, so nobody gets stuck.
+//= A December event for about levels 40 to 50, made for a pair, whose maps stay open all year (#179). The Event Courier
+//= in every camp rides to Lutie in any month, and the one in Lutie rides back to any camp the character has opened.
 //= In December, Santa Claus gives four quests, hands out a daily present and trades the candy canes every event monster
 //= drops for costume hats, Christmas Presents and the event's uniques. Krampus, at the bottom of the Toy Factory, drops
 //= his Bell, a unique, and always two of his Horns: five Horns buy the Bell from Santa, so it never takes more than a
@@ -98,42 +98,54 @@ xm_toy02,0,0	monster	Clockwork Doll	31063,30
 xm_toy02,0,0	monster	Jack-in-the-Box	31061,25
 xm_toy02,225,215,10,10	boss_monster	Krampus	31065,1,450000,150000
 
-//===== Sleigh Drivers =======================================
-// The camps' drivers ride to Lutie in December only. Lutie's driver rides to any camp the character has opened
-// (F_CampRide in acts.txt), in any month.
+//===== Event Couriers =======================================
+// The Event Courier in every camp rides to the events' towns in any month, since their maps stay open all year: only
+// Santa Claus's quests, present and trades and the Workshop Elf wait for December. To add an event, add its town to
+// OnInit. Lutie's Courier rides back to any camp the character has opened (F_CampRide in acts.txt). The camps'
+// Couriers come as reindeer in December and as plain travelers the rest of the year; Lutie's is always a reindeer.
 
--	script	Sleigh Driver	-1,{
-	mes "[Sleigh Driver]";
-	if (strcharinfo(3) != "xm_town") {
-		mes "Ho there! Santa's in Lutie for Christmas, and the snow's thick with trouble this year. He could use a " +
-			"hand. Hop in?";
-		next;
-		if (select("Ride to Lutie:Cancel") == 2)
-			close;
-		close2;
-		warp "xm_town", 150, 128;
-		end;
+-	script	Event Courier	-1,{
+	mes "[Event Courier]";
+	if (strcharinfo(3) == "xm_town") {
+		callfunc "F_CampsOpen";
+		mes "Heading home? The reindeer know every camp you do.";
+		callfunc "F_CampRide";
 	}
-	callfunc "F_CampsOpen";
-	mes "Heading home? The reindeer know every camp you do.";
-	callfunc "F_CampRide";
+	if (gettime(DT_MONTH) == DECEMBER)
+		mes "It's Christmas in Lutie! Santa's giving out quests and presents there until the end of December. " +
+			"Where to?";
+	else
+		mes "I ride to every event's town, whatever the month. Each town's monsters stay all year, even when its " +
+			"event isn't on. Where to?";
+	for (.@i = 0; .@i < getarraysize(.Maps$); .@i++)
+		.@menu$[.@i] = "Ride to " + .Names$[.@i];
+	.@menu$[.@i] = "Cancel";
+	.@pick = select(implode(.@menu$, ":")) - 1;
+	if (.@pick == getarraysize(.Maps$))
+		close;
+	close2;
+	warp .Maps$[.@pick], .X[.@pick], .Y[.@pick];
+	end;
 
 OnInit:
+	// Each event's town and where the ride lands.
+	setarray .Names$, "Lutie (Christmas, levels 40 to 50)";
+	setarray .Maps$, "xm_town";
+	setarray .X, 150;
+	setarray .Y, 128;
 OnClock0000:
 	if (strnpcinfo(2) == "" || strnpcinfo(2) == "xm")
 		end;
-	if (gettime(DT_MONTH) == DECEMBER)
-		enablenpc strnpcinfo(0);
-	else
-		disablenpc strnpcinfo(0);
+	setnpcdisplay strnpcinfo(3), gettime(DT_MONTH) == DECEMBER ? 4_M_REINDEER : 4_M_MIDDLE1;
 	end;
 }
-a1_camp,90,126,2	duplicate(Sleigh Driver)	Sleigh Driver#a1	4_M_REINDEER
-a2_camp,356,214,2	duplicate(Sleigh Driver)	Sleigh Driver#a2	4_M_REINDEER
-a3_camp,116,94,5	duplicate(Sleigh Driver)	Sleigh Driver#a3	4_M_REINDEER
-a4_camp,191,171,0	duplicate(Sleigh Driver)	Sleigh Driver#a4	4_M_REINDEER
-a5_camp,104,114,2	duplicate(Sleigh Driver)	Sleigh Driver#a5	4_M_REINDEER
-xm_town,145,132,4	duplicate(Sleigh Driver)	Sleigh Driver#xm	4_M_REINDEER
+
+a1_camp,90,126,2	duplicate(Event Courier)	Event Courier#a1	4_M_MIDDLE1
+a2_camp,356,214,2	duplicate(Event Courier)	Event Courier#a2	4_M_MIDDLE1
+a3_camp,116,94,5	duplicate(Event Courier)	Event Courier#a3	4_M_MIDDLE1
+a4_camp,191,171,0	duplicate(Event Courier)	Event Courier#a4	4_M_MIDDLE1
+a5_camp,104,114,2	duplicate(Event Courier)	Event Courier#a5	4_M_MIDDLE1
+xm_town,145,132,4	duplicate(Event Courier)	Event Courier#xm	4_M_REINDEER
 
 //===== Lutie ================================================
 

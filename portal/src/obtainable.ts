@@ -11,10 +11,13 @@ export interface ObtainableData {
 
 export type ObtainableKind = "monsters" | "items";
 
-/** Whether players can come across a monster or an item, and the event it belongs to with whether that's running. */
+/**
+ * Whether players can come across a monster or an item, and the event it belongs to: running, or out of season but open
+ * all year (its maps and drops), or over until it comes back (what ends with it).
+ */
 export interface Seen {
   hidden: boolean;
-  event: { name: string; running: boolean } | null;
+  event: { name: string; state: "running" | "open" | "over" } | null;
 }
 
 export const SHOWN: Seen = { hidden: false, event: null };
@@ -40,8 +43,9 @@ export class Obtainable {
   seen(kind: ObtainableKind, id: number, now: number): Seen {
     const key = this.event[kind].get(id);
     const event = key ? CALENDAR[key] : undefined;
-    return { hidden: this.isHidden(kind, id),
-      event: event ? { name: event.name, running: eventState(event.month, now).running } : null };
+    const state = !event ? null : eventState(event.month, now).running ? "running"
+      : kind === "items" && event.ends.includes(id) ? "over" : "open";
+    return { hidden: this.isHidden(kind, id), event: event && state ? { name: event.name, state } : null };
   }
 }
 

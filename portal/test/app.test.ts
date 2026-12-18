@@ -53,6 +53,7 @@ const DATABASE = indexDatabase({
       description: ["MaxHP ^0000FF+100^000000", "^FFFFFF_^000000", "Card of a pink blob."], drops: [[1002, 0.1]] },
     { id: 909, name: "Jellopy", type: "Etc", weight: 1, buy: 6, description: [],
       questDrops: [[1063, 30, "Spoiled Rations"]] },
+    { id: 60018, name: "Costume Antlers", type: "Armor", weight: 0, description: [] },
     { id: 1201, name: "Knife", type: "Weapon", sub: "Dagger", slots: 3, attack: 17, weaponLevel: 1, level: 1, weight: 4,
       locations: ["Right_Hand"], refineable: true, description: ["A simple knife."] },
     { id: 61010, name: "Brawler's Club", type: "Weapon", sub: "Mace", attack: 30, weaponLevel: 1, level: 1, weight: 40,
@@ -105,9 +106,10 @@ const EVENTS: EventsData = { events: [{ key: "christmas",
   respawns: [{ map: "xm_fild01", place: "Lutie Snowfield", mob: 1002, amount: 3, minutes: [5, 5] }],
   album: { regular: [4001], boss: [909] } }], cardRanges: [[4001, 4999], [63001, 63999]] };
 
-// Nothing gives the Knife or spawns the Poring, and the Lunatic and the Poring Card come only with Christmas.
+// Nothing gives the Knife or spawns the Poring, and the Lunatic, the Poring Card and the Costume Antlers come only with
+// Christmas; the Antlers, from Santa's shop, end with it (events.ts's CALENDAR).
 const OBTAINABLE = new Obtainable({ hidden: { monsters: [1002], items: [1201] },
-  events: { christmas: { monsters: [1063], items: [4001] } } });
+  events: { christmas: { monsters: [1063], items: [4001, 60018] } } });
 // Mid-December and early March 2027, in Unix seconds.
 const DECEMBER = Date.UTC(2026, 11, 15, 12) / 1000;
 const MARCH = Date.UTC(2027, 2, 1) / 1000;
@@ -672,7 +674,7 @@ test("databaseItem_ShouldSaySearchLeavesItOut_WhenNothingGivesIt", async () => {
   assert.doesNotMatch(await (await get("/database/items/909")).text(), /search leaves it out/);
 });
 
-test("database_ShouldSayWhetherAnEntrysEventIsRunning_WhenItBelongsToAnEvent", async () => {
+test("database_ShouldSayWhetherAnEntrysEventIsRunningOrItStaysAllYear_WhenItBelongsToAnEvent", async () => {
   const december = setup(undefined, PARAGON, () => DECEMBER);
   assert.match(await (await december.get("/database/monsters/1063")).text(),
     /Lunatic <span class="pill up">Christmas event running<\/span><\/h1>/);
@@ -680,7 +682,9 @@ test("database_ShouldSayWhetherAnEntrysEventIsRunning_WhenItBelongsToAnEvent", a
     /Lunatic<\/a> <span class="pill up">Christmas event running<\/span>/);
   const march = setup(undefined, PARAGON, () => MARCH);
   assert.match(await (await march.get("/database/items/4001")).text(),
-    /Poring Card <span class="pill muted">Christmas event over<\/span><\/h1>/);
+    /Poring Card <span class="pill up">Christmas event over, still here<\/span><\/h1>/);
+  assert.match(await (await march.get("/database/items/60018")).text(),
+    /Costume Antlers <span class="pill muted">Christmas event over<\/span><\/h1>/);
   assert.doesNotMatch(await (await march.get("/database/monsters/1002")).text(), /event over/);
 });
 
@@ -2924,7 +2928,7 @@ test("events_ShouldShowSantasQuestsAndTheAccountsProgress_WhenTheEventIsRunning"
   const { get, signIn, store } = setup(undefined, undefined, () => DECEMBER);
   store.characters = [{ ...CHARACTER, accountId: 2000000 }];
   store.quests.set(150000, [{ questId: 90501, state: 1, counts: [12, 0, 0] }]);
-  store.storages.set(2000000, [{ ...STACK, itemId: 60021, amount: 2 }]);
+  store.storages.set(2000000, [{ ...STACK, itemId: 60021, amount: 2 }, { ...STACK, itemId: 60018, amount: 1 }]);
   store.accountNumberVars.set(2000000, new Map([["#XmasPresent", [20261215]], ["#AlbC", [1]]]));
   store.journals.set(2000000, { ...journalRecord([]), kills: new Map([[31064, 1]]) });
   store.respawns = [{ map: "xm_fild01", mobId: 1002, respawnAt: new Date(Date.now() + 90_000) }];
@@ -2939,16 +2943,24 @@ test("events_ShouldShowSantasQuestsAndTheAccountsProgress_WhenTheEventIsRunning"
   assert.match(body, /Poring Card<\/a> \(in your album\)/);
   assert.match(body, /Monster 31064\s+<span class="up">earned<\/span>, Monster 31065\s+<span class="muted">not yet/);
   assert.match(body, /Lutie Snowfield<\/a><\/td>[\s\S]*?2 of 3 alive, next back/);
+  assert.match(body, /<h2>Ends with the event<\/h2>[\s\S]*?0 of 1 done by Suyin\./);
+  assert.match(body, /<li class="up"><a href="\/database\/items\/60018">Costume Antlers<\/a> \(Suyin or storage has/);
+  assert.match(body, /<li>Item 60017<\/li>/);
+  assert.match(body, /Santa and the Elf leave when December ends/);
 });
 
-test("events_ShouldShowWhenTheEventStartsAndOnlyWhatLasts_WhenItIsNotRunning", async () => {
+test("events_ShouldShowWhenTheEventStartsAndWhatLastsOrEnds_WhenItIsNotRunning", async () => {
   const { get, signIn, store } = setup(undefined, undefined, () => MARCH);
   store.characters = [{ ...CHARACTER, accountId: 2000000 }];
+  store.quests.set(150000, [{ questId: 90501, state: 2, counts: [30, 0, 0] }]);
   const body = await (await get("/events", await signIn())).text();
   assert.match(body, /<span class="pill muted">Starts Dec 1<\/span>/);
   assert.match(body, /Christmas album set:/);
-  assert.doesNotMatch(body, /Santa's quests<\/h2>|Today's present|<h2>Respawns|% done/);
-  assert.doesNotMatch(body, /aria-label="Character"/);
+  assert.doesNotMatch(body, /Santa's quests<\/h2>|Today's present|% done/);
+  assert.match(body, /aria-label="Character"/);
+  assert.match(body, /<h2>Ends with the event<\/h2>[\s\S]*?1 of 1 done by Suyin \(The Stolen Presents\)\./);
+  assert.match(body, /Santa and the Elf come back next December\./);
+  assert.match(body, /<h2>Respawns<\/h2>/);
 });
 
 test("home_ShouldShowEachEventsDatesAndDaysLeftInTheRail_WhenSignedIn", async () => {

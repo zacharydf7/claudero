@@ -1,6 +1,7 @@
 """Run with: python -m unittest discover -s deploy -p "test_*.py" """
 import importlib.util
 import json
+import re
 import unittest
 from pathlib import Path
 
@@ -36,6 +37,24 @@ class ObtainableTests(unittest.TestCase):
         self.assertIn(60016, christmas['items'])      # Candy Cane, from Santa Claus only
         self.assertNotIn(1002, christmas['monsters'])
         self.assertNotIn(909, christmas['items'])
+
+    def test_calendar_should_end_only_items_santa_and_the_elf_alone_give_when_given_christmas(self):
+        # events.ts's CALENDAR lists what ends with Christmas (#179): each must be the event's own, dropped by no
+        # monster, and given by no loot, chest or present of the event's (christmas.txt's "Event loot" part).
+        events = (obtainable.SRC / 'events.ts').read_text(encoding='utf-8')
+        ends = [int(n) for found in re.findall(r'ends: \[([^\]]*)\]', events) for n in re.findall(r'\d+', found)]
+        self.assertTrue(ends)
+        dropped = {drop[0] for monster in json.loads((obtainable.SRC / 'database.json').read_text(encoding='utf-8'))
+                   ['monsters'] for drop in monster['drops']}
+        script = (obtainable.ROOT / 'npc/custom/christmas.txt').read_text(encoding='utf-8')
+        loot = script[script.index('//===== Event loot'):]
+        ranges = [range(int(a), int(b) + 1) for a, b in re.findall(r'rand\((\d+), (\d+)\)', loot)]
+        for item in ends:
+            self.assertIn(item, self.DATA['events']['christmas']['items'], item)
+            self.assertNotIn(item, dropped, item)
+            self.assertIn(str(item), script[:script.index('//===== Event loot')], item)
+            self.assertNotRegex(loot, r'\b%d\b' % item, item)
+            self.assertFalse(any(item in given for given in ranges), item)
 
     def test_written_file_should_match_the_scripts_when_called(self):
         self.assertEqual(obtainable.JSON_OUT.read_text(encoding='utf-8'), obtainable.render(),
