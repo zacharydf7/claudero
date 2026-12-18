@@ -1211,47 +1211,19 @@ Body:
   - Mob: VEN_SUN_CULTIST
     Sprite: MARDUK
   - Mob: VEN_DUNE_RAIDER
-    Sprite: JOB_ROGUE
-    Sex: Male
-    HairStyle: 4
-    HairColor: 5
-    ClothColor: 3
-    Weapon: Dagger
-    HeadTop: Bandana
+    Sprite: GERTIE
   - Mob: VEN_RAIDER_ARCHER
-    Sprite: JOB_ARCHER
-    Sex: Female
-    HairStyle: 9
-    HairColor: 5
-    ClothColor: 3
-    Weapon: Bow
-    HeadTop: Bandana
+    Sprite: SHECIL
   - Mob: VEN_DUST_WRAITH
     Sprite: WIND_GHOST
   - Mob: VEN_RAIDER_WAGON
     Sprite: 4_EP18_WAGON
   - Mob: VEN_ASHUR
-    Sprite: JOB_CRUSADER
-    Sex: Male
-    HairStyle: 12
-    HairColor: 1
-    ClothColor: 2
-    Weapon: Spear
-    HeadTop: Helm
+    Sprite: RANDEL
   - Mob: VEN_SUN_ZEALOT
-    Sprite: JOB_ACOLYTE
-    Sex: Male
-    HairStyle: 2
-    HairColor: 1
-    ClothColor: 2
+    Sprite: MAGALETA
   - Mob: VEN_RAIDER_CAPTAIN
-    Sprite: JOB_ROGUE
-    Sex: Male
-    HairStyle: 7
-    HairColor: 0
-    ClothColor: 1
-    Weapon: Damascus
-    HeadTop: Pirate_Bandana
+    Sprite: EREMES
   - Mob: VEN_DROWNED_ACOLYTE
     Sprite: SOHEE
   - Mob: VEN_LAKE_KAPPA
@@ -1261,13 +1233,7 @@ Body:
   - Mob: VEN_TEMPLE_MERMAN
     Sprite: MERMAN
   - Mob: VEN_TIDE_PRIEST
-    Sprite: JOB_PRIEST
-    Sex: Male
-    HairStyle: 4
-    HairColor: 6
-    ClothColor: 1
-    Weapon: Rod
-    HeadTop: Bandana
+    Sprite: MAGALETA
   - Mob: VEN_CORRUPT_CRYSTAL
     Sprite: CRYSTAL_4
   - Mob: VEN_BAKONAWA
@@ -1275,44 +1241,17 @@ Body:
   - Mob: VEN_BAKONAWA_WILL
     Sprite: MARC
   - Mob: VEN_FALLEN_MONK
-    Sprite: JOB_MONK
-    Sex: Male
-    HairStyle: 6
-    HairColor: 0
-    ClothColor: 3
-    Weapon: Claw
+    Sprite: CHEN
   - Mob: VEN_FALLEN_ACOLYTE
-    Sprite: JOB_ACOLYTE
-    Sex: Female
-    HairStyle: 2
-    HairColor: 0
-    ClothColor: 3
-    Weapon: Mace
+    Sprite: MAGALETA
   - Mob: VEN_SPIRIT_ORB
     Sprite: MARINE_SPHERE
   - Mob: VEN_MASTER_FIST
-    Sprite: JOB_CHAMPION
-    Sex: Male
-    HairStyle: 6
-    HairColor: 7
-    ClothColor: 3
-    Weapon: Berserk
+    Sprite: V_CHEN
   - Mob: VEN_MASTER_LITANIES
-    Sprite: JOB_HIGH_PRIEST
-    Sex: Male
-    HairStyle: 4
-    HairColor: 7
-    ClothColor: 3
-    Weapon: Golden_Mace
-    HeadTop: Biretta
+    Sprite: V_B_MAGALETA
   - Mob: VEN_MASTER_BELL
-    Sprite: JOB_PRIEST
-    Sex: Female
-    HairStyle: 3
-    HairColor: 7
-    ClothColor: 3
-    Weapon: Chain
-    HeadTop: Holy_Bonnet
+    Sprite: V_CELIA
   - Mob: VEN_ABBEY_SPIRIT
     Sprite: DARK_PRIEST
   - Mob: VEN_ABBEY_SPIRIT_FIRST
