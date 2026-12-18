@@ -341,9 +341,12 @@ to the next, so a new player always knows where to go and never has to look up a
   (npc/custom/market.txt). Its Alchemy Supplier sells what alchemists and homunculus owners need, apart from the camps'
   Tool Dealers: the herbs, priced so a brewed Yellow, White or Blue Potion costs about a third of the server's own
   potion it outheals, the bottles, Medicine Bowls and creation guides Prepare Potion takes, Stems and Poison Spores for
-  Alcohol, the Embryo and homunculus food. Red, Yellow, White and Blue Potions sell to NPCs for less than their
-  ingredients cost there, so brewing them to sell makes no zeny. Its Herb Pouch (1,500 zeny) gives each kill by its
-  user's party an 8% chance of an herb for the monster's level, for an hour.
+  Alcohol, the Geneticist's guides, the Embryo and homunculus food. Red, Yellow, White and Blue Potions sell to NPCs for
+  less than their ingredients cost there, so brewing them to sell makes no zeny. Its Herb Pouch (1,500 zeny) gives each
+  kill by its user's party an 8% chance of an herb for the monster's level, for an hour. Its Catalyst Supplier sells
+  what the classes' skills use up or need on hand that the official towns' shops sell (cannonballs, Magic Gear Fuel and
+  Mado Gear parts, Special Alloy Traps, paints, the ninja and Rebellion catalysts and more), plus the elemental points,
+  Blank Scrolls and the other catalysts nothing on our maps drops.
   Players sell their own items there through the Consignment Clerk (npc/custom/consign.txt): any class, up to 10
   listings per character, each on sale for 7 days for a fee of 2% of its price, whether the seller is online or not.
   Twelve stalls go to the sellers with something on sale, first come first served, each taking on its seller's name,

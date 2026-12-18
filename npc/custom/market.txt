@@ -235,12 +235,25 @@ market,128,96,6	duplicate(MarketStall)	Magpie#7	JOB_ROGUE
 // de Baran's alchemist shops are out of reach, that's the Embryo, for what its Seed of Life, Morning Dew of Yggdrasil
 // and Glass Tube cost there, each homunculus's food (Pet Food, Garlet, Scell and Zargon), and what Prepare Potion needs
 // besides monster drops: Empty Bottles, Empty Potion Bottles, Empty Test Tubes, Medicine Bowls and the nine creation
-// guides (#140), plus Stems and Poison Spores, so Alcohol needs no farming. It also sells the herbs, priced so a brewed
-// Yellow, White or Blue Potion costs about a third of the server's own Medium Health, Large Health or Large Mana Potion
-// it outheals; Red Herbs keep their own price, which already makes a Red Potion cheaper than a Health Potion. Those
-// four potions sell to NPCs for less than their ingredients cost here (db/import/item_db.yml), so brewing them to sell
-// makes no zeny. The Herb Pouch (item 60273) makes monsters drop herbs for an hour (F_HerbKill below).
-market,150,95,2	shop	Alchemy Supplier#mk	4_F_ALCHE_A,507:-1,508:150,509:350,510:800,511:-1,60273:-1,713:-1,1093:-1,1092:-1,7134:-1,7144:-1,7127:-1,7128:-1,7129:-1,7130:-1,7131:-1,7132:-1,7133:-1,7434:-1,7142:85000,537:-1,910:-1,911:-1,912:-1,905:-1,7033:-1
+// guides (#140), plus Stems and Poison Spores, so Alcohol needs no farming, and what the Geneticist's crafting skills
+// need that Al de Baran sold: the Craft Book Merchant's five books for live skills at its 100,000 zeny (the bomb
+// guidebooks are left out, as Make Bomb is gone), and the Material Seller's Melange Pot, cookware, Fine Noodles, Cool
+// Gravy and Throwing Bottles. It also sells the herbs, priced so a brewed Yellow, White or Blue Potion costs about a
+// third of the server's own Medium Health, Large Health or Large Mana Potion it outheals; Red Herbs keep their own
+// price, which already makes a Red Potion cheaper than a Health Potion. Those four potions sell to NPCs for less than
+// their ingredients cost here (db/import/item_db.yml), so brewing them to sell makes no zeny. The Herb Pouch (item
+// 60273) makes monsters drop herbs for an hour (F_HerbKill below).
+market,150,95,2	shop	Alchemy Supplier#mk	4_F_ALCHE_A,507:-1,508:150,509:350,510:800,511:-1,60273:-1,713:-1,1093:-1,1092:-1,7134:-1,7144:-1,7127:-1,7128:-1,7129:-1,7130:-1,7131:-1,7132:-1,7133:-1,7434:-1,7142:85000,537:-1,910:-1,911:-1,912:-1,905:-1,7033:-1,6284:100000,6285:100000,11022:100000,11023:100000,11024:100000,6248:-1,6250:-1,6251:-1,6255:-1,6261:-1,6262:-1,6297:-1
+
+// The Catalyst Supplier sells what the classes' skills use up or need on hand that the official towns' shops sell, as
+// those towns are out of reach: the Black Marketeer's cannonballs, Magic Gear Fuel, Mado ammunition, repair items and
+// Mado Gear parts, the Trap Specialist's Special Alloy Traps, the Part-Timer's paints, Harive's Regrettable Tears and
+// Protect Neck Candy, the ninja shops' stones, amulets, Makibishi and Explosive Kunai, and the Rebellion's Slug
+// Bullets, Full Metal Jackets, Grenade Launchers and Dragon Tail Missiles. The Pile Bunker, which Pile Bunker needs
+// equipped, came from a quest; it's sold here too. It also sells what no shop did but nothing drops: the Shadow
+// Chaser's brushes, Mini Furnaces, the four elemental points, Blank Scrolls for the Sage's Elemental Converters, the
+// Buying Store's permit, Wolf Flutes and Catnip Fruit.
+market,150,99,2	shop	Catalyst Supplier#mk	4_M_DWARF,1549:-1,18000:-1,18001:-1,18002:-1,18003:-1,18004:-1,6146:-1,6145:-1,6147:-1,6186:-1,12392:-1,12393:-1,12394:-1,2807:-1,2139:-1,2800:-1,2801:-1,2802:-1,2803:-1,2804:-1,2805:-1,2806:-1,2808:-1,612:-1,7940:-1,12341:-1,6123:-1,6120:-1,6121:-1,6122:-1,6144:-1,11513:-1,7521:-1,7522:-1,7523:-1,7524:-1,6512:-1,6513:-1,6514:-1,6515:-1,6493:-1,13294:-1,25187:-1,7663:-1,7664:-1,7665:-1,6360:-1,6361:-1,6362:-1,6363:-1,7433:-1,6377:-1,6124:-1,11602:-1
 
 // F_HerbKill <monster>, <x>, <y>, <elite>, <account ids>, <count>, <level>: the kill hook (killhook.txt) for the Herb
 // Pouch. Each of the killer's party on the map with a pouch in use has an 8% chance of an herb for the monster's level:
