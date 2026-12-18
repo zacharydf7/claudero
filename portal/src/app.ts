@@ -472,9 +472,9 @@ export function createApp(options: AppOptions): Hono<Env> {
     .filter((id) => journal.bestiary.monsters.some((m) => m.id === id));
 
   // The Journal's tabs, each narrowed to one act if `act` names one of its filters: 0 is the bestiary's monsters
-  // outside the acts or the album's Christmas set, 6 to 8 the Map Stars of Lutie, Emberfall and the Glassfall. `show`
-  // picks which Map Stars maps show, and in what order, and `area` one area of the act for the Bestiary, or one group
-  // of the monsters outside the acts.
+  // outside the acts or the album's Christmas set, 6 to 9 the Map Stars of Lutie, Emberfall, the Glassfall and the
+  // Tidefall. `show` picks which Map Stars maps show, and in what order, and `area` one area of the act for the
+  // Bestiary, or one group of the monsters outside the acts.
   // `card` (by default the address's) is the album card the binder opens on (#137). A refused album request shows the
   // Album tab with its `error`.
   const showJournal = async (c: Context<Env>, error: string | null = null,

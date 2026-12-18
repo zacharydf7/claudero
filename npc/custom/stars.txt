@@ -36,7 +36,8 @@ OnInit:
 	for (.@i = 0; .@i < getarraysize($@StarMaps$); .@i++)
 		setd "$@StarAt_" + $@StarMaps$[.@i], .@i + 1;
 	setarray $@StarStar$, "Hunter", "Elite Slayer", "Explorer", "Bestiary", "Conqueror";
-	setarray $@StarRegionName$[1], "Act 1", "Act 2", "Act 3", "Act 4", "Act 5", "Lutie", "Emberfall", "Glassfall";
+	setarray $@StarRegionName$[1], "Act 1", "Act 2", "Act 3", "Act 4", "Act 5", "Lutie", "Emberfall", "Glassfall",
+		"Tidefall";
 	$@StarElites = 10;		// elite kills for the Elite Slayer star
 	$@StarBestiary = 50;	// bestiary kills of each monster for the Bestiary star
 	$@StarPaid = 1 << 5;	// in #StarGot_<map>, past the stars' bits: the map's mastery has paid out

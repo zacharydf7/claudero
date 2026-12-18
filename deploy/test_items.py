@@ -99,6 +99,16 @@ class ItemDbTests(unittest.TestCase):
                 unread.add('%s.%s' % (parent, key))
         self.assertEqual(unread, set())
 
+    def test_import_item_db_should_give_each_aegis_name_one_id_when_given_every_item_db(self):
+        # The server skips an item whose AegisName another id already has, and its drops then give that other item.
+        owners, clashes = {}, set()
+        for name in ('re/item_db_equip', 're/item_db_etc', 're/item_db_usable', 'import/item_db'):
+            text = (self.ROOT / 'db' / (name + '.yml')).read_text(encoding='utf-8')
+            for item, aegis in re.findall(r'^  - Id: (\d+)\n    AegisName: (\S+)$', text, re.M):
+                if owners.setdefault(aegis.lower(), item) != item:
+                    clashes.add('%s (%s, %s)' % (aegis, owners[aegis.lower()], item))
+        self.assertEqual(clashes, set())
+
 
 if __name__ == '__main__':
     unittest.main()

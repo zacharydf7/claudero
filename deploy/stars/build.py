@@ -45,10 +45,10 @@ PLACED = re.compile(r'^([\w@-]+),(\d+),(\d+)(?:,\d+)?\t(?:script|warp|warp2|dupl
 # Lutie's maps (npc/custom/christmas.txt), with where its warps from town land as each map's starting point.
 EVENT_MAPS = [('xm_fild01', 'Lutie Snowfield', (80, 248)), ('xm_toy01', 'Toy Factory F1', (205, 16)),
               ('xm_toy02', 'Toy Factory F2', (131, 130))]
-# The regions of the act areas that a quest unlocks ($@A<act>Unlock), by act: Emberfall's and the Glassfall's after
-# Act 5, so that mastering an act doesn't wait on them. They're stars.txt's last region names.
-UNLOCKED_REGIONS = {1: 7, 2: 8}
-FIELDS = ('fild', 'shore', 'isle', 'ember', 'glass')         # every other area is a dungeon floor, with two chests
+# The regions of the act areas that a quest unlocks ($@A<act>Unlock), by act: Emberfall's, the Glassfall's and the
+# Tidefall's after Act 5, so that mastering an act doesn't wait on them. They're stars.txt's last region names.
+UNLOCKED_REGIONS = {1: 7, 2: 8, 3: 9}
+FIELDS = ('fild', 'shore', 'isle', 'ember', 'glass', 'tide')  # every other area is a dungeon floor, with two chests
 # Bosses that a quest script spawns rather than a spawn line, by map.
 SCRIPT_BOSSES = {'a2_fild04': [31005]}                 # Old Sawtooth (act2_quests.txt)
 SPOTS = (4, 3)            # hiding spots for a map's first and second chest

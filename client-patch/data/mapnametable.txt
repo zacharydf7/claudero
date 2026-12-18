@@ -1736,4 +1736,6 @@ a1_ember03.rsw#Forgefall Crater#
 a2_glass01.rsw#Glassrain Flats#
 a2_glass02.rsw#Glasstorm Wastes#
 a2_sealed.rsw#The Sealed Tomb#
+a3_tide01.rsw#Rotmire Mangrove#
+a3_tide02.rsw#Stormtide Coast#
 // --- End of custom maps ---

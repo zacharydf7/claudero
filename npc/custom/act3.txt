@@ -7,6 +7,11 @@
 //= Drowned Temple F1 and F2 > Tyrant's Throne, with side ways: the Rootdeep under Vinehaven, the Webwood and the Spider
 //= Grotto west of the Deep Jungle (the grotto's far mouth comes out on the coast), Smugglers' Cove off the coast, and
 //= the coast's east road to the camp's southwest gate, which opens once the account has reached the coast.
+//=
+//= The Tidefall, for third classes who have beaten Act 5 (the Valkyrie Queen, quest 90404, #191): when the Queen
+//= fell, the Drowned Tyrant's sea came back. The Rotmire Mangrove and the Stormtide Coast are the Deep Jungle, rotted
+//= into a mangrove, and the Wreckers' Coast, flooded, with creatures of the swamp and the sea. A tidal portal near the
+//= Deep Jungle's road from Strangler's Path leads in.
 //============================================================
 
 a3_camp	mapflag	town
@@ -26,6 +31,8 @@ a3_isle	mapflag	loadevent
 a3_dun01	mapflag	loadevent
 a3_dun02	mapflag	loadevent
 a3_dun03	mapflag	loadevent
+a3_tide01	mapflag	loadevent
+a3_tide02	mapflag	loadevent
 
 //===== Warps ================================================
 // As in the other acts, each warp sits where the original map's own warp was, and exits whose original neighbors
@@ -124,6 +131,24 @@ a3_dun03,100,196,0	warp	a3_dun03_dun02	1,1,a3_dun02,215,75
 }
 a3_fild05,38,312,4	duplicate(Ferryman)	Ferryman#a3coast	4_M_SEAMAN
 a3_isle,160,36,4	duplicate(Ferryman)	Ferryman#a3isle	4_M_SEAMAN
+
+// The Tidefall: the portal near the Deep Jungle's north road and the way back stand on the same spot of the two
+// copies of the map, as the Glassfall's do. Only characters who have beaten the Valkyrie Queen get through
+// (F_ActLocked in acts.txt). The mangrove's east road, where the Deep Jungle's leads to the Overgrown Ruins, comes out
+// on the Stormtide Coast where the Wreckers' Coast's north road comes in; the copies' other exits stay closed.
+a3_fild02,210,362,0	script	Tidal Portal	WARPNPC,1,1,{
+OnTouch:
+	if (callfunc("F_ActLocked", 3, inarray($@A3Maps$, "a3_tide01"))) {
+		dispbottom "Cold seawater spills out of the air here, from a sea that isn't there. Only those who have " +
+			"stood at the top of the world could walk into that.";
+		end;
+	}
+	warp "a3_tide01", 210, 358;
+	end;
+}
+a3_tide01,210,362,0	warp	a3_tide01_fild02	1,1,a3_fild02,210,358
+a3_tide01,373,148,0	warp	a3_tide01_tide02	1,1,a3_tide02,74,363
+a3_tide02,77,366,0	warp	a3_tide02_tide01	1,1,a3_tide01,370,148
 
 //===== Spawns ===============================================
 // The act's own monsters and bosses are in db/import/mob_db.yml. Chief Ironhide also comes out for a player on his
@@ -295,6 +320,25 @@ a3_dun03,0,0	monster	Knight of the Deep	31338,4
 a3_dun03,0,0	monster	Tide Elemental	31339,4
 a3_dun03,99,93,20,20	boss_monster	Drowned Tyrant	31021,1,300000,150000
 
+// The Rotmire Mangrove (125-129): the Deep Jungle rotted under the returning sea (db/import/mob_db.yml). Everything
+// in the Tidefall attacks on sight, and its maps are crowded. Mire Nepenthes spit poison and silence from range;
+// Bogback Toads strike with water and stun; Rotscale Nagas bite through armor with poison; Mangrove Lice come to their
+// own kind's aid, bite through armor and curse; and Bog Wraiths cast Cold Bolt and Frost Diver.
+a3_tide01,0,0	monster	Mire Nepenthes	31526,30
+a3_tide01,0,0	monster	Bogback Toad	31527,45
+a3_tide01,0,0	monster	Rotscale Naga	31528,30
+a3_tide01,0,0	monster	Mangrove Louse	31529,38
+a3_tide01,0,0	monster	Bog Wraith	31530,23
+
+// The Stormtide Coast (130-134): the sea's creatures, come ashore. Tideborn Kaphas hunt in packs and strike through
+// armor; Brine Sirens cast Cold Bolt and put players to sleep from range; Reef Swordfish land critical blows; Drowned
+// Bowmen shoot Double Strafe and Arrow Shower; and Coralback Crabs, shelled hard, strike with water and stun.
+a3_tide02,0,0	monster	Tideborn Kapha	31531,40
+a3_tide02,0,0	monster	Brine Siren	31532,23
+a3_tide02,0,0	monster	Reef Swordfish	31533,30
+a3_tide02,0,0	monster	Drowned Bowman	31534,30
+a3_tide02,0,0	monster	Coralback Crab	31535,38
+
 //===== Areas ================================================
 // Act 3's areas and waypoints, for the area banners and waypoints in acts.txt.
 
@@ -303,16 +347,19 @@ a3_dun03,99,93,20,20	boss_monster	Drowned Tyrant	31021,1,300000,150000
 
 OnInit:
 	setarray $@A3Maps$, "a3_camp", "a3_fild01", "a3_root01", "a3_root02", "a3_fild02", "a3_fild03", "a3_nest",
-		"a3_fild04", "a3_fild05", "a3_cove", "a3_isle", "a3_dun01", "a3_dun02", "a3_dun03";
+		"a3_fild04", "a3_fild05", "a3_cove", "a3_isle", "a3_dun01", "a3_dun02", "a3_dun03", "a3_tide01", "a3_tide02";
 	setarray $@A3Names$, "Vinehaven", "Strangler's Path", "The Rootdeep F1", "The Rootdeep F2", "Deep Jungle",
 		"Webwood", "Spider Grotto", "Overgrown Ruins", "Wreckers' Coast", "Smugglers' Cove", "Drowned Isle",
-		"Drowned Temple F1", "Drowned Temple F2", "Tyrant's Throne";
-	setarray $@A3MinLevel, 0, 57, 58, 60, 59, 61, 63, 64, 63, 66, 67, 68, 69, 70;
-	setarray $@A3MaxLevel, 0, 60, 62, 64, 63, 64, 66, 68, 67, 69, 70, 71, 72, 72;
+		"Drowned Temple F1", "Drowned Temple F2", "Tyrant's Throne", "Rotmire Mangrove", "Stormtide Coast";
+	setarray $@A3MinLevel, 0, 57, 58, 60, 59, 61, 63, 64, 63, 66, 67, 68, 69, 70, 125, 130;
+	setarray $@A3MaxLevel, 0, 60, 62, 64, 63, 64, 66, 68, 67, 69, 70, 71, 72, 72, 129, 134;
+	// The quest a character must have finished to travel to an area, 0 for none (F_ActLocked in acts.txt): the
+	// Tidefall opens with the Valkyrie Queen's.
+	setarray $@A3Unlock[14], 90404, 90404;
 	setarray $@A3WaypointMaps$, "a3_camp", "a3_fild01", "a3_root01", "a3_root02", "a3_fild02", "a3_fild03", "a3_nest",
-		"a3_fild04", "a3_fild05", "a3_cove", "a3_isle", "a3_dun01", "a3_dun02", "a3_dun03";
-	setarray $@A3WaypointX, 132, 215, 42, 52, 190, 366, 254, 36, 74, 281, 157, 148, 132, 100;
-	setarray $@A3WaypointY, 83, 336, 30, 22, 371, 277, 244, 145, 363, 56, 39, 264, 189, 192;
+		"a3_fild04", "a3_fild05", "a3_cove", "a3_isle", "a3_dun01", "a3_dun02", "a3_dun03", "a3_tide01", "a3_tide02";
+	setarray $@A3WaypointX, 132, 215, 42, 52, 190, 366, 254, 36, 74, 281, 157, 148, 132, 100, 210, 74;
+	setarray $@A3WaypointY, 83, 336, 30, 22, 371, 277, 244, 145, 363, 56, 39, 264, 189, 192, 358, 363;
 	end;
 }
 
@@ -332,6 +379,8 @@ a3_isle,159,42,4	duplicate(Waypoint)	Waypoint#210	1_JOURNEY_STONE_F,3,3
 a3_dun01,150,261,4	duplicate(Waypoint)	Waypoint#211	1_JOURNEY_STONE_D,3,3
 a3_dun02,136,186,4	duplicate(Waypoint)	Waypoint#212	1_JOURNEY_STONE_D,3,3
 a3_dun03,104,189,4	duplicate(Waypoint)	Waypoint#213	1_JOURNEY_STONE_D,3,3
+a3_tide01,214,358,4	duplicate(Waypoint)	Waypoint#214	1_JOURNEY_STONE_F,3,3
+a3_tide02,77,361,4	duplicate(Waypoint)	Waypoint#215	1_JOURNEY_STONE_F,3,3
 
 //===== Vinehaven ============================================
 // Every service Hunter's Rest has (starter_camp.txt and the files it names), in small groups near the south gate: the

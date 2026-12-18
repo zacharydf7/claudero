@@ -412,6 +412,16 @@ function	script	F_StarData	{
 	$@StarChests[65] = 2;
 	setarray $@StarSpotX[520], 138, 197, 8, 28; setarray $@StarSpotY[520], 108, 223, 179, 63; $@StarSpots[130] = 4;
 	setarray $@StarSpotX[524], 68, 95, 111; setarray $@StarSpotY[524], 140, 77, 163; $@StarSpots[131] = 3;
+	$@StarMaps$[66] = "a3_tide01"; $@StarNames$[66] = "Rotmire Mangrove";
+	$@StarRegion[66] = 9; $@StarHunt[66] = 500; $@StarTier[66] = 3;
+	$@StarMobs$[66] = " 31526 31527 31528 31529 31530 ";
+	$@StarChests[66] = 1;
+	setarray $@StarSpotX[528], 38, 313, 88, 186; setarray $@StarSpotY[528], 275, 63, 63, 196; $@StarSpots[132] = 4;
+	$@StarMaps$[67] = "a3_tide02"; $@StarNames$[67] = "Stormtide Coast";
+	$@StarRegion[67] = 9; $@StarHunt[67] = 500; $@StarTier[67] = 3;
+	$@StarMobs$[67] = " 31531 31532 31533 31534 31535 ";
+	$@StarChests[67] = 1;
+	setarray $@StarSpotX[536], 343, 116, 174, 62; setarray $@StarSpotY[536], 234, 63, 347, 224; $@StarSpots[134] = 4;
 	return;
 }
 
@@ -521,3 +531,5 @@ a2_glass01,342,238,0	duplicate(StarChest)	Treasure Chest#a2_glass01_0	1324,8,8
 a2_glass02,265,343,0	duplicate(StarChest)	Treasure Chest#a2_glass02_0	1324,8,8
 a2_sealed,138,108,0	duplicate(StarChest)	Treasure Chest#a2_sealed_0	1324,8,8
 a2_sealed,68,140,0	duplicate(StarChest)	Treasure Chest#a2_sealed_1	1324,8,8
+a3_tide01,38,275,0	duplicate(StarChest)	Treasure Chest#a3_tide01_0	1324,8,8
+a3_tide02,343,234,0	duplicate(StarChest)	Treasure Chest#a3_tide02_0	1324,8,8

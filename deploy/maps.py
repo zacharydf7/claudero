@@ -9,7 +9,8 @@ CLONES; it rewrites, from db/map_cache.dat and the client tables in client-patch
 A copy that has its own client-patch/data/<map>.rsw uses that file instead of pointing at the original's.
 a1_fild04.rsw is pay_fild07.rsw with darker, blue-green diffuse and ambient light, and a1_ember01.rsw and
 a1_ember02.rsw are pay_fild08.rsw and pay_fild01.rsw with ember-red light. a2_glass01.rsw is rockrdg1.rsw with
-white-gold glare, and a2_glass02.rsw is ve_fild01.rsw with cold blue storm light.
+white-gold glare, and a2_glass02.rsw is ve_fild01.rsw with cold blue storm light. a3_tide01.rsw is um_fild02.rsw
+with murky green-brown light, and a3_tide02.rsw is cmd_fild01.rsw with gray-teal storm light.
 """
 import struct
 from pathlib import Path
@@ -238,6 +239,12 @@ CLONES += [
     ("a2_glass01", "rockrdg1", "Glassrain Flats", None),
     ("a2_glass02", "ve_fild01", "Glasstorm Wastes", None),
     ("a2_sealed", "moc_prydn1", "The Sealed Tomb", 22),
+]
+# Tidefall (npc/custom/act3.txt, #191): the Deep Jungle and the Wreckers' Coast where the Drowned Tyrant's sea came
+# back, for third classes, with the originals' music for now.
+CLONES += [
+    ("a3_tide01", "um_fild02", "Rotmire Mangrove", None),
+    ("a3_tide02", "cmd_fild01", "Stormtide Coast", None),
 ]
 
 BEGIN = "// --- Custom maps, written by deploy/maps.py ---"

@@ -920,6 +920,21 @@ The Glassfall, Act 2's areas for third classes (#191), has cards a step above Em
 | Obsidian Sentinel | The Sealed Tomb | Shield | DEF +10; Damage taken from Earth attacks -15%; Max HP +6%; Resistance to Stun +50% |
 | The Sealed King (chase) | The Sealed Tomb | Garment | Damage taken from Undead and Dark attacks -20%; Max HP +10%; ATK +4%; MATK +4% |
 
+The Tidefall, Act 3's areas for third classes (#191), has cards a step above the Glassfall's:
+
+| Card | Map | Slot | Bonuses |
+|---|---|---|---|
+| Mire Nepenthes | Rotmire Mangrove | Garment | Damage taken from Poison attacks -20%; Max HP +3%; MDEF +5 |
+| Bogback Toad | Rotmire Mangrove | Armor | Max HP +8%; Damage taken from Water attacks -15%; VIT +3 |
+| Rotscale Naga | Rotmire Mangrove | Weapon | ATK +25; Damage against Water monsters +10% |
+| Mangrove Louse | Rotmire Mangrove | Footgear | AGI +4; Max HP +6%; Damage taken from Earth attacks -10% |
+| Bog Wraith | Rotmire Mangrove | Headgear | INT +3; Water magic damage +15%; Cast time -6% |
+| Tideborn Kapha | Stormtide Coast | Shield | DEF +5; Damage taken from Water attacks -12%; Max HP +5% |
+| Brine Siren | Stormtide Coast | Accessory | INT +3; MATK +5%; Resistance to Sleep +50% |
+| Reef Swordfish | Stormtide Coast | Weapon | ATK +20; Critical damage +10% |
+| Drowned Bowman | Stormtide Coast | Accessory | DEX +3; Ranged physical damage +10%; ASPD +5% |
+| Coralback Crab | Stormtide Coast | Armor | Max HP +8%; DEF +15; Damage taken from Water attacks -10% |
+
 The endgame's guardians (ENDGAME.md) drop cards of their own, a step above the act bosses' cards:
 
 | Card | Source | Slot | Bonuses |
@@ -977,6 +992,8 @@ cards and the bonus.
 | Glassfused | Glassrain Flats | Glassfire Salamander, Shardaxe Kobold, Prism Moth | Max HP +6%, damage taken from Earth attacks -10%, damage against Formless monsters +10% |
 | Stormglass | Glasstorm Wastes | Shardmane Wolf, Tempest Eye, Whirling Shard | Max HP +5%, damage taken from Wind attacks -10%, FLEE +10 |
 | Sealed | The Sealed Tomb | Woken Legionnaire, Glass-Bound Mummy, Obsidian Sentinel | Max HP +6%, damage taken from Undead monsters -10%, damage against Undead monsters +10% |
+| Rotmire | Rotmire Mangrove | Mire Nepenthes, Bogback Toad, Rotscale Naga | Max HP +6%, damage taken from Poison attacks -10%, damage against Brute monsters +10% |
+| Stormtide | Stormtide Coast | Tideborn Kapha, Brine Siren, Reef Swordfish | Max HP +5%, damage taken from Water attacks -10%, damage against Fish monsters +10% |
 
 ## Next
 

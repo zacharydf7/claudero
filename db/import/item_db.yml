@@ -3351,6 +3351,46 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
+  - Id: 60415
+    AegisName: Rotmire_Peat
+    Name: Rotmire Peat
+    Type: Etc
+    Buy: 1000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60416
+    AegisName: Bog_Venom
+    Name: Bog Venom
+    Type: Etc
+    Buy: 1000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60417
+    AegisName: Stormtide_Pearl
+    Name: Stormtide Pearl
+    Type: Etc
+    Buy: 1000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60418
+    AegisName: Stormkelp
+    Name: Stormkelp
+    Type: Etc
+    Buy: 1000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60419
+    AegisName: Tidestone
+    Name: Tidestone
+    Type: Etc
+    Buy: 1000
+    Weight: 10
+    Flags:
+      BuyingStore: true
   # The Hatter's costumes (npc/custom/hatter.txt): each shows one hat's look over the wearer's real headgear,
   # and the Hatter makes it from a plain copy of that hat.
   - Id: 60137
@@ -10339,6 +10379,146 @@ Body:
       bonus bMaxHPrate,10;
       bonus bAtkRate,4;
       bonus bMatkRate,4;
+  - Id: 63209
+    AegisName: Mire_Nepenthes_Card
+    Name: Mire Nepenthes Card
+    Type: Card
+    Buy: 23600
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubEle,Ele_Poison,20;
+      bonus bMaxHPrate,3;
+      bonus bMdef,5;
+  - Id: 63210
+    AegisName: Bogback_Toad_Card
+    Name: Bogback Toad Card
+    Type: Card
+    Buy: 23800
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,8;
+      bonus2 bSubEle,Ele_Water,15;
+      bonus bVit,3;
+  - Id: 63211
+    AegisName: Rotscale_Naga_Card
+    Name: Rotscale Naga Card
+    Type: Card
+    Buy: 24000
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bBaseAtk,25;
+      bonus2 bAddEle,Ele_Water,10;
+  - Id: 63212
+    AegisName: Mangrove_Louse_Card
+    Name: Mangrove Louse Card
+    Type: Card
+    Buy: 24200
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAgi,4;
+      bonus bMaxHPrate,6;
+      bonus2 bSubEle,Ele_Earth,10;
+  - Id: 63213
+    AegisName: Bog_Wraith_Card
+    Name: Bog Wraith Card
+    Type: Card
+    Buy: 24400
+    Weight: 10
+    Locations:
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bInt,3;
+      bonus2 bMagicAtkEle,Ele_Water,15;
+      bonus bCastrate,-6;
+  - Id: 63214
+    AegisName: Tideborn_Kapha_Card
+    Name: Tideborn Kapha Card
+    Type: Card
+    Buy: 24600
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bDef,5;
+      bonus2 bSubEle,Ele_Water,12;
+      bonus bMaxHPrate,5;
+  - Id: 63215
+    AegisName: Brine_Siren_Card
+    Name: Brine Siren Card
+    Type: Card
+    Buy: 24800
+    Weight: 10
+    Locations:
+      Left_Accessory: true
+      Right_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bInt,3;
+      bonus bMatkRate,5;
+      bonus2 bResEff,Eff_Sleep,5000;
+  - Id: 63216
+    AegisName: Reef_Swordfish_Card
+    Name: Reef Swordfish Card
+    Type: Card
+    Buy: 25000
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bBaseAtk,20;
+      bonus bCritAtkRate,10;
+  - Id: 63217
+    AegisName: Drowned_Bowman_Card
+    Name: Drowned Bowman Card
+    Type: Card
+    Buy: 25200
+    Weight: 10
+    Locations:
+      Left_Accessory: true
+      Right_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bDex,3;
+      bonus bLongAtkRate,10;
+      bonus bAspdRate,5;
+  - Id: 63218
+    AegisName: Coralback_Crab_Card
+    Name: Coralback Crab Card
+    Type: Card
+    Buy: 25400
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,8;
+      bonus bDef,15;
+      bonus2 bSubEle,Ele_Water,10;
   # Uniques: fixed powers on an existing base, with its stats and sprite. They use IDs 61000-61999 (crafting.txt
   # refuses that range), drop unidentified from npc/custom/loot.txt with a server announcement, and show a red pillar.
   # Client names, sprites and descriptions are in client-patch/SystemEN/itemInfo_C.lua.
@@ -81742,6 +81922,166 @@ Body:
       bonus bMaxHPrate,12;
       bonus bAtkRate,5;
       bonus bMatkRate,5;
+  - Id: 73209
+    AegisName: Foil_Mire_Nepenthes_Card
+    Name: Foil Mire Nepenthes Card
+    Original: Mire_Nepenthes_Card
+    Type: Card
+    Buy: 23600
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Poison,24;
+      bonus bMaxHPrate,4;
+      bonus bMdef,6;
+  - Id: 73210
+    AegisName: Foil_Bogback_Toad_Card
+    Name: Foil Bogback Toad Card
+    Original: Bogback_Toad_Card
+    Type: Card
+    Buy: 23800
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHPrate,9;
+      bonus2 bSubEle,Ele_Water,18;
+      bonus bVit,4;
+  - Id: 73211
+    AegisName: Foil_Rotscale_Naga_Card
+    Name: Foil Rotscale Naga Card
+    Original: Rotscale_Naga_Card
+    Type: Card
+    Buy: 24000
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bBaseAtk,30;
+      bonus2 bAddEle,Ele_Water,12;
+  - Id: 73212
+    AegisName: Foil_Mangrove_Louse_Card
+    Name: Foil Mangrove Louse Card
+    Original: Mangrove_Louse_Card
+    Type: Card
+    Buy: 24200
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAgi,5;
+      bonus bMaxHPrate,7;
+      bonus2 bSubEle,Ele_Earth,12;
+  - Id: 73213
+    AegisName: Foil_Bog_Wraith_Card
+    Name: Foil Bog Wraith Card
+    Original: Bog_Wraith_Card
+    Type: Card
+    Buy: 24400
+    Weight: 10
+    Locations:
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bInt,4;
+      bonus2 bMagicAtkEle,Ele_Water,18;
+      bonus bCastrate,-7;
+  - Id: 73214
+    AegisName: Foil_Tideborn_Kapha_Card
+    Name: Foil Tideborn Kapha Card
+    Original: Tideborn_Kapha_Card
+    Type: Card
+    Buy: 24600
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bDef,6;
+      bonus2 bSubEle,Ele_Water,14;
+      bonus bMaxHPrate,6;
+  - Id: 73215
+    AegisName: Foil_Brine_Siren_Card
+    Name: Foil Brine Siren Card
+    Original: Brine_Siren_Card
+    Type: Card
+    Buy: 24800
+    Weight: 10
+    Locations:
+      Left_Accessory: true
+      Right_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bInt,4;
+      bonus bMatkRate,6;
+      bonus2 bResEff,Eff_Sleep,6000;
+  - Id: 73216
+    AegisName: Foil_Reef_Swordfish_Card
+    Name: Foil Reef Swordfish Card
+    Original: Reef_Swordfish_Card
+    Type: Card
+    Buy: 25000
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bBaseAtk,24;
+      bonus bCritAtkRate,12;
+  - Id: 73217
+    AegisName: Foil_Drowned_Bowman_Card
+    Name: Foil Drowned Bowman Card
+    Original: Drowned_Bowman_Card
+    Type: Card
+    Buy: 25200
+    Weight: 10
+    Locations:
+      Left_Accessory: true
+      Right_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bDex,4;
+      bonus bLongAtkRate,12;
+      bonus bAspdRate,6;
+  - Id: 73218
+    AegisName: Foil_Coralback_Crab_Card
+    Name: Foil Coralback Crab Card
+    Original: Coralback_Crab_Card
+    Type: Card
+    Buy: 25400
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHPrate,9;
+      bonus bDef,18;
+      bonus2 bSubEle,Ele_Water,12;
   - Id: 73786
     AegisName: Foil_Withered_Willow_Card
     Name: Foil Withered Willow Card
@@ -95656,6 +95996,166 @@ Body:
       bonus2 bSubEle,Ele_Earth,21;
       bonus bMaxHPrate,8;
       bonus2 bResEff,Eff_Stun,7000;
+  - Id: 83209
+    AegisName: Elite_Mire_Nepenthes_Card
+    Name: Elite Mire Nepenthes Card
+    Original: Mire_Nepenthes_Card
+    Type: Card
+    Buy: 23600
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Poison,28;
+      bonus bMaxHPrate,5;
+      bonus bMdef,7;
+  - Id: 83210
+    AegisName: Elite_Bogback_Toad_Card
+    Name: Elite Bogback Toad Card
+    Original: Bogback_Toad_Card
+    Type: Card
+    Buy: 23800
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,11;
+      bonus2 bSubEle,Ele_Water,21;
+      bonus bVit,5;
+  - Id: 83211
+    AegisName: Elite_Rotscale_Naga_Card
+    Name: Elite Rotscale Naga Card
+    Original: Rotscale_Naga_Card
+    Type: Card
+    Buy: 24000
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bBaseAtk,35;
+      bonus2 bAddEle,Ele_Water,14;
+  - Id: 83212
+    AegisName: Elite_Mangrove_Louse_Card
+    Name: Elite Mangrove Louse Card
+    Original: Mangrove_Louse_Card
+    Type: Card
+    Buy: 24200
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,6;
+      bonus bMaxHPrate,8;
+      bonus2 bSubEle,Ele_Earth,14;
+  - Id: 83213
+    AegisName: Elite_Bog_Wraith_Card
+    Name: Elite Bog Wraith Card
+    Original: Bog_Wraith_Card
+    Type: Card
+    Buy: 24400
+    Weight: 10
+    Locations:
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,5;
+      bonus2 bMagicAtkEle,Ele_Water,21;
+      bonus bCastrate,-8;
+  - Id: 83214
+    AegisName: Elite_Tideborn_Kapha_Card
+    Name: Elite Tideborn Kapha Card
+    Original: Tideborn_Kapha_Card
+    Type: Card
+    Buy: 24600
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDef,7;
+      bonus2 bSubEle,Ele_Water,16;
+      bonus bMaxHPrate,7;
+  - Id: 83215
+    AegisName: Elite_Brine_Siren_Card
+    Name: Elite Brine Siren Card
+    Original: Brine_Siren_Card
+    Type: Card
+    Buy: 24800
+    Weight: 10
+    Locations:
+      Left_Accessory: true
+      Right_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,5;
+      bonus bMatkRate,7;
+      bonus2 bResEff,Eff_Sleep,7000;
+  - Id: 83216
+    AegisName: Elite_Reef_Swordfish_Card
+    Name: Elite Reef Swordfish Card
+    Original: Reef_Swordfish_Card
+    Type: Card
+    Buy: 25000
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bBaseAtk,28;
+      bonus bCritAtkRate,14;
+  - Id: 83217
+    AegisName: Elite_Drowned_Bowman_Card
+    Name: Elite Drowned Bowman Card
+    Original: Drowned_Bowman_Card
+    Type: Card
+    Buy: 25200
+    Weight: 10
+    Locations:
+      Left_Accessory: true
+      Right_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,5;
+      bonus bLongAtkRate,14;
+      bonus bAspdRate,7;
+  - Id: 83218
+    AegisName: Elite_Coralback_Crab_Card
+    Name: Elite Coralback Crab Card
+    Original: Coralback_Crab_Card
+    Type: Card
+    Buy: 25400
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,11;
+      bonus bDef,21;
+      bonus2 bSubEle,Ele_Water,14;
   - Id: 83786
     AegisName: Elite_Withered_Willow_Card
     Name: Elite Withered Willow Card

@@ -529,6 +529,16 @@ to the next, so a new player always knows where to go and never has to look up a
   two dishes from Glassfall drops (meals.txt): a glasshide stew (10% less damage from ranged attacks) and a stormglass
   tea (cast time and after-cast delay 8% shorter). Its Hatter sews them a Desert Prince from Glassfall drops (DEX, Max
   SP, ATK and MATK, wind resistance and a Lightning Bolt when hit).
+- The Tidefall (#191) is Act 3's second part, for third classes at levels 125 to 140, built like the Glassfall. When
+  the Valkyrie Queen fell, the Drowned Tyrant's sea came back: the Rotmire Mangrove (levels 125 to 129) is the Deep
+  Jungle rotted into a mangrove, with murky green-brown light, and the Stormtide Coast (130 to 134) is the Wreckers'
+  Coast flooded, under gray-teal storm light. A tidal portal near the Deep Jungle's road from Strangler's Path leads in
+  for characters who have beaten the Valkyrie Queen (F_ActLocked, from $@A3Unlock), and the mangrove's east road leads
+  on to the coast. The mangrove has Mire Nepenthes, Bogback Toads, Rotscale Nagas, Mangrove Lice and Bog Wraiths, and
+  the coast Tideborn Kaphas, Brine Sirens, Reef Swordfish, Drowned Bowmen and Coralback Crabs; as in the Glassfall,
+  about half of them cast or shoot, and several strike through armor. Each has a card (CARDS.md) and each map a
+  three-card set. They drop Rotmire Peat, Bog Venom, Stormtide Pearls and Stormkelp, and all of them Tidestones. Map Stars
+  gives the Tidefall a region of its own after the Glassfall.
 - Every act map is a clone of an official map with its own name, monsters and NPCs, so official content stays where
   it was and can be replaced piece by piece. deploy/maps.py builds the clones on the server and in the client.
 - Each area shows its name and recommended power when a player walks in.

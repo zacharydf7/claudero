@@ -1332,5 +1332,25 @@ Body:
     Sprite: BRADIUM_GOLEM
   - Mob: A2_SEALED_KING
     Sprite: MG_AMDARAIS
+  - Mob: A3_MIRE_NEPENTHES
+    Sprite: NEPENTHES
+  - Mob: A3_BOGBACK_TOAD
+    Sprite: POISON_TOAD
+  - Mob: A3_ROTSCALE_NAGA
+    Sprite: NAGA
+  - Mob: A3_MANGROVE_LOUSE
+    Sprite: RR_ARCLOUSE
+  - Mob: A3_BOG_WRAITH
+    Sprite: WRAITH_DEAD
+  - Mob: A3_TIDEBORN_KAPHA
+    Sprite: MD_KAPHA
+  - Mob: A3_BRINE_SIREN
+    Sprite: MD_OBEAUNE
+  - Mob: A3_REEF_SWORDFISH
+    Sprite: MD_SWORD_FISH
+  - Mob: A3_DROWNED_BOWMAN
+    Sprite: ARCHER_SKELETON
+  - Mob: A3_CORALBACK_CRAB
+    Sprite: MD_CRAB
   - Mob: A_SEALING_TOTEM
     Sprite: S_EMPEL_1

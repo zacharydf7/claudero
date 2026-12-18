@@ -25261,6 +25261,397 @@ Body:
       - Item: The_Sealed_King_Card
         Rate: 1
         StealProtected: true
+  # Tidefall (npc/custom/act3.txt, #191).
+  - Id: 31526
+    AegisName: A3_MIRE_NEPENTHES
+    Name: Mire Nepenthes
+    Level: 126
+    Hp: 235400
+    BaseExp: 10690
+    JobExp: 13770
+    Attack: 1942
+    Attack2: 351
+    Defense: 150
+    MagicDefense: 68
+    Str: 138
+    Agi: 162
+    Vit: 87
+    Int: 78
+    Dex: 189
+    Luk: 78
+    AttackRange: 9
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Plant
+    Element: Poison
+    ElementLevel: 2
+    WalkSpeed: 200
+    AttackDelay: 1000
+    AttackMotion: 384
+    DamageMotion: 288
+    Ai: 05
+    Drops:
+      - Item: Bog_Venom
+        Rate: 3000
+      - Item: Rotmire_Peat
+        Rate: 800
+      - Item: Tidestone
+        Rate: 300
+      - Item: Mire_Nepenthes_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31527
+    AegisName: A3_BOGBACK_TOAD
+    Name: Bogback Toad
+    Level: 125
+    Hp: 318300
+    BaseExp: 15660
+    JobExp: 20180
+    Attack: 1739
+    Attack2: 144
+    Defense: 185
+    MagicDefense: 69
+    Str: 157
+    Agi: 91
+    Vit: 126
+    Int: 43
+    Dex: 136
+    Luk: 49
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Brute
+    Element: Water
+    ElementLevel: 2
+    WalkSpeed: 200
+    AttackDelay: 1528
+    AttackMotion: 528
+    DamageMotion: 288
+    Ai: 13
+    Drops:
+      - Item: Rotmire_Peat
+        Rate: 3000
+      - Item: Bog_Venom
+        Rate: 800
+      - Item: Tidestone
+        Rate: 300
+      - Item: Bogback_Toad_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31528
+    AegisName: A3_ROTSCALE_NAGA
+    Name: Rotscale Naga
+    Level: 127
+    Hp: 322400
+    BaseExp: 15480
+    JobExp: 19920
+    Attack: 2119
+    Attack2: 376
+    Defense: 182
+    MagicDefense: 64
+    Str: 176
+    Agi: 134
+    Vit: 104
+    Int: 80
+    Dex: 159
+    Luk: 80
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Brute
+    Element: Poison
+    ElementLevel: 3
+    WalkSpeed: 180
+    AttackDelay: 1000
+    AttackMotion: 384
+    DamageMotion: 288
+    Ai: 13
+    Drops:
+      - Item: Rotmire_Peat
+        Rate: 3000
+      - Item: Bog_Venom
+        Rate: 800
+      - Item: Tidestone
+        Rate: 300
+      - Item: Rotscale_Naga_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31529
+    AegisName: A3_MANGROVE_LOUSE
+    Name: Mangrove Louse
+    Level: 126
+    Hp: 221700
+    BaseExp: 11140
+    JobExp: 14280
+    Attack: 1940
+    Attack2: 302
+    Defense: 138
+    MagicDefense: 58
+    Str: 152
+    Agi: 182
+    Vit: 78
+    Int: 68
+    Dex: 164
+    Luk: 80
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Insect
+    Element: Earth
+    ElementLevel: 2
+    WalkSpeed: 150
+    AttackDelay: 1076
+    AttackMotion: 576
+    DamageMotion: 480
+    Ai: 13
+    Drops:
+      - Item: Rotmire_Peat
+        Rate: 3000
+      - Item: Bog_Venom
+        Rate: 800
+      - Item: Tidestone
+        Rate: 300
+      - Item: Mangrove_Louse_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31530
+    AegisName: A3_BOG_WRAITH
+    Name: Bog Wraith
+    Level: 128
+    Hp: 335800
+    BaseExp: 15340
+    JobExp: 19780
+    Attack: 2030
+    Attack2: 824
+    Defense: 171
+    MagicDefense: 97
+    Str: 152
+    Agi: 80
+    Vit: 112
+    Int: 152
+    Dex: 169
+    Luk: 60
+    AttackRange: 9
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Undead
+    Element: Undead
+    ElementLevel: 2
+    WalkSpeed: 200
+    AttackDelay: 1308
+    AttackMotion: 1008
+    DamageMotion: 480
+    Ai: 05
+    Drops:
+      - Item: Bog_Venom
+        Rate: 3000
+      - Item: Rotmire_Peat
+        Rate: 800
+      - Item: Tidestone
+        Rate: 300
+      - Item: Bog_Wraith_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31531
+    AegisName: A3_TIDEBORN_KAPHA
+    Name: Tideborn Kapha
+    Level: 130
+    Hp: 299000
+    BaseExp: 16040
+    JobExp: 20660
+    Attack: 2339
+    Attack2: 269
+    Defense: 153
+    MagicDefense: 58
+    Str: 157
+    Agi: 169
+    Vit: 86
+    Int: 61
+    Dex: 164
+    Luk: 75
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Fish
+    Element: Water
+    ElementLevel: 3
+    WalkSpeed: 150
+    AttackDelay: 1292
+    AttackMotion: 792
+    DamageMotion: 216
+    Ai: 13
+    Drops:
+      - Item: Stormtide_Pearl
+        Rate: 3000
+      - Item: Stormkelp
+        Rate: 800
+      - Item: Tidestone
+        Rate: 300
+      - Item: Tideborn_Kapha_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31532
+    AegisName: A3_BRINE_SIREN
+    Name: Brine Siren
+    Level: 132
+    Hp: 416100
+    BaseExp: 19680
+    JobExp: 25360
+    Attack: 2329
+    Attack2: 945
+    Defense: 179
+    MagicDefense: 101
+    Str: 156
+    Agi: 84
+    Vit: 116
+    Int: 156
+    Dex: 173
+    Luk: 64
+    AttackRange: 9
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Fish
+    Element: Water
+    ElementLevel: 3
+    WalkSpeed: 200
+    AttackDelay: 1308
+    AttackMotion: 1008
+    DamageMotion: 480
+    Ai: 05
+    Drops:
+      - Item: Stormtide_Pearl
+        Rate: 3000
+      - Item: Stormkelp
+        Rate: 800
+      - Item: Tidestone
+        Rate: 300
+      - Item: Brine_Siren_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31533
+    AegisName: A3_REEF_SWORDFISH
+    Name: Reef Swordfish
+    Level: 131
+    Hp: 378000
+    BaseExp: 19490
+    JobExp: 24990
+    Attack: 2327
+    Attack2: 225
+    Defense: 170
+    MagicDefense: 63
+    Str: 175
+    Agi: 157
+    Vit: 98
+    Int: 55
+    Dex: 153
+    Luk: 85
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Fish
+    Element: Water
+    ElementLevel: 2
+    WalkSpeed: 140
+    AttackDelay: 1054
+    AttackMotion: 54
+    DamageMotion: 384
+    Ai: 13
+    Drops:
+      - Item: Stormkelp
+        Rate: 3000
+      - Item: Stormtide_Pearl
+        Rate: 800
+      - Item: Tidestone
+        Rate: 300
+      - Item: Reef_Swordfish_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31534
+    AegisName: A3_DROWNED_BOWMAN
+    Name: Drowned Bowman
+    Level: 133
+    Hp: 342500
+    BaseExp: 16510
+    JobExp: 21260
+    Attack: 2469
+    Attack2: 447
+    Defense: 164
+    MagicDefense: 75
+    Str: 145
+    Agi: 169
+    Vit: 94
+    Int: 85
+    Dex: 196
+    Luk: 85
+    AttackRange: 9
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Undead
+    Element: Undead
+    ElementLevel: 2
+    WalkSpeed: 170
+    AttackDelay: 1000
+    AttackMotion: 384
+    DamageMotion: 288
+    Ai: 05
+    Drops:
+      - Item: Stormkelp
+        Rate: 3000
+      - Item: Stormtide_Pearl
+        Rate: 800
+      - Item: Tidestone
+        Rate: 300
+      - Item: Drowned_Bowman_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31535
+    AegisName: A3_CORALBACK_CRAB
+    Name: Coralback Crab
+    Level: 131
+    Hp: 389000
+    BaseExp: 21260
+    JobExp: 27340
+    Attack: 2300
+    Attack2: 279
+    Defense: 228
+    MagicDefense: 64
+    Str: 170
+    Agi: 122
+    Vit: 114
+    Int: 62
+    Dex: 149
+    Luk: 66
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Fish
+    Element: Water
+    ElementLevel: 2
+    WalkSpeed: 200
+    AttackDelay: 1960
+    AttackMotion: 960
+    DamageMotion: 384
+    Ai: 13
+    Drops:
+      - Item: Stormtide_Pearl
+        Rate: 3000
+      - Item: Stormkelp
+        Rate: 800
+      - Item: Tidestone
+        Rate: 300
+      - Item: Coralback_Crab_Card
+        Rate: 1
+        StealProtected: true
   # Official boss-class monsters that our maps spawn in crowds (4 or more on a map) or that come back within 5 minutes
   # (deploy/test_hunt.py checks the list). They fight like bosses but drop loot like normal monsters, since the boss
   # drop rates, uniques, Warding Seals and catalysts are for the few true mini-bosses (MD_CROWD in src/common/mmo.hpp).

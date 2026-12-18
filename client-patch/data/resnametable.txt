@@ -3994,4 +3994,10 @@ a2_sealed.rsw#moc_prydn1.rsw#
 a2_sealed.gat#moc_prydn1.gat#
 a2_sealed.gnd#moc_prydn1.gnd#
 유저인터페이스\map\a2_sealed.bmp#유저인터페이스\map\moc_prydn1.bmp#
+a3_tide01.gat#um_fild02.gat#
+a3_tide01.gnd#um_fild02.gnd#
+유저인터페이스\map\a3_tide01.bmp#유저인터페이스\map\um_fild02.bmp#
+a3_tide02.gat#cmd_fild01.gat#
+a3_tide02.gnd#cmd_fild01.gnd#
+유저인터페이스\map\a3_tide02.bmp#유저인터페이스\map\cmd_fild01.bmp#
 // --- End of custom maps ---
