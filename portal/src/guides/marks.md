@@ -72,8 +72,8 @@ The Database page of any item the Cash Shop sells shows its price.
 - **Bubble Gum:** 25 Marks. Item drops +100% for 30 minutes.
 - **Elite Lure:** 25 Marks. Elite spawns +100% on whatever map you're on for 30 minutes, for everyone there (see the
   [Loot guide](/guide/loot)).
-- **Gym Pass:** 30 Marks. Ripped Cabus in Payon trades each one for +200 weight limit, up to 10 passes, and takes them
-  from your Kafra storage and bought lockers too.
+- **Gym Pass:** 30 Marks. Use it from your inventory for one level of Enlarge Weight Limit (+200 weight limit), up to
+  10 passes.
 - **Steamed Tongue:** 8 Marks. STR +10 for 30 minutes.
 - **Steamed Scorpion:** 8 Marks. AGI +10 for 30 minutes.
 - **Stew Of Immortality:** 8 Marks. VIT +10 for 30 minutes.

@@ -66,6 +66,22 @@ function	script	F_CharSlotCard	{
 	return;
 }
 
+// F_GymPass (the Gym Pass's script, #177): takes one pass and raises the attached player's Enlarge Weight Limit one
+// level, as the gym trainer does (gympassmemory, npc/other/gympass.txt), up to level 10.
+function	script	F_GymPass	{
+	if (gympassmemory >= 10) {
+		dispbottom "Your Enlarge Weight Limit is already at level 10, so the pass wasn't used.";
+		return;
+	}
+	delitem 7776, 1;
+	gympassmemory++;
+	skill "ALL_INCCARRY", gympassmemory, SKILL_PERM_GRANT;
+	specialeffect2 EF_BLESSING;
+	dispbottom "Your Enlarge Weight Limit is now level " + gympassmemory + ", so you can carry " + gympassmemory * 200
+		+ " more weight.";
+	return;
+}
+
 a1_camp,86,137,2	script	Gambler#camp	4_M_ROGUE,{
 	// Picking from every base item takes more loop steps than the script engine's runaway-loop guard allows.
 	freeloop(1);

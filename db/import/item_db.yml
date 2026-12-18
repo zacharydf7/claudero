@@ -1889,6 +1889,15 @@ Body:
       NoConsume: true
     Script: |
       callfunc "F_CharSlotCard";
+  # The official Gym Pass (#177), sold in the Cash Shop. Payon's gym trainer (npc/other/gympass.txt) can't be reached,
+  # so the pass works from the inventory: F_GymPass (npc/custom/marks.txt) takes it. Its client text is in
+  # client-patch/SystemEN/itemInfo_C.lua.
+  - Id: 7776
+    Type: Usable
+    Flags:
+      NoConsume: true
+    Script: |
+      callfunc "F_GymPass";
   # Elite Lure (#162), sold in the Cash Shop: for 30 minutes, elites spawn more often on the map its user is on
   # (ELITE_LURE_VAR and mob_elite_rate in src/map/mob.cpp, $@EliteLureBoost in npc/custom/stars.txt). Its client name
   # and sprite are in client-patch/SystemEN/itemInfo_C.lua.

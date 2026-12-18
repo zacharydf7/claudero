@@ -55487,6 +55487,17 @@ tbl_override = {
 		ClassNum = 0,
 		costume = false
 	},
+	[7776] = {
+		unidentifiedDisplayName = "Gym Pass",
+		unidentifiedResourceName = "카프라이용권",
+		unidentifiedDescriptionName = { "Use it to raise ^0000FFEnlarge Weight Limit^000000 by one level, up to level 10.", "Each level raises your weight limit by ^0000FF200^000000.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Gym Pass",
+		identifiedResourceName = "카프라이용권",
+		identifiedDescriptionName = { "Use it to raise ^0000FFEnlarge Weight Limit^000000 by one level, up to level 10.", "Each level raises your weight limit by ^0000FF200^000000.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[12192] = {
 		unidentifiedDisplayName = "Pumpkin Pie",
 		unidentifiedResourceName = "호박파이",
