@@ -231,13 +231,14 @@ function	script	F_WayStart	{
 	return;
 }
 
-// F_WayScale <count>: raises the <count> monsters just spawned ($@mobid) to the run's level ('WayLevel), then applies
-// its modifiers. A monster below that level gets the HIT and FLEE of a typical monster of the run's level in proportion
-// to its own. Power counts the damage it takes to kill a monster (its HP) and the damage to take to outlast it (its
-// ATK) apart, a typical monster of each level splitting them by RefSplit (deploy/power/areas.py). Its ATK grows as the
-// curve times that split, so the damage it deals keeps its place on the curve, and MATK grows alongside. HP grows as
-// the curve alone: the split barely changes over the levels a run raises, so leaving it out costs a few percent at
-// most. Monsters that carry the run's event label get the usual kill rewards (loot, uniques and the kill hooks) through
+// F_WayScale <count>{, <ATK percent>}: raises the <count> monsters just spawned ($@mobid) to the run's level
+// ('WayLevel), then applies its modifiers and the ATK percent (100 by default) to ATK and MATK. A monster below that
+// level gets the HIT and FLEE of a typical monster of the run's level in proportion to its own. Power counts the damage
+// it takes to kill a monster (its HP) and the damage to take to outlast it (its ATK) apart, a typical monster of each
+// level splitting them by RefSplit (deploy/power/areas.py). Its ATK grows as the curve times that split, so the damage
+// it deals keeps its place on the curve, and MATK grows alongside. HP grows as the curve alone: the split barely
+// changes over the levels a run raises, so leaving it out costs a few percent at most. Monsters that carry the run's
+// event label get the usual kill rewards (loot, uniques and the kill hooks) through
 // UMOB_KILLEVENT. Nothing a run spawns is immune to an element (ENDGAME.md's immunity rule; db/re/attr_fix.yml and db/import/attr_fix.yml):
 // Neutral, Water, Fire and Wind become immune to something at level 2 and Earth and Ghost at level 3, so their level
 // is capped there; Poison, Holy, Dark and Undead are immune at every level, so Poison becomes Earth and the rest
@@ -272,12 +273,15 @@ function	script	F_WayScale	{
 			.@flee = .@flee * $@RefFlee[.@to] / $@RefFlee[.@lv];
 			setunitdata .@gid, UMOB_LEVEL, .@to;
 		}
-		.@atk = .@atk * (100 + 'WayAtk) / 100;
+		.@atk = .@atk * (100 + 'WayAtk) / 100 * getarg(1, 100) / 100;
 		.@hp = max(1, .@hp * (100 + 'WayHp) / 100);
 		setunitdata .@gid, UMOB_MAXHP, .@hp;
 		setunitdata .@gid, UMOB_HP, .@hp;
-		setunitdata .@gid, UMOB_ATKMIN, min(65535, .@u[UMOB_ATKMIN] * .@atk / 100);
-		setunitdata .@gid, UMOB_ATKMAX, min(65535, .@u[UMOB_ATKMAX] * .@atk / 100);
+		// A monster also deals its STR plus its level at spawn, a part that never changes afterward, so its weapon ATK
+		// takes that part's share of the raise too.
+		.@base = .@u[UMOB_STR] + .@u[UMOB_LEVEL];
+		setunitdata .@gid, UMOB_ATKMIN, cap_value((.@base + .@u[UMOB_ATKMIN]) * .@atk / 100 - .@base, 0, 65535);
+		setunitdata .@gid, UMOB_ATKMAX, cap_value((.@base + .@u[UMOB_ATKMAX]) * .@atk / 100 - .@base, 0, 65535);
 		setunitdata .@gid, UMOB_MATKMIN, min(65535, .@u[UMOB_MATKMIN] * .@atk / 100);
 		setunitdata .@gid, UMOB_MATKMAX, min(65535, .@u[UMOB_MATKMAX] * .@atk / 100);
 		setunitdata .@gid, UMOB_HIT, .@hit * (100 + 'WayHit) / 100;

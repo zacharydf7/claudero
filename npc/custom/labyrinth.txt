@@ -294,11 +294,15 @@ function	script	F_LabAlly	{
 	.@lv = getinstancevar('WayLevel, LabRun);
 	.@hp = MaxHp / 2 * (4 + .@lead) / 4;
 	.@atk = $@RefAtk[.@lv] * (40 + 3 * .@lead) / 40;
+	// RefAtk is a whole swing, STR and level included, and the ally keeps dealing its own STR plus its spawn level,
+	// so its weapon ATK is the rest.
+	getunitdata .@gid, .@u;
+	.@base = .@u[UMOB_STR] + .@u[UMOB_LEVEL];
 	setunitdata .@gid, UMOB_LEVEL, .@lv;
 	setunitdata .@gid, UMOB_MAXHP, .@hp;
 	setunitdata .@gid, UMOB_HP, .@hp;
-	setunitdata .@gid, UMOB_ATKMIN, min(65535, .@atk);
-	setunitdata .@gid, UMOB_ATKMAX, min(65535, .@atk * 13 / 10);
+	setunitdata .@gid, UMOB_ATKMIN, cap_value(.@atk - .@base, 0, 65535);
+	setunitdata .@gid, UMOB_ATKMAX, cap_value(.@atk * 13 / 10 - .@base, 0, 65535);
 	return;
 }
 
@@ -401,7 +405,7 @@ function	script	F_LabOffers	{
 
 // F_LabPack <count>, <champion>: spawns <count> of the floor's monsters around the current room (more for a party,
 // 'Mult), raised to the tier. With <champion> true it spawns one champion instead: a big one with six times the HP
-// and a third more ATK.
+// and a third more ATK and MATK.
 function	script	F_LabPack	{
 	.@map$ = instance_mapname('Map$);
 	.@x = 'RoomX['Place];
@@ -412,14 +416,12 @@ function	script	F_LabPack	{
 		.@mob = 'Mobs[rand(getarraysize('Mobs))];
 		areamonster .@map$, .@x - 5, .@y - 5, .@x + 5, .@y + 5, getarg(1) ? "Champion " + getmonsterinfo(.@mob,
 			MOB_NAME) : "--ja--", .@mob, 1, .@label$;
-		callfunc "F_WayScale", 1;
+		callfunc "F_WayScale", 1, getarg(1) ? 133 : 100;
 		if (getarg(1)) {
 			.@gid = $@mobid[0];
 			getunitdata .@gid, .@u;
 			setunitdata .@gid, UMOB_MAXHP, .@u[UMOB_MAXHP] * 6 * 'BossMult / 10;
 			setunitdata .@gid, UMOB_HP, .@u[UMOB_MAXHP] * 6 * 'BossMult / 10;
-			setunitdata .@gid, UMOB_ATKMIN, min(65535, .@u[UMOB_ATKMIN] * 4 / 3);
-			setunitdata .@gid, UMOB_ATKMAX, min(65535, .@u[UMOB_ATKMAX] * 4 / 3);
 			setunitdata .@gid, UMOB_SIZE, Size_Large;
 		}
 	}

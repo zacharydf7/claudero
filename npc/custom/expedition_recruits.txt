@@ -135,15 +135,23 @@ S_Fight:
 		cloakonnpcself .@npc$;
 		monster .@map$, .@x, .@y, #ExpRecName$[.@i], 31092 + #ExpRecClass[.@i], 1, .@npc$ + "::OnRecKill";
 		.@gid = $@mobid[0];
-		setunitdata .@gid, UMOB_LEVEL, getmonsterinfo(.@top, MOB_LV);
+		getunitdata .@gid, .@u;
+		.@lv = getmonsterinfo(.@top, MOB_LV);
+		setunitdata .@gid, UMOB_LEVEL, .@lv;
 		setunitdata .@gid, UMOB_MAXHP, getmonsterinfo(.@top, MOB_MAXHP) * 5;
 		setunitdata .@gid, UMOB_HP, getmonsterinfo(.@top, MOB_MAXHP) * 5;
-		setarray .@info, MOB_ATKMIN, MOB_ATKMAX, MOB_DEF, MOB_MDEF, MOB_STR, MOB_AGI, MOB_VIT, MOB_INT, MOB_DEX,
-			MOB_LUK;
-		setarray .@unit, UMOB_ATKMIN, UMOB_ATKMAX, UMOB_DEF, UMOB_MDEF, UMOB_STR, UMOB_AGI, UMOB_VIT, UMOB_INT,
-			UMOB_DEX, UMOB_LUK;
+		setarray .@info, MOB_DEF, MOB_MDEF, MOB_STR, MOB_AGI, MOB_VIT, MOB_INT, MOB_DEX, MOB_LUK;
+		setarray .@unit, UMOB_DEF, UMOB_MDEF, UMOB_STR, UMOB_AGI, UMOB_VIT, UMOB_INT, UMOB_DEX, UMOB_LUK;
 		for (.@n = 0; .@n < getarraysize(.@info); .@n++)
 			setunitdata .@gid, .@unit[.@n], getmonsterinfo(.@top, .@info[.@n]);
+		// A monster's ATK adds its STR and level, and its MATK its INT and level, but those stat parts stay at the
+		// recruit's own from spawn, so its ATK and MATK take the difference.
+		.@d = getmonsterinfo(.@top, MOB_STR) + .@lv - .@u[UMOB_STR] - .@u[UMOB_LEVEL];
+		setunitdata .@gid, UMOB_ATKMIN, cap_value(getmonsterinfo(.@top, MOB_ATKMIN) + .@d, 0, 65535);
+		setunitdata .@gid, UMOB_ATKMAX, cap_value(getmonsterinfo(.@top, MOB_ATKMAX) + .@d, 0, 65535);
+		.@d = getmonsterinfo(.@top, MOB_INT) + .@lv - .@u[UMOB_INT] - .@u[UMOB_LEVEL];
+		setunitdata .@gid, UMOB_MATKMIN, cap_value(.@u[UMOB_MATKMIN] + .@d, 0, 65535);
+		setunitdata .@gid, UMOB_MATKMAX, cap_value(.@u[UMOB_MATKMAX] + .@d, 0, 65535);
 	}
 	addtimer 1000, .@npc$ + "::OnRecTick";
 	return;

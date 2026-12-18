@@ -6177,6 +6177,13 @@ void status_calc_bl_main(block_list& bl, std::bitset<SCB_MAX> flag)
 			status->watk2 = status_calc_watk(&bl, sc, b_status->watk2);
 		}
 		else status->watk = status_calc_watk(&bl, sc, b_status->watk);
+
+		// Custom: a monster's weapon ATK comes from its base status, so setunitdata UMOB_ATKMIN and UMOB_ATKMAX reach
+		// battle, and status_calc_misc's 80-120% spread, rerun on the live status by setunitdata, doesn't compound.
+		if (bl.type == BL_MOB) {
+			status->rhw.atk = b_status->rhw.atk;
+			status->rhw.atk2 = b_status->rhw.atk2;
+		}
 #endif
 	}
 
@@ -6483,6 +6490,13 @@ void status_calc_bl_main(block_list& bl, std::bitset<SCB_MAX> flag)
 		// StatusMATK
 		int32 matk_min = status_base_matk_min(&bl, status, lv);
 		int32 matk_max = status_base_matk_max(&bl, status, lv);
+
+		// Custom: a monster keeps its base status's MATK plus what its live INT changes, as BATK does above, so
+		// setunitdata UMOB_MATKMIN and UMOB_MATKMAX reach battle.
+		if (bl.type == BL_MOB) {
+			matk_min += b_status->matk_min - status_base_matk_min(&bl, b_status, lv);
+			matk_max += b_status->matk_max - status_base_matk_max(&bl, b_status, lv);
+		}
 
 		if (sd != nullptr) {
 			// Soul energy spheres increase MATK (not displayed in status window).

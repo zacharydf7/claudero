@@ -862,10 +862,8 @@ function	script	F_DeepTotems	{
 // Champions: three of the act's monsters ('Mobs) at the key spots, giant and with five times their HP (more for a
 // party), each with a different trait that its name shows: Fleet moves and attacks about a third faster,
 // Savage hits half again as hard, Iron has twice the DEF and MDEF and Hardy half again the HP. The names differ from
-// the elites' modifiers (mob.cpp), whose numbers differ, and fit the 23 characters a monster's name keeps. On renewal a
-// monster's attack and move speed can't be set with setunitdata (ATKMIN and ATKMAX don't reach its battle status, and
-// SPEED cuts its attack), so Fleet and Savage use status changes: Decrease AGI takes Fleet's speed away. Their marks
-// follow them.
+// the elites' modifiers (mob.cpp), whose numbers differ, and fit the 23 characters a monster's name keeps. Fleet and
+// Savage use status changes: Decrease AGI takes Fleet's speed away. Their marks follow them.
 function	script	F_DeepChampions	{
 	.@do$ = getarg(0);
 	if (.@do$ == "brief")
