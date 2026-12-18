@@ -156,18 +156,20 @@ chance.
 ## Salvaging
 
 The Artisan breaks the gear and charms monsters drop into Shard Dust, which buys crafting shards. The [Crafting
-guide](/guide/crafting) has what it takes and what it gives. With `@lootgear`, area loot can turn gear into
+guide](/guide/crafting) has what it takes and what it gives. With `@lootfilter`, area loot can turn gear into
 dust as it picks it up.
 
 ## Useful commands
 
 - `@arealoot`: picking up an item also picks up the loot within 2 cells of it. This turns that off or back on.
-- `@lootgear`: chooses what area loot, `@autoloot` and a homunculus that gathers loot for you do with the loot monsters
-  drop. Plain, Magic and Rare gear, charms, Masterworks and other gear each have their own setting: pick it up (the
-  default), turn it into Shard Dust or leave it on the ground. Other gear is the rest of the gear monsters drop, rare
-  official drops included. **Everything** sets them all at once. Pieces you click yourself are turned into Shard Dust
-  too if their kind is set to that, unless you set **Pieces you click** to keep them. Uniques, set items, mythics and
-  refined or carded gear are always picked up. Each character has its own settings.
+- `@lootfilter`: chooses what area loot, `@autoloot` and a homunculus that gathers loot for you do with the loot
+  monsters drop. Loot gear, charms, Masterworks and other gear each have their own setting: keep them all (the default),
+  keep only the pieces with at least 1 to 4 bonuses, or keep none, and turn the rest into Shard Dust or leave it on the
+  ground. Loot gear is the Normal, Magic and Rare gear monsters drop; other gear is the rest, rare official drops
+  included. **Everything** sets all four at once. **Uniques & sets** can turn the uniques and set items your account has
+  already logged at the Collector into Shard Dust, 20 for each tier, and keep the rest. Pieces you click yourself follow
+  these settings too, but are turned into Shard Dust instead of left behind, unless you set **Clicked loot** to keep
+  them. Mythics and refined or carded gear are always picked up. Each character has its own settings.
 - `@rareloot`: turns on or off a chat line for each item you get that drops less than 1% of the time, with its chance.
 - `@magnify`: identifies everything you carry, using a Magnifier each and paying zeny for any you're short of.
 - `@drops`: what raises your drops on this map, and your card luck for the monster you last killed.

@@ -32,12 +32,14 @@ Every command the server adds for players, in one place. Type them in the chat b
 - `@bestiary`: the monsters your account has killed, and what each one's bestiary tier shows and gives.
 - `@adventure`: the Ventures you can run now and where to find them. See the [Ventures guide](/guide/ventures).
 - `@arealoot`: picking up an item also picks up the loot within 2 cells of it. This turns that off or back on.
-- `@lootgear`: chooses what area loot, `@autoloot` and a homunculus that gathers loot for you do with the loot monsters
-  drop. Plain, Magic and Rare gear, charms, Masterworks and other gear each have their own setting: pick it up (the
-  default), turn it into Shard Dust or leave it on the ground. Other gear is the rest of the gear monsters drop, rare
-  official drops included. **Everything** sets them all at once. Pieces you click yourself are turned into Shard Dust
-  too if their kind is set to that, unless you set **Pieces you click** to keep them. Uniques, set items, mythics and
-  refined or carded gear are always picked up. Each character has its own settings.
+- `@lootfilter`: chooses what area loot, `@autoloot` and a homunculus that gathers loot for you do with the loot
+  monsters drop. Loot gear, charms, Masterworks and other gear each have their own setting: keep them all (the default),
+  keep only the pieces with at least 1 to 4 bonuses, or keep none, and turn the rest into Shard Dust or leave it on the
+  ground. Loot gear is the Normal, Magic and Rare gear monsters drop; other gear is the rest, rare official drops
+  included. **Everything** sets all four at once. **Uniques & sets** can turn the uniques and set items your account has
+  already logged at the Collector into Shard Dust, 20 for each tier, and keep the rest. Pieces you click yourself follow
+  these settings too, but are turned into Shard Dust instead of left behind, unless you set **Clicked loot** to keep
+  them. Mythics and refined or carded gear are always picked up. Each character has its own settings.
 - `@rareloot`: turns on or off a chat line for each item you get that drops less than 1% of the time.
 - `@magnify`: identifies everything you carry, using a Magnifier for each item and paying zeny for any you're short
   of.

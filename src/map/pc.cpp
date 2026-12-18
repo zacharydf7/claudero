@@ -6272,7 +6272,7 @@ bool pc_dropitem(map_session_data *sd,int32 n,int32 amount)
 	return true;
 }
 
-// What @lootgear (npc/custom/commands.txt) does with a kind of loot, as in LootPlain, LootCharm and the others.
+// What @lootfilter (npc/custom/commands.txt) does with a piece of loot.
 enum e_loot_gear : int64 {
 	LOOTGEAR_PICKUP = 0,
 	LOOTGEAR_SALVAGE,
@@ -6286,25 +6286,57 @@ static int32 pc_item_bonuses(const struct item& item)
 		[](const s_item_randomoption& option) { return option.id != 0; }));
 }
 
-/// The kinds of loot @lootgear sorts, as npc/custom/loot.txt sets them in $@LootKind (#178).
+/// The kinds of loot @lootfilter sorts, as npc/custom/loot.txt sets them in $@LootKind (#178, #187).
 enum e_loot_kind : int32 {
 	LOOTKIND_GEAR = 0,	///< The gear bases the monster loot rolls and their slotted twins, and official gear
 	LOOTKIND_CHARM,
 	LOOTKIND_MASTERWORK,
+	LOOTKIND_UNIQUE,
+	LOOTKIND_SET,
 };
 
+/// A Loot<kind>Keep setting that keeps no piece of that kind, whatever its bonuses.
+constexpr int64 LOOT_KEEP_NONE = 9;
+/// A unique's or set item's Shard Dust for each tier: five times a Rare piece's (three bonuses, four per tier).
+constexpr int32 LOOT_UNIQUE_DUST = 20;
+
 /// The IDs of the custom gear (db/import/item_db.yml): uniques, set items, mythics, Masterworks, charms and the rest.
-/// None of it is other official gear, so @lootgear only touches what loot.txt lists of it.
+/// None of it is other official gear, so @lootfilter only touches what loot.txt lists of it.
 constexpr std::pair<t_itemid, t_itemid> LOOT_CUSTOM_GEAR[] = { { 60000, 69999 }, { 680000, 690999 } };
 /// The lowest shop price of tiers 2, 3 and 4, and the lowest equip level of tiers 5 and 6, as F_ItemTier
 /// (npc/custom/bonuses.txt) has them.
 constexpr uint32 LOOT_TIER_PRICES[] = { 5000, 20000, 45000 };
 constexpr uint16 LOOT_TIER_LEVELS[] = { 100, 170 };
 
+/// The item a piece of loot counts as: a unique's or set item's copy with more card slots counts as the item itself.
+static t_itemid pc_loot_base(const struct item& item)
+{
+	std::shared_ptr<item_data> data = item_db.find(item.nameid);
+
+	return data != nullptr ? itemdb_original(data) : item.nameid;
+}
+
 /// The kind of loot an item is ($@LootKind, npc/custom/loot.txt).
 static int32 pc_loot_kind(const struct item& item)
 {
-	return static_cast<int32>(mapreg_readreg(reference_uid(add_str("$@LootKind"), item.nameid)));
+	return static_cast<int32>(mapreg_readreg(reference_uid(add_str("$@LootKind"), pc_loot_base(item))));
+}
+
+/**
+ * Whether the player's account has logged a unique or set item at the Collector (npc/custom/collections.txt): its
+ * bit in #CollU or #CollS, 31 to a word, counted from the first unique or set item ($@CollFirst).
+ */
+static bool pc_loot_logged(const map_session_data& sd, const struct item& item, int32 kind)
+{
+	int32 set = kind == LOOTKIND_SET ? 1 : 0;
+	int64 index = pc_loot_base(item) - mapreg_readreg(reference_uid(add_str("$@CollFirst"), set));
+
+	if (index < 0)
+		return false;
+
+	int64 word = pc_readaccountreg(&sd, reference_uid(add_str(set ? "#CollS" : "#CollU"), index / 31));
+
+	return (word & (INT64_C(1) << (index % 31))) != 0;
 }
 
 /**
@@ -6329,7 +6361,7 @@ static bool pc_loot_other(const struct item& item)
  */
 static int32 pc_loot_tier(const struct item& item)
 {
-	int32 tier = static_cast<int32>(mapreg_readreg(reference_uid(add_str("$@LootGear"), item.nameid)));
+	int32 tier = static_cast<int32>(mapreg_readreg(reference_uid(add_str("$@LootGear"), pc_loot_base(item))));
 
 	if (tier != 0 || !pc_loot_other(item))
 		return tier;
@@ -6349,12 +6381,14 @@ static int32 pc_loot_tier(const struct item& item)
 }
 
 /**
- * What a player's @lootgear settings do with a piece of loot. A piece they click is only salvaged (pc_takeitem), never
- * left on the ground, and not even that if they keep the pieces they click (LootClickKeep). Each kind of loot has
- * its own setting: the gear the monster loot rolls by its bonuses (LootPlain, LootMagic and LootRare), charms
- * (LootCharm), Masterworks (LootMasterwork) and other official gear (LootOther). Uniques, set items and mythics are
- * always picked up, and so is a piece that was refined or carded before a monster looted it. A player's own gear that
- * a monster looted can't be told from its drops, so it follows the settings too.
+ * What a player's @lootfilter settings do with a piece of loot (#187). A piece they click is only salvaged
+ * (pc_takeitem), never left on the ground, and not even that if they keep the pieces they click (LootClickKeep).
+ * The gear the monster loot rolls (LootGear), charms (LootCharm), Masterworks (LootMasterwork) and other official gear
+ * (LootOther) each keep pieces with at least Loot<kind>Keep bonuses (LOOT_KEEP_NONE for none), and salvage the rest
+ * or, with Loot<kind>Rest set, leave them on the ground. With LootUnique set, uniques and set items the account has
+ * logged at the Collector are salvaged, and the rest picked up. Mythics are always picked up, and so is a piece that
+ * was refined or carded before a monster looted it. A player's own gear that a monster looted can't be told from its
+ * drops, so it follows the settings too.
  */
 static int64 pc_lootgear(const map_session_data& sd, const struct item& item)
 {
@@ -6366,33 +6400,47 @@ static int64 pc_lootgear(const map_session_data& sd, const struct item& item)
 			return LOOTGEAR_PICKUP;
 	}
 
-	const char* setting;
+	const char* keep;
+	const char* rest;
+	int32 kind = pc_loot_kind(item);
 
-	switch (pc_loot_kind(item)) {
+	switch (kind) {
+		case LOOTKIND_UNIQUE:
+		case LOOTKIND_SET:
+			return pc_readglobalreg(&sd, add_str("LootUnique")) != 0 && pc_loot_logged(sd, item, kind)
+				? LOOTGEAR_SALVAGE : LOOTGEAR_PICKUP;
 		case LOOTKIND_CHARM:
-			setting = "LootCharm";
+			keep = "LootCharmKeep";
+			rest = "LootCharmRest";
 			break;
 		case LOOTKIND_MASTERWORK:
-			setting = "LootMasterwork";
+			keep = "LootMasterworkKeep";
+			rest = "LootMasterworkRest";
 			break;
 		case LOOTKIND_GEAR:
 			if (mapreg_readreg(reference_uid(add_str("$@LootGear"), item.nameid)) != 0) {
-				int32 bonuses = pc_item_bonuses(item);
-
-				setting = bonuses == 0 ? "LootPlain" : bonuses < 3 ? "LootMagic" : "LootRare";
-			} else if (pc_loot_other(item))
-				setting = "LootOther";
-			else
+				keep = "LootGearKeep";
+				rest = "LootGearRest";
+			} else if (pc_loot_other(item)) {
+				keep = "LootOtherKeep";
+				rest = "LootOtherRest";
+			} else
 				return LOOTGEAR_PICKUP;
 			break;
 		default:
 			return LOOTGEAR_PICKUP;
 	}
-	return pc_readglobalreg(&sd, add_str(setting));
+
+	int64 from = pc_readglobalreg(&sd, add_str(keep));
+
+	if (from != LOOT_KEEP_NONE && pc_item_bonuses(item) >= from)
+		return LOOTGEAR_PICKUP;
+	return pc_readglobalreg(&sd, add_str(rest)) != 0 ? LOOTGEAR_LEAVE : LOOTGEAR_SALVAGE;
 }
 
 /// The Shard Dust a piece of loot salvages into: what the Salvager gives (F_SalvageYield, npc/custom/crafting.txt),
-/// twice as much for a Masterwork. Other gear, which the Salvager doesn't take, goes by its tier (pc_loot_tier).
+/// twice as much for a Masterwork. Other gear, which the Salvager doesn't take, goes by its tier (pc_loot_tier), and a
+/// unique or set item gives LOOT_UNIQUE_DUST for each tier.
 static struct item pc_loot_dust(const struct item& item)
 {
 	constexpr t_itemid SHARD_DUST = 60006;
@@ -6400,12 +6448,17 @@ static struct item pc_loot_dust(const struct item& item)
 
 	dust.nameid = SHARD_DUST;
 	dust.identify = 1;
-	dust.amount = static_cast<int16>(pc_loot_tier(item) * (pc_loot_kind(item) == LOOTKIND_MASTERWORK ? 2 : 1)
-		* (1 + pc_item_bonuses(item)));
+	int32 kind = pc_loot_kind(item);
+
+	if (kind == LOOTKIND_UNIQUE || kind == LOOTKIND_SET)
+		dust.amount = static_cast<int16>(pc_loot_tier(item) * LOOT_UNIQUE_DUST);
+	else
+		dust.amount = static_cast<int16>(pc_loot_tier(item) * (kind == LOOTKIND_MASTERWORK ? 2 : 1)
+			* (1 + pc_item_bonuses(item)));
 	return dust;
 }
 
-/// Whether a player's @lootgear settings leave a piece of loot on the ground, which autoloot heeds too (#178).
+/// Whether a player's @lootfilter settings leave a piece of loot on the ground, which autoloot heeds too (#178).
 bool pc_loot_leaves(const map_session_data& sd, const struct item& item)
 {
 	return pc_lootgear(sd, item) == LOOTGEAR_LEAVE;
@@ -6445,7 +6498,7 @@ static bool pc_is_loot(const flooritem_data& fitem)
  * @param sd
  * @param fitem Item that will be picked
  * @param any_distance Custom: whether area loot, the homunculus or Greed picks it up, from any distance, rather than
- * the player by hand, so @lootgear salvages it whatever LootClickKeep says
+ * the player by hand, so @lootfilter salvages it whatever LootClickKeep says
  * @param picker Custom: the player's homunculus when it picks the item up for them (pc_homforage), which keeps the
  * player attacking and shows the homunculus picking it up; nullptr when the player does
  * @return False = fail; True = success
@@ -6511,7 +6564,7 @@ bool pc_takeitem(map_session_data *sd,flooritem_data *fitem, bool any_distance, 
 	if (DIFF_TICK(tick, item_get_tick) < 0)
 		return false;
 
-	// An item a player dropped is never salvaged, and a piece picked up by hand follows @lootgear's settings unless the
+	// An item a player dropped is never salvaged, and a piece picked up by hand follows @lootfilter's settings unless the
 	// player keeps the pieces they click (LootClickKeep, #178).
 	bool keep = !pc_is_loot(*fitem) || (!any_distance && pc_readglobalreg(sd, add_str("LootClickKeep")) != 0);
 
@@ -6571,7 +6624,7 @@ static int32 pc_takeitem_area_sub(block_list *bl, va_list ap)
  * Area loot: picks up the items within area_loot_range cells of an item the player just picked up at (x, y).
  * Items the player may not take yet, such as another player's loot, stay on the floor.
  * Players turn it off with @arealoot (npc/custom/commands.txt), which sets AreaLootOff, and choose what it does with
- * gear with @lootgear.
+ * gear with @lootfilter.
  *------------------------------------------*/
 void pc_takeitem_area(map_session_data *sd, int16 m, int16 x, int16 y)
 {
@@ -6614,7 +6667,7 @@ static int32 pc_homforage_sub(block_list *bl, va_list ap)
  * Custom: the player's homunculus picks up the loot within range cells of it that the player may take, for
  * the player, like area loot (homforage in script.cpp, for the Forager's Harness). Drops that don't fit in the bag or
  * would bring it to 90% weight stay on the floor, and so does everything for players who turned area loot off with
- * @arealoot. Gear follows @lootgear.
+ * @arealoot. Gear follows @lootfilter.
  *------------------------------------------*/
 void pc_homforage(map_session_data &sd, int32 range)
 {

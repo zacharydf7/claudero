@@ -821,7 +821,7 @@ function	script	F_ItemBonuses	{
 
 // callfunc("F_SalvageYield", <entry>{, <bulk>}): the Shard Dust the Salvager gives for inventory entry <entry> (from
 // getinventorylist), or 0 if it can't be salvaged. With <bulk> 1 a Masterwork gives 0 too, since the Salvager takes
-// those one at a time. pc_loot_dust (src/map/pc.cpp) repeats this for @lootgear.
+// those one at a time. pc_loot_dust (src/map/pc.cpp) repeats this for @lootfilter.
 function	script	F_SalvageYield	{
 	// Loot's gear list and charms, read on the first call rather than at startup, since NPCs don't run OnInit in file
 	// order. .Base is the dust multiplier: 1, or 2 for a Masterwork. A function keeps its own . variables.

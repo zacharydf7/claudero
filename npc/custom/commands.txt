@@ -7,7 +7,8 @@
 
 OnInit:
 	bindatcmd "arealoot", strnpcinfo(3) + "::OnAreaLoot";
-	bindatcmd "lootgear", strnpcinfo(3) + "::OnLootGear";
+	bindatcmd "lootfilter", strnpcinfo(3) + "::OnLootFilter";
+	.KeepNone = 9;	// a Loot<kind>Keep that keeps nothing: LOOT_KEEP_NONE in src/map/pc.cpp
 	bindatcmd "rareloot", strnpcinfo(3) + "::OnRareLoot";
 	bindatcmd "magnify", strnpcinfo(3) + "::OnMagnify";
 	bindatcmd "storagesort", strnpcinfo(3) + "::OnStorageSort";
@@ -35,58 +36,116 @@ OnAreaLoot:
 	dispbottom "Area loot is now " + (AreaLootOff ? "off" : "on") + ".";
 	end;
 
-// @lootgear: chooses what area loot, autoloot and a foraging homunculus do with each kind of loot, for this character:
-// pick it up, salvage it or leave it. Everything sets every kind at once (#178). src/map/pc.cpp reads LootPlain,
-// LootMagic, LootRare, LootCharm, LootMasterwork and LootOther (e_loot_gear), and LootClickKeep, which keeps the pieces
-// the player clicks as they are instead of salvaging them.
-OnLootGear:
-	setarray .@var$, "LootPlain", "LootMagic", "LootRare", "LootCharm", "LootMasterwork", "LootOther";
-	setarray .@gear$, "Plain gear (no bonuses)", "Magic gear (1 or 2 bonuses)", "Rare gear (3 or more bonuses)",
-		"Charms", "Masterworks", "Other gear";
-	setarray .@does$, "pick up", "turn into Shard Dust", "leave on the ground";
+// @lootfilter: chooses what area loot, autoloot and a foraging homunculus do with each kind of loot, for this
+// character (#187). src/map/pc.cpp (pc_lootgear) reads Loot<kind>Keep, the fewest bonuses a kept piece has
+// (.KeepNone keeps none), and Loot<kind>Rest, set to leave the rest on the ground instead of salvaging it, for the
+// kinds in .@var$; LootUnique, set to salvage the uniques and set items the account has logged; and LootClickKeep,
+// which keeps the pieces the player clicks as they are. Everything sets the four kinds at once.
+OnLootFilter:
+	setarray .@var$, "Gear", "Charm", "Masterwork", "Other";
+	setarray .@name$, "Loot gear", "Charms", "Masterworks", "Other gear";
 	.@kinds = getarraysize(.@var$);
 	while (true) {
-		mes "[Area Loot]";
+		mes "[Loot Filter]";
 		mes "Choose what area loot, @autoloot and a homunculus that gathers loot for you do with each kind of loot. "
 			+ "It's saved for this character.";
-		mes "Other gear is the rest of the gear monsters drop, rare official drops included.";
-		mes "Pieces you click yourself are turned into Shard Dust too if their kind is set to that, unless you set "
-			+ "Pieces you click to keep them. Uniques, set items, mythics and refined or carded gear are always picked "
+		mes "Loot gear is the Normal, Magic and Rare gear monsters drop. Other gear is the rest of the gear they drop, "
+			+ "rare official drops included.";
+		mes "Pieces you click yourself follow these settings too, but are turned into Shard Dust instead of left "
+			+ "behind, unless Clicked loot is set to keep them. Mythics and refined or carded gear are always picked "
 			+ "up as they are.";
 		if (AreaLootOff)
 			mes "^FF0000Area loot is off, so only @autoloot uses these settings and a homunculus gathers nothing. "
 				+ "Turn it back on with @arealoot.^000000";
 		next;
 		.@menu$ = "";
-		for (.@i = 0; .@i < .@kinds; .@i++)
-			.@menu$ += .@gear$[.@i] + " - ^0000FF" + .@does$[getd(.@var$[.@i])] + "^000000:";
-		.@menu$ += "Pieces you click - ^0000FF" + (LootClickKeep ? "keep as they are" : "follow these settings")
-			+ "^000000:";
+		for (.@i = 0; .@i < .@kinds; .@i++) {
+			.@keep = getd("Loot" + .@var$[.@i] + "Keep");
+			.@rest$ = getd("Loot" + .@var$[.@i] + "Rest") ? "leave" : "dust";
+			if (.@keep == 0)
+				.@does$ = "keep all";
+			else if (.@keep == .KeepNone)
+				.@does$ = .@rest$ + " all";
+			else
+				.@does$ = "keep " + .@keep + "+, " + .@rest$ + " rest";
+			.@menu$ += .@name$[.@i] + ": ^0000FF" + .@does$ + "^000000:";
+		}
+		.@menu$ += "Uniques & sets: ^0000FF" + (LootUnique ? "dust logged" : "keep all") + "^000000:";
+		.@menu$ += "Clicked loot: ^0000FF" + (LootClickKeep ? "keep all" : "filter it") + "^000000:";
 		.@q = select(.@menu$ + "^FF0000Everything^000000:Done") - 1;
+		if (.@q == .@kinds + 3)
+			close;
+		mes "[Loot Filter]";
 		if (.@q == .@kinds) {
-			LootClickKeep = !LootClickKeep;
+			mes "Uniques and set items: keep them all, or turn the ones your account has already logged at the "
+				+ "Collector into Shard Dust?";
+			mes "^FF0000There's no getting them back, even for another character to wear.^000000";
+			next;
+			LootUnique = select("Keep them all:Dust the logged ones") - 1;
 			continue;
 		}
-		if (.@q > .@kinds)
-			.@q--;
-		if (.@q > .@kinds)
-			close;
-		mes "[Area Loot]";
-		if (.@q == .@kinds) {
-			mes "Everything: what should happen to every kind of loot above?";
-			mes "^FF0000Careful: this covers Masterworks and other gear too, so a rare official drop can end up as dust "
-				+ "or left behind.^000000";
+		if (.@q == .@kinds + 1) {
+			mes "Pieces you click yourself: keep them all, or filter them like the rest? The ones the filter doesn't "
+				+ "keep are turned into Shard Dust, never left behind.";
+			next;
+			LootClickKeep = select("Filter them:Keep them all") - 1;
+			continue;
+		}
+		if (.@q == .@kinds + 2) {
+			.@q = .@kinds;
+			mes "Everything: which pieces of the four kinds of gear above should be kept?";
+			mes "^FF0000Careful: this covers Masterworks and other gear too, so a rare official drop can end up as "
+				+ "dust or left behind.^000000";
 		} else
-			mes .@gear$[.@q] + ": what should happen to it?";
-		mes "Salvaging gives the same Shard Dust as the Artisan. Other gear, which the Artisan doesn't take, gives dust "
-			+ "by its tier. There's no getting the gear back.";
+			mes .@name$[.@q] + ": which pieces should be kept?";
 		next;
-		.@do = select("Pick it up:Turn it into Shard Dust:Leave it on the ground") - 1;
+		.@keep = select("Keep all:Keep 1+ bonuses:Keep 2+ bonuses:Keep 3+ bonuses:Keep 4+ bonuses:Keep none") - 1;
+		if (.@keep == 5)
+			.@keep = .KeepNone;
+		.@rest = 0;
+		if (.@keep) {
+			mes "[Loot Filter]";
+			mes "What about the pieces you don't keep? Salvaging gives the same Shard Dust as the Artisan. Other "
+				+ "gear, which the Artisan doesn't take, gives dust by its tier. There's no getting the gear back.";
+			next;
+			.@rest = select("Turn them into Shard Dust:Leave them on the ground") - 1;
+		}
 		for (.@i = 0; .@i < .@kinds; .@i++) {
-			if (.@q == .@kinds || .@q == .@i)
-				setd .@var$[.@i], .@do;
+			if (.@q == .@kinds || .@q == .@i) {
+				setd "Loot" + .@var$[.@i] + "Keep", .@keep;
+				setd "Loot" + .@var$[.@i] + "Rest", .@rest;
+			}
 		}
 	}
+
+// Moves @lootgear's settings, which @lootfilter replaced (#187), over to it: LootPlain, LootMagic and LootRare for gear
+// with no bonuses, one or two and three or more, and LootCharm, LootMasterwork and LootOther for those kinds, each 0 to
+// pick up, 1 to salvage and 2 to leave. Gear keeps every band from the lowest one picked up, so nothing picked up
+// before is salvaged; the rest goes the way of the highest band below it.
+S_MigrateLoot:
+	if (!LootPlain)
+		LootGearKeep = 0;
+	else if (!LootMagic) {
+		LootGearKeep = 1;
+		LootGearRest = LootPlain == 2;
+	} else if (!LootRare) {
+		LootGearKeep = 3;
+		LootGearRest = LootMagic == 2;
+	} else {
+		LootGearKeep = .KeepNone;
+		LootGearRest = LootRare == 2;
+	}
+	setarray .@var$, "Charm", "Masterwork", "Other";
+	for (.@i = 0; .@i < getarraysize(.@var$); .@i++) {
+		.@old = getd("Loot" + .@var$[.@i]);
+		setd "Loot" + .@var$[.@i] + "Keep", .@old ? .KeepNone : 0;
+		setd "Loot" + .@var$[.@i] + "Rest", .@old == 2;
+		setd "Loot" + .@var$[.@i], 0;
+	}
+	LootPlain = 0;
+	LootMagic = 0;
+	LootRare = 0;
+	return;
 
 // @rareloot: turns on or off a chat line for each item this character gets that drops less than 1% of the time.
 // src/map/pc.cpp reads RareLoot.
@@ -170,6 +229,8 @@ OnResetRates:
 OnPCLoginEvent:
 	if (QAMode)
 		callsub S_ApplyRates;
+	if (LootPlain || LootMagic || LootRare || LootCharm || LootMasterwork || LootOther)
+		callsub S_MigrateLoot;
 	end;
 
 // The boosts show as the Battle Manual and Bubble Gum icons, only while above normal, and survive death. The tool's
