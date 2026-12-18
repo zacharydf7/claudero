@@ -33,9 +33,10 @@ the Venture, the run goes straight from stage to stage.
 
 When the run ends, a chest opens and everyone inside takes a share: EXP, zeny, Shard Dust and a few finds. Each
 character's first chest of the day in each Venture also holds a bonus: one more find, a better piece of gear, Growth
-Shards, and a chance at rarer shards and a unique. The Labyrinth pays out differently, with a chest on each of its
-three floors holding shards, gear and Threads. Your account's first clear of a Venture also gives a gift and one of
-its uniques.
+Shards, and a chance at rarer shards and a unique. After that, the day's chests in that Venture hold the EXP in full, a
+quarter of the zeny and Shard Dust, and one common find, but none of the extra rewards some Ventures pay for their run.
+The Labyrinth pays out differently, with a chest on each of its three floors holding shards, gear and Threads. Your
+account's first clear of a Venture also gives a gift and one of its uniques.
 
 ## Empowered runs
 
