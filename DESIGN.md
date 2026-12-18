@@ -368,8 +368,8 @@ to the next, so a new player always knows where to go and never has to look up a
   Roadside Cutpurses, Burrow Moles, Grove Monkeys and Briar Spiders. Piglets, beetles, wasps, cutpurses and monkeys come
   to the aid of their own kind; cutpurses pick up loot; moles hide when hurt; and the spiders attack
   on sight. Two rare monsters respawn slowly: the Lucky Hare, which carries treasure and teleports away when hit, and
-  the Old Tusker, a great boar that calls Hedge Piglets at half HP. The road's boss, the Briar Matron, comes every 45 to
-  60 minutes, webs its prey and brings Briar Spiders. Every one of them, the rare monsters and the boss included, has a
+  the Old Tusker, a great boar that calls Hedge Piglets at half HP. The road's boss, the Briar Matron, comes every 22 to
+  30 minutes, webs its prey and brings Briar Spiders. Every one of them, the rare monsters and the boss included, has a
   card of its own. The road's monsters also drop Greenwood Twigs, Nettle Stingers and Briar Silk, which an Archer can
   turn into arrows with Arrow Crafting. Six uniques drop only there: the Thornback Shell from the beetles, Cutpurse's
   Knife from the cutpurses, the Greenwood Bow from the monkeys, Lucky Hare's Foot, the Tuskhide Guard from the Old
@@ -380,7 +380,7 @@ to the next, so a new player always knows where to go and never has to look up a
   sleep; Shriekroots and Bloomtraps stay rooted, the Shriekroots shrieking and the traps holding whoever comes close;
   and the bats attack on sight and drink blood. Two rare monsters respawn slowly: the Pearl Snail, which carries
   treasure in a hard shell and teleports away below half HP, and the Bloodwing, a great bat that calls Hollow Bats.
-  The hollow's boss, the Glowfly Queen, comes every 45 to 60 minutes, puts her prey to sleep and brings Glowflies. Every
+  The hollow's boss, the Glowfly Queen, comes every 22 to 30 minutes, puts her prey to sleep and brings Glowflies. Every
   one of them, the rare monsters and the boss included, has a card of its own. The hollow's monsters also drop Puffcap
   Dust, Shriekroot Fiber and Mossy Pebbles, which Arrow Crafting turns into Flash, Silence and Stone Arrows. Six
   uniques drop only there: the Sporecap Hat from the Capspores, the Nutcracker from the Nutthieves, the Shriekroot Staff
@@ -393,7 +393,7 @@ to the next, so a new player always knows where to go and never has to look up a
   give chase; and the Dead Delvers and Carrion Flies attack on sight, the flies blinding their prey. Two rare monsters
   respawn slowly: the Amber Egg Sac, which carries treasure, cannot move and only spits feebly, but sends out Brood
   Soldiers to guard it once hurt, and the Delver Foreman, a dead overseer that calls Dead Delvers at half HP. The den's
-  boss, the Brood Queen, comes every 45 to 60 minutes, stuns her prey and brings Brood Soldiers and Nurses. Every one of
+  boss, the Brood Queen, comes every 22 to 30 minutes, stuns her prey and brings Brood Soldiers and Nurses. Every one of
   them, the rare monsters and the boss included, has a card of its own. The den's monsters also drop Brood Chitin, Lamp
   Oil and Carrion Wings, which Arrow Crafting turns into Iron and Fire Arrows and Arrows of Wind. Six uniques drop only
   there: the Soldier's Mandible from the Brood Soldiers, the Delver's Helm from the Dead Delvers, the Carrion Treads
@@ -405,7 +405,7 @@ to the next, so a new player always knows where to go and never has to look up a
   throw stones; Cave Bears stun, Rock Adders poison and Crag Condors strike with the wind; Poachers shoot from
   range, and the slow Cairn Golems are hard as rock. Two rare monsters respawn slowly: the Poacher Chief, who drugs
   his prey to sleep and calls Poachers at half HP, and Old Greyback, a grizzly that stuns and lashes out in a short
-  fury once badly hurt. The hills' boss, the Pack Leader, a great wolf, comes every 30 to 40 minutes and brings a pack
+  fury once badly hurt. The hills' boss, the Pack Leader, a great wolf, comes every 15 to 20 minutes and brings a pack
   of Hill Wolves with it. The regular and rare monsters each have a card of their own, and the Pack Leader drops the
   Vagabond Wolf Card. The hills' monsters also drop Cairn Shards, Bear Sinew and Condor Plumes, which Arrow Crafting
   turns into Steel, Stun and Sharp Arrows. Six uniques drop only there: the Forest Hunter's Recurve from the Hill
@@ -426,7 +426,7 @@ to the next, so a new player always knows where to go and never has to look up a
   woods, the Wailing Banshee and the Lantern Ghost, which teleports away when hit and carries treasure. The woods'
   trees drop Cursed Bark for the Guild Hall's Arcanum and its spirits Ectoplasm for the Alchemy Lab, and each of its
   14 monsters has a card of its own. Two bosses haunt it (npc/custom/haunted_woods.txt), the Headless Horseman every
-  60 to 90 minutes and the Hollow King, an MVP, every 4 to 4.5 hours. The Horseman rides a loop through the woods, and
+  30 to 45 minutes and the Hollow King, an MVP, every 2 to 2.25 hours. The Horseman rides a loop through the woods, and
   the King holds the clearing at its heart. At 60% HP the King blinds those near him and raises a Hanging Tree; under
   25% he flickers around the clearing and calls the Horseman to his side. The Horseman drops the Horseman's Lantern,
   and the King the Hollow King's Crown, a card and Hollow Crown Shards. The woods' monsters also drop five materials,
@@ -447,7 +447,7 @@ to the next, so a new player always knows where to go and never has to look up a
   Crabs, come to the aid of their own kind; Pale Newts poison, Moon Jellies sting their prey to sleep and Mire Kappas
   curse; Ink Squids squirt blinding ink from range, and Gloom Eels close in unseen to strike with a shock; the slow
   Mossback Turtles are hard as rock and stun, and Fen Drakes strike with water and spit frost. The Giant Dragonfly
-  still comes every 10 to 15 minutes. Each of the nine has a card of its own.
+  still comes every 5 minutes. Each of the nine has a card of its own.
 - Below it, the Moonlit Hollows' drowned crypt (F2 and F3, levels 28 to 32) holds the dead of an old moon-worshipping
   court and their keepers: Tomb Hoppers that stun; Chained Mourners that curse; Drowned Prisoners that
   help their own kind and slow their prey; Funeral Puppets that cast Soul Strike; Moon Acolytes that silence casters;
@@ -457,7 +457,7 @@ to the next, so a new player always knows where to go and never has to look up a
   best Job experience. They also drop Tarnished Silver, Mourning Veils, Moonstone Chips, Foxfire Embers and Lacquer
   Shards, which Arrow Crafting turns into Silver, Cursed, Crystal, Fire and Sleep Arrows. Two rare monsters respawn
   slowly: the Deadeye Warden on F2, a dead archer of the court who shoots twice at a time and blinds, and the Moon
-  Hermit on F3, who freezes and silences from range. The crypt's boss, the Crypt Warden, comes to F3 every 40 to 60
+  Hermit on F3, who freezes and silences from range. The crypt's boss, the Crypt Warden, comes to F3 every 20 to 30
   minutes; it curses and raises Chained Mourners at half HP. All three have a card of their own. Six uniques drop only
   in the crypt and the court: the Tomb Seal from the Tomb Hoppers, the Puppeteer's Strings from the Funeral Puppets, the
   Foxfur Wrap from the Moon Foxes, the Deadeye's Longbow from the Deadeye Warden, the Moon Hermit's Staff from the Moon
@@ -490,7 +490,7 @@ to the next, so a new player always knows where to go and never has to look up a
   Ylva sends players after three pieces of cooling slag, one on the road and two in the hollow (Where the Fire Fell).
   Finishing it opens a cleft in the hollow's south-west roots into Forgefall Crater (levels 97 to 99), the cave where
   the piece came down, with Unfinished Einherjar, Unfinished Archers, Cinderwasps, Blazeroots and its own waypoint.
-  The Heartfire, the forge's living fire, spawns in its deepest chamber every 60 to 90 minutes. It casts Meteor Storm
+  The Heartfire, the forge's living fire, spawns in its deepest chamber every 30 to 45 minutes. It casts Meteor Storm
   and calls Unfinished Einherjar at half health. It drops the Heartfire Card and the Heartfire Plate, a unique, and has
   a trophy in the Hall of Trophies. Hunter's Rest's Camp Cook makes two dishes from Emberfall drops for characters who
   have beaten the Queen (meals.txt): a forgefire roast (ATK and MATK +5%) and an ashcap broth (10% less damage from
@@ -502,6 +502,14 @@ to the next, so a new player always knows where to go and never has to look up a
 - Every act map is a clone of an official map with its own name, monsters and NPCs, so official content stays where
   it was and can be replaced piece by piece. deploy/maps.py builds the clones on the server and in the client.
 - Each area shows its name and recommended power when a player walks in.
+- Gravestones (#180, npc/custom/tombs.txt): a rare monster or field boss leaves a gravestone where it fell until it
+  respawns, showing who killed it, when, and how long until it returns. For a cost in its own map's materials (Kafra
+  storage and lockers count), the gravestone summons another one beside it, which drops like the natural one but leaves
+  no gravestone; each player has one summon out at a time, or another 10 minutes after the last. The Hollow King, whose
+  phases the Haunted Woods' script runs for one King at a time, can't be summoned, and a summoned Headless Horseman
+  doesn't ride the woods' loop. So far Act 1, Emberfall and the Christmas maps have them, and their rare and boss
+  respawns take half as long as they used to. A gravestone needs a boss_monster spawn line, so the rares there no longer
+  roll as elites. They still come back after a fixed time, as before; only the field bosses' respawns vary.
 - Waypoints work like Diablo 2's, but every map has one near its entrance: touching one discovers it for the whole
   account, and any waypoint travels to the ones discovered in its own act, so each act feels like its own place; the
   Caravan Masters travel between the camps. Entering any map of an act makes its camp the save point, so dying or
@@ -1233,12 +1241,12 @@ to the next, so a new player always knows where to go and never has to look up a
   a unique, and always two
   of his Horns; five Horns buy the Bell, so bad luck never costs more than a few kills. Santa's hat is the reward for
   beating Krampus. Two rare monsters, tougher than the regulars but not bosses, roam three of each at a time, and every
-  one comes back 5 minutes after it dies: the Wicked Snowmen on the snowfield, which freeze their prey and call Snowdrop
-  Jellies at half HP, and the Patchwork Bears on the Toy Factory's first floor, which stun, call Jacks-in-the-Box at
-  half HP and lash out once badly hurt. Each event
+  one comes back 2.5 minutes after it dies: the Wicked Snowmen on the snowfield, which freeze their prey and call
+  Snowdrop Jellies at half HP, and the Patchwork Bears on the Toy Factory's first floor, which stun, call
+  Jacks-in-the-Box at half HP and lash out once badly hurt. Each event
   monster also drops a card of its own instead of an official one, 0.2% of the time from the regular monsters and 10%
   from the rare monsters and the two bosses, the Blizzard Knight and Krampus, so all twelve can be collected within the
-  month. The Blizzard Knight comes back every 10 to 15 minutes and Krampus every 15 to 20, and killing each earns a
+  month. The Blizzard Knight comes back every 5 to 7.5 minutes and Krampus every 7.5 to 10, and killing each earns a
   trophy in the Guild Hall. None of their drops are official items anymore. Besides candy canes and their cards, each
   drops one or two of six materials of the event's own (Frost Gel, Stolen Ribbons, Gingerbread Crumbs, Yeti Fur,
   Clockwork Cogs and Sugar Frosting), 30% to 75% of the time for each player, and now and then a treat; the rare

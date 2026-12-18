@@ -1,0 +1,110 @@
+//===== Gravestone summons (#180) ============================
+//= A rare monster or field boss on our maps (a boss_monster spawn line) leaves a gravestone where it fell until it
+//= respawns. Clicking it shows who killed it and when, as rAthena's MvP tombs do (run_tomb in src/map/npc.cpp hands the
+//= click to OnTomb), and for the monsters below offers to summon it beside the gravestone for that map's materials,
+//= counted with F_Have and taken with F_Take (fetch.txt), so Kafra storage and lockers count. A player has one summon
+//= out at a time, or a new one 10 minutes after the last, in case it fled or teleported out of reach. A summon drops
+//= as the natural one does but leaves no gravestone, since it has no spawn line.
+//============================================================
+-	script	TombSummon	-1,{
+	end;
+
+OnInit:
+	// Each monster's cost, as <item>, <amount> (.Cost<monster ID>): a material its own map drops, about what that map
+	// yields while waiting out the respawn. The Hollow King is left out: the Haunted Woods' script (haunted_woods.txt)
+	// runs his phases for one King at a time. It also drives only the spawned Headless Horseman, so a summoned one
+	// fights where it stands rather than riding the woods' loop.
+	// Greenwood Road (a1_fild01): Greenwood Twig, Nettle Stinger, Briar Silk
+	setarray .Cost31128, 60038, 15;	// Lucky Hare
+	setarray .Cost31129, 60039, 10;	// Old Tusker
+	setarray .Cost31130, 60040, 20;	// Briar Matron
+	// a1_fild02: Mossy Pebble, Shriekroot Fiber, Puffcap Dust
+	setarray .Cost31140, 60043, 15;	// Pearl Snail
+	setarray .Cost31141, 60042, 10;	// Bloodwing
+	setarray .Cost31142, 60041, 20;	// Glowfly Queen
+	// a1_den: Brood Chitin, Lamp Oil, Carrion Wing
+	setarray .Cost31150, 60045, 15;	// Amber Egg Sac
+	setarray .Cost31151, 60046, 10;	// Delver Foreman
+	setarray .Cost31152, 60047, 20;	// Brood Queen
+	// a1_fild03: Condor Plume, Bear Sinew, Cairn Shard
+	setarray .Cost31160, 60050, 10;	// Poacher Chief
+	setarray .Cost31161, 60049, 15;	// Old Greyback
+	setarray .Cost31002, 60048, 15;	// Pack Leader
+	// The Haunted Woods (a1_fild04): Cracked Lantern Glass, Wisp Essence, Grave Moss, Wraith Thread
+	setarray .Cost31109, 60029, 20;	// Lantern Ghost
+	setarray .Cost31110, 60027, 10;	// Night Mare
+	setarray .Cost31111, 60028, 10;	// Forest Wraith
+	setarray .Cost31112, 60030, 15;	// Wailing Banshee
+	setarray .Cost31113, 60030, 25;	// Headless Horseman
+	// a1_dun01 has no material of its own: Squid Ink
+	setarray .Cost31012, 1024, 5;	// Giant Dragonfly
+	// a1_dun02 and a1_dun03: Tarnished Silver, Mourning Veil, Moonstone Chip
+	setarray .Cost31170, 60070, 10;	// Deadeye Warden
+	setarray .Cost31171, 60071, 10;	// Moon Hermit
+	setarray .Cost31172, 60072, 20;	// Crypt Warden
+	// a1_dun04: Lacquer Shard
+	setarray .Cost31001, 60074, 5;	// Moonlit Lady
+	// Emberfall (a1_ember01 to 03): Smoldering Hide, Slag Chitin, Soulfire Spore, Kindled Wing, Blazeroot Fiber,
+	// Forge Heartcoal
+	setarray .Cost31497, 60401, 15;	// Molten Hare
+	setarray .Cost31498, 60402, 10;	// Slag Tusker
+	setarray .Cost31499, 60402, 20;	// Ember Matron
+	setarray .Cost31500, 60403, 15;	// Cinderdrop
+	setarray .Cost31501, 60404, 10;	// Ashwing
+	setarray .Cost31502, 60405, 20;	// Kindled Queen
+	setarray .Cost31503, 60178, 25;	// Heartfire
+	// Christmas (christmas.txt): Frost Gel, Yeti Fur, Gingerbread Crumb, Clockwork Cog
+	setarray .Cost31166, 60057, 5;	// Wicked Snowman
+	setarray .Cost31064, 60060, 10;	// Blizzard Knight
+	setarray .Cost31167, 60059, 5;	// Patchwork Bear
+	setarray .Cost31065, 60061, 10;	// Krampus
+	end;
+
+OnTomb:
+	.@mob = @tomb_mob;
+	.@name$ = @tomb_name$;
+	mes "[ ^EE0000" + .@name$ + "^000000 ]";
+	mes "Has met its demise";
+	mes "Time of death : ^EE0000" + @tomb_time$ + "^000000";
+	mes "Defeated by";
+	mes "[^EE0000" + @tomb_killer$ + "^000000]";
+	if (@tomb_minutes)
+		mes "Returns in about ^EE0000" + @tomb_minutes + "^000000 minute" + (@tomb_minutes == 1 ? "" : "s");
+	.@item = getd(".Cost" + .@mob + "[0]");
+	.@need = getd(".Cost" + .@mob + "[1]");
+	if (!.@item)
+		close;
+	next;
+	mes "[ ^EE0000" + .@name$ + "^000000 ]";
+	mes "The gravestone still stirs. An offering of this land's materials could call the " + .@name$ + " back:";
+	mes "^0000FF" + .@need + "^000000 " + getitemname(.@item) + " (you have " + callfunc("F_Have", .@item) + ")";
+	if (select("Summon the " + .@name$ + ":Leave it") == 2)
+		close;
+	next;
+	mes "[ ^EE0000" + .@name$ + "^000000 ]";
+	// The last summon is still out while a monster of its kind holds its unit ID, for up to 10 minutes.
+	.@cid = getcharid(0);
+	.@out = getd(".Out" + .@cid);
+	if (.@out && unitexists(.@out) && gettimetick(2) < getd(".OutTime" + .@cid) + 600) {
+		getunitdata .@out, .@unit;
+		if (.@unit[UMOB_MOBID] == getd(".OutMob" + .@cid)) {
+			mes "Your last summon is still out there. Defeat it, or come back in a few minutes.";
+			close;
+		}
+	}
+	if (!unitexists(@tomb_id)) {
+		mes "The gravestone has crumbled: the " + .@name$ + " has risen on its own.";
+		close;
+	}
+	if (callfunc("F_Have", .@item) < .@need) {
+		mes "You don't have enough, even counting your Kafra storage and bought lockers.";
+		close;
+	}
+	callfunc "F_Take", .@item, .@need;
+	monster strcharinfo(3), @tomb_x, @tomb_y, "--ja--", .@mob, 1;
+	setd ".Out" + .@cid, $@mobid[0];
+	setd ".OutMob" + .@cid, .@mob;
+	setd ".OutTime" + .@cid, gettimetick(2);
+	mes "The ground shakes, and the " + .@name$ + " claws its way out of the grave!";
+	close;
+}

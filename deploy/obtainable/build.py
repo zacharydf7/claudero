@@ -18,8 +18,8 @@ had when:
   Original, deploy/foils/build.py), which any card can drop as.
 
 An entry belongs to an event when everything that brings it does: monsters whose every map is one of the event's
-(events.json's slow spawns), and items only those monsters, the event's script and the event's place (EVENT_PLACES)
-give.
+(its maps' prefix in deploy/acts/build.py's EVENTS), and items only those monsters, the event's script and the event's
+place (EVENT_PLACES) give.
 
 Rerun it after deploy/database/build.py, deploy/items/build.py or deploy/acts/build.py, or after changing a script that
 gives items, from anywhere: python deploy/obtainable/build.py
@@ -45,7 +45,7 @@ GIVES = re.compile(r'\b(?:getitem[23]?|makeitem[234]?|rentitem2?|getnameditem)\s
 NUMBER = re.compile(r'\b(\d{5,6})\b')
 OPENS = re.compile(r'\bget(?:rand)?groupitem\s*\(?\s*(IG_\w+)')
 # Scripts that list items as data, not as rewards.
-DATA_TABLES = {'sockets.txt', 'uniques.txt', 'power.txt', 'hunt_data.txt'}
+DATA_TABLES = {'sockets.txt', 'uniques.txt', 'power.txt', 'hunt_data.txt', 'tombs.txt'}
 GROUP_DBS = ['db/re/item_group_db.yml', 'db/import/item_group_db.yml']
 NORMAL = ''
 
@@ -59,6 +59,8 @@ def _module(name, path):
 
 # The hunt planner's builder, for its item table, YAML loader and loaded scripts
 hunt = _module('hunt_build', 'deploy/hunt/build.py')
+# The Acts and Events builder, for each event's maps
+acts = _module('acts_build', 'deploy/acts/build.py')
 
 
 def load(name):
@@ -85,17 +87,18 @@ def groups(by_aegis):
 
 def render():
     """obtainable.json's text."""
-    db, sources, events = load('database.json'), load('items.json')['sources'], load('events.json')['events']
+    db, sources = load('database.json'), load('items.json')['sources']
     items, by_aegis = hunt.item_table()
     known = {item['id'] for item in db['items']}
-    event_maps = {event['key']: {spawn['map'] for spawn in event['respawns']} for event in events}
+    prefixes = {key: event['maps'] for key, event in acts.EVENTS.items()}
 
     # {monster ID: the events it belongs to, or NORMAL} for every monster players can meet.
     met = {}
     for monster in db['monsters']:
         maps = {name for name, _ in monster['maps']}
         if maps or monster['id'] >= CUSTOM_MONSTERS:
-            met[monster['id']] = {key for key, where in event_maps.items() if maps and maps <= where} or {NORMAL}
+            met[monster['id']] = {key for key, prefix in prefixes.items()
+                                  if maps and all(name.startswith(prefix) for name in maps)} or {NORMAL}
 
     had = defaultdict(set)   # {item ID: the events that bring it, or NORMAL}
     for monster in db['monsters']:
@@ -113,7 +116,7 @@ def render():
         if Path(path).name in DATA_TABLES:
             continue
         text = (ROOT / path).read_text(encoding='utf-8', errors='replace')
-        tag = Path(path).stem if Path(path).stem in event_maps else NORMAL
+        tag = Path(path).stem if Path(path).stem in prefixes else NORMAL
         own = {int(n) for n in NUMBER.findall(text) if int(n) >= CUSTOM_ITEMS}
         for found in {int(n) for n in GIVES.findall(text)} | own:
             if found in known:
@@ -147,7 +150,7 @@ def render():
 
     on_event = {key: {'monsters': sorted(m for m, tags in met.items() if tags == {key}),
                       'items': sorted(i for i, tags in had.items() if tags == {key} and i in known)}
-                for key in event_maps}
+                for key in prefixes}
     out = {'hidden': {'monsters': sorted(m['id'] for m in db['monsters'] if m['id'] not in met),
                       'items': sorted(known - {i for i, tags in had.items() if tags})},
            'events': on_event}

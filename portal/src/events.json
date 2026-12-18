@@ -80,31 +80,11 @@
     {
      "map": "xm_fild01",
      "place": "Lutie Snowfield",
-     "mob": 31166,
-     "amount": 3,
-     "minutes": [
-      5,
-      5
-     ]
-    },
-    {
-     "map": "xm_fild01",
-     "place": "Lutie Snowfield",
      "mob": 31064,
      "amount": 1,
      "minutes": [
-      10,
-      15
-     ]
-    },
-    {
-     "map": "xm_toy01",
-     "place": "Toy Factory F1",
-     "mob": 31167,
-     "amount": 3,
-     "minutes": [
       5,
-      5
+      7
      ]
     },
     {
@@ -113,8 +93,8 @@
      "mob": 31065,
      "amount": 1,
      "minutes": [
-      15,
-      20
+      7,
+      10
      ]
     }
    ],

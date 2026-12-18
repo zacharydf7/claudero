@@ -40,8 +40,8 @@ event's own things: materials, treats, candy canes, and now and then one of its 
 - **Toy Factory F1:** Gingerbread Man, Frosted Cookie and Jack-in-the-Box, plus three rare Patchwork Bears.
 - **Toy Factory F2:** Toy Soldier, Clockwork Doll and Jack-in-the-Box, and Krampus.
 
-A Wicked Snowman or Patchwork Bear comes back 5 minutes after it dies, the Blizzard Knight 10 to 15 minutes and
-Krampus 15 to 20. The [Events](/events) page counts down to each.
+A Wicked Snowman or Patchwork Bear comes back 2.5 minutes after it dies, the Blizzard Knight 5 to 7.5 minutes and
+Krampus 7.5 to 10. The [Events](/events) page counts down to the two bosses.
 
 ## Drops
 

@@ -1120,7 +1120,7 @@ a1_fild04,372,292,2	script	Scholar#a1side	1_M_LIBRARYMASTER,{
 		close;
 	case 1:
 		if (checkquest(91017, HUNTING) != 2) {
-			mes "The warden comes to the north-west halls of the third floor every 40 to 60 minutes. Nobody has seen " +
+			mes "The warden comes to the north-west halls of the third floor every 20 to 30 minutes. Nobody has seen " +
 				"it leave.";
 			close;
 		}

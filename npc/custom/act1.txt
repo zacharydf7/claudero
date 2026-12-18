@@ -121,8 +121,8 @@ a1_ember03,47,29,0	warp	a1_ember03_ember02	1,1,a1_ember02,134,136
 // Greenwood Road (1-12): its own monsters (db/import/mob_db.yml). Hedge Piglets, Thornback Beetles, Nettle Wasps,
 // Roadside Cutpurses and Grove Monkeys come to the aid of their own kind; cutpurses pick up loot;
 // and the Briar Spiders attack on sight.
-// Two rare ones respawn slowly: the Lucky Hare every 30 to 50 minutes and the Old Tusker every 20 to 30. The
-// road's boss, the Briar Matron, comes every 45 to 60 minutes.
+// Two rare ones respawn slowly: the Lucky Hare every 15 minutes and the Old Tusker every 10. The
+// road's boss, the Briar Matron, comes every 22 to 30 minutes.
 // The official monsters that drop the twelve common cards (Poring, Fabre and the rest) moved to the Memory Rift.
 a1_fild01,0,0	monster	Dew Slime	31117,30
 a1_fild01,0,0	monster	Clover Grub	31118,25
@@ -135,16 +135,16 @@ a1_fild01,0,0	monster	Roadside Cutpurse	31124,12
 a1_fild01,0,0	monster	Burrow Mole	31125,15
 a1_fild01,0,0	monster	Grove Monkey	31126,12
 a1_fild01,0,0	monster	Briar Spider	31127,10
-a1_fild01,0,0	monster	Lucky Hare	31128,1,1800000,1200000
-a1_fild01,0,0	monster	Old Tusker	31129,1,1200000,600000
-a1_fild01,0,0	boss_monster	Briar Matron	31130,1,2700000,900000
+a1_fild01,0,0	boss_monster	Lucky Hare	31128,1,900000
+a1_fild01,0,0	boss_monster	Old Tusker	31129,1,600000
+a1_fild01,0,0	boss_monster	Briar Matron	31130,1,1350000,450000
 
 // Spore Hollow (12-18): its own monsters (db/import/mob_db.yml). Rot Roaches and Rootworms come to the aid of their own
 // kind; Nutthieves pick up loot; Glowflies put their prey to sleep; Shriekroots and Bloomtraps
 // stay rooted, the Shriekroots shrieking and the traps holding whoever comes close; and the Hollow Bats attack on
 // sight.
-// Two rare ones respawn slowly: the Pearl Snail every 30 to 50 minutes and the Bloodwing every 20 to 30. The
-// hollow's boss, the Glowfly Queen, comes every 45 to 60 minutes.
+// Two rare ones respawn slowly: the Pearl Snail every 15 minutes and the Bloodwing every 10. The
+// hollow's boss, the Glowfly Queen, comes every 22 to 30 minutes.
 a1_fild02,0,0	monster	Capspore	31131,30
 a1_fild02,0,0	monster	Rot Roach	31132,15
 a1_fild02,0,0	monster	Mosshopper	31133,20
@@ -154,16 +154,16 @@ a1_fild02,0,0	monster	Rootworm	31136,15
 a1_fild02,0,0	monster	Shriekroot	31137,12
 a1_fild02,0,0	monster	Bloomtrap	31138,8
 a1_fild02,0,0	monster	Hollow Bat	31139,10
-a1_fild02,0,0	monster	Pearl Snail	31140,1,1800000,1200000
-a1_fild02,0,0	monster	Bloodwing	31141,1,1200000,600000
-a1_fild02,165,260,15,15	boss_monster	Glowfly Queen	31142,1,2700000,900000
+a1_fild02,0,0	boss_monster	Pearl Snail	31140,1,900000
+a1_fild02,0,0	boss_monster	Bloodwing	31141,1,600000
+a1_fild02,165,260,15,15	boss_monster	Glowfly Queen	31142,1,1350000,450000
 
 // Rotwood Den (15-20): its own monsters (db/import/mob_db.yml), an ant brood nesting among dead miners and scavengers.
 // Each brood caste comes to the aid of its own kind, and the Brood Nurses heal the hurt; Corpse
 // Blooms poison; Root Lurkers vanish into the roots as they give chase; and the Dead Delvers and Carrion Flies attack
 // on sight, the flies blinding their prey.
-// Two rare ones respawn slowly: the Amber Egg Sac every 30 to 50 minutes and the Delver Foreman every 20 to 30.
-// The den's boss, the Brood Queen, comes every 45 to 60 minutes.
+// Two rare ones respawn slowly: the Amber Egg Sac every 15 minutes and the Delver Foreman every 10.
+// The den's boss, the Brood Queen, comes every 22 to 30 minutes.
 a1_den,0,0	monster	Brood Worker	31143,18
 a1_den,0,0	monster	Corpse Bloom	31144,15
 a1_den,0,0	monster	Brood Soldier	31145,12
@@ -171,15 +171,15 @@ a1_den,0,0	monster	Brood Nurse	31146,8
 a1_den,0,0	monster	Dead Delver	31147,10
 a1_den,0,0	monster	Root Lurker	31148,8
 a1_den,0,0	monster	Carrion Fly	31149,8
-a1_den,0,0	monster	Amber Egg Sac	31150,1,1800000,1200000
-a1_den,60,65,12,12	monster	Delver Foreman	31151,1,1200000,600000
-a1_den,0,0	boss_monster	Brood Queen	31152,1,2700000,900000
+a1_den,0,0	boss_monster	Amber Egg Sac	31150,1,900000
+a1_den,60,65,12,12	boss_monster	Delver Foreman	31151,1,600000
+a1_den,0,0	boss_monster	Brood Queen	31152,1,1350000,450000
 
 // Wolfrun Hills (18-24): its own monsters (db/import/mob_db.yml), the beasts of the rocky hills and the poachers who
 // hunt them. Hill Wolves come to the aid of their own kind and Scrub Raccoons throw stones; Cave
 // Bears stun, Rock Adders poison and Crag Condors strike with the wind; Poachers shoot from range, and the Cairn
-// Golems stand slow and hard as rock. Two rare ones respawn slowly: the Poacher Chief every 20 to 30 minutes and
-// Old Greyback every 30 to 50. The hills' boss, the Pack Leader, comes every 30 to 40 minutes.
+// Golems stand slow and hard as rock. Two rare ones respawn slowly: the Poacher Chief every 10 minutes and
+// Old Greyback every 15. The hills' boss, the Pack Leader, comes every 15 to 20 minutes.
 a1_fild03,0,0	monster	Hill Wolf	31153,25
 a1_fild03,0,0	monster	Cave Bear	31154,10
 a1_fild03,0,0	monster	Rock Adder	31155,15
@@ -187,16 +187,16 @@ a1_fild03,0,0	monster	Scrub Raccoon	31156,18
 a1_fild03,0,0	monster	Crag Condor	31157,12
 a1_fild03,0,0	monster	Poacher	31158,10
 a1_fild03,0,0	monster	Cairn Golem	31159,8
-a1_fild03,220,125,15,15	monster	Poacher Chief	31160,1,1200000,600000
-a1_fild03,0,0	monster	Old Greyback	31161,1,1800000,1200000
-a1_fild03,0,0	boss_monster	Pack Leader	31002,1,1800000,600000
+a1_fild03,220,125,15,15	boss_monster	Poacher Chief	31160,1,600000
+a1_fild03,0,0	boss_monster	Old Greyback	31161,1,900000
+a1_fild03,0,0	boss_monster	Pack Leader	31002,1,900000,300000
 
 // Haunted Woods (18-28): official monsters retuned to the woods, with new names, elements and behaviors
 // (db/import/mob_db.yml). Ghost Wolves hunt in packs of three and Grave Spores grow in clusters, each kept to a
 // small area and slow to come back (1 to 1.5 minutes), so no spot refills as fast as it's cleared. The four before
 // the bosses are rare, on long respawns, and the Forest Wraiths keep to the deep woods.
-// The bosses (haunted_woods.txt) come last: the Headless Horseman every 60 to 90 minutes, and the Hollow King, in the
-// clearing at the woods' heart, every 4 to 4.5 hours.
+// The bosses (haunted_woods.txt) come last: the Headless Horseman every 30 to 45 minutes, and the Hollow King, in the
+// clearing at the woods' heart, every 2 to 2.25 hours.
 a1_fild04,0,0	monster	Withered Willow	31099,20
 a1_fild04,0,0	monster	Lost Woodsman	31100,30
 a1_fild04,115,284,5,5	monster	Grave Spore	31101,5,60000,30000
@@ -212,15 +212,15 @@ a1_fild04,0,0	monster	Hollow Elder	31105,8
 a1_fild04,0,0	monster	Weeping Maiden	31106,6
 a1_fild04,0,0	monster	Jack-o'-Lurker	31107,5
 a1_fild04,0,0	monster	Hanging Tree	31108,4
-a1_fild04,0,0	monster	Lantern Ghost	31109,1,7200000,600000
-a1_fild04,0,0	monster	Night Mare	31110,2,1200000,600000
-a1_fild04,285,140,20,20	monster	Forest Wraith	31111,2,1200000,600000
-a1_fild04,0,0	monster	Wailing Banshee	31112,1,1800000,900000
-a1_fild04,0,0	boss_monster	Headless Horseman	31113,1,3600000,1800000
-a1_fild04,204,152,10,10	boss_monster	Hollow King	31114,1,14400000,1800000
+a1_fild04,0,0	boss_monster	Lantern Ghost	31109,1,3600000
+a1_fild04,0,0	boss_monster	Night Mare	31110,2,600000
+a1_fild04,285,140,20,20	boss_monster	Forest Wraith	31111,2,600000
+a1_fild04,0,0	boss_monster	Wailing Banshee	31112,1,900000
+a1_fild04,0,0	boss_monster	Headless Horseman	31113,1,1800000,900000
+a1_fild04,204,152,10,10	boss_monster	Hollow King	31114,1,7200000,900000
 
 // Moonlit Hollows. The first floor (16-24), a flooded cave, has its own monsters (db/import/mob_db.yml), the
-// creatures of its shallows and dark water, and a Giant Dragonfly every 10 to 15 minutes. Bog Rats,
+// creatures of its shallows and dark water, and a Giant Dragonfly every 5 minutes. Bog Rats,
 // like the Silt Crabs, come to the aid of their own kind; Pale Newts poison, Moon Jellies sting their prey to sleep
 // and Mire Kappas curse; Ink Squids squirt blinding ink from range, and Gloom Eels close in unseen to strike with a
 // shock; the slow Mossback Turtles are hard as rock and stun, and Fen Drakes strike with water and spit frost.
@@ -233,7 +233,7 @@ a1_dun01,0,0	monster	Gloom Eel	31164,12
 a1_dun01,0,0	monster	Mire Kappa	31010,12
 a1_dun01,0,0	monster	Mossback Turtle	31165,10
 a1_dun01,0,0	monster	Fen Drake	31007,9
-a1_dun01,0,0	monster	Giant Dragonfly	31012,1,600000,300000
+a1_dun01,0,0	boss_monster	Giant Dragonfly	31012,1,300000
 
 // The drowned crypt below it (F2 and F3, 28-32) has its own monsters (db/import/mob_db.yml), the dead of an old
 // moon-worshipping court and their keepers: Tomb Hoppers stun; Chained Mourners curse; Drowned Prisoners
@@ -249,61 +249,61 @@ a1_dun03,0,0	monster	Funeral Puppet	31068,12
 a1_dun03,0,0	monster	Moonstone Sentinel	31069,10
 a1_dun03,0,0	monster	Moon Acolyte	31070,12
 a1_dun03,0,0	monster	Drowned Prisoner	31067,10
-// Two rare monsters, the Deadeye Warden on F2 and the Moon Hermit on F3, respawn every 20 to 30 minutes;
-// the crypt's boss, the Crypt Warden, comes to F3 every 40 to 60 minutes.
-a1_dun02,0,0	monster	Deadeye Warden	31170,1,1200000,600000
-a1_dun03,0,0	monster	Moon Hermit	31171,1,1200000,600000
-a1_dun03,40,268,12,12	boss_monster	Crypt Warden	31172,1,2400000,1200000
+// Two rare monsters, the Deadeye Warden on F2 and the Moon Hermit on F3, respawn every 10 minutes;
+// the crypt's boss, the Crypt Warden, comes to F3 every 20 to 30 minutes.
+a1_dun02,0,0	boss_monster	Deadeye Warden	31170,1,600000
+a1_dun03,0,0	boss_monster	Moon Hermit	31171,1,600000
+a1_dun03,40,268,12,12	boss_monster	Crypt Warden	31172,1,1200000,600000
 
 // The Moonlit Lady's court (F4, 32-36): her Moon Foxes come to each other's aid, Foxfires cast Fire Bolt, Masked
 // Dancers put their prey to sleep, and Lady's Sworn, her dead knights, stun. The act's boss (db/import/mob_db.yml)
-// comes every 10 to 15 minutes, in the far corner.
+// comes every 5 to 7.5 minutes, in the far corner.
 a1_dun04,0,0	monster	Moon Fox	31072,15
 a1_dun04,0,0	monster	Foxfire	31073,12
 a1_dun04,0,0	monster	Masked Dancer	31168,12
 a1_dun04,0,0	monster	Lady's Sworn	31169,12
-a1_dun04,55,247,15,7	boss_monster	Moonlit Lady	31001,1,600000,300000
+a1_dun04,55,247,15,7	boss_monster	Moonlit Lady	31001,1,300000,150000
 
 // Emberfall Road (95-97): Greenwood Road's beasts, forged by the fallen fire, and the unfinished Einherjar who fell
 // with it (db/import/mob_db.yml). Ember Boars and Cinderwasps attack on sight and come to their own kind's aid;
 // Slagback Beetles turn on whoever comes close; Scorched Apes pick up loot, help their kind and throw Fire Bolts; and
 // the Unfinished Einherjar hunt anyone they see.
-// Two rare ones respawn slowly: the Molten Hare, which flees when struck, every 30 to 50 minutes, and the Slag Tusker,
-// which calls Ember Boars when hurt, every 20 to 30. The road's boss, the Ember Matron, spins webs and brings
-// Cinderwasps, every 45 to 60 minutes.
+// Two rare ones respawn slowly: the Molten Hare, which flees when struck, every 15 minutes, and the Slag Tusker,
+// which calls Ember Boars when hurt, every 10. The road's boss, the Ember Matron, spins webs and brings
+// Cinderwasps, every 22 to 30 minutes.
 a1_ember01,0,0	monster	Ember Boar	31487,30
 a1_ember01,0,0	monster	Slagback Beetle	31488,20
 a1_ember01,0,0	monster	Cinderwasp	31489,25
 a1_ember01,0,0	monster	Scorched Ape	31490,20
 a1_ember01,0,0	monster	Unfinished Einherjar	31491,15
-a1_ember01,0,0	monster	Molten Hare	31497,1,1800000,1200000
-a1_ember01,0,0	monster	Slag Tusker	31498,1,1200000,600000
-a1_ember01,0,0	boss_monster	Ember Matron	31499,1,2700000,900000
+a1_ember01,0,0	boss_monster	Molten Hare	31497,1,900000
+a1_ember01,0,0	boss_monster	Slag Tusker	31498,1,600000
+a1_ember01,0,0	boss_monster	Ember Matron	31499,1,1350000,450000
 
 // Emberfall Hollow (96-99): Spore Hollow's growths and swarms, kindled by soul-fire, and the Einherjar archers.
 // Soulcaps put their prey to sleep; Kindleflies attack on sight, blind and help their kind; Coal Roaches pick up loot
 // and help their kind; Blazeroots stay rooted, casting Fire Ball and silencing whoever comes close; and the
 // Unfinished Archers shoot from range.
-// Two rare ones respawn slowly: the Cinderdrop, which flees when badly hurt, every 30 to 50 minutes, and the Ashwing,
-// which drains blood and brings Coal Roaches, every 20 to 30. The hollow's boss, the Kindled Queen, puts her prey to
-// sleep and brings Kindleflies, every 45 to 60 minutes.
+// Two rare ones respawn slowly: the Cinderdrop, which flees when badly hurt, every 15 minutes, and the Ashwing,
+// which drains blood and brings Coal Roaches, every 10. The hollow's boss, the Kindled Queen, puts her prey to
+// sleep and brings Kindleflies, every 22 to 30 minutes.
 a1_ember02,0,0	monster	Soulcap	31492,30
 a1_ember02,0,0	monster	Kindlefly	31493,25
 a1_ember02,0,0	monster	Coal Roach	31494,20
 a1_ember02,0,0	monster	Blazeroot	31495,12
 a1_ember02,0,0	monster	Unfinished Archer	31496,15
-a1_ember02,0,0	monster	Cinderdrop	31500,1,1800000,1200000
-a1_ember02,0,0	monster	Ashwing	31501,1,1200000,600000
-a1_ember02,0,0	boss_monster	Kindled Queen	31502,1,2700000,900000
+a1_ember02,0,0	boss_monster	Cinderdrop	31500,1,900000
+a1_ember02,0,0	boss_monster	Ashwing	31501,1,600000
+a1_ember02,0,0	boss_monster	Kindled Queen	31502,1,1350000,450000
 
 // Forgefall Crater (97-99): the Einherjar who fell with the forge guard what's left of it, with the hollow's
 // Blazeroots and the road's Cinderwasps. In the deepest chamber, the Heartfire, the forge's living fire, casts Meteor
-// Storm and calls Unfinished Einherjar when hurt, every 60 to 90 minutes.
+// Storm and calls Unfinished Einherjar when hurt, every 30 to 45 minutes.
 a1_ember03,0,0	monster	Unfinished Einherjar	31491,25
 a1_ember03,0,0	monster	Unfinished Archer	31496,20
 a1_ember03,0,0	monster	Cinderwasp	31489,20
 a1_ember03,0,0	monster	Blazeroot	31495,10
-a1_ember03,212,30,6,6	boss_monster	Heartfire	31503,1,3600000,1800000
+a1_ember03,212,30,6,6	boss_monster	Heartfire	31503,1,1800000,900000
 
 //===== Areas ================================================
 // Act 1's areas and waypoints, for the area banners and waypoints in acts.txt.

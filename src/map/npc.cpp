@@ -2188,6 +2188,32 @@ void run_tomb(map_session_data* sd, npc_data* nd)
 
 	strftime(time, sizeof(time), "%H:%M", localtime(&nd->u.tomb.kill_time));
 
+	// How long until the boss comes back (#100), in minutes, from its own respawn timer: 0 for a boss that revived
+	// itself (Kaizel, Rebirth), which has none.
+	const TimerData* respawn = get_timer( nd->u.tomb.md->spawn_timer );
+	int32 minutes = 0;
+	if( respawn != nullptr ){
+		t_tick left = std::max<t_tick>( DIFF_TICK( respawn->tick, gettick() ), 1 );
+		minutes = static_cast<int32>( ( left + 59999 ) / 60000 );
+	}
+
+	// A script that shows the tomb itself and can offer more, such as summoning the monster (npc/custom/tombs.txt,
+	// #180), gets what the tomb knows in the player's @tomb_ variables.
+	static const char* tomb_event = "TombSummon::OnTomb";
+	if( strdb_get( ev_db, tomb_event ) != nullptr ){
+		set_reg_num( nullptr, sd, add_str( "@tomb_mob" ), "@tomb_mob", nd->u.tomb.md->mob_id, nullptr );
+		set_reg_str( nullptr, sd, add_str( "@tomb_name$" ), "@tomb_name$", nd->u.tomb.md->db->name.c_str(), nullptr );
+		set_reg_str( nullptr, sd, add_str( "@tomb_time$" ), "@tomb_time$", time, nullptr );
+		set_reg_str( nullptr, sd, add_str( "@tomb_killer$" ), "@tomb_killer$",
+			nd->u.tomb.killer_name[0] ? nd->u.tomb.killer_name : "Unknown", nullptr );
+		set_reg_num( nullptr, sd, add_str( "@tomb_minutes" ), "@tomb_minutes", minutes, nullptr );
+		set_reg_num( nullptr, sd, add_str( "@tomb_id" ), "@tomb_id", nd->id, nullptr );
+		set_reg_num( nullptr, sd, add_str( "@tomb_x" ), "@tomb_x", nd->x, nullptr );
+		set_reg_num( nullptr, sd, add_str( "@tomb_y" ), "@tomb_y", nd->y, nullptr );
+		npc_event( sd, tomb_event, 0 );
+		return;
+	}
+
 	// TODO: Find exact color?
 	snprintf( buffer, sizeof( buffer ), msg_txt( sd, 657 ), nd->u.tomb.md->db->name.c_str() ); // [ ^EE0000%s^000000 ]
 	clif_scriptmes( *sd, nd->id, buffer );
@@ -2202,12 +2228,7 @@ void run_tomb(map_session_data* sd, npc_data* nd)
 	snprintf( buffer, sizeof( buffer ), msg_txt( sd, 661 ), nd->u.tomb.killer_name[0] ? nd->u.tomb.killer_name : "Unknown" ); // [^EE0000%s^000000]
 	clif_scriptmes( *sd, nd->id, buffer );
 
-	// How long until the boss comes back (#100), from its own respawn timer.
-	// A boss that revived itself (Kaizel, Rebirth) has none.
-	const TimerData* respawn = get_timer( nd->u.tomb.md->spawn_timer );
-	if( respawn != nullptr ){
-		t_tick left = std::max<t_tick>( DIFF_TICK( respawn->tick, gettick() ), 1 );
-		int32 minutes = static_cast<int32>( ( left + 59999 ) / 60000 );
+	if( minutes > 0 ){
 		snprintf( buffer, sizeof( buffer ), "Returns in about ^EE0000%d^000000 %s",
 			minutes, minutes == 1 ? "minute" : "minutes" );
 		clif_scriptmes( *sd, nd->id, buffer );

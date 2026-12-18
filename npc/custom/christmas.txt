@@ -82,21 +82,21 @@ xm_toy01,129,130,0	warp	xm_toy01_toy02	1,1,xm_toy02,131,130
 xm_toy02,129,130,0	warp	xm_toy02_toy01	1,1,xm_toy01,132,130
 
 //===== Monsters =============================================
-// The rare ones: three Wicked Snowmen and three Patchwork Bears, each back 5 minutes after it dies.
+// The rare ones: three Wicked Snowmen and three Patchwork Bears, each back 2.5 minutes after it dies.
 
 xm_fild01,0,0	monster	Snowdrop Jelly	31056,40
 xm_fild01,0,0	monster	Present Thief	31057,40
 xm_fild01,0,0	monster	Frostback Yeti	31059,25
-xm_fild01,0,0	monster	Wicked Snowman	31166,3,300000
-xm_fild01,0,0	boss_monster	Blizzard Knight	31064,1,600000,300000
+xm_fild01,0,0	boss_monster	Wicked Snowman	31166,3,150000
+xm_fild01,0,0	boss_monster	Blizzard Knight	31064,1,300000,150000
 xm_toy01,0,0	monster	Gingerbread Man	31058,40
 xm_toy01,0,0	monster	Frosted Cookie	31060,35
 xm_toy01,0,0	monster	Jack-in-the-Box	31061,25
-xm_toy01,0,0	monster	Patchwork Bear	31167,3,300000
+xm_toy01,0,0	boss_monster	Patchwork Bear	31167,3,150000
 xm_toy02,0,0	monster	Toy Soldier	31062,35
 xm_toy02,0,0	monster	Clockwork Doll	31063,30
 xm_toy02,0,0	monster	Jack-in-the-Box	31061,25
-xm_toy02,225,215,10,10	boss_monster	Krampus	31065,1,900000,300000
+xm_toy02,225,215,10,10	boss_monster	Krampus	31065,1,450000,150000
 
 //===== Sleigh Drivers =======================================
 // The camps' drivers ride to Lutie in December only. Lutie's driver rides to any camp the character has opened

@@ -46,7 +46,7 @@ class ActQuestTests(unittest.TestCase):
     def test_respawns_should_list_the_acts_slow_spawns_when_given_an_acts_map_prefix(self):
         found = {(r['map'], r['mob']): r for r in acts.respawns('a1_', {'a1_fild04': 'Haunted Wood'})}
         self.assertEqual(found[('a1_fild04', 31114)], {'map': 'a1_fild04', 'place': 'Haunted Wood', 'mob': 31114,
-                                                       'amount': 1, 'minutes': [240, 270]})
+                                                       'amount': 1, 'minutes': [120, 135]})
         self.assertEqual(found[('a1_fild04', 31110)]['amount'], 2)
         self.assertEqual(found[('a1_rift119', 1120)]['minutes'], [113, 170])
         self.assertFalse([key for key in found if not key[0].startswith('a1_')])
