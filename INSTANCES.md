@@ -35,8 +35,9 @@ The act instances (instances.txt) and Waystones (waystones.txt) already provide 
 
 - **Runs:** an instance per player or party, a guide NPC, safe exits, give-up, and a run that closes five minutes
   after its last player leaves. No lockouts and no time limits.
-- **Objectives as plug-ins:** Hold the Line (waves at a ward), Relic Hunt, the Braziers, the Boss and the Rift. Each
-  is a function the guide calls with an action ("start", "dead", "tick" and so on).
+- **Objectives as plug-ins:** Hold the Line (waves at a ward), Relic Hunt, the Braziers, the Boss, the Rift, the
+  Totems, the Champions and the Last Stand (#176). Each is a function the guide calls with an action ("start", "dead",
+  "tick" and so on).
 - **Boss phases** at HP thresholds, with calls for help and a speed-up below 25%.
 - **Party scaling:** each player past the first adds 50% to monster counts and boss HP, set when the run starts.
 - **Chests:** one share per player, the daily bonus key (three bonus rolls a day per act), the act's materials.
