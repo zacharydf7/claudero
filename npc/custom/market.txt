@@ -238,12 +238,14 @@ market,128,96,6	duplicate(MarketStall)	Magpie#7	JOB_ROGUE
 // guides (#140), plus Stems and Poison Spores, so Alcohol needs no farming, and what the Geneticist's crafting skills
 // need that Al de Baran sold: the Craft Book Merchant's five books for live skills at its 100,000 zeny (the bomb
 // guidebooks are left out, as Make Bomb is gone), and the Material Seller's Melange Pot, cookware, Fine Noodles, Cool
-// Gravy and Throwing Bottles. It also sells the herbs, priced so a brewed Yellow, White or Blue Potion costs about a
-// third of the server's own Medium Health, Large Health or Large Mana Potion it outheals; Red Herbs keep their own
-// price, which already makes a Red Potion cheaper than a Health Potion. Those four potions sell to NPCs for less than
-// their ingredients cost here (db/import/item_db.yml), so brewing them to sell makes no zeny. The Herb Pouch (item
-// 60273) makes monsters drop herbs for an hour (F_HerbKill below).
-market,150,95,2	shop	Alchemy Supplier#mk	4_F_ALCHE_A,507:-1,508:150,509:350,510:800,511:-1,60273:-1,713:-1,1093:-1,1092:-1,7134:-1,7144:-1,7127:-1,7128:-1,7129:-1,7130:-1,7131:-1,7132:-1,7133:-1,7434:-1,7142:85000,537:-1,910:-1,911:-1,912:-1,905:-1,7033:-1,6284:100000,6285:100000,11022:100000,11023:100000,11024:100000,6248:-1,6250:-1,6251:-1,6255:-1,6261:-1,6262:-1,6297:-1
+// Gravy and Throwing Bottles. For homunculi, it also sells the Homunculus S foods (Small Snow Flowers, Big Cells, Apple
+// Puddings, Fresh Plants and Buns) and Stones of Sage, which evolve a homunculus and otherwise drop only in the late
+// rifts. It also sells the herbs, priced so a brewed Yellow, White or Blue Potion costs about a third of the server's
+// own Medium Health, Large Health or Large Mana Potion it outheals; Red Herbs keep their own price, which already makes
+// a Red Potion cheaper than a Health Potion. Those four potions sell to NPCs for less than their ingredients cost here
+// (db/import/item_db.yml), so brewing them to sell makes no zeny. The Herb Pouch (item 60273) makes monsters drop herbs
+// for an hour (F_HerbKill below).
+market,150,95,2	shop	Alchemy Supplier#mk	4_F_ALCHE_A,507:-1,508:150,509:350,510:800,511:-1,60273:-1,713:-1,1093:-1,1092:-1,7134:-1,7144:-1,7127:-1,7128:-1,7129:-1,7130:-1,7131:-1,7132:-1,7133:-1,7434:-1,7142:85000,537:-1,910:-1,911:-1,912:-1,905:-1,7033:-1,6284:100000,6285:100000,11022:100000,11023:100000,11024:100000,6248:-1,6250:-1,6251:-1,6255:-1,6261:-1,6262:-1,6297:-1,6098:-1,6104:-1,6108:-1,6112:-1,6115:-1,12040:-1
 
 // The Catalyst Supplier sells what the classes' skills use up or need on hand that the official towns' shops sell, as
 // those towns are out of reach: the Black Marketeer's cannonballs, Magic Gear Fuel, Mado ammunition, repair items and
@@ -252,8 +254,73 @@ market,150,95,2	shop	Alchemy Supplier#mk	4_F_ALCHE_A,507:-1,508:150,509:350,510:
 // Bullets, Full Metal Jackets, Grenade Launchers and Dragon Tail Missiles. The Pile Bunker, which Pile Bunker needs
 // equipped, came from a quest; it's sold here too. It also sells what no shop did but nothing drops: the Shadow
 // Chaser's brushes, Mini Furnaces, the four elemental points, Blank Scrolls for the Sage's Elemental Converters, the
-// Buying Store's permit, Wolf Flutes and Catnip Fruit.
-market,150,99,2	shop	Catalyst Supplier#mk	4_M_DWARF,1549:-1,18000:-1,18001:-1,18002:-1,18003:-1,18004:-1,6146:-1,6145:-1,6147:-1,6186:-1,12392:-1,12393:-1,12394:-1,2807:-1,2139:-1,2800:-1,2801:-1,2802:-1,2803:-1,2804:-1,2805:-1,2806:-1,2808:-1,612:-1,7940:-1,12341:-1,6123:-1,6120:-1,6121:-1,6122:-1,6144:-1,11513:-1,7521:-1,7522:-1,7523:-1,7524:-1,6512:-1,6513:-1,6514:-1,6515:-1,6493:-1,13294:-1,25187:-1,7663:-1,7664:-1,7665:-1,6360:-1,6361:-1,6362:-1,6363:-1,7433:-1,6377:-1,6124:-1,11602:-1
+// Buying Store's permit, Wolf Flutes and Catnip Fruit; the Herb Seller's Poison Kits and Amoena, which the Guillotine
+// Cross's poisons need; Venom Knives; the Warlock's Old Spell Books, at a set 20,000 zeny, as no shop sold them; and
+// the fourth classes' Beakers, Device Creation Guides, fourth-class elemental stones, charms, Nw Grenades and Hawk
+// Flutes.
+market,150,99,2	shop	Catalyst Supplier#mk	4_M_DWARF,1549:-1,18000:-1,18001:-1,18002:-1,18003:-1,18004:-1,6146:-1,6145:-1,6147:-1,6186:-1,12392:-1,12393:-1,12394:-1,2807:-1,2139:-1,2800:-1,2801:-1,2802:-1,2803:-1,2804:-1,2805:-1,2806:-1,2808:-1,612:-1,7940:-1,12341:-1,6123:-1,6120:-1,6121:-1,6122:-1,6144:-1,11513:-1,7521:-1,7522:-1,7523:-1,7524:-1,6512:-1,6513:-1,6514:-1,6515:-1,6493:-1,13294:-1,25187:-1,7663:-1,7664:-1,7665:-1,6360:-1,6361:-1,6362:-1,6363:-1,7433:-1,6377:-1,6124:-1,11602:-1,7931:5000,7937:4000,1771:-1,6189:20000,6190:20000,6191:20000,6192:20000,6193:20000,6194:20000,6195:20000,6196:20000,6197:20000,6198:20000,6199:20000,6200:20000,6201:20000,6202:20000,6203:20000,6204:20000,6205:20000,1000275:-1,1000352:-1,1000291:-1,1000292:-1,1000293:-1,1000294:-1,1000295:-1,1000563:30,1000564:-1,1000565:-1,1000566:-1,1000567:-1,1000568:-1,1000569:-1,1000311:-1
+
+// The Homunculus Researcher grows a Geneticist's evolved homunculus into a Homunculus S, as Viorel does in the official
+// quest (npc/re/quests/homun_s.txt), whose house is out of reach. A homunculus at level 99 or higher goes back to an
+// embryo (morphembryo) and grows into the Homunculus S its owner picks for 50,000 zeny, or a random one for free
+// (hommutate), Viorel's prices. A Strange Embryo kept from a mutation that didn't finish goes straight to the choice.
+market,154,95,2	script	Homunculus Researcher#mk	4_M_ALCHE_C,{
+	mes "[Homunculus Researcher]";
+	if ((eaclass() & EAJ_THIRDMASK) != EAJ_GENETIC) {
+		mes "I grow evolved homunculi into the newer Homunculus S, but only a Geneticist can raise one.";
+		close;
+	}
+	if (!gethominfo(0)) {
+		mes "Bring me an evolved homunculus at level 99 or higher, and I'll grow it into a Homunculus S.";
+		close;
+	}
+	if (!countitem(Strange_Embryo)) {
+		.@class = gethominfo(1);
+		if (.@class < 6009 || .@class > 6016 || gethominfo(6) < 99) {
+			mes "Bring me an evolved homunculus at level 99 or higher, and I'll grow it into a Homunculus S.";
+			close;
+		}
+		mes "Your " + gethominfo(2) + " is ready. It goes back to an embryo first, keeping its level, then grows into "
+			+ "a Homunculus S.";
+		next;
+		if (select("Go ahead:Not now") == 2)
+			close;
+		morphembryo;
+		mes "[Homunculus Researcher]";
+		if (!countitem(Strange_Embryo)) {
+			mes "It didn't take. Call your homunculus out, make room in your bag and try again.";
+			close;
+		}
+	}
+	mes "Which Homunculus S should it become? Choosing costs 50,000 zeny for the stabilizer; leaving it to "
+		+ "chance is free.";
+	next;
+	.@pick = select("Eira (wind spells):Bayeri (holy, sturdy):Sera (poison and paralysis):Dieter (fire and lava):"
+		+ "Eleanor (close combat):Leave it to chance:Not now");
+	mes "[Homunculus Researcher]";
+	if (.@pick == 7) {
+		mes "The embryo will keep. Come back when you've decided.";
+		close;
+	}
+	if (.@pick < 6 && Zeny < 50000) {
+		mes "Choosing costs 50,000 zeny, and you don't have enough. The embryo will keep until you do, or you "
+			+ "can leave it to chance for free.";
+		close;
+	}
+	if (.@pick < 6)
+		.@grown = hommutate(6047 + .@pick);
+	else
+		.@grown = hommutate();
+	if (!.@grown) {
+		mes "It didn't take. Make sure you're carrying the Strange Embryo, then try again.";
+		close;
+	}
+	if (.@pick < 6)
+		Zeny -= 50000;
+	specialeffect2 EF_SUI_EXPLOSION;
+	mes "There! Your homunculus is a Homunculus S now. It eats differently, so ask the Alchemy Supplier for its food.";
+	close;
+}
 
 // F_HerbKill <monster>, <x>, <y>, <elite>, <account ids>, <count>, <level>: the kill hook (killhook.txt) for the Herb
 // Pouch. Each of the killer's party on the map with a pouch in use has an 8% chance of an herb for the monster's level:

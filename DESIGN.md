@@ -341,12 +341,15 @@ to the next, so a new player always knows where to go and never has to look up a
   (npc/custom/market.txt). Its Alchemy Supplier sells what alchemists and homunculus owners need, apart from the camps'
   Tool Dealers: the herbs, priced so a brewed Yellow, White or Blue Potion costs about a third of the server's own
   potion it outheals, the bottles, Medicine Bowls and creation guides Prepare Potion takes, Stems and Poison Spores for
-  Alcohol, the Geneticist's guides, the Embryo and homunculus food. Red, Yellow, White and Blue Potions sell to NPCs for
-  less than their ingredients cost there, so brewing them to sell makes no zeny. Its Herb Pouch (1,500 zeny) gives each
-  kill by its user's party an 8% chance of an herb for the monster's level, for an hour. Its Catalyst Supplier sells
-  what the classes' skills use up or need on hand that the official towns' shops sell (cannonballs, Magic Gear Fuel and
-  Mado Gear parts, Special Alloy Traps, paints, the ninja and Rebellion catalysts and more), plus the elemental points,
-  Blank Scrolls and the other catalysts nothing on our maps drops.
+  Alcohol, the Geneticist's books and supplies, the Embryo, Stones of Sage and the food of every homunculus. Red,
+  Yellow, White and Blue Potions sell to NPCs for less than their ingredients cost there, so brewing them to sell makes
+  no zeny. Its Herb Pouch (1,500 zeny) gives each kill by its user's party an 8% chance of an herb for the monster's
+  level, for an hour. Its Catalyst Supplier sells what the classes' skills use up or need on hand that the official
+  towns' shops sell (cannonballs, Magic Gear Fuel and Mado Gear parts, Special Alloy Traps, paints, the ninja and
+  Rebellion catalysts and more), plus the elemental points, Blank Scrolls, Poison Kits, the Warlock's spell books, the
+  fourth classes' catalysts and the others nothing on our maps drops. Its Homunculus Researcher grows a Geneticist's
+  evolved homunculus at level 99 into the Homunculus S they pick for 50,000 zeny, or a random one for free, as the
+  official quest does.
   Players sell their own items there through the Consignment Clerk (npc/custom/consign.txt): any class, up to 10
   listings per character, each on sale for 7 days for a fee of 2% of its price, whether the seller is online or not.
   Twelve stalls go to the sellers with something on sale, first come first served, each taking on its seller's name,
@@ -679,23 +682,24 @@ to the next, so a new player always knows where to go and never has to look up a
   and CRIT from Act 2, ATK and MATK from Act 3, Max HP and SP (with recovery) from Act 4, and +40% healing received in
   Act 5. Prices and every boost but healing grow with the act. A player can order everything a
   cook makes at once, or a usual of their own choosing (#91).
-- Every camp has a Hire Master who rents Peco Pecos, falcons and pushcarts, and hires out one mercenary
-  (npc/custom/mercenaries.txt, #61) for 30 minutes of play, priced by the act the owner's level belongs to: 2,000 zeny
-  up to level 36, then 8,000, 20,000, 40,000 and 70,000. A Guardian takes the owner's hits with Devotion, a Hunter
-  fights at range, and a Cleric heals its owner under 70% HP, cures poison, blindness, silence and confusion, and keeps
-  Blessing and Increase AGI up. The 30 official mercenaries are the three roles' 10 tiers, and a hire gets the one
-  nearest the owner's level. They're made strong for their level (db/import/mercenary_db.yml): a Hunter deals about 1.2
-  times a geared player's damage a second, and a Guardian has four times that player's HP. Too strong is easier to fix
-  later than useless. The client's mercenary AI fights; a server timer casts the Guardian's and Cleric's support,
-  topping up their SP first, so it never runs out. Mercenaries don't count as players, so instances don't grow for them.
-  Each role has a rank from 1 to 10 for the whole account (#94), trained by every kill the owner or the mercenary makes
-  while it's hired (1 XP, 3 for an elite, 10 for an MVP; 100 XP for rank 2 and 11,000 for rank 10, weeks of regular
-  hires). Each rank above 1 makes it 5% stronger (not DEF, which caps at 100), hires it for 2 more minutes and 3% less
-  zeny, and ranks 3, 5, 7 and 10 add perks that change how it plays. Guardian: Taunt pulls monsters attacking the owner
-  onto it, Second Wind, Brandish Spear sweeps and Unbreakable (half damage for it and the owner, half the time). Hunter:
-  Lex Aeterna marks, pins, Arrow Shower volleys and falcon strikes. Cleric: Kyrie Eleison, Magnificat and Gloria,
-  Aspersio against Undead and Demons, and Saving Grace (a full heal below 25% HP, every 2 minutes; the owner's death
-  still ends a hire). The Hire Master lists ranks, progress and perks.
+- Every camp has a Hire Master who rents Peco Pecos, falcons and pushcarts, gives Rune Knights their dragons, Royal
+  Guards their gryphons and Mechanics their Mado Gear for free, and hires out one mercenary (npc/custom/mercenaries.txt,
+  #61) for 30 minutes of play, priced by the act the owner's level belongs to: 2,000 zeny up to level 36, then 8,000,
+  20,000, 40,000 and 70,000. A Guardian takes the owner's hits with Devotion, a Hunter fights at range, and a Cleric
+  heals its owner under 70% HP, cures poison, blindness, silence and confusion, and keeps Blessing and Increase AGI up.
+  The 30 official mercenaries are the three roles' 10 tiers, and a hire gets the one nearest the owner's level. They're
+  made strong for their level (db/import/mercenary_db.yml): a Hunter deals about 1.2 times a geared player's damage a
+  second, and a Guardian has four times that player's HP. Too strong is easier to fix later than useless. The client's
+  mercenary AI fights; a server timer casts the Guardian's and Cleric's support, topping up their SP first, so it never
+  runs out. Mercenaries don't count as players, so instances don't grow for them. Each role has a rank from 1 to 10 for
+  the whole account (#94), trained by every kill the owner or the mercenary makes while it's hired (1 XP, 3 for an
+  elite, 10 for an MVP; 100 XP for rank 2 and 11,000 for rank 10, weeks of regular hires). Each rank above 1 makes it 5%
+  stronger (not DEF, which caps at 100), hires it for 2 more minutes and 3% less zeny, and ranks 3, 5, 7 and 10 add
+  perks that change how it plays. Guardian: Taunt pulls monsters attacking the owner onto it, Second Wind, Brandish
+  Spear sweeps and Unbreakable (half damage for it and the owner, half the time). Hunter: Lex Aeterna marks, pins, Arrow
+  Shower volleys and falcon strikes. Cleric: Kyrie Eleison, Magnificat and Gloria, Aspersio against Undead and Demons,
+  and Saving Grace (a full heal below 25% HP, every 2 minutes; the owner's death still ends a hire). The Hire Master
+  lists ranks, progress and perks.
 - The Hatter, beside the Artisan in every camp (npc/custom/hatter.txt), keeps hats and costumes apart from the Artisan's
   gear work. It sews favorite official headgear from monster drops plus zeny, each hat with a small bonus of its own and
   materials from one act: the Baseball Cap, Bunny Band, Kitty Band and Renown Detective's Cap from Act 1, the Cowboy

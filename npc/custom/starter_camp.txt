@@ -51,15 +51,21 @@ a1_camp,54,136,6	script	Kafra Employee::kaf_a1_camp	112,{
 }
 
 // F_Rental: the Hire Master's rentals. It rents what each job can use: Peco Pecos for Knights and Crusaders at the
-// prices of Prontera's two breeders, falcons for Hunters at the Hunter Guild's price (npc/merchants/renters.txt), and
-// pushcarts at the camp Kafra's price.
+// prices of Prontera's two breeders, falcons for Hunters and Rangers at the Hunter Guild's price
+// (npc/merchants/renters.txt), and pushcarts at the camp Kafra's price. Rune Knights' dragons, Royal Guards' gryphons
+// and Mechanics' Mado Gear are free, as the official renewal renters give them (npc/re/merchants/renters.txt).
 function	script	F_Rental	{
 	mes "[Hire Master]";
+	.@third = eaclass() & EAJ_THIRDMASK;
 	.@peco = Class < Job_Rune_Knight && (BaseJob == Job_Knight || BaseJob == Job_Crusader);
-	.@falcon = Class < Job_Rune_Knight && BaseJob == Job_Hunter;
+	.@falcon = (Class < Job_Rune_Knight && BaseJob == Job_Hunter) || .@third == EAJ_RANGER;
 	.@cart = getskilllv("MC_PUSHCART") > 0;
-	if (!.@peco && !.@falcon && !.@cart) {
-		mes "I rent Peco Pecos to Knights and Crusaders, falcons to Hunters and pushcarts to anyone who has learned Pushcart.";
+	.@dragon = .@third == EAJ_RUNE_KNIGHT;
+	.@gryphon = .@third == EAJ_ROYAL_GUARD;
+	.@mado = .@third == EAJ_MECHANIC;
+	if (!.@peco && !.@falcon && !.@cart && !.@dragon && !.@gryphon && !.@mado) {
+		mes "I rent Peco Pecos to Knights and Crusaders, dragons to Rune Knights, gryphons to Royal Guards, falcons to "
+			+ "Hunters and Rangers, Mado Gear to Mechanics and pushcarts to anyone who has learned Pushcart.";
 		mes "There's nothing here for you yet.";
 		close;
 	}
@@ -70,7 +76,9 @@ function	script	F_Rental	{
 	next;
 	.@choice = select((.@peco ? "Peco Peco (" + .@peco_price + " zeny)" : "") + ":"
 		+ (.@falcon ? "Falcon (" + .@falcon_price + " zeny)" : "") + ":"
-		+ (.@cart ? "Pushcart (" + .@cart_price + " zeny)" : "") + ":Cancel");
+		+ (.@cart ? "Pushcart (" + .@cart_price + " zeny)" : "") + ":"
+		+ (.@dragon ? "Dragon (free)" : "") + ":" + (.@gryphon ? "Gryphon (free)" : "") + ":"
+		+ (.@mado ? "Mado Gear (free)" : "") + ":Cancel");
 	mes "[Hire Master]";
 	switch (.@choice) {
 	case 1:
@@ -93,6 +101,8 @@ function	script	F_Rental	{
 			mes "Please learn Falcon Mastery first.";
 		else if (checkfalcon())
 			mes "You already have a falcon.";
+		else if (checkwug())
+			mes "A falcon won't come near your warg. Send it away first.";
 		else if (Zeny < .@falcon_price)
 			mes "You don't have enough zeny.";
 		else {
@@ -112,6 +122,42 @@ function	script	F_Rental	{
 			mes "Here you go. Mind the weight limit!";
 		}
 		break;
+	case 4:
+		if (!getskilllv("RK_DRAGONTRAINING"))
+			mes "Please learn Dragon Training first.";
+		else if (checkdragon())
+			mes "You're already riding a dragon.";
+		else if (ismounting())
+			mes "Please remove your cash mount first.";
+		else {
+			setdragon;
+			mes "Here you go. Hold on tight!";
+		}
+		break;
+	case 5:
+		if (!getskilllv("KN_RIDING"))
+			mes "Please learn Peco Peco Ride first.";
+		else if (checkriding())
+			mes "You're already riding a gryphon.";
+		else if (ismounting())
+			mes "Please remove your cash mount first.";
+		else {
+			setriding;
+			mes "Here you go. Ride safely!";
+		}
+		break;
+	case 6:
+		if (!getskilllv("NC_MADOLICENCE"))
+			mes "Please learn Mado License first.";
+		else if (checkmadogear())
+			mes "You're already in a Mado Gear.";
+		else if (ismounting())
+			mes "Please remove your cash mount first.";
+		else {
+			setmadogear;
+			mes "Here you go. Mind the fuel!";
+		}
+		break;
 	}
 	close;
 }
@@ -122,7 +168,7 @@ a1_camp,48,140,5	script	Hire Master#camp	105,{
 	mes "[Hire Master]";
 	mes "Mounts, falcons, carts or a hired blade: I can find you any of them.";
 	next;
-	.@c = select("Rent a Peco Peco, falcon or pushcart:Hire a mercenary:Never mind");
+	.@c = select("Rent a mount, falcon or pushcart:Hire a mercenary:Never mind");
 	if (.@c == 1)
 		callfunc "F_Rental";
 	if (.@c == 2)
