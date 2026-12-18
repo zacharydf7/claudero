@@ -44,9 +44,9 @@ Oboros, Rebellions and baby classes. A reborn character keeps these for good, in
 - **The title Twice-Born.** Claim it in the achievement window, then choose it in the equipment window to show it
   with your name.
 - **A faint white aura.** `@aura` hides it or shows it again.
-- **A perk for its class line.** More are coming. So far:
-  - **Echoing Bolts** (High Wizard, Warlock, Arch Mage): Fire Bolt, Cold Bolt, Lightning Bolt and Earth Spike have
-    a 20% chance to cast again on the same target at the same level, with no SP cost or cast time.
+- **A perk for its class line.** More are coming. So far, the Wizard line (High Wizard, Warlock, Arch Mage) has
+  **Echoing Bolts**: Fire Bolt, Cold Bolt, Lightning Bolt and Earth Spike have a 20% chance to cast again on the same
+  target at the same level, with no SP cost or cast time.
 
 The trip back to 99 is quicker the second time:
 
