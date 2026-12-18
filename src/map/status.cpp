@@ -4314,6 +4314,9 @@ int32 status_calc_pc_sub(map_session_data* sd, uint8 opt)
 	sd->bonus.double_rate += sd->bonus.double_add_rate;
 	sd->bonus.perfect_hit += sd->bonus.perfect_hit_add;
 	sd->bonus.splash_range += sd->bonus.splash_add_range;
+	// Custom: melee and ranged damage taken stop at MAX_ATTACK_DEF_RATE % less, however many bonuses add up (#185).
+	sd->bonus.near_attack_def_rate = std::min(sd->bonus.near_attack_def_rate, MAX_ATTACK_DEF_RATE);
+	sd->bonus.long_attack_def_rate = std::min(sd->bonus.long_attack_def_rate, MAX_ATTACK_DEF_RATE);
 
 	// Damage modifiers from weapon type
 	if( std::shared_ptr<s_sizefix_db> right_weapon = size_fix_db.find(sd->weapontype1); right_weapon != nullptr ){
@@ -5134,9 +5137,9 @@ int32 status_calc_pc_( map_session_data* sd, uint8 opt ){
  * refreshes the client's stats. Custom, for Power (board #69).
  * @param sd: Player
  * @param permanent: Set to the base status without the temporary bonuses
- * @param rates: Set to the damage % bonuses without them that hold against any monster (the two-argument bonuses for
- *   every race, element, size or class, and melee attack defense), multiplied together as battle_calc_cardfix
- *   multiplies them
+ * @param rates: Set to the % bonuses without them that hold against any monster and for every skill (see
+ *   s_permanent_rates); the race, element, size and class ones multiplied together as battle_calc_cardfix multiplies
+ *   them
  */
 void status_calc_pc_permanent(map_session_data& sd, status_data& permanent, s_permanent_rates& rates)
 {
@@ -5162,8 +5165,12 @@ void status_calc_pc_permanent(map_session_data& sd, status_data& permanent, s_pe
 		* (100 + bonus.magic_addclass[CLASS_ALL]) / 100 - 100;
 	rates.reduction = 100 - (100 - bonus.subele[ELE_ALL] - bonus.subele_script[ELE_ALL])
 		* (100 - bonus.subsize[SZ_ALL]) / 100 * (100 - bonus.weapon_subsize[SZ_ALL]) / 100
-		* (100 - bonus.subrace[RC_ALL]) / 100 * (100 - bonus.subclass[CLASS_ALL]) / 100
-		* (100 - sd.bonus.near_attack_def_rate) / 100;
+		* (100 - bonus.subrace[RC_ALL]) / 100 * (100 - bonus.subclass[CLASS_ALL]) / 100;
+	rates.melee = sd.bonus.near_attack_def_rate;
+	rates.ranged = sd.bonus.long_attack_def_rate;
+	rates.spell = sd.bonus.magic_def_rate;
+	rates.cast = sd.bonus.varcastrate;
+	rates.delay = sd.bonus.delayrate;
 	// Forced: status_calc_bl_ holds a recalculation back while damage is still to land, which would leave the player on
 	// the first pass's stats, without buffs, until it lands.
 	status_calc_pc(&sd, SCO_FORCE);

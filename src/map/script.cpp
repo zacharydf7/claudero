@@ -8919,8 +8919,10 @@ BUILDIN_FUNC(readparam)
  * effects and bonus_script; see status_calc_pc_permanent) in @perm_maxhp, @perm_atk (base ATK plus both hands'
  * weapon ATK, refine included), @perm_atkrate (the melee or ranged damage % bonus), @perm_matk (the middle of the
  * MATK range), @perm_def, @perm_vitdef, @perm_hit, @perm_flee, @perm_flee2 and @perm_cri (both in tenths),
- * @perm_adelay (milliseconds between attacks), and @perm_damage, @perm_magic and @perm_reduction (the damage % bonuses
- * that hold against any monster; see s_permanent_rates). Custom, for Power (board #69).
+ * @perm_adelay (milliseconds between attacks), @perm_mdef and @perm_mdef2, @perm_param[<bStr to bCrt>] (the stats),
+ * and @perm_damage, @perm_magic, @perm_reduction, @perm_melee, @perm_ranged, @perm_spell, @perm_cast and @perm_delay
+ * (the % bonuses that hold against any monster and for every skill; see s_permanent_rates). Custom, for Power (board
+ * #69, #185).
  *------------------------------------------*/
 BUILDIN_FUNC(getpermanentstats)
 {
@@ -8947,6 +8949,19 @@ BUILDIN_FUNC(getpermanentstats)
 	pc_setreg(sd, add_str("@perm_damage"), rates.damage);
 	pc_setreg(sd, add_str("@perm_magic"), rates.magic);
 	pc_setreg(sd, add_str("@perm_reduction"), rates.reduction);
+	pc_setreg(sd, add_str("@perm_melee"), rates.melee);
+	pc_setreg(sd, add_str("@perm_ranged"), rates.ranged);
+	pc_setreg(sd, add_str("@perm_spell"), rates.spell);
+	pc_setreg(sd, add_str("@perm_cast"), rates.cast);
+	pc_setreg(sd, add_str("@perm_delay"), rates.delay);
+	pc_setreg(sd, add_str("@perm_mdef"), stats.mdef);
+	pc_setreg(sd, add_str("@perm_mdef2"), stats.mdef2);
+	const std::pair<int32, int32> params[] = { { SP_STR, stats.str }, { SP_AGI, stats.agi }, { SP_VIT, stats.vit },
+		{ SP_INT, stats.int_ }, { SP_DEX, stats.dex }, { SP_LUK, stats.luk }, { SP_POW, stats.pow },
+		{ SP_STA, stats.sta }, { SP_WIS, stats.wis }, { SP_SPL, stats.spl }, { SP_CON, stats.con },
+		{ SP_CRT, stats.crt } };
+	for (const auto& [param, value] : params)
+		pc_setreg(sd, reference_uid(add_str("@perm_param"), param), value);
 	return SCRIPT_CMD_SUCCESS;
 }
 

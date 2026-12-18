@@ -72,8 +72,9 @@ more. Uniques always show a red pillar, and set items a green one.
 
 Bonuses cover stats, HP and SP, attack and magic attack, hit, critical and attack speed, damage against a race, size or
 element, defenses and resistances, drain, Zeny, Item and Shard Find, experience, and power for one of your class's
-skills. Armor leans defensive, and weapons and accessories offensive. NPCs pay more for gear with bonuses: each bonus
-adds half the item's sell price, plus 50 zeny.
+skills. Armor leans defensive, and weapons and accessories offensive. However many bonuses you stack, they take at most
+40% off damage from melee attacks and 40% off damage from ranged attacks. NPCs pay more for gear with bonuses: each
+bonus adds half the item's sell price, plus 50 zeny.
 
 ## Charms
 

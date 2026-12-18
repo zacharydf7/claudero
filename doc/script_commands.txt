@@ -3151,8 +3151,15 @@ bonus_script), in these character variables. Custom, for Power.
 	@perm_damage    - physical damage % added against any monster, by the two-argument bonuses for every race,
 	                  element, size or class
 	@perm_magic     - magic damage % added the same way
-	@perm_reduction - % less damage taken from a monster's melee attack, by the same kind of bonuses and melee
-	                  attack defense
+	@perm_reduction - % less damage taken from any monster's attack, by the same kind of bonuses
+	@perm_melee     - % less damage taken from melee attacks (bNearAtkDef, at most MAX_ATTACK_DEF_RATE)
+	@perm_ranged    - % less damage taken from ranged attacks (bLongAtkDef, at most MAX_ATTACK_DEF_RATE)
+	@perm_spell     - % less damage taken from magic attacks (bMagicAtkDef)
+	@perm_cast      - % less variable cast time (bVariableCastrate)
+	@perm_delay     - % less delay after skills (bDelayrate)
+	@perm_mdef      - MDEF
+	@perm_mdef2     - soft MDEF (taken off each magic hit)
+	@perm_param[<bStr to bCrt>] - each stat
 
 ---------------------------------------
 

@@ -3701,13 +3701,20 @@ int32 status_calc_mob_(mob_data* md, uint8 opt);
 void status_calc_pet_(pet_data* pd, uint8 opt);
 int32 status_calc_pc_(map_session_data* sd, uint8 opt);
 /// Damage % bonuses that hold against any monster (the two-argument bonuses for every race, element, size or class, and
-/// melee attack defense), for status_calc_pc_permanent
+/// melee, ranged and magic attack defense), and the skill cast and delay % bonuses, for status_calc_pc_permanent
 struct s_permanent_rates {
 	int32 atk_rate; ///< The melee or ranged damage % bonus, whichever is higher
 	int32 damage; ///< Physical damage % added against any race, element, size and class
 	int32 magic; ///< Magic damage % added the same way
-	int32 reduction; ///< % less damage taken from a monster's melee attack, from any race, element, size and class
+	int32 reduction; ///< % less damage taken from any monster's attack, from any race, element, size and class
+	int32 melee; ///< % less damage taken from melee attacks (bNearAtkDef)
+	int32 ranged; ///< % less damage taken from ranged attacks (bLongAtkDef)
+	int32 spell; ///< % less damage taken from magic attacks (bMagicAtkDef)
+	int32 cast; ///< % less variable cast time (bVariableCastrate)
+	int32 delay; ///< % less delay after skills (bDelayrate)
 };
+/// The most % less damage taken from melee or from ranged attacks that bonuses can add up to (#185)
+constexpr int32 MAX_ATTACK_DEF_RATE = 40;
 void status_calc_pc_permanent(map_session_data& sd, status_data& permanent, s_permanent_rates& rates);
 int32 status_calc_homunculus_(homun_data *hd, uint8 opt);
 int32 status_calc_mercenary_(s_mercenary_data *md, uint8 opt);
