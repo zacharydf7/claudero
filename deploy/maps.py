@@ -58,6 +58,10 @@ RIFTS = {
     5: """lhz_dun03 thor_v03 spl_fild01 moc_fild22 man_fild02 man_fild03 spl_fild03
         """.split(),
 }
+# Rift maps that renewal leaves without spawns, which keep their pre-renewal monsters and warps (deploy/rifts.py).
+CLASSIC = ['cmd_fild05', 'ein_fild01', 'ein_fild10', 'gef_fild12', 'gef_fild13', 'gef_fild14', 'hu_fild03', 'hu_fild07',
+           'pay_fild05', 'pay_fild11', 'ra_fild02', 'ra_fild07', 'ra_fild09', 'ra_fild10', 'ra_fild11', 'ra_fild13',
+           'um_dun01', 'um_dun02', 've_fild05', 'yuno_fild05', 'yuno_fild10']
 
 
 def rift_name(act, i):

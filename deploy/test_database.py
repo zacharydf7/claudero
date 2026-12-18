@@ -192,7 +192,8 @@ class RiftTests(unittest.TestCase):
     def test_written_rifts_should_match_the_scripts_when_called(self):
         # Rebuilding database.json needs the game client, so a changed rift_maps.txt can leave it behind.
         written = json.loads(build.JSON_OUT.read_text(encoding='utf-8'))
-        self.assertEqual([act['rifts'] for act in written['acts']], [act['rifts'] for act in build.acts()],
+        self.assertEqual([(act['rifts'], act['classic']) for act in written['acts']],
+                         [(act['rifts'], act['classic']) for act in build.acts()],
                          'rerun python deploy/database/build.py')
         self.assertEqual(written['riftWeekly'], build.rift_weekly())
 

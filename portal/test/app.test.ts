@@ -71,7 +71,7 @@ const DATABASE = indexDatabase({
   options: { 1: "MaxHP +%d", 9: "MaxHP +%d%%", 97: "ATK +%d%% against Formless monster" },
   mapNames: { a1_camp: "Hunter's Rest" },
   acts: [{ act: 1, areas: [["a1_camp", "Hunter's Rest"], ["a1_fild01", "Greenwood Road"], ["a1_den", "Rotwood Den"]],
-    waypoints: ["a1_camp", "a1_den"], rifts: ["a1_rift3"] }],
+    waypoints: ["a1_camp", "a1_den"], rifts: ["a1_rift3"], classic: [] }],
   riftWeekly: 10,
 });
 
@@ -3044,4 +3044,28 @@ test("bonuses_ShouldListPlaceBoundBonusesApartAndTotalTrophyRaces_WhenSignedIn",
   assert.match(body,
     /<strong>Greenwood Road<\/strong>,\s*300 kills: drops \+6%, 50 minutes\s*left, paused while logged out/);
   assert.doesNotMatch(body, /Spore Hollow<\/strong>,\s*\d+ kills?:/);
+});
+
+test("character_ShouldShowAndSendTheLootKeepList_WhenGivenEachForm", async () => {
+  const { get, post, signIn, store } = setup();
+  const cookie = await signIn();
+  store.characters = [{ ...CHARACTER, online: false, accountId: 2000000 },
+    { ...CHARACTER, charId: 150001, name: "Stranger", accountId: 2000001 }];
+  store.characterArrayVars.set(150000, new Map([["LootKeepOpt", [9]], ["LootKeepMin", [10]]]));
+  const shown = await (await get("/characters/150000", cookie)).text();
+  assert.match(shown, /<td>MaxHP \+n%<\/td>\s*<td>10<\/td>[^]*name="option" value="9">Remove/);
+  assert.match(shown, /<option value="ATK \+n% against Formless monster">/);
+  const added = await post("/characters/150000/lootkeep", { do: "add", bonus: "maxhp +n", least: "0" }, cookie);
+  assert.equal(added.headers.get("location"), "/characters/150000#requests");
+  // The second change builds on the first, which still waits for the game, and replaces it.
+  await post("/characters/150000/lootkeep", { do: "remove", option: "9" }, cookie);
+  assert.deepEqual(store.requests.map((r) => [r.charId, r.kind, r.arg]), [[150000, "LootKeep", "1:0"]]);
+  const waiting = await (await get("/characters/150000", cookie)).text();
+  assert.match(waiting, /<td>MaxHP \+n<\/td>\s*<td>Any<\/td>[^]*still waiting for the game/);
+  assert.match(waiting, /Set the loot filter keep list to 1 bonus<\/span>/);
+  const refused = await post("/characters/150000/lootkeep", { do: "add", bonus: "Cart", least: "0" }, cookie);
+  assert.equal(refused.status, 400);
+  assert.match(await refused.text(), /Pick a bonus from the list the search box shows\./);
+  assert.equal((await post("/characters/150001/lootkeep", { do: "remove", option: "9" }, cookie)).status, 404);
+  assert.equal(store.requests.length, 1);
 });

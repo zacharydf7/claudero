@@ -75,12 +75,14 @@ export type DbMap = {
 };
 
 /** An act's areas, [map, name] in the order of their bits in #A<act>Reached, its waypoints' maps in the order of
- * their bits in #A<act>Waypoints, and its Memory Rift's maps in the order the weekly rotation opens them. */
+ * their bits in #A<act>Waypoints, its Memory Rift's maps in the order the weekly rotation opens them, and those of
+ * them that keep pre-renewal's monsters because renewal leaves the map empty. */
 export type DbAct = {
   act: number;
   areas: [string, string][];
   waypoints: string[];
   rifts: string[];
+  classic: string[];
 };
 
 /** deploy/database/build.py writes it to database.json. */

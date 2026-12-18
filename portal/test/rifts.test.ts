@@ -8,9 +8,11 @@ import { riftDate, riftState } from "../src/rifts.ts";
 
 const maps = (act: number, n: number) => Array.from({ length: n }, (_, i) => `a${act}_rift${i}`);
 // Act 1's 25 maps open ten at a time, so no map stays open two weeks running; Act 3's 15 overlap by five each week.
+// Act 1's map 5 keeps its pre-renewal monsters.
 const DB = indexDatabase({ items: [], monsters: [], maps: [], options: {}, mapNames: {}, riftWeekly: 10,
-  acts: [{ act: 1, areas: [], waypoints: [], rifts: maps(1, 25) },
-    { act: 3, areas: [], waypoints: [], rifts: maps(3, 15) }, { act: 5, areas: [], waypoints: [], rifts: maps(5, 7) }] });
+  acts: [{ act: 1, areas: [], waypoints: [], rifts: maps(1, 25), classic: ["a1_rift5"] },
+    { act: 3, areas: [], waypoints: [], rifts: maps(3, 15), classic: [] },
+    { act: 5, areas: [], waypoints: [], rifts: maps(5, 7), classic: [] }] });
 // Tuesday, December 15, 2026: the week from Monday the 14th opens Act 1's maps 0 to 4 and 20 to 24, and Act 3's 5 to
 // 14.
 const NOW = Date.UTC(2026, 11, 15, 12);
@@ -71,6 +73,15 @@ test("riftPills_ShouldSayOpenAndUntilWhen_WhenGivenAMonsterInAnOpenRift", (t) =>
   assert.match(String(monsterPage(db, monster)), /4 at a time <span class="pill up">Open this week<\/span>/);
   assert.match(String(mapPage(db, place)),
     /Act 1's Memory Rift opens onto it until <time datetime="2026-12-21T00:00:00.000Z">[^<]*<\/time>\./);
+});
+
+test("mapPage_ShouldSayTheMapKeepsItsPreRenewalMonsters_WhenGivenAClassicRiftMap", (t) => {
+  t.mock.timers.enable({ apis: ["Date"], now: NOW });
+  const note = /Renewal leaves this map empty, so it keeps its pre-renewal monsters\./;
+  const classic = riftDb([["a1_rift5", 4]]);
+  const renewal = riftDb([["a1_rift0", 4]]);
+  assert.match(String(mapPage(classic.db, classic.place)), note);
+  assert.doesNotMatch(String(mapPage(renewal.db, renewal.place)), note);
 });
 
 test("listedRespawns_ShouldLeaveOutClosedRifts_WhenGivenAnActsSlowSpawns", (t) => {

@@ -127,6 +127,7 @@ test("riftsGuide_ShouldMatchTheGamesRifts_WhenGivenItsDatabase", () => {
   const mvpMaps = acts.flatMap(({ rifts }) => rifts).filter((map) => db.place.get(map)?.monsters
     .some(([id]) => db.monster.get(id)?.kind === "mvp")).length;
   assert.ok(text.includes(`${mvpMaps} rift maps have one`));
+  assert.ok(text.includes(`Renewal leaves ${acts.flatMap(({ classic }) => classic).length} of these maps empty`));
 });
 
 test("starsGuide_ShouldMatchTheGamesStarsAndBestiary_WhenGivenItsJournalData", () => {

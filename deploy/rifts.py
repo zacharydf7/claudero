@@ -1,7 +1,8 @@
 """Writes npc/custom/rift_maps.txt: the Memory Rifts' maps (deploy/maps.py's RIFTS), which the rift in each camp
-opens onto (npc/custom/rifts.txt). Each copy gets its original's official spawns, line for line, and a warp back to
-its act's camp. Players arrive where an official warp from a neighboring map lands, and the exit stands where the
-official warp back to that map stands. A map with no such pair gets its exit a few cells from where players arrive.
+opens onto (npc/custom/rifts.txt). Each copy gets its original's official renewal spawns, line for line, and a warp
+back to its act's camp; a map renewal leaves without spawns (maps.py's CLASSIC) keeps pre-renewal's spawns and warps.
+Players arrive where an official warp from a neighboring map lands, and the exit stands where the official warp back
+to that map stands. A map with no such pair gets its exit a few cells from where players arrive.
 Official warps from one spot on a map to another, like the Labyrinth Forest's, are copied too, but not the script NPCs
 that move players around a map when stepped on. Warp Portal can't save a copy (nomemo), and a player who logs out in
 one comes back next to the camp's instance guide, who opens the rift (nosave), so neither gets around the weekly
@@ -23,7 +24,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'deploy'))
-from maps import RIFTS, read_cache, read_table, rift_name  # noqa: E402
+from maps import CLASSIC, RIFTS, read_cache, read_table, rift_name  # noqa: E402
 
 _spec = importlib.util.spec_from_file_location('bestiary_build', ROOT / 'deploy/bestiary/build.py')
 bestiary = importlib.util.module_from_spec(_spec)
@@ -66,21 +67,29 @@ def near(cells, xs, ys, x, y, away):
 def main():
     mobs = bestiary.monsters()
     cache = read_cache(ROOT / 'db/map_cache.dat') | read_cache(ROOT / 'db/re/map_cache.dat')
-    spawns, warps = {}, []
-    # The pre-renewal spawns: renewal leaves some of these maps empty.
-    for path in bestiary.loaded_files('npc/pre-re/scripts_main.conf', set()):
-        if path.startswith('npc/custom/'):
-            continue
-        for line in (ROOT / path).read_text(encoding='utf-8', errors='replace').splitlines():
-            if m := bestiary.SPAWN.match(line):
-                spawns.setdefault(m[1], []).append((line.split('//')[0].rstrip(), int(m[2]), int(m[3])))
-            elif m := WARP.match(line):
-                warps.append((m[1], int(m[2]), int(m[3]), int(m[4]), int(m[5]), m[6], int(m[7]), int(m[8])))
+    # Renewal's official spawns and warps (#189), and pre-renewal's for the maps renewal leaves without spawns
+    # (CLASSIC).
+    found = {}
+    for version in ('re', 'pre-re'):
+        spawns, warps = {}, []
+        for path in bestiary.loaded_files(f'npc/{version}/scripts_main.conf', set()):
+            if path.startswith('npc/custom/'):
+                continue
+            for line in (ROOT / path).read_text(encoding='utf-8', errors='replace').splitlines():
+                if m := bestiary.SPAWN.match(line):
+                    spawns.setdefault(m[1], []).append((line.split('//')[0].rstrip(), int(m[2]), int(m[3])))
+                elif m := WARP.match(line):
+                    warps.append((m[1], int(m[2]), int(m[3]), int(m[4]), int(m[5]), m[6], int(m[7]), int(m[8])))
+        found[version] = spawns, warps
+    classic = sorted(source for sources in RIFTS.values() for source in sources if source not in found['re'][0])
+    if classic != sorted(CLASSIC):
+        raise SystemExit(f'Renewal has no spawns on these rift maps, so list them in CLASSIC: {classic}')
 
-    rifts, lines = [], []
+    rifts, lines, spawn_lines = [], [], 0
     for act, sources in RIFTS.items():
         for i, source in enumerate(sources):
             name = rift_name(act, i)
+            spawns, warps = found['pre-re' if source in CLASSIC else 're']
             xs, ys, packed = cache[source]
             cells = zlib.decompress(packed)
             # An official warp onto the map, and the one beside where it lands that leads back.
@@ -99,6 +108,7 @@ def main():
             if leave is None:
                 leave = (*near(cells, xs, ys, *arrive, 4), 1, 1)
             here = spawns[source]
+            spawn_lines += len(here)
             level = round(sum(mobs[mob].get('Level', 1) * n for _, mob, n in here if mob in mobs)
                           / sum(n for _, mob, n in here if mob in mobs))
             boss = any(mob in mobs and mobs[mob].get('MvpExp', 0) > 0 for _, mob, _ in here)
@@ -157,7 +167,7 @@ def main():
                                                 ' $@RiftBoss[%d] = 1;' % i if boss else ''))
     head += ['\tend;', '}']
     OUT.write_text('\n'.join(head + lines) + '\n', encoding='utf-8', newline='\n')
-    print('%d maps, %d spawn lines' % (len(rifts), sum(len(spawns[r[2]]) for r in rifts)))
+    print('%d maps, %d spawn lines' % (len(rifts), spawn_lines))
 
 
 if __name__ == '__main__':

@@ -54,7 +54,8 @@ export interface WebRequest {
   charId: number;
   kind: "ParagonSpend" | "ParagonReset" | "HallDonate" | "ShardBuy" | "ShardUp" | "Refine" | "PullCards"
     | "Salvage" | "SalvageOne" | "Craft" | "Reset" | "StatUp" | "SkillUp" | "SkillPlan" | "AlbumRegister" | "AlbumRank"
-    | "AlbumTrade" | "AlbumSalvage" | "LockerBuy" | "LockerGrow" | "LockerName" | "LockerKinds" | "RestockBuy";
+    | "AlbumTrade" | "AlbumSalvage" | "LockerBuy" | "LockerGrow" | "LockerName" | "LockerKinds" | "RestockBuy"
+    | "LootKeep";
   arg: string;
   createdAt: Date;
   state: "pending" | "done" | "refused";

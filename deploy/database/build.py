@@ -28,6 +28,7 @@ sys.path.insert(0, str(ROOT / 'deploy'))
 from translation import translation_files  # noqa: E402
 
 from client import Client  # noqa: E402
+from maps import CLASSIC, RIFTS, rift_name  # noqa: E402
 
 
 def _module(name, path):
@@ -85,7 +86,7 @@ def acts():
     """Each act's areas ([map, name], in the order of their bits in #A<act>Reached) and waypoint maps (in the order of
     their bits in #A<act>Waypoints), from the $@A<act> arrays its script (npc/custom/act<act>.txt) sets, and its Memory
     Rift's maps in the order the weekly rotation works through them ($@RiftStart, $@RiftCount and $@RiftMaps$ in
-    npc/custom/rift_maps.txt)."""
+    npc/custom/rift_maps.txt), and which of those keep pre-renewal's monsters (deploy/maps.py's CLASSIC)."""
     rift_text = (ROOT / 'npc/custom/rift_maps.txt').read_text(encoding='utf-8')
     rift_maps = {int(i): m for i, m in re.findall(r'\$@RiftMaps\$\[(\d+)\] = "([^"]+)"', rift_text)}
 
@@ -93,6 +94,8 @@ def acts():
         return [int(n) for n in re.search(r'setarray \$@%s\[1\],([\d,\s]+);' % name, rift_text)[1].split(',')]
     rifts = {act: [rift_maps[i] for i in range(start, start + count)]
              for act, (start, count) in enumerate(zip(rift_array('RiftStart'), rift_array('RiftCount'), strict=True), 1)}
+    classic = {rift_name(act, i) for act, sources in RIFTS.items() for i, source in enumerate(sources)
+               if source in CLASSIC}
     entries = []
     for path in sorted((ROOT / 'npc/custom').glob('act[0-9].txt')):
         act = int(path.stem[3:])
@@ -102,7 +105,7 @@ def acts():
             return re.findall(r'"([^"]*)"', re.search(r'setarray \$@A%d%s\$,(.*?);' % (act, name), text, re.S)[1])
         areas = list(zip(strings('Maps'), strings('Names'), strict=True))
         entries.append({'act': act, 'areas': [list(area) for area in areas], 'waypoints': strings('WaypointMaps'),
-                        'rifts': rifts[act]})
+                        'rifts': rifts[act], 'classic': [rift for rift in rifts[act] if rift in classic]})
     return entries
 
 

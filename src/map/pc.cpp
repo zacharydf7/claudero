@@ -6380,15 +6380,39 @@ static int32 pc_loot_tier(const struct item& item)
 		[buy](uint32 price) { return buy >= price; }));
 }
 
+/// The most bonuses a @lootfilter keep list (LootKeepOpt) holds.
+constexpr int32 LOOT_KEEP_MOST = 20;
+
+/// Whether a piece of loot has a bonus on the player's @lootfilter keep list (#187): one of the options in
+/// LootKeepOpt, which ends at the first 0, with at least the value in LootKeepMin at the same index (0 for any).
+static bool pc_loot_wanted(const map_session_data& sd, const struct item& item)
+{
+	int32 options = add_str("LootKeepOpt");
+	int32 minimums = add_str("LootKeepMin");
+
+	for (int32 i = 0; i < LOOT_KEEP_MOST; i++) {
+		int64 id = pc_readglobalreg(&sd, reference_uid(options, i));
+
+		if (id == 0)
+			return false;
+		int64 least = pc_readglobalreg(&sd, reference_uid(minimums, i));
+
+		if (std::any_of(std::begin(item.option), std::end(item.option),
+			[id, least](const s_item_randomoption& option) { return option.id == id && option.value >= least; }))
+			return true;
+	}
+	return false;
+}
+
 /**
  * What a player's @lootfilter settings do with a piece of loot (#187). A piece they click is only salvaged
  * (pc_takeitem), never left on the ground, and not even that if they keep the pieces they click (LootClickKeep).
  * The gear the monster loot rolls (LootGear), charms (LootCharm), Masterworks (LootMasterwork) and other official gear
- * (LootOther) each keep pieces with at least Loot<kind>Keep bonuses (LOOT_KEEP_NONE for none), and salvage the rest
- * or, with Loot<kind>Rest set, leave them on the ground. With LootUnique set, uniques and set items the account has
- * logged at the Collector are salvaged, and the rest picked up. Mythics are always picked up, and so is a piece that
- * was refined or carded before a monster looted it. A player's own gear that a monster looted can't be told from its
- * drops, so it follows the settings too.
+ * (LootOther) each keep pieces with at least Loot<kind>Keep bonuses (LOOT_KEEP_NONE for none) or a bonus on the keep
+ * list (pc_loot_wanted), and salvage the rest or, with Loot<kind>Rest set, leave them on the ground. With LootUnique
+ * set, uniques and set items the account has logged at the Collector are salvaged, and the rest picked up. Mythics are
+ * always picked up, and so is a piece that was refined or carded before a monster looted it. A player's own gear that
+ * a monster looted can't be told from its drops, so it follows the settings too.
  */
 static int64 pc_lootgear(const map_session_data& sd, const struct item& item)
 {
@@ -6430,6 +6454,9 @@ static int64 pc_lootgear(const map_session_data& sd, const struct item& item)
 		default:
 			return LOOTGEAR_PICKUP;
 	}
+
+	if (pc_loot_wanted(sd, item))
+		return LOOTGEAR_PICKUP;
 
 	int64 from = pc_readglobalreg(&sd, add_str(keep));
 

@@ -1,10 +1,12 @@
 import { html, raw } from "hono/html";
+import type { AffixFamily } from "./crafting.ts";
 import type { Database } from "./database.ts";
 import { facts, itemIcon, itemLink } from "./databaseViews.ts";
 import { jobName } from "./jobs.ts";
 import { bitCount } from "./journal.ts";
 import { meter } from "./journalViews.ts";
 import { lookPieces, type LooksData } from "./looks.ts";
+import { type LootKeepChoice, type LootKeepEntry, MAX_LOOT_KEEP, MAX_LOOT_KEEP_LEAST } from "./lootKeep.ts";
 import { expNeeded, jobBonus, openTrees, type PlanStep, type SkillData, skillPlan, type SkillTree, skillTrees, statCost,
   TREE_COLUMNS } from "./skills.ts";
 import { GEAR_LOCKER, GEAR_LOCKER_SLOTS, growCost, LOCKER_COUNT, LOCKER_GROW, LOCKER_KINDS, LOCKER_MARKS, LOCKER_MOST,
@@ -82,6 +84,21 @@ export function slotCards(stack: ItemStack) {
 export function optionText(database: Database, id: number, value: number | string) {
   const text = database.options[id];
   return text ? text.replace("%d", String(value)).replaceAll("%%", "%") : `Bonus ${id}: ${value}`;
+}
+
+/** A bonus as the game words it, with n for its value, such as "Cart Cannon damage +n%". */
+const lootKeepName = (database: Database, option: number) => optionText(database, option, "n");
+
+/** Every bonus in bonuses.txt's families, which is every bonus gear can have, by name, for the Loot filter keep list
+ * card's search box. Two bonuses can share a name, like a race's and an element's "ATK +n% against Undead monster", so
+ * a shared name gets its family's after it. */
+export function lootKeepChoices(database: Database, families: AffixFamily[]): LootKeepChoice[] {
+  const named = families.flatMap((family) => family.options.map((option) =>
+    ({ option, name: lootKeepName(database, option), family: family.name.replace(/ \([^)]*\)$/, "") })));
+  const uses = new Map<string, number>();
+  for (const { name } of named) uses.set(name, (uses.get(name) ?? 0) + 1);
+  return named.map(({ option, name, family }) => ({ option, name: uses.get(name)! > 1 ? `${name} (${family})` : name }))
+    .sort((a, b) => a.name.localeCompare(b.name));
 }
 
 /** The stacks the game shows: it keeps a hatched pet's egg, marked broken, out of sight. */
@@ -349,6 +366,7 @@ function requestText(data: SkillData, request: WebRequest) {
     : request.kind === "SkillPlan" ? learnText(data, request.arg)
     : request.kind === "RestockBuy"
       ? (first ? "Turn on buying from the shops" : "Turn off buying from the shops")
+    : request.kind === "LootKeep" ? lootKeepRequestText(request.arg)
     : `Reset ${RESETS[first]} for ${count(second)} zeny`;
 }
 
@@ -409,6 +427,45 @@ function restockCard(character: AccountCharacter, database: Database, list: Rest
   </div>`;
 }
 
+/** A LootKeep request, which sends the whole keep list. */
+function lootKeepRequestText(arg: string) {
+  const bonuses = arg ? arg.split(",").length : 0;
+  return bonuses ? `Set the loot filter keep list to ${bonuses} bonus${bonuses === 1 ? "" : "es"}`
+    : "Empty the loot filter keep list";
+}
+
+/** What the Loot filter keep list card shows: the list as the game will have it, whether a change to it still waits for
+ * the game, and the bonuses its search box offers (lootKeepChoices). */
+export type LootKeepView = { list: LootKeepEntry[]; waiting: boolean; choices: LootKeepChoice[] };
+
+/** The character's @lootfilter keep list (#187), with a Remove button for each bonus, and a search box to add one. */
+function lootKeepCard(character: AccountCharacter, database: Database, { list, waiting, choices }: LootKeepView) {
+  const action = `/characters/${character.charId}/lootkeep`;
+  return html`<div class="card" id="lootkeep">
+    <h2>Loot filter keep list</h2>
+    <p class="muted">Area loot, @autoloot, a homunculus that gathers loot for you and clicking loot yourself all keep
+      loot gear, charms, Masterworks and other gear with a bonus on this list, whatever ${character.name}'s @lootfilter
+      setting for their kind says. Each bonus can have a minimum value, or 0 for any value. The list holds up to
+      ${MAX_LOOT_KEEP} bonuses, and you can also change it in the game with @lootfilter's Keep list.</p>
+    ${list.length ? html`<table class="data"><thead><tr><th>Bonus</th><th>Minimum</th><th></th></tr></thead><tbody>
+      ${list.map((entry) => html`<tr><td>${lootKeepName(database, entry.option)}</td>
+        <td>${entry.least ? count(entry.least) : "Any"}</td>
+        <td><form method="post" action="${action}"><input type="hidden" name="do" value="remove">
+          <button type="submit" name="option" value="${entry.option}">Remove</button></form></td></tr>`)}
+    </tbody></table>` : html`<p class="muted">${character.name}'s keep list is empty.</p>`}
+    ${waiting ? html`<p class="muted">This includes changes still waiting for the game.</p>` : ""}
+    <form method="post" action="${action}" class="row">
+      <input type="hidden" name="do" value="add">
+      <input type="search" name="bonus" list="lootkeep-bonuses" placeholder="Search bonuses" required
+        aria-label="Bonus to keep" style="flex: 1 1 260px;">
+      <datalist id="lootkeep-bonuses">${choices.map((choice) => html`<option value="${choice.name}">`)}</datalist>
+      <input type="number" name="least" value="0" min="0" max="${MAX_LOOT_KEEP_LEAST}" required
+        aria-label="Minimum value" style="width: 7em;">
+      <button type="submit">Add</button>
+    </form>
+  </div>`;
+}
+
 /** What Restock's buying from the shops does: what it buys (`purchases`), or null while it's off. */
 function buyingText(purchases: RestockPurchase[] | null) {
   if (!purchases) {
@@ -425,12 +482,13 @@ function buyingText(purchases: RestockPurchase[] | null) {
 
 /** A character's facts, the stat and skill changes sent to the game (`requests`), its stats, skills, equipment,
  * inventory, Restock list (`restock`, with the stacks in `storage` it can take from, and `restockBuys`, what it buys
- * from the Tool Dealer and Alchemy Supplier, null while that's off), Market stall (`market`, the card from
- * marketCard) and cart, the refusal of a change just sent (`error`), and the skills tab to show (`skillView`). */
+ * from the Tool Dealer and Alchemy Supplier, null while that's off), loot filter keep list (`lootKeep`), Market stall
+ * (`market`, the card from marketCard) and cart, the refusal of a change just sent (`error`), and the skills tab to
+ * show (`skillView`). */
 export function characterPage(character: AccountCharacter, inventory: ItemStack[], cart: ItemStack[],
   database: Database, skills: SkillData, learned: Map<number, number>, looks: LooksData, requests: WebRequest[],
   error: string | null, restock: RestockEntry[], storage: ItemStack[], restockBuys: RestockPurchase[] | null,
-  market: unknown, skillView?: string) {
+  lootKeep: LootKeepView, market: unknown, skillView?: string) {
   const equipped = inventory.filter((stack) => stack.equip).sort((a, b) => slotOrder(a.equip) - slotOrder(b.equip));
   const carried = shown(inventory.filter((stack) => !stack.equip));
   return html`<div class="card">
@@ -465,6 +523,7 @@ export function characterPage(character: AccountCharacter, inventory: ItemStack[
     ${carried.length ? stackTable(database, carried) : html`<p class="muted">The inventory is empty.</p>`}
   </div>
   ${restockCard(character, database, restock, inventory, storage, restockBuys)}
+  ${lootKeepCard(character, database, lootKeep)}
   ${market}
   ${shown(cart).length ? html`<div class="card"><h2>Cart</h2>${stackTable(database, shown(cart))}</div>` : ""}`;
 }

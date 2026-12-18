@@ -14,17 +14,19 @@ started guide](/guide/getting-started)) and whether an MVP spawns there. A map's
 
 Each act's rift holds its own set of classic maps. Their monsters' average levels overlap from act to act:
 
-- **Act 1:** 140 maps, from level 2 to 97.
-- **Act 2:** 81 maps, from level 49 to 122.
-- **Act 3:** 44 maps, from level 71 to 133.
-- **Act 4:** 19 maps, from level 106 to 131.
-- **Act 5:** 7 maps, from level 112 to 141.
+- **Act 1:** 140 maps, from level 3 to 133.
+- **Act 2:** 81 maps, from level 46 to 122.
+- **Act 3:** 44 maps, from level 70 to 133.
+- **Act 4:** 19 maps, from level 104 to 133.
+- **Act 5:** 7 maps, from level 115 to 141.
 
 Each rift opens 10 of its maps at a time and moves on to the next 10 every Monday at 00:00 UTC, working through all
 of them in turn. Act 5's rift has only 7, so they're always open.
 
-Each map keeps its classic spawns: the same monsters, counts, respawn times and MVPs. Kills there count for the
-bestiary, and monsters drop loot as they do anywhere.
+Each map has its official renewal spawns: the same monsters, counts, respawn times and MVPs as on an official renewal
+server. Renewal leaves 21 of these maps empty, so they keep their pre-renewal monsters instead; the site's
+[Database](/database) says so on their pages. Kills there count for the bestiary, and monsters drop loot as they do
+anywhere.
 
 ## Why go
 
@@ -33,7 +35,7 @@ bestiary, and monsters drop loot as they do anywhere.
   [Card album guide](/guide/album)).
 - **Common cards:** the Poring, Fabre and other common cards that fit any equipment come from classic monsters, so
   they're found here too.
-- **MVPs:** 45 rift maps have one, and the first kill of each MVP pays 1,000 Legacy XP (see the
+- **MVPs:** 46 rift maps have one, and the first kill of each MVP pays 1,000 Legacy XP (see the
   [Legacy guide](/guide/legacy)).
 - **Waystones:** elites and MVPs in Act 4's and Act 5's rifts sometimes drop a Waystone for each party member at
   Ascendancy (see the [Waystones guide](/guide/waystones)).

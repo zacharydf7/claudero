@@ -24386,6 +24386,9 @@ Body:
   - Id: 1262  # Mutant Dragonoid
     Modes:
       Crowd: true
+  - Id: 1283  # Chimera
+    Modes:
+      Crowd: true
   - Id: 1295  # Owl Baron
     Modes:
       Crowd: true
@@ -24407,7 +24410,31 @@ Body:
   - Id: 1703  # Lady Solace
     Modes:
       Crowd: true
+  - Id: 1704  # Odium of Thanatos
+    Modes:
+      Crowd: true
+  - Id: 1705  # Despero of Thanatos
+    Modes:
+      Crowd: true
+  - Id: 1706  # Maero of Thanatos
+    Modes:
+      Crowd: true
+  - Id: 1707  # Dolor of Thanatos
+    Modes:
+      Crowd: true
   - Id: 1709  # Odium of Thanatos
+    Modes:
+      Crowd: true
+  - Id: 1710  # Despero of Thanatos
+    Modes:
+      Crowd: true
+  - Id: 1711  # Maero of Thanatos
+    Modes:
+      Crowd: true
+  - Id: 1712  # Dolor of Thanatos
+    Modes:
+      Crowd: true
+  - Id: 1720  # Hydrolancer
     Modes:
       Crowd: true
   - Id: 1754  # Skeggiold

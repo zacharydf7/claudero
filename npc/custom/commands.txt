@@ -9,6 +9,8 @@ OnInit:
 	bindatcmd "arealoot", strnpcinfo(3) + "::OnAreaLoot";
 	bindatcmd "lootfilter", strnpcinfo(3) + "::OnLootFilter";
 	.KeepNone = 9;	// a Loot<kind>Keep that keeps nothing: LOOT_KEEP_NONE in src/map/pc.cpp
+	.KeepMost = 20;	// the most bonuses on the keep list: LOOT_KEEP_MOST in src/map/pc.cpp
+	.PageSize = 20;	// options on a page of a long menu (S_PickPage), to stay under the client's menu length
 	bindatcmd "rareloot", strnpcinfo(3) + "::OnRareLoot";
 	bindatcmd "magnify", strnpcinfo(3) + "::OnMagnify";
 	bindatcmd "storagesort", strnpcinfo(3) + "::OnStorageSort";
@@ -39,8 +41,9 @@ OnAreaLoot:
 // @lootfilter: chooses what area loot, autoloot and a foraging homunculus do with each kind of loot, for this
 // character (#187). src/map/pc.cpp (pc_lootgear) reads Loot<kind>Keep, the fewest bonuses a kept piece has
 // (.KeepNone keeps none), and Loot<kind>Rest, set to leave the rest on the ground instead of salvaging it, for the
-// kinds in .@var$; LootUnique, set to salvage the uniques and set items the account has logged; and LootClickKeep,
-// which keeps the pieces the player clicks as they are. Everything sets the four kinds at once.
+// kinds in .@var$; LootUnique, set to salvage the uniques and set items the account has logged; LootClickKeep,
+// which keeps the pieces the player clicks as they are; and the keep list (S_KeepList). Everything sets the four kinds
+// at once.
 OnLootFilter:
 	setarray .@var$, "Gear", "Charm", "Masterwork", "Other";
 	setarray .@name$, "Loot gear", "Charms", "Masterworks", "Other gear";
@@ -72,9 +75,15 @@ OnLootFilter:
 		}
 		.@menu$ += "Uniques & sets - ^0000FF" + (LootUnique ? "dust logged" : "keep all") + "^000000:";
 		.@menu$ += "Clicked loot - ^0000FF" + (LootClickKeep ? "keep all" : "filter it") + "^000000:";
+		.@wanted = callsub(S_KeepCount);
+		.@menu$ += "Keep list - ^0000FF" + .@wanted + (.@wanted == 1 ? " bonus" : " bonuses") + "^000000:";
 		.@q = select(.@menu$ + "^FF0000Everything^000000:Done") - 1;
-		if (.@q == .@kinds + 3)
+		if (.@q == .@kinds + 4)
 			close;
+		if (.@q == .@kinds + 2) {
+			callsub S_KeepList;
+			continue;
+		}
 		mes "[Loot Filter]";
 		if (.@q == .@kinds) {
 			mes "Uniques and set items: keep them all, or turn the ones your account has already logged at the "
@@ -91,7 +100,7 @@ OnLootFilter:
 			LootClickKeep = select("Filter them:Keep them all") - 1;
 			continue;
 		}
-		if (.@q == .@kinds + 2) {
+		if (.@q == .@kinds + 3) {
 			.@q = .@kinds;
 			mes "Everything: which pieces of the four kinds of gear above should be kept?";
 			mes "^FF0000Careful: this covers Masterworks and other gear too, so a rare official drop can end up as "
@@ -116,6 +125,122 @@ OnLootFilter:
 				setd "Loot" + .@var$[.@i] + "Rest", .@rest;
 			}
 		}
+	}
+
+// @lootfilter's keep list (#187): the bonuses the player hunts, as option IDs in LootKeepOpt (ending at the first 0),
+// with the least value of each in LootKeepMin (0 for any). pc_lootgear (src/map/pc.cpp) picks up loot gear, charms,
+// Masterworks and other gear with one of them, whatever their kind's settings. The portal sends the whole list
+// (F_WebLootKeep).
+S_KeepList:
+	while (true) {
+		.@n = callsub(S_KeepCount);
+		mes "[Loot Filter]";
+		mes "Loot gear, charms, Masterworks and other gear with a bonus on this list are picked up as they are, "
+			+ "whatever the setting for their kind says. Each bonus can have a minimum value.";
+		if (.@n)
+			mes "Pick a bonus to take it off the list.";
+		next;
+		deletearray .@menu$;
+		for (.@i = 0; .@i < .@n; .@i++)
+			.@menu$[.@i] = callsub(S_KeepText, LootKeepOpt[.@i], LootKeepMin[.@i]);
+		.@menu$[.@n] = .@n < .KeepMost ? "Add a bonus" : "";
+		.@menu$[.@n + 1] = "Back";
+		.@q = select(implode(.@menu$, ":")) - 1;
+		if (.@q == .@n + 1)
+			return;
+		if (.@q < .@n) {
+			deletearray LootKeepOpt[.@q], 1;
+			deletearray LootKeepMin[.@q], 1;
+			// Saved now, so the character page's next change starts from this list.
+			savechar;
+		} else
+			callsub S_KeepAdd;
+	}
+
+// Adds a bonus to the keep list, or sets the least value of one already on it: the player picks a family
+// (bonuses.txt's, named in option_names.txt), then one of its bonuses, then the least value.
+S_KeepAdd:
+	.@families = getvariableofnpc(.Families, "Affixes");
+	for (.@f = 0; .@f < .@families; .@f++)
+		.@family$[.@f] = replacestr(getelementofarray(getvariableofnpc(.Family$, "OptionNames"), .@f), ": ", " - ");
+	.@f = callsub(S_PickPage, .@family$, .@families, "Which kind of bonus?");
+	if (.@f < 0)
+		return;
+	.@first = getelementofarray(getvariableofnpc(.FamilyFirst, "Affixes"), .@f);
+	.@size = getelementofarray(getvariableofnpc(.FamilySize, "Affixes"), .@f);
+	for (.@i = 0; .@i < .@size; .@i++) {
+		.@ids[.@i] = getelementofarray(getvariableofnpc(.Members, "Affixes"), .@first + .@i);
+		.@bonus$[.@i] = callsub(S_OptionText, .@ids[.@i]);
+	}
+	.@pick = 0;
+	if (.@size > 1) {
+		.@pick = callsub(S_PickPage, .@bonus$, .@size, "Which bonus?");
+		if (.@pick < 0)
+			return;
+	}
+	.@option = .@ids[.@pick];
+	.@least = 0;
+	// A family whose top value is 0, like the weapon element, has no value to ask for.
+	if (getelementofarray(getvariableofnpc(.Range, "Affixes"), .@f * 12 + 11)) {
+		mes "[Loot Filter]";
+		mes .@bonus$[.@pick] + " - what's the minimum value a piece needs? Type 0 to keep it at any value.";
+		input .@least, 0, 32767;
+	}
+	.@n = callsub(S_KeepCount);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (LootKeepOpt[.@i] == .@option)
+			break;
+	}
+	LootKeepOpt[.@i] = .@option;
+	LootKeepMin[.@i] = .@least;
+	savechar;
+	return;
+
+// callsub(S_KeepCount): how many bonuses are on the keep list.
+S_KeepCount:
+	.@n = 0;
+	// Both sides are read even at the end: LootKeepOpt[.KeepMost] is past the list, but a valid index.
+	while (.@n < .KeepMost && LootKeepOpt[.@n])
+		.@n++;
+	return .@n;
+
+// callsub(S_KeepText, <option>, <least>): a keep list entry for a menu, such as "Cart Cannon damage +n% - at least 20".
+S_KeepText:
+	return callsub(S_OptionText, getarg(0)) + " - " + (getarg(1) ? "at least " + getarg(1) : "any value");
+
+// callsub(S_OptionText, <option>): an option's text (OptionNames' .Text$) with n for its value, and no colon for a
+// menu to split on, such as "Weapon Element - Water".
+S_OptionText:
+	.@format$ = getelementofarray(getvariableofnpc(.Text$, "OptionNames"), getarg(0));
+	if (.@format$ == "")
+		return "Bonus " + getarg(0);
+	return replacestr(replacestr(replacestr(.@format$, "%d", "n"), "%%", "%"), ": ", " - ");
+
+// callsub(S_PickPage, <labels>, <count>, <question>): asks <question> with a menu of the first <count> strings of the
+// array <labels>, .PageSize to a page. Returns the index picked, or -1 for Back.
+S_PickPage:
+	.@n = getarg(1);
+	.@page = 0;
+	while (true) {
+		mes "[Loot Filter]";
+		mes getarg(2);
+		deletearray .@menu$;
+		.@from = .@page * .PageSize;
+		.@to = .@from + .PageSize;
+		if (.@to > .@n)
+			.@to = .@n;
+		for (.@i = .@from; .@i < .@to; .@i++)
+			.@menu$[.@i - .@from] = getelementofarray(getarg(0), .@i);
+		.@k = .@to - .@from;
+		.@menu$[.@k] = .@to < .@n ? "Next page" : "";
+		.@menu$[.@k + 1] = .@page ? "Previous page" : "";
+		.@menu$[.@k + 2] = "Back";
+		.@sel = select(implode(.@menu$, ":")) - 1;
+		if (.@sel < .@k)
+			return .@from + .@sel;
+		if (.@sel == .@k + 2)
+			return -1;
+		.@page += .@sel == .@k ? 1 : -1;
 	}
 
 // Moves @lootgear's settings, which @lootfilter replaced (#187), over to it: LootPlain, LootMagic and LootRare for gear
@@ -304,4 +429,37 @@ function	script	F_StorageSort	{
 		return "Your storage still opens sorted " + .@sorted$[#StorageSort] + ".";
 	#StorageSort = .@pick;
 	return "Your storage now opens sorted " + .@sorted$[#StorageSort] + ".";
+}
+
+// F_WebLootKeep "<option>:<least>,...": the portal's @lootfilter keep list (npc/custom/webrequests.txt applies it).
+// Replaces the attached character's list (S_KeepList) with the one given, which "" empties.
+function	script	F_WebLootKeep	{
+	.@n = 0;
+	if (getarg(0) != "") {
+		explode .@entry$, getarg(0), ",";
+		.@n = getarraysize(.@entry$);
+	}
+	if (.@n > getvariableofnpc(.KeepMost, "Player Commands"))
+		return "The keep list holds at most " + getvariableofnpc(.KeepMost, "Player Commands") + " bonuses.";
+	for (.@i = 0; .@i < .@n; .@i++) {
+		deletearray .@part$;
+		explode .@part$, .@entry$[.@i], ":";
+		.@option[.@i] = atoi(.@part$[0]);
+		.@least[.@i] = atoi(.@part$[1]);
+		// Checked first, since a negative index into .FamilyOf would end the script.
+		if (.@option[.@i] < 1 || .@option[.@i] > 32767 || .@least[.@i] < 0 || .@least[.@i] > 32767)
+			return "That keep list isn't valid.";
+		if (!getelementofarray(getvariableofnpc(.FamilyOf, "Affixes"), .@option[.@i]))
+			return "Gear doesn't roll bonus " + .@option[.@i] + ".";
+	}
+	deletearray LootKeepOpt;
+	deletearray LootKeepMin;
+	for (.@i = 0; .@i < .@n; .@i++) {
+		LootKeepOpt[.@i] = .@option[.@i];
+		LootKeepMin[.@i] = .@least[.@i];
+	}
+	@web_ok = 1;
+	if (!.@n)
+		return "Emptied the loot filter's keep list.";
+	return "The loot filter's keep list now has " + .@n + (.@n == 1 ? " bonus." : " bonuses.");
 }

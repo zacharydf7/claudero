@@ -495,14 +495,16 @@ export function monsterPage(db: Database, monster: DbMonster, you: MonsterYou | 
   </div>`;
 }
 
-// Which act's Memory Rift opens onto a map, and when.
+// Which act's Memory Rift opens onto a map, and when, and whether the map keeps its pre-renewal monsters.
 function riftLine(db: Database, map: string) {
   const state = riftState(db, map);
   if (!state) return "";
   const when = state.open === "always" ? "always opens onto it"
     : state.open === "now" ? html`opens onto it until ${time(state.until)}`
     : html`next opens onto it on ${time(state.from)}`;
-  return html`<p>Act ${state.act}'s Memory Rift ${when}.</p>`;
+  const classic = db.acts.some(({ act, classic }) => act === state.act && classic.includes(map))
+    ? " Renewal leaves this map empty, so it keeps its pre-renewal monsters." : "";
+  return html`<p>Act ${state.act}'s Memory Rift ${when}.${classic}</p>`;
 }
 
 /** A map's page: its monsters, each of its `slow` spawns with how long it takes to come back and whether it's alive

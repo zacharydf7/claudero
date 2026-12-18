@@ -892,6 +892,16 @@
     {
      "map": "a1_rift006",
      "place": "Memory Rift: El Mes Plateau",
+     "mob": 1388,
+     "amount": 1,
+     "minutes": [
+      60,
+      63
+     ]
+    },
+    {
+     "map": "a1_rift006",
+     "place": "Memory Rift: El Mes Plateau",
      "mob": 1090,
      "amount": 1,
      "minutes": [
@@ -1052,6 +1062,16 @@
     {
      "map": "a1_rift017",
      "place": "Memory Rift: Payon Forest F4",
+     "mob": 1096,
+     "amount": 1,
+     "minutes": [
+      60,
+      90
+     ]
+    },
+    {
+     "map": "a1_rift017",
+     "place": "Memory Rift: Payon Forest F4",
      "mob": 1120,
      "amount": 1,
      "minutes": [
@@ -1063,16 +1083,6 @@
      "map": "a1_rift017",
      "place": "Memory Rift: Payon Forest F4",
      "mob": 1090,
-     "amount": 1,
-     "minutes": [
-      60,
-      90
-     ]
-    },
-    {
-     "map": "a1_rift017",
-     "place": "Memory Rift: Payon Forest F4",
-     "mob": 1096,
      "amount": 1,
      "minutes": [
       60,
@@ -1222,17 +1232,7 @@
     {
      "map": "a1_rift030",
      "place": "Memory Rift: El Mes Plateau",
-     "mob": 1037,
-     "amount": 1,
-     "minutes": [
-      5,
-      9
-     ]
-    },
-    {
-     "map": "a1_rift030",
-     "place": "Memory Rift: El Mes Plateau",
-     "mob": 1096,
+     "mob": 1582,
      "amount": 1,
      "minutes": [
       60,
@@ -1242,7 +1242,7 @@
     {
      "map": "a1_rift030",
      "place": "Memory Rift: El Mes Plateau",
-     "mob": 1582,
+     "mob": 1096,
      "amount": 1,
      "minutes": [
       60,
@@ -1300,16 +1300,6 @@
      ]
     },
     {
-     "map": "a1_rift032",
-     "place": "Memory Rift: Ant Hell F1",
-     "mob": 1289,
-     "amount": 1,
-     "minutes": [
-      120,
-      180
-     ]
-    },
-    {
      "map": "a1_rift033",
      "place": "Memory Rift: Geffen Field 9",
      "mob": 1079,
@@ -1350,16 +1340,6 @@
      ]
     },
     {
-     "map": "a1_rift038",
-     "place": "Memory Rift: Sograt Desert F18",
-     "mob": 1035,
-     "amount": 1,
-     "minutes": [
-      120,
-      180
-     ]
-    },
-    {
      "map": "a1_rift040",
      "place": "Memory Rift: Einbroch Field 10",
      "mob": 1079,
@@ -1374,16 +1354,6 @@
      "place": "Memory Rift: Einbroch Field 10",
      "mob": 1118,
      "amount": 20,
-     "minutes": [
-      5,
-      7
-     ]
-    },
-    {
-     "map": "a1_rift042",
-     "place": "Memory Rift: Undersea Tunnel B2",
-     "mob": 1067,
-     "amount": 15,
      "minutes": [
       5,
       7
@@ -1473,7 +1443,7 @@
      "map": "a1_rift048",
      "place": "Memory Rift: Prontera Field 10",
      "mob": 1085,
-     "amount": 15,
+     "amount": 16,
      "minutes": [
       6,
       9
@@ -1600,36 +1570,6 @@
      ]
     },
     {
-     "map": "a1_rift057",
-     "place": "Memory Rift: Ayothaya Field 1",
-     "mob": 1586,
-     "amount": 3,
-     "minutes": [
-      60,
-      90
-     ]
-    },
-    {
-     "map": "a1_rift058",
-     "place": "Memory Rift: Einbroch Field 9",
-     "mob": 1048,
-     "amount": 3,
-     "minutes": [
-      10,
-      15
-     ]
-    },
-    {
-     "map": "a1_rift058",
-     "place": "Memory Rift: Einbroch Field 9",
-     "mob": 1118,
-     "amount": 5,
-     "minutes": [
-      5,
-      7
-     ]
-    },
-    {
      "map": "a1_rift060",
      "place": "Memory Rift: Payon Forest F7",
      "mob": 1080,
@@ -1672,16 +1612,6 @@
     {
      "map": "a1_rift063",
      "place": "Memory Rift: Geffen Field 2",
-     "mob": 1087,
-     "amount": 1,
-     "minutes": [
-      1440,
-      1450
-     ]
-    },
-    {
-     "map": "a1_rift063",
-     "place": "Memory Rift: Geffen Field 2",
      "mob": 1080,
      "amount": 8,
      "minutes": [
@@ -1693,7 +1623,7 @@
      "map": "a1_rift063",
      "place": "Memory Rift: Geffen Field 2",
      "mob": 1085,
-     "amount": 5,
+     "amount": 6,
      "minutes": [
       6,
       9
@@ -1800,33 +1730,13 @@
      ]
     },
     {
-     "map": "a1_rift069",
-     "place": "Memory Rift: Sunken Ship B1",
-     "mob": 1071,
-     "amount": 28,
-     "minutes": [
-      5,
-      6
-     ]
-    },
-    {
-     "map": "a1_rift069",
-     "place": "Memory Rift: Sunken Ship B1",
-     "mob": 1179,
-     "amount": 5,
-     "minutes": [
-      5,
-      6
-     ]
-    },
-    {
-     "map": "a1_rift072",
-     "place": "Memory Rift: Sograt Desert F3",
-     "mob": 1092,
+     "map": "a1_rift070",
+     "place": "Memory Rift: Geffen Field 3",
+     "mob": 1087,
      "amount": 1,
      "minutes": [
-      30,
-      50
+      60,
+      70
      ]
     },
     {
@@ -1870,16 +1780,6 @@
      ]
     },
     {
-     "map": "a1_rift075",
-     "place": "Memory Rift: Geffen Field 11",
-     "mob": 1084,
-     "amount": 21,
-     "minutes": [
-      6,
-      9
-     ]
-    },
-    {
      "map": "a1_rift076",
      "place": "Memory Rift: Mt.Mjolnir North Area",
      "mob": 1079,
@@ -1887,16 +1787,6 @@
      "minutes": [
       6,
       9
-     ]
-    },
-    {
-     "map": "a1_rift077",
-     "place": "Memory Rift: Sograt Desert F11",
-     "mob": 1083,
-     "amount": 1,
-     "minutes": [
-      30,
-      45
      ]
     },
     {
@@ -1962,41 +1852,11 @@
     {
      "map": "a1_rift084",
      "place": "Memory Rift: Lutie Field",
-     "mob": 1515,
-     "amount": 1,
-     "minutes": [
-      30,
-      30
-     ]
-    },
-    {
-     "map": "a1_rift084",
-     "place": "Memory Rift: Lutie Field",
      "mob": 1252,
      "amount": 1,
      "minutes": [
       120,
       130
-     ]
-    },
-    {
-     "map": "a1_rift085",
-     "place": "Memory Rift: Kiel Hyre's Cottage",
-     "mob": 1715,
-     "amount": 2,
-     "minutes": [
-      20,
-      30
-     ]
-    },
-    {
-     "map": "a1_rift085",
-     "place": "Memory Rift: Kiel Hyre's Cottage",
-     "mob": 1718,
-     "amount": 2,
-     "minutes": [
-      20,
-      30
      ]
     },
     {
@@ -2032,41 +1892,11 @@
     {
      "map": "a1_rift086",
      "place": "Memory Rift: Fortress Saint Darmain (West)",
-     "mob": 1282,
-     "amount": 5,
-     "minutes": [
-      5,
-      5
-     ]
-    },
-    {
-     "map": "a1_rift086",
-     "place": "Memory Rift: Fortress Saint Darmain (West)",
-     "mob": 1376,
-     "amount": 1,
-     "minutes": [
-      25,
-      41
-     ]
-    },
-    {
-     "map": "a1_rift086",
-     "place": "Memory Rift: Fortress Saint Darmain (West)",
      "mob": 1081,
      "amount": 5,
      "minutes": [
       30,
       45
-     ]
-    },
-    {
-     "map": "a1_rift087",
-     "place": "Memory Rift: Undersea Tunnel B3",
-     "mob": 1264,
-     "amount": 1,
-     "minutes": [
-      30,
-      50
      ]
     },
     {
@@ -2112,51 +1942,11 @@
     {
      "map": "a1_rift092",
      "place": "Memory Rift: Payon Cave F3",
-     "mob": 1078,
-     "amount": 1,
-     "minutes": [
-      10,
-      15
-     ]
-    },
-    {
-     "map": "a1_rift092",
-     "place": "Memory Rift: Payon Cave F3",
      "mob": 1084,
      "amount": 8,
      "minutes": [
       10,
       22
-     ]
-    },
-    {
-     "map": "a1_rift092",
-     "place": "Memory Rift: Payon Cave F3",
-     "mob": 1180,
-     "amount": 1,
-     "minutes": [
-      60,
-      90
-     ]
-    },
-    {
-     "map": "a1_rift093",
-     "place": "Memory Rift: Veins Field 2",
-     "mob": 1782,
-     "amount": 2,
-     "minutes": [
-      11,
-      11
-     ]
-    },
-    {
-     "map": "a1_rift093",
-     "place": "Memory Rift: Veins Field 2",
-     "mob": 1037,
-     "amount": 1,
-     "minutes": [
-      15,
-      15
      ]
     },
     {
@@ -2182,11 +1972,21 @@
     {
      "map": "a1_rift096",
      "place": "Memory Rift: Payon Cave F4",
-     "mob": 1180,
-     "amount": 1,
+     "mob": 1020,
+     "amount": 10,
      "minutes": [
-      60,
-      90
+      5,
+      6
+     ]
+    },
+    {
+     "map": "a1_rift096",
+     "place": "Memory Rift: Payon Cave F4",
+     "mob": 1068,
+     "amount": 17,
+     "minutes": [
+      10,
+      15
      ]
     },
     {
@@ -2207,26 +2007,6 @@
      "minutes": [
       240,
       240
-     ]
-    },
-    {
-     "map": "a1_rift096",
-     "place": "Memory Rift: Payon Cave F4",
-     "mob": 1068,
-     "amount": 17,
-     "minutes": [
-      10,
-      15
-     ]
-    },
-    {
-     "map": "a1_rift096",
-     "place": "Memory Rift: Payon Cave F4",
-     "mob": 1170,
-     "amount": 20,
-     "minutes": [
-      5,
-      6
      ]
     },
     {
@@ -2270,16 +2050,6 @@
      ]
     },
     {
-     "map": "a1_rift096",
-     "place": "Memory Rift: Payon Cave F4",
-     "mob": 1020,
-     "amount": 10,
-     "minutes": [
-      5,
-      6
-     ]
-    },
-    {
      "map": "a1_rift097",
      "place": "Memory Rift: Geffen Field 10",
      "mob": 1190,
@@ -2307,26 +2077,6 @@
      "minutes": [
       6,
       9
-     ]
-    },
-    {
-     "map": "a1_rift098",
-     "place": "Memory Rift: Payon Cave F2",
-     "mob": 1028,
-     "amount": 50,
-     "minutes": [
-      5,
-      7
-     ]
-    },
-    {
-     "map": "a1_rift098",
-     "place": "Memory Rift: Payon Cave F2",
-     "mob": 1016,
-     "amount": 30,
-     "minutes": [
-      5,
-      7
      ]
     },
     {
@@ -2360,16 +2110,6 @@
      ]
     },
     {
-     "map": "a1_rift101",
-     "place": "Memory Rift: Orc Dungeon F2",
-     "mob": 1189,
-     "amount": 5,
-     "minutes": [
-      30,
-      45
-     ]
-    },
-    {
      "map": "a1_rift102",
      "place": "Memory Rift: Papuchicha Forest",
      "mob": 1083,
@@ -2400,53 +2140,13 @@
      ]
     },
     {
-     "map": "a1_rift104",
-     "place": "Memory Rift: Gonryun Field",
-     "mob": 1415,
-     "amount": 40,
-     "minutes": [
-      10,
-      15
-     ]
-    },
-    {
-     "map": "a1_rift104",
-     "place": "Memory Rift: Gonryun Field",
-     "mob": 1413,
-     "amount": 2,
-     "minutes": [
-      10,
-      16
-     ]
-    },
-    {
      "map": "a1_rift106",
      "place": "Memory Rift: Undersea Tunnel B4",
      "mob": 1068,
-     "amount": 28,
+     "amount": 29,
      "minutes": [
       5,
-      7
-     ]
-    },
-    {
-     "map": "a1_rift106",
-     "place": "Memory Rift: Undersea Tunnel B4",
-     "mob": 1264,
-     "amount": 3,
-     "minutes": [
-      30,
-      50
-     ]
-    },
-    {
-     "map": "a1_rift107",
-     "place": "Memory Rift: Lighthalzen Field 3",
-     "mob": 1215,
-     "amount": 50,
-     "minutes": [
-      10,
-      10
+      51
      ]
     },
     {
@@ -2492,11 +2192,11 @@
     {
      "map": "a1_rift111",
      "place": "Memory Rift: Glastheim",
-     "mob": 1219,
-     "amount": 2,
+     "mob": 1083,
+     "amount": 1,
      "minutes": [
-      10,
-      15
+      30,
+      45
      ]
     },
     {
@@ -2520,16 +2220,6 @@
      ]
     },
     {
-     "map": "a1_rift111",
-     "place": "Memory Rift: Glastheim",
-     "mob": 1083,
-     "amount": 1,
-     "minutes": [
-      30,
-      45
-     ]
-    },
-    {
      "map": "a1_rift113",
      "place": "Memory Rift: Mt.Mjolnir North Area",
      "mob": 1079,
@@ -2550,36 +2240,6 @@
      ]
     },
     {
-     "map": "a1_rift114",
-     "place": "Memory Rift: Hoomga Jungle",
-     "mob": 1128,
-     "amount": 2,
-     "minutes": [
-      20,
-      21
-     ]
-    },
-    {
-     "map": "a1_rift114",
-     "place": "Memory Rift: Hoomga Jungle",
-     "mob": 1498,
-     "amount": 3,
-     "minutes": [
-      5,
-      6
-     ]
-    },
-    {
-     "map": "a1_rift119",
-     "place": "Memory Rift: Labyrinth Forest F3",
-     "mob": 1120,
-     "amount": 1,
-     "minutes": [
-      113,
-      170
-     ]
-    },
-    {
      "map": "a1_rift119",
      "place": "Memory Rift: Labyrinth Forest F3",
      "mob": 1037,
@@ -2592,31 +2252,11 @@
     {
      "map": "a1_rift119",
      "place": "Memory Rift: Labyrinth Forest F3",
-     "mob": 1088,
-     "amount": 1,
-     "minutes": [
-      32,
-      57
-     ]
-    },
-    {
-     "map": "a1_rift119",
-     "place": "Memory Rift: Labyrinth Forest F3",
      "mob": 1215,
      "amount": 20,
      "minutes": [
       5,
       7
-     ]
-    },
-    {
-     "map": "a1_rift119",
-     "place": "Memory Rift: Labyrinth Forest F3",
-     "mob": 1092,
-     "amount": 1,
-     "minutes": [
-      32,
-      34
      ]
     },
     {
@@ -2637,6 +2277,36 @@
      "minutes": [
       32,
       34
+     ]
+    },
+    {
+     "map": "a1_rift119",
+     "place": "Memory Rift: Labyrinth Forest F3",
+     "mob": 1092,
+     "amount": 1,
+     "minutes": [
+      32,
+      34
+     ]
+    },
+    {
+     "map": "a1_rift119",
+     "place": "Memory Rift: Labyrinth Forest F3",
+     "mob": 1088,
+     "amount": 1,
+     "minutes": [
+      32,
+      57
+     ]
+    },
+    {
+     "map": "a1_rift119",
+     "place": "Memory Rift: Labyrinth Forest F3",
+     "mob": 1120,
+     "amount": 1,
+     "minutes": [
+      113,
+      170
      ]
     },
     {
@@ -2690,16 +2360,6 @@
      ]
     },
     {
-     "map": "a1_rift121",
-     "place": "Memory Rift: Amatsu Field",
-     "mob": 1406,
-     "amount": 30,
-     "minutes": [
-      5,
-      30
-     ]
-    },
-    {
      "map": "a1_rift122",
      "place": "Memory Rift: Kordt Forest",
      "mob": 1296,
@@ -2733,7 +2393,7 @@
      "map": "a1_rift125",
      "place": "Memory Rift: Geffenia Dungeon",
      "mob": 1083,
-     "amount": 3,
+     "amount": 5,
      "minutes": [
       30,
       45
@@ -2742,11 +2402,11 @@
     {
      "map": "a1_rift126",
      "place": "Memory Rift: Payon Forest F10",
-     "mob": 1180,
-     "amount": 2,
+     "mob": 1115,
+     "amount": 1,
      "minutes": [
-      15,
-      45
+      120,
+      130
      ]
     },
     {
@@ -2782,51 +2442,11 @@
     {
      "map": "a1_rift129",
      "place": "Memory Rift: Fortress Saint Darmain (East)",
-     "mob": 1259,
-     "amount": 1,
-     "minutes": [
-      60,
-      90
-     ]
-    },
-    {
-     "map": "a1_rift129",
-     "place": "Memory Rift: Fortress Saint Darmain (East)",
      "mob": 1081,
      "amount": 8,
      "minutes": [
       30,
       45
-     ]
-    },
-    {
-     "map": "a1_rift130",
-     "place": "Memory Rift: Geffen Dungeon B2",
-     "mob": 1204,
-     "amount": 1,
-     "minutes": [
-      30,
-      50
-     ]
-    },
-    {
-     "map": "a1_rift130",
-     "place": "Memory Rift: Geffen Dungeon B2",
-     "mob": 1130,
-     "amount": 40,
-     "minutes": [
-      5,
-      6
-     ]
-    },
-    {
-     "map": "a1_rift130",
-     "place": "Memory Rift: Geffen Dungeon B2",
-     "mob": 1079,
-     "amount": 1,
-     "minutes": [
-      5,
-      6
      ]
     },
     {
@@ -2840,13 +2460,13 @@
      ]
     },
     {
-     "map": "a1_rift131",
-     "place": "Memory Rift: Mjolnir Dead Pit F3",
-     "mob": 1209,
-     "amount": 2,
+     "map": "a1_rift130",
+     "place": "Memory Rift: Geffen Dungeon B2",
+     "mob": 1079,
+     "amount": 1,
      "minutes": [
       5,
-      7
+      6
      ]
     },
     {
@@ -2887,16 +2507,6 @@
      "minutes": [
       30,
       45
-     ]
-    },
-    {
-     "map": "a1_rift139",
-     "place": "Memory Rift: Toy Monitoring Room",
-     "mob": 1515,
-     "amount": 1,
-     "minutes": [
-      30,
-      30
      ]
     },
     {
@@ -3155,36 +2765,6 @@
     {
      "map": "a2_rift000",
      "place": "Memory Rift: Sunken Ship B2",
-     "mob": 1120,
-     "amount": 1,
-     "minutes": [
-      33,
-      53
-     ]
-    },
-    {
-     "map": "a2_rift000",
-     "place": "Memory Rift: Sunken Ship B2",
-     "mob": 1208,
-     "amount": 1,
-     "minutes": [
-      10,
-      15
-     ]
-    },
-    {
-     "map": "a2_rift000",
-     "place": "Memory Rift: Sunken Ship B2",
-     "mob": 1216,
-     "amount": 33,
-     "minutes": [
-      5,
-      30
-     ]
-    },
-    {
-     "map": "a2_rift000",
-     "place": "Memory Rift: Sunken Ship B2",
      "mob": 1068,
      "amount": 18,
      "minutes": [
@@ -3195,11 +2775,11 @@
     {
      "map": "a2_rift000",
      "place": "Memory Rift: Sunken Ship B2",
-     "mob": 1179,
-     "amount": 3,
+     "mob": 1120,
+     "amount": 1,
      "minutes": [
-      5,
-      6
+      33,
+      53
      ]
     },
     {
@@ -3210,46 +2790,6 @@
      "minutes": [
       120,
       130
-     ]
-    },
-    {
-     "map": "a2_rift000",
-     "place": "Memory Rift: Sunken Ship B2",
-     "mob": 1191,
-     "amount": 3,
-     "minutes": [
-      8,
-      11
-     ]
-    },
-    {
-     "map": "a2_rift000",
-     "place": "Memory Rift: Sunken Ship B2",
-     "mob": 1071,
-     "amount": 12,
-     "minutes": [
-      5,
-      6
-     ]
-    },
-    {
-     "map": "a2_rift001",
-     "place": "Memory Rift: Einbroch Field 4",
-     "mob": 1121,
-     "amount": 10,
-     "minutes": [
-      60,
-      110
-     ]
-    },
-    {
-     "map": "a2_rift001",
-     "place": "Memory Rift: Einbroch Field 4",
-     "mob": 1614,
-     "amount": 5,
-     "minutes": [
-      60,
-      110
      ]
     },
     {
@@ -3270,46 +2810,6 @@
      "minutes": [
       5,
       5
-     ]
-    },
-    {
-     "map": "a2_rift005",
-     "place": "Memory Rift: Inside Pyramid F3",
-     "mob": 1032,
-     "amount": 20,
-     "minutes": [
-      10,
-      15
-     ]
-    },
-    {
-     "map": "a2_rift006",
-     "place": "Memory Rift: Einbech Mine F1",
-     "mob": 1620,
-     "amount": 30,
-     "minutes": [
-      5,
-      5
-     ]
-    },
-    {
-     "map": "a2_rift006",
-     "place": "Memory Rift: Einbech Mine F1",
-     "mob": 1621,
-     "amount": 10,
-     "minutes": [
-      5,
-      5
-     ]
-    },
-    {
-     "map": "a2_rift006",
-     "place": "Memory Rift: Einbech Mine F1",
-     "mob": 1617,
-     "amount": 1,
-     "minutes": [
-      30,
-      40
      ]
     },
     {
@@ -3343,16 +2843,6 @@
      ]
     },
     {
-     "map": "a2_rift011",
-     "place": "Memory Rift: Morroc Sphinx B3",
-     "mob": 1191,
-     "amount": 5,
-     "minutes": [
-      10,
-      15
-     ]
-    },
-    {
      "map": "a2_rift012",
      "place": "Memory Rift: Ida Plane",
      "mob": 1785,
@@ -3363,113 +2853,23 @@
      ]
     },
     {
-     "map": "a2_rift014",
-     "place": "Memory Rift: Temple of the Western Queen",
-     "mob": 1408,
-     "amount": 55,
+     "map": "a2_rift013",
+     "place": "Memory Rift: Fortu Luna",
+     "mob": 1296,
+     "amount": 1,
      "minutes": [
-      10,
-      16
-     ]
-    },
-    {
-     "map": "a2_rift015",
-     "place": "Memory Rift: Hugel Field 4",
-     "mob": 1384,
-     "amount": 10,
-     "minutes": [
-      7,
-      7
-     ]
-    },
-    {
-     "map": "a2_rift015",
-     "place": "Memory Rift: Hugel Field 4",
-     "mob": 1385,
-     "amount": 10,
-     "minutes": [
-      7,
-      11
-     ]
-    },
-    {
-     "map": "a2_rift015",
-     "place": "Memory Rift: Hugel Field 4",
-     "mob": 1386,
-     "amount": 7,
-     "minutes": [
-      10,
-      15
-     ]
-    },
-    {
-     "map": "a2_rift016",
-     "place": "Memory Rift: Hugel Abyss Lake",
-     "mob": 1262,
-     "amount": 4,
-     "minutes": [
-      400,
-      430
-     ]
-    },
-    {
-     "map": "a2_rift016",
-     "place": "Memory Rift: Hugel Abyss Lake",
-     "mob": 1721,
-     "amount": 4,
-     "minutes": [
-      120,
-      150
+      30,
+      50
      ]
     },
     {
      "map": "a2_rift018",
      "place": "Memory Rift: Hugel Field",
-     "mob": 1368,
-     "amount": 10,
-     "minutes": [
-      10,
-      12
-     ]
-    },
-    {
-     "map": "a2_rift018",
-     "place": "Memory Rift: Hugel Field",
-     "mob": 1687,
-     "amount": 20,
-     "minutes": [
-      10,
-      12
-     ]
-    },
-    {
-     "map": "a2_rift018",
-     "place": "Memory Rift: Hugel Field",
-     "mob": 1378,
+     "mob": 1259,
      "amount": 3,
      "minutes": [
-      5,
-      7
-     ]
-    },
-    {
-     "map": "a2_rift018",
-     "place": "Memory Rift: Hugel Field",
-     "mob": 1715,
-     "amount": 1,
-     "minutes": [
-      5,
-      7
-     ]
-    },
-    {
-     "map": "a2_rift018",
-     "place": "Memory Rift: Hugel Field",
-     "mob": 1718,
-     "amount": 1,
-     "minutes": [
-      5,
-      7
+      60,
+      60
      ]
     },
     {
@@ -3490,73 +2890,13 @@
      "minutes": [
       7,
       11
-     ]
-    },
-    {
-     "map": "a2_rift020",
-     "place": "Memory Rift: Odin Shrine F1",
-     "mob": 1692,
-     "amount": 10,
-     "minutes": [
-      5,
-      9
-     ]
-    },
-    {
-     "map": "a2_rift020",
-     "place": "Memory Rift: Odin Shrine F1",
-     "mob": 1697,
-     "amount": 3,
-     "minutes": [
-      15,
-      20
-     ]
-    },
-    {
-     "map": "a2_rift020",
-     "place": "Memory Rift: Odin Shrine F1",
-     "mob": 1695,
-     "amount": 3,
-     "minutes": [
-      15,
-      20
-     ]
-    },
-    {
-     "map": "a2_rift020",
-     "place": "Memory Rift: Odin Shrine F1",
-     "mob": 1696,
-     "amount": 3,
-     "minutes": [
-      15,
-      20
-     ]
-    },
-    {
-     "map": "a2_rift020",
-     "place": "Memory Rift: Odin Shrine F1",
-     "mob": 1694,
-     "amount": 3,
-     "minutes": [
-      15,
-      20
-     ]
-    },
-    {
-     "map": "a2_rift020",
-     "place": "Memory Rift: Odin Shrine F1",
-     "mob": 1693,
-     "amount": 10,
-     "minutes": [
-      15,
-      20
      ]
     },
     {
      "map": "a2_rift020",
      "place": "Memory Rift: Odin Shrine F1",
      "mob": 1079,
-     "amount": 5,
+     "amount": 7,
      "minutes": [
       10,
       15
@@ -3583,13 +2923,13 @@
      ]
     },
     {
-     "map": "a2_rift026",
-     "place": "Memory Rift: Undersea Tunnel B5",
-     "mob": 1065,
-     "amount": 50,
+     "map": "a2_rift024",
+     "place": "Memory Rift: Glastheim Underground Churchyard",
+     "mob": 1302,
+     "amount": 1,
      "minutes": [
-      10,
-      15
+      60,
+      90
      ]
     },
     {
@@ -3603,86 +2943,6 @@
      ]
     },
     {
-     "map": "a2_rift027",
-     "place": "Memory Rift: Somatology Laboratory F1",
-     "mob": 1652,
-     "amount": 7,
-     "minutes": [
-      10,
-      28
-     ]
-    },
-    {
-     "map": "a2_rift027",
-     "place": "Memory Rift: Somatology Laboratory F1",
-     "mob": 1653,
-     "amount": 10,
-     "minutes": [
-      10,
-      28
-     ]
-    },
-    {
-     "map": "a2_rift027",
-     "place": "Memory Rift: Somatology Laboratory F1",
-     "mob": 1654,
-     "amount": 7,
-     "minutes": [
-      15,
-      28
-     ]
-    },
-    {
-     "map": "a2_rift027",
-     "place": "Memory Rift: Somatology Laboratory F1",
-     "mob": 1655,
-     "amount": 12,
-     "minutes": [
-      15,
-      28
-     ]
-    },
-    {
-     "map": "a2_rift027",
-     "place": "Memory Rift: Somatology Laboratory F1",
-     "mob": 1656,
-     "amount": 12,
-     "minutes": [
-      10,
-      28
-     ]
-    },
-    {
-     "map": "a2_rift027",
-     "place": "Memory Rift: Somatology Laboratory F1",
-     "mob": 1657,
-     "amount": 10,
-     "minutes": [
-      10,
-      28
-     ]
-    },
-    {
-     "map": "a2_rift027",
-     "place": "Memory Rift: Somatology Laboratory F1",
-     "mob": 1681,
-     "amount": 1,
-     "minutes": [
-      120,
-      210
-     ]
-    },
-    {
-     "map": "a2_rift028",
-     "place": "Memory Rift: Inside Pyramid F4",
-     "mob": 1191,
-     "amount": 15,
-     "minutes": [
-      10,
-      15
-     ]
-    },
-    {
      "map": "a2_rift028",
      "place": "Memory Rift: Inside Pyramid F4",
      "mob": 1038,
@@ -3693,70 +2953,10 @@
      ]
     },
     {
-     "map": "a2_rift030",
-     "place": "Memory Rift: Einbroch Field 6",
-     "mob": 1376,
-     "amount": 5,
-     "minutes": [
-      30,
-      50
-     ]
-    },
-    {
-     "map": "a2_rift030",
-     "place": "Memory Rift: Einbroch Field 6",
-     "mob": 1121,
-     "amount": 2,
-     "minutes": [
-      60,
-      110
-     ]
-    },
-    {
      "map": "a2_rift031",
      "place": "Memory Rift: Passage to a Foreign World",
      "mob": 1497,
      "amount": 12,
-     "minutes": [
-      5,
-      7
-     ]
-    },
-    {
-     "map": "a2_rift033",
-     "place": "Memory Rift: Einbroch Field 5",
-     "mob": 1614,
-     "amount": 35,
-     "minutes": [
-      10,
-      16
-     ]
-    },
-    {
-     "map": "a2_rift033",
-     "place": "Memory Rift: Einbroch Field 5",
-     "mob": 1615,
-     "amount": 17,
-     "minutes": [
-      7,
-      13
-     ]
-    },
-    {
-     "map": "a2_rift034",
-     "place": "Memory Rift: The Royal Tomb",
-     "mob": 1037,
-     "amount": 10,
-     "minutes": [
-      5,
-      7
-     ]
-    },
-    {
-     "map": "a2_rift034",
-     "place": "Memory Rift: The Royal Tomb",
-     "mob": 1517,
-     "amount": 25,
      "minutes": [
       5,
       7
@@ -3783,96 +2983,6 @@
      ]
     },
     {
-     "map": "a2_rift037",
-     "place": "Memory Rift: Niflheim, Realm of the Dead",
-     "mob": 1504,
-     "amount": 5,
-     "minutes": [
-      30,
-      50
-     ]
-    },
-    {
-     "map": "a2_rift037",
-     "place": "Memory Rift: Niflheim, Realm of the Dead",
-     "mob": 1503,
-     "amount": 10,
-     "minutes": [
-      20,
-      30
-     ]
-    },
-    {
-     "map": "a2_rift037",
-     "place": "Memory Rift: Niflheim, Realm of the Dead",
-     "mob": 1510,
-     "amount": 10,
-     "minutes": [
-      20,
-      30
-     ]
-    },
-    {
-     "map": "a2_rift037",
-     "place": "Memory Rift: Niflheim, Realm of the Dead",
-     "mob": 1508,
-     "amount": 20,
-     "minutes": [
-      5,
-      7
-     ]
-    },
-    {
-     "map": "a2_rift037",
-     "place": "Memory Rift: Niflheim, Realm of the Dead",
-     "mob": 1509,
-     "amount": 20,
-     "minutes": [
-      5,
-      7
-     ]
-    },
-    {
-     "map": "a2_rift038",
-     "place": "Memory Rift: Kalala Swamp",
-     "mob": 1259,
-     "amount": 1,
-     "minutes": [
-      58,
-      90
-     ]
-    },
-    {
-     "map": "a2_rift039",
-     "place": "Memory Rift: Clock Tower B4",
-     "mob": 1205,
-     "amount": 1,
-     "minutes": [
-      60,
-      90
-     ]
-    },
-    {
-     "map": "a2_rift039",
-     "place": "Memory Rift: Clock Tower B4",
-     "mob": 1203,
-     "amount": 1,
-     "minutes": [
-      60,
-      90
-     ]
-    },
-    {
-     "map": "a2_rift039",
-     "place": "Memory Rift: Clock Tower B4",
-     "mob": 1204,
-     "amount": 1,
-     "minutes": [
-      60,
-      90
-     ]
-    },
-    {
      "map": "a2_rift040",
      "place": "Memory Rift: West Orc Village",
      "mob": 1087,
@@ -3880,86 +2990,6 @@
      "minutes": [
       60,
       70
-     ]
-    },
-    {
-     "map": "a2_rift041",
-     "place": "Memory Rift: Hermit's Checkerboard",
-     "mob": 1410,
-     "amount": 3,
-     "minutes": [
-      5,
-      7
-     ]
-    },
-    {
-     "map": "a2_rift041",
-     "place": "Memory Rift: Hermit's Checkerboard",
-     "mob": 1415,
-     "amount": 6,
-     "minutes": [
-      10,
-      15
-     ]
-    },
-    {
-     "map": "a2_rift041",
-     "place": "Memory Rift: Hermit's Checkerboard",
-     "mob": 1412,
-     "amount": 20,
-     "minutes": [
-      11,
-      18
-     ]
-    },
-    {
-     "map": "a2_rift044",
-     "place": "Memory Rift: Clock Tower B3",
-     "mob": 1209,
-     "amount": 28,
-     "minutes": [
-      5,
-      7
-     ]
-    },
-    {
-     "map": "a2_rift044",
-     "place": "Memory Rift: Clock Tower B3",
-     "mob": 1111,
-     "amount": 35,
-     "minutes": [
-      5,
-      7
-     ]
-    },
-    {
-     "map": "a2_rift044",
-     "place": "Memory Rift: Clock Tower B3",
-     "mob": 1216,
-     "amount": 40,
-     "minutes": [
-      10,
-      15
-     ]
-    },
-    {
-     "map": "a2_rift045",
-     "place": "Memory Rift: Inside the Royal Tomb",
-     "mob": 1512,
-     "amount": 40,
-     "minutes": [
-      5,
-      7
-     ]
-    },
-    {
-     "map": "a2_rift046",
-     "place": "Memory Rift: El Mes Gorge (Valley of Abyss)",
-     "mob": 1376,
-     "amount": 40,
-     "minutes": [
-      10,
-      15
      ]
     },
     {
@@ -4010,16 +3040,6 @@
      "minutes": [
       5,
       6
-     ]
-    },
-    {
-     "map": "a2_rift052",
-     "place": "Memory Rift: Glastheim Monastery",
-     "mob": 1302,
-     "amount": 1,
-     "minutes": [
-      60,
-      90
      ]
     },
     {
@@ -4083,43 +3103,13 @@
      ]
     },
     {
-     "map": "a2_rift060",
-     "place": "Memory Rift: Skellington, a Solitary Village in Niflheim",
-     "mob": 1506,
-     "amount": 30,
-     "minutes": [
-      5,
-      7
-     ]
-    },
-    {
-     "map": "a2_rift060",
-     "place": "Memory Rift: Skellington, a Solitary Village in Niflheim",
-     "mob": 1504,
-     "amount": 7,
-     "minutes": [
-      30,
-      50
-     ]
-    },
-    {
-     "map": "a2_rift061",
-     "place": "Memory Rift: Odin Shrine F3",
-     "mob": 1693,
-     "amount": 20,
-     "minutes": [
-      15,
-      20
-     ]
-    },
-    {
      "map": "a2_rift061",
      "place": "Memory Rift: Odin Shrine F3",
      "mob": 1765,
      "amount": 2,
      "minutes": [
-      30,
-      50
+      90,
+      120
      ]
     },
     {
@@ -4136,7 +3126,7 @@
      "map": "a2_rift061",
      "place": "Memory Rift: Odin Shrine F3",
      "mob": 1079,
-     "amount": 15,
+     "amount": 18,
      "minutes": [
       30,
       45
@@ -4146,50 +3136,10 @@
      "map": "a2_rift061",
      "place": "Memory Rift: Odin Shrine F3",
      "mob": 1083,
-     "amount": 15,
+     "amount": 18,
      "minutes": [
       30,
       45
-     ]
-    },
-    {
-     "map": "a2_rift063",
-     "place": "Memory Rift: Clock Tower F2",
-     "mob": 1195,
-     "amount": 2,
-     "minutes": [
-      5,
-      7
-     ]
-    },
-    {
-     "map": "a2_rift063",
-     "place": "Memory Rift: Clock Tower F2",
-     "mob": 1377,
-     "amount": 2,
-     "minutes": [
-      60,
-      90
-     ]
-    },
-    {
-     "map": "a2_rift064",
-     "place": "Memory Rift: The Peach Blossom Land",
-     "mob": 1413,
-     "amount": 20,
-     "minutes": [
-      10,
-      15
-     ]
-    },
-    {
-     "map": "a2_rift064",
-     "place": "Memory Rift: The Peach Blossom Land",
-     "mob": 1416,
-     "amount": 50,
-     "minutes": [
-      10,
-      15
      ]
     },
     {
@@ -4203,16 +3153,6 @@
      ]
     },
     {
-     "map": "a2_rift065",
-     "place": "Memory Rift: Rachel Ice Cave F2",
-     "mob": 1789,
-     "amount": 19,
-     "minutes": [
-      14,
-      27
-     ]
-    },
-    {
      "map": "a2_rift066",
      "place": "Memory Rift: Oz Gorge",
      "mob": 1785,
@@ -4223,149 +3163,9 @@
      ]
     },
     {
-     "map": "a2_rift067",
-     "place": "Memory Rift: Einbroch Field 2",
-     "mob": 1618,
-     "amount": 1,
-     "minutes": [
-      1260,
-      2510
-     ]
-    },
-    {
-     "map": "a2_rift068",
-     "place": "Memory Rift: Hugel Field 1",
-     "mob": 1692,
-     "amount": 5,
-     "minutes": [
-      15,
-      20
-     ]
-    },
-    {
-     "map": "a2_rift068",
-     "place": "Memory Rift: Hugel Field 1",
-     "mob": 1697,
-     "amount": 5,
-     "minutes": [
-      15,
-      20
-     ]
-    },
-    {
-     "map": "a2_rift068",
-     "place": "Memory Rift: Hugel Field 1",
-     "mob": 1695,
-     "amount": 5,
-     "minutes": [
-      15,
-      20
-     ]
-    },
-    {
-     "map": "a2_rift068",
-     "place": "Memory Rift: Hugel Field 1",
-     "mob": 1696,
-     "amount": 5,
-     "minutes": [
-      15,
-      20
-     ]
-    },
-    {
-     "map": "a2_rift068",
-     "place": "Memory Rift: Hugel Field 1",
-     "mob": 1694,
-     "amount": 5,
-     "minutes": [
-      15,
-      20
-     ]
-    },
-    {
-     "map": "a2_rift068",
-     "place": "Memory Rift: Hugel Field 1",
-     "mob": 1693,
-     "amount": 5,
-     "minutes": [
-      15,
-      20
-     ]
-    },
-    {
-     "map": "a2_rift068",
-     "place": "Memory Rift: Hugel Field 1",
-     "mob": 1368,
-     "amount": 30,
-     "minutes": [
-      5,
-      5
-     ]
-    },
-    {
-     "map": "a2_rift068",
-     "place": "Memory Rift: Hugel Field 1",
-     "mob": 1378,
-     "amount": 30,
-     "minutes": [
-      20,
-      30
-     ]
-    },
-    {
-     "map": "a2_rift069",
-     "place": "Memory Rift: Rachel Ice Cave F3",
-     "mob": 1777,
-     "amount": 10,
-     "minutes": [
-      120,
-      180
-     ]
-    },
-    {
-     "map": "a2_rift069",
-     "place": "Memory Rift: Rachel Ice Cave F3",
-     "mob": 1778,
-     "amount": 32,
-     "minutes": [
-      5,
-      5
-     ]
-    },
-    {
-     "map": "a2_rift069",
-     "place": "Memory Rift: Rachel Ice Cave F3",
-     "mob": 1789,
-     "amount": 32,
-     "minutes": [
-      12,
-      23
-     ]
-    },
-    {
-     "map": "a2_rift070",
-     "place": "Memory Rift: Thanatos Tower Lower Level - Museum entrance",
-     "mob": 1703,
-     "amount": 4,
-     "minutes": [
-      30,
-      50
-     ]
-    },
-    {
      "map": "a2_rift071",
      "place": "Memory Rift: Thor Volcano Dungeon",
-     "mob": 1831,
-     "amount": 1,
-     "minutes": [
-      300,
-      300
-     ]
-    },
-    {
-     "map": "a2_rift071",
-     "place": "Memory Rift: Thor Volcano Dungeon",
-     "mob": 1829,
+     "mob": 1830,
      "amount": 1,
      "minutes": [
       120,
@@ -4375,7 +3175,7 @@
     {
      "map": "a2_rift071",
      "place": "Memory Rift: Thor Volcano Dungeon",
-     "mob": 1830,
+     "mob": 1829,
      "amount": 1,
      "minutes": [
       120,
@@ -4390,56 +3190,6 @@
      "minutes": [
       60,
       90
-     ]
-    },
-    {
-     "map": "a2_rift075",
-     "place": "Memory Rift: Audumra Grass Land",
-     "mob": 1368,
-     "amount": 30,
-     "minutes": [
-      5,
-      7
-     ]
-    },
-    {
-     "map": "a2_rift075",
-     "place": "Memory Rift: Audumra Grass Land",
-     "mob": 1259,
-     "amount": 3,
-     "minutes": [
-      60,
-      60
-     ]
-    },
-    {
-     "map": "a2_rift076",
-     "place": "Memory Rift: Glastheim F1",
-     "mob": 1204,
-     "amount": 1,
-     "minutes": [
-      120,
-      180
-     ]
-    },
-    {
-     "map": "a2_rift077",
-     "place": "Memory Rift: Glastheim Underground Waterway B3",
-     "mob": 1253,
-     "amount": 3,
-     "minutes": [
-      40,
-      90
-     ]
-    },
-    {
-     "map": "a2_rift079",
-     "place": "Memory Rift: Morroc Sphinx B5",
-     "mob": 1191,
-     "amount": 7,
-     "minutes": [
-      10,
-      15
      ]
     },
     {
@@ -4970,13 +3720,13 @@
      ]
     },
     {
-     "map": "a3_rift001",
-     "place": "Memory Rift: Nogg Road Dungeon F1",
-     "mob": 1366,
-     "amount": 20,
+     "map": "a3_rift003",
+     "place": "Memory Rift: Inside Glastheim Chivalry F2",
+     "mob": 1203,
+     "amount": 1,
      "minutes": [
-      10,
-      15
+      30,
+      50
      ]
     },
     {
@@ -4990,113 +3740,13 @@
      ]
     },
     {
-     "map": "a3_rift003",
-     "place": "Memory Rift: Inside Glastheim Chivalry F2",
-     "mob": 1203,
-     "amount": 1,
-     "minutes": [
-      30,
-      50
-     ]
-    },
-    {
-     "map": "a3_rift003",
-     "place": "Memory Rift: Inside Glastheim Chivalry F2",
-     "mob": 1219,
-     "amount": 1,
-     "minutes": [
-      60,
-      90
-     ]
-    },
-    {
-     "map": "a3_rift003",
-     "place": "Memory Rift: Inside Glastheim Chivalry F2",
-     "mob": 1132,
-     "amount": 10,
-     "minutes": [
-      30,
-      45
-     ]
-    },
-    {
-     "map": "a3_rift004",
-     "place": "Memory Rift: Morroc Sphinx B4",
-     "mob": 1191,
-     "amount": 4,
-     "minutes": [
-      10,
-      15
-     ]
-    },
-    {
-     "map": "a3_rift005",
-     "place": "Memory Rift: Thanatos Tower Lower Level - Museum",
-     "mob": 1702,
-     "amount": 4,
-     "minutes": [
-      30,
-      50
-     ]
-    },
-    {
      "map": "a3_rift006",
      "place": "Memory Rift: Luina Guild Dungeon",
-     "mob": 1046,
+     "mob": 1059,
      "amount": 1,
      "minutes": [
       480,
       490
-     ]
-    },
-    {
-     "map": "a3_rift007",
-     "place": "Memory Rift: Freya's Sacred Precinct F1",
-     "mob": 1771,
-     "amount": 48,
-     "minutes": [
-      5,
-      7
-     ]
-    },
-    {
-     "map": "a3_rift008",
-     "place": "Memory Rift: Einbech Mine F2",
-     "mob": 1615,
-     "amount": 30,
-     "minutes": [
-      5,
-      5
-     ]
-    },
-    {
-     "map": "a3_rift008",
-     "place": "Memory Rift: Einbech Mine F2",
-     "mob": 1614,
-     "amount": 35,
-     "minutes": [
-      5,
-      5
-     ]
-    },
-    {
-     "map": "a3_rift008",
-     "place": "Memory Rift: Einbech Mine F2",
-     "mob": 1622,
-     "amount": 20,
-     "minutes": [
-      8,
-      8
-     ]
-    },
-    {
-     "map": "a3_rift008",
-     "place": "Memory Rift: Einbech Mine F2",
-     "mob": 1617,
-     "amount": 20,
-     "minutes": [
-      8,
-      8
      ]
     },
     {
@@ -5110,203 +3760,13 @@
      ]
     },
     {
-     "map": "a3_rift010",
-     "place": "Memory Rift: Valley of Niflheim",
-     "mob": 1509,
-     "amount": 10,
-     "minutes": [
-      6,
-      8
-     ]
-    },
-    {
-     "map": "a3_rift010",
-     "place": "Memory Rift: Valley of Niflheim",
-     "mob": 1507,
-     "amount": 4,
-     "minutes": [
-      20,
-      30
-     ]
-    },
-    {
-     "map": "a3_rift010",
-     "place": "Memory Rift: Valley of Niflheim",
-     "mob": 1505,
-     "amount": 2,
-     "minutes": [
-      20,
-      30
-     ]
-    },
-    {
-     "map": "a3_rift010",
-     "place": "Memory Rift: Valley of Niflheim",
-     "mob": 1510,
-     "amount": 4,
-     "minutes": [
-      20,
-      30
-     ]
-    },
-    {
-     "map": "a3_rift010",
-     "place": "Memory Rift: Valley of Niflheim",
-     "mob": 1503,
-     "amount": 10,
-     "minutes": [
-      5,
-      30
-     ]
-    },
-    {
-     "map": "a3_rift010",
-     "place": "Memory Rift: Valley of Niflheim",
-     "mob": 1504,
-     "amount": 5,
-     "minutes": [
-      10,
-      15
-     ]
-    },
-    {
-     "map": "a3_rift012",
-     "place": "Memory Rift: Thanatos Tower Lower Level - Abandoned Place",
-     "mob": 1700,
-     "amount": 4,
-     "minutes": [
-      30,
-      50
-     ]
-    },
-    {
-     "map": "a3_rift013",
-     "place": "Memory Rift: Abyss Lakes Underground Cave F1",
-     "mob": 1191,
-     "amount": 10,
-     "minutes": [
-      10,
-      10
-     ]
-    },
-    {
-     "map": "a3_rift013",
-     "place": "Memory Rift: Abyss Lakes Underground Cave F1",
-     "mob": 1699,
-     "amount": 10,
-     "minutes": [
-      10,
-      10
-     ]
-    },
-    {
-     "map": "a3_rift013",
-     "place": "Memory Rift: Abyss Lakes Underground Cave F1",
-     "mob": 1717,
-     "amount": 55,
-     "minutes": [
-      5,
-      5
-     ]
-    },
-    {
-     "map": "a3_rift013",
-     "place": "Memory Rift: Abyss Lakes Underground Cave F1",
-     "mob": 1216,
-     "amount": 30,
-     "minutes": [
-      11,
-      18
-     ]
-    },
-    {
-     "map": "a3_rift013",
-     "place": "Memory Rift: Abyss Lakes Underground Cave F1",
-     "mob": 1721,
-     "amount": 8,
-     "minutes": [
-      20,
-      40
-     ]
-    },
-    {
-     "map": "a3_rift014",
-     "place": "Memory Rift: Clock Tower F4",
-     "mob": 1270,
-     "amount": 3,
-     "minutes": [
-      30,
-      60
-     ]
-    },
-    {
-     "map": "a3_rift014",
-     "place": "Memory Rift: Clock Tower F4",
-     "mob": 1377,
-     "amount": 2,
-     "minutes": [
-      30,
-      90
-     ]
-    },
-    {
-     "map": "a3_rift014",
-     "place": "Memory Rift: Clock Tower F4",
-     "mob": 1195,
-     "amount": 11,
-     "minutes": [
-      5,
-      9
-     ]
-    },
-    {
-     "map": "a3_rift014",
-     "place": "Memory Rift: Clock Tower F4",
-     "mob": 1191,
-     "amount": 12,
-     "minutes": [
-      15,
-      45
-     ]
-    },
-    {
-     "map": "a3_rift014",
-     "place": "Memory Rift: Clock Tower F4",
-     "mob": 1205,
+     "map": "a3_rift015",
+     "place": "Memory Rift: Glastheim F2",
+     "mob": 1185,
      "amount": 1,
      "minutes": [
-      120,
-      180
-     ]
-    },
-    {
-     "map": "a3_rift015",
-     "place": "Memory Rift: Glastheim F2",
-     "mob": 1283,
-     "amount": 3,
-     "minutes": [
-      30,
-      90
-     ]
-    },
-    {
-     "map": "a3_rift015",
-     "place": "Memory Rift: Glastheim F2",
-     "mob": 1219,
-     "amount": 7,
-     "minutes": [
       30,
       45
-     ]
-    },
-    {
-     "map": "a3_rift015",
-     "place": "Memory Rift: Glastheim F2",
-     "mob": 1163,
-     "amount": 6,
-     "minutes": [
-      5,
-      7
      ]
     },
     {
@@ -5322,161 +3782,11 @@
     {
      "map": "a3_rift015",
      "place": "Memory Rift: Glastheim F2",
-     "mob": 1185,
-     "amount": 2,
-     "minutes": [
-      30,
-      45
-     ]
-    },
-    {
-     "map": "a3_rift015",
-     "place": "Memory Rift: Glastheim F2",
-     "mob": 1195,
-     "amount": 15,
-     "minutes": [
-      6,
-      9
-     ]
-    },
-    {
-     "map": "a3_rift015",
-     "place": "Memory Rift: Glastheim F2",
-     "mob": 1117,
-     "amount": 5,
-     "minutes": [
-      6,
-      9
-     ]
-    },
-    {
-     "map": "a3_rift015",
-     "place": "Memory Rift: Glastheim F2",
-     "mob": 1132,
-     "amount": 6,
-     "minutes": [
-      6,
-      9
-     ]
-    },
-    {
-     "map": "a3_rift015",
-     "place": "Memory Rift: Glastheim F2",
-     "mob": 1191,
-     "amount": 2,
-     "minutes": [
-      6,
-      9
-     ]
-    },
-    {
-     "map": "a3_rift015",
-     "place": "Memory Rift: Glastheim F2",
      "mob": 1204,
      "amount": 1,
      "minutes": [
       120,
       180
-     ]
-    },
-    {
-     "map": "a3_rift015",
-     "place": "Memory Rift: Glastheim F2",
-     "mob": 1208,
-     "amount": 1,
-     "minutes": [
-      6,
-      9
-     ]
-    },
-    {
-     "map": "a3_rift015",
-     "place": "Memory Rift: Glastheim F2",
-     "mob": 1276,
-     "amount": 1,
-     "minutes": [
-      6,
-      9
-     ]
-    },
-    {
-     "map": "a3_rift016",
-     "place": "Memory Rift: Somatology Laboratory F2",
-     "mob": 1652,
-     "amount": 10,
-     "minutes": [
-      5,
-      7
-     ]
-    },
-    {
-     "map": "a3_rift016",
-     "place": "Memory Rift: Somatology Laboratory F2",
-     "mob": 1653,
-     "amount": 10,
-     "minutes": [
-      5,
-      7
-     ]
-    },
-    {
-     "map": "a3_rift016",
-     "place": "Memory Rift: Somatology Laboratory F2",
-     "mob": 1654,
-     "amount": 10,
-     "minutes": [
-      5,
-      7
-     ]
-    },
-    {
-     "map": "a3_rift016",
-     "place": "Memory Rift: Somatology Laboratory F2",
-     "mob": 1655,
-     "amount": 10,
-     "minutes": [
-      5,
-      7
-     ]
-    },
-    {
-     "map": "a3_rift016",
-     "place": "Memory Rift: Somatology Laboratory F2",
-     "mob": 1656,
-     "amount": 10,
-     "minutes": [
-      5,
-      7
-     ]
-    },
-    {
-     "map": "a3_rift016",
-     "place": "Memory Rift: Somatology Laboratory F2",
-     "mob": 1657,
-     "amount": 10,
-     "minutes": [
-      5,
-      7
-     ]
-    },
-    {
-     "map": "a3_rift016",
-     "place": "Memory Rift: Somatology Laboratory F2",
-     "mob": 1682,
-     "amount": 20,
-     "minutes": [
-      5,
-      7
-     ]
-    },
-    {
-     "map": "a3_rift016",
-     "place": "Memory Rift: Somatology Laboratory F2",
-     "mob": 1681,
-     "amount": 10,
-     "minutes": [
-      90,
-      93
      ]
     },
     {
@@ -5492,91 +3802,11 @@
     {
      "map": "a3_rift018",
      "place": "Memory Rift: Odin Shrine F2",
-     "mob": 1693,
-     "amount": 15,
-     "minutes": [
-      15,
-      20
-     ]
-    },
-    {
-     "map": "a3_rift018",
-     "place": "Memory Rift: Odin Shrine F2",
-     "mob": 1754,
-     "amount": 1,
-     "minutes": [
-      30,
-      30
-     ]
-    },
-    {
-     "map": "a3_rift018",
-     "place": "Memory Rift: Odin Shrine F2",
-     "mob": 1755,
-     "amount": 1,
-     "minutes": [
-      30,
-      30
-     ]
-    },
-    {
-     "map": "a3_rift018",
-     "place": "Memory Rift: Odin Shrine F2",
-     "mob": 1765,
-     "amount": 1,
-     "minutes": [
-      90,
-      120
-     ]
-    },
-    {
-     "map": "a3_rift018",
-     "place": "Memory Rift: Odin Shrine F2",
      "mob": 1079,
-     "amount": 10,
+     "amount": 13,
      "minutes": [
       30,
       45
-     ]
-    },
-    {
-     "map": "a3_rift019",
-     "place": "Memory Rift: Thanatos Tower Lower Level - Abandoned Place",
-     "mob": 1701,
-     "amount": 4,
-     "minutes": [
-      30,
-      50
-     ]
-    },
-    {
-     "map": "a3_rift020",
-     "place": "Memory Rift: Amatsu Underground Shrine",
-     "mob": 1401,
-     "amount": 55,
-     "minutes": [
-      10,
-      150
-     ]
-    },
-    {
-     "map": "a3_rift020",
-     "place": "Memory Rift: Amatsu Underground Shrine",
-     "mob": 1405,
-     "amount": 55,
-     "minutes": [
-      10,
-      150
-     ]
-    },
-    {
-     "map": "a3_rift020",
-     "place": "Memory Rift: Amatsu Underground Shrine",
-     "mob": 1375,
-     "amount": 20,
-     "minutes": [
-      10,
-      15
      ]
     },
     {
@@ -5592,17 +3822,7 @@
     {
      "map": "a3_rift022",
      "place": "Memory Rift: Valkyrie Guild Dungeon",
-     "mob": 1289,
-     "amount": 3,
-     "minutes": [
-      20,
-      30
-     ]
-    },
-    {
-     "map": "a3_rift022",
-     "place": "Memory Rift: Valkyrie Guild Dungeon",
-     "mob": 1147,
+     "mob": 1039,
      "amount": 1,
      "minutes": [
       480,
@@ -5632,247 +3852,7 @@
     {
      "map": "a3_rift025",
      "place": "Memory Rift: Baldur Guild Dungeon",
-     "mob": 1115,
-     "amount": 1,
-     "minutes": [
-      480,
-      490
-     ]
-    },
-    {
-     "map": "a3_rift025",
-     "place": "Memory Rift: Baldur Guild Dungeon",
-     "mob": 1092,
-     "amount": 1,
-     "minutes": [
-      240,
-      360
-     ]
-    },
-    {
-     "map": "a3_rift026",
-     "place": "Memory Rift: Thanatos Tower Upper Level",
-     "mob": 1295,
-     "amount": 40,
-     "minutes": [
-      5,
-      7
-     ]
-    },
-    {
-     "map": "a3_rift026",
-     "place": "Memory Rift: Thanatos Tower Upper Level",
-     "mob": 1320,
-     "amount": 40,
-     "minutes": [
-      5,
-      7
-     ]
-    },
-    {
-     "map": "a3_rift026",
-     "place": "Memory Rift: Thanatos Tower Upper Level",
-     "mob": 1706,
-     "amount": 2,
-     "minutes": [
-      30,
-      50
-     ]
-    },
-    {
-     "map": "a3_rift028",
-     "place": "Memory Rift: Robot Factory F1",
-     "mob": 1275,
-     "amount": 25,
-     "minutes": [
-      30,
-      50
-     ]
-    },
-    {
-     "map": "a3_rift028",
-     "place": "Memory Rift: Robot Factory F1",
-     "mob": 1737,
-     "amount": 45,
-     "minutes": [
-      5,
-      9
-     ]
-    },
-    {
-     "map": "a3_rift028",
-     "place": "Memory Rift: Robot Factory F1",
-     "mob": 1736,
-     "amount": 3,
-     "minutes": [
-      10,
-      15
-     ]
-    },
-    {
-     "map": "a3_rift028",
-     "place": "Memory Rift: Robot Factory F1",
-     "mob": 1735,
-     "amount": 3,
-     "minutes": [
-      10,
-      15
-     ]
-    },
-    {
-     "map": "a3_rift029",
-     "place": "Memory Rift: Thanatos Tower Upper Level",
-     "mob": 1320,
-     "amount": 80,
-     "minutes": [
-      5,
-      7
-     ]
-    },
-    {
-     "map": "a3_rift029",
-     "place": "Memory Rift: Thanatos Tower Upper Level",
-     "mob": 1295,
-     "amount": 20,
-     "minutes": [
-      5,
-      7
-     ]
-    },
-    {
-     "map": "a3_rift029",
-     "place": "Memory Rift: Thanatos Tower Upper Level",
-     "mob": 1707,
-     "amount": 2,
-     "minutes": [
-      30,
-      50
-     ]
-    },
-    {
-     "map": "a3_rift030",
-     "place": "Memory Rift: Nogg Road Dungeon F2",
-     "mob": 1367,
-     "amount": 20,
-     "minutes": [
-      5,
-      7
-     ]
-    },
-    {
-     "map": "a3_rift030",
-     "place": "Memory Rift: Nogg Road Dungeon F2",
-     "mob": 1379,
-     "amount": 17,
-     "minutes": [
-      5,
-      7
-     ]
-    },
-    {
-     "map": "a3_rift030",
-     "place": "Memory Rift: Nogg Road Dungeon F2",
-     "mob": 1384,
-     "amount": 13,
-     "minutes": [
-      5,
-      7
-     ]
-    },
-    {
-     "map": "a3_rift030",
-     "place": "Memory Rift: Nogg Road Dungeon F2",
-     "mob": 1385,
-     "amount": 15,
-     "minutes": [
-      5,
-      7
-     ]
-    },
-    {
-     "map": "a3_rift030",
-     "place": "Memory Rift: Nogg Road Dungeon F2",
-     "mob": 1382,
-     "amount": 5,
-     "minutes": [
-      5,
-      5
-     ]
-    },
-    {
-     "map": "a3_rift033",
-     "place": "Memory Rift: Abyss Lakes Underground Cave F2",
-     "mob": 1191,
-     "amount": 10,
-     "minutes": [
-      15,
-      15
-     ]
-    },
-    {
-     "map": "a3_rift033",
-     "place": "Memory Rift: Abyss Lakes Underground Cave F2",
-     "mob": 1699,
-     "amount": 10,
-     "minutes": [
-      15,
-      15
-     ]
-    },
-    {
-     "map": "a3_rift033",
-     "place": "Memory Rift: Abyss Lakes Underground Cave F2",
-     "mob": 1714,
-     "amount": 50,
-     "minutes": [
-      5,
-      5
-     ]
-    },
-    {
-     "map": "a3_rift033",
-     "place": "Memory Rift: Abyss Lakes Underground Cave F2",
-     "mob": 1713,
-     "amount": 10,
-     "minutes": [
-      10,
-      10
-     ]
-    },
-    {
-     "map": "a3_rift033",
-     "place": "Memory Rift: Abyss Lakes Underground Cave F2",
-     "mob": 1716,
-     "amount": 60,
-     "minutes": [
-      5,
-      5
-     ]
-    },
-    {
-     "map": "a3_rift033",
-     "place": "Memory Rift: Abyss Lakes Underground Cave F2",
-     "mob": 1721,
-     "amount": 10,
-     "minutes": [
-      30,
-      40
-     ]
-    },
-    {
-     "map": "a3_rift034",
-     "place": "Memory Rift: Britoniah Guild Dungeon",
-     "mob": 1302,
-     "amount": 1,
-     "minutes": [
-      20,
-      20
-     ]
-    },
-    {
-     "map": "a3_rift034",
-     "place": "Memory Rift: Britoniah Guild Dungeon",
-     "mob": 1272,
+     "mob": 1150,
      "amount": 1,
      "minutes": [
       480,
@@ -5890,23 +3870,13 @@
      ]
     },
     {
-     "map": "a3_rift036",
-     "place": "Memory Rift: Freya's Sacred Precinct F5",
-     "mob": 1769,
-     "amount": 10,
+     "map": "a3_rift034",
+     "place": "Memory Rift: Britoniah Guild Dungeon",
+     "mob": 1046,
+     "amount": 1,
      "minutes": [
-      300,
-      540
-     ]
-    },
-    {
-     "map": "a3_rift036",
-     "place": "Memory Rift: Freya's Sacred Precinct F5",
-     "mob": 1770,
-     "amount": 10,
-     "minutes": [
-      300,
-      540
+      480,
+      490
      ]
     },
     {
@@ -5922,21 +3892,11 @@
     {
      "map": "a3_rift037",
      "place": "Memory Rift: Robot Factory F2",
-     "mob": 1738,
-     "amount": 15,
-     "minutes": [
-      30,
-      50
-     ]
-    },
-    {
-     "map": "a3_rift037",
-     "place": "Memory Rift: Robot Factory F2",
      "mob": 1734,
      "amount": 1,
      "minutes": [
       120,
-      180
+      130
      ]
     },
     {
@@ -5947,136 +3907,6 @@
      "minutes": [
       60,
       70
-     ]
-    },
-    {
-     "map": "a3_rift039",
-     "place": "Memory Rift: Turtle Palace",
-     "mob": 1208,
-     "amount": 4,
-     "minutes": [
-      5,
-      7
-     ]
-    },
-    {
-     "map": "a3_rift039",
-     "place": "Memory Rift: Turtle Palace",
-     "mob": 1315,
-     "amount": 8,
-     "minutes": [
-      5,
-      8
-     ]
-    },
-    {
-     "map": "a3_rift039",
-     "place": "Memory Rift: Turtle Palace",
-     "mob": 1318,
-     "amount": 30,
-     "minutes": [
-      5,
-      15
-     ]
-    },
-    {
-     "map": "a3_rift039",
-     "place": "Memory Rift: Turtle Palace",
-     "mob": 1319,
-     "amount": 10,
-     "minutes": [
-      5,
-      15
-     ]
-    },
-    {
-     "map": "a3_rift039",
-     "place": "Memory Rift: Turtle Palace",
-     "mob": 1314,
-     "amount": 4,
-     "minutes": [
-      5,
-      16
-     ]
-    },
-    {
-     "map": "a3_rift040",
-     "place": "Memory Rift: Abyss Lakes Underground Cave F3",
-     "mob": 1191,
-     "amount": 10,
-     "minutes": [
-      5,
-      5
-     ]
-    },
-    {
-     "map": "a3_rift040",
-     "place": "Memory Rift: Abyss Lakes Underground Cave F3",
-     "mob": 1699,
-     "amount": 10,
-     "minutes": [
-      5,
-      5
-     ]
-    },
-    {
-     "map": "a3_rift040",
-     "place": "Memory Rift: Abyss Lakes Underground Cave F3",
-     "mob": 1713,
-     "amount": 60,
-     "minutes": [
-      10,
-      10
-     ]
-    },
-    {
-     "map": "a3_rift040",
-     "place": "Memory Rift: Abyss Lakes Underground Cave F3",
-     "mob": 1716,
-     "amount": 10,
-     "minutes": [
-      5,
-      5
-     ]
-    },
-    {
-     "map": "a3_rift040",
-     "place": "Memory Rift: Abyss Lakes Underground Cave F3",
-     "mob": 1714,
-     "amount": 10,
-     "minutes": [
-      5,
-      5
-     ]
-    },
-    {
-     "map": "a3_rift040",
-     "place": "Memory Rift: Abyss Lakes Underground Cave F3",
-     "mob": 1717,
-     "amount": 10,
-     "minutes": [
-      5,
-      5
-     ]
-    },
-    {
-     "map": "a3_rift040",
-     "place": "Memory Rift: Abyss Lakes Underground Cave F3",
-     "mob": 1721,
-     "amount": 10,
-     "minutes": [
-      30,
-      40
-     ]
-    },
-    {
-     "map": "a3_rift040",
-     "place": "Memory Rift: Abyss Lakes Underground Cave F3",
-     "mob": 1720,
-     "amount": 3,
-     "minutes": [
-      50,
-      90
      ]
     },
     {
@@ -6142,16 +3972,6 @@
     {
      "map": "a3_rift042",
      "place": "Memory Rift: Geffenia F3",
-     "mob": 1203,
-     "amount": 1,
-     "minutes": [
-      300,
-      540
-     ]
-    },
-    {
-     "map": "a3_rift042",
-     "place": "Memory Rift: Geffenia F3",
      "mob": 1205,
      "amount": 1,
      "minutes": [
@@ -6162,7 +3982,7 @@
     {
      "map": "a3_rift042",
      "place": "Memory Rift: Geffenia F3",
-     "mob": 1204,
+     "mob": 1203,
      "amount": 1,
      "minutes": [
       300,
@@ -6170,23 +3990,13 @@
      ]
     },
     {
-     "map": "a3_rift043",
-     "place": "Memory Rift: Geffenia F4",
-     "mob": 1370,
-     "amount": 10,
+     "map": "a3_rift042",
+     "place": "Memory Rift: Geffenia F3",
+     "mob": 1204,
+     "amount": 1,
      "minutes": [
-      10,
-      15
-     ]
-    },
-    {
-     "map": "a3_rift043",
-     "place": "Memory Rift: Geffenia F4",
-     "mob": 1374,
-     "amount": 10,
-     "minutes": [
-      10,
-      15
+      300,
+      540
      ]
     },
     {
@@ -6566,6 +4376,16 @@
     {
      "map": "a4_rift000",
      "place": "Memory Rift: Geffenia F2",
+     "mob": 1204,
+     "amount": 1,
+     "minutes": [
+      180,
+      300
+     ]
+    },
+    {
+     "map": "a4_rift000",
+     "place": "Memory Rift: Geffenia F2",
      "mob": 1203,
      "amount": 1,
      "minutes": [
@@ -6584,176 +4404,6 @@
      ]
     },
     {
-     "map": "a4_rift000",
-     "place": "Memory Rift: Geffenia F2",
-     "mob": 1204,
-     "amount": 1,
-     "minutes": [
-      180,
-      300
-     ]
-    },
-    {
-     "map": "a4_rift003",
-     "place": "Memory Rift: Thanatos Tower Upper Level - Room of Angel",
-     "mob": 1698,
-     "amount": 10,
-     "minutes": [
-      5,
-      7
-     ]
-    },
-    {
-     "map": "a4_rift003",
-     "place": "Memory Rift: Thanatos Tower Upper Level - Room of Angel",
-     "mob": 1699,
-     "amount": 10,
-     "minutes": [
-      5,
-      7
-     ]
-    },
-    {
-     "map": "a4_rift003",
-     "place": "Memory Rift: Thanatos Tower Upper Level - Room of Angel",
-     "mob": 1703,
-     "amount": 7,
-     "minutes": [
-      5,
-      7
-     ]
-    },
-    {
-     "map": "a4_rift003",
-     "place": "Memory Rift: Thanatos Tower Upper Level - Room of Angel",
-     "mob": 1701,
-     "amount": 7,
-     "minutes": [
-      5,
-      7
-     ]
-    },
-    {
-     "map": "a4_rift003",
-     "place": "Memory Rift: Thanatos Tower Upper Level - Room of Angel",
-     "mob": 1700,
-     "amount": 7,
-     "minutes": [
-      5,
-      7
-     ]
-    },
-    {
-     "map": "a4_rift003",
-     "place": "Memory Rift: Thanatos Tower Upper Level - Room of Angel",
-     "mob": 1705,
-     "amount": 2,
-     "minutes": [
-      30,
-      50
-     ]
-    },
-    {
-     "map": "a4_rift004",
-     "place": "Memory Rift: Thanatos Tower Upper Level - Room of Angel",
-     "mob": 1698,
-     "amount": 10,
-     "minutes": [
-      5,
-      7
-     ]
-    },
-    {
-     "map": "a4_rift004",
-     "place": "Memory Rift: Thanatos Tower Upper Level - Room of Angel",
-     "mob": 1699,
-     "amount": 10,
-     "minutes": [
-      5,
-      7
-     ]
-    },
-    {
-     "map": "a4_rift004",
-     "place": "Memory Rift: Thanatos Tower Upper Level - Room of Angel",
-     "mob": 1702,
-     "amount": 20,
-     "minutes": [
-      5,
-      7
-     ]
-    },
-    {
-     "map": "a4_rift004",
-     "place": "Memory Rift: Thanatos Tower Upper Level - Room of Angel",
-     "mob": 1704,
-     "amount": 2,
-     "minutes": [
-      30,
-      50
-     ]
-    },
-    {
-     "map": "a4_rift006",
-     "place": "Memory Rift: Thanatos Tower Upper Level - Room of Agony",
-     "mob": 1703,
-     "amount": 20,
-     "minutes": [
-      10,
-      10
-     ]
-    },
-    {
-     "map": "a4_rift006",
-     "place": "Memory Rift: Thanatos Tower Upper Level - Room of Agony",
-     "mob": 1702,
-     "amount": 5,
-     "minutes": [
-      7,
-      7
-     ]
-    },
-    {
-     "map": "a4_rift006",
-     "place": "Memory Rift: Thanatos Tower Upper Level - Room of Agony",
-     "mob": 1701,
-     "amount": 5,
-     "minutes": [
-      7,
-      7
-     ]
-    },
-    {
-     "map": "a4_rift006",
-     "place": "Memory Rift: Thanatos Tower Upper Level - Room of Agony",
-     "mob": 1700,
-     "amount": 5,
-     "minutes": [
-      7,
-      7
-     ]
-    },
-    {
-     "map": "a4_rift006",
-     "place": "Memory Rift: Thanatos Tower Upper Level - Room of Agony",
-     "mob": 1707,
-     "amount": 1,
-     "minutes": [
-      30,
-      50
-     ]
-    },
-    {
-     "map": "a4_rift006",
-     "place": "Memory Rift: Thanatos Tower Upper Level - Room of Agony",
-     "mob": 1712,
-     "amount": 3,
-     "minutes": [
-      30,
-      50
-     ]
-    },
-    {
      "map": "a4_rift007",
      "place": "Memory Rift: Cursed Abbey Dungeon F2",
      "mob": 1871,
@@ -6761,246 +4411,6 @@
      "minutes": [
       120,
       130
-     ]
-    },
-    {
-     "map": "a4_rift008",
-     "place": "Memory Rift: Thanatos Tower Upper Level - Room of Sorrow",
-     "mob": 1702,
-     "amount": 20,
-     "minutes": [
-      10,
-      10
-     ]
-    },
-    {
-     "map": "a4_rift008",
-     "place": "Memory Rift: Thanatos Tower Upper Level - Room of Sorrow",
-     "mob": 1703,
-     "amount": 5,
-     "minutes": [
-      7,
-      7
-     ]
-    },
-    {
-     "map": "a4_rift008",
-     "place": "Memory Rift: Thanatos Tower Upper Level - Room of Sorrow",
-     "mob": 1701,
-     "amount": 5,
-     "minutes": [
-      7,
-      7
-     ]
-    },
-    {
-     "map": "a4_rift008",
-     "place": "Memory Rift: Thanatos Tower Upper Level - Room of Sorrow",
-     "mob": 1700,
-     "amount": 5,
-     "minutes": [
-      7,
-      7
-     ]
-    },
-    {
-     "map": "a4_rift008",
-     "place": "Memory Rift: Thanatos Tower Upper Level - Room of Sorrow",
-     "mob": 1706,
-     "amount": 1,
-     "minutes": [
-      30,
-      50
-     ]
-    },
-    {
-     "map": "a4_rift008",
-     "place": "Memory Rift: Thanatos Tower Upper Level - Room of Sorrow",
-     "mob": 1711,
-     "amount": 3,
-     "minutes": [
-      30,
-      50
-     ]
-    },
-    {
-     "map": "a4_rift009",
-     "place": "Memory Rift: The Ruins of Juperos F1",
-     "mob": 1679,
-     "amount": 50,
-     "minutes": [
-      5,
-      5
-     ]
-    },
-    {
-     "map": "a4_rift009",
-     "place": "Memory Rift: The Ruins of Juperos F1",
-     "mob": 1676,
-     "amount": 70,
-     "minutes": [
-      5,
-      5
-     ]
-    },
-    {
-     "map": "a4_rift009",
-     "place": "Memory Rift: The Ruins of Juperos F1",
-     "mob": 1677,
-     "amount": 70,
-     "minutes": [
-      5,
-      5
-     ]
-    },
-    {
-     "map": "a4_rift009",
-     "place": "Memory Rift: The Ruins of Juperos F1",
-     "mob": 1678,
-     "amount": 70,
-     "minutes": [
-      5,
-      5
-     ]
-    },
-    {
-     "map": "a4_rift009",
-     "place": "Memory Rift: The Ruins of Juperos F1",
-     "mob": 1670,
-     "amount": 5,
-     "minutes": [
-      7,
-      7
-     ]
-    },
-    {
-     "map": "a4_rift010",
-     "place": "Memory Rift: Thanatos Tower Upper Level - Room of Despair",
-     "mob": 1701,
-     "amount": 20,
-     "minutes": [
-      10,
-      10
-     ]
-    },
-    {
-     "map": "a4_rift010",
-     "place": "Memory Rift: Thanatos Tower Upper Level - Room of Despair",
-     "mob": 1703,
-     "amount": 5,
-     "minutes": [
-      7,
-      7
-     ]
-    },
-    {
-     "map": "a4_rift010",
-     "place": "Memory Rift: Thanatos Tower Upper Level - Room of Despair",
-     "mob": 1702,
-     "amount": 5,
-     "minutes": [
-      7,
-      7
-     ]
-    },
-    {
-     "map": "a4_rift010",
-     "place": "Memory Rift: Thanatos Tower Upper Level - Room of Despair",
-     "mob": 1700,
-     "amount": 5,
-     "minutes": [
-      7,
-      7
-     ]
-    },
-    {
-     "map": "a4_rift010",
-     "place": "Memory Rift: Thanatos Tower Upper Level - Room of Despair",
-     "mob": 1705,
-     "amount": 1,
-     "minutes": [
-      30,
-      50
-     ]
-    },
-    {
-     "map": "a4_rift010",
-     "place": "Memory Rift: Thanatos Tower Upper Level - Room of Despair",
-     "mob": 1710,
-     "amount": 3,
-     "minutes": [
-      30,
-      50
-     ]
-    },
-    {
-     "map": "a4_rift011",
-     "place": "Memory Rift: Thanatos Tower Upper Level - Room of Hatred",
-     "mob": 1700,
-     "amount": 13,
-     "minutes": [
-      10,
-      10
-     ]
-    },
-    {
-     "map": "a4_rift011",
-     "place": "Memory Rift: Thanatos Tower Upper Level - Room of Hatred",
-     "mob": 1703,
-     "amount": 5,
-     "minutes": [
-      7,
-      7
-     ]
-    },
-    {
-     "map": "a4_rift011",
-     "place": "Memory Rift: Thanatos Tower Upper Level - Room of Hatred",
-     "mob": 1701,
-     "amount": 5,
-     "minutes": [
-      7,
-      7
-     ]
-    },
-    {
-     "map": "a4_rift011",
-     "place": "Memory Rift: Thanatos Tower Upper Level - Room of Hatred",
-     "mob": 1702,
-     "amount": 5,
-     "minutes": [
-      7,
-      7
-     ]
-    },
-    {
-     "map": "a4_rift011",
-     "place": "Memory Rift: Thanatos Tower Upper Level - Room of Hatred",
-     "mob": 1709,
-     "amount": 4,
-     "minutes": [
-      30,
-      50
-     ]
-    },
-    {
-     "map": "a4_rift012",
-     "place": "Memory Rift: Thor Volcano Dungeon",
-     "mob": 1837,
-     "amount": 12,
-     "minutes": [
-      30,
-      30
-     ]
-    },
-    {
-     "map": "a4_rift012",
-     "place": "Memory Rift: Thor Volcano Dungeon",
-     "mob": 1829,
-     "amount": 5,
-     "minutes": [
-      7,
-      7
      ]
     },
     {
@@ -7016,21 +4426,11 @@
     {
      "map": "a4_rift012",
      "place": "Memory Rift: Thor Volcano Dungeon",
-     "mob": 1831,
+     "mob": 1829,
      "amount": 5,
      "minutes": [
-      60,
-      60
-     ]
-    },
-    {
-     "map": "a4_rift012",
-     "place": "Memory Rift: Thor Volcano Dungeon",
-     "mob": 1839,
-     "amount": 1,
-     "minutes": [
-      60,
-      60
+      7,
+      7
      ]
     },
     {
@@ -7498,61 +4898,21 @@
     {
      "map": "a5_rift000",
      "place": "Memory Rift: Somatology Laboratory F3",
-     "mob": 1634,
-     "amount": 7,
-     "minutes": [
-      5,
-      19
-     ]
-    },
-    {
-     "map": "a5_rift000",
-     "place": "Memory Rift: Somatology Laboratory F3",
-     "mob": 1635,
-     "amount": 7,
-     "minutes": [
-      5,
-      17
-     ]
-    },
-    {
-     "map": "a5_rift000",
-     "place": "Memory Rift: Somatology Laboratory F3",
-     "mob": 1636,
-     "amount": 7,
-     "minutes": [
-      5,
-      19
-     ]
-    },
-    {
-     "map": "a5_rift000",
-     "place": "Memory Rift: Somatology Laboratory F3",
-     "mob": 1637,
-     "amount": 7,
-     "minutes": [
-      5,
-      17
-     ]
-    },
-    {
-     "map": "a5_rift000",
-     "place": "Memory Rift: Somatology Laboratory F3",
-     "mob": 1638,
+     "mob": 1641,
      "amount": 1,
      "minutes": [
-      10,
-      19
+      43,
+      82
      ]
     },
     {
      "map": "a5_rift000",
      "place": "Memory Rift: Somatology Laboratory F3",
-     "mob": 1639,
+     "mob": 1645,
      "amount": 1,
      "minutes": [
-      9,
-      17
+      43,
+      84
      ]
     },
     {
@@ -7568,26 +4928,6 @@
     {
      "map": "a5_rift000",
      "place": "Memory Rift: Somatology Laboratory F3",
-     "mob": 1642,
-     "amount": 1,
-     "minutes": [
-      50,
-      95
-     ]
-    },
-    {
-     "map": "a5_rift000",
-     "place": "Memory Rift: Somatology Laboratory F3",
-     "mob": 1641,
-     "amount": 1,
-     "minutes": [
-      43,
-      82
-     ]
-    },
-    {
-     "map": "a5_rift000",
-     "place": "Memory Rift: Somatology Laboratory F3",
      "mob": 1644,
      "amount": 1,
      "minutes": [
@@ -7598,31 +4938,21 @@
     {
      "map": "a5_rift000",
      "place": "Memory Rift: Somatology Laboratory F3",
-     "mob": 1643,
+     "mob": 1642,
      "amount": 1,
      "minutes": [
-      55,
-      105
+      50,
+      95
      ]
     },
     {
      "map": "a5_rift000",
      "place": "Memory Rift: Somatology Laboratory F3",
-     "mob": 1645,
+     "mob": 1643,
      "amount": 1,
      "minutes": [
-      43,
-      84
-     ]
-    },
-    {
-     "map": "a5_rift001",
-     "place": "Memory Rift: Thor Volcano Dungeon",
-     "mob": 1829,
-     "amount": 5,
-     "minutes": [
-      30,
-      30
+      55,
+      105
      ]
     },
     {
@@ -7638,7 +4968,7 @@
     {
      "map": "a5_rift001",
      "place": "Memory Rift: Thor Volcano Dungeon",
-     "mob": 1839,
+     "mob": 1829,
      "amount": 5,
      "minutes": [
       30,
@@ -7662,7 +4992,7 @@
      "amount": 1,
      "minutes": [
       720,
-      780
+      730
      ]
     },
     {
@@ -7679,7 +5009,7 @@
      "map": "a5_rift006",
      "place": "Memory Rift: Splendide Field 3",
      "mob": 1991,
-     "amount": 1,
+     "amount": 2,
      "minutes": [
       60,
       60

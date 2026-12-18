@@ -39,7 +39,10 @@ Every command the server adds for players, in one place. Type them in the chat b
   included. **Everything** sets all four at once. **Uniques & sets** can turn the uniques and set items your account has
   already logged at the Collector into Shard Dust, 20 for each tier, and keep the rest. Pieces you click yourself follow
   these settings too, but are turned into Shard Dust instead of left behind, unless you set **Clicked loot** to keep
-  them. Mythics and refined or carded gear are always picked up. Each character has its own settings.
+  them. The **Keep list** holds up to 20 bonuses you're hunting, such as Cart Cannon damage, each with an optional
+  minimum value. Loot gear, charms, Masterworks and other gear with one of them are picked up whatever their kind's
+  setting says. You can also change the list on your character's page on this site. Mythics and refined or carded gear
+  are always picked up. Each character has its own settings.
 - `@rareloot`: turns on or off a chat line for each item you get that drops less than 1% of the time.
 - `@magnify`: identifies everything you carry, using a Magnifier for each item and paying zeny for any you're short
   of.
