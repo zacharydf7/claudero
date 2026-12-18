@@ -2922,9 +2922,13 @@ test("events_ShouldRedirectToLogin_WhenNotSignedIn", async () => {
 
 test("events_ShouldShowSantasQuestsAndTheAccountsProgress_WhenTheEventIsRunning", async () => {
   const { get, signIn, store } = setup(undefined, undefined, () => DECEMBER);
-  store.characters = [{ ...CHARACTER, accountId: 2000000 }];
+  store.characters = [{ ...CHARACTER, accountId: 2000000 }, { ...CHARACTER, accountId: 2000000, charId: 150009,
+    name: "Bram" }];
+  store.inventories.set(150009, [{ ...STACK, itemId: 60019, amount: 1 }]);
   store.quests.set(150000, [{ questId: 90501, state: 1, counts: [12, 0, 0] }]);
   store.storages.set(2000000, [{ ...STACK, itemId: 60021, amount: 2 }, { ...STACK, itemId: 60018, amount: 1 }]);
+  store.storageTabs.set(2000000, [[{ ...STACK, itemId: 60066, amount: 1 }], [], [],
+    [{ ...STACK, itemId: 60067, amount: 1 }]]);
   store.accountNumberVars.set(2000000, new Map([["#XmasPresent", [20261215]], ["#AlbC", [1]]]));
   store.journals.set(2000000, { ...journalRecord([]), kills: new Map([[31064, 1]]) });
   store.respawns = [{ map: "xm_fild01", mobId: 1002, respawnAt: new Date(Date.now() + 90_000) }];
@@ -2942,6 +2946,9 @@ test("events_ShouldShowSantasQuestsAndTheAccountsProgress_WhenTheEventIsRunning"
   assert.match(body, /<h2>Ends with the event<\/h2>[\s\S]*?0 of 1 done by Suyin\./);
   assert.match(body, /<li class="up"><a href="\/database\/items\/60018">Costume Antlers<\/a> \(Suyin or storage has/);
   assert.match(body, /<li>Item 60017<\/li>/);
+  assert.match(body, /<li>Item 60019<\/li>/);
+  assert.match(body, /<li class="up">Item 60066 \(Suyin or storage has one\)<\/li>/);
+  assert.match(body, /<li class="up">Item 60067 \(Suyin or storage has one\)<\/li>/);
   assert.match(body, /Santa and the Elf leave when December ends/);
 });
 

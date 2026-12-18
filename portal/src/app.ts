@@ -767,13 +767,15 @@ export function createApp(options: AppOptions): Hono<Env> {
     const { accountId } = me(c);
     const characters = await store.accountCharacters(accountId);
     const character = chosenCharacter(c, characters);
-    const [log, carried, stored, record, accountNumbers, respawns] = await Promise.all([
+    const [log, carried, stored, record, accountNumbers, respawns, holdings] = await Promise.all([
       character ? store.characterQuests(accountId, character.charId) : [],
       character ? store.characterItems(accountId, character.charId, "inventory") : [],
       store.storageItems(accountId), store.accountJournal(accountId), store.accountNumbers(accountId, ["#XmasPresent",
-        "#AlbC"]), store.respawnTimers(events.events.flatMap((event) => event.respawns.map((r) => r.map)))]);
+        "#AlbC"]), store.respawnTimers(events.events.flatMap((event) => event.respawns.map((r) => r.map))),
+      store.itemHoldings(accountId, Object.values(CALENDAR).flatMap((event) => event.ends))]);
+    const kept = holdings.filter((holding) => !holding.character).map((holding) => holding.itemId);
     return page(c, "Events", eventsPage(events, database, { characters, character, log, numbers: new Map(), carried,
-      stored, kills: record.kills, accountNumbers, respawns }, now()));
+      stored, kills: record.kills, accountNumbers, respawns, kept }, now()));
   });
 
   // Whether the game is applying a request now: one of the account's characters is online, or the request's own

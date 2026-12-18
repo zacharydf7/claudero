@@ -31,6 +31,8 @@ export interface EventsView extends QuestView {
   accountNumbers: Map<string, number[]>;
   /** The dead monsters from the events' slow spawns, the soonest back first. */
   respawns: RespawnTimer[];
+  /** The items that end with an event and that the account keeps in Kafra storage, a Storehouse tab or a locker. */
+  kept: number[];
 }
 
 const eventsHref = (charId: number) => `/events?char=${charId}`;
@@ -86,7 +88,7 @@ function trophyLine(view: EventsView, database: Database) {
 
 /**
  * What the character can only get while Christmas runs: Santa's quests, and the items only he and the Workshop Elf
- * give, marked once the character or Kafra storage has one.
+ * give, marked once the character or any of the account's storage has one.
  */
 function endsWithEvent(event: EventData, view: EventsView, database: Database, running: boolean) {
   const name = view.character?.name;
@@ -99,7 +101,7 @@ function endsWithEvent(event: EventData, view: EventsView, database: Database, r
       <li><strong>Only from Santa and the Workshop Elf:</strong>
         <ul class="album">${CALENDAR[event.key].ends.map((itemId) => {
           const item = database.item.get(itemId);
-          const held = have(view, itemId) > 0;
+          const held = have(view, itemId) > 0 || view.kept.includes(itemId);
           return html`<li${held ? raw(' class="up"') : ""}>${item ? itemLink(item) : `Item ${itemId}`}${held
             ? ` (${name} or storage has one)` : ""}</li>`;
         })}</ul></li>
