@@ -414,20 +414,24 @@ function	script	F_StarCheck	{
 	return;
 }
 
-// F_StarKeys <monster>, <level>, <elite>, <boost>, <x>, <y>: drops the chest keys a kill gives the attached player, as
-// their personal loot, from S_Roll in loot.txt. <boost> is the kill's Item Find and elite multiplier, in percent.
+// F_StarKeys <monster>, <level>, <elite>, <boost>, <x>, <y>, <rare>: drops the chest keys a kill gives the attached
+// player, as their personal loot, from S_Roll in loot.txt. <boost> is the kill's Item Find and elite multiplier, in
+// percent, and <rare> the percent of their chance that Silver and Gold Keys keep for an over-leveled party (#175).
 function	script	F_StarKeys	{
 	.@level = getarg(1);
+	.@rare = getarg(6);
 	for (.@t = 1; .@t <= 3; .@t++) {
-		if (.@level >= $@StarKeyLevel[.@t] && rand(100000) < $@StarKeyChance[.@t] * getarg(3) / 100) {
+		if (.@level >= $@StarKeyLevel[.@t] && rand(100000) < $@StarKeyChance[.@t] * getarg(3) / 100
+				* (.@t > 1 ? .@rare : 100) / 100) {
 			// Each key's base chance out of 10000, for @rareloot. The elite and MVP keys below get none, so they
 			// never count as rare.
 			.@rates[getarraysize(.@keys)] = max(1, $@StarKeyChance[.@t] / 10);
 			.@keys[getarraysize(.@keys)] = $@StarKey[.@t];
 		}
 	}
-	// An elite (not a minion) may drop a key a tier above its map's chests, and an MVP always drops a Gold Key.
-	if (getarg(2) == 1 && rand(100) < $@StarEliteKey) {
+	// An elite (not a minion) may drop a key a tier above its map's chests, and an MVP drops a Gold Key (less often for
+	// an over-leveled party).
+	if (getarg(2) == 1 && rand(100) < $@StarEliteKey * .@rare / 100) {
 		.@i = callfunc("F_StarAt", strcharinfo(3));
 		// An if rather than ?:, because the engine evaluates both branches of ?: and -1 isn't a valid index.
 		if (.@i < 0)
@@ -436,7 +440,7 @@ function	script	F_StarKeys	{
 			.@tier = $@StarTier[.@i];
 		.@keys[getarraysize(.@keys)] = $@StarKey[min(3, .@tier + 1)];
 	}
-	if (getmonsterinfo(getarg(0), MOB_MVPEXP) > 0)
+	if (getmonsterinfo(getarg(0), MOB_MVPEXP) > 0 && rand(100) < .@rare)
 		.@keys[getarraysize(.@keys)] = $@StarKey[3];
 	for (.@k = 0; .@k < getarraysize(.@keys); .@k++)
 		makeitem .@keys[.@k], 1, "this", getarg(4), getarg(5), true, getcharid(0), .@rates[.@k];

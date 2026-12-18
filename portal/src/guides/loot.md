@@ -20,12 +20,21 @@ Morocc do.
   Flawless from 73 and Divine from 87.
 - **Warding Seals:** about one kill in 3,300, but 2% from elites, 10% from mini-bosses and 40% from MVPs.
 - **Catalysts:** one for the monster's race and one for its element, each about one kill in 330. Elites drop each one 4%
-  of the time, mini-bosses 15%, and MVPs always drop both.
+  of the time, mini-bosses 15%, and MVPs drop both.
 - **Chest keys:** Bronze Keys from any monster, Silver from level 40 and Gold from level 70. Elites sometimes drop a key
-  a tier above, and MVPs always drop a Gold Key.
+  a tier above, and MVPs drop a Gold Key.
 
 Monsters that give no experience, such as plants and eggs, drop nothing extra. Event hunting maps give coins, chest keys
 and the event's own loot instead.
+
+The rarer finds come less often once you're well above a monster's level, even from elites and MVPs: every shard
+from the Ascension Shard up, Warding Seals, catalysts, and Silver and Gold Keys. They drop 90% as often from 4 levels
+above the monster, 80% from 7, 70% from 10, 60% from 13, 50% from 16, 25% from 25 and 10% from 40. In a party, the
+highest level among the members sharing the kill counts. Everything else drops as usual, including coins, supplies,
+Tempering Stones, gear, uniques, set items, Awakening and Growth Shards and Bronze Keys. Instance and Venture chests
+follow the same steps, counted from the top of the act's level range: their rarer shards, Warding Seals, Gold Keys and
+gear come up less often, and Awakening Shards fill the gap. Waystone runs and Empowered Ventures keep their full
+chances. These chests hold no Corruption Shards before Act 3.
 
 A **Herb Pouch** from the Alchemy Supplier in the Market Square adds herbs for an hour: each monster you or your party
 kills on your map has an 8% chance to drop one for its level, and the herb drops for you. Red Herbs come from monsters

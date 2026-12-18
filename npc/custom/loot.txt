@@ -41,6 +41,18 @@ function	script	F_PartyHere	{
 	return .@n;
 }
 
+// F_OverLevel <levels over>: the percent of its usual chance that rare loot keeps (#175) for a character that many
+// levels above the monster, or above an instance's act: renewal's own drop penalty (db/re/level_penalty.yml) up to 16
+// levels over, then less, but never nothing.
+function	script	F_OverLevel	{
+	setarray .@over, 40, 25, 16, 13, 10, 7, 4;
+	setarray .@keep, 10, 25, 50, 60, 70, 80, 90;
+	for (.@i = 0; .@i < getarraysize(.@over); .@i++)
+		if (getarg(0) >= .@over[.@i])
+			return .@keep[.@i];
+	return 100;
+}
+
 // F_LootGear <level>, <tiers up>, <fewest bonuses>, <ids>, <values>: picks a random gear base from the tier for a
 // monster of <level>, raised <tiers up> tiers (up to the top), and returns its ID. .MasterworkShare percent of the
 // time, when the tier has Masterwork bases (#96), it picks one of those instead. Its random bonuses (bonuses.txt) go
@@ -127,20 +139,31 @@ OnNPCKillEvent:
 	.@n = callfunc("F_PartyHere", .@aids);
 	// A whole party's rolls can take more jumps than one script run allows.
 	freeloop(1);
+	// The rare loot's chance falls as they out-level the monster (#175), by the highest level among them, so a
+	// low-level member doesn't bring the full chance back.
+	.@top = 0;
+	for (.@m = 0; .@m < .@n; .@m++) {
+		attachrid .@aids[.@m];
+		if (BaseLevel > .@top)
+			.@top = BaseLevel;
+	}
+	.@rare = callfunc("F_OverLevel", .@top - .@level);
 	for (.@m = 0; .@m < .@n; .@m++) {
 		attachrid .@aids[.@m];
 		// makeitem counts what it drops as the monster's extra loot while @DropMob names it, for the portal's monster
 		// pages (#119).
 		@DropMob = .@mob;
 		callsub S_Roll, .@mob, .@level, .@x, .@y, .@unit[UMOB_ELITE], .@unit[UMOB_ELITEMODS],
-			.@unit[UMOB_EXORCISED], .@unit[UMOB_DROPRATE];
+			.@unit[UMOB_EXORCISED], .@unit[UMOB_DROPRATE], .@rare;
 		@DropMob = 0;
 	}
 	attachrid .@aids[0];
 	end;
 
-// S_Roll <monster>, <level>, <x>, <y>, <elite>, <modifiers>, <exorcised>, <drop rate>: rolls the kill's loot for the
-// attached player. <drop rate> is the percent of its chances the monster keeps (UMOB_DROPRATE: an Echo's 50, #99).
+// S_Roll <monster>, <level>, <x>, <y>, <elite>, <modifiers>, <exorcised>, <drop rate>, <rare>: rolls the kill's loot
+// for the attached player. <drop rate> is the percent of its chances the monster keeps (UMOB_DROPRATE: an Echo's 50,
+// #99), and <rare> the percent its rare loot keeps for an over-leveled party (F_OverLevel): every shard from the
+// Ascension Shard up, Warding Seals, catalysts and Silver and Gold Keys.
 S_Roll:
 	.@mob = getarg(0);
 	.@level = getarg(1);
@@ -149,6 +172,7 @@ S_Roll:
 	.@elite = getarg(4);
 	.@mods = getarg(5);
 	.@exorcised = getarg(6);
+	.@rare = getarg(8);
 	.@owner = getcharid(0);
 
 	// @setdroprate (npc/custom/commands.txt) and an elite's or minion's drop rate (percent) multiply every chance below,
@@ -232,7 +256,7 @@ S_Roll:
 	// Besides the coins, which every event's monsters drop too (#55), the Christmas event's hunting maps (christmas.txt)
 	// give only the event's own loot (F_XmasLoot) and chest keys.
 	if (callfunc("F_XmasMap", strcharinfo(3))) {
-		callfunc "F_StarKeys", .@mob, .@level, .@elite, .@findboost, .@x, .@y;
+		callfunc "F_StarKeys", .@mob, .@level, .@elite, .@findboost, .@x, .@y, .@rare;
 		callfunc "F_XmasLoot", .@mob, .@elite, .@findboost, .@chaseboost * (100 + .@itemfind) / 100, .@x, .@y;
 		return;
 	}
@@ -241,6 +265,8 @@ S_Roll:
 		.@chance = .SupplyChance[.@i] * .@boost / 100;
 		if (.Supplies[.@i] >= 60001 && .Supplies[.@i] <= 60008)
 			.@chance = .SupplyChance[.@i] * .@shardboost / 100;
+		if (.Supplies[.@i] >= 60003 && .Supplies[.@i] <= 60008)
+			.@chance = .@chance * .@rare / 100;
 		if (.@level >= .SupplyMinLevel[.@i] && .@level <= .SupplyMaxLevel[.@i] && rand(10000) < .@chance)
 			makeitem .Supplies[.@i], 1, "this", .@x, .@y, true, .@owner, .SupplyChance[.@i];
 	}
@@ -250,7 +276,7 @@ S_Roll:
 		makeitem $@AlbBook[0], 1, "this", .@x, .@y, true, .@owner, .AlbumPageChance;
 
 	// Chest keys for Map Stars (stars.txt)
-	callfunc "F_StarKeys", .@mob, .@level, .@elite, .@findboost, .@x, .@y;
+	callfunc "F_StarKeys", .@mob, .@level, .@elite, .@findboost, .@x, .@y, .@rare;
 
 	// Uniques and set pieces: each tier rolls once, unless the monster's level is past the tier's .ChaseMax or below
 	// the minimum level of all its uniques (.UniqueLow). The chance is the tier's .ChaseChance, or its .EliteChase,
@@ -310,7 +336,7 @@ S_Roll:
 		.@chance = .SealBossChance;
 	if (.@mvp)
 		.@chance = .SealMvpChance;
-	if (rand(10000) < .@chance * .@findboost / 100)
+	if (rand(10000) < .@chance * .@findboost / 100 * .@rare / 100)
 		makeitem .SealItem, 1, "this", .@x, .@y, true, .@owner, .@chance;
 
 	// Catalysts (crafting.txt): one for the monster's race and one for its element, each far more often from elites,
@@ -322,9 +348,9 @@ S_Roll:
 		.@chance = .CatalystBossChance;
 	if (.@mvp)
 		.@chance = .CatalystMvpChance;
-	if (rand(10000) < .@chance * .@shardboost / 100)
+	if (rand(10000) < .@chance * .@shardboost / 100 * .@rare / 100)
 		makeitem 60186 + getmonsterinfo(.@mob, MOB_RACE), 1, "this", .@x, .@y, true, .@owner, .@chance;
-	if (rand(10000) < .@chance * .@shardboost / 100)
+	if (rand(10000) < .@chance * .@shardboost / 100 * .@rare / 100)
 		makeitem 60196 + getmonsterinfo(.@mob, MOB_ELEMENT), 1, "this", .@x, .@y, true, .@owner, .@chance;
 
 	// Gear: one piece at most, plus one from an elite for the Prospector's Hood, one from a Possessed elite whose

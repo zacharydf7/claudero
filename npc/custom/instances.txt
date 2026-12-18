@@ -896,13 +896,13 @@ OnInstanceInit:
 	// The draw pool (#85): item, amount and weight for each entry. Item 0 is a random catalyst and -1 a piece of gear,
 	// at most one per chest. The rarest pieces are the lightest draws; the act's own stone, Warding Seals, Gold Keys
 	// and Socket and Radiant Shards grow likelier in later acts. Only the first two acts give potions, and Act 1 has no
-	// tier below its stone.
+	// tier below its stone. The Corruption Shard, the rarest, starts in Act 3 (#175).
 	setarray .@pool,
 		60001, 'Tier, 30,	// Awakening Shards
 		60002, ('Tier + 1) / 2, 20,	// Growth Shards
 		60004, 1, 10,	// Turmoil Shard
 		60003, 1, 6 + 'Tier,	// Ascension Shard
-		60007, 1, 4,	// Corruption Shard
+		60007, 1, ('Tier >= 3) * 4,	// Corruption Shard
 		60008, 1, 2 + 'Tier,	// Socket Shard
 		60005, 1, 1 + 'Tier,	// Radiant Shard
 		0, 1, 15,	// a catalyst
@@ -914,6 +914,20 @@ OnInstanceInit:
 		60024, 1, 1 + 'Tier / 3,	// Gold Key
 		-1, 1, 35,
 		'RewardPotion, 3, ('Tier <= 2) * 25;
+	// A character past the top of the act's level range finds its rare draws (the rarer shards, Warding Seals, Gold
+	// Keys and gear) less often, on the curve monsters' rare loot follows (#175, F_OverLevel in loot.txt), and
+	// Awakening Shards, the pool's first entry, take up what they lose. A Waystone or Empowered Venture run's monsters
+	// are raised to its tier, so its chest keeps them all.
+	setarray .@acttop, 0, 36, 56, 72, 86, 99;	// each act's highest map level ($@A<act>MaxLevel), Emberfall left out
+	.@rare = 'WayTier ? 100 : callfunc("F_OverLevel", BaseLevel - .@acttop['Tier]);
+	setarray .@rareid, 60003, 60004, 60005, 60007, 60008, 60056, 60024, -1;
+	for (.@i = 0; .@i < getarraysize(.@pool); .@i += 3) {
+		if (inarray(.@rareid, .@pool[.@i]) < 0)
+			continue;
+		.@cut = .@pool[.@i + 2] - .@pool[.@i + 2] * .@rare / 100;
+		.@pool[.@i + 2] -= .@cut;
+		.@pool[2] += .@cut;
+	}
 	.@total = 0;
 	for (.@i = 2; .@i < getarraysize(.@pool); .@i += 3)
 		.@total += .@pool[.@i];
@@ -991,13 +1005,13 @@ OnInstanceInit:
 		mes "^0000FFToday's bonus:^000000 a better find at the bottom of the chest.";
 		callfunc "F_SideGear", 2 + ('Tier >= 3) + ('Tier >= 5);
 		getitem 60002, 'Tier;	// Growth Shard
-		if (rand(100) < 10 * 'Tier)
+		if (rand(100) < 10 * 'Tier * .@rare / 100)
 			getitem 60003, 1;	// Ascension Shard
-		if (rand(100) < 10 + 5 * 'Tier)
+		if (rand(100) < (10 + 5 * 'Tier) * .@rare / 100)
 			getitem 60004, 1;	// Turmoil Shard
-		if (rand(100) < 5 + 2 * 'Tier)
+		if (rand(100) < (5 + 2 * 'Tier) * .@rare / 100)
 			getitem 60008, 1;	// Socket Shard
-		if (rand(100) < 2 * 'Tier)
+		if (rand(100) < 2 * 'Tier * .@rare / 100)
 			getitem 60005, 1;	// Radiant Shard
 		// A unique of the character's own tier, as Map Star chests give (stars.txt)
 		if (rand(100) < 'Tier) {
