@@ -74,12 +74,15 @@ need the same base level to wear it.
 
 ## Uniques and set items
 
-Uniques come in four tiers. Each tier rolls once per kill, but only on monsters in its level range:
+Uniques come in five tiers. Each tier rolls once per kill, but only on monsters in its level range:
 
 - **Tier 1, Wayfarer** (green): monsters of level 1 to 40, about one kill in 10,000.
 - **Tier 2, Veteran** (blue): monsters of level 30 to 60, about one kill in 12,500.
 - **Tier 3, Heroic** (purple): monsters of level 45 to 80, about one kill in 20,000.
 - **Tier 4, Legendary** (orange): monsters of level 60 and up, about one kill in 100,000.
+- **Tier 5, Celestial** (teal): monsters of level 100 and up, but no tier roll yet. For now, the only Tier 5 uniques
+  are Emberfall's exclusive ones (see Exclusive uniques below), and to wear one you need the base level of the monster
+  that drops it.
 
 Each unique also has a lowest monster level, so a monster drops only uniques it's high enough level for. Elites roll
 0.5% for each of the first three tiers and 0.1% for Tier 4. Mini-bosses roll 1.5% for Tier 2, 1% for Tier 3 and

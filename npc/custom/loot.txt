@@ -434,15 +434,16 @@ OnInit:
 
 	// Uniques (IDs 61000-61999 in db/import/item_db.yml) and set items (62000-62999), dropped unidentified and
 	// announced to the finder. Each has a tier from its minimum monster level: Tier 1 below 30, Tier 2 from 30, Tier 3
-	// from 45 and Tier 4 from 60. deploy/uniques/build.py shows the tier in its description and raises its level
-	// requirement to at least the tier's lowest level. A kill rolls once for each tier (S_Roll), so more uniques in a
-	// tier don't mean more drops.
-	setarray .ChaseTierLevel, 0, 1, 30, 45, 60;	// the lowest minimum monster level of each tier, from Tier 1
-	setarray .ChaseName$, "", "Wayfarer", "Veteran", "Heroic", "Legendary";
-	setarray .ChaseColor, 0, 0x40C040, 0x4A90FF, 0xB070FF, 0xFF9020;	// green, blue, purple and orange
+	// from 45, Tier 4 from 60 and Tier 5 from 100 (#171). deploy/uniques/build.py shows the tier in its description and
+	// raises its level requirement to at least the tier's lowest level. A kill rolls once for each tier (S_Roll), so
+	// more uniques in a tier don't mean more drops.
+	setarray .ChaseTierLevel, 0, 1, 30, 45, 60, 100;	// the lowest minimum monster level of each tier, from Tier 1
+	setarray .ChaseName$, "", "Wayfarer", "Veteran", "Heroic", "Legendary", "Celestial";
+	setarray .ChaseColor, 0, 0x40C040, 0x4A90FF, 0xB070FF, 0xFF9020, 0x40D0D0;	// green, blue, purple, orange, teal
 	setarray .ChaseMax, 0, 40, 60, 80, 999;	// the highest monster level that rolls each tier
 	// Chances out of 1000000 per kill: about one Tier 1 unique in 10000 kills of the monsters that roll it, one Tier 2
-	// in 12500, one Tier 3 in 20000 and one Tier 4 in 100000.
+	// in 12500, one Tier 3 in 20000 and one Tier 4 in 100000. Tier 5 has only exclusive uniques so far, so it has no
+	// roll yet.
 	setarray .ChaseChance, 0, 100, 80, 50, 10;
 	setarray .EliteChase, 0, 5000, 5000, 5000, 1000;
 	setarray .BossChase, 0, 0, 15000, 10000, 2500;	// mini-bosses: immune to status effects, not MVPs or crowds
@@ -516,7 +517,7 @@ OnInit:
 		   93,    93,    95,    93,    94,    95,    92,    94,    94,    95,    96,    96,    96,    96,    97,
 		   98,    25,    25,    84,    84,    84,    99,    99,    99,    99,    99,    99,    99,    99,    99,
 		   99,    99,    99,    99,    99,    52,    52,    52,    70,    70,    70,    99,    99,    99,    99,
-		   99,    99,    99,    99,    99,    99,    99,    96,    98,    99,    96,    98,    99,    99,     8,
+		   99,    99,    99,    99,    99,    99,    99,   106,   108,   109,   106,   108,   109,   112,     8,
 		   12,    22,    28,    35,    42,    48,    55,    60,    65,    68,    72,    76,    80,    85,    90,
 		   95;
 

@@ -70,7 +70,8 @@ and exciting to see.
   lines, and far rarer than a Tier 4 unique. MYTHICS.md has their standards and each mythic. Last Rite and Tenfold
   Fury are in the game but drop nowhere yet: mythics get drop sources together once several are ready.
 - Uniques and set pieces come in tiers by the lowest monster level they drop from: Tier 1 (Wayfarer) below 30, Tier 2
-  (Veteran) from 30, Tier 3 (Heroic) from 45 and Tier 4 (Legendary) from 60. Each tier's lowest level is also the
+  (Veteran) from 30, Tier 3 (Heroic) from 45, Tier 4 (Legendary) from 60 and Tier 5 (Celestial) from 100 (#171, so
+  far only Emberfall's exclusive uniques). Each tier's lowest level is also the
   minimum level requirement of its items. Each tier also sets floors for base stats (deploy/uniques/build.py): a
   weapon's level is at least its tier, its attack is at least a set amount for its type, mostly about the median of
   official weapons of that type at that level, and an armor piece's defense (accessories aside) is at least a set amount
@@ -465,11 +466,12 @@ to the next, so a new player always knows where to go and never has to look up a
   Foxfur Wrap from the Moon Foxes, the Deadeye's Longbow from the Deadeye Warden, the Moon Hermit's Staff from the Moon
   Hermit and the Warden's Shroud from the Crypt Warden.
 - Emberfall (#164) is the pilot of a world that changes after Act 5: rather than more acts, the acts players already
-  know change, with new monsters, quests and secrets for levels 95 to 99. When the Valkyrie Queen falls, a burning
-  piece of her Einherjar Forge comes down in the Greenwood. Emberfall Road (levels 95 to 97) and Emberfall Hollow (96
-  to 99) are Greenwood Road and Spore Hollow where it burned, with ember-red light and the volcano's music, and they
-  are Act 1's areas like the rest, with waypoints, Map Stars and the Bestiary's Devoted and Exalted. A scorched trail
-  in Greenwood Road's north-west corner leads in, and the way back stands on the same spot of the burned copy. Only
+  know change, with new monsters, quests and secrets for third classes at levels 105 to 112 (95 to 99 until #171).
+  When the Valkyrie Queen falls, a burning piece of her Einherjar Forge comes down in the Greenwood. Emberfall Road
+  (levels 105 to 107) and Emberfall Hollow (106 to 109) are Greenwood Road and Spore Hollow where it burned, with
+  ember-red light and the volcano's music, and they are Act 1's areas like the rest, with waypoints, Map Stars and the
+  Bestiary's Devoted and Exalted. A scorched trail in Greenwood Road's north-west corner leads in, and the way back
+  stands on the same spot of the burned copy. Only
   characters who have beaten the Valkyrie Queen get through or travel there by waypoint (F_ActLocked in acts.txt, from
   $@A1Unlock), and everyone else is turned back by the heat. Scout Ylva, a Skyreach scout camped on the road south out
   of Hunter's Rest, tells everyone where the smoke rises and sends those who have beaten the Queen in (The Falling
@@ -490,7 +492,7 @@ to the next, so a new player always knows where to go and never has to look up a
   half-made, wants Forge Heartcoal and Smoldering Hide on the road (Unfinished Business), and Scout Eir, Ylva's
   partner, sends players after Blazeroots and Kindleflies in the hollow (Roots of Fire). Once The Falling Star is done,
   Ylva sends players after three pieces of cooling slag, one on the road and two in the hollow (Where the Fire Fell).
-  Finishing it opens a cleft in the hollow's south-west roots into Forgefall Crater (levels 97 to 99), the cave where
+  Finishing it opens a cleft in the hollow's south-west roots into Forgefall Crater (levels 107 to 109), the cave where
   the piece came down, with Unfinished Einherjar, Unfinished Archers, Cinderwasps, Blazeroots and its own waypoint.
   The Heartfire, the forge's living fire, spawns in its deepest chamber every 30 to 45 minutes. It casts Meteor Storm
   and calls Unfinished Einherjar at half health. It drops the Heartfire Card and the Heartfire Plate, a unique, and has

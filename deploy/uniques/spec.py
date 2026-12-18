@@ -3840,7 +3840,7 @@ uniquecastpos "AM_DEMONSTRATION", 5, @skillx, @skilly;''', exclusive=True),
     # Emberfall (npc/custom/act1.txt): on the road, the Molten Hare drops the foot, the Slag Tusker the guard and the
     # Ember Matron the shawl; in the hollow, the Cinderdrop drops the wand, the Ashwing the bow and the Kindled Queen
     # the crown.
-    Unique(61503, "Molten Hare's Foot", 2605, 96, [], 'Still warm. It has never once stopped being lucky.', [
+    Unique(61503, "Molten Hare's Foot", 2605, 106, [], 'Still warm. It has never once stopped being lucky.', [
         ('LUK +5, Perfect Dodge +5', 'bonus bLuk,5; bonus bFlee2,5;'),
         ('Critical +8', 'bonus bCritical,8;'),
         ('Damage taken from Fire attacks -15%', 'bonus2 bSubEle,Ele_Fire,15;'),
@@ -3848,8 +3848,8 @@ uniquecastpos "AM_DEMONSTRATION", 5, @skillx, @skilly;''', exclusive=True),
         ('When hit, 8% chance to bolt for 5 seconds: FLEE +30 and movement speed +25%',
          'autobonus2 "{ bonus bFlee,30; bonus bSpeedRate,25; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 '
          'EF_INCAGILITY; }";'),
-    ], [(8, 12, 24), (24, 11, 22), (21, 10, 16)], exclusive=True),
-    Unique(61504, 'Slagtusk Guard', 2105, 98, [],
+    ], [(8, 15, 30), (24, 13, 26), (21, 16, 26)], exclusive=True),
+    Unique(61504, 'Slagtusk Guard', 2105, 108, [],
            'The tusk cooled into the shape of a shield. It still remembers charging.', [
         ('VIT +4, Max HP +8%', 'bonus bVit,4; bonus bMaxHPrate,8;'),
         ('Damage taken from Fire and Earth attacks -15%', 'bonus2 bSubEle,Ele_Fire,15; bonus2 bSubEle,Ele_Earth,15;'),
@@ -3859,24 +3859,24 @@ uniquecastpos "AM_DEMONSTRATION", 5, @skillx, @skilly;''', exclusive=True),
          'back',
          'autobonus2 "{ bonus2 bSubRace,RC_All,15; bonus bNoKnockback; }",80,5000,BF_WEAPON|BF_MAGIC,"{ '
          'specialeffect2 EF_GUARD; }";'),
-    ], [(5, 12, 24), (1, 900, 1800), (21, 10, 16)], exclusive=True),
-    Unique(61505, 'Embersilk Shawl', 2505, 99, [], 'Spun from threads that glow like a banked fire.', [
+    ], [(5, 15, 30), (1, 1440, 2880), (21, 16, 26)], exclusive=True),
+    Unique(61505, 'Embersilk Shawl', 2505, 109, [], 'Spun from threads that glow like a banked fire.', [
         ('AGI +3, FLEE +12', 'bonus bAgi,3; bonus bFlee,12;'),
         ('Damage taken from Fire attacks -20%', 'bonus2 bSubEle,Ele_Fire,20;'),
         ('Damage taken from Insect monsters -20%', 'bonus2 bSubRace,RC_Insect,20;'),
         ('Max HP +15%', 'bonus bMaxHPrate,15;'),
         ('When hit in melee, 10% chance to cast Spider Web on the attacker',
          'bonus5 bAutoSpellWhenHit,"PF_SPIDERWEB",1,100,BF_WEAPON|BF_SHORT,1;'),
-    ], [(4, 12, 24), (22, 30, 60), (21, 10, 16)], exclusive=True),
-    Unique(61506, 'Cinderdrop Wand', 1610, 96, [], 'A drop of the fallen forge, caught before it could flee.', [
+    ], [(4, 15, 30), (22, 48, 96), (21, 16, 26)], exclusive=True),
+    Unique(61506, 'Cinderdrop Wand', 1610, 106, [], 'A drop of the fallen forge, caught before it could flee.', [
         ('INT +3, Max SP +5%', 'bonus bInt,3; bonus bMaxSPrate,5;'),
         ('Fire magic damage +15%', 'bonus2 bMagicAtkEle,Ele_Fire,15;'),
         ('Cast time -8%', 'bonus bCastrate,-8;'),
         ('Spells have an 8% chance to boil over for 5 seconds: Fire magic damage +20% and cast time -10%',
          'autobonus "{ bonus2 bMagicAtkEle,Ele_Fire,20; bonus bCastrate,-10; }",80,5000,BF_MAGIC,"{ specialeffect2 '
          'EF_ENERGYCOAT; }";'),
-    ], [(6, 12, 24), (2, 160, 320), (21, 10, 16)], exclusive=True),
-    Unique(61507, 'Ashwing Bow', 1705, 98, [], 'Strung with a sinew that leaves a trail of ash in the air.', [
+    ], [(6, 15, 30), (2, 256, 512), (21, 16, 26)], exclusive=True),
+    Unique(61507, 'Ashwing Bow', 1705, 108, [], 'Strung with a sinew that leaves a trail of ash in the air.', [
         ('DEX +3, ATK +10', 'bonus bDex,3; bonus bBaseAtk,10;'),
         ('Ranged physical damage +8%', 'bonus bLongAtkRate,8;'),
         ('Damage against Plant and Insect monsters +10%',
@@ -3885,23 +3885,23 @@ uniquecastpos "AM_DEMONSTRATION", 5, @skillx, @skilly;''', exclusive=True),
         ('Attacks have an 8% chance to scatter ash for 5 seconds: ranged physical damage +10% and ASPD +10%',
          'autobonus "{ bonus bLongAtkRate,10; bonus bAspdRate,10; }",80,5000,BF_WEAPON,"{ specialeffect2 '
          'EF_SIGHT; }";'),
-    ], [(7, 12, 24), (17, 60, 120), (4, 12, 24)], exclusive=True, stats={'Attack': 175}),
-    Unique(61508, 'Kindled Crown', 2235, 99, [], 'Every kindlefly in the hollow bows to whoever wears it.', [
+    ], [(7, 15, 30), (17, 96, 192), (4, 15, 30)], exclusive=True, stats={'Attack': 175}),
+    Unique(61508, 'Kindled Crown', 2235, 109, [], 'Every kindlefly in the hollow bows to whoever wears it.', [
         ('INT +4, DEX +2', 'bonus bInt,4; bonus bDex,2;'),
         ('MATK +10%', 'bonus bMatkRate,10;'),
         ('Fire magic damage +15%', 'bonus2 bMagicAtkEle,Ele_Fire,15;'),
         ('Cast time -8%', 'bonus bCastrate,-8;'),
         ('Magic attacks have a 10% chance to cast Fire Ball Lv 5 at the target',
          'bonus5 bAutoSpell,"MG_FIREBALL",5,100,BF_MAGIC,1;'),
-    ], [(6, 12, 24), (10, 13, 26), (21, 10, 16)], exclusive=True),
-    Unique(61509, 'Heartfire Plate', 2316, 99, [], 'Hammered from the forge that fell. It never quite cools.', [
+    ], [(6, 15, 30), (10, 16, 31), (21, 16, 26)], exclusive=True),
+    Unique(61509, 'Heartfire Plate', 2316, 112, [], 'Hammered from the forge that fell. It never quite cools.', [
         ('VIT +5, Max HP +10%', 'bonus bVit,5; bonus bMaxHPrate,10;'),
         ('Damage taken from Fire attacks -20%', 'bonus2 bSubEle,Ele_Fire,20;'),
         ('DEF +8', 'bonus bDef,8;'),
         ('ATK +5%, MATK +5%', 'bonus bAtkRate,5; bonus bMatkRate,5;'),
         ('When hit by a melee attack, 10% chance to cast Fire Wall Lv 5 under the attacker',
          'bonus5 bAutoSpellWhenHit,"MG_FIREWALL",5,100,BF_WEAPON|BF_SHORT,1;'),
-    ], [(5, 12, 24), (1, 900, 1800), (21, 10, 16)], exclusive=True),
+    ], [(5, 15, 30), (1, 1440, 2880), (21, 16, 26)], exclusive=True),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),

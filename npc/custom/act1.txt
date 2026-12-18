@@ -264,7 +264,7 @@ a1_dun04,0,0	monster	Masked Dancer	31168,12
 a1_dun04,0,0	monster	Lady's Sworn	31169,12
 a1_dun04,55,247,15,7	boss_monster	Moonlit Lady	31001,1,300000,150000
 
-// Emberfall Road (95-97): Greenwood Road's beasts, forged by the fallen fire, and the unfinished Einherjar who fell
+// Emberfall Road (105-107): Greenwood Road's beasts, forged by the fallen fire, and the unfinished Einherjar who fell
 // with it (db/import/mob_db.yml). Ember Boars and Cinderwasps attack on sight and come to their own kind's aid;
 // Slagback Beetles turn on whoever comes close; Scorched Apes pick up loot, help their kind and throw Fire Bolts; and
 // the Unfinished Einherjar hunt anyone they see.
@@ -280,7 +280,7 @@ a1_ember01,0,0	boss_monster	Molten Hare	31497,1,900000
 a1_ember01,0,0	boss_monster	Slag Tusker	31498,1,600000
 a1_ember01,0,0	boss_monster	Ember Matron	31499,1,1350000,450000
 
-// Emberfall Hollow (96-99): Spore Hollow's growths and swarms, kindled by soul-fire, and the Einherjar archers.
+// Emberfall Hollow (106-109): Spore Hollow's growths and swarms, kindled by soul-fire, and the Einherjar archers.
 // Soulcaps put their prey to sleep; Kindleflies attack on sight, blind and help their kind; Coal Roaches pick up loot
 // and help their kind; Blazeroots stay rooted, casting Fire Ball and silencing whoever comes close; and the
 // Unfinished Archers shoot from range.
@@ -296,7 +296,7 @@ a1_ember02,0,0	boss_monster	Cinderdrop	31500,1,900000
 a1_ember02,0,0	boss_monster	Ashwing	31501,1,600000
 a1_ember02,0,0	boss_monster	Kindled Queen	31502,1,1350000,450000
 
-// Forgefall Crater (97-99): the Einherjar who fell with the forge guard what's left of it, with the hollow's
+// Forgefall Crater (107-109): the Einherjar who fell with the forge guard what's left of it, with the hollow's
 // Blazeroots and the road's Cinderwasps. In the deepest chamber, the Heartfire, the forge's living fire, casts Meteor
 // Storm and calls Unfinished Einherjar when hurt, every 30 to 45 minutes.
 a1_ember03,0,0	monster	Unfinished Einherjar	31491,25
@@ -318,8 +318,8 @@ OnInit:
 		"Haunted Woods", "Moonlit Hollows F1", "Moonlit Hollows F2", "Moonlit Hollows F3", "Moonlit Hollows F4",
 		"Emberfall Road", "Emberfall Hollow", "Forgefall Crater";
 	// 0 for the camp, which has no monsters.
-	setarray $@A1MinLevel, 0, 1, 12, 15, 18, 18, 16, 28, 28, 32, 95, 96, 97;
-	setarray $@A1MaxLevel, 0, 12, 19, 20, 24, 28, 24, 29, 32, 36, 97, 99, 99;
+	setarray $@A1MinLevel, 0, 1, 12, 15, 18, 18, 16, 28, 28, 32, 105, 106, 107;
+	setarray $@A1MaxLevel, 0, 12, 19, 20, 24, 28, 24, 29, 32, 36, 107, 109, 109;
 	// The quest a character must have finished to travel to an area, 0 for none (F_ActLocked in acts.txt): Emberfall
 	// opens with the Valkyrie Queen's, and Forgefall Crater with Where the Fire Fell.
 	setarray $@A1Unlock[10], 90404, 90404, 91021;

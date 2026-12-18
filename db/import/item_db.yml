@@ -23693,7 +23693,7 @@ Body:
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
-    EquipLevelMin: 96
+    EquipLevelMin: 106
     Refineable: true
     Flags:
       DropEffect: RED_PILLAR
@@ -23704,6 +23704,7 @@ Body:
       bonus2 bSubEle,Ele_Fire,15;
       bonus bMaxHPrate,12;
       autobonus2 "{ bonus bFlee,30; bonus bSpeedRate,25; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_INCAGILITY; }";
+      bonus bAllStats,3; // Tier bonus
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -23713,7 +23714,7 @@ Body:
     Type: Armor
     Buy: 56000
     Weight: 1300
-    Defense: 90
+    Defense: 103
     Jobs:
       Crusader: true
       Knight: true
@@ -23723,7 +23724,7 @@ Body:
     ArmorLevel: 1
     Refineable: true
     View: 3
-    EquipLevelMin: 98
+    EquipLevelMin: 108
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -23741,7 +23742,7 @@ Body:
     Type: Armor
     Buy: 32000
     Weight: 600
-    Defense: 24
+    Defense: 28
     Jobs:
       Alchemist: true
       Assassin: true
@@ -23758,7 +23759,7 @@ Body:
       Garment: true
     ArmorLevel: 1
     Refineable: true
-    EquipLevelMin: 99
+    EquipLevelMin: 109
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -23777,8 +23778,8 @@ Body:
     SubType: Staff
     Buy: 45000
     Weight: 400
-    Attack: 60
-    MagicAttack: 170
+    Attack: 70
+    MagicAttack: 195
     Range: 1
     Slots: 1
     Jobs:
@@ -23791,9 +23792,9 @@ Body:
       Wizard: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     Refineable: true
-    EquipLevelMin: 96
+    EquipLevelMin: 106
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -23802,6 +23803,7 @@ Body:
       bonus2 bMagicAtkEle,Ele_Fire,15;
       bonus bCastrate,-8;
       autobonus "{ bonus2 bMagicAtkEle,Ele_Fire,20; bonus bCastrate,-10; }",80,5000,BF_MAGIC,"{ specialeffect2 EF_ENERGYCOAT; }";
+      bonus bMatkRate,25; // Tier bonus
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -23823,9 +23825,9 @@ Body:
       Thief: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     Refineable: true
-    EquipLevelMin: 98
+    EquipLevelMin: 108
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -23843,7 +23845,7 @@ Body:
     Type: Armor
     Buy: 20
     Weight: 400
-    Defense: 12
+    Defense: 14
     Jobs:
       All: true
       Novice: false
@@ -23853,7 +23855,7 @@ Body:
     ArmorLevel: 1
     Refineable: true
     View: 45
-    EquipLevelMin: 99
+    EquipLevelMin: 109
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -23872,7 +23874,7 @@ Body:
     Type: Armor
     Buy: 80000
     Weight: 4500
-    Defense: 75
+    Defense: 86
     Jobs:
       Crusader: true
       Knight: true
@@ -23881,7 +23883,7 @@ Body:
       Armor: true
     ArmorLevel: 1
     Refineable: true
-    EquipLevelMin: 99
+    EquipLevelMin: 112
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -61400,7 +61402,7 @@ Body:
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
-    EquipLevelMin: 96
+    EquipLevelMin: 106
     Refineable: true
     Flags:
       DropEffect: RED_PILLAR
@@ -61411,6 +61413,7 @@ Body:
       bonus2 bSubEle,Ele_Fire,15;
       bonus bMaxHPrate,12;
       autobonus2 "{ bonus bFlee,30; bonus bSpeedRate,25; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_INCAGILITY; }";
+      bonus bAllStats,3; // Tier bonus
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -61429,7 +61432,7 @@ Body:
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
-    EquipLevelMin: 96
+    EquipLevelMin: 106
     Refineable: true
     Flags:
       DropEffect: RED_PILLAR
@@ -61440,6 +61443,7 @@ Body:
       bonus2 bSubEle,Ele_Fire,15;
       bonus bMaxHPrate,12;
       autobonus2 "{ bonus bFlee,30; bonus bSpeedRate,25; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_INCAGILITY; }";
+      bonus bAllStats,3; // Tier bonus
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -61450,7 +61454,7 @@ Body:
     Type: Armor
     Buy: 56000
     Weight: 1300
-    Defense: 90
+    Defense: 103
     Jobs:
       Crusader: true
       Knight: true
@@ -61461,7 +61465,7 @@ Body:
     ArmorLevel: 1
     Refineable: true
     View: 3
-    EquipLevelMin: 98
+    EquipLevelMin: 108
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -61480,7 +61484,7 @@ Body:
     Type: Armor
     Buy: 56000
     Weight: 1300
-    Defense: 90
+    Defense: 103
     Jobs:
       Crusader: true
       Knight: true
@@ -61491,7 +61495,7 @@ Body:
     ArmorLevel: 1
     Refineable: true
     View: 3
-    EquipLevelMin: 98
+    EquipLevelMin: 108
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -61510,7 +61514,7 @@ Body:
     Type: Armor
     Buy: 56000
     Weight: 1300
-    Defense: 90
+    Defense: 103
     Jobs:
       Crusader: true
       Knight: true
@@ -61521,7 +61525,7 @@ Body:
     ArmorLevel: 1
     Refineable: true
     View: 3
-    EquipLevelMin: 98
+    EquipLevelMin: 108
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -61540,7 +61544,7 @@ Body:
     Type: Armor
     Buy: 32000
     Weight: 600
-    Defense: 24
+    Defense: 28
     Jobs:
       Alchemist: true
       Assassin: true
@@ -61558,7 +61562,7 @@ Body:
       Garment: true
     ArmorLevel: 1
     Refineable: true
-    EquipLevelMin: 99
+    EquipLevelMin: 109
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -61577,7 +61581,7 @@ Body:
     Type: Armor
     Buy: 32000
     Weight: 600
-    Defense: 24
+    Defense: 28
     Jobs:
       Alchemist: true
       Assassin: true
@@ -61595,7 +61599,7 @@ Body:
       Garment: true
     ArmorLevel: 1
     Refineable: true
-    EquipLevelMin: 99
+    EquipLevelMin: 109
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -61615,8 +61619,8 @@ Body:
     SubType: Staff
     Buy: 45000
     Weight: 400
-    Attack: 60
-    MagicAttack: 170
+    Attack: 70
+    MagicAttack: 195
     Range: 1
     Jobs:
       Acolyte: true
@@ -61629,9 +61633,9 @@ Body:
     Slots: 2
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     Refineable: true
-    EquipLevelMin: 96
+    EquipLevelMin: 106
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -61640,6 +61644,7 @@ Body:
       bonus2 bMagicAtkEle,Ele_Fire,15;
       bonus bCastrate,-8;
       autobonus "{ bonus2 bMagicAtkEle,Ele_Fire,20; bonus bCastrate,-10; }",80,5000,BF_MAGIC,"{ specialeffect2 EF_ENERGYCOAT; }";
+      bonus bMatkRate,25; // Tier bonus
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -61651,8 +61656,8 @@ Body:
     SubType: Staff
     Buy: 45000
     Weight: 400
-    Attack: 60
-    MagicAttack: 170
+    Attack: 70
+    MagicAttack: 195
     Range: 1
     Jobs:
       Acolyte: true
@@ -61665,9 +61670,9 @@ Body:
     Slots: 3
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     Refineable: true
-    EquipLevelMin: 96
+    EquipLevelMin: 106
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -61676,6 +61681,7 @@ Body:
       bonus2 bMagicAtkEle,Ele_Fire,15;
       bonus bCastrate,-8;
       autobonus "{ bonus2 bMagicAtkEle,Ele_Fire,20; bonus bCastrate,-10; }",80,5000,BF_MAGIC,"{ specialeffect2 EF_ENERGYCOAT; }";
+      bonus bMatkRate,25; // Tier bonus
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -61687,8 +61693,8 @@ Body:
     SubType: Staff
     Buy: 45000
     Weight: 400
-    Attack: 60
-    MagicAttack: 170
+    Attack: 70
+    MagicAttack: 195
     Range: 1
     Jobs:
       Acolyte: true
@@ -61701,9 +61707,9 @@ Body:
     Slots: 4
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     Refineable: true
-    EquipLevelMin: 96
+    EquipLevelMin: 106
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -61712,6 +61718,7 @@ Body:
       bonus2 bMagicAtkEle,Ele_Fire,15;
       bonus bCastrate,-8;
       autobonus "{ bonus2 bMagicAtkEle,Ele_Fire,20; bonus bCastrate,-10; }",80,5000,BF_MAGIC,"{ specialeffect2 EF_ENERGYCOAT; }";
+      bonus bMatkRate,25; // Tier bonus
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -61722,7 +61729,7 @@ Body:
     Type: Armor
     Buy: 20
     Weight: 400
-    Defense: 12
+    Defense: 14
     Jobs:
       All: true
       Novice: false
@@ -61733,7 +61740,7 @@ Body:
     ArmorLevel: 1
     Refineable: true
     View: 45
-    EquipLevelMin: 99
+    EquipLevelMin: 109
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -61753,7 +61760,7 @@ Body:
     Type: Armor
     Buy: 20
     Weight: 400
-    Defense: 12
+    Defense: 14
     Jobs:
       All: true
       Novice: false
@@ -61764,7 +61771,7 @@ Body:
     ArmorLevel: 1
     Refineable: true
     View: 45
-    EquipLevelMin: 99
+    EquipLevelMin: 109
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -61784,7 +61791,7 @@ Body:
     Type: Armor
     Buy: 80000
     Weight: 4500
-    Defense: 75
+    Defense: 86
     Jobs:
       Crusader: true
       Knight: true
@@ -61794,7 +61801,7 @@ Body:
       Armor: true
     ArmorLevel: 1
     Refineable: true
-    EquipLevelMin: 99
+    EquipLevelMin: 112
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -61813,7 +61820,7 @@ Body:
     Type: Armor
     Buy: 80000
     Weight: 4500
-    Defense: 75
+    Defense: 86
     Jobs:
       Crusader: true
       Knight: true
@@ -61823,7 +61830,7 @@ Body:
       Armor: true
     ArmorLevel: 1
     Refineable: true
-    EquipLevelMin: 99
+    EquipLevelMin: 112
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -61842,7 +61849,7 @@ Body:
     Type: Armor
     Buy: 80000
     Weight: 4500
-    Defense: 75
+    Defense: 86
     Jobs:
       Crusader: true
       Knight: true
@@ -61852,7 +61859,7 @@ Body:
       Armor: true
     ArmorLevel: 1
     Refineable: true
-    EquipLevelMin: 99
+    EquipLevelMin: 112
     Flags:
       DropEffect: RED_PILLAR
     Script: |

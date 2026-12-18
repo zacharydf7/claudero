@@ -21,7 +21,7 @@ OnInit:
 	.SustainBoost = 30;
 	.FleeFloor = 30;	// the % of monsters' swings that land however high FLEE is, as they crowd in
 	.Dangerous = 80;	// the % of the recommended power below which F_PowerWord says "Dangerous"
-	setarray .RefineAtk[1], 2, 3, 5, 7;	// ATK per refine level by weapon level
+	setarray .RefineAtk[1], 2, 3, 5, 7, 8;	// ATK per refine level by weapon level (db/re/refine.yml)
 	// Each slot's name in @power, by its EQI_ number.
 	.SlotName$[EQI_HEAD_TOP] = "Upper headgear";
 	.SlotName$[EQI_HEAD_MID] = "Middle headgear";
@@ -6318,13 +6318,13 @@ OnInit:
 	.Item[61500] = 445;
 	.Item[61501] = 22;
 	.Item[61502] = 33;
-	.Item[61503] = 147;
-	.Item[61504] = 310;
-	.Item[61505] = 199;
-	.Item[61506] = 336;
+	.Item[61503] = 231;
+	.Item[61504] = 331;
+	.Item[61505] = 206;
+	.Item[61506] = 496;
 	.Item[61507] = 347;
-	.Item[61508] = 176;
-	.Item[61509] = 292;
+	.Item[61508] = 179;
+	.Item[61509] = 309;
 	.Item[62001] = 71;
 	.Item[62002] = 80;
 	.Item[62003] = 75;
@@ -10085,10 +10085,10 @@ OnInit:
 	.Scale[61499] = 138;
 	.Scale[61500] = 245;
 	.Scale[61502] = 33;
-	.Scale[61503] = 147;
+	.Scale[61503] = 231;
 	.Scale[61504] = 166;
 	.Scale[61505] = 161;
-	.Scale[61506] = 106;
+	.Scale[61506] = 232;
 	.Scale[61507] = 172;
 	.Scale[61508] = 156;
 	.Scale[61509] = 172;

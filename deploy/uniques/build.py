@@ -57,8 +57,8 @@ SET_INFO_START = '\t-- Sets, written by deploy/uniques/build.py.\r\n'
 SET_INFO_END = '\t-- End of sets.\r\n'
 SET_INFO_BEFORE = '\t[64001] = {\r\n'
 U, G, GRAY, E = '^C47A00', '^2E8B57', '^777777', '^000000'
-# The tiers' description colors, by tier: green, blue, purple and orange.
-TIER_COLORS = [None, '^1E9E1E', '^1E64D2', '^8A2BC2', '^D2691E']
+# The tiers' description colors, by tier: green, blue, purple, orange and teal.
+TIER_COLORS = [None, '^1E9E1E', '^1E64D2', '^8A2BC2', '^D2691E', '^178C8C']
 
 # Random options (db/import/item_randomopt_db.yml) as description lines.
 OPTIONS = {1: 'Max HP +%s', 2: 'Max SP +%s', 3: 'STR +%s', 4: 'AGI +%s', 5: 'VIT +%s', 6: 'INT +%s', 7: 'DEX +%s',
@@ -97,30 +97,31 @@ STAT_LINES = ('Class:', 'Attack:', 'Defense:', 'Position:', 'Weight:', 'Weapon L
 STAT_TEXT = {'Attack': lambda v: 'Attack:^CC0000 %d^000000' % v, 'Defense': lambda v: 'Defense:^0000FF %d^000000' % v,
              'MagicAttack': lambda v: 'MATK:^CC0000 %d^000000' % v,
              'WeaponLevel': lambda v: 'Weapon Level:^009900 %d^000000' % v}
-# The minimum base Attack for a weapon, by weapon type and tier (1 to 4): mostly about the median Attack of official
+# The minimum base Attack for a weapon, by weapon type and tier (1 to 5): mostly about the median Attack of official
 # pre-renewal weapons of that type at the tier's weapon level, set by hand where there are few of them, and never below
 # the tier under it. A weapon's level is likewise at least its tier.
-ATTACK_FLOOR = {'Dagger': (39, 73, 114, 114), '1hSword': (39, 85, 120, 140), '2hSword': (60, 115, 160, 195),
-                '1hSpear': (44, 102, 160, 160), '2hSpear': (52, 104, 165, 170), '1hAxe': (38, 115, 115, 140),
-                '2hAxe': (80, 120, 185, 200), 'Mace': (37, 69, 130, 140), 'Staff': (15, 40, 60, 60),
-                '2hStaff': (15, 40, 60, 120), 'Bow': (29, 57, 100, 145), 'Knuckle': (30, 57, 83, 120),
-                'Musical': (50, 97, 112, 115), 'Whip': (45, 87, 110, 127), 'Book': (45, 85, 90, 125),
-                'Katar': (105, 125, 125, 140), 'Revolver': (30, 57, 68, 68), 'Rifle': (50, 120, 160, 160),
-                'Gatling': (30, 50, 75, 75), 'Shotgun': (135, 195, 195, 200), 'Grenade': (150, 220, 220, 220),
-                'Huuma': (30, 45, 55, 55)}
+ATTACK_FLOOR = {'Dagger': (39, 73, 114, 114, 130), '1hSword': (39, 85, 120, 140, 160),
+                '2hSword': (60, 115, 160, 195, 225), '1hSpear': (44, 102, 160, 160, 185),
+                '2hSpear': (52, 104, 165, 170, 195), '1hAxe': (38, 115, 115, 140, 160),
+                '2hAxe': (80, 120, 185, 200, 230), 'Mace': (37, 69, 130, 140, 160), 'Staff': (15, 40, 60, 60, 70),
+                '2hStaff': (15, 40, 60, 120, 140), 'Bow': (29, 57, 100, 145, 165), 'Knuckle': (30, 57, 83, 120, 140),
+                'Musical': (50, 97, 112, 115, 130), 'Whip': (45, 87, 110, 127, 145), 'Book': (45, 85, 90, 125, 145),
+                'Katar': (105, 125, 125, 140, 160), 'Revolver': (30, 57, 68, 68, 80), 'Rifle': (50, 120, 160, 160, 185),
+                'Gatling': (30, 50, 75, 75, 85), 'Shotgun': (135, 195, 195, 200, 230),
+                'Grenade': (150, 220, 220, 220, 255), 'Huuma': (30, 45, 55, 55, 65)}
 # The minimum MATK for a staff, by type and tier, on the scale of renewal's staves.
-MAGIC_FLOOR = {'Staff': (50, 110, 145, 170), '2hStaff': (60, 140, 190, 215)}
+MAGIC_FLOOR = {'Staff': (50, 110, 145, 170, 195), '2hStaff': (60, 140, 190, 215, 245)}
 # The minimum Defense for an armor piece, by slot and tier, on the scale of renewal's armor. Accessories have none.
-DEFENSE_FLOOR = {'Armor': (25, 40, 55, 75), 'Left_Hand': (25, 45, 70, 90), 'Garment': (10, 14, 18, 24),
-                 'Shoes': (8, 12, 17, 22), 'Head': (4, 6, 8, 12)}
-# The least power a unique's own bonuses add, by slot kind and tier (1 to 4), scored as npc/custom/power.txt scores them
+DEFENSE_FLOOR = {'Armor': (25, 40, 55, 75, 86), 'Left_Hand': (25, 45, 70, 90, 103), 'Garment': (10, 14, 18, 24, 28),
+                 'Shoes': (8, 12, 17, 22, 25), 'Head': (4, 6, 8, 12, 14)}
+# The least power a unique's own bonuses add, by slot kind and tier (1 to 5), scored as npc/custom/power.txt scores them
 # (deploy/power): its script plus its rolls at their midpoints, leaving out what its base item gives (own_lines,
-# hand_written_own) and the base Attack or Defense set above. Each was set in #48 at 10% over the median of the tier
-# below, once that tier's weak uniques were raised, and they stay put so a new unique doesn't shift the others. Set
-# pieces have none: their strength is in the set's bonuses.
-BONUS_FLOOR = {'weapon': (0, 136, 151, 166), 'body': (0, 97, 136, 150), 'shield': (0, 96, 106, 117),
-               'head': (0, 106, 132, 145), 'garment': (0, 82, 97, 107), 'shoes': (0, 103, 113, 124),
-               'accessory': (0, 75, 143, 157)}
+# hand_written_own) and the base Attack or Defense set above. Each was set at 10% over the median of the tier below
+# (Tiers 2-4 in #48, once that tier's weak uniques were raised, and Tier 5 in #171), and they stay put so a new unique
+# doesn't shift the others. Set pieces have none: their strength is in the set's bonuses.
+BONUS_FLOOR = {'weapon': (0, 136, 151, 166, 438), 'body': (0, 97, 136, 150, 364), 'shield': (0, 96, 106, 117, 349),
+               'head': (0, 106, 132, 145, 353), 'garment': (0, 82, 97, 107, 345), 'shoes': (0, 103, 113, 124, 383),
+               'accessory': (0, 75, 143, 157, 397)}
 # A unique whose own bonuses add more than twice the next tier's floor belongs in a higher tier: deploy/test_uniques.py
 # flags it, to be moved up by raising its level (generated uniques) or minimum monster level (hand-written ones).
 CEILING_FACTOR = 2
@@ -189,7 +190,7 @@ def floor_stat(item):
 def table_floor(stat, t):
     """The floor ATTACK_FLOOR or DEFENSE_FLOOR gives stat (a floor_stat) in tier t."""
     table = ATTACK_FLOOR if stat[0] == 'Attack' else DEFENSE_FLOOR
-    return table.get(stat[1], (0, 0, 0, 0))[t - 1]
+    return table[stat[1]][t - 1] if stat[1] in table else 0
 
 
 def lifted(items):
@@ -243,7 +244,7 @@ def floors(item, level):
         out['WeaponLevel'] = t
     if stat and item.get(stat[0], 0) < _lift.get((stat, t), table_floor(stat, t)):
         out[stat[0]] = _lift.get((stat, t), table_floor(stat, t))
-    magic = MAGIC_FLOOR.get(item.get('SubType'), (0, 0, 0, 0))[t - 1]
+    magic = MAGIC_FLOOR[item['SubType']][t - 1] if item.get('SubType') in MAGIC_FLOOR else 0
     if item.get('MagicAttack', 0) < magic:
         out['MagicAttack'] = magic
     return out

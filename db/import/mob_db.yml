@@ -23620,14 +23620,14 @@ Body:
   - Id: 31487
     AegisName: A1_EMBER_BOAR
     Name: Ember Boar
-    Level: 95
-    Hp: 44800
-    BaseExp: 2110
-    JobExp: 2710
-    Attack: 635
-    Attack2: 77
-    Defense: 124
-    MagicDefense: 35
+    Level: 105
+    Hp: 96700
+    BaseExp: 4240
+    JobExp: 5450
+    Attack: 940
+    Attack2: 114
+    Defense: 136
+    MagicDefense: 38
     Str: 144
     Agi: 96
     Vit: 88
@@ -23660,14 +23660,14 @@ Body:
   - Id: 31488
     AegisName: A1_SLAGBACK_BEETLE
     Name: Slagback Beetle
-    Level: 96
-    Hp: 53300
-    BaseExp: 2500
-    JobExp: 3220
-    Attack: 610
-    Attack2: 51
-    Defense: 134
-    MagicDefense: 45
+    Level: 106
+    Hp: 115100
+    BaseExp: 4820
+    JobExp: 6210
+    Attack: 905
+    Attack2: 75
+    Defense: 147
+    MagicDefense: 50
     Str: 138
     Agi: 72
     Vit: 107
@@ -23700,14 +23700,14 @@ Body:
   - Id: 31489
     AegisName: A1_CINDERWASP
     Name: Cinderwasp
-    Level: 95
-    Hp: 36300
-    BaseExp: 1690
-    JobExp: 2180
-    Attack: 670
-    Attack2: 77
-    Defense: 94
-    MagicDefense: 30
+    Level: 105
+    Hp: 78400
+    BaseExp: 3400
+    JobExp: 4380
+    Attack: 990
+    Attack2: 114
+    Defense: 103
+    MagicDefense: 33
     Str: 132
     Agi: 144
     Vit: 61
@@ -23740,14 +23740,14 @@ Body:
   - Id: 31490
     AegisName: A1_SCORCHED_APE
     Name: Scorched Ape
-    Level: 96
-    Hp: 45900
-    BaseExp: 2140
-    JobExp: 2750
-    Attack: 665
-    Attack2: 64
-    Defense: 109
-    MagicDefense: 35
+    Level: 106
+    Hp: 99100
+    BaseExp: 4130
+    JobExp: 5300
+    Attack: 985
+    Attack2: 95
+    Defense: 120
+    MagicDefense: 38
     Str: 150
     Agi: 132
     Vit: 73
@@ -23780,14 +23780,14 @@ Body:
   - Id: 31491
     AegisName: A1_UNFINISHED_EINHERJAR
     Name: Unfinished Einherjar
-    Level: 97
-    Hp: 51200
-    BaseExp: 2420
-    JobExp: 3110
-    Attack: 720
-    Attack2: 128
-    Defense: 129
-    MagicDefense: 40
+    Level: 107
+    Hp: 110500
+    BaseExp: 4480
+    JobExp: 5760
+    Attack: 1065
+    Attack2: 189
+    Defense: 142
+    MagicDefense: 44
     Str: 156
     Agi: 114
     Vit: 84
@@ -23820,14 +23820,14 @@ Body:
   - Id: 31492
     AegisName: A1_SOULCAP
     Name: Soulcap
-    Level: 96
-    Hp: 42700
-    BaseExp: 2000
-    JobExp: 2570
-    Attack: 625
-    Attack2: 180
-    Defense: 114
-    MagicDefense: 55
+    Level: 106
+    Hp: 92200
+    BaseExp: 3860
+    JobExp: 4960
+    Attack: 925
+    Attack2: 266
+    Defense: 125
+    MagicDefense: 61
     Str: 126
     Agi: 84
     Vit: 84
@@ -23860,14 +23860,14 @@ Body:
   - Id: 31493
     AegisName: A1_KINDLEFLY
     Name: Kindlefly
-    Level: 96
-    Hp: 35200
-    BaseExp: 1670
-    JobExp: 2140
-    Attack: 660
-    Attack2: 103
-    Defense: 89
-    MagicDefense: 35
+    Level: 106
+    Hp: 76000
+    BaseExp: 3220
+    JobExp: 4130
+    Attack: 975
+    Attack2: 152
+    Defense: 98
+    MagicDefense: 38
     Str: 132
     Agi: 162
     Vit: 58
@@ -23900,14 +23900,14 @@ Body:
   - Id: 31494
     AegisName: A1_COAL_ROACH
     Name: Coal Roach
-    Level: 97
-    Hp: 51200
-    BaseExp: 2390
-    JobExp: 3070
-    Attack: 650
-    Attack2: 51
-    Defense: 134
-    MagicDefense: 40
+    Level: 107
+    Hp: 110500
+    BaseExp: 4420
+    JobExp: 5680
+    Attack: 960
+    Attack2: 75
+    Defense: 147
+    MagicDefense: 44
     Str: 144
     Agi: 120
     Vit: 92
@@ -23940,14 +23940,14 @@ Body:
   - Id: 31495
     AegisName: A1_BLAZEROOT
     Name: Blazeroot
-    Level: 98
-    Hp: 53300
-    BaseExp: 2500
-    JobExp: 3220
-    Attack: 690
-    Attack2: 280
-    Defense: 119
-    MagicDefense: 70
+    Level: 108
+    Hp: 115100
+    BaseExp: 4440
+    JobExp: 5720
+    Attack: 1020
+    Attack2: 414
+    Defense: 131
+    MagicDefense: 77
     Str: 132
     Agi: 60
     Vit: 92
@@ -23980,14 +23980,14 @@ Body:
   - Id: 31496
     AegisName: A1_UNFINISHED_ARCHER
     Name: Unfinished Archer
-    Level: 98
-    Hp: 41600
-    BaseExp: 1970
-    JobExp: 2540
-    Attack: 705
-    Attack2: 128
-    Defense: 104
-    MagicDefense: 45
+    Level: 108
+    Hp: 89800
+    BaseExp: 3500
+    JobExp: 4510
+    Attack: 1045
+    Attack2: 189
+    Defense: 114
+    MagicDefense: 50
     Str: 120
     Agi: 144
     Vit: 69
@@ -24021,14 +24021,14 @@ Body:
   - Id: 31497
     AegisName: A1_MOLTEN_HARE
     Name: Molten Hare
-    Level: 96
-    Hp: 32000
-    BaseExp: 2500
-    JobExp: 3220
-    Attack: 500
-    Attack2: 103
-    Defense: 99
-    MagicDefense: 60
+    Level: 106
+    Hp: 69100
+    BaseExp: 4820
+    JobExp: 6210
+    Attack: 740
+    Attack2: 152
+    Defense: 109
+    MagicDefense: 66
     Str: 96
     Agi: 168
     Vit: 54
@@ -24067,14 +24067,14 @@ Body:
   - Id: 31498
     AegisName: A1_SLAG_TUSKER
     Name: Slag Tusker
-    Level: 98
-    Hp: 85300
-    BaseExp: 3890
-    JobExp: 5000
-    Attack: 745
-    Attack2: 51
-    Defense: 139
-    MagicDefense: 40
+    Level: 108
+    Hp: 184200
+    BaseExp: 6910
+    JobExp: 8880
+    Attack: 1105
+    Attack2: 75
+    Defense: 153
+    MagicDefense: 44
     Str: 168
     Agi: 84
     Vit: 107
@@ -24115,14 +24115,14 @@ Body:
   - Id: 31499
     AegisName: A1_EMBER_MATRON
     Name: Ember Matron
-    Level: 99
-    Hp: 223900
-    BaseExp: 6380
-    JobExp: 8220
-    Attack: 780
-    Attack2: 205
-    Defense: 129
-    MagicDefense: 70
+    Level: 109
+    Hp: 483400
+    BaseExp: 12050
+    JobExp: 15530
+    Attack: 1155
+    Attack2: 303
+    Defense: 142
+    MagicDefense: 77
     Str: 156
     Agi: 108
     Vit: 92
@@ -24166,14 +24166,14 @@ Body:
   - Id: 31500
     AegisName: A1_CINDERDROP
     Name: Cinderdrop
-    Level: 96
-    Hp: 29300
-    BaseExp: 2360
-    JobExp: 3040
-    Attack: 475
-    Attack2: 230
-    Defense: 109
-    MagicDefense: 70
+    Level: 106
+    Hp: 63300
+    BaseExp: 4550
+    JobExp: 5860
+    Attack: 705
+    Attack2: 340
+    Defense: 120
+    MagicDefense: 77
     Str: 72
     Agi: 144
     Vit: 61
@@ -24212,14 +24212,14 @@ Body:
   - Id: 31501
     AegisName: A1_ASHWING
     Name: Ashwing
-    Level: 98
-    Hp: 74600
-    BaseExp: 3610
-    JobExp: 4640
-    Attack: 720
-    Attack2: 128
-    Defense: 109
-    MagicDefense: 50
+    Level: 108
+    Hp: 161100
+    BaseExp: 6410
+    JobExp: 8240
+    Attack: 1065
+    Attack2: 189
+    Defense: 120
+    MagicDefense: 55
     Str: 144
     Agi: 156
     Vit: 77
@@ -24260,14 +24260,14 @@ Body:
   - Id: 31502
     AegisName: A1_KINDLED_QUEEN
     Name: Kindled Queen
-    Level: 99
-    Hp: 234600
-    BaseExp: 6660
-    JobExp: 8570
-    Attack: 760
-    Attack2: 255
-    Defense: 134
-    MagicDefense: 80
+    Level: 109
+    Hp: 506500
+    BaseExp: 12580
+    JobExp: 16190
+    Attack: 1125
+    Attack2: 377
+    Defense: 147
+    MagicDefense: 88
     Str: 144
     Agi: 96
     Vit: 100
@@ -24312,14 +24312,14 @@ Body:
   - Id: 31503
     AegisName: A1_HEARTFIRE
     Name: Heartfire
-    Level: 99
-    Hp: 639800
-    BaseExp: 16700
-    JobExp: 21400
-    Attack: 905
-    Attack2: 310
-    Defense: 149
-    MagicDefense: 90
+    Level: 112
+    Hp: 1740000
+    BaseExp: 38000
+    JobExp: 48700
+    Attack: 1505
+    Attack2: 516
+    Defense: 164
+    MagicDefense: 99
     Str: 192
     Agi: 120
     Vit: 115
