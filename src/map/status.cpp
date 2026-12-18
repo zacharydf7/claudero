@@ -2904,7 +2904,16 @@ int32 status_calc_mob_(mob_data* md, uint8 opt)
 		}
 	}
 
+#ifdef RENEWAL
+	// Custom: the db status already holds the 80-120% weapon ATK spread (MobDatabase::loadingFinished runs
+	// status_calc_misc on it), so this copy keeps it rather than spreading it again.
+	const uint16 db_atk = status->rhw.atk, db_atk2 = status->rhw.atk2;
+#endif
 	status_calc_misc(md, status, md->level);
+#ifdef RENEWAL
+	status->rhw.atk = db_atk;
+	status->rhw.atk2 = db_atk2;
+#endif
 
 	if(flag&4) { // Strengthen Guardians - custom value +10% / lv
 		struct map_data *mapdata = map_getmapdata(md->m);
