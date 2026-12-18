@@ -108,6 +108,11 @@ class OptionsTests(unittest.TestCase):
         self.assertEqual(per100[36], round(power.WEIGHT2['bskillatk']['*'] * 100))
         self.assertEqual(per100[192], round(power.WEIGHT2['bskillheal']['*'] * 100))
 
+    def test_options_should_score_percent_of_base_time_when_given_skill_cooldown_option(self):
+        per100, _ = power.options()
+
+        self.assertEqual(per100[260], round(-power.SKILL_WEIGHT['bskillcooldown'] * 100))
+
 
 class AreaPowerTests(unittest.TestCase):
     MOB = {'Level': 6, 'Hp': 1000, 'Str': 4, 'Attack': 90, 'Attack2': 500, 'AttackDelay': 1000, 'Ai': 2}

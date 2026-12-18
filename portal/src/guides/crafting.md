@@ -21,6 +21,51 @@ the tier your bonuses roll at: tier 1 up to level 40, tier 2 up to 70, tier 3 up
 199 and tier 6 from 200. When a shard adds or rerolls a bonus, its value lands between the middle of the drop range and
 a quarter above its top, so only crafting can go past the best a drop rolls.
 
+## Skill bonuses
+
+Third, fourth and expanded classes can roll bonuses for their own skills, on drops and from shards alike: more damage
+(more healing, for a heal), or less cast time, fixed cast time, after-cast delay, cooldown or SP cost. Each skill rolls
+only the kinds that do something for it. Cuts to after-cast delay and cooldown are a percentage of the skill's time at
+its top level, so they take off the same time at every skill level. A bonus names a skill of your class line: a fourth
+class also rolls its third class's skills, and a third class still rolls skill power for its second class's skills.
+The skills:
+
+- **Rune Knight:** Sonic Wave, Hundred Spear, Wind Cutter, Ignition Break, Dragon Breath
+- **Royal Guard:** Cannon Spear, Banishing Point, Over Brand, Ray of Genesis, Shield Press
+- **Warlock:** Comet, Crimson Rock, Jack Frost, Chain Lightning, Soul Expansion, Hell Inferno
+- **Sorcerer:** Psychic Wave, Varetyr Spear, Diamond Dust, Earth Grave, Cloud Kill
+- **Ranger:** Arrow Storm, Aimed Bolt, Cluster Bomb, Warg Strike, Warg Bite
+- **Minstrel and Wanderer:** Severe Rainstorm, Reverberation, Metallic Sound, Great Echo
+- **Arch Bishop:** Adoramus, Judex, Duple Light, Highness Heal, Coluceo Heal
+- **Sura:** Tiger Cannon, Knuckle Arrow, Sky Net Blow, Rampage Blaster, Fallen Empire, Gate of Hell
+- **Mechanic:** Arm Cannon, Axe Tornado, Power Swing, Vulcan Arm, Flame Launcher, Boost Knuckle
+- **Genetic:** Cart Tornado, Cart Cannon, Crazy Weed, Spore Explosion, Demonic Fire, Cart Boost
+- **Guillotine Cross:** Cross Impact, Rolling Cutter, Cross Ripper Slasher, Counter Slash, Dark Illusion
+- **Shadow Chaser:** Triangle Shot, Fatal Menace, Feint Bomb
+- **Star Emperor:** Solar Burst, Full Moon Kick, New Moon Kick, Falling Star, Nova Explosion
+- **Soul Reaper:** Espa, Esha, Eswhoo, Curse Explosion, Soul Explosion
+- **Rebellion:** Fire Dance, Hammer of God, Fire Rain, Round Trip, Dragon Tail, Banishing Buster
+- **Kagerou and Oboro:** Kunai Splash, Cross Slash (Kagerou and Oboro), Swirling Petal, Rapid Throw, Kunai Explosion
+- **Summoner:** Picky Peck, Lunatic Carrot Beat, Scar of Tarou, Catnip Meteor, Tuna Belly
+- **Dragon Knight:** Hack and Slasher, Dragonic Breath, Storm Slash, Madness Crusher, Servant Weapon Phantom
+- **Imperial Guard:** Grand Judgement, Shield Shooting, Cross Rain, Overslash, Radiant Spear
+- **Arch Mage:** Crystal Impact, Rock Down, Storm Cannon, Soul Vulcan Strike, Destructive Hurricane
+- **Elemental Master:** Diamond Storm, Lightning Land, Venom Swamp, Conflagration, Terra Drive
+- **Windhawk:** Gale Storm, Crescive Bolt, Hawk Rush, Hawk Boomerang
+- **Troubadour and Trouvere:** Metallic Fury, Rose Blossom, Rhythm Shooting, Sound Blend
+- **Cardinal:** Petitio, Framen, Arbitrium, Dilectio Heal, Mediale Votum
+- **Inquisitor:** Oleum Sanctum, Massive Flame Blaster, Explosion Blaster, First Brand, Second Flame, Third Punish
+- **Meister:** Axe Stomp, Rush Quake, Spark Blaster, Triple Laser, Mighty Smash
+- **Biolo:** Acidified Zone Water, Explosive Powder, Mayhemic Thorns, Dust Explosion
+- **Shadow Cross:** Savage Impact, Eternal Slash, Impact Crater, Cross Slash (Shadow Cross), Dancing Knife
+- **Abyss Chaser:** Abyss Dagger, Unlucky Rush, Chain Reaction Shot, From the Abyss, Deft Stab
+- **Sky Emperor:** Rising Sun, Noon Blast, Sunset Blast, Rising Moon, Midnight Kick, Dawn Break
+- **Soul Ascetic:** Exorcism of Malicious Soul, Talisman of Black Tortoise, Talisman of Red Phoenix, Talisman of White Tiger, Talisman of Blue Dragon
+- **Night Watch:** The Vigilante at Night, Only One Bullet, Spiral Shooting, Magazine for One, Wild Fire, Basic Grenade
+- **Shinkiro and Shiranui:** Shadow Hunting, Huuma Shuriken: Construct, Dark Dragon: Nightmare, Mirage, Kunai: Rotation
+- **Hyper Novice:** Double Bowling Bash, Mega Sonic Blow, Spiral Pierce Max, Jupitel Thunderstorm, Jack Frost Nova, Napalm Vulcan Strike
+- **Spirit Handler:** Hogogong Strike, Hyunrok Cannon, Chulho Sonic Claw, Howling of Chulho
+
 ## Crafting with shards
 
 Choose **Craft with shards**, pick the worn item, then the shard. Each shard is used up when it works:

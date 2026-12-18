@@ -37,10 +37,12 @@ import yaml
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / 'portal/src/crafting.json'
 CUSTOM = ROOT / 'npc/custom'
-FAMILY = re.compile(r'callsub S_Family, ("[\d ]*"|\.SkillIds\$), "([\d ]+)", "([\d ]+)"(, 1)?;(?:\t// (.*))?')
+FAMILY = re.compile(r'callsub S_Family, ("[\d ]*"|\.SkillIds\$|\.Kind\$\[\d\]), "([\d ]+)", "([\d ]+)"(, 1)?;'
+                    r'(?:\t// (.*))?')
 COMMENT = re.compile(r'^\t// (.*)$')
 ISSUE = re.compile(r' \(#\d+\)')
 SKILL = re.compile(r'callsub S_Skill, "([\d ]+)"')
+CLASS_SKILL = re.compile(r'callsub S_ClassSkill, \w+, ([\d, ]+);')
 CHARM = re.compile(r'callsub S_Charm, (\d+), "([\d ]+)";')
 SCALED = re.compile(r'\bbonus(2?) (b\w+),([^;]*);')
 CATALYST_LOOP = '''\tfor (.@i = 0; .@i < 10; .@i++) {
@@ -80,11 +82,14 @@ def families():
     """Each family as bonuses.txt adds it: its name (the comment on its line, or on the line before; the skill power
     family's is the first sentence of the comment before its S_Skill calls), its options, its weight in each pool, its
     range at each tier (low and high for tiers 1 to 6), whether an item rolls at most one of its options, and whether
-    it's the skill power family, whose options roll only for their class line."""
+    it's a skill family (skill power or a skill bonus kind), whose options roll only for their class line."""
     body = (CUSTOM / 'bonuses.txt').read_text(encoding='utf-8')
     pools = int(re.search(r'\.Pools = (\d+);', body)[1])
     charm_weight = int(re.search(r'^S_Charm:.*?\] = (\d+);', body, re.S | re.M)[1])
     skills = [n for found in SKILL.findall(body) for n in numbers(found)]
+    # The third, fourth and expanded classes' skill bonuses (#183), by kind: .Kind$[<kind>] in S_ClassSkill's order.
+    kinds = [[n for n in column if n] for column in zip(*(numbers(found.replace(',', ' '))
+                                                           for found in CLASS_SKILL.findall(body)))]
     lines = body.splitlines()
     found = []
     for number, line in enumerate(lines):
@@ -92,13 +97,15 @@ def families():
         if not match:
             continue
         options, weights, ranges, exclusive, name = match.groups()
-        skill = options == '.SkillIds$'
-        if skill:
+        skill = options == '.SkillIds$' or options.startswith('.Kind$')
+        if options == '.SkillIds$':
             start = next(i for i, text in enumerate(lines) if 'callsub S_Skill' in text)
             name = COMMENT.match(lines[start - 2])[1].split(':')[0]
         elif not name:
             name = COMMENT.match(lines[number - 1])[1]
-        found.append({'name': ISSUE.sub('', name), 'options': skills if skill else numbers(options.strip('"')),
+        members = (skills if options == '.SkillIds$' else kinds[int(options[7])] if skill
+                   else numbers(options.strip('"')))
+        found.append({'name': ISSUE.sub('', name), 'options': members,
                       'weights': numbers(weights) + [0] * (pools - len(numbers(weights))), 'ranges': numbers(ranges),
                       'exclusive': bool(exclusive), 'skill': skill})
     family_of = {option: family for family in found for option in family['options']}

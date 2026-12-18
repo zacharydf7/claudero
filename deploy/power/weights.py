@@ -68,3 +68,7 @@ DEFAULT_MECHANIC = 20
 # kill uses one).
 OPTION_PER_POINT = {173: 1, 174: 1, 117: 0.5, 118: 0.5, 119: 0.5, 120: 0.5, 121: 0.5, 122: 0.5, 123: 0.5, 124: 0.5,
                     213: 0.5, 233: 3, 234: 3, 235: 3, 236: 3}
+# The skill bonus options (#183, deploy/skill_affixes) that item scripts count as mechanics instead: power per percent,
+# as for a skill's damage, but half for SP cost. Delay and cooldown options cut a percent of the skill's base time.
+SKILL_OPTION = {'bVariableCastrate': -0.4, 'bFixedCastrate': -0.4, 'bSkillDelay': -0.4, 'bSkillCooldown': -0.4,
+                'bSkillUseSPrate': 0.2}

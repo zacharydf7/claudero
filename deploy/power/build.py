@@ -15,7 +15,7 @@ from pathlib import Path
 import yaml
 
 sys.path.insert(0, str(Path(__file__).parent))
-from weights import BONUS, BONUS2, DEFAULT_MECHANIC, OPTION_PER_POINT  # noqa: E402
+from weights import BONUS, BONUS2, DEFAULT_MECHANIC, OPTION_PER_POINT, SKILL_OPTION  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 # Loaded under its own name: several builders have a spec.py.
@@ -48,6 +48,7 @@ EFFECT = re.compile(r'// Effect \d+$')
 # Bonus names are case-insensitive in item scripts (bMaxHPrate and bMaxHPRate are the same bonus).
 WEIGHT = {k.lower(): v for k, v in BONUS.items()}
 WEIGHT2 = {k.lower(): v for k, v in BONUS2.items()}
+SKILL_WEIGHT = {k.lower(): v for k, v in SKILL_OPTION.items()}
 
 
 def load(path):
@@ -161,7 +162,8 @@ def script_power(script, unknown):
     return total
 
 
-OPTION = re.compile(r'bonus(2?)\s+(\w+)\s*,\s*(?:"?(\w+)"?\s*,\s*)?(-?)\(?\s*getrandomoptinfo\(ROA_VALUE\)')
+OPTION = re.compile(r'bonus(2?)\s+(\w+)\s*,\s*(?:"?(\w+)"?\s*,\s*)?(-?)(?:\d+\s*\*\s*)?\(?\s*'
+                    r'getrandomoptinfo\(ROA_VALUE\)')
 
 
 def step_powers(steps, unknown):
@@ -189,7 +191,7 @@ def options():
         total = 0.0
         for two, kind, target, minus in OPTION.findall(script):
             w = WEIGHT2.get(kind.lower(), {}) if two else WEIGHT.get(kind.lower())
-            w = w.get(target, w.get('*')) if two else w
+            w = w.get(target, w.get('*', SKILL_WEIGHT.get(kind.lower()))) if two else w
             assert w is not None, (o['Id'], kind)
             total += -w if minus else w
         if total:

@@ -83,9 +83,12 @@ class Client:
         return {mob_id: names[key].decode('cp949') for mob_id, key in ids.items() if key in names}
 
     def random_option_names(self):
-        """{random option ID: its EnumVAR name}, which the client's option texts are keyed on."""
-        return {int(value[0]): key.decode() for key, value in table_entries(self.read(ENUM_VAR))
-                if isinstance(value, list)}
+        """{random option ID: its EnumVAR name}, which the client's option texts are keyed on: from the patch's
+        plain-text enumvar.lub (deploy/skill_affixes/build.py), or else the client's compiled one."""
+        data = self.read(ENUM_VAR)
+        if not data.startswith(b'\x1bLua'):
+            return {int(number): name for name, number in re.findall(r'(\w+) = \{ (\d+),', data.decode())}
+        return {int(value[0]): key.decode() for key, value in table_entries(data) if isinstance(value, list)}
 
     def monster_picture(self, sprite):
         """The first frame of a monster's sprite, which is it standing, or None (a 3D model or a missing sprite)."""
