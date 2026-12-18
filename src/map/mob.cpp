@@ -2980,7 +2980,7 @@ static void mob_item_drop(mob_data *md, std::shared_ptr<s_item_drop_list>& dlist
 			)
 			intif_broadcast_obtain_special_item(sd, ditem->item_data.nameid, md->mob_id, ITEMOBTAIN_TYPE_MONSTER_ITEM);
 
-		// Not picked up by hand, so @lootgear's settings apply (#178).
+		// Autoloot always follows @lootgear's settings (#178).
 		if (party_share_loot(party_search(sd->status.party_id),
 			sd, &ditem->item_data, sd->status.char_id, ditem->drop_rate, false) == 0
 		) {

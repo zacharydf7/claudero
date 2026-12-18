@@ -37,7 +37,8 @@ OnAreaLoot:
 
 // @lootgear: chooses what area loot, autoloot and a foraging homunculus do with each kind of loot, for this character:
 // pick it up, salvage it or leave it. Everything sets every kind at once (#178). src/map/pc.cpp reads LootPlain,
-// LootMagic, LootRare, LootCharm, LootMasterwork and LootOther (e_loot_gear).
+// LootMagic, LootRare, LootCharm, LootMasterwork and LootOther (e_loot_gear), and LootClickKeep, which keeps the pieces
+// the player clicks as they are instead of salvaging them.
 OnLootGear:
 	setarray .@var$, "LootPlain", "LootMagic", "LootRare", "LootCharm", "LootMasterwork", "LootOther";
 	setarray .@gear$, "Plain gear (no bonuses)", "Magic gear (1 or 2 bonuses)", "Rare gear (3 or more bonuses)",
@@ -49,8 +50,9 @@ OnLootGear:
 		mes "Choose what area loot, @autoloot and a homunculus that gathers loot for you do with each kind of loot. "
 			+ "It's saved for this character.";
 		mes "Other gear is the rest of the gear monsters drop, rare official drops included.";
-		mes "Any piece you click yourself is always picked up as it is, and so are uniques, set items, mythics and "
-			+ "refined or carded gear.";
+		mes "Pieces you click yourself are turned into Shard Dust too if their kind is set to that, unless you set "
+			+ "Pieces you click to keep them. Uniques, set items, mythics and refined or carded gear are always picked "
+			+ "up as they are.";
 		if (AreaLootOff)
 			mes "^FF0000Area loot is off, so only @autoloot uses these settings and a homunculus gathers nothing. "
 				+ "Turn it back on with @arealoot.^000000";
@@ -58,7 +60,15 @@ OnLootGear:
 		.@menu$ = "";
 		for (.@i = 0; .@i < .@kinds; .@i++)
 			.@menu$ += .@gear$[.@i] + " - ^0000FF" + .@does$[getd(.@var$[.@i])] + "^000000:";
+		.@menu$ += "Pieces you click - ^0000FF" + (LootClickKeep ? "keep as they are" : "follow these settings")
+			+ "^000000:";
 		.@q = select(.@menu$ + "^FF0000Everything^000000:Done") - 1;
+		if (.@q == .@kinds) {
+			LootClickKeep = !LootClickKeep;
+			continue;
+		}
+		if (.@q > .@kinds)
+			.@q--;
 		if (.@q > .@kinds)
 			close;
 		mes "[Area Loot]";

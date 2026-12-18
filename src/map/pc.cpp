@@ -6349,7 +6349,8 @@ static int32 pc_loot_tier(const struct item& item)
 }
 
 /**
- * What a player's @lootgear settings do with a piece of loot that they don't pick up by hand. Each kind of loot has
+ * What a player's @lootgear settings do with a piece of loot. A piece they click is only salvaged (pc_takeitem), never
+ * left on the ground, and not even that if they keep the pieces they click (LootClickKeep). Each kind of loot has
  * its own setting: the gear the monster loot rolls by its bonuses (LootPlain, LootMagic and LootRare), charms
  * (LootCharm), Masterworks (LootMasterwork) and other official gear (LootOther). Uniques, set items and mythics are
  * always picked up, and so is a piece that was refined or carded before a monster looted it. A player's own gear that
@@ -6414,13 +6415,14 @@ bool pc_loot_leaves(const map_session_data& sd, const struct item& item)
  * Gives a player a piece of loot, or the Shard Dust it salvages into.
  * @param sd: Player who gets it
  * @param loot: The item
- * @param by_hand: Whether a player picked it up by hand, which never salvages it
+ * @param keep: Whether to give the item as it is: an item a player dropped, or a piece a player who keeps the pieces
+ * they click (LootClickKeep) picked up by hand
  * @param salvaged: Set to true if the player got the dust
  * @return ADDITEM_SUCCESS, or why the player can't take the item
  */
-e_additem_result pc_addloot(map_session_data& sd, struct item& loot, bool by_hand, bool& salvaged)
+e_additem_result pc_addloot(map_session_data& sd, struct item& loot, bool keep, bool& salvaged)
 {
-	if (!by_hand && pc_lootgear(sd, loot) == LOOTGEAR_SALVAGE) {
+	if (!keep && pc_lootgear(sd, loot) == LOOTGEAR_SALVAGE) {
 		struct item dust = pc_loot_dust(loot);
 
 		if (pc_additem(&sd, &dust, dust.amount, LOG_TYPE_PICKDROP_PLAYER) == ADDITEM_SUCCESS) {
@@ -6442,8 +6444,8 @@ static bool pc_is_loot(const flooritem_data& fitem)
  * Attempt to pick up an item.
  * @param sd
  * @param fitem Item that will be picked
- * @param any_distance Custom: whether area loot or the homunculus picks it up, from any distance, rather than the
- * player by hand
+ * @param any_distance Custom: whether area loot, the homunculus or Greed picks it up, from any distance, rather than
+ * the player by hand, so @lootgear salvages it whatever LootClickKeep says
  * @param picker Custom: the player's homunculus when it picks the item up for them (pc_homforage), which keeps the
  * player attacking and shows the homunculus picking it up; nullptr when the player does
  * @return False = fail; True = success
@@ -6509,9 +6511,12 @@ bool pc_takeitem(map_session_data *sd,flooritem_data *fitem, bool any_distance, 
 	if (DIFF_TICK(tick, item_get_tick) < 0)
 		return false;
 
+	// An item a player dropped is never salvaged, and a piece picked up by hand follows @lootgear's settings unless the
+	// player keeps the pieces they click (LootClickKeep, #178).
+	bool keep = !pc_is_loot(*fitem) || (!any_distance && pc_readglobalreg(sd, add_str("LootClickKeep")) != 0);
+
 	//This function takes care of giving the item to whoever should have it, considering party-share options.
-	if ((flag = party_share_loot(p, sd, &fitem->item, fitem->first_get_charid, fitem->drop_rate,
-		!any_distance || !pc_is_loot(*fitem)))) {
+	if ((flag = party_share_loot(p, sd, &fitem->item, fitem->first_get_charid, fitem->drop_rate, keep))) {
 		clif_additem(sd,0,0,flag);
 		return true;
 	}

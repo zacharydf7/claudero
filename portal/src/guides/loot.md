@@ -165,8 +165,9 @@ dust as it picks it up.
 - `@lootgear`: chooses what area loot, `@autoloot` and a homunculus that gathers loot for you do with the loot monsters
   drop. Plain, Magic and Rare gear, charms, Masterworks and other gear each have their own setting: pick it up (the
   default), turn it into Shard Dust or leave it on the ground. Other gear is the rest of the gear monsters drop, rare
-  official drops included. **Everything** sets them all at once. Uniques, set items, mythics and refined or carded
-  gear are always picked up, and so is any piece you click yourself. Each character has its own settings.
+  official drops included. **Everything** sets them all at once. Pieces you click yourself are turned into Shard Dust
+  too if their kind is set to that, unless you set **Pieces you click** to keep them. Uniques, set items, mythics and
+  refined or carded gear are always picked up. Each character has its own settings.
 - `@rareloot`: turns on or off a chat line for each item you get that drops less than 1% of the time, with its chance.
 - `@magnify`: identifies everything you carry, using a Magnifier each and paying zeny for any you're short of.
 - `@drops`: what raises your drops on this map, and your card luck for the monster you last killed.

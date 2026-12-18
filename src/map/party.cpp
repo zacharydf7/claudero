@@ -1302,10 +1302,9 @@ void party_exp_share(struct party_data* p, block_list* src, t_exp base_exp, t_ex
 }
 
 //Does party loot. first_charid holds the charid of the player who has time priority to take the item, and drop_rate
-//its chance to drop (flooritem_data::drop_rate). Unless the player picked it up by hand, whoever gets it may salvage it
-//(pc_addloot).
+//its chance to drop (flooritem_data::drop_rate). Unless keep is set, whoever gets it may salvage it (pc_addloot).
 int32 party_share_loot(struct party_data* p, map_session_data* sd, struct item* item, int32 first_charid,
-	uint32 drop_rate, bool by_hand)
+	uint32 drop_rate, bool keep)
 {
 	TBL_PC* target = nullptr;
 	int32 i;
@@ -1327,7 +1326,7 @@ int32 party_share_loot(struct party_data* p, map_session_data* sd, struct item* 
 				if( (psd = p->data[i].sd) == nullptr || sd->m != psd->m || pc_isdead(psd) || (battle_config.idle_no_share && pc_isidle_party(psd)) )
 					continue;
 
-				if (pc_addloot(*psd, *item, by_hand, salvaged))
+				if (pc_addloot(*psd, *item, keep, salvaged))
 					continue; //Chosen char can't pick up loot.
 
 				//Successful pick.
@@ -1350,7 +1349,7 @@ int32 party_share_loot(struct party_data* p, map_session_data* sd, struct item* 
 			while (count > 0) { //Pick a random member.
 				i = rnd_value(0, count-1);
 
-				if (pc_addloot(*psd[i], *item, by_hand, salvaged)) { // Discard this receiver.
+				if (pc_addloot(*psd[i], *item, keep, salvaged)) { // Discard this receiver.
 					psd[i] = psd[count-1];
 					count--;
 				} else { // Successful pick.
@@ -1364,7 +1363,7 @@ int32 party_share_loot(struct party_data* p, map_session_data* sd, struct item* 
 	if (!target) {
 		target = sd; //Give it to the char that picked it up
 
-		if ((i = pc_addloot(*sd, *item, by_hand, salvaged)))
+		if ((i = pc_addloot(*sd, *item, keep, salvaged)))
 			return i;
 	}
 

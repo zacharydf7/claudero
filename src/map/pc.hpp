@@ -1488,7 +1488,7 @@ bool pc_getitemfromcart(map_session_data *sd,int32 idx,int32 amount);
 int32 pc_cartitem_amount(map_session_data *sd,int32 idx,int32 amount);
 
 bool pc_takeitem(map_session_data *sd,flooritem_data *fitem, bool any_distance = false, block_list *picker = nullptr);
-e_additem_result pc_addloot(map_session_data& sd, struct item& loot, bool by_hand, bool& salvaged);
+e_additem_result pc_addloot(map_session_data& sd, struct item& loot, bool keep, bool& salvaged);
 bool pc_loot_leaves(const map_session_data& sd, const struct item& item);
 void pc_takeitem_area(map_session_data *sd, int16 m, int16 x, int16 y);
 void pc_homforage(map_session_data &sd, int32 range);
