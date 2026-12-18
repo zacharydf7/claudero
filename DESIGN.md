@@ -523,7 +523,9 @@ to the next, so a new player always knows where to go and never has to look up a
   then sends players after its three glass seals, one on the flats and two in the wastes (The Sealed Door), and the
   door in the middle of the wastes opens for those who found them. Woken Legionnaires, Glass-Bound Mummies, Tomb Seers
   and Obsidian Sentinels guard it, three of their cards make a set, and they drop Sealed Linen and Obsidian Slivers.
-  The Sealed King waits in the maze's far corner with Meteor Storm, the Sealed King's Blade and a trophy.
+  The Sealed King waits in the maze's far corner with Meteor Storm, the Sealed King's Blade and a trophy. The card
+  album lists three Glassfall sets, Glassrain Flats, the Glasstorm Wastes and the Sealed Tomb, under a Glassfall
+  heading after Emberfall's, in no act either.
 - Every act map is a clone of an official map with its own name, monsters and NPCs, so official content stays where
   it was and can be replaced piece by piece. deploy/maps.py builds the clones on the server and in the client.
 - Each area shows its name and recommended power when a player walks in.
@@ -1432,7 +1434,8 @@ in depth; a few starting points:
 - Card album (npc/custom/album.txt): where the Collector logs the cards found, the album takes them for good. The Album
   Keeper in each camp registers each card once per account and keeps it. Each field and named area of the five acts has
   a set of the cards its monsters drop, a dungeon's floors sharing one (37 sets, #97; npc/custom/album_sets.txt, written
-  by deploy/album/sets.py). Emberfall has two more, under a heading of their own and in no act (#164). A monster found
+  by deploy/album/sets.py). Emberfall has two more and the Glassfall three, each under a heading of its own and in no
+  act (#164, #191). A monster found
   in several areas belongs to the first one players meet, and bosses' cards are a set's boss cards. All of a set's
   regular cards give a small bonus and a title, and its boss cards raise the bonus by half.
   Every set of an act full gives the act's title, a bigger bonus (EXP +5% and one or two more) and 300

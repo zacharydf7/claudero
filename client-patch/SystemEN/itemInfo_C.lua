@@ -56302,6 +56302,39 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[60319] = {
+		unidentifiedDisplayName = "Glassrain Flats Album",
+		unidentifiedResourceName = "³°ÀºÄ«µåÃ¸",
+		unidentifiedDescriptionName = { "A card album from Glassrain Flats with one card still tucked inside.", "Opens into a random regular card from the Glassrain Flats set. If your album already holds the card, a second one is rolled and you keep the one you pick.", "Weight:^009900 2^000000" },
+		identifiedDisplayName = "Glassrain Flats Album",
+		identifiedResourceName = "³°ÀºÄ«µåÃ¸",
+		identifiedDescriptionName = { "A card album from Glassrain Flats with one card still tucked inside.", "Opens into a random regular card from the Glassrain Flats set. If your album already holds the card, a second one is rolled and you keep the one you pick.", "Weight:^009900 2^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60320] = {
+		unidentifiedDisplayName = "Glasstorm Wastes Album",
+		unidentifiedResourceName = "³°ÀºÄ«µåÃ¸",
+		unidentifiedDescriptionName = { "A card album from Glasstorm Wastes with one card still tucked inside.", "Opens into a random regular card from the Glasstorm Wastes set. If your album already holds the card, a second one is rolled and you keep the one you pick.", "Weight:^009900 2^000000" },
+		identifiedDisplayName = "Glasstorm Wastes Album",
+		identifiedResourceName = "³°ÀºÄ«µåÃ¸",
+		identifiedDescriptionName = { "A card album from Glasstorm Wastes with one card still tucked inside.", "Opens into a random regular card from the Glasstorm Wastes set. If your album already holds the card, a second one is rolled and you keep the one you pick.", "Weight:^009900 2^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60321] = {
+		unidentifiedDisplayName = "The Sealed Tomb Album",
+		unidentifiedResourceName = "³°ÀºÄ«µåÃ¸",
+		unidentifiedDescriptionName = { "A card album from The Sealed Tomb with one card still tucked inside.", "Opens into a random regular card from the Sealed Tomb set. If your album already holds the card, a second one is rolled and you keep the one you pick.", "Weight:^009900 2^000000" },
+		identifiedDisplayName = "The Sealed Tomb Album",
+		identifiedResourceName = "³°ÀºÄ«µåÃ¸",
+		identifiedDescriptionName = { "A card album from The Sealed Tomb with one card still tucked inside.", "Opens into a random regular card from the Sealed Tomb set. If your album already holds the card, a second one is rolled and you keep the one you pick.", "Weight:^009900 2^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	-- End of card albums.
 }
 

@@ -99235,6 +99235,36 @@ Body:
       BuyingStore: true
     Script: |
       callfunc "F_AlbBook", 2, 39;
+  - Id: 60319
+    AegisName: Album_GlassrainFlats
+    Name: Glassrain Flats Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 40;
+  - Id: 60320
+    AegisName: Album_GlasstormWastes
+    Name: Glasstorm Wastes Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 41;
+  - Id: 60321
+    AegisName: Album_TheSealedTomb
+    Name: The Sealed Tomb Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 42;
   # End of card albums.
 
 

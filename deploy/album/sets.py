@@ -60,6 +60,9 @@ AREAS = [
     (5, 'Einherjar Forge', 'Einherjar', ['a5_forge', 'a5_dun04'], ('cast', None, 3)),
     (6, 'Emberfall Road', 'Emberwalker', ['a1_ember01'], ('atk', None, 2)),
     (6, 'Emberfall Hollow', 'Heartfire Hunter', ['a1_ember02', 'a1_ember03'], ('matk', None, 2)),
+    (7, 'Glassrain Flats', 'Glasswalker', ['a2_glass01'], ('maxhp', None, 3)),
+    (7, 'Glasstorm Wastes', 'Stormrider', ['a2_glass02'], ('aspd', None, 3)),
+    (7, 'The Sealed Tomb', 'Sealbreaker', ['a2_sealed'], ('race', 'Undead', 6)),
 ]
 
 # Each act's set, done when every area set of the act is full: its name, title and bonuses.
@@ -72,8 +75,8 @@ ACTS = [
 ]
 
 # The headings after the acts, for area sets that belong to no act (numbered on from the last act in AREAS), so their
-# sets don't hold back an act's title and bonus: Emberfall (#164) opens only after Act 5.
-GROUPS = ['Emberfall']
+# sets don't hold back an act's title and bonus: Emberfall (#164) and the Glassfall (#191) open only after Act 5.
+GROUPS = ['Emberfall', 'Glassfall']
 
 RACES = {'Insect': 'Insects', 'Plant': 'Plants', 'Brute': 'Brutes', 'Fish': 'Fish', 'DemiHuman': 'Demi-Humans',
          'Undead': 'the Undead', 'Demon': 'Demons', 'Formless': 'Formless', 'Dragon': 'Dragons', 'Angel': 'Angels'}
