@@ -643,7 +643,7 @@ function	script	F_WayPick	{
 		.@pick[.@n] = .@i;
 		.@n++;
 		.@k = callfunc("F_WayRead", .@i, .@mod, .@val, .@extra);
-		.@menu$ += "Tier " + .@t + ": " + $@WayName$[@inventorylist_option_id1[.@i] - $@WayMapOpt + 1] + " (" + .@k +
+		.@menu$ += "Tier " + .@t + " - " + $@WayName$[@inventorylist_option_id1[.@i] - $@WayMapOpt + 1] + " (" + .@k +
 			" modifier" + (.@k == 1 ? "" : "s") + (.@extra[0] ? ", a catalyst" : "") +
 			(.@extra[1] ? ", corrupted" : "") + "):";
 	}
@@ -866,10 +866,10 @@ S_Work:
 		"reroll its modifiers", "reroll modifier values", "corrupt it";
 	for (.@i = 0; .@i < 6; .@i++)
 		.@menu$ += (.@cost[.@i] > 1 ? .@cost[.@i] + " " + getitemname(.@shard[.@i]) + "s" : getitemname(.@shard[.@i]))
-			+ ": " + .@does$[.@i] + " (you have " + F_Have(.@shard[.@i]) + "):";
+			+ " - " + .@does$[.@i] + " (you have " + F_Have(.@shard[.@i]) + "):";
 	mes "[Star Atlas]";
 	mes "Shards work a Waystone much as they work gear. I take them from your bag, Kafra storage or bought lockers.";
-	.@c = select(.@menu$ + "A catalyst: steer its monsters:Never mind") - 1;
+	.@c = select(.@menu$ + "A catalyst - steer its monsters:Never mind") - 1;
 	if (.@c == 7)
 		close;
 	mes "[Star Atlas]";

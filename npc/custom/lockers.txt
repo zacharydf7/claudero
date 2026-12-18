@@ -244,8 +244,8 @@ function	script	F_LockerRules	{
 			for (.@id = $@LockerFirst; .@id < getarg(1) && .@first$ == ""; .@id++)
 				if (getd("#LockerSlots" + .@id) && (getd("#LockerKinds" + .@id) & (1 << .@k)))
 					.@first$ = getd("#LockerName" + .@id + "$");
-			.@menu$ += (getd(.@var$) & (1 << .@k) ? "^0000FF" + $@LockerKind$[.@k] + ": on^000000" :
-				$@LockerKind$[.@k] + ": off") + (.@first$ != "" ? " (" + .@first$ + " gets them first)" : "") + ":";
+			.@menu$ += (getd(.@var$) & (1 << .@k) ? "^0000FF" + $@LockerKind$[.@k] + " - on^000000" :
+				$@LockerKind$[.@k] + " - off") + (.@first$ != "" ? " (" + .@first$ + " gets them first)" : "") + ":";
 		}
 		.@k = select(.@menu$ + "Done") - 1;
 		if (.@k >= getarraysize($@LockerKind$)) {

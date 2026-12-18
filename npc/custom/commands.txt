@@ -68,10 +68,10 @@ OnLootFilter:
 				.@does$ = .@rest$ + " all";
 			else
 				.@does$ = "keep " + .@keep + "+, " + .@rest$ + " rest";
-			.@menu$ += .@name$[.@i] + ": ^0000FF" + .@does$ + "^000000:";
+			.@menu$ += .@name$[.@i] + " - ^0000FF" + .@does$ + "^000000:";
 		}
-		.@menu$ += "Uniques & sets: ^0000FF" + (LootUnique ? "dust logged" : "keep all") + "^000000:";
-		.@menu$ += "Clicked loot: ^0000FF" + (LootClickKeep ? "keep all" : "filter it") + "^000000:";
+		.@menu$ += "Uniques & sets - ^0000FF" + (LootUnique ? "dust logged" : "keep all") + "^000000:";
+		.@menu$ += "Clicked loot - ^0000FF" + (LootClickKeep ? "keep all" : "filter it") + "^000000:";
 		.@q = select(.@menu$ + "^FF0000Everything^000000:Done") - 1;
 		if (.@q == .@kinds + 3)
 			close;

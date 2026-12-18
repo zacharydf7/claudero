@@ -13,10 +13,10 @@
 //============================================================
 
 // F_ConsignName <item>, <refine>, <identified>, <card 1>, <card 2>, <card 3>, <card 4>: the item's name for menus,
-// with its refine, slots and cards.
+// with its refine, slots and cards. Colons in names become dashes, since a menu splits its options on them.
 function	script	F_ConsignName	{
 	.@id = getarg(0);
-	.@name$ = (getarg(1) ? "+" + getarg(1) + " " : "") + getitemname(.@id);
+	.@name$ = (getarg(1) ? "+" + getarg(1) + " " : "") + replacestr(getitemname(.@id), ":", " -");
 	.@slots = getiteminfo(.@id, ITEMINFO_SLOT);
 	if (.@slots)
 		.@name$ += " [" + .@slots + "]";
@@ -27,7 +27,7 @@ function	script	F_ConsignName	{
 		return .@name$ + " (crafted)";
 	for (.@i = 3; .@i <= 6; .@i++)
 		if (getarg(.@i))
-			.@cards$[getarraysize(.@cards$)] = getitemname(getarg(.@i));
+			.@cards$[getarraysize(.@cards$)] = replacestr(getitemname(getarg(.@i)), ":", " -");
 	// Not with ?:, which would implode an empty array too.
 	if (getarraysize(.@cards$))
 		.@name$ += " with " + implode(.@cards$, ", ");
@@ -166,7 +166,7 @@ function	script	F_ConsignShop	{
 		mes .@seller$ + " has " + .@n + (.@n == 1 ? " thing" : " things") + " for sale.";
 		for (.@i = 0; .@i < .@n; .@i++) {
 			.@menu$[.@i] = callfunc("F_ConsignName", .@id[.@i], .@refine[.@i], .@identify[.@i], .@c0[.@i], .@c1[.@i],
-				.@c2[.@i], .@c3[.@i]) + ": " + callfunc("F_InsertComma", .@price[.@i]) + "z";
+				.@c2[.@i], .@c3[.@i]) + " - " + callfunc("F_InsertComma", .@price[.@i]) + "z";
 			if (.@left[.@i] > 1)
 				.@menu$[.@i] += " each, " + .@left[.@i] + " left";
 		}
@@ -405,7 +405,7 @@ function	script	F_ConsignMine	{
 		for (.@i = 0; .@i < .@n; .@i++) {
 			.@name$[.@i] = callfunc("F_ConsignName", .@id[.@i], .@refine[.@i], .@identify[.@i], .@c0[.@i], .@c1[.@i],
 				.@c2[.@i], .@c3[.@i]);
-			.@menu$[.@i] = .@name$[.@i] + (.@left[.@i] > 1 ? " x " + .@left[.@i] : "") + ": "
+			.@menu$[.@i] = .@name$[.@i] + (.@left[.@i] > 1 ? " x " + .@left[.@i] : "") + " - "
 				+ callfunc("F_InsertComma", .@price[.@i]) + "z" + (.@left[.@i] > 1 ? " each" : "") + ", "
 				+ (.@hours[.@i] >= 24 ? (.@hours[.@i] / 24) + "d" : (.@hours[.@i] < 1 ? "<1" : .@hours[.@i]) + "h")
 				+ " left";

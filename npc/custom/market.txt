@@ -92,11 +92,12 @@ function	script	F_MarketStacks	{
 	return;
 }
 
-// F_MarketName <item>, <card>: the item's name for a stall's list, with its slots and card.
+// F_MarketName <item>, <card>: the item's name for a stall's list, with its slots and card. Colons in names become
+// dashes, since a menu splits its options on them.
 function	script	F_MarketName	{
 	.@slots = getiteminfo(getarg(0), ITEMINFO_SLOT);
-	return getitemname(getarg(0)) + (.@slots ? " [" + .@slots + "]" : "")
-		+ (getarg(1) ? " with " + getitemname(getarg(1)) : "");
+	return replacestr(getitemname(getarg(0)), ":", " -") + (.@slots ? " [" + .@slots + "]" : "")
+		+ (getarg(1) ? " with " + replacestr(getitemname(getarg(1)), ":", " -") : "");
 }
 
 -	script	Market	-1,{
@@ -144,7 +145,7 @@ OnMarketCommand:
 	for (.@i = 0; .@i < .@n; .@i++) {
 		.@id = getd(.@p$ + "Item[" + .@i + "]");
 		.@left = getd(.@p$ + "Left[" + .@i + "]");
-		.@menu$[.@i] = callfunc("F_MarketName", .@id, getd(.@p$ + "Card[" + .@i + "]")) + ": "
+		.@menu$[.@i] = callfunc("F_MarketName", .@id, getd(.@p$ + "Card[" + .@i + "]")) + " - "
 			+ (.@left ? callfunc("F_InsertComma", getd(.@p$ + "Price[" + .@i + "]")) + "z" : "sold");
 		if (.@left > 1)
 			.@menu$[.@i] += " each, " + .@left + " left";
