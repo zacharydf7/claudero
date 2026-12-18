@@ -48,9 +48,9 @@ function	script	F_AdvDetails	{
 	if ($@AdvLow[.@v]) {
 		mes "Levels " + $@AdvLow[.@v] + " to " + $@AdvHigh[.@v] + ". " + callfunc("F_PowerLine", $@AdvLow[.@v],
 			$@AdvHigh[.@v]);
-		mes "At Paragon, once you can open Waystones, you can also run it Empowered at Waystone tiers 1 to 5.";
+		mes "At Ascendancy, once you can open Waystones, you can also run it Empowered at Waystone tiers 1 to 5.";
 	} else
-		mes "Paragon only: once you can open Waystones, you can run it at Waystone tiers 1 to 5. Each tier is as " +
+		mes "Ascendancy only: once you can open Waystones, you can run it at Waystone tiers 1 to 5. Each tier is as " +
 			"hard as a Waystone of the same tier.";
 	mes "^777777Length:^000000 " + $@AdvLength$[.@v] + ".";
 	mes "^777777Known for:^000000 " + $@AdvKnown$[.@v] + ".";

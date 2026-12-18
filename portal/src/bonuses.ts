@@ -7,8 +7,9 @@ import { nodeText, type ParagonData } from "./paragon.ts";
 /** deploy/bonuses/build.py writes it to bonuses.json from the scripts that grant the account's lasting bonuses. */
 export interface BonusData {
   /** Legacy (legacy.txt): the cycle's bonus at each level's last digit from 1 ("%s" is the stat levels 2 and 8
-   * raise, in `stats`' order), and the milestone at every tenth level up to 100. */
-  legacy: { slots: string[]; stats: string[]; milestones: string[] };
+   * raise, in `stats`' order), the milestone at every tenth level up to 100, the second cycle's bonus at each last
+   * digit from 0 for levels 101 to 300 ("%s" for levels 2 and 6), and its milestones at 150, 200, 250 and 300. */
+  legacy: { slots: string[]; stats: string[]; milestones: string[]; high: string[]; highMilestones: string[] };
   /** Class Mastery (mastery.txt), by #Mastery index: each line's name, what each of its first two ranks gives (%d is
    * the amount, `per` a rank) and its third rank's perk; `order` is the Keeper's order of the indexes. */
   mastery: { names: string[]; order: number[]; bonuses: string[]; per: number[]; perks: string[] };
@@ -119,7 +120,7 @@ export function bonusTotals(sources: BonusSource[]): BonusTotal[] {
 }
 
 /** The Legacy level past which no level gives a bonus (F_LegacyReward). */
-export const LEGACY_LAST = 200;
+export const LEGACY_LAST = 300;
 
 /** The Legacy XP from the level before to `level`: 500 * level^1.5 up to 100, and 500,000 after (F_LegacyNeed). */
 export function legacyNeed(level: number) {
@@ -129,11 +130,14 @@ export function legacyNeed(level: number) {
 
 /** The bonus Legacy level `level` gives, or "" for none (F_LegacyReward). */
 export function legacyReward(data: BonusData, level: number) {
-  const { slots, stats, milestones } = data.legacy;
+  const { slots, stats, milestones, high, highMilestones } = data.legacy;
   if (level > 100) {
-    const over = level - 100;
-    if (over > 100 || over % 10) return "";
-    return (over / 10) % 2 ? "EXP +1%" : "Item Find +1%";
+    if (level > LEGACY_LAST) return "";
+    if (level % 50 === 0) return highMilestones[level / 50 - 3];
+    const slot = level % 10;
+    if (slot !== 2 && slot !== 6) return high[slot];
+    // The stat a level raises follows the second cycle's stat levels before it.
+    return high[slot].replace("%s", stats[(Math.floor((level - 101) / 10) * 2 + (slot === 6 ? 1 : 0)) % 6]);
   }
   if (level % 10 === 0) return milestones[level / 10 - 1];
   const slot = level % 10;
@@ -160,19 +164,33 @@ export function legacyNext(data: BonusData, level: number) {
 export function legacyBonuses(data: BonusData, level: number) {
   if (level <= 0) return [];
   const lv = Math.min(level, 100);
+  const top = Math.min(level, LEGACY_LAST);
   // How many times the cycle has given the bonus of a level's last digit (F_LegacySlot).
   const n = (slot: number) => Math.floor(lv / 10) + (lv % 10 >= slot ? 1 : 0);
+  // How many times levels 101 to 300 have given the second cycle's bonus of a last digit, the milestones aside
+  // (F_LegacyHighSlot).
+  const over = Math.max(0, top - 100);
+  const m = (slot: number) => slot ? Math.floor(over / 10) + (over % 10 >= slot ? 1 : 0)
+    : Math.floor(over / 10) - Math.floor(over / 50);
   const points = n(2) + n(8);
-  const stats = data.legacy.stats.slice(0, Math.min(6, points))
-    .map((stat, i) => `${stat} +${Math.floor(points / 6) + (i < points % 6 ? 1 : 0)}`);
-  const texts = [`EXP +${n(1) + Math.min(5, Math.floor((level - lv + 10) / 20))}%`, ...stats, `Max HP +${n(3)}%`,
-    `Max SP +${n(6)}%`, `Item Find +${n(4) + (level >= 50 ? 5 : 0) + Math.min(5, Math.floor((level - lv) / 20))}%`,
-    `Damage against bosses +${n(5) + (lv >= 90 ? 5 : 0)}%`, `Movement speed +${Math.floor((n(7) + 1) / 2)}%`,
-    `HP and SP regen +${Math.floor(n(7) / 2) + (lv >= 60 ? 5 : 0)}%`, `Healing received from skills +${n(9)}%`];
-  // The milestones at 50 (Item Find), 60 (regen) and 90 (damage against bosses) are in the sums above.
-  const milestones = data.legacy.milestones.slice(0, Math.floor(lv / 10))
-    .filter((_, i) => i !== 4 && i !== 5 && i !== 8).flatMap((text) => text.split(" and "));
-  return [...texts.filter((text) => parseBonus(text)?.amount !== 0), ...milestones];
+  const twos = m(2) + m(6);
+  const stats = data.legacy.stats.slice(0, Math.min(6, points)).map((stat, i) => `${stat} +${
+    Math.floor(points / 6) + (i < points % 6 ? 1 : 0) + 2 * (Math.floor(twos / 6) + (i < twos % 6 ? 1 : 0))}`);
+  const texts = [`EXP +${n(1) + m(8)}%`, ...stats, `Max HP +${n(3) + m(1)}%`, `Max SP +${n(6) + m(5)}%`,
+    `Item Find +${n(4) + (level >= 50 ? 5 : 0) + m(4)}%`,
+    `Damage against bosses +${n(5) + (lv >= 90 ? 5 : 0) + (top >= 150 ? 3 : 0)}%`,
+    `Movement speed +${Math.floor((n(7) + 1) / 2)}%`, `HP and SP regen +${Math.floor(n(7) / 2) + (lv >= 60 ? 5 : 0)}%`,
+    `Healing received from skills +${n(9) + m(7)}%`,
+    `Damage against all monsters +${(lv >= 10 ? 2 : 0) + m(3) + (top >= 250 ? 3 : 0)}%`, `ATK +${m(9)}%`,
+    `MATK +${m(9) + (lv >= 70 ? 2 : 0)}%`, `Resistance to every element +${(lv >= 30 ? 3 : 0) + m(0)}%`,
+    `All stats +${(lv >= 100 ? 1 : 0) + (top >= 200 ? 2 : 0) + (top >= 300 ? 3 : 0)}`];
+  // The milestones at 10 (damage), 30 (resistance), 50 (Item Find), 60 (regen), 90 (damage against bosses) and 100
+  // (all stats), and those past 100, are in the sums above, save their titles and Critical; 70's MATK is too.
+  const milestones = data.legacy.milestones.slice(0, Math.floor(lv / 10)).filter((_, i) => [1, 3, 6, 7].includes(i))
+    .flatMap((text) => text.split(" and ")).filter((text) => !text.startsWith("MATK"));
+  const titles = [100, 200, 300].filter((at) => top >= at)
+    .map((at) => `the title ${["Legend", "Eternal", "Undying"][at / 100 - 1]}`);
+  return [...texts.filter((text) => parseBonus(text)?.amount !== 0), ...milestones, ...titles];
 }
 
 /** A Class Mastery line as the Mastery Keeper shows it: its rank (0 to 3), what its ranks give and its perk. */

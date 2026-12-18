@@ -3,8 +3,9 @@
 //= each class adds up (DESIGN.md, "Alts and account progression"). Each of the 18 job lines (Bard and Dancer apart,
 //= though they share a job line in the game) has three ranks, kept in the account variable #Mastery[<line>]: rank 1
 //= for reaching its second job (job level 50 for Gunslinger, Ninja and Super Novice), rank 2 for base level 99, and
-//= rank 3 for reaching Paragon (F_ParagonReady in paragon.txt) on a class of the line, such as its third class or a
-//= Rebellion for the Gunslinger line (#171). Ranks 1 and 2 each give the line's bonus, and rank 3 its perk.
+//= rank 3 for base level 150 at Paragon (F_ParagonReady in paragon.txt) on a class of the line, such as its third
+//= class or a Rebellion for the Gunslinger line (#184). Ranks 1 and 2 each give the line's bonus, and rank 3 its perk.
+//= A rank, once reached, stays.
 //=
 //= OnPCStatCalcEvent (src/map/status.cpp) adds the bonuses the way an item script does. It runs without an NPC, so it
 //= reads only #Mastery and its own .@ variables. The perks that act on a kill or a death are labels below. loot.txt
@@ -26,7 +27,7 @@ a1_camp,64,150,4	script	Mastery Keeper	4_M_SAGE_A,{
 	mes "[Mastery Keeper]";
 	mes "Every class you master leaves something with all of your characters,";
 	mes "the ones you have and the ones you'll make.";
-	mes "Reach a second job, then base level 99, then a third class,";
+	mes "Reach a second job, then base level 99, then base level 150 in a third class,";
 	mes "and the class's mastery ranks up.";
 	next;
 	while (true) {
@@ -69,7 +70,7 @@ OnInit:
 		"Ranged physical damage +%d%%", "After-cast delay -%d%%", "Healing received from skills +%d%%", "ASPD +%d%%",
 		"ATK +%d%%", "HP from healing items +%d%%", "Critical +%d", "Item Find +%d%%", "Physical damage against bosses +%d%%",
 		"Max SP +%d%%", "Critical damage +%d%%", "FLEE +%d", "All stats +%d", "SP cost of skills -%d%%";
-	setarray .Per, 3, 3, 3, 3, 3, 3, 5, 3, 3, 5, 3, 5, 3, 3, 5, 5, 2, 3;
+	setarray .Per, 3, 3, 3, 3, 3, 3, 5, 3, 3, 5, 8, 5, 3, 3, 5, 15, 5, 3;
 	setarray .Perk$, "movement speed +10%", "can't be knocked back", "the Energy Coat skill",
 		"normal attacks have a 2% chance each to cast Fire, Cold and Lightning Bolt Lv 3",
 		"the Improve Concentration skill at Lv 5",
@@ -82,12 +83,14 @@ OnInit:
 		"the Cicada Skin Shed skill at Lv 5", "experience from monsters +10%",
 		"kills have a 10% chance to give FLEE +20 and ASPD +10% for 10 seconds";
 	for (.@i = 0; .@i < 14; .@i++)
-		.Earn$[.@i] = "a character of this class, at base level 99, and in its third class";
-	.Earn$[12] = "a character of this class, at base level 99, and as a Star Emperor";
-	.Earn$[13] = "a character of this class, at base level 99, and as a Soul Reaper";
-	.Earn$[14] = "a character of this class at job level 50, at base level 99, and as a Rebellion";
-	.Earn$[15] = "a character of this class at job level 50, at base level 99, and as a Kagerou or Oboro";
-	.Earn$[16] = "a character of this class at job level 50, at base level 99, and as an Expanded Super Novice";
+		.Earn$[.@i] = "a character of this class, at base level 99, and at base level 150 in its third class";
+	.Earn$[12] = "a character of this class, at base level 99, and as a Star Emperor at base level 150";
+	.Earn$[13] = "a character of this class, at base level 99, and as a Soul Reaper at base level 150";
+	.Earn$[14] = "a character of this class at job level 50, at base level 99, and as a Rebellion at base level 150";
+	.Earn$[15] = "a character of this class at job level 50, at base level 99, and as a Kagerou or Oboro at base "
+		+ "level 150";
+	.Earn$[16] = "a character of this class at job level 50, at base level 99, and as an Expanded Super Novice at "
+		+ "base level 150";
 	.Earn$[17] = .Earn$[0];
 	// Each job line's class; Bard's is the Dancer's too, and S_Check tells them apart.
 	setarray .Class, EAJ_KNIGHT, EAJ_CRUSADER, EAJ_WIZARD, EAJ_SAGE, EAJ_HUNTER, EAJ_BARDDANCER, EAJ_PRIEST, EAJ_MONK,
@@ -120,7 +123,7 @@ S_Check:
 			.@line = .@i;
 	if (.@line < 0)
 		return;
-	if (callfunc("F_ParagonReady"))
+	if (BaseLevel >= 150 && callfunc("F_ParagonReady"))
 		.@rank = 3;
 	else if (BaseLevel >= 99)
 		.@rank = 2;
@@ -203,7 +206,7 @@ OnPCStatCalcEvent:
 		}
 	}
 	if (#Mastery[10]) {	// Assassin
-		bonus bCritical, 3 * cap_value(#Mastery[10], 0, 2);
+		bonus bCritical, 8 * cap_value(#Mastery[10], 0, 2);
 		if (#Mastery[10] >= 3)
 			callsub S_Grant, "AS_CLOAKING", 10, 3, .@line == EAJ_ASSASSIN;
 	}
@@ -222,12 +225,12 @@ OnPCStatCalcEvent:
 	if (#Mastery[14])	// Gunslinger; the perk is on kill
 		bonus bCritAtkRate, 5 * cap_value(#Mastery[14], 0, 2);
 	if (#Mastery[15]) {	// Ninja
-		bonus bFlee, 5 * cap_value(#Mastery[15], 0, 2);
+		bonus bFlee, 15 * cap_value(#Mastery[15], 0, 2);
 		if (#Mastery[15] >= 3)
 			callsub S_Grant, "NJ_UTSUSEMI", 5, 4, .@line == EAJ_NINJA || .@line == EAJ_KAGEROUOBORO;
 	}
 	if (#Mastery[16]) {	// Super Novice
-		bonus bAllStats, 2 * cap_value(#Mastery[16], 0, 2);
+		bonus bAllStats, 5 * cap_value(#Mastery[16], 0, 2);
 		if (#Mastery[16] >= 3)
 			bonus2 bExpAddRace, RC_All, 10;
 	}

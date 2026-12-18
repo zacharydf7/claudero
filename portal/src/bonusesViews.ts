@@ -10,7 +10,7 @@ import {
   bestiaryTier, devotedCounts, mapStars, streakBonus, streakLeft, type JournalData, type JournalRecord,
 } from "./journal.ts";
 import { JOURNAL_STYLE, meter, REGION_NAMES } from "./journalViews.ts";
-import type { ParagonData } from "./paragon.ts";
+import { type ParagonData, topLevel } from "./paragon.ts";
 import type { AccountCharacter, HallRecord, OwnParagonCharacter, Streak } from "./store.ts";
 import { count, REACHING_PARAGON } from "./views.ts";
 
@@ -75,7 +75,7 @@ function sources(data: BonusData, paragon: ParagonData, hall: HallData, view: Bo
   if (view.character && view.paragon) {
     found.push({ name: `${view.character.name}'s Honors`,
       texts: data.honors.filter((honor) => view.honors[honor.id]).map((honor) => honor.bonus) });
-    found.push({ name: `${view.character.name}'s Paragon board`, texts: paragonBonuses(paragon, view.paragon.ranks) });
+    found.push({ name: `${view.character.name}'s Ascendancy board`, texts: paragonBonuses(paragon, view.paragon.ranks) });
   }
   return found;
 }
@@ -135,7 +135,7 @@ function honorsCard(data: BonusData, view: BonusesView) {
   const ready = name ? `, and ${name} ${view.paragon ? "is" : "isn't yet"}` : "";
   return html`<section class="card"><h3>Honors</h3>
     <div><strong>${earned} of ${data.honors.length}</strong> earned</div>
-    <p class="muted">Honors work only on characters at Paragon${ready}.</p>
+    <p class="muted">Honors work only on characters at Ascendancy${ready}.</p>
     <ul>${data.honors.map((honor) => html`<li${view.honors[honor.id] ? "" : raw(' class="left"')}><strong>${honor.name}
       </strong>: ${honor.bonus}${view.honors[honor.id] ? "" : `. ${honor.how}.`}</li>`)}</ul>
   </section>`;
@@ -145,20 +145,20 @@ function honorsCard(data: BonusData, view: BonusesView) {
 function paragonCard(paragon: ParagonData, view: BonusesView) {
   const name = view.character?.name ?? "";
   if (!view.paragon) {
-    return html`<section class="card"><h3>Paragon board</h3>
-      <p class="muted">${name ? `${name} isn't at Paragon yet.` : "Make a character to see its Paragon board."}
+    return html`<section class="card"><h3>Ascendancy board</h3>
+      <p class="muted">${name ? `${name} isn't at Ascendancy yet.` : "Make a character to see its Ascendancy board."}
         ${REACHING_PARAGON}</p></section>`;
   }
   const level = view.paragon.level;
   const spent = view.paragon.ranks.reduce((sum, rank) => sum + rank, 0);
   const most = paragon.nodes.reduce((sum, node) => sum + node.max, 0);
   const bonuses = paragonBonuses(paragon, view.paragon.ranks);
-  return html`<section class="card"><h3>Paragon board</h3>
-    <div><strong>${name}: Paragon level ${level}</strong> of ${paragon.cap}</div>
+  return html`<section class="card"><h3>Ascendancy board</h3>
+    <div><strong>${name}: Ascendancy level ${level}</strong> of ${topLevel(paragon, view.paragon.classId)}</div>
     ${meter(spent, most, `${spent} of ${most} points spent`)}
     <div class="muted">${spent} of ${most} points spent, ${Math.max(0, level - spent)} to spend.</div>
     ${bonuses.length ? html`<ul>${bonuses.map((text) => html`<li>${text}</li>`)}</ul>` : ""}
-    <p><a href="/paragon">Spend points on the Paragon page</a></p>
+    <p><a href="/ascendancy">Spend points on the Ascendancy page</a></p>
   </section>`;
 }
 
@@ -373,8 +373,8 @@ export function bonusesPage(data: BonusData, paragon: ParagonData, hall: HallDat
   view: BonusesView) {
   return html`<style>${raw(JOURNAL_STYLE)}${raw(STYLE)}</style>
     <section class="card">
-      <p>Most of these bonuses are for the whole account. Quest rewards, full training and the Paragon board are
-        each character's own, and Honors, though the account earns them, work only on characters at Paragon.
+      <p>Most of these bonuses are for the whole account. Quest rewards, full training and the Ascendancy board are
+        each character's own, and Honors, though the account earns them, work only on characters at Ascendancy.
         ${view.characters.length > 1 ? "Pick a character to see its own." : ""}</p>
       ${view.characters.length ? html`<nav class="journal-filters" aria-label="Character">${view.characters.map((ch) =>
         html`<a href="/bonuses?char=${ch.charId}"${ch.charId === view.character?.charId

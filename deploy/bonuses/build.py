@@ -125,7 +125,8 @@ def render():
     set_first = numbers(collections, '$@CollSetFirst')
     data = {
         'legacy': {'slots': texts(legacy, '$@LegacySlot$'), 'stats': texts(legacy, '$@LegacyStat$'),
-                   'milestones': texts(legacy, '$@LegacyMilestone$')},
+                   'milestones': texts(legacy, '$@LegacyMilestone$'), 'high': texts(legacy, '$@LegacyHigh$'),
+                   'highMilestones': texts(legacy, '$@LegacyHighMilestone$')},
         # The script's bonuses are sprintf formats: %d is the amount and %% a percent sign.
         'mastery': {'names': texts(mastery, '.Name$'), 'order': numbers(mastery, '.Order'),
                     'bonuses': [text.replace('%%', '%') for text in texts(mastery, '.Bonus$')],

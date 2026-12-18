@@ -5,7 +5,7 @@ export type Guide = { slug: string; title: string; summary: string; html: string
 
 /** The guides in the order the Guide page lists them, by file name without .md. */
 export const GUIDE_ORDER = ["getting-started", "commands", "camp", "loot", "masterworks", "stars", "crafting", "hatter",
-  "marks", "album", "legacy", "mastery", "lasting", "armory", "paragon", "guild-hall", "expeditions", "ventures",
+  "marks", "album", "legacy", "mastery", "lasting", "armory", "ascendancy", "guild-hall", "expeditions", "ventures",
   "waystones", "rifts", "christmas"];
 
 export function loadGuides(): Guide[] {

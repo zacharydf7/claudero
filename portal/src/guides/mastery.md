@@ -10,9 +10,9 @@ Each of the 18 classes below has three mastery ranks. Bard and Dancer count as t
 - **Rank 1:** reach the class as your second job. Gunslingers, Ninjas and Super Novices, which have no second job,
   reach rank 1 at job level 50 instead.
 - **Rank 2:** reach base level 99 as the class.
-- **Rank 3:** reach its third class. For a Star Gladiator that's the Star Emperor, for a Soul Linker the Soul
-  Reaper, for a Gunslinger the Rebellion, for a Ninja the Kagerou or Oboro, and for a Super Novice the Expanded Super
-  Novice.
+- **Rank 3:** reach base level 150 in its third class. For a Star Gladiator that's the Star Emperor, for a Soul
+  Linker the Soul Reaper, for a Gunslinger the Rebellion, for a Ninja the Kagerou or Oboro, and for a Super Novice the
+  Expanded Super Novice. A rank 3 reached before December 18, 2026 stays.
 
 Ranks 1 and 2 each give the class's bonus, so it doubles at rank 2. Rank 3 adds the class's perk. Rank 2 also pays
 5,000 Legacy XP and rank 3 another 3,000 (see the [Legacy guide](/guide/legacy)).
@@ -41,15 +41,15 @@ in each act's camp shows your ranks and what each class gives.
 - **Blacksmith:** ATK +3% at each of ranks 1 and 2. Rank 3: attacks ignore size penalties.
 - **Alchemist:** HP from healing items +5% at each of ranks 1 and 2. Rank 3: the Discount and Overcharge skills at Lv
   10.
-- **Assassin:** Critical +3 at each of ranks 1 and 2. Rank 3: the Cloaking skill at Lv 10.
+- **Assassin:** Critical +8 at each of ranks 1 and 2. Rank 3: the Cloaking skill at Lv 10.
 - **Rogue:** Item Find +5% at each of ranks 1 and 2. Rank 3: the Gank and Steal skills at Lv 10.
 - **Star Gladiator:** Physical damage against bosses +3% at each of ranks 1 and 2. Rank 3: the Leap skill at Lv 5.
 - **Soul Linker:** Max SP +3% at each of ranks 1 and 2. Rank 3: once every 10 minutes, rise again where you fell with
   half your HP and SP.
 - **Gunslinger:** Critical damage +5% at each of ranks 1 and 2. Rank 3: kills have a 10% chance to give Critical +20 and
   critical damage +20% for 8 seconds.
-- **Ninja:** FLEE +5 at each of ranks 1 and 2. Rank 3: the Cicada Skin Shed skill at Lv 5.
-- **Super Novice:** All stats +2 at each of ranks 1 and 2. Rank 3: experience from monsters +10%.
+- **Ninja:** FLEE +15 at each of ranks 1 and 2. Rank 3: the Cicada Skin Shed skill at Lv 5.
+- **Super Novice:** All stats +5 at each of ranks 1 and 2. Rank 3: experience from monsters +10%.
 
 Once you're signed in, the site's [Bonuses](/bonuses) page lists the mastery bonuses your account has, along with
 everything else that adds to your characters.

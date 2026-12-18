@@ -1270,9 +1270,9 @@ test("records_ShouldListParagonLevelsAndWaystoneClears_WhenGivenRecords", async 
     { name: "Lucky", classId: 4010, bestTier: 5, guardianKills: 1 }];
   const body = await (await get("/records", await signIn())).text();
   assert.match(body, /1\. <img class="class-icon" src="\/img\/class\/4008\.png"[^>]*><strong>Top&lt;Dog&gt;<\/strong>/);
-  assert.match(body, /1\. <img[^>]*><strong>Top&lt;Dog&gt;<\/strong>[\s\S]*?Lord Knight, Paragon level 30, power 2400/);
-  assert.match(body, /2\. <img[^>]*><strong>Middle<\/strong>[\s\S]*?Sniper, Paragon level 16<\/span>/);
-  assert.match(body, /3\. <img[^>]*><strong>Second<\/strong>[\s\S]*?High Wizard, Paragon level 12<\/span>/);
+  assert.match(body, /1\. <img[^>]*><strong>Top&lt;Dog&gt;<\/strong>[\s\S]*?Lord Knight, Ascendancy level 30, power 2400/);
+  assert.match(body, /2\. <img[^>]*><strong>Middle<\/strong>[\s\S]*?Sniper, Ascendancy level 16<\/span>/);
+  assert.match(body, /3\. <img[^>]*><strong>Second<\/strong>[\s\S]*?High Wizard, Ascendancy level 12<\/span>/);
   assert.doesNotMatch(body, /Newcomer/);
   assert.match(body, /1\. <img[^>]*><strong>Slayer<\/strong>[\s\S]*best clear Tier 5, Nightmare guardian slain 3 times/);
   assert.match(body, /2\. <img[^>]*><strong>Lucky<\/strong>[\s\S]*best clear Tier 5, Nightmare guardian slain once/);
@@ -1325,14 +1325,21 @@ test("community_ShouldFeatureTheNextEvent_WhenNoneIsRunning", async () => {
     /<h2>Christmas<\/h2>\s*<p><span class="pill muted">Coming up<\/span>\s*<span class="muted">Starts Dec 1,/);
   assert.match(body, /Nothing recorded yet\./);
   assert.match(body, /Nothing on the board yet\./);
-  assert.match(body, /No one has a Paragon level yet\./);
+  assert.match(body, /No one has an Ascendancy level yet\./);
   assert.match(body, /No one has cleared a Waystone yet\./);
+});
+
+test("paragon_ShouldSendOldLinksToAscendancy_WhenGivenTheOldPaths", async () => {
+  const { get, signIn } = setup();
+  const cookie = await signIn();
+  assert.equal((await get("/paragon", cookie)).headers.get("location"), "/ascendancy");
+  assert.equal((await get("/guide/paragon")).headers.get("location"), "/guide/ascendancy");
 });
 
 test("records_ShouldSayNoOneHasThemYet_WhenGivenNoRecords", async () => {
   const { get, signIn } = setup();
   const body = await (await get("/records", await signIn())).text();
-  assert.match(body, /No one has a Paragon level yet\./);
+  assert.match(body, /No one has an Ascendancy level yet\./);
   assert.match(body, /No one has cleared a Waystone yet\./);
 });
 
@@ -1347,11 +1354,11 @@ test("paragon_ShouldShowYourCharactersLevelsAndBoard_WhenSignedIn", async () => 
     atParagon({ accountId: you + 1, name: "Theirs", classId: 4010, level: 9, power: null,
       ranks: [] }),
   ];
-  const body = await (await get("/paragon", await signIn())).text();
-  assert.match(body, /<div class="page-head paragon">[^]*?<h1>Paragon Board<\/h1>/);
+  const body = await (await get("/ascendancy", await signIn())).text();
+  assert.match(body, /<div class="page-head paragon">[^]*?<h1>Ascendancy Board<\/h1>/);
   assert.equal(body.match(/class="page-head/g)?.length, 1);
-  assert.match(body, /Mine<\/h2>\s*<span class="facts">Lord Knight, Paragon level 3 of 50, power 2100</);
-  assert.match(body, /The next Paragon level comes at base level 107\./);
+  assert.match(body, /Mine<\/h2>\s*<span class="facts">Lord Knight, Ascendancy level 3 of 50, power 2100</);
+  assert.match(body, /The next Ascendancy level comes at base level 107\./);
   assert.match(body,
     /<strong class="free">1<\/strong> <span class="free-word">point<\/span> to\s+spend, <span class="spent">2<\/span> of 3/);
   assert.match(body, /Might\s*<small class="path-points">\(2 points\)<\/small>/);
@@ -1360,9 +1367,9 @@ test("paragon_ShouldShowYourCharactersLevelsAndBoard_WhenSignedIn", async () => 
   assert.match(body,
     /<div class="node-label">Damage against every size \+1% per point<\/div>\s*<div class="node-count">0 \/ 2<\/div>/);
   // One free point: a +1 button on each node with room, none on the full STR node, and the +N buttons hidden.
-  assert.equal(body.match(/action="\/paragon\/7\/spend">/g)?.length, 4);
-  assert.doesNotMatch(body, /paragon\/7\/spend">\s*<input type="hidden" name="node" value="0"/);
-  assert.match(body, /At the highest Paragon level\./);
+  assert.equal(body.match(/action="\/ascendancy\/7\/spend">/g)?.length, 4);
+  assert.doesNotMatch(body, /ascendancy\/7\/spend">\s*<input type="hidden" name="node" value="0"/);
+  assert.match(body, /At the highest Ascendancy level\./);
   assert.doesNotMatch(body, /Theirs/);
 });
 
@@ -1374,11 +1381,11 @@ test("paragon_ShouldShowWhereTheNextLevelComes_WhenGivenLowLevels", async () => 
     atParagon({ accountId: you, name: "Quester", classId: 4010, level: 2, power: null,
       ranks: [], charId: 8 }),
   ];
-  const body = await (await get("/paragon", await signIn())).text();
-  assert.match(body, /Fresh<\/h2>\s*<span class="facts">Lord Knight, Paragon level 0 of 50</);
-  assert.match(body, /The next Paragon level comes at base level 101\./);
-  assert.match(body, /High Wizard, Paragon level 2 of 50</);
-  assert.match(body, /The next Paragon level comes at base level 105\./);
+  const body = await (await get("/ascendancy", await signIn())).text();
+  assert.match(body, /Fresh<\/h2>\s*<span class="facts">Lord Knight, Ascendancy level 0 of 50</);
+  assert.match(body, /The next Ascendancy level comes at base level 101\./);
+  assert.match(body, /High Wizard, Ascendancy level 2 of 50</);
+  assert.match(body, /The next Ascendancy level comes at base level 105\./);
   assert.match(body,
     /<strong class="free">2<\/strong> <span class="free-word">points<\/span> to\s+spend, <span class="spent">0<\/span> of 2/);
   assert.match(body,
@@ -1393,23 +1400,23 @@ test("paragonSpend_ShouldQueueRequestAndReloadUntilApplied_WhenGivenOwnOnlineCha
     power: null, ranks: [], charId: 7, online: true })];
   const cookie = await signIn();
 
-  const response = await post("/paragon/7/spend", { node: "1", points: "2" }, cookie);
+  const response = await post("/ascendancy/7/spend", { node: "1", points: "2" }, cookie);
   assert.equal(response.status, 302);
-  assert.equal(response.headers.get("location"), "/paragon#c7");
+  assert.equal(response.headers.get("location"), "/ascendancy#c7");
   assert.deepEqual(store.requests.map((r) => [r.accountId, r.charId, r.kind, r.arg]),
     [[you, 7, "ParagonSpend", "1,2"]]);
-  const waiting = await (await get("/paragon", cookie)).text();
+  const waiting = await (await get("/ascendancy", cookie)).text();
   assert.match(waiting, /<noscript><meta http-equiv="refresh" content="3"><\/noscript>/);
   assert.match(waiting, /data-waiting="1"/);
   assert.match(waiting, /Sent: the game applies it in a few seconds\./);
 
   // The page reloads a few seconds more while the game saves the character, then stops.
   Object.assign(store.requests[0], { state: "done", message: "Spent 2 points: ATK +2.", doneAt: new Date() });
-  const applied = await (await get("/paragon", cookie)).text();
+  const applied = await (await get("/ascendancy", cookie)).text();
   assert.match(applied, /<li class="notice" data-id="1">Spent 2 points: ATK \+2\./);
   assert.match(applied, /<meta http-equiv="refresh" content="3">/);
   store.requests[0].doneAt = new Date(Date.now() - 10_000);
-  assert.doesNotMatch(await (await get("/paragon", cookie)).text(), /http-equiv="refresh"/);
+  assert.doesNotMatch(await (await get("/ascendancy", cookie)).text(), /http-equiv="refresh"/);
 });
 
 test("paragonCard_ShouldSayWhetherTheGameIsStillApplyingAChange_WhenGivenOwnCharacter", async () => {
@@ -1422,9 +1429,9 @@ test("paragonCard_ShouldSayWhetherTheGameIsStillApplyingAChange_WhenGivenOwnChar
       ranks: [], charId: 9, online: true }),
   ];
   const cookie = await signIn();
-  await post("/paragon/7/spend", { node: "1", points: "2" }, cookie);
+  await post("/ascendancy/7/spend", { node: "1", points: "2" }, cookie);
 
-  const waiting = await get("/paragon/7/card", cookie);
+  const waiting = await get("/ascendancy/7/card", cookie);
   assert.equal(waiting.status, 200);
   const card = await waiting.text();
   assert.match(card, /^<section class="pchar" id="c7"[^>]*data-waiting="1"/);
@@ -1433,10 +1440,10 @@ test("paragonCard_ShouldSayWhetherTheGameIsStillApplyingAChange_WhenGivenOwnChar
 
   Object.assign(store.requests[0], { state: "done", message: "Spent 2 points: ATK +2.",
     doneAt: new Date(Date.now() - 10_000) });
-  const saved = await (await get("/paragon/7/card", cookie)).text();
+  const saved = await (await get("/ascendancy/7/card", cookie)).text();
   assert.match(saved, /data-waiting="0"/);
   assert.match(saved, /<li class="notice" data-id="1">Spent 2 points: ATK \+2\./);
-  assert.equal((await get("/paragon/9/card", cookie)).status, 404);
+  assert.equal((await get("/ascendancy/9/card", cookie)).status, 404);
 });
 
 test("paragonSpend_ShouldAnswerWithoutAPage_WhenSentByThePageScript", async () => {
@@ -1444,7 +1451,7 @@ test("paragonSpend_ShouldAnswerWithoutAPage_WhenSentByThePageScript", async () =
   store.paragon = [atParagon({ accountId: store.accounts[0].accountId, name: "Eager", classId: 4008, level: 30,
     power: null, ranks: [], charId: 7 })];
   const cookie = await signIn();
-  const send = (form: Record<string, string>) => post("/paragon/7/spend", form, cookie, undefined, { "X-Fetch": "1" });
+  const send = (form: Record<string, string>) => post("/ascendancy/7/spend", form, cookie, undefined, { "X-Fetch": "1" });
 
   const sent = await send({ node: "1", points: "1" });
   assert.equal(sent.status, 204);
@@ -1465,8 +1472,8 @@ test("paragonSpend_ShouldShowTheWaitingPointsAsSpentWithoutReloading_WhenGivenOf
   store.paragon = [atParagon({ accountId: store.accounts[0].accountId, name: "Resting", classId: 4008, level: 3,
     power: null, ranks: [], charId: 7 })];
   const cookie = await signIn();
-  await post("/paragon/7/spend", { node: "1", points: "2" }, cookie);
-  const body = await (await get("/paragon", cookie)).text();
+  await post("/ascendancy/7/spend", { node: "1", points: "2" }, cookie);
+  const body = await (await get("/ascendancy", cookie)).text();
   assert.match(body,
     /<strong class="free">1<\/strong> <span class="free-word">point<\/span> to\s+spend, <span class="spent">2<\/span> of 3/);
   assert.match(body, /<div class="node taken queued"[^>]*data-points="2">[^]*?<div class="node-queued">2 of them/);
@@ -1485,7 +1492,7 @@ test("paragonCard_ShouldWorkOutTheBoardAsTheGameWill_WhenGivenAWaitingResetAndMo
   await store.addWebRequest(you, 7, "ParagonSpend", "3,5");
   await store.addWebRequest(you, 7, "ParagonReset", "0");
   await store.addWebRequest(you, 7, "ParagonSpend", "2,5");
-  const body = await (await get("/paragon", await signIn())).text();
+  const body = await (await get("/ascendancy", await signIn())).text();
   assert.match(body, /<span class="spent">2<\/span> of 3/);
   assert.equal(body.match(/data-points="0"/g)?.length, 4);
   assert.match(body, /<div class="node taken full queued"[^>]*data-points="2">/);
@@ -1511,19 +1518,19 @@ test("paragonCancel_ShouldTakeBackOnlyWaitingRequests_WhenGivenOwnOfflineCharact
   const cookie = await signIn();
   const ids = () => store.requests.map((r) => r.id);
 
-  const one = await post("/paragon/7/cancel", { request: "2" }, cookie);
+  const one = await post("/ascendancy/7/cancel", { request: "2" }, cookie);
   assert.equal(one.status, 302);
-  assert.equal(one.headers.get("location"), "/paragon#c7");
+  assert.equal(one.headers.get("location"), "/ascendancy#c7");
   assert.deepEqual(ids(), [1, 3, 4]);
-  assert.equal((await post("/paragon/7/cancel", {}, cookie, undefined, { "X-Fetch": "1" })).status, 204);
+  assert.equal((await post("/ascendancy/7/cancel", {}, cookie, undefined, { "X-Fetch": "1" })).status, 204);
   assert.deepEqual(ids(), [1, 4]);
-  const online = await post("/paragon/8/cancel", {}, cookie, undefined, { "X-Fetch": "1" });
+  const online = await post("/ascendancy/8/cancel", {}, cookie, undefined, { "X-Fetch": "1" });
   assert.equal(online.status, 400);
   assert.equal(await online.text(),
     "Busy is online now, so the game is already applying these changes and they can't be taken back.");
-  assert.equal((await post("/paragon/9/cancel", {}, cookie)).status, 404);
+  assert.equal((await post("/ascendancy/9/cancel", {}, cookie)).status, 404);
   for (const request of ["1", "2", "abc", ""]) {
-    const gone = await post("/paragon/7/cancel", { request }, cookie, undefined, { "X-Fetch": "1" });
+    const gone = await post("/ascendancy/7/cancel", { request }, cookie, undefined, { "X-Fetch": "1" });
     assert.equal(gone.status, 400);
     assert.equal(await gone.text(), "That change isn't waiting anymore. Reload the page to see where it stands.");
   }
@@ -1537,8 +1544,8 @@ test("paragon_ShouldLeaveTheCharactersShardTradesAlone_WhenGivenAWaitingTrade", 
     power: null, ranks: [], charId: 7 })];
   await store.addWebRequest(you, 7, "ShardBuy", "909,3");
   const cookie = await signIn();
-  assert.equal((await get("/paragon", cookie)).status, 200);
-  await post("/paragon/7/cancel", {}, cookie);
+  assert.equal((await get("/ascendancy", cookie)).status, 200);
+  await post("/ascendancy/7/cancel", {}, cookie);
   assert.equal(store.requests.length, 1);
 });
 
@@ -1552,10 +1559,10 @@ test("paragonSpend_ShouldRefuse_WhenGivenAnotherAccountsCharacterOrNoNode", asyn
       ranks: [], charId: 9 }),
   ];
   const cookie = await signIn();
-  assert.equal((await post("/paragon/9/spend", { node: "1", points: "1" }, cookie)).status, 404);
+  assert.equal((await post("/ascendancy/9/spend", { node: "1", points: "1" }, cookie)).status, 404);
   for (const form of [{ node: "5", points: "1" }, { node: "1", points: "0" }, { node: "1", points: "21" },
     { node: "-1", points: "1" }, { node: "one", points: "1" }]) {
-    const response = await post("/paragon/7/spend", form, cookie);
+    const response = await post("/ascendancy/7/spend", form, cookie);
     assert.equal(response.status, 400);
     assert.match(await response.text(), /That isn&#39;t a node on the board\./);
   }
@@ -1568,9 +1575,9 @@ test("paragonSpend_ShouldRefuse_WhenTheMostRequestsAreWaiting", async () => {
     power: null, ranks: [], charId: 7 })];
   const cookie = await signIn();
   for (let i = 0; i < 20; i++) {
-    assert.equal((await post("/paragon/7/spend", { node: "1", points: "1" }, cookie)).status, 302);
+    assert.equal((await post("/ascendancy/7/spend", { node: "1", points: "1" }, cookie)).status, 302);
   }
-  const response = await post("/paragon/7/spend", { node: "1", points: "1" }, cookie);
+  const response = await post("/ascendancy/7/spend", { node: "1", points: "1" }, cookie);
   assert.equal(response.status, 400);
   assert.match(await response.text(), /Eager has 20 changes waiting for the game\. Take some back, or try again/);
   assert.equal(store.requests.length, 20);
@@ -1588,12 +1595,12 @@ test("paragonReset_ShouldShowTheCostAndSendIt_WhenFeesAreOn", async () => {
   ];
   store.marks.set(you, 60);
   const cookie = await signIn();
-  const body = await (await get("/paragon", cookie)).text();
+  const body = await (await get("/ascendancy", cookie)).text();
   assert.match(body, /Resetting gives back every point for 75 Marks\. You have 60\./);
   assert.match(body, /name="cost" value="75">\s*<button type="submit" disabled>Reset Paying's points/);
   assert.match(body, /It&#39;s free 2 more\s+times, then it costs Marks\./);
 
-  assert.equal((await post("/paragon/8/reset", { cost: "0" }, cookie)).status, 302);
+  assert.equal((await post("/ascendancy/8/reset", { cost: "0" }, cookie)).status, 302);
   assert.deepEqual(store.requests.map((r) => [r.charId, r.kind, r.arg]), [[8, "ParagonReset", "0"]]);
 });
 
@@ -1610,19 +1617,19 @@ test("paragonReset_ShouldBeFreeAndSendIt_WhenFeesAreOff", async () => {
   ];
   store.marks.set(you, 60);
   const cookie = await signIn();
-  const body = await (await get("/paragon", cookie)).text();
+  const body = await (await get("/ascendancy", cookie)).text();
   assert.equal(body.match(/Resetting gives back every point\. It&#39;s free\./g)?.length, 2);
   assert.match(body, /name="cost" value="0">\s*<button type="submit">Reset Paying's points/);
   assert.doesNotMatch(body, /Marks\. You have|then it costs Marks/);
 
-  assert.equal((await post("/paragon/8/reset", { cost: "0" }, cookie)).status, 302);
+  assert.equal((await post("/ascendancy/8/reset", { cost: "0" }, cookie)).status, 302);
   assert.deepEqual(store.requests.map((r) => [r.charId, r.kind, r.arg]), [[8, "ParagonReset", "0"]]);
 });
 
 test("paragon_ShouldSayNoneYet_WhenGivenNoParagonCharacters", async () => {
   const { get, signIn } = setup();
-  const body = await (await get("/paragon", await signIn())).text();
-  assert.match(body, /None of your characters has reached Paragon yet\./);
+  const body = await (await get("/ascendancy", await signIn())).text();
+  assert.match(body, /None of your characters has reached Ascendancy yet\./);
 });
 
 // Suyin is in Act 1 (on a1_rift3), so the page opens there. Kills count from the quest log, and items from Suyin's
@@ -1719,7 +1726,7 @@ test("acts_ShouldRedirectToLogin_WhenNotSignedIn", async () => {
 
 test("recordsAndParagon_ShouldRedirectToLogin_WhenNotSignedIn", async () => {
   const { get } = setup();
-  for (const path of ["/records", "/paragon"]) {
+  for (const path of ["/records", "/ascendancy"]) {
     const response = await get(path);
     assert.equal(response.status, 302);
     assert.equal(response.headers.get("location"), "/login");
@@ -2998,7 +3005,7 @@ test("bonuses_ShouldTotalEachSourceAndAddThePickedCharactersOwn_WhenSignedIn", a
   store.halls.set(you, { levels: [1, 0, 0, 0, 0], supplies: [0, 0, 0, 0, 0] });
   const mine = await (await get("/bonuses", cookie)).text();
   assert.match(mine, new RegExp("STR \\+11</strong></td>\\s*<td>Legacy \\+1, Guild Hall \\+1, Collections \\+1, "
-    + "Suyin&#39;s full training \\+7, Suyin&#39;s Paragon board \\+1<"));
+    + "Suyin&#39;s full training \\+7, Suyin&#39;s Ascendancy board \\+1<"));
   assert.match(mine, /Damage against bosses \+6%<\/strong><\/td>\s*<td>Legacy \+1%, Suyin&#39;s Honors \+5%</);
   assert.match(mine, new RegExp("Max HP \\+14%</strong></td>\\s*<td>Legacy \\+1%, Class Mastery \\+6%, "
     + "Card album \\+1%, Suyin&#39;s quests \\+3%, Suyin&#39;s full training \\+3%<"));
@@ -3010,7 +3017,7 @@ test("bonuses_ShouldTotalEachSourceAndAddThePickedCharactersOwn_WhenSignedIn", a
   assert.match(mine, /<strong>Level 12<\/strong>/);
   const bo = await (await get("/bonuses?char=150001", cookie)).text();
   assert.match(bo, /Damage against bosses \+1%<\/strong><\/td>\s*<td>Legacy \+1%</);
-  assert.match(bo, /Bo isn&#39;t at Paragon yet/);
+  assert.match(bo, /Bo isn&#39;t at Ascendancy yet/);
   assert.match(bo, /Bo hasn&#39;t left a first class fully trained/);
 });
 

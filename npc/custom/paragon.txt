@@ -1,5 +1,6 @@
 //===== Paragon ==============================================
 //= Power past base level 99 (ENDGAME.md, section 4): Paragon levels, each worth one point on a board of five paths.
+//= Players see it as Ascendancy since #184; the names in the scripts stay Paragon.
 //= A character reaches Paragon at base level 99 on a class that levels past 99 (F_ParagonReady): a third or fourth
 //= class, or a Kagerou, Oboro, Rebellion or Summoner. It gains a Paragon level for every $@ParagonEvery base levels
 //= past $@ParagonFrom, up to $@ParagonCap (F_ParagonSettle, at login, base level up and job change). Levels earned
@@ -9,9 +10,8 @@
 //= The board: five paths of five nodes. Each point in a node adds its step ($@ParagonStep), up to $@ParagonMax points,
 //= and ParagonRank[<node>] holds the points spent. OnPCStatCalcEvent runs without an NPC, so it reads only those
 //= variables and the $@ tables. The bonuses add within their categories (bAtkRate, bMatkRate) and power counts them
-//= like gear (F_Power reads the stats). By deploy/power/weights.py a point is worth about 1.8 power on average, so
-//= 200 points, once the board is that deep, come to about one strong Tier 4 unique; the best points come first, and
-//= the best 50 score about 150 (deploy/test_paragon.py checks both).
+//= like gear (F_Power reads the stats). By deploy/power/build.py a third class's best 50 points come to about one
+//= strong Tier 5 unique, and a fourth class's 88 to at most half again as much (deploy/test_paragon.py checks both).
 //=
 //= Respec is free while $@ParagonFees is 0. With it at 1, respec is free five times on a character, then costs Marks:
 //= 50, and 25 more for each paid respec that week.
@@ -21,9 +21,12 @@
 	end;
 
 OnInit:
+	// Players see Paragon as Ascendancy since #184; @paragon still works.
+	bindatcmd "ascendancy", strnpcinfo(3) + "::OnCommand";
 	bindatcmd "paragon", strnpcinfo(3) + "::OnCommand";
-	$@ParagonCap = 50;
-	// A Paragon level for every two base levels past 99 (#171), so the cap comes at base level 199.
+	// A Paragon level for every two base levels past 99 (#171). A third class stops at 50 (base level 199 or 200) and a
+	// fourth class reaches the cap at base level 275 (#184).
+	$@ParagonCap = 88;
 	$@ParagonFrom = 99;
 	$@ParagonEvery = 2;
 	// 0 makes every reset free while the owners test the board, and those resets don't count toward the five free
@@ -41,17 +44,17 @@ OnInit:
 		"HP from healing items +%d%%";
 	// What each point adds, and how many points each node takes.
 	setarray $@ParagonStep,
-		1, 1, 1, 1, 1,
-		1, 1, 1, 1, 1,
-		1, 1, 1, 1, 1,
-		1, 30, 1, 1, 1,
-		1, 1, 1, 5, 2;
+		1, 5, 3, 3, 3,
+		1, 5, 3, 2, 3,
+		1, 3, 2, 3, 1,
+		1, 150, 5, 2, 2,
+		1, 1, 1, 10, 4;
 	setarray $@ParagonMax,
-		1, 20, 2, 10, 2,
-		1, 20, 2, 3, 2,
-		1, 20, 10, 3, 1,
-		1, 20, 1, 2, 2,
-		10, 10, 3, 10, 10;
+		10, 20, 3, 10, 3,
+		10, 20, 3, 5, 3,
+		10, 20, 10, 3, 5,
+		10, 20, 10, 10, 5,
+		10, 10, 5, 10, 10;
 	end;
 
 OnCommand:
@@ -128,20 +131,20 @@ function	script	F_ParagonSettle	{
 	.@lv = min($@ParagonCap, (BaseLevel - $@ParagonFrom) / $@ParagonEvery);
 	if (.@lv <= ParagonLv)
 		return;
-	callfunc "F_LegacyAddXP", (.@lv - ParagonLv) * $@ParagonLegacy, "Paragon level " + .@lv;
+	callfunc "F_LegacyAddXP", (.@lv - ParagonLv) * $@ParagonLegacy, "Ascendancy level " + .@lv;
 	ParagonLv = .@lv;
 	specialeffect2 EF_ANGEL2;
-	dispbottom "You reached Paragon level " + .@lv + ". Spend your points with @paragon.";
+	dispbottom "You reached Ascendancy level " + .@lv + ". Spend your points with @ascendancy.";
 	if (.@lv % 10 == 0)
-		announce strcharinfo(0) + " reached Paragon level " + .@lv + "!", bc_all, 0xFFD700;
+		announce strcharinfo(0) + " reached Ascendancy level " + .@lv + "!", bc_all, 0xFFD700;
 	return;
 }
 
 // F_Paragon: @paragon. The character's Paragon level, and the board to spend points on.
 function	script	F_Paragon	{
 	if (!callfunc("F_ParagonReady")) {
-		mes "[Paragon]";
-		mes "Paragon starts at base level 99 on a third or fourth class,";
+		mes "[Ascendancy]";
+		mes "Ascendancy starts at base level 99 on a third or fourth class,";
 		mes "or on a Kagerou, Oboro, Rebellion or Summoner.";
 		close;
 	}
@@ -149,10 +152,13 @@ function	script	F_Paragon	{
 	while (true) {
 		.@spent = callfunc("F_ParagonSpent");
 		.@free = ParagonLv - .@spent;
-		mes "[Paragon]";
-		mes "Paragon level ^0000FF" + ParagonLv + "^000000 (the highest for now is " + $@ParagonCap + ").";
-		if (ParagonLv < $@ParagonCap)
-			mes "The next Paragon level comes at base level " + ($@ParagonFrom + (ParagonLv + 1) * $@ParagonEvery)
+		mes "[Ascendancy]";
+		// Fourth classes, whose IDs start at Dragon Knight's, level to 275 and reach the cap; every other class stops
+		// at base level 200, so at 50. portal/src/paragon.ts (topLevel) uses the same rule.
+		.@top = Class >= JOB_DRAGON_KNIGHT ? $@ParagonCap : (200 - $@ParagonFrom) / $@ParagonEvery;
+		mes "Ascendancy level ^0000FF" + ParagonLv + "^000000 (the highest for this class is " + .@top + ").";
+		if (ParagonLv < .@top)
+			mes "The next Ascendancy level comes at base level " + ($@ParagonFrom + (ParagonLv + 1) * $@ParagonEvery)
 				+ ".";
 		mes "Points to spend: " + .@free + ".";
 		.@menu$ = "";
@@ -179,7 +185,7 @@ function	script	F_ParagonPath	{
 	.@p = getarg(0);
 	while (true) {
 		.@free = ParagonLv - callfunc("F_ParagonSpent");
-		mes "[Paragon]";
+		mes "[Ascendancy]";
 		mes "^0000FF" + $@ParagonPath$[.@p] + "^000000. Points to spend: " + .@free + ".";
 		mes "Each point adds the same amount to its node, up to the limit after the slash.";
 		.@menu$ = "";
@@ -199,13 +205,13 @@ function	script	F_ParagonPath	{
 		.@node = .@p * 5 + .@pick;
 		.@free = ParagonLv - callfunc("F_ParagonSpent");
 		if (!.@free) {
-			mes "[Paragon]";
-			mes "You have no points to spend. Each Paragon level gives one.";
+			mes "[Ascendancy]";
+			mes "You have no points to spend. Each Ascendancy level gives one.";
 			next;
 			continue;
 		}
 		if (ParagonRank[.@node] >= $@ParagonMax[.@node]) {
-			mes "[Paragon]";
+			mes "[Ascendancy]";
 			mes "That node is full.";
 			next;
 			continue;
@@ -220,7 +226,7 @@ function	script	F_ParagonPath	{
 // Marks. The points and the price are
 // checked again once the player confirms, since the portal can change them while this menu is open (webrequests.txt).
 function	script	F_ParagonRespec	{
-	mes "[Paragon]";
+	mes "[Ascendancy]";
 	if (!callfunc("F_ParagonSpent")) {
 		mes "You haven't spent any points yet.";
 		next;
@@ -238,19 +244,19 @@ function	script	F_ParagonRespec	{
 	if (select("Reset them:Not now") == 2)
 		return;
 	if (!callfunc("F_ParagonSpent") || callfunc("F_ParagonRespecCost") != .@cost) {
-		mes "[Paragon]";
+		mes "[Ascendancy]";
 		mes "Your points or the price changed while this was open, so nothing was reset. Check them and try again.";
 		next;
 		return;
 	}
 	if (#CASHPOINTS < .@cost) {
-		mes "[Paragon]";
+		mes "[Ascendancy]";
 		mes "You don't have enough Marks.";
 		next;
 		return;
 	}
 	callfunc "F_ParagonClear", .@cost;
-	mes "[Paragon]";
+	mes "[Ascendancy]";
 	mes "Your points are back, ready to spend again.";
 	next;
 	return;
@@ -293,7 +299,7 @@ function	script	F_ParagonClear	{
 // <node>, as many as the free points and the node's room allow.
 function	script	F_WebParagonSpend	{
 	if (!callfunc("F_ParagonReady"))
-		return "This character hasn't reached Paragon.";
+		return "This character hasn't reached Ascendancy.";
 	callfunc "F_ParagonSettle";
 	explode .@arg$, getarg(0), ",";
 	.@node = atoi(.@arg$[0]);
@@ -303,7 +309,7 @@ function	script	F_WebParagonSpend	{
 	.@free = ParagonLv - callfunc("F_ParagonSpent");
 	.@room = $@ParagonMax[.@node] - ParagonRank[.@node];
 	if (!.@free)
-		return "No points to spend. Each Paragon level gives one.";
+		return "No points to spend. Each Ascendancy level gives one.";
 	if (!.@room)
 		return "That node is full.";
 	.@add = min(.@want, .@free, .@room);
@@ -318,7 +324,7 @@ function	script	F_WebParagonSpend	{
 // and refuses if the price has changed since.
 function	script	F_WebParagonReset	{
 	if (!callfunc("F_ParagonReady"))
-		return "This character hasn't reached Paragon.";
+		return "This character hasn't reached Ascendancy.";
 	if (!callfunc("F_ParagonSpent"))
 		return "No points to reset.";
 	.@cost = callfunc("F_ParagonRespecCost");

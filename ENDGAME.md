@@ -109,7 +109,9 @@ job level for the five classes that can't be reborn.
 
 ### Paragon levels
 
-Since #171, Paragon levels come from base levels: one for every two past 99, so the cap of 50 comes at base level 199.
+Since #171, Paragon levels come from base levels: one for every two past 99. Since #184 the cap is 88, at base level
+275 on a fourth class; every other class stops at base level 200, so at 50. Players see Paragon as Ascendancy since
+#184 (@ascendancy, and @paragon still works); the scripts and this document keep the old name.
 The game raises the level at login, base level up and job change (F_ParagonSettle). Before renewal they came from
 Paragon XP, which the engine banked from base EXP at the level cap, with rested XP and an alt catch-up on top; that
 was retired with #171. Levels already earned that way stay, and count once the character is at Paragon.
@@ -125,11 +127,10 @@ points deep:
 - **Bulwark:** Max HP, DEF and MDEF, damage taken from races and elements, status resistance.
 - **Flow:** SP, SP cost, after-cast delay, regen, movement speed, potion healing.
 
-Each point is a small fixed step (+1 to a stat, +1% to a damage type, and so on), applied in OnPCStatCalcEvent the
-way class mastery applies its bonuses. There are 250 points of nodes and at most 200 points to spend, so no
-character takes everything. Built (phase 1, levels 1 to 50): each path has five nodes, every point in a node adds
-the same step, and the board holds 167 points for now; it deepens when the cap rises past 50, so it again holds more
-than a character can spend. Flow's bonuses are SP, SP cost, after-cast delay, SP regen and HP from healing items
+Each point is a fixed step (since #184, +1 to a stat, +5 ATK, +150 Max HP, +2% or +3% to a damage type, and so
+on), applied in OnPCStatCalcEvent the way class mastery applies its bonuses. Each path has five nodes, every point in
+a node adds the same step, and the board holds 235 points, more than the 88 a fourth class can spend, so no
+character takes everything. Flow's bonuses are SP, SP cost, after-cast delay, SP regen and HP from healing items
 (movement speed doesn't add to speed buffs in this engine). Bulwark has damage taken from every element, while race
 reductions and status resistance wait for later.
 
@@ -160,11 +161,10 @@ at a Paragon level.
 
 ### Power budget
 
-- **All 200 points** should add about as much attack and defense power as one Tier 4 unique, and never more than a
-  quarter of a pinnacle-ready character's power. The power pipeline (deploy/power) can check that. Built (phase 1):
-  a point averages about 1.8 power by deploy/power/build.py, so 200 points come to about 360, near the strongest
-  Tier 4 uniques (median 218, highest 411). The best points come first: the best 50 for a weapon or spell build
-  score 150, at most half again their even share; deploy/test_paragon.py checks both.
+- **A third class's 50 points** should add about as much power as one strong Tier 5 unique, and a fourth class's
+  88 points at most half again as much (#184). By deploy/power/build.py the best 50 for a weapon or spell build
+  score about 438 (Heartfire Plate, a strong Tier 5 unique, scores 466) and the best 88 about 646;
+  deploy/test_paragon.py checks both.
 - **Bonuses that add.** Paragon bonuses use bonus types that add within their category (bAtkRate, bMatkRate,
   bMaxHPrate) rather than new multiplying layers. Each multiplying layer pushes damage toward the limits in section
   20.

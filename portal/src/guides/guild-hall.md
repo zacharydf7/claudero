@@ -71,6 +71,6 @@ and where to find the rest.
 - **Armory:** sells the ammo your account has licensed, as in every camp.
 - **Adventure Board:** lists the Ventures, what opens them and your stars, like the [Adventures](/adventures) page.
 - **Star Atlas:** shows your account's stars on every map, trades three chest keys for one of the next tier, and opens
-  Waystones once a character has reached Paragon and beaten Act 5. See the [Waystones guide](/guide/waystones).
+  Waystones once a character has reached Ascendancy and beaten Act 5. See the [Waystones guide](/guide/waystones).
 - **Labyrinth Warden, Hoard Seeker and Tournament Herald:** the way into the Labyrinth, the Dragon's Hoard and the
   Tournament of Champions, for characters who can open Waystones.

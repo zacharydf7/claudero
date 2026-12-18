@@ -703,7 +703,7 @@ function	script	F_WayAtlas	{
 	mes "[Star Atlas]";
 	if (!callfunc("F_ParagonReady")) {
 		mes "Waystones open memories far stronger than anything in the five acts. Come back once you've reached " +
-			"Paragon: @paragon says how.";
+			"Ascendancy: @ascendancy says how.";
 		close;
 	}
 	if (!#WayOpen) {

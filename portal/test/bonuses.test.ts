@@ -71,11 +71,14 @@ test("legacyNeed_ShouldGrowWithTheLevelUntil100_WhenGivenALevel", () => {
 });
 
 test("legacyReward_ShouldFollowTheCycleAndTheMilestones_WhenGivenALevel", () => {
-  assert.deepEqual([1, 2, 8, 12, 7, 17, 10, 110, 115, 120, 210].map((level) => legacyReward(DATA, level)),
-    ["EXP +1%", "STR +1", "AGI +1", "VIT +1", "Movement speed +1%", "HP and SP regen +1%",
-      "Damage against all monsters +2%", "EXP +1%", "", "Item Find +1%", ""]);
-  assert.deepEqual(legacyNext(DATA, 105), { level: 110, reward: "EXP +1%" });
-  assert.equal(legacyNext(DATA, 200), null);
+  assert.deepEqual([1, 2, 8, 12, 7, 17, 10, 102, 106, 112, 109, 110, 150, 200, 300, 301]
+    .map((level) => legacyReward(DATA, level)),
+  ["EXP +1%", "STR +1", "AGI +1", "VIT +1", "Movement speed +1%", "HP and SP regen +1%",
+    "Damage against all monsters +2%", "STR +2", "AGI +2", "VIT +2", "ATK +1% and MATK +1%",
+    "Resistance to every element +1%", "Damage against bosses +3%", "All stats +2 and the title Eternal",
+    "All stats +3 and the title Undying", ""]);
+  assert.deepEqual(legacyNext(DATA, 149), { level: 150, reward: "Damage against bosses +3%" });
+  assert.equal(legacyNext(DATA, 300), null);
 });
 
 test("legacyBonuses_ShouldListWhatTheLevelGives_WhenGivenALevel", () => {
@@ -84,11 +87,17 @@ test("legacyBonuses_ShouldListWhatTheLevelGives_WhenGivenALevel", () => {
   assert.deepEqual(legacyBonuses(DATA, 12), ["EXP +2%", "STR +1", "AGI +1", "VIT +1", "Max HP +1%", "Max SP +1%",
     "Item Find +1%", "Damage against bosses +1%", "Movement speed +1%", "Healing received from skills +1%",
     "Damage against all monsters +2%"]);
-  // Level 120 has every milestone, and EXP and Item Find from level 110 and 120.
+  // Level 120 has every milestone up to 100, and levels 101 to 120 of the second cycle.
   const legend = legacyBonuses(DATA, 120);
-  for (const text of ["EXP +11%", "STR +4", "LUK +3", "Item Find +16%", "Damage against bosses +15%",
-    "HP and SP regen +10%", "Critical +2", "MATK +2%", "All stats +1", "the title Legend"]) {
+  for (const text of ["EXP +12%", "STR +6", "VIT +5", "LUK +3", "Item Find +17%", "Damage against bosses +15%",
+    "Resistance to every element +5%", "ATK +2%", "MATK +4%", "Critical +5", "All stats +1", "the title Legend"]) {
     assert.ok(legend.includes(text), text);
+  }
+  // Level 300 adds the four milestones past 100.
+  const undying = legacyBonuses(DATA, 300);
+  for (const text of ["Damage against bosses +18%", "Damage against all monsters +25%", "All stats +6",
+    "the title Eternal", "the title Undying"]) {
+    assert.ok(undying.includes(text), text);
   }
 });
 

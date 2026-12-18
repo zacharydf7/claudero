@@ -19,7 +19,8 @@ from dataclasses import dataclass
 # every earned Honor applies, so there must be no more Honors than this.
 SLOTS = 3
 # The most slots a character can reach, and the power (deploy/power/build.py) the strongest Honors that fill them may
-# add: about half of a full Paragon board, which scores about 360 (deploy/test_paragon.py).
+# add: about half of a full Paragon board as it scored before #184 (360); a third class's 50 points now score about
+# 438 (deploy/test_paragon.py).
 MAX_SLOTS = 5
 BUDGET = 180
 

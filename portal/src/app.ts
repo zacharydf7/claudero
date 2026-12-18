@@ -309,6 +309,8 @@ export function createApp(options: AppOptions): Hono<Env> {
 
   app.get("/guide", (c) => page(c, "Guide", guideIndexPage(guides)));
 
+  // Paragon is Ascendancy to players since #184; old links still land.
+  app.get("/guide/paragon", (c) => c.redirect("/guide/ascendancy", 301));
   app.get("/guide/:slug", (c) => {
     const guide = guides.find((g) => g.slug === c.req.param("slug"));
     if (!guide) return page(c, "Not found", messagePage("Not found", "There's no guide by that name."), 404);
@@ -396,11 +398,12 @@ export function createApp(options: AppOptions): Hono<Env> {
   // until the change shows; without scripts, the page reloads instead.
   const showParagon = async (c: Context<Env>, error: string | null = null) => {
     const { characters, requests, marks, waiting } = await loadParagon(me(c).accountId);
-    return page(c, "Paragon", paragonPage(characters, paragon, requests, marks, now(), waiting, error),
+    return page(c, "Ascendancy", paragonPage(characters, paragon, requests, marks, now(), waiting, error),
       error ? 400 : 200, waiting.size ? PENDING_REFRESH_SECONDS : 0, PARAGON_HEAD);
   };
 
-  app.get("/paragon", (c) => showParagon(c));
+  app.get("/ascendancy", (c) => showParagon(c));
+  app.get("/paragon", (c) => c.redirect("/ascendancy", 301));
 
   // The Bonuses page for the character ?char= asks for, else one in the game, else the first.
   app.get("/bonuses", async (c) => {
@@ -431,7 +434,7 @@ export function createApp(options: AppOptions): Hono<Env> {
   });
 
   // One character's card, for the page's script.
-  app.get("/paragon/:char/card", async (c) => {
+  app.get("/ascendancy/:char/card", async (c) => {
     const charId = Number(c.req.param("char"));
     const { characters, requests, marks, waiting } = await loadParagon(me(c).accountId);
     const character = characters.find((ch) => ch.charId === charId);
@@ -864,7 +867,7 @@ export function createApp(options: AppOptions): Hono<Env> {
   const refuseParagon = (c: Context<Env>, error: string) =>
     c.req.header("X-Fetch") ? c.text(error, 400) : showParagon(c, error);
   const paragonDone = (c: Context<Env>, charId: number) =>
-    c.req.header("X-Fetch") ? c.body(null, 204) : c.redirect(`/paragon#c${charId}`);
+    c.req.header("X-Fetch") ? c.body(null, 204) : c.redirect(`/ascendancy#c${charId}`);
 
   // A button on a character's board: the request goes to the game, which checks it again and applies it.
   const sendParagon = async (c: Context<Env>, kind: WebRequest["kind"],
@@ -885,21 +888,21 @@ export function createApp(options: AppOptions): Hono<Env> {
     return paragonDone(c, charId);
   };
 
-  app.post("/paragon/:char/spend", (c) => sendParagon(c, "ParagonSpend", (form) => {
+  app.post("/ascendancy/:char/spend", (c) => sendParagon(c, "ParagonSpend", (form) => {
     const node = wholeNumber(form.node);
     const points = wholeNumber(form.points);
     return node === null || points === null || node >= paragon.nodes.length || points < 1
       || points > paragon.nodes[node].max ? null : `${node},${points}`;
   }, "That isn't a node on the board."));
 
-  app.post("/paragon/:char/reset", (c) => sendParagon(c, "ParagonReset", (form) => {
+  app.post("/ascendancy/:char/reset", (c) => sendParagon(c, "ParagonReset", (form) => {
     const cost = wholeNumber(form.cost);
     return cost === null ? null : String(cost);
   }, "That reset isn't valid. Reload the page and try again."));
 
   // Takes back an offline character's waiting request, or all of them when the form names none. An online character's
   // are applied within seconds, so there's nothing left to take back.
-  app.post("/paragon/:char/cancel", async (c) => {
+  app.post("/ascendancy/:char/cancel", async (c) => {
     const { accountId } = me(c);
     const charId = Number(c.req.param("char"));
     const character = (await store.accountParagon(accountId)).find((ch) => ch.charId === charId);

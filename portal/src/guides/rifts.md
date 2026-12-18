@@ -36,7 +36,7 @@ bestiary, and monsters drop loot as they do anywhere.
 - **MVPs:** 45 rift maps have one, and the first kill of each MVP pays 1,000 Legacy XP (see the
   [Legacy guide](/guide/legacy)).
 - **Waystones:** elites and MVPs in Act 4's and Act 5's rifts sometimes drop a Waystone for each party member at
-  Paragon (see the [Waystones guide](/guide/waystones)).
+  Ascendancy (see the [Waystones guide](/guide/waystones)).
 
 ## Finding a map
 

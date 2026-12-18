@@ -30,7 +30,7 @@ export interface CommunityView {
 
 /** The pages the Community page links to, each with a line about it: the sections under it first. */
 const LINKS = [...childSections("/community"),
-  { href: "/records", label: "Ranking", about: "The highest Paragon levels and the best Waystone clears." },
+  { href: "/records", label: "Ranking", about: "The highest Ascendancy levels and the best Waystone clears." },
   { href: "/guide", label: "Guide", about: "How the server's own systems work, from your first camp on." },
   { href: "/guide/commands", label: "Commands", about: "The chat commands and what each one does." },
   { href: "/database", label: "Database",
@@ -79,7 +79,7 @@ export function communityPage(view: CommunityView) {
         <a href="/issues/new">Report a bug or ask for a change</a></p>
     </div>
     <div class="card"><h2>Top players</h2>
-      <h3>Paragon</h3>${paragonLadderList(view.ladder)}
+      <h3>Ascendancy</h3>${paragonLadderList(view.ladder)}
       <h3>Waystones</h3>${waystoneList(view.waystones)}
       <p class="row" style="margin-bottom: 0;"><a href="/records">The whole ranking</a></p>
     </div>

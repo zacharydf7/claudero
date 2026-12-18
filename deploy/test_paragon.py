@@ -27,11 +27,12 @@ MAX = table('ParagonMax')
 # case <node>: bonus <type>, [<target>, ][-].@v;
 CASES = {int(node): (head, sign)
          for node, head, sign in re.findall(r'case (\d+):\s+(bonus2? [\w, ]+?), (-?)\.@v;', SCRIPT)}
-# ENDGAME.md section 4: 200 points add about as much as one strong Tier 4 unique (the strongest scores 411 by
-# deploy/power/build.py). The best points come first, but no more than half again an even share.
-STRONG_TIER_4 = 420
-FULL_BOARD = 200
-FRONT_LOADING = 1.5
+# ENDGAME.md section 4 (#184): a third class's 50 points add about as much as one strong Tier 5 unique (Heartfire
+# Plate scores 466 by deploy/power/build.py), and a fourth class's 88 points at most half again as much.
+STRONG_TIER_5 = 466
+THIRD_CLASS = 50
+FOURTH_CLASS = 88
+FOURTH_CLASS_MOST = 1.5
 
 
 def point_power(node):
@@ -61,14 +62,21 @@ class ParagonBoardTests(unittest.TestCase):
                 if node != 24:
                     self.assertGreater(point_power(node), 0)
 
-    def test_board_should_average_200_points_to_a_strong_tier_4_unique_when_given_the_best_points(self):
-        spend = min(sum(MAX), FULL_BOARD)
-        self.assertLessEqual(best(spend) / spend, STRONG_TIER_4 / FULL_BOARD)
-
-    def test_board_should_keep_50_points_near_their_share_when_given_50_points(self):
+    def test_board_should_give_50_points_about_a_strong_tier_5_unique_when_given_the_best_points(self):
         # A character fights with weapons or with spells, so its build leaves out Sorcery (path 1) or Might (path 0).
-        self.assertLessEqual(max(best(50, skip=1), best(50, skip=0)),
-                             STRONG_TIER_4 * 50 / FULL_BOARD * FRONT_LOADING)
+        for skip in (0, 1):
+            with self.subTest(skip=skip):
+                self.assertGreaterEqual(best(THIRD_CLASS, skip), STRONG_TIER_5 * 0.9)
+                self.assertLessEqual(best(THIRD_CLASS, skip), STRONG_TIER_5)
+
+    def test_board_should_hold_more_than_a_fourth_class_spends_when_called(self):
+        self.assertGreater(sum(MAX), FOURTH_CLASS)
+        self.assertEqual(int(re.search(r'\$@ParagonCap = (\d+);', SCRIPT).group(1)), FOURTH_CLASS)
+
+    def test_board_should_keep_88_points_under_half_again_a_strong_tier_5_unique_when_given_the_best_points(self):
+        for skip in (0, 1):
+            with self.subTest(skip=skip):
+                self.assertLessEqual(best(FOURTH_CLASS, skip), STRONG_TIER_5 * FOURTH_CLASS_MOST)
 
     def test_portal_data_should_match_the_board_when_called(self):
         self.assertEqual((ROOT / 'portal/src/paragon.json').read_text(encoding='utf-8'), board.render())

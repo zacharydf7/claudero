@@ -17,7 +17,7 @@ You can run an act's Venture once you reach the lowest level in its range and yo
 further into the act. The entrance tells you which waypoint.
 
 The other three are endgame Ventures, entered from the Guild Hall: the Labyrinth, the Dragon's Hoard and the
-Tournament of Champions. They're for characters at Paragon who can open Waystones (see the
+Tournament of Champions. They're for characters at Ascendancy who can open Waystones (see the
 [Waystones guide](/guide/waystones)).
 
 The Adventure Boards beside each camp's Hall Porter and in the Guild Hall list every Venture, what it's like and what
@@ -40,7 +40,7 @@ account's first clear of a Venture also gives a gift and one of its uniques.
 
 ## Empowered runs
 
-At Paragon, once you can open Waystones, you can also run an act's Venture Empowered, at a Waystone tier from 1 up to
+At Ascendancy, once you can open Waystones, you can also run an act's Venture Empowered, at a Waystone tier from 1 up to
 one past your account's best Waystone clear. Its monsters are raised to that tier, its chest is Act 5's with a
 Waystone's extras, and each Venture adds a twist of its own. The endgame Ventures are always run at a tier.
 

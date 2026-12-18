@@ -2,7 +2,7 @@ import { html, raw } from "hono/html";
 import { jobName } from "./jobs.ts";
 import { nodeIcon } from "./icons.ts";
 import {
-  FREE_RESETS, nextLevelAt, nodeText, resetCost, type ParagonData,
+  FREE_RESETS, nextLevelAt, nodeText, resetCost, topLevel, type ParagonData,
 } from "./paragon.ts";
 import type { OwnParagonCharacter, WebRequest } from "./store.ts";
 import { classIcon, count, FLOURISH, powerText, REACHING_PARAGON, time } from "./views.ts";
@@ -190,7 +190,7 @@ const SCRIPT = `(() => {
       if (sending.get(id)) continue;
       const click = clicks.get(id);
       let response;
-      try { response = await fetch("/paragon/" + id + "/card"); } catch { continue; }
+      try { response = await fetch("/ascendancy/" + id + "/card"); } catch { continue; }
       if (!response.ok || response.redirected) {
         location.reload();
         return;
@@ -289,7 +289,7 @@ function paragonNode(c: OwnParagonCharacter, data: ParagonData, index: number, f
   const node = data.nodes[index];
   const most = Math.min(free, node.max - points);
   const spend = (amount: number, shown: boolean) => html`<form class="spend" method="post"
-      action="/paragon/${c.charId}/spend"${shown ? "" : raw(" hidden")}>
+      action="/ascendancy/${c.charId}/spend"${shown ? "" : raw(" hidden")}>
       <input type="hidden" name="node" value="${index}"><input type="hidden" name="points" value="${amount}">
       <button class="small" type="submit"
         aria-label="${`Spend ${amount} ${amount === 1 ? "point" : "points"} on ${nodeText(node, 1)} per point`}"
@@ -333,7 +333,7 @@ function plannedBoard(c: OwnParagonCharacter, data: ParagonData, level: number, 
 /** An offline character's waiting requests, oldest first, each with a button that takes it back. */
 function queuePanel(c: OwnParagonCharacter, data: ParagonData, waiting: WebRequest[]) {
   const cancel = (label: string, id: number | null, about: string) => html`<form class="cancel" method="post"
-    action="/paragon/${c.charId}/cancel">${id === null ? "" : html`<input type="hidden" name="request" value="${id}">`}
+    action="/ascendancy/${c.charId}/cancel">${id === null ? "" : html`<input type="hidden" name="request" value="${id}">`}
     <button type="submit" aria-label="${about}">${label}</button></form>`;
   return html`<div class="queue">
     <p><strong>Waiting for ${c.name} to log in.</strong> The board below shows these as done already.</p>
@@ -360,17 +360,18 @@ export function paragonCard(c: OwnParagonCharacter, data: ParagonData, requests:
   const free = Math.max(0, level - spent);
   const perPath = data.nodes.length / data.paths.length;
   const cost = data.fees ? resetCost(c, nowSeconds) : 0;
+  const top = topLevel(data, c.classId);
   const pending = c.online ? [] : requests.filter((r) => r.state === "pending");
   const shown = requests.filter((r) => !pending.includes(r)).slice(0, REQUESTS_SHOWN);
   return html`<section class="pchar" id="c${c.charId}" data-char="${c.charId}" data-name="${c.name}"
     data-online="${c.online ? 1 : 0}" data-level="${level}" data-free="${free}" data-waiting="${waiting ? 1 : 0}">
     <div class="pchar-head">
       <h2>${classIcon(c.classId)}${c.name}</h2>
-      <span class="facts">${jobName(c.classId)}, Paragon level ${level} of ${data.cap}${powerText(c.power)}${
+      <span class="facts">${jobName(c.classId)}, Ascendancy level ${level} of ${top}${powerText(c.power)}${
         c.online ? html`, online <span class="online-dot" aria-hidden="true"></span>` : ""}</span>
     </div>
-    <p class="muted" style="margin: 0;">${level < data.cap
-      ? `The next Paragon level comes at base level ${nextLevelAt(data, level)}.` : "At the highest Paragon level."}</p>
+    <p class="muted" style="margin: 0;">${level < top
+      ? `The next Ascendancy level comes at base level ${nextLevelAt(data, level)}.` : "At the highest Ascendancy level."}</p>
     <div class="points-row">
       <p><strong class="free">${free}</strong> <span class="free-word">${free === 1 ? "point" : "points"}</span> to
         spend, <span class="spent">${spent}</span> of ${level} spent.</p>
@@ -383,7 +384,7 @@ export function paragonCard(c: OwnParagonCharacter, data: ParagonData, requests:
                 : !data.fees ? "Resetting gives back every point. It's free."
                 : `Resetting gives back every point. It's free ${FREE_RESETS - c.resets} more
                   ${FREE_RESETS - c.resets === 1 ? "time" : "times"}, then it costs Marks.`}</p>
-              <form class="reset" method="post" action="/paragon/${c.charId}/reset">
+              <form class="reset" method="post" action="/ascendancy/${c.charId}/reset">
                 <input type="hidden" name="cost" value="${cost}">
                 <button type="submit"${cost > marks ? raw(" disabled") : ""}>Reset ${c.name}'s points</button>
               </form>
@@ -416,8 +417,8 @@ export const PARAGON_HEAD = html`<div class="page-head paragon">
   <img class="art-left" src="/static/paragon/head-left.jpg" alt="">
   <img class="art-right" src="/static/paragon/head-right.jpg" alt="">
   <div class="inner"><div class="head-text">
-    <h1>Paragon Board</h1>${FLOURISH}
-    <p>Keep growing past base level 99. Earn Paragon levels, unlock gradual bonuses and strengthen all of your
+    <h1>Ascendancy Board</h1>${FLOURISH}
+    <p>Keep growing past base level 99. Earn Ascendancy levels, unlock gradual bonuses and strengthen all of your
       characters.</p>
   </div></div>
 </div>`;
@@ -430,18 +431,18 @@ export function paragonPage(characters: OwnParagonCharacter[], data: ParagonData
   marks: number, nowSeconds: number, waiting: Set<number>, error: string | null = null) {
   return html`<style>${raw(STYLE)}</style>
   <div class="paragon paragon-layout">
-    <nav class="side-nav" aria-label="Paragon">
-      <a class="here" href="#top">Paragon Board</a>
+    <nav class="side-nav" aria-label="Ascendancy">
+      <a class="here" href="#top">Ascendancy Board</a>
       ${characters.map((c) => html`<a href="#c${c.charId}">${classIcon(c.classId)}${c.name}</a>`)}
       <a href="#how">How It Works</a>
       <div class="side-art" aria-hidden="true"><img src="/static/paragon/side.jpg" alt=""></div>
     </nav>
     <div class="paragon-main" id="top">
       <section class="intro" id="how">
-        <h2><img src="/static/paragon/emblem.png" alt="" width="51" height="26">Your Paragon</h2>
+        <h2><img src="/static/paragon/emblem.png" alt="" width="51" height="26">Your Ascendancy</h2>
         <img class="chibis" src="/static/paragon/chibis.jpg" alt="">
-        <p>${REACHING_PARAGON} It gains a Paragon level for every ${data.every} base levels past ${data.from}, and
-          each Paragon level gives a point to spend on the board's five paths. Spend points here or with @paragon in
+        <p>${REACHING_PARAGON} It gains an Ascendancy level for every ${data.every} base levels past ${data.from}, and
+          each Ascendancy level gives a point to spend on the board's five paths. Spend points here or with @ascendancy in
           the game.</p>
         <img class="crystal" src="/static/paragon/crystal.jpg" alt="">
       </section>
@@ -449,7 +450,7 @@ export function paragonPage(characters: OwnParagonCharacter[], data: ParagonData
       ${characters.length
         ? characters.map((c) => paragonCard(c, data, requests.filter((r) => r.charId === c.charId), marks,
           nowSeconds, waiting.has(c.charId)))
-        : html`<p class="muted">None of your characters has reached Paragon yet.</p>`}
+        : html`<p class="muted">None of your characters has reached Ascendancy yet.</p>`}
     </div>
   </div>
   <div class="toast" role="status" aria-live="polite"></div>

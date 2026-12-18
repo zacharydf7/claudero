@@ -23,7 +23,7 @@ class BonusesTests(unittest.TestCase):
         mastery = self.DATA['mastery']
         self.assertEqual(mastery['names'][0], 'Knight')
         self.assertEqual(mastery['bonuses'][0], 'Max HP +%d%')
-        self.assertEqual(mastery['per'][16], 2)
+        self.assertEqual(mastery['per'][16], 5)
         self.assertEqual(sorted(mastery['order']), list(range(len(mastery['names']))))
 
     def test_render_should_read_each_honor_when_given_honors_data_txt(self):

@@ -1,5 +1,5 @@
 {
- "cap": 50,
+ "cap": 88,
  "from": 99,
  "every": 2,
  "fees": 0,
@@ -14,102 +14,102 @@
   {
    "text": "STR +%d",
    "step": 1,
-   "max": 1
+   "max": 10
   },
   {
    "text": "ATK +%d",
-   "step": 1,
+   "step": 5,
    "max": 20
   },
   {
    "text": "Damage against every size +%d%",
-   "step": 1,
-   "max": 2
+   "step": 3,
+   "max": 3
   },
   {
    "text": "Critical damage +%d%",
-   "step": 1,
+   "step": 3,
    "max": 10
   },
   {
    "text": "ATK +%d%",
-   "step": 1,
-   "max": 2
+   "step": 3,
+   "max": 3
   },
   {
    "text": "INT +%d",
    "step": 1,
-   "max": 1
+   "max": 10
   },
   {
    "text": "MATK +%d",
-   "step": 1,
+   "step": 5,
    "max": 20
   },
   {
    "text": "MATK +%d%",
-   "step": 1,
-   "max": 2
-  },
-  {
-   "text": "Cast time -%d%",
-   "step": 1,
+   "step": 3,
    "max": 3
   },
   {
+   "text": "Cast time -%d%",
+   "step": 2,
+   "max": 5
+  },
+  {
    "text": "Magic damage against every race +%d%",
-   "step": 1,
-   "max": 2
+   "step": 3,
+   "max": 3
   },
   {
    "text": "DEX +%d",
    "step": 1,
-   "max": 1
+   "max": 10
   },
   {
    "text": "HIT +%d",
-   "step": 1,
+   "step": 3,
    "max": 20
   },
   {
    "text": "Critical +%d",
-   "step": 1,
+   "step": 2,
    "max": 10
   },
   {
    "text": "Ranged damage +%d%",
-   "step": 1,
+   "step": 3,
    "max": 3
   },
   {
    "text": "ASPD +%d%",
    "step": 1,
-   "max": 1
+   "max": 5
   },
   {
    "text": "VIT +%d",
    "step": 1,
-   "max": 1
+   "max": 10
   },
   {
    "text": "Max HP +%d",
-   "step": 30,
+   "step": 150,
    "max": 20
   },
   {
    "text": "DEF +%d",
-   "step": 1,
-   "max": 1
+   "step": 5,
+   "max": 10
   },
   {
    "text": "MDEF +%d",
-   "step": 1,
-   "max": 2
+   "step": 2,
+   "max": 10
   },
   {
    "text": "Resistance to every element +%d%",
-   "step": 1,
-   "max": 2
+   "step": 2,
+   "max": 5
   },
   {
    "text": "Max SP +%d%",
@@ -124,16 +124,16 @@
   {
    "text": "After-cast delay -%d%",
    "step": 1,
-   "max": 3
+   "max": 5
   },
   {
    "text": "SP regen +%d%",
-   "step": 5,
+   "step": 10,
    "max": 10
   },
   {
    "text": "HP from healing items +%d%",
-   "step": 2,
+   "step": 4,
    "max": 10
   }
  ]

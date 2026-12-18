@@ -461,7 +461,7 @@ const NAV: { href: string; label: string; signedIn: boolean; icon: string; headi
   { href: "/characters", label: "Characters", signedIn: true,
     about: "Your characters and their gear, your account's Kafra storage, and how far the account has come.",
     icon: "M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM4 21c0-4 3.6-7 8-7s8 3 8 7" },
-  { href: "/paragon", label: "Paragon", signedIn: true,
+  { href: "/ascendancy", label: "Ascendancy", signedIn: true,
     icon: "M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2L12 2Z" },
   { href: "/journal", label: "Journal", signedIn: true,
     about: "Your account's bestiary and Map Stars, and the hunting streaks your characters keep.",
@@ -473,7 +473,7 @@ const NAV: { href: string; label: string; signedIn: boolean; icon: string; headi
     about: "Your account's hall: its buildings and their bonuses, donations from Kafra storage, and the trophy room.",
     icon: "M4 21V9l2-1V5h2v2h2V5h4v2h2V5h2v3l2 1v12H4Zm6 0v-5a2 2 0 0 1 4 0v5" },
   { href: "/records", label: "Ranking", signedIn: true, squeeze: true,
-    about: "The highest Paragon levels and the best Waystone clears on the server.",
+    about: "The highest Ascendancy levels and the best Waystone clears on the server.",
     icon: "M7 4h10v5a5 5 0 0 1-10 0V4Zm0 2H3c0 3 2 5 4 5m10-5h4c0 3-2 5-4 5M12 14v4m-4 3h8l-1-3H9l-1 3Z" },
   { href: "/community", label: "Community", signedIn: true, more: true,
     about: "What's happening on the server: the events, the newest releases, the board's latest activity and the top "
@@ -660,7 +660,7 @@ function banner(heading: unknown, content: unknown) {
 /** The front page for a visitor who isn't signed in: what's open to everyone, and the server's state. */
 export function welcomePage(serverName: string, servers: ServerState[], onlineCount: number) {
   return html`<div class="home">${banner(serverName, html`
-    <p class="lead">A renewal server with third and fourth jobs, five story acts, Ventures and a Paragon endgame. Sign in with your game
+    <p class="lead">A renewal server with third and fourth jobs, five story acts, Ventures and an Ascendancy endgame. Sign in with your game
       account to see your characters, the request board and the downloads.</p>
     <a class="button" href="/login">Sign in</a>`)}
   ${serverCard(servers, onlineCount)}
@@ -701,9 +701,9 @@ export function homePage(serverName: string, userid: string, servers: ServerStat
     html`<p class="tagline">${serverName} — A classic Ragnarok Online experience, reimagined.</p>`)}
   <div class="with-rail"><div>
   <div class="grid">
-    ${tile("/paragon", "Paragon", "Your characters' Paragon levels, XP and board.", "paragon")}
+    ${tile("/ascendancy", "Ascendancy", "Your characters' Ascendancy levels, XP and board.", "paragon")}
     ${tile("/adventures", "Adventures", "The Ventures with your account's stars and best times.", "adventures")}
-    ${tile("/records", "Ranking", "The highest Paragon levels and best Waystone clears.", "ranking")}
+    ${tile("/records", "Ranking", "The highest Ascendancy levels and best Waystone clears.", "ranking")}
     ${tile("/database", "Database",
       "Every item you can get and monster you can meet: stats, drop chances and where each monster spawns.",
       "database")}
@@ -985,9 +985,9 @@ function ventureCard(venture: Venture, record: VentureRecord | undefined, signed
       venture.act === null ? "" : ` (Act ${venture.act})`}.
       ${venture.waypoint ? `${venture.npc} offers it once you've found ${venture.waypoint.name}.` : ""}
       ${venture.levels
-        ? `Levels ${venture.levels[0]} to ${venture.levels[1]}, recommended power ${venture.power}. At Paragon, once
+        ? `Levels ${venture.levels[0]} to ${venture.levels[1]}, recommended power ${venture.power}. At Ascendancy, once
           you can open Waystones, you can also run it Empowered at Waystone tiers 1 to 5.`
-        : `Paragon only: once you can open Waystones, you can run it at Waystone tiers 1 to 5. Each tier is as hard as
+        : `Ascendancy only: once you can open Waystones, you can run it at Waystone tiers 1 to 5. Each tier is as hard as
           a Waystone of the same tier.`}</p>
     <ul class="files">
       <li>Length: ${venture.length.toLowerCase()}</li>
@@ -1031,7 +1031,7 @@ export function adventuresPage(data: AdventureData, records: VentureRecord[] | n
       database.monster.get(venture.boss)?.picture))}`;
 }
 
-export const REACHING_PARAGON = "A character reaches Paragon at base level 99 on a third or fourth class, or on a " +
+export const REACHING_PARAGON = "A character reaches Ascendancy at base level 99 on a third or fourth class, or on a " +
   "Kagerou, Oboro, Rebellion or Summoner.";
 
 export function count(n: number) {
@@ -1045,9 +1045,9 @@ export function powerText(power: number | null) {
 export function recordsPage(ladder: ParagonCharacter[], waystones: WaystoneRecord[]) {
   return html`<div class="card">
     <p class="muted" style="margin: 0;">Waystone records belong to the whole account, so each account is listed under
-      its character with the most Paragon levels.</p>
+      its character with the most Ascendancy levels.</p>
   </div>
-  <div class="card"><h2>Paragon</h2>${paragonLadderList(ladder)}</div>
+  <div class="card"><h2>Ascendancy</h2>${paragonLadderList(ladder)}</div>
   <div class="card"><h2>Waystones</h2>${waystoneList(waystones)}</div>`;
 }
 
@@ -1056,9 +1056,9 @@ export function paragonLadderList(ladder: ParagonCharacter[]) {
   return ladder.length
     ? html`<ul class="issues">${ladder.map((c, i) => html`<li class="row">
         <span>${i + 1}. ${classIcon(c.classId)}<strong>${c.name}</strong></span>
-        <span class="muted">${jobName(c.classId)}, Paragon level ${c.level}${powerText(c.power)}</span>
+        <span class="muted">${jobName(c.classId)}, Ascendancy level ${c.level}${powerText(c.power)}</span>
       </li>`)}</ul>`
-    : html`<p class="muted">No one has a Paragon level yet. ${REACHING_PARAGON}</p>`;
+    : html`<p class="muted">No one has an Ascendancy level yet. ${REACHING_PARAGON}</p>`;
 }
 
 /** The best Waystone clears, best first, or a line saying no one has one yet. */
@@ -1069,7 +1069,7 @@ export function waystoneList(waystones: WaystoneRecord[]) {
         <span class="muted">${jobName(r.classId)}, ${waystoneText(r.bestTier, r.guardianKills)}</span>
       </li>`)}</ul>`
     : html`<p class="muted">No one has cleared a Waystone yet. The Star Atlas in the Guild Hall opens them for
-        characters at Paragon who have beaten Act 5.</p>`;
+        characters at Ascendancy who have beaten Act 5.</p>`;
 }
 
 export function messagePage(title: string, message: string) {

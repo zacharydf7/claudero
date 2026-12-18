@@ -5,8 +5,8 @@ with modifiers that make a run harder and pay more.
 
 ## Opening Waystones
 
-Waystones open at the Star Atlas in the Guild Hall, for a character who has reached Paragon and beaten the Valkyrie
-Queen at the top of Act 5. Once one of your characters has opened them, your account's other Paragon characters can
+Waystones open at the Star Atlas in the Guild Hall, for a character who has reached Ascendancy and beaten the Valkyrie
+Queen at the top of Act 5. Once one of your characters has opened them, your account's other Ascendancy characters can
 use them without beating Act 5.
 
 The Atlas always opens a plain Tier 1 Waystone for free. It also sells plain Waystones for 10 Marks per tier, up to
@@ -14,7 +14,7 @@ one tier past your account's best clear. A Waystone is used up when its run open
 others go in by talking to the Atlas and choosing **Go back in**.
 
 Elites and MVPs on Act 5's maps and in Act 4's and Act 5's Memory Rifts sometimes drop a Waystone for each party member
-there who has reached Paragon: an elite 1 time in 40 and an MVP 1 time in 4. It's Tier 1, 2 or 3, on a random map, with
+there who has reached Ascendancy: an elite 1 time in 40 and an MVP 1 time in 4. It's Tier 1, 2 or 3, on a random map, with
 up to one modifier.
 
 ## Tiers and maps

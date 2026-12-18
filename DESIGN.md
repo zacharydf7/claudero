@@ -1341,21 +1341,24 @@ in depth; a few starting points:
 
 - Class mastery, the backbone (npc/custom/mastery.txt): taking a class to a milestone gives every character on the
   account a permanent bonus in that class's flavor, so having one of each class adds up. Each of the 18 job lines (Bard
-  and Dancer apart) has three ranks: its second job, base level 99, and base 99 and job 70 as its transcendent class
-  (#101). Ranks 1 and 2 each give about 3% of something (Knight Max HP, Wizard MATK, Hunter ranged damage), and rank 3 a
+  and Dancer apart) has three ranks: its second job, base level 99, and base level 150 on its third class (#184).
+  Ranks 1 and 2 each give about 3% of something (Knight Max HP, Wizard MATK, Hunter ranged damage), and rank 3 a
   perk: a borrowed skill (Priest's Heal, Assassin's Cloaking), a passive (Blacksmith's attacks ignore size) or an effect
   on kill or death. The Mastery Keeper in the camp shows the ranks. Each account starts with 15 character slots
   and can buy up to 15 more, 250 Marks each, as Character Slot Expansion Cards in the Cash Shop.
 - Legacy (npc/custom/legacy.txt): an account-wide level that every character feeds. Legacy XP comes from kills (0.1% of
-  the monster's base EXP, half that at base level 99; in a party, each member on the map gets 105% of that), mastery
+  the monster's base EXP plus 0.01% per base level, and from base level 99 twice the monster's level (#184); in a
+  party, each member on the map gets 105% of that), mastery
   ranks, each MVP's first kill, waypoints and album set tiers. Each level up to 100 gives every character on the account
   a small bonus from a 10-level cycle (EXP, a stat point, Max HP or SP, Item Find, damage against bosses, movement speed
-  or regen, healing received), with a milestone every tenth level; levels past 100 add EXP and Item Find, up to +5%
-  each. The Legacy Keeper in each camp and @legacy show it.
-- Paragon (npc/custom/paragon.txt, ENDGAME.md section 4): from base level 99 on a third or fourth class, or a
-  Kagerou, Oboro, Rebellion or Summoner, every two base levels past 99 give a Paragon level, up to 50 at base 199
-  (#171). Each level is a point on a board of five paths (Might, Sorcery, Precision, Bulwark and Flow), five nodes
-  each, where every point adds a fixed step, spent with @paragon. Each level pays 1,000 Legacy XP.
+  or regen, healing received), with a milestone every tenth level. Levels 101 to 300 follow a second cycle with
+  bigger bonuses and a milestone every 50 levels, with the titles Eternal at 200 and Undying at 300 (#184). The Legacy
+  Keeper in each camp and @legacy show it.
+- Paragon, shown to players as Ascendancy since #184 (npc/custom/paragon.txt, ENDGAME.md section 4): from base level
+  99 on a third or fourth class, or a Kagerou, Oboro, Rebellion or Summoner, every two base levels past 99 give a
+  Paragon level (#171), up to 50 at base 199, or 88 at base 275 on a fourth class (#184). Each level is a point on a
+  board of five paths (Might, Sorcery, Precision, Bulwark and Flow), five nodes each, where every point adds a fixed
+  step, spent with @ascendancy (or @paragon). Each level pays 1,000 Legacy XP.
   Resetting the points is free five times, then costs Marks.
 - The portal's Paragon page (#104) shows each character's board as a tree and spends and resets points too. The
   portal can't change a character the map server holds, so it adds a row to web_request, and

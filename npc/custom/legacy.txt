@@ -1,12 +1,13 @@
 //===== Legacy ===============================================
 //= An account-wide level that every character feeds (DESIGN.md, "Alts and account progression"). Each level gives
 //= every character on the account a small permanent bonus from a 10-level cycle, which repeats up to level 100 with a
-//= milestone at every tenth level. Past 100, every tenth level adds EXP +1% or Item Find +1% in turn, up to +5% each.
+//= milestone at every tenth level. From 101 to 300 a second cycle with bigger bonuses repeats, with a milestone at
+//= every fiftieth level (#184).
 //=
 //= Legacy XP comes from:
-//= - Kills: 0.1% of the monster's base EXP, plus 0.01% for each base level, or 1% from base level 99 on. When two or
-//=   more party members on the map share it, each gets 105% of that, as with EXP. The Bestiary's kill hook
-//=   (bestiary.txt) calls F_LegacyKill.
+//= - Kills: 0.1% of the monster's base EXP, plus 0.01% for each base level, or from base level 99 on twice the
+//=   monster's level. When two or more party members on the map share it, each gets 105% of that, as with EXP. The
+//=   Bestiary's kill hook (bestiary.txt) calls F_LegacyKill.
 //= - Class mastery: 5,000 for each job line's rank 2 and 3,000 for its rank 3 (mastery.txt).
 //= - The first kill of each MVP: 1,000 (bestiary.txt).
 //= - Each waypoint discovered: 50 (acts.txt).
@@ -16,7 +17,7 @@
 //= The account keeps its level in #LegacyLv, the XP toward the next one in #LegacyXP, kill XP short of a whole point
 //= in #LegacyFrac (in ten-thousandths) and the highest tier paid for each album set in #LegacyAlb[<set>].
 //= OnPCStatCalcEvent runs without an NPC, so it reads only these. loot.txt adds the Item Find (F_LegacyFind). The
-//= level 100 title shows only in the Legacy Keeper and the announcement, like the album's titles.
+//= titles at levels 100, 200 and 300 show only in the Legacy Keeper and the announcement, like the album's titles.
 //============================================================
 
 a1_camp,58,148,5	script	Legacy Keeper	4_M_OLDFRIAR,{
@@ -50,8 +51,15 @@ OnInit:
 	setarray $@LegacyStat$, "STR", "AGI", "VIT", "INT", "DEX", "LUK";
 	setarray $@LegacyMilestone$, "Damage against all monsters +2%", "After-cast delay -2%",
 		"Resistance to every element +3%", "ASPD +2%", "Item Find +5%", "HP and SP regen +5%",
-		"Critical +2 and MATK +2%", "Cast time -3%", "Damage against bosses +5%",
+		"Critical +5 and MATK +2%", "Cast time -3%", "Damage against bosses +5%",
 		"All stats +1 and the title Legend";
+	// Past 100: the second cycle's bonus at each level's last digit, 0 to 9 (0 unless the level is a milestone), and
+	// the milestones at 150, 200, 250 and 300.
+	setarray $@LegacyHigh$, "Resistance to every element +1%", "Max HP +1%", "%s +2",
+		"Damage against all monsters +1%", "Item Find +1%", "Max SP +1%", "%s +2", "Healing received from skills +1%",
+		"EXP +1%", "ATK +1% and MATK +1%";
+	setarray $@LegacyHighMilestone$, "Damage against bosses +3%", "All stats +2 and the title Eternal",
+		"Damage against all monsters +3%", "All stats +3 and the title Undying";
 	end;
 
 OnCommand:
@@ -110,44 +118,47 @@ OnPCStatCalcEvent:
 	if (#LegacyLv <= 0)
 		end;
 	.@lv = min(#LegacyLv, 100);
-	.@over = #LegacyLv - .@lv;
+	.@high = min(#LegacyLv, 300);
 	for (.@s = 1; .@s <= 9; .@s++)
 		.@n[.@s] = callfunc("F_LegacySlot", .@s);
-	bonus2 bExpAddRace, RC_All, .@n[1] + min(5, (.@over + 10) / 20);
-	// The stat points go STR, AGI, VIT, INT, DEX, LUK and around again.
+	for (.@s = 0; .@s <= 9; .@s++)
+		.@m[.@s] = callfunc("F_LegacyHighSlot", .@s);
+	bonus2 bExpAddRace, RC_All, .@n[1] + .@m[8];
+	// The stat points go STR, AGI, VIT, INT, DEX, LUK and around again, one at a time up to level 100 and two at a
+	// time past it.
 	.@points = .@n[2] + .@n[8];
+	.@twos = .@m[2] + .@m[6];
 	setarray .@stat, bStr, bAgi, bVit, bInt, bDex, bLuk;
 	for (.@i = 0; .@i < 6; .@i++)
-		bonus .@stat[.@i], .@points / 6 + (.@i < .@points % 6);
-	bonus bMaxHPrate, .@n[3];
-	.@boss = .@n[5] + (.@lv >= 90 ? 5 : 0);
+		bonus .@stat[.@i], .@points / 6 + (.@i < .@points % 6) + 2 * (.@twos / 6 + (.@i < .@twos % 6));
+	bonus bMaxHPrate, .@n[3] + .@m[1];
+	.@boss = .@n[5] + (.@lv >= 90 ? 5 : 0) + (.@high >= 150 ? 3 : 0);
 	bonus2 bAddClass, Class_Boss, .@boss;
 	bonus2 bMagicAddClass, Class_Boss, .@boss;
-	bonus bMaxSPrate, .@n[6];
+	bonus bMaxSPrate, .@n[6] + .@m[5];
 	// Level 7's bonus is movement speed in odd cycles and regen in even ones.
 	bonus bSpeedAddRate, (.@n[7] + 1) / 2;
 	.@regen = .@n[7] / 2 + (.@lv >= 60 ? 5 : 0);
 	bonus bHPrecovRate, .@regen;
 	bonus bSPrecovRate, .@regen;
-	bonus bHealPower2, .@n[9];
-	if (.@lv >= 10) {
-		bonus2 bAddRace, RC_All, 2;
-		bonus2 bMagicAddRace, RC_All, 2;
-	}
+	bonus bHealPower2, .@n[9] + .@m[7];
+	.@all = (.@lv >= 10 ? 2 : 0) + .@m[3] + (.@high >= 250 ? 3 : 0);
+	bonus2 bAddRace, RC_All, .@all;
+	bonus2 bMagicAddRace, RC_All, .@all;
+	bonus bAtkRate, .@m[9];
+	bonus bMatkRate, .@m[9];
 	if (.@lv >= 20)
 		bonus bDelayrate, -2;
-	if (.@lv >= 30)
-		bonus2 bSubEle, Ele_All, 3;
+	bonus2 bSubEle, Ele_All, (.@lv >= 30 ? 3 : 0) + .@m[0];
 	if (.@lv >= 40)
 		bonus bAspdRate, 2;
 	if (.@lv >= 70) {
-		bonus bCritical, 2;
+		bonus bCritical, 5;
 		bonus bMatkRate, 2;
 	}
 	if (.@lv >= 80)
 		bonus bCastrate, -3;
-	if (.@lv >= 100)
-		bonus bAllStats, 1;
+	bonus bAllStats, (.@lv >= 100) + (.@high >= 200 ? 2 : 0) + (.@high >= 300 ? 3 : 0);
 	end;
 }
 
@@ -156,7 +167,8 @@ function	script	F_Legacy	{
 	.@lv = #LegacyLv;
 	while (true) {
 		mes "[Legacy Keeper]";
-		mes "Legacy level: ^0000FF" + .@lv + "^000000" + (.@lv >= 100 ? " (Legend)" : "");
+		.@title$ = callfunc("F_LegacyTitle", .@lv);
+		mes "Legacy level: ^0000FF" + .@lv + "^000000" + (.@title$ != "" ? " (" + .@title$ + ")" : "");
 		mes "XP: " + callfunc("F_InsertComma", #LegacyXP) + " of "
 			+ callfunc("F_InsertComma", callfunc("F_LegacyNeed", .@lv + 1));
 		for (.@next = .@lv + 1; .@next <= .@lv + 10; .@next++)
@@ -178,38 +190,50 @@ function	script	F_Legacy	{
 			.@min = min(.@lv, 100);
 			for (.@s = 1; .@s <= 9; .@s++)
 				.@n[.@s] = callfunc("F_LegacySlot", .@s);
+			for (.@s = 0; .@s <= 9; .@s++)
+				.@m[.@s] = callfunc("F_LegacyHighSlot", .@s);
 			mes "Every character on your account has:";
-			mes "- EXP +" + (.@n[1] + min(5, (.@lv - .@min + 10) / 20)) + "%";
+			mes "- EXP +" + (.@n[1] + .@m[8]) + "%";
 			.@points = .@n[2] + .@n[8];
+			.@twos = .@m[2] + .@m[6];
 			.@stats$ = "";
 			for (.@i = 0; .@i < 6 && .@i < .@points; .@i++)
-				.@stats$ += (.@i ? ", " : "") + $@LegacyStat$[.@i] + " +" + (.@points / 6 + (.@i < .@points % 6));
+				.@stats$ += (.@i ? ", " : "") + $@LegacyStat$[.@i] + " +" + (.@points / 6 + (.@i < .@points % 6)
+					+ 2 * (.@twos / 6 + (.@i < .@twos % 6)));
 			if (.@points)
 				mes "- " + .@stats$;
-			mes "- Max HP +" + .@n[3] + "%, Max SP +" + .@n[6] + "%";
+			mes "- Max HP +" + (.@n[3] + .@m[1]) + "%, Max SP +" + (.@n[6] + .@m[5]) + "%";
 			mes "- Item Find +" + callfunc("F_LegacyFind") + "%";
-			mes "- Damage against bosses +" + (.@n[5] + (.@min >= 90 ? 5 : 0)) + "%";
+			mes "- Damage against bosses +" + (.@n[5] + (.@min >= 90 ? 5 : 0) + (.@lv >= 150 ? 3 : 0)) + "%";
 			mes "- Movement speed +" + ((.@n[7] + 1) / 2) + "%, HP and SP regen +"
 				+ (.@n[7] / 2 + (.@min >= 60 ? 5 : 0)) + "%";
-			mes "- Healing received from skills +" + .@n[9] + "%";
+			mes "- Healing received from skills +" + (.@n[9] + .@m[7]) + "%";
+			if (.@lv > 100) {
+				mes "- Damage against all monsters +" + (2 + .@m[3] + (.@lv >= 250 ? 3 : 0)) + "%";
+				mes "- ATK and MATK +" + .@m[9] + "%, resistance to every element +" + (3 + .@m[0]) + "%";
+			}
 			mes "- Every milestone you've reached";
 			next;
 			break;
 		case 2:
 			next;
 			mes "[Legacy Keeper]";
-			mes "Every tenth level up to 100 is a milestone:";
+			mes "Every tenth level up to 100 is a milestone, and then every fiftieth up to 300:";
 			for (.@i = 0; .@i < 10; .@i++)
 				mes (.@lv >= .@i * 10 + 10 ? "^008800" : "^777777") + "Level " + (.@i * 10 + 10) + ": "
 					+ $@LegacyMilestone$[.@i] + "^000000";
+			for (.@i = 0; .@i < 4; .@i++)
+				mes (.@lv >= .@i * 50 + 150 ? "^008800" : "^777777") + "Level " + (.@i * 50 + 150) + ": "
+					+ $@LegacyHighMilestone$[.@i] + "^000000";
 			next;
 			break;
 		case 3:
 			next;
 			mes "[Legacy Keeper]";
 			.@rate = getbattleflag("party_share_each_rate");
-			mes "- Kills: 0.1% of the monster's base EXP, plus 0.01% for each of your base levels, or 1% from base level "
-				+ "99 on. In a party, each member on the map gets " + (.@rate > 0 ? .@rate : 100) + "% of that.";
+			mes "- Kills: 0.1% of the monster's base EXP, plus 0.01% for each of your base levels. From base "
+				+ "level 99 on, twice the monster's level instead. In a party, each member on the map gets "
+				+ (.@rate > 0 ? .@rate : 100) + "% of that.";
 			mes "- Class mastery: " + callfunc("F_InsertComma", $@LegacyRank[2]) + " at rank 2 and "
 				+ callfunc("F_InsertComma", $@LegacyRank[3]) + " at rank 3.";
 			mes "- The first kill of each MVP: " + callfunc("F_InsertComma", $@LegacyMvp) + ".";
@@ -217,7 +241,7 @@ function	script	F_Legacy	{
 			mes "- Each waypoint discovered: " + $@LegacyWaypoint + ".";
 			mes "- Each album set: " + $@LegacyAlbum[1] + " at half, " + callfunc("F_InsertComma", $@LegacyAlbum[2])
 				+ " at full and " + callfunc("F_InsertComma", $@LegacyAlbum[3]) + " with its boss cards.";
-			mes "Past level 100, every tenth level adds EXP +1% or Item Find +1% in turn, up to +5% each.";
+			mes "Past level 100, a second cycle of bigger bonuses runs up to level 300.";
 			next;
 			break;
 		default:
@@ -238,14 +262,37 @@ function	script	F_LegacySlot	{
 	return .@lv / 10 + (.@lv % 10 >= getarg(0));
 }
 
+// F_LegacyHighSlot <slot>: how many times the account's levels from 101 to 300 have given the second cycle's bonus
+// for <slot> (0 to 9). Slot 0 skips the milestones at every fiftieth level.
+function	script	F_LegacyHighSlot	{
+	.@over = min(#LegacyLv, 300) - 100;
+	if (.@over <= 0)
+		return 0;
+	if (!getarg(0))
+		return .@over / 10 - .@over / 50;
+	return .@over / 10 + (.@over % 10 >= getarg(0));
+}
+
+// F_LegacyTitle <level>: the title that Legacy level <level> has earned, or "" for none.
+function	script	F_LegacyTitle	{
+	.@lv = getarg(0);
+	return .@lv >= 300 ? "Undying" : .@lv >= 200 ? "Eternal" : .@lv >= 100 ? "Legend" : "";
+}
+
 // F_LegacyReward <level>: the bonus that Legacy level <level> gives, or "" for none.
 function	script	F_LegacyReward	{
 	.@lv = getarg(0);
 	if (.@lv > 100) {
-		.@over = .@lv - 100;
-		if (.@over > 100 || .@over % 10)
+		if (.@lv > 300)
 			return "";
-		return .@over / 10 % 2 ? "EXP +1%" : "Item Find +1%";
+		if (.@lv % 50 == 0)
+			return $@LegacyHighMilestone$[.@lv / 50 - 3];
+		.@slot = .@lv % 10;
+		if (.@slot != 2 && .@slot != 6)
+			return $@LegacyHigh$[.@slot];
+		// The stat this level raises follows the second cycle's stat levels before it.
+		.@twos = (.@lv - 101) / 10 * 2 + (.@slot == 6);
+		return sprintf($@LegacyHigh$[.@slot], $@LegacyStat$[.@twos % 6]);
 	}
 	if (.@lv % 10 == 0)
 		return $@LegacyMilestone$[.@lv / 10 - 1];
@@ -261,19 +308,23 @@ function	script	F_LegacyReward	{
 
 // F_LegacyFind: the Item Find that Legacy gives, in percent, for loot.txt.
 function	script	F_LegacyFind	{
-	return callfunc("F_LegacySlot", 4) + (#LegacyLv >= 50 ? 5 : 0) + min(5, max(0, #LegacyLv - 100) / 20);
+	return callfunc("F_LegacySlot", 4) + (#LegacyLv >= 50 ? 5 : 0) + callfunc("F_LegacyHighSlot", 4);
 }
 
 // F_LegacyKill <monster>, <sharers>: gives the attached player their Legacy XP for a kill shared by <sharers> party
 // members.
 function	script	F_LegacyKill	{
-	.@exp = getmonsterinfo(getarg(0), MOB_BASEEXP);	// already scaled by the server's EXP rate
 	.@sharers = getarg(1);
-	// In ten-thousandths of a point: 10 for each point of EXP and 1 more for each base level, 100 from base level 99
-	// on (renewal's EXP grows far slower with level than pre-renewal's did), and each sharer gets
-	// party_share_each_rate percent of that (conf/import/battle_conf.txt), as with EXP.
+	// In ten-thousandths of a point: 10 for each point of the monster's base EXP (already scaled by the server's EXP
+	// rate) and 1 more for each base level, or from base level 99 on two whole points for each of the monster's levels,
+	// since renewal's EXP climbs too steeply past level 100 to follow (#184). Each sharer gets party_share_each_rate
+	// percent of that (conf/import/battle_conf.txt), as with EXP.
+	if (BaseLevel >= 99)
+		.@frac = getmonsterinfo(getarg(0), MOB_LV) * 20000;
+	else
+		.@frac = getmonsterinfo(getarg(0), MOB_BASEEXP) * (10 + BaseLevel);
 	.@rate = getbattleflag("party_share_each_rate");
-	.@frac = .@exp * (BaseLevel >= 99 ? 100 : 10 + BaseLevel) * (.@sharers > 1 && .@rate > 0 ? .@rate : 100) / 100;
+	.@frac = .@frac * (.@sharers > 1 && .@rate > 0 ? .@rate : 100) / 100;
 	if (isequipped(61194))
 		.@frac = .@frac * 5 / 4;	// Heirloom Signet: +25%
 	.@frac += #LegacyFrac;
@@ -299,9 +350,10 @@ function	script	F_LegacyAddXP	{
 	}
 	if (.@lv == #LegacyLv)
 		return;
-	.@legend = #LegacyLv < 100 && .@lv >= 100;
+	.@title$ = callfunc("F_LegacyTitle", .@lv);
+	.@new = .@title$ != callfunc("F_LegacyTitle", #LegacyLv);
 	#LegacyLv = .@lv;
-	announce strcharinfo(0) + "'s account reached Legacy level " + .@lv + (.@legend ? " and the title Legend" : "")
+	announce strcharinfo(0) + "'s account reached Legacy level " + .@lv + (.@new ? " and the title " + .@title$ : "")
 		+ "!", bc_all, 0xFFD700;
 	specialeffect2 EF_ANGEL;
 	recalculatestat;

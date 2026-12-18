@@ -29,7 +29,7 @@ test("parseGuide_ShouldThrow_WhenGivenNoTitle", () => {
 test("loadGuides_ShouldLoadEveryGuide_WhenCalled", () => {
   assert.deepEqual(loadGuides().map((guide) => guide.slug),
     ["getting-started", "commands", "camp", "loot", "masterworks", "stars", "crafting", "hatter", "marks", "album",
-      "legacy", "mastery", "lasting", "armory", "paragon", "guild-hall", "expeditions", "ventures", "waystones",
+      "legacy", "mastery", "lasting", "armory", "ascendancy", "guild-hall", "expeditions", "ventures", "waystones",
       "rifts", "christmas"]);
 });
 
@@ -99,7 +99,7 @@ test("albumGuide_ShouldMatchTheGamesAlbum_WhenGivenItsAlbumData", () => {
 });
 
 test("legacyGuide_ShouldMatchTheGamesLegacy_WhenGivenItsLegacyData", () => {
-  const { slots, stats, milestones } = loadBonuses().legacy;
+  const { slots, stats, milestones, high, highMilestones } = loadBonuses().legacy;
   const text = readFileSync(new URL("../src/guides/legacy.md", import.meta.url), "utf8").replace(/\s+/g, " ");
   const xp = (level: number) => legacyNeed(level).toLocaleString("en-US");
   assert.ok(text.includes(`${xp(1)} for level 1, ${xp(10)} for level 10, ${xp(50)} for level 50 and ${xp(100)} for `
@@ -107,7 +107,10 @@ test("legacyGuide_ShouldMatchTheGamesLegacy_WhenGivenItsLegacyData", () => {
   for (const slot of [1, 3, 4, 5, 6, 9]) assert.ok(text.includes(`**${slot}:** ${slots[slot]}.`), slots[slot]);
   assert.ok(text.includes(`in the order ${stats.join(", ")} and around again`));
   milestones.forEach((milestone, i) => assert.ok(text.includes(`**Level ${i * 10 + 10}:** ${milestone}.`), milestone));
-  assert.ok(text.includes(`from 110 to ${LEGACY_LAST} adds`));
+  for (const slot of [1, 3, 4, 5, 7, 8, 9, 0]) assert.ok(text.includes(`**${slot}:** ${high[slot]}.`), high[slot]);
+  highMilestones.forEach((milestone, i) =>
+    assert.ok(text.includes(`**Level ${i * 50 + 150}:** ${milestone}.`), milestone));
+  assert.ok(text.includes(`From level 101 to ${LEGACY_LAST}, a second cycle`));
   assert.ok(text.includes(`Levels past ${LEGACY_LAST} add nothing`));
 });
 
@@ -295,10 +298,10 @@ test("armoryGuide_ShouldMatchTheGamesArmory_WhenGivenItsRanksAndStock", () => {
   assert.equal(ammo.size, 20);
 });
 
-test("paragonGuide_ShouldMatchTheGamesBoard_WhenGivenItsParagonData", () => {
+test("ascendancyGuide_ShouldMatchTheGamesBoard_WhenGivenItsParagonData", () => {
   const data = loadParagon();
-  const text = readFileSync(new URL("../src/guides/paragon.md", import.meta.url), "utf8").replaceAll("\r\n", "\n");
-  assert.match(text, new RegExp(`the first at base level ${data.from + data.every}, and the highest,\\s+level ${
+  const text = readFileSync(new URL("../src/guides/ascendancy.md", import.meta.url), "utf8").replaceAll("\r\n", "\n");
+  assert.match(text, new RegExp(`the first at base level ${data.from + data.every},\\s+and the highest,\\s+level ${
     data.cap}, at base level ${data.from + data.cap * data.every}\\.`));
   assert.equal(/Resets are\s+free for now/.test(text), data.fees === 0);
   data.paths.forEach((path, p) => {

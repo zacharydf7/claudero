@@ -27,7 +27,7 @@ OnPCStatCalcEvent:
 
 OnCommand:
 	.@ready = callfunc("F_ParagonReady");
-	dispbottom "Honors" + (.@ready ? "" : " (they work once this character reaches Paragon; @paragon says how)") +
+	dispbottom "Honors" + (.@ready ? "" : " (they work once this character reaches Ascendancy; @ascendancy says how)") +
 		":";
 	for (.@h = 1; .@h < getarraysize($@HonorName$); .@h++) {
 		if ($@HonorName$[.@h] == "")
@@ -48,7 +48,7 @@ function	script	F_HonorCheck	{
 				#Honor[.@h] = 1;
 				.@new = 1;
 				dispbottom "Honor earned: " + $@HonorName$[.@h] + " (" + $@HonorText$[.@h] + "). It works on every " +
-					"character on your account once they reach Paragon; @honors lists your Honors.", 0x66FF66;
+					"character on your account once they reach Ascendancy; @honors lists your Honors.", 0x66FF66;
 			}
 		}
 	}
