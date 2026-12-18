@@ -1579,7 +1579,7 @@ int32 skill_additional_effect( block_list* src, block_list *bl, uint16 skill_id,
 	return 0;
 }
 
-int32 skill_onskillusage(map_session_data *sd, block_list *bl, uint16 skill_id, t_tick tick, int16 x = -1, int16 y = -1) {
+int32 skill_onskillusage(map_session_data *sd, block_list *bl, uint16 skill_id, uint16 trigger_lv, t_tick tick, int16 x = -1, int16 y = -1) {
 	if( sd == nullptr || !skill_id )
 		return 0;
 
@@ -1612,6 +1612,9 @@ int32 skill_onskillusage(map_session_data *sd, block_list *bl, uint16 skill_id, 
 			continue;
 
 		uint16 skill_lv = it.lv ? it.lv : 1;
+
+		if ((it.flag & AUTOSPELL_TRIGGER_LEVEL) && trigger_lv)
+			skill_lv = trigger_lv;
 
 		if (it.flag & AUTOSPELL_FORCE_RANDOM_LEVEL)
 			skill_lv = rnd_value<uint16>( 1, skill_lv ); //random skill_lv
@@ -3275,7 +3278,7 @@ int64 skill_attack (int32 attack_type, block_list* src, block_list *dsrc, block_
 				break;
 		}
 		if( sd )
-			skill_onskillusage(sd, bl, skill_id, tick);
+			skill_onskillusage(sd, bl, skill_id, skill_lv, tick);
 	}
 
 	if (!(flag&2)) {
@@ -4610,7 +4613,7 @@ int32 skill_castend_nodamage_id (block_list *src, block_list *bl, uint16 skill_i
 		{// consume arrow on last invocation to this skill.
 			battle_consume_ammo(sd, skill_id, skill_lv);
 		}
-		skill_onskillusage(sd, bl, skill_id, tick);
+		skill_onskillusage(sd, bl, skill_id, skill_lv, tick);
 		// perform skill requirement consumption
 		if (!(flag&SKILL_NOCONSUME_REQ))
 			skill_consume_requirement(sd,skill_id,skill_lv,2);
@@ -5457,7 +5460,7 @@ int32 skill_castend_pos2(block_list* src, int32 x, int32 y, uint16 skill_id, uin
 		{// consume arrow if this is a ground skill
 			battle_consume_ammo(sd, skill_id, skill_lv);
 		}
-		skill_onskillusage(sd, nullptr, skill_id, tick, x, y);
+		skill_onskillusage(sd, nullptr, skill_id, skill_lv, tick, x, y);
 		// perform skill requirement consumption
 		if (!(flag&SKILL_NOCONSUME_REQ))
 			skill_consume_requirement(sd,skill_id,skill_lv,2);

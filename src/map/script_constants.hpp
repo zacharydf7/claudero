@@ -10850,6 +10850,7 @@
 	export_constant(AUTOSPELL_FORCE_TARGET);
 	export_constant(AUTOSPELL_FORCE_RANDOM_LEVEL);
 	export_constant(AUTOSPELL_FORCE_ALL);
+	export_constant(AUTOSPELL_TRIGGER_LEVEL);
 
 	/* stats */
 	export_constant(PARAM_STR);

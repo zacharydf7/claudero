@@ -7,6 +7,9 @@
 //= - Below base level 99, each act boss's first kill after rebirth fills the current base and job level
 //=   (F_RebirthBossKill, a kill hook). RebirthBosses holds the bosses beaten, and the Job Master clears it at rebirth.
 //= - The title Twice-Born (achievement 290001) and a faint white aura, which @aura turns off or on (F_RebirthMarks).
+//= - A perk for its class line, in its transcendent and third classes too (OnPCStatCalcEvent):
+//=   - Wizard line, Echoing Bolts: Fire Bolt, Cold Bolt, Lightning Bolt and Earth Spike have a 20% chance to cast
+//=     again on the same target, for free, at the level cast (AUTOSPELL_TRIGGER_LEVEL).
 //============================================================
 
 // callfunc("F_Reborn"): whether the attached character is transcendent, as pc.cpp's pc_resetstate counts it: a
@@ -79,7 +82,14 @@ OnAura:
 	end;
 
 OnPCStatCalcEvent:
-	if (callfunc("F_Reborn") && BaseLevel < 99)
+	if (!callfunc("F_Reborn"))
+		end;
+	if (BaseLevel < 99)
 		bonus2 bExpAddRace, RC_All, 100;
+	if ((eaclass() & EAJ_UPPERMASK) == EAJ_WIZARD) {
+		setarray .@bolt, MG_FIREBOLT, MG_COLDBOLT, MG_LIGHTNINGBOLT, WZ_EARTHSPIKE;
+		for (.@i = 0; .@i < getarraysize(.@bolt); .@i++)
+			bonus5 bAutoSpellOnSkill, .@bolt[.@i], .@bolt[.@i], 1, 200, AUTOSPELL_TRIGGER_LEVEL;
+	}
 	end;
 }

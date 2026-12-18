@@ -403,6 +403,7 @@ bonus5 bAutoSpellOnSkill,sk,x,y,n,i;	Adds a n/10% chance to autospell skill x at
                                     	i provides additional options (bitfield):
                                     	  &1 = forces the skill to be casted on self, rather than on the target of skill sk
                                     	  &2 = random skill level in [1..y] is chosen
+                                    	  &4 = cast at the level skill sk was used at, instead of y (custom)
 
 ===================
 | 6. Misc Bonuses |

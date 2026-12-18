@@ -300,7 +300,8 @@ enum e_autospell_flags{
 	AUTOSPELL_FORCE_SELF = 0x0,
 	AUTOSPELL_FORCE_TARGET = 0x1,
 	AUTOSPELL_FORCE_RANDOM_LEVEL = 0x2,
-	AUTOSPELL_FORCE_ALL = 0x3
+	AUTOSPELL_FORCE_ALL = 0x3,
+	AUTOSPELL_TRIGGER_LEVEL = 0x4, // Custom: bAutoSpellOnSkill casts at the level of the skill that set it off (#171)
 };
 
 /// AutoSpell bonus struct
