@@ -1870,6 +1870,7 @@ OnTimer20500:
 OnStart:
 	enablenpc instance_npcname("#ghmemorialmob07");
 	monster 'map_name$[1],158,255,"Amdarais",2476,1,instance_npcname("#ghmemorialmob07") + "::OnMyMobDead";// MG_AMDARAIS
+	setunitdata $@mobid[0], UMOB_KILLEVENT, 1;	// Custom: the kill hooks count it (memory_instances.txt)
 	'boss_id = $@mobid[0];
 	unittalk 'boss_id, "Run away... run away from me...";
 	initnpctimer;

@@ -2107,6 +2107,7 @@ OnTimer10500:
 	mapannounce .@map$,"You'll soon know. Mine is the face of death!",bc_map,"0x00ffcc";
 	stopnpctimer;
 	monster .@map$,156,147,"Naght Sieger",1956,1,instance_npcname("#4th Beeper")+"::OnMyMobDead";
+	setunitdata $@mobid[0], UMOB_KILLEVENT, 1;	// Custom: the kill hooks count it (memory_instances.txt)
 	end;
 
 OnMyMobDead:

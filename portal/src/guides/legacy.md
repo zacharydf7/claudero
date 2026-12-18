@@ -18,6 +18,7 @@ characters.
 - **Class mastery:** 5,000 for each job line's mastery rank 2 and 3,000 for its rank 3. The Mastery Keeper in each
   camp shows the ranks.
 - **The first kill of each MVP:** 1,000.
+- **The first clear of each Memory Instance:** 1,000 (see the [Memory Rifts guide](/guide/rifts)).
 - **Waypoints:** 50 for each one you discover.
 - **Map stars:** 1,000 for mastering a map (every star it has), or 2,000 on a map with a Conqueror star, and 5,000
   for mastering every map of an act (or of Lutie, while Christmas runs).

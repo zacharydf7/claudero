@@ -521,6 +521,7 @@ OnInstanceInit:
 OnEnable:
 	enablenpc instance_npcname("#Summon Boss");
 	monster 'map_name$,143,158,"Bangungot",2317,1,instance_npcname("#Summon Boss") + "::OnMyMobDead";
+	setunitdata $@mobid[0], UMOB_KILLEVENT, 1;	// Custom: the kill hooks count it (memory_instances.txt)
 	donpcevent instance_npcname("#Boss Room Entry") + "::OnEnableEntry";
 	donpcevent instance_npcname("#Boss Room Entry") + "::OnEnable";
 	end;

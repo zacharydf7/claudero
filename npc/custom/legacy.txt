@@ -213,6 +213,7 @@ function	script	F_Legacy	{
 			mes "- Class mastery: " + callfunc("F_InsertComma", $@LegacyRank[2]) + " at rank 2 and "
 				+ callfunc("F_InsertComma", $@LegacyRank[3]) + " at rank 3.";
 			mes "- The first kill of each MVP: " + callfunc("F_InsertComma", $@LegacyMvp) + ".";
+			mes "- The first clear of each Memory Instance: " + callfunc("F_InsertComma", $@LegacyMvp) + ".";
 			mes "- Each waypoint discovered: " + $@LegacyWaypoint + ".";
 			mes "- Each album set: " + $@LegacyAlbum[1] + " at half, " + callfunc("F_InsertComma", $@LegacyAlbum[2])
 				+ " at full and " + callfunc("F_InsertComma", $@LegacyAlbum[3]) + " with its boss cards.";

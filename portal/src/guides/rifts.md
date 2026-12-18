@@ -43,3 +43,23 @@ bestiary, and monsters drop loot as they do anywhere.
 The bestiary's **Memory Rifts I've entered** lists the rift maps you've visited and their monsters. On the site's
 [Database](/database), a rift map or a monster that lives only in rifts shows whether it's open this week, or the
 Monday it opens next.
+
+## Memory Instances
+
+The same NPCs also open **Memory Instances**: a few of the old world's instances, as they were, for a party. Choose
+**Memory Instances**, then pick one. The list shows the power each takes and the party it was built for. Each camp
+opens its own:
+
+- **Hunter's Rest (Act 1):** for third classes, Bangungot Hospital from base level 100 and Old Glast Heim from 130.
+- **Dunewatch (Act 2):** Orc's Memory, from base level 30.
+- **Vinehaven (Act 3):** Endless Tower, from base level 50.
+- **Lanternhold (Act 4):** Sealed Shrine, from base level 75.
+- **Skyreach (Act 5):** Nidhogg's Nest, from base level 70.
+
+They only open for a party, so if you're on your own, the NPC offers to make you a party of one. The party leader
+opens the instance, and the rest of the party steps in through the same NPC. Each instance keeps its classic cooldown
+for every character who enters, shown by its timer in your quest log; until it runs out you can only go back into the
+run you were in. No classic quests are needed first. Leaving brings you back beside the NPC.
+
+The monsters and drops are the classic ones. The first time any of your characters is there when an instance's last
+boss falls, your account gets 1,000 Legacy XP (see the [Legacy guide](/guide/legacy)).

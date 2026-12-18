@@ -1,0 +1,186 @@
+//===== Memory Instances =====================================
+//= rAthena's official instances (npc/instances, npc/re/instances), opened from the camps (#173). Their entrance NPCs
+//= stand in the classic towns, which players never reach, so each camp's instance guide (F_GuideMenu in
+//= instances.txt) lists the ones for its act and lets a party straight in, without the official prerequisite quests.
+//= Official cooldowns, monsters and drops stay as they are. The official exits lead to classic maps; a player who
+//= arrives on one of them from here goes back beside the guide (OnPCLoadMapEvent below). The first time any of an
+//= account's characters is there when an instance's last boss falls, it gets a one-time Legacy XP reward, as for an
+//= MVP's first kill (F_MemKill, a kill hook). Those bosses are spawned with a death event, which skips the kill hooks
+//= unless UMOB_KILLEVENT is set, so the official scripts set it on each (marked Custom).
+//============================================================
+
+-	script	MemoryInstances	-1,{
+	end;
+
+OnInit:
+	// Each instance: its instance_db.yml name, the name shown, the camp that lists it, the base level it takes, the
+	// level range its recommended power comes from (its entry level to its last boss's), the party it was built for,
+	// the quest whose timer is its cooldown, the quests set on entry, the quests cleared when the cooldown ends, the
+	// quests set before entry when not begun (instances that read them inside), and its last boss with its map.
+	setarray $@MemName$, "Orc's Memory", "Endless Tower", "Sealed Catacomb", "Nidhoggur's Nest",
+		"Bangungot Hospital 2F", "Old Glast Heim";
+	setarray $@MemLabel$, "Orc's Memory", "Endless Tower", "Sealed Shrine", "Nidhogg's Nest", "Bangungot Hospital",
+		"Old Glast Heim";
+	setarray $@MemAct, 2, 3, 4, 5, 1, 1;
+	setarray $@MemMinLv, 30, 50, 75, 70, 100, 130;
+	setarray $@MemPowerLv, 35, 50, 75, 90, 100, 130;
+	setarray $@MemBossLv, 80, 99, 98, 117, 115, 150;
+	setarray $@MemParty, 3, 4, 4, 6, 3, 5;
+	setarray $@MemCool, 12059, 60200, 3040, 3135, 9223, 12317;
+	setarray $@MemSet$, "12059", "60200,60201", "3040", "3135,3136", "9222,9223,9224", "12317";
+	setarray $@MemErase$, "12059", "60200,60201", "3040,3041,3045", "3135,3136", "9222,9223,9224", "12317,12322";
+	setarray $@MemPre$, "", "", "", "", "", "12318";
+	setarray $@MemBoss, 1984, 1956, 1929, 2022, 2317, 2476;
+	setarray $@MemBossMap$, "2@orcs", "6@tower", "2@cata", "2@nyd", "1@ma_h", "2@gl_k";
+	// Where each act's guide stands, as the instance guides' own exits (instances.txt).
+	setarray $@MemBackX, 0, 48, 346, 170, 214, 115;
+	setarray $@MemBackY, 0, 126, 206, 95, 188, 154;
+	// Instance IDs start again from 1 when the server starts, so a character's run is kept with the start time. A
+	// script reload resets it too, so after one, those on a cooldown can't step back into a run they left.
+	$@MemBoot = gettimetick(2);
+	// The classic maps the official exits lead to.
+	setarray .Exits$, "alberta", "e_tower", "monk_test", "gef_fild10", "man_in01", "mid_camp", "nyd_dun02", "spl_in01",
+		"glast_01", "ma_dun01";
+	for (.@i = 0; .@i < getarraysize(.Exits$); .@i++)
+		setmapflag .Exits$[.@i], MF_LOADEVENT;
+	end;
+
+OnPCLoadMapEvent:
+	if (!MemBack || inarray(.Exits$, strcharinfo(3)) < 0)
+		end;
+	.@act = MemBack;
+	MemBack = 0;
+	warp "a" + .@act + "_camp", $@MemBackX[.@act], $@MemBackY[.@act];
+	end;
+}
+
+// F_MemInst <act>, "<guide>": a camp guide's list of the Memory Instances its camp opens.
+function	script	F_MemInst	{
+	.@act = getarg(0);
+	for (.@i = 0; .@i < getarraysize($@MemName$); .@i++) {
+		if ($@MemAct[.@i] != .@act)
+			continue;
+		.@list[.@n] = .@i;
+		.@n++;
+		// Menu options don't wrap, so each stays short: the name, its power and its party.
+		.@menu$ += $@MemLabel$[.@i] + ", power " + callfunc("F_RecPower", $@MemPowerLv[.@i], $@MemBossLv[.@i])
+			+ ", party of " + $@MemParty[.@i] + ":";
+	}
+	mes "[" + getarg(1) + "]";
+	mes "Some places from the old world are kept whole in memory, as they were. I can open them for a party.";
+	mes "^777777(Each shows the power it takes and the party it was built for. Your power is " + callfunc("F_Power", 0)
+		+ ".)^000000";
+	next;
+	.@k = select(.@menu$ + "Leave it") - 1;
+	if (.@k == .@n)
+		close;
+	callfunc "F_MemEnter", .@list[.@k], getarg(1);
+	end;
+}
+
+// F_MemEnter <instance>, "<guide>": opens one of the Memory Instances for the attached player's party, or lets them
+// into their party's run, with its official cooldown per character. A run during the cooldown is open only to those
+// who entered it before it began.
+function	script	F_MemEnter	{
+	.@i = getarg(0);
+	.@guide$ = "[" + getarg(1) + "]";
+	.@label$ = $@MemLabel$[.@i];
+	mes .@guide$;
+	if (BaseLevel < $@MemMinLv[.@i]) {
+		mes .@label$ + " opens from base level " + $@MemMinLv[.@i] + ".";
+		close;
+	}
+	if (!getcharid(1)) {
+		mes .@label$ + " only opens for a party, even a party of one. Shall I write you into one?";
+		next;
+		if (select("Make a party of one:Not now") == 2)
+			close;
+		if (party_create(strcharinfo(0), getcharid(0), 0, 0) == -3)
+			party_create strcharinfo(0) + "'s Party", getcharid(0), 0, 0;
+		for (.@t = 0; .@t < 10; .@t++) {
+			if (getcharid(1))
+				break;
+			sleep2 200;
+		}
+		mes .@guide$;
+		if (!getcharid(1)) {
+			mes "That didn't take. Make a party with /organize and a name, then ask me again.";
+			close;
+		}
+		mes "There: a party of one, under your name.";
+		next;
+		mes .@guide$;
+	}
+	.@state = checkquest($@MemCool[.@i], PLAYTIME);
+	if (.@state == 2) {
+		explode(.@erase$, $@MemErase$[.@i], ",");
+		for (.@e = 0; .@e < getarraysize(.@erase$); .@e++) {
+			if (checkquest(atoi(.@erase$[.@e])) != -1)
+				erasequest atoi(.@erase$[.@e]);
+		}
+		.@state = -1;
+	}
+	.@run$ = "MemRun_" + .@i + "$";
+	if (.@state != -1 && $@MemBoot + ":" + instance_id(IM_PARTY) != getd(.@run$)) {
+		mes "You've been through " + .@label$ + " too recently. Its timer in your quest log shows when it opens for " +
+			"you again.";
+		close;
+	}
+	if (!instance_id(IM_PARTY)) {
+		if (!is_party_leader()) {
+			mes "Your party leader opens " + .@label$ + ". Once it's open, come back and I'll let you in.";
+			close;
+		}
+		if (instance_create($@MemName$[.@i]) < 0) {
+			mes "The memory won't open right now. Try again in a moment.";
+			close;
+		}
+	}
+	.@run = instance_id(IM_PARTY);
+	if (instance_mapname($@MemBossMap$[.@i], .@run) == $@MemBossMap$[.@i]) {
+		mes "Your party already has another instance open. It closes once it's been empty for a while.";
+		close;
+	}
+	explode(.@pre$, $@MemPre$[.@i], ",");
+	for (.@e = 0; .@e < getarraysize(.@pre$); .@e++) {
+		if (.@pre$[.@e] != "") {
+			if (checkquest(atoi(.@pre$[.@e])) == -1)
+				setquest atoi(.@pre$[.@e]);
+		}
+	}
+	MemBack = $@MemAct[.@i];
+	close2;
+	if (instance_enter($@MemName$[.@i]) != IE_OK) {
+		MemBack = 0;
+		dispbottom "The memory closed before you could step in.";
+		end;
+	}
+	if (.@state == -1) {
+		setd .@run$, $@MemBoot + ":" + .@run;
+		explode(.@set$, $@MemSet$[.@i], ",");
+		for (.@e = 0; .@e < getarraysize(.@set$); .@e++) {
+			if (checkquest(atoi(.@set$[.@e])) != -1)
+				erasequest atoi(.@set$[.@e]);
+			setquest atoi(.@set$[.@e]);
+		}
+	}
+	end;
+}
+
+// F_MemKill (a kill hook, killhook.txt): the first time any of an account's characters is there when a Memory
+// Instance's last boss falls, a one-time Legacy XP reward, as for an MVP's first kill.
+function	script	F_MemKill	{
+	.@i = inarray($@MemBoss, getarg(0));
+	if (.@i < 0)
+		return;
+	if (strcharinfo(3) != instance_mapname($@MemBossMap$[.@i], instance_id(IM_PARTY)))
+		return;
+	for (.@k = 0; .@k < getarg(5); .@k++) {
+		attachrid getelementofarray(getarg(4), .@k);
+		if (#MemCleared & (1 << .@i))
+			continue;
+		#MemCleared |= 1 << .@i;
+		callfunc "F_LegacyAddXP", $@LegacyMvp, "first clear of " + $@MemLabel$[.@i];
+	}
+	return;
+}
