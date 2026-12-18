@@ -1310,5 +1310,17 @@ Body:
     Sprite: NG_WANDER_MAN
   - Mob: A2_WHIRLING_SHARD
     Sprite: CENERE_G
+  - Mob: A2_SUNFIRE_SCARAB
+    Sprite: BRILIGHT
+  - Mob: A2_GLASSHIDE_MAMMOTH
+    Sprite: HARDROCK_MOMMOTH
+  - Mob: A2_GLASSMAW
+    Sprite: FACEWORM_QUEEN_R
+  - Mob: A2_SQUALL_WISP
+    Sprite: ELVIRA
+  - Mob: A2_OLD_STORMFANG
+    Sprite: TIKBALANG
+  - Mob: A2_GLASSTORM_SERPENT
+    Sprite: ACIDUS_
   - Mob: A_SEALING_TOTEM
     Sprite: S_EMPEL_1

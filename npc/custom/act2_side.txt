@@ -3,13 +3,14 @@
 //= mix of EXP, zeny, gear, shards and potions, scaled up from Act 1's (act1_side.txt). Their text is in
 //= deploy/client/quests.lua, and the Tomb Robber's kill and drop are in db/import/quest_db.yml. The Sun King's vault
 //= gives a unique once per account (F_QuestReward in acts.txt). The Well Digger, the Crypt Keeper, the Tanner, the
-//= Cartographer and the Tomb Warden wait by the waypoints of their maps; the Archivist and the Bounty Board are in
-//= Dunewatch.
+//= Cartographer, the Tomb Warden and, in the Glassfall, the Glasswright and the Stormwatcher wait by the waypoints of
+//= their maps; the Archivist and the Bounty Board are in Dunewatch.
 //=
 //= The Silted Well (Well Digger, Sunscorch Flats), Light the Crypt (Crypt Keeper, Embalmer's Crypt), The Tanner's
 //= Hides (Tanner, Chittering Canyon), The Tomb Robber (Tomb Warden, Valley of Kings), Wanted: Elites (Bounty Board,
 //= daily), Hold the Oasis (Mirage Oasis), The Surveyor's Cairns (Cartographer, Windswept Wastes and the fields around
-//= it) and The Sun King's Chronicle (Archivist, Sun King's Descent)
+//= it), The Sun King's Chronicle (Archivist, Sun King's Descent), Glass From the Sky (Glasswright Nadim, Glassrain
+//= Flats) and Eye of the Storm (Stormwatcher Samira, Glasstorm Wastes)
 //============================================================
 
 //===== The Silted Well ======================================
@@ -512,5 +513,115 @@ a2_dun03,260,250,4	script	Sealed Vault	4_TREASURE_BOX,{
 
 OnInit:
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(92008) == 1 && A2Tablets == 7";
+	end;
+}
+
+//===== Glass From the Sky ===================================
+// Glassrain Flats (act2.txt), for characters who have beaten the Valkyrie Queen (quest 90404): Glasswright Nadim came
+// out from Dunewatch for the glass the fallen fire left, and can't make it cool.
+
+a2_glass01,58,296,4	script	Glasswright Nadim	4_M_DSTMAN,{
+	mes "[Glasswright Nadim]";
+	if (checkquest(90404) != 2) {
+		mes "Turn back. The glare out here would blind you before anything else found you.";
+		close;
+	}
+	switch (checkquest(92009)) {
+	case -1:
+		mes "Glass, as far as you can see! Dunewatch's glassblowers would give their right arms for sand this fine, " +
+			"and the sky melted it for free.";
+		mes "But it won't cool. Whatever I carry back to my kiln just keeps glowing. The forge's fire is still in it " +
+			"somehow, and I need to see why.";
+		next;
+		mes "[Glasswright Nadim]";
+		mes "Bring me 15 " + getitemname(60408) + " and 5 " + getitemname(60412) + "s. Everything on these flats " +
+			"carries the glass, and everything in the Glassfall carries a little of the fire.";
+		mes "^777777(" + callfunc("F_PowerLine", 112, 115) + ")^000000";
+		next;
+		if (select("I'll bring them:Not now") == 2)
+			close;
+		setquest 92009;
+		mes "[Glasswright Nadim]";
+		mes "Mind the Mirage Callers. They're never quite where they look.";
+		close;
+	case 1:
+		if (F_Have(60408) < 15 || F_Have(60412) < 5) {
+			mes "15 " + getitemname(60408) + " and 5 " + getitemname(60412) + "s. You have " + F_Have(60408) +
+				" and " + F_Have(60412) + ".";
+			close;
+		}
+		if (!callfunc("F_QuestRoom")) {
+			mes "You're carrying too much to take your reward. Make some room and come back.";
+			close;
+		}
+		F_Take(60408, 15);	// Fused Glass
+		F_Take(60412, 5);	// Glassheart Ember
+		completequest 92009;
+		mes "So that's it. There's an ember at the heart of every bead, and it keeps the glass from ever setting.";
+		mes "Take this for your trouble. Something the sand gave up while I was digging.";
+		callfunc "F_SideGear", 4;
+		getexp 1500000, 1200000;
+		Zeny += 80000;
+		mes "^777777(The gear is unidentified: a Magnifier shows its bonuses.)^000000";
+		close;
+	default:
+		mes "The glass out here will never cool while that fire burns in it. Wherever the fire's coming from, it " +
+			"hasn't stopped.";
+		close;
+	}
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90404) == 2 && checkquest(92009) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW,
+		"checkquest(92009) == 1 && F_Have(60408, 1) >= 15 && F_Have(60412, 1) >= 5";
+	end;
+}
+
+//===== Eye of the Storm =====================================
+// The Glasstorm Wastes (act2.txt), for characters who have beaten the Valkyrie Queen: Stormwatcher Samira watches
+// the storms for Dunewatch, and this one never ends.
+
+a2_glass02,191,27,4	script	Stormwatcher Samira	4_F_JOB_HUNTER,{
+	mes "[Stormwatcher Samira]";
+	if (checkquest(90404) != 2) {
+		mes "Turn back. This storm is made of glass, and it would cut you to ribbons.";
+		close;
+	}
+	switch (checkquest(92010)) {
+	case -1:
+		mes "I watch the storms for Dunewatch. This one never ends. The wind picks up the glass and throws it, and " +
+			"the creatures out here have learned to ride it.";
+		mes "The Shardmane Wolves run with the storm, and the Tempest Eyes steer it. Thin them out and the wind " +
+			"might drop: 15 of each.";
+		mes "^777777(" + callfunc("F_PowerLine", 116, 118) + ")^000000";
+		next;
+		if (select("I'll go:Not now") == 2)
+			close;
+		setquest 92010;
+		mes "[Stormwatcher Samira]";
+		mes "The Tempest Eyes cast from far off. Close in fast, or they'll bury you in lightning.";
+		close;
+	case 1:
+		if (checkquest(92010, HUNTING) != 2) {
+			mes "15 Shardmane Wolves and 15 Tempest Eyes. The storm won't wait.";
+			close;
+		}
+		completequest 92010;
+		mes "Listen. It's quieter already. Not calm, but quieter.";
+		mes "Dunewatch sent these with me for whoever could do that.";
+		getexp 1600000, 1300000;
+		Zeny += 90000;
+		getitem 60006, 8;	// Shard Dust
+		getitem 60003, 2;	// Ascension Shard
+		getitem 60005, 1;	// Radiant Shard
+		close;
+	default:
+		mes "Something out there still feeds the storm. But it's quieter. Thank you.";
+		close;
+	}
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90404) == 2 && checkquest(92010) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(92010) == 1 && checkquest(92010, HUNTING) == 2";
 	end;
 }

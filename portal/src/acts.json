@@ -2759,6 +2759,50 @@
        "bits": true
       }
      ]
+    },
+    {
+     "id": 92009,
+     "title": "Glass From the Sky",
+     "kind": "side",
+     "daily": false,
+     "giver": "Glasswright Nadim",
+     "place": "Glassrain Flats",
+     "area": "Glassrain Flats",
+     "description": "Glasswright Nadim can't make the Glassfall's glass cool. Bring him 15 Fused Glass and 5 Glassheart Embers from the monsters of Glassrain Flats. He waits by the flats' waypoint.",
+     "targets": [],
+     "items": [
+      [
+       60408,
+       15
+      ],
+      [
+       60412,
+       5
+      ]
+     ],
+     "counters": []
+    },
+    {
+     "id": 92010,
+     "title": "Eye of the Storm",
+     "kind": "side",
+     "daily": false,
+     "giver": "Stormwatcher Samira",
+     "place": "Glasstorm Wastes",
+     "area": "Glasstorm Wastes",
+     "description": "The storm over the Glasstorm Wastes never ends. Defeat 15 Shardmane Wolves and 15 Tempest Eyes, then return to Stormwatcher Samira by the wastes' waypoint.",
+     "targets": [
+      {
+       "count": 15,
+       "mob": 31510
+      },
+      {
+       "count": 15,
+       "mob": 31511
+      }
+     ],
+     "items": [],
+     "counters": []
     }
    ],
    "respawns": [
@@ -3450,6 +3494,66 @@
      "minutes": [
       5,
       7
+     ]
+    },
+    {
+     "map": "a2_glass01",
+     "place": "Glassrain Flats",
+     "mob": 31515,
+     "amount": 1,
+     "minutes": [
+      15,
+      15
+     ]
+    },
+    {
+     "map": "a2_glass01",
+     "place": "Glassrain Flats",
+     "mob": 31516,
+     "amount": 1,
+     "minutes": [
+      10,
+      10
+     ]
+    },
+    {
+     "map": "a2_glass01",
+     "place": "Glassrain Flats",
+     "mob": 31517,
+     "amount": 1,
+     "minutes": [
+      22,
+      30
+     ]
+    },
+    {
+     "map": "a2_glass02",
+     "place": "Glasstorm Wastes",
+     "mob": 31518,
+     "amount": 1,
+     "minutes": [
+      15,
+      15
+     ]
+    },
+    {
+     "map": "a2_glass02",
+     "place": "Glasstorm Wastes",
+     "mob": 31519,
+     "amount": 1,
+     "minutes": [
+      10,
+      10
+     ]
+    },
+    {
+     "map": "a2_glass02",
+     "place": "Glasstorm Wastes",
+     "mob": 31520,
+     "amount": 1,
+     "minutes": [
+      22,
+      30
      ]
     }
    ]

@@ -24771,6 +24771,290 @@ Body:
       - Item: Whirling_Shard_Card
         Rate: 1
         StealProtected: true
+  - Id: 31515
+    AegisName: A2_SUNFIRE_SCARAB
+    Name: Sunfire Scarab
+    Level: 113
+    Hp: 100500
+    BaseExp: 7440
+    JobExp: 9590
+    Attack: 941
+    Attack2: 193
+    Defense: 123
+    MagicDefense: 73
+    Str: 103
+    Agi: 175
+    Vit: 61
+    Int: 55
+    Dex: 124
+    Luk: 127
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Insect
+    Element: Fire
+    ElementLevel: 3
+    WalkSpeed: 150
+    AttackDelay: 1456
+    AttackMotion: 456
+    DamageMotion: 336
+    Ai: 05
+    Drops:
+      - Item: Prism_Dust
+        Rate: 5000
+      - Item: Fused_Glass
+        Rate: 2000
+      - Item: Gold_Chest_Key
+        Rate: 1500
+      - Item: Old_Violet_Box
+        Rate: 300
+      - Item: Oridecon
+        Rate: 500
+      - Item: Sunfire_Scarab_Brooch
+        Rate: 100
+      - Item: Sunfire_Scarab_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31516
+    AegisName: A2_GLASSHIDE_MAMMOTH
+    Name: Glasshide Mammoth
+    Level: 115
+    Hp: 268000
+    BaseExp: 10670
+    JobExp: 13710
+    Attack: 1406
+    Attack2: 95
+    Defense: 167
+    MagicDefense: 51
+    Str: 175
+    Agi: 91
+    Vit: 114
+    Int: 31
+    Dex: 135
+    Luk: 47
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Brute
+    Element: Earth
+    ElementLevel: 3
+    WalkSpeed: 200
+    AttackDelay: 1100
+    AttackMotion: 960
+    DamageMotion: 780
+    Ai: 13
+    Drops:
+      - Item: Fused_Glass
+        Rate: 5000
+      - Item: Prism_Dust
+        Rate: 3000
+      - Item: Glassheart_Ember
+        Rate: 2000
+      - Item: Oridecon
+        Rate: 300
+      - Item: Elunium
+        Rate: 300
+      - Item: Old_Violet_Box
+        Rate: 200
+      - Item: Glasshide_Bulwark
+        Rate: 70
+      - Item: Glasshide_Mammoth_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31517
+    AegisName: A2_GLASSMAW
+    Name: Glassmaw
+    Level: 116
+    Hp: 703200
+    BaseExp: 18600
+    JobExp: 23980
+    Attack: 1469
+    Attack2: 386
+    Defense: 156
+    MagicDefense: 84
+    Str: 163
+    Agi: 115
+    Vit: 99
+    Int: 103
+    Dex: 156
+    Luk: 67
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Insect
+    Element: Fire
+    ElementLevel: 3
+    WalkSpeed: 200
+    AttackDelay: 1468
+    AttackMotion: 468
+    DamageMotion: 768
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Fused_Glass
+        Rate: 5000
+      - Item: Prism_Dust
+        Rate: 5000
+      - Item: Glassheart_Ember
+        Rate: 3000
+      - Item: Gold_Chest_Key
+        Rate: 3000
+      - Item: Elunium
+        Rate: 1500
+      - Item: Oridecon
+        Rate: 1000
+      - Item: Old_Violet_Box
+        Rate: 1000
+      - Item: Glassmaw_Shroud
+        Rate: 150
+      - Item: Glassmaw_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31518
+    AegisName: A2_SQUALL_WISP
+    Name: Squall Wisp
+    Level: 117
+    Hp: 114100
+    BaseExp: 9000
+    JobExp: 11590
+    Attack: 1029
+    Attack2: 496
+    Defense: 142
+    MagicDefense: 88
+    Str: 83
+    Agi: 155
+    Vit: 72
+    Int: 119
+    Dex: 128
+    Luk: 121
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Formless
+    Element: Wind
+    ElementLevel: 4
+    WalkSpeed: 150
+    AttackDelay: 1472
+    AttackMotion: 384
+    DamageMotion: 288
+    Ai: 05
+    Drops:
+      - Item: Storm_Shard
+        Rate: 5000
+      - Item: Glass_Studded_Pelt
+        Rate: 2000
+      - Item: Gold_Chest_Key
+        Rate: 1500
+      - Item: Old_Violet_Box
+        Rate: 300
+      - Item: Oridecon
+        Rate: 500
+      - Item: Squall_Wisp_Rod
+        Rate: 100
+      - Item: Squall_Wisp_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31519
+    AegisName: A2_OLD_STORMFANG
+    Name: Old Stormfang
+    Level: 118
+    Hp: 314600
+    BaseExp: 12850
+    JobExp: 16510
+    Attack: 1559
+    Attack2: 106
+    Defense: 173
+    MagicDefense: 54
+    Str: 178
+    Agi: 94
+    Vit: 117
+    Int: 34
+    Dex: 138
+    Luk: 50
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Brute
+    Element: Wind
+    ElementLevel: 3
+    WalkSpeed: 200
+    AttackDelay: 1100
+    AttackMotion: 960
+    DamageMotion: 780
+    Ai: 13
+    Drops:
+      - Item: Glass_Studded_Pelt
+        Rate: 5000
+      - Item: Storm_Shard
+        Rate: 3000
+      - Item: Glassheart_Ember
+        Rate: 2000
+      - Item: Oridecon
+        Rate: 300
+      - Item: Elunium
+        Rate: 300
+      - Item: Old_Violet_Box
+        Rate: 200
+      - Item: Stormfang_Greaves
+        Rate: 70
+      - Item: Old_Stormfang_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31520
+    AegisName: A2_GLASSTORM_SERPENT
+    Name: Glasstorm Serpent
+    Level: 119
+    Hp: 865200
+    BaseExp: 23390
+    JobExp: 30110
+    Attack: 1587
+    Attack2: 532
+    Defense: 167
+    MagicDefense: 98
+    Str: 154
+    Agi: 106
+    Vit: 110
+    Int: 130
+    Dex: 159
+    Luk: 70
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Dragon
+    Element: Wind
+    ElementLevel: 4
+    WalkSpeed: 200
+    AttackDelay: 864
+    AttackMotion: 1000
+    DamageMotion: 480
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Storm_Shard
+        Rate: 5000
+      - Item: Glass_Studded_Pelt
+        Rate: 5000
+      - Item: Glassheart_Ember
+        Rate: 3000
+      - Item: Gold_Chest_Key
+        Rate: 3000
+      - Item: Elunium
+        Rate: 1500
+      - Item: Oridecon
+        Rate: 1000
+      - Item: Old_Violet_Box
+        Rate: 1000
+      - Item: Glasstorm_Pike
+        Rate: 150
+      - Item: Glasstorm_Serpent_Card
+        Rate: 1
+        StealProtected: true
   # Official boss-class monsters that our maps spawn in crowds (4 or more on a map) or that come back within 5 minutes
   # (deploy/test_hunt.py checks the list). They fight like bosses but drop loot like normal monsters, since the boss
   # drop rates, uniques, Warding Seals and catalysts are for the few true mini-bosses (MD_CROWD in src/common/mmo.hpp).

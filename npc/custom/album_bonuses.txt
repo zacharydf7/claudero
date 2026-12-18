@@ -965,6 +965,12 @@ OnInit:
 	callsub S_Card, 63195, 4, 1, 2, 3, 3, 3, 24, 2, 3, 4, 5, 6, 17, 1, 2, 3, 4, 5;	// Shardwing Gargoyle Card
 	callsub S_Card, 63196, 13, 3, 5, 8, 10, 13, 18, 1, 2, 3, 4, 5;	// Glass Wanderer Card
 	callsub S_Card, 63197, 8, 1, 2, 3, 4, 5, 109, 2, 3, 5, 6, 8, 1, 1, 2, 3, 3, 3;	// Whirling Shard Card
+	callsub S_Card, 63198, 5, 1, 2, 3, 4, 5, 31, 1, 2, 3, 4, 5, 18, 1, 2, 3, 4, 5, 20, 1, 2, 3, 4, 5, 102, 1, 2, 3, 4, 5;	// Sunfire Scarab Card
+	callsub S_Card, 63199, 8, 2, 3, 5, 6, 8, 2, 1, 2, 3, 4, 4, 101, 1, 2, 3, 4, 5, 28, 1, 2, 3, 4, 5;	// Glasshide Mammoth Card
+	callsub S_Card, 63200, 102, 2, 3, 5, 6, 8, 101, 2, 3, 5, 6, 8, 30, 2, 3, 5, 6, 8, 8, 1, 2, 3, 4, 5, 94, 1, 2, 3, 4, 5;	// Glassmaw Card
+	callsub S_Card, 63201, 91, 2, 3, 5, 6, 8, 13, 2, 4, 6, 8, 10, 16, 1, 2, 3, 4, 5;	// Squall Wisp Card
+	callsub S_Card, 63202, 73, 2, 3, 5, 6, 8, 75, 2, 3, 5, 6, 8, 8, 1, 2, 3, 4, 5, 28, 1, 2, 3, 4, 5;	// Old Stormfang Card
+	callsub S_Card, 63203, 14, 1, 2, 3, 4, 5, 16, 1, 2, 3, 4, 5, 109, 2, 3, 5, 6, 8, 132, 1000, 2000, 3000, 4000, 5000;	// Glasstorm Serpent Card
 	callsub S_Card, 63786, 8, 2, 3, 4, 5, 6, 2, 1, 2, 2, 2, 2;	// Withered Willow Card
 	callsub S_Card, 63787, 83, 4, 7, 11, 14, 18, 7, 30, 60, 90, 120, 150;	// Lost Woodsman Card
 	callsub S_Card, 63788, 13, 2, 4, 6, 8, 10, 142, 150, 300, 450, 600, 750;	// Grave Spore Card

@@ -88,6 +88,13 @@ OnInit:
 	setarray .Cost31251, 60097, 15;	// Ember Wyrm
 	// a2_dun04: Gilt Rivet
 	setarray .Cost31006, 60100, 10;	// Sun King
+	// The Glassfall (a2_glass01 and 02): Fused Glass, Prism Dust, Storm Shard, Glass-Studded Pelt
+	setarray .Cost31515, 60409, 15;	// Sunfire Scarab
+	setarray .Cost31516, 60408, 10;	// Glasshide Mammoth
+	setarray .Cost31517, 60408, 20;	// Glassmaw
+	setarray .Cost31518, 60410, 15;	// Squall Wisp
+	setarray .Cost31519, 60411, 10;	// Old Stormfang
+	setarray .Cost31520, 60410, 20;	// Glasstorm Serpent
 	// a3_root01: Borer Grit
 	setarray .Cost31270, 60105, 10;	// Elder Rootworm
 	// a3_root02: Rotsilk, Deep Ore

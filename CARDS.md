@@ -908,6 +908,12 @@ The Glassfall, Act 2's areas for third classes (#191), has cards a step above Em
 | Shardwing Gargoyle (chase) | Glasstorm Wastes | Accessory | DEX +3; Ranged physical damage +12%; HIT +10 |
 | Glass Wanderer | Glasstorm Wastes | Weapon | ATK +25; Critical +8 |
 | Whirling Shard | Glasstorm Wastes | Armor | Max HP +8%; Damage taken from Wind attacks -15%; AGI +3 |
+| Sunfire Scarab | Glassrain Flats | Accessory | LUK +5; Perfect Dodge +5; Critical +6; Critical damage +10%; Damage taken from Fire attacks -10% |
+| Glasshide Mammoth | Glassrain Flats | Armor | Max HP +15%; VIT +4; Damage taken from Earth attacks -10%; DEF +10 |
+| Glassmaw | Glassrain Flats | Garment | Damage taken from Fire and Earth attacks -15%; FLEE +15; Max HP +8%; When hit, 10% chance to cast Heaven's Drive level 5 on the attacker |
+| Squall Wisp | Glasstorm Wastes | Weapon | Physical and magic damage against Water monsters +15%; ATK +20; MATK +5% |
+| Old Stormfang | Glasstorm Wastes | Shield | Damage taken from Brute and Demon monsters -15%; Max HP +8%; Cannot be knocked back |
+| Glasstorm Serpent (chase) | Glasstorm Wastes | Headgear | ATK +6%; MATK +6%; Damage taken from Wind attacks -15%; Immune to Silence |
 
 The endgame's guardians (ENDGAME.md) drop cards of their own, a step above the act bosses' cards:
 

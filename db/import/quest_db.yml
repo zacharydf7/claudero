@@ -192,6 +192,15 @@ Body:
     Title: The Surveyor's Cairns
   - Id: 92008
     Title: The Sun King's Chronicle
+  - Id: 92009
+    Title: Glass From the Sky
+  - Id: 92010
+    Title: Eye of the Storm
+    Targets:
+      - Mob: A2_SHARDMANE_WOLF
+        Count: 15
+      - Mob: A2_TEMPEST_EYE
+        Count: 15
   # Act 3's side quests (npc/custom/act3_side.txt).
   - Id: 93001
     Title: The Antivenom

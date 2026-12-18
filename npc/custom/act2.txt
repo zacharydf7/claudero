@@ -291,6 +291,12 @@ a2_glass01,0,0	monster	Glassfire Salamander	31506,30
 a2_glass01,0,0	monster	Shardaxe Kobold	31507,38
 a2_glass01,0,0	monster	Prism Moth	31508,30
 a2_glass01,0,0	monster	Mirage Caller	31509,23
+// Its rares and boss, glassed versions of Sunscorch Flats': the Sunfire Scarab teleports away once it's hurt; the
+// Glasshide Mammoth stuns, strikes the ground and calls Glassback Crawlers when it's hurt; and Glassmaw, the boss,
+// casts Heaven's Drive after a moment's warning and calls Glassback Crawlers.
+a2_glass01,0,0	boss_monster	Sunfire Scarab	31515,1,900000
+a2_glass01,0,0	boss_monster	Glasshide Mammoth	31516,1,600000
+a2_glass01,0,0	boss_monster	Glassmaw	31517,1,1350000,450000
 
 // The Glasstorm Wastes (116-118): the storm's creatures. Shardmane Wolves hunt in packs and strike through armor;
 // Tempest Eyes cast Lightning Bolt and Jupitel Thunder from range; Shardwing Gargoyles shoot Double Strafe and Arrow
@@ -300,6 +306,12 @@ a2_glass02,0,0	monster	Tempest Eye	31511,23
 a2_glass02,0,0	monster	Shardwing Gargoyle	31512,30
 a2_glass02,0,0	monster	Glass Wanderer	31513,30
 a2_glass02,0,0	monster	Whirling Shard	31514,38
+// Its rares and boss, glassed versions of the Windswept Wastes': the Squall Wisp casts Jupitel Thunder and teleports
+// away once it's hurt; Old Stormfang strikes with wind and calls Shardmane Wolves when it's hurt; and the Glasstorm
+// Serpent, the boss, casts Lord of Vermilion after a long warning and calls Shardmane Wolves.
+a2_glass02,0,0	boss_monster	Squall Wisp	31518,1,900000
+a2_glass02,0,0	boss_monster	Old Stormfang	31519,1,600000
+a2_glass02,0,0	boss_monster	Glasstorm Serpent	31520,1,1350000,450000
 
 //===== Areas ================================================
 // Act 2's areas and waypoints, for the area banners and waypoints in acts.txt.

@@ -2028,6 +2028,12 @@
 63195#Shardwing#
 63196#Wandering#
 63197#Whirling#
+63198#Sunfire#
+63199#Glasshide#
+63200#Glassmaw#
+63201#Squall#
+63202#Stormfang#
+63203#Serpentine#
 74174#Deviant#
 74198#of True Sight#
 74001#Lucky#
@@ -2850,6 +2856,12 @@
 73195#Shardwing#
 73196#Wandering#
 73197#Whirling#
+73198#Sunfire#
+73199#Glasshide#
+73200#Glassmaw#
+73201#Squall#
+73202#Stormfang#
+73203#Serpentine#
 73786#Barkskin#
 73787#Lost#
 73788#Graveborn#
@@ -3706,6 +3718,10 @@
 83195#Shardwing#
 83196#Wandering#
 83197#Whirling#
+83198#Sunfire#
+83199#Glasshide#
+83201#Squall#
+83202#Stormfang#
 83786#Barkskin#
 83787#Lost#
 83788#Graveborn#

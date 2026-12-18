@@ -299,5 +299,12 @@ class ConstantsTests(unittest.TestCase):
         self.assertEqual(sorted(name for name in used if name.lower() not in exported), [])
 
 
+class KillDropTests(unittest.TestCase):
+    def test_kill_effects_should_scale_by_drop_rate_when_given_item_or_zeny_drops(self):
+        gives = re.compile(r'\b(?:makeitem|getitem)\b|\bZeny \+=')
+        unscaled = [u.name for u in uniques.UNIQUES if gives.search(u.kill) and '.@drop' not in u.kill]
+        self.assertEqual(unscaled, [])
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -18,8 +18,8 @@ item on the board.
   drops, and its Hatter a Camp Fire Hat. The card album has two Emberfall sets under a heading of their own.
 - The second parts of Acts 2 to 5 for third classes (#191), one act at a time in level order, each the size of
   Emberfall. First the Glassfall (levels 112 to 125): Glassrain Flats and the Glasstorm Wastes, glassed copies of
-  Sunscorch Flats and the Windswept Wastes, with new monsters and cards; then their rare monsters, bosses and uniques,
-  side quests, and the Sealed Tomb under the Valley of Kings with its boss.
+  Sunscorch Flats and the Windswept Wastes, with new monsters and cards, then their rare monsters, bosses, uniques and
+  two side quests; next the Sealed Tomb under the Valley of Kings with its boss.
 
 ## Next
 

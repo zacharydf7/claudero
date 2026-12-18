@@ -514,8 +514,12 @@ to the next, so a new player always knows where to go and never has to look up a
   Glass Wanderers and Whirling Shards. Everything attacks on sight and the maps are crowded, as on every third-class
   map. Each has a card (CARDS.md) and each map a three-card set. They drop Fused Glass, Prism Dust, Storm Shards and
   Glass-Studded Pelts, and all of them Glassheart Embers. Map Stars gives the Glassfall a region of its own after
-  Emberfall. Rare monsters, bosses and their uniques, side quests and the Sealed Tomb under the Valley of Kings come
-  next.
+  Emberfall. Like Emberfall's, each map has two rare monsters and a boss, glassed versions of their fields' own, each
+  with a card and an exclusive unique: on the flats the Sunfire Scarab, the Glasshide Mammoth and Glassmaw, and in the
+  wastes the Squall Wisp, Old Stormfang and the Glasstorm Serpent. The bosses cast area spells after a warning and
+  stand in the Guild Hall's trophy room. Glasswright Nadim on the flats wants their glass and embers, and Stormwatcher
+  Samira in the wastes wants the storm's wolves and eyes thinned (act2_side.txt). The Sealed Tomb under the Valley of
+  Kings comes next.
 - Every act map is a clone of an official map with its own name, monsters and NPCs, so official content stays where
   it was and can be replaced piece by piece. deploy/maps.py builds the clones on the server and in the client.
 - Each area shows its name and recommended power when a player walks in.

@@ -14,7 +14,8 @@ Each Unique has:
 - rolls: (random option, min, max) for its rolled bonuses (db/import/item_randomopt_db.yml);
 - event: the body of its case in F_UniqueEvent (npc/custom/uniques.txt). An on-skill trigger (autobonus3) sets
   @skilltarget, @skillx and @skilly to where the skill landed;
-- kill: code run when its wearer kills a monster, with the corpse at .@x, .@y on .@map$;
+- kill: code run when its wearer kills a monster, with the corpse at .@x, .@y on .@map$. Item and zeny drops scale by
+  .@drop, the monster's drop rate in percent (lower for a run's packs and the Bestiary's Echoes, #176);
 - labels: more labels for the Uniques NPC, for effects that run on a timer;
 - exclusive: True for one that drops only from the monsters that list it (db/import/mob_db.yml or a script), never at
   random, from the Cash Shop or the Gambler, or as a quest reward;
@@ -1184,7 +1185,7 @@ for (.@i = 0; .@i < .@n; .@i++)
          'bonus2 bSubRace,RC_Formless,10; bonus2 bSubRace,RC_DemiHuman,10;'),
         ('Kills have a 5% chance to bake a Gingerbread Cookie', None),
     ], [(7, 7, 14), (1, 300, 600), (18, 15, 30)],
-        kill='if (rand(100) < 5)\n\tmakeitem 60064, 1, .@map$, .@x, .@y, false, getcharid(0);', exclusive=True,
+        kill='if (rand(10000) < 5 * .@drop)\n\tmakeitem 60064, 1, .@map$, .@x, .@y, false, getcharid(0);', exclusive=True,
         look=5260),
 
     # Act 1's boss, the Moonlit Lady (npc/custom/act1.txt), the only monster that drops it.
@@ -1225,7 +1226,7 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Attacks have a 10% chance to cast Quagmire Lv 5 on the target', 'bonus3 bAutoSpell,"WZ_QUAGMIRE",5,100;'),
         ('Kills have a 10% chance to dig up Grave Moss', None),
     ], [(3, 5, 10), (17, 15, 30), (18, 10, 20)],
-        kill='if (rand(100) < 10)\n\tmakeitem 60028, 1, .@map$, .@x, .@y, false, getcharid(0);', exclusive=True),
+        kill='if (rand(10000) < 10 * .@drop)\n\tmakeitem 60028, 1, .@map$, .@x, .@y, false, getcharid(0);', exclusive=True),
     Unique(61212, 'Weeping Veil', 5043, 25, [], 'Damp, always, though no one has seen it rain.', [
         ('INT +2, MDEF +3', 'bonus bInt,2; bonus bMdef,3;'),
         ('Resistance to Curse +30%', 'bonus2 bResEff,Eff_Curse,3000;'),
@@ -1297,7 +1298,7 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Kills have a 40% chance to pocket 2 to 4 zeny per level of the monster', None),
         ('Attacks have an 8% chance to cast Steal Lv 10 on the target', 'bonus3 bAutoSpell,"TF_STEAL",10,80;'),
     ], [(7, 5, 10), (24, 4, 8), (17, 15, 30)],
-        kill='if (rand(100) < 40)\n\tZeny += rand(2, 4) * getmonsterinfo(killedrid, MOB_LV);', exclusive=True),
+        kill='if (rand(10000) < 40 * .@drop)\n\tZeny += rand(2, 4) * getmonsterinfo(killedrid, MOB_LV);', exclusive=True),
     Unique(61222, 'Greenwood Bow', 1701, 10, [], 'Strung with Briar Silk, it hums when drawn.', [
         ('DEX +2', 'bonus bDex,2;'),
         ('Damage against Brute and Insect monsters +10%', 'bonus2 bAddRace,RC_Brute,10; bonus2 bAddRace,RC_Insect,10;'),
@@ -1409,7 +1410,7 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Kills have a 20% chance to unearth Iron Ore, Coal or Rough Elunium', None),
         ('Attacks have an 8% chance to cast Hammer Fall Lv 5 on the target', 'bonus3 bAutoSpell,"BS_HAMMERFALL",5,80;'),
     ], [(3, 5, 10), (17, 15, 30), (18, 10, 20)],
-        kill='if (rand(100) < 20) {\n\tsetarray .@ore, 1002, 1002, 1003, 1003, 757;\n'
+        kill='if (rand(10000) < 20 * .@drop) {\n\tsetarray .@ore, 1002, 1002, 1003, 1003, 757;\n'
              '\tmakeitem .@ore[rand(5)], 1, .@map$, .@x, .@y, false, getcharid(0);\n}', exclusive=True),
     Unique(61237, "Brood Queen's Carapace", 2314, 22, [], 'The brood still answers to whoever wears it.', [
         ('DEF +2, VIT +2', 'bonus bDef,2; bonus bVit,2;'),
@@ -1465,7 +1466,7 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Attacks have a 10% chance to put the target to sleep', 'bonus2 bAddEff,Eff_Sleep,1000;'),
         ("Killing a Brute monster has a 20% chance to skin it for an Animal's Skin", None),
     ], [(7, 5, 10), (18, 10, 20), (17, 15, 30)],
-        kill='if (getmonsterinfo(killedrid, MOB_RACE) == RC_Brute) {\n\tif (rand(100) < 20)\n'
+        kill='if (getmonsterinfo(killedrid, MOB_RACE) == RC_Brute) {\n\tif (rand(10000) < 20 * .@drop)\n'
              '\t\tmakeitem 919, 1, .@map$, .@x, .@y, false, getcharid(0);\n}', exclusive=True),
     Unique(61241, 'Greyback Hide', 2309, 24, [], 'Scarred by every poacher who came for it.', [
         ('VIT +2, Max HP +200', 'bonus bVit,2; bonus bMaxHP,200;'),
@@ -1559,7 +1560,7 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Kills have a 20% chance to pocket 3 to 6 zeny per level of the monster', None),
         ('All stats +2', 'bonus bAllStats,2;'),
     ], [(8, 7, 14), (21, 6, 9), (244, 26, 39)],
-        kill='if (rand(100) < 20)\n\tZeny += rand(3, 6) * getmonsterinfo(killedrid, MOB_LV);', exclusive=True),
+        kill='if (rand(10000) < 20 * .@drop)\n\tZeny += rand(3, 6) * getmonsterinfo(killedrid, MOB_LV);', exclusive=True),
     Unique(61259, 'Wyrmscale Mail', 2314, 40, [], 'Scales from something that swims through sand.', [
         ('VIT +2, MDEF +3', 'bonus bVit,2; bonus bMdef,3;'),
         ('Damage taken from Earth and Wind attacks -10%', 'bonus2 bSubEle,Ele_Earth,10; bonus2 bSubEle,Ele_Wind,10;'),
@@ -1855,7 +1856,7 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Kills have a 20% chance to pocket 2 to 4 zeny per level of the monster',
          None),
     ], [(8, 9, 18), (22, 22, 44), (24, 8, 16)],
-        kill='if (rand(100) < 20)\n\tZeny += rand(2, 4) * getmonsterinfo(killedrid, MOB_LV);', exclusive=True),
+        kill='if (rand(10000) < 20 * .@drop)\n\tZeny += rand(2, 4) * getmonsterinfo(killedrid, MOB_LV);', exclusive=True),
     Unique(61292, 'Miasma Mask', 2203, 48, [], 'Breathe through it and the swamp smells sweet.', [
         ('INT +1, VIT +1', 'bonus bInt,1; bonus bVit,1;'),
         ('Damage taken from Poison attacks -10%', 'bonus2 bSubEle,Ele_Poison,10;'),
@@ -2044,7 +2045,7 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Kills have a 1% chance to cough up an Old Blue Box',
          None),
     ], [(8, 9, 18), (24, 8, 16), (17, 40, 80)],
-        kill='if (rand(100) < 1)\n\tmakeitem 603, 1, .@map$, .@x, .@y, false, getcharid(0);', exclusive=True),
+        kill='if (rand(10000) < .@drop)\n\tmakeitem 603, 1, .@map$, .@x, .@y, false, getcharid(0);', exclusive=True),
     # Strangler's Path (npc/custom/act3.txt): the Vine Iguanas drop the boots, the Leafcat Stalkers the stiletto, the
     # Quillbacks the bow, the Canopy Beetles the buckler, the Thornroses the ring, the Mandrake Shriekers the necklace
     # and the Bramble Bears drop the manteau.
@@ -2149,7 +2150,7 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Kills have a 5% chance to dig up an Elunium or an Oridecon',
          None),
     ], [(3, 12, 24), (5, 12, 24), (1, 900, 1800)],
-        kill='if (rand(100) < 5)\n\tmakeitem rand(2) ? 985 : 984, 1, .@map$, .@x, .@y, false, getcharid(0);',
+        kill='if (rand(10000) < 5 * .@drop)\n\tmakeitem rand(2) ? 985 : 984, 1, .@map$, .@x, .@y, false, getcharid(0);',
         exclusive=True),
     Unique(61323, "Gnome's Pointed Cap", 2211, 62, [], 'The point always leans toward buried things.', [
         ('INT +2, DEX +2', 'bonus bInt,2; bonus bDex,2;'),
@@ -2399,7 +2400,7 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Kills have a 10% chance to pry loose a Blue, Red or Yellow Gemstone',
          None),
     ], [(3, 12, 24), (17, 60, 120), (24, 11, 22)],
-        kill='if (rand(100) < 10)\n\tmakeitem 715 + rand(3), 1, .@map$, .@x, .@y, false, getcharid(0);',
+        kill='if (rand(10000) < 10 * .@drop)\n\tmakeitem 715 + rand(3), 1, .@map$, .@x, .@y, false, getcharid(0);',
         exclusive=True, stats={'Attack': 130}),
     Unique(61349, 'Bedrock Bracer', 2604, 64, [], 'Grit works its way into every joint, and the joints hold.', [
         ('VIT +3, Max HP +5%', 'bonus bVit,3; bonus bMaxHPrate,5;'),
@@ -3902,6 +3903,64 @@ uniquecastpos "AM_DEMONSTRATION", 5, @skillx, @skilly;''', exclusive=True),
         ('When hit by a melee attack, 10% chance to cast Fire Wall Lv 5 under the attacker',
          'bonus5 bAutoSpellWhenHit,"MG_FIREWALL",5,100,BF_WEAPON|BF_SHORT,1;'),
     ], [(5, 15, 30), (1, 1440, 2880), (21, 16, 26)], exclusive=True),
+    # The Glassfall (npc/custom/act2.txt): on Glassrain Flats, the Sunfire Scarab drops the brooch, the Glasshide
+    # Mammoth the bulwark and Glassmaw the shroud; in the Glasstorm Wastes, the Squall Wisp drops the rod, Old
+    # Stormfang the greaves and the Glasstorm Serpent the pike.
+    Unique(61510, 'Sunfire Scarab Brooch', 2605, 113, [],
+           'The scarab rolled the sun across the sand. Now it shines on you.', [
+        ('LUK +5, Critical +5', 'bonus bLuk,5; bonus bCritical,5;'),
+        ('Perfect Dodge +6', 'bonus bFlee2,6;'),
+        ('Damage taken from Fire attacks -15%', 'bonus2 bSubEle,Ele_Fire,15;'),
+        ('Max HP +12%', 'bonus bMaxHPrate,12;'),
+        ('Attacks have an 8% chance to flare for 5 seconds: Critical +15 and ATK +5%',
+         'autobonus "{ bonus bCritical,15; bonus bAtkRate,5; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_SIGHT; }";'),
+    ], [(8, 15, 30), (24, 13, 26), (21, 16, 26)], exclusive=True),
+    Unique(61511, 'Glasshide Bulwark', 2105, 115, [], 'Glass grown over hide, thick enough to turn a charge.', [
+        ('VIT +5, Max HP +8%', 'bonus bVit,5; bonus bMaxHPrate,8;'),
+        ('Damage taken from Earth and Wind attacks -15%', 'bonus2 bSubEle,Ele_Earth,15; bonus2 bSubEle,Ele_Wind,15;'),
+        ('Reflects 12% of melee physical damage taken', 'bonus bShortWeaponDamageReturn,12;'),
+        ('Max HP +12%', 'bonus bMaxHPrate,12;'),
+        ('When hit, 8% chance to harden for 5 seconds: DEF +50 and MDEF +20',
+         'autobonus2 "{ bonus bDef,50; bonus bMdef,20; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 '
+         'EF_GUARD; }";'),
+    ], [(5, 15, 30), (1, 1440, 2880), (21, 16, 26)], exclusive=True),
+    Unique(61512, 'Glassmaw Shroud', 2505, 116, [],
+           'Shed by the thing that ate the sand. It still glitters when it moves.', [
+        ('AGI +3, FLEE +12', 'bonus bAgi,3; bonus bFlee,12;'),
+        ('Damage taken from Fire attacks -20%', 'bonus2 bSubEle,Ele_Fire,20;'),
+        ('Damage taken from Formless and Insect monsters -15%',
+         'bonus2 bSubRace,RC_Formless,15; bonus2 bSubRace,RC_Insect,15;'),
+        ('Max HP +15%', 'bonus bMaxHPrate,15;'),
+        ("When hit in melee, 10% chance to cast Heaven's Drive Lv 5 on the attacker",
+         'bonus5 bAutoSpellWhenHit,"WZ_HEAVENDRIVE",5,100,BF_WEAPON|BF_SHORT,1;'),
+    ], [(4, 15, 30), (22, 48, 96), (21, 16, 26)], exclusive=True),
+    Unique(61513, 'Squall Wisp Rod', 1610, 117, [],
+           'A wisp of the storm, caught in glass. It hums before it strikes.', [
+        ('INT +3, Max SP +5%', 'bonus bInt,3; bonus bMaxSPrate,5;'),
+        ('Wind magic damage +20%', 'bonus2 bMagicAtkEle,Ele_Wind,20;'),
+        ('Cast time -8%', 'bonus bCastrate,-8;'),
+        ('Magic attacks have a 10% chance to cast Jupitel Thunder Lv 5 at the target',
+         'bonus5 bAutoSpell,"WZ_JUPITEL",5,100,BF_MAGIC,1;'),
+    ], [(6, 15, 30), (2, 256, 512), (21, 16, 26)], exclusive=True),
+    Unique(61514, 'Stormfang Greaves', 2405, 118, [],
+           "Lined with the old wolf's mane. Your feet never quite touch the ground.", [
+        ('AGI +4, Max HP +10%', 'bonus bAgi,4; bonus bMaxHPrate,10;'),
+        ('Movement speed +10%', 'bonus bSpeedRate,10;'),
+        ('Damage taken from Wind attacks -15%', 'bonus2 bSubEle,Ele_Wind,15;'),
+        ('FLEE +15', 'bonus bFlee,15;'),
+        ('When hit, 8% chance to howl for 5 seconds: ATK +10% and ASPD +10%',
+         'autobonus2 "{ bonus bAtkRate,10; bonus bAspdRate,10; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 '
+         'EF_POTION_BERSERK; }";'),
+    ], [(4, 15, 30), (22, 48, 96), (21, 16, 26)], exclusive=True),
+    Unique(61515, 'Glasstorm Pike', 1461, 119, [], 'A fang of the serpent, sharpened by the storm it lived in.', [
+        ('STR +3, ATK +20', 'bonus bStr,3; bonus bBaseAtk,20;'),
+        ("Ignores 20% of monsters' DEF", 'bonus2 bIgnoreDefRaceRate,RC_All,20;'),
+        ('Damage against Large monsters +10%', 'bonus2 bAddSize,Size_Large,10;'),
+        ('ATK +20%', 'bonus bAtkRate,20;'),
+        ('Attacks have an 8% chance to call the storm for 5 seconds: ATK +8% and ASPD +10%',
+         'autobonus "{ bonus bAtkRate,8; bonus bAspdRate,10; }",80,5000,BF_WEAPON,"{ specialeffect2 '
+         'EF_POTION_BERSERK; }";'),
+    ], [(3, 15, 30), (17, 96, 192), (4, 15, 30)], exclusive=True, stats={'Attack': 220}),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),

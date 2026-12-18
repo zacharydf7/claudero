@@ -396,11 +396,13 @@ function	script	F_StarData	{
 	$@StarMaps$[63] = "a2_glass01"; $@StarNames$[63] = "Glassrain Flats";
 	$@StarRegion[63] = 8; $@StarHunt[63] = 500; $@StarTier[63] = 3;
 	$@StarMobs$[63] = " 31505 31506 31507 31508 31509 ";
+	$@StarBosses$[63] = " 31517 ";
 	$@StarChests[63] = 1;
 	setarray $@StarSpotX[504], 365, 59, 164, 241; setarray $@StarSpotY[504], 164, 50, 258, 71; $@StarSpots[126] = 4;
 	$@StarMaps$[64] = "a2_glass02"; $@StarNames$[64] = "Glasstorm Wastes";
 	$@StarRegion[64] = 8; $@StarHunt[64] = 500; $@StarTier[64] = 3;
 	$@StarMobs$[64] = " 31510 31511 31512 31513 31514 ";
+	$@StarBosses$[64] = " 31520 ";
 	$@StarChests[64] = 1;
 	setarray $@StarSpotX[512], 246, 106, 341, 35; setarray $@StarSpotY[512], 357, 151, 89, 271; $@StarSpots[128] = 4;
 	return;

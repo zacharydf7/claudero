@@ -236,6 +236,20 @@ QuestInfoList[92008] = {
 	},
 	Summary = "Sun King's Descent"
 }
+QuestInfoList[92009] = {
+	Title = "Glass From the Sky",
+	Description = {
+		"Glasswright Nadim can't make the Glassfall's glass cool. Bring him 15 Fused Glass and 5 Glassheart Embers from the monsters of Glassrain Flats. He waits by the flats' waypoint."
+	},
+	Summary = "Glassrain Flats"
+}
+QuestInfoList[92010] = {
+	Title = "Eye of the Storm",
+	Description = {
+		"The storm over the Glasstorm Wastes never ends. Defeat 15 Shardmane Wolves and 15 Tempest Eyes, then return to Stormwatcher Samira by the wastes' waypoint."
+	},
+	Summary = "Glasstorm Wastes"
+}
 
 -- Act 3's side quests (npc/custom/act3_side.txt)
 QuestInfoList[93001] = {

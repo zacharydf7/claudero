@@ -10140,6 +10140,99 @@ Body:
       bonus2 bSubEle,Ele_Wind,15;
       bonus bAgi,3;
 
+  - Id: 63198
+    AegisName: Sunfire_Scarab_Card
+    Name: Sunfire Scarab Card
+    Type: Card
+    Buy: 21400
+    Weight: 10
+    Locations:
+      Left_Accessory: true
+      Right_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bLuk,5;
+      bonus bFlee2,5;
+      bonus bCritical,6;
+      bonus bCritAtkRate,10;
+      bonus2 bSubEle,Ele_Fire,10;
+  - Id: 63199
+    AegisName: Glasshide_Mammoth_Card
+    Name: Glasshide Mammoth Card
+    Type: Card
+    Buy: 21600
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,15;
+      bonus bVit,4;
+      bonus2 bSubEle,Ele_Earth,10;
+      bonus bDef,10;
+  - Id: 63200
+    AegisName: Glassmaw_Card
+    Name: Glassmaw Card
+    Type: Card
+    Buy: 21800
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubEle,Ele_Fire,15;
+      bonus2 bSubEle,Ele_Earth,15;
+      bonus bFlee,15;
+      bonus bMaxHPrate,8;
+      bonus3 bAutoSpellWhenHit,"WZ_HEAVENDRIVE",5,100;
+  - Id: 63201
+    AegisName: Squall_Wisp_Card
+    Name: Squall Wisp Card
+    Type: Card
+    Buy: 22000
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bAddEle,Ele_Water,15;
+      bonus2 bMagicAddEle,Ele_Water,15;
+      bonus bBaseAtk,20;
+      bonus bMatkRate,5;
+  - Id: 63202
+    AegisName: Old_Stormfang_Card
+    Name: Old Stormfang Card
+    Type: Card
+    Buy: 22200
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubRace,RC_Brute,15;
+      bonus2 bSubRace,RC_Demon,15;
+      bonus bMaxHPrate,8;
+      bonus bNoKnockback;
+  - Id: 63203
+    AegisName: Glasstorm_Serpent_Card
+    Name: Glasstorm Serpent Card
+    Type: Card
+    Buy: 22400
+    Weight: 10
+    Locations:
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAtkRate,6;
+      bonus bMatkRate,6;
+      bonus2 bSubEle,Ele_Wind,15;
+      bonus2 bResEff,Eff_Silence,10000;
   # Uniques: fixed powers on an existing base, with its stats and sprite. They use IDs 61000-61999 (crafting.txt
   # refuses that range), drop unidentified from npc/custom/loot.txt with a server announcement, and show a red pillar.
   # Client names, sprites and descriptions are in client-patch/SystemEN/itemInfo_C.lua.
@@ -24074,6 +24167,203 @@ Body:
       bonus bDef,8;
       bonus bAtkRate,5; bonus bMatkRate,5;
       bonus5 bAutoSpellWhenHit,"MG_FIREWALL",5,100,BF_WEAPON|BF_SHORT,1;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61510
+    AegisName: Sunfire_Scarab_Brooch
+    Name: Sunfire Scarab Brooch
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 113
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2;
+      bonus bLuk,5; bonus bCritical,5;
+      bonus bFlee2,6;
+      bonus2 bSubEle,Ele_Fire,15;
+      bonus bMaxHPrate,12;
+      autobonus "{ bonus bCritical,15; bonus bAtkRate,5; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_SIGHT; }";
+      bonus bAllStats,3; // Tier bonus
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61511
+    AegisName: Glasshide_Bulwark
+    Name: Glasshide Bulwark
+    Type: Armor
+    Buy: 56000
+    Weight: 1300
+    Defense: 103
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 3
+    EquipLevelMin: 115
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,5; bonus bMaxHPrate,8;
+      bonus2 bSubEle,Ele_Earth,15; bonus2 bSubEle,Ele_Wind,15;
+      bonus bShortWeaponDamageReturn,12;
+      bonus bMaxHPrate,12;
+      autobonus2 "{ bonus bDef,50; bonus bMdef,20; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_GUARD; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61512
+    AegisName: Glassmaw_Shroud
+    Name: Glassmaw Shroud
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 28
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 116
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,3; bonus bFlee,12;
+      bonus2 bSubEle,Ele_Fire,20;
+      bonus2 bSubRace,RC_Formless,15; bonus2 bSubRace,RC_Insect,15;
+      bonus bMaxHPrate,15;
+      bonus5 bAutoSpellWhenHit,"WZ_HEAVENDRIVE",5,100,BF_WEAPON|BF_SHORT,1;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61513
+    AegisName: Squall_Wisp_Rod
+    Name: Squall Wisp Rod
+    Type: Weapon
+    SubType: Staff
+    Buy: 45000
+    Weight: 400
+    Attack: 70
+    MagicAttack: 195
+    Range: 1
+    Slots: 1
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Wizard: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 5
+    Refineable: true
+    EquipLevelMin: 117
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,3;
+      bonus bInt,3; bonus bMaxSPrate,5;
+      bonus2 bMagicAtkEle,Ele_Wind,20;
+      bonus bCastrate,-8;
+      bonus5 bAutoSpell,"WZ_JUPITEL",5,100,BF_MAGIC,1;
+      bonus bMatkRate,23; // Tier bonus
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61514
+    AegisName: Stormfang_Greaves
+    Name: Stormfang Greaves
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 27
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Gunslinger: true
+      Hunter: true
+      Knight: true
+      Merchant: true
+      Rebellion: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 118
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,4; bonus bMaxHPrate,10;
+      bonus bSpeedRate,10;
+      bonus2 bSubEle,Ele_Wind,15;
+      bonus bFlee,15;
+      autobonus2 "{ bonus bAtkRate,10; bonus bAspdRate,10; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_POTION_BERSERK; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61515
+    AegisName: Glasstorm_Pike
+    Name: Glasstorm Pike
+    Type: Weapon
+    SubType: 2hSpear
+    Buy: 51000
+    Weight: 1200
+    Attack: 220
+    Range: 3
+    Slots: 3
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 5
+    Refineable: true
+    EquipLevelMin: 119
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bBaseAtk,20;
+      bonus2 bIgnoreDefRaceRate,RC_All,20;
+      bonus2 bAddSize,Size_Large,10;
+      bonus bAtkRate,20;
+      autobonus "{ bonus bAtkRate,8; bonus bAspdRate,10; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_POTION_BERSERK; }";
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -62053,6 +62343,456 @@ Body:
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 685101
+    AegisName: Sunfire_Scarab_Brooch_S1
+    Original: Sunfire_Scarab_Brooch
+    Name: Sunfire Scarab Brooch
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 113
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2;
+      bonus bLuk,5; bonus bCritical,5;
+      bonus bFlee2,6;
+      bonus2 bSubEle,Ele_Fire,15;
+      bonus bMaxHPrate,12;
+      autobonus "{ bonus bCritical,15; bonus bAtkRate,5; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_SIGHT; }";
+      bonus bAllStats,3; // Tier bonus
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 685102
+    AegisName: Sunfire_Scarab_Brooch_S2
+    Original: Sunfire_Scarab_Brooch
+    Name: Sunfire Scarab Brooch
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 113
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2;
+      bonus bLuk,5; bonus bCritical,5;
+      bonus bFlee2,6;
+      bonus2 bSubEle,Ele_Fire,15;
+      bonus bMaxHPrate,12;
+      autobonus "{ bonus bCritical,15; bonus bAtkRate,5; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_SIGHT; }";
+      bonus bAllStats,3; // Tier bonus
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 685111
+    AegisName: Glasshide_Bulwark_S1
+    Original: Glasshide_Bulwark
+    Name: Glasshide Bulwark
+    Type: Armor
+    Buy: 56000
+    Weight: 1300
+    Defense: 103
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 1
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 3
+    EquipLevelMin: 115
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,5; bonus bMaxHPrate,8;
+      bonus2 bSubEle,Ele_Earth,15; bonus2 bSubEle,Ele_Wind,15;
+      bonus bShortWeaponDamageReturn,12;
+      bonus bMaxHPrate,12;
+      autobonus2 "{ bonus bDef,50; bonus bMdef,20; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_GUARD; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 685112
+    AegisName: Glasshide_Bulwark_S2
+    Original: Glasshide_Bulwark
+    Name: Glasshide Bulwark
+    Type: Armor
+    Buy: 56000
+    Weight: 1300
+    Defense: 103
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 2
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 3
+    EquipLevelMin: 115
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,5; bonus bMaxHPrate,8;
+      bonus2 bSubEle,Ele_Earth,15; bonus2 bSubEle,Ele_Wind,15;
+      bonus bShortWeaponDamageReturn,12;
+      bonus bMaxHPrate,12;
+      autobonus2 "{ bonus bDef,50; bonus bMdef,20; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_GUARD; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 685113
+    AegisName: Glasshide_Bulwark_S3
+    Original: Glasshide_Bulwark
+    Name: Glasshide Bulwark
+    Type: Armor
+    Buy: 56000
+    Weight: 1300
+    Defense: 103
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 3
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 3
+    EquipLevelMin: 115
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,5; bonus bMaxHPrate,8;
+      bonus2 bSubEle,Ele_Earth,15; bonus2 bSubEle,Ele_Wind,15;
+      bonus bShortWeaponDamageReturn,12;
+      bonus bMaxHPrate,12;
+      autobonus2 "{ bonus bDef,50; bonus bMdef,20; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_GUARD; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 685121
+    AegisName: Glassmaw_Shroud_S1
+    Original: Glassmaw_Shroud
+    Name: Glassmaw Shroud
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 28
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 116
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,3; bonus bFlee,12;
+      bonus2 bSubEle,Ele_Fire,20;
+      bonus2 bSubRace,RC_Formless,15; bonus2 bSubRace,RC_Insect,15;
+      bonus bMaxHPrate,15;
+      bonus5 bAutoSpellWhenHit,"WZ_HEAVENDRIVE",5,100,BF_WEAPON|BF_SHORT,1;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 685122
+    AegisName: Glassmaw_Shroud_S2
+    Original: Glassmaw_Shroud
+    Name: Glassmaw Shroud
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 28
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 116
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,3; bonus bFlee,12;
+      bonus2 bSubEle,Ele_Fire,20;
+      bonus2 bSubRace,RC_Formless,15; bonus2 bSubRace,RC_Insect,15;
+      bonus bMaxHPrate,15;
+      bonus5 bAutoSpellWhenHit,"WZ_HEAVENDRIVE",5,100,BF_WEAPON|BF_SHORT,1;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 685132
+    AegisName: Squall_Wisp_Rod_S2
+    Original: Squall_Wisp_Rod
+    Name: Squall Wisp Rod
+    Type: Weapon
+    SubType: Staff
+    Buy: 45000
+    Weight: 400
+    Attack: 70
+    MagicAttack: 195
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Wizard: true
+    Slots: 2
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 5
+    Refineable: true
+    EquipLevelMin: 117
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,3;
+      bonus bInt,3; bonus bMaxSPrate,5;
+      bonus2 bMagicAtkEle,Ele_Wind,20;
+      bonus bCastrate,-8;
+      bonus5 bAutoSpell,"WZ_JUPITEL",5,100,BF_MAGIC,1;
+      bonus bMatkRate,23; // Tier bonus
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 685133
+    AegisName: Squall_Wisp_Rod_S3
+    Original: Squall_Wisp_Rod
+    Name: Squall Wisp Rod
+    Type: Weapon
+    SubType: Staff
+    Buy: 45000
+    Weight: 400
+    Attack: 70
+    MagicAttack: 195
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Wizard: true
+    Slots: 3
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 5
+    Refineable: true
+    EquipLevelMin: 117
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,3;
+      bonus bInt,3; bonus bMaxSPrate,5;
+      bonus2 bMagicAtkEle,Ele_Wind,20;
+      bonus bCastrate,-8;
+      bonus5 bAutoSpell,"WZ_JUPITEL",5,100,BF_MAGIC,1;
+      bonus bMatkRate,23; // Tier bonus
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 685134
+    AegisName: Squall_Wisp_Rod_S4
+    Original: Squall_Wisp_Rod
+    Name: Squall Wisp Rod
+    Type: Weapon
+    SubType: Staff
+    Buy: 45000
+    Weight: 400
+    Attack: 70
+    MagicAttack: 195
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Wizard: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 5
+    Refineable: true
+    EquipLevelMin: 117
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,3;
+      bonus bInt,3; bonus bMaxSPrate,5;
+      bonus2 bMagicAtkEle,Ele_Wind,20;
+      bonus bCastrate,-8;
+      bonus5 bAutoSpell,"WZ_JUPITEL",5,100,BF_MAGIC,1;
+      bonus bMatkRate,23; // Tier bonus
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 685141
+    AegisName: Stormfang_Greaves_S1
+    Original: Stormfang_Greaves
+    Name: Stormfang Greaves
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 27
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Gunslinger: true
+      Hunter: true
+      Knight: true
+      Merchant: true
+      Rebellion: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Slots: 1
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 118
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,4; bonus bMaxHPrate,10;
+      bonus bSpeedRate,10;
+      bonus2 bSubEle,Ele_Wind,15;
+      bonus bFlee,15;
+      autobonus2 "{ bonus bAtkRate,10; bonus bAspdRate,10; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_POTION_BERSERK; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 685142
+    AegisName: Stormfang_Greaves_S2
+    Original: Stormfang_Greaves
+    Name: Stormfang Greaves
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 27
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Gunslinger: true
+      Hunter: true
+      Knight: true
+      Merchant: true
+      Rebellion: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Slots: 2
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 118
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,4; bonus bMaxHPrate,10;
+      bonus bSpeedRate,10;
+      bonus2 bSubEle,Ele_Wind,15;
+      bonus bFlee,15;
+      autobonus2 "{ bonus bAtkRate,10; bonus bAspdRate,10; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_POTION_BERSERK; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 685154
+    AegisName: Glasstorm_Pike_S4
+    Original: Glasstorm_Pike
+    Name: Glasstorm Pike
+    Type: Weapon
+    SubType: 2hSpear
+    Buy: 51000
+    Weight: 1200
+    Attack: 220
+    Range: 3
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 4
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 5
+    Refineable: true
+    EquipLevelMin: 119
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bBaseAtk,20;
+      bonus2 bIgnoreDefRaceRate,RC_All,20;
+      bonus2 bAddSize,Size_Large,10;
+      bonus bAtkRate,20;
+      autobonus "{ bonus bAtkRate,8; bonus bAspdRate,10; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_POTION_BERSERK; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 681921
     AegisName: Second_Wind_Sash_S1
     Original: Second_Wind_Sash
@@ -80560,6 +81300,111 @@ Body:
       bonus bMaxHPrate,9;
       bonus2 bSubEle,Ele_Wind,18;
       bonus bAgi,4;
+  - Id: 73198
+    AegisName: Foil_Sunfire_Scarab_Card
+    Name: Foil Sunfire Scarab Card
+    Original: Sunfire_Scarab_Card
+    Type: Card
+    Buy: 21400
+    Weight: 10
+    Locations:
+      Left_Accessory: true
+      Right_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bLuk,6;
+      bonus bFlee2,6;
+      bonus bCritical,7;
+      bonus bCritAtkRate,12;
+      bonus2 bSubEle,Ele_Fire,12;
+  - Id: 73199
+    AegisName: Foil_Glasshide_Mammoth_Card
+    Name: Foil Glasshide Mammoth Card
+    Original: Glasshide_Mammoth_Card
+    Type: Card
+    Buy: 21600
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHPrate,18;
+      bonus bVit,5;
+      bonus2 bSubEle,Ele_Earth,12;
+      bonus bDef,12;
+  - Id: 73200
+    AegisName: Foil_Glassmaw_Card
+    Name: Foil Glassmaw Card
+    Original: Glassmaw_Card
+    Type: Card
+    Buy: 21800
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Fire,18;
+      bonus2 bSubEle,Ele_Earth,18;
+      bonus bFlee,18;
+      bonus bMaxHPrate,9;
+      bonus3 bAutoSpellWhenHit,"WZ_HEAVENDRIVE",5,120;
+  - Id: 73201
+    AegisName: Foil_Squall_Wisp_Card
+    Name: Foil Squall Wisp Card
+    Original: Squall_Wisp_Card
+    Type: Card
+    Buy: 22000
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bAddEle,Ele_Water,18;
+      bonus2 bMagicAddEle,Ele_Water,18;
+      bonus bBaseAtk,24;
+      bonus bMatkRate,6;
+  - Id: 73202
+    AegisName: Foil_Old_Stormfang_Card
+    Name: Foil Old Stormfang Card
+    Original: Old_Stormfang_Card
+    Type: Card
+    Buy: 22200
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubRace,RC_Brute,18;
+      bonus2 bSubRace,RC_Demon,18;
+      bonus bMaxHPrate,9;
+      bonus bNoKnockback;
+  - Id: 73203
+    AegisName: Foil_Glasstorm_Serpent_Card
+    Name: Foil Glasstorm Serpent Card
+    Original: Glasstorm_Serpent_Card
+    Type: Card
+    Buy: 22400
+    Weight: 10
+    Locations:
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAtkRate,7;
+      bonus bMatkRate,7;
+      bonus2 bSubEle,Ele_Wind,18;
+      bonus2 bResEff,Eff_Silence,10000;
   - Id: 73786
     AegisName: Foil_Withered_Willow_Card
     Name: Foil Withered Willow Card
@@ -94339,6 +95184,76 @@ Body:
       bonus bMaxHPrate,11;
       bonus2 bSubEle,Ele_Wind,21;
       bonus bAgi,5;
+  - Id: 83198
+    AegisName: Elite_Sunfire_Scarab_Card
+    Name: Elite Sunfire Scarab Card
+    Original: Sunfire_Scarab_Card
+    Type: Card
+    Buy: 21400
+    Weight: 10
+    Locations:
+      Left_Accessory: true
+      Right_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bLuk,7;
+      bonus bFlee2,7;
+      bonus bCritical,8;
+      bonus bCritAtkRate,14;
+      bonus2 bSubEle,Ele_Fire,14;
+  - Id: 83199
+    AegisName: Elite_Glasshide_Mammoth_Card
+    Name: Elite Glasshide Mammoth Card
+    Original: Glasshide_Mammoth_Card
+    Type: Card
+    Buy: 21600
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,21;
+      bonus bVit,6;
+      bonus2 bSubEle,Ele_Earth,14;
+      bonus bDef,14;
+  - Id: 83201
+    AegisName: Elite_Squall_Wisp_Card
+    Name: Elite Squall Wisp Card
+    Original: Squall_Wisp_Card
+    Type: Card
+    Buy: 22000
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bAddEle,Ele_Water,21;
+      bonus2 bMagicAddEle,Ele_Water,21;
+      bonus bBaseAtk,28;
+      bonus bMatkRate,7;
+  - Id: 83202
+    AegisName: Elite_Old_Stormfang_Card
+    Name: Elite Old Stormfang Card
+    Original: Old_Stormfang_Card
+    Type: Card
+    Buy: 22200
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bSubRace,RC_Brute,21;
+      bonus2 bSubRace,RC_Demon,21;
+      bonus bMaxHPrate,11;
+      bonus bNoKnockback;
   - Id: 83786
     AegisName: Elite_Withered_Willow_Card
     Name: Elite Withered Willow Card
