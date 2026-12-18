@@ -7,6 +7,11 @@
 //= Sun King's Sanctum, with side ways: the Embalmer's Crypt below Sunscorch Flats, the Burrow below Chittering Canyon,
 //= the Mirage Oasis between the Windswept Wastes and the Valley of Kings, and the Valley's south road to the camp's
 //= north gate, which opens once the account has reached the Valley.
+//=
+//= The Glassfall, for third classes who have beaten Act 5 (the Valkyrie Queen, quest 90404, #191): when the Queen
+//= fell, the Einherjar Forge's fire rained on the desert too and fused the sand into glass. Glassrain Flats and the
+//= Glasstorm Wastes are Sunscorch Flats and the Windswept Wastes where it fell, with glassed versions of their
+//= creatures. A glittering portal in Sunscorch Flats' north-west pocket, near the road from the camp, leads in.
 //============================================================
 
 a2_camp	mapflag	town
@@ -25,6 +30,8 @@ a2_dun01	mapflag	loadevent
 a2_dun02	mapflag	loadevent
 a2_dun03	mapflag	loadevent
 a2_dun04	mapflag	loadevent
+a2_glass01	mapflag	loadevent
+a2_glass02	mapflag	loadevent
 
 //===== Warps ================================================
 // As in Act 1, each warp sits where the original map's own warp was, and exits whose original neighbors aren't part
@@ -93,6 +100,25 @@ a2_dun03,30,262,0	warp	a2_dun03_dun02	1,1,a2_dun02,187,58
 a2_dun03,240,60,0	warp	a2_dun03_dun04	1,1,a2_dun04,24,27
 a2_dun04,24,22,0	warp	a2_dun04_dun03	1,1,a2_dun03,240,64
 a2_dun04,276,22,0	warp	a2_dun04_dun03b	1,1,a2_dun03,240,64
+
+// The Glassfall: the portal in Sunscorch Flats' north-west pocket and the way back stand on the same spot of the two
+// copies of the map, so walking through feels like stepping into the same desert, glassed. Only characters who have
+// beaten the Valkyrie Queen get through (F_ActLocked in acts.txt). Glassrain Flats' east road leads on to the
+// Glasstorm Wastes, where the Windswept Wastes' south road comes in; the copies' other exits stay closed until the
+// Glassfall spreads further.
+a2_fild01,50,298,0	script	Glittering Portal	WARPNPC,1,1,{
+OnTouch:
+	if (callfunc("F_ActLocked", 2, inarray($@A2Maps$, "a2_glass01"))) {
+		dispbottom "Light pours out of the air here, too bright to look at. Only those who have stood at the top of " +
+			"the world could walk into that.";
+		end;
+	}
+	warp "a2_glass01", 50, 294;
+	end;
+}
+a2_glass01,50,298,0	warp	a2_glass01_fild01	1,1,a2_fild01,50,294
+a2_glass01,371,206,0	warp	a2_glass01_glass02	1,1,a2_glass02,183,24
+a2_glass02,184,20,0	warp	a2_glass02_glass01	1,1,a2_glass01,367,206
 
 //===== Spawns ===============================================
 // The act's bosses are in db/import/mob_db.yml. Old Sawtooth also comes out for a player on its quest
@@ -255,6 +281,26 @@ a2_dun04,0,0	monster	Gilded Mimic	31079,15
 a2_dun04,0,0	monster	Royal Mummy	31078,10
 a2_dun04,148,238,15,10	boss_monster	Sun King	31006,1,300000,150000
 
+// Glassrain Flats (112-115): Sunscorch Flats' creatures, glassed by the forge's fire (db/import/mob_db.yml).
+// Everything in the Glassfall attacks on sight, and its maps are crowded. Glassback Crawlers strike the ground and
+// blind with flying glass; Glassfire Salamanders breathe fire and cast Fire Ball; Shardaxe Kobolds come to their own
+// kind's aid with axes that cut through armor; Prism Moths shoot Lightning Bolts and blind from range; and Mirage
+// Callers cast Fire Bolt and Sightrasher.
+a2_glass01,0,0	monster	Glassback Crawler	31505,45
+a2_glass01,0,0	monster	Glassfire Salamander	31506,30
+a2_glass01,0,0	monster	Shardaxe Kobold	31507,38
+a2_glass01,0,0	monster	Prism Moth	31508,30
+a2_glass01,0,0	monster	Mirage Caller	31509,23
+
+// The Glasstorm Wastes (116-118): the storm's creatures. Shardmane Wolves hunt in packs and strike through armor;
+// Tempest Eyes cast Lightning Bolt and Jupitel Thunder from range; Shardwing Gargoyles shoot Double Strafe and Arrow
+// Shower; Glass Wanderers cut through armor; and Whirling Shards come to their own kind's aid and blind.
+a2_glass02,0,0	monster	Shardmane Wolf	31510,40
+a2_glass02,0,0	monster	Tempest Eye	31511,23
+a2_glass02,0,0	monster	Shardwing Gargoyle	31512,30
+a2_glass02,0,0	monster	Glass Wanderer	31513,30
+a2_glass02,0,0	monster	Whirling Shard	31514,38
+
 //===== Areas ================================================
 // Act 2's areas and waypoints, for the area banners and waypoints in acts.txt.
 
@@ -263,16 +309,19 @@ a2_dun04,148,238,15,10	boss_monster	Sun King	31006,1,300000,150000
 
 OnInit:
 	setarray $@A2Maps$, "a2_camp", "a2_fild01", "a2_crypt", "a2_fild02", "a2_hive01", "a2_hive02", "a2_fild03",
-		"a2_fild04", "a2_fild05", "a2_dun01", "a2_dun02", "a2_dun03", "a2_dun04";
+		"a2_fild04", "a2_fild05", "a2_dun01", "a2_dun02", "a2_dun03", "a2_dun04", "a2_glass01", "a2_glass02";
 	setarray $@A2Names$, "Dunewatch", "Sunscorch Flats", "Embalmer's Crypt", "Chittering Canyon", "The Burrow F1",
 		"The Burrow F2", "Windswept Wastes", "Mirage Oasis", "Valley of Kings", "Sun King's Descent F1",
-		"Sun King's Descent F2", "Sun King's Descent F3", "Sun King's Sanctum";
-	setarray $@A2MinLevel, 0, 33, 35, 38, 43, 45, 41, 45, 47, 49, 50, 51, 53;
-	setarray $@A2MaxLevel, 0, 38, 40, 43, 46, 48, 46, 50, 52, 52, 53, 54, 56;
+		"Sun King's Descent F2", "Sun King's Descent F3", "Sun King's Sanctum", "Glassrain Flats", "Glasstorm Wastes";
+	setarray $@A2MinLevel, 0, 33, 35, 38, 43, 45, 41, 45, 47, 49, 50, 51, 53, 112, 116;
+	setarray $@A2MaxLevel, 0, 38, 40, 43, 46, 48, 46, 50, 52, 52, 53, 54, 56, 115, 118;
+	// The quest a character must have finished to travel to an area, 0 for none (F_ActLocked in acts.txt): the
+	// Glassfall opens with the Valkyrie Queen's.
+	setarray $@A2Unlock[13], 90404, 90404;
 	setarray $@A2WaypointMaps$, "a2_camp", "a2_fild01", "a2_crypt", "a2_fild02", "a2_hive01", "a2_hive02", "a2_fild03",
-		"a2_fild04", "a2_fild05", "a2_dun01", "a2_dun02", "a2_dun03", "a2_dun04";
-	setarray $@A2WaypointX, 334, 37, 119, 49, 367, 102, 183, 147, 36, 21, 78, 35, 24;
-	setarray $@A2WaypointY, 204, 246, 8, 249, 44, 144, 24, 366, 263, 229, 203, 262, 27;
+		"a2_fild04", "a2_fild05", "a2_dun01", "a2_dun02", "a2_dun03", "a2_dun04", "a2_glass01", "a2_glass02";
+	setarray $@A2WaypointX, 334, 37, 119, 49, 367, 102, 183, 147, 36, 21, 78, 35, 24, 50, 183;
+	setarray $@A2WaypointY, 204, 246, 8, 249, 44, 144, 24, 366, 263, 229, 203, 262, 27, 294, 24;
 	end;
 }
 
@@ -291,6 +340,8 @@ a2_dun01,25,231,4	duplicate(Waypoint)	Waypoint#109	1_JOURNEY_STONE_D,3,3
 a2_dun02,81,200,4	duplicate(Waypoint)	Waypoint#110	1_JOURNEY_STONE_D,3,3
 a2_dun03,40,258,4	duplicate(Waypoint)	Waypoint#111	1_JOURNEY_STONE_D,3,3
 a2_dun04,30,30,4	duplicate(Waypoint)	Waypoint#112	1_JOURNEY_STONE_D,3,3
+a2_glass01,54,294,4	duplicate(Waypoint)	Waypoint#113	1_JOURNEY_STONE_F,3,3
+a2_glass02,187,29,4	duplicate(Waypoint)	Waypoint#114	1_JOURNEY_STONE_F,3,3
 
 //===== Caravan ==============================================
 // The Caravan Masters travel between the camps the character has opened: Dunewatch once it has beaten the Moonlit Lady

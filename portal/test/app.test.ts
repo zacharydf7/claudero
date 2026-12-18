@@ -143,6 +143,7 @@ const JOURNAL: JournalData = {
     monsters: [1002], bosses: [1063] }, { map: "a1_fild02", name: "Spore Hollow", region: 1, hunt: 500, chests: 0,
     monsters: [], bosses: [] }, { map: "xm_toy01", name: "Toy Factory F1", region: 6, hunt: 500, chests: 0,
     monsters: [], bosses: [] }, { map: "a1_ember01", name: "Emberfall Road", region: 7, hunt: 500, chests: 0,
+    monsters: [], bosses: [] }, { map: "a2_glass01", name: "Glassrain Flats", region: 8, hunt: 500, chests: 0,
     monsters: [], bosses: [] }] },
 };
 
@@ -2592,6 +2593,14 @@ test("journal_ShouldShowEmberfallsMapsUnderTheirOwnRegion_WhenGivenEmberfallsFil
   assert.match(body, /<a\s+href="\/journal\?tab=stars&amp;act=7"\s+class="here" aria-current="page">Emberfall<\/a>/);
 });
 
+test("journal_ShouldShowTheGlassfallsMapsUnderTheirOwnRegion_WhenGivenTheGlassfallsFilter", async () => {
+  const { get, signIn } = setup();
+  const body = await (await get("/journal?tab=stars&act=8", await signIn())).text();
+  assert.match(body, /<h2>Glassfall<\/h2>[^]*Glassrain Flats/);
+  assert.doesNotMatch(body, /Emberfall Road/);
+  assert.match(body, /<a\s+href="\/journal\?tab=stars&amp;act=8"\s+class="here" aria-current="page">Glassfall<\/a>/);
+});
+
 test("journal_ShouldListTheMapsNearestAStarFirstAcrossTheActs_WhenGivenClosestToAStar", async () => {
   const { get, signIn, store } = setup();
   store.journals.set(2000000, { ...journalRecord([]),
@@ -2646,7 +2655,7 @@ test("journal_ShouldShowTheAlbumsSetsAndWhatItsStoredCardsCanDo_WhenGivenTheAlbu
     { ...STACK, itemId: 63802 }, { ...STACK, itemId: 4001, amount: 2 }, { ...STACK, amount: 7 }]);
   const body = await (await get("/journal?tab=album&act=1", await signIn())).text();
   assert.match(body, /<a href="\/journal\?tab=album" class="here" aria-current="page">Album<\/a>/);
-  assert.match(body, /<strong>2 of 945<\/strong> cards in your album/);
+  assert.match(body, /<strong>2 of 955<\/strong> cards in your album/);
   assert.match(body,
     /Register:<\/strong> 2 cards in your\s+Kafra storage are new to your album: Card 63802, Poring Card\./);
   assert.match(body,
@@ -2736,7 +2745,7 @@ test("journal_ShouldShowTheBinderAndThePickedCardsPanel_WhenGivenACard", async (
   assert.match(body, /<h3>Other cards: [^<]+ to [^<]+<\/h3>/);
   assert.match(body,
     /<a class="sleeve boss"[^]*?<span class="visually-hidden">, missing<\/span><span\s+class="visually-hidden">, boss/);
-  assert.equal(body.match(/<a class="sleeve/g)?.length, 945);
+  assert.equal(body.match(/<a class="sleeve/g)?.length, 955);
   // The panel: its rank's bonus marked, and the button that ranks it up with the foil.
   assert.match(body, /<li class="here"><strong>Rank 3:<\/strong>/);
   assert.match(body, /<strong>Rank 4 \(foil\):<\/strong>[^]*?<strong>Rank 5 \(elite card\):<\/strong>/);

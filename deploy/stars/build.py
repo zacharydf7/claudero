@@ -45,10 +45,10 @@ PLACED = re.compile(r'^([\w@-]+),(\d+),(\d+)(?:,\d+)?\t(?:script|warp|warp2|dupl
 # Lutie's maps (npc/custom/christmas.txt), with where its warps from town land as each map's starting point.
 EVENT_MAPS = [('xm_fild01', 'Lutie Snowfield', (80, 248)), ('xm_toy01', 'Toy Factory F1', (205, 16)),
               ('xm_toy02', 'Toy Factory F2', (131, 130))]
-# The region of the act areas that a quest unlocks ($@A<act>Unlock), Emberfall's after Act 5, so that mastering an act
-# doesn't wait on them. It's stars.txt's last region name.
-UNLOCKED_REGION = 7
-FIELDS = ('fild', 'shore', 'isle', 'ember')           # every other area is a dungeon floor, with two chests
+# The regions of the act areas that a quest unlocks ($@A<act>Unlock), by act: Emberfall's and the Glassfall's after
+# Act 5, so that mastering an act doesn't wait on them. They're stars.txt's last region names.
+UNLOCKED_REGIONS = {1: 7, 2: 8}
+FIELDS = ('fild', 'shore', 'isle', 'ember', 'glass')         # every other area is a dungeon floor, with two chests
 # Bosses that a quest script spawns rather than a spawn line, by map.
 SCRIPT_BOSSES = {'a2_fild04': [31005]}                 # Old Sawtooth (act2_quests.txt)
 SPOTS = (4, 3)            # hiding spots for a map's first and second chest
@@ -74,7 +74,7 @@ def map_cells(name):
 
 def act_areas():
     """[(map, name, region, waypoint)] for every act area but the camps, in the acts' order (the region is the act's),
-    then Lutie's (region 6), then the areas a quest unlocks (UNLOCKED_REGION). They come last so that adding one
+    then Lutie's (region 6), then the areas a quest unlocks (UNLOCKED_REGIONS). They come last so that adding one
     doesn't move the chests' saved spots ($StarSpot, by map index) on the maps after it."""
     areas, unlocked = [], []
     for act in range(1, 6):
@@ -91,7 +91,7 @@ def act_areas():
             if i:
                 (unlocked if i in locked else areas).append((m, n, act, waypoints[m]))
     return (areas + [(m, n, 6, at) for m, n, at in EVENT_MAPS]
-            + [(m, n, UNLOCKED_REGION, at) for m, n, _, at in unlocked])
+            + [(m, n, UNLOCKED_REGIONS[act], at) for m, n, act, at in unlocked])
 
 
 def pick_spots(grid, start, avoid, count, far, gap, rng, taken):

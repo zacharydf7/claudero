@@ -24380,6 +24380,397 @@ Body:
     Ai: 06
     Modes:
       KnockBackImmune: true
+  # Glassfall (npc/custom/act2.txt, #191).
+  - Id: 31505
+    AegisName: A2_GLASSBACK_CRAWLER
+    Name: Glassback Crawler
+    Level: 112
+    Hp: 158700
+    BaseExp: 6990
+    JobExp: 9010
+    Attack: 1112
+    Attack2: 92
+    Defense: 159
+    MagicDefense: 56
+    Str: 144
+    Agi: 78
+    Vit: 113
+    Int: 30
+    Dex: 123
+    Luk: 36
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Formless
+    Element: Earth
+    ElementLevel: 3
+    WalkSpeed: 200
+    AttackDelay: 1528
+    AttackMotion: 528
+    DamageMotion: 288
+    Ai: 13
+    Drops:
+      - Item: Fused_Glass
+        Rate: 3000
+      - Item: Prism_Dust
+        Rate: 800
+      - Item: Glassheart_Ember
+        Rate: 300
+      - Item: Glassback_Crawler_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31506
+    AegisName: A2_GLASSFIRE_SALAMANDER
+    Name: Glassfire Salamander
+    Level: 113
+    Hp: 148400
+    BaseExp: 6960
+    JobExp: 8950
+    Attack: 1238
+    Attack2: 150
+    Defense: 152
+    MagicDefense: 46
+    Str: 152
+    Agi: 104
+    Vit: 96
+    Int: 44
+    Dex: 131
+    Luk: 48
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Formless
+    Element: Fire
+    ElementLevel: 2
+    WalkSpeed: 180
+    AttackDelay: 1960
+    AttackMotion: 960
+    DamageMotion: 384
+    Ai: 05
+    Drops:
+      - Item: Fused_Glass
+        Rate: 3000
+      - Item: Prism_Dust
+        Rate: 800
+      - Item: Glassheart_Ember
+        Rate: 300
+      - Item: Glassfire_Salamander_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31507
+    AegisName: A2_SHARDAXE_KOBOLD
+    Name: Shardaxe Kobold
+    Level: 113
+    Hp: 144200
+    BaseExp: 6380
+    JobExp: 8180
+    Attack: 1253
+    Attack2: 121
+    Defense: 134
+    MagicDefense: 45
+    Str: 157
+    Agi: 139
+    Vit: 80
+    Int: 37
+    Dex: 135
+    Luk: 67
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Wind
+    ElementLevel: 2
+    WalkSpeed: 160
+    AttackDelay: 1054
+    AttackMotion: 54
+    DamageMotion: 384
+    Ai: 13
+    Drops:
+      - Item: Fused_Glass
+        Rate: 3000
+      - Item: Prism_Dust
+        Rate: 800
+      - Item: Glassheart_Ember
+        Rate: 300
+      - Item: Shardaxe_Kobold_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31508
+    AegisName: A2_PRISM_MOTH
+    Name: Prism Moth
+    Level: 114
+    Hp: 123800
+    BaseExp: 5080
+    JobExp: 6540
+    Attack: 1285
+    Attack2: 232
+    Defense: 126
+    MagicDefense: 56
+    Str: 126
+    Agi: 150
+    Vit: 75
+    Int: 66
+    Dex: 177
+    Luk: 66
+    AttackRange: 9
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Insect
+    Element: Wind
+    ElementLevel: 2
+    WalkSpeed: 160
+    AttackDelay: 1000
+    AttackMotion: 384
+    DamageMotion: 288
+    Ai: 05
+    Drops:
+      - Item: Prism_Dust
+        Rate: 3000
+      - Item: Fused_Glass
+        Rate: 800
+      - Item: Glassheart_Ember
+        Rate: 300
+      - Item: Prism_Moth_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31509
+    AegisName: A2_MIRAGE_CALLER
+    Name: Mirage Caller
+    Level: 115
+    Hp: 167400
+    BaseExp: 6850
+    JobExp: 8830
+    Attack: 1298
+    Attack2: 527
+    Defense: 145
+    MagicDefense: 84
+    Str: 139
+    Agi: 67
+    Vit: 99
+    Int: 139
+    Dex: 156
+    Luk: 47
+    AttackRange: 9
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Demihuman
+    Element: Fire
+    ElementLevel: 3
+    WalkSpeed: 200
+    AttackDelay: 1308
+    AttackMotion: 1008
+    DamageMotion: 480
+    Ai: 05
+    Drops:
+      - Item: Prism_Dust
+        Rate: 3000
+      - Item: Fused_Glass
+        Rate: 800
+      - Item: Glassheart_Ember
+        Rate: 300
+      - Item: Mirage_Caller_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31510
+    AegisName: A2_SHARDMANE_WOLF
+    Name: Shardmane Wolf
+    Level: 116
+    Hp: 141300
+    BaseExp: 6730
+    JobExp: 8670
+    Attack: 1445
+    Attack2: 166
+    Defense: 125
+    MagicDefense: 44
+    Str: 143
+    Agi: 155
+    Vit: 72
+    Int: 47
+    Dex: 150
+    Luk: 61
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Brute
+    Element: Wind
+    ElementLevel: 2
+    WalkSpeed: 140
+    AttackDelay: 1292
+    AttackMotion: 792
+    DamageMotion: 216
+    Ai: 13
+    Drops:
+      - Item: Glass_Studded_Pelt
+        Rate: 3000
+      - Item: Storm_Shard
+        Rate: 800
+      - Item: Glassheart_Ember
+        Rate: 300
+      - Item: Shardmane_Wolf_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31511
+    AegisName: A2_TEMPEST_EYE
+    Name: Tempest Eye
+    Level: 117
+    Hp: 186400
+    BaseExp: 7760
+    JobExp: 10000
+    Attack: 1390
+    Attack2: 564
+    Defense: 149
+    MagicDefense: 86
+    Str: 141
+    Agi: 69
+    Vit: 101
+    Int: 141
+    Dex: 158
+    Luk: 49
+    AttackRange: 9
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Formless
+    Element: Wind
+    ElementLevel: 3
+    WalkSpeed: 200
+    AttackDelay: 1308
+    AttackMotion: 1008
+    DamageMotion: 480
+    Ai: 05
+    Drops:
+      - Item: Storm_Shard
+        Rate: 3000
+      - Item: Glass_Studded_Pelt
+        Rate: 800
+      - Item: Glassheart_Ember
+        Rate: 300
+      - Item: Tempest_Eye_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31512
+    AegisName: A2_SHARDWING_GARGOYLE
+    Name: Shardwing Gargoyle
+    Level: 117
+    Hp: 145400
+    BaseExp: 6120
+    JobExp: 7880
+    Attack: 1424
+    Attack2: 258
+    Defense: 132
+    MagicDefense: 59
+    Str: 129
+    Agi: 153
+    Vit: 78
+    Int: 69
+    Dex: 180
+    Luk: 69
+    AttackRange: 9
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demon
+    Element: Wind
+    ElementLevel: 2
+    WalkSpeed: 170
+    AttackDelay: 1000
+    AttackMotion: 384
+    DamageMotion: 288
+    Ai: 05
+    Drops:
+      - Item: Storm_Shard
+        Rate: 3000
+      - Item: Glass_Studded_Pelt
+        Rate: 800
+      - Item: Glassheart_Ember
+        Rate: 300
+      - Item: Shardwing_Gargoyle_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31513
+    AegisName: A2_GLASS_WANDERER
+    Name: Glass Wanderer
+    Level: 118
+    Hp: 199100
+    BaseExp: 8860
+    JobExp: 11400
+    Attack: 1555
+    Attack2: 276
+    Defense: 164
+    MagicDefense: 55
+    Str: 167
+    Agi: 125
+    Vit: 95
+    Int: 71
+    Dex: 150
+    Luk: 71
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demon
+    Element: Wind
+    ElementLevel: 2
+    WalkSpeed: 160
+    AttackDelay: 1000
+    AttackMotion: 384
+    DamageMotion: 288
+    Ai: 05
+    Drops:
+      - Item: Storm_Shard
+        Rate: 3000
+      - Item: Glass_Studded_Pelt
+        Rate: 800
+      - Item: Glassheart_Ember
+        Rate: 300
+      - Item: Glass_Wanderer_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31514
+    AegisName: A2_WHIRLING_SHARD
+    Name: Whirling Shard
+    Level: 116
+    Hp: 129800
+    BaseExp: 5990
+    JobExp: 7680
+    Attack: 1375
+    Attack2: 214
+    Defense: 118
+    MagicDefense: 48
+    Str: 142
+    Agi: 172
+    Vit: 68
+    Int: 58
+    Dex: 154
+    Luk: 70
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Formless
+    Element: Wind
+    ElementLevel: 3
+    WalkSpeed: 150
+    AttackDelay: 1076
+    AttackMotion: 576
+    DamageMotion: 480
+    Ai: 13
+    Drops:
+      - Item: Storm_Shard
+        Rate: 3000
+      - Item: Glass_Studded_Pelt
+        Rate: 800
+      - Item: Glassheart_Ember
+        Rate: 300
+      - Item: Whirling_Shard_Card
+        Rate: 1
+        StealProtected: true
   # Official boss-class monsters that our maps spawn in crowds (4 or more on a map) or that come back within 5 minutes
   # (deploy/test_hunt.py checks the list). They fight like bosses but drop loot like normal monsters, since the boss
   # drop rates, uniques, Warding Seals and catalysts are for the few true mini-bosses (MD_CROWD in src/common/mmo.hpp).

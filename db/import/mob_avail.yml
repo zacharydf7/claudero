@@ -1290,5 +1290,25 @@ Body:
     Sprite: MAYA
   - Mob: A1_HEARTFIRE
     Sprite: IFRIT
+  - Mob: A2_GLASSBACK_CRAWLER
+    Sprite: FIRE_SAND_MAN
+  - Mob: A2_GLASSFIRE_SALAMANDER
+    Sprite: SALAMANDER
+  - Mob: A2_SHARDAXE_KOBOLD
+    Sprite: GLD_KOBOLD_1
+  - Mob: A2_PRISM_MOTH
+    Sprite: BLOOD_BUTTERFLY
+  - Mob: A2_MIRAGE_CALLER
+    Sprite: MARDUK
+  - Mob: A2_SHARDMANE_WOLF
+    Sprite: MM_M_GALION
+  - Mob: A2_TEMPEST_EYE
+    Sprite: BEHOLDER_MASTER
+  - Mob: A2_SHARDWING_GARGOYLE
+    Sprite: MM_M_GARGOYLE
+  - Mob: A2_GLASS_WANDERER
+    Sprite: NG_WANDER_MAN
+  - Mob: A2_WHIRLING_SHARD
+    Sprite: CENERE_G
   - Mob: A_SEALING_TOTEM
     Sprite: S_EMPEL_1

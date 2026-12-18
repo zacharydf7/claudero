@@ -3984,4 +3984,10 @@ a1_ember03.rsw#mag_dun03.rsw#
 a1_ember03.gat#mag_dun03.gat#
 a1_ember03.gnd#mag_dun03.gnd#
 유저인터페이스\map\a1_ember03.bmp#유저인터페이스\map\mag_dun03.bmp#
+a2_glass01.gat#rockrdg1.gat#
+a2_glass01.gnd#rockrdg1.gnd#
+유저인터페이스\map\a2_glass01.bmp#유저인터페이스\map\rockrdg1.bmp#
+a2_glass02.gat#ve_fild01.gat#
+a2_glass02.gnd#ve_fild01.gnd#
+유저인터페이스\map\a2_glass02.bmp#유저인터페이스\map\ve_fild01.bmp#
 // --- End of custom maps ---

@@ -16,6 +16,10 @@ item on the board.
   then rare monsters and bosses with uniques of their own, a side quest on each map, and Forgefall Crater, a hidden
   cave where the forge's heart came down, with its own boss. Hunter's Rest's Camp Cook makes two dishes from Emberfall
   drops, and its Hatter a Camp Fire Hat. The card album has two Emberfall sets under a heading of their own.
+- The second parts of Acts 2 to 5 for third classes (#191), one act at a time in level order, each the size of
+  Emberfall. First the Glassfall (levels 112 to 125): Glassrain Flats and the Glasstorm Wastes, glassed copies of
+  Sunscorch Flats and the Windswept Wastes, with new monsters and cards; then their rare monsters, bosses and uniques,
+  side quests, and the Sealed Tomb under the Valley of Kings with its boss.
 
 ## Next
 

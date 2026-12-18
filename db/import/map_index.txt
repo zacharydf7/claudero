@@ -388,3 +388,5 @@ a5_abbey
 a1_ember01
 a1_ember02
 a1_ember03
+a2_glass01
+a2_glass02

@@ -503,6 +503,19 @@ to the next, so a new player always knows where to go and never has to look up a
   (which takes in the crater's cards), under an Emberfall heading after Act 5: they belong to no act, so they don't
   hold back Act 1's title and bonus. Emberfall's unfound monsters already show as ??? in the Bestiary, like every
   area's.
+- The Glassfall (#191) is Act 2's second part, for third classes at levels 112 to 125, built like Emberfall. When the
+  Valkyrie Queen fell, the forge's fire rained on the desert too and fused the sand into glass. Glassrain Flats
+  (levels 112 to 115) and the Glasstorm Wastes (116 to 118) are Sunscorch Flats and the Windswept Wastes where it fell,
+  with white-gold glare and cold blue storm light. A glittering portal in Sunscorch Flats' north-west pocket, near the
+  road from Dunewatch, leads in for characters who have beaten the Valkyrie Queen (F_ActLocked, from $@A2Unlock), and
+  Glassrain Flats' east road leads on to the Wastes. Their monsters lean on spells, ranged attacks and skills that
+  ignore DEF (#185), so stacking DEF isn't the whole answer: the flats have Glassback Crawlers, Glassfire Salamanders,
+  Shardaxe Kobolds, Prism Moths and Mirage Callers, and the wastes Shardmane Wolves, Tempest Eyes, Shardwing Gargoyles,
+  Glass Wanderers and Whirling Shards. Everything attacks on sight and the maps are crowded, as on every third-class
+  map. Each has a card (CARDS.md) and each map a three-card set. They drop Fused Glass, Prism Dust, Storm Shards and
+  Glass-Studded Pelts, and all of them Glassheart Embers. Map Stars gives the Glassfall a region of its own after
+  Emberfall. Rare monsters, bosses and their uniques, side quests and the Sealed Tomb under the Valley of Kings come
+  next.
 - Every act map is a clone of an official map with its own name, monsters and NPCs, so official content stays where
   it was and can be replaced piece by piece. deploy/maps.py builds the clones on the server and in the client.
 - Each area shows its name and recommended power when a player walks in.

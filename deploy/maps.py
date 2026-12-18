@@ -8,7 +8,8 @@ CLONES; it rewrites, from db/map_cache.dat and the client tables in client-patch
   map's files (ground, cells, minimap), mapnametable.txt (the name shown) and mp3nametable.txt (the music)
 A copy that has its own client-patch/data/<map>.rsw uses that file instead of pointing at the original's.
 a1_fild04.rsw is pay_fild07.rsw with darker, blue-green diffuse and ambient light, and a1_ember01.rsw and
-a1_ember02.rsw are pay_fild08.rsw and pay_fild01.rsw with ember-red light.
+a1_ember02.rsw are pay_fild08.rsw and pay_fild01.rsw with ember-red light. a2_glass01.rsw is rockrdg1.rsw with
+white-gold glare, and a2_glass02.rsw is ve_fild01.rsw with cold blue storm light.
 """
 import struct
 from pathlib import Path
@@ -229,6 +230,12 @@ CLONES += [
     ("a1_ember01", "pay_fild08", "Emberfall Road", 159),  # the volcano theme (moro_vol)
     ("a1_ember02", "pay_fild01", "Emberfall Hollow", 159),
     ("a1_ember03", "mag_dun03", "Forgefall Crater", 159),  # where the forge's heart came down
+]
+# Glassfall (npc/custom/act2.txt, #191): Sunscorch Flats and the Windswept Wastes where the forge's fire fused the sand,
+# for third classes. Act 2's, last for the same reason, with the originals' music for now.
+CLONES += [
+    ("a2_glass01", "rockrdg1", "Glassrain Flats", None),
+    ("a2_glass02", "ve_fild01", "Glasstorm Wastes", None),
 ]
 
 BEGIN = "// --- Custom maps, written by deploy/maps.py ---"

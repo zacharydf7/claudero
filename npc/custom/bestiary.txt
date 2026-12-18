@@ -402,25 +402,28 @@ function	script	F_Bestiary	{
 			}
 			break;
 		case 3:
-			// The act areas with monsters, then any other map by name.
-			deletearray .@area$;
+			// An act, then its areas with monsters, or any other map by name. All the acts' areas in one menu would
+			// pass select()'s 2047 characters.
 			deletearray .@menu$;
-			for (.@act = 1; .@act <= $@Acts; .@act++) {
+			for (.@act = 1; .@act <= $@Acts; .@act++)
+				.@menu$[.@act - 1] = "Act " + .@act;
+			.@menu$[$@Acts] = "Another map (type its name)";
+			.@act = select(implode(.@menu$, ":"));
+			if (.@act > $@Acts)
+				input .@map$;
+			else {
+				deletearray .@area$;
+				deletearray .@menu$;
 				for (.@a = 0; .@a < getarraysize(getd("$@A" + .@act + "Maps$")); .@a++) {
 					if (!getd("$@A" + .@act + "MinLevel[" + .@a + "]"))
 						continue;
 					.@area$[getarraysize(.@area$)] = getd("$@A" + .@act + "Maps$[" + .@a + "]");
 					.@dev = getd("#BestDevoted_" + getd("$@A" + .@act + "Maps$[" + .@a + "]"));
-					.@menu$[getarraysize(.@menu$)] = "Act " + .@act + " - " + getd("$@A" + .@act + "Names$[" + .@a
-						+ "]") + (.@dev == 2 ? " (Exalted)" : .@dev ? " (Devoted)" : "");
+					.@menu$[getarraysize(.@menu$)] = getd("$@A" + .@act + "Names$[" + .@a + "]")
+						+ (.@dev == 2 ? " (Exalted)" : .@dev ? " (Devoted)" : "");
 				}
+				.@map$ = .@area$[select(implode(.@menu$, ":")) - 1];
 			}
-			.@menu$[getarraysize(.@menu$)] = "Another map (type its name)";
-			.@pick = select(implode(.@menu$, ":")) - 1;
-			if (.@pick < getarraysize(.@area$))
-				.@map$ = .@area$[.@pick];
-			else
-				input .@map$;
 			.@title$ = callfunc("F_BestArea", .@map$);
 			break;
 		case 4:

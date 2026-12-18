@@ -1170,3 +1170,21 @@ Body:
       bonus bMaxHPrate,5;
       bonus bMaxSPrate,5;
       bonus2 bSubEle,Ele_Fire,10;
+  - Combos:
+      - Combo:
+          - Glassfire_Salamander_Card
+          - Shardaxe_Kobold_Card
+          - Prism_Moth_Card
+    Script: |
+      bonus bMaxHPrate,6;
+      bonus2 bSubEle,Ele_Earth,10;
+      bonus2 bAddRace,RC_Formless,10;
+  - Combos:
+      - Combo:
+          - Shardmane_Wolf_Card
+          - Tempest_Eye_Card
+          - Whirling_Shard_Card
+    Script: |
+      bonus bMaxHPrate,5;
+      bonus2 bSubEle,Ele_Wind,10;
+      bonus bFlee,10;

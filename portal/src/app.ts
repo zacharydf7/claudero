@@ -43,7 +43,7 @@ import { hallPage } from "./hallViews.ts";
 import type { JournalData } from "./journal.ts";
 import {
   bestiaryAreas, binderPanel, CODEX_KINDS, CODEX_SORTS, CODEX_STATES, elsewhereGroups, JOURNAL_SHOWS, JOURNAL_TABS,
-  journalPage, PIN_LIMIT, type AlbumView,
+  journalPage, PIN_LIMIT, REGION_NAMES, type AlbumView,
 } from "./journalViews.ts";
 import { GEAR_LOCKER, LOCKER_MARKS, lockerRequest, nextLocker } from "./lockers.ts";
 import type { LooksData } from "./looks.ts";
@@ -472,9 +472,9 @@ export function createApp(options: AppOptions): Hono<Env> {
     .filter((id) => journal.bestiary.monsters.some((m) => m.id === id));
 
   // The Journal's tabs, each narrowed to one act if `act` names one of its filters: 0 is the bestiary's monsters
-  // outside the acts or the album's Christmas set, 6 and 7 the Map Stars of Lutie and Emberfall. `show` picks which
-  // Map Stars maps show, and in what order, and `area` one area of the act for the Bestiary, or one group of the
-  // monsters outside the acts.
+  // outside the acts or the album's Christmas set, 6 to 8 the Map Stars of Lutie, Emberfall and the Glassfall. `show`
+  // picks which Map Stars maps show, and in what order, and `area` one area of the act for the Bestiary, or one group
+  // of the monsters outside the acts.
   // `card` (by default the address's) is the album card the binder opens on (#137). A refused album request shows the
   // Album tab with its `error`.
   const showJournal = async (c: Context<Env>, error: string | null = null,
@@ -482,7 +482,7 @@ export function createApp(options: AppOptions): Hono<Env> {
     const { accountId } = me(c);
     const tab = error ? "album" : JOURNAL_TABS.find((t) => t === c.req.query("tab")) ?? "bestiary";
     const act = Number(c.req.query("act") ?? "-1");
-    const acts = tab === "stars" ? [1, 2, 3, 4, 5, 6, 7]
+    const acts = tab === "stars" ? REGION_NAMES.map((_, region) => region).slice(1)
       : tab === "album" ? [0, ...bonuses.album.sets.map((set) => set.act)] : [0, 1, 2, 3, 4, 5];
     const [record, streaks, album, log, pins] = await Promise.all([store.accountJournal(accountId),
       store.accountStreaks(accountId), tab === "album" ? loadAlbum(accountId, error) : undefined,

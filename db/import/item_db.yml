@@ -3286,6 +3286,47 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
+  # Glassfall's materials (npc/custom/act2.txt, #191).
+  - Id: 60408
+    AegisName: Fused_Glass
+    Name: Fused Glass
+    Type: Etc
+    Buy: 1000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60409
+    AegisName: Prism_Dust
+    Name: Prism Dust
+    Type: Etc
+    Buy: 1000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60410
+    AegisName: Storm_Shard
+    Name: Storm Shard
+    Type: Etc
+    Buy: 1000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60411
+    AegisName: Glass_Studded_Pelt
+    Name: Glass-Studded Pelt
+    Type: Etc
+    Buy: 1000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60412
+    AegisName: Glassheart_Ember
+    Name: Glassheart Ember
+    Type: Etc
+    Buy: 1000
+    Weight: 10
+    Flags:
+      BuyingStore: true
   # The Hatter's costumes (npc/custom/hatter.txt): each shows one hat's look over the wearer's real headgear,
   # and the Hatter makes it from a plain copy of that hat.
   - Id: 60137
@@ -9957,6 +9998,147 @@ Body:
       bonus bAllStats,3;
       bonus bAtkRate,3;
       bonus bMatkRate,3;
+  # Glassfall's cards (npc/custom/act2.txt, #191).
+  - Id: 63188
+    AegisName: Glassback_Crawler_Card
+    Name: Glassback Crawler Card
+    Type: Card
+    Buy: 19400
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bDef,5;
+      bonus bLongAtkDef,12;
+      bonus bMaxHPrate,5;
+  - Id: 63189
+    AegisName: Glassfire_Salamander_Card
+    Name: Glassfire Salamander Card
+    Type: Card
+    Buy: 19600
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,8;
+      bonus2 bSubEle,Ele_Fire,15;
+      bonus bStr,3;
+  - Id: 63190
+    AegisName: Shardaxe_Kobold_Card
+    Name: Shardaxe Kobold Card
+    Type: Card
+    Buy: 19800
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bBaseAtk,20;
+      bonus2 bIgnoreDefClassRate,Class_Normal,25;
+  - Id: 63191
+    AegisName: Prism_Moth_Card
+    Name: Prism Moth Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubEle,Ele_Wind,20;
+      bonus bFlee,10;
+      bonus bMaxHPrate,3;
+  - Id: 63192
+    AegisName: Mirage_Caller_Card
+    Name: Mirage Caller Card
+    Type: Card
+    Buy: 20200
+    Weight: 10
+    Locations:
+      Left_Accessory: true
+      Right_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bInt,3;
+      bonus bMatkRate,5;
+      autobonus2 "{ bonus bFlee,30; }",100,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_INCAGILITY; }";
+  - Id: 63193
+    AegisName: Shardmane_Wolf_Card
+    Name: Shardmane Wolf Card
+    Type: Card
+    Buy: 20400
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAgi,4;
+      bonus bMaxHPrate,6;
+      bonus2 bSubEle,Ele_Wind,10;
+  - Id: 63194
+    AegisName: Tempest_Eye_Card
+    Name: Tempest Eye Card
+    Type: Card
+    Buy: 20600
+    Weight: 10
+    Locations:
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bInt,3;
+      bonus2 bMagicAtkEle,Ele_Wind,15;
+      bonus bCastrate,-6;
+  - Id: 63195
+    AegisName: Shardwing_Gargoyle_Card
+    Name: Shardwing Gargoyle Card
+    Type: Card
+    Buy: 20800
+    Weight: 10
+    Locations:
+      Left_Accessory: true
+      Right_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bDex,3;
+      bonus bLongAtkRate,12;
+      bonus bHit,10;
+  - Id: 63196
+    AegisName: Glass_Wanderer_Card
+    Name: Glass Wanderer Card
+    Type: Card
+    Buy: 21000
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bBaseAtk,25;
+      bonus bCritical,8;
+  - Id: 63197
+    AegisName: Whirling_Shard_Card
+    Name: Whirling Shard Card
+    Type: Card
+    Buy: 21200
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,8;
+      bonus2 bSubEle,Ele_Wind,15;
+      bonus bAgi,3;
 
   # Uniques: fixed powers on an existing base, with its stats and sprite. They use IDs 61000-61999 (crafting.txt
   # refuses that range), drop unidentified from npc/custom/loot.txt with a server announcement, and show a red pillar.
@@ -80218,6 +80400,166 @@ Body:
       bonus bAllStats,4;
       bonus bAtkRate,4;
       bonus bMatkRate,4;
+  - Id: 73188
+    AegisName: Foil_Glassback_Crawler_Card
+    Name: Foil Glassback Crawler Card
+    Original: Glassback_Crawler_Card
+    Type: Card
+    Buy: 19400
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bDef,6;
+      bonus bLongAtkDef,14;
+      bonus bMaxHPrate,6;
+  - Id: 73189
+    AegisName: Foil_Glassfire_Salamander_Card
+    Name: Foil Glassfire Salamander Card
+    Original: Glassfire_Salamander_Card
+    Type: Card
+    Buy: 19600
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHPrate,9;
+      bonus2 bSubEle,Ele_Fire,18;
+      bonus bStr,4;
+  - Id: 73190
+    AegisName: Foil_Shardaxe_Kobold_Card
+    Name: Foil Shardaxe Kobold Card
+    Original: Shardaxe_Kobold_Card
+    Type: Card
+    Buy: 19800
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bBaseAtk,24;
+      bonus2 bIgnoreDefClassRate,Class_Normal,30;
+  - Id: 73191
+    AegisName: Foil_Prism_Moth_Card
+    Name: Foil Prism Moth Card
+    Original: Prism_Moth_Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Wind,24;
+      bonus bFlee,12;
+      bonus bMaxHPrate,4;
+  - Id: 73192
+    AegisName: Foil_Mirage_Caller_Card
+    Name: Foil Mirage Caller Card
+    Original: Mirage_Caller_Card
+    Type: Card
+    Buy: 20200
+    Weight: 10
+    Locations:
+      Left_Accessory: true
+      Right_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bInt,4;
+      bonus bMatkRate,6;
+      autobonus2 "{ bonus bFlee,36; }",120,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_INCAGILITY; }";
+  - Id: 73193
+    AegisName: Foil_Shardmane_Wolf_Card
+    Name: Foil Shardmane Wolf Card
+    Original: Shardmane_Wolf_Card
+    Type: Card
+    Buy: 20400
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAgi,5;
+      bonus bMaxHPrate,7;
+      bonus2 bSubEle,Ele_Wind,12;
+  - Id: 73194
+    AegisName: Foil_Tempest_Eye_Card
+    Name: Foil Tempest Eye Card
+    Original: Tempest_Eye_Card
+    Type: Card
+    Buy: 20600
+    Weight: 10
+    Locations:
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bInt,4;
+      bonus2 bMagicAtkEle,Ele_Wind,18;
+      bonus bCastrate,-7;
+  - Id: 73195
+    AegisName: Foil_Shardwing_Gargoyle_Card
+    Name: Foil Shardwing Gargoyle Card
+    Original: Shardwing_Gargoyle_Card
+    Type: Card
+    Buy: 20800
+    Weight: 10
+    Locations:
+      Left_Accessory: true
+      Right_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bDex,4;
+      bonus bLongAtkRate,14;
+      bonus bHit,12;
+  - Id: 73196
+    AegisName: Foil_Glass_Wanderer_Card
+    Name: Foil Glass Wanderer Card
+    Original: Glass_Wanderer_Card
+    Type: Card
+    Buy: 21000
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bBaseAtk,30;
+      bonus bCritical,9;
+  - Id: 73197
+    AegisName: Foil_Whirling_Shard_Card
+    Name: Foil Whirling Shard Card
+    Original: Whirling_Shard_Card
+    Type: Card
+    Buy: 21200
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHPrate,9;
+      bonus2 bSubEle,Ele_Wind,18;
+      bonus bAgi,4;
   - Id: 73786
     AegisName: Foil_Withered_Willow_Card
     Name: Foil Withered Willow Card
@@ -93837,6 +94179,166 @@ Body:
       bonus bFlee,14;
       bonus bMaxHPrate,7;
       bonus2 bSubEle,Ele_Dark,21;
+  - Id: 83188
+    AegisName: Elite_Glassback_Crawler_Card
+    Name: Elite Glassback Crawler Card
+    Original: Glassback_Crawler_Card
+    Type: Card
+    Buy: 19400
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDef,7;
+      bonus bLongAtkDef,16;
+      bonus bMaxHPrate,7;
+  - Id: 83189
+    AegisName: Elite_Glassfire_Salamander_Card
+    Name: Elite Glassfire Salamander Card
+    Original: Glassfire_Salamander_Card
+    Type: Card
+    Buy: 19600
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,11;
+      bonus2 bSubEle,Ele_Fire,21;
+      bonus bStr,5;
+  - Id: 83190
+    AegisName: Elite_Shardaxe_Kobold_Card
+    Name: Elite Shardaxe Kobold Card
+    Original: Shardaxe_Kobold_Card
+    Type: Card
+    Buy: 19800
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bBaseAtk,28;
+      bonus2 bIgnoreDefClassRate,Class_Normal,35;
+  - Id: 83191
+    AegisName: Elite_Prism_Moth_Card
+    Name: Elite Prism Moth Card
+    Original: Prism_Moth_Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Wind,28;
+      bonus bFlee,14;
+      bonus bMaxHPrate,5;
+  - Id: 83192
+    AegisName: Elite_Mirage_Caller_Card
+    Name: Elite Mirage Caller Card
+    Original: Mirage_Caller_Card
+    Type: Card
+    Buy: 20200
+    Weight: 10
+    Locations:
+      Left_Accessory: true
+      Right_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,5;
+      bonus bMatkRate,7;
+      autobonus2 "{ bonus bFlee,42; }",140,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_INCAGILITY; }";
+  - Id: 83193
+    AegisName: Elite_Shardmane_Wolf_Card
+    Name: Elite Shardmane Wolf Card
+    Original: Shardmane_Wolf_Card
+    Type: Card
+    Buy: 20400
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,6;
+      bonus bMaxHPrate,8;
+      bonus2 bSubEle,Ele_Wind,14;
+  - Id: 83194
+    AegisName: Elite_Tempest_Eye_Card
+    Name: Elite Tempest Eye Card
+    Original: Tempest_Eye_Card
+    Type: Card
+    Buy: 20600
+    Weight: 10
+    Locations:
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,5;
+      bonus2 bMagicAtkEle,Ele_Wind,21;
+      bonus bCastrate,-8;
+  - Id: 83195
+    AegisName: Elite_Shardwing_Gargoyle_Card
+    Name: Elite Shardwing Gargoyle Card
+    Original: Shardwing_Gargoyle_Card
+    Type: Card
+    Buy: 20800
+    Weight: 10
+    Locations:
+      Left_Accessory: true
+      Right_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,5;
+      bonus bLongAtkRate,16;
+      bonus bHit,14;
+  - Id: 83196
+    AegisName: Elite_Glass_Wanderer_Card
+    Name: Elite Glass Wanderer Card
+    Original: Glass_Wanderer_Card
+    Type: Card
+    Buy: 21000
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bBaseAtk,35;
+      bonus bCritical,11;
+  - Id: 83197
+    AegisName: Elite_Whirling_Shard_Card
+    Name: Elite Whirling Shard Card
+    Original: Whirling_Shard_Card
+    Type: Card
+    Buy: 21200
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,11;
+      bonus2 bSubEle,Ele_Wind,21;
+      bonus bAgi,5;
   - Id: 83786
     AegisName: Elite_Withered_Willow_Card
     Name: Elite Withered Willow Card

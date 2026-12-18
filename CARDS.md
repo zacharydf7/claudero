@@ -894,6 +894,21 @@ rules above:
 | Kindled Queen (chase) | Emberfall Hollow | Headgear | INT +4; Fire magic damage +15%; Cast time -8%; Immune to Sleep |
 | Heartfire (chase) | Forgefall Crater | Accessory | All stats +3; ATK +3%; MATK +3% |
 
+The Glassfall, Act 2's areas for third classes (#191), has cards a step above Emberfall's:
+
+| Card | Map | Slot | Bonuses |
+|---|---|---|---|
+| Glassback Crawler | Glassrain Flats | Shield | DEF +5; Damage taken from ranged physical attacks -12%; Max HP +5% |
+| Glassfire Salamander | Glassrain Flats | Armor | Max HP +8%; Damage taken from Fire attacks -15%; STR +3 |
+| Shardaxe Kobold (chase) | Glassrain Flats | Weapon | ATK +20; Ignores 25% of normal monsters' DEF |
+| Prism Moth | Glassrain Flats | Garment | Damage taken from Wind attacks -20%; FLEE +10; Max HP +3% |
+| Mirage Caller (chase) | Glassrain Flats | Accessory | INT +3; MATK +5%; When hit, 10% chance to gain FLEE +30 for 5 seconds |
+| Shardmane Wolf | Glasstorm Wastes | Footgear | AGI +4; Max HP +6%; Damage taken from Wind attacks -10% |
+| Tempest Eye (chase) | Glasstorm Wastes | Headgear | INT +3; Wind magic damage +15%; Cast time -6% |
+| Shardwing Gargoyle (chase) | Glasstorm Wastes | Accessory | DEX +3; Ranged physical damage +12%; HIT +10 |
+| Glass Wanderer | Glasstorm Wastes | Weapon | ATK +25; Critical +8 |
+| Whirling Shard | Glasstorm Wastes | Armor | Max HP +8%; Damage taken from Wind attacks -15%; AGI +3 |
+
 The endgame's guardians (ENDGAME.md) drop cards of their own, a step above the act bosses' cards:
 
 | Card | Source | Slot | Bonuses |
