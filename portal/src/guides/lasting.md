@@ -44,9 +44,38 @@ Oboros, Rebellions and baby classes. A reborn character keeps these for good, in
 - **The title Twice-Born.** Claim it in the achievement window, then choose it in the equipment window to show it
   with your name.
 - **A faint white aura.** `@aura` hides it or shows it again.
-- **A perk for its class line.** More are coming. So far, the Wizard line (High Wizard, Warlock, Arch Mage) has
-  **Echoing Bolts**: Fire Bolt, Cold Bolt, Lightning Bolt and Earth Spike have a 20% chance to cast again on the same
-  target at the same level, with no SP cost or cast time.
+- **A perk for its class line,** listed below.
+
+Each class line's perk works in its transcendent and third classes too: the Wizard line's works for High Wizards,
+Warlocks and Arch Mages. It costs no SP or items and has no cast time. A skill that strikes again, casts again, throws
+a second bottle or bounces repeats at the level you cast it, and an area skill rolls once for each cast, not once for
+each monster it hits.
+
+- **Knight line, Second Swing:** Bowling Bash and Brandish Spear have a 15% chance to strike again.
+- **Crusader line, Ricochet:** Shield Boomerang has a 25% chance to bounce to another monster within 5 cells of its
+  target, or back to the same one when there's none.
+- **Priest line, Guardian's Grace:** when a physical attack hits you, you have a 5% chance to cast Kyrie Eleison on
+  yourself, or 2.5% when it's a ranged attack.
+- **Wizard line, Echoing Bolts:** Fire Bolt, Cold Bolt, Lightning Bolt and Earth Spike have a 20% chance to cast
+  again on the same target.
+- **Sage line, Sinking Ground:** Heaven's Drive also casts Quagmire, at the same level, under the first monster it
+  hits.
+- **Hunter line, Falcon's Reflex:** Double Strafe has a 15% chance to send your falcon in with a Blitz Beat at your
+  learned level. Your falcon has to be out.
+- **Bard line, Chilling Note:** Musical Strike has a 10% chance to cast Frost Joker, freezing the monsters on screen.
+  As when you cast it yourself, it can now and then freeze a party member too.
+- **Dancer line, Startling Step:** Slinging Arrow has a 10% chance to cast Scream, stunning the monsters on screen,
+  with the same risk to your party.
+- **Monk line, Gathered Spirit:** every kill calls a spirit sphere, up to your Summon Spirit Sphere level.
+- **Blacksmith line, Shatter:** Mammonite and Cart Termination have a 10% chance to cast Hammer Fall, stunning around
+  the target.
+- **Alchemist line, Spare Bottle:** Acid Terror and Acid Demonstration have a 20% chance to throw a second bottle.
+- **Assassin line, Katar Doubles:** Double Attack works with katars too, at its usual 7% chance a level. Without the
+  perk, it only works with daggers.
+- **Rogue line, Double Raid:** Back Stab has a 20% chance to strike again.
+
+Kyrie Eleison, Frost Joker, Scream and Hammer Fall cast at the level you've learned, or level 1 if you haven't
+learned the skill.
 
 The trip back to 99 is quicker the second time:
 

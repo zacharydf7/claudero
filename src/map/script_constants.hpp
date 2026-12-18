@@ -10851,6 +10851,8 @@
 	export_constant(AUTOSPELL_FORCE_RANDOM_LEVEL);
 	export_constant(AUTOSPELL_FORCE_ALL);
 	export_constant(AUTOSPELL_TRIGGER_LEVEL);
+	export_constant(AUTOSPELL_ONCE_PER_CAST);
+	export_constant(AUTOSPELL_NEARBY_TARGET);
 
 	/* stats */
 	export_constant(PARAM_STR);

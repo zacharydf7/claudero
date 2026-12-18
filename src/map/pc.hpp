@@ -302,6 +302,8 @@ enum e_autospell_flags{
 	AUTOSPELL_FORCE_RANDOM_LEVEL = 0x2,
 	AUTOSPELL_FORCE_ALL = 0x3,
 	AUTOSPELL_TRIGGER_LEVEL = 0x4, // Custom: bAutoSpellOnSkill casts at the level of the skill that set it off (#171)
+	AUTOSPELL_ONCE_PER_CAST = 0x8, // Custom: bAutoSpellOnSkill rolls once a cast, not once for each target hit (#171)
+	AUTOSPELL_NEARBY_TARGET = 0x10, // Custom: bAutoSpellOnSkill casts on another enemy near the target if any (#171)
 };
 
 /// AutoSpell bonus struct
@@ -311,6 +313,7 @@ struct s_autospell {
 	t_itemid card_id;
 	uint8 flag;
 	bool lock;  // bAutoSpellOnSkill: blocks autospell from triggering again, while being executed
+	t_tick rolled_tick; // AUTOSPELL_ONCE_PER_CAST: the tick of the cast it last rolled for
 };
 
 /// AddEff and AddEff2 bonus struct
@@ -415,6 +418,7 @@ public:
 		uint32 snovice_dead_flag : 1; //Explosion spirits on death: 0 off, 1 used.
 		uint32 abra_flag : 2; // Abracadabra bugfix by Aru
 		uint32 autocast : 1; // Autospell flag [Inkfish]
+		uint32 autospell_keep_items : 1; // A skill's autospell (bAutoSpellOnSkill) is being cast, without its items
 		uint32 autotrade : 3;	//By Fantik. &2 Requested by vending autotrade; &4 Requested by buyingstore autotrade
 		uint32 showdelay :1;
 		uint32 showexp :1;

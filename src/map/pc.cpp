@@ -5467,7 +5467,7 @@ void pc_bonus5(map_session_data *sd,int32 type,int32 type2,int32 type3,int32 typ
 
 	case SP_AUTOSPELL_ONSKILL: // bonus5 bAutoSpellOnSkill,sk,x,y,n,i;
 		if (sd->state.lr_flag != LR_FLAG_ARROW)
-			pc_bonus_autospell_onskill(sd->autospell3, type2, type3, type4, type5, current_equip_card_id, val & (AUTOSPELL_FORCE_ALL | AUTOSPELL_TRIGGER_LEVEL));
+			pc_bonus_autospell_onskill(sd->autospell3, type2, type3, type4, type5, current_equip_card_id, val & (AUTOSPELL_FORCE_ALL | AUTOSPELL_TRIGGER_LEVEL | AUTOSPELL_ONCE_PER_CAST | AUTOSPELL_NEARBY_TARGET));
 		break;
  
 	case SP_ADDEFF_ONSKILL: // bonus5 bAddEffOnSkill,sk,eff,n,y,t;
@@ -9586,8 +9586,10 @@ void pc_skillup(map_session_data *sd,uint16 skill_id)
 		{
 			sd->status.skill[idx].lv++;
 			sd->status.skill_point--;
-			if( !skill_get_inf(skill_id) || pc_checkskill_summoner(sd, SUMMONER_POWER_LAND) >= 20 || pc_checkskill_summoner(sd, SUMMONER_POWER_SEA) >= 20 )
-				status_calc_pc(sd,SCO_NONE); // Only recalculate for passive skills.
+			// Only recalculate for passive skills, and for every skill of a reborn character, whose class perk reads the
+			// levels of active skills too (npc/custom/rebirth.txt, #171).
+			if( !skill_get_inf(skill_id) || (sd->class_ & JOBL_UPPER) || pc_is_primary_fourth(sd->class_) || pc_checkskill_summoner(sd, SUMMONER_POWER_LAND) >= 20 || pc_checkskill_summoner(sd, SUMMONER_POWER_SEA) >= 20 )
+				status_calc_pc(sd,SCO_NONE);
 			else if( sd->status.skill_point == 0 && pc_is_taekwon_ranker(sd) )
 				pc_calc_skilltree(sd); // Required to grant all TK Ranker skills.
 			else

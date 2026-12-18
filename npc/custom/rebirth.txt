@@ -7,9 +7,28 @@
 //= - Below base level 99, each act boss's first kill after rebirth fills the current base and job level
 //=   (F_RebirthBossKill, a kill hook). RebirthBosses holds the bosses beaten, and the Job Master clears it at rebirth.
 //= - The title Twice-Born (achievement 290001) and a faint white aura, which @aura turns off or on (F_RebirthMarks).
-//= - A perk for its class line, in its transcendent and third classes too (OnPCStatCalcEvent):
+//= - A perk for its class line, in its transcendent and third classes too, each free (OnPCStatCalcEvent, unless
+//=   noted). An area skill rolls once a cast (AUTOSPELL_ONCE_PER_CAST), and "again" means the same skill at the
+//=   level cast (AUTOSPELL_TRIGGER_LEVEL):
 //=   - Wizard line, Echoing Bolts: Fire Bolt, Cold Bolt, Lightning Bolt and Earth Spike have a 20% chance to cast
-//=     again on the same target, for free, at the level cast (AUTOSPELL_TRIGGER_LEVEL).
+//=     again on the same target.
+//=   - Knight line, Second Swing: Bowling Bash and Brandish Spear have a 15% chance to strike again.
+//=   - Crusader line, Ricochet: Shield Boomerang has a 25% chance to bounce to another enemy within 5 cells of its
+//=     target, or back to the target when there's none (AUTOSPELL_NEARBY_TARGET).
+//=   - Priest line, Guardian's Grace: a physical hit has a 5% chance to cast Kyrie Eleison on yourself (half that
+//=     for a ranged one).
+//=   - Hunter line, Falcon's Reflex: Double Strafe has a 15% chance to cast Blitz Beat at its learned level, with
+//=     a falcon out.
+//=   - Bard line, Chilling Note: Musical Strike has a 10% chance to cast Frost Joker. Dancer line, Startling Step:
+//=     Slinging Arrow has a 10% chance to cast Scream.
+//=   - Sage line, Sinking Ground: Heaven's Drive also casts Quagmire at its level under the first enemy it hits.
+//=   - Monk line, Gathered Spirit: every kill calls a spirit sphere, up to the Summon Spirit Sphere level
+//=     (F_RebirthSphere, a kill hook).
+//=   - Blacksmith line, Shatter: Mammonite and Cart Termination have a 10% chance to cast Hammer Fall.
+//=   - Alchemist line, Spare Bottle: Acid Terror and Acid Demonstration have a 20% chance to throw again.
+//=   - Assassin line, Katar Doubles: Double Attack works with katars too, at its usual 7% a level.
+//=   - Rogue line, Double Raid: Back Stab has a 20% chance to strike again.
+//=   A perk skill the character hasn't learned (Kyrie Eleison, Frost Joker, Scream, Hammer Fall) casts at level 1.
 //============================================================
 
 // callfunc("F_Reborn"): whether the attached character is transcendent, as pc.cpp's pc_resetstate counts it: a
@@ -17,6 +36,15 @@
 // fourth classes from Job_Sky_Emperor on.
 function	script	F_Reborn	{
 	return (eaclass() & EAJL_UPPER) || (eaclass() & EAJL_FOURTH) && Class < Job_Sky_Emperor;
+}
+
+// F_RebirthSphere (a kill hook, killhook.txt): the Monk line's perk, Gathered Spirit. Each kill by a reborn Monk,
+// Champion or Sura calls a spirit sphere, up to their Summon Spirit Sphere level.
+function	script	F_RebirthSphere	{
+	if ((eaclass() & EAJ_UPPERMASK) == EAJ_MONK && callfunc("F_Reborn")
+		&& countspiritball() < getskilllv(MO_CALLSPIRITS))
+		addspiritball 1, 600000;
+	return;
 }
 
 // F_RebirthBossKill (a kill hook, killhook.txt): each act boss's first kill after rebirth gives the killer and each
@@ -86,10 +114,55 @@ OnPCStatCalcEvent:
 		end;
 	if (BaseLevel < 99)
 		bonus2 bExpAddRace, RC_All, 100;
-	if ((eaclass() & EAJ_UPPERMASK) == EAJ_WIZARD) {
+	// The class line's perk (the header lists them)
+	.@again = AUTOSPELL_TRIGGER_LEVEL | AUTOSPELL_ONCE_PER_CAST;
+	switch (eaclass() & EAJ_UPPERMASK) {
+	case EAJ_WIZARD:
 		setarray .@bolt, MG_FIREBOLT, MG_COLDBOLT, MG_LIGHTNINGBOLT, WZ_EARTHSPIKE;
 		for (.@i = 0; .@i < getarraysize(.@bolt); .@i++)
 			bonus5 bAutoSpellOnSkill, .@bolt[.@i], .@bolt[.@i], 1, 200, AUTOSPELL_TRIGGER_LEVEL;
+		break;
+	case EAJ_KNIGHT:
+		bonus5 bAutoSpellOnSkill, KN_BOWLINGBASH, KN_BOWLINGBASH, 1, 150, .@again;
+		bonus5 bAutoSpellOnSkill, KN_BRANDISHSPEAR, KN_BRANDISHSPEAR, 1, 150, .@again;
+		break;
+	case EAJ_CRUSADER:
+		bonus5 bAutoSpellOnSkill, CR_SHIELDBOOMERANG, CR_SHIELDBOOMERANG, 1, 250, .@again | AUTOSPELL_NEARBY_TARGET;
+		break;
+	case EAJ_PRIEST:
+		bonus4 bAutoSpellWhenHit, PR_KYRIE, max(getskilllv(PR_KYRIE), 1), 50, 0;
+		break;
+	case EAJ_HUNTER:
+		if (getskilllv(HT_BLITZBEAT))
+			bonus5 bAutoSpellOnSkill, AC_DOUBLE, HT_BLITZBEAT, getskilllv(HT_BLITZBEAT), 150, AUTOSPELL_ONCE_PER_CAST;
+		break;
+	case EAJ_BARDDANCER:
+		// A Bard has Musical Strike and a Dancer Slinging Arrow, so each only sets off its own. Both cast on self.
+		bonus5 bAutoSpellOnSkill, BA_MUSICALSTRIKE, BA_FROSTJOKER, max(getskilllv(BA_FROSTJOKER), 1), 100,
+			AUTOSPELL_FORCE_TARGET | AUTOSPELL_ONCE_PER_CAST;
+		bonus5 bAutoSpellOnSkill, DC_THROWARROW, DC_SCREAM, max(getskilllv(DC_SCREAM), 1), 100,
+			AUTOSPELL_FORCE_TARGET | AUTOSPELL_ONCE_PER_CAST;
+		break;
+	case EAJ_SAGE:
+		bonus5 bAutoSpellOnSkill, WZ_HEAVENDRIVE, WZ_QUAGMIRE, 1, 1000, .@again;
+		break;
+	case EAJ_BLACKSMITH:
+		.@lv = max(getskilllv(BS_HAMMERFALL), 1);
+		bonus5 bAutoSpellOnSkill, MC_MAMMONITE, BS_HAMMERFALL, .@lv, 100, AUTOSPELL_ONCE_PER_CAST;
+		bonus5 bAutoSpellOnSkill, WS_CARTTERMINATION, BS_HAMMERFALL, .@lv, 100, AUTOSPELL_ONCE_PER_CAST;
+		break;
+	case EAJ_ALCHEMIST:
+		bonus5 bAutoSpellOnSkill, AM_ACIDTERROR, AM_ACIDTERROR, 1, 200, .@again;
+		bonus5 bAutoSpellOnSkill, CR_ACIDDEMONSTRATION, CR_ACIDDEMONSTRATION, 1, 200, .@again;
+		break;
+	case EAJ_ASSASSIN:
+		// The engine's Double Attack only works with daggers; bDoubleRate works with any weapon.
+		if (getiteminfo(getequipid(EQI_HAND_R), ITEMINFO_SUBTYPE) == W_KATAR)
+			bonus bDoubleRate, 7 * getskilllv(TF_DOUBLE);
+		break;
+	case EAJ_ROGUE:
+		bonus5 bAutoSpellOnSkill, RG_BACKSTAP, RG_BACKSTAP, 1, 200, .@again;
+		break;
 	}
 	end;
 }

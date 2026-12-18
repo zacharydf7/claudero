@@ -1579,6 +1579,17 @@ int32 skill_additional_effect( block_list* src, block_list *bl, uint16 skill_id,
 	return 0;
 }
 
+// Collects the living enemies of src (va_arg 1) other than skip (va_arg 2) into a vector (va_arg 3).
+static int32 skill_autospell_nearby_sub(block_list* bl, va_list ap) {
+	block_list* src = va_arg(ap, block_list*);
+	block_list* skip = va_arg(ap, block_list*);
+	std::vector<block_list*>* found = va_arg(ap, std::vector<block_list*>*);
+
+	if (bl != skip && !status_isdead(*bl) && battle_check_target(src, bl, BCT_ENEMY) > 0)
+		found->push_back(bl);
+	return 0;
+}
+
 int32 skill_onskillusage(map_session_data *sd, block_list *bl, uint16 skill_id, uint16 trigger_lv, t_tick tick, int16 x = -1, int16 y = -1) {
 	if( sd == nullptr || !skill_id )
 		return 0;
@@ -1608,8 +1619,28 @@ int32 skill_onskillusage(map_session_data *sd, block_list *bl, uint16 skill_id, 
 			continue; // No target
 		}
 
+		// Blitz Beat needs a falcon, as it does when cast by hand (#171).
+		if (skill == HT_BLITZBEAT && !pc_isfalcon(sd))
+			continue;
+
+		if (it.flag & AUTOSPELL_ONCE_PER_CAST) {
+			// An area skill sets it off once for each target it hits, and the hits of one cast, or of one tick of its
+			// skill unit, share a tick.
+			if (it.rolled_tick == tick)
+				continue;
+			it.rolled_tick = tick;
+		}
+
 		if( rnd()%1000 >= it.rate )
 			continue;
+
+		if ((it.flag & AUTOSPELL_NEARBY_TARGET) && tbl == bl) {
+			std::vector<block_list*> found;
+
+			map_foreachinallrange(skill_autospell_nearby_sub, bl, 5, BL_CHAR, sd, bl, &found);
+			if (!found.empty())
+				tbl = found[rnd_value<size_t>(0, found.size() - 1)];
+		}
 
 		uint16 skill_lv = it.lv ? it.lv : 1;
 
@@ -1629,6 +1660,9 @@ int32 skill_onskillusage(map_session_data *sd, block_list *bl, uint16 skill_id, 
 			continue;
 
 		sd->state.autocast = 1;
+		// The skill's items, such as Acid Terror's bottle, aren't used up either (#171).
+		bool keep_items = sd->state.autospell_keep_items;
+		sd->state.autospell_keep_items = 1;
 		it.lock = true;
 		skill_consume_requirement(sd,skill,skill_lv,1);
 		switch( type ) {
@@ -1643,6 +1677,7 @@ int32 skill_onskillusage(map_session_data *sd, block_list *bl, uint16 skill_id, 
 				break;
 		}
 		it.lock = false;
+		sd->state.autospell_keep_items = keep_items;
 		sd->state.autocast = 0;
 	}
 
@@ -9681,7 +9716,7 @@ void skill_consume_requirement(map_session_data *sd, uint16 skill_id, uint16 ski
 		}
 	}
 
-	if( type&2 ) {
+	if( type&2 && !sd->state.autospell_keep_items ) {
 		switch (skill_id) {
 			case MC_IDENTIFY:
 				if (require.hp || require.sp || require.ap)
