@@ -17,9 +17,9 @@
 //= - A run is defined by instance variables set when its instance starts: its map, monsters, boss, places, dialog,
 //=   reward tier ('Tier), daily bonus key ('Daily$) and the cell it sends players back to. F_DeepSetup sets each act's
 //=   and F_WaySetup each Waystone map's.
-//= - Each objective is a function the guide calls with an action (F_DeepHold, F_DeepRelics, F_DeepBraziers and
-//=   F_DeepBoss; the comment above F_DeepHold lists the actions and what a new objective needs). A run draws one
-//=   from its pool ('ObjPool$).
+//= - Each objective is a function the guide calls with an action (F_DeepHold, F_DeepRelics, F_DeepBraziers,
+//=   F_DeepBoss, F_DeepRift in waystones.txt, F_DeepTotems and F_DeepChampions; the comment above F_DeepHold lists
+//=   the actions and what a new objective needs). A run draws one from its pool ('ObjPool$).
 //= - Each instance map places its own duplicates of DeepGuide, DeepWard, DeepRelic, DeepBrazier and DeepChest.
 //= Each run draws one objective, which the act's guide explains at the entrance:
 //= - Hold the Line: clear four waves around the act's ward. A wave comes a few monsters at a time, each pack from a
@@ -27,6 +27,9 @@
 //= - Relic Hunt: carry five of ten guarded relics back to the guide.
 //= - The Braziers: light four braziers in the order the guide gives. A wrong one calls monsters.
 //= - The boss (db/import/mob_db.yml): kill it. It calls monsters at 70% and 40% and speeds up below 25%.
+//= - The Rift: kill 40 of the act's monsters, then the boss, which comes through at the ward (#176).
+//= - Totems: break three Sealing Totems, each calling monsters until it falls (#176).
+//= - Champions: hunt down three giant, tougher versions of the act's monsters, each with a trait (#176).
 //= No objective has a time limit, and a run lasts until it's won (#82). If it can't be won anymore, say because a
 //= relic carrier left, anyone inside can give it up at the guide.
 //= The run starts when a player tells the guide to begin. Monster counts, and the boss's HP, grow by half for each
@@ -34,16 +37,17 @@
 //= run was won: beside the ward, the last brazier lit, or the player who handed in the last relic or killed the boss.
 //= Each player inside can open it once for EXP, zeny and Shard Dust that grows with the act, plus draws from a pool
 //= of shards, catalysts, Tempering Stones, Warding Seals, Map Star keys, gear and, in the first two acts, potions
-//= (#85). A run pays by its objective's length (#176): the boss gives 2 draws, the braziers 3, the relics and the ward
-//= 4, and the EXP, zeny and Shard Dust grow by up to half. Each character's first three clears a day in each act
-//= (A<act>DeepDay, A<act>DeepClears) add a bonus roll: one more draw, gear with more bonuses, Growth Shards, chances at
-//= Ascension, Turmoil, Socket and Radiant Shards, and a small chance at a unique of the character's tier. After those
-//= three, a share is the EXP in full, a quarter of the zeny and Shard Dust and one common draw. Opening it sends the
-//= player back to camp. Each clear's length goes to the NPC log (npclog), to tune the pay.
-//= When a run starts, the mini-map of everyone inside marks its objective: the ward, the relics still to dig, the
-//= next brazier to light or the boss's lair. Talking to the guide during the run sends the marks again, for anyone
-//= who came in later or relogged. There's no exit portal, so nobody walks out by accident: the guide sends anyone
-//= who asks back to camp, before, during or after the run.
+//= (#85). A run pays by its objective's length (#176): the boss gives 2 draws, the braziers, totems and champions 3,
+//= the relics, the ward and the rift 4, and the EXP, zeny and Shard Dust grow by up to half. Each character's first
+//= three clears a day in each act (A<act>DeepDay, A<act>DeepClears) add a bonus roll: one more draw, gear with more
+//= bonuses, Growth Shards, chances at Ascension, Turmoil, Socket and Radiant Shards, and a small chance at a unique of
+//= the character's tier. After those three, a share is the EXP in full, a quarter of the zeny and Shard Dust and one
+//= common draw. Opening it sends the player back to camp. Each clear's length goes to the NPC log (npclog), to tune the
+//= pay.
+//= When a run starts, the mini-map of everyone inside marks its objective: the ward, the relics still to dig, the next
+//= brazier to light, the totems, the champions or the boss's lair. Talking to the guide during the run sends the marks
+//= again, for anyone who came in later or relogged. There's no exit portal, so nobody walks out by accident: the guide
+//= sends anyone who asks back to camp, before, during or after the run.
 //============================================================
 
 // F_DeepBonusLeft "<daily key>"{, <rolls>}: how many of today's bonus rolls the character has left in a kind of run,
@@ -151,7 +155,8 @@ function	script	F_DeepSpawn	{
 // a digit: 0 to 9 for the relics and the rune's number, 0 to 3, for the braziers.
 // 'Roam is the box (x1, y1, x2, y2) that the Relic Hunt's and The Braziers' roaming monsters spawn in. It's set
 // around the objectives, since much of a map can be out of reach or far from them. 'Goal$ and 'Brief$ hold each
-// objective's text in its own slot: 0 Hold the Line, 1 Relic Hunt, 2 The Braziers, 3 the boss.
+// objective's text in its own slot: 0 Hold the Line, 1 Relic Hunt, 2 The Braziers, 3 the boss, 4 the Rift
+// (F_DeepRift in waystones.txt), 5 Totems and 6 Champions.
 function	script	F_DeepSetup	{
 	'Act = getarg(0);
 	'Map$ = "a" + 'Act + "_deep";
@@ -159,7 +164,8 @@ function	script	F_DeepSetup	{
 	'Daily$ = "A" + 'Act + "Deep";
 	'ExitMap$ = "a" + 'Act + "_camp";
 	'Home$ = "camp";
-	setarray 'ObjPool$, "F_DeepHold", "F_DeepRelics", "F_DeepBraziers", "F_DeepBoss";
+	setarray 'ObjPool$, "F_DeepHold", "F_DeepRelics", "F_DeepBraziers", "F_DeepBoss", "F_DeepRift", "F_DeepTotems",
+		"F_DeepChampions";
 	'RelicCount = 5;
 	switch ('Act) {
 	case 1:
@@ -182,11 +188,15 @@ function	script	F_DeepSetup	{
 		setarray 'WaveCount, 4, 3, 4, 4, 4, 3, 4, 4;
 		setarray 'Rune$, "Moon", "Root", "Fang", "Ash";
 		setarray 'Goal$, "Hold the ward stone!", "Bring back " + 'RelicCount + " relics!",
-			"Light the braziers in order!", "Kill the Rootmother!";
+			"Light the braziers in order!", "Kill the Rootmother!", "Close the rift!", "Break the three totems!",
+			"Hunt down the three champions!";
 		setarray 'Brief$, "The ward stone to the northwest keeps the deep things down, and it's failing.",
 			"The flood washed old relics all over the caverns, and the swamp things guard them now.",
 			"Four braziers hold the water back.",
-			"The Rootmother has grown fat on the den's rot. She waits in the far southwest cavern. Cut her down.";
+			"The Rootmother has grown fat on the den's rot. She waits in the far southwest cavern. Cut her down.",
+			"A rift has torn open in the caverns, and the swamp pours through it.",
+			"Someone raised three sealing totems in the caverns, and each one calls the swamp to it.",
+			"Three of the swamp's strongest prowl the caverns, bigger and meaner than the rest.";
 		'Wrong$ = "wakes the swamp";
 		'Done$ = "Well done. Take your share from the chest where you won, and it'll send you back to camp.";
 		'WardText$ = "Old runes flicker on the stone. Keep the waves off it.";
@@ -223,11 +233,15 @@ function	script	F_DeepSetup	{
 		setarray 'WaveCount, 4, 3, 4, 4, 4, 3, 4, 2;
 		setarray 'Rune$, "Sun", "Jackal", "Asp", "Ibis";
 		setarray 'Goal$, "Hold the sun seal!", "Bring back " + 'RelicCount + " canopic jars!",
-			"Light the braziers in order!", "Kill the Tomb Lord!";
+			"Light the braziers in order!", "Kill the Tomb Lord!", "Close the rift!", "Break the three totems!",
+			"Hunt down the three champions!";
 		setarray 'Brief$, "The sun seal in the southwest hall keeps the vaults' dead asleep, and its light is fading.",
 			"Robbers scattered the vaults' canopic jars, and the dead guard them now.",
 			"Four braziers keep the vaults' curse in check.",
-			"The Tomb Lord has woken in the far north hall. Send him back to his rest.";
+			"The Tomb Lord has woken in the far north hall. Send him back to his rest.",
+			"A rift has torn open in the vaults, and the dead pour through it.",
+			"Tomb robbers left three cursed totems in the vaults, and each one raises the dead around it.",
+			"Three of the vaults' dead have risen stronger than the rest, and they roam the halls.";
 		'Wrong$ = "wakes the dead";
 		'Done$ = "Well done. Take your share from the chest where you won, and it'll send you back to camp.";
 		'WardText$ = "Sunlight still glows in the old seal. Keep the dead off it.";
@@ -265,12 +279,16 @@ function	script	F_DeepSetup	{
 		setarray 'WaveCount, 4, 3, 4, 4, 4, 3, 4, 2;
 		setarray 'Rune$, "Wave", "Shell", "Gull", "Moon";
 		setarray 'Goal$, "Hold the tide shrine!", "Bring back " + 'RelicCount + " black pearls!",
-			"Light the coral lamps in order!", "Kill the Reef Horror!";
+			"Light the coral lamps in order!", "Kill the Reef Horror!", "Close the rift!", "Break the three totems!",
+			"Hunt down the three champions!";
 		setarray 'Brief$,
 			"The tide shrine in the northwest cave keeps the deep things back, and the sea is wearing it down.",
 			"Black pearls lie all through these caves, and the drowned guard them now.",
 			"Four coral lamps keep the deep asleep.",
-			"The Reef Horror nests in the far southeast cave. Kill it before it grows.";
+			"The Reef Horror nests in the far southeast cave. Kill it before it grows.",
+			"A rift has torn open in the caves, and the deep pours through it.",
+			"Three coral totems have grown in the caves, and each one calls the deep to it.",
+			"Three of the deep's strongest hunt these caves, bigger and hungrier than the rest.";
 		'Wrong$ = "stirs the deep";
 		'Done$ = "Well done. Take your share from the chest where you won, and it'll send you back to camp.";
 		'WardText$ = "Seawater hums around the shrine. Keep the drowned off it.";
@@ -308,12 +326,16 @@ function	script	F_DeepSetup	{
 		setarray 'WaveCount, 4, 3, 4, 4, 4, 3, 4, 2;
 		setarray 'Rune$, "Rope", "Bell", "Crow", "Lantern";
 		setarray 'Goal$, "Keep the lantern lit!", "Bring back " + 'RelicCount + " key rings!",
-			"Light the vigil candles in order!", "Kill the Head Jailer!";
+			"Light the vigil candles in order!", "Kill the Head Jailer!", "Close the rift!", "Break the three totems!",
+			"Hunt down the three champions!";
 		setarray 'Brief$,
 			"The last lantern down here, to the northeast, keeps the dead from walking, and its oil is low.",
 			"The jailers' key rings were lost when the cells broke open, and the dead guard them now.",
 			"Four vigil candles keep the condemned asleep.",
-			"The Head Jailer still walks his rounds in the far southeast cells. Put him down for good.";
+			"The Head Jailer still walks his rounds in the far southeast cells. Put him down for good.",
+			"A rift has torn open in the cells, and the condemned pour through it.",
+			"Three gallows totems hang in the cells, and each one wakes the condemned around it.",
+			"Three of the worst prisoners walk free in the cells, stronger than the rest.";
 		'Wrong$ = "wakes the condemned";
 		'Done$ = "Well done. Take your share from the chest where you won, and it'll send you back to camp.";
 		'WardText$ = "The lantern gutters in the cold. Keep the dead off it.";
@@ -350,11 +372,15 @@ function	script	F_DeepSetup	{
 		setarray 'WaveCount, 4, 3, 4, 4, 4, 3, 4, 2;
 		setarray 'Rune$, "Wolf", "Raven", "Ash", "Frost";
 		setarray 'Goal$, "Hold the rune ward!", "Bring back " + 'RelicCount + " dragon eggs!",
-			"Light the beacons in order!", "Kill the Hoardmother!";
+			"Light the beacons in order!", "Kill the Hoardmother!", "Close the rift!", "Break the three totems!",
+			"Hunt down the three champions!";
 		setarray 'Brief$, "The rune ward in the southeast cavern keeps the wyrms penned in, and it's cracking.",
 			"The wyrms laid their eggs all through the hollow, and they guard them fiercely.",
 			"Four beacons keep the wyrms from waking the whole hollow.",
-			"The Hoardmother sleeps on her gold in the far northwest cavern. Kill her.";
+			"The Hoardmother sleeps on her gold in the far northwest cavern. Kill her.",
+			"A rift has torn open in the hollow, and the wyrms pour through it.",
+			"Three rune totems stand in the hollow, and each one calls the wyrms to it.",
+			"Three of the hollow's oldest beasts prowl the caverns, bigger and fiercer than the rest.";
 		'Wrong$ = "wakes the wyrms";
 		'Done$ = "Well done. Take your share from the chest where you won, and it'll send you back to camp.";
 		'WardText$ = "Runes glow on the ward stone. Keep the wyrms off it.";
@@ -390,6 +416,8 @@ function	script	F_DeepUnmark	{
 		donpcevent instance_npcname('Relic$ + .@i) + "::OnUnmark";
 	for (.@i = 0; .@i < 4; .@i++)
 		donpcevent instance_npcname('Brazier$ + .@i) + "::OnUnmark";
+	for (.@i = 24; .@i < 27; .@i++)
+		viewpointmap instance_mapname('Map$), 2, 0, 0, .@i, 0;
 	return;
 }
 
@@ -436,8 +464,8 @@ function	script	F_DeepClear	{
 // new objective is one more such function, with its own slot in each run's 'Goal$ and 'Brief$, added to the pools
 // ('ObjPool$) of the runs that use it.
 // Mini-map marks need their own IDs, since the client keeps one mark per ID: the ward, the boss and the guide (once
-// every relic is dug) use 1, the relics 10 to 19 and the braziers 20 to 23, so each relic and brazier can take its own
-// mark away. Only the next brazier in the order is marked.
+// every relic is dug) use 1, the relics 10 to 19, the braziers 20 to 23 and the totems or champions 24 to 26, so each
+// can take its own mark away. Only the next brazier in the order is marked.
 
 // Hold the Line: four waves at the ward ('Ward$). Each wave's monsters, two kinds ('WaveMob, 'WaveCount), are
 // shuffled into a queue ('Queue) that comes a pack at a time, so a player alone never faces the whole wave at once.
@@ -662,6 +690,156 @@ function	script	F_DeepBoss	{
 			setunitdata 'Boss, UMOB_ADELAY, .@b[UMOB_ADELAY] * 2 / 3;
 			setunitdata 'Boss, UMOB_SPEED, .@b[UMOB_SPEED] * 2 / 3;
 		}
+	}
+	return 0;
+}
+
+// The key monsters of the Totems and Champions objectives (#176): three ('Key), raised at three different relic
+// spots ('KeyX, 'KeyY), each marked on the mini-map with its own ID (24 to 26) while it stands. Only they carry
+// OnRunMobDead in their run, so the last one's death wins it.
+
+// F_DeepKeySpots: picks the three spots, out of the ten relic spots.
+function	script	F_DeepKeySpots	{
+	for (.@i = 0; .@i < 10; .@i++)
+		.@pick[.@i] = .@i;
+	for (.@i = 0; .@i < 3; .@i++) {
+		.@j = .@i + rand(10 - .@i);
+		.@k = .@pick[.@i];
+		.@pick[.@i] = .@pick[.@j];
+		.@pick[.@j] = .@k;
+		getmapxy(.@m$, .@x, .@y, BL_NPC, instance_npcname('Relic$ + .@pick[.@i]));
+		'KeyX[.@i] = .@x;
+		'KeyY[.@i] = .@y;
+	}
+	return;
+}
+
+// F_DeepKeyMarks <color>: marks each key monster still standing where it is now, and takes the others' marks away.
+function	script	F_DeepKeyMarks	{
+	.@map$ = instance_mapname('Map$);
+	for (.@i = 0; .@i < 3; .@i++) {
+		.@up = 0;
+		if (unitexists('Key[.@i])) {
+			getunitdata 'Key[.@i], .@b;
+			.@up = .@b[UMOB_HP] > 0;
+		}
+		if (.@up)
+			viewpointmap .@map$, 1, .@b[UMOB_X], .@b[UMOB_Y], 24 + .@i, getarg(0);
+		else
+			viewpointmap .@map$, 2, 0, 0, 24 + .@i, 0;
+	}
+	return;
+}
+
+// F_DeepKeyDead: a key monster died. The run is won once none is left, beside the one that died last: its own death
+// event runs while it still exists, with no HP. A kill whose event ran after the monster was gone wins beside its
+// killer.
+function	script	F_DeepKeyDead	{
+	if (mobcount(instance_mapname('Map$), 'Guide$ + "::OnRunMobDead"))
+		return;
+	.@x = 'KeyX[0];
+	.@y = 'KeyY[0];
+	if (playerattached())
+		getmapxy(.@m$, .@x, .@y, BL_PC);
+	for (.@i = 0; .@i < 3; .@i++) {
+		if (!unitexists('Key[.@i]))
+			continue;
+		getunitdata 'Key[.@i], .@b;
+		.@x = .@b[UMOB_X];
+		.@y = .@b[UMOB_Y];
+	}
+	callfunc "F_DeepClear", .@x, .@y;
+	return;
+}
+
+// Totems: three Sealing Totems (31504, which neither move nor attack) at the key spots, each with a fifth of the boss's
+// HP (more for a party). Every 10 seconds each totem still standing calls a pack (F_DeepSpawn) while fewer than
+// 'TotemCap monsters are out.
+function	script	F_DeepTotems	{
+	.@do$ = getarg(0);
+	if (.@do$ == "brief")
+		mes 'Brief$[5] + " Break all three. They won't stop until they fall.";
+	else if (.@do$ == "goal")
+		return 'Goal$[5];
+	else if (.@do$ == "length")
+		return 13;
+	else if (.@do$ == "start") {
+		callfunc "F_DeepKeySpots";
+		.@hp = getmonsterinfo('BossId, MOB_MAXHP) / 5 * 'BossMult / 10;
+		for (.@i = 0; .@i < 3; .@i++) {
+			monster instance_mapname('Map$), 'KeyX[.@i], 'KeyY[.@i], "--ja--", 31504, 1, 'Guide$ + "::OnRunMobDead";
+			'Key[.@i] = $@mobid[0];
+			setunitdata 'Key[.@i], UMOB_MAXHP, .@hp;
+			setunitdata 'Key[.@i], UMOB_HP, .@hp;
+			callfunc "F_DeepSpawn", 'KeyX[.@i], 'KeyY[.@i], 3;
+		}
+		'TotemCap = 15 * 'Mult / 10;
+	} else if (.@do$ == "mark")
+		callfunc "F_DeepKeyMarks", 0xAA44FF;
+	else if (.@do$ == "dead") {
+		callfunc "F_DeepKeyMarks", 0xAA44FF;
+		callfunc "F_DeepKeyDead";
+	} else if (.@do$ == "tick") {
+		'TotemTick++;
+		if ('TotemTick % 5)
+			return 0;
+		.@map$ = instance_mapname('Map$);
+		for (.@i = 0; .@i < 3; .@i++)
+			if (unitexists('Key[.@i]) && mobcount(.@map$, "all") < 'TotemCap)
+				callfunc "F_DeepSpawn", 'KeyX[.@i], 'KeyY[.@i], 2;
+	}
+	return 0;
+}
+
+// Champions: three of the act's monsters ('Mobs) at the key spots, giant and with five times their HP (more for a
+// party), each with a different trait that its name shows: Fleet moves and attacks about a third faster,
+// Savage hits half again as hard, Iron has twice the DEF and MDEF and Hardy half again the HP. The names differ from
+// the elites' modifiers (mob.cpp), whose numbers differ, and fit the 23 characters a monster's name keeps. On renewal a
+// monster's attack and move speed can't be set with setunitdata (ATKMIN and ATKMAX don't reach its battle status, and
+// SPEED cuts its attack), so Fleet and Savage use status changes: Decrease AGI takes Fleet's speed away. Their marks
+// follow them.
+function	script	F_DeepChampions	{
+	.@do$ = getarg(0);
+	if (.@do$ == "brief")
+		mes 'Brief$[6] + " Hunt down all three. Your mini-map shows where they are.";
+	else if (.@do$ == "goal")
+		return 'Goal$[6];
+	else if (.@do$ == "length")
+		return 13;
+	else if (.@do$ == "start") {
+		callfunc "F_DeepKeySpots";
+		setarray .@trait$, "Fleet", "Savage", "Iron", "Hardy";
+		for (.@i = 0; .@i < 3; .@i++) {
+			.@j = .@i + rand(4 - .@i);
+			.@t$ = .@trait$[.@i];
+			.@trait$[.@i] = .@trait$[.@j];
+			.@trait$[.@j] = .@t$;
+			.@mob = 'Mobs[rand(getarraysize('Mobs))];
+			monster instance_mapname('Map$), 'KeyX[.@i], 'KeyY[.@i], .@trait$[.@i] + " " +
+				getmonsterinfo(.@mob, MOB_NAME), .@mob, 1, 'Guide$ + "::OnRunMobDead", Size_Large;
+			'Key[.@i] = $@mobid[0];
+			getunitdata 'Key[.@i], .@b;
+			.@hp = .@b[UMOB_MAXHP] * 5 * 'Mult / 10;
+			if (.@trait$[.@i] == "Fleet") {
+				sc_start SC_INCREASEAGI, INFINITE_TICK, 10, 10000, SCSTART_NOAVOID, 'Key[.@i];
+				setunitdata 'Key[.@i], UMOB_ADELAY, .@b[UMOB_ADELAY] * 3 / 4;
+				setunitdata 'Key[.@i], UMOB_AMOTION, .@b[UMOB_AMOTION] * 3 / 4;
+			} else if (.@trait$[.@i] == "Savage")
+				sc_start SC_INCATKRATE, INFINITE_TICK, 50, 10000, SCSTART_NOAVOID, 'Key[.@i];
+			else if (.@trait$[.@i] == "Iron") {
+				setunitdata 'Key[.@i], UMOB_DEF, .@b[UMOB_DEF] * 2;
+				setunitdata 'Key[.@i], UMOB_MDEF, .@b[UMOB_MDEF] * 2;
+			} else
+				.@hp = .@hp * 3 / 2;
+			setunitdata 'Key[.@i], UMOB_MAXHP, .@hp;
+			setunitdata 'Key[.@i], UMOB_HP, .@hp;
+			callfunc "F_DeepSpawn", 'KeyX[.@i], 'KeyY[.@i], 2;
+		}
+	} else if (.@do$ == "mark" || .@do$ == "tick")
+		callfunc "F_DeepKeyMarks", 0xFF8800;
+	else if (.@do$ == "dead") {
+		callfunc "F_DeepKeyMarks", 0xFF8800;
+		callfunc "F_DeepKeyDead";
 	}
 	return 0;
 }

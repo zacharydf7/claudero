@@ -24354,6 +24354,26 @@ Body:
       - Item: Heartfire_Card
         Rate: 1
         StealProtected: true
+  # The Sealing Totem of the act instances' Totems objective (npc/custom/instances.txt, #176). It neither moves nor
+  # attacks, gives no EXP or loot, and the objective sets its HP.
+  - Id: 31504
+    AegisName: A_SEALING_TOTEM
+    Name: Sealing Totem
+    Level: 1
+    Hp: 1000
+    Defense: 20
+    MagicDefense: 20
+    Size: Medium
+    Race: Formless
+    Element: Neutral
+    ElementLevel: 1
+    WalkSpeed: 1000
+    AttackDelay: 1288
+    AttackMotion: 288
+    DamageMotion: 384
+    Ai: 06
+    Modes:
+      KnockBackImmune: true
   # Official boss-class monsters that our maps spawn in crowds (4 or more on a map) or that come back within 5 minutes
   # (deploy/test_hunt.py checks the list). They fight like bosses but drop loot like normal monsters, since the boss
   # drop rates, uniques, Warding Seals and catalysts are for the few true mini-bosses (MD_CROWD in src/common/mmo.hpp).

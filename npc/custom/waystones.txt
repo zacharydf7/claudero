@@ -2,7 +2,8 @@
 //= The endgame's first mode (ENDGAME.md, section 7): the Star Atlas in the Guild Hall (stars.txt) opens a run from a
 //= Waystone on one of twelve maps (waystone_maps.txt, written by deploy/waystones.py), for a character who has reached
 //= Paragon (paragon.txt) and has beaten Act 5, or whose account has opened the Atlas's Waystones before (#WayOpen).
-//= The runs use the act instances' framework (instances.txt), with one more objective, the Rift (F_DeepRift).
+//= The runs use the act instances' framework (instances.txt). The Rift objective (F_DeepRift) is here, and the act
+//= runs use it too.
 //= - A Waystone ($@WayItem, one item for each tier from 1 to 5) holds its map and up to four modifiers in its random
 //=   options: option $@WayMapOpt - 1 + <map> for the map (value 1), then $@WayModOpt + <modifier> with its value. They
 //=   are armor that no job can wear, so the client shows the options, whose text is in the client's
@@ -362,6 +363,8 @@ function	script	F_DeepRift	{
 			getmonsterinfo('BossId, MOB_NAME) + ", comes through. Kill it to win.";
 	else if (.@do$ == "goal")
 		return 'Goal$[4];
+	else if (.@do$ == "length")
+		return 15;
 	else if (.@do$ == "start") {
 		'RiftNeed = 40 * 'Mult / 10;
 		'RiftKeep = 9 * 'Mult / 10;

@@ -1290,3 +1290,5 @@ Body:
     Sprite: MAYA
   - Mob: A1_HEARTFIRE
     Sprite: IFRIT
+  - Mob: A_SEALING_TOTEM
+    Sprite: S_EMPEL_1
