@@ -99,38 +99,38 @@ a5_camp,88,237,4	script	To the Hall of the Slain#a5	2_BOARD1,{
 a5_fild01,0,0	monster	Storm Harpy	31034,35
 a5_fild01,0,0	monster	Thundergoat	31035,30
 a5_fild01,0,0	monster	Gale Spirit	31036,20
-// A rare one respawns slowly, every 20 to 30 minutes.
-a5_fild01,0,0	monster	Thunderhead Owl	31413,1,1200000,600000
+// A rare one respawns slowly, every 10 minutes.
+a5_fild01,0,0	boss_monster	Thunderhead Owl	31413,1,600000
 
-// Cloudbreak Ridge (88-90), with Stormwing every 30 to 40 minutes. Cliffhoofs cast Jupitel Thunder and Thunderbeaks
+// Cloudbreak Ridge (88-90), with Stormwing every 15 minutes. Cliffhoofs cast Jupitel Thunder and Thunderbeaks
 // cast Thunderstorm. The rarer Storm Eyes cast Jupitel Thunder and can turn their targets to stone.
 a5_fild02,0,0	monster	Cliffhoof	31382,25
 a5_fild02,0,0	monster	Thunderbeak	31383,25
 a5_fild02,0,0	monster	Thundergoat	31035,12
 a5_fild02,0,0	monster	Gale Spirit	31036,10
 a5_fild02,0,0	monster	Storm Eye	31384,3
-// A rare one respawns slowly, every 30 to 50 minutes.
-a5_fild02,0,0	monster	Squall Strider	31414,1,1800000,1200000
-a5_fild02,0,0	monster	Stormwing	31052,1,1800000,600000
+// A rare one respawns slowly, every 15 minutes.
+a5_fild02,0,0	boss_monster	Squall Strider	31414,1,900000
+a5_fild02,0,0	boss_monster	Stormwing	31052,1,900000
 
-// Wyrm's Roost (91-95), with the Elder Wyrm every 10 to 15 minutes in the second floor's great cave at its
+// Wyrm's Roost (91-95), with the Elder Wyrm every 5 minutes in the second floor's great cave at its
 // north end. Roost Drakes breathe fire and Venom Wyrms breathe acid. Roost Wyrmlings pierce armor on the
 // first floor, and Goldscale Drakes stun on the second, where the rarer Roost Tyrants cast Magnum Break and
 // Fire Ball.
 a5_wyrm01,0,0	monster	Roost Drake	31040,30
 a5_wyrm01,0,0	monster	Venom Wyrm	31041,20
 a5_wyrm01,0,0	monster	Roost Wyrmling	31389,25
-// A rare one respawns slowly, every 20 to 30 minutes.
-a5_wyrm01,0,0	monster	Greenscale Broodmother	31418,1,1200000,600000
+// A rare one respawns slowly, every 10 minutes.
+a5_wyrm01,0,0	boss_monster	Greenscale Broodmother	31418,1,600000
 a5_wyrm02,0,0	monster	Venom Wyrm	31041,25
 a5_wyrm02,0,0	monster	Roost Drake	31040,15
 a5_wyrm02,0,0	monster	Goldscale Drake	31390,22
 a5_wyrm02,0,0	monster	Roost Tyrant	31391,3
-// A rare one respawns slowly, every 30 to 50 minutes.
-a5_wyrm02,0,0	monster	Thrice-Crowned Wyrm	31419,1,1800000,1200000
-a5_wyrm02,100,150,15,10	monster	Elder Wyrm	31054,1,600000,300000
+// A rare one respawns slowly, every 15 minutes.
+a5_wyrm02,0,0	boss_monster	Thrice-Crowned Wyrm	31419,1,900000
+a5_wyrm02,100,150,15,10	boss_monster	Elder Wyrm	31054,1,300000
 
-// Rimeholt (89-93), with Rimefang every 5 to 8 minutes in the third floor's great hall. Every monster here
+// Rimeholt (89-93), with Rimefang every 5 minutes in the third floor's great hall. Every monster here
 // strikes with water. Frost Trolls cast Hammer Fall, Hoarfrost Wraiths cast Cold Bolt and Rime Giants cast
 // Frost Diver. Frost Hags cast Water Ball and Rime Shards cast Frost Nova on the first floor, and Rime
 // Mammoths stun on the second and third. The rarer Snow Maidens on the third cast Frost Diver and Storm Gust.
@@ -138,22 +138,22 @@ a5_ice01,0,0	monster	Frost Troll	31037,25
 a5_ice01,0,0	monster	Hoarfrost Wraith	31038,15
 a5_ice01,0,0	monster	Frost Hag	31385,20
 a5_ice01,0,0	monster	Rime Shard	31386,12
-// A rare one respawns slowly, every 20 to 30 minutes.
-a5_ice01,0,0	monster	Frostvein Mineral	31415,1,1200000,600000
+// A rare one respawns slowly, every 10 minutes.
+a5_ice01,0,0	boss_monster	Frostvein Mineral	31415,1,600000
 a5_ice02,0,0	monster	Frost Troll	31037,25
 a5_ice02,0,0	monster	Hoarfrost Wraith	31038,20
 a5_ice02,0,0	monster	Rime Giant	31039,15
 a5_ice02,0,0	monster	Rime Mammoth	31387,20
-// A rare one respawns slowly, every 30 to 50 minutes.
-a5_ice02,0,0	monster	Rimemane Prowler	31416,1,1800000,1200000
+// A rare one respawns slowly, every 15 minutes.
+a5_ice02,0,0	boss_monster	Rimemane Prowler	31416,1,900000
 a5_ice03,0,0	monster	Rime Giant	31039,35
 a5_ice03,0,0	monster	Hoarfrost Wraith	31038,20
 a5_ice03,0,0	monster	Rime Mammoth	31387,15
 a5_ice03,0,0	monster	Frost Troll	31037,7
 a5_ice03,0,0	monster	Snow Maiden	31388,3
-// A rare one respawns slowly, every 30 to 50 minutes.
-a5_ice03,0,0	monster	Fimbul Shade	31417,1,1800000,1200000
-a5_ice03,145,181,15,4	monster	Rimefang	31053,1,300000,180000
+// A rare one respawns slowly, every 15 minutes.
+a5_ice03,0,0	boss_monster	Fimbul Shade	31417,1,900000
+a5_ice03,145,181,15,4	boss_monster	Rimefang	31053,1,300000
 
 // The Allfather's Temple (92-96). Einherjar Thralls strike with shadow and cast Bowling Bash, Shieldmaidens strike with
 // shadow and cast Shield Charge, Storm Spirits strike with wind and cast Lord of Vermilion, and Valkyrie Sentinels
@@ -164,22 +164,22 @@ a5_tem01,0,0	monster	Einherjar Thrall	31042,25
 a5_tem01,0,0	monster	Shieldmaiden	31043,20
 a5_tem01,0,0	monster	Gale Spirit	31036,10
 a5_tem01,0,0	monster	Runeblade	31392,20
-// A rare one respawns slowly, every 20 to 30 minutes.
-a5_tem01,0,0	monster	Valhall Warden	31420,1,1200000,600000
+// A rare one respawns slowly, every 10 minutes.
+a5_tem01,0,0	boss_monster	Valhall Warden	31420,1,600000
 a5_tem02,0,0	monster	Einherjar Thrall	31042,20
 a5_tem02,0,0	monster	Shieldmaiden	31043,20
 a5_tem02,0,0	monster	Storm Spirit	31044,15
 a5_tem02,0,0	monster	Runeblade	31392,12
 a5_tem02,0,0	monster	Temple Herald	31393,15
-// A rare one respawns slowly, every 30 to 50 minutes.
-a5_tem02,0,0	monster	Fallen Valkyrie	31421,1,1800000,1200000
+// A rare one respawns slowly, every 15 minutes.
+a5_tem02,0,0	boss_monster	Fallen Valkyrie	31421,1,900000
 a5_tem03,0,0	monster	Shieldmaiden	31043,22
 a5_tem03,0,0	monster	Storm Spirit	31044,20
 a5_tem03,0,0	monster	Valkyrie Sentinel	31045,12
 a5_tem03,0,0	monster	Temple Herald	31393,18
 a5_tem03,0,0	monster	Greedwolf	31394,3
-// A rare one respawns slowly, every 30 to 50 minutes.
-a5_tem03,0,0	monster	Hlidskjalf Watcher	31422,1,1800000,1200000
+// A rare one respawns slowly, every 15 minutes.
+a5_tem03,0,0	boss_monster	Hlidskjalf Watcher	31422,1,900000
 
 // The Einherjar Forge (96-98). Einherjar Knights strike with fire and cast Bowling Bash and Spear Boomerang;
 // Assassins strike with poison and cast Sonic Blow and Grimtooth; Smiths strike with water, cast Mammonite and use
@@ -192,13 +192,13 @@ a5_forge,0,0	monster	Einherjar Smith	31048,20
 a5_forge,0,0	monster	Einherjar Archer	31050,25
 a5_forge,0,0	monster	Einherjar Priestess	31049,20
 a5_forge,0,0	monster	Einherjar Sorceress	31051,5
-// A rare one respawns slowly, every 20 to 30 minutes.
-a5_forge,0,0	monster	Einherjar Warlord	31423,1,1200000,600000
+// A rare one respawns slowly, every 10 minutes.
+a5_forge,0,0	boss_monster	Einherjar Warlord	31423,1,600000
 
-// The Hall of the Slain (98-99): the act's boss every 10 to 15 minutes, in the long hall below the upper room.
+// The Hall of the Slain (98-99): the act's boss every 5 to 7.5 minutes, in the long hall below the upper room.
 a5_dun04,0,0	monster	Valkyrie Sentinel	31045,8
 a5_dun04,0,0	monster	Einherjar Knight	31046,6
-a5_dun04,48,52,4,8	boss_monster	Valkyrie Queen	31055,1,600000,300000
+a5_dun04,48,52,4,8	boss_monster	Valkyrie Queen	31055,1,300000,150000
 
 //===== Areas ================================================
 // Act 5's areas and waypoints, for the area banners and waypoints in acts.txt.

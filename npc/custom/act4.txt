@@ -126,7 +126,7 @@ a4_shore,259,213,4	duplicate(Ferryman of the Dead)	Ferryman of the Dead#a4shore	
 // The act's own monsters and bosses are in db/import/mob_db.yml. The Headless Rider also comes out for a player on
 // his quest (act4_quests.txt).
 
-// Gallows Heath (73-76), with the Headless Rider every 30 to 40 minutes. Gallows Trees hold and curse,
+// Gallows Heath (73-76), with the Headless Rider every 15 minutes. Gallows Trees hold and curse,
 // Headless Knights stun and strike with shadow, Heath Butchers strike twice and make wounds bleed,
 // Grave Robbers poison and stun, Hanged Men curse and drain blood, and Lantern Lads strike with fire and
 // shadow. Gallows Witches cast Soul Strike and curse, and Heath Nightmares put their targets to sleep.
@@ -138,10 +138,10 @@ a4_fild01,0,0	monster	Lantern Lad	31343,12
 a4_fild01,0,0	monster	Headless Knight	31023,12
 a4_fild01,0,0	monster	Gallows Witch	31344,3
 a4_fild01,0,0	monster	Heath Nightmare	31345,3
-a4_fild01,0,0	monster	Headless Rider	31030,1,1800000,600000
-// Two rare ones respawn slowly: the Gallows Shroud every 20 to 30 minutes and the Barrow King every 30 to 50.
-a4_fild01,0,0	monster	Gallows Shroud	31399,1,1200000,600000
-a4_fild01,0,0	monster	Barrow King	31400,1,1800000,1200000
+a4_fild01,0,0	boss_monster	Headless Rider	31030,1,900000
+// Two rare ones respawn slowly: the Gallows Shroud every 10 minutes and the Barrow King every 15.
+a4_fild01,0,0	boss_monster	Gallows Shroud	31399,1,600000
+a4_fild01,0,0	boss_monster	Barrow King	31400,1,900000
 
 // Weeping Fields (75-78). Veiled Mourners silence and strike with shadow, Weeping Widows curse and slow,
 // River Wraiths strike with water and drain blood, Grief Willows hold their prey in place and blind, and
@@ -155,9 +155,9 @@ a4_fild02,0,0	monster	Mire Pilgrim	31349,15
 a4_fild02,0,0	monster	Headless Knight	31023,12
 a4_fild02,0,0	monster	Lady of Sorrows	31350,3
 a4_fild02,0,0	monster	Ferryman's Shade	31351,3
-// Two rare ones respawn slowly: the Barghest every 20 to 30 minutes and the Will-o'-the-Mire every 30 to 50.
-a4_fild02,0,0	monster	Barghest	31401,1,1200000,600000
-a4_fild02,0,0	monster	Will-o'-the-Mire	31402,1,1800000,1200000
+// Two rare ones respawn slowly: the Barghest every 10 minutes and the Will-o'-the-Mire every 15.
+a4_fild02,0,0	boss_monster	Barghest	31401,1,600000
+a4_fild02,0,0	boss_monster	Will-o'-the-Mire	31402,1,900000
 
 // Nameless Shore (77-80). Drowned Dead strike with water and stun, Shore Ghouls poison and drain blood,
 // Wailing Wives silence and curse, Shellback Crawlers strike twice and harden when hurt, and Salt Wights
@@ -171,15 +171,15 @@ a4_shore,0,0	monster	Shellback Crawler	31355,14
 a4_shore,0,0	monster	Salt Wight	31356,14
 a4_shore,0,0	monster	Tide Revenant	31357,3
 a4_shore,0,0	monster	Bell Siren	31358,3
-// Two rare ones respawn slowly: the Inkmaw every 20 to 30 minutes and the Drowned Bosun every 30 to 50.
-a4_shore,0,0	monster	Inkmaw	31403,1,1200000,600000
-a4_shore,0,0	monster	Drowned Bosun	31404,1,1800000,1200000
+// Two rare ones respawn slowly: the Inkmaw every 10 minutes and the Drowned Bosun every 15.
+a4_shore,0,0	boss_monster	Inkmaw	31403,1,600000
+a4_shore,0,0	boss_monster	Drowned Bosun	31404,1,900000
 
 // Ashen Cathedral (78-82). Charred Monks strike with fire and strike twice, Cinder Nuns blind and cast Fire Bolt,
 // Flagellants strike with undeath and grow stronger when badly hurt, Soot Gargoyles strike with wind and
 // shoot Double Strafe, and Relic Keepers curse and petrify. Ashen Saints strike with fire and cast Fire Ball,
 // and Censer Bearers strike with shadow, put their prey to sleep and silence it. A few Ash Necromancers walk
-// the second floor, and the Ash Bishop comes every 5 to 8 minutes to its southeast hall.
+// the second floor, and the Ash Bishop comes every 5 minutes to its southeast hall.
 a4_abbey01,0,0	monster	Ember Skull	31025,20
 a4_abbey01,0,0	monster	Charred Monk	31359,25
 a4_abbey01,0,0	monster	Cinder Nun	31360,20
@@ -191,11 +191,11 @@ a4_abbey02,0,0	monster	Relic Keeper	31363,22
 a4_abbey02,0,0	monster	Flagellant	31361,15
 a4_abbey02,0,0	monster	Censer Bearer	31364,3
 a4_abbey02,0,0	monster	Ash Necromancer	31080,3
-a4_abbey02,236,78,15,12	monster	Ash Bishop	31031,1,300000,180000
-// Two rare ones respawn slowly: the Pyre Abbot on the first floor every 20 to 30 minutes and the Bellwarden on the
-// second every 30 to 50.
-a4_abbey01,0,0	monster	Pyre Abbot	31405,1,1200000,600000
-a4_abbey02,0,0	monster	Bellwarden	31406,1,1800000,1200000
+a4_abbey02,236,78,15,12	boss_monster	Ash Bishop	31031,1,300000
+// Two rare ones respawn slowly: the Pyre Abbot on the first floor every 10 minutes and the Bellwarden on the
+// second every 15.
+a4_abbey01,0,0	boss_monster	Pyre Abbot	31405,1,600000
+a4_abbey02,0,0	boss_monster	Bellwarden	31406,1,900000
 
 // Damned City (80-85). Fallen Seraphs strike with holy light and silence, Pit Imps strike with fire and make
 // their targets see things, Damned Sellswords strike twice and make wounds bleed, Gate Hounds bite with fire
@@ -217,12 +217,12 @@ a4_dun03,0,0	monster	Gate Hound	31367,18
 a4_dun03,0,0	monster	Pit Imp	31028,15
 a4_dun03,0,0	monster	Hell Warden	31371,3
 // A rare one on each floor respawns slowly: the Iron Turnkey on the first and the Painted Duchess on the second every
-// 20 to 30 minutes, and the Pyre Executioner on the third every 30 to 50.
-a4_dun01,0,0	monster	Iron Turnkey	31407,1,1200000,600000
-a4_dun02,0,0	monster	Painted Duchess	31408,1,1200000,600000
-a4_dun03,0,0	monster	Pyre Executioner	31409,1,1800000,1200000
+// 10 minutes, and the Pyre Executioner on the third every 15.
+a4_dun01,0,0	boss_monster	Iron Turnkey	31407,1,600000
+a4_dun02,0,0	boss_monster	Painted Duchess	31408,1,600000
+a4_dun03,0,0	boss_monster	Pyre Executioner	31409,1,900000
 
-// Burning Deep (79-84), with the Emberlord every 10 to 15 minutes in the second floor's wide cave at its west
+// Burning Deep (79-84), with the Emberlord every 5 minutes in the second floor's wide cave at its west
 // end. Every monster strikes with fire. Hellfire Mules breathe it, Forge Bulls stun and cast Magnum Break,
 // Slag Constructs guard against arrows and Magma Sprites cast Fire Bolt. The rarer Pyre Knights (first floor)
 // cast Bowling Bash, and Ashbound Ronin (second floor) land critical slashes and cast Fire Ball.
@@ -236,13 +236,13 @@ a4_fire02,0,0	monster	Slag Construct	31374,22
 a4_fire02,0,0	monster	Magma Sprite	31375,20
 a4_fire02,0,0	monster	Hellhound	31027,15
 a4_fire02,0,0	monster	Ashbound Ronin	31377,3
-// A rare one on each floor respawns slowly: the Slagforged Colossus on the first every 20 to 30 minutes and the Magma
-// Matriarch on the second every 30 to 50.
-a4_fire01,0,0	monster	Slagforged Colossus	31410,1,1200000,600000
-a4_fire02,0,0	monster	Magma Matriarch	31411,1,1800000,1200000
-a4_fire02,70,80,15,15	monster	Emberlord	31032,1,600000,300000
+// A rare one on each floor respawns slowly: the Slagforged Colossus on the first every 10 minutes and the Magma
+// Matriarch on the second every 15.
+a4_fire01,0,0	boss_monster	Slagforged Colossus	31410,1,600000
+a4_fire02,0,0	boss_monster	Magma Matriarch	31411,1,900000
+a4_fire02,70,80,15,15	boss_monster	Emberlord	31032,1,300000
 
-// The Pale Throne (84-86): the act's boss every 10 to 15 minutes, in the hall past the throne room's north stair.
+// The Pale Throne (84-86): the act's boss every 5 to 7.5 minutes, in the hall past the throne room's north stair.
 // Wailing Matrons strike with shadow and silence, Throne Guards strike with undeath and stun, and Grief
 // Shades strike as ghosts and curse. The rarer Despairs strike as ghosts, cast Soul Strike and make their
 // targets see things. A few Bloody Knights stay: elsewhere they spawn only rarely.
@@ -251,9 +251,9 @@ a4_dun04,0,0	monster	Throne Guard	31379,15
 a4_dun04,0,0	monster	Grief Shade	31380,15
 a4_dun04,0,0	monster	Bloody Knight	1268,5
 a4_dun04,0,0	monster	Despair	31381,3
-// A rare one respawns slowly, every 30 to 50 minutes.
-a4_dun04,0,0	monster	Pale Chamberlain	31412,1,1800000,1200000
-a4_dun04,110,165,10,5	boss_monster	Pale King	31033,1,600000,300000
+// A rare one respawns slowly, every 15 minutes.
+a4_dun04,0,0	boss_monster	Pale Chamberlain	31412,1,900000
+a4_dun04,110,165,10,5	boss_monster	Pale King	31033,1,300000,150000
 
 //===== Areas ================================================
 // Act 4's areas and waypoints, for the area banners and waypoints in acts.txt.

@@ -507,9 +507,11 @@ to the next, so a new player always knows where to go and never has to look up a
   storage and lockers count), the gravestone summons another one beside it, which drops like the natural one but leaves
   no gravestone; each player has one summon out at a time, or another 10 minutes after the last. The Hollow King, whose
   phases the Haunted Woods' script runs for one King at a time, can't be summoned, and a summoned Headless Horseman
-  doesn't ride the woods' loop. So far Act 1, Emberfall and the Christmas maps have them, and their rare and boss
-  respawns take half as long as they used to. A gravestone needs a boss_monster spawn line, so the rares there no longer
-  roll as elites. They still come back after a fixed time, as before; only the field bosses' respawns vary.
+  doesn't ride the woods' loop. Acts 1 to 5 (but not the rifts), Emberfall and the Christmas maps have them, and their
+  rare and boss respawns take half as long as they used to, except that a boss never comes back in under 5 minutes:
+  below that it would drop like a normal monster (the Loot guide explains why), so the Embalmer, the Rotheart, the Ash
+  Bishop and Rimefang stay at 5. A gravestone needs a boss_monster spawn line, so the rares there no longer roll as
+  elites. Most still come back after a fixed time, as before; the bosses that always had a range keep half of it.
 - Waypoints work like Diablo 2's, but every map has one near its entrance: touching one discovers it for the whole
   account, and any waypoint travels to the ones discovered in its own act, so each act feels like its own place; the
   Caravan Masters travel between the camps. Entering any map of an act makes its camp the save point, so dying or
@@ -753,9 +755,9 @@ to the next, so a new player always knows where to go and never has to look up a
   Heat Shimmers now also drop the Hatter's Scorpion Tails and Fabric. The Glass Scorpion and Carrion Bat cards are the
   map's chase cards, and the Dune Crawler, Sunscale Lizard and Dust Devil cards make the Desert Walker set. The flats'
   monsters also drop Sunscale Plates, Glass Barbs and Whirlwind Grit, which Arrow Crafting turns into Fire and Poison
-  Arrows and Arrows of Wind. Two rare monsters respawn slowly: the Old Sunback, a scarred old desert wolf, every 20 to
-  30 minutes, and the Gilded Scarab, which skitters away when hit, every 30 to 50. The flats' boss, the Dune Wyrm, comes
-  every 45 to 60 minutes, stuns its prey and calls Dune Crawlers at half HP. Each of the three has a card of its own,
+  Arrows and Arrows of Wind. Two rare monsters respawn slowly: the Old Sunback, a scarred old desert wolf, every 10
+  minutes, and the Gilded Scarab, which skitters away when hit, every 15. The flats' boss, the Dune Wyrm, comes
+  every 22 to 30 minutes, stuns its prey and calls Dune Crawlers at half HP. Each of the three has a card of its own,
   and the Dune Wyrm has a trophy in the Guild Hall. Six uniques drop only on the flats: the Dunewalker Wraps from the
   Dune Crawlers, the Sunscale Guard from the Sunscale Lizards, the Glass Stinger from the Glass Scorpions, Sunback's
   Mane from the Old Sunback, the Gilded Carapace from the Gilded Scarab and the Wyrmscale Mail from the Dune Wyrm.
@@ -765,7 +767,7 @@ to the next, so a new player always knows where to go and never has to look up a
   are the crypt's chase cards, and the Embalmer's Acolyte, Sun Priest and Bound Servant cards make the Rites of the
   Embalmer set, for casters. The crypt's monsters also drop Sunstone Chips, Embalming Resin and Binding Cords, which
   Arrow Crafting turns into Silver Arrows, Arrows of Shadow and Cursed Arrows. Two rare monsters respawn slowly: the
-  Jackal Lord every 20 to 30 minutes and the Tomb Guardian every 30 to 50. The Jackal Lord calls Jackal Wardens at
+  Jackal Lord every 10 minutes and the Tomb Guardian every 15. The Jackal Lord calls Jackal Wardens at
   half HP, and the Tomb Guardian bashes and swings Magnum Break. Each has a card of its own, and so does the Embalmer,
   the crypt's boss. Besides the Embalmer's Wrappings, seven more uniques drop only in the crypt: the Myrrh-Soaked
   Biretta from the Embalmer's Acolytes, the Jackal-Hide Boots from the Jackal Wardens, the Coiled Asp Necklace from the
@@ -779,9 +781,9 @@ to the next, so a new player always knows where to go and never has to look up a
   The canyon's monsters also drop Canyon Spines, Chitin Edges and Brute Horns, which Arrow Crafting turns into Sharp
   Arrows, Steel Arrows and Stun Arrows. The Tanner now asks for Animal's Skins from the Canyon Striders, Tough
   Scalelike Stems from the Spine Cacti and Solid Shells from the Canyon Chitterers and Shellback Beetles. Two rare
-  monsters respawn slowly: the Scythe Matriarch every 20 to 30 minutes and the Chirring Elder every 30 to 50. The
+  monsters respawn slowly: the Scythe Matriarch every 10 minutes and the Chirring Elder every 15. The
   Scythe Matriarch strikes twice and calls Ridge Mantises at half HP, and the Chirring Elder puts its prey to sleep,
-  heals itself and calls Canyon Chitterers at half HP. The canyon's boss, the Canyon Chimera, comes every 45 to 60
+  heals itself and calls Canyon Chitterers at half HP. The canyon's boss, the Canyon Chimera, comes every 22 to 30
   minutes, breathes fire, casts Fire Ball, stuns and calls Canyon Brutes at half HP. Each of the three has a card of
   its own, and the Canyon Chimera has a trophy in the Guild Hall. Seven uniques drop only in the canyon: the Shellback
   Buckler from the Shellback Beetles, the Hornet-Wing Muffler from the Cliff Hornets, Strider's Shoes from the Canyon
@@ -795,7 +797,7 @@ to the next, so a new player always knows where to go and never has to look up a
   Burrow's chase cards, and the Burrow Roller, Hive Drone and Hive Soldier cards make the Hive Guard set. The Hive
   Mother now hatches Burrow Rollers. The Burrow's monsters also drop Glow Ichor, Hive Wax and Iron Stingers, which
   Arrow Crafting turns into Flash Arrows, Silence Arrows and Oridecon Arrows. Two rare monsters respawn slowly: the
-  Crimson Moth on the first floor every 20 to 30 minutes and the Broodmaw on the second every 30 to 50. The Crimson
+  Crimson Moth on the first floor every 10 minutes and the Broodmaw on the second every 15. The Crimson
   Moth puts its prey to sleep, casts Lightning Bolt and calls Hive Drones at half HP, and the Broodmaw poisons,
   pierces armor and calls Burrow Rollers at half HP. Each has a card of its own, and so does the Hive Mother now.
   Seven uniques drop only in the Burrow: the Rolled-Shell Guard from the Burrow Rollers, the Drone-Wing Hood from the
@@ -809,10 +811,10 @@ to the next, so a new player always knows where to go and never has to look up a
   and the Camp Cook's Shining Scales. The Howling Shade and Stormmane Wolf cards are the Wastes' chase cards, and the
   Gravel Viper, Scrub Drake and Sky Drake cards make the Wastes Wanderer set. The Wastes' monsters also drop Viper
   Fangs, Drakescale Flakes and Gale Wisps, which Arrow Crafting turns into Rusty Arrows, Stone Arrows and Arrows of
-  Wind. Two rare monsters respawn slowly: the Old Galefang every 20 to 30 minutes and the Tempest Drake every 30 to
-  50. The Old Galefang strikes with wind, strikes twice and calls Gale Hounds at half HP, and the Tempest Drake
+  Wind. Two rare monsters respawn slowly: the Old Galefang every 10 minutes and the Tempest Drake every 15. The Old
+  Galefang strikes with wind, strikes twice and calls Gale Hounds at half HP, and the Tempest Drake
   strikes with wind, casts Lightning Bolt and calls Sky Drakes at half HP. The Wastes' boss, the Gale Serpent, comes
-  every 45 to 60 minutes, strikes with wind, casts Lightning Bolt, poisons, stuns and calls Gravel Vipers at half HP.
+  every 22 to 30 minutes, strikes with wind, casts Lightning Bolt, poisons, stuns and calls Gravel Vipers at half HP.
   Each of the three has a card of its own, and the Gale Serpent has a trophy in the Guild Hall. Seven uniques drop
   only in the Wastes: Viperskin Boots from the Gravel Vipers, the Gale Hound Collar from the Gale Hounds, the
   Thornwood Bow from the Thornwhip Vines, the Skyscale Muffler from the Sky Drakes, the Galefang Ring from the Old
@@ -824,10 +826,10 @@ to the next, so a new player always knows where to go and never has to look up a
   Hatter's Maneater Roots. The Reed Siren and Bladefin cards are the Oasis's chase cards, and the Mire Toad, Shore Crab
   and Date Thief cards make the Oasis Dweller set. The Oasis's monsters also drop Mire Venom, Brine Pearls and Mirage
   Frost, which Arrow Crafting turns into Poison Arrows, Crystal Arrows and Frozen Arrows. Two rare monsters respawn
-  slowly: the Grand Toad every 20 to 30 minutes and the Oasis Leviathan every 30 to 50. The Grand Toad poisons, strikes
+  slowly: the Grand Toad every 10 minutes and the Oasis Leviathan every 15. The Grand Toad poisons, strikes
   with water and calls Mire Toads at half HP, and the Oasis Leviathan strikes with water, casts Frost Diver, pierces
   armor and calls Bladefins at half HP. Each has a card of its own, and so does Old Sawtooth, the Oasis's quest boss,
-  which also comes every 30 to 40 minutes. Seven uniques drop only in the Oasis: Toadskin Sandals from the Mire Toads,
+  which also comes every 15 minutes. Seven uniques drop only in the Oasis: Toadskin Sandals from the Mire Toads,
   the Crabshell Buckler from the Shore Crabs, the Mirage Earring from the Mirage Motes, the Date Thief's Hood from the
   Date Thieves, the Miasma Mask from the Miasma Clouds, the Bullfrog Hide from the Grand Toad and the Leviathan's
   Trident from the Oasis Leviathan.
@@ -838,9 +840,9 @@ to the next, so a new player always knows where to go and never has to look up a
   Tomb Chargers drop the Hatter's Horseshoes. The Gorgon and Royal Guard cards are the Valley's chase cards, and the
   Tomb Legionnaire, Bone Archer and Tomb Wraith cards make the Valley Delver set. The Valley's monsters also drop Grave
   Linen, Puppet Strings and Obelisk Shards, which Arrow Crafting turns into Holy Arrows, Immaterial Arrows and Oridecon
-  Arrows. Two rare monsters respawn slowly: the Tomb Champion every 20 to 30 minutes and the Tomb Hierophant every 30 to
-  50. The Tomb Champion stuns, strikes hard and calls Tomb Legionnaires at half HP, and the Tomb Hierophant casts Soul
-  Strike, curses and calls Tomb Wraiths at half HP. The Valley's boss, Pharaoh's Shade, comes every 45 to 60 minutes,
+  Arrows. Two rare monsters respawn slowly: the Tomb Champion every 10 minutes and the Tomb Hierophant every 15. The
+  Tomb Champion stuns, strikes hard and calls Tomb Legionnaires at half HP, and the Tomb Hierophant casts Soul
+  Strike, curses and calls Tomb Wraiths at half HP. The Valley's boss, Pharaoh's Shade, comes every 22 to 30 minutes,
   strikes with darkness, casts Soul Strike, curses, turns its foes to stone and calls Royal Guards at half HP. Each of
   the three has a card of its own, and Pharaoh's Shade has a trophy in the Guild Hall. Seven uniques drop only in the
   Valley: Gravebone Gloves from the Tomb Legionnaires, the Bonestring Bow from the Bone Archers, the Obelisk Brooch from
@@ -853,7 +855,7 @@ to the next, so a new player always knows where to go and never has to look up a
   pierce armor. The Brand Imp and Magma Colossus cards are the Descent's chase cards, and the Ember Wisp, Cinder
   Scorpion and Furnace Hound cards make the Descent Walker set. The Descent's monsters also drop Ember Motes, Ashen
   Scales and Brimstone Lumps, which Arrow Crafting turns into Fire Arrows, Stun Arrows and Poison Arrows. Two rare
-  monsters respawn slowly: the Molten Salamander on F2 every 20 to 30 minutes and the Ember Wyrm on F3 every 30 to 50.
+  monsters respawn slowly: the Molten Salamander on F2 every 10 minutes and the Ember Wyrm on F3 every 15.
   The Molten Salamander strikes with fire, casts Fire Ball and calls Ember Wisps at half HP, and the Ember Wyrm breathes
   fire, stuns and calls Ash Drakes at half HP. Each has a card of its own. Six uniques drop only in the Descent:
   the Cinder Stinger from the Cinder Scorpions, Hound-Hide Boots from the Furnace Hounds, the Djinn's Earring from
@@ -861,7 +863,7 @@ to the next, so a new player always knows where to go and never has to look up a
   Wyrmfang Lance from the Ember Wyrm.
 - The Sun King's Sanctum (levels 53 to 56) at the bottom of the Descent pays the act's best experience. Its Sun
   Courtiers cast Fire Bolt and put foes to sleep, and its Gilded Sentinels stun and pierce armor. The Royal Mummy and
-  Gilded Mimic, with fewer spawns, drop the Sanctum's chase cards. The Sun King, the act's boss, comes every 10 to 15
+  Gilded Mimic, with fewer spawns, drop the Sanctum's chase cards. The Sun King, the act's boss, comes every 5 to 7.5
   minutes. Every monster there has a card of its own, and the Sun Courtier, Gilded Sentinel and Royal Mummy cards
   make the Sun Court set. The Sanctum's monsters also drop Courtly Silk, Gilt Rivets and Royal Resin, which Arrow
   Crafting turns into Sleep Arrows, Silver Arrows and Arrows of Shadow. Besides the Sun King's Crown, four uniques
@@ -900,8 +902,8 @@ to the next, so a new player always knows where to go and never has to look up a
   Rootdeep's chase cards, and the Root Weevil, Rootborer and Lost Digger cards make the Rootdeep Digger set. The
   Rotheart, the boss at the far end of the second floor, has a card of its own too. The Rootdeep's monsters also
   drop Borer Grit, Rotsilk and Deep Ore, which Arrow Crafting turns into Stone Arrows, Cursed Arrows and Steel
-  Arrows. Two rare monsters respawn slowly: the Elder Rootworm on F1 every 20 to 30 minutes and the Grave Collector
-  on F2 every 30 to 50. The Elder Rootworm strikes with earth, casts Earth Spike and calls Root Weevils at half HP,
+  Arrows. Two rare monsters respawn slowly: the Elder Rootworm on F1 every 10 minutes and the Grave Collector
+  on F2 every 15. The Elder Rootworm strikes with earth, casts Earth Spike and calls Root Weevils at half HP,
   and the Grave Collector curses, stuns and calls Lost Diggers at half HP. Each has a card of its own. Besides
   Rotheart's Bark, seven uniques drop only in the Rootdeep: Weevil-Shell Sandals from the Root Weevils, the Borer Fist
   from the Rootborers, the Nymph's Moldering Robe from the Rot Nymphs, Digger's Work Gloves from the Lost Diggers, the
@@ -912,8 +914,8 @@ to the next, so a new player always knows where to go and never has to look up a
   strike with earth and power up when hurt, Mudback Bears that stun and strike with earth, Bog Hydras that cast Cold
   Bolt but never move, and War Totems that stun and break armor. The Wootans now drop cards of their own instead of
   the official Wootan cards. The Bog Hydra and War Totem cards are the jungle's chase cards, and the Wootan Warrior,
-  Wootan Hunter and Vine Orc cards make the Wootan Raider set. Chief Ironhide, the boss who comes every 30 to 40
-  minutes, has a card of his own too. The jungle's monsters also drop Jungle Venom, Smoldering Fur and Ironwood
+  Wootan Hunter and Vine Orc cards make the Wootan Raider set. Chief Ironhide, the boss who comes every 15 minutes, has
+  a card of his own too. The jungle's monsters also drop Jungle Venom, Smoldering Fur and Ironwood
   Splinters, which Arrow Crafting turns into Poison Arrows, Fire Arrows and Oridecon Arrows. Besides Ironhide's War
   Mask, seven uniques drop only in the Deep Jungle: the Wootan War Axe from the Wootan Warriors, the Wootan Hunting
   Crossbow from the Wootan Hunters, the Ape-Tail Belt from the Canopy Apes, the Viperfang Gladius from the Jungle
@@ -995,8 +997,8 @@ to the next, so a new player always knows where to go and never has to look up a
   Drowned Abbesses that drain blood and curse. The Tidebound Knight and Drowned Abbess cards are the temple's chase
   cards, and the Drowned Chorister, Bell-Bound Penitent and Abyssal Deacon cards make the Temple Choir set. The
   temple's monsters also drop Reliquary Silver, Font Bile and Dirge Candles, which Arrow Crafting turns into Silver
-  Arrows, Poison Arrows and Cursed Arrows. Two rare monsters respawn slowly: the Belfry Gremlin on F1 every 20 to 30
-  minutes and the Font Devourer on F2 every 30 to 50. The Belfry Gremlin silences, stuns and rings for the Bell-Bound
+  Arrows, Poison Arrows and Cursed Arrows. Two rare monsters respawn slowly: the Belfry Gremlin on F1 every 10 minutes
+  and the Font Devourer on F2 every 15. The Belfry Gremlin silences, stuns and rings for the Bell-Bound
   Penitents at half HP, and the Font Devourer poisons, strikes with water and calls Font Horrors at half HP. Each has
   a card of its own. Seven uniques drop only in the temple: the Chorister's Hymnbook from the Drowned Choristers, the
   Bell-Bound Rosary from the Bell-Bound Penitents, the Ossuary Sabatons from the Ossuary Hoppers, the Abyssal Stole
@@ -1010,7 +1012,7 @@ to the next, so a new player always knows where to go and never has to look up a
   from the Shell Vanguards, the Coral-Grown Plate from the Coral Bulwarks, the Deepsworn Broadsword from the Knights of
   the Deep and the Undertow Rod from the Tide Elementals. The katar is built for attack speed, HIT and Perfect Dodge
   rather than critical hits. The throne's monsters also drop Tortoise Scutes and Abyssal Brine, which Arrow Crafting
-  turns into 10 Oridecon Arrows and 25 Crystal Arrows. The Drowned Tyrant, the act's boss, comes every 10 to 15 minutes.
+  turns into 10 Oridecon Arrows and 25 Crystal Arrows. The Drowned Tyrant, the act's boss, comes every 5 to 7.5 minutes.
 - Act 4 is the underworld, for levels 73 to 86. Once a character has beaten the Drowned Tyrant, the Caravan Masters also
   travel to Lanternhold, a town of the dead kept in their right minds by its lanterns, and the far end of the Rootdeep
   comes down into the Weeping Fields. The road runs from Gallows Heath through the Weeping Fields, where a ferryman of
@@ -1036,8 +1038,8 @@ to the next, so a new player always knows where to go and never has to look up a
   cards. The Gallows Trees now hold their prey in place and curse, and the Headless Knights stun and strike with
   shadow. The Gallows Tree, Headless Knight and Heath Butcher cards make the Gallows set. The heath's monsters also
   drop Hallowed Earth, Lantern Wicks and Cleaver Shards, which Arrow Crafting turns into 12 Holy Arrows, 35 Fire
-  Arrows and 25 Steel Arrows. Two rare monsters respawn slowly: the Gallows Shroud every 20 to 30 minutes and the
-  Barrow King every 30 to 50. The Gallows Shroud curses, blinds and calls Hanged Men at half HP, and the Barrow King
+  Arrows and 25 Steel Arrows. Two rare monsters respawn slowly: the Gallows Shroud every 10 minutes and the
+  Barrow King every 15. The Gallows Shroud curses, blinds and calls Hanged Men at half HP, and the Barrow King
   stuns, strikes with shadow and calls Headless Knights at half HP. Each has a card of its own. Seven uniques drop
   only there: the Heath Butcher's Cleaver from the Heath Butchers, Grave Robber's Gloves from the Grave Robbers, the
   Hanged Man's Shoes from the Hanged Men, the Wickstaff from the Lantern Lads, the Gibbet-Wood Guard from the Gallows
@@ -1049,8 +1051,8 @@ to the next, so a new player always knows where to go and never has to look up a
   the fields' chase cards. The Veiled Mourners now silence and strike with shadow, and the Veiled Mourner, Weeping Widow
   and Grief Willow cards make the Mourning set. The Gallows Trees and Ragged Zombies have left the fields, and fewer
   Headless Knights walk them. The fields' monsters also drop Black Crepe and River Mist, which Arrow Crafting turns into
-  30 Arrows of Shadow and 25 Immaterial Arrows. Two rare monsters respawn slowly: the Barghest every 20 to 30 minutes
-  and the Will-o'-the-Mire every 30 to 50. The Barghest strikes with shadow, curses and calls River Wraiths at half
+  30 Arrows of Shadow and 25 Immaterial Arrows. Two rare monsters respawn slowly: the Barghest every 10 minutes
+  and the Will-o'-the-Mire every 15. The Barghest strikes with shadow, curses and calls River Wraiths at half
   HP, and the Will-o'-the-Mire blinds, strikes with water and calls Mire Pilgrims at half HP. Each has a card of its
   own. Seven uniques drop only there: the Widow's Mourning Veil from the Weeping Widows, the Riverbed Pendant from the
   River Wraiths, the Willow-Bark Mail from the Grief Willows, the Pilgrim's Morning Star from the Mire Pilgrims, the
@@ -1064,8 +1066,8 @@ to the next, so a new player always knows where to go and never has to look up a
   cards. The Drowned Dead, Shore Ghoul and Wailing Wife cards make the Shore set. The Zombie Slaughters, Ragged Zombies
   and Banshees have left the shore; they still walk the rifts, so their cards keep a source.
   The shore's monsters also drop Sea Glass and Grave Rime, which Arrow Crafting turns into 30 Crystal Arrows and 25
-  Frozen Arrows. Two rare monsters respawn slowly: the Inkmaw every 20 to 30 minutes and the Drowned Bosun every 30 to
-  50. The Inkmaw blinds, poisons and calls Shellback Crawlers at half HP, and the Drowned Bosun strikes with water,
+  Frozen Arrows. Two rare monsters respawn slowly: the Inkmaw every 10 minutes and the Drowned Bosun every 15. The
+  Inkmaw blinds, poisons and calls Shellback Crawlers at half HP, and the Drowned Bosun strikes with water,
   stuns and calls Drowned Dead at half HP. Each has a card of its own. Seven uniques drop only there: the Drowned
   Man's Boots from the Drowned Dead, Ghoul's Talons from the Shore Ghouls, the Keening Rod from the Wailing Wives, the
   Crawler's Carapace from the Shellback Crawlers, the Salt-Crusted Cloak from the Salt Wights, the Inkwake Bow from the
@@ -1081,7 +1083,7 @@ to the next, so a new player always knows where to go and never has to look up a
   left the Cathedral, and the Ash Necromancers now raise Flagellants instead of Zombie Slaughters.
   The Cathedral's monsters also drop Votive Ash, Scourge Barbs and Bell Bronze, which Arrow Crafting turns into 15 Holy
   Arrows, 30 Sharp Arrows and 25 Stun Arrows. Two rare monsters respawn slowly: the Pyre Abbot on the first floor every
-  20 to 30 minutes and the Bellwarden on the second every 30 to 50. The Pyre Abbot strikes with fire, casts Fire Ball
+  10 minutes and the Bellwarden on the second every 15. The Pyre Abbot strikes with fire, casts Fire Ball
   and calls Charred Monks at half HP, and the Bellwarden stuns, strikes with shadow and calls Soot Gargoyles at half HP.
   Each has a card of its own. Seven uniques drop only there: the Cinderfist Wraps from the Charred Monks, the Ashen
   Psalter from the Cinder Nuns, the Penitent's Hair Shirt from the Flagellants, the Sootwing Cloak from the Soot
@@ -1097,8 +1099,8 @@ to the next, so a new player always knows where to go and never has to look up a
   the Damned set. The Incubi, Succubi, Abysmal Knights and Bloody Knights have left the city; they still walk the rifts,
   so their cards keep a source. The city's monsters also drop Sellsword Rivets, Hexed Soulstones and Hellfire Fangs,
   which Arrow Crafting turns into 12 Oridecon Arrows, 30 Cursed Arrows and 20 Rusty Arrows. A rare monster on each floor
-  respawns slowly: the Iron Turnkey on the first and the Painted Duchess on the second every 20 to 30 minutes, and the
-  Pyre Executioner on the third every 30 to 50. The Iron Turnkey stuns, provokes and calls Gate Hounds at half HP; the
+  respawns slowly: the Iron Turnkey on the first and the Painted Duchess on the second every 10 minutes, and the
+  Pyre Executioner on the third every 15. The Iron Turnkey stuns, provokes and calls Gate Hounds at half HP; the
   Painted Duchess curses, makes her targets see things and calls Hell's Jesters at half HP; and the Pyre Executioner
   strikes with fire, lands critical slashes and calls Ash Duelists at half HP. Each has a card of its own. Seven uniques
   drop only there: the Sellsword's Greatblade from the Damned Sellswords, the Gatechain Collar from the Gate Hounds, the
@@ -1114,8 +1116,8 @@ to the next, so a new player always knows where to go and never has to look up a
   their card and strike with fire too. The Lava Golems and Nightmare Terrors have left the Deep; they still walk the
   rifts, so their cards keep a source. The Deep's monsters also drop Molten Nails, Slag Ingots and Magma Sparks,
   which Arrow Crafting turns into 40 Fire Arrows, 30 Steel Arrows and 30 Stun Arrows. A rare monster on each floor
-  respawns slowly: the Slagforged Colossus on the first every 20 to 30 minutes and the Magma Matriarch on the second
-  every 30 to 50. The Slagforged Colossus strikes with fire, stuns and calls Forge Bulls at half HP; the Magma Matriarch
+  respawns slowly: the Slagforged Colossus on the first every 10 minutes and the Magma Matriarch on the second
+  every 15. The Slagforged Colossus strikes with fire, stuns and calls Forge Bulls at half HP; the Magma Matriarch
   strikes with fire, casts Fire Ball and calls Magma Sprites at half HP. Each has a card of its own. Six uniques drop
   only there: the Hellfire Horseshoes from the Hellfire Mules, the Bullhorn Lance from the Forge Bulls, the Slagplate
   Hauberk from the Slag Constructs, the Magmaheart Wand from the Magma Sprites, the Slagforged Bulwark from the
@@ -1127,7 +1129,7 @@ to the next, so a new player always knows where to go and never has to look up a
   Knights have left the Throne; they still walk the rifts, so their cards keep a source. A few Bloody Knights stay,
   since elsewhere they spawn only rarely. The Throne's monsters also drop Widow's Lace, Pale Crests and Grief Motes,
   which Arrow Crafting turns into 35 Arrows of Shadow, 30 Silver Arrows and 30 Immaterial Arrows. A rare monster, the
-  Pale Chamberlain, respawns slowly, every 30 to 50 minutes. It strikes with shadow, drains blood, calls Grief Shades at
+  Pale Chamberlain, respawns slowly, every 15 minutes. It strikes with shadow, drains blood, calls Grief Shades at
   half HP and has a card of its own. Four uniques drop only there: the Matron's Jet Brooch from the Wailing Matrons, the
   Throne Guard's Saber from the Throne Guards, the Griefwoven Mantle from the Grief Shades and the Chamberlain's Katar
   from the Pale Chamberlain.
@@ -1158,7 +1160,7 @@ to the next, so a new player always knows where to go and never has to look up a
   Gale Spirit cards make the Windscar set. The Harpy, Goat and Breeze cards these monsters dropped before still drop
   in the rifts. The Ridge's own monsters also drop Stormquills, Cliffstone Chips and Stormglass Lenses, which Arrow
   Crafting turns into 25 Arrows of Wind, 35 Stone Arrows and 15 Oridecon Arrows. A rare monster on each map respawns
-  slowly: the Thunderhead Owl on the Heights every 20 to 30 minutes and the Squall Strider on the Ridge every 30 to 50.
+  slowly: the Thunderhead Owl on the Heights every 10 minutes and the Squall Strider on the Ridge every 15.
   The Thunderhead Owl strikes with wind, casts Thunderstorm and calls Storm Harpies at half HP; the Squall Strider
   strikes with wind, stuns and calls Cliffhoofs at half HP. Each has a card of its own. Six uniques drop only there: the
   Harpy-Feather Hood from the Storm Harpies, the Ramhorn Knuckles from the Thundergoats, the Cliffhoof Sandals from the
@@ -1173,7 +1175,7 @@ to the next, so a new player always knows where to go and never has to look up a
   Snowier, Gazeti and Ice Titan cards these monsters dropped before still drop in the rifts. Rimeholt's own monsters
   also drop Rime Splinters, Winter Tears and Tusk Slivers, which Arrow Crafting turns into 35 Crystal Arrows, 30
   Frozen Arrows and 35 Sharp Arrows. A rare monster on each floor respawns slowly: the Frostvein Mineral on the first
-  every 20 to 30 minutes, and the Rimemane Prowler on the second and the Fimbul Shade on the third every 30 to 50. All
+  every 10 minutes, and the Rimemane Prowler on the second and the Fimbul Shade on the third every 15. All
   three strike with water. The Frostvein Mineral casts Frost Diver and calls Rime Shards at half HP; the Rimemane
   Prowler makes its target bleed and calls Rime Mammoths at half HP; and the Fimbul Shade casts Storm Gust and calls
   Rime Giants at half HP. Each has a card of its own. Eight uniques drop only there: the Troll-Knuckle Chain from the
@@ -1188,8 +1190,8 @@ to the next, so a new player always knows where to go and never has to look up a
   Roost Wyrmling cards make the Roostbound set. The Ferus and Acidus cards these monsters dropped before still drop in
   the rifts. The Roost's own monsters also drop Hatchling Teeth, Goldscale Pearls and Tyrant Scales, which Arrow
   Crafting turns into 35 Steel Arrows, 20 Holy Arrows and 20 Oridecon Arrows. A rare monster on each floor respawns
-  slowly: the Greenscale Broodmother on the first every 20 to 30 minutes and the Thrice-Crowned Wyrm on the second every
-  30 to 50. The Greenscale Broodmother strikes with earth, breathes acid and calls Roost Wyrmlings at half HP; the
+  slowly: the Greenscale Broodmother on the first every 10 minutes and the Thrice-Crowned Wyrm on the second every
+  15. The Greenscale Broodmother strikes with earth, breathes acid and calls Roost Wyrmlings at half HP; the
   Thrice-Crowned Wyrm breathes fire, ice and lightning, one from each head, and calls Goldscale Drakes at half HP. Each
   has a card of its own. Six uniques drop only there: the Drakeflame Greatsword from the Roost Drakes, the Venomscale
   Bow from the Venom Wyrms, the Hatchling-Tooth Dirk from the Roost Wyrmlings, the Goldscale Buckler from the Goldscale
@@ -1207,8 +1209,8 @@ to the next, so a new player always knows where to go and never has to look up a
   the rifts. The Temple's own monsters also drop Runeblade Shards, Herald's Plumes and Greedwolf Fangs, which Arrow
   Crafting turns into 25 Silence Arrows, 25 Flash Arrows and 35 Cursed Arrows. Thralls also drop Immortal Hearts, for
   the Acid Bottles of high-level Alchemists, who no longer have to go back to Act 2's crypt for them. A rare monster on
-  each floor respawns slowly: the Valhall Warden on the first every 20 to 30 minutes, and the Fallen Valkyrie on the
-  second and the Hlidskjalf Watcher on the third every 30 to 50. The Valhall Warden strikes with holy power, heals
+  each floor respawns slowly: the Valhall Warden on the first every 10 minutes, and the Fallen Valkyrie on the
+  second and the Hlidskjalf Watcher on the third every 15. The Valhall Warden strikes with holy power, heals
   itself and calls Shieldmaidens at half HP; the Fallen Valkyrie strikes with darkness, lands critical slashes and calls
   Runeblades at half HP; and the Hlidskjalf Watcher strikes with wind, casts Jupitel Thunder and calls Temple Heralds at
   half HP. Each has a card of its own. Eight uniques drop only there: the Thrall's Iron Collar from the Einherjar
@@ -1226,7 +1228,7 @@ to the next, so a new player always knows where to go and never has to look up a
   Forgeborn set. The Einherjar also drop Forge Heartcoals, Venom Pouches and Fallen Memories, which Arrow Crafting turns
   into 45 Fire Arrows, 20 Poison Arrows and 35 Immaterial Arrows. Einherjar Knights guard the Hall of the Slain too, and
   Valkyrie Queen's Brand, a unique, now raises up to three of them, since they attack less often. A rare monster, the
-  Einherjar Warlord, respawns slowly, every 20 to 30 minutes. It strikes with fire, stuns and calls Einherjar Knights at
+  Einherjar Warlord, respawns slowly, every 10 minutes. It strikes with fire, stuns and calls Einherjar Knights at
   half HP, and has a card of its own. Five uniques drop only there: the Einherjar Shadowfang from the Assassins, the
   Heartcoal Maul from the Smiths, the Einherjar Arbalest from the Archers, the Priestess's Vigil Robe from the
   Priestesses and the Warlord's Claymore from the Einherjar Warlord.

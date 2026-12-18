@@ -53,6 +53,112 @@ OnInit:
 	setarray .Cost31501, 60404, 10;	// Ashwing
 	setarray .Cost31502, 60405, 20;	// Kindled Queen
 	setarray .Cost31503, 60178, 25;	// Heartfire
+	// a2_fild01: Whirlwind Grit, Sunscale Plate, Glass Barb
+	setarray .Cost31181, 60077, 10;	// Old Sunback
+	setarray .Cost31182, 60075, 15;	// Gilded Scarab
+	setarray .Cost31183, 60076, 20;	// Dune Wyrm
+	// a2_crypt: Embalming Resin, Binding Cord, Sunstone Chip
+	setarray .Cost31188, 60079, 10;	// Jackal Lord
+	setarray .Cost31189, 60080, 15;	// Tomb Guardian
+	setarray .Cost31003, 60078, 5;	// Embalmer
+	// a2_fild02: Chitin Edge, Canyon Spine, Brute Horn
+	setarray .Cost31198, 60082, 10;	// Scythe Matriarch
+	setarray .Cost31199, 60081, 15;	// Chirring Elder
+	setarray .Cost31200, 60083, 20;	// Canyon Chimera
+	// a2_hive01: Hive Wax
+	setarray .Cost31208, 60085, 10;	// Crimson Moth
+	// a2_hive02: Glow Ichor, Iron Stinger
+	setarray .Cost31209, 60084, 15;	// Broodmaw
+	setarray .Cost31004, 60086, 5;	// Hive Mother
+	// a2_fild03: Viper Fang, Drakescale Flake, Gale Wisp
+	setarray .Cost31218, 60087, 10;	// Old Galefang
+	setarray .Cost31219, 60088, 15;	// Tempest Drake
+	setarray .Cost31220, 60089, 20;	// Gale Serpent
+	// a2_fild04: Mire Venom, Brine Pearl, Mirage Frost
+	setarray .Cost31229, 60090, 10;	// Grand Toad
+	setarray .Cost31230, 60091, 15;	// Oasis Leviathan
+	setarray .Cost31005, 60092, 15;	// Old Sawtooth
+	// a2_fild05: Grave Linen, Puppet String, Obelisk Shard
+	setarray .Cost31239, 60093, 10;	// Tomb Champion
+	setarray .Cost31240, 60094, 15;	// Tomb Hierophant
+	setarray .Cost31241, 60095, 20;	// Pharaoh's Shade
+	// a2_dun02: Ashen Scale
+	setarray .Cost31250, 60097, 10;	// Molten Salamander
+	// a2_dun03: Ashen Scale
+	setarray .Cost31251, 60097, 15;	// Ember Wyrm
+	// a2_dun04: Gilt Rivet
+	setarray .Cost31006, 60100, 10;	// Sun King
+	// a3_root01: Borer Grit
+	setarray .Cost31270, 60105, 10;	// Elder Rootworm
+	// a3_root02: Rotsilk, Deep Ore
+	setarray .Cost31271, 60106, 15;	// Grave Collector
+	setarray .Cost31018, 60107, 5;	// Rotheart
+	// a3_fild02: Smoldering Fur
+	setarray .Cost31019, 60109, 15;	// Chief Ironhide
+	// a3_cove: Pike Fang
+	setarray .Cost31020, 60124, 5;	// Captain Saltbones
+	// a3_dun01: Dirge Candle
+	setarray .Cost31334, 60131, 10;	// Belfry Gremlin
+	// a3_dun02: Font Bile
+	setarray .Cost31335, 60130, 15;	// Font Devourer
+	// a3_dun03: Tortoise Scute
+	setarray .Cost31021, 60132, 10;	// Drowned Tyrant
+	// a4_fild01: Cleaver Shard, Hallowed Earth, Lantern Wick
+	setarray .Cost31030, 60136, 15;	// Headless Rider
+	setarray .Cost31399, 60134, 10;	// Gallows Shroud
+	setarray .Cost31400, 60135, 15;	// Barrow King
+	// a4_fild02: Black Crepe, River Mist
+	setarray .Cost31401, 60146, 10;	// Barghest
+	setarray .Cost31402, 60147, 15;	// Will-o'-the-Mire
+	// a4_shore: Sea Glass, Grave Rime
+	setarray .Cost31403, 60152, 10;	// Inkmaw
+	setarray .Cost31404, 60153, 15;	// Drowned Bosun
+	// a4_abbey02: Bell Bronze, Scourge Barb
+	setarray .Cost31031, 60156, 5;	// Ash Bishop
+	setarray .Cost31406, 60155, 15;	// Bellwarden
+	// a4_abbey01: Votive Ash
+	setarray .Cost31405, 60154, 10;	// Pyre Abbot
+	// a4_dun01: Hellfire Fang
+	setarray .Cost31407, 60159, 10;	// Iron Turnkey
+	// a4_dun02: Hexed Soulstone
+	setarray .Cost31408, 60158, 10;	// Painted Duchess
+	// a4_dun03: Hellfire Fang
+	setarray .Cost31409, 60159, 15;	// Pyre Executioner
+	// a4_fire01: Molten Nail
+	setarray .Cost31410, 60160, 10;	// Slagforged Colossus
+	// a4_fire02: Slag Ingot, Magma Spark
+	setarray .Cost31411, 60161, 15;	// Magma Matriarch
+	setarray .Cost31032, 60162, 5;	// Emberlord
+	// a4_dun04: Widow's Lace, Grief Mote
+	setarray .Cost31412, 60163, 15;	// Pale Chamberlain
+	setarray .Cost31033, 60165, 10;	// Pale King
+	// a5_fild01 has no material of its own: Harpy Feather
+	setarray .Cost31413, 7115, 10;	// Thunderhead Owl
+	// a5_fild02: Stormquill, Cliffstone Chip
+	setarray .Cost31414, 60166, 15;	// Squall Strider
+	setarray .Cost31052, 60167, 15;	// Stormwing
+	// a5_wyrm01: Hatchling Tooth
+	setarray .Cost31418, 60172, 10;	// Greenscale Broodmother
+	// a5_wyrm02: Goldscale Pearl, Hatchling Tooth
+	setarray .Cost31419, 60173, 15;	// Thrice-Crowned Wyrm
+	setarray .Cost31054, 60172, 5;	// Elder Wyrm
+	// a5_ice01: Winter Tear
+	setarray .Cost31415, 60170, 10;	// Frostvein Mineral
+	// a5_ice02: Tusk Sliver
+	setarray .Cost31416, 60171, 15;	// Rimemane Prowler
+	// a5_ice03: Tusk Sliver
+	setarray .Cost31417, 60171, 15;	// Fimbul Shade
+	setarray .Cost31053, 60171, 5;	// Rimefang
+	// a5_tem01: Runeblade Shard
+	setarray .Cost31420, 60175, 10;	// Valhall Warden
+	// a5_tem02: Herald's Plume
+	setarray .Cost31421, 60176, 15;	// Fallen Valkyrie
+	// a5_tem03: Herald's Plume
+	setarray .Cost31422, 60176, 15;	// Hlidskjalf Watcher
+	// a5_forge: Forge Heartcoal
+	setarray .Cost31423, 60178, 10;	// Einherjar Warlord
+	// a5_dun04: Forge Heartcoal
+	setarray .Cost31055, 60178, 10;	// Valkyrie Queen
 	// Christmas (christmas.txt): Frost Gel, Yeti Fur, Gingerbread Crumb, Clockwork Cog
 	setarray .Cost31166, 60057, 5;	// Wicked Snowman
 	setarray .Cost31064, 60060, 10;	// Blizzard Knight
