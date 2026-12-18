@@ -23766,7 +23766,9 @@ Body:
     AttackMotion: 54
     ClientAttackMotion: 360
     DamageMotion: 384
-    Ai: 07
+    Ai: 13
+    Modes:
+      Looter: true
     Drops:
       - Item: Smoldering_Hide
         Rate: 3000
@@ -23846,7 +23848,7 @@ Body:
     AttackMotion: 672
     ClientAttackMotion: 576
     DamageMotion: 288
-    Ai: 01
+    Ai: 05
     Drops:
       - Item: Soulfire_Spore
         Rate: 3000
@@ -23926,7 +23928,9 @@ Body:
     AttackMotion: 288
     ClientAttackMotion: 720
     DamageMotion: 768
-    Ai: 07
+    Ai: 13
+    Modes:
+      Looter: true
     Drops:
       - Item: Blazeroot_Fiber
         Rate: 3000
@@ -24047,7 +24051,7 @@ Body:
     AttackMotion: 456
     ClientAttackMotion: 264
     DamageMotion: 336
-    Ai: 01
+    Ai: 05
     Drops:
       - Item: Smoldering_Hide
         Rate: 5000
@@ -24093,7 +24097,7 @@ Body:
     AttackMotion: 960
     ClientAttackMotion: 1728
     DamageMotion: 780
-    Ai: 03
+    Ai: 13
     Drops:
       - Item: Slag_Chitin
         Rate: 5000
@@ -24192,7 +24196,7 @@ Body:
     AttackMotion: 384
     ClientAttackMotion: 336
     DamageMotion: 288
-    Ai: 01
+    Ai: 05
     Drops:
       - Item: Soulfire_Spore
         Rate: 5000

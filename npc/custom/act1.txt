@@ -105,7 +105,7 @@ a1_ember02,379,201,0	warp	a1_ember02_ember01	2,6,a1_ember01,256,91
 
 // Forgefall Crater: a cleft in Emberfall Hollow's south-west roots, where the forge's heart came down. It opens for
 // characters who have followed the cooling slag to it (Where the Fire Fell, act1_side.txt, $@A1Unlock).
-a1_ember02,138,135,0	script	Root Cleft	4_CRACK,1,1,{
+a1_ember02,136,137,0	script	Root Cleft	WARPNPC,1,1,{
 OnTouch:
 	if (callfunc("F_ActLocked", 1, inarray($@A1Maps$, "a1_ember03"))) {
 		dispbottom "The roots are packed tight here, and heat pours up between them from somewhere far below.";
@@ -114,7 +114,7 @@ OnTouch:
 	warp "a1_ember03", 48, 40;
 	end;
 }
-a1_ember03,47,29,0	warp	a1_ember03_ember02	1,1,a1_ember02,134,136
+a1_ember03,47,29,0	warp	a1_ember03_ember02	1,1,a1_ember02,137,141
 
 //===== Spawns ===============================================
 
@@ -265,33 +265,33 @@ a1_dun04,0,0	monster	Lady's Sworn	31169,12
 a1_dun04,55,247,15,7	boss_monster	Moonlit Lady	31001,1,300000,150000
 
 // Emberfall Road (105-107): Greenwood Road's beasts, forged by the fallen fire, and the unfinished Einherjar who fell
-// with it (db/import/mob_db.yml). Ember Boars and Cinderwasps attack on sight and come to their own kind's aid;
-// Slagback Beetles turn on whoever comes close; Scorched Apes pick up loot, help their kind and throw Fire Bolts; and
-// the Unfinished Einherjar hunt anyone they see.
+// with it (db/import/mob_db.yml). Everything in Emberfall attacks on sight, and its maps are crowded. Ember Boars and
+// Cinderwasps come to their own kind's aid; Slagback Beetles turn on whoever comes close; Scorched Apes pick up loot,
+// help their kind and throw Fire Bolts; and the Unfinished Einherjar hunt anyone they see.
 // Two rare ones respawn slowly: the Molten Hare, which flees when struck, every 15 minutes, and the Slag Tusker,
 // which calls Ember Boars when hurt, every 10. The road's boss, the Ember Matron, spins webs and brings
 // Cinderwasps, every 22 to 30 minutes.
-a1_ember01,0,0	monster	Ember Boar	31487,30
-a1_ember01,0,0	monster	Slagback Beetle	31488,20
-a1_ember01,0,0	monster	Cinderwasp	31489,25
-a1_ember01,0,0	monster	Scorched Ape	31490,20
-a1_ember01,0,0	monster	Unfinished Einherjar	31491,15
+a1_ember01,0,0	monster	Ember Boar	31487,45
+a1_ember01,0,0	monster	Slagback Beetle	31488,30
+a1_ember01,0,0	monster	Cinderwasp	31489,38
+a1_ember01,0,0	monster	Scorched Ape	31490,30
+a1_ember01,0,0	monster	Unfinished Einherjar	31491,23
 a1_ember01,0,0	boss_monster	Molten Hare	31497,1,900000
 a1_ember01,0,0	boss_monster	Slag Tusker	31498,1,600000
 a1_ember01,0,0	boss_monster	Ember Matron	31499,1,1350000,450000
 
 // Emberfall Hollow (106-109): Spore Hollow's growths and swarms, kindled by soul-fire, and the Einherjar archers.
-// Soulcaps put their prey to sleep; Kindleflies attack on sight, blind and help their kind; Coal Roaches pick up loot
-// and help their kind; Blazeroots stay rooted, casting Fire Ball and silencing whoever comes close; and the
-// Unfinished Archers shoot from range.
+// Soulcaps put their prey to sleep; Kindleflies blind and help their kind; Coal Roaches pick up loot and help their
+// kind; Blazeroots stay rooted, casting Fire Ball and silencing whoever comes close; and the Unfinished Archers shoot
+// from range.
 // Two rare ones respawn slowly: the Cinderdrop, which flees when badly hurt, every 15 minutes, and the Ashwing,
 // which drains blood and brings Coal Roaches, every 10. The hollow's boss, the Kindled Queen, puts her prey to
 // sleep and brings Kindleflies, every 22 to 30 minutes.
-a1_ember02,0,0	monster	Soulcap	31492,30
-a1_ember02,0,0	monster	Kindlefly	31493,25
-a1_ember02,0,0	monster	Coal Roach	31494,20
-a1_ember02,0,0	monster	Blazeroot	31495,12
-a1_ember02,0,0	monster	Unfinished Archer	31496,15
+a1_ember02,0,0	monster	Soulcap	31492,45
+a1_ember02,0,0	monster	Kindlefly	31493,38
+a1_ember02,0,0	monster	Coal Roach	31494,30
+a1_ember02,0,0	monster	Blazeroot	31495,18
+a1_ember02,0,0	monster	Unfinished Archer	31496,23
 a1_ember02,0,0	boss_monster	Cinderdrop	31500,1,900000
 a1_ember02,0,0	boss_monster	Ashwing	31501,1,600000
 a1_ember02,0,0	boss_monster	Kindled Queen	31502,1,1350000,450000
@@ -299,10 +299,10 @@ a1_ember02,0,0	boss_monster	Kindled Queen	31502,1,1350000,450000
 // Forgefall Crater (107-109): the Einherjar who fell with the forge guard what's left of it, with the hollow's
 // Blazeroots and the road's Cinderwasps. In the deepest chamber, the Heartfire, the forge's living fire, casts Meteor
 // Storm and calls Unfinished Einherjar when hurt, every 30 to 45 minutes.
-a1_ember03,0,0	monster	Unfinished Einherjar	31491,25
-a1_ember03,0,0	monster	Unfinished Archer	31496,20
-a1_ember03,0,0	monster	Cinderwasp	31489,20
-a1_ember03,0,0	monster	Blazeroot	31495,10
+a1_ember03,0,0	monster	Unfinished Einherjar	31491,38
+a1_ember03,0,0	monster	Unfinished Archer	31496,30
+a1_ember03,0,0	monster	Cinderwasp	31489,30
+a1_ember03,0,0	monster	Blazeroot	31495,15
 a1_ember03,212,30,6,6	boss_monster	Heartfire	31503,1,1800000,900000
 
 //===== Areas ================================================

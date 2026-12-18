@@ -84,6 +84,7 @@ Thumbs.db
 !/db/import/create_arrow_db.yml
 !/db/import/mercenary_db.yml
 !/db/import/achievement_db.yml
+!/db/import/level_penalty.yml
 
 # /conf/
 /conf/import/*
