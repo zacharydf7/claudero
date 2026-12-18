@@ -976,5 +976,15 @@ OnInit:
 	.Text$[978] = "Howling of Chulho fixed cast time -%d%%";
 	.Text$[979] = "Howling of Chulho cooldown -%d%%";
 	.Text$[980] = "Howling of Chulho SP cost -%d%%";
+	.Text$[981] = "POW +%d";
+	.Text$[982] = "STA +%d";
+	.Text$[983] = "WIS +%d";
+	.Text$[984] = "SPL +%d";
+	.Text$[985] = "CON +%d";
+	.Text$[986] = "CRT +%d";
+	.Text$[987] = "P.ATK +%d";
+	.Text$[988] = "S.MATK +%d";
+	.Text$[989] = "RES +%d";
+	.Text$[990] = "MRES +%d";
 	end;
 }

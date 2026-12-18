@@ -3946,5 +3946,45 @@ Body:
     Option: VAR_SKILL_SP_SH_HOWLING_OF_CHUL_HO
     Script: |
       bonus2 bSkillUseSPrate,"SH_HOWLING_OF_CHUL_HO",getrandomoptinfo(ROA_VALUE);
+  - Id: 981
+    Option: VAR_TRAIT_POW
+    Script: |
+      bonus bPow,getrandomoptinfo(ROA_VALUE);
+  - Id: 982
+    Option: VAR_TRAIT_STA
+    Script: |
+      bonus bSta,getrandomoptinfo(ROA_VALUE);
+  - Id: 983
+    Option: VAR_TRAIT_WIS
+    Script: |
+      bonus bWis,getrandomoptinfo(ROA_VALUE);
+  - Id: 984
+    Option: VAR_TRAIT_SPL
+    Script: |
+      bonus bSpl,getrandomoptinfo(ROA_VALUE);
+  - Id: 985
+    Option: VAR_TRAIT_CON
+    Script: |
+      bonus bCon,getrandomoptinfo(ROA_VALUE);
+  - Id: 986
+    Option: VAR_TRAIT_CRT
+    Script: |
+      bonus bCrt,getrandomoptinfo(ROA_VALUE);
+  - Id: 987
+    Option: VAR_TRAIT_PATK
+    Script: |
+      bonus bPAtk,getrandomoptinfo(ROA_VALUE);
+  - Id: 988
+    Option: VAR_TRAIT_SMATK
+    Script: |
+      bonus bSMatk,getrandomoptinfo(ROA_VALUE);
+  - Id: 989
+    Option: VAR_TRAIT_RES
+    Script: |
+      bonus bRes,getrandomoptinfo(ROA_VALUE);
+  - Id: 990
+    Option: VAR_TRAIT_MRES
+    Script: |
+      bonus bMRes,getrandomoptinfo(ROA_VALUE);
 
   # End of the generated skill bonuses

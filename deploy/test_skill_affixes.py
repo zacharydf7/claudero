@@ -48,24 +48,30 @@ class SkillAffixTests(unittest.TestCase):
         ids = [int(option) for option, _, _ in held]
         self.assertEqual(len(ids), len(set(ids)))
         self.assertGreater(min(ids), skill_affixes.OFFICIAL_LAST)
-        options = dict(re.findall(r'- Id: (\d+)\n    Option: (VAR_SKILL_\w+)',
+        options = dict(re.findall(r'- Id: (\d+)\n    Option: (VAR_(?:SKILL|TRAIT)_\w+)',
                                   skill_affixes.OPTION_DB.read_text(encoding='utf-8')))
-        enum = dict(re.findall(r'(VAR_SKILL_\w+) = \{ (\d+), 0 \}', skill_affixes.ENUM.read_text(encoding='utf-8')))
-        names = set(re.findall(r'EnumVAR\.(VAR_SKILL_\w+)\[1\]', skill_affixes.NAME_TABLE.read_text(encoding='utf-8')))
-        ledger = {str(option): 'VAR_SKILL_%s_%s' % (kind.upper(), skill) for option, skill, kind in held}
+        enum = dict(re.findall(r'(VAR_(?:SKILL|TRAIT)_\w+) = \{ (\d+), 0 \}',
+                               skill_affixes.ENUM.read_text(encoding='utf-8')))
+        names = set(re.findall(r'EnumVAR\.(VAR_(?:SKILL|TRAIT)_\w+)\[1\]',
+                               skill_affixes.NAME_TABLE.read_text(encoding='utf-8')))
+        ledger = {str(option): 'VAR_TRAIT_%s' % kind.upper() if skill == 'TRAIT' else
+                  'VAR_SKILL_%s_%s' % (kind.upper(), skill) for option, skill, kind in held}
         for option, name in options.items():
             self.assertEqual(ledger[option], name)
             self.assertEqual(enum[name], option)
             self.assertIn(name, names)
-        # Every rolled option appears in an S_ClassSkill call, so it rolls only for its class line.
-        calls = {n for found in re.findall(r'callsub S_ClassSkill, \w+, ([\d, ]+);',
-                                           skill_affixes.BONUSES.read_text(encoding='utf-8'))
+        # Every rolled option appears in an S_ClassSkill call, so it rolls only for its class line, or in the S_Trait
+        # call, so it rolls only for fourth classes.
+        bonuses = skill_affixes.BONUSES.read_text(encoding='utf-8')
+        calls = {n for found in re.findall(r'callsub S_ClassSkill, \w+, ([\d, ]+);', bonuses)
                  for n in found.split(', ') if n != '0'}
-        self.assertEqual(calls, set(options))
+        traits = set(re.search(r'callsub S_Trait, "([\d ]+)";', bonuses)[1].split())
+        self.assertEqual(calls | traits, set(options))
+        self.assertEqual(traits, {option for option, name in options.items() if name.startswith('VAR_TRAIT_')})
 
     def test_enum_should_keep_every_official_id_when_called(self):
         enum = re.findall(r'\n\t(\w+) = \{ (\d+), (-?\d+) \},', skill_affixes.ENUM.read_text(encoding='utf-8'))
-        official = [int(number) for name, number, _ in enum if not name.startswith('VAR_SKILL_')]
+        official = [int(number) for name, number, _ in enum if not name.startswith(('VAR_SKILL_', 'VAR_TRAIT_'))]
         self.assertEqual(official, list(range(1, skill_affixes.OFFICIAL_LAST)))
         last = re.search(r'EnumVAR_LAST = \{ (\d+), 0 \}', skill_affixes.ENUM.read_text(encoding='utf-8'))
         self.assertEqual(int(last[1]), max(int(number) for _, number, _ in enum) + 1)

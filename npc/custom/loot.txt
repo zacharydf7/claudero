@@ -352,6 +352,9 @@ S_Roll:
 		makeitem 60186 + getmonsterinfo(.@mob, MOB_RACE), 1, "this", .@x, .@y, true, .@owner, .@chance;
 	if (rand(10000) < .@chance * .@shardboost / 100 * .@rare / 100)
 		makeitem 60196 + getmonsterinfo(.@mob, MOB_ELEMENT), 1, "this", .@x, .@y, true, .@owner, .@chance;
+	// Skill Catalysts (#183): Force or Flow, only from elites, mini-bosses and MVPs, as often as their race's catalyst.
+	if ((.@elite == 1 || .@boss || .@mvp) && rand(10000) < .@chance * .@shardboost / 100 * .@rare / 100)
+		makeitem 60406 + rand(2), 1, "this", .@x, .@y, true, .@owner, .@chance;
 
 	// Gear: one piece at most, plus one from an elite for the Prospector's Hood, one from a Possessed elite whose
 	// spirits all died first (mob.cpp), and 5% of the time one with at least one bonus for the Appraiser's Monocle.

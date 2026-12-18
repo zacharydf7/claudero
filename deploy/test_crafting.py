@@ -40,6 +40,17 @@ class CraftingTests(unittest.TestCase):
         self.assertEqual(self.DATA['tradeMost'], 30000)
         self.assertEqual(self.DATA['lockPrices'], [5000, 20000, 60000, 150000, 300000, 500000])
 
+    def test_render_should_split_skill_options_between_skill_catalysts_when_given_the_crafting_scripts(self):
+        families = {family['name']: family for family in self.DATA['families']}
+        force, flow = self.DATA['catalysts'][-2:]
+        self.assertEqual((force[0], flow[0]), (60406, 60407))
+        # Sonic Wave's damage (258) is Force's, its after-cast delay (259) Flow's; skill power is Force's too.
+        self.assertIn(258, force[1])
+        self.assertIn(259, flow[1])
+        self.assertNotIn(259, force[1])
+        self.assertTrue(set(families['Skill power']['options']) <= set(force[1]))
+        self.assertEqual(families['Fourth-class traits (+n)']['options'], list(range(981, 991)))
+
     def test_render_should_read_the_card_removers_fees_when_given_pull_cards_txt(self):
         pull = self.DATA['pull']
         self.assertEqual([pull[k] for k in ('extractRate', 'safeFactor', 'crumble', 'break')], [5, 4, 15, 10])

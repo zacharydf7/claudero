@@ -984,6 +984,16 @@ NameTable_VAR = {
 	[EnumVAR.VAR_SKILL_FIXED_SH_HOWLING_OF_CHUL_HO[1]] = "Howling of Chulho fixed cast time -%d%%",
 	[EnumVAR.VAR_SKILL_COOLDOWN_SH_HOWLING_OF_CHUL_HO[1]] = "Howling of Chulho cooldown -%d%%",
 	[EnumVAR.VAR_SKILL_SP_SH_HOWLING_OF_CHUL_HO[1]] = "Howling of Chulho SP cost -%d%%",
+	[EnumVAR.VAR_TRAIT_POW[1]] = "POW +%d",
+	[EnumVAR.VAR_TRAIT_STA[1]] = "STA +%d",
+	[EnumVAR.VAR_TRAIT_WIS[1]] = "WIS +%d",
+	[EnumVAR.VAR_TRAIT_SPL[1]] = "SPL +%d",
+	[EnumVAR.VAR_TRAIT_CON[1]] = "CON +%d",
+	[EnumVAR.VAR_TRAIT_CRT[1]] = "CRT +%d",
+	[EnumVAR.VAR_TRAIT_PATK[1]] = "P.ATK +%d",
+	[EnumVAR.VAR_TRAIT_SMATK[1]] = "S.MATK +%d",
+	[EnumVAR.VAR_TRAIT_RES[1]] = "RES +%d",
+	[EnumVAR.VAR_TRAIT_MRES[1]] = "MRES +%d",
 
 	-- End of the generated skill bonuses
 	[EnumVAR.EnumVAR_LAST[1]] = "END"

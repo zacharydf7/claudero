@@ -152,6 +152,9 @@ function bonusesCard(data: CraftingData, db: Database, pick: CraftingPick, charI
   const group = pick.catalyst === "offering" ? data.offering.options
     : data.catalysts.find(([id]) => id === pick.catalyst)?.[1] ?? [];
   const { families, options } = poolShares(data, pick.pool, group);
+  // A Skill Catalyst's group (#183) rolls only the character's class line's options, so which of them it rolls, and
+  // how likely each is, depend on the class: the tables leave its odds out.
+  const classed = group.length > 0 && group.every((id) => data.families.some((f) => f.skill && f.options.includes(id)));
   const catalyst = pick.catalyst === null ? null : pick.catalyst === "offering" ? "the offering"
     : `the ${db.item.get(pick.catalyst)?.name ?? "catalyst"}`;
   const option = (value: string | number, label: string, selected: boolean) =>
@@ -176,7 +179,11 @@ function bonusesCard(data: CraftingData, db: Database, pick: CraftingPick, charI
       </select></div>
       <div><button type="submit">Show</button></div>
     </form>
-    ${catalyst === null ? "" : options.length
+    ${catalyst === null ? "" : options.length && classed
+      ? html`<p>With ${catalyst}, one new bonus in three is a bonus to one of your class line's skills, and the catalyst
+          is used up whatever the bonus turns out to be. Which bonuses it can roll depends on your class, so the table
+          leaves out the catalyst's odds.</p>`
+      : options.length
       ? html`<p>With ${catalyst}, one new bonus in three comes from its group, and it's used up whatever the bonus turns
           out to be.${pick.catalyst === "offering"
             ? ` At tier ${pick.tier} the offering costs ${count(data.offering.prices[pick.tier - 1])} zeny.` : ""}</p>
@@ -186,12 +193,12 @@ function bonusesCard(data: CraftingData, db: Database, pick: CraftingPick, charI
             <td>${optionText(db, entry.option, rangeText(craftedRange(entry.family, pick.tier)))}</td>
             <td>${percent(entry.share)}</td>${changed(entry.share, entry.withCatalyst)}</tr>`)}</tbody></table>`
       : html`<p class="error">This gear rolls none of ${catalyst}'s bonuses, so the Artisan won't offer it.</p>`}
-    <table class="data"><thead><tr><th>Bonus</th><th>Chance</th>${options.length
+    <table class="data"><thead><tr><th>Bonus</th><th>Chance</th>${options.length && !classed
         ? html`<th>With ${catalyst}</th>` : ""}<th>Drop range</th><th>From shards</th></tr></thead>
       <tbody>${families.map(({ family, share, withCatalyst }) => html`<tr>
         <td>${family.name}${family.skill ? html` <span class="muted">(your class line's skills only)</span>`
           : family.exclusive ? html` <span class="muted">(one per item)</span>` : ""}</td>
-        <td>${percent(share)}</td>${options.length ? changed(share, withCatalyst) : ""}
+        <td>${percent(share)}</td>${options.length && !classed ? changed(share, withCatalyst) : ""}
         ${rangeCell(family, pick.tier, dropRange(family, pick.tier))}
         ${rangeCell(family, pick.tier, craftedRange(family, pick.tier))}
       </tr>`)}</tbody></table></section>`;

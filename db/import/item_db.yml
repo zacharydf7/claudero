@@ -1745,6 +1745,28 @@ Body:
       DropEffect: GREEN_PILLAR
     Trade:
       NoSell: true
+  # Skill Catalysts (#183): dropped by elites, mini-bosses and MVPs; the Artisan adds one to a shard for a bonus to one
+  # of the receiver's class line's skills (crafting.txt).
+  - Id: 60406
+    AegisName: Skill_Catalyst_Force
+    Name: Force Skill Catalyst
+    Type: Etc
+    Buy: 100
+    Weight: 1
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Trade:
+      NoSell: true
+  - Id: 60407
+    AegisName: Skill_Catalyst_Flow
+    Name: Flow Skill Catalyst
+    Type: Etc
+    Buy: 100
+    Weight: 1
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Trade:
+      NoSell: true
   # Salvaged from gear by the Salvager (npc/custom/crafting.txt) and traded back to it for shards. NPC shops don't
   # buy it.
   - Id: 60006

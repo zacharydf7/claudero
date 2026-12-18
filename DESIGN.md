@@ -192,8 +192,9 @@ random, so gear keeps improving between drops and there's a reason to keep every
   when hit on body armor and shields (AFFIXES.md). The Artisan makes them from shards and Shard Dust and sets one into
   an item's free bonus slot. More can follow, such as +1 to a skill's level or armor element.
 - Catalysts target a kind of bonus without guaranteeing it (#73): a race's or an element's catalyst, dropped by
-  monsters of that race or element, or a zeny offering for the find bonuses, gives the bonus a shard adds a one in three
-  chance of coming from its group (AFFIXES.md).
+  monsters of that race or element, a Skill Catalyst (#183) from elites, mini-bosses and MVPs for the receiver's class
+  line's skills, or a zeny offering for the find bonuses, gives the bonus a shard adds a one in three chance of coming
+  from its group (AFFIXES.md).
 - Each shard does one thing: give a Normal item a bonus, add a bonus, reroll one, reroll the values, and so on.
   Results are random, but for zeny the Artisan can lock one bonus so a Turmoil or Radiant Shard leaves it alone (not
   on uniques). A lock costs 5,000 to 150,000 zeny by the item's tier, doubling with each earlier lock on the same item,

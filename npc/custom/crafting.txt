@@ -150,9 +150,9 @@ OnTalk:
 		}
 	}
 	// A catalyst (#73) gives the new bonus a one in three chance of coming from its group (F_AddBonuses): a race's
-	// or an element's catalyst, or an offering of zeny for Experience, Zeny Find, Item Find and Shard Find. A Radiant
-	// Shard only rerolls values, so it takes none. Only groups the item can still roll are offered (F_GroupPick):
-	// charms' pools leave out most of them.
+	// or an element's catalyst, a Skill Catalyst (#183), or an offering of zeny for Experience, Zeny Find, Item Find
+	// and Shard Find. A Radiant Shard only rerolls values, so it takes none. Only groups the item can still roll are
+	// offered (F_GroupPick): charms' pools leave out most of them.
 	.@catalyst = -1;
 	.@offering = getarraysize(.CatalystItem);
 	if (.@shard != 60005) {
@@ -163,6 +163,10 @@ OnTalk:
 				if (callfunc("F_GroupPick", .@item, .@id, .Group$[.@i])) {
 					.@catmenu$ += getitemname(.CatalystItem[.@i]) + " (you have " + .@held + ")";
 					.@open = 1;
+					if (compare(.Group$[.@i], "skill:"))
+						.@skillopen = 1;
+					else
+						.@raceopen = 1;
 				}
 			}
 			.@catmenu$ += ":";
@@ -175,11 +179,15 @@ OnTalk:
 		if (.@offeropen)
 			.@offermenu$ = "An offering of " + .@offer$ + " zeny";
 		mes "[Artisan]";
-		mes "A catalyst tips the odds: the new bonus gets a one in three chance of being damage or magic damage "
-			+ "against the catalyst's race or element, or resistance to it. Every element's catalyst but Neutral's can "
-			+ "also give magic damage of that element or that weapon element."
-			+ (.@offeropen ? " An offering of " + .@offer$ + " zeny does the same for Experience, Zeny Find, Item "
-			+ "Find and Shard Find." : "") + " What you add is used up, whatever the bonus turns out to be.";
+		mes "A catalyst tips the odds: the new bonus gets a one in three chance of coming from the catalyst's group."
+			+ (.@raceopen ? " A race's or an element's catalyst gives damage or magic damage against that race or "
+			+ "element, or resistance to it, and every element's catalyst but Neutral's can also give magic damage of "
+			+ "that element or that weapon element." : "")
+			+ (.@skillopen ? " A Skill Catalyst gives a bonus to one of your class line's skills: Force gives more "
+			+ "damage, healing or skill power, and Flow less cast time, fixed cast time, after-cast delay, cooldown or "
+			+ "SP cost." : "")
+			+ (.@offeropen ? " An offering of " + .@offer$ + " zeny gives Experience, Zeny Find, Item Find or Shard "
+			+ "Find." : "") + " What you add is used up, whatever the bonus turns out to be.";
 		next;
 		.@pick = select(.@catmenu$ + .@offermenu$ + ":No catalyst:Never mind") - 1;
 		if (.@pick == .@offering + 2)
@@ -357,8 +365,12 @@ OnInit:
 		.Group$[10 + .@i] = (37 + 2 * .@i) + " " + (57 + 2 * .@i) + " " + (25 + .@i)
 			+ (.@i ? " " + (221 + .@i) + " " + (175 + .@i) : "");
 	}
+	// Skill Catalysts (#183): Force (60406) and Flow (60407), whose groups bonuses.txt builds (.SkillGroup$), and
+	// which roll only the receiver's class line's skills (F_GroupPick).
+	setarray .CatalystItem[20], 60406, 60407;
+	setarray .Group$[20], "skill:0", "skill:1";
 	// The offering, priced by item tier: Experience, Zeny Find, Item Find and Shard Find.
-	.Group$[20] = "242 243 244 238";
+	.Group$[22] = "242 243 244 238";
 	setarray .OfferPrice, 0, 10000, 40000, 120000, 300000, 600000, 1000000;
 	end;
 }

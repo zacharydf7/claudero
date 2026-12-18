@@ -237,6 +237,12 @@ def catalysts():
     return [[int(base) + i for i in range(count)] for base in bases]
 
 
+def skill_catalysts():
+    """The Skill Catalysts' items (#183), which the Artificer's OnInit sets after the race and element catalysts."""
+    artificer = bodies('crafting.txt')['Artificer#camp']
+    return [int(n) for n in re.search(r'setarray \.CatalystItem\[\d+\], ([\d, ]+);', artificer)[1].split(', ')]
+
+
 def artisan(tables):
     npcs = bodies('crafting.txt', 'refiner.txt', 'marks.txt')
     artificer = npcs['Artificer#camp']
@@ -245,6 +251,9 @@ def artisan(tables):
     for item in sum(catalysts(), []):
         tables.uses[item].append(row('Artificer', EVERY_CAMP, name='tipping a crafted bonus toward a race or element',
                                      amount=1))
+    for item in skill_catalysts():
+        tables.uses[item].append(row('Artificer', EVERY_CAMP, name="tipping a crafted bonus toward your class line's "
+                                     'skills', amount=1))
 
     salvager = npcs['Salvager#camp']
     dust = int(re.search(r'\.Dust = (\d+);', salvager)[1])
@@ -453,6 +462,8 @@ def loot(tables):
     for name, item in zip(shown, sum(catalysts(), [])):
         tables.sources[item].append(row('Monsters', 'Any map', note=f'{chance(scalar("CatalystChance"))} from any '
                                         f'{name} monster, far more from bosses'))
+    for item in skill_catalysts():
+        tables.sources[item].append(row('Monsters', 'Any map', note='from elites, mini-bosses and MVPs only'))
     exclusive = {int(n) for n in re.findall(r'\.Exclusive\[(\d+)\] = 1;', body)}
     for kind in ('Unique', 'SetItem'):
         for item, low in zip(array(body, kind + 's'), array(body, kind + 'MinLevel')):

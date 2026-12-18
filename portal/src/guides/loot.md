@@ -20,7 +20,8 @@ Morocc do.
   Flawless from 73 and Divine from 87.
 - **Warding Seals:** about one kill in 3,300, but 2% from elites, 10% from mini-bosses and 40% from MVPs.
 - **Catalysts:** one for the monster's race and one for its element, each about one kill in 330. Elites drop each one 4%
-  of the time, mini-bosses 15%, and MVPs drop both.
+  of the time, mini-bosses 15%, and MVPs drop both. Elites, mini-bosses and MVPs also drop a Skill Catalyst, Force
+  or Flow, as often as their race catalyst.
 - **Chest keys:** Bronze Keys from any monster, Silver from level 40 and Gold from level 70. Elites sometimes drop a key
   a tier above, and MVPs drop a Gold Key.
 

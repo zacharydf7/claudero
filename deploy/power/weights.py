@@ -21,6 +21,10 @@ BONUS = {
     'bLongHPGainValue': 0.5, 'bLongSPGainValue': 1, 'bHPDrainValue': 1, 'bSPDrainValue': 2,
     'bHPLeech': 10, 'bAtkRange': 10, 'bIntravision': 5, 'bDoubleRate': 2, 'bPerfectHitRate': 1, 'bNoRegen': -20,
     'bBreakArmorRate': 0.01, 'bBreakWeaponRate': 0.01, 'bNoSizeFix': 40, 'bNoWalkDelay': 10,
+    # The fourth classes' traits (#183): a trait point is worth about two stat points, P.ATK and S.MATK about a percent
+    # of damage, RES and MRES a little.
+    'bPow': 10, 'bSta': 10, 'bWis': 10, 'bSpl': 10, 'bCon': 10, 'bCrt': 10, 'bPAtk': 5, 'bSMatk': 5, 'bRes': 1,
+    'bMRes': 1,
     # A mythic's formula change (MYTHICS.md) counts as much as one mechanic (DEFAULT_MECHANIC).
     'bBreakerWill': 20, 'bUnboundSpirit': 20, 'bHundredBeads': 20, 'bFistOfFury': 20,
     # No combat value: unbreakable or unstrippable gear, weight, healing items, stealing, job changes and respawning.

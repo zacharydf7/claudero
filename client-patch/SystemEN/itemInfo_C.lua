@@ -402,6 +402,28 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[60406] = {
+		unidentifiedDisplayName = "Force Skill Catalyst",
+		unidentifiedResourceName = "에너지파편",
+		unidentifiedDescriptionName = { "A catalyst, dropped by elite monsters, mini-bosses and MVPs.", "The Artisan in any camp adds it to an Awakening, Growth, Ascension or Turmoil Shard, giving the new bonus a one in three chance of being a bonus to one of your class line's skills: more damage or healing, or skill power." },
+		identifiedDisplayName = "Force Skill Catalyst",
+		identifiedResourceName = "에너지파편",
+		identifiedDescriptionName = { "A catalyst, dropped by elite monsters, mini-bosses and MVPs.", "The Artisan in any camp adds it to an Awakening, Growth, Ascension or Turmoil Shard, giving the new bonus a one in three chance of being a bonus to one of your class line's skills: more damage or healing, or skill power." },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60407] = {
+		unidentifiedDisplayName = "Flow Skill Catalyst",
+		unidentifiedResourceName = "에너지파편",
+		unidentifiedDescriptionName = { "A catalyst, dropped by elite monsters, mini-bosses and MVPs.", "The Artisan in any camp adds it to an Awakening, Growth, Ascension or Turmoil Shard, giving the new bonus a one in three chance of being a bonus to one of your class line's skills: less cast time, fixed cast time, after-cast delay, cooldown or SP cost. Only third, fourth and expanded classes have skills it works on." },
+		identifiedDisplayName = "Flow Skill Catalyst",
+		identifiedResourceName = "에너지파편",
+		identifiedDescriptionName = { "A catalyst, dropped by elite monsters, mini-bosses and MVPs.", "The Artisan in any camp adds it to an Awakening, Growth, Ascension or Turmoil Shard, giving the new bonus a one in three chance of being a bonus to one of your class line's skills: less cast time, fixed cast time, after-cast delay, cooldown or SP cost. Only third, fourth and expanded classes have skills it works on." },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[60006] = {
 		unidentifiedDisplayName = "Shard Dust",
 		unidentifiedResourceName = "빛나는수정",

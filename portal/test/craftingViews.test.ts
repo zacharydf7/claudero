@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { loadCrafting, type GearReview } from "../src/crafting.ts";
-import { bonusQuality, shardOutcome } from "../src/craftingViews.ts";
+import { bonusQuality, craftingPage, shardOutcome } from "../src/craftingViews.ts";
+import { loadDatabase } from "../src/database.ts";
 
 const DATA = loadCrafting();
 const REVIEW: GearReview = { fixed: false, unique: false, tier: 1, rolls: 1, bonuses: [], corruption: null, scale: 0,
@@ -33,6 +34,15 @@ test("bonusQuality_ShouldRateTheAverageShareOfTheBest_WhenGivenBonusesWithABest"
   assert.equal(rated([10, 20], [6, 20]), "Fair");
   assert.equal(rated([2, 20]), "Low");
   assert.equal(rated([40, 20]), "Excellent");
+});
+
+test("craftingPage_ShouldLeaveOutTheOdds_WhenGivenASkillCatalyst", () => {
+  const [force] = DATA.catalysts.find(([, group]) => group.includes(DATA.families.find((f) => f.skill)!.options[0]))!;
+  const body = String(craftingPage(DATA, loadDatabase(), { pool: 0, tier: 6, catalyst: force }, null, null, null,
+    { gear: null, job: null, tab: "bonuses" }));
+  assert.match(body, /one new bonus in three is a bonus to one of your class line's skills/);
+  assert.doesNotMatch(body, /<th>With /);
+  assert.doesNotMatch(body, /Its group's bonuses on this gear/);
 });
 
 test("bonusQuality_ShouldGiveNull_WhenGivenNoBonusWithABest", () => {

@@ -66,6 +66,11 @@ The skills:
 - **Hyper Novice:** Double Bowling Bash, Mega Sonic Blow, Spiral Pierce Max, Jupitel Thunderstorm, Jack Frost Nova, Napalm Vulcan Strike
 - **Spirit Handler:** Hogogong Strike, Hyunrok Cannon, Chulho Sonic Claw, Howling of Chulho
 
+## Trait bonuses
+
+Fourth classes can also roll trait stats: POW, STA, WIS, SPL, CON, CRT, P.ATK, S.MATK, RES or MRES, worth +1 to +2 at
+tier 1 and rising to +3 to +6 at tier 6.
+
 ## Crafting with shards
 
 Choose **Craft with shards**, pick the worn item, then the shard. Each shard is used up when it works:
@@ -91,6 +96,10 @@ catalyst is used up whatever the bonus turns out to be.
 - **Element catalysts** (Neutral, Water, Earth, Fire, Wind, Poison, Holy, Shadow, Ghost and Undead Element): ATK or MATK
   against monsters of that element, or resistance to it. All but Neutral can also give magic damage of that element, or
   give your weapon that element.
+- **Skill Catalysts** (Force and Flow): a bonus to one of your class line's skills. Force gives more damage or
+  healing, or skill power; Flow gives less cast time, fixed cast time, after-cast delay, cooldown or SP cost, which
+  only third, fourth and expanded classes roll, so only they can use it. They drop only from elites, mini-bosses and
+  MVPs.
 - **An offering of zeny:** Experience, Zeny Find, Item Find or Shard Find, for 10,000 to 1,000,000 zeny by the item's
   tier.
 

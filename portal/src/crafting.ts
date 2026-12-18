@@ -223,7 +223,8 @@ export function affixPool(db: Database, itemId: number) {
 
 /**
  * Whether an item with the options `held` can still roll one of a catalyst group's options (F_GroupPick): one its
- * pool rolls and it doesn't have, of a family it holds none of when the family allows only one.
+ * pool rolls and it doesn't have, of a family it holds none of when the family allows only one. A Skill Catalyst's
+ * options must also fit the character's class line, which this leaves to the game (#183).
  */
 export function groupOpen(data: CraftingData, pool: number, held: number[], group: number[]) {
   return group.some((option) => {

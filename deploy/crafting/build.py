@@ -23,7 +23,7 @@ It reads:
 - npc/custom/loot.txt: the loot's gear bases, charms and Masterworks, which the Salvager takes (F_SalvageYield);
 - the item databases (deploy/hunt/build.py's item_table): each copy's Original, as the game's originalitem() follows it.
 A catalyst's group is built in a loop in crafting.txt's OnInit, which catalyst_groups() follows: it stops with an
-error when the loop changes.
+error when the loop changes. The Skill Catalysts' groups are bonuses.txt's skill options (.SkillGroup$).
 
 Rerun it after changing any of those scripts, from anywhere: python deploy/crafting/build.py
 """
@@ -37,12 +37,13 @@ import yaml
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / 'portal/src/crafting.json'
 CUSTOM = ROOT / 'npc/custom'
-FAMILY = re.compile(r'callsub S_Family, ("[\d ]*"|\.SkillIds\$|\.Kind\$\[\d\]), "([\d ]+)", "([\d ]+)"(, 1)?;'
-                    r'(?:\t// (.*))?')
+FAMILY = re.compile(r'callsub S_Family, ("[\d ]*"|\.SkillIds\$|\.Kind\$\[\d\]|\.Trait\$), "([\d ]+)", '
+                    r'"([\d ]+)"(, 1)?;(?:\t// (.*))?')
 COMMENT = re.compile(r'^\t// (.*)$')
 ISSUE = re.compile(r' \(#\d+\)')
 SKILL = re.compile(r'callsub S_Skill, "([\d ]+)"')
 CLASS_SKILL = re.compile(r'callsub S_ClassSkill, \w+, ([\d, ]+);')
+TRAIT = re.compile(r'callsub S_Trait, "([\d ]+)";')
 CHARM = re.compile(r'callsub S_Charm, (\d+), "([\d ]+)";')
 SCALED = re.compile(r'\bbonus(2?) (b\w+),([^;]*);')
 CATALYST_LOOP = '''\tfor (.@i = 0; .@i < 10; .@i++) {
@@ -52,6 +53,10 @@ CATALYST_LOOP = '''\tfor (.@i = 0; .@i < 10; .@i++) {
 \t\t.Group$[10 + .@i] = (37 + 2 * .@i) + " " + (57 + 2 * .@i) + " " + (25 + .@i)
 \t\t\t+ (.@i ? " " + (221 + .@i) + " " + (175 + .@i) : "");
 \t}'''
+SKILL_CATALYSTS = '''\tsetarray .CatalystItem[20], 60406, 60407;
+\tsetarray .Group$[20], "skill:0", "skill:1";'''
+SKILL_GROUPS = '''\t.SkillGroup$[0] = .Kind$[0] + " " + .Kind$[1] + " " + .SkillIds$;
+\t.SkillGroup$[1] = .Kind$[2] + " " + .Kind$[3] + " " + .Kind$[4] + " " + .Kind$[5] + " " + .Kind$[6];'''
 
 
 def _module(name, path):
@@ -78,18 +83,25 @@ def numbers(text):
     return [int(n) for n in text.split()]
 
 
+def skill_options(body):
+    """bonuses.txt's skill power options (#83) and its skill bonuses (#183) by kind: .Kind$[<kind>] in S_ClassSkill's
+    order."""
+    skills = [n for found in SKILL.findall(body) for n in numbers(found)]
+    kinds = [[n for n in column if n] for column in zip(*(numbers(found.replace(',', ' '))
+                                                           for found in CLASS_SKILL.findall(body)))]
+    return skills, kinds
+
+
 def families():
     """Each family as bonuses.txt adds it: its name (the comment on its line, or on the line before; the skill power
     family's is the first sentence of the comment before its S_Skill calls), its options, its weight in each pool, its
     range at each tier (low and high for tiers 1 to 6), whether an item rolls at most one of its options, and whether
-    it's a skill family (skill power or a skill bonus kind), whose options roll only for their class line."""
+    it's a skill family (skill power or a skill bonus kind), whose options roll only for their class line. The
+    fourth-class traits (#183) roll only for fourth classes, which their name says."""
     body = (CUSTOM / 'bonuses.txt').read_text(encoding='utf-8')
     pools = int(re.search(r'\.Pools = (\d+);', body)[1])
     charm_weight = int(re.search(r'^S_Charm:.*?\] = (\d+);', body, re.S | re.M)[1])
-    skills = [n for found in SKILL.findall(body) for n in numbers(found)]
-    # The third, fourth and expanded classes' skill bonuses (#183), by kind: .Kind$[<kind>] in S_ClassSkill's order.
-    kinds = [[n for n in column if n] for column in zip(*(numbers(found.replace(',', ' '))
-                                                           for found in CLASS_SKILL.findall(body)))]
+    skills, kinds = skill_options(body)
     lines = body.splitlines()
     found = []
     for number, line in enumerate(lines):
@@ -104,7 +116,7 @@ def families():
         elif not name:
             name = COMMENT.match(lines[number - 1])[1]
         members = (skills if options == '.SkillIds$' else kinds[int(options[7])] if skill
-                   else numbers(options.strip('"')))
+                   else numbers(TRAIT.search(body)[1]) if options == '.Trait$' else numbers(options.strip('"')))
         found.append({'name': ISSUE.sub('', name), 'options': members,
                       'weights': numbers(weights) + [0] * (pools - len(numbers(weights))), 'ranges': numbers(ranges),
                       'exclusive': bool(exclusive), 'skill': skill})
@@ -134,11 +146,18 @@ def function_body(name):
 def catalyst_groups():
     """[catalyst item, its group's options] in item order, as crafting.txt's OnInit builds them: damage and magic
     damage against a race and resistance to it, then an element's damage, magic damage and resistance, with magic
-    skill damage of the element and the weapon element for every element but Neutral."""
-    if CATALYST_LOOP not in (CUSTOM / 'crafting.txt').read_text(encoding='utf-8'):
-        raise SystemExit("crafting.txt's catalyst loop changed: update catalyst_groups() and CATALYST_LOOP to match")
+    skill damage of the element and the weapon element for every element but Neutral; then the Skill Catalysts (#183),
+    Force with skill damage, healing and skill power, and Flow with the skill bonuses' other kinds. A Skill Catalyst
+    rolls only the receiver's class line's options, which the portal leaves to the families' notes."""
+    crafting = (CUSTOM / 'crafting.txt').read_text(encoding='utf-8')
+    bonuses = (CUSTOM / 'bonuses.txt').read_text(encoding='utf-8')
+    if CATALYST_LOOP not in crafting or SKILL_CATALYSTS not in crafting or SKILL_GROUPS not in bonuses:
+        raise SystemExit("crafting.txt's or bonuses.txt's catalysts changed: update catalyst_groups(), CATALYST_LOOP, "
+                         "SKILL_CATALYSTS and SKILL_GROUPS to match")
     groups = [[60186 + i, [97 + i, 107 + i, 87 + i]] for i in range(10)]
     groups += [[60196 + i, [37 + 2 * i, 57 + 2 * i, 25 + i] + ([221 + i, 175 + i] if i else [])] for i in range(10)]
+    skills, kinds = skill_options(bonuses)
+    groups += [[60406, kinds[0] + kinds[1] + skills], [60407, [n for kind in kinds[2:] for n in kind]]]
     return groups
 
 
@@ -314,7 +333,7 @@ def render():
         'tierLevels': tier_levels(),
         'rollLevels': array(function_body('F_RollTier'), '@top'),
         'catalysts': catalyst_groups(),
-        'offering': {'options': numbers(re.search(r'\.Group\$\[20\] = "([\d ]+)";', artificer)[1]),
+        'offering': {'options': numbers(re.search(r'\.Group\$\[\d+\] = "([\d ]+)";', artificer)[1]),
                      'prices': array(artificer, 'OfferPrice')[1:]},
         'lockPrices': array(re.search(r'function\tscript\tF_LockPrice\t\{(.*?)\n\}', script, re.S)[1],
                             '@lockprice')[1:],
