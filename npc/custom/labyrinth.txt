@@ -403,20 +403,22 @@ function	script	F_LabOffers	{
 	return;
 }
 
-// F_LabPack <count>, <champion>: spawns <count> of the floor's monsters around the current room (more for a party,
-// 'Mult), raised to the tier. With <champion> true it spawns one champion instead: a big one with six times the HP
-// and a third more ATK and MATK.
+// F_LabPack <count>, <champion>: spawns twice <count> of the floor's monsters around the current room (more for a
+// party, 'PackMult), raised to the tier, each at half its EXP and drops (F_RunHalf in instances.txt). With <champion>
+// true it spawns one champion instead: a big one with six times the HP and a third more ATK and MATK.
 function	script	F_LabPack	{
 	.@map$ = instance_mapname('Map$);
 	.@x = 'RoomX['Place];
 	.@y = 'RoomY['Place];
 	.@label$ = instance_npcname("Thread Keeper#" + (300 + 'Floor)) + "::OnRoomKill";
-	.@count = getarg(1) ? 1 : max(1, getarg(0) * 'Mult / 10);
+	.@count = getarg(1) ? 1 : max(1, getarg(0) * 'PackMult / 10);
 	for (.@i = 0; .@i < .@count; .@i++) {
 		.@mob = 'Mobs[rand(getarraysize('Mobs))];
 		areamonster .@map$, .@x - 5, .@y - 5, .@x + 5, .@y + 5, getarg(1) ? "Champion " + getmonsterinfo(.@mob,
 			MOB_NAME) : "--ja--", .@mob, 1, .@label$;
 		callfunc "F_WayScale", 1, getarg(1) ? 133 : 100;
+		if (!getarg(1))
+			callfunc "F_RunHalf", 1;
 		if (getarg(1)) {
 			.@gid = $@mobid[0];
 			getunitdata .@gid, .@u;
@@ -630,6 +632,7 @@ S_Begin:
 	'Mult = 10 + 5 * (min(getmapusers(instance_mapname('Map$)), 6) - 1);	// tenths
 	'BossMult = 'Mult;
 	callfunc "F_WayStart";
+	'PackMult = 'Mult * 2;	// twice the monsters in each pack, each at half (F_RunHalf in instances.txt)
 	.@n = getmapunits(BL_PC, instance_mapname('Map$), .@gid);
 	for (.@i = 0; .@i < .@n; .@i++) {
 		attachrid .@gid[.@i];
@@ -659,8 +662,9 @@ OnTimer1000:
 	initnpctimer;
 	end;
 
-// OnRoomStart: the room's first wave, a moment after everyone arrives. A Fight is two waves of 12, an Elite two of 10
-// with a champion in the first, a Treasure room 6 guards, and the boss comes with 8 of the floor's monsters.
+// OnRoomStart: the room's first wave, a moment after everyone arrives. A Fight is two waves of 24, an Elite two of 20
+// with a champion in the first, a Treasure room 12 guards, and the boss comes with 16 of the floor's monsters (for
+// one player, more for a party).
 OnRoomStart:
 	sleep 1500;
 	switch ('Kind) {

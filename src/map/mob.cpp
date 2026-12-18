@@ -3585,6 +3585,7 @@ int32 mob_dead(mob_data *md, block_list *src, int32 type)
 				double exp = apply_rate2(md->db->base_exp, per, 1);
 				exp = apply_rate(exp, bonus);
 				exp = apply_rate(exp, map_getmapflag(m, MF_BEXP));
+				exp = apply_rate(exp, md->exprate);	// UMOB_EXPRATE (#176)
 				base_exp = (t_exp)cap_value(exp, 1, MAX_EXP);
 			}
 
@@ -3598,6 +3599,7 @@ int32 mob_dead(mob_data *md, block_list *src, int32 type)
 				double exp = apply_rate2(md->db->job_exp, per, 1);
 				exp = apply_rate(exp, bonus);
 				exp = apply_rate(exp, map_getmapflag(m, MF_JEXP));
+				exp = apply_rate(exp, md->exprate);	// UMOB_EXPRATE (#176)
 				job_exp = (t_exp)cap_value(exp, 1, MAX_EXP);
 			}
 

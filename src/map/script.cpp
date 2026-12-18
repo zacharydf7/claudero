@@ -19376,6 +19376,7 @@ BUILDIN_FUNC(getunitdata)
 			getunitdata_sub(UMOB_MOBID, md->mob_id);
 			getunitdata_sub(UMOB_KILLEVENT, md->state.killevent);
 			getunitdata_sub(UMOB_DROPRATE, md->droprate);
+			getunitdata_sub(UMOB_EXPRATE, md->exprate);
 			} break;
 
 		case BL_HOM: {
@@ -19754,6 +19755,7 @@ BUILDIN_FUNC(setunitdata)
 			case UMOB_DAMAGETAKEN: md->damagetaken = (uint16)value; break;
 			case UMOB_KILLEVENT: md->state.killevent = value > 0; break;
 			case UMOB_DROPRATE: md->droprate = (uint16)value; break;
+			case UMOB_EXPRATE: md->exprate = (uint16)value; break;
 			default:
 				ShowError("buildin_setunitdata: Unknown data identifier %d for BL_MOB.\n", type);
 				return SCRIPT_CMD_FAILURE;

@@ -2796,6 +2796,7 @@ int32 status_calc_mob_(mob_data* md, uint8 opt)
 		safestrncpy(md->ud.title, md->db->title.c_str(), NAME_LENGTH);
 		md->damagetaken = md->db->damagetaken;
 		md->droprate = 100;
+		md->exprate = 100;
 		md->ud.group_id = md->db->group_id;
 	}
 

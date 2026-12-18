@@ -43,7 +43,10 @@ Venture's own haul and the extra loot from the monsters inside, their exclusive 
 monster's own drops follow renewal's usual level penalty instead. You get all of it up to 5 levels past, half from 6
 levels past, a quarter from 11, a tenth from 16 and nothing from 21. In a party, the extra loot goes by the highest
 level among the members sharing the kill, and each share of the chest by the level of whoever takes it. A Venture's
-first-clear gift and unique always come, and Waystone runs and Empowered Ventures pay in full.
+first-clear gift and unique always come, and Waystone runs and Empowered Ventures pay in full. Act instances, Ventures
+and Waystone runs also send twice as many monsters in each pack, and each of them gives half its EXP and drops, so the
+chest stays the main reward. Bosses, an objective's key monsters and the ambushes some Ventures send at a drill, camel
+or other charge give full EXP and drops.
 
 A **Herb Pouch** from the Alchemy Supplier in the Market Square adds herbs for an hour: each monster you or your party
 kills on your map has an 8% chance to drop one for its level, and the herb drops for you. Red Herbs come from monsters

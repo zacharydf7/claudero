@@ -127,6 +127,9 @@ OnAura:
 
 OnNPCKillEvent:
 	getunitdata killedgid, .@unit;
+	// The item and zeny drops below come less often from a monster that keeps less of its drop chances (a run's packs
+	// and the Bestiary's Echoes).
+	.@drop = .@unit[UMOB_DROPRATE] > 0 ? .@unit[UMOB_DROPRATE] : 100;
 	.@x = .@unit[UMOB_X];
 	.@y = .@unit[UMOB_Y];
 	getmapxy(.@map$, .@px, .@py);
@@ -154,7 +157,7 @@ OnNPCKillEvent:
 		percentheal 3, 0;
 	}
 	// Gilded Star Charm: Awakening, Growth, Turmoil, Ascension or Radiant Shard, the rarer ones less often
-	if (isequipped(61101) && rand(100) < 3) {
+	if (isequipped(61101) && rand(10000) < 3 * .@drop) {
 		.@r = rand(100);
 		.@shard = .@r < 50 ? 60001 : (.@r < 75 ? 60002 : (.@r < 90 ? 60004 : (.@r < 97 ? 60003 : 60005)));
 		makeitem .@shard, 1, .@map$, .@x, .@y, true, getcharid(0);
@@ -363,7 +366,7 @@ OnNPCKillEvent:
 	}
 	// Gingersnap Cap
 	if (isequipped(61247)) {
-		if (rand(100) < 5)
+		if (rand(10000) < 5 * .@drop)
 			makeitem 60064, 1, .@map$, .@x, .@y, false, getcharid(0);
 	}
 	// Moonlit Lady's Veil
@@ -378,7 +381,7 @@ OnNPCKillEvent:
 	}
 	// Gravedigger's Spade
 	if (isequipped(61211)) {
-		if (rand(100) < 10)
+		if (rand(10000) < 10 * .@drop)
 			makeitem 60028, 1, .@map$, .@x, .@y, false, getcharid(0);
 	}
 	// Jack's Grin
@@ -401,7 +404,7 @@ OnNPCKillEvent:
 	}
 	// Cutpurse's Knife
 	if (isequipped(61221)) {
-		if (rand(100) < 40)
+		if (rand(10000) < 40 * .@drop)
 			Zeny += rand(2, 4) * getmonsterinfo(killedrid, MOB_LV);
 	}
 	// Greenwood Bow
@@ -433,7 +436,7 @@ OnNPCKillEvent:
 	}
 	// Foreman's Axe
 	if (isequipped(61236)) {
-		if (rand(100) < 20) {
+		if (rand(10000) < 20 * .@drop) {
 			setarray .@ore, 1002, 1002, 1003, 1003, 757;
 			makeitem .@ore[rand(5)], 1, .@map$, .@x, .@y, false, getcharid(0);
 		}
@@ -445,13 +448,13 @@ OnNPCKillEvent:
 	// Poacher's Skinner
 	if (isequipped(61240)) {
 		if (getmonsterinfo(killedrid, MOB_RACE) == RC_Brute) {
-			if (rand(100) < 20)
+			if (rand(10000) < 20 * .@drop)
 				makeitem 919, 1, .@map$, .@x, .@y, false, getcharid(0);
 		}
 	}
 	// Gilded Carapace
 	if (isequipped(61258)) {
-		if (rand(100) < 20)
+		if (rand(10000) < 20 * .@drop)
 			Zeny += rand(3, 6) * getmonsterinfo(killedrid, MOB_LV);
 	}
 	// Myrrh-Soaked Biretta
@@ -512,7 +515,7 @@ OnNPCKillEvent:
 	}
 	// Date Thief's Hood
 	if (isequipped(61291)) {
-		if (rand(100) < 20)
+		if (rand(10000) < 20 * .@drop)
 			Zeny += rand(2, 4) * getmonsterinfo(killedrid, MOB_LV);
 	}
 	// Miasma Mask
@@ -562,12 +565,12 @@ OnNPCKillEvent:
 	}
 	// Snapjaw Knuckles
 	if (isequipped(61311)) {
-		if (rand(100) < 1)
+		if (rand(10000) < .@drop)
 			makeitem 603, 1, .@map$, .@x, .@y, false, getcharid(0);
 	}
 	// Digger's Work Gloves
 	if (isequipped(61322)) {
-		if (rand(100) < 5)
+		if (rand(10000) < 5 * .@drop)
 			makeitem rand(2) ? 985 : 984, 1, .@map$, .@x, .@y, false, getcharid(0);
 	}
 	// Pitcher-Vine Robe
@@ -577,7 +580,7 @@ OnNPCKillEvent:
 	}
 	// Raider's Hatchet
 	if (isequipped(61348)) {
-		if (rand(100) < 10)
+		if (rand(10000) < 10 * .@drop)
 			makeitem 715 + rand(3), 1, .@map$, .@x, .@y, false, getcharid(0);
 	}
 	// Toadstone Ring

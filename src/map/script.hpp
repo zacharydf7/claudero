@@ -510,6 +510,7 @@ enum unitdata_mobtypes {
 	UMOB_MOBID,
 	UMOB_KILLEVENT,
 	UMOB_DROPRATE,
+	UMOB_EXPRATE,
 };
 
 enum unitdata_homuntypes {

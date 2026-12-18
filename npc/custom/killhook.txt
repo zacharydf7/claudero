@@ -2,13 +2,15 @@
 //= One OnNPCKillEvent for the systems that act on a kill. It reads the kill once (the monster, where it fell and
 //= whether it's an elite) and finds the killer's party members on the map once (F_PartyHere in loot.txt), then calls
 //= each function in .Hooks$, attached to the killer:
-//=   callfunc <hook>, <monster>, <x>, <y>, <elite>, <account ids>, <count>, <level>
+//=   callfunc <hook>, <monster>, <x>, <y>, <elite>, <account ids>, <count>, <level>, <exp rate>, <drop rate>
 //= <x> and <y> are 0 when the monster can't be found any more, <elite> is UMOB_ELITE (1 for an elite, 2 for its
-//= minions) and <level> is UMOB_LEVEL, which a Waystone run raises (0 when the monster can't be found). <account ids>
-//= holds the killer and each party member on the map and alive, and <count> says how many. A hook may attach any of
-//= them, and the killer is attached again before the next hook runs. A hook ends with return: end would skip the hooks
-//= after it. The hooks run in .Hooks$'s order: the Bestiary's comes before Map Stars', since a map's stars count the
-//= Bestiary's kills.
+//= minions), <level> is UMOB_LEVEL, which a Waystone run raises, and <exp rate> is UMOB_EXPRATE, the percent of its EXP
+//= the monster gives (50 in a run's packs, F_RunHalf in instances.txt), and <drop rate> is UMOB_DROPRATE, the
+//= percent of its drop chances it keeps; all four are 0 when the monster can't be found.
+//= <account ids> holds the killer and each party member on the map and alive, and <count> says how many. A hook may
+//= attach any of them, and the killer is attached again before the next hook runs. A hook ends with return: end would
+//= skip the hooks after it. The hooks run in .Hooks$'s order: the Bestiary's comes before Map Stars', since a map's
+//= stars count the Bestiary's kills.
 //= New systems that act on a kill add a hook here rather than an OnNPCKillEvent of their own. Loot, the uniques, the
 //= Armory and the Haunted Woods keep theirs, since their kill code reads tables and state kept in their own NPCs.
 //============================================================
@@ -30,7 +32,7 @@ OnNPCKillEvent:
 	freeloop(1);
 	for (.@h = 0; .@h < getarraysize(.Hooks$); .@h++) {
 		callfunc .Hooks$[.@h], .@mob, .@unit[UMOB_X], .@unit[UMOB_Y], .@unit[UMOB_ELITE], .@aids, .@n,
-			.@unit[UMOB_LEVEL];
+			.@unit[UMOB_LEVEL], .@unit[UMOB_EXPRATE], .@unit[UMOB_DROPRATE];
 		attachrid .@aids[0];
 	}
 	end;

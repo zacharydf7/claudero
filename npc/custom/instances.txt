@@ -134,18 +134,31 @@ function	script	F_DeepEnter	{
 	return;
 }
 
-// F_DeepSpawn <x>, <y>, <count>: spawns random monsters from the run's list ('Mobs) around a spot, <count> for one
-// player and more for a party ('Mult). Call it only from an NPC in the instance, since it reads the instance's
-// variables. A Waystone run ('WayTier) raises each monster the framework spawns to its tier (F_WayScale in
-// waystones.txt).
+// F_DeepSpawn <x>, <y>, <count>: spawns random monsters from the run's list ('Mobs) around a spot, twice <count> for
+// one player and more for a party ('PackMult), each at half its EXP and drops (F_RunHalf). Call it only from an NPC in
+// the instance, since it reads the instance's variables. A Waystone run ('WayTier) raises each monster the framework
+// spawns to its tier (F_WayScale in waystones.txt).
 function	script	F_DeepSpawn	{
-	.@count = getarg(2) * 'Mult / 10;
+	.@count = getarg(2) * 'PackMult / 10;
 	.@map$ = instance_mapname('Map$);
 	for (.@i = 0; .@i < .@count; .@i++) {
 		areamonster .@map$, getarg(0) - 4, getarg(1) - 4, getarg(0) + 4, getarg(1) + 4, "--ja--",
 			'Mobs[rand(getarraysize('Mobs))], 1;
 		if ('WayTier)
 			callfunc "F_WayScale", 1;
+		callfunc "F_RunHalf", 1;
+	}
+	return;
+}
+
+// F_RunHalf <count>: the <count> monsters just spawned ($@mobid) give half their EXP (UMOB_EXPRATE) and drops
+// (UMOB_DROPRATE). Runs send their packs twice as big as before renewal ('PackMult), so a run's kills pay about what
+// they did and the chest stays the main reward (#176). Bosses, key monsters and the monsters that go after an
+// objective keep their counts ('Mult) and full rewards.
+function	script	F_RunHalf	{
+	for (.@i = 0; .@i < getarg(0); .@i++) {
+		setunitdata $@mobid[.@i], UMOB_EXPRATE, 50;
+		setunitdata $@mobid[.@i], UMOB_DROPRATE, 50;
 	}
 	return;
 }
@@ -540,7 +553,7 @@ function	script	F_DeepClear	{
 function	script	F_DeepHold	{
 	.@do$ = getarg(0);
 	if (.@do$ == "brief")
-		mes 'Brief$[0] + " Hold it: four waves will come at it in small packs.";
+		mes 'Brief$[0] + " Hold it: four waves will come at it, a pack at a time.";
 	else if (.@do$ == "goal")
 		return 'Goal$[0];
 	else if (.@do$ == "length")
@@ -572,7 +585,7 @@ S_Wave:
 	.@first = ('Wave - 1) * 2;
 	'QueueLen = 0;
 	for (.@i = .@first; .@i < .@first + 2; .@i++) {
-		.@n = 'WaveCount[.@i] * 'Mult / 10;
+		.@n = 'WaveCount[.@i] * 'PackMult / 10;
 		for (.@j = 0; .@j < .@n; .@j++) {
 			'Queue['QueueLen] = 'WaveMob[.@i];
 			'QueueLen++;
@@ -589,8 +602,8 @@ S_Wave:
 	callsub S_Pack;
 	return;
 
-// S_Pack: sends the wave's next pack at the ward from one of its four sides: three monsters for one player, more for a
-// party ('Mult). The next pack comes when this one falls.
+// S_Pack: sends the wave's next pack at the ward from one of its four sides: six monsters for one player, more for a
+// party ('PackMult), each at half its EXP and drops (F_RunHalf). The next pack comes when this one falls.
 S_Pack:
 	getmapxy(.@m$, .@x, .@y, BL_NPC, instance_npcname('Ward$));
 	setarray .@dx, 0, 4, 0, -4;
@@ -598,12 +611,13 @@ S_Pack:
 	.@s = rand(4);
 	.@x += .@dx[.@s];
 	.@y += .@dy[.@s];
-	.@size = 3 * 'Mult / 10;
+	.@size = 3 * 'PackMult / 10;
 	for (.@i = 0; .@i < .@size && 'QueueAt < 'QueueLen; .@i++) {
 		areamonster instance_mapname('Map$), .@x - 2, .@y - 2, .@x + 2, .@y + 2, "--ja--", 'Queue['QueueAt], 1,
 			'Guide$ + "::OnRunMobDead";
 		if ('WayTier)
 			callfunc "F_WayScale", 1;
+		callfunc "F_RunHalf", 1;
 		'QueueAt++;
 	}
 	return;
@@ -635,9 +649,10 @@ function	script	F_DeepRelics	{
 			callfunc "F_DeepSpawn", .@x, .@y, 3;
 		}
 		areamonster instance_mapname('Map$), 'Roam[0], 'Roam[1], 'Roam[2], 'Roam[3], "--ja--",
-			'Mobs[rand(getarraysize('Mobs))], 15 * 'Mult / 10;
+			'Mobs[rand(getarraysize('Mobs))], 15 * 'PackMult / 10;
 		if ('WayTier)
-			callfunc "F_WayScale", 15 * 'Mult / 10;
+			callfunc "F_WayScale", 15 * 'PackMult / 10;
+		callfunc "F_RunHalf", 15 * 'PackMult / 10;
 	} else if (.@do$ == "mark") {
 		for (.@i = 0; .@i < 10; .@i++)
 			if ('Picked[.@i] && !'Dug[.@i])
@@ -695,9 +710,10 @@ function	script	F_DeepBraziers	{
 		}
 		'Step = 0;
 		areamonster instance_mapname('Map$), 'Roam[0], 'Roam[1], 'Roam[2], 'Roam[3], "--ja--",
-			'Mobs[rand(getarraysize('Mobs))], 15 * 'Mult / 10;
+			'Mobs[rand(getarraysize('Mobs))], 15 * 'PackMult / 10;
 		if ('WayTier)
-			callfunc "F_WayScale", 15 * 'Mult / 10;
+			callfunc "F_WayScale", 15 * 'PackMult / 10;
+		callfunc "F_RunHalf", 15 * 'PackMult / 10;
 	} else if (.@do$ == "mark") {
 		if ('Step < 4)
 			donpcevent instance_npcname('Brazier$ + 'Order['Step]) + "::OnMark";
@@ -841,7 +857,7 @@ function	script	F_DeepTotems	{
 			setunitdata 'Key[.@i], UMOB_HP, .@hp;
 			callfunc "F_DeepSpawn", 'KeyX[.@i], 'KeyY[.@i], 3;
 		}
-		'TotemCap = 15 * 'Mult / 10;
+		'TotemCap = 15 * 'PackMult / 10;
 	} else if (.@do$ == "mark")
 		callfunc "F_DeepKeyMarks", 0xAA44FF;
 	else if (.@do$ == "dead") {
@@ -912,7 +928,7 @@ function	script	F_DeepChampions	{
 
 // Last Stand (#176): three minutes of packs of the act's monsters ('Mobs) coming at the guide, bigger as the time
 // goes. 'StandTime, in seconds, only runs while a living player stands near the guide, so nobody wins it by walking
-// away, and a pack comes every 8 seconds while the map holds fewer than 20 monsters (more for a party).
+// away, and a pack comes every 8 seconds while the map holds fewer than 40 monsters (more for a party, 'PackMult).
 function	script	F_DeepStand	{
 	.@do$ = getarg(0);
 	if (.@do$ == "brief")
@@ -941,7 +957,7 @@ function	script	F_DeepStand	{
 					bc_map, "0xFFFF00";
 		}
 		'StandTick++;
-		if ('StandTick % 4 == 0 && mobcount(.@m$, "all") < 20 * 'Mult / 10) {
+		if ('StandTick % 4 == 0 && mobcount(.@m$, "all") < 20 * 'PackMult / 10) {
 			setarray .@dx, 0, 6, 0, -6;
 			setarray .@dy, 6, 0, -6, 0;
 			.@s = rand(4);
@@ -1127,6 +1143,7 @@ S_Start:
 	'BossMult = 'Mult;
 	if ('WayTier)
 		callfunc "F_WayStart";
+	'PackMult = 'Mult * 2;	// twice the monsters in each pack, each at half (F_RunHalf)
 	callfunc 'ObjFunc$, "start";
 	instance_announce 0, strnpcinfo(1) + ": Go! " + callfunc('ObjFunc$, "goal"), bc_map, "0xFFFF00";
 	callfunc 'ObjFunc$, "mark";

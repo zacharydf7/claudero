@@ -322,11 +322,13 @@ market,154,95,2	script	Homunculus Researcher#mk	4_M_ALCHE_C,{
 	close;
 }
 
-// F_HerbKill <monster>, <x>, <y>, <elite>, <account ids>, <count>, <level>: the kill hook (killhook.txt) for the Herb
-// Pouch. Each of the killer's party on the map with a pouch in use has an 8% chance of an herb for the monster's level:
-// a Red Herb below level 30, a Yellow one below 60 and a White one from 60, and from level 40 one in four is a Blue
-// Herb instead. Like the extra loot (loot.txt), it goes by a Waystone run's raised level, and monsters that give no
-// experience and the Christmas event's maps, which give only the event's own loot, drop none.
+// F_HerbKill <monster>, <x>, <y>, <elite>, <account ids>, <count>, <level>, <exp rate>, <drop rate>: the kill hook
+// (killhook.txt) for the Herb Pouch. Each of the killer's party on the map with a pouch in use has an 8% chance (less
+// from a monster that keeps less of its drop chances, UMOB_DROPRATE: a run's packs and the Bestiary's Echoes) of an
+// herb for the monster's level: a Red Herb below level 30, a Yellow one below 60 and a White one from 60, and from
+// level 40 one in four is a Blue Herb instead. Like the extra loot (loot.txt), it goes by a Waystone run's raised
+// level, and monsters that give no experience and the Christmas event's maps, which give only the event's own loot,
+// drop none.
 function	script	F_HerbKill	{
 	if (getarg(1) == 0 && getarg(2) == 0)
 		return;
@@ -336,9 +338,10 @@ function	script	F_HerbKill	{
 	if (getarg(6) > .@lv)
 		.@lv = getarg(6);
 	.@herb = .@lv < 30 ? 507 : (.@lv < 60 ? 508 : 509);
+	.@rate = getarg(8) > 0 ? getarg(8) : 100;
 	for (.@m = 0; .@m < getarg(5); .@m++) {
 		attachrid getelementofarray(getarg(4), .@m);
-		if (HerbPouch <= gettimetick(2) || rand(100) >= 8)
+		if (HerbPouch <= gettimetick(2) || rand(10000) >= 8 * .@rate)
 			continue;
 		makeitem .@lv >= 40 && !rand(4) ? 510 : .@herb, 1, "this", getarg(1), getarg(2), true, getcharid(0);
 	}

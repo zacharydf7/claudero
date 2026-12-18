@@ -9037,6 +9037,7 @@ Parameters (indexes) for monsters are:
 		a player kills it)
 	UMOB_DROPRATE (the percent of its drop chances the monster keeps, 100 normally: its own and MVP drops, and
 		npc/custom/loot.txt's rolls)
+	UMOB_EXPRATE (the percent of its base and job EXP the monster gives, 100 normally)
 
 -----
 

@@ -312,8 +312,9 @@ function	script	F_LegacyFind	{
 	return callfunc("F_LegacySlot", 4) + (#LegacyLv >= 50 ? 5 : 0) + callfunc("F_LegacyHighSlot", 4);
 }
 
-// F_LegacyKill <monster>, <sharers>: gives the attached player their Legacy XP for a kill shared by <sharers> party
-// members.
+// F_LegacyKill <monster>, <sharers>{, <exp rate>}: gives the attached player their Legacy XP for a kill shared by
+// <sharers> party members, at <exp rate> percent of it (UMOB_EXPRATE: half for a run's packs, F_RunHalf in
+// instances.txt). A rate of 0, from a monster that couldn't be found any more, counts as full.
 function	script	F_LegacyKill	{
 	.@sharers = getarg(1);
 	// In ten-thousandths of a point: 10 for each point of the monster's base EXP (already scaled by the server's EXP
@@ -326,6 +327,8 @@ function	script	F_LegacyKill	{
 		.@frac = getmonsterinfo(getarg(0), MOB_BASEEXP) * (10 + BaseLevel);
 	.@rate = getbattleflag("party_share_each_rate");
 	.@frac = .@frac * (.@sharers > 1 && .@rate > 0 ? .@rate : 100) / 100;
+	if (getarg(2, 100) > 0)
+		.@frac = .@frac * getarg(2, 100) / 100;
 	if (isequipped(61194))
 		.@frac = .@frac * 5 / 4;	// Heirloom Signet: +25%
 	.@frac += #LegacyFrac;

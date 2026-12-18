@@ -222,10 +222,12 @@ OnSetHall:
 
 // F_HallKill (a kill hook, killhook.txt): the Arcanum's card bonus, one more roll at each of the monster's cards, at
 // the bonus's percent of that card's own chance. The killer and each party member on the map roll with their own
-// account's bonus, and the cards each one gets are their personal loot.
+// account's bonus, and the cards each one gets are their personal loot. A monster that keeps less of its drop chances
+// (UMOB_DROPRATE, as in a run's packs and the Bestiary's Echoes) gives that much less of the bonus.
 function	script	F_HallKill	{
 	if (getarg(1) == 0 && getarg(2) == 0)
 		return;
+	.@rate = getarg(8) > 0 ? getarg(8) : 100;
 	getmobdrops(getarg(0));
 	for (.@m = 0; .@m < getarg(5); .@m++) {
 		attachrid getelementofarray(getarg(4), .@m);
@@ -234,7 +236,7 @@ function	script	F_HallKill	{
 			// The card's own chance (per 10,000, with the server's card rates already applied) times the bonus
 			// (percent).
 			if (getiteminfo($@MobDrop_item[.@i], ITEMINFO_TYPE) == IT_CARD
-				&& rand(1000000) < $@MobDrop_rate[.@i] * .@card)
+				&& rand(1000000) < $@MobDrop_rate[.@i] * .@card * .@rate / 100)
 				makeitem foilcard($@MobDrop_item[.@i]), 1, "this", getarg(1), getarg(2), true, getcharid(0),
 					$@MobDrop_rate[.@i];
 		}

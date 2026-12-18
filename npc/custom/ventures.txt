@@ -485,10 +485,13 @@ function	script	F_VenSay	{
 	return;
 }
 
-// F_VenSpawned <count>: the <count> monsters just spawned ($@mobid) with the run's event label get the usual kill
-// rewards (loot, uniques and the kill hooks) through UMOB_KILLEVENT. In an Empowered run, F_WayScale raises them to
-// the run's tier and sets it.
+// F_VenSpawned <count>{, <pack>}: the <count> monsters just spawned ($@mobid) with the run's event label get the usual
+// kill rewards (loot, uniques and the kill hooks) through UMOB_KILLEVENT. In an Empowered run, F_WayScale raises them
+// to the run's tier and sets it. With <pack> true they're one of the run's doubled packs ('PackMult), each at half its
+// EXP and drops (F_RunHalf in instances.txt).
 function	script	F_VenSpawned	{
+	if (getarg(1, false))
+		callfunc "F_RunHalf", getarg(0);
 	if ('WayTier) {
 		callfunc "F_WayScale", getarg(0);
 		return;
@@ -778,10 +781,10 @@ function	script	F_VenPacks	{
 		.@n = 0;
 		for (.@i = 0; .@i < getarraysize('PackMob); .@i++) {
 			'PackAt[.@i] = .@n;
-			'PackSize[.@i] = 'PackN[.@i] * 'Mult / 10;
+			'PackSize[.@i] = 'PackN[.@i] * 'PackMult / 10;
 			areamonster .@map$, 'PackX[.@i] - 5, 'PackY[.@i] - 5, 'PackX[.@i] + 5, 'PackY[.@i] + 5, "--ja--",
 				'PackMob[.@i], 'PackSize[.@i], 'Guide$ + "::OnRunMobDead";
-			callfunc "F_VenSpawned", 'PackSize[.@i];
+			callfunc "F_VenSpawned", 'PackSize[.@i], true;
 			for (.@j = 0; .@j < 'PackSize[.@i]; .@j++) {
 				'PackGid[.@n] = $@mobid[.@j];
 				.@n++;
@@ -815,8 +818,8 @@ function	script	F_VenPacks	{
 }
 
 // Nests: monsters that don't move ('NestMob at 'NestX, 'NestY, called 'NestNoun$), and that hatch monsters
-// ('HatchMob) around themselves every six seconds while they last: one each for one player, more for a party, up to
-// four live hatchlings per nest. Each nest is marked until it's destroyed. 'Nest holds the nests' IDs, 'NestDown marks
+// ('HatchMob) around themselves every six seconds while they last: two each for one player, more for a party, up to
+// eight live hatchlings per nest. Each nest is marked until it's destroyed. 'Nest holds the nests' IDs, 'NestDown marks
 // the ones destroyed and 'Hatch holds the live hatchlings' IDs. With 'NestBonus, destroying them all within that many
 // seconds is the Venture's optional objective ('StarBonus), announced with 'BonusGoal$, 'BonusWon$ and 'BonusLost$.
 function	script	F_VenNests	{
@@ -888,11 +891,11 @@ function	script	F_VenNests	{
 		deletearray 'Hatch[.@n], getarraysize('Hatch) - .@n;
 		for (.@i = 0; .@i < .@count; .@i++)
 			.@alive += callfunc("F_VenAlive", 'Nest[.@i]);
-		.@cap = .@alive * 4 * 'Mult / 10;
+		.@cap = .@alive * 4 * 'PackMult / 10;
 		for (.@i = 0; .@i < .@count; .@i++) {
 			if (!callfunc("F_VenAlive", 'Nest[.@i]))
 				continue;
-			for (.@j = 0; .@j < 'Mult / 10 && .@n < .@cap; .@j++) {
+			for (.@j = 0; .@j < 'Mult / 10 * 2 && .@n < .@cap; .@j++) {
 				// Empowered, raised to the tier with a quiet label: an endless stream of top-ups (F_WayKill) otherwise.
 				areamonster .@map$, 'NestX[.@i] - 3, 'NestY[.@i] - 3, 'NestX[.@i] + 3, 'NestY[.@i] + 3, "--ja--",
 					'HatchMob[rand(getarraysize('HatchMob))], 1, 'WayTier ? 'Guide$ + "::OnNoReward" : "";
@@ -900,6 +903,7 @@ function	script	F_VenNests	{
 					callfunc "F_WayScale", 1;
 					setunitdata $@mobid[0], UMOB_KILLEVENT, 0;
 				}
+				callfunc "F_RunHalf", 1;
 				'Hatch[.@n] = $@mobid[0];
 				.@n++;
 			}
@@ -1301,10 +1305,10 @@ function	script	F_MineTyrant	{
 		if ('Calls < 3 && .@b[UMOB_HP] * 100 / .@b[UMOB_MAXHP] <= 75 - 25 * 'Calls) {
 			'Calls++;
 			unittalk 'Boss, getmonsterinfo('BossId, MOB_NAME) + " : Diggers, to me!";
-			.@n = (2 + 'Calls) * 'Mult / 10;
+			.@n = (2 + 'Calls) * 'PackMult / 10;
 			areamonster .@map$, .@b[UMOB_X] - 6, .@b[UMOB_Y] - 6, .@b[UMOB_X] + 6, .@b[UMOB_Y] + 6, "--ja--",
 				'CallId, .@n, 'Guide$ + "::OnRunMobDead";
-			callfunc "F_VenSpawned", .@n;
+			callfunc "F_VenSpawned", .@n, true;
 			callfunc "F_MineShake", 5, "The Tyrant calls his diggers, and the roof cracks.";
 		}
 	}
@@ -1487,12 +1491,13 @@ function	script	F_HoardReward	{
 	return;
 }
 
-// callfunc("F_HoardHunt", <size>{, <warden>}): dragonkin come hunting, <size> of them around each player in the
-// tunnels, and a Hoard Warden with each pack when <warden> is true. None come while the map holds 40 more of the
-// run's monsters than the guards it started with ('Guards), for one player (more for a party). Returns how many came.
+// callfunc("F_HoardHunt", <size>{, <warden>}): dragonkin come hunting, twice <size> of them around each player in the
+// tunnels, each at half its EXP and drops (F_RunHalf in instances.txt), and a Hoard Warden with each pack when
+// <warden> is true. None come while the map holds 80 more of the run's monsters than the guards it started with
+// ('Guards), for one player (more for a party, 'PackMult). Returns how many came.
 function	script	F_HoardHunt	{
 	.@map$ = instance_mapname('Map$);
-	.@cap = 'Guards + 40 * 'Mult / 10;
+	.@cap = 'Guards + 40 * 'PackMult / 10;
 	.@n = getmapunits(BL_PC, .@map$, .@gid);
 	for (.@i = 0; .@i < .@n; .@i++) {
 		if (mobcount(.@map$, 'Guide$ + "::OnRunMobDead") >= .@cap)
@@ -1500,10 +1505,10 @@ function	script	F_HoardHunt	{
 		getmapxy(.@m$, .@x, .@y, BL_PC, .@gid[.@i]);
 		if (.@y >= 250)	// in the nest
 			continue;
-		for (.@j = 0; .@j < getarg(0); .@j++) {
+		for (.@j = 0; .@j < getarg(0) * 2; .@j++) {
 			areamonster .@map$, .@x - 5, .@y - 5, .@x + 5, .@y + 5, "--ja--", 'Mobs[rand(getarraysize('Mobs))], 1,
 				'Guide$ + "::OnRunMobDead";
-			callfunc "F_VenSpawned", 1;
+			callfunc "F_VenSpawned", 1, true;
 			.@came++;
 		}
 		if (getarg(1, false)) {
@@ -1556,15 +1561,15 @@ function	script	F_HoardRun	{
 		'LeaderName$ = strcharinfo(0);
 		setarray 'RewardFull, 'RewardExp, 'RewardJobExp, 'RewardZeny;
 		callfunc "F_HoardReward";
-		// The guards: three dragonkin at each pile, and four and a Hoard Warden at each gilded hoard (more dragonkin
+		// The guards: six dragonkin at each pile, and eight and a Hoard Warden at each gilded hoard (more dragonkin
 		// for a party).
 		for (.@i = 0; .@i < 16; .@i++) {
 			getmapxy(.@m$, .@x, .@y, BL_NPC, instance_npcname(callfunc("F_HoardPile", .@i)));
-			.@size = (.@i < 12 ? 3 : 4) * 'Mult / 10;
+			.@size = (.@i < 12 ? 3 : 4) * 'PackMult / 10;
 			for (.@j = 0; .@j < .@size; .@j++) {
 				areamonster .@map$, .@x - 4, .@y - 4, .@x + 4, .@y + 4, "--ja--", 'Mobs[rand(getarraysize('Mobs))], 1,
 					'Guide$ + "::OnRunMobDead";
-				callfunc "F_VenSpawned", 1;
+				callfunc "F_VenSpawned", 1, true;
 			}
 			'Guards += .@size;
 			if (.@i >= 12) {
@@ -1654,10 +1659,10 @@ function	script	F_HoardRun	{
 		if ('Calls < 3 && .@b[UMOB_HP] * 100 / .@b[UMOB_MAXHP] <= 75 - 25 * 'Calls) {
 			'Calls++;
 			unittalk 'Boss, getmonsterinfo('BossId, MOB_NAME) + " : Thieves! Kin, to me!";
-			for (.@j = 0; .@j < (2 + 'Calls) * 'Mult / 10; .@j++) {
+			for (.@j = 0; .@j < (2 + 'Calls) * 'PackMult / 10; .@j++) {
 				areamonster .@map$, .@b[UMOB_X] - 6, .@b[UMOB_Y] - 6, .@b[UMOB_X] + 6, .@b[UMOB_Y] + 6, "--ja--",
 					'Mobs[rand(getarraysize('Mobs))], 1, 'Guide$ + "::OnRunMobDead";
-				callfunc "F_VenSpawned", 1;
+				callfunc "F_VenSpawned", 1, true;
 			}
 		}
 	}
@@ -2978,9 +2983,9 @@ function	script	F_TemBakonawa	{
 		'Dives++;
 		.@x = 'SurfX['Surf];
 		.@y = 'SurfY['Surf];
-		areamonster .@map$, .@x - 3, .@y - 3, .@x + 3, .@y + 3, "--ja--", 'WillId, 3 * 'Mult / 10,
+		areamonster .@map$, .@x - 3, .@y - 3, .@x + 3, .@y + 3, "--ja--", 'WillId, 3 * 'PackMult / 10,
 			'Guide$ + "::OnRunMobDead";
-		callfunc "F_VenSpawned", 3 * 'Mult / 10;
+		callfunc "F_VenSpawned", 3 * 'PackMult / 10, true;
 		instance_announce 0, "Bakonawa dives under the lake, and its Wills rise from the water!", bc_map, "0xFF6666";
 	}
 	return 0;
@@ -3420,9 +3425,9 @@ function	script	F_AbbMaster	{
 	if (.@i == 0)
 		callfunc "F_AbbMonk", 'Master[.@i], 2, .@name$;
 	else if (.@i == 1) {
-		areamonster .@map$, .@x - 3, 'MasterY - 3, .@x + 3, 'MasterY + 3, "--ja--", 'AcolyteId, 3 * 'Mult / 10,
+		areamonster .@map$, .@x - 3, 'MasterY - 3, .@x + 3, 'MasterY + 3, "--ja--", 'AcolyteId, 3 * 'PackMult / 10,
 			'Guide$ + "::OnRunMobDead";
-		callfunc "F_VenSpawned", 3 * 'Mult / 10;
+		callfunc "F_VenSpawned", 3 * 'PackMult / 10, true;
 	}
 	setarray .@line$, "The fist is the first prayer.", "Kneel, and be cleansed.", "The bell tolls for you.";
 	unittalk 'Master[.@i], .@name$ + " : " + .@line$[.@i];

@@ -4073,6 +4073,7 @@
 	export_constant(UMOB_MOBID);
 	export_constant(UMOB_KILLEVENT);
 	export_constant(UMOB_DROPRATE);
+	export_constant(UMOB_EXPRATE);
 
 	/* unit control - homunculus */
 	export_constant(UHOM_SIZE);

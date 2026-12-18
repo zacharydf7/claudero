@@ -103,14 +103,14 @@ OnPCStatCalcEvent:
 // F_BestHook (a kill hook, killhook.txt): counts the kill of a monster that gives experience, as F_BestKill does.
 function	script	F_BestHook	{
 	if (getmonsterinfo(getarg(0), MOB_BASEEXP) > 0)
-		callfunc "F_BestKill", getarg(0), getarg(4), getarg(5);
+		callfunc "F_BestKill", getarg(0), getarg(4), getarg(5), getarg(7);
 	return;
 }
 
-// F_BestKill <monster>{, <account ids>, <count>}: counts a kill of it for the attached player and every party member
-// on the same map and alive (F_PartyHere in loot.txt, unless the kill hook already found them), and gives each their
-// Legacy XP for it (legacy.txt). A monster spawned with a death event doesn't run OnNPCKillEvent, so the scripts that
-// spawn such bosses call this from their event.
+// F_BestKill <monster>{, <account ids>, <count>{, <exp rate>}}: counts a kill of it for the attached player and every
+// party member on the same map and alive (F_PartyHere in loot.txt, unless the kill hook already found them), and gives
+// each their Legacy XP for it (legacy.txt), at <exp rate> percent (UMOB_EXPRATE) when it's given. A monster spawned
+// with a death event doesn't run OnNPCKillEvent, so the scripts that spawn such bosses call this from their event.
 function	script	F_BestKill	{
 	.@mob = getarg(0);
 	if (getargcount() > 1) {
@@ -128,7 +128,7 @@ function	script	F_BestKill	{
 		callfunc "F_BestCount", .@mob;
 		if (isequipped(61195))
 			callfunc "F_BestCount", .@mob;	// Naturalist's Spectacles: kills count twice
-		callfunc "F_LegacyKill", .@mob, .@n;
+		callfunc "F_LegacyKill", .@mob, .@n, getarg(3, 100);
 	}
 	attachrid .@here[0];
 	return;
