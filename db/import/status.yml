@@ -210,3 +210,20 @@ Body:
       NoDispell: true
     Script: |
       bonus2 bSubClass,Class_Boss, getstatus(SC_CAMP_ASH, 1);
+  # The Glassfall's dishes (#191): the stew's guard against ranged attacks and the tea's shorter cast time and
+  # after-cast delay.
+  - Status: Camp_Glass
+    Icon: EFST_PROTECT_DEF
+    Flags:
+      NoRemoveOnDead: true
+      NoDispell: true
+    Script: |
+      bonus bLongAtkDef, getstatus(SC_CAMP_GLASS, 1);
+  - Status: Camp_Storm
+    Icon: EFST_SKF_CAST
+    Flags:
+      NoRemoveOnDead: true
+      NoDispell: true
+    Script: |
+      bonus bCastrate, -getstatus(SC_CAMP_STORM, 1);
+      bonus bDelayrate, -getstatus(SC_CAMP_STORM, 1);

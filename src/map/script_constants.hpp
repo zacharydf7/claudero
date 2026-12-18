@@ -2022,6 +2022,8 @@
 	export_constant(SC_CAMP_WARD);
 	export_constant(SC_CAMP_FORGE);
 	export_constant(SC_CAMP_ASH);
+	export_constant(SC_CAMP_GLASS);
+	export_constant(SC_CAMP_STORM);
 
 /// Do not modify code below this, until the end of the API hook, since it will be automatically generated again
 /// @APIHOOK_START(EFST_CONST)

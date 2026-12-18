@@ -9,12 +9,13 @@
 //= to an earlier camp gets the same dishes as at the last one. A player can order everything the cook makes at once,
 //= or a usual of their own choosing, and the stew costs more for its strength (#91). Hunter's Rest's cook also makes
 //= two Emberfall dishes from Emberfall drops, for characters who have beaten the Valkyrie Queen (#164): a roast for ATK
-//= and MATK and a broth against bosses' blows.
+//= and MATK and a broth against bosses' blows. Dunewatch's cook makes two from the Glassfall's drops for them too
+//= (#191): a stew against ranged attacks and a tea for quicker casting.
 //= Act 1's cook is the one with the Spoiled Rations quest (act1_side.txt); the others are below.
 //= Meals use their own statuses or ones the Cash Shop's items don't (#54), so they stack with the +10 stat foods,
 //= resist potions, Battle Manuals and Bubble Gum. A stew is ordinary stat food, which stacks with the Cash Shop's;
-//= experience, drops and the broth's resist use SC_CAMP_EXP, SC_CAMP_DROP and SC_CAMP_WARD, and Emberfall's dishes
-//= SC_CAMP_FORGE and SC_CAMP_ASH. All but the resist
+//= experience, drops and the broth's resist use SC_CAMP_EXP, SC_CAMP_DROP and SC_CAMP_WARD, Emberfall's dishes
+//= SC_CAMP_FORGE and SC_CAMP_ASH, and the Glassfall's SC_CAMP_GLASS and SC_CAMP_STORM. All but the resist
 //= survive death (some through db/import/status.yml). A meal can be eaten again while its statuses are active, which
 //= starts its hour over (#75), but not while one of them is stronger than the meal's, whatever gave it: the meal would
 //= be wasted, or for ATK and MATK (which ignore levels) would replace the stronger effect with a weaker one.
@@ -58,13 +59,22 @@ function	script	F_CampMeal	{
 	.@emberZeny = 150000;
 	.@forge = 5;
 	.@guard = 10;
+	// The Glassfall's dishes (#191), from Dunewatch's cook for the same characters: Glass-Studded Pelt and Fused Glass
+	// for the stew, Storm Shard and Prism Dust for the tea, five of each.
+	setarray .@glass, 60411, 60408, 60410, 60409;
+	.@glassOpen = .@camp == 2 && checkquest(90404) == 2;
+	.@glassZeny = 200000;
+	.@ranged = 10;
+	.@cast = 8;
+	// Every dish and the menu's options after them.
+	.@dishes = 11;
 
 	// Each dish d: its name, its effect short enough for a menu option (they don't wrap) and in full, the act it first
 	// appears in, what it takes (.@na of the first common drop, .@nb of the second, .@nr of the rare one and .@zeny),
 	// and its statuses: .@count of them in .@sc, .@val and .@val2 from .@first. Most take five of each common drop and
-	// the act's price; Emberfall's take their own two drops (.@ia and .@ib) instead. .@here marks the dishes this cook
-	// makes for this character.
-	for (.@d = 0; .@d < 9; .@d++) {
+	// the act's price; Emberfall's and the Glassfall's take their own two drops (.@ia and .@ib) instead. .@here marks
+	// the dishes this cook makes for this character.
+	for (.@d = 0; .@d < .@dishes; .@d++) {
 		.@from[.@d] = 1;
 		.@ia[.@d] = .@a;
 		.@ib[.@d] = .@b;
@@ -160,8 +170,30 @@ function	script	F_CampMeal	{
 			setarray .@sc[.@s], SC_CAMP_ASH;
 			setarray .@val[.@s], .@guard;
 			break;
+		case 9:
+			.@name$[.@d] = "Glasshide stew";
+			.@short$[.@d] = .@ranged + "% less ranged damage";
+			.@effect$[.@d] = .@ranged + "% less damage from ranged attacks";
+			.@glassDish[.@d] = 1;
+			.@ia[.@d] = .@glass[0];
+			.@ib[.@d] = .@glass[1];
+			.@zeny[.@d] = .@glassZeny;
+			setarray .@sc[.@s], SC_CAMP_GLASS;
+			setarray .@val[.@s], .@ranged;
+			break;
+		case 10:
+			.@name$[.@d] = "Stormglass tea";
+			.@short$[.@d] = "-" + .@cast + "% cast time and delay";
+			.@effect$[.@d] = .@cast + "% shorter cast time and after-cast delay";
+			.@glassDish[.@d] = 1;
+			.@ia[.@d] = .@glass[2];
+			.@ib[.@d] = .@glass[3];
+			.@zeny[.@d] = .@glassZeny;
+			setarray .@sc[.@s], SC_CAMP_STORM;
+			setarray .@val[.@s], .@cast;
+			break;
 		}
-		.@here[.@d] = .@act >= .@from[.@d] && (!.@emberDish[.@d] || .@emberOpen);
+		.@here[.@d] = .@act >= .@from[.@d] && (!.@emberDish[.@d] || .@emberOpen) && (!.@glassDish[.@d] || .@glassOpen);
 		.@count[.@d] = getarraysize(.@sc) - .@s;
 		.@s += .@count[.@d];
 		if (.@from[.@d] < getarraysize(.@price))
@@ -176,32 +208,32 @@ function	script	F_CampMeal	{
 	// select hides an empty option but still counts it, so the dishes this cook doesn't make are left out without
 	// renumbering the rest.
 	// .@mine marks the dishes this cook makes.
-	for (.@d = 0; .@d < 9; .@d++) {
+	for (.@d = 0; .@d < .@dishes; .@d++) {
 		.@menu$[.@d] = .@here[.@d] ? .@name$[.@d] + " (" + .@short$[.@d] + ")" : "";
 		if (.@here[.@d])
 			.@mine = .@mine | (1 << .@d);
 	}
-	.@menu$[9] = "Everything on the menu";
-	.@menu$[10] = CampUsual ? "My usual" : "";
-	.@menu$[11] = "Choose my usual";
-	.@menu$[12] = "Never mind";
+	.@menu$[.@dishes] = "Everything on the menu";
+	.@menu$[.@dishes + 1] = CampUsual ? "My usual" : "";
+	.@menu$[.@dishes + 2] = "Choose my usual";
+	.@menu$[.@dishes + 3] = "Never mind";
 	.@pick = select(implode(.@menu$, ":")) - 1;
-	switch (.@pick) {
-	case 9:
-		.@want = (1 << 9) - 1;
+	switch (.@pick - .@dishes) {
+	case 0:
+		.@want = (1 << .@dishes) - 1;
 		break;
-	case 10:
+	case 1:
 		.@want = CampUsual;
 		break;
-	case 11:
+	case 2:
 		// Dishes another cook makes keep their mark here, out of sight, for when the player orders there.
 		.@want = CampUsual;
 		while (1) {
-			for (.@d = 0; .@d < 9; .@d++)
+			for (.@d = 0; .@d < .@dishes; .@d++)
 				.@opt$[.@d] = .@here[.@d] ? ((.@want & (1 << .@d)) ? "[x] " : "[ ] ") + .@name$[.@d] : "";
-			.@opt$[9] = "Done";
+			.@opt$[.@dishes] = "Done";
 			.@o = select(implode(.@opt$, ":")) - 1;
-			if (.@o == 9)
+			if (.@o == .@dishes)
 				break;
 			.@want = .@want ^ (1 << .@o);
 		}
@@ -218,7 +250,7 @@ function	script	F_CampMeal	{
 		mes "Got it. That's your usual at any camp from now on. Want it now?";
 		next;
 		break;
-	case 12:
+	case 3:
 		close;
 	default:
 		.@want = 1 << .@pick;
@@ -226,7 +258,7 @@ function	script	F_CampMeal	{
 
 	// Dishes this cook doesn't make are left out, which also stops a tampered client from ordering a hidden one, and so
 	// are those something stronger already outdoes. A status that isn't active reads 0, below every meal's value.
-	for (.@d = 0; .@d < 9; .@d++) {
+	for (.@d = 0; .@d < .@dishes; .@d++) {
 		if (!(.@want & (1 << .@d)) || !.@here[.@d])
 			continue;
 		.@stronger = 0;

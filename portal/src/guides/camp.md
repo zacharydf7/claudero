@@ -38,6 +38,11 @@ zeny each:
 - **Forgefire roast:** ATK and MATK +5%. Takes 5 Forge Heartcoal and 5 Smoldering Hide.
 - **Ashcap broth:** 10% less damage from boss monsters. Takes 5 Soulfire Spores and 5 Blazeroot Fiber.
 
+Once you've beaten her, Dunewatch's cook also makes two dishes from the Glassfall's drops, at 200,000 zeny each:
+
+- **Glasshide stew:** 10% less damage from ranged attacks. Takes 5 Glass-Studded Pelt and 5 Fused Glass.
+- **Stormglass tea:** cast time and after-cast delay 8% shorter. Takes 5 Storm Shard and 5 Prism Dust.
+
 Meals stack with the Cash Shop's stat foods, resist potions, Battle Manuals and Bubble Gum. Every meal but the
 warding broth lasts through death. Eating a meal again while it's working starts its hour over, but the cook won't
 serve a dish while something stronger is already giving you the same boost.

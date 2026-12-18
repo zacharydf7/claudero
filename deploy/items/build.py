@@ -335,6 +335,11 @@ def meals(tables):
         dish = ('the forgefire roast', 'the ashcap broth')[i // 2]
         tables.uses[item].append(row('Camp Cook', 'Act 1 camp', name=dish, amount=5,
                                      note='after beating the Valkyrie Queen'))
+    # The Glassfall's two, the same way from Act 2's cook.
+    for i, item in enumerate(array(body, '@glass')):
+        dish = ('the glasshide stew', 'the stormglass tea')[i // 2]
+        tables.uses[item].append(row('Camp Cook', 'Act 2 camp', name=dish, amount=5,
+                                     note='after beating the Valkyrie Queen'))
 
 
 def album(tables):

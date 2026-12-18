@@ -525,7 +525,9 @@ to the next, so a new player always knows where to go and never has to look up a
   and Obsidian Sentinels guard it, three of their cards make a set, and they drop Sealed Linen and Obsidian Slivers.
   The Sealed King waits in the maze's far corner with Meteor Storm, the Sealed King's Blade and a trophy. The card
   album lists three Glassfall sets, Glassrain Flats, the Glasstorm Wastes and the Sealed Tomb, under a Glassfall
-  heading after Emberfall's, in no act either.
+  heading after Emberfall's, in no act either. Dunewatch's Camp Cook makes characters who have beaten the Valkyrie Queen
+  two dishes from Glassfall drops (meals.txt): a glasshide stew (10% less damage from ranged attacks) and a stormglass
+  tea (cast time and after-cast delay 8% shorter).
 - Every act map is a clone of an official map with its own name, monsters and NPCs, so official content stays where
   it was and can be replaced piece by piece. deploy/maps.py builds the clones on the server and in the client.
 - Each area shows its name and recommended power when a player walks in.
