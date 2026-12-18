@@ -4,10 +4,12 @@
 //= gave experience and drops until the owners retired it (#138); it stays in the list, offered by no cook, so the
 //= dishes keep their numbers in each player's usual and it can come back. Each later act's cook adds one dish to the
 //= menu (#52, #64): HIT, FLEE and CRIT from Act 2, ATK and MATK from Act 3, Max HP and SP with their recovery from Act
-//= 4, and more healing received in Act 5. Prices and every boost but experience, drops and healing grow with the act. A
-//= player can order everything the cook makes at once, or a usual of their own choosing, and the stew costs more for
-//= its strength (#91). Hunter's Rest's cook also makes two Emberfall dishes from Emberfall drops, for characters who
-//= have beaten the Valkyrie Queen (#164): a roast for ATK and MATK and a broth against bosses' blows.
+//= 4, and more healing received in Act 5. Prices and every boost but experience, drops and healing grow with the act.
+//= Every cook makes the menu of the furthest act whose camp the character has opened (#192), so a hunter who comes back
+//= to an earlier camp gets the same dishes as at the last one. A player can order everything the cook makes at once,
+//= or a usual of their own choosing, and the stew costs more for its strength (#91). Hunter's Rest's cook also makes
+//= two Emberfall dishes from Emberfall drops, for characters who have beaten the Valkyrie Queen (#164): a roast for ATK
+//= and MATK and a broth against bosses' blows.
 //= Act 1's cook is the one with the Spoiled Rations quest (act1_side.txt); the others are below.
 //= Meals use their own statuses or ones the Cash Shop's items don't (#54), so they stack with the +10 stat foods,
 //= resist potions, Battle Manuals and Bubble Gum. A stew is ordinary stat food, which stacks with the Cash Shop's;
@@ -18,11 +20,15 @@
 //= be wasted, or for ATK and MATK (which ignore levels) would replace the stronger effect with a weaker one.
 //============================================================
 
-// callfunc "F_CampMeal", <act>: the Camp Cook's menu for that act. A player's usual is a bit for each dish in
+// callfunc "F_CampMeal", <act>: the menu of that act's Camp Cook. A player's usual is a bit for each dish in
 // CampUsual, on the character since builds want different meals.
 function	script	F_CampMeal	{
-	.@act = getarg(0);
+	.@camp = getarg(0);
 	setarray .@price, 0, 1500, 6000, 15000, 30000, 50000;
+	.@act = .@camp;
+	for (.@k = .@camp + 1; .@k < getarraysize(.@price); .@k++)
+		if (getd("A" + .@k + "Open"))
+			.@act = .@k;
 	// Two common drops of the act's monsters, and a rarer one for the feast. By act: Sticky Webfoot and Mushroom Spore;
 	// Shining Scales and White Herb; Meat and Turtle Shell; Petite Diablo's Horn and Burning Heart; Dragon Scale and Ice
 	// Piece. The feast takes Eluniums in Acts 1 and 2 and Oridecons after.
@@ -48,7 +54,7 @@ function	script	F_CampMeal	{
 	// Emberfall drops each: Forge Heartcoal and Smoldering Hide for the roast, Soulfire Spores and Blazeroot Fiber for
 	// the broth, five of each (deploy/items/build.py lists them that way).
 	setarray .@ember, 60178, 60401, 60403, 60405;
-	.@emberOpen = .@act == 1 && checkquest(90404) == 2;
+	.@emberOpen = .@camp == 1 && checkquest(90404) == 2;
 	.@emberZeny = 150000;
 	.@forge = 5;
 	.@guard = 10;
@@ -145,7 +151,7 @@ function	script	F_CampMeal	{
 			break;
 		case 8:
 			.@name$[.@d] = "Ashcap broth";
-			.@short$[.@d] = .@guard + "% less damage from bosses";
+			.@short$[.@d] = .@guard + "% less boss damage";
 			.@effect$[.@d] = .@guard + "% less damage from boss monsters";
 			.@emberDish[.@d] = 1;
 			.@ia[.@d] = .@ember[2];
@@ -167,7 +173,7 @@ function	script	F_CampMeal	{
 	mes "[Camp Cook]";
 	mes "Sit down and eat something. A good meal keeps a hunter going for an hour.";
 	next;
-	// select hides an empty option but still counts it, so an earlier cook leaves out a later act's dishes without
+	// select hides an empty option but still counts it, so the dishes this cook doesn't make are left out without
 	// renumbering the rest.
 	// .@mine marks the dishes this cook makes.
 	for (.@d = 0; .@d < 9; .@d++) {

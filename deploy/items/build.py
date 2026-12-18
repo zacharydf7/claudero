@@ -327,8 +327,9 @@ def meals(tables):
     for key, name in (('@ingA', 'meals'), ('@ingB', 'meals')):
         for act, item in enumerate(array(body, key)):
             if act:
-                tables.uses[item].append(row('Camp Cook', f'Act {act} camp', name=name,
-                                             note='the amount depends on the dish'))
+                tables.uses[item].append(row('Camp Cook', 'Every camp', name=name,
+                                             note=f"while Act {act}'s camp is the furthest you've opened; "
+                                                  'the amount depends on the dish'))
     # Emberfall's two dishes, two drops each, from Act 1's cook once the Valkyrie Queen is beaten.
     for i, item in enumerate(array(body, '@ember')):
         dish = ('the forgefire roast', 'the ashcap broth')[i // 2]

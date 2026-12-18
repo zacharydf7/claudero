@@ -5,9 +5,11 @@ Master who hires out mercenaries.
 
 ## The Camp Cook
 
-Each meal lasts an hour and takes zeny plus monster drops from the cook's act. Ingredients in your Kafra storage and
-bought lockers count too. You can order a single dish, everything the cook makes at once, or your usual: a set of dishes
-you choose for each character and can change at any cook. Every cook makes the ones on their menu.
+Each meal lasts an hour and takes zeny plus monster drops. Every cook makes the menu of the furthest act whose camp
+you've opened, at that act's prices and with its drops, so coming back to an earlier camp gets you the same dishes as
+the furthest one. Ingredients in your Kafra storage and bought lockers count too. You can order a single dish,
+everything the cook makes at once, or your usual: a set of dishes you choose for each character and can change at any
+cook; a cook serves the ones on its menu.
 
 Unless noted below, a dish takes 5 of each drop and the act's price. The prices, by act, are 1,500, 6,000, 15,000,
 30,000 and 50,000 zeny. The drops:
@@ -18,7 +20,7 @@ Unless noted below, a dish takes 5 of each drop and the act's price. The prices,
 - **Act 4:** Little Evil Horn and Burning Heart.
 - **Act 5:** Dragon Scale and Ice Cubic.
 
-Each later act's cook adds a dish, and every boost except healing grows with the act:
+Each later act adds a dish, and every boost except healing grows with the act:
 
 - **Hearty stew** (every act): every stat +5 in Act 1, up to +25 in Act 5. Takes 10 of the first drop and three times
   the act's price.
