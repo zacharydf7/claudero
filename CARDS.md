@@ -914,6 +914,11 @@ The Glassfall, Act 2's areas for third classes (#191), has cards a step above Em
 | Squall Wisp | Glasstorm Wastes | Weapon | Physical and magic damage against Water monsters +15%; ATK +20; MATK +5% |
 | Old Stormfang | Glasstorm Wastes | Shield | Damage taken from Brute and Demon monsters -15%; Max HP +8%; Cannot be knocked back |
 | Glasstorm Serpent (chase) | Glasstorm Wastes | Headgear | ATK +6%; MATK +6%; Damage taken from Wind attacks -15%; Immune to Silence |
+| Woken Legionnaire | The Sealed Tomb | Weapon | ATK +25; Damage against Undead and Demon monsters +10% |
+| Glass-Bound Mummy | The Sealed Tomb | Armor | Max HP +8%; Damage taken from Undead attacks -15%; Immune to Curse |
+| Tomb Seer | The Sealed Tomb | Headgear | INT +3; Ghost magic damage +15%; Resistance to Silence +50% |
+| Obsidian Sentinel | The Sealed Tomb | Shield | DEF +10; Damage taken from Earth attacks -15%; Max HP +6%; Resistance to Stun +50% |
+| The Sealed King (chase) | The Sealed Tomb | Garment | Damage taken from Undead and Dark attacks -20%; Max HP +10%; ATK +4%; MATK +4% |
 
 The endgame's guardians (ENDGAME.md) drop cards of their own, a step above the act bosses' cards:
 
@@ -969,6 +974,9 @@ cards and the bonus.
 | Forgeborn | Einherjar Forge | Einherjar Knight, Einherjar Assassin, Einherjar Smith | Max HP +5%, ATK +3%, DEF +2 |
 | Forged | Emberfall Road | Ember Boar, Slagback Beetle, Scorched Ape | Max HP +6%, damage taken from Fire attacks -10%, damage against Demon monsters +10% |
 | Soulfire | Emberfall Hollow | Soulcap, Kindlefly, Coal Roach | Max HP +5%, Max SP +5%, damage taken from Fire attacks -10% |
+| Glassfused | Glassrain Flats | Glassfire Salamander, Shardaxe Kobold, Prism Moth | Max HP +6%, damage taken from Earth attacks -10%, damage against Formless monsters +10% |
+| Stormglass | Glasstorm Wastes | Shardmane Wolf, Tempest Eye, Whirling Shard | Max HP +5%, damage taken from Wind attacks -10%, FLEE +10 |
+| Sealed | The Sealed Tomb | Woken Legionnaire, Glass-Bound Mummy, Obsidian Sentinel | Max HP +6%, damage taken from Undead monsters -10%, damage against Undead monsters +10% |
 
 ## Next
 

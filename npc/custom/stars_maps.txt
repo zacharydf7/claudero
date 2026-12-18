@@ -398,13 +398,20 @@ function	script	F_StarData	{
 	$@StarMobs$[63] = " 31505 31506 31507 31508 31509 ";
 	$@StarBosses$[63] = " 31517 ";
 	$@StarChests[63] = 1;
-	setarray $@StarSpotX[504], 365, 59, 164, 241; setarray $@StarSpotY[504], 164, 50, 258, 71; $@StarSpots[126] = 4;
+	setarray $@StarSpotX[504], 342, 54, 156, 200; setarray $@StarSpotY[504], 238, 75, 290, 129; $@StarSpots[126] = 4;
 	$@StarMaps$[64] = "a2_glass02"; $@StarNames$[64] = "Glasstorm Wastes";
 	$@StarRegion[64] = 8; $@StarHunt[64] = 500; $@StarTier[64] = 3;
 	$@StarMobs$[64] = " 31510 31511 31512 31513 31514 ";
 	$@StarBosses$[64] = " 31520 ";
 	$@StarChests[64] = 1;
-	setarray $@StarSpotX[512], 246, 106, 341, 35; setarray $@StarSpotY[512], 357, 151, 89, 271; $@StarSpots[128] = 4;
+	setarray $@StarSpotX[512], 265, 74, 348, 100; setarray $@StarSpotY[512], 343, 183, 96, 335; $@StarSpots[128] = 4;
+	$@StarMaps$[65] = "a2_sealed"; $@StarNames$[65] = "The Sealed Tomb";
+	$@StarRegion[65] = 8; $@StarHunt[65] = 500; $@StarTier[65] = 3;
+	$@StarMobs$[65] = " 31521 31522 31523 31524 ";
+	$@StarBosses$[65] = " 31525 ";
+	$@StarChests[65] = 2;
+	setarray $@StarSpotX[520], 138, 197, 8, 28; setarray $@StarSpotY[520], 108, 223, 179, 63; $@StarSpots[130] = 4;
+	setarray $@StarSpotX[524], 68, 95, 111; setarray $@StarSpotY[524], 140, 77, 163; $@StarSpots[131] = 3;
 	return;
 }
 
@@ -510,5 +517,7 @@ xm_toy02,131,250,0	duplicate(StarChest)	Treasure Chest#xm_toy02_1	1324,8,8
 a1_ember01,219,63,0	duplicate(StarChest)	Treasure Chest#a1_ember01_0	1324,8,8
 a1_ember02,41,141,0	duplicate(StarChest)	Treasure Chest#a1_ember02_0	1324,8,8
 a1_ember03,196,209,0	duplicate(StarChest)	Treasure Chest#a1_ember03_0	1324,8,8
-a2_glass01,365,164,0	duplicate(StarChest)	Treasure Chest#a2_glass01_0	1324,8,8
-a2_glass02,246,357,0	duplicate(StarChest)	Treasure Chest#a2_glass02_0	1324,8,8
+a2_glass01,342,238,0	duplicate(StarChest)	Treasure Chest#a2_glass01_0	1324,8,8
+a2_glass02,265,343,0	duplicate(StarChest)	Treasure Chest#a2_glass02_0	1324,8,8
+a2_sealed,138,108,0	duplicate(StarChest)	Treasure Chest#a2_sealed_0	1324,8,8
+a2_sealed,68,140,0	duplicate(StarChest)	Treasure Chest#a2_sealed_1	1324,8,8

@@ -518,8 +518,12 @@ to the next, so a new player always knows where to go and never has to look up a
   with a card and an exclusive unique: on the flats the Sunfire Scarab, the Glasshide Mammoth and Glassmaw, and in the
   wastes the Squall Wisp, Old Stormfang and the Glasstorm Serpent. The bosses cast area spells after a warning and
   stand in the Guild Hall's trophy room. Glasswright Nadim on the flats wants their glass and embers, and Stormwatcher
-  Samira in the wastes wants the storm's wolves and eyes thinned (act2_side.txt). The Sealed Tomb under the Valley of
-  Kings comes next.
+  Samira in the wastes wants the storm's wolves and eyes thinned (act2_side.txt). The fire also cracked open the
+  Sealed Tomb (120 to 125), a maze older than the Sun King's under the Wastes (the Nightmare Pyramid's maze). Samira
+  then sends players after its three glass seals, one on the flats and two in the wastes (The Sealed Door), and the
+  door in the middle of the wastes opens for those who found them. Woken Legionnaires, Glass-Bound Mummies, Tomb Seers
+  and Obsidian Sentinels guard it, three of their cards make a set, and they drop Sealed Linen and Obsidian Slivers.
+  The Sealed King waits in the maze's far corner with Meteor Storm, the Sealed King's Blade and a trophy.
 - Every act map is a clone of an official map with its own name, monsters and NPCs, so official content stays where
   it was and can be replaced piece by piece. deploy/maps.py builds the clones on the server and in the client.
 - Each area shows its name and recommended power when a player walks in.

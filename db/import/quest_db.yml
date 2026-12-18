@@ -201,6 +201,8 @@ Body:
         Count: 15
       - Mob: A2_TEMPEST_EYE
         Count: 15
+  - Id: 92011
+    Title: The Sealed Door
   # Act 3's side quests (npc/custom/act3_side.txt).
   - Id: 93001
     Title: The Antivenom

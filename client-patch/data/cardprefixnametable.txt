@@ -2034,6 +2034,11 @@
 63201#Squall#
 63202#Stormfang#
 63203#Serpentine#
+63204#Legionary#
+63205#Glass-Bound#
+63206#Seeing#
+63207#Sentry#
+63208#Unsealed#
 74174#Deviant#
 74198#of True Sight#
 74001#Lucky#
@@ -2862,6 +2867,11 @@
 73201#Squall#
 73202#Stormfang#
 73203#Serpentine#
+73204#Legionary#
+73205#Glass-Bound#
+73206#Seeing#
+73207#Sentry#
+73208#Unsealed#
 73786#Barkskin#
 73787#Lost#
 73788#Graveborn#
@@ -3722,6 +3732,10 @@
 83199#Glasshide#
 83201#Squall#
 83202#Stormfang#
+83204#Legionary#
+83205#Glass-Bound#
+83206#Seeing#
+83207#Sentry#
 83786#Barkskin#
 83787#Lost#
 83788#Graveborn#

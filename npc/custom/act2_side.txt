@@ -10,7 +10,7 @@
 //= Hides (Tanner, Chittering Canyon), The Tomb Robber (Tomb Warden, Valley of Kings), Wanted: Elites (Bounty Board,
 //= daily), Hold the Oasis (Mirage Oasis), The Surveyor's Cairns (Cartographer, Windswept Wastes and the fields around
 //= it), The Sun King's Chronicle (Archivist, Sun King's Descent), Glass From the Sky (Glasswright Nadim, Glassrain
-//= Flats) and Eye of the Storm (Stormwatcher Samira, Glasstorm Wastes)
+//= Flats), and Eye of the Storm and The Sealed Door (Stormwatcher Samira, Glasstorm Wastes)
 //============================================================
 
 //===== The Silted Well ======================================
@@ -615,13 +615,74 @@ a2_glass02,191,27,4	script	Stormwatcher Samira	4_F_JOB_HUNTER,{
 		getitem 60003, 2;	// Ascension Shard
 		getitem 60005, 1;	// Radiant Shard
 		close;
+	}
+	switch (checkquest(92011)) {
+	case -1:
+		mes "Something out there still feeds the storm. It pours up out of the ground in the middle of the wastes, " +
+			"through a stair of black glass.";
+		mes "There's a tomb down there, older than the Sun King's. Its door was shut with three glass seals. The fire " +
+			"cracked them loose and the storm carried them off: one onto Glassrain Flats, two somewhere out here.";
+		mes "Find all three. Whoever sealed that door wanted it to stay shut, and I'd like to know why.";
+		mes "^777777(" + callfunc("F_PowerLine", 116, 120) + ")^000000";
+		next;
+		if (select("I'll find them:Not now") == 2)
+			close;
+		setquest 92011;
+		mes "[Stormwatcher Samira]";
+		mes "They glow when the light hits them. Watch for the glint.";
+		close;
+	case 1:
+		if (A2Seals != 7) {
+			mes "You've found " + callfunc("F_BitCount", A2Seals) + " of the 3 seals. Still out there: " +
+				callfunc("F_PiecesLeft", 92011) + ".";
+			close;
+		}
+		completequest 92011;
+		mes "All three. Look at the writing on them: it isn't a name. It's a warning. Whoever's in that tomb was " +
+			"a king once, and he was sealed in alive.";
+		mes "The door will open for the seals now. If you go down, go ready.";
+		getexp 1400000, 1100000;
+		Zeny += 80000;
+		close;
 	default:
-		mes "Something out there still feeds the storm. But it's quieter. Thank you.";
+		mes "The Sealed King is down there. While he's awake, the storm won't stop.";
 		close;
 	}
 
 OnInit:
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90404) == 2 && checkquest(92010) == -1";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(92010) == 1 && checkquest(92010, HUNTING) == 2";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(92010) == 2 && checkquest(92011) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(92011) == 1 && A2Seals == 7";
 	end;
 }
+
+// The Sealed Door: the three glass seals Stormwatcher Samira sends characters to find, bits in A2Seals. Finding all
+// three opens the Sealed Tomb (act2.txt).
+-	script	GlassSeal	-1,{
+	.@bit = atoi(strnpcinfo(2));
+	if (checkquest(92011) != 1 || A2Seals & 1 << .@bit) {
+		mes "A disc of thick blue glass, half buried in the sand.";
+		close;
+	}
+	mes "A disc of thick blue glass, half buried in the sand, with a crack across it. Old writing runs around its " +
+		"edge, and in the middle is the mark of a crown struck through with a bar.";
+	A2Seals |= 1 << .@bit;
+	questinfo_refresh;
+	close2;
+	dispbottom "Glass seals found: " + callfunc("F_BitCount", A2Seals) + " of 3.";
+	if (A2Seals != 7)
+		dispbottom "Still out there: " + callfunc("F_PiecesLeft", 92011) + ".";
+	end;
+
+OnInit:
+	// A mark over each one still to find while the quest is active (the template itself has no place on a map).
+	if (strnpcinfo(2) != "")
+		questinfo QTYPE_CLICKME, QMARK_PURPLE,
+			"checkquest(92011) == 1 && !(A2Seals & " + (1 << atoi(strnpcinfo(2))) + ")";
+	end;
+}
+
+a2_glass01,165,253,4	duplicate(GlassSeal)	Glass Seal#0	4_ENERGY_BLUE
+a2_glass02,315,106,4	duplicate(GlassSeal)	Glass Seal#1	4_ENERGY_BLUE
+a2_glass02,115,315,4	duplicate(GlassSeal)	Glass Seal#2	4_ENERGY_BLUE

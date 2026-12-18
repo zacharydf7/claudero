@@ -232,10 +232,12 @@ CLONES += [
     ("a1_ember03", "mag_dun03", "Forgefall Crater", 159),  # where the forge's heart came down
 ]
 # Glassfall (npc/custom/act2.txt, #191): Sunscorch Flats and the Windswept Wastes where the forge's fire fused the sand,
-# for third classes. Act 2's, last for the same reason, with the originals' music for now.
+# and the Sealed Tomb under them, for third classes. Act 2's, last for the same reason, with the originals' music for
+# now (the Pyramids' for the tomb, whose original has none of its own).
 CLONES += [
     ("a2_glass01", "rockrdg1", "Glassrain Flats", None),
     ("a2_glass02", "ve_fild01", "Glasstorm Wastes", None),
+    ("a2_sealed", "moc_prydn1", "The Sealed Tomb", 22),
 ]
 
 BEGIN = "// --- Custom maps, written by deploy/maps.py ---"

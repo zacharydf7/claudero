@@ -1882,4 +1882,5 @@ a1_ember02.rsw#bgm\\159.mp3#
 a1_ember03.rsw#bgm\\159.mp3#
 a2_glass01.rsw#bgm\\172.mp3#
 a2_glass02.rsw#bgm\\105.mp3#
+a2_sealed.rsw#bgm\\22.mp3#
 // --- End of custom maps ---

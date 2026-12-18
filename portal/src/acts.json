@@ -2803,6 +2803,26 @@
      ],
      "items": [],
      "counters": []
+    },
+    {
+     "id": 92011,
+     "title": "The Sealed Door",
+     "kind": "side",
+     "daily": false,
+     "giver": "Stormwatcher Samira",
+     "place": "Glasstorm Wastes",
+     "area": "Glassfall",
+     "description": "A tomb under the Glasstorm Wastes was shut with three glass seals, and the storm scattered them: one on Glassrain Flats and two in the wastes. Find all three, then return to Stormwatcher Samira by the wastes' waypoint.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A2Seals",
+       "count": 3,
+       "label": "seals",
+       "bits": true
+      }
+     ]
     }
    ],
    "respawns": [
@@ -3554,6 +3574,16 @@
      "minutes": [
       22,
       30
+     ]
+    },
+    {
+     "map": "a2_sealed",
+     "place": "The Sealed Tomb",
+     "mob": 31525,
+     "amount": 1,
+     "minutes": [
+      30,
+      45
      ]
     }
    ]

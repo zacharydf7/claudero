@@ -3961,6 +3961,16 @@ uniquecastpos "AM_DEMONSTRATION", 5, @skillx, @skilly;''', exclusive=True),
          'autobonus "{ bonus bAtkRate,8; bonus bAspdRate,10; }",80,5000,BF_WEAPON,"{ specialeffect2 '
          'EF_POTION_BERSERK; }";'),
     ], [(3, 15, 30), (17, 96, 192), (4, 15, 30)], exclusive=True, stats={'Attack': 220}),
+    # The Sealed Tomb (npc/custom/act2.txt): the Sealed King's blade.
+    Unique(61516, "Sealed King's Blade", 1163, 125, [], 'Sealed in with its king, and just as eager to get out.', [
+        ('STR +4, ATK +25', 'bonus bStr,4; bonus bBaseAtk,25;'),
+        ("Ignores 25% of monsters' DEF", 'bonus2 bIgnoreDefRaceRate,RC_All,25;'),
+        ('Damage against Boss monsters +12%', 'bonus2 bAddClass,Class_Boss,12;'),
+        ('ATK +20%', 'bonus bAtkRate,20;'),
+        ('Attacks have an 8% chance to break the seal for 6 seconds: ATK +10% and ASPD +10%',
+         'autobonus "{ bonus bAtkRate,10; bonus bAspdRate,10; }",80,6000,BF_WEAPON,"{ specialeffect2 '
+         'EF_POTION_BERSERK; }";'),
+    ], [(3, 15, 30), (17, 96, 192), (5, 15, 30)], exclusive=True, stats={'Attack': 280}),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),

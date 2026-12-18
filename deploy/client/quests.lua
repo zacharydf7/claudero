@@ -251,6 +251,14 @@ QuestInfoList[92010] = {
 	Summary = "Glasstorm Wastes"
 }
 
+QuestInfoList[92011] = {
+	Title = "The Sealed Door",
+	Description = {
+		"A tomb under the Glasstorm Wastes was shut with three glass seals, and the storm scattered them: one on Glassrain Flats and two in the wastes. Find all three, then return to Stormwatcher Samira by the wastes' waypoint."
+	},
+	Summary = "Glassfall"
+}
+
 -- Act 3's side quests (npc/custom/act3_side.txt)
 QuestInfoList[93001] = {
 	Title = "The Antivenom",

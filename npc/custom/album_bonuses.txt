@@ -971,6 +971,11 @@ OnInit:
 	callsub S_Card, 63201, 91, 2, 3, 5, 6, 8, 13, 2, 4, 6, 8, 10, 16, 1, 2, 3, 4, 5;	// Squall Wisp Card
 	callsub S_Card, 63202, 73, 2, 3, 5, 6, 8, 75, 2, 3, 5, 6, 8, 8, 1, 2, 3, 4, 5, 28, 1, 2, 3, 4, 5;	// Old Stormfang Card
 	callsub S_Card, 63203, 14, 1, 2, 3, 4, 5, 16, 1, 2, 3, 4, 5, 109, 2, 3, 5, 6, 8, 132, 1000, 2000, 3000, 4000, 5000;	// Glasstorm Serpent Card
+	callsub S_Card, 63204, 13, 3, 5, 8, 10, 13, 59, 1, 2, 3, 4, 5, 51, 1, 2, 3, 4, 5;	// Woken Legionnaire Card
+	callsub S_Card, 63205, 8, 1, 2, 3, 4, 5, 107, 2, 3, 5, 6, 8, 129, 1000, 2000, 3000, 4000, 5000;	// Glass-Bound Mummy Card
+	callsub S_Card, 63206, 3, 1, 2, 3, 3, 3, 96, 2, 3, 5, 6, 8, 132, 500, 1000, 1500, 2000, 2500;	// Tomb Seer Card
+	callsub S_Card, 63207, 28, 1, 2, 3, 4, 5, 101, 2, 3, 5, 6, 8, 8, 1, 2, 3, 4, 5, 135, 500, 1000, 1500, 2000, 2500;	// Obsidian Sentinel Card
+	callsub S_Card, 63208, 107, 2, 4, 6, 8, 10, 100, 2, 4, 6, 8, 10, 8, 1, 2, 3, 4, 5, 14, 1, 2, 3, 4, 4, 16, 1, 2, 3, 4, 4;	// The Sealed King Card
 	callsub S_Card, 63786, 8, 2, 3, 4, 5, 6, 2, 1, 2, 2, 2, 2;	// Withered Willow Card
 	callsub S_Card, 63787, 83, 4, 7, 11, 14, 18, 7, 30, 60, 90, 120, 150;	// Lost Woodsman Card
 	callsub S_Card, 63788, 13, 2, 4, 6, 8, 10, 142, 150, 300, 450, 600, 750;	// Grave Spore Card

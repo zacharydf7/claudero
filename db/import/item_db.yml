@@ -3327,6 +3327,22 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
+  - Id: 60413
+    AegisName: Sealed_Linen
+    Name: Sealed Linen
+    Type: Etc
+    Buy: 1000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60414
+    AegisName: Obsidian_Sliver
+    Name: Obsidian Sliver
+    Type: Etc
+    Buy: 1000
+    Weight: 10
+    Flags:
+      BuyingStore: true
   # The Hatter's costumes (npc/custom/hatter.txt): each shows one hat's look over the wearer's real headgear,
   # and the Hatter makes it from a plain copy of that hat.
   - Id: 60137
@@ -10233,6 +10249,79 @@ Body:
       bonus bMatkRate,6;
       bonus2 bSubEle,Ele_Wind,15;
       bonus2 bResEff,Eff_Silence,10000;
+  - Id: 63204
+    AegisName: Woken_Legionnaire_Card
+    Name: Woken Legionnaire Card
+    Type: Card
+    Buy: 22600
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bBaseAtk,25;
+      bonus2 bAddRace,RC_Undead,10;
+      bonus2 bAddRace,RC_Demon,10;
+  - Id: 63205
+    AegisName: Glass_Bound_Mummy_Card
+    Name: Glass-Bound Mummy Card
+    Type: Card
+    Buy: 22800
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,8;
+      bonus2 bSubEle,Ele_Undead,15;
+      bonus2 bResEff,Eff_Curse,10000;
+  - Id: 63206
+    AegisName: Tomb_Seer_Card
+    Name: Tomb Seer Card
+    Type: Card
+    Buy: 23000
+    Weight: 10
+    Locations:
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bInt,3;
+      bonus2 bMagicAtkEle,Ele_Ghost,15;
+      bonus2 bResEff,Eff_Silence,5000;
+  - Id: 63207
+    AegisName: Obsidian_Sentinel_Card
+    Name: Obsidian Sentinel Card
+    Type: Card
+    Buy: 23200
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bDef,10;
+      bonus2 bSubEle,Ele_Earth,15;
+      bonus bMaxHPrate,6;
+      bonus2 bResEff,Eff_Stun,5000;
+  - Id: 63208
+    AegisName: The_Sealed_King_Card
+    Name: The Sealed King Card
+    Type: Card
+    Buy: 23400
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubEle,Ele_Undead,20;
+      bonus2 bSubEle,Ele_Dark,20;
+      bonus bMaxHPrate,10;
+      bonus bAtkRate,4;
+      bonus bMatkRate,4;
   # Uniques: fixed powers on an existing base, with its stats and sprite. They use IDs 61000-61999 (crafting.txt
   # refuses that range), drop unidentified from npc/custom/loot.txt with a server announcement, and show a red pillar.
   # Client names, sprites and descriptions are in client-patch/SystemEN/itemInfo_C.lua.
@@ -24364,6 +24453,34 @@ Body:
       bonus2 bAddSize,Size_Large,10;
       bonus bAtkRate,20;
       autobonus "{ bonus bAtkRate,8; bonus bAspdRate,10; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_POTION_BERSERK; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61516
+    AegisName: Sealed_Kings_Blade
+    Name: Sealed King's Blade
+    Type: Weapon
+    SubType: 2hSword
+    Buy: 74000
+    Weight: 2500
+    Attack: 280
+    Range: 1
+    Jobs:
+      Crusader: true
+      Knight: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 5
+    Refineable: true
+    EquipLevelMin: 125
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,4; bonus bBaseAtk,25;
+      bonus2 bIgnoreDefRaceRate,RC_All,25;
+      bonus2 bAddClass,Class_Boss,12;
+      bonus bAtkRate,20;
+      autobonus "{ bonus bAtkRate,10; bonus bAspdRate,10; }",80,6000,BF_WEAPON,"{ specialeffect2 EF_POTION_BERSERK; }";
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -62793,6 +62910,126 @@ Body:
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 685161
+    AegisName: Sealed_Kings_Blade_S1
+    Original: Sealed_Kings_Blade
+    Name: Sealed King's Blade
+    Type: Weapon
+    SubType: 2hSword
+    Buy: 74000
+    Weight: 2500
+    Attack: 280
+    Range: 1
+    Jobs:
+      Crusader: true
+      Knight: true
+    Slots: 1
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 5
+    Refineable: true
+    EquipLevelMin: 125
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,4; bonus bBaseAtk,25;
+      bonus2 bIgnoreDefRaceRate,RC_All,25;
+      bonus2 bAddClass,Class_Boss,12;
+      bonus bAtkRate,20;
+      autobonus "{ bonus bAtkRate,10; bonus bAspdRate,10; }",80,6000,BF_WEAPON,"{ specialeffect2 EF_POTION_BERSERK; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 685162
+    AegisName: Sealed_Kings_Blade_S2
+    Original: Sealed_Kings_Blade
+    Name: Sealed King's Blade
+    Type: Weapon
+    SubType: 2hSword
+    Buy: 74000
+    Weight: 2500
+    Attack: 280
+    Range: 1
+    Jobs:
+      Crusader: true
+      Knight: true
+    Slots: 2
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 5
+    Refineable: true
+    EquipLevelMin: 125
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,4; bonus bBaseAtk,25;
+      bonus2 bIgnoreDefRaceRate,RC_All,25;
+      bonus2 bAddClass,Class_Boss,12;
+      bonus bAtkRate,20;
+      autobonus "{ bonus bAtkRate,10; bonus bAspdRate,10; }",80,6000,BF_WEAPON,"{ specialeffect2 EF_POTION_BERSERK; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 685163
+    AegisName: Sealed_Kings_Blade_S3
+    Original: Sealed_Kings_Blade
+    Name: Sealed King's Blade
+    Type: Weapon
+    SubType: 2hSword
+    Buy: 74000
+    Weight: 2500
+    Attack: 280
+    Range: 1
+    Jobs:
+      Crusader: true
+      Knight: true
+    Slots: 3
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 5
+    Refineable: true
+    EquipLevelMin: 125
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,4; bonus bBaseAtk,25;
+      bonus2 bIgnoreDefRaceRate,RC_All,25;
+      bonus2 bAddClass,Class_Boss,12;
+      bonus bAtkRate,20;
+      autobonus "{ bonus bAtkRate,10; bonus bAspdRate,10; }",80,6000,BF_WEAPON,"{ specialeffect2 EF_POTION_BERSERK; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 685164
+    AegisName: Sealed_Kings_Blade_S4
+    Original: Sealed_Kings_Blade
+    Name: Sealed King's Blade
+    Type: Weapon
+    SubType: 2hSword
+    Buy: 74000
+    Weight: 2500
+    Attack: 280
+    Range: 1
+    Jobs:
+      Crusader: true
+      Knight: true
+    Slots: 4
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 5
+    Refineable: true
+    EquipLevelMin: 125
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,4; bonus bBaseAtk,25;
+      bonus2 bIgnoreDefRaceRate,RC_All,25;
+      bonus2 bAddClass,Class_Boss,12;
+      bonus bAtkRate,20;
+      autobonus "{ bonus bAtkRate,10; bonus bAspdRate,10; }",80,6000,BF_WEAPON,"{ specialeffect2 EF_POTION_BERSERK; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 681921
     AegisName: Second_Wind_Sash_S1
     Original: Second_Wind_Sash
@@ -81405,6 +81642,89 @@ Body:
       bonus bMatkRate,7;
       bonus2 bSubEle,Ele_Wind,18;
       bonus2 bResEff,Eff_Silence,10000;
+  - Id: 73204
+    AegisName: Foil_Woken_Legionnaire_Card
+    Name: Foil Woken Legionnaire Card
+    Original: Woken_Legionnaire_Card
+    Type: Card
+    Buy: 22600
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bBaseAtk,30;
+      bonus2 bAddRace,RC_Undead,12;
+      bonus2 bAddRace,RC_Demon,12;
+  - Id: 73205
+    AegisName: Foil_Glass_Bound_Mummy_Card
+    Name: Foil Glass-Bound Mummy Card
+    Original: Glass_Bound_Mummy_Card
+    Type: Card
+    Buy: 22800
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHPrate,9;
+      bonus2 bSubEle,Ele_Undead,18;
+      bonus2 bResEff,Eff_Curse,10000;
+  - Id: 73206
+    AegisName: Foil_Tomb_Seer_Card
+    Name: Foil Tomb Seer Card
+    Original: Tomb_Seer_Card
+    Type: Card
+    Buy: 23000
+    Weight: 10
+    Locations:
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bInt,4;
+      bonus2 bMagicAtkEle,Ele_Ghost,18;
+      bonus2 bResEff,Eff_Silence,6000;
+  - Id: 73207
+    AegisName: Foil_Obsidian_Sentinel_Card
+    Name: Foil Obsidian Sentinel Card
+    Original: Obsidian_Sentinel_Card
+    Type: Card
+    Buy: 23200
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bDef,12;
+      bonus2 bSubEle,Ele_Earth,18;
+      bonus bMaxHPrate,7;
+      bonus2 bResEff,Eff_Stun,6000;
+  - Id: 73208
+    AegisName: Foil_The_Sealed_King_Card
+    Name: Foil The Sealed King Card
+    Original: The_Sealed_King_Card
+    Type: Card
+    Buy: 23400
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Undead,24;
+      bonus2 bSubEle,Ele_Dark,24;
+      bonus bMaxHPrate,12;
+      bonus bAtkRate,5;
+      bonus bMatkRate,5;
   - Id: 73786
     AegisName: Foil_Withered_Willow_Card
     Name: Foil Withered Willow Card
@@ -95254,6 +95574,71 @@ Body:
       bonus2 bSubRace,RC_Demon,21;
       bonus bMaxHPrate,11;
       bonus bNoKnockback;
+  - Id: 83204
+    AegisName: Elite_Woken_Legionnaire_Card
+    Name: Elite Woken Legionnaire Card
+    Original: Woken_Legionnaire_Card
+    Type: Card
+    Buy: 22600
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bBaseAtk,35;
+      bonus2 bAddRace,RC_Undead,14;
+      bonus2 bAddRace,RC_Demon,14;
+  - Id: 83205
+    AegisName: Elite_Glass_Bound_Mummy_Card
+    Name: Elite Glass-Bound Mummy Card
+    Original: Glass_Bound_Mummy_Card
+    Type: Card
+    Buy: 22800
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,11;
+      bonus2 bSubEle,Ele_Undead,21;
+      bonus2 bResEff,Eff_Curse,10000;
+  - Id: 83206
+    AegisName: Elite_Tomb_Seer_Card
+    Name: Elite Tomb Seer Card
+    Original: Tomb_Seer_Card
+    Type: Card
+    Buy: 23000
+    Weight: 10
+    Locations:
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,5;
+      bonus2 bMagicAtkEle,Ele_Ghost,21;
+      bonus2 bResEff,Eff_Silence,7000;
+  - Id: 83207
+    AegisName: Elite_Obsidian_Sentinel_Card
+    Name: Elite Obsidian Sentinel Card
+    Original: Obsidian_Sentinel_Card
+    Type: Card
+    Buy: 23200
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDef,14;
+      bonus2 bSubEle,Ele_Earth,21;
+      bonus bMaxHPrate,8;
+      bonus2 bResEff,Eff_Stun,7000;
   - Id: 83786
     AegisName: Elite_Withered_Willow_Card
     Name: Elite Withered Willow Card

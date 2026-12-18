@@ -1188,3 +1188,12 @@ Body:
       bonus bMaxHPrate,5;
       bonus2 bSubEle,Ele_Wind,10;
       bonus bFlee,10;
+  - Combos:
+      - Combo:
+          - Woken_Legionnaire_Card
+          - Glass_Bound_Mummy_Card
+          - Obsidian_Sentinel_Card
+    Script: |
+      bonus bMaxHPrate,6;
+      bonus2 bSubRace,RC_Undead,10;
+      bonus2 bAddRace,RC_Undead,10;

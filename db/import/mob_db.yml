@@ -25055,6 +25055,212 @@ Body:
       - Item: Glasstorm_Serpent_Card
         Rate: 1
         StealProtected: true
+  - Id: 31521
+    AegisName: A2_WOKEN_LEGIONNAIRE
+    Name: Woken Legionnaire
+    Level: 120
+    Hp: 221600
+    BaseExp: 10040
+    JobExp: 12900
+    Attack: 1666
+    Attack2: 296
+    Defense: 168
+    MagicDefense: 57
+    Str: 169
+    Agi: 127
+    Vit: 97
+    Int: 73
+    Dex: 152
+    Luk: 73
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Undead
+    Element: Undead
+    ElementLevel: 2
+    WalkSpeed: 160
+    AttackDelay: 1000
+    AttackMotion: 384
+    DamageMotion: 288
+    Ai: 13
+    Drops:
+      - Item: Sealed_Linen
+        Rate: 3000
+      - Item: Obsidian_Sliver
+        Rate: 800
+      - Item: Glassheart_Ember
+        Rate: 300
+      - Item: Woken_Legionnaire_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31522
+    AegisName: A2_GLASS_BOUND_MUMMY
+    Name: Glass-Bound Mummy
+    Level: 121
+    Hp: 233800
+    BaseExp: 10530
+    JobExp: 13540
+    Attack: 1554
+    Attack2: 121
+    Defense: 175
+    MagicDefense: 58
+    Str: 158
+    Agi: 134
+    Vit: 106
+    Int: 38
+    Dex: 142
+    Luk: 54
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Undead
+    Element: Undead
+    ElementLevel: 3
+    WalkSpeed: 200
+    AttackDelay: 988
+    AttackMotion: 288
+    DamageMotion: 768
+    Ai: 13
+    Drops:
+      - Item: Sealed_Linen
+        Rate: 3000
+      - Item: Obsidian_Sliver
+        Rate: 800
+      - Item: Glassheart_Ember
+        Rate: 300
+      - Item: Glass_Bound_Mummy_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31523
+    AegisName: A2_TOMB_SEER
+    Name: Tomb Seer
+    Level: 122
+    Hp: 190000
+    BaseExp: 8340
+    JobExp: 10750
+    Attack: 1692
+    Attack2: 306
+    Defense: 142
+    MagicDefense: 64
+    Str: 134
+    Agi: 158
+    Vit: 83
+    Int: 74
+    Dex: 185
+    Luk: 74
+    AttackRange: 9
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demon
+    Element: Undead
+    ElementLevel: 3
+    WalkSpeed: 180
+    AttackDelay: 1000
+    AttackMotion: 384
+    DamageMotion: 288
+    Ai: 05
+    Drops:
+      - Item: Obsidian_Sliver
+        Rate: 3000
+      - Item: Sealed_Linen
+        Rate: 800
+      - Item: Glassheart_Ember
+        Rate: 300
+      - Item: Tomb_Seer_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31524
+    AegisName: A2_OBSIDIAN_SENTINEL
+    Name: Obsidian Sentinel
+    Level: 123
+    Hp: 260300
+    BaseExp: 11930
+    JobExp: 15330
+    Attack: 1665
+    Attack2: 130
+    Defense: 179
+    MagicDefense: 60
+    Str: 160
+    Agi: 136
+    Vit: 108
+    Int: 40
+    Dex: 144
+    Luk: 56
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Formless
+    Element: Earth
+    ElementLevel: 4
+    WalkSpeed: 250
+    AttackDelay: 988
+    AttackMotion: 288
+    DamageMotion: 768
+    Ai: 05
+    Drops:
+      - Item: Obsidian_Sliver
+        Rate: 3000
+      - Item: Sealed_Linen
+        Rate: 800
+      - Item: Glassheart_Ember
+        Rate: 300
+      - Item: Obsidian_Sentinel_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31525
+    AegisName: A2_SEALED_KING
+    Name: The Sealed King
+    Level: 125
+    Hp: 3490000
+    BaseExp: 85120
+    JobExp: 109090
+    Attack: 2354
+    Attack2: 807
+    Defense: 190
+    MagicDefense: 112
+    Str: 205
+    Agi: 133
+    Vit: 128
+    Int: 157
+    Dex: 173
+    Luk: 83
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Undead
+    Element: Undead
+    ElementLevel: 4
+    WalkSpeed: 200
+    AttackDelay: 212
+    AttackMotion: 384
+    DamageMotion: 360
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Sealed_Linen
+        Rate: 8000
+      - Item: Obsidian_Sliver
+        Rate: 5000
+      - Item: Glassheart_Ember
+        Rate: 3000
+      - Item: Gold_Chest_Key
+        Rate: 5000
+      - Item: Oridecon
+        Rate: 2500
+      - Item: Elunium
+        Rate: 2500
+      - Item: Old_Violet_Box
+        Rate: 2000
+      - Item: Sealed_Kings_Blade
+        Rate: 150
+      - Item: The_Sealed_King_Card
+        Rate: 1
+        StealProtected: true
   # Official boss-class monsters that our maps spawn in crowds (4 or more on a map) or that come back within 5 minutes
   # (deploy/test_hunt.py checks the list). They fight like bosses but drop loot like normal monsters, since the boss
   # drop rates, uniques, Warding Seals and catalysts are for the few true mini-bosses (MD_CROWD in src/common/mmo.hpp).

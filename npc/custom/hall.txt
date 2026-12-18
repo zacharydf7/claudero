@@ -94,7 +94,7 @@ OnInit:
 		31032, 31033, 31052, 31053, 31054, 31055, 31081, 31082, 31083, 31084, 31085, 31086, 31087, 31088, 31089,
 		31090, 31091, 31113, 31114, 31130, 31142, 31152, 31172, 31183, 31200, 31220, 31241, 31064, 31065,
 		31395, 31396, 31397, 31398, 31430, 31438, 31440, 31444, 31462, 31468, 31477, 31485, 31499, 31502, 31503,
-		31517, 31520;
+		31517, 31520, 31525;
 	setarray .TrophyWhere$, "in Wolfrun Hills", "in the Moonlit Hollows F1", "in the Moonlit Hollows F4",
 		"in the Embalmer's Crypt", "in the Burrow F2", "in the Mirage Oasis", "in the Sun King's Sanctum",
 		"in the Rootdeep F2", "in the Deep Jungle", "in Smugglers' Cove", "in the Tyrant's Throne",
@@ -114,7 +114,8 @@ OnInit:
 		"for all five stars in the Labyrinth", "for all five stars in the Dragon's Hoard",
 		"for all five stars in the Tournament of Champions", "for all five stars in the Last Caravan",
 		"for all five stars in the Sunken Temple", "for all five stars in the Fallen Monastery", "on Emberfall Road",
-		"in Emberfall Hollow", "in Forgefall Crater", "on Glassrain Flats", "in the Glasstorm Wastes";
+		"in Emberfall Hollow", "in Forgefall Crater", "on Glassrain Flats", "in the Glasstorm Wastes",
+		"in the Sealed Tomb";
 	bindatcmd "hall", strnpcinfo(3) + "::OnHallCommand";
 	bindatcmd "sethall", strnpcinfo(3) + "::OnSetHall", 99, 99;
 	// Last, since a boss missing from .Trophy would make inarray -1, which ends the script.
@@ -874,6 +875,7 @@ guild_hall,282,88,4	duplicate(HallTrophy)	Kindled Queen#ht55	1147
 guild_hall,274,88,4	duplicate(HallTrophy)	Heartfire#ht56	1832
 guild_hall,266,88,4	duplicate(HallTrophy)	Glassmaw#ht57	2532
 guild_hall,284,88,4	duplicate(HallTrophy)	Glasstorm Serpent#ht58	1716
+guild_hall,282,84,4	duplicate(HallTrophy)	The Sealed King#ht59	2476
 
 // The Ventures' bosses, along the hall's south wall below the east room
 guild_hall,268,76,0	duplicate(HallTrophy)	Poring King#ht46	1090

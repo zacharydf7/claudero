@@ -1735,4 +1735,5 @@ a1_ember02.rsw#Emberfall Hollow#
 a1_ember03.rsw#Forgefall Crater#
 a2_glass01.rsw#Glassrain Flats#
 a2_glass02.rsw#Glasstorm Wastes#
+a2_sealed.rsw#The Sealed Tomb#
 // --- End of custom maps ---

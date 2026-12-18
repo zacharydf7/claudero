@@ -11,7 +11,9 @@
 //= The Glassfall, for third classes who have beaten Act 5 (the Valkyrie Queen, quest 90404, #191): when the Queen
 //= fell, the Einherjar Forge's fire rained on the desert too and fused the sand into glass. Glassrain Flats and the
 //= Glasstorm Wastes are Sunscorch Flats and the Windswept Wastes where it fell, with glassed versions of their
-//= creatures. A glittering portal in Sunscorch Flats' north-west pocket, near the road from the camp, leads in.
+//= creatures. A glittering portal in Sunscorch Flats' north-west pocket, near the road from the camp, leads in. The
+//= fire also cracked open the Sealed Tomb, a maze far older than the Sun King's under the Glasstorm Wastes, whose
+//= door opens for characters who have found the three seals that kept it shut (The Sealed Door, act2_side.txt).
 //============================================================
 
 a2_camp	mapflag	town
@@ -32,6 +34,7 @@ a2_dun03	mapflag	loadevent
 a2_dun04	mapflag	loadevent
 a2_glass01	mapflag	loadevent
 a2_glass02	mapflag	loadevent
+a2_sealed	mapflag	loadevent
 
 //===== Warps ================================================
 // As in Act 1, each warp sits where the original map's own warp was, and exits whose original neighbors aren't part
@@ -119,6 +122,19 @@ OnTouch:
 a2_glass01,50,298,0	warp	a2_glass01_fild01	1,1,a2_fild01,50,294
 a2_glass01,371,206,0	warp	a2_glass01_glass02	1,1,a2_glass02,183,24
 a2_glass02,184,20,0	warp	a2_glass02_glass01	1,1,a2_glass01,367,206
+
+// The Sealed Tomb: its door stands in the middle of the Glasstorm Wastes, and opens for characters who have found its
+// three seals (The Sealed Door, act2_side.txt, $@A2Unlock).
+a2_glass02,215,188,0	script	Sealed Door	WARPNPC,1,1,{
+OnTouch:
+	if (callfunc("F_ActLocked", 2, inarray($@A2Maps$, "a2_sealed"))) {
+		dispbottom "A stair of black glass leads down to a door with three empty hollows in it. It won't move.";
+		end;
+	}
+	warp "a2_sealed", 10, 10;
+	end;
+}
+a2_sealed,6,7,0	warp	a2_sealed_glass02	1,1,a2_glass02,215,184
 
 //===== Spawns ===============================================
 // The act's bosses are in db/import/mob_db.yml. Old Sawtooth also comes out for a player on its quest
@@ -313,6 +329,16 @@ a2_glass02,0,0	boss_monster	Squall Wisp	31518,1,900000
 a2_glass02,0,0	boss_monster	Old Stormfang	31519,1,600000
 a2_glass02,0,0	boss_monster	Glasstorm Serpent	31520,1,1350000,450000
 
+// The Sealed Tomb (120-125): the tomb's dead and its guards, woken by the fire. Woken Legionnaires come to their own
+// kind's aid and cut through armor; Glass-Bound Mummies curse and stun; Tomb Seers cast Soul Strike and silence from
+// range; and Obsidian Sentinels strike the ground and stun. The Sealed King waits in the maze's far corner, casts
+// Meteor Storm after a long warning, and calls Woken Legionnaires when he's hurt.
+a2_sealed,0,0	monster	Woken Legionnaire	31521,40
+a2_sealed,0,0	monster	Glass-Bound Mummy	31522,36
+a2_sealed,0,0	monster	Tomb Seer	31523,30
+a2_sealed,0,0	monster	Obsidian Sentinel	31524,30
+a2_sealed,220,219,4,4	boss_monster	The Sealed King	31525,1,1800000,900000
+
 //===== Areas ================================================
 // Act 2's areas and waypoints, for the area banners and waypoints in acts.txt.
 
@@ -321,19 +347,22 @@ a2_glass02,0,0	boss_monster	Glasstorm Serpent	31520,1,1350000,450000
 
 OnInit:
 	setarray $@A2Maps$, "a2_camp", "a2_fild01", "a2_crypt", "a2_fild02", "a2_hive01", "a2_hive02", "a2_fild03",
-		"a2_fild04", "a2_fild05", "a2_dun01", "a2_dun02", "a2_dun03", "a2_dun04", "a2_glass01", "a2_glass02";
+		"a2_fild04", "a2_fild05", "a2_dun01", "a2_dun02", "a2_dun03", "a2_dun04", "a2_glass01", "a2_glass02",
+		"a2_sealed";
 	setarray $@A2Names$, "Dunewatch", "Sunscorch Flats", "Embalmer's Crypt", "Chittering Canyon", "The Burrow F1",
 		"The Burrow F2", "Windswept Wastes", "Mirage Oasis", "Valley of Kings", "Sun King's Descent F1",
-		"Sun King's Descent F2", "Sun King's Descent F3", "Sun King's Sanctum", "Glassrain Flats", "Glasstorm Wastes";
-	setarray $@A2MinLevel, 0, 33, 35, 38, 43, 45, 41, 45, 47, 49, 50, 51, 53, 112, 116;
-	setarray $@A2MaxLevel, 0, 38, 40, 43, 46, 48, 46, 50, 52, 52, 53, 54, 56, 115, 118;
+		"Sun King's Descent F2", "Sun King's Descent F3", "Sun King's Sanctum", "Glassrain Flats", "Glasstorm Wastes",
+		"The Sealed Tomb";
+	setarray $@A2MinLevel, 0, 33, 35, 38, 43, 45, 41, 45, 47, 49, 50, 51, 53, 112, 116, 120;
+	setarray $@A2MaxLevel, 0, 38, 40, 43, 46, 48, 46, 50, 52, 52, 53, 54, 56, 115, 118, 125;
 	// The quest a character must have finished to travel to an area, 0 for none (F_ActLocked in acts.txt): the
-	// Glassfall opens with the Valkyrie Queen's.
-	setarray $@A2Unlock[13], 90404, 90404;
+	// Glassfall opens with the Valkyrie Queen's, and the Sealed Tomb with The Sealed Door.
+	setarray $@A2Unlock[13], 90404, 90404, 92011;
 	setarray $@A2WaypointMaps$, "a2_camp", "a2_fild01", "a2_crypt", "a2_fild02", "a2_hive01", "a2_hive02", "a2_fild03",
-		"a2_fild04", "a2_fild05", "a2_dun01", "a2_dun02", "a2_dun03", "a2_dun04", "a2_glass01", "a2_glass02";
-	setarray $@A2WaypointX, 334, 37, 119, 49, 367, 102, 183, 147, 36, 21, 78, 35, 24, 50, 183;
-	setarray $@A2WaypointY, 204, 246, 8, 249, 44, 144, 24, 366, 263, 229, 203, 262, 27, 294, 24;
+		"a2_fild04", "a2_fild05", "a2_dun01", "a2_dun02", "a2_dun03", "a2_dun04", "a2_glass01", "a2_glass02",
+		"a2_sealed";
+	setarray $@A2WaypointX, 334, 37, 119, 49, 367, 102, 183, 147, 36, 21, 78, 35, 24, 50, 183, 10;
+	setarray $@A2WaypointY, 204, 246, 8, 249, 44, 144, 24, 366, 263, 229, 203, 262, 27, 294, 24, 10;
 	end;
 }
 
@@ -354,6 +383,7 @@ a2_dun03,40,258,4	duplicate(Waypoint)	Waypoint#111	1_JOURNEY_STONE_D,3,3
 a2_dun04,30,30,4	duplicate(Waypoint)	Waypoint#112	1_JOURNEY_STONE_D,3,3
 a2_glass01,54,294,4	duplicate(Waypoint)	Waypoint#113	1_JOURNEY_STONE_F,3,3
 a2_glass02,187,29,4	duplicate(Waypoint)	Waypoint#114	1_JOURNEY_STONE_F,3,3
+a2_sealed,13,12,4	duplicate(Waypoint)	Waypoint#115	1_JOURNEY_STONE_D,3,3
 
 //===== Caravan ==============================================
 // The Caravan Masters travel between the camps the character has opened: Dunewatch once it has beaten the Moonlit Lady

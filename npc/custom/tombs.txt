@@ -95,6 +95,8 @@ OnInit:
 	setarray .Cost31518, 60410, 15;	// Squall Wisp
 	setarray .Cost31519, 60411, 10;	// Old Stormfang
 	setarray .Cost31520, 60410, 20;	// Glasstorm Serpent
+	// a2_sealed: Sealed Linen
+	setarray .Cost31525, 60413, 25;	// The Sealed King
 	// a3_root01: Borer Grit
 	setarray .Cost31270, 60105, 10;	// Elder Rootworm
 	// a3_root02: Rotsilk, Deep Ore
