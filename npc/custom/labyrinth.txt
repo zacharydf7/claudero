@@ -57,9 +57,9 @@ OnPCStatCalcEvent:
 	if (!callfunc("F_LabIn"))
 		end;
 	if (LabFav[0])
-		bonus3 bAutoSpell, MG_FIREBOLT, 5, 50 * LabFav[0];
+		bonus3 bAutoSpell, "MG_FIREBOLT", 5, 50 * LabFav[0];
 	if (LabFav[2]) {
-		bonus3 bAutoSpellWhenHit, MG_FIREBALL, 5, 50 * LabFav[2];
+		bonus3 bAutoSpellWhenHit, "MG_FIREBALL", 5, 50 * LabFav[2];
 		bonus2 bSubEle, Ele_Fire, 10 * LabFav[2];
 	}
 	if (LabFav[3])

@@ -27,7 +27,7 @@ OnInit:
 	.AreaBoost = 15;
 	setarray .Share, 60, 15, 25;
 	// The main damage skills F_PowerNext weighs against plain swings, each at its top level: callsub S_Skill,
-	// <skill>, <top level>, <ratio %>, <stat or 0>, <ratio % per point of the stat>, <hits the ratio applies to>,
+	// "<skill>", <top level>, <ratio %>, <stat or 0>, <ratio % per point of the stat>, <hits the ratio applies to>,
 	// <variable cast ms>, <fixed cast ms>, <after-cast delay ms>, <cooldown ms>, <kind>: .Magic for spells,
 	// .Leveled for ratios renewal raises with base level past 99 (RE_LVL_DMOD; Jyumonjikiri's, which
 	// uses 120, is scaled to match), .Area for skills that hit an area.
@@ -35,86 +35,86 @@ OnInit:
 	.Magic = 1;
 	.Leveled = 2;
 	.Area = 4;
-	callsub S_Skill, RK_HUNDREDSPEAR, 10, 2850, 0, 0, 1, 100, 0, 500, 3000, .Leveled;
-	callsub S_Skill, RK_SONICWAVE, 10, 2550, 0, 0, 1, 0, 0, 500, 1750, .Leveled;
-	callsub S_Skill, RK_IGNITIONBREAK, 5, 2250, 0, 0, 1, 1000, 0, 0, 2000, .Leveled | .Area;
-	callsub S_Skill, DK_HACKANDSLASHER, 10, 10500, bPow, 7, 2, 0, 0, 250, 700, .Leveled;
-	callsub S_Skill, DK_MADNESS_CRUSHER, 5, 23500, 0, 0, 1, 0, 500, 500, 350, .Leveled;
-	callsub S_Skill, LG_OVERBRAND, 5, 2250, 0, 0, 3, 0, 500, 1000, 300, .Leveled | .Area;
-	callsub S_Skill, LG_BANISHINGPOINT, 10, 1700, 0, 0, 1, 0, 0, 0, 0, .Leveled;
-	callsub S_Skill, LG_RAYOFGENESIS, 10, 3500, bInt, 3, 1, 6000, 500, 1000, 2000, .Magic | .Leveled | .Area;
-	callsub S_Skill, IG_GRAND_JUDGEMENT, 10, 15250, bPow, 10, 1, 1000, 1000, 0, 500, .Leveled | .Area;
-	callsub S_Skill, IG_OVERSLASH, 10, 7200, bPow, 7, 3, 0, 500, 500, 700, .Leveled | .Area;
-	callsub S_Skill, IG_SHIELD_SHOOTING, 5, 18500, 0, 0, 1, 500, 500, 500, 700, .Leveled;
-	callsub S_Skill, WL_CRIMSONROCK, 5, 3700, 0, 0, 1, 5000, 1000, 500, 5000, .Magic | .Leveled | .Area;
-	callsub S_Skill, WL_JACKFROST, 5, 2500, 0, 0, 1, 4000, 1000, 500, 4000, .Magic | .Leveled | .Area;
-	callsub S_Skill, WL_SOULEXPANSION, 5, 2000, bInt, 1, 1, 2000, 0, 500, 0, .Magic | .Leveled;
-	callsub S_Skill, AG_ROCK_DOWN, 5, 7750, bSpl, 5, 1, 4000, 1500, 500, 300, .Magic | .Leveled;
-	callsub S_Skill, AG_STORM_CANNON, 5, 7750, bSpl, 5, 1, 4000, 1500, 500, 300, .Magic | .Leveled | .Area;
-	callsub S_Skill, AG_SOUL_VC_STRIKE, 5, 1500, bSpl, 3, 7, 3000, 1000, 500, 700, .Magic | .Leveled;
-	callsub S_Skill, AG_DESTRUCTIVE_HURRICANE, 5, 14850, 0, 0, 1, 4000, 1500, 500, 2500, .Magic | .Leveled | .Area;
-	callsub S_Skill, SO_DIAMONDDUST, 5, 1500, bInt, 7, 1, 7000, 0, 1000, 5000, .Magic | .Leveled | .Area;
-	callsub S_Skill, SO_EARTHGRAVE, 5, 1500, bInt, 7, 1, 3000, 1000, 1000, 5000, .Magic | .Leveled | .Area;
-	callsub S_Skill, EM_DIAMOND_STORM, 5, 12500, bSpl, 5, 1, 5000, 1500, 500, 1000, .Magic | .Leveled | .Area;
-	callsub S_Skill, EM_TERRA_DRIVE, 5, 12500, bSpl, 5, 1, 5000, 1500, 500, 1000, .Magic | .Leveled | .Area;
-	callsub S_Skill, RA_ARROWSTORM, 10, 2000, 0, 0, 1, 2000, 300, 0, 3200, .Leveled | .Area;
-	callsub S_Skill, RA_AIMEDBOLT, 10, 700, 0, 0, 5, 2000, 1000, 2000, 1000, .Leveled;
-	callsub S_Skill, WH_CRESCIVE_BOLT, 10, 13500, bCon, 5, 1, 1000, 1000, 700, 350, .Leveled;
-	callsub S_Skill, WH_GALESTORM, 10, 13500, bCon, 10, 1, 1000, 500, 150, 700, .Leveled | .Area;
-	callsub S_Skill, WM_REVERBERATION, 5, 2200, 0, 0, 1, 1000, 500, 500, 150, .Magic | .Leveled | .Area;
-	callsub S_Skill, CG_ARROWVULCAN, 10, 1500, 0, 0, 1, 1500, 500, 500, 1500, .Leveled;
-	callsub S_Skill, TR_ROSEBLOSSOM, 5, 10200, 0, 0, 1, 1000, 500, 150, 700, .Leveled | .Area;
-	callsub S_Skill, TR_RHYTHMSHOOTING, 5, 5300, 0, 0, 3, 2000, 0, 0, 350, .Leveled;
-	callsub S_Skill, TR_METALIC_FURY, 5, 19250, 0, 0, 1, 0, 0, 500, 400, .Magic | .Leveled | .Area;
-	callsub S_Skill, AB_ADORAMUS, 10, 2800, 0, 0, 1, 2000, 500, 500, 2500, .Magic | .Leveled | .Area;
-	callsub S_Skill, AB_JUDEX, 10, 1000, 0, 0, 1, 2000, 500, 500, 0, .Magic | .Leveled | .Area;
-	callsub S_Skill, CD_ARBITRIUM, 10, 13000, bSpl, 10, 2, 4000, 1500, 500, 750, .Magic | .Leveled | .Area;
-	callsub S_Skill, CD_FRAMEN, 5, 6750, 0, 0, 1, 5000, 1500, 500, 300, .Magic | .Leveled | .Area;
-	callsub S_Skill, CD_PETITIO, 10, 17000, bPow, 5, 1, 0, 0, 500, 500, .Leveled;
-	callsub S_Skill, SR_GATEOFHELL, 10, 5000, 0, 0, 1, 2800, 0, 1000, 0, .Leveled;
-	callsub S_Skill, SR_KNUCKLEARROW, 10, 1500, 0, 0, 1, 0, 0, 1000, 0, .Leveled;
-	callsub S_Skill, IQ_SECOND_FLAME, 5, 14700, 0, 0, 1, 0, 0, 0, 700, .Leveled | .Area;
-	callsub S_Skill, IQ_THIRD_PUNISH, 5, 9450, 0, 0, 3, 0, 0, 500, 700, .Leveled | .Area;
-	callsub S_Skill, IQ_EXPOSION_BLASTER, 5, 13450, 0, 0, 1, 0, 0, 1000, 700, .Leveled | .Area;
-	callsub S_Skill, NC_ARMSCANNON, 5, 2150, 0, 0, 1, 2000, 100, 500, 150, .Leveled | .Area;
-	callsub S_Skill, NC_AXETORNADO, 5, 1100, bVit, 2, 1, 0, 0, 500, 2000, .Leveled | .Area;
-	callsub S_Skill, MT_SPARK_BLASTER, 10, 14600, bPow, 5, 2, 1500, 500, 250, 500, .Leveled;
-	callsub S_Skill, MT_TRIPLE_LASER, 5, 6400, bPow, 12, 3, 1000, 500, 250, 350, .Leveled;
-	callsub S_Skill, MT_AXE_STOMP, 5, 6200, 0, 0, 1, 0, 0, 700, 700, .Leveled | .Area;
-	callsub S_Skill, GN_CARTCANNON, 5, 1750, bInt, 2, 1, 3000, 0, 500, 0, .Leveled;
-	callsub S_Skill, GN_SPORE_EXPLOSION, 10, 2400, 0, 0, 2, 1500, 0, 500, 5000, .Leveled | .Area;
-	callsub S_Skill, GN_CRAZYWEED, 10, 1700, 0, 0, 2, 7500, 0, 500, 5000, .Leveled | .Area;
-	callsub S_Skill, BO_EXPLOSIVE_POWDER, 5, 3750, bPow, 5, 3, 0, 0, 250, 700, .Leveled | .Area;
-	callsub S_Skill, BO_ACIDIFIED_ZONE_WATER, 5, 2000, bPow, 5, 7, 1000, 500, 150, 500, .Leveled;
-	callsub S_Skill, GC_CROSSIMPACT, 5, 2150, 0, 0, 1, 0, 0, 500, 350, .Leveled;
-	callsub S_Skill, SHC_SAVAGE_IMPACT, 10, 1050, bPow, 5, 3, 0, 0, 300, 700, .Leveled;
-	callsub S_Skill, SHC_CROSS_SLASH, 5, 1500, 0, 0, 3, 0, 0, 700, 1000, .Leveled;
-	callsub S_Skill, SC_TRIANGLESHOT, 10, 2300, bAgi, 3, 1, 0, 0, 350, 200, .Leveled;
-	callsub S_Skill, ABC_FRENZY_SHOT, 10, 8250, bCon, 15, 2, 0, 0, 500, 350, .Leveled;
-	callsub S_Skill, ABC_DEFT_STAB, 10, 6200, bPow, 7, 5, 0, 0, 500, 700, .Leveled;
-	callsub S_Skill, SJ_SOLARBURST, 10, 3200, 0, 0, 1, 0, 0, 500, 0, .Leveled | .Area;
-	callsub S_Skill, SJ_FULLMOONKICK, 10, 2100, 0, 0, 1, 0, 0, 0, 1000, .Leveled | .Area;
-	callsub S_Skill, SKE_NOON_BLAST, 5, 7750, 0, 0, 1, 0, 0, 500, 700, .Leveled;
-	callsub S_Skill, SP_SWHOO, 10, 3100, 0, 0, 1, 500, 1000, 500, 2000, .Magic | .Leveled;
-	callsub S_Skill, SP_SPA, 10, 3000, 0, 0, 1, 500, 1000, 0, 0, .Magic | .Leveled;
-	callsub S_Skill, SOA_TALISMAN_OF_BLUE_DRAGON, 5, 12100, 0, 0, 1, 1000, 1500, 0, 300, .Magic | .Leveled;
-	callsub S_Skill, KO_JYUMONJIKIRI, 10, 1667, 0, 0, 1, 0, 0, 0, 3100, .Leveled;
-	callsub S_Skill, KO_HUUMARANKA, 10, 2000, bStr, 1, 1, 1500, 0, 500, 3000, .Leveled | .Area;
-	callsub S_Skill, SS_KAGENOMAI, 10, 16750, 0, 0, 1, 0, 0, 250, 400, .Leveled | .Area;
-	callsub S_Skill, SS_SEKIENHOU, 10, 18600, bSpl, 5, 1, 2000, 1000, 0, 700, .Magic | .Leveled;
-	callsub S_Skill, RL_R_TRIP, 10, 3500, 0, 0, 1, 0, 0, 1000, 1000, .Leveled | .Area;
-	callsub S_Skill, RL_FIREDANCE, 10, 1400, 0, 0, 1, 0, 0, 500, 0, .Leveled | .Area;
-	callsub S_Skill, RL_BANISHING_BUSTER, 10, 3000, 0, 0, 1, 1000, 700, 400, 1600, .Leveled;
-	callsub S_Skill, NW_ONLY_ONE_BULLET, 5, 16200, 0, 0, 1, 0, 1000, 500, 350, .Leveled;
-	callsub S_Skill, SU_LUNATICCARROTBEAT, 5, 700, 0, 0, 1, 0, 1000, 1000, 6000, .Leveled | .Area;
-	callsub S_Skill, SH_CHUL_HO_SONIC_CLAW, 7, 11100, 0, 0, 1, 0, 0, 500, 250, .Leveled;
-	callsub S_Skill, HN_MEGA_SONIC_BLOW, 10, 8400, 0, 0, 2, 0, 0, 500, 350, .Leveled;
-	callsub S_Skill, KN_BOWLINGBASH, 10, 500, 0, 0, 2, 0, 350, 300, 1000, .Area;
-	callsub S_Skill, SN_SHARPSHOOTING, 5, 1800, 0, 0, 1, 500, 500, 500, 150, .Leveled | .Area;
-	callsub S_Skill, AS_SONICBLOW, 10, 1200, 0, 0, 1, 0, 0, 0, 1000, 0;
-	callsub S_Skill, MG_COLDBOLT, 10, 100, 0, 0, 10, 3200, 1200, 1400, 0, .Magic;
-	callsub S_Skill, MG_FIREBOLT, 10, 100, 0, 0, 10, 3200, 1200, 1400, 0, .Magic;
-	callsub S_Skill, MG_LIGHTNINGBOLT, 10, 100, 0, 0, 10, 3200, 1200, 1400, 0, .Magic;
+	callsub S_Skill, "RK_HUNDREDSPEAR", 10, 2850, 0, 0, 1, 100, 0, 500, 3000, .Leveled;
+	callsub S_Skill, "RK_SONICWAVE", 10, 2550, 0, 0, 1, 0, 0, 500, 1750, .Leveled;
+	callsub S_Skill, "RK_IGNITIONBREAK", 5, 2250, 0, 0, 1, 1000, 0, 0, 2000, .Leveled | .Area;
+	callsub S_Skill, "DK_HACKANDSLASHER", 10, 10500, bPow, 7, 2, 0, 0, 250, 700, .Leveled;
+	callsub S_Skill, "DK_MADNESS_CRUSHER", 5, 23500, 0, 0, 1, 0, 500, 500, 350, .Leveled;
+	callsub S_Skill, "LG_OVERBRAND", 5, 2250, 0, 0, 3, 0, 500, 1000, 300, .Leveled | .Area;
+	callsub S_Skill, "LG_BANISHINGPOINT", 10, 1700, 0, 0, 1, 0, 0, 0, 0, .Leveled;
+	callsub S_Skill, "LG_RAYOFGENESIS", 10, 3500, bInt, 3, 1, 6000, 500, 1000, 2000, .Magic | .Leveled | .Area;
+	callsub S_Skill, "IG_GRAND_JUDGEMENT", 10, 15250, bPow, 10, 1, 1000, 1000, 0, 500, .Leveled | .Area;
+	callsub S_Skill, "IG_OVERSLASH", 10, 7200, bPow, 7, 3, 0, 500, 500, 700, .Leveled | .Area;
+	callsub S_Skill, "IG_SHIELD_SHOOTING", 5, 18500, 0, 0, 1, 500, 500, 500, 700, .Leveled;
+	callsub S_Skill, "WL_CRIMSONROCK", 5, 3700, 0, 0, 1, 5000, 1000, 500, 5000, .Magic | .Leveled | .Area;
+	callsub S_Skill, "WL_JACKFROST", 5, 2500, 0, 0, 1, 4000, 1000, 500, 4000, .Magic | .Leveled | .Area;
+	callsub S_Skill, "WL_SOULEXPANSION", 5, 2000, bInt, 1, 1, 2000, 0, 500, 0, .Magic | .Leveled;
+	callsub S_Skill, "AG_ROCK_DOWN", 5, 7750, bSpl, 5, 1, 4000, 1500, 500, 300, .Magic | .Leveled;
+	callsub S_Skill, "AG_STORM_CANNON", 5, 7750, bSpl, 5, 1, 4000, 1500, 500, 300, .Magic | .Leveled | .Area;
+	callsub S_Skill, "AG_SOUL_VC_STRIKE", 5, 1500, bSpl, 3, 7, 3000, 1000, 500, 700, .Magic | .Leveled;
+	callsub S_Skill, "AG_DESTRUCTIVE_HURRICANE", 5, 14850, 0, 0, 1, 4000, 1500, 500, 2500, .Magic | .Leveled | .Area;
+	callsub S_Skill, "SO_DIAMONDDUST", 5, 1500, bInt, 7, 1, 7000, 0, 1000, 5000, .Magic | .Leveled | .Area;
+	callsub S_Skill, "SO_EARTHGRAVE", 5, 1500, bInt, 7, 1, 3000, 1000, 1000, 5000, .Magic | .Leveled | .Area;
+	callsub S_Skill, "EM_DIAMOND_STORM", 5, 12500, bSpl, 5, 1, 5000, 1500, 500, 1000, .Magic | .Leveled | .Area;
+	callsub S_Skill, "EM_TERRA_DRIVE", 5, 12500, bSpl, 5, 1, 5000, 1500, 500, 1000, .Magic | .Leveled | .Area;
+	callsub S_Skill, "RA_ARROWSTORM", 10, 2000, 0, 0, 1, 2000, 300, 0, 3200, .Leveled | .Area;
+	callsub S_Skill, "RA_AIMEDBOLT", 10, 700, 0, 0, 5, 2000, 1000, 2000, 1000, .Leveled;
+	callsub S_Skill, "WH_CRESCIVE_BOLT", 10, 13500, bCon, 5, 1, 1000, 1000, 700, 350, .Leveled;
+	callsub S_Skill, "WH_GALESTORM", 10, 13500, bCon, 10, 1, 1000, 500, 150, 700, .Leveled | .Area;
+	callsub S_Skill, "WM_REVERBERATION", 5, 2200, 0, 0, 1, 1000, 500, 500, 150, .Magic | .Leveled | .Area;
+	callsub S_Skill, "CG_ARROWVULCAN", 10, 1500, 0, 0, 1, 1500, 500, 500, 1500, .Leveled;
+	callsub S_Skill, "TR_ROSEBLOSSOM", 5, 10200, 0, 0, 1, 1000, 500, 150, 700, .Leveled | .Area;
+	callsub S_Skill, "TR_RHYTHMSHOOTING", 5, 5300, 0, 0, 3, 2000, 0, 0, 350, .Leveled;
+	callsub S_Skill, "TR_METALIC_FURY", 5, 19250, 0, 0, 1, 0, 0, 500, 400, .Magic | .Leveled | .Area;
+	callsub S_Skill, "AB_ADORAMUS", 10, 2800, 0, 0, 1, 2000, 500, 500, 2500, .Magic | .Leveled | .Area;
+	callsub S_Skill, "AB_JUDEX", 10, 1000, 0, 0, 1, 2000, 500, 500, 0, .Magic | .Leveled | .Area;
+	callsub S_Skill, "CD_ARBITRIUM", 10, 13000, bSpl, 10, 2, 4000, 1500, 500, 750, .Magic | .Leveled | .Area;
+	callsub S_Skill, "CD_FRAMEN", 5, 6750, 0, 0, 1, 5000, 1500, 500, 300, .Magic | .Leveled | .Area;
+	callsub S_Skill, "CD_PETITIO", 10, 17000, bPow, 5, 1, 0, 0, 500, 500, .Leveled;
+	callsub S_Skill, "SR_GATEOFHELL", 10, 5000, 0, 0, 1, 2800, 0, 1000, 0, .Leveled;
+	callsub S_Skill, "SR_KNUCKLEARROW", 10, 1500, 0, 0, 1, 0, 0, 1000, 0, .Leveled;
+	callsub S_Skill, "IQ_SECOND_FLAME", 5, 14700, 0, 0, 1, 0, 0, 0, 700, .Leveled | .Area;
+	callsub S_Skill, "IQ_THIRD_PUNISH", 5, 9450, 0, 0, 3, 0, 0, 500, 700, .Leveled | .Area;
+	callsub S_Skill, "IQ_EXPOSION_BLASTER", 5, 13450, 0, 0, 1, 0, 0, 1000, 700, .Leveled | .Area;
+	callsub S_Skill, "NC_ARMSCANNON", 5, 2150, 0, 0, 1, 2000, 100, 500, 150, .Leveled | .Area;
+	callsub S_Skill, "NC_AXETORNADO", 5, 1100, bVit, 2, 1, 0, 0, 500, 2000, .Leveled | .Area;
+	callsub S_Skill, "MT_SPARK_BLASTER", 10, 14600, bPow, 5, 2, 1500, 500, 250, 500, .Leveled;
+	callsub S_Skill, "MT_TRIPLE_LASER", 5, 6400, bPow, 12, 3, 1000, 500, 250, 350, .Leveled;
+	callsub S_Skill, "MT_AXE_STOMP", 5, 6200, 0, 0, 1, 0, 0, 700, 700, .Leveled | .Area;
+	callsub S_Skill, "GN_CARTCANNON", 5, 1750, bInt, 2, 1, 3000, 0, 500, 0, .Leveled;
+	callsub S_Skill, "GN_SPORE_EXPLOSION", 10, 2400, 0, 0, 2, 1500, 0, 500, 5000, .Leveled | .Area;
+	callsub S_Skill, "GN_CRAZYWEED", 10, 1700, 0, 0, 2, 7500, 0, 500, 5000, .Leveled | .Area;
+	callsub S_Skill, "BO_EXPLOSIVE_POWDER", 5, 3750, bPow, 5, 3, 0, 0, 250, 700, .Leveled | .Area;
+	callsub S_Skill, "BO_ACIDIFIED_ZONE_WATER", 5, 2000, bPow, 5, 7, 1000, 500, 150, 500, .Leveled;
+	callsub S_Skill, "GC_CROSSIMPACT", 5, 2150, 0, 0, 1, 0, 0, 500, 350, .Leveled;
+	callsub S_Skill, "SHC_SAVAGE_IMPACT", 10, 1050, bPow, 5, 3, 0, 0, 300, 700, .Leveled;
+	callsub S_Skill, "SHC_CROSS_SLASH", 5, 1500, 0, 0, 3, 0, 0, 700, 1000, .Leveled;
+	callsub S_Skill, "SC_TRIANGLESHOT", 10, 2300, bAgi, 3, 1, 0, 0, 350, 200, .Leveled;
+	callsub S_Skill, "ABC_FRENZY_SHOT", 10, 8250, bCon, 15, 2, 0, 0, 500, 350, .Leveled;
+	callsub S_Skill, "ABC_DEFT_STAB", 10, 6200, bPow, 7, 5, 0, 0, 500, 700, .Leveled;
+	callsub S_Skill, "SJ_SOLARBURST", 10, 3200, 0, 0, 1, 0, 0, 500, 0, .Leveled | .Area;
+	callsub S_Skill, "SJ_FULLMOONKICK", 10, 2100, 0, 0, 1, 0, 0, 0, 1000, .Leveled | .Area;
+	callsub S_Skill, "SKE_NOON_BLAST", 5, 7750, 0, 0, 1, 0, 0, 500, 700, .Leveled;
+	callsub S_Skill, "SP_SWHOO", 10, 3100, 0, 0, 1, 500, 1000, 500, 2000, .Magic | .Leveled;
+	callsub S_Skill, "SP_SPA", 10, 3000, 0, 0, 1, 500, 1000, 0, 0, .Magic | .Leveled;
+	callsub S_Skill, "SOA_TALISMAN_OF_BLUE_DRAGON", 5, 12100, 0, 0, 1, 1000, 1500, 0, 300, .Magic | .Leveled;
+	callsub S_Skill, "KO_JYUMONJIKIRI", 10, 1667, 0, 0, 1, 0, 0, 0, 3100, .Leveled;
+	callsub S_Skill, "KO_HUUMARANKA", 10, 2000, bStr, 1, 1, 1500, 0, 500, 3000, .Leveled | .Area;
+	callsub S_Skill, "SS_KAGENOMAI", 10, 16750, 0, 0, 1, 0, 0, 250, 400, .Leveled | .Area;
+	callsub S_Skill, "SS_SEKIENHOU", 10, 18600, bSpl, 5, 1, 2000, 1000, 0, 700, .Magic | .Leveled;
+	callsub S_Skill, "RL_R_TRIP", 10, 3500, 0, 0, 1, 0, 0, 1000, 1000, .Leveled | .Area;
+	callsub S_Skill, "RL_FIREDANCE", 10, 1400, 0, 0, 1, 0, 0, 500, 0, .Leveled | .Area;
+	callsub S_Skill, "RL_BANISHING_BUSTER", 10, 3000, 0, 0, 1, 1000, 700, 400, 1600, .Leveled;
+	callsub S_Skill, "NW_ONLY_ONE_BULLET", 5, 16200, 0, 0, 1, 0, 1000, 500, 350, .Leveled;
+	callsub S_Skill, "SU_LUNATICCARROTBEAT", 5, 700, 0, 0, 1, 0, 1000, 1000, 6000, .Leveled | .Area;
+	callsub S_Skill, "SH_CHUL_HO_SONIC_CLAW", 7, 11100, 0, 0, 1, 0, 0, 500, 250, .Leveled;
+	callsub S_Skill, "HN_MEGA_SONIC_BLOW", 10, 8400, 0, 0, 2, 0, 0, 500, 350, .Leveled;
+	callsub S_Skill, "KN_BOWLINGBASH", 10, 500, 0, 0, 2, 0, 350, 300, 1000, .Area;
+	callsub S_Skill, "SN_SHARPSHOOTING", 5, 1800, 0, 0, 1, 500, 500, 500, 150, .Leveled | .Area;
+	callsub S_Skill, "AS_SONICBLOW", 10, 1200, 0, 0, 1, 0, 0, 0, 1000, 0;
+	callsub S_Skill, "MG_COLDBOLT", 10, 100, 0, 0, 10, 3200, 1200, 1400, 0, .Magic;
+	callsub S_Skill, "MG_FIREBOLT", 10, 100, 0, 0, 10, 3200, 1200, 1400, 0, .Magic;
+	callsub S_Skill, "MG_LIGHTNINGBOLT", 10, 100, 0, 0, 10, 3200, 1200, 1400, 0, .Magic;
 	setarray .RefineAtk[1], 2, 3, 5, 7, 8;	// ATK per refine level by weapon level (db/re/refine.yml)
 	// Each slot's name in @power, by its EQI_ number.
 	.SlotName$[EQI_HEAD_TOP] = "Upper headgear";
@@ -18418,10 +18418,12 @@ OnPCJobChangeEvent:
 	callfunc "F_Power", 0;
 	end;
 
-// Each row of .Skill holds S_Skill's 11 arguments; .Skills counts the rows.
+// .SkillName$ holds each row's skill and .Skill the 10 numbers after it; .Skills counts the rows. Skill names
+// aren't script constants here, so they're passed as strings.
 S_Skill:
-	setarray .Skill[.Skills * 11], getarg(0), getarg(1), getarg(2), getarg(3), getarg(4), getarg(5), getarg(6),
-		getarg(7), getarg(8), getarg(9), getarg(10);
+	.SkillName$[.Skills] = getarg(0);
+	setarray .Skill[.Skills * 10], getarg(1), getarg(2), getarg(3), getarg(4), getarg(5), getarg(6), getarg(7),
+		getarg(8), getarg(9), getarg(10);
 	.Skills++;
 	return;
 
@@ -18487,35 +18489,34 @@ function	script	F_Power	{
 // the character has learned (S_Skill in Power), each cast as often as its cast time, delay and cooldown allow.
 // Defense weighs a typical monster's melee swings, ranged swings and spells (.Share in Power), each against the
 // reductions that hold for it. Each side stops at the top of the curve. It's saved in PowerNext, PowerNextAtk and
-// PowerNextDef, with the skill attack came from (0 for plain swings) in PowerNextSkill, until it's checked
+// PowerNextDef, with the skill attack came from (empty for plain swings) in PowerNextSkill$, until it's checked
 // against players' characters.
 function	script	F_PowerNext	{
 	.@lv = min(BaseLevel, 150);
 	.@best = getarg(0);
-	.@skill = 0;
 	.@land = cap_value(@perm_hit - $@RefFlee[.@lv], 5, 100) * callfunc("F_DefLeft", $@RefDef[.@lv]);
 	.@mdef = (1000 + $@RefMdef[.@lv]) * 100 / (1000 + 10 * $@RefMdef[.@lv]);
 	// The % of variable cast time that DEX and INT take off, as renewal works it out (skill_castfix_sc).
 	.@castcut = min(100, sqrt((@perm_param[bDex] * 2 + @perm_param[bInt]) * 10000 / 530));
 	.@skills = getvariableofnpc(.Skills, "Power");
 	for (.@i = 0; .@i < .@skills; .@i++) {
-		.@r = .@i * 11;
-		.@level = getskilllv(getvariableofnpc(.Skill[.@r], "Power"));
+		.@r = .@i * 10;
+		.@level = getskilllv(getvariableofnpc(.SkillName$[.@i], "Power"));
 		if (.@level == 0)
 			continue;
-		.@kind = getvariableofnpc(.Skill[.@r + 10], "Power");
-		.@ratio = getvariableofnpc(.Skill[.@r + 2], "Power") * .@level / getvariableofnpc(.Skill[.@r + 1], "Power")
-			+ @perm_param[getvariableofnpc(.Skill[.@r + 3], "Power")] * getvariableofnpc(.Skill[.@r + 4], "Power");
+		.@kind = getvariableofnpc(.Skill[.@r + 9], "Power");
+		.@ratio = getvariableofnpc(.Skill[.@r + 1], "Power") * .@level / getvariableofnpc(.Skill[.@r], "Power")
+			+ @perm_param[getvariableofnpc(.Skill[.@r + 2], "Power")] * getvariableofnpc(.Skill[.@r + 3], "Power");
 		if (BaseLevel > 99 && (.@kind & getvariableofnpc(.Leveled, "Power")))
 			.@ratio = .@ratio * BaseLevel / 100;
-		.@ratio *= getvariableofnpc(.Skill[.@r + 5], "Power");
+		.@ratio *= getvariableofnpc(.Skill[.@r + 4], "Power");
 		if (.@kind & getvariableofnpc(.Area, "Power"))
 			.@ratio = .@ratio * getvariableofnpc(.AreaBoost, "Power") / 10;
 		// max() would read an array reference from its index to the array's end, so the cooldown is copied first.
-		.@cooldown = getvariableofnpc(.Skill[.@r + 9], "Power");
-		.@cycle = getvariableofnpc(.Skill[.@r + 6], "Power") * (100 - .@castcut) / 100 * max(0, 100 - @perm_cast)
-			/ 100 + getvariableofnpc(.Skill[.@r + 7], "Power")
-			+ max(getvariableofnpc(.Skill[.@r + 8], "Power") * max(0, 100 - @perm_delay) / 100, .@cooldown,
+		.@cooldown = getvariableofnpc(.Skill[.@r + 8], "Power");
+		.@cycle = getvariableofnpc(.Skill[.@r + 5], "Power") * (100 - .@castcut) / 100 * max(0, 100 - @perm_cast)
+			/ 100 + getvariableofnpc(.Skill[.@r + 6], "Power")
+			+ max(getvariableofnpc(.Skill[.@r + 7], "Power") * max(0, 100 - @perm_delay) / 100, .@cooldown,
 				@perm_adelay);
 		// A cast's damage a second: ATK or MATK times the ratio, cut by a typical monster's DEF or MDEF (and missing
 		// as often as swings do), with the damage % bonuses.
@@ -18526,7 +18527,7 @@ function	script	F_PowerNext	{
 				* (100 + @perm_damage) / 100;
 		if (.@dps > .@best) {
 			.@best = .@dps;
-			.@skill = getvariableofnpc(.Skill[.@r], "Power");
+			.@skill$ = getvariableofnpc(.SkillName$[.@i], "Power");
 		}
 	}
 	// Taken: a melee or ranged swing after DEF and VIT DEF (at least a twentieth of it), and a spell after MDEF, each
@@ -18548,7 +18549,7 @@ function	script	F_PowerNext	{
 	PowerNextAtk = min(callfunc("F_PowerOnCurve", .@best * $@RefSplit[.@lv] / 100), .@top);
 	PowerNextDef = min(callfunc("F_PowerOnCurve", .@takes * 100 / $@RefSplit[.@lv]), .@top);
 	PowerNext = (PowerNextAtk + PowerNextDef) / 2;
-	PowerNextSkill = .@skill;
+	PowerNextSkill$ = .@skill$;
 	return;
 }
 

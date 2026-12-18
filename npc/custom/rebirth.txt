@@ -42,7 +42,7 @@ function	script	F_Reborn	{
 // Champion or Sura calls a spirit sphere, up to their Summon Spirit Sphere level.
 function	script	F_RebirthSphere	{
 	if ((eaclass() & EAJ_UPPERMASK) == EAJ_MONK && callfunc("F_Reborn")
-		&& countspiritball() < getskilllv(MO_CALLSPIRITS))
+		&& countspiritball() < getskilllv("MO_CALLSPIRITS"))
 		addspiritball 1, 600000;
 	return;
 }
@@ -118,50 +118,51 @@ OnPCStatCalcEvent:
 	.@again = AUTOSPELL_TRIGGER_LEVEL | AUTOSPELL_ONCE_PER_CAST;
 	switch (eaclass() & EAJ_UPPERMASK) {
 	case EAJ_WIZARD:
-		setarray .@bolt, MG_FIREBOLT, MG_COLDBOLT, MG_LIGHTNINGBOLT, WZ_EARTHSPIKE;
-		for (.@i = 0; .@i < getarraysize(.@bolt); .@i++)
-			bonus5 bAutoSpellOnSkill, .@bolt[.@i], .@bolt[.@i], 1, 200, AUTOSPELL_TRIGGER_LEVEL;
+		setarray .@bolt$, "MG_FIREBOLT", "MG_COLDBOLT", "MG_LIGHTNINGBOLT", "WZ_EARTHSPIKE";
+		for (.@i = 0; .@i < getarraysize(.@bolt$); .@i++)
+			bonus5 bAutoSpellOnSkill, .@bolt$[.@i], .@bolt$[.@i], 1, 200, AUTOSPELL_TRIGGER_LEVEL;
 		break;
 	case EAJ_KNIGHT:
-		bonus5 bAutoSpellOnSkill, KN_BOWLINGBASH, KN_BOWLINGBASH, 1, 150, .@again;
-		bonus5 bAutoSpellOnSkill, KN_BRANDISHSPEAR, KN_BRANDISHSPEAR, 1, 150, .@again;
+		bonus5 bAutoSpellOnSkill, "KN_BOWLINGBASH", "KN_BOWLINGBASH", 1, 150, .@again;
+		bonus5 bAutoSpellOnSkill, "KN_BRANDISHSPEAR", "KN_BRANDISHSPEAR", 1, 150, .@again;
 		break;
 	case EAJ_CRUSADER:
-		bonus5 bAutoSpellOnSkill, CR_SHIELDBOOMERANG, CR_SHIELDBOOMERANG, 1, 250, .@again | AUTOSPELL_NEARBY_TARGET;
+		bonus5 bAutoSpellOnSkill, "CR_SHIELDBOOMERANG", "CR_SHIELDBOOMERANG", 1, 250, .@again | AUTOSPELL_NEARBY_TARGET;
 		break;
 	case EAJ_PRIEST:
-		bonus4 bAutoSpellWhenHit, PR_KYRIE, max(getskilllv(PR_KYRIE), 1), 50, 0;
+		bonus4 bAutoSpellWhenHit, "PR_KYRIE", max(getskilllv("PR_KYRIE"), 1), 50, 0;
 		break;
 	case EAJ_HUNTER:
-		if (getskilllv(HT_BLITZBEAT))
-			bonus5 bAutoSpellOnSkill, AC_DOUBLE, HT_BLITZBEAT, getskilllv(HT_BLITZBEAT), 150, AUTOSPELL_ONCE_PER_CAST;
+		if (getskilllv("HT_BLITZBEAT"))
+			bonus5 bAutoSpellOnSkill, "AC_DOUBLE", "HT_BLITZBEAT", getskilllv("HT_BLITZBEAT"), 150,
+				AUTOSPELL_ONCE_PER_CAST;
 		break;
 	case EAJ_BARDDANCER:
 		// A Bard has Musical Strike and a Dancer Slinging Arrow, so each only sets off its own. Both cast on self.
-		bonus5 bAutoSpellOnSkill, BA_MUSICALSTRIKE, BA_FROSTJOKER, max(getskilllv(BA_FROSTJOKER), 1), 100,
+		bonus5 bAutoSpellOnSkill, "BA_MUSICALSTRIKE", "BA_FROSTJOKER", max(getskilllv("BA_FROSTJOKER"), 1), 100,
 			AUTOSPELL_FORCE_TARGET | AUTOSPELL_ONCE_PER_CAST;
-		bonus5 bAutoSpellOnSkill, DC_THROWARROW, DC_SCREAM, max(getskilllv(DC_SCREAM), 1), 100,
+		bonus5 bAutoSpellOnSkill, "DC_THROWARROW", "DC_SCREAM", max(getskilllv("DC_SCREAM"), 1), 100,
 			AUTOSPELL_FORCE_TARGET | AUTOSPELL_ONCE_PER_CAST;
 		break;
 	case EAJ_SAGE:
-		bonus5 bAutoSpellOnSkill, WZ_HEAVENDRIVE, WZ_QUAGMIRE, 1, 1000, .@again;
+		bonus5 bAutoSpellOnSkill, "WZ_HEAVENDRIVE", "WZ_QUAGMIRE", 1, 1000, .@again;
 		break;
 	case EAJ_BLACKSMITH:
-		.@lv = max(getskilllv(BS_HAMMERFALL), 1);
-		bonus5 bAutoSpellOnSkill, MC_MAMMONITE, BS_HAMMERFALL, .@lv, 100, AUTOSPELL_ONCE_PER_CAST;
-		bonus5 bAutoSpellOnSkill, WS_CARTTERMINATION, BS_HAMMERFALL, .@lv, 100, AUTOSPELL_ONCE_PER_CAST;
+		.@lv = max(getskilllv("BS_HAMMERFALL"), 1);
+		bonus5 bAutoSpellOnSkill, "MC_MAMMONITE", "BS_HAMMERFALL", .@lv, 100, AUTOSPELL_ONCE_PER_CAST;
+		bonus5 bAutoSpellOnSkill, "WS_CARTTERMINATION", "BS_HAMMERFALL", .@lv, 100, AUTOSPELL_ONCE_PER_CAST;
 		break;
 	case EAJ_ALCHEMIST:
-		bonus5 bAutoSpellOnSkill, AM_ACIDTERROR, AM_ACIDTERROR, 1, 200, .@again;
-		bonus5 bAutoSpellOnSkill, CR_ACIDDEMONSTRATION, CR_ACIDDEMONSTRATION, 1, 200, .@again;
+		bonus5 bAutoSpellOnSkill, "AM_ACIDTERROR", "AM_ACIDTERROR", 1, 200, .@again;
+		bonus5 bAutoSpellOnSkill, "CR_ACIDDEMONSTRATION", "CR_ACIDDEMONSTRATION", 1, 200, .@again;
 		break;
 	case EAJ_ASSASSIN:
 		// The engine's Double Attack only works with daggers; bDoubleRate works with any weapon.
 		if (getiteminfo(getequipid(EQI_HAND_R), ITEMINFO_SUBTYPE) == W_KATAR)
-			bonus bDoubleRate, 7 * getskilllv(TF_DOUBLE);
+			bonus bDoubleRate, 7 * getskilllv("TF_DOUBLE");
 		break;
 	case EAJ_ROGUE:
-		bonus5 bAutoSpellOnSkill, RG_BACKSTAP, RG_BACKSTAP, 1, 200, .@again;
+		bonus5 bAutoSpellOnSkill, "RG_BACKSTAP", "RG_BACKSTAP", 1, 200, .@again;
 		break;
 	}
 	end;
