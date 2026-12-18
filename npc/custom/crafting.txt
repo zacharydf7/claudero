@@ -789,10 +789,10 @@ function	script	F_DustTrade	{
 }
 
 // The Salvager breaks unwanted gear into Shard Dust and trades the dust for shards, so plain drops are worth picking
-// up. It only takes the loot's own gear (Loot's .Bases in loot.txt), never uniques or set items, and leaves anything
-// worn, marked as a favorite, refined, carded or rented. An item gives its tier (F_ItemTier) times 1 plus its bonuses.
-// Masterwork bases (Loot's .Masterworks, #96) and their focused forms (.MwForms) give twice that, and only one at a
-// time, never in the bulk options.
+// up. It only takes the loot's own gear (Loot's .Bases and .Twins in loot.txt), never uniques or set items, and leaves
+// anything worn, marked as a favorite, refined, carded or rented. An item gives its tier (F_ItemTier) times 1 plus its
+// bonuses. Masterwork bases (Loot's .Masterworks, #96) and their focused forms (.MwForms) give twice that, and only one
+// at a time, never in the bulk options.
 
 // callfunc("F_ItemBonuses", <entry>): the number of bonuses on inventory entry <entry> (from getinventorylist).
 function	script	F_ItemBonuses	{
@@ -814,6 +814,8 @@ function	script	F_SalvageYield	{
 		.@bases = getarraysize(getvariableofnpc(.Bases, "Loot"));
 		for (.@i = 0; .@i < .@bases; .@i++)
 			.Base[getelementofarray(getvariableofnpc(.Bases, "Loot"), .@i)] = 1;
+		for (.@i = 0; .@i < getarraysize(getvariableofnpc(.Twins, "Loot")); .@i++)
+			.Base[getelementofarray(getvariableofnpc(.Twins, "Loot"), .@i)] = 1;
 		for (.@i = 0; .@i < getarraysize(getvariableofnpc(.Masterworks, "Loot")); .@i++)
 			.Base[getelementofarray(getvariableofnpc(.Masterworks, "Loot"), .@i)] = 2;
 		for (.@i = 0; .@i < getarraysize(getvariableofnpc(.MwForms, "Loot")); .@i++)

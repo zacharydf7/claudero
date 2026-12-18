@@ -35,32 +35,47 @@ OnAreaLoot:
 	dispbottom "Area loot is now " + (AreaLootOff ? "off" : "on") + ".";
 	end;
 
-// @lootgear: chooses what area loot and a foraging homunculus do with each quality of the gear monsters drop, for this
-// character: pick it up, salvage it or leave it. src/map/pc.cpp reads LootPlain, LootMagic and LootRare (e_loot_gear).
+// @lootgear: chooses what area loot, autoloot and a foraging homunculus do with each kind of loot, for this character:
+// pick it up, salvage it or leave it. Everything sets every kind at once (#178). src/map/pc.cpp reads LootPlain,
+// LootMagic, LootRare, LootCharm, LootMasterwork and LootOther (e_loot_gear).
 OnLootGear:
-	setarray .@var$, "LootPlain", "LootMagic", "LootRare";
-	setarray .@gear$, "Plain gear (no bonuses)", "Magic gear (1 or 2 bonuses)", "Rare gear (3 or more bonuses)";
+	setarray .@var$, "LootPlain", "LootMagic", "LootRare", "LootCharm", "LootMasterwork", "LootOther";
+	setarray .@gear$, "Plain gear (no bonuses)", "Magic gear (1 or 2 bonuses)", "Rare gear (3 or more bonuses)",
+		"Charms", "Masterworks", "Other gear";
 	setarray .@does$, "pick up", "turn into Shard Dust", "leave on the ground";
+	.@kinds = getarraysize(.@var$);
 	while (true) {
 		mes "[Area Loot]";
-		mes "Choose what area loot and a homunculus that gathers loot for you do with the gear around you. It's saved "
-			+ "for this character.";
-		mes "Any piece you click yourself is always picked up as it is. Uniques, set items, mythics, "
-			+ "Masterworks, charms and gear the Artisan doesn't salvage are always picked up.";
+		mes "Choose what area loot, @autoloot and a homunculus that gathers loot for you do with each kind of loot. "
+			+ "It's saved for this character.";
+		mes "Other gear is the rest of the gear monsters drop, rare official drops included.";
+		mes "Any piece you click yourself is always picked up as it is, and so are uniques, set items, mythics and "
+			+ "refined or carded gear.";
 		if (AreaLootOff)
-			mes "^FF0000Area loot is off, so none of this applies until you turn it on with @arealoot.^000000";
+			mes "^FF0000Area loot is off, so only @autoloot uses these settings and a homunculus gathers nothing. "
+				+ "Turn it back on with @arealoot.^000000";
 		next;
 		.@menu$ = "";
-		for (.@i = 0; .@i < 3; .@i++)
+		for (.@i = 0; .@i < .@kinds; .@i++)
 			.@menu$ += .@gear$[.@i] + " - ^0000FF" + .@does$[getd(.@var$[.@i])] + "^000000:";
-		.@q = select(.@menu$ + "Done") - 1;
-		if (.@q == 3)
+		.@q = select(.@menu$ + "^FF0000Everything^000000:Done") - 1;
+		if (.@q > .@kinds)
 			close;
 		mes "[Area Loot]";
-		mes .@gear$[.@q] + ": what should happen to it?";
-		mes "Salvaging gives the same Shard Dust as the Artisan, and there's no getting the gear back.";
+		if (.@q == .@kinds) {
+			mes "Everything: what should happen to every kind of loot above?";
+			mes "^FF0000Careful: this covers Masterworks and other gear too, so a rare official drop can end up as dust "
+				+ "or left behind.^000000";
+		} else
+			mes .@gear$[.@q] + ": what should happen to it?";
+		mes "Salvaging gives the same Shard Dust as the Artisan. Other gear, which the Artisan doesn't take, gives dust "
+			+ "by its tier. There's no getting the gear back.";
 		next;
-		setd .@var$[.@q], select("Pick it up:Turn it into Shard Dust:Leave it on the ground") - 1;
+		.@do = select("Pick it up:Turn it into Shard Dust:Leave it on the ground") - 1;
+		for (.@i = 0; .@i < .@kinds; .@i++) {
+			if (.@q == .@kinds || .@q == .@i)
+				setd .@var$[.@i], .@do;
+		}
 	}
 
 // @rareloot: turns on or off a chat line for each item this character gets that drops less than 1% of the time.

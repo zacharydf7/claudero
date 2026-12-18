@@ -937,6 +937,36 @@ OnInit:
 	.CharmFirst = 64101;
 	.CharmSlots = 6;
 	setarray .CharmBonusOdds, 60, 90;	// cumulative percent odds of 1 and 2 bonuses; the rest roll 3
+
+	// What @lootgear (src/map/pc.cpp) can salvage (#178). $@LootKind[<item>] sorts loot: 0 for gear, 1 for charms and 2
+	// for Masterworks. $@LootGear[<item>] is the tier a piece salvages by, as F_SalvageYield (crafting.txt) counts it.
+	// Renewal's monsters drop the slotted twin of many bases (Cotton Shirt [1] for Cotton Shirt, an AegisName ending in
+	// "_"), and .Twins holds them, salvaged like the bases but by their own tier.
+	freeloop(1);
+	deletearray .Twins;
+	for (.@i = 0; .@i < getarraysize(.Bases); .@i++) {
+		.@twin = getiteminfo(getiteminfo(.Bases[.@i], ITEMINFO_AEGISNAME) + "_", ITEMINFO_ID);
+		if (.@twin > 0) {
+			.Twins[getarraysize(.Twins)] = .@twin;
+			$@LootGear[.@twin] = callfunc("F_ItemTier", .@twin);
+		}
+	}
+	for (.@t = 0; .@t < getarraysize(.TierMinLevel); .@t++) {
+		for (.@s = 0; .@s < .CharmSlots; .@s++) {
+			.@id = .CharmFirst + .@t * 10 + .@s;
+			$@LootKind[.@id] = 1;
+			$@LootGear[.@id] = callfunc("F_ItemTier", .@id);
+		}
+	}
+	for (.@i = 0; .@i < getarraysize(.Masterworks); .@i++) {
+		$@LootKind[.Masterworks[.@i]] = 2;
+		$@LootGear[.Masterworks[.@i]] = callfunc("F_ItemTier", .Masterworks[.@i]);
+	}
+	for (.@i = 0; .@i < getarraysize(.MwForms); .@i++) {
+		$@LootKind[.MwForms[.@i]] = 2;
+		$@LootGear[.MwForms[.@i]] = callfunc("F_ItemTier", .MwForms[.@i]);
+	}
+	freeloop(0);
 	end;
 
 // S_AddChase <item>, <minimum monster level>, <lowest levels>: adds the item to .Chase with its level and tier, and

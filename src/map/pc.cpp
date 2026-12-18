@@ -6272,7 +6272,7 @@ bool pc_dropitem(map_session_data *sd,int32 n,int32 amount)
 	return true;
 }
 
-// What @lootgear (npc/custom/commands.txt) does with a quality of gear, as in LootPlain, LootMagic and LootRare.
+// What @lootgear (npc/custom/commands.txt) does with a kind of loot, as in LootPlain, LootCharm and the others.
 enum e_loot_gear : int64 {
 	LOOTGEAR_PICKUP = 0,
 	LOOTGEAR_SALVAGE,
@@ -6286,21 +6286,67 @@ static int32 pc_item_bonuses(const struct item& item)
 		[](const s_item_randomoption& option) { return option.id != 0; }));
 }
 
-/// The gear tier of a base the monster loot rolls ($@LootGear, npc/custom/loot.txt), or 0 for any other item.
-static int32 pc_loot_tier(const struct item& item)
+/// The kinds of loot @lootgear sorts, as npc/custom/loot.txt sets them in $@LootKind (#178).
+enum e_loot_kind : int32 {
+	LOOTKIND_GEAR = 0,	///< The gear bases the monster loot rolls and their slotted twins, and official gear
+	LOOTKIND_CHARM,
+	LOOTKIND_MASTERWORK,
+};
+
+/// The IDs of the custom gear (db/import/item_db.yml): uniques, set items, mythics, Masterworks, charms and the rest.
+/// None of it is other official gear, so @lootgear only touches what loot.txt lists of it.
+constexpr std::pair<t_itemid, t_itemid> LOOT_CUSTOM_GEAR[] = { { 60000, 69999 }, { 680000, 690999 } };
+/// The lowest shop price of tiers 2, 3 and 4, as F_ItemTier (npc/custom/bonuses.txt) has them.
+constexpr uint32 LOOT_TIER_PRICES[] = { 5000, 20000, 45000 };
+
+/// The kind of loot an item is ($@LootKind, npc/custom/loot.txt).
+static int32 pc_loot_kind(const struct item& item)
 {
-	return static_cast<int32>(mapreg_readreg(reference_uid(add_str("$@LootGear"), item.nameid)));
+	return static_cast<int32>(mapreg_readreg(reference_uid(add_str("$@LootKind"), item.nameid)));
 }
 
 /**
- * What a player's @lootgear settings do with a piece of loot that they don't pick up by hand. Only the gear the
- * monster loot rolls can be salvaged or left, never uniques, set items, mythics, Masterworks or charms, nor a piece
- * that was refined or carded before a monster looted it. A player's own plain or crafted gear that a monster looted
- * can't be told from its drops, so it follows the settings too.
+ * Whether an item is official gear that npc/custom/loot.txt doesn't list: a weapon or armor, not a costume, outside
+ * the custom gear's IDs (LOOT_CUSTOM_GEAR). A custom item with an official ID comes from scripts, never off the floor,
+ * unless a monster drops the official one.
+ */
+static bool pc_loot_other(const struct item& item)
+{
+	std::shared_ptr<item_data> data = item_db.find(item.nameid);
+
+	if (data == nullptr || (data->type != IT_WEAPON && data->type != IT_ARMOR) || (data->equip & EQP_COSTUME))
+		return false;
+	return std::none_of(std::begin(LOOT_CUSTOM_GEAR), std::end(LOOT_CUSTOM_GEAR),
+		[&](const auto& range) { return item.nameid >= range.first && item.nameid <= range.second; });
+}
+
+/**
+ * The tier a piece of loot salvages by: the tier loot.txt gives it in $@LootGear, or for other official gear, the
+ * tier its shop price reaches, as F_ItemTier (npc/custom/bonuses.txt) works it out. 0 for an item that isn't gear.
+ */
+static int32 pc_loot_tier(const struct item& item)
+{
+	int32 tier = static_cast<int32>(mapreg_readreg(reference_uid(add_str("$@LootGear"), item.nameid)));
+
+	if (tier != 0 || !pc_loot_other(item))
+		return tier;
+
+	uint32 buy = item_db.find(item.nameid)->value_buy;
+
+	return 1 + static_cast<int32>(std::count_if(std::begin(LOOT_TIER_PRICES), std::end(LOOT_TIER_PRICES),
+		[buy](uint32 price) { return buy >= price; }));
+}
+
+/**
+ * What a player's @lootgear settings do with a piece of loot that they don't pick up by hand. Each kind of loot has
+ * its own setting: the gear the monster loot rolls by its bonuses (LootPlain, LootMagic and LootRare), charms
+ * (LootCharm), Masterworks (LootMasterwork) and other official gear (LootOther). Uniques, set items and mythics are
+ * always picked up, and so is a piece that was refined or carded before a monster looted it. A player's own gear that
+ * a monster looted can't be told from its drops, so it follows the settings too.
  */
 static int64 pc_lootgear(const map_session_data& sd, const struct item& item)
 {
-	if (pc_loot_tier(item) == 0 || item.refine != 0)
+	if (item.refine != 0)
 		return LOOTGEAR_PICKUP;
 	// By index: item is packed, so references to its cards, as std::begin takes, may be to a copy.
 	for (int32 i = 0; i < MAX_SLOTS; i++) {
@@ -6308,12 +6354,33 @@ static int64 pc_lootgear(const map_session_data& sd, const struct item& item)
 			return LOOTGEAR_PICKUP;
 	}
 
-	int32 bonuses = pc_item_bonuses(item);
+	const char* setting;
 
-	return pc_readglobalreg(&sd, add_str(bonuses == 0 ? "LootPlain" : bonuses < 3 ? "LootMagic" : "LootRare"));
+	switch (pc_loot_kind(item)) {
+		case LOOTKIND_CHARM:
+			setting = "LootCharm";
+			break;
+		case LOOTKIND_MASTERWORK:
+			setting = "LootMasterwork";
+			break;
+		case LOOTKIND_GEAR:
+			if (mapreg_readreg(reference_uid(add_str("$@LootGear"), item.nameid)) != 0) {
+				int32 bonuses = pc_item_bonuses(item);
+
+				setting = bonuses == 0 ? "LootPlain" : bonuses < 3 ? "LootMagic" : "LootRare";
+			} else if (pc_loot_other(item))
+				setting = "LootOther";
+			else
+				return LOOTGEAR_PICKUP;
+			break;
+		default:
+			return LOOTGEAR_PICKUP;
+	}
+	return pc_readglobalreg(&sd, add_str(setting));
 }
 
-/// The Shard Dust a piece of loot salvages into: what the Salvager gives (F_SalvageYield, npc/custom/crafting.txt).
+/// The Shard Dust a piece of loot salvages into: what the Salvager gives (F_SalvageYield, npc/custom/crafting.txt),
+/// twice as much for a Masterwork. Other gear, which the Salvager doesn't take, goes by its price tier (pc_loot_tier).
 static struct item pc_loot_dust(const struct item& item)
 {
 	constexpr t_itemid SHARD_DUST = 60006;
@@ -6321,8 +6388,15 @@ static struct item pc_loot_dust(const struct item& item)
 
 	dust.nameid = SHARD_DUST;
 	dust.identify = 1;
-	dust.amount = static_cast<int16>(pc_loot_tier(item) * (1 + pc_item_bonuses(item)));
+	dust.amount = static_cast<int16>(pc_loot_tier(item) * (pc_loot_kind(item) == LOOTKIND_MASTERWORK ? 2 : 1)
+		* (1 + pc_item_bonuses(item)));
 	return dust;
+}
+
+/// Whether a player's @lootgear settings leave a piece of loot on the ground, which autoloot heeds too (#178).
+bool pc_loot_leaves(const map_session_data& sd, const struct item& item)
+{
+	return pc_lootgear(sd, item) == LOOTGEAR_LEAVE;
 }
 
 /**
