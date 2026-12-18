@@ -362,7 +362,7 @@ if (getarg(1) != 3)
         ('Shield Reflect costs no SP', 'bonus2 bSkillUseSPrate,"CR_REFLECTSHIELD",100;'),
         ('While Shield Reflect is on, attacks against you have a 15% chance to throw Shield Boomerang at a monster '
          'near you', 'autobonus2 "{}",150,1,BF_WEAPON,EVENT;'),
-    ], [(5, 7, 14), (20, 6, 9), (9, 7, 14)],
+    ], [(5, 7, 14), (20, 30, 45), (9, 7, 14)],
         event='''if (!getstatus(SC_REFLECTSHIELD))
 	break;
 getmapxy(.@map$, .@x, .@y);
@@ -765,7 +765,7 @@ uniquecastpos "AC_SHOWER", 10, @skillx, @skilly;'''),
          'autobonus3 "{}",1000,1,"PA_SHIELDCHAIN",EVENT:1;'),
         ('Gloria Domini also strikes every monster within 2 cells of its target, and costs 30% less SP',
          'autobonus3 "{}",1000,1,"PA_PRESSURE",EVENT:2;\nbonus2 bSkillUseSPrate,"PA_PRESSURE",30;'),
-    ], [(5, 12, 24), (20, 10, 16), (9, 12, 24)],
+    ], [(5, 12, 24), (20, 50, 80), (9, 12, 24)],
         event='''if (getarg(1) == 1)
 	callfunc "F_UniqueAreaCast", "PA_SHIELDCHAIN", %s,
 		@skillx, @skilly, 3, 2, @skilltarget;
@@ -776,7 +776,7 @@ else
         ('While you chant Battle Chant, you and your party nearby recover 3% of HP and SP every 2 seconds',
          'autobonus3 "{}",1000,1,"PA_GOSPEL",EVENT;'),
         ('Max HP +10%', 'bonus bMaxHPrate,10;'),
-    ], [(5, 12, 24), (1, 900, 1800), (20, 10, 16)],
+    ], [(5, 12, 24), (1, 900, 1800), (20, 50, 80)],
         event='if (!@chanter) {\n\t@chanter = 1;\n\taddtimer 2000, "Uniques::OnChanter";\n}',
         labels='''// Chanter's Plate: while the wearer chants Battle Chant, they and their party nearby recover.
 OnChanter:
@@ -995,7 +995,7 @@ OnLastBreath:
         ("When hit, 10% chance to cast Heaven's Drive Lv 5 at the attacker",
          'bonus3 bAutoSpellWhenHit,"WZ_HEAVENDRIVE",5,100;'),
         ('Kills have a 10% chance to hatch a Giant Hornet that fights for you for 20 seconds (up to 2)', None),
-    ], [(5, 9, 17), (20, 8, 11), (220, 10, 14)],
+    ], [(5, 9, 18), (20, 40, 60), (220, 10, 15)],
         kill='if (rand(100) < 10)\n\tcallfunc "F_UniqueSummon", "@hornets", 2, 1303, 20000;', exclusive=True),
     Unique(61175, "Sun King's Crown", 2235, 56, [], 'It is warm, and it never cools.', [
         ('All stats +3', 'bonus bAllStats,3;'),
@@ -1041,7 +1041,7 @@ OnLastBreath:
         ('When hit, 10% chance to cast Frost Diver Lv 5 at the attacker',
          'bonus3 bAutoSpellWhenHit,"MG_FROSTDIVER",5,100;'),
         ("Kills have a 20% chance to shake the ground, casting Heaven's Drive Lv 5 on up to 5 monsters nearby", None),
-    ], [(9, 12, 24), (20, 10, 16), (220, 13, 20)],
+    ], [(9, 12, 24), (20, 50, 80), (220, 13, 20)],
         kill='if (rand(100) < 20)\n\tcallfunc "F_UniqueAreaCast", "WZ_HEAVENDRIVE", 5, .@x, .@y, 5, 5, killedgid;',
         exclusive=True),
 
@@ -1103,7 +1103,7 @@ OnLastBreath:
         ('Damage taken from Dragon monsters -15%', 'bonus2 bSubRace,RC_Dragon,15;'),
         ('Damage against Dragon monsters +15%', 'bonus2 bAddRace,RC_Dragon,15; bonus2 bMagicAddRace,RC_Dragon,15;'),
         ('Kills have a 10% chance to call a Roost Drake that fights for you for 30 seconds (up to 2)', None),
-    ], [(20, 10, 16), (21, 10, 16), (159, 25, 50)],
+    ], [(20, 50, 80), (21, 10, 16), (159, 25, 50)],
         kill='if (rand(100) < 10)\n\tcallfunc "F_UniqueSummon", "@drakes", 2, 31040, 30000;', exclusive=True),
     Unique(61190, "Valkyrie Queen's Brand", 1163, 98, [], 'It chose who fell, and it never chose wrong.', [
         ('ATK +15%', 'bonus bAtkRate,15;'),
@@ -1142,7 +1142,7 @@ OnLastBreath:
         ('When hit, 8% chance to bristle for 5 seconds: DEF +10, and 10% of melee damage taken is reflected',
          'autobonus2 "{ bonus bDef,10; bonus bShortWeaponDamageReturn,10; }",80,5000,BF_WEAPON|BF_MAGIC,'
          '"{ specialeffect2 EF_STEELBODY; }";'),
-    ], [(5, 7, 14), (1, 300, 600), (20, 6, 9)], exclusive=True),
+    ], [(5, 7, 14), (1, 300, 600), (20, 30, 45)], exclusive=True),
     Unique(61244, 'Fireside Shawl', 2504, 40, [], "It smells of woodsmoke and somebody else's cocoa.", [
         ('Damage taken from the Water element -10%', 'bonus2 bSubEle,Ele_Water,10;'),
         ('Resistance to Freeze +30%', 'bonus2 bResEff,Eff_Freeze,3000;'),
@@ -1264,7 +1264,7 @@ for (.@i = 0; .@i < .@n; .@i++)
          'bonus2 bSubRace,RC_Demon,10;'),
         ('When hit, 8% chance of Barkskin for 6 seconds: DEF +10',
          'autobonus2 "{ bonus bDef,10; }",80,6000,BF_WEAPON|BF_MAGIC;'),
-    ], [(5, 5, 10), (1, 150, 300), (20, 4, 7)], exclusive=True),
+    ], [(5, 5, 10), (1, 150, 300), (20, 20, 35)], exclusive=True),
     Unique(61218, 'Lantern of the Lost', 2609, 26, [], 'Its light shows the way out, never the way in.', [
         ('INT +2', 'bonus bInt,2;'),
         ('Immunity to Blind', 'bonus2 bResEff,Eff_Blind,10000;'),
@@ -1290,7 +1290,7 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('When hit, 10% chance to bristle for 5 seconds: reflect another 15% of melee damage taken',
          'autobonus2 "{ bonus bShortWeaponDamageReturn,15; }",100,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 '
          'EF_REFLECTSHIELD; }";'),
-    ], [(5, 5, 10), (1, 150, 300), (20, 4, 7)], exclusive=True),
+    ], [(5, 5, 10), (1, 150, 300), (20, 20, 35)], exclusive=True),
     Unique(61221, "Cutpurse's Knife", 1201, 8, [], 'Its last owner never paid for it either.', [
         ('DEX +3, AGI +3', 'bonus bDex,3; bonus bAgi,3;'),
         ('Critical +6', 'bonus bCritical,6;'),
@@ -1319,7 +1319,7 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('When hit, 10% chance to Stun the attacker', 'bonus2 bAddEffWhenHit,Eff_Stun,1000;'),
         ('When hit, 8% chance to raise a Tusk Wall for 5 seconds: DEF +15',
          'autobonus2 "{ bonus bDef,15; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_STEELBODY; }";'),
-    ], [(5, 5, 10), (1, 150, 300), (20, 4, 7)], exclusive=True),
+    ], [(5, 5, 10), (1, 150, 300), (20, 20, 35)], exclusive=True),
     Unique(61225, "Matron's Silk Shawl", 2503, 16, [], 'Spun from the Briar Matron\'s own silk, it still clings.', [
         ('AGI +1, FLEE +5', 'bonus bAgi,1; bonus bFlee,5;'),
         ('Damage taken from the Poison element -15%', 'bonus2 bSubEle,Ele_Poison,15;'),
@@ -1386,7 +1386,7 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('When hit, 10% chance to flash the lamp and blind the attacker', 'bonus2 bAddEffWhenHit,Eff_Blind,1000;'),
         ('Attacks have an 8% chance to turn up the lamp for 5 seconds: HIT +20 and Critical +5',
          'autobonus "{ bonus bHit,20; bonus bCritical,5; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_SIGHT; }";'),
-    ], [(5, 5, 10), (1, 150, 300), (20, 4, 7)], exclusive=True),
+    ], [(5, 5, 10), (1, 150, 300), (20, 20, 35)], exclusive=True),
     Unique(61234, 'Carrion Treads', 2405, 20, [], 'They never walk past a meal.', [
         ('AGI +1, FLEE +3', 'bonus bAgi,1; bonus bFlee,3;'),
         ('Damage taken from the Wind element -10%', 'bonus2 bSubEle,Ele_Wind,10;'),
@@ -1417,7 +1417,7 @@ for (.@i = 0; .@i < .@n; .@i++)
          'bonus2 bSubRace,RC_Insect,10; bonus2 bSubRace,RC_Brute,10;'),
         ('Attacks have an 8% chance to call a Brood Worker that fights for you for 15 seconds (up to 2)',
          'autobonus "{}",80,1,BF_WEAPON|BF_MAGIC,EVENT;'),
-    ], [(5, 5, 10), (1, 150, 300), (20, 4, 7)],
+    ], [(5, 5, 10), (1, 150, 300), (20, 20, 35)],
         event='callfunc "F_UniqueSummon", "@queenbrood", 2, 31143, 15000;', exclusive=True),
 
     # Wolfrun Hills (npc/custom/act1.txt): the Pack Leader drops the cap, the hills' wolves now and then the bow, the
@@ -1452,7 +1452,7 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Damage taken from ranged attacks -10%', 'bonus bLongAtkDef,10;'),
         ('When hit, 10% chance to harden like stone for 5 seconds: DEF +10',
          'autobonus2 "{ bonus bDef,10; }",100,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_STEELBODY; }";'),
-    ], [(5, 5, 10), (20, 4, 7), (1, 150, 300)], exclusive=True),
+    ], [(5, 5, 10), (20, 20, 35), (1, 150, 300)], exclusive=True),
     Unique(61239, 'Updraft Mantle', 2503, 21, [], 'Stitched from condor plumes, it pulls toward the sky.', [
         ('AGI +1, FLEE +3', 'bonus bAgi,1; bonus bFlee,3;'),
         ('Ranged physical damage +5%', 'bonus bLongAtkRate,5;'),
@@ -1483,7 +1483,7 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('When hit, 10% chance to Stun the attacker', 'bonus2 bAddEffWhenHit,Eff_Stun,1000;'),
         ('When hit, 8% chance to raise the seal for 5 seconds: DEF +10 and MDEF +10',
          'autobonus2 "{ bonus bDef,10; bonus bMdef,10; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_KYRIE; }";'),
-    ], [(5, 5, 10), (1, 150, 300), (20, 4, 7)], exclusive=True),
+    ], [(5, 5, 10), (1, 150, 300), (20, 20, 35)], exclusive=True),
     Unique(61249, "Puppeteer's Strings", 2604, 30, ['MG_SOULSTRIKE'], 'Cut from a funeral puppet. They still twitch.', [
         ('INT +1, DEX +1', 'bonus bInt,1; bonus bDex,1;'),
         ('Soul Strike damage +15%', 'bonus2 bSkillAtk,"MG_SOULSTRIKE",15;'),
@@ -1519,7 +1519,7 @@ for (.@i = 0; .@i < .@n; .@i++)
          'bonus2 bSubRace,RC_Undead,10; bonus2 bSubRace,RC_Demon,10;'),
         ('When hit, 8% chance to raise a Chained Mourner that guards you for 20 seconds (one at a time)',
          'autobonus2 "{}",80,1,BF_WEAPON|BF_MAGIC,EVENT;'),
-    ], [(5, 7, 14), (1, 300, 600), (20, 6, 9)],
+    ], [(5, 7, 14), (1, 300, 600), (20, 30, 45)],
         event='callfunc "F_UniqueSummon", "@wardenmourner", 1, 31071, 20000;', exclusive=True),
     # Sunscorch Flats (npc/custom/act2.txt): the Dune Crawlers drop the wraps, the Sunscale Lizards the guard, the
     # Glass Scorpions the katar, the Old Sunback the mane, the Gilded Scarab the carapace, and the flats' boss, the
@@ -1537,7 +1537,7 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Damage taken from Fire attacks -10%', 'bonus2 bSubEle,Ele_Fire,10;'),
         ('When hit, 10% chance to cast Heal Lv 5 on yourself', 'bonus3 bAutoSpellWhenHit,"AL_HEAL",5,100;'),
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),
-    ], [(5, 7, 14), (20, 6, 9), (1, 300, 600)], exclusive=True),
+    ], [(5, 7, 14), (20, 30, 45), (1, 300, 600)], exclusive=True),
     Unique(61256, 'Glass Stinger', 1253, 36, [], 'Clear as glass, and the venom shows through.', [
         ('STR +1, Critical +5', 'bonus bStr,1; bonus bCritical,5;'),
         ('Damage against Insect and Brute monsters +10%', 'bonus2 bAddRace,RC_Insect,10; bonus2 bAddRace,RC_Brute,10;'),
@@ -1566,7 +1566,7 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('When hit, 10% chance to harden its scales for 5 seconds: DEF +20',
          'autobonus2 "{ bonus bDef,20; }",100,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_STEELBODY; }";'),
         ('Max HP +1%', 'bonus bMaxHPrate,1;'),
-    ], [(5, 7, 14), (1, 300, 600), (20, 6, 9)], exclusive=True),
+    ], [(5, 7, 14), (1, 300, 600), (20, 30, 45)], exclusive=True),
     # The Embalmer's Crypt (npc/custom/act2.txt): the Embalmer's Acolytes drop the biretta, the Jackal Wardens the
     # boots, the Asp Matrons the necklace, the Sun Priests the wand, the Jackal Lord the morning star, the Tomb
     # Guardian the falchion and the Crypt Ghouls the coat. The Embalmer keeps his own, the Embalmer's Wrappings.
@@ -1578,7 +1578,7 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Max HP +10%', 'bonus bMaxHPrate,10;'),
         ('Kills have a 15% chance to burn myrrh: you and your party nearby recover 3% of Max HP',
          None),
-    ], [(6, 7, 14), (2, 60, 120), (20, 6, 9)],
+    ], [(6, 7, 14), (2, 60, 120), (20, 30, 45)],
         kill='if (rand(100) < 15) {\n\t.@n = callfunc("F_UniqueAllies", 7, .@ally);\n\tfor (.@i = 0; .@i < .@n; '
              '.@i++)\n\t\tpercentheal 3, 0, .@ally[.@i];\n}', exclusive=True),
     Unique(61261, 'Jackal-Hide Boots', 2405, 36, [], 'They never make a sound on stone.', [
@@ -1597,7 +1597,7 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('When hit, 8% chance to coil for 5 seconds: FLEE +15 and MDEF +10',
          'autobonus2 "{ bonus bFlee,15; bonus bMdef,10; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 '
          'EF_INCAGILITY; }";'),
-    ], [(5, 7, 14), (1, 300, 600), (20, 6, 9)], exclusive=True),
+    ], [(5, 7, 14), (1, 300, 600), (20, 30, 45)], exclusive=True),
     Unique(61263, "Sun Priest's Wand", 1611, 39, [], 'It glows faintly when no one is holding it.', [
         ('INT +2, MATK +5%', 'bonus bInt,2; bonus bMatkRate,5;'),
         ('Fire magic damage +10%', 'bonus2 bMagicAtkEle,Ele_Fire,10;'),
@@ -1628,7 +1628,7 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Max HP +6%', 'bonus bMaxHPrate,6;'),
         ('Kills have a 15% chance to feed: restore 5% of Max HP',
          None),
-    ], [(5, 7, 14), (1, 300, 600), (20, 6, 9)], kill='if (rand(100) < 15)\n\tpercentheal 5, 0;', exclusive=True),
+    ], [(5, 7, 14), (1, 300, 600), (20, 30, 45)], kill='if (rand(100) < 15)\n\tpercentheal 5, 0;', exclusive=True),
     # Chittering Canyon (npc/custom/act2.txt): the Shellback Beetles drop the buckler, the Cliff Hornets the muffler,
     # the Canyon Striders the shoes, the Ridge Mantises the katar, the Scythe Matriarch the ring, the Chirring Elder
     # the circlet, and the canyon's boss, the Canyon Chimera, drops the manteau.
@@ -1639,7 +1639,7 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Max HP +8%', 'bonus bMaxHPrate,8;'),
         ('Kills have a 10% chance to harden the shell for 5 seconds: DEF +15',
          None),
-    ], [(5, 7, 14), (1, 300, 600), (20, 6, 9)],
+    ], [(5, 7, 14), (1, 300, 600), (20, 30, 45)],
         kill='if (rand(100) < 10)\n\tbonus_script "{ bonus bDef,15; }", 5, 1|8|1024, 1;', exclusive=True),
     Unique(61268, 'Hornet-Wing Muffler', 2503, 39, [], 'It hums when the wind picks up.', [
         ('AGI +2, FLEE +5', 'bonus bAgi,2; bonus bFlee,5;'),
@@ -1690,7 +1690,7 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Damage taken from Fire attacks -15%', 'bonus2 bSubEle,Ele_Fire,15;'),
         ('When hit, 10% chance to gain ATK +10% for 5 seconds',
          'autobonus2 "{ bonus bAtkRate,10; }",100,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_LOUD; }";'),
-    ], [(3, 6, 13), (1, 270, 540), (20, 5, 8)], exclusive=True),
+    ], [(3, 6, 13), (1, 270, 540), (20, 25, 40)], exclusive=True),
     # The Burrow (npc/custom/act2.txt): the Burrow Rollers drop the guard, the Hive Drones the hood, the Glowback
     # Beetles the goggles, the Chitin Thieves the damascus, the Hive Soldiers the pike, the Crimson Moth the robe, and
     # the Broodmaw drops the clip. The Hive Mother keeps her own, the Hive Mother's Carapace.
@@ -1701,7 +1701,7 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),
         ('Kills have a 10% chance to curl up for 5 seconds: damage taken from ranged physical attacks -20%',
          None),
-    ], [(5, 7, 14), (1, 300, 600), (20, 6, 9)],
+    ], [(5, 7, 14), (1, 300, 600), (20, 30, 45)],
         kill='if (rand(100) < 10)\n\tbonus_script "{ bonus bLongAtkDef,20; }", 5, 1|8|1024, 1;', exclusive=True),
     Unique(61275, 'Drone-Wing Hood', 2501, 43, [], 'The wings still buzz when you run.', [
         ('AGI +2, ASPD +3%', 'bonus bAgi,2; bonus bAspdRate,3;'),
@@ -1751,7 +1751,7 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('All stats +3', 'bonus bAllStats,3;'),
         ('Attacks have an 8% chance to drain 3% of their damage as HP',
          'bonus2 bHPDrainRate,80,3;'),
-    ], [(5, 8, 16), (1, 495, 990), (20, 7, 11)], exclusive=True),
+    ], [(5, 8, 16), (1, 495, 990), (20, 35, 55)], exclusive=True),
     # The Windswept Wastes (npc/custom/act2.txt): the Gravel Vipers drop the boots, the Gale Hounds the collar, the
     # Thornwhip Vines the bow, the Sky Drakes the muffler, the Old Galefang the ring, the Tempest Drake the coat, and
     # the Gale Serpent drops the crown.
@@ -1807,7 +1807,7 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('When hit, 10% chance to cast Lightning Bolt Lv 5 at the attacker',
          'bonus3 bAutoSpellWhenHit,"MG_LIGHTNINGBOLT",5,100;'),
         ('Max HP +13%', 'bonus bMaxHPrate,13;'),
-    ], [(5, 9, 17), (1, 522, 1045), (20, 8, 11)], exclusive=True),
+    ], [(5, 9, 18), (1, 550, 1100), (20, 40, 60)], exclusive=True),
     Unique(61287, "Gale Serpent's Crown", 2235, 47, [], 'It coils tighter when the wind picks up.', [
         ('INT +2, DEX +2', 'bonus bInt,2; bonus bDex,2;'),
         ('Wind magic damage +10%', 'bonus2 bMagicAtkEle,Ele_Wind,10;'),
@@ -1836,7 +1836,7 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Max HP +9%', 'bonus bMaxHPrate,9;'),
         ('Kills have a 10% chance to raise its claws for 5 seconds: reflect 10% of melee damage taken',
          None),
-    ], [(5, 7, 14), (1, 440, 880), (20, 6, 10)],
+    ], [(5, 7, 14), (1, 440, 880), (20, 30, 50)],
         kill='if (rand(100) < 10)\n\tbonus_script "{ bonus bShortWeaponDamageReturn,10; }", 5, 1|8|1024, 1;',
         exclusive=True),
     Unique(61290, 'Mirage Earring', 2602, 46, [], 'You keep seeing it in the mirror after you take it off.', [
@@ -1913,7 +1913,7 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('All stats +3', 'bonus bAllStats,3;'),
         ('Kills have a 10% chance to cast Stone Curse Lv 5 on up to 3 monsters nearby',
          None),
-    ], [(5, 9, 18), (1, 550, 1100), (20, 8, 12)],
+    ], [(5, 9, 18), (1, 550, 1100), (20, 40, 60)],
         kill='if (rand(100) < 10)\n\tcallfunc "F_UniqueAreaCast", "MG_STONECURSE", 5, .@x, .@y, 5, 3, killedgid;',
         exclusive=True),
     Unique(61298, "Charger's Horseshoes", 2403, 50, [], 'They leave scorch marks on cold stone.', [
@@ -1990,7 +1990,7 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Max HP +7%', 'bonus bMaxHPrate,7;'),
         ('Kills have a 10% chance to shed ash for 5 seconds: damage taken -15%',
          None),
-    ], [(5, 7, 14), (1, 440, 880), (20, 6, 10)],
+    ], [(5, 7, 14), (1, 440, 880), (20, 30, 50)],
         kill='if (rand(100) < 10)\n\tbonus_script "{ bonus2 bSubRace,RC_All,15; }", 5, 1|8|1024, 1;', exclusive=True),
     Unique(61306, 'Salamander Muffler', 2503, 53, [], 'It curls around your neck like something alive and pleased.', [
         ('Max HP +5%, MDEF +3', 'bonus bMaxHPrate,5; bonus bMdef,3;'),
@@ -2023,7 +2023,7 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Max HP +18%', 'bonus bMaxHPrate,18;'),
         ('Kills have a 10% chance to stand guard for 5 seconds: DEF +15 and MDEF +10',
          None),
-    ], [(5, 9, 17), (1, 522, 1045), (20, 8, 11)],
+    ], [(5, 9, 18), (1, 550, 1100), (20, 40, 60)],
         kill='if (rand(100) < 10)\n\tbonus_script "{ bonus bDef,15; bonus bMdef,10; }", 5, 1|8|1024, 1;',
         exclusive=True),
     Unique(61310, 'Royal Funeral Beads', 2608, 56, [], 'Counted once for every year of the reign, and once more.', [
@@ -2083,7 +2083,7 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),
         ('When hit, 10% chance to cast Endure Lv 5',
          'bonus3 bAutoSpellWhenHit,"SM_ENDURE",5,100;'),
-    ], [(5, 12, 24), (1, 900, 1800), (20, 10, 16)], exclusive=True),
+    ], [(5, 12, 24), (1, 900, 1800), (20, 50, 80)], exclusive=True),
     Unique(61316, 'Thornrose Ring', 2612, 60, [], 'It pricks whoever tries to take it off you.', [
         ('DEX +3, LUK +2', 'bonus bDex,3; bonus bLuk,2;'),
         ('Critical +5', 'bonus bCritical,5;'),
@@ -2290,7 +2290,7 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('When hit, 8% chance to web over for 5 seconds: DEF +10 and damage taken from ranged physical attacks -15%',
          'autobonus2 "{ bonus bDef,10; bonus bLongAtkDef,15; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 '
          'EF_GUARD; }";'),
-    ], [(5, 12, 24), (1, 900, 1800), (20, 10, 16)], exclusive=True),
+    ], [(5, 12, 24), (1, 900, 1800), (20, 50, 80)], exclusive=True),
     Unique(61338, 'Lichenback Shell Mail', 2314, 63, [], 'Moss grows on it. Give it a year and so will you.', [
         ('VIT +3, Max HP +5%', 'bonus bVit,3; bonus bMaxHPrate,5;'),
         ('Damage taken from Brute and Insect monsters -10%',
@@ -3611,7 +3611,7 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Grand Cross cast time -50%', 'bonus2 bCastrate,"CR_GRANDCROSS",-50;'),
         ('Reflects 10% of melee damage taken', 'bonus bShortWeaponDamageReturn,10;'),
         ('Grand Cross restores 3% of your Max HP', 'autobonus3 "{}",1000,1,"CR_GRANDCROSS",EVENT;'),
-    ], [(5, 12, 24), (20, 10, 16), (21, 10, 16)],
+    ], [(5, 12, 24), (20, 50, 80), (21, 10, 16)],
         event='percentheal 3, 0;', exclusive=True),
     Unique(61482, "Orrin's Stormglass", 2603, 99, ['WZ_STORMGUST', 'WZ_METEOR'],
            'A storm in a bottle, and the bottle is cracked.', [

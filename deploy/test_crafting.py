@@ -60,7 +60,7 @@ class CraftingTests(unittest.TestCase):
         self.assertEqual(salvage['bases'][:2], [1201, 1204])
         charms = salvage['bases'][salvage['bases'].index(2627) + 1:]
         self.assertEqual(charms[:7], [64101, 64102, 64103, 64104, 64105, 64106, 64111])
-        self.assertEqual(charms[-6:], [64131, 64132, 64133, 64134, 64135, 64136])
+        self.assertEqual(charms[-6:], [64151, 64152, 64153, 64154, 64155, 64156])
         self.assertEqual(salvage['masterworks'], list(range(67000, 67019)) + list(range(67100, 67138)))
 
     def test_render_should_read_the_artisans_item_rules_when_given_the_crafting_and_socket_scripts(self):

@@ -382,10 +382,10 @@ S_Roll:
 	// Charm: a random slot, of the monster's tier like gear (one higher from an elite), with 1-3 bonuses.
 	if (rand(10000) < .CharmChance * .@findboost / 100) {
 		.@tier = 1;
-		while (.@tier < getarraysize(.TierMinLevel) && .@level >= .TierMinLevel[.@tier])
+		while (.@tier < getarraysize(.CharmMinLevel) && .@level >= .CharmMinLevel[.@tier])
 			.@tier++;
 		if (.@elite == 1)
-			.@tier = min(.@tier + 1, getarraysize(.TierMinLevel));
+			.@tier = min(.@tier + 1, getarraysize(.CharmMinLevel));
 		.@item = .CharmFirst + (.@tier - 1) * 10 + rand(0, .CharmSlots - 1);
 		.@roll = rand(100);
 		.@count = 1;
@@ -939,6 +939,9 @@ OnInit:
 	.CharmChance = 60;	// out of 10000
 	.CharmFirst = 64101;
 	.CharmSlots = 6;
+	// The lowest monster level of charm tiers 1 to 6: gear's tiers, then the third classes' levels 100 and 170 (#172),
+	// whose charms roll tier 5 and 6 bonuses as gear of those levels does (F_ItemTier in bonuses.txt).
+	setarray .CharmMinLevel, 1, 25, 45, 65, 100, 170;
 	setarray .CharmBonusOdds, 60, 90;	// cumulative percent odds of 1 and 2 bonuses; the rest roll 3
 
 	// What @lootgear (src/map/pc.cpp) can salvage (#178). $@LootKind[<item>] sorts loot: 0 for gear, 1 for charms and 2
@@ -954,7 +957,7 @@ OnInit:
 			$@LootGear[.@twin] = callfunc("F_ItemTier", .@twin);
 		}
 	}
-	for (.@t = 0; .@t < getarraysize(.TierMinLevel); .@t++) {
+	for (.@t = 0; .@t < getarraysize(.CharmMinLevel); .@t++) {
 		for (.@s = 0; .@s < .CharmSlots; .@s++) {
 			.@id = .CharmFirst + .@t * 10 + .@s;
 			$@LootKind[.@id] = 1;

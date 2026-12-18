@@ -9,10 +9,12 @@ which is why an area recommends 20 power per level at the midpoint of its level 
 BONUS = {
     'bStr': 5, 'bAgi': 5, 'bVit': 5, 'bInt': 5, 'bDex': 5, 'bLuk': 3, 'bAllStats': 28,
     'bBaseAtk': 1, 'bAtk': 1, 'bAtkRate': 5, 'bMatk': 1, 'bMatkRate': 5,
-    'bDef': 8, 'bMdef': 4, 'bDefRate': 2, 'bDef2Rate': 1,
+    # Renewal (#172): a point of DEF cuts damage by about a fifth of what it did before renewal, MDEF a little less
+    # than before, and ASPD and cast time bonuses give less as a character gets faster.
+    'bDef': 1.6, 'bMdef': 3.5, 'bDefRate': 2, 'bDef2Rate': 1,
     'bMaxHP': 0.05, 'bMaxHPrate': 4, 'bMaxSP': 0.1, 'bMaxSPrate': 2,
     'bHit': 1, 'bHitRate': 1, 'bFlee': 1.5, 'bFlee2': 4, 'bCritical': 2, 'bCritAtkRate': 2, 'bCriticalLong': 2,
-    'bAspd': 15, 'bAspdRate': 6, 'bCastrate': -4, 'bVariableCastrate': -4, 'bDelayRate': -3, 'bSpeedRate': 2,
+    'bAspd': 15, 'bAspdRate': 4, 'bCastrate': -3, 'bVariableCastrate': -3, 'bDelayRate': -3, 'bSpeedRate': 2,
     'bSpeedAddRate': 2, 'bLongAtkRate': 4, 'bShortAtkRate': 4, 'bLongAtkDef': 2, 'bNearAtkDef': 2, 'bMagicAtkDef': 2,
     'bHealPower': 2, 'bHealPower2': 1, 'bHPrecovRate': 0.3, 'bSPrecovRate': 0.3, 'bUseSPrate': -1,
     'bSplashRange': 20, 'bNoKnockback': 10, 'bNoCastCancel': 30, 'bNoGemStone': 10, 'bNoMagicDamage': 5,

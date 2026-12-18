@@ -28322,6 +28322,126 @@ Body:
     Locations:
       Shadow_Left_Accessory: true
     EquipLevelMin: 65
+  - Id: 64141
+    AegisName: Searing_Fang_Charm
+    Name: Searing Fang Charm
+    Type: ShadowGear
+    Buy: 100000
+    Sell: 5000
+    Weight: 0
+    Locations:
+      Shadow_Weapon: true
+    EquipLevelMin: 100
+  - Id: 64142
+    AegisName: Searing_Ward_Charm
+    Name: Searing Ward Charm
+    Type: ShadowGear
+    Buy: 100000
+    Sell: 5000
+    Weight: 0
+    Locations:
+      Shadow_Shield: true
+    EquipLevelMin: 100
+  - Id: 64143
+    AegisName: Searing_Heart_Charm
+    Name: Searing Heart Charm
+    Type: ShadowGear
+    Buy: 100000
+    Sell: 5000
+    Weight: 0
+    Locations:
+      Shadow_Armor: true
+    EquipLevelMin: 100
+  - Id: 64144
+    AegisName: Searing_Stride_Charm
+    Name: Searing Stride Charm
+    Type: ShadowGear
+    Buy: 100000
+    Sell: 5000
+    Weight: 0
+    Locations:
+      Shadow_Shoes: true
+    EquipLevelMin: 100
+  - Id: 64145
+    AegisName: Searing_Whisper_Charm
+    Name: Searing Whisper Charm
+    Type: ShadowGear
+    Buy: 100000
+    Sell: 5000
+    Weight: 0
+    Locations:
+      Shadow_Right_Accessory: true
+    EquipLevelMin: 100
+  - Id: 64146
+    AegisName: Searing_Star_Charm
+    Name: Searing Star Charm
+    Type: ShadowGear
+    Buy: 100000
+    Sell: 5000
+    Weight: 0
+    Locations:
+      Shadow_Left_Accessory: true
+    EquipLevelMin: 100
+  - Id: 64151
+    AegisName: Stellar_Fang_Charm
+    Name: Stellar Fang Charm
+    Type: ShadowGear
+    Buy: 150000
+    Sell: 7500
+    Weight: 0
+    Locations:
+      Shadow_Weapon: true
+    EquipLevelMin: 170
+  - Id: 64152
+    AegisName: Stellar_Ward_Charm
+    Name: Stellar Ward Charm
+    Type: ShadowGear
+    Buy: 150000
+    Sell: 7500
+    Weight: 0
+    Locations:
+      Shadow_Shield: true
+    EquipLevelMin: 170
+  - Id: 64153
+    AegisName: Stellar_Heart_Charm
+    Name: Stellar Heart Charm
+    Type: ShadowGear
+    Buy: 150000
+    Sell: 7500
+    Weight: 0
+    Locations:
+      Shadow_Armor: true
+    EquipLevelMin: 170
+  - Id: 64154
+    AegisName: Stellar_Stride_Charm
+    Name: Stellar Stride Charm
+    Type: ShadowGear
+    Buy: 150000
+    Sell: 7500
+    Weight: 0
+    Locations:
+      Shadow_Shoes: true
+    EquipLevelMin: 170
+  - Id: 64155
+    AegisName: Stellar_Whisper_Charm
+    Name: Stellar Whisper Charm
+    Type: ShadowGear
+    Buy: 150000
+    Sell: 7500
+    Weight: 0
+    Locations:
+      Shadow_Right_Accessory: true
+    EquipLevelMin: 170
+  - Id: 64156
+    AegisName: Stellar_Star_Charm
+    Name: Stellar Star Charm
+    Type: ShadowGear
+    Buy: 150000
+    Sell: 7500
+    Weight: 0
+    Locations:
+      Shadow_Left_Accessory: true
+    EquipLevelMin: 170
 
   # Masterwork bases: gear bases with fixed properties (#96), written by deploy/masterwork/build.py.
   # Their steps read the base stat (readparam) and the item's own refine (getrefine), and their pair

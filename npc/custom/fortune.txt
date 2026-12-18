@@ -38,8 +38,9 @@ function	script	F_FortunePick	{
 }
 
 // F_FortuneCache <pick>: a charged share's targeted cache, as picked with F_FortunePick: a top-tier weapon (1), armor
-// piece (2) or accessory (3) the player's job can wear with 3 or 4 bonuses, a top-tier charm with 2 or 3 (4), a card
-// that one of the run's monsters ('Mobs) drops (5), or four of the rarer shards (6). The room check is the chest's.
+// piece (2) or accessory (3) the player's job can wear with 3 or 4 bonuses, a tier 4 (Blazing) charm with 2 or 3
+// (4), a card that one of the run's monsters ('Mobs) drops (5), or four of the rarer shards (6). The room check is the
+// chest's.
 function	script	F_FortuneCache	{
 	.@c = getarg(0);
 	if (.@c == 5) {

@@ -60,7 +60,7 @@ Weights are relative within a pool; a blank means the family isn't in that pool.
 | SP consumption | 172 | -7% to -11% | -9% to -14% | -11% to -17% | -14% to -21% | -15% to -23% | -17% to -25% | 3 | 3 | 4 | 3 | 3 |
 | Healing skills | 168 | +8% to +16% | +12% to +24% | +16% to +32% | +22% to +44% | +26% to +53% | +31% to +62% | 1 | 1 | 3 | 2 | 2 |
 | Healing received from skills and potions | 169 | +8% to +12% | +10% to +15% | +13% to +20% | +17% to +26% | +20% to +31% | +24% to +36% | 1 | 1 | 1 | 5 | 2 |
-| DEF | 20 | +4 to +7 | +6 to +9 | +8 to +12 | +10 to +16 | +16 to +26 | +24 to +38 | 2 | 2 | 2 | 6 | 1 |
+| DEF | 20 | +20 to +35 | +30 to +45 | +40 to +60 | +50 to +80 | +80 to +130 | +120 to +190 | 2 | 2 | 2 | 6 | 1 |
 | MDEF | 21 | +4 to +7 | +6 to +9 | +8 to +12 | +10 to +16 | +16 to +26 | +24 to +38 | 2 | 2 | 2 | 5 | 1 |
 | FLEE | 22 | +10 to +20 | +15 to +30 | +22 to +44 | +30 to +60 | +48 to +96 | +72 to +144 | 1 | 1 | 1 | 6 | 2 |
 | Perfect Dodge | 23 | +3 to +5 | +4 to +6 | +6 to +9 | +8 to +12 | +9 to +13 | +10 to +14 | 1 | 1 | 1 | 3 | 2 |

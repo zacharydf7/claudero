@@ -69,7 +69,8 @@ adds half the item's sell price, plus 50 zeny.
 About one kill in 170 drops a charm, unidentified, for your shadow gear slots. It has one to three bonuses from its
 theme: the **Fang Charm** offense, **Ward** defense, **Heart** life, stats and recovery, **Stride** speed and evasion,
 **Whisper** spellcasting, and **Star** fortune, such as Item Find and experience. Its tier follows the monster's level
-like gear's: Faint, Glowing, Bright and Blazing.
+(Faint from level 1, Glowing from 25, Bright from 45, Blazing from 65, Searing from 100 and Stellar from 170), and you
+need the same base level to wear it.
 
 ## Uniques and set items
 

@@ -195,7 +195,7 @@ def salvage():
     dust."""
     loot = (CUSTOM / 'loot.txt').read_text(encoding='utf-8')
     first, slots = (int(re.search(r'\.%s = (\d+);' % name, loot)[1]) for name in ('CharmFirst', 'CharmSlots'))
-    charms = [first + tier * 10 + slot for tier in range(len(array(loot, 'TierMinLevel'))) for slot in range(slots)]
+    charms = [first + tier * 10 + slot for tier in range(len(array(loot, 'CharmMinLevel'))) for slot in range(slots)]
     return {'bases': array(loot, 'Bases') + charms, 'masterworks': array(loot, 'Masterworks') + array(loot, 'MwForms')}
 
 

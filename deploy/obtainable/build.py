@@ -11,7 +11,7 @@ had when:
   DATA_TABLES are left out of that, since they name items whatever gives them (sockets.txt names the old copies nothing
   gives any more, and the uniques' rolls and power list every unique and mythic);
 - it's gear every kill can roll (loot.txt's .Bases, which the Gambler and side quests also give), or a charm (loot.txt
-  numbers them from .CharmFirst, ten a tier for each of .TierMinLevel's tiers, .CharmSlots of each);
+  numbers them from .CharmFirst, ten a tier for each of .CharmMinLevel's tiers, .CharmSlots of each);
 - every new character starts with it (start_items in deploy/render-config.sh);
 - the Socket Shard turns an item that can be had into it (sockets.txt's .From and .To), a box that can be had holds
   it (the item groups its script opens), or it's the foil of a card that can be had (a card naming that card as its
@@ -123,7 +123,7 @@ def render():
                 had[found].add(tag)
     loot = (ROOT / 'npc/custom/loot.txt').read_text(encoding='utf-8')
     first, slots = (int(re.search(r'\.%s = (\d+);' % name, loot)[1]) for name in ('CharmFirst', 'CharmSlots'))
-    charms = [first + tier * 10 + slot for tier in range(len(array(loot, 'TierMinLevel'))) for slot in range(slots)]
+    charms = [first + tier * 10 + slot for tier in range(len(array(loot, 'CharmMinLevel'))) for slot in range(slots)]
     starting = re.search(r'^start_items: (\S+)', RENDER_CONFIG.read_text(encoding='utf-8'), re.M)[1]
     for item_id in charms + array(loot, 'Bases') + [int(entry.split(',')[0]) for entry in starting.split(':')]:
         if item_id in known:

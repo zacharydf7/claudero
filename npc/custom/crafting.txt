@@ -835,7 +835,7 @@ function	script	F_SalvageYield	{
 			.Base[getelementofarray(getvariableofnpc(.Masterworks, "Loot"), .@i)] = 2;
 		for (.@i = 0; .@i < getarraysize(getvariableofnpc(.MwForms, "Loot")); .@i++)
 			.Base[getelementofarray(getvariableofnpc(.MwForms, "Loot"), .@i)] = 2;
-		for (.@t = 0; .@t < getarraysize(getvariableofnpc(.TierMinLevel, "Loot")); .@t++) {
+		for (.@t = 0; .@t < getarraysize(getvariableofnpc(.CharmMinLevel, "Loot")); .@t++) {
 			for (.@s = 0; .@s < getvariableofnpc(.CharmSlots, "Loot"); .@s++)
 				.Base[getvariableofnpc(.CharmFirst, "Loot") + .@t * 10 + .@s] = 1;
 		}
