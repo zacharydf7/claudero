@@ -35,13 +35,15 @@ When the run ends, a chest opens and everyone inside takes a share: EXP, zeny, S
 character's first chest of the day in each Venture also holds a bonus: one more find, a better piece of gear, Growth
 Shards, and a chance at rarer shards and a unique. After that, the day's chests in that Venture hold the EXP in full, a
 quarter of the zeny and Shard Dust, and one common find, but none of the extra rewards some Ventures pay for their run.
+From 6 levels past the Venture's highest level, the chest gives less, and from 21 levels past it gives nothing (see the
+[Loot guide](/guide/loot)).
 The Labyrinth pays out differently, with a chest on each of its three floors holding shards, gear and Threads. Your
 account's first clear of a Venture also gives a gift and one of its uniques.
 
 ## Empowered runs
 
-At Ascendancy, once you can open Waystones, you can also run an act's Venture Empowered, at a Waystone tier from 1 up to
-one past your account's best Waystone clear. Its monsters are raised to that tier, its chest is Act 5's with a
+At Ascendancy, once you can open Waystones, you can also run an act's Venture Empowered, at a Waystone tier from 1 up
+to one past your account's best Waystone clear. Its monsters are raised to that tier, its chest is Act 5's with a
 Waystone's extras, and each Venture adds a twist of its own. The endgame Ventures are always run at a tier.
 
 Instead of picking a tier, you can give the NPC at an act Venture's entrance a Waystone from your bag. The run takes

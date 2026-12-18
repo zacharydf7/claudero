@@ -61,5 +61,6 @@ opens the instance, and the rest of the party steps in through the same NPC. Eac
 for every character who enters, shown by its timer in your quest log; until it runs out you can only go back into the
 run you were in. No classic quests are needed first. Leaving brings you back beside the NPC.
 
-The monsters and drops are the classic ones. The first time any of your characters is there when an instance's last
+The monsters and drops are the classic ones, and the extra loot falls off from 6 levels past the last boss's level
+(see the [Loot guide](/guide/loot)). The first time any of your characters is there when an instance's last
 boss falls, your account gets 1,000 Legacy XP (see the [Legacy guide](/guide/legacy)).

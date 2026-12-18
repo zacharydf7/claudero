@@ -41,6 +41,53 @@ function	script	F_PartyHere	{
 	return .@n;
 }
 
+// F_RunPay <top level>[, <level>]: the percent of a run's payouts kept by a character of <level> (BaseLevel by default)
+// in a run whose levels end at <top level> (#176): all of them up to 5 levels past it, then half, a quarter and a
+// tenth, and nothing from 21 levels past it. A <top level> of 0 (not in a run) keeps them all.
+function	script	F_RunPay	{
+	if (!getarg(0))
+		return 100;
+	.@over = getarg(1, BaseLevel) - getarg(0);
+	setarray .@from, 21, 16, 11, 6;
+	setarray .@keep, 0, 10, 25, 50;
+	for (.@i = 0; .@i < getarraysize(.@from); .@i++)
+		if (.@over >= .@from[.@i])
+			return .@keep[.@i];
+	return 100;
+}
+
+// F_RunTop: the top level of the run the attached character is in: its act's highest map level for an act instance,
+// the top of its own range for a Venture ('TopLevel, ventures.txt), or its last boss's level for a Memory Instance
+// (memory_instances.txt).
+// 0 outside a run, and in a Waystone or Empowered run, whose monsters are raised to its tier. An instance map's name
+// has a "#" in it (instance.cpp). A run opened alone stays the character's when they join a party, so both kinds are
+// checked, as F_WayHere does; Memory Instances are only for parties.
+function	script	F_RunTop	{
+	if (strpos(strcharinfo(3), "#") < 0)
+		return 0;
+	setarray .@modes, IM_CHAR, IM_PARTY;
+	for (.@m = 0; .@m < 2; .@m++) {
+		.@id = instance_id(.@modes[.@m]);
+		if (.@id > 0) {
+			if (getinstancevar('Daily$, .@id) != "") {
+				if (instance_mapname(getinstancevar('Map$, .@id), .@id) == strcharinfo(3)) {
+					if (getinstancevar('WayTier, .@id))
+						return 0;
+					if (getinstancevar('TopLevel, .@id))
+						return getinstancevar('TopLevel, .@id);
+					setarray .@acttop, 0, 36, 56, 72, 86, 99;	// each act's highest map level ($@A<act>MaxLevel)
+					return .@acttop[getinstancevar('Tier, .@id)];
+				}
+			}
+		}
+	}
+	.@id = instance_id(IM_PARTY);
+	for (.@i = 0; .@i < getarraysize($@MemBoss); .@i++)
+		if (getd("MemRun_" + .@i + "$") == $@MemBoot + ":" + .@id)
+			return $@MemBossLv[.@i];
+	return 0;
+}
+
 // F_OverLevel <levels over>: the percent of its usual chance that rare loot keeps (#175) for a character that many
 // levels above the monster, or above an instance's act: renewal's own drop penalty (db/re/level_penalty.yml) up to 16
 // levels over, then less, but never nothing.
@@ -148,8 +195,15 @@ OnNPCKillEvent:
 			.@top = BaseLevel;
 	}
 	.@rare = callfunc("F_OverLevel", .@top - .@level);
+	// Inside a run, each member's whole roll comes only with the chance F_RunPay gives for that highest level (#176),
+	// so everything in it falls off alike, the bad-luck protection for uniques included.
+	attachrid .@aids[0];
+	.@pay = callfunc("F_RunPay", callfunc("F_RunTop"), .@top);
 	for (.@m = 0; .@m < .@n; .@m++) {
 		attachrid .@aids[.@m];
+		@LastKill = .@mob;	// for @drops (stars.txt)
+		if (rand(100) >= .@pay)
+			continue;
 		// makeitem counts what it drops as the monster's extra loot while @DropMob names it, for the portal's monster
 		// pages (#119).
 		@DropMob = .@mob;
@@ -197,7 +251,6 @@ S_Roll:
 	.@itemfind = callfunc("F_EquippedBonus", 244) + 5 * cap_value(#Mastery[11], 0, 2) + 3 * #CollSets
 		+ callfunc("F_AlbumFind") + callfunc("F_LegacyFind") + callfunc("F_HallFind")
 		+ (@DropBonusMap$ == strcharinfo(3) ? @DropBonus : 0);
-	@LastKill = .@mob;	// for @drops (stars.txt)
 	// The portal's monster pages (#125) read this Item Find, without the stars' and streak's, from LootFind.
 	.@lootfind = .@itemfind - (@DropBonusMap$ == strcharinfo(3) ? @DropBonus : 0);
 	if (LootFind != .@lootfind)

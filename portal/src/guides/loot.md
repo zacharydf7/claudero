@@ -28,14 +28,22 @@ Morocc do.
 Monsters that give no experience, such as plants and eggs, drop nothing extra. Event hunting maps give coins, chest keys
 and the event's own loot instead.
 
-The rarer finds come less often once you're well above a monster's level, even from elites and MVPs: every shard
-from the Ascension Shard up, Warding Seals, catalysts, and Silver and Gold Keys. They drop 90% as often from 4 levels
-above the monster, 80% from 7, 70% from 10, 60% from 13, 50% from 16, 25% from 25 and 10% from 40. In a party, the
-highest level among the members sharing the kill counts. Everything else drops as usual, including coins, supplies,
-Tempering Stones, gear, uniques, set items, Awakening and Growth Shards and Bronze Keys. Instance and Venture chests
-follow the same steps, counted from the top of the act's level range: their rarer shards, Warding Seals, Gold Keys and
-gear come up less often, and Awakening Shards fill the gap. Waystone runs and Empowered Ventures keep their full
-chances. These chests hold no Corruption Shards before Act 3.
+The rarer finds come less often once you're well above a monster's level, even from elites and MVPs: every shard from
+the Ascension Shard up, Warding Seals, catalysts, and Silver and Gold Keys. They drop 90% as often from 4 levels above
+the monster, 80% from 7, 70% from 10, 60% from 13, 50% from 16, 25% from 25 and 10% from 40. In a party, the highest
+level among the members sharing the kill counts. Everything else drops as usual, including coins, supplies, Tempering
+Stones, gear, uniques, set items, Awakening and Growth Shards and Bronze Keys. Instance and Venture chests follow the
+same steps, counted from the top of the act's level range or, for a Venture, its own: their rarer shards, Warding Seals,
+Gold Keys and gear come up less often, and Awakening Shards fill the gap. Waystone runs and Empowered Ventures keep
+their full chances. These chests hold no Corruption Shards before Act 3.
+
+Act instances, Ventures and Memory Instances also pay less once you're past their levels, counted from the act's highest
+level, a Venture's own highest level or a Memory Instance's last boss's level. That covers everything in the chest, a
+Venture's own haul and the extra loot from the monsters inside, their exclusive uniques included; the rest of a
+monster's own drops follow renewal's usual level penalty instead. You get all of it up to 5 levels past, half from 6
+levels past, a quarter from 11, a tenth from 16 and nothing from 21. In a party, the extra loot goes by the highest
+level among the members sharing the kill, and each share of the chest by the level of whoever takes it. A Venture's
+first-clear gift and unique always come, and Waystone runs and Empowered Ventures pay in full.
 
 A **Herb Pouch** from the Alchemy Supplier in the Market Square adds herbs for an hour: each monster you or your party
 kills on your map has an 8% chance to drop one for its level, and the herb drops for you. Red Herbs come from monsters

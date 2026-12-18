@@ -1299,6 +1299,11 @@ OnInstanceInit:
 	.@draws = (.@act ? .@len * 4 / 15 : 3) + (.@bonus > 0);
 	if (.@spent)
 		.@draws = 1;
+	// A character past the run's levels keeps only part of the share (#176, F_RunTop and F_RunPay in loot.txt): the
+	// EXP, zeny and Shard Dust shrink, and each draw, the day's bonus find and a Venture's haul come with that chance.
+	// A first clear's rewards (F_VenRecord) always come.
+	.@runtop = callfunc("F_RunTop");
+	.@pay = callfunc("F_RunPay", .@runtop);
 	// The draw pool (#85): item, amount and weight for each entry. Item 0 is a random catalyst and -1 a piece of gear,
 	// at most one per chest. The rarest pieces are the lightest draws; the act's own stone, Warding Seals, Gold Keys
 	// and Socket and Radiant Shards grow likelier in later acts. Only the first two acts give potions, and Act 1 has no
@@ -1320,12 +1325,11 @@ OnInstanceInit:
 		60024, 1, 1 + 'Tier / 3,	// Gold Key
 		-1, 1, 35,
 		'RewardPotion, 3, ('Tier <= 2) * 25;
-	// A character past the top of the act's level range finds its rare draws (the rarer shards, Warding Seals, Gold
+	// A character past the run's top level (F_RunTop) finds its rare draws (the rarer shards, Warding Seals, Gold
 	// Keys and gear) less often, on the curve monsters' rare loot follows (#175, F_OverLevel in loot.txt), and
 	// Awakening Shards, the pool's first entry, take up what they lose. A Waystone or Empowered Venture run's monsters
 	// are raised to its tier, so its chest keeps them all.
-	setarray .@acttop, 0, 36, 56, 72, 86, 99;	// each act's highest map level ($@A<act>MaxLevel), Emberfall left out
-	.@rare = 'WayTier ? 100 : callfunc("F_OverLevel", BaseLevel - .@acttop['Tier]);
+	.@rare = .@runtop ? callfunc("F_OverLevel", BaseLevel - .@runtop) : 100;
 	setarray .@rareid, 60003, 60004, 60005, 60007, 60008, 60056, 60024, -1;
 	for (.@i = 0; .@i < getarraysize(.@pool); .@i += 3) {
 		if (inarray(.@rareid, .@pool[.@i]) < 0)
@@ -1390,14 +1394,23 @@ OnInstanceInit:
 		#Fortune--;
 		mes "^0000FFFortune:^000000 a charge doubles your finds (" + #Fortune + " left).";
 	}
-	if (.@spent)
-		mes "^0000FFYou've used up today's bonus rewards:^000000 this chest gives full EXP, but only a quarter of " +
+	if (.@spent && .@pay)
+		mes "^0000FFYou've used up today's bonus rewards:^000000 this chest still gives its EXP, but only a quarter of " +
 			"the zeny and Shard Dust and one common find.";
-	getexp 'RewardExp * .@len / 10, 'RewardJobExp * .@len / 10;
-	Zeny += 'RewardZeny * .@len / 10 / (.@spent ? 4 : 1);
+	if (!.@pay)
+		mes "^0000FFYou're far past this place's levels:^000000 the chest gives you none of its usual rewards. " +
+			"Look for a place nearer your level.";
+	else if (.@pay < 100)
+		mes "^0000FFYou're past this place's levels:^000000 the chest gives you about " + .@pay + "% of its rewards.";
+	getexp 'RewardExp * .@len / 10 * .@pay / 100, 'RewardJobExp * .@len / 10 * .@pay / 100;
+	Zeny += 'RewardZeny * .@len / 10 / (.@spent ? 4 : 1) * .@pay / 100;
 	// Shard Dust, which grows with the act (#79)
-	getitem 60006, max(1, rand(2, 8) * 'Tier * .@len / 10 / (.@spent ? 4 : 1));
+	.@dust = max(1, rand(2, 8) * 'Tier * .@len / 10 / (.@spent ? 4 : 1)) * .@pay / 100;
+	if (.@dust)
+		getitem 60006, .@dust;
 	for (.@d = 0; .@d < .@draws * (1 + .@fortune); .@d++) {
+		if (rand(100) >= .@pay)
+			continue;
 		.@roll = rand(.@total);
 		.@i = 0;
 		while (.@roll >= .@pool[.@i + 2]) {
@@ -1416,7 +1429,7 @@ OnInstanceInit:
 		else
 			getitem .@pool[.@i], .@pool[.@i + 1];
 	}
-	if (.@bonus) {
+	if (.@bonus && rand(100) < .@pay) {
 		mes "^0000FFToday's bonus:^000000 a better find at the bottom of the chest.";
 		callfunc "F_SideGear", 2 + ('Tier >= 3) + ('Tier >= 5);
 		getitem 60002, 'Tier;	// Growth Shard
@@ -1442,7 +1455,7 @@ OnInstanceInit:
 	}
 	if ('WayTier)
 		callfunc "F_WayChest", .@cache;
-	if ('Payout$ != "" && !.@spent)
+	if ('Payout$ != "" && !.@spent && rand(100) < .@pay)
 		callfunc 'Payout$;
 	if ('Venture)
 		callfunc "F_VenRecord", .@first, .@empfirst;

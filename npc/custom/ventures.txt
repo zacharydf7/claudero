@@ -41,6 +41,7 @@ function	script	F_VenSetup	{
 		'Name$ = "the Poring King's Feast";
 		'Tier = 1;
 		'Daily$ = "V1Feast";
+		'TopLevel = 25;	// its highest level, past which its payouts fall off (F_RunTop in loot.txt)
 		'ExitMap$ = "a1_camp";
 		'ExitX = 92;
 		'ExitY = 128;
@@ -101,6 +102,7 @@ function	script	F_VenSetup	{
 		'Name$ = "the Forgotten Mines";
 		'Tier = 4;
 		'Daily$ = "V2Mines";
+		'TopLevel = 84;	// its highest level, past which its payouts fall off (F_RunTop in loot.txt)
 		'ExitMap$ = "a4_camp";
 		'ExitX = 216;
 		'ExitY = 186;
@@ -252,6 +254,7 @@ function	script	F_VenSetup	{
 		'Name$ = "the Last Caravan";
 		'Tier = 2;
 		'Daily$ = "V6Caravan";
+		'TopLevel = 52;	// its highest level, past which its payouts fall off (F_RunTop in loot.txt)
 		'ExitMap$ = "a2_camp";
 		'ExitX = 358;
 		'ExitY = 210;
@@ -323,6 +326,7 @@ function	script	F_VenSetup	{
 		'Name$ = "the Sunken Temple";
 		'Tier = 3;
 		'Daily$ = "V7Temple";
+		'TopLevel = 70;	// its highest level, past which its payouts fall off (F_RunTop in loot.txt)
 		'ExitMap$ = "a3_camp";
 		'ExitX = 123;
 		'ExitY = 91;
@@ -386,6 +390,7 @@ function	script	F_VenSetup	{
 		'Name$ = "the Fallen Monastery";
 		'Tier = 5;
 		'Daily$ = "V8Abbey";
+		'TopLevel = 99;	// its highest level, past which its payouts fall off (F_RunTop in loot.txt)
 		'ExitMap$ = "a5_camp";
 		'ExitX = 106;
 		'ExitY = 119;
