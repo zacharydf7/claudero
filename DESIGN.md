@@ -338,12 +338,12 @@ to the next, so a new player always knows where to go and never has to look up a
   set the list in game from what they carry, or item by item on their character's portal page (npc/custom/stash.txt).
 - The Market Square (#153; `market`, a clone of Mora, reached from each camp's Hall Porter or @market) has eight NPC
   stalls whose shared stock of regular-monster gear, cards, materials, potions and ammo rerolls every 3 hours
-  (npc/custom/market.txt). Its Alchemy Supplier sells what alchemists and homunculus owners need, apart from the
-  camps' Tool Dealers: the herbs, priced so a brewed Yellow, White or Blue Potion costs about a third of the server's
-  own potion it outheals, the bottles, Medicine Bowls and creation guides Prepare Potion takes, the Embryo and
-  homunculus food. Red, Yellow, White and Blue Potions sell to NPCs for less than their ingredients cost there, so
-  brewing them to sell makes no zeny. Its Herb Pouch (1,500 zeny) gives each kill by its user's party an 8% chance
-  of an herb for the monster's level, for an hour.
+  (npc/custom/market.txt). Its Alchemy Supplier sells what alchemists and homunculus owners need, apart from the camps'
+  Tool Dealers: the herbs, priced so a brewed Yellow, White or Blue Potion costs about a third of the server's own
+  potion it outheals, the bottles, Medicine Bowls and creation guides Prepare Potion takes, Stems and Poison Spores for
+  Alcohol, the Embryo and homunculus food. Red, Yellow, White and Blue Potions sell to NPCs for less than their
+  ingredients cost there, so brewing them to sell makes no zeny. Its Herb Pouch (1,500 zeny) gives each kill by its
+  user's party an 8% chance of an herb for the monster's level, for an hour.
   Players sell their own items there through the Consignment Clerk (npc/custom/consign.txt): any class, up to 10
   listings per character, each on sale for 7 days for a fee of 2% of its price, whether the seller is online or not.
   Twelve stalls go to the sellers with something on sale, first come first served, each taking on its seller's name,
@@ -1190,15 +1190,16 @@ to the next, so a new player always knows where to go and never has to look up a
   the third floor and drop the Temple's chase card; they drain blood and stun. The Thrall, Shieldmaiden and Storm Spirit
   cards make the Allfather's Guard set. The Frus, Skogul and Skeggiold cards these monsters dropped before still drop in
   the rifts. The Temple's own monsters also drop Runeblade Shards, Herald's Plumes and Greedwolf Fangs, which Arrow
-  Crafting turns into 25 Silence Arrows, 25 Flash Arrows and 35 Cursed Arrows. A rare monster on each floor respawns
-  slowly: the Valhall Warden on the first every 20 to 30 minutes, and the Fallen Valkyrie on the second and the
-  Hlidskjalf Watcher on the third every 30 to 50. The Valhall Warden strikes with holy power, heals itself and calls
-  Shieldmaidens at half HP; the Fallen Valkyrie strikes with darkness, lands critical slashes and calls Runeblades at
-  half HP; and the Hlidskjalf Watcher strikes with wind, casts Jupitel Thunder and calls Temple Heralds at half HP. Each
-  has a card of its own. Eight uniques drop only there: the Thrall's Iron Collar from the Einherjar Thralls, the
-  Shieldmaiden's Rim from the Shieldmaidens, the Stormwoven Robe from the Storm Spirits, the Runeblade Edge from the
-  Runeblades, the Herald's Plumed Helm from the Temple Heralds, the Valhall Gauntlets from the Valhall Warden, the
-  Fallen Valkyrie's Lance from the Fallen Valkyrie and the Hlidskjalf Raven Cape from the Hlidskjalf Watcher.
+  Crafting turns into 25 Silence Arrows, 25 Flash Arrows and 35 Cursed Arrows. Thralls also drop Immortal Hearts, for
+  the Acid Bottles of high-level Alchemists, who no longer have to go back to Act 2's crypt for them. A rare monster on
+  each floor respawns slowly: the Valhall Warden on the first every 20 to 30 minutes, and the Fallen Valkyrie on the
+  second and the Hlidskjalf Watcher on the third every 30 to 50. The Valhall Warden strikes with holy power, heals
+  itself and calls Shieldmaidens at half HP; the Fallen Valkyrie strikes with darkness, lands critical slashes and calls
+  Runeblades at half HP; and the Hlidskjalf Watcher strikes with wind, casts Jupitel Thunder and calls Temple Heralds at
+  half HP. Each has a card of its own. Eight uniques drop only there: the Thrall's Iron Collar from the Einherjar
+  Thralls, the Shieldmaiden's Rim from the Shieldmaidens, the Stormwoven Robe from the Storm Spirits, the Runeblade Edge
+  from the Runeblades, the Herald's Plumed Helm from the Temple Heralds, the Valhall Gauntlets from the Valhall Warden,
+  the Fallen Valkyrie's Lance from the Fallen Valkyrie and the Hlidskjalf Raven Cape from the Hlidskjalf Watcher.
 - The Einherjar Forge (levels 96 to 98) keeps its six Einherjar, and each now drops a card of its own in place of the
   official one (Seyren, Eremes, Howard, Margaretha, Cecil and Kathryne still drop theirs in the Biolab rift). Knights
   strike with fire and cast Bowling Bash and Spear Boomerang; Assassins strike with poison and cast Sonic Blow and

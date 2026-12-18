@@ -4630,6 +4630,8 @@ Body:
         StealProtected: true
       - Item: Thralls_Iron_Collar
         Rate: 5
+      - Item: Immortal_Heart
+        Rate: 1500
   - Id: 31043
     AegisName: A5_SHIELDMAIDEN
     Name: Shieldmaiden

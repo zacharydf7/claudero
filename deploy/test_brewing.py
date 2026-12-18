@@ -48,7 +48,7 @@ class BrewingTests(unittest.TestCase):
                 self.assertGreater(cost, earned * (100 + OVERCHARGE) // 100)
             checked.append(product)
 
-        self.assertEqual(sorted(checked), [501, 503, 504, 505])
+        self.assertEqual(sorted(checked), [501, 503, 504, 505, 970])
 
 
 if __name__ == '__main__':

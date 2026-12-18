@@ -235,12 +235,12 @@ market,128,96,6	duplicate(MarketStall)	Magpie#7	JOB_ROGUE
 // de Baran's alchemist shops are out of reach, that's the Embryo, for what its Seed of Life, Morning Dew of Yggdrasil
 // and Glass Tube cost there, each homunculus's food (Pet Food, Garlet, Scell and Zargon), and what Prepare Potion needs
 // besides monster drops: Empty Bottles, Empty Potion Bottles, Empty Test Tubes, Medicine Bowls and the nine creation
-// guides (#140). It also sells the herbs, priced so a brewed Yellow, White or Blue Potion costs about a third of the
-// server's own Medium Health, Large Health or Large Mana Potion it outheals; Red Herbs keep their own price, which
-// already makes a Red Potion cheaper than a Health Potion. Those four potions sell to NPCs for less than their
-// ingredients cost here (db/import/item_db.yml), so brewing them to sell makes no zeny. The Herb Pouch (item 60273)
-// makes monsters drop herbs for an hour (F_HerbKill below).
-market,150,95,2	shop	Alchemy Supplier#mk	4_F_ALCHE_A,507:-1,508:150,509:350,510:800,511:-1,60273:-1,713:-1,1093:-1,1092:-1,7134:-1,7144:-1,7127:-1,7128:-1,7129:-1,7130:-1,7131:-1,7132:-1,7133:-1,7434:-1,7142:85000,537:-1,910:-1,911:-1,912:-1
+// guides (#140), plus Stems and Poison Spores, so Alcohol needs no farming. It also sells the herbs, priced so a brewed
+// Yellow, White or Blue Potion costs about a third of the server's own Medium Health, Large Health or Large Mana Potion
+// it outheals; Red Herbs keep their own price, which already makes a Red Potion cheaper than a Health Potion. Those
+// four potions sell to NPCs for less than their ingredients cost here (db/import/item_db.yml), so brewing them to sell
+// makes no zeny. The Herb Pouch (item 60273) makes monsters drop herbs for an hour (F_HerbKill below).
+market,150,95,2	shop	Alchemy Supplier#mk	4_F_ALCHE_A,507:-1,508:150,509:350,510:800,511:-1,60273:-1,713:-1,1093:-1,1092:-1,7134:-1,7144:-1,7127:-1,7128:-1,7129:-1,7130:-1,7131:-1,7132:-1,7133:-1,7434:-1,7142:85000,537:-1,910:-1,911:-1,912:-1,905:-1,7033:-1
 
 // F_HerbKill <monster>, <x>, <y>, <elite>, <account ids>, <count>, <level>: the kill hook (killhook.txt) for the Herb
 // Pouch. Each of the killer's party on the map with a pouch in use has an 8% chance of an herb for the monster's level:
