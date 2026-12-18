@@ -21,8 +21,11 @@ export function loadLooks(): LooksData {
   return JSON.parse(readFileSync(new URL("./looks.json", import.meta.url), "utf8"));
 }
 
-/** The class each class rides a Peco Peco as, which has its own body. */
-const RIDING: Record<number, number> = { 7: 13, 14: 21, 4008: 4014, 4015: 4022, 4030: 4036, 4037: 4044 };
+/** The class each class rides its mount as (a Peco Peco, a dragon, a gryphon, a warg or a Mado Gear), which has its
+ * own body. */
+const RIDING: Record<number, number> = { 7: 13, 14: 21, 4008: 4014, 4015: 4022, 4030: 4036, 4037: 4044, 4054: 4080,
+  4060: 4081, 4066: 4082, 4073: 4083, 4056: 4084, 4062: 4085, 4058: 4086, 4064: 4087, 4096: 4109, 4102: 4110,
+  4098: 4111, 4100: 4112, 4257: 4278, 4253: 4279, 4252: 4280, 4258: 4281 };
 
 /** A character's pictures, bottom first: its body, then its head and its headgear, each moved by the difference of
  * its anchor and the body's to sit where the game draws it. None if the client has no body for its class and sex. */

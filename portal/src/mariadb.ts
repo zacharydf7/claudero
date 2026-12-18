@@ -81,8 +81,13 @@ export function dbConfigFromEnv(env: NodeJS.ProcessEnv): DbConfig {
   };
 }
 
-/** The bit of `char`.option the game sets while a character rides a Peco Peco (OPTION_RIDING). */
+// The bits of `char`.option the game sets while a character rides (src/map/status.hpp): a Peco Peco or a gryphon, a
+// dragon in any of its colors, a warg or a Mado Gear.
 const OPTION_RIDING = 0x20;
+const OPTION_DRAGON = 0x07880000;
+const OPTION_WUGRIDER = 0x00200000;
+const OPTION_MADOGEAR = 0x00400000;
+const MOUNTED_OPTIONS = OPTION_RIDING | OPTION_DRAGON | OPTION_WUGRIDER | OPTION_MADOGEAR;
 
 // By the game's storage id: Kafra storage, the Storehouse's storage tabs 1 to 3 (npc/custom/hall.txt makes them), then
 // the Gear Locker and the bought lockers (npc/custom/lockers.txt makes them).
@@ -463,7 +468,7 @@ export class MariaDbStore implements Store {
       statusPoints: row.status_point, skillPoints: row.skill_point, changeLevel: Number(row.change_level ?? 0),
       playMinutes: Number(row.play_minutes ?? 0), baseExp: Number(row.base_exp), jobExp: Number(row.job_exp),
       look: { sex: row.sex, hair: row.hair, hairColor: row.hair_color, clothesColor: row.clothes_color,
-        riding: (row.option & OPTION_RIDING) !== 0, top: row.head_top, middle: row.head_mid, bottom: row.head_bottom },
+        riding: (row.option & MOUNTED_OPTIONS) !== 0, top: row.head_top, middle: row.head_mid, bottom: row.head_bottom },
     }));
   }
 

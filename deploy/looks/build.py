@@ -28,6 +28,7 @@ OUT = ROOT / 'portal/src/looks.json'
 SEXES = {'M': '남', 'F': '여'}
 LUA = 'data\\luafiles514\\lua files\\datainfo\\'
 # Each class's body sprite. High first classes and babies wear their class's; the baby sizes aren't drawn smaller.
+# Doram classes are left out: their bodies and heads are in the client's 도람족 folders, which this doesn't read.
 BODIES = {
     0: '초보자', 1: '검사', 2: '마법사', 3: '궁수', 4: '성직자', 5: '상인', 6: '도둑', 7: '기사', 8: '프리스트',
     9: '위저드', 10: '제철공', 11: '헌터', 12: '어세신', 13: '페코페코_기사', 14: '크루세이더', 15: '몽크', 16: '세이지',
@@ -35,12 +36,35 @@ BODIES = {
     4008: '로드나이트', 4009: '하이프리', 4010: '하이위저드', 4011: '화이트스미스', 4012: '스나이퍼', 4013: '어쌔신크로스',
     4014: '로드페코', 4015: '팔라딘', 4016: '챔피온', 4017: '프로페서', 4018: '스토커', 4019: '크리에이터', 4020: '클라운',
     4021: '집시', 4022: '페코팔라딘', 4046: '태권소년', 4047: '권성', 4049: '소울링커',
+    4054: '룬나이트', 4055: '워록', 4056: '레인져', 4057: '아크비숍', 4058: '미케닉', 4059: '길로틴크로스', 4066: '가드',
+    4067: '소서러', 4068: '민스트럴', 4069: '원더러', 4070: '슈라', 4071: '제네릭', 4072: '쉐도우체이서',
+    4080: '룬나이트쁘띠', 4082: '그리폰가드', 4084: '레인져늑대', 4086: '마도기어', 4190: '슈퍼노비스', 4211: 'kagerou',
+    4212: 'oboro', 4215: 'rebellion', 4239: '성제', 4240: '소울리퍼', 4252: 'dragon_knight', 4253: 'meister',
+    4254: 'shadow_cross', 4255: 'arch_mage', 4256: 'cardinal', 4257: 'windhawk', 4258: 'imperial_guard', 4259: 'biolo',
+    4260: 'abyss_chaser', 4261: 'elemetal_master', 4262: 'inquisitor', 4263: 'troubadour', 4264: 'trouvere',
+    4278: 'wolf_windhawk', 4279: 'meister_madogear1', 4280: 'dragon_knight_chicken', 4281: 'imperial_guard_chicken',
+    4302: 'sky_emperor', 4303: 'soul_ascetic', 4304: 'shinkiro', 4305: 'shiranui', 4306: 'night_watch',
+    4307: 'hyper_novice',
 }
 for high in range(4001, 4008):
     BODIES[high] = BODIES[high - 4001]
 for baby in range(4023, 4045):
     BODIES[baby] = BODIES[baby - 4023]
 BODIES[4045] = BODIES[23]   # Super Baby
+# Transcendent third classes and baby third classes wear their class's, as do the expanded babies.
+for third in range(4054, 4060):
+    BODIES[third + 6] = BODIES[third]
+for third in range(4066, 4073):
+    BODIES[third + 7] = BODIES[third]
+for rider in range(4080, 4088, 2):
+    BODIES[rider + 1] = BODIES[rider]
+for baby, third in zip(range(4096, 4109), [*range(4054, 4060), *range(4066, 4073)]):
+    BODIES[baby] = BODIES[third]
+for baby, rider in zip(range(4109, 4113), (4080, 4082, 4084, 4086)):
+    BODIES[baby] = BODIES[rider]
+for baby, grown in ((4191, 4190), (4222, 25), (4223, 4211), (4224, 4212), (4225, 4046), (4226, 4047), (4227, 4049),
+                    (4228, 24), (4229, 4215), (4241, 4239), (4242, 4240)):
+    BODIES[baby] = BODIES[grown]
 # The sprite the client draws each hairstyle up to 12 with (roBrowser's HairIndexTable); later ones use their own.
 HAIR_SPRITES = {'F': [2, 2, 4, 7, 1, 5, 3, 6, 12, 10, 9, 11, 8], 'M': [2, 2, 1, 7, 5, 4, 3, 6, 8, 9, 10, 12, 11]}
 
