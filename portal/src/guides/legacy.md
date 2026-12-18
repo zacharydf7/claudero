@@ -16,8 +16,8 @@ characters.
   on, twice the monster's level instead. In a party, every member alive on the same map gets Legacy XP for the kill
   too, each 105% of that amount.
   Wearing the Heirloom Signet unique adds 25%.
-- **Class mastery:** 5,000 for each job line's mastery rank 2 and 3,000 for its rank 3. The Mastery Keeper in each
-  camp shows the ranks.
+- **Class mastery:** 5,000 for each job line's mastery rank 2 and 3,000 for each of its ranks 3 and 4. The Mastery
+  Keeper in each camp shows the ranks.
 - **The first kill of each MVP:** 1,000.
 - **The first clear of each Memory Instance:** 1,000 (see the [Memory Rifts guide](/guide/rifts)).
 - **Waypoints:** 50 for each one you discover.

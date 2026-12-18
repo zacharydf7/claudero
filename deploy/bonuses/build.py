@@ -4,7 +4,7 @@ It reads:
 - npc/custom/legacy.txt: the cycle's bonus at each level's last digit, the stats levels 2 and 8 raise in turn, and the
   milestones at every tenth level;
 - npc/custom/mastery.txt: each class line's name, the Keeper's order, the bonus a rank gives and how much, and the
-  perk of the third rank;
+  perk of the fourth rank;
 - npc/custom/honors_data.txt: each Honor's name, bonus and how to earn it;
 - npc/custom/collections.txt and loot.txt: how many uniques and set items the Collector logs, and in how many sets;
 - npc/custom/boons.txt and db/import/quest_db.yml: the quests whose reward is a lasting bonus or stat points, with

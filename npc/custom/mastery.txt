@@ -1,11 +1,11 @@
 //===== Class mastery ========================================
 //= Taking a class to a milestone gives every character on the account a bonus in that class's flavor, so playing
 //= each class adds up (DESIGN.md, "Alts and account progression"). Each of the 18 job lines (Bard and Dancer apart,
-//= though they share a job line in the game) has three ranks, kept in the account variable #Mastery[<line>]: rank 1
-//= for reaching its second job (job level 50 for Gunslinger, Ninja and Super Novice), rank 2 for base level 99, and
-//= rank 3 for base level 150 at Paragon (F_ParagonReady in paragon.txt) on a class of the line, such as its third
-//= class or a Rebellion for the Gunslinger line (#184). Ranks 1 and 2 each give the line's bonus, and rank 3 its perk.
-//= A rank, once reached, stays.
+//= though they share a job line in the game) has four ranks, kept in the account variable #Mastery[<line>]: rank 1
+//= for reaching its second job (job level 50 for Gunslinger, Ninja and Super Novice), rank 2 for base level 99, rank 3
+//= for base level 150 at Paragon (F_ParagonReady in paragon.txt) on a class of the line, such as its third class or a
+//= Rebellion for the Gunslinger line, and rank 4 for its fourth class at job level 60, the highest (#184). Ranks 1 to
+//= 3 each give the line's bonus, and rank 4 its perk. A rank, once reached, stays.
 //=
 //= OnPCStatCalcEvent (src/map/status.cpp) adds the bonuses the way an item script does. It runs without an NPC, so it
 //= reads only #Mastery and its own .@ variables. The perks that act on a kill or a death are labels below. loot.txt
@@ -28,22 +28,22 @@ a1_camp,64,150,4	script	Mastery Keeper	4_M_SAGE_A,{
 	mes "Every class you master leaves something with all of your characters,";
 	mes "the ones you have and the ones you'll make.";
 	mes "Reach a second job, then base level 99, then base level 150 in a third class,";
-	mes "and the class's mastery ranks up.";
+	mes "then the highest job level in a fourth class, and the class's mastery ranks up.";
 	next;
 	while (true) {
 		.@menu$ = "";
 		for (.@i = 0; .@i < .@lines; .@i++)
-			.@menu$ += .@name$[.@order[.@i]] + " (" + #Mastery[.@order[.@i]] + "/3):";
+			.@menu$ += .@name$[.@order[.@i]] + " (" + #Mastery[.@order[.@i]] + "/4):";
 		.@pick = select(.@menu$ + "Leave") - 1;
 		if (.@pick == .@lines)
 			close;
 		.@line = .@order[.@pick];
 		.@rank = #Mastery[.@line];
 		mes "[Mastery Keeper]";
-		mes "^0000FF" + .@name$[.@line] + "^000000 mastery: rank " + .@rank + " of 3.";
-		mes "Ranks 1 and 2: " + sprintf(.@bonus$[.@line], .@per[.@line]) + " each" + (.@rank ? ", now "
-			+ sprintf(.@bonus$[.@line], .@per[.@line] * min(.@rank, 2)) : "") + ".";
-		mes "Rank 3: " + .@perk$[.@line] + (.@rank >= 3 ? " (earned)." : ".");
+		mes "^0000FF" + .@name$[.@line] + "^000000 mastery: rank " + .@rank + " of 4.";
+		mes "Ranks 1 to 3: " + sprintf(.@bonus$[.@line], .@per[.@line]) + " each" + (.@rank ? ", now "
+			+ sprintf(.@bonus$[.@line], .@per[.@line] * min(.@rank, 3)) : "") + ".";
+		mes "Rank 4: " + .@perk$[.@line] + (.@rank >= 4 ? " (earned)." : ".");
 		// The perks S_Grant holds back, and those that skip the classes that can learn the skill.
 		if (.@line == 10 || .@line == 11 || .@line == 15)
 			mes "A class that can learn " + (.@line == 11 ? "Gank" : "the skill") + " itself has to learn part of it " +
@@ -83,14 +83,18 @@ OnInit:
 		"the Cicada Skin Shed skill at Lv 5", "experience from monsters +10%",
 		"kills have a 10% chance to give FLEE +20 and ASPD +10% for 10 seconds";
 	for (.@i = 0; .@i < 14; .@i++)
-		.Earn$[.@i] = "a character of this class, at base level 99, and at base level 150 in its third class";
-	.Earn$[12] = "a character of this class, at base level 99, and as a Star Emperor at base level 150";
-	.Earn$[13] = "a character of this class, at base level 99, and as a Soul Reaper at base level 150";
-	.Earn$[14] = "a character of this class at job level 50, at base level 99, and as a Rebellion at base level 150";
-	.Earn$[15] = "a character of this class at job level 50, at base level 99, and as a Kagerou or Oboro at base "
-		+ "level 150";
-	.Earn$[16] = "a character of this class at job level 50, at base level 99, and as an Expanded Super Novice at "
-		+ "base level 150";
+		.Earn$[.@i] = "a character of this class, at base level 99, at base level 150 in its third class, and at job "
+			+ "level 60 in its fourth class";
+	.Earn$[12] = "a character of this class, at base level 99, as a Star Emperor at base level 150, and as a Sky "
+		+ "Emperor at job level 60";
+	.Earn$[13] = "a character of this class, at base level 99, as a Soul Reaper at base level 150, and as a Soul "
+		+ "Ascetic at job level 60";
+	.Earn$[14] = "a character of this class at job level 50, at base level 99, as a Rebellion at base level 150, and "
+		+ "as a Night Watch at job level 60";
+	.Earn$[15] = "a character of this class at job level 50, at base level 99, as a Kagerou or Oboro at base level "
+		+ "150, and as a Shinkiro or Shiranui at job level 60";
+	.Earn$[16] = "a character of this class at job level 50, at base level 99, as an Expanded Super Novice at base "
+		+ "level 150, and as a Hyper Novice at job level 60";
 	.Earn$[17] = .Earn$[0];
 	// Each job line's class; Bard's is the Dancer's too, and S_Check tells them apart.
 	setarray .Class, EAJ_KNIGHT, EAJ_CRUSADER, EAJ_WIZARD, EAJ_SAGE, EAJ_HUNTER, EAJ_BARDDANCER, EAJ_PRIEST, EAJ_MONK,
@@ -123,7 +127,9 @@ S_Check:
 			.@line = .@i;
 	if (.@line < 0)
 		return;
-	if (BaseLevel >= 150 && callfunc("F_ParagonReady"))
+	if (Class >= JOB_DRAGON_KNIGHT && JobLevel >= 60)	// a fourth class at its highest job level (db/re/job_exp.yml)
+		.@rank = 4;
+	else if (BaseLevel >= 150 && callfunc("F_ParagonReady"))
 		.@rank = 3;
 	else if (BaseLevel >= 99)
 		.@rank = 2;
@@ -157,90 +163,90 @@ OnPCStatCalcEvent:
 	.@line = eaclass() & EAJ_UPPERMASK;
 	.@super = .@line == EAJ_SUPER_NOVICE;
 	if (#Mastery[0]) {	// Knight
-		bonus bMaxHPrate, 3 * cap_value(#Mastery[0], 0, 2);
-		if (#Mastery[0] >= 3)
+		bonus bMaxHPrate, 3 * cap_value(#Mastery[0], 0, 3);
+		if (#Mastery[0] >= 4)
 			bonus bSpeedAddRate, 10;
 	}
 	if (#Mastery[1]) {	// Crusader
-		bonus2 bSubRace, RC_All, 3 * cap_value(#Mastery[1], 0, 2);
-		if (#Mastery[1] >= 3)
+		bonus2 bSubRace, RC_All, 3 * cap_value(#Mastery[1], 0, 3);
+		if (#Mastery[1] >= 4)
 			bonus bNoKnockback;
 	}
 	if (#Mastery[2]) {	// Wizard
-		bonus bMatkRate, 3 * cap_value(#Mastery[2], 0, 2);
-		if (#Mastery[2] >= 3)
+		bonus bMatkRate, 3 * cap_value(#Mastery[2], 0, 3);
+		if (#Mastery[2] >= 4)
 			skill "MG_ENERGYCOAT", 1;
 	}
 	if (#Mastery[3]) {	// Sage
-		bonus bCastrate, -3 * cap_value(#Mastery[3], 0, 2);
-		if (#Mastery[3] >= 3) {
+		bonus bCastrate, -3 * cap_value(#Mastery[3], 0, 3);
+		if (#Mastery[3] >= 4) {
 			bonus3 bAutoSpell, "MG_FIREBOLT", 3, 20;
 			bonus3 bAutoSpell, "MG_COLDBOLT", 3, 20;
 			bonus3 bAutoSpell, "MG_LIGHTNINGBOLT", 3, 20;
 		}
 	}
 	if (#Mastery[4]) {	// Hunter
-		bonus bLongAtkRate, 3 * cap_value(#Mastery[4], 0, 2);
-		if (#Mastery[4] >= 3 && !.@super && .@base != EAJ_ARCHER)	// an Archer learns more than Lv 5
+		bonus bLongAtkRate, 3 * cap_value(#Mastery[4], 0, 3);
+		if (#Mastery[4] >= 4 && !.@super && .@base != EAJ_ARCHER)	// an Archer learns more than Lv 5
 			skill "AC_CONCENTRATION", 5;
 	}
 	if (#Mastery[5])	// Bard; the perk is on kill
-		bonus bDelayrate, -3 * cap_value(#Mastery[5], 0, 2);
+		bonus bDelayrate, -3 * cap_value(#Mastery[5], 0, 3);
 	if (#Mastery[6]) {	// Priest
-		bonus bHealPower2, 5 * cap_value(#Mastery[6], 0, 2);
-		if (#Mastery[6] >= 3 && !.@super && .@base != EAJ_ACOLYTE && .@line != EAJ_CRUSADER)
+		bonus bHealPower2, 5 * cap_value(#Mastery[6], 0, 3);
+		if (#Mastery[6] >= 4 && !.@super && .@base != EAJ_ACOLYTE && .@line != EAJ_CRUSADER)
 			skill "AL_HEAL", 5;
 	}
 	if (#Mastery[7])	// Monk; the perk is on kill
-		bonus bAspdRate, 3 * cap_value(#Mastery[7], 0, 2);
+		bonus bAspdRate, 3 * cap_value(#Mastery[7], 0, 3);
 	if (#Mastery[8]) {	// Blacksmith
-		bonus bAtkRate, 3 * cap_value(#Mastery[8], 0, 2);
-		if (#Mastery[8] >= 3)
+		bonus bAtkRate, 3 * cap_value(#Mastery[8], 0, 3);
+		if (#Mastery[8] >= 4)
 			bonus bNoSizeFix;
 	}
 	if (#Mastery[9]) {	// Alchemist
-		bonus bAddItemHealRate, 5 * cap_value(#Mastery[9], 0, 2);
-		if (#Mastery[9] >= 3 && !.@super && .@base != EAJ_MERCHANT) {
+		bonus bAddItemHealRate, 5 * cap_value(#Mastery[9], 0, 3);
+		if (#Mastery[9] >= 4 && !.@super && .@base != EAJ_MERCHANT) {
 			skill "MC_DISCOUNT", 10;
 			skill "MC_OVERCHARGE", 10;
 		}
 	}
 	if (#Mastery[10]) {	// Assassin
-		bonus bCritical, 8 * cap_value(#Mastery[10], 0, 2);
-		if (#Mastery[10] >= 3)
+		bonus bCritical, 8 * cap_value(#Mastery[10], 0, 3);
+		if (#Mastery[10] >= 4)
 			callsub S_Grant, "AS_CLOAKING", 10, 3, .@line == EAJ_ASSASSIN;
 	}
-	if (#Mastery[11] >= 3) {	// Rogue; its Item Find is in loot.txt
+	if (#Mastery[11] >= 4) {	// Rogue; its Item Find is in loot.txt
 		if (!.@super && .@base != EAJ_THIEF)
 			skill "TF_STEAL", 10;
 		callsub S_Grant, "RG_SNATCHER", 10, 4, .@line == EAJ_ROGUE || (.@super && (eaclass() & EAJL_THIRD));
 	}
 	if (#Mastery[12]) {	// Star Gladiator
-		bonus2 bAddClass, Class_Boss, 3 * cap_value(#Mastery[12], 0, 2);
-		if (#Mastery[12] >= 3)
+		bonus2 bAddClass, Class_Boss, 3 * cap_value(#Mastery[12], 0, 3);
+		if (#Mastery[12] >= 4)
 			skill "TK_HIGHJUMP", 5;
 	}
 	if (#Mastery[13])	// Soul Linker; the perk is on death
-		bonus bMaxSPrate, 3 * cap_value(#Mastery[13], 0, 2);
+		bonus bMaxSPrate, 3 * cap_value(#Mastery[13], 0, 3);
 	if (#Mastery[14])	// Gunslinger; the perk is on kill
-		bonus bCritAtkRate, 5 * cap_value(#Mastery[14], 0, 2);
+		bonus bCritAtkRate, 5 * cap_value(#Mastery[14], 0, 3);
 	if (#Mastery[15]) {	// Ninja
-		bonus bFlee, 15 * cap_value(#Mastery[15], 0, 2);
-		if (#Mastery[15] >= 3)
+		bonus bFlee, 15 * cap_value(#Mastery[15], 0, 3);
+		if (#Mastery[15] >= 4)
 			callsub S_Grant, "NJ_UTSUSEMI", 5, 4, .@line == EAJ_NINJA || .@line == EAJ_KAGEROUOBORO;
 	}
 	if (#Mastery[16]) {	// Super Novice
-		bonus bAllStats, 5 * cap_value(#Mastery[16], 0, 2);
-		if (#Mastery[16] >= 3)
+		bonus bAllStats, 5 * cap_value(#Mastery[16], 0, 3);
+		if (#Mastery[16] >= 4)
 			bonus2 bExpAddRace, RC_All, 10;
 	}
 	if (#Mastery[17])	// Dancer; the perk is on kill
-		bonus bUseSPrate, -3 * cap_value(#Mastery[17], 0, 2);
+		bonus bUseSPrate, -3 * cap_value(#Mastery[17], 0, 3);
 	end;
 
 // Soul Linker: Kaizel, once every 10 minutes.
 OnPCDieEvent:
-	if (#Mastery[13] < 3 || MasteryKaizelReady > gettimetick(2))
+	if (#Mastery[13] < 4 || MasteryKaizelReady > gettimetick(2))
 		end;
 	MasteryKaizelReady = gettimetick(2) + 600;
 	addtimer 1500, strnpcinfo(3) + "::OnKaizel";
@@ -257,17 +263,17 @@ OnKaizel:
 
 // F_MasteryKill (a kill hook, killhook.txt): the kill perks of the killer's masteries.
 function	script	F_MasteryKill	{
-	if (#Mastery[5] >= 3 && rand(100) < 10) {	// Bard
+	if (#Mastery[5] >= 4 && rand(100) < 10) {	// Bard
 		bonus_script "{ bonus bCastrate,-20; bonus bDelayrate,-20; }", 10, 1|8|1024, 1;
 		specialeffect2 EF_BOTTOM_POEMBRAGI;
 	}
-	if (#Mastery[17] >= 3 && rand(100) < 10) {	// Dancer
+	if (#Mastery[17] >= 4 && rand(100) < 10) {	// Dancer
 		bonus_script "{ bonus bFlee,20; bonus bAspdRate,10; }", 10, 1|8|1024, 1;
 		specialeffect2 EF_BOTTOM_HUMMING;
 	}
-	if (#Mastery[7] >= 3 && countspiritball() < 5 && rand(100) < 20)	// Monk
+	if (#Mastery[7] >= 4 && countspiritball() < 5 && rand(100) < 20)	// Monk
 		addspiritball 1, 600000;
-	if (#Mastery[14] >= 3 && rand(100) < 10) {	// Gunslinger
+	if (#Mastery[14] >= 4 && rand(100) < 10) {	// Gunslinger
 		bonus_script "{ bonus bCritical,20; bonus bCritAtkRate,20; }", 8, 1|8|1024, 1;
 		specialeffect2 EF_COIN;
 	}

@@ -120,11 +120,11 @@ function masteryCard(data: BonusData, ranks: number[]) {
   const lines = masteryLines(data, ranks);
   const earned = lines.reduce((sum, line) => sum + line.rank, 0);
   return html`<section class="card"><h3>Class Mastery</h3>
-    <div><strong>${earned} of ${lines.length * 3} ranks</strong>, for the whole account</div>
-    ${meter(earned, lines.length * 3, `${earned} of ${lines.length * 3} ranks`)}
+    <div><strong>${earned} of ${lines.length * 4} ranks</strong>, for the whole account</div>
+    ${meter(earned, lines.length * 4, `${earned} of ${lines.length * 4} ranks`)}
     <ul>${lines.map((line) => html`<li${line.rank ? "" : raw(' class="left"')}><strong>${line.name}</strong>, rank
-      ${line.rank} of 3: ${line.bonus ?? `none yet (up to ${line.most})`}${line.rank >= 3 ? `, and ${line.perk}`
-        : line.rank ? ` (rank 3: ${line.perk})` : ""}</li>`)}</ul>
+      ${line.rank} of 4: ${line.bonus ?? `none yet (up to ${line.most})`}${line.rank >= 4 ? `, and ${line.perk}`
+        : line.rank ? ` (rank 4: ${line.perk})` : ""}</li>`)}</ul>
   </section>`;
 }
 

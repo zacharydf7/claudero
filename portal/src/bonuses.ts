@@ -10,8 +10,8 @@ export interface BonusData {
    * raise, in `stats`' order), the milestone at every tenth level up to 100, the second cycle's bonus at each last
    * digit from 0 for levels 101 to 300 ("%s" for levels 2 and 6), and its milestones at 150, 200, 250 and 300. */
   legacy: { slots: string[]; stats: string[]; milestones: string[]; high: string[]; highMilestones: string[] };
-  /** Class Mastery (mastery.txt), by #Mastery index: each line's name, what each of its first two ranks gives (%d is
-   * the amount, `per` a rank) and its third rank's perk; `order` is the Keeper's order of the indexes. */
+  /** Class Mastery (mastery.txt), by #Mastery index: each line's name, what each of its first three ranks gives (%d
+   * is the amount, `per` a rank) and its fourth rank's perk; `order` is the Keeper's order of the indexes. */
   mastery: { names: string[]; order: number[]; bonuses: string[]; per: number[]; perks: string[] };
   /** Each Honor (honors_data.txt), which works only on a character at Paragon. */
   honors: { id: number; name: string; bonus: string; how: string }[];
@@ -193,13 +193,13 @@ export function legacyBonuses(data: BonusData, level: number) {
   return [...texts.filter((text) => parseBonus(text)?.amount !== 0), ...milestones, ...titles];
 }
 
-/** A Class Mastery line as the Mastery Keeper shows it: its rank (0 to 3), what its ranks give and its perk. */
+/** A Class Mastery line as the Mastery Keeper shows it: its rank (0 to 4), what its ranks give and its perk. */
 export interface MasteryLine {
   name: string;
   rank: number;
-  /** What its first two ranks give at this rank, or null at rank 0. */
+  /** What its first three ranks give at this rank, or null at rank 0. */
   bonus: string | null;
-  /** Its third rank's perk, and what the first two ranks give at most. */
+  /** Its fourth rank's perk, and what the first three ranks give at most. */
   perk: string;
   most: string;
 }
@@ -209,18 +209,18 @@ export function masteryLines(data: BonusData, ranks: number[]): MasteryLine[] {
   const { names, order, bonuses, per, perks } = data.mastery;
   return order.map((i) => {
     const rank = ranks[i] ?? 0;
-    return { name: names[i], rank, bonus: rank ? bonuses[i].replace("%d", String(per[i] * Math.min(rank, 2))) : null,
-      perk: perks[i], most: bonuses[i].replace("%d", String(per[i] * 2)) };
+    return { name: names[i], rank, bonus: rank ? bonuses[i].replace("%d", String(per[i] * Math.min(rank, 3))) : null,
+      perk: perks[i], most: bonuses[i].replace("%d", String(per[i] * 3)) };
   });
 }
 
-// The lines whose third rank's perk is a plain bonus (mastery.txt's OnPCStatCalcEvent); the others' are skills,
+// The lines whose fourth rank's perk is a plain bonus (mastery.txt's OnPCStatCalcEvent); the others' are skills,
 // effects on kill and a revival.
 const PLAIN_PERKS = ["Knight", "Super Novice"];
 
-/** Every Class Mastery bonus at the account's `ranks`, with the third-rank perks that are plain bonuses. */
+/** Every Class Mastery bonus at the account's `ranks`, with the fourth-rank perks that are plain bonuses. */
 export const masteryBonuses = (data: BonusData, ranks: number[]) => masteryLines(data, ranks).flatMap((line) =>
-  [...(line.bonus ? [line.bonus] : []), ...(line.rank >= 3 && PLAIN_PERKS.includes(line.name) ? [line.perk] : [])]);
+  [...(line.bonus ? [line.bonus] : []), ...(line.rank >= 4 && PLAIN_PERKS.includes(line.name) ? [line.perk] : [])]);
 
 /** The Paragon board's bonuses at a character's points on each node (`ranks`). */
 export const paragonBonuses = (data: ParagonData, ranks: number[]) =>

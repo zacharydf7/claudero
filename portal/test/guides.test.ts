@@ -162,7 +162,7 @@ test("masteryGuide_ShouldListEveryClassAsTheGameDoes_WhenGivenItsMasteryData", (
   assert.match(text, new RegExp(`Each of the ${names.length} classes`));
   for (const line of order) {
     const bonus = bonuses[line].replace("%d", String(per[line]));
-    assert.ok(text.includes(`**${names[line]}:** ${bonus} at each of ranks 1 and 2. Rank 3: ${perks[line]}.`),
+    assert.ok(text.includes(`**${names[line]}:** ${bonus} at each of ranks 1 to 3. Rank 4: ${perks[line]}.`),
       names[line]);
   }
 });

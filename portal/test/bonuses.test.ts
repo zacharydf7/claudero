@@ -48,12 +48,14 @@ test("bonusTotals_ShouldMergeTheSameBonusAndSpreadAllStats_WhenGivenDifferentWor
     ["Damage against bosses", 1], ["HP regen", 2], ["SP regen", 5]]);
 });
 
-test("masteryBonuses_ShouldAddOnlyThePlainPerks_WhenGivenThirdRanks", () => {
-  // Knight's and Monk's third ranks: movement speed is a plain bonus, Monk's spirit spheres aren't.
+test("masteryBonuses_ShouldAddOnlyThePlainPerks_WhenGivenFourthRanks", () => {
+  // Knight's and Monk's fourth ranks: movement speed is a plain bonus, Monk's spirit spheres aren't. Super Novice's
+  // third rank has no perk yet.
   const ranks = Array(18).fill(0);
-  ranks[0] = 3;
-  ranks[7] = 3;
-  assert.deepEqual(masteryBonuses(DATA, ranks), ["Max HP +6%", "movement speed +10%", "ASPD +6%"]);
+  ranks[0] = 4;
+  ranks[7] = 4;
+  ranks[16] = 3;
+  assert.deepEqual(masteryBonuses(DATA, ranks), ["Max HP +9%", "movement speed +10%", "ASPD +9%", "All stats +15"]);
 });
 
 test("hallBonuses_ShouldAddTheTrophyRoomsBossAndRaceBonuses_WhenGivenTrophies", () => {
@@ -104,12 +106,12 @@ test("legacyBonuses_ShouldListWhatTheLevelGives_WhenGivenALevel", () => {
 test("masteryLines_ShouldGiveEachLinesBonusInTheKeepersOrder_WhenGivenRanks", () => {
   const ranks = Array(18).fill(0);
   ranks[0] = 2;
-  ranks[17] = 3;
+  ranks[17] = 4;
   const lines = masteryLines(DATA, ranks);
   assert.deepEqual(lines[0], { name: "Knight", rank: 2, bonus: "Max HP +6%", perk: "movement speed +10%",
-    most: "Max HP +6%" });
+    most: "Max HP +9%" });
   assert.equal(lines[6].name, "Dancer");
-  assert.equal(lines[6].bonus, "SP cost of skills -6%");
+  assert.equal(lines[6].bonus, "SP cost of skills -9%");
   assert.equal(lines[1].bonus, null);
 });
 

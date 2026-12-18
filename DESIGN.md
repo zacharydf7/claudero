@@ -1341,11 +1341,11 @@ in depth; a few starting points:
 
 - Class mastery, the backbone (npc/custom/mastery.txt): taking a class to a milestone gives every character on the
   account a permanent bonus in that class's flavor, so having one of each class adds up. Each of the 18 job lines (Bard
-  and Dancer apart) has three ranks: its second job, base level 99, and base level 150 on its third class (#184).
-  Ranks 1 and 2 each give about 3% of something (Knight Max HP, Wizard MATK, Hunter ranged damage), and rank 3 a
-  perk: a borrowed skill (Priest's Heal, Assassin's Cloaking), a passive (Blacksmith's attacks ignore size) or an effect
-  on kill or death. The Mastery Keeper in the camp shows the ranks. Each account starts with 15 character slots
-  and can buy up to 15 more, 250 Marks each, as Character Slot Expansion Cards in the Cash Shop.
+  and Dancer apart) has four ranks: its second job, base level 99, base level 150 on its third class, and its fourth
+  class at job level 60 (#184). Ranks 1 to 3 each give about 3% of something (Knight Max HP, Wizard MATK, Hunter ranged
+  damage), and rank 4 a perk: a borrowed skill (Priest's Heal, Assassin's Cloaking), a passive (Blacksmith's attacks
+  ignore size) or an effect on kill or death. The Mastery Keeper in the camp shows the ranks. Each account starts with
+  15 character slots and can buy up to 15 more, 250 Marks each, as Character Slot Expansion Cards in the Cash Shop.
 - Legacy (npc/custom/legacy.txt): an account-wide level that every character feeds. Legacy XP comes from kills (0.1% of
   the monster's base EXP plus 0.01% per base level, and from base level 99 twice the monster's level (#184); in a
   party, each member on the map gets 105% of that), mastery

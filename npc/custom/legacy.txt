@@ -8,7 +8,7 @@
 //= - Kills: 0.1% of the monster's base EXP, plus 0.01% for each base level, or from base level 99 on twice the
 //=   monster's level. When two or more party members on the map share it, each gets 105% of that, as with EXP. The
 //=   Bestiary's kill hook (bestiary.txt) calls F_LegacyKill.
-//= - Class mastery: 5,000 for each job line's rank 2 and 3,000 for its rank 3 (mastery.txt).
+//= - Class mastery: 5,000 for each job line's rank 2 and 3,000 for each of its ranks 3 and 4 (mastery.txt).
 //= - The first kill of each MVP: 1,000 (bestiary.txt).
 //= - Each waypoint discovered: 50 (acts.txt).
 //= - Each card album set tier: 250 at half, 1,000 at full and 2,000 with its boss cards (album.txt).
@@ -41,7 +41,7 @@ OnInit:
 	bindatcmd "legacy", strnpcinfo(3) + "::OnCommand";
 	bindatcmd "setlegacy", strnpcinfo(3) + "::OnSetLegacy";
 	// Legacy XP for each mastery rank and album set tier, by rank or tier.
-	setarray $@LegacyRank, 0, 0, 5000, 3000;
+	setarray $@LegacyRank, 0, 0, 5000, 3000, 3000;
 	setarray $@LegacyAlbum, 0, 250, 1000, 2000;
 	$@LegacyMvp = 1000;
 	$@LegacyWaypoint = 50;
@@ -234,8 +234,9 @@ function	script	F_Legacy	{
 			mes "- Kills: 0.1% of the monster's base EXP, plus 0.01% for each of your base levels. From base "
 				+ "level 99 on, twice the monster's level instead. In a party, each member on the map gets "
 				+ (.@rate > 0 ? .@rate : 100) + "% of that.";
-			mes "- Class mastery: " + callfunc("F_InsertComma", $@LegacyRank[2]) + " at rank 2 and "
-				+ callfunc("F_InsertComma", $@LegacyRank[3]) + " at rank 3.";
+			mes "- Class mastery: " + callfunc("F_InsertComma", $@LegacyRank[2]) + " at rank 2, "
+				+ callfunc("F_InsertComma", $@LegacyRank[3]) + " at rank 3 and "
+				+ callfunc("F_InsertComma", $@LegacyRank[4]) + " at rank 4.";
 			mes "- The first kill of each MVP: " + callfunc("F_InsertComma", $@LegacyMvp) + ".";
 			mes "- The first clear of each Memory Instance: " + callfunc("F_InsertComma", $@LegacyMvp) + ".";
 			mes "- Each waypoint discovered: " + $@LegacyWaypoint + ".";
