@@ -128,6 +128,10 @@ function materialsCard(data: CraftingData, db: Database, holdings: ItemHolding[]
 }
 
 const tierText = (data: CraftingData, tier: number) => {
+  if (tier > 4) {
+    const [from, to] = [data.tierLevels[tier - 5], data.tierLevels[tier - 4]];
+    return `Tier ${tier}: needs level ${to === undefined ? `${from} or more` : `${from} to ${to - 1}`}`;
+  }
   const [from, to] = [data.tierPrices[tier - 2], data.tierPrices[tier - 1]];
   return `Tier ${tier}: ${from === undefined ? `under ${count(to)} zeny` : to === undefined
     ? `${count(from)} zeny and up` : `${count(from)} to ${count(to - 1)} zeny`}`;
@@ -153,14 +157,17 @@ function bonusesCard(data: CraftingData, db: Database, pick: CraftingPick, charI
   const option = (value: string | number, label: string, selected: boolean) =>
     html`<option value="${value}"${selected ? " selected" : ""}>${label}</option>`;
   return html`<section id="bonuses"><h2 class="visually-hidden">Bonuses by gear</h2>
-    <p>The bonuses each kind of gear rolls, and how likely each is as an item's first bonus. A base item's tier comes
-      from its shop price and sets the ranges. Monsters' drops roll in the drop range; shards roll from its middle to a
+    <p>The bonuses each kind of gear rolls, and how likely each is as an item's first bonus. A base item's tier sets
+      the ranges: gear that needs level ${data.tierLevels[1]} or more is tier 6, gear that needs level
+      ${data.tierLevels[0]} or more is tier 5, and other gear's shop price sets its tier from 1 to 4. The character's
+      level caps the tier that bonuses roll at: ${data.rollLevels.map((top, i) => `tier ${i + 1} up to level ${top}`)
+        .join(", ")}, and tier 6 above that. Monsters' drops roll in the drop range; shards roll from its middle to a
       quarter past its top. Later bonuses roll the same way among the ones the item doesn't have yet.</p>
     <form class="picker" method="get" action="/crafting#more"><input type="hidden" name="tab" value="bonuses">
       ${charId === null ? "" : html`<input type="hidden" name="char" value="${charId}">`}
       <div><label for="pool">Gear</label><select id="pool" name="pool">${POOLS.map((name, pool) =>
         option(pool, name, pool === pick.pool))}</select></div>
-      <div><label for="tier">Tier</label><select id="tier" name="tier">${[1, 2, 3, 4].map((tier) =>
+      <div><label for="tier">Tier</label><select id="tier" name="tier">${[1, 2, 3, 4, 5, 6].map((tier) =>
         option(tier, tierText(data, tier), tier === pick.tier))}</select></div>
       <div><label for="catalyst">Catalyst</label><select id="catalyst" name="catalyst">
         ${option("", "None", pick.catalyst === null)}
@@ -258,7 +265,9 @@ const effectLine = (parts: EffectPart[]) => parts.map((part) => typeof part === 
 function itemPane(data: CraftingData, db: Database, stack: ItemStack, review: GearReview) {
   const item = db.item.get(stack.itemId);
   const quality = bonusQuality(review);
-  const tags = [review.fixed ? "Set power" : `Tier ${review.tier}`, slotName(stack.equip),
+  const tier = review.rolls === review.tier ? `Tier ${review.tier}`
+    : `Tier ${review.tier} (rolls as tier ${review.rolls})`;
+  const tags = [review.fixed ? "Set power" : tier, slotName(stack.equip),
     review.fixed ? null : rarity(review.bonuses.length)].filter(Boolean);
   const cards = slotCards(stack).flatMap((id) => db.item.get(id) ?? []);
   const slots = item?.slots ?? 0;
@@ -450,7 +459,7 @@ function jobs(data: CraftingData, db: Database, stack: ItemStack, character: Acc
  * showing. Gives the pane and its jobs' radio IDs. */
 function benchPane(data: CraftingData, db: Database, stack: ItemStack, character: AccountCharacter,
   have: (id: number) => number, hallBonus: number, job: string | null) {
-  const review = reviewGear(data, db, stack);
+  const review = reviewGear(data, db, stack, character.baseLevel);
   const list = jobs(data, db, stack, character, have, review, hallBonus);
   const group = `job-${stack.equip}`;
   const on = list.find(({ key }) => key === job) ?? list[0];
@@ -519,7 +528,7 @@ function arsenalCard(data: CraftingData, db: Database, pick: CraftingPick, arsen
               for="equip-doll">Paper doll</label></div>
             <ul class="pane" id="equip-list-pane">${worn.map((stack) => {
             const item = db.item.get(stack.itemId);
-            const review = reviewGear(data, db, stack);
+            const review = reviewGear(data, db, stack, character.baseLevel);
             return html`<li><label for="gear-${stack.equip}">${item ? itemIcon(item) : ""}<span><strong>${wornName(db,
               stack)}</strong><span class="muted">${slotName(stack.equip)} · ${review.fixed ? "Set power"
               : `Tier ${review.tier}`}</span></span></label></li>`;

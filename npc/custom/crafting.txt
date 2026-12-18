@@ -359,7 +359,7 @@ OnInit:
 	}
 	// The offering, priced by item tier: Experience, Zeny Find, Item Find and Shard Find.
 	.Group$[20] = "242 243 244 238";
-	setarray .OfferPrice, 0, 10000, 40000, 120000, 300000;
+	setarray .OfferPrice, 0, 10000, 40000, 120000, 300000, 600000, 1000000;
 	end;
 }
 
@@ -391,8 +391,8 @@ function	script	F_BonusSig	{
 // on an item doubles the next one's price; an item's count of locks is kept in its first bonus's param, which no bonus
 // uses.
 function	script	F_LockPrice	{
-	setarray .@lockprice, 0, 5000, 20000, 60000, 150000;	// by item tier
-	// Doubling stops after 10 locks, which keeps the price (at most about 150 million) within a script integer.
+	setarray .@lockprice, 0, 5000, 20000, 60000, 150000, 300000, 500000;	// by item tier
+	// Doubling stops after 10 locks, which keeps the price (at most about 500 million) within a script integer.
 	return .@lockprice[callfunc("F_ItemTier", getarg(0))] * (1 << min(getarg(1), 10));
 }
 
@@ -430,7 +430,7 @@ function	script	F_CraftApply	{
 		deletearray .@value[.@removed], 1;
 		callfunc "F_AddBonuses", .@item, .@id, .@value, 1, 1, .@group$;
 	} else if (.@shard == 60005) {
-		.@tier = callfunc("F_ItemTier", .@item);
+		.@tier = callfunc("F_RollTier", callfunc("F_ItemTier", .@item));
 		for (.@i = 0; .@i < .@count; .@i++)
 			if (.@i != .@lock)
 				.@value[.@i] = callfunc("F_BonusValue", .@id[.@i], .@tier, .@count >= 3, 1);
@@ -676,7 +676,8 @@ function	script	F_IsCorrupted	{
 // returns what happened. 0 (25%): nothing else. 1 (35%): a blessing, an extra bonus no shard gives. 2 (20%): every
 // bonus half again past its range. 3 (10%): every bonus rerolled into new ones (a unique's within their ranges).
 // 4 (10%): a curse. An item with no bonuses to grow or twist gets a blessing instead. Blessings and curses grow with
-// the item's tier: a unique's or set item's is the tier of the monster level it drops from.
+// the item's tier: a unique's or set item's is the tier of the monster level it drops from. Like any roll, the tier is
+// capped by the player's level (F_RollTier).
 function	script	F_Corrupt	{
 	.@slot = getarg(0);
 	// A unique's or set item's tier and rolls are its own, whatever its card slots (sockets.txt).
@@ -707,6 +708,7 @@ function	script	F_Corrupt	{
 		}
 	} else
 		.@tier = callfunc("F_ItemTier", .@item);
+	.@tier = callfunc("F_RollTier", .@tier);
 
 	.@roll = rand(100);
 	.@outcome = .@roll < 25 ? 0 : (.@roll < 60 ? 1 : (.@roll < 80 ? 2 : (.@roll < 90 ? 3 : 4)));
@@ -717,10 +719,11 @@ function	script	F_Corrupt	{
 	switch (.@outcome) {
 	case 1:
 		// All Stats, MaxHP %, ASPD %, damage %, cast time -%, experience % and damage taken -%, by tier.
-		setarray .@blessing, 1, 2, 3, 4,  3, 5, 7, 10,  2, 3, 4, 5,  3, 5, 7, 10,  4, 6, 8, 10,  3, 5, 7, 10,  2, 3, 4, 5;
+		setarray .@blessing, 1, 2, 3, 4, 5, 6,  3, 5, 7, 10, 12, 14,  2, 3, 4, 5, 6, 7,  3, 5, 7, 10, 12, 14,
+			4, 6, 8, 10, 11, 12,  3, 5, 7, 10, 12, 14,  2, 3, 4, 5, 6, 7;
 		.@b = rand(0, 6);
 		.@mark = 246 + .@b;
-		.@markvalue = .@blessing[.@b * 4 + .@tier - 1];
+		.@markvalue = .@blessing[.@b * 6 + .@tier - 1];
 		break;
 	case 2:
 		for (.@i = 0; .@i < .@count; .@i++)
@@ -736,10 +739,10 @@ function	script	F_Corrupt	{
 		break;
 	case 4:
 		// MaxHP -% or damage taken +%, by tier.
-		setarray .@curse, 5, 8, 10, 12,  3, 5, 7, 10;
+		setarray .@curse, 5, 8, 10, 12, 14, 16,  3, 5, 7, 10, 12, 14;
 		.@c = rand(0, 1);
 		.@mark = .@c ? 256 : 255;
-		.@markvalue = .@curse[.@c * 4 + .@tier - 1];
+		.@markvalue = .@curse[.@c * 6 + .@tier - 1];
 		break;
 	}
 	for (.@i = 0; .@i < getarraysize(.@id); .@i++)
@@ -1351,7 +1354,8 @@ L_Set:
 		mes "Keep the item on, and the Essence in your bag, Kafra storage or bought lockers, while I work.";
 		close;
 	}
-	.@value = callfunc("F_BonusValue", .Option[.@e], callfunc("F_ItemTier", .@item), .@count + 1 >= 3, 1);
+	.@value = callfunc("F_BonusValue", .Option[.@e], callfunc("F_RollTier", callfunc("F_ItemTier", .@item)),
+		.@count + 1 >= 3, 1);
 	F_Take(.Essence[.@e], 1);
 	setrandomoption(.@slot, .@count, .Option[.@e], .@value, 0);
 	specialeffect2 EF_REFINEOK;

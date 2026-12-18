@@ -6,7 +6,8 @@ trades for dust or trades up, with the most one portal trade asks for, the Card 
 the Salvager takes.
 It reads:
 - npc/custom/bonuses.txt: the Affixes NPC's S_Family, S_Skill and S_Charm calls (the families, their weights in the
-  eleven pools of F_AffixPool and their value range at each tier) and F_ItemTier's shop prices;
+  eleven pools of F_AffixPool and their value range at each tier), F_ItemTier's shop prices and equip levels, and
+  F_RollTier's levels;
 - npc/custom/crafting.txt: the Artificer's shards and offering, F_LockPrice's prices, the Salvager's Shard Dust and dust
   prices, the Shard Exchange's line, F_WebTradeMost, the Essences, the item ranges of F_FixedPower, the option range of
   F_IsCorrupted and the uniques' range, which F_Corrupt rerolls with F_RollUnique;
@@ -78,7 +79,7 @@ def numbers(text):
 def families():
     """Each family as bonuses.txt adds it: its name (the comment on its line, or on the line before; the skill power
     family's is the first sentence of the comment before its S_Skill calls), its options, its weight in each pool, its
-    range at each tier (low and high for tiers 1 to 4), whether an item rolls at most one of its options, and whether
+    range at each tier (low and high for tiers 1 to 6), whether an item rolls at most one of its options, and whether
     it's the skill power family, whose options roll only for their class line."""
     body = (CUSTOM / 'bonuses.txt').read_text(encoding='utf-8')
     pools = int(re.search(r'\.Pools = (\d+);', body)[1])
@@ -109,9 +110,18 @@ def families():
 
 def tier_prices():
     """The shop prices F_ItemTier starts tiers 4, 3 and 2 at, lowest first."""
+    return sorted(int(n) for n in re.findall(r'\.@buy >= (\d+)', function_body('F_ItemTier')))
+
+
+def tier_levels():
+    """The equip levels F_ItemTier starts tiers 6 and 5 at, lowest first."""
+    return sorted(int(n) for n in re.findall(r'\.@level >= (\d+)', function_body('F_ItemTier')))
+
+
+def function_body(name):
+    """The body of the bonuses.txt function <name>."""
     body = (CUSTOM / 'bonuses.txt').read_text(encoding='utf-8')
-    tier = re.search(r'function\tscript\tF_ItemTier\t\{(.*?)\n\}', body, re.S)[1]
-    return sorted(int(n) for n in re.findall(r'\.@buy >= (\d+)', tier))
+    return re.search(r'function\tscript\t%s\t\{(.*?)\n\}' % name, body, re.S)[1]
 
 
 def catalyst_groups():
@@ -294,6 +304,8 @@ def render():
                       'seal': int(re.search(r'\.Seal = (\d+);', refiner)[1])},
         'families': families(),
         'tierPrices': tier_prices(),
+        'tierLevels': tier_levels(),
+        'rollLevels': array(function_body('F_RollTier'), '@top'),
         'catalysts': catalyst_groups(),
         'offering': {'options': numbers(re.search(r'\.Group\$\[20\] = "([\d ]+)";', artificer)[1]),
                      'prices': array(artificer, 'OfferPrice')[1:]},

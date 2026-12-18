@@ -48,7 +48,8 @@ Your drops are yours alone for a minute, unless the party shares item pickup. Dr
 
 About one kill in 25 drops a piece of gear, unidentified. Use a Magnifier on it, or type `@magnify` to identify
 everything you carry at once. Its tier follows the monster's level: tier 1 below level 25, tier 2 from 25, tier 3 from
-45 and tier 4 from 65. Higher tiers roll bigger bonuses. Now and then a **Masterwork**, a base with fixed properties of
+45 and tier 4 from 65. Higher tiers roll bigger bonuses, though your level caps the tier your bonuses roll at (see
+the [Crafting guide](/guide/crafting)). Now and then a **Masterwork**, a base with fixed properties of
 its own, drops in place of a plain piece. The Artisan can attune it to one of two foci, each an extra
 bonus. The [Masterworks guide](/guide/masterworks) lists every Masterwork.
 

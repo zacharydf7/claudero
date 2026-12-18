@@ -9,7 +9,7 @@ export interface AffixFamily {
   options: number[];
   /** Its weight in each of the 11 pools (POOLS); 0 leaves it out of that pool. */
   weights: number[];
-  /** Its drop range at each tier: low and high for tier 1, then tier 2, 3 and 4. */
+  /** Its drop range at each tier: low and high for tier 1, then tiers 2 to 6. */
   ranges: number[];
   /** An item rolls at most one of its options. */
   exclusive: boolean;
@@ -23,11 +23,15 @@ export interface CraftingData {
   families: AffixFamily[];
   /** The shop prices from which a base item is tier 2, 3 and 4 (F_ItemTier). */
   tierPrices: number[];
+  /** The equip levels from which a base item is tier 5 and 6, whatever its price (F_ItemTier). */
+  tierLevels: number[];
+  /** The highest character level that rolls bonuses at most at tier 1, 2, 3, 4 and 5 (F_RollTier). */
+  rollLevels: number[];
   /** Each catalyst item with its group's options. */
   catalysts: [number, number[]][];
-  /** The offering of zeny: its options and its price at tiers 1 to 4. */
+  /** The offering of zeny: its options and its price at tiers 1 to 6. */
   offering: { options: number[]; prices: number[] };
-  /** The bonus lock's price at tiers 1 to 4, doubled for each lock already on the item (F_LockPrice). */
+  /** The bonus lock's price at tiers 1 to 6, doubled for each lock already on the item (F_LockPrice). */
   lockPrices: number[];
   /** By target level 0 to 10: the chance, the Tempering Stone (an index into materials.stones) and how many a try
    * takes. Each try costs `fee` times the square of the target level; up to `safe` it always works. */
@@ -77,9 +81,13 @@ export interface GearReview {
   fixed: boolean;
   /** It's a unique, or a copy of one. */
   unique: boolean;
-  /** The item's tier from its original's shop price; null when its power is set. */
+  /** The item's tier from its original (F_ItemTier); null when its power is set. */
   tier: number | null;
-  /** Its bonuses, each with the best value shards give at its tier (null when that isn't known or it has none). */
+  /** The tier the character rolls its bonuses at, capped by the character's level (F_RollTier); null when its power is
+   * set. */
+  rolls: number | null;
+  /** Its bonuses, each with the best value shards give at the tier it rolls at (null when that isn't known or it has
+   * none). */
   bonuses: { option: number; value: number; best: number | null }[];
   /** The percentage its refine scales its bonuses by (refineScale), 0 when it doesn't. */
   scale: number;
@@ -93,22 +101,32 @@ const within = (id: number, [first, last]: [number, number]) => id >= first && i
 /** The item a copy was made from, such as a unique with more card slots (originalitem); else the item itself. */
 const originalOf = (data: CraftingData, id: number) => data.originals.find(([copy]) => copy === id)?.[1] ?? id;
 
-/** An item's tier from its shop price (F_ItemTier). */
-const itemTier = (data: CraftingData, db: Database, id: number) =>
-  1 + data.tierPrices.filter((price) => (db.item.get(id)?.buy ?? 0) >= price).length;
+/** An item's tier (F_ItemTier): 5 or 6 from the level it needs, else 1 to 4 from its shop price. */
+const itemTier = (data: CraftingData, db: Database, id: number) => {
+  const item = db.item.get(id);
+  const byLevel = data.tierLevels.filter((level) => (item?.level ?? 0) >= level).length;
+  return byLevel ? 4 + byLevel : 1 + data.tierPrices.filter((price) => (item?.buy ?? 0) >= price).length;
+};
 
-/** A worn item's tier, bonuses, corruption and card slots, as the Artisan's menus read them (crafting.txt). */
-export function reviewGear(data: CraftingData, db: Database, stack: ItemStack): GearReview {
+/** The tier a character of level `level` rolls bonuses at on an item of tier `tier` (F_RollTier). */
+export const rollTier = (data: CraftingData, tier: number, level: number) =>
+  Math.min(tier, 1 + data.rollLevels.filter((top) => level > top).length);
+
+/** A worn item's tier, bonuses, corruption and card slots, as the Artisan's menus read them (crafting.txt), for a
+ * character of level `level` (with none, its bonuses roll at the item's own tier, as F_RollTier's do with no
+ * player). */
+export function reviewGear(data: CraftingData, db: Database, stack: ItemStack, level = Infinity): GearReview {
   const original = originalOf(data, stack.itemId);
   const fixed = data.fixedPower.some((range) => within(original, range));
   const tier = fixed ? null : itemTier(data, db, original);
+  const rolls = tier && rollTier(data, tier, level);
   const corruption = stack.options.find(([option]) => within(option, data.corruptions)) ?? null;
   const bonuses = stack.options.filter(([option]) => !within(option, data.corruptions)).map(([option, value]) => {
     const family = data.families.find((f) => f.options.includes(option));
-    const best = tier && family && dropRange(family, tier)[1] ? craftedRange(family, tier)[1] : null;
+    const best = rolls && family && dropRange(family, rolls)[1] ? craftedRange(family, rolls)[1] : null;
     return { option, value, best };
   });
-  return { fixed, unique: within(original, data.uniques), tier, bonuses, corruption,
+  return { fixed, unique: within(original, data.uniques), tier, rolls, bonuses, corruption,
     scale: refineScale(data, stack.itemId, stack.refine), canSocket: data.socketable.includes(stack.itemId) };
 }
 

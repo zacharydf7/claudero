@@ -20,21 +20,25 @@ class CraftingTests(unittest.TestCase):
         self.assertEqual(stats['options'], [3, 4, 5, 6, 7, 8])
         self.assertEqual(len(stats['weights']), 11)
         self.assertEqual(stats['ranges'][:2], [5, 10])
+        self.assertEqual(len(stats['ranges']), 12)
         # The skill power family takes its name from the comment over its S_Skill calls, and an Essence's no pool.
         self.assertTrue(families['Skill power']['skill'])
         self.assertEqual(families['Movement speed (+n%)']['weights'], [0] * 11)
 
     def test_render_should_read_the_artisans_tables_when_given_the_crafting_scripts(self):
         self.assertEqual(self.DATA['tierPrices'], [5000, 20000, 45000])
+        self.assertEqual(self.DATA['tierLevels'], [100, 170])
+        self.assertEqual(self.DATA['rollLevels'], [40, 70, 98, 149, 199])
         self.assertEqual(self.DATA['catalysts'][0], [60186, [97, 107, 87]])
         self.assertEqual(self.DATA['offering'],
-                         {'options': [242, 243, 244, 238], 'prices': [10000, 40000, 120000, 300000]})
+                         {'options': [242, 243, 244, 238],
+                          'prices': [10000, 40000, 120000, 300000, 600000, 1000000]})
         self.assertEqual(self.DATA['refine']['chance'][5], 75)
         self.assertEqual(self.DATA['materials']['seal'], 60056)
         self.assertEqual(self.DATA['dustPrices'][0], [60001, 10])
         self.assertEqual(self.DATA['tradeUp'], {'line': [60001, 60002, 60003, 60005], 'cost': 4})
         self.assertEqual(self.DATA['tradeMost'], 30000)
-        self.assertEqual(self.DATA['lockPrices'], [5000, 20000, 60000, 150000])
+        self.assertEqual(self.DATA['lockPrices'], [5000, 20000, 60000, 150000, 300000, 500000])
 
     def test_render_should_read_the_card_removers_fees_when_given_pull_cards_txt(self):
         pull = self.DATA['pull']

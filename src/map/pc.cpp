@@ -6296,8 +6296,10 @@ enum e_loot_kind : int32 {
 /// The IDs of the custom gear (db/import/item_db.yml): uniques, set items, mythics, Masterworks, charms and the rest.
 /// None of it is other official gear, so @lootgear only touches what loot.txt lists of it.
 constexpr std::pair<t_itemid, t_itemid> LOOT_CUSTOM_GEAR[] = { { 60000, 69999 }, { 680000, 690999 } };
-/// The lowest shop price of tiers 2, 3 and 4, as F_ItemTier (npc/custom/bonuses.txt) has them.
+/// The lowest shop price of tiers 2, 3 and 4, and the lowest equip level of tiers 5 and 6, as F_ItemTier
+/// (npc/custom/bonuses.txt) has them.
 constexpr uint32 LOOT_TIER_PRICES[] = { 5000, 20000, 45000 };
+constexpr uint16 LOOT_TIER_LEVELS[] = { 100, 170 };
 
 /// The kind of loot an item is ($@LootKind, npc/custom/loot.txt).
 static int32 pc_loot_kind(const struct item& item)
@@ -6322,7 +6324,8 @@ static bool pc_loot_other(const struct item& item)
 
 /**
  * The tier a piece of loot salvages by: the tier loot.txt gives it in $@LootGear, or for other official gear, the
- * tier its shop price reaches, as F_ItemTier (npc/custom/bonuses.txt) works it out. 0 for an item that isn't gear.
+ * tier its equip level or shop price reaches, as F_ItemTier (npc/custom/bonuses.txt) works it out. 0 for an item that
+ * isn't gear.
  */
 static int32 pc_loot_tier(const struct item& item)
 {
@@ -6331,7 +6334,15 @@ static int32 pc_loot_tier(const struct item& item)
 	if (tier != 0 || !pc_loot_other(item))
 		return tier;
 
-	uint32 buy = item_db.find(item.nameid)->value_buy;
+	std::shared_ptr<item_data> data = item_db.find(item.nameid);
+	uint16 level = data->elv;
+	int32 by_level = static_cast<int32>(std::count_if(std::begin(LOOT_TIER_LEVELS), std::end(LOOT_TIER_LEVELS),
+		[level](uint16 from) { return level >= from; }));
+
+	if (by_level > 0)
+		return 4 + by_level;
+
+	uint32 buy = data->value_buy;
 
 	return 1 + static_cast<int32>(std::count_if(std::begin(LOOT_TIER_PRICES), std::end(LOOT_TIER_PRICES),
 		[buy](uint32 price) { return buy >= price; }));
@@ -6380,7 +6391,7 @@ static int64 pc_lootgear(const map_session_data& sd, const struct item& item)
 }
 
 /// The Shard Dust a piece of loot salvages into: what the Salvager gives (F_SalvageYield, npc/custom/crafting.txt),
-/// twice as much for a Masterwork. Other gear, which the Salvager doesn't take, goes by its price tier (pc_loot_tier).
+/// twice as much for a Masterwork. Other gear, which the Salvager doesn't take, goes by its tier (pc_loot_tier).
 static struct item pc_loot_dust(const struct item& item)
 {
 	constexpr t_itemid SHARD_DUST = 60006;

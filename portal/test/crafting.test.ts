@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
   affixPool, craftChoices, craftedRange, groupOpen, loadCrafting, ownEffects, poolShares, pullCost,
-  refinedOption, refineGain, refineTry, reviewGear, salvageAll, salvageYield, scaleAmount, shardTrade,
+  refinedOption, refineGain, refineTry, reviewGear, rollTier, salvageAll, salvageYield, scaleAmount, shardTrade,
   type AffixFamily, type CraftingData,
 } from "../src/crafting.ts";
 import { indexDatabase } from "../src/database.ts";
@@ -13,9 +13,11 @@ const family = (name: string, options: number[], weight: number, ranges = [10, 2
 const DATA: CraftingData = { ...loadCrafting(),
   families: [family("B", [3], 1), family("A", [1, 2], 3), family("C", [4], 0)], socketable: [2201],
   originals: [[680012, 61001]] };
-// Sunglasses are tier 1 loot gear; the Stepless Sandals with 2 slots are a copy of the unique 61001.
+// Sunglasses are tier 1 loot gear; the Stepless Sandals with 2 slots are a copy of the unique 61001. The Veteran's Mail
+// needs level 120, so it's tier 5 whatever its price.
 const DB = indexDatabase({ items: [
   { id: 2201, name: "Sunglasses", type: "Armor", buy: 400, weight: 1, description: [] },
+  { id: 15000, name: "Veteran's Mail", type: "Armor", buy: 400, level: 120, weight: 1, description: [] },
   { id: 61001, name: "Stepless Sandals", type: "Armor", buy: 400, weight: 1, description: [] },
   { id: 680012, name: "Stepless Sandals", type: "Armor", buy: 400, slots: 2, weight: 1, description: [] },
 ], monsters: [], maps: [], options: {}, mapNames: {}, acts: [], riftWeekly: 0 });
@@ -49,16 +51,32 @@ test("poolShares_ShouldLeaveTheSharesAlone_WhenGivenACatalystThePoolDoesntRoll",
 
 test("reviewGear_ShouldTierByPriceAndGiveEachBonusItsShardBest_WhenGivenLootGear", () => {
   const review = reviewGear(DATA, DB, { ...STACK, options: [[3, 12], [999, 5]] });
-  assert.deepEqual({ ...review, bonuses: undefined }, { fixed: false, unique: false, tier: 1, bonuses: undefined,
-    corruption: null, scale: 0, canSocket: true });
+  assert.deepEqual({ ...review, bonuses: undefined }, { fixed: false, unique: false, tier: 1, rolls: 1,
+    bonuses: undefined, corruption: null, scale: 0, canSocket: true });
   // B's tier 1 drop range is 10 to 20, so shards reach 25; option 999 is in no family.
   assert.deepEqual(review.bonuses, [{ option: 3, value: 12, best: 25 }, { option: 999, value: 5, best: null }]);
 });
 
 test("reviewGear_ShouldFollowTheCopyToItsOriginal_WhenGivenACorruptedSocketedUnique", () => {
   const review = reviewGear(DATA, DB, { ...STACK, itemId: 680012, refine: 4, options: [[3, 5], [246, 4]] });
-  assert.deepEqual(review, { fixed: true, unique: true, tier: null, bonuses: [{ option: 3, value: 5, best: null }],
-    corruption: [246, 4], scale: 140, canSocket: false });
+  assert.deepEqual(review, { fixed: true, unique: true, tier: null, rolls: null,
+    bonuses: [{ option: 3, value: 5, best: null }], corruption: [246, 4], scale: 140, canSocket: false });
+});
+
+test("reviewGear_ShouldTierByEquipLevelAndCapTheRollByTheCharactersLevel_WhenGivenLevel120Gear", () => {
+  // B's drop range is 40 to 60 at tier 4 and 50 to 80 at tier 5, so shards reach 75 and 100.
+  const data = { ...DATA, families: [family("B", [3], 1, [10, 20, 0, 0, 0, 0, 40, 60, 50, 80, 0, 0])] };
+  const stack = { ...STACK, itemId: 15000, options: [[3, 50]] as [number, number][] };
+  const capped = reviewGear(data, DB, stack, 120);
+  assert.deepEqual([capped.tier, capped.rolls, capped.bonuses[0].best], [5, 4, 75]);
+  const full = reviewGear(data, DB, stack, 150);
+  assert.deepEqual([full.tier, full.rolls, full.bonuses[0].best], [5, 5, 100]);
+});
+
+test("rollTier_ShouldCapTheTierByLevel_WhenGivenEachBandsEdges", () => {
+  assert.deepEqual([40, 41, 70, 71, 98, 99, 149, 150, 199, 200].map((level) => rollTier(DATA, 6, level)),
+    [1, 2, 2, 3, 3, 4, 4, 5, 5, 6]);
+  assert.equal(rollTier(DATA, 2, 200), 2);
 });
 
 test("scaleAmount_ShouldRoundHalfAwayFromZero_WhenGivenAScale", () => {

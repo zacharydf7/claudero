@@ -12,7 +12,7 @@
 OnInit:
 	// callsub S_Family, <options>, <weights>, <ranges>{, <exclusive>}: adds a family of the option IDs <options>, with
 	// its weights in the melee weapon, ranged weapon, magic weapon, armor and accessory pools (0 leaves it out of that
-	// pool) and its minimum and maximum value at tiers 1, 2, 3 and 4. An item rolls at most one option of an exclusive
+	// pool) and its minimum and maximum value at tiers 1 to 6. An item rolls at most one option of an exclusive
 	// family. Every family can roll on any gear (#63), armor leaning defensive and weapons and accessories offensive.
 	// HP and SP drain are the exception and stay on weapons: on armor or accessories, each item's chance and amount add
 	// into one drain, so two items would drain twice as much twice as often. Life leech adds up evenly on any gear.
@@ -26,67 +26,75 @@ OnInit:
 	.SkillIds$ = "";
 	deletearray .SkillClass;
 	deletearray .SkillClass2;
-	callsub S_Family, "3 4 5 6 7 8", "30 30 30 30 30", "5 10 7 14 9 18 12 24";	// STR, AGI, VIT, INT, DEX, LUK
-	callsub S_Family, "237", "2 2 2 2 2", "2 4 3 6 4 8 5 10";	// All Stats
-	callsub S_Family, "1", "2 2 2 12 3", "150 300 300 600 550 1100 900 1800";	// Max HP
-	callsub S_Family, "2", "1 1 3 6 3", "35 70 60 120 100 200 160 320";	// Max SP
-	callsub S_Family, "9", "2 2 2 6 3", "5 10 7 14 9 18 12 24";	// Max HP (+n%)
-	callsub S_Family, "10", "1 1 5 4 3", "5 10 7 14 10 20 13 26";	// Max SP (+n%)
-	callsub S_Family, "11", "1 1 1 3 1", "20 40 30 60 40 80 55 110";	// HP recovery (+n%)
-	callsub S_Family, "12", "1 1 3 3 2", "20 40 30 60 40 80 55 110";	// SP recovery (+n%)
-	callsub S_Family, "17", "10 10 1 2 8", "15 30 25 50 40 80 60 120";	// ATK
-	callsub S_Family, "13", "5 5 1 1 4", "4 8 6 12 8 16 11 22";	// ATK (+n%)
-	callsub S_Family, "19", "1 1 10 2 8", "15 30 25 50 40 80 60 120";	// MATK
-	callsub S_Family, "14", "1 1 6 1 4", "4 8 6 12 8 16 11 22";	// MATK (+n%)
-	callsub S_Family, "18", "6 6 1 2 5", "10 20 15 30 22 44 30 60";	// HIT
-	callsub S_Family, "24", "6 6 1 2 5", "4 8 6 12 8 16 11 22";	// CRIT
-	callsub S_Family, "164", "4 4 1 1 3", "15 30 20 40 28 56 35 70";	// Critical damage (+n%)
-	callsub S_Family, "16", "5 5 1 2 4", "4 6 6 9 8 12 10 15";	// Attack speed (+n%)
-	callsub S_Family, "219", "4 1 1 1 3", "5 10 7 14 10 20 13 26";	// Melee physical damage (+n%)
-	callsub S_Family, "166", "1 4 1 1 3", "5 10 7 14 10 20 13 26";	// Ranged physical damage (+n%)
+	// STR, AGI, VIT, INT, DEX, LUK
+	callsub S_Family, "3 4 5 6 7 8", "30 30 30 30 30", "5 10 7 14 9 18 12 24 15 30 18 36";
+	callsub S_Family, "237", "2 2 2 2 2", "2 4 3 6 4 8 5 10 6 12 8 15";	// All Stats
+	callsub S_Family, "1", "2 2 2 12 3", "150 300 300 600 550 1100 900 1800 1440 2880 2160 4320";	// Max HP
+	callsub S_Family, "2", "1 1 3 6 3", "35 70 60 120 100 200 160 320 256 512 384 768";	// Max SP
+	callsub S_Family, "9", "2 2 2 6 3", "5 10 7 14 9 18 12 24 14 29 17 34";	// Max HP (+n%)
+	callsub S_Family, "10", "1 1 5 4 3", "5 10 7 14 10 20 13 26 16 31 18 36";	// Max SP (+n%)
+	callsub S_Family, "11", "1 1 1 3 1", "20 40 30 60 40 80 55 110 66 132 77 154";	// HP recovery (+n%)
+	callsub S_Family, "12", "1 1 3 3 2", "20 40 30 60 40 80 55 110 66 132 77 154";	// SP recovery (+n%)
+	callsub S_Family, "17", "10 10 1 2 8", "15 30 25 50 40 80 60 120 96 192 144 288";	// ATK
+	callsub S_Family, "13", "5 5 1 1 4", "4 8 6 12 8 16 11 22 13 26 15 31";	// ATK (+n%)
+	callsub S_Family, "19", "1 1 10 2 8", "15 30 25 50 40 80 60 120 96 192 144 288";	// MATK
+	callsub S_Family, "14", "1 1 6 1 4", "4 8 6 12 8 16 11 22 13 26 15 31";	// MATK (+n%)
+	callsub S_Family, "18", "6 6 1 2 5", "10 20 15 30 22 44 30 60 48 96 72 144";	// HIT
+	callsub S_Family, "24", "6 6 1 2 5", "4 8 6 12 8 16 11 22 13 26 15 31";	// CRIT
+	callsub S_Family, "164", "4 4 1 1 3", "15 30 20 40 28 56 35 70 42 84 49 98";	// Critical damage (+n%)
+	callsub S_Family, "16", "5 5 1 2 4", "4 6 6 9 8 12 10 15 11 16 12 18";	// Attack speed (+n%)
+	callsub S_Family, "219", "4 1 1 1 3", "5 10 7 14 10 20 13 26 16 31 18 36";	// Melee physical damage (+n%)
+	callsub S_Family, "166", "1 4 1 1 3", "5 10 7 14 10 20 13 26 16 31 18 36";	// Ranged physical damage (+n%)
 	// Damage against a race (+n%)
-	callsub S_Family, "97 98 99 100 101 102 103 104 105 106", "10 10 1 2 6", "10 20 14 28 18 36 25 50";
-	callsub S_Family, "157 158 159", "6 6 1 1 4", "10 20 14 28 18 36 25 50";	// Damage against a size (+n%)
+	callsub S_Family, "97 98 99 100 101 102 103 104 105 106", "10 10 1 2 6", "10 20 14 28 18 36 25 50 30 60 35 70";
+	// Damage against a size (+n%)
+	callsub S_Family, "157 158 159", "6 6 1 1 4", "10 20 14 28 18 36 25 50 30 60 35 70";
 	// Damage against an element (+n%)
-	callsub S_Family, "37 39 41 43 45 47 49 51 53 55", "6 6 1 1 4", "10 20 14 28 18 36 25 50";
-	callsub S_Family, "148", "3 3 1 1 2", "7 14 10 20 14 28 18 36";	// Damage against bosses (+n%)
-	callsub S_Family, "176 177 178 179 180 181 182 183 184", "2 2 1 1 1", "0 0 0 0 0 0 0 0", 1;	// Weapon element
-	callsub S_Family, "173", "3 3 1 0 0", "3 5 4 6 5 8 7 11";	// HP drain (n%)
-	callsub S_Family, "174", "2 2 1 0 0", "3 5 4 6 5 8 7 11";	// SP drain (n%)
-	callsub S_Family, "212", "4 4 3 1 3", "1 2 2 3 2 4 3 5";	// Life leech (n% of damage dealt, spells too)
-	callsub S_Family, "213", "2 2 2 3 2", "20 40 40 80 70 140 120 240";	// HP on each kill
+	callsub S_Family, "37 39 41 43 45 47 49 51 53 55", "6 6 1 1 4", "10 20 14 28 18 36 25 50 30 60 35 70";
+	callsub S_Family, "148", "3 3 1 1 2", "7 14 10 20 14 28 18 36 22 43 25 50";	// Damage against bosses (+n%)
+	// Weapon element
+	callsub S_Family, "176 177 178 179 180 181 182 183 184", "2 2 1 1 1", "0 0 0 0 0 0 0 0 0 0 0 0", 1;
+	callsub S_Family, "173", "3 3 1 0 0", "3 5 4 6 5 8 7 11 8 12 8 13";	// HP drain (n%)
+	callsub S_Family, "174", "2 2 1 0 0", "3 5 4 6 5 8 7 11 8 12 8 13";	// SP drain (n%)
+	callsub S_Family, "212", "4 4 3 1 3", "1 2 2 3 2 4 3 5 3 6 4 7";	// Life leech (n% of damage dealt, spells too)
+	callsub S_Family, "213", "2 2 2 3 2", "20 40 40 80 70 140 120 240 192 384 288 576";	// HP on each kill
 	// Magic damage against a race (+n%)
-	callsub S_Family, "107 108 109 110 111 112 113 114 115 116", "1 1 8 1 5", "10 20 14 28 18 36 25 50";
-	callsub S_Family, "187 188 189", "1 1 4 1 2", "10 20 14 28 18 36 25 50";	// Magic damage against a size (+n%)
+	callsub S_Family, "107 108 109 110 111 112 113 114 115 116", "1 1 8 1 5", "10 20 14 28 18 36 25 50 30 60 35 70";
+	// Magic damage against a size (+n%)
+	callsub S_Family, "187 188 189", "1 1 4 1 2", "10 20 14 28 18 36 25 50 30 60 35 70";
 	// Magic damage against an element (+n%)
-	callsub S_Family, "57 59 61 63 65 67 69 71 73 75", "1 1 5 1 3", "10 20 14 28 18 36 25 50";
+	callsub S_Family, "57 59 61 63 65 67 69 71 73 75", "1 1 5 1 3", "10 20 14 28 18 36 25 50 30 60 35 70";
 	// Magic skill damage of an element (+n%)
-	callsub S_Family, "222 223 224 225 226 227 228 229 230", "1 1 5 1 3", "10 20 14 28 18 36 25 50";
-	callsub S_Family, "152", "1 1 2 1 2", "7 14 10 20 14 28 18 36";	// Magic damage against bosses (+n%)
-	callsub S_Family, "170", "1 1 4 2 3", "6 9 8 12 11 17 14 21";	// Cast time (-n%)
-	callsub S_Family, "171", "1 1 3 2 3", "6 9 8 12 11 17 14 21";	// After-cast delay (-n%)
-	callsub S_Family, "172", "3 3 4 3 3", "7 11 9 14 11 17 14 21";	// SP consumption (-n%)
-	callsub S_Family, "168", "1 1 3 2 2", "8 16 12 24 16 32 22 44";	// Healing skills (+n%)
-	callsub S_Family, "169", "1 1 1 5 2", "8 12 10 15 13 20 17 26";	// Healing received from skills and potions (+n%)
-	callsub S_Family, "20", "2 2 2 6 1", "4 7 6 9 8 12 10 16";	// DEF
-	callsub S_Family, "21", "2 2 2 5 1", "4 7 6 9 8 12 10 16";	// MDEF
-	callsub S_Family, "22", "1 1 1 6 2", "10 20 15 30 22 44 30 60";	// FLEE
-	callsub S_Family, "23", "1 1 1 3 2", "3 5 4 6 6 9 8 12";	// Perfect Dodge
+	callsub S_Family, "222 223 224 225 226 227 228 229 230", "1 1 5 1 3", "10 20 14 28 18 36 25 50 30 60 35 70";
+	callsub S_Family, "152", "1 1 2 1 2", "7 14 10 20 14 28 18 36 22 43 25 50";	// Magic damage against bosses (+n%)
+	callsub S_Family, "170", "1 1 4 2 3", "6 9 8 12 11 17 14 21 15 23 17 25";	// Cast time (-n%)
+	callsub S_Family, "171", "1 1 3 2 3", "6 9 8 12 11 17 14 21 15 23 17 25";	// After-cast delay (-n%)
+	callsub S_Family, "172", "3 3 4 3 3", "7 11 9 14 11 17 14 21 15 23 17 25";	// SP consumption (-n%)
+	callsub S_Family, "168", "1 1 3 2 2", "8 16 12 24 16 32 22 44 26 53 31 62";	// Healing skills (+n%)
+	// Healing received from skills and potions (+n%)
+	callsub S_Family, "169", "1 1 1 5 2", "8 12 10 15 13 20 17 26 20 31 24 36";
+	callsub S_Family, "20", "2 2 2 6 1", "4 7 6 9 8 12 10 16 16 26 24 38";	// DEF
+	callsub S_Family, "21", "2 2 2 5 1", "4 7 6 9 8 12 10 16 16 26 24 38";	// MDEF
+	callsub S_Family, "22", "1 1 1 6 2", "10 20 15 30 22 44 30 60 48 96 72 144";	// FLEE
+	callsub S_Family, "23", "1 1 1 3 2", "3 5 4 6 6 9 8 12 9 13 10 14";	// Perfect Dodge
 	// Resistance to an element (+n%)
-	callsub S_Family, "25 26 27 28 29 30 31 32 33 34", "2 2 2 8 2", "12 18 16 24 20 30 25 38";
-	callsub S_Family, "193", "1 1 1 4 1", "5 8 7 10 8 12 10 15";	// Resistance to every element (+n%)
+	callsub S_Family, "25 26 27 28 29 30 31 32 33 34", "2 2 2 8 2", "12 18 16 24 20 30 25 38 28 42 30 46";
+	callsub S_Family, "193", "1 1 1 4 1", "5 8 7 10 8 12 10 15 11 16 12 18";	// Resistance to every element (+n%)
 	// Resistance to a race (+n%)
-	callsub S_Family, "87 88 89 90 91 92 93 94 95 96", "1 1 1 6 1", "8 12 10 15 14 21 18 27";
-	callsub S_Family, "150", "1 1 1 2 1", "6 9 8 12 10 15 13 20";	// Resistance to bosses (+n%)
-	callsub S_Family, "167", "1 1 1 3 1", "6 9 8 12 10 15 13 20";	// Resistance to ranged physical damage (+n%)
-	callsub S_Family, "220", "1 1 1 3 1", "6 9 8 12 10 15 13 20";	// Resistance to melee physical damage (+n%)
-	callsub S_Family, "149", "1 1 1 3 1", "3 5 4 6 5 8 7 10";	// Damage from monsters (-n%)
+	callsub S_Family, "87 88 89 90 91 92 93 94 95 96", "1 1 1 6 1", "8 12 10 15 14 21 18 27 20 30 22 32";
+	callsub S_Family, "150", "1 1 1 2 1", "6 9 8 12 10 15 13 20 14 22 16 24";	// Resistance to bosses (+n%)
+	// Resistance to ranged physical damage (+n%)
+	callsub S_Family, "167", "1 1 1 3 1", "6 9 8 12 10 15 13 20 14 22 16 24";
+	// Resistance to melee physical damage (+n%)
+	callsub S_Family, "220", "1 1 1 3 1", "6 9 8 12 10 15 13 20 14 22 16 24";
+	callsub S_Family, "149", "1 1 1 3 1", "3 5 4 6 5 8 7 10 8 11 8 12";	// Damage from monsters (-n%)
 	// Resistance to a status: stun, freeze, stone curse, sleep, silence, blind, curse, poison (+n%)
-	callsub S_Family, "117 118 119 120 121 122 123 124", "1 1 1 6 2", "10 20 15 30 20 40 30 60";
-	callsub S_Family, "243", "3 3 3 3 3", "50 100 65 130 80 160 100 200";	// Zeny Find (+n%)
-	callsub S_Family, "244", "3 3 3 3 3", "20 30 26 39 32 48 40 60";	// Item Find (+n%)
-	callsub S_Family, "238", "3 3 3 3 3", "20 30 26 39 32 48 40 60";	// Shard Find: shards and catalysts (+n%)
-	callsub S_Family, "242", "3 3 3 3 3", "10 15 12 18 14 21 16 24";	// Experience (+n%)
+	callsub S_Family, "117 118 119 120 121 122 123 124", "1 1 1 6 2", "10 20 15 30 20 40 30 60 33 66 36 72";
+	callsub S_Family, "243", "3 3 3 3 3", "50 100 65 130 80 160 100 200 120 240 140 280";	// Zeny Find (+n%)
+	callsub S_Family, "244", "3 3 3 3 3", "20 30 26 39 32 48 40 60 48 72 56 84";	// Item Find (+n%)
+	// Shard Find: shards and catalysts (+n%)
+	callsub S_Family, "238", "3 3 3 3 3", "20 30 26 39 32 48 40 60 48 72 56 84";
+	callsub S_Family, "242", "3 3 3 3 3", "10 15 12 18 14 21 16 24 19 29 22 34";	// Experience (+n%)
 	// Skill power (#83): damage, or healing for heals, of one skill (+n%). An item rolls only skills of its finder's
 	// class line (F_AddBonuses), the classes S_Skill gives each option, and the family is the options S_Skill lists.
 	callsub S_Skill, "36 38", EAJ_SWORDMAN, EAJ_SUPER_NOVICE;	// Bash, Magnum Break
@@ -114,14 +122,14 @@ OnInit:
 	callsub S_Skill, "125", EAJ_SOUL_LINKER;	// Esma
 	callsub S_Skill, "126 15 35", EAJ_GUNSLINGER;	// Desperado, Tracking, Full Buster
 	callsub S_Skill, "165 185 186", EAJ_NINJA;	// Crimson Fire Petal, Throw Huuma Shuriken, Raging Fire Dragon
-	callsub S_Family, .SkillIds$, "4 4 4 2 3", "10 20 14 28 18 36 25 50";
+	callsub S_Family, .SkillIds$, "4 4 4 2 3", "10 20 14 28 18 36 25 50 30 60 35 70";
 	// The Essences' bonuses (crafting.txt, #73): no pool rolls them, so only an Essence adds them. Like every family's,
 	// their ranges are the drop ranges that an Essence's crafted roll is worked out from (F_BonusValue).
-	callsub S_Family, "232", "0 0 0 0 0", "4 6 5 7 6 10 8 12";	// Movement speed (+n%)
-	callsub S_Family, "233", "0 0 0 0 0", "2 4 3 5 4 6 5 8";	// Fire Bolt Lv 5 on attack (n% chance)
-	callsub S_Family, "234", "0 0 0 0 0", "2 4 3 5 4 6 5 8";	// Cold Bolt Lv 5 on attack (n% chance)
-	callsub S_Family, "235", "0 0 0 0 0", "2 4 3 5 4 6 5 8";	// Lightning Bolt Lv 5 on attack (n% chance)
-	callsub S_Family, "236", "0 0 0 0 0", "2 4 3 5 4 6 5 8";	// Kyrie Eleison Lv 5 when hit (n% chance)
+	callsub S_Family, "232", "0 0 0 0 0", "4 6 5 7 6 10 8 12 9 13 10 14";	// Movement speed (+n%)
+	callsub S_Family, "233", "0 0 0 0 0", "2 4 3 5 4 6 5 8 6 9 6 10";	// Fire Bolt Lv 5 on attack (n% chance)
+	callsub S_Family, "234", "0 0 0 0 0", "2 4 3 5 4 6 5 8 6 9 6 10";	// Cold Bolt Lv 5 on attack (n% chance)
+	callsub S_Family, "235", "0 0 0 0 0", "2 4 3 5 4 6 5 8 6 9 6 10";	// Lightning Bolt Lv 5 on attack (n% chance)
+	callsub S_Family, "236", "0 0 0 0 0", "2 4 3 5 4 6 5 8 6 9 6 10";	// Kyrie Eleison Lv 5 when hit (n% chance)
 
 	// callsub S_Charm, <pool>, <options>: puts the families of the option IDs <options> in charm pool <pool>, all
 	// with the same weight.
@@ -171,8 +179,8 @@ S_Family:
 	for (.@i = 0; .@i < 5; .@i++)
 		.Weight[.@family * .Pools + .@i] = atoi(.@weights$[.@i]);
 	explode .@ranges$, getarg(2), " ";
-	for (.@i = 0; .@i < 8; .@i++)
-		.Range[.@family * 8 + .@i] = atoi(.@ranges$[.@i]);
+	for (.@i = 0; .@i < 12; .@i++)
+		.Range[.@family * 12 + .@i] = atoi(.@ranges$[.@i]);
 	.Exclusive[.@family] = getarg(3, 0);
 	.Families++;
 	return;
@@ -204,15 +212,15 @@ function	script	F_AffixPool	{
 // callfunc "F_AddBonuses", <item>, <ids>, <values>, <count>{, <crafted>{, <group>}}: adds <count> random bonuses for
 // the base item <item> to the <ids> and <values> arrays (its current bonuses, which may be empty), skipping options
 // already in them. Each picks a family by its weight in the item's pool, then one of the family's options, with a
-// value for the item's tier (rolled like a Rare's when the item ends up with 3 or more, and in the crafted range when
-// <crafted> is true; see F_BonusValue). Adds fewer when the pool runs out. <group>, a catalyst's option IDs separated
-// by spaces (crafting.txt), makes one bonus in three come from the group's options the item can still roll
-// (F_GroupPick).
+// value for the item's tier, capped by the attached player's level (F_RollTier), rolled like a Rare's when the item
+// ends up with 3 or more, and in the crafted range when <crafted> is true (see F_BonusValue). Adds fewer when the pool
+// runs out. <group>, a catalyst's option IDs separated by spaces (crafting.txt), makes one bonus in three come from the
+// group's options the item can still roll (F_GroupPick).
 function	script	F_AddBonuses	{
 	// Weighing every family takes more loop steps than the script engine's runaway-loop guard allows.
 	freeloop(1);
 	.@pool = callfunc("F_AffixPool", getarg(0));
-	.@tier = callfunc("F_ItemTier", getarg(0));
+	.@tier = callfunc("F_RollTier", callfunc("F_ItemTier", getarg(0)));
 	.@families = getvariableofnpc(.Families, "Affixes");
 	.@count = getarraysize(getarg(1));
 	for (.@i = 0; .@i < .@count; .@i++)
@@ -322,9 +330,15 @@ function	script	F_GroupPick	{
 	return .@open[rand(getarraysize(.@open))];
 }
 
-// callfunc("F_ItemTier", <item>): the base item's tier, 1 to 4, from its shop price. Better bases roll bigger bonuses,
-// and monsters drop gear of their own tier (loot.txt).
+// callfunc("F_ItemTier", <item>): the base item's tier, 1 to 6. Gear that needs level 170 or more is tier 6, and gear
+// that needs level 100 or more tier 5 (#183); below that, the shop price sets tiers 1 to 4. Better bases roll bigger
+// bonuses, and monsters drop gear of their own tier (loot.txt).
 function	script	F_ItemTier	{
+	.@level = getiteminfo(getarg(0), ITEMINFO_EQUIPLEVELMIN);
+	if (.@level >= 170)
+		return 6;
+	if (.@level >= 100)
+		return 5;
 	.@buy = getiteminfo(getarg(0), ITEMINFO_BUY);
 	if (.@buy >= 45000)
 		return 4;
@@ -335,6 +349,19 @@ function	script	F_ItemTier	{
 	return 1;
 }
 
+// callfunc("F_RollTier", <tier>): the tier the attached player rolls bonuses at on an item of tier <tier>: no higher
+// than the player's level allows (#183; .@top holds the highest level of tiers 1 to 5). With no player attached, <tier>
+// itself.
+function	script	F_RollTier	{
+	if (!playerattached())
+		return getarg(0);
+	setarray .@top, 40, 70, 98, 149, 199;
+	.@cap = 1;
+	while (.@cap < 6 && BaseLevel > .@top[.@cap - 1])
+		.@cap++;
+	return min(getarg(0), .@cap);
+}
+
 // callfunc("F_BonusValue", <id>, <tier>{, <rare>{, <crafted>}}): a random value for the option <id> on an item of
 // tier <tier>, in its family's range, or 0 for an option in no family. A Rare item (3 or more bonuses) rolls twice and
 // keeps the better. A crafted bonus (one a shard adds or rerolls, crafting.txt) rolls from the middle of the range to a
@@ -343,7 +370,7 @@ function	script	F_BonusValue	{
 	.@family = getelementofarray(getvariableofnpc(.FamilyOf, "Affixes"), getarg(0)) - 1;
 	if (.@family < 0)
 		return 0;
-	.@i = .@family * 8 + getarg(1) * 2 - 2;
+	.@i = .@family * 12 + getarg(1) * 2 - 2;
 	.@low = getelementofarray(getvariableofnpc(.Range, "Affixes"), .@i);
 	.@high = getelementofarray(getvariableofnpc(.Range, "Affixes"), .@i + 1);
 	if (getarg(3, 0)) {

@@ -95,9 +95,10 @@ and exciting to see.
 - Most loot can drop from almost any monster, at different rates. Beyond its own drop list, each monster rolls on
   shared pools chosen by its level, so higher-tier pools are gated by monster level and the rarest chase items can
   come from any monster strong enough to roll them.
-- Gear comes in four tiers by base item (a Knife is tier 1, a Damascus tier 4), and a higher tier rolls bigger
-  bonuses, like Diablo 2's item levels. Monsters drop gear of the tier their level reaches, and elites one tier
-  higher, so loot keeps pace with the character.
+- Gear comes in six tiers by base item (a Knife is tier 1, a Damascus tier 4, gear that needs level 100 tier 5 and
+  level 170 tier 6), and a higher tier rolls bigger bonuses, like Diablo 2's item levels. A character's level caps the
+  tier its rolls use (#183). Monsters drop gear of the tier their level reaches, and elites one tier higher, so loot
+  keeps pace with the character.
 - Set items drop like uniques: each piece has a small bonus of its own, and wearing more pieces of a set adds bigger
   ones, like Diablo 2's sets. A full set should be worth chasing next to uniques, so it adds a mechanic too: a
   skill, an effect on kill or on being hit, or a class's playstyle (Cloaking for the Nightstalker's Garb, a second

@@ -330,7 +330,7 @@ export function createApp(options: AppOptions): Hono<Env> {
     const asked = c.req.query("catalyst");
     const catalyst = asked === "offering" ? "offering" as const
       : crafting.catalysts.find(([id]) => String(id) === asked)?.[0] ?? null;
-    const pick = { pool: pool < POOLS.length ? pool : 0, tier: tier >= 1 && tier <= 4 ? tier : 1, catalyst };
+    const pick = { pool: pool < POOLS.length ? pool : 0, tier: tier >= 1 && tier <= 6 ? tier : 1, catalyst };
     if (!account) return page(c, "Crafting", craftingPage(crafting, database, pick, null, null, null, view));
     const [holdings, record, characters, requests] = await Promise.all([
       store.itemHoldings(account.accountId, materialIds(crafting)), store.accountHall(account.accountId),

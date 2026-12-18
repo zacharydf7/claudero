@@ -63,7 +63,8 @@ function	script	F_SideGear	{
 	.@option = getarg(0) ? getarg(4, 0) : 0;
 	if (.@option) {
 		.@id[0] = .@option;
-		.@value[0] = callfunc("F_BonusValue", .@option, callfunc("F_ItemTier", .@item), getarg(0) >= 3);
+		.@value[0] = callfunc("F_BonusValue", .@option, callfunc("F_RollTier", callfunc("F_ItemTier", .@item)),
+			getarg(0) >= 3);
 	}
 	callfunc "F_AddBonuses", .@item, .@id, .@value, getarg(0) - (.@option > 0);
 	getitem3 .@item, 1, 0, 0, 0, 0, 0, 0, 0, .@id, .@value, .@param;

@@ -1147,6 +1147,9 @@ test("crafting_ShouldPriceTheOfferingAndFallBack_WhenGivenTheOfferingOrBadValues
   const { get } = setup();
   assert.match(await (await get("/crafting?pool=10&tier=2&catalyst=offering")).text(),
     /At tier 2 the offering costs 40,000 zeny\./);
+  const top = await (await get("/crafting?pool=10&tier=6&catalyst=offering")).text();
+  assert.match(top, /<option value="6" selected>Tier 6: needs level 170 or more<\/option>/);
+  assert.match(top, /At tier 6 the offering costs 1,000,000 zeny\./);
   const body = await (await get("/crafting?pool=99&tier=9&catalyst=4001")).text();
   assert.match(body, /<option value="0" selected>Melee weapons<\/option>/);
   assert.match(body, /<option value="1" selected>Tier 1: under 5,000 zeny<\/option>/);

@@ -15,9 +15,11 @@ Hats and costumes are the Hatter's job; see the [Hatter guide](/guide/hatter).
 ## Bonuses and rarity
 
 Gear can carry up to 4 random bonuses. An item is **Normal** with none, **Magic** with 1 or 2, and **Rare** with 3 or 4.
-Gear comes in four tiers: better base items are a higher tier and roll bigger bonuses. When a shard adds or rerolls a
-bonus, its value lands between the middle of the drop range and a quarter above its top, so only crafting can go past
-the best a drop rolls.
+Gear comes in six tiers: better base items are a higher tier and roll bigger bonuses. Gear that needs level 170 or more
+is tier 6, gear that needs level 100 or more is tier 5, and the rest is tier 1 to 4 by its shop price. Your level caps
+the tier your bonuses roll at: tier 1 up to level 40, tier 2 up to 70, tier 3 up to 98, tier 4 up to 149, tier 5 up to
+199 and tier 6 from 200. When a shard adds or rerolls a bonus, its value lands between the middle of the drop range and
+a quarter above its top, so only crafting can go past the best a drop rolls.
 
 ## Crafting with shards
 
@@ -32,7 +34,7 @@ Choose **Craft with shards**, pick the worn item, then the shard. Each shard is 
 A new bonus is never one the item already has, and on a Rare item each value is rolled twice and the better one kept.
 
 **Locks:** with a Turmoil or Radiant Shard on an item with 2 or more bonuses, you can pay zeny to lock one bonus so the
-shard leaves it alone. The first lock costs 5,000 to 150,000 zeny by the item's tier, and each lock bought on that item
+shard leaves it alone. The first lock costs 5,000 to 500,000 zeny by the item's tier, and each lock bought on that item
 doubles the price of the next.
 
 **Catalysts:** with an Awakening, Growth, Ascension or Turmoil Shard, you can add a catalyst, which gives the new bonus
@@ -44,7 +46,7 @@ catalyst is used up whatever the bonus turns out to be.
 - **Element catalysts** (Neutral, Water, Earth, Fire, Wind, Poison, Holy, Shadow, Ghost and Undead Element): ATK or MATK
   against monsters of that element, or resistance to it. All but Neutral can also give magic damage of that element, or
   give your weapon that element.
-- **An offering of zeny:** Experience, Zeny Find, Item Find or Shard Find, for 10,000 to 300,000 zeny by the item's
+- **An offering of zeny:** Experience, Zeny Find, Item Find or Shard Find, for 10,000 to 1,000,000 zeny by the item's
   tier.
 
 **Uniques, set items and mythics** have set power, so most shards won't take to them. A Radiant Shard
