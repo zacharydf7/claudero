@@ -49,6 +49,8 @@ Every hat also carries bonuses of its own; the site's Database shows them.
 - **Crown of Ancient Queen:** 60 Golden Hair, 50 Obelisk Shard, 40 Shining Scale and 2 Broken Pharaoh Emblem, plus
   120,000 zeny.
 - **Assassin Mask:** 60 Scorpion Tail, 50 Viper Fang, 30 Brute Horn and 2 Great Nature, plus 120,000 zeny.
+- **Desert Prince:** 40 Fused Glass, 30 Storm Shard and 30 Glassheart Ember, plus 300,000 zeny. Its materials drop in
+  the Glassfall, and the Hatter offers it once you've beaten the Valkyrie Queen.
 
 ### Act 3 camp
 

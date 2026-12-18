@@ -1005,3 +1005,10 @@ QuestInfoList[96061] = {
 	},
 	Summary = "Act 1"
 }
+QuestInfoList[96062] = {
+	Title = "Hat: Desert Prince",
+	Description = {
+		"The Hatter in the Act 2 camp will make you a Desert Prince for 40 Fused Glass, 30 Storm Shard, 30 Glassheart Ember and 300,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "Act 2"
+}

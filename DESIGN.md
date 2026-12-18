@@ -527,7 +527,8 @@ to the next, so a new player always knows where to go and never has to look up a
   album lists three Glassfall sets, Glassrain Flats, the Glasstorm Wastes and the Sealed Tomb, under a Glassfall
   heading after Emberfall's, in no act either. Dunewatch's Camp Cook makes characters who have beaten the Valkyrie Queen
   two dishes from Glassfall drops (meals.txt): a glasshide stew (10% less damage from ranged attacks) and a stormglass
-  tea (cast time and after-cast delay 8% shorter).
+  tea (cast time and after-cast delay 8% shorter). Its Hatter sews them a Desert Prince from Glassfall drops (DEX, Max
+  SP, ATK and MATK, wind resistance and a Lightning Bolt when hit).
 - Every act map is a clone of an official map with its own name, monsters and NPCs, so official content stays where
   it was and can be replaced piece by piece. deploy/maps.py builds the clones on the server and in the client.
 - Each area shows its name and recommended power when a player walks in.
@@ -745,11 +746,12 @@ to the next, so a new player always knows where to go and never has to look up a
   materials from one act: the Baseball Cap, Bunny Band, Kitty Band and Renown Detective's Cap from Act 1, the Cowboy
   Hat, Panda Hat, Wandering Minstrel Hat and Romantic Leaf from Act 2, the Sakkat, Pirate Bandana and Romantic Flower
   from Act 3, the Evil Wing Ears from Act 4 and the Angel Wing Ears from Act 5; each act's Hatter sews only its own
-  act's hats (#66), and Act 1's sews the Camp Fire Hat from Emberfall drops for characters who have beaten the Valkyrie
-  Queen (#164). The Romantic Leaf and Flower sit in the lower slot and the Wing Ears in the middle, so any of them can
-  be worn with an upper hat. The Baseball Cap, for example, takes 30 Animal Skin, 50 Fluff, 20 Cobweb and 20,000 zeny,
-  and gives DEX +1, LUK +1, 5% less damage from ranged attacks and spells, and a 2% chance on each weapon attack of a
-  "Home run!": Critical +30 for 5 seconds. Tracking a hat puts its recipe in the quest log, and @hats lists the tracked
+  act's hats (#66), and for characters who have beaten the Valkyrie Queen, Act 1's sews the Camp Fire Hat from
+  Emberfall drops (#164) and Act 2's the Desert Prince from the Glassfall's (#191). The Romantic Leaf and Flower sit
+  in the lower slot and the Wing Ears in the middle, so any of them can be worn with an upper hat. The Baseball Cap,
+  for example, takes 30 Animal Skin, 50 Fluff, 20 Cobweb and 20,000 zeny, and gives DEX +1, LUK +1, 5% less damage
+  from ranged attacks and spells, and a 2% chance on each weapon attack of a "Home run!": Critical +30 for 5 seconds.
+  Tracking a hat puts its recipe in the quest log, and @hats lists the tracked
   hats' materials against what the player has, since the quest log can't count items. The Hatter also turns any of these
   hats into its costume, which shows over the wearer's real headgear but has none of the hat's bonuses; it takes only a
   plain hat (no refine, cards or crafted bonuses), so nothing put into one is lost. An account with all five of a

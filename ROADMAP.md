@@ -20,7 +20,7 @@ item on the board.
   Emberfall. First the Glassfall (levels 112 to 125): Glassrain Flats and the Glasstorm Wastes, glassed copies of
   Sunscorch Flats and the Windswept Wastes, with new monsters and cards, then their rare monsters, bosses, uniques and
   two side quests, then the Sealed Tomb under the Wastes with the Sealed King, opened by a quest for its seals, and
-  the album sets and two dishes; next the Glassfall's hat.
+  the album sets, two dishes and a hat; next Act 3's second part (levels 125 to 140).
 
 ## Next
 
