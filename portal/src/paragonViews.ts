@@ -2,7 +2,7 @@ import { html, raw } from "hono/html";
 import { jobName } from "./jobs.ts";
 import { nodeIcon } from "./icons.ts";
 import {
-  FREE_RESETS, nodeText, paragonLevel, paragonNeed, paragonTotal, resetCost, type ParagonData,
+  FREE_RESETS, nextLevelAt, nodeText, resetCost, type ParagonData,
 } from "./paragon.ts";
 import type { OwnParagonCharacter, WebRequest } from "./store.ts";
 import { classIcon, count, FLOURISH, powerText, REACHING_PARAGON, time } from "./views.ts";
@@ -349,18 +349,15 @@ function queuePanel(c: OwnParagonCharacter, data: ParagonData, waiting: WebReque
 }
 
 /**
- * A character's card: its XP, points and board, its reset, and its latest requests. `waiting` says the game still
+ * A character's card: its level, points and board, its reset, and its latest requests. `waiting` says the game still
  * has to apply or save one of them, and the page's script fetches the card again until it hasn't.
  */
 export function paragonCard(c: OwnParagonCharacter, data: ParagonData, requests: WebRequest[], marks: number,
   nowSeconds: number, waiting: boolean) {
-  const level = paragonLevel(data, c.level, c.xp);
+  const level = c.level;
   const { ranks, queued } = plannedBoard(c, data, level, requests);
   const spent = ranks.reduce((sum, points) => sum + points, 0);
   const free = Math.max(0, level - spent);
-  const into = c.xp - paragonTotal(data, level);
-  const need = paragonNeed(data, level + 1);
-  const percent = Math.floor(into * 100 / need);
   const perPath = data.nodes.length / data.paths.length;
   const cost = data.fees ? resetCost(c, nowSeconds) : 0;
   const pending = c.online ? [] : requests.filter((r) => r.state === "pending");
@@ -371,16 +368,9 @@ export function paragonCard(c: OwnParagonCharacter, data: ParagonData, requests:
       <h2>${classIcon(c.classId)}${c.name}</h2>
       <span class="facts">${jobName(c.classId)}, Paragon level ${level} of ${data.cap}${powerText(c.power)}${
         c.online ? html`, online <span class="online-dot" aria-hidden="true"></span>` : ""}</span>
-      ${c.rested > 0 ? html`<span class="pill">Rested XP: ${count(c.rested)}</span>` : ""}
     </div>
-    ${level < data.cap
-      ? html`<div class="bar" role="img" aria-label="${percent}% of the way to level ${level + 1}">
-          <span style="width: ${Math.min(100, percent)}%"></span></div>
-        <p class="muted" style="margin: 0;">Paragon XP toward level ${level + 1}: ${count(into)} of ${count(need)}
-          (${percent}%).${c.rested > 0
-            ? ` Rested: the next ${count(c.rested)} Paragon XP from kills counts double.` : ""}</p>`
-      : html`<p class="muted">At the level cap. Paragon XP keeps banking for when the cap rises: ${count(into)} so
-          far.</p>`}
+    <p class="muted" style="margin: 0;">${level < data.cap
+      ? `The next Paragon level comes at base level ${nextLevelAt(data, level)}.` : "At the highest Paragon level."}</p>
     <div class="points-row">
       <p><strong class="free">${free}</strong> <span class="free-word">${free === 1 ? "point" : "points"}</span> to
         spend, <span class="spent">${spent}</span> of ${level} spent.</p>
@@ -427,7 +417,8 @@ export const PARAGON_HEAD = html`<div class="page-head paragon">
   <img class="art-right" src="/static/paragon/head-right.jpg" alt="">
   <div class="inner"><div class="head-text">
     <h1>Paragon Board</h1>${FLOURISH}
-    <p>Keep growing at your class's level cap. Earn Paragon XP, unlock gradual bonuses and strengthen all of your characters.</p>
+    <p>Keep growing past base level 99. Earn Paragon levels, unlock gradual bonuses and strengthen all of your
+      characters.</p>
   </div></div>
 </div>`;
 
@@ -449,9 +440,9 @@ export function paragonPage(characters: OwnParagonCharacter[], data: ParagonData
       <section class="intro" id="how">
         <h2><img src="/static/paragon/emblem.png" alt="" width="51" height="26">Your Paragon</h2>
         <img class="chibis" src="/static/paragon/chibis.jpg" alt="">
-        <p>${REACHING_PARAGON} From then on base EXP banks as Paragon XP, and each Paragon level gives a point to spend
-          on the Paragon board's five paths. Spend points here or with @paragon in the game. Rested XP on this page is
-          from each character's last login.</p>
+        <p>${REACHING_PARAGON} It gains a Paragon level for every ${data.every} base levels past ${data.from}, and
+          each Paragon level gives a point to spend on the board's five paths. Spend points here or with @paragon in
+          the game.</p>
         <img class="crystal" src="/static/paragon/crystal.jpg" alt="">
       </section>
       ${error ? html`<p class="error">${error}</p>` : ""}

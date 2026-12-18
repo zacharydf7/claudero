@@ -160,11 +160,11 @@ export class MemoryStore implements Store {
   }
 
   private byParagon() {
-    return [...this.paragon].sort((a, b) => b.xp - a.xp || a.name.localeCompare(b.name));
+    return [...this.paragon].sort((a, b) => b.level - a.level || a.name.localeCompare(b.name));
   }
 
-  async paragonLadder(limit: number, minXp: number) {
-    return this.byParagon().filter((c) => c.xp >= minXp).slice(0, limit)
+  async paragonLadder(limit: number) {
+    return this.byParagon().filter((c) => c.level >= 1).slice(0, limit)
       .map(({ accountId: _, ...character }) => ({ ...character, ranks: [] }));
   }
 

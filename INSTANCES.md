@@ -65,7 +65,7 @@ The two halves split the work rather than compete:
 | Entry | A Waystone, at the Star Atlas | An NPC near the act's camp, free |
 
 They feed each other: Empowered Ventures use Waystone tiers and modifiers, a Venture's chest can drop Waystones,
-and both pay Paragon XP and fill the Ledger when it exists. A player who wants a session with a shape picks a
+and both pay EXP and fill the Ledger when it exists. A player who wants a session with a shape picks a
 Venture. One who wants to grind a tier or a map picks a Waystone.
 
 ## 4. Official instances: what to borrow (questions 1 and 3)
@@ -316,9 +316,9 @@ the most replayable Venture, so it belongs at 99, where people replay.
   obtainable elsewhere, as the brief asks.
 - **The Codex** (ENDGAME, phase 3) can track a Venture's unique like any other, when it exists.
 
-**Paragon and account power (question 12).** Empowered clears pay Paragon XP like a Waystone of the same tier. Their
+**Paragon and account power (question 12).** Empowered clears pay EXP like a Waystone of the same tier. Their
 first clears per band count toward Honors when Honors exist, and their mastery stars count toward the Atlas tree.
-Normal clears at 99 pay a little Paragon XP, like any act map.
+Normal clears at 99 pay a little EXP, like any act map.
 
 **Builds (question 16).** ENDGAME's immunity rule holds: no required monster is immune to an element. Each
 Venture mixes objectives so no single build is shut out, and the Adventure Board says what each one favors (crowds,
@@ -436,7 +436,7 @@ Both Ventures have their Empowered versions, in the Nightmare band only for now,
 character who could open Waystones at the Star Atlas picks "Go in Empowered" at the entrance and a tier up to one past
 the account's best Waystone clear, as the Atlas sells them. The run's monsters are raised to the tier as a Waystone's
 are (F_WayScale), kills top up the party's experience the same way, and the chest is Act 5's with a Waystone's extras
-(finds, a Waystone back most of the time, Fortune charges, Paragon XP), but a clear doesn't raise the account's best
+(finds, a Waystone back most of the time, Fortune charges, EXP), but a clear doesn't raise the account's best
 Waystone tier, and the Venture's own uniques drop at their usual rate. In the Mines the chest's experience and zeny come
 a fifth for each level reached, and leaving early gives no Waystone back. A full Empowered clear earns the fourth star
 and keeps the account's best tier, the account's first one gives another of the Venture's uniques, and Empowered runs
@@ -448,7 +448,7 @@ attacks and a cave-in on kills). An act Venture's entrance NPC also takes a Ways
 the run takes its tier, modifiers and corruption, and pays for them as a Waystone run does (catalysts stay at the Star
 Atlas). Still to come: the Hell and Inferno bands, with the chase uniques at their best rate there.
 
-**Done when** a new character meets the Feast in Act 1, a 99 can run both Empowered for Paragon XP and stars, and
+**Done when** a new character meets the Feast in Act 1, a 99 can run both Empowered for EXP and stars, and
 adding the next Venture is mostly data.
 
 ### Phase B: the endgame's first Ventures
@@ -458,7 +458,7 @@ adding the next Venture is mostly data.
   two or three rooms by what they give (a Favor, an elite with a better Favor, treasure, a shop, a rest or a cursed
   bargain). After a fight each player picks one of three Favors for the run only, in families (fire, crits, summons,
   kill chains, defense). A Resolve meter that drains on hits replaces lives; each finished floor banks part of the
-  reward, and a death keeps what was banked. Solo or duo, scaled to the party. Rewards: Paragon XP, Labyrinth-only
+  reward, and a death keeps what was banked. Solo or duo, scaled to the party. Rewards: EXP, Labyrinth-only
   uniques from the last boss, and a run currency that unlocks new Favors and bargains into the pool for the account.
   The Proving Hall (ENDGAME, section 11) reuses its Favors later. The owners' Favor and bargain ideas go in a list
   like AFFIXES.md as they come in.
@@ -474,7 +474,7 @@ adding the next Venture is mostly data.
   - **Resolve.** Each player starts with 100. Losing HP drains it: a tenth of Max HP lost costs 5 Resolve, and healing
     doesn't give it back. At 0 the player falls out of the run, like a death. The run goes on while anyone is in.
   - **The bank.** Each floor's boss opens the floor's chest, and each player still in opens it for their share:
-    Paragon XP like a Waystone of the tier, Threads and gear. The stairs warn whoever picks the doors while anyone
+    EXP like a Waystone of the tier, Threads and gear. The stairs warn whoever picks the doors while anyone
     hasn't opened it. Falling out keeps what the chests paid.
   - **The Memory Eater** is the third floor's boss, the Labyrinth's own, so its drops stay in the Labyrinth: the Coat
     of Many Doors (Resolve drains a quarter slower in the Labyrinth), Wayfinder's Boots (a quarter more Threads from

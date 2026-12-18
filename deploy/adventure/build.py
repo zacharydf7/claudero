@@ -31,7 +31,7 @@ ENTRANCES = {
         'Crowds, then one boss'),
     2: ('Prospector Wyn', 'About 15 to 25 minutes',
         'Tempering Stones, shards or gear bases, by the vein you mine', 'Holding a spot against crowds'),
-    3: ('Labyrinth Warden', 'About 20 to 30 minutes', 'Paragon XP, Threads and gear, with Favors for the run',
+    3: ('Labyrinth Warden', 'About 20 to 30 minutes', 'EXP, Threads and gear, with Favors for the run',
         'A bit of everything, room by room'),
     4: ('Hoard Seeker', 'About 15 to 30 minutes',
         'Treasure: zeny, Gold Keys, Old Violet Boxes, and Radiant and Socket Shards', 'Moving fast, then one boss'),

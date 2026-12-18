@@ -16,9 +16,8 @@
 //=   healing doesn't give it back. At 0, or on death, they fall out of the run (F_LabFall), keeping what the floors'
 //=   bosses paid them. The run goes on while anyone is still in, and if the party's leader is out, anyone left picks
 //=   the doors (F_LabMayChoose).
-//= - Each floor's boss opens the floor's chest: EXP like a Waystone of the tier, which a Paragon character gets as
-//=   Paragon XP, zeny, gear, shards and Threads (#LabThreads, the account's Labyrinth currency). After the third
-//=   floor's chest, the run is won.
+//= - Each floor's boss opens the floor's chest: EXP like a Waystone of the tier, zeny, gear, shards and Threads
+//=   (#LabThreads, the account's Labyrinth currency). After the third floor's chest, the run is won.
 //= - The third floor's boss is the Labyrinth's own, the Memory Eater, which drops its uniques and sometimes leaves its
 //=   chase unique (F_VenChase). Its chest keeps the Venture's records (F_VenRecord): the first clear's gift and unique,
 //=   and the five stars (F_LabStars), which give the title Threadwalker, the Memory Eater's statue in the Guild Hall
@@ -1000,8 +999,6 @@ S_Chest:
 	getitem 60001, 10 * 'WayTier;	// Awakening Shards
 	getitem 60002, 2 * 'Floor;	// Growth Shards
 	callfunc "F_SideGear", 1 + .@last + ('WayTier >= 3);
-	if (callfunc("F_ParagonReady"))
-		callfunc "F_ParagonSettle";
 	mes "Coins, shards, a find and " + .@threads + " Threads for your account (" + #LabThreads + " now). Spend them "
 		+ "in a Shop, or with the Warden.";
 	if (!.@last)

@@ -570,9 +570,6 @@ function	script	F_WayChest	{
 	}
 	if (getarg(0))
 		callfunc "F_FortuneCache", getarg(0);
-	// The chest's EXP is banked as Paragon XP: settle it now rather than at the next kill.
-	if (callfunc("F_ParagonReady"))
-		callfunc "F_ParagonSettle";
 	return;
 }
 

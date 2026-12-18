@@ -1,6 +1,7 @@
 {
  "cap": 50,
- "base": 11440000,
+ "from": 99,
+ "every": 2,
  "fees": 0,
  "paths": [
   "Might",

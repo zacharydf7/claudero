@@ -298,7 +298,8 @@ test("armoryGuide_ShouldMatchTheGamesArmory_WhenGivenItsRanksAndStock", () => {
 test("paragonGuide_ShouldMatchTheGamesBoard_WhenGivenItsParagonData", () => {
   const data = loadParagon();
   const text = readFileSync(new URL("../src/guides/paragon.md", import.meta.url), "utf8").replaceAll("\r\n", "\n");
-  assert.match(text, new RegExp(`Levels stop at ${data.cap} `));
+  assert.match(text, new RegExp(`the first at base level ${data.from + data.every}, and the highest,\\s+level ${
+    data.cap}, at base level ${data.from + data.cap * data.every}\\.`));
   assert.equal(/Resets are\s+free for now/.test(text), data.fees === 0);
   data.paths.forEach((path, p) => {
     const bullet = text.split(`**${path}:**`)[1].split(/\n(?:- |\n)/)[0];

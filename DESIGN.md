@@ -1350,11 +1350,10 @@ in depth; a few starting points:
   a small bonus from a 10-level cycle (EXP, a stat point, Max HP or SP, Item Find, damage against bosses, movement speed
   or regen, healing received), with a milestone every tenth level; levels past 100 add EXP and Item Find, up to +5%
   each. The Legacy Keeper in each camp and @legacy show it.
-- Paragon (npc/custom/paragon.txt, ENDGAME.md section 4): past base level 99 on a transcendent second class (99 at the
-  highest job level for classes that can't be reborn), base EXP fills Paragon levels instead, up to 50 for now. Each
-  level is a point on a board of five paths (Might, Sorcery, Precision, Bulwark and Flow), five nodes each, where
-  every point adds a fixed step, spent with @paragon. Time offline banks rested XP that doubles Paragon XP from
-  kills, a character below half the account's best Paragon level gets 50% more, and each level pays 1,000 Legacy XP.
+- Paragon (npc/custom/paragon.txt, ENDGAME.md section 4): from base level 99 on a third or fourth class, or a
+  Kagerou, Oboro, Rebellion or Summoner, every two base levels past 99 give a Paragon level, up to 50 at base 199
+  (#171). Each level is a point on a board of five paths (Might, Sorcery, Precision, Bulwark and Flow), five nodes
+  each, where every point adds a fixed step, spent with @paragon. Each level pays 1,000 Legacy XP.
   Resetting the points is free five times, then costs Marks.
 - The portal's Paragon page (#104) shows each character's board as a tree and spends and resets points too. The
   portal can't change a character the map server holds, so it adds a row to web_request, and

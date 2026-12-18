@@ -5,24 +5,13 @@ reset your points.
 
 ## Reaching Paragon
 
-A character reaches Paragon at base level 99 on a transcendent second class. Gunslingers, Ninjas, Super Novices, Star
-Gladiators and Soul Linkers can't be reborn, so for them it starts at base level 99 and the highest job level.
-
-While the character is at its class's highest base level, every point of base EXP it earns goes into Paragon XP. A third
-or fourth class has a higher limit, so changing to one pauses Paragon XP until the character reaches it; the board keeps
-working meanwhile. The first Paragon level takes 1,258,400 XP, and each level after that takes 114,400 more than the last.
-Levels stop at 50 for now, but the XP keeps adding up and will count toward new levels when the limit rises.
+A character reaches Paragon at base level 99 on a third or fourth class, or on a Kagerou, Oboro, Rebellion or Summoner.
+From then on it gains a Paragon level for every two base levels past 99: the first at base level 101, and the highest,
+level 50, at base level 199. Paragon levels earned from EXP before December 18, 2026 stay, and count once the character
+is at Paragon.
 
 Each Paragon level gives one point to spend on the board and adds 1,000 Legacy XP to your account. Once you're signed
 in, the [Ranking](/records) page lists the highest Paragon levels on the server.
-
-## Catching up
-
-Two bonuses add to the Paragon XP you earn from kills:
-
-- **Rested:** time spent offline builds up rested XP, one level's worth for every 8 hours, up to three levels' worth.
-  Until it's used up, the Paragon XP you earn from kills counts double.
-- **Paragon wake:** a character below half your account's highest Paragon level earns 50% more.
 
 ## The board
 
@@ -39,7 +28,8 @@ The board's bonuses add to your power like gear does.
 
 ## Spending and resetting
 
-Type `@paragon` in the game to see your level, your XP and any bonuses, and to spend points path by path. Or sign in
+Type `@paragon` in the game to see your level, the base level that brings the next one, and any bonuses, and to spend
+points path by path. Or sign in
 to the site and use the [Paragon](/paragon) page, which shows the whole board for each of your Paragon characters. A
 change made on the site applies within a few seconds if the character is online, or when it next logs in.
 

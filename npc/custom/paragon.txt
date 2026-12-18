@@ -1,16 +1,9 @@
 //===== Paragon ==============================================
-//= Power after base level 99 (ENDGAME.md, section 4): Paragon levels, each worth one point on a board of five paths.
-//= A character reaches Paragon at base level 99 on a transcendent second class, or at base 99 and the highest job
-//= level on a class that can't be reborn (F_ParagonReady, as pc_is_paragon in src/map/pc.cpp decides). From then on
-//= the engine banks every point of base EXP in the character variable ParagonXP, and the levels come from it:
-//= level n costs (10 + n)% of $@ParagonBase. A class past those keeps the board, but banks XP only at its own highest
-//= base level. Levels stop at $@ParagonCap for now, while the XP keeps banking for when the cap rises.
-//=
-//= On top of the engine's XP, the kill hook (F_ParagonKill) settles what each character on the killer's party gained
-//= since the last kill and adds:
-//= - Rested XP: time offline banks one level's worth for every 8 hours, up to three levels' worth (ParagonRested),
-//=   and doubles Paragon XP until it's used up.
-//= - Paragon wake: a character below half the account's highest Paragon level (#ParagonBest) gets 50% more.
+//= Power past base level 99 (ENDGAME.md, section 4): Paragon levels, each worth one point on a board of five paths.
+//= A character reaches Paragon at base level 99 on a class that levels past 99 (F_ParagonReady): a third or fourth
+//= class, or a Kagerou, Oboro, Rebellion or Summoner. It gains a Paragon level for every $@ParagonEvery base levels
+//= past $@ParagonFrom, up to $@ParagonCap (F_ParagonSettle, at login, base level up and job change). Levels earned
+//= under the old rule, from banked EXP, stay. ParagonOn marks a character at Paragon for the portal.
 //= Each Paragon level also pays $@ParagonLegacy Legacy XP to the account (legacy.txt).
 //=
 //= The board: five paths of five nodes. Each point in a node adds its step ($@ParagonStep), up to $@ParagonMax points,
@@ -29,14 +22,13 @@
 
 OnInit:
 	bindatcmd "paragon", strnpcinfo(3) + "::OnCommand";
-	bindatcmd "setparagon", strnpcinfo(3) + "::OnSetParagon";
 	$@ParagonCap = 50;
+	// A Paragon level for every two base levels past 99 (#171), so the cap comes at base level 199.
+	$@ParagonFrom = 99;
+	$@ParagonEvery = 2;
 	// 0 makes every reset free while the owners test the board, and those resets don't count toward the five free
 	// ones; 1 charges Marks after a character's fifth reset.
 	$@ParagonFees = 0;
-	// What a Paragon level's cost is a share of (F_ParagonNeed). It's a thirtieth of pre-renewal's 98-to-99 EXP, as
-	// renewal's monsters give a thirtieth of the EXP at these levels.
-	$@ParagonBase = 11440000;
 	$@ParagonLegacy = 1000;
 	setarray $@ParagonPath$, "Might", "Sorcery", "Precision", "Bulwark", "Flow";
 	// Five nodes per path, in path order. %d is the node's bonus for the points spent on it.
@@ -66,58 +58,17 @@ OnCommand:
 	callfunc "F_Paragon";
 	end;
 
-// @setparagon <level>: sets the character's Paragon XP to the start of a level, for testing; for GMs and for test
-// accounts in QA mode (commands.txt).
-OnSetParagon:
-	if (getgroupid() < 99 && !QAMode) {
-		dispbottom "@setparagon is only available in QA mode.";
-		end;
-	}
-	.@lv = atoi(.@atcmd_parameters$[0]);
-	if (.@atcmd_numparameters != 1 || .@lv < 0 || .@lv > $@ParagonCap) {
-		dispbottom "Usage: @setparagon <level, 0 to " + $@ParagonCap + ">";
-		end;
-	}
-	ParagonXP = callfunc("F_ParagonTotal", .@lv);
-	ParagonSeen = ParagonXP;
-	ParagonLv = .@lv;
-	if (.@lv > #ParagonBest)
-		#ParagonBest = .@lv;
-	dispbottom "Paragon level set to " + .@lv + ".";
-	end;
-
 OnPCLoginEvent:
-	ParagonGone = 0;
-	// XP banked before the board existed gets no bonuses; after that, ParagonSeen carries over between sessions.
-	if (!ParagonSeen)
-		ParagonSeen = ParagonXP;
-	if (!callfunc("F_ParagonReady")) {
-		ParagonOut = 0;
-		end;
-	}
-	if (ParagonOut) {
-		.@need = callfunc("F_ParagonNeed", ParagonLv + 1);
-		.@away = gettimetick(2) - ParagonOut;
-		.@rested = min(ParagonRested + .@need * .@away / (8 * 3600), 3 * .@need);
-		if (.@rested > ParagonRested) {
-			ParagonRested = .@rested;
-			dispbottom "Rested: your next " + callfunc("F_InsertComma", ParagonRested)
-				+ " Paragon XP from kills counts double.";
-		}
-	}
-	ParagonOut = gettimetick(2);
+OnPCBaseLvUpEvent:
+OnPCJobChangeEvent:
+	if (callfunc("F_ParagonReady"))
+		callfunc "F_ParagonSettle";
 	end;
 
-// A shop left open with @autotrade logs the character out twice, at @autotrade and when the shop closes, so the first
-// logout's time stands until the next login.
-OnPCLogoutEvent:
-	if (callfunc("F_ParagonReady") && !ParagonGone) {
-		ParagonOut = gettimetick(2);
-		ParagonGone = 1;
-	}
-	end;
-
+// A character that earned points under the old rule but isn't at Paragon now keeps them for when it is.
 OnPCStatCalcEvent:
+	if (!callfunc("F_ParagonReady"))
+		end;
 	for (.@i = 0; .@i < 25; .@i++) {
 		if (!ParagonRank[.@i])
 			continue;
@@ -153,37 +104,16 @@ OnPCStatCalcEvent:
 	end;
 }
 
-// F_ParagonReady: whether the attached character has reached Paragon. It stays true for a class past that, whose XP
-// waits for its own highest base level (pc_is_paragon in src/map/pc.cpp).
+// F_ParagonReady: whether the attached character has reached Paragon: base level 99 on a class that levels past 99.
+// A Kagerou's, Oboro's, Rebellion's, Summoner's or Spirit Handler's ID has neither the third nor the fourth class bit.
 function	script	F_ParagonReady	{
 	if (BaseLevel < 99)
 		return false;
-	switch (eaclass() & EAJ_UPPERMASK) {
-	case EAJ_GUNSLINGER:
-	case EAJ_NINJA:
-		return JobLevel >= 70;
-	case EAJ_SUPER_NOVICE:
-		return JobLevel >= 99 || (eaclass() & EAJL_THIRD);
-	case EAJ_STAR_GLADIATOR:
-	case EAJ_SOUL_LINKER:
-		return JobLevel >= 50 || (eaclass() & EAJL_THIRD);
-	case EAJ_REBELLION:
-	case EAJ_KAGEROUOBORO:
-		return true;	// the job change took the highest job level
-	}
-	// A fourth class's ID leaves out the transcendent bit.
-	return (eaclass() & EAJL_FOURTH) || ((eaclass() & EAJL_UPPER) && (eaclass() & EAJL_2));
-}
-
-// F_ParagonNeed <level>: the Paragon XP from the level before to <level>.
-function	script	F_ParagonNeed	{
-	return $@ParagonBase * (10 + getarg(0)) / 100;
-}
-
-// F_ParagonTotal <level>: the Paragon XP from the start to <level>.
-function	script	F_ParagonTotal	{
-	.@n = getarg(0);
-	return $@ParagonBase * (10 * .@n + .@n * (.@n + 1) / 2) / 100;
+	if (eaclass() & (EAJL_THIRD | EAJL_FOURTH))
+		return true;
+	.@class = eaclass() & EAJ_UPPERMASK;
+	return .@class == EAJ_KAGEROUOBORO || .@class == EAJ_REBELLION || .@class == EAJ_SUMMONER
+		|| .@class == EAJ_SPIRIT_HANDLER;
 }
 
 // F_ParagonValue <node>, <points>: the node's bonus for <points> spent on it.
@@ -191,36 +121,15 @@ function	script	F_ParagonValue	{
 	return getarg(1) * $@ParagonStep[getarg(0)];
 }
 
-// F_ParagonKill (kill hook): settles each character's Paragon XP, adding the rested and wake bonuses.
-function	script	F_ParagonKill	{
-	.@n = getarg(5);
-	for (.@i = 0; .@i < .@n; .@i++) {
-		attachrid getelementofarray(getarg(4), .@i);
-		callfunc "F_ParagonSettle";
-	}
-	return;
-}
-
-// F_ParagonSettle: adds the bonuses on the attached character's Paragon XP gained since the last settle, then raises
-// its Paragon level.
+// F_ParagonSettle: raises the attached character's Paragon level to what its base level has earned. Callers check
+// F_ParagonReady first.
 function	script	F_ParagonSettle	{
-	.@gain = ParagonXP - ParagonSeen;
-	if (.@gain > 0) {
-		.@rested = min(.@gain, ParagonRested);
-		ParagonRested -= .@rested;
-		.@wake = ParagonLv * 2 < #ParagonBest ? .@gain / 2 : 0;
-		ParagonXP += .@rested + .@wake;
-	}
-	ParagonSeen = ParagonXP;
-	.@lv = ParagonLv;
-	while (.@lv < $@ParagonCap && ParagonXP >= callfunc("F_ParagonTotal", .@lv + 1))
-		.@lv++;
-	if (.@lv == ParagonLv)
+	ParagonOn = 1;
+	.@lv = min($@ParagonCap, (BaseLevel - $@ParagonFrom) / $@ParagonEvery);
+	if (.@lv <= ParagonLv)
 		return;
 	callfunc "F_LegacyAddXP", (.@lv - ParagonLv) * $@ParagonLegacy, "Paragon level " + .@lv;
 	ParagonLv = .@lv;
-	if (.@lv > #ParagonBest)
-		#ParagonBest = .@lv;
 	specialeffect2 EF_ANGEL2;
 	dispbottom "You reached Paragon level " + .@lv + ". Spend your points with @paragon.";
 	if (.@lv % 10 == 0)
@@ -228,13 +137,12 @@ function	script	F_ParagonSettle	{
 	return;
 }
 
-// F_Paragon: @paragon. The character's Paragon level and XP, and the board to spend points on.
+// F_Paragon: @paragon. The character's Paragon level, and the board to spend points on.
 function	script	F_Paragon	{
 	if (!callfunc("F_ParagonReady")) {
 		mes "[Paragon]";
-		mes "Paragon starts at base level 99 on a transcendent second class.";
-		mes "Gunslingers, Ninjas, Super Novices, Star Gladiators and Soul Linkers can't be reborn,";
-		mes "so for them it starts at base level 99 and the highest job level.";
+		mes "Paragon starts at base level 99 on a third or fourth class,";
+		mes "or on a Kagerou, Oboro, Rebellion or Summoner.";
 		close;
 	}
 	callfunc "F_ParagonSettle";
@@ -244,16 +152,8 @@ function	script	F_Paragon	{
 		mes "[Paragon]";
 		mes "Paragon level ^0000FF" + ParagonLv + "^000000 (the highest for now is " + $@ParagonCap + ").";
 		if (ParagonLv < $@ParagonCap)
-			mes "XP: " + callfunc("F_InsertComma", ParagonXP - callfunc("F_ParagonTotal", ParagonLv)) + " of "
-				+ callfunc("F_InsertComma", callfunc("F_ParagonNeed", ParagonLv + 1)) + " toward the next level.";
-		else
-			mes "XP past the highest level, kept for when it rises: "
-				+ callfunc("F_InsertComma", ParagonXP - callfunc("F_ParagonTotal", ParagonLv)) + ".";
-		if (ParagonRested)
-			mes "Rested: the next " + callfunc("F_InsertComma", ParagonRested) + " XP from kills counts double.";
-		if (ParagonLv * 2 < #ParagonBest)
-			mes "Paragon wake: +50% XP until Paragon level " + ((#ParagonBest + 1) / 2)
-				+ ", half your account's highest.";
+			mes "The next Paragon level comes at base level " + ($@ParagonFrom + (ParagonLv + 1) * $@ParagonEvery)
+				+ ".";
 		mes "Points to spend: " + .@free + ".";
 		.@menu$ = "";
 		for (.@p = 0; .@p < 5; .@p++) {

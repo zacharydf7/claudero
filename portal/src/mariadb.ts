@@ -311,39 +311,34 @@ export class MariaDbStore implements Store {
     }));
   }
 
-  // Characters with their Paragon level (0 when the variable is unset), XP, rested XP and power, most Paragon XP
-  // first: the stored level can lag the XP (paragonLevel in paragon.ts) but never runs ahead of it. `where` picks
-  // them, with `values` for its ?s, and `limit` caps how many.
+  // Characters with their Paragon level (0 when the variable is unset) and power, highest Paragon level first, then
+  // highest base level. `where` picks them, with `values` for its ?s, and `limit` caps how many.
   private async paragonRows(where: string, values: unknown[], limit?: number)
     : Promise<(ParagonCharacter & { charId: number; online: boolean })[]> {
     const variable = (alias: string, key: string) =>
       `LEFT JOIN char_reg_num ${alias} ON ${alias}.char_id = c.char_id AND ${alias}.\`key\` = '${key}' `
       + `AND ${alias}.\`index\` = 0 `;
     const [rows] = await this.pool.query<RowDataPacket[]>(
-      "SELECT c.char_id, c.name, c.class, c.online, lv.value AS level, xp.value AS xp, rs.value AS rested, "
-      + "pw.value AS power "
+      "SELECT c.char_id, c.name, c.class, c.online, lv.value AS level, pw.value AS power "
       + "FROM `char` c JOIN login l ON l.account_id = c.account_id "
-      + variable("lv", "ParagonLv") + variable("xp", "ParagonXP") + variable("rs", "ParagonRested")
-      + variable("pw", "Power") + `WHERE ${where} `
-      + "ORDER BY COALESCE(xp.value, 0) DESC, c.name"
+      + variable("lv", "ParagonLv") + variable("po", "ParagonOn") + variable("pw", "Power") + `WHERE ${where} `
+      + "ORDER BY COALESCE(lv.value, 0) DESC, c.base_level DESC, c.name"
       + (limit === undefined ? "" : " LIMIT ?"),
       limit === undefined ? values : [...values, limit]);
     return rows.map((row) => ({
       charId: row.char_id, online: row.online === 1, name: row.name, classId: row.class, level: Number(row.level ?? 0),
-      xp: Number(row.xp ?? 0),
-      rested: Number(row.rested ?? 0), power: row.power === null ? null : Number(row.power), ranks: [],
+      power: row.power === null ? null : Number(row.power), ranks: [],
     }));
   }
 
-  async paragonLadder(limit: number, minXp: number): Promise<ParagonCharacter[]> {
-    const rows = await this.paragonRows("xp.value >= ? AND l.sex <> 'S' AND l.group_id < ?", [minXp, GM_GROUP],
-      limit);
+  async paragonLadder(limit: number): Promise<ParagonCharacter[]> {
+    const rows = await this.paragonRows("lv.value >= 1 AND po.value = 1 AND l.sex <> 'S' AND l.group_id < ?",
+      [GM_GROUP], limit);
     return rows.map(({ charId: _, online: __, ...character }) => character);
   }
 
   async accountParagon(accountId: number): Promise<OwnParagonCharacter[]> {
-    // Paragon XP banks from the moment a character reaches Paragon, so level 0 counts once there's some.
-    const rows = await this.paragonRows("c.account_id = ? AND (lv.value > 0 OR xp.value > 0)", [accountId]);
+    const rows = await this.paragonRows("c.account_id = ? AND po.value = 1", [accountId]);
     if (!rows.length) return [];
     const [variables] = await this.pool.query<RowDataPacket[]>(
       "SELECT char_id, `key`, `index`, value FROM char_reg_num "
@@ -694,7 +689,7 @@ export class MariaDbStore implements Store {
     // Each account goes by its character with the most Paragon levels, then the highest base level.
     const [characters] = await this.pool.query<RowDataPacket[]>(
       "SELECT c.account_id, c.name, c.class FROM `char` c "
-      + "LEFT JOIN char_reg_num p ON p.char_id = c.char_id AND p.`key` = 'ParagonXP' AND p.`index` = 0 "
+      + "LEFT JOIN char_reg_num p ON p.char_id = c.char_id AND p.`key` = 'ParagonLv' AND p.`index` = 0 "
       + "WHERE c.account_id IN (?) ORDER BY COALESCE(p.value, 0) DESC, c.base_level DESC, c.char_id",
       [records.map((record) => record.account_id)]);
     return records.flatMap((record) => {

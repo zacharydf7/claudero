@@ -10,7 +10,7 @@ Every command the server adds for players, in one place. Type them in the chat b
   [Getting started guide](/guide/getting-started) explains how it compares with each area's recommended power.
 - `@playtime`: the active time played on each of your characters and on the whole account. Time doesn't count once
   you've been idle for 5 minutes, or while your shop stays open after you log out.
-- `@paragon`: your Paragon level, XP and bonuses, and the board to spend points on. See the
+- `@paragon`: your Paragon level and bonuses, and the board to spend points on. See the
   [Paragon guide](/guide/paragon).
 - `@legacy`: your Legacy level, its bonuses and milestones, and how to earn Legacy XP. See the
   [Legacy guide](/guide/legacy).

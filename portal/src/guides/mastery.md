@@ -10,9 +10,9 @@ Each of the 18 classes below has three mastery ranks. Bard and Dancer count as t
 - **Rank 1:** reach the class as your second job. Gunslingers, Ninjas and Super Novices, which have no second job,
   reach rank 1 at job level 50 instead.
 - **Rank 2:** reach base level 99 as the class.
-- **Rank 3:** reach base level 99 and job level 70 as its transcendent class. Classes that can't be reborn need base
-  level 99 and a high job level instead: job level 50 for Star Gladiators and Soul Linkers, 70 for Gunslingers and
-  Ninjas, and 99 for Super Novices.
+- **Rank 3:** reach its third class. For a Star Gladiator that's the Star Emperor, for a Soul Linker the Soul
+  Reaper, for a Gunslinger the Rebellion, for a Ninja the Kagerou or Oboro, and for a Super Novice the Expanded Super
+  Novice.
 
 Ranks 1 and 2 each give the class's bonus, so it doubles at rank 2. Rank 3 adds the class's perk. Rank 2 also pays
 5,000 Legacy XP and rank 3 another 3,000 (see the [Legacy guide](/guide/legacy)).

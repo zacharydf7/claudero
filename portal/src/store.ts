@@ -29,10 +29,6 @@ export interface ParagonCharacter {
   name: string;
   classId: number;
   level: number;
-  /** Every point of Paragon XP banked, past the level cap too. */
-  xp: number;
-  /** Rested XP still to double Paragon XP. */
-  rested: number;
   /** As OnlineCharacter's. */
   power: number | null;
   /** Points spent on each board node, by node number. */
@@ -310,9 +306,9 @@ export interface Store {
   getFile(id: number): Promise<{ name: string; contentType: string; data: Uint8Array } | null>;
 
   onlineCharacters(): Promise<OnlineCharacter[]>;
-  /** The players' characters with at least `minXp` Paragon XP, most first, at most `limit`; ranks are left empty. */
-  paragonLadder(limit: number, minXp: number): Promise<ParagonCharacter[]>;
-  /** The account's characters at Paragon (a level or some Paragon XP), most Paragon XP first. */
+  /** The players' characters at Paragon with a Paragon level, highest first, at most `limit`; ranks are left empty. */
+  paragonLadder(limit: number): Promise<ParagonCharacter[]>;
+  /** The account's characters at Paragon (ParagonOn), highest Paragon level first. */
   accountParagon(accountId: number): Promise<OwnParagonCharacter[]>;
   /** The account's Marks (#CASHPOINTS). */
   accountMarks(accountId: number): Promise<number>;

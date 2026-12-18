@@ -8,7 +8,6 @@ import type { HuntPlace } from "./hunt.ts";
 import { isImage, MAX_FILE_MB, MAX_FILES, type Attachment } from "./files.ts";
 import { isClosed, STATUSES, statusLabel, type Issue, type Kind, type Status } from "./issues.ts";
 import { jobName } from "./jobs.ts";
-import { paragonLevel, type ParagonData } from "./paragon.ts";
 import type { ServerState } from "./probe.ts";
 import type { EventState } from "./events.ts";
 import { riftDate } from "./rifts.ts";
@@ -1032,8 +1031,8 @@ export function adventuresPage(data: AdventureData, records: VentureRecord[] | n
       database.monster.get(venture.boss)?.picture))}`;
 }
 
-export const REACHING_PARAGON = "A character reaches Paragon at base level 99 on a transcendent second class, or at " +
-  "base level 99 and the top job level on a class that can't be reborn.";
+export const REACHING_PARAGON = "A character reaches Paragon at base level 99 on a third or fourth class, or on a " +
+  "Kagerou, Oboro, Rebellion or Summoner.";
 
 export function count(n: number) {
   return n.toLocaleString("en-US");
@@ -1043,22 +1042,21 @@ export function powerText(power: number | null) {
   return power === null ? "" : `, power ${power}`;
 }
 
-export function recordsPage(ladder: ParagonCharacter[], waystones: WaystoneRecord[], data: ParagonData) {
+export function recordsPage(ladder: ParagonCharacter[], waystones: WaystoneRecord[]) {
   return html`<div class="card">
     <p class="muted" style="margin: 0;">Waystone records belong to the whole account, so each account is listed under
       its character with the most Paragon levels.</p>
   </div>
-  <div class="card"><h2>Paragon</h2>${paragonLadderList(ladder, data)}</div>
+  <div class="card"><h2>Paragon</h2>${paragonLadderList(ladder)}</div>
   <div class="card"><h2>Waystones</h2>${waystoneList(waystones)}</div>`;
 }
 
 /** The Paragon ladder, top first, or a line saying no one is on it yet. */
-export function paragonLadderList(ladder: ParagonCharacter[], data: ParagonData) {
+export function paragonLadderList(ladder: ParagonCharacter[]) {
   return ladder.length
     ? html`<ul class="issues">${ladder.map((c, i) => html`<li class="row">
         <span>${i + 1}. ${classIcon(c.classId)}<strong>${c.name}</strong></span>
-        <span class="muted">${jobName(c.classId)}, Paragon level ${paragonLevel(data, c.level, c.xp)}${
-          powerText(c.power)}</span>
+        <span class="muted">${jobName(c.classId)}, Paragon level ${c.level}${powerText(c.power)}</span>
       </li>`)}</ul>`
     : html`<p class="muted">No one has a Paragon level yet. ${REACHING_PARAGON}</p>`;
 }

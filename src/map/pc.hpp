@@ -72,8 +72,6 @@ class MapGuild;
 #define HALL_ELITE_VAR "@HallElite"
 // The Unix time a character's Elite Lure (#162, item 60009) runs out
 #define ELITE_LURE_VAR "EliteLure"
-// The base EXP a character has earned at Paragon, banked for the endgame's Paragon levels (ENDGAME.md, section 4)
-#define PARAGON_XP_VAR "ParagonXP"
 
 //Total number of classes (for data storage)
 #define CLASS_COUNT (JOB_MAX - JOB_NOVICE_HIGH + JOB_MAX_BASIC)

@@ -75,14 +75,14 @@ A session at 99 looks like this:
    boss, the next Waystone tier, the next guardian or a World Root depth.
 2. **Pick the activity that serves it.** Every target names one or two places where it's most likely, such as a
    map's Waystone, a Sanctum sigil, a monster family steered with a catalyst, or a depth milestone.
-3. **Run it.** Every run pays four things at once: Paragon XP, Ledger points, materials and drops (gear, cards,
+3. **Run it.** Every run pays four things at once: EXP, Ledger points, materials and drops (gear, cards,
    Waystones and sigil fragments). A run that misses the target has still moved the player forward.
 4. **Spend.** At the Artisan, the Codex, the Paragon board and the Atlas tree, the run's materials and points turn
    into lasting progress.
 5. **Notice something new.** A rare encounter, an Omen this week, an Ancient unique, a Gilded Poring with a vault, a
    new honor within reach. These give tomorrow's goal.
 
-Every reward feeds at least two loops: a Waystone run gives Paragon XP (character), Ledger points (week), Map Star
+Every reward feeds at least two loops: a Waystone run gives EXP (character), Ledger points (week), Map Star
 progress (account), materials (Artisan) and more Waystones (the device itself).
 
 ## 4. Character power after 99
@@ -102,29 +102,17 @@ Paragon keeps 99 as the end of the familiar game and starts a separate track on 
 
 ### Who it's for
 
-A character gets Paragon at base level 99 on a transcendent second class. Gunslinger, Ninja, Super Novice (Super
-Babies included), Star Gladiator and Soul Linker can't be reborn, so for them base 99 at the highest job level
-counts, as it already does for class mastery's rank 3. Without that, five classes would have no endgame.
+Since renewal (#171), a character gets Paragon at base level 99 on a class that levels past 99: a third or fourth
+class, or a Kagerou, Oboro, Rebellion or Summoner (F_ParagonReady in npc/custom/paragon.txt). Class mastery's rank 3
+and Honors use the same rule. Before renewal it was base 99 on a transcendent second class, or base 99 at the highest
+job level for the five classes that can't be reborn.
 
-### Paragon XP
+### Paragon levels
 
-- **From EXP.** At base 99 the engine discards base EXP. A small change in pc_gainexp sends it to a character
-  variable instead, so every kill keeps paying. The map's EXP rates, the Legacy party bonus and EXP bonuses all apply
-  to it. This part is built (phase 0): at Paragon, pc_gainexp banks all base EXP in ParagonXP (src/map/pc.cpp,
-  pc_is_paragon), so characters that reach Paragon before the board exists keep what they earn.
-- **From completions.** Waystone, Sanctum, World Root and Proving Hall completions add flat Paragon XP scaled by
-  tier, so running content beats just standing on a field.
-- **Rested Paragon XP.** Time offline banks one Paragon level's worth for each 8 hours, up to three levels. Banked XP
-  doubles kill Paragon XP until it's used up. This is the brief's catch-up for weekend players, and it costs nothing
-  to anyone who plays daily.
-- **Alt catch-up (Paragon wake).** A character below half the account's highest Paragon level earns 50% more. Alts
-  reach the middle of the board quickly, but no character gets points it didn't earn.
-- **Pace.** Measured in hours of normal endgame play rather than raw EXP: about 30 hours to level 50, about 180 to
-  150 and about 380 to 200. Each level costs a fixed fraction of the transcendent 98-to-99 requirement, rising with
-  the level. The exact curve is tuned against real clear times. Built (phase 1): level n costs (10 + n)% of the
-  98-to-99 requirement, so 50 levels cost about 17.8 of them, about 30 hours at roughly 400 Act 5 kills an hour.
-  Rested XP and Paragon wake are added in the kill hook from the Paragon XP gained since the last kill
-  (npc/custom/paragon.txt), which keeps the engine change to phase 0's one hook.
+Since #171, Paragon levels come from base levels: one for every two past 99, so the cap of 50 comes at base level 199.
+The game raises the level at login, base level up and job change (F_ParagonSettle). Before renewal they came from
+Paragon XP, which the engine banked from base EXP at the level cap, with rested XP and an alt catch-up on top; that
+was retired with #171. Levels already earned that way stay, and count once the character is at Paragon.
 
 ### The board
 
@@ -167,7 +155,7 @@ over good play. A finite track doesn't.
 ### Account link
 
 Paragon stays per character, so each new character has its own climb. It connects to the account in three ways:
-each Paragon level pays Legacy XP, Paragon wake speeds up alts, and some Honors (section 5) need several characters
+each Paragon level pays Legacy XP, and some Honors (section 5) need several characters
 at a Paragon level.
 
 ### Power budget
@@ -268,7 +256,7 @@ Honors will need tuning for as long as the endgame grows, so changing one should
 
 ### Why this doesn't let a new 99 skip the endgame
 
-A new 99 on a seasoned account gets its five best Honors at once, plus Paragon wake, but no Paragon points and none
+A new 99 on a seasoned account gets its five best Honors at once, but no Paragon points and none
 of its own gear. By the budgets above, that's about a third of a veteran's power from outside gear. It's enough to
 start at a higher Waystone tier than the account's first 99 did, and nowhere near enough to skip gear.
 
@@ -536,11 +524,10 @@ The rule: bonuses add to play, never demand it, and are never lost to one missed
   charges for harder runs. This covers daily first-clear bonuses, letting players choose which activities get them,
   and banking them, in one system, without a checklist. The act instances keep their own three daily bonus rolls as
   they are: they serve leveling characters.
-- **Rested Paragon XP,** as in section 4.
 - **The Ledger.** One weekly track of 1,000 points with five milestones (150, 300, 500, 750 and 1,000).
   - **Points** come from any endgame activity: Waystones by tier, Sanctum kills, depth floors, Proving Hall cycles,
     natural MVPs, elites, the Hot Zone. A player fills it by doing what they like.
-  - **Rewards:** targeted caches, Sigil Fragments, Waystones, Vault Waystones at the top, a Paragon XP tome, and a
+  - **Rewards:** targeted caches, Sigil Fragments, Waystones, Vault Waystones at the top, an EXP tome, and a
     cosmetic every fourth full week.
   - **Size:** about four hours of play fills it.
   - **Catch-up:** half of a week's unfilled points carry into the next week, for one week only.
@@ -548,7 +535,7 @@ The rule: bonuses add to play, never demand it, and are never lost to one missed
     objectives.
 - **Omens.** Each Monday (the rifts already turn over then), the week gets three Omens: a featured Waystone modifier
   that adds 50% to rewards when a run has it, a featured MVP whose fragments drop twice as often, and a featured
-  monster race that gives 25% more Paragon XP. An Omen is a reason to try something different, not a requirement.
+  monster race that gives 25% more EXP. An Omen is a reason to try something different, not a requirement.
 - **The Hot Zone,** daily, as in section 6.
 - **Built (phase 1): Fortune for Waystones.** npc/custom/fortune.txt. Charges are counted per UTC day, and each
   player's share of a Waystone chest uses one. The cache offers weapon, armor, accessory, charm, a card of the run's
@@ -593,12 +580,12 @@ Every activity has a reward identity. No important reward comes only from one pl
 | Activity | Known for | Also gives |
 |---|---|---|
 | World and rift farming, the Hot Zone | General gear, cards, act materials, EXP | Waystones from elites and MVPs |
-| Waystones | High-tier random gear, a map's own uniques, steered cards | Fragments, Paragon XP, more Waystones |
+| Waystones | High-tier random gear, a map's own uniques, steered cards | Fragments, EXP, more Waystones |
 | Sanctum | A chosen MVP's card and uniques | Ancient uniques, Uber trophies |
 | Uber pairs and pinnacles | Chase uniques, mythics, legendary charms | Honors, cosmetics |
 | World Root | Codex awakening materials, Radiant Shards, depth Honors | Gear that grows with depth |
-| Proving Hall | Runes, class keystone respecs, weekly-ruleset cosmetics | Paragon XP, caches |
-| Fortune and the Ledger | Targeted caches, fragments, Vault Waystones | Paragon XP |
+| Proving Hall | Runes, class keystone respecs, weekly-ruleset cosmetics | EXP, caches |
+| Fortune and the Ledger | Targeted caches, fragments, Vault Waystones | EXP |
 | Paragon | Character power, then caches and titles | Legacy XP |
 
 **No new currency.** The endgame runs on Marks, Shard Dust, the shards, catalysts and keys. Its new items are
@@ -863,12 +850,12 @@ sits alongside the Acts 2 to 5 pass and #44: it adds to them, and the order betw
   unlock when it arrives.
 - **Portal pages** for Paragon and best tiers. Built: the portal's Records page lists the top 50 Paragon levels and
   the top 50 accounts by best Waystone tier and Nightmare guardian kills, each account under its highest-Paragon
-  character's name and never its login. The Paragon page shows the signed-in account's characters: level, XP toward
-  the next level, rested XP and the points on each board node, whose text deploy/paragon/build.py copies from
+  character's name and never its login. The Paragon page shows the signed-in account's characters: level, the base
+  level that brings the next one and the points on each board node, whose text deploy/paragon/build.py copies from
   paragon.txt into portal/src/paragon.json.
 
 **Done when** a new 99 can go from the Atlas to tier 5 and the guardian in about two to four weeks of normal play.
-Every run should pay Paragon XP, materials and Waystones, and nothing should need a second player.
+Every run should pay EXP, materials and Waystones, and nothing should need a second player.
 
 ### Phase 2: bosses and weeks
 
@@ -986,7 +973,8 @@ Each has a recommendation; silence means going with it.
 1. **When does the endgame start relative to the Acts 2 to 5 pass?** Recommended: phase 0 alongside the act work
    now, and phase 1 after Act 2's pass finishes. Any 99 meanwhile banks Paragon XP from phase 0's hook.
 2. **Paragon for classes that can't be reborn** (Gunslinger, Ninja, Super Novice, Star Gladiator, Soul
-   Linker)? Recommended: yes, at 99 with the highest job level, as class mastery's rank 3 does.
+   Linker)? Recommended: yes, at 99 with the highest job level, as class mastery's rank 3 does. Superseded by #171:
+   Paragon and rank 3 now come with the third class (section 4).
 3. **Honors chosen or all active?** Decided: the hybrid. Combat Honors are slotted (three to five), Renown adds a
    small capped bonus for the number earned, conveniences are always on, and the whole system is data built to be
    retuned (section 5).

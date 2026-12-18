@@ -48,7 +48,7 @@ import {
 import { GEAR_LOCKER, LOCKER_MARKS, lockerRequest, nextLocker } from "./lockers.ts";
 import type { LooksData } from "./looks.ts";
 import { marketCard, marketPage, SALES_SHOWN } from "./marketViews.ts";
-import { paragonTotal, type ParagonData } from "./paragon.ts";
+import type { ParagonData } from "./paragon.ts";
 import { PARAGON_HEAD, paragonCard, paragonPage } from "./paragonViews.ts";
 import type { Probe, ServerState } from "./probe.ts";
 import { RESTOCK_KINDS, restockChange, restockPurchases, restockShown, restockSources } from "./restock.ts";
@@ -366,17 +366,15 @@ export function createApp(options: AppOptions): Hono<Env> {
 
   app.get("/community", async (c) => {
     const [updates, issues, ladder, waystones, counts] = await Promise.all([readUpdates(), store.listIssues(),
-      store.paragonLadder(COMMUNITY_PLAYERS, paragonTotal(paragon, 1)), store.waystoneRecords(COMMUNITY_PLAYERS),
-      store.serverCounts()]);
+      store.paragonLadder(COMMUNITY_PLAYERS), store.waystoneRecords(COMMUNITY_PLAYERS), store.serverCounts()]);
     return page(c, "Community", communityPage({ updates, issues, events: calendarEvents(events, now()), ladder,
-      waystones, counts, now: now() }, paragon));
+      waystones, counts, now: now() }));
   });
 
   app.get("/records", async (c) => {
-    // The ladder lists characters whose XP has reached Paragon level 1, whatever level the game has stored yet.
-    const [ladder, waystones] = await Promise.all([store.paragonLadder(RECORDS_SHOWN, paragonTotal(paragon, 1)),
+    const [ladder, waystones] = await Promise.all([store.paragonLadder(RECORDS_SHOWN),
       store.waystoneRecords(RECORDS_SHOWN)]);
-    return page(c, "Ranking", recordsPage(ladder, waystones, paragon));
+    return page(c, "Ranking", recordsPage(ladder, waystones));
   });
 
   // A request the game hasn't applied yet, or applied too recently to have saved.

@@ -1,7 +1,6 @@
 import { html } from "hono/html";
 import { CALENDAR, type EventState } from "./events.ts";
 import type { Issue } from "./issues.ts";
-import type { ParagonData } from "./paragon.ts";
 import { riftDate } from "./rifts.ts";
 import type { ParagonCharacter, ServerCounts, WaystoneRecord } from "./store.ts";
 import type { Updates } from "./updates.ts";
@@ -64,7 +63,7 @@ function glanceCard(counts: ServerCounts, boardItems: number) {
  * The Community page: the featured event, the newest releases, the board's latest activity and the top players, with
  * the server's totals, the calendar and links to the pages around them in a side column.
  */
-export function communityPage(view: CommunityView, paragon: ParagonData) {
+export function communityPage(view: CommunityView) {
   const featured = view.events[0];
   const latest = view.issues.slice(0, COMMUNITY_ISSUES);
   return html`<div class="with-rail"><div>
@@ -80,7 +79,7 @@ export function communityPage(view: CommunityView, paragon: ParagonData) {
         <a href="/issues/new">Report a bug or ask for a change</a></p>
     </div>
     <div class="card"><h2>Top players</h2>
-      <h3>Paragon</h3>${paragonLadderList(view.ladder, paragon)}
+      <h3>Paragon</h3>${paragonLadderList(view.ladder)}
       <h3>Waystones</h3>${waystoneList(view.waystones)}
       <p class="row" style="margin-bottom: 0;"><a href="/records">The whole ranking</a></p>
     </div>

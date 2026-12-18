@@ -10,9 +10,9 @@ import {
   bestiaryTier, devotedCounts, mapStars, streakBonus, streakLeft, type JournalData, type JournalRecord,
 } from "./journal.ts";
 import { JOURNAL_STYLE, meter, REGION_NAMES } from "./journalViews.ts";
-import { paragonLevel, type ParagonData } from "./paragon.ts";
+import type { ParagonData } from "./paragon.ts";
 import type { AccountCharacter, HallRecord, OwnParagonCharacter, Streak } from "./store.ts";
-import { count } from "./views.ts";
+import { count, REACHING_PARAGON } from "./views.ts";
 
 const STYLE = `
   .bonus-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
@@ -146,11 +146,10 @@ function paragonCard(paragon: ParagonData, view: BonusesView) {
   const name = view.character?.name ?? "";
   if (!view.paragon) {
     return html`<section class="card"><h3>Paragon board</h3>
-      <p class="muted">${name ? `${name} isn't at Paragon yet.` : "Make a character to see its Paragon board."} The
-        board opens at base level 99 and the highest job level.</p></section>`;
+      <p class="muted">${name ? `${name} isn't at Paragon yet.` : "Make a character to see its Paragon board."}
+        ${REACHING_PARAGON}</p></section>`;
   }
-  // The stored level lags the XP until the next kill or @paragon, as on the Paragon page.
-  const level = paragonLevel(paragon, view.paragon.level, view.paragon.xp);
+  const level = view.paragon.level;
   const spent = view.paragon.ranks.reduce((sum, rank) => sum + rank, 0);
   const most = paragon.nodes.reduce((sum, node) => sum + node.max, 0);
   const bonuses = paragonBonuses(paragon, view.paragon.ranks);

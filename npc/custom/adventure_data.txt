@@ -55,7 +55,7 @@ OnInit:
 	$@AdvWayBit[3] = 0;
 	$@AdvWayName$[3] = "";
 	$@AdvLength$[3] = "About 20 to 30 minutes";
-	$@AdvKnown$[3] = "Paragon XP, Threads and gear, with Favors for the run";
+	$@AdvKnown$[3] = "EXP, Threads and gear, with Favors for the run";
 	$@AdvStyle$[3] = "A bit of everything, room by room";
 	$@AdvUniques$[3] = "Coat of Many Doors, Wayfinder's Boots, Spindle of Memories";
 	$@AdvChase$[3] = "Memory Eater's Veil";
