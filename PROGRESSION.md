@@ -346,6 +346,10 @@ the third on already takes 10% off Flee, so packs do land their swings. The calc
 checks the limits below on every field map, so the owner doesn't have to approve maps one by one. A map that breaks a
 limit gets a weaker attack. The numbers are starting values, tuned further on the live server.
 
+Casters are the exception: in phase 2's playtest the Tidefall's ranged monsters already made a Warlock the hardest
+class to play, because any hit interrupts its casts. Monsters that already have an attack Flee can't stop count toward
+the two or three, and on a map with two or more common ranged monsters a new attack only reaches the next cell.
+
 - [ ] Every field map has two or three common monsters with such an attack, each with a cooldown of at least 5 seconds
 - [ ] On every field map, one such attack takes at most 10% of max HP from an invested character of any class, and at
   most the power window's 25% from a fresh one
@@ -353,8 +357,8 @@ limit gets a weaker attack. The numbers are starting values, tuned further on th
   healing
 - [ ] Each type of attack is measured once on the test server and matches the calculator within 5%
 
-Playtest: the owner hunts on one mid-level map and in the Tidefall. Did I need healing items? Did a large pack worry
-me? Did any death feel unfair?
+Playtest: the owner hunts on one mid-level map and in the Tidefall, there also with the Warlock. Did I need healing
+items? Did a large pack worry me? Did any death feel unfair? Was the Warlock no harder to play than before?
 
 ### Phase 2b: Bangungot relic pilot (S)
 
