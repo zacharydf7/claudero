@@ -1,0 +1,96 @@
+// The cases bench.ts measures on the test server: physical and magic damage, crits, skills, DEF and MDEF, card-style
+// bonuses and renewal's level scaling past 99, each against one of the training dummies (Formless, Neutral, Medium,
+// Boss class; DUMMY_10 has no DEF or MDEF, DUMMY_50 has 50 and DUMMY_100 has 90).
+
+import type { Build, Stats } from "../calc/status.ts";
+
+export type BenchCase = {
+  name: string;
+  build: Build;
+  monster: number;
+  /** The skill to use, or none for plain attacks. */
+  skill?: string;
+  level?: number;
+  /** A bonus script the character gets for the case, as bonus_script gives it. */
+  bonus?: string;
+  actions: number;
+  /** Milliseconds between actions: long enough for cast time, delays and cooldowns to pass. */
+  wait: number;
+};
+
+const DUMMY_10 = 2408;
+const DUMMY_50 = 2409;
+const DUMMY_100 = 2410;
+
+function stats(values: Partial<Stats>): Stats {
+  return { str: 1, agi: 1, vit: 1, int: 1, dex: 1, luk: 1, pow: 0, sta: 0, wis: 0, spl: 0, con: 0, crt: 0, ...values };
+}
+
+/**
+ * The server keeps a second class's skills only once 9 Novice and 49 first-class skill points are spent, and a third
+ * class's once 49 more are (pc_calc_skilltree_normalize_job), so the builds fill up with skills that add no damage.
+ */
+const SWORDMAN_FILLER = { NV_BASIC: 9, SM_RECOVERY: 10, SM_PROVOKE: 10, SM_ENDURE: 10 };
+
+const knight: Build = {
+  job: 7, baseLevel: 70, jobLevel: 50, trained: 1, stats: stats({ str: 80, agi: 40, vit: 40, dex: 50 }),
+  skills: { ...SWORDMAN_FILLER, SM_TWOHAND: 10, KN_BOWLINGBASH: 10 },
+  equipment: [{ slot: "EQI_HAND_R", item: 1163, refine: 7 }],
+};
+
+const hunter: Build = {
+  job: 11, baseLevel: 70, jobLevel: 50, trained: 1, stats: stats({ str: 30, agi: 50, vit: 20, dex: 90, luk: 20 }),
+  skills: { AC_OWL: 10, AC_DOUBLE: 10 },
+  equipment: [{ slot: "EQI_HAND_R", item: 1704, refine: 4 }, { slot: "EQI_AMMO", item: 1750 }],
+};
+
+const wizard: Build = {
+  job: 9, baseLevel: 70, jobLevel: 50, trained: 1, stats: stats({ vit: 20, int: 90, dex: 70, luk: 10 }),
+  skills: { MG_FIREBOLT: 10 },
+  equipment: [{ slot: "EQI_HAND_R", item: 1610, refine: 5 }],
+};
+
+const assassin: Build = {
+  job: 12, baseLevel: 70, jobLevel: 50, trained: 1, stats: stats({ str: 70, agi: 80, vit: 20, dex: 40, luk: 30 }),
+  skills: { NV_BASIC: 9, TF_STEAL: 10, TF_HIDING: 10, TF_POISON: 10, TF_DETOXIFY: 1, AS_CLOAKING: 10, AS_KATAR: 10,
+    AS_SONICBLOW: 10 },
+  equipment: [{ slot: "EQI_HAND_R", item: 1250, refine: 7 }],
+};
+
+const runeKnight: Build = {
+  job: 4054, baseLevel: 120, jobLevel: 50, trained: 1, stats: stats({ str: 120, agi: 60, vit: 60, dex: 80, luk: 20 }),
+  skills: { ...SWORDMAN_FILLER, SM_BASH: 10, SM_MAGNUM: 10, KN_SPEARMASTERY: 10, KN_PIERCE: 10, KN_SPEARSTAB: 10,
+    KN_BRANDISHSPEAR: 10, KN_RIDING: 1, KN_SPEARBOOMERANG: 5, KN_AUTOCOUNTER: 5, RK_DRAGONTRAINING: 1,
+    RK_HUNDREDSPEAR: 10 },
+  equipment: [{ slot: "EQI_HAND_R", item: 1410, refine: 7 }],
+};
+
+const warlock: Build = {
+  job: 4055, baseLevel: 120, jobLevel: 50, trained: 1, stats: stats({ vit: 40, int: 120, dex: 90, luk: 20 }),
+  skills: { NV_BASIC: 9, MG_SRECOVERY: 10, MG_SIGHT: 1, MG_NAPALMBEAT: 10, MG_SOULSTRIKE: 10, MG_COLDBOLT: 10,
+    MG_FROSTDIVER: 10, WZ_ESTIMATION: 1, WZ_ICEWALL: 10, WZ_SIGHTRASHER: 10, WZ_FIREPILLAR: 10, WZ_EARTHSPIKE: 5,
+    WZ_HEAVENDRIVE: 5, WZ_QUAGMIRE: 5, WZ_FROSTNOVA: 10, WL_SOULEXPANSION: 5 },
+  equipment: [{ slot: "EQI_HAND_R", item: 1610, refine: 7 }],
+};
+
+export const CASES: BenchCase[] = [
+  { name: "knight-attack", build: knight, monster: DUMMY_10, actions: 25, wait: 1200 },
+  { name: "knight-def", build: knight, monster: DUMMY_100, actions: 25, wait: 1200 },
+  { name: "knight-crit", build: knight, monster: DUMMY_10, bonus: "bonus bCritical,100;", actions: 25, wait: 1200 },
+  { name: "knight-bowlingbash", build: knight, monster: DUMMY_50, skill: "KN_BOWLINGBASH", level: 10, actions: 25,
+    wait: 2000 },
+  { name: "hunter-attack", build: hunter, monster: DUMMY_10, actions: 25, wait: 1200 },
+  { name: "hunter-doublestrafe", build: hunter, monster: DUMMY_50, skill: "AC_DOUBLE", level: 10,
+    bonus: "bonus2 bAddRace,RC_Formless,20; bonus bLongAtkRate,10;", actions: 25, wait: 1500 },
+  { name: "wizard-firebolt", build: wizard, monster: DUMMY_10, skill: "MG_FIREBOLT", level: 10, actions: 25,
+    wait: 5000 },
+  { name: "wizard-mdef", build: wizard, monster: DUMMY_100, skill: "MG_FIREBOLT", level: 10,
+    bonus: "bonus2 bMagicAddRace,RC_Formless,15; bonus bMatkRate,10;", actions: 25, wait: 5000 },
+  { name: "assassin-katar", build: assassin, monster: DUMMY_10, actions: 40, wait: 1200 },
+  { name: "assassin-sonicblow", build: assassin, monster: DUMMY_50, skill: "AS_SONICBLOW", level: 10, actions: 25,
+    wait: 2500 },
+  { name: "runeknight-hundredspear", build: runeKnight, monster: DUMMY_100, skill: "RK_HUNDREDSPEAR", level: 10,
+    bonus: "bonus bAtkRate,10; bonus2 bAddClass,Class_Boss,10; bonus bPAtk,10;", actions: 25, wait: 4000 },
+  { name: "warlock-soulexpansion", build: warlock, monster: DUMMY_100, skill: "WL_SOULEXPANSION", level: 5,
+    bonus: "bonus bSMatk,10;", actions: 25, wait: 3500 },
+];

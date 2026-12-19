@@ -1,0 +1,90 @@
+//===== EvermoreRO test server: damage measurement =====================
+//= Loaded only by the test server (deploy/testserver.sh). The calculator's harness (portal/src/measure/bench.ts)
+//= logs a benchmark character in and queues a case in bench_case; this script spawns the case's dummy next to the
+//= character, has it attack or cast the given number of times, and writes the HP each action took to bench_result.
+//= A case with no monster takes a snapshot instead: the character's permanent totals from getpermanentstats (gear
+//= and account bonuses, no buffs), written to bench_snapshot.
+//======================================================================
+
+-	script	BenchMeasure	-1,{
+// Each case runs in its own instance (OnCase), so one that ends early, as when its player logs off during a sleep2,
+// leaves the loop running.
+OnInit:
+	while (1) {
+		sleep 1000;
+		.@id = 0;
+		query_sql "SELECT `id`, `account_id`, `char_id` FROM `bench_case` WHERE `state` = 0 ORDER BY `id` LIMIT 1",
+			.@id, .@aid, .@cid;
+		if (.@id == 0 || !isloggedin(.@aid, .@cid))
+			continue;
+		query_sql "UPDATE `bench_case` SET `state` = 1 WHERE `id` = " + .@id;
+		$@BenchCase = .@id;
+		donpcevent strnpcinfo(3) + "::OnCase";
+	}
+	end;
+
+OnCase:
+	.@id = $@BenchCase;
+	query_sql "SELECT `account_id`, `mob_id`, `skill_id`, `skill_lv`, `ground`, `actions`, `wait_ms`, `bonus` FROM `bench_case` WHERE `id` = " + .@id,
+		.@aid, .@mob, .@skill, .@lv, .@ground, .@actions, .@wait, .@bonus$;
+	attachrid .@aid;
+	if (.@mob)
+		callsub S_Measure, .@id, .@mob, .@skill, .@lv, .@ground, .@actions, .@wait, .@bonus$;
+	else
+		callsub S_Snapshot, .@id;
+	end;
+
+// S_Measure <case>, <mob>, <skill>, <level>, <ground>, <actions>, <wait ms>, "<bonus script>"
+S_Measure:
+	.@id = getarg(0);
+	.@skill = getarg(2);
+	getmapxy .@map$, .@x, .@y, BL_PC;
+	.@mx = .@x + 1;
+	if (!checkcell(.@map$, .@mx, .@y, cell_chkpass))
+		.@mx = .@x - 1;
+	if (getarg(7) != "")
+		bonus_script getarg(7), 3600;
+	monster .@map$, .@mx, .@y, "--ja--", getarg(1), 1;
+	.@gid = $@mobid[0];
+	sleep2 1500;
+	for (.@n = 0; .@n < getarg(5); .@n++) {
+		percentheal 100, 100;
+		getunitdata .@gid, .@before;
+		if (.@skill == 0) {
+			// While a script is attached the player counts as talking to an NPC, which refuses attack requests.
+			.@aid = getcharid(3);
+			detachrid;
+			unitattack .@aid, .@gid, 0;
+			sleep getarg(6);
+			attachrid .@aid;
+		} else {
+			if (getarg(4))
+				unitskillusepos getcharid(3), .@skill, getarg(3), .@mx, .@y;
+			else
+				unitskilluseid getcharid(3), .@skill, getarg(3), .@gid;
+			sleep2 getarg(6);
+		}
+		getunitdata .@gid, .@after;
+		query_sql "INSERT INTO `bench_result` (`case_id`, `n`, `damage`) VALUES (" + .@id + ", " + .@n + ", " + (.@before[UMOB_HP] - .@after[UMOB_HP]) + ")";
+	}
+	unitkill .@gid;
+	bonus_script_clear 1;
+	query_sql "UPDATE `bench_case` SET `state` = 2 WHERE `id` = " + .@id;
+	return;
+
+// S_Snapshot <case>
+S_Snapshot:
+	.@id = getarg(0);
+	getpermanentstats;
+	setarray .@name$, "maxhp", "atk", "atkrate", "matk", "def", "vitdef", "hit", "flee", "flee2", "cri", "adelay",
+		"damage", "magic", "reduction", "melee", "ranged", "spell", "cast", "delay", "mdef", "mdef2", "str", "agi", "vit",
+		"int", "dex", "luk";
+	setarray .@value, @perm_maxhp, @perm_atk, @perm_atkrate, @perm_matk, @perm_def, @perm_vitdef, @perm_hit,
+		@perm_flee, @perm_flee2, @perm_cri, @perm_adelay, @perm_damage, @perm_magic, @perm_reduction, @perm_melee,
+		@perm_ranged, @perm_spell, @perm_cast, @perm_delay, @perm_mdef, @perm_mdef2, @perm_param[bStr],
+		@perm_param[bAgi], @perm_param[bVit], @perm_param[bInt], @perm_param[bDex], @perm_param[bLuk];
+	for (.@i = 0; .@i < getarraysize(.@name$); .@i++)
+		query_sql "INSERT INTO `bench_snapshot` (`case_id`, `name`, `value`) VALUES (" + .@id + ", '" + .@name$[.@i] + "', " + .@value[.@i] + ")";
+	query_sql "UPDATE `bench_case` SET `state` = 2 WHERE `id` = " + .@id;
+	return;
+}

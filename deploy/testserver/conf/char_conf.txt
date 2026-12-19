@@ -1,0 +1,7 @@
+// Test server (deploy/testserver.sh): char-server overrides, on ports apart from any other local server.
+server_name: EvermoreRO Test
+login_ip: login
+login_port: 6901
+char_ip: 127.0.0.1
+char_port: 6122
+pincode_enabled: no

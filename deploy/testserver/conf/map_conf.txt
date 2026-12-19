@@ -1,0 +1,7 @@
+// Test server (deploy/testserver.sh): map-server overrides, on ports apart from any other local server, and the
+// damage measurement script.
+char_ip: char
+char_port: 6122
+map_ip: 127.0.0.1
+map_port: 5122
+npc: npc/test/measure.txt

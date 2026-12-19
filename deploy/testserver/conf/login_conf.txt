@@ -1,0 +1,4 @@
+// Test server (deploy/testserver.sh): login-server overrides. Passwords are MD5 hashes, as on the live server.
+login_port: 6901
+new_account: no
+use_MD5_passwords: yes

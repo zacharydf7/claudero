@@ -1,0 +1,58 @@
+# The PC test server (deploy/testserver.sh): the committed scripts and data, the servers GitHub compiled from them, and
+# a database loaded from a dump of the live game data. Its own project, containers and ports, so it runs beside any
+# other local server. TEST_DATA is the folder deploy/testserver.sh fills, outside the repo.
+#
+# Every container is throttled like the dry load (--cpus=1 --cpu-shares=128), so it never starves the PC.
+
+x-throttle: &throttle
+    cpus: 1
+    cpu_shares: 128
+
+x-game: &game
+    <<: *throttle
+    image: "rathena:local"
+    working_dir: /rathena
+    volumes:
+        - "${TEST_DATA:?}/tree:/rathena"
+    init: true
+    depends_on:
+        - db
+
+services:
+    db:
+        <<: *throttle
+        image: "mariadb:noble"
+        container_name: "claudero-test-db"
+        ports:
+            - "127.0.0.1:3308:3306"
+        volumes:
+            - "testdb:/var/lib/mysql"
+            - "${TEST_DATA:?}/initdb:/docker-entrypoint-initdb.d:ro"
+        environment:
+            MYSQL_ROOT_PASSWORD: ragnarok
+            MYSQL_DATABASE: ragnarok
+            MYSQL_USER: ragnarok
+            MYSQL_PASSWORD: ragnarok
+
+    login:
+        <<: *game
+        container_name: "claudero-test-login"
+        command: sh -c "/bin/wait-for db:3306 -- ./login-server"
+        ports:
+            - "127.0.0.1:6901:6901"
+    char:
+        <<: *game
+        container_name: "claudero-test-char"
+        command: sh -c "/bin/wait-for db:3306 -- ./char-server"
+        ports:
+            - "127.0.0.1:6122:6122"
+    map:
+        <<: *game
+        container_name: "claudero-test-map"
+        command: sh -c "/bin/wait-for db:3306 -- ./map-server"
+        ports:
+            - "127.0.0.1:5122:5122"
+        stop_grace_period: 1m
+
+volumes:
+    testdb:
