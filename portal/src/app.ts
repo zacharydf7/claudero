@@ -618,7 +618,7 @@ export function createApp(options: AppOptions): Hono<Env> {
     const game = Game.load();
     const check = buildCheck(game, { ...character, items, skills: learned, jobTrained: numbers.get("JobTrained") ?? 0,
       mastery: account.get("#Mastery") ?? [] });
-    return page(c, `${character.name}'s build`, buildCheckPage(game, character, check));
+    return page(c, `${character.name}'s build`, buildCheckPage(game, character, check, database.mapNames));
   });
 
   // Sends a stat, skill or reset change for the character, unless it already has MAX_PENDING waiting.

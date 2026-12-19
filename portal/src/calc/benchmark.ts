@@ -1,10 +1,10 @@
 // The benchmark builds PROGRESSION.md measures each band with (Definitions): fresh, invested and capped, for every
-// class in every band, and the power numbers the band's window checks, DPS against the band's reference monster and
-// EHP against its attacks.
+// class in every band, and the power numbers the band's window checks: DPS and actions to kill against the ordinary
+// monsters of the band's maps, and EHP against their attacks.
 
 import { atLevel, type Game, type ItemData, type MonsterData } from "./game.ts";
 import { expectedDamage, type SkillModel, targetOf, type Target } from "./battle.ts";
-import { LAYERS, layerValues, type LayerTarget } from "./layers.ts";
+import { LAYERS, layerValues, type LayerTarget, TARGET_VALUES } from "./layers.ts";
 import { SKILLS } from "./skills.ts";
 import { type BonusCall } from "./script.ts";
 import {
@@ -22,9 +22,9 @@ export type Band = {
   maxLevel: number;
   /** Which classes play it: first classes in Act 1, second classes in the other acts, third classes after. */
   classes: "first" | "second" | "third";
-  /** The most-spawned monster of the band's first map, which fresh builds are measured against. */
+  /** The most-spawned monster of the band's first map. Fresh builds are measured on the maps it spawns on. */
   entry: number;
-  /** The most-spawned monster of the band's last open map, for invested and capped builds. */
+  /** The most-spawned monster of the band's last open map, which picks the maps of invested and capped builds. */
   reference: number;
   boss?: number;
 };
@@ -172,16 +172,19 @@ export function castCycle(game: Game, status: Status, skill: SkillModel | undefi
 export type Power = {
   /** The best action: a skill name, or none for plain attacks. */
   skill?: string;
-  /** Expected damage of one action against the reference monster, and actions to kill it. */
+  /** Expected damage of one action and actions to kill, each the spawn-weighted mean over the map's monsters. */
   damage: number;
   actions: number;
   dps: number;
-  /** Max HP divided by the share of the reference monster's hits that gets through. */
+  /** Max HP divided by the share of a monster's hits that gets through, the same mean. */
   ehp: number;
-  /** The reference monster's average hit as a % of max HP. */
+  /** The hardest average hit among the map's monsters, as a % of max HP. */
   hitTaken: number;
   layers: Record<string, number>;
 };
+
+/** A target that reads only the bonuses that work on every monster. */
+const EVERY: LayerTarget = { race: "All", size: "All", element: "All" };
 
 /**
  * The average physical hit a monster lands on the status: renewal mob ATK (80% to 120% of its Attack, plus STR and
@@ -191,9 +194,7 @@ function monsterHit(monster: MonsterData, status: Status, generic = false): { ra
   const atk = monster.atk ?? 0;
   const raw = atk + (monster.str ?? 0) + (monster.level ?? 1);
   let taken = raw * (4000 + status.def) / (4000 + status.def * 10) - status.def2;
-  const { race, size, element } = targetOf(monster);
-  const target: LayerTarget = generic ? { race: "All", size: "All", element: "All" } : { race, size, element };
-  const layers = layerValues(status, target);
+  const layers = layerValues(status, generic ? EVERY : targetOf(monster));
   const cls = status.bonuses.with("bSubClass", monster.class === "Boss" ? "Class_Boss" : "Class_Normal", "Class_All");
   for (const value of [layers.subRace, layers.subElement, layers.subSize, cls]) taken *= Math.max(0, 100 - value) / 100;
   const ranged = (monster.range ?? 1) > 3;
@@ -205,10 +206,46 @@ function monsterHit(monster: MonsterData, status: Status, generic = false): { ra
 /** Plain attacks only, for power's `only`. */
 export const ATTACKS = "attack";
 
-/** One action's expected damage and DPS: a skill at a level, or plain attacks. */
-function actionPower(game: Game, status: Status, target: Target, skill: SkillModel | undefined, level: number) {
-  const damage = expectedDamage(game, status, target, skill, level);
-  return { damage, dps: damage * 1000 / castCycle(game, status, skill, level) };
+/** A spawn waiting this long to respawn limits its kills, as a rare's or a timed pack's do. */
+export const RARE_DELAY_MS = 60_000;
+
+/** A map's ordinary monsters, each weighted by how many of it spawn. */
+export type Mix = Array<{ monster: MonsterData; weight: number }>;
+
+function ordinary(game: Game, spawn: { delay: number; mob: number }): boolean {
+  return spawn.delay < RARE_DELAY_MS && game.monster(spawn.mob).class !== "Boss";
+}
+
+/** The maps where the monster is one of the ordinary spawns. */
+export function spawnMaps(game: Game, monster: MonsterData): string[] {
+  return [...new Set(game.data.spawns.filter((s) => s.mob === monster.id && ordinary(game, s)).map((s) => s.map))];
+}
+
+/**
+ * The ordinary monsters on the maps where the monster spawns, weighted by how many of each spawn: a player farming the
+ * map meets all of them. Bosses and monsters on a long respawn timer are left out.
+ */
+export function fieldMix(game: Game, monster: MonsterData): Mix {
+  const maps = new Set(spawnMaps(game, monster));
+  const weights = new Map<number, number>();
+  for (const spawn of game.data.spawns) {
+    if (maps.has(spawn.map) && ordinary(game, spawn)) weights.set(spawn.mob, (weights.get(spawn.mob) ?? 0) + spawn.count);
+  }
+  if (!weights.size) throw new Error(`Monster ${monster.id} is no map's ordinary spawn`);
+  return [...weights].map(([mob, weight]) => ({ monster: game.monster(mob), weight }));
+}
+
+/** The mix's weighted mean of a value. */
+function mean(mix: Mix, value: (monster: MonsterData, index: number) => number): number {
+  const total = mix.reduce((sum, { weight }) => sum + weight, 0);
+  return mix.reduce((sum, { monster, weight }, index) => sum + weight * value(monster, index), 0) / total;
+}
+
+/** One action's expected damage against each of the mix's monsters, and its mean DPS. */
+function actionPower(game: Game, status: Status, mix: Mix, targets: Target[], skill: SkillModel | undefined,
+  level: number) {
+  const damage = targets.map((target) => expectedDamage(game, status, target, skill, level));
+  return { damage, dps: mean(mix, (_, i) => damage[i]) * 1000 / castCycle(game, status, skill, level) };
 }
 
 /** The skills the build can use: learned, modeled and allowed with its weapon, at the level it has. */
@@ -219,40 +256,40 @@ function usableSkills(game: Game, build: Build, status: Status): Array<{ skill: 
 }
 
 /**
- * The build's power against a monster: its best action's DPS and its EHP, with the account layer's share added. With
- * `only`, it uses just that skill, or plain attacks for ATTACKS.
+ * The build's power against a map's monsters: its best action by mean DPS, the spawn-weighted mean of its damage,
+ * actions to kill and EHP, the hardest hit any of them lands, and its best value of each layer, with the account
+ * layer's share added. With `only`, it uses just that skill, or plain attacks for ATTACKS.
  */
-export function power(game: Game, build: Build, monster: MonsterData, account = 0, only?: string): Power {
+export function power(game: Game, build: Build, mix: Mix, account = 0, only?: string): Power {
   const status = computeStatus(game, build);
-  const target = targetOf(monster);
-  let best = { skill: undefined as string | undefined, ...actionPower(game, status, target, undefined, 1) };
+  const targets = mix.map(({ monster }) => targetOf(monster));
+  let best = { skill: undefined as string | undefined, ...actionPower(game, status, mix, targets, undefined, 1) };
   if (only !== ATTACKS) {
-    if (only) best = { skill: only, damage: 0, dps: 0 };
+    if (only) best = { skill: only, damage: targets.map(() => 0), dps: 0 };
     for (const { skill, level } of usableSkills(game, build, status)) {
       if (only && skill.name !== only) continue;
-      const action = actionPower(game, status, target, skill, level);
+      const action = actionPower(game, status, mix, targets, skill, level);
       if (action.dps > best.dps) best = { skill: skill.name, ...action };
     }
   }
-  const hit = monsterHit(monster, status);
+  const hits = mix.map(({ monster }) => monsterHit(monster, status));
   const scale = 1 + account / 100;
-  const damage = best.damage * scale;
+  const actions = mean(mix, (monster, i) => Math.ceil((monster.hp ?? 1) / Math.max(1, best.damage[i] * scale)));
   return {
-    skill: best.skill, damage, actions: Math.ceil((monster.hp ?? 1) / Math.max(1, damage)), dps: best.dps * scale,
-    ehp: status.maxHp * hit.raw / hit.taken * scale, hitTaken: hit.taken / scale / Math.max(1, status.maxHp) * 100,
-    layers: layerValues(status, layerTarget(target)),
+    skill: best.skill, damage: mean(mix, (_, i) => best.damage[i]) * scale, actions: Math.round(actions * 10) / 10,
+    dps: best.dps * scale, ehp: mean(mix, (_, i) => status.maxHp * hits[i].raw / hits[i].taken) * scale,
+    hitTaken: Math.max(...hits.map((hit) => hit.taken)) / scale / Math.max(1, status.maxHp) * 100,
+    layers: layerValues(status),
   };
 }
 
-/** EHP against the monster with only the reductions that work on every monster. */
-function genericEhp(game: Game, build: Build, monster: MonsterData): number {
+/** Mean EHP against the mix with only the reductions that work on every monster. */
+function genericEhp(game: Game, build: Build, mix: Mix): number {
   const status = computeStatus(game, build);
-  const hit = monsterHit(monster, status, true);
-  return status.maxHp * hit.raw / hit.taken;
-}
-
-function layerTarget(target: Target): LayerTarget {
-  return { race: target.race, size: target.size, element: target.element };
+  return mean(mix, (monster) => {
+    const hit = monsterHit(monster, status, true);
+    return status.maxHp * hit.raw / hit.taken;
+  });
 }
 
 /** Whether the skill can be used with the build's weapon (skill_db's Weapons list). */
@@ -261,12 +298,12 @@ function usable(game: Game, name: string, status: Status): boolean {
   return !weapons || weapons.length === 0 || weapons.includes(status.weapon.type);
 }
 
-/** Every skill the build can use, by its DPS against a monster, best first. */
-export function rankSkills(game: Game, build: Build, monster: MonsterData): Array<{ skill: string; dps: number }> {
+/** Every skill the build can use, by its mean DPS against a map's monsters, best first. */
+export function rankSkills(game: Game, build: Build, mix: Mix): Array<{ skill: string; dps: number }> {
   const status = computeStatus(game, build);
-  const target = targetOf(monster);
+  const targets = mix.map(({ monster }) => targetOf(monster));
   return usableSkills(game, build, status)
-    .map(({ skill, level }) => ({ skill: skill.name, dps: actionPower(game, status, target, skill, level).dps }))
+    .map(({ skill, level }) => ({ skill: skill.name, dps: actionPower(game, status, mix, targets, skill, level).dps }))
     .filter((entry) => entry.dps > 0).sort((a, b) => b.dps - a.dps);
 }
 
@@ -312,11 +349,11 @@ function withPiece(build: Build, slot: Slot, change: (piece: Equipped) => Equipp
 type Affix = { id: number; value: number; family: number };
 
 /**
- * Each affix family's options that the pool can roll, at the median of the tier's range, leaving out those aimed at
- * another race, size or element than the monster's, or at another skill than the build's main one.
+ * Each affix family's options that the pool can roll, at the median of the tier's range, leaving out those aimed at a
+ * race, size or element none of the mix's monsters has, or at another skill than the build's main one.
  */
-function affixCandidates(game: Game, pool: number, tier: number, monster: MonsterData, main: string | undefined): Affix[] {
-  const target = targetOf(monster);
+function affixCandidates(game: Game, pool: number, tier: number, mix: Mix, main: string | undefined): Affix[] {
+  const targets = mix.map(({ monster }) => targetOf(monster));
   const out: Affix[] = [];
   crafting.families.forEach((family, index) => {
     if (!family.weights[pool] || family.exclusive) return;
@@ -328,9 +365,9 @@ function affixCandidates(game: Game, pool: number, tier: number, monster: Monste
       const size = script.match(/Size_(\w+)/)?.[1];
       const element = script.match(/b(?:Add|MagicAdd|Sub)Ele\w*,\s*Ele_(\w+)/)?.[1];
       const skill = script.match(/"([A-Z]+_\w+)"/)?.[1] ?? script.match(/\b([A-Z]{2,3}_[A-Z_]+)\b/)?.[1];
-      if (race && race !== "All" && race !== target.race) continue;
-      if (size && size !== "All" && size !== target.size) continue;
-      if (element && element !== "All" && element !== target.element) continue;
+      if (race && race !== "All" && !targets.some((t) => t.race === race)) continue;
+      if (size && size !== "All" && !targets.some((t) => t.size === size)) continue;
+      if (element && element !== "All" && !targets.some((t) => t.element === element)) continue;
       if (skill && game.skillsByName.has(skill) && skill !== main) continue;
       out.push({ id, value, family: index });
     }
@@ -380,17 +417,17 @@ export function bareBuild(game: Game, kit: Kit, level: number, refine: number): 
  * Gear for the build: median affixes on every piece and the band's best cards. Weapons and accessories take damage
  * affixes; armor takes one for damage, then the rest for EHP. Cards go for damage, or for EHP where none adds damage.
  */
-export function outfit(game: Game, build: Build, kit: Kit, band: Band, monster: MonsterData): Build {
-  const main = power(game, build, monster).skill;
+export function outfit(game: Game, build: Build, kit: Kit, band: Band, mix: Mix): Build {
+  const main = power(game, build, mix).skill;
   const only = main ?? ATTACKS;
-  const damage: Objective = (b) => power(game, b, monster, 0, only).dps;
-  const defense: Objective = (b) => genericEhp(game, b, monster);
+  const damage: Objective = (b) => power(game, b, mix, 0, only).dps;
+  const defense: Objective = (b) => genericEhp(game, b, mix);
   const tier = rollTier(build.baseLevel);
   let out = build;
   for (const piece of build.equipment) {
     if (piece.slot === "EQI_AMMO") continue;
     const pool = poolOf(piece.slot, kit.weapon);
-    const candidates = affixCandidates(game, pool, tier, monster, main);
+    const candidates = affixCandidates(game, pool, tier, mix, main);
     const families = new Set<number>();
     for (let i = 0; i < ASSUMPTIONS.affixesPerPiece; i++) {
       const objective = pool === 3 && i > 0 ? defense : damage;
@@ -454,6 +491,7 @@ function layerBonus(key: string, target: LayerTarget, skill: string | undefined,
     case "magicSize": return two("bMagicAddSize", `Size_${target.size}`);
     case "magicElement": return two("bMagicAddEle", `Ele_${target.element}`);
     case "magicBoss": return two("bMagicAddClass", "Class_Boss");
+    case "magicSkillElement": return two("bMagicAtkEle", "Ele_All");
     case "matkRate": return one("bMatkRate");
     case "smatk": return one("bSMatk");
     case "subRace": return two("bSubRace", `RC_${target.race}`);
@@ -467,15 +505,27 @@ function layerBonus(key: string, target: LayerTarget, skill: string | undefined,
   return undefined;
 }
 
-/** The invested build with each layer raised to its cap, where the cap is above what it has. */
-export function capBuild(game: Game, build: Build, invested: Power, caps: Record<string, number>,
-  target: LayerTarget): Build {
-  const ranged = computeStatus(game, build).ranged;
+/**
+ * The invested build with each layer raised to its cap against every monster, where the cap is above what it has. The
+ * build's own bonuses against a single race, size or element are canceled, or that one would go over the cap.
+ */
+export function capBuild(game: Game, build: Build, skill: string | undefined, caps: Record<string, number>): Build {
+  const status = computeStatus(game, build);
   const extra: BonusCall[] = [...(build.extra ?? [])];
-  for (const layer of LAYERS) {
-    const missing = (caps[layer.key] ?? 0) - (invested.layers[layer.key] ?? 0);
-    const call = missing > 0 ? layerBonus(layer.key, target, invested.skill, ranged) : undefined;
-    if (call) extra.push({ ...call, args: [...call.args.slice(0, -1), missing] });
+  const add = (key: string, target: LayerTarget, value: number) => {
+    const call = layerBonus(key, target, skill, status.ranged);
+    if (call && value) extra.push({ ...call, args: [...call.args.slice(0, -1), value] });
+  };
+  // The skill layer reads the best bonus for any skill, and here only the main skill's counts.
+  const every = layerValues(status, EVERY);
+  every.skill = skill ? status.bonuses.get("bSkillAtk", skill) : 0;
+  for (const { key, by } of LAYERS) {
+    if ((caps[key] ?? 0) <= every[key]) continue;
+    add(key, EVERY, caps[key] - every[key]);
+    for (const value of by ? TARGET_VALUES[by] : []) {
+      const target = { ...EVERY, [by!]: value };
+      add(key, target, every[key] - layerValues(status, target)[key]);
+    }
   }
   return { ...build, extra };
 }
@@ -485,25 +535,26 @@ const JOB_CHANGE_LEVEL = 10;
 
 /**
  * The fresh and invested benchmarks for every class of a band. Fresh enters at the band's first level in the previous
- * band's invested gear and meets the band's entry monster; invested ends the band and meets its reference monster.
+ * band's invested gear and meets the monsters of the entry monster's map; invested ends the band and meets those of the
+ * reference monster's map.
  */
 export function bandBenchmarks(game: Game, band: Band): Benchmark[] {
-  const monster = game.monster(band.reference);
-  const entry = game.monster(band.entry);
+  const mix = fieldMix(game, game.monster(band.reference));
+  const entry = fieldMix(game, game.monster(band.entry));
   const index = BANDS.indexOf(band);
   const previous = index > 0 ? BANDS[index - 1] : undefined;
   const freshLevel = band.classes === "first" ? Math.max(band.minLevel, JOB_CHANGE_LEVEL) : band.minLevel;
   const out: Benchmark[] = [];
   for (const kit of KITS[band.classes]) {
     if (!game.jobIds[kit.job.toUpperCase()]) continue;
-    const invested = outfit(game, bareBuild(game, kit, band.maxLevel, ASSUMPTIONS.refine), kit, band, monster);
+    const invested = outfit(game, bareBuild(game, kit, band.maxLevel, ASSUMPTIONS.refine), kit, band, mix);
     const freshGear = previous
       ? outfit(game, bareBuild(game, kit, previous.maxLevel, ASSUMPTIONS.refine), kit, previous,
-        game.monster(previous.reference)).equipment
+        fieldMix(game, game.monster(previous.reference))).equipment
       : bareBuild(game, kit, freshLevel, 0).equipment;
     const fresh = { ...bareBuild(game, kit, freshLevel, 0), equipment: freshGear };
     out.push({ band: band.key, job: kit.job, kind: "invested", build: invested,
-      power: power(game, invested, monster, ASSUMPTIONS.accountLayer.invested) });
+      power: power(game, invested, mix, ASSUMPTIONS.accountLayer.invested) });
     out.push({ band: band.key, job: kit.job, kind: "fresh", build: fresh,
       power: power(game, fresh, entry, ASSUMPTIONS.accountLayer.fresh) });
   }

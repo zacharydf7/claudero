@@ -76,8 +76,9 @@ Goals 2, 3 and 6 are measured against three benchmark builds, one set for each c
 - **Capped build:** every layer at the band's cap. This is the ceiling, not a target.
 - **Chase item:** an item the invested build counts on (the unique for a class's main skill), an instance exclusive, or
   a mythic. Random field drops aren't chase items.
-- **Power:** measured in the calculator as damage per second (DPS) against the band's reference monster, and effective
-  HP (EHP) against its reference attacks. Caps, the account layer and the power score all use these units.
+- **Power:** measured in the calculator as damage per second (DPS) against the ordinary monsters of the band's
+  reference map, weighted by how many of each spawn, and effective HP (EHP) against their attacks. Caps, the account
+  layer and the power score all use these units.
 - **Session:** 60 minutes playing the band's content.
 
 ### The power window

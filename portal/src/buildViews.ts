@@ -12,15 +12,16 @@ function inside(window: { minActions: number; maxActions: number; maxHit: number
   return power.actions >= window.minActions && power.actions <= window.maxActions && power.hitTaken <= window.maxHit;
 }
 
-/** One monster's table: each build's best action against it, and whether it's inside the window. */
-function powerCard(game: Game, heading: string, rows: CheckRow[], window: typeof WINDOW.fresh, about: string) {
-  const monster = rows[0].monster;
+/** One map's table: each build's best action against its monsters, and whether it's inside the window. */
+function powerCard(game: Game, heading: string, maps: string[], mapNames: Record<string, string>, rows: CheckRow[],
+  window: typeof WINDOW.fresh, about: string) {
   const action = (power: Power) => power.skill ? game.skill(power.skill).description : "Plain attacks";
+  const links = maps.map((map) => html`<a href="/database/maps/${map}">${mapNames[map] ?? map}</a>`);
   return html`<div class="card">
-    <h2>${heading}: <a href="/database/monsters/${monster.id}">${monster.name}</a></h2>
-    <p>${about} should kill it in ${window.minActions === window.maxActions ? window.maxActions
-      : `${window.minActions} to ${window.maxActions}`} actions and lose at most ${window.maxHit}% of Max HP to each of
-      its hits.</p>
+    <h2>${heading}: ${links.map((link, i) => html`${i ? " and " : ""}${link}`)}</h2>
+    <p>${about} should kill the monsters here in ${window.minActions === window.maxActions ? window.maxActions
+      : `${window.minActions} to ${window.maxActions}`} actions on average and lose at most ${window.maxHit}% of Max HP
+      to any of their hits.</p>
     <table class="data"><thead><tr><th>Build</th><th>Best action</th><th>Damage</th><th>Actions to kill</th>
       <th>Damage a second</th><th>Hit taken</th><th>Effective HP</th><th>On target</th></tr></thead><tbody>
       ${rows.map(({ label, power }) => html`<tr><td>${label}</td><td>${action(power)}</td>
@@ -32,7 +33,8 @@ function powerCard(game: Game, heading: string, rows: CheckRow[], window: typeof
 }
 
 /** The build check page: the character against its band's window, its class's benchmarks and the band's caps. */
-export function buildCheckPage(game: Game, character: AccountCharacter, check: BuildCheck) {
+export function buildCheckPage(game: Game, character: AccountCharacter, check: BuildCheck,
+  mapNames: Record<string, string>) {
   const { band } = check;
   const benchmarked = check.benchmarkJob ? jobName(game.jobIds[check.benchmarkJob.toUpperCase()]) : undefined;
   return html`<div class="card">
@@ -45,20 +47,24 @@ export function buildCheckPage(game: Game, character: AccountCharacter, check: B
       damage a second. The benchmarks are the plain builds the game is balanced around: fresh is just entering the band
       in the previous band's gear, invested is finishing the band in gear from it, and capped has every bonus at the
       band's cap.</p>
+    <p>The tables below average over a map's monsters, counting the common ones more. Hit taken is the exception: it's
+      from the monster that hits you hardest. Bosses and monsters that take a minute or more to respawn aren't
+      counted.</p>
     <p class="muted">Class mastery counts, but other account bonuses, such as Ascendancy and the Guild Hall, aren't
       counted yet, for you or for the benchmarks. Everything here is as the game last saved it.</p>
     ${benchmarked ? "" : html`<p class="muted">No band has benchmarks for ${jobName(character.classId)}, so this shows
       only your own numbers.</p>`}
   </div>
-  ${powerCard(game, `Entering ${band.name}`, check.entry, WINDOW.fresh, "A character entering the band")}
-  ${powerCard(game, `Finishing ${band.name}`, check.reference, WINDOW.invested,
+  ${powerCard(game, `Entering ${band.name}`, check.entryMaps, mapNames, check.entry, WINDOW.fresh,
+    "A character entering the band")}
+  ${powerCard(game, `Finishing ${band.name}`, check.referenceMaps, mapNames, check.reference, WINDOW.invested,
     "A character finishing the band in gear from this band")}
   <div class="card">
     <h2>Bonuses by kind</h2>
     <p>Each kind of bonus multiplies separately, so spreading bonuses across kinds beats stacking one. The table
-      shows your bonuses against the monster at the end of the band, next to the invested benchmark's and the most the
-      band is meant to allow. The boss rows show your bonuses against bosses instead. The game doesn't enforce the caps
-      yet.</p>
+      shows your highest bonus of each kind, next to the invested benchmark's and the most the band is meant to allow.
+      For race damage, for example, that's the race you have the biggest bonus against. The game doesn't enforce the
+      caps yet.</p>
     <table class="data"><thead><tr><th>Bonus</th><th>Yours</th><th>Invested benchmark</th><th>Band cap</th></tr>
       </thead><tbody>
       ${check.layers.map(({ layer, you, invested, cap }) => html`<tr><td>${layer.label}</td><td>${you}%</td>

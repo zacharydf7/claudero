@@ -1,9 +1,11 @@
 // The build check (PROGRESSION.md, phase 1): a saved character's power and layers against its band's window, its
 // class's benchmarks and the band's caps, from the same calculator the reports use.
 
-import { BANDS, KITS, power, readJson, type Band, type Benchmark, type Kind, type Power } from "./benchmark.ts";
+import {
+  BANDS, fieldMix, KITS, type Mix, power, readJson, spawnMaps, type Band, type Benchmark, type Kind, type Power,
+} from "./benchmark.ts";
 import { buildFromRows, type InventoryRow } from "./character.ts";
-import type { Game, MonsterData } from "./game.ts";
+import type { Game } from "./game.ts";
 import { LAYERS, type Layer } from "./layers.ts";
 import type { Build } from "./status.ts";
 
@@ -24,17 +26,19 @@ export type SavedCharacter = {
   mastery: number[];
 };
 
-/** One build against one monster. */
-export type CheckRow = { label: string; monster: MonsterData; power: Power };
+/** One build against a map's monsters. */
+export type CheckRow = { label: string; power: Power };
 
 export type BuildCheck = {
   band: Band;
   /** The benchmark class it's compared with: its own, or the one it came from. */
   benchmarkJob?: string;
-  /** Against the band's entry monster: the character, then the fresh benchmark. */
+  /** Against the monsters of the band's first maps: the character, then the fresh benchmark. */
   entry: CheckRow[];
-  /** Against the band's reference monster: the character, then the invested and capped benchmarks. */
+  entryMaps: string[];
+  /** Against the monsters of the band's last maps: the character, then the invested and capped benchmarks. */
   reference: CheckRow[];
+  referenceMaps: string[];
   /** Each layer any of the builds has, with the character's value, the invested benchmark's and the band's cap. */
   layers: Array<{ layer: Layer; you: number; invested?: number; cap: number }>;
 };
@@ -92,17 +96,19 @@ export function buildCheck(game: Game, character: SavedCharacter): BuildCheck {
   const band = characterBand(game, character.classId, character.baseLevel);
   const job = benchmarkFor(game, character.classId).job;
   const { benchmarks, caps } = reports();
-  const entry = game.monster(band.entry);
-  const reference = game.monster(band.reference);
+  const [entry, reference] = [game.monster(band.entry), game.monster(band.reference)];
+  const [entryMix, referenceMix] = [fieldMix(game, entry), fieldMix(game, reference)];
   const benchmark = (kind: Kind) => benchmarks.find((b) => b.band === band.key && b.job === job && b.kind === kind);
-  const row = (label: string, monster: MonsterData, of?: Build): CheckRow[] =>
-    of ? [{ label, monster, power: power(game, of, monster) }] : [];
-  const fresh = [...row("You", entry, build), ...row("Fresh benchmark", entry, benchmark("fresh")?.build)];
-  const ending = [...row("You", reference, build), ...row("Invested benchmark", reference, benchmark("invested")?.build),
-    ...row("Capped benchmark", reference, benchmark("capped")?.build)];
+  const row = (label: string, mix: Mix, of?: Build): CheckRow[] =>
+    of ? [{ label, power: power(game, of, mix) }] : [];
+  const fresh = [...row("You", entryMix, build), ...row("Fresh benchmark", entryMix, benchmark("fresh")?.build)];
+  const ending = [...row("You", referenceMix, build),
+    ...row("Invested benchmark", referenceMix, benchmark("invested")?.build),
+    ...row("Capped benchmark", referenceMix, benchmark("capped")?.build)];
   const bandCaps = caps.find((c) => c.band === band.key)?.caps ?? {};
   return {
-    band, benchmarkJob: job, entry: fresh, reference: ending,
+    band, benchmarkJob: job, entry: fresh, entryMaps: spawnMaps(game, entry), reference: ending,
+    referenceMaps: spawnMaps(game, reference),
     layers: LAYERS.map((layer) => ({ layer, you: ending[0].power.layers[layer.key] ?? 0,
       invested: ending[1]?.power.layers[layer.key], cap: bandCaps[layer.key] ?? 0 }))
       .filter((l) => l.you || l.invested || l.cap),

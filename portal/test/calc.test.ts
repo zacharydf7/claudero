@@ -1,12 +1,14 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { critChance, expectedDamage, magicDamage, targetOf, weaponDamage } from "../src/calc/battle.ts";
-import { attackSkills, bandCaps, type Benchmark, canWear, capFor } from "../src/calc/benchmark.ts";
+import {
+  ATTACKS, attackSkills, bandCaps, type Benchmark, canWear, capBuild, capFor, fieldMix, power,
+} from "../src/calc/benchmark.ts";
 import { buildCheck, characterBand } from "../src/calc/check.ts";
 import { slotOf } from "../src/calc/character.ts";
 import { Game } from "../src/calc/game.ts";
 import { SKILLS } from "../src/calc/skills.ts";
-import { layerValues } from "../src/calc/layers.ts";
+import { LAYERS, layerValues } from "../src/calc/layers.ts";
 import { runScript, type BonusCall, type ScriptContext } from "../src/calc/script.ts";
 import { geometricTimes, refineNeed } from "../src/calc/pace.ts";
 import { Bonuses, type Build, computeStatus, ownMastery, trainedClass } from "../src/calc/status.ts";
@@ -186,6 +188,40 @@ test("magicDamage_ShouldRaiseFirePillarsFlatDamageByCards_WhenGivenAMagicRaceBon
     SKILLS.WZ_FIREPILLAR, 10).damage;
   assert.equal(pillar([]), Math.trunc(662 * 2.4) - 2);
   assert.equal(pillar([bonus("bMagicAddRace", "RC_All", 100)]), Math.trunc(1324 * 2.4) - 2);
+});
+
+test("fieldMix_ShouldWeighEachOrdinaryMonsterOfItsMap_WhenGivenAMapsMonster", () => {
+  // a1_ember02 spawns 45 Soulcaps, 38 Kindleflies, 30 Coal Roaches, 23 Unfinished Archers and 18 Blazeroots, and three
+  // bosses on long timers.
+  const mix = new Map(fieldMix(game, game.monster(31492)).map(({ monster, weight }) => [monster.id, weight]));
+  assert.deepEqual([...mix].sort((a, b) => a[0] - b[0]),
+    [[31492, 45], [31493, 38], [31494, 30], [31495, 18], [31496, 23]]);
+});
+
+test("power_ShouldAverageActionsAndTakeTheHardestHit_WhenGivenAMixOfMonsters", () => {
+  const knife = novice([], true);
+  const [poring, wolf] = [game.monster(1002), game.monster(1013)];
+  const alone = [power(game, knife, [{ monster: poring, weight: 1 }], 0, ATTACKS),
+    power(game, knife, [{ monster: wolf, weight: 1 }], 0, ATTACKS)];
+  const both = power(game, knife, [{ monster: poring, weight: 3 }, { monster: wolf, weight: 1 }], 0, ATTACKS);
+  assert.equal(both.actions, Math.round((3 * alone[0].actions + alone[1].actions) / 4 * 10) / 10);
+  assert.equal(both.hitTaken, Math.max(alone[0].hitTaken, alone[1].hitTaken));
+});
+
+test("fieldMix_ShouldThrow_WhenGivenAMonsterNoMapSpawns", () => {
+  assert.throws(() => fieldMix(game, game.monster(2408)));
+});
+
+test("capBuild_ShouldReachEachCapAgainstEveryTarget_WhenTheBuildHasBonusesAgainstOne", () => {
+  const build = novice([bonus("bAddEle", "Ele_Fire", 30), bonus("bMagicAddRace", "RC_Angel", 20),
+    bonus("bMagicAtkEle", "Ele_Fire", 10), bonus("bSkillAtk", "AC_DOUBLE", 25)]);
+  const caps = Object.fromEntries(LAYERS.map(({ key }) => [key, 40]));
+  const status = computeStatus(game, capBuild(game, build, "NV_BASIC", caps));
+  for (const target of [{ race: "Angel", size: "Small", element: "Fire" },
+    { race: "Demon", size: "Large", element: "Earth" }]) {
+    assert.deepEqual(layerValues(status, target), caps);
+    assert.equal(status.bonuses.get("bSkillAtk", "NV_BASIC"), 40);
+  }
 });
 
 test("capFor_ShouldRoundOneAndAHalfTimesToTheNearest5_WhenGivenAnInvestedValue", () => {

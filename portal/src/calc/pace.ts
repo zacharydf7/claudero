@@ -2,7 +2,7 @@
 // each upgrade material's income compares with what the pace targets consume. Kill speed comes from the benchmark
 // builds; drop chances, spawns, prices and refine costs come from game.json. PACE lists the assumptions it adds.
 
-import { BANDS, type Band, type Benchmark, canWear } from "./benchmark.ts";
+import { BANDS, type Band, type Benchmark, canWear, RARE_DELAY_MS } from "./benchmark.ts";
 import type { Game, MonsterData } from "./game.ts";
 
 export const PACE = {
@@ -24,9 +24,6 @@ export const PACE = {
 
 /** The Tournament's final champions (ventures.txt 'FinalId): each run's final is one of them. */
 const TOURNAMENT_FINALS = [31454, 31455, 31456, 31457, 31458, 31459, 31460, 31461];
-
-/** A spawn waiting this long to respawn limits its kills, as a rare's or a timed pack's do. */
-const RARE_DELAY_MS = 60_000;
 
 export type Times = { median: number; p90: number };
 
