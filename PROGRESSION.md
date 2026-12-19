@@ -267,7 +267,7 @@ many of them, none may become a bottleneck either.
 
 ## Roadmap
 
-Ten phases. Measure first, then the foundation, then systems that grow gear, then content on top. Each phase ships
+Eleven phases. Measure first, then the foundation, then systems that grow gear, then content on top. Each phase ships
 when its boxes are ticked and the owner has played its gate. Sizes are relative: S is days, M is a week or two, L is
 several weeks.
 
@@ -275,6 +275,7 @@ What each phase needs first:
 
 - Phase 0 needs nothing and runs any time. Phase 1 needs only the test server from phase 0.
 - Phase 2 needs phase 1's numbers and phase 0's fixes.
+- Phase 2a (the danger pass) needs phase 2 and comes right after it.
 - Phase 2b (the Bangungot pilot) needs phase 1's pace simulation and the #191 act second parts.
 - Phase 3 needs phase 2. Phase 4 needs phase 3. Phase 5 needs phase 4.
 - Phase 3b (the shadow gear pilot) needs phase 3, and nothing waits for it.
@@ -332,6 +333,28 @@ income.
 
 Playtest: the owner plays their own main before and after on the test server. Current content still soloable?
 Anything that felt good now gone?
+
+### Phase 2a: danger pass (S)
+
+A character with high Flee is almost never hit in the field, because nearly all monster skills are attacks Flee can
+dodge. The goal is that hunting takes some healing items and a large pack is a worry, without sudden deaths.
+
+Builds: one attack that Flee can't stop, such as a bolt, a ground slam or a thrown weapon that suits the monster, on
+two or three common monsters of each field map. It replaces a normal swing, so characters who already get hit take
+little extra damage, and it never stuns, freezes or otherwise disables. Monster HIT stays as it is: each attacker from
+the third on already takes 10% off Flee, so packs do land their swings. The calculator learns these attacks, and a test
+checks the limits below on every field map, so the owner doesn't have to approve maps one by one. A map that breaks a
+limit gets a weaker attack. The numbers are starting values, tuned further on the live server.
+
+- [ ] Every field map has two or three common monsters with such an attack, each with a cooldown of at least 5 seconds
+- [ ] On every field map, one such attack takes at most 10% of max HP from an invested character of any class, and at
+  most the power window's 25% from a fresh one
+- [ ] On every field map, five monsters need at least 15 seconds to kill the band's middle class, invested and not
+  healing
+- [ ] Each type of attack is measured once on the test server and matches the calculator within 5%
+
+Playtest: the owner hunts on one mid-level map and in the Tidefall. Did I need healing items? Did a large pack worry
+me? Did any death feel unfair?
 
 ### Phase 2b: Bangungot relic pilot (S)
 
