@@ -197,8 +197,11 @@ families. Shadow gear is the first.
   "all equipment refines to +20".
 - **Shadow gear counts toward the same caps** as other gear. Ignoring DEF or MDEF, which many official sets do, gets a
   cap for each band like any other layer before a set that uses it ships.
-- **The sure path:** every piece is sold for Marks at its band camp and on the portal. A full set costs about 40 hours
-  of band play.
+- **It's found by playing.** Pieces drop from a third-class band's elites and bosses, and more often from the final
+  boss of an instance whose monsters match the band's levels. The median player finds a full set in about 20 hours of
+  band play.
+- **Marks are the sure path:** every piece is also sold for Marks at its band camp and on the portal. Buying a full set
+  takes about 40 hours of band play, so Marks fill in the piece that won't drop.
 - **Pieces that boost one skill wait for the pilot.** If its gate passes, they follow for the slowest classes first.
 
 ### Instances and currencies
@@ -351,14 +354,16 @@ event?
 ### Phase 3b: shadow gear pilot (S)
 
 Builds: four small shadow gear sets for third classes (physical, magic, tank and support), chosen from the official
-ones and retuned; refining them at our Refiner and on the portal; their Marks prices at the band camps and on the
-portal; a cap on ignoring DEF and MDEF if a set uses it; and a portal guide that compares them with charms.
+ones and retuned; their drops from elites, bosses and instances; refining them at our Refiner and on the portal; their
+Marks prices at the band camps and on the portal; a cap on ignoring DEF and MDEF if a set uses it; and a portal guide
+that compares them with charms and lists where each piece comes from.
 
 - [ ] In the calculator, neither a full set at +10 nor the same number of well-rolled charms beats the other by more
   than 10% of DPS or EHP for the set's role
 - [ ] Every benchmark still sits inside the power window with the better of the two
 - [ ] On the test server, a capped build wearing a +20 set is still clamped at the caps
-- [ ] Every piece has a Marks price, and the pace simulation puts a full set at about 40 hours of band play
+- [ ] Every piece drops in the field and in an instance, and has a Marks price. The pace simulation puts a full set at
+  about 20 hours from drops and about 40 from Marks alone
 
 Playtest: the owner plays a third class with a set, then with charms. Was choosing between them a real decision?
 
