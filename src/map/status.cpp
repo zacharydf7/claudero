@@ -583,6 +583,51 @@ uint64 SizeFixDatabase::parseBodyNode(const ryml::NodeRef& node) {
 
 SizeFixDatabase size_fix_db;
 
+const std::string LayerCapDatabase::getDefaultLocation() {
+	return std::string(db_path) + "/layer_caps.yml";
+}
+
+/**
+ * Reads and parses an entry from layer_caps.
+ * @param node: YAML node containing the entry.
+ * @return count of successfully parsed rows
+ */
+uint64 LayerCapDatabase::parseBodyNode(const ryml::NodeRef& node) {
+	static const std::array<const char*, LAYER_MAX> names = { "Race", "Size", "Element", "Class", "Skill", "AtkRate",
+		"Range", "CritDamage", "MagicRace", "MagicSize", "MagicElement", "MagicClass", "MagicSkillElement", "MatkRate",
+		"SubRace", "SubElement", "SubSize", "SubClass", "Melee", "Ranged", "MagicReduction",
+		"AccountDamage", "AccountToughness" };
+	uint16 level;
+
+	if (!this->asUInt16(node, "Level", level))
+		return 0;
+
+	std::shared_ptr<s_layer_caps> entry = std::make_shared<s_layer_caps>();
+
+	entry->level = level;
+	for (size_t layer = 0; layer < names.size(); layer++) {
+		entry->caps[layer] = INT32_MAX;
+		if (this->nodeExists(node, names[layer]) && !this->asInt32(node, names[layer], entry->caps[layer]))
+			return 0;
+	}
+	this->put(level, entry);
+
+	return 1;
+}
+
+/** Finds the caps of the band a base level is in: the entry with the highest level that isn't above it. */
+std::shared_ptr<s_layer_caps> LayerCapDatabase::findForLevel(uint16 level) {
+	std::shared_ptr<s_layer_caps> best = nullptr;
+
+	for (const auto& [from, entry] : *this) {
+		if (from <= level && (best == nullptr || from > best->level))
+			best = entry;
+	}
+	return best;
+}
+
+LayerCapDatabase layer_cap_db;
+
 const std::string EnchantgradeDatabase::getDefaultLocation(){
 	return std::string(db_path) + "/enchantgrade.yml";
 }
@@ -3820,6 +3865,122 @@ bool status_calc_cart_weight(map_session_data *sd, enum e_status_calc_weight_opt
 }
 
 /**
+ * Custom: runs the account and character progression scripts (OnPCStatCalcEvent) and takes the damage, Max HP and
+ * reduction % they add back out into account_layer, where they add up instead of each multiplying a gear layer (#198).
+ * Flat bonuses and other rates stay where the scripts put them.
+ */
+static void status_calc_account_layer(map_session_data& sd) {
+	auto& account = sd.account_layer;
+	auto each = [&sd, &account](auto&& take) {
+		auto all = [&take](auto& live, auto& layer) {
+			for (size_t i = 0; i < std::size(live); i++)
+				take(live[i], layer[i]);
+		};
+		auto& bonuses = sd.indexed_bonus;
+
+		all(sd.right_weapon.addrace, account.race);
+		all(sd.right_weapon.addele, account.ele);
+		all(sd.right_weapon.addsize, account.size);
+		all(sd.right_weapon.addclass, account.class_);
+		all(bonuses.magic_addrace, account.magic_race);
+		all(bonuses.magic_addele_script, account.magic_ele);
+		all(bonuses.magic_addsize, account.magic_size);
+		all(bonuses.magic_addclass, account.magic_class);
+		all(bonuses.magic_atk_ele, account.magic_atk_ele);
+		all(bonuses.subrace, account.sub_race);
+		all(bonuses.subele_script, account.sub_ele);
+		all(bonuses.subsize, account.sub_size);
+		all(bonuses.subclass, account.sub_class);
+		take(sd.bonus.atk_rate, account.atk);
+		take(sd.bonus.short_attack_atk_rate, account.melee);
+		take(sd.bonus.long_attack_atk_rate, account.ranged);
+		take(sd.bonus.crit_atk_rate, account.crit);
+		take(sd.matk_rate, account.matk);
+		take(sd.bonus.near_attack_def_rate, account.sub_melee);
+		take(sd.bonus.long_attack_def_rate, account.sub_ranged);
+		take(sd.bonus.magic_def_rate, account.sub_magic);
+		take(sd.hprate, account.hp);
+	};
+	std::shared_ptr<s_layer_caps> row = layer_cap_db.findForLevel(static_cast<uint16>(sd.status.base_level));
+
+	account.damage_cap = row != nullptr ? row->caps[LAYER_ACCOUNT_DAMAGE] : INT32_MAX;
+	account.toughness_cap = row != nullptr ? row->caps[LAYER_ACCOUNT_TOUGHNESS] : INT32_MAX;
+	each([](int32& live, int32& layer) { layer = live; });
+	npc_script_statcalc(sd, NPCE_STATCALC);
+	each([](int32& live, int32& layer) {
+		const int32 before = layer;
+
+		layer = live - before;
+		live = before;
+	});
+	// Max HP is toughness too, and what it uses of the cap isn't left for the reductions.
+	account.hp = std::min(account.hp, account.toughness_cap);
+	sd.hprate += account.hp;
+}
+
+/**
+ * Custom: lowers each damage and reduction layer to its band's cap (#198, PROGRESSION.md). It runs once gear, cards,
+ * affixes and account bonuses are in, and before class skills and buffs, which add on top.
+ */
+static void status_cap_layers(map_session_data& sd) {
+	std::shared_ptr<s_layer_caps> row = layer_cap_db.findForLevel(static_cast<uint16>(sd.status.base_level));
+
+	if (row == nullptr)
+		return;
+
+	// A monster's race, size, element or class counts together with the catch-all, the last index, and with the same
+	// bonuses in the arrays after the first. Whatever goes over the cap comes off the first array.
+	auto cap = [&row](e_damage_layer layer, auto& values, const auto&... others) {
+		const size_t all = std::size(values) - 1;
+		const int32 every = (values[all] + ... + others[all]);
+
+		values[all] -= std::max(every - row->caps[layer], 0);
+		for (size_t i = 0; i < all; i++) {
+			const int32 total = ((std::min(every, row->caps[layer]) + values[i]) + ... + others[i]);
+
+			values[i] -= std::max(total - row->caps[layer], 0);
+		}
+	};
+	auto& bonuses = sd.indexed_bonus;
+	auto& right = sd.right_weapon;
+	auto& left = sd.left_weapon;
+
+	// Both hands' bonuses add up (left_cardfix_to_right). Only weapons that shoot use the arrow's, and those have no
+	// left hand.
+	cap(LAYER_RACE, right.addrace, left.addrace, bonuses.arrow_addrace);
+	cap(LAYER_SIZE, right.addsize, left.addsize, bonuses.arrow_addsize);
+	cap(LAYER_ELEMENT, right.addele, left.addele, bonuses.arrow_addele);
+	cap(LAYER_CLASS, right.addclass, left.addclass, bonuses.arrow_addclass);
+	cap(LAYER_MAGIC_RACE, bonuses.magic_addrace);
+	cap(LAYER_MAGIC_SIZE, bonuses.magic_addsize);
+	cap(LAYER_MAGIC_ELEMENT, bonuses.magic_addele_script, bonuses.magic_addele);
+	cap(LAYER_MAGIC_CLASS, bonuses.magic_addclass);
+	cap(LAYER_MAGIC_SKILL_ELEMENT, bonuses.magic_atk_ele);
+	cap(LAYER_SUB_RACE, bonuses.subrace);
+	cap(LAYER_SUB_SIZE, bonuses.subsize);
+	cap(LAYER_SUB_ELEMENT, bonuses.subele_script, bonuses.subele);
+	cap(LAYER_SUB_CLASS, bonuses.subclass);
+
+	for (auto& bonus : sd.skillatk)
+		bonus.val = std::min(bonus.val, row->caps[LAYER_SKILL]);
+
+	auto capRate = [&row](e_damage_layer layer, int32& rate) { rate = std::min(rate, row->caps[layer]); };
+
+	capRate(LAYER_ATK_RATE, sd.bonus.atk_rate);
+	capRate(LAYER_RANGE, sd.bonus.short_attack_atk_rate);
+	capRate(LAYER_RANGE, sd.bonus.long_attack_atk_rate);
+	capRate(LAYER_CRIT_DAMAGE, sd.bonus.crit_atk_rate);
+	capRate(LAYER_MELEE, sd.bonus.near_attack_def_rate);
+	capRate(LAYER_RANGED, sd.bonus.long_attack_def_rate);
+	capRate(LAYER_MAGIC_REDUCTION, sd.bonus.magic_def_rate);
+
+	int32 matk = sd.matk_rate - 100;
+
+	capRate(LAYER_MATK_RATE, matk);
+	sd.matk_rate = 100 + matk;
+}
+
+/**
  * Calculates player data from scratch without counting SC adjustments
  * Should be invoked whenever players raise stats, learn passive skills or change equipment
  * @param sd: Player object
@@ -4293,7 +4454,7 @@ int32 status_calc_pc_sub(map_session_data* sd, uint8 opt)
 
 	if (!calc_permanent)
 		pc_bonus_script(sd);
-	npc_script_statcalc(*sd); // Custom: account and character progression bonuses
+	status_calc_account_layer(*sd); // Custom: account and character progression bonuses
 
 	if( sd->pd ) { // Pet Bonus
 		pet_data *pd = sd->pd;
@@ -4314,9 +4475,8 @@ int32 status_calc_pc_sub(map_session_data* sd, uint8 opt)
 	sd->bonus.double_rate += sd->bonus.double_add_rate;
 	sd->bonus.perfect_hit += sd->bonus.perfect_hit_add;
 	sd->bonus.splash_range += sd->bonus.splash_add_range;
-	// Custom: melee and ranged damage taken stop at MAX_ATTACK_DEF_RATE % less, however many bonuses add up (#185).
-	sd->bonus.near_attack_def_rate = std::min(sd->bonus.near_attack_def_rate, MAX_ATTACK_DEF_RATE);
-	sd->bonus.long_attack_def_rate = std::min(sd->bonus.long_attack_def_rate, MAX_ATTACK_DEF_RATE);
+	status_cap_layers(*sd);
+	npc_script_statcalc(*sd, NPCE_RUNCALC); // Custom: a run's own boons, past the caps like buffs
 
 	// Damage modifiers from weapon type
 	if( std::shared_ptr<s_sizefix_db> right_weapon = size_fix_db.find(sd->weapontype1); right_weapon != nullptr ){
@@ -5110,6 +5270,51 @@ static void status_save_drop_find(map_session_data& sd)
 		save(20 + class_, sd.indexed_bonus.dropaddclass[class_] + sd.indexed_bonus.dropaddclass[CLASS_ALL]);
 }
 
+/// The account layer's % against any monster, before its caps (see status_calc_account_layer)
+struct s_account_rates {
+	int32 melee, ranged; ///< Physical damage by kind of attack
+	int32 crit; ///< Critical damage, on top of those
+	int32 magic;
+	int32 reduction; ///< Less damage from every attack
+	int32 sub_melee, sub_ranged, sub_magic; ///< Less damage from one kind of attack, on top of it
+};
+
+static s_account_rates status_account_rates(const map_session_data& sd)
+{
+	const auto& account = sd.account_layer;
+	const int32 physical = account.atk + account.race[RC_ALL] + account.ele[ELE_ALL] + account.size[SZ_ALL]
+		+ account.class_[CLASS_ALL];
+
+	return {
+		physical + account.melee, physical + account.ranged, account.crit,
+		account.matk + account.magic_race[RC_ALL] + account.magic_ele[ELE_ALL] + account.magic_atk_ele[ELE_ALL]
+			+ account.magic_size[SZ_ALL] + account.magic_class[CLASS_ALL],
+		account.sub_race[RC_ALL] + account.sub_ele[ELE_ALL] + account.sub_size[SZ_ALL] + account.sub_class[CLASS_ALL],
+		account.sub_melee, account.sub_ranged, account.sub_magic
+	};
+}
+
+/**
+ * Keeps the player's account layer in the character variable AccountLayer, for the portal's build check (#198): a 1
+ * that says it's saved, the fields of s_account_rates in order and Max HP %. portal/src/calc/status.ts reads it.
+ */
+static void status_save_account_layer(map_session_data& sd)
+{
+	if (!sd.vars_ok)
+		return;
+	static const int32 name = add_str("AccountLayer");
+	const s_account_rates rates = status_account_rates(sd);
+	const int32 values[] = { 1, rates.melee, rates.ranged, rates.crit, rates.magic, rates.reduction, rates.sub_melee,
+		rates.sub_ranged, rates.sub_magic, sd.account_layer.hp };
+
+	for (uint32 i = 0; i < std::size(values); i++) {
+		const int64 reg = reference_uid(name, i);
+
+		if (pc_readglobalreg(&sd, reg) != values[i])
+			pc_setglobalreg(&sd, reg, values[i]);
+	}
+}
+
 /// Intermediate function since C++ does not have a try-finally syntax
 int32 status_calc_pc_( map_session_data* sd, uint8 opt ){
 	// Save the old script the player was attached to
@@ -5118,6 +5323,7 @@ int32 status_calc_pc_( map_session_data* sd, uint8 opt ){
 	// Store the return value of the original function
 	int32 ret = status_calc_pc_sub( sd, opt );
 	status_save_drop_find(*sd);
+	status_save_account_layer(*sd);
 
 	// If an old script is present
 	if( previous_st ){
@@ -5158,7 +5364,7 @@ void status_calc_pc_permanent(map_session_data& sd, status_data& permanent, s_pe
 	const int32 element = hands(right.addele[ELE_ALL], left.addele[ELE_ALL]);
 	const int32 size = hands(right.addsize[SZ_ALL], left.addsize[SZ_ALL]);
 	const int32 job_class = hands(right.addclass[CLASS_ALL], left.addclass[CLASS_ALL]);
-	rates.damage = race * element / 100 * size / 100 * job_class / 100 - 100;
+	rates.damage = race * element / 100 * size / 100 * job_class / 100 * (100 + sd.bonus.atk_rate) / 100 - 100;
 	const auto& bonus = sd.indexed_bonus;
 	rates.magic = (100 + bonus.magic_addrace[RC_ALL]) * (100 + bonus.magic_addele_script[ELE_ALL]) / 100
 		* (100 + bonus.magic_atk_ele[ELE_ALL]) / 100 * (100 + bonus.magic_addsize[SZ_ALL]) / 100
@@ -5166,9 +5372,23 @@ void status_calc_pc_permanent(map_session_data& sd, status_data& permanent, s_pe
 	rates.reduction = 100 - (100 - bonus.subele[ELE_ALL] - bonus.subele_script[ELE_ALL])
 		* (100 - bonus.subsize[SZ_ALL]) / 100 * (100 - bonus.weapon_subsize[SZ_ALL]) / 100
 		* (100 - bonus.subrace[RC_ALL]) / 100 * (100 - bonus.subclass[CLASS_ALL]) / 100;
-	rates.melee = sd.bonus.near_attack_def_rate;
-	rates.ranged = sd.bonus.long_attack_def_rate;
-	rates.spell = sd.bonus.magic_def_rate;
+	// The account layer is a multiplier of its own on top. What reduces one kind of attack adds to what reduces every
+	// attack, so its share goes to that kind's rate.
+	const s_account_rates account = status_account_rates(sd);
+	const int32 damage_cap = sd.account_layer.damage_cap;
+	const int32 toughness_cap = sd.account_layer.toughness_cap - sd.account_layer.hp;
+	const int32 toughness = std::min(account.reduction, toughness_cap);
+	auto with_account = [&account, toughness, toughness_cap](int32 rate, int32 own) {
+		return 100 - (100 - rate) * (100 + toughness) / (100 + std::min(account.reduction + own, toughness_cap));
+	};
+
+	rates.damage = (100 + rates.damage) * (100 + std::min(std::max(account.melee, account.ranged), damage_cap)) / 100
+		- 100;
+	rates.magic = (100 + rates.magic) * (100 + std::min(account.magic, damage_cap)) / 100 - 100;
+	rates.reduction = 100 - (100 - rates.reduction) * 100 / (100 + toughness);
+	rates.melee = with_account(sd.bonus.near_attack_def_rate, account.sub_melee);
+	rates.ranged = with_account(sd.bonus.long_attack_def_rate, account.sub_ranged);
+	rates.spell = with_account(sd.bonus.magic_def_rate, account.sub_magic);
 	rates.cast = sd.bonus.varcastrate;
 	rates.delay = sd.bonus.delayrate;
 	// Forced: status_calc_bl_ holds a recalculation back while damage is still to land, which would leave the player on
@@ -16668,11 +16888,13 @@ void status_readdb( bool reload ){
 
 	if( reload ){
 		size_fix_db.reload();
+		layer_cap_db.reload();
 		refine_db.reload();
 		status_db.reload();
 		enchantgrade_db.reload();
 	}else{
 		size_fix_db.load();
+		layer_cap_db.load();
 		refine_db.load();
 		status_db.load();
 		enchantgrade_db.load();
@@ -16701,6 +16923,7 @@ void do_init_status(void) {
 void do_final_status(void) {
 	enchantgrade_db.clear();
 	size_fix_db.clear();
+	layer_cap_db.clear();
 	refine_db.clear();
 	status_db.clear();
 	elemental_attribute_db.clear();

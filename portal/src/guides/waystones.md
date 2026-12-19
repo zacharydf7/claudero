@@ -80,7 +80,7 @@ the bottom of the chest: a piece of higher-tier gear, five Growth Shards, and a 
 a run, kills that give less EXP than the tier's floor are topped up to it, and the map's own uniques drop three times as
 often.
 
-**Fortune charges:** your account gains four a day and banks up to 28. Each Waystone chest uses one while you have
+**Fortune charges:** your account gains six a day and banks up to 42. Each Waystone chest uses one while you have
 any: it gives twice as many finds and adds a cache of the kind you pick, such as a weapon, a card or shards. To keep
 them for later, choose **Save my Fortune charges for later** at the Atlas.
 

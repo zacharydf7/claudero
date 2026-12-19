@@ -38,6 +38,8 @@ export type CaseRow = {
   /** Buffs the character casts on itself first, as "skill ID,level;..." */
   buffs?: string;
   bonus?: string;
+  /** 1 to measure the hits the monster lands on the character instead. */
+  incoming?: number;
 };
 
 /** Queues a case for BenchMeasure and waits until it's done; the character must be logged in. */

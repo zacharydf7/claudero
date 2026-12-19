@@ -287,6 +287,9 @@ export interface WaystoneProgress {
   /** The best tier cleared, or 0 for none. */
   bestTier: number;
   guardianKills: number;
+  /** Fortune charges left as the game last counted them, the day it did (days since 1970, UTC; 0 before the account's
+   * first chest) and whether the account saves them for later (npc/custom/fortune.txt). */
+  fortune: { charges: number; day: number; saved: boolean };
 }
 
 export type Author = { accountId: number | null; name: string };

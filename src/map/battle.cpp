@@ -766,6 +766,53 @@ static int32 battle_calc_cardfix_debuff( status_change& tsc, int32 rh_ele ){
 }
 
 /**
+ * Custom: the attacker's account layer against a target, in % (#198): the bonuses that apply to the hit added up, to
+ * the band's cap. Damage is multiplied by it once, apart from the gear layers.
+ * @param sd: Attacker
+ * @param tstatus: Target's status
+ * @param magic: Whether the hit is magic
+ * @param ele: The hit's element, for magic
+ * @param flag: The hit's BF_ flags, for melee or ranged
+ * @param critical: Whether the hit is critical
+ */
+static int32 battle_account_damage(const map_session_data& sd, const status_data& tstatus, bool magic, int32 ele, int32 flag, bool critical) {
+	const auto& account = sd.account_layer;
+	int32 rate;
+
+	if (magic) {
+		rate = account.matk + account.magic_race[tstatus.race] + account.magic_race[RC_ALL]
+			+ account.magic_ele[tstatus.def_ele] + account.magic_ele[ELE_ALL]
+			+ account.magic_size[tstatus.size] + account.magic_size[SZ_ALL]
+			+ account.magic_class[tstatus.class_] + account.magic_class[CLASS_ALL]
+			+ account.magic_atk_ele[ele] + account.magic_atk_ele[ELE_ALL];
+	} else {
+		rate = account.atk + (flag & BF_LONG ? account.ranged : account.melee) + (critical ? account.crit : 0)
+			+ account.race[tstatus.race] + account.race[RC_ALL] + account.ele[tstatus.def_ele] + account.ele[ELE_ALL]
+			+ account.size[tstatus.size] + account.size[SZ_ALL] + account.class_[tstatus.class_] + account.class_[CLASS_ALL];
+	}
+	return std::min(rate, account.damage_cap);
+}
+
+/**
+ * Custom: the target's account layer against an attacker, in % more effective HP (#198): the reductions that apply to
+ * the hit added up, to what Max HP leaves of the band's cap. Damage is divided by it once.
+ */
+static int32 battle_account_toughness(const map_session_data& tsd, const status_data& sstatus, int32 attack_type, int32 ele, int32 flag) {
+	const auto& account = tsd.account_layer;
+	int32 rate = account.sub_race[sstatus.race] + account.sub_race[RC_ALL]
+		+ account.sub_size[sstatus.size] + account.sub_size[SZ_ALL]
+		+ account.sub_class[sstatus.class_] + account.sub_class[CLASS_ALL];
+
+	if (ele != ELE_NONE)
+		rate += account.sub_ele[ele] + account.sub_ele[ELE_ALL];
+	if (attack_type == BF_MAGIC)
+		rate += account.sub_magic;
+	else
+		rate += flag & BF_SHORT ? account.sub_melee : account.sub_ranged;
+	return std::min(rate, account.toughness_cap - account.hp);
+}
+
+/**
  * Calculates card bonuses damage adjustments.
  * @param attack_type @see enum e_battle_flag
  * @param src Attacker
@@ -1247,6 +1294,12 @@ int32 battle_calc_cardfix(int32 attack_type, block_list *src, block_list *target
 	}
 
 #undef APPLY_CARDFIX
+
+	if (tsd != nullptr && !nk[NK_IGNOREDEFCARD] && !(attack_type == BF_WEAPON && (left & 2))) {
+		const int32 ele = nk[NK_IGNOREELEMENT] ? static_cast<int32>(ELE_NONE) : (attack_type == BF_WEAPON && (left & 1) ? lh_ele : rh_ele);
+
+		damage = damage * 100 / (100 + battle_account_toughness(*tsd, *sstatus, attack_type, ele, flag));
+	}
 
 	return (int32)cap_value(damage - original_damage, INT_MIN, INT_MAX);
 }
@@ -5699,6 +5752,11 @@ static struct Damage battle_calc_weapon_attack(block_list *src, block_list *targ
 		if (tsd && tsd->bonus.crit_def_rate != 0)
 			ATK_ADDRATE(wd.damage, wd.damage2, -tsd->bonus.crit_def_rate);
 	}
+	if (sd != nullptr) {
+		const bool critical = wd.type == DMG_CRITICAL || wd.type == DMG_MULTI_HIT_CRITICAL;
+
+		ATK_ADDRATE(wd.damage, wd.damage2, battle_account_damage(*sd, *tstatus, false, ELE_NONE, wd.flag, critical));
+	}
 #endif
 
 	switch (skill_id) {
@@ -6160,6 +6218,9 @@ struct Damage battle_calc_magic_attack(block_list *src,block_list *target,uint16
 #endif
 		}
 
+		if (sd != nullptr)
+			ad.damage += ad.damage * battle_account_damage(*sd, *tstatus, true, s_ele, ad.flag, false) / 100;
+
 		i = 0;	// pc_skillatk_bonus ratio
 
 #ifdef RENEWAL
@@ -6233,6 +6294,9 @@ struct Damage battle_calc_magic_attack(block_list *src,block_list *target,uint16
 					wd.damage += sstatus->rhw.atk2;
 				}
 #endif
+				// Custom: the account layer's magic bonus is already in ad.damage.
+				if (sd != nullptr)
+					wd.damage += wd.damage * battle_account_damage(*sd, *tstatus, false, ELE_NONE, ad.flag, false) / 100;
 				// Combine ATK and MATK
 #ifdef RENEWAL
 				ad.damage = (wd.damage + ad.damage) / 2;

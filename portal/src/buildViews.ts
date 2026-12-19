@@ -1,7 +1,8 @@
 import { html } from "hono/html";
-import { WINDOW, type Power } from "./calc/benchmark.ts";
+import { ASSUMPTIONS, WINDOW, type Power } from "./calc/benchmark.ts";
 import type { BuildCheck, CheckRow } from "./calc/check.ts";
 import type { Game } from "./calc/game.ts";
+import { ACCOUNT_CAP } from "./calc/status.ts";
 import { facts } from "./databaseViews.ts";
 import { jobName } from "./jobs.ts";
 import type { AccountCharacter } from "./store.ts";
@@ -35,7 +36,9 @@ function powerCard(game: Game, heading: string, maps: string[], mapNames: Record
 /** The build check page: the character against its band's window, its class's benchmarks and the band's caps. */
 export function buildCheckPage(game: Game, character: AccountCharacter, check: BuildCheck,
   mapNames: Record<string, string>) {
-  const { band } = check;
+  const { band, account } = check;
+  /** An account bonus as the game counts it, up to the cap. */
+  const counts = (rate: number) => Math.min(rate, ACCOUNT_CAP);
   const benchmarked = check.benchmarkJob ? jobName(game.jobIds[check.benchmarkJob.toUpperCase()]) : undefined;
   return html`<div class="card">
     <p class="muted"><a href="/characters/${character.charId}">${character.name}</a></p>
@@ -53,8 +56,7 @@ export function buildCheckPage(game: Game, character: AccountCharacter, check: B
     <p>The numbers, yours and the benchmarks', count the buffs each character has learned and can keep up on itself
       alone, like Blessing or Two-Hand Quicken. If some of them can't be up together, only one of those counts. Buffs
       from other players, potions and other items aren't counted, but your gear's own bonuses are.</p>
-    <p class="muted">Class mastery counts, but other account bonuses, such as Ascendancy and the Guild Hall, aren't
-      counted yet, for you or for the benchmarks. Everything here is as the game last saved it.</p>
+    <p class="muted">Everything here is as the game last saved it.</p>
     ${benchmarked ? "" : html`<p class="muted">No band has benchmarks for ${jobName(character.classId)}, so this shows
       only your own numbers.</p>`}
   </div>
@@ -65,13 +67,25 @@ export function buildCheckPage(game: Game, character: AccountCharacter, check: B
   <div class="card">
     <h2>Bonuses by kind</h2>
     <p>Each kind of bonus multiplies separately, so spreading bonuses across kinds beats stacking one. The table
-      shows your highest bonus of each kind, next to the invested benchmark's and the most the band is meant to allow.
-      For race damage, for example, that's the race you have the biggest bonus against. The game doesn't enforce the
-      caps yet.</p>
-    <table class="data"><thead><tr><th>Bonus</th><th>Yours</th><th>Invested benchmark</th><th>Band cap</th></tr>
+      shows your highest bonus of each kind, next to the invested benchmark's and the cap: the most that counts at your
+      base level. For race damage, for example, that's the race you have the biggest bonus against. The caps cover gear,
+      cards and the temporary bonuses items trigger, while skills and buffs add on top. Many of the caps go up when you
+      reach a new band.</p>
+    <table class="data"><thead><tr><th>Bonus</th><th>Yours</th><th>Invested benchmark</th><th>Cap</th></tr>
       </thead><tbody>
-      ${check.layers.map(({ layer, you, invested, cap }) => html`<tr><td>${layer.label}</td><td>${you}%</td>
-        <td>${invested === undefined ? "" : `${invested}%`}</td><td>${cap}%</td></tr>`)}
+      ${check.layers.map(({ layer, you, invested, cap }) => html`<tr><td>${layer.label}</td>
+        <td>${you}%${cap !== undefined && you > cap ? html` <strong>(${cap}% counts)</strong>` : ""}</td>
+        <td>${invested === undefined ? "" : `${invested}%`}</td><td>${cap === undefined ? "None" : `${cap}%`}</td></tr>`)}
     </tbody></table>
+    <h3>Account bonuses</h3>
+    <p>Progress that isn't gear, such as class mastery, Ascendancy, the Guild Hall and albums, adds up to one bonus of at
+      most ${ACCOUNT_CAP}% damage and ${ACCOUNT_CAP}% survival, which is Max HP and damage taken together.
+      ${account ? html`${character.name} has ${counts(account.melee)}% melee, ${counts(account.ranged)}% ranged and
+      ${counts(account.magic)}% magic damage and ${counts(account.hp + account.reduction)}% survival against any monster.
+      Bonuses that work only against some monsters, only on critical hits, or only against one kind of attack aren't in
+      these figures, but they count toward the same limits.`
+        : `${character.name} gets figures here after the next login; until then, only class mastery and full training
+      count.`} The benchmarks assume ${ASSUMPTIONS.accountLayer.invested}%, or ${ACCOUNT_CAP}% for the capped
+      one.</p>
   </div>`;
 }

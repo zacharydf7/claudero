@@ -5871,8 +5871,8 @@ size_t npc_script_event( map_session_data& sd, enum npce_event type ){
  * Runs the OnPCStatCalcEvent labels during the player's status calculation, at once and without an NPC like an
  * item's script, so their bonus commands add to the player's stats. They must not pause or use NPC variables.
  */
-void npc_script_statcalc( map_session_data& sd ){
-	for( struct script_event_s& evt : script_event[NPCE_STATCALC] ){
+void npc_script_statcalc( map_session_data& sd, enum npce_event type ){
+	for( struct script_event_s& evt : script_event[type] ){
 		run_script( evt.event->nd->u.scr.script, evt.event->pos, sd.id, 0 );
 	}
 }
@@ -6058,6 +6058,8 @@ const char *npc_get_script_event_name(int32 npce_index)
 		return script_config.identify_event_name;
 	case NPCE_STATCALC:
 		return script_config.statcalc_event_name;
+	case NPCE_RUNCALC:
+		return script_config.runcalc_event_name;
 	case NPCE_JOBCHANGE:
 		return script_config.jobchange_event_name;
 	default:

@@ -652,9 +652,10 @@ export class MariaDbStore implements Store {
   async accountWaystones(accountId: number): Promise<WaystoneProgress> {
     const [rows] = await this.pool.query<RowDataPacket[]>(
       "SELECT `key`, value FROM acc_reg_num WHERE account_id = ? AND `index` = 0 "
-      + "AND `key` IN ('#WayBest', '#WayGuardian')", [accountId]);
+      + "AND `key` IN ('#WayBest', '#WayGuardian', '#Fortune', '#FortuneDay', '#FortuneSave')", [accountId]);
     const value = (key: string) => Number(rows.find((row) => row.key === key)?.value ?? 0);
-    return { bestTier: value("#WayBest"), guardianKills: value("#WayGuardian") };
+    return { bestTier: value("#WayBest"), guardianKills: value("#WayGuardian"),
+      fortune: { charges: value("#Fortune"), day: value("#FortuneDay"), saved: value("#FortuneSave") > 0 } };
   }
 
   async accountHall(accountId: number): Promise<HallRecord> {

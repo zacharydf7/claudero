@@ -3,6 +3,15 @@
 Four kinds of reward stay with you for good: full training in your first class, one side quest in each act, rebirth,
 and Honors for endgame feats.
 
+## How they add up
+
+Lasting bonuses and other progress that isn't gear, such as class mastery, Ascendancy, the Guild Hall, albums and your
+account level, share one limit. Their bonuses to damage add up to 20% more damage at most, apart from bonuses to a
+single skill, which count with your gear's. Their bonuses to Max HP and to damage taken add up the same way, to 20% more
+survival at most. Rebirth's +25% Max HP is separate and doesn't count toward that. Nothing else they give is limited,
+such as stats, HIT, EXP and Item Find. Bonuses from gear and cards have limits of their own, which the build check on
+your character's page shows.
+
 ## Full training
 
 A character that changes from its first class to its second at job level 50 keeps that first class's job bonus stats

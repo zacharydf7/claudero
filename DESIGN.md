@@ -1418,7 +1418,7 @@ in depth; a few starting points:
   Corruption Shard is final and may change the tier. The Atlas and the run's brief show each Waystone's recommended
   attack and defense power (F_WayRec), from its tier and its Hardened, Armored, Savage and Hasty modifiers; advice
   only.
-- Fortune (npc/custom/fortune.txt, ENDGAME.md section 9): the account gains four charges a day and banks up to 28.
+- Fortune (npc/custom/fortune.txt, ENDGAME.md section 9): the account gains six charges a day and banks up to 42.
   Each share of a Waystone chest uses one while any are left: twice the draws and finds, plus a cache the player picks
   (a top-tier weapon, armor piece or accessory with 3 or 4 bonuses, a charm, a card of the run's monsters, or rare
   shards). The Star Atlas can save the charges for harder runs.

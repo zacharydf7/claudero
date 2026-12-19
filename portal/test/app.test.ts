@@ -1773,7 +1773,7 @@ test("characters_ShouldShowWhatTheAccountHasDone_WhenItHasProgress", async () =>
   const { get, signIn, store } = setup();
   store.acts.set(2000000, [{ act: 1, reached: 0b101, waypoints: 0b1 }]);
   store.ventures = [{ accountId: 2000000, venture: 1, stars: 0b110, clears: 2, bestTime: 0, bestTier: 0 }];
-  store.ownWaystones.set(2000000, { bestTier: 3, guardianKills: 1 });
+  store.ownWaystones.set(2000000, { bestTier: 3, guardianKills: 1, fortune: { charges: 5, day: 0, saved: true } });
   store.marks.set(2000000, 1500);
   store.playMinutes.set(2000000, 125);
   const body = await (await get("/characters", await signIn())).text();
@@ -1781,6 +1781,7 @@ test("characters_ShouldShowWhatTheAccountHasDone_WhenItHasProgress", async () =>
   assert.match(body, /<span class="muted">Hunter&#39;s Rest, Rotwood Den<\/span>/);
   assert.match(body, /<a href="\/adventures">Ventures<\/a>:<\/strong> 3 of 10\s+stars, 1 of 2 cleared\./);
   assert.match(body, /<strong>Waystones:<\/strong> best clear Tier 3, Nightmare guardian slain once\./);
+  assert.match(body, /<strong>Fortune charges:<\/strong> 6 of\s+42, saved for later\./);
   assert.match(body, /<strong>Marks:<\/strong> 1,500\./);
   assert.match(body, /<strong>Time played:<\/strong> 2h 5m\./);
 });
@@ -1820,7 +1821,19 @@ test("buildCheck_ShouldCompareTheCharacterWithItsBandsBenchmarks_WhenTheCharacte
   assert.match(body, /<h2>Entering Act 5: <a href="\/database\/maps\/a5_fild01">/);
   assert.match(body, /<td>You<\/td>[\s\S]*?<td>Fresh benchmark<\/td>/);
   assert.match(body, /<td>Invested benchmark<\/td>[\s\S]*?<td>Capped benchmark<\/td>/);
-  assert.match(body, /<th>Band cap<\/th>/);
+  assert.match(body, /<th>Cap<\/th>/);
+  assert.match(body, /gets figures here after the next login/);
+});
+
+test("buildCheck_ShouldShowTheAccountLayerAndWhatACapCuts_WhenTheGameSavedBoth", async () => {
+  const { get, signIn, store } = setup();
+  store.characters = [{ ...CHARACTER, accountId: 2000000 }];
+  // Option 13 is ATK +%, whose cap at level 99 is 40%.
+  store.inventories.set(150000, [{ ...STACK, itemId: 1610, equip: 0x2, options: [[13, 90]] }]);
+  store.characterArrayVars.set(150000, new Map([["AccountLayer", [1, 12, 5, 9, 25, 4, 3, 3, 0, 6]]]));
+  const body = await (await get("/characters/150000/build", await signIn())).text();
+  assert.match(body, /<td>ATK %<\/td>\s+<td>90% <strong>\(40% counts\)<\/strong><\/td>/);
+  assert.match(body, /has 12% melee, 5% ranged and\s+20% magic damage and 10% survival against any monster\./);
 });
 
 test("buildCheck_ShouldNotFindTheCharacter_WhenItIsAnotherAccounts", async () => {

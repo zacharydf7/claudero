@@ -1,0 +1,214 @@
+# The most each damage and reduction layer counts for, in %, by band (PROGRESSION.md, Power and caps). Written by
+# portal/src/calc/report.ts from the band benchmarks, beside portal/src/calc/caps.json: don't edit it.
+#
+# - Level             The band's first base level. A character uses the row with the highest level it has reached.
+#   Race to MatkRate  Gear's bonuses, cards and affixes included, against one target (src/map/status.hpp has the list).
+#   SubRace to MagicReduction  The same for damage taken.
+#   AccountDamage     What all account bonuses add to damage together, and to effective HP below.
+#   AccountToughness
+
+Header:
+  Type: LAYER_CAP_DB
+  Version: 1
+
+Body:
+  # Act 1
+  - Level: 1
+    Race: 60
+    Size: 75
+    Element: 40
+    Class: 30
+    Skill: 235
+    AtkRate: 40
+    Range: 85
+    CritDamage: 40
+    MagicRace: 60
+    MagicSize: 40
+    MagicElement: 40
+    MagicClass: 30
+    MagicSkillElement: 115
+    MatkRate: 40
+    SubRace: 40
+    SubElement: 40
+    SubSize: 40
+    SubClass: 40
+    Melee: 40
+    Ranged: 40
+    MagicReduction: 40
+    AccountDamage: 20
+    AccountToughness: 20
+  # Act 2
+  - Level: 33
+    Race: 60
+    Size: 95
+    Element: 40
+    Class: 30
+    Skill: 235
+    AtkRate: 40
+    Range: 85
+    CritDamage: 60
+    MagicRace: 65
+    MagicSize: 95
+    MagicElement: 65
+    MagicClass: 30
+    MagicSkillElement: 190
+    MatkRate: 40
+    SubRace: 40
+    SubElement: 40
+    SubSize: 40
+    SubClass: 40
+    Melee: 40
+    Ranged: 40
+    MagicReduction: 40
+    AccountDamage: 20
+    AccountToughness: 20
+  # Act 3
+  - Level: 57
+    Race: 105
+    Size: 120
+    Element: 80
+    Class: 30
+    Skill: 235
+    AtkRate: 40
+    Range: 85
+    CritDamage: 60
+    MagicRace: 80
+    MagicSize: 120
+    MagicElement: 65
+    MagicClass: 30
+    MagicSkillElement: 190
+    MatkRate: 40
+    SubRace: 40
+    SubElement: 40
+    SubSize: 40
+    SubClass: 40
+    Melee: 40
+    Ranged: 40
+    MagicReduction: 40
+    AccountDamage: 20
+    AccountToughness: 20
+  # Act 4
+  - Level: 73
+    Race: 105
+    Size: 120
+    Element: 80
+    Class: 30
+    Skill: 235
+    AtkRate: 40
+    Range: 115
+    CritDamage: 60
+    MagicRace: 80
+    MagicSize: 120
+    MagicElement: 80
+    MagicClass: 30
+    MagicSkillElement: 190
+    MatkRate: 40
+    SubRace: 40
+    SubElement: 45
+    SubSize: 40
+    SubClass: 40
+    Melee: 40
+    Ranged: 40
+    MagicReduction: 40
+    AccountDamage: 20
+    AccountToughness: 20
+  # Act 5
+  - Level: 87
+    Race: 135
+    Size: 120
+    Element: 80
+    Class: 30
+    Skill: 280
+    AtkRate: 40
+    Range: 115
+    CritDamage: 60
+    MagicRace: 165
+    MagicSize: 120
+    MagicElement: 110
+    MagicClass: 30
+    MagicSkillElement: 220
+    MatkRate: 40
+    SubRace: 40
+    SubElement: 45
+    SubSize: 40
+    SubClass: 40
+    Melee: 40
+    Ranged: 40
+    MagicReduction: 40
+    AccountDamage: 20
+    AccountToughness: 20
+  # Emberfall
+  - Level: 105
+    Race: 135
+    Size: 120
+    Element: 110
+    Class: 30
+    Skill: 335
+    AtkRate: 40
+    Range: 115
+    CritDamage: 60
+    MagicRace: 165
+    MagicSize: 120
+    MagicElement: 110
+    MagicClass: 30
+    MagicSkillElement: 220
+    MatkRate: 45
+    SubRace: 40
+    SubElement: 45
+    SubSize: 40
+    SubClass: 40
+    Melee: 40
+    Ranged: 40
+    MagicReduction: 40
+    AccountDamage: 20
+    AccountToughness: 20
+  # Glassfall
+  - Level: 112
+    Race: 135
+    Size: 120
+    Element: 165
+    Class: 30
+    Skill: 335
+    AtkRate: 40
+    Range: 115
+    CritDamage: 60
+    MagicRace: 165
+    MagicSize: 165
+    MagicElement: 165
+    MagicClass: 30
+    MagicSkillElement: 220
+    MatkRate: 45
+    SubRace: 40
+    SubElement: 70
+    SubSize: 40
+    SubClass: 40
+    Melee: 40
+    Ranged: 40
+    MagicReduction: 40
+    AccountDamage: 20
+    AccountToughness: 20
+  # Tidefall
+  - Level: 125
+    Race: 165
+    Size: 120
+    Element: 210
+    Class: 30
+    Skill: 335
+    AtkRate: 40
+    Range: 115
+    CritDamage: 60
+    MagicRace: 165
+    MagicSize: 165
+    MagicElement: 165
+    MagicClass: 30
+    MagicSkillElement: 220
+    MatkRate: 45
+    SubRace: 40
+    SubElement: 70
+    SubSize: 40
+    SubClass: 40
+    Melee: 40
+    Ranged: 40
+    MagicReduction: 40
+    AccountDamage: 20
+    AccountToughness: 20

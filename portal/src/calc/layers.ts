@@ -9,44 +9,47 @@ export type Layer = {
   label: string;
   /** Physical or magic damage, or damage taken. */
   kind: "physical" | "magic" | "defense";
-  /** What about the monster picks the layer's value, for the layers that differ between monsters. */
-  by?: keyof LayerTarget;
 };
 
 export const LAYERS: Layer[] = [
-  { key: "race", label: "Race damage", kind: "physical", by: "race" },
-  { key: "size", label: "Size damage", kind: "physical", by: "size" },
-  { key: "element", label: "Element damage", kind: "physical", by: "element" },
+  { key: "race", label: "Race damage", kind: "physical" },
+  { key: "size", label: "Size damage", kind: "physical" },
+  { key: "element", label: "Element damage", kind: "physical" },
   { key: "boss", label: "Boss damage", kind: "physical" },
   { key: "skill", label: "Skill damage", kind: "physical" },
   { key: "atkRate", label: "ATK %", kind: "physical" },
   { key: "range", label: "Melee or ranged damage", kind: "physical" },
   { key: "critDamage", label: "Critical damage", kind: "physical" },
   { key: "patk", label: "P.ATK", kind: "physical" },
-  { key: "magicRace", label: "Magic race damage", kind: "magic", by: "race" },
-  { key: "magicSize", label: "Magic size damage", kind: "magic", by: "size" },
-  { key: "magicElement", label: "Magic element damage", kind: "magic", by: "element" },
+  { key: "magicRace", label: "Magic race damage", kind: "magic" },
+  { key: "magicSize", label: "Magic size damage", kind: "magic" },
+  { key: "magicElement", label: "Magic element damage", kind: "magic" },
   { key: "magicBoss", label: "Magic boss damage", kind: "magic" },
   { key: "magicSkillElement", label: "Spell element damage", kind: "magic" },
   { key: "matkRate", label: "MATK %", kind: "magic" },
   { key: "smatk", label: "S.MATK", kind: "magic" },
-  { key: "subRace", label: "Race reduction", kind: "defense", by: "race" },
-  { key: "subElement", label: "Element reduction", kind: "defense", by: "element" },
-  { key: "subSize", label: "Size reduction", kind: "defense", by: "size" },
+  { key: "subRace", label: "Race reduction", kind: "defense" },
+  { key: "subElement", label: "Element reduction", kind: "defense" },
+  { key: "subSize", label: "Size reduction", kind: "defense" },
   { key: "subBoss", label: "Boss reduction", kind: "defense" },
   { key: "melee", label: "Melee reduction", kind: "defense" },
   { key: "ranged", label: "Ranged reduction", kind: "defense" },
   { key: "magicReduction", label: "Magic reduction", kind: "defense" },
 ];
 
+/** The bonus each layer reads, by name: the layer its cap comes from. */
+export const LAYER_OF: Record<string, string> = { bAddRace: "race", bAddSize: "size", bAddEle: "element",
+  bAddClass: "boss", bSkillAtk: "skill", bAtkRate: "atkRate", bShortAtkRate: "range", bLongAtkRate: "range",
+  bCritAtkRate: "critDamage", bMagicAddRace: "magicRace", bMagicAddSize: "magicSize", bMagicAddEle: "magicElement",
+  bMagicAddClass: "magicBoss", bMagicAtkEle: "magicSkillElement", bMatkRate: "matkRate", bSubRace: "subRace",
+  bSubEle: "subElement", bSubSize: "subSize", bSubClass: "subBoss", bNearAtkDef: "melee", bLongAtkDef: "ranged",
+  bMagicAtkDef: "magicReduction" };
+
 /** What a layer is measured against: a monster's race, size and element, or "All" for any monster. */
 export type LayerTarget = { race: string; size: string; element: string };
 
 const RACES = ["Formless", "Undead", "Brute", "Plant", "Insect", "Fish", "Demon", "DemiHuman", "Angel", "Dragon"];
 const ELEMENTS = ["Neutral", "Water", "Earth", "Fire", "Wind", "Poison", "Holy", "Dark", "Ghost", "Undead"];
-/** Every value a layer's `by` can take. */
-export const TARGET_VALUES: Record<keyof LayerTarget, readonly string[]> = { race: RACES, size: SIZES,
-  element: ELEMENTS };
 
 /**
  * The bonus for a target, or the best over every target when none is given, with its catch-all added. A target of
@@ -59,9 +62,8 @@ function pick(b: Bonuses, name: string, prefix: string, all: string, values: rea
 
 /** The highest bonus with this name for any target, as bSkillAtk's skills. */
 function best(b: Bonuses, name: string): number {
-  let top = 0;
-  for (const [key, value] of b.sums) if (key.startsWith(`${name}|`)) top = Math.max(top, value);
-  return top;
+  return Math.max(0, ...[...b.sums.keys()].filter((key) => key.startsWith(`${name}|`))
+    .map((key) => b.get(name, key.slice(name.length + 1))));
 }
 
 /** Each layer's value for a status, against a target or at its best. The boss layers always read against bosses. */
