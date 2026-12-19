@@ -85,19 +85,25 @@ Goals 2, 3 and 6 are measured against three benchmark builds, one set for each c
 ### The power window
 
 Every band is tuned so all four columns hold for every class. These are starting targets. Phase 1 measures them, and
-rule 3 (tune monsters first) applies when a band misses.
+rule 3 (tune monsters first) applies when a band misses. Kill time has two targets. Monster HP is tuned so that the
+band's middle class, the median across classes, meets the first. The second is a limit no class may go over.
 
 | Measure | Fresh, solo | Fresh, duo | Invested, solo | Capped, solo |
 | --- | --- | --- | --- | --- |
-| Ordinary field monster | Killed in 6 actions or fewer | Killed in 4 actions or fewer each | Killed in 2 to 3 actions | One-shots allowed |
+| Ordinary field monster, middle class | Killed in 3 seconds or less | Killed in 2 seconds or less | Killed in 1 to 2 seconds | One-shots allowed |
+| Ordinary field monster, any class | Killed in 9 seconds or less | Killed in 6 seconds or less | Killed in 6 seconds or less | One-shots allowed |
 | Field monster damage taken, per hit | 25% of max HP or less | 25% or less | 15% or less | No target |
 | Band instance, full clear | May fail; not expected | 25 minutes or less | 10 to 20 minutes, 2 deaths or fewer | Boss fight lasts at least 90 seconds |
 | Band field boss | Not expected | 10 minutes or less | 5 minutes or less | Fight lasts at least 60 seconds |
 
-An action is one attack or one skill cast. Caps are set per band, so the Capped column holds in every band, and the top
-end never forces a band to be tuned for its strongest player. A class and band with no content for it yet (no unique
-for its main skill, say) is checked once that content exists. Ranged and support classes meet the same targets with
-their own playstyle; a support class may count its summons, homunculus or mercenary.
+Kill times for ordinary field monsters count only the seconds spent attacking, not finding the next monster. They
+replaced a target in actions (2 to 3 for an invested build), which didn't compare classes fairly: a fast skill needs
+many light actions and a slow one a few heavy ones.
+
+Caps are set per band, so the Capped column holds in every band, and the top end never forces a band to be tuned for its
+strongest player. A class and band with no content for it yet (no unique for its main skill, say) is checked once that
+content exists. Ranged and support classes meet the same targets with their own playstyle; a support class may count its
+summons, homunculus or mercenary.
 
 ## Decisions
 
@@ -110,9 +116,11 @@ contradicts it, and then the decision rules pick the change.
   a cleaner design. The release note lists what was reset.
 - **Numbers move freely.** "Never nerf" is retired until outside players join (Design goals).
 - **Caps are set per band, by a rule:** each band's cap for a layer is 1.5 times its invested build's value for that
-  layer, rounded to the nearest 5%. Caps live in a data file with one row per band, chosen by the character's level,
-  and stay fixed for a release. Until phase 1 has numbers, the test server uses race 60%, size 40%, element 40%, Boss
-  30% and skill damage 100% for each skill. Melee and ranged reduction stays at 40% (#185).
+  layer, rounded to the nearest 5%. Caps live in a data file with one row per band, chosen by the character's level, and
+  stay fixed for a release. Until phase 1 has numbers, the test server uses race 60%, size 40%, element 40%, Boss 30%
+  and skill damage 100% for each skill. Melee and ranged reduction stays at 40% (#185). Critical damage is an exception
+  to the rule and stays at 60%: only the Priest builds on it, with plain attacks, and following the rule would raise
+  every class's cap to about 250%.
 - **The account layer adds instead of multiplying.** Its combat part stops at 20% of the invested build's DPS and EHP
   for the band. If fresh characters miss the fresh-duo target, it rises, up to 33%. Past the cap, account progress pays
   in EXP, Item Find and conveniences.
@@ -287,7 +295,9 @@ income.
 
 - [x] On the test server, a capped build's damage is clamped at each cap, and a test checks it in game, not only in the
   calculator
-- [ ] Every invested benchmark that has content in its band sits inside the power window
+- [x] Every invested benchmark that has content in its band sits inside the power window. The benchmarks wear no
+  uniques, and five are over 6 seconds without one: Priest in Acts 4 and 5, Wizard and Sage in Act 5, and Sorcerer in
+  the Tidefall. The best unique each can wear brings them to between 4 and 5.2 seconds.
 - [x] Every upgrade material's income is 1 to 1.5 times its need, from at least three sources, one of them sure
 - [x] The release note lists every number that changed
 

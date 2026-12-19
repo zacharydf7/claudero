@@ -271,11 +271,13 @@ def jobs():
             requires.update(own_requires.get(parent, {}))
         learnable.update(tree)
         requires.update(own_requires.get(name, {}))
-        stats.setdefault(name, {})['skills'] = learnable
+        # The tree alone spells this job without an underscore.
+        job = stats.setdefault('Super_Novice' if name == 'Supernovice' else name, {})
+        job['skills'] = learnable
         if requires:
-            stats[name]['requires'] = requires
+            job['requires'] = requires
         if inherits.get(name):
-            stats[name]['inherits'] = inherits[name]
+            job['inherits'] = inherits[name]
     for entry in body(ROOT / 'db/re/job_aspd.yml'):
         for name in flags(entry.get('Jobs')):
             stats.setdefault(name, {})['aspd'] = entry['BaseASPD']

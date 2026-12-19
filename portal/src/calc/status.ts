@@ -591,8 +591,9 @@ export function computeStatus(game: Game, build: Build): Status {
   // ASPD (status_base_amotion_pc and status_calc_bl_main, RENEWAL_ASPD).
   const left = build.equipment.find((piece) => piece.slot === "EQI_HAND_L");
   const shield = left && game.item(left.item).type === "Armor" ? game.item(left.item) : undefined;
-  let aspdBase = job.aspd?.[type] ?? 0;
-  if (shield) aspdBase += job.aspd?.Shield ?? 0;
+  // A weapon the job has no entry for gets the slowest base (JobDatabase::parseBodyNode).
+  let aspdBase = job.aspd?.[type] ?? 200;
+  if (shield) aspdBase += job.aspd?.Shield ?? 200;
   const statAspd = ranged ? stats.dex * stats.dex / 7 + stats.agi * stats.agi * 0.5
     : stats.dex * stats.dex / 5 + stats.agi * stats.agi * 0.5;
   let skillAspd = 0;

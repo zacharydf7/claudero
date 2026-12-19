@@ -1,10 +1,10 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { critChance, expectedDamage, magicDamage, targetOf, weaponDamage } from "../src/calc/battle.ts";
+import { critChance, expectedDamage, magicDamage, type SkillModel, targetOf, weaponDamage } from "../src/calc/battle.ts";
 import {
   ATTACKS, attackSkills, BANDS, bandCaps, type Benchmark, canWear, capBuild, capFor, capsFor, castCycle, fieldMix,
-  monsterHit, power, readJson, UNCAPPED,
+  middleSeconds, monsterHit, type Power, power, readJson, UNCAPPED, WINDOW, windowMisses,
 } from "../src/calc/benchmark.ts";
 import { selfBuffs, withSelfBuffs } from "../src/calc/buffs.ts";
 import { capsYaml } from "../src/calc/capsFile.ts";
@@ -280,14 +280,57 @@ test("fieldMix_ShouldWeighEachOrdinaryMonsterOfItsMap_WhenGivenAMapsMonster", ()
     [[31492, 45], [31493, 38], [31494, 30], [31495, 18], [31496, 23]]);
 });
 
-test("power_ShouldAverageActionsAndTakeTheHardestHit_WhenGivenAMixOfMonsters", () => {
+test("power_ShouldAverageSecondsAndTakeTheHardestHit_WhenGivenAMixOfMonsters", () => {
   const knife = novice([], true);
   const [poring, wolf] = [game.monster(1002), game.monster(1013)];
   const alone = [power(game, knife, [{ monster: poring, weight: 1 }], 0, ATTACKS),
     power(game, knife, [{ monster: wolf, weight: 1 }], 0, ATTACKS)];
   const both = power(game, knife, [{ monster: poring, weight: 3 }, { monster: wolf, weight: 1 }], 0, ATTACKS);
-  assert.equal(both.actions, Math.round((3 * alone[0].actions + alone[1].actions) / 4 * 10) / 10);
+  assert.ok(Math.abs(both.seconds - (3 * alone[0].seconds + alone[1].seconds) / 4) < 1e-9);
   assert.equal(both.hitTaken, Math.max(alone[0].hitTaken, alone[1].hitTaken));
+});
+
+test("power_ShouldAddNewMoonKicksDamage_WhenTheSkillIsFullMoonKick", () => {
+  const build = { ...novice([], true), job: game.jobIds.STAR_EMPEROR, skills: { SJ_FULLMOONKICK: 10, SJ_NEWMOONKICK: 7 } };
+  const mix = [{ monster: game.monster(1002), weight: 1 }];
+  const status = computeStatus(game, withSelfBuffs(game, build));
+  const hit = (name: string, level: number) => expectedDamage(game, status, PORING, SKILLS[name], level);
+  assert.equal(power(game, build, mix, undefined, "SJ_FULLMOONKICK").damage,
+    hit("SJ_FULLMOONKICK", 10) + hit("SJ_NEWMOONKICK", 7));
+});
+
+test("windowMisses_ShouldNameTheMiss_WhenPastALimitButNotAtIt", () => {
+  const { maxSeconds, maxHit } = WINDOW.invested;
+  const misses = (seconds: number, hitTaken: number) => windowMisses("invested", { seconds, hitTaken } as Power);
+  assert.deepEqual(misses(maxSeconds, maxHit), []);
+  assert.deepEqual(misses(maxSeconds + 0.1, maxHit), ["invested needs 6.1 seconds"]);
+  assert.deepEqual(misses(maxSeconds, maxHit + 1), ["invested takes 16% a hit"]);
+});
+
+test("windowMisses_ShouldNameOnlyTheKnownSlowClasses_WhenGivenTheInvestedBenchmarks", () => {
+  const benchmarks: Benchmark[] = readJson("./benchmarks.json");
+  const slow = benchmarks.filter((b) => b.kind === "invested" && windowMisses("invested", b.power).length)
+    .map((b) => `${b.band} ${b.job}`).sort();
+  // Each is inside the window once it wears a unique (PROGRESSION.md, phase 2).
+  assert.deepEqual(slow, ["act4 Priest", "act5 Priest", "act5 Sage", "act5 Wizard", "tidefall Sorcerer"]);
+});
+
+test("middleSeconds_ShouldGiveTheMedianClass_WhenGivenAnOddOrEvenNumberOfClasses", () => {
+  const classes = (...seconds: number[]) => seconds.map((value) =>
+    ({ band: "act1", kind: "invested", power: { seconds: value } })) as unknown as Benchmark[];
+  assert.equal(middleSeconds(classes(9, 1, 2), "act1", "invested"), 2);
+  assert.equal(middleSeconds(classes(9, 1, 2, 4), "act1", "invested"), 3);
+});
+
+test("middleSeconds_ShouldBeInsideThePowerWindow_WhenGivenEachBandsBenchmarks", () => {
+  const benchmarks: Benchmark[] = readJson("./benchmarks.json");
+  for (const band of BANDS) {
+    for (const kind of ["fresh", "invested"] as const) {
+      const [least, most] = WINDOW[kind].middle;
+      const seconds = middleSeconds(benchmarks, band.key, kind);
+      assert.ok(seconds >= least && seconds <= most, `${band.name} ${kind} ${seconds}`);
+    }
+  }
 });
 
 test("fieldMix_ShouldThrow_WhenGivenAMonsterNoMapSpawns", () => {
@@ -461,6 +504,37 @@ test("ownMastery_ShouldGiveTheOwnLinesRank_WhenGivenASecondOrThirdClass", () => 
   // A Gunslinger earns rank 1 only at job level 50, and a first class has no line.
   assert.equal(ownMastery(game, { ...novice(), job: 24, baseLevel: 60, jobLevel: 40 })[14], 0);
   assert.deepEqual(ownMastery(game, { ...novice(), job: 1 }), []);
+});
+
+test("attackSkills_ShouldGiveTheFirstClassesSkills_WhenTheJobIsASuperNovice", () => {
+  const names = attackSkills(game, "Super_Novice").map(({ skill }) => skill.name);
+  assert.ok(names.includes("MC_MAMMONITE") && names.includes("MG_FIREBOLT"));
+});
+
+test("attackSkills_ShouldLeaveOutSkillsNotUsableAlone_WhenTheyArePassiveOrNeedSomethingFirst", () => {
+  for (const [job, name] of [["Monk", "MO_TRIPLEATTACK"], ["Kagerou", "KO_KAIHOU"], ["Star_Gladiator", "SG_SUN_WARM"],
+    ["Star_Emperor", "SJ_STAREMPEROR"], ["Guillotine_Cross", "GC_CROSSRIPPERSLASHER"]]) {
+    assert.ok(!attackSkills(game, job).some(({ skill }) => skill.name === name), `${job} ${name}`);
+  }
+});
+
+test("castCycle_ShouldTakeNewMoonKicksTime_WhenTheSkillIsFullMoonKick", () => {
+  const status = computeStatus(game, { ...novice(), skills: { SJ_NEWMOONKICK: 5 } });
+  assert.equal(castCycle(game, status, SKILLS.SJ_FULLMOONKICK, 10), castCycle(game, status, SKILLS.SJ_NEWMOONKICK, 5));
+});
+
+test("computeStatus_ShouldAttackSlowest_WhenTheJobHasNoSpeedForItsWeapon", () => {
+  const delay = (item: number) => computeStatus(game, { ...novice(), job: game.jobIds.PRIEST,
+    equipment: [{ slot: "EQI_HAND_R", item }] }).attackDelay;
+  const [sword, mace] = [1101, 1501];
+  assert.ok(delay(sword) > 2 * delay(mace));
+});
+
+test("expectedDamage_ShouldCountTheShareOfDropsThatHit_WhenTheSkillIsCrazyWeed", () => {
+  const status = computeStatus(game, novice());
+  const damage = (skill: SkillModel) => expectedDamage(game, status, DUMMY_10, skill, 10);
+  // Level 10 is 8 drops, each covering 9 of the 25 cells it can land on.
+  assert.ok(Math.abs(damage(SKILLS.GN_CRAZYWEED) / damage(SKILLS.GN_CRAZYWEED_ATK) - 8 * 9 / 25) < 0.01);
 });
 
 test("attackSkills_ShouldLeaveOutComboSteps_WhenTheJobHasACombo", () => {

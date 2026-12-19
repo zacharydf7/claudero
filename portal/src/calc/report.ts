@@ -5,8 +5,8 @@
 
 import { writeFileSync } from "node:fs";
 import {
-  ASSUMPTIONS, BANDS, type Benchmark, bandBenchmarks, bandCaps, capBuild, fieldMix, KITS, power, rankSkills,
-  windowMisses,
+  ASSUMPTIONS, BANDS, type Benchmark, bandBenchmarks, bandCaps, capBuild, fieldMix, KITS, middleSeconds, power,
+  rankSkills, windowMisses,
 } from "./benchmark.ts";
 import { capsYaml } from "./capsFile.ts";
 import { Game } from "./game.ts";
@@ -35,7 +35,8 @@ for (const band of BANDS) {
 write("caps.json", { rule: "1.5 times the band's highest invested value, rounded to the nearest 5", bands: caps });
 write("../../../db/layer_caps.yml", capsYaml(caps));
 write("benchmarks.json", benchmarks.map((b) => ({ ...b, power: { ...b.power, damage: Math.round(b.power.damage),
-  dps: Math.round(b.power.dps), ehp: Math.round(b.power.ehp), hitTaken: Math.round(b.power.hitTaken * 10) / 10 } })));
+  dps: Math.round(b.power.dps), seconds: Math.round(b.power.seconds * 100) / 100,
+  ehp: Math.round(b.power.ehp), hitTaken: Math.round(b.power.hitTaken * 10) / 10 } })));
 
 // The report.
 const lines: string[] = ["# Phase 1 measurements", ""];
@@ -47,10 +48,12 @@ for (const row of caps) {
 }
 lines.push("", "## Power window", "",
   "Fresh builds against the monsters of the band's entry map, invested and capped builds against those of its last",
-  "map: the main action, the mean actions to kill weighted by how many of each monster spawn, and the hardest average",
-  "hit among them as a % of Max HP.", "",
-  "| Band | Class | Fresh action | Fresh actions | Fresh hit % | Invested action | Invested actions | Invested hit % | " +
-  "Capped actions | Misses |",
+  "map: the main action, the mean seconds to kill weighted by how many of each monster spawn, and the hardest average",
+  "hit among them as a % of Max HP.", "", "| Band | Middle class, fresh | Middle class, invested |", "| --- | --- | --- |",
+  ...BANDS.map((band) => `| ${band.name} | ${middleSeconds(benchmarks, band.key, "fresh").toFixed(1)} s | ` +
+    `${middleSeconds(benchmarks, band.key, "invested").toFixed(1)} s |`), "",
+  "| Band | Class | Fresh action | Fresh seconds | Fresh hit % | Invested action | Invested seconds | Invested hit % | " +
+  "Capped seconds | Misses |",
   "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |");
 for (const band of BANDS) {
   for (const kit of KITS[band.classes]) {
@@ -59,8 +62,8 @@ for (const band of BANDS) {
     if (!fresh || !invested || !capped) continue;
     const misses = [...windowMisses("fresh", fresh.power), ...windowMisses("invested", invested.power)];
     lines.push(`| ${band.name} | ${kit.job.replaceAll("_", " ")} | ${fresh.power.skill ?? "attacks"} | ` +
-      `${fresh.power.actions} | ${fresh.power.hitTaken.toFixed(1)} | ${invested.power.skill ?? "attacks"} | ` +
-      `${invested.power.actions} | ${invested.power.hitTaken.toFixed(1)} | ${capped.power.actions} | ` +
+      `${fresh.power.seconds.toFixed(1)} | ${fresh.power.hitTaken.toFixed(1)} | ${invested.power.skill ?? "attacks"} | ` +
+      `${invested.power.seconds.toFixed(1)} | ${invested.power.hitTaken.toFixed(1)} | ${capped.power.seconds.toFixed(1)} | ` +
       `${misses.join("; ") || "none"} |`);
   }
 }

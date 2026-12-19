@@ -124,6 +124,48 @@ const sura: Build = {
   equipment: [{ slot: "EQI_HAND_R", item: 1811, refine: 7 }],
 };
 
+/** Classes with the skill their benchmarks use most, each with enough other skills that the server keeps it. */
+const rogue: Build = {
+  job: 17, baseLevel: 80, jobLevel: 50, trained: 1, stats: stats({ str: 80, agi: 60, vit: 20, dex: 40 }),
+  skills: { NV_BASIC: 9, TF_MISS: 10, TF_STEAL: 10, TF_HIDING: 10, TF_POISON: 10, TF_DETOXIFY: 1, SM_SWORD: 10,
+    RG_STEALCOIN: 4, RG_BACKSTAP: 10 },
+  equipment: [{ slot: "EQI_HAND_R", item: 1219, refine: 7 }],
+};
+
+const crusader: Build = {
+  job: 14, baseLevel: 80, jobLevel: 50, trained: 1, stats: stats({ str: 80, agi: 50, vit: 40, dex: 40 }),
+  skills: { ...SWORDMAN_FILLER, SM_BASH: 10, SM_MAGNUM: 10, CR_TRUST: 10, CR_HOLYCROSS: 10 },
+  equipment: [{ slot: "EQI_HAND_R", item: 1410, refine: 7 }],
+};
+
+// From job level 70 a Super Novice who has never died gets 10 of every stat, which the calculator leaves out.
+const superNovice: Build = {
+  job: 23, baseLevel: 70, jobLevel: 69, stats: stats({ str: 70, agi: 60, vit: 20, dex: 40 }),
+  skills: { NV_BASIC: 9, MC_MAMMONITE: 10 }, equipment: [{ slot: "EQI_HAND_R", item: 1504, refine: 7 }],
+};
+
+const starGladiator: Build = {
+  job: 4047, baseLevel: 80, jobLevel: 50, trained: 1, stats: stats({ str: 80, agi: 60, vit: 20, dex: 40 }),
+  skills: { NV_BASIC: 9, TK_RUN: 10, TK_HPTIME: 10, TK_SPTIME: 10, TK_POWER: 5, TK_READYSTORM: 1, TK_STORMKICK: 7,
+    TK_JUMPKICK: 7 },
+  equipment: [{ slot: "EQI_HAND_R", item: 1551, refine: 7 }],
+};
+
+const rebellion: Build = {
+  job: 4215, baseLevel: 120, jobLevel: 50, trained: 1, stats: stats({ agi: 60, vit: 40, dex: 110, luk: 30 }),
+  skills: { NV_BASIC: 9, GS_SINGLEACTION: 10, GS_SNAKEEYE: 10, GS_CHAINACTION: 10, GS_RAPIDSHOWER: 10, GS_DESPERADO: 10,
+    RL_FIREDANCE: 10 },
+  equipment: [{ slot: "EQI_HAND_R", item: 13104, refine: 7 }, { slot: "EQI_AMMO", item: 13200 }],
+};
+
+const minstrel: Build = {
+  job: 4068, baseLevel: 120, jobLevel: 50, trained: 1, stats: stats({ agi: 40, vit: 40, int: 110, dex: 90 }),
+  skills: { NV_BASIC: 9, AC_OWL: 10, AC_VULTURE: 10, AC_CONCENTRATION: 10, AC_DOUBLE: 10, AC_SHOWER: 10,
+    BA_MUSICALLESSON: 10, BA_MUSICALSTRIKE: 5, BA_DISSONANCE: 5, BA_WHISTLE: 10, BA_ASSASSINCROSS: 10, BA_APPLEIDUN: 10,
+    WM_LESSON: 5, WM_REVERBERATION: 5 },
+  equipment: [{ slot: "EQI_HAND_R", item: 1907, refine: 7 }, { slot: "EQI_AMMO", item: 1750 }],
+};
+
 /** #Mastery with rank 3 in each of these lines (MASTERY_LINES in status.ts). */
 const rank3 = (...lines: number[]) => Array.from({ length: 18 }, (_, i) => lines.includes(i) ? 3 : 0);
 
@@ -186,6 +228,18 @@ export const CASES: BenchCase[] = [
     spheres: 10, actions: 25, wait: 3000 },
   { name: "champion-tenfoldfury", build: champion, monster: DUMMY_50, skill: "MO_FINGEROFFENSIVE", level: 5,
     bonus: "bonus bUnboundSpirit,1; bonus bHundredBeads,1;", spheres: 10, actions: 25, wait: 800, rest: 1500 },
+  // The skills some benchmarks rest on.
+  { name: "rogue-backstab", build: rogue, monster: DUMMY_50, skill: "RG_BACKSTAP", level: 10, actions: 25, wait: 2000 },
+  { name: "crusader-holycross", build: crusader, monster: DUMMY_50, skill: "CR_HOLYCROSS", level: 10, actions: 25,
+    wait: 1500 },
+  { name: "supernovice-mammonite", build: superNovice, monster: DUMMY_50, skill: "MC_MAMMONITE", level: 10, actions: 25,
+    wait: 1500 },
+  { name: "stargladiator-jumpkick", build: starGladiator, monster: DUMMY_50, skill: "TK_JUMPKICK", level: 7, actions: 25,
+    wait: 1500 },
+  { name: "rebellion-firedance", build: rebellion, monster: DUMMY_50, skill: "RL_FIREDANCE", level: 10, actions: 25,
+    wait: 1500 },
+  { name: "minstrel-reverberation", build: minstrel, monster: DUMMY_50, skill: "WM_REVERBERATION", level: 5, actions: 25,
+    wait: 2500 },
   // Kihop, then characters with their own buffs up (buffs.ts).
   { name: "taekwon-attack", build: taekwon, monster: DUMMY_50, actions: 25, wait: 1200 },
   { name: "lordknight-buffed", build: lordKnight, monster: DUMMY_50, actions: 25, wait: 1200, buffed: true },
@@ -195,6 +249,10 @@ export const CASES: BenchCase[] = [
     skill: "AC_DOUBLE", level: 10, actions: 25, wait: 1500, buffed: true },
   { name: "assassincross-buffed", build: { ...assassinCross, skills: { ...assassinCross.skills, ASC_EDP: 5 } },
     monster: DUMMY_50, skill: "ASC_BREAKER", level: 10, actions: 25, wait: 2500, buffed: true },
+  // ATK % comes before Enchant Deadly Poison's rate, which therefore doesn't raise it.
+  { name: "assassincross-atkrate", build: { ...assassinCross, skills: { ...assassinCross.skills, ASC_EDP: 5 } },
+    monster: DUMMY_50, skill: "ASC_BREAKER", level: 10, bonus: "bonus bAtkRate,40;", actions: 25, wait: 2500,
+    buffed: true },
   { name: "sura-buffed", build: sura, monster: DUMMY_50, skill: "SR_DRAGONCOMBO", level: 10, actions: 25, wait: 2000,
     buffed: true },
   { name: "warlock-buffed", build: { ...warlock, skills: { ...warlock.skills, WL_RECOGNIZEDSPELL: 5 } },

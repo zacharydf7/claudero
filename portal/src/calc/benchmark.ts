@@ -1,5 +1,5 @@
 // The benchmark builds PROGRESSION.md measures each band with (Definitions): fresh, invested and capped, for every
-// class in every band, and the power numbers the band's window checks: DPS and actions to kill against the ordinary
+// class in every band, and the power numbers the band's window checks: DPS and seconds to kill against the ordinary
 // monsters of the band's maps, and EHP against their attacks.
 
 import { atLevel, type Game, type ItemData, type MonsterData } from "./game.ts";
@@ -64,7 +64,11 @@ const CAP_FLOORS: Record<string, number> = { race: 60, magicRace: 60, boss: 30, 
 const CAP_FLOOR = 40;
 /** The most melee or ranged reduction counts for, whatever the benchmarks have (#185). */
 const MAX_ATTACK_DEF_RATE = 40;
-const FIXED_CAPS: Record<string, number> = { melee: MAX_ATTACK_DEF_RATE, ranged: MAX_ATTACK_DEF_RATE };
+/**
+ * Caps that don't follow the cap rule. Only the Priest's plain attacks use critical damage, which by the rule would cap
+ * every class's at about 250.
+ */
+const FIXED_CAPS: Record<string, number> = { melee: MAX_ATTACK_DEF_RATE, ranged: MAX_ATTACK_DEF_RATE, critDamage: 60 };
 /** Layers the game doesn't cap: gear gives no P.ATK or S.MATK before the fourth classes. */
 export const UNCAPPED = new Set(["patk", "smatk"]);
 
@@ -146,25 +150,33 @@ function poolOf(slot: Slot, weapon: string): number {
 }
 
 /**
- * Modeled skills that can't be a build's repeated action: combo steps the server refuses outside their combo
- * (skill_check_condition_castbegin), Asura Strike, which spends all SP, Raid and Shadow Slash, which need Hiding
- * first, Quick Draw Shot, Eternal Slash and Counter Slash, which wait for a Chain Action or a block, and Sight Blaster,
- * which waits for a monster to come close.
+ * Modeled skills that can't be a build's repeated action, because of what the server asks for before each use
+ * (skill_check_condition_castbegin and skill_db's Requires): an earlier combo step, Chain Action, a block, Rolling
+ * Cutter's counters, Espa's window, Hiding, Sight, water, 10 charms, a felt map or a PvP map. New Moon
+ * Kick's second cast only ends what the first began. Asura
+ * Strike spends all SP, and Sight Blaster waits for a monster to come close.
  */
 const NOT_REPEATABLE = new Set(["MO_CHAINCOMBO", "MO_COMBOFINISH", "CH_TIGERFIST", "CH_CHAINCRUSH", "TK_TURNKICK",
   "TK_STORMKICK", "TK_DOWNKICK", "TK_COUNTER", "SR_FALLENEMPIRE", "SJ_SOLARBURST", "HT_POWER", "MO_EXTREMITYFIST",
-  "RG_RAID", "NJ_KIRIKAGE", "RL_QD_SHOT", "SHC_ETERNAL_SLASH", "GC_COUNTERSLASH", "WZ_SIGHTBLASTER"]);
+  "RG_RAID", "NJ_KIRIKAGE", "RL_QD_SHOT", "SHC_ETERNAL_SLASH", "GC_COUNTERSLASH", "WZ_SIGHTBLASTER", "GC_WEAPONCRUSH",
+  "GC_CROSSRIPPERSLASHER", "SP_SWHOO", "AS_GRIMTOOTH", "WZ_SIGHTRASHER", "WZ_WATERBALL", "KO_KAIHOU",
+  "SG_SUN_WARM", "SG_MOON_WARM", "SG_STAR_WARM", "SJ_STAREMPEROR", "SJ_BOOKOFCREATINGSTAR", "SJ_NEWMOONKICK"]);
 
 /** Each damaging skill the job can learn that the calculator models and a build can repeat, at its top level. */
 export function attackSkills(game: Game, job: string): Array<{ skill: SkillModel; level: number }> {
   const tree = game.job(game.jobIds[job.toUpperCase()]).skills ?? {};
-  return Object.entries(tree).filter(([name]) => SKILLS[name] && !NOT_REPEATABLE.has(name))
+  return Object.entries(tree)
+    .filter(([name]) => SKILLS[name] && !NOT_REPEATABLE.has(name) && game.skill(name).target !== "Passive")
     .map(([name, level]) => ({ skill: SKILLS[name], level }));
 }
 
 /** Milliseconds between casts: cast time after DEX and INT, then the longest of after-cast delay, cooldown and motion. */
 export function castCycle(game: Game, status: Status, skill: SkillModel | undefined, level: number): number {
   if (!skill) return status.attackDelay;
+  // Full Moon Kick is instant, but each one uses up New Moon Kick, whose cast and cooldown set the pace.
+  if (skill.name === "SJ_FULLMOONKICK") {
+    return castCycle(game, status, SKILLS.SJ_NEWMOONKICK, status.build.skills.SJ_NEWMOONKICK);
+  }
   const data = game.skill(skill.name);
   const b = status.bonuses;
   const buffs = status.build.buffs ?? {};
@@ -186,9 +198,9 @@ export function castCycle(game: Game, status: Status, skill: SkillModel | undefi
 export type Power = {
   /** The best action: a skill name, or none for plain attacks. */
   skill?: string;
-  /** Expected damage of one action and actions to kill, each the spawn-weighted mean over the map's monsters. */
+  /** Expected damage of one action and seconds to kill, each the spawn-weighted mean over the map's monsters. */
   damage: number;
-  actions: number;
+  seconds: number;
   dps: number;
   /** Max HP divided by the share of a monster's hits that gets through, the same mean. */
   ehp: number;
@@ -270,11 +282,17 @@ function mean(mix: Mix, value: (monster: MonsterData, index: number) => number):
   return mix.reduce((sum, { monster, weight }, index) => sum + weight * value(monster, index), 0) / total;
 }
 
-/** One action's expected damage against each of the mix's monsters, and its mean DPS. */
+/**
+ * One action's expected damage against each of the mix's monsters, its cycle in milliseconds and its mean DPS. Full Moon
+ * Kick's action includes the New Moon Kick it uses up.
+ */
 function actionPower(game: Game, status: Status, mix: Mix, targets: Target[], skill: SkillModel | undefined,
   level: number) {
-  const damage = targets.map((target) => expectedDamage(game, status, target, skill, level));
-  return { damage, dps: mean(mix, (_, i) => damage[i]) * 1000 / castCycle(game, status, skill, level) };
+  const damage = targets.map((target) => expectedDamage(game, status, target, skill, level) +
+    (skill?.name === "SJ_FULLMOONKICK"
+      ? expectedDamage(game, status, target, SKILLS.SJ_NEWMOONKICK, status.build.skills.SJ_NEWMOONKICK) : 0));
+  const cycle = castCycle(game, status, skill, level);
+  return { damage, cycle, dps: mean(mix, (_, i) => damage[i]) * 1000 / cycle };
 }
 
 /** The skills the build can use: learned, modeled and allowed with its weapon, at the level it has. */
@@ -286,7 +304,7 @@ function usableSkills(game: Game, build: Build, status: Status): Array<{ skill: 
 
 /**
  * The build's power against a map's monsters, with its self-buffs up: its best action by mean DPS, the spawn-weighted
- * mean of its damage, actions to kill and EHP, the hardest hit any of them lands, and its best value of each layer.
+ * mean of its damage, seconds to kill and EHP, the hardest hit any of them lands, and its best value of each layer.
  * `share` replaces the build's account layer with that % of damage and of toughness. With `only`, it uses just that
  * skill, or plain attacks for ATTACKS.
  */
@@ -299,7 +317,7 @@ export function power(game: Game, build: Build, mix: Mix, share?: number, only?:
   const targets = mix.map(({ monster }) => targetOf(monster));
   let best = { skill: undefined as string | undefined, ...actionPower(game, status, mix, targets, undefined, 1) };
   if (only !== ATTACKS) {
-    if (only) best = { skill: only, damage: targets.map(() => 0), dps: 0 };
+    if (only) best = { skill: only, damage: targets.map(() => 0), cycle: Infinity, dps: 0 };
     for (const { skill, level } of usableSkills(game, build, status)) {
       if (only && skill.name !== only) continue;
       const action = actionPower(game, status, mix, targets, skill, level);
@@ -309,7 +327,7 @@ export function power(game: Game, build: Build, mix: Mix, share?: number, only?:
   const hits = mix.map(({ monster }) => monsterHit(monster, status));
   const actions = mean(mix, (monster, i) => Math.ceil((monster.hp ?? 1) / Math.max(1, best.damage[i])));
   return {
-    skill: best.skill, damage: mean(mix, (_, i) => best.damage[i]), actions: Math.round(actions * 10) / 10,
+    skill: best.skill, damage: mean(mix, (_, i) => best.damage[i]), seconds: actions * best.cycle / 1000,
     dps: best.dps, ehp: mean(mix, (_, i) => status.maxHp * hits[i].raw / hits[i].taken),
     hitTaken: Math.max(...hits.map((hit) => hit.taken)) / Math.max(1, status.maxHp) * 100,
     layers: layerValues(status),
@@ -441,7 +459,7 @@ export function bareBuild(game: Game, kit: Kit, level: number, refine: number): 
   const build: Build = {
     job: job.id, baseLevel, jobLevel: job.maxJobLevel ?? 50, skills: { ...(job.skills ?? {}) },
     stats: allocateStats(game, baseLevel, cap, kit.stats), equipment: baseGear(game, kit, baseLevel, refine),
-    trained: trainedClass(game, job.id) ? 1 : 0,
+    trained: trainedClass(game, job.id) ? 1 : 0, caps: FIXED_CAPS,
   };
   return { ...build, mastery: ownMastery(game, build) };
 }
@@ -490,18 +508,28 @@ export function outfit(game: Game, build: Build, kit: Kit, band: Band, mix: Mix)
 
 export type Benchmark = { band: string; job: string; kind: Kind; build: Build; power: Power };
 
-/** The power window's field monster targets (PROGRESSION.md): actions to kill and % of Max HP taken per hit. */
+/**
+ * The power window's field monster targets (PROGRESSION.md): the seconds the band's middle class takes to kill, the most
+ * any class may take, and the most a hit may take of Max HP, in %.
+ */
 export const WINDOW = {
-  fresh: { minActions: 1, maxActions: 6, maxHit: 25 },
-  invested: { minActions: 2, maxActions: 3, maxHit: 15 },
+  fresh: { middle: [0, 3], maxSeconds: 9, maxHit: 25 },
+  invested: { middle: [1, 2], maxSeconds: 6, maxHit: 15 },
 };
+
+/** The seconds a band's middle class takes to kill with its fresh or invested build: the median across classes. */
+export function middleSeconds(benchmarks: Benchmark[], band: string, kind: "fresh" | "invested"): number {
+  const seconds = benchmarks.filter((b) => b.band === band && b.kind === kind).map((b) => b.power.seconds)
+    .sort((a, b) => a - b);
+  const half = seconds.length / 2;
+  return (seconds[Math.ceil(half) - 1] + seconds[Math.floor(half)]) / 2;
+}
 
 /** How a fresh or invested benchmark misses the window, or nothing when it holds. */
 export function windowMisses(kind: "fresh" | "invested", power: Power): string[] {
   const target = WINDOW[kind];
   const misses: string[] = [];
-  if (power.actions > target.maxActions) misses.push(`${kind} needs ${power.actions} actions`);
-  if (power.actions < target.minActions) misses.push(`${kind} kills in ${power.actions}`);
+  if (power.seconds > target.maxSeconds) misses.push(`${kind} needs ${power.seconds.toFixed(1)} seconds`);
   if (power.hitTaken > target.maxHit) misses.push(`${kind} takes ${power.hitTaken.toFixed(0)}% a hit`);
   return misses;
 }

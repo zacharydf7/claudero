@@ -21,7 +21,7 @@ Body:
     Skill: 235
     AtkRate: 40
     Range: 85
-    CritDamage: 40
+    CritDamage: 60
     MagicRace: 60
     MagicSize: 40
     MagicElement: 40
@@ -41,7 +41,7 @@ Body:
   - Level: 33
     Race: 60
     Size: 95
-    Element: 40
+    Element: 115
     Class: 30
     Skill: 235
     AtkRate: 40
@@ -64,9 +64,9 @@ Body:
     AccountToughness: 20
   # Act 3
   - Level: 57
-    Race: 105
+    Race: 75
     Size: 120
-    Element: 80
+    Element: 115
     Class: 30
     Skill: 235
     AtkRate: 40
@@ -89,13 +89,13 @@ Body:
     AccountToughness: 20
   # Act 4
   - Level: 73
-    Race: 105
+    Race: 90
     Size: 120
-    Element: 80
+    Element: 115
     Class: 30
     Skill: 235
     AtkRate: 40
-    Range: 115
+    Range: 90
     CritDamage: 60
     MagicRace: 80
     MagicSize: 120
@@ -104,7 +104,7 @@ Body:
     MagicSkillElement: 190
     MatkRate: 40
     SubRace: 40
-    SubElement: 45
+    SubElement: 40
     SubSize: 40
     SubClass: 40
     Melee: 40
@@ -116,15 +116,15 @@ Body:
   - Level: 87
     Race: 135
     Size: 120
-    Element: 80
+    Element: 115
     Class: 30
     Skill: 280
     AtkRate: 40
-    Range: 115
+    Range: 110
     CritDamage: 60
     MagicRace: 165
     MagicSize: 120
-    MagicElement: 110
+    MagicElement: 80
     MagicClass: 30
     MagicSkillElement: 220
     MatkRate: 40
@@ -141,18 +141,18 @@ Body:
   - Level: 105
     Race: 135
     Size: 120
-    Element: 110
+    Element: 115
     Class: 30
     Skill: 335
     AtkRate: 40
-    Range: 115
+    Range: 110
     CritDamage: 60
     MagicRace: 165
     MagicSize: 120
-    MagicElement: 110
+    MagicElement: 165
     MagicClass: 30
     MagicSkillElement: 220
-    MatkRate: 45
+    MatkRate: 40
     SubRace: 40
     SubElement: 45
     SubSize: 40
@@ -170,14 +170,14 @@ Body:
     Class: 30
     Skill: 335
     AtkRate: 40
-    Range: 115
+    Range: 110
     CritDamage: 60
     MagicRace: 165
     MagicSize: 165
     MagicElement: 165
     MagicClass: 30
     MagicSkillElement: 220
-    MatkRate: 45
+    MatkRate: 40
     SubRace: 40
     SubElement: 70
     SubSize: 40
@@ -195,14 +195,14 @@ Body:
     Class: 30
     Skill: 335
     AtkRate: 40
-    Range: 115
+    Range: 110
     CritDamage: 60
     MagicRace: 165
     MagicSize: 165
     MagicElement: 165
     MagicClass: 30
     MagicSkillElement: 220
-    MatkRate: 45
+    MatkRate: 40
     SubRace: 40
     SubElement: 70
     SubSize: 40

@@ -268,8 +268,9 @@ const MODELS: Record<string, Entry> = {
       50 * skill(c, "GN_REMODELING_CART");
     return on(c, "SC_BIONIC_WOODENWARRIOR") ? ratio * 2 : ratio;
   }, area: true },
-  // Damage comes from GN_CRAZYWEED_ATK: assumes all 3 + level / 2 drops land on the target, 2 hits each.
-  GN_CRAZYWEED: { ratio: crazyWeed, hits: (c) => (3 + Math.trunc(c.level / 2)) * 2, area: true },
+  // Damage comes from GN_CRAZYWEED_ATK: 3 + level / 2 drops of 2 hits, each on a random cell within 2 of the target and
+  // reaching 1 cell around it, so 9 in 25 hit.
+  GN_CRAZYWEED: { ratio: crazyWeed, hits: (c) => (3 + Math.trunc(c.level / 2)) * 2 * 9 / 25, area: true },
   GN_CRAZYWEED_ATK: { ratio: crazyWeed, area: true },
   GN_DEMONIC_FIRE: { ratio: (r, c) => {
     if (c.level > 20) return r + 10 + 20 * (c.level - 20) + 10 * st(c).int;

@@ -482,7 +482,7 @@ OnInit:
 	.SealItem = 60056;
 	.SealChance = 24;
 	setarray .MaterialLevel,   1,  33,  57,  73,  87, 105, 112, 125;
-	setarray .MaterialRate,  100, 100, 100, 107, 124, 123, 137, 195;
+	setarray .MaterialRate,  100, 106, 114, 125, 133, 118, 130, 149;
 	.AlbumPageChance = 5;	// out of 10000
 	.SealEliteChance = 50;	// before the elite's drop rate (elite_drop_rate), which makes it 2%
 	.SealBossChance = 1000;

@@ -77,12 +77,6 @@ function percentiles(values: number[]): Times {
   return { median: at(0.5), p90: at(0.9) };
 }
 
-/** Seconds one build takes per kill: its actions times the time each takes. */
-function killSeconds(benchmark: Benchmark): number {
-  const { actions, damage, dps } = benchmark.power;
-  return dps > 0 ? actions * damage / dps : Infinity;
-}
-
 /**
  * The median player's kills per hour in a band: for each class, the average of its fresh and invested kill times plus
  * travel, and the median of those across classes.
@@ -92,8 +86,7 @@ export function killsPerHour(benchmarks: Benchmark[], band: Band): number {
   for (const invested of benchmarks.filter((b) => b.band === band.key && b.kind === "invested")) {
     const fresh = benchmarks.find((b) => b.band === band.key && b.kind === "fresh" && b.job === invested.job);
     if (!fresh) continue;
-    const seconds = (killSeconds(fresh) + killSeconds(invested)) / 2 + PACE.travelSeconds;
-    if (Number.isFinite(seconds)) rates.push(3600 / seconds);
+    rates.push(3600 / ((fresh.power.seconds + invested.power.seconds) / 2 + PACE.travelSeconds));
   }
   return percentiles(rates).median ?? 0;
 }
