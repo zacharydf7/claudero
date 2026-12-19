@@ -33,6 +33,8 @@ export type CaseRow = {
   ground?: number;
   actions?: number;
   wait_ms?: number;
+  rest_ms?: number;
+  spheres?: number;
   bonus?: string;
 };
 
@@ -41,7 +43,7 @@ export async function runCase(db: Connection, row: CaseRow): Promise<number> {
   const values = { skill_id: 0, skill_lv: 0, ground: 0, actions: 0, wait_ms: 0, bonus: "", ...row };
   const [inserted] = await db.query<ResultSetHeader>("INSERT INTO bench_case SET ?", [values]);
   const id = inserted.insertId;
-  const deadline = Date.now() + 120_000 + values.actions * values.wait_ms;
+  const deadline = Date.now() + 120_000 + values.actions * (values.wait_ms + (values.rest_ms ?? 0));
   for (;;) {
     const [rows] = await db.query<RowDataPacket[]>("SELECT state FROM bench_case WHERE id = ?", [id]);
     if (rows[0]?.state === 2) return id;

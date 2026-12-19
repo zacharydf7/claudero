@@ -10292,6 +10292,10 @@ int32 skill_vfcastfix(block_list *bl, double time, uint16 skill_id, uint16 skill
 
 	status_change *sc = status_get_sc(bl);
 	map_session_data *sd = BL_CAST(BL_PC, bl);
+
+	if (skill_id == MO_FINGEROFFENSIVE && sd != nullptr && sd->bonus.unbound_spirit > 0)
+		return 0; // bUnboundSpirit: Finger Offensive has no cast time.
+
 	int32 fixed = skill_get_fixed_cast(skill_id, skill_lv), fixcast_r = 0, varcast_r = 0, reduce_cast_rate = 0;
 	uint8 flag = skill_get_castnodex(skill_id);
 

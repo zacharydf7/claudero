@@ -317,7 +317,9 @@ export function weaponDamage(game: Game, status: Status, target: Target, skill?:
   };
   const overrefineAverage = (roll: number) =>
     w.overrefine > 0 ? average(1, w.overrefine, (o) => one(roll, o)) : one(roll, 0);
-  const perHit = crit ? overrefineAverage(atkMax) : average(atkMin, atkMax, overrefineAverage);
+  // Last Rite's Unbroken Will (bBreakerWill) always rolls the weapon's highest ATK for Soul Destroyer.
+  const highest = crit || skill?.name === "ASC_BREAKER" && status.bonuses.get("bBreakerWill") > 0;
+  const perHit = highest ? overrefineAverage(atkMax) : average(atkMin, atkMax, overrefineAverage);
   const div = skill?.hits?.(context) ?? (atLevel(data?.hits, level, 1) as number);
   const hits = Math.max(1, Math.abs(div));
   let damage = div > 0 ? perHit * div : perHit;

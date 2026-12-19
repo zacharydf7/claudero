@@ -6,7 +6,8 @@
 //= arrives on one of them from here goes back beside the guide (OnPCLoadMapEvent below). The first time any of an
 //= account's characters is there when an instance's last boss falls, it gets a one-time Legacy XP reward, as for an
 //= MVP's first kill (F_MemKill, a kill hook). Those bosses are spawned with a death event, which skips the kill hooks
-//= unless UMOB_KILLEVENT is set, so the official scripts set it on each (marked Custom).
+//= unless UMOB_KILLEVENT is set, so the official scripts set it on each (marked Custom). Bangungot Hospital's nurse is
+//= out of reach too, so its completion reward is paid then as well, on that first clear only.
 //============================================================
 
 -	script	MemoryInstances	-1,{
@@ -16,7 +17,8 @@ OnInit:
 	// Each instance: its instance_db.yml name, the name shown, the camp that lists it, the base level it takes, the
 	// level range its recommended power comes from (its entry level to its last boss's), the party it was built for,
 	// the quest whose timer is its cooldown, the quests set on entry, the quests cleared when the cooldown ends, the
-	// quests set before entry when not begun (instances that read them inside), and its last boss with its map.
+	// quests set before entry when not begun (instances that read them inside), its last boss with its map, and the item
+	// and amount its official quest pays for a clear, where the entrance NPC that pays it is out of reach.
 	setarray $@MemName$, "Orc's Memory", "Endless Tower", "Sealed Catacomb", "Nidhoggur's Nest",
 		"Bangungot Hospital 2F", "Old Glast Heim";
 	setarray $@MemLabel$, "Orc's Memory", "Endless Tower", "Sealed Shrine", "Nidhogg's Nest", "Bangungot Hospital",
@@ -26,12 +28,14 @@ OnInit:
 	setarray $@MemPowerLv, 35, 50, 75, 90, 100, 130;
 	setarray $@MemBossLv, 80, 99, 98, 117, 115, 150;
 	setarray $@MemParty, 3, 4, 4, 6, 3, 5;
-	setarray $@MemCool, 12059, 60200, 3040, 3135, 9223, 12317;
-	setarray $@MemSet$, "12059", "60200,60201", "3040", "3135,3136", "9222,9223,9224", "12317";
+	setarray $@MemCool, 12059, 60200, 3040, 3135, 9224, 12317;
+	setarray $@MemSet$, "12059", "60200,60201", "3040", "3135,3136", "9222,9224", "12317";
 	setarray $@MemErase$, "12059", "60200,60201", "3040,3041,3045", "3135,3136", "9222,9223,9224", "12317,12322";
 	setarray $@MemPre$, "", "", "", "", "", "12318";
 	setarray $@MemBoss, 1984, 1956, 1929, 2022, 2317, 2476;
 	setarray $@MemBossMap$, "2@orcs", "6@tower", "2@cata", "2@nyd", "1@ma_h", "2@gl_k";
+	setarray $@MemReward, 0, 0, 0, 0, 6499, 0;	// Ancient Grudge
+	setarray $@MemRewardN, 0, 0, 0, 0, 7, 0;
 	// Where each act's guide stands, as the instance guides' own exits (instances.txt).
 	setarray $@MemBackX, 0, 48, 346, 170, 214, 115;
 	setarray $@MemBackY, 0, 126, 206, 95, 188, 154;
@@ -168,7 +172,7 @@ function	script	F_MemEnter	{
 }
 
 // F_MemKill (a kill hook, killhook.txt): the first time any of an account's characters is there when a Memory
-// Instance's last boss falls, a one-time Legacy XP reward, as for an MVP's first kill.
+// Instance's last boss falls, a one-time Legacy XP reward, as for an MVP's first kill, and its completion reward.
 function	script	F_MemKill	{
 	.@i = inarray($@MemBoss, getarg(0));
 	if (.@i < 0)
@@ -181,6 +185,15 @@ function	script	F_MemKill	{
 			continue;
 		#MemCleared |= 1 << .@i;
 		callfunc "F_LegacyAddXP", $@LegacyMvp, "first clear of " + $@MemLabel$[.@i];
+		if (!$@MemReward[.@i])
+			continue;
+		if (checkweight($@MemReward[.@i], $@MemRewardN[.@i]))
+			getitem $@MemReward[.@i], $@MemRewardN[.@i];
+		else {
+			getmapxy(.@map$, .@x, .@y, BL_PC);
+			makeitem $@MemReward[.@i], $@MemRewardN[.@i], .@map$, .@x, .@y, 1, getcharid(0);
+			dispbottom getitemname($@MemReward[.@i]) + " x" + $@MemRewardN[.@i] + " didn't fit in your bag. It's at your feet.";
+		}
 	}
 	return;
 }

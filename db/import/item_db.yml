@@ -26145,7 +26145,7 @@ Body:
       NoSell: true
     Script: |
       bonus2 bSkillAtk,"ASC_BREAKER",100;
-      bonus2 bSkillDelay,"ASC_BREAKER",-2100;
+      bonus2 bSkillDelay,"ASC_BREAKER",-750;
       bonus bStr,20;
       bonus bInt,20;
       bonus2 bSkillReap,"ASC_BREAKER",5000;

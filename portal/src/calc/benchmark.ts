@@ -164,9 +164,12 @@ export function castCycle(game: Game, status: Status, skill: SkillModel | undefi
   const variable = atLevel(data.cast, level, 0) * statFactor *
     Math.max(0, 1 + (b.get("bVariableCastrate") + b.get("bCastrate") + b.get("bCastrate", skill.name)) / 100);
   const fixed = atLevel(data.fixedCast, level, 0) * Math.max(0, 1 + b.get("bFixedCastrate") / 100);
-  const delay = atLevel(data.delay, level, 0) * Math.max(0, 1 + b.get("bDelayrate") / 100);
+  const delay = Math.max(0, atLevel(data.delay, level, 0) + b.get("bSkillDelay", skill.name)) *
+    Math.max(0, 1 + b.get("bDelayrate") / 100);
   const cooldown = Math.max(0, atLevel(data.cooldown, level, 0) + b.get("bSkillCooldown", skill.name));
-  return Math.max(variable + fixed + Math.max(delay, cooldown, status.attackDelay / 2), 100);
+  // Tenfold Fury's Unbound Spirit (bUnboundSpirit) takes Throw Spirit Sphere's whole cast time away.
+  const cast = skill.name === "MO_FINGEROFFENSIVE" && b.get("bUnboundSpirit") ? 0 : variable + fixed;
+  return Math.max(cast + Math.max(delay, cooldown, status.attackDelay / 2), 100);
 }
 
 export type Power = {

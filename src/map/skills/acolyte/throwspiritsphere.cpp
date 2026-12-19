@@ -18,9 +18,9 @@ void SkillThrowSpiritSphere::modifyDamageData(Damage& dmg, const block_list& src
 	if (sd != nullptr) {
 		if (battle_config.finger_offensive_type)
 			dmg.div_ = 1;
-#ifndef RENEWAL
 		else if (sd->bonus.hundred_beads > 0) // bHundredBeads: a hit for each sphere thrown
 			dmg.div_ = max(1, sd->spiritball_old);
+#ifndef RENEWAL
 		else if ((sd->spiritball + sd->spiritball_old) < dmg.div_)
 			dmg.div_ = sd->spiritball + sd->spiritball_old;
 #endif
@@ -41,10 +41,13 @@ void SkillThrowSpiritSphere::castendDamageId(block_list* src, block_list* target
 void SkillThrowSpiritSphere::calculateSkillRatio(const Damage* wd, const block_list* src, const block_list* target, uint16 skill_lv, int32& base_skillratio, int32 mflag) const {
 #ifdef RENEWAL
 	const status_change* tsc = status_get_sc(target);
+	const map_session_data* sd = BL_CAST(BL_PC, src);
 
 	base_skillratio += 500 + skill_lv * 200;
 	if (tsc && tsc->getSCE(SC_BLADESTOP))
 		base_skillratio += base_skillratio / 2;
+	if (sd != nullptr && sd->bonus.hundred_beads > 0) // bHundredBeads: each sphere hits for half the usual throw
+		base_skillratio /= 2;
 #else
 	base_skillratio += 50 * skill_lv;
 #endif

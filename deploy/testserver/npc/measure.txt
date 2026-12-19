@@ -25,16 +25,18 @@ OnInit:
 
 OnCase:
 	.@id = $@BenchCase;
-	query_sql "SELECT `account_id`, `mob_id`, `skill_id`, `skill_lv`, `ground`, `actions`, `wait_ms`, `bonus` FROM `bench_case` WHERE `id` = " + .@id,
-		.@aid, .@mob, .@skill, .@lv, .@ground, .@actions, .@wait, .@bonus$;
+	query_sql "SELECT `account_id`, `mob_id`, `skill_id`, `skill_lv`, `ground`, `actions`, `wait_ms`, `bonus`, `rest_ms`, `spheres` FROM `bench_case` WHERE `id` = " + .@id,
+		.@aid, .@mob, .@skill, .@lv, .@ground, .@actions, .@wait, .@bonus$, .@rest, .@spheres;
 	attachrid .@aid;
 	if (.@mob)
-		callsub S_Measure, .@id, .@mob, .@skill, .@lv, .@ground, .@actions, .@wait, .@bonus$;
+		callsub S_Measure, .@id, .@mob, .@skill, .@lv, .@ground, .@actions, .@wait, .@bonus$, .@rest, .@spheres;
 	else
 		callsub S_Snapshot, .@id;
 	end;
 
-// S_Measure <case>, <mob>, <skill>, <level>, <ground>, <actions>, <wait ms>, "<bonus script>"
+// S_Measure <case>, <mob>, <skill>, <level>, <ground>, <actions>, <wait ms>, "<bonus script>", <rest ms>, <spheres>
+// The wait runs from the action to reading its damage and the rest from there to the next action, so a short wait
+// with a long rest checks that the action lands in time. The spheres are the spirit spheres held for each action.
 S_Measure:
 	.@id = getarg(0);
 	.@skill = getarg(2);
@@ -49,6 +51,8 @@ S_Measure:
 	sleep2 1500;
 	for (.@n = 0; .@n < getarg(5); .@n++) {
 		percentheal 100, 100;
+		if (getarg(9))
+			addspiritball getarg(9), 60000;
 		getunitdata .@gid, .@before;
 		if (.@skill == 0) {
 			// While a script is attached the player counts as talking to an NPC, which refuses attack requests.
@@ -66,6 +70,8 @@ S_Measure:
 		}
 		getunitdata .@gid, .@after;
 		query_sql "INSERT INTO `bench_result` (`case_id`, `n`, `damage`) VALUES (" + .@id + ", " + .@n + ", " + (.@before[UMOB_HP] - .@after[UMOB_HP]) + ")";
+		if (getarg(8))
+			sleep2 getarg(8);
 	}
 	unitkill .@gid;
 	bonus_script_clear 1;

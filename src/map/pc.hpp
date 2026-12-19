@@ -699,8 +699,8 @@ public:
 		int16 weapon_atk_rate, weapon_matk_rate;
 		int32 skill_ratio;
 		int32 hp_leech; // bHPLeech: percent of the damage dealt by weapon attacks and spells healed as HP
-		int32 breaker_will; // bBreakerWill: Soul Destroyer's INT part always rolls its highest and adds STR to INT
-		int32 unbound_spirit; // bUnboundSpirit: spirit spheres don't lengthen Finger Offensive's cast
+		int32 breaker_will; // bBreakerWill: Soul Destroyer rolls the weapon's highest ATK and counts STR and INT five times
+		int32 unbound_spirit; // bUnboundSpirit: Finger Offensive has no cast time
 		int32 hundred_beads; // bHundredBeads: Zen fills 10 spheres and Finger Offensive throws all held, a hit each
 		int32 fist_of_fury; // bFistOfFury: every Finger Offensive hit is critical while Fury is active
 	} bonus;

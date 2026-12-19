@@ -144,7 +144,9 @@ const MODELS: Record<string, Entry> = {
   AL_HOLYLIGHT: { ratio: (r) => r + 25 },
   AM_ACIDTERROR: { ratio: (r, c) => r - 100 + 200 * c.level + (skill(c, "AM_LEARNINGPOTION") ? 100 : 0) },
   AM_DEMONSTRATION: { ratio: (r, c) => r + 20 * c.level, area: true },
-  ASC_BREAKER: { ratio: (r, c) => reLevel(r - 100 + 150 * c.level + st(c).str + st(c).int, c, 100) },
+  // Last Rite's Unbroken Will (bBreakerWill) counts STR and INT five times.
+  ASC_BREAKER: { ratio: (r, c) => reLevel(r - 100 + 150 * c.level +
+    (st(c).str + st(c).int) * (c.status.bonuses.get("bBreakerWill") ? 5 : 1), c, 100) },
   ASC_METEORASSAULT: { ratio: (r, c) => reLevel(r + 100 + 120 * c.level, c, 100), area: true },
   AS_GRIMTOOTH: { ratio: (r, c) => r + 20 * c.level, area: true },
   // Assumes the target is above half HP (below, the ratio is 1.5 times as high).
@@ -430,7 +432,11 @@ const MODELS: Record<string, Entry> = {
   // Assumes full SP and 5 spirit spheres (more than 5 doubles it).
   MO_EXTREMITYFIST: { ratio: (r, c) => Math.min(500000, r + 700 + 10 * c.status.maxSp),
     constant: (c) => 250 + 150 * c.level },
-  MO_FINGEROFFENSIVE: { ratio: (r, c) => r + 500 + 200 * c.level },
+  // Tenfold Fury's Hundred Beads (bHundredBeads) throws every sphere, assumed to be 10, each at half the ratio. The
+  // Zen cast that refills them, about half a second more a throw, isn't counted.
+  MO_FINGEROFFENSIVE: {
+    ratio: (r, c) => Math.trunc((r + 500 + 200 * c.level) / (c.status.bonuses.get("bHundredBeads") ? 2 : 1)),
+    hits: (c) => c.status.bonuses.get("bHundredBeads") ? 10 : -5 },
   MO_INVESTIGATE: { ratio: (r, c) => r - 100 + 100 * c.level },
   MO_TRIPLEATTACK: { ratio: (r, c) => r + 20 * c.level },
   MT_AXE_STOMP: { ratio: (r, c) => reLevel(r - 100 + 450 + 1150 * c.level + 5 * st(c).pow, c, 100),

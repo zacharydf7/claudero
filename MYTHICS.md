@@ -1,9 +1,10 @@
 # Mythics
 
-A mythic is a class's chase item: one weapon built around one iconic skill, strong enough to change how that build
-plays and to carry it into content made to be hard. Mythics are rarer and stronger than any unique, and each new one
-is measured against the ones before it, starting with Last Rite. The standards below keep them comparable; change them
-here first when a mythic shows they're wrong.
+A mythic is a class's chase item: one weapon built around one iconic skill, strong enough to change how that build plays
+and to carry it into content made to be hard. Mythics are rarer and stronger than any unique, and each new one is
+measured against the ones before it, starting with Last Rite. The standards below keep them comparable; change them here
+first when a mythic shows they're wrong. PROGRESSION.md's phase 7 rebuilds the mythics, and its rules win where the two
+differ.
 
 ## Standards
 
@@ -45,35 +46,41 @@ here first when a mythic shows they're wrong.
 
 A katar (ID 66001) with Attack 200, weapon level 4, level 90, for Assassin Cross only. No drop source yet.
 
-- Soul Destroyer damage +100% (both its weapon part and its INT part).
-- Soul Destroyer after-cast delay -2.1 seconds, -75% at Lv 10 (bSkillDelay).
+- Soul Destroyer damage +100%.
+- Soul Destroyer after-cast delay -0.75 seconds, 75% of its 1 second (bSkillDelay).
 - STR +20, INT +20.
 - **Reaping** (bSkillReap): a Soul Destroyer kill makes the next Soul Destroyer within 5 seconds cast instantly, with no
   SP cost and no after-cast delay. One charge at a time.
 - **Soul Echo** (bSkillEcho): each Soul Destroyer has a 50% chance to strike its target again at once. An echo can't
   echo, but its kills count for Reaping.
-- **Unbroken Will** (bBreakerWill): Soul Destroyer's INT part always rolls its highest base (999) and adds STR to INT.
+- **Unbroken Will** (bBreakerWill): Soul Destroyer always rolls the weapon's highest Attack, and STR and INT raise its
+  damage five times as much.
+
+By the portal's damage calculator, an ordinary Assassin Cross (level 99, STR 90, INT and DEX 60, a +7 katar) deals about
+8 times the damage a second with an unrefined Last Rite, and Soul Echo's 50% makes that about 12. With Last Rite at +7
+too, it's about 14 times, or 20 with Soul Echo. Reaping adds more while it kills.
 
 ## Tenfold Fury (Champion, Throw Spirit Sphere)
 
 A knuckle (ID 66002) with Attack 160, weapon level 4, level 90, for Champion only. No drop source yet.
 
-Throw Spirit Sphere (Finger Offensive) is held back by two things of its own: in pre-renewal every sphere thrown adds
-its base cast time again (6 seconds at Lv 5 before DEX), and it spends the spheres it's counted in, so a Champion casts
-Zen before every throw. Its signatures answer those and tie the skill to Fury, the Champion's own buff, rather than
-borrowing Last Rite's kill chain and echo.
+Throw Spirit Sphere (Finger Offensive) is held back by its 1-second cast, half of which no DEX shortens, and by costing
+one sphere a throw however many the Champion holds. Its signatures answer those and tie the skill to Fury, the
+Champion's own buff, rather than borrowing Last Rite's kill chain and echo.
 
 - Throw Spirit Sphere damage +100%.
 - STR +20, DEX +20.
-- **Unbound Spirit** (bUnboundSpirit): spirit spheres don't lengthen Throw Spirit Sphere's cast time. This is its
-  limiter cut: at Lv 5 the cast goes from 6 seconds to 1 before DEX.
-- **Hundred Beads** (bHundredBeads): you can hold 10 spirit spheres, Zen summons all 10, and Throw Spirit Sphere
-  throws every sphere you hold, one hit each (src/map/skills/acolyte/zen.cpp and throwspiritsphere.cpp).
+- **Unbound Spirit** (bUnboundSpirit): Throw Spirit Sphere has no cast time. This is its limiter cut: only its 1-second
+  cooldown is left.
+- **Hundred Beads** (bHundredBeads): you can hold 10 spirit spheres, Zen summons all 10, and Throw Spirit Sphere throws
+  every sphere you hold, one hit each for half of a usual throw's damage (src/map/skills/acolyte/zen.cpp and
+  throwspiritsphere.cpp).
 - **Fist of Fury** (bFistOfFury): while Fury is active, every Throw Spirit Sphere hit is a critical hit: it never
-  misses, ignores DEF and deals its highest damage, and the target's LUK can't lower the chance.
+  misses, rolls the weapon's highest Attack and deals 40% more damage, and the target's LUK can't lower the chance.
 
-Measured like Last Rite: an ordinary Champion (DEX 60) does Zen, a 3.6-second throw and its 0.5-second delay for 5
-hits of 350%. With Tenfold Fury (DEX 80) it does Zen in 0.9 seconds, a 0.5-second throw and the delay for 10 hits of
-700%, about 13 times the damage a second. In Fury every hit ignores DEF, which against a well-armored monster (DEF
-40) is worth about two-thirds more again. Between throws it still
-casts Zen, so spheres and SP stay the Champion's to manage.
+Measured like Last Rite, with Tenfold Fury unrefined: a throw of 10 spheres deals 16 to 17 times an ordinary Champion's.
+The ordinary Champion throws every 1.7 seconds and casts Zen once in five throws. Tenfold Fury casts Zen before each
+throw, starting it during the throw's cooldown, so it throws every 1.5 seconds, about 20 times the damage a second in
+all. At +7 a throw deals about 27 times as much, over 30 times the damage a second, which is past the standard above;
+phase 7 of PROGRESSION.md sets the mythics' power again. Fury's critical hits add 40% on top. Spheres and SP stay the
+Champion's to manage.

@@ -59,7 +59,7 @@ const SCALED_TWO = new Set(["bAddRace", "bSubRace", "bAddRace2", "bSubRace2", "b
   "bSkillUseSP", "bSkillUseSPrate", "bCastrate", "bExpAddRace", "bAddItemHealRate", "bAddItemGroupHealRate",
   "bHPDrainRate", "bSPDrainRate", "bDropAddRace"]);
 /** Bonus types that add effects rather than numbers. */
-const MECHANIC_BONUSES = /^b(AutoSpell|AddEff|AddMonsterDrop|Coma|Breaker|Unbound|Hundred|FistOfFury|AddSkillBlow|SkillBlow|Classchange|NoGemStone|Intravision|RestartFullRecover|Unbreakable|Unstripable|NoKnockback|NoCastCancel|NoWalkDelay|NoSizeFix|SplashRange|HPLeech|IgnoreDefRace\b|IgnoreMdefRace\b|NoMagicDamage)/;
+const MECHANIC_BONUSES = /^b(AutoSpell|AddEff|AddMonsterDrop|Coma|FistOfFury|AddSkillBlow|SkillBlow|Classchange|NoGemStone|Intravision|RestartFullRecover|Unbreakable|Unstripable|NoKnockback|NoCastCancel|NoWalkDelay|NoSizeFix|SplashRange|HPLeech|IgnoreDefRace\b|IgnoreMdefRace\b|NoMagicDamage)/;
 
 /** Unique and mythic IDs, whose own bonuses grow 10% per refine level (pc_refine_scale in src/map/pc.cpp). */
 export function refineScales(itemId: number): boolean {

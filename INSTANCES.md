@@ -1,12 +1,12 @@
 # Handcrafted instances
 
 A design proposal for a catalog of handcrafted, repeatable instances, written from the instance brainstorming brief
-(#93, December 2026). Phase A has begun: the stage framework and the Poring King's Feast are live (section 17). It
-reviews what the server already has, takes a position on each idea in the brief (keep, change, merge, defer or drop),
-and ends with a phased roadmap. It sits beside ENDGAME.md:
-Waystones are the endgame's generated runs, and this catalog is the handcrafted half. Names are placeholders unless
-they already exist in the game. Section 18 maps each of the brief's 20 questions to the section that answers it, and
-section 19 lists the decisions the owners still need to make.
+(#93, December 2026). Phase A is built, and so is most of phases B and C: eight Ventures are live (section 17).
+PROGRESSION.md's plan comes first wherever the two differ. It reviews what the server already has, takes a position on
+each idea in the brief (keep, change, merge, defer or drop), and ends with a phased roadmap. It sits beside ENDGAME.md:
+Waystones are the endgame's generated runs, and this catalog is the handcrafted half. Names are placeholders unless they
+already exist in the game. Section 18 maps each of the brief's 20 questions to the section that answers it, and section
+19 lists the decisions the owners still need to make.
 
 ## 1. The short version
 
@@ -14,19 +14,20 @@ section 19 lists the decisions the owners still need to make.
   (placeholder name) are the handcrafted half: a known place, a story, stages in a set order, a boss with its own
   mechanics and a reward pool you can name. Both run on the instance framework in instances.txt, so every Venture
   gets party scaling, chests, mini-map marks, the daily bonus and the tier scaling for free.
-- **One Venture per act, then a catalog at 99.** Each act's pass adds one Venture at the act's levels, from Act 2
-  on, with Act 1 getting a pilot. Level 99 gets its own catalog of six to eight. That's about a dozen Ventures over the
-  roadmap, not dozens: each one has to be worth replaying.
-- **Every leveling Venture stays useful at 99.** Each has an **Empowered** version that runs at a Waystone tier
-  (1 to 15), with an extra stage or boss phase per band and an endgame-only chase drop.
+- **One Venture per act, then an endgame catalog.** Each act's pass adds one Venture at the act's levels, from Act 2 on,
+  with Act 1 getting a pilot. The endgame (a character at Paragon, which players see as Ascendancy: base level 99 and up
+  on a third or fourth class, or a class with no third) gets its own catalog of six to eight. "At 99" below means that.
+  That's about a dozen Ventures over the roadmap, not dozens: each one has to be worth replaying.
+- **Every leveling Venture stays useful at 99.** Each has an **Empowered** version that runs at a Waystone tier (1 to 5
+  so far, 1 to 15 planned), with an extra stage or boss phase per band and an endgame-only chase drop.
 - **Story once, then Adventure.** The account's first clear plays the full story. Later runs skip the dialog and
   start at the first fight.
 - **Rewards you can name.** Each Venture has a reward identity, two to four uniques of its own and an end-of-run
   choice that steers the chest, which is target farming without a trading economy.
-- **Mastery uses Map Stars.** Each Venture gets five stars, counted with the maps' stars, rather than a new system.
-- **Three framework additions:** a stage sequencer (a run as an ordered list of stages), scene helpers (scripted
+- **Mastery uses Map Stars.** Each Venture gets five stars in the style of the maps' stars, rather than a new system.
+- **Three framework additions (built):** a stage sequencer (a run as an ordered list of stages), scene helpers (scripted
   dialog and events), and four new objectives (Escort, Defend, Extract and Choice).
-- **First milestone:** the framework additions, the Poring King's Feast (Act 1 pilot) and the Forgotten Mines
+- **First milestone (done):** the framework additions, the Poring King's Feast (Act 1 pilot) and the Forgotten Mines
   (extraction and defense), both with Empowered versions.
 
 ## 2. What we already have
@@ -39,16 +40,19 @@ The act instances (instances.txt) and Waystones (waystones.txt) already provide 
   the Champions, the Last Stand and the Escort (#176). Each is a function the guide calls with an action ("start",
   "dead", "tick" and so on).
 - **Boss phases** at HP thresholds, with calls for help and a speed-up below 25%.
-- **Party scaling:** each player past the first adds 50% to monster counts and boss HP, set when the run starts.
-- **Chests:** one share per player, the daily bonus key (three bonus rolls a day per act), the act's materials.
+- **Party scaling:** each player past the first, up to six, adds 50% to monster counts and boss HP, set when the run
+  starts. Since Renewal, packs are twice as big, at half the EXP and drops per monster.
+- **Chests:** one share per player, the daily bonus key (three bonus rolls a day per act for each character; later
+  chests pay less), the act's materials.
 - **Tier scaling:** F_WayScale raises any spawned monster to a Waystone tier's level, attack, HIT, FLEE and HP, and
   the eight Waystone modifiers apply on top. The kill rewards (loot, uniques, the kill hooks) reach every run monster
   through UMOB_KILLEVENT.
-- **Around the runs:** the power score and recommended power per area, the hunt planner (portal and @hunt), Map
-  Stars, the Bestiary, Legacy, Paragon, the mercenaries and the Guild Hall.
+- **Around the runs:** the power score and recommended power per area, the hunt planner (portal and @hunt), Map Stars,
+  the Bestiary, Legacy, Paragon, the mercenaries and the Guild Hall.
+- **Memory Instances:** six official instances, opened from the camps' instance guides (section 4).
 
-What's missing for handcrafted content: runs with more than one stage, scripted scenes, allies and escorts, choices
-that change the run, and a way to find all of it.
+What was missing has since been built (section 17): runs with more than one stage, scripted scenes, escorts, choices
+that change the run, and a way to find all of it. Allies (Rescue) are still to come.
 
 ## 3. Handcrafted and generated (question 7)
 
@@ -59,10 +63,10 @@ The two halves split the work rather than compete:
 | Place | Any of many maps, picked by the item | One authored map or a few in sequence |
 | Structure | One objective, random | Stages in order, some picked from a small pool |
 | Boss | The map's boss or an MVP | A boss made for it, with phases and a mechanic |
-| Story | None | First clear per account |
+| Story | None | First clear per account (the act Ventures) |
 | Rewards | High-tier random gear, the map's own uniques | Its own uniques and a steerable reward identity |
 | Replay value | Endless variety, tiers, crafting the item | Mastery stars, Empowered tiers, its chase drop |
-| Entry | A Waystone, at the Star Atlas | An NPC near the act's camp, free |
+| Entry | A Waystone, at the Star Atlas | An NPC in the act's camp, or in the Guild Hall for the endgame ones, free |
 
 They feed each other: Empowered Ventures use Waystone tiers and modifiers, a Venture's chest can drop Waystones,
 and both pay EXP and fill the Ledger when it exists. A player who wants a session with a shape picks a
@@ -70,13 +74,13 @@ Venture. One who wants to grind a tier or a map picks a Waystone.
 
 ## 4. Official instances: what to borrow (questions 1 and 3)
 
-We borrow ideas, not scripts. The official ones assume renewal monsters, renewal stats and party compositions we
-don't have. The client already has every official instance map, renewal ones included, and the server's map cache has
-them too, so any of them can be copied for a Venture at no client cost.
+Ventures borrow ideas, not scripts: the official instances assume party compositions we don't have. Six of them are also
+open as they are, as Memory Instances (below). The client already has every official instance map, renewal ones
+included, and the server's map cache has them too, so any of them can be copied for a Venture at no client cost.
 
-| Official instance | The idea worth keeping | Fits pre-renewal? |
+| Official instance | The idea worth keeping | Fits our server? |
 |---|---|---|
-| Old Glast Heim | A familiar place gone wrong; normal and hard modes with different bosses | Yes, as a Shattered Timeline |
+| Old Glast Heim | A familiar place gone wrong; normal and hard modes with different bosses | Open as a Memory Instance; a Shattered Timeline could rework it |
 | Horror Toy Factory | A theme carried by every monster, and a boss that chases you | Yes, as the Cursed Carnival's look |
 | Faceworm Nest | Boss phases with eggs that hatch if ignored | Yes: Nests objective plus boss phases |
 | Geffen Magic Tournament | Rounds against named opponents, with coins between rounds | Yes, as the Tournament of Champions |
@@ -89,14 +93,29 @@ them too, so any of them can be copied for a Venture at no client cost.
 | Ghost Palace | Rescue and protect, then a boss | Yes: Rescue and Escort |
 | Nightmarish Jitterbug | Survival in a shrinking space | Yes, as a stage type (the Wake) |
 | Hazy Forest | Navigation and finding your way | Partly: mazes are slow in RO's camera, so keep them short |
-| Nidhoggur's Nest | A dragon's lair with stages before the dragon | Yes, as the Dragon's Hoard (the maps are pre-renewal) |
+| Nidhoggur's Nest | A dragon's lair with stages before the dragon | Yes: live as the Dragon's Hoard, and the official Nest is a Memory Instance |
 | Bakonawa Extermination | A timed boss that surfaces and dives | Yes, as the Sunken Temple's guardian |
 | Sky Fortress, Constellation Tower | Floors that climb | Covered by the World Root (ENDGAME) |
 | EDDA instances | Short themed runs with weekly rewards | Yes: the Venture catalog's pacing and Omens |
 
 What translates best: story in short scenes, stages that change what you do, bosses that summon or split, things to
-destroy or defend, and choices. What doesn't: renewal stat checks, mechanics that need four specific classes, and
-long walking puzzles.
+destroy or defend, and choices. What doesn't: mechanics that need four specific classes, and long walking puzzles.
+
+**Memory Instances (#173).** Six official instances are open as they are, from the camps' instance guides
+(npc/custom/memory_instances.txt). Each has a lowest base level and the party size it was built for:
+
+- **Hunter's Rest:** Bangungot Hospital (level 100, party of 3) and Old Glast Heim (130, 5)
+- **Dunewatch:** Orc's Memory (30, 3)
+- **Vinehaven:** the Endless Tower (50, 4)
+- **Lanternhold:** the Sealed Shrine (75, 4)
+- **Skyreach:** Nidhogg's Nest (70, 6)
+
+They need a party, even a party of one, but skip the official prerequisite quests. They keep the official monsters,
+drops, time limits and per-character cooldowns, and the guide shows each one's recommended power. An account's first
+clear of each pays 1,000 Legacy XP, like an MVP's first kill, and Bangungot Hospital's also pays the 7 Ancient Grudge
+its official quest gives, though not that quest's 500,000 EXP. They aren't Ventures: they have no tiers, party scaling,
+stars or Adventure Board entry.
+PROGRESSION.md's phase 6 drops their cooldowns and gives each one a relic exchange.
 
 ## 5. Assets we can reuse (question 2)
 
@@ -104,11 +123,12 @@ long walking puzzles.
   Faceworm Nest, the Geffen arenas, Sarah's Memory, the Airship, Charleston, the Central Laboratory, Bakonawa Lake,
   the memorial dungeons of Payon and Geffen, Nidhoggur's Nest, the Endless Tower and more), as are the War of
   Emperium castles. deploy/maps.py can copy any of them under a new name, as it does for the rifts and Waystones.
-- **Monsters.** Every official sprite is in the client. Renewal monsters get pre-renewal clones with our stats, as
-  customize-freely already allows. The Biolab's job-sprite monsters (Seyren, Eremes, Howard and the rest) give
-  class-looking opponents without new sprites.
-- **Scripts.** The official instance scripts (npc/re/instances) aren't loaded on pre-renewal, but they are worth
-  reading for how each mechanic was done: spawn timing, NPC movement, phase triggers.
+- **Monsters.** Every official sprite is in the client. Official monsters work as they are, and a Venture's are clones
+  with our stats. The Biolab's job-sprite monsters (Seyren, Eremes, Howard and the rest) give class-looking opponents
+  without new sprites.
+- **Scripts.** The official instance scripts (npc/instances and npc/re/instances) are loaded, but only the six Memory
+  Instances have a way in. All are worth reading for how each mechanic was done: spawn timing, NPC movement, phase
+  triggers.
 - **Effects.** Every client effect (specialeffect, misceffect and skill animations cast by a hidden unit) is
   available for telegraphs and set pieces.
 - **Our own systems.** Elite modifiers, the Waystone modifiers, the act materials and shards, uniques with their
@@ -139,10 +159,9 @@ long walking puzzles.
 large crowds (keep a run under about 150 live monsters), puzzles that need everyone at once, and anything a small
 party can't do.
 
-**Renewal's pace without renewal (question 17):** dense packs that die fast, short walks between stages, bosses that
-change phase visibly (an effect, a size change, a shout), set pieces made from the client's big effects (meteor
-showers, lightning, quakes), chests that burst into drops, and timers that reward speed without demanding it. None of
-it needs renewal's stats.
+**Renewal's pace (question 17):** dense packs that die fast, short walks between stages, bosses that change phase
+visibly (an effect, a size change, a shout), set pieces made from the client's big effects (meteor showers, lightning,
+quakes), chests that burst into drops, and timers that reward speed without demanding it.
 
 ## 7. The catalog (question 4)
 
@@ -160,17 +179,17 @@ act instances' chest at Act 1, a Poring Egg on the account's first clear and now
 King's two accessories: Poring King's Signet (a ring that splits off kinglets to fight for you) and the Clutch-Shell
 Brooch (FLEE, Water and Poison resistance, and a shell that hardens when hit). Empowered: the King's copies each carry an element, and he eats faster.
 
-**The Last Caravan** (Act 2, levels 45 to 52, about 15 minutes). Escort a Caravan Master's pack camel through a desert
-copy while the Sun King's cultists ambush it. It fits the act's story (the Caravan Masters carry players between
-acts) and proves the Escort objective. Stops along the way: a sandstorm survival stage, a raider camp to burn
-(Nests), and the cult's champion at the oasis. Rewards: Act 2 gear, desert materials and travel gear (movement
-speed, weight). Empowered: the camel has less HP and every ambush brings a Raider Captain.
+**The Last Caravan** (Act 2, levels 45 to 52, about 15 minutes; live). Escort a Caravan Master's pack camel through a
+desert copy while the Sun King's cultists ambush it. It fits the act's story (the Caravan Masters carry players between
+acts) and proves the Escort objective. Stops along the way: a sandstorm survival stage, a raider camp to burn (Nests),
+and the cult's champion at the oasis. Rewards: Act 2 gear, desert materials and travel gear (movement speed, weight).
+Empowered: the camel has less HP and every ambush brings a Raider Captain.
 
-**The Sunken Temple** (Act 3, levels 62 to 70, about 15 minutes). A drowned temple on a copy of Bakonawa Lake.
+**The Sunken Temple** (Act 3, levels 62 to 70, about 15 minutes; live). A drowned temple on a copy of Bakonawa Lake.
 Activate three mechanisms (Braziers with a new look), break corrupted crystals that shield the boss, find an optional
-treasure chamber behind a hidden switch, then fight the lake's guardian, a pre-renewal clone of Bakonawa that dives
-(becomes untargetable and sends adds) and surfaces on a timer. Rewards: Water gear, water resistance and aquatic
-cards. Empowered: the crystals regrow if not broken in time.
+treasure chamber behind a hidden switch, then fight the lake's guardian, our own version of Bakonawa, which dives
+(becomes untargetable and sends adds) and surfaces on a timer. Rewards: Water gear, water resistance and aquatic cards.
+Empowered: the crystals regrow if not broken in time.
 
 **The Forgotten Mines** (Act 4, levels 76 to 84, about 15 to 25 minutes; live). A collapsed mine on a copy of an
 official mine map. Each level: restart a drill and Defend it for a minute, then pick a vein (ore, crystal or relics),
@@ -180,25 +199,26 @@ Rewards follow the veins: ore gives Tempering Stones, crystal gives shards and S
 good rolls. It's the reward-choice Venture: the vein is the target farming. Empowered: the collapse meter rises faster
 and the deepest level adds an elite foreman.
 
-**The Fallen Monastery** (Act 5, levels 90 to 99, about 20 minutes). A copy of St. Capitolina Abbey, taken by
-corrupted monks and priests. Monks gather spirit spheres and unleash Asura Strike at five (a long telegraph);
-breaking the spirit orbs around them stops it. Three masters guard the cloister, one at a time, and the Spirit of the
-Abbey waits at the altar. It's the class-themed Venture the brief asks for: Monk, Champion, Priest and High Priest
-uniques drop here more often. Empowered: the masters fight together, and the Spirit gains a resurrection phase.
+**The Fallen Monastery** (Act 5, levels 90 to 99, about 20 minutes; live). A copy of St. Capitolina Abbey, taken by
+corrupted monks and priests. Monks gather spirit spheres and unleash Asura Strike at five (a long telegraph); breaking
+the spirit orbs around them stops it. Three masters guard the cloister, one at a time, and the Spirit of the Abbey waits
+at the altar. It's the class-themed Venture the brief asks for: its uniques are for Monks, Champions, Priests and High
+Priests, and its chest sometimes gives a Spiritual Masterwork found nowhere else. Empowered: the masters fight together,
+and the Spirit gains a resurrection phase.
 
-### Endgame Ventures (level 99, Paragon)
+### Endgame Ventures (Paragon, shown to players as Ascendancy)
 
-**The Dragon's Hoard** (about 15 to 30 minutes). Nidhoggur's Nest, whose maps are pre-renewal and already in the
+**The Dragon's Hoard** (about 15 to 30 minutes; live). Nidhoggur's Nest, whose maps are pre-renewal and already in the
 client. Each chest opened raises the dragon's Wrath. At thresholds dragonkin arrive, and at full Wrath Nidhoggur's
 shadow wakes and must be fought or fled. The party can leave at any time with what they've taken. Rewards: rare
-treasure, the richest chests in the catalog, and Vault Waystones as a rare find. It's the brief's treasure extraction,
-on the best map for it.
+treasure, the richest chests in the catalog, and Vault Waystones as a rare find once they exist. It's the brief's
+treasure extraction, on the best map for it.
 
-**The Tournament of Champions** (about 20 minutes). A Geffen arena copy and a bracket of eight opponents built from
-the Biolab's job-sprite monsters and custom clones: each fights like its class (a Sniper kites and traps, a High
-Priest heals and casts Magnus Exorcismus, a Champion combos). The player picks the next opponent from two each round.
-At higher tiers, opponents use our uniques' mechanics (an opponent with Tenfold Fury, one with Last Rite).
-Rewards: class-specific uniques for the opponent beaten in the final, and mastery stars per class beaten.
+**The Tournament of Champions** (about 20 minutes; live). A Geffen arena copy and a bracket of eight opponents built
+from the Biolab's job-sprite monsters and custom clones: each fights like its class (a Sniper kites and traps, a High
+Priest heals and strikes with holy light, a Champion combos). The player picks the next opponent from two each round. At
+higher tiers, opponents use our uniques' mechanics (an opponent with Tenfold Fury, one with Last Rite). Rewards:
+class-specific uniques for the opponent beaten in the final, and mastery stars per class beaten.
 
 **The Living Laboratory** (about 20 minutes). A copy of the Central Laboratory. Before each of three wings, the party
 picks one of two mutations: the monsters gain something (regeneration, splitting, poison clouds) and the chest gains
@@ -244,12 +264,13 @@ the most replayable Venture, so it belongs at 99, where people replay.
 | Act 1 | 15-25 | The Poring King's Feast | Reaching Wolfrun Hills |
 | Act 2 | 45-52 | The Last Caravan | Reaching the Mirage Oasis |
 | Act 3 | 62-70 | The Sunken Temple | Reaching the Rootdeep |
-| Act 4 | 76-84 | The Forgotten Mines | The act's middle area |
-| Act 5 | 90-99 | The Fallen Monastery | The act's middle area |
-| 99 | Paragon | The six endgame Ventures | Beating Act 5 with a Paragon character |
+| Act 4 | 76-84 | The Forgotten Mines | Reaching the Burning Deep |
+| Act 5 | 90-99 | The Fallen Monastery | Reaching Rimeholt |
+| 99 | Paragon | The endgame Ventures (so far the Labyrinth, the Dragon's Hoard and the Tournament) | A Paragon character who has beaten Act 5, or whose account has opened Waystones before |
 
 - **Entrances** stand near each act's camp hub, in the small themed groups NPC placement asks for, not beside the
-  instance guide. The 99 catalog's entrances are in the Guild Hall, beside the Star Atlas.
+  instance guide (Act 4's Prospector Wyn is the exception). The 99 catalog's entrances are in the Guild Hall, beside the
+  Star Atlas.
 - **One per act at first.** A second Venture per act (the Carnival, the Airship) comes only after the first round
   has been played and tuned.
 - **Staying relevant at 99:** every leveling Venture has an Empowered version (section 9). Its own uniques keep
@@ -295,11 +316,11 @@ the most replayable Venture, so it belongs at 99, where people replay.
 | Venture | Known for |
 |---|---|
 | The Poring King's Feast | Leveling gear, pets, early accessories |
-| The Last Caravan | Desert gear, travel gear (speed and weight), Act 2 materials |
+| The Last Caravan | Desert gear, travel uniques (speed and weight), Act 2 materials |
 | The Sunken Temple | Water gear, resistance, aquatic cards |
 | The Forgotten Mines | Tempering Stones, shards, gear bases |
-| The Fallen Monastery | Monk, Champion, Priest and High Priest uniques |
-| The Dragon's Hoard | Rare treasure, Vault Waystones |
+| The Fallen Monastery | Its own Monk and Priest uniques, Spiritual Masterworks |
+| The Dragon's Hoard | Rare treasure (and Vault Waystones once they exist) |
 | The Tournament of Champions | Class-specific uniques |
 | The Living Laboratory | Corruption Shards, experimental uniques |
 | The Siege of Prontera | Defensive gear, Guild Hall trophies |
@@ -308,17 +329,19 @@ the most replayable Venture, so it belongs at 99, where people replay.
 
 **Target farming,** without a trading economy:
 
-- **Own uniques.** Each Venture has two to four uniques that drop only there (and the Empowered chase unique). They
-  join the hunt planner, so @hunt and the portal say where to go.
+- **Own uniques.** Each Venture has two to four uniques that drop only there, and the Empowered chase unique (the
+  Tournament has eight, one per class). They join the hunt planner, so @hunt and the portal say where to go.
 - **Choices steer the chest.** The Mines' veins, the Tournament's final opponent, the Laboratory's mutations and the
   Timeline picked each decide part of what drops. The player chooses the target, and the roll stays random.
 - **Raised chances, not exclusivity** for everything else: a Venture can raise an item's chance while it stays
   obtainable elsewhere, as the brief asks.
 - **The Codex** (ENDGAME, phase 3) can track a Venture's unique like any other, when it exists.
 
-**Paragon and account power (question 12).** Empowered clears pay EXP like a Waystone of the same tier. Their
-first clears per band count toward Honors when Honors exist, and their mastery stars count toward the Atlas tree.
-Normal clears at 99 pay a little EXP, like any act map.
+**Paragon and account power (question 12).** Empowered clears pay EXP like a Waystone of the same tier. Honors exist now
+(@honors), but Venture clears don't earn one yet, and their mastery stars will count toward the Atlas tree once it
+exists. Whatever either gives has to fit PROGRESSION.md's limit on account-wide power. Normal clears pay less and less
+past a Venture's top level: half at 6 levels over, a quarter at 11, a tenth at 16 and nothing at 21. First-clear rewards
+always come.
 
 **Builds (question 16).** ENDGAME's immunity rule holds: no required monster is immune to an element. Each
 Venture mixes objectives so no single build is shut out, and the Adventure Board says what each one favors (crowds,
@@ -329,10 +352,13 @@ something to do.
 
 - **Leveling Ventures:** each character's first clear a day of each Venture adds a bonus roll, like the act
   instances' daily rolls. One a day is enough, since there's one Venture per act.
-- **Empowered Ventures** use Fortune charges (ENDGAME, section 9), shared with Waystones and the rest of the endgame,
-  so the account decides where its bonuses go. No separate daily list.
+- **Empowered Ventures** use Fortune charges (ENDGAME, section 9), shared with Waystones and the rest of the endgame, so
+  the account decides where its bonuses go. They also keep the Venture's one bonus roll a day per character (the
+  Labyrinth has none).
 - **Featured Venture:** each Monday's Omens add a featured Venture whose chest pays 50% more for the week.
-- **No lockouts.** After the bonus, a Venture pays its normal rewards for as long as anyone wants to run it.
+- **No lockouts.** After the day's bonus, a Venture can be run as often as anyone likes, but its chest pays the EXP in
+  full, a quarter of the zeny and Shard Dust and one common find, without the Venture's own haul. An Empowered run keeps
+  its Waystone extras, and the Labyrinth's chests don't drop off.
 
 ## 13. Mastery (question 15)
 
@@ -345,9 +371,9 @@ An extension of Map Stars, not a new system. Each Venture has five stars:
 5. A challenge written for it (the Feast without letting the King eat, the Caravan without the camel dropping below
    half HP).
 
-Stars count with the maps' stars toward the account's totals and the Atlas tree. Full stars on a Venture give a title
-(once titles have their client patch), a Guild Hall trophy and a cosmetic at the Hatter. Mastery rewards doing
-something once, never grinding the same thing a hundred times.
+Stars are kept apart from the maps' stars for now. They join the account's totals when the Atlas tree counts them. Full
+stars on a Venture give a title (once titles have their client patch), a Guild Hall trophy and a cosmetic at the Hatter.
+Mastery rewards doing something once, never grinding the same thing a hundred times.
 
 ## 14. The Adventure Board
 
@@ -384,7 +410,7 @@ To keep each new Venture cheap, the framework grows once and every Venture uses 
 - **Allies are limited** to summoned monsters, mercenaries and homunculi. There are no friendly NPC fighters, so
   "soldiers fighting beside you" means summons.
 - **Kill events:** monsters spawned with an objective's event label run the kill rewards only through UMOB_KILLEVENT
-  (built for Waystones). Every Venture monster sets it.
+  (built for Waystones). Every Venture monster that should pay kill rewards sets it.
 - **One timer per NPC** and a two-second tick in the guide: mechanics that need tighter timing use sleep in their own
   script, and telegraphs give a second or more of warning.
 - **No new windows:** NPC menus, the quest window, announcements and the portal carry all information.
@@ -458,19 +484,19 @@ adding the next Venture is mostly data.
   two or three rooms by what they give (a Favor, an elite with a better Favor, treasure, a shop, a rest or a cursed
   bargain). After a fight each player picks one of three Favors for the run only, in families (fire, crits, summons,
   kill chains, defense). A Resolve meter that drains on hits replaces lives; each finished floor banks part of the
-  reward, and a death keeps what was banked. Solo or duo, scaled to the party. Rewards: EXP, Labyrinth-only
-  uniques from the last boss, and a run currency that unlocks new Favors and bargains into the pool for the account.
-  The Proving Hall (ENDGAME, section 11) reuses its Favors later. The owners' Favor and bargain ideas go in a list
-  like AFFIXES.md as they come in.
+  reward, and a death keeps what was banked. Solo or in a party, scaled to it. Rewards: EXP, Labyrinth-only uniques from
+  the last boss, and a run currency that unlocks new Favors and bargains into the pool for the account. The Proving Hall
+  (ENDGAME, section 11) reuses its Favors later. The owners' Favor and bargain ideas go in a list like AFFIXES.md as
+  they come in.
   - **How it plays.** The Labyrinth Warden stands in the Guild Hall beside the Star Atlas and opens a run for a
     Paragon character who could open Waystones, at a Waystone tier up to one past the account's best, like an
     Empowered Venture. Each floor is a copy of an act map: the Rootdeep's first floor, then the Valley of Kings,
     then the Pale Throne. A floor has four rooms and its boss. After each room, a door for each of two or three rooms
     ahead says what's behind it, and the party's leader picks. Every room's monsters come from its map and are
     raised to the tier.
-  - **Rooms.** Fight (a pack, then a Favor), Elite (a harder pack with an elite, then a Greater Favor), Treasure (a
-    lightly guarded chest of Threads and gear), Rest (Resolve back), and from the second build Shop (Favors for
-    Threads) and Bargain (a big Favor with a curse).
+  - **Rooms.** Fight (two packs, then a Favor), Elite (two packs with an elite, then a Greater Favor), Treasure (a
+    lightly guarded chest of Threads and gear), Rest (Resolve back), and from the second build Shop (Favors for Threads)
+    and Bargain (a big Favor with a curse).
   - **Resolve.** Each player starts with 100. Losing HP drains it: a tenth of Max HP lost costs 5 Resolve, and healing
     doesn't give it back. At 0 the player falls out of the run, like a death. The run goes on while anyone is in.
   - **The bank.** Each floor's boss opens the floor's chest, and each player still in opens it for their share:
@@ -486,7 +512,7 @@ adding the next Venture is mostly data.
     falling out or leaving. All five give the title Threadwalker, the Memory Eater's statue in the Guild Hall and the Costume
     Evil Wings at the Hatter. The Warden lists them.
   - **Threads** are kept for the account. The Warden trades them for Favors and bargains that join the pool for every
-    run after, and the Shop spends the ones found in the run, so spending power now competes with unlocks later.
+    run after, and the Shop spends the same Threads, so spending power now competes with unlocks later.
   - **Favors** are listed in FAVORS.md. They apply only inside the run, through the same stat recalculation the Guild
     Hall's trophies use, and the kill hooks give the ones that act on kills.
   - **Builds.** The first (live 2026-12-14) has the Warden, the three floors and their bosses, Fight, Elite, Treasure
@@ -498,10 +524,10 @@ adding the next Venture is mostly data.
     a maze of tunnels, and above it the nest where Nidhoggur's Shadow sleeps. The run starts at the tunnels' south
     end, where the guide waits.
   - **The take.** Twelve treasure piles and four gilded hoards lie through the tunnels, each guarded by dragonkin.
-    Opening one takes three seconds and adds it to the party's take. Each share of the chest pays the whole take:
-    zeny, Growth and Ascension Shards and Shard Dust for every pile, and a piece of top gear, a Gold Key and an Old
-    Violet Box for every gilded hoard, with a Radiant Shard and a Socket Shard for every two and a Waystone of the
-    run's tier one time in three.
+    Opening one takes three seconds and adds it to the party's take. Each share of the chest pays the whole take: zeny,
+    Growth Shards and Shard Dust for every pile, an Ascension Shard for every three, and a piece of top gear, a Gold Key
+    and an Old Violet Box for every gilded hoard, with a Radiant Shard and a Socket Shard for every two and a Waystone
+    of the run's tier one time in three.
   - **Wrath.** Every pile raises the dragon's Wrath by 5 and every gilded hoard by 12, and it rises by 1 every 20
     seconds anyway. At 25, 50 and 75, dragonkin come hunting around each player in the tunnels, the last time with a
     Hoard Warden. All the treasure would add up to more than 100, so a party can't take it all before the dragon
@@ -509,10 +535,10 @@ adding the next Venture is mostly data.
   - **Leaving.** The take is only safe once the party is out. Whoever began the run (or anyone, if they've left) can
     take it out from the guide at the entrance at any time, which brings everyone inside back to the chest. Leaving
     early sets no record and gives no Waystone back, as leaving the Mines early does.
-  - **Nidhoggur's Shadow.** At 100 Wrath it wakes, a ledge at the tunnels' north end opens up to the nest, and
-    dragonkin pour into the tunnels every 15 seconds while it lives. The party flees to the guide, or climbs up and
-    fights it. Its rule: greed feeds it, so every pile taken gives it 3% more HP. It calls dragonkin at 75%, 50% and
-    25%. Beating it doubles the take and is the full clear, with the chest in the nest.
+  - **Nidhoggur's Shadow.** At 100 Wrath it wakes, a ledge at the tunnels' north end opens up to the nest, and dragonkin
+    pour into the tunnels about every 15 seconds while it lives. The party flees to the guide, or climbs up and fights
+    it. Its rule: greed feeds it, so every pile taken gives it 3% more HP. It calls dragonkin at 75%, 50% and 25%.
+    Beating it doubles the take and is the full clear, with the chest in the nest.
   - **The Shadow's uniques**, 8% each: Hoardscale Mail (treasure raises Wrath by 1 less), the Wyrmfire Ring
     (dragonfire on kills) and the Shadowwing Mantle (treasure opens in a second). An account's first clear gives an
     Old Card Album and one of the three, and the Shadow can leave its chase unique, Nidhoggur's Hoardheart (stacking
@@ -536,9 +562,9 @@ adding the next Venture is mostly data.
     run, and the chest pays for the bouts won, as leaving the Mines early does.
   - **How they fight.** Each fights like its class: the Lord Knight goes all out and Spiral Pierces at half HP, the
     Paladin Grand Crosses and reflects, the High Wizard drops Storm Gust and Meteor Storm behind a Safety Wall, the
-    Sniper traps and kites, the Assassin Cross cloaks and Soul Destroys, the High Priest heals itself and strikes
-    with holy light (Magnus Exorcismus can't hit players in pre-renewal), the Champion combos into Asura Strike, and
-    the Creator throws Acid Demonstration and summons plants.
+    Sniper traps and kites, the Assassin Cross cloaks and Soul Destroys, the High Priest heals itself and strikes with
+    holy light (chosen before Renewal, when Magnus Exorcismus couldn't hit players), the Champion combos into Asura
+    Strike, and the Creator throws Acid Demonstration and summons plants.
   - **The final.** The fifth bout is the final, and the champion picked for it fights at full strength. That pick
     steers the chest: the final champion leaves its class's unique 8% of the time, so a player hunting one class's
     unique keeps that champion for the final when it's offered.
@@ -605,9 +631,9 @@ adding the next Venture is mostly data.
   - **The champion.** At the oasis, the Sun King's champion, Ashur the Sunbrand, waits by the water. At 75%, 50% and
     25% of his HP he sends zealots running for the camel. Each one that reaches it burns away a fifth of its HP, so
     they have to be cut down on the way, as the Feast's kinglets are.
-  - **The chest.** The act's chest at Act 2, plus a share of the cargo for each crate delivered: Act 2 materials and
-    a chance at desert and travel gear (movement speed and weight limit). An account's first clear gives a Baby
-    Desert Wolf's egg and one of the uniques.
+  - **The chest.** The act's chest at Act 2, plus a share of the cargo for each crate delivered: four of an Act 2
+    material and ten Shard Dust, with a piece of gear for every two crates. An account's first clear gives a Baby Desert
+    Wolf's egg and one of the uniques.
   - **The uniques.** Three that Ashur drops, 8% each: the Caravaneer's Boots (movement speed and weight limit), the
     Sunbrand Mantle (Fire resistance, and a sun flare at whoever strikes its wearer) and the Camel-Bell Charm (weight
     limit and Max HP, and a bell that slows nearby foes when its wearer is hit). The chase unique is Ashur's spear,
@@ -668,8 +694,8 @@ adding the next Venture is mostly data.
     Max HP. Breaking an orb takes a sphere away and stops a strike that's coming.
   - **The masters.** Three masters wait in the court, one at a time, each called by a bell:
     - The Master of the Fist combos and gathers orbs twice as fast.
-    - The Master of Litanies brings acolytes and heals them, and lays Evil Land, a corrupted Sanctuary, where
-      players stand (Magnus Exorcismus can't hurt players in pre-renewal).
+    - The Master of Litanies brings acolytes and heals them, and lays Evil Land, a corrupted Sanctuary, where players
+      stand (chosen before Renewal, when Magnus Exorcismus couldn't hurt players).
     - The Master of the Bell casts Assumptio on itself, raises Safety Walls and marks a player with Lex Aeterna
       before a heavy blow.
   - **The Spirit of the Abbey.** It waits at the altar inside the hall, Neutral 1 under the immunity rule (Ghost
@@ -678,8 +704,8 @@ adding the next Venture is mostly data.
   - **The secret.** Three spirit bells hang around the courts, and a scripture in the hall names the order to ring
     them, a new order each run. Ringing them in that order unseals the reliquary behind the altar, whose relic gives
     every share of the chest a one in ten chance at one of the Spirit's uniques.
-  - **The chest.** The act's chest at Act 5, four each of three Act 5 materials, and a piece of gear. Once #96's
-    phase 2 adds the Spiritual family of Masterwork bases, the gear is one of those. An account's first clear gives a
+  - **The chest.** The act's chest at Act 5, four each of three Act 5 materials, and a piece of gear. One time in three
+    it's a Masterwork of the Spiritual family (#96), which only the Monastery gives. An account's first clear gives a
     Sohee's pet egg and one of the uniques.
   - **The uniques.** Three that the Spirit drops, 8% each (#96 asked for two or three here, with the Spiritual family
     as the Venture's main reward): the First Master's Knuckles (Monk and Champion knuckles: a chance on attack to
@@ -733,10 +759,11 @@ adding the next Venture is mostly data.
 
 Each has a recommendation; silence means going with it.
 
-1. **When does phase A start?** Recommended: after ENDGAME's phase 1 is finished, alternating with the act passes as
-   phase 1 does now. From Act 2 on, each act's Venture is built as part of that act's pass.
-2. **The pilot pair:** the Poring King's Feast and the Forgotten Mines? Recommended: yes. One is cheap and early, the
-   other tests the hardest new objectives.
+1. **When does phase A start?** Settled: it's built. The recommendation was after ENDGAME's phase 1 is finished,
+   alternating with the act passes as phase 1 does now. From Act 2 on, each act's Venture is built as part of that act's
+   pass.
+2. **The pilot pair:** the Poring King's Feast and the Forgotten Mines? Settled: both are live. One is cheap and early,
+   the other tests the hardest new objectives.
 3. **Story once per account, or once per character?** Recommended: once per account, with a replay option.
 4. **Leveling Ventures' daily bonus:** one bonus roll per character per Venture a day? Recommended: yes.
 5. **The merges:** the Mimic's Vault into Vault Waystones and the Carnival, the Celestial Observatory into catalysts,

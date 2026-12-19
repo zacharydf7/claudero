@@ -3955,6 +3955,9 @@ static void battle_calc_damage_parts(struct Damage* wd, block_list *src,block_li
 	// Check critical
 	if (wd->type == DMG_MULTI_HIT_CRITICAL || wd->type == DMG_CRITICAL)
 		critical = true;
+	// bBreakerWill: Soul Destroyer always rolls the weapon's highest ATK, as a critical hit does.
+	if (skill_id == ASC_BREAKER && sd != nullptr && sd->bonus.breaker_will > 0)
+		critical = true;
 
 	wd->weaponAtk += battle_calc_base_weapon_attack(src, tstatus, &sstatus->rhw, sd, critical);
 	wd->weaponAtk2 += battle_calc_base_weapon_attack(src, tstatus, &sstatus->lhw, sd, critical);

@@ -14,8 +14,12 @@ export type BenchCase = {
   /** A bonus script the character gets for the case, as bonus_script gives it. */
   bonus?: string;
   actions: number;
-  /** Milliseconds between actions: long enough for cast time, delays and cooldowns to pass. */
+  /** Milliseconds from an action to reading its damage: long enough for cast time, delays and cooldowns to pass. */
   wait: number;
+  /** Milliseconds more before the next action, for a case whose wait is too short for the skill's cooldown. */
+  rest?: number;
+  /** Spirit spheres the character holds for each action. */
+  spheres?: number;
 };
 
 const DUMMY_10 = 2408;
@@ -73,6 +77,21 @@ const warlock: Build = {
   equipment: [{ slot: "EQI_HAND_R", item: 1610, refine: 7 }],
 };
 
+const assassinCross: Build = {
+  job: 4013, baseLevel: 99, jobLevel: 70, trained: 1, stats: stats({ str: 90, agi: 40, vit: 20, int: 60, dex: 60 }),
+  skills: { NV_BASIC: 9, TF_STEAL: 10, TF_HIDING: 10, TF_POISON: 10, TF_DETOXIFY: 1, TF_DOUBLE: 10, AS_CLOAKING: 10,
+    AS_KATAR: 10, AS_SONICBLOW: 10, AS_ENCHANTPOISON: 10, AS_VENOMDUST: 10, ASC_BREAKER: 10 },
+  equipment: [{ slot: "EQI_HAND_R", item: 1250, refine: 7 }],
+};
+
+// DEX 1, so without Unbound Spirit its Throw Spirit Sphere takes about a second to cast.
+const champion: Build = {
+  job: 4016, baseLevel: 99, jobLevel: 70, trained: 1, stats: stats({ str: 90, agi: 60, vit: 40, int: 30 }),
+  skills: { NV_BASIC: 9, AL_DP: 10, AL_DEMONBANE: 10, AL_HEAL: 10, AL_BLESSING: 10, AL_INCAGI: 10, MO_IRONHAND: 10,
+    MO_CALLSPIRITS: 5, MO_DODGE: 10, MO_FINGEROFFENSIVE: 5 },
+  equipment: [{ slot: "EQI_HAND_R", item: 1801, refine: 7 }],
+};
+
 export const CASES: BenchCase[] = [
   { name: "knight-attack", build: knight, monster: DUMMY_10, actions: 25, wait: 1200 },
   { name: "knight-def", build: knight, monster: DUMMY_100, actions: 25, wait: 1200 },
@@ -93,4 +112,13 @@ export const CASES: BenchCase[] = [
     bonus: "bonus bAtkRate,10; bonus2 bAddClass,Class_Boss,10; bonus bPAtk,10;", actions: 25, wait: 4000 },
   { name: "warlock-soulexpansion", build: warlock, monster: DUMMY_100, skill: "WL_SOULEXPANSION", level: 5,
     bonus: "bonus bSMatk,10;", actions: 25, wait: 3500 },
+  // The mythics' signatures (MYTHICS.md), as bonuses on plain weapons, and Soul Destroyer without one to compare.
+  { name: "assassincross-souldestroyer", build: assassinCross, monster: DUMMY_50, skill: "ASC_BREAKER", level: 10,
+    actions: 25, wait: 2500 },
+  { name: "assassincross-unbrokenwill", build: assassinCross, monster: DUMMY_50, skill: "ASC_BREAKER", level: 10,
+    bonus: "bonus bBreakerWill,1;", actions: 25, wait: 2500 },
+  { name: "champion-throwspiritsphere", build: champion, monster: DUMMY_50, skill: "MO_FINGEROFFENSIVE", level: 5,
+    spheres: 10, actions: 25, wait: 3000 },
+  { name: "champion-tenfoldfury", build: champion, monster: DUMMY_50, skill: "MO_FINGEROFFENSIVE", level: 5,
+    bonus: "bonus bUnboundSpirit,1; bonus bHundredBeads,1;", spheres: 10, actions: 25, wait: 800, rest: 1500 },
 ];

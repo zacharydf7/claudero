@@ -52,6 +52,10 @@ client_sort_storage: yes
 // The client has hairstyles 1 to 45, and the Hatter offers all of them (board #62).
 max_hair_style: 45
 
+// --- Refining ---
+// Gear is refined only at our Refiner (npc/custom/refiner.txt), so the client's own refine window stays shut (#196).
+feature.refineui: off
+
 // --- Loot ---
 // Coins dropped by npc/custom/loot.txt (item 60000 in db/import/item_db.yml) go straight into zeny when picked up.
 zeny_item_id: 60000

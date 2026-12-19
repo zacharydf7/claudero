@@ -11,7 +11,7 @@ import { SKILLS } from "../src/calc/skills.ts";
 import { LAYERS, layerValues } from "../src/calc/layers.ts";
 import { runScript, type BonusCall, type ScriptContext } from "../src/calc/script.ts";
 import { geometricTimes, refineNeed } from "../src/calc/pace.ts";
-import { Bonuses, type Build, computeStatus, ownMastery, trainedClass } from "../src/calc/status.ts";
+import { Bonuses, type Build, computeStatus, ownMastery, type Status, trainedClass } from "../src/calc/status.ts";
 
 const game = Game.load();
 const DUMMY_10 = targetOf(game.monster(2408));
@@ -222,6 +222,27 @@ test("capBuild_ShouldReachEachCapAgainstEveryTarget_WhenTheBuildHasBonusesAgains
     assert.deepEqual(layerValues(status, target), caps);
     assert.equal(status.bonuses.get("bSkillAtk", "NV_BASIC"), 40);
   }
+});
+
+test("expectedDamage_ShouldCountStatsFiveTimesAtTheHighestRoll_WhenGivenUnbrokenWill", () => {
+  const signature: BonusCall = { command: 1, name: "bBreakerWill", args: [1] };
+  const target = targetOf(game.monster(2408));
+  const [plain, willed] = [[], [signature]].map((extra) => computeStatus(game, novice(extra, true)));
+  const ratio = (status: Status) => SKILLS.ASC_BREAKER.ratio(100, { level: 10, status, target, sc: {} });
+  assert.equal(ratio(plain), 1500 + plain.stats.str + plain.stats.int);
+  assert.equal(ratio(willed), 1500 + 5 * (willed.stats.str + willed.stats.int));
+  // The highest roll is what a critical hit rolls, before the critical's own 40%.
+  const normal = weaponDamage(game, willed, target, SKILLS.ASC_BREAKER, 10, false).damage;
+  const critical = weaponDamage(game, willed, target, SKILLS.ASC_BREAKER, 10, true).damage;
+  assert.ok(Math.abs(critical / normal - 1.4) < 0.01);
+});
+
+test("expectedDamage_ShouldThrowTenSpheresAtHalfDamage_WhenGivenHundredBeads", () => {
+  const signature: BonusCall = { command: 1, name: "bHundredBeads", args: [1] };
+  const target = targetOf(game.monster(2408));
+  const [plain, beads] = [[], [signature]].map((extra) =>
+    expectedDamage(game, computeStatus(game, novice(extra, true)), target, SKILLS.MO_FINGEROFFENSIVE, 5));
+  assert.ok(Math.abs(beads / plain - 5) < 0.05);
 });
 
 test("capFor_ShouldRoundOneAndAHalfTimesToTheNearest5_WhenGivenAnInvestedValue", () => {

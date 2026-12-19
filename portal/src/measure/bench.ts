@@ -108,7 +108,8 @@ async function measure(db: Connection, game: Game, id: number, bench: BenchCase)
   const skill = bench.skill ? game.skill(bench.skill) : undefined;
   const caseId = await whileLoggedIn(`bench${id}`, 0, () => runCase(db, {
     account_id: id, char_id: id, mob_id: bench.monster, skill_id: skill?.id ?? 0, skill_lv: bench.level ?? 0,
-    ground: skill?.target === "Ground" ? 1 : 0, actions: bench.actions, wait_ms: bench.wait, bonus: bench.bonus ?? "",
+    ground: skill?.target === "Ground" ? 1 : 0, actions: bench.actions, wait_ms: bench.wait, rest_ms: bench.rest ?? 0,
+    spheres: bench.spheres ?? 0, bonus: bench.bonus ?? "",
   }));
   const [results] = await db.query<RowDataPacket[]>("SELECT damage FROM bench_result WHERE case_id = ? ORDER BY n",
     [caseId]);

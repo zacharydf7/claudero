@@ -325,10 +325,11 @@ bat_room,148,147,4	script	Kafra Staff::kaf_bat	861,{
 
 // Repairman
 //============================================================
-bat_room,138,144,4	script	Repairman#bg	86,{
-	callfunc "repairmain","Repairman";
-	end;
-}
+// Custom: off, because npc/merchants/refine.txt, which has repairmain, isn't loaded.
+//bat_room,138,144,4	script	Repairman#bg	86,{
+//	callfunc "repairmain","Repairman";
+//	end;
+//}
 
 // GM Management NPC
 //============================================================

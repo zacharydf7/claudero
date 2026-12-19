@@ -1,5 +1,5 @@
 //===== Refiner ==============================================
-//= Replaces the official refiners, which are hidden, with a Refiner in each one's place, and refines for the Artisan
+//= Replaces the official refiners, which aren't loaded, with a Refiner in each one's place, and refines for the Artisan
 //= (crafting.txt) in every camp. Gear goes up to +10, and each level adds the usual ATK or DEF and, on a unique or
 //= mythic, 10% of every bonus it has (F_RefineScales, bonuses.txt).
 //= Each try costs Tempering Stones of the tier for the level it aims at, as many as .StoneCount gives, plus zeny
@@ -439,11 +439,6 @@ OnInit:
 	setarray .DustPrice, 8, 15, 25, 40, 60;
 	.Seal = 60056;
 	bindatcmd "refined", "Refiner#ws::OnRefined";
-	// The official refiners (npc/merchants/refine.txt and advanced_refiner.txt); a Refiner below stands in each town's.
-	setarray .@official$, "Hollgrehenn", "Aragham", "Antonio", "Fredrik", "Lambert", "Manthasman", "Fulerr",
-		"Suhnbi#cash";
-	for (.@i = 0; .@i < getarraysize(.@official$); .@i++)
-		disablenpc .@official$[.@i];
 	end;
 }
 
