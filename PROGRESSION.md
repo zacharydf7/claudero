@@ -206,6 +206,9 @@ families. Shadow gear is the first.
 
 ### Instances and currencies
 
+- **Marks are the pity system.** They build up over time and fill the gap when a piece won't drop; they're never the
+  main way to get gear. Skill uniques and selected official gear each have at least two ways to be found in play, such
+  as field monsters and an instance, with Marks beside them. Instance exclusives keep their relics as pity instead.
 - **Every Memory Instance gets a relic exchange** at its guide. Bangungot Hospital goes first, as the #193 pilot.
 - **Relics are tradable, and every relic exchanges to Shard Dust** at a fixed loss.
 - **Each instance has at most one exclusive unique.** It drops at 2% from the final boss and can always be bought with
