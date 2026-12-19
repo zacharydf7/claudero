@@ -9,6 +9,7 @@
 
 import type { Connection, RowDataPacket } from "mysql2/promise";
 import { expectedDamage, targetOf } from "../calc/battle.ts";
+import { selfBuffs, withSelfBuffs } from "../calc/buffs.ts";
 import { Game } from "../calc/game.ts";
 import { runScript } from "../calc/script.ts";
 import { skillModel } from "../calc/skills.ts";
@@ -23,15 +24,21 @@ export const TOLERANCE = 5;
 /** Benchmark characters take account and character IDs from here up, apart from players' own. */
 const FIRST_ID = 2_100_000;
 
+/** What Enchant Deadly Poison takes on Renewal. */
+const POISON_BOTTLE = 678;
+
 /** Where benchmark characters stand: a town cell with room beside it and no monsters around. */
 const SPOT = { map: "prontera", x: 156, y: 191 };
 
 /**
  * The case's build as the server has it: with its skills' prerequisites, the mastery its own line earns on a new
- * account, and its bonus script's bonuses.
+ * account, the self-buffs it casts for the case, and its bonus script's bonuses.
  */
 function caseBuild(game: Game, bench: BenchCase): Build {
-  const build = { ...bench.build, skills: withPrerequisites(game, bench.build), mastery: ownMastery(game, bench.build) };
+  let build: Build = { ...bench.build, skills: withPrerequisites(game, bench.build),
+    mastery: ownMastery(game, bench.build) };
+  if (bench.buffed) build = withSelfBuffs(game, build);
+  if (bench.spheres) build.spheres = bench.spheres;
   if (!bench.bonus) return build;
   const result = runScript(bench.bonus, {
     refine: 0, baseLevel: build.baseLevel, jobLevel: build.jobLevel, jobId: build.job, params: {},
@@ -61,7 +68,8 @@ export async function createCharacter(db: Connection, game: Game, id: number, bu
   await db.query(
     `INSERT INTO \`char\` (char_id, account_id, char_num, name, class, base_level, job_level, str, agi, vit, \`int\`, dex,
       luk, pow, sta, wis, spl, con, crt, max_hp, hp, max_sp, sp, last_map, last_x, last_y, save_map, save_x, save_y,
-      sex) VALUES (?, ?, 0, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 100, 100, 100, 100, ?, ?, ?, ?, ?, ?, 'M')`,
+      sex, zeny) VALUES (?, ?, 0, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 100, 100, 100, 100, ?, ?, ?, ?, ?, ?,
+      'M', 10000000)`,
     [id, id, name, build.job, build.baseLevel, build.jobLevel, s.str, s.agi, s.vit, s.int, s.dex,
       s.luk, s.pow, s.sta, s.wis, s.spl, s.con, s.crt, SPOT.map, SPOT.x, SPOT.y, SPOT.map, SPOT.x, SPOT.y]);
   // Full training (npc/custom/training.txt) reads these; without jobchange_level the server assumes job level 50.
@@ -72,6 +80,9 @@ export async function createCharacter(db: Connection, game: Game, id: number, bu
     await db.query("INSERT INTO char_reg_num (char_id, `key`, `index`, value) VALUES (?, ?, 0, ?)", [id, key, value]);
   }
   for (const piece of build.equipment) await addItem(db, id, piece);
+  if (build.skills.ASC_EDP) {
+    await db.query("INSERT INTO inventory (char_id, nameid, amount, identify) VALUES (?, ?, 10, 1)", [id, POISON_BOTTLE]);
+  }
   for (const [name, level] of Object.entries(withPrerequisites(game, build))) {
     await db.query("INSERT INTO skill (char_id, id, lv, flag) VALUES (?, ?, ?, 0)", [id, game.skill(name).id, level]);
   }
@@ -106,10 +117,13 @@ async function addItem(db: Connection, charId: number, piece: Equipped): Promise
 async function measure(db: Connection, game: Game, id: number, bench: BenchCase): Promise<number[]> {
   await createCharacter(db, game, id, bench.build);
   const skill = bench.skill ? game.skill(bench.skill) : undefined;
+  const build = caseBuild(game, bench);
+  const buffs = bench.buffed ? selfBuffs(game, build) : [];
   const caseId = await whileLoggedIn(`bench${id}`, 0, () => runCase(db, {
     account_id: id, char_id: id, mob_id: bench.monster, skill_id: skill?.id ?? 0, skill_lv: bench.level ?? 0,
     ground: skill?.target === "Ground" ? 1 : 0, actions: bench.actions, wait_ms: bench.wait, rest_ms: bench.rest ?? 0,
-    spheres: bench.spheres ?? 0, bonus: bench.bonus ?? "",
+    spheres: build.spheres ?? 0, buffs: buffs.map((buff) => `${game.skill(buff.skill).id},${buff.level}`).join(";"),
+    bonus: bench.bonus ?? "",
   }));
   const [results] = await db.query<RowDataPacket[]>("SELECT damage FROM bench_result WHERE case_id = ? ORDER BY n",
     [caseId]);
@@ -122,7 +136,8 @@ async function compareStatus(db: Connection, game: Game, id: number, bench: Benc
   const caseId = await whileLoggedIn(`bench${id}`, 0, () => runCase(db, { account_id: id, char_id: id, mob_id: 0 }));
   const [rows] = await db.query<RowDataPacket[]>("SELECT name, value FROM bench_snapshot WHERE case_id = ?", [caseId]);
   const server = Object.fromEntries(rows.map((row) => [row.name, Number(row.value)]));
-  const status = computeStatus(game, caseBuild(game, bench));
+  // The snapshot is taken without buffs (getpermanentstats).
+  const status = computeStatus(game, caseBuild(game, { ...bench, buffed: false }));
   const ours: Record<string, number> = {
     ...status.stats, maxhp: status.maxHp, atk: status.batk + status.weapon.atk + status.weapon.refineAtk,
     matk: Math.trunc((status.matkMin + status.matkMax) / 2), def: status.def, vitdef: status.def2, hit: status.hit,

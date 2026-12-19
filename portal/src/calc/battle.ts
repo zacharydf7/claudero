@@ -43,8 +43,7 @@ export type SkillContext = {
   level: number;
   status: Status;
   target: Target;
-  /** Status changes on the caster, by SC_ name, with their val1: buffs the calculator was told are up. Nothing passes
-   * any yet, so the benchmarks and the build check count no buffs. */
+  /** The build's buffs that are up, by SC_ name, with their level. */
   sc: Record<string, number>;
 };
 
@@ -105,6 +104,8 @@ function mastery(status: Status, target: Target): number {
   damage += 2 * skill("BS_WEAPONRESEARCH");
   const breakthrough = skill("NV_BREAKTHROUGH");
   damage += 15 * breakthrough + (breakthrough > 4 ? 25 : 0);
+  // Zen fills all 10 spheres before each Hundred Beads throw.
+  damage += 3 * (status.bonuses.get("bHundredBeads") ? 10 : status.build.spheres ?? 0);
   switch (status.weapon.type) {
     case "1hSword":
       damage += 3 * skill("AM_AXEMASTERY");
@@ -243,9 +244,16 @@ function rangedSkill(status: Status, name: string, range: number): boolean {
 /** The Warg attacks bLongAtkRate doesn't raise. */
 const WUG_ATTACKS = new Set(["RA_WUGBITE", "RA_WUGSTRIKE"]);
 
+/** Skills masteries and the ATK % of buffs don't raise (battle_skill_stacks_masteries_vvs). */
+const NO_MASTERY = new Set(["PA_SHIELDCHAIN", "CR_SHIELDBOOMERANG", "AM_ACIDTERROR", "MO_INVESTIGATE",
+  "MO_EXTREMITYFIST", "PA_SACRIFICE", "RK_DRAGONBREATH", "RK_DRAGONBREATH_WATER", "NC_SELFDESTRUCTION",
+  "LG_SHIELDPRESS", "LG_EARTHDRIVE"]);
+/** Skills Enchant Deadly Poison's ATK rate skips (battle_attack_sc_bonus). */
+const NO_EDP = new Set(["TF_SPRINKLESAND", "AS_SPLASHER", "ASC_METEORASSAULT", "AS_GRIMTOOTH", "AS_VENOMKNIFE"]);
+
 /** Expected damage of one physical attack or weapon skill against the target. */
 export function weaponDamage(game: Game, status: Status, target: Target, skill?: SkillModel, level = 1,
-  forceCritical?: boolean, sc: Record<string, number> = {}): DamageResult {
+  forceCritical?: boolean): DamageResult {
   const data = skill ? game.skill(skill.name) : undefined;
   const flags = new Set(data?.damageFlags ?? []);
   const ignoreElement = flags.has("IgnoreElement");
@@ -254,6 +262,7 @@ export function weaponDamage(game: Game, status: Status, target: Target, skill?:
   const crit = canCrit ? (forceCritical ?? false) : false;
   const ranged = skill ? rangedSkill(status, skill.name, Math.abs(atLevel(data?.range, level, 1))) : status.ranged;
   const arrows = status.ranged;
+  const sc = status.build.buffs ?? {};
   const weaponElement = data && atLevel(data.element, level, "Weapon") !== "Weapon"
     ? String(atLevel(data.element, level, "Neutral")) : (arrows && status.weapon.arrowElement) || status.weapon.element;
   const context: SkillContext = { level, status, target, sc };
@@ -261,18 +270,25 @@ export function weaponDamage(game: Game, status: Status, target: Target, skill?:
 
   const w = status.weapon;
   const main = status.ranged ? status.stats.dex : status.stats.str;
-  const watk = w.atk + w.refineAtk;
+  const watk = w.atk + w.refineAtk + w.buffAtk;
   const variance = 5 * w.atk * w.level / 100;
   const statBonus = w.atk * main / 200;
   const atkMin = w.level ? Math.max(0, Math.trunc(watk - variance + statBonus)) : watk;
   const atkMax = w.level ? Math.min(65535, Math.trunc(watk + variance + statBonus)) : watk;
-  const noSizeFix = status.bonuses.get("bNoSizeFix") > 0;
+  const noSizeFix = status.bonuses.get("bNoSizeFix") > 0 || sc.SC_WEAPONPERFECTION > 0;
   const sizeFix = noSizeFix ? 100 : game.sizeFix(w.type, target.size);
 
-  const statusAtk = attr(game, status.batk, "Neutral", target) * 2;
+  // Kihop raises every part of ATK but ATK % by 20% a level on renewal (battle_calc_skill_base_damage).
+  const kihop = (atk: number) => atk + Math.trunc(atk * 20 * (status.build.skills.TK_POWER ?? 0) / 100);
+  const statusAtk = kihop(attr(game, status.batk, "Neutral", target) * 2);
   const equipRaw = status.eatk + (arrows ? status.arrowAtk : 0);
-  const masteryAtk = mastery(status, target) + (skill?.mastery?.(context) ?? 0);
-  const skillRatioBase = 100 + status.bonuses.get("bSkillRatio");
+  const stacks = !NO_MASTERY.has(skill?.name ?? "");
+  const masteryAtk = stacks ? kihop(mastery(status, target) + (skill?.mastery?.(context) ?? 0) +
+    10 * (sc.SC_GN_CARTBOOST ?? 0)) : 0;
+  // Buffs to the skill ratio (battle_calc_attack_skill_ratio), which plain attacks get too.
+  const skillRatioBase = 100 + status.bonuses.get("bSkillRatio") + 5 * (sc.SC_OVERTHRUST ?? 0) +
+    20 * (sc.SC_MAXOVERTHRUST ?? 0) +
+    (stacks ? (sc.SC_CONCENTRATION ? 5 + 2 * sc.SC_CONCENTRATION : 0) + 2 * (sc.SC_TRUESIGHT ?? 0) : 0);
   const ratio = skill ? skill.ratio(skillRatioBase, context) : skillRatioBase;
   const constant = skill?.constant?.(context) ?? 0;
   const skillAtk = skill ? status.bonuses.get("bSkillAtk", skill.name) +
@@ -280,11 +296,19 @@ export function weaponDamage(game: Game, status: Status, target: Target, skill?:
 
   const one = (roll: number, overrefine: number): number => {
     const weaponRaw = Math.trunc((roll + overrefine) * sizeFix / 100);
-    let weaponAtk = attr(game, weaponRaw, weaponElement, target);
+    // Enchant Deadly Poison adds 25% of weapon ATK as Poison damage (SC_SUB_WEAPONPROPERTY).
+    const poison = sc.SC_EDP ? attr(game, Math.trunc(weaponRaw * 25 / 100), "Poison", target) : 0;
+    let weaponAtk = attr(game, weaponRaw + poison, weaponElement, target);
     let equipAtk = attr(game, equipRaw, weaponElement, target);
     const percentAtk = Math.trunc((weaponAtk + equipAtk) * status.atkRate / 100);
-    weaponAtk = weaponCardfix(status, target, weaponAtk, ignoreElement, arrows, layers);
-    equipAtk = weaponCardfix(status, target, equipAtk, ignoreElement, arrows, layers);
+    weaponAtk = weaponCardfix(status, target, kihop(weaponAtk), ignoreElement, arrows, layers);
+    equipAtk = weaponCardfix(status, target, kihop(equipAtk), ignoreElement, arrows, layers);
+    // Buffs to weapon and equipment ATK come after cards (battle_attack_sc_bonus).
+    if (sc.SC_GATLINGFEVER) equipAtk += 20 + 10 * sc.SC_GATLINGFEVER;
+    if (sc.SC_EDP && !NO_EDP.has(skill?.name ?? "")) {
+      weaponAtk = Math.trunc(weaponAtk * (250 + 30 * sc.SC_EDP) / 100);
+      equipAtk = Math.trunc(equipAtk * (250 + 30 * sc.SC_EDP) / 100);
+    }
     let damage = statusAtk + weaponAtk + equipAtk + percentAtk;
     damage = Math.floor(damage * (100 + status.patk) / 100);
     damage += masteryAtk;
@@ -305,10 +329,13 @@ export function weaponDamage(game: Game, status: Status, target: Target, skill?:
     if (!ignoreDef) {
       const ignore = Math.min(100, status.bonuses.with("bIgnoreDefRaceRate", raceKey(target.race), ALL.race) +
         status.bonuses.with("bIgnoreDefClassRate", target.boss ? "Class_Boss" : "Class_Normal", ALL.class));
-      const def1 = target.def - Math.trunc(target.def * ignore / 100);
-      const def2 = target.def2 - Math.trunc(target.def2 * ignore / 100);
+      // Expiatio cuts what the bonuses leave.
+      const left = (def: number) =>
+        Math.trunc((def - Math.trunc(def * ignore / 100)) * (100 - 5 * (sc.SC_EXPIATIO ?? 0)) / 100);
+      const [def1, def2] = [left(target.def), left(target.def2)];
       damage = Math.trunc(damage * (4000 + def1) / (4000 + 10 * def1)) - def2;
     }
+    if (sc.SC_AURABLADE) damage += (3 + sc.SC_AURABLADE) * status.build.baseLevel;
     damage = Math.max(1, damage);
     if (skill?.name === "AS_SONICBLOW" && status.build.skills.AS_SONICACCEL) damage += Math.trunc(damage * 90 / 100);
     if (skillAtk) damage += Math.trunc(damage * skillAtk / 100);
@@ -318,7 +345,7 @@ export function weaponDamage(game: Game, status: Status, target: Target, skill?:
   const overrefineAverage = (roll: number) =>
     w.overrefine > 0 ? average(1, w.overrefine, (o) => one(roll, o)) : one(roll, 0);
   // Last Rite's Unbroken Will (bBreakerWill) always rolls the weapon's highest ATK for Soul Destroyer.
-  const highest = crit || skill?.name === "ASC_BREAKER" && status.bonuses.get("bBreakerWill") > 0;
+  const highest = crit || sc.SC_MAXIMIZEPOWER > 0 || skill?.name === "ASC_BREAKER" && status.bonuses.get("bBreakerWill") > 0;
   const perHit = highest ? overrefineAverage(atkMax) : average(atkMin, atkMax, overrefineAverage);
   const div = skill?.hits?.(context) ?? (atLevel(data?.hits, level, 1) as number);
   const hits = Math.max(1, Math.abs(div));
@@ -332,20 +359,20 @@ export function weaponDamage(game: Game, status: Status, target: Target, skill?:
 }
 
 /** Expected damage of one magic skill cast against the target. */
-export function magicDamage(game: Game, status: Status, target: Target, skill: SkillModel, level: number,
-  sc: Record<string, number> = {}): DamageResult {
+export function magicDamage(game: Game, status: Status, target: Target, skill: SkillModel, level: number): DamageResult {
   const data = game.skill(skill.name);
   const flags = new Set(data.damageFlags ?? []);
   const ignoreElement = flags.has("IgnoreElement");
   const element = String(atLevel(data.element, level, "Neutral"));
   const skillElement = element === "Weapon" ? status.weapon.element : element;
-  const context: SkillContext = { level, status, target, sc };
+  const context: SkillContext = { level, status, target, sc: status.build.buffs ?? {} };
   const layers: Record<string, number> = {};
   const ratio = skill.ratio(100 + status.bonuses.get("bSkillRatio"), context);
   const skillAtk = status.bonuses.get("bSkillAtk", skill.name) + status.bonuses.get("bSkillAtk", String(data.id));
   const constant = skill.constant?.(context) ?? 0;
   const ignoreMdef = Math.min(100, status.bonuses.with("bIgnoreMdefRaceRate", raceKey(target.race), ALL.race) +
-    status.bonuses.with("bIgnoreMdefClassRate", target.boss ? "Class_Boss" : "Class_Normal", ALL.class));
+    status.bonuses.with("bIgnoreMdefClassRate", target.boss ? "Class_Boss" : "Class_Normal", ALL.class) +
+    5 * (context.sc.SC_EXPIATIO ?? 0));
   const one = (matk: number): number => {
     let damage = magicCardfix(status, target, matk + constant, skillElement, ignoreElement, layers);
     if (status.weapon.type === "2hStaff" && status.build.skills.AG_TWOHANDSTAFF) {
@@ -372,16 +399,15 @@ export function magicDamage(game: Game, status: Status, target: Target, skill: S
 
 /** One skill's damage, physical or magic as skill_db types it. */
 export function skillDamage(game: Game, status: Status, target: Target, skill: SkillModel, level: number,
-  critical?: boolean, sc: Record<string, number> = {}): DamageResult {
-  return game.skill(skill.name).type === "Magic" ? magicDamage(game, status, target, skill, level, sc)
-    : weaponDamage(game, status, target, skill, level, critical, sc);
+  critical?: boolean): DamageResult {
+  return game.skill(skill.name).type === "Magic" ? magicDamage(game, status, target, skill, level)
+    : weaponDamage(game, status, target, skill, level, critical);
 }
 
 /** Expected damage of one attack or cast: misses count as nothing, and crits are weighed by their chance. */
-export function expectedDamage(game: Game, status: Status, target: Target, skill?: SkillModel, level = 1,
-  sc: Record<string, number> = {}): number {
-  const hit = (critical: boolean) => skill ? skillDamage(game, status, target, skill, level, critical, sc)
-    : weaponDamage(game, status, target, undefined, 1, critical, sc);
+export function expectedDamage(game: Game, status: Status, target: Target, skill?: SkillModel, level = 1): number {
+  const hit = (critical: boolean) => skill ? skillDamage(game, status, target, skill, level, critical)
+    : weaponDamage(game, status, target, undefined, 1, critical);
   const normal = hit(false);
   if (!normal.critChance) return normal.damage * normal.hitChance;
   return normal.critChance * hit(true).damage + (1 - normal.critChance) * normal.hitChance * normal.damage;

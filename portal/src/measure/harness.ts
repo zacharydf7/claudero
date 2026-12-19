@@ -35,6 +35,8 @@ export type CaseRow = {
   wait_ms?: number;
   rest_ms?: number;
   spheres?: number;
+  /** Buffs the character casts on itself first, as "skill ID,level;..." */
+  buffs?: string;
   bonus?: string;
 };
 

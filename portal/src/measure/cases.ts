@@ -18,8 +18,10 @@ export type BenchCase = {
   wait: number;
   /** Milliseconds more before the next action, for a case whose wait is too short for the skill's cooldown. */
   rest?: number;
-  /** Spirit spheres the character holds for each action. */
+  /** Spirit spheres the character holds for each action, for a case without `buffed`, which counts its own. */
   spheres?: number;
+  /** Whether the character casts every self-buff it has learned (buffs.ts) before the first action. */
+  buffed?: boolean;
 };
 
 const DUMMY_10 = 2408;
@@ -92,6 +94,34 @@ const champion: Build = {
   equipment: [{ slot: "EQI_HAND_R", item: 1801, refine: 7 }],
 };
 
+const lordKnight: Build = {
+  job: 4008, baseLevel: 99, jobLevel: 70, trained: 1, stats: stats({ str: 90, agi: 40, vit: 40, dex: 50 }),
+  skills: { ...SWORDMAN_FILLER, SM_TWOHAND: 10, SM_MAGNUM: 5, KN_BOWLINGBASH: 10, KN_TWOHANDQUICKEN: 10,
+    KN_SPEARMASTERY: 10, KN_RIDING: 1, KN_CAVALIERMASTERY: 5, LK_AURABLADE: 5, LK_CONCENTRATION: 5 },
+  equipment: [{ slot: "EQI_HAND_R", item: 1163, refine: 7 }],
+};
+
+const blacksmith: Build = {
+  job: 10, baseLevel: 80, jobLevel: 50, trained: 1, stats: stats({ str: 80, agi: 30, vit: 40, dex: 50 }),
+  skills: { NV_BASIC: 9, MC_INCCARRY: 10, MC_DISCOUNT: 10, MC_OVERCHARGE: 10, MC_PUSHCART: 10, MC_VENDING: 10,
+    MC_MAMMONITE: 10, MC_LOUD: 1, BS_HAMMERFALL: 5, BS_WEAPONRESEARCH: 10, BS_ADRENALINE: 5,
+    BS_WEAPONPERFECT: 5, BS_OVERTHRUST: 5, BS_MAXIMIZE: 5 },
+  equipment: [{ slot: "EQI_HAND_R", item: 1360, refine: 7 }],
+};
+
+const taekwon: Build = {
+  job: 4046, baseLevel: 70, jobLevel: 50, stats: stats({ str: 80, agi: 50, vit: 20, dex: 50 }),
+  skills: { NV_BASIC: 9, TK_POWER: 5, TK_JUMPKICK: 7 }, equipment: [],
+};
+
+const sura: Build = {
+  job: 4070, baseLevel: 120, jobLevel: 50, trained: 1, stats: stats({ str: 110, agi: 70, vit: 50, int: 40, dex: 70 }),
+  skills: { NV_BASIC: 9, AL_DP: 10, AL_DEMONBANE: 10, AL_HEAL: 10, AL_BLESSING: 10, AL_INCAGI: 10, MO_IRONHAND: 10,
+    MO_CALLSPIRITS: 5, MO_DODGE: 10, MO_TRIPLEATTACK: 10, MO_INVESTIGATE: 5, MO_STEELBODY: 5, MO_BLADESTOP: 5,
+    SR_GENTLETOUCH_ENERGYGAIN: 5, SR_GENTLETOUCH_CHANGE: 5, SR_DRAGONCOMBO: 10 },
+  equipment: [{ slot: "EQI_HAND_R", item: 1811, refine: 7 }],
+};
+
 export const CASES: BenchCase[] = [
   { name: "knight-attack", build: knight, monster: DUMMY_10, actions: 25, wait: 1200 },
   { name: "knight-def", build: knight, monster: DUMMY_100, actions: 25, wait: 1200 },
@@ -121,4 +151,17 @@ export const CASES: BenchCase[] = [
     spheres: 10, actions: 25, wait: 3000 },
   { name: "champion-tenfoldfury", build: champion, monster: DUMMY_50, skill: "MO_FINGEROFFENSIVE", level: 5,
     bonus: "bonus bUnboundSpirit,1; bonus bHundredBeads,1;", spheres: 10, actions: 25, wait: 800, rest: 1500 },
+  // Kihop, then characters with their own buffs up (buffs.ts).
+  { name: "taekwon-attack", build: taekwon, monster: DUMMY_50, actions: 25, wait: 1200 },
+  { name: "lordknight-buffed", build: lordKnight, monster: DUMMY_50, actions: 25, wait: 1200, buffed: true },
+  { name: "blacksmith-buffed", build: blacksmith, monster: DUMMY_50, skill: "MC_MAMMONITE", level: 10, actions: 15,
+    wait: 1500, buffed: true },
+  { name: "hunter-buffed", build: { ...hunter, skills: { ...hunter.skills, AC_CONCENTRATION: 10 } }, monster: DUMMY_50,
+    skill: "AC_DOUBLE", level: 10, actions: 25, wait: 1500, buffed: true },
+  { name: "assassincross-buffed", build: { ...assassinCross, skills: { ...assassinCross.skills, ASC_EDP: 5 } },
+    monster: DUMMY_50, skill: "ASC_BREAKER", level: 10, actions: 25, wait: 2500, buffed: true },
+  { name: "sura-buffed", build: sura, monster: DUMMY_50, skill: "SR_DRAGONCOMBO", level: 10, actions: 25, wait: 2000,
+    buffed: true },
+  { name: "warlock-buffed", build: { ...warlock, skills: { ...warlock.skills, WL_RECOGNIZEDSPELL: 5 } },
+    monster: DUMMY_100, skill: "WL_SOULEXPANSION", level: 5, actions: 25, wait: 3500, buffed: true },
 ];

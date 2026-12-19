@@ -2,8 +2,9 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { critChance, expectedDamage, magicDamage, targetOf, weaponDamage } from "../src/calc/battle.ts";
 import {
-  ATTACKS, attackSkills, bandCaps, type Benchmark, canWear, capBuild, capFor, fieldMix, power,
+  ATTACKS, attackSkills, BANDS, bandCaps, type Benchmark, canWear, capBuild, capFor, castCycle, fieldMix, power,
 } from "../src/calc/benchmark.ts";
+import { selfBuffs, withSelfBuffs } from "../src/calc/buffs.ts";
 import { buildCheck, characterBand } from "../src/calc/check.ts";
 import { slotOf } from "../src/calc/character.ts";
 import { Game } from "../src/calc/game.ts";
@@ -241,8 +242,102 @@ test("expectedDamage_ShouldThrowTenSpheresAtHalfDamage_WhenGivenHundredBeads", (
   const signature: BonusCall = { command: 1, name: "bHundredBeads", args: [1] };
   const target = targetOf(game.monster(2408));
   const [plain, beads] = [[], [signature]].map((extra) =>
-    expectedDamage(game, computeStatus(game, novice(extra, true)), target, SKILLS.MO_FINGEROFFENSIVE, 5));
+    expectedDamage(game, computeStatus(game, { ...novice(extra, true), spheres: 10 }), target,
+      SKILLS.MO_FINGEROFFENSIVE, 5));
   assert.ok(Math.abs(beads / plain - 5) < 0.05);
+});
+
+/** The buffs' skill names, for a job at level 70 with the skills at 5 and the weapon in hand. */
+function buffNames(job: string, weapon: number, ...skills: string[]): string[] {
+  const build = { ...novice(), job: game.jobIds[job], skills: Object.fromEntries(skills.map((name) => [name, 5])),
+    equipment: [{ slot: "EQI_HAND_R" as const, item: weapon }] };
+  return selfBuffs(game, build).map(({ skill }) => skill);
+}
+
+test("selfBuffs_ShouldCountLearnedBuffsItsWeaponAllows_WhenGivenAKnight", () => {
+  const skills = ["KN_TWOHANDQUICKEN", "SM_MAGNUM", "SM_BASH"];
+  assert.deepEqual(buffNames("KNIGHT", 1163, ...skills), ["KN_TWOHANDQUICKEN"]);
+  assert.deepEqual(buffNames("KNIGHT", 1410, ...skills), []);
+});
+
+test("selfBuffs_ShouldCountOneOfAGroup_WhenGivenBuffsThatReplaceEachOther", () => {
+  assert.deepEqual(buffNames("WHITESMITH", 1360, "BS_OVERTHRUST", "WS_OVERTHRUSTMAX"), ["WS_OVERTHRUSTMAX"]);
+  assert.deepEqual(buffNames("WHITESMITH", 1360, "BS_OVERTHRUST"), ["BS_OVERTHRUST"]);
+});
+
+test("selfBuffs_ShouldCountOnlyLevelsThatLast_WhenGivenInspiration", () => {
+  const counted = (level: number) => selfBuffs(game, { ...novice(), skills: { LG_INSPIRATION: level } }).length;
+  assert.deepEqual([counted(4), counted(5)], [0, 1]);
+});
+
+test("computeStatus_ShouldAddEachBuffsStats_WhenGivenBlessingAndIncreaseAgi", () => {
+  const plain = computeStatus(game, novice());
+  const buffed = computeStatus(game, { ...novice(), buffs: { SC_BLESSING: 10, SC_INCREASEAGI: 10 } });
+  assert.deepEqual([buffed.stats.str, buffed.stats.int, buffed.stats.dex, buffed.stats.agi],
+    [plain.stats.str + 10, plain.stats.int + 10, plain.stats.dex + 10, plain.stats.agi + 12]);
+  // HIT gets 10 from DEX and 20 from Blessing itself.
+  assert.equal(buffed.hit, plain.hit + 30);
+  assert.ok(buffed.attackDelay < plain.attackDelay);
+});
+
+test("weaponDamage_ShouldAddEachBuffsShare_WhenGivenItsStatusChange", () => {
+  const damage = (buffs: Record<string, number>, skills = {}) =>
+    weaponDamage(game, computeStatus(game, { ...novice([], true), skills, buffs }), DUMMY_10).damage;
+  const plain = damage({});
+  // Aura Blade adds (3 + level) x base level after DEF; Overthrust adds 5 a level to the attack's 100%.
+  assert.equal(damage({ SC_AURABLADE: 5 }), plain + 320);
+  assert.ok(Math.abs(damage({ SC_OVERTHRUST: 5 }) / plain - 1.25) < 0.02);
+  assert.ok(damage({ SC_MAXIMIZEPOWER: 5 }) > plain);
+});
+
+test("weaponDamage_ShouldAddAQuarterAsPoison_WhenGivenEnchantDeadlyPoison", () => {
+  const damage = (element: string, buffs: Record<string, number>) => {
+    const target = { ...DUMMY_10, element, def: 0, def2: 0 };
+    const build = { ...novice([], true), equipment: [{ slot: "EQI_HAND_R" as const, item: 1163 }] };
+    return weaponDamage(game, computeStatus(game, { ...build, buffs }), target).damage;
+  };
+  // EDP 5 multiplies weapon ATK by 4 after adding 25% of it as Poison, of which Poison monsters take a quarter.
+  const weapon = (element: string, level = 5) => damage(element, { SC_EDP: level }) - damage(element, {});
+  assert.ok(Math.abs(weapon("Neutral") / weapon("Poison") - 4 / 3.25) < 0.02);
+  // Level 1 multiplies it by 2.8.
+  assert.ok(Math.abs(weapon("Neutral") / weapon("Neutral", 1) - 4 / 2.5) < 0.02);
+});
+
+test("castCycle_ShouldShortenTheCast_WhenGivenBragiOrIzayoi", () => {
+  const cycle = (buffs: Record<string, number>) =>
+    castCycle(game, computeStatus(game, { ...novice(), buffs }), SKILLS.NJ_HYOUSENSOU, 10);
+  assert.ok(cycle({ SC_POEMBRAGI: 10 }) < cycle({}));
+  assert.ok(cycle({ SC_IZAYOI: 5 }) < cycle({}) / 2);
+});
+
+test("weaponDamage_ShouldDoubleAtk_WhenGivenKihopLevelFive", () => {
+  const damage = (skills: Record<string, number>) =>
+    weaponDamage(game, computeStatus(game, { ...novice([], true), skills }), DUMMY_10).damage;
+  // VIT DEF comes off after Kihop, so it's added back.
+  const def = DUMMY_10.def2;
+  assert.ok(Math.abs((damage({ TK_POWER: 5 }) + def) / (damage({}) + def) - 2) < 0.02);
+});
+
+test("computeStatus_ShouldUseTheHighestMatk_WhenGivenRecognizedSpell", () => {
+  const status = computeStatus(game, { ...novice(), equipment: [{ slot: "EQI_HAND_R", item: 1610 }],
+    buffs: { SC_RECOGNIZEDSPELL: 5 } });
+  assert.equal(status.matkMin, status.matkMax);
+});
+
+test("expectedDamage_ShouldAdd3MasteryAtkASphere_WhenGivenSpheres", () => {
+  const build = { ...novice(), skills: { MO_CALLSPIRITS: 5 } };
+  const target = targetOf(game.monster(BANDS[0].entry));
+  const damage = (of: Build) => expectedDamage(game, computeStatus(game, of), target);
+  assert.equal(withSelfBuffs(game, build).spheres, 5);
+  assert.ok(Math.abs(damage(withSelfBuffs(game, build)) - damage(build) - 15) < 2);
+});
+
+test("power_ShouldCountSelfBuffs_WhenGivenABuildThatLearnedOne", () => {
+  const mix = fieldMix(game, game.monster(BANDS[0].entry));
+  const buffed = { ...novice([], true), job: game.jobIds.LORD_KNIGHT, skills: { LK_AURABLADE: 5 } };
+  const unbuffed = { ...buffed, skills: {} };
+  assert.ok(power(game, buffed, mix).damage > power(game, unbuffed, mix).damage + 300);
+  assert.deepEqual(withSelfBuffs(game, buffed).buffs, { SC_AURABLADE: 5 });
 });
 
 test("capFor_ShouldRoundOneAndAHalfTimesToTheNearest5_WhenGivenAnInvestedValue", () => {

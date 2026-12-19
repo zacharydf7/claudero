@@ -4,6 +4,7 @@
 
 import { atLevel, type Game, type ItemData, type MonsterData } from "./game.ts";
 import { expectedDamage, type SkillModel, targetOf, type Target } from "./battle.ts";
+import { withSelfBuffs } from "./buffs.ts";
 import { LAYERS, layerValues, type LayerTarget, TARGET_VALUES } from "./layers.ts";
 import { SKILLS } from "./skills.ts";
 import { type BonusCall } from "./script.ts";
@@ -160,12 +161,16 @@ export function castCycle(game: Game, status: Status, skill: SkillModel | undefi
   if (!skill) return status.attackDelay;
   const data = game.skill(skill.name);
   const b = status.bonuses;
+  const buffs = status.build.buffs ?? {};
+  const bragi = buffs.SC_POEMBRAGI ?? 0;
+  const fairy = buffs.SC_SOULFAIRY ? (buffs.SC_SOULFAIRY < 3 ? 5 : 7) : 0;
   const statFactor = Math.max(0, 1 - Math.sqrt((status.stats.dex * 2 + status.stats.int) / 530));
   const variable = atLevel(data.cast, level, 0) * statFactor *
-    Math.max(0, 1 + (b.get("bVariableCastrate") + b.get("bCastrate") + b.get("bCastrate", skill.name)) / 100);
-  const fixed = atLevel(data.fixedCast, level, 0) * Math.max(0, 1 + b.get("bFixedCastrate") / 100);
+    Math.max(0, 1 + (b.get("bVariableCastrate") + b.get("bCastrate") + b.get("bCastrate", skill.name) -
+      2 * bragi) / 100) * (buffs.SC_IZAYOI ? 0.5 : 1) * (1 - fairy / 100);
+  const fixed = buffs.SC_IZAYOI ? 0 : atLevel(data.fixedCast, level, 0) * Math.max(0, 1 + b.get("bFixedCastrate") / 100);
   const delay = Math.max(0, atLevel(data.delay, level, 0) + b.get("bSkillDelay", skill.name)) *
-    Math.max(0, 1 + b.get("bDelayrate") / 100);
+    Math.max(0, 1 + (b.get("bDelayrate") - 3 * bragi) / 100);
   const cooldown = Math.max(0, atLevel(data.cooldown, level, 0) + b.get("bSkillCooldown", skill.name));
   // Tenfold Fury's Unbound Spirit (bUnboundSpirit) takes Throw Spirit Sphere's whole cast time away.
   const cast = skill.name === "MO_FINGEROFFENSIVE" && b.get("bUnboundSpirit") ? 0 : variable + fixed;
@@ -259,12 +264,12 @@ function usableSkills(game: Game, build: Build, status: Status): Array<{ skill: 
 }
 
 /**
- * The build's power against a map's monsters: its best action by mean DPS, the spawn-weighted mean of its damage,
- * actions to kill and EHP, the hardest hit any of them lands, and its best value of each layer, with the account
- * layer's share added. With `only`, it uses just that skill, or plain attacks for ATTACKS.
+ * The build's power against a map's monsters, with its self-buffs up: its best action by mean DPS, the spawn-weighted
+ * mean of its damage, actions to kill and EHP, the hardest hit any of them lands, and its best value of each layer,
+ * with the account layer's share added. With `only`, it uses just that skill, or plain attacks for ATTACKS.
  */
 export function power(game: Game, build: Build, mix: Mix, account = 0, only?: string): Power {
-  const status = computeStatus(game, build);
+  const status = computeStatus(game, withSelfBuffs(game, build));
   const targets = mix.map(({ monster }) => targetOf(monster));
   let best = { skill: undefined as string | undefined, ...actionPower(game, status, mix, targets, undefined, 1) };
   if (only !== ATTACKS) {
@@ -288,7 +293,7 @@ export function power(game: Game, build: Build, mix: Mix, account = 0, only?: st
 
 /** Mean EHP against the mix with only the reductions that work on every monster. */
 function genericEhp(game: Game, build: Build, mix: Mix): number {
-  const status = computeStatus(game, build);
+  const status = computeStatus(game, withSelfBuffs(game, build));
   return mean(mix, (monster) => {
     const hit = monsterHit(monster, status, true);
     return status.maxHp * hit.raw / hit.taken;
@@ -303,7 +308,7 @@ function usable(game: Game, name: string, status: Status): boolean {
 
 /** Every skill the build can use, by its mean DPS against a map's monsters, best first. */
 export function rankSkills(game: Game, build: Build, mix: Mix): Array<{ skill: string; dps: number }> {
-  const status = computeStatus(game, build);
+  const status = computeStatus(game, withSelfBuffs(game, build));
   const targets = mix.map(({ monster }) => targetOf(monster));
   return usableSkills(game, build, status)
     .map(({ skill, level }) => ({ skill: skill.name, dps: actionPower(game, status, mix, targets, skill, level).dps }))

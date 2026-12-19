@@ -38,6 +38,10 @@ export type Build = {
   trained?: number;
   /** The account's class mastery ranks by job line, as #Mastery holds them (npc/custom/mastery.txt). */
   mastery?: number[];
+  /** Buffs that are up, by SC_ name, with their level (buffs.ts). */
+  buffs?: Record<string, number>;
+  /** Spirit spheres or Gunslinger coins held: each adds 3 mastery ATK. */
+  spheres?: number;
 };
 
 /** The renewal weapon types that use DEX for ATK and count as ranged. */
@@ -109,6 +113,8 @@ export type WeaponStatus = {
   /** Refine ATK, added before variance on renewal. */
   refineAtk: number;
   overrefine: number;
+  /** ATK buffs add to the weapon, after its variance and the STR bonus. */
+  buffAtk: number;
   matk: number;
   element: string;
   /** The arrows' or bullets' element, which replaces the weapon's on attacks that use them. */
@@ -303,6 +309,24 @@ export function collectBonuses(game: Game, build: Build, params: Record<string, 
   return bonuses;
 }
 
+/** The stats the build's buffs add (status_calc_str and the rest). Improve Concentration leaves out what cards and
+ * options give in the game, a point or two this counts. */
+function addBuffStats(stats: Stats, buff: (name: string) => number): void {
+  if (buff("SC_CONCENTRATE")) {
+    for (const stat of ["agi", "dex"] as const) {
+      stats[stat] += Math.trunc(stats[stat] * (2 + buff("SC_CONCENTRATE")) / 100);
+    }
+  }
+  const every = 6 * buff("SC_INSPIRATION") + (buff("SC_TRUESIGHT") && 5) +
+    (buff("SC_UNIVERSESTANCE") && 2 + buff("SC_UNIVERSESTANCE"));
+  for (const stat of STATS.slice(0, 6)) stats[stat] += every;
+  stats.str += (buff("SC_LOUD") && 4) + buff("SC_NEN") + buff("SC_BLESSING");
+  stats.agi += (buff("SC_INCREASEAGI") && 2 + buff("SC_INCREASEAGI")) + (buff("SC_INCREASING") && 4);
+  stats.int += buff("SC_NEN") + buff("SC_BLESSING");
+  stats.dex += buff("SC_BLESSING") + (buff("SC_INCREASING") && 4);
+  stats.luk += buff("SC_GLORIA") && 30;
+}
+
 /** pc_calc_skilltree gives every quest skill in the job's tree at level 1 once its prerequisites are learned
  * (quest_skill_learn: no), so every Assassin has Sonic Acceleration. */
 function withQuestSkills(game: Game, job: JobData, skills: Record<string, number>): Record<string, number> {
@@ -315,6 +339,13 @@ function withQuestSkills(game: Game, job: JobData, skills: Record<string, number
   return all;
 }
 
+/** The weapon type in the build's right hand, or Fist. */
+export function weaponType(game: Game, build: Build): string {
+  const piece = build.equipment.find(({ slot }) => slot === "EQI_HAND_R");
+  const item = piece && game.item(piece.item);
+  return item?.type === "Weapon" ? item.subType ?? "Fist" : "Fist";
+}
+
 /** Works out a build's status, as status_calc_pc does. */
 export function computeStatus(game: Game, build: Build): Status {
   const job = game.job(build.job);
@@ -324,8 +355,9 @@ export function computeStatus(game: Game, build: Build): Status {
   const level = build.baseLevel;
   const weaponPiece = build.equipment.find((piece) => piece.slot === "EQI_HAND_R");
   const weaponItem = weaponPiece ? game.item(weaponPiece.item) : undefined;
-  const weaponType = weaponItem?.type === "Weapon" ? weaponItem.subType ?? "Fist" : "Fist";
-  const ranged = RANGED_WEAPONS.has(weaponType);
+  const type = weaponType(game, build);
+  const ranged = RANGED_WEAPONS.has(type);
+  const buff = (name: string) => build.buffs?.[name] ?? 0;
 
   // Stats: base points, job bonus and passive skills first, which item scripts can read, then gear.
   const fromJob = jobBonus(game, build);
@@ -354,6 +386,7 @@ export function computeStatus(game: Game, build: Build): Status {
   if (bonuses.get("bAgiDexStr")) {
     for (const stat of ["agi", "dex", "str"] as const) stats[stat] += bonuses.get("bAgiDexStr");
   }
+  addBuffStats(stats, buff);
 
   // Weapon ATK and MATK, with refine (status_calc_pc_sub's equipment loop).
   const weaponRefine = weaponPiece?.refine ?? 0;
@@ -363,7 +396,7 @@ export function computeStatus(game: Game, build: Build): Status {
   weaponAtk += Math.trunc(weaponAtk * bonuses.get("bWeaponAtkRate") / 100);
   weaponAtk += bonuses.get("bAtk");
   let weaponMatk = weaponItem?.type === "Weapon" ? weaponItem.matk ?? 0 : 0;
-  if (weaponType !== "Bow") weaponMatk += Math.trunc(refine.bonus / 100);
+  if (type !== "Bow") weaponMatk += Math.trunc(refine.bonus / 100);
   weaponMatk += Math.trunc(weaponMatk * bonuses.get("bWeaponMatkRate") / 100);
   const element = (name: string) =>
     [...bonuses.sums.keys()].find((key) => key.startsWith(`${name}|`))?.split("|")[1].replace("Ele_", "");
@@ -394,12 +427,25 @@ export function computeStatus(game: Game, build: Build): Status {
     }
   }
   def += Math.trunc((refineDef + 50) / 100);
+  if (buff("SC_CONCENTRATION")) def -= Math.trunc(def * (5 + 2 * buff("SC_CONCENTRATION")) / 100);
 
   // Status ATK (status_base_atk): bows and other DEX weapons swap STR and DEX.
   const main = ranged ? stats.dex : stats.str;
   const second = ranged ? stats.str : stats.dex;
-  const batk = Math.trunc((main * 10 + Math.trunc(second * 10 / 5) + Math.trunc(stats.luk * 10 / 3) +
+  let batk = Math.trunc((main * 10 + Math.trunc(second * 10 / 5) + Math.trunc(stats.luk * 10 / 3) +
     Math.trunc(level * 10 / 4)) / 10) + 5 * stats.pow;
+  if (buff("SC_LOUD")) batk += 30;
+
+  // Buffs to weapon ATK (status_calc_watk). A song's level counts Lesson and the job level too.
+  const song = (name: string) =>
+    buff(name) && 4 + 3 * buff(name) + skill("WM_LESSON") + Math.trunc(build.jobLevel / 5);
+  let buffAtk = 5 * buff("SC_IMPOSITIO") + 40 * buff("SC_INSPIRATION") + 8 * buff("SC_GT_CHANGE") +
+    song("SC_RUSHWINDMILL") + 10 * buff("SC_SOULFALCON");
+  if (buff("SC_SUNSTANCE")) {
+    const rate = 2 + buff("SC_SUNSTANCE");
+    batk += Math.trunc(batk * rate / 100);
+    buffAtk += Math.trunc((weaponAtk + Math.trunc(refine.bonus / 100) + buffAtk) * rate / 100);
+  }
 
   // Arrows add their ATK as equipment ATK for skills and attacks that use them.
   const ammo = build.equipment.find((piece) => piece.slot === "EQI_AMMO");
@@ -411,13 +457,18 @@ export function computeStatus(game: Game, build: Build): Status {
   const variance = Math.trunc(weaponMatk * weaponLevel / 10);
   let matkMin = statusMatk + weaponMatk - variance;
   let matkMax = statusMatk + weaponMatk + variance;
+  if (buff("SC_RECOGNIZEDSPELL")) matkMin = matkMax;
   const overrefine = Math.trunc(refine.random / 100);
   if (overrefine > 0) {
     matkMin += 1;
     matkMax += overrefine - 1;
   }
-  matkMin += bonuses.get("bMatk");
-  matkMax += bonuses.get("bMatk");
+  matkMin += Math.trunc(matkMin * 5 * buff("SC_MAGICPOWER") / 100);
+  matkMax += Math.trunc(matkMax * 5 * buff("SC_MAGICPOWER") / 100);
+  const flatMatk = bonuses.get("bMatk") + 5 * buff("SC_IMPOSITIO") + 10 * buff("SC_SOULFAIRY") +
+    40 * buff("SC_INSPIRATION") + song("SC_MOONLITSERENADE") + 25 * buff("SC_IZAYOI");
+  matkMin += flatMatk;
+  matkMax += flatMatk;
   const matkRate = 100 + bonuses.get("bMatkRate");
   matkMin = Math.trunc(matkMin * matkRate / 100);
   matkMax = Math.trunc(matkMax * matkRate / 100);
@@ -434,20 +485,26 @@ export function computeStatus(game: Game, build: Build): Status {
   const crate = Math.trunc(stats.crt / 3) + bonuses.get("bCRate");
   let cri = 10 * bonuses.get("bCritical") + Math.trunc(level / 10) + 10 + stats.luk * 3;
   const flee2 = 10 * bonuses.get("bFlee2") + stats.luk + 10;
-  if (["1hAxe", "2hAxe"].includes(weaponType)) hit += 3 * skill("NC_TRAININGAXE");
-  if (["Mace", "2hMace"].includes(weaponType)) {
+  if (["1hAxe", "2hAxe"].includes(type)) hit += 3 * skill("NC_TRAININGAXE");
+  if (["Mace", "2hMace"].includes(type)) {
     hit += 2 * skill("NC_TRAININGAXE");
     cri += 10 * skill("PR_MACEMASTERY");
   }
-  if (["Revolver", "Rifle", "Gatling", "Shotgun", "Grenade"].includes(weaponType)) {
+  if (["Revolver", "Rifle", "Gatling", "Shotgun", "Grenade"].includes(type)) {
     hit += 2 * skill("GS_SINGLEACTION") + skill("GS_SNAKEEYE");
   }
+  hit += 2 * buff("SC_BLESSING") + 2 * buff("SC_TWOHANDQUICKEN") + 3 * buff("SC_TRUESIGHT") + 4 * buff("SC_HUMMING") +
+    10 * buff("SC_CONCENTRATION") + 12 * buff("SC_INSPIRATION") + (buff("SC_INCREASING") && 20) +
+    (buff("SC_ADRENALINE") && 5 + 3 * buff("SC_ADRENALINE")) +
+    (buff("SC_SOULFALCON") && (buff("SC_SOULFALCON") >= 3 ? 13 : 10));
   flee += skill("TF_MISS") * 3 + Math.trunc(skill("MO_DODGE") * 3 / 2);
   cri += 10 * skill("DC_DANCINGLESSON");
-  if (skill("SHC_SHADOW_SENSE") && weaponType === "Dagger") cri += 100 + 40 * skill("SHC_SHADOW_SENSE");
-  if (skill("SHC_SHADOW_SENSE") && weaponType === "Katar") cri += 50 + 20 * skill("SHC_SHADOW_SENSE");
-  if (weaponType === "Katar") cri *= 2;
-  if (["Bow", "Musical", "Whip"].includes(weaponType)) {
+  if (skill("SHC_SHADOW_SENSE") && type === "Dagger") cri += 100 + 40 * skill("SHC_SHADOW_SENSE");
+  if (skill("SHC_SHADOW_SENSE") && type === "Katar") cri += 50 + 20 * skill("SHC_SHADOW_SENSE");
+  if (type === "Katar") cri *= 2;
+  cri += (buff("SC_EXPLOSIONSPIRITS") && 75 + 25 * buff("SC_EXPLOSIONSPIRITS")) + 10 * buff("SC_TRUESIGHT") +
+    30 * buff("SC_SPEARQUICKEN") + (buff("SC_TWOHANDQUICKEN") && 20 + 10 * buff("SC_TWOHANDQUICKEN"));
+  if (["Bow", "Musical", "Whip"].includes(type)) {
     patk += 3 * skill("TR_STAGE_MANNER");
     smatk += 3 * skill("TR_STAGE_MANNER");
   }
@@ -462,7 +519,7 @@ export function computeStatus(game: Game, build: Build): Status {
   let maxHp = (job.hp?.[Math.max(level, 1) - 1] ?? 0) * (1 + stats.vit * 0.01);
   if (upper) maxHp *= 1.25;
   maxHp += bonuses.get("bVit") + bonuses.get("bMaxHP");
-  maxHp += maxHp * bonuses.get("bMaxHPrate") / 100;
+  maxHp += maxHp * (bonuses.get("bMaxHPrate") + 4 * buff("SC_INSPIRATION")) / 100;
   let maxSp = (job.sp?.[Math.max(level, 1) - 1] ?? 0) * (1 + stats.int * 0.01);
   if (upper) maxSp *= 1.25;
   maxSp += bonuses.get("bMaxSP");
@@ -471,17 +528,24 @@ export function computeStatus(game: Game, build: Build): Status {
   // ASPD (status_base_amotion_pc and status_calc_bl_main, RENEWAL_ASPD).
   const left = build.equipment.find((piece) => piece.slot === "EQI_HAND_L");
   const shield = left && game.item(left.item).type === "Armor" ? game.item(left.item) : undefined;
-  let aspdBase = job.aspd?.[weaponType] ?? 0;
+  let aspdBase = job.aspd?.[type] ?? 0;
   if (shield) aspdBase += job.aspd?.Shield ?? 0;
   const statAspd = ranged ? stats.dex * stats.dex / 7 + stats.agi * stats.agi * 0.5
     : stats.dex * stats.dex / 5 + stats.agi * stats.agi * 0.5;
   let skillAspd = 0;
-  if (weaponType === "Book") skillAspd += skill("SA_ADVANCEDBOOK") ? Math.trunc((skill("SA_ADVANCEDBOOK") - 1) / 2) + 1 : 0;
-  if (["Revolver", "Rifle", "Gatling", "Shotgun", "Grenade"].includes(weaponType)) {
+  if (type === "Book") skillAspd += skill("SA_ADVANCEDBOOK") ? Math.trunc((skill("SA_ADVANCEDBOOK") - 1) / 2) + 1 : 0;
+  if (["Revolver", "Rifle", "Gatling", "Shotgun", "Grenade"].includes(type)) {
     skillAspd += Math.trunc((skill("GS_SINGLEACTION") + 1) / 2);
   }
+  if (["SC_TWOHANDQUICKEN", "SC_SPEARQUICKEN", "SC_ADRENALINE"].some(buff)) skillAspd += 7;
+  else if (buff("SC_ASSNCROS")) skillAspd += buff("SC_ASSNCROS") < 10 ? 2 * buff("SC_ASSNCROS") - 1 : 20;
   let aspd = Math.trunc(Math.sqrt(statAspd) * 0.25 + 196 + skillAspd * stats.agi / 200) - Math.min(aspdBase, 200);
-  aspd += Math.trunc(Math.max(195 - aspd, 2) * bonuses.get("bAspdRate") / 100);
+  let aspdRate = bonuses.get("bAspdRate") + buff("SC_INCREASEAGI") + buff("SC_GATLINGFEVER") +
+    Math.trunc(stats.agi * buff("SC_GT_CHANGE") / 60) + (buff("SC_STARSTANCE") && 4 + 2 * buff("SC_STARSTANCE")) +
+    (buff("SC_SWINGDANCE") && 3 * buff("SC_SWINGDANCE") + skill("WM_LESSON"));
+  // status_calc_aspd adds these two passives only while some buff is up.
+  if (Object.keys(build.buffs ?? {}).length) aspdRate += skill("BA_MUSICALLESSON") + skill("RG_PLAGIARISM");
+  aspd += Math.trunc(Math.max(195 - aspd, 2) * aspdRate / 100);
   let motion = 2000 - aspd * 10 - 10 * bonuses.get("bAspd");
   // pc_maxaspd: third and later classes, then the extended second classes, then Doram.
   const { battle } = game.data;
@@ -492,8 +556,8 @@ export function computeStatus(game: Game, build: Build): Status {
 
   return {
     build, stats, jobName: job.name, bonuses,
-    weapon: { type: weaponType, level: weaponLevel, atk: weaponAtk, refineAtk: Math.trunc(refine.bonus / 100),
-      overrefine, matk: weaponMatk, element: weaponElement, arrowElement, weight: weaponItem?.weight ?? 0 },
+    weapon: { type, level: weaponLevel, atk: weaponAtk, refineAtk: Math.trunc(refine.bonus / 100), overrefine, buffAtk,
+      matk: weaponMatk, element: weaponElement, arrowElement, weight: weaponItem?.weight ?? 0 },
     shieldWeight: shield?.weight ?? 0,
     batk, eatk: bonuses.get("bBaseAtk"), arrowAtk,
     atkRate: bonuses.get("bAtkRate"), matkMin, matkMax, patk, smatk, cri, crate, hit, flee, flee2,

@@ -25,18 +25,20 @@ OnInit:
 
 OnCase:
 	.@id = $@BenchCase;
-	query_sql "SELECT `account_id`, `mob_id`, `skill_id`, `skill_lv`, `ground`, `actions`, `wait_ms`, `bonus`, `rest_ms`, `spheres` FROM `bench_case` WHERE `id` = " + .@id,
-		.@aid, .@mob, .@skill, .@lv, .@ground, .@actions, .@wait, .@bonus$, .@rest, .@spheres;
+	query_sql "SELECT `account_id`, `mob_id`, `skill_id`, `skill_lv`, `ground`, `actions`, `wait_ms`, `bonus`, `rest_ms`, `spheres`, `buffs` FROM `bench_case` WHERE `id` = " + .@id,
+		.@aid, .@mob, .@skill, .@lv, .@ground, .@actions, .@wait, .@bonus$, .@rest, .@spheres, .@buffs$;
 	attachrid .@aid;
 	if (.@mob)
-		callsub S_Measure, .@id, .@mob, .@skill, .@lv, .@ground, .@actions, .@wait, .@bonus$, .@rest, .@spheres;
+		callsub S_Measure, .@id, .@mob, .@skill, .@lv, .@ground, .@actions, .@wait, .@bonus$, .@rest, .@spheres, .@buffs$;
 	else
 		callsub S_Snapshot, .@id;
 	end;
 
-// S_Measure <case>, <mob>, <skill>, <level>, <ground>, <actions>, <wait ms>, "<bonus script>", <rest ms>, <spheres>
+// S_Measure <case>, <mob>, <skill>, <level>, <ground>, <actions>, <wait ms>, "<bonus script>", <rest ms>, <spheres>,
+// "<buffs>"
 // The wait runs from the action to reading its damage and the rest from there to the next action, so a short wait
 // with a long rest checks that the action lands in time. The spheres are the spirit spheres held for each action.
+// The buffs, "<skill>,<level>;...", are cast on the character itself first.
 S_Measure:
 	.@id = getarg(0);
 	.@skill = getarg(2);
@@ -46,13 +48,24 @@ S_Measure:
 		.@mx = .@x - 1;
 	if (getarg(7) != "")
 		bonus_script getarg(7), 3600;
+	if (getarg(10) != "")
+		explode(.@cast$, getarg(10), ";");
+	for (.@n = 0; .@n < getarraysize(.@cast$); .@n++) {
+		explode(.@buff$, .@cast$[.@n], ",");
+		percentheal 100, 100;
+		addspiritball 10, 5000;	// for the buffs that take spheres or coins
+		unitskilluseid getcharid(3), atoi(.@buff$[0]), atoi(.@buff$[1]);
+		sleep2 5500;
+	}
 	monster .@map$, .@mx, .@y, "--ja--", getarg(1), 1;
 	.@gid = $@mobid[0];
 	sleep2 1500;
 	for (.@n = 0; .@n < getarg(5); .@n++) {
 		percentheal 100, 100;
-		if (getarg(9))
+		if (getarg(9)) {
+			delspiritball countspiritball();
 			addspiritball getarg(9), 60000;
+		}
 		getunitdata .@gid, .@before;
 		if (.@skill == 0) {
 			// While a script is attached the player counts as talking to an NPC, which refuses attack requests.

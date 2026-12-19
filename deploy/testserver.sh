@@ -84,7 +84,8 @@ SELECT DISTINCT account_id, CONCAT('test', account_id), MD5('tester'), 'M', 99 F
 CREATE TABLE bench_case (id INT AUTO_INCREMENT PRIMARY KEY, account_id INT NOT NULL, char_id INT NOT NULL,
     mob_id INT NOT NULL, skill_id INT NOT NULL DEFAULT 0, skill_lv INT NOT NULL DEFAULT 0,
     ground TINYINT NOT NULL DEFAULT 0, actions INT NOT NULL, wait_ms INT NOT NULL, rest_ms INT NOT NULL DEFAULT 0,
-    spheres INT NOT NULL DEFAULT 0, bonus VARCHAR(255) NOT NULL DEFAULT '',
+    spheres INT NOT NULL DEFAULT 0, buffs VARCHAR(255) NOT NULL DEFAULT '',
+    bonus VARCHAR(255) NOT NULL DEFAULT '',
     state TINYINT NOT NULL DEFAULT 0);
 CREATE TABLE bench_result (case_id INT NOT NULL, n INT NOT NULL, damage INT NOT NULL, KEY (case_id));
 CREATE TABLE bench_snapshot (case_id INT NOT NULL, name VARCHAR(20) NOT NULL, value INT NOT NULL, KEY (case_id));

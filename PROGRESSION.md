@@ -77,8 +77,9 @@ Goals 2, 3 and 6 are measured against three benchmark builds, one set for each c
 - **Chase item:** an item the invested build counts on (the unique for a class's main skill), an instance exclusive, or
   a mythic. Random field drops aren't chase items.
 - **Power:** measured in the calculator as damage per second (DPS) against the ordinary monsters of the band's
-  reference map, weighted by how many of each spawn, and effective HP (EHP) against their attacks. Caps, the account
-  layer and the power score all use these units.
+  reference map, weighted by how many of each spawn, and effective HP (EHP) against their attacks. It counts the buffs
+  the character casts on itself and can keep up alone (portal/src/calc/buffs.ts lists them). Caps, the account layer
+  and the power score all use these units.
 - **Session:** 60 minutes playing the band's content.
 
 ### The power window

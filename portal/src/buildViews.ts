@@ -50,6 +50,9 @@ export function buildCheckPage(game: Game, character: AccountCharacter, check: B
     <p>The tables below average over a map's monsters, counting the common ones more. Hit taken is the exception: it's
       from the monster that hits you hardest. Bosses and monsters that take a minute or more to respawn aren't
       counted.</p>
+    <p>The numbers, yours and the benchmarks', count the buffs each character has learned and can keep up on itself
+      alone, like Blessing or Two-Hand Quicken. If some of them can't be up together, only one of those counts. Buffs
+      from other players, potions and other items aren't counted, but your gear's own bonuses are.</p>
     <p class="muted">Class mastery counts, but other account bonuses, such as Ascendancy and the Guild Hall, aren't
       counted yet, for you or for the benchmarks. Everything here is as the game last saved it.</p>
     ${benchmarked ? "" : html`<p class="muted">No band has benchmarks for ${jobName(character.classId)}, so this shows
