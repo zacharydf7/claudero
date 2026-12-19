@@ -184,6 +184,23 @@ contradicts it, and then the decision rules pick the change.
 - **How an item stores its step** is the implementer's choice, as long as the criteria pass and the client and portal
   show it.
 
+### Selected official gear
+
+Official Renewal gear comes in only as selected pieces, retuned to this plan's caps and earned our way, never as whole
+families. Shadow gear is the first.
+
+- **Shadow gear is the alternative to charms.** Both use the same six slots, so wearing one gives up the other. Charms
+  stay the random option: rolled bonuses, with a lucky roll to chase. Shadow gear is the predictable one: fixed
+  bonuses that grow with refining, and a set bonus.
+- **Sets are two or three pieces,** so there's always room for charms beside them, unique charms included.
+- **Charms don't refine.** They carry only rolled bonuses, which never scale with refining, so they're the exception to
+  "all equipment refines to +20".
+- **Shadow gear counts toward the same caps** as other gear. Ignoring DEF or MDEF, which many official sets do, gets a
+  cap for each band like any other layer before a set that uses it ships.
+- **The sure path:** every piece is sold for Marks at its band camp and on the portal. A full set costs about 40 hours
+  of band play.
+- **Pieces that boost one skill wait for the pilot.** If its gate passes, they follow for the slowest classes first.
+
 ### Instances and currencies
 
 - **Every Memory Instance gets a relic exchange** at its guide. Bangungot Hospital goes first, as the #193 pilot.
@@ -240,7 +257,7 @@ many of them, none may become a bottleneck either.
 
 ## Roadmap
 
-Nine phases. Measure first, then the foundation, then systems that grow gear, then content on top. Each phase ships
+Ten phases. Measure first, then the foundation, then systems that grow gear, then content on top. Each phase ships
 when its boxes are ticked and the owner has played its gate. Sizes are relative: S is days, M is a week or two, L is
 several weeks.
 
@@ -250,6 +267,7 @@ What each phase needs first:
 - Phase 2 needs phase 1's numbers and phase 0's fixes.
 - Phase 2b (the Bangungot pilot) needs phase 1's pace simulation and the #191 act second parts.
 - Phase 3 needs phase 2. Phase 4 needs phase 3. Phase 5 needs phase 4.
+- Phase 3b (the shadow gear pilot) needs phase 3, and nothing waits for it.
 - Phase 6 needs phase 2b and phase 5.
 - Phase 7 needs phase 4 and then runs alongside the rest.
 
@@ -329,6 +347,20 @@ band material costs, and the +20 glow. The portal shows each attempt's chance an
 
 Playtest: the owner refines one item from +10 on the test server. Is each attempt tense but fair? Does +15 feel like an
 event?
+
+### Phase 3b: shadow gear pilot (S)
+
+Builds: four small shadow gear sets for third classes (physical, magic, tank and support), chosen from the official
+ones and retuned; refining them at our Refiner and on the portal; their Marks prices at the band camps and on the
+portal; a cap on ignoring DEF and MDEF if a set uses it; and a portal guide that compares them with charms.
+
+- [ ] In the calculator, neither a full set at +10 nor the same number of well-rolled charms beats the other by more
+  than 10% of DPS or EHP for the set's role
+- [ ] Every benchmark still sits inside the power window with the better of the two
+- [ ] On the test server, a capped build wearing a +20 set is still clamped at the caps
+- [ ] Every piece has a Marks price, and the pace simulation puts a full set at about 40 hours of band play
+
+Playtest: the owner plays a third class with a set, then with charms. Was choosing between them a real decision?
 
 ### Phase 4: uniques (L)
 
@@ -456,6 +488,7 @@ Ask the owner only in these cases. Everything else is settled by the decision ru
 Wipes and resets need no sign-off; post them on the board a day ahead. When asking, give the owner a recommendation and
 a deadline. If there's no answer after a day, proceed on the recommendation.
 
-**Out of scope for this plan:** PvP and War of Emperium balance, the Cash Shop, new classes, official Renewal gear
-families and enchant systems, and events (they keep their own rules: custom monsters and rewards, no official loot). A
-change in any of these that touches progression still meets the standing criteria.
+**Out of scope for this plan:** PvP and War of Emperium balance, the Cash Shop, new classes, official Renewal enchant
+systems, official Renewal gear beyond the selected pieces (Selected official gear), and events (they keep their own
+rules: custom monsters and rewards, no official loot). A change in any of these that touches progression still meets the
+standing criteria.
