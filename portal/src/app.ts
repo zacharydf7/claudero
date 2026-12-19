@@ -14,7 +14,6 @@ import { bonusesPage } from "./bonusesViews.ts";
 import { buildCheckPage } from "./buildViews.ts";
 import { buildCheck } from "./calc/check.ts";
 import { Game } from "./calc/game.ts";
-import { savedAccountLayer } from "./calc/status.ts";
 import { COMMUNITY_PLAYERS, communityPage } from "./communityViews.ts";
 import {
   craftChoices, haveIn, isCrafting, isTrade, materialIds, POOLS, pullCost, refineTry, salvageAll,
@@ -572,7 +571,7 @@ export function createApp(options: AppOptions): Hono<Env> {
       { acts, ventures, ventureCount: adventures.ventures.length,
         starCount: adventures.ventures.reduce((sum, venture) => sum + venture.stars.length, 0), waystones, marks,
         playMinutes },
-      database, looks, skills, now()));
+      database, looks, skills));
   });
 
   // The account's character the path names, if it has it.
@@ -613,15 +612,12 @@ export function createApp(options: AppOptions): Hono<Env> {
     const character = await pathCharacter(c);
     if (!character) return notFound(c);
     const { accountId } = me(c);
-    const [items, learned, numbers, arrays, account] = await Promise.all([
+    const [items, learned, numbers, account] = await Promise.all([
       store.characterItems(accountId, character.charId, "inventory"), store.characterSkills(accountId, character.charId),
-      store.characterNumbers(accountId, character.charId, ["JobTrained"]),
-      store.characterArrays(accountId, character.charId, ["AccountLayer"]),
-      store.accountNumbers(accountId, ["#Mastery"])]);
+      store.characterNumbers(accountId, character.charId, ["JobTrained"]), store.accountNumbers(accountId, ["#Mastery"])]);
     const game = Game.load();
     const check = buildCheck(game, { ...character, items, skills: learned, jobTrained: numbers.get("JobTrained") ?? 0,
-      mastery: account.get("#Mastery") ?? [],
-      account: savedAccountLayer(arrays.get("AccountLayer")) });
+      mastery: account.get("#Mastery") ?? [] });
     return page(c, `${character.name}'s build`, buildCheckPage(game, character, check, database.mapNames));
   });
 

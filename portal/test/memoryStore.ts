@@ -348,8 +348,7 @@ export class MemoryStore implements Store {
   }
 
   async accountWaystones(accountId: number) {
-    return this.ownWaystones.get(accountId) ?? { bestTier: 0, guardianKills: 0,
-      fortune: { charges: 0, day: 0, saved: false } };
+    return this.ownWaystones.get(accountId) ?? { bestTier: 0, guardianKills: 0 };
   }
 
   async accountHall(accountId: number) {

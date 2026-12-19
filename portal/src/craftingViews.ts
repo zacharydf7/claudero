@@ -5,8 +5,6 @@ import {
   ownEffects, pullCost, refinedOption, refineGain, refineTry, reviewGear, salvageAll, salvageYield, shardTrade,
   type AffixFamily, type CraftChoices, type CraftingData, type EffectPart, type GearReview,
 } from "./crafting.ts";
-import { BANDS } from "./calc/benchmark.ts";
-import { savedMaterials } from "./calc/pace.ts";
 import type { Database } from "./database.ts";
 import { facts, holdingPlaces, itemIcon, itemLink } from "./databaseViews.ts";
 import { JOURNAL_STYLE, meter } from "./journalViews.ts";
@@ -127,29 +125,6 @@ function materialsCard(data: CraftingData, db: Database, holdings: ItemHolding[]
       <tbody>${items.map((item) => html`<tr><td class="pic">${itemIcon(item)}</td><td>${itemLink(item)}</td>
         <td>${total(item.id) ? count(total(item.id)) : html`<span class="muted">None</span>`}</td>
         <td>${holdingPlaces(held(item.id))}</td></tr>`)}</tbody></table></details></details></div>`;
-}
-
-/** Where each refining material comes from and about how many an hour of ordinary kills gives, by area. */
-function supplyCard(db: Database) {
-  const rows = savedMaterials().filter((row) => row.needPerHour > 0);
-  const items = [...new Set(rows.map((row) => row.item))];
-  const bands = BANDS.filter((band) => rows.some((row) => row.band === band.key));
-  return html`<div class="card"><h2>Where refining materials come from</h2>
-    <p>Any monster that gives experience can drop any Tempering Stone or a Warding Seal. The table estimates how many an
-      hour of fighting each area's ordinary monsters gives a character with typical gear for it, without any Item Find.
-      Act instance chests can also hold Warding Seals, the act's own stone and the one below it. Elites, mini-bosses and
-      MVPs drop Warding Seals far more often.</p>
-    <p>The Refiners and the Artisan sell any of them for Shard Dust, and buy your spares for half the price, rounded
-      down.</p>
-    <table class="data"><thead><tr><th></th><th>Material</th>${bands.map((band) => html`<th>${band.name}</th>`)}
-      <th>Refiner's price</th></tr></thead><tbody>
-      ${items.map((id) => {
-        const item = db.item.get(id);
-        const own = rows.filter((row) => row.item === id);
-        return item ? html`<tr><td class="pic">${itemIcon(item)}</td><td>${itemLink(item)}</td>
-          ${bands.map((band) => html`<td>${own.find((row) => row.band === band.key)!.incomePerHour.toFixed(1)}</td>`)}
-          <td>${own[0].dust} dust</td></tr>` : "";
-      })}</tbody></table></div>`;
 }
 
 const tierText = (data: CraftingData, tier: number) => {
@@ -801,7 +776,7 @@ export function craftingPage(data: CraftingData, db: Database, pick: CraftingPic
     ...character ? [["trade", "Trade shards", tradeCard(data, db, character)] as [string, string, unknown],
       ["salvage", "Salvage", salvageCard(data, db, character, arsenal!.inventory)] as [string, string, unknown]] : [],
     ["bonuses", "Bonuses by gear", bonusesCard(data, db, pick, character?.charId ?? null)],
-    ["refining", "Refining", html`${refiningCard(data, db, hallBonus)}${supplyCard(db)}`]];
+    ["refining", "Refining", refiningCard(data, db, hallBonus)]];
   return html`<style>${raw(JOURNAL_STYLE)}${raw(STYLE)}</style>
     ${error ? html`<p class="error">${error}</p>` : ""}
     <p>The Artisan in every camp does this work; the <a href="/guide/crafting">Crafting guide</a> explains each

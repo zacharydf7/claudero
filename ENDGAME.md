@@ -171,9 +171,8 @@ at a Paragon level.
   88 points at most half again as much (#184). By deploy/power/build.py the best 50 for a weapon or spell build
   score about 438 (Heartfire Plate, a strong Tier 5 unique, scores 466) and the best 88 about 646;
   deploy/test_paragon.py checks both.
-- **Bonuses that add.** Paragon's % damage, Max HP and reduction bonuses add up with every other account bonus into one
-  multiplier, up to the band's cap (AccountDamage and AccountToughness in db/layer_caps.yml), so they never multiply
-  each other or a gear layer.
+- **Bonuses that add.** Paragon bonuses use bonus types that add within their category (bAtkRate, bMatkRate, bAddSize)
+  rather than new multiplying layers. Each multiplying layer pushes damage toward the limits in section 20.
 
 ### Character power level
 
@@ -525,12 +524,12 @@ with no guarantee.
 
 The rule: bonuses add to play, never demand it, and are never lost to one missed day.
 
-- **Fortune.** The account gains six Fortune charges a day and banks up to 42, a week's worth. The first chest of a
-  Waystone, Sanctum boss, depth checkpoint or Proving Hall cash-out uses a charge when one is left. A charged chest
-  doubles its draws, doubles its Ledger points and offers a targeted cache (section 10). The Atlas has a toggle to save
-  charges for harder runs. This covers daily first-clear bonuses, letting players choose which activities get them, and
-  banking them, in one system, without a checklist. The act instances keep their own three daily bonus rolls as they
-  are: they serve leveling characters.
+- **Fortune.** The account gains four Fortune charges a day and banks up to 28, a week's worth (PROGRESSION.md raises
+  them to 6 and 42). The first chest of a Waystone, Sanctum boss, depth checkpoint or Proving Hall cash-out uses a
+  charge when one is left. A charged chest doubles its draws, doubles its Ledger points and offers a targeted cache
+  (section 10). The Atlas has a toggle to save charges for harder runs. This covers daily first-clear bonuses, letting
+  players choose which activities get them, and banking them, in one system, without a checklist. The act instances keep
+  their own three daily bonus rolls as they are: they serve leveling characters.
 - **The Ledger.** One weekly track of 1,000 points with five milestones (150, 300, 500, 750 and 1,000).
   - **Points** come from any endgame activity: Waystones by tier, Sanctum kills, depth floors, Proving Hall cycles,
     natural MVPs, elites, the Hot Zone. A player fills it by doing what they like.

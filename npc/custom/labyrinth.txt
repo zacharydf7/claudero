@@ -8,7 +8,7 @@
 //=   each player picks a Favor (Greater after an Elite), a Treasure room at a cache, a Rest room at a spring, a Shop
 //=   at a merchant who sells Favors for Threads, and a Bargain at a dark altar that trades a big Favor for a curse
 //=   (LabCurse) that lasts the run.
-//= - Favors (FAVORS.md) last for the run and work only inside it: OnPCRunCalcEvent gives the stat ones and F_LabKill
+//= - Favors (FAVORS.md) last for the run and work only inside it: OnPCStatCalcEvent gives the stat ones and F_LabKill
 //=   (a kill hook, killhook.txt) the ones that act on kills. A pick adds 2 points to a Favor, a Greater pick 3, up to
 //=   9; each Favor's value grows with its points. Characters keep their run in LabRun and their Favors in LabFav.
 //=   The Warden trades Threads for five more Favors and two more pacts, for the whole account (#LabUnlock).
@@ -53,7 +53,7 @@ OnInit:
 	end;
 
 // The Favors' stat bonuses, inside the run only. F_LabFall recalculates when a player leaves it.
-OnPCRunCalcEvent:
+OnPCStatCalcEvent:
 	if (!callfunc("F_LabIn"))
 		end;
 	if (LabFav[0])

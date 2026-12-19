@@ -26,10 +26,10 @@
    "kind": "skill unique",
    "band": "act2",
    "job": "Knight",
-   "source": "Tier 2 roll (drop alone: median 383 h, 90th percentile 1276 h), or the Cash Shop",
-   "sure": 3.05,
-   "median": 3.05,
-   "p90": 3.05
+   "source": "Tier 2 roll (drop alone: median 378 h, 90th percentile 1259 h), or the Cash Shop",
+   "sure": 3.01,
+   "median": 3.01,
+   "p90": 3.01
   },
   {
    "item": 61119,
@@ -37,10 +37,10 @@
    "kind": "skill unique",
    "band": "act2",
    "job": "Wizard",
-   "source": "Tier 2 roll (drop alone: median 259 h, 90th percentile 851 h), or the Cash Shop",
-   "sure": 3.05,
-   "median": 3.05,
-   "p90": 3.05
+   "source": "Tier 2 roll (drop alone: median 255 h, 90th percentile 839 h), or the Cash Shop",
+   "sure": 3.01,
+   "median": 3.01,
+   "p90": 3.01
   },
   {
    "item": 61125,
@@ -48,10 +48,10 @@
    "kind": "skill unique",
    "band": "act2",
    "job": "Hunter",
-   "source": "Tier 2 roll (drop alone: median 278 h, 90th percentile 879 h), or the Cash Shop",
-   "sure": 2.75,
-   "median": 2.75,
-   "p90": 2.75
+   "source": "Tier 2 roll (drop alone: median 274 h, 90th percentile 867 h), or the Cash Shop",
+   "sure": 2.71,
+   "median": 2.71,
+   "p90": 2.71
   },
   {
    "item": 61161,
@@ -60,9 +60,9 @@
    "band": "act2",
    "job": "Star_Gladiator",
    "source": "Tier 1 roll (drop alone: median never, 90th percentile never), or the Cash Shop",
-   "sure": 1.53,
-   "median": 1.53,
-   "p90": 1.53
+   "sure": 1.51,
+   "median": 1.51,
+   "p90": 1.51
   },
   {
    "item": 61164,
@@ -70,10 +70,10 @@
    "kind": "skill unique",
    "band": "act2",
    "job": "Soul_Linker",
-   "source": "Tier 3 roll (drop alone: median 181 h, 90th percentile 606 h), or the Cash Shop",
-   "sure": 3.36,
-   "median": 3.36,
-   "p90": 3.36
+   "source": "Tier 3 roll (drop alone: median 178 h, 90th percentile 598 h), or the Cash Shop",
+   "sure": 3.31,
+   "median": 3.31,
+   "p90": 3.31
   },
   {
    "item": 61118,
@@ -81,17 +81,6 @@
    "kind": "skill unique",
    "band": "act3",
    "job": "Knight",
-   "source": "Tier 2 roll (drop alone: median never, 90th percentile never), or the Cash Shop",
-   "sure": 3.03,
-   "median": 3.03,
-   "p90": 3.03
-  },
-  {
-   "item": 61119,
-   "name": "Kindler Wand",
-   "kind": "skill unique",
-   "band": "act3",
-   "job": "Wizard",
    "source": "Tier 2 roll (drop alone: median never, 90th percentile never), or the Cash Shop",
    "sure": 3.03,
    "median": 3.03,
@@ -422,7 +411,7 @@
    "kind": "exclusive",
    "source": "Weeping Maiden (L25), 0.10% a kill, farming a1_fild04",
    "median": 11.39,
-   "p90": 37.84
+   "p90": 37.83
   },
   {
    "item": 61213,
@@ -486,7 +475,7 @@
    "kind": "exclusive",
    "source": "Thornback Beetle (L6), 0.10% a kill, farming a1_fild01",
    "median": 9.21,
-   "p90": 30.59
+   "p90": 30.58
   },
   {
    "item": 61221,
@@ -494,7 +483,7 @@
    "kind": "exclusive",
    "source": "Roadside Cutpurse (L8), 0.10% a kill, farming a1_fild01",
    "median": 11.51,
-   "p90": 38.24
+   "p90": 38.23
   },
   {
    "item": 61222,
@@ -502,7 +491,7 @@
    "kind": "exclusive",
    "source": "Grove Monkey (L10), 0.10% a kill, farming a1_fild01",
    "median": 11.51,
-   "p90": 38.24
+   "p90": 38.23
   },
   {
    "item": 61223,
@@ -598,7 +587,7 @@
    "kind": "exclusive",
    "source": "Carrion Fly (L20), 0.10% a kill, farming a1_den",
    "median": 7.1,
-   "p90": 23.6
+   "p90": 23.59
   },
   {
    "item": 61235,
@@ -637,8 +626,8 @@
    "name": "Updraft Mantle",
    "kind": "exclusive",
    "source": "Crag Condor (L21), 0.10% a kill, farming a1_fild03",
-   "median": 5.88,
-   "p90": 19.52
+   "median": 5.87,
+   "p90": 19.51
   },
   {
    "item": 61240,
@@ -677,16 +666,16 @@
    "name": "Fireside Shawl",
    "kind": "exclusive",
    "source": "Snowdrop Jelly (L40), 0.20% a kill, farming xm_fild01",
-   "median": 0.92,
-   "p90": 3.05
+   "median": 0.91,
+   "p90": 3
   },
   {
    "item": 61245,
    "name": "Sleighrunner Boots",
    "kind": "exclusive",
    "source": "Toy Soldier (L48), 0.20% a kill, farming xm_toy02",
-   "median": 0.9,
-   "p90": 2.98
+   "median": 0.89,
+   "p90": 2.94
   },
   {
    "item": 61246,
@@ -726,7 +715,7 @@
    "kind": "exclusive",
    "source": "Moon Fox (L33), 0.10% a kill, farming a1_dun04",
    "median": 2.45,
-   "p90": 8.13
+   "p90": 8.12
   },
   {
    "item": 61251,
@@ -766,7 +755,7 @@
    "kind": "exclusive",
    "source": "Sunscale Lizard (L34), 0.10% a kill, farming a2_fild01",
    "median": 4.46,
-   "p90": 14.82
+   "p90": 14.81
   },
   {
    "item": 61256,
@@ -821,16 +810,16 @@
    "name": "Coiled Asp Necklace",
    "kind": "exclusive",
    "source": "Asp Matron (L38), 0.10% a kill, farming a2_crypt",
-   "median": 5.87,
-   "p90": 19.49
+   "median": 5.79,
+   "p90": 19.23
   },
   {
    "item": 61263,
    "name": "Sun Priest's Wand",
    "kind": "exclusive",
    "source": "Sun Priest (L39), 0.10% a kill, farming a2_crypt",
-   "median": 5.87,
-   "p90": 19.49
+   "median": 5.79,
+   "p90": 19.23
   },
   {
    "item": 61264,
@@ -853,40 +842,40 @@
    "name": "Gravecloth Coat",
    "kind": "exclusive",
    "source": "Crypt Ghoul (L40), 0.10% a kill, farming a2_crypt",
-   "median": 5.87,
-   "p90": 19.49
+   "median": 5.79,
+   "p90": 19.23
   },
   {
    "item": 61267,
    "name": "Shellback Buckler",
    "kind": "exclusive",
    "source": "Shellback Beetle (L39), 0.10% a kill, farming a2_fild02",
-   "median": 5.24,
-   "p90": 17.4
+   "median": 5.17,
+   "p90": 17.17
   },
   {
    "item": 61268,
    "name": "Hornet-Wing Muffler",
    "kind": "exclusive",
    "source": "Cliff Hornet (L39), 0.10% a kill, farming a2_fild02",
-   "median": 5.24,
-   "p90": 17.4
+   "median": 5.17,
+   "p90": 17.17
   },
   {
    "item": 61269,
    "name": "Strider's Shoes",
    "kind": "exclusive",
    "source": "Canyon Strider (L41), 0.10% a kill, farming a2_fild02",
-   "median": 5.24,
-   "p90": 17.4
+   "median": 5.17,
+   "p90": 17.17
   },
   {
    "item": 61270,
    "name": "Mantis Claw",
    "kind": "exclusive",
    "source": "Ridge Mantis (L42), 0.10% a kill, farming a2_fild02",
-   "median": 6.29,
-   "p90": 20.89
+   "median": 6.2,
+   "p90": 20.6
   },
   {
    "item": 61271,
@@ -917,40 +906,40 @@
    "name": "Rolled-Shell Guard",
    "kind": "exclusive",
    "source": "Burrow Roller (L43), 0.10% a kill, farming a2_hive01",
-   "median": 1.98,
-   "p90": 6.58
+   "median": 1.95,
+   "p90": 6.49
   },
   {
    "item": 61275,
    "name": "Drone-Wing Hood",
    "kind": "exclusive",
    "source": "Hive Drone (L43), 0.10% a kill, farming a2_hive01",
-   "median": 2.38,
-   "p90": 7.89
+   "median": 2.34,
+   "p90": 7.78
   },
   {
    "item": 61276,
    "name": "Glowback Goggles",
    "kind": "exclusive",
    "source": "Glowback Beetle (L45), 0.10% a kill, farming a2_hive01",
-   "median": 2.97,
-   "p90": 9.86
+   "median": 2.93,
+   "p90": 9.73
   },
   {
    "item": 61277,
    "name": "Thief's Chitin Damascus",
    "kind": "exclusive",
    "source": "Chitin Thief (L45), 0.10% a kill, farming a2_hive02",
-   "median": 2.97,
-   "p90": 9.86
+   "median": 2.93,
+   "p90": 9.73
   },
   {
    "item": 61278,
    "name": "Hive Soldier's Pike",
    "kind": "exclusive",
    "source": "Hive Soldier (L46), 0.10% a kill, farming a2_hive02",
-   "median": 2.97,
-   "p90": 9.86
+   "median": 2.93,
+   "p90": 9.73
   },
   {
    "item": 61279,
@@ -973,32 +962,32 @@
    "name": "Viperskin Boots",
    "kind": "exclusive",
    "source": "Gravel Viper (L41), 0.10% a kill, farming a2_fild03",
-   "median": 4.42,
-   "p90": 14.7
+   "median": 4.36,
+   "p90": 14.5
   },
   {
    "item": 61282,
    "name": "Gale Hound Collar",
    "kind": "exclusive",
    "source": "Gale Hound (L42), 0.10% a kill, farming a2_fild03",
-   "median": 4.42,
-   "p90": 14.7
+   "median": 4.36,
+   "p90": 14.5
   },
   {
    "item": 61283,
    "name": "Thornwood Bow",
    "kind": "exclusive",
    "source": "Thornwhip Vine (L44), 0.10% a kill, farming a2_fild03",
-   "median": 6.64,
-   "p90": 22.05
+   "median": 6.55,
+   "p90": 21.75
   },
   {
    "item": 61284,
    "name": "Skyscale Muffler",
    "kind": "exclusive",
    "source": "Sky Drake (L45), 0.10% a kill, farming a2_fild03",
-   "median": 5.53,
-   "p90": 18.37
+   "median": 5.46,
+   "p90": 18.12
   },
   {
    "item": 61285,
@@ -1029,40 +1018,40 @@
    "name": "Toadskin Sandals",
    "kind": "exclusive",
    "source": "Mire Toad (L45), 0.10% a kill, farming a2_fild04",
-   "median": 4.33,
-   "p90": 14.39
+   "median": 4.27,
+   "p90": 14.19
   },
   {
    "item": 61289,
    "name": "Crabshell Buckler",
    "kind": "exclusive",
    "source": "Shore Crab (L46), 0.10% a kill, farming a2_fild04",
-   "median": 4.33,
-   "p90": 14.39
+   "median": 4.27,
+   "p90": 14.19
   },
   {
    "item": 61290,
    "name": "Mirage Earring",
    "kind": "exclusive",
    "source": "Mirage Mote (L46), 0.10% a kill, farming a2_fild04",
-   "median": 6.5,
-   "p90": 21.58
+   "median": 6.41,
+   "p90": 21.29
   },
   {
    "item": 61291,
    "name": "Date Thief's Hood",
    "kind": "exclusive",
    "source": "Date Thief (L47), 0.10% a kill, farming a2_fild04",
-   "median": 4.33,
-   "p90": 14.39
+   "median": 4.27,
+   "p90": 14.19
   },
   {
    "item": 61292,
    "name": "Miasma Mask",
    "kind": "exclusive",
    "source": "Miasma Cloud (L48), 0.10% a kill, farming a2_fild04",
-   "median": 6.5,
-   "p90": 21.58
+   "median": 6.41,
+   "p90": 21.29
   },
   {
    "item": 61293,
@@ -1085,32 +1074,32 @@
    "name": "Gravebone Gloves",
    "kind": "exclusive",
    "source": "Tomb Legionnaire (L47), 0.10% a kill, farming a2_fild05",
-   "median": 4.15,
-   "p90": 13.77
+   "median": 4.09,
+   "p90": 13.58
   },
   {
    "item": 61296,
    "name": "Bonestring Bow",
    "kind": "exclusive",
    "source": "Bone Archer (L48), 0.10% a kill, farming a2_fild05",
-   "median": 5.18,
-   "p90": 17.21
+   "median": 5.11,
+   "p90": 16.98
   },
   {
    "item": 61297,
    "name": "Obelisk Brooch",
    "kind": "exclusive",
    "source": "Obelisk Golem (L49), 0.10% a kill, farming a2_fild05",
-   "median": 6.22,
-   "p90": 20.65
+   "median": 6.13,
+   "p90": 20.37
   },
   {
    "item": 61298,
    "name": "Charger's Horseshoes",
    "kind": "exclusive",
    "source": "Tomb Charger (L50), 0.10% a kill, farming a2_fild05",
-   "median": 5.18,
-   "p90": 17.21
+   "median": 5.11,
+   "p90": 16.98
   },
   {
    "item": 61299,
@@ -1141,32 +1130,32 @@
    "name": "Cinder Stinger",
    "kind": "exclusive",
    "source": "Cinder Scorpion (L50), 0.10% a kill, farming a2_dun01",
-   "median": 1.96,
-   "p90": 6.5
+   "median": 1.93,
+   "p90": 6.41
   },
   {
    "item": 61303,
    "name": "Hound-Hide Boots",
    "kind": "exclusive",
    "source": "Furnace Hound (L50), 0.10% a kill, farming a2_dun01",
-   "median": 2.45,
-   "p90": 8.12
+   "median": 2.41,
+   "p90": 8.01
   },
   {
    "item": 61304,
    "name": "Djinn's Earring",
    "kind": "exclusive",
    "source": "Sun Djinn (L51), 0.10% a kill, farming a2_dun03",
-   "median": 2.41,
-   "p90": 8.01
+   "median": 2.38,
+   "p90": 7.9
   },
   {
    "item": 61305,
    "name": "Ashscale Guard",
    "kind": "exclusive",
    "source": "Ash Drake (L52), 0.10% a kill, farming a2_dun03",
-   "median": 2.41,
-   "p90": 8.01
+   "median": 2.38,
+   "p90": 7.9
   },
   {
    "item": 61306,
@@ -1189,32 +1178,32 @@
    "name": "Courtier's Ribbon",
    "kind": "exclusive",
    "source": "Sun Courtier (L54), 0.10% a kill, farming a2_dun04",
-   "median": 2.27,
-   "p90": 7.54
+   "median": 2.24,
+   "p90": 7.44
   },
   {
    "item": 61309,
    "name": "Sentinel's Gilded Mail",
    "kind": "exclusive",
    "source": "Gilded Sentinel (L55), 0.10% a kill, farming a2_dun04",
-   "median": 2.27,
-   "p90": 7.54
+   "median": 2.24,
+   "p90": 7.44
   },
   {
    "item": 61310,
    "name": "Royal Funeral Beads",
    "kind": "exclusive",
    "source": "Royal Mummy (L56), 0.10% a kill, farming a2_dun04",
-   "median": 4.54,
-   "p90": 15.08
+   "median": 4.48,
+   "p90": 14.88
   },
   {
    "item": 61311,
    "name": "Snapjaw Knuckles",
    "kind": "exclusive",
    "source": "Gilded Mimic (L54), 0.10% a kill, farming a2_dun04",
-   "median": 3.03,
-   "p90": 10.06
+   "median": 2.99,
+   "p90": 9.92
   },
   {
    "item": 61312,
@@ -1478,7 +1467,7 @@
    "kind": "exclusive",
    "source": "Grotto Hornet (L65), 0.10% a kill, farming a3_nest",
    "median": 7.85,
-   "p90": 26.07
+   "p90": 26.08
   },
   {
    "item": 61345,
@@ -1549,7 +1538,7 @@
    "name": "Lost Temple Katana",
    "kind": "exclusive",
    "source": "Lost Temple Blade (L68), 0.10% a kill, farming a3_fild04",
-   "median": 14.54,
+   "median": 14.55,
    "p90": 48.32
   },
   {
@@ -2854,67 +2843,61 @@
    "band": "act1",
    "item": 60051,
    "name": "Rough Tempering Stone",
-   "dropChance": 0.31,
-   "sources": "monsters, act instance chests, the Refiner for 8 Shard Dust",
-   "incomePerHour": 2.9862220622602256,
+   "dropChance": 1.5,
+   "sources": "monsters from level 1, act instance chests, the Refiner for 8 Shard Dust",
+   "incomePerHour": 14.451528616027417,
    "needPerHour": 2.5,
-   "ratio": 1.19,
-   "dust": 8
+   "ratio": 5.78
   },
   {
    "band": "act1",
    "item": 60052,
    "name": "Tempering Stone",
-   "dropChance": 0.22999999999999998,
-   "sources": "monsters, act instance chests, the Refiner for 15 Shard Dust",
-   "incomePerHour": 2.2155841107092,
+   "dropChance": 1,
+   "sources": "monsters from level 31, act instance chests, the Refiner for 15 Shard Dust",
+   "incomePerHour": 9.634352410684945,
    "needPerHour": 1.8205128205128207,
-   "ratio": 1.22,
-   "dust": 15
+   "ratio": 5.29
   },
   {
    "band": "act1",
    "item": 60053,
    "name": "Fine Tempering Stone",
-   "dropChance": 0.44999999999999996,
-   "sources": "monsters, act instance chests, the Refiner for 25 Shard Dust",
-   "incomePerHour": 4.334838477474521,
+   "dropChance": 0,
+   "sources": "monsters from level 57, act instance chests, the Refiner for 25 Shard Dust",
+   "incomePerHour": 0,
    "needPerHour": 3.5858585858585856,
-   "ratio": 1.21,
-   "dust": 25
+   "ratio": 0
   },
   {
    "band": "act1",
    "item": 60054,
    "name": "Flawless Tempering Stone",
-   "dropChance": 0.36,
-   "sources": "monsters, act instance chests, the Refiner for 40 Shard Dust",
-   "incomePerHour": 3.4678707819796166,
+   "dropChance": 0,
+   "sources": "monsters from level 73, act instance chests, the Refiner for 40 Shard Dust",
+   "incomePerHour": 0,
    "needPerHour": 2.857142857142857,
-   "ratio": 1.21,
-   "dust": 40
+   "ratio": 0
   },
   {
    "band": "act1",
    "item": 60055,
    "name": "Divine Tempering Stone",
-   "dropChance": 0.62,
-   "sources": "monsters, act instance chests, the Refiner for 60 Shard Dust",
-   "incomePerHour": 5.972444124520451,
+   "dropChance": 0,
+   "sources": "monsters from level 87, act instance chests, the Refiner for 60 Shard Dust",
+   "incomePerHour": 0,
    "needPerHour": 5,
-   "ratio": 1.19,
-   "dust": 60
+   "ratio": 0
   },
   {
    "band": "act1",
    "item": 60056,
    "name": "Warding Seal",
-   "dropChance": 0.24,
-   "sources": "monsters (far more from elites, mini-bosses and MVPs), act instance chests, the Refiner for 150 Shard Dust",
-   "incomePerHour": 2.3119138546530777,
+   "dropChance": 0.03,
+   "sources": "monsters (far more from elites, mini-bosses and MVPs), act instance chests",
+   "incomePerHour": 0.28903057232054835,
    "needPerHour": 1.9423354423354424,
-   "ratio": 1.19,
-   "dust": 150
+   "ratio": 0.15
   },
   {
    "band": "act1",
@@ -2922,75 +2905,69 @@
    "name": "Shard Dust",
    "dropChance": 0,
    "sources": "salvaging gear drops, instance and Map Star chests, Venture payouts",
-   "incomePerHour": 129.46717586057238,
-   "needPerHour": 0,
-   "ratio": null
+   "incomePerHour": 129.48569639960567,
+   "needPerHour": 503.93217893217894,
+   "ratio": 0.26
   },
   {
    "band": "act2",
    "item": 60051,
    "name": "Rough Tempering Stone",
-   "dropChance": 0.31,
-   "sources": "monsters, act instance chests, the Refiner for 8 Shard Dust",
-   "incomePerHour": 3.0751209548416485,
+   "dropChance": 1.5,
+   "sources": "monsters from level 1, act instance chests, the Refiner for 8 Shard Dust",
+   "incomePerHour": 15.083622602442903,
    "needPerHour": 2.5,
-   "ratio": 1.23,
-   "dust": 8
+   "ratio": 6.03
   },
   {
    "band": "act2",
    "item": 60052,
    "name": "Tempering Stone",
-   "dropChance": 0.22999999999999998,
-   "sources": "monsters, act instance chests, the Refiner for 15 Shard Dust",
-   "incomePerHour": 2.281541353592191,
+   "dropChance": 1,
+   "sources": "monsters from level 31, act instance chests, the Refiner for 15 Shard Dust",
+   "incomePerHour": 10.055748401628604,
    "needPerHour": 1.8205128205128207,
-   "ratio": 1.25,
-   "dust": 15
+   "ratio": 5.52
   },
   {
    "band": "act2",
    "item": 60053,
    "name": "Fine Tempering Stone",
-   "dropChance": 0.44999999999999996,
-   "sources": "monsters, act instance chests, the Refiner for 25 Shard Dust",
-   "incomePerHour": 4.463885257028199,
+   "dropChance": 0,
+   "sources": "monsters from level 57, act instance chests, the Refiner for 25 Shard Dust",
+   "incomePerHour": 0,
    "needPerHour": 3.5858585858585856,
-   "ratio": 1.24,
-   "dust": 25
+   "ratio": 0
   },
   {
    "band": "act2",
    "item": 60054,
    "name": "Flawless Tempering Stone",
-   "dropChance": 0.36,
-   "sources": "monsters, act instance chests, the Refiner for 40 Shard Dust",
-   "incomePerHour": 3.5711082056225596,
+   "dropChance": 0,
+   "sources": "monsters from level 73, act instance chests, the Refiner for 40 Shard Dust",
+   "incomePerHour": 0,
    "needPerHour": 2.857142857142857,
-   "ratio": 1.25,
-   "dust": 40
+   "ratio": 0
   },
   {
    "band": "act2",
    "item": 60055,
    "name": "Divine Tempering Stone",
-   "dropChance": 0.62,
-   "sources": "monsters, act instance chests, the Refiner for 60 Shard Dust",
-   "incomePerHour": 6.150241909683297,
+   "dropChance": 0,
+   "sources": "monsters from level 87, act instance chests, the Refiner for 60 Shard Dust",
+   "incomePerHour": 0,
    "needPerHour": 5,
-   "ratio": 1.23,
-   "dust": 60
+   "ratio": 0
   },
   {
    "band": "act2",
    "item": 60056,
    "name": "Warding Seal",
-   "dropChance": 0.24,
-   "sources": "monsters (far more from elites, mini-bosses and MVPs), act instance chests, the Refiner for 150 Shard Dust",
-   "incomePerHour": 2.3807388037483728,
+   "dropChance": 0.03,
+   "sources": "monsters (far more from elites, mini-bosses and MVPs), act instance chests",
+   "incomePerHour": 0.30167245204885806,
    "needPerHour": 1.9423354423354424,
-   "ratio": 1.23,
-   "dust": 150
+   "ratio": 0.16
   },
   {
    "band": "act2",
@@ -2998,75 +2975,69 @@
    "name": "Shard Dust",
    "dropChance": 0,
    "sources": "salvaging gear drops, instance and Map Star chests, Venture payouts",
-   "incomePerHour": 199.98205951486335,
-   "needPerHour": 0,
-   "ratio": null
+   "incomePerHour": 202.72388777683267,
+   "needPerHour": 503.93217893217894,
+   "ratio": 0.4
   },
   {
    "band": "act3",
    "item": 60051,
    "name": "Rough Tempering Stone",
-   "dropChance": 0.31,
-   "sources": "monsters, act instance chests, the Refiner for 8 Shard Dust",
-   "incomePerHour": 3.101712827853199,
+   "dropChance": 1.5,
+   "sources": "monsters from level 1, act instance chests, the Refiner for 8 Shard Dust",
+   "incomePerHour": 15.008220668847043,
    "needPerHour": 2.5,
-   "ratio": 1.24,
-   "dust": 8
+   "ratio": 6
   },
   {
    "band": "act3",
    "item": 60052,
    "name": "Tempering Stone",
-   "dropChance": 0.22999999999999998,
-   "sources": "monsters, act instance chests, the Refiner for 15 Shard Dust",
-   "incomePerHour": 2.3012708077620507,
+   "dropChance": 1,
+   "sources": "monsters from level 31, act instance chests, the Refiner for 15 Shard Dust",
+   "incomePerHour": 10.005480445898028,
    "needPerHour": 1.8205128205128207,
-   "ratio": 1.26,
-   "dust": 15
+   "ratio": 5.5
   },
   {
    "band": "act3",
    "item": 60053,
    "name": "Fine Tempering Stone",
-   "dropChance": 0.44999999999999996,
-   "sources": "monsters, act instance chests, the Refiner for 25 Shard Dust",
-   "incomePerHour": 4.502486363012708,
+   "dropChance": 0.8,
+   "sources": "monsters from level 57, act instance chests, the Refiner for 25 Shard Dust",
+   "incomePerHour": 8.004384356718424,
    "needPerHour": 3.5858585858585856,
-   "ratio": 1.26,
-   "dust": 25
+   "ratio": 2.23
   },
   {
    "band": "act3",
    "item": 60054,
    "name": "Flawless Tempering Stone",
-   "dropChance": 0.36,
-   "sources": "monsters, act instance chests, the Refiner for 40 Shard Dust",
-   "incomePerHour": 3.6019890904101666,
+   "dropChance": 0,
+   "sources": "monsters from level 73, act instance chests, the Refiner for 40 Shard Dust",
+   "incomePerHour": 0,
    "needPerHour": 2.857142857142857,
-   "ratio": 1.26,
-   "dust": 40
+   "ratio": 0
   },
   {
    "band": "act3",
    "item": 60055,
    "name": "Divine Tempering Stone",
-   "dropChance": 0.62,
-   "sources": "monsters, act instance chests, the Refiner for 60 Shard Dust",
-   "incomePerHour": 6.203425655706398,
+   "dropChance": 0,
+   "sources": "monsters from level 87, act instance chests, the Refiner for 60 Shard Dust",
+   "incomePerHour": 0,
    "needPerHour": 5,
-   "ratio": 1.24,
-   "dust": 60
+   "ratio": 0
   },
   {
    "band": "act3",
    "item": 60056,
    "name": "Warding Seal",
-   "dropChance": 0.24,
-   "sources": "monsters (far more from elites, mini-bosses and MVPs), act instance chests, the Refiner for 150 Shard Dust",
-   "incomePerHour": 2.401326060273444,
+   "dropChance": 0.03,
+   "sources": "monsters (far more from elites, mini-bosses and MVPs), act instance chests",
+   "incomePerHour": 0.30016441337694083,
    "needPerHour": 1.9423354423354424,
-   "ratio": 1.24,
-   "dust": 150
+   "ratio": 0.15
   },
   {
    "band": "act3",
@@ -3074,379 +3045,349 @@
    "name": "Shard Dust",
    "dropChance": 0,
    "sources": "salvaging gear drops, instance and Map Star chests, Venture payouts",
-   "incomePerHour": 268.9485187506258,
-   "needPerHour": 0,
-   "ratio": null
+   "incomePerHour": 268.94731438573905,
+   "needPerHour": 414.2857142857143,
+   "ratio": 0.65
   },
   {
    "band": "act4",
    "item": 60051,
    "name": "Rough Tempering Stone",
-   "dropChance": 0.33,
-   "sources": "monsters, act instance chests, the Refiner for 8 Shard Dust",
-   "incomePerHour": 3.0873024530528217,
+   "dropChance": 1.5,
+   "sources": "monsters from level 1, act instance chests, the Refiner for 8 Shard Dust",
+   "incomePerHour": 14.03323615534846,
    "needPerHour": 2.5,
-   "ratio": 1.23,
-   "dust": 8
+   "ratio": 5.61
   },
   {
    "band": "act4",
    "item": 60052,
    "name": "Tempering Stone",
-   "dropChance": 0.24,
-   "sources": "monsters, act instance chests, the Refiner for 15 Shard Dust",
-   "incomePerHour": 2.2453108749475064,
+   "dropChance": 1,
+   "sources": "monsters from level 31, act instance chests, the Refiner for 15 Shard Dust",
+   "incomePerHour": 9.355490770232306,
    "needPerHour": 1.8205128205128207,
-   "ratio": 1.23,
-   "dust": 15
+   "ratio": 5.14
   },
   {
    "band": "act4",
    "item": 60053,
    "name": "Fine Tempering Stone",
-   "dropChance": 0.48,
-   "sources": "monsters, act instance chests, the Refiner for 25 Shard Dust",
-   "incomePerHour": 4.490621749895013,
+   "dropChance": 0.8,
+   "sources": "monsters from level 57, act instance chests, the Refiner for 25 Shard Dust",
+   "incomePerHour": 7.484392616185845,
    "needPerHour": 3.5858585858585856,
-   "ratio": 1.25,
-   "dust": 25
+   "ratio": 2.09
   },
   {
    "band": "act4",
    "item": 60054,
    "name": "Flawless Tempering Stone",
-   "dropChance": 0.38,
-   "sources": "monsters, act instance chests, the Refiner for 40 Shard Dust",
-   "incomePerHour": 3.555075552000219,
-   "needPerHour": 2.857142857142857,
-   "ratio": 1.24,
-   "dust": 40
-  },
-  {
-   "band": "act4",
-   "item": 60055,
-   "name": "Divine Tempering Stone",
-   "dropChance": 0.66,
-   "sources": "monsters, act instance chests, the Refiner for 60 Shard Dust",
-   "incomePerHour": 6.174604906105643,
-   "needPerHour": 5,
-   "ratio": 1.23,
-   "dust": 60
-  },
-  {
-   "band": "act4",
-   "item": 60056,
-   "name": "Warding Seal",
-   "dropChance": 0.25,
-   "sources": "monsters (far more from elites, mini-bosses and MVPs), act instance chests, the Refiner for 150 Shard Dust",
-   "incomePerHour": 2.3388654947369862,
-   "needPerHour": 1.9423354423354424,
-   "ratio": 1.2,
-   "dust": 150
-  },
-  {
-   "band": "act4",
-   "item": 60006,
-   "name": "Shard Dust",
-   "dropChance": 0,
-   "sources": "salvaging gear drops, instance and Map Star chests, Venture payouts",
-   "incomePerHour": 251.4748179941208,
-   "needPerHour": 0,
-   "ratio": null
-  },
-  {
-   "band": "act5",
-   "item": 60051,
-   "name": "Rough Tempering Stone",
-   "dropChance": 0.38,
-   "sources": "monsters, act instance chests, the Refiner for 8 Shard Dust",
-   "incomePerHour": 3.0669360925642195,
-   "needPerHour": 2.5,
-   "ratio": 1.23,
-   "dust": 8
-  },
-  {
-   "band": "act5",
-   "item": 60052,
-   "name": "Tempering Stone",
-   "dropChance": 0.27999999999999997,
-   "sources": "monsters, act instance chests, the Refiner for 15 Shard Dust",
-   "incomePerHour": 2.259847647152583,
-   "needPerHour": 1.8205128205128207,
-   "ratio": 1.24,
-   "dust": 15
-  },
-  {
-   "band": "act5",
-   "item": 60053,
-   "name": "Fine Tempering Stone",
-   "dropChance": 0.5499999999999999,
-   "sources": "monsters, act instance chests, the Refiner for 25 Shard Dust",
-   "incomePerHour": 4.438986449764002,
-   "needPerHour": 3.5858585858585856,
-   "ratio": 1.24,
-   "dust": 25
-  },
-  {
-   "band": "act5",
-   "item": 60054,
-   "name": "Flawless Tempering Stone",
-   "dropChance": 0.44,
-   "sources": "monsters, act instance chests, the Refiner for 40 Shard Dust",
-   "incomePerHour": 3.5511891598112015,
-   "needPerHour": 2.857142857142857,
-   "ratio": 1.24,
-   "dust": 40
-  },
-  {
-   "band": "act5",
-   "item": 60055,
-   "name": "Divine Tempering Stone",
-   "dropChance": 0.76,
-   "sources": "monsters, act instance chests, the Refiner for 60 Shard Dust",
-   "incomePerHour": 6.133872185128439,
-   "needPerHour": 5,
-   "ratio": 1.23,
-   "dust": 60
-  },
-  {
-   "band": "act5",
-   "item": 60056,
-   "name": "Warding Seal",
-   "dropChance": 0.29,
-   "sources": "monsters (far more from elites, mini-bosses and MVPs), act instance chests, the Refiner for 150 Shard Dust",
-   "incomePerHour": 2.3405564916937465,
-   "needPerHour": 1.9423354423354424,
-   "ratio": 1.21,
-   "dust": 150
-  },
-  {
-   "band": "act5",
-   "item": 60006,
-   "name": "Shard Dust",
-   "dropChance": 0,
-   "sources": "salvaging gear drops, instance and Map Star chests, Venture payouts",
-   "incomePerHour": 216.94537412664798,
-   "needPerHour": 0,
-   "ratio": null
-  },
-  {
-   "band": "emberfall",
-   "item": 60051,
-   "name": "Rough Tempering Stone",
-   "dropChance": 0.38,
-   "sources": "monsters, act instance chests, the Refiner for 8 Shard Dust",
-   "incomePerHour": 3.1020381448943275,
-   "needPerHour": 2.5,
-   "ratio": 1.24,
-   "dust": 8
-  },
-  {
-   "band": "emberfall",
-   "item": 60052,
-   "name": "Tempering Stone",
-   "dropChance": 0.27999999999999997,
-   "sources": "monsters, act instance chests, the Refiner for 15 Shard Dust",
-   "incomePerHour": 2.285712317290557,
-   "needPerHour": 1.8205128205128207,
-   "ratio": 1.26,
-   "dust": 15
-  },
-  {
-   "band": "emberfall",
-   "item": 60053,
-   "name": "Fine Tempering Stone",
-   "dropChance": 0.5499999999999999,
-   "sources": "monsters, act instance chests, the Refiner for 25 Shard Dust",
-   "incomePerHour": 4.4897920518207375,
-   "needPerHour": 3.5858585858585856,
-   "ratio": 1.25,
-   "dust": 25
-  },
-  {
-   "band": "emberfall",
-   "item": 60054,
-   "name": "Flawless Tempering Stone",
-   "dropChance": 0.44,
-   "sources": "monsters, act instance chests, the Refiner for 40 Shard Dust",
-   "incomePerHour": 3.5918336414565903,
-   "needPerHour": 2.857142857142857,
-   "ratio": 1.26,
-   "dust": 40
-  },
-  {
-   "band": "emberfall",
-   "item": 60055,
-   "name": "Divine Tempering Stone",
-   "dropChance": 0.76,
-   "sources": "monsters, act instance chests, the Refiner for 60 Shard Dust",
-   "incomePerHour": 6.204076289788655,
-   "needPerHour": 5,
-   "ratio": 1.24,
-   "dust": 60
-  },
-  {
-   "band": "emberfall",
-   "item": 60056,
-   "name": "Warding Seal",
-   "dropChance": 0.29,
-   "sources": "monsters (far more from elites, mini-bosses and MVPs), act instance chests, the Refiner for 150 Shard Dust",
-   "incomePerHour": 2.3673449000509343,
-   "needPerHour": 1.9423354423354424,
-   "ratio": 1.22,
-   "dust": 150
-  },
-  {
-   "band": "emberfall",
-   "item": 60006,
-   "name": "Shard Dust",
-   "dropChance": 0,
-   "sources": "salvaging gear drops, instance and Map Star chests, Venture payouts",
-   "incomePerHour": 219.42838245989356,
-   "needPerHour": 0,
-   "ratio": null
-  },
-  {
-   "band": "glassfall",
-   "item": 60051,
-   "name": "Rough Tempering Stone",
-   "dropChance": 0.42,
-   "sources": "monsters, act instance chests, the Refiner for 8 Shard Dust",
-   "incomePerHour": 3.0728781687557207,
-   "needPerHour": 2.5,
-   "ratio": 1.23,
-   "dust": 8
-  },
-  {
-   "band": "glassfall",
-   "item": 60052,
-   "name": "Tempering Stone",
-   "dropChance": 0.31,
-   "sources": "monsters, act instance chests, the Refiner for 15 Shard Dust",
-   "incomePerHour": 2.268076743605413,
-   "needPerHour": 1.8205128205128207,
-   "ratio": 1.25,
-   "dust": 15
-  },
-  {
-   "band": "glassfall",
-   "item": 60053,
-   "name": "Fine Tempering Stone",
-   "dropChance": 0.61,
-   "sources": "monsters, act instance chests, the Refiner for 25 Shard Dust",
-   "incomePerHour": 4.462989721288071,
-   "needPerHour": 3.5858585858585856,
-   "ratio": 1.24,
-   "dust": 25
-  },
-  {
-   "band": "glassfall",
-   "item": 60054,
-   "name": "Flawless Tempering Stone",
-   "dropChance": 0.49,
-   "sources": "monsters, act instance chests, the Refiner for 40 Shard Dust",
-   "incomePerHour": 3.5850245302150077,
-   "needPerHour": 2.857142857142857,
-   "ratio": 1.25,
-   "dust": 40
-  },
-  {
-   "band": "glassfall",
-   "item": 60055,
-   "name": "Divine Tempering Stone",
-   "dropChance": 0.84,
-   "sources": "monsters, act instance chests, the Refiner for 60 Shard Dust",
-   "incomePerHour": 6.1457563375114415,
-   "needPerHour": 5,
-   "ratio": 1.23,
-   "dust": 60
-  },
-  {
-   "band": "glassfall",
-   "item": 60056,
-   "name": "Warding Seal",
-   "dropChance": 0.32,
-   "sources": "monsters (far more from elites, mini-bosses and MVPs), act instance chests, the Refiner for 150 Shard Dust",
-   "incomePerHour": 2.3412405095281685,
-   "needPerHour": 1.9423354423354424,
-   "ratio": 1.21,
-   "dust": 150
-  },
-  {
-   "band": "glassfall",
-   "item": 60006,
-   "name": "Shard Dust",
-   "dropChance": 0,
-   "sources": "salvaging gear drops, instance and Map Star chests, Venture payouts",
-   "incomePerHour": 196.66420280036616,
-   "needPerHour": 0,
-   "ratio": null
-  },
-  {
-   "band": "tidefall",
-   "item": 60051,
-   "name": "Rough Tempering Stone",
    "dropChance": 0.6,
-   "sources": "monsters, act instance chests, the Refiner for 8 Shard Dust",
-   "incomePerHour": 3.079793015823438,
+   "sources": "monsters from level 73, act instance chests, the Refiner for 40 Shard Dust",
+   "incomePerHour": 5.613294462139384,
+   "needPerHour": 2.857142857142857,
+   "ratio": 1.96
+  },
+  {
+   "band": "act4",
+   "item": 60055,
+   "name": "Divine Tempering Stone",
+   "dropChance": 0,
+   "sources": "monsters from level 87, act instance chests, the Refiner for 60 Shard Dust",
+   "incomePerHour": 0,
+   "needPerHour": 5,
+   "ratio": 0
+  },
+  {
+   "band": "act4",
+   "item": 60056,
+   "name": "Warding Seal",
+   "dropChance": 0.03,
+   "sources": "monsters (far more from elites, mini-bosses and MVPs), act instance chests",
+   "incomePerHour": 0.28066472310696916,
+   "needPerHour": 1.9423354423354424,
+   "ratio": 0.14
+  },
+  {
+   "band": "act4",
+   "item": 60006,
+   "name": "Shard Dust",
+   "dropChance": 0,
+   "sources": "salvaging gear drops, instance and Map Star chests, Venture payouts",
+   "incomePerHour": 251.47559190384442,
+   "needPerHour": 300,
+   "ratio": 0.84
+  },
+  {
+   "band": "act5",
+   "item": 60051,
+   "name": "Rough Tempering Stone",
+   "dropChance": 1.5,
+   "sources": "monsters from level 1, act instance chests, the Refiner for 8 Shard Dust",
+   "incomePerHour": 12.106257170531894,
    "needPerHour": 2.5,
-   "ratio": 1.23,
-   "dust": 8
+   "ratio": 4.84
+  },
+  {
+   "band": "act5",
+   "item": 60052,
+   "name": "Tempering Stone",
+   "dropChance": 1,
+   "sources": "monsters from level 31, act instance chests, the Refiner for 15 Shard Dust",
+   "incomePerHour": 8.070838113687929,
+   "needPerHour": 1.8205128205128207,
+   "ratio": 4.43
+  },
+  {
+   "band": "act5",
+   "item": 60053,
+   "name": "Fine Tempering Stone",
+   "dropChance": 0.8,
+   "sources": "monsters from level 57, act instance chests, the Refiner for 25 Shard Dust",
+   "incomePerHour": 6.456670490950343,
+   "needPerHour": 3.5858585858585856,
+   "ratio": 1.8
+  },
+  {
+   "band": "act5",
+   "item": 60054,
+   "name": "Flawless Tempering Stone",
+   "dropChance": 0.6,
+   "sources": "monsters from level 73, act instance chests, the Refiner for 40 Shard Dust",
+   "incomePerHour": 4.842502868212757,
+   "needPerHour": 2.857142857142857,
+   "ratio": 1.69
+  },
+  {
+   "band": "act5",
+   "item": 60055,
+   "name": "Divine Tempering Stone",
+   "dropChance": 0.4,
+   "sources": "monsters from level 87, act instance chests, the Refiner for 60 Shard Dust",
+   "incomePerHour": 3.2283352454751717,
+   "needPerHour": 5,
+   "ratio": 0.65
+  },
+  {
+   "band": "act5",
+   "item": 60056,
+   "name": "Warding Seal",
+   "dropChance": 0.03,
+   "sources": "monsters (far more from elites, mini-bosses and MVPs), act instance chests",
+   "incomePerHour": 0.24212514341063784,
+   "needPerHour": 1.9423354423354424,
+   "ratio": 0.12
+  },
+  {
+   "band": "act5",
+   "item": 60006,
+   "name": "Shard Dust",
+   "dropChance": 0,
+   "sources": "salvaging gear drops, instance and Map Star chests, Venture payouts",
+   "incomePerHour": 216.94412849593155,
+   "needPerHour": 106.2998852714897,
+   "ratio": 2.04
+  },
+  {
+   "band": "emberfall",
+   "item": 60051,
+   "name": "Rough Tempering Stone",
+   "dropChance": 1.5,
+   "sources": "monsters from level 1, act instance chests, the Refiner for 8 Shard Dust",
+   "incomePerHour": 12.244883853992212,
+   "needPerHour": 2.5,
+   "ratio": 4.9
+  },
+  {
+   "band": "emberfall",
+   "item": 60052,
+   "name": "Tempering Stone",
+   "dropChance": 1,
+   "sources": "monsters from level 31, act instance chests, the Refiner for 15 Shard Dust",
+   "incomePerHour": 8.163255902661476,
+   "needPerHour": 1.8205128205128207,
+   "ratio": 4.48
+  },
+  {
+   "band": "emberfall",
+   "item": 60053,
+   "name": "Fine Tempering Stone",
+   "dropChance": 0.8,
+   "sources": "monsters from level 57, act instance chests, the Refiner for 25 Shard Dust",
+   "incomePerHour": 6.53060472212918,
+   "needPerHour": 3.5858585858585856,
+   "ratio": 1.82
+  },
+  {
+   "band": "emberfall",
+   "item": 60054,
+   "name": "Flawless Tempering Stone",
+   "dropChance": 0.6,
+   "sources": "monsters from level 73, act instance chests, the Refiner for 40 Shard Dust",
+   "incomePerHour": 4.897953541596885,
+   "needPerHour": 2.857142857142857,
+   "ratio": 1.71
+  },
+  {
+   "band": "emberfall",
+   "item": 60055,
+   "name": "Divine Tempering Stone",
+   "dropChance": 0.4,
+   "sources": "monsters from level 87, act instance chests, the Refiner for 60 Shard Dust",
+   "incomePerHour": 3.26530236106459,
+   "needPerHour": 5,
+   "ratio": 0.65
+  },
+  {
+   "band": "emberfall",
+   "item": 60056,
+   "name": "Warding Seal",
+   "dropChance": 0.03,
+   "sources": "monsters (far more from elites, mini-bosses and MVPs), act instance chests",
+   "incomePerHour": 0.24489767707984422,
+   "needPerHour": 1.9423354423354424,
+   "ratio": 0.13
+  },
+  {
+   "band": "emberfall",
+   "item": 60006,
+   "name": "Shard Dust",
+   "dropChance": 0,
+   "sources": "salvaging gear drops, instance and Map Star chests, Venture payouts",
+   "incomePerHour": 219.4283186635405,
+   "needPerHour": 104.08185833612461,
+   "ratio": 2.11
+  },
+  {
+   "band": "glassfall",
+   "item": 60051,
+   "name": "Rough Tempering Stone",
+   "dropChance": 1.5,
+   "sources": "monsters from level 1, act instance chests, the Refiner for 8 Shard Dust",
+   "incomePerHour": 10.974542021617749,
+   "needPerHour": 2.5,
+   "ratio": 4.39
+  },
+  {
+   "band": "glassfall",
+   "item": 60052,
+   "name": "Tempering Stone",
+   "dropChance": 1,
+   "sources": "monsters from level 31, act instance chests, the Refiner for 15 Shard Dust",
+   "incomePerHour": 7.3163613477451666,
+   "needPerHour": 1.8205128205128207,
+   "ratio": 4.02
+  },
+  {
+   "band": "glassfall",
+   "item": 60053,
+   "name": "Fine Tempering Stone",
+   "dropChance": 0.8,
+   "sources": "monsters from level 57, act instance chests, the Refiner for 25 Shard Dust",
+   "incomePerHour": 5.853089078196134,
+   "needPerHour": 3.5858585858585856,
+   "ratio": 1.63
+  },
+  {
+   "band": "glassfall",
+   "item": 60054,
+   "name": "Flawless Tempering Stone",
+   "dropChance": 0.6,
+   "sources": "monsters from level 73, act instance chests, the Refiner for 40 Shard Dust",
+   "incomePerHour": 4.3898168086471,
+   "needPerHour": 2.857142857142857,
+   "ratio": 1.54
+  },
+  {
+   "band": "glassfall",
+   "item": 60055,
+   "name": "Divine Tempering Stone",
+   "dropChance": 0.4,
+   "sources": "monsters from level 87, act instance chests, the Refiner for 60 Shard Dust",
+   "incomePerHour": 2.926544539098067,
+   "needPerHour": 5,
+   "ratio": 0.59
+  },
+  {
+   "band": "glassfall",
+   "item": 60056,
+   "name": "Warding Seal",
+   "dropChance": 0.03,
+   "sources": "monsters (far more from elites, mini-bosses and MVPs), act instance chests",
+   "incomePerHour": 0.21949084043235498,
+   "needPerHour": 1.9423354423354424,
+   "ratio": 0.11
+  },
+  {
+   "band": "glassfall",
+   "item": 60006,
+   "name": "Shard Dust",
+   "dropChance": 0,
+   "sources": "salvaging gear drops, instance and Map Star chests, Venture payouts",
+   "incomePerHour": 196.66379302739008,
+   "needPerHour": 124.40732765411599,
+   "ratio": 1.58
+  },
+  {
+   "band": "tidefall",
+   "item": 60051,
+   "name": "Rough Tempering Stone",
+   "dropChance": 1.5,
+   "sources": "monsters from level 1, act instance chests, the Refiner for 8 Shard Dust",
+   "incomePerHour": 7.6994016494849715,
+   "needPerHour": 2.5,
+   "ratio": 3.08
   },
   {
    "band": "tidefall",
    "item": 60052,
    "name": "Tempering Stone",
-   "dropChance": 0.44,
-   "sources": "monsters, act instance chests, the Refiner for 15 Shard Dust",
-   "incomePerHour": 2.2585148782705216,
+   "dropChance": 1,
+   "sources": "monsters from level 31, act instance chests, the Refiner for 15 Shard Dust",
+   "incomePerHour": 5.132934432989981,
    "needPerHour": 1.8205128205128207,
-   "ratio": 1.24,
-   "dust": 15
+   "ratio": 2.82
   },
   {
    "band": "tidefall",
    "item": 60053,
    "name": "Fine Tempering Stone",
-   "dropChance": 0.8699999999999999,
-   "sources": "monsters, act instance chests, the Refiner for 25 Shard Dust",
-   "incomePerHour": 4.4656998729439845,
+   "dropChance": 0.8,
+   "sources": "monsters from level 57, act instance chests, the Refiner for 25 Shard Dust",
+   "incomePerHour": 4.106347546391985,
    "needPerHour": 3.5858585858585856,
-   "ratio": 1.25,
-   "dust": 25
+   "ratio": 1.15
   },
   {
    "band": "tidefall",
    "item": 60054,
    "name": "Flawless Tempering Stone",
-   "dropChance": 0.7000000000000001,
-   "sources": "monsters, act instance chests, the Refiner for 40 Shard Dust",
-   "incomePerHour": 3.593091851794011,
+   "dropChance": 0.6,
+   "sources": "monsters from level 73, act instance chests, the Refiner for 40 Shard Dust",
+   "incomePerHour": 3.0797606597939886,
    "needPerHour": 2.857142857142857,
-   "ratio": 1.26,
-   "dust": 40
+   "ratio": 1.08
   },
   {
    "band": "tidefall",
    "item": 60055,
    "name": "Divine Tempering Stone",
-   "dropChance": 1.2,
-   "sources": "monsters, act instance chests, the Refiner for 60 Shard Dust",
-   "incomePerHour": 6.159586031646876,
+   "dropChance": 0.4,
+   "sources": "monsters from level 87, act instance chests, the Refiner for 60 Shard Dust",
+   "incomePerHour": 2.0531737731959927,
    "needPerHour": 5,
-   "ratio": 1.23,
-   "dust": 60
+   "ratio": 0.41
   },
   {
    "band": "tidefall",
    "item": 60056,
    "name": "Warding Seal",
-   "dropChance": 0.45999999999999996,
-   "sources": "monsters (far more from elites, mini-bosses and MVPs), act instance chests, the Refiner for 150 Shard Dust",
-   "incomePerHour": 2.3611746454646356,
+   "dropChance": 0.03,
+   "sources": "monsters (far more from elites, mini-bosses and MVPs), act instance chests",
+   "incomePerHour": 0.15398803298969943,
    "needPerHour": 1.9423354423354424,
-   "ratio": 1.22,
-   "dust": 150
+   "ratio": 0.08
   },
   {
    "band": "tidefall",
@@ -3454,9 +3395,9 @@
    "name": "Shard Dust",
    "dropChance": 0,
    "sources": "salvaging gear drops, instance and Map Star chests, Venture payouts",
-   "incomePerHour": 137.97472710889005,
-   "needPerHour": 0,
-   "ratio": null
+   "incomePerHour": 137.97327755877072,
+   "needPerHour": 176.80957360824044,
+   "ratio": 0.78
   }
  ]
 }

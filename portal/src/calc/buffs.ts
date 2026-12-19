@@ -10,10 +10,10 @@ import { type Build, weaponType } from "./status.ts";
  * it lasts at least 30 seconds and as long as its cooldown, and needs no low HP, partner, rare catalyst or special map
  * or day. That leaves out Magnum Break's fire ATK, Madness Canceller, Unlimit, Heat Barrel, Platinum Alter (holy
  * bullets), runes and the Star Gladiator's Comforts (a felt map) and Fusion (a spirit link), as well as Anger, which
- * works on three kinds of monster picked for good. Enchant Deadly Poison counts, as the Catalyst Supplier sells its
- * Poison Bottles. Also left out: One-Hand Quicken and Full Adrenaline Rush (a spirit link), Striking, which drains SP
- * every second, Fortune's Kiss, which replaces Humming and only helps critical hits, Enchant Blade and Fear Breeze's
- * extra hits, which only add to plain attacks, and the time and SP that recasting takes.
+ * works on three kinds of monster picked for good. Enchant Deadly Poison counts by the owner's decision, though its
+ * Poison Bottle only drops so far (#198). Also left out: One-Hand Quicken and Full Adrenaline Rush (a spirit link),
+ * Striking, which drains SP every second, Fortune's Kiss, which replaces Humming and only helps critical hits, Enchant
+ * Blade and Fear Breeze's extra hits, which only add to plain attacks, and the time and SP that recasting takes.
  */
 const SELF_BUFFS: Array<Array<[skill: string, sc: string, from?: number]>> = [
   [["KN_TWOHANDQUICKEN", "SC_TWOHANDQUICKEN"]],

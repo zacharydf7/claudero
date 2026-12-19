@@ -35,18 +35,7 @@ function playLength(minutes: number) {
     ? `${Math.floor(minutes / 60) % 24}h ` : ""}${minutes % 60}m`;
 }
 
-/** Fortune charges gained a day and the most an account banks (F_Fortune in npc/custom/fortune.txt). */
-const FORTUNE_DAILY = 6;
-const FORTUNE_MOST = 42;
-
-/** The account's Fortune charges at `now`, with those gained since the game last counted them. */
-export function fortuneCharges({ charges, day }: WaystoneProgress["fortune"], now: number): number {
-  if (!day) return FORTUNE_DAILY;
-  const days = Math.max(0, Math.floor(now / 86_400_000) - day);
-  return days ? Math.min(FORTUNE_MOST, charges + FORTUNE_DAILY * days) : charges;
-}
-
-function progressCard(progress: AccountProgress, database: Database, now: number) {
+function progressCard(progress: AccountProgress, database: Database) {
   const acts = progress.acts.flatMap((p) => {
     const act = database.acts.find((a) => a.act === p.act);
     if (!act) return [];
@@ -61,11 +50,7 @@ function progressCard(progress: AccountProgress, database: Database, now: number
     stars ? html`<li><strong><a href="/adventures">Ventures</a>:</strong> ${stars} of ${progress.starCount}
       stars, ${cleared} of ${progress.ventureCount} cleared.</li>` : "",
     progress.waystones.bestTier ? html`<li><strong>Waystones:</strong> ${waystoneText(progress.waystones.bestTier,
-      progress.waystones.guardianKills)}.</li>
-      <li><strong>Fortune charges:</strong> ${fortuneCharges(progress.waystones.fortune, now)} of
-      ${FORTUNE_MOST}${progress.waystones.fortune.saved ? ", saved for later" : ""}. <span class="muted">You gain
-      ${FORTUNE_DAILY} a day. Each one doubles a Waystone chest's finds and adds a cache you choose: a weapon, armor, an
-      accessory, a charm, a card from the run's monsters or four rarer shards.</span></li>` : "",
+      progress.waystones.guardianKills)}.</li>` : "",
     progress.marks ? html`<li><strong>Marks:</strong> ${count(progress.marks)}.</li>` : "",
     progress.playMinutes ? html`<li><strong>Time played:</strong> ${playLength(progress.playMinutes)}.
       <span class="muted">Counts active time since launch on Dec 9, 2026 (estimated through Dec 13),
@@ -201,7 +186,7 @@ function expMeters(data: SkillData, character: AccountCharacter) {
 
 /** The account's characters, each linking to its own page, and what the account has done. */
 export function charactersPage(characters: AccountCharacter[], progress: AccountProgress, database: Database,
-  looks: LooksData, skills: SkillData, now: number) {
+  looks: LooksData, skills: SkillData) {
   return html`<div class="card">
     ${accountTabs("characters")}
     <p class="lead">Your account's characters as the game last saved them. The game saves an online character every few
@@ -216,7 +201,7 @@ export function charactersPage(characters: AccountCharacter[], progress: Account
       ? html`<br>${playLength(c.playMinutes)} played` : ""}</p>
     ${expMeters(skills, c)}
   </a>`)}</div>` : html`<div class="card"><p>This account has no characters yet.</p></div>`}
-  ${progressCard(progress, database, now)}`;
+  ${progressCard(progress, database)}`;
 }
 
 const STAT_NAMES = ["STR", "AGI", "VIT", "INT", "DEX", "LUK"];

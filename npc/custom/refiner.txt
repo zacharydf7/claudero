@@ -7,8 +7,8 @@
 //= go, with the player paying for every level at once. Past that a failure breaks the item, unless the player chose
 //= to risk a Warding Seal on it: then the seal is used up and the item keeps its level. The Guild Hall's refine
 //= bonus (@HallRefine, hall.txt) adds to the chance. Stones and seals drop from monsters (loot.txt), and the Refiner
-//= trades Shard Dust for stones and seals. It also counts and takes stones and seals from Kafra storage, after the
-//= inventory (F_Have and F_Take, fetch.txt). The Refiner buys both back for half their price in dust.
+//= trades Shard Dust for stones. It also counts and takes stones and seals from Kafra storage, after the inventory
+//= (F_Have and F_Take, fetch.txt).
 //= A Whitesmith's Weapon Refine opens the same refine anywhere (src/map/skills/merchant/upgradeweapon.cpp), for the
 //= weapons they're holding only and up to the skill's level, with no zeny and half a percent more chance for each
 //= job level past 50, as the official skill gives.
@@ -204,8 +204,8 @@ OnTalk:
 	mes "I refine gear up to +10. Every level adds the usual ATK or DEF. On a unique or mythic it also adds a tenth";
 	mes "of each of its bonuses, so +10 doubles them.";
 	next;
-	switch (select("Refine an item:See my gear's refined bonuses:Trade Shard Dust for stones or seals:"
-		+ "Turn spare stones or seals into Shard Dust:How does refining work?:Never mind")) {
+	switch (select("Refine an item:See my gear's refined bonuses:Trade Shard Dust for stones:How does refining work?:"
+		+ "Never mind")) {
 	case 1:
 		break;
 	case 2:
@@ -214,8 +214,6 @@ OnTalk:
 	case 3:
 		goto L_Trade;
 	case 4:
-		goto L_Spare;
-	case 5:
 		goto L_Help;
 	default:
 		close;
@@ -424,40 +422,8 @@ L_Help:
 	close;
 
 L_Trade:
-	callfunc "F_DustTrade", .@npc$, .Goods, .GoodsDust, "of these";
+	callfunc "F_DustTrade", .@npc$, .Stones, .DustPrice, "stone";
 	end;
-
-L_Spare:
-	mes .@npc$;
-	mes "I give half of what I charge. Which ones can you spare?";
-	next;
-	for (.@i = 0; .@i < getarraysize(.Goods); .@i++)
-		.@spare$ += getitemname(.Goods[.@i]) + " - you have " + F_Have(.Goods[.@i]) + ", " + .GoodsDust[.@i] / 2
-			+ " dust each:";
-	.@i = select(.@spare$ + "Never mind") - 1;
-	if (.@i == getarraysize(.Goods))
-		close;
-	.@have = F_Have(.Goods[.@i]);
-	mes .@npc$;
-	if (.@have == 0) {
-		mes "You don't have any.";
-		close;
-	}
-	mes "How many? You have " + .@have + ".";
-	next;
-	if (input(.@amount, 1, .@have) != 0)
-		close;
-	.@dust = .@amount * (.GoodsDust[.@i] / 2);
-	mes .@npc$;
-	// The stones may come from storage, which frees no slot for the dust, so check before anything is taken.
-	if (countitem(60006) + .@dust > 30000 || !checkweight(60006, .@dust)) {
-		mes "You can't carry that much more Shard Dust.";
-		close;
-	}
-	F_Take(.Goods[.@i], .@amount);
-	getitem 60006, .@dust;	// Shard Dust
-	mes "Here's " + .@dust + " Shard Dust.";
-	close;
 
 OnInit:
 	.Max = 10;
@@ -472,12 +438,6 @@ OnInit:
 	setarray .Stones, 60051, 60052, 60053, 60054, 60055;
 	setarray .DustPrice, 8, 15, 25, 40, 60;
 	.Seal = 60056;
-	.SealDust = 150;
-	// What the dust trades take and give: the stones, then the seal.
-	copyarray .Goods, .Stones, getarraysize(.Stones);
-	copyarray .GoodsDust, .DustPrice, getarraysize(.DustPrice);
-	.Goods[getarraysize(.Goods)] = .Seal;
-	.GoodsDust[getarraysize(.GoodsDust)] = .SealDust;
 	bindatcmd "refined", "Refiner#ws::OnRefined";
 	end;
 }

@@ -2,7 +2,7 @@
 // each upgrade material's income compares with what the pace targets consume. Kill speed comes from the benchmark
 // builds; drop chances, spawns, prices and refine costs come from game.json. PACE lists the assumptions it adds.
 
-import { BANDS, type Band, type Benchmark, canWear, RARE_DELAY_MS, readJson } from "./benchmark.ts";
+import { BANDS, type Band, type Benchmark, canWear, RARE_DELAY_MS } from "./benchmark.ts";
 import type { Game, MonsterData } from "./game.ts";
 
 export const PACE = {
@@ -293,14 +293,12 @@ export type MaterialRow = {
   item: number;
   name: string;
   sources: string;
-  /** Drop chance a kill, in percent, from the band's ordinary monsters. */
+  /** Drop chance a kill, in percent, from the band's monsters. */
   dropChance: number;
   incomePerHour: number;
   needPerHour: number;
   /** Income over need; Infinity when nothing needs it. */
   ratio: number;
-  /** The Refiner's price in Shard Dust, for what the Refiner sells. */
-  dust?: number;
 };
 
 /** Expected Tempering Stones by tier and Warding Seals to take one item from +0 to the Refiner's top level. */
@@ -335,47 +333,46 @@ function expectedBonuses(game: Game): number {
 /**
  * Each upgrade material's income in a band against what taking the invested build's gear to +10 in PACE.bandHours
  * consumes. Income counts field kills only; instance chests and Venture payouts are listed as sources, not counted.
- * Shard Dust has no need of its own: it's what spare materials turn into and what buys the ones that don't drop.
+ * Shard Dust's need is the stones the band's monsters can't drop, bought from the Refiner.
  */
 export function materialRows(game: Game, benchmarks: Benchmark[]): MaterialRow[] {
   const refiner = game.data.loot.refiner;
   const stoneIds = refiner.Stones as number[];
-  const dustPrice = [...refiner.DustPrice as number[], refiner.SealDust as number];
+  const dustPrice = refiner.DustPrice as number[];
   const need = refineNeed(game);
   const names = game.data.loot.names;
   const rows: MaterialRow[] = [];
   for (const band of BANDS) {
     const level = game.monster(band.reference).level ?? 1;
     const kills = killsPerHour(benchmarks, band);
-    const rate = setting(game, "MaterialRate")[setting(game, "MaterialLevel").findLastIndex((from) => level >= from)];
-    [...stoneIds, one(game, "SealItem")].forEach((item, i) => {
-      const seal = i === stoneIds.length;
-      const base = seal ? one(game, "SealChance") : setting(game, "RefineStoneChance")[i];
-      // Out of 10000, as loot.txt rounds it.
-      const chance = Math.trunc(base * rate / 100) / 10000;
-      const want = (seal ? need.seals : need.stones[i]) * PACE.refinedPieces / PACE.bandHours;
+    const perHour = (amount: number) => amount * PACE.refinedPieces / PACE.bandHours;
+    let dustNeed = 0;
+    stoneIds.forEach((item, i) => {
+      const from = setting(game, "RefineStoneLevel")[i];
+      const chance = level >= from ? setting(game, "RefineStoneChance")[i] / 10000 : 0;
+      const income = chance * kills;
+      const want = perHour(need.stones[i]);
+      dustNeed += Math.max(0, want - income) * dustPrice[i];
       rows.push({ band: band.key, item, name: names[String(item)] ?? String(item), dropChance: chance * 100,
-        sources: `${seal ? "monsters (far more from elites, mini-bosses and MVPs)" : "monsters"}, act instance chests, ` +
-          `the Refiner for ${dustPrice[i]} Shard Dust`,
-        incomePerHour: chance * kills, needPerHour: want, ratio: chance * kills / want,
-        dust: dustPrice[i] });
+        sources: `monsters from level ${from}, act instance chests, the Refiner for ${dustPrice[i]} Shard Dust`,
+        incomePerHour: income, needPerHour: want, ratio: want ? income / want : Infinity });
     });
+    const seal = one(game, "SealItem");
+    const sealChance = one(game, "SealChance") / 10000;
+    rows.push({ band: band.key, item: seal, name: names[String(seal)] ?? String(seal), dropChance: sealChance * 100,
+      sources: "monsters (far more from elites, mini-bosses and MVPs), act instance chests",
+      incomePerHour: sealChance * kills, needPerHour: perHour(need.seals),
+      ratio: need.seals ? sealChance * kills / perHour(need.seals) : Infinity });
     const tiers = setting(game, "TierMinLevel");
     const gearTier = tiers.filter((from) => level >= from).length;
     const gearChance = one(game, "GearChance") / 10000;
     const dust = gearChance * kills * gearTier * (1 + expectedBonuses(game));
     rows.push({ band: band.key, item: 60006, name: names["60006"] ?? "Shard Dust", dropChance: 0,
       sources: "salvaging gear drops, instance and Map Star chests, Venture payouts",
-      incomePerHour: dust, needPerHour: 0, ratio: Infinity });
+      incomePerHour: dust, needPerHour: dustNeed, ratio: dustNeed ? dust / dustNeed : Infinity });
   }
   return rows;
 }
-
-/** pace.json's materials, which paceReport.ts writes. */
-let materials: MaterialRow[] | undefined;
-
-/** Each upgrade material's supply, as paceReport.ts last wrote it. */
-export const savedMaterials = (): MaterialRow[] => materials ??= readJson("./pace.json").materials as MaterialRow[];
 
 /** Hours as the report shows them. */
 export function hours(value: number): string {

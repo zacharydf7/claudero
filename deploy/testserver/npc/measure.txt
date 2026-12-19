@@ -2,7 +2,6 @@
 //= Loaded only by the test server (deploy/testserver.sh). The calculator's harness (portal/src/measure/bench.ts)
 //= logs a benchmark character in and queues a case in bench_case; this script spawns the case's dummy next to the
 //= character, has it attack or cast the given number of times, and writes the HP each action took to bench_result.
-//= A case with incoming set has the monster attack the character instead, and writes what each hit took from it.
 //= A case with no monster takes a snapshot instead: the character's permanent totals from getpermanentstats (gear
 //= and account bonuses, no buffs), written to bench_snapshot.
 //======================================================================
@@ -26,12 +25,10 @@ OnInit:
 
 OnCase:
 	.@id = $@BenchCase;
-	query_sql "SELECT `account_id`, `mob_id`, `skill_id`, `skill_lv`, `ground`, `actions`, `wait_ms`, `bonus`, `rest_ms`, `spheres`, `buffs`, `incoming` FROM `bench_case` WHERE `id` = " + .@id,
-		.@aid, .@mob, .@skill, .@lv, .@ground, .@actions, .@wait, .@bonus$, .@rest, .@spheres, .@buffs$, .@incoming;
+	query_sql "SELECT `account_id`, `mob_id`, `skill_id`, `skill_lv`, `ground`, `actions`, `wait_ms`, `bonus`, `rest_ms`, `spheres`, `buffs` FROM `bench_case` WHERE `id` = " + .@id,
+		.@aid, .@mob, .@skill, .@lv, .@ground, .@actions, .@wait, .@bonus$, .@rest, .@spheres, .@buffs$;
 	attachrid .@aid;
-	if (.@incoming)
-		callsub S_Incoming, .@id, .@mob, .@actions, .@wait, .@bonus$;
-	else if (.@mob)
+	if (.@mob)
 		callsub S_Measure, .@id, .@mob, .@skill, .@lv, .@ground, .@actions, .@wait, .@bonus$, .@rest, .@spheres, .@buffs$;
 	else
 		callsub S_Snapshot, .@id;
@@ -93,38 +90,6 @@ S_Measure:
 	bonus_script_clear 1;
 	query_sql "UPDATE `bench_case` SET `state` = 2 WHERE `id` = " + .@id;
 	return;
-
-// S_Incoming <case>, <mob>, <hits>, <most ms to wait for a hit>, "<bonus script>"
-// A hit is read as soon as it lands, from full HP, so nothing regenerates in between. The monster's HIT beats any FLEE,
-// and an attack the character's Perfect Dodge avoids isn't written.
-S_Incoming:
-	.@id = getarg(0);
-	getmapxy .@map$, .@x, .@y, BL_PC;
-	if (getarg(4) != "")
-		bonus_script getarg(4), 3600;
-	monster .@map$, .@x, .@y, "--ja--", getarg(1), 1;
-	.@gid = $@mobid[0];
-	setunitdata .@gid, UMOB_HIT, 30000;
-	.@aid = getcharid(3);
-	for (.@n = 0; .@n < getarg(2); .@n++) {
-		percentheal 100, 100;
-		unitattack .@gid, .@aid, 0;
-		.@before = Hp;
-		for (.@ms = 0; Hp == .@before && .@ms < getarg(3); .@ms += 50)
-			sleep2 50;
-		if (Hp != .@before)
-			query_sql "INSERT INTO `bench_result` (`case_id`, `n`, `damage`) VALUES (" + .@id + ", " + .@n + ", " + (.@before - Hp) + ")";
-	}
-	unitkill .@gid;
-	bonus_script_clear 1;
-	query_sql "UPDATE `bench_case` SET `state` = 2 WHERE `id` = " + .@id;
-	return;
-
-// An account reduction for the account layer's case: the character variable BenchReduction, in % from every monster.
-OnPCStatCalcEvent:
-	if (BenchReduction)
-		bonus2 bSubRace,RC_All,BenchReduction;
-	end;
 
 // S_Snapshot <case>
 S_Snapshot:

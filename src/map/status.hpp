@@ -4,7 +4,6 @@
 #ifndef STATUS_HPP
 #define STATUS_HPP
 
-#include <array>
 #include <algorithm>
 #include <bitset>
 #include <memory>
@@ -155,55 +154,6 @@ public:
 };
 
 extern SizeFixDatabase size_fix_db;
-
-/// Custom: the damage and reduction layers capped by band (#198, PROGRESSION.md), in the order of layer_caps.yml's names.
-enum e_damage_layer : uint8 {
-	LAYER_RACE,
-	LAYER_SIZE,
-	LAYER_ELEMENT,
-	LAYER_CLASS,
-	LAYER_SKILL,
-	LAYER_ATK_RATE,
-	LAYER_RANGE,
-	LAYER_CRIT_DAMAGE,
-	LAYER_MAGIC_RACE,
-	LAYER_MAGIC_SIZE,
-	LAYER_MAGIC_ELEMENT,
-	LAYER_MAGIC_CLASS,
-	LAYER_MAGIC_SKILL_ELEMENT,
-	LAYER_MATK_RATE,
-	LAYER_SUB_RACE,
-	LAYER_SUB_ELEMENT,
-	LAYER_SUB_SIZE,
-	LAYER_SUB_CLASS,
-	LAYER_MELEE,
-	LAYER_RANGED,
-	LAYER_MAGIC_REDUCTION,
-	LAYER_ACCOUNT_DAMAGE,
-	LAYER_ACCOUNT_TOUGHNESS,
-	LAYER_MAX
-};
-
-/// Each layer's cap in % for characters from a base level up. A layer the file leaves out has no cap.
-struct s_layer_caps {
-	uint16 level;
-	std::array<int32, LAYER_MAX> caps;
-};
-
-class LayerCapDatabase : public TypesafeYamlDatabase<uint16, s_layer_caps> {
-public:
-	LayerCapDatabase() : TypesafeYamlDatabase("LAYER_CAP_DB", 1) {
-
-	}
-
-	const std::string getDefaultLocation() override;
-	uint64 parseBodyNode(const ryml::NodeRef& node) override;
-
-	// Additional
-	std::shared_ptr<s_layer_caps> findForLevel(uint16 level);
-};
-
-extern LayerCapDatabase layer_cap_db;
 
 class AttributeDatabase : public YamlDatabase {
 private:
@@ -3753,11 +3703,10 @@ int32 status_calc_mob_(mob_data* md, uint8 opt);
 void status_calc_pet_(pet_data* pd, uint8 opt);
 int32 status_calc_pc_(map_session_data* sd, uint8 opt);
 /// Damage % bonuses that hold against any monster (the two-argument bonuses for every race, element, size or class, and
-/// melee, ranged and magic attack defense), and the skill cast and delay % bonuses, for status_calc_pc_permanent. The
-/// damage and reduction ones include the account layer.
+/// melee, ranged and magic attack defense), and the skill cast and delay % bonuses, for status_calc_pc_permanent
 struct s_permanent_rates {
 	int32 atk_rate; ///< The melee or ranged damage % bonus, whichever is higher
-	int32 damage; ///< Physical damage % added against any race, element, size and class, and by bAtkRate
+	int32 damage; ///< Physical damage % added against any race, element, size and class
 	int32 magic; ///< Magic damage % added the same way
 	int32 reduction; ///< % less damage taken from any monster's attack, from any race, element, size and class
 	int32 melee; ///< % less damage taken from melee attacks (bNearAtkDef)
@@ -3766,6 +3715,8 @@ struct s_permanent_rates {
 	int32 cast; ///< % less variable cast time (bVariableCastrate)
 	int32 delay; ///< % less delay after skills (bDelayrate)
 };
+/// The most % less damage taken from melee or from ranged attacks that bonuses can add up to (#185)
+constexpr int32 MAX_ATTACK_DEF_RATE = 40;
 void status_calc_pc_permanent(map_session_data& sd, status_data& permanent, s_permanent_rates& rates);
 int32 status_calc_homunculus_(homun_data *hd, uint8 opt);
 int32 status_calc_mercenary_(s_mercenary_data *md, uint8 opt);

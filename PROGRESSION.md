@@ -249,12 +249,12 @@ What each phase needs first:
 
 Builds: small fixes that need no design.
 
-- [x] A test server runs on the PC from the GitHub-built image, throttled like the dry load, loads the dump, and has a
+- [ ] A test server runs on the PC from the GitHub-built image, throttled like the dry load, loads the dump, and has a
   script that makes benchmark characters
-- [x] No NPC, warp or item reaches the official refiners or enchant-grade NPCs (a test greps the scripts)
-- [x] The two mythic signatures switched off under Renewal work on Renewal, with a test for each
-- [x] Bangungot's completion reward pays on the first clear (quest 9223 no longer set on entry)
-- [x] ENDGAME.md, INSTANCES.md and MYTHICS.md match the code
+- [ ] No NPC, warp or item reaches the official refiners or enchant-grade NPCs (a test greps the scripts)
+- [ ] The two mythic signatures switched off under Renewal work on Renewal, with a test for each
+- [ ] Bangungot's completion reward pays on the first clear (quest 9223 no longer set on entry)
+- [ ] ENDGAME.md, INSTANCES.md and MYTHICS.md match the code
 
 Playtest: none.
 
@@ -264,16 +264,16 @@ Builds: the damage calculator, a portal module that follows battle.cpp's Renewal
 builds for every class in every band; the pace simulation; a report on the owners' characters from the dump; and the
 portal's build check page, which shows a character's DPS and EHP by layer against its band's window.
 
-- [x] On the test server, the calculator matches in-game damage within 5%: the average of 20 or more hits on a fixed
+- [ ] On the test server, the calculator matches in-game damage within 5%: the average of 20 or more hits on a fixed
   dummy, for at least 10 cases covering physical, magic, crits and skills
-- [x] Each layer's real maximum today is reported, with the characters that reach it
-- [x] Caps are computed by the cap rule, one row per band, and written to a data file
-- [x] Each third class's top three skills are listed
-- [x] The pace simulation reports median and unlucky (90th percentile) times for every chase item
-- [x] Each upgrade material's sources, drop rates and median income per hour are listed, with its ratio to what the
+- [ ] Each layer's real maximum today is reported, with the characters that reach it
+- [ ] Caps are computed by the cap rule, one row per band, and written to a data file
+- [ ] Each third class's top three skills are listed
+- [ ] The pace simulation reports median and unlucky (90th percentile) times for every chase item
+- [ ] Each upgrade material's sources, drop rates and median income per hour are listed, with its ratio to what the
   pace targets consume
-- [x] The build check page works for every class
-- [x] A one-page summary for the owner
+- [ ] The build check page works for every class
+- [ ] A one-page summary for the owner
 
 Playtest: the owner plays an invested benchmark character in one band for 30 minutes. Does the window's speed feel
 right?
@@ -285,11 +285,11 @@ conversion, the layer-aware power score, and upgrade material drop rates retuned
 each character's layers against their caps, Fortune charges with what they can buy, and each material's sources and
 income.
 
-- [x] On the test server, a capped build's damage is clamped at each cap, and a test checks it in game, not only in the
+- [ ] On the test server, a capped build's damage is clamped at each cap, and a test checks it in game, not only in the
   calculator
 - [ ] Every invested benchmark that has content in its band sits inside the power window
-- [x] Every upgrade material's income is 1 to 1.5 times its need, from at least three sources, one of them sure
-- [x] The release note lists every number that changed
+- [ ] Every upgrade material's income is 1 to 1.5 times its need, from at least three sources, one of them sure
+- [ ] The release note lists every number that changed
 
 Playtest: the owner plays their own main before and after on the test server. Current content still soloable?
 Anything that felt good now gone?

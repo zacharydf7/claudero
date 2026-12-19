@@ -16,10 +16,9 @@ Morocc do.
   Magnifiers.
 - **Crafting shards:** from the Awakening Shard, about one kill in 100, to the Corruption Shard, about one in 3,300 from
   monsters of level 20 and up. See the [Crafting guide](/guide/crafting) for what they do.
-- **Tempering Stones:** for refining. Any monster can drop any of the five, and an hour of fighting gives a few of each.
-  The [Crafting page](/crafting?tab=refining) shows how many to expect in each act and area.
-- **Warding Seals:** about one kill in 400, rising to one in 220 from monsters of level 125 and up, but 2% from elites,
-  10% from mini-bosses and 40% from MVPs.
+- **Tempering Stones:** for refining. The Rough stone drops from any level, the plain one from level 31, Fine from 57,
+  Flawless from 73 and Divine from 87.
+- **Warding Seals:** about one kill in 3,300, but 2% from elites, 10% from mini-bosses and 40% from MVPs.
 - **Catalysts:** one for the monster's race and one for its element, each about one kill in 330. Elites drop each one 4%
   of the time, mini-bosses 15%, and MVPs drop both. Elites, mini-bosses and MVPs also drop a Skill Catalyst, Force
   or Flow, as often as their race catalyst.

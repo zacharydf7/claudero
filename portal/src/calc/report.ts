@@ -1,6 +1,6 @@
 // Measures every band (PROGRESSION.md, phase 1): fresh, invested and capped benchmarks for each class, the caps the cap
-// rule gives, and each third class's top three skills. Writes caps.json and benchmarks.json beside it, and the caps for
-// the game to db/layer_caps.yml, and prints a Markdown report. Takes about an hour.
+// rule gives, and each third class's top three skills. Writes caps.json and benchmarks.json beside it and prints a
+// Markdown report. Takes about an hour.
 //   node src/calc/report.ts
 
 import { writeFileSync } from "node:fs";
@@ -8,20 +8,19 @@ import {
   ASSUMPTIONS, BANDS, type Benchmark, bandBenchmarks, bandCaps, capBuild, fieldMix, KITS, power, rankSkills,
   windowMisses,
 } from "./benchmark.ts";
-import { capsYaml } from "./capsFile.ts";
 import { Game } from "./game.ts";
 import { LAYERS } from "./layers.ts";
 
 const game = Game.load();
-const write = (name: string, data: unknown) => writeFileSync(new URL(name, import.meta.url),
-  typeof data === "string" ? data : JSON.stringify(data, null, 1) + "\n");
+const write = (name: string, data: unknown) =>
+  writeFileSync(new URL(name, import.meta.url), JSON.stringify(data, null, 1) + "\n");
 
 const benchmarks: Benchmark[] = [];
 const caps: Array<{ band: string; name: string; minLevel: number; maxLevel: number; caps: Record<string, number> }> = [];
 for (const band of BANDS) {
   const mix = fieldMix(game, game.monster(band.reference));
   const measured = bandBenchmarks(game, band);
-  const bandCap = bandCaps(measured, caps.at(-1)?.caps);
+  const bandCap = bandCaps(measured);
   for (const invested of measured.filter((b) => b.kind === "invested")) {
     const build = capBuild(game, invested.build, invested.power.skill, bandCap);
     measured.push({ band: band.key, job: invested.job, kind: "capped", build,
@@ -33,7 +32,6 @@ for (const band of BANDS) {
 }
 
 write("caps.json", { rule: "1.5 times the band's highest invested value, rounded to the nearest 5", bands: caps });
-write("../../../db/layer_caps.yml", capsYaml(caps));
 write("benchmarks.json", benchmarks.map((b) => ({ ...b, power: { ...b.power, damage: Math.round(b.power.damage),
   dps: Math.round(b.power.dps), ehp: Math.round(b.power.ehp), hitTaken: Math.round(b.power.hitTaken * 10) / 10 } })));
 

@@ -2,7 +2,7 @@
 // battle_calc_magic_attack): the expected damage of one attack or cast, and each layer's share of it.
 
 import { atLevel, type Game, type MonsterData } from "./game.ts";
-import { ACCOUNT_CAP, type Status } from "./status.ts";
+import type { Status } from "./status.ts";
 
 /** A monster as a target, with the renewal status status_calc_misc gives it. */
 export type Target = {
@@ -163,7 +163,7 @@ function weaponCardfix(status: Status, target: Target, damage: number, ignoreEle
   layers: Record<string, number>): number {
   const b = status.bonuses;
   const pick = (name: string, key: string, all: string) =>
-    arrows ? b.withArrows(name, key, all) : b.with(name, key, all);
+    b.with(name, key, all) + (arrows ? b.with(`arrow:${name}`, key, all) : 0);
   const race = pick("bAddRace", raceKey(target.race), ALL.race);
   const ele = ignoreElement ? 0 : pick("bAddEle", `Ele_${target.element}`, ALL.ele);
   const size = pick("bAddSize", `Size_${target.size}`, ALL.size);
@@ -251,30 +251,6 @@ const NO_MASTERY = new Set(["PA_SHIELDCHAIN", "CR_SHIELDBOOMERANG", "AM_ACIDTERR
 /** Skills Enchant Deadly Poison's ATK rate skips (battle_attack_sc_bonus). */
 const NO_EDP = new Set(["TF_SPRINKLESAND", "AS_SPLASHER", "ASC_METEORASSAULT", "AS_GRIMTOOTH", "AS_VENOMKNIFE"]);
 
-/**
- * What the account layer adds to a hit, in % (battle_account_damage): its bonuses that apply, up to the cap. Magic
- * gives the spell's element.
- */
-function accountDamage(status: Status, target: Target, hit: { ranged: boolean; crit: boolean } | { element: string }):
-  number {
-  const magic = "element" in hit;
-  const known = status.build.account;
-  if (known) {
-    const rate = magic ? known.magic : (hit.ranged ? known.ranged : known.melee) + (hit.crit ? known.crit : 0);
-    return Math.min(ACCOUNT_CAP, rate);
-  }
-  const b = status.account;
-  const cls = target.boss ? "Class_Boss" : "Class_Normal";
-  const prefix = magic ? "bMagicAdd" : "bAdd";
-  const against = b.with(`${prefix}Race`, raceKey(target.race), ALL.race) +
-    b.with(`${prefix}Ele`, `Ele_${target.element}`, ALL.ele) +
-    b.with(`${prefix}Size`, `Size_${target.size}`, ALL.size) + b.with(`${prefix}Class`, cls, ALL.class);
-  const own = magic ? b.get("bMatkRate") + b.with("bMagicAtkEle", `Ele_${hit.element}`, ALL.ele)
-    : b.get("bAtkRate") + b.get(hit.ranged ? "bLongAtkRate" : "bShortAtkRate") +
-      (hit.crit ? b.get("bCritAtkRate") : 0);
-  return Math.min(ACCOUNT_CAP, against + own);
-}
-
 /** Expected damage of one physical attack or weapon skill against the target. */
 export function weaponDamage(game: Game, status: Status, target: Target, skill?: SkillModel, level = 1,
   forceCritical?: boolean): DamageResult {
@@ -318,7 +294,6 @@ export function weaponDamage(game: Game, status: Status, target: Target, skill?:
   const skillAtk = skill ? status.bonuses.get("bSkillAtk", skill.name) +
     status.bonuses.get("bSkillAtk", String(data?.id)) : 0;
 
-  const account = accountDamage(status, target, { ranged, crit });
   const one = (roll: number, overrefine: number): number => {
     const weaponRaw = Math.trunc((roll + overrefine) * sizeFix / 100);
     // Enchant Deadly Poison adds 25% of weapon ATK as Poison damage (SC_SUB_WEAPONPROPERTY).
@@ -365,7 +340,7 @@ export function weaponDamage(game: Game, status: Status, target: Target, skill?:
     if (skill?.name === "AS_SONICBLOW" && status.build.skills.AS_SONICACCEL) damage += Math.trunc(damage * 90 / 100);
     if (skillAtk) damage += Math.trunc(damage * skillAtk / 100);
     if (crit) damage = Math.floor(damage * (1.4 + 0.01 * status.crate));
-    return Math.trunc(damage * (100 + account) / 100);
+    return damage;
   };
   const overrefineAverage = (roll: number) =>
     w.overrefine > 0 ? average(1, w.overrefine, (o) => one(roll, o)) : one(roll, 0);
@@ -398,7 +373,6 @@ export function magicDamage(game: Game, status: Status, target: Target, skill: S
   const ignoreMdef = Math.min(100, status.bonuses.with("bIgnoreMdefRaceRate", raceKey(target.race), ALL.race) +
     status.bonuses.with("bIgnoreMdefClassRate", target.boss ? "Class_Boss" : "Class_Normal", ALL.class) +
     5 * (context.sc.SC_EXPIATIO ?? 0));
-  const account = accountDamage(status, target, { element: skillElement });
   const one = (matk: number): number => {
     let damage = magicCardfix(status, target, matk + constant, skillElement, ignoreElement, layers);
     if (status.weapon.type === "2hStaff" && status.build.skills.AG_TWOHANDSTAFF) {
@@ -409,7 +383,6 @@ export function magicDamage(game: Game, status: Status, target: Target, skill: S
     if (target.mres > 0) damage -= Math.trunc(target.mres / (target.mres + 400) * 0.8 * damage);
     const mdef = Math.max(0, target.mdef - target.mdef * ignoreMdef / 100);
     damage = Math.trunc(damage * (1000 + mdef) / (1000 + mdef * 10)) - target.mdef2;
-    damage = Math.trunc(damage * (100 + account) / 100);
     if (skillAtk) damage = Math.trunc(damage + damage * skillAtk / 100);
     if (!ignoreElement) damage = attr(game, damage, skillElement, target);
     return damage;

@@ -9,10 +9,9 @@
 //=
 //= The board: five paths of five nodes. Each point in a node adds its step ($@ParagonStep), up to $@ParagonMax points,
 //= and ParagonRank[<node>] holds the points spent. OnPCStatCalcEvent runs without an NPC, so it reads only those
-//= variables and the $@ tables. The % damage and reduction bonuses go to the account layer (doc/script_commands.txt)
-//= and power counts them like gear (F_Power reads the stats). By deploy/power/build.py a third class's best 50 points
-//= come to about one strong Tier 5 unique, and a fourth class's 88 to at most half again as much
-//= (deploy/test_paragon.py checks both).
+//= variables and the $@ tables. The bonuses add within their categories (bAtkRate, bMatkRate) and power counts them
+//= like gear (F_Power reads the stats). By deploy/power/build.py a third class's best 50 points come to about one
+//= strong Tier 5 unique, and a fourth class's 88 to at most half again as much (deploy/test_paragon.py checks both).
 //=
 //= Respec is free while $@ParagonFees is 0. With it at 1, respec is free five times on a character, then costs Marks:
 //= 50, and 25 more for each paid respec that week.
