@@ -1808,6 +1808,27 @@ test("character_ShouldShowEquipmentWithRefineCardsAndOptions_WhenTheCharacterIsT
   assert.match(body, /<dt>Time played<\/dt><dd>2d 5h 12m<\/dd>/);
 });
 
+test("buildCheck_ShouldCompareTheCharacterWithItsBandsBenchmarks_WhenTheCharacterIsTheAccounts", async () => {
+  const { get, signIn, store } = setup();
+  store.characters = [{ ...CHARACTER, accountId: 2000000 }];
+  store.inventories.set(150000, [{ ...STACK, itemId: 1610, equip: 0x2, refine: 5 }]);
+  const cookie = await signIn();
+  assert.match(await (await get("/characters/150000", cookie)).text(), /<a href="\/characters\/150000\/build">Build check<\/a>/);
+  const body = await (await get("/characters/150000/build", cookie)).text();
+  // A level 99 High Wizard is measured as a Wizard in Act 5.
+  assert.match(body, /<dt>Band<\/dt><dd>Act 5, levels 87 to 99<\/dd>/);
+  assert.match(body, /<h2>Entering Act 5: <a href="\/database\/monsters\/\d+">/);
+  assert.match(body, /<td>You<\/td>[\s\S]*?<td>Fresh benchmark<\/td>/);
+  assert.match(body, /<td>Invested benchmark<\/td>[\s\S]*?<td>Capped benchmark<\/td>/);
+  assert.match(body, /<th>Band cap<\/th>/);
+});
+
+test("buildCheck_ShouldNotFindTheCharacter_WhenItIsAnotherAccounts", async () => {
+  const { get, signIn, store } = setup();
+  store.characters = [{ ...CHARACTER, accountId: 2000001 }];
+  assert.equal((await get("/characters/150000/build", await signIn())).status, 404);
+});
+
 test("character_ShouldShowStatsWithJobBonusAndSkillsByTree_WhenTheCharacterIsTheAccounts", async () => {
   const { get, signIn, store } = setup();
   store.characters = [{ ...CHARACTER, accountId: 2000000 }];

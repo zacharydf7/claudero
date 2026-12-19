@@ -11,6 +11,9 @@ import {
 import { albumCardId, albumCards, albumCopies, albumRequest, cardRank, sparesTaken } from "./album.ts";
 import type { BonusData } from "./bonuses.ts";
 import { bonusesPage } from "./bonusesViews.ts";
+import { buildCheckPage } from "./buildViews.ts";
+import { buildCheck } from "./calc/check.ts";
+import { Game } from "./calc/game.ts";
 import { COMMUNITY_PLAYERS, communityPage } from "./communityViews.ts";
 import {
   craftChoices, haveIn, isCrafting, isTrade, materialIds, POOLS, pullCost, refineTry, salvageAll,
@@ -603,6 +606,20 @@ export function createApp(options: AppOptions): Hono<Env> {
   };
 
   app.get("/characters/:char", (c) => showCharacter(c));
+
+  // The build check: the character's power and bonuses against its band's window, benchmarks and caps.
+  app.get("/characters/:char/build", async (c) => {
+    const character = await pathCharacter(c);
+    if (!character) return notFound(c);
+    const { accountId } = me(c);
+    const [items, learned, numbers, account] = await Promise.all([
+      store.characterItems(accountId, character.charId, "inventory"), store.characterSkills(accountId, character.charId),
+      store.characterNumbers(accountId, character.charId, ["JobTrained"]), store.accountNumbers(accountId, ["#Mastery"])]);
+    const game = Game.load();
+    const check = buildCheck(game, { ...character, items, skills: learned, jobTrained: numbers.get("JobTrained") ?? 0,
+      mastery: account.get("#Mastery") ?? [] });
+    return page(c, `${character.name}'s build`, buildCheckPage(game, character, check));
+  });
 
   // Sends a stat, skill or reset change for the character, unless it already has MAX_PENDING waiting.
   const sendTraining = async (c: Context<Env>, character: AccountCharacter, kind: WebRequest["kind"], arg: string) => {

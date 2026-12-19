@@ -1,0 +1,68 @@
+import { html } from "hono/html";
+import { WINDOW, type Power } from "./calc/benchmark.ts";
+import type { BuildCheck, CheckRow } from "./calc/check.ts";
+import type { Game } from "./calc/game.ts";
+import { facts } from "./databaseViews.ts";
+import { jobName } from "./jobs.ts";
+import type { AccountCharacter } from "./store.ts";
+import { classIcon, count } from "./views.ts";
+
+/** Whether a power is inside a window: actions to kill in its range and each hit at most its share of Max HP. */
+function inside(window: { minActions: number; maxActions: number; maxHit: number }, power: Power) {
+  return power.actions >= window.minActions && power.actions <= window.maxActions && power.hitTaken <= window.maxHit;
+}
+
+/** One monster's table: each build's best action against it, and whether it's inside the window. */
+function powerCard(game: Game, heading: string, rows: CheckRow[], window: typeof WINDOW.fresh, about: string) {
+  const monster = rows[0].monster;
+  const action = (power: Power) => power.skill ? game.skill(power.skill).description : "Plain attacks";
+  return html`<div class="card">
+    <h2>${heading}: <a href="/database/monsters/${monster.id}">${monster.name}</a></h2>
+    <p>${about} should kill it in ${window.minActions === window.maxActions ? window.maxActions
+      : `${window.minActions} to ${window.maxActions}`} actions and lose at most ${window.maxHit}% of Max HP to each of
+      its hits.</p>
+    <table class="data"><thead><tr><th>Build</th><th>Best action</th><th>Damage</th><th>Actions to kill</th>
+      <th>Damage a second</th><th>Hit taken</th><th>Effective HP</th><th>On target</th></tr></thead><tbody>
+      ${rows.map(({ label, power }) => html`<tr><td>${label}</td><td>${action(power)}</td>
+        <td>${count(Math.round(power.damage))}</td><td>${power.actions}</td><td>${count(Math.round(power.dps))}</td>
+        <td>${power.hitTaken.toFixed(1)}% of Max HP</td><td>${count(Math.round(power.ehp))}</td>
+        <td>${inside(window, power) ? "Yes" : "No"}</td></tr>`)}
+    </tbody></table>
+  </div>`;
+}
+
+/** The build check page: the character against its band's window, its class's benchmarks and the band's caps. */
+export function buildCheckPage(game: Game, character: AccountCharacter, check: BuildCheck) {
+  const { band } = check;
+  const benchmarked = check.benchmarkJob ? jobName(game.jobIds[check.benchmarkJob.toUpperCase()]) : undefined;
+  return html`<div class="card">
+    <p class="muted"><a href="/characters/${character.charId}">${character.name}</a></p>
+    <h1>${classIcon(character.classId)}Build check</h1>
+    ${facts([["Class", jobName(character.classId)], ["Base level", character.baseLevel],
+      ["Band", `${band.name}, levels ${band.minLevel} to ${band.maxLevel}`], ["Benchmarks", benchmarked]])}
+    <p>How hard ${character.name} hits and how much damage it takes in its band, worked out from its saved stats,
+      skills and gear with the game's damage formula. Its best action is the skill or plain attack that deals the most
+      damage a second. The benchmarks are the plain builds the game is balanced around: fresh is just entering the band
+      in the previous band's gear, invested is finishing the band in gear from it, and capped has every bonus at the
+      band's cap.</p>
+    <p class="muted">Class mastery counts, but other account bonuses, such as Ascendancy and the Guild Hall, aren't
+      counted yet, for you or for the benchmarks. Everything here is as the game last saved it.</p>
+    ${benchmarked ? "" : html`<p class="muted">No band has benchmarks for ${jobName(character.classId)}, so this shows
+      only your own numbers.</p>`}
+  </div>
+  ${powerCard(game, `Entering ${band.name}`, check.entry, WINDOW.fresh, "A character entering the band")}
+  ${powerCard(game, `Finishing ${band.name}`, check.reference, WINDOW.invested,
+    "A character finishing the band in gear from this band")}
+  <div class="card">
+    <h2>Bonuses by kind</h2>
+    <p>Each kind of bonus multiplies separately, so spreading bonuses across kinds beats stacking one. The table
+      shows your bonuses against the monster at the end of the band, next to the invested benchmark's and the most the
+      band is meant to allow. The boss rows show your bonuses against bosses instead. The game doesn't enforce the caps
+      yet.</p>
+    <table class="data"><thead><tr><th>Bonus</th><th>Yours</th><th>Invested benchmark</th><th>Band cap</th></tr>
+      </thead><tbody>
+      ${check.layers.map(({ layer, you, invested, cap }) => html`<tr><td>${layer.label}</td><td>${you}%</td>
+        <td>${invested === undefined ? "" : `${invested}%`}</td><td>${cap}%</td></tr>`)}
+    </tbody></table>
+  </div>`;
+}

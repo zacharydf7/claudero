@@ -502,6 +502,8 @@ export function characterPage(character: AccountCharacter, inventory: ItemStack[
       ["Time played", character.playMinutes ? playLength(character.playMinutes) : undefined],
       ["Max HP", count(character.maxHp)], ["Max SP", count(character.maxSp)]])}
     ${expMeters(skills, character)}
+    <p><a href="/characters/${character.charId}/build">Build check</a>: how hard this character hits and how much
+      damage it takes, compared with its band's benchmarks.</p>
     <p class="muted">${character.playMinutes ? "Time played counts active time since launch on Dec 9, 2026, estimated "
       + "through Dec 13. " : ""}Everything here is as the game last saved it.</p>
   </div>
