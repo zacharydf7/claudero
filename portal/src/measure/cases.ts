@@ -22,6 +22,8 @@ export type BenchCase = {
   spheres?: number;
   /** Whether the character casts every self-buff it has learned (buffs.ts) before the first action. */
   buffed?: boolean;
+  /** Measures the hits the monster lands on the character instead, each waited for up to `wait`. */
+  incoming?: boolean;
 };
 
 const DUMMY_10 = 2408;
@@ -122,6 +124,39 @@ const sura: Build = {
   equipment: [{ slot: "EQI_HAND_R", item: 1811, refine: 7 }],
 };
 
+/** #Mastery with rank 3 in each of these lines (MASTERY_LINES in status.ts). */
+const rank3 = (...lines: number[]) => Array.from({ length: 18 }, (_, i) => lines.includes(i) ? 3 : 0);
+
+/** A level 100 High Orc without skills: Demi-Human, Large and Normal class, and it attacks in melee. */
+const HIGH_ORC = 3439;
+
+/**
+ * One case for each layer db/layer_caps.yml caps, with far more of it than any cap lets count: a Knight's attacks for
+ * the physical layers, a critical hit for critical damage, Bowling Bash for skill damage, Fire Bolt for the magic ones
+ * and a monster's melee hits for the reductions. Ranged and magic reduction have no case, and are cut the way melee
+ * reduction is (status_cap_layers). Nor do bonuses split over two weapons, as the calculator doesn't model dual wielding.
+ */
+const CAPPED: BenchCase[] = [
+  ...Object.entries({ race: "bonus2 bAddRace,RC_Formless,500;", size: "bonus2 bAddSize,Size_Medium,500;",
+    element: "bonus2 bAddEle,Ele_Neutral,500;", boss: "bonus2 bAddClass,Class_Boss,500;", atkrate: "bonus bAtkRate,500;",
+    range: "bonus bShortAtkRate,500;", critdamage: "bonus bCritical,100; bonus bCritAtkRate,500;",
+  }).map(([layer, bonus]) => ({ name: `capped-${layer}`, build: knight, monster: DUMMY_10, bonus, actions: 25,
+    wait: 1200 })),
+  { name: "capped-ranged", build: hunter, monster: DUMMY_10, bonus: "bonus bLongAtkRate,500;", actions: 25, wait: 1200 },
+  { name: "capped-skill", build: knight, monster: DUMMY_10, skill: "KN_BOWLINGBASH", level: 10,
+    bonus: 'bonus2 bSkillAtk,"KN_BOWLINGBASH",900;', actions: 20, wait: 2000 },
+  ...Object.entries({ race: "bonus2 bMagicAddRace,RC_Formless,500;", size: "bonus2 bMagicAddSize,Size_Medium,500;",
+    element: "bonus2 bMagicAddEle,Ele_Neutral,500;", boss: "bonus2 bMagicAddClass,Class_Boss,500;",
+    skillelement: "bonus2 bMagicAtkEle,Ele_Fire,500;", matkrate: "bonus bMatkRate,500;",
+  }).map(([layer, bonus]) => ({ name: `capped-magic-${layer}`, build: wizard, monster: DUMMY_10, skill: "MG_FIREBOLT",
+    level: 10, bonus, actions: 20, wait: 5000 })),
+  ...Object.entries({ race: "bonus2 bSubRace,RC_DemiHuman,500;", size: "bonus2 bSubSize,Size_Large,500;",
+    element: "bonus2 bSubEle,Ele_Neutral,500;", class: "bonus2 bSubClass,Class_Normal,500;",
+    melee: "bonus bNearAtkDef,500;",
+  }).map(([layer, bonus]) => ({ name: `capped-sub-${layer}`, build: knight, monster: HIGH_ORC, bonus, actions: 25,
+    wait: 5000, incoming: true })),
+];
+
 export const CASES: BenchCase[] = [
   { name: "knight-attack", build: knight, monster: DUMMY_10, actions: 25, wait: 1200 },
   { name: "knight-def", build: knight, monster: DUMMY_100, actions: 25, wait: 1200 },
@@ -164,4 +199,17 @@ export const CASES: BenchCase[] = [
     buffed: true },
   { name: "warlock-buffed", build: { ...warlock, skills: { ...warlock.skills, WL_RECOGNIZEDSPELL: 5 } },
     monster: DUMMY_100, skill: "WL_SOULEXPANSION", level: 5, actions: 25, wait: 3500, buffed: true },
+  ...CAPPED,
+  // The account layer: 18% from the Blacksmith and Star Gladiator lines, then 33% with the Gunslinger line's critical
+  // damage, of which 20% counts.
+  { name: "account-mastery", build: { ...knight, mastery: rank3(8, 12) }, monster: DUMMY_10, actions: 25, wait: 1200 },
+  { name: "account-capped", build: { ...knight, mastery: rank3(8, 12, 14) }, monster: DUMMY_10,
+    bonus: "bonus bCritical,100;", actions: 25, wait: 1200 },
+  { name: "account-magic", build: { ...wizard, mastery: rank3(2) }, monster: DUMMY_10, skill: "MG_FIREBOLT", level: 10,
+    actions: 20, wait: 5000 },
+  // A monster's hits, plain and with 30% account reduction. The cap counts 14% of it: Full training and the Knight's
+  // own mastery already use 6% of the 20% on Max HP.
+  { name: "incoming", build: knight, monster: HIGH_ORC, actions: 25, wait: 5000, incoming: true },
+  { name: "account-reduction", build: { ...knight, account: { melee: 0, ranged: 0, crit: 0, magic: 0, reduction: 30,
+    subMelee: 0, subRanged: 0, hp: 6 } }, monster: HIGH_ORC, actions: 25, wait: 5000, incoming: true },
 ];

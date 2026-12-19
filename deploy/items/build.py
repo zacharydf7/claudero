@@ -284,6 +284,7 @@ def artisan(tables):
     seal = int(re.search(r'\.Seal = (\d+);', refiner)[1])
     tables.uses[seal].append(row('Refiner', EVERY_CAMP, name='keeping a failed refine from breaking the item',
                                  amount=1))
+    tables.trade('Refiner', EVERY_CAMP, [[dust, int(re.search(r'\.SealDust = (\d+);', refiner)[1])]], seal)
 
     broker = npcs['Shard Broker#camp']
     for shard, marks in zip(array(broker, 'Shards'), array(broker, 'Marks')):
@@ -456,14 +457,16 @@ def loot(tables):
     for item, low, high, odds in zip(array(body, 'Supplies'), array(body, 'SupplyMinLevel'),
                                      array(body, 'SupplyMaxLevel'), array(body, 'SupplyChance')):
         tables.sources[item].append(row('Monsters', 'Any map', note=f'{chance(odds)} from {levels(low, high)}'))
-    for item, low, odds in zip(array(body, 'RefineStones'), array(body, 'RefineStoneLevel'),
-                               array(body, 'RefineStoneChance')):
-        tables.sources[item].append(row('Monsters', 'Any map', note=f'{chance(odds)} from {levels(low, 999)}'))
     def scalar(name):
         return int(re.search(r'\.%s = (\d+);' % name, body)[1])
 
-    tables.sources[scalar('SealItem')].append(row('Monsters', 'Any map', note=f'{chance(scalar("SealChance"))} from '
-                                                  'any monster, far more from bosses'))
+    rates = array(body, 'MaterialRate')
+    for item, odds in [*zip(array(body, 'RefineStones'), array(body, 'RefineStoneChance')),
+                       (scalar('SealItem'), scalar('SealChance'))]:
+        more = '; far more from elites and bosses' if item == scalar('SealItem') else ''
+        tables.sources[item].append(row('Monsters', 'Any map', note=f'{chance(odds * min(rates) // 100)} to '
+                                        f'{chance(odds * max(rates) // 100)} from any monster, depending on its '
+                                        f'level{more}'))
     shown = [name for *_, name in waystones.CATALYSTS]
     for name, item in zip(shown, sum(catalysts(), [])):
         tables.sources[item].append(row('Monsters', 'Any map', note=f'{chance(scalar("CatalystChance"))} from any '

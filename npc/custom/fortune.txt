@@ -1,20 +1,20 @@
 //===== rAthena Script =======================================
 //= Fortune
 //===== Description: =========================================
-//= Fortune charges (ENDGAME.md, section 9). The account gains four a day and banks up to 28. Each share of a Waystone
+//= Fortune charges (ENDGAME.md, section 9). The account gains six a day and banks up to 42. Each share of a Waystone
 //= chest (DeepChest, instances.txt) uses a charge while one is left, unless the account saves its charges at the Star
 //= Atlas. A charged share draws twice as much and adds a targeted cache: the player picks a weapon, armor, an
 //= accessory, a charm, a card of the run's monsters or shards, and what's inside is still random.
 //============================================================
 
-// callfunc("F_Fortune"): the account's charges, after adding four for each day (UTC) since they were last counted, up
-// to 28. An account starts with four.
+// callfunc("F_Fortune"): the account's charges, after adding six for each day (UTC) since they were last counted, up
+// to 42. An account starts with six.
 function	script	F_Fortune	{
 	.@today = gettimetick(2) / 86400;
 	if (!#FortuneDay)
-		#Fortune = 4;
+		#Fortune = 6;
 	else if (#FortuneDay < .@today)
-		#Fortune = min(28, #Fortune + 4 * (.@today - #FortuneDay));
+		#Fortune = min(42, #Fortune + 6 * (.@today - #FortuneDay));
 	#FortuneDay = .@today;
 	return #Fortune;
 }

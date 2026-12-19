@@ -1,18 +1,23 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { critChance, expectedDamage, magicDamage, targetOf, weaponDamage } from "../src/calc/battle.ts";
 import {
-  ATTACKS, attackSkills, BANDS, bandCaps, type Benchmark, canWear, capBuild, capFor, castCycle, fieldMix, power,
+  ATTACKS, attackSkills, BANDS, bandCaps, type Benchmark, canWear, capBuild, capFor, capsFor, castCycle, fieldMix,
+  monsterHit, power, readJson, UNCAPPED,
 } from "../src/calc/benchmark.ts";
 import { selfBuffs, withSelfBuffs } from "../src/calc/buffs.ts";
+import { capsYaml } from "../src/calc/capsFile.ts";
 import { buildCheck, characterBand } from "../src/calc/check.ts";
 import { slotOf } from "../src/calc/character.ts";
 import { Game } from "../src/calc/game.ts";
 import { SKILLS } from "../src/calc/skills.ts";
 import { LAYERS, layerValues } from "../src/calc/layers.ts";
 import { runScript, type BonusCall, type ScriptContext } from "../src/calc/script.ts";
-import { geometricTimes, refineNeed } from "../src/calc/pace.ts";
-import { Bonuses, type Build, computeStatus, ownMastery, type Status, trainedClass } from "../src/calc/status.ts";
+import { geometricTimes, materialRows, refineNeed } from "../src/calc/pace.ts";
+import {
+  Bonuses, type Build, computeStatus, ownMastery, savedAccountLayer, type Status, trainedClass,
+} from "../src/calc/status.ts";
 
 const game = Game.load();
 const DUMMY_10 = targetOf(game.monster(2408));
@@ -174,13 +179,89 @@ test("layerValues_ShouldReadTheBossLayerAgainstBosses_WhenTheTargetIsANormalMons
   assert.equal(layerValues(status, { race: "Formless", size: "Medium", element: "Neutral" }).boss, 25);
 });
 
-test("bandCaps_ShouldKeepTheInterimAndFixedCaps_WhenNoInvestedBuildHasTheLayer", () => {
-  const invested = { kind: "invested", power: { layers: { race: 50 } } } as unknown as Benchmark;
+test("bandCaps_ShouldKeepTheFloorsAndFixedCaps_WhenNoInvestedBuildNeedsMore", () => {
+  const invested = { kind: "invested", power: { layers: { race: 50, size: 10, melee: 60 } } } as unknown as Benchmark;
   const caps = bandCaps([invested]);
-  assert.equal(caps.race, 75);
-  assert.equal(caps.boss, 30);
-  assert.equal(caps.melee, 40);
-  assert.equal(caps.atkRate, 0);
+  assert.deepEqual([caps.race, caps.size, caps.boss, caps.skill, caps.melee], [75, 40, 30, 100, 40]);
+  assert.equal(caps.patk, undefined);
+});
+
+test("bandCaps_ShouldNeverFall_WhenThePreviousBandsCapIsHigher", () => {
+  const invested = { kind: "invested", power: { layers: { race: 50, size: 80 } } } as unknown as Benchmark;
+  const caps = bandCaps([invested], { race: 100, size: 60 });
+  assert.deepEqual([caps.race, caps.size], [100, 120]);
+});
+
+test("capsFor_ShouldUseTheHighestBandReached_WhenTheLevelIsBetweenBands", () => {
+  const of = (key: string) => readJson("./caps.json").bands.find((b: { band: string }) => b.band === key).caps;
+  assert.deepEqual(capsFor(1), of("act1"));
+  assert.deepEqual(capsFor(BANDS[1].minLevel - 1), of("act1"));
+  assert.deepEqual(capsFor(BANDS[1].minLevel), of("act2"));
+  assert.deepEqual(capsFor(200), of("tidefall"));
+});
+
+test("capsYaml_ShouldMatchTheGamesFile_WhenGivenTheSavedCaps", () => {
+  const file = readFileSync(new URL("../../db/layer_caps.yml", import.meta.url), "utf8").replaceAll("\r\n", "\n");
+  assert.equal(capsYaml(readJson("./caps.json").bands), file);
+});
+
+test("layerValues_ShouldStopAtTheCap_WhenTheBuildHasMore", () => {
+  const extra = [bonus("bAddRace", "RC_All", 50), bonus("bAddRace", "RC_Demon", 50), bonus("bSkillAtk", "NV_BASIC", 150)];
+  const status = computeStatus(game, { ...novice(extra), caps: { race: 60, skill: 100 } });
+  assert.deepEqual([layerValues(status).race, layerValues(status).skill], [60, 100]);
+  assert.equal(layerValues(status, { race: "Fish", size: "Medium", element: "Neutral" }).race, 50);
+});
+
+test("weaponDamage_ShouldAddAccountBonusesTogetherUpToTheCap_WhenGivenMasteryInSeveralLines", () => {
+  const damage = (mastery: number[]) =>
+    weaponDamage(game, computeStatus(game, { ...novice(), mastery }), DUMMY_10).damage;
+  const lines = (blacksmith: number, starGladiator: number) => {
+    const ranks: number[] = Array(18).fill(0);
+    ranks[8] = blacksmith;
+    ranks[12] = starGladiator;
+    return ranks;
+  };
+  // 3% a rank each, against a Boss-class dummy: 9 + 9 makes 18%, where two layers would make 18.8%.
+  assert.equal(damage(lines(3, 3)), Math.trunc(129 * 1.18));
+  const known = computeStatus(game, { ...novice(), account: savedAccountLayer([1, 8, 12, 15, 4, 0, 0, 0, 0, 0]) });
+  assert.equal(weaponDamage(game, known, DUMMY_10).damage, Math.trunc(129 * 1.08));
+  // A critical hit's 8 + 15 stops at the 20% cap.
+  const critical = (status: Status) => weaponDamage(game, status, DUMMY_10, undefined, 1, true).damage;
+  assert.equal(critical(known), Math.trunc(critical(computeStatus(game, novice())) * 1.2));
+});
+
+test("withArrows_ShouldCountGearAndArrowsTogetherToTheCap_WhenBothRaiseOneRace", () => {
+  // Holy Arrow gives 5% against Demons, and the race cap at level 40 is 60%.
+  const { bonuses } = computeStatus(game, { ...novice([bonus("bAddRace", "RC_Demon", 58)]), caps: capsFor(40),
+    equipment: [{ slot: "EQI_HAND_R", item: 1704 }, { slot: "EQI_AMMO", item: 1772 }] });
+  assert.equal(bonuses.with("bAddRace", "RC_Demon", "RC_All"), 58);
+  assert.equal(bonuses.withArrows("bAddRace", "RC_Demon", "RC_All"), 60);
+});
+
+test("monsterHit_ShouldStopAtEachReductionCap_WhenGivenMoreThanTheCap", () => {
+  // High Orc 3439 is Demi-Human, Large and Normal class, and attacks in melee.
+  const taken = (build: Build) => monsterHit(game.monster(3439), computeStatus(game, build)).taken;
+  const caps = capsFor(40);
+  const plain = taken(novice());
+  for (const [layer, call] of Object.entries({ subRace: bonus("bSubRace", "RC_DemiHuman", 90),
+    subSize: bonus("bSubSize", "Size_Large", 90), subElement: bonus("bSubEle", "Ele_Neutral", 90),
+    subBoss: bonus("bSubClass", "Class_Normal", 90), melee: bonus("bNearAtkDef", 90) })) {
+    assert.ok(Math.abs(taken({ ...novice([call]), caps }) / plain - (100 - caps[layer]) / 100) < 1e-9, layer);
+  }
+  // Archer Skeleton attacks from 9 cells away.
+  const shot = (build: Build) => monsterHit(game.monster(1016), computeStatus(game, build)).taken;
+  const capped = shot({ ...novice([bonus("bLongAtkDef", 90)]), caps });
+  assert.ok(Math.abs(capped / shot(novice()) - (100 - caps.ranged) / 100) < 1e-9);
+});
+
+test("monsterHit_ShouldCountReductionsToWhatMaxHpLeavesOfTheCap_WhenGivenAnAccountLayer", () => {
+  const taken = (saved: number[]) => monsterHit(game.monster(3439),
+    computeStatus(game, { ...novice(), account: savedAccountLayer(saved) })).taken;
+  const plain = taken([1]);
+  // 5% from every attack and 4% from melee ones make 9% more survival; the 9% ranged reduction doesn't apply.
+  assert.ok(Math.abs(plain / taken([1, 0, 0, 0, 0, 5, 4, 9, 0, 0]) - 1.09) < 1e-9);
+  // Max HP's 12% leaves 8% of the cap.
+  assert.ok(Math.abs(plain / taken([1, 0, 0, 0, 0, 30, 0, 0, 0, 12]) - 1.08) < 1e-9);
 });
 
 test("magicDamage_ShouldRaiseFirePillarsFlatDamageByCards_WhenGivenAMagicRaceBonus", () => {
@@ -216,11 +297,11 @@ test("fieldMix_ShouldThrow_WhenGivenAMonsterNoMapSpawns", () => {
 test("capBuild_ShouldReachEachCapAgainstEveryTarget_WhenTheBuildHasBonusesAgainstOne", () => {
   const build = novice([bonus("bAddEle", "Ele_Fire", 30), bonus("bMagicAddRace", "RC_Angel", 20),
     bonus("bMagicAtkEle", "Ele_Fire", 10), bonus("bSkillAtk", "AC_DOUBLE", 25)]);
-  const caps = Object.fromEntries(LAYERS.map(({ key }) => [key, 40]));
+  const caps = Object.fromEntries(LAYERS.filter(({ key }) => !UNCAPPED.has(key)).map(({ key }) => [key, 40]));
   const status = computeStatus(game, capBuild(game, build, "NV_BASIC", caps));
   for (const target of [{ race: "Angel", size: "Small", element: "Fire" },
     { race: "Demon", size: "Large", element: "Earth" }]) {
-    assert.deepEqual(layerValues(status, target), caps);
+    assert.deepEqual(layerValues(status, target), { ...caps, patk: 0, smatk: 0 });
     assert.equal(status.bonuses.get("bSkillAtk", "NV_BASIC"), 40);
   }
 });
@@ -353,15 +434,15 @@ test("computeStatus_ShouldAddTheFirstClassJobBonusAndFlavor_WhenTheCharacterIsFu
   const trained = computeStatus(game, { ...knight, trained: 1 });
   assert.equal(trainedClass(game, 7), 1);
   assert.ok(trained.stats.str > plain.stats.str);
-  assert.equal(trained.bonuses.get("bMaxHPrate"), plain.bonuses.get("bMaxHPrate") + 3);
+  assert.equal(trained.account.get("bMaxHPrate"), plain.account.get("bMaxHPrate") + 3);
 });
 
 test("computeStatus_ShouldAddTheLinesBonusForEachRank_WhenTheAccountHasMastery", () => {
   const wizard: Build = { ...novice(), job: 9 };
-  const plain = computeStatus(game, wizard).bonuses.get("bMatkRate");
-  assert.equal(computeStatus(game, { ...wizard, mastery: [0, 0, 2] }).bonuses.get("bMatkRate"), plain + 6);
+  const plain = computeStatus(game, wizard).account.get("bMatkRate");
+  assert.equal(computeStatus(game, { ...wizard, mastery: [0, 0, 2] }).account.get("bMatkRate"), plain + 6);
   // Ranks past 3 add perks, not more of the bonus.
-  assert.equal(computeStatus(game, { ...wizard, mastery: [0, 0, 4] }).bonuses.get("bMatkRate"), plain + 9);
+  assert.equal(computeStatus(game, { ...wizard, mastery: [0, 0, 4] }).account.get("bMatkRate"), plain + 9);
   // The Blacksmith line's rank 4 ignores weapon size.
   assert.equal(computeStatus(game, { ...wizard, mastery: [0, 0, 0, 0, 0, 0, 0, 0, 4] }).bonuses.get("bNoSizeFix"), 1);
 });
@@ -404,6 +485,13 @@ test("geometricTimes_ShouldGiveMedianAndUnluckyTries_WhenGivenAChance", () => {
   // At 10% a try, half of players succeed by try 7 and nine in ten by try 22.
   assert.deepEqual(geometricTimes(0.1, 1), { median: 7, p90: 22 });
   assert.deepEqual(geometricTimes(0, 1), { median: Infinity, p90: Infinity });
+});
+
+test("materialRows_ShouldKeepEachSupplyWithinTheRule_WhenGivenTheSavedBenchmarks", () => {
+  const rows = materialRows(game, readJson("./benchmarks.json"));
+  const ruled = rows.filter((row) => row.needPerHour > 0);
+  assert.equal(ruled.length, BANDS.length * 6);
+  for (const row of ruled) assert.ok(row.ratio >= 1 && row.ratio <= 1.5, `${row.band} ${row.name}: ${row.ratio}`);
 });
 
 test("refineNeed_ShouldCountStonesByTierAndSealsPastSafe_WhenGoingFromPlus0ToTheTop", () => {

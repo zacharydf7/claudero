@@ -706,6 +706,17 @@ public:
 	} bonus;
 	// zeroed vars end here.
 
+	/// Custom: the account layer's damage, Max HP and reduction bonuses in %, taken out of the bonuses above by
+	/// status_calc_account_layer. The ones that apply to a hit add up, to the band's cap, into one multiplier (#198).
+	struct s_account_layer {
+		int32 race[RC_MAX], ele[ELE_MAX], size[SZ_MAX], class_[CLASS_MAX];
+		int32 magic_race[RC_MAX], magic_ele[ELE_MAX], magic_size[SZ_MAX], magic_class[CLASS_MAX], magic_atk_ele[ELE_MAX];
+		int32 sub_race[RC_MAX], sub_ele[ELE_MAX], sub_size[SZ_MAX], sub_class[CLASS_MAX];
+		int32 atk, melee, ranged, crit, matk, sub_melee, sub_ranged, sub_magic;
+		int32 hp; ///< Max HP %, already in hprate
+		int32 damage_cap, toughness_cap;
+	} account_layer;
+
 	int32 castrate,hprate,sprate,aprate,dsprate;
 	int32 hprecov_rate,sprecov_rate;
 	int32 matk_rate;

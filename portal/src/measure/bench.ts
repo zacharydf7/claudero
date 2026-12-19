@@ -9,6 +9,7 @@
 
 import type { Connection, RowDataPacket } from "mysql2/promise";
 import { expectedDamage, targetOf } from "../calc/battle.ts";
+import { capsFor, monsterHit } from "../calc/benchmark.ts";
 import { selfBuffs, withSelfBuffs } from "../calc/buffs.ts";
 import { Game } from "../calc/game.ts";
 import { runScript } from "../calc/script.ts";
@@ -36,7 +37,7 @@ const SPOT = { map: "prontera", x: 156, y: 191 };
  */
 function caseBuild(game: Game, bench: BenchCase): Build {
   let build: Build = { ...bench.build, skills: withPrerequisites(game, bench.build),
-    mastery: ownMastery(game, bench.build) };
+    mastery: bench.build.mastery ?? ownMastery(game, bench.build), caps: capsFor(bench.build.baseLevel) };
   if (bench.buffed) build = withSelfBuffs(game, build);
   if (bench.spheres) build.spheres = bench.spheres;
   if (!bench.bonus) return build;
@@ -49,6 +50,7 @@ function caseBuild(game: Game, bench: BenchCase): Build {
 
 export function expected(game: Game, bench: BenchCase): number {
   const status = computeStatus(game, caseBuild(game, bench));
+  if (bench.incoming) return monsterHit(game.monster(bench.monster), status).taken;
   const target = targetOf(game.monster(bench.monster));
   const skill = bench.skill ? skillModel(bench.skill) : undefined;
   return expectedDamage(game, status, target, skill, bench.level ?? 1);
@@ -59,6 +61,11 @@ export async function createCharacter(db: Connection, game: Game, id: number, bu
   name = `Bench${id - FIRST_ID}`): Promise<void> {
   for (const table of ["inventory", "skill", "bonus_script", "sc_data", "char_reg_num"]) {
     await db.query(`DELETE FROM \`${table}\` WHERE char_id = ?`, [id]);
+  }
+  await db.query("DELETE FROM acc_reg_num WHERE account_id = ?", [id]);
+  for (const [index, rank] of (build.mastery ?? []).entries()) {
+    if (rank) await db.query("INSERT INTO acc_reg_num (account_id, `key`, `index`, value) VALUES (?, '#Mastery', ?, ?)",
+      [id, index, rank]);
   }
   await db.query("DELETE FROM `char` WHERE char_id = ?", [id]);
   await db.query("DELETE FROM login WHERE account_id = ?", [id]);
@@ -76,6 +83,8 @@ export async function createCharacter(db: Connection, game: Game, id: number, bu
   const trained = build.trained ? trainedClass(game, build.job) : 0;
   const registers = trained ? { jobchange_level: 50, JobTrained: build.trained!, JobTrainedCls: trained }
     : { jobchange_level: 40 };
+  // The test server's script gives this reduction as an account bonus (deploy/testserver/npc/measure.txt).
+  if (build.account) Object.assign(registers, { BenchReduction: build.account.reduction });
   for (const [key, value] of Object.entries(registers)) {
     await db.query("INSERT INTO char_reg_num (char_id, `key`, `index`, value) VALUES (?, ?, 0, ?)", [id, key, value]);
   }
@@ -123,7 +132,7 @@ async function measure(db: Connection, game: Game, id: number, bench: BenchCase)
     account_id: id, char_id: id, mob_id: bench.monster, skill_id: skill?.id ?? 0, skill_lv: bench.level ?? 0,
     ground: skill?.target === "Ground" ? 1 : 0, actions: bench.actions, wait_ms: bench.wait, rest_ms: bench.rest ?? 0,
     spheres: build.spheres ?? 0, buffs: buffs.map((buff) => `${game.skill(buff.skill).id},${buff.level}`).join(";"),
-    bonus: bench.bonus ?? "",
+    bonus: bench.bonus ?? "", incoming: bench.incoming ? 1 : 0,
   }));
   const [results] = await db.query<RowDataPacket[]>("SELECT damage FROM bench_result WHERE case_id = ? ORDER BY n",
     [caseId]);

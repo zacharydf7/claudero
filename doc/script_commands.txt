@@ -1023,6 +1023,13 @@ OnPCStatCalcEvent:
 This special label runs each time a player's stats are calculated, after their equipment's scripts, so bonus
 commands in it add to the player's stats the way an item's script does. It runs at once with the player attached
 and no NPC, so it must not pause (mes, sleep and the like) or use NPC variables. Use recalculatestat to run it again.
+The % damage, Max HP and damage reduction it gives go to the account layer: the ones that apply to a hit add up, to
+the cap db/layer_caps.yml sets for the band, and multiply the damage once.
+
+OnPCRunCalcEvent:
+
+This special label runs like OnPCStatCalcEvent, for bonuses that last only as long as a run (the Labyrinth's Favors).
+They stay out of the account layer, and the caps on gear's bonuses don't count them.
 
 OnPCJobChangeEvent:
 
@@ -3149,12 +3156,13 @@ bonus_script), in these character variables. Custom, for Power.
 	@perm_cri     - Critical, in tenths
 	@perm_adelay  - milliseconds between attacks
 	@perm_damage    - physical damage % added against any monster, by the two-argument bonuses for every race,
-	                  element, size or class
+	                  element, size or class, bAtkRate and the account layer
 	@perm_magic     - magic damage % added the same way
 	@perm_reduction - % less damage taken from any monster's attack, by the same kind of bonuses
-	@perm_melee     - % less damage taken from melee attacks (bNearAtkDef, at most MAX_ATTACK_DEF_RATE)
-	@perm_ranged    - % less damage taken from ranged attacks (bLongAtkDef, at most MAX_ATTACK_DEF_RATE)
-	@perm_spell     - % less damage taken from magic attacks (bMagicAtkDef)
+	@perm_melee     - % less damage taken from melee attacks (bNearAtkDef: gear's share, at most the band's cap in
+	                  db/layer_caps.yml, and the account layer's)
+	@perm_ranged    - % less damage taken from ranged attacks (bLongAtkDef, likewise)
+	@perm_spell     - % less damage taken from magic attacks (bMagicAtkDef, likewise)
 	@perm_cast      - % less variable cast time (bVariableCastrate)
 	@perm_delay     - % less delay after skills (bDelayrate)
 	@perm_mdef      - MDEF

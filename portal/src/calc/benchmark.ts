@@ -5,12 +5,12 @@
 import { atLevel, type Game, type ItemData, type MonsterData } from "./game.ts";
 import { expectedDamage, type SkillModel, targetOf, type Target } from "./battle.ts";
 import { withSelfBuffs } from "./buffs.ts";
-import { LAYERS, layerValues, type LayerTarget, TARGET_VALUES } from "./layers.ts";
+import { LAYERS, layerValues, type LayerTarget } from "./layers.ts";
 import { SKILLS } from "./skills.ts";
 import { type BonusCall } from "./script.ts";
 import {
-  type Build, computeStatus, type Equipped, ownMastery, RANGED_WEAPONS, type Slot, type Stat, STATS, type Status,
-  trainedClass,
+  ACCOUNT_CAP, type Build, computeStatus, type Equipped, ownMastery, RANGED_WEAPONS, type Slot,
+  type Stat, STATS, type Status, trainedClass,
 } from "./status.ts";
 import { readFileSync } from "node:fs";
 import { loadCrafting } from "../crafting.ts";
@@ -49,18 +49,24 @@ const crafting = loadCrafting();
 
 /**
  * Assumptions the benchmark builds rest on, each a decision under PROGRESSION.md's rules (the release note lists
- * them): affixes per gear piece at the median of their tier's range, the account layer's combat share as a % of DPS
- * and EHP, and the refine level of every piece.
+ * them): affixes per gear piece at the median of their tier's range, the account layer's share as a % of DPS and EHP,
+ * and the refine level of every piece.
  */
-export const ASSUMPTIONS = { affixesPerPiece: 2, accountLayer: { fresh: 10, invested: 10, capped: 20 }, refine: 10 };
+export const ASSUMPTIONS = { affixesPerPiece: 2, accountLayer: { fresh: 10, invested: 10, capped: ACCOUNT_CAP },
+  refine: 10 };
 
-/** The test server's caps before phase 1 (PROGRESSION.md), kept for a layer no invested build has. */
-const INTERIM_CAPS: Record<string, number> = { race: 60, magicRace: 60, size: 40, magicSize: 40, element: 40,
-  magicElement: 40, boss: 30, magicBoss: 30, skill: 100 };
-/** The most melee or ranged reduction counts for (MAX_ATTACK_DEF_RATE, status.hpp). */
+/**
+ * No band's cap is lower than these: the interim caps the plan started from, and 40 for the other layers. The
+ * benchmarks fight a map's ordinary monsters, so they hardly use some layers (Boss damage, race reduction), and their
+ * caps alone would cancel ordinary cards.
+ */
+const CAP_FLOORS: Record<string, number> = { race: 60, magicRace: 60, boss: 30, magicBoss: 30, skill: 100 };
+const CAP_FLOOR = 40;
+/** The most melee or ranged reduction counts for, whatever the benchmarks have (#185). */
 const MAX_ATTACK_DEF_RATE = 40;
-/** Caps that stay put whatever the benchmarks have: melee and ranged reduction (#185). */
 const FIXED_CAPS: Record<string, number> = { melee: MAX_ATTACK_DEF_RATE, ranged: MAX_ATTACK_DEF_RATE };
+/** Layers the game doesn't cap: gear gives no P.ATK or S.MATK before the fourth classes. */
+export const UNCAPPED = new Set(["patk", "smatk"]);
 
 /** The cap rule: 1.5 times the invested build's value, rounded to the nearest 5. */
 export function capFor(invested: number): number {
@@ -194,19 +200,34 @@ export type Power = {
 /** A target that reads only the bonuses that work on every monster. */
 const EVERY: LayerTarget = { race: "All", size: "All", element: "All" };
 
+/** How much longer the account layer's reductions make the character last, in % (battle_account_toughness). */
+function accountToughness(status: Status, monster: MonsterData, ranged: boolean): number {
+  const known = status.build.account;
+  if (known) return Math.min(known.reduction + (ranged ? known.subRanged : known.subMelee), ACCOUNT_CAP - known.hp);
+  const b = status.account;
+  const target = targetOf(monster);
+  const rate = b.with("bSubRace", `RC_${target.race}`, "RC_All") +
+    b.with("bSubSize", `Size_${target.size}`, "Size_All") +
+    b.with("bSubClass", target.boss ? "Class_Boss" : "Class_Normal", "Class_All") +
+    b.with("bSubEle", "Ele_Neutral", "Ele_All") + b.get(ranged ? "bLongAtkDef" : "bNearAtkDef");
+  return Math.min(rate, Math.max(0, ACCOUNT_CAP - b.get("bMaxHPrate")));
+}
+
 /**
  * The average physical hit a monster lands on the status: renewal mob ATK (80% to 120% of its Attack, plus STR and
  * level), DEF, VIT DEF and reductions. Generic counts only the reductions that work on every monster.
  */
-function monsterHit(monster: MonsterData, status: Status, generic = false): { raw: number; taken: number } {
+export function monsterHit(monster: MonsterData, status: Status, generic = false): { raw: number; taken: number } {
   const atk = monster.atk ?? 0;
   const raw = atk + (monster.str ?? 0) + (monster.level ?? 1);
   let taken = raw * (4000 + status.def) / (4000 + status.def * 10) - status.def2;
-  const layers = layerValues(status, generic ? EVERY : targetOf(monster));
+  // The attack is Neutral, whatever the monster's own element is.
+  const layers = layerValues(status, generic ? EVERY : { ...targetOf(monster), element: "Neutral" });
   const cls = status.bonuses.with("bSubClass", monster.class === "Boss" ? "Class_Boss" : "Class_Normal", "Class_All");
   for (const value of [layers.subRace, layers.subElement, layers.subSize, cls]) taken *= Math.max(0, 100 - value) / 100;
   const ranged = (monster.range ?? 1) > 3;
   taken *= (100 - Math.min(MAX_ATTACK_DEF_RATE, ranged ? layers.ranged : layers.melee)) / 100;
+  taken *= 100 / (100 + accountToughness(status, monster, ranged));
   if (status.res > 0) taken -= taken * status.res / (status.res + 400) * 0.8;
   return { raw, taken: Math.max(1, taken) };
 }
@@ -265,10 +286,15 @@ function usableSkills(game: Game, build: Build, status: Status): Array<{ skill: 
 
 /**
  * The build's power against a map's monsters, with its self-buffs up: its best action by mean DPS, the spawn-weighted
- * mean of its damage, actions to kill and EHP, the hardest hit any of them lands, and its best value of each layer,
- * with the account layer's share added. With `only`, it uses just that skill, or plain attacks for ATTACKS.
+ * mean of its damage, actions to kill and EHP, the hardest hit any of them lands, and its best value of each layer.
+ * `share` replaces the build's account layer with that % of damage and of toughness. With `only`, it uses just that
+ * skill, or plain attacks for ATTACKS.
  */
-export function power(game: Game, build: Build, mix: Mix, account = 0, only?: string): Power {
+export function power(game: Game, build: Build, mix: Mix, share?: number, only?: string): Power {
+  if (share !== undefined) {
+    build = { ...build, account: { melee: share, ranged: share, crit: 0, magic: share, reduction: share, subMelee: 0,
+      subRanged: 0, hp: 0 } };
+  }
   const status = computeStatus(game, withSelfBuffs(game, build));
   const targets = mix.map(({ monster }) => targetOf(monster));
   let best = { skill: undefined as string | undefined, ...actionPower(game, status, mix, targets, undefined, 1) };
@@ -281,12 +307,11 @@ export function power(game: Game, build: Build, mix: Mix, account = 0, only?: st
     }
   }
   const hits = mix.map(({ monster }) => monsterHit(monster, status));
-  const scale = 1 + account / 100;
-  const actions = mean(mix, (monster, i) => Math.ceil((monster.hp ?? 1) / Math.max(1, best.damage[i] * scale)));
+  const actions = mean(mix, (monster, i) => Math.ceil((monster.hp ?? 1) / Math.max(1, best.damage[i])));
   return {
-    skill: best.skill, damage: mean(mix, (_, i) => best.damage[i]) * scale, actions: Math.round(actions * 10) / 10,
-    dps: best.dps * scale, ehp: mean(mix, (_, i) => status.maxHp * hits[i].raw / hits[i].taken) * scale,
-    hitTaken: Math.max(...hits.map((hit) => hit.taken)) / scale / Math.max(1, status.maxHp) * 100,
+    skill: best.skill, damage: mean(mix, (_, i) => best.damage[i]), actions: Math.round(actions * 10) / 10,
+    dps: best.dps, ehp: mean(mix, (_, i) => status.maxHp * hits[i].raw / hits[i].taken),
+    hitTaken: Math.max(...hits.map((hit) => hit.taken)) / Math.max(1, status.maxHp) * 100,
     layers: layerValues(status),
   };
 }
@@ -481,31 +506,29 @@ export function windowMisses(kind: "fresh" | "invested", power: Power): string[]
   return misses;
 }
 
-/** The layer bonus that raises a layer against a target, for the capped build. */
-function layerBonus(key: string, target: LayerTarget, skill: string | undefined, ranged: boolean): BonusCall | undefined {
-  const two = (name: string, arg: string): BonusCall => ({ command: 2, name, args: [arg, 0] });
-  const one = (name: string): BonusCall => ({ command: 1, name, args: [0] });
+/** The bonus that raises a layer against every monster, without its value, for the capped build. */
+function layerBonus(key: string, skill: string | undefined, ranged: boolean): BonusCall | undefined {
+  const two = (name: string, arg: string): BonusCall => ({ command: 2, name, args: [arg] });
+  const one = (name: string): BonusCall => ({ command: 1, name, args: [] });
   switch (key) {
-    case "race": return two("bAddRace", `RC_${target.race}`);
-    case "size": return two("bAddSize", `Size_${target.size}`);
-    case "element": return two("bAddEle", `Ele_${target.element}`);
-    case "boss": return two("bAddClass", "Class_Boss");
+    case "race": return two("bAddRace", "RC_All");
+    case "size": return two("bAddSize", "Size_All");
+    case "element": return two("bAddEle", "Ele_All");
+    case "boss": return two("bAddClass", "Class_All");
     case "skill": return skill ? two("bSkillAtk", skill) : undefined;
     case "atkRate": return one("bAtkRate");
     case "range": return one(ranged ? "bLongAtkRate" : "bShortAtkRate");
     case "critDamage": return one("bCritAtkRate");
-    case "patk": return one("bPAtk");
-    case "magicRace": return two("bMagicAddRace", `RC_${target.race}`);
-    case "magicSize": return two("bMagicAddSize", `Size_${target.size}`);
-    case "magicElement": return two("bMagicAddEle", `Ele_${target.element}`);
-    case "magicBoss": return two("bMagicAddClass", "Class_Boss");
+    case "magicRace": return two("bMagicAddRace", "RC_All");
+    case "magicSize": return two("bMagicAddSize", "Size_All");
+    case "magicElement": return two("bMagicAddEle", "Ele_All");
+    case "magicBoss": return two("bMagicAddClass", "Class_All");
     case "magicSkillElement": return two("bMagicAtkEle", "Ele_All");
     case "matkRate": return one("bMatkRate");
-    case "smatk": return one("bSMatk");
-    case "subRace": return two("bSubRace", `RC_${target.race}`);
-    case "subElement": return two("bSubEle", `Ele_${target.element}`);
-    case "subSize": return two("bSubSize", `Size_${target.size}`);
-    case "subBoss": return two("bSubClass", "Class_Boss");
+    case "subRace": return two("bSubRace", "RC_All");
+    case "subElement": return two("bSubEle", "Ele_All");
+    case "subSize": return two("bSubSize", "Size_All");
+    case "subBoss": return two("bSubClass", "Class_All");
     case "melee": return one("bNearAtkDef");
     case "ranged": return one("bLongAtkDef");
     case "magicReduction": return one("bMagicAtkDef");
@@ -513,29 +536,17 @@ function layerBonus(key: string, target: LayerTarget, skill: string | undefined,
   return undefined;
 }
 
-/**
- * The invested build with each layer raised to its cap against every monster, where the cap is above what it has. The
- * build's own bonuses against a single race, size or element are canceled, or that one would go over the cap.
- */
+/** The invested build with each layer raised to its cap against every monster, and the caps the game holds it to. */
 export function capBuild(game: Game, build: Build, skill: string | undefined, caps: Record<string, number>): Build {
   const status = computeStatus(game, build);
-  const extra: BonusCall[] = [...(build.extra ?? [])];
-  const add = (key: string, target: LayerTarget, value: number) => {
-    const call = layerBonus(key, target, skill, status.ranged);
-    if (call && value) extra.push({ ...call, args: [...call.args.slice(0, -1), value] });
-  };
-  // The skill layer reads the best bonus for any skill, and here only the main skill's counts.
   const every = layerValues(status, EVERY);
+  // The skill layer reads the best bonus for any skill, and here only the main skill's counts.
   every.skill = skill ? status.bonuses.get("bSkillAtk", skill) : 0;
-  for (const { key, by } of LAYERS) {
-    if ((caps[key] ?? 0) <= every[key]) continue;
-    add(key, EVERY, caps[key] - every[key]);
-    for (const value of by ? TARGET_VALUES[by] : []) {
-      const target = { ...EVERY, [by!]: value };
-      add(key, target, every[key] - layerValues(status, target)[key]);
-    }
-  }
-  return { ...build, extra };
+  const raised = LAYERS.flatMap(({ key }) => {
+    const call = layerBonus(key, skill, status.ranged);
+    return call && (caps[key] ?? 0) > every[key] ? [{ ...call, args: [...call.args, caps[key] - every[key]] }] : [];
+  });
+  return { ...build, caps, extra: [...(build.extra ?? []), ...raised] };
 }
 
 /** First classes start at the job change, base level 10. */
@@ -569,12 +580,26 @@ export function bandBenchmarks(game: Game, band: Band): Benchmark[] {
   return out;
 }
 
-/** The band's caps by the cap rule, from the highest invested value of each layer among its classes. */
-export function bandCaps(benchmarks: Benchmark[]): Record<string, number> {
+/**
+ * The band's caps by the cap rule, from the highest invested value of each layer among its classes. A cap never falls
+ * from the previous band to this one, so leveling up never costs a character damage.
+ */
+export function bandCaps(benchmarks: Benchmark[], previous: Record<string, number> = {}): Record<string, number> {
   const caps: Record<string, number> = {};
-  for (const layer of LAYERS) {
-    const top = Math.max(0, ...benchmarks.filter((b) => b.kind === "invested").map((b) => b.power.layers[layer.key] ?? 0));
-    caps[layer.key] = FIXED_CAPS[layer.key] ?? (capFor(top) || INTERIM_CAPS[layer.key] || 0);
+  const invested = benchmarks.filter((b) => b.kind === "invested");
+  for (const { key } of LAYERS) {
+    if (UNCAPPED.has(key)) continue;
+    const top = Math.max(0, ...invested.map((b) => b.power.layers[key] ?? 0));
+    caps[key] = FIXED_CAPS[key] ?? Math.max(capFor(top), CAP_FLOORS[key] ?? CAP_FLOOR, previous[key] ?? 0);
   }
   return caps;
+}
+
+/** caps.json's bands, which report.ts writes. */
+let savedCaps: Array<{ minLevel: number; caps: Record<string, number> }> | undefined;
+
+/** The caps the game holds a character of a base level to: those of the highest band it has reached. */
+export function capsFor(level: number): Record<string, number> {
+  const bands = savedCaps ??= readJson("./caps.json").bands as NonNullable<typeof savedCaps>;
+  return bands.findLast((band) => band.minLevel <= level)!.caps;
 }

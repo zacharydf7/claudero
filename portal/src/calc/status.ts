@@ -3,6 +3,7 @@
 // ASPD, and the bonus layers the damage formulas read (race, element, size, class, skill and the rest).
 
 import { Game, type ItemData, type JobData } from "./game.ts";
+import { LAYER_OF } from "./layers.ts";
 import { type BonusCall, runScript, type ScriptContext } from "./script.ts";
 
 export const STATS = ["str", "agi", "vit", "int", "dex", "luk", "pow", "sta", "wis", "spl", "con", "crt"] as const;
@@ -42,7 +43,33 @@ export type Build = {
   buffs?: Record<string, number>;
   /** Spirit spheres or Gunslinger coins held: each adds 3 mastery ATK. */
   spheres?: number;
+  /** The account layer, when it's known. Without it, the one Full training and mastery give is worked out. */
+  account?: AccountLayer;
+  /** Each damage layer's cap by key (layers.ts), as the game enforces them for the build's level. */
+  caps?: Record<string, number>;
 };
+
+/**
+ * The account layer (status_calc_account_layer in src/map/status.cpp): the damage, Max HP and reduction % the
+ * account's systems give, added up into one multiplier instead of raising the gear layers. These are the % that work
+ * against any monster, before the cap: damage by kind of attack with critical hits' share apart, the reduction against
+ * every attack with melee's and ranged's shares apart, and Max HP, which the cap already limits.
+ */
+export type AccountLayer = { melee: number; ranged: number; crit: number; magic: number; reduction: number;
+  subMelee: number; subRanged: number; hp: number };
+
+/** The account layer from the character variable AccountLayer (status_save_account_layer), if the game has saved it. */
+export function savedAccountLayer(saved: number[] | undefined): AccountLayer | undefined {
+  if (!saved) return undefined;
+  const [, melee = 0, ranged = 0, crit = 0, magic = 0, reduction = 0, subMelee = 0, subRanged = 0, , hp = 0] = saved;
+  return { melee, ranged, crit, magic, reduction, subMelee, subRanged, hp };
+}
+
+/** The most the account layer adds to damage, and to effective HP with Max HP included, in % (PROGRESSION.md). */
+export const ACCOUNT_CAP = 20;
+
+/** The bonuses the account layer takes from the account's systems. Their other bonuses stay ordinary ones. */
+const ACCOUNT_RATES = new Set([...Object.keys(LAYER_OF).filter((name) => name !== "bSkillAtk"), "bMaxHPrate"]);
 
 /** The renewal weapon types that use DEX for ATK and count as ranged. */
 export const RANGED_WEAPONS = new Set(["Bow", "Musical", "Whip", "Revolver", "Rifle", "Gatling", "Shotgun", "Grenade"]);
@@ -75,6 +102,8 @@ export class Bonuses {
   readonly sums = new Map<string, number>();
   readonly mechanics: string[] = [];
   readonly unscored: string[] = [];
+  /** The most a bonus counts for, by name (status_cap_layers in src/map/status.cpp). */
+  limits: Record<string, number> = {};
 
   add(call: BonusCall, scale = 0, arrow = false): void {
     if (MECHANIC_BONUSES.test(call.name) && call.name !== "bNoSizeFix") {
@@ -96,12 +125,26 @@ export class Bonuses {
   }
 
   get(name: string, ...targets: string[]): number {
-    return this.sums.get([name, ...targets].join("|")) ?? 0;
+    return this.capped(name, this.sum(name, ...targets));
   }
 
   /** The bonus for one target plus its catch-all (RC_All, Ele_All, Size_All, Class_All). */
   with(name: string, target: string, all: string): number {
-    return this.get(name, target) + this.get(name, all);
+    return this.capped(name, this.sum(name, target) + this.sum(name, all));
+  }
+
+  /** The bonus for one target with its catch-all and the arrows' own, which count together. */
+  withArrows(name: string, target: string, all: string): number {
+    return this.capped(name, this.sum(name, target) + this.sum(name, all) + this.sum(`arrow:${name}`, target) +
+      this.sum(`arrow:${name}`, all));
+  }
+
+  private sum(name: string, ...targets: string[]): number {
+    return this.sums.get([name, ...targets].join("|")) ?? 0;
+  }
+
+  private capped(name: string, value: number): number {
+    return Math.min(value, this.limits[name] ?? Infinity);
   }
 }
 
@@ -128,6 +171,8 @@ export type Status = {
   stats: Stats;
   jobName: string;
   bonuses: Bonuses;
+  /** The account layer's bonuses from Full training and mastery, for a build without `account`. */
+  account: Bonuses;
   weapon: WeaponStatus;
   /** The shield's item_db Weight, in tenths, or 0 without one. */
   shieldWeight: number;
@@ -258,7 +303,19 @@ export function ownMastery(game: Game, build: Build): number[] {
   return mastery;
 }
 
-/** Collects every bonus the build's gear, cards, options, set bonuses, Full training, mastery and extras give. */
+/** What Full training and mastery give the account layer. */
+function accountBonuses(game: Game, build: Build): Bonuses {
+  const bonuses = new Bonuses();
+  for (const call of [...trainingBonuses(game, build), ...masteryBonuses(build)]) {
+    if (ACCOUNT_RATES.has(call.name)) bonuses.add(call);
+  }
+  return bonuses;
+}
+
+/**
+ * Collects every bonus the build's gear, cards, options, set bonuses and extras give, and those of Full training and
+ * mastery that aren't in the account layer.
+ */
 export function collectBonuses(game: Game, build: Build, params: Record<string, number>): Bonuses {
   const bonuses = new Bonuses();
   const equipRefines: Record<string, number> = {};
@@ -303,8 +360,12 @@ export function collectBonuses(game: Game, build: Build, params: Record<string, 
   for (const combo of game.data.combos) {
     if (combo.items.every((aegis) => worn.has(aegis))) run(combo.script, base, 0, false);
   }
-  for (const call of [...trainingBonuses(game, build), ...masteryBonuses(build), ...build.extra ?? []]) {
-    bonuses.add(call);
+  for (const call of [...trainingBonuses(game, build), ...masteryBonuses(build)]) {
+    if (!ACCOUNT_RATES.has(call.name)) bonuses.add(call);
+  }
+  for (const call of build.extra ?? []) bonuses.add(call);
+  for (const [name, layer] of Object.entries(LAYER_OF)) {
+    if (build.caps?.[layer] !== undefined) bonuses.limits[name] = build.caps[layer];
   }
   return bonuses;
 }
@@ -374,6 +435,7 @@ export function computeStatus(game: Game, build: Build): Status {
   params.bBaseLevel = level;
   params.bJobLevel = build.jobLevel;
   const bonuses = collectBonuses(game, build, params);
+  const account = accountBonuses(game, build);
   const all = bonuses.get("bAllStats");
   for (const stat of STATS) {
     const name = `b${stat[0].toUpperCase()}${stat.slice(1)}`;
@@ -519,7 +581,8 @@ export function computeStatus(game: Game, build: Build): Status {
   let maxHp = (job.hp?.[Math.max(level, 1) - 1] ?? 0) * (1 + stats.vit * 0.01);
   if (upper) maxHp *= 1.25;
   maxHp += bonuses.get("bVit") + bonuses.get("bMaxHP");
-  maxHp += maxHp * (bonuses.get("bMaxHPrate") + 4 * buff("SC_INSPIRATION")) / 100;
+  const accountHp = build.account?.hp ?? Math.min(ACCOUNT_CAP, account.get("bMaxHPrate"));
+  maxHp += maxHp * (bonuses.get("bMaxHPrate") + accountHp + 4 * buff("SC_INSPIRATION")) / 100;
   let maxSp = (job.sp?.[Math.max(level, 1) - 1] ?? 0) * (1 + stats.int * 0.01);
   if (upper) maxSp *= 1.25;
   maxSp += bonuses.get("bMaxSP");
@@ -555,7 +618,7 @@ export function computeStatus(game: Game, build: Build): Status {
   motion = Math.max(motion, 2000 - maxAspd * 10);
 
   return {
-    build, stats, jobName: job.name, bonuses,
+    build, stats, jobName: job.name, bonuses, account,
     weapon: { type, level: weaponLevel, atk: weaponAtk, refineAtk: Math.trunc(refine.bonus / 100), overrefine, buffAtk,
       matk: weaponMatk, element: weaponElement, arrowElement, weight: weaponItem?.weight ?? 0 },
     shieldWeight: shield?.weight ?? 0,

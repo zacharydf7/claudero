@@ -174,8 +174,10 @@ Stones for that level:
 Up to +4 it always works, and the Artisan can take an item there in one go. After that the chances are 75% for +5, 65%
 for +6, 55% for +7, 45% for +8, 35% for +9 and 25% for +10, and your Guild Hall's refine bonus adds to each. A failure
 breaks the item, unless you choose to risk a **Warding Seal**: then the seal is used up and the item keeps its level.
-The Artisan trades Shard Dust for stones: 8, 15, 25, 40 and 60 dust,
-from Rough to Divine.
+
+The Refiners and the Artisan trade Shard Dust for stones, at 8, 15, 25, 40 and 60 dust from Rough to Divine, and for
+Warding Seals at 150 dust. They buy your spare stones and seals for half that, rounded
+down.
 
 On a unique or mythic, each level also adds a tenth of every bonus, so +10 doubles them. Tooltips show base values, so
 ask the Artisan for your gear's refined bonuses, or type `@refined`.

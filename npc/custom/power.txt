@@ -18509,7 +18509,7 @@ OnPower:
 	dispbottom "It counts your stats, gear, cards, skills and lasting bonuses; buffs and meals are left out. Skill "
 		+ "damage, potions and healing are estimated from rough averages.";
 	dispbottom "Your bonuses take " + @perm_melee + "% off melee hits and " + @perm_ranged + "% off ranged hits. "
-		+ MAX_ATTACK_DEF_RATE + "% is the most each can reach.";
+		+ "The portal's build check shows how much of each bonus counts at your level.";
 	dispbottom "Gear scores, for comparing pieces:";
 	for (.@i = 0; .@i < getarraysize(@power_slot$); .@i++)
 		dispbottom "  " + @power_slot$[.@i];

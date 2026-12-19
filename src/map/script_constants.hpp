@@ -19,7 +19,6 @@
 	/* server defines */
 	export_constant(PACKETVER);
 	export_constant(MAX_LEVEL);
-	export_constant(MAX_ATTACK_DEF_RATE);	// Custom (#185)
 	export_constant(MIN_CHARS);
 	export_constant(MAX_CHARS);
 	export_constant(MAX_STORAGE);
