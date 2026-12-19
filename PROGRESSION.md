@@ -1,0 +1,425 @@
+# Progression
+
+The execution plan for character progression, itemization and instance rewards, approved by the owners on 2026-12-18.
+Every known design question is settled here, and the goals and rules below settle new ones. The owner's job is to
+playtest at each gate and judge the feel. The implementer's job is to build each phase until its acceptance criteria
+pass. The research behind it (current state, other games, alternatives) is in the owners' research doc; where the two
+differ, this file wins.
+
+- **The owner** plays each gate's build on the test server for 30 to 60 minutes and reports how it felt (Playtest
+  guide). A playtest finding beats any number in this plan.
+- **The implementer** (any working session) follows the decisions as written. A new question is settled with the
+  decision rules under Design goals, and the choice goes in the release note as a line starting "Decision:". The owner
+  can overturn any decision later with a board item. Nobody waits for an answer.
+- **Escalation** is rare and listed at the end: only when a goal would change, a phase grows a size, or gates keep
+  failing.
+- **Other work:** the #191 band content keeps going. Phases 0 and 1 change nothing players see, so they run alongside
+  it.
+
+## Design goals
+
+Eight goals, ranked. When two conflict, the higher one wins. Each has a measure, so "is it done" is a check, not an
+opinion.
+
+| # | Goal | What it means | Measured by |
+| --- | --- | --- | --- |
+| 1 | Solo with investment | Each band's content can be soloed by an invested build, is easier in a duo or trio, and never needs more than three players. | The power window (Definitions) holds for every class in every band that has content for it |
+| 2 | Progress every session | An hour of play always leaves something permanent that adds power: a refine step, currency toward a priced item, a Paragon point, an album or bestiary bonus. Bad luck is bounded. | Pace simulation: at least one power-bearing gain per median hour; every chase item reachable on its sure path in at most twice the median time |
+| 3 | Loot stays exciting | A drop can still be an upgrade. Uniques change how a skill plays, and rolled gear still matters beside them. | Every band's drops include possible upgrades for the invested build; every unique has an effect beyond plain numbers |
+| 4 | Gear grows with you | Items refine to +20 and re-forge into the next band. Investment carries forward. | Refine level, cards and fusions survive re-forging; no band forces a reset |
+| 5 | Power has a ceiling | Every damage layer that gear feeds has a published cap for each band, set from measurements. | The game clamps a capped build at every cap; caps live in data |
+| 6 | The portal explains and acts | The website is the companion app: it explains every system, shows the player where they stand, and runs repeatable actions so players skip in-game dialogs. | Every system has a guide, a state page and portal actions for its repeatable steps |
+| 7 | Our own identity | Custom systems come first. Official Renewal systems are used only where they serve these goals. | No new system copies an official one wholesale |
+| 8 | A small team can keep it | Reusable systems over one-off scripts, numbers in data files, tests for every rule. | Each phase adds tests; a tuning change is a data change |
+
+**While only the two owners play,** nothing in the game needs preserving. Items, characters and numbers may be changed,
+removed or reset whenever that gives a cleaner design, and no compensation is owed; the release note lists what
+changed. When the first outside player is about to join, a goal 0 goes above all the others: no item is taken away,
+and every value cut comes with compensation and a week's notice.
+
+### Settling new questions
+
+Apply these in order. The first rule that picks a winner decides.
+
+1. **The higher goal wins.** Example: a cap that would stop invested builds soloing a band moves up (goal 1 beats
+   goal 5).
+2. **The playtest wins over the spreadsheet.** If the owner's playtest says it feels slow, it is slow, whatever the
+   simulation says.
+3. **Tune monsters before players.** If a band misses its power window, change the band's monsters or rewards first,
+   and caps or gear last.
+4. **Effects over raw numbers.** Between two ways to add power, take the one that changes how the game plays.
+5. **Every chase item gets a sure path.** If a chase item (Definitions) is luck-only, add a currency or counter that
+   reaches it in at most about 40 hours of play. Random field drops are exempt; they are the bonus excitement.
+6. **Clean over compatible.** While only the owners play, rebuild, convert or reset instead of writing migration code.
+7. **Extend before adding.** Grow an existing system (the Artisan, the Refiner, Fortune, the album) before building a
+   new NPC or currency.
+8. **Data over code.** Put the number in a data file the tests read, so tuning never needs a script change.
+9. **Reversible over irreversible.** When two options are close, ship the one that is easier to roll back.
+10. **Follow the repo's existing pattern** for anything this plan doesn't describe: the generator, NPC layout or test
+    that a similar feature already uses.
+11. **Unknown number: take the middle of the stated range,** ship it to the test server, and let the measurement move
+    it.
+
+If the rules still tie, pick one, ship it, and write it up as a "Decision:" line in the release note.
+
+## Definitions
+
+Goals 2, 3 and 6 are measured against three benchmark builds, one set for each class in each band.
+
+- **Band:** one leveling area with its own monster level range. Each act (1 to 5) is a band. So is each third-class
+  area: Emberfall, the Glassfall, the Tidefall and every later one.
+- **Fresh build:** a character entering the band, wearing the previous band's invested gear and nothing from this band.
+- **Invested build:** what the pace simulation gives a median player after about 20 hours in the band, using every
+  system. That means median rolls; the best unique that exists for its main skill (none if there isn't one yet);
+  weapon and armor at +10, or the level carried over by re-forging if higher; the band's farmable card sets; and the
+  expected Paragon and account layer.
+- **Capped build:** every layer at the band's cap. This is the ceiling, not a target.
+- **Chase item:** an item the invested build counts on (the unique for a class's main skill), an instance exclusive, or
+  a mythic. Random field drops aren't chase items.
+- **Power:** measured in the calculator as damage per second (DPS) against the band's reference monster, and effective
+  HP (EHP) against its reference attacks. Caps, the account layer and the power score all use these units.
+- **Session:** 60 minutes playing the band's content.
+
+### The power window
+
+Every band is tuned so all four columns hold for every class. These are starting targets. Phase 1 measures them, and
+rule 3 (tune monsters first) applies when a band misses.
+
+| Measure | Fresh, solo | Fresh, duo | Invested, solo | Capped, solo |
+| --- | --- | --- | --- | --- |
+| Ordinary field monster | Killed in 6 actions or fewer | Killed in 4 actions or fewer each | Killed in 2 to 3 actions | One-shots allowed |
+| Field monster damage taken, per hit | 25% of max HP or less | 25% or less | 15% or less | No target |
+| Band instance, full clear | May fail; not expected | 25 minutes or less | 10 to 20 minutes, 2 deaths or fewer | Boss fight lasts at least 90 seconds |
+| Band field boss | Not expected | 10 minutes or less | 5 minutes or less | Fight lasts at least 60 seconds |
+
+An action is one attack or one skill cast. Caps are set per band, so the Capped column holds in every band, and the top
+end never forces a band to be tuned for its strongest player. A class and band with no content for it yet (no unique
+for its main skill, say) is checked once that content exists. Ranged and support classes meet the same targets with
+their own playstyle; a support class may count its summons, homunculus or mercenary.
+
+## Decisions
+
+Every open question from the research is answered below. Each answer stands until a playtest or a measurement
+contradicts it, and then the decision rules pick the change.
+
+### Power and caps
+
+- **Wipes are allowed.** While only the owners play, characters and items may be reset or rebuilt whenever that gives
+  a cleaner design. The release note lists what was reset.
+- **Numbers move freely.** "Never nerf" is retired until outside players join (Design goals).
+- **Caps are set per band, by a rule:** each band's cap for a layer is 1.5 times its invested build's value for that
+  layer, rounded to the nearest 5%. Caps live in a data file with one row per band, chosen by the character's level,
+  and stay fixed for a release. Until phase 1 has numbers, the test server uses race 60%, size 40%, element 40%, Boss
+  30% and skill damage 100% for each skill. Melee and ranged reduction stays at 40% (#185).
+- **The account layer adds instead of multiplying.** Its combat part stops at 20% of the invested build's DPS and EHP
+  for the band. If fresh characters miss the fresh-duo target, it rises, up to 33%. Past the cap, account progress pays
+  in EXP, Item Find and conveniences.
+- **Daily bonuses:** act-instance rolls stay per character, so leveling an alt keeps its bonus (ENDGAME.md decision
+  6). Waystone rolls and the Memory Instance bonus chests draw on account Fortune charges, which rise from 4 to 6 a day
+  and bank a week (42).
+- **The "ATK %" affix becomes bAtkRate,** the Renewal-correct bonus.
+- **The power score understands layers:** it scores an item by its effect on the benchmark build's DPS and EHP in the
+  calculator, not by a flat sum.
+
+### Refining
+
+- **All equipment refines to +20 at our Refiner** and on the portal. The official refiners and enchant-grade NPCs stay
+  unreachable.
+- **Nothing ever breaks.** From +5, a failure drops one level instead, never below +4. A Warding Seal keeps the level
+  on a failure at any level, so Seals keep their use. Each failure raises the next attempt's chance until a success
+  resets it.
+- **Costs come from the band:** each band's materials and zeny pay for refines, so every band and instance keeps a
+  lasting sink.
+- **Uniques and mythics:** +10% of their own lines per level up to +10, as today, then +5% per level from +11 to +20,
+  or 2.5 times at +20. The random rolls on Act uniques scale only up to +10.
+- **Milestones:** at +15 an endgame unique's effect improves one step, as its template defines. At +20 it opens a
+  second fusion slot. Every item glows at +20. Phase 3 ships the glow; the +15 and +20 unique steps come with the
+  templates in phase 4.
+- **Other gear** gets Renewal's own per-level refine bonuses. Rolled affixes never scale with refining.
+
+### Uniques and mythics
+
+- **Two kinds of unique.** Act uniques (drop level below 99) stay as they are, three random rolls included: they are
+  progression through the acts. Endgame uniques (99 and up) use the new structure: fixed lines for their slot and tier,
+  an effect that changes how a skill plays, and fusion slots instead of rolls.
+- **Fusion:** an endgame unique has one fusion slot, and a second at +20. Fusing consumes a rolled item of the same slot
+  and copies one of its affixes, capped by the unique's tier budget. Fused affixes don't scale with refining.
+- **Existing copies** of uniques that change are converted by the simplest script that works, or replaced (rule 6).
+- **The 25 skill uniques that drop at level 99 stay** as Act 5 capstones for second-class skills.
+- **The 14 that drop at level 100 or above are rebuilt** as wave 1 uniques for third-class skills, keeping their names
+  and looks where they fit.
+- **Older skills that Renewal still uses carry on:** if phase 1 ranks a first- or second-class skill among a third
+  class's top three, its Act uniques may be re-forged past 99. The rest stop at 99.
+- **New endgame skill uniques, in waves:** wave 1 has three for each of the 13 core third classes, one for each of the
+  class's top three skills in the phase 1 calculator, so 39 in all (the 14 rebuilt ones among them). They drop where
+  each class's endgame starts and re-forge into later bands. Wave 2 covers the expanded classes and wave 3 the fourth
+  classes. Every one changes how its skill plays (goal 3).
+- **The sure path for skill uniques:** each can also be bought with Marks at its band camp and on the portal, priced at
+  about 40 hours of band play.
+- **Mythics are rebuilt for Renewal after wave 1:** each targets 1.5 times the best unique build for its skill in the
+  same band. Third and fourth classes may wear them, and new mythics target their skills. Phase 0 ports the two
+  signatures that are switched off under Renewal.
+
+### Gear growth
+
+- **Gear steps:** tiers stay as DESIGN.md sets them (tier 5 from level 100, tier 6 from 170). Each band is one step: the
+  acts are tiers 1 to 4, and each third-class band is a step inside tier 5 or 6, with slightly higher base stats and
+  affix ranges than the one before. A character's level still caps the step its gear uses (#183).
+- **Re-forging:** the Artisan, and the portal, move an item up one step at a time, up to the highest band the character
+  has opened. It works on rolled gear, Masterworks and endgame uniques, and on Act uniques only under the older-skills
+  rule above. It costs that band's Tempering Stone, and half where the account already owns a higher-band item for the
+  slot.
+- **What carries over:** refine level, cards and fusions. Affixes keep their place in the new step's range, so a roll at
+  80% stays at 80%.
+- **How an item stores its step** is the implementer's choice, as long as the criteria pass and the client and portal
+  show it.
+
+### Instances and currencies
+
+- **Every Memory Instance gets a relic exchange** at its guide. Bangungot Hospital goes first, as the #193 pilot.
+- **Relics are tradable, and every relic exchanges to Shard Dust** at a fixed loss.
+- **Each instance has at most one exclusive unique.** It drops at 2% from the final boss and can always be bought with
+  relics. Price it so the median player affords it after about 15 hours in that instance.
+- **No lockouts:** entry is unlimited and every clear pays relics. The boss's bonus chest costs one Fortune charge.
+- **Bangungot's completion reward** pays on the first clear only, so relic prices hold.
+- **Each instance's guide stands at the camp of the band** that matches its monster levels. Nidhoggur's Nest and the
+  Dragon's Hoard both stay.
+- **New Marks sinks:** paid Paragon respecs and band stones for bands already cleared.
+- **Candy Canes:** Santa's shop in December, and a Shard Dust exchange the rest of the year.
+
+### Data and process
+
+- **Live data:** phase 1 may read a nightly dump on the PC, never live queries on the server. The dump keeps only game
+  data (characters, classes, levels, inventories, storage, account bonuses), with no logins, passwords, emails or IP
+  addresses. It is stored outside the repo in a gitignored path and never published.
+- **Release notes** list anything removed, reset or rebuilt. No compensation is owed while only the owners play.
+- **#193 order:** the Bangungot pilot starts once the #191 act second parts are done, or earlier alongside phase 2 if
+  #191 stalls.
+
+### Portal
+
+- **The portal is the main place for planning and repeatable actions.** In-game NPCs stay for everything, but a player
+  should never need a dialog for a step they repeat.
+- **Actions use the existing request queue:** the portal adds a web_request row and npc/custom/webrequests.txt applies
+  it in game, as refining, crafting and Paragon already do. The portal never writes game tables directly.
+- **One calculator, in the portal:** the damage calculator and pace simulation are TypeScript modules in portal/src,
+  tested in portal/test, run from the portal's command line for reports, and shown to players as a build check page.
+  The tests, the tools and the players all use the same numbers.
+- **Every system ships with three portal parts:** a guide in portal/src/guides, a page showing the player's state, and
+  actions for its repeatable steps.
+- **Odds are shown, not hidden:** refine chances and the failure counter, relic balances and prices, drop chances for
+  exclusives, and an estimate of hours to each priced item.
+
+## Roadmap
+
+Nine phases. Measure first, then the foundation, then systems that grow gear, then content on top. Each phase ships
+when its boxes are ticked and the owner has played its gate. Sizes are relative: S is days, M is a week or two, L is
+several weeks.
+
+What each phase needs first:
+
+- Phase 0 needs nothing and runs any time. Phase 1 needs only the test server from phase 0.
+- Phase 2 needs phase 1's numbers and phase 0's fixes.
+- Phase 2b (the Bangungot pilot) needs phase 1's pace simulation and the #191 act second parts.
+- Phase 3 needs phase 2. Phase 4 needs phase 3. Phase 5 needs phase 4.
+- Phase 6 needs phase 2b and phase 5.
+- Phase 7 needs phase 4 and then runs alongside the rest.
+
+### Phase 0: fixes (S)
+
+Builds: small fixes that need no design.
+
+- [ ] A test server runs on the PC from the GitHub-built image, throttled like the dry load, loads the dump, and has a
+  script that makes benchmark characters
+- [ ] No NPC, warp or item reaches the official refiners or enchant-grade NPCs (a test greps the scripts)
+- [ ] The two mythic signatures switched off under Renewal work on Renewal, with a test for each
+- [ ] Bangungot's completion reward pays on the first clear (quest 9223 no longer set on entry)
+- [ ] ENDGAME.md, INSTANCES.md and MYTHICS.md match the code
+
+Playtest: none.
+
+### Phase 1: measure (M)
+
+Builds: the damage calculator, a portal module that follows battle.cpp's Renewal layers; fresh, invested and capped
+builds for every class in every band; the pace simulation; a report on the owners' characters from the dump; and the
+portal's build check page, which shows a character's DPS and EHP by layer against its band's window.
+
+- [ ] On the test server, the calculator matches in-game damage within 5%: the average of 20 or more hits on a fixed
+  dummy, for at least 10 cases covering physical, magic, crits and skills
+- [ ] Each layer's real maximum today is reported, with the characters that reach it
+- [ ] Caps are computed by the cap rule, one row per band, and written to a data file
+- [ ] Each third class's top three skills are listed
+- [ ] The pace simulation reports median and unlucky (90th percentile) times for every chase item
+- [ ] The build check page works for every class
+- [ ] A one-page summary for the owner
+
+Playtest: the owner plays an invested benchmark character in one band for 30 minutes. Does the window's speed feel
+right?
+
+### Phase 2: foundation (M)
+
+Builds: per-band layer caps enforced in the game's source, the additive account layer, the Fortune changes, the ATK %
+conversion and the layer-aware power score. On the portal: each character's layers against their caps, and Fortune
+charges with what they can buy.
+
+- [ ] On the test server, a capped build's damage is clamped at each cap, and a test checks it in game, not only in the
+  calculator
+- [ ] Every invested benchmark that has content in its band sits inside the power window
+- [ ] The release note lists every number that changed
+
+Playtest: the owner plays their own main before and after on the test server. Current content still soloable?
+Anything that felt good now gone?
+
+### Phase 2b: Bangungot relic pilot (S)
+
+Builds: the relic exchange at Bangungot's guide (Bayani Boots, the tattoo, a Hatter hat, the Shard Dust exit),
+unlimited entry, the bonus chest on a Fortune charge, and the exchange on the portal with relic balances, prices and
+hours to each item.
+
+- [ ] Every relic has a Shard Dust exit
+- [ ] The pace simulation puts the median player at the exchange's top item within about 15 hours
+- [ ] Clear times and spending are logged for review
+
+Playtest: the owner runs Bangungot three times. Does each clear feel worth it? Is the next purchase in sight?
+
+### Phase 3: refining to +20 (M)
+
+Builds: the +11 to +20 track at our Refiner and on the portal, no breaking at any level, the rising success chance,
+band material costs, and the +20 glow. The portal shows each attempt's chance and the failure counter.
+
+- [ ] No code path breaks an item, and a Warding Seal keeps the level on any failure
+- [ ] A unique's lines scale +10% per level to +10, then +5% per level to +20, and tests check the scale
+- [ ] Pace: the median player takes one item from +10 to +15 in about 10 hours of band play, and to +20 in about 30
+  more
+- [ ] On the test server, a +20 capped build is still clamped at the caps
+
+Playtest: the owner refines one item from +10 on the test server. Is each attempt tense but fair? Does +15 feel like an
+event?
+
+### Phase 4: uniques (L)
+
+Builds: endgame unique templates; fusion at the Artisan and on the portal; the +15 and +20 refine milestones; the 14
+rebuilt uniques and the rest of wave 1 (39 third-class skill uniques); their Marks exchange at band camps and on the
+portal; Bangungot's exclusive unique; and a portal unique browser with each unique's effect, lines and price. Existing
+copies are converted or replaced.
+
+- [ ] Each of the 13 core third classes has three skill uniques at 99 and up, each also sold for Marks
+- [ ] Every unique has an effect beyond plain numbers
+- [ ] Every unique's power score falls inside its tier's range
+- [ ] No character or storage row points at an item ID that no longer exists (a test scans the dump)
+
+Playtest: the owner plays a third class with a wave 1 unique. Does it change how the skill plays, or only how hard it
+hits?
+
+### Phase 5: re-forging (L)
+
+Builds: band Tempering Stones, re-forging at the Artisan and on the portal with a cost preview, the high-water
+discount, and a gear step for each band past tier 4. Masterworks go first.
+
+- [ ] Refine, cards and fusions survive a re-forge, and a test checks it
+- [ ] Affixes keep their place in the new step's range
+- [ ] The client and the portal show an item's band
+- [ ] Pace: a fresh build re-forged one band reaches the fresh-duo target
+
+Playtest: the owner re-forges a favorite item into the next band. Does keeping it feel better than replacing it?
+
+### Phase 6: instance economies (M)
+
+Builds: relic exchanges at the other five Memory Instances, their exclusive uniques, the guides moved to their band
+camps, Old Glast Heim's own custom upgrade ladder in place of the official enchant NPCs, the new Marks and Candy Cane
+sinks, and every exchange on the portal.
+
+- [ ] Every currency has at least one repeatable sink (a test lists each currency and its sinks)
+- [ ] Each exclusive unique has a relic price on the 15-hour rule
+- [ ] Every portal leads to one fixed place
+
+Playtest: the owner spends an evening in Memory Instances. Is there a reason to run each one?
+
+### Phase 7: mythics and later waves (L, ongoing)
+
+Builds: mythics rebuilt for Renewal, wave 2 for the expanded classes, wave 3 for the fourth classes, and new bands'
+uniques and stones as each band opens.
+
+- [ ] Each mythic lands at about 1.5 times the best unique build for its skill in the calculator
+- [ ] Every class has skill uniques in every band it can enter
+
+Playtest: one per wave, on the newest class covered.
+
+## Standing criteria for every release
+
+These apply to every release in every phase, beside that phase's own boxes. Most are tests the release script runs, so
+nobody has to remember them.
+
+**Players**
+
+- The release note lists anything removed, reset or rebuilt. Once outside players join, nothing they own is removed,
+  and every value cut comes with compensation.
+- Fetch quests count Kafra storage; menu options contain no colons; player text is in American English.
+- One release note per push, tagged by item number, with a "Decision:" line for each choice made under the decision
+  rules.
+
+**Balance**
+
+- On the test server, the game clamps a capped build at every cap, and in the calculator every invested build stays
+  inside its band's power window.
+- Each new item's power score falls inside its tier's range.
+- Every chase item (Definitions) has a sure path whose price is at most twice the median time to get it.
+- Every currency has at least one repeatable sink.
+
+**Portal**
+
+- Every player-facing system has a portal guide and a state page, and each repeatable step has a portal action through
+  the web_request queue.
+- Guides read their numbers from the same data files as the game where they can, so they never drift. Portal tests
+  pass.
+
+**Engineering**
+
+- All deploy tests pass, and each new rule comes with a test.
+- New numbers live in data files the tests read, not inside scripts.
+- Scripts pass the dry load on the PC; nothing compiles on the live server.
+- Live restarts follow the batching rule: about hourly while players are online, urgent fixes at once.
+- DESIGN.md, ENDGAME.md and the other design docs match the code by the end of the phase.
+
+## Playtest guide
+
+The owner judges feel; the implementer turns that feel into numbers. Every gate uses the same six questions, so
+results compare across phases.
+
+**Setup.** For each gate, the implementer makes test-server characters with a script: the class and band the gate
+names, at the fresh, invested or capped benchmark as the phase asks. The owner can also bring their own character over
+from a dump.
+
+**The six questions**, each answered in a word or a line:
+
+1. **Progress:** did I gain something permanent this session? What?
+2. **Solo:** could I do it alone? How close did it feel: easy, tense or impossible?
+3. **Excitement:** did any drop or roll make me stop and look?
+4. **Choice:** did I make a real decision, or was there one obvious answer?
+5. **Chore:** did anything feel like a chore I'd skip if I could?
+6. **Portal:** could I do the repeatable steps on the website, and did its guide answer my questions?
+
+**Reporting.** One board post per gate with the six answers and anything else that stood out. A post doesn't need
+numbers or a proposed fix.
+
+**What happens next.** The implementer maps each answer to a lever: progress to drop rates, refine costs or relic
+prices; solo to monster tuning first, then caps; excitement to drop tables and affix ranges; choice and chore to the
+design of that system. The change ships to the test server, and the same character replays the gate. The solo question
+is asked of the benchmark the gate names, so a fresh build failing where the window allows it doesn't count. A gate
+passes when no answer is "impossible" or names a chore.
+
+## Escalation and scope
+
+Ask the owner only in these cases. Everything else is settled by the decision rules and recorded in the release note.
+
+- **A goal would have to change:** for example, no tuning lets invested builds solo a band inside its caps.
+- **A phase grows a size:** S becomes M, or M becomes L.
+- **Two gates in a row fail** on the same question after tuning.
+- **The first outside player is about to join:** goal 0 switches on, so list everything not yet ready for it.
+
+Wipes and resets need no sign-off; post them on the board a day ahead. When asking, give the owner a recommendation and
+a deadline. If there's no answer after a day, proceed on the recommendation.
+
+**Out of scope for this plan:** PvP and War of Emperium balance, the Cash Shop, new classes, official Renewal gear
+families and enchant systems, and events (they keep their own rules: custom monsters and rewards, no official loot). A
+change in any of these that touches progression still meets the standing criteria.
