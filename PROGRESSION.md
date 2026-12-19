@@ -93,7 +93,7 @@ band's middle class, the median across classes, meets the first. The second is a
 | Ordinary field monster, middle class | Killed in 3 seconds or less | Killed in 2 seconds or less | Killed in 1 to 2 seconds | One-shots allowed |
 | Ordinary field monster, any class | Killed in 9 seconds or less | Killed in 6 seconds or less | Killed in 6 seconds or less | One-shots allowed |
 | Field monster damage taken, per hit | 25% of max HP or less | 25% or less | 15% or less | No target |
-| Band instance, full clear | May fail; not expected | 25 minutes or less | 10 to 20 minutes, 2 deaths or fewer | Boss fight lasts at least 90 seconds |
+| Band instance, full clear | May fail; not expected | 25 minutes or less | 20 minutes or less, 2 deaths or fewer | Boss fight lasts at least 90 seconds |
 | Band field boss | Not expected | 10 minutes or less | 5 minutes or less | Fight lasts at least 60 seconds |
 
 Kill times for ordinary field monsters count only the seconds spent attacking, not finding the next monster. They
@@ -217,6 +217,9 @@ families. Shadow gear is the first.
 - **Relics are tradable, and every relic exchanges to Shard Dust** at a fixed loss.
 - **Each instance has at most one exclusive unique.** It drops at 2% from the final boss and can always be bought with
   relics. Price it so the median player affords it after about 15 hours in that instance.
+- **A run may be short, but it pays for the time it takes.** Once the day's bonus runs are used up, a run's EXP, zeny,
+  materials and gear are worth 1 to 2 times the same minutes of hunting in its band. Minutes come from the clear times
+  the server logs, for characters of the run's level, never from an estimate.
 - **No lockouts:** entry is unlimited and every clear pays relics. The boss's bonus chest costs one Fortune charge.
 - **Bangungot's completion reward** pays on the first clear only, so relic prices hold.
 - **Each instance's guide stands at the camp of the band** that matches its monster levels. Nidhoggur's Nest and the
@@ -367,6 +370,8 @@ unlimited entry, the bonus chest on a Fortune charge, and the exchange on the po
 hours to each item.
 
 - [ ] Every relic has a Shard Dust exit
+- [ ] The pace simulation takes each kind of run's length from logged clear times instead of its 15-minute guess, and
+  Venture boss drops are retuned where a shorter run makes them too common
 - [ ] The pace simulation puts the median player at the exchange's top item within about 15 hours
 - [ ] Clear times and spending are logged for review
 
