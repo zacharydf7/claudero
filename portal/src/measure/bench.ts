@@ -47,7 +47,7 @@ export function expected(game: Game, bench: BenchCase): number {
   return expectedDamage(game, status, target, skill, bench.level ?? 1);
 }
 
-/** Makes the build as a character on its own account, which logs in as bench<id> with the password "test". */
+/** Makes the build as a character on its own account, which logs in as bench<id> with the password "tester". */
 export async function createCharacter(db: Connection, game: Game, id: number, build: Build,
   name = `Bench${id - FIRST_ID}`): Promise<void> {
   for (const table of ["inventory", "skill", "bonus_script", "sc_data", "char_reg_num"]) {
@@ -55,7 +55,7 @@ export async function createCharacter(db: Connection, game: Game, id: number, bu
   }
   await db.query("DELETE FROM `char` WHERE char_id = ?", [id]);
   await db.query("DELETE FROM login WHERE account_id = ?", [id]);
-  await db.query("INSERT INTO login (account_id, userid, user_pass, sex, group_id) VALUES (?, ?, MD5('test'), 'M', 99)",
+  await db.query("INSERT INTO login (account_id, userid, user_pass, sex, group_id) VALUES (?, ?, MD5('tester'), 'M', 99)",
     [id, `bench${id}`]);
   const s = build.stats;
   await db.query(

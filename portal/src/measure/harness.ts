@@ -13,7 +13,7 @@ export const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve
 
 /** Logs the account's character in the given slot in, runs the work, and logs it out. */
 export async function whileLoggedIn<T>(user: string, slot: number, work: () => Promise<T>): Promise<T> {
-  const session = await connect({ host: "127.0.0.1", loginPort: 6901, user, password: "test", slot });
+  const session = await connect({ host: "127.0.0.1", loginPort: 6901, user, password: "tester", slot });
   try {
     await sleep(3000);
     return await work();

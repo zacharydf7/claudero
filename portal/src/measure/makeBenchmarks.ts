@@ -1,6 +1,6 @@
 // Makes a band's benchmark characters on the test server (deploy/testserver.sh), for playtests: each class's fresh or
 // invested build from benchmarks.json (report.ts writes it), as "<class> F<band>" or "<class> I<band>". Each has its
-// own account, which logs in as bench<id> with the password "test", and starts in Prontera; the accounts are GMs, so
+// own account, which logs in as bench<id> with the password "tester", and starts in Prontera; the accounts are GMs, so
 // @warp reaches the band's maps. Capped builds raise their layers with bonuses no item carries, so they stay in the
 // calculator.
 //   node src/measure/makeBenchmarks.ts <band> [fresh|invested] [class]

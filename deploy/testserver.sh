@@ -7,7 +7,7 @@
 #   deploy/testserver.sh sql      runs SQL from stdin (or the arguments) on its database
 # Everything it writes goes to $CLAUDERO_TEST_DATA (default ~/claudero-test), outside the repo, and is never
 # published. The servers listen on this PC only: login 127.0.0.1:6901, database 127.0.0.1:3308. Each character's
-# account logs in as test<account id> with the password "test".
+# account logs in as test<account id> with the password "tester" (the client wants at least 6 characters).
 set -euo pipefail
 repo="$(cd "$(dirname "$0")/.." && pwd)"
 data="${CLAUDERO_TEST_DATA:-$HOME/claudero-test}"
@@ -80,7 +80,7 @@ up() {
     sql <<'SQL'
 UPDATE login SET user_pass = MD5(user_pass) WHERE account_id = 1;
 INSERT INTO login (account_id, userid, user_pass, sex, group_id)
-SELECT DISTINCT account_id, CONCAT('test', account_id), MD5('test'), 'M', 99 FROM `char`;
+SELECT DISTINCT account_id, CONCAT('test', account_id), MD5('tester'), 'M', 99 FROM `char`;
 CREATE TABLE bench_case (id INT AUTO_INCREMENT PRIMARY KEY, account_id INT NOT NULL, char_id INT NOT NULL,
     mob_id INT NOT NULL, skill_id INT NOT NULL DEFAULT 0, skill_lv INT NOT NULL DEFAULT 0,
     ground TINYINT NOT NULL DEFAULT 0, actions INT NOT NULL, wait_ms INT NOT NULL, bonus VARCHAR(255) NOT NULL DEFAULT '',
