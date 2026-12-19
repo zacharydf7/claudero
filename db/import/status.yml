@@ -227,3 +227,16 @@ Body:
     Script: |
       bonus bCastrate, -getstatus(SC_CAMP_STORM, 1);
       bonus bDelayrate, -getstatus(SC_CAMP_STORM, 1);
+  # Each Light only works in its own stance or Universe Stance, so it must not end them. db/re/status.yml marks its own
+  # lists as incorrect: with them, Light of Moon ends the Lunar Stance that the moon kicks it strengthens need.
+  - Status: Lightofmoon
+    EndOnStart:
+      Lunarstance: false
+      Universestance: false
+  - Status: Lightofsun
+    EndOnStart:
+      Universestance: false
+  - Status: Lightofstar
+    EndOnStart:
+      Starstance: false
+      Universestance: false

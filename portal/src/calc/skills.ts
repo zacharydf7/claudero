@@ -27,6 +27,7 @@ const size = (c: C): number => ["Small", "Medium", "Large"].indexOf(c.target.siz
 /** The left-hand piece: a shield for every class that has these skills. */
 const shield = (c: C) => c.status.build.equipment.find((piece) => piece.slot === "EQI_HAND_L");
 const shieldRefine = (c: C): number => shield(c)?.refine ?? 0;
+const shieldAtk = (c: C): number => Math.trunc(c.status.shieldWeight / 10) + 4 * shieldRefine(c);
 /** Assumes a full cart: max_cart_weight (8000, kept in tenths) plus 500 per Cart Remodeling level. */
 const cart = (c: C): number => 80000 + 5000 * skill(c, "GN_REMODELING_CART");
 /** pc_checkskill_imperial_guard(sd, 3) */
@@ -199,7 +200,7 @@ const MODELS: Record<string, Entry> = {
   } },
   CR_ACIDDEMONSTRATION: { ratio: (r, c) => r - 100 + 200 * c.level + st(c).int + (c.target.monster.vit ?? 0) },
   CR_HOLYCROSS: { ratio: (r, c) => r + (weapon(c, "2hSpear") ? 70 : 35) * c.level },
-  CR_SHIELDBOOMERANG: { ratio: (r, c) => r - 100 + 80 * c.level },
+  CR_SHIELDBOOMERANG: { ratio: (r, c) => r - 100 + 80 * c.level, base: shieldAtk },
   CR_SHIELDCHARGE: { ratio: (r, c) => r + 20 * c.level },
   DC_THROWARROW: { ratio: (r, c) => r + 10 + 40 * c.level },
   DK_DRAGONIC_AURA: { ratio: (r, c) =>
@@ -261,7 +262,7 @@ const MODELS: Record<string, Entry> = {
   GN_CARTCANNON: { ratio: (r, c) => {
     const remodel = skill(c, "GN_REMODELING_CART");
     return reLevel(r - 100 + (250 + 20 * remodel) * c.level + Math.trunc(2 * st(c).int / (6 - remodel)), c, 100);
-  }, hits: (c) => on(c, "SC_BIONIC_WOODENWARRIOR") ? 2 : 1, area: true },
+  }, hits: (c) => on(c, "SC_BIONIC_WOODENWARRIOR") ? 2 : 1, element: "Arrow", area: true },
   GN_CART_TORNADO: { ratio: (r, c) => {
     const strength = Math.min(c.status.build.stats.str, 120);
     const ratio = r - 100 + 200 * c.level + Math.trunc(Math.trunc(cart(c) / 10) / (150 - strength)) +
@@ -272,7 +273,7 @@ const MODELS: Record<string, Entry> = {
   // reaching 1 cell around it, so 9 in 25 hit.
   GN_CRAZYWEED: { ratio: crazyWeed, hits: (c) => (3 + Math.trunc(c.level / 2)) * 2 * 9 / 25, area: true },
   GN_CRAZYWEED_ATK: { ratio: crazyWeed, area: true },
-  GN_DEMONIC_FIRE: { ratio: (r, c) => {
+  GN_DEMONIC_FIRE: { lasting: true, ratio: (r, c) => {
     if (c.level > 20) return r + 10 + 20 * (c.level - 20) + 10 * st(c).int;
     if (c.level > 10) return reLevel(r + 10 + 20 * (c.level - 10) + st(c).int + job(c), c, 100);
     return r + 10 + 20 * c.level;
@@ -287,8 +288,9 @@ const MODELS: Record<string, Entry> = {
   GN_WALLOFTHORN: { ratio: (r, c) => r + 10 * c.level, area: true },
   // Treats bosses as status-immune: the monster data has no StatusImmune mode.
   GS_BULLSEYE: { ratio: (r, c) => race(c, "brute", "demihuman") && !c.target.boss ? r + 400 : r },
+  // Expected hits on a monster beside the caster: 10 strikes, each with a 36% chance.
   GS_DESPERADO: { ratio: (r, c) => on(c, "SC_FALLEN_ANGEL") ? (r + 50 * (c.level - 1)) * 2 : r + 50 * (c.level - 1),
-    area: true },
+    hits: () => 3.6, area: true },
   GS_DISARM: { ratio: (r) => r },
   GS_DUST: { ratio: (r, c) => r + 50 * c.level },
   GS_FULLBUSTER: { ratio: (r, c) => r + 100 * (c.level + 2) },
@@ -402,7 +404,7 @@ const MODELS: Record<string, Entry> = {
   LG_RAYOFGENESIS: { ratio: (r, c) => reLevel(r - 100 + 350 * c.level + 3 * st(c).int, c, 100), area: true },
   LG_SHIELDPRESS: { ratio: (r, c) => reLevel(r - 100 + 200 * c.level + c.status.build.stats.str +
     (on(c, "SC_SHIELD_POWER") ? 15 * c.level * skill(c, "IG_SHIELD_MASTERY") : 0) +
-    (shield(c) ? Math.trunc(c.status.shieldWeight / 10) : 0), c, 100), constant: (c) => st(c).vit * shieldRefine(c) },
+    (shield(c) ? Math.trunc(c.status.shieldWeight / 10) : 0), c, 100), flat: (c) => st(c).vit * shieldRefine(c) },
   LK_HEADCRUSH: { ratio: (r, c) => r + 40 * c.level },
   // Assumes no Break Neck on the target.
   LK_JOINTBEAT: { ratio: (r, c) => r + 10 * c.level - 50 },
@@ -454,7 +456,7 @@ const MODELS: Record<string, Entry> = {
   MT_SPARK_BLASTER: { ratio: (r, c) => reLevel(r - 100 + 600 + 1400 * c.level + 5 * st(c).pow, c, 100), area: true },
   MT_TRIPLE_LASER: { ratio: (r, c) => reLevel(r - 100 + 650 + 1150 * c.level + 12 * st(c).pow, c, 100) },
   NC_ARMSCANNON: { ratio: (r, c) => reLevel(r - 100 + 400 + 350 * c.level, c, 100),
-    hits: (c) => on(c, "SC_ABR_DUAL_CANNON") ? 2 : 1, area: true },
+    hits: (c) => on(c, "SC_ABR_DUAL_CANNON") ? 2 : 1, element: "Arrow", area: true },
   NC_AXEBOOMERANG: {
     ratio: (r, c) => reLevel(r + 150 + 50 * c.level + Math.trunc(c.status.weapon.weight / 10), c, 100) },
   NC_AXETORNADO: { ratio: (r, c) => reLevel(r - 100 + 200 + 180 * c.level + 2 * st(c).vit +
@@ -463,7 +465,7 @@ const MODELS: Record<string, Entry> = {
     hits: (c) => on(c, "SC_ABR_DUAL_CANNON") ? 2 : 1 },
   NC_COLDSLOWER: { ratio: (r, c) => reLevel(r + 200 + 300 * c.level, c, 150), area: true },
   NC_FLAMELAUNCHER: { ratio: (r, c) => reLevel(r + 200 + 300 * c.level, c, 150) },
-  NC_MAGMA_ERUPTION: { ratio: (r, c) => r + 350 + 50 * c.level, area: true },
+  NC_MAGMA_ERUPTION: { ratio: (r, c) => r + 350 + 50 * c.level, burn: (c) => 2 * (800 + 200 * c.level), area: true },
   NC_PILEBUNKER: { ratio: (r, c) => reLevel(r + 200 + 100 * c.level + st(c).str, c, 100) },
   NC_POWERSWING: { ratio: (r, c) => {
     const ratio = reLevel(r - 100 + Math.trunc((st(c).str + st(c).dex) / 2) + 300 + 100 * c.level, c, 100);
@@ -524,9 +526,8 @@ const MODELS: Record<string, Entry> = {
   }, area: true },
   PA_PRESSURE: { ratio: (r, c) => reLevel(r - 100 + 500 + 150 * c.level, c, 100) },
   // Renewal sets the ratio outright, dropping the incoming bonuses; the flat bonus is the expected value of its roll.
-  PA_SHIELDCHAIN: { ratio: (_r, c) => {
-    const ratio = reLevel(-100 + 300 + 200 * c.level +
-      (shield(c) ? Math.trunc(c.status.shieldWeight / 10) + 4 * shieldRefine(c) : 0) +
+  PA_SHIELDCHAIN: { base: shieldAtk, element: "Neutral", ratio: (_r, c) => {
+    const ratio = reLevel(-100 + 300 + 200 * c.level + shieldAtk(c) +
       (on(c, "SC_SHIELD_POWER") ? 14 * c.level * skill(c, "IG_SHIELD_MASTERY") : 0), c, 100);
     return on(c, "SC_SHIELD_POWER") ? pct(ratio, 50) : ratio;
   }, constant: (c) => {
@@ -534,7 +535,8 @@ const MODELS: Record<string, Entry> = {
     const bonus = Math.trunc(7 * c.status.shieldWeight / 100) + (c.level + shieldRefine(c)) ** 2;
     return bonus > 100 ? Math.trunc((100 + bonus) / 2) : 100;
   } },
-  PR_MAGNUS: { ratio: (r, c) => c.target.element === "Undead" || race(c, "demon") ? r + 30 : r, area: true },
+  PR_MAGNUS: { ratio: (r, c) => c.target.element === "Undead" || race(c, "demon") ? r + 30 : r, lasting: true,
+    area: true },
   RA_AIMEDBOLT: { ratio: (r, c) =>
     reLevel(on(c, "SC_FEARBREEZE") ? r - 100 + 800 + 35 * c.level : r - 100 + 500 + 20 * c.level, c, 100) },
   RA_ARROWSTORM: { ratio: (r, c) =>
@@ -560,6 +562,7 @@ const MODELS: Record<string, Entry> = {
   RK_WINDCUTTER: { ratio: (r, c) =>
     reLevel(r - 100 + (weapon(c, "2hSword") ? 250 : weapon(c, "1hSpear", "2hSpear") ? 400 : 300) * c.level, c, 100),
   hits: (c) => weapon(c, "2hSword") ? 2 : 1, area: true },
+  // Assumes the target doesn't have its debuff yet, which adds up to 50% to Neutral damage.
   RL_AM_BLAST: { ratio: (r, c) => r - 100 + 3500 + 300 * c.level },
   RL_BANISHING_BUSTER: { ratio: (r, c) => reLevel(r - 100 + 1000 + 200 * c.level, c, 100) },
   // Assumes no Crimson Marker on the target (one doubles it).
@@ -569,11 +572,13 @@ const MODELS: Record<string, Entry> = {
   RL_FIRE_RAIN: { ratio: (r, c) => r - 100 + 3500 + 300 * c.level, area: true },
   // Assumes 10 coins and no Crimson Marker on the target.
   RL_HAMMER_OF_GOD: { ratio: (r, c) => reLevel(r - 100 + 100 * c.level + 150 * 10, c, 100), area: true },
-  // Assumes the Flicker explosion; a mine set off directly is 200 + 200 per level.
-  RL_H_MINE: { ratio: (r, c) => r - 100 + 500 + 300 * c.level },
+  // The direct hit, without Flicker setting the mine off.
+  RL_H_MINE: { ratio: (r, c) => r - 100 + 200 + 200 * c.level },
   RL_MASS_SPIRAL: { ratio: (r, c) => r - 100 + 200 * c.level },
   RL_QD_SHOT: { ratio: (r) => r, hits: (c) => 1 + Math.trunc(job(c) / 20) },
-  RL_R_TRIP: { ratio: (r, c) => reLevel(r - 100 + 350 * c.level, c, 100), area: true },
+  // It hits again when it can't knock the target back.
+  RL_R_TRIP: { ratio: (r, c) => reLevel(r - 100 + 350 * c.level, c, 100), area: true,
+    second: { ratio: (r, c) => c.target.boss ? r - 100 + 300 + 300 * c.level : 0 } },
   RL_R_TRIP_PLUSATK: { ratio: (r, c) => r - 100 + 300 + 300 * c.level },
   RL_SLUGSHOT: { ratio: (r, c) => (r - 100 + 1200 * c.level) * (2 + size(c)) },
   RL_S_STORM: { ratio: (r, c) => r - 100 + 1700 + 200 * c.level, area: true },
@@ -635,7 +640,7 @@ const MODELS: Record<string, Entry> = {
   SJ_FULLMOONKICK: { ratio: (r, c) => lightOf(c, "SC_LIGHTOFMOON", reLevel(r + 1000 + 100 * c.level, c, 100)),
     area: true },
   SJ_NEWMOONKICK: { ratio: (r, c) => r + 600 + 100 * c.level, area: true },
-  SJ_PROMINENCEKICK: { ratio: (r, c) => r + 50 + 50 * c.level, area: true },
+  SJ_PROMINENCEKICK: { ratio: (r, c) => r + 50 + 50 * c.level, element: "Fire", hits: () => 2, area: true },
   SJ_SOLARBURST: { ratio: (r, c) => lightOf(c, "SC_LIGHTOFSUN", reLevel(r + 900 + 220 * c.level, c, 100)), area: true },
   SJ_STAREMPEROR: { ratio: (r, c) => r + 700 + 200 * c.level, area: true },
   SKE_ALL_IN_THE_SKY: { ratio: (r, c) => r - 100 + 250 + 1200 * c.level + 5 * st(c).pow,
@@ -699,11 +704,13 @@ const MODELS: Record<string, Entry> = {
   SOA_TALISMAN_OF_WHITE_TIGER: { ratio: (r, c) => reLevel(r - 100 + 400 + 1000 * c.level +
     15 * c.level * skill(c, "SOA_TALISMAN_MASTERY") + 5 * st(c).spl + (on(c, "SC_T_FIFTH_GOD") ? 400 * c.level : 0),
   c, 100), area: true },
+  // Its cloud raises Poison damage by 5% a level (SC_CLOUD_POISON).
   SO_CLOUD_KILL: { ratio: (r, c) => {
     let ratio = reLevel(r - 100 + 40 * c.level + 3 * st(c).int, c, 100);
     if (on(c, "SC_CURSED_SOIL_OPTION")) ratio += job(c);
-    return on(c, "SC_DEEP_POISONING_OPTION") ? pct(ratio, 1500) : ratio;
-  }, area: true },
+    if (on(c, "SC_DEEP_POISONING_OPTION")) ratio = pct(ratio, 1500);
+    return pct(ratio, 5 * c.level);
+  }, lasting: true, area: true },
   SO_DIAMONDDUST: { ratio: (r, c) => reLevel(r - 100 + 2 * st(c).int + 300 * skill(c, "SA_FROSTWEAPON") +
     st(c).int * c.level, c, 100) + (on(c, "SC_COOLER_OPTION") ? 5 * job(c) : 0), area: true },
   SO_EARTHGRAVE: { ratio: (r, c) => reLevel(r - 100 + 2 * st(c).int + 300 * skill(c, "SA_SEISMICWEAPON") +
@@ -716,7 +723,7 @@ const MODELS: Record<string, Entry> = {
     (on(c, "SC_CURSED_SOIL_OPTION") ? 5 * job(c) : 0), area: true },
   SO_PSYCHIC_WAVE: { ratio: (r, c) => reLevel(r - 100 + 70 * c.level + 3 * st(c).int, c, 100) +
     (["SC_HEATER_OPTION", "SC_COOLER_OPTION", "SC_BLAST_OPTION", "SC_CURSED_SOIL_OPTION"].some((sc) => on(c, sc)) ? 20
-      : 0), hits: (c) => weapon(c, "Staff", "2hStaff", "Book") ? 2 : 1, area: true },
+      : 0), hits: (c) => weapon(c, "Staff", "2hStaff", "Book") ? 2 : 1, lasting: true, area: true },
   SO_VARETYR_SPEAR: { ratio: (r, c) => reLevel(r - 100 + Math.trunc((2 * st(c).int +
     150 * (skill(c, "SO_STRIKING") + skill(c, "SA_LIGHTNINGLOADER")) + Math.trunc(st(c).int * c.level / 2)) / 3), c,
   100) + (on(c, "SC_BLAST_OPTION") ? 5 * job(c) : 0), area: true },
@@ -731,7 +738,7 @@ const MODELS: Record<string, Entry> = {
   SR_GATEOFHELL: { ratio: (r, c) => {
     const ratio = reLevel(r - 100 + 500 * c.level, c, 100);
     return on(c, "SC_GT_REVITALIZE") ? pct(ratio, 30) : ratio;
-  }, constant: (c) => c.status.maxSp * (1 + Math.trunc(c.level * 2 / 10)) + 10 * base(c) },
+  }, flat: (c) => c.status.maxSp * (1 + Math.trunc(c.level * 2 / 10)) + 10 * base(c) },
   SR_GENTLETOUCH_QUIET: { ratio: (r, c) => reLevel(r - 100 + 100 * c.level + st(c).dex, c, 100) },
   SR_HOWLINGOFLION: { ratio: (r, c) => reLevel(r - 100 + 500 * c.level, c, 100), area: true },
   // Assumes the target isn't knocked into a wall.
@@ -753,14 +760,14 @@ const MODELS: Record<string, Entry> = {
     const sp = Math.trunc(c.status.maxSp * (5 + c.level) / 100);
     const ratio = reLevel(r - 100 + Math.trunc((hp + sp) / 4), c, 100);
     return on(c, "SC_GT_REVITALIZE") ? pct(ratio, 30) : ratio;
-  }, constant: (c) => 240 * c.level + 40 * c.target.level, area: true },
+  }, flat: (c) => 240 * c.level + 40 * c.target.level, area: true },
   SR_WINDMILL: { ratio: (r, c) => reLevel(r - 100 + base(c) + st(c).dex, c, 100), area: true },
   SS_ANKOKURYUUAKUMU: { ratio: (r, c) => reLevel(r - 100 + 15500 * c.level + 5 * st(c).spl, c, 100), area: true },
   SS_ANTENPOU: { ratio: (r, c) => reLevel(r - 100 + 450 + 950 * c.level + 5 * st(c).spl, c, 100), area: true },
   SS_FUUMAKOUCHIKU: { ratio: (r, c) => reLevel(r - 100 + 900 + 1750 * c.level +
-    100 * c.level * skill(c, "SS_FUUMASHOUAKU") + 5 * st(c).pow, c, 100), area: true },
+    100 * c.level * skill(c, "SS_FUUMASHOUAKU") + 5 * st(c).pow, c, 100), element: "Arrow", area: true },
   SS_FUUMASHOUAKU: { ratio: (r, c) => reLevel(r - 100 + 850 + 350 * c.level +
-    5 * c.level * skill(c, "SS_FUUMAKOUCHIKU") + 5 * st(c).pow, c, 100), area: true },
+    5 * c.level * skill(c, "SS_FUUMAKOUCHIKU") + 5 * st(c).pow, c, 100), element: "Arrow", area: true },
   SS_HITOUAKUMU: { ratio: (r, c) => reLevel(r - 100 + 18000 + 5 * st(c).pow, c, 100), area: true },
   SS_KAGEAKUMU: { ratio: (r, c) => reLevel(r - 100 + 18000 + 5 * st(c).pow, c, 100), area: true },
   SS_KAGEGARI: { ratio: (r, c) => reLevel(r - 100 + 600 + 900 * c.level + 5 * c.level * skill(c, "SS_KAGEGISSEN") +
@@ -799,22 +806,24 @@ const MODELS: Record<string, Entry> = {
   // Envenom's ATK, which the game adds as mastery ATK before the ratio.
   TF_POISON: { ratio: (r) => r, mastery: (c) => 15 * c.level },
   TF_SPRINKLESAND: { ratio: (r) => r + 30 },
-  TK_COUNTER: { ratio: (r, c) => r + 90 + 30 * c.level, constant: tkRun },
-  TK_DOWNKICK: { ratio: (r, c) => r + 60 + 20 * c.level, constant: tkRun },
+  TK_COUNTER: { ratio: (r, c) => r + 90 + 30 * c.level, flat: tkRun },
+  TK_DOWNKICK: { ratio: (r, c) => r + 60 + 20 * c.level, flat: tkRun },
   // Assumes a plain kick, not from Tumbling or a run.
   TK_JUMPKICK: { ratio: (r, c) => r - 70 + 10 * c.level },
-  TK_STORMKICK: { ratio: (r, c) => r + 60 + 20 * c.level, constant: tkRun, area: true },
-  TK_TURNKICK: { ratio: (r, c) => r + 90 + 30 * c.level, constant: tkRun, area: true },
-  TR_METALIC_FURY: { ratio: (r, c) => reLevel(r - 100 + 3850 * c.level, c, 100), area: true },
+  TK_STORMKICK: { ratio: (r, c) => r + 60 + 20 * c.level, flat: tkRun, area: true },
+  TK_TURNKICK: { ratio: (r, c) => r + 90 + 30 * c.level, flat: tkRun, area: true },
+  TR_METALIC_FURY: { ratio: (r, c) => reLevel(r - 100 + 3850 * c.level, c, 100), element: "Arrow", area: true },
   TR_RHYTHMICAL_WAVE: { ratio: (r, c) => reLevel(r - 100 + 250 + 3650 * c.level + 25 * skill(c, "TR_STAGE_MANNER") +
-    5 * st(c).spl + (on(c, "SC_MYSTIC_SYMPHONY") ? 200 + 1000 * c.level : 0), c, 100), area: true },
+    5 * st(c).spl + (on(c, "SC_MYSTIC_SYMPHONY") ? 200 + 1000 * c.level : 0), c, 100), element: "Arrow",
+    area: true },
   TR_RHYTHMSHOOTING: { ratio: (r, c) => symphony(c, reLevel(r - 100 + 550 + 950 * c.level +
     (skill(c, "TR_STAGE_MANNER") > 0 ? 5 * st(c).con : 0), c, 100)) },
   TR_ROSEBLOSSOM: { ratio: (r, c) => symphony(c, reLevel(r - 100 + 200 + 2000 * c.level +
     (skill(c, "TR_STAGE_MANNER") > 0 ? 3 * st(c).con : 0), c, 100)) },
   TR_ROSEBLOSSOM_ATK: { ratio: (r, c) => symphony(c, reLevel(r - 100 + 250 + 2800 * c.level +
     (skill(c, "TR_STAGE_MANNER") > 0 ? 3 * st(c).con : 0), c, 100)), area: true },
-  TR_SOUNDBLEND: { ratio: (r, c) => symphony(c, reLevel(r - 100 + 120 * c.level + 5 * st(c).spl, c, 100)) },
+  TR_SOUNDBLEND: { ratio: (r, c) => symphony(c, reLevel(r - 100 + 120 * c.level + 5 * st(c).spl, c, 100)),
+    element: "Arrow" },
   WH_CRESCIVE_BOLT: { ratio: (r, c) => {
     let ratio = reLevel(r - 100 + 500 + 1300 * c.level + 5 * st(c).con, c, 100);
     if (on(c, "SC_CRESCIVEBOLT")) ratio = pct(ratio, 20 * val(c, "SC_CRESCIVEBOLT"));
@@ -855,8 +864,8 @@ const MODELS: Record<string, Entry> = {
   WL_DRAINLIFE: { ratio: (r, c) => reLevel(r - 100 + 200 * c.level + st(c).int, c, 100) },
   WL_EARTHSTRAIN: { ratio: (r, c) => reLevel(r - 100 + 1000 + 600 * c.level, c, 100), area: true },
   WL_FROSTMISTY: { ratio: (r, c) => reLevel(r - 100 + 200 + 100 * c.level, c, 100), area: true },
-  // The fire hit; the dark follow-up adds 200 per level over 3 hits.
-  WL_HELLINFERNO: { ratio: (r, c) => reLevel(r - 100 + 400 * c.level, c, 100), area: true },
+  WL_HELLINFERNO: { ratio: (r, c) => reLevel(r - 100 + 400 * c.level, c, 100), area: true,
+    second: { ratio: (r, c) => reLevel(r - 100 + 600 * c.level, c, 100), element: "Dark", hits: () => -3 } },
   WL_JACKFROST: { ratio: (r, c) => reLevel(r - 100 + 1000 + 300 * c.level, c, 100), area: true },
   WL_SOULEXPANSION: { ratio: (r, c) => reLevel(r - 100 + 1000 + 200 * c.level + st(c).int, c, 100), area: true },
   WL_SUMMON_ATK_FIRE: summonBall,
@@ -871,7 +880,7 @@ const MODELS: Record<string, Entry> = {
   WM_GREAT_ECHO: { ratio: (r, c) => reLevel(r - 100 + 250 + 500 * c.level + 50 * skill(c, "WM_LESSON"), c, 100),
     area: true },
   WM_METALICSOUND: { ratio: (r, c) => reLevel(r - 100 + 120 * c.level + 60 * skill(c, "WM_LESSON"), c, 100) },
-  WM_REVERBERATION: { ratio: (r, c) => reLevel(r - 100 + 700 + 300 * c.level, c, 100), area: true },
+  WM_REVERBERATION: { ratio: (r, c) => reLevel(r - 100 + 700 + 300 * c.level, c, 100), element: "Arrow", area: true },
   WM_SEVERE_RAINSTORM_MELEE: { ratio: (r, c) =>
     reLevel(r - 100 + 100 * c.level + Math.trunc(st(c).dex / 300) + Math.trunc(st(c).agi / 200), c, 100), area: true },
   WS_CARTTERMINATION: { ratio: (r, c) => r + Math.trunc(cart(c) / Math.max(1, 10 * (16 - c.level))) - 100 },
@@ -882,10 +891,12 @@ const MODELS: Record<string, Entry> = {
   WZ_FROSTNOVA: { ratio: (r, c) => r + 10 * c.level, area: true },
   WZ_HEAVENDRIVE: { ratio: (r) => r + 25, area: true },
   WZ_JUPITEL: { ratio: (r) => r },
-  WZ_METEOR: { ratio: (r) => r + 25, area: true },
+  // One meteor every interval; each covers the target wherever in the area it lands.
+  WZ_METEOR: { ratio: (r) => r + 25, lasting: true, area: true },
   WZ_SIGHTBLASTER: { ratio: (r) => r + 500 },
   WZ_SIGHTRASHER: { ratio: (r, c) => r + 20 * c.level, area: true },
-  WZ_STORMGUST: { ratio: (r, c) => r - 30 + 50 * c.level, area: true },
+  // Assumes the target stays unfrozen: ice takes less from Water.
+  WZ_STORMGUST: { ratio: (r, c) => r - 30 + 50 * c.level, lasting: true, area: true },
   WZ_VERMILION: { ratio: (r, c) => r + 300 + 100 * c.level, area: true },
   WZ_WATERBALL: { ratio: (r, c) => r + 30 * c.level },
 };

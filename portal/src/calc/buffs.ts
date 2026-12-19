@@ -54,12 +54,26 @@ const SELF_BUFFS: Array<Array<[skill: string, sc: string, from?: number]>> = [
   [["SP_SOULFAIRY", "SC_SOULFAIRY"], ["SP_SOULFALCON", "SC_SOULFALCON"]],
 ];
 
-/** Every buff the build's character can keep on itself, at the level it has learned. */
-export function selfBuffs(game: Game, build: Build): Array<{ skill: string; sc: string; level: number }> {
+/**
+ * The buffs that end in a state a skill needs, by skill_db's State: those getting into a mado ends (MadoCancel in
+ * status.yml), and what Sun Stance takes the place of.
+ */
+export const STATE_ENDS: Record<string, Set<string>> = {
+  Mado: new Set(["SC_LOUD", "SC_ADRENALINE", "SC_WEAPONPERFECTION", "SC_MAXIMIZEPOWER", "SC_MAXOVERTHRUST",
+    "SC_OVERTHRUST"]),
+  Sunstance: new Set(["SC_LIGHTOFMOON", "SC_UNIVERSESTANCE", "SC_STARSTANCE"]),
+};
+
+/**
+ * Every buff the build's character can keep on itself, at the level it has learned. For a skill, only those it can
+ * have up while using it.
+ */
+export function selfBuffs(game: Game, build: Build, use?: string): Array<{ skill: string; sc: string; level: number }> {
   const type = weaponType(game, build);
-  const usable = ([skill, , from = 1]: [string, string, number?]) => {
+  const ended = use === undefined ? undefined : STATE_ENDS[game.skill(use).state ?? ""];
+  const usable = ([skill, sc, from = 1]: [string, string, number?]) => {
     const weapons = game.skill(skill).weapons;
-    return (build.skills[skill] ?? 0) >= from && (!weapons?.length || weapons.includes(type));
+    return (build.skills[skill] ?? 0) >= from && (!weapons?.length || weapons.includes(type)) && !ended?.has(sc);
   };
   return SELF_BUFFS.flatMap((group) => {
     const [skill, sc] = group.find(usable) ?? [];
@@ -67,8 +81,11 @@ export function selfBuffs(game: Game, build: Build): Array<{ skill: string; sc: 
   });
 }
 
-/** The build with its self-buffs up, and the spheres of Summon Spirit Sphere or the 10 coins of Flip the Coin. */
-export function withSelfBuffs(game: Game, build: Build): Build {
-  return { ...build, buffs: Object.fromEntries(selfBuffs(game, build).map(({ sc, level }) => [sc, level])),
+/**
+ * The build with its self-buffs up, those it can have while using the skill if given one, and the spheres of Summon
+ * Spirit Sphere or the 10 coins of Flip the Coin.
+ */
+export function withSelfBuffs(game: Game, build: Build, skill?: string): Build {
+  return { ...build, buffs: Object.fromEntries(selfBuffs(game, build, skill).map(({ sc, level }) => [sc, level])),
     spheres: build.skills.GS_GLITTERING ? 10 : build.skills.MO_CALLSPIRITS ?? 0 };
 }

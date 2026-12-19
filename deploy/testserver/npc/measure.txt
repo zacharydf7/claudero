@@ -26,22 +26,25 @@ OnInit:
 
 OnCase:
 	.@id = $@BenchCase;
-	query_sql "SELECT `account_id`, `mob_id`, `skill_id`, `skill_lv`, `ground`, `actions`, `wait_ms`, `bonus`, `rest_ms`, `spheres`, `buffs`, `incoming` FROM `bench_case` WHERE `id` = " + .@id,
-		.@aid, .@mob, .@skill, .@lv, .@ground, .@actions, .@wait, .@bonus$, .@rest, .@spheres, .@buffs$, .@incoming;
+	query_sql "SELECT `account_id`, `mob_id`, `skill_id`, `skill_lv`, `ground`, `actions`, `wait_ms`, `bonus`, `rest_ms`, `spheres`, `buffs`, `incoming`, `mount`, `pre` FROM `bench_case` WHERE `id` = " + .@id,
+		.@aid, .@mob, .@skill, .@lv, .@ground, .@actions, .@wait, .@bonus$, .@rest, .@spheres, .@buffs$, .@incoming, .@mount$, .@pre$;
 	attachrid .@aid;
 	if (.@incoming)
 		callsub S_Incoming, .@id, .@mob, .@actions, .@wait, .@bonus$;
 	else if (.@mob)
-		callsub S_Measure, .@id, .@mob, .@skill, .@lv, .@ground, .@actions, .@wait, .@bonus$, .@rest, .@spheres, .@buffs$;
+		callsub S_Measure, .@id, .@mob, .@skill, .@lv, .@ground, .@actions, .@wait, .@bonus$, .@rest, .@spheres, .@buffs$, .@mount$, .@pre$;
 	else
 		callsub S_Snapshot, .@id;
 	end;
 
 // S_Measure <case>, <mob>, <skill>, <level>, <ground>, <actions>, <wait ms>, "<bonus script>", <rest ms>, <spheres>,
-// "<buffs>"
+// "<buffs>", "<mount>", "<skill before>"
 // The wait runs from the action to reading its damage and the rest from there to the next action, so a short wait
 // with a long rest checks that the action lands in time. The spheres are the spirit spheres held for each action.
-// The buffs, "<skill>,<level>;...", are cast on the character itself first.
+// The buffs, "<skill>,<level>;...", are cast on the character itself first. The mount is what the skill needs, named
+// like skill_db's State. The skill before, "<skill>,<level>,<ms until the action>,<1 to cast it on oneself>", is cast
+// ahead of each action and counts in its damage. Ground is 1 for a skill cast on the monster's cell and 2 for one the
+// character casts on itself.
 S_Measure:
 	.@id = getarg(0);
 	.@skill = getarg(2);
@@ -53,23 +56,38 @@ S_Measure:
 		bonus_script getarg(7), 3600;
 	if (getarg(10) != "")
 		explode(.@cast$, getarg(10), ";");
+	if (getarg(11) == "Cart")
+		setcart 1;
 	for (.@n = 0; .@n < getarraysize(.@cast$); .@n++) {
 		explode(.@buff$, .@cast$[.@n], ",");
 		percentheal 100, 100;
 		addspiritball 10, 5000;	// for the buffs that take spheres or coins
+		callsub S_Souls;
 		unitskilluseid getcharid(3), atoi(.@buff$[0]), atoi(.@buff$[1]);
 		sleep2 5500;
 	}
+	if (getarg(11) == "Mado")
+		setmadogear 1;
+	else if (getarg(11) == "Wug")
+		setoption OPTION_WUG;
+	else if (getarg(11) == "Riding")
+		setriding 1;
+	explode(.@pre$, getarg(12), ",");
 	monster .@map$, .@mx, .@y, "--ja--", getarg(1), 1;
 	.@gid = $@mobid[0];
 	sleep2 1500;
 	for (.@n = 0; .@n < getarg(5); .@n++) {
 		percentheal 100, 100;
+		callsub S_Souls;
 		if (getarg(9)) {
 			delspiritball countspiritball();
 			addspiritball getarg(9), 60000;
 		}
 		getunitdata .@gid, .@before;
+		if (getarg(12) != "") {
+			unitskilluseid getcharid(3), atoi(.@pre$[0]), atoi(.@pre$[1]), atoi(.@pre$[3]) ? getcharid(3) : .@gid;
+			sleep2 atoi(.@pre$[2]);
+		}
 		if (.@skill == 0) {
 			// While a script is attached the player counts as talking to an NPC, which refuses attack requests.
 			.@aid = getcharid(3);
@@ -78,10 +96,10 @@ S_Measure:
 			sleep getarg(6);
 			attachrid .@aid;
 		} else {
-			if (getarg(4))
+			if (getarg(4) == 1)
 				unitskillusepos getcharid(3), .@skill, getarg(3), .@mx, .@y;
 			else
-				unitskilluseid getcharid(3), .@skill, getarg(3), .@gid;
+				unitskilluseid getcharid(3), .@skill, getarg(3), getarg(4) ? getcharid(3) : .@gid;
 			sleep2 getarg(6);
 		}
 		getunitdata .@gid, .@after;
@@ -92,6 +110,12 @@ S_Measure:
 	unitkill .@gid;
 	bonus_script_clear 1;
 	query_sql "UPDATE `bench_case` SET `state` = 2 WHERE `id` = " + .@id;
+	return;
+
+// Soul Reaper's skills and buffs take soul energy.
+S_Souls:
+	if (getskilllv("SP_SOULFAIRY"))
+		atcommand "@soulball 5";
 	return;
 
 // S_Incoming <case>, <mob>, <hits>, <most ms to wait for a hit>, "<bonus script>"

@@ -7,8 +7,8 @@
     { "job": "Merchant", "weapon": "1hAxe", "stats": { "str": 1, "dex": 0.5, "vit": 0.5, "agi": 0.3 } },
     { "job": "Thief", "weapon": "Dagger", "stats": { "str": 1, "agi": 0.8, "dex": 0.4, "luk": 0.3 } },
     { "job": "Taekwon", "weapon": "Fist", "stats": { "str": 1, "agi": 0.7, "dex": 0.4, "vit": 0.3 } },
-    { "job": "Ninja", "weapon": "Dagger", "stats": { "str": 1, "dex": 0.6, "agi": 0.5, "luk": 0.2 } },
-    { "job": "Gunslinger", "weapon": "Rifle", "stats": { "dex": 1, "agi": 0.5, "luk": 0.3, "vit": 0.2 } },
+    { "job": "Ninja", "weapon": "Dagger", "ammo": "Kunai", "stats": { "str": 1, "dex": 0.6, "agi": 0.5, "luk": 0.2 } },
+    { "job": "Gunslinger", "weapon": "Revolver", "ammo": "Bullet", "stats": { "dex": 1, "agi": 0.5, "luk": 0.3, "vit": 0.3 } },
     { "job": "Super_Novice", "weapon": "Mace", "stats": { "agi": 1, "str": 0.8, "dex": 0.4, "luk": 0.4 } }
   ],
   "second": [
@@ -27,8 +27,8 @@
     { "job": "Rogue", "weapon": "Dagger", "stats": { "luk": 1, "str": 0.9, "agi": 0.6, "dex": 0.3 } },
     { "job": "Star_Gladiator", "weapon": "Book", "stats": { "agi": 1, "str": 0.8, "dex": 0.4, "luk": 0.4 } },
     { "job": "Soul_Linker", "weapon": "Staff", "stats": { "int": 1, "dex": 0.8, "vit": 0.4 } },
-    { "job": "Ninja", "weapon": "Dagger", "stats": { "str": 1, "dex": 0.6, "agi": 0.5, "int": 0.3 } },
-    { "job": "Gunslinger", "weapon": "Rifle", "stats": { "dex": 1, "agi": 0.5, "luk": 0.3, "vit": 0.2 } },
+    { "job": "Ninja", "weapon": "Dagger", "ammo": "Kunai", "stats": { "str": 1, "dex": 0.6, "agi": 0.5, "int": 0.3 } },
+    { "job": "Gunslinger", "weapon": "Revolver", "ammo": "Bullet", "stats": { "dex": 1, "agi": 0.5, "luk": 0.3, "vit": 0.3 } },
     { "job": "Super_Novice", "weapon": "Mace", "stats": { "agi": 1, "str": 0.8, "dex": 0.4, "luk": 0.4 } }
   ],
   "third": [
@@ -41,13 +41,13 @@
     { "job": "Wanderer", "weapon": "Whip", "ammo": "Arrow", "stats": { "dex": 1, "agi": 0.5, "int": 0.4, "vit": 0.3 } },
     { "job": "Arch_Bishop", "weapon": "Staff", "stats": { "int": 1, "dex": 0.8, "vit": 0.5 } },
     { "job": "Sura", "weapon": "Knuckle", "stats": { "agi": 1, "str": 0.8, "dex": 0.4, "luk": 0.4 } },
-    { "job": "Mechanic", "weapon": "2hAxe", "stats": { "agi": 1, "str": 0.8, "dex": 0.4, "luk": 0.4 } },
-    { "job": "Genetic", "weapon": "1hSword", "stats": { "luk": 1, "str": 0.9, "agi": 0.6, "dex": 0.3 } },
+    { "job": "Mechanic", "weapon": "2hAxe", "ammo": "Cannon_Ball", "stats": { "agi": 1, "str": 0.8, "dex": 0.4, "luk": 0.4 } },
+    { "job": "Genetic", "weapon": "1hSword", "ammo": "Cannon_Ball", "stats": { "luk": 1, "str": 0.9, "agi": 0.6, "dex": 0.3 } },
     { "job": "Guillotine_Cross", "weapon": "Katar", "stats": { "str": 1, "agi": 0.7, "luk": 0.5, "dex": 0.4 } },
     { "job": "Shadow_Chaser", "weapon": "Bow", "ammo": "Arrow", "stats": { "agi": 1, "dex": 0.8, "str": 0.5, "luk": 0.3 } },
-    { "job": "Kagerou", "weapon": "Dagger", "stats": { "str": 1, "dex": 0.7, "agi": 0.5, "vit": 0.3 } },
-    { "job": "Oboro", "weapon": "Dagger", "stats": { "str": 1, "dex": 0.7, "agi": 0.5, "vit": 0.3 } },
-    { "job": "Rebellion", "weapon": "Revolver", "stats": { "dex": 1, "agi": 0.5, "luk": 0.3, "vit": 0.3 } },
+    { "job": "Kagerou", "weapon": "Dagger", "ammo": "Kunai", "stats": { "str": 1, "dex": 0.7, "agi": 0.5, "vit": 0.3 } },
+    { "job": "Oboro", "weapon": "Dagger", "ammo": "Kunai", "stats": { "str": 1, "dex": 0.7, "agi": 0.5, "vit": 0.3 } },
+    { "job": "Rebellion", "weapon": "Revolver", "ammo": "Bullet", "stats": { "dex": 1, "agi": 0.5, "luk": 0.3, "vit": 0.3 } },
     { "job": "Star_Emperor", "weapon": "Book", "stats": { "luk": 1, "str": 0.9, "agi": 0.6, "dex": 0.3 } },
     { "job": "Soul_Reaper", "weapon": "Staff", "stats": { "int": 1, "dex": 0.8, "vit": 0.4 } }
   ]

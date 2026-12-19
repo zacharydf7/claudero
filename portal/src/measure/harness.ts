@@ -38,6 +38,10 @@ export type CaseRow = {
   /** Buffs the character casts on itself first, as "skill ID,level;..." */
   buffs?: string;
   bonus?: string;
+  /** What the skill needs, named like skill_db's State. */
+  mount?: string;
+  /** A skill cast before each action, as "skill ID,level,milliseconds until the action,1 to cast it on oneself". */
+  pre?: string;
   /** 1 to measure the hits the monster lands on the character instead. */
   incoming?: number;
 };

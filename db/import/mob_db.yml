@@ -1155,7 +1155,7 @@ Body:
     AegisName: A1_MOONLIT_LADY
     Name: Moonlit Lady
     Level: 36
-    Hp: 51200
+    Hp: 62500
     BaseExp: 3000
     JobExp: 2000
     MvpExp: 1350
@@ -1211,7 +1211,7 @@ Body:
     AegisName: A1_PACK_LEADER
     Name: Pack Leader
     Level: 24
-    Hp: 7930
+    Hp: 9330
     BaseExp: 415
     JobExp: 350
     Attack: 29
@@ -1887,7 +1887,7 @@ Body:
     AegisName: A2_CRYPT_MUMMY
     Name: Crypt Mummy
     Level: 37
-    Hp: 4350
+    Hp: 5250
     BaseExp: 400
     JobExp: 475
     Attack: 53
@@ -1937,7 +1937,7 @@ Body:
     AegisName: A2_BOUND_SERVANT
     Name: Bound Servant
     Level: 38
-    Hp: 4440
+    Hp: 5300
     BaseExp: 380
     JobExp: 450
     Attack: 58
@@ -1986,7 +1986,7 @@ Body:
     AegisName: A2_CRYPT_GHOUL
     Name: Crypt Ghoul
     Level: 40
-    Hp: 4890
+    Hp: 5700
     BaseExp: 365
     JobExp: 435
     Attack: 64
@@ -2087,7 +2087,7 @@ Body:
     AegisName: A2_GILDED_MIMIC
     Name: Gilded Mimic
     Level: 54
-    Hp: 9530
+    Hp: 9630
     Sp: 182
     BaseExp: 605
     JobExp: 640
@@ -2141,7 +2141,7 @@ Body:
     AegisName: A2_EMBALMER
     Name: Embalmer
     Level: 40
-    Hp: 10200
+    Hp: 11900
     BaseExp: 340
     JobExp: 310
     Attack: 68
@@ -2188,7 +2188,7 @@ Body:
     AegisName: A2_HIVE_MOTHER
     Name: Hive Mother
     Level: 48
-    Hp: 19000
+    Hp: 20400
     BaseExp: 485
     JobExp: 450
     Attack: 93
@@ -2232,7 +2232,7 @@ Body:
     AegisName: A2_SAWTOOTH
     Name: Old Sawtooth
     Level: 50
-    Hp: 17000
+    Hp: 17900
     BaseExp: 505
     JobExp: 490
     Attack: 110
@@ -2331,7 +2331,7 @@ Body:
     AegisName: A1_FEN_DRAKE
     Name: Fen Drake
     Level: 24
-    Hp: 1870
+    Hp: 2200
     BaseExp: 116
     JobExp: 116
     Attack: 16
@@ -2379,7 +2379,7 @@ Body:
     AegisName: A1_PALE_NEWT
     Name: Pale Newt
     Level: 16
-    Hp: 515
+    Hp: 555
     BaseExp: 99
     JobExp: 79
     Attack: 7
@@ -2425,7 +2425,7 @@ Body:
     AegisName: A1_INK_SQUID
     Name: Ink Squid
     Level: 20
-    Hp: 735
+    Hp: 835
     BaseExp: 95
     JobExp: 88
     Attack: 10
@@ -2471,7 +2471,7 @@ Body:
     AegisName: A1_MIRE_KAPPA
     Name: Mire Kappa
     Level: 22
-    Hp: 1290
+    Hp: 1490
     BaseExp: 104
     JobExp: 101
     Attack: 14
@@ -2515,7 +2515,7 @@ Body:
     AegisName: A1_SILT_CRAB
     Name: Silt Crab
     Level: 19
-    Hp: 750
+    Hp: 840
     BaseExp: 93
     JobExp: 84
     Attack: 10
@@ -2561,7 +2561,7 @@ Body:
     AegisName: A1_BOG_RAT
     Name: Bog Rat
     Level: 17
-    Hp: 510
+    Hp: 555
     BaseExp: 93
     JobExp: 79
     Attack: 8
@@ -2607,7 +2607,7 @@ Body:
     AegisName: A1_MOON_JELLY
     Name: Moon Jelly
     Level: 18
-    Hp: 655
+    Hp: 725
     BaseExp: 93
     JobExp: 83
     Attack: 7
@@ -2651,7 +2651,7 @@ Body:
     AegisName: A1_GLOOM_EEL
     Name: Gloom Eel
     Level: 21
-    Hp: 925
+    Hp: 1060
     BaseExp: 97
     JobExp: 92
     Attack: 12
@@ -2695,7 +2695,7 @@ Body:
     AegisName: A1_MOSSBACK_TURTLE
     Name: Mossback Turtle
     Level: 23
-    Hp: 1940
+    Hp: 2260
     BaseExp: 110
     JobExp: 58
     Attack: 16
@@ -2743,7 +2743,7 @@ Body:
     AegisName: A1_GIANT_DRAGONFLY
     Name: Giant Dragonfly
     Level: 24
-    Hp: 6800
+    Hp: 8000
     BaseExp: 625
     JobExp: 525
     Attack: 28
@@ -2797,7 +2797,7 @@ Body:
     AegisName: A1_TOMB_HOPPER
     Name: Tomb Hopper
     Level: 29
-    Hp: 3210
+    Hp: 3910
     BaseExp: 310
     JobExp: 495
     Attack: 33
@@ -2845,7 +2845,7 @@ Body:
     AegisName: A1_DROWNED_PRISONER
     Name: Drowned Prisoner
     Level: 28
-    Hp: 2970
+    Hp: 3600
     BaseExp: 305
     JobExp: 480
     Attack: 30
@@ -2891,7 +2891,7 @@ Body:
     AegisName: A1_FUNERAL_PUPPET
     Name: Funeral Puppet
     Level: 30
-    Hp: 2750
+    Hp: 3360
     BaseExp: 300
     JobExp: 485
     Attack: 26
@@ -2939,7 +2939,7 @@ Body:
     AegisName: A1_MOONSTONE_SENTINEL
     Name: Moonstone Sentinel
     Level: 31
-    Hp: 4140
+    Hp: 5100
     BaseExp: 335
     JobExp: 530
     Attack: 29
@@ -2985,7 +2985,7 @@ Body:
     AegisName: A1_MOON_ACOLYTE
     Name: Moon Acolyte
     Level: 31
-    Hp: 3670
+    Hp: 4520
     BaseExp: 330
     JobExp: 525
     Attack: 31
@@ -3031,7 +3031,7 @@ Body:
     AegisName: A1_CHAINED_MOURNER
     Name: Chained Mourner
     Level: 29
-    Hp: 3320
+    Hp: 4040
     BaseExp: 320
     JobExp: 505
     Attack: 34
@@ -3077,7 +3077,7 @@ Body:
     AegisName: A1_MOON_FOX
     Name: Moon Fox
     Level: 33
-    Hp: 3950
+    Hp: 4910
     BaseExp: 340
     JobExp: 550
     Attack: 37
@@ -3125,7 +3125,7 @@ Body:
     AegisName: A1_FOXFIRE
     Name: Foxfire
     Level: 33
-    Hp: 3240
+    Hp: 4040
     BaseExp: 315
     JobExp: 505
     Attack: 34
@@ -5833,7 +5833,7 @@ Body:
     AegisName: A1_MASKED_DANCER
     Name: Masked Dancer
     Level: 34
-    Hp: 3840
+    Hp: 4800
     BaseExp: 340
     JobExp: 550
     Attack: 36
@@ -5879,7 +5879,7 @@ Body:
     AegisName: A1_LADYS_SWORN
     Name: Lady's Sworn
     Level: 35
-    Hp: 4880
+    Hp: 6030
     BaseExp: 380
     JobExp: 620
     Attack: 41
@@ -5929,7 +5929,7 @@ Body:
     AegisName: A1_DEADEYE_WARDEN
     Name: Deadeye Warden
     Level: 31
-    Hp: 9210
+    Hp: 11300
     BaseExp: 715
     JobExp: 1150
     Attack: 45
@@ -5979,7 +5979,7 @@ Body:
     AegisName: A1_MOON_HERMIT
     Name: Moon Hermit
     Level: 32
-    Hp: 8650
+    Hp: 10700
     BaseExp: 690
     JobExp: 1120
     Attack: 39
@@ -6029,7 +6029,7 @@ Body:
     AegisName: A1_CRYPT_WARDEN
     Name: Crypt Warden
     Level: 34
-    Hp: 23400
+    Hp: 29300
     BaseExp: 1300
     JobExp: 2140
     Attack: 53
@@ -6195,7 +6195,7 @@ Body:
     AegisName: A1_WITHERED_WILLOW
     Name: Withered Willow
     Level: 18
-    Hp: 1450
+    Hp: 1610
     BaseExp: 215
     JobExp: 148
     Attack: 18
@@ -6239,7 +6239,7 @@ Body:
     AegisName: A1_LOST_WOODSMAN
     Name: Lost Woodsman
     Level: 19
-    Hp: 1990
+    Hp: 2230
     BaseExp: 210
     JobExp: 148
     Attack: 20
@@ -6285,7 +6285,7 @@ Body:
     AegisName: A1_GRAVE_SPORE
     Name: Grave Spore
     Level: 20
-    Hp: 1430
+    Hp: 1620
     BaseExp: 205
     JobExp: 150
     Attack: 18
@@ -6331,7 +6331,7 @@ Body:
     AegisName: A1_WISP
     Name: Wisp
     Level: 21
-    Hp: 1150
+    Hp: 1320
     BaseExp: 205
     JobExp: 151
     Attack: 18
@@ -6375,7 +6375,7 @@ Body:
     AegisName: A1_GHOST_WOLF
     Name: Ghost Wolf
     Level: 22
-    Hp: 2040
+    Hp: 2350
     BaseExp: 200
     JobExp: 154
     Attack: 23
@@ -6421,7 +6421,7 @@ Body:
     AegisName: A1_PUMPKIN_WRAITH
     Name: Pumpkin Wraith
     Level: 23
-    Hp: 2210
+    Hp: 2570
     BaseExp: 200
     JobExp: 155
     Attack: 23
@@ -6467,7 +6467,7 @@ Body:
     AegisName: A1_HOLLOW_ELDER
     Name: Hollow Elder
     Level: 24
-    Hp: 3170
+    Hp: 3730
     BaseExp: 199
     JobExp: 158
     Attack: 25
@@ -6513,7 +6513,7 @@ Body:
     AegisName: A1_WEEPING_MAIDEN
     Name: Weeping Maiden
     Level: 25
-    Hp: 2900
+    Hp: 3430
     BaseExp: 199
     JobExp: 160
     Attack: 24
@@ -6561,7 +6561,7 @@ Body:
     AegisName: A1_JACK_LURKER
     Name: Jack-o'-Lurker
     Level: 26
-    Hp: 3110
+    Hp: 3710
     BaseExp: 191
     JobExp: 155
     Attack: 27
@@ -6609,7 +6609,7 @@ Body:
     AegisName: A1_HANGING_TREE
     Name: Hanging Tree
     Level: 27
-    Hp: 4140
+    Hp: 4980
     BaseExp: 186
     JobExp: 152
     Attack: 29
@@ -6655,7 +6655,7 @@ Body:
     AegisName: A1_LANTERN_GHOST
     Name: Lantern Ghost
     Level: 26
-    Hp: 2770
+    Hp: 3300
     BaseExp: 370
     JobExp: 320
     Attack: 21
@@ -6703,7 +6703,7 @@ Body:
     AegisName: A1_NIGHT_MARE
     Name: Night Mare
     Level: 27
-    Hp: 3900
+    Hp: 4690
     BaseExp: 300
     JobExp: 240
     Attack: 30
@@ -6749,7 +6749,7 @@ Body:
     AegisName: A1_FOREST_WRAITH
     Name: Forest Wraith
     Level: 28
-    Hp: 4820
+    Hp: 5830
     BaseExp: 305
     JobExp: 250
     Attack: 36
@@ -6793,7 +6793,7 @@ Body:
     AegisName: A1_WAILING_BANSHEE
     Name: Wailing Banshee
     Level: 28
-    Hp: 4130
+    Hp: 5000
     BaseExp: 305
     JobExp: 250
     Attack: 30
@@ -6841,7 +6841,7 @@ Body:
     AegisName: A1_HEADLESS_HORSEMAN
     Name: Headless Horseman
     Level: 30
-    Hp: 10300
+    Hp: 12700
     BaseExp: 495
     JobExp: 465
     Attack: 45
@@ -6887,7 +6887,7 @@ Body:
     AegisName: A1_HOLLOW_KING
     Name: Hollow King
     Level: 38
-    Hp: 83800
+    Hp: 100000
     BaseExp: 5000
     JobExp: 3400
     MvpExp: 2250
@@ -7579,7 +7579,7 @@ Body:
     AegisName: A1_OLD_TUSKER
     Name: Old Tusker
     Level: 14
-    Hp: 1550
+    Hp: 1610
     BaseExp: 340
     JobExp: 210
     Attack: 10
@@ -7627,7 +7627,7 @@ Body:
     AegisName: A1_BRIAR_MATRON
     Name: Briar Matron
     Level: 16
-    Hp: 4140
+    Hp: 4450
     BaseExp: 555
     JobExp: 370
     Attack: 12
@@ -7773,7 +7773,7 @@ Body:
     AegisName: A1_MOSSHOPPER
     Name: Mosshopper
     Level: 13
-    Hp: 300
+    Hp: 305
     BaseExp: 85
     JobExp: 60
     Attack: 6
@@ -7819,7 +7819,7 @@ Body:
     AegisName: A1_NUTTHIEF
     Name: Nutthief
     Level: 13
-    Hp: 330
+    Hp: 335
     BaseExp: 88
     JobExp: 62
     Attack: 5
@@ -7867,7 +7867,7 @@ Body:
     AegisName: A1_GLOWFLY
     Name: Glowfly
     Level: 14
-    Hp: 360
+    Hp: 375
     BaseExp: 92
     JobExp: 68
     Attack: 6
@@ -7913,7 +7913,7 @@ Body:
     AegisName: A1_ROOTWORM
     Name: Rootworm
     Level: 15
-    Hp: 430
+    Hp: 460
     BaseExp: 93
     JobExp: 67
     Attack: 7
@@ -7957,7 +7957,7 @@ Body:
     AegisName: A1_SHRIEKROOT
     Name: Shriekroot
     Level: 15
-    Hp: 465
+    Hp: 495
     BaseExp: 99
     JobExp: 74
     Attack: 7
@@ -8005,7 +8005,7 @@ Body:
     AegisName: A1_BLOOMTRAP
     Name: Bloomtrap
     Level: 17
-    Hp: 755
+    Hp: 825
     BaseExp: 100
     JobExp: 81
     Attack: 11
@@ -8049,7 +8049,7 @@ Body:
     AegisName: A1_HOLLOW_BAT
     Name: Hollow Bat
     Level: 18
-    Hp: 630
+    Hp: 700
     BaseExp: 96
     JobExp: 79
     Attack: 11
@@ -8094,7 +8094,7 @@ Body:
     AegisName: A1_PEARL_SNAIL
     Name: Pearl Snail
     Level: 16
-    Hp: 825
+    Hp: 890
     BaseExp: 245
     JobExp: 174
     Attack: 6
@@ -8144,7 +8144,7 @@ Body:
     AegisName: A1_BLOODWING
     Name: Bloodwing
     Level: 18
-    Hp: 2130
+    Hp: 2350
     BaseExp: 260
     JobExp: 197
     Attack: 12
@@ -8194,7 +8194,7 @@ Body:
     AegisName: A1_GLOWFLY_QUEEN
     Name: Glowfly Queen
     Level: 20
-    Hp: 6630
+    Hp: 7510
     BaseExp: 520
     JobExp: 420
     Attack: 16
@@ -8249,7 +8249,7 @@ Body:
     AegisName: A1_BROOD_WORKER
     Name: Brood Worker
     Level: 15
-    Hp: 450
+    Hp: 475
     BaseExp: 96
     JobExp: 72
     Attack: 7
@@ -8299,7 +8299,7 @@ Body:
     AegisName: A1_CORPSE_BLOOM
     Name: Corpse Bloom
     Level: 16
-    Hp: 515
+    Hp: 555
     BaseExp: 91
     JobExp: 74
     Attack: 8
@@ -8345,7 +8345,7 @@ Body:
     AegisName: A1_BROOD_SOLDIER
     Name: Brood Soldier
     Level: 17
-    Hp: 585
+    Hp: 635
     BaseExp: 91
     JobExp: 77
     Attack: 9
@@ -8397,7 +8397,7 @@ Body:
     AegisName: A1_BROOD_NURSE
     Name: Brood Nurse
     Level: 17
-    Hp: 530
+    Hp: 575
     BaseExp: 88
     JobExp: 77
     Attack: 6
@@ -8445,7 +8445,7 @@ Body:
     AegisName: A1_DEAD_DELVER
     Name: Dead Delver
     Level: 18
-    Hp: 870
+    Hp: 965
     BaseExp: 97
     JobExp: 83
     Attack: 12
@@ -8497,7 +8497,7 @@ Body:
     AegisName: A1_ROOT_LURKER
     Name: Root Lurker
     Level: 19
-    Hp: 815
+    Hp: 915
     BaseExp: 93
     JobExp: 84
     Attack: 12
@@ -8545,7 +8545,7 @@ Body:
     AegisName: A1_CARRION_FLY
     Name: Carrion Fly
     Level: 20
-    Hp: 775
+    Hp: 880
     BaseExp: 93
     JobExp: 86
     Attack: 12
@@ -8599,7 +8599,7 @@ Body:
     AegisName: A1_AMBER_EGG_SAC
     Name: Amber Egg Sac
     Level: 18
-    Hp: 1450
+    Hp: 1610
     BaseExp: 220
     JobExp: 175
     Attack: 1
@@ -8649,7 +8649,7 @@ Body:
     AegisName: A1_DELVER_FOREMAN
     Name: Delver Foreman
     Level: 20
-    Hp: 2440
+    Hp: 2770
     BaseExp: 240
     JobExp: 200
     Attack: 15
@@ -8701,7 +8701,7 @@ Body:
     AegisName: A1_BROOD_QUEEN
     Name: Brood Queen
     Level: 22
-    Hp: 8600
+    Hp: 9940
     BaseExp: 535
     JobExp: 445
     Attack: 19
@@ -8755,7 +8755,7 @@ Body:
     AegisName: A1_HILL_WOLF
     Name: Hill Wolf
     Level: 20
-    Hp: 880
+    Hp: 995
     BaseExp: 97
     JobExp: 90
     Attack: 11
@@ -8803,7 +8803,7 @@ Body:
     AegisName: A1_CAVE_BEAR
     Name: Cave Bear
     Level: 22
-    Hp: 1610
+    Hp: 1870
     BaseExp: 107
     JobExp: 102
     Attack: 15
@@ -8853,7 +8853,7 @@ Body:
     AegisName: A1_ROCK_ADDER
     Name: Rock Adder
     Level: 19
-    Hp: 780
+    Hp: 870
     BaseExp: 96
     JobExp: 88
     Attack: 10
@@ -8899,7 +8899,7 @@ Body:
     AegisName: A1_SCRUB_RACCOON
     Name: Scrub Raccoon
     Level: 18
-    Hp: 615
+    Hp: 685
     BaseExp: 93
     JobExp: 83
     Attack: 9
@@ -8945,7 +8945,7 @@ Body:
     AegisName: A1_CRAG_CONDOR
     Name: Crag Condor
     Level: 21
-    Hp: 860
+    Hp: 985
     BaseExp: 97
     JobExp: 92
     Attack: 12
@@ -8995,7 +8995,7 @@ Body:
     AegisName: A1_POACHER
     Name: Poacher
     Level: 22
-    Hp: 1030
+    Hp: 1190
     BaseExp: 104
     JobExp: 101
     Attack: 13
@@ -9041,7 +9041,7 @@ Body:
     AegisName: A1_CAIRN_GOLEM
     Name: Cairn Golem
     Level: 24
-    Hp: 2040
+    Hp: 2400
     BaseExp: 114
     JobExp: 53
     Attack: 17
@@ -9096,7 +9096,7 @@ Body:
     AegisName: A1_POACHER_CHIEF
     Name: Poacher Chief
     Level: 23
-    Hp: 2870
+    Hp: 3340
     BaseExp: 220
     JobExp: 199
     Attack: 17
@@ -9146,7 +9146,7 @@ Body:
     AegisName: A1_OLD_GREYBACK
     Name: Old Greyback
     Level: 24
-    Hp: 3850
+    Hp: 4530
     BaseExp: 235
     JobExp: 220
     Attack: 27
@@ -9201,7 +9201,7 @@ Body:
     AegisName: A2_DUNE_CRAWLER
     Name: Dune Crawler
     Level: 33
-    Hp: 3770
+    Hp: 4690
     BaseExp: 345
     JobExp: 475
     Attack: 38
@@ -9253,7 +9253,7 @@ Body:
     AegisName: A2_SUNSCALE_LIZARD
     Name: Sunscale Lizard
     Level: 34
-    Hp: 2880
+    Hp: 3600
     BaseExp: 280
     JobExp: 350
     Attack: 51
@@ -9305,7 +9305,7 @@ Body:
     AegisName: A2_SCRAPPER_KOBOLD
     Name: Scrapper Kobold
     Level: 35
-    Hp: 4310
+    Hp: 5330
     BaseExp: 400
     JobExp: 520
     Attack: 58
@@ -9351,7 +9351,7 @@ Body:
     AegisName: A2_KOBOLD_SLINGER
     Name: Kobold Slinger
     Level: 35
-    Hp: 3260
+    Hp: 4030
     BaseExp: 345
     JobExp: 390
     Attack: 37
@@ -9399,7 +9399,7 @@ Body:
     AegisName: A2_GLASS_SCORPION
     Name: Glass Scorpion
     Level: 36
-    Hp: 2440
+    Hp: 2980
     BaseExp: 210
     JobExp: 270
     Attack: 33
@@ -9451,7 +9451,7 @@ Body:
     AegisName: A2_HEAT_SHIMMER
     Name: Heat Shimmer
     Level: 36
-    Hp: 2270
+    Hp: 2780
     BaseExp: 250
     JobExp: 250
     Attack: 44
@@ -9493,7 +9493,7 @@ Body:
     AegisName: A2_DUST_DEVIL
     Name: Dust Devil
     Level: 37
-    Hp: 2960
+    Hp: 3580
     BaseExp: 190
     JobExp: 300
     Attack: 34
@@ -9541,7 +9541,7 @@ Body:
     AegisName: A2_CARRION_BAT
     Name: Carrion Bat
     Level: 38
-    Hp: 2770
+    Hp: 3300
     BaseExp: 290
     JobExp: 260
     Attack: 26
@@ -9590,7 +9590,7 @@ Body:
     AegisName: A2_OLD_SUNBACK
     Name: Old Sunback
     Level: 39
-    Hp: 10200
+    Hp: 12100
     BaseExp: 605
     JobExp: 895
     Attack: 61
@@ -9634,7 +9634,7 @@ Body:
     AegisName: A2_GILDED_SCARAB
     Name: Gilded Scarab
     Level: 38
-    Hp: 5700
+    Hp: 6800
     BaseExp: 585
     JobExp: 535
     Attack: 29
@@ -9676,7 +9676,7 @@ Body:
     AegisName: A2_DUNE_WYRM
     Name: Dune Wyrm
     Level: 40
-    Hp: 34100
+    Hp: 39800
     BaseExp: 1280
     JobExp: 2790
     Attack: 80
@@ -9724,7 +9724,7 @@ Body:
     AegisName: A2_EMBALMERS_ACOLYTE
     Name: Embalmer's Acolyte
     Level: 35
-    Hp: 3830
+    Hp: 4730
     BaseExp: 420
     JobExp: 505
     Attack: 51
@@ -9774,7 +9774,7 @@ Body:
     AegisName: A2_JACKAL_WARDEN
     Name: Jackal Warden
     Level: 36
-    Hp: 3690
+    Hp: 4500
     BaseExp: 370
     JobExp: 440
     Attack: 44
@@ -9824,7 +9824,7 @@ Body:
     AegisName: A2_ASP_MATRON
     Name: Asp Matron
     Level: 38
-    Hp: 4570
+    Hp: 5450
     BaseExp: 390
     JobExp: 460
     Attack: 67
@@ -9872,7 +9872,7 @@ Body:
     AegisName: A2_SUN_PRIEST
     Name: Sun Priest
     Level: 39
-    Hp: 4620
+    Hp: 5450
     BaseExp: 365
     JobExp: 435
     Attack: 70
@@ -9924,7 +9924,7 @@ Body:
     AegisName: A2_JACKAL_LORD
     Name: Jackal Lord
     Level: 40
-    Hp: 10800
+    Hp: 12600
     BaseExp: 595
     JobExp: 885
     Attack: 66
@@ -9968,7 +9968,7 @@ Body:
     AegisName: A2_TOMB_GUARDIAN
     Name: Tomb Guardian
     Level: 39
-    Hp: 9680
+    Hp: 11400
     BaseExp: 575
     JobExp: 845
     Attack: 68
@@ -10014,7 +10014,7 @@ Body:
     AegisName: A2_CANYON_CHITTERER
     Name: Canyon Chitterer
     Level: 38
-    Hp: 4570
+    Hp: 5450
     BaseExp: 390
     JobExp: 480
     Attack: 58
@@ -10062,7 +10062,7 @@ Body:
     AegisName: A2_SPINE_CACTUS
     Name: Spine Cactus
     Level: 38
-    Hp: 3420
+    Hp: 4080
     BaseExp: 290
     JobExp: 360
     Attack: 47
@@ -10110,7 +10110,7 @@ Body:
     AegisName: A2_CLIFF_HORNET
     Name: Cliff Hornet
     Level: 39
-    Hp: 3980
+    Hp: 4700
     BaseExp: 320
     JobExp: 395
     Attack: 61
@@ -10160,7 +10160,7 @@ Body:
     AegisName: A2_SHELLBACK_BEETLE
     Name: Shellback Beetle
     Level: 39
-    Hp: 5000
+    Hp: 5900
     BaseExp: 400
     JobExp: 490
     Attack: 54
@@ -10208,7 +10208,7 @@ Body:
     AegisName: A2_DUSTWING
     Name: Dustwing
     Level: 41
-    Hp: 5010
+    Hp: 5780
     BaseExp: 355
     JobExp: 435
     Attack: 66
@@ -10254,7 +10254,7 @@ Body:
     AegisName: A2_CANYON_STRIDER
     Name: Canyon Strider
     Level: 41
-    Hp: 5460
+    Hp: 6300
     BaseExp: 385
     JobExp: 475
     Attack: 72
@@ -10302,7 +10302,7 @@ Body:
     AegisName: A2_RIDGE_MANTIS
     Name: Ridge Mantis
     Level: 42
-    Hp: 5560
+    Hp: 6350
     BaseExp: 375
     JobExp: 455
     Attack: 76
@@ -10352,7 +10352,7 @@ Body:
     AegisName: A2_CANYON_BRUTE
     Name: Canyon Brute
     Level: 43
-    Hp: 6130
+    Hp: 6930
     BaseExp: 390
     JobExp: 480
     Attack: 82
@@ -10404,7 +10404,7 @@ Body:
     AegisName: A2_SCYTHE_MATRIARCH
     Name: Scythe Matriarch
     Level: 42
-    Hp: 10800
+    Hp: 12300
     BaseExp: 535
     JobExp: 790
     Attack: 72
@@ -10448,7 +10448,7 @@ Body:
     AegisName: A2_CHIRRING_ELDER
     Name: Chirring Elder
     Level: 41
-    Hp: 9660
+    Hp: 11200
     BaseExp: 510
     JobExp: 745
     Attack: 62
@@ -10492,7 +10492,7 @@ Body:
     AegisName: A2_CANYON_CHIMERA
     Name: Canyon Chimera
     Level: 44
-    Hp: 36500
+    Hp: 40800
     BaseExp: 1110
     JobExp: 2410
     Attack: 85
@@ -10541,7 +10541,7 @@ Body:
     AegisName: A2_BURROW_ROLLER
     Name: Burrow Roller
     Level: 43
-    Hp: 5910
+    Hp: 6680
     BaseExp: 375
     JobExp: 480
     Attack: 79
@@ -10589,7 +10589,7 @@ Body:
     AegisName: A2_HIVE_DRONE
     Name: Hive Drone
     Level: 43
-    Hp: 5230
+    Hp: 5900
     BaseExp: 335
     JobExp: 425
     Attack: 81
@@ -10639,7 +10639,7 @@ Body:
     AegisName: A2_BROOD_PUPA
     Name: Brood Pupa
     Level: 44
-    Hp: 7970
+    Hp: 8900
     BaseExp: 485
     JobExp: 615
     Attack: 1
@@ -10686,7 +10686,7 @@ Body:
     AegisName: A2_GLOWBACK_BEETLE
     Name: Glowback Beetle
     Level: 45
-    Hp: 6630
+    Hp: 7330
     BaseExp: 385
     JobExp: 490
     Attack: 87
@@ -10736,7 +10736,7 @@ Body:
     AegisName: A2_CHITIN_THIEF
     Name: Chitin Thief
     Level: 45
-    Hp: 6400
+    Hp: 7080
     BaseExp: 370
     JobExp: 475
     Attack: 89
@@ -10786,7 +10786,7 @@ Body:
     AegisName: A2_HIVE_SOLDIER
     Name: Hive Soldier
     Level: 46
-    Hp: 7180
+    Hp: 7850
     BaseExp: 400
     JobExp: 510
     Attack: 92
@@ -10836,7 +10836,7 @@ Body:
     AegisName: A2_IRONCLAW_SCORPION
     Name: Ironclaw Scorpion
     Level: 48
-    Hp: 8190
+    Hp: 8780
     BaseExp: 420
     JobExp: 545
     Attack: 98
@@ -10887,7 +10887,7 @@ Body:
     AegisName: A2_CRIMSON_MOTH
     Name: Crimson Moth
     Level: 45
-    Hp: 11400
+    Hp: 12600
     BaseExp: 510
     JobExp: 725
     Attack: 78
@@ -10931,7 +10931,7 @@ Body:
     AegisName: A2_BROODMAW
     Name: Broodmaw
     Level: 47
-    Hp: 13500
+    Hp: 14600
     BaseExp: 540
     JobExp: 795
     Attack: 88
@@ -10977,7 +10977,7 @@ Body:
     AegisName: A2_GRAVEL_VIPER
     Name: Gravel Viper
     Level: 41
-    Hp: 4770
+    Hp: 5500
     BaseExp: 335
     JobExp: 430
     Attack: 62
@@ -11027,7 +11027,7 @@ Body:
     AegisName: A2_DUNE_RUNNER
     Name: Dune Runner
     Level: 42
-    Hp: 4990
+    Hp: 5700
     BaseExp: 335
     JobExp: 425
     Attack: 69
@@ -11073,7 +11073,7 @@ Body:
     AegisName: A2_GALE_HOUND
     Name: Gale Hound
     Level: 42
-    Hp: 4880
+    Hp: 5580
     BaseExp: 325
     JobExp: 415
     Attack: 71
@@ -11121,7 +11121,7 @@ Body:
     AegisName: A2_SCRUB_DRAKE
     Name: Scrub Drake
     Level: 43
-    Hp: 5690
+    Hp: 6430
     BaseExp: 360
     JobExp: 460
     Attack: 76
@@ -11169,7 +11169,7 @@ Body:
     AegisName: A2_THORNWHIP_VINE
     Name: Thornwhip Vine
     Level: 44
-    Hp: 5240
+    Hp: 5850
     BaseExp: 320
     JobExp: 405
     Attack: 69
@@ -11219,7 +11219,7 @@ Body:
     AegisName: A2_SKY_DRAKE
     Name: Sky Drake
     Level: 45
-    Hp: 6180
+    Hp: 6830
     BaseExp: 360
     JobExp: 455
     Attack: 79
@@ -11269,7 +11269,7 @@ Body:
     AegisName: A2_HOWLING_SHADE
     Name: Howling Shade
     Level: 45
-    Hp: 5930
+    Hp: 6550
     BaseExp: 345
     JobExp: 440
     Attack: 87
@@ -11317,7 +11317,7 @@ Body:
     AegisName: A2_STORMMANE_WOLF
     Name: Stormmane Wolf
     Level: 46
-    Hp: 7180
+    Hp: 7850
     BaseExp: 400
     JobExp: 510
     Attack: 92
@@ -11369,7 +11369,7 @@ Body:
     AegisName: A2_OLD_GALEFANG
     Name: Old Galefang
     Level: 44
-    Hp: 11400
+    Hp: 12700
     BaseExp: 505
     JobExp: 755
     Attack: 80
@@ -11413,7 +11413,7 @@ Body:
     AegisName: A2_TEMPEST_DRAKE
     Name: Tempest Drake
     Level: 46
-    Hp: 12700
+    Hp: 13900
     BaseExp: 535
     JobExp: 775
     Attack: 86
@@ -11457,7 +11457,7 @@ Body:
     AegisName: A2_GALE_SERPENT
     Name: Gale Serpent
     Level: 47
-    Hp: 40000
+    Hp: 43300
     BaseExp: 1060
     JobExp: 2350
     Attack: 90
@@ -11506,7 +11506,7 @@ Body:
     AegisName: A2_MIRE_TOAD
     Name: Mire Toad
     Level: 45
-    Hp: 6400
+    Hp: 7080
     BaseExp: 370
     JobExp: 470
     Attack: 78
@@ -11556,7 +11556,7 @@ Body:
     AegisName: A2_OASIS_SUNDEW
     Name: Oasis Sundew
     Level: 45
-    Hp: 6630
+    Hp: 7330
     BaseExp: 385
     JobExp: 490
     Attack: 81
@@ -11602,7 +11602,7 @@ Body:
     AegisName: A2_SHORE_CRAB
     Name: Shore Crab
     Level: 46
-    Hp: 6950
+    Hp: 7600
     BaseExp: 385
     JobExp: 495
     Attack: 82
@@ -11652,7 +11652,7 @@ Body:
     AegisName: A2_MIRAGE_MOTE
     Name: Mirage Mote
     Level: 46
-    Hp: 6470
+    Hp: 7080
     BaseExp: 360
     JobExp: 460
     Attack: 86
@@ -11702,7 +11702,7 @@ Body:
     AegisName: A2_DATE_THIEF
     Name: Date Thief
     Level: 47
-    Hp: 7270
+    Hp: 7880
     BaseExp: 385
     JobExp: 500
     Attack: 85
@@ -11750,7 +11750,7 @@ Body:
     AegisName: A2_MIASMA_CLOUD
     Name: Miasma Cloud
     Level: 48
-    Hp: 7120
+    Hp: 7630
     BaseExp: 365
     JobExp: 475
     Attack: 89
@@ -11800,7 +11800,7 @@ Body:
     AegisName: A2_REED_SIREN
     Name: Reed Siren
     Level: 49
-    Hp: 8160
+    Hp: 8650
     BaseExp: 405
     JobExp: 530
     Attack: 90
@@ -11848,7 +11848,7 @@ Body:
     AegisName: A2_BLADEFIN
     Name: Bladefin
     Level: 50
-    Hp: 9000
+    Hp: 9450
     BaseExp: 430
     JobExp: 565
     Attack: 96
@@ -11899,7 +11899,7 @@ Body:
     AegisName: A2_GRAND_TOAD
     Name: Grand Toad
     Level: 47
-    Hp: 12300
+    Hp: 13300
     BaseExp: 480
     JobExp: 725
     Attack: 84
@@ -11943,7 +11943,7 @@ Body:
     AegisName: A2_OASIS_LEVIATHAN
     Name: Oasis Leviathan
     Level: 49
-    Hp: 13800
+    Hp: 14700
     BaseExp: 500
     JobExp: 765
     Attack: 88
@@ -11989,7 +11989,7 @@ Body:
     AegisName: A2_TOMB_LEGIONNAIRE
     Name: Tomb Legionnaire
     Level: 47
-    Hp: 7270
+    Hp: 7880
     BaseExp: 385
     JobExp: 500
     Attack: 85
@@ -12039,7 +12039,7 @@ Body:
     AegisName: A2_BONE_ARCHER
     Name: Bone Archer
     Level: 48
-    Hp: 6880
+    Hp: 7380
     BaseExp: 350
     JobExp: 460
     Attack: 88
@@ -12087,7 +12087,7 @@ Body:
     AegisName: A2_BURIAL_DOLL
     Name: Burial Doll
     Level: 48
-    Hp: 7120
+    Hp: 7630
     BaseExp: 365
     JobExp: 475
     Attack: 85
@@ -12135,7 +12135,7 @@ Body:
     AegisName: A2_OBELISK_GOLEM
     Name: Obelisk Golem
     Level: 49
-    Hp: 9120
+    Hp: 9680
     BaseExp: 450
     JobExp: 590
     Attack: 87
@@ -12185,7 +12185,7 @@ Body:
     AegisName: A2_TOMB_WRAITH
     Name: Tomb Wraith
     Level: 49
-    Hp: 8160
+    Hp: 8650
     BaseExp: 405
     JobExp: 530
     Attack: 92
@@ -12233,7 +12233,7 @@ Body:
     AegisName: A2_TOMB_CHARGER
     Name: Tomb Charger
     Level: 50
-    Hp: 8760
+    Hp: 9200
     BaseExp: 420
     JobExp: 550
     Attack: 95
@@ -12283,7 +12283,7 @@ Body:
     AegisName: A2_GORGON
     Name: Gorgon
     Level: 51
-    Hp: 9350
+    Hp: 9730
     BaseExp: 430
     JobExp: 575
     Attack: 98
@@ -12329,7 +12329,7 @@ Body:
     AegisName: A2_ROYAL_GUARD
     Name: Royal Guard
     Level: 52
-    Hp: 10200
+    Hp: 10500
     BaseExp: 455
     JobExp: 610
     Attack: 102
@@ -12381,7 +12381,7 @@ Body:
     AegisName: A2_TOMB_CHAMPION
     Name: Tomb Champion
     Level: 50
-    Hp: 14000
+    Hp: 14700
     BaseExp: 490
     JobExp: 755
     Attack: 92
@@ -12425,7 +12425,7 @@ Body:
     AegisName: A2_TOMB_HIEROPHANT
     Name: Tomb Hierophant
     Level: 51
-    Hp: 14800
+    Hp: 15400
     BaseExp: 500
     JobExp: 775
     Attack: 89
@@ -12469,7 +12469,7 @@ Body:
     AegisName: A2_PHARAOHS_SHADE
     Name: Pharaoh's Shade
     Level: 52
-    Hp: 44700
+    Hp: 46000
     BaseExp: 1000
     JobExp: 2290
     Attack: 98
@@ -12518,7 +12518,7 @@ Body:
     AegisName: A2_EMBER_WISP
     Name: Ember Wisp
     Level: 49
-    Hp: 7680
+    Hp: 8150
     BaseExp: 380
     JobExp: 515
     Attack: 87
@@ -12566,7 +12566,7 @@ Body:
     AegisName: A2_CINDER_SCORPION
     Name: Cinder Scorpion
     Level: 50
-    Hp: 8260
+    Hp: 8680
     BaseExp: 395
     JobExp: 540
     Attack: 89
@@ -12616,7 +12616,7 @@ Body:
     AegisName: A2_FURNACE_HOUND
     Name: Furnace Hound
     Level: 50
-    Hp: 8500
+    Hp: 8930
     BaseExp: 405
     JobExp: 555
     Attack: 92
@@ -12666,7 +12666,7 @@ Body:
     AegisName: A2_SUN_DJINN
     Name: Sun Djinn
     Level: 51
-    Hp: 9090
+    Hp: 9450
     BaseExp: 420
     JobExp: 580
     Attack: 95
@@ -12716,7 +12716,7 @@ Body:
     AegisName: A2_ASH_DRAKE
     Name: Ash Drake
     Level: 52
-    Hp: 9690
+    Hp: 9980
     BaseExp: 435
     JobExp: 600
     Attack: 98
@@ -12766,7 +12766,7 @@ Body:
     AegisName: A2_PYRE_SPIRIT
     Name: Pyre Spirit
     Level: 52
-    Hp: 9960
+    Hp: 10300
     BaseExp: 445
     JobExp: 615
     Attack: 98
@@ -12812,7 +12812,7 @@ Body:
     AegisName: A2_BRAND_IMP
     Name: Brand Imp
     Level: 53
-    Hp: 10300
+    Hp: 10500
     BaseExp: 450
     JobExp: 625
     Attack: 102
@@ -12860,7 +12860,7 @@ Body:
     AegisName: A2_MAGMA_COLOSSUS
     Name: Magma Colossus
     Level: 54
-    Hp: 12200
+    Hp: 12300
     BaseExp: 515
     JobExp: 720
     Attack: 106
@@ -12909,7 +12909,7 @@ Body:
     AegisName: A2_MOLTEN_SALAMANDER
     Name: Molten Salamander
     Level: 53
-    Hp: 15700
+    Hp: 16000
     BaseExp: 500
     JobExp: 785
     Attack: 95
@@ -12955,7 +12955,7 @@ Body:
     AegisName: A2_EMBER_WYRM
     Name: Ember Wyrm
     Level: 54
-    Hp: 16500
+    Hp: 16700
     BaseExp: 515
     JobExp: 810
     Attack: 98
@@ -13003,7 +13003,7 @@ Body:
     AegisName: A2_SUN_COURTIER
     Name: Sun Courtier
     Level: 54
-    Hp: 12500
+    Hp: 12600
     BaseExp: 810
     JobExp: 840
     Attack: 122

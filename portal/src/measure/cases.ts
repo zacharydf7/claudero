@@ -2,7 +2,12 @@
 // bonuses and renewal's level scaling past 99, each against one of the training dummies (Formless, Neutral, Medium,
 // Boss class; DUMMY_10 has no DEF or MDEF, DUMMY_50 has 50 and DUMMY_100 has 90).
 
-import type { Build, Stats } from "../calc/status.ts";
+import { attackSkills, type Benchmark, canWear, castCycle, LEADS, readJson, usableSkills } from "../calc/benchmark.ts";
+import { mounted } from "../calc/battle.ts";
+import { withSelfBuffs } from "../calc/buffs.ts";
+import { atLevel, type Game } from "../calc/game.ts";
+import { skillModel } from "../calc/skills.ts";
+import { type Build, computeStatus, type Stats } from "../calc/status.ts";
 
 export type BenchCase = {
   name: string;
@@ -24,6 +29,12 @@ export type BenchCase = {
   buffed?: boolean;
   /** Measures the hits the monster lands on the character instead, each waited for up to `wait`. */
   incoming?: boolean;
+  /** What the skill needs, named like skill_db's State: a cart, a mado, a warg. */
+  mount?: string;
+  /** The stance skill cast before the buffs. */
+  stance?: string;
+  /** A skill cast before each action, whose damage counts too. */
+  pre?: string;
 };
 
 const DUMMY_10 = 2408;
@@ -257,6 +268,8 @@ export const CASES: BenchCase[] = [
     buffed: true },
   { name: "warlock-buffed", build: { ...warlock, skills: { ...warlock.skills, WL_RECOGNIZEDSPELL: 5 } },
     monster: DUMMY_100, skill: "WL_SOULEXPANSION", level: 5, actions: 25, wait: 3500, buffed: true },
+  { name: "highwizard-crasher", build: { ...wizard, job: 4010, skills: { HW_MAGICCRASHER: 1 } }, monster: DUMMY_10,
+    skill: "HW_MAGICCRASHER", level: 1, actions: 25, wait: 1500 },
   ...CAPPED,
   // The account layer: 18% from the Blacksmith and Star Gladiator lines, then 33% with the Gunslinger line's critical
   // damage, of which 20% counts.
@@ -271,3 +284,90 @@ export const CASES: BenchCase[] = [
   { name: "account-reduction", build: { ...knight, account: { melee: 0, ranged: 0, crit: 0, magic: 0, reduction: 30,
     subMelee: 0, subRanged: 0, hp: 6 } }, monster: HIGH_ORC, actions: 25, wait: 5000, incoming: true },
 ];
+
+/** The stance to cast ahead of the buffs for a skill whose state needs one, by skill_db's State. */
+const STANCES: Record<string, string> = { Moonstance: "SJ_LUNARSTANCE", Starstance: "SJ_STARSTANCE" };
+
+/**
+ * Skills the dummies can't measure: Venom Splasher doesn't work on a boss, Makibishi's spikes land at random, the later
+ * casts of Magnum Break and Anti-Material Blast gain from what their first one adds, and Esha is so weak that the MATK
+ * of the souls it needs shows.
+ */
+const UNTESTED = new Set(["AS_SPLASHER", "KO_MAKIBISHI", "SM_MAGNUM", "RL_AM_BLAST", "SP_SHA"]);
+
+/** A case for a benchmark's build and one of its skills, or its plain attacks, without Gloria: it ends partway. */
+function benchmarkCase(game: Game, kind: string, { job, build: own }: Benchmark, skill?: string): BenchCase {
+  const { PR_GLORIA: _, ...skills } = own.skills;
+  const build = { ...own, skills };
+  const level = skill ? build.skills[skill] : undefined;
+  const data = skill ? game.skill(skill) : undefined;
+  const status = computeStatus(game, withSelfBuffs(game, build, skill));
+  const cycle = castCycle(game, status, skill ? skillModel(skill) : undefined, level ?? 1);
+  const lucky = !data || data.damageFlags?.includes("Critical");
+  const stance = STANCES[data?.state ?? ""];
+  return { name: `${kind}-${job}-${skill ?? "attacks"}`, build, monster: DUMMY_50, skill, level, buffed: true,
+    // Plain attacks crit by chance and Desperado's shots land by chance. A Light lasts a minute, and a lasting skill
+    // still strikes after its next cast could start.
+    actions: !skill || skill === "GS_DESPERADO" ? 200 : stance ? 8 : kind === "main" ? (lucky ? 45 : 15) : lucky ? 20 : 6,
+    wait: Math.round(cycle + (data?.lasts ? Math.min(4000, atLevel(data.lasts, level!, 0) + 1500) : 1500)),
+    mount: skill?.startsWith("RA_WUG") ? "Wug" : mounted(status) ? "Riding" : data?.state ?? (build.skills.MC_PUSHCART ? "Cart" : undefined),
+    stance, pre: LEADS[skill ?? ""] };
+}
+
+/** Each benchmark class's invested build in the highest band it has one in. */
+function highestBuilds(): Benchmark[] {
+  const benchmarks: Benchmark[] = readJson("./benchmarks.json");
+  return [...new Map(benchmarks.filter((b) => b.kind === "invested").map((b) => [b.job, b])).values()];
+}
+
+/**
+ * A case for each skill any invested benchmark uses most, with that benchmark's own gear, skills and buffs (its
+ * highest band's), so no invested benchmark rests on a skill the game hasn't confirmed.
+ */
+export function mainSkillCases(game: Game): BenchCase[] {
+  const benchmarks: Benchmark[] = readJson("./benchmarks.json");
+  const bySkill = new Map(benchmarks.filter((b) => b.kind === "invested").map((b) => [b.power.skill, b]));
+  return [...bySkill].map(([skill, benchmark]) => benchmarkCase(game, "main", benchmark, skill));
+}
+
+/** The benchmark's build with the best weapon for a skill, one without a script if there is any, and its ammo. */
+function armedFor(game: Game, { job, build }: Benchmark, skill: string): Build {
+  const { weapons, ammo } = game.skill(skill);
+  const items = [...game.items.values()];
+  const weapon = weapons && items.filter((item) => item.type === "Weapon" && weapons.includes(item.subType!) &&
+    canWear(game, job, item, build.baseLevel))
+    .sort((a, b) => Number(Boolean(a.script)) - Number(Boolean(b.script)) || (b.atk ?? 0) - (a.atk ?? 0))[0];
+  const load = ammo && items.find((item) => item.type === "Ammo" && ammo.includes(item.subType!));
+  const twoHanded = weapon?.locations?.includes("Both_Hand");
+  const equipment = build.equipment.filter(({ slot }) => !(load && slot === "EQI_AMMO") &&
+    !(twoHanded && slot === "EQI_HAND_L")).map((piece) =>
+    weapon && piece.slot === "EQI_HAND_R" ? { ...piece, item: weapon.id } : piece);
+  return { ...build, equipment: load ? [...equipment, { slot: "EQI_AMMO", item: load.id }] : equipment };
+}
+
+/**
+ * A short case for every other skill the calculator could pick for a class, so one it undervalues shows up: each skill
+ * once, with the most advanced class's build, armed for the skill if its own weapon won't do.
+ */
+export function otherSkillCases(game: Game): BenchCase[] {
+  const done = new Set([...mainSkillCases(game).map((bench) => bench.skill), ...UNTESTED]);
+  const usable = (build: Build) =>
+    new Set(usableSkills(game, build, computeStatus(game, withSelfBuffs(game, build))).map(({ skill }) => skill.name));
+  const cases: BenchCase[] = [];
+  const benchmarks = highestBuilds().reverse();
+  const add = (benchmark: Benchmark, skill: string) => {
+    done.add(skill);
+    cases.push(benchmarkCase(game, "other", benchmark, skill));
+  };
+  for (const benchmark of benchmarks) {
+    for (const skill of usable(benchmark.build)) if (!done.has(skill)) add(benchmark, skill);
+  }
+  for (const benchmark of benchmarks) {
+    for (const { skill: { name } } of attackSkills(game, benchmark.job)) {
+      if (done.has(name)) continue;
+      const build = armedFor(game, benchmark, name);
+      if (usable(build).has(name)) add({ ...benchmark, build }, name);
+    }
+  }
+  return cases;
+}

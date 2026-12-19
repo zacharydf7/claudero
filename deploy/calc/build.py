@@ -122,7 +122,7 @@ def monsters(card_ids):
     return sorted(out, key=lambda entry: entry['id'])
 
 
-def skills():
+def skills(item_ids):
     out = []
     for skill in merged(['db/re/skill_db.yml', 'db/import/skill_db.yml']).values():
         entry = {'id': skill['Id'], 'name': skill['Name'], 'description': skill.get('Description', skill['Name']),
@@ -144,6 +144,18 @@ def skills():
             entry['sp'] = costs[0] if len(set(costs)) == 1 else costs
         if requires.get('Weapon'):
             entry['weapons'] = flags(requires['Weapon'])
+        if requires.get('Ammo'):
+            entry['ammo'] = flags(requires['Ammo'])
+        if requires.get('State'):
+            entry['state'] = requires['State']
+        if requires.get('ItemCost'):
+            entry['items'] = sorted({item_ids[cost['Item']] for cost in requires['ItemCost']})
+        unit = skill.get('Unit') or {}
+        interval, lasts = unit.get('Interval', 0), per_level(skill.get('Duration1', 0), 'Time')
+        if unit.get('Flag', {}).get('NoFootSet'):
+            entry['noFootSet'] = True
+        if 0 < interval < max(lasts):
+            entry.update(interval=interval, lasts=lasts[0] if len(set(lasts)) == 1 else lasts)
         out.append(entry)
     return sorted(out, key=lambda entry: entry['id'])
 
@@ -434,11 +446,13 @@ def main():
     item_list = items()
     card_ids = {item['aegis']: item['id'] for item in item_list if item['type'] == 'Card'}
     loot_data = loot({item['aegis']: item['id'] for item in item_list})
+    item_ids = {item['AegisName']: item['Id'] for item in merged(['db/re/item_db_equip.yml', 'db/re/item_db_etc.yml',
+                'db/re/item_db_usable.yml', 'db/import/item_db.yml']).values()}
     loot_data['drops'] = exclusive_drops(set(loot_data['exclusive']))
     settings = loot_data['settings']
     loot_data['names'] = material_names(set(settings['Supplies'] + settings['RefineStones'] + [settings['SealItem'],
                                                                                               60006]))
-    data = {'items': item_list, 'monsters': monsters(card_ids), 'skills': skills(), 'jobs': jobs(),
+    data = {'items': item_list, 'monsters': monsters(card_ids), 'skills': skills(item_ids), 'jobs': jobs(),
             'refine': refine(), 'sizeFix': size_fix(), 'attributes': attributes(), 'options': random_options(),
             'combos': combos(), 'statPoints': stat_points(), 'battle': battle_settings(), 'loot': loot_data,
             'spawns': spawns(), 'scriptConstants': class_maps()[3]}

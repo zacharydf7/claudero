@@ -76,6 +76,16 @@ export type SkillData = {
   flags?: string[];
   sp?: PerLevel<number>;
   weapons?: string[];
+  ammo?: string[];
+  /** What the caster must have or be in: a cart, a shield, a mado, a stance. */
+  state?: string;
+  /** Items each use takes or needs. */
+  items?: number[];
+  /** A ground skill that can't be placed under or beside a monster. */
+  noFootSet?: boolean;
+  /** A ground skill that strikes what stands on it every interval until it ends, in milliseconds. */
+  interval?: number;
+  lasts?: PerLevel<number>;
 };
 
 export type JobData = {

@@ -4,7 +4,8 @@ import { test } from "node:test";
 import { critChance, expectedDamage, magicDamage, type SkillModel, targetOf, weaponDamage } from "../src/calc/battle.ts";
 import {
   ATTACKS, attackSkills, BANDS, bandCaps, type Benchmark, canWear, capBuild, capFor, capsFor, castCycle, fieldMix,
-  middleSeconds, monsterHit, type Power, power, readJson, UNCAPPED, WINDOW, windowMisses,
+  middleSeconds, monsterHit, type Power, power, readJson, UNCAPPED, usableSkills, WINDOW,
+  windowMisses,
 } from "../src/calc/benchmark.ts";
 import { selfBuffs, withSelfBuffs } from "../src/calc/buffs.ts";
 import { capsYaml } from "../src/calc/capsFile.ts";
@@ -53,6 +54,27 @@ test("weaponDamage_ShouldApplyRenewalDef_WhenTheTargetHasDef", () => {
   const result = weaponDamage(game, computeStatus(game, novice()), DUMMY_100);
   assert.equal(result.damage, 61);
   assert.equal(result.hitChance, 0.38);
+});
+
+/** Cart Cannon 5 from a novice with no job requirements: ATK 134 at 1260% (30 INT adds 10%, level 40 no more). */
+function cartCannon(ball?: number) {
+  const build = novice();
+  if (ball) build.equipment.push({ slot: "EQI_AMMO", item: ball });
+  return (target: typeof DUMMY_10) =>
+    weaponDamage(game, computeStatus(game, build), target, SKILLS.GN_CARTCANNON, 5).damage;
+}
+
+test("weaponDamage_ShouldSubtractBothDefenses_WhenTheSkillUsesSimpleDefense", () => {
+  // DUMMY_100 has DEF 90 and VIT DEF 50, DUMMY_10 only VIT DEF 5.
+  const damage = cartCannon();
+  assert.equal(damage(DUMMY_10) - damage(DUMMY_100), 90 + 50 - 5);
+});
+
+test("weaponDamage_ShouldAddTheCannonballsAtkAndElement_WhenTheSkillFiresOne", () => {
+  // An Iron Cannon Ball has ATK 250. A Holy one hits an Undead monster harder than a Neutral one.
+  assert.equal(cartCannon(18004)(DUMMY_10) - cartCannon()(DUMMY_10), 250 * 12.6);
+  const undead = { ...DUMMY_10, element: "Undead", elementLevel: 4 };
+  assert.ok(cartCannon(18001)(undead) > cartCannon(18001)(DUMMY_10));
 });
 
 test("weaponDamage_ShouldAverageTheWeaponRoll_WhenGivenAWeapon", () => {
@@ -290,6 +312,16 @@ test("power_ShouldAverageSecondsAndTakeTheHardestHit_WhenGivenAMixOfMonsters", (
   assert.equal(both.hitTaken, Math.max(alone[0].hitTaken, alone[1].hitTaken));
 });
 
+test("power_ShouldPickTheSkillThatKillsSoonest_WhenASlowOneHasMoreDps", () => {
+  const build: Build = { ...novice(), baseLevel: 99, job: game.jobIds.WIZARD,
+    skills: { WZ_STORMGUST: 10, MG_COLDBOLT: 10 }, stats: { ...novice().stats, str: 1, int: 99, dex: 99 } };
+  const mix = (hp: number) => [{ monster: { ...game.monster(1002), hp }, weight: 1 }];
+  const dps = (skill: string) => power(game, build, mix(1), undefined, skill).dps;
+  assert.ok(dps("WZ_STORMGUST") > dps("MG_COLDBOLT"));
+  assert.equal(power(game, build, mix(900)).skill, "MG_COLDBOLT");
+  assert.equal(power(game, build, mix(1_000_000)).skill, "WZ_STORMGUST");
+});
+
 test("power_ShouldAddNewMoonKicksDamage_WhenTheSkillIsFullMoonKick", () => {
   const build = { ...novice([], true), job: game.jobIds.STAR_EMPEROR, skills: { SJ_FULLMOONKICK: 10, SJ_NEWMOONKICK: 7 } };
   const mix = [{ monster: game.monster(1002), weight: 1 }];
@@ -297,6 +329,195 @@ test("power_ShouldAddNewMoonKicksDamage_WhenTheSkillIsFullMoonKick", () => {
   const hit = (name: string, level: number) => expectedDamage(game, status, PORING, SKILLS[name], level);
   assert.equal(power(game, build, mix, undefined, "SJ_FULLMOONKICK").damage,
     hit("SJ_FULLMOONKICK", 10) + hit("SJ_NEWMOONKICK", 7));
+});
+
+test("power_ShouldAddEstunsDamageAndTime_WhenTheSkillIsEsma", () => {
+  const build = { ...novice(), job: game.jobIds.SOUL_LINKER, skills: { SL_SMA: 10, SL_STUN: 7 } };
+  const mix = [{ monster: game.monster(1002), weight: 1 }];
+  const status = computeStatus(game, build);
+  const hit = (name: string, level: number) => expectedDamage(game, status, PORING, SKILLS[name], level);
+  assert.equal(power(game, build, mix, undefined, "SL_SMA").damage, hit("SL_SMA", 10) + hit("SL_STUN", 7));
+  assert.equal(power(game, { ...build, skills: { SL_SMA: 10 } }, mix, undefined, "SL_SMA").damage, 0);
+  assert.ok(castCycle(game, status, SKILLS.SL_SMA, 10) > castCycle(game, status, SKILLS.SL_STUN, 7) + 500);
+});
+
+test("power_ShouldLeaveOutBuffsAMadoEnds_WhenTheSkillNeedsOne", () => {
+  const build: Build = { ...novice(), job: game.jobIds.MECHANIC, skills: { NC_BOOSTKNUCKLE: 5, BS_OVERTHRUST: 5 },
+    equipment: [{ slot: "EQI_HAND_R", item: 1360 }] };
+  const mix = [{ monster: game.monster(1002), weight: 1 }];
+  const damage = (skills: Build["skills"]) =>
+    power(game, { ...build, skills }, mix, undefined, "NC_BOOSTKNUCKLE").damage;
+  assert.equal(damage(build.skills), damage({ NC_BOOSTKNUCKLE: 5 }));
+  assert.deepEqual(withSelfBuffs(game, build).buffs, { SC_OVERTHRUST: 5 });
+});
+
+test("expectedDamage_ShouldStrikeEveryIntervalUntilItEnds_WhenTheSkillLasts", () => {
+  const status = computeStatus(game, novice());
+  const strikes = (skill: string, level: number) => {
+    const model = SKILLS[skill];
+    return expectedDamage(game, status, DUMMY_10, model, level) /
+      expectedDamage(game, status, DUMMY_10, { ...model, lasting: false }, level);
+  };
+  // Storm Gust lasts 4.5 seconds and is checked every 100 ms, so its 450 ms interval strikes every 500.
+  assert.equal(strikes("WZ_STORMGUST", 10), 9);
+  assert.equal(strikes("WZ_METEOR", 10), 7);
+  assert.equal(strikes("SO_PSYCHIC_WAVE", 5), 7);
+});
+
+test("castCycle_ShouldWaitForTheSkillToEnd_WhenItLastsLongerThanItsCooldown", () => {
+  const status = computeStatus(game, novice());
+  assert.equal(castCycle(game, status, SKILLS.PR_MAGNUS, 10), 13000);
+});
+
+test("expectedDamage_ShouldAddTheBurnAtFullValue_WhenTheSkillIsMagmaEruption", () => {
+  const status = computeStatus(game, novice());
+  const model = SKILLS.NC_MAGMA_ERUPTION;
+  // Two burns of 800 plus 200 a level every half second for 5 seconds.
+  assert.equal(expectedDamage(game, status, DUMMY_10, model, 5) -
+    expectedDamage(game, status, DUMMY_10, { ...model, burn: undefined }, 5), 10 * 2 * 1800);
+  const ghost = { ...DUMMY_10, element: "Ghost", elementLevel: 4 };
+  assert.ok(expectedDamage(game, status, ghost, model, 5) < 10 * 2 * 1800);
+});
+
+test("expectedDamage_ShouldAddTheDarkHit_WhenTheSkillIsHellInferno", () => {
+  const status = computeStatus(game, novice());
+  const damage = (element: string) => {
+    const target = { ...DUMMY_10, element };
+    return expectedDamage(game, status, target, SKILLS.WL_HELLINFERNO, 5) /
+      expectedDamage(game, status, target, { ...SKILLS.WL_HELLINFERNO, second: undefined }, 5);
+  };
+  assert.ok(Math.abs(damage("Neutral") - 2.5) < 0.02);
+  assert.ok(damage("Dark") < 1.5);
+});
+
+test("weaponDamage_ShouldGainFromDef_WhenTheSkillPierces", () => {
+  const status = computeStatus(game, novice([], true));
+  const damage = (skill: string, def: number) =>
+    weaponDamage(game, status, { ...DUMMY_10, def }, SKILLS[skill], 5).damage;
+  assert.equal(damage("MO_INVESTIGATE", 100) - damage("MO_INVESTIGATE", 0), 250);
+  assert.ok(damage("SM_BASH", 100) < damage("SM_BASH", 0));
+});
+
+test("weaponDamage_ShouldIgnoreDef_WhenWindCutterUsesATwoHandedSword", () => {
+  const damage = (item: number, def: number) => weaponDamage(game, computeStatus(game, { ...novice(),
+    equipment: [{ slot: "EQI_HAND_R", item }] }), { ...DUMMY_10, def }, SKILLS.RK_WINDCUTTER, 5).damage;
+  const [twoHanded, oneHanded] = [1151, 1101];
+  assert.equal(damage(twoHanded, 100), damage(twoHanded, 0));
+  assert.ok(damage(oneHanded, 100) < damage(oneHanded, 0));
+});
+
+test("weaponDamage_ShouldUseOnlyTheShield_WhenTheSkillIsShieldBoomerang", () => {
+  const damage = (extra: BonusCall[], refine: number) => weaponDamage(game, computeStatus(game, { ...novice(extra),
+    equipment: [{ slot: "EQI_HAND_L", item: 2105, refine }] }), DUMMY_10, SKILLS.CR_SHIELDBOOMERANG, 5).damage;
+  assert.equal(damage([bonus("bBaseAtk", 500)], 0), damage([], 0));
+  assert.ok(damage([], 10) > damage([], 0));
+});
+
+test("weaponDamage_ShouldAlwaysCrit_WhenTheSkillIsPinpointAttack", () => {
+  assert.equal(weaponDamage(game, computeStatus(game, novice()), DUMMY_10, SKILLS.LG_PINPOINTATTACK, 5).critChance, 1);
+});
+
+test("usableSkills_ShouldLeaveOutTraps_WhenTheyCannotBePlacedUnderAMonster", () => {
+  const build: Build = { ...novice(), job: game.jobIds.WIZARD, skills: { WZ_FIREPILLAR: 10, WZ_JUPITEL: 10 } };
+  const names = usableSkills(game, build, computeStatus(game, build)).map(({ skill }) => skill.name);
+  assert.deepEqual(names, ["WZ_JUPITEL"]);
+});
+
+test("usableSkills_ShouldNeedTheRightAmmo_WhenTheSkillUsesSome", () => {
+  const build: Build = { ...novice(), job: game.jobIds.NINJA, skills: { NJ_KUNAI: 5, NJ_SYURIKEN: 10 } };
+  const names = (equipment: Build["equipment"]) =>
+    usableSkills(game, build, computeStatus(game, { ...build, equipment })).map(({ skill }) => skill.name);
+  assert.deepEqual(names([]), []);
+  assert.deepEqual(names([{ slot: "EQI_AMMO", item: 13250 }]), ["NJ_SYURIKEN"]);
+});
+
+test("usableSkills_ShouldNeedAShield_WhenTheSkillUsesOne", () => {
+  const build: Build = { ...novice(), job: game.jobIds.CRUSADER, skills: { CR_SHIELDBOOMERANG: 5 } };
+  const names = (b: Build) => usableSkills(game, b, computeStatus(game, b)).map(({ skill }) => skill.name);
+  assert.deepEqual(names(build), []);
+  assert.deepEqual(names({ ...build, equipment: [{ slot: "EQI_HAND_L", item: 2101 }] }), ["CR_SHIELDBOOMERANG"]);
+});
+
+test("weaponDamage_ShouldCountArrowsOnlyForSkillsThatUseThem_WhenWearingABow", () => {
+  const build: Build = { ...novice(), equipment: [{ slot: "EQI_HAND_R", item: 1701 }] };
+  const damage = (skill: string, arrows: boolean) => weaponDamage(game, computeStatus(game, { ...build,
+    equipment: arrows ? [...build.equipment, { slot: "EQI_AMMO", item: 1750 }] : build.equipment }), DUMMY_10,
+    SKILLS[skill], 1).damage;
+  assert.ok(damage("AC_DOUBLE", true) > damage("AC_DOUBLE", false));
+  assert.ok(damage("HT_PHANTASMIC", true) > damage("HT_PHANTASMIC", false));
+  assert.equal(damage("RA_WUGSTRIKE", true), damage("RA_WUGSTRIKE", false));
+});
+
+test("weaponDamage_ShouldStayNeutral_WhenTheSkillHasNoElementOrSetsItsOwn", () => {
+  const damage = (skill: string, extra: BonusCall[]) => weaponDamage(game, computeStatus(game, novice(extra, true)),
+    { ...DUMMY_10, element: "Undead", elementLevel: 4 }, SKILLS[skill], 5).damage;
+  const holy = [bonus("bAtkEle", "Ele_Holy")];
+  assert.ok(damage("SM_BASH", holy) > damage("SM_BASH", []));
+  for (const skill of ["RA_WUGSTRIKE", "PA_SHIELDCHAIN", "GN_CARTCANNON"]) assert.equal(damage(skill, holy), damage(skill, []));
+});
+
+test("weaponDamage_ShouldMeetGhostAsNeutralTwice_WhenTheServerChecksTheSkillAgain", () => {
+  const status = computeStatus(game, novice([], true));
+  const share = (skill: string) => {
+    const damage = (element: string) => weaponDamage(game, status,
+      { ...DUMMY_10, element, elementLevel: 2, def: 0, def2: 0 }, SKILLS[skill], 5).damage;
+    return damage("Ghost") / damage("Neutral");
+  };
+  const once = game.attribute("Neutral", "Ghost", 2) / 100;
+  assert.ok(Math.abs(share("SM_BASH") - once) < 0.02);
+  assert.ok(Math.abs(share("MC_CARTREVOLUTION") - once ** 2) < 0.02);
+});
+
+test("weaponDamage_ShouldHitMediumTargetsLikeLarge_WhenASpearUserHasFullRidingTraining", () => {
+  const damage = (level: number, size: string) => weaponDamage(game, computeStatus(game, { ...novice(),
+    skills: { KN_CAVALIERMASTERY: level }, equipment: [{ slot: "EQI_HAND_R", item: 1401 }] }),
+    { ...DUMMY_10, size }).damage;
+  assert.ok(damage(4, "Medium") < damage(4, "Large"));
+  assert.equal(damage(5, "Medium"), damage(5, "Large"));
+});
+
+test("expectedDamage_ShouldCountRoundTripsSecondHit_WhenTheTargetIsABoss", () => {
+  const status = computeStatus(game, novice([], true));
+  const damage = (boss: boolean) => expectedDamage(game, status, { ...DUMMY_10, boss }, SKILLS.RL_R_TRIP, 10);
+  assert.ok(damage(true) > damage(false) * 1.4);
+});
+
+test("weaponDamage_ShouldAddFlatDamageInFull_WhenTheTargetHasDefAndIsGhost", () => {
+  const status = computeStatus(game, novice([], true));
+  const target = { ...DUMMY_10, element: "Ghost", elementLevel: 2, def: 200 };
+  const damage = (flat: SkillModel["flat"]) =>
+    weaponDamage(game, status, target, { ...SKILLS.SR_TIGERCANNON, flat }, 10).damage;
+  assert.equal(damage(SKILLS.SR_TIGERCANNON.flat) - damage(undefined), 240 * 10 + 40 * target.level);
+});
+
+test("weaponDamage_ShouldAddMatk_WhenTheSkillIsStaveCrasher", () => {
+  const damage = (extra: BonusCall[], skill?: string) => weaponDamage(game, computeStatus(game, novice(extra, true)),
+    DUMMY_10, skill ? SKILLS[skill] : undefined, 1).damage;
+  const matk = [bonus("bMatk", 100)];
+  assert.ok(damage(matk, "HW_MAGICCRASHER") - damage([], "HW_MAGICCRASHER") > 90);
+  assert.equal(damage(matk), damage([]));
+});
+
+test("magicDamage_ShouldUseTheArrowsElement_WhenTheSkillIsReverberation", () => {
+  const damage = (element: string, extra: BonusCall[]) => magicDamage(game, computeStatus(game, novice(extra)),
+    { ...DUMMY_10, element, elementLevel: 2 }, SKILLS.WM_REVERBERATION, 5).damage;
+  const fire = [bonus("arrow:bAtkEle", "Ele_Fire")];
+  assert.ok(damage("Earth", fire) > damage("Earth", []));
+  assert.ok(damage("Fire", fire) < damage("Fire", []));
+});
+
+test("withSelfBuffs_ShouldKeepSunStanceUp_WhenTheSkillNeedsIt", () => {
+  const build: Build = { ...novice(), skills: { SJ_LIGHTOFMOON: 5, SJ_UNIVERSESTANCE: 3, SJ_SUNSTANCE: 3 } };
+  assert.deepEqual(withSelfBuffs(game, build).buffs, { SC_LIGHTOFMOON: 5 });
+  assert.deepEqual(withSelfBuffs(game, build, "SJ_PROMINENCEKICK").buffs, { SC_SUNSTANCE: 3 });
+});
+
+test("weaponDamage_ShouldIgnoreRaceBonuses_WhenTheSkillIgnoresAttackCards", () => {
+  const damage = (skill: string, extra: BonusCall[]) =>
+    weaponDamage(game, computeStatus(game, novice(extra, true)), DUMMY_10, SKILLS[skill], 1).damage;
+  const race = [bonus("bAddRace", "RC_Formless", 100)];
+  assert.ok(damage("SM_BASH", race) > damage("SM_BASH", []));
+  assert.equal(damage("RA_WUGSTRIKE", race), damage("RA_WUGSTRIKE", []));
 });
 
 test("windowMisses_ShouldNameTheMiss_WhenPastALimitButNotAtIt", () => {
@@ -312,7 +533,7 @@ test("windowMisses_ShouldNameOnlyTheKnownSlowClasses_WhenGivenTheInvestedBenchma
   const slow = benchmarks.filter((b) => b.kind === "invested" && windowMisses("invested", b.power).length)
     .map((b) => `${b.band} ${b.job}`).sort();
   // Each is inside the window once it wears a unique (PROGRESSION.md, phase 2).
-  assert.deepEqual(slow, ["act4 Priest", "act5 Priest", "act5 Sage", "act5 Wizard", "tidefall Sorcerer"]);
+  assert.deepEqual(slow, ["act4 Priest", "act5 Priest", "act5 Sage", "tidefall Sorcerer"]);
 });
 
 test("middleSeconds_ShouldGiveTheMedianClass_WhenGivenAnOddOrEvenNumberOfClasses", () => {
@@ -326,7 +547,9 @@ test("middleSeconds_ShouldBeInsideThePowerWindow_WhenGivenEachBandsBenchmarks", 
   const benchmarks: Benchmark[] = readJson("./benchmarks.json");
   for (const band of BANDS) {
     for (const kind of ["fresh", "invested"] as const) {
-      const [least, most] = WINDOW[kind].middle;
+      const [floor, most] = WINDOW[kind].middle;
+      // Act 1 may be quicker: the HP to slow its middle class to a second would put the Acolyte past 6 (PROGRESSION.md).
+      const least = band.key === "act1" ? Math.min(floor, 0.75) : floor;
       const seconds = middleSeconds(benchmarks, band.key, kind);
       assert.ok(seconds >= least && seconds <= most, `${band.name} ${kind} ${seconds}`);
     }

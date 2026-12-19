@@ -16,7 +16,7 @@ Body:
   - Level: 1
     Race: 60
     Size: 75
-    Element: 40
+    Element: 45
     Class: 30
     Skill: 235
     AtkRate: 40
@@ -48,10 +48,10 @@ Body:
     Range: 85
     CritDamage: 60
     MagicRace: 65
-    MagicSize: 95
+    MagicSize: 125
     MagicElement: 65
     MagicClass: 30
-    MagicSkillElement: 190
+    MagicSkillElement: 125
     MatkRate: 40
     SubRace: 40
     SubElement: 40
@@ -72,11 +72,11 @@ Body:
     AtkRate: 40
     Range: 85
     CritDamage: 60
-    MagicRace: 80
-    MagicSize: 120
+    MagicRace: 65
+    MagicSize: 125
     MagicElement: 65
     MagicClass: 30
-    MagicSkillElement: 190
+    MagicSkillElement: 125
     MatkRate: 40
     SubRace: 40
     SubElement: 40
@@ -93,15 +93,15 @@ Body:
     Size: 120
     Element: 115
     Class: 30
-    Skill: 235
+    Skill: 245
     AtkRate: 40
     Range: 90
     CritDamage: 60
-    MagicRace: 80
-    MagicSize: 120
+    MagicRace: 65
+    MagicSize: 125
     MagicElement: 80
     MagicClass: 30
-    MagicSkillElement: 190
+    MagicSkillElement: 160
     MatkRate: 40
     SubRace: 40
     SubElement: 40
@@ -123,10 +123,10 @@ Body:
     Range: 110
     CritDamage: 60
     MagicRace: 165
-    MagicSize: 120
+    MagicSize: 125
     MagicElement: 80
     MagicClass: 30
-    MagicSkillElement: 220
+    MagicSkillElement: 165
     MatkRate: 40
     SubRace: 40
     SubElement: 45
@@ -139,7 +139,7 @@ Body:
     AccountToughness: 20
   # Emberfall
   - Level: 105
-    Race: 135
+    Race: 180
     Size: 120
     Element: 115
     Class: 30
@@ -148,10 +148,10 @@ Body:
     Range: 110
     CritDamage: 60
     MagicRace: 165
-    MagicSize: 120
+    MagicSize: 125
     MagicElement: 165
     MagicClass: 30
-    MagicSkillElement: 220
+    MagicSkillElement: 165
     MatkRate: 40
     SubRace: 40
     SubElement: 45
@@ -164,11 +164,11 @@ Body:
     AccountToughness: 20
   # Glassfall
   - Level: 112
-    Race: 135
-    Size: 120
+    Race: 180
+    Size: 165
     Element: 165
     Class: 30
-    Skill: 335
+    Skill: 390
     AtkRate: 40
     Range: 110
     CritDamage: 60
@@ -176,7 +176,7 @@ Body:
     MagicSize: 165
     MagicElement: 165
     MagicClass: 30
-    MagicSkillElement: 220
+    MagicSkillElement: 165
     MatkRate: 40
     SubRace: 40
     SubElement: 70
@@ -189,11 +189,11 @@ Body:
     AccountToughness: 20
   # Tidefall
   - Level: 125
-    Race: 165
-    Size: 120
-    Element: 210
+    Race: 180
+    Size: 165
+    Element: 165
     Class: 30
-    Skill: 335
+    Skill: 390
     AtkRate: 40
     Range: 110
     CritDamage: 60
@@ -201,7 +201,7 @@ Body:
     MagicSize: 165
     MagicElement: 165
     MagicClass: 30
-    MagicSkillElement: 220
+    MagicSkillElement: 165
     MatkRate: 40
     SubRace: 40
     SubElement: 70

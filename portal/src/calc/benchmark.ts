@@ -4,7 +4,7 @@
 
 import { atLevel, type Game, type ItemData, type MonsterData } from "./game.ts";
 import { expectedDamage, type SkillModel, targetOf, type Target } from "./battle.ts";
-import { withSelfBuffs } from "./buffs.ts";
+import { STATE_ENDS, withSelfBuffs } from "./buffs.ts";
 import { LAYERS, layerValues, type LayerTarget } from "./layers.ts";
 import { SKILLS } from "./skills.ts";
 import { type BonusCall } from "./script.ts";
@@ -152,15 +152,23 @@ function poolOf(slot: Slot, weapon: string): number {
 /**
  * Modeled skills that can't be a build's repeated action, because of what the server asks for before each use
  * (skill_check_condition_castbegin and skill_db's Requires): an earlier combo step, Chain Action, a block, Rolling
- * Cutter's counters, Espa's window, Hiding, Sight, water, 10 charms, a felt map or a PvP map. New Moon
- * Kick's second cast only ends what the first began. Asura
- * Strike spends all SP, and Sight Blaster waits for a monster to come close.
+ * Cutter's counters, Espa's window, Hiding, Sight, water, 10 charms, a felt map, a PvP map, rage spheres, a
+ * Poisoning Weapon, a pile bunker or a run-up. New Moon Kick's second cast only ends what the first began. Asura
+ * Strike spends all SP, and Sight Blaster waits for a monster to come close. Phantom Menace and Sensitive Keen only
+ * hurt what hides, Haze Slasher hides its caster, the walks need walking, the fire walls knock monsters out, Feint Bomb
+ * throws its caster away, and Dissonance deals no damage on Renewal.
  */
 const NOT_REPEATABLE = new Set(["MO_CHAINCOMBO", "MO_COMBOFINISH", "CH_TIGERFIST", "CH_CHAINCRUSH", "TK_TURNKICK",
   "TK_STORMKICK", "TK_DOWNKICK", "TK_COUNTER", "SR_FALLENEMPIRE", "SJ_SOLARBURST", "HT_POWER", "MO_EXTREMITYFIST",
   "RG_RAID", "NJ_KIRIKAGE", "RL_QD_SHOT", "SHC_ETERNAL_SLASH", "GC_COUNTERSLASH", "WZ_SIGHTBLASTER", "GC_WEAPONCRUSH",
+  "LG_RAGEBURST", "GC_VENOMPRESSURE", "NC_PILEBUNKER", "RA_WUGDASH", "GC_PHANTOMMENACE", "RA_SENSITIVEKEEN",
+  "NJ_KASUMIKIRI", "SO_FIREWALK", "SO_ELECTRICWALK", "MG_FIREWALL", "NJ_KAENSIN", "GN_WALLOFTHORN",
+  "SC_FEINTBOMB", "BA_DISSONANCE",
   "GC_CROSSRIPPERSLASHER", "SP_SWHOO", "AS_GRIMTOOTH", "WZ_SIGHTRASHER", "WZ_WATERBALL", "KO_KAIHOU",
   "SG_SUN_WARM", "SG_MOON_WARM", "SG_STAR_WARM", "SJ_STAREMPEROR", "SJ_BOOKOFCREATINGSTAR", "SJ_NEWMOONKICK"]);
+
+/** Skills another has to come right before, every time: Full Moon Kick uses up New Moon Kick, and Esma needs Estun. */
+export const LEADS: Record<string, string> = { SJ_FULLMOONKICK: "SJ_NEWMOONKICK", SL_SMA: "SL_STUN" };
 
 /** Each damaging skill the job can learn that the calculator models and a build can repeat, at its top level. */
 export function attackSkills(game: Game, job: string): Array<{ skill: SkillModel; level: number }> {
@@ -173,10 +181,10 @@ export function attackSkills(game: Game, job: string): Array<{ skill: SkillModel
 /** Milliseconds between casts: cast time after DEX and INT, then the longest of after-cast delay, cooldown and motion. */
 export function castCycle(game: Game, status: Status, skill: SkillModel | undefined, level: number): number {
   if (!skill) return status.attackDelay;
-  // Full Moon Kick is instant, but each one uses up New Moon Kick, whose cast and cooldown set the pace.
-  if (skill.name === "SJ_FULLMOONKICK") {
-    return castCycle(game, status, SKILLS.SJ_NEWMOONKICK, status.build.skills.SJ_NEWMOONKICK);
-  }
+  const lead = LEADS[skill.name];
+  const leadCycle = lead ? castCycle(game, status, SKILLS[lead], status.build.skills[lead]) : 0;
+  // Full Moon Kick is instant, so New Moon Kick's cast and cooldown set the pace.
+  if (skill.name === "SJ_FULLMOONKICK") return leadCycle;
   const data = game.skill(skill.name);
   const b = status.bonuses;
   const buffs = status.build.buffs ?? {};
@@ -192,7 +200,8 @@ export function castCycle(game: Game, status: Status, skill: SkillModel | undefi
   const cooldown = Math.max(0, atLevel(data.cooldown, level, 0) + b.get("bSkillCooldown", skill.name));
   // Tenfold Fury's Unbound Spirit (bUnboundSpirit) takes Throw Spirit Sphere's whole cast time away.
   const cast = skill.name === "MO_FINGEROFFENSIVE" && b.get("bUnboundSpirit") ? 0 : variable + fixed;
-  return Math.max(cast + Math.max(delay, cooldown, status.attackDelay / 2), 100);
+  const lasts = skill.lasting || skill.burn ? atLevel(data.lasts, level, 0) : 0;
+  return leadCycle + Math.max(cast + Math.max(delay, cooldown, status.attackDelay / 2), lasts, 100);
 }
 
 export type Power = {
@@ -283,27 +292,43 @@ function mean(mix: Mix, value: (monster: MonsterData, index: number) => number):
 }
 
 /**
- * One action's expected damage against each of the mix's monsters, its cycle in milliseconds and its mean DPS. Full Moon
- * Kick's action includes the New Moon Kick it uses up.
+ * One action's expected damage against each of the mix's monsters, its cycle in milliseconds, its mean seconds to kill
+ * and its mean DPS. It includes the skill that has to come first (LEADS).
  */
 function actionPower(game: Game, status: Status, mix: Mix, targets: Target[], skill: SkillModel | undefined,
   level: number) {
+  const lead = skill && LEADS[skill.name];
   const damage = targets.map((target) => expectedDamage(game, status, target, skill, level) +
-    (skill?.name === "SJ_FULLMOONKICK"
-      ? expectedDamage(game, status, target, SKILLS.SJ_NEWMOONKICK, status.build.skills.SJ_NEWMOONKICK) : 0));
+    (lead ? expectedDamage(game, status, target, SKILLS[lead], status.build.skills[lead]) : 0));
   const cycle = castCycle(game, status, skill, level);
-  return { damage, cycle, dps: mean(mix, (_, i) => damage[i]) * 1000 / cycle };
+  const actions = mean(mix, (monster, i) => Math.ceil((monster.hp ?? 1) / Math.max(1, damage[i])));
+  return { damage, cycle, seconds: actions * cycle / 1000, dps: mean(mix, (_, i) => damage[i]) * 1000 / cycle };
 }
 
-/** The skills the build can use: learned, modeled and allowed with its weapon, at the level it has. */
-function usableSkills(game: Game, build: Build, status: Status): Array<{ skill: SkillModel; level: number }> {
-  return attackSkills(game, game.job(build.job).name)
-    .filter(({ skill }) => (build.skills[skill.name] ?? 0) > 0 && usable(game, skill.name, status))
-    .map(({ skill, level }) => ({ skill, level: Math.min(level, build.skills[skill.name]) }));
+/** Whether one action serves better than another: it kills sooner, or as soon with more damage to spare. */
+function quicker(a: { seconds: number; dps: number }, b: { seconds: number; dps: number }): boolean {
+  return a.seconds < b.seconds || a.seconds === b.seconds && a.dps > b.dps;
 }
 
 /**
- * The build's power against a map's monsters, with its self-buffs up: its best action by mean DPS, the spawn-weighted
+ * The skills the build can use: learned, modeled and allowed with its weapon, at the level it has, each with the
+ * build's status while it uses it.
+ */
+export function usableSkills(game: Game, build: Build, status: Status):
+  Array<{ skill: SkillModel; level: number; status: Status }> {
+  const statuses: Record<string, Status> = {};
+  return attackSkills(game, game.job(build.job).name)
+    .filter(({ skill: { name } }) => (build.skills[name] ?? 0) > 0 && usable(game, name, status) &&
+      (!LEADS[name] || build.skills[LEADS[name]] > 0))
+    .map(({ skill, level }) => {
+      const state = game.skill(skill.name).state ?? "";
+      return { skill, level: Math.min(level, build.skills[skill.name]), status: STATE_ENDS[state]
+        ? statuses[state] ??= computeStatus(game, withSelfBuffs(game, build, skill.name)) : status };
+    });
+}
+
+/**
+ * The build's power against a map's monsters, with its self-buffs up: the action that kills soonest, the spawn-weighted
  * mean of its damage, seconds to kill and EHP, the hardest hit any of them lands, and its best value of each layer.
  * `share` replaces the build's account layer with that % of damage and of toughness. With `only`, it uses just that
  * skill, or plain attacks for ATTACKS.
@@ -317,17 +342,16 @@ export function power(game: Game, build: Build, mix: Mix, share?: number, only?:
   const targets = mix.map(({ monster }) => targetOf(monster));
   let best = { skill: undefined as string | undefined, ...actionPower(game, status, mix, targets, undefined, 1) };
   if (only !== ATTACKS) {
-    if (only) best = { skill: only, damage: targets.map(() => 0), cycle: Infinity, dps: 0 };
-    for (const { skill, level } of usableSkills(game, build, status)) {
+    if (only) best = { skill: only, damage: targets.map(() => 0), cycle: Infinity, seconds: Infinity, dps: 0 };
+    for (const { skill, level, status: casting } of usableSkills(game, build, status)) {
       if (only && skill.name !== only) continue;
-      const action = actionPower(game, status, mix, targets, skill, level);
-      if (action.dps > best.dps) best = { skill: skill.name, ...action };
+      const action = actionPower(game, casting, mix, targets, skill, level);
+      if (quicker(action, best)) best = { skill: skill.name, ...action };
     }
   }
   const hits = mix.map(({ monster }) => monsterHit(monster, status));
-  const actions = mean(mix, (monster, i) => Math.ceil((monster.hp ?? 1) / Math.max(1, best.damage[i])));
   return {
-    skill: best.skill, damage: mean(mix, (_, i) => best.damage[i]), seconds: actions * best.cycle / 1000,
+    skill: best.skill, damage: mean(mix, (_, i) => best.damage[i]), seconds: best.seconds,
     dps: best.dps, ehp: mean(mix, (_, i) => status.maxHp * hits[i].raw / hits[i].taken),
     hitTaken: Math.max(...hits.map((hit) => hit.taken)) / Math.max(1, status.maxHp) * 100,
     layers: layerValues(status),
@@ -343,18 +367,27 @@ function genericEhp(game: Game, build: Build, mix: Mix): number {
   });
 }
 
-/** Whether the skill can be used with the build's weapon (skill_db's Weapons list). */
+/**
+ * Whether the skill can be used on a monster beside the character with the build's weapon (skill_db's Weapons list),
+ * ammo and left hand.
+ */
 function usable(game: Game, name: string, status: Status): boolean {
-  const weapons = game.skill(name).weapons;
+  const { weapons, ammo, state, noFootSet } = game.skill(name);
+  const worn = (slot: Slot) => status.build.equipment.find((piece) => piece.slot === slot);
+  if (noFootSet) return false;
+  if ((state === "Shield" || name === "KO_JYUMONJIKIRI") && !worn("EQI_HAND_L")) return false;
+  const loaded = worn("EQI_AMMO");
+  if (ammo && !(loaded && ammo.includes(game.item(loaded.item).subType!))) return false;
   return !weapons || weapons.length === 0 || weapons.includes(status.weapon.type);
 }
 
-/** Every skill the build can use, by its mean DPS against a map's monsters, best first. */
-export function rankSkills(game: Game, build: Build, mix: Mix): Array<{ skill: string; dps: number }> {
+/** Every skill the build can use with its power against a map's monsters, the highest mean DPS first. */
+export function rankSkills(game: Game, build: Build, mix: Mix): Array<{ skill: string; seconds: number; dps: number }> {
   const status = computeStatus(game, withSelfBuffs(game, build));
   const targets = mix.map(({ monster }) => targetOf(monster));
   return usableSkills(game, build, status)
-    .map(({ skill, level }) => ({ skill: skill.name, dps: actionPower(game, status, mix, targets, skill, level).dps }))
+    .map(({ skill, level, status: casting }) =>
+      ({ skill: skill.name, ...actionPower(game, casting, mix, targets, skill, level) }))
     .filter((entry) => entry.dps > 0).sort((a, b) => b.dps - a.dps);
 }
 
@@ -465,11 +498,25 @@ export function bareBuild(game: Game, kit: Kit, level: number, refine: number): 
 }
 
 /**
- * Gear for the build: median affixes on every piece and the band's best cards. Weapons and accessories take damage
- * affixes; armor takes one for damage, then the rest for EHP. Cards go for damage, or for EHP where none adds damage.
+ * Gear for the build, for the action that kills soonest once geared. Gear helps some skills far more than others, so it
+ * gears the build for its three quickest skills and its three with the most DPS, and for plain attacks if they lead.
  */
 export function outfit(game: Game, build: Build, kit: Kit, band: Band, mix: Mix): Build {
-  const main = power(game, build, mix).skill;
+  const ranked = rankSkills(game, build, mix);
+  const quickest = ranked.toSorted((a, b) => a.seconds - b.seconds);
+  const mains = new Set([power(game, build, mix).skill,
+    ...[...quickest.slice(0, 3), ...ranked.slice(0, 3)].map((entry) => entry.skill)]);
+  return [...mains].map((main) => outfitFor(game, build, kit, band, mix, main))
+    .map((geared) => ({ geared, power: power(game, geared, mix, ASSUMPTIONS.accountLayer.invested) }))
+    .reduce((best, next) => quicker(next.power, best.power) ? next : best).geared;
+}
+
+/**
+ * Gear for the build's main skill, or for plain attacks: median affixes on every piece and the band's best cards.
+ * Weapons and accessories take damage affixes; armor takes one for damage, then the rest for EHP. Cards go for damage,
+ * or for EHP where none adds damage.
+ */
+function outfitFor(game: Game, build: Build, kit: Kit, band: Band, mix: Mix, main: string | undefined): Build {
   const only = main ?? ATTACKS;
   const damage: Objective = (b) => power(game, b, mix, 0, only).dps;
   const defense: Objective = (b) => genericEhp(game, b, mix);

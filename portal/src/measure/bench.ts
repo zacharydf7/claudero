@@ -9,7 +9,7 @@
 
 import type { Connection, RowDataPacket } from "mysql2/promise";
 import { expectedDamage, targetOf } from "../calc/battle.ts";
-import { capsFor, monsterHit } from "../calc/benchmark.ts";
+import { capsFor, castCycle, monsterHit } from "../calc/benchmark.ts";
 import { selfBuffs, withSelfBuffs } from "../calc/buffs.ts";
 import { Game } from "../calc/game.ts";
 import { runScript } from "../calc/script.ts";
@@ -17,7 +17,7 @@ import { skillModel } from "../calc/skills.ts";
 import { EQUIP_BITS } from "../calc/character.ts";
 import { type Build, computeStatus, type Equipped, ownMastery, trainedClass } from "../calc/status.ts";
 import { openTestDb, runCase, whileLoggedIn } from "./harness.ts";
-import { CASES, type BenchCase } from "./cases.ts";
+import { CASES, type BenchCase, mainSkillCases, otherSkillCases } from "./cases.ts";
 
 /** The calculator passes when the measured average is within this % of its expected damage. */
 export const TOLERANCE = 5;
@@ -25,11 +25,18 @@ export const TOLERANCE = 5;
 /** Benchmark characters take account and character IDs from here up, apart from players' own. */
 const FIRST_ID = 2_100_000;
 
-/** What Enchant Deadly Poison takes on Renewal. */
+/** What Enchant Deadly Poison takes on Renewal, which skill_db doesn't list. */
 const POISON_BOTTLE = 678;
 
-/** Where benchmark characters stand: a town cell with room beside it and no monsters around. */
-const SPOT = { map: "prontera", x: 156, y: 191 };
+/** A 10-weight Steel: a full cart of it raises Cart Tornado's damage as the calculator assumes. */
+const STEEL = 999;
+
+/**
+ * Where benchmark characters stand: town cells with room beside them and no monsters around, picked by the case's place
+ * in the list modulo their number. Runs side by side hit each other's dummies if their cases share a cell.
+ */
+const SPOTS = [{ map: "prontera", x: 156, y: 191 }, { map: "morocc", x: 156, y: 93 }, { map: "geffen", x: 119, y: 59 },
+  { map: "payon", x: 179, y: 100 }, { map: "alberta", x: 28, y: 234 }, { map: "aldebaran", x: 140, y: 131 }];
 
 /**
  * The case's build as the server has it: with its skills' prerequisites, the mastery its own line earns on a new
@@ -38,7 +45,7 @@ const SPOT = { map: "prontera", x: 156, y: 191 };
 function caseBuild(game: Game, bench: BenchCase): Build {
   let build: Build = { ...bench.build, skills: withPrerequisites(game, bench.build),
     mastery: bench.build.mastery ?? ownMastery(game, bench.build), caps: capsFor(bench.build.baseLevel) };
-  if (bench.buffed) build = withSelfBuffs(game, build);
+  if (bench.buffed) build = withSelfBuffs(game, build, bench.skill);
   if (bench.spheres) build.spheres = bench.spheres;
   if (!bench.bonus) return build;
   const result = runScript(bench.bonus, {
@@ -49,17 +56,20 @@ function caseBuild(game: Game, bench: BenchCase): Build {
 }
 
 export function expected(game: Game, bench: BenchCase): number {
-  const status = computeStatus(game, caseBuild(game, bench));
+  const build = caseBuild(game, bench);
+  const status = computeStatus(game, build);
   if (bench.incoming) return monsterHit(game.monster(bench.monster), status).taken;
   const target = targetOf(game.monster(bench.monster));
   const skill = bench.skill ? skillModel(bench.skill) : undefined;
-  return expectedDamage(game, status, target, skill, bench.level ?? 1);
+  const before = bench.pre ? expectedDamage(game, status, target, skillModel(bench.pre), build.skills[bench.pre]) : 0;
+  return before + expectedDamage(game, status, target, skill, bench.level ?? 1);
 }
 
 /** Makes the build as a character on its own account, which logs in as bench<id> with the password "tester". */
 export async function createCharacter(db: Connection, game: Game, id: number, build: Build,
   name = `Bench${id - FIRST_ID}`): Promise<void> {
-  for (const table of ["inventory", "skill", "bonus_script", "sc_data", "char_reg_num"]) {
+  for (const table of ["inventory", "cart_inventory", "skill", "bonus_script", "sc_data", "skillcooldown",
+    "char_reg_num"]) {
     await db.query(`DELETE FROM \`${table}\` WHERE char_id = ?`, [id]);
   }
   await db.query("DELETE FROM acc_reg_num WHERE account_id = ?", [id]);
@@ -72,25 +82,29 @@ export async function createCharacter(db: Connection, game: Game, id: number, bu
   await db.query("INSERT INTO login (account_id, userid, user_pass, sex, group_id) VALUES (?, ?, MD5('tester'), 'M', 99)",
     [id, `bench${id}`]);
   const s = build.stats;
+  const spot = SPOTS[id % SPOTS.length];
   await db.query(
     `INSERT INTO \`char\` (char_id, account_id, char_num, name, class, base_level, job_level, str, agi, vit, \`int\`, dex,
       luk, pow, sta, wis, spl, con, crt, max_hp, hp, max_sp, sp, last_map, last_x, last_y, save_map, save_x, save_y,
-      sex, zeny) VALUES (?, ?, 0, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 100, 100, 100, 100, ?, ?, ?, ?, ?, ?,
+      shield, sex, zeny) VALUES (?, ?, 0, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 100, 100, 100, 100, ?, ?, ?, ?, ?, ?, ?,
       'M', 10000000)`,
     [id, id, name, build.job, build.baseLevel, build.jobLevel, s.str, s.agi, s.vit, s.int, s.dex,
-      s.luk, s.pow, s.sta, s.wis, s.spl, s.con, s.crt, SPOT.map, SPOT.x, SPOT.y, SPOT.map, SPOT.x, SPOT.y]);
+      s.luk, s.pow, s.sta, s.wis, s.spl, s.con, s.crt, spot.map, spot.x, spot.y, spot.map, spot.x, spot.y,
+      build.equipment.some((piece) => piece.slot === "EQI_HAND_L") ? 1 : 0]);
   // Full training (npc/custom/training.txt) reads these; without jobchange_level the server assumes job level 50.
   const trained = build.trained ? trainedClass(game, build.job) : 0;
-  const registers = trained ? { jobchange_level: 50, JobTrained: build.trained!, JobTrainedCls: trained }
-    : { jobchange_level: 40 };
+  // A Super Novice who has never died gets 10 of every stat from job level 70, which the calculator leaves out.
+  const registers = { PC_DIE_COUNTER: 1, jobchange_level: trained ? 50 : 40,
+    ...trained ? { JobTrained: build.trained!, JobTrainedCls: trained } : {} };
   // The test server's script gives this reduction as an account bonus (deploy/testserver/npc/measure.txt).
   if (build.account) Object.assign(registers, { BenchReduction: build.account.reduction });
   for (const [key, value] of Object.entries(registers)) {
     await db.query("INSERT INTO char_reg_num (char_id, `key`, `index`, value) VALUES (?, ?, 0, ?)", [id, key, value]);
   }
   for (const piece of build.equipment) await addItem(db, id, piece);
-  if (build.skills.ASC_EDP) {
-    await db.query("INSERT INTO inventory (char_id, nameid, amount, identify) VALUES (?, ?, 10, 1)", [id, POISON_BOTTLE]);
+  if (build.skills.MC_PUSHCART) {
+    await db.query("INSERT INTO cart_inventory (char_id, nameid, amount, identify) VALUES (?, ?, ?, 1)",
+      [id, STEEL, 800 + 50 * (build.skills.GN_REMODELING_CART ?? 0)]);
   }
   for (const [name, level] of Object.entries(withPrerequisites(game, build))) {
     await db.query("INSERT INTO skill (char_id, id, lv, flag) VALUES (?, ?, ?, 0)", [id, game.skill(name).id, level]);
@@ -122,17 +136,33 @@ async function addItem(db: Connection, charId: number, piece: Equipped): Promise
       ...optionValues]);
 }
 
+/** Milliseconds from casting the skill that comes before another to when the other can be used. */
+function leadWait(game: Game, build: Build, skill: string): number {
+  return Math.round(castCycle(game, computeStatus(game, build), skillModel(skill), build.skills[skill]) + 200);
+}
+
 /** Runs one case on the test server and returns the damage each action dealt. */
 async function measure(db: Connection, game: Game, id: number, bench: BenchCase): Promise<number[]> {
   await createCharacter(db, game, id, bench.build);
   const skill = bench.skill ? game.skill(bench.skill) : undefined;
   const build = caseBuild(game, bench);
-  const buffs = bench.buffed ? selfBuffs(game, build) : [];
+  const buffs = bench.buffed ? selfBuffs(game, build, bench.skill) : [];
+  if (bench.stance) buffs.unshift({ skill: bench.stance, sc: "", level: build.skills[bench.stance] });
+  const used = [bench.skill, bench.pre, ...buffs.map((buff) => buff.skill)];
+  const items = used.flatMap((name) => name === "ASC_EDP" ? [POISON_BOTTLE] : name ? game.skill(name).items ?? [] : []);
+  for (const item of new Set(items)) {
+    // Enough for every action, but few enough to carry. One of the gear a skill only needs to have.
+    await db.query("INSERT INTO inventory (char_id, nameid, amount, identify) VALUES (?, ?, ?, 1)",
+      [id, item, game.items.has(item) ? 1 : 2 * bench.actions]);
+  }
   const caseId = await whileLoggedIn(`bench${id}`, 0, () => runCase(db, {
     account_id: id, char_id: id, mob_id: bench.monster, skill_id: skill?.id ?? 0, skill_lv: bench.level ?? 0,
-    ground: skill?.target === "Ground" ? 1 : 0, actions: bench.actions, wait_ms: bench.wait, rest_ms: bench.rest ?? 0,
+    ground: skill?.target === "Ground" ? 1 : skill?.target === "Self" ? 2 : 0, actions: bench.actions,
+    wait_ms: bench.wait, rest_ms: bench.rest ?? 0,
     spheres: build.spheres ?? 0, buffs: buffs.map((buff) => `${game.skill(buff.skill).id},${buff.level}`).join(";"),
-    bonus: bench.bonus ?? "", incoming: bench.incoming ? 1 : 0,
+    bonus: bench.bonus ?? "", incoming: bench.incoming ? 1 : 0, mount: bench.mount ?? "",
+    pre: bench.pre ? `${game.skill(bench.pre).id},${build.skills[bench.pre]},${leadWait(game, build, bench.pre)},${
+      game.skill(bench.pre).target === "Self" ? 1 : 0}` : "",
   }));
   const [results] = await db.query<RowDataPacket[]>("SELECT damage FROM bench_result WHERE case_id = ? ORDER BY n",
     [caseId]);
@@ -159,12 +189,13 @@ async function compareStatus(db: Connection, game: Game, id: number, bench: Benc
 async function main(names: string[]): Promise<void> {
   if (names[0] === "--status") return statusMain(names.slice(1));
   const game = Game.load();
-  const cases = names.length ? CASES.filter((bench) => names.includes(bench.name)) : CASES;
+  const all = [...CASES, ...mainSkillCases(game), ...otherSkillCases(game)];
+  const cases = names.length ? all.filter((bench) => names.includes(bench.name)) : all;
   const db = await openTestDb();
   let failed = 0;
   try {
     for (const [index, bench] of cases.entries()) {
-      const damage = await measure(db, game, FIRST_ID + CASES.indexOf(bench), bench);
+      const damage = await measure(db, game, FIRST_ID + all.indexOf(bench), bench);
       const average = damage.reduce((sum, value) => sum + value, 0) / Math.max(1, damage.length);
       const want = expected(game, bench);
       const off = want ? (average - want) / want * 100 : 0;

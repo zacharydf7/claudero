@@ -463,7 +463,7 @@ export function computeStatus(game: Game, build: Build): Status {
   const element = (name: string) =>
     [...bonuses.sums.keys()].find((key) => key.startsWith(`${name}|`))?.split("|")[1].replace("Ele_", "");
   const weaponElement = element("bAtkEle") ?? "Neutral";
-  const arrowElement = ranged ? element("arrow:bAtkEle") : undefined;
+  const arrowElement = element("arrow:bAtkEle");
 
   let patk = bonuses.get("bPAtk");
   let smatk = bonuses.get("bSMatk");

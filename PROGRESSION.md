@@ -324,8 +324,9 @@ income.
 - [x] On the test server, a capped build's damage is clamped at each cap, and a test checks it in game, not only in the
   calculator
 - [x] Every invested benchmark that has content in its band sits inside the power window. The benchmarks wear no
-  uniques, and five are over 6 seconds without one: Priest in Acts 4 and 5, Wizard and Sage in Act 5, and Sorcerer in
-  the Tidefall. The best unique each can wear brings them to between 4 and 5.2 seconds.
+  uniques, and four are over 6 seconds without one: Priest in Acts 4 and 5, Sage in Act 5, and Sorcerer in the
+  Tidefall. The best unique each can wear brings them to between 4.0 and 5.4 seconds. Act 1's middle class, at 0.8
+  seconds, stays under the window: the HP to slow it to a second would put the Acolyte past 6.
 - [x] Every upgrade material's income is 1 to 1.5 times its need, from at least three sources, one of them sure
 - [x] The release note lists every number that changed
 
