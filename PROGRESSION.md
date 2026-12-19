@@ -187,6 +187,24 @@ contradicts it, and then the decision rules pick the change.
 - **New Marks sinks:** paid Paragon respecs and band stones for bands already cleared.
 - **Candy Canes:** Santa's shop in December, and a Shard Dust exchange the rest of the year.
 
+### Upgrade materials
+
+Upgrade materials are the items spent to improve gear: Tempering Stones and band stones, refine materials, Warding
+Seals, relics and fusion inputs. Each drop should feel valuable, so none drops like candy; and because progress needs
+many of them, none may become a bottleneck either.
+
+- **Rare drops, many sources.** A material drops a few times an hour, never dozens. Volume comes from breadth instead:
+  each material has at least three sources (field monsters, elites and bosses, an instance or Venture, an exchange for
+  Shard Dust or Marks), and at least one of them is sure (an exchange or a guaranteed boss or quest reward).
+- **Supply follows demand, by a rule:** the pace simulation compares each material's median income per hour with what
+  the pace targets consume (for example, +10 to +15 in about 10 hours). Income lands between 1 and 1.5 times the need.
+  Below 1 is a bottleneck; above 1.5, the drop stops feeling special.
+- **When a material drops too often, make it rarer and worth more:** cut the rate and lower how many each step needs,
+  rather than keeping a flood of small ones.
+- **Drops are noticed and explained:** a material drop stands out in game (an announcement or a color), and the portal
+  lists its sources, rates and expected income per hour.
+- **Surplus has an exit:** spare materials convert to Shard Dust, so a lucky streak is never wasted.
+
 ### Data and process
 
 - **Live data:** phase 1 may read a nightly dump on the PC, never live queries on the server. The dump keeps only game
@@ -250,6 +268,8 @@ portal's build check page, which shows a character's DPS and EHP by layer agains
 - [ ] Caps are computed by the cap rule, one row per band, and written to a data file
 - [ ] Each third class's top three skills are listed
 - [ ] The pace simulation reports median and unlucky (90th percentile) times for every chase item
+- [ ] Each upgrade material's sources, drop rates and median income per hour are listed, with its ratio to what the
+  pace targets consume
 - [ ] The build check page works for every class
 - [ ] A one-page summary for the owner
 
@@ -259,12 +279,14 @@ right?
 ### Phase 2: foundation (M)
 
 Builds: per-band layer caps enforced in the game's source, the additive account layer, the Fortune changes, the ATK %
-conversion and the layer-aware power score. On the portal: each character's layers against their caps, and Fortune
-charges with what they can buy.
+conversion, the layer-aware power score, and upgrade material drop rates retuned to the supply rule. On the portal:
+each character's layers against their caps, Fortune charges with what they can buy, and each material's sources and
+income.
 
 - [ ] On the test server, a capped build's damage is clamped at each cap, and a test checks it in game, not only in the
   calculator
 - [ ] Every invested benchmark that has content in its band sits inside the power window
+- [ ] Every upgrade material's income is 1 to 1.5 times its need, from at least three sources, one of them sure
 - [ ] The release note lists every number that changed
 
 Playtest: the owner plays their own main before and after on the test server. Current content still soloable?
@@ -365,6 +387,8 @@ nobody has to remember them.
 - Each new item's power score falls inside its tier's range.
 - Every chase item (Definitions) has a sure path whose price is at most twice the median time to get it.
 - Every currency has at least one repeatable sink.
+- Every upgrade material, including new ones, meets the supply rule: income 1 to 1.5 times its need, at least three
+  sources, one of them sure.
 
 **Portal**
 
