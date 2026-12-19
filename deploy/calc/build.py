@@ -22,7 +22,7 @@ Loader = getattr(yaml, 'CSafeLoader', yaml.SafeLoader)
 
 # The battle settings the calculator and the pace simulation read.
 BATTLE_SETTINGS = ('max_aspd', 'max_third_aspd', 'max_extended_aspd', 'max_summoner_aspd', 'item_rate_equip',
-                   'item_rate_equip_boss', 'item_rate_equip_mvp')
+                   'item_rate_equip_boss', 'item_rate_equip_mvp', 'agi_penalty_count', 'agi_penalty_num')
 
 # Nested fields that rAthena merges key by key when an import entry names an existing ID; every other field is
 # replaced whole.
@@ -94,8 +94,16 @@ def items():
     return sorted(out, key=lambda entry: entry['id'])
 
 
+def guided_attacks():
+    """{monster: milliseconds between its Guided Attacks}, the danger pass's undodgeable swing (PROGRESSION.md)."""
+    lines = (ROOT / 'db/import/mob_skill_db.txt').read_text(encoding='utf-8').splitlines()
+    rows = (line.split(',') for line in lines if not line.startswith('//'))
+    return {int(row[0]): int(row[7]) for row in rows if len(row) > 7 and row[3] == '172'}
+
+
 def monsters(card_ids):
     out = []
+    guided = guided_attacks()
     keep = (('Level', 'level'), ('Hp', 'hp'), ('Attack', 'atk'), ('Attack2', 'matk'), ('Defense', 'def'),
             ('MagicDefense', 'mdef'), ('Resistance', 'res'), ('MagicResistance', 'mres'), ('Str', 'str'),
             ('Agi', 'agi'), ('Vit', 'vit'), ('Int', 'int'), ('Dex', 'dex'), ('Luk', 'luk'),
@@ -114,6 +122,8 @@ def monsters(card_ids):
             entry['modes'] = flags(mob['Modes'])
         if mob.get('MvpExp'):
             entry['mvp'] = True
+        if mob['Id'] in guided:
+            entry['guidedDelay'] = guided[mob['Id']]
         cards = [{'item': card_ids[drop['Item']], 'rate': drop['Rate']} for drop in mob.get('Drops') or []
                  if drop['Item'] in card_ids]
         if cards:

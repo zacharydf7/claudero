@@ -52,6 +52,8 @@ export type MonsterData = {
   raceGroups?: string[];
   modes?: string[];
   mvp?: boolean;
+  /** Milliseconds between its Guided Attacks, swings that Flee can't dodge. */
+  guidedDelay?: number;
   /** Card drops, with mob_db's rate in hundredths of a percent before the server's drop rates. */
   cards?: Array<{ item: number; rate: number }>;
 };

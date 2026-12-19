@@ -339,26 +339,26 @@ Anything that felt good now gone?
 
 ### Phase 2a: danger pass (S)
 
-A character with high Flee is almost never hit in the field, because nearly all monster skills are attacks Flee can
-dodge. The goal is that hunting takes some healing items and a large pack is a worry, without sudden deaths.
+One or two monsters almost never hit a character with high Flee. Later on, everyone else is already in danger: by the
+calculator, the plain swings of five monsters left alive kill a band's middle class in about 25 seconds in Act 3, 12 in
+Act 4, 8 in Act 5 and 3 in the Tidefall. So the pass must reach the first without adding to the second.
 
-Builds: one attack that Flee can't stop, such as a bolt, a ground slam or a thrown weapon that suits the monster, on
-two or three common monsters of each field map. It replaces a normal swing, so characters who already get hit take
-little extra damage, and it never stuns, freezes or otherwise disables. Monster HIT stays as it is: each attacker from
-the third on already takes 10% off Flee, so packs do land their swings. The calculator learns these attacks, and a test
-checks the limits below on every field map, so the owner doesn't have to approve maps one by one. A map that breaks a
-limit gets a weaker attack. The numbers are starting values, tuned further on the live server.
+Builds: Guided Attack, a normal swing that Flee can't dodge, on two to four of the commonest melee monsters of each
+field map. It replaces a swing, so it does little to characters who already get hit, and it reaches 3 cells, so casters
+can still keep their distance. It never disables. Monsters wait 5 seconds between them, and up to 12 on maps where the
+middle class would otherwise die too soon. Monster HIT stays as it is, because it would hurt everyone who gets hit
+today. The starter map (levels 1 to 12) is left out.
 
-Casters are the exception: in phase 2's playtest the Tidefall's ranged monsters already made a Warlock the hardest
-class to play, because any hit interrupts its casts. Monsters that already have an attack Flee can't stop count toward
-the two or three, and on a map with two or more common ranged monsters a new attack only reaches the next cell.
+Then the monsters' elemental attacks, which the power window never counted: at level 3 they deal three swings' damage,
+15% to 28% of the middle class's max HP from the Emberfall on. Their levels come down until they meet the window.
 
-- [ ] Every field map has two or three common monsters with such an attack, each with a cooldown of at least 5 seconds
-- [ ] On every field map, one such attack takes at most 10% of max HP from an invested character of any class, and at
-  most the power window's 25% from a fresh one
-- [ ] On every field map, five monsters need at least 15 seconds to kill the band's middle class, invested and not
-  healing
-- [ ] Each type of attack is measured once on the test server and matches the calculator within 5%
+- [x] Every field map but the starter has two to four common melee monsters with Guided Attack, at least 5 seconds
+  apart, and a test checks every map
+- [x] On the test server it lands on a character with 5,000 extra Flee for a normal swing's damage, also from monsters
+  the character never attacks, and a monster without it lands almost nothing
+- [x] On every map, five monsters left alive need at least 15 seconds to kill the middle class, or at most 8% less time
+  than without the pass, and a test checks it
+- [ ] Every monster attack on a field map, elemental ones included, meets the power window's limits per hit
 
 Playtest: the owner hunts on one mid-level map and in the Tidefall, there also with the Warlock. Did I need healing
 items? Did a large pack worry me? Did any death feel unfair? Was the Warlock no harder to play than before?

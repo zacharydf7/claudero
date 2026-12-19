@@ -10,3 +10,9 @@ Body:
     Name: AM_CALLHOMUN
     Description: Call Homunculus
     Duration1: -1
+  # The danger pass's undodgeable swing (PROGRESSION.md) reaches 3 cells, a melee monster's longest reach, instead of
+  # 7, so stepping away avoids it.
+  - Id: 172
+    Name: NPC_GUIDEDATTACK
+    Description: Guided Attack
+    Range: 3

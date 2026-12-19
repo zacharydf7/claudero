@@ -253,6 +253,23 @@ export function monsterHit(monster: MonsterData, status: Status, generic = false
   return { raw, taken: Math.max(1, taken) };
 }
 
+/**
+ * Seconds a group of monsters from the mix needs to kill a character who neither fights back nor heals. Only plain
+ * swings count, and a Guided Attack is taken as often as its delay allows, in place of a swing.
+ */
+export function secondsToDie(game: Game, mix: Mix, status: Status, count: number, guided = true): number {
+  // Each attacker from agi_penalty_count on takes agi_penalty_num% off Flee.
+  const { agi_penalty_count: from, agi_penalty_num: lost } = game.data.battle;
+  const flee = status.flee * (100 - Math.max(0, count - from + 1) * lost) / 100;
+  const perSecond = mean(mix, (monster) => {
+    const delay = monster.attackDelay ?? 1500;
+    const hit = Math.min(100, Math.max(5, 150 + (monster.level ?? 1) + (monster.dex ?? 0) - flee)) / 100;
+    const sure = guided && monster.guidedDelay ? Math.min(1, delay / monster.guidedDelay) : 0;
+    return (sure + (1 - sure) * hit) * monsterHit(monster, status).taken * 1000 / delay;
+  });
+  return status.maxHp / (perSecond * count);
+}
+
 /** Plain attacks only, for power's `only`. */
 export const ATTACKS = "attack";
 
@@ -564,12 +581,16 @@ export const WINDOW = {
   invested: { middle: [1, 2], maxSeconds: 6, maxHit: 15 },
 };
 
+/** The middle value, or the mean of the middle two. */
+export function median(values: number[]): number {
+  const sorted = [...values].sort((a, b) => a - b);
+  const half = sorted.length / 2;
+  return (sorted[Math.ceil(half) - 1] + sorted[Math.floor(half)]) / 2;
+}
+
 /** The seconds a band's middle class takes to kill with its fresh or invested build: the median across classes. */
 export function middleSeconds(benchmarks: Benchmark[], band: string, kind: "fresh" | "invested"): number {
-  const seconds = benchmarks.filter((b) => b.band === band && b.kind === kind).map((b) => b.power.seconds)
-    .sort((a, b) => a - b);
-  const half = seconds.length / 2;
-  return (seconds[Math.ceil(half) - 1] + seconds[Math.floor(half)]) / 2;
+  return median(benchmarks.filter((b) => b.band === band && b.kind === kind).map((b) => b.power.seconds));
 }
 
 /** How a fresh or invested benchmark misses the window, or nothing when it holds. */

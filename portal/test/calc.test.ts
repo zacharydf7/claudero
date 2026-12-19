@@ -4,8 +4,8 @@ import { test } from "node:test";
 import { critChance, expectedDamage, magicDamage, type SkillModel, targetOf, weaponDamage } from "../src/calc/battle.ts";
 import {
   ATTACKS, attackSkills, BANDS, bandCaps, type Benchmark, canWear, capBuild, capFor, capsFor, castCycle, fieldMix,
-  middleSeconds, monsterHit, type Power, power, readJson, UNCAPPED, usableSkills, WINDOW,
-  windowMisses,
+  median, middleSeconds, type Mix, monsterHit, type Power, power, RARE_DELAY_MS, readJson, secondsToDie, UNCAPPED,
+  usableSkills, WINDOW, windowMisses,
 } from "../src/calc/benchmark.ts";
 import { selfBuffs, withSelfBuffs } from "../src/calc/buffs.ts";
 import { capsYaml } from "../src/calc/capsFile.ts";
@@ -553,6 +553,48 @@ test("middleSeconds_ShouldBeInsideThePowerWindow_WhenGivenEachBandsBenchmarks", 
       const seconds = middleSeconds(benchmarks, band.key, kind);
       assert.ok(seconds >= least && seconds <= most, `${band.name} ${kind} ${seconds}`);
     }
+  }
+});
+
+test("secondsToDie_ShouldShortenByTheGuidedSwings_WhenFleeDodgesTheRest", () => {
+  const status = { ...computeStatus(game, novice()), flee: 5000 };
+  const mix = [{ monster: { ...game.monster(1002), attackDelay: 1000, guidedDelay: 5000 }, weight: 1 }];
+  // 5% of swings land on their own; with one in five sure to, 20% + 80% x 5% do.
+  const ratio = secondsToDie(game, mix, status, 1, false) / secondsToDie(game, mix, status, 1);
+  assert.ok(Math.abs(ratio - 24 / 5) < 1e-9, `${ratio}`);
+});
+
+test("secondsToDie_ShouldLowerFleeFromTheFifthAttacker_WhenGivenACrowd", () => {
+  const monster = { ...game.monster(1002), level: 50, dex: 0 };
+  // HIT 200 against Flee 150 lands half; five attackers take 5% off Flee, 7.5 points.
+  const status = { ...computeStatus(game, novice()), flee: 150 };
+  const each = (count: number) => count * secondsToDie(game, [{ monster, weight: 1 }], status, count);
+  assert.ok(Math.abs(each(4) - each(1)) < 1e-9);
+  assert.ok(Math.abs(each(1) / each(5) - 57.5 / 50) < 1e-9, `${each(1) / each(5)}`);
+});
+
+test("secondsToDie_ShouldStayAboveFifteenOrBarelyDrop_WhenFieldMonstersHaveGuidedAttack", () => {
+  const benchmarks: Benchmark[] = readJson("./benchmarks.json").filter((b: Benchmark) => b.kind === "invested");
+  const statuses = new Map(BANDS.map(({ key }) => [key, benchmarks.filter(({ band }) => band === key)
+    .map(({ build, power: { skill } }) =>
+      computeStatus(game, withSelfBuffs(game, { ...build, caps: capsFor(build.baseLevel) }, skill)))]));
+  const mixes = new Map<string, Mix>();
+  for (const { map, mob, count, delay } of game.data.spawns) {
+    const monster = game.monster(mob);
+    if (!/^a\d_(?!rift|fild01)|^a[2-5]_fild01/.test(map) || delay >= RARE_DELAY_MS || monster.class === "Boss" ||
+      !monster.atk) continue;
+    mixes.set(map, [...mixes.get(map) ?? [], { monster, weight: count }]);
+  }
+  assert.ok(mixes.size > 60);
+  for (const [map, mix] of mixes) {
+    assert.ok(mix.some(({ monster }) => monster.guidedDelay), map);
+    const level = mix.reduce((sum, { monster, weight }) => sum + monster.level! * weight, 0) /
+      mix.reduce((sum, { weight }) => sum + weight, 0);
+    // Benchmarks are at the end of their band, so the first band that reaches the map is the closest.
+    const { key } = BANDS.find(({ maxLevel }) => level <= maxLevel + 0.5)!;
+    const seconds = (guided: boolean) =>
+      median(statuses.get(key)!.map((status) => secondsToDie(game, mix, status, 5, guided)));
+    assert.ok(seconds(true) >= Math.min(15, seconds(false) * 0.92), `${map} ${seconds(false)} -> ${seconds(true)}`);
   }
 });
 

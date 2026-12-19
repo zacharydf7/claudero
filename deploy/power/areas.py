@@ -32,6 +32,8 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 OUT = ROOT / 'npc/custom/area_power.txt'
 KILL_SECONDS = 10
 SURVIVE_SECONDS = 20
+# A normal swing that Flee can't dodge (the danger pass, PROGRESSION.md): it replaces a swing, so it adds no damage.
+GUIDED_ATTACK = 172
 # A monster's damage per second grows by SKILL_BOOST times the share of its turns it spends on damaging skills, up to
 # SKILL_MOST more.
 SKILL_BOOST = 4
@@ -61,7 +63,7 @@ def skill_uses(skills, paths=('db/re/mob_skill_db.txt', 'db/import/mob_skill_db.
                 continue
             skill = skills.get(cols[3]) or by_id.get(cols[3])
             if (cols[2] in ('attack', 'chase') and skill and skill.get('TargetType') in ('Attack', 'Ground')
-                    and skill.get('Type') in ('Weapon', 'Magic', 'Misc')):
+                    and skill.get('Type') in ('Weapon', 'Magic', 'Misc') and skill['Id'] != GUIDED_ATTACK):
                 uses[int(cols[0])] += int(cols[5]) / 10000
     return uses
 

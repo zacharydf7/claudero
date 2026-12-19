@@ -163,6 +163,15 @@ class AreaPowerTests(unittest.TestCase):
         self.assertAlmostEqual(uses[1001], 0.05)
         self.assertAlmostEqual(uses[1002], 0.1)
 
+    def test_skill_uses_should_leave_guided_attack_out_when_given_one(self):
+        skills = {'NPC_GUIDEDATTACK': {'Id': areas.GUIDED_ATTACK, 'TargetType': 'Attack', 'Type': 'Weapon'}}
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder, 'skills.txt')
+            path.write_text(f'1001,@,attack,{areas.GUIDED_ATTACK},1,5000,0,5000,no,target,always,0,,,,,,\n',
+                            encoding='utf-8')
+
+            self.assertEqual(areas.skill_uses(skills, (path,)), {})
+
     def test_fit_line_should_find_weighted_line_when_given_points_on_it(self):
         a, b = areas.fit_line([(1, 5, 1), (2, 7, 3), (4, 11, 2)])
 
