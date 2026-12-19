@@ -1,0 +1,521 @@
+// The benchmark builds PROGRESSION.md measures each band with (Definitions): fresh, invested and capped, for every
+// class in every band, and the power numbers the band's window checks, DPS against the band's reference monster and
+// EHP against its attacks.
+
+import { atLevel, type Game, type ItemData, type MonsterData } from "./game.ts";
+import { expectedDamage, type SkillModel, targetOf, type Target } from "./battle.ts";
+import { LAYERS, layerValues, type LayerTarget } from "./layers.ts";
+import { SKILLS } from "./skills.ts";
+import { type BonusCall } from "./script.ts";
+import {
+  type Build, computeStatus, type Equipped, ownMastery, RANGED_WEAPONS, type Slot, type Stat, STATS, type Status,
+  trainedClass,
+} from "./status.ts";
+import { readFileSync } from "node:fs";
+import { loadCrafting } from "../crafting.ts";
+import { loadSkills, type SkillData, statCost } from "../skills.ts";
+
+export type Band = {
+  key: string;
+  name: string;
+  minLevel: number;
+  maxLevel: number;
+  /** Which classes play it: first classes in Act 1, second classes in the other acts, third classes after. */
+  classes: "first" | "second" | "third";
+  /** The most-spawned monster of the band's first map, which fresh builds are measured against. */
+  entry: number;
+  /** The most-spawned monster of the band's last open map, for invested and capped builds. */
+  reference: number;
+  boss?: number;
+};
+
+export type Kit = {
+  job: string;
+  weapon: string;
+  shield?: boolean;
+  ammo?: string;
+  /** How much of the stat cap each stat aims for, relative to the others. */
+  stats: Partial<Record<Stat, number>>;
+};
+
+export type Kind = "fresh" | "invested" | "capped";
+
+/** A JSON file beside the calculator's modules. */
+export const readJson = (name: string) => JSON.parse(readFileSync(new URL(name, import.meta.url), "utf8"));
+export const BANDS: Band[] = readJson("./bands.json").bands;
+export const KITS: Record<Band["classes"], Kit[]> = readJson("./kits.json");
+const crafting = loadCrafting();
+
+/**
+ * Assumptions the benchmark builds rest on, each a decision under PROGRESSION.md's rules (the release note lists
+ * them): affixes per gear piece at the median of their tier's range, the account layer's combat share as a % of DPS
+ * and EHP, and the refine level of every piece.
+ */
+export const ASSUMPTIONS = { affixesPerPiece: 2, accountLayer: { fresh: 10, invested: 10, capped: 20 }, refine: 10 };
+
+/** The test server's caps before phase 1 (PROGRESSION.md), kept for a layer no invested build has. */
+const INTERIM_CAPS: Record<string, number> = { race: 60, magicRace: 60, size: 40, magicSize: 40, element: 40,
+  magicElement: 40, boss: 30, magicBoss: 30, skill: 100 };
+/** The most melee or ranged reduction counts for (MAX_ATTACK_DEF_RATE, status.hpp). */
+const MAX_ATTACK_DEF_RATE = 40;
+/** Caps that stay put whatever the benchmarks have: melee and ranged reduction (#185). */
+const FIXED_CAPS: Record<string, number> = { melee: MAX_ATTACK_DEF_RATE, ranged: MAX_ATTACK_DEF_RATE };
+
+/** The cap rule: 1.5 times the invested build's value, rounded to the nearest 5. */
+export function capFor(invested: number): number {
+  return Math.round(invested * 1.5 / 5) * 5;
+}
+
+/** The item tier a character's rolls use (F_RollTier): tier 1 to level 40, then 70, 98, 149 and 199. */
+export function rollTier(level: number): number {
+  let tier = 1;
+  for (const top of [40, 70, 98, 149, 199]) if (level > top) tier++;
+  return Math.min(tier, 6);
+}
+
+/** Item job names (item_db's Jobs) for a job: All, the job and the ones it inherits, without underscores. */
+function itemJobs(game: Game, job: string): Set<string> {
+  const names = [job, ...(game.job(game.jobIds[job.toUpperCase()]).inherits ?? [])];
+  const out = new Set<string>(["All"]);
+  for (const name of names) {
+    const plain = name.replaceAll("_", "");
+    out.add(plain);
+    if (["Bard", "Dancer", "Minstrel", "Wanderer"].includes(plain)) out.add("BardDancer");
+    if (["Kagerou", "Oboro"].includes(plain)) out.add("KagerouOboro");
+  }
+  return out;
+}
+
+/** Whether a job (by name) can wear the item at the level, by its job list and equip level. */
+export function canWear(game: Game, job: string, item: ItemData, level: number): boolean {
+  if ((item.equipLevel ?? 0) > level) return false;
+  const jobs = itemJobs(game, job);
+  return !item.jobs || item.jobs.some((name) => jobs.has(name));
+}
+
+/** The plain gear bases loot rolls on (the Artisan's salvage list). */
+const BASES = new Set<number>(crafting.salvage.bases);
+
+/** The best plain base for a slot or weapon type the job can wear at the level, by ATK, MATK or DEF. */
+function pickBase(game: Game, level: number, job: string, fits: (item: ItemData) => boolean,
+  score: (item: ItemData) => number): ItemData | undefined {
+  let best: ItemData | undefined;
+  for (const id of BASES) {
+    const item = game.items.get(id);
+    if (!item || !fits(item) || !canWear(game, job, item, level)) continue;
+    if (!best || score(item) > score(best)) best = item;
+  }
+  return best;
+}
+
+/** Spends the level's status points by the kit's weights: each point goes to the stat furthest below its aim. */
+export function allocateStats(game: Game, level: number, cap: number, weights: Partial<Record<Stat, number>>) {
+  const stats = Object.fromEntries(STATS.map((stat, i) => [stat, i < 6 ? 1 : 0])) as Record<Stat, number>;
+  let points = game.data.statPoints[Math.min(level, game.data.statPoints.length) - 1] ?? 0;
+  const aims = Object.entries(weights) as Array<[Stat, number]>;
+  for (;;) {
+    let pick: Stat | undefined;
+    let lowest = Infinity;
+    for (const [stat, weight] of aims) {
+      const share = stats[stat] / (weight * cap);
+      if (stats[stat] < Math.round(weight * cap) && share < lowest && statCost(stats[stat]) <= points) {
+        lowest = share;
+        pick = stat;
+      }
+    }
+    if (!pick) break;
+    points -= statCost(stats[pick]);
+    stats[pick]++;
+  }
+  return stats;
+}
+
+const MAGIC_WEAPONS = new Set(["Staff", "2hStaff", "Book"]);
+
+/** The affix pool a piece rolls from (F_AffixPool): melee, ranged and magic weapons, armor, accessories. */
+function poolOf(slot: Slot, weapon: string): number {
+  if (slot === "EQI_HAND_R") return MAGIC_WEAPONS.has(weapon) ? 2 : RANGED_WEAPONS.has(weapon) ? 1 : 0;
+  return slot === "EQI_ACC_L" || slot === "EQI_ACC_R" ? 4 : 3;
+}
+
+/**
+ * Modeled skills that can't be a build's repeated action: combo steps the server refuses outside their combo
+ * (skill_check_condition_castbegin), Asura Strike, which spends all SP, Raid and Shadow Slash, which need Hiding
+ * first, Quick Draw Shot, Eternal Slash and Counter Slash, which wait for a Chain Action or a block, and Sight Blaster,
+ * which waits for a monster to come close.
+ */
+const NOT_REPEATABLE = new Set(["MO_CHAINCOMBO", "MO_COMBOFINISH", "CH_TIGERFIST", "CH_CHAINCRUSH", "TK_TURNKICK",
+  "TK_STORMKICK", "TK_DOWNKICK", "TK_COUNTER", "SR_FALLENEMPIRE", "SJ_SOLARBURST", "HT_POWER", "MO_EXTREMITYFIST",
+  "RG_RAID", "NJ_KIRIKAGE", "RL_QD_SHOT", "SHC_ETERNAL_SLASH", "GC_COUNTERSLASH", "WZ_SIGHTBLASTER"]);
+
+/** Each damaging skill the job can learn that the calculator models and a build can repeat, at its top level. */
+export function attackSkills(game: Game, job: string): Array<{ skill: SkillModel; level: number }> {
+  const tree = game.job(game.jobIds[job.toUpperCase()]).skills ?? {};
+  return Object.entries(tree).filter(([name]) => SKILLS[name] && !NOT_REPEATABLE.has(name))
+    .map(([name, level]) => ({ skill: SKILLS[name], level }));
+}
+
+/** Milliseconds between casts: cast time after DEX and INT, then the longest of after-cast delay, cooldown and motion. */
+export function castCycle(game: Game, status: Status, skill: SkillModel | undefined, level: number): number {
+  if (!skill) return status.attackDelay;
+  const data = game.skill(skill.name);
+  const b = status.bonuses;
+  const statFactor = Math.max(0, 1 - Math.sqrt((status.stats.dex * 2 + status.stats.int) / 530));
+  const variable = atLevel(data.cast, level, 0) * statFactor *
+    Math.max(0, 1 + (b.get("bVariableCastrate") + b.get("bCastrate") + b.get("bCastrate", skill.name)) / 100);
+  const fixed = atLevel(data.fixedCast, level, 0) * Math.max(0, 1 + b.get("bFixedCastrate") / 100);
+  const delay = atLevel(data.delay, level, 0) * Math.max(0, 1 + b.get("bDelayrate") / 100);
+  const cooldown = Math.max(0, atLevel(data.cooldown, level, 0) + b.get("bSkillCooldown", skill.name));
+  return Math.max(variable + fixed + Math.max(delay, cooldown, status.attackDelay / 2), 100);
+}
+
+export type Power = {
+  /** The best action: a skill name, or none for plain attacks. */
+  skill?: string;
+  /** Expected damage of one action against the reference monster, and actions to kill it. */
+  damage: number;
+  actions: number;
+  dps: number;
+  /** Max HP divided by the share of the reference monster's hits that gets through. */
+  ehp: number;
+  /** The reference monster's average hit as a % of max HP. */
+  hitTaken: number;
+  layers: Record<string, number>;
+};
+
+/**
+ * The average physical hit a monster lands on the status: renewal mob ATK (80% to 120% of its Attack, plus STR and
+ * level), DEF, VIT DEF and reductions. Generic counts only the reductions that work on every monster.
+ */
+function monsterHit(monster: MonsterData, status: Status, generic = false): { raw: number; taken: number } {
+  const atk = monster.atk ?? 0;
+  const raw = atk + (monster.str ?? 0) + (monster.level ?? 1);
+  let taken = raw * (4000 + status.def) / (4000 + status.def * 10) - status.def2;
+  const { race, size, element } = targetOf(monster);
+  const target: LayerTarget = generic ? { race: "All", size: "All", element: "All" } : { race, size, element };
+  const layers = layerValues(status, target);
+  const cls = status.bonuses.with("bSubClass", monster.class === "Boss" ? "Class_Boss" : "Class_Normal", "Class_All");
+  for (const value of [layers.subRace, layers.subElement, layers.subSize, cls]) taken *= Math.max(0, 100 - value) / 100;
+  const ranged = (monster.range ?? 1) > 3;
+  taken *= (100 - Math.min(MAX_ATTACK_DEF_RATE, ranged ? layers.ranged : layers.melee)) / 100;
+  if (status.res > 0) taken -= taken * status.res / (status.res + 400) * 0.8;
+  return { raw, taken: Math.max(1, taken) };
+}
+
+/** Plain attacks only, for power's `only`. */
+export const ATTACKS = "attack";
+
+/** One action's expected damage and DPS: a skill at a level, or plain attacks. */
+function actionPower(game: Game, status: Status, target: Target, skill: SkillModel | undefined, level: number) {
+  const damage = expectedDamage(game, status, target, skill, level);
+  return { damage, dps: damage * 1000 / castCycle(game, status, skill, level) };
+}
+
+/** The skills the build can use: learned, modeled and allowed with its weapon, at the level it has. */
+function usableSkills(game: Game, build: Build, status: Status): Array<{ skill: SkillModel; level: number }> {
+  return attackSkills(game, game.job(build.job).name)
+    .filter(({ skill }) => (build.skills[skill.name] ?? 0) > 0 && usable(game, skill.name, status))
+    .map(({ skill, level }) => ({ skill, level: Math.min(level, build.skills[skill.name]) }));
+}
+
+/**
+ * The build's power against a monster: its best action's DPS and its EHP, with the account layer's share added. With
+ * `only`, it uses just that skill, or plain attacks for ATTACKS.
+ */
+export function power(game: Game, build: Build, monster: MonsterData, account = 0, only?: string): Power {
+  const status = computeStatus(game, build);
+  const target = targetOf(monster);
+  let best = { skill: undefined as string | undefined, ...actionPower(game, status, target, undefined, 1) };
+  if (only !== ATTACKS) {
+    if (only) best = { skill: only, damage: 0, dps: 0 };
+    for (const { skill, level } of usableSkills(game, build, status)) {
+      if (only && skill.name !== only) continue;
+      const action = actionPower(game, status, target, skill, level);
+      if (action.dps > best.dps) best = { skill: skill.name, ...action };
+    }
+  }
+  const hit = monsterHit(monster, status);
+  const scale = 1 + account / 100;
+  const damage = best.damage * scale;
+  return {
+    skill: best.skill, damage, actions: Math.ceil((monster.hp ?? 1) / Math.max(1, damage)), dps: best.dps * scale,
+    ehp: status.maxHp * hit.raw / hit.taken * scale, hitTaken: hit.taken / scale / Math.max(1, status.maxHp) * 100,
+    layers: layerValues(status, layerTarget(target)),
+  };
+}
+
+/** EHP against the monster with only the reductions that work on every monster. */
+function genericEhp(game: Game, build: Build, monster: MonsterData): number {
+  const status = computeStatus(game, build);
+  const hit = monsterHit(monster, status, true);
+  return status.maxHp * hit.raw / hit.taken;
+}
+
+function layerTarget(target: Target): LayerTarget {
+  return { race: target.race, size: target.size, element: target.element };
+}
+
+/** Whether the skill can be used with the build's weapon (skill_db's Weapons list). */
+function usable(game: Game, name: string, status: Status): boolean {
+  const weapons = game.skill(name).weapons;
+  return !weapons || weapons.length === 0 || weapons.includes(status.weapon.type);
+}
+
+/** Every skill the build can use, by its DPS against a monster, best first. */
+export function rankSkills(game: Game, build: Build, monster: MonsterData): Array<{ skill: string; dps: number }> {
+  const status = computeStatus(game, build);
+  const target = targetOf(monster);
+  return usableSkills(game, build, status)
+    .map(({ skill, level }) => ({ skill: skill.name, dps: actionPower(game, status, target, skill, level).dps }))
+    .filter((entry) => entry.dps > 0).sort((a, b) => b.dps - a.dps);
+}
+
+const GEAR_SLOTS: Array<{ slot: Slot; location: string }> = [
+  { slot: "EQI_ARMOR", location: "Armor" }, { slot: "EQI_GARMENT", location: "Garment" },
+  { slot: "EQI_SHOES", location: "Shoes" }, { slot: "EQI_HEAD_TOP", location: "Head_Top" },
+  { slot: "EQI_ACC_L", location: "Both_Accessory" }, { slot: "EQI_ACC_R", location: "Both_Accessory" },
+];
+
+/** The band's cards: those its monsters drop, by the slot they go in. */
+function bandCards(game: Game, band: Band): ItemData[] {
+  const cards = new Set<number>();
+  for (const monster of game.monsters.values()) {
+    const level = monster.level ?? 0;
+    if (monster.id < 31000 || monster.id >= 32000 || level < band.minLevel - 3 || level > band.maxLevel + 3) continue;
+    for (const card of monster.cards ?? []) cards.add(card.item);
+  }
+  return [...cards].map((id) => game.item(id));
+}
+
+type Objective = (build: Build) => number;
+
+/** Adds the candidate that raises the objective most, or nothing when none helps. */
+function bestAddition<T>(build: Build, candidates: T[], apply: (build: Build, candidate: T) => Build,
+  objective: Objective): Build {
+  let best = build;
+  let top = objective(build);
+  for (const candidate of candidates) {
+    const next = apply(build, candidate);
+    const value = objective(next);
+    if (value > top * 1.0001) {
+      top = value;
+      best = next;
+    }
+  }
+  return best;
+}
+
+function withPiece(build: Build, slot: Slot, change: (piece: Equipped) => Equipped): Build {
+  return { ...build, equipment: build.equipment.map((piece) => piece.slot === slot ? change(piece) : piece) };
+}
+
+type Affix = { id: number; value: number; family: number };
+
+/**
+ * Each affix family's options that the pool can roll, at the median of the tier's range, leaving out those aimed at
+ * another race, size or element than the monster's, or at another skill than the build's main one.
+ */
+function affixCandidates(game: Game, pool: number, tier: number, monster: MonsterData, main: string | undefined): Affix[] {
+  const target = targetOf(monster);
+  const out: Affix[] = [];
+  crafting.families.forEach((family, index) => {
+    if (!family.weights[pool] || family.exclusive) return;
+    const value = Math.trunc((family.ranges[tier * 2 - 2] + family.ranges[tier * 2 - 1]) / 2);
+    if (value <= 0) return;
+    for (const id of family.options) {
+      const script = game.data.options[String(id)] ?? "";
+      const race = script.match(/RC_(\w+)/)?.[1];
+      const size = script.match(/Size_(\w+)/)?.[1];
+      const element = script.match(/b(?:Add|MagicAdd|Sub)Ele\w*,\s*Ele_(\w+)/)?.[1];
+      const skill = script.match(/"([A-Z]+_\w+)"/)?.[1] ?? script.match(/\b([A-Z]{2,3}_[A-Z_]+)\b/)?.[1];
+      if (race && race !== "All" && race !== target.race) continue;
+      if (size && size !== "All" && size !== target.size) continue;
+      if (element && element !== "All" && element !== target.element) continue;
+      if (skill && game.skillsByName.has(skill) && skill !== main) continue;
+      out.push({ id, value, family: index });
+    }
+  });
+  return out;
+}
+
+/** The kit's gear at a level: plain bases at +refine, before affixes and cards. */
+function baseGear(game: Game, kit: Kit, level: number, refine: number): Equipped[] {
+  const magic = MAGIC_WEAPONS.has(kit.weapon);
+  const equipment: Equipped[] = [];
+  if (kit.weapon !== "Fist") {
+    const weapon = pickBase(game, level, kit.job, (item) => item.type === "Weapon" && item.subType === kit.weapon,
+      (item) => magic ? (item.matk ?? 0) : (item.atk ?? 0));
+    if (weapon) equipment.push({ slot: "EQI_HAND_R", item: weapon.id, refine, cards: [], options: [] });
+  }
+  if (kit.ammo) equipment.push({ slot: "EQI_AMMO", item: game.itemsByAegis.get(kit.ammo)!.id });
+  const slots = kit.shield ? [...GEAR_SLOTS, { slot: "EQI_HAND_L" as Slot, location: "Left_Hand" }] : GEAR_SLOTS;
+  for (const { slot, location } of slots) {
+    const item = pickBase(game, level, kit.job, (candidate) => candidate.type === "Armor" &&
+      (candidate.locations ?? []).join("+") === location, (candidate) => (candidate.def ?? 0) * 10 + (candidate.slots ?? 0));
+    if (item) equipment.push({ slot, item: item.id, refine: slot.startsWith("EQI_ACC") ? 0 : refine, cards: [], options: [] });
+  }
+  return equipment;
+}
+
+/** The skill trees file, for each class's stat cap, read on first use. */
+let skillData: SkillData | undefined;
+
+/**
+ * The kit's build at a level with every skill it can learn at its top level, and its gear before affixes. A second or
+ * third class left its first class at job level 50, so it has Full training once, and its own line's mastery ranks.
+ */
+export function bareBuild(game: Game, kit: Kit, level: number, refine: number): Build {
+  const job = game.job(game.jobIds[kit.job.toUpperCase()]);
+  const cap = (skillData ??= loadSkills()).jobs[job.id].statCap;
+  const baseLevel = Math.min(level, job.maxBaseLevel ?? level);
+  const build: Build = {
+    job: job.id, baseLevel, jobLevel: job.maxJobLevel ?? 50, skills: { ...(job.skills ?? {}) },
+    stats: allocateStats(game, baseLevel, cap, kit.stats), equipment: baseGear(game, kit, baseLevel, refine),
+    trained: trainedClass(game, job.id) ? 1 : 0,
+  };
+  return { ...build, mastery: ownMastery(game, build) };
+}
+
+/**
+ * Gear for the build: median affixes on every piece and the band's best cards. Weapons and accessories take damage
+ * affixes; armor takes one for damage, then the rest for EHP. Cards go for damage, or for EHP where none adds damage.
+ */
+export function outfit(game: Game, build: Build, kit: Kit, band: Band, monster: MonsterData): Build {
+  const main = power(game, build, monster).skill;
+  const only = main ?? ATTACKS;
+  const damage: Objective = (b) => power(game, b, monster, 0, only).dps;
+  const defense: Objective = (b) => genericEhp(game, b, monster);
+  const tier = rollTier(build.baseLevel);
+  let out = build;
+  for (const piece of build.equipment) {
+    if (piece.slot === "EQI_AMMO") continue;
+    const pool = poolOf(piece.slot, kit.weapon);
+    const candidates = affixCandidates(game, pool, tier, monster, main);
+    const families = new Set<number>();
+    for (let i = 0; i < ASSUMPTIONS.affixesPerPiece; i++) {
+      const objective = pool === 3 && i > 0 ? defense : damage;
+      const before = out;
+      out = bestAddition(out, candidates.filter((affix) => !families.has(affix.family)), (current, affix) =>
+        withPiece(current, piece.slot, (p) => ({ ...p, options: [...(p.options ?? []), { id: affix.id, value: affix.value }] })),
+        objective);
+      const added = out.equipment.find((p) => p.slot === piece.slot)?.options?.at(-1);
+      if (out !== before && added) families.add(candidates.find((affix) => affix.id === added.id)!.family);
+    }
+  }
+  const cards = bandCards(game, band);
+  for (const piece of out.equipment) {
+    const item = game.item(piece.item);
+    const location = piece.slot === "EQI_HAND_R" ? "Right_Hand" : (item.locations ?? [])[0];
+    const fits = cards.filter((card) => (card.locations ?? []).some((loc) => loc === location ||
+      (location?.startsWith("Head") && loc.startsWith("Head")) || (location === "Both_Accessory" && loc.includes("Accessory"))));
+    for (let i = 0; i < (item.slots ?? 0); i++) {
+      const add = (current: Build, card: ItemData) =>
+        withPiece(current, piece.slot, (p) => ({ ...p, cards: [...(p.cards ?? []), card.id] }));
+      const next = bestAddition(out, fits, add, damage);
+      out = next !== out ? next : bestAddition(out, fits, add, defense);
+    }
+  }
+  return out;
+}
+
+export type Benchmark = { band: string; job: string; kind: Kind; build: Build; power: Power };
+
+/** The power window's field monster targets (PROGRESSION.md): actions to kill and % of Max HP taken per hit. */
+export const WINDOW = {
+  fresh: { minActions: 1, maxActions: 6, maxHit: 25 },
+  invested: { minActions: 2, maxActions: 3, maxHit: 15 },
+};
+
+/** How a fresh or invested benchmark misses the window, or nothing when it holds. */
+export function windowMisses(kind: "fresh" | "invested", power: Power): string[] {
+  const target = WINDOW[kind];
+  const misses: string[] = [];
+  if (power.actions > target.maxActions) misses.push(`${kind} needs ${power.actions} actions`);
+  if (power.actions < target.minActions) misses.push(`${kind} kills in ${power.actions}`);
+  if (power.hitTaken > target.maxHit) misses.push(`${kind} takes ${power.hitTaken.toFixed(0)}% a hit`);
+  return misses;
+}
+
+/** The layer bonus that raises a layer against a target, for the capped build. */
+function layerBonus(key: string, target: LayerTarget, skill: string | undefined, ranged: boolean): BonusCall | undefined {
+  const two = (name: string, arg: string): BonusCall => ({ command: 2, name, args: [arg, 0] });
+  const one = (name: string): BonusCall => ({ command: 1, name, args: [0] });
+  switch (key) {
+    case "race": return two("bAddRace", `RC_${target.race}`);
+    case "size": return two("bAddSize", `Size_${target.size}`);
+    case "element": return two("bAddEle", `Ele_${target.element}`);
+    case "boss": return two("bAddClass", "Class_Boss");
+    case "skill": return skill ? two("bSkillAtk", skill) : undefined;
+    case "atkRate": return one("bAtkRate");
+    case "range": return one(ranged ? "bLongAtkRate" : "bShortAtkRate");
+    case "critDamage": return one("bCritAtkRate");
+    case "patk": return one("bPAtk");
+    case "magicRace": return two("bMagicAddRace", `RC_${target.race}`);
+    case "magicSize": return two("bMagicAddSize", `Size_${target.size}`);
+    case "magicElement": return two("bMagicAddEle", `Ele_${target.element}`);
+    case "magicBoss": return two("bMagicAddClass", "Class_Boss");
+    case "matkRate": return one("bMatkRate");
+    case "smatk": return one("bSMatk");
+    case "subRace": return two("bSubRace", `RC_${target.race}`);
+    case "subElement": return two("bSubEle", `Ele_${target.element}`);
+    case "subSize": return two("bSubSize", `Size_${target.size}`);
+    case "subBoss": return two("bSubClass", "Class_Boss");
+    case "melee": return one("bNearAtkDef");
+    case "ranged": return one("bLongAtkDef");
+    case "magicReduction": return one("bMagicAtkDef");
+  }
+  return undefined;
+}
+
+/** The invested build with each layer raised to its cap, where the cap is above what it has. */
+export function capBuild(game: Game, build: Build, invested: Power, caps: Record<string, number>,
+  target: LayerTarget): Build {
+  const ranged = computeStatus(game, build).ranged;
+  const extra: BonusCall[] = [...(build.extra ?? [])];
+  for (const layer of LAYERS) {
+    const missing = (caps[layer.key] ?? 0) - (invested.layers[layer.key] ?? 0);
+    const call = missing > 0 ? layerBonus(layer.key, target, invested.skill, ranged) : undefined;
+    if (call) extra.push({ ...call, args: [...call.args.slice(0, -1), missing] });
+  }
+  return { ...build, extra };
+}
+
+/** First classes start at the job change, base level 10. */
+const JOB_CHANGE_LEVEL = 10;
+
+/**
+ * The fresh and invested benchmarks for every class of a band. Fresh enters at the band's first level in the previous
+ * band's invested gear and meets the band's entry monster; invested ends the band and meets its reference monster.
+ */
+export function bandBenchmarks(game: Game, band: Band): Benchmark[] {
+  const monster = game.monster(band.reference);
+  const entry = game.monster(band.entry);
+  const index = BANDS.indexOf(band);
+  const previous = index > 0 ? BANDS[index - 1] : undefined;
+  const freshLevel = band.classes === "first" ? Math.max(band.minLevel, JOB_CHANGE_LEVEL) : band.minLevel;
+  const out: Benchmark[] = [];
+  for (const kit of KITS[band.classes]) {
+    if (!game.jobIds[kit.job.toUpperCase()]) continue;
+    const invested = outfit(game, bareBuild(game, kit, band.maxLevel, ASSUMPTIONS.refine), kit, band, monster);
+    const freshGear = previous
+      ? outfit(game, bareBuild(game, kit, previous.maxLevel, ASSUMPTIONS.refine), kit, previous,
+        game.monster(previous.reference)).equipment
+      : bareBuild(game, kit, freshLevel, 0).equipment;
+    const fresh = { ...bareBuild(game, kit, freshLevel, 0), equipment: freshGear };
+    out.push({ band: band.key, job: kit.job, kind: "invested", build: invested,
+      power: power(game, invested, monster, ASSUMPTIONS.accountLayer.invested) });
+    out.push({ band: band.key, job: kit.job, kind: "fresh", build: fresh,
+      power: power(game, fresh, entry, ASSUMPTIONS.accountLayer.fresh) });
+  }
+  return out;
+}
+
+/** The band's caps by the cap rule, from the highest invested value of each layer among its classes. */
+export function bandCaps(benchmarks: Benchmark[]): Record<string, number> {
+  const caps: Record<string, number> = {};
+  for (const layer of LAYERS) {
+    const top = Math.max(0, ...benchmarks.filter((b) => b.kind === "invested").map((b) => b.power.layers[layer.key] ?? 0));
+    caps[layer.key] = FIXED_CAPS[layer.key] ?? (capFor(top) || INTERIM_CAPS[layer.key] || 0);
+  }
+  return caps;
+}

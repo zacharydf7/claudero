@@ -1,0 +1,386 @@
+// Damage a character deals to a monster, following battle.cpp's renewal layers (battle_calc_weapon_attack and
+// battle_calc_magic_attack): the expected damage of one attack or cast, and each layer's share of it.
+
+import { atLevel, type Game, type MonsterData } from "./game.ts";
+import type { Status } from "./status.ts";
+
+/** A monster as a target, with the renewal status status_calc_misc gives it. */
+export type Target = {
+  monster: MonsterData;
+  level: number;
+  def: number;
+  def2: number;
+  mdef: number;
+  mdef2: number;
+  res: number;
+  mres: number;
+  flee: number;
+  luk: number;
+  race: string;
+  raceGroups: string[];
+  size: string;
+  element: string;
+  elementLevel: number;
+  boss: boolean;
+  damageTaken: number;
+};
+
+export function targetOf(monster: MonsterData): Target {
+  const level = monster.level ?? 1;
+  return {
+    monster, level, def: monster.def ?? 0, def2: Math.trunc((level + (monster.vit ?? 0)) / 2),
+    mdef: monster.mdef ?? 0, mdef2: Math.trunc(((monster.int ?? 0) + level) / 4), res: monster.res ?? 0,
+    mres: monster.mres ?? 0, flee: level + (monster.agi ?? 0) + 100, luk: monster.luk ?? 0,
+    // mob_db spells it both ways; the RC_ constant is RC_DemiHuman.
+    race: monster.race === "Demihuman" ? "DemiHuman" : monster.race,
+    raceGroups: monster.raceGroups ?? [], size: monster.size, element: monster.element,
+    elementLevel: monster.elementLevel, boss: monster.class === "Boss", damageTaken: monster.damageTaken ?? 100,
+  };
+}
+
+/** What a skill's ratio and constant formulas can read: calculateSkillRatio's inputs. */
+export type SkillContext = {
+  level: number;
+  status: Status;
+  target: Target;
+  /** Status changes on the caster, by SC_ name, with their val1: buffs the calculator was told are up. Nothing passes
+   * any yet, so the benchmarks and the build check count no buffs. */
+  sc: Record<string, number>;
+};
+
+/** How the calculator treats one damaging skill. */
+export type SkillModel = {
+  name: string;
+  /** calculateSkillRatio: takes the ratio before the skill (100 plus bSkillRatio) and returns it after. */
+  ratio: (base: number, c: SkillContext) => number;
+  /** Hits per cast when the skill doesn't follow skill_db's HitCount. */
+  hits?: (c: SkillContext) => number;
+  /** Flat ATK a weapon skill adds as mastery ATK (masteryAtk), before the rates and the ratio. */
+  mastery?: (c: SkillContext) => number;
+  /** Flat damage: added after the ratio for weapon skills (battle_calc_skill_constant_addition), and to MATK before
+   * cards and the ratio for magic. */
+  constant?: (c: SkillContext) => number;
+  /** Targets an area skill hits at once, for area damage: the calculator reports damage to one of them. */
+  area?: boolean;
+};
+
+export type DamageResult = {
+  /** Expected damage of one attack or cast, all hits included, after the target's damage taken. */
+  damage: number;
+  hits: number;
+  /** The chance it lands, 0 to 1. */
+  hitChance: number;
+  critChance: number;
+  /** The physical layers in percent, or magic ones, for the build check page. */
+  layers: Record<string, number>;
+};
+
+/** Averages f over the whole numbers from min to max, sampling at most 17 of them evenly: damage is close to linear
+ * in the roll, so more samples don't move the average. */
+function average(min: number, max: number, f: (x: number) => number): number {
+  if (max <= min) return f(min);
+  const steps = Math.min(max - min, 16);
+  let total = 0;
+  for (let i = 0; i <= steps; i++) total += f(Math.round(min + (max - min) * i / steps));
+  return total / (steps + 1);
+}
+
+function attr(game: Game, damage: number, element: string, target: Target): number {
+  const ratio = Math.max(0, game.attribute(element, target.element, target.elementLevel));
+  return damage - Math.trunc(damage * (100 - ratio) / 100);
+}
+
+/** battle_addmastery on renewal: flat ATK from weapon masteries and race skills, untouched by element and cards. */
+function mastery(status: Status, target: Target): number {
+  const skill = (name: string) => status.build.skills[name] ?? 0;
+  const level = status.build.baseLevel;
+  let damage = 0;
+  if (skill("AL_DEMONBANE") && (target.race === "Demon" || target.element === "Undead")) {
+    damage += Math.trunc(skill("AL_DEMONBANE") * (level / 20 + 3));
+  }
+  if (["Brute", "Plant", "Fish"].includes(target.race)) damage += 5 * skill("RA_RANGERMAIN");
+  if (["Fire", "Earth"].includes(target.element)) damage += 10 * skill("NC_RESEARCHFE");
+  damage += 15 * skill("NC_MADOLICENCE");
+  if (["Insect", "Brute"].includes(target.race)) damage += 4 * skill("HT_BEASTBANE");
+  damage += 2 * skill("BS_WEAPONRESEARCH");
+  const breakthrough = skill("NV_BREAKTHROUGH");
+  damage += 15 * breakthrough + (breakthrough > 4 ? 25 : 0);
+  switch (status.weapon.type) {
+    case "1hSword":
+      damage += 3 * skill("AM_AXEMASTERY");
+      damage += 4 * skill("SM_SWORD") + 10 * skill("GN_TRAINING_SWORD");
+      break;
+    case "Dagger":
+      damage += 4 * skill("SM_SWORD") + 10 * skill("GN_TRAINING_SWORD");
+      break;
+    case "2hSword":
+      damage += 4 * skill("SM_TWOHAND");
+      break;
+    case "1hSpear":
+    case "2hSpear":
+      damage += 4 * skill("KN_SPEARMASTERY") + (skill("RK_DRAGONTRAINING") ? 10 * skill("KN_SPEARMASTERY") : 0);
+      break;
+    case "1hAxe":
+    case "2hAxe":
+      damage += 3 * skill("AM_AXEMASTERY") + 5 * skill("NC_TRAININGAXE");
+      break;
+    case "Mace":
+    case "2hMace":
+      damage += 3 * skill("PR_MACEMASTERY") + 4 * skill("NC_TRAININGAXE");
+      break;
+    case "Fist":
+      damage += 10 * skill("TK_RUN") + 3 * skill("MO_IRONHAND");
+      break;
+    case "Knuckle":
+      damage += 3 * skill("MO_IRONHAND");
+      break;
+    case "Musical":
+      damage += 3 * skill("BA_MUSICALLESSON");
+      break;
+    case "Whip":
+      damage += 3 * skill("DC_DANCINGLESSON");
+      break;
+    case "Book":
+      damage += 3 * skill("SA_ADVANCEDBOOK");
+      break;
+    case "Katar":
+      damage += 3 * skill("AS_KATAR");
+      break;
+  }
+  if (skill("BS_HILTBINDING")) damage += 4;
+  return damage;
+}
+
+const ALL = { race: "RC_All", ele: "Ele_All", size: "Size_All", class: "Class_All" };
+
+function raceKey(race: string): string {
+  return `RC_${race}`;
+}
+
+/** battle_calc_cardfix for an attacking player's weapon (renewal: applied to weapon and equipment ATK). */
+function weaponCardfix(status: Status, target: Target, damage: number, ignoreElement: boolean, arrows: boolean,
+  layers: Record<string, number>): number {
+  const b = status.bonuses;
+  const pick = (name: string, key: string, all: string) =>
+    b.with(name, key, all) + (arrows ? b.with(`arrow:${name}`, key, all) : 0);
+  const race = pick("bAddRace", raceKey(target.race), ALL.race);
+  const ele = ignoreElement ? 0 : pick("bAddEle", `Ele_${target.element}`, ALL.ele);
+  const size = pick("bAddSize", `Size_${target.size}`, ALL.size);
+  const cls = pick("bAddClass", target.boss ? "Class_Boss" : "Class_Normal", ALL.class);
+  const race2 = target.raceGroups.map((group) => b.get("bAddRace2", `RC2_${group}`));
+  const byId = b.get("bAddDamageClass", String(target.monster.id));
+  let fix = 1000;
+  for (const value of [race, ele, size, ...race2, cls, byId]) fix = Math.trunc(fix * (100 + value) / 100);
+  Object.assign(layers, { race, element: ele, size, class: cls });
+  return damage - Math.trunc(damage * (1000 - Math.max(0, fix)) / 1000);
+}
+
+function magicCardfix(status: Status, target: Target, damage: number, element: string, ignoreElement: boolean,
+  layers: Record<string, number>): number {
+  const b = status.bonuses;
+  const size = b.with("bMagicAddSize", `Size_${target.size}`, ALL.size);
+  const race2 = target.raceGroups.reduce((sum, group) => sum + b.get("bMagicAddRace2", `RC2_${group}`), 0) +
+    b.get("bAddMagicDamageClass", String(target.monster.id));
+  const ele = ignoreElement ? 0 : b.with("bMagicAddEle", `Ele_${target.element}`, ALL.ele);
+  const atkEle = ignoreElement ? 0 : b.with("bMagicAtkEle", `Ele_${element}`, ALL.ele);
+  const race = b.with("bMagicAddRace", raceKey(target.race), ALL.race);
+  const cls = b.with("bMagicAddClass", target.boss ? "Class_Boss" : "Class_Normal", ALL.class);
+  for (const fix of [size, race2, ele, atkEle, race, cls]) {
+    damage = damage - Math.trunc(damage * (100 - Math.max(0, 100 + fix)) / 100);
+  }
+  Object.assign(layers, { race, element: ele, size, class: cls, skillElement: atkEle });
+  return damage;
+}
+
+/**
+ * The chance a physical attack lands (is_attack_hitting, renewal): HIT - FLEE with the skills' hidden HIT, 5% to 100%.
+ * Leaves out the HIT single skills add (modifyHitRate).
+ */
+function hitChance(status: Status, target: Target, critical: boolean, ignoreFlee: boolean): number {
+  if (critical || ignoreFlee) return 1;
+  const skill = (name: string) => status.build.skills[name] ?? 0;
+  let rate = status.hit - target.flee + skill("AC_VULTURE");
+  rate += Math.trunc(rate * 2 * skill("BS_WEAPONRESEARCH") / 100);
+  if (["1hSword", "Dagger"].includes(status.weapon.type)) rate += 3 * skill("GN_TRAINING_SWORD");
+  return Math.min(100, Math.max(5, rate)) / 100;
+}
+
+/** Skills that crit half as often (is_attack_critical). */
+const HALF_CRIT = new Set(["ASC_BREAKER", "GC_CROSSIMPACT", "SHC_SAVAGE_IMPACT", "SHC_ETERNAL_SLASH", "SHC_CROSS_SLASH",
+  "SHC_IMPACT_CRATER"]);
+
+/**
+ * The chance an attack crits (is_attack_critical): CRI less twice the target's LUK, in tenths of a percent, with the
+ * changes some skills make. bCriticalLong counts on plain ranged attacks only.
+ */
+export function critChance(status: Status, target: Target, skill?: string, level = 1): number {
+  let cri = status.cri + status.bonuses.with("bCriticalAddRace", raceKey(target.race), ALL.race) * 10 +
+    (!skill && status.ranged ? status.bonuses.get("bCriticalLong") * 10 : 0) - target.luk * 2;
+  if (skill && HALF_CRIT.has(skill)) cri = Math.trunc(cri / 2);
+  else if (skill === "SN_SHARPSHOOTING") cri += 300;
+  else if (skill === "NJ_KIRIKAGE") cri += 250 + 50 * level;
+  return Math.min(1, Math.max(0, cri / 1000));
+}
+
+/** Skills battle_range_type counts as ranged or melee whatever their range. */
+const LONG_SKILLS = new Set(["KN_BRANDISHSPEAR", "SR_RAMPAGEBLASTER", "BO_ACIDIFIED_ZONE_WATER_ATK",
+  "BO_ACIDIFIED_ZONE_FIRE_ATK", "BO_ACIDIFIED_ZONE_GROUND_ATK", "BO_ACIDIFIED_ZONE_WIND_ATK",
+  "NW_THE_VIGILANTE_AT_NIGHT", "SS_KUNAIKAITEN", "SS_KUNAIKUSSETSU", "SS_HITOUAKUMU"]);
+const SHORT_SKILLS = new Set(["NJ_KIRIKAGE", "GC_CROSSIMPACT", "DK_SERVANT_W_PHANTOM", "SHC_SAVAGE_IMPACT",
+  "SHC_FATAL_SHADOW_CROW", "MT_RUSH_QUAKE", "MT_RUSH_STRIKE", "ABC_UNLUCKY_RUSH", "ABC_CHASING_BREAK", "SS_SHIMIRU",
+  "SKE_STAR_LIGHT_KICK"]);
+
+/** battle_range_type for a player's skill: under 4 cells is melee, with the exceptions it lists. */
+function rangedSkill(status: Status, name: string, range: number): boolean {
+  if (LONG_SKILLS.has(name)) return true;
+  if (SHORT_SKILLS.has(name)) return false;
+  if (["CD_EFFLIGO", "CD_PETITIO"].includes(name) && ["Mace", "2hMace"].includes(status.weapon.type)) return true;
+  if (["DK_HACKANDSLASHER", "DK_HACKANDSLASHER_ATK"].includes(name) &&
+    ["1hSpear", "2hSpear"].includes(status.weapon.type)) return true;
+  return range >= 4;
+}
+
+/** The Warg attacks bLongAtkRate doesn't raise. */
+const WUG_ATTACKS = new Set(["RA_WUGBITE", "RA_WUGSTRIKE"]);
+
+/** Expected damage of one physical attack or weapon skill against the target. */
+export function weaponDamage(game: Game, status: Status, target: Target, skill?: SkillModel, level = 1,
+  forceCritical?: boolean, sc: Record<string, number> = {}): DamageResult {
+  const data = skill ? game.skill(skill.name) : undefined;
+  const flags = new Set(data?.damageFlags ?? []);
+  const ignoreElement = flags.has("IgnoreElement");
+  const ignoreDef = flags.has("IgnoreDefense");
+  const canCrit = !skill || flags.has("Critical");
+  const crit = canCrit ? (forceCritical ?? false) : false;
+  const ranged = skill ? rangedSkill(status, skill.name, Math.abs(atLevel(data?.range, level, 1))) : status.ranged;
+  const arrows = status.ranged;
+  const weaponElement = data && atLevel(data.element, level, "Weapon") !== "Weapon"
+    ? String(atLevel(data.element, level, "Neutral")) : (arrows && status.weapon.arrowElement) || status.weapon.element;
+  const context: SkillContext = { level, status, target, sc };
+  const layers: Record<string, number> = {};
+
+  const w = status.weapon;
+  const main = status.ranged ? status.stats.dex : status.stats.str;
+  const watk = w.atk + w.refineAtk;
+  const variance = 5 * w.atk * w.level / 100;
+  const statBonus = w.atk * main / 200;
+  const atkMin = w.level ? Math.max(0, Math.trunc(watk - variance + statBonus)) : watk;
+  const atkMax = w.level ? Math.min(65535, Math.trunc(watk + variance + statBonus)) : watk;
+  const noSizeFix = status.bonuses.get("bNoSizeFix") > 0;
+  const sizeFix = noSizeFix ? 100 : game.sizeFix(w.type, target.size);
+
+  const statusAtk = attr(game, status.batk, "Neutral", target) * 2;
+  const equipRaw = status.eatk + (arrows ? status.arrowAtk : 0);
+  const masteryAtk = mastery(status, target) + (skill?.mastery?.(context) ?? 0);
+  const skillRatioBase = 100 + status.bonuses.get("bSkillRatio");
+  const ratio = skill ? skill.ratio(skillRatioBase, context) : skillRatioBase;
+  const constant = skill?.constant?.(context) ?? 0;
+  const skillAtk = skill ? status.bonuses.get("bSkillAtk", skill.name) +
+    status.bonuses.get("bSkillAtk", String(data?.id)) : 0;
+
+  const one = (roll: number, overrefine: number): number => {
+    const weaponRaw = Math.trunc((roll + overrefine) * sizeFix / 100);
+    let weaponAtk = attr(game, weaponRaw, weaponElement, target);
+    let equipAtk = attr(game, equipRaw, weaponElement, target);
+    const percentAtk = Math.trunc((weaponAtk + equipAtk) * status.atkRate / 100);
+    weaponAtk = weaponCardfix(status, target, weaponAtk, ignoreElement, arrows, layers);
+    equipAtk = weaponCardfix(status, target, equipAtk, ignoreElement, arrows, layers);
+    let damage = statusAtk + weaponAtk + equipAtk + percentAtk;
+    damage = Math.floor(damage * (100 + status.patk) / 100);
+    damage += masteryAtk;
+    if (crit) damage += Math.floor(damage * status.bonuses.get("bCritAtkRate") / (skill ? 200 : 100));
+    else if (!data?.flags?.includes("IgnoreNonCritAtkBonus")) {
+      damage += Math.trunc(damage * status.bonuses.get("bNonCritAtkRate") / 100);
+    }
+    if (!ranged) damage += Math.trunc(damage * status.bonuses.get("bShortAtkRate") / 100);
+    else if (!WUG_ATTACKS.has(skill?.name ?? "")) {
+      damage += Math.trunc(damage * status.bonuses.get("bLongAtkRate") / 100);
+    }
+    damage = Math.trunc(damage * ratio / 100);
+    damage += constant;
+    if (w.type === "Katar" && status.build.skills.ASC_KATAR) {
+      damage += Math.trunc(damage * (10 + 2 * status.build.skills.ASC_KATAR) / 100);
+    }
+    if (target.res > 0) damage -= Math.trunc(target.res / (target.res + 400) * 0.8 * damage);
+    if (!ignoreDef) {
+      const ignore = Math.min(100, status.bonuses.with("bIgnoreDefRaceRate", raceKey(target.race), ALL.race) +
+        status.bonuses.with("bIgnoreDefClassRate", target.boss ? "Class_Boss" : "Class_Normal", ALL.class));
+      const def1 = target.def - Math.trunc(target.def * ignore / 100);
+      const def2 = target.def2 - Math.trunc(target.def2 * ignore / 100);
+      damage = Math.trunc(damage * (4000 + def1) / (4000 + 10 * def1)) - def2;
+    }
+    damage = Math.max(1, damage);
+    if (skill?.name === "AS_SONICBLOW" && status.build.skills.AS_SONICACCEL) damage += Math.trunc(damage * 90 / 100);
+    if (skillAtk) damage += Math.trunc(damage * skillAtk / 100);
+    if (crit) damage = Math.floor(damage * (1.4 + 0.01 * status.crate));
+    return damage;
+  };
+  const overrefineAverage = (roll: number) =>
+    w.overrefine > 0 ? average(1, w.overrefine, (o) => one(roll, o)) : one(roll, 0);
+  const perHit = crit ? overrefineAverage(atkMax) : average(atkMin, atkMax, overrefineAverage);
+  const div = skill?.hits?.(context) ?? (atLevel(data?.hits, level, 1) as number);
+  const hits = Math.max(1, Math.abs(div));
+  let damage = div > 0 ? perHit * div : perHit;
+  damage = Math.max(1, Math.trunc(damage * target.damageTaken / 100));
+  Object.assign(layers, { atkRate: status.atkRate, patk: status.patk, ratio, skillAtk,
+    critAtkRate: crit ? status.bonuses.get("bCritAtkRate") : 0,
+    rangeRate: ranged ? status.bonuses.get("bLongAtkRate") : status.bonuses.get("bShortAtkRate") });
+  return { damage, hits, hitChance: hitChance(status, target, crit, flags.has("IgnoreFlee")),
+    critChance: canCrit ? critChance(status, target, skill?.name, level) : 0, layers };
+}
+
+/** Expected damage of one magic skill cast against the target. */
+export function magicDamage(game: Game, status: Status, target: Target, skill: SkillModel, level: number,
+  sc: Record<string, number> = {}): DamageResult {
+  const data = game.skill(skill.name);
+  const flags = new Set(data.damageFlags ?? []);
+  const ignoreElement = flags.has("IgnoreElement");
+  const element = String(atLevel(data.element, level, "Neutral"));
+  const skillElement = element === "Weapon" ? status.weapon.element : element;
+  const context: SkillContext = { level, status, target, sc };
+  const layers: Record<string, number> = {};
+  const ratio = skill.ratio(100 + status.bonuses.get("bSkillRatio"), context);
+  const skillAtk = status.bonuses.get("bSkillAtk", skill.name) + status.bonuses.get("bSkillAtk", String(data.id));
+  const constant = skill.constant?.(context) ?? 0;
+  const ignoreMdef = Math.min(100, status.bonuses.with("bIgnoreMdefRaceRate", raceKey(target.race), ALL.race) +
+    status.bonuses.with("bIgnoreMdefClassRate", target.boss ? "Class_Boss" : "Class_Normal", ALL.class));
+  const one = (matk: number): number => {
+    let damage = magicCardfix(status, target, matk + constant, skillElement, ignoreElement, layers);
+    if (status.weapon.type === "2hStaff" && status.build.skills.AG_TWOHANDSTAFF) {
+      damage += Math.trunc(damage * status.build.skills.AG_TWOHANDSTAFF / 100);
+    }
+    if (status.smatk > 0) damage += Math.trunc(damage * status.smatk / 100);
+    damage = Math.trunc(damage * ratio / 100);
+    if (target.mres > 0) damage -= Math.trunc(target.mres / (target.mres + 400) * 0.8 * damage);
+    const mdef = Math.max(0, target.mdef - target.mdef * ignoreMdef / 100);
+    damage = Math.trunc(damage * (1000 + mdef) / (1000 + mdef * 10)) - target.mdef2;
+    if (skillAtk) damage = Math.trunc(damage + damage * skillAtk / 100);
+    if (!ignoreElement) damage = attr(game, damage, skillElement, target);
+    return damage;
+  };
+  // The roll is matk_min + rnd() % (matk_max - matk_min), so the top value never comes up.
+  const perHit = average(status.matkMin, Math.max(status.matkMin, status.matkMax - 1), one);
+  const div = skill.hits?.(context) ?? (atLevel(data.hits, level, 1) as number);
+  const hits = Math.max(1, Math.abs(div));
+  let damage = div > 0 ? perHit * div : perHit;
+  damage = Math.max(1, Math.trunc(damage * target.damageTaken / 100));
+  Object.assign(layers, { matkRate: status.bonuses.get("bMatkRate"), smatk: status.smatk, ratio, skillAtk });
+  return { damage, hits, hitChance: 1, critChance: 0, layers };
+}
+
+/** One skill's damage, physical or magic as skill_db types it. */
+export function skillDamage(game: Game, status: Status, target: Target, skill: SkillModel, level: number,
+  critical?: boolean, sc: Record<string, number> = {}): DamageResult {
+  return game.skill(skill.name).type === "Magic" ? magicDamage(game, status, target, skill, level, sc)
+    : weaponDamage(game, status, target, skill, level, critical, sc);
+}
+
+/** Expected damage of one attack or cast: misses count as nothing, and crits are weighed by their chance. */
+export function expectedDamage(game: Game, status: Status, target: Target, skill?: SkillModel, level = 1,
+  sc: Record<string, number> = {}): number {
+  const hit = (critical: boolean) => skill ? skillDamage(game, status, target, skill, level, critical, sc)
+    : weaponDamage(game, status, target, undefined, 1, critical, sc);
+  const normal = hit(false);
+  if (!normal.critChance) return normal.damage * normal.hitChance;
+  return normal.critChance * hit(true).damage + (1 - normal.critChance) * normal.hitChance * normal.damage;
+}

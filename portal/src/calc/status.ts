@@ -1,0 +1,504 @@
+// A character's combat status from its build, as status_calc_pc works it out on renewal (src/map/status.cpp):
+// stats with job and gear bonuses, status ATK, weapon ATK with refine, MATK, critical, hit, flee, DEF, Max HP and
+// ASPD, and the bonus layers the damage formulas read (race, element, size, class, skill and the rest).
+
+import { Game, type ItemData, type JobData } from "./game.ts";
+import { type BonusCall, runScript, type ScriptContext } from "./script.ts";
+
+export const STATS = ["str", "agi", "vit", "int", "dex", "luk", "pow", "sta", "wis", "spl", "con", "crt"] as const;
+export type Stat = (typeof STATS)[number];
+export type Stats = Record<Stat, number>;
+
+/** Equipment slots, by the game's EQI_ names. */
+export type Slot = "EQI_HAND_R" | "EQI_HAND_L" | "EQI_ARMOR" | "EQI_GARMENT" | "EQI_SHOES" | "EQI_ACC_L" |
+  "EQI_ACC_R" | "EQI_HEAD_TOP" | "EQI_HEAD_MID" | "EQI_HEAD_LOW" | "EQI_AMMO" | "EQI_SHADOW_ARMOR" |
+  "EQI_SHADOW_WEAPON" | "EQI_SHADOW_SHIELD" | "EQI_SHADOW_SHOES" | "EQI_SHADOW_ACC_R" | "EQI_SHADOW_ACC_L";
+
+export type Equipped = {
+  slot: Slot;
+  item: number;
+  refine?: number;
+  cards?: number[];
+  /** Random options: the option ID and its rolled value. */
+  options?: Array<{ id: number; value: number }>;
+};
+
+export type Build = {
+  job: number;
+  baseLevel: number;
+  jobLevel: number;
+  /** Stat points the character put in, before job and gear bonuses. */
+  stats: Stats;
+  /** Learned skills by name, for passives and the skills the build uses. */
+  skills: Record<string, number>;
+  equipment: Equipped[];
+  /** Bonuses from outside the gear: the account layer, Paragon, foods and the like. */
+  extra?: BonusCall[];
+  /** First classes the character left at job level 50, for Full training: 1, or 2 with the transcendent one. */
+  trained?: number;
+  /** The account's class mastery ranks by job line, as #Mastery holds them (npc/custom/mastery.txt). */
+  mastery?: number[];
+};
+
+/** The renewal weapon types that use DEX for ATK and count as ranged. */
+export const RANGED_WEAPONS = new Set(["Bow", "Musical", "Whip", "Revolver", "Rifle", "Gatling", "Shotgun", "Grenade"]);
+
+/** Bonuses a unique's or mythic's refine level scales (script_refine_scaled in src/map/script.cpp). */
+const SCALED_ONE = new Set(["bStr", "bAgi", "bVit", "bInt", "bDex", "bLuk", "bAllStats", "bMaxHP", "bMaxSP",
+  "bMaxHPrate", "bMaxSPrate", "bBaseAtk", "bAtk", "bAtkRate", "bMatk", "bMatkRate", "bDef", "bDef2", "bMdef",
+  "bMdef2", "bHit", "bFlee", "bFlee2", "bCritical", "bCriticalLong", "bAspdRate", "bCastrate", "bVariableCastrate",
+  "bDelayrate", "bSpeedRate", "bSpeedAddRate", "bLongAtkRate", "bShortAtkRate", "bWeaponAtkRate", "bLongAtkDef",
+  "bNearAtkDef", "bMagicAtkDef", "bMiscAtkDef", "bCritAtkRate", "bHPrecovRate", "bSPrecovRate", "bUseSPrate",
+  "bHealPower", "bHealPower2", "bAddItemHealRate", "bAddItemSPHealRate", "bHPGainValue", "bSPGainValue",
+  "bMagicHPGainValue", "bMagicSPGainValue", "bLongHPGainValue", "bLongSPGainValue", "bShortWeaponDamageReturn",
+  "bLongWeaponDamageReturn", "bMagicDamageReturn", "bAddMaxWeight", "bAspd", "bHPDrainValue"]);
+const SCALED_TWO = new Set(["bAddRace", "bSubRace", "bAddRace2", "bSubRace2", "bAddSize", "bSubSize", "bAddEle",
+  "bSubEle", "bAddClass", "bSubClass", "bMagicAddRace", "bMagicAddEle", "bMagicAddSize", "bMagicAddClass",
+  "bMagicAtkEle", "bAddDamageClass", "bAddMagicDamageClass", "bIgnoreDefRaceRate", "bIgnoreMdefRaceRate",
+  "bIgnoreDefClassRate", "bIgnoreMdefClassRate", "bResEff", "bSkillAtk", "bSkillHeal", "bSkillHeal2",
+  "bSkillUseSP", "bSkillUseSPrate", "bCastrate", "bExpAddRace", "bAddItemHealRate", "bAddItemGroupHealRate",
+  "bHPDrainRate", "bSPDrainRate", "bDropAddRace"]);
+/** Bonus types that add effects rather than numbers. */
+const MECHANIC_BONUSES = /^b(AutoSpell|AddEff|AddMonsterDrop|Coma|Breaker|Unbound|Hundred|FistOfFury|AddSkillBlow|SkillBlow|Classchange|NoGemStone|Intravision|RestartFullRecover|Unbreakable|Unstripable|NoKnockback|NoCastCancel|NoWalkDelay|NoSizeFix|SplashRange|HPLeech|IgnoreDefRace\b|IgnoreMdefRace\b|NoMagicDamage)/;
+
+/** Unique and mythic IDs, whose own bonuses grow 10% per refine level (pc_refine_scale in src/map/pc.cpp). */
+export function refineScales(itemId: number): boolean {
+  return (itemId >= 61000 && itemId < 62000) || (itemId >= 66000 && itemId < 67000);
+}
+
+/** Bonus totals by bonus name and target, as "bAddRace|RC_Demon" or "bStr", the way the game adds them up. */
+export class Bonuses {
+  readonly sums = new Map<string, number>();
+  readonly mechanics: string[] = [];
+  readonly unscored: string[] = [];
+
+  add(call: BonusCall, scale = 0, arrow = false): void {
+    if (MECHANIC_BONUSES.test(call.name) && call.name !== "bNoSizeFix") {
+      this.mechanics.push(`${call.name} ${call.args.join(",")}`);
+      return;
+    }
+    if (call.command > 2) {
+      this.mechanics.push(`${call.name} ${call.args.join(",")}`);
+      return;
+    }
+    // A bonus with no value, such as bAtkEle,Ele_Fire, counts as 1 for each of its arguments.
+    const valued = call.args.length > 0 && !Number.isNaN(Number(call.args.at(-1)));
+    const targets = (valued ? call.args.slice(0, -1) : call.args).map(String);
+    let value = valued ? Number(call.args.at(-1)) : 1;
+    const scaled = call.command === 1 ? SCALED_ONE.has(call.name) : SCALED_TWO.has(call.name);
+    if (scale && scaled) value = Math.trunc((value * scale + (value < 0 ? -50 : 50)) / 100);
+    const key = [(arrow ? "arrow:" : "") + call.name, ...targets].join("|");
+    this.sums.set(key, (this.sums.get(key) ?? 0) + value);
+  }
+
+  get(name: string, ...targets: string[]): number {
+    return this.sums.get([name, ...targets].join("|")) ?? 0;
+  }
+
+  /** The bonus for one target plus its catch-all (RC_All, Ele_All, Size_All, Class_All). */
+  with(name: string, target: string, all: string): number {
+    return this.get(name, target) + this.get(name, all);
+  }
+}
+
+export type WeaponStatus = {
+  type: string;
+  level: number;
+  /** The weapon's own ATK, plus bAtk, which variance and the STR bonus read. */
+  atk: number;
+  /** Refine ATK, added before variance on renewal. */
+  refineAtk: number;
+  overrefine: number;
+  matk: number;
+  element: string;
+  /** The arrows' or bullets' element, which replaces the weapon's on attacks that use them. */
+  arrowElement?: string;
+  /** item_db's Weight, in tenths, which some skills add. */
+  weight: number;
+};
+
+export type Status = {
+  build: Build;
+  stats: Stats;
+  jobName: string;
+  bonuses: Bonuses;
+  weapon: WeaponStatus;
+  /** The shield's item_db Weight, in tenths, or 0 without one. */
+  shieldWeight: number;
+  /** Status ATK (batk): the stat part, doubled in damage. */
+  batk: number;
+  /** Equipment ATK: bBaseAtk plus arrows. */
+  eatk: number;
+  arrowAtk: number;
+  atkRate: number;
+  matkMin: number;
+  matkMax: number;
+  patk: number;
+  smatk: number;
+  /** Critical chance in tenths of a percent. */
+  cri: number;
+  crate: number;
+  hit: number;
+  flee: number;
+  flee2: number;
+  def: number;
+  def2: number;
+  mdef: number;
+  mdef2: number;
+  res: number;
+  mres: number;
+  maxHp: number;
+  maxSp: number;
+  /** ASPD as the client shows it, and milliseconds between attacks. */
+  aspd: number;
+  attackDelay: number;
+  ranged: boolean;
+};
+
+const SLOT_REFINE_GROUP = (item: ItemData) =>
+  item.type === "Weapon" ? `Weapon${item.weaponLevel ?? 1}` : `Armor${item.armorLevel ?? 1}`;
+
+function jobBonus(game: Game, build: Build): Stats {
+  const stats = Object.fromEntries(STATS.map((stat) => [stat, 0])) as Stats;
+  for (const step of game.job(build.job).bonus ?? []) {
+    if (step.level > build.jobLevel) continue;
+    for (const stat of STATS) stats[stat] += step[stat] ?? 0;
+  }
+  return stats;
+}
+
+/**
+ * The first classes Full training remembers (npc/custom/training.txt), in EAJ_SWORDMAN to EAJ_TAEKWON order, with each
+ * class's flavor bonus.
+ */
+const TRAINED_CLASSES: Array<[string, string, number]> = [["Swordman", "bMaxHPrate", 3], ["Mage", "bMatkRate", 3],
+  ["Archer", "bLongAtkRate", 3], ["Acolyte", "bMaxSPrate", 3], ["Merchant", "bAtkRate", 3], ["Thief", "bFlee", 5],
+  ["Taekwon", "bAspdRate", 3]];
+
+/** The job's first class as Full training numbers it (EAJ_SWORDMAN 1 to EAJ_TAEKWON 7), or 0 when it has none. */
+export function trainedClass(game: Game, job: number): number {
+  const inherits = game.job(job).inherits ?? [];
+  return TRAINED_CLASSES.findIndex(([name]) => inherits.includes(name)) + 1;
+}
+
+/**
+ * Full training: a character that left its first class at job level 50 keeps that class's job bonus stats, and gets
+ * the class's flavor bonus once for each first class it left trained.
+ */
+function trainingBonuses(game: Game, build: Build): BonusCall[] {
+  const index = build.trained ? trainedClass(game, build.job) : 0;
+  if (!index) return [];
+  const [first, flavor, value] = TRAINED_CLASSES[index - 1];
+  const stats = jobBonus(game, { ...build, job: game.jobIds[first.toUpperCase()], jobLevel: 50 });
+  return [
+    ...STATS.filter((stat) => stats[stat]).map((stat) =>
+      ({ command: 1, name: `b${stat[0].toUpperCase()}${stat.slice(1)}`, args: [stats[stat]] })),
+    { command: 1, name: flavor, args: [value * (build.trained ?? 0)] },
+  ];
+}
+
+/**
+ * Class mastery's job lines in #Mastery order, each with the job its line starts at and the bonus each of ranks 1 to 3
+ * gives (npc/custom/mastery.txt). Rogue's is Item Find, which no damage layer reads. Of the rank 4 perks, only the
+ * Blacksmith line's changes damage (masteryBonuses).
+ */
+const MASTERY_LINES: Array<[string, BonusCall | undefined]> = [
+  ["Knight", { command: 1, name: "bMaxHPrate", args: [3] }],
+  ["Crusader", { command: 2, name: "bSubRace", args: ["RC_All", 3] }],
+  ["Wizard", { command: 1, name: "bMatkRate", args: [3] }],
+  ["Sage", { command: 1, name: "bCastrate", args: [-3] }],
+  ["Hunter", { command: 1, name: "bLongAtkRate", args: [3] }],
+  ["Bard", { command: 1, name: "bDelayrate", args: [-3] }],
+  ["Priest", { command: 1, name: "bHealPower2", args: [5] }],
+  ["Monk", { command: 1, name: "bAspdRate", args: [3] }],
+  ["Blacksmith", { command: 1, name: "bAtkRate", args: [3] }],
+  ["Alchemist", { command: 1, name: "bAddItemHealRate", args: [5] }],
+  ["Assassin", { command: 1, name: "bCritical", args: [8] }],
+  ["Rogue", undefined],
+  ["Star_Gladiator", { command: 2, name: "bAddClass", args: ["Class_Boss", 3] }],
+  ["Soul_Linker", { command: 1, name: "bMaxSPrate", args: [3] }],
+  ["Gunslinger", { command: 1, name: "bCritAtkRate", args: [5] }],
+  ["Ninja", { command: 1, name: "bFlee", args: [15] }],
+  ["Super_Novice", { command: 1, name: "bAllStats", args: [5] }],
+  ["Dancer", { command: 1, name: "bUseSPrate", args: [-3] }],
+];
+
+/** The account's class mastery bonuses: each line's bonus once for each rank up to 3, and the Blacksmith line's rank 4
+ * perk, the one that changes damage. */
+function masteryBonuses(build: Build): BonusCall[] {
+  return (build.mastery ?? []).flatMap((rank, line) => {
+    const [name, call] = MASTERY_LINES[line] ?? [];
+    if (!call || rank <= 0) return [];
+    const times = Math.min(rank, 3);
+    const calls = [{ ...call, args: [...call.args.slice(0, -1), (call.args.at(-1) as number) * times] }];
+    if (name === "Blacksmith" && rank >= 4) calls.push({ command: 0, name: "bNoSizeFix", args: [] });
+    return calls;
+  });
+}
+
+/**
+ * The mastery ranks a character earns on its own line (Mastery's S_Check): rank 1 at its second job (job level 50
+ * for a Gunslinger, Ninja or Super Novice line), rank 2 at base level 99. Paragon's rank 3 isn't counted.
+ */
+export function ownMastery(game: Game, build: Build): number[] {
+  const data = game.job(build.job);
+  const names = [data.name, ...data.inherits ?? []];
+  const line = MASTERY_LINES.findIndex(([name]) => names.includes(name));
+  if (line < 0) return [];
+  const second = line < 14 || line === 17 || build.jobLevel >= 50;
+  const rank = build.baseLevel >= 99 ? 2 : second ? 1 : 0;
+  const mastery: number[] = [];
+  mastery[line] = rank;
+  return mastery;
+}
+
+/** Collects every bonus the build's gear, cards, options, set bonuses, Full training, mastery and extras give. */
+export function collectBonuses(game: Game, build: Build, params: Record<string, number>): Bonuses {
+  const bonuses = new Bonuses();
+  const equipRefines: Record<string, number> = {};
+  const equipIds: Record<string, number> = {};
+  for (const piece of build.equipment) {
+    equipRefines[piece.slot] = piece.refine ?? 0;
+    equipIds[piece.slot] = piece.item;
+  }
+  const weapon = build.equipment.find((piece) => piece.slot === "EQI_HAND_R");
+  const { eaclass, baseJob, baseClass } = game.job(build.job);
+  const base: ScriptContext = {
+    refine: 0, baseLevel: build.baseLevel, jobLevel: build.jobLevel, jobId: build.job, params,
+    skills: build.skills, equipRefines, equipIds, jobIds: game.jobIds, eaclass, baseJob, baseClass,
+    constants: game.data.scriptConstants,
+    weaponLevel: weapon ? game.item(weapon.item).weaponLevel : 0,
+  };
+  const run = (script: string | undefined, ctx: ScriptContext, scale: number, arrow: boolean) => {
+    const result = runScript(script, ctx);
+    for (const call of result.bonuses) bonuses.add(call, scale, arrow);
+    bonuses.mechanics.push(...result.mechanics);
+    bonuses.unscored.push(...result.unscored);
+  };
+  const worn = new Set<string>();
+  for (const piece of build.equipment) {
+    const item = game.item(piece.item);
+    worn.add(item.aegis);
+    const ctx = { ...base, refine: piece.refine ?? 0 };
+    const scale = refineScales(item.id) ? 100 + 10 * (piece.refine ?? 0) : 0;
+    const arrow = piece.slot === "EQI_AMMO";
+    run(item.script, ctx, scale, arrow);
+    for (const card of piece.cards ?? []) {
+      const cardItem = game.items.get(card);
+      if (cardItem) {
+        worn.add(cardItem.aegis);
+        run(cardItem.script, ctx, 0, arrow);
+      }
+    }
+    for (const option of piece.options ?? []) {
+      run(game.data.options[String(option.id)], { ...ctx, optionValue: option.value }, scale, arrow);
+    }
+  }
+  for (const combo of game.data.combos) {
+    if (combo.items.every((aegis) => worn.has(aegis))) run(combo.script, base, 0, false);
+  }
+  for (const call of [...trainingBonuses(game, build), ...masteryBonuses(build), ...build.extra ?? []]) {
+    bonuses.add(call);
+  }
+  return bonuses;
+}
+
+/** pc_calc_skilltree gives every quest skill in the job's tree at level 1 once its prerequisites are learned
+ * (quest_skill_learn: no), so every Assassin has Sonic Acceleration. */
+function withQuestSkills(game: Game, job: JobData, skills: Record<string, number>): Record<string, number> {
+  const all = { ...skills };
+  for (const name of Object.keys(job.skills ?? {})) {
+    if (all[name] || !game.skill(name).flags?.includes("IsQuest")) continue;
+    const needs = Object.entries(job.requires?.[name] ?? {});
+    if (needs.every(([need, level]) => (skills[need] ?? 0) >= level)) all[name] = 1;
+  }
+  return all;
+}
+
+/** Works out a build's status, as status_calc_pc does. */
+export function computeStatus(game: Game, build: Build): Status {
+  const job = game.job(build.job);
+  build = { ...build, skills: withQuestSkills(game, job, build.skills) };
+  const eaj = game.data.scriptConstants;
+  const skill = (name: string) => build.skills[name] ?? 0;
+  const level = build.baseLevel;
+  const weaponPiece = build.equipment.find((piece) => piece.slot === "EQI_HAND_R");
+  const weaponItem = weaponPiece ? game.item(weaponPiece.item) : undefined;
+  const weaponType = weaponItem?.type === "Weapon" ? weaponItem.subType ?? "Fist" : "Fist";
+  const ranged = RANGED_WEAPONS.has(weaponType);
+
+  // Stats: base points, job bonus and passive skills first, which item scripts can read, then gear.
+  const fromJob = jobBonus(game, build);
+  const stats = Object.fromEntries(STATS.map((stat) => [stat, build.stats[stat] + fromJob[stat]])) as Stats;
+  if (skill("BS_HILTBINDING")) stats.str += 1;
+  if (skill("SA_DRAGONOLOGY")) stats.int += Math.trunc((skill("SA_DRAGONOLOGY") + 1) / 2);
+  stats.dex += skill("AC_OWL");
+  stats.int += skill("RA_RESEARCHTRAP");
+  if (skill("SU_POWEROFLAND")) stats.int += 20;
+  stats.con += skill("NW_GRENADE_MASTERY");
+  stats.spl += skill("SOA_SOUL_MASTERY");
+  const params: Record<string, number> = {};
+  for (const stat of STATS) params[`b${stat[0].toUpperCase()}${stat.slice(1)}`] = stats[stat];
+  params.bBaseLevel = level;
+  params.bJobLevel = build.jobLevel;
+  const bonuses = collectBonuses(game, build, params);
+  const all = bonuses.get("bAllStats");
+  for (const stat of STATS) {
+    const name = `b${stat[0].toUpperCase()}${stat.slice(1)}`;
+    stats[stat] += bonuses.get(name) + (STATS.indexOf(stat) < 6 ? all : 0);
+  }
+  if (bonuses.get("bAgiVit")) {
+    stats.agi += bonuses.get("bAgiVit");
+    stats.vit += bonuses.get("bAgiVit");
+  }
+  if (bonuses.get("bAgiDexStr")) {
+    for (const stat of ["agi", "dex", "str"] as const) stats[stat] += bonuses.get("bAgiDexStr");
+  }
+
+  // Weapon ATK and MATK, with refine (status_calc_pc_sub's equipment loop).
+  const weaponRefine = weaponPiece?.refine ?? 0;
+  const refine = weaponItem ? game.refineInfo(SLOT_REFINE_GROUP(weaponItem), weaponRefine) : { bonus: 0, random: 0 };
+  const weaponLevel = Math.min(weaponItem?.weaponLevel ?? 0, 5);
+  let weaponAtk = weaponItem?.type === "Weapon" ? weaponItem.atk ?? 0 : 0;
+  weaponAtk += Math.trunc(weaponAtk * bonuses.get("bWeaponAtkRate") / 100);
+  weaponAtk += bonuses.get("bAtk");
+  let weaponMatk = weaponItem?.type === "Weapon" ? weaponItem.matk ?? 0 : 0;
+  if (weaponType !== "Bow") weaponMatk += Math.trunc(refine.bonus / 100);
+  weaponMatk += Math.trunc(weaponMatk * bonuses.get("bWeaponMatkRate") / 100);
+  const element = (name: string) =>
+    [...bonuses.sums.keys()].find((key) => key.startsWith(`${name}|`))?.split("|")[1].replace("Ele_", "");
+  const weaponElement = element("bAtkEle") ?? "Neutral";
+  const arrowElement = ranged ? element("arrow:bAtkEle") : undefined;
+
+  let patk = bonuses.get("bPAtk");
+  let smatk = bonuses.get("bSMatk");
+  if (weaponLevel === 5) {
+    patk += weaponRefine * 2;
+    smatk += weaponRefine * 2;
+  }
+  let res = bonuses.get("bRes");
+  let mres = bonuses.get("bMRes");
+
+  // Armor DEF with refine.
+  let def = bonuses.get("bDef");
+  let refineDef = 0;
+  for (const piece of build.equipment) {
+    const item = game.item(piece.item);
+    def += item.type === "Armor" || item.type === "Shadowgear" ? item.def ?? 0 : 0;
+    if (item.type === "Armor" && piece.slot !== "EQI_AMMO") {
+      refineDef += game.refineInfo(SLOT_REFINE_GROUP(item), piece.refine ?? 0).bonus;
+      if (item.armorLevel === 2) {
+        res += (piece.refine ?? 0) * 2;
+        mres += (piece.refine ?? 0) * 2;
+      }
+    }
+  }
+  def += Math.trunc((refineDef + 50) / 100);
+
+  // Status ATK (status_base_atk): bows and other DEX weapons swap STR and DEX.
+  const main = ranged ? stats.dex : stats.str;
+  const second = ranged ? stats.str : stats.dex;
+  const batk = Math.trunc((main * 10 + Math.trunc(second * 10 / 5) + Math.trunc(stats.luk * 10 / 3) +
+    Math.trunc(level * 10 / 4)) / 10) + 5 * stats.pow;
+
+  // Arrows add their ATK as equipment ATK for skills and attacks that use them.
+  const ammo = build.equipment.find((piece) => piece.slot === "EQI_AMMO");
+  const arrowAtk = ammo ? game.item(ammo.item).atk ?? 0 : 0;
+
+  // MATK (status_calc_bl_main, renewal): StatusMATK + WeaponMATK with variance + ExtraMATK, times MATK %.
+  const statusMatk = stats.int + Math.trunc(stats.int / 2) + Math.trunc(stats.dex / 5) + Math.trunc(stats.luk / 3) +
+    Math.trunc(level / 4) + 5 * stats.spl;
+  const variance = Math.trunc(weaponMatk * weaponLevel / 10);
+  let matkMin = statusMatk + weaponMatk - variance;
+  let matkMax = statusMatk + weaponMatk + variance;
+  const overrefine = Math.trunc(refine.random / 100);
+  if (overrefine > 0) {
+    matkMin += 1;
+    matkMax += overrefine - 1;
+  }
+  matkMin += bonuses.get("bMatk");
+  matkMax += bonuses.get("bMatk");
+  const matkRate = 100 + bonuses.get("bMatkRate");
+  matkMin = Math.trunc(matkMin * matkRate / 100);
+  matkMax = Math.trunc(matkMax * matkRate / 100);
+
+  // Misc (status_calc_misc, renewal) and the passive skills after it.
+  let hit = bonuses.get("bHit") + level + stats.dex + Math.trunc(stats.luk / 3) + 175 + 2 * stats.con;
+  let flee = bonuses.get("bFlee") + level + stats.agi + Math.trunc(stats.luk / 5) + 100 + 2 * stats.con;
+  const def2 = Math.trunc((level + stats.vit) / 2 + stats.agi / 5) + bonuses.get("bDef2");
+  const mdef2 = Math.trunc(stats.int + level / 4 + (stats.dex + stats.vit) / 5) + bonuses.get("bMdef2");
+  patk += Math.trunc(stats.pow / 3) + Math.trunc(stats.con / 5);
+  smatk += Math.trunc(stats.spl / 3) + Math.trunc(stats.con / 5);
+  res += stats.sta + Math.trunc(stats.sta / 3) * 5;
+  mres += stats.wis + Math.trunc(stats.wis / 3) * 5;
+  const crate = Math.trunc(stats.crt / 3) + bonuses.get("bCRate");
+  let cri = 10 * bonuses.get("bCritical") + Math.trunc(level / 10) + 10 + stats.luk * 3;
+  const flee2 = 10 * bonuses.get("bFlee2") + stats.luk + 10;
+  if (["1hAxe", "2hAxe"].includes(weaponType)) hit += 3 * skill("NC_TRAININGAXE");
+  if (["Mace", "2hMace"].includes(weaponType)) {
+    hit += 2 * skill("NC_TRAININGAXE");
+    cri += 10 * skill("PR_MACEMASTERY");
+  }
+  if (["Revolver", "Rifle", "Gatling", "Shotgun", "Grenade"].includes(weaponType)) {
+    hit += 2 * skill("GS_SINGLEACTION") + skill("GS_SNAKEEYE");
+  }
+  flee += skill("TF_MISS") * 3 + Math.trunc(skill("MO_DODGE") * 3 / 2);
+  cri += 10 * skill("DC_DANCINGLESSON");
+  if (skill("SHC_SHADOW_SENSE") && weaponType === "Dagger") cri += 100 + 40 * skill("SHC_SHADOW_SENSE");
+  if (skill("SHC_SHADOW_SENSE") && weaponType === "Katar") cri += 50 + 20 * skill("SHC_SHADOW_SENSE");
+  if (weaponType === "Katar") cri *= 2;
+  if (["Bow", "Musical", "Whip"].includes(weaponType)) {
+    patk += 3 * skill("TR_STAGE_MANNER");
+    smatk += 3 * skill("TR_STAGE_MANNER");
+  }
+  patk += skill("HN_SELFSTUDY_TATICS");
+
+  // Max HP and SP (status_calc_maxhp_pc): the job's table times VIT, times 1.25 for transcendent classes and the
+  // primary fourth classes (pc_is_primary_fourth).
+  const fourth = job.eaclass & eaj.EAJ_FOURTHMASK;
+  const upper = (job.eaclass & eaj.EAJL_UPPER) !== 0 ||
+    (fourth >= eaj.EAJ_DRAGON_KNIGHT && fourth <= eaj.EAJ_SHADOW_CROSS) ||
+    (fourth >= eaj.EAJ_IMPERIAL_GUARD && fourth <= eaj.EAJ_ABYSS_CHASER);
+  let maxHp = (job.hp?.[Math.max(level, 1) - 1] ?? 0) * (1 + stats.vit * 0.01);
+  if (upper) maxHp *= 1.25;
+  maxHp += bonuses.get("bVit") + bonuses.get("bMaxHP");
+  maxHp += maxHp * bonuses.get("bMaxHPrate") / 100;
+  let maxSp = (job.sp?.[Math.max(level, 1) - 1] ?? 0) * (1 + stats.int * 0.01);
+  if (upper) maxSp *= 1.25;
+  maxSp += bonuses.get("bMaxSP");
+  maxSp += maxSp * bonuses.get("bMaxSPrate") / 100;
+
+  // ASPD (status_base_amotion_pc and status_calc_bl_main, RENEWAL_ASPD).
+  const left = build.equipment.find((piece) => piece.slot === "EQI_HAND_L");
+  const shield = left && game.item(left.item).type === "Armor" ? game.item(left.item) : undefined;
+  let aspdBase = job.aspd?.[weaponType] ?? 0;
+  if (shield) aspdBase += job.aspd?.Shield ?? 0;
+  const statAspd = ranged ? stats.dex * stats.dex / 7 + stats.agi * stats.agi * 0.5
+    : stats.dex * stats.dex / 5 + stats.agi * stats.agi * 0.5;
+  let skillAspd = 0;
+  if (weaponType === "Book") skillAspd += skill("SA_ADVANCEDBOOK") ? Math.trunc((skill("SA_ADVANCEDBOOK") - 1) / 2) + 1 : 0;
+  if (["Revolver", "Rifle", "Gatling", "Shotgun", "Grenade"].includes(weaponType)) {
+    skillAspd += Math.trunc((skill("GS_SINGLEACTION") + 1) / 2);
+  }
+  let aspd = Math.trunc(Math.sqrt(statAspd) * 0.25 + 196 + skillAspd * stats.agi / 200) - Math.min(aspdBase, 200);
+  aspd += Math.trunc(Math.max(195 - aspd, 2) * bonuses.get("bAspdRate") / 100);
+  let motion = 2000 - aspd * 10 - 10 * bonuses.get("bAspd");
+  // pc_maxaspd: third and later classes, then the extended second classes, then Doram.
+  const { battle } = game.data;
+  const maxAspd = job.eaclass & eaj.EAJL_THIRD ? battle.max_third_aspd
+    : [eaj.EAJ_KAGEROUOBORO, eaj.EAJ_REBELLION].includes(job.eaclass & eaj.EAJ_UPPERMASK) ? battle.max_extended_aspd
+    : (job.eaclass & eaj.EAJ_BASEMASK) === eaj.EAJ_SUMMONER ? battle.max_summoner_aspd : battle.max_aspd;
+  motion = Math.max(motion, 2000 - maxAspd * 10);
+
+  return {
+    build, stats, jobName: job.name, bonuses,
+    weapon: { type: weaponType, level: weaponLevel, atk: weaponAtk, refineAtk: Math.trunc(refine.bonus / 100),
+      overrefine, matk: weaponMatk, element: weaponElement, arrowElement, weight: weaponItem?.weight ?? 0 },
+    shieldWeight: shield?.weight ?? 0,
+    batk, eatk: bonuses.get("bBaseAtk"), arrowAtk,
+    atkRate: bonuses.get("bAtkRate"), matkMin, matkMax, patk, smatk, cri, crate, hit, flee, flee2,
+    def, def2, mdef: bonuses.get("bMdef"),
+    mdef2, res, mres, maxHp: Math.trunc(maxHp), maxSp: Math.trunc(maxSp),
+    aspd: Math.trunc((2000 - motion) / 10), attackDelay: 2 * motion, ranged,
+  };
+}

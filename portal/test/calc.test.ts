@@ -1,0 +1,282 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { critChance, expectedDamage, magicDamage, targetOf, weaponDamage } from "../src/calc/battle.ts";
+import { attackSkills, bandCaps, type Benchmark, canWear, capFor } from "../src/calc/benchmark.ts";
+import { buildCheck, characterBand } from "../src/calc/check.ts";
+import { slotOf } from "../src/calc/character.ts";
+import { Game } from "../src/calc/game.ts";
+import { SKILLS } from "../src/calc/skills.ts";
+import { layerValues } from "../src/calc/layers.ts";
+import { runScript, type BonusCall, type ScriptContext } from "../src/calc/script.ts";
+import { geometricTimes, refineNeed } from "../src/calc/pace.ts";
+import { Bonuses, type Build, computeStatus, ownMastery, trainedClass } from "../src/calc/status.ts";
+
+const game = Game.load();
+const DUMMY_10 = targetOf(game.monster(2408));
+const DUMMY_100 = targetOf(game.monster(2410));
+const PORING = targetOf(game.monster(1002));
+
+/** A level 40 Novice at job level 1 (no job bonus yet): status ATK 67, status MATK 62, HIT 238, CRI 41. */
+function novice(extra: BonusCall[] = [], knife = false): Build {
+  return {
+    job: 0, baseLevel: 40, jobLevel: 1, skills: {}, extra,
+    stats: { str: 50, agi: 1, vit: 1, int: 30, dex: 20, luk: 9, pow: 0, sta: 0, wis: 0, spl: 0, con: 0, crt: 0 },
+    equipment: knife ? [{ slot: "EQI_HAND_R", item: 1201 }] : [],
+  };
+}
+
+const bonus = (name: string, ...args: Array<string | number>): BonusCall => ({ command: args.length, name, args });
+
+test("computeStatus_ShouldFollowRenewalFormulas_WhenGivenAPlainBuild", () => {
+  const status = computeStatus(game, novice());
+  assert.equal(status.batk, 67);
+  assert.equal(status.matkMin, 62);
+  assert.equal(status.hit, 238);
+  assert.equal(status.cri, 41);
+});
+
+test("weaponDamage_ShouldDoubleStatusAtkAndSubtractVitDef_WhenTheTargetHasNoDef", () => {
+  // 67 x 2, less DUMMY_10's VIT DEF of (10 + 0) / 2.
+  assert.equal(weaponDamage(game, computeStatus(game, novice()), DUMMY_10).damage, 129);
+});
+
+test("weaponDamage_ShouldApplyRenewalDef_WhenTheTargetHasDef", () => {
+  // 134 x (4000 + 90) / (4000 + 900), less VIT DEF 50; HIT 238 against FLEE 200 lands 38% of the time.
+  const result = weaponDamage(game, computeStatus(game, novice()), DUMMY_100);
+  assert.equal(result.damage, 61);
+  assert.equal(result.hitChance, 0.38);
+});
+
+test("weaponDamage_ShouldAverageTheWeaponRoll_WhenGivenAWeapon", () => {
+  // A Knife (ATK 17, level 1) rolls 20 to 22 with the STR bonus, and a dagger keeps 75% of it against a Medium
+  // target: 15, 15 or 16, so 134 + those - 5.
+  assert.equal(weaponDamage(game, computeStatus(game, novice([], true)), DUMMY_10).damage, 144);
+});
+
+test("weaponDamage_ShouldMultiplyCardLayersInOrder_WhenGivenRaceAndClassBonuses", () => {
+  // Each roll r after the size fix becomes r + trunc(r x 0.32): 19, 19 and 21, so 134 + those - 5.
+  const extra = [bonus("bAddRace", "RC_Formless", 20), bonus("bAddClass", "Class_Boss", 10)];
+  const damage = weaponDamage(game, computeStatus(game, novice(extra, true)), DUMMY_10).damage;
+  assert.equal(damage, Math.trunc((148 + 148 + 150) / 3));
+});
+
+test("weaponDamage_ShouldRaiseDamageByPAtk_WhenGivenPAtk", () => {
+  assert.equal(weaponDamage(game, computeStatus(game, novice([bonus("bPAtk", 10)])), DUMMY_10).damage, 142);
+});
+
+test("weaponDamage_ShouldMultiplyBy1Point4_WhenTheHitIsCritical", () => {
+  assert.equal(weaponDamage(game, computeStatus(game, novice()), DUMMY_10, undefined, 1, true).damage, 180);
+});
+
+test("weaponDamage_ShouldLeaveOutTheRangedRate_WhenTheSkillIsAWargBite", () => {
+  const ranger = (extra: BonusCall[]) => computeStatus(game, { ...novice(extra), job: 4056,
+    equipment: [{ slot: "EQI_HAND_R", item: 1701 }] });
+  const bite = (extra: BonusCall[]) => weaponDamage(game, ranger(extra), DUMMY_10, SKILLS.RA_WUGBITE, 5).damage;
+  const arrow = (extra: BonusCall[]) => weaponDamage(game, ranger(extra), DUMMY_10, SKILLS.RA_ARROWSTORM, 10).damage;
+  const faster = [bonus("bLongAtkRate", 50)];
+  assert.equal(bite(faster), bite([]));
+  assert.ok(arrow(faster) > arrow([]));
+});
+
+test("expectedDamage_ShouldWeighCritsByTheirChance_WhenTheAttackCanCrit", () => {
+  // CRI 41 is a 4.1% chance of 180; otherwise 129, which always lands on DUMMY_10.
+  const damage = expectedDamage(game, computeStatus(game, novice()), DUMMY_10);
+  assert.ok(Math.abs(damage - (0.041 * 180 + 0.959 * 129)) < 1e-9);
+});
+
+test("critChance_ShouldHalveTheChance_WhenTheSkillIsCrossImpact", () => {
+  // CRI 41 against DUMMY_10's LUK 0 is 4.1%; Cross Impact halves it, rounding down.
+  const status = computeStatus(game, novice());
+  assert.equal(critChance(status, DUMMY_10), 0.041);
+  assert.equal(critChance(status, DUMMY_10, "GC_CROSSIMPACT"), 0.02);
+});
+
+test("magicDamage_ShouldApplyMdefThenElement_WhenGivenAFireSpellOnAWaterMonster", () => {
+  // MATK 62 x 1005 / 1050 is 59; Fire on Water 1 is 90%, so 54; Fire Bolt 10 hits 10 times.
+  const skill = { name: "MG_FIREBOLT", ratio: (base: number) => base };
+  assert.equal(magicDamage(game, computeStatus(game, novice()), PORING, skill, 10).damage, 540);
+});
+
+const CONTEXT: ScriptContext = {
+  refine: 7, baseLevel: 99, jobLevel: 50, jobId: 0, params: {}, skills: {}, equipRefines: {}, equipIds: {},
+  jobIds: game.jobIds,
+};
+
+test("runScript_ShouldReadTheRefine_WhenAConditionChecksIt", () => {
+  const source = "bonus2 bAddRace,RC_Demon,10; if (getrefine() >= 7) bonus bAtkRate,5;";
+  assert.deepEqual(runScript(source, CONTEXT).bonuses.map((call) => call.name), ["bAddRace", "bAtkRate"]);
+  assert.deepEqual(runScript(source, { ...CONTEXT, refine: 6 }).bonuses.map((call) => call.name), ["bAddRace"]);
+});
+
+test("runScript_ShouldSetBonusesAside_WhenTheConditionIsUnknown", () => {
+  const result = runScript("if (getmapflag(\"prontera\", mf_pvp)) bonus bStr,5;", CONTEXT);
+  assert.equal(result.bonuses.length, 0);
+  assert.equal(result.unscored.length, 1);
+});
+
+test("runScript_ShouldReadTheClassLine_WhenAScriptChecksEaclassOrBaseJob", () => {
+  const source = "if (eaclass()&EAJL_THIRD) bonus bStr,1; if (BaseJob == Job_Knight) bonus bAgi,1; " +
+    "if (BaseClass == Job_Swordman) bonus bVit,1;";
+  const as = (name: string) => {
+    const { id, eaclass, baseJob, baseClass } = game.job(game.jobIds[name]);
+    const ctx = { ...CONTEXT, jobId: id, eaclass, baseJob, baseClass, constants: game.data.scriptConstants };
+    return runScript(source, ctx).bonuses.map((call) => call.name);
+  };
+  assert.deepEqual(as("RUNE_KNIGHT_T"), ["bStr", "bAgi", "bVit"]);
+  assert.deepEqual(as("LORD_KNIGHT"), ["bAgi", "bVit"]);
+  assert.deepEqual(as("WIZARD"), []);
+});
+
+test("runScript_ShouldSetBonusesAside_WhenABitwiseOperandIsUnknown", () => {
+  const result = runScript("if (eaclass()&EAJL_THIRD) bonus bStr,5;", CONTEXT);
+  assert.equal(result.bonuses.length, 0);
+  assert.equal(result.unscored.length, 1);
+});
+
+test("Bonuses_ShouldRoundHalfAwayFromZero_WhenScalingByRefine", () => {
+  const bonuses = new Bonuses();
+  bonuses.add(bonus("bStr", 5), 110);
+  bonuses.add(bonus("bAgi", -5), 110);
+  assert.equal(bonuses.get("bStr"), 6);
+  assert.equal(bonuses.get("bAgi"), -6);
+});
+
+test("computeStatus_ShouldTakeTheWeaponsElement_WhenItsScriptGivesOneWithoutAValue", () => {
+  // Fireblend's script is bonus bAtkEle,Ele_Fire;.
+  const status = computeStatus(game, { ...novice(), equipment: [{ slot: "EQI_HAND_R", item: 1133 }] });
+  assert.equal(status.weapon.element, "Fire");
+  assert.equal(status.bonuses.get("bAtkEle", "Ele_Fire"), 1);
+});
+
+test("computeStatus_ShouldGiveTheClassesQuestSkills_WhenTheCharacterHasNotLearnedThem", () => {
+  // The server gives every Assassin Sonic Acceleration, which raises Sonic Blow by 90%.
+  assert.equal(computeStatus(game, { ...novice(), job: 12 }).build.skills.AS_SONICACCEL, 1);
+  assert.equal(computeStatus(game, novice()).build.skills.AS_SONICACCEL, undefined);
+});
+
+test("slotOf_ShouldPickTheRightHand_WhenGivenATwoHandedWeapon", () => {
+  assert.equal(slotOf(0x22), "EQI_HAND_R");
+  assert.equal(slotOf(0x300), "EQI_HEAD_TOP");
+});
+
+test("layerValues_ShouldAddTheCatchAll_WhenReadingOneRace", () => {
+  const status = computeStatus(game, novice([bonus("bAddRace", "RC_All", 10), bonus("bAddRace", "RC_Demon", 15)]));
+  assert.equal(layerValues(status).race, 25);
+  assert.equal(layerValues(status, { race: "Formless", size: "Medium", element: "Neutral" }).race, 10);
+});
+
+test("layerValues_ShouldReadTheBossLayerAgainstBosses_WhenTheTargetIsANormalMonster", () => {
+  const extra = [bonus("bAddClass", "Class_Boss", 20), bonus("bAddClass", "Class_All", 5)];
+  const status = computeStatus(game, novice(extra));
+  assert.equal(layerValues(status, { race: "Formless", size: "Medium", element: "Neutral" }).boss, 25);
+});
+
+test("bandCaps_ShouldKeepTheInterimAndFixedCaps_WhenNoInvestedBuildHasTheLayer", () => {
+  const invested = { kind: "invested", power: { layers: { race: 50 } } } as unknown as Benchmark;
+  const caps = bandCaps([invested]);
+  assert.equal(caps.race, 75);
+  assert.equal(caps.boss, 30);
+  assert.equal(caps.melee, 40);
+  assert.equal(caps.atkRate, 0);
+});
+
+test("magicDamage_ShouldRaiseFirePillarsFlatDamageByCards_WhenGivenAMagicRaceBonus", () => {
+  // Fire Pillar 10 adds 600 to MATK 62 before cards; its ratio is 240%, less DUMMY_10's soft MDEF of 2.
+  const pillar = (extra: BonusCall[]) => magicDamage(game, computeStatus(game, novice(extra)), DUMMY_10,
+    SKILLS.WZ_FIREPILLAR, 10).damage;
+  assert.equal(pillar([]), Math.trunc(662 * 2.4) - 2);
+  assert.equal(pillar([bonus("bMagicAddRace", "RC_All", 100)]), Math.trunc(1324 * 2.4) - 2);
+});
+
+test("capFor_ShouldRoundOneAndAHalfTimesToTheNearest5_WhenGivenAnInvestedValue", () => {
+  assert.equal(capFor(0), 0);
+  assert.equal(capFor(16), 25);
+  assert.equal(capFor(43), 65);
+});
+
+test("computeStatus_ShouldAddTheFirstClassJobBonusAndFlavor_WhenTheCharacterIsFullyTrained", () => {
+  // A Knight that left Swordman at job 50 keeps its job-50 bonus (STR +7 among them) and Max HP +3%.
+  const knight: Build = { ...novice(), job: 7, jobLevel: 1 };
+  const plain = computeStatus(game, knight);
+  const trained = computeStatus(game, { ...knight, trained: 1 });
+  assert.equal(trainedClass(game, 7), 1);
+  assert.ok(trained.stats.str > plain.stats.str);
+  assert.equal(trained.bonuses.get("bMaxHPrate"), plain.bonuses.get("bMaxHPrate") + 3);
+});
+
+test("computeStatus_ShouldAddTheLinesBonusForEachRank_WhenTheAccountHasMastery", () => {
+  const wizard: Build = { ...novice(), job: 9 };
+  const plain = computeStatus(game, wizard).bonuses.get("bMatkRate");
+  assert.equal(computeStatus(game, { ...wizard, mastery: [0, 0, 2] }).bonuses.get("bMatkRate"), plain + 6);
+  // Ranks past 3 add perks, not more of the bonus.
+  assert.equal(computeStatus(game, { ...wizard, mastery: [0, 0, 4] }).bonuses.get("bMatkRate"), plain + 9);
+  // The Blacksmith line's rank 4 ignores weapon size.
+  assert.equal(computeStatus(game, { ...wizard, mastery: [0, 0, 0, 0, 0, 0, 0, 0, 4] }).bonuses.get("bNoSizeFix"), 1);
+});
+
+test("ownMastery_ShouldGiveTheOwnLinesRank_WhenGivenASecondOrThirdClass", () => {
+  // A Hunter at 70 has rank 1; a Rune Knight at 120 is on the Knight line at rank 2 for base level 99.
+  assert.deepEqual(ownMastery(game, { ...novice(), job: 11, baseLevel: 70 }), [, , , , 1]);
+  assert.deepEqual(ownMastery(game, { ...novice(), job: 4054, baseLevel: 120 }), [2]);
+  // A Gunslinger earns rank 1 only at job level 50, and a first class has no line.
+  assert.equal(ownMastery(game, { ...novice(), job: 24, baseLevel: 60, jobLevel: 40 })[14], 0);
+  assert.deepEqual(ownMastery(game, { ...novice(), job: 1 }), []);
+});
+
+test("attackSkills_ShouldLeaveOutComboSteps_WhenTheJobHasACombo", () => {
+  const names = attackSkills(game, "Champion").map(({ skill }) => skill.name);
+  assert.ok(names.includes("MO_FINGEROFFENSIVE"));
+  for (const step of ["MO_CHAINCOMBO", "MO_COMBOFINISH", "CH_TIGERFIST", "CH_CHAINCRUSH", "MO_EXTREMITYFIST"]) {
+    assert.ok(!names.includes(step), step);
+  }
+  assert.ok(!attackSkills(game, "Star_Emperor").some(({ skill }) => skill.name === "SJ_SOLARBURST"));
+  assert.ok(!attackSkills(game, "Rebellion").some(({ skill }) => skill.name === "RL_QD_SHOT"));
+});
+
+test("computeStatus_ShouldRaiseMaxHpByAQuarter_WhenTheClassIsAPrimaryFourthClass", () => {
+  // Each against its own HP table: a Dragon Knight gets 1.25 times its table, a Rune Knight just its table.
+  const hp = (name: string) => {
+    const job = game.job(game.jobIds[name]);
+    return computeStatus(game, { ...novice(), job: job.id, baseLevel: 150 }).maxHp / job.hp![149];
+  };
+  assert.ok(Math.abs(hp("DRAGON_KNIGHT") / hp("RUNE_KNIGHT") - 1.25) < 0.02);
+});
+
+test("canWear_ShouldAcceptAnAllJobsItem_WhenTheLevelIsHighEnough", () => {
+  const item = { ...game.item(1201), jobs: ["All"], equipLevel: 20 };
+  assert.equal(canWear(game, "Knight", item, 20), true);
+  assert.equal(canWear(game, "Knight", item, 19), false);
+});
+
+test("geometricTimes_ShouldGiveMedianAndUnluckyTries_WhenGivenAChance", () => {
+  // At 10% a try, half of players succeed by try 7 and nine in ten by try 22.
+  assert.deepEqual(geometricTimes(0.1, 1), { median: 7, p90: 22 });
+  assert.deepEqual(geometricTimes(0, 1), { median: Infinity, p90: Infinity });
+});
+
+test("refineNeed_ShouldCountStonesByTierAndSealsPastSafe_WhenGoingFromPlus0ToTheTop", () => {
+  const { stones, seals } = refineNeed(game);
+  // +1 to +4 always work: one Rough Stone each try, 0 + 1 + 2 + 3 + 4 by StoneCount.
+  assert.equal(stones[0], 10);
+  assert.ok(seals > 0);
+});
+
+test("characterBand_ShouldPickABandThatBenchmarksTheClass_WhenTheLevelFitsTwo", () => {
+  // Level 35 is in Act 1 and Act 2; a Knight is benchmarked in Act 2, a Swordman in Act 1.
+  assert.equal(characterBand(game, 7, 35).key, "act2");
+  assert.equal(characterBand(game, 1, 35).key, "act1");
+  // A transcendent Warlock is measured as a Warlock, in the third-class bands.
+  assert.equal(characterBand(game, 4061, 99).key, "emberfall");
+});
+
+test("buildCheck_ShouldMeasureTheCharacterAndItsBenchmarks_WhenGivenEveryPlayableClass", () => {
+  for (const job of game.jobs.values()) {
+    const band = characterBand(game, job.id, 60);
+    const check = buildCheck(game, { classId: job.id, baseLevel: band.maxLevel, jobLevel: 50,
+      stats: [30, 30, 30, 30, 30, 30], items: [], skills: new Map(), jobTrained: 1, mastery: [] });
+    for (const row of [...check.entry, ...check.reference]) {
+      assert.ok(row.power.dps > 0 && row.power.ehp > 0 && Number.isFinite(row.power.ehp), `${job.name} ${row.label}`);
+    }
+    if (check.benchmarkJob) assert.equal(check.reference.length, 3, job.name);
+  }
+});

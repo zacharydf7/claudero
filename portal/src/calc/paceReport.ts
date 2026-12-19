@@ -1,0 +1,49 @@
+// The pace report (PROGRESSION.md, phase 1): median and 90th percentile hours to every chase item, and each upgrade
+// material's income against its need. Reads benchmarks.json, which report.ts writes, and writes pace.json beside it.
+//   node src/calc/paceReport.ts
+
+import { readFileSync, writeFileSync } from "node:fs";
+import { BANDS, type Benchmark } from "./benchmark.ts";
+import { Game } from "./game.ts";
+import { exclusiveTimes, hours, killsPerHour, marksPerHour, materialRows, PACE, skillUniqueTimes } from "./pace.ts";
+
+const game = Game.load();
+const benchmarks: Benchmark[] = JSON.parse(readFileSync(new URL("benchmarks.json", import.meta.url), "utf8"));
+const skillUniques = skillUniqueTimes(game, benchmarks);
+const exclusives = exclusiveTimes(game, benchmarks);
+const materials = materialRows(game, benchmarks);
+const finite = (value: number) => Number.isFinite(value) ? Math.round(value * 100) / 100 : null;
+writeFileSync(new URL("pace.json", import.meta.url), JSON.stringify({
+  assumptions: PACE,
+  chase: [...skillUniques, ...exclusives].map((c) => ({ ...c, median: finite(c.median), p90: finite(c.p90),
+    sure: c.sure === undefined ? undefined : finite(c.sure) })),
+  materials: materials.map((m) => ({ ...m, ratio: finite(m.ratio) })),
+}, null, 1) + "\n");
+
+const lines = ["# Pace", "", "## Kill speed", "", "| Band | Kills an hour | Marks an hour |", "| --- | --- | --- |"];
+for (const band of BANDS) {
+  const kills = killsPerHour(benchmarks, band);
+  lines.push(`| ${band.name} | ${Math.round(kills)} | ` +
+    `${Math.round(marksPerHour(game, game.monster(band.reference).level ?? 1, kills))} |`);
+}
+const bandName = (key?: string) => BANDS.find((band) => band.key === key)?.name ?? "";
+lines.push("", "## Skill uniques for each class's main skill", "",
+  "| Band | Class | Unique | Median | 90th percentile | Cash Shop | Source |", "| --- | --- | --- | --- | --- | --- | --- |");
+for (const c of skillUniques) {
+  lines.push(`| ${bandName(c.band)} | ${c.job?.replaceAll("_", " ")} | ${c.name} | ${hours(c.median)} | ` +
+    `${hours(c.p90)} | ${c.sure === undefined ? "not sold" : hours(c.sure)} | ${c.source} |`);
+}
+lines.push("", "## Exclusive uniques, Venture chase uniques and mythics", "",
+  "| Unique | Kind | Median | 90th percentile | Source |", "| --- | --- | --- | --- | --- |");
+for (const c of [...exclusives].sort((a, b) => a.median - b.median)) {
+  lines.push(`| ${c.name} | ${c.kind} | ${hours(c.median)} | ${hours(c.p90)} | ${c.source} |`);
+}
+lines.push("", `## Upgrade materials (need: ${PACE.refinedPieces} pieces to +10 in ${PACE.bandHours} hours)`, "",
+  "| Band | Material | Drop a kill | Income an hour | Need an hour | Ratio | Sources |",
+  "| --- | --- | --- | --- | --- | --- | --- |");
+for (const m of materials) {
+  lines.push(`| ${bandName(m.band)} | ${m.name} | ${m.dropChance ? `${m.dropChance.toFixed(2)}%` : "-"} | ` +
+    `${m.incomePerHour.toFixed(1)} | ${m.needPerHour.toFixed(1)} | ` +
+    `${Number.isFinite(m.ratio) ? m.ratio.toFixed(2) : "no need"} | ${m.sources} |`);
+}
+console.log(lines.join("\n"));

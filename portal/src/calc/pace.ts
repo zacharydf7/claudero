@@ -1,0 +1,384 @@
+// The pace simulation (PROGRESSION.md, phase 1): how long the median player takes to reach each chase item, and how
+// each upgrade material's income compares with what the pace targets consume. Kill speed comes from the benchmark
+// builds; drop chances, spawns, prices and refine costs come from game.json. PACE lists the assumptions it adds.
+
+import { BANDS, type Band, type Benchmark, canWear } from "./benchmark.ts";
+import type { Game, MonsterData } from "./game.ts";
+
+export const PACE = {
+  /** Seconds between kills spent finding and reaching the next monster. */
+  travelSeconds: 3,
+  /** Minutes one act instance or Venture run takes: the middle of the window's 10 to 20. */
+  runMinutes: 15,
+  /** Seconds to find a monster on a respawn timer (a rare or a timed pack) once it has respawned. */
+  rareSearchSeconds: 60,
+  /** Monte Carlo trials for each drop with bad-luck protection. */
+  trials: 2000,
+  /** Hours in a band that the invested build stands for, in which it takes its gear to +10. */
+  bandHours: 20,
+  /** Gear the invested build refines to +10 in each band: weapon, body armor, garment, shoes and headgear. */
+  refinedPieces: 5,
+  /** The Waystone tier of an Empowered Venture run, whose chase unique drops at (50 + 50 x tier) / 10000. */
+  wayTier: 1,
+};
+
+/** The Tournament's final champions (ventures.txt 'FinalId): each run's final is one of them. */
+const TOURNAMENT_FINALS = [31454, 31455, 31456, 31457, 31458, 31459, 31460, 31461];
+
+/** A spawn waiting this long to respawn limits its kills, as a rare's or a timed pack's do. */
+const RARE_DELAY_MS = 60_000;
+
+export type Times = { median: number; p90: number };
+
+export type ChaseTime = Times & {
+  item: number;
+  name: string;
+  /** Skill unique, exclusive or mythic. */
+  kind: string;
+  /** Where it comes from, in words. */
+  source: string;
+  band?: string;
+  job?: string;
+  /** Hours to buy it with Marks, where the Cash Shop sells it. */
+  sure?: number;
+};
+
+const setting = (game: Game, name: string): number[] => {
+  const value = game.data.loot.settings[name];
+  return Array.isArray(value) ? value : [value];
+};
+const one = (game: Game, name: string): number => setting(game, name)[0];
+
+/** A small seeded random generator, so the report gives the same numbers on every run. */
+function random(seed: number): () => number {
+  let state = seed >>> 0;
+  return () => {
+    state = (state + 0x6d2b79f5) >>> 0;
+    let t = state;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/** Tries until the first success at chance p, sampled. */
+function geometric(p: number, rand: () => number): number {
+  if (p >= 1) return 1;
+  return Math.max(1, Math.ceil(Math.log(1 - rand()) / Math.log(1 - p)));
+}
+
+/** The median and 90th percentile of tries until the first success at chance p, in closed form. */
+export function geometricTimes(p: number, perHour: number): Times {
+  if (p <= 0 || perHour <= 0) return { median: Infinity, p90: Infinity };
+  const tries = (q: number) => p >= 1 ? 1 : Math.ceil(Math.log(q) / Math.log(1 - p));
+  return { median: tries(0.5) / perHour, p90: tries(0.1) / perHour };
+}
+
+function percentiles(values: number[]): Times {
+  const sorted = [...values].sort((a, b) => a - b);
+  const at = (q: number) => sorted[Math.min(sorted.length - 1, Math.floor(q * sorted.length))];
+  return { median: at(0.5), p90: at(0.9) };
+}
+
+/** Seconds one build takes per kill: its actions times the time each takes. */
+function killSeconds(benchmark: Benchmark): number {
+  const { actions, damage, dps } = benchmark.power;
+  return dps > 0 ? actions * damage / dps : Infinity;
+}
+
+/**
+ * The median player's kills per hour in a band: for each class, the average of its fresh and invested kill times plus
+ * travel, and the median of those across classes.
+ */
+export function killsPerHour(benchmarks: Benchmark[], band: Band): number {
+  const rates: number[] = [];
+  for (const invested of benchmarks.filter((b) => b.band === band.key && b.kind === "invested")) {
+    const fresh = benchmarks.find((b) => b.band === band.key && b.kind === "fresh" && b.job === invested.job);
+    if (!fresh) continue;
+    const seconds = (killSeconds(fresh) + killSeconds(invested)) / 2 + PACE.travelSeconds;
+    if (Number.isFinite(seconds)) rates.push(3600 / seconds);
+  }
+  return percentiles(rates).median ?? 0;
+}
+
+/** The band whose levels hold a monster level, or the nearest one. */
+export function bandForLevel(level: number): Band {
+  return BANDS.find((band) => level >= band.minLevel && level <= band.maxLevel) ??
+    BANDS.reduce((best, band) => Math.abs(band.minLevel - level) < Math.abs(best.minLevel - level) ? band : best);
+}
+
+/** The chase tier a unique of a minimum level belongs to (S_ChaseTier in loot.txt). */
+export function chaseTier(game: Game, minLevel: number): number {
+  const levels = setting(game, "ChaseTierLevel");
+  let tier = 1;
+  while (tier < levels.length - 1 && minLevel >= levels[tier + 1]) tier++;
+  return tier;
+}
+
+type Unique = { id: number; minLevel: number; tier: number };
+
+/** The uniques the tier roll draws from: every unique but the exclusive ones, with its tier. */
+function chasePool(game: Game): Unique[] {
+  const exclusive = new Set(game.data.loot.exclusive);
+  const ids = setting(game, "Uniques");
+  const levels = setting(game, "UniqueMinLevel");
+  return ids.map((id, i) => ({ id, minLevel: levels[i], tier: chaseTier(game, levels[i]) }))
+    .filter((unique) => !exclusive.has(unique.id));
+}
+
+/** Marks per hour from selling the shards a band's monsters drop at the Shard Broker. */
+export function marksPerHour(game: Game, level: number, kills: number): number {
+  const broker = game.data.loot.broker;
+  const shards = broker.Shards as number[];
+  const marks = broker.Marks as number[];
+  const supplies = setting(game, "Supplies");
+  let total = 0;
+  supplies.forEach((item, i) => {
+    const index = shards.indexOf(item);
+    if (index < 0 || level < setting(game, "SupplyMinLevel")[i] || level > setting(game, "SupplyMaxLevel")[i]) return;
+    total += setting(game, "SupplyChance")[i] / 10000 * marks[index];
+  });
+  return total * kills;
+}
+
+/**
+ * Kills until a tier roll drops a unique, with loot.txt's bad-luck protection: the chance doubles from twice the
+ * expected kills, and a drop is sure at three times.
+ */
+function killsToTierDrop(chance: number, rand: () => number): number {
+  const expected = Math.round(1 / chance);
+  const first = geometric(chance, rand);
+  if (first < 2 * expected) return first;
+  const second = geometric(Math.min(1, 2 * chance), rand);
+  return second <= expected ? 2 * expected - 1 + second : 3 * expected;
+}
+
+/**
+ * The chance that a tier drop is this unique: SmartLoot percent of drops come from what the finder can wear, the rest
+ * from the whole pool a monster of the level drops.
+ */
+function pickChance(game: Game, unique: Unique, level: number, job: string, charLevel: number): number {
+  const pool = chasePool(game).filter((u) => u.tier === unique.tier && u.minLevel <= level);
+  if (!pool.some((u) => u.id === unique.id)) return 0;
+  const wear = pool.filter((u) => canWear(game, job, game.item(u.id), charLevel));
+  const smart = one(game, "SmartLoot") / 100;
+  const wearable = wear.some((u) => u.id === unique.id);
+  if (!wear.length) return 1 / pool.length;
+  return (wearable ? smart / wear.length : 0) + (1 - smart) / pool.length;
+}
+
+/** The hours to one skill unique in a band: its tier drop, or buying it with Marks, whichever comes first. */
+export function skillUniqueTime(game: Game, unique: Unique, band: Band, job: string, kills: number,
+  seed = unique.id): { drop: Times; sure?: number; times: Times } {
+  const level = game.monster(band.reference).level ?? 1;
+  const tierChance = setting(game, "ChaseChance")[unique.tier] / 1e6;
+  const rolls = level <= setting(game, "ChaseMax")[unique.tier];
+  const pick = rolls ? pickChance(game, unique, level, job, band.maxLevel) : 0;
+  const price = game.data.loot.cash[String(unique.id)];
+  const marks = marksPerHour(game, level, kills);
+  const sure = price && marks > 0 ? price / marks : undefined;
+  if (!pick || !tierChance || kills <= 0) {
+    const none = { median: Infinity, p90: Infinity };
+    return { drop: none, sure, times: sure ? { median: sure, p90: sure } : none };
+  }
+  const rand = random(seed);
+  const drops: number[] = [];
+  for (let trial = 0; trial < PACE.trials; trial++) {
+    let total = 0;
+    for (let found = false; !found;) {
+      total += killsToTierDrop(tierChance, rand);
+      found = rand() < pick;
+    }
+    drops.push(total / kills);
+  }
+  const drop = percentiles(drops);
+  const times = sure === undefined ? drop : percentiles(drops.map((hours) => Math.min(hours, sure)));
+  return { drop, sure, times };
+}
+
+/** Each band's main-skill uniques: for every class, the uniques that name its invested build's main skill. */
+export function skillUniqueTimes(game: Game, benchmarks: Benchmark[]): ChaseTime[] {
+  const pool = chasePool(game);
+  const skills = game.data.loot.skills;
+  const out: ChaseTime[] = [];
+  for (const band of BANDS) {
+    const kills = killsPerHour(benchmarks, band);
+    for (const invested of benchmarks.filter((b) => b.band === band.key && b.kind === "invested")) {
+      const main = invested.power.skill;
+      if (!main) continue;
+      for (const unique of pool.filter((u) => (skills[String(u.id)] ?? []).includes(main) && u.minLevel <= band.maxLevel)) {
+        const { drop, sure, times } = skillUniqueTime(game, unique, band, invested.job, kills);
+        out.push({ item: unique.id, name: game.item(unique.id).name, kind: "skill unique", band: band.key,
+          job: invested.job, source: `Tier ${unique.tier} roll (drop alone: median ${hours(drop.median)}, ` +
+            `90th percentile ${hours(drop.p90)})${sure === undefined ? "" : ", or the Cash Shop"}`, sure, ...times });
+      }
+    }
+  }
+  return out;
+}
+
+/** The server's drop rate for a monster's equipment drops, in percent (item_rate_equip and its boss and MVP forms). */
+function equipRate(game: Game, monster: MonsterData): number {
+  const battle = game.data.battle;
+  if (monster.mvp) return battle.item_rate_equip_mvp;
+  return monster.class === "Boss" ? battle.item_rate_equip_boss : battle.item_rate_equip;
+}
+
+/**
+ * How often the median player can kill a monster while farming it: a share of a band's kills on its busiest map, its
+ * respawns when it waits on a timer, or one kill a run for a boss that only instances and Ventures summon.
+ */
+export function dropperKills(game: Game, benchmarks: Benchmark[], mob: number): { perHour: number; how: string } {
+  const runs = 60 / PACE.runMinutes;
+  if (TOURNAMENT_FINALS.includes(mob)) {
+    return { perHour: runs / TOURNAMENT_FINALS.length, how: "a Tournament final, one of eight champions" };
+  }
+  const spawns = game.data.spawns.filter((spawn) => spawn.mob === mob);
+  if (!spawns.length) return { perHour: runs, how: "once a run" };
+  const monster = game.monster(mob);
+  const timed = spawns.some((spawn) => spawn.delay >= RARE_DELAY_MS) || monster.class === "Boss";
+  if (timed) {
+    const perHour = spawns.reduce((sum, spawn) =>
+      sum + spawn.count * 3600 / (Math.max(spawn.delay, RARE_DELAY_MS) / 1000 + PACE.rareSearchSeconds), 0);
+    return { perHour, how: `${spawns.reduce((sum, spawn) => sum + spawn.count, 0)} on a respawn timer` };
+  }
+  const kills = killsPerHour(benchmarks, bandForLevel(monster.level ?? 1));
+  let best = 0;
+  let where = "";
+  for (const spawn of spawns) {
+    const total = game.data.spawns.filter((s) => s.map === spawn.map && s.delay < RARE_DELAY_MS)
+      .reduce((sum, s) => sum + s.count, 0);
+    const share = spawns.filter((s) => s.map === spawn.map).reduce((sum, s) => sum + s.count, 0) / Math.max(1, total);
+    if (share * kills > best) {
+      best = share * kills;
+      where = spawn.map;
+    }
+  }
+  return { perHour: best, how: `farming ${where}` };
+}
+
+/** Every exclusive unique's hours from its fastest dropper, the Venture chase uniques', and the mythics'. */
+export function exclusiveTimes(game: Game, benchmarks: Benchmark[]): ChaseTime[] {
+  const out: ChaseTime[] = [];
+  const chase = new Set(game.data.loot.ventureChase);
+  for (const id of game.data.loot.exclusive) {
+    const item = game.items.get(id);
+    if (!item) continue;
+    if (chase.has(id)) {
+      const chance = (50 + 50 * PACE.wayTier) / 10000;
+      out.push({ item: id, name: item.name, kind: "Venture chase", source: `Empowered Venture run at Waystone tier ` +
+        `${PACE.wayTier}, ${(chance * 100).toFixed(1)}% a run`, ...geometricTimes(chance, 60 / PACE.runMinutes) });
+      continue;
+    }
+    let best: ChaseTime | undefined;
+    for (const { mob, rate } of game.data.loot.drops[String(id)] ?? []) {
+      const monster = game.monster(mob);
+      const chance = Math.min(1, rate * equipRate(game, monster) / 100 / 10000);
+      const { perHour, how } = dropperKills(game, benchmarks, mob);
+      const times = geometricTimes(chance, perHour);
+      if (!best || times.median < best.median) {
+        best = { item: id, name: item.name, kind: "exclusive", source: `${monster.name} (L${monster.level}), ` +
+          `${(chance * 100).toFixed(2)}% a kill, ${how}`, ...times };
+      }
+    }
+    out.push(best ?? { item: id, name: item.name, kind: "exclusive", source: "no drop: a script or quest reward",
+      median: Infinity, p90: Infinity });
+  }
+  for (const item of game.data.items.filter((i) => i.id >= 66000 && i.id < 67000)) {
+    out.push({ item: item.id, name: item.name, kind: "mythic", source: "no source yet", median: Infinity,
+      p90: Infinity });
+  }
+  return out;
+}
+
+export type MaterialRow = {
+  band: string;
+  item: number;
+  name: string;
+  sources: string;
+  /** Drop chance a kill, in percent, from the band's monsters. */
+  dropChance: number;
+  incomePerHour: number;
+  needPerHour: number;
+  /** Income over need; Infinity when nothing needs it. */
+  ratio: number;
+};
+
+/** Expected Tempering Stones by tier and Warding Seals to take one item from +0 to the Refiner's top level. */
+export function refineNeed(game: Game): { stones: number[]; seals: number } {
+  const refiner = game.data.loot.refiner;
+  const chance = refiner.Chance as number[];
+  const tier = refiner.StoneTier as number[];
+  const count = refiner.StoneCount as number[];
+  const stones = (refiner.Stones as number[]).map(() => 0);
+  let seals = 0;
+  for (let level = 1; level <= (refiner.Max as number); level++) {
+    const tries = 100 / chance[level];
+    stones[tier[level]] += count[level] * tries;
+    // Past the safe level a failure breaks the item, so the median player risks a Warding Seal on every try.
+    if (level > (refiner.Safe as number)) seals += tries - 1;
+  }
+  return { stones, seals };
+}
+
+/** Expected bonuses on a gear drop, from loot.txt's cumulative BonusCountOdds. */
+function expectedBonuses(game: Game): number {
+  const odds = setting(game, "BonusCountOdds");
+  let previous = 0;
+  let total = 0;
+  odds.forEach((cumulative, count) => {
+    total += count * (cumulative - previous) / 100;
+    previous = cumulative;
+  });
+  return total + odds.length * (100 - previous) / 100;
+}
+
+/**
+ * Each upgrade material's income in a band against what taking the invested build's gear to +10 in PACE.bandHours
+ * consumes. Income counts field kills only; instance chests and Venture payouts are listed as sources, not counted.
+ * Shard Dust's need is the stones the band's monsters can't drop, bought from the Refiner.
+ */
+export function materialRows(game: Game, benchmarks: Benchmark[]): MaterialRow[] {
+  const refiner = game.data.loot.refiner;
+  const stoneIds = refiner.Stones as number[];
+  const dustPrice = refiner.DustPrice as number[];
+  const need = refineNeed(game);
+  const names = game.data.loot.names;
+  const rows: MaterialRow[] = [];
+  for (const band of BANDS) {
+    const level = game.monster(band.reference).level ?? 1;
+    const kills = killsPerHour(benchmarks, band);
+    const perHour = (amount: number) => amount * PACE.refinedPieces / PACE.bandHours;
+    let dustNeed = 0;
+    stoneIds.forEach((item, i) => {
+      const from = setting(game, "RefineStoneLevel")[i];
+      const chance = level >= from ? setting(game, "RefineStoneChance")[i] / 10000 : 0;
+      const income = chance * kills;
+      const want = perHour(need.stones[i]);
+      dustNeed += Math.max(0, want - income) * dustPrice[i];
+      rows.push({ band: band.key, item, name: names[String(item)] ?? String(item), dropChance: chance * 100,
+        sources: `monsters from level ${from}, act instance chests, the Refiner for ${dustPrice[i]} Shard Dust`,
+        incomePerHour: income, needPerHour: want, ratio: want ? income / want : Infinity });
+    });
+    const seal = one(game, "SealItem");
+    const sealChance = one(game, "SealChance") / 10000;
+    rows.push({ band: band.key, item: seal, name: names[String(seal)] ?? String(seal), dropChance: sealChance * 100,
+      sources: "monsters (far more from elites, mini-bosses and MVPs), act instance chests",
+      incomePerHour: sealChance * kills, needPerHour: perHour(need.seals),
+      ratio: need.seals ? sealChance * kills / perHour(need.seals) : Infinity });
+    const tiers = setting(game, "TierMinLevel");
+    const gearTier = tiers.filter((from) => level >= from).length;
+    const gearChance = one(game, "GearChance") / 10000;
+    const dust = gearChance * kills * gearTier * (1 + expectedBonuses(game));
+    rows.push({ band: band.key, item: 60006, name: names["60006"] ?? "Shard Dust", dropChance: 0,
+      sources: "salvaging gear drops, instance and Map Star chests, Venture payouts",
+      incomePerHour: dust, needPerHour: dustNeed, ratio: dustNeed ? dust / dustNeed : Infinity });
+  }
+  return rows;
+}
+
+/** Hours as the report shows them. */
+export function hours(value: number): string {
+  if (!Number.isFinite(value)) return "never";
+  return value < 1 ? `${Math.round(value * 60)} min` : `${value < 10 ? value.toFixed(1) : Math.round(value)} h`;
+}

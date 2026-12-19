@@ -1,0 +1,12 @@
+{
+  "bands": [
+    { "key": "act1", "name": "Act 1", "minLevel": 1, "maxLevel": 36, "classes": "first", "entry": 31117, "reference": 31072, "boss": 31001 },
+    { "key": "act2", "name": "Act 2", "minLevel": 33, "maxLevel": 56, "classes": "second", "entry": 31173, "reference": 31252, "boss": 31006 },
+    { "key": "act3", "name": "Act 3", "minLevel": 57, "maxLevel": 72, "classes": "second", "entry": 31254, "reference": 31336, "boss": 31021 },
+    { "key": "act4", "name": "Act 4", "minLevel": 73, "maxLevel": 86, "classes": "second", "entry": 31022, "reference": 31369, "boss": 31033 },
+    { "key": "act5", "name": "Act 5", "minLevel": 87, "maxLevel": 99, "classes": "second", "entry": 31034, "reference": 31045, "boss": 31055 },
+    { "key": "emberfall", "name": "Emberfall", "minLevel": 105, "maxLevel": 109, "classes": "third", "entry": 31487, "reference": 31492, "boss": 31503 },
+    { "key": "glassfall", "name": "Glassfall", "minLevel": 112, "maxLevel": 123, "classes": "third", "entry": 31505, "reference": 31510, "boss": 31525 },
+    { "key": "tidefall", "name": "Tidefall", "minLevel": 125, "maxLevel": 134, "classes": "third", "entry": 31527, "reference": 31531 }
+  ]
+}

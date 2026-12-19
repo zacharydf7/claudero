@@ -1,0 +1,74 @@
+// Measures every band (PROGRESSION.md, phase 1): fresh, invested and capped benchmarks for each class, the caps the cap
+// rule gives, and each third class's top three skills. Writes caps.json and benchmarks.json beside it and prints a
+// Markdown report. Takes about ten minutes.
+//   node src/calc/report.ts
+
+import { writeFileSync } from "node:fs";
+import { targetOf } from "./battle.ts";
+import {
+  ASSUMPTIONS, BANDS, type Benchmark, bandBenchmarks, bandCaps, capBuild, KITS, power, rankSkills, windowMisses,
+} from "./benchmark.ts";
+import { Game } from "./game.ts";
+import { LAYERS } from "./layers.ts";
+
+const game = Game.load();
+const write = (name: string, data: unknown) =>
+  writeFileSync(new URL(name, import.meta.url), JSON.stringify(data, null, 1) + "\n");
+
+const benchmarks: Benchmark[] = [];
+const caps: Array<{ band: string; name: string; minLevel: number; maxLevel: number; caps: Record<string, number> }> = [];
+for (const band of BANDS) {
+  const monster = game.monster(band.reference);
+  const target = targetOf(monster);
+  const measured = bandBenchmarks(game, band);
+  const bandCap = bandCaps(measured);
+  for (const invested of measured.filter((b) => b.kind === "invested")) {
+    const build = capBuild(game, invested.build, invested.power, bandCap, target);
+    measured.push({ band: band.key, job: invested.job, kind: "capped", build,
+      power: power(game, build, monster, ASSUMPTIONS.accountLayer.capped) });
+  }
+  benchmarks.push(...measured);
+  caps.push({ band: band.key, name: band.name, minLevel: band.minLevel, maxLevel: band.maxLevel, caps: bandCap });
+  console.error(`Measured ${band.name}`);
+}
+
+write("caps.json", { rule: "1.5 times the band's highest invested value, rounded to the nearest 5", bands: caps });
+write("benchmarks.json", benchmarks.map((b) => ({ ...b, power: { ...b.power, damage: Math.round(b.power.damage),
+  dps: Math.round(b.power.dps), ehp: Math.round(b.power.ehp), hitTaken: Math.round(b.power.hitTaken * 10) / 10 } })));
+
+// The report.
+const lines: string[] = ["# Phase 1 measurements", ""];
+const shown = LAYERS.filter((layer) => caps.some((row) => row.caps[layer.key] > 0));
+lines.push("## Caps by band (cap rule)", "", `| Band | Levels | ${shown.map((l) => l.label).join(" | ")} |`,
+  `| --- | --- | ${shown.map(() => "---").join(" | ")} |`);
+for (const row of caps) {
+  lines.push(`| ${row.name} | ${row.minLevel}-${row.maxLevel} | ${shown.map((l) => row.caps[l.key]).join(" | ")} |`);
+}
+lines.push("", "## Power window", "",
+  "Fresh builds against the band's entry monster, invested and capped builds against its reference monster: the main",
+  "action, actions to kill and the monster's average hit as a % of Max HP.", "",
+  "| Band | Class | Fresh action | Fresh actions | Fresh hit % | Invested action | Invested actions | Invested hit % | " +
+  "Capped actions | Misses |",
+  "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |");
+for (const band of BANDS) {
+  for (const kit of KITS[band.classes]) {
+    const get = (kind: string) => benchmarks.find((b) => b.band === band.key && b.job === kit.job && b.kind === kind);
+    const [fresh, invested, capped] = [get("fresh"), get("invested"), get("capped")];
+    if (!fresh || !invested || !capped) continue;
+    const misses = [...windowMisses("fresh", fresh.power), ...windowMisses("invested", invested.power)];
+    lines.push(`| ${band.name} | ${kit.job.replaceAll("_", " ")} | ${fresh.power.skill ?? "attacks"} | ` +
+      `${fresh.power.actions} | ${fresh.power.hitTaken.toFixed(1)} | ${invested.power.skill ?? "attacks"} | ` +
+      `${invested.power.actions} | ${invested.power.hitTaken.toFixed(1)} | ${capped.power.actions} | ` +
+      `${misses.join("; ") || "none"} |`);
+  }
+}
+const ember = BANDS.find((band) => band.classes === "third")!;
+lines.push("", `## Top three skills of each third class (invested, ${ember.name}, single target DPS)`, "");
+for (const kit of KITS.third) {
+  const invested = benchmarks.find((b) => b.band === ember.key && b.job === kit.job && b.kind === "invested");
+  if (!invested) continue;
+  const top = rankSkills(game, invested.build, game.monster(ember.reference)).slice(0, 3);
+  lines.push(`- ${kit.job.replaceAll("_", " ")}: ${top.map((t) => `${game.skill(t.skill).description} ` +
+    `(${Math.round(t.dps).toLocaleString("en-US")})`).join(", ")}`);
+}
+console.log(lines.join("\n"));
