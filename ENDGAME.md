@@ -752,7 +752,7 @@ depth, records, more classes and rare drops.
   only HP.
 - **Hit counts and packets.** Many hits per skill (Tenfold Fury already throws 10) multiply damage packets. Runes and
   Favors that repeat skills need a ceiling, such as an echo that can't echo.
-- **ASPD stops at 197** (max_aspd; 193 for third classes), and variable cast time reaches zero when DEX x 2 + INT is
+- **ASPD stops at 195** for every job (max_aspd and the like), and variable cast time reaches zero when DEX x 2 + INT is
   530, while fixed cast time stays. Bonuses that would push past these limits are worth nothing, so Paragon nodes and
   Favors shouldn't stack them blindly. The power score should stop counting at the same limits.
 - **Statuses.** A new status effect needs engine code, and the client shows only icons it already has. bonus_script

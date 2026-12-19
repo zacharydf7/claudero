@@ -280,6 +280,13 @@ test("computeStatus_ShouldAddEachBuffsStats_WhenGivenBlessingAndIncreaseAgi", ()
   assert.ok(buffed.attackDelay < plain.attackDelay);
 });
 
+test("computeStatus_ShouldStopEveryJobAtTheSameAttackSpeed_WhenGivenMoreAspdThanTheCap", () => {
+  for (const job of ["ASSASSIN", "GUILLOTINE_CROSS", "KAGEROU", "REBELLION", "SUMMONER"]) {
+    const status = computeStatus(game, { ...novice([bonus("bAspd", 100)]), job: game.jobIds[job] });
+    assert.equal(status.attackDelay, 100, `${job} reaches 195 ASPD, 10 attacks a second`);
+  }
+});
+
 test("weaponDamage_ShouldAddEachBuffsShare_WhenGivenItsStatusChange", () => {
   const damage = (buffs: Record<string, number>, skills = {}) =>
     weaponDamage(game, computeStatus(game, { ...novice([], true), skills, buffs }), DUMMY_10).damage;

@@ -124,7 +124,9 @@ homunculus_owner_share: 20
 homunculus_growth_rate: 200
 
 // --- Attack speed ---
-// Fastest attack speed: 197 is nearly 17 attacks a second; the official 190 is 5 (#51, #161). Highest allowed 199.
-// Homunculi and mercenaries share it (status.cpp). (Baby) Summoners have their own setting.
-max_aspd: 197
-max_summoner_aspd: 197
+// Fastest attack speed, the same for every job: 195 is 10 attacks a second; the official 190 is 5 (#51, #161, #198).
+// Homunculi and mercenaries share max_aspd (status.cpp). Highest allowed 199.
+max_aspd: 195
+max_third_aspd: 195
+max_extended_aspd: 195
+max_summoner_aspd: 195
