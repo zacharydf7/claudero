@@ -37,5 +37,6 @@ points path by path. Or sign in to the site and use the [Ascendancy](/ascendancy
 for each of your Ascendancy characters. A change made on the site applies within a few seconds if the character is
 online, or when it next logs in.
 
-Resetting, in `@ascendancy` or on the site, gives back every point you've spent so you can spend them again. Resets are
-free for now.
+Resetting, in `@ascendancy` or on the site, gives back every point you've spent so you can spend them again. Each
+character's first five resets are free. After that a reset costs 50 Marks, and 25 more for each one you've already paid
+for that week.

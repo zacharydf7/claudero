@@ -44,10 +44,10 @@ OnInit:
 	setarray $@BestDefense, 0, 0, 0, 2, 3, 4, 5;
 	setarray $@BestExp, 0, 0, 0, 3, 5, 7, 10;
 	setarray $@BestElite, 0, 0, 0, 0, 0, 0, 50;
-	setarray $@BestMarks, 0, 0, 0, 2, 3, 5, 10;		// paid on reaching each tier
+	setarray $@BestMarks, 0, 0, 0, 1, 1, 2, 4;		// paid on reaching each tier
 	setarray $@BestFoundAt, 50, 100, 250;
-	setarray $@BestFoundMarks, 25, 50, 100;
-	$@BestAreaMarks = 30;
+	setarray $@BestFoundMarks, 5, 10, 25;
+	$@BestAreaMarks = 5;
 	$@BestEchoChance = 100;	// 1 elite in this many, on an Exalted map, calls up an Echo of one of its bosses (#99)
 	$@BestEchoDropRate = 50;	// the percent of its boss's drop chances an Echo keeps
 	$@BestLogKept = 20;	// the most recent bestiary_log rows kept for each account
@@ -178,7 +178,7 @@ function	script	F_BestReach	{
 		}
 		#CASHPOINTS += $@BestMarks[.@new];
 		dispbottom "Bestiary: " + .@name$ + " reached " + $@BestTierName$[.@new] + ": "
-			+ callfunc("F_BestPerks", .@new) + ", and +" + $@BestMarks[.@new] + " Marks.";
+			+ callfunc("F_BestPerks", .@new) + ", and +" + $@BestMarks[.@new] + " Mark" + ($@BestMarks[.@new] == 1 ? "." : "s.");
 		specialeffect2 EF_ANGEL2;
 		if (.@new == getarraysize($@BestTier))
 			callfunc "F_BestDevotion", .@mob;

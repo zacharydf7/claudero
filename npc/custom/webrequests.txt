@@ -51,9 +51,9 @@ function	script	F_WebApply	{
 	if (!.@n || .@aid != getcharid(3) || (.@cid && .@cid != getcharid(0)))
 		return;
 	// The kinds a row may name, each with its function F_Web<kind>.
-	setarray .@kinds$, "ParagonSpend", "ParagonReset", "HallDonate", "ShardBuy", "ShardUp", "StoneSell", "Refine", "PullCards",
-		"Salvage", "SalvageOne", "Craft", "Reset", "StatUp", "SkillUp", "SkillPlan", "AlbumRegister", "AlbumRank",
-		"AlbumTrade", "AlbumSalvage", "LockerBuy", "LockerGrow", "LockerName", "LockerKinds", "RestockBuy",
+	setarray .@kinds$, "ParagonSpend", "ParagonReset", "HallDonate", "ShardBuy", "ShardUp", "StoneSell", "StoneMarks",
+		"Refine", "PullCards", "Salvage", "SalvageOne", "Craft", "Reset", "StatUp", "SkillUp", "SkillPlan", "AlbumRegister",
+		"AlbumRank", "AlbumTrade", "AlbumSalvage", "LockerBuy", "LockerGrow", "LockerName", "LockerKinds", "RestockBuy",
 		"LootKeep", "RelicBuy", "RelicDust";
 	@web_ok = 0;
 	if (inarray(.@kinds$, .@kind$) < 0)

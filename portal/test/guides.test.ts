@@ -3,13 +3,18 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { loadActs } from "../src/acts.ts";
 import { loadAdventures } from "../src/adventures.ts";
+import { Game } from "../src/calc/game.ts";
 import { LEGACY_LAST, legacyNeed, loadBonuses, trainingBonuses } from "../src/bonuses.ts";
+import { loadCrafting } from "../src/crafting.ts";
 import { loadDatabase } from "../src/database.ts";
 import { loadGuides, parseGuide, renderMarkdown } from "../src/guides.ts";
 import { loadHall, MAX_LEVEL, STOREHOUSE } from "../src/hall.ts";
 import { loadItemUses } from "../src/items.ts";
 import { loadJournal } from "../src/journal.ts";
-import { loadParagon, nodeText } from "../src/paragon.ts";
+import { FREE_RESETS, loadParagon, nodeText, resetCost } from "../src/paragon.ts";
+
+/** What each source of Marks pays in the game. */
+const MARKS = Game.load().data.loot.marks;
 
 test("renderMarkdown_ShouldRenderHeadingsListsAndParagraphs_WhenGivenAGuide", () => {
   assert.equal(renderMarkdown("## Camp\n\nThe fire\nis warm.\n\n- **West:** the Kafra.\n- `@act`"),
@@ -96,6 +101,16 @@ test("albumGuide_ShouldMatchTheGamesAlbum_WhenGivenItsAlbumData", () => {
   assert.ok(text.includes("takes one elite copy of it to reach rank 5, the highest"));
   assert.deepEqual(album.rankSpares.slice(3), [rank3 + 1, rank3 + 2],
     "a foil reaches rank 4 and an elite card rank 5, and no rank comes after it");
+  const { card, stage, tiers, act } = MARKS.album;
+  assert.ok(text.includes(`Each card pays ${card[0]} Marks, or ${card[1]} for a boss or MVP card.`));
+  assert.ok(text.includes(`- **A quarter:** ${stage[0]} Marks. - **Half:** ${tiers[0]} Marks. - **Three quarters:** `
+    + `${stage[0]} Marks. - **All of them:** ${tiers[1]} Marks,`));
+  assert.ok(text.includes(`and you get ${tiers[2]} Marks more.`));
+  assert.ok(text.includes(`a bonus and ${act[0]} Marks:`));
+  const { levels, marks, near } = MARKS.bounties;
+  assert.ok(text.includes(`within ${near[0]} levels of the first character`));
+  assert.ok(text.includes(`${marks[0]} up to level ${levels[0]}, ${marks[1]} up to ${levels[1]}, ${marks[2]} up to `
+    + `${levels[2]} and ${marks[3]} from ${levels[2] + 1}.`));
 });
 
 test("legacyGuide_ShouldMatchTheGamesLegacy_WhenGivenItsLegacyData", () => {
@@ -155,6 +170,8 @@ test("starsGuide_ShouldMatchTheGamesStarsAndBestiary_WhenGivenItsJournalData", (
     + `-${defense[3]}% to -${defense[6]}% damage from it and +${exp[3]}% to +${exp[6]}% EXP`));
   const found = bestiary.foundMarks.map((marks, i) => `${marks}${i ? "" : " Marks"} at ${bestiary.foundAt[i]}`);
   assert.ok(text.includes(`**Monsters discovered:** ${list(found)}.`));
+  assert.ok(text.includes(`**Mastery I to IV:** ${list(MARKS.bestiary.marks.slice(3))} Marks for each monster.`));
+  assert.ok(text.includes(`**Act areas:** ${MARKS.bestiary.area[0]} Marks`));
 });
 
 test("masteryGuide_ShouldListEveryClassAsTheGameDoes_WhenGivenItsMasteryData", () => {
@@ -250,12 +267,20 @@ test("marksGuide_ShouldMatchTheGamesPrices_WhenGivenTheCashShopAndShardBroker", 
   const selling = section("## Selling shards");
   let bought = 0;
   for (const [id, rows] of Object.entries(uses)) {
-    const pays = rows.find((row) => row.how === "Shard Broker")?.name;
-    if (!pays) continue;
+    const sale = rows.find((row) => row.how === "Shard Broker");
+    if (!sale) continue;
+    const pays = `${sale.name} ${sale.amount === 1 ? "each" : `for ${sale.amount}`}`;
     assert.ok(selling.includes(`**${db.item.get(Number(id))!.name}:** ${pays}.`), id);
     bought++;
   }
   assert.equal(selling.match(/- \*\*/g)?.length, bought);
+  const { collection: { each, set }, bounties } = MARKS;
+  assert.ok(text.includes(`**Uniques:** ${each[0]} Marks for each new one,`));
+  assert.ok(text.includes(`**Set items:** ${each[1]} Marks for each new one and ${set[0]} more for`));
+  assert.ok(text.includes(`**Cards:** ${each[2]} Mark for each new one,`));
+  assert.ok(text.includes(`${each[0]} Marks for each unique and set item your account finds for the first time, and `
+    + `${each[2]} for each card`));
+  assert.ok(text.includes(`${bounties.marks[0]} to ${bounties.marks.at(-1)} Marks each`));
 });
 
 test("armoryGuide_ShouldMatchTheGamesArmory_WhenGivenItsRanksAndStock", () => {
@@ -299,12 +324,21 @@ test("armoryGuide_ShouldMatchTheGamesArmory_WhenGivenItsRanksAndStock", () => {
   assert.equal(ammo.size, 20);
 });
 
+test("craftingGuide_ShouldMatchTheRefinersPrices_WhenStonesSellForMarks", () => {
+  const { stoneMarks, stoneLevel: [first, second, third] } = loadCrafting().refine;
+  const text = readFileSync(new URL("../src/guides/crafting.md", import.meta.url), "utf8").replace(/\s+/g, " ");
+  assert.ok(text.includes(`for ${stoneMarks} Marks each: Emberfall's from level ${first}, Glassfall's from ${second} and `
+    + `Tidefall's from ${third}.`));
+});
+
 test("ascendancyGuide_ShouldMatchTheGamesBoard_WhenGivenItsParagonData", () => {
   const data = loadParagon();
   const text = readFileSync(new URL("../src/guides/ascendancy.md", import.meta.url), "utf8").replaceAll("\r\n", "\n");
   assert.match(text, new RegExp(`the first at base level ${data.from + data.every},\\s+and the highest,\\s+level ${
     data.cap}, at base level ${data.from + data.cap * data.every}\\.`));
-  assert.equal(/Resets are\s+free for now/.test(text), data.fees === 0);
+  assert.equal(data.fees, 1);
+  const cost = (paid: number) => resetCost({ resets: FREE_RESETS, paid, week: 0 }, 0);
+  assert.match(text, new RegExp(`After that a reset costs ${cost(0)} Marks, and ${cost(1) - cost(0)} more for each`));
   data.paths.forEach((path, p) => {
     const bullet = text.split(`**${path}:**`)[1].split(/\n(?:- |\n)/)[0];
     const said = bullet.replace(/\s+/g, " ").replace(/ up to/g, "").trim().replace(/\.$/, "").toLowerCase();

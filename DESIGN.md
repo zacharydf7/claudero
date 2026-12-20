@@ -167,6 +167,10 @@ Marks give players agency over rare finds: a lucky shard can be traded toward so
 
 - Marks are the Cash Shop's currency, shared by an account's characters. The Artisan in each camp pays them for crafting
   shards, one way, by rarity.
+- They're the pity system, so they come as a steady stream: about 17 to 21 an hour in every band, against a dearest
+  unique of 225 to 525. portal/src/calc/marks.ts adds up what hunting pays, paceReport.ts writes the result for the
+  Crafting page's Marks tab, and calc.test.ts checks it against PROGRESSION.md's rule. The weekly kill bounties name
+  monsters near the character's level, so they pay a band's players about the same each week.
 - The Cash Shop sells uniques, set items and shards for Marks, and doubles as a catalog of the custom items. It also
   sells 30-minute boosts: Battle Manuals (+50% experience), Job Battle Manuals (+50% job experience) and Bubble Gum
   (+100% item drops). Dying costs no experience, so it sells no Life Insurance. Gym Passes are there too: each one, used
@@ -233,7 +237,7 @@ Refining is a second way to improve gear, and a sink for zeny and materials late
   Each failure in a row on an item adds 5% to its next try. The pace simulation sets the numbers past +10: one item
   takes about 10 hours in a third-class band from +10 to +15, and 30 more to +20.
 - The Guild Hall's refine bonus adds to the chance. Stones drop from monsters, and the Artisan and the Refiners trade
-  Shard Dust for them.
+  Shard Dust for them. Once a character has outgrown a third-class area, its stones also cost 12 Marks each.
 - The item tooltip always shows base values, so the Artisan, the Refiners and @refined list the gear's refined bonuses.
 
 ## Cards
@@ -1398,7 +1402,7 @@ in depth; a few starting points:
   Paragon level (#171), up to 50 at base 199, or 88 at base 275 on a fourth class (#184). Each level is a point on a
   board of five paths (Might, Sorcery, Precision, Bulwark and Flow), five nodes each, where every point adds a fixed
   step, spent with @ascendancy (or @paragon). Each level pays 1,000 Legacy XP.
-  Resetting the points is free five times, then costs Marks.
+  Resetting the points is free five times, then costs 50 Marks, and 25 more for each paid reset that week.
 - The portal's Paragon page (#104) shows each character's board as a tree and spends and resets points too. The
   portal can't change a character the map server holds, so it adds a row to web_request, and
   npc/custom/webrequests.txt applies it within seconds (or at the character's next login), checks it as @paragon
@@ -1428,15 +1432,15 @@ in depth; a few starting points:
   Shards that mend it and enrages. Killing it is recorded for the account and earns the first Honor, Nightmare's Bane,
   an account-wide bonus for characters at Paragon; @honors lists the Honors.
 - Collections (npc/custom/collections.txt): an account-wide log of the uniques, set items and monster cards found,
-  each logged the first time a character carries or wears it. Each new entry pays Marks (10 for a unique or set item,
-  3 for a card, 50 more for a set's last piece), and the log gives every character on the account All stats +1 for
+  each logged the first time a character carries or wears it. Each new entry pays Marks (3 for a unique or set item,
+  1 for a card, 15 more for a set's last piece), and the log gives every character on the account All stats +1 for
   every 10 uniques, Item Find +3% for each full set and ATK and MATK +1% for every 25 cards. The Collector in the camp
   shows the log. The reliquary could later keep learned mechanics account-wide.
 - Bestiary (npc/custom/bestiary.txt): an account-wide record of the monsters hunted, opened with @bestiary or from the
   Bestiary Keeper in each camp. Each monster is discovered at 1 kill (name, level, race, element, maps) and studied at
   25 (stats, the HIT and FLEE it takes, drops over 1%, +10% to its own drops). Mastery I to IV at 100, 250, 500 and
   1,000 kills show every drop and give +20% to +50% to its own drops, +2% to +5% damage to it, -2% to -5% damage from
-  it, +3% to +10% experience from it, and 2, 3, 5 and 10 Marks. Bosses and rare spawns reach the six tiers at 1, 3, 10,
+  it, +3% to +10% experience from it, and 1, 1, 2 and 4 Marks. Bosses and rare spawns reach the six tiers at 1, 3, 10,
   25, 50 and 100 kills. Each tier replaces the one before, and the map server applies them (pc_bestiary_bonus). Kills
   count for the whole party on the map. A monster counts as mastered from Mastery I. Milestones pay Marks (50, 100 and
   250 discovered, every monster of an area mastered), and every 50 mastered add +1% damage against all monsters. An act
@@ -1453,12 +1457,12 @@ in depth; a few starting points:
   act (#164, #191). A monster found
   in several areas belongs to the first one players meet, and bosses' cards are a set's boss cards. All of a set's
   regular cards give a small bonus and a title, and its boss cards raise the bonus by half.
-  Every set of an act full gives the act's title, a bigger bonus (EXP +5% and one or two more) and 300
+  Every set of an act full gives the act's title, a bigger bonus (EXP +5% and one or two more) and 100
   Marks, and every act's the title Master Archivist and the Costume Spare Card at the Hatter. Cards found only in rifts
   and Waystones are in no set. The Christmas set, made of the event's own cards, gives a bonus at half its regular
   cards, a bigger one and a title at all of them, and a third with its boss cards; half of the first comes at a quarter
-  and half of the second at three quarters (#53), and it doubles its bonuses in December. Each card pays 5 Marks (10 for
-  a set's boss card or an MVP's card), each quarter and three-quarter stage 10, and the tiers 25, 100 and 50. Albums
+  and half of the second at three quarters (#53), and it doubles its bonuses in December. Each card pays 2 Marks (5 for
+  a set's boss card or an MVP's card), each quarter and three-quarter stage 5, and the tiers 10, 40 and 20. Albums
   started before #53 are paid their cards' and stages' Marks once, the next time their account visits an Album Keeper.
   The album had 15 themed sets before #97: each account's first login after pays the new sets' stages, keeps the old
   sets' titles it had earned, and pays any Legacy XP the new tiers add. Three spares of one set trade for any regular

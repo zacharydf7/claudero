@@ -152,6 +152,15 @@ export type LootData = {
   runBosses: Record<string, string>;
   refiner: Record<string, number | number[]>;
   broker: Record<string, number | number[]>;
+  /** What else pays Marks, each value as a list, and the album's area sets as their regular cards, each with
+   * the monster its bounty hunts. */
+  marks: {
+    bestiary: Record<"tiers" | "marks" | "foundAt" | "foundMarks" | "area", number[]>;
+    album: Record<"card" | "stage" | "tiers" | "act" | "spares", number[]>;
+    collection: Record<"each" | "set", number[]>;
+    bounties: Record<"levels" | "marks" | "killBounties" | "near", number[]>;
+    sets: [number, number][][];
+  };
   /** Cash Shop prices in Marks, by item ID. */
   cash: Record<string, number>;
   /** Each exclusive unique's droppers, with mob_db's rate in hundredths of a percent. */

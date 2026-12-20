@@ -49,7 +49,8 @@ export type ChaseTime = Times & {
   sure?: number;
 };
 
-const setting = (game: Game, name: string): number[] => {
+/** One of loot.txt's settings, as a list. */
+export const setting = (game: Game, name: string): number[] => {
   const value = game.data.loot.settings[name];
   return Array.isArray(value) ? value : [value];
 };
@@ -125,21 +126,6 @@ function chasePool(game: Game): Unique[] {
     .filter((unique) => !exclusive.has(unique.id));
 }
 
-/** Marks per hour from selling the shards a band's monsters drop at the Shard Broker. */
-export function marksPerHour(game: Game, level: number, kills: number): number {
-  const broker = game.data.loot.broker;
-  const shards = broker.Shards as number[];
-  const marks = broker.Marks as number[];
-  const supplies = setting(game, "Supplies");
-  let total = 0;
-  supplies.forEach((item, i) => {
-    const index = shards.indexOf(item);
-    if (index < 0 || level < setting(game, "SupplyMinLevel")[i] || level > setting(game, "SupplyMaxLevel")[i]) return;
-    total += setting(game, "SupplyChance")[i] / 10000 * marks[index];
-  });
-  return total * kills;
-}
-
 /**
  * Kills until a tier roll drops a unique, with loot.txt's bad-luck protection: the chance doubles from twice the
  * expected kills, and a drop is sure at three times.
@@ -166,15 +152,14 @@ function pickChance(game: Game, unique: Unique, level: number, job: string, char
   return (wearable ? smart / wear.length : 0) + (1 - smart) / pool.length;
 }
 
-/** The hours to one skill unique in a band: its tier drop, or buying it with Marks, whichever comes first. */
-export function skillUniqueTime(game: Game, unique: Unique, band: Band, job: string, kills: number,
+/** The hours to one skill unique in a band: its tier drop, or buying it at `marks` an hour, whichever comes first. */
+export function skillUniqueTime(game: Game, unique: Unique, band: Band, job: string, kills: number, marks: number,
   seed = unique.id): { drop: Times; sure?: number; times: Times } {
   const level = game.monster(band.reference).level ?? 1;
   const tierChance = setting(game, "ChaseChance")[unique.tier] / 1e6;
   const rolls = level <= setting(game, "ChaseMax")[unique.tier];
   const pick = rolls ? pickChance(game, unique, level, job, band.maxLevel) : 0;
   const price = game.data.loot.cash[String(unique.id)];
-  const marks = marksPerHour(game, level, kills);
   const sure = price && marks > 0 ? price / marks : undefined;
   if (!pick || !tierChance || kills <= 0) {
     const none = { median: Infinity, p90: Infinity };
@@ -195,8 +180,9 @@ export function skillUniqueTime(game: Game, unique: Unique, band: Band, job: str
   return { drop, sure, times };
 }
 
-/** Each band's main-skill uniques: for every class, the uniques that name its invested build's main skill. */
-export function skillUniqueTimes(game: Game, benchmarks: Benchmark[]): ChaseTime[] {
+/** Each band's main-skill uniques, at its Marks an hour: for every class, the uniques that name its invested build's
+ * main skill. */
+export function skillUniqueTimes(game: Game, benchmarks: Benchmark[], marks: Record<string, number>): ChaseTime[] {
   const pool = chasePool(game);
   const skills = game.data.loot.skills;
   const out: ChaseTime[] = [];
@@ -206,7 +192,8 @@ export function skillUniqueTimes(game: Game, benchmarks: Benchmark[]): ChaseTime
       const main = invested.power.skill;
       if (!main) continue;
       for (const unique of pool.filter((u) => (skills[String(u.id)] ?? []).includes(main) && u.minLevel <= band.maxLevel)) {
-        const { drop, sure, times } = skillUniqueTime(game, unique, band, invested.job, kills);
+        const { drop, sure, times } = skillUniqueTime(game, unique, band, invested.job, kills,
+          marks[band.key]);
         out.push({ item: unique.id, name: game.item(unique.id).name, kind: "skill unique", band: band.key,
           job: invested.job, source: `Tier ${unique.tier} roll (drop alone: median ${hours(drop.median)}, ` +
             `90th percentile ${hours(drop.p90)})${sure === undefined ? "" : ", or the Cash Shop"}`, sure, ...times });

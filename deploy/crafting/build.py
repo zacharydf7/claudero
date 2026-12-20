@@ -341,6 +341,8 @@ def render():
                    'scales': scales, 'options': scaled_options, 'amounts': scaled_amounts,
                    'pity': int(re.search(r'\.Pity = (\d+);', refiner)[1]),
                    'bandTier': int(re.search(r'\.BandTier = (\d+);', refiner)[1]),
+                   'stoneLevel': array(refiner, 'StoneLevel'),
+                   'stoneMarks': int(re.search(r'\.StoneMarks = (\d+);', refiner)[1]),
                    'dust': array(refiner, 'DustPrice') + [int(re.search(r'\.SealDust = (\d+);', refiner)[1])],
                    'fee': int(re.search(r'\.Fee = (\d+);', refiner)[1]),
                    'safe': int(re.search(r'\.Safe = (\d+);', refiner)[1])},

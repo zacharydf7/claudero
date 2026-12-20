@@ -3,9 +3,9 @@ equipment, card and ammo item with its script, every monster's combat stats, eve
 job's HP, SP, stat bonuses, base ASPD, class IDs and skill tree with its prerequisites and earlier jobs, the refine,
 size, element and status point tables, each monster's card drops, the battle settings the formulas read, the EAJ_
 script constants, loot.txt's drop settings with each unique's skills and the exclusive uniques' droppers, the
-Refiner's, Shard Broker's and Cash Shop's prices, and the custom maps' spawns. Each comes from db/re with the server's
-db/import entries merged on top, field by field, as rAthena merges a YAML import, and conf/battle with
-conf/import/battle_conf.txt over it.
+Refiner's, Shard Broker's and Cash Shop's prices, what else pays Marks, and the custom maps' spawns. Each comes from
+db/re with the server's db/import entries merged on top, field by field, as rAthena merges a YAML import, and
+conf/battle with conf/import/battle_conf.txt over it.
 
 python deploy/calc/build.py
 """
@@ -22,7 +22,7 @@ Loader = getattr(yaml, 'CSafeLoader', yaml.SafeLoader)
 
 # The battle settings the calculator and the pace simulation read.
 BATTLE_SETTINGS = ('max_aspd', 'max_third_aspd', 'max_extended_aspd', 'max_summoner_aspd', 'item_rate_equip',
-                   'item_rate_equip_boss', 'item_rate_equip_mvp', 'agi_penalty_count', 'agi_penalty_num')
+                   'item_rate_equip_boss', 'item_rate_equip_mvp', 'item_rate_card', 'agi_penalty_count', 'agi_penalty_num')
 
 # What each hit of a field monster's attack skill deals: % of ATK (MATK for magic) at level 1, and what each further
 # level adds (calculateSkillRatio in src/map/skills). The build stops at an attack that isn't here.
@@ -469,6 +469,34 @@ def script_settings(path):
     return settings, init
 
 
+def marks():
+    """What pays Marks besides the Shard Broker (the bestiary, the card album, the Collector and the card bounties) and
+    the album's area sets, each as its regular cards with the monster the card bounties hunt for each."""
+    def server_array(path, name):
+        text = (ROOT / path).read_text(encoding='utf-8')
+        values = re.search(r'setarray \$@%s, ([\d, ]+);|\$@%s = (\d+);' % (name, name), text)
+        return [int(value) for value in (values[1] or values[2]).split(',')]
+
+    text = (ROOT / 'npc/custom/album_sets.txt').read_text(encoding='utf-8')
+    sets = re.findall(r'callfunc "F_AlbSet", \d+, "[^"]+", "[^"]+", (\d+), \d+, \d+, ([\d,\s]+);', text)
+    pairs = [int(n) for n in re.search(r'setarray \.@mob, ([\d,\s]+);', text)[1].split(',')]
+    monsters = dict(zip(pairs[::2], pairs[1::2]))
+    return {
+        'bestiary': {name: server_array('npc/custom/bestiary.txt', variable) for name, variable in (
+            ('tiers', 'BestTier'), ('marks', 'BestMarks'), ('foundAt', 'BestFoundAt'), ('foundMarks', 'BestFoundMarks'),
+            ('area', 'BestAreaMarks'))},
+        'album': {name: server_array('npc/custom/album.txt', variable) for name, variable in (
+            ('card', 'AlbCardMarks'), ('stage', 'AlbStageMarks'), ('tiers', 'AlbMarks'), ('act', 'AlbActMarks'),
+            ('spares', 'AlbRankSpares'))},
+        'collection': {name: server_array('npc/custom/collections.txt', variable) for name, variable in (
+            ('each', 'CollMarks'), ('set', 'CollSetMarks'))},
+        'bounties': {name: server_array('npc/custom/card_bounties.txt', variable) for name, variable in (
+            ('levels', 'CBMarkLevels'), ('marks', 'CBMarks'), ('killBounties', 'CBElite'),
+            ('near', 'CBNear'))},
+        'sets': [[[int(card), monsters[int(card)]] for card in cards.split(',')[:int(count)]] for count, cards in sets],
+    }
+
+
 def loot(aegis_ids):
     """What the pace simulation reads: loot.txt's settings, the exclusive uniques, each spec.py unique's skills, the
     Refiner's and the Shard Broker's settings, the Venture chase uniques, the Ventures' bosses, and the Cash Shop's
@@ -495,7 +523,7 @@ def loot(aegis_ids):
                 cash[aegis_ids[entry['Item']]] = entry['Price']
     return {'settings': settings, 'exclusive': exclusive, 'skills': skills, 'ventureChase': venture_chase,
             'refiner': script_settings('npc/custom/refiner.txt')[0], 'broker': script_settings('npc/custom/marks.txt')[0],
-            'cash': cash, 'runBosses': run_bosses}
+            'marks': marks(), 'cash': cash, 'runBosses': run_bosses}
 
 
 def spawns():

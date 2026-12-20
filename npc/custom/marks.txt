@@ -8,40 +8,52 @@
 -	script	Shard Broker#camp	-1,{
 OnTalk:
 	mes "[Artisan]";
-	mes "I pay Marks for crafting shards. Spend them in the Cash Shop or with the Gambler.";
+	mes "I pay Marks for spare crafting shards. Spend them in the Cash Shop, with the Gambler or, past Act 5, on "
+		+ "Tempering Stones.";
 	mes "You have ^0000FF" + #CASHPOINTS + "^000000 Marks.";
 	next;
 	for (.@i = 0; .@i < getarraysize(.Shards); .@i++)
-		.@menu$ += getitemname(.Shards[.@i]) + " - " + .Marks[.@i] + " Marks each (you have " + F_Have(.Shards[.@i]) + "):";
+		.@menu$ += .Count[.@i] + " " + getitemname(.Shards[.@i]) + (.Count[.@i] == 1 ? "" : "s") + " for " + .Marks[.@i]
+			+ " Mark" + (.Marks[.@i] == 1 ? "" : "s") + " (you have " + F_Have(.Shards[.@i]) + "):";
 	.@choice = select(.@menu$ + "Never mind") - 1;
 	if (.@choice == getarraysize(.Shards))
 		close;
 	.@shard = .Shards[.@choice];
 	.@have = F_Have(.@shard);
+	.@most = .@have / .Count[.@choice] * .Marks[.@choice];
 	mes "[Artisan]";
-	if (.@have == 0) {
-		mes "You don't have any " + getitemname(.@shard) + "s.";
+	if (.@most == 0) {
+		mes "That takes " + .Count[.@choice] + " " + getitemname(.@shard) + (.Count[.@choice] == 1 ? "" : "s")
+			+ ", and you have " + .@have + ".";
 		close;
 	}
-	mes "How many " + getitemname(.@shard) + "s will you trade? You have " + .@have + ".";
+	mes "How many Marks do you want? Your " + getitemname(.@shard) + "s are worth up to " + .@most
+		+ (.Marks[.@choice] == 1 ? "." : ", in steps of " + .Marks[.@choice] + ".");
 	next;
-	if (input(.@amount, 1, .@have) != 0) {
+	if (input(.@amount, .Marks[.@choice], .@most) != 0) {
 		mes "[Artisan]";
 		mes "Come back when you've made up your mind.";
 		close;
 	}
-	F_Take(.@shard, .@amount);
-	#CASHPOINTS += .@amount * .Marks[.@choice];
+	.@times = .@amount / .Marks[.@choice];
+	.@marks = .@times * .Marks[.@choice];
+	F_Take(.@shard, .@times * .Count[.@choice]);
+	#CASHPOINTS += .@marks;
 	mes "[Artisan]";
-	mes "A pleasure. Here are " + (.@amount * .Marks[.@choice]) + " Marks.";
+	.@sold = .@times * .Count[.@choice];
+	mes "A pleasure. " + .@sold + " " + getitemname(.@shard) + (.@sold == 1 ? "" : "s") + " for " + .@marks + " Mark"
+		+ (.@marks == 1 ? "." : "s.");
 	mes "You now have ^0000FF" + #CASHPOINTS + "^000000 Marks.";
 	close;
 
 OnInit:
 	// Awakening, Growth, Ascension, Turmoil, Radiant, Corruption and Socket Shards (npc/custom/crafting.txt), by
-	// rarity. The Cash Shop sells them for more, so trading back and forth loses Marks.
+	// rarity: .Count of one pay .Marks. The Cash Shop sells them for far more, so trading back and forth loses Marks.
+	// The prices keep Marks to a steady stream along with what else pays them (PROGRESSION.md, phase 3), which
+	// marksIncome adds up (portal/src/calc/marks.ts).
 	setarray .Shards, 60001, 60002, 60003, 60004, 60005, 60007, 60008;
-	setarray .Marks,      1,     3,     8,     4,    25,    30,     6;
+	setarray .Count,     20,     6,     2,     6,     1,     1,     5;
+	setarray .Marks,      1,     1,     1,     1,     2,     3,     1;
 	end;
 }
 

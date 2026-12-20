@@ -7,6 +7,7 @@ import {
   type AffixFamily, type CraftChoices, type CraftingData, type EffectPart, type GearReview,
 } from "./crafting.ts";
 import { BANDS } from "./calc/benchmark.ts";
+import { MARKS, MARKS_SOURCES, type MarksSource, savedMarks } from "./calc/marks.ts";
 import { savedMaterials } from "./calc/pace.ts";
 import type { Database } from "./database.ts";
 import { facts, holdingPlaces, itemIcon, itemLink } from "./databaseViews.ts";
@@ -243,6 +244,8 @@ export interface ArsenalView {
   requests: WebRequest[];
   /** How many times in a row refining each worn item, by unique ID, has failed. */
   fails: Map<string, number>;
+  /** The account's Marks. */
+  marks: number;
   /** The site's character pictures, for the paper doll. */
   looks: LooksData;
 }
@@ -640,8 +643,8 @@ function requestText(data: CraftingData, db: Database, request: WebRequest) {
   const [item, amount] = request.arg.split(",").map(Number);
   const trade = isTrade(request.kind) ? craftTrade(data, request.kind, item, amount) : null;
   if (!trade) return `A trade the Artisan no longer makes (${request.arg})`;
-  const some = (id: number, n: number) =>
-    `${count(n)} ${itemName(db, id)}${n === 1 || id === data.materials.dust ? "" : "s"}`;
+  const some = (id: number | null, n: number) => id === null ? `${count(n)} Marks`
+    : `${count(n)} ${itemName(db, id)}${n === 1 || id === data.materials.dust ? "" : "s"}`;
   return `${some(trade.get, trade.amount)} for ${some(trade.give, trade.cost)}`;
 }
 
@@ -669,6 +672,44 @@ function tradeCard(data: CraftingData, db: Database, character: AccountCharacter
       html`<option value="${id}">${name(id)}: ${count(Math.floor(price / 2))} dust each</option>`))}
     ${form("ShardUp", "Trade up", "How many to get", line.slice(0, -1).map((id, i) =>
       html`<option value="${id}">${cost} ${name(id)}s for 1 ${name(line[i + 1])}</option>`))}
+  </section>`;
+}
+
+/** The Marks tab: what pays Marks and about how much an hour of hunting in each area, and, for a `character`, the
+ * third-class stones it can buy with the account's `marks`. */
+function marksCard(data: CraftingData, db: Database, character: AccountCharacter | null, marks: number) {
+  const rows = savedMarks();
+  const bands = BANDS.filter((band) => rows.some((row) => row.band === band.key));
+  const row = (band: string) => rows.find((r) => r.band === band)!;
+  const { bandTier, stoneLevel, stoneMarks } = data.refine;
+  const sold = data.materials.stones.slice(bandTier).filter((_, i) => character && character.baseLevel >= stoneLevel[i]);
+  return html`<section id="marks"><h2 class="visually-hidden">Marks</h2>
+    ${character ? html`<p>You have <strong>${count(marks)} Marks</strong>, shared by every character on your account.</p>`
+      : ""}
+    <p>Hunting pays a steady trickle of Marks. That covers a small purchase, such as a Battle Manual, every few hours while
+      you save up for a unique. The table estimates what an hour pays a character with typical gear, averaged over its
+      first ${MARKS.hours} hours in the area. It assumes ${MARKS.weekHours} hours of play a week, with every weekly bounty
+      finished and every shard and all your salvage dust sold, so you'll earn less if you craft with them. The <a href="/guide/marks">Marks guide</a> has every price.</p>
+    <table class="data"><thead><tr><th>Marks an hour</th>${bands.map((band) => html`<th>${band.name}</th>`)}</tr></thead>
+      <tbody>${(Object.entries(MARKS_SOURCES) as [MarksSource, string][]).map(([source, label]) =>
+        html`<tr><td>${label}</td>${bands.map((band) => html`<td>${row(band.key).sources[source].toFixed(1)}</td>`)}</tr>`)}
+        <tr><th scope="row">All together</th>${bands.map((band) => html`<th>${row(band.key).perHour.toFixed(0)}</th>`)}</tr>
+        <tr><td>Hours to save up for the most expensive unique the area's monsters drop, with a small purchase every few
+          hours</td>${
+          bands.map((band) => html`<td>${row(band.key).chase.hours.toFixed(0)}</td>`)}</tr>
+      </tbody></table>
+    ${character ? html`<h3>Tempering Stones for Marks</h3>
+      <p>The Refiner sells an area's stones for ${stoneMarks} Marks each once you've outgrown it:
+        ${data.materials.stones.slice(bandTier).map((id, i) => `${i ? ", " : ""}${itemName(db, id)} from level `
+          + stoneLevel[i])}.</p>
+      ${sold.length ? html`<form method="post" action="/crafting/trade" class="picker">
+        <input type="hidden" name="char" value="${character.charId}"><input type="hidden" name="kind" value="StoneMarks">
+        <div><label for="StoneMarks-shard">Buy with Marks</label><select id="StoneMarks-shard" name="shard">${sold.map(
+          (id) => html`<option value="${id}">${itemName(db, id)}: ${stoneMarks} Marks each</option>`)}</select></div>
+        <div><label for="StoneMarks-amount">How many to get</label><input id="StoneMarks-amount" name="amount"
+          type="number" min="1" max="${Math.max(1, Math.floor(marks / stoneMarks))}" value="1" required></div>
+        <div><button type="submit"${marks < stoneMarks ? " disabled" : ""}>Buy</button></div></form>`
+        : html`<p class="muted">${character.name} is level ${character.baseLevel}, so none are for sale yet.</p>`}` : ""}
   </section>`;
 }
 
@@ -797,8 +838,8 @@ function refiningCard(data: CraftingData, db: Database, hallBonus: number | null
 
 /**
  * The crafting hub: the workbench with a character's gear, its crafting requests (`arsenal`), the account's material
- * pouch (`holdings`), and tabs for shard trades, salvage, the bonuses the picked gear rolls and the refining
- * odds with the account's Guild Hall refine bonus (`hallBonus`); the account's parts are null for a visitor. `view`
+ * pouch (`holdings`), and tabs for shard trades, salvage, the bonuses the picked gear rolls, the refining
+ * odds with the account's Guild Hall refine bonus (`hallBonus`) and Marks; the account's parts are null for a visitor. `view`
  * picks the workbench's item and job and the open tab. `error` says why a request was refused. With `reloadSeconds`,
  * the page reloads itself after that long, to show a request once the game has applied and saved it.
  */
@@ -810,7 +851,8 @@ export function craftingPage(data: CraftingData, db: Database, pick: CraftingPic
     ...character ? [["trade", "Trade", tradeCard(data, db, character)] as [string, string, unknown],
       ["salvage", "Salvage", salvageCard(data, db, character, arsenal!.inventory)] as [string, string, unknown]] : [],
     ["bonuses", "Bonuses by gear", bonusesCard(data, db, pick, character?.charId ?? null)],
-    ["refining", "Refining", html`${refiningCard(data, db, hallBonus)}${supplyCard(db)}`]];
+    ["refining", "Refining", html`${refiningCard(data, db, hallBonus)}${supplyCard(db)}`],
+    ["marks", "Marks", marksCard(data, db, character ?? null, arsenal?.marks ?? 0)]];
   return html`<style>${raw(JOURNAL_STYLE)}${raw(STYLE)}</style>
     ${error ? html`<p class="error">${error}</p>` : ""}
     <p>The Artisan in every camp does this work; the <a href="/guide/crafting">Crafting guide</a> explains each

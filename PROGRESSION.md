@@ -386,16 +386,16 @@ Playtest: the owner runs Bangungot three times. Does each clear feel worth it? I
 
 Builds: the +11 to +20 track at our Refiner and on the portal, no breaking at any level, the rising success chance,
 band material costs, and the +20 glow. The portal shows each attempt's chance and the failure counter. Also a Marks
-pass, before later phases set prices in Marks: the pace simulation counts every source and sink (today it counts only
-shards sold to the Shard Broker), then payouts and prices move until the Marks rule under Instances and currencies
-holds. The portal lists what pays Marks and about how much an hour.
+pass, before later phases set prices in Marks: the pace simulation counts every source and sink, then payouts and prices
+move until the Marks rule under Instances and currencies holds. The portal lists what pays Marks and about how much an
+hour.
 
 - [x] No code path breaks an item, and a Warding Seal keeps the level on any failure
 - [x] A unique's lines scale +10% per level to +10, then +5% per level to +20, and tests check the scale
 - [x] Pace: the median player takes one item from +10 to +15 in about 10 hours of band play, and to +20 in about 30
   more
 - [x] On the test server, a +20 capped build is still clamped at the caps
-- [ ] In every band, the median player's Marks income from all sources covers a small purchase every session or two and
+- [x] In every band, the median player's Marks income from all sources covers a small purchase every session or two and
   a chase item in about 40 hours, and what they'd want to buy costs at least twice that income
 
 Playtest: the owner refines one item from +10 on the test server. Is each attempt tense but fair? Does +15 feel like an

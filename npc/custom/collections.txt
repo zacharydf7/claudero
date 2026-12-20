@@ -5,9 +5,9 @@
 //= talk to the Collector, so a card left in storage counts once a character takes it out.
 //=
 //= Each new entry pays Marks, and the log gives every character on the account permanent bonuses:
-//= - uniques: 10 Marks each; All stats +1 for every 10
-//= - set items: 10 Marks each and 50 more for a set's last piece; Item Find +3% for each full set (loot.txt adds it)
-//= - cards: 3 Marks each; ATK and MATK +1% for every 25
+//= - uniques: 3 Marks each; All stats +1 for every 10
+//= - set items: 3 Marks each and 15 more for a set's last piece; Item Find +3% for each full set (loot.txt adds it)
+//= - cards: 1 Mark each; ATK and MATK +1% for every 25
 //=
 //= The log is kept in account variables: the bit fields #CollU, #CollS and #CollC (31 entries a word, numbered from the
 //= first unique and set item, and by F_CardBit in album.txt for cards) and the counts #CollUN, #CollSN, #CollCN and
@@ -41,9 +41,10 @@ a1_camp,70,150,4	script	Collector	4_M_EINOLD,{
 			break;
 		case 2:
 			mes "[Collector]";
-			mes "Each new unique pays 10 Marks, and every 10 give All stats +1.";
-			mes "Each new set item pays 10 Marks, a set's last piece 50 more, and each full set gives Item Find +3%.";
-			mes "Each new card pays 3 Marks, and every 25 give ATK and MATK +1%.";
+			mes "Each new unique pays " + $@CollMarks[0] + " Marks, and every 10 give All stats +1.";
+			mes "Each new set item pays " + $@CollMarks[1] + " Marks, a set's last piece " + $@CollSetMarks
+				+ " more, and each full set gives Item Find +3%.";
+			mes "Each new card pays a Mark, and every 25 give ATK and MATK +1%.";
 			mes "Every character on your account shares the record and its bonuses. A card counts loose or slotted.";
 			next;
 			break;
@@ -63,8 +64,8 @@ OnInit:
 	setarray $@CollFirst, 61001, 62001;
 	setarray $@CollBits$, "#CollU", "#CollS", "#CollC";
 	setarray $@CollCount$, "#CollUN", "#CollSN", "#CollCN";
-	setarray $@CollMarks, 10, 10, 3;
-	$@CollSetMarks = 50;
+	setarray $@CollMarks, 3, 3, 1;
+	$@CollSetMarks = 15;
 	// The sets' first pieces, in order, then the ID after the last set's last piece. Add a new set here.
 	setarray $@CollSetFirst, 62001, 62004, 62006, 62009, 62012, 62015, 62018, 62022, 62025, 62028, 62031, 62035,
 		62039, 62043, 62047;
@@ -146,7 +147,8 @@ function	script	F_CollLog	{
 	.@count = getd($@CollCount$[.@kind]);
 	#CASHPOINTS += $@CollMarks[.@kind];
 	if (getarg(2))
-		dispbottom "Collection: " + getitemname(getarg(1)) + " logged, +" + $@CollMarks[.@kind] + " Marks.";
+		dispbottom "Collection: " + getitemname(getarg(1)) + " logged, +" + $@CollMarks[.@kind] + " Mark"
+			+ ($@CollMarks[.@kind] == 1 ? "." : "s.");
 	if (.@kind == 0 && .@count % 10 == 0)
 		announce strcharinfo(0) + " has logged " + .@count + " uniques: All stats +" + (.@count / 10) + "!", bc_all,
 			0x66CCFF;

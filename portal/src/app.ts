@@ -347,9 +347,10 @@ export function createApp(options: AppOptions): Hono<Env> {
       : crafting.catalysts.find(([id]) => String(id) === asked)?.[0] ?? null;
     const pick = { pool: pool < POOLS.length ? pool : 0, tier: tier >= 1 && tier <= 6 ? tier : 1, catalyst };
     if (!account) return page(c, "Crafting", craftingPage(crafting, database, pick, null, null, null, view));
-    const [holdings, record, characters, requests] = await Promise.all([
+    const [holdings, record, characters, requests, marks] = await Promise.all([
       store.itemHoldings(account.accountId, materialIds(crafting)), store.accountHall(account.accountId),
-      store.accountCharacters(account.accountId), store.webRequests(account.accountId, REQUESTS_READ)]);
+      store.accountCharacters(account.accountId), store.webRequests(account.accountId, REQUESTS_READ),
+      store.accountMarks(account.accountId)]);
     const character = characters.find((ch) => ch.charId === charId) ?? chosenCharacter(c, characters);
     const inventory = character ? await store.characterItems(account.accountId, character.charId, "inventory") : [];
     const fails = await store.refineFails(inventory.filter((s) => s.equip).map((s) => s.uniqueId));
@@ -357,7 +358,7 @@ export function createApp(options: AppOptions): Hono<Env> {
     // A refused post's page stays put, since reloading it would post again.
     const reload = !error && character?.online && mine.some(settling) ? PENDING_REFRESH_SECONDS : 0;
     return page(c, "Crafting", craftingPage(crafting, database, pick, holdings,
-      { characters, character, inventory, requests: mine, fails, looks }, hallBonus(hall, record.levels, hall.refineBonus),
+      { characters, character, inventory, requests: mine, fails, marks, looks }, hallBonus(hall, record.levels, hall.refineBonus),
       view, reload, error),
     error ? 400 : 200, reload);
   };
@@ -1068,7 +1069,8 @@ export function createApp(options: AppOptions): Hono<Env> {
     if (!character || !kind || shard === null || amount === null || !craftTrade(crafting, kind, shard, amount)) {
       return showCrafting(c, charId, "That trade isn't valid. Reload the page and try again.", { tab: "trade" });
     }
-    return sendCrafting(c, accountId, character.charId, kind, `${shard},${amount}`, { tab: "trade" });
+    return sendCrafting(c, accountId, character.charId, kind, `${shard},${amount}`,
+      { tab: kind === "StoneMarks" ? "marks" : "trade" });
   });
 
   // A Refine button on a worn item: the game refines it as the Refiner does.

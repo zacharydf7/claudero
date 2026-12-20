@@ -12,10 +12,13 @@ import { capsYaml } from "../src/calc/capsFile.ts";
 import { buildCheck, characterBand } from "../src/calc/check.ts";
 import { slotOf } from "../src/calc/character.ts";
 import { Game } from "../src/calc/game.ts";
+import { marksIncome } from "../src/calc/marks.ts";
 import { SKILLS } from "../src/calc/skills.ts";
 import { LAYERS, layerValues } from "../src/calc/layers.ts";
 import { runScript, type BonusCall, type ScriptContext } from "../src/calc/script.ts";
 import { geometricTimes, materialRows, refineNeed, refineTimes, relicTimes } from "../src/calc/pace.ts";
+import { loadCrafting } from "../src/crafting.ts";
+import { loadItemUses } from "../src/items.ts";
 import { loadRelics } from "../src/relics.ts";
 import { loadRuns, runMinutes } from "../src/calc/runs.ts";
 import {
@@ -897,6 +900,34 @@ test("refineTimes_ShouldReachPlus15InAboutTenHoursAndPlus20InAboutThirtyMore_Whe
   for (const { band, to, median } of times) {
     const goal = to === 15 ? 10 : 30;
     assert.ok(median >= goal * 0.8 && median <= goal * 1.2, `${band} to +${to}: ${median} hours`);
+  }
+});
+
+test("marksIncome_ShouldBeASteadyStreamThatMakesPurchasesAChoice_WhenGivenTheSavedBenchmarks", () => {
+  const rows = marksIncome(game, readJson("./benchmarks.json"));
+  assert.equal(rows.length, BANDS.length);
+  for (const { band, perHour, chase, wantsOverIncome } of rows) {
+    // A 20-Mark Battle Manual takes about an hour.
+    assert.ok(perHour >= 15 && perHour <= 22, `${band}: ${perHour} Marks an hour`);
+    // About 40 hours, but less in the first acts, which have the lowest prices.
+    assert.ok(chase.hours <= 40 * 1.1, `${band}: ${chase.hours} hours to its dearest unique`);
+    assert.ok(wantsOverIncome >= 2, `${band}: ${wantsOverIncome} times its income`);
+  }
+});
+
+test("broker_ShouldNeverPayMoreThanAShardCosts_WhenItsBoughtOrTradedUp", () => {
+  const { broker } = game.data.loot;
+  const { sources } = loadItemUses();
+  const pays = new Map((broker.Shards as number[]).map((shard, i) =>
+    [shard, (broker.Marks as number[])[i] / (broker.Count as number[])[i]]));
+  for (const [shard, marks] of pays) {
+    const price = sources[shard].find((row) => row.how === "Cash Shop")?.marks;
+    assert.ok(price && marks < price, `${shard}: ${marks} of ${price}`);
+  }
+  const { cost, line } = loadCrafting().tradeUp;
+  for (const [i, shard] of line.slice(1).entries()) {
+    const spent = cost * (pays.get(line[i]) ?? 0);
+    assert.ok((pays.get(shard) ?? 0) <= spent, `${shard} from ${cost} of ${line[i]}`);
   }
 });
 

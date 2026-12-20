@@ -7,13 +7,19 @@ Where Marks come from, and what they buy in the Cash Shop and from the Gambler.
 Marks are the Cash Shop's currency. Every character on your account shares one balance, so Marks earned on one
 character can be spent on any other.
 
+They fill the gap when something won't drop. An hour of hunting pays about 20, so a small purchase is never far off, but a
+unique takes some saving up.
+
 ## Earning Marks
 
-- **The Collector:** 10 Marks for each unique and set item your account finds for the first time, and 3 for each card
-  (below).
-- **The card album:** Marks for every card you bind and every set you fill; see the [Album guide](/guide/album).
+- **Weekly card bounties:** 5 to 40 Marks each, more for higher-level monsters; see the [Album guide](/guide/album).
 - **The bestiary:** Marks for mastering monsters and discovering new ones; see the [Stars guide](/guide/stars).
+- **The card album:** Marks for every card you bind and every set you fill; see the [Album guide](/guide/album).
+- **The Collector:** 3 Marks for each unique and set item your account finds for the first time, and 1 for each card
+  (below).
 - **Selling shards:** the Artisan in every camp buys crafting shards for Marks (below).
+
+The [Crafting page](/crafting?tab=marks) estimates how much each pays an hour in every area.
 
 ## The Collector
 
@@ -22,26 +28,27 @@ characters have found. An identified item counts the first time any of your char
 counts loose or slotted into gear. Your characters are checked when they log in, identify an item, enter an act's map or
 talk to the Collector, so a card left in storage counts once a character takes it out.
 
-- **Uniques:** 10 Marks for each new one, and All stats +1 for every 10 in the log.
-- **Set items:** 10 Marks for each new one and 50 more for a set's last piece, and Item Find +3% for each full set.
-- **Cards:** 3 Marks for each new one, and ATK and MATK +1% for every 25 in the log.
+- **Uniques:** 3 Marks for each new one, and All stats +1 for every 10 in the log.
+- **Set items:** 3 Marks for each new one and 15 more for a set's last piece, and Item Find +3% for each full set.
+- **Cards:** 1 Mark for each new one, and ATK and MATK +1% for every 25 in the log.
 
 The log's bonuses go to every character on your account. Talk to the Collector to see how far along each set is.
 
 ## Selling shards
 
 Pick **Sell shards for Marks** at the Artisan. It counts the shards in your Kafra storage and bought lockers as well as
-in your bag, and pays for each:
+in your bag, and pays:
 
-- **Awakening Shard:** 1 Mark.
-- **Growth Shard:** 3 Marks.
-- **Turmoil Shard:** 4 Marks.
-- **Socket Shard:** 6 Marks.
-- **Ascension Shard:** 8 Marks.
-- **Radiant Shard:** 25 Marks.
-- **Corruption Shard:** 30 Marks.
+- **Awakening Shard:** 1 Mark for 20.
+- **Growth Shard:** 1 Mark for 6.
+- **Turmoil Shard:** 1 Mark for 6.
+- **Socket Shard:** 1 Mark for 5.
+- **Ascension Shard:** 1 Mark for 2.
+- **Radiant Shard:** 2 Marks each.
+- **Corruption Shard:** 3 Marks each.
 
-The Cash Shop sells shards for more than the Artisan pays, so trading back and forth loses Marks.
+The Cash Shop sells shards for far more than the Artisan pays, so use them in crafting first and sell only what you can't
+use.
 
 ## The Cash Shop
 
@@ -101,3 +108,8 @@ mostly plain gear; see the [Loot guide](/guide/loot).
 
 The Star Atlas in the Guild Hall sells plain Waystones for 10 Marks per tier; see the
 [Waystones guide](/guide/waystones).
+
+The Album Keeper sells card albums (see the [Album guide](/guide/album)), and a storage locker costs 250 Marks on the
+[Storage page](/storage?tab=new) or with `@locker`. After a character's first five Ascendancy resets, each one costs Marks
+(see the [Ascendancy guide](/guide/ascendancy)). The Refiners also sell Emberfall, Glassfall and Tidefall Tempering
+Stones once you've outgrown those areas (see the [Crafting guide](/guide/crafting)).

@@ -10,27 +10,27 @@ and she binds one of each into your album and keeps it. Each card goes in only o
 as a spare (see below). If you register ten cards or fewer at once, she lists what each one added. The **Card
 bonuses** and **Other bonuses** choices show your totals.
 
-Each card pays 5 Marks, or 10 for a boss or MVP card.
+Each card pays 2 Marks, or 5 for a boss or MVP card.
 
 ## Sets
 
 Every place you hunt in the five acts, Emberfall and the Glassfall has a set of the cards its monsters drop: 42 sets in
 all. A set pays Marks as you fill in its regular cards:
 
-- **A quarter:** 10 Marks.
-- **Half:** 25 Marks.
-- **Three quarters:** 10 Marks.
-- **All of them:** 100 Marks, the set's title and its bonus, such as +4% damage against Insects for Greenwood Road.
+- **A quarter:** 5 Marks.
+- **Half:** 10 Marks.
+- **Three quarters:** 5 Marks.
+- **All of them:** 40 Marks, the set's title and its bonus, such as +4% damage against Insects for Greenwood Road.
 
 About half the sets also have boss cards. With those in too, the set's bonus grows by half (+6% damage against
-Insects, in Greenwood Road's case), and you get 50 Marks more. Sets also pay Legacy XP: 250 at half, 1,000 when full
+Insects, in Greenwood Road's case), and you get 20 Marks more. Sets also pay Legacy XP: 250 at half, 1,000 when full
 and 2,000 with their boss cards.
 
 The Album Keeper's **The sets** choice shows each set's cards, which ones you have, and what the set gives.
 
 ## Acts
 
-Fill every set of an act, and the album adds the act's title, a bonus and 300 Marks:
+Fill every set of an act, and the album adds the act's title, a bonus and 100 Marks:
 
 - **Act 1, Warden of the Wilds:** EXP +5% and Max HP +3%.
 - **Act 2, Dune Strider:** EXP +5% and Max SP +3%.
@@ -112,13 +112,15 @@ a Worn Album for 20, a Collector's Album for 75, and a Regional Album for 40 for
 
 Every camp's Bounty Board also posts your account's card bounties, picked each Monday from the monsters of the sets
 your album has started, favoring monsters whose cards it doesn't hold yet. Three bounties each ask for kills of one
-monster: 300 for a monster up to level 40, 500 up to level 70 and 750 above that. The fourth asks for 10 elites of
-another monster. Kills count from every character on your account, and a party member's kill counts for you too when
-you're on the same map.
+monster: 300 for a monster up to level 40, 500 up to level 70 and 750 above that. When your album's sets have monsters
+within 15 levels of the first character to visit a board that week, these three name only those. The fourth asks for 10
+elites of another monster, which can be any level. Kills count from every character on your account, and a party
+member's kill counts for you too when you're on the same map.
 
 Each finished bounty pays at any Bounty Board: its monster's card, a foil 10% of the time, or the elite card for the
-elite bounty, plus 5 Marks. Once a week you can swap one bounty for a new one, and a bounty you finish but don't
-collect by Monday is paid the next time you visit a board.
+elite bounty, plus Marks by the monster's level: 5 up to level 40, 10 up to 70, 20 up to 99 and 40 from 100. Once a
+week you can swap one bounty for a new one, and a bounty you finish but don't collect by Monday is paid the next time
+you visit a board.
 
 While your elite bounty is open, its monster spawns as an elite 100% more often on any map you're on (see the
 [Loot guide](/guide/loot)).

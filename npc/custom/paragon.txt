@@ -14,8 +14,8 @@
 //= come to about one strong Tier 5 unique, and a fourth class's 88 to at most half again as much
 //= (deploy/test_paragon.py checks both).
 //=
-//= Respec is free while $@ParagonFees is 0. With it at 1, respec is free five times on a character, then costs Marks:
-//= 50, and 25 more for each paid respec that week.
+//= Respec is free five times on a character, then costs Marks: 50, and 25 more for each paid respec that week. With
+//= $@ParagonFees at 0 it's always free.
 //============================================================
 
 -	script	Paragon	-1,{
@@ -30,9 +30,8 @@ OnInit:
 	$@ParagonCap = 88;
 	$@ParagonFrom = 99;
 	$@ParagonEvery = 2;
-	// 0 makes every reset free while the owners test the board, and those resets don't count toward the five free
-	// ones; 1 charges Marks after a character's fifth reset.
-	$@ParagonFees = 0;
+	// 1 charges Marks after a character's fifth reset; 0 makes every reset free, without counting it toward the five.
+	$@ParagonFees = 1;
 	$@ParagonLegacy = 1000;
 	setarray $@ParagonPath$, "Might", "Sorcery", "Precision", "Bulwark", "Flow";
 	// Five nodes per path, in path order. %d is the node's bonus for the points spent on it.

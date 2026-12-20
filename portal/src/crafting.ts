@@ -38,10 +38,11 @@ export interface CraftingData {
   /** By target level 0 to 20: the chance, the Tempering Stone (an index into materials.stones; `bandTier` stands for
    * any stone from there on) and how many a try takes. Each try costs `fee` times the square of the target level; up
    * to `safe` it always works, and no failure takes an item below it. Each failure in a row adds `pity` to the item's
-   * next chance. `dust` is what each stone and then the seal cost in Shard Dust. */
+   * next chance. `dust` is what each stone and then the seal cost in Shard Dust. From `stoneLevel` on, the stones from
+   * `bandTier` up also cost `stoneMarks` Marks each. */
   refine: {
     chance: number[]; stoneTier: number[]; stoneCount: number[]; fee: number; safe: number;
-    pity: number; bandTier: number; dust: number[];
+    pity: number; bandTier: number; dust: number[]; stoneLevel: number[]; stoneMarks: number;
     /** What refine levels 0 to 20 add, in hundredths: armor's DEF, and by weapon level 1 to 5 a weapon's ATK and the
      * most a hit adds on top of it past refine.yml's safe level for that weapon level. */
     bonus: { armor: number[]; weapon: number[][]; weaponRandom: number[][] };
@@ -205,10 +206,11 @@ export function refineGain(data: CraftingData, db: Database, itemId: number, lev
 }
 
 /** The trades the Crafting page sends. */
-export type TradeKind = "ShardBuy" | "ShardUp" | "StoneSell";
+export type TradeKind = "ShardBuy" | "ShardUp" | "StoneSell" | "StoneMarks";
 
 /** Whether a web request's kind is a trade. */
-export const isTrade = (kind: string): kind is TradeKind => ["ShardBuy", "ShardUp", "StoneSell"].includes(kind);
+export const isTrade = (kind: string): kind is TradeKind =>
+  ["ShardBuy", "ShardUp", "StoneSell", "StoneMarks"].includes(kind);
 
 /** Whether a web request's kind is one the Crafting page sends: a trade, a refine, a card pull, a salvage or
  * a shard spent on gear. */
@@ -356,9 +358,10 @@ export const refinerGoods = ({ materials: { stones, seal }, refine: { dust } }: 
 
 /**
  * A trade on the portal: `amount` of `item`, a shard or one of the Refiner's goods, for Shard Dust (F_WebShardBuy),
- * `amount` of the shard after `item` in the Shard Exchange's line for some of `item` (F_WebShardUp), or the Shard Dust
- * the Refiner gives for `amount` of its goods (F_WebStoneSell). Gives what it gets and how many, and what it costs, or
- * null when nobody makes that trade.
+ * `amount` of the shard after `item` in the Shard Exchange's line for some of `item` (F_WebShardUp), the Shard Dust the
+ * Refiner gives for `amount` of its goods (F_WebStoneSell), or `amount` of a third-class band's stones for Marks
+ * (F_WebStoneMarks). Gives what it gets and how many, and what it costs (`give` is null for Marks), or null when nobody
+ * makes that trade.
  */
 export function craftTrade(data: CraftingData, kind: TradeKind, item: number, amount: number) {
   if (!Number.isInteger(amount) || amount < 1 || amount > data.tradeMost) return null;
@@ -370,6 +373,10 @@ export function craftTrade(data: CraftingData, kind: TradeKind, item: number, am
     const price = refinerGoods(data).find(([id]) => id === item)?.[1];
     return price === undefined ? null
       : { get: data.materials.dust, amount: Math.floor(price / 2) * amount, give: item, cost: amount };
+  }
+  if (kind === "StoneMarks") {
+    return data.materials.stones.indexOf(item) < data.refine.bandTier ? null
+      : { get: item, amount, give: null, cost: data.refine.stoneMarks * amount };
   }
   const { line, cost } = data.tradeUp;
   const step = line.indexOf(item);

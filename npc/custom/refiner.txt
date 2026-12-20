@@ -299,6 +299,31 @@ function	script	F_WebRefine	{
 	return callfunc("F_RefineTry", .@part, .@odds, .@seal);
 }
 
+// F_WebStoneMarks "<stone>,<amount>": sells the attached player a third-class band's Tempering Stones for Marks, once
+// they've outgrown the band. For the Refiner and the portal (webrequests.txt).
+function	script	F_WebStoneMarks	{
+	.@npc$ = "Refiner#camp";
+	explode(.@arg$, getarg(0), ",");
+	.@stone = atoi(.@arg$[0]);
+	.@amount = atoi(.@arg$[1]);
+	.@i = inarray(getvariableofnpc(.Stones, .@npc$), .@stone) - getvariableofnpc(.BandTier, .@npc$);
+	if (.@i < 0 || .@amount < 1 || .@amount > callfunc("F_WebTradeMost"))
+		return "The Refiner doesn't sell that for Marks.";
+	.@level = getelementofarray(getvariableofnpc(.StoneLevel, .@npc$), .@i);
+	if (BaseLevel < .@level)
+		return "The Refiner sells the " + getitemname(.@stone) + " for Marks from base level " + .@level + ".";
+	.@cost = .@amount * getvariableofnpc(.StoneMarks, .@npc$);
+	if (#CASHPOINTS < .@cost)
+		return .@amount + " " + getitemname(.@stone) + (.@amount == 1 ? " costs " : "s cost ") + .@cost
+			+ " Marks, and you have " + #CASHPOINTS + ".";
+	if (!checkweight(.@stone, .@amount))
+		return strcharinfo(0) + " can't carry that many.";
+	#CASHPOINTS -= .@cost;
+	getitem .@stone, .@amount;
+	@web_ok = 1;
+	return .@amount + " " + getitemname(.@stone) + (.@amount == 1 ? "" : "s") + " for " + .@cost + " Marks.";
+}
+
 -	script	Refiner#camp	-1,{
 OnTalk:
 	// Refiner#camp itself is only reached through the Artisan; the town Refiners are its duplicates.
@@ -309,7 +334,7 @@ OnTalk:
 		+ "Its rolled bonuses stop at double.";
 	next;
 	switch (select("Refine an item:See my gear's refined bonuses:Trade Shard Dust for stones or seals:"
-		+ "Turn spare stones or seals into Shard Dust:How does refining work?:Never mind")) {
+		+ "Turn spare stones or seals into Shard Dust:How does refining work?:Buy stones with Marks:Never mind")) {
 	case 1:
 		break;
 	case 2:
@@ -321,6 +346,8 @@ OnTalk:
 		goto L_Spare;
 	case 5:
 		goto L_Help;
+	case 6:
+		goto L_Marks;
 	default:
 		close;
 	}
@@ -518,6 +545,36 @@ L_Trade:
 	callfunc "F_DustTrade", .@npc$, .Goods, .GoodsDust, "of these";
 	end;
 
+L_Marks:
+	mes .@npc$;
+	mes "Once you've outgrown an area past Act 5, I'll sell you its Tempering Stones for " + .StoneMarks + " Marks each. "
+		+ "You have ^0000FF" + #CASHPOINTS + "^000000 Marks.";
+	next;
+	.@menu$ = "";
+	for (.@i = 0; .@i < getarraysize(.StoneLevel); .@i++)
+		.@menu$ += getitemname(.Stones[.BandTier + .@i]) + (BaseLevel < .StoneLevel[.@i] ? " (from level "
+			+ .StoneLevel[.@i] + ")" : "") + ":";
+	.@i = select(.@menu$ + "Never mind") - 1;
+	if (.@i == getarraysize(.StoneLevel))
+		close;
+	mes .@npc$;
+	if (BaseLevel < .StoneLevel[.@i]) {
+		mes "Come back at level " + .StoneLevel[.@i] + ". Until then, that area's monsters drop them for you.";
+		close;
+	}
+	if (#CASHPOINTS < .StoneMarks) {
+		mes "A stone costs " + .StoneMarks + " Marks, and you have " + #CASHPOINTS + ".";
+		close;
+	}
+	mes "How many?";
+	next;
+	if (input(.@amount, 1, #CASHPOINTS / .StoneMarks) != 0)
+		close;
+	mes .@npc$;
+	mes callfunc("F_WebStoneMarks", .Stones[.BandTier + .@i] + "," + .@amount);
+	@web_ok = 0;
+	close;
+
 L_Spare:
 	mes .@npc$;
 	mes "I give half of what I charge. Which ones can you spare?";
@@ -569,6 +626,10 @@ OnInit:
 	setarray .Stones, 60051, 60052, 60053, 60054, 60055, 60420, 60421, 60422;
 	setarray .DustPrice, 8, 15, 25, 40, 60, 120, 120, 120;
 	.BandTier = 5;
+	// Each of those bands' stones also costs .StoneMarks Marks from the level after its monsters' highest on
+	// (portal/src/calc/bands.json), so a stone for a band already cleared doesn't take going back there.
+	setarray .StoneLevel, 110, 124, 135;
+	.StoneMarks = 12;
 	.Seal = 60056;
 	.SealDust = 150;
 	// What the dust trades take and give: the stones, then the seal.

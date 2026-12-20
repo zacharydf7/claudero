@@ -2,8 +2,9 @@
 //= Weekly card bounties (#158), at every camp's Bounty Board beside the daily elite bounty (BountyBoard in
 //= act1_side.txt). Each week, from Monday 00:00 UTC, an account gets three bounties to kill a number of one
 //= monster and one bounty to kill 10 elites of another. The monsters are those of regular cards in the album's sets
-//= the account has started (album_sets.txt's $@AlbMobOf), each card it hasn't registered three times as likely. A
-//= finished bounty pays at the board: its monster's card, a foil 10% of the time, or the elite card for the elite
+//= the account has started (album_sets.txt's $@AlbMobOf), each card it hasn't registered three times as likely. The
+//= three kill bounties name ones within $@CBNear levels of the character at the board when there are any. A finished
+//= bounty pays at the board: its monster's card, a foil 10% of the time, or the elite card for the elite
 //= bounty, and Marks. One bounty a week can be swapped for a new one. Kills count from every character on the
 //= account, and for each party member on the map (F_CardBountyKill, a kill hook in killhook.txt).
 //=
@@ -21,11 +22,14 @@ OnInit:
 	$@CBElite = 3;	// the elite bounty's index; the ones before it are the kill bounties
 	setarray $@CBLevels, 40, 70;	// the monster levels up to which the kill bounties take $@CBKills[0] and [1]
 	setarray $@CBKills, 300, 500, 750;
+	$@CBNear = 15;
 	$@CBEliteKills = 10;
 	$@CBEliteBoost = 100;
 	$@CBFoil = 10;	// the percent chance a kill bounty's card is its foil
 	setarray $@CBFoilOffset, 70000, 10000;	// what a foil adds to its card's ID (deploy/foils/build.py's FOIL)
-	$@CBMarks = 5;
+	// A bounty pays $@CBMarks by its monster's level: the first at up to $@CBMarkLevels[0], and so on.
+	setarray $@CBMarkLevels, 40, 70, 99;
+	setarray $@CBMarks, 5, 10, 20, 40;
 	end;
 }
 
@@ -66,7 +70,7 @@ function	script	F_CardBounties	{
 			else
 				mes .@what$ + ": " + #CBKills[.@b] + " of " + #CBNeed[.@b] + ", for "
 					+ getitemname(.@b == $@CBElite ? callfunc("F_CardBountyCopy", #CBCard[.@b], $@AlbEliteOffset)
-					: #CBCard[.@b]) + ".";
+					: #CBCard[.@b]) + " and " + callfunc("F_CardBountyMarks", #CBMob[.@b]) + " Marks.";
 			.@done += !(#CBPaid & 1 << .@b) && #CBKills[.@b] >= #CBNeed[.@b];
 		}
 		mes "^777777(New bounties every Monday. Kills count from every character on your account.)^000000";
@@ -101,7 +105,8 @@ function	script	F_CardBounties	{
 }
 
 // F_CardBountyPick(<bounty>): picks a new target for one bounty, or for all of them with -1, from the regular cards
-// of the album's started sets, and resets its kills. Returns 0 when the album has started no set.
+// of the album's started sets, a kill bounty's near the attached character's level, and resets its kills. Returns 0 when
+// the album has started no set.
 function	script	F_CardBountyPick	{
 	freeloop(1);	// the cards of every started set take more loop jumps than one script run allows
 	for (.@s = 1; .@s < $@AlbSets; .@s++) {
@@ -109,8 +114,12 @@ function	script	F_CardBountyPick	{
 			continue;
 		for (.@i = $@AlbFirst[.@s]; .@i < $@AlbFirst[.@s] + $@AlbRegular[.@s]; .@i++) {
 			.@card = $@AlbCards[.@i];
-			for (.@w = callfunc("F_AlbHas", .@card) ? 1 : 3; .@w > 0; .@w--)
+			.@off = getmonsterinfo($@AlbMobOf[.@card], MOB_LV) - BaseLevel;
+			for (.@w = callfunc("F_AlbHas", .@card) ? 1 : 3; .@w > 0; .@w--) {
 				.@pool[.@n++] = .@card;
+				if (.@off >= -$@CBNear && .@off <= $@CBNear)
+					.@near[.@m++] = .@card;
+			}
 		}
 	}
 	if (!.@n)
@@ -118,10 +127,14 @@ function	script	F_CardBountyPick	{
 	.@first = getarg(0) < 0 ? 0 : getarg(0);
 	.@last = getarg(0) < 0 ? $@CBElite : getarg(0);
 	for (.@b = .@first; .@b <= .@last; .@b++) {
-		// A card no other bounty names; a few tries, then any card. Every regular card has a monster ($@AlbMobOf) and
-		// an elite version (deploy/foils/build.py), from the same spawn scan.
+		// A card no other bounty names; a few tries, then any card. A kill bounty first tries the ones near the
+		// character's level. Every regular card has a monster ($@AlbMobOf) and an elite version (deploy/foils/build.py),
+		// from the same spawn scan.
 		for (.@try = 0; .@try < 50; .@try++) {
-			.@card = .@pool[rand(.@n)];
+			if (.@b != $@CBElite && .@m && .@try < 25)
+				.@card = .@near[rand(.@m)];
+			else
+				.@card = .@pool[rand(.@n)];
 			if (inarray(#CBCard[0], .@card) < 0)
 				break;
 		}
@@ -139,6 +152,14 @@ function	script	F_CardBountyPick	{
 // 4001-4999, then 63001-63999).
 function	script	F_CardBountyCopy	{
 	return getarg(0) + getelementofarray(getarg(1), getarg(0) > 4999);
+}
+
+// F_CardBountyMarks(<monster>): the Marks a bounty on the monster pays.
+function	script	F_CardBountyMarks	{
+	.@level = getmonsterinfo(getarg(0), MOB_LV);
+	for (.@i = 0; .@i < getarraysize($@CBMarkLevels); .@i++)
+		.@at += .@level > $@CBMarkLevels[.@i];
+	return $@CBMarks[.@at];
 }
 
 // F_CardBountyPay(): pays the attached player's finished, unpaid card bounties. Returns how many it paid, or -1 when
@@ -165,8 +186,9 @@ function	script	F_CardBountyPay	{
 			.@card = #CBCard[.@b];
 		getitem .@card, 1;
 		#CBPaid = #CBPaid | 1 << .@b;
-		#CASHPOINTS += $@CBMarks;
-		mes "Bounty paid: " + getitemname(.@card) + " and " + $@CBMarks + " Marks.";
+		.@marks = callfunc("F_CardBountyMarks", #CBMob[.@b]);
+		#CASHPOINTS += .@marks;
+		mes "Bounty paid: " + getitemname(.@card) + " and " + .@marks + " Marks.";
 	}
 	return .@n;
 }

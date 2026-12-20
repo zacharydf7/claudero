@@ -6,14 +6,17 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { BANDS, type Benchmark } from "./benchmark.ts";
 import { Game } from "./game.ts";
 import {
-  exclusiveTimes, hours, killsPerHour, marksPerHour, materialRows, PACE, refineTimes, relicTimes, skillUniqueTimes,
+  exclusiveTimes, hours, killsPerHour, materialRows, PACE, refineTimes, relicTimes, skillUniqueTimes,
 } from "./pace.ts";
+import { marksIncome, MARKS, MARKS_SOURCES, type MarksSource } from "./marks.ts";
 import { loadRelics } from "../relics.ts";
 import { loadRuns, runMinutes } from "./runs.ts";
 
 const game = Game.load();
 const benchmarks: Benchmark[] = JSON.parse(readFileSync(new URL("benchmarks.json", import.meta.url), "utf8"));
-const skillUniques = skillUniqueTimes(game, benchmarks);
+const marks = marksIncome(game, benchmarks);
+const skillUniques = skillUniqueTimes(game, benchmarks,
+  Object.fromEntries(marks.map((row) => [row.band, row.perHour])));
 const runs = loadRuns();
 const relics = loadRelics();
 const exclusives = exclusiveTimes(game, benchmarks, runs, relics);
@@ -27,16 +30,23 @@ writeFileSync(new URL("pace.json", import.meta.url), JSON.stringify({
     sure: c.sure === undefined ? undefined : finite(c.sure) })),
   relics: relicRewards.map((r) => ({ ...r, hours: finite(r.hours) })),
   refines: refines.map((r) => ({ ...r, median: finite(r.median), p90: finite(r.p90) })),
+  marks: marks.map(({ band, sources, perHour, chase }) => ({ band, perHour: finite(perHour),
+    chase: { ...chase, hours: finite(chase.hours) },
+    sources: Object.fromEntries(Object.entries(sources).map(([source, value]) => [source, finite(value)])) })),
   materials: materials.map((m) => ({ ...m, ratio: finite(m.ratio) })),
 }, null, 1) + "\n");
 
-const lines = ["# Pace", "", "## Kill speed", "", "| Band | Kills an hour | Marks an hour |", "| --- | --- | --- |"];
+const lines = ["# Pace", "", "## Kill speed", "", "| Band | Kills an hour |", "| --- | --- |"];
 for (const band of BANDS) {
-  const kills = killsPerHour(benchmarks, band);
-  lines.push(`| ${band.name} | ${Math.round(kills)} | ` +
-    `${Math.round(marksPerHour(game, game.monster(band.reference).level ?? 1, kills))} |`);
+  lines.push(`| ${band.name} | ${Math.round(killsPerHour(benchmarks, band))} |`);
 }
 const bandName = (key?: string) => BANDS.find((band) => band.key === key)?.name ?? "";
+const sources = Object.keys(MARKS_SOURCES) as MarksSource[];
+lines.push("", `## Marks an hour, over the first ${MARKS.hours} hours in a band`, "",
+  `| Band | ${sources.join(" | ")} | Total | Dearest unique | Wants over income |`,
+  `| --- |${" --- |".repeat(sources.length + 3)}`, ...marks.map((m) => `| ${bandName(m.band)} | ` +
+    `${sources.map((source) => m.sources[source].toFixed(1)).join(" | ")} | ${m.perHour.toFixed(1)} | ` +
+    `${m.chase.price} in ${hours(m.chase.hours)} | ${m.wantsOverIncome.toFixed(1)} |`));
 lines.push("", "## Skill uniques for each class's main skill", "",
   "| Band | Class | Unique | Median | 90th percentile | Cash Shop | Source |", "| --- | --- | --- | --- | --- | --- | --- |");
 for (const c of skillUniques) {

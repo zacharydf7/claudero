@@ -985,8 +985,7 @@ S_Give:
 
 OnInit:
 	.Dust = 60006;
-	// Awakening, Growth, Ascension, Turmoil, Radiant, Corruption and Socket Shards, at 10 dust per Mark the Shard
-	// Broker pays for them.
+	// Awakening, Growth, Ascension, Turmoil, Radiant, Corruption and Socket Shards.
 	setarray .Shards,     60001, 60002, 60003, 60004, 60005, 60007, 60008;
 	setarray .ShardPrice,    10,    30,    80,    40,   250,   300,    60;
 	end;
@@ -1156,7 +1155,7 @@ function	script	F_WebShardUp	{
 
 // The Shard Exchange trades four of a shard for one of the next in its line, Awakening to Growth to Ascension to
 // Radiant (#73), taking them from Kafra storage too (F_Have, F_Take), so a pile of common shards becomes rarer ones.
-// At the Shard Broker's prices (marks.txt), each step is worth less than the shards it takes.
+// At the Shard Broker's prices (marks.txt), a step is never worth more than the shards it takes.
 -	script	Shard Exchange#camp	-1,{
 OnTalk:
 	mes "[Artisan]";

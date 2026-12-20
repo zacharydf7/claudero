@@ -2,7 +2,7 @@
  "cap": 88,
  "from": 99,
  "every": 2,
- "fees": 0,
+ "fees": 1,
  "paths": [
   "Might",
   "Sorcery",

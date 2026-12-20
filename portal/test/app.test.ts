@@ -1097,6 +1097,22 @@ test("crafting_ShouldQueueASaleForShardDust_WhenGivenSpareSeals", async () => {
   assert.match(await (await get("/crafting", cookie)).text(), /150 Poring Card for 2 item 60056s/);
 });
 
+test("crafting_ShouldSellOnlyOutgrownAreasStonesForMarks_WhenGivenAThirdClassLevel", async () => {
+  const { get, post, signIn, store } = setup();
+  const cookie = await signIn();
+  store.characters = [{ ...CHARACTER, accountId: 2000000, baseLevel: 115, online: false }];
+  store.marks.set(2000000, 30);
+  const tab = (await (await get("/crafting?tab=marks", cookie)).text()).split('<section id="marks">')[1].split("</section>")[0];
+  assert.match(tab, /You have <strong>30 Marks<\/strong>/);
+  assert.match(tab, /<option value="60420">/);
+  assert.doesNotMatch(tab, /<option value="6042[12]">/);
+  assert.match(tab, /min="1" max="2"/);
+  const response = await post("/crafting/trade", { char: "150000", kind: "StoneMarks", shard: "60420", amount: "2" }, cookie);
+  assert.equal(response.headers.get("location"), "/crafting?char=150000&tab=marks#requests");
+  assert.deepEqual(store.requests.map((r) => [r.kind, r.arg]), [["StoneMarks", "60420,2"]]);
+  assert.match(await (await get("/crafting", cookie)).text(), /2 item 60420s for 24 Marks/);
+});
+
 test("crafting_ShouldShowWhatTheRefineGivesNowAndAtTheNextLevel_WhenGivenRefinedGear", async () => {
   const { get, signIn, store } = setup();
   const cookie = await signIn();
@@ -2471,7 +2487,7 @@ test("journal_ShouldShowTheGamesOwnCounts_WhenGivenItsCounters", async () => {
   assert.match(body, /<strong>49 of 4<\/strong> discovered/);
   assert.match(body, /<strong>100<\/strong> mastered/);
   assert.match(body, /<strong>\+2%<\/strong> damage against all monsters/);
-  assert.match(body, /<strong>1 more<\/strong> to discover:\s*50 discovered pays 25 Marks/);
+  assert.match(body, /<strong>1 more<\/strong> to discover:\s*50 discovered pays 5 Marks/);
 });
 
 test("journal_ShouldListOnlyTheAreasMonsters_WhenGivenAnArea", async () => {

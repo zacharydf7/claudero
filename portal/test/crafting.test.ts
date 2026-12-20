@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { BANDS } from "../src/calc/benchmark.ts";
 import {
   affixPool, craftChoices, craftedRange, groupOpen, loadCrafting, ownEffects, poolShares, pullCost,
   refinedOption, refineGain, refineScale, refineTry, reviewGear, rollTier, salvageAll, salvageYield, scaleAmount, craftTrade, tierStones,
@@ -128,6 +129,8 @@ test("craftTrade_ShouldPriceTheTrade_WhenGivenATradeTheArtisanMakes", () => {
   const { seal } = DATA.materials;
   assert.deepEqual(craftTrade(DATA, "ShardBuy", seal, 2), { get: seal, amount: 2, give: dust, cost: 300 });
   assert.deepEqual(craftTrade(DATA, "StoneSell", seal, 2), { get: dust, amount: 150, give: seal, cost: 2 });
+  // A third-class area's stones also sell for Marks.
+  assert.deepEqual(craftTrade(DATA, "StoneMarks", 60421, 3), { get: 60421, amount: 3, give: null, cost: 36 });
 });
 
 test("craftTrade_ShouldRefuse_WhenGivenAnUnknownShardTheLastInTheLineOrABadAmount", () => {
@@ -135,9 +138,14 @@ test("craftTrade_ShouldRefuse_WhenGivenAnUnknownShardTheLastInTheLineOrABadAmoun
   assert.equal(craftTrade(DATA, "ShardBuy", 909, 1), null);
   assert.equal(craftTrade(DATA, "ShardUp", DATA.tradeUp.line.at(-1)!, 1), null);
   assert.equal(craftTrade(DATA, "StoneSell", shard, 1), null);
+  assert.equal(craftTrade(DATA, "StoneMarks", DATA.materials.stones[0], 1), null);
   assert.equal(craftTrade(DATA, "ShardBuy", shard, 0), null);
   assert.equal(craftTrade(DATA, "ShardBuy", shard, DATA.tradeMost + 1), null);
   assert.notEqual(craftTrade(DATA, "ShardBuy", shard, DATA.tradeMost), null);
+});
+
+test("stoneLevel_ShouldFollowEachThirdClassBand_WhenGivenItsHighestMonsterLevel", () => {
+  assert.deepEqual(DATA.refine.stoneLevel, BANDS.slice(5).map((band) => band.maxLevel + 1));
 });
 
 test("refineTry_ShouldCountEveryLevelsStonesAndFees_WhenGivenEachKindOfTry", () => {

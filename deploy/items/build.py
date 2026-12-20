@@ -304,9 +304,9 @@ def artisan(tables):
     tables.trade('Refiner', EVERY_CAMP, [[dust, int(re.search(r'\.SealDust = (\d+);', refiner)[1])]], seal)
 
     broker = npcs['Shard Broker#camp']
-    for shard, marks in zip(array(broker, 'Shards'), array(broker, 'Marks')):
+    for shard, count, marks in zip(array(broker, 'Shards'), array(broker, 'Count'), array(broker, 'Marks')):
         tables.uses[shard].append(row('Shard Broker', EVERY_CAMP, name=f'{marks} Mark{"s" if marks > 1 else ""}',
-                                      amount=1))
+                                      amount=count))
 
 
 def armory(tables):

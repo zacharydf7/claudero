@@ -689,13 +689,13 @@ OnInit:
 	$@AlbFull$[0] = "a 1% chance on each kill of a Christmas Present, and +20% healing from items.";
 	$@AlbComplete$[0] = "immunity to Freezing.";
 	callfunc "F_AlbAreaSets";
-	$@AlbActMarks = 300;	// for every set of an act full
+	$@AlbActMarks = 100;	// for every set of an act full
 	$@AlbAllTitle$ = "Master Archivist";	// for every act's
 	setarray $@AlbStageName$, "", "a quarter", "half", "three quarters", "full", "complete";
-	setarray $@AlbMarks, 25, 100, 50;
+	setarray $@AlbMarks, 10, 40, 20;
 	// Each card registered pays the first, or the second for a set's boss card or an MVP's card.
-	setarray $@AlbCardMarks, 5, 10;
-	$@AlbStageMarks = 10;
+	setarray $@AlbCardMarks, 2, 5;
+	$@AlbStageMarks = 5;
 	setarray $@AlbElement$, "Neutral", "Water", "Earth", "Fire", "Wind", "Poison", "Holy", "Dark", "Ghost", "Undead";
 	$@AlbElementBonus = 3;
 	$@AlbSizeBonus = 5;
