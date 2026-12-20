@@ -1,0 +1,74 @@
+{
+ "powers": [
+  {
+   "item": 66001,
+   "band": "emberfall",
+   "ratio": 1.45
+  },
+  {
+   "item": 66002,
+   "band": "emberfall",
+   "ratio": 1.93
+  },
+  {
+   "item": 66001,
+   "band": "glassfall",
+   "ratio": 1.55
+  },
+  {
+   "item": 66002,
+   "band": "glassfall",
+   "ratio": 1.4
+  },
+  {
+   "item": 66001,
+   "band": "tidefall",
+   "ratio": 1.55
+  },
+  {
+   "item": 66002,
+   "band": "tidefall",
+   "ratio": 1.26
+  }
+ ],
+ "items": {
+  "66001": {
+   "id": 66001,
+   "aegis": "Last_Rite",
+   "name": "Last Rite",
+   "type": "Weapon",
+   "subType": "Katar",
+   "atk": 200,
+   "weaponLevel": 4,
+   "equipLevel": 90,
+   "weight": 1500,
+   "range": 1,
+   "script": "bonus2 bSkillAtk,\"ASC_BREAKER\",20;\nbonus2 bSkillDelay,\"ASC_BREAKER\",-750;\nbonus bStr,20;\nbonus bInt,20;\nbonus2 bSkillReap,\"ASC_BREAKER\",5000;\nbonus2 bSkillEcho,\"ASC_BREAKER\",50;\nbonus bBreakerWill,1;",
+   "locations": [
+    "Both_Hand"
+   ],
+   "jobs": [
+    "Assassin"
+   ]
+  },
+  "66002": {
+   "id": 66002,
+   "aegis": "Tenfold_Fury",
+   "name": "Tenfold Fury",
+   "type": "Weapon",
+   "subType": "Knuckle",
+   "atk": 160,
+   "weaponLevel": 4,
+   "equipLevel": 90,
+   "weight": 500,
+   "range": 1,
+   "script": "bonus2 bSkillAtk,\"MO_FINGEROFFENSIVE\",125;\nbonus bStr,20;\nbonus bDex,20;\nbonus bUnboundSpirit,1;\nbonus bHundredBeads,1;\nbonus bFistOfFury,1;",
+   "locations": [
+    "Right_Hand"
+   ],
+   "jobs": [
+    "Monk"
+   ]
+  }
+ }
+}

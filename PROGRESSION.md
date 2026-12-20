@@ -166,9 +166,9 @@ contradicts it, and then the decision rules pick the change.
   classes. Every one changes how its skill plays (goal 3).
 - **The sure path for skill uniques:** each can also be bought with Marks at its band camp and on the portal, priced at
   about 40 hours of band play.
-- **Mythics are rebuilt for Renewal after wave 1:** each targets 1.5 times the best unique build for its skill in the
-  same band. Third and fourth classes may wear them, and new mythics target their skills. Phase 0 ports the two
-  signatures that are switched off under Renewal.
+- **Mythics are rebuilt for Renewal after wave 1:** each targets 1.5 times the best unique build its class can wear
+  otherwise with its usual skill, averaged over the third-class bands. Third and fourth classes may wear them, and new
+  mythics target their skills. Phase 0 ports the two signatures that are switched off under Renewal.
 
 ### Gear growth
 
@@ -464,7 +464,7 @@ Playtest: the owner spends an evening in Memory Instances. Is there a reason to 
 Builds: mythics rebuilt for Renewal, wave 2 for the expanded classes, wave 3 for the fourth classes, and new bands'
 uniques and stones as each band opens.
 
-- [ ] Each mythic lands at about 1.5 times the best unique build for its skill in the calculator
+- [x] Each mythic lands at about 1.5 times its class's best unique build in the calculator
 - [ ] Every class has skill uniques in every band it can enter
 
 Playtest: one per wave, on the newest class covered.

@@ -80,10 +80,8 @@ S_Measure:
 	for (.@n = 0; .@n < getarg(5); .@n++) {
 		percentheal 100, 100;
 		callsub S_Souls;
-		if (getarg(9)) {
-			delspiritball countspiritball();
-			addspiritball getarg(9), 60000;
-		}
+		if (getarg(9))
+			atcommand "@spiritball " + getarg(9);	// addspiritball stops at 10
 		getunitdata .@gid, .@before;
 		if (getarg(12) != "") {
 			unitskilluseid getcharid(3), atoi(.@pre$[0]), atoi(.@pre$[1]), atoi(.@pre$[3]) ? getcharid(3) : .@gid;

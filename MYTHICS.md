@@ -3,29 +3,34 @@
 A mythic is a class's chase item: one weapon built around one iconic skill, strong enough to change how that build plays
 and to carry it into content made to be hard. Mythics are rarer and stronger than any unique, and each new one is
 measured against the ones before it, starting with Last Rite. The standards below keep them comparable; change them here
-first when a mythic shows they're wrong. PROGRESSION.md's phase 7 rebuilds the mythics, and its rules win where the two
-differ.
+first when a mythic shows they're wrong. PROGRESSION.md's phase 7 rebuilt them for Renewal, and its rules win where the
+two differ.
 
 ## Standards
 
 - **One skill, one class.** Each mythic is built around one iconic skill of a transcendent class and goes on that
-  class's own weapon (a katar for Soul Destroyer). Only that class can use it, but it can be traded, so a drop is
-  never wasted on the wrong character. A class can have several mythics, each pushing a different skill, and each is
-  designed on its own.
+  class's own weapon (a katar for Soul Destroyer). Only that class and the reborn third and fourth classes it becomes can
+  use it, since they still have its skills, but it can be traded, so a drop is never wasted on the wrong character. A
+  class can have several mythics, each pushing a different skill, and each is designed on its own.
 - **Fixed lines.** A mythic has no random rolls: every copy is the same, so players know what they're chasing. Like a
   unique, it takes more card slots from the Socket Shard; its socketed copies come with its drop sources.
-- **Power.** It raises the build's sustained output with the skill by about 10 to 20 times over the same character
-  without it: damage a second for an attack skill, healing or protection a second for a support skill. Measure it on a
-  level 99 transcendent character with ordinary stats for the build, the skill at its highest level, no buffs.
+- **Power.** With its skill, it deals about 1.5 times the damage a second of the best unique build its class can wear
+  otherwise, with the skill that the class's invested benchmark uses. Comparing it with the uniques for its own skill
+  alone would leave a mythic for a weak skill behind the class's ordinary gear. portal/src/calc/mythicReport.ts measures
+  it at +10 on a reborn invested character in each third-class band, with the best uniques in the other slots, and
+  portal/test/calc.test.ts holds the average between 1.4 and 1.6 and every band between 1.25 and 2. The band's caps
+  apply, so skill damage past the cap (340% in Emberfall) adds nothing, and effects that need a kill count on neither
+  side. Measure it again after changing a mythic, the uniques, the caps or the calculator, and when a band opens, since
+  mythics aren't re-forged.
 - **What it's made of:**
-  - the skill's own effect at least doubled (damage +100%, or healing +100%);
   - the skill's limit cut by about three-quarters: after-cast delay, cast time, cooldown or SP, whichever holds the
     build back;
   - +20 to each of the two stats the skill grows from;
   - up to three signatures that change how the skill plays, crafted for that class and skill rather than filled in
     from a template: start from what really holds the skill back and from what the class already does (its
     resource, its buffs, its combos). Reusing another mythic's bonus is fine when it truly fits, but no two mythics
-    should play alike. Signatures can need engine changes.
+    should play alike. Signatures can need engine changes;
+  - more damage or healing from the skill, set last, to bring the whole to the power above.
 - **Outside the caps.** Unique tiers and power-score caps don't apply. Content past Act 4 may assume a player with a
   mythic, and the hardest custom content can be built around them.
 - **Rarity.** Mythics drop only from the hardest content and are far rarer than a Tier 4 unique (which drops about
@@ -33,8 +38,7 @@ differ.
   kill more likely to drop one. They aren't sold anywhere. Mythics launch in groups: until several are ready, they
   have no drop source.
 - **Refining** grows a mythic's damage bonus and stats by 10% a level up to +10 and 5% past it, like a unique's, but
-  never its
-  signatures (src/map/script.cpp, script_refine_scaled).
+  never its signatures (src/map/script.cpp, script_refine_scaled).
 - **Look.** A mythic's description starts with "Mythic" in its own color (crimson, ^C0143C). Once mythics drop,
   finding one is announced to the whole server in that color.
 - **Where they live.** IDs 66000-66999 in db/import/item_db.yml and client-patch/SystemEN/itemInfo_C.lua, written by
@@ -45,9 +49,10 @@ differ.
 
 ## Last Rite (Assassin Cross, Soul Destroyer)
 
-A katar (ID 66001) with Attack 200, weapon level 4, level 90, for Assassin Cross only. No drop source yet.
+A katar (ID 66001) with Attack 200, weapon level 4, level 90, for Assassin Cross, reborn Guillotine
+Cross and Shadow Cross. No drop source yet.
 
-- Soul Destroyer damage +100%.
+- Soul Destroyer damage +20%.
 - Soul Destroyer after-cast delay -0.75 seconds, 75% of its 1 second (bSkillDelay).
 - STR +20, INT +20.
 - **Reaping** (bSkillReap): a Soul Destroyer kill makes the next Soul Destroyer within 5 seconds cast instantly, with no
@@ -57,31 +62,28 @@ A katar (ID 66001) with Attack 200, weapon level 4, level 90, for Assassin Cross
 - **Unbroken Will** (bBreakerWill): Soul Destroyer always rolls the weapon's highest Attack, and STR and INT raise its
   damage five times as much.
 
-By the portal's damage calculator, an ordinary Assassin Cross (level 99, STR 90, INT and DEX 60, a +7 katar) deals about
-8 times the damage a second with an unrefined Last Rite, and Soul Echo's 50% makes that about 12. With Last Rite at +7
-too, it's about 14 times, or 20 with Soul Echo. Reaping adds more while it kills.
+Against the best unique Guillotine Cross build it deals 1.45 times the damage a second in Emberfall, 1.55 in Glassfall and
+1.55 in Tidefall, Soul Echo included and Enchant Deadly Poison up on both. Reaping adds more while it kills.
 
 ## Tenfold Fury (Champion, Throw Spirit Sphere)
 
-A knuckle (ID 66002) with Attack 160, weapon level 4, level 90, for Champion only. No drop source yet.
+A knuckle (ID 66002) with Attack 160, weapon level 4, level 90, for Champion, reborn Sura and Inquisitor.
+No drop source yet.
 
 Throw Spirit Sphere (Finger Offensive) is held back by its 1-second cast, half of which no DEX shortens, and by costing
 one sphere a throw however many the Champion holds. Its signatures answer those and tie the skill to Fury, the
 Champion's own buff, rather than borrowing Last Rite's kill chain and echo.
 
-- Throw Spirit Sphere damage +100%.
+- Throw Spirit Sphere damage +125%.
 - STR +20, DEX +20.
 - **Unbound Spirit** (bUnboundSpirit): Throw Spirit Sphere has no cast time. This is its limiter cut: only its 1-second
   cooldown is left.
-- **Hundred Beads** (bHundredBeads): you can hold 10 spirit spheres, Zen summons all 10, and Throw Spirit Sphere throws
-  every sphere you hold, one hit each for half of a usual throw's damage (src/map/skills/acolyte/zen.cpp and
-  throwspiritsphere.cpp).
+- **Hundred Beads** (bHundredBeads): Zen summons 5 more spirit spheres, and Throw Spirit Sphere throws up to 10 at once, one
+  hit each for half of a usual throw's damage. Zen brings a Sura under Raising Dragon to 15, but a throw stays at 10, so
+  every class gets the same weapon (src/map/skill.cpp, src/map/skills/acolyte/zen.cpp and throwspiritsphere.cpp).
 - **Fist of Fury** (bFistOfFury): while Fury is active, every Throw Spirit Sphere hit is a critical hit: it never
   misses, rolls the weapon's highest Attack and deals 40% more damage, and the target's LUK can't lower the chance.
 
-Measured like Last Rite, with Tenfold Fury unrefined: a throw of 10 spheres deals 16 to 17 times an ordinary Champion's.
-The ordinary Champion throws every 1.7 seconds and casts Zen once in five throws. Tenfold Fury casts Zen before each
-throw, starting it during the throw's cooldown, so it throws every 1.5 seconds, about 20 times the damage a second in
-all. At +7 a throw deals about 27 times as much, over 30 times the damage a second, which is past the standard above;
-phase 7 of PROGRESSION.md sets the mythics' power again. Fury's critical hits add 40% on top. Spheres and SP stay the
-Champion's to manage.
+Against the best unique Sura build, which uses Dragon Combo, it deals 1.93 times the damage a second in Emberfall, 1.40 in
+Glassfall and 1.26 in Tidefall, with Fury up. A throw of 10 spheres comes every 1.5 seconds: its half-second delay, then
+Zen's 1-second cast, which no DEX shortens. Spheres and SP stay the Champion's to manage.

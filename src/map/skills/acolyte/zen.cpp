@@ -14,7 +14,7 @@ void SkillZen::castendNoDamageId(block_list* src, block_list* target, uint16 ski
 	map_session_data* sd = BL_CAST(BL_PC, src);
 
 	if(sd) {
-		int32 limit = sd->bonus.hundred_beads > 0 ? 10 : 5; // bHundredBeads: room for 10 spheres
+		int32 limit = sd->bonus.hundred_beads > 0 ? 10 : 5; // bHundredBeads: 5 more spheres
 		if( sd->sc.getSCE(SC_RAISINGDRAGON) )
 			limit += sd->sc.getSCE(SC_RAISINGDRAGON)->val1;
 		clif_skill_nodamage(src,*target,getSkillId(),skill_lv);

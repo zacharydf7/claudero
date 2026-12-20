@@ -9,7 +9,7 @@ import { LAYERS, layerValues, type LayerTarget } from "./layers.ts";
 import { SKILLS } from "./skills.ts";
 import { type BonusCall } from "./script.ts";
 import {
-  ACCOUNT_CAP, type Build, computeStatus, type Equipped, ownMastery, RANGED_WEAPONS, type Slot,
+  ACCOUNT_CAP, type Build, computeStatus, type Equipped, ownMastery, RANGED_WEAPONS, refineScales, type Slot,
   type Stat, STATS, type Status, trainedClass,
 } from "./status.ts";
 import { readFileSync } from "node:fs";
@@ -200,8 +200,11 @@ export function castCycle(game: Game, status: Status, skill: SkillModel | undefi
   const cooldown = Math.max(0, atLevel(data.cooldown, level, 0) + b.get("bSkillCooldown", skill.name));
   // Tenfold Fury's Unbound Spirit (bUnboundSpirit) takes Throw Spirit Sphere's whole cast time away.
   const cast = skill.name === "MO_FINGEROFFENSIVE" && b.get("bUnboundSpirit") ? 0 : variable + fixed;
+  // Hundred Beads (bHundredBeads) throws 10 spheres, so Zen refills them once the throw's delay ends.
+  const refill = skill.name === "MO_FINGEROFFENSIVE" && b.get("bHundredBeads") ? Math.max(delay, status.attackDelay / 2) +
+    atLevel(game.skill("CH_SOULCOLLECT").fixedCast, 1, 0) * Math.max(0, 1 + b.get("bFixedCastrate") / 100) : 0;
   const lasts = skill.lasting || skill.burn ? atLevel(data.lasts, level, 0) : 0;
-  return leadCycle + Math.max(cast + Math.max(delay, cooldown, status.attackDelay / 2), lasts, 100);
+  return leadCycle + Math.max(cast + Math.max(delay, cooldown, refill, status.attackDelay / 2), lasts, 100);
 }
 
 export type Power = {
@@ -442,7 +445,7 @@ function bandCards(game: Game, band: Band): ItemData[] {
 type Objective = (build: Build) => number;
 
 /** Adds the candidate that raises the objective most, or nothing when none helps. */
-function bestAddition<T>(build: Build, candidates: T[], apply: (build: Build, candidate: T) => Build,
+export function bestAddition<T>(build: Build, candidates: T[], apply: (build: Build, candidate: T) => Build,
   objective: Objective): Build {
   let best = build;
   let top = objective(build);
@@ -457,7 +460,7 @@ function bestAddition<T>(build: Build, candidates: T[], apply: (build: Build, ca
   return best;
 }
 
-function withPiece(build: Build, slot: Slot, change: (piece: Equipped) => Equipped): Build {
+export function withPiece(build: Build, slot: Slot, change: (piece: Equipped) => Equipped): Build {
   return { ...build, equipment: build.equipment.map((piece) => piece.slot === slot ? change(piece) : piece) };
 }
 
@@ -550,13 +553,14 @@ export function outfit(game: Game, build: Build, kit: Kit, band: Band, mix: Mix)
  * Weapons and accessories take damage affixes; armor takes one for damage, then the rest for EHP. Cards go for damage,
  * or for EHP where none adds damage.
  */
-function outfitFor(game: Game, build: Build, kit: Kit, band: Band, mix: Mix, main: string | undefined): Build {
+export function outfitFor(game: Game, build: Build, kit: Kit, band: Band, mix: Mix, main: string | undefined): Build {
   const only = main ?? ATTACKS;
   const damage: Objective = (b) => power(game, b, mix, 0, only).dps;
   const defense: Objective = (b) => genericEhp(game, b, mix);
   let out = build;
   for (const piece of build.equipment) {
-    if (piece.slot === "EQI_AMMO") continue;
+    // Mythics have no rolled affixes.
+    if (piece.slot === "EQI_AMMO" || refineScales(piece.item)) continue;
     const pool = poolOf(piece.slot, kit.weapon);
     // Re-forged gear is tier 5. Nothing drops above tier 4.
     const tier = piece.step ? 5 : Math.min(4, rollTier(build.baseLevel));

@@ -435,8 +435,8 @@ const MODELS: Record<string, Entry> = {
   // Assumes full SP and 5 spirit spheres (more than 5 doubles it).
   MO_EXTREMITYFIST: { ratio: (r, c) => Math.min(500000, r + 700 + 10 * c.status.maxSp),
     constant: (c) => 250 + 150 * c.level },
-  // Tenfold Fury's Hundred Beads (bHundredBeads) throws every sphere, assumed to be 10, each at half the ratio. The
-  // Zen cast that refills them, about half a second more a throw, isn't counted.
+  // Tenfold Fury's Hundred Beads (bHundredBeads) throws up to 10 spheres, assumed to be 10, each at half the ratio.
+  // castCycle counts the Zen cast that refills them.
   MO_FINGEROFFENSIVE: {
     ratio: (r, c) => Math.trunc((r + 500 + 200 * c.level) / (c.status.bonuses.get("bHundredBeads") ? 2 : 1)),
     hits: (c) => c.status.bonuses.get("bHundredBeads") ? 10 : -5 },

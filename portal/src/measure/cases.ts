@@ -23,7 +23,7 @@ export type BenchCase = {
   wait: number;
   /** Milliseconds more before the next action, for a case whose wait is too short for the skill's cooldown. */
   rest?: number;
-  /** Spirit spheres the character holds for each action, for a case without `buffed`, which counts its own. */
+  /** Spirit spheres the character holds for each action, instead of the ones `buffed` counts. */
   spheres?: number;
   /** Whether the character casts every self-buff it has learned (buffs.ts) before the first action. */
   buffed?: boolean;
@@ -253,6 +253,23 @@ export const CASES: BenchCase[] = [
     spheres: 10, actions: 25, wait: 3000 },
   { name: "champion-tenfoldfury", build: champion, monster: DUMMY_50, skill: "MO_FINGEROFFENSIVE", level: 5,
     bonus: "bonus bUnboundSpirit,1; bonus bHundredBeads,1;", spheres: 10, actions: 25, wait: 800, rest: 1500 },
+  // At a 100% chance, so luck doesn't move the average.
+  { name: "assassincross-soulecho", build: assassinCross, monster: DUMMY_50, skill: "ASC_BREAKER", level: 10,
+    bonus: "bonus2 bSkillEcho,\"ASC_BREAKER\",100;", actions: 25, wait: 2500 },
+  { name: "champion-fistoffury", build: { ...champion, skills: { ...champion.skills, MO_EXPLOSIONSPIRITS: 5 } },
+    monster: DUMMY_50, skill: "MO_FINGEROFFENSIVE", level: 5, bonus: "bonus bFistOfFury,1;", spheres: 10, actions: 25,
+    wait: 3000, buffed: true },
+  // The whole mythics at +10, with the buff each is used under and Soul Echo raised to 100%. The Sura holds the 15
+  // spheres that Raising Dragon allows, of which Tenfold Fury throws 10.
+  { name: "assassincross-lastrite", build: { ...assassinCross, skills: { ...assassinCross.skills, ASC_EDP: 5 },
+    equipment: [{ slot: "EQI_HAND_R", item: 66001, refine: 10 }] }, monster: DUMMY_50, skill: "ASC_BREAKER", level: 10,
+    bonus: "bonus2 bSkillEcho,\"ASC_BREAKER\",50;", actions: 25, wait: 1500, buffed: true },
+  { name: "champion-mythic", build: { ...champion, skills: { ...champion.skills, MO_EXPLOSIONSPIRITS: 5 },
+    equipment: [{ slot: "EQI_HAND_R", item: 66002, refine: 10 }] }, monster: DUMMY_50, skill: "MO_FINGEROFFENSIVE",
+    level: 5, spheres: 10, actions: 25, wait: 800, rest: 1500, buffed: true },
+  { name: "sura-mythic", build: { ...sura, job: 4077, skills: { ...sura.skills, MO_FINGEROFFENSIVE: 5,
+    MO_EXPLOSIONSPIRITS: 5 }, equipment: [{ slot: "EQI_HAND_R", item: 66002, refine: 10 }] }, monster: DUMMY_50,
+    skill: "MO_FINGEROFFENSIVE", level: 5, spheres: 15, actions: 25, wait: 800, rest: 1500, buffed: true },
   // The skills some benchmarks rest on.
   { name: "rogue-backstab", build: rogue, monster: DUMMY_50, skill: "RG_BACKSTAP", level: 10, actions: 25, wait: 2000 },
   { name: "crusader-holycross", build: crusader, monster: DUMMY_50, skill: "CR_HOLYCROSS", level: 10, actions: 25,

@@ -10065,8 +10065,8 @@ struct s_skill_condition skill_get_requirement(map_session_data* sd, uint16 skil
 			req.spiritball = sd->spiritball?sd->spiritball:1;
 			break;
 		case MO_FINGEROFFENSIVE:
-			if (sd->bonus.hundred_beads > 0 && sd->spiritball > 0) // bHundredBeads: it throws every sphere held
-				req.spiritball = sd->spiritball;
+			if (sd->bonus.hundred_beads > 0 && sd->spiritball > 0) // bHundredBeads: it throws up to 10 spheres
+				req.spiritball = min(sd->spiritball, 10);
 			break;
 		case SR_FALLENEMPIRE:
 			if (sc && (sc->getSCE(SC_FIRST_FAITH_POWER) || sc->getSCE(SC_SECOND_JUDGE) || sc->getSCE(SC_THIRD_EXOR_FLAME)))

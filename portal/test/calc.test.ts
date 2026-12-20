@@ -7,6 +7,7 @@ import {
   castCycle, fieldMix, MAX_TOGETHER, median, middleSeconds, type Mix, monsterHit, power, type Power, RARE_DELAY_MS,
   readJson, secondsToDie, UNCAPPED, usableSkills, WINDOW, windowMisses,
 } from "../src/calc/benchmark.ts";
+import { type mythicPowers, MYTHICS } from "../src/calc/mythics.ts";
 import { selfBuffs, withSelfBuffs } from "../src/calc/buffs.ts";
 import { capsYaml } from "../src/calc/capsFile.ts";
 import { buildCheck, characterBand } from "../src/calc/check.ts";
@@ -701,6 +702,35 @@ test("expectedDamage_ShouldCountStatsFiveTimesAtTheHighestRoll_WhenGivenUnbroken
   assert.ok(Math.abs(critical / normal - 1.4) < 0.01);
 });
 
+test("expectedDamage_ShouldAddTheEchosShare_WhenGivenSoulEcho", () => {
+  const signature: BonusCall = { command: 2, name: "bSkillEcho", args: ["ASC_BREAKER", 50] };
+  const target = targetOf(game.monster(2408));
+  const [plain, echoing] = [[], [signature]].map((extra) =>
+    expectedDamage(game, computeStatus(game, novice(extra, true)), target, SKILLS.ASC_BREAKER, 10));
+  assert.ok(Math.abs(echoing / plain - 1.5) < 0.01);
+});
+
+test("critChance_ShouldBeCertainOnlyUnderFury_WhenGivenFistOfFury", () => {
+  const signature: BonusCall = { command: 1, name: "bFistOfFury", args: [1] };
+  const target = targetOf(game.monster(2408));
+  const [calm, furious] = [0, 5].map((level) =>
+    weaponDamage(game, computeStatus(game, { ...novice([signature], true), buffs: { SC_EXPLOSIONSPIRITS: level } }), target,
+      SKILLS.MO_FINGEROFFENSIVE, 5).critChance);
+  assert.deepEqual([calm, furious], [0, 1]);
+});
+
+test("mythicPowers_ShouldAverageOneAndAHalfTimesTheBestUniqueBuild_WhenSavedForTheCurrentMythics", () => {
+  const { powers, items }: { powers: ReturnType<typeof mythicPowers>; items: Record<string, unknown> } =
+    readJson("./mythics.json");
+  for (const { item } of MYTHICS) {
+    assert.deepEqual(items[item], game.item(item), `${item} changed: run src/calc/mythicReport.ts`);
+    const ratios = powers.filter((row) => row.item === item).map((row) => row.ratio);
+    const average = ratios.reduce((sum, ratio) => sum + ratio, 0) / ratios.length;
+    assert.ok(average >= 1.4 && average <= 1.6, `${item}: ${average} on average`);
+    assert.ok(Math.min(...ratios) >= 1.25 && Math.max(...ratios) <= 2, `${item}: ${ratios}`);
+  }
+});
+
 test("expectedDamage_ShouldThrowTenSpheresAtHalfDamage_WhenGivenHundredBeads", () => {
   const signature: BonusCall = { command: 1, name: "bHundredBeads", args: [1] };
   const target = targetOf(game.monster(2408));
@@ -708,6 +738,13 @@ test("expectedDamage_ShouldThrowTenSpheresAtHalfDamage_WhenGivenHundredBeads", (
     expectedDamage(game, computeStatus(game, { ...novice(extra, true), spheres: 10 }), target,
       SKILLS.MO_FINGEROFFENSIVE, 5));
   assert.ok(Math.abs(beads / plain - 5) < 0.05);
+});
+
+test("castCycle_ShouldAddZensCast_WhenGivenHundredBeads", () => {
+  const cycle = (...names: string[]) => castCycle(game, computeStatus(game, novice([
+    { command: 1, name: "bAspdRate", args: [100] }, ...names.map((name) => ({ command: 1 as const, name, args: [1] }))])),
+    SKILLS.MO_FINGEROFFENSIVE, 5);
+  assert.deepEqual([cycle("bUnboundSpirit"), cycle("bUnboundSpirit", "bHundredBeads")], [1000, 1500]);
 });
 
 /** The buffs' skill names, for a job at level 70 with the skills at 5 and the weapon in hand. */

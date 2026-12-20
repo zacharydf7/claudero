@@ -646,8 +646,8 @@ regular card of that set, and salvages spares into Shard Dust.
 
 ### Mythics
 
-They stay as MYTHICS.md defines them until PROGRESSION.md's phase 7 rebuilds them: rare, build-changing, outside the
-caps, with pinnacle sources and affinities. The brief's "mythic versions of uniques" would blur that line and are
+MYTHICS.md defines them, rebuilt for Renewal in PROGRESSION.md's phase 7: rare, build-changing, about 1.5 times the best
+unique build, with pinnacle sources and affinities. The brief's "mythic versions of uniques" would blur that line and are
 dropped.
 
 ### Runes (later)

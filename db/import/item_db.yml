@@ -27004,6 +27004,8 @@ Body:
       Assassin: true
     Classes:
       Upper: true
+      Third_Upper: true
+      Fourth: true
     Locations:
       Both_Hand: true
     WeaponLevel: 4
@@ -27012,7 +27014,7 @@ Body:
     Trade:
       NoSell: true
     Script: |
-      bonus2 bSkillAtk,"ASC_BREAKER",100;
+      bonus2 bSkillAtk,"ASC_BREAKER",20;
       bonus2 bSkillDelay,"ASC_BREAKER",-750;
       bonus bStr,20;
       bonus bInt,20;
@@ -27031,6 +27033,8 @@ Body:
       Monk: true
     Classes:
       Upper: true
+      Third_Upper: true
+      Fourth: true
     Locations:
       Right_Hand: true
     WeaponLevel: 4
@@ -27039,7 +27043,7 @@ Body:
     Trade:
       NoSell: true
     Script: |
-      bonus2 bSkillAtk,"MO_FINGEROFFENSIVE",100;
+      bonus2 bSkillAtk,"MO_FINGEROFFENSIVE",125;
       bonus bStr,20;
       bonus bDex,20;
       bonus bUnboundSpirit,1;

@@ -122,8 +122,8 @@ function mastery(status: Status, target: Target): number {
   damage += 2 * skill("BS_WEAPONRESEARCH");
   const breakthrough = skill("NV_BREAKTHROUGH");
   damage += 15 * breakthrough + (breakthrough > 4 ? 25 : 0);
-  // Zen fills all 10 spheres before each Hundred Beads throw.
-  damage += 3 * (status.bonuses.get("bHundredBeads") ? 10 : status.build.spheres ?? 0);
+  // Zen fills at least 10 spheres before each Hundred Beads throw.
+  damage += 3 * Math.max(status.bonuses.get("bHundredBeads") ? 10 : 0, status.build.spheres ?? 0);
   switch (status.weapon.type) {
     case "1hSword":
       damage += 3 * skill("AM_AXEMASTERY");
@@ -228,12 +228,17 @@ function hitChance(status: Status, target: Target, critical: boolean, ignoreFlee
 const HALF_CRIT = new Set(["ASC_BREAKER", "GC_CROSSIMPACT", "SHC_SAVAGE_IMPACT", "SHC_ETERNAL_SLASH", "SHC_CROSS_SLASH",
   "SHC_IMPACT_CRATER"]);
 
+/** Whether Tenfold Fury's Fist of Fury (bFistOfFury) makes the skill critical: Throw Spirit Sphere, under Fury. */
+const furious = (status: Status, skill?: string) => skill === "MO_FINGEROFFENSIVE" &&
+  status.bonuses.get("bFistOfFury") > 0 && (status.build.buffs?.SC_EXPLOSIONSPIRITS ?? 0) > 0;
+
 /**
  * The chance an attack crits (is_attack_critical): CRI less twice the target's LUK, in tenths of a percent, with the
  * changes some skills make. bCriticalLong counts on plain ranged attacks only.
  */
 export function critChance(status: Status, target: Target, skill?: string, level = 1): number {
   if (skill === "LG_PINPOINTATTACK") return 1;
+  if (furious(status, skill)) return 1;
   let cri = status.cri + status.bonuses.with("bCriticalAddRace", raceKey(target.race), ALL.race) * 10 +
     (!skill && status.ranged ? status.bonuses.get("bCriticalLong") * 10 : 0) - target.luk * 2;
   if (skill && HALF_CRIT.has(skill)) cri = Math.trunc(cri / 2);
@@ -313,7 +318,7 @@ export function weaponDamage(game: Game, status: Status, target: Target, skill?:
   const pierces = PIERCING.has(skill?.name ?? "");
   const ignoreDef = flags.has("IgnoreDefense") ||
     skill?.name === "RK_WINDCUTTER" && status.weapon.type === "2hSword";
-  const canCrit = !skill || flags.has("Critical");
+  const canCrit = !skill || flags.has("Critical") || furious(status, skill.name);
   const crit = canCrit ? (forceCritical ?? false) : false;
   const ranged = skill ? rangedSkill(status, skill.name, Math.abs(atLevel(data?.range, level, 1))) : status.ranged;
   // Ammo and the bonuses it gives only count for a skill that uses it up, whatever weapon is worn.
@@ -495,7 +500,9 @@ export function expectedDamage(game: Game, status: Status, target: Target, skill
     ? expectedDamage(game, status, target, { name: skill.name, area: skill.area, ...skill.second }, level) : 0;
   const context = { level, status, target, sc: status.build.buffs ?? {} };
   const strikes = skill.lasting || skill.burn ? ticks(game.skill(skill.name), level) : 1;
-  return (once + second) * (skill.lasting ? strikes : 1) +
+  // Last Rite's Soul Echo (bSkillEcho): the chance that the skill strikes again.
+  const echo = 1 + status.bonuses.get("bSkillEcho", skill.name) / 100;
+  return (once * echo + second) * (skill.lasting ? strikes : 1) +
     attr(game, skill.burn?.(context) ?? 0, "Neutral", target) * strikes;
 }
 
