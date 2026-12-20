@@ -234,6 +234,14 @@ Body:
         Price: 525
       - Item: Tricksters_Recurve
         Price: 525
+      - Item: Hundred_Petal_Tanto
+        Price: 525
+      - Item: Sundance_Repeater
+        Price: 525
+      - Item: Daybreak_Codex
+        Price: 525
+      - Item: Ferrymans_Lantern
+        Price: 525
   # Armor (uniques)
   - Tab: Hot
     Items:
@@ -409,6 +417,14 @@ Body:
         Price: 525
       - Item: Menaces_Grin
         Price: 525
+      - Item: Smokepowder_Mantle
+        Price: 525
+      - Item: Last_Stand_Duster
+        Price: 525
+      - Item: Moonrise_Sandals
+        Price: 525
+      - Item: Cowl_of_Restless_Souls
+        Price: 525
       - Item: Ascendants_Laurel
         Price: 525
   # Accessories (uniques)
@@ -507,6 +523,14 @@ Body:
       - Item: Powderkeg_Satchel
         Price: 525
       - Item: Molten_Hares_Foot
+        Price: 525
+      - Item: Thread_of_Parting
+        Price: 525
+      - Item: Fanfire_Bandolier
+        Price: 525
+      - Item: Thousand_Star_Sash
+        Price: 525
+      - Item: Mourners_Rosary
         Price: 525
   # Set items
   - Tab: Rental

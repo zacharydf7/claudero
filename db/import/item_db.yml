@@ -25435,6 +25435,286 @@ Body:
       bonus2 bSkillCooldown,"SC_FEINTBOMB",-2000;
       autobonus3 "{}",1000,1,"SC_FEINTBOMB","{ callfunc \"F_UniqueEvent\",61503; }";
       bonus bAllStats,3; // Tier bonus
+  - Id: 61548
+    AegisName: Hundred_Petal_Tanto
+    Name: Hundred-Petal Tanto
+    Type: Weapon
+    SubType: Dagger
+    Buy: 52000
+    Weight: 700
+    Attack: 150
+    Range: 1
+    Slots: 1
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 5
+    Refineable: true
+    EquipLevelMin: 105
+    Jobs:
+      KagerouOboro: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDef,5;
+      bonus bStr,25; bonus bDex,20;
+      bonus bBaseAtk,120;
+      bonus2 bSkillAtk,"NJ_KUNAI",30;
+      autobonus3 "{}",1000,1,"NJ_KUNAI","{ callfunc \"F_UniqueEvent\",61548; }";
+      bonus bAtkRate,13; // Tier bonus
+  - Id: 61549
+    AegisName: Smokepowder_Mantle
+    Name: Smokepowder Mantle
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 28
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 105
+    Jobs:
+      KagerouOboro: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,20; bonus bDex,15;
+      bonus bMaxHP,1500; bonus bFlee,30;
+      bonus2 bSkillAtk,"KO_BAKURETSU",20;
+      autobonus3 "{}",1000,1,"KO_BAKURETSU","{ callfunc \"F_UniqueEvent\",61549; }";
+      bonus bMaxHPrate,6; // Tier bonus
+  - Id: 61550
+    AegisName: Thread_of_Parting
+    Name: Thread of Parting
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 105
+    Refineable: true
+    Jobs:
+      KagerouOboro: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,25; bonus bDex,20;
+      bonus bMaxHP,1500;
+      bonus2 bSkillAtk,"KO_SETSUDAN",20;
+      autobonus3 "{}",1000,1,"KO_SETSUDAN","{ callfunc \"F_UniqueEvent\",61550; }";
+      bonus bAllStats,3; // Tier bonus
+  - Id: 61551
+    AegisName: Sundance_Repeater
+    Name: Sundance Repeater
+    Type: Weapon
+    SubType: Revolver
+    Buy: 1
+    Weight: 100
+    Attack: 150
+    Range: 7
+    Slots: 2
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 5
+    Refineable: true
+    EquipLevelMin: 105
+    Jobs:
+      Rebellion: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,25; bonus bAgi,20;
+      bonus bBaseAtk,120;
+      bonus2 bSkillAtk,"RL_FIREDANCE",30;
+      autobonus3 "{}",1000,1,"RL_FIREDANCE","{ callfunc \"F_UniqueEvent\",61551; }";
+      bonus bAtkRate,13; // Tier bonus
+  - Id: 61552
+    AegisName: Last_Stand_Duster
+    Name: Last Stand Duster
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 28
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 105
+    Jobs:
+      Rebellion: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,20; bonus bAgi,15;
+      bonus bMaxHP,1500; bonus bFlee,30;
+      bonus2 bSkillAtk,"GS_DESPERADO",20;
+      autobonus3 "{}",1000,1,"GS_DESPERADO","{ callfunc \"F_UniqueEvent\",61552; }";
+      bonus bMaxHPrate,6; // Tier bonus
+  - Id: 61553
+    AegisName: Fanfire_Bandolier
+    Name: Fanfire Bandolier
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 105
+    Refineable: true
+    Jobs:
+      Rebellion: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,25; bonus bAgi,20;
+      bonus bMaxHP,1500;
+      autobonus3 "{}",1000,1,"GS_RAPIDSHOWER","{ callfunc \"F_UniqueEvent\",61553; }";
+      bonus2 bSkillDelay,"GS_RAPIDSHOWER",-200*@charge61553;
+      if (getrefine() >= 15) bonus2 bSkillAtk,"GS_RAPIDSHOWER",3*@charge61553;
+      bonus bAllStats,2; // Tier bonus
+  - Id: 61554
+    AegisName: Daybreak_Codex
+    Name: Daybreak Codex
+    Type: Weapon
+    SubType: Book
+    Buy: 60000
+    Weight: 1000
+    Attack: 145
+    Range: 1
+    Slots: 2
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 5
+    Refineable: true
+    EquipLevelMin: 105
+    Jobs:
+      StarGladiator: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      bonus bLuk,25; bonus bStr,20;
+      bonus bBaseAtk,120;
+      bonus2 bSkillAtk,"SJ_PROMINENCEKICK",30;
+      autobonus3 "{}",1000,1,"SJ_PROMINENCEKICK","{ callfunc \"F_UniqueEvent\",61554; }";
+      bonus bAtkRate,23; // Tier bonus
+  - Id: 61555
+    AegisName: Moonrise_Sandals
+    Name: Moonrise Sandals
+    Type: Armor
+    Buy: 3500
+    Weight: 400
+    Defense: 27
+    Slots: 1
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 105
+    Jobs:
+      StarGladiator: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bLuk,20; bonus bStr,15;
+      bonus bMaxHP,2000; bonus bSpeedRate,10;
+      bonus2 bSkillAtk,"SJ_FULLMOONKICK",20;
+      autobonus3 "{}",1000,1,"SJ_FULLMOONKICK","{ callfunc \"F_UniqueEvent\",61555; }";
+      bonus bMaxHPrate,25; // Tier bonus
+  - Id: 61556
+    AegisName: Thousand_Star_Sash
+    Name: Thousand-Star Sash
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 105
+    Refineable: true
+    Jobs:
+      StarGladiator: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bLuk,25; bonus bStr,20;
+      bonus bMaxHP,1500;
+      bonus2 bSkillAtk,"SJ_FLASHKICK",20;
+      autobonus3 "{}",1000,1,"SJ_FLASHKICK","{ callfunc \"F_UniqueEvent\",61556; }";
+      bonus bAllStats,5; // Tier bonus
+  - Id: 61557
+    AegisName: Ferrymans_Lantern
+    Name: Ferryman's Lantern
+    Type: Weapon
+    SubType: Staff
+    Buy: 45000
+    Weight: 400
+    Attack: 70
+    MagicAttack: 195
+    Range: 1
+    Slots: 1
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 5
+    Refineable: true
+    EquipLevelMin: 105
+    Jobs:
+      SoulLinker: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,3;
+      bonus bInt,25; bonus bDex,20;
+      bonus bMatk,120;
+      bonus2 bSkillAtk,"SP_SPA",30;
+      autobonus3 "{}",1000,1,"SP_SPA","{ callfunc \"F_UniqueEvent\",61557; }";
+      bonus bMatkRate,13; // Tier bonus
+  - Id: 61558
+    AegisName: Cowl_of_Restless_Souls
+    Name: Cowl of Restless Souls
+    Type: Armor
+    Buy: 20
+    Weight: 400
+    Defense: 14
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 45
+    EquipLevelMin: 105
+    Jobs:
+      SoulLinker: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      bonus bInt,20; bonus bDex,15;
+      bonus bMaxHP,1500; bonus bMaxSP,250;
+      bonus2 bSkillAtk,"SL_SMA",20;
+      autobonus3 "{}",1000,1,"SP_SPA","{ callfunc \"F_UniqueEvent\",61558; }";
+      bonus bMaxHPrate,13; // Tier bonus
+  - Id: 61559
+    AegisName: Mourners_Rosary
+    Name: Mourner's Rosary
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 105
+    Refineable: true
+    Jobs:
+      SoulLinker: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,25; bonus bDex,20;
+      bonus bMaxHP,1500;
+      bonus2 bSkillAtk,"SP_CURSEEXPLOSION",20;
+      autobonus3 "{}",1000,1,"SP_CURSEEXPLOSION","{ callfunc \"F_UniqueEvent\",61559; }";
+      bonus bAllStats,3; // Tier bonus
   - Id: 61517
     AegisName: Night_Nurses_Lamp
     Name: Night Nurse's Lamp
@@ -65126,6 +65406,635 @@ Body:
       bonus bMaxHP,1500;
       bonus2 bSkillCooldown,"SC_FEINTBOMB",-2000;
       autobonus3 "{}",1000,1,"SC_FEINTBOMB","{ callfunc \"F_UniqueEvent\",61503; }";
+      bonus bAllStats,3; // Tier bonus
+  - Id: 685482
+    AegisName: Hundred_Petal_Tanto_S2
+    Original: Hundred_Petal_Tanto
+    Name: Hundred-Petal Tanto
+    Type: Weapon
+    SubType: Dagger
+    Buy: 52000
+    Weight: 700
+    Attack: 150
+    Range: 1
+    Slots: 2
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 5
+    Refineable: true
+    EquipLevelMin: 105
+    Jobs:
+      KagerouOboro: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDef,5;
+      bonus bStr,25; bonus bDex,20;
+      bonus bBaseAtk,120;
+      bonus2 bSkillAtk,"NJ_KUNAI",30;
+      autobonus3 "{}",1000,1,"NJ_KUNAI","{ callfunc \"F_UniqueEvent\",61548; }";
+      bonus bAtkRate,13; // Tier bonus
+  - Id: 685483
+    AegisName: Hundred_Petal_Tanto_S3
+    Original: Hundred_Petal_Tanto
+    Name: Hundred-Petal Tanto
+    Type: Weapon
+    SubType: Dagger
+    Buy: 52000
+    Weight: 700
+    Attack: 150
+    Range: 1
+    Slots: 3
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 5
+    Refineable: true
+    EquipLevelMin: 105
+    Jobs:
+      KagerouOboro: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDef,5;
+      bonus bStr,25; bonus bDex,20;
+      bonus bBaseAtk,120;
+      bonus2 bSkillAtk,"NJ_KUNAI",30;
+      autobonus3 "{}",1000,1,"NJ_KUNAI","{ callfunc \"F_UniqueEvent\",61548; }";
+      bonus bAtkRate,13; // Tier bonus
+  - Id: 685484
+    AegisName: Hundred_Petal_Tanto_S4
+    Original: Hundred_Petal_Tanto
+    Name: Hundred-Petal Tanto
+    Type: Weapon
+    SubType: Dagger
+    Buy: 52000
+    Weight: 700
+    Attack: 150
+    Range: 1
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 5
+    Refineable: true
+    EquipLevelMin: 105
+    Jobs:
+      KagerouOboro: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDef,5;
+      bonus bStr,25; bonus bDex,20;
+      bonus bBaseAtk,120;
+      bonus2 bSkillAtk,"NJ_KUNAI",30;
+      autobonus3 "{}",1000,1,"NJ_KUNAI","{ callfunc \"F_UniqueEvent\",61548; }";
+      bonus bAtkRate,13; // Tier bonus
+  - Id: 685491
+    AegisName: Smokepowder_Mantle_S1
+    Original: Smokepowder_Mantle
+    Name: Smokepowder Mantle
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 28
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 105
+    Jobs:
+      KagerouOboro: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,20; bonus bDex,15;
+      bonus bMaxHP,1500; bonus bFlee,30;
+      bonus2 bSkillAtk,"KO_BAKURETSU",20;
+      autobonus3 "{}",1000,1,"KO_BAKURETSU","{ callfunc \"F_UniqueEvent\",61549; }";
+      bonus bMaxHPrate,6; // Tier bonus
+  - Id: 685492
+    AegisName: Smokepowder_Mantle_S2
+    Original: Smokepowder_Mantle
+    Name: Smokepowder Mantle
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 28
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 105
+    Jobs:
+      KagerouOboro: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,20; bonus bDex,15;
+      bonus bMaxHP,1500; bonus bFlee,30;
+      bonus2 bSkillAtk,"KO_BAKURETSU",20;
+      autobonus3 "{}",1000,1,"KO_BAKURETSU","{ callfunc \"F_UniqueEvent\",61549; }";
+      bonus bMaxHPrate,6; // Tier bonus
+  - Id: 685501
+    AegisName: Thread_of_Parting_S1
+    Original: Thread_of_Parting
+    Name: Thread of Parting
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 105
+    Refineable: true
+    Jobs:
+      KagerouOboro: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,25; bonus bDex,20;
+      bonus bMaxHP,1500;
+      bonus2 bSkillAtk,"KO_SETSUDAN",20;
+      autobonus3 "{}",1000,1,"KO_SETSUDAN","{ callfunc \"F_UniqueEvent\",61550; }";
+      bonus bAllStats,3; // Tier bonus
+  - Id: 685502
+    AegisName: Thread_of_Parting_S2
+    Original: Thread_of_Parting
+    Name: Thread of Parting
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 105
+    Refineable: true
+    Jobs:
+      KagerouOboro: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,25; bonus bDex,20;
+      bonus bMaxHP,1500;
+      bonus2 bSkillAtk,"KO_SETSUDAN",20;
+      autobonus3 "{}",1000,1,"KO_SETSUDAN","{ callfunc \"F_UniqueEvent\",61550; }";
+      bonus bAllStats,3; // Tier bonus
+  - Id: 685513
+    AegisName: Sundance_Repeater_S3
+    Original: Sundance_Repeater
+    Name: Sundance Repeater
+    Type: Weapon
+    SubType: Revolver
+    Buy: 1
+    Weight: 100
+    Attack: 150
+    Range: 7
+    Slots: 3
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 5
+    Refineable: true
+    EquipLevelMin: 105
+    Jobs:
+      Rebellion: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,25; bonus bAgi,20;
+      bonus bBaseAtk,120;
+      bonus2 bSkillAtk,"RL_FIREDANCE",30;
+      autobonus3 "{}",1000,1,"RL_FIREDANCE","{ callfunc \"F_UniqueEvent\",61551; }";
+      bonus bAtkRate,13; // Tier bonus
+  - Id: 685514
+    AegisName: Sundance_Repeater_S4
+    Original: Sundance_Repeater
+    Name: Sundance Repeater
+    Type: Weapon
+    SubType: Revolver
+    Buy: 1
+    Weight: 100
+    Attack: 150
+    Range: 7
+    Slots: 4
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 5
+    Refineable: true
+    EquipLevelMin: 105
+    Jobs:
+      Rebellion: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,25; bonus bAgi,20;
+      bonus bBaseAtk,120;
+      bonus2 bSkillAtk,"RL_FIREDANCE",30;
+      autobonus3 "{}",1000,1,"RL_FIREDANCE","{ callfunc \"F_UniqueEvent\",61551; }";
+      bonus bAtkRate,13; // Tier bonus
+  - Id: 685521
+    AegisName: Last_Stand_Duster_S1
+    Original: Last_Stand_Duster
+    Name: Last Stand Duster
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 28
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 105
+    Jobs:
+      Rebellion: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,20; bonus bAgi,15;
+      bonus bMaxHP,1500; bonus bFlee,30;
+      bonus2 bSkillAtk,"GS_DESPERADO",20;
+      autobonus3 "{}",1000,1,"GS_DESPERADO","{ callfunc \"F_UniqueEvent\",61552; }";
+      bonus bMaxHPrate,6; // Tier bonus
+  - Id: 685522
+    AegisName: Last_Stand_Duster_S2
+    Original: Last_Stand_Duster
+    Name: Last Stand Duster
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 28
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 105
+    Jobs:
+      Rebellion: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,20; bonus bAgi,15;
+      bonus bMaxHP,1500; bonus bFlee,30;
+      bonus2 bSkillAtk,"GS_DESPERADO",20;
+      autobonus3 "{}",1000,1,"GS_DESPERADO","{ callfunc \"F_UniqueEvent\",61552; }";
+      bonus bMaxHPrate,6; // Tier bonus
+  - Id: 685531
+    AegisName: Fanfire_Bandolier_S1
+    Original: Fanfire_Bandolier
+    Name: Fanfire Bandolier
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 105
+    Refineable: true
+    Jobs:
+      Rebellion: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,25; bonus bAgi,20;
+      bonus bMaxHP,1500;
+      autobonus3 "{}",1000,1,"GS_RAPIDSHOWER","{ callfunc \"F_UniqueEvent\",61553; }";
+      bonus2 bSkillDelay,"GS_RAPIDSHOWER",-200*@charge61553;
+      if (getrefine() >= 15) bonus2 bSkillAtk,"GS_RAPIDSHOWER",3*@charge61553;
+      bonus bAllStats,2; // Tier bonus
+  - Id: 685532
+    AegisName: Fanfire_Bandolier_S2
+    Original: Fanfire_Bandolier
+    Name: Fanfire Bandolier
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 105
+    Refineable: true
+    Jobs:
+      Rebellion: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,25; bonus bAgi,20;
+      bonus bMaxHP,1500;
+      autobonus3 "{}",1000,1,"GS_RAPIDSHOWER","{ callfunc \"F_UniqueEvent\",61553; }";
+      bonus2 bSkillDelay,"GS_RAPIDSHOWER",-200*@charge61553;
+      if (getrefine() >= 15) bonus2 bSkillAtk,"GS_RAPIDSHOWER",3*@charge61553;
+      bonus bAllStats,2; // Tier bonus
+  - Id: 685543
+    AegisName: Daybreak_Codex_S3
+    Original: Daybreak_Codex
+    Name: Daybreak Codex
+    Type: Weapon
+    SubType: Book
+    Buy: 60000
+    Weight: 1000
+    Attack: 145
+    Range: 1
+    Slots: 3
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 5
+    Refineable: true
+    EquipLevelMin: 105
+    Jobs:
+      StarGladiator: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      bonus bLuk,25; bonus bStr,20;
+      bonus bBaseAtk,120;
+      bonus2 bSkillAtk,"SJ_PROMINENCEKICK",30;
+      autobonus3 "{}",1000,1,"SJ_PROMINENCEKICK","{ callfunc \"F_UniqueEvent\",61554; }";
+      bonus bAtkRate,23; // Tier bonus
+  - Id: 685544
+    AegisName: Daybreak_Codex_S4
+    Original: Daybreak_Codex
+    Name: Daybreak Codex
+    Type: Weapon
+    SubType: Book
+    Buy: 60000
+    Weight: 1000
+    Attack: 145
+    Range: 1
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 5
+    Refineable: true
+    EquipLevelMin: 105
+    Jobs:
+      StarGladiator: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      bonus bLuk,25; bonus bStr,20;
+      bonus bBaseAtk,120;
+      bonus2 bSkillAtk,"SJ_PROMINENCEKICK",30;
+      autobonus3 "{}",1000,1,"SJ_PROMINENCEKICK","{ callfunc \"F_UniqueEvent\",61554; }";
+      bonus bAtkRate,23; // Tier bonus
+  - Id: 685552
+    AegisName: Moonrise_Sandals_S2
+    Original: Moonrise_Sandals
+    Name: Moonrise Sandals
+    Type: Armor
+    Buy: 3500
+    Weight: 400
+    Defense: 27
+    Slots: 2
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 105
+    Jobs:
+      StarGladiator: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bLuk,20; bonus bStr,15;
+      bonus bMaxHP,2000; bonus bSpeedRate,10;
+      bonus2 bSkillAtk,"SJ_FULLMOONKICK",20;
+      autobonus3 "{}",1000,1,"SJ_FULLMOONKICK","{ callfunc \"F_UniqueEvent\",61555; }";
+      bonus bMaxHPrate,25; // Tier bonus
+  - Id: 685561
+    AegisName: Thousand_Star_Sash_S1
+    Original: Thousand_Star_Sash
+    Name: Thousand-Star Sash
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 105
+    Refineable: true
+    Jobs:
+      StarGladiator: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bLuk,25; bonus bStr,20;
+      bonus bMaxHP,1500;
+      bonus2 bSkillAtk,"SJ_FLASHKICK",20;
+      autobonus3 "{}",1000,1,"SJ_FLASHKICK","{ callfunc \"F_UniqueEvent\",61556; }";
+      bonus bAllStats,5; // Tier bonus
+  - Id: 685562
+    AegisName: Thousand_Star_Sash_S2
+    Original: Thousand_Star_Sash
+    Name: Thousand-Star Sash
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 105
+    Refineable: true
+    Jobs:
+      StarGladiator: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bLuk,25; bonus bStr,20;
+      bonus bMaxHP,1500;
+      bonus2 bSkillAtk,"SJ_FLASHKICK",20;
+      autobonus3 "{}",1000,1,"SJ_FLASHKICK","{ callfunc \"F_UniqueEvent\",61556; }";
+      bonus bAllStats,5; // Tier bonus
+  - Id: 685572
+    AegisName: Ferrymans_Lantern_S2
+    Original: Ferrymans_Lantern
+    Name: Ferryman's Lantern
+    Type: Weapon
+    SubType: Staff
+    Buy: 45000
+    Weight: 400
+    Attack: 70
+    MagicAttack: 195
+    Range: 1
+    Slots: 2
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 5
+    Refineable: true
+    EquipLevelMin: 105
+    Jobs:
+      SoulLinker: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,3;
+      bonus bInt,25; bonus bDex,20;
+      bonus bMatk,120;
+      bonus2 bSkillAtk,"SP_SPA",30;
+      autobonus3 "{}",1000,1,"SP_SPA","{ callfunc \"F_UniqueEvent\",61557; }";
+      bonus bMatkRate,13; // Tier bonus
+  - Id: 685573
+    AegisName: Ferrymans_Lantern_S3
+    Original: Ferrymans_Lantern
+    Name: Ferryman's Lantern
+    Type: Weapon
+    SubType: Staff
+    Buy: 45000
+    Weight: 400
+    Attack: 70
+    MagicAttack: 195
+    Range: 1
+    Slots: 3
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 5
+    Refineable: true
+    EquipLevelMin: 105
+    Jobs:
+      SoulLinker: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,3;
+      bonus bInt,25; bonus bDex,20;
+      bonus bMatk,120;
+      bonus2 bSkillAtk,"SP_SPA",30;
+      autobonus3 "{}",1000,1,"SP_SPA","{ callfunc \"F_UniqueEvent\",61557; }";
+      bonus bMatkRate,13; // Tier bonus
+  - Id: 685574
+    AegisName: Ferrymans_Lantern_S4
+    Original: Ferrymans_Lantern
+    Name: Ferryman's Lantern
+    Type: Weapon
+    SubType: Staff
+    Buy: 45000
+    Weight: 400
+    Attack: 70
+    MagicAttack: 195
+    Range: 1
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 5
+    Refineable: true
+    EquipLevelMin: 105
+    Jobs:
+      SoulLinker: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,3;
+      bonus bInt,25; bonus bDex,20;
+      bonus bMatk,120;
+      bonus2 bSkillAtk,"SP_SPA",30;
+      autobonus3 "{}",1000,1,"SP_SPA","{ callfunc \"F_UniqueEvent\",61557; }";
+      bonus bMatkRate,13; // Tier bonus
+  - Id: 685581
+    AegisName: Cowl_of_Restless_Souls_S1
+    Original: Cowl_of_Restless_Souls
+    Name: Cowl of Restless Souls
+    Type: Armor
+    Buy: 20
+    Weight: 400
+    Defense: 14
+    Slots: 1
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 45
+    EquipLevelMin: 105
+    Jobs:
+      SoulLinker: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      bonus bInt,20; bonus bDex,15;
+      bonus bMaxHP,1500; bonus bMaxSP,250;
+      bonus2 bSkillAtk,"SL_SMA",20;
+      autobonus3 "{}",1000,1,"SP_SPA","{ callfunc \"F_UniqueEvent\",61558; }";
+      bonus bMaxHPrate,13; // Tier bonus
+  - Id: 685582
+    AegisName: Cowl_of_Restless_Souls_S2
+    Original: Cowl_of_Restless_Souls
+    Name: Cowl of Restless Souls
+    Type: Armor
+    Buy: 20
+    Weight: 400
+    Defense: 14
+    Slots: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 45
+    EquipLevelMin: 105
+    Jobs:
+      SoulLinker: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      bonus bInt,20; bonus bDex,15;
+      bonus bMaxHP,1500; bonus bMaxSP,250;
+      bonus2 bSkillAtk,"SL_SMA",20;
+      autobonus3 "{}",1000,1,"SP_SPA","{ callfunc \"F_UniqueEvent\",61558; }";
+      bonus bMaxHPrate,13; // Tier bonus
+  - Id: 685591
+    AegisName: Mourners_Rosary_S1
+    Original: Mourners_Rosary
+    Name: Mourner's Rosary
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 105
+    Refineable: true
+    Jobs:
+      SoulLinker: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,25; bonus bDex,20;
+      bonus bMaxHP,1500;
+      bonus2 bSkillAtk,"SP_CURSEEXPLOSION",20;
+      autobonus3 "{}",1000,1,"SP_CURSEEXPLOSION","{ callfunc \"F_UniqueEvent\",61559; }";
+      bonus bAllStats,3; // Tier bonus
+  - Id: 685592
+    AegisName: Mourners_Rosary_S2
+    Original: Mourners_Rosary
+    Name: Mourner's Rosary
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 105
+    Refineable: true
+    Jobs:
+      SoulLinker: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,25; bonus bDex,20;
+      bonus bMaxHP,1500;
+      bonus2 bSkillAtk,"SP_CURSEEXPLOSION",20;
+      autobonus3 "{}",1000,1,"SP_CURSEEXPLOSION","{ callfunc \"F_UniqueEvent\",61559; }";
       bonus bAllStats,3; // Tier bonus
   - Id: 685171
     AegisName: Night_Nurses_Lamp_S1

@@ -388,9 +388,14 @@ def set_script_lines(s, i):
     return lines
 
 
-JOBS = {'all': None, 'nonovice': {'All': True, 'Novice': False, 'SuperNovice': False}, 'alchemist': {'Alchemist': True}}
+JOBS = {'all': None, 'nonovice': {'All': True, 'Novice': False, 'SuperNovice': False}, 'alchemist': {'Alchemist': True},
+        'kagerou_oboro': {'KagerouOboro': True}, 'rebellion': {'Rebellion': True},
+        # item_db names these two by their second class, which stops at level 99.
+        'star_emperor': {'StarGladiator': True}, 'soul_reaper': {'SoulLinker': True}}
 JOBS_TEXT = {'all': 'Jobs:^6666CC All^000000', 'nonovice': 'Jobs:^6666CC All except Novice^000000',
-             'alchemist': 'Jobs:^6666CC Alchemist^000000'}
+             'alchemist': 'Jobs:^6666CC Alchemist^000000', 'kagerou_oboro': 'Jobs:^6666CC Kagerou and Oboro^000000',
+             'rebellion': 'Jobs:^6666CC Rebellion^000000', 'star_emperor': 'Jobs:^6666CC Star Emperor^000000',
+             'soul_reaper': 'Jobs:^6666CC Soul Reaper^000000'}
 
 
 class Literal(str):

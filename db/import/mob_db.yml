@@ -25348,6 +25348,8 @@ Body:
         Rate: 800
       - Item: Tidestone
         Rate: 300
+      - Item: Smokepowder_Mantle
+        Rate: 3
       - Item: Mire_Nepenthes_Card
         Rate: 1
         StealProtected: true
@@ -25387,6 +25389,8 @@ Body:
         Rate: 800
       - Item: Tidestone
         Rate: 300
+      - Item: Fanfire_Bandolier
+        Rate: 3
       - Item: Bogback_Toad_Card
         Rate: 1
         StealProtected: true
@@ -25426,6 +25430,8 @@ Body:
         Rate: 800
       - Item: Tidestone
         Rate: 300
+      - Item: Hundred_Petal_Tanto
+        Rate: 3
       - Item: Rotscale_Naga_Card
         Rate: 1
         StealProtected: true
@@ -25465,6 +25471,8 @@ Body:
         Rate: 800
       - Item: Tidestone
         Rate: 300
+      - Item: Thread_of_Parting
+        Rate: 3
       - Item: Mangrove_Louse_Card
         Rate: 1
         StealProtected: true
@@ -25504,6 +25512,10 @@ Body:
         Rate: 800
       - Item: Tidestone
         Rate: 300
+      - Item: Ferrymans_Lantern
+        Rate: 3
+      - Item: Cowl_of_Restless_Souls
+        Rate: 3
       - Item: Bog_Wraith_Card
         Rate: 1
         StealProtected: true
@@ -25543,6 +25555,8 @@ Body:
         Rate: 800
       - Item: Tidestone
         Rate: 300
+      - Item: Moonrise_Sandals
+        Rate: 3
       - Item: Tideborn_Kapha_Card
         Rate: 1
         StealProtected: true
@@ -25582,6 +25596,8 @@ Body:
         Rate: 800
       - Item: Tidestone
         Rate: 300
+      - Item: Mourners_Rosary
+        Rate: 3
       - Item: Brine_Siren_Card
         Rate: 1
         StealProtected: true
@@ -25621,6 +25637,8 @@ Body:
         Rate: 800
       - Item: Tidestone
         Rate: 300
+      - Item: Daybreak_Codex
+        Rate: 3
       - Item: Reef_Swordfish_Card
         Rate: 1
         StealProtected: true
@@ -25660,6 +25678,10 @@ Body:
         Rate: 800
       - Item: Tidestone
         Rate: 300
+      - Item: Sundance_Repeater
+        Rate: 3
+      - Item: Last_Stand_Duster
+        Rate: 3
       - Item: Drowned_Bowman_Card
         Rate: 1
         StealProtected: true
@@ -25699,6 +25721,8 @@ Body:
         Rate: 800
       - Item: Tidestone
         Rate: 300
+      - Item: Thousand_Star_Sash
+        Rate: 3
       - Item: Coralback_Crab_Card
         Rate: 1
         StealProtected: true

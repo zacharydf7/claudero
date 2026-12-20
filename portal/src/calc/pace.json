@@ -364,6 +364,72 @@
    "p90": 28.93
   },
   {
+   "item": 61548,
+   "name": "Hundred-Petal Tanto",
+   "kind": "skill unique",
+   "band": "emberfall",
+   "job": "Kagerou",
+   "source": "Rotscale Naga (L127), 0.06% a kill, farming a3_tide01 (drop alone: median 8.1 h, 90th percentile 27 h), or the Cash Shop",
+   "sure": 28.93,
+   "median": 8.07,
+   "p90": 26.8
+  },
+  {
+   "item": 61548,
+   "name": "Hundred-Petal Tanto",
+   "kind": "skill unique",
+   "band": "emberfall",
+   "job": "Oboro",
+   "source": "Rotscale Naga (L127), 0.06% a kill, farming a3_tide01 (drop alone: median 8.1 h, 90th percentile 27 h), or the Cash Shop",
+   "sure": 28.93,
+   "median": 8.07,
+   "p90": 26.8
+  },
+  {
+   "item": 61551,
+   "name": "Sundance Repeater",
+   "kind": "skill unique",
+   "band": "emberfall",
+   "job": "Rebellion",
+   "source": "Drowned Bowman (L133), 0.06% a kill, farming a3_tide02 (drop alone: median 7.8 h, 90th percentile 26 h), or the Cash Shop",
+   "sure": 28.93,
+   "median": 7.83,
+   "p90": 26
+  },
+  {
+   "item": 61554,
+   "name": "Daybreak Codex",
+   "kind": "skill unique",
+   "band": "emberfall",
+   "job": "Star_Emperor",
+   "source": "Reef Swordfish (L131), 0.06% a kill, farming a3_tide02 (drop alone: median 7.8 h, 90th percentile 26 h), or the Cash Shop",
+   "sure": 28.93,
+   "median": 7.83,
+   "p90": 26
+  },
+  {
+   "item": 61557,
+   "name": "Ferryman's Lantern",
+   "kind": "skill unique",
+   "band": "emberfall",
+   "job": "Soul_Reaper",
+   "source": "Bog Wraith (L128), 0.06% a kill, farming a3_tide01 (drop alone: median 11 h, 90th percentile 35 h), or the Cash Shop",
+   "sure": 28.93,
+   "median": 10.52,
+   "p90": 28.93
+  },
+  {
+   "item": 61558,
+   "name": "Cowl of Restless Souls",
+   "kind": "skill unique",
+   "band": "emberfall",
+   "job": "Soul_Reaper",
+   "source": "Bog Wraith (L128), 0.06% a kill, farming a3_tide01 (drop alone: median 11 h, 90th percentile 35 h), or the Cash Shop",
+   "sure": 28.93,
+   "median": 10.52,
+   "p90": 28.93
+  },
+  {
    "item": 61515,
    "name": "Glasstorm Pike",
    "kind": "skill unique",
@@ -518,6 +584,72 @@
    "p90": 24.79
   },
   {
+   "item": 61548,
+   "name": "Hundred-Petal Tanto",
+   "kind": "skill unique",
+   "band": "glassfall",
+   "job": "Kagerou",
+   "source": "Rotscale Naga (L127), 0.06% a kill, farming a3_tide01 (drop alone: median 8.1 h, 90th percentile 27 h), or the Cash Shop",
+   "sure": 24.79,
+   "median": 8.07,
+   "p90": 24.79
+  },
+  {
+   "item": 61548,
+   "name": "Hundred-Petal Tanto",
+   "kind": "skill unique",
+   "band": "glassfall",
+   "job": "Oboro",
+   "source": "Rotscale Naga (L127), 0.06% a kill, farming a3_tide01 (drop alone: median 8.1 h, 90th percentile 27 h), or the Cash Shop",
+   "sure": 24.79,
+   "median": 8.07,
+   "p90": 24.79
+  },
+  {
+   "item": 61551,
+   "name": "Sundance Repeater",
+   "kind": "skill unique",
+   "band": "glassfall",
+   "job": "Rebellion",
+   "source": "Drowned Bowman (L133), 0.06% a kill, farming a3_tide02 (drop alone: median 7.8 h, 90th percentile 26 h), or the Cash Shop",
+   "sure": 24.79,
+   "median": 7.83,
+   "p90": 24.79
+  },
+  {
+   "item": 61555,
+   "name": "Moonrise Sandals",
+   "kind": "skill unique",
+   "band": "glassfall",
+   "job": "Star_Emperor",
+   "source": "Tideborn Kapha (L130), 0.06% a kill, farming a3_tide02 (drop alone: median 5.9 h, 90th percentile 19 h), or the Cash Shop",
+   "sure": 24.79,
+   "median": 5.87,
+   "p90": 19.5
+  },
+  {
+   "item": 61557,
+   "name": "Ferryman's Lantern",
+   "kind": "skill unique",
+   "band": "glassfall",
+   "job": "Soul_Reaper",
+   "source": "Bog Wraith (L128), 0.06% a kill, farming a3_tide01 (drop alone: median 11 h, 90th percentile 35 h), or the Cash Shop",
+   "sure": 24.79,
+   "median": 10.52,
+   "p90": 24.79
+  },
+  {
+   "item": 61558,
+   "name": "Cowl of Restless Souls",
+   "kind": "skill unique",
+   "band": "glassfall",
+   "job": "Soul_Reaper",
+   "source": "Bog Wraith (L128), 0.06% a kill, farming a3_tide01 (drop alone: median 11 h, 90th percentile 35 h), or the Cash Shop",
+   "sure": 24.79,
+   "median": 10.52,
+   "p90": 24.79
+  },
+  {
    "item": 61515,
    "name": "Glasstorm Pike",
    "kind": "skill unique",
@@ -669,6 +801,72 @@
    "source": "Old Stormfang (L118), 1.40% a kill, 1 on a respawn timer (drop alone: median 9.2 h, 90th percentile 30 h), or the Cash Shop",
    "sure": 27.81,
    "median": 9.17,
+   "p90": 27.81
+  },
+  {
+   "item": 61548,
+   "name": "Hundred-Petal Tanto",
+   "kind": "skill unique",
+   "band": "tidefall",
+   "job": "Kagerou",
+   "source": "Rotscale Naga (L127), 0.06% a kill, farming a3_tide01 (drop alone: median 8.1 h, 90th percentile 27 h), or the Cash Shop",
+   "sure": 27.81,
+   "median": 8.07,
+   "p90": 26.8
+  },
+  {
+   "item": 61548,
+   "name": "Hundred-Petal Tanto",
+   "kind": "skill unique",
+   "band": "tidefall",
+   "job": "Oboro",
+   "source": "Rotscale Naga (L127), 0.06% a kill, farming a3_tide01 (drop alone: median 8.1 h, 90th percentile 27 h), or the Cash Shop",
+   "sure": 27.81,
+   "median": 8.07,
+   "p90": 26.8
+  },
+  {
+   "item": 61551,
+   "name": "Sundance Repeater",
+   "kind": "skill unique",
+   "band": "tidefall",
+   "job": "Rebellion",
+   "source": "Drowned Bowman (L133), 0.06% a kill, farming a3_tide02 (drop alone: median 7.8 h, 90th percentile 26 h), or the Cash Shop",
+   "sure": 27.81,
+   "median": 7.83,
+   "p90": 26
+  },
+  {
+   "item": 61554,
+   "name": "Daybreak Codex",
+   "kind": "skill unique",
+   "band": "tidefall",
+   "job": "Star_Emperor",
+   "source": "Reef Swordfish (L131), 0.06% a kill, farming a3_tide02 (drop alone: median 7.8 h, 90th percentile 26 h), or the Cash Shop",
+   "sure": 27.81,
+   "median": 7.83,
+   "p90": 26
+  },
+  {
+   "item": 61557,
+   "name": "Ferryman's Lantern",
+   "kind": "skill unique",
+   "band": "tidefall",
+   "job": "Soul_Reaper",
+   "source": "Bog Wraith (L128), 0.06% a kill, farming a3_tide01 (drop alone: median 11 h, 90th percentile 35 h), or the Cash Shop",
+   "sure": 27.81,
+   "median": 10.52,
+   "p90": 27.81
+  },
+  {
+   "item": 61558,
+   "name": "Cowl of Restless Souls",
+   "kind": "skill unique",
+   "band": "tidefall",
+   "job": "Soul_Reaper",
+   "source": "Bog Wraith (L128), 0.06% a kill, farming a3_tide01 (drop alone: median 11 h, 90th percentile 35 h), or the Cash Shop",
+   "sure": 27.81,
+   "median": 10.52,
    "p90": 27.81
   },
   {

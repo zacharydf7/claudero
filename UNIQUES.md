@@ -337,7 +337,7 @@ deploy/uniques/build.py); the rest are hand-written in db/import/item_db.yml and
 | --- | --- |
 | Estin | Spiritbinder's Rod |
 | Estun | Spiritbinder's Rod |
-| Esma | Spiritbinder's Rod |
+| Esma | Cowl of Restless Souls, Spiritbinder's Rod |
 | Kaite | Spiritbinder's Rod |
 | Kaupe | Spiritbinder's Rod |
 | Kaahi | Spiritbinder's Rod |
@@ -347,8 +347,8 @@ deploy/uniques/build.py); the rest are hand-written in db/import/item_db.yml and
 | Skill | Uniques |
 | --- | --- |
 | Tracking | Deadeye's Revolver |
-| Desperado | Desperado's Spurs |
-| Rapid Shower | Hailstorm Gatling |
+| Desperado | Desperado's Spurs, Last Stand Duster |
+| Rapid Shower | Fanfire Bandolier, Hailstorm Gatling |
 | Gatling Fever | Hailstorm Gatling |
 | Spread Attack | Scattergun |
 | Piercing Shot | Longshot Rifle |
@@ -463,3 +463,35 @@ deploy/uniques/build.py); the rest are hand-written in db/import/item_db.yml and
 | Triangle Shot | Trickster's Recurve |
 | Fatal Menace | Menace's Grin |
 | Feint Bomb | Molten Hare's Foot |
+
+## Kagerou and Oboro
+
+| Skill | Uniques |
+| --- | --- |
+| Throw Kunai | Hundred-Petal Tanto |
+| Kunai Explosion | Smokepowder Mantle |
+| Soul Cutter | Thread of Parting |
+
+## Rebellion
+
+| Skill | Uniques |
+| --- | --- |
+| Fire Dance | Sundance Repeater |
+| Desperado | Desperado's Spurs, Last Stand Duster |
+| Rapid Shower | Fanfire Bandolier, Hailstorm Gatling |
+
+## Star Emperor
+
+| Skill | Uniques |
+| --- | --- |
+| Prominence Kick | Daybreak Codex |
+| Full Moon Kick | Moonrise Sandals |
+| Flash Kick | Thousand-Star Sash |
+
+## Soul Reaper
+
+| Skill | Uniques |
+| --- | --- |
+| Espa | Cowl of Restless Souls, Ferryman's Lantern |
+| Esma | Cowl of Restless Souls, Spiritbinder's Rod |
+| Curse Explosion | Mourner's Rosary |

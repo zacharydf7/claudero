@@ -41980,6 +41980,954 @@
    ]
   },
   {
+   "id": 61548,
+   "name": "Hundred-Petal Tanto",
+   "kind": "unique",
+   "tier": 5,
+   "roll": {
+    "low": 105,
+    "high": 999,
+    "places": [
+     {
+      "map": "a2_rift013",
+      "name": "Memory Rift: Fortu Luna",
+      "act": 2,
+      "power": 1723
+     },
+     {
+      "map": "a3_rift022",
+      "name": "Memory Rift: Valkyrie Guild Dungeon",
+      "act": 3,
+      "power": 1910
+     },
+     {
+      "map": "a3_rift030",
+      "name": "Memory Rift: Nogg Road Dungeon F2",
+      "act": 3,
+      "power": 1928
+     },
+     {
+      "map": "a3_rift021",
+      "name": "Memory Rift: The Lowest Cave in Glastheim B2",
+      "act": 3,
+      "power": 1988
+     },
+     {
+      "map": "a2_rift057",
+      "name": "Memory Rift: Inside Glastheim Chivalry F1",
+      "act": 2,
+      "power": 2034
+     },
+     {
+      "map": "a3_rift006",
+      "name": "Memory Rift: Luina Guild Dungeon",
+      "act": 3,
+      "power": 2039
+     },
+     {
+      "map": "a2_rift023",
+      "name": "Memory Rift: Clock Tower B1",
+      "act": 2,
+      "power": 2096
+     },
+     {
+      "map": "a2_rift078",
+      "name": "Memory Rift: Glastheim Underground Waterway B4",
+      "act": 2,
+      "power": 2144
+     }
+    ],
+    "total": 80
+   },
+   "marks": 525,
+   "monsters": [
+    {
+     "name": "Rotscale Naga",
+     "level": 127,
+     "chance": 0.06,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_tide01",
+       "name": "Rotmire Mangrove",
+       "act": 3,
+       "power": 3274
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61549,
+   "name": "Smokepowder Mantle",
+   "kind": "unique",
+   "tier": 5,
+   "roll": {
+    "low": 105,
+    "high": 999,
+    "places": [
+     {
+      "map": "a2_rift013",
+      "name": "Memory Rift: Fortu Luna",
+      "act": 2,
+      "power": 1723
+     },
+     {
+      "map": "a3_rift022",
+      "name": "Memory Rift: Valkyrie Guild Dungeon",
+      "act": 3,
+      "power": 1910
+     },
+     {
+      "map": "a3_rift030",
+      "name": "Memory Rift: Nogg Road Dungeon F2",
+      "act": 3,
+      "power": 1928
+     },
+     {
+      "map": "a3_rift021",
+      "name": "Memory Rift: The Lowest Cave in Glastheim B2",
+      "act": 3,
+      "power": 1988
+     },
+     {
+      "map": "a2_rift057",
+      "name": "Memory Rift: Inside Glastheim Chivalry F1",
+      "act": 2,
+      "power": 2034
+     },
+     {
+      "map": "a3_rift006",
+      "name": "Memory Rift: Luina Guild Dungeon",
+      "act": 3,
+      "power": 2039
+     },
+     {
+      "map": "a2_rift023",
+      "name": "Memory Rift: Clock Tower B1",
+      "act": 2,
+      "power": 2096
+     },
+     {
+      "map": "a2_rift078",
+      "name": "Memory Rift: Glastheim Underground Waterway B4",
+      "act": 2,
+      "power": 2144
+     }
+    ],
+    "total": 80
+   },
+   "marks": 525,
+   "monsters": [
+    {
+     "name": "Mire Nepenthes",
+     "level": 126,
+     "chance": 0.06,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_tide01",
+       "name": "Rotmire Mangrove",
+       "act": 3,
+       "power": 3274
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61550,
+   "name": "Thread of Parting",
+   "kind": "unique",
+   "tier": 5,
+   "roll": {
+    "low": 105,
+    "high": 999,
+    "places": [
+     {
+      "map": "a2_rift013",
+      "name": "Memory Rift: Fortu Luna",
+      "act": 2,
+      "power": 1723
+     },
+     {
+      "map": "a3_rift022",
+      "name": "Memory Rift: Valkyrie Guild Dungeon",
+      "act": 3,
+      "power": 1910
+     },
+     {
+      "map": "a3_rift030",
+      "name": "Memory Rift: Nogg Road Dungeon F2",
+      "act": 3,
+      "power": 1928
+     },
+     {
+      "map": "a3_rift021",
+      "name": "Memory Rift: The Lowest Cave in Glastheim B2",
+      "act": 3,
+      "power": 1988
+     },
+     {
+      "map": "a2_rift057",
+      "name": "Memory Rift: Inside Glastheim Chivalry F1",
+      "act": 2,
+      "power": 2034
+     },
+     {
+      "map": "a3_rift006",
+      "name": "Memory Rift: Luina Guild Dungeon",
+      "act": 3,
+      "power": 2039
+     },
+     {
+      "map": "a2_rift023",
+      "name": "Memory Rift: Clock Tower B1",
+      "act": 2,
+      "power": 2096
+     },
+     {
+      "map": "a2_rift078",
+      "name": "Memory Rift: Glastheim Underground Waterway B4",
+      "act": 2,
+      "power": 2144
+     }
+    ],
+    "total": 80
+   },
+   "marks": 525,
+   "monsters": [
+    {
+     "name": "Mangrove Louse",
+     "level": 126,
+     "chance": 0.06,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_tide01",
+       "name": "Rotmire Mangrove",
+       "act": 3,
+       "power": 3274
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61551,
+   "name": "Sundance Repeater",
+   "kind": "unique",
+   "tier": 5,
+   "roll": {
+    "low": 105,
+    "high": 999,
+    "places": [
+     {
+      "map": "a2_rift013",
+      "name": "Memory Rift: Fortu Luna",
+      "act": 2,
+      "power": 1723
+     },
+     {
+      "map": "a3_rift022",
+      "name": "Memory Rift: Valkyrie Guild Dungeon",
+      "act": 3,
+      "power": 1910
+     },
+     {
+      "map": "a3_rift030",
+      "name": "Memory Rift: Nogg Road Dungeon F2",
+      "act": 3,
+      "power": 1928
+     },
+     {
+      "map": "a3_rift021",
+      "name": "Memory Rift: The Lowest Cave in Glastheim B2",
+      "act": 3,
+      "power": 1988
+     },
+     {
+      "map": "a2_rift057",
+      "name": "Memory Rift: Inside Glastheim Chivalry F1",
+      "act": 2,
+      "power": 2034
+     },
+     {
+      "map": "a3_rift006",
+      "name": "Memory Rift: Luina Guild Dungeon",
+      "act": 3,
+      "power": 2039
+     },
+     {
+      "map": "a2_rift023",
+      "name": "Memory Rift: Clock Tower B1",
+      "act": 2,
+      "power": 2096
+     },
+     {
+      "map": "a2_rift078",
+      "name": "Memory Rift: Glastheim Underground Waterway B4",
+      "act": 2,
+      "power": 2144
+     }
+    ],
+    "total": 80
+   },
+   "marks": 525,
+   "monsters": [
+    {
+     "name": "Drowned Bowman",
+     "level": 133,
+     "chance": 0.06,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_tide02",
+       "name": "Stormtide Coast",
+       "act": 3,
+       "power": 3285
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61552,
+   "name": "Last Stand Duster",
+   "kind": "unique",
+   "tier": 5,
+   "roll": {
+    "low": 105,
+    "high": 999,
+    "places": [
+     {
+      "map": "a2_rift013",
+      "name": "Memory Rift: Fortu Luna",
+      "act": 2,
+      "power": 1723
+     },
+     {
+      "map": "a3_rift022",
+      "name": "Memory Rift: Valkyrie Guild Dungeon",
+      "act": 3,
+      "power": 1910
+     },
+     {
+      "map": "a3_rift030",
+      "name": "Memory Rift: Nogg Road Dungeon F2",
+      "act": 3,
+      "power": 1928
+     },
+     {
+      "map": "a3_rift021",
+      "name": "Memory Rift: The Lowest Cave in Glastheim B2",
+      "act": 3,
+      "power": 1988
+     },
+     {
+      "map": "a2_rift057",
+      "name": "Memory Rift: Inside Glastheim Chivalry F1",
+      "act": 2,
+      "power": 2034
+     },
+     {
+      "map": "a3_rift006",
+      "name": "Memory Rift: Luina Guild Dungeon",
+      "act": 3,
+      "power": 2039
+     },
+     {
+      "map": "a2_rift023",
+      "name": "Memory Rift: Clock Tower B1",
+      "act": 2,
+      "power": 2096
+     },
+     {
+      "map": "a2_rift078",
+      "name": "Memory Rift: Glastheim Underground Waterway B4",
+      "act": 2,
+      "power": 2144
+     }
+    ],
+    "total": 80
+   },
+   "marks": 525,
+   "monsters": [
+    {
+     "name": "Drowned Bowman",
+     "level": 133,
+     "chance": 0.06,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_tide02",
+       "name": "Stormtide Coast",
+       "act": 3,
+       "power": 3285
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61553,
+   "name": "Fanfire Bandolier",
+   "kind": "unique",
+   "tier": 5,
+   "roll": {
+    "low": 105,
+    "high": 999,
+    "places": [
+     {
+      "map": "a2_rift013",
+      "name": "Memory Rift: Fortu Luna",
+      "act": 2,
+      "power": 1723
+     },
+     {
+      "map": "a3_rift022",
+      "name": "Memory Rift: Valkyrie Guild Dungeon",
+      "act": 3,
+      "power": 1910
+     },
+     {
+      "map": "a3_rift030",
+      "name": "Memory Rift: Nogg Road Dungeon F2",
+      "act": 3,
+      "power": 1928
+     },
+     {
+      "map": "a3_rift021",
+      "name": "Memory Rift: The Lowest Cave in Glastheim B2",
+      "act": 3,
+      "power": 1988
+     },
+     {
+      "map": "a2_rift057",
+      "name": "Memory Rift: Inside Glastheim Chivalry F1",
+      "act": 2,
+      "power": 2034
+     },
+     {
+      "map": "a3_rift006",
+      "name": "Memory Rift: Luina Guild Dungeon",
+      "act": 3,
+      "power": 2039
+     },
+     {
+      "map": "a2_rift023",
+      "name": "Memory Rift: Clock Tower B1",
+      "act": 2,
+      "power": 2096
+     },
+     {
+      "map": "a2_rift078",
+      "name": "Memory Rift: Glastheim Underground Waterway B4",
+      "act": 2,
+      "power": 2144
+     }
+    ],
+    "total": 80
+   },
+   "marks": 525,
+   "monsters": [
+    {
+     "name": "Bogback Toad",
+     "level": 125,
+     "chance": 0.06,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_tide01",
+       "name": "Rotmire Mangrove",
+       "act": 3,
+       "power": 3274
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61554,
+   "name": "Daybreak Codex",
+   "kind": "unique",
+   "tier": 5,
+   "roll": {
+    "low": 105,
+    "high": 999,
+    "places": [
+     {
+      "map": "a2_rift013",
+      "name": "Memory Rift: Fortu Luna",
+      "act": 2,
+      "power": 1723
+     },
+     {
+      "map": "a3_rift022",
+      "name": "Memory Rift: Valkyrie Guild Dungeon",
+      "act": 3,
+      "power": 1910
+     },
+     {
+      "map": "a3_rift030",
+      "name": "Memory Rift: Nogg Road Dungeon F2",
+      "act": 3,
+      "power": 1928
+     },
+     {
+      "map": "a3_rift021",
+      "name": "Memory Rift: The Lowest Cave in Glastheim B2",
+      "act": 3,
+      "power": 1988
+     },
+     {
+      "map": "a2_rift057",
+      "name": "Memory Rift: Inside Glastheim Chivalry F1",
+      "act": 2,
+      "power": 2034
+     },
+     {
+      "map": "a3_rift006",
+      "name": "Memory Rift: Luina Guild Dungeon",
+      "act": 3,
+      "power": 2039
+     },
+     {
+      "map": "a2_rift023",
+      "name": "Memory Rift: Clock Tower B1",
+      "act": 2,
+      "power": 2096
+     },
+     {
+      "map": "a2_rift078",
+      "name": "Memory Rift: Glastheim Underground Waterway B4",
+      "act": 2,
+      "power": 2144
+     }
+    ],
+    "total": 80
+   },
+   "marks": 525,
+   "monsters": [
+    {
+     "name": "Reef Swordfish",
+     "level": 131,
+     "chance": 0.06,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_tide02",
+       "name": "Stormtide Coast",
+       "act": 3,
+       "power": 3285
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61555,
+   "name": "Moonrise Sandals",
+   "kind": "unique",
+   "tier": 5,
+   "roll": {
+    "low": 105,
+    "high": 999,
+    "places": [
+     {
+      "map": "a2_rift013",
+      "name": "Memory Rift: Fortu Luna",
+      "act": 2,
+      "power": 1723
+     },
+     {
+      "map": "a3_rift022",
+      "name": "Memory Rift: Valkyrie Guild Dungeon",
+      "act": 3,
+      "power": 1910
+     },
+     {
+      "map": "a3_rift030",
+      "name": "Memory Rift: Nogg Road Dungeon F2",
+      "act": 3,
+      "power": 1928
+     },
+     {
+      "map": "a3_rift021",
+      "name": "Memory Rift: The Lowest Cave in Glastheim B2",
+      "act": 3,
+      "power": 1988
+     },
+     {
+      "map": "a2_rift057",
+      "name": "Memory Rift: Inside Glastheim Chivalry F1",
+      "act": 2,
+      "power": 2034
+     },
+     {
+      "map": "a3_rift006",
+      "name": "Memory Rift: Luina Guild Dungeon",
+      "act": 3,
+      "power": 2039
+     },
+     {
+      "map": "a2_rift023",
+      "name": "Memory Rift: Clock Tower B1",
+      "act": 2,
+      "power": 2096
+     },
+     {
+      "map": "a2_rift078",
+      "name": "Memory Rift: Glastheim Underground Waterway B4",
+      "act": 2,
+      "power": 2144
+     }
+    ],
+    "total": 80
+   },
+   "marks": 525,
+   "monsters": [
+    {
+     "name": "Tideborn Kapha",
+     "level": 130,
+     "chance": 0.06,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_tide02",
+       "name": "Stormtide Coast",
+       "act": 3,
+       "power": 3285
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61556,
+   "name": "Thousand-Star Sash",
+   "kind": "unique",
+   "tier": 5,
+   "roll": {
+    "low": 105,
+    "high": 999,
+    "places": [
+     {
+      "map": "a2_rift013",
+      "name": "Memory Rift: Fortu Luna",
+      "act": 2,
+      "power": 1723
+     },
+     {
+      "map": "a3_rift022",
+      "name": "Memory Rift: Valkyrie Guild Dungeon",
+      "act": 3,
+      "power": 1910
+     },
+     {
+      "map": "a3_rift030",
+      "name": "Memory Rift: Nogg Road Dungeon F2",
+      "act": 3,
+      "power": 1928
+     },
+     {
+      "map": "a3_rift021",
+      "name": "Memory Rift: The Lowest Cave in Glastheim B2",
+      "act": 3,
+      "power": 1988
+     },
+     {
+      "map": "a2_rift057",
+      "name": "Memory Rift: Inside Glastheim Chivalry F1",
+      "act": 2,
+      "power": 2034
+     },
+     {
+      "map": "a3_rift006",
+      "name": "Memory Rift: Luina Guild Dungeon",
+      "act": 3,
+      "power": 2039
+     },
+     {
+      "map": "a2_rift023",
+      "name": "Memory Rift: Clock Tower B1",
+      "act": 2,
+      "power": 2096
+     },
+     {
+      "map": "a2_rift078",
+      "name": "Memory Rift: Glastheim Underground Waterway B4",
+      "act": 2,
+      "power": 2144
+     }
+    ],
+    "total": 80
+   },
+   "marks": 525,
+   "monsters": [
+    {
+     "name": "Coralback Crab",
+     "level": 131,
+     "chance": 0.06,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_tide02",
+       "name": "Stormtide Coast",
+       "act": 3,
+       "power": 3285
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61557,
+   "name": "Ferryman's Lantern",
+   "kind": "unique",
+   "tier": 5,
+   "roll": {
+    "low": 105,
+    "high": 999,
+    "places": [
+     {
+      "map": "a2_rift013",
+      "name": "Memory Rift: Fortu Luna",
+      "act": 2,
+      "power": 1723
+     },
+     {
+      "map": "a3_rift022",
+      "name": "Memory Rift: Valkyrie Guild Dungeon",
+      "act": 3,
+      "power": 1910
+     },
+     {
+      "map": "a3_rift030",
+      "name": "Memory Rift: Nogg Road Dungeon F2",
+      "act": 3,
+      "power": 1928
+     },
+     {
+      "map": "a3_rift021",
+      "name": "Memory Rift: The Lowest Cave in Glastheim B2",
+      "act": 3,
+      "power": 1988
+     },
+     {
+      "map": "a2_rift057",
+      "name": "Memory Rift: Inside Glastheim Chivalry F1",
+      "act": 2,
+      "power": 2034
+     },
+     {
+      "map": "a3_rift006",
+      "name": "Memory Rift: Luina Guild Dungeon",
+      "act": 3,
+      "power": 2039
+     },
+     {
+      "map": "a2_rift023",
+      "name": "Memory Rift: Clock Tower B1",
+      "act": 2,
+      "power": 2096
+     },
+     {
+      "map": "a2_rift078",
+      "name": "Memory Rift: Glastheim Underground Waterway B4",
+      "act": 2,
+      "power": 2144
+     }
+    ],
+    "total": 80
+   },
+   "marks": 525,
+   "monsters": [
+    {
+     "name": "Bog Wraith",
+     "level": 128,
+     "chance": 0.06,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_tide01",
+       "name": "Rotmire Mangrove",
+       "act": 3,
+       "power": 3274
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61558,
+   "name": "Cowl of Restless Souls",
+   "kind": "unique",
+   "tier": 5,
+   "roll": {
+    "low": 105,
+    "high": 999,
+    "places": [
+     {
+      "map": "a2_rift013",
+      "name": "Memory Rift: Fortu Luna",
+      "act": 2,
+      "power": 1723
+     },
+     {
+      "map": "a3_rift022",
+      "name": "Memory Rift: Valkyrie Guild Dungeon",
+      "act": 3,
+      "power": 1910
+     },
+     {
+      "map": "a3_rift030",
+      "name": "Memory Rift: Nogg Road Dungeon F2",
+      "act": 3,
+      "power": 1928
+     },
+     {
+      "map": "a3_rift021",
+      "name": "Memory Rift: The Lowest Cave in Glastheim B2",
+      "act": 3,
+      "power": 1988
+     },
+     {
+      "map": "a2_rift057",
+      "name": "Memory Rift: Inside Glastheim Chivalry F1",
+      "act": 2,
+      "power": 2034
+     },
+     {
+      "map": "a3_rift006",
+      "name": "Memory Rift: Luina Guild Dungeon",
+      "act": 3,
+      "power": 2039
+     },
+     {
+      "map": "a2_rift023",
+      "name": "Memory Rift: Clock Tower B1",
+      "act": 2,
+      "power": 2096
+     },
+     {
+      "map": "a2_rift078",
+      "name": "Memory Rift: Glastheim Underground Waterway B4",
+      "act": 2,
+      "power": 2144
+     }
+    ],
+    "total": 80
+   },
+   "marks": 525,
+   "monsters": [
+    {
+     "name": "Bog Wraith",
+     "level": 128,
+     "chance": 0.06,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_tide01",
+       "name": "Rotmire Mangrove",
+       "act": 3,
+       "power": 3274
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61559,
+   "name": "Mourner's Rosary",
+   "kind": "unique",
+   "tier": 5,
+   "roll": {
+    "low": 105,
+    "high": 999,
+    "places": [
+     {
+      "map": "a2_rift013",
+      "name": "Memory Rift: Fortu Luna",
+      "act": 2,
+      "power": 1723
+     },
+     {
+      "map": "a3_rift022",
+      "name": "Memory Rift: Valkyrie Guild Dungeon",
+      "act": 3,
+      "power": 1910
+     },
+     {
+      "map": "a3_rift030",
+      "name": "Memory Rift: Nogg Road Dungeon F2",
+      "act": 3,
+      "power": 1928
+     },
+     {
+      "map": "a3_rift021",
+      "name": "Memory Rift: The Lowest Cave in Glastheim B2",
+      "act": 3,
+      "power": 1988
+     },
+     {
+      "map": "a2_rift057",
+      "name": "Memory Rift: Inside Glastheim Chivalry F1",
+      "act": 2,
+      "power": 2034
+     },
+     {
+      "map": "a3_rift006",
+      "name": "Memory Rift: Luina Guild Dungeon",
+      "act": 3,
+      "power": 2039
+     },
+     {
+      "map": "a2_rift023",
+      "name": "Memory Rift: Clock Tower B1",
+      "act": 2,
+      "power": 2096
+     },
+     {
+      "map": "a2_rift078",
+      "name": "Memory Rift: Glastheim Underground Waterway B4",
+      "act": 2,
+      "power": 2144
+     }
+    ],
+    "total": 80
+   },
+   "marks": 525,
+   "monsters": [
+    {
+     "name": "Brine Siren",
+     "level": 132,
+     "chance": 0.06,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_tide02",
+       "name": "Stormtide Coast",
+       "act": 3,
+       "power": 3285
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
    "id": 62001,
    "name": "Wanderer's Hat",
    "kind": "set",

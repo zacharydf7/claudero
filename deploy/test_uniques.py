@@ -253,12 +253,13 @@ class EffectTests(unittest.TestCase):
         self.assertEqual(sorted(plain), sorted(self.EXCEPTIONS))
 
 
-class WaveOneTests(unittest.TestCase):
+class ThirdClassUniqueTests(unittest.TestCase):
     # Each third class's group in TARGETS, with the job its gear names (item_db has no third classes of its own).
     CLASSES = {'Rune_Knight': 'Knight', 'Royal_Guard': 'Crusader', 'Warlock': 'Wizard', 'Sorcerer': 'Sage',
                'Ranger': 'Hunter', 'Minstrel_and_Wanderer': 'BardDancer', 'Archbishop': 'Priest', 'Sura': 'Monk',
                'Mechanic': 'Blacksmith', 'Genetic': 'Alchemist', 'Guillotine_Cross': 'Assassin',
-               'Shadow_Chaser': 'Rogue'}
+               'Shadow_Chaser': 'Rogue', 'Kagerou_and_Oboro': 'KagerouOboro', 'Rebellion': 'Rebellion',
+               'Star_Emperor': 'StarGladiator', 'Soul_Reaper': 'SoulLinker'}
 
     def test_uniques_should_give_each_third_class_three_to_buy_when_built(self):
         db = {item['Id']: item for item in uniques.yaml.safe_load(uniques.ITEM_DB.read_text(encoding='utf-8'))['Body']}
@@ -274,6 +275,14 @@ class WaveOneTests(unittest.TestCase):
                                  set(uniques.TARGETS[group]))
                 self.assertGreaterEqual(len(prices), 3)
                 self.assertEqual(set(prices), {str(uniques.ENDGAME_PRICE)})
+
+    def test_uniques_should_fit_only_the_class_with_their_skills_when_made_for_expanded_classes(self):
+        db = {item['Id']: item for item in uniques.yaml.safe_load(uniques.ITEM_DB.read_text(encoding='utf-8'))['Body']}
+        for group in ('Kagerou_and_Oboro', 'Rebellion', 'Star_Emperor', 'Soul_Reaper'):
+            own = [u for u in uniques.UNIQUES if u.level >= 99 and set(u.skills) & set(uniques.TARGETS[group])]
+            for u in own:
+                with self.subTest(u.name):
+                    self.assertEqual(db[u.id].get('Jobs'), {self.CLASSES[group]: True})
 
     def test_celestial_uniques_should_have_a_step_and_no_rolls_when_built(self):
         celestial = [u for u in uniques.UNIQUES if uniques.tier(u.level) == 5]

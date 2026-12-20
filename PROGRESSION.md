@@ -162,8 +162,13 @@ contradicts it, and then the decision rules pick the change.
   class's top three, its Act uniques may be re-forged past 99. The rest stop at 99.
 - **New endgame skill uniques, in waves:** wave 1 has three for each of the 13 core third classes, one for each of the
   class's top three skills in the phase 1 calculator, so 39 in all (the 14 rebuilt ones among them). They drop where
-  each class's endgame starts and re-forge into later bands. Wave 2 covers the expanded classes and wave 3 the fourth
-  classes. Every one changes how its skill plays (goal 3).
+  each class's endgame starts and re-forge into later bands. Wave 2 covers Kagerou and Oboro (who share three),
+  Rebellion, Star Emperor and Soul Reaper, and wave 3 the fourth classes, Super Novice and Summoner. Every one changes
+  how its skill plays (goal 3).
+- **A unique made for particular skills fits only the jobs that have them:** a job qualifies if the skill tree gives it,
+  or a class it advanced from, at least one of those skills. The official base item's job list doesn't widen this, and a
+  weapon still needs a class that can hold it. Uniques tied to no skill keep their base's jobs. New uniques follow this
+  from wave 2 on, and #204 brings the older uniques and the mythics in line.
 - **The sure path for skill uniques:** each can also be bought with Marks at its band camp and on the portal, priced at
   about 40 hours of band play.
 - **Mythics are rebuilt for Renewal after wave 1:** each targets 1.5 times the best unique build its class can wear
@@ -461,10 +466,11 @@ Playtest: the owner spends an evening in Memory Instances. Is there a reason to 
 
 ### Phase 7: mythics and later waves (L, ongoing)
 
-Builds: mythics rebuilt for Renewal, wave 2 for the expanded classes, wave 3 for the fourth classes, and new bands'
-uniques and stones as each band opens.
+Builds: mythics rebuilt for Renewal, wave 2 for the expanded classes, wave 3 for the fourth classes, Super Novice and
+Summoner, and new bands' uniques and stones as each band opens.
 
 - [x] Each mythic lands at about 1.5 times its class's best unique build in the calculator
+- [x] Wave 2: Kagerou and Oboro, Rebellion, Star Emperor and Soul Reaper have their uniques, which only they can wear
 - [ ] Every class has skill uniques in every band it can enter
 
 Playtest: one per wave, on the newest class covered.

@@ -861,8 +861,8 @@ OnChargeTick:
 	@chargetick = 0;
 	.@changed = 0;
 	.@left = 0;
-	for (.@i = 0; .@i < getarraysize(.ChargeIds); .@i++) {
-		.@id = .ChargeIds[.@i];
+	for (.@i = 0; .@i < getarraysize(@chargeids); .@i++) {
+		.@id = @chargeids[.@i];
 		if (getd("@charge" + .@id) == 0)
 			continue;
 		if (gettimetick(0) >= getd("@chargeend" + .@id)) {
@@ -1098,6 +1098,22 @@ OnAnswering:
 		uniquecastpos "WM_GREAT_ECHO", 3 + 2 * callfunc("F_UniqueStep", 61524), @answeringx, @answeringy;
 	end;
 
+// Thousand-Star Sash: Flash Kick strikes and marks others.
+OnThousandStars:
+	getmapxy(.@map$, .@x, .@y);
+	if (!isdead() && isequipped(61556) && .@map$ == @starsmap$)
+		callfunc "F_UniqueAreaCast", "SJ_FLASHKICK", max(1, getskilllv("SJ_FLASHKICK")), @starsx, @starsy, 5,
+		2 + callfunc("F_UniqueStep", 61556), @starsgid;
+	end;
+
+// Mourner's Rosary: the curse Curse Explosion leaves.
+OnMourner:
+	getmapxy(.@map$, .@x, .@y);
+	if (!isdead() && isequipped(61559) && .@map$ == @mournermap$)
+		callfunc "F_UniqueAreaCast", "SP_SOULCURSE", 2 + 3 * callfunc("F_UniqueStep", 61559),
+		@mournerx, @mournery, 2, 1, 0;
+	end;
+
 // Night Nurse's Lamp: once a second, whether the wearer stands by the pillar, until it fades.
 OnPillar:
 	getmapxy(.@map$, .@x, .@y);
@@ -1215,8 +1231,6 @@ OnWraithBlink:
 // End of skill uniques' labels.
 
 OnInit:
-	// The Labyrinth's Favors (labyrinth.txt) use 9105, 9108, 9110 and 9118, which aren't items.
-	setarray .ChargeIds, 61004, 61015, 61034, 61068, 61075, 61091, 61096, 61470, 61475, 61479, 61488, 9105, 9108, 9110, 9118;
 	// .Rolls$[<unique>] = "<option> <min> <max> ...", random option IDs from db/import/item_randomopt_db.yml.
 	.Rolls$[61001] = "4 5 10 22 10 20 1 150 300";
 	.Rolls$[61002] = "244 40 60 243 80 120 8 5 10";
@@ -1764,6 +1778,18 @@ OnInit:
 	.Marks[61541] = 525;	// Trickster's Recurve
 	.Marks[61542] = 525;	// Menace's Grin
 	.Marks[61503] = 525;	// Molten Hare's Foot
+	.Marks[61548] = 525;	// Hundred-Petal Tanto
+	.Marks[61549] = 525;	// Smokepowder Mantle
+	.Marks[61550] = 525;	// Thread of Parting
+	.Marks[61551] = 525;	// Sundance Repeater
+	.Marks[61552] = 525;	// Last Stand Duster
+	.Marks[61553] = 525;	// Fanfire Bandolier
+	.Marks[61554] = 525;	// Daybreak Codex
+	.Marks[61555] = 525;	// Moonrise Sandals
+	.Marks[61556] = 525;	// Thousand-Star Sash
+	.Marks[61557] = 525;	// Ferryman's Lantern
+	.Marks[61558] = 525;	// Cowl of Restless Souls
+	.Marks[61559] = 525;	// Mourner's Rosary
 	// End of Celestial uniques' prices.
 	// Act uniques that re-forge (F_NextStep), for older skills that still rank among a third class's top three, written
 	// by deploy/uniques/build.py.
@@ -1834,6 +1860,8 @@ function	script	F_RandomSlots	{
 // to <max>, and makes them all last <seconds> from now.
 function	script	F_UniqueCharge	{
 	.@id = getarg(0);
+	if (inarray(@chargeids, .@id) < 0)
+		@chargeids[getarraysize(@chargeids)] = .@id;
 	.@n = min(getarg(1), getd("@charge" + .@id) + 1);
 	setd "@charge" + .@id, .@n;
 	setd "@chargeend" + .@id, gettimetick(0) + getarg(2) * 1000;
@@ -2852,6 +2880,107 @@ function	script	F_UniqueEvent	{
 			break;
 		bonus_script "{ bonus bSpeedAddRate,25; bonus2 bSkillAtk,\"SC_TRIANGLESHOT\",20; bonus2 bSkillAtk,\"SC_FATALMENACE\",20; }",
 			4 + 4 * callfunc("F_UniqueStep", 61503), 1|8|1024, 1;
+		break;
+	case 61548:	// Hundred-Petal Tanto
+		if (@uniquecast || !@skillcast)
+			break;
+		.@up = callfunc("F_UniqueStep", 61548);
+		if (++@n61548 >= 4 - .@up) {
+			@n61548 = 0;
+			uniquecast "KO_BAKURETSU", 5, @skilltarget;
+		}
+		break;
+	case 61549:	// Smokepowder Mantle
+		if (@uniquecast || !@skillcast)
+			break;
+		.@up = callfunc("F_UniqueStep", 61549);
+		callfunc "F_UniqueAreaCast", "NJ_KUNAI", max(1, getskilllv("NJ_KUNAI")),
+			@skillx, @skilly, 3, 3 + 2 * .@up, 0;
+		break;
+	case 61550:	// Thread of Parting
+		if (@uniquecast || !@skillcast)
+			break;
+		.@up = callfunc("F_UniqueStep", 61550);
+		callfunc "F_UniqueAreaCast", "KO_SETSUDAN", max(1, getskilllv("KO_SETSUDAN")),
+			@skillx, @skilly, 3, 3 + 3 * .@up, @skilltarget;
+		break;
+	case 61551:	// Sundance Repeater
+		if (@uniquecast || !@skillcast)
+			break;
+		.@up = callfunc("F_UniqueStep", 61551);
+		if (++@n61551 >= 4 - .@up) {
+			@n61551 = 0;
+			uniquecast "GS_DESPERADO", 5, getcharid(3);
+		}
+		break;
+	case 61552:	// Last Stand Duster
+		if (@uniquecast || !@skillcast)
+			break;
+		if (gettimetick(0) >= @laststand) {
+			@laststand = gettimetick(0) + 3000;
+			getmapxy(.@map$, .@x, .@y);
+			callfunc "F_UniquePull", .@x, .@y, 5, 6 + 4 * callfunc("F_UniqueStep", 61552), .@x, .@y;
+		}
+		break;
+	case 61553:	// Fanfire Bandolier
+		if (@uniquecast || !@skillcast)
+			break;
+		callfunc "F_UniqueCharge", 61553, 5, 5, "Fanfire";
+		break;
+	case 61554:	// Daybreak Codex
+		if (@uniquecast || !@skillcast)
+			break;
+		.@up = callfunc("F_UniqueStep", 61554);
+		if (++@n61554 >= 4 - .@up) {
+			@n61554 = 0;
+			uniquecast "SJ_SOLARBURST", 5, getcharid(3);
+		}
+		break;
+	case 61555:	// Moonrise Sandals
+		if (@uniquecast || !@skillcast)
+			break;
+		.@up = callfunc("F_UniqueStep", 61555);
+		if (gettimetick(0) >= @moonrise) {
+			@moonrise = gettimetick(0) + 6000 - 3000 * .@up;
+			sc_start SC_NEWMOON, 15000, max(1, getskilllv("SJ_NEWMOONKICK"));
+		}
+		break;
+	case 61556:	// Thousand-Star Sash
+		if (@uniquecast || !@skillcast)
+			break;
+		@starsgid = @skilltarget;
+		getmapxy(@starsmap$, .@x, .@y);
+		@starsx = @skillx;
+		@starsy = @skilly;
+		deltimer "Uniques::OnThousandStars";
+		addtimer 100, "Uniques::OnThousandStars";
+		break;
+	case 61557:	// Ferryman's Lantern
+		if (@uniquecast || !@skillcast)
+			break;
+		.@up = callfunc("F_UniqueStep", 61557);
+		if (++@n61557 >= 4 - .@up) {
+			@n61557 = 0;
+			callfunc "F_UniqueAreaCast", "SP_SPA", max(1, getskilllv("SP_SPA")),
+				@skillx, @skilly, 4, 3, @skilltarget;
+		}
+		break;
+	case 61558:	// Cowl of Restless Souls
+		if (@uniquecast || !@skillcast)
+			break;
+		sc_start SC_SMA, 3000, 10;
+		if (callfunc("F_UniqueStep", 61558))
+			bonus_script "{ bonus2 bVariableCastrate,\"SL_SMA\",-100; bonus2 bFixedCastrate,\"SL_SMA\",-100; }",
+				3, 1|8|1024, 1;
+		break;
+	case 61559:	// Mourner's Rosary
+		if (@uniquecast || !@skillcast)
+			break;
+		getmapxy(@mournermap$, .@x, .@y);
+		@mournerx = @skillx;
+		@mournery = @skilly;
+		deltimer "Uniques::OnMourner";
+		addtimer 100, "Uniques::OnMourner";
 		break;
 	case 61547:	// Vest of the Borrowed Hour
 		if (@uniquecast)
