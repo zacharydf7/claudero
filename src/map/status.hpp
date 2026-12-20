@@ -205,6 +205,30 @@ public:
 
 extern LayerCapDatabase layer_cap_db;
 
+/// Custom: what re-forging an item into a third-class band gives and costs (#195, PROGRESSION.md), by the item's
+/// enchant grade.
+struct s_gear_step {
+	uint16 step;
+	uint16 level;	///< Base level that opens the step, and that wearing the item takes
+	t_itemid stone;
+	uint16 stones;
+	uint16 stats;	///< % added to the item's base ATK, MATK and DEF
+	uint16 range;	///< How far a rolled bonus's range lies from tier 5's to tier 6's, in %
+	uint16 bonus;	///< % added to a unique's own and rolled bonuses
+};
+
+class GearStepDatabase : public TypesafeYamlDatabase<uint16, s_gear_step> {
+public:
+	GearStepDatabase() : TypesafeYamlDatabase("GEAR_STEP_DB", 1) {
+
+	}
+
+	const std::string getDefaultLocation() override;
+	uint64 parseBodyNode(const ryml::NodeRef& node) override;
+};
+
+extern GearStepDatabase gear_step_db;
+
 class AttributeDatabase : public YamlDatabase {
 private:
 	int16 attr_fix_table[MAX_ELE_LEVEL][ELE_MAX][ELE_MAX];

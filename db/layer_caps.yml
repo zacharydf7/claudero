@@ -139,19 +139,19 @@ Body:
     AccountToughness: 20
   # Emberfall
   - Level: 105
-    Race: 180
-    Size: 120
-    Element: 115
+    Race: 205
+    Size: 135
+    Element: 135
     Class: 30
-    Skill: 335
+    Skill: 340
     AtkRate: 40
     Range: 110
     CritDamage: 60
     MagicRace: 165
-    MagicSize: 125
-    MagicElement: 165
+    MagicSize: 135
+    MagicElement: 135
     MagicClass: 30
-    MagicSkillElement: 165
+    MagicSkillElement: 205
     MatkRate: 40
     SubRace: 40
     SubElement: 45
@@ -164,22 +164,22 @@ Body:
     AccountToughness: 20
   # Glassfall
   - Level: 112
-    Race: 180
-    Size: 165
-    Element: 165
+    Race: 205
+    Size: 205
+    Element: 205
     Class: 30
-    Skill: 390
+    Skill: 345
     AtkRate: 40
     Range: 110
     CritDamage: 60
     MagicRace: 165
-    MagicSize: 165
-    MagicElement: 165
+    MagicSize: 140
+    MagicElement: 205
     MagicClass: 30
-    MagicSkillElement: 165
+    MagicSkillElement: 205
     MatkRate: 40
     SubRace: 40
-    SubElement: 70
+    SubElement: 45
     SubSize: 40
     SubClass: 40
     Melee: 40
@@ -189,22 +189,22 @@ Body:
     AccountToughness: 20
   # Tidefall
   - Level: 125
-    Race: 180
-    Size: 165
-    Element: 165
+    Race: 205
+    Size: 205
+    Element: 205
     Class: 30
-    Skill: 390
+    Skill: 360
     AtkRate: 40
     Range: 110
     CritDamage: 60
     MagicRace: 165
-    MagicSize: 165
-    MagicElement: 165
+    MagicSize: 140
+    MagicElement: 205
     MagicClass: 30
-    MagicSkillElement: 165
+    MagicSkillElement: 215
     MatkRate: 40
     SubRace: 40
-    SubElement: 70
+    SubElement: 85
     SubSize: 40
     SubClass: 40
     Melee: 40

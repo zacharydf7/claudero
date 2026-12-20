@@ -217,7 +217,8 @@ random, so gear keeps improving between drops and there's a reason to keep every
   of a shard for one of the next kind up, pulling cards and trading shards for Marks. Shard crafting works on equipped
   items for now; a proper item window can come later.
 - The Artisan also breaks unwanted loot gear into Shard Dust, more for higher tiers and more bonuses, and trades the
-  dust for shards. It gives every drop some worth, and it never takes anything worn, favorited, refined or carded.
+  dust for shards. It gives every drop some worth, and it never takes anything worn, favorited, refined, re-forged or
+  carded.
 
 ## Refining
 
@@ -240,6 +241,23 @@ Refining is a second way to improve gear, and a sink for zeny and materials late
 - The Guild Hall's refine bonus adds to the chance. Stones drop from monsters, and the Artisan and the Refiners trade
   Shard Dust for them. Once a character has outgrown a third-class area, its stones also cost 12 Marks each.
 - The item tooltip always shows base values, so the Artisan, the Refiners and @refined list the gear's refined bonuses.
+
+## Re-forging
+
+Gear grows with the player instead of being replaced in each third-class band (PROGRESSION.md, Gear growth).
+
+- The Artisan, and the portal, take a worn item into Emberfall, Glassfall and Tidefall, one step at a time. A step raises
+  its base ATK, MATK and DEF and its affix ranges, and an Act or Celestial unique's own bonuses. db/gear_steps.yml holds
+  every number: the engine, the scripts, the portal and the calculator all read it.
+- The item keeps its step in its enchant grade, whose official bonuses are switched off. Every item table already stores
+  the grade, trades and storage keep it, and the client draws a badge for it, redrawn to show the band.
+- Refine, cards and bonuses stay, because the item is changed where it's worn and never made anew. A rolled value keeps
+  its place in the range, up to the best a shard can make, and never falls.
+- It costs the band's own Tempering Stones, the ones refining past +10 uses, and half once the account has taken gear
+  for the same kind of slot that far. There's no zeny cost and no chance to fail.
+- Any act's gear goes straight to the first step, so nothing has to be re-forged for bands the player has passed.
+  Celestial uniques start at the first step. Act uniques re-forge only where their skill is among a third class's top
+  three, which is three of them (deploy/uniques/spec.py).
 
 ## Cards
 

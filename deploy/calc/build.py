@@ -552,6 +552,12 @@ def unique_drops(uniques):
     return out
 
 
+def gear_steps():
+    """The third-class bands' gear steps, in order: the % each adds to base stats and to uniques' own bonuses, how far
+    its affix ranges lie from tier 5's to tier 6's, and what a re-forge into it takes."""
+    return [{key.lower(): value for key, value in step.items()} for step in body(ROOT / 'db/gear_steps.yml')]
+
+
 def material_names(ids):
     """The names of loot's etc items (shards, stones, seals, dust), which items() leaves out."""
     return {item['Id']: item.get('Name', item['AegisName']) for item in merged(['db/re/item_db_etc.yml',
@@ -571,7 +577,7 @@ def main():
     data = {'items': item_list, 'monsters': monsters(card_ids), 'skills': skills(item_ids), 'jobs': jobs(),
             'refine': refine(), 'sizeFix': size_fix(), 'attributes': attributes(), 'options': random_options(),
             'combos': combos(), 'statPoints': stat_points(), 'battle': battle_settings(), 'loot': loot_data,
-            'spawns': spawns(), 'scriptConstants': class_maps()[3]}
+            'gearSteps': gear_steps(), 'spawns': spawns(), 'scriptConstants': class_maps()[3]}
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(data, separators=(',', ':'), ensure_ascii=False) + '\n', encoding='utf-8')
     print(f'Wrote {OUT.relative_to(ROOT)}: ' + ', '.join(f'{len(v)} {k}' for k, v in data.items()))

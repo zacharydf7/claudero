@@ -27271,6 +27271,64 @@ BUILDIN_FUNC(refineui){
 #endif
 }
 
+/// Custom: sets the enchant grade of a worn item, which holds its gear step (db/gear_steps.yml).
+/// setenchantgrade(<equipment slot>,<grade>{,<char_id>})
+BUILDIN_FUNC(setenchantgrade){
+	map_session_data *sd;
+
+	if (!script_charid2sd(4, sd))
+		return SCRIPT_CMD_FAILURE;
+
+	int32 position = script_getnum(st, 2);
+	int32 grade = script_getnum(st, 3);
+	int32 index = equip_index_check(position) ? pc_checkequip(sd, equip_bitmask[position]) : -1;
+
+	if (index < 0) {
+		ShowError("buildin_setenchantgrade: No item equipped at pos %d.\n", position);
+		return SCRIPT_CMD_FAILURE;
+	}
+	if (grade < ENCHANTGRADE_NONE || grade > MAX_ENCHANTGRADE) {
+		ShowError("buildin_setenchantgrade: Invalid grade %d.\n", grade);
+		return SCRIPT_CMD_FAILURE;
+	}
+	log_pick_pc(sd, LOG_TYPE_SCRIPT, -1, &sd->inventory.u.items_inventory[index]);
+	sd->inventory.u.items_inventory[index].enchantgrade = static_cast<uint8>(grade);
+	log_pick_pc(sd, LOG_TYPE_SCRIPT, 1, &sd->inventory.u.items_inventory[index]);
+	// Updated in place, as setrandomoption does.
+	status_calc_pc(sd, SCO_NONE);
+	clif_equiplist(sd);
+	return SCRIPT_CMD_SUCCESS;
+}
+
+/// Custom: a number from db/gear_steps.yml, or 0 when there's no such step.
+/// getgearstep(<step>,"<Level, Stone, Stones, Stats, Range or Bonus>")
+BUILDIN_FUNC(getgearstep){
+	std::shared_ptr<s_gear_step> step = gear_step_db.find(static_cast<uint16>(script_getnum(st, 2)));
+	const std::string field = script_getstr(st, 3);
+	int64 value = 0;
+
+	if (step != nullptr) {
+		if (field == "Level")
+			value = step->level;
+		else if (field == "Stone")
+			value = step->stone;
+		else if (field == "Stones")
+			value = step->stones;
+		else if (field == "Stats")
+			value = step->stats;
+		else if (field == "Range")
+			value = step->range;
+		else if (field == "Bonus")
+			value = step->bonus;
+		else {
+			ShowError("buildin_getgearstep: Unknown field '%s'.\n", field.c_str());
+			return SCRIPT_CMD_FAILURE;
+		}
+	}
+	script_pushint(st, value);
+	return SCRIPT_CMD_SUCCESS;
+}
+
 BUILDIN_FUNC(getenchantgrade){
 	map_session_data *sd;
 
@@ -29108,6 +29166,8 @@ struct script_function buildin_func[] = {
 	BUILDIN_DEF2(rentalcountitem, "rentalcountitem4", "viiiiiiiirrr?"),
 
 	BUILDIN_DEF(getenchantgrade, "??"),
+	BUILDIN_DEF(setenchantgrade, "ii?"),
+	BUILDIN_DEF(getgearstep, "is"),
 
 	BUILDIN_DEF(mob_setidleevent, "is"),
 

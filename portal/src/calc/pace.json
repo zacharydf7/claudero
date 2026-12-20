@@ -5,6 +5,7 @@
   "trials": 2000,
   "bandHours": 20,
   "refinedPieces": 5,
+  "reforgedPieces": 7,
   "sealFrom": 7,
   "refineStretches": [
    {
@@ -215,9 +216,9 @@
    "band": "emberfall",
    "job": "Rune_Knight",
    "source": "Glasstorm Serpent (L119), 1.50% a kill, 1 on a respawn timer (drop alone: median 21 h, 90th percentile 69 h), or the Cash Shop",
-   "sure": 29.24,
+   "sure": 28.93,
    "median": 20.89,
-   "p90": 29.24
+   "p90": 28.93
   },
   {
    "item": 61518,
@@ -226,9 +227,9 @@
    "band": "emberfall",
    "job": "Royal_Guard",
    "source": "Heartfire (L112), 1.50% a kill, 1 on a respawn timer (drop alone: median 30 h, 90th percentile 98 h), or the Cash Shop",
-   "sure": 29.24,
-   "median": 29.24,
-   "p90": 29.24
+   "sure": 28.93,
+   "median": 28.93,
+   "p90": 28.93
   },
   {
    "item": 61508,
@@ -237,9 +238,9 @@
    "band": "emberfall",
    "job": "Warlock",
    "source": "Kindled Queen (L109), 1.50% a kill, 1 on a respawn timer (drop alone: median 21 h, 90th percentile 69 h), or the Cash Shop",
-   "sure": 29.24,
+   "sure": 28.93,
    "median": 20.89,
-   "p90": 29.24
+   "p90": 28.93
   },
   {
    "item": 61512,
@@ -248,9 +249,9 @@
    "band": "emberfall",
    "job": "Sorcerer",
    "source": "Glassmaw (L116), 1.50% a kill, 1 on a respawn timer (drop alone: median 21 h, 90th percentile 69 h), or the Cash Shop",
-   "sure": 29.24,
+   "sure": 28.93,
    "median": 20.89,
-   "p90": 29.24
+   "p90": 28.93
   },
   {
    "item": 61514,
@@ -259,9 +260,9 @@
    "band": "emberfall",
    "job": "Ranger",
    "source": "Old Stormfang (L118), 1.40% a kill, 1 on a respawn timer (drop alone: median 9.2 h, 90th percentile 30 h), or the Cash Shop",
-   "sure": 29.24,
+   "sure": 28.93,
    "median": 9.17,
-   "p90": 29.24
+   "p90": 28.93
   },
   {
    "item": 61523,
@@ -270,9 +271,9 @@
    "band": "emberfall",
    "job": "Minstrel",
    "source": "Squall Wisp (L117), 2.00% a kill, 1 on a respawn timer (drop alone: median 9.3 h, 90th percentile 30 h), or the Cash Shop",
-   "sure": 29.24,
+   "sure": 28.93,
    "median": 9.33,
-   "p90": 29.24
+   "p90": 28.93
   },
   {
    "item": 61526,
@@ -281,9 +282,9 @@
    "band": "emberfall",
    "job": "Wanderer",
    "source": "Glasstorm Serpent (L119), 1.50% a kill, 1 on a respawn timer (drop alone: median 21 h, 90th percentile 69 h), or the Cash Shop",
-   "sure": 29.24,
+   "sure": 28.93,
    "median": 20.89,
-   "p90": 29.24
+   "p90": 28.93
   },
   {
    "item": 61510,
@@ -292,9 +293,9 @@
    "band": "emberfall",
    "job": "Arch_Bishop",
    "source": "Sunfire Scarab (L113), 2.00% a kill, 1 on a respawn timer (drop alone: median 9.3 h, 90th percentile 30 h), or the Cash Shop",
-   "sure": 29.24,
+   "sure": 28.93,
    "median": 9.33,
-   "p90": 29.24
+   "p90": 28.93
   },
   {
    "item": 61530,
@@ -303,9 +304,9 @@
    "band": "emberfall",
    "job": "Arch_Bishop",
    "source": "Sunfire Scarab (L113), 2.00% a kill, 1 on a respawn timer (drop alone: median 9.3 h, 90th percentile 30 h), or the Cash Shop",
-   "sure": 29.24,
+   "sure": 28.93,
    "median": 9.33,
-   "p90": 29.24
+   "p90": 28.93
   },
   {
    "item": 61531,
@@ -314,9 +315,9 @@
    "band": "emberfall",
    "job": "Sura",
    "source": "Heartfire (L112), 1.50% a kill, 1 on a respawn timer (drop alone: median 30 h, 90th percentile 98 h), or the Cash Shop",
-   "sure": 29.24,
-   "median": 29.24,
-   "p90": 29.24
+   "sure": 28.93,
+   "median": 28.93,
+   "p90": 28.93
   },
   {
    "item": 61534,
@@ -325,9 +326,9 @@
    "band": "emberfall",
    "job": "Mechanic",
    "source": "Slag Tusker (L108), 1.40% a kill, 1 on a respawn timer (drop alone: median 9.2 h, 90th percentile 30 h), or the Cash Shop",
-   "sure": 29.24,
+   "sure": 28.93,
    "median": 9.17,
-   "p90": 29.24
+   "p90": 28.93
   },
   {
    "item": 61511,
@@ -336,9 +337,9 @@
    "band": "emberfall",
    "job": "Genetic",
    "source": "Glasshide Mammoth (L115), 1.40% a kill, 1 on a respawn timer (drop alone: median 9.2 h, 90th percentile 30 h), or the Cash Shop",
-   "sure": 29.24,
+   "sure": 28.93,
    "median": 9.17,
-   "p90": 29.24
+   "p90": 28.93
   },
   {
    "item": 61539,
@@ -347,9 +348,9 @@
    "band": "emberfall",
    "job": "Guillotine_Cross",
    "source": "Sunfire Scarab (L113), 2.00% a kill, 1 on a respawn timer (drop alone: median 9.3 h, 90th percentile 30 h), or the Cash Shop",
-   "sure": 29.24,
+   "sure": 28.93,
    "median": 9.33,
-   "p90": 29.24
+   "p90": 28.93
   },
   {
    "item": 61541,
@@ -358,20 +359,20 @@
    "band": "emberfall",
    "job": "Shadow_Chaser",
    "source": "Old Stormfang (L118), 1.40% a kill, 1 on a respawn timer (drop alone: median 9.2 h, 90th percentile 30 h), or the Cash Shop",
-   "sure": 29.24,
+   "sure": 28.93,
    "median": 9.17,
-   "p90": 29.24
+   "p90": 28.93
   },
   {
-   "item": 61516,
-   "name": "Sealed King's Blade",
+   "item": 61515,
+   "name": "Glasstorm Pike",
    "kind": "skill unique",
    "band": "glassfall",
    "job": "Rune_Knight",
-   "source": "The Sealed King (L125), 1.50% a kill, 1 on a respawn timer (drop alone: median 30 h, 90th percentile 98 h), or the Cash Shop",
-   "sure": 24.94,
-   "median": 24.94,
-   "p90": 24.94
+   "source": "Glasstorm Serpent (L119), 1.50% a kill, 1 on a respawn timer (drop alone: median 21 h, 90th percentile 69 h), or the Cash Shop",
+   "sure": 24.79,
+   "median": 20.89,
+   "p90": 24.79
   },
   {
    "item": 61518,
@@ -380,9 +381,9 @@
    "band": "glassfall",
    "job": "Royal_Guard",
    "source": "Heartfire (L112), 1.50% a kill, 1 on a respawn timer (drop alone: median 30 h, 90th percentile 98 h), or the Cash Shop",
-   "sure": 24.94,
-   "median": 24.94,
-   "p90": 24.94
+   "sure": 24.79,
+   "median": 24.79,
+   "p90": 24.79
   },
   {
    "item": 61508,
@@ -391,9 +392,9 @@
    "band": "glassfall",
    "job": "Warlock",
    "source": "Kindled Queen (L109), 1.50% a kill, 1 on a respawn timer (drop alone: median 21 h, 90th percentile 69 h), or the Cash Shop",
-   "sure": 24.94,
+   "sure": 24.79,
    "median": 20.89,
-   "p90": 24.94
+   "p90": 24.79
   },
   {
    "item": 61512,
@@ -402,9 +403,9 @@
    "band": "glassfall",
    "job": "Sorcerer",
    "source": "Glassmaw (L116), 1.50% a kill, 1 on a respawn timer (drop alone: median 21 h, 90th percentile 69 h), or the Cash Shop",
-   "sure": 24.94,
+   "sure": 24.79,
    "median": 20.89,
-   "p90": 24.94
+   "p90": 24.79
   },
   {
    "item": 61514,
@@ -413,9 +414,9 @@
    "band": "glassfall",
    "job": "Ranger",
    "source": "Old Stormfang (L118), 1.40% a kill, 1 on a respawn timer (drop alone: median 9.2 h, 90th percentile 30 h), or the Cash Shop",
-   "sure": 24.94,
+   "sure": 24.79,
    "median": 9.17,
-   "p90": 24.94
+   "p90": 24.79
   },
   {
    "item": 61523,
@@ -424,9 +425,9 @@
    "band": "glassfall",
    "job": "Minstrel",
    "source": "Squall Wisp (L117), 2.00% a kill, 1 on a respawn timer (drop alone: median 9.3 h, 90th percentile 30 h), or the Cash Shop",
-   "sure": 24.94,
+   "sure": 24.79,
    "median": 9.33,
-   "p90": 24.94
+   "p90": 24.79
   },
   {
    "item": 61526,
@@ -435,9 +436,9 @@
    "band": "glassfall",
    "job": "Wanderer",
    "source": "Glasstorm Serpent (L119), 1.50% a kill, 1 on a respawn timer (drop alone: median 21 h, 90th percentile 69 h), or the Cash Shop",
-   "sure": 24.94,
+   "sure": 24.79,
    "median": 20.89,
-   "p90": 24.94
+   "p90": 24.79
   },
   {
    "item": 61510,
@@ -446,9 +447,9 @@
    "band": "glassfall",
    "job": "Arch_Bishop",
    "source": "Sunfire Scarab (L113), 2.00% a kill, 1 on a respawn timer (drop alone: median 9.3 h, 90th percentile 30 h), or the Cash Shop",
-   "sure": 24.94,
+   "sure": 24.79,
    "median": 9.33,
-   "p90": 24.94
+   "p90": 24.79
   },
   {
    "item": 61530,
@@ -457,9 +458,9 @@
    "band": "glassfall",
    "job": "Arch_Bishop",
    "source": "Sunfire Scarab (L113), 2.00% a kill, 1 on a respawn timer (drop alone: median 9.3 h, 90th percentile 30 h), or the Cash Shop",
-   "sure": 24.94,
+   "sure": 24.79,
    "median": 9.33,
-   "p90": 24.94
+   "p90": 24.79
   },
   {
    "item": 61531,
@@ -468,9 +469,9 @@
    "band": "glassfall",
    "job": "Sura",
    "source": "Heartfire (L112), 1.50% a kill, 1 on a respawn timer (drop alone: median 30 h, 90th percentile 98 h), or the Cash Shop",
-   "sure": 24.94,
-   "median": 24.94,
-   "p90": 24.94
+   "sure": 24.79,
+   "median": 24.79,
+   "p90": 24.79
   },
   {
    "item": 61534,
@@ -479,9 +480,9 @@
    "band": "glassfall",
    "job": "Mechanic",
    "source": "Slag Tusker (L108), 1.40% a kill, 1 on a respawn timer (drop alone: median 9.2 h, 90th percentile 30 h), or the Cash Shop",
-   "sure": 24.94,
+   "sure": 24.79,
    "median": 9.17,
-   "p90": 24.94
+   "p90": 24.79
   },
   {
    "item": 61511,
@@ -490,9 +491,9 @@
    "band": "glassfall",
    "job": "Genetic",
    "source": "Glasshide Mammoth (L115), 1.40% a kill, 1 on a respawn timer (drop alone: median 9.2 h, 90th percentile 30 h), or the Cash Shop",
-   "sure": 24.94,
+   "sure": 24.79,
    "median": 9.17,
-   "p90": 24.94
+   "p90": 24.79
   },
   {
    "item": 61539,
@@ -501,9 +502,9 @@
    "band": "glassfall",
    "job": "Guillotine_Cross",
    "source": "Sunfire Scarab (L113), 2.00% a kill, 1 on a respawn timer (drop alone: median 9.3 h, 90th percentile 30 h), or the Cash Shop",
-   "sure": 24.94,
+   "sure": 24.79,
    "median": 9.33,
-   "p90": 24.94
+   "p90": 24.79
   },
   {
    "item": 61541,
@@ -512,31 +513,31 @@
    "band": "glassfall",
    "job": "Shadow_Chaser",
    "source": "Old Stormfang (L118), 1.40% a kill, 1 on a respawn timer (drop alone: median 9.2 h, 90th percentile 30 h), or the Cash Shop",
-   "sure": 24.94,
+   "sure": 24.79,
    "median": 9.17,
-   "p90": 24.94
+   "p90": 24.79
   },
   {
-   "item": 61516,
-   "name": "Sealed King's Blade",
+   "item": 61515,
+   "name": "Glasstorm Pike",
    "kind": "skill unique",
    "band": "tidefall",
    "job": "Rune_Knight",
-   "source": "The Sealed King (L125), 1.50% a kill, 1 on a respawn timer (drop alone: median 30 h, 90th percentile 98 h), or the Cash Shop",
-   "sure": 29.59,
-   "median": 29.52,
-   "p90": 29.59
+   "source": "Glasstorm Serpent (L119), 1.50% a kill, 1 on a respawn timer (drop alone: median 21 h, 90th percentile 69 h), or the Cash Shop",
+   "sure": 27.81,
+   "median": 20.89,
+   "p90": 27.81
   },
   {
-   "item": 61518,
-   "name": "Dawnbreaker's Vow",
+   "item": 61504,
+   "name": "Slagtusk Guard",
    "kind": "skill unique",
    "band": "tidefall",
    "job": "Royal_Guard",
-   "source": "Heartfire (L112), 1.50% a kill, 1 on a respawn timer (drop alone: median 30 h, 90th percentile 98 h), or the Cash Shop",
-   "sure": 29.59,
-   "median": 29.52,
-   "p90": 29.59
+   "source": "Slag Tusker (L108), 1.40% a kill, 1 on a respawn timer (drop alone: median 9.2 h, 90th percentile 30 h), or the Cash Shop",
+   "sure": 27.81,
+   "median": 9.17,
+   "p90": 27.81
   },
   {
    "item": 61508,
@@ -545,9 +546,9 @@
    "band": "tidefall",
    "job": "Warlock",
    "source": "Kindled Queen (L109), 1.50% a kill, 1 on a respawn timer (drop alone: median 21 h, 90th percentile 69 h), or the Cash Shop",
-   "sure": 29.59,
+   "sure": 27.81,
    "median": 20.89,
-   "p90": 29.59
+   "p90": 27.81
   },
   {
    "item": 61521,
@@ -556,9 +557,9 @@
    "band": "tidefall",
    "job": "Sorcerer",
    "source": "Cinderdrop (L106), 2.00% a kill, 1 on a respawn timer (drop alone: median 9.3 h, 90th percentile 30 h), or the Cash Shop",
-   "sure": 29.59,
+   "sure": 27.81,
    "median": 9.33,
-   "p90": 29.59
+   "p90": 27.81
   },
   {
    "item": 61514,
@@ -567,9 +568,9 @@
    "band": "tidefall",
    "job": "Ranger",
    "source": "Old Stormfang (L118), 1.40% a kill, 1 on a respawn timer (drop alone: median 9.2 h, 90th percentile 30 h), or the Cash Shop",
-   "sure": 29.59,
+   "sure": 27.81,
    "median": 9.17,
-   "p90": 29.59
+   "p90": 27.81
   },
   {
    "item": 61523,
@@ -578,9 +579,9 @@
    "band": "tidefall",
    "job": "Minstrel",
    "source": "Squall Wisp (L117), 2.00% a kill, 1 on a respawn timer (drop alone: median 9.3 h, 90th percentile 30 h), or the Cash Shop",
-   "sure": 29.59,
+   "sure": 27.81,
    "median": 9.33,
-   "p90": 29.59
+   "p90": 27.81
   },
   {
    "item": 61526,
@@ -589,9 +590,9 @@
    "band": "tidefall",
    "job": "Wanderer",
    "source": "Glasstorm Serpent (L119), 1.50% a kill, 1 on a respawn timer (drop alone: median 21 h, 90th percentile 69 h), or the Cash Shop",
-   "sure": 29.59,
+   "sure": 27.81,
    "median": 20.89,
-   "p90": 29.59
+   "p90": 27.81
   },
   {
    "item": 61510,
@@ -600,9 +601,9 @@
    "band": "tidefall",
    "job": "Arch_Bishop",
    "source": "Sunfire Scarab (L113), 2.00% a kill, 1 on a respawn timer (drop alone: median 9.3 h, 90th percentile 30 h), or the Cash Shop",
-   "sure": 29.59,
+   "sure": 27.81,
    "median": 9.33,
-   "p90": 29.59
+   "p90": 27.81
   },
   {
    "item": 61530,
@@ -611,9 +612,9 @@
    "band": "tidefall",
    "job": "Arch_Bishop",
    "source": "Sunfire Scarab (L113), 2.00% a kill, 1 on a respawn timer (drop alone: median 9.3 h, 90th percentile 30 h), or the Cash Shop",
-   "sure": 29.59,
+   "sure": 27.81,
    "median": 9.33,
-   "p90": 29.59
+   "p90": 27.81
   },
   {
    "item": 61531,
@@ -622,9 +623,9 @@
    "band": "tidefall",
    "job": "Sura",
    "source": "Heartfire (L112), 1.50% a kill, 1 on a respawn timer (drop alone: median 30 h, 90th percentile 98 h), or the Cash Shop",
-   "sure": 29.59,
-   "median": 29.52,
-   "p90": 29.59
+   "sure": 27.81,
+   "median": 27.81,
+   "p90": 27.81
   },
   {
    "item": 61534,
@@ -633,9 +634,9 @@
    "band": "tidefall",
    "job": "Mechanic",
    "source": "Slag Tusker (L108), 1.40% a kill, 1 on a respawn timer (drop alone: median 9.2 h, 90th percentile 30 h), or the Cash Shop",
-   "sure": 29.59,
+   "sure": 27.81,
    "median": 9.17,
-   "p90": 29.59
+   "p90": 27.81
   },
   {
    "item": 61511,
@@ -644,9 +645,9 @@
    "band": "tidefall",
    "job": "Genetic",
    "source": "Glasshide Mammoth (L115), 1.40% a kill, 1 on a respawn timer (drop alone: median 9.2 h, 90th percentile 30 h), or the Cash Shop",
-   "sure": 29.59,
+   "sure": 27.81,
    "median": 9.17,
-   "p90": 29.59
+   "p90": 27.81
   },
   {
    "item": 61539,
@@ -655,9 +656,9 @@
    "band": "tidefall",
    "job": "Guillotine_Cross",
    "source": "Sunfire Scarab (L113), 2.00% a kill, 1 on a respawn timer (drop alone: median 9.3 h, 90th percentile 30 h), or the Cash Shop",
-   "sure": 29.59,
+   "sure": 27.81,
    "median": 9.33,
-   "p90": 29.59
+   "p90": 27.81
   },
   {
    "item": 61541,
@@ -666,9 +667,9 @@
    "band": "tidefall",
    "job": "Shadow_Chaser",
    "source": "Old Stormfang (L118), 1.40% a kill, 1 on a respawn timer (drop alone: median 9.2 h, 90th percentile 30 h), or the Cash Shop",
-   "sure": 29.59,
+   "sure": 27.81,
    "median": 9.17,
-   "p90": 29.59
+   "p90": 27.81
   },
   {
    "item": 61173,
@@ -3207,43 +3208,43 @@
    "band": "emberfall",
    "from": 10,
    "to": 15,
-   "median": 9.6,
-   "p90": 13.2
+   "median": 8.87,
+   "p90": 12.2
   },
   {
    "band": "emberfall",
    "from": 15,
    "to": 20,
-   "median": 27.59,
-   "p90": 36.89
+   "median": 25.5,
+   "p90": 34.09
   },
   {
    "band": "glassfall",
    "from": 10,
    "to": 15,
-   "median": 8.94,
-   "p90": 12.29
+   "median": 8.71,
+   "p90": 11.97
   },
   {
    "band": "glassfall",
    "from": 15,
    "to": 20,
-   "median": 25.69,
-   "p90": 34.35
+   "median": 25.03,
+   "p90": 33.46
   },
   {
    "band": "tidefall",
    "from": 10,
    "to": 15,
-   "median": 8.96,
-   "p90": 12.31
+   "median": 8.69,
+   "p90": 11.95
   },
   {
    "band": "tidefall",
    "from": 15,
    "to": 20,
-   "median": 25.75,
-   "p90": 34.42
+   "median": 24.99,
+   "p90": 33.4
   }
  ],
  "marks": [
@@ -3324,46 +3325,46 @@
   },
   {
    "band": "emberfall",
-   "perHour": 17.96,
+   "perHour": 18.15,
    "chase": {
     "price": 525,
-    "hours": 40.52
+    "hours": 39.94
    },
    "sources": {
-    "shards": 5.96,
+    "shards": 6.12,
     "bestiary": 2.04,
-    "album": 2.21,
+    "album": 2.23,
     "collection": 0.38,
     "bounties": 7.38
    }
   },
   {
    "band": "glassfall",
-   "perHour": 21.05,
+   "perHour": 21.18,
    "chase": {
     "price": 525,
-    "hours": 32.71
+    "hours": 32.45
    },
    "sources": {
-    "shards": 5.84,
+    "shards": 5.94,
     "bestiary": 2.86,
-    "album": 2.81,
+    "album": 2.83,
     "collection": 0.45,
     "bounties": 9.1
    }
   },
   {
    "band": "tidefall",
-   "perHour": 17.75,
+   "perHour": 18.88,
    "chase": {
     "price": 525,
-    "hours": 41.19
+    "hours": 37.83
    },
    "sources": {
-    "shards": 5.06,
+    "shards": 5.94,
     "bestiary": 2.04,
-    "album": 1.35,
-    "collection": 0.35,
+    "album": 1.57,
+    "collection": 0.38,
     "bounties": 8.95
    }
   }
@@ -3755,9 +3756,9 @@
    "name": "Rough Tempering Stone",
    "dropChance": 0.36,
    "sources": "monsters, act instance chests, the Refiner for 8 Shard Dust",
-   "incomePerHour": 2.8577728776185225,
+   "incomePerHour": 2.9354473386183466,
    "needPerHour": 2.5,
-   "ratio": 1.14,
+   "ratio": 1.17,
    "dust": 8
   },
   {
@@ -3766,9 +3767,9 @@
    "name": "Tempering Stone",
    "dropChance": 0.31,
    "sources": "monsters, act instance chests, the Refiner for 15 Shard Dust",
-   "incomePerHour": 2.4608599779492835,
+   "incomePerHour": 2.5277463193657983,
    "needPerHour": 2.16375,
-   "ratio": 1.14,
+   "ratio": 1.17,
    "dust": 15
   },
   {
@@ -3777,9 +3778,9 @@
    "name": "Fine Tempering Stone",
    "dropChance": 0.49,
    "sources": "monsters, act instance chests, the Refiner for 25 Shard Dust",
-   "incomePerHour": 3.8897464167585447,
+   "incomePerHour": 3.9954699886749716,
    "needPerHour": 3.284375,
-   "ratio": 1.18,
+   "ratio": 1.22,
    "dust": 25
   },
   {
@@ -3788,9 +3789,9 @@
    "name": "Flawless Tempering Stone",
    "dropChance": 0.36,
    "sources": "monsters, act instance chests, the Refiner for 40 Shard Dust",
-   "incomePerHour": 2.8577728776185225,
+   "incomePerHour": 2.9354473386183466,
    "needPerHour": 2.399,
-   "ratio": 1.19,
+   "ratio": 1.22,
    "dust": 40
   },
   {
@@ -3799,20 +3800,20 @@
    "name": "Divine Tempering Stone",
    "dropChance": 0.5599999999999999,
    "sources": "monsters, act instance chests, the Refiner for 60 Shard Dust",
-   "incomePerHour": 4.4454244762954795,
+   "incomePerHour": 4.566251415628539,
    "needPerHour": 3.790625,
-   "ratio": 1.17,
+   "ratio": 1.2,
    "dust": 60
   },
   {
    "band": "emberfall",
    "item": 60420,
    "name": "Emberfall Tempering Stone",
-   "dropChance": 0.42,
+   "dropChance": 0.7000000000000001,
    "sources": "monsters (far more from mini-bosses and MVPs), the Refiner for 120 Shard Dust",
-   "incomePerHour": 3.3340683572216094,
-   "needPerHour": 3.2469,
-   "ratio": 1.03,
+   "incomePerHour": 5.707814269535674,
+   "needPerHour": 5.3469,
+   "ratio": 1.07,
    "dust": 120
   },
   {
@@ -3821,9 +3822,9 @@
    "name": "Warding Seal",
    "dropChance": 0.35000000000000003,
    "sources": "monsters (far more from elites, mini-bosses and MVPs), act instance chests, the Refiner for 150 Shard Dust",
-   "incomePerHour": 2.778390297684675,
+   "incomePerHour": 2.853907134767837,
    "needPerHour": 2.41045,
-   "ratio": 1.15,
+   "ratio": 1.18,
    "dust": 150
   },
   {
@@ -3832,7 +3833,7 @@
    "name": "Shard Dust",
    "dropChance": 0,
    "sources": "salvaging gear drops, instance and Map Star chests, Venture payouts",
-   "incomePerHour": 213.38037486218306,
+   "incomePerHour": 219.1800679501699,
    "needPerHour": 0,
    "ratio": null
   },
@@ -3840,77 +3841,77 @@
    "band": "glassfall",
    "item": 60051,
    "name": "Rough Tempering Stone",
-   "dropChance": 0.4,
+   "dropChance": 0.37,
    "sources": "monsters, act instance chests, the Refiner for 8 Shard Dust",
-   "incomePerHour": 3.1135135135135132,
+   "incomePerHour": 2.9274725274725277,
    "needPerHour": 2.5,
-   "ratio": 1.25,
+   "ratio": 1.17,
    "dust": 8
   },
   {
    "band": "glassfall",
    "item": 60052,
    "name": "Tempering Stone",
-   "dropChance": 0.35000000000000003,
+   "dropChance": 0.32,
    "sources": "monsters, act instance chests, the Refiner for 15 Shard Dust",
-   "incomePerHour": 2.724324324324324,
+   "incomePerHour": 2.531868131868132,
    "needPerHour": 2.16375,
-   "ratio": 1.26,
+   "ratio": 1.17,
    "dust": 15
   },
   {
    "band": "glassfall",
    "item": 60053,
    "name": "Fine Tempering Stone",
-   "dropChance": 0.54,
+   "dropChance": 0.51,
    "sources": "monsters, act instance chests, the Refiner for 25 Shard Dust",
-   "incomePerHour": 4.203243243243243,
+   "incomePerHour": 4.035164835164836,
    "needPerHour": 3.284375,
-   "ratio": 1.28,
+   "ratio": 1.23,
    "dust": 25
   },
   {
    "band": "glassfall",
    "item": 60054,
    "name": "Flawless Tempering Stone",
-   "dropChance": 0.4,
+   "dropChance": 0.37,
    "sources": "monsters, act instance chests, the Refiner for 40 Shard Dust",
-   "incomePerHour": 3.1135135135135132,
+   "incomePerHour": 2.9274725274725277,
    "needPerHour": 2.399,
-   "ratio": 1.3,
+   "ratio": 1.22,
    "dust": 40
   },
   {
    "band": "glassfall",
    "item": 60055,
    "name": "Divine Tempering Stone",
-   "dropChance": 0.62,
+   "dropChance": 0.58,
    "sources": "monsters, act instance chests, the Refiner for 60 Shard Dust",
-   "incomePerHour": 4.8259459459459455,
+   "incomePerHour": 4.589010989010989,
    "needPerHour": 3.790625,
-   "ratio": 1.27,
+   "ratio": 1.21,
    "dust": 60
   },
   {
    "band": "glassfall",
    "item": 60421,
    "name": "Glassfall Tempering Stone",
-   "dropChance": 0.45999999999999996,
+   "dropChance": 0.73,
    "sources": "monsters (far more from mini-bosses and MVPs), the Refiner for 120 Shard Dust",
-   "incomePerHour": 3.5805405405405404,
-   "needPerHour": 3.2469,
-   "ratio": 1.1,
+   "incomePerHour": 5.775824175824176,
+   "needPerHour": 5.3469,
+   "ratio": 1.08,
    "dust": 120
   },
   {
    "band": "glassfall",
    "item": 60056,
    "name": "Warding Seal",
-   "dropChance": 0.38999999999999996,
+   "dropChance": 0.36,
    "sources": "monsters (far more from elites, mini-bosses and MVPs), act instance chests, the Refiner for 150 Shard Dust",
-   "incomePerHour": 3.0356756756756753,
+   "incomePerHour": 2.8483516483516484,
    "needPerHour": 2.41045,
-   "ratio": 1.26,
+   "ratio": 1.18,
    "dust": 150
   },
   {
@@ -3919,7 +3920,7 @@
    "name": "Shard Dust",
    "dropChance": 0,
    "sources": "salvaging gear drops, instance and Map Star chests, Venture payouts",
-   "incomePerHour": 209.2281081081081,
+   "incomePerHour": 212.67692307692312,
    "needPerHour": 0,
    "ratio": null
   },
@@ -3927,77 +3928,77 @@
    "band": "tidefall",
    "item": 60051,
    "name": "Rough Tempering Stone",
-   "dropChance": 0.45999999999999996,
+   "dropChance": 0.37,
    "sources": "monsters, act instance chests, the Refiner for 8 Shard Dust",
-   "incomePerHour": 3.101123595505618,
+   "incomePerHour": 2.930693069306931,
    "needPerHour": 2.5,
-   "ratio": 1.24,
+   "ratio": 1.17,
    "dust": 8
   },
   {
    "band": "tidefall",
    "item": 60052,
    "name": "Tempering Stone",
-   "dropChance": 0.4,
+   "dropChance": 0.32,
    "sources": "monsters, act instance chests, the Refiner for 15 Shard Dust",
-   "incomePerHour": 2.696629213483146,
+   "incomePerHour": 2.5346534653465347,
    "needPerHour": 2.16375,
-   "ratio": 1.25,
+   "ratio": 1.17,
    "dust": 15
   },
   {
    "band": "tidefall",
    "item": 60053,
    "name": "Fine Tempering Stone",
-   "dropChance": 0.62,
+   "dropChance": 0.51,
    "sources": "monsters, act instance chests, the Refiner for 25 Shard Dust",
-   "incomePerHour": 4.179775280898876,
+   "incomePerHour": 4.03960396039604,
    "needPerHour": 3.284375,
-   "ratio": 1.27,
+   "ratio": 1.23,
    "dust": 25
   },
   {
    "band": "tidefall",
    "item": 60054,
    "name": "Flawless Tempering Stone",
-   "dropChance": 0.45999999999999996,
+   "dropChance": 0.37,
    "sources": "monsters, act instance chests, the Refiner for 40 Shard Dust",
-   "incomePerHour": 3.101123595505618,
+   "incomePerHour": 2.930693069306931,
    "needPerHour": 2.399,
-   "ratio": 1.29,
+   "ratio": 1.22,
    "dust": 40
   },
   {
    "band": "tidefall",
    "item": 60055,
    "name": "Divine Tempering Stone",
-   "dropChance": 0.7100000000000001,
+   "dropChance": 0.58,
    "sources": "monsters, act instance chests, the Refiner for 60 Shard Dust",
-   "incomePerHour": 4.786516853932585,
+   "incomePerHour": 4.594059405940594,
    "needPerHour": 3.790625,
-   "ratio": 1.26,
+   "ratio": 1.21,
    "dust": 60
   },
   {
    "band": "tidefall",
    "item": 60422,
    "name": "Tidefall Tempering Stone",
-   "dropChance": 0.53,
+   "dropChance": 0.73,
    "sources": "monsters (far more from mini-bosses and MVPs), the Refiner for 120 Shard Dust",
-   "incomePerHour": 3.5730337078651684,
-   "needPerHour": 3.2469,
-   "ratio": 1.1,
+   "incomePerHour": 5.782178217821782,
+   "needPerHour": 5.3469,
+   "ratio": 1.08,
    "dust": 120
   },
   {
    "band": "tidefall",
    "item": 60056,
    "name": "Warding Seal",
-   "dropChance": 0.44999999999999996,
+   "dropChance": 0.36,
    "sources": "monsters (far more from elites, mini-bosses and MVPs), act instance chests, the Refiner for 150 Shard Dust",
-   "incomePerHour": 3.033707865168539,
+   "incomePerHour": 2.8514851485148514,
    "needPerHour": 2.41045,
-   "ratio": 1.26,
+   "ratio": 1.18,
    "dust": 150
   },
   {
@@ -4006,7 +4007,7 @@
    "name": "Shard Dust",
    "dropChance": 0,
    "sources": "salvaging gear drops, instance and Map Star chests, Venture payouts",
-   "incomePerHour": 181.21348314606743,
+   "incomePerHour": 212.91089108910896,
    "needPerHour": 0,
    "ratio": null
   }

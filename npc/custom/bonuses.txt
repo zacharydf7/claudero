@@ -435,18 +435,19 @@ function	script	F_AffixPool	{
 	return 0;
 }
 
-// callfunc "F_AddBonuses", <item>, <ids>, <values>, <count>{, <crafted>{, <group>}}: adds <count> random bonuses for
-// the base item <item> to the <ids> and <values> arrays (its current bonuses, which may be empty), skipping options
-// already in them. Each picks a family by its weight in the item's pool, then one of the family's options, with a
-// value for the item's tier, capped by the attached player's level (F_RollTier), rolled like a Rare's when the item
+// callfunc "F_AddBonuses", <item>, <ids>, <values>, <count>{, <crafted>{, <group>{, <step>}}}: adds <count> random
+// bonuses for the base item <item> to the <ids> and <values> arrays (its current bonuses, which may be empty), skipping
+// options already in them. Each picks a family by its weight in the item's pool, then one of the family's options, with
+// a value for the item's tier, capped by the attached player's level (F_RollTier), rolled like a Rare's when the item
 // ends up with 3 or more, and in the crafted range when <crafted> is true (see F_BonusValue). Adds fewer when the pool
 // runs out. <group>, a catalyst's option IDs separated by spaces (crafting.txt), makes one bonus in three come from the
-// group's options the item can still roll (F_GroupPick).
+// group's options the item can still roll (F_GroupPick). <step> is the item's gear step (F_RangeEnd).
 function	script	F_AddBonuses	{
 	// Weighing every family takes more loop steps than the script engine's runaway-loop guard allows.
 	freeloop(1);
 	.@pool = callfunc("F_AffixPool", getarg(0));
-	.@tier = callfunc("F_RollTier", callfunc("F_ItemTier", getarg(0)));
+	.@step = getarg(6, 0);
+	.@tier = callfunc("F_RollTier", callfunc("F_ItemTier", getarg(0), .@step), .@step);
 	.@families = getvariableofnpc(.Families, "Affixes");
 	.@count = getarraysize(getarg(1));
 	for (.@i = 0; .@i < .@count; .@i++)
@@ -512,7 +513,7 @@ function	script	F_AddBonuses	{
 		.@have[.@count + .@n] = .@id;
 		set getelementofarray(getarg(1), .@count + .@n), .@id;
 		set getelementofarray(getarg(2), .@count + .@n), callfunc("F_BonusValue", .@id, .@tier,
-			.@count + getarg(3) >= 3, getarg(4, 0));
+			.@count + getarg(3) >= 3, getarg(4, 0), .@step);
 	}
 	return;
 }
@@ -583,14 +584,15 @@ function	script	F_GroupPick	{
 	return .@open[rand(getarraysize(.@open))];
 }
 
-// callfunc("F_ItemTier", <item>): the base item's tier, 1 to 6. Gear that needs level 170 or more is tier 6, and gear
-// that needs level 100 or more tier 5 (#183); below that, the shop price sets tiers 1 to 4. Better bases roll bigger
-// bonuses, and monsters drop gear of their own tier (loot.txt).
+// callfunc("F_ItemTier", <item>{, <step>}): the base item's tier, 1 to 6. Gear that needs level 170 or more is tier 6,
+// and gear that needs level 100 or more tier 5 (#183), as is any gear re-forged to a gear step (F_Reforge,
+// crafting.txt); below that, the shop price sets tiers 1 to 4. Better bases roll bigger bonuses, and monsters drop gear
+// of their own tier (loot.txt).
 function	script	F_ItemTier	{
 	.@level = getiteminfo(getarg(0), ITEMINFO_EQUIPLEVELMIN);
 	if (.@level >= 170)
 		return 6;
-	if (.@level >= 100)
+	if (.@level >= 100 || getarg(1, 0))
 		return 5;
 	.@buy = getiteminfo(getarg(0), ITEMINFO_BUY);
 	if (.@buy >= 45000)
@@ -602,9 +604,9 @@ function	script	F_ItemTier	{
 	return 1;
 }
 
-// callfunc("F_RollTier", <tier>): the tier the attached player rolls bonuses at on an item of tier <tier>: no higher
-// than the player's level allows (#183; .@top holds the highest level of tiers 1 to 5). With no player attached, <tier>
-// itself.
+// callfunc("F_RollTier", <tier>{, <step>}): the tier the attached player rolls bonuses at on an item of tier <tier>: no
+// higher than the player's level allows (#183; .@top holds the highest level of tiers 1 to 5). With no player attached,
+// <tier> itself.
 function	script	F_RollTier	{
 	if (!playerattached())
 		return getarg(0);
@@ -612,20 +614,35 @@ function	script	F_RollTier	{
 	.@cap = 1;
 	while (.@cap < 6 && BaseLevel > .@top[.@cap - 1])
 		.@cap++;
+	// Wearing a re-forged item takes its step's level, so the steps' ranges in tier 5 are already open.
+	if (getarg(1, 0))
+		.@cap = max(.@cap, 5);
 	return min(getarg(0), .@cap);
 }
 
-// callfunc("F_BonusValue", <id>, <tier>{, <rare>{, <crafted>}}): a random value for the option <id> on an item of
-// tier <tier>, in its family's range, or 0 for an option in no family. A Rare item (3 or more bonuses) rolls twice and
-// keeps the better. A crafted bonus (one a shard adds or rerolls, crafting.txt) rolls from the middle of the range to a
-// quarter past its top (#73), so crafting is the only way past the top of the drop range.
+// callfunc("F_RangeEnd", <family>, <tier>, <step>, <end>): the low (<end> 0) or high (1) end of the affix family's drop
+// range on an item of tier <tier>. The third-class bands' gear steps all lie in tier 5, each some way from its range to
+// tier 6's (db/gear_steps.yml).
+function	script	F_RangeEnd	{
+	.@i = getarg(0) * 12 + getarg(1) * 2 - 2 + getarg(3);
+	.@value = getelementofarray(getvariableofnpc(.Range, "Affixes"), .@i);
+	if (getarg(1) == 5)
+		.@value += (getelementofarray(getvariableofnpc(.Range, "Affixes"), .@i + 2) - .@value)
+			* getgearstep(getarg(2), "Range") / 100;
+	return .@value;
+}
+
+// callfunc("F_BonusValue", <id>, <tier>{, <rare>{, <crafted>{, <step>}}}): a random value for the option <id> on an item
+// of tier <tier> and gear step <step>, in its family's range (F_RangeEnd), or 0 for an option in no family. A Rare item
+// (3 or more bonuses) rolls twice and keeps the better. A crafted bonus (one a shard adds or rerolls, crafting.txt)
+// rolls from the middle of the range to a quarter past its top (#73), so crafting is the only way past the top of the
+// drop range.
 function	script	F_BonusValue	{
 	.@family = getelementofarray(getvariableofnpc(.FamilyOf, "Affixes"), getarg(0)) - 1;
 	if (.@family < 0)
 		return 0;
-	.@i = .@family * 12 + getarg(1) * 2 - 2;
-	.@low = getelementofarray(getvariableofnpc(.Range, "Affixes"), .@i);
-	.@high = getelementofarray(getvariableofnpc(.Range, "Affixes"), .@i + 1);
+	.@low = callfunc("F_RangeEnd", .@family, getarg(1), getarg(4, 0), 0);
+	.@high = callfunc("F_RangeEnd", .@family, getarg(1), getarg(4, 0), 1);
 	if (getarg(3, 0)) {
 		.@low = (.@low + .@high + 1) / 2;
 		.@high += max(1, .@high / 4);
@@ -651,6 +668,16 @@ function	script	F_RefineScale	{
 	return 100 + 10 * min(.@refine, 10) + 5 * max(.@refine - 10, 0);
 }
 
+// callfunc("F_StepScale", <item ID>, <step>): the percentage of its own bonuses a unique gives at a gear step, which
+// multiplies what refining gives (F_RefineScale), as pc_refine_scale in src/map/pc.cpp works it out. An endgame unique
+// starts at step 1, so it gets what a later step gives beyond that.
+function	script	F_StepScale	{
+	if (!getarg(1) || !callfunc("F_RefineScales", getarg(0)))
+		return 100;
+	return 100 + getgearstep(getarg(1), "Bonus")
+		- (callfunc("F_IsEndgame", getarg(0)) ? getgearstep(1, "Bonus") : 0);
+}
+
 // callfunc("F_IsEndgame", <item ID>): whether the item is an endgame unique, one that needs level 100 or more. Those
 // have fixed bonuses and fusion slots (F_Fuse, crafting.txt) where others have rolled bonuses.
 function	script	F_IsEndgame	{
@@ -658,13 +685,14 @@ function	script	F_IsEndgame	{
 	return .@id >= 61000 && .@id < 62000 && getiteminfo(.@id, ITEMINFO_EQUIPLEVELMIN) >= 100;
 }
 
-// callfunc("F_RolledScale", <item ID>, <refine level>): the same percentage for the item's rolled bonuses: on a unique
-// or mythic they stop growing at +10, an endgame unique's fused ones never grow, and other gear's keep their values.
+// callfunc("F_RolledScale", <item ID>, <refine level>{, <step>}): the same percentage for the item's rolled bonuses, its
+// gear step included (F_StepScale): on a unique or mythic they stop growing with refining at +10, an endgame unique's
+// fused ones never grow, and other gear's keep their values.
 function	script	F_RolledScale	{
 	if (!callfunc("F_RefineScales", getarg(0)) || callfunc("F_IsEndgame", getarg(0)))
 		return 100;
 	.@refine = getarg(1);
-	return callfunc("F_RefineScale", min(.@refine, 10));
+	return callfunc("F_RefineScale", min(.@refine, 10)) * callfunc("F_StepScale", getarg(0), getarg(2, 0)) / 100;
 }
 
 // callfunc("F_EquippedBonus", <id>): the sum of the bonus <id>'s values over the attached player's equipped items, on a
@@ -690,7 +718,8 @@ function	script	F_EquippedBonus	{
 				break;
 			if (.@id == getarg(0))
 				.@sum += (getequiprandomoption(.@slot, .@i, ROA_VALUE)
-					* callfunc("F_RolledScale", getequipid(.@slot), getequiprefinerycnt(.@slot)) + 50) / 100;
+					* callfunc("F_RolledScale", getequipid(.@slot), getequiprefinerycnt(.@slot),
+					getenchantgrade(.@slot)) + 50) / 100;
 		}
 	}
 	return .@sum;

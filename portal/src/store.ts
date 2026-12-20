@@ -53,7 +53,7 @@ export interface WebRequest {
   id: number;
   charId: number;
   kind: "ParagonSpend" | "ParagonReset" | "HallDonate" | "ShardBuy" | "ShardUp" | "StoneSell" | "StoneMarks"
-    | "UniqueBuy" | "Refine" | "Fuse" | "PullCards" | "Salvage" | "SalvageOne" | "Craft" | "Reset" | "StatUp"
+    | "UniqueBuy" | "Refine" | "Reforge" | "Fuse" | "PullCards" | "Salvage" | "SalvageOne" | "Craft" | "Reset" | "StatUp"
     | "SkillUp" | "SkillPlan" | "AlbumRegister" | "AlbumRank" | "AlbumTrade" | "AlbumSalvage"
     | "LockerBuy" | "LockerGrow" | "LockerName" | "LockerKinds" | "RestockBuy" | "LootKeep" | "RelicBuy" | "RelicDust";
   arg: string;
@@ -186,6 +186,8 @@ export interface ItemStack {
   equip: number;
   identified: boolean;
   refine: number;
+  /** The gear step re-forging took it to (db/gear_steps.yml), 1 for Emberfall; 0 for none. */
+  step: number;
   broken: boolean;
   /** card0 to card3: the cards in its slots, unless card0 marks a made item or a pet egg (see slotCards). */
   cards: number[];
@@ -348,6 +350,8 @@ export interface Store {
   /** How many times in a row refining each of these items, by unique ID, has failed (npc/custom/refiner.txt); one that
    * isn't listed has none. */
   refineFails(uniqueIds: string[]): Promise<Map<string, number>>;
+  /** The highest gear step the account has re-forged to, by kind of slot (#ReforgeBest, as gearKind numbers them). */
+  accountReforged(accountId: number): Promise<number[]>;
   /** The items in one of the account's storages, by the game's storage id: 0 (the default) for Kafra storage, 1 to 3
    * for the Storehouse storage tabs, 4 for the Gear Locker and 5 to 9 for the bought lockers. */
   storageItems(accountId: number, storage?: number): Promise<ItemStack[]>;

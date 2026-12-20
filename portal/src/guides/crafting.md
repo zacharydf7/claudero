@@ -21,6 +21,9 @@ the tier your bonuses roll at: tier 1 up to level 40, tier 2 up to 70, tier 3 up
 199 and tier 6 from 200. When a shard adds or rerolls a bonus, its value lands between the middle of the drop range and
 a quarter above its top, so only crafting can go past the best a drop rolls.
 
+From level 105 on, you don't have to replace gear to keep up: the Artisan can
+[re-forge it into each new area](#re-forging-gear).
+
 ## Skill bonuses
 
 Third, fourth and expanded classes can roll bonuses for their own skills, on drops and from shards alike: more damage
@@ -114,7 +117,8 @@ wearing, for 300,000 zeny. The Crafting page does it too. The piece is gone for 
 
 - **What fits:** an identified piece for the same slot that has at least 1 bonus and that the Salvager would take. Any
   weapon fits a weapon.
-- **How strong:** the bonus keeps its value, up to the best a Tier 5 drop can have.
+- **How strong:** the bonus keeps its value, up to the best a Tier 5 drop can have. Re-forging the unique raises that
+  limit, and the bonuses it already holds with it.
 - **How many:** one, and a second once the unique is at +20. Fusing into a filled slot replaces the bonus there, and a
   unique can't hold the same bonus twice.
 - **Refining** doesn't raise fused bonuses, and a corrupted unique can't take any more.
@@ -163,9 +167,9 @@ same. The item keeps its refine and bonuses, and pair bonuses still work whichev
 ## Salvaging
 
 **Salvage gear for Shard Dust** breaks gear and charms that monsters drop into Shard Dust: the item's tier in dust, and
-as much again for each bonus. It never takes uniques, set items, or anything worn, marked as a favorite, refined, carded
-or rented. You can salvage one item, or in bulk all plain gear, all plain and Magic gear, or all gear with Rare
-included; the Artisan tells you the total first. Masterworks give twice the dust, but only one at a time.
+as much again for each bonus. It never takes uniques, set items, or anything worn, marked as a favorite, refined,
+re-forged, carded or rented. You can salvage one item, or in bulk all plain gear, all plain and Magic gear, or all gear
+with Rare included; the Artisan tells you the total first. Masterworks give twice the dust, but only one at a time.
 
 The same menu trades dust for shards: Awakening 10, Growth 30, Ascension 80, Turmoil 40, Radiant 250, Corruption 300 and
 Socket 60. **Trade shards up** turns 4 of a shard into 1 of the next one up, in the order Awakening, Growth, Ascension,
@@ -211,6 +215,33 @@ fused bonus.
 Tooltips show base values, so ask the Artisan for your gear's refined bonuses, or type `@refined`.
 
 A +20 item gives whoever wears it a golden aura. `@aura` hides it or shows it again.
+
+## Re-forging gear
+
+**Re-forge gear into a new area** takes a piece you're wearing into Emberfall, then Glassfall, then Tidefall, so the gear
+you've built up stays good there. It always works, and the piece keeps its refine level, cards and bonuses. The
+[Crafting page](/crafting) shows every new value before you pay.
+
+It starts once you've beaten the Valkyrie Queen in Act 5:
+
+- **Emberfall, from level 105:** +10% base ATK, MATK and DEF.
+- **Glassfall, from level 112:** +20% base ATK, MATK and DEF.
+- **Tidefall, from level 125:** +30% base ATK, MATK and DEF.
+
+Each step replaces the one before, and wearing the piece then takes that level.
+
+- **Cost:** 6 of the area's own Tempering Stones and no zeny. It's 3 once your account has taken gear for the same slot
+  that far, so replacing a piece later costs half.
+- **What works:** weapons, shields, armor, garments, shoes, headgear and accessories with at least 1 random bonus,
+  Masterworks included, and Celestial uniques. Corrupted pieces work too. Gear from any act goes
+  straight to Emberfall.
+- **Random bonuses** move up to the new area's range and keep their place in it: a bonus that was near the top stays
+  near the top. Shards you use on the piece afterward roll in the new range too.
+- **Celestial uniques** start out as Emberfall gear, so their first re-forge is to Glassfall. Their own bonuses go up by
+  5% there and 10% in Tidefall, on top of refining, and fused bonuses move up like random ones.
+- **Forest Hunter's Recurve, Vesper's Shroud and Agathe's Rosary** are the only uniques from the acts that re-forge,
+  because their skills are still among a third class's best. Their bonuses go up by 10%, 15% and 20%.
+- **What doesn't:** charms, set items, mythics and every other unique. Re-forged gear can't be salvaged or fused away.
 
 ## Pulling cards
 

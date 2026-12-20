@@ -1889,6 +1889,10 @@ uint8 pc_isequip( const map_session_data* sd, int32 n )
 		return ITEM_EQUIP_ACK_FAILLEVEL;
 	if(item->elvmax && sd->status.base_level > static_cast<uint32>(item->elvmax))
 		return ITEM_EQUIP_ACK_FAILLEVEL;
+	// Custom: a re-forged item takes its step's level (gear_steps.yml).
+	std::shared_ptr<s_gear_step> step = gear_step_db.find(sd->inventory.u.items_inventory[n].enchantgrade);
+	if (step != nullptr && sd->status.base_level < step->level)
+		return ITEM_EQUIP_ACK_FAILLEVEL;
 	if(item->sex != SEX_BOTH && sd->status.sex != item->sex)
 		return ITEM_EQUIP_ACK_FAIL;
 
@@ -15837,7 +15841,8 @@ int32 current_refine_scale = 0;
  * as much. Rolled bonuses stop growing at +10, and an endgame unique's fused ones (a unique that needs level 100 or
  * more, F_IsEndgame in npc/custom/bonuses.txt) don't grow at all. Only uniques (61000-61999) and mythics (66000-66999)
  * scale, socketed copies included; other gear gets just refining's usual ATK or DEF. F_RefineScale and F_RolledScale
- * (npc/custom/bonuses.txt) follow it.
+ * (npc/custom/bonuses.txt) follow it. Re-forging multiplies both by the item's step (gear_steps.yml, F_StepScale): an
+ * endgame unique starts at step 1, and its fused bonuses were rescaled as the item was re-forged.
  * @param pos Equip positions of the item
  * @param rolled Whether the bonus is one of the item's random options
  * @return The percentage, or 0 when nothing scales
@@ -15854,10 +15859,18 @@ int32 pc_refine_scale( const map_session_data* sd, uint32 pos, bool rolled ){
 
 		if( ( nameid >= 61000 && nameid < 62000 ) || ( nameid >= 66000 && nameid < 67000 ) ){
 			int32 refine = sd->inventory.u.items_inventory[index].refine;
+			bool endgame = nameid < 62000 && sd->inventory_data[index]->elv >= 100;
 
-			if( rolled && nameid < 62000 && sd->inventory_data[index]->elv >= 100 )
+			if( rolled && endgame )
 				return 100;
-			return 100 + 10 * min( refine, 10 ) + ( rolled ? 0 : 5 * max( refine - 10, 0 ) );
+
+			int32 scale = 100 + 10 * min( refine, 10 ) + ( rolled ? 0 : 5 * max( refine - 10, 0 ) );
+			std::shared_ptr<s_gear_step> step = gear_step_db.find( sd->inventory.u.items_inventory[index].enchantgrade );
+			std::shared_ptr<s_gear_step> first = gear_step_db.find( ENCHANTGRADE_D );
+
+			if( step == nullptr )
+				return scale;
+			return scale * ( 100 + step->bonus - ( endgame && first != nullptr ? first->bonus : 0 ) ) / 100;
 		}
 	}
 	return 0;

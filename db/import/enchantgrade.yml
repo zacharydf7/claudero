@@ -1,0 +1,6 @@
+# Re-forging keeps an item's gear step in its enchant grade (db/gear_steps.yml), so no grade gives the official bonuses.
+
+Header:
+  Type: ENCHANTGRADE_DB
+  Version: 3
+  Clear: true

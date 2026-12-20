@@ -7,7 +7,8 @@ const item = (id: number, name: string, type: string) => ({ id, name, type, weig
 const DATABASE = indexDatabase({ items: [item(501, "Red Potion", "Healing"), item(601, "Fly Wing", "Delayconsume"),
   item(717, "Blue Gemstone", "Etc"), item(1201, "Knife", "Weapon"), item(60010, "Health Potion", "Healing")],
   monsters: [], maps: [], options: {}, mapNames: {}, acts: [], riftWeekly: 10 });
-const STACK = { itemId: 501, amount: 1, equip: 0, identified: true, refine: 0, broken: false, cards: [0, 0, 0, 0],
+const STACK = { itemId: 501, amount: 1, equip: 0, identified: true, refine: 0, step: 0, broken: false,
+  cards: [0, 0, 0, 0],
   options: [] as [number, number][], uniqueId: "0", favorite: false, rental: false, locks: 0 };
 const LIST = [{ itemId: 501, amount: 50 }, { itemId: 601, amount: 10 }];
 

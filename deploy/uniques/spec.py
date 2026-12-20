@@ -4455,6 +4455,11 @@ if (.@race != @trophyrace || .@n != @trophy) {
 }''', look=5185, stats={'Defense': 5}),
 ]
 
+# The older skills that rank among a third class's top three in the calculator (portal/src/calc/report.ts), so the Act
+# uniques built around them may be re-forged past level 99 (PROGRESSION.md, Uniques and mythics).
+OLDER_SKILLS = ('AC_DOUBLE', 'AS_SONICBLOW', 'PR_MAGNUS')
+REFORGED = [u for u in UNIQUES if u.level < 100 and u.skills and u.skills[0] in OLDER_SKILLS]
+
 # Skills that hand-written uniques support from npc/custom/uniques.txt rather than their item scripts.
 HAND_WRITTEN = {'MG_SAFETYWALL': ['Ironwood Staff'], 'PR_SANCTUARY': ['Robe of the Pilgrim Saint'],
                 'KN_TWOHANDQUICKEN': ['Ruinous Claymore'], 'WZ_METEOR': ['Starlight Pendant'],

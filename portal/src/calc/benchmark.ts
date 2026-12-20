@@ -13,7 +13,7 @@ import {
   type Stat, STATS, type Status, trainedClass,
 } from "./status.ts";
 import { readFileSync } from "node:fs";
-import { loadCrafting } from "../crafting.ts";
+import { dropRange, loadCrafting } from "../crafting.ts";
 import { loadSkills, type SkillData, statCost } from "../skills.ts";
 
 export type Band = {
@@ -464,15 +464,17 @@ function withPiece(build: Build, slot: Slot, change: (piece: Equipped) => Equipp
 type Affix = { id: number; value: number; family: number };
 
 /**
- * Each affix family's options that the pool can roll, at the median of the tier's range, leaving out those aimed at a
- * race, size or element none of the mix's monsters has, or at another skill than the build's main one.
+ * Each affix family's options that the pool can roll, at the median of the tier's range at the gear step, leaving out
+ * those aimed at a race, size or element none of the mix's monsters has, or at another skill than the build's main one.
  */
-function affixCandidates(game: Game, pool: number, tier: number, mix: Mix, main: string | undefined): Affix[] {
+function affixCandidates(game: Game, pool: number, tier: number, step: number | undefined, mix: Mix,
+  main: string | undefined): Affix[] {
   const targets = mix.map(({ monster }) => targetOf(monster));
   const out: Affix[] = [];
   crafting.families.forEach((family, index) => {
     if (!family.weights[pool] || family.exclusive) return;
-    const value = Math.trunc((family.ranges[tier * 2 - 2] + family.ranges[tier * 2 - 1]) / 2);
+    const [low, high] = dropRange(family, tier, game.gearStep(step)?.range);
+    const value = Math.trunc((low + high) / 2);
     if (value <= 0) return;
     for (const id of family.options) {
       const script = game.data.options[String(id)] ?? "";
@@ -490,21 +492,22 @@ function affixCandidates(game: Game, pool: number, tier: number, mix: Mix, main:
   return out;
 }
 
-/** The kit's gear at a level: plain bases at +refine, before affixes and cards. */
-function baseGear(game: Game, kit: Kit, level: number, refine: number): Equipped[] {
+/** The kit's gear at a level: plain bases at +refine, re-forged to the gear step, before affixes and cards. */
+function baseGear(game: Game, kit: Kit, level: number, refine: number, step?: number): Equipped[] {
   const magic = MAGIC_WEAPONS.has(kit.weapon);
   const equipment: Equipped[] = [];
   if (kit.weapon !== "Fist") {
     const weapon = pickBase(game, level, kit.job, (item) => item.type === "Weapon" && item.subType === kit.weapon,
       (item) => magic ? (item.matk ?? 0) : (item.atk ?? 0));
-    if (weapon) equipment.push({ slot: "EQI_HAND_R", item: weapon.id, refine, cards: [], options: [] });
+    if (weapon) equipment.push({ slot: "EQI_HAND_R", item: weapon.id, refine, step, cards: [], options: [] });
   }
   if (kit.ammo) equipment.push({ slot: "EQI_AMMO", item: game.itemsByAegis.get(kit.ammo)!.id });
   const slots = kit.shield ? [...GEAR_SLOTS, { slot: "EQI_HAND_L" as Slot, location: "Left_Hand" }] : GEAR_SLOTS;
   for (const { slot, location } of slots) {
     const item = pickBase(game, level, kit.job, (candidate) => candidate.type === "Armor" &&
       (candidate.locations ?? []).join("+") === location, (candidate) => (candidate.def ?? 0) * 10 + (candidate.slots ?? 0));
-    if (item) equipment.push({ slot, item: item.id, refine: slot.startsWith("EQI_ACC") ? 0 : refine, cards: [], options: [] });
+    if (item) equipment.push({ slot, item: item.id, refine: slot.startsWith("EQI_ACC") ? 0 : refine, step, cards: [],
+      options: [] });
   }
   return equipment;
 }
@@ -516,13 +519,13 @@ let skillData: SkillData | undefined;
  * The kit's build at a level with every skill it can learn at its top level, and its gear before affixes. A second or
  * third class left its first class at job level 50, so it has Full training once, and its own line's mastery ranks.
  */
-export function bareBuild(game: Game, kit: Kit, level: number, refine: number): Build {
+export function bareBuild(game: Game, kit: Kit, level: number, refine: number, step?: number): Build {
   const job = game.job(game.jobIds[kit.job.toUpperCase()]);
   const cap = (skillData ??= loadSkills()).jobs[job.id].statCap;
   const baseLevel = Math.min(level, job.maxBaseLevel ?? level);
   const build: Build = {
     job: job.id, baseLevel, jobLevel: job.maxJobLevel ?? 50, skills: { ...(job.skills ?? {}) },
-    stats: allocateStats(game, baseLevel, cap, kit.stats), equipment: baseGear(game, kit, baseLevel, refine),
+    stats: allocateStats(game, baseLevel, cap, kit.stats), equipment: baseGear(game, kit, baseLevel, refine, step),
     trained: trainedClass(game, job.id) ? 1 : 0, caps: FIXED_CAPS,
   };
   return { ...build, mastery: ownMastery(game, build) };
@@ -551,12 +554,13 @@ function outfitFor(game: Game, build: Build, kit: Kit, band: Band, mix: Mix, mai
   const only = main ?? ATTACKS;
   const damage: Objective = (b) => power(game, b, mix, 0, only).dps;
   const defense: Objective = (b) => genericEhp(game, b, mix);
-  const tier = rollTier(build.baseLevel);
   let out = build;
   for (const piece of build.equipment) {
     if (piece.slot === "EQI_AMMO") continue;
     const pool = poolOf(piece.slot, kit.weapon);
-    const candidates = affixCandidates(game, pool, tier, mix, main);
+    // Re-forged gear is tier 5. Nothing drops above tier 4.
+    const tier = piece.step ? 5 : Math.min(4, rollTier(build.baseLevel));
+    const candidates = affixCandidates(game, pool, tier, piece.step, mix, main);
     const families = new Set<number>();
     for (let i = 0; i < ASSUMPTIONS.affixesPerPiece; i++) {
       const objective = pool === 3 && i > 0 ? defense : damage;
@@ -662,6 +666,10 @@ export function capBuild(game: Game, build: Build, skill: string | undefined, ca
   return { ...build, caps, extra: [...(build.extra ?? []), ...raised] };
 }
 
+/** The gear step a band's invested build has re-forged its gear to: one for each third-class band, in order. */
+export const bandStep = (band: Band): number | undefined =>
+  band.classes === "third" ? 1 + BANDS.filter((b) => b.classes === "third").indexOf(band) : undefined;
+
 /** First classes start at the job change, base level 10. */
 const JOB_CHANGE_LEVEL = 10;
 
@@ -679,9 +687,10 @@ export function bandBenchmarks(game: Game, band: Band): Benchmark[] {
   const out: Benchmark[] = [];
   for (const kit of KITS[band.classes]) {
     if (!game.jobIds[kit.job.toUpperCase()]) continue;
-    const invested = outfit(game, bareBuild(game, kit, band.maxLevel, ASSUMPTIONS.refine), kit, band, mix);
+    const invested = outfit(game, bareBuild(game, kit, band.maxLevel, ASSUMPTIONS.refine, bandStep(band)), kit, band,
+      mix);
     const freshGear = previous
-      ? outfit(game, bareBuild(game, kit, previous.maxLevel, ASSUMPTIONS.refine), kit, previous,
+      ? outfit(game, bareBuild(game, kit, previous.maxLevel, ASSUMPTIONS.refine, bandStep(previous)), kit, previous,
         fieldMix(game, game.monster(previous.reference))).equipment
       : bareBuild(game, kit, freshLevel, 0).equipment;
     const fresh = { ...bareBuild(game, kit, freshLevel, 0), equipment: freshGear };

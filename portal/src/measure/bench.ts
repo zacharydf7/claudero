@@ -140,11 +140,12 @@ async function addItem(db: Connection, charId: number, piece: Equipped): Promise
   const options = [...(piece.options ?? [])];
   const optionValues = [0, 1, 2, 3, 4].flatMap((i) => [options[i]?.id ?? 0, options[i]?.value ?? 0]);
   await db.query(
-    `INSERT INTO inventory (char_id, nameid, amount, equip, identify, refine, card0, card1, card2, card3, option_id0,
-      option_val0, option_id1, option_val1, option_id2, option_val2, option_id3, option_val3, option_id4, option_val4)
-      VALUES (?, ?, ?, ?, 1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-    [charId, piece.item, piece.slot === "EQI_AMMO" ? 5000 : 1, EQUIP_BITS[piece.slot], piece.refine ?? 0, ...cards,
-      ...optionValues]);
+    `INSERT INTO inventory (char_id, nameid, amount, equip, identify, refine, enchantgrade, card0, card1, card2, card3,
+      option_id0, option_val0, option_id1, option_val1, option_id2, option_val2, option_id3, option_val3,
+      option_id4, option_val4)
+      VALUES (?, ?, ?, ?, 1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    [charId, piece.item, piece.slot === "EQI_AMMO" ? 5000 : 1, EQUIP_BITS[piece.slot], piece.refine ?? 0,
+      piece.step ?? 0, ...cards, ...optionValues]);
 }
 
 /** Milliseconds from casting the skill that comes before another to when the other can be used. */

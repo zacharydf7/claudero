@@ -23823,7 +23823,7 @@ Body:
     AegisName: A1_SOULCAP
     Name: Soulcap
     Level: 106
-    Hp: 106000
+    Hp: 127200
     BaseExp: 3860
     JobExp: 4960
     Attack: 925
@@ -23863,7 +23863,7 @@ Body:
     AegisName: A1_KINDLEFLY
     Name: Kindlefly
     Level: 106
-    Hp: 87400
+    Hp: 104900
     BaseExp: 3220
     JobExp: 4130
     Attack: 975
@@ -23903,7 +23903,7 @@ Body:
     AegisName: A1_COAL_ROACH
     Name: Coal Roach
     Level: 107
-    Hp: 127100
+    Hp: 152500
     BaseExp: 4420
     JobExp: 5680
     Attack: 960
@@ -23945,7 +23945,7 @@ Body:
     AegisName: A1_BLAZEROOT
     Name: Blazeroot
     Level: 108
-    Hp: 132400
+    Hp: 158900
     BaseExp: 4440
     JobExp: 5720
     Attack: 1020
@@ -23985,7 +23985,7 @@ Body:
     AegisName: A1_UNFINISHED_ARCHER
     Name: Unfinished Archer
     Level: 108
-    Hp: 103300
+    Hp: 124000
     BaseExp: 3500
     JobExp: 4510
     Attack: 1045
@@ -24608,7 +24608,7 @@ Body:
     AegisName: A2_SHARDMANE_WOLF
     Name: Shardmane Wolf
     Level: 116
-    Hp: 148400
+    Hp: 222600
     BaseExp: 6730
     JobExp: 8670
     Attack: 1445
@@ -24647,7 +24647,7 @@ Body:
     AegisName: A2_TEMPEST_EYE
     Name: Tempest Eye
     Level: 117
-    Hp: 195700
+    Hp: 293600
     BaseExp: 7760
     JobExp: 10000
     Attack: 1390
@@ -24686,7 +24686,7 @@ Body:
     AegisName: A2_SHARDWING_GARGOYLE
     Name: Shardwing Gargoyle
     Level: 117
-    Hp: 152700
+    Hp: 229100
     BaseExp: 6120
     JobExp: 7880
     Attack: 1424
@@ -24725,7 +24725,7 @@ Body:
     AegisName: A2_GLASS_WANDERER
     Name: Glass Wanderer
     Level: 118
-    Hp: 209100
+    Hp: 313700
     BaseExp: 8860
     JobExp: 11400
     Attack: 1555
@@ -24764,7 +24764,7 @@ Body:
     AegisName: A2_WHIRLING_SHARD
     Name: Whirling Shard
     Level: 116
-    Hp: 136300
+    Hp: 204500
     BaseExp: 5990
     JobExp: 7680
     Attack: 1375

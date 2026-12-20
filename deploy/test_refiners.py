@@ -35,6 +35,22 @@ class RefinerTests(unittest.TestCase):
 
         self.assertEqual(breaking, [])
 
+    def test_item_packages_should_be_unobtainable_when_they_hold_graded_gear(self):
+        # A grade is a gear step here (db/gear_steps.yml), which only the Artisan and the portal give.
+        def graded(value):
+            if isinstance(value, dict):
+                return 'Grade' in value or any(graded(part) for part in value.values())
+            return isinstance(value, list) and any(graded(part) for part in value)
+        packages = yaml.load((ROOT / 'db/re/item_packages.yml').read_text(encoding='utf-8'), Loader=yaml.CSafeLoader)
+        names = {package['Item'] for package in packages['Body'] if graded(package)}
+        ids = {item['Id'] for kind in ('usable', 'etc') for item in yaml.load(
+            (ROOT / f'db/re/item_db_{kind}.yml').read_text(encoding='utf-8'), Loader=yaml.CSafeLoader)['Body']
+            if item['AegisName'] in names}
+        hidden = json.loads((ROOT / 'portal/src/obtainable.json').read_text(encoding='utf-8'))['hidden']['items']
+
+        self.assertTrue(ids)
+        self.assertEqual(ids - set(hidden), set())
+
     def test_item_scripts_should_not_refine_when_called(self):
         refining = [path.relative_to(ROOT).as_posix() for folder in ('db/re', 'db/import')
                     for path in sorted((ROOT / folder).glob('item*.yml'))

@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { BANDS } from "../src/calc/benchmark.ts";
 import {
   affixPool, craftChoices, craftedRange, entryBonuses, fuseChoices, groupOpen, loadCrafting, ownEffects, poolShares, pullCost,
-  refinedOption, refineGain, refineScale, refineTry, reviewGear, rollTier,
+  refinedOption, reforgeReview, refineGain, refineScale, refineTry, reviewGear, rollTier, stepValue,
   salvageAll, salvageYield, scaleAmount, craftTrade, tierStones,
   type AffixFamily, type CraftingData,
 } from "../src/crafting.ts";
@@ -23,7 +23,7 @@ const DB = indexDatabase({ items: [
   { id: 61001, name: "Stepless Sandals", type: "Armor", buy: 400, weight: 1, description: [] },
   { id: 680012, name: "Stepless Sandals", type: "Armor", buy: 400, slots: 2, weight: 1, description: [] },
 ], monsters: [], maps: [], options: {}, mapNames: {}, acts: [], riftWeekly: 0 });
-const STACK = { itemId: 2201, amount: 1, equip: 0x200, identified: true, refine: 0, broken: false,
+const STACK = { itemId: 2201, amount: 1, equip: 0x200, identified: true, refine: 0, step: 0, broken: false,
   cards: [0, 0, 0, 0], options: [] as [number, number][], uniqueId: "0", favorite: false, rental: false, locks: 0 };
 
 const near = (actual: number, expected: number) => assert.ok(Math.abs(actual - expected) < 1e-9, `${actual}`);
@@ -79,6 +79,92 @@ test("rollTier_ShouldCapTheTierByLevel_WhenGivenEachBandsEdges", () => {
   assert.deepEqual([40, 41, 70, 71, 98, 99, 149, 150, 199, 200].map((level) => rollTier(DATA, 6, level)),
     [1, 2, 2, 3, 3, 4, 4, 5, 5, 6]);
   assert.equal(rollTier(DATA, 2, 200), 2);
+});
+
+test("rollTier_ShouldOpenTier5_WhenGivenAReforgedItemBelowItsLevel", () => {
+  assert.deepEqual([rollTier(DATA, 5, 105), rollTier(DATA, 5, 105, 1), rollTier(DATA, 6, 130, 3)], [4, 5, 5]);
+});
+
+// B's drop range is 10 to 20 at tier 1, 50 to 80 at tier 5 and 90 to 120 at tier 6, so Glassfall's is 60 to 90 and
+// Tidefall's 70 to 100.
+const STEPPED = { ...DATA, families: [family("B", [3], 1, [10, 20, 0, 0, 0, 0, 0, 0, 50, 80, 90, 120])] };
+
+test("reforgeReview_ShouldKeepEachBonussPlaceInTheRange_WhenGivenLootGearAtEachStep", () => {
+  const worn = (step: number, value: number) =>
+    reforgeReview(STEPPED, DB, { ...STACK, step, options: [[3, value]] }, [])!;
+  // 80% of the way up tier 1's range stays 80% of the way up each band's.
+  assert.deepEqual(worn(0, 18).bonuses, [[3, 18, 74]]);
+  assert.deepEqual(worn(1, 74).bonuses, [[3, 74, 84]]);
+  assert.deepEqual(worn(2, 84).bonuses, [[3, 84, 94]]);
+  assert.deepEqual([worn(0, 18).stats, worn(2, 84).stats], [[0, 10], [20, 30]]);
+  assert.deepEqual([worn(0, 18).to.name, worn(1, 74).to.name, worn(2, 84).to.name],
+    ["Emberfall", "Glassfall", "Tidefall"]);
+});
+
+test("stepValue_ShouldNeverFallNorPassAShardsBest_WhenGivenValuesOutsideTheRange", () => {
+  // A shard's best at tier 1 is 25, halfway past the top, and at Emberfall 100.
+  assert.equal(stepValue(STEPPED, 1, 0, 1, 3, 25), 95);
+  assert.equal(stepValue(STEPPED, 1, 0, 1, 3, 60), 100);
+  assert.equal(stepValue(STEPPED, 1, 0, 1, 3, 130), 130);
+  // One below the range grows with its bottom, and an option in no family keeps its value.
+  assert.equal(stepValue(STEPPED, 1, 0, 1, 3, 5), 25);
+  assert.equal(stepValue(STEPPED, 1, 0, 1, 999, 5), 5);
+});
+
+test("reforgeReview_ShouldHalveTheStones_WhenTheAccountHasTakenTheSameSlotThatFar", () => {
+  // Headgear without places counts as an accessory, kind 6.
+  const price = (best: number[], step = 0) => {
+    const { stones, half } = reforgeReview(STEPPED, DB, { ...STACK, step, options: [[3, 12]] }, best)!;
+    return [stones, half];
+  };
+  assert.deepEqual(price([]), [6, false]);
+  assert.deepEqual(price([3, 3, 3, 3, 3, 3]), [6, false]);
+  const accessory: number[] = [];
+  accessory[6] = 1;
+  assert.deepEqual(price(accessory), [3, true]);
+  assert.deepEqual(price(accessory, 1), [6, false]);
+});
+
+test("reforgeReview_ShouldGiveNothing_WhenTheItemCantBeReforged", () => {
+  const review = (itemId: number, step = 0, options: [number, number][] = [[3, 12]], type = "Armor") =>
+    reforgeReview(STEPPED, { ...DB, item: new Map(DB.item).set(itemId, { ...DB.item.get(2201)!, id: itemId, type }) },
+      { ...STACK, itemId, step, options }, []);
+  assert.ok(review(2201));
+  assert.equal(review(2201, 3), null, "the last step");
+  assert.equal(review(2201, 0, []), null, "no bonus");
+  assert.equal(review(2201, 0, [[STEPPED.corruptions[0], 4]]), null, "only a corruption");
+  assert.equal(review(2201, 0, [[3, 12]], "Shadowgear"), null, "a charm");
+  for (const id of [61001, 62000, 66001]) assert.equal(review(id), null, `set power ${id}`);
+});
+
+test("reforgeReview_ShouldStartAtGlassfallAndAddOnlyWhatsNew_WhenGivenACelestialUnique", () => {
+  const celestial = { ...DB, item: new Map(DB.item).set(61001, { ...DB.item.get(2201)!, id: 61001, level: 105 }) };
+  const worn = { ...STACK, itemId: 61001, refine: 15 };
+  const first = reforgeReview(STEPPED, celestial, worn, [])!;
+  assert.deepEqual([first.to.step, first.stats, first.own, first.bonuses], [2, [0, 20], [100, 105], []]);
+  assert.deepEqual(reforgeReview(STEPPED, celestial, { ...worn, step: 2, options: [[3, 90]] }, [])!.bonuses,
+    [[3, 90, 100]]);
+  // Refining gives 225% at +15, and a fused bonus never grows with either.
+  const review = reviewGear(STEPPED, celestial, { ...worn, step: 2 });
+  assert.deepEqual([review.scale, review.rolledScale], [236, 100]);
+});
+
+test("reforgeReview_ShouldScaleTheRollsInsteadOfRewritingThem_WhenGivenAnActUniqueForAnOlderSkill", () => {
+  const worn = { ...STACK, itemId: 61001, refine: 10, options: [[3, 15]] as [number, number][] };
+  const data = { ...STEPPED, reforged: [61001] };
+  const review = reforgeReview(data, DB, worn, [])!;
+  assert.deepEqual([review.to.step, review.own, review.bonuses], [1, [100, 110], []]);
+  const after = reviewGear(data, DB, { ...worn, step: 1 });
+  assert.deepEqual([after.scale, after.rolledScale], [220, 220]);
+});
+
+test("fuseChoices_ShouldRaiseTheCapToTheStepsRange_WhenTheUniqueIsReforged", () => {
+  const celestial = { ...DB, item: new Map(DB.item).set(61001, { ...DB.item.get(2201)!, id: 61001, level: 105,
+    locations: ["Head_Top"] }).set(2201, { ...DB.item.get(2201)!, locations: ["Head_Top"] }) };
+  const piece = { ...STACK, equip: 0, options: [[3, 500]] as [number, number][] };
+  const value = (step: number) =>
+    fuseChoices(STEPPED, celestial, { ...STACK, itemId: 61001, step }, [piece])!.sources[0].bonuses[0][1];
+  assert.deepEqual([value(0), value(2), value(3)], [80, 90, 100]);
 });
 
 test("scaleAmount_ShouldRoundHalfAwayFromZero_WhenGivenAScale", () => {

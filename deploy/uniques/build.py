@@ -34,7 +34,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'deploy'))
 sys.path.insert(0, str(ROOT / 'deploy/uniques'))
 from translation import translation_files  # noqa: E402
-from spec import HAND_WRITTEN, SETS, TARGETS, UNIQUES  # noqa: E402
+from spec import HAND_WRITTEN, REFORGED, SETS, TARGETS, UNIQUES  # noqa: E402
 
 EQUIP_DB = ROOT / 'db/re/item_db_equip.yml'
 SKILL_DB = ROOT / 'db/re/skill_db.yml'
@@ -633,6 +633,8 @@ def write_npc():
                     if tier(u.level) == 5 and not u.exclusive)
     text = replace_between(text, '\t// Celestial uniques\' prices in Marks, written by deploy/uniques/build.py.\n',
                            '\t// End of Celestial uniques\' prices.\n', marks)
+    text = replace_between(text, '\t// by deploy/uniques/build.py.\n', '\t// End of Act uniques that re-forge.\n',
+                           '\tsetarray .Reforge, %s;\n' % ', '.join(str(u.id) for u in REFORGED))
     kills = ''.join('\t// %s\n\tif (isequipped(%d)) {\n%s\t}\n' % (u.name, u.id, indent(u.kill, 2))
                     for u in UNIQUES if u.kill)
     text = replace_between(text, '\t// Skill uniques\' kills, written by deploy/uniques/build.py.\n',

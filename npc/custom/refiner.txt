@@ -56,10 +56,12 @@ function	script	F_RefinedBonuses	{
 			continue;
 		.@id = getequipid(.@s);
 		.@shown++;
-		.@own = callfunc("F_RefineScale", .@r);
+		.@step = getenchantgrade(.@s);
+		.@own = callfunc("F_RefineScale", .@r) * callfunc("F_StepScale", .@id, .@step) / 100;
 		mes "^0055FF+" + .@r + " " + getitemname(.@id) + "^000000"
+			+ (.@step ? " (" + callfunc("F_StepName", .@step) + ")" : "")
 			+ (callfunc("F_RefineScales", .@id) ? ": its own bonuses x" + sprintf("%d.%02d", .@own / 100, .@own % 100) : "");
-		.@scale = callfunc("F_RolledScale", .@id, .@r);
+		.@scale = callfunc("F_RolledScale", .@id, .@r, .@step);
 		for (.@o = 0; .@o < 5; .@o++) {
 			.@opt = getequiprandomoption(.@s, .@o, ROA_ID);
 			if (.@opt == 0)

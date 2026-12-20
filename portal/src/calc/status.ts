@@ -2,7 +2,7 @@
 // stats with job and gear bonuses, status ATK, weapon ATK with refine, MATK, critical, hit, flee, DEF, Max HP and
 // ASPD, and the bonus layers the damage formulas read (race, element, size, class, skill and the rest).
 
-import { Game, type ItemData, type JobData } from "./game.ts";
+import { Game, type GearStep, type ItemData, type JobData } from "./game.ts";
 import { LAYER_OF } from "./layers.ts";
 import { type BonusCall, runScript, type ScriptContext } from "./script.ts";
 
@@ -19,6 +19,8 @@ export type Equipped = {
   slot: Slot;
   item: number;
   refine?: number;
+  /** The gear step re-forging took it to (db/gear_steps.yml). */
+  step?: number;
   cards?: number[];
   /** Random options: the option ID and its rolled value. */
   options?: Array<{ id: number; value: number }>;
@@ -105,6 +107,12 @@ export const refineScale = (level: number): number => 100 + 10 * Math.min(level,
  * fused bonuses, the ones on a unique that needs level 100 or more, keep their values (F_RolledScale). */
 export const rolledScaleMax = (itemId: number, equipLevel: number): number =>
   itemId < 62000 && equipLevel >= 100 ? 100 : 200;
+
+/** The percentage of its own bonuses a unique gives at a gear step, on top of refining (F_StepScale): an endgame unique
+ * starts at step 1, so it gets what a later step gives beyond that. */
+export const stepScale = (steps: GearStep[], itemId: number, equipLevel: number, step = 0): number =>
+  step && refineScales(itemId) ? 100 + steps[step - 1].bonus
+    - (itemId < 62000 && equipLevel >= 100 ? steps[0].bonus : 0) : 100;
 
 /** Bonus totals by bonus name and target, as "bAddRace|RC_Demon" or "bStr", the way the game adds them up. */
 export class Bonuses {
@@ -352,7 +360,9 @@ export function collectBonuses(game: Game, build: Build, params: Record<string, 
     const item = game.item(piece.item);
     worn.add(item.aegis);
     const ctx = { ...base, refine: piece.refine ?? 0 };
-    const scale = refineScales(item.id) ? refineScale(piece.refine ?? 0) : 0;
+    const stepped = stepScale(game.data.gearSteps, item.id, item.equipLevel ?? 0, piece.step);
+    const scale = refineScales(item.id) ? Math.trunc(refineScale(piece.refine ?? 0) * stepped / 100) : 0;
+    const rolledMax = rolledScaleMax(item.id, item.equipLevel ?? 0);
     const arrow = piece.slot === "EQI_AMMO";
     run(item.script, ctx, scale, arrow);
     for (const card of piece.cards ?? []) {
@@ -364,7 +374,7 @@ export function collectBonuses(game: Game, build: Build, params: Record<string, 
     }
     for (const option of piece.options ?? []) {
       run(game.data.options[String(option.id)], { ...ctx, optionValue: option.value },
-        Math.min(scale, rolledScaleMax(item.id, item.equipLevel ?? 0)), arrow);
+        Math.min(scale, rolledMax === 100 ? 100 : Math.trunc(rolledMax * stepped / 100)), arrow);
     }
   }
   for (const combo of game.data.combos) {
@@ -464,10 +474,12 @@ export function computeStatus(game: Game, build: Build): Status {
   const weaponRefine = weaponPiece?.refine ?? 0;
   const refine = weaponItem ? game.refineInfo(SLOT_REFINE_GROUP(weaponItem), weaponRefine) : { bonus: 0, random: 0 };
   const weaponLevel = Math.min(weaponItem?.weaponLevel ?? 0, 5);
-  let weaponAtk = weaponItem?.type === "Weapon" ? weaponItem.atk ?? 0 : 0;
+  const stepStat = (value: number | undefined, piece: Equipped | undefined) =>
+    (value ?? 0) + Math.trunc((value ?? 0) * (game.gearStep(piece?.step)?.stats ?? 0) / 100);
+  let weaponAtk = weaponItem?.type === "Weapon" ? stepStat(weaponItem.atk, weaponPiece) : 0;
   weaponAtk += Math.trunc(weaponAtk * bonuses.get("bWeaponAtkRate") / 100);
   weaponAtk += bonuses.get("bAtk");
-  let weaponMatk = weaponItem?.type === "Weapon" ? weaponItem.matk ?? 0 : 0;
+  let weaponMatk = weaponItem?.type === "Weapon" ? stepStat(weaponItem.matk, weaponPiece) : 0;
   if (type !== "Bow") weaponMatk += Math.trunc(refine.bonus / 100);
   weaponMatk += Math.trunc(weaponMatk * bonuses.get("bWeaponMatkRate") / 100);
   const element = (name: string) =>
@@ -489,7 +501,7 @@ export function computeStatus(game: Game, build: Build): Status {
   let refineDef = 0;
   for (const piece of build.equipment) {
     const item = game.item(piece.item);
-    def += item.type === "Armor" || item.type === "Shadowgear" ? item.def ?? 0 : 0;
+    def += item.type === "Armor" || item.type === "Shadowgear" ? stepStat(item.def, piece) : 0;
     if (item.type === "Armor" && piece.slot !== "EQI_AMMO") {
       refineDef += game.refineInfo(SLOT_REFINE_GROUP(item), piece.refine ?? 0).bonus;
       if (item.armorLevel === 2) {

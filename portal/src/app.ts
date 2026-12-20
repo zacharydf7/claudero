@@ -17,8 +17,8 @@ import { Game } from "./calc/game.ts";
 import { savedAccountLayer } from "./calc/status.ts";
 import { COMMUNITY_PLAYERS, communityPage } from "./communityViews.ts";
 import {
-  craftChoices, craftTrade, fuseChoices, haveIn, isCrafting, isTrade, materialIds, POOLS, pullCost, refineTry, salvageAll,
-  salvageYield, type CraftingData,
+  craftChoices, craftTrade, fuseChoices, haveIn, isCrafting, isTrade, materialIds, POOLS, pullCost, reforgeReview,
+  refineTry, salvageAll, salvageYield, type CraftingData,
 } from "./crafting.ts";
 import {
   corruptConfirmPage, craftingPage, fuseConfirmPage, fuseValue, pullConfirmPage, salvageConfirmPage, type BenchView,
@@ -138,6 +138,8 @@ const RECORDS_SHOWN = 50;
 const REQUESTS_READ = 30;
 /** A character can have this many requests waiting for the game at once: enough to spend a few points one by one. */
 const MAX_PENDING = 20;
+/** The quest to beat the Valkyrie Queen, which opens the third-class areas and re-forging. */
+const VALKYRIE_QUEST = 90404;
 /** How often a page with a request waiting for the game reloads in a browser without scripts, in seconds. */
 const PENDING_REFRESH_SECONDS = 3;
 /** The requests the Paragon page sends, shows and takes back. A character's other requests, such as shard trades,
@@ -357,12 +359,17 @@ export function createApp(options: AppOptions): Hono<Env> {
       store.accountMarks(account.accountId)]);
     const character = characters.find((ch) => ch.charId === charId) ?? chosenCharacter(c, characters);
     const inventory = character ? await store.characterItems(account.accountId, character.charId, "inventory") : [];
-    const fails = await store.refineFails(inventory.filter((s) => s.equip).map((s) => s.uniqueId));
+    const [fails, quests, best] = await Promise.all([
+      store.refineFails(inventory.filter((s) => s.equip).map((s) => s.uniqueId)),
+      character ? store.characterQuests(account.accountId, character.charId) : [],
+      store.accountReforged(account.accountId)]);
+    const forge = { opened: quests.some((q) => q.questId === VALKYRIE_QUEST && q.state === 2), best };
     const mine = requests.filter((r) => isCrafting(r.kind) && r.charId === character?.charId);
     // A refused post's page stays put, since reloading it would post again.
     const reload = !error && character?.online && mine.some(settling) ? PENDING_REFRESH_SECONDS : 0;
     return page(c, "Crafting", craftingPage(crafting, database, pick, holdings,
-      { characters, character, inventory, requests: mine, fails, marks, looks }, hallBonus(hall, record.levels, hall.refineBonus),
+      { characters, character, inventory, requests: mine, fails, forge, marks, looks },
+      hallBonus(hall, record.levels, hall.refineBonus),
       view, reload, error),
     error ? 400 : 200, reload);
   };
@@ -1127,6 +1134,24 @@ export function createApp(options: AppOptions): Hono<Env> {
     }
     return sendCrafting(c, accountId, character.charId, "Refine",
       `${stack.equip},${stack.itemId},${stack.refine},${seal ? 1 : 0},${go ? 1 : 0},${stack.uniqueId}`, back);
+  });
+
+  // A Re-forge button on a worn item: the game takes it into the next third-class band as the Artisan does.
+  app.post("/crafting/reforge", async (c) => {
+    const { accountId } = me(c);
+    const form = await c.req.parseBody();
+    const [charId, slots, item, step, stones] = [form.char, form.slots, form.item, form.step, form.stones]
+      .map(wholeNumber);
+    const character = (await store.accountCharacters(accountId)).find((ch) => ch.charId === charId);
+    const stack = character && (await store.characterItems(accountId, character.charId, "inventory")).find((s) =>
+      s.equip !== 0 && s.equip === slots && s.itemId === item && s.uniqueId === form.uid);
+    const review = stack && reforgeReview(crafting, database, stack, await store.accountReforged(accountId));
+    const back = { gear: slots, job: "reforge" };
+    if (!character || !stack || !review || review.to.step !== step || review.stones !== stones) {
+      return showCrafting(c, charId, "That re-forge isn't valid. Reload the page and try again.", back);
+    }
+    return sendCrafting(c, accountId, character.charId, "Reforge",
+      `${stack.equip},${stack.itemId},${stack.uniqueId},${step},${stones}`, back);
   });
 
   // A Fuse button on a worn endgame unique: the game moves the bonus picked over from a carried item, which is gone for

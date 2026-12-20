@@ -437,10 +437,12 @@ hits?
 Builds: band Tempering Stones, re-forging at the Artisan and on the portal with a cost preview, the high-water
 discount, and a gear step for each band past tier 4. Masterworks go first.
 
-- [ ] Refine, cards and fusions survive a re-forge, and a test checks it
-- [ ] Affixes keep their place in the new step's range
-- [ ] The client and the portal show an item's band
-- [ ] Pace: a fresh build re-forged one band reaches the fresh-duo target
+- [x] Refine, cards and fusions survive a re-forge, and a test checks it
+- [x] Affixes keep their place in the new step's range
+- [ ] The client and the portal show an item's band (the portal does; the client's badge needs a look in the game)
+- [x] Pace: a fresh build re-forged one band reaches the fresh-duo target. One class needs a unique as well: the
+  Sorcerer in the Tidefall takes 6.6 seconds without one and 5.7 with the Miasma Censer. Re-forged gear also killed
+  too fast in Emberfall Hollow and the Glasstorm Wastes, so their monsters have 20% and 50% more HP.
 
 Playtest: the owner re-forges a favorite item into the next band. Does keeping it feel better than replacing it?
 

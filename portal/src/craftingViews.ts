@@ -1,11 +1,12 @@
 import { html, raw } from "hono/html";
 import { lookPicture, optionText, slotCards, slotName, slotOrder } from "./accountViews.ts";
 import {
-  craftChoices, craftedRange, dropRange, entryBonuses, fuseChoices, haveIn, isTrade, materialGroups, materialIds, POOLS, poolShares,
-  craftTrade, ownEffects, pullCost, refinedOption, refineGain, refinerGoods, refineTry, reviewGear, salvageAll, salvageYield, tierStones,
+  craftChoices, craftedRange, dropRange, entryBonuses, fuseChoices, gearStepName, haveIn, isTrade, materialGroups,
+  materialIds, POOLS, poolShares, craftTrade, ownEffects, pullCost, refinedOption, refineGain, refinerGoods, refineTry,
+  reviewGear, salvageAll, salvageYield, tierStones,
   type TradeKind,
   type AffixFamily, type CraftChoices, type CraftingData, type EffectPart, type FuseChoices, type FuseSource,
-  type GearReview,
+  type GearReview, reforgeReview, type ReforgeReview,
 } from "./crafting.ts";
 import { BANDS } from "./calc/benchmark.ts";
 import { MARKS, MARKS_SOURCES, type MarksSource, savedMarks } from "./calc/marks.ts";
@@ -234,6 +235,10 @@ function bonusesCard(data: CraftingData, db: Database, pick: CraftingPick, charI
       </tr>`)}</tbody></table></section>`;
 }
 
+/** What re-forging depends on beside the item: whether the character has opened the third-class areas (the Valkyrie
+ * Queen's quest), and the account's best gear step by kind of slot (gearKind). */
+export interface ForgeState { opened: boolean; best: number[] }
+
 /**
  * The chosen character's arsenal: the account's characters to pick from (`characters`), what `character` wears and its
  * latest shard trades and refines (`requests`).
@@ -245,6 +250,7 @@ export interface ArsenalView {
   requests: WebRequest[];
   /** How many times in a row refining each worn item, by unique ID, has failed. */
   fails: Map<string, number>;
+  forge: ForgeState;
   /** The account's Marks. */
   marks: number;
   /** The site's character pictures, for the paper doll. */
@@ -281,25 +287,32 @@ export function bonusQuality(review: GearReview) {
   return share >= 0.9 ? "Excellent" : share >= 0.7 ? "Good" : share >= 0.4 ? "Fair" : "Low";
 }
 
-/** A worn item's name with its refine. */
+/** A worn item's name with its refine and the band it was re-forged to. */
 const wornName = (db: Database, stack: ItemStack) =>
-  `${stack.refine ? `+${stack.refine} ` : ""}${itemName(db, stack.itemId)}`;
+  `${stack.refine ? `+${stack.refine} ` : ""}${itemName(db, stack.itemId)}${stack.step
+    ? ` (${gearStepName(stack.step)})` : ""}`;
 
-/** What refining adds to an amount, after it, such as "(+3 from refining)" or "(+32% from refining)"; nothing when
- * it adds none. */
-const refineShare = (gain: number, percent: boolean) =>
-  gain ? html` <span class="refined">(${gain > 0 ? "+" : ""}${gain}${percent ? "%" : ""} from refining)</span>` : "";
+/** What raises a worn item's bonuses: refining, re-forging or both. */
+const gainSource = ({ refine, step }: ItemStack) =>
+  step ? `${refine ? "refining and " : ""}re-forging` : "refining";
+
+/** What `source` adds to an amount, after it, such as "(+3 from refining)" or "(+32% from refining)"; nothing when it
+ * adds none. */
+const refineShare = (gain: number, percent: boolean, source: string) =>
+  gain ? html` <span class="refined">(${gain > 0 ? "+" : ""}${gain}${percent ? "%" : ""} from ${source})</span>` : "";
 
 /** A rolled option's text at its refined value, with what refining adds. */
-function optionLine(data: CraftingData, db: Database, review: GearReview, option: number, value: number) {
+function optionLine(data: CraftingData, db: Database, review: GearReview, option: number, value: number,
+  source: string) {
   const refined = refinedOption(data, review.rolledScale, option, value);
   return html`${optionText(db, option, refined)}${refineShare(refined - value,
-    db.options[option]?.includes("%d%%") ?? false)}`;
+    db.options[option]?.includes("%d%%") ?? false, source)}`;
 }
 
 /** An own effect's text (ownEffects), each amount refining raises shown refined with what refining adds. */
-const effectLine = (parts: EffectPart[]) => parts.map((part) => typeof part === "string" ? part
-  : html`${part.amount > 0 ? "+" : ""}${part.amount}${part.percent ? "%" : ""}${refineShare(part.gain, part.percent)}`);
+const effectLine = (parts: EffectPart[], source: string) => parts.map((part) => typeof part === "string" ? part
+  : html`${part.amount > 0 ? "+" : ""}${part.amount}${part.percent ? "%" : ""}${refineShare(part.gain,
+    part.percent, source)}`);
 
 /** The workbench's item column: a worn item's tags, its bonuses against the best a shard rolls (refined, with what
  * refining adds), its own effects, its cards and facts. */
@@ -309,10 +322,11 @@ function itemPane(data: CraftingData, db: Database, stack: ItemStack, review: Ge
   const tier = review.rolls === review.tier ? `Tier ${review.tier}`
     : `Tier ${review.tier} (rolls as tier ${review.rolls})`;
   const tags = [review.fixed ? "Set power" : tier, slotName(stack.equip),
-    review.fixed ? null : rarity(review.bonuses.length)].filter(Boolean);
+    review.fixed ? null : rarity(review.bonuses.length), stack.step ? gearStepName(stack.step) : null].filter(Boolean);
   const cards = slotCards(stack).flatMap((id) => db.item.get(id) ?? []);
   const slots = item?.slots ?? 0;
   const effects = item ? ownEffects(data, item, review.scale) : [];
+  const source = gainSource(stack);
   return html`<section class="bench-item">
     <div class="bench-title">${item ? itemIcon(item) : ""}<div><h3>${stack.refine ? `+${stack.refine} ` : ""}${item
       ? itemLink(item) : `Item ${stack.itemId}`}</h3>
@@ -320,14 +334,14 @@ function itemPane(data: CraftingData, db: Database, stack: ItemStack, review: Ge
     <div class="row"><h4>Current bonuses</h4>${quality ? html`<span class="tag">Bonus quality: ${quality}</span>` : ""}
     </div>
     ${review.bonuses.length || review.corruption ? html`<ul class="bonus-list">${review.bonuses.map(({ option, value,
-      best }) => html`<li><span>${optionLine(data, db, review, option, value)}</span>${best === null ? "" : html`<span
-        class="muted">${count(value)} of up to ${count(best)}</span>${meter(value, best,
+      best }) => html`<li><span>${optionLine(data, db, review, option, value, source)}</span>${best === null ? ""
+        : html`<span class="muted">${count(value)} of up to ${count(best)}</span>${meter(value, best,
         `${count(value)} of the ${count(best)} a shard can roll`)}`}</li>`)}
-      ${review.corruption ? html`<li class="down">${optionLine(data, db, review, ...review.corruption)}</li>`
-        : ""}</ul>`
+      ${review.corruption ? html`<li class="down">${optionLine(data, db, review, ...review.corruption,
+        source)}</li>` : ""}</ul>`
       : html`<p class="muted">No bonuses yet.</p>`}
     ${effects.length ? html`<h4>Built-in effects</h4><ul class="bonus-list">${effects.map((parts) =>
-      html`<li><span>${effectLine(parts)}</span></li>`)}</ul>` : ""}
+      html`<li><span>${effectLine(parts, source)}</span></li>`)}</ul>` : ""}
     ${slots ? html`<h4>Card slots (${cards.length} of ${slots})</h4><ul class="bench-cards">${cards.map((card) =>
       html`<li>${itemIcon(card)} ${itemLink(card)}</li>`)}${Array.from({ length: Math.max(0, slots - cards.length) },
       () => html`<li class="muted">Empty slot</li>`)}</ul>` : ""}
@@ -402,6 +416,34 @@ function refineJob(data: CraftingData, db: Database, stack: ItemStack, charId: n
       <span class="muted">${refineCost(data, db, go)}</span>` : ""}</form>`;
 }
 
+/** The re-forge job: the step the worn item goes to, its price and what changes, with a button when the character's
+ * level and the Valkyrie Queen's defeat (`opened`) allow it. */
+function reforgeJob(db: Database, stack: ItemStack, character: AccountCharacter, have: (id: number) => number,
+  review: ReforgeReview, opened: boolean) {
+  const { to, stones, half, stats, own, bonuses, level } = review;
+  const blocked = !opened ? `${character.name} has to beat the Valkyrie Queen in Act 5 first.`
+    : character.baseLevel < to.level ? `${to.name} gear takes base level ${to.level}, and ${character.name} is at `
+      + `level ${character.baseLevel}.` : "";
+  return html`<form method="post" action="/crafting/reforge" class="job"><input type="hidden" name="char"
+      value="${character.charId}"><input type="hidden" name="slots" value="${stack.equip}"><input type="hidden"
+      name="item" value="${stack.itemId}"><input type="hidden" name="uid" value="${stack.uniqueId}"><input type="hidden"
+      name="step" value="${to.step}"><input type="hidden" name="stones" value="${stones}">
+    ${reviewTable([["Target", wornName(db, stack)],
+      ["Takes", html`<ul class="spend">${spend(db, to.stone, stones, have(to.stone))}</ul>${half ? html`<span
+        class="muted">Half price, since your account has already taken gear for this slot that far.</span>` : ""}`],
+      ["Zeny", "None"], ["Chance", "Always works"],
+      ["Base stats", `ATK, MATK and DEF go from +${stats[0]}% to +${stats[1]}%`],
+      ...own ? [["Own bonuses", `Go from ${own[0]}% to ${own[1]}% of their normal values, on top of refining`] as
+        [string, unknown]] : [],
+      ...bonuses.length ? [["Bonuses", html`<ul class="spend">${bonuses.map(([option, from, value]) => html`<li>${
+        optionText(db, option, value)}${value === from ? "" : html` <span class="muted">(currently ${count(from)})</span>`}
+        </li>`)}</ul>`] as [string, unknown]] : [],
+      ["Keeps", "Its refine level, cards and bonuses"], ["To wear it", `Base level ${level}`]])}
+    ${blocked ? html`<p class="down">${blocked}</p>` : ""}
+    <button type="submit"${blocked || have(to.stone) < stones ? raw(" disabled") : ""}>Re-forge to ${to.name}</button>
+    </form>`;
+}
+
 /** A fusion to send: which fusion slot of the worn `stack` takes which bonus of a carried item. */
 export interface FusePick { stack: ItemStack; to: number; source: FuseSource; bonus: [number, number] }
 
@@ -421,7 +463,7 @@ function fuseJob(db: Database, stack: ItemStack, character: AccountCharacter, { 
     return html`<p>It has room for a bonus of your choosing, and for a second at +20. The Artisan takes it from a
       rolled piece in ${character.name}'s bag that goes in the same slot.</p><p class="muted">Nothing
       ${character.name} carries fits: it takes an identified monster drop that has at least 1 bonus and isn't
-      refined, carded or marked as a favorite.</p>`;
+      refined, re-forged, carded or marked as a favorite.</p>`;
   }
   return html`<form method="post" action="/crafting/fuse" class="job">${fuseFields(character.charId, stack)}
     <label for="${id}">Bonus to fuse</label><select id="${id}" name="bonus">${sources.map((source) =>
@@ -545,9 +587,9 @@ interface Job {
 }
 
 /** Every job the Artisan can do for a worn item now, with what's in the character's bag (`inventory`): each shard that
- * takes to it, a fusion, a refine and a card pull. */
+ * takes to it, a fusion, a refine, a re-forge and a card pull. */
 function jobs(data: CraftingData, db: Database, stack: ItemStack, character: AccountCharacter, inventory: ItemStack[],
-  have: (id: number) => number, review: GearReview, hallBonus: number, fails: number): Job[] {
+  have: (id: number) => number, review: GearReview, hallBonus: number, fails: number, forge: ForgeState): Job[] {
   const choices = craftChoices(data, db, stack, have);
   const list: Job[] = (choices?.shards ?? []).map((shard) => ({ key: String(shard), label: `Use ${itemName(db, shard)}`,
     icon: shard, pane: shardJob(data, db, stack, character, have, choices!, review, shard) }));
@@ -562,6 +604,11 @@ function jobs(data: CraftingData, db: Database, stack: ItemStack, character: Acc
       icon: data.materials.stones[data.refine.stoneTier[one.to]],
       pane: refineJob(data, db, stack, character.charId, have, one, hallBonus, fails) });
   }
+  const reforge = reforgeReview(data, db, stack, forge.best);
+  if (reforge) {
+    list.push({ key: "reforge", label: `Re-forge to ${reforge.to.name}`, icon: reforge.to.stone,
+      pane: reforgeJob(db, stack, character, have, reforge, forge.opened) });
+  }
   const cost = pullCost(data, db, stack, character.baseLevel);
   if (cost) {
     list.push({ key: "pull", label: cost.count === 1 ? "Pull its card" : "Pull its cards", icon: slotCards(stack)[0],
@@ -573,9 +620,10 @@ function jobs(data: CraftingData, db: Database, stack: ItemStack, character: Acc
 /** A worn item's pane on the workbench: the item, and its jobs as tiles with the one picked (`job`, else the first)
  * showing. Gives the pane and its jobs' radio IDs. */
 function benchPane(data: CraftingData, db: Database, stack: ItemStack, character: AccountCharacter,
-  inventory: ItemStack[], have: (id: number) => number, hallBonus: number, fails: number, job: string | null) {
+  inventory: ItemStack[], have: (id: number) => number, hallBonus: number, fails: number, forge: ForgeState,
+  job: string | null) {
   const review = reviewGear(data, db, stack, character.baseLevel);
-  const list = jobs(data, db, stack, character, inventory, have, review, hallBonus, fails);
+  const list = jobs(data, db, stack, character, inventory, have, review, hallBonus, fails, forge);
   const group = `job-${stack.equip}`;
   const on = list.find(({ key }) => key === job) ?? list[0];
   const icon = (id: number) => {
@@ -616,7 +664,7 @@ function arsenalCard(data: CraftingData, db: Database, pick: CraftingPick, arsen
   const on = worn.find((stack) => stack.equip === view.gear) ?? worn[0];
   const have = character ? haveIn(holdings, character) : () => 0;
   const panes = character ? worn.map((stack) => benchPane(data, db, stack, character, inventory, have, hallBonus,
-    arsenal.fails.get(stack.uniqueId) ?? 0, stack === on ? view.job : null)) : [];
+    arsenal.fails.get(stack.uniqueId) ?? 0, arsenal.forge, stack === on ? view.job : null)) : [];
   const ids = ["equip-list", "equip-doll", ...worn.map((stack) => `gear-${stack.equip}`),
     ...panes.flatMap((pane) => pane.ids)];
   // A doll slot picks what's worn there, as the list does; an item that fills two slots shows in both.
@@ -670,8 +718,9 @@ function tabsCard(tabs: [string, string, unknown][], tab: string | null) {
 /**
  * What a crafting request asked for, as text: a trade (arg "<item>,<amount>", as craftTrade takes them), a unique
  * bought with Marks (arg "<item>,<price>"), a refine
- * (arg "<slots>,<item>,<level>,<seal>,<go>,<unique ID>", as F_WebRefine takes them), a fusion (F_WebFuse), a card pull
- * (F_WebPullCards), a salvage (F_WebSalvage, F_WebSalvageOne) or a shard spent on gear (F_WebCraft).
+ * (arg "<slots>,<item>,<level>,<seal>,<go>,<unique ID>", as F_WebRefine takes them), a re-forge (F_WebReforge), a
+ * fusion (F_WebFuse), a card pull (F_WebPullCards), a salvage (F_WebSalvage, F_WebSalvageOne) or a shard spent on gear
+ * (F_WebCraft).
  */
 function requestText(data: CraftingData, db: Database, request: WebRequest) {
   if (request.kind === "Craft") {
@@ -704,6 +753,10 @@ function requestText(data: CraftingData, db: Database, request: WebRequest) {
     const [, item, level, seal, go] = request.arg.split(",").map(Number);
     return `Refine the +${level} ${itemName(db, item)} to +${go ? data.refine.safe : level + 1}`
       + (go ? " in one go" : seal ? ` with a ${itemName(db, data.materials.seal)}` : "");
+  }
+  if (request.kind === "Reforge") {
+    const [, item, , step] = request.arg.split(",").map(Number);
+    return `Re-forge the ${itemName(db, item)} to ${gearStepName(step)}`;
   }
   const [item, amount] = request.arg.split(",").map(Number);
   if (request.kind === "UniqueBuy") return `${itemName(db, item)} for ${count(amount)} Marks`;
@@ -819,8 +872,8 @@ function salvageCard(data: CraftingData, db: Database, character: AccountCharact
   return html`<section id="salvage"><h2 class="visually-hidden">Salvage</h2>
     <p>The Artisan turns gear and charms dropped by monsters into Shard Dust. Each item gives its tier times (1 + its
       number of bonuses). A Masterwork gives twice that, but only when salvaged on its own, never in bulk. Anything
-      worn, marked as a favorite, refined, carded or rented is left alone. Each salvage asks first, since salvaged
-      items can't be gotten back.</p>
+      worn, marked as a favorite, refined, re-forged, carded or rented is left alone. Each salvage asks first, since
+      salvaged items can't be gotten back.</p>
     ${single.length ? html`${bulk.map(({ label, pick }) => html`${form(pick, label)} <span class="muted">
         ${count(pick.stacks.length)} ${pick.stacks.length === 1 ? "item" : "items"}, ${count(pick.dust)} dust</span>
         </form>`)}

@@ -628,6 +628,41 @@ std::shared_ptr<s_layer_caps> LayerCapDatabase::findForLevel(uint16 level) {
 
 LayerCapDatabase layer_cap_db;
 
+const std::string GearStepDatabase::getDefaultLocation() {
+	return std::string(db_path) + "/gear_steps.yml";
+}
+
+/**
+ * Reads and parses an entry from gear_steps.
+ * @param node: YAML node containing the entry.
+ * @return count of successfully parsed rows
+ */
+uint64 GearStepDatabase::parseBodyNode(const ryml::NodeRef& node) {
+	std::shared_ptr<s_gear_step> entry = std::make_shared<s_gear_step>();
+
+	if (!this->asUInt16(node, "Step", entry->step) || !this->asUInt16(node, "Level", entry->level)
+		|| !this->asUInt32(node, "Stone", entry->stone) || !this->asUInt16(node, "Stones", entry->stones)
+		|| !this->asUInt16(node, "Stats", entry->stats) || !this->asUInt16(node, "Range", entry->range)
+		|| !this->asUInt16(node, "Bonus", entry->bonus))
+		return 0;
+	if (entry->step == ENCHANTGRADE_NONE || entry->step > MAX_ENCHANTGRADE) {
+		this->invalidWarning(node["Step"], "Step %hu isn't an enchant grade an item can hold.\n", entry->step);
+		return 0;
+	}
+	this->put(entry->step, entry);
+
+	return 1;
+}
+
+GearStepDatabase gear_step_db;
+
+/// Custom: an item's base ATK, MATK or DEF with what its gear step adds (gear_steps.yml).
+static int32 status_step_stat(const struct item& item, int32 base) {
+	std::shared_ptr<s_gear_step> step = gear_step_db.find(item.enchantgrade);
+
+	return step == nullptr ? base : base + base * step->stats / 100;
+}
+
 const std::string EnchantgradeDatabase::getDefaultLocation(){
 	return std::string(db_path) + "/enchantgrade.yml";
 }
@@ -4155,7 +4190,7 @@ int32 status_calc_pc_sub(map_session_data* sd, uint8 opt)
 		if (!sd->inventory_data[index])
 			continue;
 
-		base_status->def += sd->inventory_data[index]->def;
+		base_status->def += status_step_stat( sd->inventory.u.items_inventory[index], sd->inventory_data[index]->def );
 
 		// Items may be equipped, their effects however are nullified.
 		if (opt&SCO_FIRST && sd->inventory_data[index]->equip_script && (pc_has_permission(sd,PC_PERM_USE_ALL_EQUIPMENT)
@@ -4193,7 +4228,7 @@ int32 status_calc_pc_sub(map_session_data* sd, uint8 opt)
 				wd = &sd->right_weapon;
 				wa = &base_status->rhw;
 			}
-			wa->atk += sd->inventory_data[index]->atk;
+			wa->atk += status_step_stat( sd->inventory.u.items_inventory[index], sd->inventory_data[index]->atk );
 			if( info != nullptr ){
 				wa->atk2 += info->bonus / 100;
 
@@ -4211,7 +4246,7 @@ int32 status_calc_pc_sub(map_session_data* sd, uint8 opt)
 #ifdef RENEWAL
 			if (sd->bonus.weapon_atk_rate)
 				wa->atk += wa->atk * sd->bonus.weapon_atk_rate / 100;
-			wa->matk += sd->inventory_data[index]->matk;
+			wa->matk += status_step_stat( sd->inventory.u.items_inventory[index], sd->inventory_data[index]->matk );
 			wa->wlv = wlv;
 			// Renewal magic attack refine bonus
 			if( info != nullptr && sd->weapontype1 != W_BOW ){
@@ -16889,12 +16924,14 @@ void status_readdb( bool reload ){
 	if( reload ){
 		size_fix_db.reload();
 		layer_cap_db.reload();
+		gear_step_db.reload();
 		refine_db.reload();
 		status_db.reload();
 		enchantgrade_db.reload();
 	}else{
 		size_fix_db.load();
 		layer_cap_db.load();
+		gear_step_db.load();
 		refine_db.load();
 		status_db.load();
 		enchantgrade_db.load();
@@ -16924,6 +16961,7 @@ void do_final_status(void) {
 	enchantgrade_db.clear();
 	size_fix_db.clear();
 	layer_cap_db.clear();
+	gear_step_db.clear();
 	refine_db.clear();
 	status_db.clear();
 	elemental_attribute_db.clear();

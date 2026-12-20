@@ -1,0 +1,43 @@
+# The gear steps past the acts: what re-forging an item into each third-class band gives and costs (PROGRESSION.md, Gear
+# growth). An item keeps its step in its enchant grade. The game, the crafting scripts (getgearstep), the portal and its
+# calculator all read this file.
+#
+# - Step              The enchant grade, 1 for the first band.
+#   Name              The band.
+#   Level             The base level that opens the step, and that wearing the item takes.
+#   Stone             The band's Tempering Stone (npc/custom/refiner.txt).
+#   Stones            How many one re-forge takes: half where the account has reached the step in that slot before.
+#   Stats             The % added to the item's base ATK, MATK and DEF.
+#   Range             How far a rolled bonus's range lies from tier 5's to tier 6's (npc/custom/bonuses.txt), in %.
+#   Bonus             The % added to a unique's own and rolled bonuses. An endgame unique starts at step 1, so it gets
+#                     what a later step gives beyond that.
+
+Header:
+  Type: GEAR_STEP_DB
+  Version: 1
+
+Body:
+  - Step: 1
+    Name: Emberfall
+    Level: 105
+    Stone: 60420
+    Stones: 6
+    Stats: 10
+    Range: 0
+    Bonus: 10
+  - Step: 2
+    Name: Glassfall
+    Level: 112
+    Stone: 60421
+    Stones: 6
+    Stats: 20
+    Range: 25
+    Bonus: 15
+  - Step: 3
+    Name: Tidefall
+    Level: 125
+    Stone: 60422
+    Stones: 6
+    Stats: 30
+    Range: 50
+    Bonus: 20

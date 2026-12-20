@@ -1,5 +1,5 @@
 import { html, raw } from "hono/html";
-import type { AffixFamily } from "./crafting.ts";
+import { type AffixFamily, gearStepName } from "./crafting.ts";
 import type { Database } from "./database.ts";
 import { facts, itemIcon, itemLink } from "./databaseViews.ts";
 import { jobName } from "./jobs.ts";
@@ -136,7 +136,7 @@ export function stackIcon(database: Database, stack: ItemStack) {
   return html`<td class="pic">${item ? itemIcon(item) : ""}</td>`;
 }
 
-/** An item with its refine, cards, random options and state. */
+/** An item with its refine, the band it was re-forged to, cards, random options and state. */
 export function stackCell(database: Database, stack: ItemStack) {
   const item = database.item.get(stack.itemId);
   const name = item ? itemLink(item) : `Item ${stack.itemId}`;
@@ -147,7 +147,8 @@ export function stackCell(database: Database, stack: ItemStack) {
     ? html` <span class="down">(broken)</span>` : ""}`;
   const options = stack.options.length ? html`<ul class="options">${stack.options.map(([id, value]) =>
     html`<li>${optionText(database, id, value)}</li>`)}</ul>` : "";
-  return html`${stack.refine ? `+${stack.refine} ` : ""}${name}${withCards}${state}${options}`;
+  return html`${stack.refine ? `+${stack.refine} ` : ""}${name}${stack.step ? ` (${gearStepName(stack.step)})`
+    : ""}${withCards}${state}${options}`;
 }
 
 const byName = (database: Database) => (a: ItemStack, b: ItemStack) =>

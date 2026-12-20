@@ -118,12 +118,17 @@ export type JobData = {
   baseClass: number;
 };
 
+/** A third-class band's gear step, as db/gear_steps.yml describes it. */
+export type GearStep = { step: number; name: string; level: number; stone: number; stones: number; stats: number;
+  range: number; bonus: number };
+
 type GameData = {
   items: ItemData[];
   monsters: MonsterData[];
   skills: SkillData[];
   jobs: JobData[];
   refine: Record<string, Array<{ bonus: number; random: number }>>;
+  gearSteps: GearStep[];
   sizeFix: Record<string, [number, number, number]>;
   attributes: Record<string, Record<string, Record<string, number>>>;
   options: Record<string, string>;
@@ -238,6 +243,11 @@ export class Game {
   /** Size modifier % for a weapon type against a size. */
   sizeFix(weaponType: string, size: string): number {
     return this.data.sizeFix[weaponType]?.[SIZES.indexOf(size as (typeof SIZES)[number])] ?? 100;
+  }
+
+  /** A gear step (db/gear_steps.yml), or nothing for an item that hasn't been re-forged. */
+  gearStep(step = 0): GearStep | undefined {
+    return this.data.gearSteps[step - 1];
   }
 
   /** The refine table's entry for a refine level: bonus and random (over-refine) are in hundredths. */

@@ -1236,6 +1236,48 @@ test("crafting_ShouldAskBeforeCorruptingAndSendAUniqueReroll_WhenGivenAUnique", 
     ["64,61001,78,60007,-1,-1,0,4,10,22,12,1,300", "64,61001,78,60005,-1,-1,0,4,10,22,12,1,300"]);
 });
 
+test("crafting_ShouldPreviewAndSendAReforge_WhenGivenAWornItemWithABonus", async () => {
+  const { get, post, signIn, store } = setup();
+  const cookie = await signIn();
+  store.characters = [{ ...CHARACTER, accountId: 2000000, baseLevel: 110 }];
+  store.quests.set(150000, [{ questId: 90404, state: 2, counts: [0, 0, 0] }]);
+  store.reforged.set(2000000, [1]);
+  store.inventories.set(150000, [{ ...STACK, itemId: 1201, equip: 2, refine: 7, uniqueId: "77", options: [[3, 9]] },
+    { ...STACK, itemId: 60420, amount: 3 }]);
+  const card = await (await get("/crafting?gear=2&job=reforge", cookie)).text();
+  assert.match(card, /Re-forge to Emberfall/);
+  assert.match(card, /item 60420 ×3 <span class="muted">\(3 → 0\)<\/span>/);
+  assert.match(card, /Half price, since your account has already taken gear for this slot that far/);
+  // STR is 5 to 10 at tier 1 and 15 to 30 at Emberfall.
+  assert.match(card, /27 <span class="muted">\(currently 9\)<\/span>/);
+  const fields = { char: "150000", slots: "2", item: "1201", uid: "77", step: "1", stones: "3" };
+  for (const changed of [{ uid: "78" }, { step: "2" }, { stones: "6" }]) {
+    const refused = await post("/crafting/reforge", { ...fields, ...changed }, cookie);
+    assert.equal(refused.status, 400);
+    assert.match(await refused.text(), /That re-forge isn&#39;t valid/);
+  }
+  assert.equal(store.requests.length, 0);
+  assert.equal((await post("/crafting/reforge", fields, cookie)).headers.get("location"),
+    "/crafting?char=150000&gear=2&job=reforge#requests");
+  assert.deepEqual(store.requests.map((r) => [r.kind, r.arg]), [["Reforge", "2,1201,77,1,3"]]);
+  assert.match(await (await get("/crafting", cookie)).text(), /Re-forge the Knife to Emberfall<\/span>/);
+});
+
+test("crafting_ShouldSayWhatBlocksTheReforge_WhenTheCharacterIsntReady", async () => {
+  const { get, signIn, store } = setup();
+  const cookie = await signIn();
+  store.inventories.set(150000, [{ ...STACK, itemId: 1201, equip: 2, options: [[3, 9]] },
+    { ...STACK, itemId: 60420, amount: 9 }]);
+  const card = async (baseLevel: number) => {
+    store.characters = [{ ...CHARACTER, accountId: 2000000, baseLevel }];
+    return (await get("/crafting?gear=2&job=reforge", cookie)).text();
+  };
+  assert.match(await card(110), /has to beat the Valkyrie Queen in Act 5 first\.[^]*?disabled>Re-forge to Emberfall/);
+  store.quests.set(150000, [{ questId: 90404, state: 2, counts: [0, 0, 0] }]);
+  assert.match(await card(104), /Emberfall gear takes base level 105, and[^]*?disabled>Re-forge to Emberfall/);
+  assert.doesNotMatch(await card(105), /disabled>Re-forge to Emberfall/);
+});
+
 test("crafting_ShouldAskBeforeFusingAndSendIt_WhenGivenAFittingPiece", async () => {
   const { get, post, signIn, store } = setup();
   const cookie = await signIn();
@@ -1940,7 +1982,8 @@ const CHARACTER = { charId: 150000, name: "Suyin", classId: 4010, baseLevel: 99,
   map: "a1_rift3", online: true, power: 2450, stats: [1, 80, 30, 99, 60, 5], maxHp: 5000, maxSp: 1200,
   statusPoints: 3, skillPoints: 0, changeLevel: 0, playMinutes: 3192, baseExp: 0, jobExp: 0,
   look: { sex: "F" as const, hair: 2, hairColor: 3, clothesColor: 1, riding: false, top: 1, middle: 0, bottom: 0 } };
-const STACK = { itemId: 909, amount: 1, equip: 0, identified: true, refine: 0, broken: false, cards: [0, 0, 0, 0],
+const STACK = { itemId: 909, amount: 1, equip: 0, identified: true, refine: 0, step: 0, broken: false,
+  cards: [0, 0, 0, 0],
   options: [] as [number, number][], uniqueId: "0", favorite: false, rental: false, locks: 0 };
 
 test("characters_ShouldListOnlyTheAccountsCharacters_WhenSignedIn", async () => {

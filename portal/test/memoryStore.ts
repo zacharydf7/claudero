@@ -43,6 +43,8 @@ export class MemoryStore implements Store {
   /** Permanent global number variables, by name without the $. */
   serverNumbers = new Map<string, number>();
   respawns: RespawnTimer[] = [];
+  /** The highest gear step re-forged to by kind of slot, by account. */
+  reforged = new Map<number, number[]>();
   /** Failed refines in a row, by the item's unique ID. */
   fails = new Map<string, number>();
   /** Items in characters' inventories and carts, by character id. */
@@ -238,6 +240,10 @@ export class MemoryStore implements Store {
 
   async refineFails(uniqueIds: string[]) {
     return new Map([...this.fails].filter(([uniqueId]) => uniqueIds.includes(uniqueId)));
+  }
+
+  async accountReforged(accountId: number) {
+    return this.reforged.get(accountId) ?? [];
   }
 
   async storageItems(accountId: number, storage = 0) {

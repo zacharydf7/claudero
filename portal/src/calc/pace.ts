@@ -2,7 +2,7 @@
 // each upgrade material's income compares with what the pace targets consume. Kill speed comes from the benchmark
 // builds; drop chances, spawns, prices and refine costs come from game.json. PACE lists the assumptions it adds.
 
-import { BANDS, type Band, type Benchmark, canWear, RARE_DELAY_MS, readJson } from "./benchmark.ts";
+import { BANDS, type Band, bandStep, type Benchmark, canWear, RARE_DELAY_MS, readJson } from "./benchmark.ts";
 import type { Game, MonsterData } from "./game.ts";
 import { type RelicData, relicClears, relicHours } from "../relics.ts";
 import { runMinutes, type Runs } from "./runs.ts";
@@ -18,6 +18,8 @@ export const PACE = {
   bandHours: 20,
   /** Gear the invested build refines to +10 in each band: weapon, body armor, garment, shoes and headgear. */
   refinedPieces: 5,
+  /** Gear the invested build re-forges in each third-class band: the refined pieces and two accessories. */
+  reforgedPieces: 7,
   /** The lowest level aimed at for which the median player uses a Warding Seal. Below it, winning a lost level back
    * costs less than a seal. */
   sealFrom: 7,
@@ -350,13 +352,19 @@ export function refineNeed(game: Game, from: number, to: number): RefineCost {
     seals: mean((cost) => cost.seals) };
 }
 
-/** The hours each of PACE.refineStretches takes the median player in each third-class band, on what monsters drop. */
+/** The band stones an hour that re-forging PACE.reforgedPieces over PACE.bandHours takes. */
+const reforgeNeed = (game: Game, band: Band) =>
+  PACE.reforgedPieces * (game.gearStep(bandStep(band))?.stones ?? 0) / PACE.bandHours;
+
+/** The hours each of PACE.refineStretches takes the median player in each third-class band, on what monsters drop and
+ * re-forging leaves. */
 export function refineTimes(game: Game, materials: MaterialRow[]): (Times & { band: string; from: number; to: number })[] {
   const tier = game.data.loot.refiner.BandTier as number;
   return BANDS.flatMap((band) => {
     const income = (item: number) => materials.find((row) => row.band === band.key && row.item === item)?.incomePerHour;
-    const stones = income(bandStone(game, band));
-    if (!stones) return [];
+    const dropped = income(bandStone(game, band));
+    if (!dropped) return [];
+    const stones = dropped - reforgeNeed(game, band);
     const seals = income(one(game, "SealItem"))!;
     return PACE.refineStretches.map(({ from, to }) => ({ band: band.key, from, to,
       ...percentiles(refineCosts(game, from, to).map((c) => Math.max(c.stones[tier] / stones, c.seals / seals))) }));
@@ -384,7 +392,8 @@ function expectedBonuses(game: Game): number {
 
 /**
  * Each upgrade material's income in a band against what the pace targets consume: the invested build's gear to +10 in
- * PACE.bandHours and, in the third-class bands, one item through PACE.refineStretches at the same time. Income counts
+ * PACE.bandHours and, in the third-class bands, its gear re-forged (PACE.reforgedPieces) and one item through
+ * PACE.refineStretches at the same time. Income counts
  * ordinary monsters only; the other sources are listed, not counted.
  * Shard Dust has no need of its own: it's what spare materials turn into and what buys the ones that don't drop.
  */
@@ -415,7 +424,7 @@ export function materialRows(game: Game, benchmarks: Benchmark[]): MaterialRow[]
     const own = bandStone(game, band);
     const past = (of: (cost: RefineCost) => number) => own ? Math.max(...stretches.map((s) => of(s) / s.hours)) : 0;
     if (own) {
-      add(own, one(game, "BandStoneChance"), rate, past((cost) => cost.stones.at(-1)!),
+      add(own, one(game, "BandStoneChance"), rate, past((cost) => cost.stones.at(-1)!) + reforgeNeed(game, band),
         "monsters (far more from mini-bosses and MVPs)");
     }
     add(one(game, "SealItem"), one(game, "SealChance"), setting(game, "SealRate")[at],

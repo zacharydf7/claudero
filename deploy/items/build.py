@@ -298,6 +298,9 @@ def artisan(tables):
                 tables.uses[stone].append(row('Refiner', EVERY_CAMP, name=f'refining to +{level}',
                                               amount=counts[level]))
         tables.trade('Refiner', EVERY_CAMP, [[dust, price]], stone)
+    for step in yaml.safe_load((ROOT / 'db/gear_steps.yml').read_text(encoding='utf-8'))['Body']:
+        tables.uses[step['Stone']].append(row('Artisan', EVERY_CAMP, name=f"re-forging gear into {step['Name']}",
+                                              amount=step['Stones']))
     seal = int(re.search(r'\.Seal = (\d+);', refiner)[1])
     tables.uses[seal].append(row('Refiner', EVERY_CAMP, name='keeping the level when a refine fails',
                                  amount=1))

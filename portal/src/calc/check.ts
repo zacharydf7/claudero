@@ -19,8 +19,8 @@ export type SavedCharacter = {
   /** STR, AGI, VIT, INT, DEX and LUK, without gear. */
   stats: number[];
   /** Its inventory, with what it wears marked by `equip`. */
-  items: Array<{ itemId: number; equip: number; refine: number; broken: boolean; cards: number[];
-    options: [number, number][] }>;
+  items: Array<{ itemId: number; equip: number; refine: number; step: number; broken: boolean;
+    cards: number[]; options: [number, number][] }>;
   skills: Map<number, number>;
   /** training.txt's JobTrained bits: 1 for the first class left at job 50, 2 for the transcendent one. */
   jobTrained: number;
@@ -61,8 +61,9 @@ export function characterBuild(game: Game, character: SavedCharacter): Build {
   const row = { class: character.classId, base_level: character.baseLevel, job_level: character.jobLevel, str, agi,
     vit, int, dex, luk, pow: 0, sta: 0, wis: 0, spl: 0, con: 0, crt: 0 };
   const inventory: InventoryRow[] = character.items.filter((item) => item.equip && !item.broken).map((item) => {
-    const row: InventoryRow = { nameid: item.itemId, equip: item.equip, refine: item.refine, card0: item.cards[0] ?? 0,
-      card1: item.cards[1] ?? 0, card2: item.cards[2] ?? 0, card3: item.cards[3] ?? 0 };
+    const row: InventoryRow = { nameid: item.itemId, equip: item.equip, refine: item.refine,
+      enchantgrade: item.step, card0: item.cards[0] ?? 0, card1: item.cards[1] ?? 0, card2: item.cards[2] ?? 0,
+      card3: item.cards[3] ?? 0 };
     item.options.forEach(([id, value], i) => {
       row[`option_id${i}`] = id;
       row[`option_val${i}`] = value;

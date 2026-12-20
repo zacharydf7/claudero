@@ -34,6 +34,7 @@ export type InventoryRow = {
   nameid: number;
   equip: number;
   refine: number;
+  enchantgrade?: number;
   card0: number;
   card1: number;
   card2: number;
@@ -56,7 +57,7 @@ export function buildFromRows(game: Game, row: CharacterRow, inventory: Inventor
     const options = [0, 1, 2, 3, 4].map((i) => ({ id: item[`option_id${i}`], value: item[`option_val${i}`] }))
       .filter((option) => option.id > 0);
     const cards = [item.card0, item.card1, item.card2, item.card3].filter((card) => game.items.get(card)?.type === "Card");
-    equipment.push({ slot, item: item.nameid, refine: item.refine, cards, options });
+    equipment.push({ slot, item: item.nameid, refine: item.refine, step: item.enchantgrade, cards, options });
   }
   const learned: Record<string, number> = {};
   for (const skill of skills) {

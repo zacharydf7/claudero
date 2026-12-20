@@ -17,11 +17,11 @@ Morocc do.
 - **Crafting shards:** from the Awakening Shard, about one kill in 100, to the Corruption Shard, about one in 3,300 from
   monsters of level 20 and up. See the [Crafting guide](/guide/crafting) for what they do.
 - **Tempering Stones:** for refining. Any monster can drop any of the five from Rough to Divine, and an hour of fighting
-  gives a few of each. Emberfall, Glassfall and Tidefall monsters also drop their area's own stone, for refining past
-  +10: about one kill in 240, 215 and 190, but 10% from mini-bosses and 40% from MVPs. The [Crafting
+  gives a few of each. Emberfall, Glassfall and Tidefall monsters also drop their area's own stone, for re-forging gear
+  and refining past +10: about one kill in 140, but 10% from mini-bosses and 40% from MVPs. The [Crafting
   page](/crafting?tab=refining) shows how many to expect in each act and area.
-- **Warding Seals:** about one kill in 600 in Act 1, rising to one in 220 from monsters of level 125 and up, but 2% from
-  elites, 10% from mini-bosses and 40% from MVPs.
+- **Warding Seals:** about one kill in 600 in Act 1, rising to one in 280 in the third-class areas, but 2% from elites,
+  10% from mini-bosses and 40% from MVPs.
 - **Catalysts:** one for the monster's race and one for its element, each about one kill in 330. Elites drop each one 4%
   of the time, mini-bosses 15%, and MVPs drop both. Elites, mini-bosses and MVPs also drop a Skill Catalyst, Force or
   Flow, as often as their race catalyst.
@@ -122,7 +122,7 @@ class and skill.
   [Database](/database) names the monster. You can also buy them for 525 Marks, about 40 hours of hunting, in the Cash
   Shop or on the Uniques page.
 - **Fixed bonuses:** they have no rolled bonuses, so every copy starts out the same. Instead, the Artisan can
-  [fuse a bonus](/guide/crafting) from another piece of gear into them.
+  [fuse a bonus](/guide/crafting) from another piece of gear into them, and re-forge them into Glassfall and Tidefall.
 - **+15 and +20:** refining one to +15 makes its effect stronger, as its description says. At +20 it can hold a second
   fused bonus.
 

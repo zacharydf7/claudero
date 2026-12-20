@@ -3,9 +3,9 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { critChance, expectedDamage, magicDamage, type SkillModel, targetOf, weaponDamage } from "../src/calc/battle.ts";
 import {
-  ATTACKS, attackSkills, BANDS, bandCaps, type Benchmark, canWear, capBuild, capFor, capsFor, castCycle, fieldMix,
-  MAX_TOGETHER, median, middleSeconds, type Mix, monsterHit, type Power, power, RARE_DELAY_MS, readJson, secondsToDie,
-  UNCAPPED, usableSkills, WINDOW, windowMisses,
+  ASSUMPTIONS, ATTACKS, attackSkills, bandCaps, BANDS, bandStep, type Benchmark, canWear, capBuild, capFor, capsFor,
+  castCycle, fieldMix, MAX_TOGETHER, median, middleSeconds, type Mix, monsterHit, power, type Power, RARE_DELAY_MS,
+  readJson, secondsToDie, UNCAPPED, usableSkills, WINDOW, windowMisses,
 } from "../src/calc/benchmark.ts";
 import { selfBuffs, withSelfBuffs } from "../src/calc/buffs.ts";
 import { capsYaml } from "../src/calc/capsFile.ts";
@@ -17,7 +17,7 @@ import { SKILLS } from "../src/calc/skills.ts";
 import { LAYERS, layerValues } from "../src/calc/layers.ts";
 import { runScript, type BonusCall, type ScriptContext } from "../src/calc/script.ts";
 import { geometricTimes, materialRows, refineNeed, refineTimes, relicTimes } from "../src/calc/pace.ts";
-import { loadCrafting } from "../src/crafting.ts";
+import { loadCrafting, stepValue } from "../src/crafting.ts";
 import { loadItemUses } from "../src/items.ts";
 import { loadRelics } from "../src/relics.ts";
 import { loadRuns, runMinutes } from "../src/calc/runs.ts";
@@ -47,6 +47,15 @@ test("computeStatus_ShouldFollowRenewalFormulas_WhenGivenAPlainBuild", () => {
   assert.equal(status.matkMin, 62);
   assert.equal(status.hit, 238);
   assert.equal(status.cri, 41);
+});
+
+test("computeStatus_ShouldRaiseBaseStatsByTheGearStep_WhenGearIsReforged", () => {
+  // An Evil Bone Wand has 40 ATK and 110 MATK, and a Silk Robe 20 DEF.
+  const status = (step?: number) => computeStatus(game, { ...novice(), equipment: [
+    { slot: "EQI_HAND_R", item: 1615, step }, { slot: "EQI_ARMOR", item: 2322, step }] });
+  const [plain, third] = [status(), status(3)];
+  assert.deepEqual([third.weapon.atk - plain.weapon.atk, third.weapon.matk - plain.weapon.matk, third.def - plain.def],
+    [12, 33, 6]);
 });
 
 test("weaponDamage_ShouldDoubleStatusAtkAndSubtractVitDef_WhenTheTargetHasNoDef", () => {
@@ -559,6 +568,36 @@ test("middleSeconds_ShouldBeInsideThePowerWindow_WhenGivenEachBandsBenchmarks", 
       assert.ok(seconds >= least && seconds <= most, `${band.name} ${kind} ${seconds}`);
     }
   }
+});
+
+test("middleSeconds_ShouldReachTheDuoTarget_WhenAFreshBuildsGearIsReforgedOneBand", () => {
+  // Two players split the kill, so a duo takes half the solo time: 2 seconds or less for the middle class and 6 or less
+  // for any (PROGRESSION.md, Power window).
+  const { families, steps } = loadCrafting();
+  const benchmarks: Benchmark[] = readJson("./benchmarks.json");
+  const slow: string[] = [];
+  for (const band of BANDS.filter((b) => b.classes === "third")) {
+    const to = bandStep(band)!;
+    const mix = fieldMix(game, game.monster(band.entry));
+    const reforged = benchmarks.filter((b) => b.band === band.key && b.kind === "fresh").map((fresh) => {
+      for (const { slot, step } of fresh.build.equipment) {
+        if (slot !== "EQI_AMMO") assert.equal(step ?? 0, to - 1, `${band.name} ${fresh.job} ${slot}`);
+      }
+      const equipment = fresh.build.equipment.map((piece) => piece.slot === "EQI_AMMO" ? piece : { ...piece, step: to,
+        options: piece.options?.map(({ id, value }) => ({ id,
+          value: stepValue({ families, steps }, to > 1 ? 5 : 4, to - 1, to, id, value) })) });
+      const after = { ...fresh, power: power(game, { ...fresh.build, equipment }, mix, ASSUMPTIONS.accountLayer.fresh) };
+      // benchmarks.json keeps two decimals.
+      const [before, now] = [fresh.power.seconds, Math.round(after.power.seconds * 100) / 100];
+      assert.ok(now <= before, `${band.name} ${fresh.job} ${before} to ${now}`);
+      if (now / 2 > 6) slow.push(`${band.key} ${fresh.job}`);
+      return after;
+    });
+    const middle = middleSeconds(reforged, band.key, "fresh") / 2;
+    assert.ok(middle <= 2, `${band.name} ${middle}`);
+  }
+  // The benchmarks wear no uniques, and the Miasma Censer brings it to 5.7 seconds (PROGRESSION.md, phase 5).
+  assert.deepEqual(slow, ["tidefall Sorcerer"]);
 });
 
 test("secondsToDie_ShouldShortenByTheGuidedSwings_WhenFleeDodgesTheRest", () => {

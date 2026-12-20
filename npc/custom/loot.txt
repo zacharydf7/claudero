@@ -484,18 +484,19 @@ OnInit:
 	// Rough, plain, Fine, Flawless and Divine Tempering Stones (refiner.txt) and Warding Seals, with chances out of
 	// 10000 from any ordinary monster. They're set by the supply rule (PROGRESSION.md, Upgrade materials): an hour of
 	// kills gives 1 to 1.5 times what taking five pieces to +10 in 20 hours uses and, in the third-class bands, what
-	// taking one to +15 in 10 hours and on to +20 in 30 more uses, in the band's own stone (.BandStones) and more seals
-	// (.SealRate). Kills take longer in later bands, so from each monster level in .MaterialLevel the chances are
-	// .MaterialRate percent. portal/test/calc.test.ts checks the rule.
+	// taking one to +15 in 10 hours and on to +20 in 30 more uses, in the band's own stone (.BandStones), which
+	// re-forging seven pieces (crafting.txt) also takes, and more seals (.SealRate). Kills take longer in later bands, so
+	// from each monster level in .MaterialLevel the chances are .MaterialRate percent. portal/test/calc.test.ts checks
+	// the rule.
 	setarray .RefineStones,      60051, 60052, 60053, 60054, 60055;
 	setarray .RefineStoneChance,    31,    27,    42,    31,    48;
 	.SealItem = 60056;
 	.SealChance = 17;
 	setarray .MaterialLevel,   1,  33,  57,  73,  87,   105,   112,   125;
-	setarray .MaterialRate,  100, 106, 114, 125, 133,   118,   130,   149;
-	setarray .SealRate,      100, 106, 114, 125, 133,   211,   230,   265;
+	setarray .MaterialRate,  100, 106, 114, 125, 133,   118,   122,   122;
+	setarray .SealRate,      100, 106, 114, 125, 133,   211,   217,   217;
 	setarray .BandStones,      0,   0,   0,   0,   0, 60420, 60421, 60422;
-	.BandStoneChance = 36;
+	.BandStoneChance = 60;
 	.BandStoneBossChance = 1000;
 	.BandStoneMvpChance = 4000;
 	.AlbumPageChance = 5;	// out of 10000

@@ -1681,6 +1681,10 @@ OnInit:
 	.Marks[61542] = 525;	// Menace's Grin
 	.Marks[61503] = 525;	// Molten Hare's Foot
 	// End of Celestial uniques' prices.
+	// Act uniques that re-forge (F_NextStep), for older skills that still rank among a third class's top three, written
+	// by deploy/uniques/build.py.
+	setarray .Reforge, 61177, 61484, 61485;
+	// End of Act uniques that re-forge.
 	end;
 }
 

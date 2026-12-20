@@ -330,6 +330,9 @@ def render():
         'families': families(),
         'tierPrices': tier_prices(),
         'tierLevels': tier_levels(),
+        'steps': [{key.lower(): value for key, value in step.items()} for step in
+                  yaml.safe_load((ROOT / 'db/gear_steps.yml').read_text(encoding='utf-8'))['Body']],
+        'reforged': array(bodies('uniques.txt')['Uniques'], 'Reforge'),
         'rollLevels': array(function_body('F_RollTier'), '@top'),
         'catalysts': catalyst_groups(),
         'offering': {'options': numbers(re.search(r'\.Group\$\[\d+\] = "([\d ]+)";', artificer)[1]),

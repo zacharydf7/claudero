@@ -18776,8 +18776,8 @@ function	script	F_MwPower	{
 }
 
 // F_GearScores: @power_slot$ gets a line for each slot the attached character wears, with its gear score: the piece's
-// value (OnInit, written by deploy/power/build.py), its refine, its active Masterwork steps and pair bonuses, its cards
-// and its rolled bonuses.
+// value (OnInit, written by deploy/power/build.py), its refine and gear step, its active Masterwork steps and pair
+// bonuses, its cards and its rolled bonuses.
 function	script	F_GearScores	{
 	deletearray @power_slot$;
 	// F_WornParts (refiner.txt) lists an item worn in several slots once; charms take one slot each.
@@ -18795,18 +18795,26 @@ function	script	F_GearScores	{
 		.@id = originalitem(getequipid(.@slot));
 		.@p = getelementofarray(getvariableofnpc(.Item, "Power"), .@id);
 		.@refine = getequiprefinerycnt(.@slot);
+		.@step = getenchantgrade(.@slot);
+		// Refining and re-forging raise a unique's or mythic's own bonuses (.Scale).
+		.@own = callfunc("F_RefineScale", .@refine) * callfunc("F_StepScale", .@id, .@step) / 100;
+		.@p += getelementofarray(getvariableofnpc(.Scale, "Power"), .@id) * (.@own - 100) / 100;
+		if (.@step)
+			// A gear step raises its base ATK and MATK, or DEF, which .Item counts at 1 and 1.6 power a point.
+			.@p += (getequipweaponlv(.@slot)
+				? getiteminfo(.@id, ITEMINFO_ATTACK) + getiteminfo(.@id, ITEMINFO_MAGICATTACK)
+				: getiteminfo(.@id, ITEMINFO_DEFENSE) * 8 / 5) * getgearstep(.@step, "Stats") / 100;
 		if (.@refine) {
-			// Each level adds its ATK or DEF step and, on a unique or mythic, a share of its own bonuses (.Scale).
+			// Each level adds its ATK or DEF step.
 			.@wlv = getequipweaponlv(.@slot);
-			.@p += getelementofarray(getvariableofnpc(.Scale, "Power"), .@id) * (callfunc("F_RefineScale", .@refine) - 100) / 100
-				+ .@refine * (.@wlv ? getelementofarray(getvariableofnpc(.RefineAtk, "Power"), .@wlv) : 6);
+			.@p += .@refine * (.@wlv ? getelementofarray(getvariableofnpc(.RefineAtk, "Power"), .@wlv) : 6);
 		}
 		if (.@id >= 67000 && .@id < 68000)
 			.@p += callfunc("F_MwPower", .@id, .@refine);
 		for (.@c = 0; .@c < 4; .@c++)
 			.@p += getelementofarray(getvariableofnpc(.Card, "Power"), getequipcardid(.@slot, .@c));
 		// Refining raises a unique's or mythic's rolled bonuses too, as F_RefinedBonuses (refiner.txt) shows.
-		.@scale = callfunc("F_RolledScale", .@id, .@refine);
+		.@scale = callfunc("F_RolledScale", .@id, .@refine, .@step);
 		for (.@o = 0; .@o < 5; .@o++) {
 			.@opt = getequiprandomoption(.@slot, .@o, ROA_ID);
 			if (.@opt)

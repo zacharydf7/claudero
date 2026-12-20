@@ -12,11 +12,14 @@
 //= listing is still on sale at the price the buyer saw.
 //============================================================
 
-// F_ConsignName <item>, <refine>, <identified>, <card 1>, <card 2>, <card 3>, <card 4>: the item's name for menus,
-// with its refine, slots and cards. Colons in names become dashes, since a menu splits its options on them.
+// F_ConsignName <item>, <refine>, <identified>, <card 1>, <card 2>, <card 3>, <card 4>, <step>: the item's name for
+// menus, with its refine, gear step, slots and cards. Colons in names become dashes, since a menu splits its options on
+// them.
 function	script	F_ConsignName	{
 	.@id = getarg(0);
 	.@name$ = (getarg(1) ? "+" + getarg(1) + " " : "") + replacestr(getitemname(.@id), ":", " -");
+	if (getarg(7))
+		.@name$ += " (" + callfunc("F_StepName", getarg(7)) + ")";
 	.@slots = getiteminfo(.@id, ITEMINFO_SLOT);
 	if (.@slots)
 		.@name$ += " [" + .@slots + "]";
@@ -44,13 +47,13 @@ function	script	F_ConsignFee	{
 function	script	F_ConsignGive	{
 	query_sql "SELECT `nameid`, `refine`, `identify`, `card0`, `card1`, `card2`, `card3`, `option_id0`, `option_val0`, "
 		+ "`option_parm0`, `option_id1`, `option_val1`, `option_parm1`, `option_id2`, `option_val2`, `option_parm2`, "
-		+ "`option_id3`, `option_val3`, `option_parm3`, `option_id4`, `option_val4`, `option_parm4` FROM `consign` "
-		+ "WHERE `id` = " + getarg(0), .@id, .@refine, .@identify, .@c0, .@c1, .@c2, .@c3, .@i0, .@v0, .@p0, .@i1, .@v1,
-		.@p1, .@i2, .@v2, .@p2, .@i3, .@v3, .@p3, .@i4, .@v4, .@p4;
+		+ "`option_id3`, `option_val3`, `option_parm3`, `option_id4`, `option_val4`, `option_parm4`, `enchantgrade` "
+		+ "FROM `consign` WHERE `id` = " + getarg(0), .@id, .@refine, .@identify, .@c0, .@c1, .@c2, .@c3, .@i0, .@v0, .@p0,
+		.@i1, .@v1, .@p1, .@i2, .@v2, .@p2, .@i3, .@v3, .@p3, .@i4, .@v4, .@p4, .@grade;
 	setarray .@oid, .@i0, .@i1, .@i2, .@i3, .@i4;
 	setarray .@oval, .@v0, .@v1, .@v2, .@v3, .@v4;
 	setarray .@oparm, .@p0, .@p1, .@p2, .@p3, .@p4;
-	getitem3 .@id, getarg(1), .@identify, .@refine, 0, .@c0, .@c1, .@c2, .@c3, .@oid, .@oval, .@oparm;
+	getitem4 .@id, getarg(1), .@identify, .@refine, 0, .@c0, .@c1, .@c2, .@c3, .@grade, .@oid, .@oval, .@oparm;
 	return;
 }
 
@@ -156,8 +159,8 @@ function	script	F_ConsignShop	{
 	while (true) {
 		deletearray .@menu$;
 		.@n = query_sql("SELECT `id`, `nameid`, `amount`, `refine`, `identify`, `card0`, `card1`, `card2`, `card3`, "
-			+ "`price` FROM `consign` WHERE `char_id` = " + .@cid + " AND `state` = 0 ORDER BY `id`", .@lid, .@id,
-			.@left, .@refine, .@identify, .@c0, .@c1, .@c2, .@c3, .@price);
+			+ "`enchantgrade`, `price` FROM `consign` WHERE `char_id` = " + .@cid + " AND `state` = 0 ORDER BY `id`",
+			.@lid, .@id, .@left, .@refine, .@identify, .@c0, .@c1, .@c2, .@c3, .@step, .@price);
 		mes getarg(1);
 		if (!.@n) {
 			mes "Nothing here is on sale anymore.";
@@ -166,7 +169,7 @@ function	script	F_ConsignShop	{
 		mes .@seller$ + " has " + .@n + (.@n == 1 ? " thing" : " things") + " for sale.";
 		for (.@i = 0; .@i < .@n; .@i++) {
 			.@menu$[.@i] = callfunc("F_ConsignName", .@id[.@i], .@refine[.@i], .@identify[.@i], .@c0[.@i], .@c1[.@i],
-				.@c2[.@i], .@c3[.@i]) + " - " + callfunc("F_InsertComma", .@price[.@i]) + "z";
+				.@c2[.@i], .@c3[.@i], .@step[.@i]) + " - " + callfunc("F_InsertComma", .@price[.@i]) + "z";
 			if (.@left[.@i] > 1)
 				.@menu$[.@i] += " each, " + .@left[.@i] + " left";
 		}
@@ -178,7 +181,7 @@ function	script	F_ConsignShop	{
 		.@have = .@left[.@pick];
 		.@each = .@price[.@pick];
 		.@name$ = callfunc("F_ConsignName", .@item, .@refine[.@pick], .@identify[.@pick], .@c0[.@pick], .@c1[.@pick],
-			.@c2[.@pick], .@c3[.@pick]);
+			.@c2[.@pick], .@c3[.@pick], .@step[.@pick]);
 		mes getarg(1);
 		if (.@cid == getcharid(0)) {
 			mes "That's yours. To take it back or change its price, see the Consignment Clerk.";
@@ -194,6 +197,7 @@ function	script	F_ConsignShop	{
 		}
 		.@cost = .@each * .@amount;
 		.@level = getiteminfo(.@item, ITEMINFO_EQUIPLEVELMIN);
+		.@level = max(.@level, getgearstep(.@step[.@pick], "Level"));
 		mes .@amount + " x " + .@name$ + (.@level > 1 ? ", needs level " + .@level : "") + ", for "
 			+ callfunc("F_InsertComma", .@cost) + " zeny.";
 		if (select("Buy:Not now") == 2)
@@ -269,7 +273,8 @@ function	script	F_ConsignList	{
 		.@item[.@n] = @inventorylist_id[.@i];
 		.@have[.@n] = @inventorylist_amount[.@i];
 		.@name$[.@n] = callfunc("F_ConsignName", .@item[.@n], @inventorylist_refine[.@i], @inventorylist_identify[.@i],
-			@inventorylist_card1[.@i], @inventorylist_card2[.@i], @inventorylist_card3[.@i], @inventorylist_card4[.@i]);
+			@inventorylist_card1[.@i], @inventorylist_card2[.@i], @inventorylist_card3[.@i], @inventorylist_card4[.@i],
+			@inventorylist_enchantgrade[.@i]);
 		.@n++;
 	}
 	if (!.@n) {
@@ -350,9 +355,10 @@ function	script	F_ConsignList	{
 	if (query_sql("INSERT INTO `consign` (`account_id`, `char_id`, `nameid`, `amount`, `refine`, `identify`, `card0`, "
 		+ "`card1`, `card2`, `card3`, `option_id0`, `option_val0`, `option_parm0`, `option_id1`, `option_val1`, "
 		+ "`option_parm1`, `option_id2`, `option_val2`, `option_parm2`, `option_id3`, `option_val3`, `option_parm3`, "
-		+ "`option_id4`, `option_val4`, `option_parm4`, `price`, `listed`, `expires`) VALUES (" + getcharid(3) + ", "
-		+ getcharid(0) + ", " + .@item[.@j] + ", " + .@amount + ", " + @inventorylist_refine[.@at] + ", "
-		+ @inventorylist_identify[.@at] + ", " + @inventorylist_card1[.@at] + ", " + @inventorylist_card2[.@at] + ", "
+		+ "`option_id4`, `option_val4`, `option_parm4`, `enchantgrade`, `price`, `listed`, `expires`) "
+		+ "VALUES (" + getcharid(3) + ", " + getcharid(0) + ", " + .@item[.@j] + ", " + .@amount + ", "
+		+ @inventorylist_refine[.@at] + ", " + @inventorylist_identify[.@at] + ", "
+		+ @inventorylist_card1[.@at] + ", " + @inventorylist_card2[.@at] + ", "
 		+ @inventorylist_card3[.@at] + ", " + @inventorylist_card4[.@at] + ", " + @inventorylist_option_id1[.@at] + ", "
 		+ @inventorylist_option_value1[.@at] + ", " + @inventorylist_option_parameter1[.@at] + ", "
 		+ @inventorylist_option_id2[.@at] + ", " + @inventorylist_option_value2[.@at] + ", "
@@ -360,7 +366,8 @@ function	script	F_ConsignList	{
 		+ @inventorylist_option_value3[.@at] + ", " + @inventorylist_option_parameter3[.@at] + ", "
 		+ @inventorylist_option_id4[.@at] + ", " + @inventorylist_option_value4[.@at] + ", "
 		+ @inventorylist_option_parameter4[.@at] + ", " + @inventorylist_option_id5[.@at] + ", "
-		+ @inventorylist_option_value5[.@at] + ", " + @inventorylist_option_parameter5[.@at] + ", " + .@price
+		+ @inventorylist_option_value5[.@at] + ", " + @inventorylist_option_parameter5[.@at] + ", "
+		+ @inventorylist_enchantgrade[.@at] + ", " + .@price
 		+ ", NOW(), NOW() + INTERVAL " + getarg(2) + " DAY)") < 0) {
 		mes "Something went wrong, so I've left it with you. Try again in a moment.";
 		next;
@@ -392,9 +399,9 @@ function	script	F_ConsignMine	{
 	while (true) {
 		deletearray .@menu$;
 		.@n = query_sql("SELECT `id`, `nameid`, `amount`, `refine`, `identify`, `card0`, `card1`, `card2`, `card3`, "
-			+ "`price`, TIMESTAMPDIFF(HOUR, NOW(), `expires`) FROM `consign` WHERE `char_id` = " + getcharid(0)
-			+ " AND `state` = 0 ORDER BY `id`", .@lid, .@id, .@left, .@refine, .@identify, .@c0, .@c1, .@c2, .@c3,
-			.@price, .@hours);
+			+ "`enchantgrade`, `price`, TIMESTAMPDIFF(HOUR, NOW(), `expires`) FROM `consign` WHERE `char_id` = "
+			+ getcharid(0) + " AND `state` = 0 ORDER BY `id`", .@lid, .@id, .@left, .@refine, .@identify, .@c0, .@c1, .@c2, .@c3,
+			.@step, .@price, .@hours);
 		mes .@me$;
 		if (!.@n) {
 			mes "You have nothing on sale.";
@@ -404,7 +411,7 @@ function	script	F_ConsignMine	{
 		mes "Which one?";
 		for (.@i = 0; .@i < .@n; .@i++) {
 			.@name$[.@i] = callfunc("F_ConsignName", .@id[.@i], .@refine[.@i], .@identify[.@i], .@c0[.@i], .@c1[.@i],
-				.@c2[.@i], .@c3[.@i]);
+				.@c2[.@i], .@c3[.@i], .@step[.@i]);
 			.@menu$[.@i] = .@name$[.@i] + (.@left[.@i] > 1 ? " x " + .@left[.@i] : "") + " - "
 				+ callfunc("F_InsertComma", .@price[.@i]) + "z" + (.@left[.@i] > 1 ? " each" : "") + ", "
 				+ (.@hours[.@i] >= 24 ? (.@hours[.@i] / 24) + "d" : (.@hours[.@i] < 1 ? "<1" : .@hours[.@i]) + "h")
@@ -609,6 +616,7 @@ OnInit:
 		+ "`price` INT UNSIGNED NOT NULL, `listed` DATETIME NOT NULL, `expires` DATETIME NOT NULL, "
 		// 0 on sale, 1 back at the clerk (its time ran out or the seller took it back), 2 done (sold out or collected).
 		+ "`state` TINYINT NOT NULL DEFAULT 0, KEY `seller` (`char_id`, `state`), KEY `open` (`state`, `expires`))";
+	query_sql "ALTER TABLE `consign` ADD COLUMN IF NOT EXISTS `enchantgrade` TINYINT UNSIGNED NOT NULL DEFAULT 0";
 	query_sql "CREATE TABLE IF NOT EXISTS `consign_sale` (`id` INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY, "
 		+ "`listing_id` INT UNSIGNED NOT NULL, `account_id` INT UNSIGNED NOT NULL, `char_id` INT UNSIGNED NOT NULL, "
 		+ "`buyer` VARCHAR(30) NOT NULL, `nameid` INT UNSIGNED NOT NULL, `amount` INT UNSIGNED NOT NULL, "

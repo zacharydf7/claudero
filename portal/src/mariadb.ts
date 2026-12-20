@@ -138,6 +138,7 @@ const toItemStack = (row: RowDataPacket): ItemStack => ({
   equip: row.equip,
   identified: row.identify !== 0,
   refine: row.refine,
+  step: row.enchantgrade,
   broken: row.attribute !== 0,
   cards: [row.card0, row.card1, row.card2, row.card3],
   options: [0, 1, 2, 3, 4].filter((i) => row[`option_id${i}`])
@@ -481,6 +482,14 @@ export class MariaDbStore implements Store {
     const [rows] = await this.pool.query<RowDataPacket[]>(
       "SELECT CAST(unique_id AS CHAR) AS unique_text, fails FROM refine_fail WHERE unique_id IN (?)", [uniqueIds]);
     return new Map(rows.map((row) => [row.unique_text, row.fails]));
+  }
+
+  async accountReforged(accountId: number): Promise<number[]> {
+    const [rows] = await this.pool.query<RowDataPacket[]>(
+      "SELECT `index`, value FROM acc_reg_num WHERE account_id = ? AND `key` = '#ReforgeBest'", [accountId]);
+    const best: number[] = [];
+    for (const row of rows) best[row.index] = Number(row.value);
+    return best;
   }
 
   async storageItems(accountId: number, storage = 0): Promise<ItemStack[]> {

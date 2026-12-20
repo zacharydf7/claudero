@@ -5,6 +5,8 @@ import re
 import unittest
 from pathlib import Path
 
+import yaml
+
 _spec = importlib.util.spec_from_file_location('crafting_build',
                                                Path(__file__).resolve().parent / 'crafting' / 'build.py')
 crafting = importlib.util.module_from_spec(_spec)
@@ -104,13 +106,15 @@ class CraftingTests(unittest.TestCase):
 
     def test_refine_scale_should_agree_in_the_engine_the_scripts_and_the_portal_when_given_their_formulas(self):
         # The same formula three times: 10% a level up to +10, then 5%, which rolled bonuses don't get, and an endgame
-        # unique's fused ones none of it. pc.cpp is the one that counts, and crafting.test.ts and the bench check the
-        # portal's results.
+        # unique's fused ones none of it. A gear step multiplies it. pc.cpp is the one that counts, and
+        # crafting.test.ts and the bench check the portal's results.
         engine = (crafting.ROOT / 'src/map/pc.cpp').read_text(encoding='utf-8')
         engine = engine[engine.index('int32 pc_refine_scale('):]
-        self.assertIn('return 100 + 10 * min( refine, 10 ) + ( rolled ? 0 : 5 * max( refine - 10, 0 ) );',
-                      engine[:engine.index('\n}')])
-        self.assertIn('if( rolled && nameid < 62000 && sd->inventory_data[index]->elv >= 100 )\n\t\t\t\treturn 100;',
+        engine = engine[:engine.index('\n}')]
+        self.assertIn('scale = 100 + 10 * min( refine, 10 ) + ( rolled ? 0 : 5 * max( refine - 10, 0 ) );', engine)
+        self.assertIn('endgame = nameid < 62000 && sd->inventory_data[index]->elv >= 100;', engine)
+        self.assertIn('if( rolled && endgame )\n\t\t\t\treturn 100;', engine)
+        self.assertIn('return scale * ( 100 + step->bonus - ( endgame && first != nullptr ? first->bonus : 0 ) ) / 100;',
                       engine)
         scripts = (crafting.CUSTOM / 'bonuses.txt').read_text(encoding='utf-8')
         self.assertIn('return 100 + 10 * min(.@refine, 10) + 5 * max(.@refine - 10, 0);', scripts)
@@ -118,6 +122,45 @@ class CraftingTests(unittest.TestCase):
         portal = (crafting.ROOT / 'portal/src/calc/status.ts').read_text(encoding='utf-8')
         self.assertIn('100 + 10 * Math.min(level, 10) + 5 * Math.max(level - 10, 0);', portal)
         self.assertIn('itemId < 62000 && equipLevel >= 100 ? 100 : 200;', portal)
+
+    def test_gear_steps_should_take_their_bands_stone_and_level_when_given_the_steps_file(self):
+        steps = self.DATA['steps']
+        loot = (crafting.CUSTOM / 'loot.txt').read_text(encoding='utf-8')
+        bands = re.search(r'setarray \.BandStones,([^;]*);', loot)[1]
+        self.assertEqual([step['stone'] for step in steps], [int(n) for n in bands.split(',') if int(n)])
+        items = {item['Id']: item.get('Name') for item in yaml.load(
+            (crafting.ROOT / 'db/import/item_db.yml').read_text(encoding='utf-8'), Loader=yaml.CSafeLoader)['Body']}
+        for number, step in enumerate(steps, 1):
+            self.assertEqual(step['step'], number)
+            # F_StepName and the portal name the band alike.
+            self.assertEqual(items[step['stone']], f"{step['name']} Tempering Stone")
+            # Half the price is a whole number of stones.
+            self.assertEqual(step['stones'] % 2, 0)
+
+    def test_reforge_should_change_the_item_where_its_worn_when_called(self):
+        # An item that's never taken or made anew keeps its refine, cards, bonuses and unique ID.
+        text = (crafting.CUSTOM / 'crafting.txt').read_text(encoding='utf-8')
+        body = text[text.index('function\tscript\tF_Reforge\t{'):]
+        body = body[:body.index('\n}')]
+        self.assertIn('setenchantgrade .@slot, .@next;', body)
+        # Each bonus is rewritten in its own place, at its value in the new step's range.
+        self.assertIn('setrandomoption(.@slot, .@i, .@id, callfunc("F_StepValue", .@item, .@step, .@next, .@id,'
+                      ' getequiprandomoption(.@slot, .@i, ROA_VALUE)), getequiprandomoption(.@slot, .@i, ROA_PARAM));',
+                      ' '.join(body.split()))
+        self.assertNotRegex(body, r'\b(?:delequip|delitem\w*|getitem[234]?|unequip|equip)\b')
+
+    def test_step_value_should_agree_in_the_scripts_and_the_portal_when_given_their_formulas(self):
+        # crafting.test.ts checks the portal's results.
+        script = (crafting.CUSTOM / 'crafting.txt').read_text(encoding='utf-8')
+        self.assertIn('.@new = (.@value * .@newlow + .@low / 2) / .@low;', script)
+        self.assertIn('.@new = .@newlow + ((.@value - .@low) * (.@newhigh - .@newlow) + (.@high - .@low) / 2)'
+                      ' / (.@high - .@low);', script)
+        self.assertIn('return max(min(.@new, .@newhigh + max(1, .@newhigh / 4)), .@value);', script)
+        portal = (crafting.ROOT / 'portal/src/crafting.ts').read_text(encoding='utf-8')
+        self.assertIn('Math.trunc((value * newLow + Math.trunc(low / 2)) / low)', portal)
+        self.assertIn('newLow + Math.trunc(((value - low) * (newHigh - newLow) + Math.trunc((high - low) / 2))'
+                      ' / (high - low));', portal)
+        self.assertIn('return Math.max(Math.min(next, craftedRange(family, 5, share)[1]), value);', portal)
 
     def test_script_scaled_should_name_amounts_the_bond_gives_when_given_uniques_txt(self):
         text = (crafting.CUSTOM / 'uniques.txt').read_text(encoding='utf-8')

@@ -3363,6 +3363,20 @@ If <type> is false the command only returns the count of unidentified items.
 
 ---------------------------------------
 
+*setenchantgrade(<equipment slot>,<grade>{,<char_id>})
+
+Sets the enchant grade of the item worn in the slot, which holds its gear step
+(db/gear_steps.yml), in place.
+
+---------------------------------------
+
+*getgearstep(<step>,"<field>")
+
+Returns a number from db/gear_steps.yml for a gear step, or 0 when there's no such
+step. The field is "Level", "Stone", "Stones", "Stats", "Range" or "Bonus".
+
+---------------------------------------
+
 *getenchantgrade({<equipment slot>,<char_id>})
 
 This function will return the enchantgrade of the equipment from which the
