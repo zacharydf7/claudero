@@ -15833,12 +15833,14 @@ int32 current_refine_scale = 0;
 
 /**
  * Returns the percentage by which refining scales the bonuses of the item worn at the given positions. Each refine
- * level adds 10% of a bonus's base value, so +10 doubles it. Only uniques (61000-61999) and mythics (66000-66999)
- * scale, socketed copies included; other gear gets just refining's usual ATK or DEF.
+ * level up to +10 adds 10% of a bonus's base value, and each past it 5%, so +10 doubles it and +20 makes it 2.5 times
+ * as much. Rolled bonuses stop growing at +10. Only uniques (61000-61999) and mythics (66000-66999) scale, socketed
+ * copies included; other gear gets just refining's usual ATK or DEF. F_RefineScale (npc/custom/bonuses.txt) follows it.
  * @param pos Equip positions of the item
- * @return 100 + 10 per refine level, or 0 when nothing scales
+ * @param rolled Whether the bonus is one of the item's random options
+ * @return The percentage, or 0 when nothing scales
  */
-int32 pc_refine_scale( const map_session_data* sd, uint32 pos ){
+int32 pc_refine_scale( const map_session_data* sd, uint32 pos, bool rolled ){
 	for( int32 i = 0; i < EQI_MAX; i++ ){
 		int16 index = sd->equip_index[i];
 
@@ -15848,8 +15850,11 @@ int32 pc_refine_scale( const map_session_data* sd, uint32 pos ){
 			continue;
 		t_itemid nameid = itemdb_original( sd->inventory_data[index] );
 
-		if( ( nameid >= 61000 && nameid < 62000 ) || ( nameid >= 66000 && nameid < 67000 ) )
-			return 100 + 10 * sd->inventory.u.items_inventory[index].refine;
+		if( ( nameid >= 61000 && nameid < 62000 ) || ( nameid >= 66000 && nameid < 67000 ) ){
+			int32 refine = sd->inventory.u.items_inventory[index].refine;
+
+			return 100 + 10 * min( refine, 10 ) + ( rolled ? 0 : 5 * max( refine - 10, 0 ) );
+		}
 	}
 	return 0;
 }

@@ -6,7 +6,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { BANDS, type Benchmark } from "./benchmark.ts";
 import { Game } from "./game.ts";
 import {
-  exclusiveTimes, hours, killsPerHour, marksPerHour, materialRows, PACE, relicTimes, skillUniqueTimes,
+  exclusiveTimes, hours, killsPerHour, marksPerHour, materialRows, PACE, refineTimes, relicTimes, skillUniqueTimes,
 } from "./pace.ts";
 import { loadRelics } from "../relics.ts";
 import { loadRuns, runMinutes } from "./runs.ts";
@@ -19,12 +19,14 @@ const relics = loadRelics();
 const exclusives = exclusiveTimes(game, benchmarks, runs, relics);
 const relicRewards = relicTimes(game, runs, relics);
 const materials = materialRows(game, benchmarks);
+const refines = refineTimes(game, materials);
 const finite = (value: number) => Number.isFinite(value) ? Math.round(value * 100) / 100 : null;
 writeFileSync(new URL("pace.json", import.meta.url), JSON.stringify({
   assumptions: PACE,
   chase: [...skillUniques, ...exclusives].map((c) => ({ ...c, median: finite(c.median), p90: finite(c.p90),
     sure: c.sure === undefined ? undefined : finite(c.sure) })),
   relics: relicRewards.map((r) => ({ ...r, hours: finite(r.hours) })),
+  refines: refines.map((r) => ({ ...r, median: finite(r.median), p90: finite(r.p90) })),
   materials: materials.map((m) => ({ ...m, ratio: finite(m.ratio) })),
 }, null, 1) + "\n");
 
@@ -50,7 +52,11 @@ for (const c of [...exclusives].sort((a, b) => a.median - b.median)) {
 lines.push("", `## Relics (a ${relics.instance} run takes ${runMinutes(runs, relics.run).toFixed(1)} minutes)`, "",
   "| Reward | Clears | Hours |", "| --- | --- | --- |",
   ...relicRewards.map((r) => `| ${r.name} | ${r.clears} | ${hours(r.hours)} |`));
-lines.push("", `## Upgrade materials (need: ${PACE.refinedPieces} pieces to +10 in ${PACE.bandHours} hours)`, "",
+lines.push("", "## Refining one item past +10", "", "| Band | Levels | Median | 90th percentile |",
+  "| --- | --- | --- | --- |", ...refines.map((r) =>
+    `| ${bandName(r.band)} | +${r.from} to +${r.to} | ${hours(r.median)} | ${hours(r.p90)} |`));
+lines.push("", `## Upgrade materials (need: ${PACE.refinedPieces} pieces to +10 in ${PACE.bandHours} hours, and one past ` +
+  "+10 in the third-class bands)", "",
   "| Band | Material | Drop a kill | Income an hour | Need an hour | Ratio | Sources |",
   "| --- | --- | --- | --- | --- | --- | --- |");
 for (const m of materials) {

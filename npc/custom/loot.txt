@@ -217,7 +217,7 @@ OnNPCKillEvent:
 // S_Roll <monster>, <level>, <x>, <y>, <elite>, <modifiers>, <exorcised>, <drop rate>, <rare>: rolls the kill's loot
 // for the attached player. <drop rate> is the percent of its chances the monster keeps (UMOB_DROPRATE: an Echo's 50,
 // #99), and <rare> the percent its rare loot keeps for an over-leveled party (F_OverLevel): every shard from the
-// Ascension Shard up, Warding Seals, catalysts and Silver and Gold Keys.
+// Ascension Shard up, Warding Seals, the third-class areas' Tempering Stones, catalysts and Silver and Gold Keys.
 S_Roll:
 	.@mob = getarg(0);
 	.@level = getarg(1);
@@ -376,8 +376,8 @@ S_Roll:
 		}
 	}
 
-	// Refine materials (refiner.txt): every Tempering Stone, and Warding Seals, far more often from elites, mini-bosses
-	// and MVPs. Item Find and elites' drop rates raise both.
+	// Refine materials (refiner.txt): every act's Tempering Stones, the level's band's own past Act 5, and Warding
+	// Seals, the last two far more often from mini-bosses and MVPs. Item Find and elites' drop rates raise them all.
 	.@band = getarraysize(.MaterialLevel) - 1;
 	while (.@band > 0 && .@level < .MaterialLevel[.@band])
 		.@band--;
@@ -386,7 +386,16 @@ S_Roll:
 		if (rand(10000) < .@chance * .@findboost / 100)
 			makeitem .RefineStones[.@i], 1, "this", .@x, .@y, true, .@owner, .@chance;
 	}
-	.@chance = .SealChance * .MaterialRate[.@band] / 100;
+	if (.BandStones[.@band]) {
+		.@chance = .BandStoneChance * .MaterialRate[.@band] / 100;
+		if (.@boss)
+			.@chance = .BandStoneBossChance;
+		if (.@mvp)
+			.@chance = .BandStoneMvpChance;
+		if (rand(10000) < .@chance * .@findboost / 100 * .@rare / 100)
+			makeitem .BandStones[.@band], 1, "this", .@x, .@y, true, .@owner, .@chance;
+	}
+	.@chance = .SealChance * .SealRate[.@band] / 100;
 	if (.@elite == 1)
 		.@chance = .SealEliteChance;
 	if (.@boss)
@@ -474,15 +483,21 @@ OnInit:
 
 	// Rough, plain, Fine, Flawless and Divine Tempering Stones (refiner.txt) and Warding Seals, with chances out of
 	// 10000 from any ordinary monster. They're set by the supply rule (PROGRESSION.md, Upgrade materials): an hour of
-	// kills gives 1 to 1.5 times what taking five pieces to +10 in 20 hours uses. Kills take longer in later bands, so
-	// from each monster level in .MaterialLevel the chances are .MaterialRate percent. portal/test/calc.test.ts checks
-	// the rule.
+	// kills gives 1 to 1.5 times what taking five pieces to +10 in 20 hours uses and, in the third-class bands, what
+	// taking one to +15 in 10 hours and on to +20 in 30 more uses, in the band's own stone (.BandStones) and more seals
+	// (.SealRate). Kills take longer in later bands, so from each monster level in .MaterialLevel the chances are
+	// .MaterialRate percent. portal/test/calc.test.ts checks the rule.
 	setarray .RefineStones,      60051, 60052, 60053, 60054, 60055;
-	setarray .RefineStoneChance,    31,    23,    45,    36,    62;
+	setarray .RefineStoneChance,    31,    27,    42,    31,    48;
 	.SealItem = 60056;
-	.SealChance = 24;
-	setarray .MaterialLevel,   1,  33,  57,  73,  87, 105, 112, 125;
-	setarray .MaterialRate,  100, 106, 114, 125, 133, 118, 130, 149;
+	.SealChance = 17;
+	setarray .MaterialLevel,   1,  33,  57,  73,  87,   105,   112,   125;
+	setarray .MaterialRate,  100, 106, 114, 125, 133,   118,   130,   149;
+	setarray .SealRate,      100, 106, 114, 125, 133,   211,   230,   265;
+	setarray .BandStones,      0,   0,   0,   0,   0, 60420, 60421, 60422;
+	.BandStoneChance = 36;
+	.BandStoneBossChance = 1000;
+	.BandStoneMvpChance = 4000;
 	.AlbumPageChance = 5;	// out of 10000
 	.SealEliteChance = 50;	// before the elite's drop rate (elite_drop_rate), which makes it 2%
 	.SealBossChance = 1000;

@@ -2,7 +2,8 @@ import { html, raw } from "hono/html";
 import { lookPicture, optionText, slotCards, slotName, slotOrder } from "./accountViews.ts";
 import {
   craftChoices, craftedRange, dropRange, haveIn, isTrade, materialGroups, materialIds, POOLS, poolShares,
-  ownEffects, pullCost, refinedOption, refineGain, refineTry, reviewGear, salvageAll, salvageYield, shardTrade,
+  craftTrade, ownEffects, pullCost, refinedOption, refineGain, refinerGoods, refineTry, reviewGear, salvageAll, salvageYield, tierStones,
+  type TradeKind,
   type AffixFamily, type CraftChoices, type CraftingData, type EffectPart, type GearReview,
 } from "./crafting.ts";
 import { BANDS } from "./calc/benchmark.ts";
@@ -135,19 +136,21 @@ function supplyCard(db: Database) {
   const items = [...new Set(rows.map((row) => row.item))];
   const bands = BANDS.filter((band) => rows.some((row) => row.band === band.key));
   return html`<div class="card"><h2>Where refining materials come from</h2>
-    <p>Any monster that gives experience can drop any Tempering Stone or a Warding Seal. The table estimates how many an
-      hour of fighting each area's ordinary monsters gives a character with typical gear for it, without any Item Find.
-      Act instance chests can also hold Warding Seals, the act's own stone and the one below it. Elites, mini-bosses and
-      MVPs drop Warding Seals far more often.</p>
-    <p>The Refiners and the Artisan sell any of them for Shard Dust, and buy your spares for half the price, rounded
-      down.</p>
+    <p>Any monster that gives experience can drop any Tempering Stone from Rough to Divine, or a Warding Seal, and the
+      monsters of Emberfall, Glassfall and Tidefall drop their own area's stone too. The table estimates how many an hour of
+      fighting each area's ordinary monsters gives a character with typical gear for it, without any Item Find. Act
+      instance chests can also hold Warding Seals, the act's own stone and the one below it. Mini-bosses and MVPs drop
+      Warding Seals and the Emberfall, Glassfall and Tidefall stones far more often, and elites drop more Warding Seals.</p>
+    <p>The Refiners, the Artisan and this page's Trade tab sell any of them for Shard Dust, and buy your spares for half
+      the price, rounded down.</p>
     <table class="data"><thead><tr><th></th><th>Material</th>${bands.map((band) => html`<th>${band.name}</th>`)}
       <th>Refiner's price</th></tr></thead><tbody>
       ${items.map((id) => {
         const item = db.item.get(id);
         const own = rows.filter((row) => row.item === id);
         return item ? html`<tr><td class="pic">${itemIcon(item)}</td><td>${itemLink(item)}</td>
-          ${bands.map((band) => html`<td>${own.find((row) => row.band === band.key)!.incomePerHour.toFixed(1)}</td>`)}
+          ${bands.map((band) => html`<td>${own.find((row) => row.band === band.key)?.incomePerHour.toFixed(1)
+            ?? "—"}</td>`)}
           <td>${own[0].dust} dust</td></tr>` : "";
       })}</tbody></table></div>`;
 }
@@ -238,6 +241,8 @@ export interface ArsenalView {
   character: AccountCharacter | null;
   inventory: ItemStack[];
   requests: WebRequest[];
+  /** How many times in a row refining each worn item, by unique ID, has failed. */
+  fails: Map<string, number>;
   /** The site's character pictures, for the paper doll. */
   looks: LooksData;
 }
@@ -245,7 +250,7 @@ export interface ArsenalView {
 const pickQuery = (pick: CraftingPick) =>
   `pool=${pick.pool}&tier=${pick.tier}${pick.catalyst === null ? "" : `&catalyst=${pick.catalyst}`}`;
 
-/** The refine level's chance as the Refiner rolls it, with the Guild Hall's bonus. */
+/** The refine level's chance as the Refiner rolls a first try, with the Guild Hall's bonus. */
 const refineOdds = (data: CraftingData, level: number, hallBonus: number) =>
   level <= data.refine.safe ? "Always" : `${Math.min(100, data.refine.chance[level] + hallBonus)}%`;
 
@@ -328,10 +333,10 @@ function itemPane(data: CraftingData, db: Database, stack: ItemStack, review: Ge
   </section>`;
 }
 
-/** One material a job takes: its icon and name, and the account's count before and after, or that it's short. */
-function spend(db: Database, id: number, n: number, have: number) {
+/** One material a job takes: its icon and `name`, and the account's count before and after, or that it's short. */
+function spend(db: Database, id: number, n: number, have: number, name = itemName(db, id)) {
   const item = db.item.get(id);
-  return html`<li>${item ? itemIcon(item) : ""} ${itemName(db, id)} ×${n} ${have < n
+  return html`<li>${item ? itemIcon(item) : ""} ${name} ×${n} ${have < n
     ? html`<span class="down">(you have ${count(have)})</span>`
     : html`<span class="muted">(${count(have)} → ${count(have - n)})</span>`}</li>`;
 }
@@ -343,7 +348,7 @@ const reviewTable = (rows: [string, unknown][]) => html`<table class="review"><t
 /** The stones and zeny a refine try takes, as text. */
 function refineCost(data: CraftingData, db: Database, { stones, zeny }: { stones: number[]; zeny: number }) {
   const parts = stones.flatMap((n, tier) => {
-    const stone = itemName(db, data.materials.stones[tier]);
+    const stone = itemName(db, tierStones(data, tier)[0]);
     return n ? [n === 1 ? `a ${stone}` : `${n} ${stone}s`] : [];
   });
   return `${parts.join(", ")} and ${count(zeny)} zeny`;
@@ -354,23 +359,40 @@ const refineFields = (charId: number, stack: ItemStack) => html`<input type="hid
   <input type="hidden" name="slots" value="${stack.equip}"><input type="hidden" name="item" value="${stack.itemId}">
   <input type="hidden" name="level" value="${stack.refine}"><input type="hidden" name="uid" value="${stack.uniqueId}">`;
 
-/** The refine job: one level's review, with a Warding Seal to risk when it can fail, and a button to the safe level in
- * one go when it's two or more short of it. `one` is the one-level try. `have` counts the account's stones and
- * seals. */
+/** Any stone of a tier, as text: past +10 the third-class areas' stones all do. */
+function stoneNames(data: CraftingData, db: Database, tier: number) {
+  const names = tierStones(data, tier).map((id) => itemName(db, id));
+  const others = names.slice(0, -1).map((name) => name.replace(/ Tempering Stone$/, ""));
+  return `${others.length ? `${others.join(", ")} or ` : ""}${names.at(-1)}`;
+}
+
+/** The refine job: one level's review, with a Warding Seal to use when a failure would cost a level, and a button to
+ * the safe level in one go when it's two or more short of it. `one` is the one-level try, after `fails` failures in a
+ * row. `have` counts the account's stones and seals. */
 function refineJob(data: CraftingData, db: Database, stack: ItemStack, charId: number, have: (id: number) => number,
-  one: NonNullable<ReturnType<typeof refineTry>>, hallBonus: number) {
+  one: NonNullable<ReturnType<typeof refineTry>>, hallBonus: number, fails: number) {
   const go = refineTry(data, stack.refine, true, hallBonus);
   const seal = itemName(db, data.materials.seal);
   const gain = `Its refine bonus becomes ${refineGain(data, db, stack.itemId, one.to)}.`;
-  const stones = one.stones.flatMap((n, tier) => (n ? [spend(db, data.materials.stones[tier], n,
-    have(data.materials.stones[tier]))] : []));
+  const seals = have(data.materials.seal);
+  const drops = one.chance < 100 && one.failsTo < stack.refine;
+  const stones = one.stones.flatMap((n, tier) => {
+    const ids = tierStones(data, tier);
+    return n ? [spend(db, ids[0], n, ids.reduce((sum, id) => sum + have(id), 0), stoneNames(data, db, tier))] : [];
+  });
+  const odds = one.chance === 100 ? "Always works" : `${one.chance}%`;
   return html`<form method="post" action="/crafting/refine" class="job">${refineFields(charId, stack)}
     ${reviewTable([["Target", wornName(db, stack)], ["Takes", html`<ul class="spend">${stones}</ul>`],
-      ["Zeny", `${count(one.zeny)} zeny`], ["Chance", one.chance === 100 ? "Always works" : `${one.chance}%`],
-      ["Outcome", one.chance === 100 ? `It goes to +${one.to}. ${gain}` : `It goes to +${one.to}. ${gain} If it fails,
-        it's destroyed, unless you risk a ${seal}: then the seal is used up and it stays +${stack.refine}.`]])}
-    ${one.chance < 100 ? html`<label class="check"><input type="checkbox" name="seal" value="1"> Use a
-      ${seal} if it fails <span class="muted">(you have ${count(have(data.materials.seal))})</span></label>` : ""}
+      ["Zeny", `${count(one.zeny)} zeny`],
+      ["Chance", fails && one.chance < 100 ? `${odds}, including ${data.refine.pity * fails}% for failing its last ${
+        fails === 1 ? "try" : `${fails} tries`}` : odds],
+      ["If it works", `It goes to +${one.to}. ${gain}`],
+      ...one.chance === 100 ? [] : [["If it fails", `${drops ? `It falls to +${one.failsTo}. With a ${seal} it stays
+        +${stack.refine} and the seal is used up.` : `It stays +${stack.refine}.`}${stack.uniqueId === "0" ? ""
+        : ` Its next try's chance goes up by ${data.refine.pity}%.`}`] as [string, unknown]]])}
+    ${drops ? html`<label class="check"><input type="checkbox" name="seal" value="1"${
+      seals && one.to > 10 ? " checked" : ""}> Use a ${seal} if it fails <span class="muted">(you have
+      ${count(seals)})</span></label>` : ""}
     <button type="submit">Refine to +${one.to}</button>
     ${go ? html`<button type="submit" name="go" value="1">To +${go.to} in one go</button>
       <span class="muted">${refineCost(data, db, go)}</span>` : ""}</form>`;
@@ -390,8 +412,7 @@ function pullJob(data: CraftingData, db: Database, stack: ItemStack, character: 
     ${pullFields(character.charId, stack, cost.quick)}
     ${reviewTable([["Target", wornName(db, stack)], ["Cards", slotCards(stack).map((card) => itemName(db, card))
       .join(", ")], ["Safe pull", `${count(cost.safe)} zeny, always works`], ["Quick pull", `${count(cost.quick)} zeny.
-      ${data.pull.crumble}% of the time the cards crumble, and ${data.pull.break}% of the time the item is
-      destroyed, though the cards come out whole.`]])}
+      ${data.pull.crumble}% of the time the cards crumble.`]])}
     <button type="submit" name="safe" value="1">Pull ${cost.count === 1 ? "its card" : `its ${cost.count} cards`}
       safely</button> <span class="muted">${count(cost.safe)} zeny</span>
     <button type="submit">Quick pull</button> <span class="muted">${count(cost.quick)} zeny</span></form>`;
@@ -469,15 +490,15 @@ interface Job {
 
 /** Every job the Artisan can do for a worn item now: each shard that takes to it, a refine and a card pull. */
 function jobs(data: CraftingData, db: Database, stack: ItemStack, character: AccountCharacter,
-  have: (id: number) => number, review: GearReview, hallBonus: number): Job[] {
+  have: (id: number) => number, review: GearReview, hallBonus: number, fails: number): Job[] {
   const choices = craftChoices(data, db, stack, have);
   const list: Job[] = (choices?.shards ?? []).map((shard) => ({ key: String(shard), label: `Use ${itemName(db, shard)}`,
     icon: shard, pane: shardJob(data, db, stack, character, have, choices!, review, shard) }));
-  const one = db.item.get(stack.itemId)?.refineable ? refineTry(data, stack.refine, false, hallBonus) : null;
+  const one = db.item.get(stack.itemId)?.refineable ? refineTry(data, stack.refine, false, hallBonus, fails) : null;
   if (one) {
     list.push({ key: "refine", label: `Refine to +${one.to}`,
       icon: data.materials.stones[data.refine.stoneTier[one.to]],
-      pane: refineJob(data, db, stack, character.charId, have, one, hallBonus) });
+      pane: refineJob(data, db, stack, character.charId, have, one, hallBonus, fails) });
   }
   const cost = pullCost(data, db, stack, character.baseLevel);
   if (cost) {
@@ -490,9 +511,9 @@ function jobs(data: CraftingData, db: Database, stack: ItemStack, character: Acc
 /** A worn item's pane on the workbench: the item, and its jobs as tiles with the one picked (`job`, else the first)
  * showing. Gives the pane and its jobs' radio IDs. */
 function benchPane(data: CraftingData, db: Database, stack: ItemStack, character: AccountCharacter,
-  have: (id: number) => number, hallBonus: number, job: string | null) {
+  have: (id: number) => number, hallBonus: number, fails: number, job: string | null) {
   const review = reviewGear(data, db, stack, character.baseLevel);
-  const list = jobs(data, db, stack, character, have, review, hallBonus);
+  const list = jobs(data, db, stack, character, have, review, hallBonus, fails);
   const group = `job-${stack.equip}`;
   const on = list.find(({ key }) => key === job) ?? list[0];
   const icon = (id: number) => {
@@ -533,7 +554,7 @@ function arsenalCard(data: CraftingData, db: Database, pick: CraftingPick, arsen
   const on = worn.find((stack) => stack.equip === view.gear) ?? worn[0];
   const have = character ? haveIn(holdings, character) : () => 0;
   const panes = character ? worn.map((stack) => benchPane(data, db, stack, character, have, hallBonus,
-    stack === on ? view.job : null)) : [];
+    arsenal.fails.get(stack.uniqueId) ?? 0, stack === on ? view.job : null)) : [];
   const ids = ["equip-list", "equip-doll", ...worn.map((stack) => `gear-${stack.equip}`),
     ...panes.flatMap((pane) => pane.ids)];
   // A doll slot picks what's worn there, as the list does; an item that fills two slots shows in both.
@@ -585,7 +606,7 @@ function tabsCard(tabs: [string, string, unknown][], tab: string | null) {
 }
 
 /**
- * What a crafting request asked for, as text: a trade (arg "<shard>,<amount>", as shardTrade takes them), a refine
+ * What a crafting request asked for, as text: a trade (arg "<item>,<amount>", as craftTrade takes them), a refine
  * (arg "<slots>,<item>,<level>,<seal>,<go>,<unique ID>", as F_WebRefine takes them), a card pull
  * (F_WebPullCards), a salvage (F_WebSalvage, F_WebSalvageOne) or a shard spent on gear (F_WebCraft).
  */
@@ -614,34 +635,39 @@ function requestText(data: CraftingData, db: Database, request: WebRequest) {
   if (request.kind === "Refine") {
     const [, item, level, seal, go] = request.arg.split(",").map(Number);
     return `Refine the +${level} ${itemName(db, item)} to +${go ? data.refine.safe : level + 1}`
-      + (go ? " in one go" : seal ? `, risking a ${itemName(db, data.materials.seal)}` : "");
+      + (go ? " in one go" : seal ? ` with a ${itemName(db, data.materials.seal)}` : "");
   }
-  const [shard, amount] = request.arg.split(",").map(Number);
-  const trade = isTrade(request.kind) ? shardTrade(data, request.kind, shard, amount) : null;
+  const [item, amount] = request.arg.split(",").map(Number);
+  const trade = isTrade(request.kind) ? craftTrade(data, request.kind, item, amount) : null;
   if (!trade) return `A trade the Artisan no longer makes (${request.arg})`;
-  return `${count(amount)} ${itemName(db, trade.get)}${amount === 1 ? "" : "s"} for ${count(trade.cost)} `
-    + `${itemName(db, trade.give)}${trade.give === data.materials.dust ? "" : "s"}`;
+  const some = (id: number, n: number) =>
+    `${count(n)} ${itemName(db, id)}${n === 1 || id === data.materials.dust ? "" : "s"}`;
+  return `${some(trade.get, trade.amount)} for ${some(trade.give, trade.cost)}`;
 }
 
-/** The Trade card: forms that trade `character`'s Shard Dust for shards and its shards up the line. */
+/** The Trade card: forms that trade `character`'s Shard Dust for shards and refining materials, its shards up the line,
+ * and its spare refining materials for dust. */
 function tradeCard(data: CraftingData, db: Database, character: AccountCharacter) {
   const name = (id: number) => itemName(db, id);
   const { line, cost } = data.tradeUp;
-  const form = (kind: string, label: string, options: unknown) => html`<form method="post" action="/crafting/trade"
+  const form = (kind: TradeKind, label: string, amount: string, options: unknown) => html`<form method="post" action="/crafting/trade"
     class="picker"><input type="hidden" name="char" value="${character.charId}">
     <input type="hidden" name="kind" value="${kind}">
     <div><label for="${kind}-shard">${label}</label><select id="${kind}-shard" name="shard">${options}</select></div>
-    <div><label for="${kind}-amount">How many to get</label><input id="${kind}-amount" name="amount" type="number"
+    <div><label for="${kind}-amount">${amount}</label><input id="${kind}-amount" name="amount" type="number"
       min="1" max="${data.tradeMost}" value="1" required></div>
     <div><button type="submit">Trade</button></div></form>`;
-  return html`<section id="trade"><h2 class="visually-hidden">Trade shards</h2>
-    <p>The Artisan trades Shard Dust for shards, and ${cost} of a shard for one of the next kind up. Trades sent from
-      here use ${character.name}'s bag: the game makes each within seconds while ${character.name} is online, or when
-      ${character.name} next logs in. It takes the dust or shards from the bag first, then from Kafra storage, and puts
-      the new shards in the bag.</p>
-    ${form("ShardBuy", "Shard Dust for", data.dustPrices.map(([id, price]) =>
-      html`<option value="${id}">${name(id)}: ${count(price)} dust each</option>`))}
-    ${form("ShardUp", "Trade up", line.slice(0, -1).map((id, i) =>
+  return html`<section id="trade"><h2 class="visually-hidden">Trade</h2>
+    <p>The Artisan trades Shard Dust for shards, Tempering Stones and Warding Seals, trades ${cost} of a shard for one of
+      the next kind up, and buys spare stones and seals for half their price in dust. Trades sent from here use ${character.name}'s bag: the game makes each within seconds while ${character.name} is online, or when
+      ${character.name} next logs in. It takes what you give from the bag first, then from Kafra storage, and puts
+      what you get in the bag.</p>
+    ${form("ShardBuy", "Shard Dust for", "How many to get", [["Shards", data.dustPrices], ["Refining",
+      refinerGoods(data)]].map(([label, goods]) => html`<optgroup label="${label}">${(goods as [number, number][]).map(
+      ([id, price]) => html`<option value="${id}">${name(id)}: ${count(price)} dust each</option>`)}</optgroup>`))}
+    ${form("StoneSell", "Sell for Shard Dust", "How many to sell", refinerGoods(data).map(([id, price]) =>
+      html`<option value="${id}">${name(id)}: ${count(Math.floor(price / 2))} dust each</option>`))}
+    ${form("ShardUp", "Trade up", "How many to get", line.slice(0, -1).map((id, i) =>
       html`<option value="${id}">${cost} ${name(id)}s for 1 ${name(line[i + 1])}</option>`))}
   </section>`;
 }
@@ -713,40 +739,20 @@ export function salvageConfirmPage(db: Database, character: AccountCharacter, pi
 }
 
 /**
- * The page that asks before a quick card pull, which can crumble the cards or destroy the item: `stack`, worn by
+ * The page that asks before a quick card pull, which can crumble the cards: `stack`, worn by
  * `character`, with the fees `cost` gives. Its buttons send the quick pull, or a safe one instead.
  */
 export function pullConfirmPage(data: CraftingData, db: Database, character: AccountCharacter, stack: ItemStack,
   cost: { quick: number; safe: number }) {
   const name = itemName(db, stack.itemId);
   return html`<div class="card"><h2>Pull the cards quickly?</h2>
-    <p>A quick pull out of ${character.name}'s ${name} costs ${count(cost.quick)} zeny. ${data.pull.crumble}% of the
-      time the cards crumble, and ${data.pull.break}% of the time the ${name} is destroyed, though the cards come out
-      whole. A safe pull costs ${count(cost.safe)} zeny and always works.</p>
+    <p>A quick pull out of ${character.name}'s ${name} costs ${count(cost.quick)} zeny, and ${data.pull.crumble}% of the
+      time the cards crumble. A safe pull costs ${count(cost.safe)} zeny and always works.</p>
     <form method="post" action="/crafting/pull" class="actions">${pullFields(character.charId, stack, cost.quick)}
       <input type="hidden" name="confirm" value="1">
       <button type="submit">Quick pull</button>
       <button type="submit" name="safe" value="1">Safe pull</button>
       <a href="${benchLink(character.charId, stack, "pull")}">Never mind</a></form></div>`;
-}
-
-/**
- * The page that asks before a refine try that destroys the item if it fails: `stack`, worn by `character`, refined one
- * level with the chance `refine` gives. Its buttons send the try as it is, or risking a Warding Seal.
- */
-export function refineConfirmPage(data: CraftingData, db: Database, character: AccountCharacter, stack: ItemStack,
-  refine: { to: number; chance: number }) {
-  const name = itemName(db, stack.itemId);
-  const seal = itemName(db, data.materials.seal);
-  return html`<div class="card"><h2>Refine without a seal?</h2>
-    <p>Taking ${character.name}'s +${stack.refine} ${name} to +${refine.to} works ${refine.chance}% of the time. If it
-      fails, the ${name} is destroyed. With a ${seal} risked on it, a failure uses up the seal instead and the ${name}
-      stays +${stack.refine}.</p>
-    <form method="post" action="/crafting/refine" class="actions">${refineFields(character.charId, stack)}
-      <input type="hidden" name="confirm" value="1">
-      <button type="submit">Refine without a seal</button>
-      <button type="submit" name="seal" value="1">Risk a ${seal}</button>
-      <a href="${benchLink(character.charId, stack, "refine")}">Never mind</a></form></div>`;
 }
 
 /**
@@ -768,20 +774,23 @@ export function corruptConfirmPage(data: CraftingData, db: Database, character: 
 
 /** Each refine level's chance, with the account's Guild Hall bonus added (0 for a visitor), stones and fee. */
 function refiningCard(data: CraftingData, db: Database, hallBonus: number | null) {
-  const { chance, stoneTier, stoneCount, fee, safe } = data.refine;
+  const { chance, stoneTier, stoneCount, fee, safe, pity } = data.refine;
   return html`<section id="refining"><h2 class="visually-hidden">Refining</h2>
-    <p>Up to +${safe} always works, and the Artisan can take an item there in one go. Past that, a failure breaks the
-      item, unless you risk a Warding Seal: then the seal is used up and the item keeps its level. ${hallBonus === null
+    <p>Up to +${safe} always works, and the Artisan can take an item there in one go. Past that, a failure takes one
+      level off, never below +${safe}, unless you use a Warding Seal: then the seal is used up and the item keeps its
+      level. Nothing ever breaks. Each failure in a row adds ${pity}% to the item's next try, until one works.
+      ${hallBonus === null
         ? "Your Guild Hall's refine bonus adds to each chance."
-        : hallBonus ? `Your Guild Hall adds ${hallBonus}% to each chance, as shown.` : ""} On a unique or mythic, each
-      level also adds a tenth of every bonus.</p>
+        : hallBonus ? `Your Guild Hall adds ${hallBonus}% to each chance, as shown.` : ""} On a unique or mythic,
+      each level up to +10 also raises all its bonuses by 10%. Each level past +10 raises its own bonuses by 5%, but not
+      its rolled ones.</p>
     <table class="data"><thead><tr><th>Level</th><th>Chance</th><th>Tempering Stones</th><th>Fee</th></tr></thead>
       <tbody>${chance.slice(1).map((_, i) => {
         const level = i + 1;
-        const stone = db.item.get(data.materials.stones[stoneTier[level]]);
+        const stones = tierStones(data, stoneTier[level]).flatMap((id) => db.item.get(id) ?? []);
         const odds = refineOdds(data, level, hallBonus ?? 0);
         return html`<tr><td>+${level}</td><td>${odds}</td>
-          <td>${stone ? html`${stoneCount[level]} × ${itemLink(stone)}` : ""}</td>
+          <td>${stoneCount[level]} × ${stones.map((stone, n) => html`${n ? " or " : ""}${itemLink(stone)}`)}</td>
           <td>${count(fee * level * level)} zeny</td></tr>`;
       })}</tbody></table></section>`;
 }
@@ -798,7 +807,7 @@ export function craftingPage(data: CraftingData, db: Database, pick: CraftingPic
   error: string | null = null) {
   const character = arsenal?.character;
   const tabs: [string, string, unknown][] = [
-    ...character ? [["trade", "Trade shards", tradeCard(data, db, character)] as [string, string, unknown],
+    ...character ? [["trade", "Trade", tradeCard(data, db, character)] as [string, string, unknown],
       ["salvage", "Salvage", salvageCard(data, db, character, arsenal!.inventory)] as [string, string, unknown]] : [],
     ["bonuses", "Bonuses by gear", bonusesCard(data, db, pick, character?.charId ?? null)],
     ["refining", "Refining", html`${refiningCard(data, db, hallBonus)}${supplyCard(db)}`]];

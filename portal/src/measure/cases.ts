@@ -60,6 +60,13 @@ const knight: Build = {
   equipment: [{ slot: "EQI_HAND_R", item: 1163, refine: 7 }],
 };
 
+/**
+ * The knight with Oathbreaker, a unique with a size damage bonus, at +20. Its Max HP roll is there because the server
+ * rolls bonuses for a unique that has none.
+ */
+const oathbreaker: Build = { ...knight,
+  equipment: [{ slot: "EQI_HAND_R", item: 61044, refine: 20, options: [{ id: 1, value: 100 }] }] };
+
 const hunter: Build = {
   job: 11, baseLevel: 70, jobLevel: 50, trained: 1, stats: stats({ str: 30, agi: 50, vit: 20, dex: 90, luk: 20 }),
   skills: { AC_OWL: 10, AC_DOUBLE: 10 },
@@ -198,6 +205,10 @@ const CAPPED: BenchCase[] = [
     range: "bonus bShortAtkRate,500;", critdamage: "bonus bCritical,100; bonus bCritAtkRate,500;",
   }).map(([layer, bonus]) => ({ name: `capped-${layer}`, build: knight, monster: DUMMY_10, bonus, actions: 25,
     wait: 1200 })),
+  // A +20 unique's size damage, at 2.5 times its base, alone and past the cap.
+  { name: "refined-unique", build: oathbreaker, monster: DUMMY_10, actions: 25, wait: 1200 },
+  { name: "capped-refined-unique", build: oathbreaker, monster: DUMMY_10, bonus: "bonus2 bAddSize,Size_Medium,500;",
+    actions: 25, wait: 1200 },
   { name: "capped-ranged", build: hunter, monster: DUMMY_10, bonus: "bonus bLongAtkRate,500;", actions: 25, wait: 1200 },
   { name: "capped-skill", build: knight, monster: DUMMY_10, skill: "KN_BOWLINGBASH", level: 10,
     bonus: 'bonus2 bSkillAtk,"KN_BOWLINGBASH",900;', actions: 20, wait: 2000 },

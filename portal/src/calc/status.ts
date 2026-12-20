@@ -92,10 +92,17 @@ const SCALED_TWO = new Set(["bAddRace", "bSubRace", "bAddRace2", "bSubRace2", "b
 /** Bonus types that add effects rather than numbers. */
 const MECHANIC_BONUSES = /^b(AutoSpell|AddEff|AddMonsterDrop|Coma|FistOfFury|AddSkillBlow|SkillBlow|Classchange|NoGemStone|Intravision|RestartFullRecover|Unbreakable|Unstripable|NoKnockback|NoCastCancel|NoWalkDelay|NoSizeFix|SplashRange|HPLeech|IgnoreDefRace\b|IgnoreMdefRace\b|NoMagicDamage)/;
 
-/** Unique and mythic IDs, whose own bonuses grow 10% per refine level (pc_refine_scale in src/map/pc.cpp). */
+/** Unique and mythic IDs, whose own bonuses grow with refining (pc_refine_scale in src/map/pc.cpp). */
 export function refineScales(itemId: number): boolean {
   return (itemId >= 61000 && itemId < 62000) || (itemId >= 66000 && itemId < 67000);
 }
+
+/** The percentage of their base values a unique's or mythic's own bonuses have at a refine level (pc_refine_scale):
+ * 10% more a level up to +10, then 5%. */
+export const refineScale = (level: number): number => 100 + 10 * Math.min(level, 10) + 5 * Math.max(level - 10, 0);
+
+/** The most refining raises a unique's or mythic's rolled bonuses to, which they reach at +10. */
+export const ROLLED_SCALE_MAX = 200;
 
 /** Bonus totals by bonus name and target, as "bAddRace|RC_Demon" or "bStr", the way the game adds them up. */
 export class Bonuses {
@@ -343,7 +350,7 @@ export function collectBonuses(game: Game, build: Build, params: Record<string, 
     const item = game.item(piece.item);
     worn.add(item.aegis);
     const ctx = { ...base, refine: piece.refine ?? 0 };
-    const scale = refineScales(item.id) ? 100 + 10 * (piece.refine ?? 0) : 0;
+    const scale = refineScales(item.id) ? refineScale(piece.refine ?? 0) : 0;
     const arrow = piece.slot === "EQI_AMMO";
     run(item.script, ctx, scale, arrow);
     for (const card of piece.cards ?? []) {
@@ -354,7 +361,7 @@ export function collectBonuses(game: Game, build: Build, params: Record<string, 
       }
     }
     for (const option of piece.options ?? []) {
-      run(game.data.options[String(option.id)], { ...ctx, optionValue: option.value }, scale, arrow);
+      run(game.data.options[String(option.id)], { ...ctx, optionValue: option.value }, Math.min(scale, ROLLED_SCALE_MAX), arrow);
     }
   }
   for (const combo of game.data.combos) {

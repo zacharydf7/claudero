@@ -43,6 +43,8 @@ export class MemoryStore implements Store {
   /** Permanent global number variables, by name without the $. */
   serverNumbers = new Map<string, number>();
   respawns: RespawnTimer[] = [];
+  /** Failed refines in a row, by the item's unique ID. */
+  fails = new Map<string, number>();
   /** Items in characters' inventories and carts, by character id. */
   inventories = new Map<number, ItemStack[]>();
   carts = new Map<number, ItemStack[]>();
@@ -232,6 +234,10 @@ export class MemoryStore implements Store {
   async characterItems(accountId: number, charId: number, where: "inventory" | "cart") {
     if (!this.characters.some((c) => c.accountId === accountId && c.charId === charId)) return [];
     return (where === "cart" ? this.carts : this.inventories).get(charId) ?? [];
+  }
+
+  async refineFails(uniqueIds: string[]) {
+    return new Map([...this.fails].filter(([uniqueId]) => uniqueIds.includes(uniqueId)));
   }
 
   async storageItems(accountId: number, storage = 0) {

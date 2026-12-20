@@ -4404,7 +4404,7 @@ int32 status_calc_pc_sub(map_session_data* sd, uint8 opt)
 			continue;
 		
 		if (sd->inventory_data[index]) {
-			current_refine_scale = pc_refine_scale( sd, sd->inventory.u.items_inventory[index].equip );
+			current_refine_scale = pc_refine_scale( sd, sd->inventory.u.items_inventory[index].equip, true );
 			for (uint8 j = 0; j < MAX_ITEM_RDM_OPT; j++) {
 				int16 opt_id = sd->inventory.u.items_inventory[index].option[j].id;
 

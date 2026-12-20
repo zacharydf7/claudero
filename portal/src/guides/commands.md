@@ -16,7 +16,8 @@ Every command the server adds for players, in one place. Type them in the chat b
   [Legacy guide](/guide/legacy).
 - `@honors`: every Honor, with the bonuses from the ones your account has earned and how to earn the rest. See the
   [Lasting bonuses guide](/guide/lasting).
-- `@aura`: hides or shows a reborn character's aura. See the [Lasting bonuses guide](/guide/lasting).
+- `@aura`: hides or shows a reborn character's aura and the glow of +20 gear. See the
+  [Lasting bonuses guide](/guide/lasting) and the [Crafting guide](/guide/crafting).
 - `@hats`: the hats you're tracking, with the materials and zeny each takes and how many you have. See the
   [Hatter guide](/guide/hatter).
 

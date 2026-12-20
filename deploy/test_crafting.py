@@ -33,7 +33,12 @@ class CraftingTests(unittest.TestCase):
         self.assertEqual(self.DATA['offering'],
                          {'options': [242, 243, 244, 238],
                           'prices': [10000, 40000, 120000, 300000, 600000, 1000000]})
-        self.assertEqual(self.DATA['refine']['chance'][5], 75)
+        refine = self.DATA['refine']
+        self.assertEqual(refine['chance'][5], 75)
+        # +20 is the top, and the seal's price comes after the stones'.
+        self.assertEqual((len(refine['chance']), len(refine['bonus']['armor'])), (21, 21))
+        self.assertEqual(len(refine['dust']), len(self.DATA['materials']['stones']) + 1)
+        self.assertEqual(refine['dust'][-1], 150)
         self.assertEqual(self.DATA['materials']['seal'], 60056)
         self.assertEqual(self.DATA['dustPrices'][0], [60001, 10])
         self.assertEqual(self.DATA['tradeUp'], {'line': [60001, 60002, 60003, 60005], 'cost': 4})
@@ -53,7 +58,7 @@ class CraftingTests(unittest.TestCase):
 
     def test_render_should_read_the_card_removers_fees_when_given_pull_cards_txt(self):
         pull = self.DATA['pull']
-        self.assertEqual([pull[k] for k in ('extractRate', 'safeFactor', 'crumble', 'break')], [5, 4, 15, 10])
+        self.assertEqual([pull[k] for k in ('extractRate', 'safeFactor', 'crumble')], [5, 4, 15])
 
     def test_render_should_read_the_salvagers_items_when_given_loot_txt(self):
         salvage = self.DATA['salvage']
@@ -97,12 +102,24 @@ class CraftingTests(unittest.TestCase):
         # The Bondkeeper's Locket's Bond amounts scale too (SCRIPT_SCALED).
         self.assertEqual(refine['amounts']['61502'], [3, 10, 15, 25])
 
+    def test_refine_scale_should_agree_in_the_engine_the_scripts_and_the_portal_when_given_their_formulas(self):
+        # The same formula three times: 10% a level up to +10, then 5%, which rolled bonuses don't get. pc.cpp is the
+        # one that counts, and crafting.test.ts and the bench check the portal's results.
+        engine = (crafting.ROOT / 'src/map/pc.cpp').read_text(encoding='utf-8')
+        engine = engine[engine.index('int32 pc_refine_scale('):]
+        self.assertIn('return 100 + 10 * min( refine, 10 ) + ( rolled ? 0 : 5 * max( refine - 10, 0 ) );',
+                      engine[:engine.index('\n}')])
+        self.assertIn('return 100 + 10 * min(.@refine, 10) + (getarg(1, 0) ? 0 : 5 * max(.@refine - 10, 0));',
+                      (crafting.CUSTOM / 'bonuses.txt').read_text(encoding='utf-8'))
+        self.assertIn('100 + 10 * Math.min(level, 10) + 5 * Math.max(level - 10, 0);',
+                      (crafting.ROOT / 'portal/src/calc/status.ts').read_text(encoding='utf-8'))
+
     def test_script_scaled_should_name_amounts_the_bond_gives_when_given_uniques_txt(self):
         text = (crafting.CUSTOM / 'uniques.txt').read_text(encoding='utf-8')
         bond = text[text.index('\nOnBond:'):]
         bond = bond[:bond.index('sc_start SC_INCDEFRATE')]
         # Each amount the Bond scales by the refine, and nothing else, is listed.
-        scaled = re.findall(r'\(\.@loyal \? (\d+) : (\d+)\) \* \(10 \+ \.@refine\)', bond)
+        scaled = re.findall(r'\(\.@loyal \? (\d+) : (\d+)\) \* \.@scale', bond)
         self.assertEqual({int(n) for pair in scaled for n in pair}, set(crafting.SCRIPT_SCALED[61502]))
 
     def test_written_file_should_match_the_scripts_when_called(self):

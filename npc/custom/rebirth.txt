@@ -100,13 +100,16 @@ OnLoginMarks:
 	end;
 
 OnAura:
-	if (!callfunc("F_Reborn")) {
-		dispbottom "Only a reborn character has an aura to show.";
+	.@reborn = callfunc("F_Reborn");
+	if (!.@reborn && !@refineglow) {
+		dispbottom "Only a reborn character, or one wearing gear at +20, has an aura to show.";
 		end;
 	}
 	RebirthAuraOff = !RebirthAuraOff;
-	hateffect HAT_EF_SUBJECT_AURA_WHITE_ALPHA, !RebirthAuraOff;
-	dispbottom "Your rebirth aura is now " + (RebirthAuraOff ? "hidden" : "shown") + ".";
+	if (.@reborn)
+		hateffect HAT_EF_SUBJECT_AURA_WHITE_ALPHA, !RebirthAuraOff;
+	addtimer 1, "RefineGlow::OnGlow";	// the +20 glow follows the same switch
+	dispbottom "Your aura is now " + (RebirthAuraOff ? "hidden" : "shown") + ".";
 	end;
 
 OnPCStatCalcEvent:

@@ -18,6 +18,12 @@ export const PACE = {
   bandHours: 20,
   /** Gear the invested build refines to +10 in each band: weapon, body armor, garment, shoes and headgear. */
   refinedPieces: 5,
+  /** The lowest level aimed at for which the median player uses a Warding Seal. Below it, winning a lost level back
+   * costs less than a seal. */
+  sealFrom: 7,
+  /** The stretches past +10 that the median player takes one item through in a third-class band, and the hours each
+   * should take (PROGRESSION.md, phase 3). */
+  refineStretches: [{ from: 10, to: 15, hours: 10 }, { from: 15, to: 20, hours: 30 }],
   /** The Waystone tier of an Empowered Venture run, whose chase unique drops at (50 + 50 x tier) / 10000. */
   wayTier: 1,
 };
@@ -315,22 +321,63 @@ export type MaterialRow = {
   dust?: number;
 };
 
-/** Expected Tempering Stones by tier and Warding Seals to take one item from +0 to the Refiner's top level. */
-export function refineNeed(game: Game): { stones: number[]; seals: number } {
-  const refiner = game.data.loot.refiner;
-  const chance = refiner.Chance as number[];
-  const tier = refiner.StoneTier as number[];
-  const count = refiner.StoneCount as number[];
-  const stones = (refiner.Stones as number[]).map(() => 0);
-  let seals = 0;
-  for (let level = 1; level <= (refiner.Max as number); level++) {
-    const tries = 100 / chance[level];
-    stones[tier[level]] += count[level] * tries;
-    // Past the safe level a failure breaks the item, so the median player risks a Warding Seal on every try.
-    if (level > (refiner.Safe as number)) seals += tries - 1;
-  }
-  return { stones, seals };
+/** The Tempering Stones by tier (the third-class bands' stones share the last) and Warding Seals a refine takes. */
+export type RefineCost = { stones: number[]; seals: number };
+
+/**
+ * What PACE.trials items cost to take from one refine level to another, each tried as F_RefineTry (refiner.txt) does:
+ * a failure takes a level off unless a seal holds it (from PACE.sealFrom on), and each one in a row raises the next
+ * try's chance. No Guild Hall bonus.
+ */
+export function refineCosts(game: Game, from: number, to: number): RefineCost[] {
+  const refiner = game.data.loot.refiner as Record<string, number> & Record<string, number[]>;
+  const rand = random(from * 100 + to);
+  return Array.from({ length: PACE.trials }, () => {
+    const stones = Array<number>(refiner.BandTier + 1).fill(0);
+    let seals = 0;
+    for (let level = from, fails = 0; level < to;) {
+      const next = level + 1;
+      stones[refiner.StoneTier[next]] += refiner.StoneCount[next];
+      if (rand() * 100 < refiner.Chance[next] + refiner.Pity * fails) {
+        level = next;
+        fails = 0;
+        continue;
+      }
+      fails++;
+      if (next >= PACE.sealFrom) seals++;
+      else if (level > refiner.Safe) level--;
+    }
+    return { stones, seals };
+  });
 }
+
+/** The average of refineCosts. */
+export function refineNeed(game: Game, from: number, to: number): RefineCost {
+  const costs = refineCosts(game, from, to);
+  const mean = (of: (cost: RefineCost) => number) => costs.reduce((sum, cost) => sum + of(cost), 0) / costs.length;
+  return { stones: costs[0].stones.map((_, tier) => mean((cost) => cost.stones[tier])),
+    seals: mean((cost) => cost.seals) };
+}
+
+/** The hours each of PACE.refineStretches takes the median player in each third-class band, on what monsters drop. */
+export function refineTimes(game: Game, materials: MaterialRow[]): (Times & { band: string; from: number; to: number })[] {
+  const tier = game.data.loot.refiner.BandTier as number;
+  return BANDS.flatMap((band) => {
+    const income = (item: number) => materials.find((row) => row.band === band.key && row.item === item)?.incomePerHour;
+    const stones = income(bandStone(game, band));
+    if (!stones) return [];
+    const seals = income(one(game, "SealItem"))!;
+    return PACE.refineStretches.map(({ from, to }) => ({ band: band.key, from, to,
+      ...percentiles(refineCosts(game, from, to).map((c) => Math.max(c.stones[tier] / stones, c.seals / seals))) }));
+  });
+}
+
+/** The index into loot.txt's MaterialLevel arrays for a band. */
+const materialBand = (game: Game, band: Band) => setting(game, "MaterialLevel")
+  .findLastIndex((from) => (game.monster(band.reference).level ?? 1) >= from);
+
+/** The band's own Tempering Stone, or 0 in the acts. */
+const bandStone = (game: Game, band: Band) => setting(game, "BandStones")[materialBand(game, band)];
 
 /** Expected bonuses on a gear drop, from loot.txt's cumulative BonusCountOdds. */
 function expectedBonuses(game: Game): number {
@@ -345,33 +392,44 @@ function expectedBonuses(game: Game): number {
 }
 
 /**
- * Each upgrade material's income in a band against what taking the invested build's gear to +10 in PACE.bandHours
- * consumes. Income counts field kills only; instance chests and Venture payouts are listed as sources, not counted.
+ * Each upgrade material's income in a band against what the pace targets consume: the invested build's gear to +10 in
+ * PACE.bandHours and, in the third-class bands, one item through PACE.refineStretches at the same time. Income counts
+ * ordinary monsters only; the other sources are listed, not counted.
  * Shard Dust has no need of its own: it's what spare materials turn into and what buys the ones that don't drop.
  */
 export function materialRows(game: Game, benchmarks: Benchmark[]): MaterialRow[] {
   const refiner = game.data.loot.refiner;
   const stoneIds = refiner.Stones as number[];
   const dustPrice = [...refiner.DustPrice as number[], refiner.SealDust as number];
-  const need = refineNeed(game);
+  const need = refineNeed(game, 0, 10);
+  const stretches = PACE.refineStretches.map(({ from, to, hours }) => ({ ...refineNeed(game, from, to), hours }));
   const names = game.data.loot.names;
   const rows: MaterialRow[] = [];
   for (const band of BANDS) {
     const level = game.monster(band.reference).level ?? 1;
     const kills = killsPerHour(benchmarks, band);
-    const rate = setting(game, "MaterialRate")[setting(game, "MaterialLevel").findLastIndex((from) => level >= from)];
-    [...stoneIds, one(game, "SealItem")].forEach((item, i) => {
-      const seal = i === stoneIds.length;
-      const base = seal ? one(game, "SealChance") : setting(game, "RefineStoneChance")[i];
+    const at = materialBand(game, band);
+    const rate = setting(game, "MaterialRate")[at];
+    const add = (item: number, base: number, percent: number, want: number, sources: string) => {
       // Out of 10000, as loot.txt rounds it.
-      const chance = Math.trunc(base * rate / 100) / 10000;
-      const want = (seal ? need.seals : need.stones[i]) * PACE.refinedPieces / PACE.bandHours;
+      const chance = Math.trunc(base * percent / 100) / 10000;
+      const dust = dustPrice[[...stoneIds, one(game, "SealItem")].indexOf(item)];
       rows.push({ band: band.key, item, name: names[String(item)] ?? String(item), dropChance: chance * 100,
-        sources: `${seal ? "monsters (far more from elites, mini-bosses and MVPs)" : "monsters"}, act instance chests, ` +
-          `the Refiner for ${dustPrice[i]} Shard Dust`,
-        incomePerHour: chance * kills, needPerHour: want, ratio: chance * kills / want,
-        dust: dustPrice[i] });
-    });
+        sources: `${sources}, the Refiner for ${dust} Shard Dust`,
+        incomePerHour: chance * kills, needPerHour: want, ratio: chance * kills / want, dust });
+    };
+    const share = PACE.refinedPieces / PACE.bandHours;
+    setting(game, "RefineStones").forEach((item, tier) =>
+      add(item, setting(game, "RefineStoneChance")[tier], rate, need.stones[tier] * share, "monsters, act instance chests"));
+    const own = bandStone(game, band);
+    const past = (of: (cost: RefineCost) => number) => own ? Math.max(...stretches.map((s) => of(s) / s.hours)) : 0;
+    if (own) {
+      add(own, one(game, "BandStoneChance"), rate, past((cost) => cost.stones.at(-1)!),
+        "monsters (far more from mini-bosses and MVPs)");
+    }
+    add(one(game, "SealItem"), one(game, "SealChance"), setting(game, "SealRate")[at],
+      need.seals * share + past((cost) => cost.seals),
+      "monsters (far more from elites, mini-bosses and MVPs), act instance chests");
     const tiers = setting(game, "TierMinLevel");
     const gearTier = tiers.filter((from) => level >= from).length;
     const gearChance = one(game, "GearChance") / 10000;

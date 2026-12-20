@@ -5,7 +5,7 @@
 
 // F_WebPullCards "<slots>,<item>,<unique ID>,<safe>,<price>": pulls the cards out of the attached player's worn <item>
 // in <slots> (the inventory's equip bits), as the Card Remover does: a safe pull when <safe> is 1, else a quick one,
-// which can crumble the cards or destroy the item. For the portal (webrequests.txt), which sends the gear and the
+// which can crumble the cards. For the portal (webrequests.txt), which sends the gear and the
 // <price> as the player saw them, so anything changed since is refused: a gained level or another card changes the
 // price.
 function	script	F_WebPullCards	{
@@ -49,15 +49,9 @@ function	script	F_WebPullCards	{
 			+ "first.";
 	Zeny -= .@price;
 	@web_ok = 1;
-	.@crumble = getvariableofnpc(.CrumbleChance, .@npc$);
-	.@roll = .@safe ? 100 : rand(100);
-	if (.@roll < .@crumble) {
+	if (!.@safe && rand(100) < getvariableofnpc(.CrumbleChance, .@npc$)) {
 		failedremovecards .@part, 1;
 		return "The cards crumbled as they came out. The " + .@name$ + " is fine, and in your bag.";
-	}
-	if (.@roll < .@crumble + getvariableofnpc(.BreakChance, .@npc$)) {
-		failedremovecards .@part, 2;
-		return "The " + .@name$ + " broke apart, but the cards came out whole and are in your bag.";
 	}
 	successremovecards .@part;
 	return "The cards are in your bag, and so is the " + .@name$ + ".";
@@ -93,7 +87,7 @@ OnTalk:
 	mes "[Artisan]";
 	mes "Your " + getitemname(.@item) + " has " + .@count + (.@count == 1 ? " card" : " cards") + " in it.";
 	mes "A quick pull costs " + callfunc("F_InsertComma", .@quick) + " zeny, but " + .CrumbleChance + "% of the time "
-		+ "the cards crumble, and " + .BreakChance + "% of the time the item breaks, though the cards come out whole.";
+		+ "the cards crumble. The item always comes out fine.";
 	mes "A safe pull costs " + callfunc("F_InsertComma", .@safe) + " zeny and always works.";
 	next;
 	.@pick = select("Quick pull:Safe pull:Never mind");
@@ -124,15 +118,11 @@ OnTalk:
 		close;
 	}
 	Zeny -= .@price;
-	.@roll = .@pick == 2 ? 100 : rand(100);
 	mes "[Artisan]";
-	if (.@roll < .CrumbleChance) {
+	if (.@pick == 1 && rand(100) < .CrumbleChance) {
 		failedremovecards .@slot, 1;
 		mes "Ah... the cards crumbled as they came out. Your " + getitemname(.@item) + " is fine, at least, and back in "
 			+ "your bag.";
-	} else if (.@roll < .CrumbleChance + .BreakChance) {
-		failedremovecards .@slot, 2;
-		mes "Ah... your " + getitemname(.@item) + " broke apart, but the cards came out whole.";
 	} else {
 		successremovecards .@slot;
 		mes "Done. The cards are in your bag, and so is your " + getitemname(.@item) + ". Put it back on when you're "
@@ -144,6 +134,5 @@ OnInit:
 	.ExtractRate = 5;
 	.SafeFactor = 4;
 	.CrumbleChance = 15;
-	.BreakChance = 10;
 	end;
 }

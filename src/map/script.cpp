@@ -14339,6 +14339,7 @@ BUILDIN_FUNC(successremovecards) {
 		item_tmp.expire_time = sd->inventory.u.items_inventory[i].expire_time;
 		item_tmp.bound       = sd->inventory.u.items_inventory[i].bound;
 		item_tmp.enchantgrade = sd->inventory.u.items_inventory[i].enchantgrade;
+		item_tmp.unique_id   = sd->inventory.u.items_inventory[i].unique_id; // refine_fail counts by it (refiner.txt)
 
 		for (int32 j = sd->inventory_data[i]->slots; j < MAX_SLOTS; j++)
 			item_tmp.card[j]=sd->inventory.u.items_inventory[i].card[j];
@@ -14427,6 +14428,7 @@ BUILDIN_FUNC(failedremovecards) {
 			item_tmp.expire_time = sd->inventory.u.items_inventory[i].expire_time;
 			item_tmp.bound       = sd->inventory.u.items_inventory[i].bound;
 			item_tmp.enchantgrade = sd->inventory.u.items_inventory[i].enchantgrade;
+			item_tmp.unique_id   = sd->inventory.u.items_inventory[i].unique_id; // refine_fail counts by it (refiner.txt)
 
 			for (int32 j = sd->inventory_data[i]->slots; j < MAX_SLOTS; j++)
 				item_tmp.card[j]=sd->inventory.u.items_inventory[i].card[j];

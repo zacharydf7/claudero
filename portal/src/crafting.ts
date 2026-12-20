@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { slotCards } from "./accountViews.ts";
+import { refineScale as scaleAt, ROLLED_SCALE_MAX } from "./calc/status.ts";
 import type { Database, DbItem } from "./database.ts";
 import { GEAR_LOCKER } from "./lockers.ts";
 import type { AccountCharacter, ItemHolding, ItemStack } from "./store.ts";
@@ -34,14 +35,17 @@ export interface CraftingData {
   offering: { options: number[]; prices: number[] };
   /** The bonus lock's price at tiers 1 to 6, doubled for each lock already on the item (F_LockPrice). */
   lockPrices: number[];
-  /** By target level 0 to 10: the chance, the Tempering Stone (an index into materials.stones) and how many a try
-   * takes. Each try costs `fee` times the square of the target level; up to `safe` it always works. */
+  /** By target level 0 to 20: the chance, the Tempering Stone (an index into materials.stones; `bandTier` stands for
+   * any stone from there on) and how many a try takes. Each try costs `fee` times the square of the target level; up
+   * to `safe` it always works, and no failure takes an item below it. Each failure in a row adds `pity` to the item's
+   * next chance. `dust` is what each stone and then the seal cost in Shard Dust. */
   refine: {
     chance: number[]; stoneTier: number[]; stoneCount: number[]; fee: number; safe: number;
-    /** What refine levels 0 to 10 add, in hundredths: armor's DEF, and by weapon level 1 to 4 a weapon's ATK and the
+    pity: number; bandTier: number; dust: number[];
+    /** What refine levels 0 to 20 add, in hundredths: armor's DEF, and by weapon level 1 to 5 a weapon's ATK and the
      * most a hit adds on top of it past refine.yml's safe level for that weapon level. */
     bonus: { armor: number[]; weapon: number[][]; weaponRandom: number[][] };
-    /** The [first, last] item IDs whose bonuses each refine level raises by 10% (the uniques and mythics). */
+    /** The [first, last] item IDs whose bonuses refining raises (the uniques and mythics). */
     scales: [number, number][];
     /** The rolled options whose amount that raises, and by item ID the amounts in a unique's or mythic's own bonuses
      * that it raises (script_refine_scaled), none of which a bonus it doesn't raise also gives. */
@@ -67,7 +71,7 @@ export interface CraftingData {
   /** The most shards one trade on the portal asks for (F_WebTradeMost). */
   tradeMost: number;
   /** The Card Remover's fee per card (times the base level squared) and chances for pulling cards. */
-  pull: { extractRate: number; safeFactor: number; crumble: number; break: number };
+  pull: { extractRate: number; safeFactor: number; crumble: number };
   /** The items the Salvager takes: the loot's gear bases and charms, and its Masterworks, which give twice the dust. */
   salvage: { bases: number[]; masterworks: number[] };
 }
@@ -131,19 +135,20 @@ export function reviewGear(data: CraftingData, db: Database, stack: ItemStack, l
     scale: refineScale(data, stack.itemId, stack.refine), canSocket: data.socketable.includes(stack.itemId) };
 }
 
-/** The percentage refining to +`level` scales an item's bonuses by, 100 and 10 more a level on a unique or mythic
- * (pc_refine_scale); 0 at +0 or on other gear. */
+/** The percentage refining to +`level` scales an item's own bonuses by on a unique or mythic (pc_refine_scale); 0 at +0
+ * or on other gear. */
 export function refineScale(data: CraftingData, itemId: number, level: number) {
-  return level && data.refine.scales.some((range) => within(originalOf(data, itemId), range)) ? 100 + 10 * level : 0;
+  return level && data.refine.scales.some((range) => within(originalOf(data, itemId), range)) ? scaleAt(level) : 0;
 }
 
 /** An amount scaled by `scale` percent and rounded half away from zero, as script_refine_scaled does. */
 export const scaleAmount = (value: number, scale: number) =>
   Math.trunc((value * scale + (value < 0 ? -50 : 50)) / 100);
 
-/** A rolled option's value on an item whose refine scales its bonuses by `scale` percent (refineScale). */
+/** A rolled option's value on an item whose refine scales its own bonuses by `scale` percent (refineScale). Rolled
+ * ones stop growing at +10. */
 export const refinedOption = (data: CraftingData, scale: number, option: number, value: number) =>
-  scale && data.refine.options.includes(option) ? scaleAmount(value, scale) : value;
+  scale && data.refine.options.includes(option) ? scaleAmount(value, Math.min(scale, ROLLED_SCALE_MAX)) : value;
 
 /** A signed amount in an effect's text, such as "+80%", not part of a longer number like "-2.1" or "+20,000". */
 const AMOUNT = /([+-])(\d+)(?!\d|[.,]\d)(%?)/g;
@@ -178,8 +183,8 @@ export function ownEffects(data: CraftingData, item: DbItem, scale: number): Eff
 
 /**
  * What an item gains from being refined to +`level`, as text: ATK by its weapon level, with the most a hit adds on top
- * past refine.yml's safe level for that weapon level, or DEF, and on a unique or mythic a tenth more of its own
- * bonuses a level, all but proc and autospell chances (script_refine_scaled). Empty at +0 or for an item that can't be
+ * past refine.yml's safe level for that weapon level, or DEF, and on a unique or mythic what its own and rolled
+ * bonuses gain, all but proc and autospell chances (script_refine_scaled). Empty at +0 or for an item that can't be
  * refined.
  */
 export function refineGain(data: CraftingData, db: Database, itemId: number, level: number) {
@@ -191,15 +196,21 @@ export function refineGain(data: CraftingData, db: Database, itemId: number, lev
     const random = weaponRandom[item.weaponLevel! - 1][level] / 100;
     gains.push(`+${weapon[item.weaponLevel! - 1][level] / 100} ATK${random ? ` (up to ${random} more a hit)` : ""}`);
   } else gains.push(`+${armor[level] / 100} DEF`);
-  if (refineScale(data, itemId, level))
-    gains.push(`+${level * 10}% to its own bonuses (proc and autospell chances stay the same)`);
+  const scale = refineScale(data, itemId, level);
+  if (scale) {
+    gains.push(`+${scale - 100}% to its own bonuses${scale > ROLLED_SCALE_MAX ? ` and +${ROLLED_SCALE_MAX - 100}% to its `
+      + "rolled ones" : ""} (proc and autospell chances stay the same)`);
+  }
   return gains.join(", ");
 }
 
-/** Whether a web request's kind is a shard trade. */
-export const isTrade = (kind: string): kind is "ShardBuy" | "ShardUp" => kind === "ShardBuy" || kind === "ShardUp";
+/** The trades the Crafting page sends. */
+export type TradeKind = "ShardBuy" | "ShardUp" | "StoneSell";
 
-/** Whether a web request's kind is one the Crafting page sends: a shard trade, a refine, a card pull, a salvage or
+/** Whether a web request's kind is a trade. */
+export const isTrade = (kind: string): kind is TradeKind => ["ShardBuy", "ShardUp", "StoneSell"].includes(kind);
+
+/** Whether a web request's kind is one the Crafting page sends: a trade, a refine, a card pull, a salvage or
  * a shard spent on gear. */
 export const isCrafting = (kind: string) => isTrade(kind) || kind === "Refine"
   || kind === "PullCards" || kind === "Salvage" || kind === "SalvageOne" || kind === "Craft";
@@ -318,11 +329,11 @@ export function pullCost(data: CraftingData, db: Database, stack: ItemStack, bas
 /**
  * Refining an item at +`level` as F_WebRefine does: one level, or with `go` every level up to the safe level in one
  * go. Gives the level it reaches, how many stones of each tier (an index into materials.stones) and how much zeny it
- * takes, and its chance with the Guild Hall's `hallBonus` (100 for a try that can't fail), or null when the Refiner
- * can't.
+ * takes, its chance with the Guild Hall's `hallBonus` after `fails` failures in a row (100 for a try that can't fail),
+ * and the level a failure with no Warding Seal leaves it at, or null when the Refiner can't.
  */
-export function refineTry(data: CraftingData, level: number, go: boolean, hallBonus: number) {
-  const { chance, stoneTier, stoneCount, fee, safe } = data.refine;
+export function refineTry(data: CraftingData, level: number, go: boolean, hallBonus: number, fails = 0) {
+  const { chance, stoneTier, stoneCount, fee, safe, pity } = data.refine;
   if (level >= chance.length - 1 || (go && level + 1 >= safe)) return null;
   const to = go ? safe : level + 1;
   const stones: number[] = [];
@@ -331,23 +342,38 @@ export function refineTry(data: CraftingData, level: number, go: boolean, hallBo
     stones[stoneTier[l]] = (stones[stoneTier[l]] ?? 0) + stoneCount[l];
     zeny += fee * l * l;
   }
-  return { to, stones, zeny, chance: Math.min(100, chance[to] + hallBonus) };
+  return { to, stones, zeny, chance: Math.min(100, chance[to] + hallBonus + pity * fails),
+    failsTo: Math.max(level - 1, Math.min(level, safe)) };
 }
 
+/** The Tempering Stones that pay for a tier: its own, or past +10 any third-class band's. */
+export const tierStones = ({ materials: { stones }, refine: { bandTier } }: CraftingData, tier: number) =>
+  tier < bandTier ? [stones[tier]] : stones.slice(bandTier);
+
+/** What the Refiner trades and its price in Shard Dust, as [item, price]. It buys them back for half. */
+export const refinerGoods = ({ materials: { stones, seal }, refine: { dust } }: CraftingData): [number, number][] =>
+  [...stones, seal].map((id, i) => [id, dust[i]]);
+
 /**
- * A trade on the portal (F_WebShardBuy, F_WebShardUp): `amount` of `shard` for Shard Dust, or `amount` of the shard
- * after `shard` in the Shard Exchange's line for some of `shard`. Gives the shard it gets, the item it gives and how
- * many, or null when the Artisan doesn't make that trade.
+ * A trade on the portal: `amount` of `item`, a shard or one of the Refiner's goods, for Shard Dust (F_WebShardBuy),
+ * `amount` of the shard after `item` in the Shard Exchange's line for some of `item` (F_WebShardUp), or the Shard Dust
+ * the Refiner gives for `amount` of its goods (F_WebStoneSell). Gives what it gets and how many, and what it costs, or
+ * null when nobody makes that trade.
  */
-export function shardTrade(data: CraftingData, kind: "ShardBuy" | "ShardUp", shard: number, amount: number) {
+export function craftTrade(data: CraftingData, kind: TradeKind, item: number, amount: number) {
   if (!Number.isInteger(amount) || amount < 1 || amount > data.tradeMost) return null;
   if (kind === "ShardBuy") {
-    const price = data.dustPrices.find(([id]) => id === shard)?.[1];
-    return price === undefined ? null : { get: shard, give: data.materials.dust, cost: price * amount };
+    const price = [...data.dustPrices, ...refinerGoods(data)].find(([id]) => id === item)?.[1];
+    return price === undefined ? null : { get: item, amount, give: data.materials.dust, cost: price * amount };
+  }
+  if (kind === "StoneSell") {
+    const price = refinerGoods(data).find(([id]) => id === item)?.[1];
+    return price === undefined ? null
+      : { get: data.materials.dust, amount: Math.floor(price / 2) * amount, give: item, cost: amount };
   }
   const { line, cost } = data.tradeUp;
-  const step = line.indexOf(shard);
-  return step < 0 || step === line.length - 1 ? null : { get: line[step + 1], give: shard, cost: cost * amount };
+  const step = line.indexOf(item);
+  return step < 0 || step === line.length - 1 ? null : { get: line[step + 1], amount, give: item, cost: cost * amount };
 }
 
 /** The pools bonuses roll from, by F_AffixPool's numbers. */

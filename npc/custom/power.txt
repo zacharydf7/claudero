@@ -18746,22 +18746,21 @@ function	script	F_GearScores	{
 		.@p = getelementofarray(getvariableofnpc(.Item, "Power"), .@id);
 		.@refine = getequiprefinerycnt(.@slot);
 		if (.@refine) {
-			// Each level adds its ATK or DEF step and, on a unique or mythic, 10% of its own bonuses (.Scale, as
-			// pc_refine_scale in src/map/pc.cpp does).
+			// Each level adds its ATK or DEF step and, on a unique or mythic, a share of its own bonuses (.Scale).
 			.@wlv = getequipweaponlv(.@slot);
-			.@p += getelementofarray(getvariableofnpc(.Scale, "Power"), .@id) * .@refine / 10
+			.@p += getelementofarray(getvariableofnpc(.Scale, "Power"), .@id) * (callfunc("F_RefineScale", .@refine) - 100) / 100
 				+ .@refine * (.@wlv ? getelementofarray(getvariableofnpc(.RefineAtk, "Power"), .@wlv) : 6);
 		}
 		if (.@id >= 67000 && .@id < 68000)
 			.@p += callfunc("F_MwPower", .@id, .@refine);
 		for (.@c = 0; .@c < 4; .@c++)
 			.@p += getelementofarray(getvariableofnpc(.Card, "Power"), getequipcardid(.@slot, .@c));
-		// Refining raises a unique's or mythic's rolled bonuses 10% a level, as F_RefinedBonuses (refiner.txt) shows.
-		.@scaled = callfunc("F_RefineScales", .@id) ? .@refine : 0;
+		// Refining raises a unique's or mythic's rolled bonuses too, as F_RefinedBonuses (refiner.txt) shows.
+		.@scale = callfunc("F_RefineScale", callfunc("F_RefineScales", .@id) ? .@refine : 0, 1);
 		for (.@o = 0; .@o < 5; .@o++) {
 			.@opt = getequiprandomoption(.@slot, .@o, ROA_ID);
 			if (.@opt)
-				.@p += (getequiprandomoption(.@slot, .@o, ROA_VALUE) * (10 + .@scaled) + 5) / 10
+				.@p += (getequiprandomoption(.@slot, .@o, ROA_VALUE) * .@scale + 50) / 100
 					* getelementofarray(getvariableofnpc(.Opt, "Power"), .@opt) / 100
 					+ getelementofarray(getvariableofnpc(.OptFlat, "Power"), .@opt);
 		}

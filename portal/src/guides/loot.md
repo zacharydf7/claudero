@@ -16,13 +16,15 @@ Morocc do.
   Magnifiers.
 - **Crafting shards:** from the Awakening Shard, about one kill in 100, to the Corruption Shard, about one in 3,300 from
   monsters of level 20 and up. See the [Crafting guide](/guide/crafting) for what they do.
-- **Tempering Stones:** for refining. Any monster can drop any of the five, and an hour of fighting gives a few of each.
-  The [Crafting page](/crafting?tab=refining) shows how many to expect in each act and area.
-- **Warding Seals:** about one kill in 400, rising to one in 220 from monsters of level 125 and up, but 2% from elites,
-  10% from mini-bosses and 40% from MVPs.
+- **Tempering Stones:** for refining. Any monster can drop any of the five from Rough to Divine, and an hour of fighting
+  gives a few of each. Emberfall, Glassfall and Tidefall monsters also drop their area's own stone, for refining past
+  +10: about one kill in 240, 215 and 190, but 10% from mini-bosses and 40% from MVPs. The [Crafting
+  page](/crafting?tab=refining) shows how many to expect in each act and area.
+- **Warding Seals:** about one kill in 600 in Act 1, rising to one in 220 from monsters of level 125 and up, but 2% from
+  elites, 10% from mini-bosses and 40% from MVPs.
 - **Catalysts:** one for the monster's race and one for its element, each about one kill in 330. Elites drop each one 4%
-  of the time, mini-bosses 15%, and MVPs drop both. Elites, mini-bosses and MVPs also drop a Skill Catalyst, Force
-  or Flow, as often as their race catalyst.
+  of the time, mini-bosses 15%, and MVPs drop both. Elites, mini-bosses and MVPs also drop a Skill Catalyst, Force or
+  Flow, as often as their race catalyst.
 - **Chest keys:** Bronze Keys from any monster, Silver from level 40 and Gold from level 70. Elites sometimes drop a key
   a tier above, and MVPs drop a Gold Key.
 
@@ -30,13 +32,14 @@ Monsters that give no experience, such as plants and eggs, drop nothing extra. E
 and the event's own loot instead.
 
 The rarer finds come less often once you're well above a monster's level, even from elites and MVPs: every shard from
-the Ascension Shard up, Warding Seals, catalysts, and Silver and Gold Keys. They drop 90% as often from 4 levels above
-the monster, 80% from 7, 70% from 10, 60% from 13, 50% from 16, 25% from 25 and 10% from 40. In a party, the highest
-level among the members sharing the kill counts. Everything else drops as usual, including coins, supplies, Tempering
-Stones, gear, uniques, set items, Awakening and Growth Shards and Bronze Keys. Instance and Venture chests follow the
-same steps, counted from the top of the act's level range or, for a Venture, its own: their rarer shards, Warding Seals,
-Gold Keys and gear come up less often, and Awakening Shards fill the gap. Waystone runs and Empowered Ventures keep
-their full chances. These chests hold no Corruption Shards before Act 3.
+the Ascension Shard up, Warding Seals, Emberfall, Glassfall and Tidefall Tempering Stones, catalysts, and Silver and
+Gold Keys. They drop 90% as often from 4 levels above the monster, 80% from 7, 70% from 10, 60% from 13, 50% from 16,
+25% from 25 and 10% from 40. In a party, the highest level among the members sharing the kill counts. Everything else
+drops as usual, including coins, supplies, Rough to Divine Tempering Stones, gear, uniques, set items, Awakening and
+Growth Shards and Bronze Keys. Instance and Venture chests follow the same steps, counted from the top of the act's
+level range or, for a Venture, its own: their rarer shards, Warding Seals, Gold Keys and gear come up less often, and
+Awakening Shards fill the gap. Waystone runs and Empowered Ventures keep their full chances. These chests hold no
+Corruption Shards before Act 3.
 
 Act instances, Ventures and Memory Instances also pay less once you're past their levels, counted from the act's highest
 level, a Venture's own highest level or a Memory Instance's last boss's level. That covers everything in the chest, a

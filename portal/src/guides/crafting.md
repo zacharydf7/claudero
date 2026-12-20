@@ -161,32 +161,45 @@ Radiant.
 
 ## Refining
 
-**Refine gear** goes up to +10, and Refiners in the towns do the same. Each level adds the usual ATK or DEF. Each try
-costs 1,000 zeny times the square of the level you're aiming for (25,000 for +5, 100,000 for +10), plus Tempering
-Stones for that level:
+**Refine gear** goes up to +20, and Refiners in the towns do the same. Each level adds the usual ATK or DEF. Nothing
+ever breaks. Each try costs 1,000 zeny times the square of the level you're aiming for (25,000 for +5, 100,000 for +10,
+400,000 for +20), plus Tempering Stones for that level:
 
 - **Rough Tempering Stone:** 1 for +1, 2 for +2, 3 for +3 and 4 for +4.
 - **Tempering Stone:** 2 for +5 and 3 for +6.
 - **Fine Tempering Stone:** 3 for +7 and 4 for +8.
 - **Flawless Tempering Stone:** 4 for +9.
 - **Divine Tempering Stone:** 5 for +10.
+- **Emberfall, Glassfall or Tidefall Tempering Stone,** in any mix: 2 each for +11 to +15, 4 each for +16 to +18, and 5
+  each for +19 and +20.
 
-Up to +4 it always works, and the Artisan can take an item there in one go. After that the chances are 75% for +5, 65%
-for +6, 55% for +7, 45% for +8, 35% for +9 and 25% for +10, and your Guild Hall's refine bonus adds to each. A failure
-breaks the item, unless you choose to risk a **Warding Seal**: then the seal is used up and the item keeps its level.
+Up to +4 it always works, and the Artisan can take an item there in one go. After that the chances are:
 
-The Refiners and the Artisan trade Shard Dust for stones, at 8, 15, 25, 40 and 60 dust from Rough to Divine, and for
-Warding Seals at 150 dust. They buy your spare stones and seals for half that, rounded
-down.
+- **+5 to +10:** 75%, 65%, 55%, 45%, 35% and 25%.
+- **+11 to +15:** 25%, 25%, 20%, 20% and 20%.
+- **+16 to +20:** 15%, 15%, 12%, 12% and 10%.
 
-On a unique or mythic, each level also adds a tenth of every bonus, so +10 doubles them. Tooltips show base values, so
-ask the Artisan for your gear's refined bonuses, or type `@refined`.
+Your Guild Hall's refine bonus adds to each. So does every failure in a row on the same item, 5% at a time, until a try
+works. The [Crafting page](/crafting) shows how many times each item you wear has failed and its chance now.
+
+A failure takes one level off, but never below +4. Use a **Warding Seal** on the try, and a failure uses up the seal
+instead. A lost level is expensive to win back past +10, so keep a seal ready for every try there.
+
+The Refiners and the Artisan trade Shard Dust for stones, at 8, 15, 25, 40 and 60 dust from Rough to Divine and 120 for
+Emberfall, Glassfall and Tidefall stones, and for Warding Seals at 150 dust. They buy your spares for half that, rounded
+down. The Crafting page's Trade tab makes both trades too.
+
+On a unique or mythic, each level up to +10 also raises all the item's bonuses by 10%, so +10 doubles them. Each level
+past +10 raises its own bonuses by another 5%, up to two and a half times at +20, but its rolled bonuses stop growing.
+Tooltips show base values, so ask the Artisan for your gear's refined bonuses, or type `@refined`.
+
+A +20 item gives whoever wears it a golden aura. `@aura` hides it or shows it again.
 
 ## Pulling cards
 
 Choose **Pull cards out of gear** to take the cards out of a piece you're wearing, keeping its refine and bonuses. A
-quick pull costs 5 zeny per card times your base level squared, but 15% of the time the cards crumble, and 10% of the
-time the item breaks and the cards come out whole. A safe pull costs four times as much and always works.
+quick pull costs 5 zeny per card times your base level squared, but 15% of the time the cards crumble. A safe pull costs
+four times as much and always works.
 
 ## Selling shards for Marks
 

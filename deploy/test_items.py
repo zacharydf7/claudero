@@ -49,6 +49,15 @@ class ItemUseTests(unittest.TestCase):
         self.assertFalse(any(r['how'] == 'Monsters' for r in self.rows('sources', 61173)))
         self.assertTrue(any(r['how'] == 'Monsters' for r in self.rows('sources', 61001)))
 
+    def test_written_file_should_list_every_band_stone_for_each_level_past_ten_when_given_the_refiner(self):
+        levels = [f'refining to +{level}' for level in range(11, 21)]
+        for stone in (60420, 60421, 60422):
+            self.assertEqual([r['name'] for r in self.rows('uses', stone) if r['how'] == 'Refiner'], levels)
+        self.assertIn('refining to +10', [r['name'] for r in self.rows('uses', 60055)])
+        self.assertNotIn('refining to +11', [r['name'] for r in self.rows('uses', 60055)])
+        self.assertEqual([r['note'] for r in self.rows('sources', 60422) if r['how'] == 'Monsters'],
+                         ['0.53% from monsters level 125 and up; far more from mini-bosses and MVPs'])
+
     def test_written_file_should_leave_out_shops_a_script_fills_when_given_the_armorys_arrow(self):
         self.assertEqual([r['name'] for r in self.rows('sources', 1750) if r['how'] == 'Shop'], ['Tool Dealer'])
 

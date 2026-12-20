@@ -290,15 +290,16 @@ def artisan(tables):
 
     refiner = npcs['Refiner#camp']
     stones, tiers, counts = array(refiner, 'Stones'), array(refiner, 'StoneTier'), array(refiner, 'StoneCount')
+    band_tier = int(re.search(r'\.BandTier = (\d+);', refiner)[1])
     for tier, (stone, price) in enumerate(zip(stones, array(refiner, 'DustPrice'))):
-        # A row for each level, since each takes its own number of stones (#142).
+        # A row for each level, since each takes its own number of stones (#142). From .BandTier on, any stone does.
         for level, t in enumerate(tiers):
-            if t == tier and level > 0:
+            if t == min(tier, band_tier) and level > 0:
                 tables.uses[stone].append(row('Refiner', EVERY_CAMP, name=f'refining to +{level}',
                                               amount=counts[level]))
         tables.trade('Refiner', EVERY_CAMP, [[dust, price]], stone)
     seal = int(re.search(r'\.Seal = (\d+);', refiner)[1])
-    tables.uses[seal].append(row('Refiner', EVERY_CAMP, name='keeping a failed refine from breaking the item',
+    tables.uses[seal].append(row('Refiner', EVERY_CAMP, name='keeping the level when a refine fails',
                                  amount=1))
     tables.trade('Refiner', EVERY_CAMP, [[dust, int(re.search(r'\.SealDust = (\d+);', refiner)[1])]], seal)
 
@@ -476,9 +477,17 @@ def loot(tables):
     def scalar(name):
         return int(re.search(r'\.%s = (\d+);' % name, body)[1])
 
-    rates = array(body, 'MaterialRate')
-    for item, odds in [*zip(array(body, 'RefineStones'), array(body, 'RefineStoneChance')),
-                       (scalar('SealItem'), scalar('SealChance'))]:
+    rates, seal_rates = array(body, 'MaterialRate'), array(body, 'SealRate')
+    from_levels = array(body, 'MaterialLevel')
+    for band, stone in enumerate(array(body, 'BandStones')):
+        if stone:
+            high = from_levels[band + 1] - 1 if band + 1 < len(from_levels) else 999
+            odds = chance(scalar('BandStoneChance') * rates[band] // 100)
+            tables.sources[stone].append(row('Monsters', 'Any map', note=f'{odds} from {levels(from_levels[band], high)}; far '
+                                             'more from mini-bosses and MVPs'))
+    for item, odds, rates in [*((stone, odds, rates) for stone, odds in zip(array(body, 'RefineStones'),
+                                                                            array(body, 'RefineStoneChance'))),
+                              (scalar('SealItem'), scalar('SealChance'), seal_rates)]:
         more = '; far more from elites and bosses' if item == scalar('SealItem') else ''
         tables.sources[item].append(row('Monsters', 'Any map', note=f'{chance(odds * min(rates) // 100)} to '
                                         f'{chance(odds * max(rates) // 100)} from any monster, depending on its '

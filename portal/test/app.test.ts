@@ -54,6 +54,7 @@ const DATABASE = indexDatabase({
       description: ["MaxHP ^0000FF+100^000000", "^FFFFFF_^000000", "Card of a pink blob."], drops: [[1002, 0.1]] },
     { id: 909, name: "Jellopy", type: "Etc", weight: 1, buy: 6, description: [],
       questDrops: [[1063, 30, "Spoiled Rations"]] },
+    { id: 60052, name: "Tempering Stone", type: "Etc", weight: 0, description: [] },
     { id: 60018, name: "Costume Antlers", type: "Armor", weight: 0, description: [] },
     { id: 1201, name: "Knife", type: "Weapon", sub: "Dagger", slots: 3, attack: 17, weaponLevel: 1, level: 1, weight: 4,
       locations: ["Right_Hand"], refineable: true, description: ["A simple knife."] },
@@ -161,7 +162,8 @@ const HALL: HallData = { ...loadHall(), bonuses: ["+# STR", "+#% ATK"], tabBonus
 // only catalyst (Formless).
 const CRAFTING: CraftingData = { ...loadCrafting(),
   // Jellopy plays the Awakening Shard; the other shards keep their own IDs.
-  materials: { shards: [909, 60002, 60003, 60004, 60005, 60007, 60008], dust: 4001, essences: [], stones: [], seal: 0 },
+  materials: { shards: [909, 60002, 60003, 60004, 60005, 60007, 60008], dust: 4001, essences: [],
+    stones: loadCrafting().materials.stones, seal: 60056 },
   catalysts: [[1201, [97, 107, 87]]],
   // Jellopy costs 10 Poring Cards (the dust), and 4 Jellopys make a Knife.
   dustPrices: [[909, 10]], tradeUp: { line: [909, 1201], cost: 4 } };
@@ -782,7 +784,7 @@ test("crafting_ShouldAskToSignInAndShowTheTables_WhenSignedOut", async () => {
     /Weapon element <span class="muted">\(one per item\)<\/span><\/td>\s*<td>[\d.]+%<\/td>\s*<td>—<\/td>\s*<td>—</);
   assert.match(body, /Your Guild Hall&#39;s refine bonus adds to each chance\./);
   assert.match(body, /<td>\+4<\/td><td>Always<\/td>/);
-  assert.match(body, /<td>\+5<\/td><td>75%<\/td>\s*<td><\/td>\s*<td>25,000 zeny<\/td>/);
+  assert.match(body, /<td>\+5<\/td><td>75%<\/td>\s*<td>2 × <a href="\/database\/items\/60052">Tempering Stone<\/a><\/td>\s*<td>25,000 zeny<\/td>/);
   assert.doesNotMatch(body, /<th>With /);
 });
 
@@ -1051,24 +1053,48 @@ test("crafting_ShouldSendARefineToTheSafeLevel_WhenGivenAnItemThatCantFail", asy
     /Refine the \+1 Knife to \+4 in one go<\/span>\s*<span class="muted">Waiting for Suyin to log in\./);
 });
 
-test("crafting_ShouldAskBeforeARefineThatCanDestroyTheItem_WhenGivenNoSeal", async () => {
+test("crafting_ShouldOfferASealOnlyWhenAFailureTakesALevel_WhenGivenARefine", async () => {
   const { get, post, signIn, store } = setup();
   const cookie = await signIn();
   store.characters = [{ ...CHARACTER, accountId: 2000000 }];
   store.inventories.set(150000, [{ ...STACK, itemId: 1201, equip: 2, refine: 4 }]);
-  const card = await (await get("/crafting", cookie)).text();
-  assert.match(card, /<input type="checkbox" name="seal" value="1"> Use a/);
-  assert.match(card, /<button type="submit">Refine to \+5<\/button>/);
+  let card = await (await get("/crafting", cookie)).text();
+  assert.match(card, /It stays \+4\.<\/td>/);
+  assert.doesNotMatch(card, /name="seal"/);
   assert.doesNotMatch(card, /in one\s+go<\/button>/);
-  const fields = { char: "150000", slots: "2", item: "1201", level: "4", uid: "0" };
-  const asked = await post("/crafting/refine", fields, cookie);
-  assert.equal(asked.status, 200);
-  assert.match(await asked.text(),
-    /Taking Suyin's \+4 Knife to \+5 works 75% of the time\. If it\s+fails, the Knife is destroyed\./);
-  assert.equal(store.requests.length, 0);
-  await post("/crafting/refine", { ...fields, confirm: "1" }, cookie);
+  store.inventories.set(150000, [{ ...STACK, itemId: 1201, equip: 2, refine: 5 }]);
+  card = await (await get("/crafting", cookie)).text();
+  assert.match(card, /It falls to \+4\. With a item 60056 it stays\s+\+5 and the seal is used up\.<\/td>/);
+  assert.match(card, /<input type="checkbox" name="seal" value="1"> Use a/);
+  const fields = { char: "150000", slots: "2", item: "1201", level: "5", uid: "0" };
+  await post("/crafting/refine", fields, cookie);
   await post("/crafting/refine", { ...fields, seal: "1" }, cookie);
-  assert.deepEqual(store.requests.map((r) => r.arg), ["2,1201,4,0,0,0", "2,1201,4,1,0,0"]);
+  assert.deepEqual(store.requests.map((r) => r.arg), ["2,1201,5,0,0,0", "2,1201,5,1,0,0"]);
+});
+
+test("crafting_ShouldCountFailuresAndAnyThirdClassAreasStones_WhenRefiningPastPlusTen", async () => {
+  const { get, signIn, store } = setup();
+  const cookie = await signIn();
+  store.characters = [{ ...CHARACTER, accountId: 2000000 }];
+  store.inventories.set(150000, [{ ...STACK, itemId: 1201, equip: 2, refine: 10, uniqueId: "77" },
+    { ...STACK, itemId: 60420, amount: 1 }, { ...STACK, itemId: 60422, amount: 2 },
+    { ...STACK, itemId: 60056, amount: 1 }]);
+  store.fails.set("77", 2);
+  const card = await (await get("/crafting", cookie)).text();
+  // +11 works 25% of the time, and each of the two failures adds 5%.
+  assert.match(card, /<td>35%, including 10% for failing its last 2 tries<\/td>/);
+  assert.match(card, /the seal is used up\. Its next try&#39;s chance goes up by 5%\.<\/td>/);
+  assert.match(card, /item 60420, item 60421 or item 60422 ×2 <span class="muted">\(3 → 1\)<\/span>/);
+  assert.match(card, /<input type="checkbox" name="seal" value="1" checked> Use a/);
+});
+
+test("crafting_ShouldQueueASaleForShardDust_WhenGivenSpareSeals", async () => {
+  const { get, post, signIn, store } = setup();
+  const cookie = await signIn();
+  store.characters = [{ ...CHARACTER, accountId: 2000000, online: false }];
+  await post("/crafting/trade", { char: "150000", kind: "StoneSell", shard: "60056", amount: "2" }, cookie);
+  assert.deepEqual(store.requests.map((r) => [r.kind, r.arg]), [["StoneSell", "60056,2"]]);
+  assert.match(await (await get("/crafting", cookie)).text(), /150 Poring Card for 2 item 60056s/);
 });
 
 test("crafting_ShouldShowWhatTheRefineGivesNowAndAtTheNextLevel_WhenGivenRefinedGear", async () => {
@@ -1106,7 +1132,7 @@ test("crafting_ShouldAskBeforeAQuickPullAndSendASafeOne_WhenGivenWornGearWithCar
   const fields = { char: "150000", slots: "2", item: "1201", uid: "5", quick: "49005" };
   const asked = await post("/crafting/pull", fields, cookie);
   assert.equal(asked.status, 200);
-  assert.match(await asked.text(), /15% of the\s+time the cards crumble, and 10% of the time the Knife is destroyed/);
+  assert.match(await asked.text(), /15% of the\s+time the cards crumble\. A safe pull/);
   assert.equal(store.requests.length, 0);
   const refused = await post("/crafting/pull", { ...fields, uid: "6", safe: "1" }, cookie);
   assert.equal(refused.status, 400);

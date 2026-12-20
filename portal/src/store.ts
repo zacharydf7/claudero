@@ -52,7 +52,7 @@ export interface OwnParagonCharacter extends ParagonCharacter {
 export interface WebRequest {
   id: number;
   charId: number;
-  kind: "ParagonSpend" | "ParagonReset" | "HallDonate" | "ShardBuy" | "ShardUp" | "Refine" | "PullCards"
+  kind: "ParagonSpend" | "ParagonReset" | "HallDonate" | "ShardBuy" | "ShardUp" | "StoneSell" | "Refine" | "PullCards"
     | "Salvage" | "SalvageOne" | "Craft" | "Reset" | "StatUp" | "SkillUp" | "SkillPlan" | "AlbumRegister" | "AlbumRank"
     | "AlbumTrade" | "AlbumSalvage" | "LockerBuy" | "LockerGrow" | "LockerName" | "LockerKinds" | "RestockBuy"
     | "LootKeep" | "RelicBuy" | "RelicDust";
@@ -345,6 +345,9 @@ export interface Store {
   accountCharacters(accountId: number): Promise<AccountCharacter[]>;
   /** The items in a character's inventory or cart, if the character is the account's; else none. */
   characterItems(accountId: number, charId: number, where: "inventory" | "cart"): Promise<ItemStack[]>;
+  /** How many times in a row refining each of these items, by unique ID, has failed (npc/custom/refiner.txt); one that
+   * isn't listed has none. */
+  refineFails(uniqueIds: string[]): Promise<Map<string, number>>;
   /** The items in one of the account's storages, by the game's storage id: 0 (the default) for Kafra storage, 1 to 3
    * for the Storehouse storage tabs, 4 for the Gear Locker and 5 to 9 for the bought lockers. */
   storageItems(accountId: number, storage?: number): Promise<ItemStack[]>;

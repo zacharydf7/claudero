@@ -27,6 +27,14 @@ class RefinerTests(unittest.TestCase):
 
         self.assertEqual(refining, [REFINER])
 
+    def test_loaded_scripts_should_never_destroy_a_players_item_when_a_try_fails(self):
+        # failedrefitem deletes the item it's used on, and so does failedremovecards in modes 0 and 2.
+        breaks = re.compile(r'\bfailedrefitem\b|\bfailedremovecards [^;]*, *[02];')
+        breaking = [path for path in bestiary.loaded_files('npc/re/scripts_main.conf', set())
+                    if breaks.search((ROOT / path).read_text(encoding='utf-8', errors='replace'))]
+
+        self.assertEqual(breaking, [])
+
     def test_item_scripts_should_not_refine_when_called(self):
         refining = [path.relative_to(ROOT).as_posix() for folder in ('db/re', 'db/import')
                     for path in sorted((ROOT / folder).glob('item*.yml'))

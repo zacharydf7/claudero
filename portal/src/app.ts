@@ -17,11 +17,11 @@ import { Game } from "./calc/game.ts";
 import { savedAccountLayer } from "./calc/status.ts";
 import { COMMUNITY_PLAYERS, communityPage } from "./communityViews.ts";
 import {
-  craftChoices, haveIn, isCrafting, isTrade, materialIds, POOLS, pullCost, refineTry, salvageAll,
-  salvageYield, shardTrade, type CraftingData,
+  craftChoices, craftTrade, haveIn, isCrafting, isTrade, materialIds, POOLS, pullCost, refineTry, salvageAll,
+  salvageYield, type CraftingData,
 } from "./crafting.ts";
 import {
-  corruptConfirmPage, craftingPage, pullConfirmPage, refineConfirmPage, salvageConfirmPage, type BenchView,
+  corruptConfirmPage, craftingPage, pullConfirmPage, salvageConfirmPage, type BenchView,
 } from "./craftingViews.ts";
 import type { ActRespawn, ActsData } from "./acts.ts";
 import { actsPage, listedRespawns } from "./actsViews.ts";
@@ -352,11 +352,12 @@ export function createApp(options: AppOptions): Hono<Env> {
       store.accountCharacters(account.accountId), store.webRequests(account.accountId, REQUESTS_READ)]);
     const character = characters.find((ch) => ch.charId === charId) ?? chosenCharacter(c, characters);
     const inventory = character ? await store.characterItems(account.accountId, character.charId, "inventory") : [];
+    const fails = await store.refineFails(inventory.filter((s) => s.equip).map((s) => s.uniqueId));
     const mine = requests.filter((r) => isCrafting(r.kind) && r.charId === character?.charId);
     // A refused post's page stays put, since reloading it would post again.
     const reload = !error && character?.online && mine.some(settling) ? PENDING_REFRESH_SECONDS : 0;
     return page(c, "Crafting", craftingPage(crafting, database, pick, holdings,
-      { characters, character, inventory, requests: mine, looks }, hallBonus(hall, record.levels, hall.refineBonus),
+      { characters, character, inventory, requests: mine, fails, looks }, hallBonus(hall, record.levels, hall.refineBonus),
       view, reload, error),
     error ? 400 : 200, reload);
   };
@@ -1055,7 +1056,7 @@ export function createApp(options: AppOptions): Hono<Env> {
     return c.redirect(`/crafting?char=${charId}${query}#requests`);
   };
 
-  // A Trade button: the game trades the character's Shard Dust for shards, or its shards up the line.
+  // A Trade button: the game makes one of craftTrade's trades for the character.
   app.post("/crafting/trade", async (c) => {
     const { accountId } = me(c);
     const form = await c.req.parseBody();
@@ -1064,14 +1065,13 @@ export function createApp(options: AppOptions): Hono<Env> {
     const amount = wholeNumber(form.amount);
     const kind = typeof form.kind === "string" && isTrade(form.kind) ? form.kind : null;
     const character = (await store.accountCharacters(accountId)).find((ch) => ch.charId === charId);
-    if (!character || !kind || shard === null || amount === null || !shardTrade(crafting, kind, shard, amount)) {
+    if (!character || !kind || shard === null || amount === null || !craftTrade(crafting, kind, shard, amount)) {
       return showCrafting(c, charId, "That trade isn't valid. Reload the page and try again.", { tab: "trade" });
     }
     return sendCrafting(c, accountId, character.charId, kind, `${shard},${amount}`, { tab: "trade" });
   });
 
-  // A Refine button on a worn item: the game refines it as the Refiner does. A try that can destroy the item, with no
-  // Warding Seal risked on it, first shows a page that asks.
+  // A Refine button on a worn item: the game refines it as the Refiner does.
   app.post("/crafting/refine", async (c) => {
     const { accountId } = me(c);
     const form = await c.req.parseBody();
@@ -1081,21 +1081,18 @@ export function createApp(options: AppOptions): Hono<Env> {
     const character = (await store.accountCharacters(accountId)).find((ch) => ch.charId === charId);
     const stack = character && (await store.characterItems(accountId, character.charId, "inventory")).find((s) =>
       s.equip !== 0 && s.equip === slots && s.itemId === item && s.refine === level && s.uniqueId === form.uid);
-    const refine = stack && database.item.get(stack.itemId)?.refineable ? refineTry(crafting, stack.refine, go,
-      hallBonus(hall, (await store.accountHall(accountId)).levels, hall.refineBonus)) : null;
+    const refine = stack && database.item.get(stack.itemId)?.refineable ? refineTry(crafting, stack.refine, go, 0)
+      : null;
     const back = { gear: slots, job: "refine" };
     if (!character || !stack || !refine) {
       return showCrafting(c, charId, "That refine isn't valid. Reload the page and try again.", back);
-    }
-    if (refine.chance < 100 && !seal && form.confirm !== "1") {
-      return page(c, "Crafting", refineConfirmPage(crafting, database, character, stack, refine));
     }
     return sendCrafting(c, accountId, character.charId, "Refine",
       `${stack.equip},${stack.itemId},${stack.refine},${seal ? 1 : 0},${go ? 1 : 0},${stack.uniqueId}`, back);
   });
 
-  // A card pull button on a worn item. A quick pull, which can crumble the cards or destroy the item, first shows a
-  // page that asks.
+  // A card pull button on a worn item. A quick pull, which can crumble the cards, first shows a page
+  // that asks.
   app.post("/crafting/pull", async (c) => {
     const { accountId } = me(c);
     const form = await c.req.parseBody();

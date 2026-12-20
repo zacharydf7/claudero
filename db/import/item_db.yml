@@ -1450,7 +1450,7 @@ Body:
       bonus2 bSubEle,Ele_Dark,15;
       bonus5 bAutoSpellWhenHit,"AL_HEAL",5,100,BF_WEAPON|BF_MAGIC,0;
   # Bangungot Hospital's official rewards, which its relics buy (npc/custom/relics.txt, #193), scaled to its level. The
-  # boots officially quicken at +12, past our refining.
+  # boots officially quicken at +12; here at +9, which a player of their level reaches.
   - Id: 2492
     Defense: 30
     EquipLevelMin: 100
@@ -4153,8 +4153,8 @@ Body:
       NoGuildStorage: true
       NoMail: true
       NoAuction: true
-  # Refining (npc/custom/refiner.txt): the Tempering Stones, one tier for each act, and the Warding Seal that saves an
-  # item from breaking. They drop from monsters (npc/custom/loot.txt). NPCs don't buy them. The Seal drops with a purple
+  # Refining (npc/custom/refiner.txt): the Tempering Stones, one tier for each act and one for each third-class band
+  # (60420 and up), and the Warding Seal that keeps an item's level when a refine fails. They drop from monsters (npc/custom/loot.txt). NPCs don't buy them. The Seal drops with a purple
   # pillar of light, a color no other crafting or refining item uses (#68).
   - Id: 60051
     AegisName: Rough_Tempering_Stone
@@ -4205,6 +4205,39 @@ Body:
     Name: Divine Tempering Stone
     Type: Etc
     Buy: 1000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Trade:
+      NoSell: true
+  - Id: 60420
+    AegisName: Emberfall_Tempering_Stone
+    Name: Emberfall Tempering Stone
+    Type: Etc
+    Buy: 1500
+    Weight: 10
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Trade:
+      NoSell: true
+  - Id: 60421
+    AegisName: Glassfall_Tempering_Stone
+    Name: Glassfall Tempering Stone
+    Type: Etc
+    Buy: 1500
+    Weight: 10
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Trade:
+      NoSell: true
+  - Id: 60422
+    AegisName: Tidefall_Tempering_Stone
+    Name: Tidefall Tempering Stone
+    Type: Etc
+    Buy: 1500
     Weight: 10
     Flags:
       BuyingStore: true

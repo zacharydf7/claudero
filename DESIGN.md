@@ -218,18 +218,20 @@ random, so gear keeps improving between drops and there's a reason to keep every
 
 Refining is a second way to improve gear, and a sink for zeny and materials late in the game.
 
-- The Artisan in every camp, and a Refiner in each town refiner's place, take gear to +10. Each level adds the usual
+- The Artisan in every camp, and a Refiner in each town refiner's place, take gear to +20. Each level adds the usual
   ATK or DEF and, on a unique or mythic (socketed copies included), 10% of every bonus it has, fixed and rolled, so
-  +10 doubles them (#96). Proc chances stay the same; their effects scale. Other gear's bonuses, set bonuses and cards
+  +10 doubles them (#96). Past +10 each level adds 5% of the fixed ones only, up to 2.5 times at +20. Proc chances stay the same; their effects scale. Other gear's bonuses, set bonuses and cards
   keep their values. Every mythic and every unique outside the charm slots can be refined, accessories included, so
   all of them grow the same way and their tiers compare them unrefined (#154).
 - Each try costs Tempering Stones and zeny, both growing with the level (#142): 1,000 zeny times the level squared, and
   1 to 4 stones up to +4, then 2 to 5. The stone's tier, one for each act, follows the level aimed at: Rough to +4,
-  then plain, Fine, Flawless and Divine, so the last levels wait for the late acts.
+  then plain, Fine, Flawless and Divine. Past +10 it's the third-class bands' own stones, any of them in any mix, so
+  stones kept from the last band are never wasted.
 - Up to +4 it can't fail, so the Artisan and the Refiners offer to take an item two or more levels short of +4
-  straight there for all the stones and zeny at once. Past +4 the chance falls from 75% to 25%, and a failure breaks
-  the item, so spare copies are worth keeping. A Warding Seal, mostly from elites and bosses, saves it: the item keeps
-  its level.
+  straight there for all the stones and zeny at once. Past +4 the chance falls from 75% to 10%, and a failure takes
+  one level off, never below +4; nothing ever breaks. A Warding Seal, mostly from elites and bosses, keeps the level.
+  Each failure in a row on an item adds 5% to its next try. The pace simulation sets the numbers past +10: one item
+  takes about 10 hours in a third-class band from +10 to +15, and 30 more to +20.
 - The Guild Hall's refine bonus adds to the chance. Stones drop from monsters, and the Artisan and the Refiners trade
   Shard Dust for them.
 - The item tooltip always shows base values, so the Artisan, the Refiners and @refined list the gear's refined bonuses.
@@ -250,8 +252,7 @@ cards keep their official 10 zeny.
 ## Card Slots
 
 - The Artisan also pulls cards out of worn gear for zeny, so a card can move on to better gear. Each card costs 5
-  times the square of the player's level. A quick pull crumbles the cards 15% of the time, and 10% of the time breaks
-  the item but saves the cards; a safe pull costs four times as much and always works. It's a zeny sink.
+  times the square of the player's level. A quick pull crumbles the cards 15% of the time; a safe pull costs four times as much and always works. It's a zeny sink.
 - The loot's armor has no slots, so the Socket Shard, like Path of Exile's Jeweller's Orb, opens one at a time at the
   Artisan: up to 3 in body armor and shields and 2 in anything else, keeping the piece's refine, cards and
   bonuses. Each slot count needs an item of its own, so deploy/sockets/build.py writes a copy of each armor base per

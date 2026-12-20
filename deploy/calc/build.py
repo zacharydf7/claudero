@@ -538,8 +538,8 @@ def main():
                 'db/re/item_db_usable.yml', 'db/import/item_db.yml']).values()}
     loot_data['drops'] = exclusive_drops(set(loot_data['exclusive']))
     settings = loot_data['settings']
-    loot_data['names'] = material_names(set(settings['Supplies'] + settings['RefineStones'] + [settings['SealItem'],
-                                                                                              60006]))
+    loot_data['names'] = material_names(set(settings['Supplies'] + settings['RefineStones'] + settings['BandStones'] +
+                                            [settings['SealItem'], 60006]))
     data = {'items': item_list, 'monsters': monsters(card_ids), 'skills': skills(item_ids), 'jobs': jobs(),
             'refine': refine(), 'sizeFix': size_fix(), 'attributes': attributes(), 'options': random_options(),
             'combos': combos(), 'statPoints': stat_points(), 'battle': battle_settings(), 'loot': loot_data,

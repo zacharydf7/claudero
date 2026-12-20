@@ -578,14 +578,15 @@ OnBond:
 	if (distance(.@x, .@y, .@unit[UHOM_X], .@unit[UHOM_Y]) > 9)
 		end;
 	.@loyal = gethominfo(3) >= 91100;
-	// Refining raises the Bond by 10% a level, as it does the Locket's own bonuses (crafting/build.py's
-	// SCRIPT_SCALED lists these amounts for the website). With two Lockets worn, the higher refine counts.
+	// Refining raises the Bond as it does the Locket's own bonuses (crafting/build.py's SCRIPT_SCALED lists these
+	// amounts for the website). With two Lockets worn, the higher refine counts.
 	if (originalitem(getequipid(EQI_ACC_L)) == 61502)
 		.@refine = getequiprefinerycnt(EQI_ACC_L);
 	if (originalitem(getequipid(EQI_ACC_R)) == 61502)
 		.@refine = max(.@refine, getequiprefinerycnt(EQI_ACC_R));
-	.@atk = ((.@loyal ? 25 : 15) * (10 + .@refine) + 5) / 10;
-	.@def = ((.@loyal ? 15 : 10) * (10 + .@refine) + 5) / 10;
+	.@scale = callfunc("F_RefineScale", .@refine);
+	.@atk = ((.@loyal ? 25 : 15) * .@scale + 50) / 100;
+	.@def = ((.@loyal ? 15 : 10) * .@scale + 50) / 100;
 	// Lif, Amistr, Filir and Vanilmirth, then each one's evolved form, in turn
 	.@kind = (.@class - 6001) % 4;
 	if (.@kind == 1) {

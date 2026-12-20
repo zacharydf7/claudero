@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
   affixPool, craftChoices, craftedRange, groupOpen, loadCrafting, ownEffects, poolShares, pullCost,
-  refinedOption, refineGain, refineTry, reviewGear, rollTier, salvageAll, salvageYield, scaleAmount, shardTrade,
+  refinedOption, refineGain, refineScale, refineTry, reviewGear, rollTier, salvageAll, salvageYield, scaleAmount, craftTrade, tierStones,
   type AffixFamily, type CraftingData,
 } from "../src/crafting.ts";
 import { indexDatabase } from "../src/database.ts";
@@ -86,11 +86,18 @@ test("scaleAmount_ShouldRoundHalfAwayFromZero_WhenGivenAScale", () => {
   assert.equal(scaleAmount(80, 140), 112);
 });
 
+test("refineScale_ShouldAddTenPercentALevelThenFive_WhenGivenAUniquesLevel", () => {
+  assert.deepEqual([0, 1, 10, 11, 15, 20].map((level) => refineScale(DATA, 61001, level)), [0, 110, 200, 205, 225, 250]);
+  assert.equal(refineScale(DATA, 2201, 20), 0);
+});
+
 test("refinedOption_ShouldRaiseOnlyOptionsRefiningScales_WhenGivenAScale", () => {
   // STR (3) grows with refining; an autospell's chance (233) doesn't.
   assert.equal(refinedOption(DATA, 140, 3, 8), 11);
   assert.equal(refinedOption(DATA, 140, 233, 5), 5);
   assert.equal(refinedOption(DATA, 0, 3, 8), 8);
+  // Rolled bonuses stop growing at +10, where they've doubled.
+  assert.equal(refinedOption(DATA, 250, 3, 8), 16);
 });
 
 test("ownEffects_ShouldRefineTheAmountsItsBonusesRaise_WhenGivenARefinedUnique", () => {
@@ -110,29 +117,45 @@ test("craftedRange_ShouldRunFromTheMiddleToAQuarterPastTheTop_WhenGivenATier", (
   assert.deepEqual(craftedRange(family("A", [1], 1, [1, 2, 0, 0, 0, 0, 0, 0]), 1), [2, 3]);
 });
 
-test("shardTrade_ShouldPriceTheTrade_WhenGivenATradeTheArtisanMakes", () => {
+test("craftTrade_ShouldPriceTheTrade_WhenGivenATradeTheArtisanMakes", () => {
   const { dust } = DATA.materials;
   const [[shard, price]] = DATA.dustPrices;
-  assert.deepEqual(shardTrade(DATA, "ShardBuy", shard, 3), { get: shard, give: dust, cost: price * 3 });
+  assert.deepEqual(craftTrade(DATA, "ShardBuy", shard, 3), { get: shard, amount: 3, give: dust, cost: price * 3 });
   const [first, second] = DATA.tradeUp.line;
-  assert.deepEqual(shardTrade(DATA, "ShardUp", first, 2), { get: second, give: first, cost: DATA.tradeUp.cost * 2 });
+  assert.deepEqual(craftTrade(DATA, "ShardUp", first, 2),
+    { get: second, amount: 2, give: first, cost: DATA.tradeUp.cost * 2 });
+  // The Refiner sells the Warding Seal for 150 dust and buys it back for half.
+  const { seal } = DATA.materials;
+  assert.deepEqual(craftTrade(DATA, "ShardBuy", seal, 2), { get: seal, amount: 2, give: dust, cost: 300 });
+  assert.deepEqual(craftTrade(DATA, "StoneSell", seal, 2), { get: dust, amount: 150, give: seal, cost: 2 });
 });
 
-test("shardTrade_ShouldRefuse_WhenGivenAnUnknownShardTheLastInTheLineOrABadAmount", () => {
+test("craftTrade_ShouldRefuse_WhenGivenAnUnknownShardTheLastInTheLineOrABadAmount", () => {
   const [[shard]] = DATA.dustPrices;
-  assert.equal(shardTrade(DATA, "ShardBuy", 909, 1), null);
-  assert.equal(shardTrade(DATA, "ShardUp", DATA.tradeUp.line.at(-1)!, 1), null);
-  assert.equal(shardTrade(DATA, "ShardBuy", shard, 0), null);
-  assert.equal(shardTrade(DATA, "ShardBuy", shard, DATA.tradeMost + 1), null);
-  assert.notEqual(shardTrade(DATA, "ShardBuy", shard, DATA.tradeMost), null);
+  assert.equal(craftTrade(DATA, "ShardBuy", 909, 1), null);
+  assert.equal(craftTrade(DATA, "ShardUp", DATA.tradeUp.line.at(-1)!, 1), null);
+  assert.equal(craftTrade(DATA, "StoneSell", shard, 1), null);
+  assert.equal(craftTrade(DATA, "ShardBuy", shard, 0), null);
+  assert.equal(craftTrade(DATA, "ShardBuy", shard, DATA.tradeMost + 1), null);
+  assert.notEqual(craftTrade(DATA, "ShardBuy", shard, DATA.tradeMost), null);
 });
 
 test("refineTry_ShouldCountEveryLevelsStonesAndFees_WhenGivenEachKindOfTry", () => {
-  // The real table: up to +4 can't fail with 2, 3 and 4 tier 0 stones, +5 takes 2 tier 1 stones at 75%, and +10 is
+  // The real table: up to +4 can't fail with 2, 3 and 4 tier 0 stones, +5 takes 2 tier 1 stones at 75%, and +20 is
   // the top.
-  assert.deepEqual(refineTry(DATA, 1, true, 0), { to: 4, stones: [9], zeny: 1000 * (4 + 9 + 16), chance: 100 });
-  assert.deepEqual(refineTry(DATA, 4, false, 10), { to: 5, stones: [, 2], zeny: 1000 * 25, chance: 85 });
+  assert.deepEqual(refineTry(DATA, 1, true, 0), { to: 4, stones: [9], zeny: 1000 * (4 + 9 + 16), chance: 100,
+    failsTo: 1 });
+  assert.deepEqual(refineTry(DATA, 4, false, 10), { to: 5, stones: [, 2], zeny: 1000 * 25, chance: 85,
+    failsTo: 4 });
   assert.equal(refineTry(DATA, 9, false, 90)?.chance, 100);
+  // Two failures in a row add 5% each, and one more would take the item from +5 to +4.
+  assert.deepEqual([refineTry(DATA, 5, false, 0, 2)?.chance, refineTry(DATA, 5, false, 0, 2)?.failsTo], [75, 4]);
+});
+
+test("tierStones_ShouldTakeAnyThirdClassAreasStone_WhenGivenTheTierPastPlusTen", () => {
+  const { stones } = DATA.materials;
+  assert.deepEqual(tierStones(DATA, 4), [stones[4]]);
+  assert.deepEqual(tierStones(DATA, DATA.refine.stoneTier[11]), stones.slice(5));
 });
 
 test("refineGain_ShouldGiveTheLevelsAtkOrDefAndAUniquesShare_WhenGivenARefinedItem", () => {
@@ -148,12 +171,14 @@ test("refineGain_ShouldGiveTheLevelsAtkOrDefAndAUniquesShare_WhenGivenARefinedIt
   assert.equal(refineGain(DATA, db, 2201, 4), "+4 DEF");
   assert.equal(refineGain(DATA, db, 680012, 3),
     "+3 DEF, +30% to its own bonuses (proc and autospell chances stay the same)");
+  assert.equal(refineGain(DATA, db, 680012, 20), "+60 DEF, +150% to its own bonuses and +100% to its rolled ones "
+    + "(proc and autospell chances stay the same)");
   assert.equal(refineGain(DATA, db, 2201, 0), "");
   assert.equal(refineGain(DATA, db, 2202, 4), "");
 });
 
 test("refineTry_ShouldRefuse_WhenGivenTheTopLevelOrAOneGoTryTooCloseToTheSafeLevel", () => {
-  assert.equal(refineTry(DATA, 10, false, 0), null);
+  assert.equal(refineTry(DATA, 20, false, 0), null);
   assert.equal(refineTry(DATA, 3, true, 0), null);
 });
 

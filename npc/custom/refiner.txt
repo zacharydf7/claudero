@@ -1,14 +1,17 @@
 //===== Refiner ==============================================
 //= Replaces the official refiners, which aren't loaded, with a Refiner in each one's place, and refines for the Artisan
-//= (crafting.txt) in every camp. Gear goes up to +10, and each level adds the usual ATK or DEF and, on a unique or
-//= mythic, 10% of every bonus it has (F_RefineScales, bonuses.txt).
+//= (crafting.txt) in every camp. Gear goes up to +20, and each level adds the usual ATK or DEF and, on a unique or
+//= mythic, a share of every bonus it has (F_RefineScale, bonuses.txt).
 //= Each try costs Tempering Stones of the tier for the level it aims at, as many as .StoneCount gives, plus zeny
-//= that grows with that level (#142). Up to +4 it can't fail, so the Refiner offers to take an item there in one
-//= go, with the player paying for every level at once. Past that a failure breaks the item, unless the player chose
-//= to risk a Warding Seal on it: then the seal is used up and the item keeps its level. The Guild Hall's refine
-//= bonus (@HallRefine, hall.txt) adds to the chance. Stones and seals drop from monsters (loot.txt), and the Refiner
-//= trades Shard Dust for stones and seals. It also counts and takes stones and seals from Kafra storage, after the
-//= inventory (F_Have and F_Take, fetch.txt). The Refiner buys both back for half their price in dust.
+//= that grows with that level (#142). Past +10 that's any of the third-class bands' own stones, the earliest band's
+//= first. Up to +4 it can't fail, so the Refiner offers to take an item there in one go, with the player paying for
+//= every level at once. Past that a failure takes one level off, never below +4, unless the player chose to use a
+//= Warding Seal: then the seal is used up and the item keeps its level (PROGRESSION.md, Refining). Nothing breaks.
+//= Each failure raises the chance of the item's next try by .Pity until one works; `refine_fail` counts them by the
+//= item's unique ID, for the website too. The Guild Hall's refine bonus (@HallRefine, hall.txt) adds to the chance.
+//= Stones and seals drop from monsters (loot.txt), and the Refiner trades Shard Dust for both and buys them back for
+//= half their price in dust. It also counts and takes them from Kafra storage, after the inventory (F_Have and F_Take,
+//= fetch.txt).
 //= A Whitesmith's Weapon Refine opens the same refine anywhere (src/map/skills/merchant/upgradeweapon.cpp), for the
 //= weapons they're holding only and up to the skill's level, with no zeny and half a percent more chance for each
 //= job level past 50, as the official skill gives.
@@ -38,9 +41,8 @@ function	script	F_WornParts	{
 }
 
 // F_RefinedBonuses "<speaker>": shows the attached player's refined gear in a dialog headed by <speaker>, since the
-// client's tooltip always shows base values. A unique's or mythic's own bonuses are raised by its multiplier (10% of
-// their base value per level, F_RefineScales in bonuses.txt), and its random bonuses are listed at their refined
-// values; other gear's keep theirs. For HP and SP drain (options 173 and 174) that's the share drained; the chance
+// client's tooltip always shows base values. A unique's or mythic's own bonuses are raised by its multiplier
+// (F_RefineScale in bonuses.txt), and its random bonuses are listed at their refined values; other gear's keep theirs. For HP and SP drain (options 173 and 174) that's the share drained; the chance
 // stays as it is.
 function	script	F_RefinedBonuses	{
 	.@npc$ = getarg(0);
@@ -53,12 +55,12 @@ function	script	F_RefinedBonuses	{
 			continue;
 		.@id = getequipid(.@s);
 		.@shown++;
-		.@x$ = "x" + (10 + .@r) / 10 + "." + (10 + .@r) % 10;
+		.@own = callfunc("F_RefineScale", .@r);
 		.@scales = callfunc("F_RefineScales", .@id);
-		mes "^0055FF+" + .@r + " " + getitemname(.@id) + "^000000" + (.@scales ? ": its own bonuses " + .@x$ : "");
+		mes "^0055FF+" + .@r + " " + getitemname(.@id) + "^000000"
+			+ (.@scales ? ": its own bonuses x" + sprintf("%d.%02d", .@own / 100, .@own % 100) : "");
 		// Other gear's rolled bonuses keep their values.
-		if (!.@scales)
-			.@r = 0;
+		.@scale = callfunc("F_RefineScale", .@scales ? .@r : 0, 1);
 		for (.@o = 0; .@o < 5; .@o++) {
 			.@opt = getequiprandomoption(.@s, .@o, ROA_ID);
 			if (.@opt == 0)
@@ -68,7 +70,7 @@ function	script	F_RefinedBonuses	{
 			if (.@opt == 173 || .@opt == 174) {
 				// The share drained is 5% for HP and 2% for SP in their scripts (db/import/item_randomopt_db.yml).
 				.@share = .@opt == 173 ? 5 : 2;
-				.@value = (.@share * (10 + .@r) + 5) / 10;
+				.@value = (.@share * .@scale + 50) / 100;
 				mes "- " + sprintf(.@text$, .@base, .@value) + (.@value != .@share ? " (base " + .@share + "%)" : "");
 				continue;
 			}
@@ -76,7 +78,7 @@ function	script	F_RefinedBonuses	{
 				mes "- " + .@text$;
 				continue;
 			}
-			.@value = (.@base * (10 + .@r) + 5) / 10;
+			.@value = (.@base * .@scale + 50) / 100;
 			mes "- " + sprintf(.@text$, .@value) + (.@value != .@base ? " (base " + .@base + ")" : "");
 		}
 	}
@@ -100,8 +102,123 @@ function	script	F_SlotOf	{
 	return -1;
 }
 
+// F_RefineFails("<unique ID>"): how many times in a row refining the item has failed. Starting items share unique ID 0,
+// so theirs aren't counted.
+function	script	F_RefineFails	{
+	query_sql "SELECT `fails` FROM `refine_fail` WHERE `unique_id` = " + getarg(0) + " AND `unique_id` > 0", .@fails;
+	return .@fails;
+}
+
+// F_SetRefineFails "<unique ID>", <failures>: sets the item's failures in a row.
+function	script	F_SetRefineFails	{
+	if (getarg(1))
+		query_sql "REPLACE INTO `refine_fail` (`unique_id`, `fails`) VALUES (" + getarg(0) + ", " + getarg(1) + ")";
+	else
+		query_sql "DELETE FROM `refine_fail` WHERE `unique_id` = " + getarg(0);
+	return;
+}
+
+// F_RefineOdds(<level aimed at>, "<unique ID>"{, <bonus>}): the try's chance in percent for the attached player.
+function	script	F_RefineOdds	{
+	// A scalar for min(), which would read the rest of an array given an element.
+	.@odds = getelementofarray(getvariableofnpc(.Chance, "Refiner#camp"), getarg(0)) + @HallRefine + getarg(2, 0)
+		+ getvariableofnpc(.Pity, "Refiner#camp") * callfunc("F_RefineFails", getarg(1));
+	return min(100, .@odds);
+}
+
+// F_RefineStones <tier>, <need>{, <take>}: whether the attached player has <need> Tempering Stones of the tier for a
+// refine, taking them when <take> is 1. Tiers count from 0 for Rough; from .BandTier on, which the levels past +10 use,
+// any band's stones do, and the earliest band's go first.
+function	script	F_RefineStones	{
+	.@first = getarg(0);
+	.@need = getarg(1);
+	copyarray .@stones, getvariableofnpc(.Stones, "Refiner#camp"), getarraysize(getvariableofnpc(.Stones, "Refiner#camp"));
+	.@last = .@first < getvariableofnpc(.BandTier, "Refiner#camp") ? .@first : getarraysize(.@stones) - 1;
+	for (.@t = .@first; .@t <= .@last; .@t++) {
+		.@have = F_Have(.@stones[.@t]);
+		.@all += .@have;
+		.@use = min(.@need, .@have);
+		.@need -= .@use;
+		if (getarg(2, 0) && .@use)
+			F_Take(.@stones[.@t], .@use);
+	}
+	return .@all >= getarg(1);
+}
+
+// F_RefineStoneName(<tier>, <count>): that many Tempering Stones of the tier as text.
+function	script	F_RefineStoneName	{
+	if (getarg(0) >= getvariableofnpc(.BandTier, "Refiner#camp"))
+		return getarg(1) + " Emberfall, Glassfall or Tidefall Tempering Stones";
+	.@name$ = getitemname(getelementofarray(getvariableofnpc(.Stones, "Refiner#camp"), getarg(0)));
+	return getarg(1) == 1 ? "one " + .@name$ : getarg(1) + " " + .@name$ + "s";
+}
+
+// F_RefineTry(<slot>, <chance>, <seal>{, <bonus>}): one paid try at the next level for the attached player's item worn
+// at <slot> (an EQI_ constant), using a Warding Seal if it fails when <seal> is 1. <bonus> is the part of the chance that
+// comes from Weapon Refine (F_RefineOdds). Returns what happened, as text.
+function	script	F_RefineTry	{
+	.@part = getarg(0);
+	.@lv = getequiprefinerycnt(.@part);
+	.@name$ = getitemname(getequipid(.@part));
+	.@uid$ = getequipuniqueid(.@part);
+	.@next = .@lv + 1;
+	if (rand(100) < getarg(1)) {
+		callfunc "F_SetRefineFails", .@uid$, 0;
+		successrefitem .@part;
+		if (inarray(getvariableofnpc(.Milestones, "Refiner#camp"), .@next) >= 0) {
+			announce strcharinfo(0) + " refined their " + .@name$ + " to +" + .@next + "!", bc_all, 0xFFD040;
+			specialeffect2 EF_ANGEL2;
+		}
+		return "Done: the " + .@name$ + " is +" + .@next + ".";
+	}
+	if (.@uid$ != "0")
+		callfunc "F_SetRefineFails", .@uid$, callfunc("F_RefineFails", .@uid$) + 1;
+	if (getarg(2)) {
+		F_Take(getvariableofnpc(.Seal, "Refiner#camp"), 1);
+		.@out$ = "It failed, but the seal held. The " + .@name$ + " is still +" + .@lv + ".";
+	} else if (.@lv > getvariableofnpc(.Safe, "Refiner#camp")) {
+		downrefitem .@part;
+		.@lv--;
+		.@out$ = "It failed, and the " + .@name$ + " fell to +" + .@lv + ".";
+	} else
+		.@out$ = "It failed. The " + .@name$ + " is still +" + .@lv + ".";
+	return .@out$ + (.@uid$ == "0" ? "" : " Its next try has a better chance, " + callfunc("F_RefineOdds", .@lv + 1,
+		.@uid$, getarg(3, 0)) + "%.");
+}
+
+// Shows or hides the glow of a character wearing anything at +20, as its gear changes. OnPCStatCalcEvent runs without
+// an NPC, so it uses only temporary variables.
+-	script	RefineGlow	-1,{
+	end;
+
+OnPCStatCalcEvent:
+	.@glow = getequiprefinerycnt(EQI_HEAD_TOP) >= 20 || getequiprefinerycnt(EQI_HEAD_MID) >= 20
+		|| getequiprefinerycnt(EQI_HEAD_LOW) >= 20 || getequiprefinerycnt(EQI_ARMOR) >= 20
+		|| getequiprefinerycnt(EQI_HAND_R) >= 20 || getequiprefinerycnt(EQI_HAND_L) >= 20
+		|| getequiprefinerycnt(EQI_GARMENT) >= 20 || getequiprefinerycnt(EQI_SHOES) >= 20
+		|| getequiprefinerycnt(EQI_ACC_L) >= 20 || getequiprefinerycnt(EQI_ACC_R) >= 20;
+	if (.@glow != @refineglow) {
+		@refineglow = .@glow;
+		addtimer 1, "RefineGlow::OnGlow";
+	}
+	end;
+
+// The login's stat calculation runs before the client can show effects, so a timer sets the glow again once the map
+// load is done. Turning it off first makes the server send it, even when it was already on.
+OnPCLoginEvent:
+	if (@refineglow)
+		addtimer 1, "RefineGlow::OnGlow";
+	end;
+
+OnGlow:
+	hateffect HAT_EF_SUBJECT_AURA_GOLD, false;
+	if (@refineglow && !RebirthAuraOff)
+		hateffect HAT_EF_SUBJECT_AURA_GOLD, true;
+	end;
+}
+
 // F_WebRefine "<slots>,<item>,<level>,<seal>,<go>,<unique ID>": refines the attached player's worn <item> at +<level>,
-// worn in <slots> (the inventory's equip bits), as the Refiner does: one level, risking a Warding Seal on it when
+// worn in <slots> (the inventory's equip bits), as the Refiner does: one level, using a Warding Seal if it fails when
 // <seal> is 1, or with <go> 1 straight to .Safe. It takes the stones from the bag and then Kafra storage (F_Have,
 // F_Take) and the zeny from the character. For the portal (webrequests.txt), which sends the gear as the player saw
 // it, so anything changed since is refused. Weapon Refine isn't offered there.
@@ -131,7 +248,6 @@ function	script	F_WebRefine	{
 	.@safe = getvariableofnpc(.Safe, .@npc$);
 	.@fee = getvariableofnpc(.Fee, .@npc$);
 	.@sealid = getvariableofnpc(.Seal, .@npc$);
-	copyarray .@chance, getvariableofnpc(.Chance, .@npc$), getarraysize(getvariableofnpc(.Chance, .@npc$));
 	copyarray .@tier, getvariableofnpc(.StoneTier, .@npc$), getarraysize(getvariableofnpc(.StoneTier, .@npc$));
 	copyarray .@count, getvariableofnpc(.StoneCount, .@npc$), getarraysize(getvariableofnpc(.StoneCount, .@npc$));
 	copyarray .@stones, getvariableofnpc(.Stones, .@npc$), getarraysize(getvariableofnpc(.Stones, .@npc$));
@@ -150,16 +266,15 @@ function	script	F_WebRefine	{
 		for (.@t = 0; .@t < getarraysize(.@stones); .@t++) {
 			if (!.@need[.@t])
 				continue;
-			.@cost$ += (.@cost$ == "" ? "" : ", ") + .@need[.@t] + " " + getitemname(.@stones[.@t])
-				+ (.@need[.@t] > 1 ? "s" : "");
-			.@short += F_Have(.@stones[.@t]) < .@need[.@t];
+			.@cost$ += (.@cost$ == "" ? "" : ", ") + callfunc("F_RefineStoneName", .@t, .@need[.@t]);
+			.@short += !callfunc("F_RefineStones", .@t, .@need[.@t]);
 		}
 		.@cost$ += " and " + callfunc("F_InsertComma", .@all) + " zeny";
 		if (.@short || Zeny < .@all)
 			return "You need " + .@cost$ + " to take the " + .@name$ + " to +" + .@safe + ".";
 		for (.@t = 0; .@t < getarraysize(.@stones); .@t++) {
 			if (.@need[.@t])
-				F_Take(.@stones[.@t], .@need[.@t]);
+				callfunc "F_RefineStones", .@t, .@need[.@t], 1;
 		}
 		Zeny -= .@all;
 		successrefitem .@part, .@safe - .@lv;
@@ -167,33 +282,21 @@ function	script	F_WebRefine	{
 		return "Done: the " + .@name$ + " is +" + .@safe + ".";
 	}
 	.@next = .@lv + 1;
-	.@stone = .@stones[.@tier[.@next]];
+	.@t = .@tier[.@next];
 	.@n = .@count[.@next];
 	.@cost = .@fee * .@next * .@next;
-	// A scalar for min(), which would read the rest of an array given an element.
-	.@odds = .@chance[.@next] + @HallRefine;
-	.@odds = min(100, .@odds);
-	if (F_Have(.@stone) < .@n || Zeny < .@cost)
-		return "You need " + (.@n == 1 ? "one " + getitemname(.@stone) : .@n + " " + getitemname(.@stone) + "s")
-			+ " and " + callfunc("F_InsertComma", .@cost) + " zeny to take the " + .@name$ + " to +" + .@next + ".";
-	.@seal = .@seal && .@odds < 100;
+	.@odds = callfunc("F_RefineOdds", .@next, .@uid$);
+	if (!callfunc("F_RefineStones", .@t, .@n) || Zeny < .@cost)
+		return "You need " + callfunc("F_RefineStoneName", .@t, .@n) + " and " + callfunc("F_InsertComma", .@cost)
+			+ " zeny to take the " + .@name$ + " to +" + .@next + ".";
+	// A failure at .Safe takes no level off, so it never uses a seal.
+	.@seal = .@seal && .@odds < 100 && .@lv > .@safe;
 	if (.@seal && F_Have(.@sealid) < 1)
 		return "You have no " + getitemname(.@sealid) + ", so nothing was refined or used.";
-	F_Take(.@stone, .@n);
+	callfunc "F_RefineStones", .@t, .@n, 1;
 	Zeny -= .@cost;
 	@web_ok = 1;
-	if (rand(100) < .@odds) {
-		successrefitem .@part;
-		if (.@next == .@max)
-			announce strcharinfo(0) + " refined their " + .@name$ + " to +" + .@max + "!", bc_all, 0xFFD040;
-		return "Done: the " + .@name$ + " is +" + .@next + ".";
-	}
-	if (.@seal) {
-		F_Take(.@sealid, 1);
-		return "It failed, but the seal held. The " + .@name$ + " is still +" + .@lv + ".";
-	}
-	failedrefitem .@part;
-	return "It failed, and the " + .@name$ + " broke.";
+	return callfunc("F_RefineTry", .@part, .@odds, .@seal);
 }
 
 -	script	Refiner#camp	-1,{
@@ -201,8 +304,9 @@ OnTalk:
 	// Refiner#camp itself is only reached through the Artisan; the town Refiners are its duplicates.
 	.@npc$ = strnpcinfo(3) == "Refiner#camp" ? "[Artisan]" : "[Refiner]";
 	mes .@npc$;
-	mes "I refine gear up to +10. Every level adds the usual ATK or DEF. On a unique or mythic it also adds a tenth";
-	mes "of each of its bonuses, so +10 doubles them.";
+	mes "I refine gear up to +" + .Max + ", and nothing ever breaks. Every level adds the usual ATK or DEF.";
+	mes "On a unique or mythic it also raises the item's own bonuses, to double at +10 and two and a half times at +20. "
+		+ "Its rolled bonuses stop at double.";
 	next;
 	switch (select("Refine an item:See my gear's refined bonuses:Trade Shard Dust for stones or seals:"
 		+ "Turn spare stones or seals into Shard Dust:How does refining work?:Never mind")) {
@@ -276,8 +380,7 @@ L_Pick:
 		}
 		for (.@t = 0; .@t < getarraysize(.Stones); .@t++) {
 			if (.@need[.@t])
-				.@cost$ += (.@cost$ == "" ? "" : ", ") + .@need[.@t] + " " + getitemname(.Stones[.@t])
-					+ (.@need[.@t] > 1 ? "s" : "");
+				.@cost$ += (.@cost$ == "" ? "" : ", ") + callfunc("F_RefineStoneName", .@t, .@need[.@t]);
 		}
 		.@cost$ += .@all ? " and " + callfunc("F_InsertComma", .@all) + " zeny" : "";
 		mes .@npc$;
@@ -293,7 +396,7 @@ L_Pick:
 			close;
 		}
 		for (.@t = 0; .@t < getarraysize(.Stones); .@t++)
-			.@short += F_Have(.Stones[.@t]) < .@need[.@t];
+			.@short += !callfunc("F_RefineStones", .@t, .@need[.@t]);
 		if (.@short || Zeny < .@all) {
 			mes .@npc$;
 			mes "That takes " + .@cost$ + ".";
@@ -306,7 +409,7 @@ L_Pick:
 		}
 		for (.@t = 0; .@t < getarraysize(.Stones); .@t++) {
 			if (.@need[.@t])
-				F_Take(.Stones[.@t], .@need[.@t]);
+				callfunc "F_RefineStones", .@t, .@need[.@t], 1;
 		}
 		Zeny -= .@all;
 		successrefitem .@part, .@safe - .@lv;
@@ -317,27 +420,27 @@ L_Pick:
 
 L_One:
 	.@next = .@lv + 1;
-	.@stone = .Stones[.StoneTier[.@next]];
+	.@t = .StoneTier[.@next];
 	.@n = .StoneCount[.@next];
-	.@stones$ = .@n == 1 ? "one " + getitemname(.@stone) : .@n + " " + getitemname(.@stone) + "s";
-	.@fee = .Fee * .@next * .@next;
-	.@chance = .Chance[.@next] + @HallRefine;
-	if (.@ws) {
-		.@fee = 0;
-		.@chance += max(0, (JobLevel - 50) / 2);
-	}
-	.@chance = min(100, .@chance);
+	.@stones$ = callfunc("F_RefineStoneName", .@t, .@n);
+	.@fee = .@ws ? 0 : .Fee * .@next * .@next;
+	.@bonus = .@ws ? max(0, (JobLevel - 50) / 2) : 0;
+	.@chance = callfunc("F_RefineOdds", .@next, .@uid$, .@bonus);
+	.@fails = callfunc("F_RefineFails", .@uid$);
 	mes .@npc$;
 	mes "Taking the +" + .@lv + " " + .@name$ + " to +" + .@next + " costs " + .@stones$
 		+ (.@fee ? " and " + callfunc("F_InsertComma", .@fee) + " zeny" : "") + ", and works " + .@chance
 		+ "% of the time.";
-	if (.@chance < 100) {
-		mes "If it fails, it breaks. A Warding Seal saves it: the seal is used up and the item stays +" + .@lv
-			+ ". You have " + F_Have(.Seal) + " seal" + (F_Have(.Seal) == 1 ? "" : "s") + ".";
-	}
+	if (.@fails)
+		mes "That includes " + .Pity * .@fails + "% for failing its last " + (.@fails == 1 ? "try." : .@fails + " tries.");
+	if (.@chance < 100 && .@lv > .Safe)
+		mes "If it fails, it falls to +" + (.@lv - 1) + ". A Warding Seal holds it at +" + .@lv + " and is used up. You "
+			+ "have " + F_Have(.Seal) + " seal" + (F_Have(.Seal) == 1 ? "" : "s") + ".";
+	else if (.@chance < 100)
+		mes "If it fails, it stays +" + .@lv + ".";
 	next;
 	.@seal = 0;
-	if (.@chance < 100 && F_Have(.Seal) > 0) {
+	if (.@chance < 100 && .@lv > .Safe && F_Have(.Seal) > 0) {
 		switch (select("Refine, and use a Warding Seal if it fails:Refine without a seal:Never mind")) {
 		case 1:
 			.@seal = 1;
@@ -349,7 +452,7 @@ L_One:
 		}
 	} else if (select("Refine:Never mind") == 2)
 		close;
-	if (F_Have(.@stone) < .@n || Zeny < .@fee) {
+	if (!callfunc("F_RefineStones", .@t, .@n) || Zeny < .@fee) {
 		mes .@npc$;
 		mes "That takes " + .@stones$ + (.@fee ? " and " + callfunc("F_InsertComma", .@fee) + " zeny" : "") + ".";
 		close;
@@ -360,25 +463,10 @@ L_One:
 		mes "Your gear changed while you were choosing, so nothing was refined or used.";
 		close;
 	}
-	F_Take(.@stone, .@n);
+	callfunc "F_RefineStones", .@t, .@n, 1;
 	Zeny -= .@fee;
-	if (rand(100) < .@chance) {
-		successrefitem .@part;
-		mes .@npc$;
-		mes "Done: the " + .@name$ + " is +" + .@next + ".";
-		if (.@next == .Max)
-			announce strcharinfo(0) + " refined their " + .@name$ + " to +" + .Max + "!", bc_all, 0xFFD040;
-		close;
-	}
-	if (.@seal) {
-		F_Take(.Seal, 1);
-		mes .@npc$;
-		mes "It failed, but the seal held. The " + .@name$ + " is still +" + .@lv + ".";
-		close;
-	}
-	failedrefitem .@part;
 	mes .@npc$;
-	mes "It failed, and the " + .@name$ + " broke.";
+	mes callfunc("F_RefineTry", .@part, .@chance, .@seal, .@bonus);
 	close;
 
 // @refined lists the player's refined gear from anywhere. It's bound to the sprite-less Refiner#ws, since a visible
@@ -397,13 +485,14 @@ L_Help:
 	mes .@npc$;
 	mes "Each try takes Tempering Stones and some zeny.";
 	mes "Which stone, and how many, depend on the level you're aiming for:";
-	for (.@t = 0; .@t < getarraysize(.Stones); .@t++) {
+	for (.@t = 0; .@t <= .BandTier; .@t++) {
 		.@lvs$ = "";
 		for (.@l = 1; .@l <= .Max; .@l++) {
 			if (.StoneTier[.@l] == .@t)
 				.@lvs$ += (.@lvs$ == "" ? "" : ", ") + .StoneCount[.@l] + " for +" + .@l;
 		}
-		mes "- " + getitemname(.Stones[.@t]) + ": " + .@lvs$;
+		mes "- " + (.@t == .BandTier ? "Emberfall, Glassfall or Tidefall Tempering Stone, in any mix"
+			: getitemname(.Stones[.@t])) + ": " + .@lvs$;
 	}
 	next;
 	mes .@npc$;
@@ -412,11 +501,13 @@ L_Help:
 	for (.@l = .Safe + 1; .@l <= .Max; .@l++)
 		.@chances$ += (.@l > .Safe + 1 ? ", " : "") + "+" + .@l + " " + .Chance[.@l] + "%";
 	mes .@chances$ + ".";
-	mes "Your Guild Hall's refine bonus adds to every one.";
+	mes "Your Guild Hall's refine bonus adds to every one, and so does each failure in a row, " + .Pity + "% at a time,";
+	mes "until a try works.";
 	next;
 	mes .@npc$;
-	mes "A failure breaks the item, unless you choose to risk a Warding Seal: then the seal is used up and the item";
-	mes "keeps its level. Elites and bosses drop seals far more often than other monsters.";
+	mes "Nothing ever breaks. A failure takes one level off, but never below +" + .Safe + ". With a Warding Seal the item";
+	mes "keeps its level and the seal is used up. Past +10 you'll want one on every try.";
+	mes "Bosses drop seals far more often than other monsters.";
 	next;
 	mes .@npc$;
 	mes "A Whitesmith's Weapon Refine does the same to the weapon they hold, anywhere and without the zeny, with a";
@@ -460,17 +551,24 @@ L_Spare:
 	close;
 
 OnInit:
-	.Max = 10;
+	query_sql "CREATE TABLE IF NOT EXISTS `refine_fail` (`unique_id` BIGINT UNSIGNED NOT NULL PRIMARY KEY, "
+		+ "`fails` SMALLINT UNSIGNED NOT NULL)";
+	.Max = 20;
 	.Safe = 4;
-	.Fee = 1000;	// zeny, times the square of the level aimed at: 1,000 for +1, 25,000 for +5, 100,000 for +10 (#142)
+	.Pity = 5;	// percent each failure in a row adds to the item's next try
+	.Fee = 1000;	// zeny, times the square of the level aimed at: 1,000 for +1, 25,000 for +5, 400,000 for +20 (#142)
+	setarray .Milestones, 10, 15, 20;	// announced to everyone
 	// By the level aimed at: the chance in percent, the tier of stone it takes (0 is .Stones[0]) and how many (#142).
-	setarray .Chance, 0, 100, 100, 100, 100, 75, 65, 55, 45, 35, 25;
-	setarray .StoneTier, 0, 0, 0, 0, 0, 1, 1, 2, 2, 3, 4;
-	setarray .StoneCount, 0, 1, 2, 3, 4, 2, 3, 3, 4, 4, 5;
-	// Rough, plain, Fine, Flawless and Divine Tempering Stones, one tier for each act, and what each costs in Shard
-	// Dust.
-	setarray .Stones, 60051, 60052, 60053, 60054, 60055;
-	setarray .DustPrice, 8, 15, 25, 40, 60;
+	// Past +10 the chances and counts set the pace (PROGRESSION.md, phase 3): with the stones loot.txt drops, one item
+	// takes about 10 hours from +10 to +15 and 30 more to +20. portal/test/calc.test.ts checks it.
+	setarray .Chance, 0, 100, 100, 100, 100, 75, 65, 55, 45, 35, 25, 25, 25, 20, 20, 20, 15, 15, 12, 12, 10;
+	setarray .StoneTier, 0, 0, 0, 0, 0, 1, 1, 2, 2, 3, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5;
+	setarray .StoneCount, 0, 1, 2, 3, 4, 2, 3, 3, 4, 4, 5, 2, 2, 2, 2, 2, 4, 4, 4, 5, 5;
+	// Rough, plain, Fine, Flawless and Divine Tempering Stones, one tier for each act, then from .BandTier on the
+	// third-class bands' stones, any of which do for the levels past +10; and what each costs in Shard Dust.
+	setarray .Stones, 60051, 60052, 60053, 60054, 60055, 60420, 60421, 60422;
+	setarray .DustPrice, 8, 15, 25, 40, 60, 120, 120, 120;
+	.BandTier = 5;
 	.Seal = 60056;
 	.SealDust = 150;
 	// What the dust trades take and give: the stones, then the seal.

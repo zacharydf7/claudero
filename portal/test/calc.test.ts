@@ -15,7 +15,7 @@ import { Game } from "../src/calc/game.ts";
 import { SKILLS } from "../src/calc/skills.ts";
 import { LAYERS, layerValues } from "../src/calc/layers.ts";
 import { runScript, type BonusCall, type ScriptContext } from "../src/calc/script.ts";
-import { geometricTimes, materialRows, refineNeed, relicTimes } from "../src/calc/pace.ts";
+import { geometricTimes, materialRows, refineNeed, refineTimes, relicTimes } from "../src/calc/pace.ts";
 import { loadRelics } from "../src/relics.ts";
 import { loadRuns, runMinutes } from "../src/calc/runs.ts";
 import {
@@ -886,12 +886,22 @@ test("relicTimes_ShouldTakeTenClearsAndFifteenHoursAtMost_WhenGivenTheLoggedClea
 test("materialRows_ShouldKeepEachSupplyWithinTheRule_WhenGivenTheSavedBenchmarks", () => {
   const rows = materialRows(game, readJson("./benchmarks.json"));
   const ruled = rows.filter((row) => row.needPerHour > 0);
-  assert.equal(ruled.length, BANDS.length * 6);
+  // Five acts' stones and the seal in every band, and the third-class bands' own stones.
+  assert.equal(ruled.length, BANDS.length * 6 + 3);
   for (const row of ruled) assert.ok(row.ratio >= 1 && row.ratio <= 1.5, `${row.band} ${row.name}: ${row.ratio}`);
 });
 
-test("refineNeed_ShouldCountStonesByTierAndSealsPastSafe_WhenGoingFromPlus0ToTheTop", () => {
-  const { stones, seals } = refineNeed(game);
+test("refineTimes_ShouldReachPlus15InAboutTenHoursAndPlus20InAboutThirtyMore_WhenGivenTheSavedBenchmarks", () => {
+  const times = refineTimes(game, materialRows(game, readJson("./benchmarks.json")));
+  assert.equal(times.length, 6);
+  for (const { band, to, median } of times) {
+    const goal = to === 15 ? 10 : 30;
+    assert.ok(median >= goal * 0.8 && median <= goal * 1.2, `${band} to +${to}: ${median} hours`);
+  }
+});
+
+test("refineNeed_ShouldCountStonesByTierAndSeals_WhenGoingFromPlus0ToPlus10", () => {
+  const { stones, seals } = refineNeed(game, 0, 10);
   // +1 to +4 always work: one Rough Stone each try, 0 + 1 + 2 + 3 + 4 by StoneCount.
   assert.equal(stones[0], 10);
   assert.ok(seals > 0);

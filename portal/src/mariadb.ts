@@ -476,6 +476,13 @@ export class MariaDbStore implements Store {
     return rows.map(toItemStack);
   }
 
+  async refineFails(uniqueIds: string[]): Promise<Map<string, number>> {
+    if (!uniqueIds.length) return new Map();
+    const [rows] = await this.pool.query<RowDataPacket[]>(
+      "SELECT CAST(unique_id AS CHAR) AS unique_text, fails FROM refine_fail WHERE unique_id IN (?)", [uniqueIds]);
+    return new Map(rows.map((row) => [row.unique_text, row.fails]));
+  }
+
   async storageItems(accountId: number, storage = 0): Promise<ItemStack[]> {
     const table = STORAGE_TABLES[storage];
     const [rows] = await this.pool.query<RowDataPacket[]>(

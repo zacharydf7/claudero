@@ -1789,7 +1789,7 @@ int16 pc_get_itemgroup_bonus_group(map_session_data* sd, uint16 group_id, std::v
 bool pc_is_same_equip_index(enum equip_index eqi, const int16* equip_index, int16 index);
 /// Percent by which the bonus commands scale their values while an item's bonuses run; 0 (no scaling) otherwise.
 extern int32 current_refine_scale;
-int32 pc_refine_scale( const map_session_data* sd, uint32 pos );
+int32 pc_refine_scale( const map_session_data* sd, uint32 pos, bool rolled = false );
 /// Check if player is Taekwon Ranker and the level is >= 90 (battle_config.taekwon_ranker_min_lv)
 #define pc_is_taekwon_ranker(sd) (((sd)->class_&MAPID_SECONDMASK) == MAPID_TAEKWON && (sd)->status.base_level >= battle_config.taekwon_ranker_min_lv && pc_famerank((sd)->status.char_id,MAPID_TAEKWON))
 

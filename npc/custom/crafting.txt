@@ -473,12 +473,14 @@ function	script	F_SocketApply	{
 }
 
 // callfunc("F_SwapWorn", <slot>, <next>): swaps the item the attached player wears at <slot> (an EQI_ constant) for
-// <next>, keeping its refine, cards and bonuses. Returns whether <next> went back on: equip takes an item ID, so it can
-// only put the new piece on when there's no other piece like it to pick.
+// <next>, keeping its refine, cards and bonuses, and, when it goes back on, its failed refines. Returns whether <next> went
+// back on: equip takes an item ID, so it can only put the new piece on when there's no other piece like it to pick.
 function	script	F_SwapWorn	{
 	.@slot = getarg(0);
 	.@next = getarg(1);
 	.@refine = getequiprefinerycnt(.@slot);
+	.@uid$ = getequipuniqueid(.@slot);
+	.@fails = callfunc("F_RefineFails", .@uid$);
 	for (.@i = 0; .@i < 4; .@i++)
 		.@card[.@i] = getequipcardid(.@slot, .@i);
 	for (.@i = 0; .@i < 5; .@i++) {
@@ -494,8 +496,18 @@ function	script	F_SwapWorn	{
 			.@optionparam;
 	else
 		getitem2 .@next, 1, 1, .@refine, 0, .@card[0], .@card[1], .@card[2], .@card[3];
-	if (.@alone)
+	if (.@alone) {
 		equip .@next;
+		// It can go back on in another slot: a left-hand weapon goes to the right hand.
+		.@worn = .@fails ? callfunc("F_WornParts", .@parts) : 0;
+		for (.@i = 0; .@i < .@worn; .@i++) {
+			if (getequipid(.@parts[.@i]) != .@next)
+				continue;
+			callfunc "F_SetRefineFails", getequipuniqueid(.@parts[.@i]), .@fails;
+			callfunc "F_SetRefineFails", .@uid$, 0;
+			break;
+		}
+	}
 	return .@alone;
 }
 
@@ -1051,23 +1063,21 @@ function	script	F_WebTradeMost	{
 	return 30000;
 }
 
-// F_WebShardBuy "<shard>,<amount>": trades the attached player's Shard Dust for <amount> of the shard at the Salvager's
-// prices, taking the dust from the bag and then Kafra storage (F_Have, F_Take) and putting the shards in the bag. For
-// the portal (webrequests.txt).
+// F_WebShardBuy "<item>,<amount>": trades the attached player's Shard Dust for <amount> of a shard at the Salvager's
+// prices, or of a Tempering Stone or the Warding Seal at the Refiner's (refiner.txt), taking the dust from the bag and
+// then Kafra storage (F_Have, F_Take) and putting what it buys in the bag. For the portal (webrequests.txt).
 function	script	F_WebShardBuy	{
 	explode(.@arg$, getarg(0), ",");
 	.@item = atoi(.@arg$[0]);
 	.@amount = atoi(.@arg$[1]);
-	copyarray .@shards, getvariableofnpc(.Shards, "Salvager#camp"),
-		getarraysize(getvariableofnpc(.Shards, "Salvager#camp"));
-	.@i = inarray(.@shards, .@item);
-	if (.@i < 0 || .@amount < 1 || .@amount > callfunc("F_WebTradeMost"))
+	.@price = callfunc("F_DustPrice", .@item);
+	if (!.@price || .@amount < 1 || .@amount > callfunc("F_WebTradeMost"))
 		return "The Artisan doesn't trade dust for that.";
 	.@dust = getvariableofnpc(.Dust, "Salvager#camp");
 	// The engine can't count or take from a storage window that's open.
 	if (storagecountitem(.@dust) < 0)
 		return "Close your Kafra storage in the game, then trade again.";
-	.@price = getelementofarray(getvariableofnpc(.ShardPrice, "Salvager#camp"), .@i) * .@amount;
+	.@price *= .@amount;
 	if (F_Have(.@dust) < .@price)
 		return .@amount + " " + getitemname(.@item) + (.@amount == 1 ? " costs " : "s cost ") + .@price
 			+ " Shard Dust, and you have " + F_Have(.@dust) + ".";
@@ -1077,6 +1087,42 @@ function	script	F_WebShardBuy	{
 	getitem .@item, .@amount;
 	@web_ok = 1;
 	return .@price + " Shard Dust for " + .@amount + " " + getitemname(.@item) + (.@amount == 1 ? "" : "s") + ".";
+}
+
+// F_DustPrice(<item>): a shard's price in Shard Dust at the Salvager, or a Tempering Stone's or the Warding Seal's at the
+// Refiner; 0 when neither sells it.
+function	script	F_DustPrice	{
+	.@i = inarray(getvariableofnpc(.Shards, "Salvager#camp"), getarg(0));
+	if (.@i >= 0)
+		return getelementofarray(getvariableofnpc(.ShardPrice, "Salvager#camp"), .@i);
+	.@i = inarray(getvariableofnpc(.Goods, "Refiner#camp"), getarg(0));
+	if (.@i >= 0)
+		return getelementofarray(getvariableofnpc(.GoodsDust, "Refiner#camp"), .@i);
+	return 0;
+}
+
+// F_WebStoneSell "<item>,<amount>": buys <amount> of a Tempering Stone or the Warding Seal from the attached player for
+// half the Refiner's price in Shard Dust, taking them from the bag and then Kafra storage. For the portal.
+function	script	F_WebStoneSell	{
+	explode(.@arg$, getarg(0), ",");
+	.@item = atoi(.@arg$[0]);
+	.@amount = atoi(.@arg$[1]);
+	if (inarray(getvariableofnpc(.Goods, "Refiner#camp"), .@item) < 0 || .@amount < 1
+		|| .@amount > callfunc("F_WebTradeMost"))
+		return "The Refiner doesn't buy that.";
+	if (storagecountitem(.@item) < 0)
+		return "Close your Kafra storage in the game, then trade again.";
+	if (F_Have(.@item) < .@amount)
+		return "You have " + F_Have(.@item) + " " + getitemname(.@item) + (F_Have(.@item) == 1 ? "" : "s") + ", not "
+			+ .@amount + ".";
+	.@dust = .@amount * (callfunc("F_DustPrice", .@item) / 2);
+	// The stones may come from storage, which frees no slot for the dust, so check before anything is taken.
+	if (countitem(60006) + .@dust > 30000 || !checkweight(60006, .@dust))
+		return strcharinfo(0) + " can't carry that much more Shard Dust.";
+	F_Take(.@item, .@amount);
+	getitem 60006, .@dust;	// Shard Dust
+	@web_ok = 1;
+	return .@amount + " " + getitemname(.@item) + (.@amount == 1 ? "" : "s") + " for " + .@dust + " Shard Dust.";
 }
 
 // F_WebShardUp "<shard>,<amount>": trades the attached player's shards up the Shard Exchange's line for <amount> of the

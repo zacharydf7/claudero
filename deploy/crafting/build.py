@@ -185,8 +185,7 @@ def pull():
     """The Card Remover's card-pulling fee and chances."""
     body = bodies('pull_cards.txt')['Card Remover#camp']
     value = lambda name: int(re.search(rf'\.{name} = (\d+);', body)[1])
-    return {'extractRate': value('ExtractRate'), 'safeFactor': value('SafeFactor'), 'crumble': value('CrumbleChance'),
-            'break': value('BreakChance')}
+    return {'extractRate': value('ExtractRate'), 'safeFactor': value('SafeFactor'), 'crumble': value('CrumbleChance')}
 
 
 def salvage():
@@ -208,7 +207,7 @@ def unique_rolls():
 
 
 def refine_bonuses():
-    """What refining adds by refine level 0 to 10, in hundredths: 'armor' DEF, and by weapon level 1 to 4 'weapon'
+    """What refining adds by refine level 0 to 20, in hundredths: 'armor' DEF, and by weapon level 1 to 5 'weapon'
     ATK and 'weaponRandom', the most a hit adds on top of it past refine.yml's safe level for that weapon level
     (db/re/refine.yml)."""
     groups = {group['Group']: group['Levels'] for group in
@@ -216,7 +215,7 @@ def refine_bonuses():
 
     def by_level(levels, key):
         values = {row['Level']: row.get(key, 0) for row in levels['RefineLevels']}
-        return [values.get(level, 0) for level in range(11)]
+        return [values.get(level, 0) for level in range(21)]
     weapons = sorted(groups['Weapon'], key=lambda levels: levels['Level'])
     return {'armor': by_level(groups['Armor'][0], 'Bonus'),
             'weapon': [by_level(levels, 'Bonus') for levels in weapons],
@@ -340,6 +339,9 @@ def render():
         'refine': {'chance': array(refiner, 'Chance'), 'stoneTier': array(refiner, 'StoneTier'),
                    'stoneCount': array(refiner, 'StoneCount'), 'bonus': refine_bonuses(),
                    'scales': scales, 'options': scaled_options, 'amounts': scaled_amounts,
+                   'pity': int(re.search(r'\.Pity = (\d+);', refiner)[1]),
+                   'bandTier': int(re.search(r'\.BandTier = (\d+);', refiner)[1]),
+                   'dust': array(refiner, 'DustPrice') + [int(re.search(r'\.SealDust = (\d+);', refiner)[1])],
                    'fee': int(re.search(r'\.Fee = (\d+);', refiner)[1]),
                    'safe': int(re.search(r'\.Safe = (\d+);', refiner)[1])},
         'fixedPower': id_ranges(script, 'F_FixedPower'),
