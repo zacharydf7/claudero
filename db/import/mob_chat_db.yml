@@ -62,7 +62,7 @@ Body:
     Dialog: "Ook ook!"
   - Id: 1010
     Color: 0xC8C8FF
-    Dialog: "SKREEEEEE!"
+    Dialog: "EEEEEEE!"
   - Id: 1011
     Color: 0xC8C8FF
     Dialog: "Mine! All mine!"
@@ -76,3 +76,10 @@ Body:
   - Id: 1014
     Color: 0xC8C8FF
     Dialog: "Achoo!"
+  # Spore Hollow's (#200)
+  - Id: 1015
+    Color: 0xC8C8FF
+    Dialog: "Pfff..."
+  - Id: 1016
+    Color: 0xC8C8FF
+    Dialog: "Skree!"

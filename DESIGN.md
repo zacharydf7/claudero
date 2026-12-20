@@ -419,18 +419,29 @@ to the next, so a new player always knows where to go and never has to look up a
   Cutpurses in the barns to the south, 200 in all. Beetles and cutpurses come to the aid of their own kind, cutpurses
   pick up loot and moles hide when hurt. The Thornback Shell drops only from its beetles and the Cutpurse's Knife only
   from its cutpurses. Its west and south roads are closed.
-- Spore Hollow, the next field (levels 12 to 18), is a damp, fungal forest with nine monsters of its own: Capspores, Rot
-  Roaches, Mosshoppers, Nutthieves, Glowflies, Rootworms, Shriekroots, Bloomtraps and Hollow Bats. Roaches and Rootworms
-  come to the aid of their own kind; Nutthieves pick up loot; Glowflies put their prey to
-  sleep; Shriekroots and Bloomtraps stay rooted, the Shriekroots shrieking and the traps holding whoever comes close;
-  and the bats attack on sight and drink blood. Two rare monsters respawn slowly: the Pearl Snail, which carries
-  treasure in a hard shell and teleports away below half HP, and the Bloodwing, a great bat that calls Hollow Bats.
-  The hollow's boss, the Glowfly Queen, comes every 22 to 30 minutes, puts her prey to sleep and brings Glowflies. Every
-  one of them, the rare monsters and the boss included, has a card of its own. The hollow's monsters also drop Puffcap
-  Dust, Shriekroot Fiber and Mossy Pebbles, which Arrow Crafting turns into Flash, Silence and Stone Arrows. Six
-  uniques drop only there: the Sporecap Hat from the Capspores, the Nutcracker from the Nutthieves, the Shriekroot Staff
-  from the Shriekroots, the Hollow Pearl from the Pearl Snail, the Bloodwing Cloak from the Bloodwing and the Glowsilk
-  Robe from the Glowfly Queen.
+- Spore Hollow, the next field (levels 12 to 18), is a damp, glowing forest of fungus, reworked for #200 around status
+  effects and elements. About 230 monsters of six kinds spawn, weaker by the road and harder to the west: Capspores,
+  which puff Sleep at anyone up close; Rot Roaches around the rotting logs, which attack on sight, poison and scatter
+  when hurt; Glowflies in groups of three, which come to each other's aid; Pearl Snails at the spring, with shells that
+  weapons barely scratch and no defense against magic; Shriekroots, rooted in the south, whose scream stuns whoever comes
+  close; and Hollow Bats, the first Dark monsters, which attack on sight and drink blood. The Bloodwing, its mini-boss,
+  screeches every 15 seconds and dives a second later on the spot its target stood on. The Glowfly Queen, every 22 to 30
+  minutes, calls four Glowflies, blinds everyone near her at half HP and calls six, and below a fifth gathers her light
+  into a burst to step out of. Elites are always Sporebound: 3 extra Glowcaps and 5 Spore Caps, and a spore cloud where
+  they die that puts anyone who stays in it to Sleep. Every monster has a card of its own. Glowdust, Shriekroot Fiber and
+  Mossy Pebbles turn into arrows with Arrow Crafting. Five uniques drop only there: the Sporecap Hat from the Capspores,
+  the Shriekroot Staff from the Shriekroots, the Hollow Pearl from the Pearl Snails, the Bloodwing Cloak from the
+  Bloodwing and the Glowsilk Robe from the Glowfly Queen.
+- The hollow's people and events are in npc/custom/spore_hollow.txt. The Mycologist's Survey is seven optional tasks on
+  resistances, distance, elements and reading a warning, ending at the Queen. The Mycologist also makes seven pieces of
+  gear from the hollow's materials, mostly resistances. Six side quests open after the second survey task, or at level
+  16. Every two hours, on the even hour, the Glow Bloom lights the hollow for 15 minutes: Glowcap patches to pick, 20%
+  more base EXP and drops, half as many Glowflies again and no Sleep, with a Bloom Token for taking part. Every 4 to 7
+  minutes a player gets a quiet moment, none of which starts a fight.
+- Mossgate Gardens (levels 13 to 17), off the hollow's southeast, took in the four monsters that no longer fit it:
+  Mosshoppers, Nutthieves, Rootworms and Bloomtraps, 140 in all. Rootworms come to the aid of their own kind, Nutthieves
+  pick up loot, and the traps hold whoever comes close. The Nutcracker drops only from its Nutthieves. Its south road
+  leads on to Wolfrun Hills.
 - Rotwood Den (levels 15 to 20), the cave of rotting roots between Spore Hollow and Wolfrun Hills, has seven monsters of
   its own: an ant brood of Brood Workers, Brood Soldiers and Brood Nurses, nesting among Corpse Blooms, Root Lurkers,
   Carrion Flies and the Dead Delvers, miners who never came out. Each brood caste comes to the aid of its own kind,
@@ -619,9 +630,9 @@ to the next, so a new player always knows where to go and never has to look up a
   Moonlit Hollows for the Scholar (a set item, once per account) and then the crypt's boss for the same Scholar (EXP,
   zeny, a Silver Key and a shard). Each is once per character except the bounty, and the later acts will get their own,
   harder and better paid. The Herbalist, the Caravan Hand and the Fletcher don't wait in Hunter's Rest: they stand by
-  the waypoints in Spore Hollow, Greenwood Road and Wolfrun Hills, with the Forager and the Woodcutter beside the
-  Herbalist, and the Peddler and the Weaver beside the Caravan Hand, so the fields feel lived in. The Old Prospector and
-  the Shieldwright stand beside the Salvager's Apprentice in the Rotwood Den, and the Game Warden and the Stonecutter
+  the waypoints in Spore Hollow, Greenwood Road and Wolfrun Hills, with the Woodcutter beside the Herbalist, and the
+  Peddler and the Weaver beside the Caravan Hand, so the fields feel lived in. The Forager waits at Mossgate Gardens'
+  waypoint, near the Nutthieves. The Old Prospector and the Shieldwright stand beside the Salvager's Apprentice in the Rotwood Den, and the Game Warden and the Stonecutter
   beside the Fletcher in Wolfrun Hills.
 - Side quests that send players looking for things (crates, journal pages, cairns, stones, lanterns and the like) mark
   each one still to find, overhead and in purple on the minimap, while the quest is active, so a search means walking

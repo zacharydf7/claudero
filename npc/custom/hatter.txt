@@ -263,9 +263,9 @@ OnInit:
 		"932,30,7053,30,7158,20",	// Pirate Bandana: Skel-Bone, Cyfar, Broken Liquor Jar
 		"7198,5,7194,30,905,30",	// Romantic Leaf: Huge Leaf, Soft Blade of Grass, Stem
 		"707,5,1032,30,520,20",	// Romantic Flower: Singing Plant, Maneater Blossom, Hinalle Leaflet
-		"1039,10,1038,30,7006,30",	// Evil Wing Ears: Little Evil Wing, Little Evil Horn, Wing of Red Bat
+		"1039,10,1038,30,7006,30",	// Evil Wing Ears: Little Evil Wing, Little Evil Horn, Bat Wing
 		"7115,30,7063,20,7510,3",	// Angel Wing Ears: Harpy Feather, Soft Feather, Valhalla's Flower
-		"7033,25,60041,20",	// Spore Hat: Poison Spore, Puffcap Dust
+		"7033,25,60347,20",	// Spore Hat: Poison Spore, Spore Cap
 		"920,25,60040,15",	// Bandit Beard: Wolf Claw, Briar Silk
 		"7033,40,938,40,60045,25",	// Oxygen Mask: Poison Spore, Sticky Mucus, Brood Chitin
 		"1022,40,60073,25",	// Foxtail: Nine Tails, Foxfire Ember

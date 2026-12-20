@@ -542,6 +542,7 @@
 	export_constant(MF_DARK);
 	export_constant(MF_DROPBONUS);
 	export_constant(MF_OVERGROWN);
+	export_constant(MF_SPOREBOUND);
 
 	/* setcell types */
 	export_constant(CELL_WALKABLE);

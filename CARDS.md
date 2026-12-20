@@ -530,12 +530,12 @@ Haunted Woods' cards were already at this level and didn't change. The other act
 | Briar Matron | Greenwood Road | Garment | Damage taken from Insect monsters -30%; FLEE +15; Max HP +8%; When hit, 10% chance to cast Decrease AGI level 5 on the attacker |
 | Capspore | Spore Hollow | Headgear | Resistance to Poison +60%; DEF +3; Max HP +300 |
 | Rot Roach | Spore Hollow | Garment | Damage taken from Poison attacks -40%; FLEE +15 |
-| Mosshopper | Spore Hollow | Shield | Max HP +10%; Damage taken from Earth attacks -20%; DEF +2 |
-| Nutthief | Spore Hollow | Accessory | DEX +5; AGI +2; HIT +5 |
+| Mosshopper | Mossgate Gardens | Shield | Max HP +10%; Damage taken from Earth attacks -20%; DEF +2 |
+| Nutthief | Mossgate Gardens | Accessory | DEX +5; AGI +2; HIT +5 |
 | Glowfly | Spore Hollow | Weapon | ATK +15; INT +2; 15% chance to put the target to Sleep on attack |
-| Rootworm | Spore Hollow | Weapon | Damage against Plant monsters +30%; ATK +10 |
+| Rootworm | Mossgate Gardens | Weapon | Damage against Plant monsters +30%; ATK +10 |
 | Shriekroot | Spore Hollow | Shield | Damage taken from Plant monsters -35%; MDEF +5; When hit, 10% chance to Silence the attacker |
-| Bloomtrap | Spore Hollow | Armor | Max HP +800; DEF +3; When hit, 10% chance to Stun the attacker |
+| Bloomtrap | Mossgate Gardens | Armor | Max HP +800; DEF +3; When hit, 10% chance to Stun the attacker |
 | Hollow Bat (chase) | Spore Hollow | Weapon | ATK +10; 15% chance to drain 8% of damage dealt as HP |
 | Pearl Snail | Spore Hollow | Shield | DEF +5; Damage taken from ranged attacks, spells included, -35%; Max HP +500 |
 | Bloodwing | Spore Hollow | Garment | Damage taken from Shadow attacks -30%; FLEE +15; 5% chance to drain 10% of damage dealt as HP |

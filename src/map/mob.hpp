@@ -175,6 +175,9 @@ enum e_elite_modifier : uint16 {
 	ELITEMOD_POSSESSED = 0x400,
 	// Every elite on a map with mf_overgrown, on top of its random modifiers: 20% more HP, but 20% slower
 	ELITEMOD_OVERGROWN = 0x800,
+	// Every elite on a map with mf_sporebound, on top of its random modifiers: it leaves a sleep cloud where it dies
+	// (npc/custom/spore_hollow.txt)
+	ELITEMOD_SPOREBOUND = 0x1000,
 };
 
 /// Monster Aegis AI types

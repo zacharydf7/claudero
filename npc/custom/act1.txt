@@ -5,7 +5,7 @@
 //= in their own files (starter_camp.txt, jobmaster.txt, healer.txt, crafting.txt, pull_cards.txt and marks.txt).
 //=
 //= Hunter's Rest > Greenwood Road > Spore Hollow > Wolfrun Hills > Haunted Woods > Moonlit Hollows, with side ways:
-//= Rotwood Den is a cave passage from Spore Hollow to Wolfrun Hills, Greenwood Road's south edge leads into the
+//= Rotwood Den is a cave passage from Spore Hollow to Wolfrun Hills, Mossgate Gardens is another way there, Greenwood Road's south edge leads into the
 //= Haunted Woods and its west side onto Fallowfield Farms, the camp's north gate into Spore Hollow, and the camp's cave
 //= into the Moonlit Hollows once a player has found them.
 //=
@@ -25,6 +25,8 @@ a1_fild01	mapflag	clouds
 a1_fild01	mapflag	leaves
 a1_fild01	mapflag	overgrown
 a1_fild02	mapflag	loadevent
+a1_fild02	mapflag	fog
+a1_fild02	mapflag	sporebound
 a1_den	mapflag	loadevent
 a1_fild03	mapflag	loadevent
 a1_fild04	mapflag	loadevent
@@ -38,6 +40,7 @@ a1_ember01	mapflag	loadevent
 a1_ember02	mapflag	loadevent
 a1_ember03	mapflag	loadevent
 a1_fild05	mapflag	loadevent
+a1_fild06	mapflag	loadevent
 
 //===== Warps ================================================
 // Each warp sits where the original map's own warp was, with the same size, so every exit the minimaps mark leads
@@ -61,8 +64,12 @@ a1_fild02,333,360,0	warp	a1_fild02_camp	5,3,a1_camp,92,165
 a1_camp,92,170,0	warp	a1_camp_fild02	2,2,a1_fild02,333,356
 a1_fild02,278,14,0	warp	a1_fild02_fild03	13,2,a1_fild03,83,382
 a1_fild03,83,386,0	warp	a1_fild03_fild02	13,2,a1_fild02,278,18
-a1_fild02,353,14,0	warp	a1_fild02_fild03b	20,3,a1_fild03,160,381
-a1_fild03,167,390,0	warp	a1_fild03_fild02b	20,3,a1_fild02,353,18
+// The hollow's other south exit and the hills' other north one meet in Mossgate Gardens. Its original has one exit, so
+// the way south, by the jungle's end, is new.
+a1_fild02,353,14,0	warp	a1_fild02_fild06	20,3,a1_fild06,37,241
+a1_fild06,32,240,0	warp	a1_fild06_fild02	1,1,a1_fild02,353,18
+a1_fild06,244,32,0	warp	a1_fild06_fild03	2,1,a1_fild03,160,381
+a1_fild03,167,390,0	warp	a1_fild03_fild06	20,3,a1_fild06,244,38
 a1_fild03,284,108,0	warp	a1_fild03_fild04	2,7,a1_fild04,22,200
 a1_fild04,16,200,0	warp	a1_fild04_fild03	3,3,a1_fild03,278,108
 a1_fild03,134,16,0	warp	a1_fild03_fild04b	5,2,a1_fild04,164,20
@@ -176,24 +183,53 @@ a1_fild05,180,280,70,65	monster	Thornback Beetle	31122,40
 a1_fild05,120,240,70,90	monster	Burrow Mole	31125,40
 a1_fild05,100,135,75,90	monster	Roadside Cutpurse	31124,45
 
-// Spore Hollow (12-18): its own monsters (db/import/mob_db.yml). Rot Roaches and Rootworms come to the aid of their own
-// kind; Nutthieves pick up loot; Glowflies put their prey to sleep; Shriekroots and Bloomtraps
-// stay rooted, the Shriekroots shrieking and the traps holding whoever comes close; and the Hollow Bats attack on
-// sight.
-// Two rare ones respawn slowly: the Pearl Snail every 15 minutes and the Bloodwing every 10. The
-// hollow's boss, the Glowfly Queen, comes every 22 to 30 minutes.
-a1_fild02,0,0	monster	Capspore	31131,30
-a1_fild02,0,0	monster	Rot Roach	31132,15
-a1_fild02,0,0	monster	Mosshopper	31133,20
-a1_fild02,0,0	monster	Nutthief	31134,15
-a1_fild02,0,0	monster	Glowfly	31135,15
-a1_fild02,0,0	monster	Rootworm	31136,15
-a1_fild02,0,0	monster	Shriekroot	31137,12
-a1_fild02,0,0	monster	Bloomtrap	31138,8
-a1_fild02,0,0	monster	Hollow Bat	31139,10
-a1_fild02,0,0	boss_monster	Pearl Snail	31140,1,900000
-a1_fild02,0,0	boss_monster	Bloodwing	31141,1,600000
+// Spore Hollow (12-18): its own monsters (db/import/mob_db.yml), in bands that get harder the farther they are from the
+// road's end of the hollow (#200): Capspores in the mushroom rings by the entrance and the camp's side, Rot Roaches among
+// the rotting logs, Glowflies around the glow pools, Pearl Snails in the spring, Shriekroots in the root tangle, and
+// Hollow Bats in the west, between the sinkhole and the Rotwood Den's mouth. Roaches and bats attack on sight, and
+// Glowflies come to the aid of their own kind. The monsters' tricks and the hollow's NPCs and events are in
+// spore_hollow.txt.
+// The Bloodwing, in the sinkhole, comes back every 10 minutes, and the hollow's boss, the Glowfly Queen, every 22 to 30.
+a1_fild02,345,225,35,35	monster	Capspore	31131,20
+a1_fild02,325,325,45,25	monster	Capspore	31131,20
+a1_fild02,325,140,40,45	monster	Capspore	31131,20
+a1_fild02,255,255,45,35	monster	Rot Roach	31132,25
+a1_fild02,115,315,35,35	monster	Rot Roach	31132,12
+a1_fild02,355,50,15,40	monster	Rot Roach	31132,8
+a1_fild02,230,294,5,5	monster	Glowfly	31135,3
+a1_fild02,212,334,5,5	monster	Glowfly	31135,3
+a1_fild02,211,298,5,5	monster	Glowfly	31135,3
+a1_fild02,250,294,5,5	monster	Glowfly	31135,3
+a1_fild02,195,335,5,5	monster	Glowfly	31135,3
+a1_fild02,170,322,5,5	monster	Glowfly	31135,3
+a1_fild02,176,290,5,5	monster	Glowfly	31135,3
+a1_fild02,168,304,5,5	monster	Glowfly	31135,3
+a1_fild02,228,325,5,5	monster	Glowfly	31135,3
+a1_fild02,164,235,5,5	monster	Glowfly	31135,3
+a1_fild02,170,263,5,5	monster	Glowfly	31135,3
+a1_fild02,155,281,5,5	monster	Glowfly	31135,3
+a1_fild02,157,253,5,5	monster	Glowfly	31135,3
+a1_fild02,176,295,5,5	monster	Glowfly	31135,3
+a1_fild02,155,224,5,5	monster	Glowfly	31135,3
+a1_fild02,235,195,30,20	monster	Pearl Snail	31140,15
+a1_fild02,215,130,45,40	monster	Shriekroot	31137,22
+a1_fild02,277,50,20,40	monster	Shriekroot	31137,8
+a1_fild02,60,280,30,70	monster	Hollow Bat	31139,8
+a1_fild02,60,130,30,70	monster	Hollow Bat	31139,9
+a1_fild02,115,165,40,35	monster	Hollow Bat	31139,10
+a1_fild02,100,70,50,30	monster	Hollow Bat	31139,8
+a1_fild02,115,165,30,25	boss_monster	Bloodwing	31141,1,600000
 a1_fild02,165,260,15,15	boss_monster	Glowfly Queen	31142,1,1350000,450000
+
+// Mossgate Gardens (13-17), between Spore Hollow and Wolfrun Hills: what grew over an old garden's ruin
+// (db/import/mob_db.yml). Mosshoppers feed in the garden on the west side, Nutthieves have the woods in the north,
+// Rootworms the fallow fields in the southwest, and Bloomtraps the jungle in the east, where they hold whoever comes
+// close. Rootworms come to the aid of their own kind, and Nutthieves pick up loot. They used to live in Spore Hollow.
+a1_fild06,95,240,40,80	monster	Mosshopper	31133,35
+a1_fild06,215,310,55,28	monster	Nutthief	31134,35
+a1_fild06,90,115,55,35	monster	Rootworm	31136,35
+a1_fild06,310,215,30,85	monster	Bloomtrap	31138,15
+a1_fild06,255,80,45,45	monster	Bloomtrap	31138,20
 
 // Rotwood Den (15-20): its own monsters (db/import/mob_db.yml), an ant brood nesting among dead miners and scavengers.
 // Each brood caste comes to the aid of its own kind, and the Brood Nurses heal the hurt; Corpse
@@ -350,22 +386,23 @@ a1_ember03,212,30,6,6	boss_monster	Heartfire	31503,1,1800000,900000
 
 OnInit:
 	setarray $@A1Maps$, "a1_camp", "a1_fild01", "a1_fild02", "a1_den", "a1_fild03", "a1_fild04", "a1_dun01", "a1_dun02",
-		"a1_dun03", "a1_dun04", "a1_ember01", "a1_ember02", "a1_ember03", "a1_fild05";
+		"a1_dun03", "a1_dun04", "a1_ember01", "a1_ember02", "a1_ember03", "a1_fild05", "a1_fild06";
 	setarray $@A1Names$, "Hunter's Rest", "Greenwood Road", "Spore Hollow", "Rotwood Den", "Wolfrun Hills",
 		"Haunted Woods", "Moonlit Hollows F1", "Moonlit Hollows F2", "Moonlit Hollows F3", "Moonlit Hollows F4",
-		"Emberfall Road", "Emberfall Hollow", "Forgefall Crater", "Fallowfield Farms";
+		"Emberfall Road", "Emberfall Hollow", "Forgefall Crater", "Fallowfield Farms", "Mossgate Gardens";
 	// 0 for the camp, which has no monsters.
-	setarray $@A1MinLevel, 0, 1, 12, 15, 18, 18, 16, 28, 28, 32, 105, 106, 107, 2;
-	setarray $@A1MaxLevel, 0, 12, 19, 20, 24, 28, 24, 29, 32, 36, 107, 109, 109, 9;
+	setarray $@A1MinLevel, 0, 1, 12, 15, 18, 18, 16, 28, 28, 32, 105, 106, 107, 2, 13;
+	setarray $@A1MaxLevel, 0, 12, 19, 20, 24, 28, 24, 29, 32, 36, 107, 109, 109, 9, 17;
 	// The quest a character must have finished to travel to an area, 0 for none (F_ActLocked in acts.txt): Emberfall
 	// opens with the Valkyrie Queen's, and Forgefall Crater with Where the Fire Fell.
 	setarray $@A1Unlock[10], 90404, 90404, 91021;
 	// Waypoints, one on every map, in the order of their bits in #A1Waypoints (new ones go at the end, so accounts
 	// keep the ones they found): the map and where travel lands, next to its stone.
 	setarray $@A1WaypointMaps$, "a1_camp", "a1_fild02", "a1_fild03", "a1_fild04", "a1_dun02", "a1_fild01", "a1_den",
-		"a1_dun01", "a1_dun03", "a1_dun04", "a1_ember01", "a1_ember02", "a1_ember03", "a1_fild05";
-	setarray $@A1WaypointX, 66, 375, 90, 22, 214, 28, 36, 44, 281, 160, 53, 375, 48, 354;
-	setarray $@A1WaypointY, 129, 201, 371, 202, 195, 70, 162, 19, 19, 38, 347, 201, 47, 309;
+		"a1_dun01", "a1_dun03", "a1_dun04", "a1_ember01", "a1_ember02", "a1_ember03", "a1_fild05",
+		"a1_fild06";
+	setarray $@A1WaypointX, 66, 375, 90, 22, 214, 28, 36, 44, 281, 160, 53, 375, 48, 354, 42;
+	setarray $@A1WaypointY, 129, 201, 371, 202, 195, 70, 162, 19, 19, 38, 347, 201, 47, 309, 236;
 	end;
 
 // The camp's cave opens once the account has been in the Moonlit Hollows.
@@ -412,6 +449,7 @@ a1_ember01,53,350,4	duplicate(Waypoint)	Waypoint#10	1_JOURNEY_STONE_F,3,3
 a1_ember02,375,204,4	duplicate(Waypoint)	Waypoint#11	1_JOURNEY_STONE_F,3,3
 a1_ember03,48,50,4	duplicate(Waypoint)	Waypoint#12	1_JOURNEY_STONE_D,3,3
 a1_fild05,354,313,4	duplicate(Waypoint)	Waypoint#13	1_JOURNEY_STONE_F,3,3
+a1_fild06,42,240,4	duplicate(Waypoint)	Waypoint#14	1_JOURNEY_STONE_F,3,3
 
 //===== Prontera =============================================
 

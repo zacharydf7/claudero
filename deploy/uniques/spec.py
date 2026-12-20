@@ -1407,8 +1407,8 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('When hit, 10% chance to cast Spider Web on the attacker', 'bonus3 bAutoSpellWhenHit,"PF_SPIDERWEB",1,100;'),
     ], [(22, 10, 20), (21, 4, 7), (9, 5, 10)], exclusive=True),
 
-    # Spore Hollow (npc/custom/act1.txt): its Capspores, Nutthieves and Shriekroots drop the first three, the Pearl
-    # Snail and the Bloodwing one each, and the hollow's boss, the Glowfly Queen, drops the robe.
+    # Spore Hollow and Mossgate Gardens (npc/custom/act1.txt): the hollow's Capspores, Shriekroots and Pearl Snails and the
+    # gardens' Nutthieves drop one each, the Bloodwing the cloak, and the hollow's boss, the Glowfly Queen, the robe.
     Unique(61226, 'Sporecap Hat', 2220, 12, [], 'It puffs a little whenever you nod.', [
         ('INT +1, Max SP +30', 'bonus bInt,1; bonus bMaxSP,30;'),
         ('Resistance to Sleep and Silence +20%', 'bonus2 bResEff,Eff_Sleep,2000; bonus2 bResEff,Eff_Silence,2000;'),

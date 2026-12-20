@@ -1,0 +1,108 @@
+//===== Area tools ===========================================
+//= What the act maps with a script of their own share (greenwood.txt, spore_hollow.txt): finding the boss to drive, its
+//= broods, what its big attacks hit, and the end of a side quest.
+//============================================================
+
+// F_Boss <map>, <monster>: the GID of the map's boss of that kind to drive, or 0: the latest one summoned at a
+// gravestone (tombs.txt) while it fights or the spawned one is dead, and otherwise the spawned one. Any other summon of
+// the same kind fights without its tricks.
+function	script	F_Boss	{
+	.@map$ = getarg(0);
+	.@mob = getarg(1);
+	.@gid = callfunc("F_MapMob", .Spawned[.@mob], .@map$, .@mob);
+	.Spawned[.@mob] = .@gid;
+	if (!.@gid)
+		return 0;
+	.@summon = $@TombSummon[.@mob];
+	if (.@summon && unitexists(.@summon)) {
+		getunitdata .@summon, .@unit;
+		getunitdata .@gid, .@spawned;
+		if (.@unit[UMOB_MOBID] == .@mob && (.@unit[UMOB_TARGETID] || .@spawned[UMOB_HP] <= 0))
+			return .@summon;
+	}
+	return .@gid;	// returning .Spawned itself would have the caller read its own .Spawned
+}
+
+// F_BroodCall <boss>, <map>, <monster>, <count>: the boss calls <count> monsters to its side, after its target.
+function	script	F_BroodCall	{
+	getunitdata getarg(0), .@boss;
+	.@x = .@boss[UMOB_X];
+	.@y = .@boss[UMOB_Y];
+	areamonster getarg(1), .@x - 3, .@y - 3, .@x + 3, .@y + 3, "--ja--", getarg(2), getarg(3);
+	.@n = getarraysize($@BroodGid);
+	for (.@i = 0; .@i < getarg(3); .@i++) {
+		$@BroodGid[.@n + .@i] = $@mobid[.@i];
+		$@BroodBoss[.@n + .@i] = getarg(0);
+		unitattack $@mobid[.@i], .@boss[UMOB_TARGETID];
+	}
+	return;
+}
+
+// F_BroodLeft <boss>{, <send away>}: how many monsters the boss called are alive. With <send away>, they leave.
+function	script	F_BroodLeft	{
+	.@n = getarraysize($@BroodGid);
+	if (!.@n)
+		return 0;
+	copyarray .@gids, $@BroodGid, .@n;
+	copyarray .@bosses, $@BroodBoss, .@n;
+	deletearray $@BroodGid;
+	deletearray $@BroodBoss;
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!unitexists(.@gids[.@i]))
+			continue;
+		getunitdata .@gids[.@i], .@unit;
+		if (.@unit[UMOB_HP] <= 0)
+			continue;
+		if (.@bosses[.@i] == getarg(0)) {
+			if (getarg(1, false)) {
+				removemonster .@gids[.@i];
+				continue;
+			}
+			.@left++;
+		}
+		.@kept = getarraysize($@BroodGid);
+		$@BroodGid[.@kept] = .@gids[.@i];
+		$@BroodBoss[.@kept] = .@bosses[.@i];
+	}
+	return .@left;
+}
+
+// F_Burst <map>, <x>, <y>, <range>, <percent>, <text>: an attack that hits every living player within <range> cells of
+// the point for <percent> of their Max HP, and tells them why.
+function	script	F_Burst	{
+	.@n = getareaunits(BL_PC, getarg(0), getarg(1) - getarg(3), getarg(2) - getarg(3), getarg(1) + getarg(3),
+		getarg(2) + getarg(3), .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		attachrid .@aids[.@i];
+		if (Hp) {
+			specialeffect2 EF_BASH;
+			percentheal -getarg(4), 0;
+			dispbottom getarg(5), 0xFFAA66;
+		}
+		detachrid;
+	}
+	return;
+}
+
+// F_AreaLegacy "<variable>", <bit>, <xp>, <name>: Legacy XP for one of an area's quests, once per account. The account
+// variable's bits keep which ones have given it.
+function	script	F_AreaLegacy	{
+	if (getd(getarg(0)) & getarg(1))
+		return;
+	setd getarg(0), getd(getarg(0)) | getarg(1);
+	callfunc "F_LegacyAddXP", getarg(2), getarg(3);
+	return;
+}
+
+// F_SideDone <quest>, "<variable>", <bit>, <xp>, <name>: completes an area's side quest, with its Legacy XP
+// (F_AreaLegacy), or ends the dialog when the reward wouldn't fit. So it comes before the quest's items are taken, and
+// its gear is given first.
+function	script	F_SideDone	{
+	if (!callfunc("F_QuestRoom")) {
+		mes "You're carrying too much to take your reward. Make some room and come back.";
+		close;
+	}
+	completequest getarg(0);
+	callfunc "F_AreaLegacy", getarg(1), getarg(2), getarg(3), getarg(4);
+	return;
+}

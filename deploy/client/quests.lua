@@ -214,12 +214,104 @@ QuestInfoList[91034] = {
 	},
 	Summary = "Greenwood Road"
 }
+-- Spore Hollow's (npc/custom/spore_hollow.txt)
+QuestInfoList[91035] = {
+	Title = "The Survey: Sleepy Spores",
+	Description = {
+		"Bring the Mycologist 10 Spore Caps from the Capspores around the entrance of Spore Hollow. Their puff puts you to sleep, so carry Awakening Potions."
+	},
+	Summary = "Spore Hollow"
+}
+QuestInfoList[91036] = {
+	Title = "The Survey: A Bad Bite",
+	Description = {
+		"Defeat 15 Rot Roaches among the rotting logs of Spore Hollow, in the north and the southeast, and throw off poison three times while you are there. Green Herbs cure it. Then return to the Mycologist."
+	},
+	Summary = "Spore Hollow"
+}
+QuestInfoList[91037] = {
+	Title = "The Survey: Let Them Scream",
+	Description = {
+		"Defeat 10 Shriekroots in the root tangle in the south of Spore Hollow, then return to the Mycologist. If you are stunned more than three times, you start over. Let them scream before you step in."
+	},
+	Summary = "Spore Hollow"
+}
+QuestInfoList[91038] = {
+	Title = "The Survey: Hard Shells",
+	Description = {
+		"Defeat 5 Pearl Snails in the spring in the middle of Spore Hollow, then return to the Mycologist. Magic slips right through their shells."
+	},
+	Summary = "Spore Hollow"
+}
+QuestInfoList[91039] = {
+	Title = "The Survey: Out of the Dark",
+	Description = {
+		"Bring the Mycologist 10 Bat Wings from the Hollow Bats in the west of Spore Hollow. They are Dark, so Holy hurts them most."
+	},
+	Summary = "Spore Hollow"
+}
+QuestInfoList[91040] = {
+	Title = "The Survey: The Bloodwing",
+	Description = {
+		"Defeat the Bloodwing by the sinkhole in the west of Spore Hollow, then return to the Mycologist. When it screeches, step off your spot."
+	},
+	Summary = "Spore Hollow"
+}
+QuestInfoList[91041] = {
+	Title = "The Survey: The Last Page",
+	Description = {
+		"Defeat the Glowfly Queen in her grotto in the northwest of Spore Hollow, then return to the Mycologist. Get out of her circle of light before it bursts."
+	},
+	Summary = "Spore Hollow"
+}
+QuestInfoList[91042] = {
+	Title = "Lights in the Dark",
+	Description = {
+		"Light the five dead lanterns along the paths of Spore Hollow with 4 Glowdust each, then return to the Lamplighter by the entrance. Glowflies drop Glowdust."
+	},
+	Summary = "Spore Hollow"
+}
+QuestInfoList[91043] = {
+	Title = "Pearls of the Spring",
+	Description = {
+		"Defeat 10 Pearl Snails in the spring in the middle of Spore Hollow and bring Nerina 5 Pearl Shells."
+	},
+	Summary = "Spore Hollow"
+}
+QuestInfoList[91044] = {
+	Title = "Quiet, Please",
+	Description = {
+		"Defeat 20 Shriekroots in the south of Spore Hollow, then return to the Wandering Bard. If you are stunned more than five times, you start over."
+	},
+	Summary = "Spore Hollow"
+}
+QuestInfoList[91045] = {
+	Title = "Sweet Dreams",
+	Description = {
+		"Bring the Sleepy Hermit in Spore Hollow 15 Spore Caps. Then let a Capspore put you to sleep, and tell him what you dreamed. They will not do it during a Glow Bloom."
+	},
+	Summary = "Spore Hollow"
+}
+QuestInfoList[91046] = {
+	Title = "Bat Census",
+	Description = {
+		"Get Hollow Bats in the west of Spore Hollow below 30% of their HP, then use the Banding Kit beside them. Band ten, defeat the Bloodwing, and return to the Bat-Watcher."
+	},
+	Summary = "Spore Hollow"
+}
+QuestInfoList[91047] = {
+	Title = "Bloom Chaser",
+	Description = {
+		"See three Glow Blooms in Spore Hollow, pick at least one patch of Glowcaps in each, and return to the Painter. The hollow blooms every two hours, on the even hour, for 15 minutes."
+	},
+	Summary = "Spore Hollow"
+}
 QuestInfoList[91009] = {
 	Title = "The Stolen Stash",
 	Description = {
-		"Nutthieves raided the Forager's winter stash in Spore Hollow. Take back 5 Forager's Pouches from them and return to the Forager."
+		"Nutthieves raided the Forager's winter stash in Mossgate Gardens, past the southeast end of Spore Hollow. Take back 5 Forager's Pouches from them and return to the Forager."
 	},
-	Summary = "Spore Hollow"
+	Summary = "Mossgate Gardens"
 }
 QuestInfoList[91010] = {
 	Title = "Lights Out",
@@ -750,7 +842,7 @@ QuestInfoList[96011] = {
 QuestInfoList[96012] = {
 	Title = "Hat: Evil Wing Ears",
 	Description = {
-		"The Hatter in any camp will make you a pair of Evil Wing Ears for 10 Little Evil Wing, 30 Little Evil Horn, 30 Wing of Red Bat and 150,000 zeny. Type @hats to see how much of each you have."
+		"The Hatter in any camp will make you a pair of Evil Wing Ears for 10 Little Evil Wing, 30 Little Evil Horn, 30 Bat Wing and 150,000 zeny. Type @hats to see how much of each you have."
 	},
 	Summary = "Act 4"
 }
@@ -764,7 +856,7 @@ QuestInfoList[96013] = {
 QuestInfoList[96014] = {
 	Title = "Hat: Spore Hat",
 	Description = {
-		"The Hatter in the Act 1 camp will make you a Spore Hat for 25 Poison Spore, 20 Puffcap Dust and 15,000 zeny. Type @hats to see how much of each you have."
+		"The Hatter in the Act 1 camp will make you a Spore Hat for 25 Poison Spore, 20 Spore Cap and 15,000 zeny. Type @hats to see how much of each you have."
 	},
 	Summary = "Act 1"
 }

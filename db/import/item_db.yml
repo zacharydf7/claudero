@@ -2729,12 +2729,231 @@ Body:
     Script: |
       bonus bLuk,2;
       bonus bFlee2,1;
+  # Spore Hollow's other materials, its quests' items and the Mycologist's gear (npc/custom/spore_hollow.txt, #200),
+  # which sells to NPCs for less than its materials (deploy/test_tinker.py).
+  - Id: 60347
+    AegisName: Spore_Cap
+    Name: Spore Cap
+    Type: Etc
+    Buy: 120
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60348
+    AegisName: Roach_Shell
+    Name: Roach Shell
+    Type: Etc
+    Buy: 100
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60349
+    AegisName: Pearl_Shell
+    Name: Pearl Shell
+    Type: Etc
+    Buy: 400
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60350
+    AegisName: Bloodwing_Fang
+    Name: Bloodwing Fang
+    Type: Etc
+    Buy: 400
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60351
+    AegisName: Queens_Lumen
+    Name: "Queen's Lumen"
+    Type: Etc
+    Buy: 800
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60352
+    AegisName: Glowcap
+    Name: Glowcap
+    Type: Etc
+    Buy: 60
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60353
+    AegisName: Bloom_Token
+    Name: Bloom Token
+    Type: Etc
+    Weight: 1
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+  - Id: 60354
+    AegisName: C_Glowcap_Hat
+    Name: Costume Glowcap Hat
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+    ArmorLevel: 1
+    View: 166
+  - Id: 60355
+    AegisName: C_Dreamcap
+    Name: Costume Dreamcap
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+    ArmorLevel: 1
+    View: 590
+  - Id: 60356
+    AegisName: Banding_Kit
+    Name: Banding Kit
+    Type: Usable
+    Weight: 10
+    Flags:
+      NoConsume: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      callfunc "F_BandBat";
+  - Id: 60357
+    AegisName: Surveyors_Pin
+    Name: "Surveyor's Pin"
+    Type: Armor
+    Buy: 4000
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    Script: |
+      bonus bVit,1;
+      bonus2 bResEff,Eff_Poison,1000;
+  - Id: 60358
+    AegisName: Surveyors_Gloves
+    Name: "Surveyor's Gloves"
+    Type: Armor
+    Buy: 4000
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    Script: |
+      bonus bDex,1;
+      bonus bLongAtkRate,2;
+  - Id: 60359
+    AegisName: Sporeguard_Mask
+    Name: Sporeguard Mask
+    Type: Armor
+    Buy: 4000
+    Sell: 50
+    Weight: 100
+    Locations:
+      Head_Low: true
+    ArmorLevel: 1
+    View: 8
+    Script: |
+      bonus2 bResEff,Eff_Sleep,2000;
+  - Id: 60360
+    AegisName: Roachshell_Buckler
+    Name: Roachshell Buckler
+    Type: Armor
+    Buy: 4600
+    Sell: 50
+    Weight: 600
+    Defense: 45
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 2
+    Script: |
+      bonus2 bResEff,Eff_Poison,1500;
+  - Id: 60361
+    AegisName: Glowdust_Lantern
+    Name: Glowdust Lantern
+    Type: Armor
+    Buy: 5000
+    Sell: 50
+    Weight: 200
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    Script: |
+      bonus2 bAddEle,Ele_Dark,5;
+      bonus2 bMagicAddEle,Ele_Dark,5;
+  - Id: 60362
+    AegisName: Root_Earplugs
+    Name: Root Earplugs
+    Type: Armor
+    Buy: 4000
+    Sell: 50
+    Weight: 50
+    Locations:
+      Head_Mid: true
+    ArmorLevel: 1
+    Script: |
+      bonus2 bResEff,Eff_Stun,2000;
+  - Id: 60363
+    AegisName: Pearlshell_Ring
+    Name: Pearlshell Ring
+    Type: Armor
+    Buy: 5000
+    Sell: 50
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    Script: |
+      bonus bInt,1;
+      bonus bMatkRate,2;
+  - Id: 60364
+    AegisName: Batwing_Cape
+    Name: Batwing Cape
+    Type: Armor
+    Buy: 5000
+    Sell: 50
+    Weight: 300
+    Defense: 10
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    Script: |
+      bonus bAgi,1;
+      bonus2 bSubEle,Ele_Dark,5;
+  - Id: 60365
+    AegisName: Lumen_Circlet
+    Name: Lumen Circlet
+    Type: Armor
+    Buy: 5600
+    Sell: 50
+    Weight: 200
+    Defense: 7
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 18
+    Script: |
+      bonus bMaxSPrate,3;
+      bonus2 bSubEle,Ele_Wind,5;
   # Spore Hollow's materials, for Arrow Crafting (db/import/create_arrow_db.yml).
   - Id: 60041
-    AegisName: Puffcap_Dust
-    Name: Puffcap Dust
+    AegisName: Glowdust
+    Name: Glowdust
     Type: Etc
-    Buy: 560
+    Buy: 420
     Weight: 10
     Flags:
       BuyingStore: true
@@ -4609,6 +4828,9 @@ Body:
   # Yoyos share it with the Grove Monkeys of Greenwood Road, so it's named for both (#199).
   - Id: 942
     Name: Monkey Tail
+  # Spore Hollow's bats drop it, and no Red Bat lives here (#200).
+  - Id: 7006
+    Name: Bat Wing
   # Every HP potion heals half again as much as the official one (DESIGN.md). The ones Alchemists brew (Red, Yellow,
   # White and Blue Potions and the Slim ones) heal more again and weigh less, so brewing is worth it (#140). Their
   # client descriptions are in tbl_override in client-patch/SystemEN/itemInfo_C.lua. Red, Yellow, White and Blue
@@ -102444,6 +102666,16 @@ Body:
       BuyingStore: true
     Script: |
       callfunc "F_AlbBook", 2, 43;
+  - Id: 60323
+    AegisName: Album_MossgateGardens
+    Name: Mossgate Gardens Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 44;
   # End of card albums.
 
 

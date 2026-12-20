@@ -243,9 +243,9 @@
      "kind": "side",
      "daily": false,
      "giver": "Forager",
-     "place": "Spore Hollow",
-     "area": "Spore Hollow",
-     "description": "Nutthieves raided the Forager's winter stash in Spore Hollow. Take back 5 Forager's Pouches from them and return to the Forager.",
+     "place": "Mossgate Gardens",
+     "area": "Mossgate Gardens",
+     "description": "Nutthieves raided the Forager's winter stash in Mossgate Gardens, past the southeast end of Spore Hollow. Take back 5 Forager's Pouches from them and return to the Forager.",
      "targets": [],
      "items": [
       [
@@ -748,6 +748,270 @@
        "bits": false
       }
      ]
+    },
+    {
+     "id": 91035,
+     "title": "The Survey: Sleepy Spores",
+     "kind": "side",
+     "daily": false,
+     "giver": "Mycologist",
+     "place": "Spore Hollow",
+     "area": "Spore Hollow",
+     "description": "Bring the Mycologist 10 Spore Caps from the Capspores around the entrance of Spore Hollow. Their puff puts you to sleep, so carry Awakening Potions.",
+     "targets": [],
+     "items": [
+      [
+       60347,
+       10
+      ]
+     ],
+     "counters": []
+    },
+    {
+     "id": 91036,
+     "title": "The Survey: A Bad Bite",
+     "kind": "side",
+     "daily": false,
+     "giver": "Mycologist",
+     "place": "Spore Hollow",
+     "area": "Spore Hollow",
+     "description": "Defeat 15 Rot Roaches among the rotting logs of Spore Hollow, in the north and the southeast, and throw off poison three times while you are there. Green Herbs cure it. Then return to the Mycologist.",
+     "targets": [
+      {
+       "count": 15,
+       "mob": 31132
+      }
+     ],
+     "items": [],
+     "counters": [
+      {
+       "var": "A1Cures",
+       "count": 3,
+       "label": "cures",
+       "bits": false
+      }
+     ]
+    },
+    {
+     "id": 91037,
+     "title": "The Survey: Let Them Scream",
+     "kind": "side",
+     "daily": false,
+     "giver": "Mycologist",
+     "place": "Spore Hollow",
+     "area": "Spore Hollow",
+     "description": "Defeat 10 Shriekroots in the root tangle in the south of Spore Hollow, then return to the Mycologist. If you are stunned more than three times, you start over. Let them scream before you step in.",
+     "targets": [
+      {
+       "count": 10,
+       "mob": 31137
+      }
+     ],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 91038,
+     "title": "The Survey: Hard Shells",
+     "kind": "side",
+     "daily": false,
+     "giver": "Mycologist",
+     "place": "Spore Hollow",
+     "area": "Spore Hollow",
+     "description": "Defeat 5 Pearl Snails in the spring in the middle of Spore Hollow, then return to the Mycologist. Magic slips right through their shells.",
+     "targets": [
+      {
+       "count": 5,
+       "mob": 31140
+      }
+     ],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 91039,
+     "title": "The Survey: Out of the Dark",
+     "kind": "side",
+     "daily": false,
+     "giver": "Mycologist",
+     "place": "Spore Hollow",
+     "area": "Spore Hollow",
+     "description": "Bring the Mycologist 10 Bat Wings from the Hollow Bats in the west of Spore Hollow. They are Dark, so Holy hurts them most.",
+     "targets": [],
+     "items": [
+      [
+       7006,
+       10
+      ]
+     ],
+     "counters": []
+    },
+    {
+     "id": 91040,
+     "title": "The Survey: The Bloodwing",
+     "kind": "side",
+     "daily": false,
+     "giver": "Mycologist",
+     "place": "Spore Hollow",
+     "area": "Spore Hollow",
+     "description": "Defeat the Bloodwing by the sinkhole in the west of Spore Hollow, then return to the Mycologist. When it screeches, step off your spot.",
+     "targets": [
+      {
+       "count": 1,
+       "mob": 31141
+      }
+     ],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 91041,
+     "title": "The Survey: The Last Page",
+     "kind": "side",
+     "daily": false,
+     "giver": "Mycologist",
+     "place": "Spore Hollow",
+     "area": "Spore Hollow",
+     "description": "Defeat the Glowfly Queen in her grotto in the northwest of Spore Hollow, then return to the Mycologist. Get out of her circle of light before it bursts.",
+     "targets": [
+      {
+       "count": 1,
+       "mob": 31142
+      }
+     ],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 91042,
+     "title": "Lights in the Dark",
+     "kind": "side",
+     "daily": false,
+     "giver": "Lamplighter",
+     "place": "Spore Hollow",
+     "area": "Spore Hollow",
+     "description": "Light the five dead lanterns along the paths of Spore Hollow with 4 Glowdust each, then return to the Lamplighter by the entrance. Glowflies drop Glowdust.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A1Lanterns",
+       "count": 5,
+       "label": "lanterns",
+       "bits": true
+      }
+     ]
+    },
+    {
+     "id": 91043,
+     "title": "Pearls of the Spring",
+     "kind": "side",
+     "daily": false,
+     "giver": "Nerina",
+     "place": "Spore Hollow",
+     "area": "Spore Hollow",
+     "description": "Defeat 10 Pearl Snails in the spring in the middle of Spore Hollow and bring Nerina 5 Pearl Shells.",
+     "targets": [
+      {
+       "count": 10,
+       "mob": 31140
+      }
+     ],
+     "items": [
+      [
+       60349,
+       5
+      ]
+     ],
+     "counters": []
+    },
+    {
+     "id": 91044,
+     "title": "Quiet, Please",
+     "kind": "side",
+     "daily": false,
+     "giver": "Wandering Bard",
+     "place": "Spore Hollow",
+     "area": "Spore Hollow",
+     "description": "Defeat 20 Shriekroots in the south of Spore Hollow, then return to the Wandering Bard. If you are stunned more than five times, you start over.",
+     "targets": [
+      {
+       "count": 20,
+       "mob": 31137
+      }
+     ],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 91045,
+     "title": "Sweet Dreams",
+     "kind": "side",
+     "daily": false,
+     "giver": "Sleepy Hermit",
+     "place": "Spore Hollow",
+     "area": "Spore Hollow",
+     "description": "Bring the Sleepy Hermit in Spore Hollow 15 Spore Caps. Then let a Capspore put you to sleep, and tell him what you dreamed. They will not do it during a Glow Bloom.",
+     "targets": [],
+     "items": [
+      [
+       60347,
+       15
+      ]
+     ],
+     "counters": [
+      {
+       "var": "A1Dream",
+       "count": 1,
+       "label": "dream",
+       "bits": true
+      }
+     ]
+    },
+    {
+     "id": 91046,
+     "title": "Bat Census",
+     "kind": "side",
+     "daily": false,
+     "giver": "Bat-Watcher",
+     "place": "Spore Hollow",
+     "area": "Spore Hollow",
+     "description": "Get Hollow Bats in the west of Spore Hollow below 30% of their HP, then use the Banding Kit beside them. Band ten, defeat the Bloodwing, and return to the Bat-Watcher.",
+     "targets": [
+      {
+       "count": 1,
+       "mob": 31141
+      }
+     ],
+     "items": [],
+     "counters": [
+      {
+       "var": "A1Bats",
+       "count": 10,
+       "label": "bats",
+       "bits": false
+      }
+     ]
+    },
+    {
+     "id": 91047,
+     "title": "Bloom Chaser",
+     "kind": "side",
+     "daily": false,
+     "giver": "Painter",
+     "place": "Spore Hollow",
+     "area": "Spore Hollow",
+     "description": "See three Glow Blooms in Spore Hollow, pick at least one patch of Glowcaps in each, and return to the Painter. The hollow blooms every two hours, on the even hour, for 15 minutes.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A1Blooms",
+       "count": 3,
+       "label": "blooms",
+       "bits": false
+      }
+     ]
     }
    ],
    "respawns": [
@@ -769,16 +1033,6 @@
      "minutes": [
       22,
       30
-     ]
-    },
-    {
-     "map": "a1_fild02",
-     "place": "Spore Hollow",
-     "mob": 31140,
-     "amount": 1,
-     "minutes": [
-      15,
-      15
      ]
     },
     {

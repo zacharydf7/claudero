@@ -14,7 +14,7 @@ Each card pays 2 Marks, or 5 for a boss or MVP card.
 
 ## Sets
 
-Every place you hunt in the five acts, Emberfall and the Glassfall has a set of the cards its monsters drop: 43 sets in
+Every place you hunt in the five acts, Emberfall and the Glassfall has a set of the cards its monsters drop: 44 sets in
 all. A set pays Marks as you fill in its regular cards:
 
 - **A quarter:** 5 Marks.

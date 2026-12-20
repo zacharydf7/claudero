@@ -65,6 +65,7 @@ AREAS = [
     (7, 'The Sealed Tomb', 'Sealbreaker', ['a2_sealed'], ('race', 'Undead', 6)),
     # Later areas go last, whatever their act: a set's place here numbers its Regional Album (60280 on).
     (1, 'Fallowfield Farms', 'Fieldhand', ['a1_fild05'], ('subrace', 'Brute', 4)),
+    (1, 'Mossgate Gardens', 'Gardener', ['a1_fild06'], ('subrace', 'Plant', 4)),
 ]
 
 # Each act's set, done when every area set of the act is full: its name, title and bonuses.

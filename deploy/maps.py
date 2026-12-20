@@ -7,11 +7,11 @@ CLONES; it rewrites, from db/map_cache.dat and the client tables in client-patch
 - the block between the markers in client-patch/data/resnametable.txt, which points the client at the original
   map's files (ground, cells, minimap), mapnametable.txt (the name shown) and mp3nametable.txt (the music)
 A copy that has its own client-patch/data/<map>.rsw uses that file instead of pointing at the original's.
-a1_fild01.rsw is pay_fild08.rsw with warm morning light. a1_fild04.rsw is pay_fild07.rsw with darker, blue-green
-diffuse and ambient light, and a1_ember01.rsw and a1_ember02.rsw are pay_fild08.rsw and pay_fild01.rsw with ember-red
-light. a2_glass01.rsw is rockrdg1.rsw with white-gold glare, and a2_glass02.rsw is ve_fild01.rsw with cold blue storm
-light. a3_tide01.rsw is um_fild02.rsw with murky green-brown light, and a3_tide02.rsw is cmd_fild01.rsw with gray-teal
-storm light.
+a1_fild01.rsw is pay_fild08.rsw with warm morning light, and a1_fild02.rsw is pay_fild01.rsw with dim blue-green
+light. a1_fild04.rsw is pay_fild07.rsw with darker, blue-green diffuse and ambient light, and a1_ember01.rsw and
+a1_ember02.rsw are pay_fild08.rsw and pay_fild01.rsw with ember-red light. a2_glass01.rsw is rockrdg1.rsw with
+white-gold glare, and a2_glass02.rsw is ve_fild01.rsw with cold blue storm light. a3_tide01.rsw is um_fild02.rsw with
+murky green-brown light, and a3_tide02.rsw is cmd_fild01.rsw with gray-teal storm light.
 """
 import struct
 from pathlib import Path
@@ -250,6 +250,11 @@ CLONES += [
 # Fallowfield Farms (npc/custom/act1.txt, #199): a farm off Greenwood Road, Act 1's, last for the same reason.
 CLONES += [
     ("a1_fild05", "gef_fild05", "Fallowfield Farms", None),
+]
+# Mossgate Gardens (npc/custom/act1.txt, #200): overgrown gardens around an old ruin, between Spore Hollow and Wolfrun
+# Hills, Act 1's, last for the same reason.
+CLONES += [
+    ("a1_fild06", "ayo_fild01", "Mossgate Gardens", None),
 ]
 
 BEGIN = "// --- Custom maps, written by deploy/maps.py ---"

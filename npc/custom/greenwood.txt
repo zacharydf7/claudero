@@ -78,15 +78,6 @@ function	script	F_FirstTime	{
 	return;
 }
 
-// F_GreenLegacy <bit>, <xp>, <name>: Legacy XP for one of the road's quests, once per account (#GreenLegacy's bits).
-function	script	F_GreenLegacy	{
-	if (#GreenLegacy & getarg(0))
-		return;
-	#GreenLegacy |= getarg(0);
-	callfunc "F_LegacyAddXP", getarg(1), getarg(2);
-	return;
-}
-
 //===== The road =============================================
 // One timer, every second, runs the Old Tusker's charge, the Briar Matron's broods, the caravan and the rainbow, and one
 // timer per player gives them a friendly moment every 4 to 7 minutes, or a Highwayman Ambush every 20 to 30.
@@ -178,27 +169,12 @@ S_Sweep:
 	}
 	return;
 
-// S_Boss <monster>: the boss to drive, or 0: the latest one summoned at a gravestone (tombs.txt) while it fights or the
-// spawned one is dead, and otherwise the spawned one. Any other summon of the same kind fights without its tricks.
-S_Boss:
-	.Spawned[getarg(0)] = callfunc("F_MapMob", .Spawned[getarg(0)], .Map$, getarg(0));
-	if (!.Spawned[getarg(0)])
-		return 0;
-	.@summon = $@TombSummon[getarg(0)];
-	if (.@summon && unitexists(.@summon)) {
-		getunitdata .@summon, .@unit;
-		getunitdata .Spawned[getarg(0)], .@spawned;
-		if (.@unit[UMOB_MOBID] == getarg(0) && (.@unit[UMOB_TARGETID] || .@spawned[UMOB_HP] <= 0))
-			return .@summon;
-	}
-	return .Spawned[getarg(0)];
-
 // S_Tusker: every .ChargeEvery seconds of a fight the Old Tusker stops, paws the ground for a second and then runs at
 // where its target stood. Anyone still on its line is hit, so stepping aside is enough. .TuskerLife counts the boars,
 // and @tuskerhit keeps the last one that hit the player (F_GreenKill).
 S_Tusker:
 	.@last = .Tusker;
-	.Tusker = callsub(S_Boss, 31129);
+	.Tusker = callfunc("F_Boss", .Map$, 31129);
 	if (!.Tusker)
 		return;
 	if (.Tusker != .@last) {
@@ -275,14 +251,12 @@ S_Tusker:
 // last brood still live: three, or five once she's below half HP. A brood leaves with her.
 S_Matron:
 	.@last = .Matron;
-	.Matron = callsub(S_Boss, 31130);
+	.Matron = callfunc("F_Boss", .Map$, 31130);
 	if (!.Matron)
 		return;
 	getunitdata .Matron, .@queen;
 	if (.Matron != .@last || .@queen[UMOB_HP] <= 0) {
-		for (.@i = 0; .@i < getarraysize(.Brood); .@i++)
-			removemonster .Brood[.@i];
-		deletearray .Brood;
+		callfunc "F_BroodLeft", .@last, true;
 		.BroodAt = 0;
 		.MatronPhase = 0;
 	}
@@ -294,17 +268,10 @@ S_Matron:
 		mapannounce .Map$, "The thorns close in. The Briar Matron calls her whole brood!", bc_map, 0x99DD77;
 		.BroodAt = 0;
 	}
-	if (gettimetick(2) < .BroodAt || callsub(S_Alive, .Brood) > 1)
+	if (gettimetick(2) < .BroodAt || callfunc("F_BroodLeft", .Matron) > 1)
 		return;
 	.BroodAt = gettimetick(2) + .BroodEvery;
-	.@count = .@low ? 5 : 3;
-	.@x = .@queen[UMOB_X];
-	.@y = .@queen[UMOB_Y];
-	areamonster .Map$, .@x - 3, .@y - 3, .@x + 3, .@y + 3, "--ja--", 31127, .@count;
-	deletearray .Brood;
-	copyarray .Brood, $@mobid, .@count;
-	for (.@i = 0; .@i < .@count; .@i++)
-		unitattack .Brood[.@i], .@queen[UMOB_TARGETID];
+	callfunc "F_BroodCall", .Matron, .Map$, 31127, .@low ? 5 : 3;
 	return;
 
 // S_Alive <GIDs>: how many of the monsters are alive.
@@ -774,7 +741,7 @@ a1_fild01,30,70,6	script	Trail Warden	4_M_JOB_HUNTER,{
 	case 6:
 		getitem 60022, 1;	// Bronze Chest Key
 		getitem $@AlbBook[0], 1;	// Album Page
-		callfunc "F_GreenLegacy", 1, 500, "the Trail Warden's First Steps";
+		callfunc "F_AreaLegacy", "#GreenLegacy", 1, 500, "the Trail Warden's First Steps";
 		break;
 	}
 	if (.@step == 1 || .@step == 3 || .@step == 5) {
@@ -914,18 +881,6 @@ function	script	F_GreenSide	{
 	return checkquest(91023) == 2 || BaseLevel >= 12;
 }
 
-// F_GreenDone <quest>, <bit>, <name>: completes one of them, with its Legacy XP, or ends the dialog when the reward
-// wouldn't fit. So it comes before the quest's items are taken, and its gear is given first.
-function	script	F_GreenDone	{
-	if (!callfunc("F_QuestRoom")) {
-		mes "You're carrying too much to take your reward. Make some room and come back.";
-		close;
-	}
-	completequest getarg(0);
-	callfunc "F_GreenLegacy", getarg(1), 100, getarg(2);
-	return;
-}
-
 // Hive Trouble. The hives to smoke out are Wasp Hive#gw0 to #gw2, the bits of A1Hives.
 a1_fild01,80,186,4	script	Beekeeper	4_F_HUGRANMA,{
 	mes "[Beekeeper]";
@@ -951,7 +906,7 @@ a1_fild01,80,186,4	script	Beekeeper	4_F_HUGRANMA,{
 			mes "30 wasps and three hives, dearie. You've smoked out " + callfunc("F_BitCount", A1Hives) + " so far.";
 			close;
 		}
-		callfunc "F_GreenDone", 91029, 2, "Hive Trouble";
+		callfunc "F_SideDone", 91029, "#GreenLegacy", 2, 100, "Hive Trouble";
 		mes "Listen to that. Not one wasp! My bees are coming back already. Take some honey, and my spare veil. It suits you.";
 		getexp 900, 600;
 		getitem 60337, 1;	// Costume Beekeeper's Veil
@@ -1025,7 +980,7 @@ a1_fild01,147,224,4	script	Trinket Seller	1_M_MERCHANT,{
 			mes "5 trinkets. You have " + F_Have(60335) + " so far.";
 			close;
 		}
-		callfunc "F_GreenDone", 91030, 4, "Monkey Business";
+		callfunc "F_SideDone", 91030, "#GreenLegacy", 4, 100, "Monkey Business";
 		// Every trinket, since the monkeys keep dropping them until the quest is handed in.
 		F_Take(60335, F_Have(60335));	// Stolen Trinket
 		mes "Bite marks on every one. I'll call it rustic. Here, take my old pack, since I'm getting one with a lock.";
@@ -1066,7 +1021,7 @@ a1_fild01,50,114,6	script	Posy	4_F_KID2,{
 			mes "That's " + A1Ducks + " home. Five, remember? Walk around on the road and another one will find you.";
 			close;
 		}
-		callfunc "F_GreenDone", 91031, 8, "Duckling Days";
+		callfunc "F_SideDone", 91031, "#GreenLegacy", 8, 100, "Duckling Days";
 		mes "All five! I made you this. It's a duckling, so you can ALWAYS have one with you.";
 		getexp 800, 500;
 		getitem 60338, 1;	// Costume Duckling Hat
@@ -1110,7 +1065,7 @@ a1_fild01,50,82,4	script	Tam	4_M_KID1,{
 			mes "3 Lucky Hares and 3 Clovers. I'm not making it without the Clovers!";
 			close;
 		}
-		callfunc "F_GreenDone", 91032, 16, "Lucky Charm";
+		callfunc "F_SideDone", 91032, "#GreenLegacy", 16, 100, "Lucky Charm";
 		F_Take(705, 3);	// Clover
 		mes "You CAUGHT them? Okay, hold still... there. Gran says it only works if somebody gives it to you.";
 		getexp 900, 600;
@@ -1158,7 +1113,7 @@ a1_fild01,246,94,4	script	Wanted Board#gw	4_BULLETIN_BOARD2,{
 				(A1Gang & 8 ? "yes" : "not yet") + ".";
 			close;
 		}
-		callfunc "F_GreenDone", 91033, 32, "Wanted: The Roadside Gang";
+		callfunc "F_SideDone", 91033, "#GreenLegacy", 32, 100, "Wanted: The Roadside Gang";
 		mes "Paid in full. A bounty, and the ringleader's bandana, pinned to the board with his own dagger.";
 		getexp 1500, 1000;
 		Zeny += 5000;
@@ -1200,7 +1155,7 @@ a1_fild01,56,106,6	script	Old Hunter	4_M_HUOLDARMY,{
 			mes "Not yet. I'll know when you've done it. He stops, he paws, you step aside. That's all there is to it.";
 			close;
 		}
-		callfunc "F_GreenDone", 91034, 64, "The Tusker's Grudge";
+		callfunc "F_SideDone", 91034, "#GreenLegacy", 64, 100, "The Tusker's Grudge";
 		mes "Never touched you? Ha! Then I'll tell you the rest of it.";
 		next;
 		mes "[Old Hunter]";

@@ -16,7 +16,8 @@ Body:
     Name: NPC_GUIDEDATTACK
     Description: Guided Attack
     Range: 3
-  # The Dust Moth's sneeze uses level 4, which blinds for 3 seconds instead of 18 (mob_skill_db.txt).
+  # The Dust Moth's sneeze uses level 4, which blinds for 3 seconds instead of 20 (mob_skill_db.txt): Renewal adds 2
+  # seconds to Blind and Sleep and half a second to Stun (status_get_sc_def).
   - Id: 177
     Name: NPC_BLINDATTACK
     Description: Blind Attack
@@ -28,6 +29,49 @@ Body:
       - Level: 3
         Time: 18000
       - Level: 4
-        Time: 3000
+        Time: 1000
       - Level: 5
         Time: 18000
+  # A Capspore's puff uses level 4, which sleeps for 3 seconds instead of 20 (mob_skill_db.txt). The official Echio
+  # uses that level too.
+  - Id: 182
+    Name: NPC_SLEEPATTACK
+    Description: Sleep Attack
+    Duration2:
+      - Level: 1
+        Time: 18000
+      - Level: 2
+        Time: 18000
+      - Level: 3
+        Time: 18000
+      - Level: 4
+        Time: 1000
+      - Level: 5
+        Time: 18000
+  # A Shriekroot's scream uses level 4, which stuns for 1 second within 3 cells (mob_skill_db.txt). One official
+  # monster in Lighthalzen's nightmare dungeon, V_G_HARWORD, uses that level too.
+  - Id: 678
+    Name: NPC_WIDESTUN
+    Description: Wide Stun
+    SplashArea:
+      - Level: 1
+        Area: 2
+      - Level: 2
+        Area: 5
+      - Level: 3
+        Area: 8
+      - Level: 4
+        Area: 3
+      - Level: 5
+        Area: 14
+    Duration2:
+      - Level: 1
+        Time: 4500
+      - Level: 2
+        Time: 4500
+      - Level: 3
+        Time: 4500
+      - Level: 4
+        Time: 500
+      - Level: 5
+        Time: 4500

@@ -608,6 +608,8 @@ function	script	F_HallDecor	{
 		else
 			cloakonnpcself .@name$;
 	}
+	if (#HollowLegacy & 64)	// Bloom Chaser (spore_hollow.txt)
+		cloakoffnpcself "The Hollow in Bloom#ht";
 	return;
 }
 
@@ -776,6 +778,18 @@ function	script	F_HallTrophy	{
 		+ callfunc("F_TrophyText", getarg(0)) + ").";
 	recalculatestat;
 	return;
+}
+
+// The Painter's reward for Bloom Chaser (spore_hollow.txt), shown by F_HallDecor
+guild_hall,246,80,4	script	The Hollow in Bloom#ht	2_BOARD2,{
+	mes "[The Hollow in Bloom]";
+	mes "Green at the edges and gold in the middle. If you look long enough, it seems to breathe.";
+	mes "A small plate on the frame reads: \"Number twelve. For the one who watched.\"";
+	close;
+
+OnInit:
+	cloakonnpc strnpcinfo(0);
+	end;
 }
 
 guild_hall,244,80,4	script	Trophy Keeper	2_M_SWORDMASTER,{

@@ -503,20 +503,23 @@
 31130,Briar Matron@NPC_POISON,attack,176,3,1000,0,5000,no,target,always,0,,,,,,,
 31130,Briar Matron@PF_SPIDERWEB,attack,405,1,1500,0,10000,yes,target,always,0,,,,,,,
 31130,Briar Matron@WZ_QUAGMIRE,attack,92,2,2000,500,10000,yes,self,myhpltmaxrate,50,,,,,,,
-// Spore Hollow's monsters (npc/custom/act1.txt), with chat lines from mob_chat_db.yml.
+// Spore Hollow's and Mossgate Gardens' monsters (npc/custom/act1.txt), with chat lines from mob_chat_db.yml. A
+// Capspore's puff sleeps for 3 seconds (NPC_SLEEPATTACK level 4) and a Shriekroot's scream stuns for 1 within 3 cells
+// (NPC_WIDESTUN level 4, skill_db.yml). Below a quarter of its HP a Rot Roach scurries off, then comes back.
+31131,Capspore@NPC_SLEEPATTACK,any,182,4,500,0,1000,yes,target,closedattacked,0,,,,,,,1015
+31132,Rot Roach@NPC_POISON,attack,176,1,1000,0,5000,yes,target,always,0,,,,,,,
+31132,Rot Roach@NPC_RUN,any,354,10,10000,0,15000,no,self,myhpltmaxrate,25,,,,,,,
 31134,Nutthief@NPC_EMOTION,chase,197,1,500,0,20000,yes,self,always,0,2,,,,,,1011
 31135,Glowfly@NPC_SLEEPATTACK,attack,182,1,500,0,5000,yes,target,always,0,,,,,,,
-31137,Shriekroot@NPC_EMOTION,attack,197,1,500,0,20000,yes,self,always,0,23,,,,,,1010
-31137,Shriekroot@NPC_SILENCEATTACK,attack,178,1,500,0,5000,yes,target,always,0,,,,,,,
+31137,Shriekroot@NPC_WIDESTUN,anytarget,678,4,10000,800,10000,no,self,always,0,,,,,,,1010
 31138,Bloomtrap@NPC_STOP,attack,342,1,1000,0,15000,no,target,always,0,,,,,,,
-31139,Hollow Bat@NPC_BLOODDRAIN,attack,199,1,500,0,5000,yes,target,always,0,,,,,,,
-// Spore Hollow's rare monsters and boss (npc/custom/act1.txt)
-31140,Pearl Snail@AL_TELEPORT,attack,26,1,3000,0,5000,no,self,myhpltmaxrate,49,,,,,,,
-31140,Pearl Snail@AL_TELEPORT,chase,26,1,3000,0,5000,yes,self,myhpltmaxrate,49,,,,,,,
-31141,Bloodwing@NPC_BLOODDRAIN,attack,199,1,1000,0,5000,yes,target,always,0,,,,,,,
-31141,Bloodwing@NPC_SUMMONSLAVE,attack,196,3,10000,0,30000,no,self,slavele,1,31139,,,,,,
-31142,Glowfly Queen@NPC_SLEEPATTACK,attack,182,2,1000,0,5000,yes,target,always,0,,,,,,,
-31142,Glowfly Queen@NPC_SUMMONSLAVE,attack,196,3,10000,0,30000,no,self,slavele,1,31135,,,,,,
+31139,Hollow Bat@NPC_BLOODDRAIN,attack,199,1,1000,0,5000,yes,target,always,0,,,,,,,1016
+// Spore Hollow's mini-boss and boss (npc/custom/act1.txt). The Bloodwing's dive and the Queen's Glowflies, darkness and
+// Final Radiance are in spore_hollow.txt.
+31141,Bloodwing@NPC_BLOODDRAIN,attack,199,1,2000,0,5000,yes,target,always,0,,,,,,,
+31141,Bloodwing@NPC_SUMMONSLAVE,anytarget,196,2,10000,0,600000,no,self,always,0,31139,,,,,,
+31142,Glowfly Queen@NPC_SLEEPATTACK,attack,182,4,1000,0,5000,yes,target,always,0,,,,,,,
+31142,Glowfly Queen@MG_LIGHTNINGBOLT,attack,20,3,2000,1000,5000,yes,target,always,0,,,,,,,
 // Rotwood Den's monsters (npc/custom/act1.txt).
 31144,Corpse Bloom@NPC_POISON,attack,176,1,1000,0,5000,no,target,always,0,,,,,,,
 31144,Corpse Bloom@NPC_GUIDEDATTACK,attack,172,1,5000,0,5000,no,target,always,0,,,,,,,
@@ -1980,6 +1983,7 @@
 31131,Capspore@NPC_GUIDEDATTACK,attack,172,1,5000,0,5000,no,target,always,0,,,,,,,
 31132,Rot Roach@NPC_GUIDEDATTACK,attack,172,1,5000,0,5000,no,target,always,0,,,,,,,
 31133,Mosshopper@NPC_GUIDEDATTACK,attack,172,1,5000,0,5000,no,target,always,0,,,,,,,
+31136,Rootworm@NPC_GUIDEDATTACK,attack,172,1,5000,0,5000,no,target,always,0,,,,,,,
 31143,Brood Worker@NPC_GUIDEDATTACK,attack,172,1,5000,0,5000,no,target,always,0,,,,,,,
 31153,Hill Wolf@NPC_GUIDEDATTACK,attack,172,1,5000,0,5000,no,target,always,0,,,,,,,
 31162,Bog Rat@NPC_GUIDEDATTACK,attack,172,1,5000,0,5000,no,target,always,0,,,,,,,

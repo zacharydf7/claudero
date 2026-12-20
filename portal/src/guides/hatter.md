@@ -24,7 +24,7 @@ Every hat also carries bonuses of its own; the site's Database shows them.
 - **Bunny Band:** 40 Fluff, 30 Stem and 20 Raccoon Leaf, plus 15,000 zeny.
 - **Kitty Band:** 30 Monkey Tail, 30 Fluff and 20 Animal Skin, plus 15,000 zeny.
 - **Renown Detective's Cap:** 30 Black Hair, 20 Decayed Nail and 30 Fabric, plus 40,000 zeny.
-- **Spore Hat:** 25 Poison Spore and 20 Puffcap Dust, plus 15,000 zeny.
+- **Spore Hat:** 25 Poison Spore and 20 Spore Cap, plus 15,000 zeny.
 - **Bandit Beard:** 25 Wolf Claw and 15 Briar Silk, plus 15,000 zeny.
 - **Oxygen Mask:** 40 Poison Spore, 40 Sticky Mucus and 25 Brood Chitin, plus 25,000 zeny.
 - **Foxtail:** 40 Nine Tails and 25 Foxfire Ember, plus 30,000 zeny.
@@ -72,7 +72,7 @@ Every hat also carries bonuses of its own; the site's Database shows them.
 
 ### Act 4 camp
 
-- **Evil Wing Ears:** 10 Little Evil Wing, 30 Little Evil Horn and 30 Wing of Red Bat, plus 150,000 zeny.
+- **Evil Wing Ears:** 10 Little Evil Wing, 30 Little Evil Horn and 30 Bat Wing, plus 150,000 zeny.
 - **Candle:** 30 Lantern Wick and 30 Votive Ash, plus 120,000 zeny.
 - **Raven Cap:** 30 Black Crepe and 30 Decomposed Rope, plus 120,000 zeny.
 - **Skull Hood:** 30 Skull and 30 Clattering Skull, plus 130,000 zeny.

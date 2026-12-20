@@ -7744,23 +7744,23 @@ Body:
     DamageMotion: 288
     Ai: 01
     Drops:
+      - Item: Spore_Cap
+        Rate: 2500
       - Item: Mushroom_Spore
-        Rate: 8000
+        Rate: 6000
       - Item: Red_Herb
         Rate: 800
       - Item: Strawberry
         Rate: 500
       - Item: Hat
         Rate: 40
-      - Item: Spore_Doll
-        Rate: 10
       - Item: Capspore_Card
         Rate: 1
         StealProtected: true
       - Item: Sporecap_Hat
         Rate: 5
-      - Item: Puffcap_Dust
-        Rate: 1000
+      - Item: Glowcap
+        Rate: 200
   - Id: 31132
     AegisName: A1_ROT_ROACH
     Name: Rot Roach
@@ -7785,15 +7785,17 @@ Body:
     Race: Insect
     Element: Poison
     ElementLevel: 1
-    WalkSpeed: 150
+    WalkSpeed: 120
     AttackDelay: 1288
     AttackMotion: 288
     ClientAttackMotion: 720
     DamageMotion: 768
-    Ai: 03
+    Ai: 05
     Drops:
+      - Item: Roach_Shell
+        Rate: 2000
       - Item: Worm_Peelings
-        Rate: 4000
+        Rate: 3000
       - Item: Jellopy
         Rate: 2000
       - Item: Iron_Ore
@@ -7842,8 +7844,6 @@ Body:
         Rate: 30
       - Item: Leaflet_Of_Hinal
         Rate: 30
-      - Item: Grasshopper_Doll
-        Rate: 10
       - Item: Mosshopper_Card
         Rate: 1
         StealProtected: true
@@ -7926,8 +7926,10 @@ Body:
     AttackMotion: 576
     ClientAttackMotion: 288
     DamageMotion: 480
-    Ai: 01
+    Ai: 03
     Drops:
+      - Item: Glowdust
+        Rate: 2000
       - Item: Shell
         Rate: 4000
       - Item: Powder_Of_Butterfly
@@ -7941,8 +7943,6 @@ Body:
       - Item: Glowfly_Card
         Rate: 1
         StealProtected: true
-      - Item: Puffcap_Dust
-        Rate: 1500
   - Id: 31136
     AegisName: A1_ROOTWORM
     Name: Rootworm
@@ -8004,8 +8004,8 @@ Body:
     Int: 10
     Dex: 10
     Luk: 3
-    AttackRange: 4
-    SkillRange: 10
+    AttackRange: 3
+    SkillRange: 3
     ChaseRange: 12
     Size: Medium
     Race: Plant
@@ -8103,7 +8103,7 @@ Body:
     Race: Brute
     Element: Dark
     ElementLevel: 1
-    WalkSpeed: 200
+    WalkSpeed: 130
     AttackDelay: 1276
     AttackMotion: 576
     ClientAttackMotion: 288
@@ -8121,20 +8121,20 @@ Body:
       - Item: Hollow_Bat_Card
         Rate: 1
         StealProtected: true
-  # Spore Hollow's rare monsters and boss (npc/custom/act1.txt). The Pearl Snail carries treasure in a shell few
-  # weapons can crack and teleports away below half HP; the Bloodwing, a great bat, calls Hollow Bats; and the
-  # Glowfly Queen, the hollow's boss, brings Glowflies and puts her prey to sleep (mob_skill_db.txt).
+  # Spore Hollow's Pearl Snail, its mini-boss and its boss (npc/custom/act1.txt). The snail's shell turns most weapons
+  # but no magic; the Bloodwing, a great bat, calls Hollow Bats and dives; and the Glowfly Queen brings Glowflies and puts
+  # her prey to sleep (mob_skill_db.txt, npc/custom/spore_hollow.txt).
   - Id: 31140
     AegisName: A1_PEARL_SNAIL
     Name: Pearl Snail
     Level: 16
-    Hp: 890
-    BaseExp: 245
-    JobExp: 174
+    Hp: 460
+    BaseExp: 97
+    JobExp: 72
     Attack: 6
     Attack2: 8
-    Defense: 75
-    MagicDefense: 8
+    Defense: 400
+    MagicDefense: 0
     Str: 18
     Agi: 3
     Vit: 19
@@ -8155,25 +8155,25 @@ Body:
     DamageMotion: 648
     Ai: 01
     Drops:
+      - Item: Pearl_Shell
+        Rate: 1200
       - Item: Snail's_Shell
-        Rate: 6000
+        Rate: 3000
       - Item: Garlet
         Rate: 2000
-      - Item: Bronze_Chest_Key
-        Rate: 1500
       - Item: Old_Blue_Box
-        Rate: 500
+        Rate: 30
       - Item: Elunium_Stone
-        Rate: 500
+        Rate: 50
       - Item: Oridecon_Stone
-        Rate: 300
+        Rate: 30
       - Item: Crystal_Blue
-        Rate: 100
+        Rate: 10
       - Item: Pearl_Snail_Card
         Rate: 1
         StealProtected: true
       - Item: Hollow_Pearl
-        Rate: 100
+        Rate: 5
   - Id: 31141
     AegisName: A1_BLOODWING
     Name: Bloodwing
@@ -8205,6 +8205,8 @@ Body:
     DamageMotion: 384
     Ai: 04
     Drops:
+      - Item: Bloodwing_Fang
+        Rate: 10000
       - Item: Tooth_Of_Bat
         Rate: 6000
       - Item: Wing_Of_Red_Bat
@@ -8256,7 +8258,9 @@ Body:
     Ai: 21
     Class: Boss
     Drops:
-      - Item: Puffcap_Dust
+      - Item: Queens_Lumen
+        Rate: 10000
+      - Item: Glowdust
         Rate: 5000
       - Item: Honey
         Rate: 5000

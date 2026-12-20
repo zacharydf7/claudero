@@ -17,8 +17,7 @@ OnInit:
 	// Greenwood Road (a1_fild01): Nettle Stinger, Briar Silk
 	setarray .Cost31129, 60039, 10;	// Old Tusker
 	setarray .Cost31130, 60040, 20;	// Briar Matron
-	// a1_fild02: Mossy Pebble, Shriekroot Fiber, Puffcap Dust
-	setarray .Cost31140, 60043, 15;	// Pearl Snail
+	// Spore Hollow (a1_fild02): Shriekroot Fiber, Glowdust
 	setarray .Cost31141, 60042, 10;	// Bloodwing
 	setarray .Cost31142, 60041, 20;	// Glowfly Queen
 	// a1_den: Brood Chitin, Lamp Oil, Carrion Wing

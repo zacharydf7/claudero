@@ -260,6 +260,7 @@ toward the reward rates.
 | --- | --- | --- |
 | Possessed | Haunted Woods | Sheds a Wisp at each quarter of its HP lost, up to three. If every Wisp dies before the elite, each looter gets one more gear piece |
 | Overgrown | Greenwood Road | 20% more HP and 20% slower, with 3 extra Clovers and twice an elite's usual chance at a unique. Half as many elites spawn there |
+| Sporebound | Spore Hollow | Drops 3 extra Glowcaps and 5 Spore Caps, and leaves a spore cloud where it dies: 2 seconds in it puts you to Sleep |
 
 Ideas: extra minions, aura modifiers that buff minions, an explosion on death.
 

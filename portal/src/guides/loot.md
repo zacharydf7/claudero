@@ -146,7 +146,8 @@ About 1.5% of normal spawns are elites: giant, with 2 to 4 minions. An elite has
 minions one and a half times, and each modifier past the first adds half again. Elites' uniques and set items use the
 chances above instead. An elite always drops gear a tier higher, with at least one bonus per modifier, and its charms
 are a tier higher too. Possessed elites shed Wisps: kill every Wisp before the elite dies for one more piece of gear.
-Overgrown elites, on Greenwood Road, are slow and have twice the usual elite chance of a unique.
+Overgrown elites, on Greenwood Road, are slow and have twice the usual elite chance of a unique. Sporebound elites, in
+Spore Hollow, drop extra Glowcaps and Spore Caps but leave a cloud that puts you to Sleep.
 
 The boosts below make elites spawn more often on the map you're on. They add up, and they count for everyone hunting
 there:

@@ -29,9 +29,9 @@
    "band": "act1",
    "job": "Taekwon",
    "source": "Tier 1 roll (drop alone: median 297 h, 90th percentile 1036 h), or the Cash Shop",
-   "sure": 6.85,
-   "median": 6.85,
-   "p90": 6.85
+   "sure": 6.95,
+   "median": 6.95,
+   "p90": 6.95
   },
   {
    "item": 61118,
@@ -1228,32 +1228,32 @@
    "name": "Sporecap Hat",
    "kind": "exclusive",
    "source": "Capspore (L12), 0.10% a kill, farming a1_fild02",
-   "median": 3.38,
-   "p90": 11.22
+   "median": 2.77,
+   "p90": 9.22
   },
   {
    "item": 61227,
    "name": "Nutcracker",
    "kind": "exclusive",
-   "source": "Nutthief (L13), 0.10% a kill, farming a1_fild02",
-   "median": 6.76,
-   "p90": 22.44
+   "source": "Nutthief (L13), 0.10% a kill, farming a1_fild06",
+   "median": 2.9,
+   "p90": 9.62
   },
   {
    "item": 61228,
    "name": "Shriekroot Staff",
    "kind": "exclusive",
    "source": "Shriekroot (L15), 0.10% a kill, farming a1_fild02",
-   "median": 8.44,
-   "p90": 28.05
+   "median": 5.55,
+   "p90": 18.43
   },
   {
    "item": 61229,
    "name": "Hollow Pearl",
    "kind": "exclusive",
-   "source": "Pearl Snail (L16), 2.00% a kill, 1 on a respawn timer",
-   "median": 9.33,
-   "p90": 30.4
+   "source": "Pearl Snail (L16), 0.10% a kill, farming a1_fild02",
+   "median": 11.1,
+   "p90": 36.87
   },
   {
    "item": 61230,
@@ -3605,16 +3605,16 @@
  "marks": [
   {
    "band": "act1",
-   "perHour": 18.26,
+   "perHour": 17.99,
    "chase": {
     "price": 225,
-    "hours": 16.97
+    "hours": 17.32
    },
    "sources": {
     "shards": 5.9,
-    "bestiary": 5.88,
-    "album": 3.41,
-    "collection": 1.73,
+    "bestiary": 5.73,
+    "album": 3.29,
+    "collection": 1.74,
     "bounties": 1.33
    }
   },

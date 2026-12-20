@@ -224,6 +224,57 @@ Body:
     Title: "Wanted: The Roadside Gang"
   - Id: 91034
     Title: "The Tusker's Grudge"
+  # Spore Hollow's (npc/custom/spore_hollow.txt): the Mycologist's Survey, 91035 to 91041, and its side quests
+  - Id: 91035
+    Title: "The Survey: Sleepy Spores"
+  - Id: 91036
+    Title: "The Survey: A Bad Bite"
+    Targets:
+      - Mob: A1_ROT_ROACH
+        Count: 15
+  - Id: 91037
+    Title: "The Survey: Let Them Scream"
+    Targets:
+      - Mob: A1_SHRIEKROOT
+        Count: 10
+  - Id: 91038
+    Title: "The Survey: Hard Shells"
+    Targets:
+      - Mob: A1_PEARL_SNAIL
+        Count: 5
+  - Id: 91039
+    Title: "The Survey: Out of the Dark"
+  - Id: 91040
+    Title: "The Survey: The Bloodwing"
+    Targets:
+      - Mob: A1_BLOODWING
+        Count: 1
+  - Id: 91041
+    Title: "The Survey: The Last Page"
+    Targets:
+      - Mob: A1_GLOWFLY_QUEEN
+        Count: 1
+  - Id: 91042
+    Title: Lights in the Dark
+  - Id: 91043
+    Title: Pearls of the Spring
+    Targets:
+      - Mob: A1_PEARL_SNAIL
+        Count: 10
+  - Id: 91044
+    Title: "Quiet, Please"
+    Targets:
+      - Mob: A1_SHRIEKROOT
+        Count: 20
+  - Id: 91045
+    Title: Sweet Dreams
+  - Id: 91046
+    Title: Bat Census
+    Targets:
+      - Mob: A1_BLOODWING
+        Count: 1
+  - Id: 91047
+    Title: Bloom Chaser
   # Act 2's side quests (npc/custom/act2_side.txt).
   - Id: 92001
     Title: The Silted Well

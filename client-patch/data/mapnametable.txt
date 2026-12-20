@@ -1739,4 +1739,5 @@ a2_sealed.rsw#The Sealed Tomb#
 a3_tide01.rsw#Rotmire Mangrove#
 a3_tide02.rsw#Stormtide Coast#
 a1_fild05.rsw#Fallowfield Farms#
+a1_fild06.rsw#Mossgate Gardens#
 // --- End of custom maps ---

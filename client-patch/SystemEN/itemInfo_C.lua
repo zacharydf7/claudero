@@ -11092,13 +11092,222 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[60347] = {
+		unidentifiedDisplayName = "Spore Cap",
+		unidentifiedResourceName = "µµµÏÀüÁ÷¹ö¼¸",
+		unidentifiedDescriptionName = { "A soft round cap from a Capspore. Shake it and you'll yawn.", "Used for the Mycologist's gear.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Spore Cap",
+		identifiedResourceName = "µµµÏÀüÁ÷¹ö¼¸",
+		identifiedDescriptionName = { "A soft round cap from a Capspore. Shake it and you'll yawn.", "Used for the Mycologist's gear.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60348] = {
+		unidentifiedDisplayName = "Roach Shell",
+		unidentifiedResourceName = "¸Å¿ì´Ü´ÜÇÑ²®Áú",
+		unidentifiedDescriptionName = { "A glossy plate off a Rot Roach's back. Poison beads on it and rolls away.", "Used for the Mycologist's gear.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Roach Shell",
+		identifiedResourceName = "¸Å¿ì´Ü´ÜÇÑ²®Áú",
+		identifiedDescriptionName = { "A glossy plate off a Rot Roach's back. Poison beads on it and rolls away.", "Used for the Mycologist's gear.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60349] = {
+		unidentifiedDisplayName = "Pearl Shell",
+		unidentifiedResourceName = "Á¶°³²®Áú",
+		unidentifiedDescriptionName = { "The pale inner shell of a Pearl Snail, smooth as water.", "Used for the Mycologist's gear.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Pearl Shell",
+		identifiedResourceName = "Á¶°³²®Áú",
+		identifiedDescriptionName = { "The pale inner shell of a Pearl Snail, smooth as water.", "Used for the Mycologist's gear.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60350] = {
+		unidentifiedDisplayName = "Bloodwing Fang",
+		unidentifiedResourceName = "³¯Ä«·Î¿î¼Û°÷´Ï",
+		unidentifiedDescriptionName = { "A fang as long as your finger, from the Bloodwing.", "Used for the Mycologist's gear.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Bloodwing Fang",
+		identifiedResourceName = "³¯Ä«·Î¿î¼Û°÷´Ï",
+		identifiedDescriptionName = { "A fang as long as your finger, from the Bloodwing.", "Used for the Mycologist's gear.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60351] = {
+		unidentifiedDisplayName = "Queen's Lumen",
+		unidentifiedResourceName = "ºûÀÇ¾Ë°»ÀÌ",
+		unidentifiedDescriptionName = { "A light the Glowfly Queen carried, still warm. It never goes out.", "Used for the Mycologist's gear.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Queen's Lumen",
+		identifiedResourceName = "ºûÀÇ¾Ë°»ÀÌ",
+		identifiedDescriptionName = { "A light the Glowfly Queen carried, still warm. It never goes out.", "Used for the Mycologist's gear.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60352] = {
+		unidentifiedDisplayName = "Glowcap",
+		unidentifiedResourceName = "µµµÏÀüÁ÷¹ö¼¸",
+		unidentifiedDescriptionName = { "A mushroom that glows in your hand. They come up all over Spore Hollow during a Glow Bloom.", "Used for the Mycologist's gear.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Glowcap",
+		identifiedResourceName = "µµµÏÀüÁ÷¹ö¼¸",
+		identifiedDescriptionName = { "A mushroom that glows in your hand. They come up all over Spore Hollow during a Glow Bloom.", "Used for the Mycologist's gear.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60353] = {
+		unidentifiedDisplayName = "Bloom Token",
+		unidentifiedResourceName = "È²È¥ÀÇ³ëÀ»",
+		unidentifiedDescriptionName = { "Earned by hunting or harvesting through a Glow Bloom in Spore Hollow.", "The Mycologist trades ^0000885^000000 of them for a Silver Chest Key, or ^00008820^000000 for a Costume Glowcap Hat.", "Weight:^009900 0.1^000000" },
+		identifiedDisplayName = "Bloom Token",
+		identifiedResourceName = "È²È¥ÀÇ³ëÀ»",
+		identifiedDescriptionName = { "Earned by hunting or harvesting through a Glow Bloom in Spore Hollow.", "The Mycologist trades ^0000885^000000 of them for a Silver Chest Key, or ^00008820^000000 for a Costume Glowcap Hat.", "Weight:^009900 0.1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60354] = {
+		unidentifiedDisplayName = "Costume Glowcap Hat",
+		unidentifiedResourceName = "¹ö¼¸¸Ó¸®¶ì",
+		unidentifiedDescriptionName = { "A ring of little Glowcaps. They still close up at noon.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
+		identifiedDisplayName = "Costume Glowcap Hat",
+		identifiedResourceName = "¹ö¼¸¸Ó¸®¶ì",
+		identifiedDescriptionName = { "A ring of little Glowcaps. They still close up at noon.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
+		slotCount = 0,
+		ClassNum = 166,
+		costume = true
+	},
+	[60355] = {
+		unidentifiedDisplayName = "Costume Dreamcap",
+		unidentifiedResourceName = "½½¸®ÆÛ¸ðÀÚ",
+		unidentifiedDescriptionName = { "The Sleepy Hermit's nightcap. It smells faintly of mushrooms and good sleep.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
+		identifiedDisplayName = "Costume Dreamcap",
+		identifiedResourceName = "½½¸®ÆÛ¸ðÀÚ",
+		identifiedDescriptionName = { "The Sleepy Hermit's nightcap. It smells faintly of mushrooms and good sleep.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
+		slotCount = 0,
+		ClassNum = 590,
+		costume = true
+	},
+	[60356] = {
+		unidentifiedDisplayName = "Banding Kit",
+		unidentifiedResourceName = "¸®º»",
+		unidentifiedDescriptionName = { "The Bat-Watcher's pliers, gloves and a tin of little rings.", "Use it within 3 cells of a Hollow Bat that has less than 30% of its HP left.", "Quest item: Bat Census.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Banding Kit",
+		identifiedResourceName = "¸®º»",
+		identifiedDescriptionName = { "The Bat-Watcher's pliers, gloves and a tin of little rings.", "Use it within 3 cells of a Hollow Bat that has less than 30% of its HP left.", "Quest item: Bat Census.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60357] = {
+		unidentifiedDisplayName = "Surveyor's Pin",
+		unidentifiedResourceName = "ºê·ÎÄ¡",
+		unidentifiedDescriptionName = { "The Mycologist pins one on everyone who comes back from the rotting logs.", "^008800VIT +1^000000", "^008800Resistance to Poison +10%^000000", "Class:^6666CC Accessory^000000", "Weight:^009900 10^000000", "Jobs:^6666CC All Jobs^000000" },
+		identifiedDisplayName = "Surveyor's Pin",
+		identifiedResourceName = "ºê·ÎÄ¡",
+		identifiedDescriptionName = { "The Mycologist pins one on everyone who comes back from the rotting logs.", "^008800VIT +1^000000", "^008800Resistance to Poison +10%^000000", "Class:^6666CC Accessory^000000", "Weight:^009900 10^000000", "Jobs:^6666CC All Jobs^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60358] = {
+		unidentifiedDisplayName = "Surveyor's Gloves",
+		unidentifiedResourceName = "±Û·¯ºê",
+		unidentifiedDescriptionName = { "Long enough to take notes from a safe distance.", "^008800DEX +1^000000", "^008800Long-range damage +2%^000000", "Class:^6666CC Accessory^000000", "Weight:^009900 10^000000", "Jobs:^6666CC All Jobs^000000" },
+		identifiedDisplayName = "Surveyor's Gloves",
+		identifiedResourceName = "±Û·¯ºê",
+		identifiedDescriptionName = { "Long enough to take notes from a safe distance.", "^008800DEX +1^000000", "^008800Long-range damage +2%^000000", "Class:^6666CC Accessory^000000", "Weight:^009900 10^000000", "Jobs:^6666CC All Jobs^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60359] = {
+		unidentifiedDisplayName = "Sporeguard Mask",
+		unidentifiedResourceName = "¸¶½ºÅ©",
+		unidentifiedDescriptionName = { "Two layers of spore cap. You can hear yourself breathe.", "^008800Resistance to Sleep +20%^000000", "Class:^6666CC Headgear^000000", "Position:^6666CC Lower^000000", "Weight:^009900 10^000000", "Jobs:^6666CC All Jobs^000000" },
+		identifiedDisplayName = "Sporeguard Mask",
+		identifiedResourceName = "¸¶½ºÅ©",
+		identifiedDescriptionName = { "Two layers of spore cap. You can hear yourself breathe.", "^008800Resistance to Sleep +20%^000000", "Class:^6666CC Headgear^000000", "Position:^6666CC Lower^000000", "Weight:^009900 10^000000", "Jobs:^6666CC All Jobs^000000" },
+		slotCount = 0,
+		ClassNum = 8,
+		costume = false
+	},
+	[60360] = {
+		unidentifiedDisplayName = "Roachshell Buckler",
+		unidentifiedResourceName = "¹öÅ¬·¯",
+		unidentifiedDescriptionName = { "Nothing sticks to it, poison least of all.", "^008800Resistance to Poison +15%^000000", "Class:^6666CC Shield^000000", "Defense:^0000FF 45^000000", "Weight:^009900 60^000000", "Jobs:^6666CC All Jobs^000000" },
+		identifiedDisplayName = "Roachshell Buckler",
+		identifiedResourceName = "¹öÅ¬·¯",
+		identifiedDescriptionName = { "Nothing sticks to it, poison least of all.", "^008800Resistance to Poison +15%^000000", "Class:^6666CC Shield^000000", "Defense:^0000FF 45^000000", "Weight:^009900 60^000000", "Jobs:^6666CC All Jobs^000000" },
+		slotCount = 0,
+		ClassNum = 2,
+		costume = false
+	},
+	[60361] = {
+		unidentifiedDisplayName = "Glowdust Lantern",
+		unidentifiedResourceName = "·£ÅÏ",
+		unidentifiedDescriptionName = { "Things that live in the dark don't care for it.", "^008800Damage against Dark monsters +5%^000000", "Class:^6666CC Accessory^000000", "Weight:^009900 20^000000", "Jobs:^6666CC All Jobs^000000" },
+		identifiedDisplayName = "Glowdust Lantern",
+		identifiedResourceName = "·£ÅÏ",
+		identifiedDescriptionName = { "Things that live in the dark don't care for it.", "^008800Damage against Dark monsters +5%^000000", "Class:^6666CC Accessory^000000", "Weight:^009900 20^000000", "Jobs:^6666CC All Jobs^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60362] = {
+		unidentifiedDisplayName = "Root Earplugs",
+		unidentifiedResourceName = "±Í¸¶°³",
+		unidentifiedDescriptionName = { "Carved from shriekroot. They've heard it all before.", "^008800Resistance to Stun +20%^000000", "Class:^6666CC Headgear^000000", "Position:^6666CC Middle^000000", "Weight:^009900 5^000000", "Jobs:^6666CC All Jobs^000000" },
+		identifiedDisplayName = "Root Earplugs",
+		identifiedResourceName = "±Í¸¶°³",
+		identifiedDescriptionName = { "Carved from shriekroot. They've heard it all before.", "^008800Resistance to Stun +20%^000000", "Class:^6666CC Headgear^000000", "Position:^6666CC Middle^000000", "Weight:^009900 5^000000", "Jobs:^6666CC All Jobs^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60363] = {
+		unidentifiedDisplayName = "Pearlshell Ring",
+		unidentifiedResourceName = "¸µ",
+		unidentifiedDescriptionName = { "Held to your ear, it sounds like a spring.", "^008800INT +1, MATK +2%^000000", "Class:^6666CC Accessory^000000", "Weight:^009900 10^000000", "Jobs:^6666CC All Jobs^000000" },
+		identifiedDisplayName = "Pearlshell Ring",
+		identifiedResourceName = "¸µ",
+		identifiedDescriptionName = { "Held to your ear, it sounds like a spring.", "^008800INT +1, MATK +2%^000000", "Class:^6666CC Accessory^000000", "Weight:^009900 10^000000", "Jobs:^6666CC All Jobs^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60364] = {
+		unidentifiedDisplayName = "Batwing Cape",
+		unidentifiedResourceName = "¿¾¿µÁÖÀÇ¸ÁÅä",
+		unidentifiedDescriptionName = { "It folds itself when you hang it up.", "^008800AGI +1^000000", "^008800Damage taken from Dark attacks -5%^000000", "Class:^6666CC Garment^000000", "Defense:^0000FF 10^000000", "Weight:^009900 30^000000", "Jobs:^6666CC All Jobs^000000" },
+		identifiedDisplayName = "Batwing Cape",
+		identifiedResourceName = "¿¾¿µÁÖÀÇ¸ÁÅä",
+		identifiedDescriptionName = { "It folds itself when you hang it up.", "^008800AGI +1^000000", "^008800Damage taken from Dark attacks -5%^000000", "Class:^6666CC Garment^000000", "Defense:^0000FF 10^000000", "Weight:^009900 30^000000", "Jobs:^6666CC All Jobs^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60365] = {
+		unidentifiedDisplayName = "Lumen Circlet",
+		unidentifiedResourceName = "¼­Å¬¸´",
+		unidentifiedDescriptionName = { "The Queen's light, set in a ring of Glowcaps.", "^008800Max SP +3%^000000", "^008800Damage taken from Wind attacks -5%^000000", "Class:^6666CC Headgear^000000", "Position:^6666CC Upper^000000", "Defense:^0000FF 7^000000", "Weight:^009900 20^000000", "Jobs:^6666CC All Jobs^000000" },
+		identifiedDisplayName = "Lumen Circlet",
+		identifiedResourceName = "¼­Å¬¸´",
+		identifiedDescriptionName = { "The Queen's light, set in a ring of Glowcaps.", "^008800Max SP +3%^000000", "^008800Damage taken from Wind attacks -5%^000000", "Class:^6666CC Headgear^000000", "Position:^6666CC Upper^000000", "Defense:^0000FF 7^000000", "Weight:^009900 20^000000", "Jobs:^6666CC All Jobs^000000" },
+		slotCount = 0,
+		ClassNum = 18,
+		costume = false
+	},
 	[60041] = {
-		unidentifiedDisplayName = "Puffcap Dust",
+		unidentifiedDisplayName = "Glowdust",
 		unidentifiedResourceName = "º°ÀÇ°¡·ç",
-		unidentifiedDescriptionName = { "A pinch of glowing dust from the caps of Spore Hollow.", "Arrow Crafting: 5 Flash Arrows.", "Weight:^009900 1^000000" },
-		identifiedDisplayName = "Puffcap Dust",
+		unidentifiedDescriptionName = { "A pinch of glowing dust from a Glowfly's wings.", "Used for the Mycologist's gear.", "Arrow Crafting: 5 Flash Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Glowdust",
 		identifiedResourceName = "º°ÀÇ°¡·ç",
-		identifiedDescriptionName = { "A pinch of glowing dust from the caps of Spore Hollow.", "Arrow Crafting: 5 Flash Arrows.", "Weight:^009900 1^000000" },
+		identifiedDescriptionName = { "A pinch of glowing dust from a Glowfly's wings.", "Used for the Mycologist's gear.", "Arrow Crafting: 5 Flash Arrows.", "Weight:^009900 1^000000" },
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
@@ -11106,10 +11315,10 @@ tbl_custom = {
 	[60042] = {
 		unidentifiedDisplayName = "Shriekroot Fiber",
 		unidentifiedResourceName = "°¥»ö»Ñ¸®",
-		unidentifiedDescriptionName = { "A tough root fiber that still twitches now and then.", "Arrow Crafting: 5 Silence Arrows.", "Weight:^009900 1^000000" },
+		unidentifiedDescriptionName = { "A tough root fiber that still twitches now and then.", "Used for the Mycologist's gear.", "Arrow Crafting: 5 Silence Arrows.", "Weight:^009900 1^000000" },
 		identifiedDisplayName = "Shriekroot Fiber",
 		identifiedResourceName = "°¥»ö»Ñ¸®",
-		identifiedDescriptionName = { "A tough root fiber that still twitches now and then.", "Arrow Crafting: 5 Silence Arrows.", "Weight:^009900 1^000000" },
+		identifiedDescriptionName = { "A tough root fiber that still twitches now and then.", "Used for the Mycologist's gear.", "Arrow Crafting: 5 Silence Arrows.", "Weight:^009900 1^000000" },
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
@@ -58434,11 +58643,33 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[60323] = {
+		unidentifiedDisplayName = "Mossgate Gardens Album",
+		unidentifiedResourceName = "³°ÀºÄ«µåÃ¸",
+		unidentifiedDescriptionName = { "A card album from Mossgate Gardens with one card still tucked inside.", "Opens into a random regular card from the Mossgate Gardens set. If your album already holds the card, a second one is rolled and you keep the one you pick.", "Weight:^009900 2^000000" },
+		identifiedDisplayName = "Mossgate Gardens Album",
+		identifiedResourceName = "³°ÀºÄ«µåÃ¸",
+		identifiedDescriptionName = { "A card album from Mossgate Gardens with one card still tucked inside.", "Opens into a random regular card from the Mossgate Gardens set. If your album already holds the card, a second one is rolled and you keep the one you pick.", "Weight:^009900 2^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	-- End of card albums.
 }
 
 -- Table for Official Overrides
 tbl_override = {
+	[7006] = {
+		unidentifiedDisplayName = "Bat Wing",
+		unidentifiedResourceName = "ºÓÀº¹ÚÁãÀÇ³¯°³",
+		unidentifiedDescriptionName = { "A dry, leathery wing from a bat.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Bat Wing",
+		identifiedResourceName = "ºÓÀº¹ÚÁãÀÇ³¯°³",
+		identifiedDescriptionName = { "A dry, leathery wing from a bat.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[942] = {
 		unidentifiedDisplayName = "Monkey Tail",
 		unidentifiedResourceName = "¿ø¼þÀÌ²¿¸®",

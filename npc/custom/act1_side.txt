@@ -4,16 +4,17 @@
 //= kill counts for Thief in the Den, Lights Out, Cutpurses on the Road, Laid to Rest, Poachers in the Hills, The
 //= Falling Star and Roots of Fire are in db/import/quest_db.yml.
 //= The expedition's set item is once per account (F_QuestReward in acts.txt). The Herbalist, the Caravan Hand and the
-//= Fletcher wait by the waypoints in Spore Hollow, Greenwood Road and Wolfrun Hills, the Forager and the Woodcutter
-//= stand by the Herbalist, the Peddler and the Weaver by the Caravan Hand, the Old Prospector and the Shieldwright by
-//= the Salvager's Apprentice, and the Game Warden and the Stonecutter by the Fletcher; the others are in Hunter's Rest
-//= or where their quest happens. Scout Ylva, on the camp's road south, speaks only to characters who have beaten Act 5,
-//= and so do Brandr and Scout Eir by the waypoints of Emberfall Road and Emberfall Hollow.
+//= Fletcher wait by the waypoints in Spore Hollow, Greenwood Road and Wolfrun Hills, the Woodcutter stands by the
+//= Herbalist, the Forager by the waypoint in Mossgate Gardens, the Peddler and the Weaver by the Caravan Hand,
+//= the Old Prospector and the Shieldwright by the Salvager's Apprentice, and the Game Warden and the Stonecutter by the
+//= Fletcher; the others are in Hunter's Rest or where their quest happens. Scout Ylva, on the camp's road south, speaks
+//= only to characters who have beaten Act 5, and so do Brandr and Scout Eir by the waypoints of Emberfall Road and
+//= Emberfall Hollow.
 //=
 //= Greenwood Road's own side quests are in greenwood.txt.
 //=
 //= Spoiled Rations (Camp Cook, Greenwood Road), The Herbalist's Satchel (Herbalist, Spore Hollow), The Stolen Stash
-//= (Forager, Spore Hollow), Lights Out (Woodcutter, Spore Hollow), The Lost Caravan (Caravan Hand, four field maps),
+//= (Forager, Mossgate Gardens), Lights Out (Woodcutter, Spore Hollow), The Lost Caravan (Caravan Hand, four field maps),
 //= Cutpurses on the Road (Peddler, Fallowfield Farms), Silk for the Weaver (Weaver, Greenwood Road), Thief in the Den
 //= (Salvager's Apprentice, Rotwood Den), Laid to Rest (Old Prospector, Rotwood Den), Chitin for the Shieldwright
 //= (Shieldwright, Rotwood Den), Wanted: Elites (Bounty Board, daily), Hold the Ward Fire (Haunted Woods), The
@@ -167,11 +168,11 @@ OnInit:
 
 //===== The Stolen Stash =====================================
 
-a1_fild02,362,208,4	script	Forager	4_F_HUGRANMA,{
+a1_fild06,49,239,4	script	Forager	4_F_HUGRANMA,{
 	mes "[Forager]";
 	switch (checkquest(91009)) {
 	case -1:
-		mes "Twenty winters I've stocked a stash in this hollow, and twenty winters nobody touched it. Then the " +
+		mes "Twenty winters I've stocked a stash in these gardens, and twenty winters nobody touched it. Then the " +
 			"Nutthieves found it.";
 		mes "They carried off my pouches, the lot of them. Get me back 5 " + getitemname(60044) + "es, dearie. " +
 			"The little thieves still have them.";

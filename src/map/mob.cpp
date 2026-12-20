@@ -1250,6 +1250,9 @@ static void mob_roll_elite(mob_data& md)
 	} else if (map_getmapflag(md.m, MF_OVERGROWN)) {
 		md.elite_mods |= ELITEMOD_OVERGROWN;
 		names[count++] = "Overgrown";
+	} else if (map_getmapflag(md.m, MF_SPOREBOUND)) {
+		md.elite_mods |= ELITEMOD_SPOREBOUND;
+		names[count++] = "Sporebound";
 	}
 
 	// One modifier, then each extra one at elite_extra_modifier_chance in 10000
@@ -1293,13 +1296,13 @@ static void mob_roll_elite(mob_data& md)
 	safesnprintf(md.name, NAME_LENGTH, "Elite %s", md.spawn->name);
 }
 
-/// The number of random modifiers an elite or minion has (0 for anything else): a map's own, Possessed
-/// or Overgrown, doesn't count.
+/// The number of random modifiers an elite or minion has (0 for anything else): a map's own, Possessed,
+/// Overgrown or Sporebound, doesn't count.
 int32 mob_elite_modifier_count(const mob_data& md)
 {
 	int32 count = 0;
 
-	for (uint16 mods = md.elite_mods & ~(ELITEMOD_POSSESSED | ELITEMOD_OVERGROWN); mods != 0; mods &= mods - 1)
+	for (uint16 mods = md.elite_mods & ~(ELITEMOD_POSSESSED | ELITEMOD_OVERGROWN | ELITEMOD_SPOREBOUND); mods != 0; mods &= mods - 1)
 		count++;
 
 	return count;
