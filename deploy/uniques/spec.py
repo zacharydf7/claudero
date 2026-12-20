@@ -4170,9 +4170,9 @@ else
     Unique(61537, 'Powderkeg Satchel', 2611, 105, ['GN_CARTCANNON'], 'Do not shake. Do not drop. Do not ask.',
            fixed('accessory', 'STR', 'INT') + [
         ('Cart Cannon damage +20%', 'bonus2 bSkillAtk,"GN_CARTCANNON",20;'),
-        ('Every 3rd Cart Cannon also fires at up to 3 more monsters within 5 cells of its target',
+        ('Every 3rd Cart Cannon also fires at 1 more monster within 5 cells of its target',
          on_skills(['GN_CARTCANNON'])),
-    ], step='every 2nd', event=every(61537, 3, 2, area('GN_CARTCANNON', lv('GN_CARTCANNON'), 5, 3)), look=2627),
+    ], step='every 2nd', event=every(61537, 3, 2, area('GN_CARTCANNON', lv('GN_CARTCANNON'), 5, 1)), look=2627),
     Unique(61538, "Briarmother's Wreath", 2235, 105, ['GN_CRAZYWEED'],
            'She wore it to every funeral, and started most of them.', fixed('head', 'INT', 'DEX') + [
         ('Crazy Weed cast time -30%', 'bonus2 bVariableCastrate,"GN_CRAZYWEED",-30;'),

@@ -2705,7 +2705,7 @@ function	script	F_UniqueEvent	{
 		if (++@n61537 >= 3 - .@up) {
 			@n61537 = 0;
 			callfunc "F_UniqueAreaCast", "GN_CARTCANNON", max(1, getskilllv("GN_CARTCANNON")),
-				@skillx, @skilly, 5, 3, @skilltarget;
+				@skillx, @skilly, 5, 1, @skilltarget;
 		}
 		break;
 	case 61538:	// Briarmother's Wreath
