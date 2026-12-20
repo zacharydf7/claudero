@@ -28,11 +28,7 @@ OnInit:
 	setarray .Cost31160, 60050, 10;	// Poacher Chief
 	setarray .Cost31161, 60049, 15;	// Old Greyback
 	setarray .Cost31002, 60048, 15;	// Pack Leader
-	// The Haunted Woods (a1_fild04): Cracked Lantern Glass, Wisp Essence, Grave Moss, Wraith Thread
-	setarray .Cost31109, 60029, 20;	// Lantern Ghost
-	setarray .Cost31110, 60027, 10;	// Night Mare
-	setarray .Cost31111, 60028, 10;	// Forest Wraith
-	setarray .Cost31112, 60030, 15;	// Wailing Banshee
+	// The Haunted Woods (a1_fild04): Wraith Thread
 	setarray .Cost31113, 60030, 25;	// Headless Horseman
 	// a1_dun01 has no material of its own: Squid Ink
 	setarray .Cost31012, 1024, 5;	// Giant Dragonfly

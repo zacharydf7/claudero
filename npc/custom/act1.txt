@@ -267,7 +267,7 @@ a1_fild03,0,0	boss_monster	Pack Leader	31002,1,900000,300000
 // Haunted Woods (18-28): official monsters retuned to the woods, with new names, elements and behaviors
 // (db/import/mob_db.yml). Ghost Wolves hunt in packs of three and Grave Spores grow in clusters, each kept to a
 // small area and slow to come back (1 to 1.5 minutes), so no spot refills as fast as it's cleared. The four before
-// the bosses are rare, on long respawns, and the Forest Wraiths keep to the deep woods.
+// the bosses (#201) keep to the deep woods, the middle and east of the map, farthest from every way in.
 // The bosses (haunted_woods.txt) come last: the Headless Horseman every 30 to 45 minutes, and the Hollow King, in the
 // clearing at the woods' heart, every 2 to 2.25 hours.
 a1_fild04,0,0	monster	Withered Willow	31099,20
@@ -285,10 +285,10 @@ a1_fild04,0,0	monster	Hollow Elder	31105,8
 a1_fild04,0,0	monster	Weeping Maiden	31106,6
 a1_fild04,0,0	monster	Jack-o'-Lurker	31107,5
 a1_fild04,0,0	monster	Hanging Tree	31108,4
-a1_fild04,0,0	boss_monster	Lantern Ghost	31109,1,3600000
-a1_fild04,0,0	boss_monster	Night Mare	31110,2,600000
-a1_fild04,285,140,20,20	boss_monster	Forest Wraith	31111,2,600000
-a1_fild04,0,0	boss_monster	Wailing Banshee	31112,1,900000
+a1_fild04,262,272,18,25	monster	Lantern Ghost	31109,10
+a1_fild04,220,225,28,25	monster	Night Mare	31110,10
+a1_fild04,285,140,20,20	monster	Forest Wraith	31111,10
+a1_fild04,158,240,20,18	monster	Wailing Banshee	31112,10
 a1_fild04,0,0	boss_monster	Headless Horseman	31113,1,1800000,900000
 a1_fild04,204,152,10,10	boss_monster	Hollow King	31114,1,7200000,900000
 

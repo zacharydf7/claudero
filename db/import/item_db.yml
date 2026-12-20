@@ -2948,6 +2948,148 @@ Body:
     Script: |
       bonus bMaxSPrate,3;
       bonus2 bSubEle,Ele_Wind,5;
+  # The Haunted Woods' side quests' items and rewards (npc/custom/haunted_woods.txt, #201)
+  - Id: 60366
+    AegisName: Childs_Rag_Doll
+    Name: "Child's Rag Doll"
+    Type: Etc
+    Weight: 10
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+  - Id: 60367
+    AegisName: Little_Red_Shoe
+    Name: Little Red Shoe
+    Type: Etc
+    Weight: 10
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+  - Id: 60368
+    AegisName: Faded_Hair_Ribbon
+    Name: Faded Hair Ribbon
+    Type: Etc
+    Weight: 10
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+  - Id: 60369
+    AegisName: Woodcutters_Axe
+    Name: "Woodcutter's Axe"
+    Type: Etc
+    Weight: 10
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+  - Id: 60370
+    AegisName: Haunted_Gourd
+    Name: Haunted Gourd
+    Type: Etc
+    Weight: 10
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+  - Id: 60371
+    AegisName: Mothers_Veil
+    Name: "Mother's Veil"
+    Type: Armor
+    Buy: 5000
+    Sell: 50
+    Weight: 100
+    Defense: 3
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 44
+    Script: |
+      bonus bMdef,2;
+      bonus2 bSubEle,Ele_Dark,5;
+  - Id: 60372
+    AegisName: Woodsmans_Hatchet
+    Name: "Woodsman's Hatchet"
+    Type: Weapon
+    SubType: 1hAxe
+    Buy: 6000
+    Sell: 50
+    Weight: 900
+    Attack: 90
+    Range: 1
+    Slots: 1
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Novice: true
+      SuperNovice: true
+      Swordman: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 2
+    EquipLevelMin: 20
+    Refineable: true
+    Script: |
+      bonus2 bAddRace,RC_Plant,10;
+  - Id: 60373
+    AegisName: Riders_Spur
+    Name: "Rider's Spur"
+    Type: Armor
+    Buy: 5000
+    Sell: 50
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    Script: |
+      bonus bAgi,1;
+      if (strcharinfo(3) == "a1_fild04")
+        bonus bSpeedAddRate,3;
+  - Id: 60374
+    AegisName: C_Ghost_Hunters_Coat
+    Name: "Costume Ghost-Hunter's Coat"
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Garment: true
+    ArmorLevel: 1
+    View: 99
+  - Id: 60375
+    AegisName: C_Carved_Pumpkin
+    Name: Costume Carved Pumpkin
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+    ArmorLevel: 1
+    View: 206
   # Spore Hollow's materials, for Arrow Crafting (db/import/create_arrow_db.yml).
   - Id: 60041
     AegisName: Glowdust

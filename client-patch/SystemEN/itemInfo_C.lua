@@ -11301,6 +11301,116 @@ tbl_custom = {
 		ClassNum = 18,
 		costume = false
 	},
+	[60366] = {
+		unidentifiedDisplayName = "Child's Rag Doll",
+		unidentifiedResourceName = "포링인형",
+		unidentifiedDescriptionName = { "A rag doll with one button eye, worn soft from being held.", "Quest item: The Weeping Mother.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Child's Rag Doll",
+		identifiedResourceName = "포링인형",
+		identifiedDescriptionName = { "A rag doll with one button eye, worn soft from being held.", "Quest item: The Weeping Mother.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60367] = {
+		unidentifiedDisplayName = "Little Red Shoe",
+		unidentifiedResourceName = "초보자용슈즈",
+		unidentifiedDescriptionName = { "A small red shoe, its laces still tied in a double knot.", "Quest item: The Weeping Mother.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Little Red Shoe",
+		identifiedResourceName = "초보자용슈즈",
+		identifiedDescriptionName = { "A small red shoe, its laces still tied in a double knot.", "Quest item: The Weeping Mother.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60368] = {
+		unidentifiedDisplayName = "Faded Hair Ribbon",
+		unidentifiedResourceName = "리본",
+		unidentifiedDescriptionName = { "A ribbon that was blue once. It still smells of wildflowers.", "Quest item: The Weeping Mother.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Faded Hair Ribbon",
+		identifiedResourceName = "리본",
+		identifiedDescriptionName = { "A ribbon that was blue once. It still smells of wildflowers.", "Quest item: The Weeping Mother.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60369] = {
+		unidentifiedDisplayName = "Woodcutter's Axe",
+		unidentifiedResourceName = "액스",
+		unidentifiedDescriptionName = { "An old axe with initials burned into the handle. The edge is still sharp.", "Quest item: The Woodsman's Axe.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Woodcutter's Axe",
+		identifiedResourceName = "액스",
+		identifiedDescriptionName = { "An old axe with initials burned into the handle. The edge is still sharp.", "Quest item: The Woodsman's Axe.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60370] = {
+		unidentifiedDisplayName = "Haunted Gourd",
+		unidentifiedResourceName = "호박",
+		unidentifiedDescriptionName = { "A pumpkin from a haunted patch. Every so often, it giggles.", "Quest item: Gourd Gathering.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Haunted Gourd",
+		identifiedResourceName = "호박",
+		identifiedDescriptionName = { "A pumpkin from a haunted patch. Every so often, it giggles.", "Quest item: Gourd Gathering.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60371] = {
+		unidentifiedDisplayName = "Mother's Veil",
+		unidentifiedResourceName = "면사포",
+		unidentifiedDescriptionName = { "A black veil the Weeping Mother wore to her child's grave.", "^008800MDEF +2^000000", "^008800Damage taken from Dark attacks -5%^000000", "Class:^6666CC Headgear^000000", "Position:^6666CC Upper^000000", "Defense:^0000FF 3^000000", "Weight:^009900 10^000000", "Jobs:^6666CC All Jobs^000000" },
+		identifiedDisplayName = "Mother's Veil",
+		identifiedResourceName = "면사포",
+		identifiedDescriptionName = { "A black veil the Weeping Mother wore to her child's grave.", "^008800MDEF +2^000000", "^008800Damage taken from Dark attacks -5%^000000", "Class:^6666CC Headgear^000000", "Position:^6666CC Upper^000000", "Defense:^0000FF 3^000000", "Weight:^009900 10^000000", "Jobs:^6666CC All Jobs^000000" },
+		slotCount = 0,
+		ClassNum = 44,
+		costume = false
+	},
+	[60372] = {
+		unidentifiedDisplayName = "Woodsman's Hatchet",
+		unidentifiedResourceName = "액스",
+		unidentifiedDescriptionName = { "The woodcutter's own hatchet, with his initials burned into the handle.", "^008800Damage against Plant monsters +10%^000000", "Class:^6666CC One-Handed Axe^000000", "Attack:^CC0000 90^000000", "Weapon Level:^CC0000 2^000000", "Weight:^009900 90^000000", "Required Level:^CC0000 20^000000", "Jobs:^6666CC Novice, Swordman and Merchant classes, and Assassin^000000" },
+		identifiedDisplayName = "Woodsman's Hatchet",
+		identifiedResourceName = "액스",
+		identifiedDescriptionName = { "The woodcutter's own hatchet, with his initials burned into the handle.", "^008800Damage against Plant monsters +10%^000000", "Class:^6666CC One-Handed Axe^000000", "Attack:^CC0000 90^000000", "Weapon Level:^CC0000 2^000000", "Weight:^009900 90^000000", "Required Level:^CC0000 20^000000", "Jobs:^6666CC Novice, Swordman and Merchant classes, and Assassin^000000" },
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[60373] = {
+		unidentifiedDisplayName = "Rider's Spur",
+		unidentifiedResourceName = "말발굽",
+		unidentifiedDescriptionName = { "Fell from the Headless Horseman's boot. Your feet remember the ride.", "^008800AGI +1^000000", "^008800In the Haunted Woods, movement speed +3%^000000", "Class:^6666CC Accessory^000000", "Weight:^009900 10^000000", "Jobs:^6666CC All Jobs^000000" },
+		identifiedDisplayName = "Rider's Spur",
+		identifiedResourceName = "말발굽",
+		identifiedDescriptionName = { "Fell from the Headless Horseman's boot. Your feet remember the ride.", "^008800AGI +1^000000", "^008800In the Haunted Woods, movement speed +3%^000000", "Class:^6666CC Accessory^000000", "Weight:^009900 10^000000", "Jobs:^6666CC All Jobs^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60374] = {
+		unidentifiedDisplayName = "Costume Ghost-Hunter's Coat",
+		unidentifiedResourceName = "C_Put_On_Coat",
+		unidentifiedDescriptionName = { "A long coat with salt sewn into the hem. Ghosts don't like salt.", "Shows over your garment without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Garment^000000", "Weight:^009900 0^000000" },
+		identifiedDisplayName = "Costume Ghost-Hunter's Coat",
+		identifiedResourceName = "C_Put_On_Coat",
+		identifiedDescriptionName = { "A long coat with salt sewn into the hem. Ghosts don't like salt.", "Shows over your garment without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Garment^000000", "Weight:^009900 0^000000" },
+		slotCount = 0,
+		ClassNum = 99,
+		costume = true
+	},
+	[60375] = {
+		unidentifiedDisplayName = "Costume Carved Pumpkin",
+		unidentifiedResourceName = "호박모자",
+		unidentifiedDescriptionName = { "The best gourd of the haunted patch, carved with a grin. It grins back.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
+		identifiedDisplayName = "Costume Carved Pumpkin",
+		identifiedResourceName = "호박모자",
+		identifiedDescriptionName = { "The best gourd of the haunted patch, carved with a grin. It grins back.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
+		slotCount = 0,
+		ClassNum = 206,
+		costume = true
+	},
 	[60041] = {
 		unidentifiedDisplayName = "Glowdust",
 		unidentifiedResourceName = "별의가루",

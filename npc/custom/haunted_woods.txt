@@ -4,7 +4,7 @@
 //= grows more dangerous as he weakens: at 60% HP the fog thickens, blinding those near him, and a Hanging Tree
 //= takes root beside him; under 25% he flickers around the clearing and calls the Horseman to his side. The Woods
 //= Hermit by the west entrance makes gear from the woods' materials and the King's shards. Below them are the
-//= Witching Hour, the ambient scares and the woods' props.
+//= Witching Hour, the ambient scares, the side quests and the woods' props.
 //============================================================
 
 // F_HWWalk <GID>, <x>, <y>: sends a monster of the woods walking there unless it's still on the way somewhere else.
@@ -156,7 +156,7 @@ S_King:
 		mapannounce .Map$, "The fog thickens around the Hollow King!", bc_map, 0xB0A0FF;
 		.@n = getareaunits(BL_PC, .Map$, .@x - 14, .@y - 14, .@x + 14, .@y + 14, .@aids);
 		for (.@i = 0; .@i < .@n; .@i++)
-			sc_start SC_BLIND, 10000, 0, 10000, SCSTART_NONE, .@aids[.@i];
+			sc_start SC_BLIND, 10000, 0, 10000, SCSTART_NOTICKDEF, .@aids[.@i];
 		monster .Map$, .@x, .@y, "Hanging Tree", 31108, 1;
 	}
 	if (.KingPhase == 2 && .@hp < 25) {
@@ -191,14 +191,18 @@ S_King:
 
 //===== Woods Hermit =========================================
 // An old hermit by the woods' west entrance makes four uniques from the woods' materials and the Hollow King's
-// shards, and sells candles, tonics and wards.
+// shards, sells candles, tonics and wards, and gives Follow the Candles, a side quest.
 a1_fild04,42,220,4	script	Woods Hermit	4_M_EINOLD,{
 	mes "[Woods Hermit]";
 	mes "Lost? Everyone is, in here. The trick is to leave with something to show for it.";
 	next;
-	switch (select("Make something:Buy supplies:Trade Witching Hour Tokens:Leave")) {
+	switch (select("Make something:Buy supplies:Trade Witching Hour Tokens:Ask about the candles:Leave")) {
 	case 1:
-		.@g = callfunc("F_TradeFor", "Woods Hermit", .Gear, .Recipe$);
+		copyarray .@recipe$, .Recipe$, getarraysize(.Recipe$);
+		// Followed the candles, so the Lantern of the Lost costs half.
+		if (checkquest(91050) == 2)
+			.@recipe$[2] = "60026 1 7220 15 60029 8 60027 5";
+		.@g = callfunc("F_TradeFor", "Woods Hermit", .Gear, .@recipe$);
 		if (.@g < 0)
 			break;
 		callfunc "F_GetUnique", .Gear[.@g];
@@ -213,8 +217,41 @@ a1_fild04,42,220,4	script	Woods Hermit	4_M_EINOLD,{
 	case 3:
 		callsub S_Tokens;
 		break;
+	case 4:
+		callsub S_Candles;
+		break;
 	}
 	close;
+
+// S_Candles: Follow the Candles, a side quest. The candle paths count in WoodsScares' S_Candles.
+S_Candles:
+	mes "[Woods Hermit]";
+	switch (checkquest(91050)) {
+	case -1:
+		mes "The candles? Everyone sees them. Most people run. I've always wanted to know where they go.";
+		mes "Next time the candlelight leads you somewhere, follow it to the end, whatever's waiting. Do it five times " +
+			"and tell me what you found. Then I'll know how the lantern is meant to burn.";
+		next;
+		if (select("I'll follow them:Not now") == 2)
+			return;
+		setquest 91050;
+		mes "[Woods Hermit]";
+		mes "They don't wait long. Walk quickly.";
+		return;
+	case 1:
+		if (A1Candles < 5) {
+			mes A1Candles + " of 5 followed. Walk to the last candle while it still burns.";
+			return;
+		}
+		callfunc "F_SideDone", 91050, "#WoodsLegacy", 4, 100, "Follow the Candles";
+		mes "Nowhere? Every one of them led nowhere? Then the light isn't going somewhere. It's looking for someone.";
+		mes "That's how the lantern burns, then. I can make the Lantern of the Lost for half what it took before.";
+		getexp 2000, 1400;
+		return;
+	default:
+		mes "They're still looking for someone. It isn't you. Probably.";
+		return;
+	}
 
 // S_Tokens: trades Witching Hour Tokens for a Silver Chest Key or the Costume Witch's Hat.
 S_Tokens:
@@ -247,6 +284,8 @@ OnInit:
 	setarray .Gear, 61216, 61217, 61218, 61219;
 	setarray .Recipe$, "60026 1 7220 40 60030 15", "60026 1 60025 60 60028 20", "60026 2 7220 30 60029 15 60027 10",
 		"60026 3 7220 60 60027 15 60031 5";
+	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(91050) == -1";
+	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(91050) == 1 && A1Candles >= 5";
 	end;
 }
 -	shop	Woods Hermit#shop	-1,60032:-1,60033:-1,60034:-1
@@ -254,8 +293,8 @@ OnInit:
 //===== Witching Hour ========================================
 // Twenty minutes when the woods turns against everyone in it, at midnight and at a random time every 3 to 4 hours.
 // The woods goes dark and its music changes. Its spawns' Ghost and Undead monsters rise a second time, with Pumpkin
-// Wraiths in packs of five and two more Lantern Ghosts, and a procession of eight Mourning Spirits walks the
-// Horseman's loop: laying them all to rest raises a Spirit Chest. Monsters give 25% more base EXP and drop their items
+// Wraiths in packs of five, and a procession of eight Mourning Spirits walks the Horseman's loop: laying them all to
+// rest raises a Spirit Chest. Monsters give 25% more base EXP and drop their items
 // 25% more often, every 50 kills earn a Witching Hour Token, and the scares come every minute. At dawn the event's
 // monsters still standing fade away.
 -	script	WitchingHour	-1,{
@@ -266,9 +305,11 @@ OnInit:
 	// The event's music, and the woods' own (deploy/maps.py) to bring back at dawn.
 	.EventBGM$ = "evermore_a1_witching_hour";
 	.MapBGM$ = "evermore_a1_haunted_woods";
-	// The extra monsters, as <monster> <count> pairs: the Lost Woodsmen, Grave Spores, Wisps and Ghost Wolves of the
-	// map's spawns (act1.txt) once more, and two Lantern Ghosts.
-	setarray .Extra, 31100, 30, 31101, 15, 31102, 14, 31103, 12, 31109, 2;
+	// The extra monsters, as <monster> <count> pairs: the Ghost and Undead monsters of the map's spawns (act1.txt) once
+	// more, the Lost Woodsmen, Grave Spores, Wisps and Ghost Wolves anywhere in the woods, and (.Deep) ten each of the
+	// Lantern Ghosts, Night Mares and Forest Wraiths in their own spawn areas, so they stay in the deep woods.
+	setarray .Extra, 31100, 30, 31101, 15, 31102, 14, 31103, 12;
+	setarray .Deep, 31109, 262, 272, 18, 25, 31110, 220, 225, 28, 25, 31111, 285, 140, 20, 20;
 	.WraithPacks = 4;
 	.Spirits = 8;
 	.Next = gettimetick(2) + rand(10800, 14400);
@@ -333,6 +374,11 @@ S_Start:
 	for (.@i = 0; .@i < getarraysize(.Extra); .@i += 2) {
 		monster .Map$, 0, 0, "--ja--", .Extra[.@i], .Extra[.@i + 1];
 		callsub S_Track, .Extra[.@i + 1];
+	}
+	for (.@i = 0; .@i < getarraysize(.Deep); .@i += 5) {
+		areamonster .Map$, .Deep[.@i + 1] - .Deep[.@i + 3], .Deep[.@i + 2] - .Deep[.@i + 4],
+			.Deep[.@i + 1] + .Deep[.@i + 3], .Deep[.@i + 2] + .Deep[.@i + 4], "--ja--", .Deep[.@i], 10;
+		callsub S_Track, 10;
 	}
 	for (.@p = 0; .@p < .WraithPacks; .@p++) {
 		.@spot = callsub(S_Open);
@@ -484,7 +530,11 @@ OnScare:
 	callsub S_Next;
 	if (Hp == 0)
 		end;
-	switch (rand(6)) {
+	// Following the candles for the hermit, every other scare is a candle path.
+	.@pick = rand(6);
+	if (checkquest(91050) == 1 && A1Candles < 5 && rand(2))
+		.@pick = 5;
+	switch (.@pick) {
 	case 1:
 		callsub S_Apparition;
 		break;
@@ -529,10 +579,11 @@ S_Apparition:
 	cloakonnpcself "Apparition#hw";
 	return;
 
-// S_LostGirl: a crying girl stands a little way off. Walk up to her and she turns into a Weeping Maiden.
+// S_LostGirl: a crying girl stands a little way off. Walk up to her and she turns into a Weeping Maiden. Not once the
+// account has finished The Weeping Mother.
 S_LostGirl:
 	.@spot = callfunc("F_SpotNear", 5, 7);
-	if (!.@spot || gettimetick(2) < .GirlBusy) {
+	if (!.@spot || gettimetick(2) < .GirlBusy || #WoodsLegacy & 1) {
 		callsub S_Whisper;
 		return;
 	}
@@ -584,7 +635,7 @@ S_HungryChest:
 	return;
 
 // S_Candles: five candles in a line lead away from the player for 16 seconds, and one time in five a cache waits at
-// the end for 30 seconds.
+// the end for 30 seconds. Reaching the last candle while they burn counts for Follow the Candles (A1Candles).
 S_Candles:
 	if (gettimetick(2) < .CandleBusy) {
 		callsub S_Whisper;
@@ -620,12 +671,21 @@ S_Candles:
 		movenpc "Candle Cache#hw", .@px + .@dx[.@dir] * 15, .@py + .@dy[.@dir] * 15;
 		cloakoffnpcself "Candle Cache#hw";
 	}
+	.@ex = .@px + .@dx[.@dir] * 15;
+	.@ey = .@py + .@dy[.@dir] * 15;
 	for (.@t = 0; .@t < 8; .@t++) {
 		for (.@k = 1; .@k <= 5; .@k++)
 			specialeffect EF_TORCH, SELF, "Candle#hw" + .@k;
 		sleep2 2000;
 		if (strcharinfo(3) != .Map$)
 			break;
+		getmapxy(.@m$, .@x, .@y, BL_PC);
+		if (!.@followed && checkquest(91050) == 1 && A1Candles < 5 && distance(.@x, .@y, .@ex, .@ey) <= 2) {
+			.@followed = 1;
+			A1Candles++;
+			questinfo_refresh;
+			dispbottom "You followed the candles to their end. " + A1Candles + " of 5.", 0xB0A0FF;
+		}
 	}
 	if (.@cache) {
 		if (.@t == 8)
@@ -691,9 +751,311 @@ OnInit:
 	end;
 }
 
+//===== Side quests ==========================================
+// Six quests from the few souls left in the woods, living or not, each about one of its monsters or scares. Each
+// character can do each one once, and the first time on the account gives Legacy XP (F_SideDone). #WoodsLegacy keeps
+// which ones have: 1 The Weeping Mother, 2 The Woodsman's Axe, 4 Follow the Candles, 8 Lantern Hunt, 16 Ride at
+// Midnight and 32 Gourd Gathering. Once the Weeping Mother has her child's keepsakes back, the lost girl stops
+// appearing to anyone on the account (WoodsScares' S_LostGirl).
+// The quests' text is in deploy/client/quests.lua, and their kill counts and quest drops in db/import/quest_db.yml.
+
+// F_WoodsKill (a kill hook, killhook.txt): what the side quests ask of a kill, for each party member on the map who
+// has the quest. A Weeping Maiden has a 10% chance to give back one of the child's keepsakes still missing (The
+// Weeping Mother). A quest drop can't do it: quest_db.yml keeps one drop for each monster. A1WoodsHunt keeps the
+// other two, a bit each: 1 for a Possessed elite beaten after every Wisp it shed (Lantern Hunt), and 2 for the
+// Headless Horseman beaten during a Witching Hour (Ride at Midnight).
+function	script	F_WoodsKill	{
+	if (strcharinfo(3) != "a1_fild04")
+		return;
+	.@mob = getarg(0);
+	if (.@mob == 31113 && getvariableofnpc(.Active, "WitchingHour"))
+		.@bit = 2;
+	if (getarg(3) == 1) {
+		getunitdata killedgid, .@unit;
+		if (.@unit[UMOB_EXORCISED])
+			.@bit = 1;
+	}
+	if (!.@bit && .@mob != 31106)
+		return;
+	.@quest = (.@bit == 2 ? 91052 : 91051);
+	setarray .@text$, "", "Not one of its Wisps got away. The ghost-hunter will want to hear about it.",
+		"The Horseman falls at midnight. The stablehand will want to hear about it.";
+	setarray .@kept, 60366, 60367, 60368;
+	for (.@i = 0; .@i < getarg(5); .@i++) {
+		attachrid getelementofarray(getarg(4), .@i);
+		if (.@bit && checkquest(.@quest) == 1 && !(A1WoodsHunt & .@bit)) {
+			A1WoodsHunt |= .@bit;
+			questinfo_refresh;
+			dispbottom .@text$[.@bit], 0xB0A0FF;
+		}
+		if (.@mob == 31106 && checkquest(91048) == 1 && !A1Keepsakes && rand(100) < 10) {
+			.@next = 0;
+			for (.@k = 2; .@k >= 0; .@k--) {
+				if (!F_Have(.@kept[.@k]))
+					.@next = .@kept[.@k];
+			}
+			if (.@next) {
+				if (checkweight(.@next, 1)) {
+					getitem .@next, 1;
+					dispbottom "The Weeping Maiden lets something fall as she fades: the " + getitemname(.@next) + ".",
+						0xB0A0FF;
+				}
+			}
+		}
+	}
+	return;
+}
+
+// The Weeping Mother. F_WoodsKill gives back her child's keepsakes. A1Keepsakes is 1 once they're laid at the Small
+// Grave.
+a1_fild04,222,170,4	script	Weeping Mother	1170,{
+	mes "[Weeping Mother]";
+	switch (checkquest(91048)) {
+	case -1:
+		mes "Have you seen my child? She went into the trees to pick flowers. That was such a long time ago.";
+		mes "I can't find her. I only find the things she dropped, and the others took those. The ones who weep like me.";
+		next;
+		mes "[Weeping Mother]";
+		mes "Her doll, one red shoe and her ribbon. Take them back from the Weeping Maidens and lay them at the little " +
+			"grave by the chapel. Then she can rest. Then I can.";
+		mes "^777777(" + callfunc("F_PowerLine", 24, 28) + ")^000000";
+		next;
+		if (select("I'll find them:Not now") == 2)
+			close;
+		setquest 91048;
+		mes "[Weeping Mother]";
+		mes "Don't listen if they call you Mama. They call everyone that.";
+		close;
+	case 1:
+		if (!A1Keepsakes) {
+			mes "The doll, the shoe and the ribbon. Lay them at the little grave by the chapel, where she sleeps.";
+			close;
+		}
+		callfunc "F_SideDone", 91048, "#WoodsLegacy", 1, 100, "The Weeping Mother";
+		setarray .@kept, 60366, 60367, 60368;
+		for (.@i = 0; .@i < 3; .@i++)
+			F_Take(.@kept[.@i], F_Have(.@kept[.@i]));
+		mes "I heard her. Just now, I heard her laugh. She's not lost anymore.";
+		mes "Take my veil. I don't need to mourn now. And the little girl who cries in these woods... you won't see " +
+			"her again.";
+		getexp 2400, 1600;
+		getitem 60371, 1;	// Mother's Veil
+		close;
+	default:
+		mes "Shh. She's sleeping.";
+		close;
+	}
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(91048) == -1";
+	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(91048) == 1 && A1Keepsakes";
+	end;
+}
+
+a1_fild04,226,174,4	script	Small Grave	MOB_TOMB,{
+	if (checkquest(91048) != 1 || A1Keepsakes) {
+		dispbottom "A small grave, no longer than your arm. Someone keeps the moss off it.", 0xAAAAAA;
+		end;
+	}
+	setarray .@kept, 60366, 60367, 60368;
+	for (.@i = 0; .@i < 3; .@i++) {
+		if (!F_Have(.@kept[.@i])) {
+			dispbottom "A small grave, no longer than your arm. You still need the " + getitemname(.@kept[.@i]) + ".",
+				0xAAAAAA;
+			end;
+		}
+	}
+	for (.@i = 0; .@i < 3; .@i++)
+		F_Take(.@kept[.@i], 1);
+	A1Keepsakes = 1;
+	questinfo_refresh;
+	specialeffect2 EF_BLESSING;
+	dispbottom "You lay the doll, the shoe and the ribbon on the grave. Somewhere close by, a child laughs.", 0xB0A0FF;
+	end;
+
+OnInit:
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91048) == 1 && !A1Keepsakes && F_Have(60366, 1) && " +
+		"F_Have(60367, 1) && F_Have(60368, 1)";
+	end;
+}
+
+// The Woodsman's Axe. The axe is a quest drop from the Lost Woodsmen.
+a1_fild04,95,150,4	script	Woodcutter's Ghost	4_M_DIEMAN,{
+	mes "[Woodcutter's Ghost]";
+	switch (checkquest(91049)) {
+	case -1:
+		mes "I cut wood in this forest for forty years. Then one night the forest cut back.";
+		mes "The willows came right up to my door. And one of those poor lost men out there has my axe. He doesn't even " +
+			"know what it's for.";
+		next;
+		mes "[Woodcutter's Ghost]";
+		mes "Get my axe back from the Lost Woodsmen, and clear 20 of those Withered Willows from around my cabin. They " +
+			"stand still like any tree. Until you're close.";
+		mes "^777777(" + callfunc("F_PowerLine", 18, 22) + ")^000000";
+		next;
+		if (select("I'll do it:Not now") == 2)
+			close;
+		setquest 91049;
+		mes "[Woodcutter's Ghost]";
+		mes "Fire works on willows. I wish I'd known that.";
+		close;
+	case 1:
+		if (!F_Have(60369) || checkquest(91049, HUNTING) != 2) {
+			mes "My axe, and 20 willows. " + (F_Have(60369) ? "You have the axe." : "One of the Lost Woodsmen still has " +
+				"the axe.");
+			close;
+		}
+		callfunc "F_SideDone", 91049, "#WoodsLegacy", 2, 100, "The Woodsman's Axe";
+		F_Take(60369, F_Have(60369));	// Woodcutter's Axe
+		mes "That's her. That's my axe. I can't hold it anymore. My hands go right through.";
+		mes "Leave her by the woodpile, where she belongs. I had the smith make a hatchet to match, years ago. It's " +
+			"under the pile. Take that. It's no use to me now.";
+		getexp 1800, 1200;
+		getitem 60372, 1;	// Woodsman's Hatchet
+		close;
+	default:
+		mes "Hear that? No creaking. First quiet night in years.";
+		close;
+	}
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(91049) == -1";
+	questinfo QTYPE_QUEST2, QMARK_GREEN,
+		"checkquest(91049) == 1 && F_Have(60369, 1) >= 1 && checkquest(91049, HUNTING) == 2";
+	end;
+}
+
+// Lantern Hunt. The Lantern Ghosts count in quest_db.yml, and the Possessed elite in F_WoodsKill.
+a1_fild04,173,33,4	script	Ghost-Hunter	4_F_JOB_HUNTER,{
+	mes "[Ghost-Hunter]";
+	switch (checkquest(91051)) {
+	case -1:
+		mes "You're going in? Then make yourself useful.";
+		mes "The Lantern Ghosts in the deep woods run the moment they're hurt. Catch 5 of them before they get away.";
+		next;
+		mes "[Ghost-Hunter]";
+		mes "Then the hard part. A Possessed elite sheds Wisps as it weakens. Put down every Wisp first, then the elite. " +
+			"Let one Wisp live and it doesn't count.";
+		mes "^777777(" + callfunc("F_PowerLine", 26, 30) + ")^000000";
+		next;
+		if (select("I'll hunt them:Not now") == 2)
+			close;
+		setquest 91051;
+		mes "[Ghost-Hunter]";
+		mes "Holy works. Salt works better, but I'm not giving you my salt.";
+		close;
+	case 1:
+		if (checkquest(91051, HUNTING) != 2 || !(A1WoodsHunt & 1)) {
+			mes "5 Lantern Ghosts, " + (checkquest(91051, HUNTING) == 2 ? "done" : "not yet") + ". A Possessed elite " +
+				"after all its Wisps, " + (A1WoodsHunt & 1 ? "done" : "not yet") + ".";
+			close;
+		}
+		callfunc "F_SideDone", 91051, "#WoodsLegacy", 8, 100, "Lantern Hunt";
+		mes "Every Wisp? Not bad. Not bad at all.";
+		mes "Here. A spare coat, salt in the hem, and some Holy Water. Keep the coat. It suits you better than it " +
+			"suited the last one.";
+		getexp 2800, 1900;
+		getitem 60374, 1;	// Costume Ghost-Hunter's Coat
+		getitem 523, 10;	// Holy Water
+		close;
+	default:
+		mes "Don't ask what happened to the last one.";
+		close;
+	}
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(91051) == -1";
+	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(91051) == 1 && checkquest(91051, HUNTING) == 2 && A1WoodsHunt & 1";
+	end;
+}
+
+// Ride at Midnight. F_WoodsKill counts the Horseman.
+a1_fild04,284,356,4	script	Stablehand	4_M_KID1,{
+	mes "[Stablehand]";
+	switch (checkquest(91052)) {
+	case -1:
+		mes "Is it gone? The horse with no rider? It's got a rider. He just hasn't got a head.";
+		mes "I ran all the way here from the caravan. I'm not going back while he rides. Not at midnight. That's when " +
+			"he's worst.";
+		next;
+		mes "[Stablehand]";
+		mes "Beat him when the bells toll, in the Witching Hour. Then I'll believe he can be beaten.";
+		mes "^777777(" + callfunc("F_PowerLine", 30, 34) + ")^000000";
+		next;
+		if (select("I'll ride him down:Not now") == 2)
+			close;
+		setquest 91052;
+		mes "[Stablehand]";
+		mes "The Witching Hour comes at midnight, and now and then in between. You'll hear the bells.";
+		close;
+	case 1:
+		if (!(A1WoodsHunt & 2)) {
+			mes "It has to be in the Witching Hour. That's when he's real. The rest of the time, he's only scary.";
+			close;
+		}
+		callfunc "F_SideDone", 91052, "#WoodsLegacy", 16, 100, "Ride at Midnight";
+		mes "You did? At MIDNIGHT? Then I can go back.";
+		mes "This came off his boot when he rode past me. It still feels like it's moving. You take it.";
+		getexp 3200, 2200;
+		getitem 60373, 1;	// Rider's Spur
+		close;
+	default:
+		mes "I'm going back. Tomorrow. Probably tomorrow.";
+		close;
+	}
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(91052) == -1";
+	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(91052) == 1 && A1WoodsHunt & 2";
+	end;
+}
+
+// Gourd Gathering. The gourds are quest drops from the Pumpkin Wraiths and Jack-o'-Lurkers.
+a1_fild04,357,299,4	script	Pumpkin Farmer	4_M_MIDDLE1,{
+	mes "[Pumpkin Farmer]";
+	switch (checkquest(91053)) {
+	case -1:
+		mes "Best pumpkin patch for miles, this was. Then one night they got up and walked into the woods.";
+		mes "Now they float around out there with fire in their faces, cackling. I want my gourds back.";
+		next;
+		mes "[Pumpkin Farmer]";
+		mes "15 Haunted Gourds, from the Pumpkin Wraiths and the Jack-o'-Lurkers. They giggle when you pick them up. " +
+			"Ignore that.";
+		mes "^777777(" + callfunc("F_PowerLine", 23, 27) + ")^000000";
+		next;
+		if (select("I'll bring them:Not now") == 2)
+			close;
+		setquest 91053;
+		mes "[Pumpkin Farmer]";
+		mes "And don't stand near the Jack-o'-Lurkers when they light their fires.";
+		close;
+	case 1:
+		if (F_Have(60370) < 15) {
+			mes "15 Haunted Gourds. You have " + F_Have(60370) + ".";
+			close;
+		}
+		callfunc "F_SideDone", 91053, "#WoodsLegacy", 32, 100, "Gourd Gathering";
+		F_Take(60370, F_Have(60370));	// Haunted Gourd
+		mes "That's the lot. They've stopped giggling, mostly.";
+		mes "I carved the best one for you. Go on, put it on. Everyone in the woods is wearing one this year.";
+		getexp 2200, 1500;
+		getitem 60375, 1;	// Costume Carved Pumpkin
+		close;
+	default:
+		mes "I'm growing squash next year. Squash don't walk.";
+		close;
+	}
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(91053) == -1";
+	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(91053) == 1 && F_Have(60370, 1) >= 15";
+	end;
+}
+
 //===== Props ================================================
-// Graves by the Grave Spores, the caravan's broken wagon by its Lost Crate, a lantern hanging from a dead branch, and
-// the ruins of the old chapel in the Hollow King's clearing. The letter after # picks what a click shows.
+// Graves by the Grave Spores, the caravan's broken wagon by its Lost Crate, a lantern hanging from a dead branch, the
+// woodcutter's woodpile, and the ruins of the old chapel in the Hollow King's clearing. The letter after # picks what a
+// click shows.
 -	script	WoodsProp	-1,{
 	.@kind$ = charat(strnpcinfo(2), 0);
 	if (.@kind$ == "g")
@@ -704,6 +1066,8 @@ OnInit:
 		dispbottom "A caravan wagon, its wheel snapped. Claw marks run along the side.", 0xAAAAAA;
 	else if (.@kind$ == "l")
 		dispbottom "A lantern hangs from a dead branch. It's lit, though no one has passed in years.", 0xAAAAAA;
+	else if (.@kind$ == "p")
+		dispbottom "A woodpile, stacked neat and square. Moss has grown over the top of it.", 0xAAAAAA;
 	else if (.@kind$ == "s")
 		dispbottom "A stone gargoyle from the old chapel. Its eyes follow you.", 0xAAAAAA;
 	else
@@ -726,6 +1090,7 @@ a1_fild04,185,279,4	duplicate(WoodsProp)	Old Grave#g10	MOB_TOMB
 a1_fild04,187,279,4	duplicate(WoodsProp)	Old Grave#g11	MOB_TOMB
 a1_fild04,191,278,4	duplicate(WoodsProp)	Coffin#c3	4_NFCOFFIN
 a1_fild04,294,316,4	duplicate(WoodsProp)	Broken Wagon#w	4_EP18_WAGON
+a1_fild04,98,152,4	duplicate(WoodsProp)	Woodpile#p	4_WOODPILE
 a1_fild04,128,250,4	duplicate(WoodsProp)	Hanged Lantern#l	4_NFWISP
 a1_fild04,196,162,4	duplicate(WoodsProp)	Chapel Gargoyle#s1	4_GARGOYLE_STATUE
 a1_fild04,212,162,4	duplicate(WoodsProp)	Chapel Gargoyle#s2	4_GARGOYLE_STATUE

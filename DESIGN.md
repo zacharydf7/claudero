@@ -478,8 +478,9 @@ to the next, so a new player always knows where to go and never has to look up a
   monsters cloned from official ones and given new names, elements and behaviors. Withered Willows stand still until
   someone comes close, Lost Woodsmen beg for help, Ghost Wolves hunt in packs of three, Wisps slip away and Hanging
   Trees call them. Earth trees, Ghost spirits and Undead or Shadow corpses are mixed so that no one weapon element
-  answers everything. Four kinds of rare monster respawn slowly: two Night Mares, two Forest Wraiths in the deep
-  woods, the Wailing Banshee and the Lantern Ghost, which teleports away when hit and carries treasure. The woods'
+  answers everything. The deep woods, the middle and east farthest from every way in, hold ten each of four
+  more (#201): Lantern Ghosts, which teleport away when hit, Night Mares, Forest Wraiths and Wailing Banshees. They
+  were rare spawns with treasure drops until #201 made them regular, with drops cut to a normal monster's. The woods'
   trees drop Cursed Bark for the Guild Hall's Arcanum and its spirits Ectoplasm for the Alchemy Lab, and each of its
   14 monsters has a card of its own. Two bosses haunt it (npc/custom/haunted_woods.txt), the Headless Horseman every
   30 to 45 minutes and the Hollow King, an MVP, every 2 to 2.25 hours. The Horseman rides a loop through the woods, and
@@ -496,7 +497,13 @@ to the next, so a new player always knows where to go and never has to look up a
   procession of Mourning Spirits along the Horseman's loop; the last spirit to fall leaves a Spirit Chest. During it,
   monsters give 25% more base EXP and drop items 25% more often, and every 50 kills earn a token that the hermit trades
   for a Silver Chest Key or a costume Witch's Hat. Graves, a broken wagon and the old chapel's ruins in the King's
-  clearing dress the map.
+  clearing dress the map. Six side quests (#201) end some of the woods' ghost stories: the Weeping Mother by the chapel
+  wants her child's keepsakes from the Weeping Maidens (and the lost girl stops appearing to that account), a
+  woodcutter's ghost wants his axe back and the willows cleared from his cabin, the hermit asks players to follow five
+  candle paths to their end (the Lantern of the Lost then costs half), a ghost-hunter at the south entrance wants five
+  Lantern Ghosts and a Possessed elite beaten after all its Wisps, a stablehand at the north entrance wants the
+  Horseman beaten during a Witching Hour (the Rider's Spur is faster in the woods only), and a farmer at the east
+  entrance wants 15 gourds back from the Pumpkin Wraiths and Jack-o'-Lurkers.
 - The Moonlit Hollows' first floor (levels 16 to 24), a flooded cave past the Haunted Woods, has nine monsters of its
   own: Pale Newts, Bog Rats, Silt Crabs and Mossback Turtles in the shallows, Moon Jellies, Ink Squids and Gloom Eels
   in the dark water, and the Mire Kappas and Fen Drakes that hunt them all. Bog Rats, like the Silt

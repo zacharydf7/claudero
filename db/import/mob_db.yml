@@ -6656,8 +6656,8 @@ Body:
     Name: Lantern Ghost
     Level: 26
     Hp: 3300
-    BaseExp: 370
-    JobExp: 320
+    BaseExp: 191
+    JobExp: 155
     Attack: 21
     Attack2: 49
     Defense: 34
@@ -6682,30 +6682,28 @@ Body:
     DamageMotion: 648
     Ai: 01
     Drops:
-      - Item: Old_Blue_Box
-        Rate: 1500
-      - Item: Transparent_Cloth
-        Rate: 5000
-      - Item: Bronze_Chest_Key
+      - Item: Cracked_Lantern_Glass
         Rate: 2000
-      - Item: Elunium
-        Rate: 300
-      - Item: Old_Violet_Box
-        Rate: 100
+      - Item: Transparent_Cloth
+        Rate: 1500
+      - Item: Ectoplasm
+        Rate: 1000
+      - Item: Witchlight_Candle
+        Rate: 500
+      - Item: Old_Blue_Box
+        Rate: 10
       - Item: Ghost_Bandana
-        Rate: 50
+        Rate: 10
       - Item: Lantern_Ghost_Card
         Rate: 1
         StealProtected: true
-      - Item: Cracked_Lantern_Glass
-        Rate: 2000
   - Id: 31110
     AegisName: A1_NIGHT_MARE
     Name: Night Mare
     Level: 27
     Hp: 4690
-    BaseExp: 300
-    JobExp: 240
+    BaseExp: 186
+    JobExp: 152
     Attack: 30
     Attack2: 25
     Defense: 35
@@ -6730,28 +6728,30 @@ Body:
     DamageMotion: 432
     Ai: 04
     Drops:
-      - Item: Horseshoe
-        Rate: 5000
-      - Item: Ectoplasm
+      - Item: Night_Mares_Mane
         Rate: 2000
+      - Item: Horseshoe
+        Rate: 1500
+      - Item: Ectoplasm
+        Rate: 1000
+      - Item: Hollow_Tonic
+        Rate: 500
       - Item: Old_Blue_Box
-        Rate: 30
+        Rate: 6
       - Item: Oridecon
-        Rate: 40
+        Rate: 8
+      - Item: Night_Mares_Horseshoe
+        Rate: 5
       - Item: Night_Mare_Card
         Rate: 1
         StealProtected: true
-      - Item: Night_Mares_Mane
-        Rate: 2000
-      - Item: Night_Mares_Horseshoe
-        Rate: 35
   - Id: 31111
     AegisName: A1_FOREST_WRAITH
     Name: Forest Wraith
     Level: 28
     Hp: 5830
-    BaseExp: 305
-    JobExp: 250
+    BaseExp: 183
+    JobExp: 150
     Attack: 36
     Attack2: 25
     Defense: 37
@@ -6776,26 +6776,26 @@ Body:
     DamageMotion: 240
     Ai: 04
     Drops:
+      - Item: Wraith_Thread
+        Rate: 2000
       - Item: Transparent_Cloth
-        Rate: 5000
-      - Item: Red_Gemstone
-        Rate: 650
+        Rate: 1500
       - Item: Wing_Of_Butterfly
-        Rate: 800
+        Rate: 400
+      - Item: Red_Gemstone
+        Rate: 130
       - Item: Manteau
-        Rate: 10
+        Rate: 2
       - Item: Forest_Wraith_Card
         Rate: 1
         StealProtected: true
-      - Item: Wraith_Thread
-        Rate: 2000
   - Id: 31112
     AegisName: A1_WAILING_BANSHEE
     Name: Wailing Banshee
     Level: 28
     Hp: 5000
-    BaseExp: 305
-    JobExp: 250
+    BaseExp: 183
+    JobExp: 150
     Attack: 30
     Attack2: 58
     Defense: 37
@@ -6820,21 +6820,21 @@ Body:
     DamageMotion: 504
     Ai: 04
     Drops:
-      - Item: Old_White_Cloth
-        Rate: 3000
-      - Item: Mementos
-        Rate: 1500
-      - Item: Ectoplasm
+      - Item: Wraith_Thread
         Rate: 2000
+      - Item: Old_White_Cloth
+        Rate: 1500
+      - Item: Mementos
+        Rate: 800
+      - Item: Ectoplasm
+        Rate: 1000
+      - Item: Spirit_Ward
+        Rate: 500
       - Item: Wool_Scarf
-        Rate: 10
+        Rate: 1
       - Item: Wailing_Banshee_Card
         Rate: 1
         StealProtected: true
-      - Item: Wraith_Thread
-        Rate: 2000
-      - Item: Spirit_Ward
-        Rate: 500
   # The Haunted Woods' bosses (npc/custom/haunted_woods.txt): the Headless Horseman rides a loop through the woods with
   # Ghost Wolves at his heels, and the Hollow King, an MVP, holds the clearing at their heart and brings Lost Woodsmen.
   - Id: 31113

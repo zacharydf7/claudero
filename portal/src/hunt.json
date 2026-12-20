@@ -30637,7 +30637,7 @@
       "power": 433
      }
     ],
-    "total": 39
+    "total": 40
    },
    "marks": 160
   },
@@ -31671,7 +31671,7 @@
     {
      "name": "Night Mare",
      "level": 27,
-     "chance": 0.7,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {

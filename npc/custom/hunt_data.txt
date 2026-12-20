@@ -4266,7 +4266,7 @@ OnInit:
 		"Ghost Wolf, 0.1%, in Haunted Woods (Act 1, power 505).";
 	setarray $@Hunt_61215$,
 		"Tier 1 Wayfarer unique",
-		"Night Mare, 0.7%, in Haunted Woods (Act 1, power 505).";
+		"Night Mare, 0.1%, in Haunted Woods (Act 1, power 505).";
 	setarray $@Hunt_61216$,
 		"Tier 1 Wayfarer unique",
 		"Made by the Woods Hermit in the Haunted Woods from the Hollow King's shards and the woods' materials.";

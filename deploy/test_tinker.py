@@ -22,8 +22,9 @@ class TinkerTests(unittest.TestCase):
         def value(item):
             return sell.get(item, items[item].get('buy', 0) // 2)
 
-        # The Roadside Tinker and the Mycologist, with how many pieces a favor makes cheaper.
-        for path, favors in [('npc/custom/greenwood.txt', 1), ('npc/custom/spore_hollow.txt', 2)]:
+        # The Roadside Tinker, the Mycologist and the Woods Hermit, with how many pieces a favor makes cheaper.
+        for path, favors in [('npc/custom/greenwood.txt', 1), ('npc/custom/spore_hollow.txt', 2),
+                             ('npc/custom/haunted_woods.txt', 1)]:
             script = (ROOT / path).read_text(encoding='utf-8')
             gear = [int(n) for n in re.search(r'setarray \.Gear, ([\d, ]+);', script)[1].split(',')]
             recipes = re.findall(r'"([\d ]+)"', re.search(r'setarray \.Recipe\$, (.*?);', script, re.S)[1])

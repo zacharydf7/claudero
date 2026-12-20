@@ -1012,6 +1012,111 @@
        "bits": false
       }
      ]
+    },
+    {
+     "id": 91048,
+     "title": "The Weeping Mother",
+     "kind": "side",
+     "daily": false,
+     "giver": "Weeping Mother",
+     "place": "Haunted Woods",
+     "area": "Haunted Woods",
+     "description": "The Weeping Maidens of the Haunted Woods carry the three keepsakes of the Weeping Mother's child: a rag doll, a red shoe and a hair ribbon. Take them back, lay them at the small grave beside the old chapel, then return to her.",
+     "targets": [],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 91049,
+     "title": "The Woodsman's Axe",
+     "kind": "side",
+     "daily": false,
+     "giver": "Woodcutter's Ghost",
+     "place": "Haunted Woods",
+     "area": "Haunted Woods",
+     "description": "Take the woodcutter's axe back from the Lost Woodsmen of the Haunted Woods and cut down 20 Withered Willows, then return to the woodcutter's ghost at his cabin in the west.",
+     "targets": [
+      {
+       "count": 20,
+       "mob": 31099
+      }
+     ],
+     "items": [
+      [
+       60369,
+       1
+      ]
+     ],
+     "counters": []
+    },
+    {
+     "id": 91050,
+     "title": "Follow the Candles",
+     "kind": "side",
+     "daily": false,
+     "giver": "Woods Hermit",
+     "place": "Haunted Woods",
+     "area": "Haunted Woods",
+     "description": "Five times, when candlelight leads you through the Haunted Woods, follow it to its end. Then return to the Woods Hermit by the west entrance.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A1Candles",
+       "count": 5,
+       "label": "candles",
+       "bits": false
+      }
+     ]
+    },
+    {
+     "id": 91051,
+     "title": "Lantern Hunt",
+     "kind": "side",
+     "daily": false,
+     "giver": "Ghost-Hunter",
+     "place": "Haunted Woods",
+     "area": "Haunted Woods",
+     "description": "Defeat 5 Lantern Ghosts in the deep woods before they flee. Then defeat a Possessed elite, but only once every Wisp it sheds is gone, and return to the ghost-hunter by the south entrance of the Haunted Woods.",
+     "targets": [
+      {
+       "count": 5,
+       "mob": 31109
+      }
+     ],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 91052,
+     "title": "Ride at Midnight",
+     "kind": "side",
+     "daily": false,
+     "giver": "Stablehand",
+     "place": "Haunted Woods",
+     "area": "Haunted Woods",
+     "description": "Defeat the Headless Horseman during a Witching Hour, then return to the stablehand by the north entrance of the Haunted Woods.",
+     "targets": [],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 91053,
+     "title": "Gourd Gathering",
+     "kind": "side",
+     "daily": false,
+     "giver": "Pumpkin Farmer",
+     "place": "Haunted Woods",
+     "area": "Haunted Woods",
+     "description": "Collect 15 Haunted Gourds from the Pumpkin Wraiths and Jack-o'-Lurkers of the Haunted Woods, and bring them to the pumpkin farmer by the east entrance.",
+     "targets": [],
+     "items": [
+      [
+       60370,
+       15
+      ]
+     ],
+     "counters": []
     }
    ],
    "respawns": [
@@ -1113,46 +1218,6 @@
      "minutes": [
       15,
       20
-     ]
-    },
-    {
-     "map": "a1_fild04",
-     "place": "Haunted Woods",
-     "mob": 31109,
-     "amount": 1,
-     "minutes": [
-      60,
-      60
-     ]
-    },
-    {
-     "map": "a1_fild04",
-     "place": "Haunted Woods",
-     "mob": 31110,
-     "amount": 2,
-     "minutes": [
-      10,
-      10
-     ]
-    },
-    {
-     "map": "a1_fild04",
-     "place": "Haunted Woods",
-     "mob": 31111,
-     "amount": 2,
-     "minutes": [
-      10,
-      10
-     ]
-    },
-    {
-     "map": "a1_fild04",
-     "place": "Haunted Woods",
-     "mob": 31112,
-     "amount": 1,
-     "minutes": [
-      15,
-      15
      ]
     },
     {

@@ -29,9 +29,9 @@
    "band": "act1",
    "job": "Taekwon",
    "source": "Tier 1 roll (drop alone: median 297 h, 90th percentile 1036 h), or the Cash Shop",
-   "sure": 6.95,
-   "median": 6.95,
-   "p90": 6.95
+   "sure": 6.99,
+   "median": 6.99,
+   "p90": 6.99
   },
   {
    "item": 61118,
@@ -1108,24 +1108,24 @@
    "name": "Gravedigger's Spade",
    "kind": "exclusive",
    "source": "Lost Woodsman (L19), 0.10% a kill, farming a1_fild04",
-   "median": 2.29,
-   "p90": 7.61
+   "median": 3.26,
+   "p90": 10.82
   },
   {
    "item": 61212,
    "name": "Weeping Veil",
    "kind": "exclusive",
    "source": "Weeping Maiden (L25), 0.10% a kill, farming a1_fild04",
-   "median": 11.46,
-   "p90": 38.07
+   "median": 16.29,
+   "p90": 54.1
   },
   {
    "item": 61213,
    "name": "Jack's Grin",
    "kind": "exclusive",
    "source": "Jack-o'-Lurker (L26), 0.10% a kill, farming a1_fild04",
-   "median": 13.75,
-   "p90": 45.68
+   "median": 19.54,
+   "p90": 64.92
   },
   {
    "item": 61214,
@@ -1139,9 +1139,9 @@
    "item": 61215,
    "name": "Night Mare's Horseshoe",
    "kind": "exclusive",
-   "source": "Night Mare (L27), 0.70% a kill, 2 on a respawn timer",
-   "median": 9.08,
-   "p90": 30.07
+   "source": "Night Mare (L27), 0.10% a kill, farming a1_fild04",
+   "median": 9.77,
+   "p90": 32.46
   },
   {
    "item": 61216,
@@ -3605,14 +3605,14 @@
  "marks": [
   {
    "band": "act1",
-   "perHour": 17.99,
+   "perHour": 17.89,
    "chase": {
     "price": 225,
-    "hours": 17.32
+    "hours": 17.46
    },
    "sources": {
     "shards": 5.9,
-    "bestiary": 5.73,
+    "bestiary": 5.62,
     "album": 3.29,
     "collection": 1.74,
     "bounties": 1.33

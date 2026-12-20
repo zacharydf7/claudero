@@ -275,6 +275,36 @@ Body:
         Count: 1
   - Id: 91047
     Title: Bloom Chaser
+  # The Haunted Woods' (npc/custom/haunted_woods.txt)
+  - Id: 91048
+    Title: The Weeping Mother
+  - Id: 91049
+    Title: "The Woodsman's Axe"
+    Targets:
+      - Mob: A1_WITHERED_WILLOW
+        Count: 20
+    Drops:
+      - Mob: A1_LOST_WOODSMAN
+        Item: Woodcutters_Axe
+        Rate: 500
+  - Id: 91050
+    Title: Follow the Candles
+  - Id: 91051
+    Title: Lantern Hunt
+    Targets:
+      - Mob: A1_LANTERN_GHOST
+        Count: 5
+  - Id: 91052
+    Title: Ride at Midnight
+  - Id: 91053
+    Title: Gourd Gathering
+    Drops:
+      - Mob: A1_PUMPKIN_WRAITH
+        Item: Haunted_Gourd
+        Rate: 3000
+      - Mob: A1_JACK_LURKER
+        Item: Haunted_Gourd
+        Rate: 3000
   # Act 2's side quests (npc/custom/act2_side.txt).
   - Id: 92001
     Title: The Silted Well

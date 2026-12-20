@@ -306,6 +306,49 @@ QuestInfoList[91047] = {
 	},
 	Summary = "Spore Hollow"
 }
+-- The Haunted Woods' (npc/custom/haunted_woods.txt)
+QuestInfoList[91048] = {
+	Title = "The Weeping Mother",
+	Description = {
+		"The Weeping Maidens of the Haunted Woods carry the three keepsakes of the Weeping Mother's child: a rag doll, a red shoe and a hair ribbon. Take them back, lay them at the small grave beside the old chapel, then return to her."
+	},
+	Summary = "Haunted Woods"
+}
+QuestInfoList[91049] = {
+	Title = "The Woodsman's Axe",
+	Description = {
+		"Take the woodcutter's axe back from the Lost Woodsmen of the Haunted Woods and cut down 20 Withered Willows, then return to the woodcutter's ghost at his cabin in the west."
+	},
+	Summary = "Haunted Woods"
+}
+QuestInfoList[91050] = {
+	Title = "Follow the Candles",
+	Description = {
+		"Five times, when candlelight leads you through the Haunted Woods, follow it to its end. Then return to the Woods Hermit by the west entrance."
+	},
+	Summary = "Haunted Woods"
+}
+QuestInfoList[91051] = {
+	Title = "Lantern Hunt",
+	Description = {
+		"Defeat 5 Lantern Ghosts in the deep woods before they flee. Then defeat a Possessed elite, but only once every Wisp it sheds is gone, and return to the ghost-hunter by the south entrance of the Haunted Woods."
+	},
+	Summary = "Haunted Woods"
+}
+QuestInfoList[91052] = {
+	Title = "Ride at Midnight",
+	Description = {
+		"Defeat the Headless Horseman during a Witching Hour, then return to the stablehand by the north entrance of the Haunted Woods."
+	},
+	Summary = "Haunted Woods"
+}
+QuestInfoList[91053] = {
+	Title = "Gourd Gathering",
+	Description = {
+		"Collect 15 Haunted Gourds from the Pumpkin Wraiths and Jack-o'-Lurkers of the Haunted Woods, and bring them to the pumpkin farmer by the east entrance."
+	},
+	Summary = "Haunted Woods"
+}
 QuestInfoList[91009] = {
 	Title = "The Stolen Stash",
 	Description = {
