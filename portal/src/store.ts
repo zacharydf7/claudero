@@ -55,7 +55,8 @@ export interface WebRequest {
   kind: "ParagonSpend" | "ParagonReset" | "HallDonate" | "ShardBuy" | "ShardUp" | "StoneSell" | "StoneMarks"
     | "UniqueBuy" | "Refine" | "Reforge" | "Fuse" | "PullCards" | "Salvage" | "SalvageOne" | "Craft" | "Reset" | "StatUp"
     | "SkillUp" | "SkillPlan" | "AlbumRegister" | "AlbumRank" | "AlbumTrade" | "AlbumSalvage"
-    | "LockerBuy" | "LockerGrow" | "LockerName" | "LockerKinds" | "RestockBuy" | "LootKeep" | "RelicBuy" | "RelicDust";
+    | "LockerBuy" | "LockerGrow" | "LockerName" | "LockerKinds" | "RestockBuy" | "LootKeep" | "RelicBuy" | "RelicDust"
+    | "RelicBoots" | "CaneDust";
   arg: string;
   createdAt: Date;
   state: "pending" | "done" | "refused";

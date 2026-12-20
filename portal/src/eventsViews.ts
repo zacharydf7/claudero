@@ -106,8 +106,9 @@ function endsWithEvent(event: EventData, view: EventsView, database: Database, r
             ? ` (${name} or storage has one)` : ""}</li>`;
         })}</ul></li>
     </ul>
-    <p class="muted">${running ? "Santa and the Elf leave when December ends and come back next December."
-      : "Santa and the Elf come back next December."} Everything else, from Lutie's monsters and their drops to
+    <p class="muted">${running ? "Santa's quests and shop and the Elf's crafting stop when December ends and come back next December."
+      : html`Santa's quests and shop and the Elf's crafting come back next December. Until then, Santa and the <a href="/relics">Relics page</a> trade
+        leftover candy canes for Shard Dust.`} Everything else, from Lutie's monsters and their drops to
       the album and the trophies, stays all year.</p>
   </section>`;
 }

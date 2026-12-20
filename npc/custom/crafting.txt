@@ -477,8 +477,9 @@ function	script	F_SocketApply	{
 	return callfunc("F_SwapWorn", getarg(0), getarg(1));
 }
 
-// callfunc("F_SwapWorn", <slot>, <next>): swaps the item the attached player wears at <slot> (an EQI_ constant) for
-// <next>, keeping its refine, gear step, cards and bonuses, and, when it goes back on, its failed refines. Returns
+// callfunc("F_SwapWorn", <slot>, <next>{, <card 2>, <card 3>}): swaps the item the attached player wears at <slot> (an
+// EQI_ constant) for <next>, keeping its refine, gear step, cards and bonuses, and, when it goes back on, its failed
+// refines. <next> can be the same item, to change what its last two card slots hold. Returns
 // whether <next> went back on: equip takes an item ID, so it can only put the new piece on when there's no other piece
 // like it to pick.
 function	script	F_SwapWorn	{
@@ -489,13 +490,15 @@ function	script	F_SwapWorn	{
 	.@fails = callfunc("F_RefineFails", .@uid$);
 	for (.@i = 0; .@i < 4; .@i++)
 		.@card[.@i] = getequipcardid(.@slot, .@i);
+	.@card[2] = getarg(2, .@card[2]);
+	.@card[3] = getarg(3, .@card[3]);
 	for (.@i = 0; .@i < 5; .@i++) {
 		.@option[.@i] = getequiprandomoption(.@slot, .@i, ROA_ID);
 		.@optionvalue[.@i] = getequiprandomoption(.@slot, .@i, ROA_VALUE);
 		.@optionparam[.@i] = getequiprandomoption(.@slot, .@i, ROA_PARAM);
 	}
 	.@step = getenchantgrade(.@slot);
-	.@alone = countitem(.@next) == 0;
+	.@alone = countitem(.@next) == (getequipid(.@slot) == .@next);
 	delequip .@slot;
 	getitem4 .@next, 1, 1, .@refine, 0, .@card[0], .@card[1], .@card[2], .@card[3], .@step, .@option, .@optionvalue,
 		.@optionparam;

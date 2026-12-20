@@ -1,6 +1,7 @@
 """Writes portal/src/relics.json for the portal's relic exchange and the pace simulation (#193): for each Memory
 Instance, its relics, what its guide trades them for, and how many of each a clear brings a player alone. It reads:
 - npc/custom/relics.txt: the relics, their Shard Dust, the rewards and their prices;
+- npc/custom/temporal_boots.txt: Old Glast Heim's upgrades for the Temporal Boots and their prices;
 - npc/custom/memory_instances.txt: what a clear and the boss's chest pay, and the camp that opens each instance;
 - npc/custom/instances.txt and deploy/maps.py: that camp's guide and name;
 - npc/custom/hatter.txt: the Nurse Cap's price, so the page can show every use of a relic;
@@ -53,9 +54,27 @@ def drops(bosses, mobs, items, ids, settings):
     return found
 
 
+def boots(text):
+    """The Temporal Boots' ladder. Crystals and spells are the relics F_BootsRung takes for the first two rungs and the
+    last two."""
+    crystal, spell = map(int, re.search(r'@bootsrelic = \.@rung < 3 \? (\d+) : (\d+);', text).groups())
+    one = {name: int(re.search(r'\.%s = (\d+);' % name, text)[1]) for name in
+           ('Plain', 'FormPrice', 'SwapPrice', 'SlotPrice', 'FinalPrice')}
+    return {
+        'base': one['Plain'], 'forms': array(text, '.Forms'), 'slotted': array(text, '.Slotted'),
+        'stats': array(text, '.Stat$'), 'formPrice': [crystal, one['FormPrice']],
+        'swapPrice': [crystal, one['SwapPrice']], 'slotPrice': [crystal, one['SlotPrice']],
+        'kinds': array(text, '.Kind$'), 'enchants': array(text, '.Enchants'),
+        'enchantPrices': [[spell, n] for n in array(text, '.EnchantPrice')],
+        'finals': array(text, '.Finals'), 'finalPrice': [spell, one['FinalPrice']],
+    }
+
+
 def render():
-    relics, instances, hatter, guides = ((ROOT / 'npc/custom' / name).read_text(encoding='utf-8') for name in
-                                         ('relics.txt', 'memory_instances.txt', 'hatter.txt', 'instances.txt'))
+    relics, instances, hatter, guides, ladder = (
+        (ROOT / 'npc/custom' / name).read_text(encoding='utf-8') for name in
+        ('relics.txt', 'memory_instances.txt', 'hatter.txt', 'instances.txt', 'temporal_boots.txt'))
+    boots_of = int(re.search(r'\.BootsOf = (\d+);', relics)[1])
     guide = dict(re.findall(r'"F_GuideMenu", (\d), "([^"]+)"', guides))
     camp = dict(re.findall(r'"a(\d)_camp", "\w+", "([^"]+)"', (ROOT / 'deploy/maps.py').read_text(encoding='utf-8')))
     table = {name: array(instances, f'$@Mem{name}') for name in ('Label$', 'Act', 'Boss', 'BossLv', 'Relic', 'RelicN',
@@ -83,6 +102,7 @@ def render():
                                                         array(relics, '.Price$'), array(relics, '.Base'))
                         if of == index],
             'hats': [{**hats[hat], 'camp': camp[sold]} for hat, (of, sold) in HATS.items() if of == index],
+            **({'boots': boots(ladder)} if index == boots_of else {}),
         })
     return data
 

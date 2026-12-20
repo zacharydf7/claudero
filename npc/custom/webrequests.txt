@@ -54,7 +54,8 @@ function	script	F_WebApply	{
 	setarray .@kinds$, "ParagonSpend", "ParagonReset", "HallDonate", "ShardBuy", "ShardUp", "StoneSell", "StoneMarks",
 		"Refine", "Reforge", "Fuse", "PullCards", "Salvage", "SalvageOne", "Craft", "Reset", "StatUp", "SkillUp", "SkillPlan",
 		"AlbumRegister", "AlbumRank", "AlbumTrade", "AlbumSalvage", "LockerBuy", "LockerGrow", "LockerName",
-		"LockerKinds", "RestockBuy", "LootKeep", "RelicBuy", "RelicDust", "UniqueBuy";
+		"LockerKinds", "RestockBuy", "LootKeep", "RelicBuy", "RelicDust", "RelicBoots",
+		"CaneDust", "UniqueBuy";
 	@web_ok = 0;
 	if (inarray(.@kinds$, .@kind$) < 0)
 		.@msg$ = "The game doesn't know that request.";

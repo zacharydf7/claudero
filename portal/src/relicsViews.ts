@@ -7,13 +7,18 @@ import { haveIn } from "./crafting.ts";
 import type { Database } from "./database.ts";
 import { holdingPlaces, itemIcon, itemLink } from "./databaseViews.ts";
 import { JOURNAL_STYLE } from "./journalViews.ts";
-import { MAX_RELIC_TRADE, relicClears, relicHours, type RelicInstance } from "./relics.ts";
-import type { AccountCharacter, ItemHolding, WebRequest } from "./store.ts";
+import { bootsUpgrades, CANDY_CANE, MAX_RELIC_TRADE, type RelicBoots, relicClears, relicHours, type RelicInstance }
+  from "./relics.ts";
+import type { AccountCharacter, ItemHolding, ItemStack, WebRequest } from "./store.ts";
 import { count, requestLog } from "./views.ts";
 
-/** What a signed-in account's page shows: its relics and reward bases, and the character that trades. */
+/** What a signed-in account's page shows: its relics and reward bases, the character that trades, the Temporal Boots
+ * it wears, and whether Candy Canes trade for Shard Dust now. */
 export type RelicsView = { holdings: ItemHolding[]; characters: AccountCharacter[]; character: AccountCharacter | null;
-  requests: WebRequest[] };
+  requests: WebRequest[]; boots: ItemStack | null; canes: boolean };
+
+/** What each rung of the boots' ladder adds. */
+const RUNGS = ["", "Stat", "Card slot", "Enchant", "Power"];
 
 /** The exchange. `view` is null for a visitor. `error` says why a request was refused. */
 export function relicsPage(data: RelicInstance[], db: Database, runs: Runs, view: RelicsView | null, reloadSeconds = 0,
@@ -69,7 +74,33 @@ export function relicsPage(data: RelicInstance[], db: Database, runs: Runs, view
       ${instance.hats.map((hat) => html`<tr><td class="pic">${icon(hat.id)}</td><td>${link(hat.id)}</td>
         <td>${needs(hat.price)}<p class="muted">And ${count(hat.zeny)} zeny, at the Hatter in ${hat.camp}.</p></td>
         <td>${effort(instance, hat.price)}</td>${character ? html`<td></td>` : ""}</tr>`)}
-    </tbody></table></div>`;
+    </tbody></table>${instance.boots ? ladder(instance, instance.boots) : ""}</div>`;
+  const ladder = (instance: RelicInstance, boots: RelicBoots) => {
+    const rungs: [string, [number, number][]][] = [["A stat for a plain pair", [boots.formPrice]],
+      ["Changing the stat", [boots.swapPrice]], ["A card slot", [boots.slotPrice]],
+      ...boots.enchantPrices.map((price, i): [string, [number, number][]] => [`Enchant, tier ${i + 1}`, [price]]),
+      ["A power, after tier 4", [boots.finalPrice]]];
+    const worn = view?.boots;
+    const level = db.item.get(boots.forms[0])?.level ?? 0;
+    return html`<h3>Upgrading Temporal Boots</h3>
+      <p>The ${instance.guide} takes a worn pair up one step at a time. Nothing breaks, and the pair keeps its refine
+        level, card and bonuses.</p>
+      <table class="data"><thead><tr><th>Step</th><th>Price</th><th>Solo clears and hours</th></tr></thead><tbody>
+        ${rungs.map(([step, price]) => html`<tr><td>${step}</td><td>${needs(price)}</td>
+          <td>${effort(instance, price)}</td></tr>`)}</tbody></table>
+      ${character && worn?.itemId === boots.base && character.baseLevel < level ? html`<p class="muted">Boots with a stat
+        need base level ${level} to wear, so ${character.name} can't upgrade them yet.</p>`
+        : character && worn ? html`<p>${character.name} wears ${link(worn.itemId)}${worn.cards.slice(2).filter(Boolean)
+        .map((id, i) => html`${i ? " and " : ", with "}${link(id)}`)}.</p>
+        ${trade("RelicBoots", html`<input type="hidden" name="uid" value="${worn.uniqueId}">
+          <div><label for="boots-upgrade">Upgrade</label><select id="boots-upgrade" name="upgrade">${
+          bootsUpgrades(boots, worn).map(({ rung, pick, item, price: [relic, amount] }) =>
+            html`<option value="${rung},${pick}">${RUNGS[rung]}: ${rung === 3
+              ? `${boots.kinds[pick]}, tier ${boots.enchants.indexOf(item) % boots.enchantPrices.length + 1} (${name(item)})`
+              : name(item)}, for ${count(amount)} ${name(relic)}</option>`)
+          }</select></div>`, "Upgrade")}`
+        : character ? html`<p class="muted">Put a pair on to upgrade it here.</p>` : ""}`;
+  };
   return html`<style>${raw(JOURNAL_STYLE)}</style>
     ${error ? html`<p class="error">${error}</p>` : ""}
     <p>Each Memory Instance pays its own relics at every clear. The guide who opens it trades them for the rewards below,
@@ -86,7 +117,9 @@ export function relicsPage(data: RelicInstance[], db: Database, runs: Runs, view
       <h3>Trade for Shard Dust</h3>${trade("RelicDust", html`
         <div><label for="dust-relic">Relic</label><select id="dust-relic" name="item">${data.map((instance) =>
           html`<optgroup label="${instance.instance}">${instance.relics.map((relic) =>
-            html`<option value="${relic.id}">${name(relic.id)}: ${relic.dust} dust each</option>`)}</optgroup>`)}</select>
+            html`<option value="${relic.id}">${name(relic.id)}: ${relic.dust} dust each</option>`)}</optgroup>`)}
+          ${view!.canes ? html`<optgroup label="Christmas"><option value="${CANDY_CANE.id}">${name(CANDY_CANE.id)}: ${
+            CANDY_CANE.dust} dust each (you have ${count(have(CANDY_CANE.id))})</option></optgroup>` : ""}</select>
         </div>
         <div><label for="dust-amount">How many</label><input id="dust-amount" name="amount" type="number" min="1"
           max="${MAX_RELIC_TRADE}" value="1" required></div>`, "Trade")}` : ""}
@@ -104,8 +137,13 @@ export function relicsPage(data: RelicInstance[], db: Database, runs: Runs, view
 }
 
 function tradeText(data: RelicInstance[], name: (id: number) => string, request: WebRequest) {
-  const [item, amount] = request.arg.split(",").map(Number);
+  const [item, amount, pick] = request.arg.split(",").map(Number);
+  if (request.kind === "CaneDust") return `${count(item * CANDY_CANE.dust)} Shard Dust for ${count(item)} ${name(CANDY_CANE.id)}`;
   if (request.kind === "RelicBuy") return name(item);
+  if (request.kind === "RelicBoots") {
+    const boots = data.find((instance) => instance.boots)!.boots!;
+    return `Temporal Boots: ${["", boots.stats[pick], "a card slot", boots.kinds[pick], name(boots.finals[pick])][amount]}`;
+  }
   const dust = data.flatMap((instance) => instance.relics).find((relic) => relic.id === item)?.dust ?? 0;
   return `${count(amount * dust)} Shard Dust for ${count(amount)} ${name(item)}`;
 }

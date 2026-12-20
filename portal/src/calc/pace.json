@@ -3285,6 +3285,13 @@
    "instance": "Old Glast Heim",
    "clears": 60,
    "hours": 14.5
+  },
+  {
+   "item": 2499,
+   "name": "Temporal Boots",
+   "instance": "Old Glast Heim",
+   "clears": 10,
+   "hours": 2.42
   }
  ],
  "refines": [

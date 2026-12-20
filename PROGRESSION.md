@@ -452,7 +452,7 @@ Builds: relic exchanges at the other five Memory Instances, their exclusive uniq
 camps, Old Glast Heim's own custom upgrade ladder in place of the official enchant NPCs, the new Marks and Candy Cane
 sinks, and every exchange on the portal.
 
-- [ ] Every currency has at least one repeatable sink (a test lists each currency and its sinks)
+- [x] Every currency has at least one repeatable sink (deploy/test_currencies.py lists each currency and its sinks)
 - [ ] Each exclusive unique has a relic price on the 15-hour rule. The prices are in, but every instance's run counts as
   14.5 minutes, the one clear logged so far: tick this once each has three clears of its own
 - [x] Every portal leads to one fixed place

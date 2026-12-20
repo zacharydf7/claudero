@@ -133,6 +133,7 @@ trade relics (npc/custom/relics.txt, F_WebRelicBuy), and so does the portal's Re
 | Last Apostle's Seal (Sealed Shrine) | 180 Cursed Baphomet Doll | 60 |
 | Shade of the Root-Gnawer (Nidhogg's Nest) | 190 Darkred Scale Piece | 59 |
 | Vest of the Borrowed Hour (Old Glast Heim) | 360 Temporal Crystal | 60 |
+| Temporal Boots, plain (Old Glast Heim) | 60 Temporal Crystal | 10 |
 | Night Nurse's Lamp | 300 Ancient Grudge | 52 |
 | Bayani Bangungot Boots of Nightmare | 60 Ancient Grudge, 2 Piece of Bangungot's Spirit, the plain boots | 11 |
 | Bangungot Agimat Tattoo | 60 Ancient Grudge, 3 Bangungot Doll | 11 |
@@ -142,6 +143,14 @@ trade relics (npc/custom/relics.txt, F_WebRelicBuy), and so does the portal's Re
 Prices follow two rules: every reward takes at least 10 clears on average, and each unique takes the median player at
 most about 15 hours. portal/test/calc.test.ts checks both, at the run lengths the server logs. An instance with fewer
 than three logged clears goes by the other Memory Instances' median, so check its price again once it has three.
+
+Old Glast Heim's official enchant NPCs stand where players can't go, so its guide and the Relics page upgrade a worn pair
+of Temporal Boots instead (npc/custom/temporal_boots.txt): a stat (30 Temporal Crystal, 15 to change it), a card slot (45),
+an enchant in four tiers (10, 25, 50 and 100 Coagulated Spell) and a power (150). Nothing is random and nothing breaks,
+and all of it takes about 37 clears, the plain pair included. Every class can wear them, as any can run the instance. The
+official stat powers (+200 to a stat) would raise some builds' average damage by half or more once a player can pick one,
+so they're tuned down: in the calculator each adds about 3 to 14% to the class that gains most from it. Muscle Fool's DEF
+and Speed of Light's ASPD and FLEE are cut too, by eye.
 
 ## 5. Assets we can reuse (question 2)
 

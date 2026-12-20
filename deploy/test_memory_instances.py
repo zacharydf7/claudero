@@ -5,6 +5,8 @@ import re
 import unittest
 from pathlib import Path
 
+import yaml
+
 ROOT = Path(__file__).resolve().parent.parent
 SCRIPT = ROOT / 'npc/custom/memory_instances.txt'
 
@@ -135,6 +137,26 @@ class RelicTests(unittest.TestCase):
 
         self.assertGreater(len(exits), 5)
         self.assertEqual(exits - set(re.findall(r'"(\w+)"', caught)), set())
+
+    def test_boots_should_go_up_the_official_rungs_when_the_guide_upgrades_them(self):
+        official = (ROOT / 'npc/re/merchants/OldGlastHeim_merchants.txt').read_text(encoding='utf-8')
+        boots = next(run['boots'] for run in self.DATA if 'boots' in run)
+        slots = {int(a): int(b) for a, b in re.findall(r'case (\d+):\tcallsub\( S_Slot,(\d+) \);', official)}
+        tiers = [[int(n) for n in re.search(r'setarray \.@enchant_%d\[0\],([\d,]+);' % tier, official)[1].split(',')]
+                 for tier in range(1, 5)]
+
+        self.assertEqual([slots[form] for form in boots['forms']], boots['slotted'])
+        self.assertEqual(boots['enchants'], [tier[kind] for kind in range(6) for tier in tiers])
+        powers = re.search(r'F_Rand",(4875[\d,]+)\)', official)[1]
+        self.assertEqual(boots['finals'], [int(n) for n in powers.split(',')])
+
+    def test_boots_should_fit_every_class_when_the_guide_gives_them_a_stat(self):
+        text = (ROOT / 'db/import/item_db.yml').read_text(encoding='utf-8')
+        items = {item['Id']: item for item in yaml.safe_load(text)['Body']}
+        boots = next(run['boots'] for run in self.DATA if 'boots' in run)
+        for form in boots['forms'] + boots['slotted']:
+            with self.subTest(form):
+                self.assertEqual((items[form]['Jobs'], items[form]['Classes']), ({'All': True}, {'All': True}))
 
     def test_relics_should_stay_in_the_bag_when_their_instance_is_run(self):
         # The Sealed Shrine takes every Token of Apostle from whoever goes down, for one, so that can't be its relic.

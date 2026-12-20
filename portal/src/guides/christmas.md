@@ -94,8 +94,8 @@ Killing the Blizzard Knight or Krampus earns its trophy in your account's Guild 
 
 ## After December
 
-Only Santa and the Workshop Elf rest until next December, so Santa's quests, his daily present and candy cane trades
-and the Elf's crafting wait until then. The four costume hats and the Elf's three pieces of gear come only from them,
+Only Santa's quests, daily present and shop and the Workshop Elf's crafting stop until next December. Until then, Santa
+trades leftover candy canes for Shard Dust, 1 for 1, and so does the [Relics page](/relics). The four costume hats and the Elf's three pieces of gear come only from Santa and the Elf,
 so the [Events](/events) page lists them and marks the ones each character carries or you keep in Kafra storage, a
 Storehouse tab or a locker.
 Everything else stays all year: Lutie, the Snowfield and the Toy Factory, their monsters and everything they drop

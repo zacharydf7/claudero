@@ -192,6 +192,18 @@ def hatter(tables, ventures):
     tables.sources[album].append(row('Hatter', EVERY_CAMP, note='free once every album set of all five acts is full'))
 
 
+def boots_upgrades(tables, guide, boots):
+    """Old Glast Heim's upgrades for the Temporal Boots: a stat, a card slot, then enchants and a power."""
+    for form, slotted in zip(boots['forms'], boots['slotted']):
+        tables.trade('Relics', guide, [boots['formPrice'], [boots['base'], 1]], form)
+        tables.trade('Relics', guide, [boots['slotPrice'], [form, 1]], slotted)
+    note = 'set in a worn pair of Temporal Boots'
+    for at, enchant in enumerate(boots['enchants']):
+        tables.trade('Relics', guide, [boots['enchantPrices'][at % len(boots['enchantPrices'])]], enchant, note=note)
+    for power in boots['finals']:
+        tables.trade('Relics', guide, [boots['finalPrice']], power, note=note)
+
+
 def relics(tables, data):
     """The relic exchange (deploy/relics/build.py), and what each clear and chest pays."""
     for run in data:
@@ -201,6 +213,8 @@ def relics(tables, data):
             tables.trade('Relics', guide, reward['price'] + base, reward['id'])
         for relic in run['relics']:
             tables.trade('Relics', guide, [[relic['id'], 1]], DUST, amount=relic['dust'])
+        if 'boots' in run:
+            boots_upgrades(tables, guide, run['boots'])
         paid, amount = run['pays']
         tables.sources[paid].append(row(run['instance'], 'Every clear', amount=amount, note='for each player inside'))
         tables.sources[paid].append(row(run['instance'], 'The locked chest', amount=run['chest'],
@@ -213,6 +227,8 @@ def christmas(tables):
     shop = section(santa, 'S_Shop')
     uniques = array(santa, 'Uniques')
     candy = int(re.search(r'F_Have\((\d+)\);', shop)[1])
+    tables.trade('Santa Claus', 'Lutie, January to November', [[candy, 1]], DUST,
+                 amount=int(re.search(r'\$@CaneDust = (\d+);', npcs['Christmas'])[1]))
     for item, cost in zip(array(shop, '@items'), array(shop, '@costs')):
         if item:
             tables.trade('Santa Claus', LUTIE, [[candy, cost]], item)

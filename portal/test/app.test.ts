@@ -67,6 +67,7 @@ const DATABASE = indexDatabase({
     // A Celestial unique and a piece whose bonuses fuse into it.
     { id: 61503, name: "Shade's Mantle", type: "Armor", level: 105, weight: 1, locations: ["Garment"],
       description: ["^178C8CTier 5 Celestial Unique^000000", "Feint Bomb leaves a second image"] },
+    { id: 22000, name: "Temporal Str Boots", type: "Armor", level: 99, weight: 60, locations: ["Shoes"], description: [] },
     { id: 2503, name: "Muffler", type: "Armor", level: 120, weight: 1, locations: ["Garment"], description: [] },
   ],
   monsters: [PORING, { ...PORING, id: 1063, name: "Lunatic", race: "Brute", drops: [], rolls: [],
@@ -180,7 +181,10 @@ const RELICS: RelicInstance[] = [{ instance: "Bangungot Hospital", guide: "Old D
   rewards: [{ id: 1201, price: [[909, 30]] }, { id: 61010, price: [[909, 10]], base: 4001 }],
   hats: [{ id: 60018, price: [[909, 20]], zeny: 300000, camp: "Hunter's Rest" }] },
 { instance: "Endless Tower", guide: "Wyrm Hunter in Skyreach", boss: 1956, bossLevel: 99, run: "Mem1", pays: [60001, 3],
-  chest: 5, relics: [{ id: 60001, dust: 4, perClear: 3 }], rewards: [{ id: 61503, price: [[60001, 24]] }], hats: [] }];
+  chest: 5, relics: [{ id: 60001, dust: 4, perClear: 3 }], rewards: [{ id: 61503, price: [[60001, 24]] }], hats: [],
+  boots: { base: 2499, forms: [22000, 22001], slotted: [22006, 22009], stats: ["Str", "Int"], formPrice: [60001, 30],
+    swapPrice: [60001, 15], slotPrice: [60001, 45], kinds: ["Spell", "Luck"], enchants: [4814, 4813, 4752, 4753],
+    enchantPrices: [[60001, 10], [60001, 25]], finals: [4875, 4876], finalPrice: [60001, 150] } }];
 
 const PARAGON: ParagonData = {
   cap: 50, from: 99, every: 2, fees: 0, paths: ["Might"],
@@ -989,6 +993,48 @@ test("relics_ShouldRefuseTheTrade_WhenGivenWhatTheGuideDoesNotTradeOrAnotherAcco
     assert.equal((await post("/relics/trade", fields as Record<string, string>, cookie)).status, 400);
   }
   assert.equal(store.requests.length, 0);
+});
+
+test("relics_ShouldQueueAnUpgrade_WhenTheWornBootsCanTakeIt", async () => {
+  const { get, post, signIn, store } = setup();
+  const cookie = await signIn();
+  store.characters = [{ ...CHARACTER, accountId: 2000000, online: false }];
+  store.inventories.set(150000, [{ ...STACK, itemId: 22000, equip: 0x40, uniqueId: "77", cards: [0, 0, 0, 4814] }]);
+  const body = await (await get("/relics", cookie)).text();
+  assert.match(body, /<option value="1,1">Stat: Item 22001, for 15 /);
+  assert.match(body, /<option value="3,0">Enchant: Spell, tier 2 \(Item 4813\), for 25 /);
+  // The power comes after the last tier.
+  assert.doesNotMatch(body, /<option value="4,0">/);
+  const send = (uid: string, upgrade: string) =>
+    post("/relics/trade", { char: "150000", kind: "RelicBoots", uid, upgrade }, cookie);
+  assert.equal((await send("77", "4,0")).status, 400);
+  assert.equal((await send("78", "2,0")).status, 400);
+  assert.equal((await send("77", "2,0")).status, 302);
+  assert.deepEqual(store.requests.map((r) => [r.kind, r.arg]), [["RelicBoots", "77,2,0"]]);
+  assert.match(await (await get("/relics", cookie)).text(), /Temporal Boots: a card slot<\/span>/);
+});
+
+test("relics_ShouldOfferNoUpgrade_WhenTheCharacterIsTooLowForAStat", async () => {
+  const { get, signIn, store } = setup();
+  const cookie = await signIn();
+  store.inventories.set(150000, [{ ...STACK, itemId: 2499, equip: 0x40, uniqueId: "77", cards: [0, 0, 0, 0] }]);
+  for (const [baseLevel, offered] of [[98, false], [99, true]] as const) {
+    store.characters = [{ ...CHARACTER, accountId: 2000000, online: false, baseLevel }];
+    const body = await (await get("/relics", cookie)).text();
+    assert.equal(body.includes('<option value="1,0">'), offered);
+    assert.equal(body.includes("need base level 99 to wear"), !offered);
+  }
+});
+
+test("relics_ShouldTradeCandyCanes_WhenSantasShopIsClosed", async () => {
+  for (const [now, status, kinds] of [[MARCH, 302, ["CaneDust"]], [DECEMBER, 400, []]] as const) {
+    const { post, signIn, store } = setup(undefined, undefined, () => now);
+    const cookie = await signIn();
+    store.characters = [{ ...CHARACTER, accountId: 2000000, online: false }];
+    const sent = await post("/relics/trade", { char: "150000", kind: "RelicDust", item: "60016", amount: "7" }, cookie);
+    assert.equal(sent.status, status);
+    assert.deepEqual(store.requests.map((r) => r.kind), kinds);
+  }
 });
 
 test("relics_ShouldKeepTheTrade_WhenItsCharacterIsOnline", async () => {
@@ -3257,7 +3303,7 @@ test("events_ShouldShowSantasQuestsAndTheAccountsProgress_WhenTheEventIsRunning"
   assert.match(body, /<li>Item 60019<\/li>/);
   assert.match(body, /<li class="up">Item 60066 \(Suyin or storage has one\)<\/li>/);
   assert.match(body, /<li class="up">Item 60067 \(Suyin or storage has one\)<\/li>/);
-  assert.match(body, /Santa and the Elf leave when December ends/);
+  assert.match(body, /crafting stop when December ends/);
 });
 
 test("events_ShouldShowWhenTheEventStartsAndWhatLastsOrEnds_WhenItIsNotRunning", async () => {
@@ -3270,7 +3316,7 @@ test("events_ShouldShowWhenTheEventStartsAndWhatLastsOrEnds_WhenItIsNotRunning",
   assert.doesNotMatch(body, /Santa's quests<\/h2>|Today's present|% done/);
   assert.match(body, /aria-label="Character"/);
   assert.match(body, /<h2>Ends with the event<\/h2>[\s\S]*?1 of 1 done by Suyin \(The Stolen Presents\)\./);
-  assert.match(body, /Santa and the Elf come back next December\./);
+  assert.match(body, /the Elf's crafting come back next December\./);
   assert.match(body, /<h2>Respawns<\/h2>/);
 });
 

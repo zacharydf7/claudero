@@ -74,5 +74,39 @@ The hospital's relics also buy official gear:
   Boots of Nightmare from your bag, with no refine, cards or bonuses.
 - **Bangungot Agimat Tattoo:** 60 Ancient Grudge and 3 Bangungot Doll.
 
+Old Glast Heim's relics buy a plain pair of **Temporal Boots** for 60 Temporal Crystal, and its guide can
+upgrade them.
+
 Every relic also trades for **Shard Dust**; the [Relics page](/relics) lists how much each is worth. The Hatter in
 Hunter's Rest makes the **Nurse Cap** from the hospital's relics (see the [Hatter guide](/guide/hatter)).
+
+### Upgrading Temporal Boots
+
+Wear a pair and talk to the guide who opens Old Glast Heim, the Pearl Diver in Vinehaven. Choose **Memory Instances**,
+**Trade relics**, **Old Glast Heim**, then **Upgrade Temporal Boots**. You can also use the [Relics page](/relics). You
+pick every upgrade yourself and nothing can fail. The boots keep their refine level, card and bonuses, and any class can
+wear them, from base level 99 once they have a stat.
+
+- **A stat:** 30 Temporal Crystal makes a plain pair Str, Int, Agi, Vit, Dex or Luk boots. Changing the stat later
+  costs 15.
+- **A card slot:** 45 Temporal Crystal.
+- **An enchant:** Fighting Spirit, Archery, Spell, Vitality, Attack Speed or Luck, raised through four tiers for 10, 25,
+  50 and 100 Coagulated Spell. You can change its kind as you raise it, or pay 100 again to change it at the top.
+- **A power:** once the enchant reaches its fourth tier, 150 Coagulated Spell adds one of the powers below.
+  Changing it costs the same again.
+
+Each power has a small chance to start:
+
+- **Bear's Power:** STR +60 for 5 seconds when a physical attack hits you.
+- **Muscle Fool:** DEF +300 for 5 seconds when a physical attack hits you.
+- **Hawkeye:** DEX +20 for 5 seconds when you hit with a physical attack.
+- **Speed of Light:** ASPD +20% and FLEE +30 for 5 seconds when you hit with a physical attack.
+- **Runaway Magic:** INT +40 for 10 seconds when you hit with magic.
+- **Lucky Day:** LUK +60 for 5 seconds when you hit with any attack.
+
+The card slot and the enchant only need a stat first, so take them in either order.
+
+## Candy Canes
+
+Outside December, leftover candy canes trade for Shard Dust, 1 for 1, on the [Relics page](/relics) or with Santa Claus
+in Lutie (see the [Christmas guide](/guide/christmas)).

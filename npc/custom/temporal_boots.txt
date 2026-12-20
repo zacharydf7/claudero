@@ -1,0 +1,178 @@
+//===== Temporal Boots =======================================
+//= Old Glast Heim's upgrade ladder (PROGRESSION.md, phase 6). The official enchant NPCs stand where players can't go,
+//= so the guide who opens the instance does their work instead (F_RelicMenu in relics.txt), as does the portal's Relics
+//= page (webrequests.txt). A worn pair goes up one rung at a time, for the instance's two relics. Nothing can fail or
+//= break, and the pair keeps its refine level, card and bonuses. db/import/item_db.yml opens the boots to every class
+//= and tunes the powers. The plain pair is one of the guide's rewards.
+//= deploy/relics/build.py copies the tables below to the portal, so rerun it after changing them.
+//============================================================
+
+-	script	Temporal Boots	-1,{
+	end;
+
+OnInit:
+	.Plain = 2499;
+	// Temporal Str, Int, Agi, Vit, Dex and Luk Boots, then the same with a card slot.
+	setarray .Forms, 22000, 22001, 22002, 22003, 22004, 22005;
+	setarray .Slotted, 22006, 22009, 22010, 22007, 22008, 22011;
+	setarray .Stat$, "Str", "Int", "Agi", "Vit", "Dex", "Luk";
+	// Temporal Crystals: for a plain pair's stat, for another stat later, and for the card slot.
+	.FormPrice = 30;
+	.SwapPrice = 15;
+	.SlotPrice = 45;
+	// The enchants, which fill the fourth card slot as the official ones do: each kind's four tiers, and each tier's
+	// price in Coagulated Spells.
+	setarray .Kind$, "Fighting Spirit", "Archery", "Spell", "Vitality", "Attack Speed", "Luck";
+	setarray .Enchants, 4808, 4820, 4821, 4822, 4832, 4833, 4834, 4835, 4814, 4813, 4812, 4826, 4741, 4742, 4861, 4862,
+		4869, 4872, 4873, 4881, 4752, 4753, 4754, 4755;
+	setarray .EnchantPrice, 10, 25, 50, 100;
+	// The last rung fills the third card slot: Bear's Power, Runaway Magic, Speed of Light, Muscle Fool, Hawkeye and
+	// Lucky Day, for Coagulated Spells.
+	setarray .Finals, 4875, 4876, 4877, 4878, 4879, 4880;
+	.FinalPrice = 150;
+	end;
+}
+
+// F_BootsRung <rung>, <pick>: what taking the worn pair up a rung would do: 1 sets its stat to .Stat$[<pick>], 2 opens
+// its card slot, 3 raises its enchant a tier as .Kind$[<pick>] and 4 gives it .Finals[<pick>]. Returns why it can't, or
+// "" after setting @bootsnext (0 with no pair worn) to the new pair's item ID, @bootscard2 and @bootscard3 to its third and fourth card slots,
+// and @bootsrelic and @bootsprice to the relic it takes and how many.
+function	script	F_BootsRung	{
+	.@rung = getarg(0);
+	.@pick = getarg(1);
+	.@npc$ = "Temporal Boots";
+	@bootsnext = 0;
+	copyarray .@forms, getvariableofnpc(.Forms, .@npc$), 6;
+	copyarray .@slotted, getvariableofnpc(.Slotted, .@npc$), 6;
+	.@worn = getequipid(EQI_SHOES);
+	.@hasslot = inarray(.@slotted, .@worn) >= 0;
+	.@form = inarray(.@forms, .@worn);
+	if (.@hasslot)
+		.@form = inarray(.@slotted, .@worn);
+	if (.@form < 0 && .@worn != getvariableofnpc(.Plain, .@npc$))
+		return "Put your Temporal Boots on first.";
+	if (.@rung < 1 || .@rung > 4 || .@pick < 0 || .@pick > 5)
+		return "That isn't one of the boots' upgrades.";
+	if (.@rung > 1 && .@form < 0)
+		return "The plain pair needs a stat first.";
+	@bootsnext = .@worn;
+	@bootscard2 = getequipcardid(EQI_SHOES, 2);
+	@bootscard3 = getequipcardid(EQI_SHOES, 3);
+	@bootsrelic = .@rung < 3 ? 6607 : 6608;	// Temporal Crystal, Coagulated Spell
+	copyarray .@enchants, getvariableofnpc(.Enchants, .@npc$), 24;
+	.@at = inarray(.@enchants, @bootscard3);
+	.@tier = .@at < 0 ? 0 : .@at % 4 + 1;
+	switch (.@rung) {
+	case 1:
+		if (.@pick == .@form)
+			return "They already have that stat.";
+		@bootsnext = .@hasslot ? .@slotted[.@pick] : .@forms[.@pick];
+		.@level = getiteminfo(@bootsnext, ITEMINFO_EQUIPLEVELMIN);
+		if (BaseLevel < .@level)
+			return "Boots with a stat need base level " + .@level + " to wear. Come back then.";
+		@bootsprice = .@form < 0 ? getvariableofnpc(.FormPrice, .@npc$) : getvariableofnpc(.SwapPrice, .@npc$);
+		break;
+	case 2:
+		if (.@hasslot)
+			return "They already have a card slot.";
+		@bootsnext = .@slotted[.@form];
+		@bootsprice = getvariableofnpc(.SlotPrice, .@npc$);
+		break;
+	case 3:
+		// At the top tier, another kind takes the top tier's price again.
+		if (.@tier == 4 && .@at / 4 == .@pick)
+			return "That enchant is as strong as it gets.";
+		.@next = .@tier == 4 ? 3 : .@tier;
+		@bootscard3 = .@enchants[.@pick * 4 + .@next];
+		@bootsprice = getelementofarray(getvariableofnpc(.EnchantPrice, .@npc$), .@next);
+		break;
+	case 4:
+		if (.@tier < 4)
+			return "Their enchant has to reach its fourth tier first.";
+		.@final = getelementofarray(getvariableofnpc(.Finals, .@npc$), .@pick);
+		if (@bootscard2 == .@final)
+			return "They already have that power.";
+		@bootscard2 = .@final;
+		@bootsprice = getvariableofnpc(.FinalPrice, .@npc$);
+		break;
+	}
+	return "";
+}
+
+// F_WebRelicBoots "<unique ID>,<rung>,<pick>": takes the attached player's worn pair up a rung (F_BootsRung), with the
+// relics from the bag, Kafra storage and bought lockers. The unique ID is the pair's as the portal showed it. Returns
+// what happened, and sets @web_ok on an upgrade. The guide calls it too.
+function	script	F_WebRelicBoots	{
+	explode(.@arg$, getarg(0), ",");
+	.@refusal$ = callfunc("F_BootsRung", atoi(.@arg$[1]), atoi(.@arg$[2]));
+	if (.@refusal$ != "")
+		return .@refusal$;
+	if (getequipuniqueid(EQI_SHOES) != .@arg$[0])
+		return "You're wearing another pair now, so nothing was changed or paid.";
+	.@price$ = @bootsprice + " " + getitemname(@bootsrelic);
+	// The engine can't count or take from a storage window that's open.
+	if (storagecountitem(@bootsrelic) < 0)
+		return "Close your Kafra storage in the game, then try again.";
+	if (F_Have(@bootsrelic) < @bootsprice)
+		return "That takes " + .@price$ + ", and you have " + F_Have(@bootsrelic) + ".";
+	if (!checkweight(@bootsnext, 1))
+		return "You're carrying too much to upgrade them. Make some room first.";
+	F_Take(@bootsrelic, @bootsprice);
+	.@what$ = atoi(.@arg$[1]) == 3 ? getitemname(@bootscard3) : atoi(.@arg$[1]) == 4 ? getitemname(@bootscard2)
+		: atoi(.@arg$[1]) == 2 ? "a card slot" : getitemname(@bootsnext);
+	.@on = callfunc("F_SwapWorn", EQI_SHOES, @bootsnext, @bootscard2, @bootscard3);
+	logmes "Relic trade: " + .@price$ + " for " + .@what$ + " (Temporal Boots)";
+	@web_ok = 1;
+	return "Boots upgraded: " + .@what$ + " for " + .@price$ + "." + (.@on ? "" : " They're in your bag.");
+}
+
+// F_BootsMenu "<guide>": the guide's dialog for the ladder.
+function	script	F_BootsMenu	{
+	.@guide$ = "[" + getarg(0) + "]";
+	.@npc$ = "Temporal Boots";
+	mes .@guide$;
+	callfunc "F_BootsRung", 1, 0;
+	if (!@bootsnext) {
+		mes "Old Glast Heim's relics can wake the Temporal Boots. Put a pair on and I'll work on them. I can trade you a "
+			+ "plain pair, too.";
+		close;
+	}
+	mes "I can take your " + getequipname(EQI_SHOES) + " further. Nothing breaks, and they keep their refine level, card "
+		+ "and bonuses.";
+	mes "You have " + F_Have(6607) + " " + getitemname(6607) + " and " + F_Have(6608) + " " + getitemname(6608) + ".";
+	next;
+	.@rung = select("Choose their stat:Open a card slot:Raise their enchant:Give them a power:Never mind");
+	if (.@rung == 5)
+		close;
+	if (.@rung != 2) {
+		for (.@i = 0; .@i < 6; .@i++) {
+			// A pick the pair can't take shows why once it's chosen.
+			if (.@rung == 1)
+				.@name$ = getelementofarray(getvariableofnpc(.Stat$, .@npc$), .@i);
+			else if (.@rung == 3)
+				.@name$ = getelementofarray(getvariableofnpc(.Kind$, .@npc$), .@i);
+			else
+				.@name$ = getitemname(getelementofarray(getvariableofnpc(.Finals, .@npc$), .@i));
+			.@menu$ += .@name$ + ":";
+		}
+		.@pick = select(.@menu$ + "Never mind") - 1;
+		if (.@pick == 6)
+			close;
+	}
+	mes .@guide$;
+	.@refusal$ = callfunc("F_BootsRung", .@rung, .@pick);
+	if (.@refusal$ != "") {
+		mes .@refusal$;
+		close;
+	}
+	.@uid$ = getequipuniqueid(EQI_SHOES);
+	.@new = .@rung == 3 ? @bootscard3 : .@rung == 4 ? @bootscard2 : @bootsnext;
+	mes "<ITEM>" + getitemname(.@new) + "<INFO>" + .@new + "</INFO></ITEM>" + (.@rung == 2 ? ", with a card slot" : "");
+	mes "That takes " + @bootsprice + " " + getitemname(@bootsrelic) + ".";
+	next;
+	if (select("Do it:Never mind") == 2)
+		close;
+	mes .@guide$;
+	mes callfunc("F_WebRelicBoots", .@uid$ + "," + .@rung + "," + .@pick);
+	close;
+}

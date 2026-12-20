@@ -1480,6 +1480,93 @@ Body:
       bonus bHealPower,15;
       bonus bHealPower2,15;
       bonus bAddItemHealRate,15;
+  # The Temporal Boots' upgrades (npc/custom/temporal_boots.txt, #193). Anyone can run Old Glast Heim, so every class can
+  # wear the boots, and the powers are tuned for a player who picks one: officially +200 to a stat or +1000 DEF, at random,
+  # with a drain.
+  - Id: 22000
+    Jobs:
+      All: true
+    Classes:
+      All: true
+  - Id: 22001
+    Jobs:
+      All: true
+    Classes:
+      All: true
+  - Id: 22002
+    Jobs:
+      All: true
+    Classes:
+      All: true
+  - Id: 22003
+    Jobs:
+      All: true
+    Classes:
+      All: true
+  - Id: 22004
+    Jobs:
+      All: true
+    Classes:
+      All: true
+  - Id: 22005
+    Jobs:
+      All: true
+    Classes:
+      All: true
+  - Id: 22006
+    Jobs:
+      All: true
+    Classes:
+      All: true
+  - Id: 22007
+    Jobs:
+      All: true
+    Classes:
+      All: true
+  - Id: 22008
+    Jobs:
+      All: true
+    Classes:
+      All: true
+  - Id: 22009
+    Jobs:
+      All: true
+    Classes:
+      All: true
+  - Id: 22010
+    Jobs:
+      All: true
+    Classes:
+      All: true
+  - Id: 22011
+    Jobs:
+      All: true
+    Classes:
+      All: true
+  - Id: 4875
+    Script: |
+      autobonus2 "{ bonus bStr,60; }",20,5000,BF_WEAPON,"{ specialeffect2 EF_POTION_BERSERK; }";
+    UnEquipScript: ""
+  - Id: 4876
+    Script: |
+      autobonus "{ bonus bInt,40; }",15,10000,BF_MAGIC,"{ specialeffect2 EF_LAMADAN; }";
+    UnEquipScript: ""
+  - Id: 4877
+    Script: |
+      autobonus "{ bonus bAspdRate,20; bonus bFlee,30; }",10,5000,BF_WEAPON,"{ specialeffect2 EF_FLASHER; }";
+    UnEquipScript: ""
+  - Id: 4878
+    Script: |
+      autobonus2 "{ bonus bDef,300; }",20,5000,BF_WEAPON,"{ specialeffect2 EF_MAGNUMBREAK; }";
+    UnEquipScript: ""
+  - Id: 4879
+    Script: |
+      autobonus "{ bonus bDex,20; }",20,5000,BF_WEAPON,"{ specialeffect2 EF_FLASHER; }";
+    UnEquipScript: ""
+  - Id: 4880
+    Script: |
+      autobonus "{ bonus bLuk,60; }",15,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_MVP; }";
+    UnEquipScript: ""
   # Crafting shards (npc/custom/crafting.txt), dropped by npc/custom/loot.txt; also a currency between players, so NPC
   # shops don't buy them. Client names and sprites are in client-patch/SystemEN/itemInfo_C.lua. Shards show a pillar
   # of light when dropped: blue for the common Awakening Shard, green for rarer ones and red for the rarest.

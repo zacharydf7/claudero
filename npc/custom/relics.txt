@@ -21,12 +21,13 @@ OnInit:
 	setarray .Dust, 5, 4, 5, 5, 1, 5, 15, 2, 1;
 	// What the guides trade for them: each reward, its instance, its price as "relic,amount,...", and the plain item
 	// it's made from, if any. The instances' uniques, with the hospital's Bayani Bangungot Boots of Nightmare and
-	// Bangungot Agimat Tattoo.
-	setarray .Rewards, 61543, 61544, 61545, 61546, 61517, 2492, 2911, 61547;
-	setarray .RewardOf, 0, 1, 2, 3, 4, 4, 4, 5;
+	// Bangungot Agimat Tattoo, and Old Glast Heim's Temporal Boots, which its guide then upgrades (temporal_boots.txt).
+	setarray .Rewards, 61543, 61544, 61545, 61546, 61517, 2492, 2911, 61547, 2499;
+	setarray .RewardOf, 0, 1, 2, 3, 4, 4, 4, 5, 5;
 	setarray .Price$, "968,180", "6000,240", "6004,180", "6091,190", "6499,300", "6499,60,6524,2", "6499,60,6517,3",
-		"6607,360";
-	setarray .Base, 0, 0, 0, 0, 0, 2491, 0, 0;
+		"6607,360", "6607,60";
+	setarray .Base, 0, 0, 0, 0, 0, 2491, 0, 0, 0;
+	.BootsOf = 5;	// the instance whose guide upgrades the boots
 	end;
 }
 
@@ -133,9 +134,12 @@ function	script	F_RelicMenu	{
 	next;
 	for (.@i = 0; .@i < getarraysize(.@rewards); .@i++)
 		.@menu$ += getitemname(.@rewards[.@i]) + ":";
-	.@pick = select(.@menu$ + "Shard Dust:Never mind") - 1;
-	if (.@pick > getarraysize(.@rewards))
+	.@pick = select(.@menu$ + "Shard Dust:" + (getarg(1) == getvariableofnpc(.BootsOf, "Relics") ?
+		"Upgrade Temporal Boots" : "") + ":Never mind") - 1;
+	if (.@pick > getarraysize(.@rewards) + 1)
 		close;
+	if (.@pick > getarraysize(.@rewards))
+		callfunc "F_BootsMenu", getarg(0);
 	if (.@pick < getarraysize(.@rewards)) {
 		mes .@guide$;
 		mes "<ITEM>" + getitemname(.@rewards[.@pick]) + "<INFO>" + .@rewards[.@pick] + "</INFO></ITEM>";

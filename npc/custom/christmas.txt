@@ -40,6 +40,7 @@ xm_toy02	mapflag	loadevent
 	end;
 
 OnInit:
+	$@CaneDust = 1;	// what a Candy Cane trades for while Santa's shop is closed (F_WebCaneDust)
 	setarray $@A6Maps$, "xm_town", "xm_fild01", "xm_toy01", "xm_toy02";
 	setarray $@A6Names$, "Lutie", "Lutie Snowfield", "Toy Factory F1", "Toy Factory F2";
 	setarray $@A6MinLevel, 0, 40, 43, 46;
@@ -152,6 +153,31 @@ xm_town,145,132,4	duplicate(Event Courier)	Event Courier#xm	4_M_REINDEER
 xm_town,155,132,4	duplicate(Healer)	Healer#xm	909
 xm_town,158,128,4	duplicate(Tool Dealer#camp)	Tool Dealer#xm	53
 
+// F_WebCaneDust "<amount>": trades the attached player's Candy Canes for Shard Dust, from January to November, while
+// Santa's shop is closed. They come from the bag, Kafra storage and bought lockers. Returns what happened, and sets
+// @web_ok on a trade. Santa calls it, and so does the portal (webrequests.txt).
+function	script	F_WebCaneDust	{
+	.@n = atoi(getarg(0));
+	if (gettime(DT_MONTH) == DECEMBER)
+		return "Santa's shop is open all December, so spend your candy canes there.";
+	if (.@n < 1)
+		return "Choose how many candy canes to trade.";
+	// The engine can't count or take from a storage window that's open.
+	if (storagecountitem(60016) < 0)
+		return "Close your Kafra storage in the game, then trade again.";
+	.@have = F_Have(60016);
+	if (.@have < .@n)
+		return "You have " + .@have + " candy cane" + (.@have == 1 ? "" : "s") + ", not " + .@n + ".";
+	.@dust = .@n * $@CaneDust;
+	if (!checkweight(60006, .@dust))
+		return "You can't carry that much more Shard Dust.";
+	F_Take(60016, .@n);
+	getitem 60006, .@dust;
+	logmes "Relic trade: " + .@n + " " + getitemname(60016) + " for " + .@dust + " Shard Dust";
+	@web_ok = 1;
+	return .@dust + " Shard Dust for " + .@n + " candy cane" + (.@n == 1 ? "" : "s") + ".";
+}
+
 // Santa Claus gives the event's quests one after another, as the Camp Elder does Act 1's (act1_quests.txt), and
 // keeps the candy-cane shop, the daily present (#XmasPresent, the last day an account took one) and the Horn trade.
 xm_town,150,135,4	script	Santa Claus#xm	4_M_SANTA,{
@@ -160,6 +186,21 @@ xm_town,150,135,4	script	Santa Claus#xm	4_M_SANTA,{
 	mes "[Santa Claus]";
 	if (gettime(DT_MONTH) != DECEMBER) {
 		mes "Christmas is over for this year, and the elves are fast asleep. Come back in December!";
+		.@have = F_Have(60016);
+		if (!.@have)
+			close;
+		mes "Still got candy canes? I'll give you " + $@CaneDust + " Shard Dust for each. My shop takes them again in "
+			+ "December, if you'd rather wait.";
+		next;
+		if (select("Trade some candy canes:Keep them") == 2)
+			close;
+		mes "[Santa Claus]";
+		mes "How many? You have " + .@have + ".";
+		next;
+		if (input(.@n, 1, .@have))
+			close;
+		mes "[Santa Claus]";
+		mes callfunc("F_WebCaneDust", .@n + "");
 		close;
 	}
 	// A finished quest is handed in first.

@@ -53,8 +53,9 @@ import {
 } from "./journalViews.ts";
 import { GEAR_LOCKER, LOCKER_MARKS, lockerRequest, nextLocker } from "./lockers.ts";
 import type { LooksData } from "./looks.ts";
+import { EQUIP_BITS } from "./calc/character.ts";
 import type { Runs } from "./calc/runs.ts";
-import { isRelicTrade, MAX_RELIC_TRADE, type RelicInstance } from "./relics.ts";
+import { bootsUpgrades, CANDY_CANE, isBoots, isRelicTrade, MAX_RELIC_TRADE, type RelicInstance } from "./relics.ts";
 import { relicsPage } from "./relicsViews.ts";
 import { currentLootKeep, LOOT_KEEP_KEYS, lootKeepArg, lootKeepChange, lootKeepList } from "./lootKeep.ts";
 import { marketCard, marketPage, SALES_SHOWN } from "./marketViews.ts";
@@ -376,20 +377,31 @@ export function createApp(options: AppOptions): Hono<Env> {
 
   app.get("/crafting", (c) => showCrafting(c));
 
+  /** Whether Candy Canes trade for Shard Dust: while Santa's shop is closed. */
+  const canesTrade = () => !eventState(CALENDAR.christmas.month, now()).running;
+
+  /** The Temporal Boots a character wears, which Old Glast Heim's guide upgrades. */
+  const wornBoots = async (accountId: number, character: AccountCharacter | undefined | null) => {
+    const ladder = relics.find((instance) => instance.boots)?.boots;
+    if (!character || !ladder) return null;
+    return (await store.characterItems(accountId, character.charId, "inventory"))
+      .find((s) => s.equip & EQUIP_BITS.EQI_SHOES && isBoots(ladder, s.itemId)) ?? null;
+  };
+
   // The relic exchange, after a refused request with its `error`; `charId` or ?char= picks the character that trades.
   // It reloads as the crafting page does.
   const showRelics = async (c: Context<Env>, charId: number | null = null, error: string | null = null) => {
     const account = c.get("account");
     if (!account) return page(c, "Relics", relicsPage(relics, database, runs, null));
     const [holdings, characters, requests] = await Promise.all([
-      store.itemHoldings(account.accountId, relics.flatMap((instance) => [
-        ...instance.relics.map((relic) => relic.id), ...instance.rewards.flatMap((reward) => reward.base ?? [])])),
+      store.itemHoldings(account.accountId, [CANDY_CANE.id, ...relics.flatMap((instance) => [
+        ...instance.relics.map((relic) => relic.id), ...instance.rewards.flatMap((reward) => reward.base ?? [])])]),
       store.accountCharacters(account.accountId), store.webRequests(account.accountId, REQUESTS_READ)]);
     const character = characters.find((ch) => ch.charId === charId) ?? chosenCharacter(c, characters);
     const mine = requests.filter((r) => isRelicTrade(r.kind) && r.charId === character?.charId);
     const reload = !error && character?.online && mine.some(settling) ? PENDING_REFRESH_SECONDS : 0;
-    return page(c, "Relics", relicsPage(relics, database, runs, { holdings, characters, character, requests: mine },
-      reload, error), error ? 400 : 200, reload);
+    return page(c, "Relics", relicsPage(relics, database, runs, { holdings, characters, character, requests: mine,
+      boots: await wornBoots(account.accountId, character), canes: canesTrade() }, reload, error), error ? 400 : 200, reload);
   };
 
   app.get("/relics", (c) => showRelics(c));
@@ -1283,16 +1295,24 @@ export function createApp(options: AppOptions): Hono<Env> {
         [pick.stack.itemId, ...pick.stack.options.flat()].join(","), back);
   });
 
-  // A Trade button on the Relics page: a reward, or Shard Dust for some relics.
+  // A Trade button on the Relics page: a reward, Shard Dust for some relics or Candy Canes, or an upgrade for the worn
+  // Temporal Boots.
   app.post("/relics/trade", async (c) => {
     const { accountId } = me(c);
     const form = await c.req.parseBody();
     const [charId, item, amount] = [form.char, form.item, form.amount].map(wholeNumber);
     const character = (await store.accountCharacters(accountId)).find((ch) => ch.charId === charId);
-    const arg = form.kind === "RelicBuy"
+    const ladder = relics.find((instance) => instance.boots)?.boots;
+    const boots = form.kind === "RelicBoots" ? await wornBoots(accountId, character) : null;
+    const enough = amount !== null && amount >= 1 && amount <= MAX_RELIC_TRADE;
+    const canes = form.kind === "RelicDust" && item === CANDY_CANE.id;
+    const arg = ladder && boots && form.uid === boots.uniqueId
+      ? bootsUpgrades(ladder, boots).some(({ rung, pick }) => `${rung},${pick}` === form.upgrade)
+        && `${boots.uniqueId},${form.upgrade}`
+      : form.kind === "RelicBuy"
       ? relics.some((instance) => instance.rewards.some((reward) => reward.id === item)) && String(item)
-      : form.kind === "RelicDust" && amount !== null && amount >= 1 && amount <= MAX_RELIC_TRADE
-        && relics.some((instance) => instance.relics.some((relic) => relic.id === item)) && `${item},${amount}`;
+      : canes ? enough && canesTrade() && String(amount)
+      : form.kind === "RelicDust" && enough && relics.some((instance) => instance.relics.some((relic) => relic.id === item)) && `${item},${amount}`;
     if (!character || !arg) return showRelics(c, charId, "That trade isn't valid. Reload the page and try again.");
     const pending = (await store.webRequests(accountId, REQUESTS_READ))
       .filter((r) => isRelicTrade(r.kind) && r.state === "pending").length;
@@ -1300,7 +1320,7 @@ export function createApp(options: AppOptions): Hono<Env> {
       return showRelics(c, charId, `You have ${pending} relic trades waiting for the game. Take some back, or try `
         + "again once they're applied.");
     }
-    await store.addWebRequest(accountId, character.charId, form.kind as WebRequest["kind"], arg);
+    await store.addWebRequest(accountId, character.charId, canes ? "CaneDust" : form.kind as WebRequest["kind"], arg);
     return c.redirect(`/relics?char=${character.charId}#requests`);
   });
 
