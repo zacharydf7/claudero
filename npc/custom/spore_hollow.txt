@@ -107,7 +107,7 @@ OnInit:
 	.BloomPatches = 20;	// Glowcaps#sh0 to #sh19 below
 	// The bloom's music, and the hollow's own (deploy/maps.py) to bring back at its end
 	.BloomBGM$ = "128";
-	.MapBGM$ = "143";
+	.MapBGM$ = "evermore_a1_spore_hollow";
 	// The Glowfly swarms of the map's spawns (act1.txt): a bloom adds half as many again around them.
 	setarray .SwarmX, 230, 212, 211, 250, 195, 170, 176, 168, 228, 164, 170, 155, 157, 176, 155;
 	setarray .SwarmY, 294, 334, 298, 294, 335, 322, 290, 304, 325, 235, 263, 281, 253, 295, 224;

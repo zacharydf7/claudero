@@ -264,8 +264,8 @@ OnInit:
 	.Duration = 1200;
 	.TokenKills = 50;
 	// The event's music, and the woods' own (deploy/maps.py) to bring back at dawn.
-	.EventBGM$ = "40";
-	.MapBGM$ = "84";
+	.EventBGM$ = "evermore_a1_witching_hour";
+	.MapBGM$ = "evermore_a1_haunted_woods";
 	// The extra monsters, as <monster> <count> pairs: the Lost Woodsmen, Grave Spores, Wisps and Ghost Wolves of the
 	// map's spawns (act1.txt) once more, and two Lantern Ghosts.
 	setarray .Extra, 31100, 30, 31101, 15, 31102, 14, 31103, 12, 31109, 2;

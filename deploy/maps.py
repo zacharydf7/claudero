@@ -73,19 +73,21 @@ def rift_name(act, i):
 
 # (map, copy of, name shown in the client, or None for "Memory Rift: " plus the original's name, music: a track in
 # the client's BGM folder, or None for the original's).
-# The client has many tracks that pre-renewal never plays, from later episodes' maps.
+# The client has many tracks that pre-renewal never plays, from later episodes' maps. Act 1's own tracks
+# (evermore_a1_*) ship in client-patch/BGM/.
 CLONES = [
-    ("a1_camp", "pay_arche", "Hunter's Rest", 126),  # New World Order (Midgard expedition camp)
-    ("a1_fild01", "pay_fild08", "Greenwood Road", 205),  # Root and Root and Another Root (Yggdrasil roots)
-    ("a1_fild02", "pay_fild01", "Spore Hollow", 143),  # Mother Earth (Dewata's jungle)
-    ("a1_den", "orcsdun01", "Rotwood Den", 127),  # Mystic Haze (Manuk's fields)
-    ("a1_fild03", "pay_fild02", "Wolfrun Hills", 179),  # Echoes of Nature
-    ("a1_fild04", "pay_fild07", "Haunted Woods", 84),  # Niflheim's theme
-    # The Moonlit Hollows: a cave (Brasilis' waterfall caves) that leads down into a royal tomb (Luoyang's).
-    ("a1_dun01", "bra_dun02", "Moonlit Hollows F1", None),
-    ("a1_dun02", "lou_dun01", "Moonlit Hollows F2", None),
-    ("a1_dun03", "lou_dun02", "Moonlit Hollows F3", None),
-    ("a1_dun04", "lou_dun03", "Moonlit Hollows F4", 166),  # Brutal Ritual
+    ("a1_camp", "pay_arche", "Hunter's Rest", "evermore_a1_hunters_rest"),
+    ("a1_fild01", "pay_fild08", "Greenwood Road", "evermore_a1_road_ahead"),
+    ("a1_fild02", "pay_fild01", "Spore Hollow", "evermore_a1_spore_hollow"),
+    ("a1_den", "orcsdun01", "Rotwood Den", "evermore_a1_rotwood_den"),
+    ("a1_fild03", "pay_fild02", "Wolfrun Hills", "evermore_a1_territory_of_the_wolf"),
+    ("a1_fild04", "pay_fild07", "Haunted Woods", "evermore_a1_haunted_woods"),
+    # The Moonlit Hollows: a cave (Brasilis' waterfall caves) that leads down into a royal tomb (Luoyang's). The first
+    # three floors share a track, and the Moonlit Lady's court has its own.
+    ("a1_dun01", "bra_dun02", "Moonlit Hollows F1", "evermore_a1_moonlit_hollows"),
+    ("a1_dun02", "lou_dun01", "Moonlit Hollows F2", "evermore_a1_moonlit_hollows"),
+    ("a1_dun03", "lou_dun02", "Moonlit Hollows F3", "evermore_a1_moonlit_hollows"),
+    ("a1_dun04", "lou_dun03", "Moonlit Hollows F4", "evermore_a1_moonlit_lady"),
     # Act 2, in the desert: a frontier town, canyon fields and a buried sun temple reached through volcanic caves.
     ("a2_camp", "harboro1", "Dunewatch", None),
     ("a2_fild01", "rockrdg1", "Sunscorch Flats", None),
@@ -157,7 +159,7 @@ CLONES = [
     # The acts' repeatable instances (npc/custom/instances.txt): flooded caverns under the Rotwood Den, vaults under a
     # sphinx, a coral sea cave, the prison under Lanternhold's gallows, and a dragon's hoard cave. In all five, the
     # objectives are a short walk from the entrance.
-    ("a1_deep", "bra_dun01", "Rotwood Depths", 127),  # Mystic Haze, like the Rotwood Den
+    ("a1_deep", "bra_dun01", "Rotwood Depths", "evermore_a1_rotwood_den"),  # the Rotwood Den's
     ("a2_deep", "2@cata", "Sphinx Vaults", None),
     ("a3_deep", "mal_dun01", "Coral Depths", None),
     ("a4_deep", "gl_in01", "Gallows Jail", None),
@@ -187,7 +189,7 @@ CLONES += [(name, source, shown, None) for name, source, shown, _ in WAYSTONES]
 # King's Feast takes place in a village overrun by Porings near Hunter's Rest, and the Forgotten Mines in a collapsed
 # mine below Lanternhold.
 CLONES += [
-    ("a1_feast", "payon", "Mossbrook", None),
+    ("a1_feast", "payon", "Mossbrook", "evermore_a1_mossbrook"),
     ("a4_mines", "ein_dun01", "The Forgotten Mines", None),
 ]
 
@@ -249,12 +251,12 @@ CLONES += [
 ]
 # Fallowfield Farms (npc/custom/act1.txt, #199): a farm off Greenwood Road, Act 1's, last for the same reason.
 CLONES += [
-    ("a1_fild05", "gef_fild05", "Fallowfield Farms", None),
+    ("a1_fild05", "gef_fild05", "Fallowfield Farms", "evermore_a1_fallowfield_farms"),
 ]
 # Mossgate Gardens (npc/custom/act1.txt, #200): overgrown gardens around an old ruin, between Spore Hollow and Wolfrun
 # Hills, Act 1's, last for the same reason.
 CLONES += [
-    ("a1_fild06", "ayo_fild01", "Mossgate Gardens", None),
+    ("a1_fild06", "ayo_fild01", "Mossgate Gardens", "evermore_a1_mossgate_gardens"),
 ]
 
 BEGIN = "// --- Custom maps, written by deploy/maps.py ---"

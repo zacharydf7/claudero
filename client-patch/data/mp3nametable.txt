@@ -1491,16 +1491,16 @@ pvp_y_room.rsw#bgm\\52.mp3#
 pvp_2vs2.rsw#bgm\\02.mp3#
 pvp_room.rsw#bgm\\52.mp3#
 // --- Custom maps, written by deploy/maps.py ---
-a1_camp.rsw#bgm\\126.mp3#
-a1_fild01.rsw#bgm\\205.mp3#
-a1_fild02.rsw#bgm\\143.mp3#
-a1_den.rsw#bgm\\127.mp3#
-a1_fild03.rsw#bgm\\179.mp3#
-a1_fild04.rsw#bgm\\84.mp3#
-a1_dun01.rsw#bgm\\135.mp3#
-a1_dun02.rsw#bgm\\80.mp3#
-a1_dun03.rsw#bgm\\80.mp3#
-a1_dun04.rsw#bgm\\166.mp3#
+a1_camp.rsw#bgm\\evermore_a1_hunters_rest.mp3#
+a1_fild01.rsw#bgm\\evermore_a1_road_ahead.mp3#
+a1_fild02.rsw#bgm\\evermore_a1_spore_hollow.mp3#
+a1_den.rsw#bgm\\evermore_a1_rotwood_den.mp3#
+a1_fild03.rsw#bgm\\evermore_a1_territory_of_the_wolf.mp3#
+a1_fild04.rsw#bgm\\evermore_a1_haunted_woods.mp3#
+a1_dun01.rsw#bgm\\evermore_a1_moonlit_hollows.mp3#
+a1_dun02.rsw#bgm\\evermore_a1_moonlit_hollows.mp3#
+a1_dun03.rsw#bgm\\evermore_a1_moonlit_hollows.mp3#
+a1_dun04.rsw#bgm\\evermore_a1_moonlit_lady.mp3#
 a2_camp.rsw#bgm\\171.mp3#
 a2_fild01.rsw#bgm\\172.mp3#
 a2_crypt.rsw#bgm\\113.mp3#
@@ -1559,7 +1559,7 @@ xm_toy01.rsw#bgm\\58.mp3#
 xm_toy02.rsw#bgm\\58.mp3#
 guild_hall.rsw#bgm\\66.mp3#
 market.rsw#bgm\\139.mp3#
-a1_deep.rsw#bgm\\127.mp3#
+a1_deep.rsw#bgm\\evermore_a1_rotwood_den.mp3#
 a2_deep.rsw#bgm\\124.mp3#
 a3_deep.rsw#bgm\\146.mp3#
 a4_deep.rsw#bgm\\42.mp3#
@@ -1867,7 +1867,7 @@ ws_clock.rsw#bgm\\60.mp3#
 ws_pyramid.rsw#bgm\\22.mp3#
 ws_ship.rsw#bgm\\17.mp3#
 ws_geffen.rsw#bgm\\21.mp3#
-a1_feast.rsw#bgm\\14.mp3#
+a1_feast.rsw#bgm\\evermore_a1_mossbrook.mp3#
 a4_mines.rsw#bgm\\88.mp3#
 lab_f1.rsw#bgm\\69.mp3#
 lab_f2.rsw#bgm\\105.mp3#
@@ -1885,6 +1885,6 @@ a2_glass02.rsw#bgm\\105.mp3#
 a2_sealed.rsw#bgm\\22.mp3#
 a3_tide01.rsw#bgm\\78.mp3#
 a3_tide02.rsw#bgm\\63.mp3#
-a1_fild05.rsw#bgm\\23.mp3#
-a1_fild06.rsw#bgm\\81.mp3#
+a1_fild05.rsw#bgm\\evermore_a1_fallowfield_farms.mp3#
+a1_fild06.rsw#bgm\\evermore_a1_mossgate_gardens.mp3#
 // --- End of custom maps ---
