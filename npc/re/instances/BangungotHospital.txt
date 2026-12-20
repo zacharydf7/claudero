@@ -847,6 +847,14 @@ OnEnable1:
 	donpcevent instance_npcname("#Summon Pillar_time") + "::OnEnable";
 	monster 'map_name$,131,157,"Pillar of Spirit",2327,1,instance_npcname("#Summon Pillar") + "::OnMyMobDead";
 	setunitdata $@mobid[0], UMOB_KILLEVENT, 1;	// Custom: its kill clears the run (memory_instances.txt) and drops loot
+	// Custom: each hit takes 1 HP whatever its damage, and few classes alone land the official 250 in its 30 seconds.
+	// The slowest land about 0.94 plain attacks a second (the level 99+ Arch Bishop in the portal's benchmarks), so it has
+	// 20 HP a player and doesn't dodge. Its HP comes first: lowering UMOB_MAXHP below a monster's HP overflows
+	// (status_set_maxhp) and heals it to about 2 billion.
+	.@hp = min(250, 20 * max(1, getmapusers('map_name$)));
+	setunitdata $@mobid[0], UMOB_FLEE, 1;
+	setunitdata $@mobid[0], UMOB_HP, .@hp;
+	setunitdata $@mobid[0], UMOB_MAXHP, .@hp;
 	end;
 OnEnable3:
 	enablenpc instance_npcname("#Boss Room Exit");

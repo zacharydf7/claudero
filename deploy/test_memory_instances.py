@@ -81,6 +81,17 @@ class RelicTests(unittest.TestCase):
         self.assertIn("if ('BossFell)\n\t\tsetunitdata $@mobid[0], UMOB_DROPRATE, 0;", script)
         self.assertIn("'BossFell = 1;", script)
 
+    def test_pillar_should_break_to_one_players_hits_when_they_come_alone(self):
+        script = (ROOT / 'npc/re/instances/BangungotHospital.txt').read_text(encoding='utf-8')
+        most, each = map(int, re.search(r"\.@hp = min\((\d+), (\d+) \* max\(1, getmapusers\('map_name\$\)\)\);",
+                                        script).groups())
+
+        # The slowest plain attacks in the level 99+ benchmarks, 0.94 a second, with 8 of its 30 seconds to reach it.
+        self.assertLessEqual(each, 0.94 * 22)
+        self.assertIn('setunitdata $@mobid[0], UMOB_FLEE, 1;', script)
+        self.assertEqual(most, 250)
+        self.assertRegex(script, r'UMOB_HP, \.@hp;\n\tsetunitdata \$@mobid\[0\], UMOB_MAXHP, \.@hp;')
+
     def test_pillar_should_run_the_kill_hooks_when_it_spawns(self):
         script = (ROOT / 'npc/re/instances/BangungotHospital.txt').read_text(encoding='utf-8')
 

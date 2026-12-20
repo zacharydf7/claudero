@@ -118,9 +118,10 @@ stars or Adventure Board entry.
 
 **Relics (#193).** Bangungot Hospital is the pilot for PROGRESSION.md's relic exchanges; phase 6 gives the other five
 theirs. It has no cooldown, and a run ends when Bangungot's Pillar of Spirit breaks, not when he falls: a pillar left
-standing brings him back, and after his first fall he leaves nothing. Each clear pays everyone inside 3 Ancient Grudge,
-his locked chest holds 5 more and a targeted cache for a Fortune charge, and the pillar drops the hospital's unique, the
-Night Nurse's Lamp, 2% of the time. The guide trades relics (npc/custom/relics.txt, F_WebRelicBuy), and so does the
+standing brings him back, and after his first fall he leaves nothing. The pillar takes 20 hits for each player inside,
+up to the official 250, which few classes land alone in its 30 seconds. Each clear pays everyone inside 3 Ancient
+Grudge, his locked chest holds 5 more and a targeted cache for a Fortune charge, and the pillar drops the hospital's
+unique, the Night Nurse's Lamp, 2% of the time. The guide trades relics (npc/custom/relics.txt, F_WebRelicBuy), and so does the
 portal's Relics page:
 
 | Reward | Price | Clears alone, near level 115 |

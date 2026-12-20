@@ -9,8 +9,13 @@ in Hunter's Rest opens it under **Memory Instances**, and you can go in alone. I
 and everyone has left, you can start another.
 
 Beating Bangungot isn't the end of it. A **Pillar of Spirit** appears when he falls, and unless you destroy it within
-30 seconds, he comes back. The run is cleared when the pillar breaks. He leaves his drops only the first time he
+30 seconds, he comes back. The run is cleared when the pillar breaks. Bangungot leaves his drops only the first time he
 falls, so letting him return gains nothing.
+
+Only the number of hits on the pillar counts: each takes 1 HP however hard it lands, and the pillar has 20 HP for each
+player inside, up to 250. Plain attacks always count, and so does every hit of skills such as Double Strafe and the
+bolts. Many skills that show several hits, such as Sonic Blow, Judex and Comet, are really one hit split up and do
+nothing to it, so switch to plain attacks if you see no damage.
 
 ## Earning relics
 
