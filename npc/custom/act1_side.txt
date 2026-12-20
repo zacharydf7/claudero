@@ -5,11 +5,11 @@
 //= Falling Star and Roots of Fire are in db/import/quest_db.yml.
 //= The expedition's set item is once per account (F_QuestReward in acts.txt). The Herbalist, the Caravan Hand and the
 //= Fletcher wait by the waypoints in Spore Hollow, Greenwood Road and Wolfrun Hills, the Woodcutter stands by the
-//= Herbalist, the Forager by the waypoint in Mossgate Gardens, the Peddler and the Weaver by the Caravan Hand,
-//= the Old Prospector and the Shieldwright by the Salvager's Apprentice, and the Game Warden and the Stonecutter by the
-//= Fletcher; the others are in Hunter's Rest or where their quest happens. Scout Ylva, on the camp's road south, speaks
-//= only to characters who have beaten Act 5, and so do Brandr and Scout Eir by the waypoints of Emberfall Road and
-//= Emberfall Hollow.
+//= Herbalist, the Forager by the waypoint in Mossgate Gardens, the Peddler by the track to Fallowfield Farms, the Weaver
+//= where Greenwood Road's Briar Spiders start, the Old Prospector and the Shieldwright by the Salvager's Apprentice, and
+//= the Game Warden and the Stonecutter by the Fletcher; the others are in Hunter's Rest or where their quest happens.
+//= Scout Ylva, on the camp's road south, speaks only to characters who have beaten Act 5, and so do Brandr and Scout Eir
+//= by the waypoints of Emberfall Road and Emberfall Hollow.
 //=
 //= Greenwood Road's own side quests are in greenwood.txt.
 //=
@@ -343,7 +343,7 @@ a1_fild04,300,320,4	duplicate(LostCrate)	Lost Crate#3	4_WOODBOX
 
 //===== Cutpurses on the Road ===============================
 
-a1_fild01,37,76,4	script	Peddler	1_M_MERCHANT,{
+a1_fild01,50,114,6	script	Peddler	1_M_MERCHANT,{
 	mes "[Peddler]";
 	switch (checkquest(91011)) {
 	case -1:
@@ -383,7 +383,7 @@ OnInit:
 
 //===== Silk for the Weaver =================================
 
-a1_fild01,33,67,2	script	Weaver	4_F_01,{
+a1_fild01,196,226,4	script	Weaver	4_F_01,{
 	mes "[Weaver]";
 	switch (checkquest(91012)) {
 	case -1:

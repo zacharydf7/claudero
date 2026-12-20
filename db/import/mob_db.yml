@@ -7325,7 +7325,7 @@ Body:
     AttackMotion: 768
     ClientAttackMotion: 576
     DamageMotion: 384
-    Ai: 05
+    Ai: 03
     Drops:
       - Item: Nettle_Stinger
         Rate: 2000

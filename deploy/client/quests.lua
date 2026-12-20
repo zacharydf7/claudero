@@ -186,13 +186,6 @@ QuestInfoList[91030] = {
 	},
 	Summary = "Greenwood Road"
 }
-QuestInfoList[91031] = {
-	Title = "Duckling Days",
-	Description = {
-		"Posy's five ducklings are lost on Greenwood Road. Every few minutes there, one finds you and follows you. Walk each one home to its nest by the farm track, on the west side."
-	},
-	Summary = "Greenwood Road"
-}
 QuestInfoList[91032] = {
 	Title = "Lucky Charm",
 	Description = {
@@ -203,7 +196,7 @@ QuestInfoList[91032] = {
 QuestInfoList[91033] = {
 	Title = "Wanted: The Roadside Gang",
 	Description = {
-		"Beat three Highwayman ambushes on Greenwood Road, and escort one Merchant Caravan from the camp's gate to the end of the road. Then return to the Wanted Board by the Spore Hollow end."
+		"Beat three Highwayman ambushes on Greenwood Road, then return to the Wanted Board by the Spore Hollow end."
 	},
 	Summary = "Greenwood Road"
 }
@@ -342,7 +335,7 @@ QuestInfoList[91052] = {
 	},
 	Summary = "Haunted Woods"
 }
-QuestInfoList[91053] = {
+QuestInfoList[91031] = {
 	Title = "Gourd Gathering",
 	Description = {
 		"Collect 15 Haunted Gourds from the Pumpkin Wraiths and Jack-o'-Lurkers of the Haunted Woods, and bring them to the pumpkin farmer by the east entrance."

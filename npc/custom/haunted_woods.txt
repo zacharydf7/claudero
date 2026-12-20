@@ -1013,7 +1013,7 @@ OnInit:
 // Gourd Gathering. The gourds are quest drops from the Pumpkin Wraiths and Jack-o'-Lurkers.
 a1_fild04,357,299,4	script	Pumpkin Farmer	4_M_MIDDLE1,{
 	mes "[Pumpkin Farmer]";
-	switch (checkquest(91053)) {
+	switch (checkquest(91031)) {
 	case -1:
 		mes "Best pumpkin patch for miles, this was. Then one night they got up and walked into the woods.";
 		mes "Now they float around out there with fire in their faces, cackling. I want my gourds back.";
@@ -1025,7 +1025,7 @@ a1_fild04,357,299,4	script	Pumpkin Farmer	4_M_MIDDLE1,{
 		next;
 		if (select("I'll bring them:Not now") == 2)
 			close;
-		setquest 91053;
+		setquest 91031;
 		mes "[Pumpkin Farmer]";
 		mes "And don't stand near the Jack-o'-Lurkers when they light their fires.";
 		close;
@@ -1034,7 +1034,7 @@ a1_fild04,357,299,4	script	Pumpkin Farmer	4_M_MIDDLE1,{
 			mes "15 Haunted Gourds. You have " + F_Have(60370) + ".";
 			close;
 		}
-		callfunc "F_SideDone", 91053, "#WoodsLegacy", 32, 100, "Gourd Gathering";
+		callfunc "F_SideDone", 91031, "#WoodsLegacy", 32, 100, "Gourd Gathering";
 		F_Take(60370, F_Have(60370));	// Haunted Gourd
 		mes "That's the lot. They've stopped giggling, mostly.";
 		mes "I carved the best one for you. Go on, put it on. Everyone in the woods is wearing one this year.";
@@ -1047,8 +1047,8 @@ a1_fild04,357,299,4	script	Pumpkin Farmer	4_M_MIDDLE1,{
 	}
 
 OnInit:
-	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(91053) == -1";
-	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(91053) == 1 && F_Have(60370, 1) >= 15";
+	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(91031) == -1";
+	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(91031) == 1 && F_Have(60370, 1) >= 15";
 	end;
 }
 

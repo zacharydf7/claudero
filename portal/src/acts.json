@@ -668,23 +668,21 @@
     },
     {
      "id": 91031,
-     "title": "Duckling Days",
+     "title": "Gourd Gathering",
      "kind": "side",
      "daily": false,
-     "giver": "Posy",
-     "place": "Greenwood Road",
-     "area": "Greenwood Road",
-     "description": "Posy's five ducklings are lost on Greenwood Road. Every few minutes there, one finds you and follows you. Walk each one home to its nest by the farm track, on the west side.",
+     "giver": "Pumpkin Farmer",
+     "place": "Haunted Woods",
+     "area": "Haunted Woods",
+     "description": "Collect 15 Haunted Gourds from the Pumpkin Wraiths and Jack-o'-Lurkers of the Haunted Woods, and bring them to the pumpkin farmer by the east entrance.",
      "targets": [],
-     "items": [],
-     "counters": [
-      {
-       "var": "A1Ducks",
-       "count": 5,
-       "label": "ducks",
-       "bits": false
-      }
-     ]
+     "items": [
+      [
+       60370,
+       15
+      ]
+     ],
+     "counters": []
     },
     {
      "id": 91032,
@@ -717,17 +715,10 @@
      "giver": "Wanted Board",
      "place": "Greenwood Road",
      "area": "Greenwood Road",
-     "description": "Beat three Highwayman ambushes on Greenwood Road, and escort one Merchant Caravan from the camp's gate to the end of the road. Then return to the Wanted Board by the Spore Hollow end.",
+     "description": "Beat three Highwayman ambushes on Greenwood Road, then return to the Wanted Board by the Spore Hollow end.",
      "targets": [],
      "items": [],
-     "counters": [
-      {
-       "var": "A1Gang",
-       "count": 4,
-       "label": "gang",
-       "bits": true
-      }
-     ]
+     "counters": []
     },
     {
      "id": 91034,
@@ -1098,24 +1089,6 @@
      "description": "Defeat the Headless Horseman during a Witching Hour, then return to the stablehand by the north entrance of the Haunted Woods.",
      "targets": [],
      "items": [],
-     "counters": []
-    },
-    {
-     "id": 91053,
-     "title": "Gourd Gathering",
-     "kind": "side",
-     "daily": false,
-     "giver": "Pumpkin Farmer",
-     "place": "Haunted Woods",
-     "area": "Haunted Woods",
-     "description": "Collect 15 Haunted Gourds from the Pumpkin Wraiths and Jack-o'-Lurkers of the Haunted Woods, and bring them to the pumpkin farmer by the east entrance.",
-     "targets": [],
-     "items": [
-      [
-       60370,
-       15
-      ]
-     ],
      "counters": []
     }
    ],

@@ -1,10 +1,10 @@
 //===== Greenwood Road ========================================
 //= What happens on Greenwood Road (a1_fild01, act1.txt), the first map with monsters (#199): its monsters' tricks, the
-//= Highwayman Ambushes, the Merchant Caravan and the friendly moments (GreenRoad below), the Trail Warden's First Steps
-//= (seven short tasks that teach the game), the Roadside Tinker's starter gear, the signposts, the Wishing Well and the
-//= road's side quests. The quests' text is in deploy/client/quests.lua and their kill counts and quest drops in
+//= Highwayman Ambushes and the friendly moments (GreenRoad below), the Trail Warden's First Steps
+//= (seven short tasks that teach the game), the Roadside Tinker's starter gear, the signposts, the Wishing Flower and
+//= the road's side quests. The quests' text is in deploy/client/quests.lua and their kill counts and quest drops in
 //= db/import/quest_db.yml. deploy/acts/build.py reads the questinfo lines for the portal's Acts page.
-//= The road stays bright and friendly: nothing here but the ambushes and the caravan's attackers ever starts a fight.
+//= The road stays bright and friendly: nothing here but the ambushes ever starts a fight.
 //============================================================
 
 // F_GreenKill (a kill hook, killhook.txt): the road's kill tricks. A Dew Slime splits into two Dew Droplets 10% of the
@@ -79,7 +79,7 @@ function	script	F_FirstTime	{
 }
 
 //===== The road =============================================
-// One timer, every second, runs the Old Tusker's charge, the Briar Matron's broods, the caravan and the rainbow, and one
+// One timer, every second, runs the Old Tusker's charge, the Briar Matron's broods and the rainbow, and one
 // timer per player gives them a friendly moment every 4 to 7 minutes, or a Highwayman Ambush every 20 to 30.
 -	script	GreenRoad	-1,{
 OnInit:
@@ -88,22 +88,6 @@ OnInit:
 	.TuskerSpeed = 150;	// his own pace (mob_db.yml), since the live one could be a slowed one
 	.ChargeHurt = 20;	// the percent of the target's Max HP a charge takes
 	.BroodEvery = 20;	// seconds between the Briar Matron's broods
-
-	// The caravan's way from the camp's gate to the Spore Hollow end, with a Highwayman attack at two points of it.
-	setarray .RouteX, 42, 50, 58, 66, 74, 82, 90, 98, 106, 114, 122, 130, 138, 146, 154, 162, 170, 178, 186, 194, 202,
-		210, 218, 226, 234, 242, 246;
-	setarray .RouteY, 74, 74, 74, 74, 74, 74, 72, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 76,
-		84, 87;
-	setarray .Stops, 10, 19;
-	.WagonMax = 500;
-	.WagonRest = 7200;	// seconds from one caravan's start to the next
-	.WagonSale = 1800;	// seconds the wagon sells at the end of the road
-	// Right after a restart a caravan's ready.
-	.Wagon = 1;
-
-	// The ducklings' nest (Duckling Nest)
-	.NestX = 52;
-	.NestY = 118;
 
 	// The signposts (Signpost#gw1 to #gw5 below) and their tips
 	setarray .SignX, 47, 112, 139, 74, 170;
@@ -130,7 +114,6 @@ OnTimer1000:
 			soundeffectall .Sounds$[rand(getarraysize(.Sounds$))], 0, .Map$;
 		}
 	}
-	callsub S_Wagon;
 	callsub S_Sweep;
 	if (.RainbowEnd && .@now >= .RainbowEnd) {
 		.RainbowEnd = 0;
@@ -286,117 +269,6 @@ S_Alive:
 	}
 	return .@living;
 
-// S_Wagon: the Merchant Caravan. .Wagon is 0 while the wagon rests, 1 while it waits at the gate for an escort, 2 on
-// the road, 3 while Highwaymen attack it and 4 while it sells at the end of the road. The wagon loses 1 of its
-// .WagonMax HP a second for every Highwayman within 5 cells, so drawing them off helps as much as beating them.
-S_Wagon:
-	if (.Wagon == 1)
-		return;
-	.@now = gettimetick(2);
-	if (.Wagon == 0) {
-		if (.@now >= .WagonNext) {
-			.Wagon = 1;
-			mapannounce .Map$, "Merchant Caravan: Escorts wanted at the camp's gate! The road's been dangerous lately.",
-				bc_map, 0x99DD77;
-		}
-		return;
-	}
-	if (.Wagon == 4) {
-		if (.@now >= .WagonEnd)
-			callsub S_WagonHome;
-		return;
-	}
-	getmapxy(.@m$, .@x, .@y, BL_NPC, "Merchant Wagon#gw");
-	if (.Wagon == 3) {
-		for (.@i = 0; .@i < getarraysize(.Robbers); .@i++) {
-			if (!unitexists(.Robbers[.@i]))
-				continue;
-			getunitdata .Robbers[.@i], .@unit;
-			if (.@unit[UMOB_HP] <= 0)
-				continue;
-			.@left++;
-			if (distance(.@unit[UMOB_X], .@unit[UMOB_Y], .@x, .@y) <= 5)
-				.@near++;
-		}
-		.@was = .WagonHp * 4 / .WagonMax;
-		.WagonHp -= .@near;
-		if (.WagonHp <= 0) {
-			specialeffect EF_SMOKE, AREA, "Merchant Wagon#gw";
-			mapannounce .Map$, "Merchant Caravan: The wagon's wrecked! The merchant limps back to camp.", bc_map, 0xFFAA66;
-			for (.@i = 0; .@i < getarraysize(.Robbers); .@i++)
-				removemonster .Robbers[.@i];
-			callsub S_WagonHome;
-			return;
-		}
-		if (.@left) {
-			if (.WagonHp * 4 / .WagonMax < .@was)
-				npctalk "Merchant : They're tearing it apart! " + .WagonHp * 100 / .WagonMax + "% of her left!",
-					"Merchant Wagon#gw";
-			return;
-		}
-		npctalk "Merchant : That's the last of them. Onward!", "Merchant Wagon#gw";
-		.Wagon = 2;
-	}
-	if (distance(.@x, .@y, .RouteX[.Leg], .RouteY[.Leg]) <= 1) {
-		if (++.Leg == getarraysize(.RouteX)) {
-			callsub S_WagonArrives, .@x, .@y;
-			return;
-		}
-		if (inarray(.Stops, .Leg) >= 0) {
-			npctalk "Merchant : Highwaymen! Keep them off my wagon!", "Merchant Wagon#gw";
-			.@count = rand(4, 6);
-			areamonster .Map$, .@x - 4, .@y - 4, .@x + 4, .@y + 4, "Highwayman", 31124, .@count;
-			deletearray .Robbers;
-			copyarray .Robbers, $@mobid, .@count;
-			callsub S_Watch, .@count, 900;
-			.@n = getareaunits(BL_PC, .Map$, .@x - 14, .@y - 14, .@x + 14, .@y + 14, .@aids);
-			for (.@i = 0; .@n && .@i < .@count; .@i++)
-				unitattack .Robbers[.@i], .@aids[rand(.@n)];
-			.Wagon = 3;
-			return;
-		}
-	}
-	npcwalkto .RouteX[.Leg], .RouteY[.Leg], "Merchant Wagon#gw";
-	return;
-
-// S_WagonHome: takes the wagon back to the camp's gate until the next caravan.
-S_WagonHome:
-	.Wagon = 0;
-	npcstop "Merchant Wagon#gw";
-	movenpc "Merchant Wagon#gw", 40, 78;
-	return;
-
-// S_WagonArrives <x>, <y>: everyone by the wagon has escorted it, and can take a share from the merchant
-// (GreenEscort, which also counts for Wanted: The Roadside Gang).
-S_WagonArrives:
-	.Wagon = 4;
-	.WagonEnd = gettimetick(2) + .WagonSale;
-	mapannounce .Map$, "Merchant Caravan: We made it! Come and get your share, and for the next half hour everything's "
-		+ "20% off.", bc_map, 0x99DD77;
-	.@n = getareaunits(BL_PC, .Map$, getarg(0) - 15, getarg(1) - 15, getarg(0) + 15, getarg(1) + 15, .@aids);
-	for (.@i = 0; .@i < .@n; .@i++) {
-		attachrid .@aids[.@i];
-		GreenEscort = 1;
-		if (checkquest(91033) == 1) {
-			A1Gang |= 8;
-			questinfo_refresh;
-		}
-		detachrid;
-	}
-	return;
-
-// OnSetOff: the attached player sends the waiting wagon on its way (Merchant Wagon).
-OnSetOff:
-	if (.Wagon != 1)
-		end;
-	.Wagon = 2;
-	.Leg = 0;
-	.WagonHp = .WagonMax;
-	.WagonNext = gettimetick(2) + .WagonRest;
-	mapannounce .Map$, "Merchant Caravan: " + strcharinfo(0) + " is riding along. We're off to the end of the road!",
-		bc_map, 0x99DD77;
-	end;
-
 OnPCLoadMapEvent:
 	if (strcharinfo(3) != .Map$ || @greenroad)
 		end;
@@ -406,9 +278,8 @@ OnPCLoadMapEvent:
 	addtimer rand(240, 420) * 1000, strnpcinfo(3) + "::OnMoment";
 	end;
 
-// OnMoment: the attached player's next ambush, if it's time for one, or a moment: travelers, a signpost's tip, a lost
-// duckling or, rarely, a rainbow. During Duckling Days it's always a duckling. The NPCs they show stay cloaked for
-// everyone else, and a duckling that's following someone else turns the moment into a tip.
+// OnMoment: the attached player's next ambush, if it's time for one, or a moment: travelers, a signpost's tip or,
+// rarely, a rainbow. The travelers stay cloaked for everyone else.
 OnMoment:
 	if (strcharinfo(3) != .Map$) {
 		@greenroad = false;
@@ -421,24 +292,14 @@ OnMoment:
 		if (callsub(S_Ambush))
 			end;
 	}
-	if (checkquest(91031) == 1) {
-		callsub S_Duckling;
-		end;
-	}
 	if (!.RainbowEnd && rand(25) == 0) {
 		callsub S_Rainbow;
 		end;
 	}
-	switch (rand(3)) {
-	case 0:
+	if (rand(2))
 		callsub S_Travelers;
-		break;
-	case 1:
-		callsub S_Duckling;
-		break;
-	default:
+	else
 		callsub S_Tip;
-	}
 	end;
 
 // S_Ambush: three Highwaymen jump the attached player, steal 1 to 5 zeny in each second the player loses HP, and run off
@@ -534,54 +395,6 @@ S_Tip:
 	dispbottom "Signpost: " + .Tips$[.@at], 0x99DD77;
 	return;
 
-// S_Duckling: a lost duckling follows the player for up to two minutes. Walked home to its nest by the farm track, it
-// gives them a Clover, and counts for Duckling Days.
-S_Duckling:
-	.@spot = callfunc("F_SpotNear", 2, 5);
-	if (!.@spot || gettimetick(2) < .DuckBusy) {
-		callsub S_Tip;
-		return;
-	}
-	.DuckBusy = gettimetick(2) + 122;
-	movenpc "Duckling#gw", .@spot / 1000, .@spot % 1000;
-	cloakoffnpcself "Duckling#gw";
-	npctalk "Duckling : Peep! Peep?", "Duckling#gw", bc_self;
-	dispbottom "A lost duckling follows you. Walk it home to its nest by the farm track, on the road's west side (marked "
-		+ "on your map).", 0x99DD77;
-	viewpoint 1, .NestX, .NestY, 1990, 0xFFDD33;
-	for (.@t = 0; .@t < 240; .@t++) {
-		sleep2 500;
-		if (!playerattached())
-			end;
-		if (strcharinfo(3) != .Map$)
-			break;
-		getmapxy(.@m$, .@px, .@py, BL_PC);
-		getmapxy(.@m$, .@x, .@y, BL_NPC, "Duckling#gw");
-		if (distance(.@x, .@y, .NestX, .NestY) <= 5) {
-			.@home = true;
-			break;
-		}
-		if (distance(.@x, .@y, .@px, .@py) > 2)
-			npcwalkto .@px, .@py, "Duckling#gw";
-	}
-	npcstop "Duckling#gw";
-	cloakonnpcself "Duckling#gw";
-	viewpoint 2, .NestX, .NestY, 1990, 0xFFDD33;
-	.DuckBusy = 0;
-	if (!.@home) {
-		dispbottom "The duckling wanders off into the grass.", 0x99DD77;
-		return;
-	}
-	specialeffect2 EF_HEAL;
-	getitem 705, 1;	// Clover
-	dispbottom "The duckling scrambles into its nest. There's a Clover by the edge.", 0x99DD77;
-	if (checkquest(91031) == 1) {
-		A1Ducks++;
-		questinfo_refresh;
-		dispbottom "Duckling Days: " + A1Ducks + " of 5 ducklings home.", 0x99DD77;
-	}
-	return;
-
 // S_Rainbow: ten minutes of 5% more drops for everyone on the road.
 S_Rainbow:
 	.RainbowEnd = gettimetick(2) + 600;
@@ -592,7 +405,7 @@ S_Rainbow:
 	return;
 }
 
-// The moments' NPCs, each cloaked until a moment shows it to one player. The client draws 4_LOCKE as a duckling.
+// The travelers, each cloaked until a moment shows it to one player.
 a1_fild01,1,1,4	script	Traveler#gw1	4_M_NOV_HUNT,{
 	end;
 
@@ -601,65 +414,6 @@ OnInit:
 	end;
 }
 a1_fild01,1,1,4	duplicate(Traveler#gw1)	Traveler#gw2	4_F_NOVICE
-a1_fild01,1,1,4	duplicate(Traveler#gw1)	Duckling#gw	4_LOCKE
-
-//===== Merchant Caravan =====================================
-// The wagon itself: it waits at the camp's gate for an escort, sells along the way's end, and hands out the escorts'
-// shares (GreenRoad's S_Wagon moves it).
-a1_fild01,40,78,4	script	Merchant Wagon#gw	4_EP18_WAGON,{
-	.@state = getvariableofnpc(.Wagon, "GreenRoad");
-	mes "[Merchant]";
-	if (GreenEscort) {
-		if (!callfunc("F_QuestRoom")) {
-			mes "Your share won't fit in your bags. Make some room and come back.";
-			close;
-		}
-		mes "Here's your share from the last run, and well earned!";
-		GreenEscort = 0;
-		getexp 400, 250;
-		getitem 60010, 10;	// Health Potion
-		getitem 705, 5;	// Clover
-		if (rand(10) == 0) {
-			.@unique = callfunc("F_ChaseItem", 1, 15, false);
-			callfunc "F_GetUnique", .@unique;
-			callfunc "F_ChaseFound", .@unique, 1, false;
-		}
-		close;
-	}
-	switch (.@state) {
-	case 1:
-		mes "Escorts wanted! The road's been dangerous lately. Highwaymen have the last stretch to Spore Hollow picked " +
-			"clean.";
-		mes "Walk with me to the end of the road and keep them off my wagon, and there's a share in it for you.";
-		next;
-		if (select("I'll walk with you:Not now") == 2)
-			close;
-		close2;
-		doevent "GreenRoad::OnSetOff";	// keeps the player attached
-		end;
-	case 4:
-		mes "We made it! Everything's 20% off until I head back.";
-		close2;
-		callshop "Merchant Wagon#shop", 1;
-		end;
-	case 0:
-		.@wait = max(0, getvariableofnpc(.WagonNext, "GreenRoad") - gettimetick(2));
-		mes "I'm loading up for the next run. I'll be ready in " +
-			(.@wait < 60 ? "a minute" : (.@wait / 60 + 1) + " minutes") + ", and then we leave as soon as there's " +
-			"someone to walk with me.";
-		close;
-	default:
-		mes "Not now! Keep your eyes on the hedges!";
-		close;
-	}
-
-OnInit:
-	npcspeed 400;
-	end;
-}
-// Fly Wings, potions, a Magnifier and plain starter gear at 20% off. No Discount on top, or selling it all to another
-// shop would make zeny.
--	shop	Merchant Wagon#shop	-1,no,601:200,611:32,60010:40,60013:400,2301:8,2401:320,2501:800,2101:400,2220:800,1201:40,1101:80,1301:400,1401:120,1501:96,1601:40,1701:800
 
 //===== First Steps ==========================================
 // The Trail Warden's seven tasks (quests 91022 to 91028), each a small lesson with a useful reward. Nothing waits for
@@ -804,7 +558,7 @@ OnInit:
 	end;
 }
 
-//===== Signposts and the Wishing Well =======================
+//===== Signposts and the Wishing Flower =======================
 a1_fild01,47,78,4	script	Signpost#gw1	2_BOARD1,{
 	mes "[Signpost]";
 	mes getelementofarray(getvariableofnpc(.Tips$, "GreenRoad"), atoi(charat(strnpcinfo(2), 2)) - 1);
@@ -815,20 +569,20 @@ a1_fild01,139,87,4	duplicate(Signpost#gw1)	Signpost#gw3	2_BOARD1
 a1_fild01,74,132,4	duplicate(Signpost#gw1)	Signpost#gw4	2_BOARD1
 a1_fild01,170,236,4	duplicate(Signpost#gw1)	Signpost#gw5	2_BOARD1
 
-// Ten zeny for 5 minutes of 2% more EXP, once an hour. The client has no well, so blue flowers mark it.
-a1_fild01,44,80,4	script	Wishing Well	4_BLUE_FLOWER,{
-	mes "[Wishing Well]";
-	mes "An old stone well, half hidden by blue flowers. Coins glint at the bottom.";
+// Ten zeny for 5 minutes of 2% more EXP, once an hour, out in the quiet east of the road.
+a1_fild01,226,173,4	script	Wishing Flower	4_BLUE_FLOWER,{
+	mes "[Wishing Flower]";
+	mes "A blue flower taller than the grass around it. Coins glint among its roots.";
 	next;
 	if (select("Toss in 10 zeny:Leave it") == 2)
 		close;
-	mes "[Wishing Well]";
+	mes "[Wishing Flower]";
 	if (gettimetick(2) < GreenWish) {
-		mes "The water's still rippling from your last wish. Give it an hour.";
+		mes "Its petals are still closed from your last wish. Give it an hour.";
 		close;
 	}
 	if (getstatus(SC_EXPBOOST)) {
-		mes "You already carry a better blessing than this well can give.";
+		mes "You already carry a better blessing than this flower can give.";
 		close;
 	}
 	if (Zeny < 10) {
@@ -873,7 +627,7 @@ OnInit:
 }
 
 //===== Side quests ==========================================
-// Six quests about the road's monsters and quirks, offered once a character has done the first two of First Steps, or is
+// Five quests about the road's monsters and quirks, offered once a character has done the first two of First Steps, or is
 // past them at level 12. Each gives 100 Legacy XP the first time on the account.
 
 // F_GreenSide: whether the attached player sees the road's side quests yet.
@@ -948,13 +702,14 @@ OnInit:
 			"checkquest(91029) == 1 && !(A1Hives & " + (1 << atoi(charat(strnpcinfo(2), 2))) + ")";
 	end;
 }
-a1_fild01,72,150,4	duplicate(WaspHive)	Wasp Hive#gw0	4_EP17_BASKET
-a1_fild01,85,172,4	duplicate(WaspHive)	Wasp Hive#gw1	4_EP17_BASKET
-a1_fild01,75,195,4	duplicate(WaspHive)	Wasp Hive#gw2	4_EP17_BASKET
-a1_fild01,61,174,4	duplicate(WaspHive)	Wasp Hive#gw3	4_EP17_BASKET
-a1_fild01,70,222,4	duplicate(WaspHive)	Wasp Hive#gw4	4_EP17_BASKET
-a1_fild01,85,235,4	duplicate(WaspHive)	Wasp Hive#gw5	4_EP17_BASKET
-a1_fild01,62,245,4	duplicate(WaspHive)	Wasp Hive#gw6	4_EP17_BASKET
+// 1008 is the Pupa's sprite, a papery cocoon that stands in for a wasp nest.
+a1_fild01,72,150,4	duplicate(WaspHive)	Wasp Hive#gw0	1008
+a1_fild01,85,172,4	duplicate(WaspHive)	Wasp Hive#gw1	1008
+a1_fild01,75,195,4	duplicate(WaspHive)	Wasp Hive#gw2	1008
+a1_fild01,61,174,4	duplicate(WaspHive)	Wasp Hive#gw3	1008
+a1_fild01,70,222,4	duplicate(WaspHive)	Wasp Hive#gw4	1008
+a1_fild01,85,235,4	duplicate(WaspHive)	Wasp Hive#gw5	1008
+a1_fild01,62,245,4	duplicate(WaspHive)	Wasp Hive#gw6	1008
 
 // Monkey Business
 a1_fild01,147,224,4	script	Trinket Seller	1_M_MERCHANT,{
@@ -995,49 +750,6 @@ a1_fild01,147,224,4	script	Trinket Seller	1_M_MERCHANT,{
 OnInit:
 	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(91030) == -1 && F_GreenSide()";
 	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(91030) == 1 && F_Have(60335, 1) >= 5";
-	end;
-}
-
-// Duckling Days. The ducklings come one at a time, as the road's moments (GreenRoad's S_Duckling).
-a1_fild01,50,114,6	script	Posy	4_F_KID2,{
-	mes "[Posy]";
-	if (checkquest(91031) == -1 && !callfunc("F_GreenSide")) {
-		mes "Hi! Papa says I can only talk to people the Trail Warden knows.";
-		close;
-	}
-	switch (checkquest(91031)) {
-	case -1:
-		mes "My ducklings keep running off to see the road! There's five of them and I can't find ANY.";
-		mes "If one starts following you, can you walk it home? Their nest is right here. They're scared of the piglets.";
-		next;
-		if (select("I'll bring them home:Not now") == 2)
-			close;
-		setquest 91031;
-		mes "[Posy]";
-		mes "Just walk around on the road and they'll find YOU. They like people.";
-		close;
-	case 1:
-		if (A1Ducks < 5) {
-			mes "That's " + A1Ducks + " home. Five, remember? Walk around on the road and another one will find you.";
-			close;
-		}
-		callfunc "F_SideDone", 91031, "#GreenLegacy", 8, 100, "Duckling Days";
-		mes "All five! I made you this. It's a duckling, so you can ALWAYS have one with you.";
-		getexp 800, 500;
-		getitem 60338, 1;	// Costume Duckling Hat
-		close;
-	default:
-		mes "They still run off. But now they come back!";
-		close;
-	}
-
-OnInit:
-	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(91031) == -1 && F_GreenSide()";
-	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(91031) == 1 && A1Ducks >= 5";
-	end;
-}
-a1_fild01,52,118,4	script	Duckling Nest	4_EP17_BASKET,{
-	dispbottom "Straw, down and one very small feather.", 0x99DD77;
 	end;
 }
 
@@ -1083,15 +795,14 @@ OnInit:
 	end;
 }
 
-// Wanted: The Roadside Gang. A1Gang has a bit for each of three Highwayman Ambushes beaten and one for a caravan
-// escorted, and while the quest is on the ambushes come every 5 to 8 minutes.
+// Wanted: The Roadside Gang. A1Gang has a bit for each of three Highwayman Ambushes beaten, and while the quest is on
+// the ambushes come every 5 to 8 minutes.
 a1_fild01,246,94,4	script	Wanted Board#gw	4_BULLETIN_BOARD2,{
 	mes "[Wanted Board]";
 	switch (checkquest(91033)) {
 	case -1:
 		mes "^CC0000WANTED^000000. The Roadside Gang, for robbery, threats and cutting up a good wagon.";
-		mes "Beat three of their ambushes on Greenwood Road and see one Merchant Caravan safely to this board. The " +
-			"caravan waits at the camp's gate.";
+		mes "Beat three of their ambushes on Greenwood Road. They come for whoever takes this notice.";
 		mes "^777777(" + callfunc("F_PowerLine", 8, 12) + ")^000000";
 		next;
 		if (!callfunc("F_GreenSide")) {
@@ -1108,9 +819,8 @@ a1_fild01,246,94,4	script	Wanted Board#gw	4_BULLETIN_BOARD2,{
 		mes "You take the notice. Somewhere behind you, a hedge rustles.";
 		close;
 	case 1:
-		if (A1Gang != 15) {
-			mes "Ambushes beaten: " + callfunc("F_BitCount", A1Gang & 7) + " of 3. Caravan escorted: " +
-				(A1Gang & 8 ? "yes" : "not yet") + ".";
+		if ((A1Gang & 7) != 7) {
+			mes "Ambushes beaten: " + callfunc("F_BitCount", A1Gang & 7) + " of 3.";
 			close;
 		}
 		callfunc "F_SideDone", 91033, "#GreenLegacy", 32, 100, "Wanted: The Roadside Gang";
@@ -1126,7 +836,7 @@ a1_fild01,246,94,4	script	Wanted Board#gw	4_BULLETIN_BOARD2,{
 
 OnInit:
 	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(91033) == -1 && F_GreenSide()";
-	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(91033) == 1 && A1Gang == 15";
+	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(91033) == 1 && (A1Gang & 7) == 7";
 	end;
 }
 
@@ -1183,6 +893,5 @@ a1_fild05,357,313,4	script	Farmer	4_M_MIDDLE1,{
 	mes "Welcome to Fallowfield, what's left of it. Grubs in the clover, toads in the lake, moles under everything, and a " +
 		"band of cutpurses sleeping in my barns.";
 	mes "The west and south roads are shut until somebody deals with them. The only way out is the way you came in.";
-	mes "If you see my girl Posy out by the road, tell her supper's at six.";
 	close;
 }

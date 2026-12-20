@@ -1,7 +1,6 @@
 # Greenwood Road
 
-The first road out of Hunter's Rest: lessons for new hunters, starter gear, a caravan to escort and friendly surprises
-along the way.
+The first road out of Hunter's Rest: lessons for new hunters, starter gear and friendly surprises along the way.
 
 ## First Steps
 
@@ -18,7 +17,8 @@ The farther you are from the gate, the harder they get:
 - **The southern meadows:** Hedge Piglets, whose friends come to help, and the Old Tusker. When he stops and
   paws the ground, step aside: he's about to charge where you stood.
 - **The flower fields in the middle:** Dust Moths.
-- **Around the hives on the west side:** Nettle Wasps, which attack on sight and poison. Carry Green Herbs.
+- **Around the hives on the west side:** Nettle Wasps, which leave you alone until you hit one, and then the whole
+  swarm comes. Their sting poisons, so carry Green Herbs.
 - **The north:** Grove Monkeys, which pick up whatever lies on the ground. Beat one and it drops what it took.
 - **The thorns in the northeast:** Briar Spiders, which attack on sight, and the Briar Matron, the road's boss.
 
@@ -41,18 +41,13 @@ The Tinker, a little north of the gate, makes six pieces of gear from the road's
 
 ## Road events
 
-- **Merchant Caravan:** a wagon waits by the camp's gate until someone offers to walk with it. Highwaymen attack it
-  twice on the way, and it loses HP while they're close to it. If it reaches the far end, everyone beside it can take a
-  share from the merchant: potions, Clovers and a 10% chance of a Tier 1 unique. The merchant then sells at 20% off for
-  half an hour. The next caravan is ready two hours after the last one left.
 - **Highwayman Ambush:** every 20 to 30 minutes you spend on the road, three Highwaymen jump you and steal a few zeny
   when they hit. Beat all three within two minutes to get it back with a bonus, and 5% of the time a costume bandana.
-- **Friendly moments:** every few minutes, travelers pass, a signpost shares a tip, or a lost duckling follows you. Walk
-  it home to its nest by the farm track for a Clover. Now and then a rainbow gives everyone on the road 5% more drops
-  for ten minutes.
-- **The Wishing Well:** 10 zeny for 5 minutes of 2% more EXP, once an hour.
+- **Friendly moments:** every few minutes, travelers pass or a signpost shares a tip. Now and then a rainbow gives
+  everyone on the road 5% more drops for ten minutes.
+- **The Wishing Flower:** in the quiet east of the road. 10 zeny buys 5 minutes of 2% more EXP, once an hour.
 
 ## Side quests
 
-Six side quests open up along the road once you've finished the Trail Warden's first two tasks or reached level 12.
+Five side quests open up along the road once you've finished the Trail Warden's first two tasks or reached level 12.
 The [Acts page](/acts) tracks them all. They pay in gear, costumes and 100 Legacy XP each, once for your account.

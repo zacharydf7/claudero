@@ -137,31 +137,32 @@ a1_ember03,47,29,0	warp	a1_ember03_ember02	1,1,a1_ember02,137,141
 // camp's gate (#199): Dew Slimes by the gate and along the road, Hedge Piglets in the southern meadows, Dust Moths in
 // the flower fields in the middle, Nettle Wasps around the hives up the west side, Grove Monkeys at the woodland's edge
 // in the north, and Briar Spiders in the thorny clearing and the north-east. Lucky Hares run wild in the meadows and the
-// flower fields. Only the wasps and the spiders attack on sight; Hedge Piglets and monkeys come to the aid of their own
-// kind, and monkeys pick up loot. The monsters' tricks and the road's NPCs and events are in greenwood.txt.
+// flower fields. Only the spiders attack on sight; Nettle Wasps, Hedge Piglets and monkeys come to the aid of their own
+// kind, and monkeys pick up loot. A wasp takes a minute or more to come back, so the hives don't swarm. The monsters'
+// tricks and the road's NPCs and events are in greenwood.txt.
 // The Old Tusker, in the meadow, comes back every 10 minutes, and the road's boss, the Briar Matron, every 22 to 30.
 // The official monsters that drop the twelve common cards (Poring, Fabre and the rest) moved to the Memory Rift.
-a1_fild01,70,88,30,38	monster	Dew Slime	31117,40
-a1_fild01,130,68,28,20	monster	Dew Slime	31117,15
-a1_fild01,145,68,44,20	monster	Hedge Piglet	31119,25
-a1_fild01,225,85,34,34	monster	Hedge Piglet	31119,20
-a1_fild01,110,100,8,8	monster	Dust Moth	31120,4
-a1_fild01,105,135,8,8	monster	Dust Moth	31120,4
-a1_fild01,130,115,8,8	monster	Dust Moth	31120,4
-a1_fild01,150,125,8,8	monster	Dust Moth	31120,4
-a1_fild01,125,150,8,8	monster	Dust Moth	31120,4
-a1_fild01,172,120,8,8	monster	Dust Moth	31120,4
-a1_fild01,150,165,8,8	monster	Dust Moth	31120,4
-a1_fild01,172,160,8,8	monster	Dust Moth	31120,4
-a1_fild01,120,185,8,8	monster	Dust Moth	31120,4
-a1_fild01,160,190,8,8	monster	Dust Moth	31120,4
-a1_fild01,72,150,5,5	monster	Nettle Wasp	31123,5
-a1_fild01,61,174,5,5	monster	Nettle Wasp	31123,5
-a1_fild01,85,172,5,5	monster	Nettle Wasp	31123,5
-a1_fild01,75,195,5,5	monster	Nettle Wasp	31123,5
-a1_fild01,70,222,5,5	monster	Nettle Wasp	31123,5
-a1_fild01,85,235,5,5	monster	Nettle Wasp	31123,5
-a1_fild01,62,245,5,5	monster	Nettle Wasp	31123,5
+a1_fild01,70,88,30,38	monster	Dew Slime	31117,29
+a1_fild01,130,68,28,20	monster	Dew Slime	31117,11
+a1_fild01,145,68,44,20	monster	Hedge Piglet	31119,17
+a1_fild01,225,85,34,34	monster	Hedge Piglet	31119,13
+a1_fild01,110,100,8,8	monster	Dust Moth	31120,3
+a1_fild01,105,135,8,8	monster	Dust Moth	31120,3
+a1_fild01,130,115,8,8	monster	Dust Moth	31120,3
+a1_fild01,150,125,8,8	monster	Dust Moth	31120,3
+a1_fild01,125,150,8,8	monster	Dust Moth	31120,3
+a1_fild01,172,120,8,8	monster	Dust Moth	31120,3
+a1_fild01,150,165,8,8	monster	Dust Moth	31120,3
+a1_fild01,172,160,8,8	monster	Dust Moth	31120,3
+a1_fild01,120,185,8,8	monster	Dust Moth	31120,3
+a1_fild01,160,190,8,8	monster	Dust Moth	31120,3
+a1_fild01,72,150,5,5	monster	Nettle Wasp	31123,5,60000,30000
+a1_fild01,61,174,5,5	monster	Nettle Wasp	31123,5,60000,30000
+a1_fild01,85,172,5,5	monster	Nettle Wasp	31123,5,60000,30000
+a1_fild01,75,195,5,5	monster	Nettle Wasp	31123,5,60000,30000
+a1_fild01,70,222,5,5	monster	Nettle Wasp	31123,5,60000,30000
+a1_fild01,85,235,5,5	monster	Nettle Wasp	31123,5,60000,30000
+a1_fild01,62,245,5,5	monster	Nettle Wasp	31123,5,60000,30000
 a1_fild01,145,235,46,26	monster	Grove Monkey	31126,12
 a1_fild01,125,310,62,42	monster	Grove Monkey	31126,13
 a1_fild01,181,283,27,29	monster	Briar Spider	31127,15

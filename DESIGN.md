@@ -393,9 +393,9 @@ to the next, so a new player always knows where to go and never has to look up a
 - Greenwood Road, the act's first field (levels 1 to 12), is a sunny forest road where new characters find their feet
   (#199). Its seven monsters live in bands that get harder the farther they are from the camp's gate: Dew Slimes, Hedge
   Piglets, Dust Moths, Nettle Wasps around the hives up the west side, Grove Monkeys, and Briar Spiders in the thorns,
-  with Lucky Hares in the meadows. About 235 of them spawn. Each teaches one thing: slimes sometimes split into two Dew
-  Droplets; piglets and monkeys come to the aid of their own kind; a moth's dust makes its prey sneeze, a short
-  Blind; wasps poison and attack on sight, but only by their hives; monkeys pick up loot; hares never fight and bolt
+  with Lucky Hares in the meadows. About 195 of them spawn. Each teaches one thing: slimes sometimes split into two Dew
+  Droplets; wasps, piglets and monkeys come to the aid of their own kind; a moth's dust makes its prey sneeze, a short
+  Blind; wasps poison, but leave you alone until you hit one; monkeys pick up loot; hares never fight and bolt
   when hit; and spiders web the ground. Only the mini-boss and the boss are rare. The Old Tusker, a great boar in the
   southern meadow, calls two piglets once he is attacked, and every 15 seconds he paws the ground for a second and
   then charges where his target stood, so stepping aside avoids it. The Briar Matron, every 22 to 30 minutes, webs the
@@ -406,13 +406,11 @@ to the next, so a new player always knows where to go and never has to look up a
   Arrow Crafting.
 - The road's people and events are in npc/custom/greenwood.txt. The Trail Warden by the gate gives First Steps, seven
   optional tasks that each teach something and end at the Briar Matron. The Roadside Tinker makes six pieces of starter
-  gear from the road's materials, each with one random bonus. Six side quests about the road's monsters open after the
-  second First Step, or at level 12, and signposts give tips. A Merchant Caravan waits at the gate for an escort, two
-  hours after the last one left: Highwaymen (Roadside Cutpurses) attack the wagon twice on the way, its escorts share a
-  reward with a 10% chance of a Tier 1 unique, and the merchant then sells supplies at 20% off for half an hour. Three
-  Highwaymen also ambush each player every 20 to 30 minutes, and steal a few zeny that beating them gives back with a
-  bonus. Every 4 to 7 minutes a player gets a friendly moment instead: travelers, a signpost's tip, a lost duckling to
-  walk home, or rarely a rainbow with 5% more drops. The first card, chest, star and Guild Hall gift on an account each
+  gear from the road's materials, each with one random bonus. Five side quests about the road's monsters open after the
+  second First Step, or at level 12, and signposts give tips. Three Highwaymen (Roadside Cutpurses) ambush each player
+  every 20 to 30 minutes, and steal a few zeny that beating them gives back with a bonus. Every 4 to 7 minutes a player
+  gets a friendly moment instead: travelers, a signpost's tip, or rarely a rainbow with 5% more drops. The Wishing
+  Flower, out in the quiet east, gives 2% more EXP for 5 minutes for 10 zeny, once an hour. The first card, chest, star and Guild Hall gift on an account each
   explain themselves once.
 - Fallowfield Farms (levels 2 to 9), off the road's west side, took in the five monsters that used to share the road:
   Clover Grubs by the gate, Brook Toads at the lake, Thornback Beetles and Burrow Moles in the fields and Roadside
@@ -637,8 +635,8 @@ to the next, so a new player always knows where to go and never has to look up a
   Moonlit Hollows for the Scholar (a set item, once per account) and then the crypt's boss for the same Scholar (EXP,
   zeny, a Silver Key and a shard). Each is once per character except the bounty, and the later acts will get their own,
   harder and better paid. The Herbalist, the Caravan Hand and the Fletcher don't wait in Hunter's Rest: they stand by
-  the waypoints in Spore Hollow, Greenwood Road and Wolfrun Hills, with the Woodcutter beside the Herbalist, and the
-  Peddler and the Weaver beside the Caravan Hand, so the fields feel lived in. The Forager waits at Mossgate Gardens'
+  the waypoints in Spore Hollow, Greenwood Road and Wolfrun Hills, with the Woodcutter beside the Herbalist, the Peddler
+  by the track to Fallowfield Farms and the Weaver where the Briar Spiders start, so the fields feel lived in. The Forager waits at Mossgate Gardens'
   waypoint, near the Nutthieves. The Old Prospector and the Shieldwright stand beside the Salvager's Apprentice in the Rotwood Den, and the Game Warden and the Stonecutter
   beside the Fletcher in Wolfrun Hills.
 - Side quests that send players looking for things (crates, journal pages, cairns, stones, lanterns and the like) mark

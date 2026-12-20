@@ -213,8 +213,6 @@ Body:
       - Mob: A1_GROVE_MONKEY
         Item: Stolen_Trinket
         Rate: 4000
-  - Id: 91031
-    Title: Duckling Days
   - Id: 91032
     Title: Lucky Charm
     Targets:
@@ -296,7 +294,9 @@ Body:
         Count: 5
   - Id: 91052
     Title: Ride at Midnight
-  - Id: 91053
+  # Greenwood's Duckling Days, which was 91031, is gone (#199), and Gourd Gathering took its number so the Act 1 side
+  # quests stay numbered without a gap (npc/custom/acts.txt).
+  - Id: 91031
     Title: Gourd Gathering
     Drops:
       - Mob: A1_PUMPKIN_WRAITH
