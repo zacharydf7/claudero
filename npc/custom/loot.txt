@@ -81,11 +81,19 @@ function	script	F_RunTop	{
 			}
 		}
 	}
+	.@mem = callfunc("F_MemHere");
+	return .@mem < 0 ? 0 : $@MemBossLv[max(.@mem, 0)];
+}
+
+// F_MemHere: the index of the Memory Instance (memory_instances.txt) the attached character is in, or -1.
+function	script	F_MemHere	{
+	if (strpos(strcharinfo(3), "#") < 0)
+		return -1;
 	.@id = instance_id(IM_PARTY);
 	for (.@i = 0; .@i < getarraysize($@MemBoss); .@i++)
 		if (getd("MemRun_" + .@i + "$") == $@MemBoot + ":" + .@id)
-			return $@MemBossLv[.@i];
-	return 0;
+			return .@i;
+	return -1;
 }
 
 // F_OverLevel <levels over>: the percent of its usual chance that rare loot keeps (#175) for a character that many
@@ -340,6 +348,14 @@ S_Roll:
 	.@mvp = getmonsterinfo(.@mob, MOB_MVPEXP) > 0;
 	// A crowd of boss-class monsters (MD_CROWD in db/import/mob_db.yml) drops like normal monsters.
 	.@boss = !.@mvp && (getmonsterinfo(.@mob, MOB_MODE) & (MD_STATUSIMMUNE | MD_CROWD)) == MD_STATUSIMMUNE;
+	// In a Memory Instance one monster counts as a boss, and always does: the Endless Tower alone has 25 MVPs and 191
+	// mini-bosses, and any number of runs can be made.
+	.@mem = callfunc("F_MemHere");
+	if (.@mem >= 0) {
+		.@paid = .@mob == $@MemLootBoss[.@mem];
+		.@mvp = .@mvp && .@paid;
+		.@boss = .@paid && !.@mvp;
+	}
 	for (.@t = 1; .@t < getarraysize(.ChaseChance); .@t++) {
 		if (.@level > .ChaseMax[.@t])
 			continue;
@@ -561,8 +577,8 @@ OnInit:
 		61471, 61475, 61479, 61488, 61492, 61496, 61500, 61516, 61515, 61509, 61518, 61519, 61504, 61508, 61506,
 		61520, 61521, 61512, 61513, 61514, 61522, 61507, 61523, 61524, 61525, 61526, 61527, 61528, 61510, 61529,
 		61530, 61531, 61532, 61533, 61534, 61535, 61536, 61511, 61537, 61538, 61539, 61505, 61540, 61541, 61542,
-		61503, 61517, 61192, 61193, 61194, 61195, 61196, 61197, 61198, 61199, 61200, 61201, 61202, 61203, 61204,
-		61205, 61206, 61207, 61208;
+		61503, 61517, 61543, 61544, 61545, 61546, 61547, 61192, 61193, 61194, 61195, 61196, 61197, 61198, 61199,
+		61200, 61201, 61202, 61203, 61204, 61205, 61206, 61207, 61208;
 	setarray .UniqueMinLevel,     1,     1,     1,     1,     1,     1,     1,    60,     1,     1,     1,     1,     1,
 		    1,     1,     1,     1,    45,     1,     1,     1,    20,     1,    20,    50,    30,     1,     1,
 		   20,     1,     1,    20,    50,    30,    40,    50,    30,    45,    30,    20,    40,    20,     1,
@@ -598,8 +614,8 @@ OnInit:
 		   99,    99,    99,    99,    99,    99,    99,   105,   105,   105,   105,   105,   105,   105,   105,
 		  105,   105,   105,   105,   105,   105,   105,   105,   105,   105,   105,   105,   105,   105,   105,
 		  105,   105,   105,   105,   105,   105,   105,   105,   105,   105,   105,   105,   105,   105,   105,
-		  105,   105,     8,    12,    22,    28,    35,    42,    48,    55,    60,    65,    68,    72,    76,
-		   80,    85,    90,    95;
+		  105,   105,    50,    88,   105,   105,   105,     8,    12,    22,    28,    35,    42,    48,    55,
+		   60,    65,    68,    72,    76,    80,    85,    90,    95;
 
 	// Uniques that drop only from their own monsters, never in the tier rolls, from the Gambler or as quest rewards.
 	// Exclusive uniques, written by deploy/uniques/build.py.
@@ -914,6 +930,11 @@ OnInit:
 	.Exclusive[61496] = 1;	// Bakonawa's Fang
 	.Exclusive[61500] = 1;	// Tolling Bell
 	.Exclusive[61517] = 1;	// Night Nurse's Lamp
+	.Exclusive[61543] = 1;	// Warband Drape
+	.Exclusive[61544] = 1;	// Hundredfloor Climbers
+	.Exclusive[61545] = 1;	// Last Apostle's Seal
+	.Exclusive[61546] = 1;	// Shade of the Root-Gnawer
+	.Exclusive[61547] = 1;	// Vest of the Borrowed Hour
 	// End of exclusive uniques.
 
 	// Set pieces, each with its minimum monster level.

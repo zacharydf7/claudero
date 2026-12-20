@@ -39870,7 +39870,24 @@
    "id": 61517,
    "name": "Night Nurse's Lamp",
    "kind": "unique",
-   "tier": 5
+   "tier": 5,
+   "monsters": [
+    {
+     "name": "Bangungot",
+     "level": 115,
+     "chance": 2.0,
+     "boss": true,
+     "places": [
+      {
+       "map": "1@ma_h",
+       "name": "Bangungot Hospital",
+       "act": null,
+       "power": null
+      }
+     ],
+     "total": 1
+    }
+   ]
   },
   {
    "id": 61518,
@@ -41841,6 +41858,121 @@
        "name": "Glassrain Flats",
        "act": 2,
        "power": 2815
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61543,
+   "name": "Warband Drape",
+   "kind": "unique",
+   "tier": 3,
+   "monsters": [
+    {
+     "name": "Orc Lady",
+     "level": 80,
+     "chance": 2.0,
+     "boss": false,
+     "places": [
+      {
+       "map": "2@orcs",
+       "name": "Orc's Memory",
+       "act": null,
+       "power": null
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61544,
+   "name": "Hundredfloor Climbers",
+   "kind": "unique",
+   "tier": 4,
+   "monsters": [
+    {
+     "name": "Naght Sieger",
+     "level": 99,
+     "chance": 2.0,
+     "boss": true,
+     "places": [
+      {
+       "map": "6@tower",
+       "name": "the Endless Tower",
+       "act": null,
+       "power": null
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61545,
+   "name": "Last Apostle's Seal",
+   "kind": "unique",
+   "tier": 5,
+   "monsters": [
+    {
+     "name": "Unsealed Baphomet",
+     "level": 98,
+     "chance": 2.0,
+     "boss": true,
+     "places": [
+      {
+       "map": "2@cata",
+       "name": "the Sealed Shrine",
+       "act": null,
+       "power": null
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61546,
+   "name": "Shade of the Root-Gnawer",
+   "kind": "unique",
+   "tier": 5,
+   "monsters": [
+    {
+     "name": "Nidhoggur's Shadow",
+     "level": 117,
+     "chance": 2.0,
+     "boss": true,
+     "places": [
+      {
+       "map": "2@nyd",
+       "name": "Nidhogg's Nest",
+       "act": null,
+       "power": null
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61547,
+   "name": "Vest of the Borrowed Hour",
+   "kind": "unique",
+   "tier": 5,
+   "monsters": [
+    {
+     "name": "Amdarais",
+     "level": 150,
+     "chance": 2.0,
+     "boss": true,
+     "places": [
+      {
+       "map": "2@gl_k",
+       "name": "Old Glast Heim",
+       "act": null,
+       "power": null
       }
      ],
      "total": 1

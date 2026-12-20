@@ -1,8 +1,8 @@
 //===== Relics ===============================================
-//= The relic exchange (#193): a Memory Instance's exclusive drops, its relics, trade at the camp's instance guide
+//= The relic exchange (#193): a Memory Instance's exclusive drops, its relics, trade at the guide that opens it
 //= (F_MemInst in memory_instances.txt) and on the portal (webrequests.txt) for the instance's own rewards, or for
-//= Shard Dust at a loss. Bangungot Hospital is the first. Each clear pays its relics to everyone inside (F_MemClear),
-//= and the boss's chest pays more for a Fortune charge (F_MemChest).
+//= Shard Dust at a loss. Each clear pays its relics to everyone inside (F_MemClear), and the boss's chest pays more for
+//= a Fortune charge (F_MemChest).
 //= Each trade goes to the NPC log, with the clears, to tune the prices by (PROGRESSION.md, phase 2b).
 //= deploy/relics/build.py copies the tables below to the portal, so rerun it after changing them.
 //============================================================
@@ -11,15 +11,22 @@
 	end;
 
 OnInit:
-	// Each relic and the Shard Dust the guide pays for one: Ancient Grudge, Bangungot Doll, Piece of Bangungot's
-	// Spirit. A run's relics come to about half the dust that hunting brings in the same time.
-	setarray .Relics, 6499, 6517, 6524;
-	setarray .Dust, 1, 5, 15;
-	// What the guide trades for them: each reward, its price as "relic,amount,...", and the plain item it's made from,
-	// if any. Night Nurse's Lamp, Bayani Bangungot Boots of Nightmare, Bangungot Agimat Tattoo.
-	setarray .Rewards, 61517, 2492, 2911;
-	setarray .Price$, "6499,300", "6499,60,6524,2", "6499,60,6517,3";
-	setarray .Base, 0, 2491, 0;
+	// Each relic, its instance (its place in $@MemName$) and the Shard Dust the guide pays for one. A run's relics come
+	// to about half the dust that hunting brings in the same time.
+	// Orc's Memory: Heroic Emblem; Endless Tower: Ashes of Darkness; Sealed Shrine: Cursed Baphomet Doll; Nidhogg's
+	// Nest: Darkred Scale Piece; Bangungot Hospital: Ancient Grudge, Bangungot Doll, Piece of Bangungot's Spirit; Old
+	// Glast Heim: Temporal Crystal, Coagulated Spell.
+	setarray .Relics, 968, 6000, 6004, 6091, 6499, 6517, 6524, 6607, 6608;
+	setarray .RelicOf, 0, 1, 2, 3, 4, 4, 4, 5, 5;
+	setarray .Dust, 5, 4, 5, 5, 1, 5, 15, 2, 1;
+	// What the guides trade for them: each reward, its instance, its price as "relic,amount,...", and the plain item
+	// it's made from, if any. The instances' uniques, with the hospital's Bayani Bangungot Boots of Nightmare and
+	// Bangungot Agimat Tattoo.
+	setarray .Rewards, 61543, 61544, 61545, 61546, 61517, 2492, 2911, 61547;
+	setarray .RewardOf, 0, 1, 2, 3, 4, 4, 4, 5;
+	setarray .Price$, "968,180", "6000,240", "6004,180", "6091,190", "6499,300", "6499,60,6524,2", "6499,60,6517,3",
+		"6607,360";
+	setarray .Base, 0, 0, 0, 0, 0, 2491, 0, 0;
 	end;
 }
 
@@ -100,14 +107,27 @@ function	script	F_WebRelicDust	{
 	return .@dust + " Shard Dust for " + .@n + " " + getitemname(.@relic) + ".";
 }
 
-// F_RelicMenu "<guide>": the guide's relic exchange.
+// F_RelicMenu "<guide>", <instance>: the guide's relic exchange for one Memory Instance.
 function	script	F_RelicMenu	{
 	.@guide$ = "[" + getarg(0) + "]";
-	copyarray .@relics, getvariableofnpc(.Relics, "Relics"), getarraysize(getvariableofnpc(.Relics, "Relics"));
-	copyarray .@dust, getvariableofnpc(.Dust, "Relics"), getarraysize(.@relics);
-	copyarray .@rewards, getvariableofnpc(.Rewards, "Relics"), getarraysize(getvariableofnpc(.Rewards, "Relics"));
+	copyarray .@all, getvariableofnpc(.Relics, "Relics"), getarraysize(getvariableofnpc(.Relics, "Relics"));
+	for (.@i = 0; .@i < getarraysize(.@all); .@i++) {
+		if (getelementofarray(getvariableofnpc(.RelicOf, "Relics"), .@i) != getarg(1))
+			continue;
+		.@dust[getarraysize(.@relics)] = getelementofarray(getvariableofnpc(.Dust, "Relics"), .@i);
+		.@relics[getarraysize(.@relics)] = .@all[.@i];
+	}
+	deletearray .@all;
+	copyarray .@all, getvariableofnpc(.Rewards, "Relics"), getarraysize(getvariableofnpc(.Rewards, "Relics"));
+	for (.@i = 0; .@i < getarraysize(.@all); .@i++) {
+		if (getelementofarray(getvariableofnpc(.RewardOf, "Relics"), .@i) != getarg(1))
+			continue;
+		.@at[getarraysize(.@rewards)] = .@i;
+		.@rewards[getarraysize(.@rewards)] = .@all[.@i];
+	}
 	mes .@guide$;
-	mes "Bangungot's relics are worth something to the right people. I can trade them for you. You have:";
+	mes "Relics of " + $@MemLabel$[getarg(1)] + " are worth something to the right people. I can trade them for you. "
+		+ "You have:";
 	for (.@i = 0; .@i < getarraysize(.@relics); .@i++)
 		mes "- " + getitemname(.@relics[.@i]) + ": " + F_Have(.@relics[.@i]);
 	next;
@@ -119,8 +139,8 @@ function	script	F_RelicMenu	{
 	if (.@pick < getarraysize(.@rewards)) {
 		mes .@guide$;
 		mes "<ITEM>" + getitemname(.@rewards[.@pick]) + "<INFO>" + .@rewards[.@pick] + "</INFO></ITEM>";
-		mes "That takes " + callfunc("F_RelicPrice", .@pick) + ".";
-		if (getelementofarray(getvariableofnpc(.Base, "Relics"), .@pick))
+		mes "That takes " + callfunc("F_RelicPrice", .@at[.@pick]) + ".";
+		if (getelementofarray(getvariableofnpc(.Base, "Relics"), .@at[.@pick]))
 			mes "The plain one must be in your bag, with no refine, cards or bonuses.";
 		next;
 		if (select("Trade:Never mind") == 2)
@@ -150,12 +170,12 @@ function	script	F_RelicMenu	{
 	close;
 }
 
-// F_MemChest <instance>: the boss's chest in a Memory Instance that pays relics: one share for each player and run, for
+// F_MemChest <instance>: the boss's chest in a Memory Instance: one share for each player and run, for
 // a Fortune charge: more relics and a targeted cache (F_FortuneCache in fortune.txt). It asks first, so it doesn't
 // follow the Star Atlas's setting for Waystone chests.
 function	script	F_MemChest	{
 	.@relic = $@MemRelic[getarg(0)];
-	.@n = $@MemChestN[getarg(0)];
+	.@n = callfunc("F_MemPays", instance_id(), $@MemChestN[getarg(0)]);
 	mes "[" + strnpcinfo(1) + "]";
 	if ('ChestGot[getcharid(0)]) {
 		mes "You've already had your share.";

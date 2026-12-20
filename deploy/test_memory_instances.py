@@ -40,8 +40,22 @@ class MemoryInstanceTests(unittest.TestCase):
 
         self.assertEqual((table['MemReward'][bangungot], table['MemRewardN'][bangungot]), ('6499', '7'))
         # 9223 is the nurse's reward quest: set on entry, it marked the reward as already paid.
-        self.assertNotIn('9223', table['MemSet$'][bangungot].split(','))
-        self.assertNotEqual(table['MemCool'][bangungot], '9223')
+        self.assertNotEqual(table['MemPre$'][bangungot], '9223')
+
+    def test_quests_set_on_entry_should_be_cleared_first_when_a_new_run_starts(self):
+        # setquest fails on a quest the character still has from an earlier run.
+        table = tables()
+        for pre, erase in zip(table['MemPre$'], table['MemErase$']):
+            if pre:
+                self.assertIn(pre, erase.split(','))
+
+    def test_camps_should_each_have_a_way_back_when_given_an_instance(self):
+        text = SCRIPT.read_text(encoding='utf-8')
+        xs, ys = ([int(n) for n in re.search(r'setarray \$@MemBack%s, ([^;]+);' % axis, text)[1].split(',')]
+                  for axis in 'XY')
+
+        for act in map(int, tables()['MemAct']):
+            self.assertTrue(xs[act] and ys[act], act)
 
     def test_kill_hook_should_pay_the_reward_once_when_the_account_is_marked_cleared(self):
         clear = SCRIPT.read_text(encoding='utf-8').split('script	F_MemClear')[1]
@@ -52,23 +66,83 @@ class MemoryInstanceTests(unittest.TestCase):
 
     def test_clear_should_count_once_a_run_when_it_pays_relics(self):
         clear = SCRIPT.read_text(encoding='utf-8').split('script	F_MemClear')[1]
-        steps = ["if (getinstancevar('MemDone, .@run))", "setinstancevar 'MemDone, 1", 'callsub S_Give, $@MemRelic[.@i]']
+        steps = ["if (getinstancevar('MemDone, .@run))", "setinstancevar 'MemDone, 1", 'callsub S_Give, $@MemRelic[.@i]',
+                 'enablenpc']
 
         self.assertEqual(sorted(steps, key=clear.index), steps)
 
 
 class RelicTests(unittest.TestCase):
     DATA = relics.render()
-    IDS = {relic['id'] for relic in DATA['relics']}
 
     def test_relics_should_each_have_a_shard_dust_exit_when_called(self):
-        self.assertGreater(min(relic['dust'] for relic in self.DATA['relics']), 0)
-        self.assertIn(self.DATA['pays'][0], self.IDS)
+        for run in self.DATA:
+            with self.subTest(run['instance']):
+                self.assertGreater(min(relic['dust'] for relic in run['relics']), 0)
+                self.assertIn(run['pays'][0], {relic['id'] for relic in run['relics']})
 
-    def test_prices_should_take_only_relics_that_drop_when_given_each_reward(self):
-        for reward in [*self.DATA['rewards'], self.DATA['hat']]:
-            self.assertLessEqual({item for item, _ in reward['price']}, self.IDS, reward['id'])
-        self.assertGreater(min(relic['perClear'] for relic in self.DATA['relics']), 0)
+    def test_prices_should_take_only_the_instances_own_relics_when_given_each_reward(self):
+        for run in self.DATA:
+            with self.subTest(run['instance']):
+                paid = {relic['id'] for relic in run['relics']}
+                for reward in [*run['rewards'], *run['hats']]:
+                    self.assertLessEqual({item for item, _ in reward['price']}, paid, reward['id'])
+                self.assertGreater(min(relic['perClear'] for relic in run['relics']), 0)
+
+    def test_instances_should_each_sell_their_bosss_unique_when_called(self):
+        items, ids = relics.hunt.item_table()
+        settings = relics.hunt.battle_settings()
+        mobs = {mob['Id']: mob for mob in relics.hunt.load('db/re/mob_db.yml')}
+        added = {mob['Id']: mob.get('Drops', []) for mob in relics.hunt.load('db/import/mob_db.yml')}
+        for run in self.DATA:
+            with self.subTest(run['instance']):
+                uniques = [reward['id'] for reward in run['rewards'] if 61000 <= reward['id'] < 62000]
+                chances = {ids[drop['Item']]: relics.hunt.drop_rate(drop['Rate'], items[ids[drop['Item']]],
+                                                                    mobs[run['boss']], False, settings)
+                           for drop in added[run['boss']]}
+
+                self.assertEqual(len(uniques), 1)
+                self.assertEqual(chances.get(uniques[0]), 200)
+
+    def test_tower_should_cut_every_direct_mvp_spawns_drops_when_it_is_not_the_last_boss(self):
+        script = (ROOT / 'npc/instances/EndlessTower.txt').read_text(encoding='utf-8')
+        mvps = {mob['Id'] for mob in relics.hunt.load('db/re/mob_db.yml') if (mob.get('Modes') or {}).get('Mvp')}
+        # F_Tower_Monster cuts the drops of everything it spawns itself.
+        lines = script.split('// Levels 1-25')[1].split('\n')
+        spawns = [(int(m[1]), lines[i + 1]) for i, line in enumerate(lines)
+                  if (m := re.search(r'\bmonster .*",(\d+),\d+', line)) and int(m[1]) in mvps]
+
+        self.assertEqual({mob for mob, _ in spawns}, {1956, 1957})
+        for mob, after in spawns:
+            self.assertEqual('UMOB_DROPRATE, 20' in after, mob != 1956, mob)
+
+    def test_tower_should_clear_each_quarter_at_its_gate_when_climbed(self):
+        script = (ROOT / 'npc/instances/EndlessTower.txt').read_text(encoding='utf-8')
+        self.assertIn("'MemSkip = 1 | 2 | 4;", script)
+        for floor, bit in ((25, 1), (50, 2), (75, 4)):
+            self.assertIn(f"""OnEnable:
+	enablenpc instance_npcname("{floor}FGate102tower");
+	'MemSkip = 'MemSkip & ~{bit};""", script)
+
+    def test_exits_should_all_lead_to_the_guide_when_leaving_an_instance(self):
+        caught = re.search(r'setarray \.Exits\$, ([^;]+);', SCRIPT.read_text(encoding='utf-8'))[1]
+        exits = set()
+        for path in ('instances/OrcsMemory', 'instances/EndlessTower', 'instances/SealedShrine',
+                     'instances/NydhoggsNest', 're/instances/BangungotHospital', 're/instances/OldGlastHeim'):
+            text = (ROOT / f'npc/{path}.txt').read_text(encoding='utf-8')
+            exits.update(re.findall(r'\b(?:instance_warpall|warp)\s*\(?\s*"([a-z]\w*)"|\twarp2?\t[^\t\n]*\t\d+,\d+,([a-z]\w*),', text))
+        exits = {a or b for a, b in exits}
+
+        self.assertGreater(len(exits), 5)
+        self.assertEqual(exits - set(re.findall(r'"(\w+)"', caught)), set())
+
+    def test_relics_should_stay_in_the_bag_when_their_instance_is_run(self):
+        # The Sealed Shrine takes every Token of Apostle from whoever goes down, for one, so that can't be its relic.
+        scripts = ''.join(path.read_text(encoding='utf-8', errors='replace') for folder in ('npc', 'npc/re')
+                          for path in sorted((ROOT / folder / 'instances').glob('*.txt')))
+        for run in self.DATA:
+            for relic in run['relics']:
+                self.assertNotIn(f"delitem {relic['id']},countitem(", scripts, run['instance'])
 
     def test_portal_should_have_the_scripts_prices_when_given_relics_json(self):
         saved = json.loads((ROOT / 'portal/src/relics.json').read_text(encoding='utf-8'))

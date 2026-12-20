@@ -556,6 +556,17 @@ Body:
 #    Gender: Female
 #  - Id: 5735
 #    Gender: Female
+  # The Endless Tower's relic (npc/custom/relics.txt), kept out of storage and trades by official data: Ashes of Darkness.
+  - Id: 6000
+    Trade:
+      NoDrop: false
+      NoTrade: false
+      NoSell: false
+      NoCart: false
+      NoStorage: false
+      NoGuildStorage: false
+      NoMail: false
+      NoAuction: false
   # Official quest items that monsters on the custom maps drop (#72): Dragon's Mane (Roost Wyrmlings, Greenscale
   # Broodmothers and Dracos), Crystalized Teardrop (Aqua and Tide Elementals) and Unripe Acorn (Ratas). Official
   # data keeps them out of storage, carts, trades, mail and auctions. Here they're ordinary loot (the Guild Hall
@@ -25354,6 +25365,103 @@ Body:
       bonus bAllStats,8; bonus bAtkRate,8; bonus bMatkRate,8;
       bonus bMaxHPrate,10; bonus bMaxSPrate,10;
       if (@pillarnear) { bonus bNoCastCancel; bonus bAtkRate,10; bonus bMatkRate,10; }
+  - Id: 61543
+    AegisName: Warband_Drape
+    Name: Warband Drape
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 18
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 50
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAtkRate,2*@horde; bonus bMatkRate,2*@horde; bonus2 bSubRace,RC_All,@horde;
+      bonus bMaxHPrate,8;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61544
+    AegisName: Hundredfloor_Climbers
+    Name: Hundredfloor Climbers
+    Type: Armor
+    Buy: 400
+    Weight: 200
+    Defense: 22
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 88
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAtkRate,2*(@floor/10); bonus bMatkRate,2*(@floor/10);
+      bonus bMaxHPrate,15; bonus bMaxSPrate,15;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61545
+    AegisName: Last_Apostles_Seal
+    Name: Last Apostle's Seal
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 105
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,8; bonus bAtkRate,8; bonus bMatkRate,8;
+      bonus4 bAddEff,SC_RAID,1000,ATF_TARGET|ATF_SHORT|ATF_LONG|ATF_WEAPON|ATF_MAGIC,5000;
+      bonus4 bAddEff,Eff_Silence,1000,ATF_TARGET|ATF_SHORT|ATF_LONG|ATF_WEAPON|ATF_MAGIC,5000;
+      if (getrefine() >= 15) bonus4 bAddEff,SC_RAID,1000,ATF_TARGET|ATF_SHORT|ATF_LONG|ATF_WEAPON|ATF_MAGIC,5000;
+      bonus bAllStats,2; // Tier bonus
+  - Id: 61546
+    AegisName: Shade_of_the_Root_Gnawer
+    Name: Shade of the Root-Gnawer
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 28
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,8; bonus bAtkRate,8; bonus bMatkRate,8;
+      bonus bMaxHPrate,10; bonus bFlee,30;
+  - Id: 61547
+    AegisName: Vest_of_the_Borrowed_Hour
+    Name: Vest of the Borrowed Hour
+    Type: Armor
+    Buy: 1000
+    Weight: 300
+    Defense: 86
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,8; bonus bAtkRate,8; bonus bMatkRate,8;
+      bonus bMaxHPrate,10; bonus bMaxSPrate,10;
+      autobonus2 "{}",1000,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",61547; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61192
     AegisName: Second_Wind_Sash
     Name: Second Wind Sash
@@ -64966,6 +65074,243 @@ Body:
       bonus bAllStats,8; bonus bAtkRate,8; bonus bMatkRate,8;
       bonus bMaxHPrate,10; bonus bMaxSPrate,10;
       if (@pillarnear) { bonus bNoCastCancel; bonus bAtkRate,10; bonus bMatkRate,10; }
+  - Id: 685431
+    AegisName: Warband_Drape_S1
+    Original: Warband_Drape
+    Name: Warband Drape
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 18
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 50
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAtkRate,2*@horde; bonus bMatkRate,2*@horde; bonus2 bSubRace,RC_All,@horde;
+      bonus bMaxHPrate,8;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 685432
+    AegisName: Warband_Drape_S2
+    Original: Warband_Drape
+    Name: Warband Drape
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 18
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 50
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAtkRate,2*@horde; bonus bMatkRate,2*@horde; bonus2 bSubRace,RC_All,@horde;
+      bonus bMaxHPrate,8;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 685441
+    AegisName: Hundredfloor_Climbers_S1
+    Original: Hundredfloor_Climbers
+    Name: Hundredfloor Climbers
+    Type: Armor
+    Buy: 400
+    Weight: 200
+    Defense: 22
+    Slots: 1
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 88
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAtkRate,2*(@floor/10); bonus bMatkRate,2*(@floor/10);
+      bonus bMaxHPrate,15; bonus bMaxSPrate,15;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 685442
+    AegisName: Hundredfloor_Climbers_S2
+    Original: Hundredfloor_Climbers
+    Name: Hundredfloor Climbers
+    Type: Armor
+    Buy: 400
+    Weight: 200
+    Defense: 22
+    Slots: 2
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 88
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAtkRate,2*(@floor/10); bonus bMatkRate,2*(@floor/10);
+      bonus bMaxHPrate,15; bonus bMaxSPrate,15;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 685451
+    AegisName: Last_Apostles_Seal_S1
+    Original: Last_Apostles_Seal
+    Name: Last Apostle's Seal
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 105
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,8; bonus bAtkRate,8; bonus bMatkRate,8;
+      bonus4 bAddEff,SC_RAID,1000,ATF_TARGET|ATF_SHORT|ATF_LONG|ATF_WEAPON|ATF_MAGIC,5000;
+      bonus4 bAddEff,Eff_Silence,1000,ATF_TARGET|ATF_SHORT|ATF_LONG|ATF_WEAPON|ATF_MAGIC,5000;
+      if (getrefine() >= 15) bonus4 bAddEff,SC_RAID,1000,ATF_TARGET|ATF_SHORT|ATF_LONG|ATF_WEAPON|ATF_MAGIC,5000;
+      bonus bAllStats,2; // Tier bonus
+  - Id: 685452
+    AegisName: Last_Apostles_Seal_S2
+    Original: Last_Apostles_Seal
+    Name: Last Apostle's Seal
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 105
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,8; bonus bAtkRate,8; bonus bMatkRate,8;
+      bonus4 bAddEff,SC_RAID,1000,ATF_TARGET|ATF_SHORT|ATF_LONG|ATF_WEAPON|ATF_MAGIC,5000;
+      bonus4 bAddEff,Eff_Silence,1000,ATF_TARGET|ATF_SHORT|ATF_LONG|ATF_WEAPON|ATF_MAGIC,5000;
+      if (getrefine() >= 15) bonus4 bAddEff,SC_RAID,1000,ATF_TARGET|ATF_SHORT|ATF_LONG|ATF_WEAPON|ATF_MAGIC,5000;
+      bonus bAllStats,2; // Tier bonus
+  - Id: 685461
+    AegisName: Shade_of_the_Root_Gnawer_S1
+    Original: Shade_of_the_Root_Gnawer
+    Name: Shade of the Root-Gnawer
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 28
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,8; bonus bAtkRate,8; bonus bMatkRate,8;
+      bonus bMaxHPrate,10; bonus bFlee,30;
+  - Id: 685462
+    AegisName: Shade_of_the_Root_Gnawer_S2
+    Original: Shade_of_the_Root_Gnawer
+    Name: Shade of the Root-Gnawer
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 28
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,8; bonus bAtkRate,8; bonus bMatkRate,8;
+      bonus bMaxHPrate,10; bonus bFlee,30;
+  - Id: 685471
+    AegisName: Vest_of_the_Borrowed_Hour_S1
+    Original: Vest_of_the_Borrowed_Hour
+    Name: Vest of the Borrowed Hour
+    Type: Armor
+    Buy: 1000
+    Weight: 300
+    Defense: 86
+    Slots: 1
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,8; bonus bAtkRate,8; bonus bMatkRate,8;
+      bonus bMaxHPrate,10; bonus bMaxSPrate,10;
+      autobonus2 "{}",1000,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",61547; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 685472
+    AegisName: Vest_of_the_Borrowed_Hour_S2
+    Original: Vest_of_the_Borrowed_Hour
+    Name: Vest of the Borrowed Hour
+    Type: Armor
+    Buy: 1000
+    Weight: 300
+    Defense: 86
+    Slots: 2
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,8; bonus bAtkRate,8; bonus bMatkRate,8;
+      bonus bMaxHPrate,10; bonus bMaxSPrate,10;
+      autobonus2 "{}",1000,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",61547; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 685473
+    AegisName: Vest_of_the_Borrowed_Hour_S3
+    Original: Vest_of_the_Borrowed_Hour
+    Name: Vest of the Borrowed Hour
+    Type: Armor
+    Buy: 1000
+    Weight: 300
+    Defense: 86
+    Slots: 3
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,8; bonus bAtkRate,8; bonus bMatkRate,8;
+      bonus bMaxHPrate,10; bonus bMaxSPrate,10;
+      autobonus2 "{}",1000,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",61547; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 681921
     AegisName: Second_Wind_Sash_S1
     Original: Second_Wind_Sash

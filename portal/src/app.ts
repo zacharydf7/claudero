@@ -54,7 +54,7 @@ import {
 import { GEAR_LOCKER, LOCKER_MARKS, lockerRequest, nextLocker } from "./lockers.ts";
 import type { LooksData } from "./looks.ts";
 import type { Runs } from "./calc/runs.ts";
-import { isRelicTrade, MAX_RELIC_TRADE, type RelicData } from "./relics.ts";
+import { isRelicTrade, MAX_RELIC_TRADE, type RelicInstance } from "./relics.ts";
 import { relicsPage } from "./relicsViews.ts";
 import { currentLootKeep, LOOT_KEEP_KEYS, lootKeepArg, lootKeepChange, lootKeepList } from "./lootKeep.ts";
 import { marketCard, marketPage, SALES_SHOWN } from "./marketViews.ts";
@@ -105,8 +105,8 @@ export interface AppOptions {
   skills: SkillData;
   /** Where each piece of a character's look sits, from looks.json. */
   looks: LooksData;
-  /** The relic exchange, from relics.json. */
-  relics: RelicData;
+  /** Each Memory Instance's relic exchange, from relics.json. */
+  relics: RelicInstance[];
   /** Every unique's tier, skills and price, from uniques.json. */
   uniques: UniqueData;
   /** How long runs take, from calc/runs.json. */
@@ -382,8 +382,8 @@ export function createApp(options: AppOptions): Hono<Env> {
     const account = c.get("account");
     if (!account) return page(c, "Relics", relicsPage(relics, database, runs, null));
     const [holdings, characters, requests] = await Promise.all([
-      store.itemHoldings(account.accountId, [...relics.relics.map((relic) => relic.id),
-        ...relics.rewards.flatMap((reward) => reward.base ?? [])]),
+      store.itemHoldings(account.accountId, relics.flatMap((instance) => [
+        ...instance.relics.map((relic) => relic.id), ...instance.rewards.flatMap((reward) => reward.base ?? [])])),
       store.accountCharacters(account.accountId), store.webRequests(account.accountId, REQUESTS_READ)]);
     const character = characters.find((ch) => ch.charId === charId) ?? chosenCharacter(c, characters);
     const mine = requests.filter((r) => isRelicTrade(r.kind) && r.charId === character?.charId);
@@ -1289,9 +1289,10 @@ export function createApp(options: AppOptions): Hono<Env> {
     const form = await c.req.parseBody();
     const [charId, item, amount] = [form.char, form.item, form.amount].map(wholeNumber);
     const character = (await store.accountCharacters(accountId)).find((ch) => ch.charId === charId);
-    const arg = form.kind === "RelicBuy" ? relics.rewards.some((reward) => reward.id === item) && String(item)
+    const arg = form.kind === "RelicBuy"
+      ? relics.some((instance) => instance.rewards.some((reward) => reward.id === item)) && String(item)
       : form.kind === "RelicDust" && amount !== null && amount >= 1 && amount <= MAX_RELIC_TRADE
-        && relics.relics.some((relic) => relic.id === item) && `${item},${amount}`;
+        && relics.some((instance) => instance.relics.some((relic) => relic.id === item)) && `${item},${amount}`;
     if (!character || !arg) return showRelics(c, charId, "That trade isn't valid. Reload the page and try again.");
     const pending = (await store.webRequests(accountId, REQUESTS_READ))
       .filter((r) => isRelicTrade(r.kind) && r.state === "pending").length;

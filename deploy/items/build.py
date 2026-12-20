@@ -194,16 +194,17 @@ def hatter(tables, ventures):
 
 def relics(tables, data):
     """The relic exchange (deploy/relics/build.py), and what each clear and chest pays."""
-    guide = "Old Delver, Hunter's Rest"
-    for reward in data['rewards']:
-        base = [[reward['base'], 1]] if 'base' in reward else []
-        tables.trade('Relics', guide, reward['price'] + base, reward['id'])
-    for relic in data['relics']:
-        tables.trade('Relics', guide, [[relic['id'], 1]], DUST, amount=relic['dust'])
-    paid, amount = data['pays']
-    tables.sources[paid].append(row(data['instance'], 'Every clear', amount=amount, note='for each player inside'))
-    tables.sources[paid].append(row(data['instance'], 'The locked chest', amount=data['chest'],
-                                    note='for a Fortune charge'))
+    for run in data:
+        guide = run['guide'].replace(' in ', ', ')
+        for reward in run['rewards']:
+            base = [[reward['base'], 1]] if 'base' in reward else []
+            tables.trade('Relics', guide, reward['price'] + base, reward['id'])
+        for relic in run['relics']:
+            tables.trade('Relics', guide, [[relic['id'], 1]], DUST, amount=relic['dust'])
+        paid, amount = run['pays']
+        tables.sources[paid].append(row(run['instance'], 'Every clear', amount=amount, note='for each player inside'))
+        tables.sources[paid].append(row(run['instance'], 'The locked chest', amount=run['chest'],
+                                        note='for a Fortune charge'))
 
 
 def christmas(tables):

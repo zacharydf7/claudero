@@ -4,7 +4,7 @@
 
 import { BANDS, type Band, bandStep, type Benchmark, canWear, RARE_DELAY_MS, readJson } from "./benchmark.ts";
 import type { Game, MonsterData } from "./game.ts";
-import { type RelicData, relicClears, relicHours } from "../relics.ts";
+import { relicClears, relicHours, type RelicInstance } from "../relics.ts";
 import { runMinutes, type Runs } from "./runs.ts";
 
 export const PACE = {
@@ -32,9 +32,6 @@ export const PACE = {
 
 /** The Tournament's final champions (ventures.txt 'FinalId): each run's final is one of them. */
 const TOURNAMENT_FINALS = [31454, 31455, 31456, 31457, 31458, 31459, 31460, 31461];
-
-/** Bangungot's Pillar of Spirit, whose death ends the relics' instance. */
-const RELIC_BOSS = 2327;
 
 export type Times = { median: number; p90: number };
 
@@ -184,7 +181,7 @@ export function skillUniqueTime(game: Game, unique: Unique, band: Band, job: str
 /** Each band's main-skill uniques, at its Marks an hour: for every class, the uniques that name its invested build's
  * main skill, from the tier roll or the monster that drops it most, whichever is faster. */
 export function skillUniqueTimes(game: Game, benchmarks: Benchmark[], marks: Record<string, number>, runs: Runs,
-  relics: RelicData): ChaseTime[] {
+  relics: RelicInstance[]): ChaseTime[] {
   const pool = chasePool(game);
   const skills = game.data.loot.skills;
   const out: ChaseTime[] = [];
@@ -223,14 +220,15 @@ const runsPerHour = (game: Game, runs: Runs, mob: number) =>
  * How often the median player can kill a monster while farming it: a share of a band's kills on its busiest map, its
  * respawns when it waits on a timer, or one kill a run for a boss that only instances and Ventures summon.
  */
-export function dropperKills(game: Game, benchmarks: Benchmark[], runs: Runs, relics: RelicData, mob: number):
+export function dropperKills(game: Game, benchmarks: Benchmark[], runs: Runs, relics: RelicInstance[], mob: number):
   { perHour: number; how: string } {
   if (TOURNAMENT_FINALS.includes(mob)) {
     return { perHour: runsPerHour(game, runs, mob) / TOURNAMENT_FINALS.length,
       how: "a Tournament final, one of eight champions" };
   }
   const spawns = game.data.spawns.filter((spawn) => spawn.mob === mob);
-  if (mob === RELIC_BOSS) return { perHour: 60 / runMinutes(runs, relics.run), how: "once a run" };
+  const instance = relics.find((relic) => relic.boss === mob);
+  if (instance) return { perHour: 60 / runMinutes(runs, instance.run), how: "once a run" };
   if (!spawns.length) return { perHour: runsPerHour(game, runs, mob), how: "once a run" };
   const monster = game.monster(mob);
   const timed = spawns.some((spawn) => spawn.delay >= RARE_DELAY_MS) || monster.class === "Boss";
@@ -255,7 +253,7 @@ export function dropperKills(game: Game, benchmarks: Benchmark[], runs: Runs, re
 }
 
 /** The fastest of the monsters whose drop list holds a unique, and the hours it takes; undefined when there's none. */
-function bestDropper(game: Game, benchmarks: Benchmark[], runs: Runs, relics: RelicData, id: number) {
+function bestDropper(game: Game, benchmarks: Benchmark[], runs: Runs, relics: RelicInstance[], id: number) {
   return (game.data.loot.drops[String(id)] ?? []).map(({ mob, rate }) => {
     const monster = game.monster(mob);
     const chance = Math.min(1, rate * equipRate(game, monster) / 100 / 10000);
@@ -266,7 +264,7 @@ function bestDropper(game: Game, benchmarks: Benchmark[], runs: Runs, relics: Re
 }
 
 /** Every exclusive unique's hours from its fastest dropper, the Venture chase uniques', and the mythics'. */
-export function exclusiveTimes(game: Game, benchmarks: Benchmark[], runs: Runs, relics: RelicData): ChaseTime[] {
+export function exclusiveTimes(game: Game, benchmarks: Benchmark[], runs: Runs, relics: RelicInstance[]): ChaseTime[] {
   const out: ChaseTime[] = [];
   const chase = new Set(game.data.loot.ventureChase);
   for (const id of game.data.loot.exclusive) {
@@ -280,9 +278,10 @@ export function exclusiveTimes(game: Game, benchmarks: Benchmark[], runs: Runs, 
       continue;
     }
     const best = bestDropper(game, benchmarks, runs, relics, id);
-    const reward = relics.rewards.find((r) => r.id === id);
+    const sure = relics.flatMap((instance) => instance.rewards.filter((reward) => reward.id === id)
+      .map((reward) => relicHours(instance, runs, reward.price)))[0];
     out.push({ item: id, name: item.name, kind: "exclusive",
-      ...best ? { source: best.source, ...best.times, ...reward ? { sure: relicHours(relics, runs, reward.price) } : {} }
+      ...best ? { source: best.source, ...best.times, ...sure === undefined ? {} : { sure } }
         : { source: "no drop: a script or quest reward", median: Infinity, p90: Infinity } });
   }
   for (const item of game.data.items.filter((i) => i.id >= 66000 && i.id < 67000)) {
@@ -292,12 +291,13 @@ export function exclusiveTimes(game: Game, benchmarks: Benchmark[], runs: Runs, 
   return out;
 }
 
-export type RelicTime = { item: number; name: string; clears: number; hours: number };
+export type RelicTime = { item: number; name: string; instance: string; clears: number; hours: number };
 
 /** What the median player needs for each of the relics' rewards, alone and without the boss's chest. */
-export const relicTimes = (game: Game, runs: Runs, relics: RelicData): RelicTime[] =>
-  [...relics.rewards, relics.hat].map((reward) => ({ item: reward.id, name: game.item(reward.id).name,
-    clears: relicClears(relics, reward.price), hours: relicHours(relics, runs, reward.price) }));
+export const relicTimes = (game: Game, runs: Runs, relics: RelicInstance[]): RelicTime[] =>
+  relics.flatMap((instance) => [...instance.rewards, ...instance.hats].map((reward) => ({ item: reward.id,
+    name: game.item(reward.id).name, instance: instance.instance, clears: relicClears(instance, reward.price),
+    hours: relicHours(instance, runs, reward.price) })));
 
 export type MaterialRow = {
   band: string;

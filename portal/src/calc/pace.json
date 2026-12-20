@@ -3161,6 +3161,51 @@
    "sure": 12.57
   },
   {
+   "item": 61543,
+   "name": "Warband Drape",
+   "kind": "exclusive",
+   "source": "Orc Lady (L80), 2.00% a kill, once a run",
+   "median": 8.46,
+   "p90": 27.55,
+   "sure": 14.5
+  },
+  {
+   "item": 61544,
+   "name": "Hundredfloor Climbers",
+   "kind": "exclusive",
+   "source": "Naght Sieger (L99), 2.00% a kill, once a run",
+   "median": 8.46,
+   "p90": 27.55,
+   "sure": 3.63
+  },
+  {
+   "item": 61545,
+   "name": "Last Apostle's Seal",
+   "kind": "exclusive",
+   "source": "Unsealed Baphomet (L98), 2.00% a kill, once a run",
+   "median": 8.46,
+   "p90": 27.55,
+   "sure": 14.5
+  },
+  {
+   "item": 61546,
+   "name": "Shade of the Root-Gnawer",
+   "kind": "exclusive",
+   "source": "Nidhoggur's Shadow (L117), 2.00% a kill, once a run",
+   "median": 8.46,
+   "p90": 27.55,
+   "sure": 14.26
+  },
+  {
+   "item": 61547,
+   "name": "Vest of the Borrowed Hour",
+   "kind": "exclusive",
+   "source": "Amdarais (L150), 2.00% a kill, once a run",
+   "median": 8.46,
+   "p90": 27.55,
+   "sure": 14.5
+  },
+  {
    "item": 66001,
    "name": "Last Rite",
    "kind": "mythic",
@@ -3179,28 +3224,67 @@
  ],
  "relics": [
   {
+   "item": 61543,
+   "name": "Warband Drape",
+   "instance": "Orc's Memory",
+   "clears": 60,
+   "hours": 14.5
+  },
+  {
+   "item": 61544,
+   "name": "Hundredfloor Climbers",
+   "instance": "Endless Tower",
+   "clears": 15,
+   "hours": 3.63
+  },
+  {
+   "item": 61545,
+   "name": "Last Apostle's Seal",
+   "instance": "Sealed Shrine",
+   "clears": 60,
+   "hours": 14.5
+  },
+  {
+   "item": 61546,
+   "name": "Shade of the Root-Gnawer",
+   "instance": "Nidhogg's Nest",
+   "clears": 59,
+   "hours": 14.26
+  },
+  {
    "item": 61517,
    "name": "Night Nurse's Lamp",
+   "instance": "Bangungot Hospital",
    "clears": 52,
    "hours": 12.57
   },
   {
    "item": 2492,
    "name": "Bayani Bangungot Boots of Nightmare",
+   "instance": "Bangungot Hospital",
    "clears": 11,
    "hours": 2.66
   },
   {
    "item": 2911,
    "name": "Bangungot Agimat Tattoo",
+   "instance": "Bangungot Hospital",
    "clears": 11,
    "hours": 2.66
   },
   {
    "item": 2277,
    "name": "Nurse Cap",
+   "instance": "Bangungot Hospital",
    "clears": 10,
    "hours": 2.42
+  },
+  {
+   "item": 61547,
+   "name": "Vest of the Borrowed Hour",
+   "instance": "Old Glast Heim",
+   "clears": 60,
+   "hours": 14.5
   }
  ],
  "refines": [

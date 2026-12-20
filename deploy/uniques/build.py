@@ -421,7 +421,7 @@ def item_db_block(equip):
         lines = script_lines(u, base)
         bonus = unique_tier_bonus(u, base)
         item['Script'] = Literal('\n'.join(lines + ([tier_bonus_script(bonus)] if bonus else [])) + '\n')
-        if u.rolls:
+        if u.rolls or u.starts:
             item['EquipScript'] = Literal('deltimer "Uniques::OnRollEquipped";\naddtimer 1, "Uniques::OnRollEquipped";\n')
         dumped = yaml.safe_dump([item], sort_keys=False, allow_unicode=True, width=1000)
         out += ['  ' + line for line in dumped.rstrip('\n').split('\n')]

@@ -104,36 +104,44 @@ destroy or defend, and choices. What doesn't: mechanics that need four specific 
 **Memory Instances (#173).** Six official instances are open as they are, from the camps' instance guides
 (npc/custom/memory_instances.txt). Each has a lowest base level and the party size it was built for:
 
-- **Hunter's Rest:** Bangungot Hospital (level 100, party of 3) and Old Glast Heim (130, 5)
-- **Dunewatch:** Orc's Memory (30, 3)
-- **Vinehaven:** the Endless Tower (50, 4)
-- **Lanternhold:** the Sealed Shrine (75, 4)
-- **Skyreach:** Nidhogg's Nest (70, 6)
+- **Hunter's Rest:** Bangungot Hospital (level 100, party of 3)
+- **Dunewatch:** the Sealed Shrine (75, 4)
+- **Vinehaven:** Orc's Memory (30, 3), Nidhogg's Nest (70, 6) and Old Glast Heim (130, 5)
+- **Skyreach:** the Endless Tower (50, 4)
 
 They need a party, even a party of one, but skip the official prerequisite quests. They keep the official monsters,
-drops, time limits and per-character cooldowns, and the guide shows each one's recommended power. An account's first
-clear of each pays 1,000 Legacy XP, like an MVP's first kill, and Bangungot Hospital's also pays the 7 Ancient Grudge
-its official quest gives, though not that quest's 500,000 EXP. They aren't Ventures: they have no tiers, party scaling,
-stars or Adventure Board entry.
+drops and time limits, but have no cooldowns, and the guide shows each one's recommended power. Each opens at the camp
+of the act or third-class area that matches its monsters' levels. Since runs are unlimited, only the last boss pays boss
+loot (F_LootDrop in npc/custom/loot.txt), and the Endless Tower's other MVPs and mini-bosses keep a fifth of their drop
+chances. An account's first clear of each pays 1,000 Legacy XP, like an MVP's first kill, and Bangungot Hospital's also
+pays the 7 Ancient Grudge its official quest gives, though not that quest's 500,000 EXP. They aren't Ventures: they have
+no tiers, party scaling, stars or Adventure Board entry.
 
-**Relics (#193).** Bangungot Hospital is the pilot for PROGRESSION.md's relic exchanges; phase 6 gives the other five
-theirs. It has no cooldown, and a run ends when Bangungot's Pillar of Spirit breaks, not when he falls: a pillar left
-standing brings him back, and after his first fall he leaves nothing. The pillar takes 20 hits for each player inside,
-up to the official 250, which few classes land alone in its 30 seconds. Each clear pays everyone inside 3 Ancient
-Grudge, his locked chest holds 5 more and a targeted cache for a Fortune charge, and the pillar drops the hospital's
-unique, the Night Nurse's Lamp, 2% of the time. The guide trades relics (npc/custom/relics.txt, F_WebRelicBuy), and so does the
-portal's Relics page:
+**Relics (#193).** Bangungot Hospital was the pilot for PROGRESSION.md's relic exchanges, and phase 6 gave the other
+five theirs: 3 relics for every clear (12 in the Endless Tower, less what its brazier skips), 5 more in the last boss's
+locked chest (20), and a unique the boss drops 2% of the time and the relics always buy. A hospital run ends when
+Bangungot's Pillar of Spirit breaks, not when he falls: a pillar left standing brings him back, and after his first fall
+he leaves nothing. The pillar takes 20 hits for each player inside, up to the official 250, which few classes land alone
+in its 30 seconds. Each clear pays everyone inside 3 Ancient Grudge, his locked chest holds 5 more and a targeted cache
+for a Fortune charge, and the pillar drops the hospital's unique, the Night Nurse's Lamp, 2% of the time. The guides
+trade relics (npc/custom/relics.txt, F_WebRelicBuy), and so does the portal's Relics page:
 
-| Reward | Price | Clears alone, near level 115 |
+| Reward | Price | Clears alone, near the boss's level |
 | --- | --- | --- |
+| Warband Drape (Orc's Memory) | 180 Heroic Emblem | 60 |
+| Hundredfloor Climbers (Endless Tower) | 240 Ashes of Darkness | 15 |
+| Last Apostle's Seal (Sealed Shrine) | 180 Cursed Baphomet Doll | 60 |
+| Shade of the Root-Gnawer (Nidhogg's Nest) | 190 Darkred Scale Piece | 59 |
+| Vest of the Borrowed Hour (Old Glast Heim) | 360 Temporal Crystal | 60 |
 | Night Nurse's Lamp | 300 Ancient Grudge | 52 |
 | Bayani Bangungot Boots of Nightmare | 60 Ancient Grudge, 2 Piece of Bangungot's Spirit, the plain boots | 11 |
 | Bangungot Agimat Tattoo | 60 Ancient Grudge, 3 Bangungot Doll | 11 |
 | Nurse Cap (the Hatter) | 30 Ancient Grudge, 8 Bangungot Doll, 2 Piece of Bangungot's Spirit, 300,000 zeny | 10 |
-| Shard Dust | 1, 5 or 15 for a Grudge, a Doll or a Piece | any |
+| Shard Dust | 1 to 15 dust for each relic | any |
 
-Prices follow two rules: every reward takes at least 10 clears on average, and the Lamp takes the median player at most
-about 15 hours. portal/test/calc.test.ts checks both, at the run lengths the server logs.
+Prices follow two rules: every reward takes at least 10 clears on average, and each unique takes the median player at
+most about 15 hours. portal/test/calc.test.ts checks both, at the run lengths the server logs. An instance with fewer
+than three logged clears goes by the other Memory Instances' median, so check its price again once it has three.
 
 ## 5. Assets we can reuse (question 2)
 

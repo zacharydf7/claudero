@@ -17,7 +17,7 @@ import { loadCrafting, type CraftingData } from "../src/crafting.ts";
 import type { HuntData } from "../src/hunt.ts";
 import { journalRecord, loadJournal, type JournalData } from "../src/journal.ts";
 import { loadLooks } from "../src/looks.ts";
-import type { RelicData } from "../src/relics.ts";
+import type { RelicInstance } from "../src/relics.ts";
 import type { UniqueData } from "../src/uniques.ts";
 import { Obtainable } from "../src/obtainable.ts";
 import type { ParagonData } from "../src/paragon.ts";
@@ -173,11 +173,14 @@ const CRAFTING: CraftingData = { ...loadCrafting(),
   // Jellopy costs 10 Poring Cards (the dust), and 4 Jellopys make a Knife.
   dustPrices: [[909, 10]], tradeUp: { line: [909, 1201], cost: 4 } };
 
-// Jellopy is the only relic: 2 a clear, worth 5 Shard Dust. 30 buy a Knife, and 10 with a Poring Card a Brawler's Club.
-const RELICS: RelicData = { instance: "Bangungot Hospital", bossLevel: 115, run: "Mem4", pays: [909, 1], chest: 5,
-  relics: [{ id: 909, dust: 5, perClear: 2 }],
+// Jellopy is the hospital's relic: 2 a clear, worth 5 Shard Dust. 30 buy a Knife, and 10 with a Poring Card a Brawler's
+// Club. The Endless Tower has no logged clears.
+const RELICS: RelicInstance[] = [{ instance: "Bangungot Hospital", guide: "Old Delver in Hunter's Rest", boss: 2327,
+  bossLevel: 115, run: "Mem4", pays: [909, 1], chest: 5, relics: [{ id: 909, dust: 5, perClear: 2 }],
   rewards: [{ id: 1201, price: [[909, 30]] }, { id: 61010, price: [[909, 10]], base: 4001 }],
-  hat: { id: 60018, price: [[909, 20]], zeny: 300000 } };
+  hats: [{ id: 60018, price: [[909, 20]], zeny: 300000, camp: "Hunter's Rest" }] },
+{ instance: "Endless Tower", guide: "Wyrm Hunter in Skyreach", boss: 1956, bossLevel: 99, run: "Mem1", pays: [60001, 3],
+  chest: 5, relics: [{ id: 60001, dust: 4, perClear: 3 }], rewards: [{ id: 61503, price: [[60001, 24]] }], hats: [] }];
 
 const PARAGON: ParagonData = {
   cap: 50, from: 99, every: 2, fees: 0, paths: ["Might"],
@@ -227,7 +230,7 @@ function setup(updatesDirectory = join(tmpdir(), "no-such-updates-folder"), para
     looks: loadLooks(),
     relics: RELICS,
     uniques: UNIQUES,
-    runs: { logged: { Mem4: [600, 600, 600] }, before: {} },
+    runs: { logged: { Mem4: [600, 600, 600], Mem1: [600] }, before: {} },
     guides: [parseGuide("first-steps", "# First steps\n\nWhere it all **begins**.\n\n## Camp\n\n- The fire.")],
     serverName: "TestRO",
     secret: "x".repeat(32),
@@ -922,7 +925,9 @@ test("relics_ShouldShowWhatEachRewardTakes_WhenSignedOut", async () => {
   assert.match(body, /<a href="\/login">Sign in<\/a> to see your relics/);
   // 30 relics at 2 a clear are 15 clears, and 15 runs of 10 minutes take 2.5 hours.
   assert.match(body, /<td>15 clears, 2\.5 hours<\/td>/);
-  assert.match(body, /And 300,000 zeny, at the Hatter/);
+  assert.match(body, /And 300,000 zeny, at the Hatter in Hunter&#39;s Rest/);
+  // 24 relics at 3 a clear, without hours: the tower's one clear says too little about its length.
+  assert.match(body, /<td>8 clears<\/td>/);
   assert.doesNotMatch(body, /<form method="post" action="\/relics/);
 });
 

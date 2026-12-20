@@ -874,7 +874,6 @@ OnTimer1000:
 		mapannounce 'map_name$, "Bangungot: Oh....cannot believe that I lost...",bc_map,"0xFF4500";
 		mapannounce 'map_name$, "Bangungot: But don't think this is the end!!",bc_map,"0xFF4500";
 		mapannounce 'map_name$, "Bangungot: I WILL BE BACK!!!!!",bc_map,"0xFF4500";
-		enablenpc instance_npcname("Locked Chest#ma_h");	// Custom: the boss's chest (relics.txt)
 	}
 	stopnpctimer;
 	end;
@@ -1101,17 +1100,6 @@ OnTimer30000:
 1@ma_h,117,49,0	duplicate(#Patternwarp10)	#Patternwarp31	10,10
 1@ma_h,131,49,0	duplicate(#Patternwarp10)	#Patternwarp32	10,10
 1@ma_h,146,49,0	duplicate(#Patternwarp10)	#Patternwarp33	10,10
-
-// Custom: the boss's chest, for a Fortune charge (F_MemChest in relics.txt). 'Mobs are the monsters whose cards its
-// cache can hold.
-1@ma_h,134,160,4	script	Locked Chest#ma_h	4_TREASURE_BOX,{
-	callfunc "F_MemChest", inarray($@MemName$, "Bangungot Hospital 2F");
-	end;
-OnInstanceInit:
-	setarray 'Mobs, 2311, 2312;
-	disablenpc instance_npcname(strnpcinfo(0));
-	end;
-}
 
 // Disable select warps.
 // Custom, but saves processing and lines.

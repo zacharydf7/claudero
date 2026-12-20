@@ -1,83 +1,250 @@
-{
- "instance": "Bangungot Hospital",
- "bossLevel": 115,
- "run": "Mem4",
- "pays": [
-  6499,
-  3
- ],
- "chest": 5,
- "relics": [
-  {
-   "id": 6499,
-   "dust": 1,
-   "perClear": 5.8
-  },
-  {
-   "id": 6517,
-   "dust": 5,
-   "perClear": 0.8
-  },
-  {
-   "id": 6524,
-   "dust": 15,
-   "perClear": 0.41
-  }
- ],
- "rewards": [
-  {
-   "id": 61517,
-   "price": [
-    [
-     6499,
-     300
-    ]
-   ]
-  },
-  {
-   "id": 2492,
-   "price": [
-    [
-     6499,
-     60
-    ],
-    [
-     6524,
-     2
-    ]
-   ],
-   "base": 2491
-  },
-  {
-   "id": 2911,
-   "price": [
-    [
-     6499,
-     60
-    ],
-    [
-     6517,
-     3
-    ]
-   ]
-  }
- ],
- "hat": {
-  "id": 2277,
-  "price": [
-   [
-    6517,
-    8
-   ],
-   [
-    6499,
-    30
-   ],
-   [
-    6524,
-    2
-   ]
+[
+ {
+  "instance": "Orc's Memory",
+  "guide": "Pearl Diver in Vinehaven",
+  "boss": 1984,
+  "bossLevel": 80,
+  "run": "Mem0",
+  "pays": [
+   968,
+   3
   ],
-  "zeny": 300000
+  "chest": 5,
+  "relics": [
+   {
+    "id": 968,
+    "dust": 5,
+    "perClear": 3
+   }
+  ],
+  "rewards": [
+   {
+    "id": 61543,
+    "price": [
+     [
+      968,
+      180
+     ]
+    ]
+   }
+  ],
+  "hats": []
+ },
+ {
+  "instance": "Endless Tower",
+  "guide": "Wyrm Hunter in Skyreach",
+  "boss": 1956,
+  "bossLevel": 99,
+  "run": "Mem1",
+  "pays": [
+   6000,
+   12
+  ],
+  "chest": 20,
+  "relics": [
+   {
+    "id": 6000,
+    "dust": 4,
+    "perClear": 16
+   }
+  ],
+  "rewards": [
+   {
+    "id": 61544,
+    "price": [
+     [
+      6000,
+      240
+     ]
+    ]
+   }
+  ],
+  "hats": []
+ },
+ {
+  "instance": "Sealed Shrine",
+  "guide": "Tomb Digger in Dunewatch",
+  "boss": 1929,
+  "bossLevel": 98,
+  "run": "Mem2",
+  "pays": [
+   6004,
+   3
+  ],
+  "chest": 5,
+  "relics": [
+   {
+    "id": 6004,
+    "dust": 5,
+    "perClear": 3.05
+   }
+  ],
+  "rewards": [
+   {
+    "id": 61545,
+    "price": [
+     [
+      6004,
+      180
+     ]
+    ]
+   }
+  ],
+  "hats": []
+ },
+ {
+  "instance": "Nidhogg's Nest",
+  "guide": "Pearl Diver in Vinehaven",
+  "boss": 2022,
+  "bossLevel": 117,
+  "run": "Mem3",
+  "pays": [
+   6091,
+   3
+  ],
+  "chest": 5,
+  "relics": [
+   {
+    "id": 6091,
+    "dust": 5,
+    "perClear": 3.25
+   }
+  ],
+  "rewards": [
+   {
+    "id": 61546,
+    "price": [
+     [
+      6091,
+      190
+     ]
+    ]
+   }
+  ],
+  "hats": []
+ },
+ {
+  "instance": "Bangungot Hospital",
+  "guide": "Old Delver in Hunter's Rest",
+  "boss": 2327,
+  "bossLevel": 115,
+  "run": "Mem4",
+  "pays": [
+   6499,
+   3
+  ],
+  "chest": 5,
+  "relics": [
+   {
+    "id": 6499,
+    "dust": 1,
+    "perClear": 5.8
+   },
+   {
+    "id": 6517,
+    "dust": 5,
+    "perClear": 0.8
+   },
+   {
+    "id": 6524,
+    "dust": 15,
+    "perClear": 0.41
+   }
+  ],
+  "rewards": [
+   {
+    "id": 61517,
+    "price": [
+     [
+      6499,
+      300
+     ]
+    ]
+   },
+   {
+    "id": 2492,
+    "price": [
+     [
+      6499,
+      60
+     ],
+     [
+      6524,
+      2
+     ]
+    ],
+    "base": 2491
+   },
+   {
+    "id": 2911,
+    "price": [
+     [
+      6499,
+      60
+     ],
+     [
+      6517,
+      3
+     ]
+    ]
+   }
+  ],
+  "hats": [
+   {
+    "id": 2277,
+    "price": [
+     [
+      6517,
+      8
+     ],
+     [
+      6499,
+      30
+     ],
+     [
+      6524,
+      2
+     ]
+    ],
+    "zeny": 300000,
+    "camp": "Hunter's Rest"
+   }
+  ]
+ },
+ {
+  "instance": "Old Glast Heim",
+  "guide": "Pearl Diver in Vinehaven",
+  "boss": 2476,
+  "bossLevel": 150,
+  "run": "Mem5",
+  "pays": [
+   6607,
+   3
+  ],
+  "chest": 5,
+  "relics": [
+   {
+    "id": 6607,
+    "dust": 2,
+    "perClear": 6.0
+   },
+   {
+    "id": 6608,
+    "dust": 1,
+    "perClear": 9
+   }
+  ],
+  "rewards": [
+   {
+    "id": 61547,
+    "price": [
+     [
+      6607,
+      360
+     ]
+    ]
+   }
+  ],
+  "hats": []
  }
-}
+]

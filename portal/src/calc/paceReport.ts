@@ -10,7 +10,7 @@ import {
 } from "./pace.ts";
 import { marksIncome, MARKS, MARKS_SOURCES, type MarksSource } from "./marks.ts";
 import { loadRelics } from "../relics.ts";
-import { loadRuns, runMinutes } from "./runs.ts";
+import { hasOwnTimes, loadRuns, runMinutes } from "./runs.ts";
 
 const game = Game.load();
 const benchmarks: Benchmark[] = JSON.parse(readFileSync(new URL("benchmarks.json", import.meta.url), "utf8"));
@@ -59,9 +59,12 @@ for (const c of [...exclusives].sort((a, b) => a.median - b.median)) {
   lines.push(`| ${c.name} | ${c.kind} | ${hours(c.median)} | ${hours(c.p90)} | ` +
     `${c.sure === undefined ? "-" : hours(c.sure)} | ${c.source} |`);
 }
-lines.push("", `## Relics (a ${relics.instance} run takes ${runMinutes(runs, relics.run).toFixed(1)} minutes)`, "",
-  "| Reward | Clears | Hours |", "| --- | --- | --- |",
-  ...relicRewards.map((r) => `| ${r.name} | ${r.clears} | ${hours(r.hours)} |`));
+lines.push("", "## Relics", "", "| Instance | Minutes a run | Reward | Clears | Hours |", "| --- | --- | --- | --- | --- |",
+  ...relicRewards.map((r) => {
+    const { run } = relics.find((i) => i.instance === r.instance)!;
+    return `| ${r.instance} | ${runMinutes(runs, run).toFixed(1)}${hasOwnTimes(runs, run) ? "" : " (other instances')"} | ` +
+      `${r.name} | ${r.clears} | ${hours(r.hours)} |`;
+  }));
 lines.push("", "## Refining one item past +10", "", "| Band | Levels | Median | 90th percentile |",
   "| --- | --- | --- | --- |", ...refines.map((r) =>
     `| ${bandName(r.band)} | +${r.from} to +${r.to} | ${hours(r.median)} | ${hours(r.p90)} |`));

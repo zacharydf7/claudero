@@ -45,12 +45,12 @@ Act instances, Ventures and Memory Instances also pay less once you're past thei
 level, a Venture's own highest level or a Memory Instance's last boss's level. That covers everything in the chest, a
 Venture's own haul and the extra loot from the monsters inside, their exclusive uniques included; the rest of a
 monster's own drops follow renewal's usual level penalty instead. You get all of it up to 5 levels past, half from 6
-levels past, a quarter from 11, a tenth from 16 and nothing from 21. In a party, the extra loot goes by the highest
-level among the members sharing the kill, and each share of the chest by the level of whoever takes it. A Venture's
-first-clear gift and unique always come, and Waystone runs and Empowered Ventures pay in full. Act instances, Ventures
-and Waystone runs also send twice as many monsters in each pack, and each of them gives half its EXP and drops, so the
-chest stays the main reward. Bosses, an objective's key monsters and the ambushes some Ventures send at a drill, camel
-or other charge give full EXP and drops.
+levels past, a quarter from 11, a tenth from 16 and nothing from 21. In a Memory Instance, only the last boss counts as
+a boss for the extra loot. In a party, the extra loot goes by the highest level among the members sharing the kill, and
+each share of the chest by the level of whoever takes it. A Venture's first-clear gift and unique always come, and
+Waystone runs and Empowered Ventures pay in full. Act instances, Ventures and Waystone runs also send twice as many
+monsters in each pack, and each of them gives half its EXP and drops, so the chest stays the main reward. Bosses, an
+objective's key monsters and the ambushes some Ventures send at a drill, camel or other charge give full EXP and drops.
 
 A **Herb Pouch** from the Alchemy Supplier in the Market Square adds herbs for an hour: each monster you or your party
 kills on your map has an 8% chance to drop one for its level, and the herb drops for you. Red Herbs come from monsters
@@ -134,8 +134,8 @@ monsters that roll it. Finding a unique of the tier starts the count over.
 
 ### Exclusive uniques
 
-Some uniques drop only from their own monster, though you can also trade [relics](/guide/relics) for Bangungot
-Hospital's Night Nurse's Lamp. These uniques never come from the tier rolls, the Gambler or quest rewards. The
+Some uniques drop only from their own monster, though you can also trade [relics](/guide/relics) for the ones from
+Memory Instances. These uniques never come from the tier rolls, the Gambler or quest rewards. The
 [Database](/database) shows which monster drops each. Item Find, the bestiary and other drop bonuses raise their chance,
 and Waystone runs (but not Empowered Ventures) drop them three times as often. Finding one doesn't start your bad-luck
 count over.

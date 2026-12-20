@@ -64,6 +64,15 @@ OnRollEquipped:
 		@bond = 1;
 		addtimer 100, "Uniques::OnBond";
 	}
+	// Warband Drape and Vest of the Borrowed Hour, likewise
+	if (!@hordeon && isequipped(61543)) {
+		@hordeon = 1;
+		addtimer 100, "Uniques::OnHorde";
+	}
+	if (!@houron && isequipped(61547)) {
+		@houron = 1;
+		addtimer 100, "Uniques::OnHour";
+	}
 	end;
 
 // A script can only set the bonuses of an equipped item, so an unrolled unique in the inventory is swapped for a
@@ -723,6 +732,31 @@ OnNPCKillEvent:
 			addtimer 100, "Uniques::OnPillar";
 		}
 	}
+	// Hundredfloor Climbers
+	if (isequipped(61544)) {
+		@floor++;
+		@floorend = gettimetick(2) + 30;
+		if (@floor >= 100) {
+			@floor = 0;
+			percentheal 100, 100;
+			bonus_script "{ bonus bAtkRate,30; bonus bMatkRate,30; bonus bSpeedAddRate,25; }", 30, 1|8|1024, 1;
+			specialeffect2 EF_ANGEL;
+			showscript "The 100th floor!", getcharid(3);
+			recalculatestat;
+		} else if (@floor % 10 == 0) {
+			dispbottom "Floor " + @floor + ".", 0xFFCC66;
+			recalculatestat;
+		}
+		if (!@flooron) {
+			@flooron = 1;
+			addtimer 1000, "Uniques::OnFloor";
+		}
+	}
+	// Shade of the Root-Gnawer
+	if (isequipped(61546)) {
+		.@caster = readparam(bInt) > readparam(bStr) && readparam(bInt) > readparam(bDex);
+		callfunc "F_UniqueAreaCast", .@caster ? "NPC_DARKSTRIKE" : "NPC_DARKCROSS", 10, .@x, .@y, 3, 3 + 3 * callfunc("F_UniqueStep", 61546), killedgid;
+	}
 	// Tinderbox Pouch
 	if (isequipped(61193)) {
 		if (rand(100) < 25)
@@ -1082,6 +1116,54 @@ OnPillar:
 		specialeffect2 EF_MAPPILLAR2;
 	}
 	addtimer 1000, "Uniques::OnPillar";
+	end;
+
+// Warband Drape: once a second, how many monsters stand near the wearer.
+OnHorde:
+	@hordeon = 0;
+	.@n = 0;
+	if (isequipped(61543)) {
+		@hordeon = 1;
+		addtimer 1000, "Uniques::OnHorde";
+		if (!isdead()) {
+			getmapxy(.@map$, .@x, .@y);
+			.@n = callfunc("F_UniqueFoes", .@x, .@y, 5, 8, 0, .@gid);
+		}
+	}
+	if (.@n != @horde) {
+		@horde = .@n;
+		recalculatestat;
+	}
+	end;
+
+// Hundredfloor Climbers: the fall back to the ground.
+OnFloor:
+	if (isequipped(61544) && !isdead() && @floorend > gettimetick(2)) {
+		addtimer 1000, "Uniques::OnFloor";
+		end;
+	}
+	@flooron = 0;
+	if (@floor >= 10)
+		dispbottom "Back to the ground floor.", 0xFFCC66;
+	@floor = 0;
+	recalculatestat;
+	end;
+
+// Vest of the Borrowed Hour: the wearer's HP and SP over the last 5 seconds.
+OnHour:
+	@houron = 0;
+	if (!isequipped(61547) || isdead()) {
+		deletearray @hourhp;
+		deletearray @hoursp;
+	} else {
+		@hourhp[@hourat] = Hp;
+		@hoursp[@hourat] = Sp;
+		@hourat = (@hourat + 1) % 5;
+	}
+	if (isequipped(61547)) {
+		@houron = 1;
+		addtimer 1000, "Uniques::OnHour";
+	}
 	end;
 
 // Apothecary's Bandolier: drinks the biggest healing potion in the bag.
@@ -1622,6 +1704,8 @@ OnInit:
 	.Rolls$[61492] = "3 12 24 17 60 120 4 12 24";
 	.Rolls$[61496] = "3 12 24 17 60 120 4 12 24";
 	.Rolls$[61500] = "3 12 24 17 60 120 24 11 22";
+	.Rolls$[61543] = "9 9 18 1 550 1100 220 10 15";
+	.Rolls$[61544] = "22 30 60 16 10 15 220 13 20";
 	.Rolls$[61192] = "1 150 300 5 5 10 21 4 7";
 	.Rolls$[61193] = "8 5 10 24 4 8 244 20 30";
 	.Rolls$[61194] = "1 150 300 2 35 70 242 10 15";
@@ -2768,6 +2852,19 @@ function	script	F_UniqueEvent	{
 			break;
 		bonus_script "{ bonus bSpeedAddRate,25; bonus2 bSkillAtk,\"SC_TRIANGLESHOT\",20; bonus2 bSkillAtk,\"SC_FATALMENACE\",20; }",
 			4 + 4 * callfunc("F_UniqueStep", 61503), 1|8|1024, 1;
+		break;
+	case 61547:	// Vest of the Borrowed Hour
+		if (@uniquecast)
+			break;
+		if (Hp * 100 < MaxHp * 35 && gettimetick(2) >= @hourready && getarraysize(@hourhp)) {
+			@hourready = gettimetick(2) + 60 - 20 * callfunc("F_UniqueStep", 61547);
+			.@hp = max(@hourhp);
+			.@sp = max(@hoursp);
+			heal max(0, .@hp - Hp), max(0, .@sp - Sp);
+			bonus_script "{ bonus bAtkRate,20; bonus bMatkRate,20; bonus bVariableCastrate,-30; }", 8, 1|8|1024, 1;
+			specialeffect2 EF_TELEPORTATION;
+			showscript "Not yet!", getcharid(3);
+		}
 		break;
 	case 61192:	// Second Wind Sash
 		if (@uniquecast)

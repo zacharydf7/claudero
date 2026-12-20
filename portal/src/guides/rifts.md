@@ -52,20 +52,21 @@ The same NPCs also open **Memory Instances**: a few of the old world's instances
 **Memory Instances**, then pick one. The list shows the power each takes and the party it was built for. Each camp
 opens its own:
 
-- **Hunter's Rest (Act 1):** for third classes, Bangungot Hospital from base level 100 and Old Glast Heim from 130.
-- **Dunewatch (Act 2):** Orc's Memory, from base level 30.
-- **Vinehaven (Act 3):** Endless Tower, from base level 50.
-- **Lanternhold (Act 4):** Sealed Shrine, from base level 75.
-- **Skyreach (Act 5):** Nidhogg's Nest, from base level 70.
+- **Hunter's Rest (Act 1):** Bangungot Hospital, for third classes from base level 100.
+- **Dunewatch (Act 2):** Sealed Shrine, from base level 75. Most of its monsters are above level 110.
+- **Vinehaven (Act 3):** Orc's Memory, from base level 30; Nidhogg's Nest, from base level 70, though its monsters are
+  level 113 and up; and Old Glast Heim, for third classes from base level 130.
+- **Skyreach (Act 5):** Endless Tower, from base level 50.
 
 They only open for a party, so if you're on your own, the NPC offers to make you a party of one. The party leader
 opens the instance, and the rest of the party steps in through the same NPC. No classic quests are needed first.
 Leaving brings you back beside the NPC.
 
-Each instance keeps its classic cooldown for every character who enters, shown by its timer in your quest log; until it
-runs out you can only go back into the run you were in. **Bangungot Hospital** has no cooldown: run it as often as you
-like, and trade the relics every clear pays (see the [Relics guide](/guide/relics)).
+They have no cooldowns. Once a run is cleared and everyone has left, you can start another, and every clear pays
+relics. Trade them for a unique found nowhere else, among other rewards (see the [Relics guide](/guide/relics)).
 
-Apart from the hospital's relics, the monsters and drops are the classic ones, and the extra loot falls off from 6
-levels past the last boss's level (see the [Loot guide](/guide/loot)). The first time any of your characters is there
-when an instance is cleared, your account gets 1,000 Legacy XP (see the [Legacy guide](/guide/legacy)).
+Apart from the relics and uniques, the monsters and drops are the classic ones, with two changes because you can go in
+as often as you like. Only the last boss gives a boss's extra loot, and the MVPs and mini-bosses on the way up the
+Endless Tower have a fifth of their usual drop chances. The extra loot falls off from 6 levels past the last boss's level
+(see the [Loot guide](/guide/loot)). The first time any of your characters is there when an instance is cleared, your
+account gets 1,000 Legacy XP (see the [Legacy guide](/guide/legacy)).

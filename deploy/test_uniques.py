@@ -382,6 +382,17 @@ class RefineableTests(unittest.TestCase):
         self.assertEqual([item['Name'] for item in scaled if not item.get('Refineable')], [])
 
 
+class EquipScriptTests(unittest.TestCase):
+    def test_item_db_should_run_the_equip_label_when_given_unique_whose_timer_it_starts(self):
+        label = uniques.UNIQUES_NPC.read_text(encoding='utf-8').split('OnRollEquipped:\n')[1]
+        label = label.split('\nOnRollInventory:')[0]
+        started = {int(n) for n in re.findall(r'isequipped\((\d+)\)', label)}
+        db = {item['Id']: item for item in uniques.yaml.safe_load(uniques.ITEM_DB.read_text(encoding='utf-8'))['Body']}
+
+        self.assertIn(61547, started)
+        self.assertEqual([i for i in sorted(started) if 'OnRollEquipped' not in db[i].get('EquipScript', '')], [])
+
+
 class ConstantsTests(unittest.TestCase):
     def test_spec_should_use_only_exported_constants_when_built(self):
         # The script engine reads an unknown word as a variable worth 0, so a misspelled constant loads without an

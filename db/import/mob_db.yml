@@ -25798,9 +25798,29 @@ Body:
   - Id: 1921  # Incarnation of Morocc
     Modes:
       Crowd: true
-  # Bangungot Hospital's last kill, his Pillar of Spirit (npc/re/instances/BangungotHospital.txt): the instance's unique,
-  # which its relics also buy (npc/custom/relics.txt, #193).
-  - Id: 2327
+  # The last boss of each Memory Instance: the instance's unique, which its relics also buy (npc/custom/relics.txt,
+  # #193). Bangungot Hospital's is the Pillar of Spirit (npc/re/instances/BangungotHospital.txt).
+  - Id: 1984  # Orc's Memory, whose boss isn't boss-class, so the server doubles her rate
+    Drops:
+      - Item: Warband_Drape
+        Rate: 100
+  - Id: 1956  # Endless Tower
+    Drops:
+      - Item: Hundredfloor_Climbers
+        Rate: 200
+  - Id: 1929  # Sealed Shrine
+    Drops:
+      - Item: Last_Apostles_Seal
+        Rate: 200
+  - Id: 2022  # Nidhogg's Nest
+    Drops:
+      - Item: Shade_of_the_Root_Gnawer
+        Rate: 200
+  - Id: 2327  # Bangungot Hospital
     Drops:
       - Item: Night_Nurses_Lamp
+        Rate: 200
+  - Id: 2476  # Old Glast Heim
+    Drops:
+      - Item: Vest_of_the_Borrowed_Hour
         Rate: 200

@@ -5,7 +5,7 @@
 //= chest (DeepChest, instances.txt) uses a charge while one is left, unless the account saves its charges at the Star
 //= Atlas. A charged share draws twice as much and adds a targeted cache: the player picks a weapon, armor, an
 //= accessory, a charm, a card of the run's monsters or shards, and what's inside is still random. A charge also opens
-//= the boss's chest in a Memory Instance that pays relics (F_MemChest in relics.txt).
+//= the boss's chest in a Memory Instance (F_MemChest in relics.txt).
 //============================================================
 
 // callfunc("F_Fortune"): the account's charges, after adding six for each day (UTC) since they were last counted, up

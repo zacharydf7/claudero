@@ -21,11 +21,15 @@ function median(values: number[]): number {
   return sorted.length % 2 ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2;
 }
 
+const ownTimes = (runs: Runs, kind: string) => [...(runs.logged[kind] ?? []), ...(runs.before[kind] ?? [])];
+
+/** Whether a kind has the clears for runMinutes to use its own times. */
+export const hasOwnTimes = (runs: Runs, kind: string) => ownTimes(runs, kind).length >= MIN_CLEARS;
+
 /** The median minutes of a kind's clears, or of its whole family's while it has fewer than MIN_CLEARS. */
 export function runMinutes(runs: Runs, kind: string): number {
   const all = [...Object.entries(runs.logged), ...Object.entries(runs.before)];
-  const own = all.filter(([name]) => name === kind).flatMap(([, seconds]) => seconds);
-  const times = own.length >= MIN_CLEARS ? own
+  const times = hasOwnTimes(runs, kind) ? ownTimes(runs, kind)
     : all.filter(([name]) => family(name) === family(kind)).flatMap(([, seconds]) => seconds);
   if (!times.length) throw new Error(`No clear of ${kind} or a run like it is known.`);
   return median(times) / 60;

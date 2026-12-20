@@ -1075,6 +1075,15 @@ function	script	F_Tower_Monster	{
 		}
 		break;
 	}
+	// Custom: the tower can be climbed any number of times (memory_instances.txt), so the MVPs and mini-bosses on the
+	// way up keep a fifth of their drop chances, Entweihen Crothen (102FShadowDust1) included. A crowd of boss-class
+	// monsters (MD_CROWD) drops like normal monsters.
+	.@n = getmapunits(BL_MOB, .@map$, .@gid);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gid[.@i], .@unit;
+		if ((.@unit[UMOB_MODE] & (MD_STATUSIMMUNE | MD_CROWD)) == MD_STATUSIMMUNE)
+			setunitdata .@gid[.@i], UMOB_DROPRATE, 20;
+	}
 	return;
 }
 
@@ -1193,6 +1202,11 @@ function	script	F_Tower_Warp	{
 	mes "The one who scatters the ashes of the darkness in this place shall become one step closer to Naght Sieger, the Hegemon King of the Darkness...";
 	next;
 
+	// Custom
+	mes "- Below it, in Smaller Letters -";
+	mes "Every 25 floors your party leaves uncleared takes a quarter off the relics the tower pays.";
+	next;
+
 	setarray .@level$[1],"26th","51st","76th";
 	setarray .@map$[1],"2@tower","3@tower","4@tower";
 	set .@i, select("26th Level:51st Level:76th Level");
@@ -1208,6 +1222,7 @@ function	script	F_Tower_Warp	{
 	close;
 
 OnInstanceInit:
+	'MemSkip = 1 | 2 | 4;	// Custom: the quarters not cleared yet (F_MemPays in memory_instances.txt)
 	initnpctimer;
 	end;
 
@@ -1316,6 +1331,7 @@ OnInstanceInit:
 
 OnEnable:
 	enablenpc instance_npcname("25FGate102tower");
+	'MemSkip = 'MemSkip & ~1;	// Custom
 	initnpctimer;
 	end;
 
@@ -1449,6 +1465,7 @@ OnInstanceInit:
 
 OnEnable:
 	enablenpc instance_npcname("50FGate102tower");
+	'MemSkip = 'MemSkip & ~2;	// Custom
 	initnpctimer;
 	end;
 
@@ -1565,6 +1582,7 @@ OnInstanceInit:
 
 OnEnable:
 	enablenpc instance_npcname("75FGate102tower");
+	'MemSkip = 'MemSkip & ~4;	// Custom
 	initnpctimer;
 	end;
 
@@ -1838,6 +1856,7 @@ OnTimer500:
 OnInstanceInit:
 	donpcevent instance_npcname("#102FShadowDust")+"::OnEnable";
 	monster instance_mapname("5@tower"),83,85,"Entweihen Crothen",1957,1,instance_npcname("#102FShadowDust1")+"::OnMyMobDead";
+	setunitdata $@mobid[0], UMOB_DROPRATE, 20;	// Custom, as in F_Tower_Monster
 	end;
 
 OnMyMobDead:

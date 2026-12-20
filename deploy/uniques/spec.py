@@ -20,6 +20,8 @@ Each Unique has:
 - kill: code run when its wearer kills a monster, with the corpse at .@x, .@y on .@map$. Item and zeny drops scale by
   .@drop, the monster's drop rate in percent (lower for a run's packs and the Bestiary's Echoes, #176);
 - labels: more labels for the Uniques NPC, for effects that run on a timer;
+- starts: True when putting it on has to start such a timer (OnRollEquipped in npc/custom/uniques.txt). One with rolled
+  bonuses runs that label anyway;
 - exclusive: True for one that drops only from the monsters that list it (db/import/mob_db.yml or a script), never at
   random, from the Cash Shop or the Gambler, or as a quest reward;
 - look: an official item whose look (sprite and icon) it takes in place of its base's;
@@ -43,6 +45,7 @@ class Unique:
     event: str = ''
     kill: str = ''
     labels: str = ''
+    starts: bool = False
     exclusive: bool = False
     look: int = 0
     stats: dict = field(default_factory=dict)
@@ -4272,6 +4275,119 @@ OnPillar:
 	}
 	addtimer 1000, "Uniques::OnPillar";
 	end;''', exclusive=True),
+    # The other Memory Instances' uniques (npc/custom/relics.txt), each on its instance's own trick: Orc's Memory's
+    # crowds, the Endless Tower's climb, the Sealed Shrine's seals, Nidhogg's shadow, and Old Glast Heim's turned-back
+    # time.
+    Unique(61543, 'Warband Drape', 2501, 50, [], 'Cut from a banner that never once stood alone.', [
+        ('For each monster within 5 cells, up to 8: ATK and MATK +2%, and damage taken from monsters -1%',
+         'bonus bAtkRate,2*@horde; bonus bMatkRate,2*@horde; bonus2 bSubRace,RC_All,@horde;'),
+        ('Max HP +8%', 'bonus bMaxHPrate,8;'),
+    ], [(9, 9, 18), (1, 550, 1100), (220, 10, 15)],
+        labels='''// Warband Drape: once a second, how many monsters stand near the wearer.
+OnHorde:
+	@hordeon = 0;
+	.@n = 0;
+	if (isequipped(61543)) {
+		@hordeon = 1;
+		addtimer 1000, "Uniques::OnHorde";
+		if (!isdead()) {
+			getmapxy(.@map$, .@x, .@y);
+			.@n = callfunc("F_UniqueFoes", .@x, .@y, 5, 8, 0, .@gid);
+		}
+	}
+	if (.@n != @horde) {
+		@horde = .@n;
+		recalculatestat;
+	}
+	end;''', exclusive=True, stats={'Defense': 14}),
+    Unique(61544, 'Hundredfloor Climbers', 2401, 88, [], 'The soles are worn through on every step but the last.', [
+        ('Each kill climbs a floor, and every 10 floors give ATK and MATK +2%. 30 seconds without a kill, or falling in '
+         'battle, puts you back on the ground',
+         'bonus bAtkRate,2*(@floor/10); bonus bMatkRate,2*(@floor/10);'),
+        ('The 100th floor restores all HP and SP and gives ATK and MATK +30% and movement speed +25% for 30 seconds. '
+         'Then the climb starts over', None),
+        ('Max HP +15%, Max SP +15%', 'bonus bMaxHPrate,15; bonus bMaxSPrate,15;'),
+    ], [(22, 30, 60), (16, 10, 15), (220, 13, 20)],
+        kill='''@floor++;
+@floorend = gettimetick(2) + 30;
+if (@floor >= 100) {
+	@floor = 0;
+	percentheal 100, 100;
+	bonus_script "{ bonus bAtkRate,30; bonus bMatkRate,30; bonus bSpeedAddRate,25; }", 30, 1|8|1024, 1;
+	specialeffect2 EF_ANGEL;
+	showscript "The 100th floor!", getcharid(3);
+	recalculatestat;
+} else if (@floor % 10 == 0) {
+	dispbottom "Floor " + @floor + ".", 0xFFCC66;
+	recalculatestat;
+}
+if (!@flooron) {
+	@flooron = 1;
+	addtimer 1000, "Uniques::OnFloor";
+}''',
+        labels='''// Hundredfloor Climbers: the fall back to the ground.
+OnFloor:
+	if (isequipped(61544) && !isdead() && @floorend > gettimetick(2)) {
+		addtimer 1000, "Uniques::OnFloor";
+		end;
+	}
+	@flooron = 0;
+	if (@floor >= 10)
+		dispbottom "Back to the ground floor.", 0xFFCC66;
+	@floor = 0;
+	recalculatestat;
+	end;''', exclusive=True, stats={'Defense': 18}),
+    Unique(61545, "Last Apostle's Seal", 2611, 105, [], 'Twelve were broken. This one only bent.', [
+        ('All stats +8, ATK +8%, MATK +8%', 'bonus bAllStats,8; bonus bAtkRate,8; bonus bMatkRate,8;'),
+        ('Attacks have a 10% chance to mark the target for 5 seconds: it takes 30% more damage from everyone, or 15% '
+         'more if it\'s a boss',
+         'bonus4 bAddEff,SC_RAID,1000,ATF_TARGET|ATF_SHORT|ATF_LONG|ATF_WEAPON|ATF_MAGIC,5000;'),
+        ('Attacks have a 10% chance to silence the target for 5 seconds',
+         'bonus4 bAddEff,Eff_Silence,1000,ATF_TARGET|ATF_SHORT|ATF_LONG|ATF_WEAPON|ATF_MAGIC,5000;'),
+        (None, 'if (getrefine() >= 15) '
+               'bonus4 bAddEff,SC_RAID,1000,ATF_TARGET|ATF_SHORT|ATF_LONG|ATF_WEAPON|ATF_MAGIC,5000;'),
+    ], step='a 20% chance to mark', exclusive=True, look=2608),
+    Unique(61546, 'Shade of the Root-Gnawer', 2501, 105, [], 'It came loose when the nest fell, and it is still hungry.', [
+        ('All stats +8, ATK +8%, MATK +8%', 'bonus bAllStats,8; bonus bAtkRate,8; bonus bMatkRate,8;'),
+        ('Max HP +10%, FLEE +30', 'bonus bMaxHPrate,10; bonus bFlee,30;'),
+        ('Kills let the shade loose on up to 3 monsters within 3 cells of the corpse. It strikes with Cross of Darkness '
+         'Lv 10, or with Soul Strike of Darkness Lv 10 if your base INT is higher than your STR and DEX', None),
+    ], step='up to 6 monsters',
+        kill='''.@caster = readparam(bInt) > readparam(bStr) && readparam(bInt) > readparam(bDex);
+callfunc "F_UniqueAreaCast", .@caster ? "NPC_DARKSTRIKE" : "NPC_DARKCROSS", 10, .@x, .@y, 3, 3 + 3 * callfunc("F_UniqueStep", 61546), killedgid;''',
+        exclusive=True),
+    Unique(61547, 'Vest of the Borrowed Hour', 2305, 105, [], 'It has been taken off only once, and then it was not.', [
+        ('All stats +8, ATK +8%, MATK +8%', 'bonus bAllStats,8; bonus bAtkRate,8; bonus bMatkRate,8;'),
+        ('Max HP +10%, Max SP +10%', 'bonus bMaxHPrate,10; bonus bMaxSPrate,10;'),
+        ('When hit below 35% HP, your time turns back: HP and SP return to the most you had in the last 5 seconds, and '
+         'for 8 seconds ATK and MATK +20% and cast time -30%. At most once every 60 seconds',
+         'autobonus2 "{}",1000,1,BF_WEAPON|BF_MAGIC|BF_MISC,EVENT;'),
+    ], step='every 40 seconds',
+        event='''if (Hp * 100 < MaxHp * 35 && gettimetick(2) >= @hourready && getarraysize(@hourhp)) {
+	@hourready = gettimetick(2) + 60 - 20 * callfunc("F_UniqueStep", 61547);
+	.@hp = max(@hourhp);
+	.@sp = max(@hoursp);
+	heal max(0, .@hp - Hp), max(0, .@sp - Sp);
+	bonus_script "{ bonus bAtkRate,20; bonus bMatkRate,20; bonus bVariableCastrate,-30; }", 8, 1|8|1024, 1;
+	specialeffect2 EF_TELEPORTATION;
+	showscript "Not yet!", getcharid(3);
+}''',
+        labels='''// Vest of the Borrowed Hour: the wearer's HP and SP over the last 5 seconds.
+OnHour:
+	@houron = 0;
+	if (!isequipped(61547) || isdead()) {
+		deletearray @hourhp;
+		deletearray @hoursp;
+	} else {
+		@hourhp[@hourat] = Hp;
+		@hoursp[@hourat] = Sp;
+		@hourat = (@hourat + 1) % 5;
+	}
+	if (isequipped(61547)) {
+		@houron = 1;
+		addtimer 1000, "Uniques::OnHour";
+	}
+	end;''', starts=True, exclusive=True),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),
