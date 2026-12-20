@@ -239,8 +239,8 @@ def main():
         name, resource, lines = info.get(item_id, (None, None, []))
         entry = {'id': item_id, 'name': item.get('Name') or name or item['AegisName'], 'type': item.get('Type', 'Etc')}
         for key, field in (('sub', 'SubType'), ('slots', 'Slots'), ('buy', 'Buy'), ('attack', 'Attack'),
-                           ('defense', 'Defense'), ('range', 'Range'), ('weaponLevel', 'WeaponLevel'),
-                           ('level', 'EquipLevelMin')):
+                           ('matk', 'MagicAttack'), ('defense', 'Defense'), ('range', 'Range'),
+                           ('weaponLevel', 'WeaponLevel'), ('level', 'EquipLevelMin')):
             if item.get(field):
                 entry[key] = item[field]
         entry['weight'] = item.get('Weight', 0) / 10

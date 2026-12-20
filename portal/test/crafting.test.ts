@@ -333,7 +333,10 @@ test("salvageAll_ShouldTakeItemsUpToTheBonusesButNoMasterworks_WhenGivenABag", (
 const POOL_DB = indexDatabase({ items: [
   { id: 1201, name: "Knife", type: "Weapon", sub: "Dagger", locations: ["Right_Hand"], buy: 50, weight: 1,
     description: [] },
-  { id: 1601, name: "Rod", type: "Weapon", sub: "Staff", locations: ["Right_Hand"], weight: 1, description: [] },
+  { id: 1601, name: "Rod", type: "Weapon", sub: "Staff", locations: ["Right_Hand"], matk: 30, weight: 1,
+    description: [] },
+  { id: 1694, name: "Foxtail Model", type: "Weapon", sub: "Staff", locations: ["Right_Hand"], attack: 150, weight: 1,
+    description: [] },
   { id: 1701, name: "Bow", type: "Weapon", sub: "Bow", locations: ["Both_Hand"], weight: 1, description: [] },
   { id: 2301, name: "Cotton Shirt", type: "Armor", locations: ["Armor"], weight: 1, description: [] },
   { id: 2601, name: "Ring", type: "Armor", locations: ["Both_Accessory"], weight: 1, description: [] },
@@ -343,8 +346,8 @@ const POOL_DB = indexDatabase({ items: [
 ], monsters: [], maps: [], options: {}, mapNames: {}, acts: [], riftWeekly: 0 });
 
 test("affixPool_ShouldPickThePoolByWeaponTypeSlotOrCharmSlot_WhenGivenGear", () => {
-  assert.deepEqual([1201, 1701, 1601, 2301, 2601, 64101, 64136].map((id) => affixPool(POOL_DB, id)),
-    [0, 1, 2, 3, 4, 5, 10]);
+  assert.deepEqual([1201, 1701, 1694, 1601, 2301, 2601, 64101, 64136].map((id) => affixPool(POOL_DB, id)),
+    [0, 1, 1, 2, 3, 4, 5, 10]);
 });
 
 test("groupOpen_ShouldNeedAnOptionThePoolRollsNotHeldOrBarredByItsFamily_WhenGivenAGroup", () => {

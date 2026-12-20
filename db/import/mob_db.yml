@@ -25391,6 +25391,8 @@ Body:
         Rate: 300
       - Item: Fanfire_Bandolier
         Rate: 3
+      - Item: Crowcall_Foxtail
+        Rate: 3
       - Item: Bogback_Toad_Card
         Rate: 1
         StealProtected: true
@@ -25432,6 +25434,8 @@ Body:
         Rate: 300
       - Item: Hundred_Petal_Tanto
         Rate: 3
+      - Item: Understudys_Knife
+        Rate: 3
       - Item: Rotscale_Naga_Card
         Rate: 1
         StealProtected: true
@@ -25472,6 +25476,8 @@ Body:
       - Item: Tidestone
         Rate: 300
       - Item: Thread_of_Parting
+        Rate: 3
+      - Item: Unlikely_Vow
         Rate: 3
       - Item: Mangrove_Louse_Card
         Rate: 1
@@ -25557,6 +25563,8 @@ Body:
         Rate: 300
       - Item: Moonrise_Sandals
         Rate: 3
+      - Item: Spendthrifts_Cap
+        Rate: 3
       - Item: Tideborn_Kapha_Card
         Rate: 1
         StealProtected: true
@@ -25597,6 +25605,8 @@ Body:
       - Item: Tidestone
         Rate: 300
       - Item: Mourners_Rosary
+        Rate: 3
+      - Item: Carrotpatch_Cloak
         Rate: 3
       - Item: Brine_Siren_Card
         Rate: 1
@@ -25722,6 +25732,8 @@ Body:
       - Item: Tidestone
         Rate: 300
       - Item: Thousand_Star_Sash
+        Rate: 3
+      - Item: Clawkeepers_Bell
         Rate: 3
       - Item: Coralback_Crab_Card
         Rate: 1

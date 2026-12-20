@@ -636,6 +636,20 @@ Body:
   - Id: 13207
     Name: Freezing Sphere
     Sell: 5
+  # Foxtail staves, a Summoner's only weapons, for the loot (npc/custom/loot.txt): their prices set their tiers, level
+  # for level with the other staves'.
+  - Id: 1683
+    Buy: 2500
+  - Id: 1684
+    Buy: 2500
+  - Id: 1685
+    Buy: 9500
+  - Id: 1686
+    Buy: 9500
+  - Id: 1690
+    Buy: 45000
+  - Id: 1694
+    Buy: 45000
   - Id: 13250
     Name: Shuriken
     Sell: 1
@@ -25378,6 +25392,155 @@ Body:
       bonus bMaxHP,1500;
       bonus2 bSkillAtk,"SP_CURSEEXPLOSION",20;
       autobonus3 "{}",1000,1,"SP_CURSEEXPLOSION","{ callfunc \"F_UniqueEvent\",61559; }";
+      bonus bAllStats,3; // Tier bonus
+  - Id: 61560
+    AegisName: Understudys_Knife
+    Name: Understudy's Knife
+    Type: Weapon
+    SubType: Dagger
+    Buy: 40000
+    Weight: 700
+    Attack: 150
+    Range: 1
+    Slots: 2
+    Jobs:
+      SuperNovice: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 5
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,25; bonus bAgi,20;
+      bonus bBaseAtk,120;
+      bonus2 bSkillAtk,"RG_BACKSTAP",30;
+      autobonus3 "{}",1000,1,"RG_BACKSTAP","{ callfunc \"F_UniqueEvent\",61560; }";
+      bonus bAtkRate,13; // Tier bonus
+  - Id: 61561
+    AegisName: Spendthrifts_Cap
+    Name: Spendthrift's Cap
+    Type: Armor
+    Buy: 8500
+    Weight: 400
+    Defense: 14
+    Slots: 1
+    Jobs:
+      SuperNovice: true
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 193
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,1;
+      bonus bStr,20; bonus bAgi,15;
+      bonus bMaxHP,1500; bonus bMaxSP,250;
+      bonus2 bSkillAtk,"MC_MAMMONITE",20;
+      autobonus3 "{}",1000,1,"MC_MAMMONITE","{ callfunc \"F_UniqueEvent\",61561; }";
+      bonus bMaxHPrate,13; // Tier bonus
+  - Id: 61562
+    AegisName: Unlikely_Vow
+    Name: Unlikely Vow
+    Type: Armor
+    Buy: 400
+    Weight: 200
+    Slots: 1
+    Jobs:
+      SuperNovice: true
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 105
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,25; bonus bDex,20;
+      bonus bMaxHP,1500;
+      autobonus3 "{}",1000,1,"CR_HOLYCROSS","{ callfunc \"F_UniqueEvent\",61562; }";
+      bonus2 bSkillAtk,"CR_HOLYCROSS",10*@charge61562;
+      if (getrefine() >= 15) bonus2 bSubRace,RC_All,2*@charge61562;
+      bonus bAllStats,2; // Tier bonus
+  - Id: 61563
+    AegisName: Crowcall_Foxtail
+    Name: Crowcall Foxtail
+    Type: Weapon
+    SubType: Staff
+    Buy: 20
+    Weight: 300
+    Attack: 150
+    Range: 1
+    Slots: 1
+    Jobs:
+      Summoner: true
+      Spirit_Handler: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 5
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bLongAtkRate,8;
+      bonus bDex,1;
+      bonus bMaxHP,200;
+      bonus bMaxSP,100;
+      bonus bUnbreakableWeapon;
+      bonus bStr,25; bonus bDex,20;
+      bonus bBaseAtk,120;
+      bonus2 bSkillAtk,"SU_PICKYPECK",30;
+      autobonus3 "{}",1000,1,"SU_PICKYPECK","{ callfunc \"F_UniqueEvent\",61563; }";
+      bonus bAtkRate,13; // Tier bonus
+  - Id: 61564
+    AegisName: Carrotpatch_Cloak
+    Name: Carrotpatch Cloak
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 28
+    Jobs:
+      Spirit_Handler: true
+      Summoner: true
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,20; bonus bDex,15;
+      bonus bMaxHP,1500; bonus bFlee,30;
+      bonus2 bSkillCooldown,"SU_LUNATICCARROTBEAT",-3000;
+      autobonus3 "{}",1000,1,"SU_LUNATICCARROTBEAT","{ callfunc \"F_UniqueEvent\",61564; }";
+      bonus bMaxHPrate,3; // Tier bonus
+  - Id: 61565
+    AegisName: Clawkeepers_Bell
+    Name: Clawkeeper's Bell
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 105
+    Refineable: true
+    Jobs:
+      Spirit_Handler: true
+      Summoner: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,25; bonus bDex,20;
+      bonus bMaxHP,1500;
+      bonus2 bSkillAtk,"SU_SCRATCH",20;
+      autobonus3 "{}",1000,1,"SU_SCRATCH","{ callfunc \"F_UniqueEvent\",61565; }";
       bonus bAllStats,3; // Tier bonus
   - Id: 61517
     AegisName: Night_Nurses_Lamp
@@ -64989,6 +65152,302 @@ Body:
       bonus bMaxHP,1500;
       bonus2 bSkillAtk,"SP_CURSEEXPLOSION",20;
       autobonus3 "{}",1000,1,"SP_CURSEEXPLOSION","{ callfunc \"F_UniqueEvent\",61559; }";
+      bonus bAllStats,3; // Tier bonus
+  - Id: 685603
+    AegisName: Understudys_Knife_S3
+    Original: Understudys_Knife
+    Name: Understudy's Knife
+    Type: Weapon
+    SubType: Dagger
+    Buy: 40000
+    Weight: 700
+    Attack: 150
+    Range: 1
+    Jobs:
+      SuperNovice: true
+    Slots: 3
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 5
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,25; bonus bAgi,20;
+      bonus bBaseAtk,120;
+      bonus2 bSkillAtk,"RG_BACKSTAP",30;
+      autobonus3 "{}",1000,1,"RG_BACKSTAP","{ callfunc \"F_UniqueEvent\",61560; }";
+      bonus bAtkRate,13; // Tier bonus
+  - Id: 685604
+    AegisName: Understudys_Knife_S4
+    Original: Understudys_Knife
+    Name: Understudy's Knife
+    Type: Weapon
+    SubType: Dagger
+    Buy: 40000
+    Weight: 700
+    Attack: 150
+    Range: 1
+    Jobs:
+      SuperNovice: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 5
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,25; bonus bAgi,20;
+      bonus bBaseAtk,120;
+      bonus2 bSkillAtk,"RG_BACKSTAP",30;
+      autobonus3 "{}",1000,1,"RG_BACKSTAP","{ callfunc \"F_UniqueEvent\",61560; }";
+      bonus bAtkRate,13; // Tier bonus
+  - Id: 685612
+    AegisName: Spendthrifts_Cap_S2
+    Original: Spendthrifts_Cap
+    Name: Spendthrift's Cap
+    Type: Armor
+    Buy: 8500
+    Weight: 400
+    Defense: 14
+    Jobs:
+      SuperNovice: true
+    Slots: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 193
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,1;
+      bonus bStr,20; bonus bAgi,15;
+      bonus bMaxHP,1500; bonus bMaxSP,250;
+      bonus2 bSkillAtk,"MC_MAMMONITE",20;
+      autobonus3 "{}",1000,1,"MC_MAMMONITE","{ callfunc \"F_UniqueEvent\",61561; }";
+      bonus bMaxHPrate,13; // Tier bonus
+  - Id: 685622
+    AegisName: Unlikely_Vow_S2
+    Original: Unlikely_Vow
+    Name: Unlikely Vow
+    Type: Armor
+    Buy: 400
+    Weight: 200
+    Jobs:
+      SuperNovice: true
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 105
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,25; bonus bDex,20;
+      bonus bMaxHP,1500;
+      autobonus3 "{}",1000,1,"CR_HOLYCROSS","{ callfunc \"F_UniqueEvent\",61562; }";
+      bonus2 bSkillAtk,"CR_HOLYCROSS",10*@charge61562;
+      if (getrefine() >= 15) bonus2 bSubRace,RC_All,2*@charge61562;
+      bonus bAllStats,2; // Tier bonus
+  - Id: 685632
+    AegisName: Crowcall_Foxtail_S2
+    Original: Crowcall_Foxtail
+    Name: Crowcall Foxtail
+    Type: Weapon
+    SubType: Staff
+    Buy: 20
+    Weight: 300
+    Attack: 150
+    Range: 1
+    Jobs:
+      Summoner: true
+      Spirit_Handler: true
+    Slots: 2
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 5
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bLongAtkRate,8;
+      bonus bDex,1;
+      bonus bMaxHP,200;
+      bonus bMaxSP,100;
+      bonus bUnbreakableWeapon;
+      bonus bStr,25; bonus bDex,20;
+      bonus bBaseAtk,120;
+      bonus2 bSkillAtk,"SU_PICKYPECK",30;
+      autobonus3 "{}",1000,1,"SU_PICKYPECK","{ callfunc \"F_UniqueEvent\",61563; }";
+      bonus bAtkRate,13; // Tier bonus
+  - Id: 685633
+    AegisName: Crowcall_Foxtail_S3
+    Original: Crowcall_Foxtail
+    Name: Crowcall Foxtail
+    Type: Weapon
+    SubType: Staff
+    Buy: 20
+    Weight: 300
+    Attack: 150
+    Range: 1
+    Jobs:
+      Summoner: true
+      Spirit_Handler: true
+    Slots: 3
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 5
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bLongAtkRate,8;
+      bonus bDex,1;
+      bonus bMaxHP,200;
+      bonus bMaxSP,100;
+      bonus bUnbreakableWeapon;
+      bonus bStr,25; bonus bDex,20;
+      bonus bBaseAtk,120;
+      bonus2 bSkillAtk,"SU_PICKYPECK",30;
+      autobonus3 "{}",1000,1,"SU_PICKYPECK","{ callfunc \"F_UniqueEvent\",61563; }";
+      bonus bAtkRate,13; // Tier bonus
+  - Id: 685634
+    AegisName: Crowcall_Foxtail_S4
+    Original: Crowcall_Foxtail
+    Name: Crowcall Foxtail
+    Type: Weapon
+    SubType: Staff
+    Buy: 20
+    Weight: 300
+    Attack: 150
+    Range: 1
+    Jobs:
+      Summoner: true
+      Spirit_Handler: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 5
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bLongAtkRate,8;
+      bonus bDex,1;
+      bonus bMaxHP,200;
+      bonus bMaxSP,100;
+      bonus bUnbreakableWeapon;
+      bonus bStr,25; bonus bDex,20;
+      bonus bBaseAtk,120;
+      bonus2 bSkillAtk,"SU_PICKYPECK",30;
+      autobonus3 "{}",1000,1,"SU_PICKYPECK","{ callfunc \"F_UniqueEvent\",61563; }";
+      bonus bAtkRate,13; // Tier bonus
+  - Id: 685641
+    AegisName: Carrotpatch_Cloak_S1
+    Original: Carrotpatch_Cloak
+    Name: Carrotpatch Cloak
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 28
+    Jobs:
+      Spirit_Handler: true
+      Summoner: true
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,20; bonus bDex,15;
+      bonus bMaxHP,1500; bonus bFlee,30;
+      bonus2 bSkillCooldown,"SU_LUNATICCARROTBEAT",-3000;
+      autobonus3 "{}",1000,1,"SU_LUNATICCARROTBEAT","{ callfunc \"F_UniqueEvent\",61564; }";
+      bonus bMaxHPrate,3; // Tier bonus
+  - Id: 685642
+    AegisName: Carrotpatch_Cloak_S2
+    Original: Carrotpatch_Cloak
+    Name: Carrotpatch Cloak
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 28
+    Jobs:
+      Spirit_Handler: true
+      Summoner: true
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,20; bonus bDex,15;
+      bonus bMaxHP,1500; bonus bFlee,30;
+      bonus2 bSkillCooldown,"SU_LUNATICCARROTBEAT",-3000;
+      autobonus3 "{}",1000,1,"SU_LUNATICCARROTBEAT","{ callfunc \"F_UniqueEvent\",61564; }";
+      bonus bMaxHPrate,3; // Tier bonus
+  - Id: 685651
+    AegisName: Clawkeepers_Bell_S1
+    Original: Clawkeepers_Bell
+    Name: Clawkeeper's Bell
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 105
+    Refineable: true
+    Jobs:
+      Spirit_Handler: true
+      Summoner: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,25; bonus bDex,20;
+      bonus bMaxHP,1500;
+      bonus2 bSkillAtk,"SU_SCRATCH",20;
+      autobonus3 "{}",1000,1,"SU_SCRATCH","{ callfunc \"F_UniqueEvent\",61565; }";
+      bonus bAllStats,3; // Tier bonus
+  - Id: 685652
+    AegisName: Clawkeepers_Bell_S2
+    Original: Clawkeepers_Bell
+    Name: Clawkeeper's Bell
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 105
+    Refineable: true
+    Jobs:
+      Spirit_Handler: true
+      Summoner: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,25; bonus bDex,20;
+      bonus bMaxHP,1500;
+      bonus2 bSkillAtk,"SU_SCRATCH",20;
+      autobonus3 "{}",1000,1,"SU_SCRATCH","{ callfunc \"F_UniqueEvent\",61565; }";
       bonus bAllStats,3; // Tier bonus
   - Id: 685171
     AegisName: Night_Nurses_Lamp_S1

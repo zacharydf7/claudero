@@ -413,8 +413,9 @@ S_Family:
 }
 
 // callfunc("F_AffixPool", <item>): the pool the item rolls from: 0 melee weapons, 1 ranged weapons (bows, instruments,
-// whips and guns), 2 magic weapons (staves and books), 3 armor (any other gear), 4 accessories, or 5 to 10 for a charm
-// by its slot: shadow weapon, shield, armor, shoes, earring and pendant.
+// whips, guns and the Foxtail staves with no MATK, whose Summoners attack from range), 2 magic weapons (other staves
+// and books), 3 armor (any other gear), 4 accessories, or 5 to 10 for a charm by its slot: shadow weapon, shield,
+// armor, shoes, earring and pendant.
 function	script	F_AffixPool	{
 	if (getiteminfo(getarg(0), ITEMINFO_TYPE) == IT_SHADOWGEAR) {
 		setarray .@slots, EQP_SHADOW_WEAPON, EQP_SHADOW_SHIELD, EQP_SHADOW_ARMOR, EQP_SHADOW_SHOES, EQP_SHADOW_ACC_R,
@@ -429,7 +430,9 @@ function	script	F_AffixPool	{
 	switch (getiteminfo(getarg(0), ITEMINFO_SUBTYPE)) {
 	case W_BOW: case W_MUSICAL: case W_WHIP: case W_REVOLVER: case W_RIFLE: case W_GATLING: case W_SHOTGUN: case W_GRENADE:
 		return 1;
-	case W_STAFF: case W_2HSTAFF: case W_BOOK:
+	case W_STAFF:
+		return getiteminfo(getarg(0), ITEMINFO_MAGICATTACK) ? 2 : 1;
+	case W_2HSTAFF: case W_BOOK:
 		return 2;
 	}
 	return 0;

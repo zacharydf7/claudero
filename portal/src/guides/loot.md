@@ -114,9 +114,9 @@ account.
 
 ### Celestial uniques
 
-There are three for each third class, one for each of its main skills. Each changes how its skill plays: Arm Cannon
-leaves burning ground, say, or every 4th Judex calls down Adoramus. The [Uniques page](/uniques) lists them all by
-class and skill.
+Every third class has three, and so do the Super Novice and the Summoner: one for each main skill. Each changes how
+its skill plays: Arm Cannon leaves burning ground, say, or every 4th Judex calls down Adoramus. The
+[Uniques page](/uniques) lists them all by class and skill.
 
 - **Where to find them:** the Tier 5 roll, or a rare monster that carries it. Each one's page in the
   [Database](/database) names the monster. You can also buy them for 525 Marks, about 40 hours of hunting, in the Cash

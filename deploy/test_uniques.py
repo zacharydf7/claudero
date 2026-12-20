@@ -1,5 +1,6 @@
 """Run with: python -m unittest discover -s deploy -p "test_*.py" """
 import importlib.util
+import json
 import math
 import re
 import sys
@@ -259,7 +260,8 @@ class ThirdClassUniqueTests(unittest.TestCase):
                'Ranger': 'Hunter', 'Minstrel_and_Wanderer': 'BardDancer', 'Archbishop': 'Priest', 'Sura': 'Monk',
                'Mechanic': 'Blacksmith', 'Genetic': 'Alchemist', 'Guillotine_Cross': 'Assassin',
                'Shadow_Chaser': 'Rogue', 'Kagerou_and_Oboro': 'KagerouOboro', 'Rebellion': 'Rebellion',
-               'Star_Emperor': 'StarGladiator', 'Soul_Reaper': 'SoulLinker'}
+               'Star_Emperor': 'StarGladiator', 'Soul_Reaper': 'SoulLinker',
+               'Super_Novice': 'SuperNovice', 'Summoner': 'Summoner'}
 
     def test_uniques_should_give_each_third_class_three_to_buy_when_built(self):
         db = {item['Id']: item for item in uniques.yaml.safe_load(uniques.ITEM_DB.read_text(encoding='utf-8'))['Body']}
@@ -350,6 +352,35 @@ class ProcFloorTests(unittest.TestCase):
                 if int(level) + int(step or 0) < min(5, max_level[skill])]
 
         self.assertEqual([proc for proc in low if proc not in self.BASE_PROCS], [], 'raise these procs to 8% and Lv 5')
+
+
+class BrowserTests(unittest.TestCase):
+    def test_write_browser_should_keep_super_novice_gear_apart_when_other_classes_share_its_skills(self):
+        classes = {u['id']: u['classes'] for u in
+                   json.loads(uniques.BROWSER.read_text(encoding='utf-8'))['uniques']}
+        knife, veilpiercer = 61560, 61046  # both for Back Stab
+
+        self.assertEqual(classes[knife], ['Super Novice'])
+        self.assertIn('Rogue', classes[veilpiercer])
+        self.assertNotIn('Super Novice', classes[veilpiercer])
+
+
+class FoxtailTests(unittest.TestCase):
+    def test_gambler_should_sell_staves_only_summoners_hold_apart_when_given_the_loot(self):
+        loot = re.sub(r'//[^\n]*', '', uniques.LOOT.read_text(encoding='utf-8'))
+        bases = [int(n) for n in re.search(r'setarray \.Bases,(.*?);', loot, re.S)[1].split(',')]
+        equip = uniques.equip_db()
+        own = [item for item in [*bases, *(u.id for u in uniques.UNIQUES)]
+               for base in [equip[{u.id: u.base for u in uniques.UNIQUES}.get(item, item)]]
+               if base.get('SubType') == 'Staff' and 'Summoner' in base.get('Jobs', {})]
+        marks = (uniques.ROOT / 'npc/custom/marks.txt').read_text(encoding='utf-8')
+
+        self.assertEqual([int(n) for n in re.search(r'setarray \.Foxtails, (.*?);', marks)[1].split(',')], own)
+
+    def test_unique_stats_should_add_no_matk_when_given_a_physical_foxtail(self):
+        foxtail = next(u for u in uniques.UNIQUES if u.name == 'Crowcall Foxtail')
+
+        self.assertNotIn('MagicAttack', uniques.unique_stats(foxtail))
 
 
 class JobsTests(unittest.TestCase):

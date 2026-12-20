@@ -242,6 +242,10 @@ Body:
         Price: 525
       - Item: Ferrymans_Lantern
         Price: 525
+      - Item: Understudys_Knife
+        Price: 525
+      - Item: Crowcall_Foxtail
+        Price: 525
   # Armor (uniques)
   - Tab: Hot
     Items:
@@ -425,6 +429,10 @@ Body:
         Price: 525
       - Item: Cowl_of_Restless_Souls
         Price: 525
+      - Item: Spendthrifts_Cap
+        Price: 525
+      - Item: Carrotpatch_Cloak
+        Price: 525
       - Item: Ascendants_Laurel
         Price: 525
   # Accessories (uniques)
@@ -531,6 +539,10 @@ Body:
       - Item: Thousand_Star_Sash
         Price: 525
       - Item: Mourners_Rosary
+        Price: 525
+      - Item: Unlikely_Vow
+        Price: 525
+      - Item: Clawkeepers_Bell
         Price: 525
   # Set items
   - Tab: Rental

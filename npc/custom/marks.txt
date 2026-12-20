@@ -238,6 +238,8 @@ S_Kind:
 
 // callsub(S_Category, <item>): its index in .Categories$, or 0 for a weapon type the zeny gamble doesn't offer.
 S_Category:
+	if (inarray(.Foxtails, getarg(0)) >= 0)
+		return .FoxtailCategory;
 	if (getiteminfo(getarg(0), ITEMINFO_TYPE) == IT_WEAPON) {
 		.@type = inarray(.WeaponTypes, getiteminfo(getarg(0), ITEMINFO_SUBTYPE));
 		if (.@type < 0)
@@ -270,12 +272,15 @@ OnInit:
 	setarray .BonusCountOdds, 60, 85, 95, 99;	// cumulative percent odds of 0, 1, 2 and 3 bonuses; the rest roll 4
 
 	// The zeny gamble's types: weapons, then armor slots from .FirstArmor.
-	setarray .Categories$[1], "Dagger", "One-handed sword", "Two-handed sword", "Spear", "Axe", "Mace", "Staff", "Bow",
-		"Knuckle", "Instrument", "Whip", "Book", "Katar", "Gun", "Headgear", "Body armor", "Shield", "Garment", "Shoes",
-		"Accessory";
-	.FirstArmor = 15;
+	setarray .Categories$[1], "Dagger", "One-handed sword", "Two-handed sword", "Spear", "Axe", "Mace", "Staff",
+		"Foxtail staff", "Bow", "Knuckle", "Instrument", "Whip", "Book", "Katar", "Gun", "Headgear", "Body armor",
+		"Shield", "Garment", "Shoes", "Accessory";
+	.FirstArmor = 16;
+	// The staves only a Summoner can hold, of the type W_STAFF like any other.
+	.FoxtailCategory = 8;
+	setarray .Foxtails, 1683, 1684, 1685, 1686, 1690, 1694, 61563;
 	setarray .WeaponTypes, W_DAGGER, W_1HSWORD, W_2HSWORD, W_1HSPEAR, W_2HSPEAR, W_1HAXE, W_2HAXE, W_MACE, W_STAFF,
 		W_2HSTAFF, W_BOW, W_KNUCKLE, W_MUSICAL, W_WHIP, W_BOOK, W_KATAR, W_REVOLVER, W_RIFLE, W_GATLING, W_SHOTGUN, W_GRENADE;
-	setarray .WeaponTypeCategory, 1, 2, 3, 4, 4, 5, 5, 6, 7, 7, 8, 9, 10, 11, 12, 13, 14, 14, 14, 14, 14;
+	setarray .WeaponTypeCategory, 1, 2, 3, 4, 4, 5, 5, 6, 7, 7, 9, 10, 11, 12, 13, 14, 15, 15, 15, 15, 15;
 	end;
 }

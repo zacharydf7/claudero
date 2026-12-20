@@ -34,6 +34,8 @@ export type Kit = {
   job: string;
   weapon: string;
   shield?: boolean;
+  /** For a staff: one with ATK instead of MATK, as physical Summoners use. */
+  physical?: boolean;
   ammo?: string;
   /** How much of the stat cap each stat aims for, relative to the others. */
   stats: Partial<Record<Stat, number>>;
@@ -144,8 +146,8 @@ export function allocateStats(game: Game, level: number, cap: number, weights: P
 const MAGIC_WEAPONS = new Set(["Staff", "2hStaff", "Book"]);
 
 /** The affix pool a piece rolls from (F_AffixPool): melee, ranged and magic weapons, armor, accessories. */
-function poolOf(slot: Slot, weapon: string): number {
-  if (slot === "EQI_HAND_R") return MAGIC_WEAPONS.has(weapon) ? 2 : RANGED_WEAPONS.has(weapon) ? 1 : 0;
+function poolOf(slot: Slot, { weapon, physical }: Kit): number {
+  if (slot === "EQI_HAND_R") return physical || RANGED_WEAPONS.has(weapon) ? 1 : MAGIC_WEAPONS.has(weapon) ? 2 : 0;
   return slot === "EQI_ACC_L" || slot === "EQI_ACC_R" ? 4 : 3;
 }
 
@@ -497,7 +499,7 @@ function affixCandidates(game: Game, pool: number, tier: number, step: number | 
 
 /** The kit's gear at a level: plain bases at +refine, re-forged to the gear step, before affixes and cards. */
 function baseGear(game: Game, kit: Kit, level: number, refine: number, step?: number): Equipped[] {
-  const magic = MAGIC_WEAPONS.has(kit.weapon);
+  const magic = MAGIC_WEAPONS.has(kit.weapon) && !kit.physical;
   const equipment: Equipped[] = [];
   if (kit.weapon !== "Fist") {
     const weapon = pickBase(game, level, kit.job, (item) => item.type === "Weapon" && item.subType === kit.weapon,
@@ -561,7 +563,7 @@ export function outfitFor(game: Game, build: Build, kit: Kit, band: Band, mix: M
   for (const piece of build.equipment) {
     // Mythics have no rolled affixes.
     if (piece.slot === "EQI_AMMO" || refineScales(piece.item)) continue;
-    const pool = poolOf(piece.slot, kit.weapon);
+    const pool = poolOf(piece.slot, kit);
     // Re-forged gear is tier 5. Nothing drops above tier 4.
     const tier = piece.step ? 5 : Math.min(4, rollTier(build.baseLevel));
     const candidates = affixCandidates(game, pool, tier, piece.step, mix, main);

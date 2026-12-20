@@ -79520,6 +79520,1114 @@
  },
  {
   "band": "emberfall",
+  "job": "Super_Novice_E",
+  "kind": "invested",
+  "build": {
+   "job": 4190,
+   "baseLevel": 109,
+   "jobLevel": 50,
+   "skills": {
+    "NV_BASIC": 9,
+    "NV_FIRSTAID": 1,
+    "WE_CALLBABY": 1,
+    "SM_SWORD": 10,
+    "SM_RECOVERY": 10,
+    "SM_BASH": 10,
+    "SM_PROVOKE": 10,
+    "SM_MAGNUM": 10,
+    "SM_ENDURE": 10,
+    "MG_SRECOVERY": 10,
+    "MG_SIGHT": 1,
+    "MG_NAPALMBEAT": 10,
+    "MG_SAFETYWALL": 10,
+    "MG_SOULSTRIKE": 10,
+    "MG_COLDBOLT": 10,
+    "MG_FROSTDIVER": 10,
+    "MG_STONECURSE": 10,
+    "MG_FIREBALL": 10,
+    "MG_FIREWALL": 10,
+    "MG_FIREBOLT": 10,
+    "MG_LIGHTNINGBOLT": 10,
+    "MG_THUNDERSTORM": 10,
+    "AL_DP": 10,
+    "AL_DEMONBANE": 10,
+    "AL_RUWACH": 1,
+    "AL_PNEUMA": 1,
+    "AL_TELEPORT": 2,
+    "AL_WARP": 4,
+    "AL_HEAL": 10,
+    "AL_INCAGI": 10,
+    "AL_DECAGI": 10,
+    "AL_HOLYWATER": 1,
+    "AL_CRUCIS": 10,
+    "AL_ANGELUS": 10,
+    "AL_BLESSING": 10,
+    "AL_CURE": 1,
+    "MC_INCCARRY": 10,
+    "MC_DISCOUNT": 10,
+    "MC_OVERCHARGE": 10,
+    "MC_PUSHCART": 10,
+    "MC_IDENTIFY": 1,
+    "MC_VENDING": 10,
+    "MC_MAMMONITE": 10,
+    "AC_OWL": 10,
+    "AC_VULTURE": 10,
+    "AC_CONCENTRATION": 10,
+    "TF_DOUBLE": 10,
+    "TF_MISS": 10,
+    "TF_STEAL": 10,
+    "TF_HIDING": 10,
+    "TF_POISON": 10,
+    "TF_DETOXIFY": 1,
+    "ALL_BUYING_STORE": 1,
+    "MC_CARTDECORATE": 1,
+    "PR_IMPOSITIO": 5,
+    "PR_ASPERSIO": 5,
+    "PR_SANCTUARY": 10,
+    "PR_STRECOVERY": 1,
+    "PR_MAGNIFICAT": 5,
+    "PR_GLORIA": 5,
+    "WZ_FIREPILLAR": 10,
+    "WZ_SIGHTRASHER": 10,
+    "WZ_METEOR": 10,
+    "WZ_JUPITEL": 10,
+    "WZ_VERMILION": 10,
+    "WZ_WATERBALL": 5,
+    "WZ_ICEWALL": 10,
+    "WZ_FROSTNOVA": 10,
+    "WZ_STORMGUST": 10,
+    "WZ_EARTHSPIKE": 5,
+    "WZ_HEAVENDRIVE": 5,
+    "WZ_QUAGMIRE": 5,
+    "WZ_ESTIMATION": 1,
+    "BS_HILTBINDING": 1,
+    "BS_WEAPONRESEARCH": 10,
+    "BS_REPAIRWEAPON": 1,
+    "HT_SKIDTRAP": 5,
+    "HT_LANDMINE": 5,
+    "HT_BEASTBANE": 10,
+    "AS_ENCHANTPOISON": 10,
+    "AS_POISONREACT": 10,
+    "AS_VENOMDUST": 10,
+    "AS_SPLASHER": 10,
+    "RG_SNATCHER": 10,
+    "RG_STEALCOIN": 10,
+    "RG_BACKSTAP": 10,
+    "RG_TUNNELDRIVE": 5,
+    "RG_RAID": 5,
+    "AM_AXEMASTERY": 10,
+    "CR_TRUST": 10,
+    "CR_AUTOGUARD": 10,
+    "CR_SHIELDCHARGE": 5,
+    "CR_SHIELDBOOMERANG": 5,
+    "CR_HOLYCROSS": 10,
+    "MO_IRONHAND": 10,
+    "MO_CALLSPIRITS": 5,
+    "MO_ABSORBSPIRITS": 1,
+    "MO_EXPLOSIONSPIRITS": 5,
+    "HW_MAGICCRASHER": 1,
+    "CH_SOULCOLLECT": 1,
+    "NV_BREAKTHROUGH": 5,
+    "NV_HELPANGEL": 1,
+    "NV_TRANSCENDENCE": 5
+   },
+   "stats": {
+    "str": 108,
+    "agi": 76,
+    "vit": 1,
+    "int": 1,
+    "dex": 55,
+    "luk": 33,
+    "pow": 0,
+    "sta": 0,
+    "wis": 0,
+    "spl": 0,
+    "con": 0,
+    "crt": 0
+   },
+   "equipment": [
+    {
+     "slot": "EQI_HAND_R",
+     "item": 1216,
+     "refine": 10,
+     "step": 1,
+     "cards": [
+      63184,
+      63184
+     ],
+     "options": [
+      {
+       "id": 215,
+       "value": 45
+      },
+      {
+       "id": 17,
+       "value": 144
+      }
+     ]
+    },
+    {
+     "slot": "EQI_ARMOR",
+     "item": 2309,
+     "refine": 10,
+     "step": 1,
+     "cards": [],
+     "options": [
+      {
+       "id": 215,
+       "value": 45
+      },
+      {
+       "id": 1,
+       "value": 2160
+      }
+     ]
+    },
+    {
+     "slot": "EQI_GARMENT",
+     "item": 2503,
+     "refine": 10,
+     "step": 1,
+     "cards": [],
+     "options": [
+      {
+       "id": 215,
+       "value": 45
+      },
+      {
+       "id": 1,
+       "value": 2160
+      }
+     ]
+    },
+    {
+     "slot": "EQI_SHOES",
+     "item": 2403,
+     "refine": 10,
+     "step": 1,
+     "cards": [],
+     "options": [
+      {
+       "id": 219,
+       "value": 23
+      },
+      {
+       "id": 1,
+       "value": 2160
+      }
+     ]
+    },
+    {
+     "slot": "EQI_HEAD_TOP",
+     "item": 5114,
+     "refine": 10,
+     "step": 1,
+     "cards": [],
+     "options": [
+      {
+       "id": 17,
+       "value": 144
+      },
+      {
+       "id": 1,
+       "value": 2160
+      }
+     ]
+    },
+    {
+     "slot": "EQI_ACC_L",
+     "item": 2607,
+     "refine": 0,
+     "step": 1,
+     "cards": [
+      63187
+     ],
+     "options": [
+      {
+       "id": 215,
+       "value": 45
+      },
+      {
+       "id": 219,
+       "value": 23
+      }
+     ]
+    },
+    {
+     "slot": "EQI_ACC_R",
+     "item": 2607,
+     "refine": 0,
+     "step": 1,
+     "cards": [
+      63187
+     ],
+     "options": [
+      {
+       "id": 17,
+       "value": 144
+      },
+      {
+       "id": 43,
+       "value": 45
+      }
+     ]
+    },
+    {
+     "slot": "EQI_HAND_L",
+     "item": 2101,
+     "refine": 10,
+     "step": 1,
+     "cards": [],
+     "options": [
+      {
+       "id": 17,
+       "value": 144
+      },
+      {
+       "id": 9,
+       "value": 21
+      }
+     ]
+    }
+   ],
+   "trained": 0,
+   "caps": {
+    "melee": 40,
+    "ranged": 40,
+    "critDamage": 60
+   },
+   "mastery": []
+  },
+  "power": {
+   "skill": "RG_BACKSTAP",
+   "damage": 100877,
+   "seconds": 1.07,
+   "dps": 201754,
+   "ehp": 23619,
+   "hitTaken": 5.4,
+   "layers": {
+    "race": 30,
+    "size": 0,
+    "element": 45,
+    "boss": 0,
+    "skill": 180,
+    "atkRate": 6,
+    "range": 46,
+    "critDamage": 0,
+    "patk": 0,
+    "magicRace": 0,
+    "magicSize": 0,
+    "magicElement": 0,
+    "magicBoss": 0,
+    "magicSkillElement": 0,
+    "matkRate": 16,
+    "smatk": 0,
+    "subRace": 0,
+    "subElement": 0,
+    "subSize": 0,
+    "subBoss": 0,
+    "melee": 0,
+    "ranged": 0,
+    "magicReduction": 0
+   }
+  }
+ },
+ {
+  "band": "emberfall",
+  "job": "Super_Novice_E",
+  "kind": "fresh",
+  "build": {
+   "job": 4190,
+   "baseLevel": 105,
+   "jobLevel": 50,
+   "skills": {
+    "NV_BASIC": 9,
+    "NV_FIRSTAID": 1,
+    "WE_CALLBABY": 1,
+    "SM_SWORD": 10,
+    "SM_RECOVERY": 10,
+    "SM_BASH": 10,
+    "SM_PROVOKE": 10,
+    "SM_MAGNUM": 10,
+    "SM_ENDURE": 10,
+    "MG_SRECOVERY": 10,
+    "MG_SIGHT": 1,
+    "MG_NAPALMBEAT": 10,
+    "MG_SAFETYWALL": 10,
+    "MG_SOULSTRIKE": 10,
+    "MG_COLDBOLT": 10,
+    "MG_FROSTDIVER": 10,
+    "MG_STONECURSE": 10,
+    "MG_FIREBALL": 10,
+    "MG_FIREWALL": 10,
+    "MG_FIREBOLT": 10,
+    "MG_LIGHTNINGBOLT": 10,
+    "MG_THUNDERSTORM": 10,
+    "AL_DP": 10,
+    "AL_DEMONBANE": 10,
+    "AL_RUWACH": 1,
+    "AL_PNEUMA": 1,
+    "AL_TELEPORT": 2,
+    "AL_WARP": 4,
+    "AL_HEAL": 10,
+    "AL_INCAGI": 10,
+    "AL_DECAGI": 10,
+    "AL_HOLYWATER": 1,
+    "AL_CRUCIS": 10,
+    "AL_ANGELUS": 10,
+    "AL_BLESSING": 10,
+    "AL_CURE": 1,
+    "MC_INCCARRY": 10,
+    "MC_DISCOUNT": 10,
+    "MC_OVERCHARGE": 10,
+    "MC_PUSHCART": 10,
+    "MC_IDENTIFY": 1,
+    "MC_VENDING": 10,
+    "MC_MAMMONITE": 10,
+    "AC_OWL": 10,
+    "AC_VULTURE": 10,
+    "AC_CONCENTRATION": 10,
+    "TF_DOUBLE": 10,
+    "TF_MISS": 10,
+    "TF_STEAL": 10,
+    "TF_HIDING": 10,
+    "TF_POISON": 10,
+    "TF_DETOXIFY": 1,
+    "ALL_BUYING_STORE": 1,
+    "MC_CARTDECORATE": 1,
+    "PR_IMPOSITIO": 5,
+    "PR_ASPERSIO": 5,
+    "PR_SANCTUARY": 10,
+    "PR_STRECOVERY": 1,
+    "PR_MAGNIFICAT": 5,
+    "PR_GLORIA": 5,
+    "WZ_FIREPILLAR": 10,
+    "WZ_SIGHTRASHER": 10,
+    "WZ_METEOR": 10,
+    "WZ_JUPITEL": 10,
+    "WZ_VERMILION": 10,
+    "WZ_WATERBALL": 5,
+    "WZ_ICEWALL": 10,
+    "WZ_FROSTNOVA": 10,
+    "WZ_STORMGUST": 10,
+    "WZ_EARTHSPIKE": 5,
+    "WZ_HEAVENDRIVE": 5,
+    "WZ_QUAGMIRE": 5,
+    "WZ_ESTIMATION": 1,
+    "BS_HILTBINDING": 1,
+    "BS_WEAPONRESEARCH": 10,
+    "BS_REPAIRWEAPON": 1,
+    "HT_SKIDTRAP": 5,
+    "HT_LANDMINE": 5,
+    "HT_BEASTBANE": 10,
+    "AS_ENCHANTPOISON": 10,
+    "AS_POISONREACT": 10,
+    "AS_VENOMDUST": 10,
+    "AS_SPLASHER": 10,
+    "RG_SNATCHER": 10,
+    "RG_STEALCOIN": 10,
+    "RG_BACKSTAP": 10,
+    "RG_TUNNELDRIVE": 5,
+    "RG_RAID": 5,
+    "AM_AXEMASTERY": 10,
+    "CR_TRUST": 10,
+    "CR_AUTOGUARD": 10,
+    "CR_SHIELDCHARGE": 5,
+    "CR_SHIELDBOOMERANG": 5,
+    "CR_HOLYCROSS": 10,
+    "MO_IRONHAND": 10,
+    "MO_CALLSPIRITS": 5,
+    "MO_ABSORBSPIRITS": 1,
+    "MO_EXPLOSIONSPIRITS": 5,
+    "HW_MAGICCRASHER": 1,
+    "CH_SOULCOLLECT": 1,
+    "NV_BREAKTHROUGH": 5,
+    "NV_HELPANGEL": 1,
+    "NV_TRANSCENDENCE": 5
+   },
+   "stats": {
+    "str": 105,
+    "agi": 74,
+    "vit": 1,
+    "int": 1,
+    "dex": 53,
+    "luk": 33,
+    "pow": 0,
+    "sta": 0,
+    "wis": 0,
+    "spl": 0,
+    "con": 0,
+    "crt": 0
+   },
+   "equipment": [
+    {
+     "slot": "EQI_HAND_R",
+     "item": 1216,
+     "refine": 10,
+     "cards": [
+      63138,
+      63138
+     ],
+     "options": [
+      {
+       "id": 215,
+       "value": 37
+      },
+      {
+       "id": 219,
+       "value": 19
+      }
+     ]
+    },
+    {
+     "slot": "EQI_ARMOR",
+     "item": 2309,
+     "refine": 10,
+     "cards": [],
+     "options": [
+      {
+       "id": 215,
+       "value": 37
+      },
+      {
+       "id": 1,
+       "value": 1350
+      }
+     ]
+    },
+    {
+     "slot": "EQI_GARMENT",
+     "item": 2503,
+     "refine": 10,
+     "cards": [],
+     "options": [
+      {
+       "id": 215,
+       "value": 37
+      },
+      {
+       "id": 1,
+       "value": 1350
+      }
+     ]
+    },
+    {
+     "slot": "EQI_SHOES",
+     "item": 2403,
+     "refine": 10,
+     "cards": [],
+     "options": [
+      {
+       "id": 215,
+       "value": 37
+      },
+      {
+       "id": 1,
+       "value": 1350
+      }
+     ]
+    },
+    {
+     "slot": "EQI_HEAD_TOP",
+     "item": 5114,
+     "refine": 10,
+     "cards": [],
+     "options": [
+      {
+       "id": 219,
+       "value": 19
+      },
+      {
+       "id": 1,
+       "value": 1350
+      }
+     ]
+    },
+    {
+     "slot": "EQI_ACC_L",
+     "item": 2607,
+     "refine": 0,
+     "cards": [
+      63143
+     ],
+     "options": [
+      {
+       "id": 215,
+       "value": 37
+      },
+      {
+       "id": 17,
+       "value": 90
+      }
+     ]
+    },
+    {
+     "slot": "EQI_ACC_R",
+     "item": 2607,
+     "refine": 0,
+     "cards": [
+      63136
+     ],
+     "options": [
+      {
+       "id": 219,
+       "value": 19
+      },
+      {
+       "id": 215,
+       "value": 37
+      }
+     ]
+    },
+    {
+     "slot": "EQI_HAND_L",
+     "item": 2101,
+     "refine": 10,
+     "cards": [],
+     "options": [
+      {
+       "id": 17,
+       "value": 90
+      },
+      {
+       "id": 220,
+       "value": 16
+      }
+     ]
+    }
+   ],
+   "trained": 0,
+   "caps": {
+    "melee": 40,
+    "ranged": 40,
+    "critDamage": 60
+   },
+   "mastery": []
+  },
+  "power": {
+   "skill": "RG_BACKSTAP",
+   "damage": 64803,
+   "seconds": 1.16,
+   "dps": 129606,
+   "ehp": 16016,
+   "hitTaken": 8.4,
+   "layers": {
+    "race": 30,
+    "size": 20,
+    "element": 0,
+    "boss": 0,
+    "skill": 222,
+    "atkRate": 0,
+    "range": 57,
+    "critDamage": 0,
+    "patk": 0,
+    "magicRace": 0,
+    "magicSize": 0,
+    "magicElement": 0,
+    "magicBoss": 0,
+    "magicSkillElement": 0,
+    "matkRate": 0,
+    "smatk": 0,
+    "subRace": 0,
+    "subElement": 0,
+    "subSize": 0,
+    "subBoss": 0,
+    "melee": 16,
+    "ranged": 0,
+    "magicReduction": 0
+   }
+  }
+ },
+ {
+  "band": "emberfall",
+  "job": "Summoner",
+  "kind": "invested",
+  "build": {
+   "job": 4218,
+   "baseLevel": 109,
+   "jobLevel": 50,
+   "skills": {
+    "SU_BASIC_SKILL": 1,
+    "SU_BITE": 1,
+    "SU_HIDE": 1,
+    "SU_SCRATCH": 3,
+    "SU_STOOP": 1,
+    "SU_LOPE": 3,
+    "SU_SPRITEMABLE": 1,
+    "SU_POWEROFLAND": 1,
+    "SU_SV_STEMSPEAR": 5,
+    "SU_CN_POWDERING": 5,
+    "SU_CN_METEOR": 5,
+    "SU_SV_ROOTTWIST": 5,
+    "SU_POWEROFLIFE": 1,
+    "SU_SCAROFTAROU": 5,
+    "SU_PICKYPECK": 5,
+    "SU_ARCLOUSEDASH": 5,
+    "SU_LUNATICCARROTBEAT": 5,
+    "SU_POWEROFSEA": 1,
+    "SU_TUNABELLY": 5,
+    "SU_TUNAPARTY": 5,
+    "SU_BUNCHOFSHRIMP": 5,
+    "SU_FRESHSHRIMP": 5,
+    "SU_SOULATTACK": 1,
+    "SU_POWEROFFLOCK": 5,
+    "SU_SVG_SPIRIT": 5,
+    "SU_HISS": 5,
+    "SU_NYANGGRASS": 5,
+    "SU_GROOMING": 5,
+    "SU_PURRING": 5,
+    "SU_SHRIMPARTY": 5,
+    "SU_SPIRITOFLIFE": 1,
+    "SU_MEOWMEOW": 5,
+    "SU_SPIRITOFLAND": 1,
+    "SU_CHATTERING": 5,
+    "SU_SPIRITOFSEA": 1,
+    "WE_CALLBABY": 1
+   },
+   "stats": {
+    "str": 106,
+    "agi": 63,
+    "vit": 1,
+    "int": 1,
+    "dex": 74,
+    "luk": 33,
+    "pow": 0,
+    "sta": 0,
+    "wis": 0,
+    "spl": 0,
+    "con": 0,
+    "crt": 0
+   },
+   "equipment": [
+    {
+     "slot": "EQI_HAND_R",
+     "item": 1694,
+     "refine": 10,
+     "step": 1,
+     "cards": [
+      63180,
+      63184,
+      63180
+     ],
+     "options": [
+      {
+       "id": 18,
+       "value": 72
+      },
+      {
+       "id": 602,
+       "value": 45
+      }
+     ]
+    },
+    {
+     "slot": "EQI_ARMOR",
+     "item": 2309,
+     "refine": 10,
+     "step": 1,
+     "cards": [],
+     "options": [
+      {
+       "id": 17,
+       "value": 144
+      },
+      {
+       "id": 1,
+       "value": 2160
+      }
+     ]
+    },
+    {
+     "slot": "EQI_GARMENT",
+     "item": 2503,
+     "refine": 10,
+     "step": 1,
+     "cards": [],
+     "options": [
+      {
+       "id": 602,
+       "value": 45
+      },
+      {
+       "id": 1,
+       "value": 2160
+      }
+     ]
+    },
+    {
+     "slot": "EQI_SHOES",
+     "item": 2403,
+     "refine": 10,
+     "step": 1,
+     "cards": [],
+     "options": [
+      {
+       "id": 17,
+       "value": 144
+      },
+      {
+       "id": 9,
+       "value": 21
+      }
+     ]
+    },
+    {
+     "slot": "EQI_HEAD_TOP",
+     "item": 5114,
+     "refine": 10,
+     "step": 1,
+     "cards": [],
+     "options": [
+      {
+       "id": 602,
+       "value": 45
+      },
+      {
+       "id": 1,
+       "value": 2160
+      }
+     ]
+    },
+    {
+     "slot": "EQI_ACC_L",
+     "item": 2607,
+     "refine": 0,
+     "step": 1,
+     "cards": [
+      63187
+     ],
+     "options": [
+      {
+       "id": 166,
+       "value": 23
+      },
+      {
+       "id": 43,
+       "value": 45
+      }
+     ]
+    },
+    {
+     "slot": "EQI_ACC_R",
+     "item": 2607,
+     "refine": 0,
+     "step": 1,
+     "cards": [
+      63187
+     ],
+     "options": [
+      {
+       "id": 17,
+       "value": 144
+      },
+      {
+       "id": 158,
+       "value": 45
+      }
+     ]
+    },
+    {
+     "slot": "EQI_HAND_L",
+     "item": 2101,
+     "refine": 10,
+     "step": 1,
+     "cards": [],
+     "options": [
+      {
+       "id": 100,
+       "value": 45
+      },
+      {
+       "id": 9,
+       "value": 21
+      }
+     ]
+    }
+   ],
+   "trained": 0,
+   "caps": {
+    "melee": 40,
+    "ranged": 40,
+    "critDamage": 60
+   },
+   "mastery": []
+  },
+  "power": {
+   "skill": "SU_PICKYPECK",
+   "damage": 106210,
+   "seconds": 2.73,
+   "dps": 79864,
+   "ehp": 35096,
+   "hitTaken": 3.6,
+   "layers": {
+    "race": 60,
+    "size": 45,
+    "element": 45,
+    "boss": 0,
+    "skill": 135,
+    "atkRate": 6,
+    "range": 0,
+    "critDamage": 0,
+    "patk": 0,
+    "magicRace": 0,
+    "magicSize": 0,
+    "magicElement": 0,
+    "magicBoss": 0,
+    "magicSkillElement": 0,
+    "matkRate": 11,
+    "smatk": 0,
+    "subRace": 0,
+    "subElement": 0,
+    "subSize": 0,
+    "subBoss": 0,
+    "melee": 0,
+    "ranged": 0,
+    "magicReduction": 0
+   }
+  }
+ },
+ {
+  "band": "emberfall",
+  "job": "Summoner",
+  "kind": "fresh",
+  "build": {
+   "job": 4218,
+   "baseLevel": 105,
+   "jobLevel": 50,
+   "skills": {
+    "SU_BASIC_SKILL": 1,
+    "SU_BITE": 1,
+    "SU_HIDE": 1,
+    "SU_SCRATCH": 3,
+    "SU_STOOP": 1,
+    "SU_LOPE": 3,
+    "SU_SPRITEMABLE": 1,
+    "SU_POWEROFLAND": 1,
+    "SU_SV_STEMSPEAR": 5,
+    "SU_CN_POWDERING": 5,
+    "SU_CN_METEOR": 5,
+    "SU_SV_ROOTTWIST": 5,
+    "SU_POWEROFLIFE": 1,
+    "SU_SCAROFTAROU": 5,
+    "SU_PICKYPECK": 5,
+    "SU_ARCLOUSEDASH": 5,
+    "SU_LUNATICCARROTBEAT": 5,
+    "SU_POWEROFSEA": 1,
+    "SU_TUNABELLY": 5,
+    "SU_TUNAPARTY": 5,
+    "SU_BUNCHOFSHRIMP": 5,
+    "SU_FRESHSHRIMP": 5,
+    "SU_SOULATTACK": 1,
+    "SU_POWEROFFLOCK": 5,
+    "SU_SVG_SPIRIT": 5,
+    "SU_HISS": 5,
+    "SU_NYANGGRASS": 5,
+    "SU_GROOMING": 5,
+    "SU_PURRING": 5,
+    "SU_SHRIMPARTY": 5,
+    "SU_SPIRITOFLIFE": 1,
+    "SU_MEOWMEOW": 5,
+    "SU_SPIRITOFLAND": 1,
+    "SU_CHATTERING": 5,
+    "SU_SPIRITOFSEA": 1,
+    "WE_CALLBABY": 1
+   },
+   "stats": {
+    "str": 102,
+    "agi": 62,
+    "vit": 1,
+    "int": 1,
+    "dex": 73,
+    "luk": 31,
+    "pow": 0,
+    "sta": 0,
+    "wis": 0,
+    "spl": 0,
+    "con": 0,
+    "crt": 0
+   },
+   "equipment": [
+    {
+     "slot": "EQI_HAND_R",
+     "item": 1694,
+     "refine": 10,
+     "cards": [
+      63138,
+      63138,
+      63138
+     ],
+     "options": [
+      {
+       "id": 18,
+       "value": 45
+      },
+      {
+       "id": 602,
+       "value": 37
+      }
+     ]
+    },
+    {
+     "slot": "EQI_ARMOR",
+     "item": 2309,
+     "refine": 10,
+     "cards": [],
+     "options": [
+      {
+       "id": 602,
+       "value": 37
+      },
+      {
+       "id": 1,
+       "value": 1350
+      }
+     ]
+    },
+    {
+     "slot": "EQI_GARMENT",
+     "item": 2503,
+     "refine": 10,
+     "cards": [],
+     "options": [
+      {
+       "id": 17,
+       "value": 90
+      },
+      {
+       "id": 220,
+       "value": 16
+      }
+     ]
+    },
+    {
+     "slot": "EQI_SHOES",
+     "item": 2403,
+     "refine": 10,
+     "cards": [],
+     "options": [
+      {
+       "id": 602,
+       "value": 37
+      },
+      {
+       "id": 220,
+       "value": 16
+      }
+     ]
+    },
+    {
+     "slot": "EQI_HEAD_TOP",
+     "item": 5114,
+     "refine": 10,
+     "cards": [],
+     "options": [
+      {
+       "id": 17,
+       "value": 90
+      },
+      {
+       "id": 9,
+       "value": 18
+      }
+     ]
+    },
+    {
+     "slot": "EQI_ACC_L",
+     "item": 2607,
+     "refine": 0,
+     "cards": [
+      63143
+     ],
+     "options": [
+      {
+       "id": 166,
+       "value": 19
+      },
+      {
+       "id": 602,
+       "value": 37
+      }
+     ]
+    },
+    {
+     "slot": "EQI_ACC_R",
+     "item": 2607,
+     "refine": 0,
+     "cards": [
+      63143
+     ],
+     "options": [
+      {
+       "id": 17,
+       "value": 90
+      },
+      {
+       "id": 105,
+       "value": 37
+      }
+     ]
+    },
+    {
+     "slot": "EQI_HAND_L",
+     "item": 2101,
+     "refine": 10,
+     "cards": [],
+     "options": [
+      {
+       "id": 166,
+       "value": 19
+      },
+      {
+       "id": 1,
+       "value": 1350
+      }
+     ]
+    }
+   ],
+   "trained": 0,
+   "caps": {
+    "melee": 40,
+    "ranged": 40,
+    "critDamage": 60
+   },
+   "mastery": []
+  },
+  "power": {
+   "skill": "SU_PICKYPECK",
+   "damage": 54091,
+   "seconds": 3.58,
+   "dps": 39812,
+   "ehp": 28389,
+   "hitTaken": 4.7,
+   "layers": {
+    "race": 82,
+    "size": 30,
+    "element": 0,
+    "boss": 0,
+    "skill": 148,
+    "atkRate": 0,
+    "range": 0,
+    "critDamage": 0,
+    "patk": 0,
+    "magicRace": 0,
+    "magicSize": 0,
+    "magicElement": 0,
+    "magicBoss": 0,
+    "magicSkillElement": 0,
+    "matkRate": 0,
+    "smatk": 0,
+    "subRace": 0,
+    "subElement": 0,
+    "subSize": 0,
+    "subBoss": 0,
+    "melee": 32,
+    "ranged": 0,
+    "magicReduction": 0
+   }
+  }
+ },
+ {
+  "band": "emberfall",
   "job": "Rune_Knight",
   "kind": "capped",
   "build": {
@@ -87440,6 +88548,930 @@
    "dps": 132325,
    "ehp": 427348,
    "hitTaken": 0.3,
+   "layers": {
+    "race": 205,
+    "size": 135,
+    "element": 135,
+    "boss": 30,
+    "skill": 340,
+    "atkRate": 40,
+    "range": 110,
+    "critDamage": 60,
+    "patk": 0,
+    "magicRace": 165,
+    "magicSize": 135,
+    "magicElement": 135,
+    "magicBoss": 30,
+    "magicSkillElement": 205,
+    "matkRate": 40,
+    "smatk": 0,
+    "subRace": 40,
+    "subElement": 45,
+    "subSize": 40,
+    "subBoss": 40,
+    "melee": 40,
+    "ranged": 40,
+    "magicReduction": 40
+   }
+  }
+ },
+ {
+  "band": "emberfall",
+  "job": "Super_Novice_E",
+  "kind": "capped",
+  "build": {
+   "job": 4190,
+   "baseLevel": 109,
+   "jobLevel": 50,
+   "skills": {
+    "NV_BASIC": 9,
+    "NV_FIRSTAID": 1,
+    "WE_CALLBABY": 1,
+    "SM_SWORD": 10,
+    "SM_RECOVERY": 10,
+    "SM_BASH": 10,
+    "SM_PROVOKE": 10,
+    "SM_MAGNUM": 10,
+    "SM_ENDURE": 10,
+    "MG_SRECOVERY": 10,
+    "MG_SIGHT": 1,
+    "MG_NAPALMBEAT": 10,
+    "MG_SAFETYWALL": 10,
+    "MG_SOULSTRIKE": 10,
+    "MG_COLDBOLT": 10,
+    "MG_FROSTDIVER": 10,
+    "MG_STONECURSE": 10,
+    "MG_FIREBALL": 10,
+    "MG_FIREWALL": 10,
+    "MG_FIREBOLT": 10,
+    "MG_LIGHTNINGBOLT": 10,
+    "MG_THUNDERSTORM": 10,
+    "AL_DP": 10,
+    "AL_DEMONBANE": 10,
+    "AL_RUWACH": 1,
+    "AL_PNEUMA": 1,
+    "AL_TELEPORT": 2,
+    "AL_WARP": 4,
+    "AL_HEAL": 10,
+    "AL_INCAGI": 10,
+    "AL_DECAGI": 10,
+    "AL_HOLYWATER": 1,
+    "AL_CRUCIS": 10,
+    "AL_ANGELUS": 10,
+    "AL_BLESSING": 10,
+    "AL_CURE": 1,
+    "MC_INCCARRY": 10,
+    "MC_DISCOUNT": 10,
+    "MC_OVERCHARGE": 10,
+    "MC_PUSHCART": 10,
+    "MC_IDENTIFY": 1,
+    "MC_VENDING": 10,
+    "MC_MAMMONITE": 10,
+    "AC_OWL": 10,
+    "AC_VULTURE": 10,
+    "AC_CONCENTRATION": 10,
+    "TF_DOUBLE": 10,
+    "TF_MISS": 10,
+    "TF_STEAL": 10,
+    "TF_HIDING": 10,
+    "TF_POISON": 10,
+    "TF_DETOXIFY": 1,
+    "ALL_BUYING_STORE": 1,
+    "MC_CARTDECORATE": 1,
+    "PR_IMPOSITIO": 5,
+    "PR_ASPERSIO": 5,
+    "PR_SANCTUARY": 10,
+    "PR_STRECOVERY": 1,
+    "PR_MAGNIFICAT": 5,
+    "PR_GLORIA": 5,
+    "WZ_FIREPILLAR": 10,
+    "WZ_SIGHTRASHER": 10,
+    "WZ_METEOR": 10,
+    "WZ_JUPITEL": 10,
+    "WZ_VERMILION": 10,
+    "WZ_WATERBALL": 5,
+    "WZ_ICEWALL": 10,
+    "WZ_FROSTNOVA": 10,
+    "WZ_STORMGUST": 10,
+    "WZ_EARTHSPIKE": 5,
+    "WZ_HEAVENDRIVE": 5,
+    "WZ_QUAGMIRE": 5,
+    "WZ_ESTIMATION": 1,
+    "BS_HILTBINDING": 1,
+    "BS_WEAPONRESEARCH": 10,
+    "BS_REPAIRWEAPON": 1,
+    "HT_SKIDTRAP": 5,
+    "HT_LANDMINE": 5,
+    "HT_BEASTBANE": 10,
+    "AS_ENCHANTPOISON": 10,
+    "AS_POISONREACT": 10,
+    "AS_VENOMDUST": 10,
+    "AS_SPLASHER": 10,
+    "RG_SNATCHER": 10,
+    "RG_STEALCOIN": 10,
+    "RG_BACKSTAP": 10,
+    "RG_TUNNELDRIVE": 5,
+    "RG_RAID": 5,
+    "AM_AXEMASTERY": 10,
+    "CR_TRUST": 10,
+    "CR_AUTOGUARD": 10,
+    "CR_SHIELDCHARGE": 5,
+    "CR_SHIELDBOOMERANG": 5,
+    "CR_HOLYCROSS": 10,
+    "MO_IRONHAND": 10,
+    "MO_CALLSPIRITS": 5,
+    "MO_ABSORBSPIRITS": 1,
+    "MO_EXPLOSIONSPIRITS": 5,
+    "HW_MAGICCRASHER": 1,
+    "CH_SOULCOLLECT": 1,
+    "NV_BREAKTHROUGH": 5,
+    "NV_HELPANGEL": 1,
+    "NV_TRANSCENDENCE": 5
+   },
+   "stats": {
+    "str": 108,
+    "agi": 76,
+    "vit": 1,
+    "int": 1,
+    "dex": 55,
+    "luk": 33,
+    "pow": 0,
+    "sta": 0,
+    "wis": 0,
+    "spl": 0,
+    "con": 0,
+    "crt": 0
+   },
+   "equipment": [
+    {
+     "slot": "EQI_HAND_R",
+     "item": 1216,
+     "refine": 10,
+     "step": 1,
+     "cards": [
+      63184,
+      63184
+     ],
+     "options": [
+      {
+       "id": 215,
+       "value": 45
+      },
+      {
+       "id": 17,
+       "value": 144
+      }
+     ]
+    },
+    {
+     "slot": "EQI_ARMOR",
+     "item": 2309,
+     "refine": 10,
+     "step": 1,
+     "cards": [],
+     "options": [
+      {
+       "id": 215,
+       "value": 45
+      },
+      {
+       "id": 1,
+       "value": 2160
+      }
+     ]
+    },
+    {
+     "slot": "EQI_GARMENT",
+     "item": 2503,
+     "refine": 10,
+     "step": 1,
+     "cards": [],
+     "options": [
+      {
+       "id": 215,
+       "value": 45
+      },
+      {
+       "id": 1,
+       "value": 2160
+      }
+     ]
+    },
+    {
+     "slot": "EQI_SHOES",
+     "item": 2403,
+     "refine": 10,
+     "step": 1,
+     "cards": [],
+     "options": [
+      {
+       "id": 219,
+       "value": 23
+      },
+      {
+       "id": 1,
+       "value": 2160
+      }
+     ]
+    },
+    {
+     "slot": "EQI_HEAD_TOP",
+     "item": 5114,
+     "refine": 10,
+     "step": 1,
+     "cards": [],
+     "options": [
+      {
+       "id": 17,
+       "value": 144
+      },
+      {
+       "id": 1,
+       "value": 2160
+      }
+     ]
+    },
+    {
+     "slot": "EQI_ACC_L",
+     "item": 2607,
+     "refine": 0,
+     "step": 1,
+     "cards": [
+      63187
+     ],
+     "options": [
+      {
+       "id": 215,
+       "value": 45
+      },
+      {
+       "id": 219,
+       "value": 23
+      }
+     ]
+    },
+    {
+     "slot": "EQI_ACC_R",
+     "item": 2607,
+     "refine": 0,
+     "step": 1,
+     "cards": [
+      63187
+     ],
+     "options": [
+      {
+       "id": 17,
+       "value": 144
+      },
+      {
+       "id": 43,
+       "value": 45
+      }
+     ]
+    },
+    {
+     "slot": "EQI_HAND_L",
+     "item": 2101,
+     "refine": 10,
+     "step": 1,
+     "cards": [],
+     "options": [
+      {
+       "id": 17,
+       "value": 144
+      },
+      {
+       "id": 9,
+       "value": 21
+      }
+     ]
+    }
+   ],
+   "trained": 0,
+   "caps": {
+    "race": 205,
+    "size": 135,
+    "element": 135,
+    "boss": 30,
+    "skill": 340,
+    "atkRate": 40,
+    "range": 110,
+    "critDamage": 60,
+    "magicRace": 165,
+    "magicSize": 135,
+    "magicElement": 135,
+    "magicBoss": 30,
+    "magicSkillElement": 205,
+    "matkRate": 40,
+    "subRace": 40,
+    "subElement": 45,
+    "subSize": 40,
+    "subBoss": 40,
+    "melee": 40,
+    "ranged": 40,
+    "magicReduction": 40
+   },
+   "mastery": [],
+   "extra": [
+    {
+     "command": 2,
+     "name": "bAddRace",
+     "args": [
+      "RC_All",
+      205
+     ]
+    },
+    {
+     "command": 2,
+     "name": "bAddSize",
+     "args": [
+      "Size_All",
+      135
+     ]
+    },
+    {
+     "command": 2,
+     "name": "bAddEle",
+     "args": [
+      "Ele_All",
+      135
+     ]
+    },
+    {
+     "command": 2,
+     "name": "bAddClass",
+     "args": [
+      "Class_All",
+      30
+     ]
+    },
+    {
+     "command": 2,
+     "name": "bSkillAtk",
+     "args": [
+      "RG_BACKSTAP",
+      160
+     ]
+    },
+    {
+     "command": 1,
+     "name": "bAtkRate",
+     "args": [
+      34
+     ]
+    },
+    {
+     "command": 1,
+     "name": "bShortAtkRate",
+     "args": [
+      64
+     ]
+    },
+    {
+     "command": 1,
+     "name": "bCritAtkRate",
+     "args": [
+      60
+     ]
+    },
+    {
+     "command": 2,
+     "name": "bMagicAddRace",
+     "args": [
+      "RC_All",
+      165
+     ]
+    },
+    {
+     "command": 2,
+     "name": "bMagicAddSize",
+     "args": [
+      "Size_All",
+      135
+     ]
+    },
+    {
+     "command": 2,
+     "name": "bMagicAddEle",
+     "args": [
+      "Ele_All",
+      135
+     ]
+    },
+    {
+     "command": 2,
+     "name": "bMagicAddClass",
+     "args": [
+      "Class_All",
+      30
+     ]
+    },
+    {
+     "command": 2,
+     "name": "bMagicAtkEle",
+     "args": [
+      "Ele_All",
+      205
+     ]
+    },
+    {
+     "command": 1,
+     "name": "bMatkRate",
+     "args": [
+      24
+     ]
+    },
+    {
+     "command": 2,
+     "name": "bSubRace",
+     "args": [
+      "RC_All",
+      40
+     ]
+    },
+    {
+     "command": 2,
+     "name": "bSubEle",
+     "args": [
+      "Ele_All",
+      45
+     ]
+    },
+    {
+     "command": 2,
+     "name": "bSubSize",
+     "args": [
+      "Size_All",
+      40
+     ]
+    },
+    {
+     "command": 2,
+     "name": "bSubClass",
+     "args": [
+      "Class_All",
+      40
+     ]
+    },
+    {
+     "command": 1,
+     "name": "bNearAtkDef",
+     "args": [
+      40
+     ]
+    },
+    {
+     "command": 1,
+     "name": "bLongAtkDef",
+     "args": [
+      40
+     ]
+    },
+    {
+     "command": 1,
+     "name": "bMagicAtkDef",
+     "args": [
+      40
+     ]
+    }
+   ]
+  },
+  "power": {
+   "skill": "MC_MAMMONITE",
+   "damage": 253677,
+   "seconds": 0.43,
+   "dps": 589946,
+   "ehp": 361484,
+   "hitTaken": 0.4,
+   "layers": {
+    "race": 205,
+    "size": 135,
+    "element": 135,
+    "boss": 30,
+    "skill": 340,
+    "atkRate": 40,
+    "range": 110,
+    "critDamage": 60,
+    "patk": 0,
+    "magicRace": 165,
+    "magicSize": 135,
+    "magicElement": 135,
+    "magicBoss": 30,
+    "magicSkillElement": 205,
+    "matkRate": 40,
+    "smatk": 0,
+    "subRace": 40,
+    "subElement": 45,
+    "subSize": 40,
+    "subBoss": 40,
+    "melee": 40,
+    "ranged": 40,
+    "magicReduction": 40
+   }
+  }
+ },
+ {
+  "band": "emberfall",
+  "job": "Summoner",
+  "kind": "capped",
+  "build": {
+   "job": 4218,
+   "baseLevel": 109,
+   "jobLevel": 50,
+   "skills": {
+    "SU_BASIC_SKILL": 1,
+    "SU_BITE": 1,
+    "SU_HIDE": 1,
+    "SU_SCRATCH": 3,
+    "SU_STOOP": 1,
+    "SU_LOPE": 3,
+    "SU_SPRITEMABLE": 1,
+    "SU_POWEROFLAND": 1,
+    "SU_SV_STEMSPEAR": 5,
+    "SU_CN_POWDERING": 5,
+    "SU_CN_METEOR": 5,
+    "SU_SV_ROOTTWIST": 5,
+    "SU_POWEROFLIFE": 1,
+    "SU_SCAROFTAROU": 5,
+    "SU_PICKYPECK": 5,
+    "SU_ARCLOUSEDASH": 5,
+    "SU_LUNATICCARROTBEAT": 5,
+    "SU_POWEROFSEA": 1,
+    "SU_TUNABELLY": 5,
+    "SU_TUNAPARTY": 5,
+    "SU_BUNCHOFSHRIMP": 5,
+    "SU_FRESHSHRIMP": 5,
+    "SU_SOULATTACK": 1,
+    "SU_POWEROFFLOCK": 5,
+    "SU_SVG_SPIRIT": 5,
+    "SU_HISS": 5,
+    "SU_NYANGGRASS": 5,
+    "SU_GROOMING": 5,
+    "SU_PURRING": 5,
+    "SU_SHRIMPARTY": 5,
+    "SU_SPIRITOFLIFE": 1,
+    "SU_MEOWMEOW": 5,
+    "SU_SPIRITOFLAND": 1,
+    "SU_CHATTERING": 5,
+    "SU_SPIRITOFSEA": 1,
+    "WE_CALLBABY": 1
+   },
+   "stats": {
+    "str": 106,
+    "agi": 63,
+    "vit": 1,
+    "int": 1,
+    "dex": 74,
+    "luk": 33,
+    "pow": 0,
+    "sta": 0,
+    "wis": 0,
+    "spl": 0,
+    "con": 0,
+    "crt": 0
+   },
+   "equipment": [
+    {
+     "slot": "EQI_HAND_R",
+     "item": 1694,
+     "refine": 10,
+     "step": 1,
+     "cards": [
+      63180,
+      63184,
+      63180
+     ],
+     "options": [
+      {
+       "id": 18,
+       "value": 72
+      },
+      {
+       "id": 602,
+       "value": 45
+      }
+     ]
+    },
+    {
+     "slot": "EQI_ARMOR",
+     "item": 2309,
+     "refine": 10,
+     "step": 1,
+     "cards": [],
+     "options": [
+      {
+       "id": 17,
+       "value": 144
+      },
+      {
+       "id": 1,
+       "value": 2160
+      }
+     ]
+    },
+    {
+     "slot": "EQI_GARMENT",
+     "item": 2503,
+     "refine": 10,
+     "step": 1,
+     "cards": [],
+     "options": [
+      {
+       "id": 602,
+       "value": 45
+      },
+      {
+       "id": 1,
+       "value": 2160
+      }
+     ]
+    },
+    {
+     "slot": "EQI_SHOES",
+     "item": 2403,
+     "refine": 10,
+     "step": 1,
+     "cards": [],
+     "options": [
+      {
+       "id": 17,
+       "value": 144
+      },
+      {
+       "id": 9,
+       "value": 21
+      }
+     ]
+    },
+    {
+     "slot": "EQI_HEAD_TOP",
+     "item": 5114,
+     "refine": 10,
+     "step": 1,
+     "cards": [],
+     "options": [
+      {
+       "id": 602,
+       "value": 45
+      },
+      {
+       "id": 1,
+       "value": 2160
+      }
+     ]
+    },
+    {
+     "slot": "EQI_ACC_L",
+     "item": 2607,
+     "refine": 0,
+     "step": 1,
+     "cards": [
+      63187
+     ],
+     "options": [
+      {
+       "id": 166,
+       "value": 23
+      },
+      {
+       "id": 43,
+       "value": 45
+      }
+     ]
+    },
+    {
+     "slot": "EQI_ACC_R",
+     "item": 2607,
+     "refine": 0,
+     "step": 1,
+     "cards": [
+      63187
+     ],
+     "options": [
+      {
+       "id": 17,
+       "value": 144
+      },
+      {
+       "id": 158,
+       "value": 45
+      }
+     ]
+    },
+    {
+     "slot": "EQI_HAND_L",
+     "item": 2101,
+     "refine": 10,
+     "step": 1,
+     "cards": [],
+     "options": [
+      {
+       "id": 100,
+       "value": 45
+      },
+      {
+       "id": 9,
+       "value": 21
+      }
+     ]
+    }
+   ],
+   "trained": 0,
+   "caps": {
+    "race": 205,
+    "size": 135,
+    "element": 135,
+    "boss": 30,
+    "skill": 340,
+    "atkRate": 40,
+    "range": 110,
+    "critDamage": 60,
+    "magicRace": 165,
+    "magicSize": 135,
+    "magicElement": 135,
+    "magicBoss": 30,
+    "magicSkillElement": 205,
+    "matkRate": 40,
+    "subRace": 40,
+    "subElement": 45,
+    "subSize": 40,
+    "subBoss": 40,
+    "melee": 40,
+    "ranged": 40,
+    "magicReduction": 40
+   },
+   "mastery": [],
+   "extra": [
+    {
+     "command": 2,
+     "name": "bAddRace",
+     "args": [
+      "RC_All",
+      205
+     ]
+    },
+    {
+     "command": 2,
+     "name": "bAddSize",
+     "args": [
+      "Size_All",
+      135
+     ]
+    },
+    {
+     "command": 2,
+     "name": "bAddEle",
+     "args": [
+      "Ele_All",
+      135
+     ]
+    },
+    {
+     "command": 2,
+     "name": "bAddClass",
+     "args": [
+      "Class_All",
+      30
+     ]
+    },
+    {
+     "command": 2,
+     "name": "bSkillAtk",
+     "args": [
+      "SU_PICKYPECK",
+      205
+     ]
+    },
+    {
+     "command": 1,
+     "name": "bAtkRate",
+     "args": [
+      34
+     ]
+    },
+    {
+     "command": 1,
+     "name": "bShortAtkRate",
+     "args": [
+      110
+     ]
+    },
+    {
+     "command": 1,
+     "name": "bCritAtkRate",
+     "args": [
+      60
+     ]
+    },
+    {
+     "command": 2,
+     "name": "bMagicAddRace",
+     "args": [
+      "RC_All",
+      165
+     ]
+    },
+    {
+     "command": 2,
+     "name": "bMagicAddSize",
+     "args": [
+      "Size_All",
+      135
+     ]
+    },
+    {
+     "command": 2,
+     "name": "bMagicAddEle",
+     "args": [
+      "Ele_All",
+      135
+     ]
+    },
+    {
+     "command": 2,
+     "name": "bMagicAddClass",
+     "args": [
+      "Class_All",
+      30
+     ]
+    },
+    {
+     "command": 2,
+     "name": "bMagicAtkEle",
+     "args": [
+      "Ele_All",
+      205
+     ]
+    },
+    {
+     "command": 1,
+     "name": "bMatkRate",
+     "args": [
+      29
+     ]
+    },
+    {
+     "command": 2,
+     "name": "bSubRace",
+     "args": [
+      "RC_All",
+      40
+     ]
+    },
+    {
+     "command": 2,
+     "name": "bSubEle",
+     "args": [
+      "Ele_All",
+      45
+     ]
+    },
+    {
+     "command": 2,
+     "name": "bSubSize",
+     "args": [
+      "Size_All",
+      40
+     ]
+    },
+    {
+     "command": 2,
+     "name": "bSubClass",
+     "args": [
+      "Class_All",
+      40
+     ]
+    },
+    {
+     "command": 1,
+     "name": "bNearAtkDef",
+     "args": [
+      40
+     ]
+    },
+    {
+     "command": 1,
+     "name": "bLongAtkDef",
+     "args": [
+      40
+     ]
+    },
+    {
+     "command": 1,
+     "name": "bMagicAtkDef",
+     "args": [
+      40
+     ]
+    }
+   ]
+  },
+  "power": {
+   "skill": "SU_PICKYPECK",
+   "damage": 1882725,
+   "seconds": 1.33,
+   "dps": 1415707,
+   "ehp": 537128,
+   "hitTaken": 0.2,
    "layers": {
     "race": 205,
     "size": 135,
@@ -96851,6 +98883,1130 @@
  },
  {
   "band": "glassfall",
+  "job": "Super_Novice_E",
+  "kind": "invested",
+  "build": {
+   "job": 4190,
+   "baseLevel": 123,
+   "jobLevel": 50,
+   "skills": {
+    "NV_BASIC": 9,
+    "NV_FIRSTAID": 1,
+    "WE_CALLBABY": 1,
+    "SM_SWORD": 10,
+    "SM_RECOVERY": 10,
+    "SM_BASH": 10,
+    "SM_PROVOKE": 10,
+    "SM_MAGNUM": 10,
+    "SM_ENDURE": 10,
+    "MG_SRECOVERY": 10,
+    "MG_SIGHT": 1,
+    "MG_NAPALMBEAT": 10,
+    "MG_SAFETYWALL": 10,
+    "MG_SOULSTRIKE": 10,
+    "MG_COLDBOLT": 10,
+    "MG_FROSTDIVER": 10,
+    "MG_STONECURSE": 10,
+    "MG_FIREBALL": 10,
+    "MG_FIREWALL": 10,
+    "MG_FIREBOLT": 10,
+    "MG_LIGHTNINGBOLT": 10,
+    "MG_THUNDERSTORM": 10,
+    "AL_DP": 10,
+    "AL_DEMONBANE": 10,
+    "AL_RUWACH": 1,
+    "AL_PNEUMA": 1,
+    "AL_TELEPORT": 2,
+    "AL_WARP": 4,
+    "AL_HEAL": 10,
+    "AL_INCAGI": 10,
+    "AL_DECAGI": 10,
+    "AL_HOLYWATER": 1,
+    "AL_CRUCIS": 10,
+    "AL_ANGELUS": 10,
+    "AL_BLESSING": 10,
+    "AL_CURE": 1,
+    "MC_INCCARRY": 10,
+    "MC_DISCOUNT": 10,
+    "MC_OVERCHARGE": 10,
+    "MC_PUSHCART": 10,
+    "MC_IDENTIFY": 1,
+    "MC_VENDING": 10,
+    "MC_MAMMONITE": 10,
+    "AC_OWL": 10,
+    "AC_VULTURE": 10,
+    "AC_CONCENTRATION": 10,
+    "TF_DOUBLE": 10,
+    "TF_MISS": 10,
+    "TF_STEAL": 10,
+    "TF_HIDING": 10,
+    "TF_POISON": 10,
+    "TF_DETOXIFY": 1,
+    "ALL_BUYING_STORE": 1,
+    "MC_CARTDECORATE": 1,
+    "PR_IMPOSITIO": 5,
+    "PR_ASPERSIO": 5,
+    "PR_SANCTUARY": 10,
+    "PR_STRECOVERY": 1,
+    "PR_MAGNIFICAT": 5,
+    "PR_GLORIA": 5,
+    "WZ_FIREPILLAR": 10,
+    "WZ_SIGHTRASHER": 10,
+    "WZ_METEOR": 10,
+    "WZ_JUPITEL": 10,
+    "WZ_VERMILION": 10,
+    "WZ_WATERBALL": 5,
+    "WZ_ICEWALL": 10,
+    "WZ_FROSTNOVA": 10,
+    "WZ_STORMGUST": 10,
+    "WZ_EARTHSPIKE": 5,
+    "WZ_HEAVENDRIVE": 5,
+    "WZ_QUAGMIRE": 5,
+    "WZ_ESTIMATION": 1,
+    "BS_HILTBINDING": 1,
+    "BS_WEAPONRESEARCH": 10,
+    "BS_REPAIRWEAPON": 1,
+    "HT_SKIDTRAP": 5,
+    "HT_LANDMINE": 5,
+    "HT_BEASTBANE": 10,
+    "AS_ENCHANTPOISON": 10,
+    "AS_POISONREACT": 10,
+    "AS_VENOMDUST": 10,
+    "AS_SPLASHER": 10,
+    "RG_SNATCHER": 10,
+    "RG_STEALCOIN": 10,
+    "RG_BACKSTAP": 10,
+    "RG_TUNNELDRIVE": 5,
+    "RG_RAID": 5,
+    "AM_AXEMASTERY": 10,
+    "CR_TRUST": 10,
+    "CR_AUTOGUARD": 10,
+    "CR_SHIELDCHARGE": 5,
+    "CR_SHIELDBOOMERANG": 5,
+    "CR_HOLYCROSS": 10,
+    "MO_IRONHAND": 10,
+    "MO_CALLSPIRITS": 5,
+    "MO_ABSORBSPIRITS": 1,
+    "MO_EXPLOSIONSPIRITS": 5,
+    "HW_MAGICCRASHER": 1,
+    "CH_SOULCOLLECT": 1,
+    "NV_BREAKTHROUGH": 5,
+    "NV_HELPANGEL": 1,
+    "NV_TRANSCENDENCE": 5
+   },
+   "stats": {
+    "str": 117,
+    "agi": 83,
+    "vit": 1,
+    "int": 1,
+    "dex": 61,
+    "luk": 36,
+    "pow": 0,
+    "sta": 0,
+    "wis": 0,
+    "spl": 0,
+    "con": 0,
+    "crt": 0
+   },
+   "equipment": [
+    {
+     "slot": "EQI_HAND_R",
+     "item": 1216,
+     "refine": 10,
+     "step": 2,
+     "cards": [
+      63190,
+      63190
+     ],
+     "options": [
+      {
+       "id": 215,
+       "value": 46
+      },
+      {
+       "id": 17,
+       "value": 162
+      }
+     ]
+    },
+    {
+     "slot": "EQI_ARMOR",
+     "item": 2309,
+     "refine": 10,
+     "step": 2,
+     "cards": [],
+     "options": [
+      {
+       "id": 215,
+       "value": 46
+      },
+      {
+       "id": 1,
+       "value": 2430
+      }
+     ]
+    },
+    {
+     "slot": "EQI_GARMENT",
+     "item": 2503,
+     "refine": 10,
+     "step": 2,
+     "cards": [],
+     "options": [
+      {
+       "id": 219,
+       "value": 24
+      },
+      {
+       "id": 1,
+       "value": 2430
+      }
+     ]
+    },
+    {
+     "slot": "EQI_SHOES",
+     "item": 2403,
+     "refine": 10,
+     "step": 2,
+     "cards": [],
+     "options": [
+      {
+       "id": 215,
+       "value": 46
+      },
+      {
+       "id": 1,
+       "value": 2430
+      }
+     ]
+    },
+    {
+     "slot": "EQI_HEAD_TOP",
+     "item": 5114,
+     "refine": 10,
+     "step": 2,
+     "cards": [],
+     "options": [
+      {
+       "id": 17,
+       "value": 162
+      },
+      {
+       "id": 1,
+       "value": 2430
+      }
+     ]
+    },
+    {
+     "slot": "EQI_ACC_L",
+     "item": 2607,
+     "refine": 0,
+     "step": 2,
+     "cards": [
+      63195
+     ],
+     "options": [
+      {
+       "id": 45,
+       "value": 46
+      },
+      {
+       "id": 158,
+       "value": 46
+      }
+     ]
+    },
+    {
+     "slot": "EQI_ACC_R",
+     "item": 2607,
+     "refine": 0,
+     "step": 2,
+     "cards": [
+      63195
+     ],
+     "options": [
+      {
+       "id": 17,
+       "value": 162
+      },
+      {
+       "id": 45,
+       "value": 46
+      }
+     ]
+    },
+    {
+     "slot": "EQI_HAND_L",
+     "item": 2101,
+     "refine": 10,
+     "step": 2,
+     "cards": [],
+     "options": [
+      {
+       "id": 158,
+       "value": 46
+      },
+      {
+       "id": 9,
+       "value": 22
+      }
+     ]
+    }
+   ],
+   "trained": 0,
+   "caps": {
+    "melee": 40,
+    "ranged": 40,
+    "critDamage": 60
+   },
+   "mastery": []
+  },
+  "power": {
+   "skill": "RG_BACKSTAP",
+   "damage": 136035,
+   "seconds": 1.16,
+   "dps": 272069,
+   "ehp": 25577,
+   "hitTaken": 7.2,
+   "layers": {
+    "race": 0,
+    "size": 92,
+    "element": 92,
+    "boss": 0,
+    "skill": 138,
+    "atkRate": 0,
+    "range": 24,
+    "critDamage": 0,
+    "patk": 0,
+    "magicRace": 0,
+    "magicSize": 0,
+    "magicElement": 0,
+    "magicBoss": 0,
+    "magicSkillElement": 0,
+    "matkRate": 0,
+    "smatk": 0,
+    "subRace": 0,
+    "subElement": 0,
+    "subSize": 0,
+    "subBoss": 0,
+    "melee": 0,
+    "ranged": 0,
+    "magicReduction": 0
+   }
+  }
+ },
+ {
+  "band": "glassfall",
+  "job": "Super_Novice_E",
+  "kind": "fresh",
+  "build": {
+   "job": 4190,
+   "baseLevel": 112,
+   "jobLevel": 50,
+   "skills": {
+    "NV_BASIC": 9,
+    "NV_FIRSTAID": 1,
+    "WE_CALLBABY": 1,
+    "SM_SWORD": 10,
+    "SM_RECOVERY": 10,
+    "SM_BASH": 10,
+    "SM_PROVOKE": 10,
+    "SM_MAGNUM": 10,
+    "SM_ENDURE": 10,
+    "MG_SRECOVERY": 10,
+    "MG_SIGHT": 1,
+    "MG_NAPALMBEAT": 10,
+    "MG_SAFETYWALL": 10,
+    "MG_SOULSTRIKE": 10,
+    "MG_COLDBOLT": 10,
+    "MG_FROSTDIVER": 10,
+    "MG_STONECURSE": 10,
+    "MG_FIREBALL": 10,
+    "MG_FIREWALL": 10,
+    "MG_FIREBOLT": 10,
+    "MG_LIGHTNINGBOLT": 10,
+    "MG_THUNDERSTORM": 10,
+    "AL_DP": 10,
+    "AL_DEMONBANE": 10,
+    "AL_RUWACH": 1,
+    "AL_PNEUMA": 1,
+    "AL_TELEPORT": 2,
+    "AL_WARP": 4,
+    "AL_HEAL": 10,
+    "AL_INCAGI": 10,
+    "AL_DECAGI": 10,
+    "AL_HOLYWATER": 1,
+    "AL_CRUCIS": 10,
+    "AL_ANGELUS": 10,
+    "AL_BLESSING": 10,
+    "AL_CURE": 1,
+    "MC_INCCARRY": 10,
+    "MC_DISCOUNT": 10,
+    "MC_OVERCHARGE": 10,
+    "MC_PUSHCART": 10,
+    "MC_IDENTIFY": 1,
+    "MC_VENDING": 10,
+    "MC_MAMMONITE": 10,
+    "AC_OWL": 10,
+    "AC_VULTURE": 10,
+    "AC_CONCENTRATION": 10,
+    "TF_DOUBLE": 10,
+    "TF_MISS": 10,
+    "TF_STEAL": 10,
+    "TF_HIDING": 10,
+    "TF_POISON": 10,
+    "TF_DETOXIFY": 1,
+    "ALL_BUYING_STORE": 1,
+    "MC_CARTDECORATE": 1,
+    "PR_IMPOSITIO": 5,
+    "PR_ASPERSIO": 5,
+    "PR_SANCTUARY": 10,
+    "PR_STRECOVERY": 1,
+    "PR_MAGNIFICAT": 5,
+    "PR_GLORIA": 5,
+    "WZ_FIREPILLAR": 10,
+    "WZ_SIGHTRASHER": 10,
+    "WZ_METEOR": 10,
+    "WZ_JUPITEL": 10,
+    "WZ_VERMILION": 10,
+    "WZ_WATERBALL": 5,
+    "WZ_ICEWALL": 10,
+    "WZ_FROSTNOVA": 10,
+    "WZ_STORMGUST": 10,
+    "WZ_EARTHSPIKE": 5,
+    "WZ_HEAVENDRIVE": 5,
+    "WZ_QUAGMIRE": 5,
+    "WZ_ESTIMATION": 1,
+    "BS_HILTBINDING": 1,
+    "BS_WEAPONRESEARCH": 10,
+    "BS_REPAIRWEAPON": 1,
+    "HT_SKIDTRAP": 5,
+    "HT_LANDMINE": 5,
+    "HT_BEASTBANE": 10,
+    "AS_ENCHANTPOISON": 10,
+    "AS_POISONREACT": 10,
+    "AS_VENOMDUST": 10,
+    "AS_SPLASHER": 10,
+    "RG_SNATCHER": 10,
+    "RG_STEALCOIN": 10,
+    "RG_BACKSTAP": 10,
+    "RG_TUNNELDRIVE": 5,
+    "RG_RAID": 5,
+    "AM_AXEMASTERY": 10,
+    "CR_TRUST": 10,
+    "CR_AUTOGUARD": 10,
+    "CR_SHIELDCHARGE": 5,
+    "CR_SHIELDBOOMERANG": 5,
+    "CR_HOLYCROSS": 10,
+    "MO_IRONHAND": 10,
+    "MO_CALLSPIRITS": 5,
+    "MO_ABSORBSPIRITS": 1,
+    "MO_EXPLOSIONSPIRITS": 5,
+    "HW_MAGICCRASHER": 1,
+    "CH_SOULCOLLECT": 1,
+    "NV_BREAKTHROUGH": 5,
+    "NV_HELPANGEL": 1,
+    "NV_TRANSCENDENCE": 5
+   },
+   "stats": {
+    "str": 110,
+    "agi": 78,
+    "vit": 1,
+    "int": 1,
+    "dex": 56,
+    "luk": 34,
+    "pow": 0,
+    "sta": 0,
+    "wis": 0,
+    "spl": 0,
+    "con": 0,
+    "crt": 0
+   },
+   "equipment": [
+    {
+     "slot": "EQI_HAND_R",
+     "item": 1216,
+     "refine": 10,
+     "step": 1,
+     "cards": [
+      63184,
+      63184
+     ],
+     "options": [
+      {
+       "id": 215,
+       "value": 45
+      },
+      {
+       "id": 17,
+       "value": 144
+      }
+     ]
+    },
+    {
+     "slot": "EQI_ARMOR",
+     "item": 2309,
+     "refine": 10,
+     "step": 1,
+     "cards": [],
+     "options": [
+      {
+       "id": 215,
+       "value": 45
+      },
+      {
+       "id": 1,
+       "value": 2160
+      }
+     ]
+    },
+    {
+     "slot": "EQI_GARMENT",
+     "item": 2503,
+     "refine": 10,
+     "step": 1,
+     "cards": [],
+     "options": [
+      {
+       "id": 215,
+       "value": 45
+      },
+      {
+       "id": 1,
+       "value": 2160
+      }
+     ]
+    },
+    {
+     "slot": "EQI_SHOES",
+     "item": 2403,
+     "refine": 10,
+     "step": 1,
+     "cards": [],
+     "options": [
+      {
+       "id": 219,
+       "value": 23
+      },
+      {
+       "id": 1,
+       "value": 2160
+      }
+     ]
+    },
+    {
+     "slot": "EQI_HEAD_TOP",
+     "item": 5114,
+     "refine": 10,
+     "step": 1,
+     "cards": [],
+     "options": [
+      {
+       "id": 17,
+       "value": 144
+      },
+      {
+       "id": 1,
+       "value": 2160
+      }
+     ]
+    },
+    {
+     "slot": "EQI_ACC_L",
+     "item": 2607,
+     "refine": 0,
+     "step": 1,
+     "cards": [
+      63187
+     ],
+     "options": [
+      {
+       "id": 215,
+       "value": 45
+      },
+      {
+       "id": 219,
+       "value": 23
+      }
+     ]
+    },
+    {
+     "slot": "EQI_ACC_R",
+     "item": 2607,
+     "refine": 0,
+     "step": 1,
+     "cards": [
+      63187
+     ],
+     "options": [
+      {
+       "id": 17,
+       "value": 144
+      },
+      {
+       "id": 43,
+       "value": 45
+      }
+     ]
+    },
+    {
+     "slot": "EQI_HAND_L",
+     "item": 2101,
+     "refine": 10,
+     "step": 1,
+     "cards": [],
+     "options": [
+      {
+       "id": 17,
+       "value": 144
+      },
+      {
+       "id": 9,
+       "value": 21
+      }
+     ]
+    }
+   ],
+   "trained": 0,
+   "caps": {
+    "melee": 40,
+    "ranged": 40,
+    "critDamage": 60
+   },
+   "mastery": []
+  },
+  "power": {
+   "skill": "RG_BACKSTAP",
+   "damage": 75544,
+   "seconds": 1.27,
+   "dps": 151087,
+   "ehp": 23262,
+   "hitTaken": 6.7,
+   "layers": {
+    "race": 30,
+    "size": 0,
+    "element": 45,
+    "boss": 0,
+    "skill": 180,
+    "atkRate": 6,
+    "range": 46,
+    "critDamage": 0,
+    "patk": 0,
+    "magicRace": 0,
+    "magicSize": 0,
+    "magicElement": 0,
+    "magicBoss": 0,
+    "magicSkillElement": 0,
+    "matkRate": 16,
+    "smatk": 0,
+    "subRace": 0,
+    "subElement": 0,
+    "subSize": 0,
+    "subBoss": 0,
+    "melee": 0,
+    "ranged": 0,
+    "magicReduction": 0
+   }
+  }
+ },
+ {
+  "band": "glassfall",
+  "job": "Summoner",
+  "kind": "invested",
+  "build": {
+   "job": 4218,
+   "baseLevel": 123,
+   "jobLevel": 50,
+   "skills": {
+    "SU_BASIC_SKILL": 1,
+    "SU_BITE": 1,
+    "SU_HIDE": 1,
+    "SU_SCRATCH": 3,
+    "SU_STOOP": 1,
+    "SU_LOPE": 3,
+    "SU_SPRITEMABLE": 1,
+    "SU_POWEROFLAND": 1,
+    "SU_SV_STEMSPEAR": 5,
+    "SU_CN_POWDERING": 5,
+    "SU_CN_METEOR": 5,
+    "SU_SV_ROOTTWIST": 5,
+    "SU_POWEROFLIFE": 1,
+    "SU_SCAROFTAROU": 5,
+    "SU_PICKYPECK": 5,
+    "SU_ARCLOUSEDASH": 5,
+    "SU_LUNATICCARROTBEAT": 5,
+    "SU_POWEROFSEA": 1,
+    "SU_TUNABELLY": 5,
+    "SU_TUNAPARTY": 5,
+    "SU_BUNCHOFSHRIMP": 5,
+    "SU_FRESHSHRIMP": 5,
+    "SU_SOULATTACK": 1,
+    "SU_POWEROFFLOCK": 5,
+    "SU_SVG_SPIRIT": 5,
+    "SU_HISS": 5,
+    "SU_NYANGGRASS": 5,
+    "SU_GROOMING": 5,
+    "SU_PURRING": 5,
+    "SU_SHRIMPARTY": 5,
+    "SU_SPIRITOFLIFE": 1,
+    "SU_MEOWMEOW": 5,
+    "SU_SPIRITOFLAND": 1,
+    "SU_CHATTERING": 5,
+    "SU_SPIRITOFSEA": 1,
+    "WE_CALLBABY": 1
+   },
+   "stats": {
+    "str": 115,
+    "agi": 71,
+    "vit": 1,
+    "int": 1,
+    "dex": 81,
+    "luk": 35,
+    "pow": 0,
+    "sta": 0,
+    "wis": 0,
+    "spl": 0,
+    "con": 0,
+    "crt": 0
+   },
+   "equipment": [
+    {
+     "slot": "EQI_HAND_R",
+     "item": 1694,
+     "refine": 10,
+     "step": 2,
+     "cards": [
+      63190,
+      63190,
+      63190
+     ],
+     "options": [
+      {
+       "id": 18,
+       "value": 81
+      },
+      {
+       "id": 602,
+       "value": 46
+      }
+     ]
+    },
+    {
+     "slot": "EQI_ARMOR",
+     "item": 2309,
+     "refine": 10,
+     "step": 2,
+     "cards": [],
+     "options": [
+      {
+       "id": 17,
+       "value": 162
+      },
+      {
+       "id": 1,
+       "value": 2430
+      }
+     ]
+    },
+    {
+     "slot": "EQI_GARMENT",
+     "item": 2503,
+     "refine": 10,
+     "step": 2,
+     "cards": [],
+     "options": [
+      {
+       "id": 602,
+       "value": 46
+      },
+      {
+       "id": 9,
+       "value": 22
+      }
+     ]
+    },
+    {
+     "slot": "EQI_SHOES",
+     "item": 2403,
+     "refine": 10,
+     "step": 2,
+     "cards": [],
+     "options": [
+      {
+       "id": 45,
+       "value": 46
+      },
+      {
+       "id": 1,
+       "value": 2430
+      }
+     ]
+    },
+    {
+     "slot": "EQI_HEAD_TOP",
+     "item": 5114,
+     "refine": 10,
+     "step": 2,
+     "cards": [],
+     "options": [
+      {
+       "id": 17,
+       "value": 162
+      },
+      {
+       "id": 9,
+       "value": 22
+      }
+     ]
+    },
+    {
+     "slot": "EQI_ACC_L",
+     "item": 2607,
+     "refine": 0,
+     "step": 2,
+     "cards": [
+      63195
+     ],
+     "options": [
+      {
+       "id": 158,
+       "value": 46
+      },
+      {
+       "id": 45,
+       "value": 46
+      }
+     ]
+    },
+    {
+     "slot": "EQI_ACC_R",
+     "item": 2607,
+     "refine": 0,
+     "step": 2,
+     "cards": [
+      63195
+     ],
+     "options": [
+      {
+       "id": 17,
+       "value": 162
+      },
+      {
+       "id": 602,
+       "value": 46
+      }
+     ]
+    },
+    {
+     "slot": "EQI_HAND_L",
+     "item": 2101,
+     "refine": 10,
+     "step": 2,
+     "cards": [],
+     "options": [
+      {
+       "id": 158,
+       "value": 46
+      },
+      {
+       "id": 20,
+       "value": 117
+      }
+     ]
+    }
+   ],
+   "trained": 0,
+   "caps": {
+    "melee": 40,
+    "ranged": 40,
+    "critDamage": 60
+   },
+   "mastery": []
+  },
+  "power": {
+   "skill": "SU_PICKYPECK",
+   "damage": 184643,
+   "seconds": 2.67,
+   "dps": 138254,
+   "ehp": 42680,
+   "hitTaken": 4.3,
+   "layers": {
+    "race": 0,
+    "size": 92,
+    "element": 92,
+    "boss": 0,
+    "skill": 138,
+    "atkRate": 0,
+    "range": 0,
+    "critDamage": 0,
+    "patk": 0,
+    "magicRace": 0,
+    "magicSize": 0,
+    "magicElement": 0,
+    "magicBoss": 0,
+    "magicSkillElement": 0,
+    "matkRate": 0,
+    "smatk": 0,
+    "subRace": 0,
+    "subElement": 0,
+    "subSize": 0,
+    "subBoss": 0,
+    "melee": 0,
+    "ranged": 0,
+    "magicReduction": 0
+   }
+  }
+ },
+ {
+  "band": "glassfall",
+  "job": "Summoner",
+  "kind": "fresh",
+  "build": {
+   "job": 4218,
+   "baseLevel": 112,
+   "jobLevel": 50,
+   "skills": {
+    "SU_BASIC_SKILL": 1,
+    "SU_BITE": 1,
+    "SU_HIDE": 1,
+    "SU_SCRATCH": 3,
+    "SU_STOOP": 1,
+    "SU_LOPE": 3,
+    "SU_SPRITEMABLE": 1,
+    "SU_POWEROFLAND": 1,
+    "SU_SV_STEMSPEAR": 5,
+    "SU_CN_POWDERING": 5,
+    "SU_CN_METEOR": 5,
+    "SU_SV_ROOTTWIST": 5,
+    "SU_POWEROFLIFE": 1,
+    "SU_SCAROFTAROU": 5,
+    "SU_PICKYPECK": 5,
+    "SU_ARCLOUSEDASH": 5,
+    "SU_LUNATICCARROTBEAT": 5,
+    "SU_POWEROFSEA": 1,
+    "SU_TUNABELLY": 5,
+    "SU_TUNAPARTY": 5,
+    "SU_BUNCHOFSHRIMP": 5,
+    "SU_FRESHSHRIMP": 5,
+    "SU_SOULATTACK": 1,
+    "SU_POWEROFFLOCK": 5,
+    "SU_SVG_SPIRIT": 5,
+    "SU_HISS": 5,
+    "SU_NYANGGRASS": 5,
+    "SU_GROOMING": 5,
+    "SU_PURRING": 5,
+    "SU_SHRIMPARTY": 5,
+    "SU_SPIRITOFLIFE": 1,
+    "SU_MEOWMEOW": 5,
+    "SU_SPIRITOFLAND": 1,
+    "SU_CHATTERING": 5,
+    "SU_SPIRITOFSEA": 1,
+    "WE_CALLBABY": 1
+   },
+   "stats": {
+    "str": 108,
+    "agi": 65,
+    "vit": 1,
+    "int": 1,
+    "dex": 75,
+    "luk": 34,
+    "pow": 0,
+    "sta": 0,
+    "wis": 0,
+    "spl": 0,
+    "con": 0,
+    "crt": 0
+   },
+   "equipment": [
+    {
+     "slot": "EQI_HAND_R",
+     "item": 1694,
+     "refine": 10,
+     "step": 1,
+     "cards": [
+      63180,
+      63184,
+      63180
+     ],
+     "options": [
+      {
+       "id": 18,
+       "value": 72
+      },
+      {
+       "id": 602,
+       "value": 45
+      }
+     ]
+    },
+    {
+     "slot": "EQI_ARMOR",
+     "item": 2309,
+     "refine": 10,
+     "step": 1,
+     "cards": [],
+     "options": [
+      {
+       "id": 17,
+       "value": 144
+      },
+      {
+       "id": 1,
+       "value": 2160
+      }
+     ]
+    },
+    {
+     "slot": "EQI_GARMENT",
+     "item": 2503,
+     "refine": 10,
+     "step": 1,
+     "cards": [],
+     "options": [
+      {
+       "id": 602,
+       "value": 45
+      },
+      {
+       "id": 1,
+       "value": 2160
+      }
+     ]
+    },
+    {
+     "slot": "EQI_SHOES",
+     "item": 2403,
+     "refine": 10,
+     "step": 1,
+     "cards": [],
+     "options": [
+      {
+       "id": 17,
+       "value": 144
+      },
+      {
+       "id": 9,
+       "value": 21
+      }
+     ]
+    },
+    {
+     "slot": "EQI_HEAD_TOP",
+     "item": 5114,
+     "refine": 10,
+     "step": 1,
+     "cards": [],
+     "options": [
+      {
+       "id": 602,
+       "value": 45
+      },
+      {
+       "id": 1,
+       "value": 2160
+      }
+     ]
+    },
+    {
+     "slot": "EQI_ACC_L",
+     "item": 2607,
+     "refine": 0,
+     "step": 1,
+     "cards": [
+      63187
+     ],
+     "options": [
+      {
+       "id": 166,
+       "value": 23
+      },
+      {
+       "id": 43,
+       "value": 45
+      }
+     ]
+    },
+    {
+     "slot": "EQI_ACC_R",
+     "item": 2607,
+     "refine": 0,
+     "step": 1,
+     "cards": [
+      63187
+     ],
+     "options": [
+      {
+       "id": 17,
+       "value": 144
+      },
+      {
+       "id": 158,
+       "value": 45
+      }
+     ]
+    },
+    {
+     "slot": "EQI_HAND_L",
+     "item": 2101,
+     "refine": 10,
+     "step": 1,
+     "cards": [],
+     "options": [
+      {
+       "id": 100,
+       "value": 45
+      },
+      {
+       "id": 9,
+       "value": 21
+      }
+     ]
+    }
+   ],
+   "trained": 0,
+   "caps": {
+    "melee": 40,
+    "ranged": 40,
+    "critDamage": 60
+   },
+   "mastery": []
+  },
+  "power": {
+   "skill": "SU_PICKYPECK",
+   "damage": 79144,
+   "seconds": 3.08,
+   "dps": 59638,
+   "ehp": 35756,
+   "hitTaken": 4.4,
+   "layers": {
+    "race": 60,
+    "size": 45,
+    "element": 45,
+    "boss": 0,
+    "skill": 135,
+    "atkRate": 6,
+    "range": 0,
+    "critDamage": 0,
+    "patk": 0,
+    "magicRace": 0,
+    "magicSize": 0,
+    "magicElement": 0,
+    "magicBoss": 0,
+    "magicSkillElement": 0,
+    "matkRate": 11,
+    "smatk": 0,
+    "subRace": 0,
+    "subElement": 0,
+    "subSize": 0,
+    "subBoss": 0,
+    "melee": 0,
+    "ranged": 0,
+    "magicReduction": 0
+   }
+  }
+ },
+ {
+  "band": "glassfall",
   "job": "Rune_Knight",
   "kind": "capped",
   "build": {
@@ -104771,6 +107927,930 @@
    "dps": 8228653,
    "ehp": 519205,
    "hitTaken": 0.4,
+   "layers": {
+    "race": 205,
+    "size": 205,
+    "element": 205,
+    "boss": 30,
+    "skill": 345,
+    "atkRate": 40,
+    "range": 110,
+    "critDamage": 60,
+    "patk": 0,
+    "magicRace": 165,
+    "magicSize": 140,
+    "magicElement": 205,
+    "magicBoss": 30,
+    "magicSkillElement": 205,
+    "matkRate": 40,
+    "smatk": 0,
+    "subRace": 40,
+    "subElement": 45,
+    "subSize": 40,
+    "subBoss": 40,
+    "melee": 40,
+    "ranged": 40,
+    "magicReduction": 40
+   }
+  }
+ },
+ {
+  "band": "glassfall",
+  "job": "Super_Novice_E",
+  "kind": "capped",
+  "build": {
+   "job": 4190,
+   "baseLevel": 123,
+   "jobLevel": 50,
+   "skills": {
+    "NV_BASIC": 9,
+    "NV_FIRSTAID": 1,
+    "WE_CALLBABY": 1,
+    "SM_SWORD": 10,
+    "SM_RECOVERY": 10,
+    "SM_BASH": 10,
+    "SM_PROVOKE": 10,
+    "SM_MAGNUM": 10,
+    "SM_ENDURE": 10,
+    "MG_SRECOVERY": 10,
+    "MG_SIGHT": 1,
+    "MG_NAPALMBEAT": 10,
+    "MG_SAFETYWALL": 10,
+    "MG_SOULSTRIKE": 10,
+    "MG_COLDBOLT": 10,
+    "MG_FROSTDIVER": 10,
+    "MG_STONECURSE": 10,
+    "MG_FIREBALL": 10,
+    "MG_FIREWALL": 10,
+    "MG_FIREBOLT": 10,
+    "MG_LIGHTNINGBOLT": 10,
+    "MG_THUNDERSTORM": 10,
+    "AL_DP": 10,
+    "AL_DEMONBANE": 10,
+    "AL_RUWACH": 1,
+    "AL_PNEUMA": 1,
+    "AL_TELEPORT": 2,
+    "AL_WARP": 4,
+    "AL_HEAL": 10,
+    "AL_INCAGI": 10,
+    "AL_DECAGI": 10,
+    "AL_HOLYWATER": 1,
+    "AL_CRUCIS": 10,
+    "AL_ANGELUS": 10,
+    "AL_BLESSING": 10,
+    "AL_CURE": 1,
+    "MC_INCCARRY": 10,
+    "MC_DISCOUNT": 10,
+    "MC_OVERCHARGE": 10,
+    "MC_PUSHCART": 10,
+    "MC_IDENTIFY": 1,
+    "MC_VENDING": 10,
+    "MC_MAMMONITE": 10,
+    "AC_OWL": 10,
+    "AC_VULTURE": 10,
+    "AC_CONCENTRATION": 10,
+    "TF_DOUBLE": 10,
+    "TF_MISS": 10,
+    "TF_STEAL": 10,
+    "TF_HIDING": 10,
+    "TF_POISON": 10,
+    "TF_DETOXIFY": 1,
+    "ALL_BUYING_STORE": 1,
+    "MC_CARTDECORATE": 1,
+    "PR_IMPOSITIO": 5,
+    "PR_ASPERSIO": 5,
+    "PR_SANCTUARY": 10,
+    "PR_STRECOVERY": 1,
+    "PR_MAGNIFICAT": 5,
+    "PR_GLORIA": 5,
+    "WZ_FIREPILLAR": 10,
+    "WZ_SIGHTRASHER": 10,
+    "WZ_METEOR": 10,
+    "WZ_JUPITEL": 10,
+    "WZ_VERMILION": 10,
+    "WZ_WATERBALL": 5,
+    "WZ_ICEWALL": 10,
+    "WZ_FROSTNOVA": 10,
+    "WZ_STORMGUST": 10,
+    "WZ_EARTHSPIKE": 5,
+    "WZ_HEAVENDRIVE": 5,
+    "WZ_QUAGMIRE": 5,
+    "WZ_ESTIMATION": 1,
+    "BS_HILTBINDING": 1,
+    "BS_WEAPONRESEARCH": 10,
+    "BS_REPAIRWEAPON": 1,
+    "HT_SKIDTRAP": 5,
+    "HT_LANDMINE": 5,
+    "HT_BEASTBANE": 10,
+    "AS_ENCHANTPOISON": 10,
+    "AS_POISONREACT": 10,
+    "AS_VENOMDUST": 10,
+    "AS_SPLASHER": 10,
+    "RG_SNATCHER": 10,
+    "RG_STEALCOIN": 10,
+    "RG_BACKSTAP": 10,
+    "RG_TUNNELDRIVE": 5,
+    "RG_RAID": 5,
+    "AM_AXEMASTERY": 10,
+    "CR_TRUST": 10,
+    "CR_AUTOGUARD": 10,
+    "CR_SHIELDCHARGE": 5,
+    "CR_SHIELDBOOMERANG": 5,
+    "CR_HOLYCROSS": 10,
+    "MO_IRONHAND": 10,
+    "MO_CALLSPIRITS": 5,
+    "MO_ABSORBSPIRITS": 1,
+    "MO_EXPLOSIONSPIRITS": 5,
+    "HW_MAGICCRASHER": 1,
+    "CH_SOULCOLLECT": 1,
+    "NV_BREAKTHROUGH": 5,
+    "NV_HELPANGEL": 1,
+    "NV_TRANSCENDENCE": 5
+   },
+   "stats": {
+    "str": 117,
+    "agi": 83,
+    "vit": 1,
+    "int": 1,
+    "dex": 61,
+    "luk": 36,
+    "pow": 0,
+    "sta": 0,
+    "wis": 0,
+    "spl": 0,
+    "con": 0,
+    "crt": 0
+   },
+   "equipment": [
+    {
+     "slot": "EQI_HAND_R",
+     "item": 1216,
+     "refine": 10,
+     "step": 2,
+     "cards": [
+      63190,
+      63190
+     ],
+     "options": [
+      {
+       "id": 215,
+       "value": 46
+      },
+      {
+       "id": 17,
+       "value": 162
+      }
+     ]
+    },
+    {
+     "slot": "EQI_ARMOR",
+     "item": 2309,
+     "refine": 10,
+     "step": 2,
+     "cards": [],
+     "options": [
+      {
+       "id": 215,
+       "value": 46
+      },
+      {
+       "id": 1,
+       "value": 2430
+      }
+     ]
+    },
+    {
+     "slot": "EQI_GARMENT",
+     "item": 2503,
+     "refine": 10,
+     "step": 2,
+     "cards": [],
+     "options": [
+      {
+       "id": 219,
+       "value": 24
+      },
+      {
+       "id": 1,
+       "value": 2430
+      }
+     ]
+    },
+    {
+     "slot": "EQI_SHOES",
+     "item": 2403,
+     "refine": 10,
+     "step": 2,
+     "cards": [],
+     "options": [
+      {
+       "id": 215,
+       "value": 46
+      },
+      {
+       "id": 1,
+       "value": 2430
+      }
+     ]
+    },
+    {
+     "slot": "EQI_HEAD_TOP",
+     "item": 5114,
+     "refine": 10,
+     "step": 2,
+     "cards": [],
+     "options": [
+      {
+       "id": 17,
+       "value": 162
+      },
+      {
+       "id": 1,
+       "value": 2430
+      }
+     ]
+    },
+    {
+     "slot": "EQI_ACC_L",
+     "item": 2607,
+     "refine": 0,
+     "step": 2,
+     "cards": [
+      63195
+     ],
+     "options": [
+      {
+       "id": 45,
+       "value": 46
+      },
+      {
+       "id": 158,
+       "value": 46
+      }
+     ]
+    },
+    {
+     "slot": "EQI_ACC_R",
+     "item": 2607,
+     "refine": 0,
+     "step": 2,
+     "cards": [
+      63195
+     ],
+     "options": [
+      {
+       "id": 17,
+       "value": 162
+      },
+      {
+       "id": 45,
+       "value": 46
+      }
+     ]
+    },
+    {
+     "slot": "EQI_HAND_L",
+     "item": 2101,
+     "refine": 10,
+     "step": 2,
+     "cards": [],
+     "options": [
+      {
+       "id": 158,
+       "value": 46
+      },
+      {
+       "id": 9,
+       "value": 22
+      }
+     ]
+    }
+   ],
+   "trained": 0,
+   "caps": {
+    "race": 205,
+    "size": 205,
+    "element": 205,
+    "boss": 30,
+    "skill": 345,
+    "atkRate": 40,
+    "range": 110,
+    "critDamage": 60,
+    "magicRace": 165,
+    "magicSize": 140,
+    "magicElement": 205,
+    "magicBoss": 30,
+    "magicSkillElement": 205,
+    "matkRate": 40,
+    "subRace": 40,
+    "subElement": 45,
+    "subSize": 40,
+    "subBoss": 40,
+    "melee": 40,
+    "ranged": 40,
+    "magicReduction": 40
+   },
+   "mastery": [],
+   "extra": [
+    {
+     "command": 2,
+     "name": "bAddRace",
+     "args": [
+      "RC_All",
+      205
+     ]
+    },
+    {
+     "command": 2,
+     "name": "bAddSize",
+     "args": [
+      "Size_All",
+      205
+     ]
+    },
+    {
+     "command": 2,
+     "name": "bAddEle",
+     "args": [
+      "Ele_All",
+      205
+     ]
+    },
+    {
+     "command": 2,
+     "name": "bAddClass",
+     "args": [
+      "Class_All",
+      30
+     ]
+    },
+    {
+     "command": 2,
+     "name": "bSkillAtk",
+     "args": [
+      "RG_BACKSTAP",
+      207
+     ]
+    },
+    {
+     "command": 1,
+     "name": "bAtkRate",
+     "args": [
+      40
+     ]
+    },
+    {
+     "command": 1,
+     "name": "bShortAtkRate",
+     "args": [
+      86
+     ]
+    },
+    {
+     "command": 1,
+     "name": "bCritAtkRate",
+     "args": [
+      60
+     ]
+    },
+    {
+     "command": 2,
+     "name": "bMagicAddRace",
+     "args": [
+      "RC_All",
+      165
+     ]
+    },
+    {
+     "command": 2,
+     "name": "bMagicAddSize",
+     "args": [
+      "Size_All",
+      140
+     ]
+    },
+    {
+     "command": 2,
+     "name": "bMagicAddEle",
+     "args": [
+      "Ele_All",
+      205
+     ]
+    },
+    {
+     "command": 2,
+     "name": "bMagicAddClass",
+     "args": [
+      "Class_All",
+      30
+     ]
+    },
+    {
+     "command": 2,
+     "name": "bMagicAtkEle",
+     "args": [
+      "Ele_All",
+      205
+     ]
+    },
+    {
+     "command": 1,
+     "name": "bMatkRate",
+     "args": [
+      40
+     ]
+    },
+    {
+     "command": 2,
+     "name": "bSubRace",
+     "args": [
+      "RC_All",
+      40
+     ]
+    },
+    {
+     "command": 2,
+     "name": "bSubEle",
+     "args": [
+      "Ele_All",
+      45
+     ]
+    },
+    {
+     "command": 2,
+     "name": "bSubSize",
+     "args": [
+      "Size_All",
+      40
+     ]
+    },
+    {
+     "command": 2,
+     "name": "bSubClass",
+     "args": [
+      "Class_All",
+      40
+     ]
+    },
+    {
+     "command": 1,
+     "name": "bNearAtkDef",
+     "args": [
+      40
+     ]
+    },
+    {
+     "command": 1,
+     "name": "bLongAtkDef",
+     "args": [
+      40
+     ]
+    },
+    {
+     "command": 1,
+     "name": "bMagicAtkDef",
+     "args": [
+      40
+     ]
+    }
+   ]
+  },
+  "power": {
+   "skill": "MC_MAMMONITE",
+   "damage": 443758,
+   "seconds": 0.43,
+   "dps": 1031996,
+   "ehp": 391442,
+   "hitTaken": 0.5,
+   "layers": {
+    "race": 205,
+    "size": 205,
+    "element": 205,
+    "boss": 30,
+    "skill": 345,
+    "atkRate": 40,
+    "range": 110,
+    "critDamage": 60,
+    "patk": 0,
+    "magicRace": 165,
+    "magicSize": 140,
+    "magicElement": 205,
+    "magicBoss": 30,
+    "magicSkillElement": 205,
+    "matkRate": 40,
+    "smatk": 0,
+    "subRace": 40,
+    "subElement": 45,
+    "subSize": 40,
+    "subBoss": 40,
+    "melee": 40,
+    "ranged": 40,
+    "magicReduction": 40
+   }
+  }
+ },
+ {
+  "band": "glassfall",
+  "job": "Summoner",
+  "kind": "capped",
+  "build": {
+   "job": 4218,
+   "baseLevel": 123,
+   "jobLevel": 50,
+   "skills": {
+    "SU_BASIC_SKILL": 1,
+    "SU_BITE": 1,
+    "SU_HIDE": 1,
+    "SU_SCRATCH": 3,
+    "SU_STOOP": 1,
+    "SU_LOPE": 3,
+    "SU_SPRITEMABLE": 1,
+    "SU_POWEROFLAND": 1,
+    "SU_SV_STEMSPEAR": 5,
+    "SU_CN_POWDERING": 5,
+    "SU_CN_METEOR": 5,
+    "SU_SV_ROOTTWIST": 5,
+    "SU_POWEROFLIFE": 1,
+    "SU_SCAROFTAROU": 5,
+    "SU_PICKYPECK": 5,
+    "SU_ARCLOUSEDASH": 5,
+    "SU_LUNATICCARROTBEAT": 5,
+    "SU_POWEROFSEA": 1,
+    "SU_TUNABELLY": 5,
+    "SU_TUNAPARTY": 5,
+    "SU_BUNCHOFSHRIMP": 5,
+    "SU_FRESHSHRIMP": 5,
+    "SU_SOULATTACK": 1,
+    "SU_POWEROFFLOCK": 5,
+    "SU_SVG_SPIRIT": 5,
+    "SU_HISS": 5,
+    "SU_NYANGGRASS": 5,
+    "SU_GROOMING": 5,
+    "SU_PURRING": 5,
+    "SU_SHRIMPARTY": 5,
+    "SU_SPIRITOFLIFE": 1,
+    "SU_MEOWMEOW": 5,
+    "SU_SPIRITOFLAND": 1,
+    "SU_CHATTERING": 5,
+    "SU_SPIRITOFSEA": 1,
+    "WE_CALLBABY": 1
+   },
+   "stats": {
+    "str": 115,
+    "agi": 71,
+    "vit": 1,
+    "int": 1,
+    "dex": 81,
+    "luk": 35,
+    "pow": 0,
+    "sta": 0,
+    "wis": 0,
+    "spl": 0,
+    "con": 0,
+    "crt": 0
+   },
+   "equipment": [
+    {
+     "slot": "EQI_HAND_R",
+     "item": 1694,
+     "refine": 10,
+     "step": 2,
+     "cards": [
+      63190,
+      63190,
+      63190
+     ],
+     "options": [
+      {
+       "id": 18,
+       "value": 81
+      },
+      {
+       "id": 602,
+       "value": 46
+      }
+     ]
+    },
+    {
+     "slot": "EQI_ARMOR",
+     "item": 2309,
+     "refine": 10,
+     "step": 2,
+     "cards": [],
+     "options": [
+      {
+       "id": 17,
+       "value": 162
+      },
+      {
+       "id": 1,
+       "value": 2430
+      }
+     ]
+    },
+    {
+     "slot": "EQI_GARMENT",
+     "item": 2503,
+     "refine": 10,
+     "step": 2,
+     "cards": [],
+     "options": [
+      {
+       "id": 602,
+       "value": 46
+      },
+      {
+       "id": 9,
+       "value": 22
+      }
+     ]
+    },
+    {
+     "slot": "EQI_SHOES",
+     "item": 2403,
+     "refine": 10,
+     "step": 2,
+     "cards": [],
+     "options": [
+      {
+       "id": 45,
+       "value": 46
+      },
+      {
+       "id": 1,
+       "value": 2430
+      }
+     ]
+    },
+    {
+     "slot": "EQI_HEAD_TOP",
+     "item": 5114,
+     "refine": 10,
+     "step": 2,
+     "cards": [],
+     "options": [
+      {
+       "id": 17,
+       "value": 162
+      },
+      {
+       "id": 9,
+       "value": 22
+      }
+     ]
+    },
+    {
+     "slot": "EQI_ACC_L",
+     "item": 2607,
+     "refine": 0,
+     "step": 2,
+     "cards": [
+      63195
+     ],
+     "options": [
+      {
+       "id": 158,
+       "value": 46
+      },
+      {
+       "id": 45,
+       "value": 46
+      }
+     ]
+    },
+    {
+     "slot": "EQI_ACC_R",
+     "item": 2607,
+     "refine": 0,
+     "step": 2,
+     "cards": [
+      63195
+     ],
+     "options": [
+      {
+       "id": 17,
+       "value": 162
+      },
+      {
+       "id": 602,
+       "value": 46
+      }
+     ]
+    },
+    {
+     "slot": "EQI_HAND_L",
+     "item": 2101,
+     "refine": 10,
+     "step": 2,
+     "cards": [],
+     "options": [
+      {
+       "id": 158,
+       "value": 46
+      },
+      {
+       "id": 20,
+       "value": 117
+      }
+     ]
+    }
+   ],
+   "trained": 0,
+   "caps": {
+    "race": 205,
+    "size": 205,
+    "element": 205,
+    "boss": 30,
+    "skill": 345,
+    "atkRate": 40,
+    "range": 110,
+    "critDamage": 60,
+    "magicRace": 165,
+    "magicSize": 140,
+    "magicElement": 205,
+    "magicBoss": 30,
+    "magicSkillElement": 205,
+    "matkRate": 40,
+    "subRace": 40,
+    "subElement": 45,
+    "subSize": 40,
+    "subBoss": 40,
+    "melee": 40,
+    "ranged": 40,
+    "magicReduction": 40
+   },
+   "mastery": [],
+   "extra": [
+    {
+     "command": 2,
+     "name": "bAddRace",
+     "args": [
+      "RC_All",
+      205
+     ]
+    },
+    {
+     "command": 2,
+     "name": "bAddSize",
+     "args": [
+      "Size_All",
+      205
+     ]
+    },
+    {
+     "command": 2,
+     "name": "bAddEle",
+     "args": [
+      "Ele_All",
+      205
+     ]
+    },
+    {
+     "command": 2,
+     "name": "bAddClass",
+     "args": [
+      "Class_All",
+      30
+     ]
+    },
+    {
+     "command": 2,
+     "name": "bSkillAtk",
+     "args": [
+      "SU_PICKYPECK",
+      207
+     ]
+    },
+    {
+     "command": 1,
+     "name": "bAtkRate",
+     "args": [
+      40
+     ]
+    },
+    {
+     "command": 1,
+     "name": "bShortAtkRate",
+     "args": [
+      110
+     ]
+    },
+    {
+     "command": 1,
+     "name": "bCritAtkRate",
+     "args": [
+      60
+     ]
+    },
+    {
+     "command": 2,
+     "name": "bMagicAddRace",
+     "args": [
+      "RC_All",
+      165
+     ]
+    },
+    {
+     "command": 2,
+     "name": "bMagicAddSize",
+     "args": [
+      "Size_All",
+      140
+     ]
+    },
+    {
+     "command": 2,
+     "name": "bMagicAddEle",
+     "args": [
+      "Ele_All",
+      205
+     ]
+    },
+    {
+     "command": 2,
+     "name": "bMagicAddClass",
+     "args": [
+      "Class_All",
+      30
+     ]
+    },
+    {
+     "command": 2,
+     "name": "bMagicAtkEle",
+     "args": [
+      "Ele_All",
+      205
+     ]
+    },
+    {
+     "command": 1,
+     "name": "bMatkRate",
+     "args": [
+      40
+     ]
+    },
+    {
+     "command": 2,
+     "name": "bSubRace",
+     "args": [
+      "RC_All",
+      40
+     ]
+    },
+    {
+     "command": 2,
+     "name": "bSubEle",
+     "args": [
+      "Ele_All",
+      45
+     ]
+    },
+    {
+     "command": 2,
+     "name": "bSubSize",
+     "args": [
+      "Size_All",
+      40
+     ]
+    },
+    {
+     "command": 2,
+     "name": "bSubClass",
+     "args": [
+      "Class_All",
+      40
+     ]
+    },
+    {
+     "command": 1,
+     "name": "bNearAtkDef",
+     "args": [
+      40
+     ]
+    },
+    {
+     "command": 1,
+     "name": "bLongAtkDef",
+     "args": [
+      40
+     ]
+    },
+    {
+     "command": 1,
+     "name": "bMagicAtkDef",
+     "args": [
+      40
+     ]
+    }
+   ]
+  },
+  "power": {
+   "skill": "SU_PICKYPECK",
+   "damage": 3960224,
+   "seconds": 1.34,
+   "dps": 2965265,
+   "ehp": 653205,
+   "hitTaken": 0.3,
    "layers": {
     "race": 205,
     "size": 205,
@@ -114176,6 +118256,1130 @@
  },
  {
   "band": "tidefall",
+  "job": "Super_Novice_E",
+  "kind": "invested",
+  "build": {
+   "job": 4190,
+   "baseLevel": 134,
+   "jobLevel": 50,
+   "skills": {
+    "NV_BASIC": 9,
+    "NV_FIRSTAID": 1,
+    "WE_CALLBABY": 1,
+    "SM_SWORD": 10,
+    "SM_RECOVERY": 10,
+    "SM_BASH": 10,
+    "SM_PROVOKE": 10,
+    "SM_MAGNUM": 10,
+    "SM_ENDURE": 10,
+    "MG_SRECOVERY": 10,
+    "MG_SIGHT": 1,
+    "MG_NAPALMBEAT": 10,
+    "MG_SAFETYWALL": 10,
+    "MG_SOULSTRIKE": 10,
+    "MG_COLDBOLT": 10,
+    "MG_FROSTDIVER": 10,
+    "MG_STONECURSE": 10,
+    "MG_FIREBALL": 10,
+    "MG_FIREWALL": 10,
+    "MG_FIREBOLT": 10,
+    "MG_LIGHTNINGBOLT": 10,
+    "MG_THUNDERSTORM": 10,
+    "AL_DP": 10,
+    "AL_DEMONBANE": 10,
+    "AL_RUWACH": 1,
+    "AL_PNEUMA": 1,
+    "AL_TELEPORT": 2,
+    "AL_WARP": 4,
+    "AL_HEAL": 10,
+    "AL_INCAGI": 10,
+    "AL_DECAGI": 10,
+    "AL_HOLYWATER": 1,
+    "AL_CRUCIS": 10,
+    "AL_ANGELUS": 10,
+    "AL_BLESSING": 10,
+    "AL_CURE": 1,
+    "MC_INCCARRY": 10,
+    "MC_DISCOUNT": 10,
+    "MC_OVERCHARGE": 10,
+    "MC_PUSHCART": 10,
+    "MC_IDENTIFY": 1,
+    "MC_VENDING": 10,
+    "MC_MAMMONITE": 10,
+    "AC_OWL": 10,
+    "AC_VULTURE": 10,
+    "AC_CONCENTRATION": 10,
+    "TF_DOUBLE": 10,
+    "TF_MISS": 10,
+    "TF_STEAL": 10,
+    "TF_HIDING": 10,
+    "TF_POISON": 10,
+    "TF_DETOXIFY": 1,
+    "ALL_BUYING_STORE": 1,
+    "MC_CARTDECORATE": 1,
+    "PR_IMPOSITIO": 5,
+    "PR_ASPERSIO": 5,
+    "PR_SANCTUARY": 10,
+    "PR_STRECOVERY": 1,
+    "PR_MAGNIFICAT": 5,
+    "PR_GLORIA": 5,
+    "WZ_FIREPILLAR": 10,
+    "WZ_SIGHTRASHER": 10,
+    "WZ_METEOR": 10,
+    "WZ_JUPITEL": 10,
+    "WZ_VERMILION": 10,
+    "WZ_WATERBALL": 5,
+    "WZ_ICEWALL": 10,
+    "WZ_FROSTNOVA": 10,
+    "WZ_STORMGUST": 10,
+    "WZ_EARTHSPIKE": 5,
+    "WZ_HEAVENDRIVE": 5,
+    "WZ_QUAGMIRE": 5,
+    "WZ_ESTIMATION": 1,
+    "BS_HILTBINDING": 1,
+    "BS_WEAPONRESEARCH": 10,
+    "BS_REPAIRWEAPON": 1,
+    "HT_SKIDTRAP": 5,
+    "HT_LANDMINE": 5,
+    "HT_BEASTBANE": 10,
+    "AS_ENCHANTPOISON": 10,
+    "AS_POISONREACT": 10,
+    "AS_VENOMDUST": 10,
+    "AS_SPLASHER": 10,
+    "RG_SNATCHER": 10,
+    "RG_STEALCOIN": 10,
+    "RG_BACKSTAP": 10,
+    "RG_TUNNELDRIVE": 5,
+    "RG_RAID": 5,
+    "AM_AXEMASTERY": 10,
+    "CR_TRUST": 10,
+    "CR_AUTOGUARD": 10,
+    "CR_SHIELDCHARGE": 5,
+    "CR_SHIELDBOOMERANG": 5,
+    "CR_HOLYCROSS": 10,
+    "MO_IRONHAND": 10,
+    "MO_CALLSPIRITS": 5,
+    "MO_ABSORBSPIRITS": 1,
+    "MO_EXPLOSIONSPIRITS": 5,
+    "HW_MAGICCRASHER": 1,
+    "CH_SOULCOLLECT": 1,
+    "NV_BREAKTHROUGH": 5,
+    "NV_HELPANGEL": 1,
+    "NV_TRANSCENDENCE": 5
+   },
+   "stats": {
+    "str": 124,
+    "agi": 87,
+    "vit": 1,
+    "int": 1,
+    "dex": 63,
+    "luk": 38,
+    "pow": 0,
+    "sta": 0,
+    "wis": 0,
+    "spl": 0,
+    "con": 0,
+    "crt": 0
+   },
+   "equipment": [
+    {
+     "slot": "EQI_HAND_R",
+     "item": 1216,
+     "refine": 10,
+     "step": 3,
+     "cards": [
+      63211,
+      63211
+     ],
+     "options": [
+      {
+       "id": 215,
+       "value": 48
+      },
+      {
+       "id": 17,
+       "value": 180
+      }
+     ]
+    },
+    {
+     "slot": "EQI_ARMOR",
+     "item": 2309,
+     "refine": 10,
+     "step": 3,
+     "cards": [],
+     "options": [
+      {
+       "id": 215,
+       "value": 48
+      },
+      {
+       "id": 1,
+       "value": 2700
+      }
+     ]
+    },
+    {
+     "slot": "EQI_GARMENT",
+     "item": 2503,
+     "refine": 10,
+     "step": 3,
+     "cards": [],
+     "options": [
+      {
+       "id": 219,
+       "value": 25
+      },
+      {
+       "id": 1,
+       "value": 2700
+      }
+     ]
+    },
+    {
+     "slot": "EQI_SHOES",
+     "item": 2403,
+     "refine": 10,
+     "step": 3,
+     "cards": [],
+     "options": [
+      {
+       "id": 215,
+       "value": 48
+      },
+      {
+       "id": 1,
+       "value": 2700
+      }
+     ]
+    },
+    {
+     "slot": "EQI_HEAD_TOP",
+     "item": 5114,
+     "refine": 10,
+     "step": 3,
+     "cards": [],
+     "options": [
+      {
+       "id": 17,
+       "value": 180
+      },
+      {
+       "id": 1,
+       "value": 2700
+      }
+     ]
+    },
+    {
+     "slot": "EQI_ACC_L",
+     "item": 2607,
+     "refine": 0,
+     "step": 3,
+     "cards": [
+      63217
+     ],
+     "options": [
+      {
+       "id": 102,
+       "value": 48
+      },
+      {
+       "id": 39,
+       "value": 48
+      }
+     ]
+    },
+    {
+     "slot": "EQI_ACC_R",
+     "item": 2607,
+     "refine": 0,
+     "step": 3,
+     "cards": [
+      63217
+     ],
+     "options": [
+      {
+       "id": 17,
+       "value": 180
+      },
+      {
+       "id": 102,
+       "value": 48
+      }
+     ]
+    },
+    {
+     "slot": "EQI_HAND_L",
+     "item": 2101,
+     "refine": 10,
+     "step": 3,
+     "cards": [],
+     "options": [
+      {
+       "id": 39,
+       "value": 48
+      },
+      {
+       "id": 9,
+       "value": 23
+      }
+     ]
+    }
+   ],
+   "trained": 0,
+   "caps": {
+    "melee": 40,
+    "ranged": 40,
+    "critDamage": 60
+   },
+   "mastery": []
+  },
+  "power": {
+   "skill": "RG_BACKSTAP",
+   "damage": 125310,
+   "seconds": 1.37,
+   "dps": 250619,
+   "ehp": 27815,
+   "hitTaken": 9.9,
+   "layers": {
+    "race": 96,
+    "size": 0,
+    "element": 116,
+    "boss": 0,
+    "skill": 144,
+    "atkRate": 0,
+    "range": 25,
+    "critDamage": 0,
+    "patk": 0,
+    "magicRace": 0,
+    "magicSize": 0,
+    "magicElement": 0,
+    "magicBoss": 0,
+    "magicSkillElement": 0,
+    "matkRate": 0,
+    "smatk": 0,
+    "subRace": 0,
+    "subElement": 0,
+    "subSize": 0,
+    "subBoss": 0,
+    "melee": 0,
+    "ranged": 0,
+    "magicReduction": 0
+   }
+  }
+ },
+ {
+  "band": "tidefall",
+  "job": "Super_Novice_E",
+  "kind": "fresh",
+  "build": {
+   "job": 4190,
+   "baseLevel": 125,
+   "jobLevel": 50,
+   "skills": {
+    "NV_BASIC": 9,
+    "NV_FIRSTAID": 1,
+    "WE_CALLBABY": 1,
+    "SM_SWORD": 10,
+    "SM_RECOVERY": 10,
+    "SM_BASH": 10,
+    "SM_PROVOKE": 10,
+    "SM_MAGNUM": 10,
+    "SM_ENDURE": 10,
+    "MG_SRECOVERY": 10,
+    "MG_SIGHT": 1,
+    "MG_NAPALMBEAT": 10,
+    "MG_SAFETYWALL": 10,
+    "MG_SOULSTRIKE": 10,
+    "MG_COLDBOLT": 10,
+    "MG_FROSTDIVER": 10,
+    "MG_STONECURSE": 10,
+    "MG_FIREBALL": 10,
+    "MG_FIREWALL": 10,
+    "MG_FIREBOLT": 10,
+    "MG_LIGHTNINGBOLT": 10,
+    "MG_THUNDERSTORM": 10,
+    "AL_DP": 10,
+    "AL_DEMONBANE": 10,
+    "AL_RUWACH": 1,
+    "AL_PNEUMA": 1,
+    "AL_TELEPORT": 2,
+    "AL_WARP": 4,
+    "AL_HEAL": 10,
+    "AL_INCAGI": 10,
+    "AL_DECAGI": 10,
+    "AL_HOLYWATER": 1,
+    "AL_CRUCIS": 10,
+    "AL_ANGELUS": 10,
+    "AL_BLESSING": 10,
+    "AL_CURE": 1,
+    "MC_INCCARRY": 10,
+    "MC_DISCOUNT": 10,
+    "MC_OVERCHARGE": 10,
+    "MC_PUSHCART": 10,
+    "MC_IDENTIFY": 1,
+    "MC_VENDING": 10,
+    "MC_MAMMONITE": 10,
+    "AC_OWL": 10,
+    "AC_VULTURE": 10,
+    "AC_CONCENTRATION": 10,
+    "TF_DOUBLE": 10,
+    "TF_MISS": 10,
+    "TF_STEAL": 10,
+    "TF_HIDING": 10,
+    "TF_POISON": 10,
+    "TF_DETOXIFY": 1,
+    "ALL_BUYING_STORE": 1,
+    "MC_CARTDECORATE": 1,
+    "PR_IMPOSITIO": 5,
+    "PR_ASPERSIO": 5,
+    "PR_SANCTUARY": 10,
+    "PR_STRECOVERY": 1,
+    "PR_MAGNIFICAT": 5,
+    "PR_GLORIA": 5,
+    "WZ_FIREPILLAR": 10,
+    "WZ_SIGHTRASHER": 10,
+    "WZ_METEOR": 10,
+    "WZ_JUPITEL": 10,
+    "WZ_VERMILION": 10,
+    "WZ_WATERBALL": 5,
+    "WZ_ICEWALL": 10,
+    "WZ_FROSTNOVA": 10,
+    "WZ_STORMGUST": 10,
+    "WZ_EARTHSPIKE": 5,
+    "WZ_HEAVENDRIVE": 5,
+    "WZ_QUAGMIRE": 5,
+    "WZ_ESTIMATION": 1,
+    "BS_HILTBINDING": 1,
+    "BS_WEAPONRESEARCH": 10,
+    "BS_REPAIRWEAPON": 1,
+    "HT_SKIDTRAP": 5,
+    "HT_LANDMINE": 5,
+    "HT_BEASTBANE": 10,
+    "AS_ENCHANTPOISON": 10,
+    "AS_POISONREACT": 10,
+    "AS_VENOMDUST": 10,
+    "AS_SPLASHER": 10,
+    "RG_SNATCHER": 10,
+    "RG_STEALCOIN": 10,
+    "RG_BACKSTAP": 10,
+    "RG_TUNNELDRIVE": 5,
+    "RG_RAID": 5,
+    "AM_AXEMASTERY": 10,
+    "CR_TRUST": 10,
+    "CR_AUTOGUARD": 10,
+    "CR_SHIELDCHARGE": 5,
+    "CR_SHIELDBOOMERANG": 5,
+    "CR_HOLYCROSS": 10,
+    "MO_IRONHAND": 10,
+    "MO_CALLSPIRITS": 5,
+    "MO_ABSORBSPIRITS": 1,
+    "MO_EXPLOSIONSPIRITS": 5,
+    "HW_MAGICCRASHER": 1,
+    "CH_SOULCOLLECT": 1,
+    "NV_BREAKTHROUGH": 5,
+    "NV_HELPANGEL": 1,
+    "NV_TRANSCENDENCE": 5
+   },
+   "stats": {
+    "str": 119,
+    "agi": 83,
+    "vit": 1,
+    "int": 1,
+    "dex": 60,
+    "luk": 36,
+    "pow": 0,
+    "sta": 0,
+    "wis": 0,
+    "spl": 0,
+    "con": 0,
+    "crt": 0
+   },
+   "equipment": [
+    {
+     "slot": "EQI_HAND_R",
+     "item": 1216,
+     "refine": 10,
+     "step": 2,
+     "cards": [
+      63190,
+      63190
+     ],
+     "options": [
+      {
+       "id": 215,
+       "value": 46
+      },
+      {
+       "id": 17,
+       "value": 162
+      }
+     ]
+    },
+    {
+     "slot": "EQI_ARMOR",
+     "item": 2309,
+     "refine": 10,
+     "step": 2,
+     "cards": [],
+     "options": [
+      {
+       "id": 215,
+       "value": 46
+      },
+      {
+       "id": 1,
+       "value": 2430
+      }
+     ]
+    },
+    {
+     "slot": "EQI_GARMENT",
+     "item": 2503,
+     "refine": 10,
+     "step": 2,
+     "cards": [],
+     "options": [
+      {
+       "id": 219,
+       "value": 24
+      },
+      {
+       "id": 1,
+       "value": 2430
+      }
+     ]
+    },
+    {
+     "slot": "EQI_SHOES",
+     "item": 2403,
+     "refine": 10,
+     "step": 2,
+     "cards": [],
+     "options": [
+      {
+       "id": 215,
+       "value": 46
+      },
+      {
+       "id": 1,
+       "value": 2430
+      }
+     ]
+    },
+    {
+     "slot": "EQI_HEAD_TOP",
+     "item": 5114,
+     "refine": 10,
+     "step": 2,
+     "cards": [],
+     "options": [
+      {
+       "id": 17,
+       "value": 162
+      },
+      {
+       "id": 1,
+       "value": 2430
+      }
+     ]
+    },
+    {
+     "slot": "EQI_ACC_L",
+     "item": 2607,
+     "refine": 0,
+     "step": 2,
+     "cards": [
+      63195
+     ],
+     "options": [
+      {
+       "id": 45,
+       "value": 46
+      },
+      {
+       "id": 158,
+       "value": 46
+      }
+     ]
+    },
+    {
+     "slot": "EQI_ACC_R",
+     "item": 2607,
+     "refine": 0,
+     "step": 2,
+     "cards": [
+      63195
+     ],
+     "options": [
+      {
+       "id": 17,
+       "value": 162
+      },
+      {
+       "id": 45,
+       "value": 46
+      }
+     ]
+    },
+    {
+     "slot": "EQI_HAND_L",
+     "item": 2101,
+     "refine": 10,
+     "step": 2,
+     "cards": [],
+     "options": [
+      {
+       "id": 158,
+       "value": 46
+      },
+      {
+       "id": 9,
+       "value": 22
+      }
+     ]
+    }
+   ],
+   "trained": 0,
+   "caps": {
+    "melee": 40,
+    "ranged": 40,
+    "critDamage": 60
+   },
+   "mastery": []
+  },
+  "power": {
+   "skill": "RG_BACKSTAP",
+   "damage": 63189,
+   "seconds": 1.77,
+   "dps": 126377,
+   "ehp": 25168,
+   "hitTaken": 9.7,
+   "layers": {
+    "race": 0,
+    "size": 92,
+    "element": 92,
+    "boss": 0,
+    "skill": 138,
+    "atkRate": 0,
+    "range": 24,
+    "critDamage": 0,
+    "patk": 0,
+    "magicRace": 0,
+    "magicSize": 0,
+    "magicElement": 0,
+    "magicBoss": 0,
+    "magicSkillElement": 0,
+    "matkRate": 0,
+    "smatk": 0,
+    "subRace": 0,
+    "subElement": 0,
+    "subSize": 0,
+    "subBoss": 0,
+    "melee": 0,
+    "ranged": 0,
+    "magicReduction": 0
+   }
+  }
+ },
+ {
+  "band": "tidefall",
+  "job": "Summoner",
+  "kind": "invested",
+  "build": {
+   "job": 4218,
+   "baseLevel": 134,
+   "jobLevel": 50,
+   "skills": {
+    "SU_BASIC_SKILL": 1,
+    "SU_BITE": 1,
+    "SU_HIDE": 1,
+    "SU_SCRATCH": 3,
+    "SU_STOOP": 1,
+    "SU_LOPE": 3,
+    "SU_SPRITEMABLE": 1,
+    "SU_POWEROFLAND": 1,
+    "SU_SV_STEMSPEAR": 5,
+    "SU_CN_POWDERING": 5,
+    "SU_CN_METEOR": 5,
+    "SU_SV_ROOTTWIST": 5,
+    "SU_POWEROFLIFE": 1,
+    "SU_SCAROFTAROU": 5,
+    "SU_PICKYPECK": 5,
+    "SU_ARCLOUSEDASH": 5,
+    "SU_LUNATICCARROTBEAT": 5,
+    "SU_POWEROFSEA": 1,
+    "SU_TUNABELLY": 5,
+    "SU_TUNAPARTY": 5,
+    "SU_BUNCHOFSHRIMP": 5,
+    "SU_FRESHSHRIMP": 5,
+    "SU_SOULATTACK": 1,
+    "SU_POWEROFFLOCK": 5,
+    "SU_SVG_SPIRIT": 5,
+    "SU_HISS": 5,
+    "SU_NYANGGRASS": 5,
+    "SU_GROOMING": 5,
+    "SU_PURRING": 5,
+    "SU_SHRIMPARTY": 5,
+    "SU_SPIRITOFLIFE": 1,
+    "SU_MEOWMEOW": 5,
+    "SU_SPIRITOFLAND": 1,
+    "SU_CHATTERING": 5,
+    "SU_SPIRITOFSEA": 1,
+    "WE_CALLBABY": 1
+   },
+   "stats": {
+    "str": 122,
+    "agi": 73,
+    "vit": 1,
+    "int": 1,
+    "dex": 85,
+    "luk": 38,
+    "pow": 0,
+    "sta": 0,
+    "wis": 0,
+    "spl": 0,
+    "con": 0,
+    "crt": 0
+   },
+   "equipment": [
+    {
+     "slot": "EQI_HAND_R",
+     "item": 1694,
+     "refine": 10,
+     "step": 3,
+     "cards": [
+      63211,
+      63211,
+      63211
+     ],
+     "options": [
+      {
+       "id": 18,
+       "value": 90
+      },
+      {
+       "id": 602,
+       "value": 48
+      }
+     ]
+    },
+    {
+     "slot": "EQI_ARMOR",
+     "item": 2309,
+     "refine": 10,
+     "step": 3,
+     "cards": [],
+     "options": [
+      {
+       "id": 17,
+       "value": 180
+      },
+      {
+       "id": 5,
+       "value": 24
+      }
+     ]
+    },
+    {
+     "slot": "EQI_GARMENT",
+     "item": 2503,
+     "refine": 10,
+     "step": 3,
+     "cards": [],
+     "options": [
+      {
+       "id": 602,
+       "value": 48
+      },
+      {
+       "id": 9,
+       "value": 23
+      }
+     ]
+    },
+    {
+     "slot": "EQI_SHOES",
+     "item": 2403,
+     "refine": 10,
+     "step": 3,
+     "cards": [],
+     "options": [
+      {
+       "id": 17,
+       "value": 180
+      },
+      {
+       "id": 5,
+       "value": 24
+      }
+     ]
+    },
+    {
+     "slot": "EQI_HEAD_TOP",
+     "item": 5114,
+     "refine": 10,
+     "step": 3,
+     "cards": [],
+     "options": [
+      {
+       "id": 102,
+       "value": 48
+      },
+      {
+       "id": 20,
+       "value": 130
+      }
+     ]
+    },
+    {
+     "slot": "EQI_ACC_L",
+     "item": 2607,
+     "refine": 0,
+     "step": 3,
+     "cards": [
+      63217
+     ],
+     "options": [
+      {
+       "id": 39,
+       "value": 48
+      },
+      {
+       "id": 17,
+       "value": 180
+      }
+     ]
+    },
+    {
+     "slot": "EQI_ACC_R",
+     "item": 2607,
+     "refine": 0,
+     "step": 3,
+     "cards": [
+      63217
+     ],
+     "options": [
+      {
+       "id": 102,
+       "value": 48
+      },
+      {
+       "id": 39,
+       "value": 48
+      }
+     ]
+    },
+    {
+     "slot": "EQI_HAND_L",
+     "item": 2101,
+     "refine": 10,
+     "step": 3,
+     "cards": [],
+     "options": [
+      {
+       "id": 602,
+       "value": 48
+      },
+      {
+       "id": 9,
+       "value": 23
+      }
+     ]
+    }
+   ],
+   "trained": 0,
+   "caps": {
+    "melee": 40,
+    "ranged": 40,
+    "critDamage": 60
+   },
+   "mastery": []
+  },
+  "power": {
+   "skill": "SU_PICKYPECK",
+   "damage": 183256,
+   "seconds": 2.81,
+   "dps": 138382,
+   "ehp": 53234,
+   "hitTaken": 5.2,
+   "layers": {
+    "race": 96,
+    "size": 0,
+    "element": 126,
+    "boss": 0,
+    "skill": 144,
+    "atkRate": 0,
+    "range": 0,
+    "critDamage": 0,
+    "patk": 0,
+    "magicRace": 0,
+    "magicSize": 0,
+    "magicElement": 0,
+    "magicBoss": 0,
+    "magicSkillElement": 0,
+    "matkRate": 0,
+    "smatk": 0,
+    "subRace": 0,
+    "subElement": 0,
+    "subSize": 0,
+    "subBoss": 0,
+    "melee": 0,
+    "ranged": 0,
+    "magicReduction": 0
+   }
+  }
+ },
+ {
+  "band": "tidefall",
+  "job": "Summoner",
+  "kind": "fresh",
+  "build": {
+   "job": 4218,
+   "baseLevel": 125,
+   "jobLevel": 50,
+   "skills": {
+    "SU_BASIC_SKILL": 1,
+    "SU_BITE": 1,
+    "SU_HIDE": 1,
+    "SU_SCRATCH": 3,
+    "SU_STOOP": 1,
+    "SU_LOPE": 3,
+    "SU_SPRITEMABLE": 1,
+    "SU_POWEROFLAND": 1,
+    "SU_SV_STEMSPEAR": 5,
+    "SU_CN_POWDERING": 5,
+    "SU_CN_METEOR": 5,
+    "SU_SV_ROOTTWIST": 5,
+    "SU_POWEROFLIFE": 1,
+    "SU_SCAROFTAROU": 5,
+    "SU_PICKYPECK": 5,
+    "SU_ARCLOUSEDASH": 5,
+    "SU_LUNATICCARROTBEAT": 5,
+    "SU_POWEROFSEA": 1,
+    "SU_TUNABELLY": 5,
+    "SU_TUNAPARTY": 5,
+    "SU_BUNCHOFSHRIMP": 5,
+    "SU_FRESHSHRIMP": 5,
+    "SU_SOULATTACK": 1,
+    "SU_POWEROFFLOCK": 5,
+    "SU_SVG_SPIRIT": 5,
+    "SU_HISS": 5,
+    "SU_NYANGGRASS": 5,
+    "SU_GROOMING": 5,
+    "SU_PURRING": 5,
+    "SU_SHRIMPARTY": 5,
+    "SU_SPIRITOFLIFE": 1,
+    "SU_MEOWMEOW": 5,
+    "SU_SPIRITOFLAND": 1,
+    "SU_CHATTERING": 5,
+    "SU_SPIRITOFSEA": 1,
+    "WE_CALLBABY": 1
+   },
+   "stats": {
+    "str": 116,
+    "agi": 71,
+    "vit": 1,
+    "int": 1,
+    "dex": 82,
+    "luk": 37,
+    "pow": 0,
+    "sta": 0,
+    "wis": 0,
+    "spl": 0,
+    "con": 0,
+    "crt": 0
+   },
+   "equipment": [
+    {
+     "slot": "EQI_HAND_R",
+     "item": 1694,
+     "refine": 10,
+     "step": 2,
+     "cards": [
+      63190,
+      63190,
+      63190
+     ],
+     "options": [
+      {
+       "id": 18,
+       "value": 81
+      },
+      {
+       "id": 602,
+       "value": 46
+      }
+     ]
+    },
+    {
+     "slot": "EQI_ARMOR",
+     "item": 2309,
+     "refine": 10,
+     "step": 2,
+     "cards": [],
+     "options": [
+      {
+       "id": 17,
+       "value": 162
+      },
+      {
+       "id": 1,
+       "value": 2430
+      }
+     ]
+    },
+    {
+     "slot": "EQI_GARMENT",
+     "item": 2503,
+     "refine": 10,
+     "step": 2,
+     "cards": [],
+     "options": [
+      {
+       "id": 602,
+       "value": 46
+      },
+      {
+       "id": 9,
+       "value": 22
+      }
+     ]
+    },
+    {
+     "slot": "EQI_SHOES",
+     "item": 2403,
+     "refine": 10,
+     "step": 2,
+     "cards": [],
+     "options": [
+      {
+       "id": 45,
+       "value": 46
+      },
+      {
+       "id": 1,
+       "value": 2430
+      }
+     ]
+    },
+    {
+     "slot": "EQI_HEAD_TOP",
+     "item": 5114,
+     "refine": 10,
+     "step": 2,
+     "cards": [],
+     "options": [
+      {
+       "id": 17,
+       "value": 162
+      },
+      {
+       "id": 9,
+       "value": 22
+      }
+     ]
+    },
+    {
+     "slot": "EQI_ACC_L",
+     "item": 2607,
+     "refine": 0,
+     "step": 2,
+     "cards": [
+      63195
+     ],
+     "options": [
+      {
+       "id": 158,
+       "value": 46
+      },
+      {
+       "id": 45,
+       "value": 46
+      }
+     ]
+    },
+    {
+     "slot": "EQI_ACC_R",
+     "item": 2607,
+     "refine": 0,
+     "step": 2,
+     "cards": [
+      63195
+     ],
+     "options": [
+      {
+       "id": 17,
+       "value": 162
+      },
+      {
+       "id": 602,
+       "value": 46
+      }
+     ]
+    },
+    {
+     "slot": "EQI_HAND_L",
+     "item": 2101,
+     "refine": 10,
+     "step": 2,
+     "cards": [],
+     "options": [
+      {
+       "id": 158,
+       "value": 46
+      },
+      {
+       "id": 20,
+       "value": 117
+      }
+     ]
+    }
+   ],
+   "trained": 0,
+   "caps": {
+    "melee": 40,
+    "ranged": 40,
+    "critDamage": 60
+   },
+   "mastery": []
+  },
+  "power": {
+   "skill": "SU_PICKYPECK",
+   "damage": 86060,
+   "seconds": 3.15,
+   "dps": 64576,
+   "ehp": 43003,
+   "hitTaken": 5.7,
+   "layers": {
+    "race": 0,
+    "size": 92,
+    "element": 92,
+    "boss": 0,
+    "skill": 138,
+    "atkRate": 0,
+    "range": 0,
+    "critDamage": 0,
+    "patk": 0,
+    "magicRace": 0,
+    "magicSize": 0,
+    "magicElement": 0,
+    "magicBoss": 0,
+    "magicSkillElement": 0,
+    "matkRate": 0,
+    "smatk": 0,
+    "subRace": 0,
+    "subElement": 0,
+    "subSize": 0,
+    "subBoss": 0,
+    "melee": 0,
+    "ranged": 0,
+    "magicReduction": 0
+   }
+  }
+ },
+ {
+  "band": "tidefall",
   "job": "Rune_Knight",
   "kind": "capped",
   "build": {
@@ -122089,6 +127293,930 @@
    "seconds": 1.46,
    "dps": 193712,
    "ehp": 2185945,
+   "hitTaken": 0.1,
+   "layers": {
+    "race": 205,
+    "size": 205,
+    "element": 205,
+    "boss": 30,
+    "skill": 360,
+    "atkRate": 40,
+    "range": 110,
+    "critDamage": 60,
+    "patk": 0,
+    "magicRace": 165,
+    "magicSize": 140,
+    "magicElement": 205,
+    "magicBoss": 30,
+    "magicSkillElement": 215,
+    "matkRate": 40,
+    "smatk": 0,
+    "subRace": 40,
+    "subElement": 85,
+    "subSize": 40,
+    "subBoss": 40,
+    "melee": 40,
+    "ranged": 40,
+    "magicReduction": 40
+   }
+  }
+ },
+ {
+  "band": "tidefall",
+  "job": "Super_Novice_E",
+  "kind": "capped",
+  "build": {
+   "job": 4190,
+   "baseLevel": 134,
+   "jobLevel": 50,
+   "skills": {
+    "NV_BASIC": 9,
+    "NV_FIRSTAID": 1,
+    "WE_CALLBABY": 1,
+    "SM_SWORD": 10,
+    "SM_RECOVERY": 10,
+    "SM_BASH": 10,
+    "SM_PROVOKE": 10,
+    "SM_MAGNUM": 10,
+    "SM_ENDURE": 10,
+    "MG_SRECOVERY": 10,
+    "MG_SIGHT": 1,
+    "MG_NAPALMBEAT": 10,
+    "MG_SAFETYWALL": 10,
+    "MG_SOULSTRIKE": 10,
+    "MG_COLDBOLT": 10,
+    "MG_FROSTDIVER": 10,
+    "MG_STONECURSE": 10,
+    "MG_FIREBALL": 10,
+    "MG_FIREWALL": 10,
+    "MG_FIREBOLT": 10,
+    "MG_LIGHTNINGBOLT": 10,
+    "MG_THUNDERSTORM": 10,
+    "AL_DP": 10,
+    "AL_DEMONBANE": 10,
+    "AL_RUWACH": 1,
+    "AL_PNEUMA": 1,
+    "AL_TELEPORT": 2,
+    "AL_WARP": 4,
+    "AL_HEAL": 10,
+    "AL_INCAGI": 10,
+    "AL_DECAGI": 10,
+    "AL_HOLYWATER": 1,
+    "AL_CRUCIS": 10,
+    "AL_ANGELUS": 10,
+    "AL_BLESSING": 10,
+    "AL_CURE": 1,
+    "MC_INCCARRY": 10,
+    "MC_DISCOUNT": 10,
+    "MC_OVERCHARGE": 10,
+    "MC_PUSHCART": 10,
+    "MC_IDENTIFY": 1,
+    "MC_VENDING": 10,
+    "MC_MAMMONITE": 10,
+    "AC_OWL": 10,
+    "AC_VULTURE": 10,
+    "AC_CONCENTRATION": 10,
+    "TF_DOUBLE": 10,
+    "TF_MISS": 10,
+    "TF_STEAL": 10,
+    "TF_HIDING": 10,
+    "TF_POISON": 10,
+    "TF_DETOXIFY": 1,
+    "ALL_BUYING_STORE": 1,
+    "MC_CARTDECORATE": 1,
+    "PR_IMPOSITIO": 5,
+    "PR_ASPERSIO": 5,
+    "PR_SANCTUARY": 10,
+    "PR_STRECOVERY": 1,
+    "PR_MAGNIFICAT": 5,
+    "PR_GLORIA": 5,
+    "WZ_FIREPILLAR": 10,
+    "WZ_SIGHTRASHER": 10,
+    "WZ_METEOR": 10,
+    "WZ_JUPITEL": 10,
+    "WZ_VERMILION": 10,
+    "WZ_WATERBALL": 5,
+    "WZ_ICEWALL": 10,
+    "WZ_FROSTNOVA": 10,
+    "WZ_STORMGUST": 10,
+    "WZ_EARTHSPIKE": 5,
+    "WZ_HEAVENDRIVE": 5,
+    "WZ_QUAGMIRE": 5,
+    "WZ_ESTIMATION": 1,
+    "BS_HILTBINDING": 1,
+    "BS_WEAPONRESEARCH": 10,
+    "BS_REPAIRWEAPON": 1,
+    "HT_SKIDTRAP": 5,
+    "HT_LANDMINE": 5,
+    "HT_BEASTBANE": 10,
+    "AS_ENCHANTPOISON": 10,
+    "AS_POISONREACT": 10,
+    "AS_VENOMDUST": 10,
+    "AS_SPLASHER": 10,
+    "RG_SNATCHER": 10,
+    "RG_STEALCOIN": 10,
+    "RG_BACKSTAP": 10,
+    "RG_TUNNELDRIVE": 5,
+    "RG_RAID": 5,
+    "AM_AXEMASTERY": 10,
+    "CR_TRUST": 10,
+    "CR_AUTOGUARD": 10,
+    "CR_SHIELDCHARGE": 5,
+    "CR_SHIELDBOOMERANG": 5,
+    "CR_HOLYCROSS": 10,
+    "MO_IRONHAND": 10,
+    "MO_CALLSPIRITS": 5,
+    "MO_ABSORBSPIRITS": 1,
+    "MO_EXPLOSIONSPIRITS": 5,
+    "HW_MAGICCRASHER": 1,
+    "CH_SOULCOLLECT": 1,
+    "NV_BREAKTHROUGH": 5,
+    "NV_HELPANGEL": 1,
+    "NV_TRANSCENDENCE": 5
+   },
+   "stats": {
+    "str": 124,
+    "agi": 87,
+    "vit": 1,
+    "int": 1,
+    "dex": 63,
+    "luk": 38,
+    "pow": 0,
+    "sta": 0,
+    "wis": 0,
+    "spl": 0,
+    "con": 0,
+    "crt": 0
+   },
+   "equipment": [
+    {
+     "slot": "EQI_HAND_R",
+     "item": 1216,
+     "refine": 10,
+     "step": 3,
+     "cards": [
+      63211,
+      63211
+     ],
+     "options": [
+      {
+       "id": 215,
+       "value": 48
+      },
+      {
+       "id": 17,
+       "value": 180
+      }
+     ]
+    },
+    {
+     "slot": "EQI_ARMOR",
+     "item": 2309,
+     "refine": 10,
+     "step": 3,
+     "cards": [],
+     "options": [
+      {
+       "id": 215,
+       "value": 48
+      },
+      {
+       "id": 1,
+       "value": 2700
+      }
+     ]
+    },
+    {
+     "slot": "EQI_GARMENT",
+     "item": 2503,
+     "refine": 10,
+     "step": 3,
+     "cards": [],
+     "options": [
+      {
+       "id": 219,
+       "value": 25
+      },
+      {
+       "id": 1,
+       "value": 2700
+      }
+     ]
+    },
+    {
+     "slot": "EQI_SHOES",
+     "item": 2403,
+     "refine": 10,
+     "step": 3,
+     "cards": [],
+     "options": [
+      {
+       "id": 215,
+       "value": 48
+      },
+      {
+       "id": 1,
+       "value": 2700
+      }
+     ]
+    },
+    {
+     "slot": "EQI_HEAD_TOP",
+     "item": 5114,
+     "refine": 10,
+     "step": 3,
+     "cards": [],
+     "options": [
+      {
+       "id": 17,
+       "value": 180
+      },
+      {
+       "id": 1,
+       "value": 2700
+      }
+     ]
+    },
+    {
+     "slot": "EQI_ACC_L",
+     "item": 2607,
+     "refine": 0,
+     "step": 3,
+     "cards": [
+      63217
+     ],
+     "options": [
+      {
+       "id": 102,
+       "value": 48
+      },
+      {
+       "id": 39,
+       "value": 48
+      }
+     ]
+    },
+    {
+     "slot": "EQI_ACC_R",
+     "item": 2607,
+     "refine": 0,
+     "step": 3,
+     "cards": [
+      63217
+     ],
+     "options": [
+      {
+       "id": 17,
+       "value": 180
+      },
+      {
+       "id": 102,
+       "value": 48
+      }
+     ]
+    },
+    {
+     "slot": "EQI_HAND_L",
+     "item": 2101,
+     "refine": 10,
+     "step": 3,
+     "cards": [],
+     "options": [
+      {
+       "id": 39,
+       "value": 48
+      },
+      {
+       "id": 9,
+       "value": 23
+      }
+     ]
+    }
+   ],
+   "trained": 0,
+   "caps": {
+    "race": 205,
+    "size": 205,
+    "element": 205,
+    "boss": 30,
+    "skill": 360,
+    "atkRate": 40,
+    "range": 110,
+    "critDamage": 60,
+    "magicRace": 165,
+    "magicSize": 140,
+    "magicElement": 205,
+    "magicBoss": 30,
+    "magicSkillElement": 215,
+    "matkRate": 40,
+    "subRace": 40,
+    "subElement": 85,
+    "subSize": 40,
+    "subBoss": 40,
+    "melee": 40,
+    "ranged": 40,
+    "magicReduction": 40
+   },
+   "mastery": [],
+   "extra": [
+    {
+     "command": 2,
+     "name": "bAddRace",
+     "args": [
+      "RC_All",
+      205
+     ]
+    },
+    {
+     "command": 2,
+     "name": "bAddSize",
+     "args": [
+      "Size_All",
+      205
+     ]
+    },
+    {
+     "command": 2,
+     "name": "bAddEle",
+     "args": [
+      "Ele_All",
+      205
+     ]
+    },
+    {
+     "command": 2,
+     "name": "bAddClass",
+     "args": [
+      "Class_All",
+      30
+     ]
+    },
+    {
+     "command": 2,
+     "name": "bSkillAtk",
+     "args": [
+      "RG_BACKSTAP",
+      216
+     ]
+    },
+    {
+     "command": 1,
+     "name": "bAtkRate",
+     "args": [
+      40
+     ]
+    },
+    {
+     "command": 1,
+     "name": "bShortAtkRate",
+     "args": [
+      85
+     ]
+    },
+    {
+     "command": 1,
+     "name": "bCritAtkRate",
+     "args": [
+      60
+     ]
+    },
+    {
+     "command": 2,
+     "name": "bMagicAddRace",
+     "args": [
+      "RC_All",
+      165
+     ]
+    },
+    {
+     "command": 2,
+     "name": "bMagicAddSize",
+     "args": [
+      "Size_All",
+      140
+     ]
+    },
+    {
+     "command": 2,
+     "name": "bMagicAddEle",
+     "args": [
+      "Ele_All",
+      205
+     ]
+    },
+    {
+     "command": 2,
+     "name": "bMagicAddClass",
+     "args": [
+      "Class_All",
+      30
+     ]
+    },
+    {
+     "command": 2,
+     "name": "bMagicAtkEle",
+     "args": [
+      "Ele_All",
+      215
+     ]
+    },
+    {
+     "command": 1,
+     "name": "bMatkRate",
+     "args": [
+      40
+     ]
+    },
+    {
+     "command": 2,
+     "name": "bSubRace",
+     "args": [
+      "RC_All",
+      40
+     ]
+    },
+    {
+     "command": 2,
+     "name": "bSubEle",
+     "args": [
+      "Ele_All",
+      85
+     ]
+    },
+    {
+     "command": 2,
+     "name": "bSubSize",
+     "args": [
+      "Size_All",
+      40
+     ]
+    },
+    {
+     "command": 2,
+     "name": "bSubClass",
+     "args": [
+      "Class_All",
+      40
+     ]
+    },
+    {
+     "command": 1,
+     "name": "bNearAtkDef",
+     "args": [
+      40
+     ]
+    },
+    {
+     "command": 1,
+     "name": "bLongAtkDef",
+     "args": [
+      40
+     ]
+    },
+    {
+     "command": 1,
+     "name": "bMagicAtkDef",
+     "args": [
+      40
+     ]
+    }
+   ]
+  },
+  "power": {
+   "skill": "MC_MAMMONITE",
+   "damage": 351543,
+   "seconds": 0.38,
+   "dps": 925113,
+   "ehp": 1560864,
+   "hitTaken": 0.2,
+   "layers": {
+    "race": 205,
+    "size": 205,
+    "element": 205,
+    "boss": 30,
+    "skill": 360,
+    "atkRate": 40,
+    "range": 110,
+    "critDamage": 60,
+    "patk": 0,
+    "magicRace": 165,
+    "magicSize": 140,
+    "magicElement": 205,
+    "magicBoss": 30,
+    "magicSkillElement": 215,
+    "matkRate": 40,
+    "smatk": 0,
+    "subRace": 40,
+    "subElement": 85,
+    "subSize": 40,
+    "subBoss": 40,
+    "melee": 40,
+    "ranged": 40,
+    "magicReduction": 40
+   }
+  }
+ },
+ {
+  "band": "tidefall",
+  "job": "Summoner",
+  "kind": "capped",
+  "build": {
+   "job": 4218,
+   "baseLevel": 134,
+   "jobLevel": 50,
+   "skills": {
+    "SU_BASIC_SKILL": 1,
+    "SU_BITE": 1,
+    "SU_HIDE": 1,
+    "SU_SCRATCH": 3,
+    "SU_STOOP": 1,
+    "SU_LOPE": 3,
+    "SU_SPRITEMABLE": 1,
+    "SU_POWEROFLAND": 1,
+    "SU_SV_STEMSPEAR": 5,
+    "SU_CN_POWDERING": 5,
+    "SU_CN_METEOR": 5,
+    "SU_SV_ROOTTWIST": 5,
+    "SU_POWEROFLIFE": 1,
+    "SU_SCAROFTAROU": 5,
+    "SU_PICKYPECK": 5,
+    "SU_ARCLOUSEDASH": 5,
+    "SU_LUNATICCARROTBEAT": 5,
+    "SU_POWEROFSEA": 1,
+    "SU_TUNABELLY": 5,
+    "SU_TUNAPARTY": 5,
+    "SU_BUNCHOFSHRIMP": 5,
+    "SU_FRESHSHRIMP": 5,
+    "SU_SOULATTACK": 1,
+    "SU_POWEROFFLOCK": 5,
+    "SU_SVG_SPIRIT": 5,
+    "SU_HISS": 5,
+    "SU_NYANGGRASS": 5,
+    "SU_GROOMING": 5,
+    "SU_PURRING": 5,
+    "SU_SHRIMPARTY": 5,
+    "SU_SPIRITOFLIFE": 1,
+    "SU_MEOWMEOW": 5,
+    "SU_SPIRITOFLAND": 1,
+    "SU_CHATTERING": 5,
+    "SU_SPIRITOFSEA": 1,
+    "WE_CALLBABY": 1
+   },
+   "stats": {
+    "str": 122,
+    "agi": 73,
+    "vit": 1,
+    "int": 1,
+    "dex": 85,
+    "luk": 38,
+    "pow": 0,
+    "sta": 0,
+    "wis": 0,
+    "spl": 0,
+    "con": 0,
+    "crt": 0
+   },
+   "equipment": [
+    {
+     "slot": "EQI_HAND_R",
+     "item": 1694,
+     "refine": 10,
+     "step": 3,
+     "cards": [
+      63211,
+      63211,
+      63211
+     ],
+     "options": [
+      {
+       "id": 18,
+       "value": 90
+      },
+      {
+       "id": 602,
+       "value": 48
+      }
+     ]
+    },
+    {
+     "slot": "EQI_ARMOR",
+     "item": 2309,
+     "refine": 10,
+     "step": 3,
+     "cards": [],
+     "options": [
+      {
+       "id": 17,
+       "value": 180
+      },
+      {
+       "id": 5,
+       "value": 24
+      }
+     ]
+    },
+    {
+     "slot": "EQI_GARMENT",
+     "item": 2503,
+     "refine": 10,
+     "step": 3,
+     "cards": [],
+     "options": [
+      {
+       "id": 602,
+       "value": 48
+      },
+      {
+       "id": 9,
+       "value": 23
+      }
+     ]
+    },
+    {
+     "slot": "EQI_SHOES",
+     "item": 2403,
+     "refine": 10,
+     "step": 3,
+     "cards": [],
+     "options": [
+      {
+       "id": 17,
+       "value": 180
+      },
+      {
+       "id": 5,
+       "value": 24
+      }
+     ]
+    },
+    {
+     "slot": "EQI_HEAD_TOP",
+     "item": 5114,
+     "refine": 10,
+     "step": 3,
+     "cards": [],
+     "options": [
+      {
+       "id": 102,
+       "value": 48
+      },
+      {
+       "id": 20,
+       "value": 130
+      }
+     ]
+    },
+    {
+     "slot": "EQI_ACC_L",
+     "item": 2607,
+     "refine": 0,
+     "step": 3,
+     "cards": [
+      63217
+     ],
+     "options": [
+      {
+       "id": 39,
+       "value": 48
+      },
+      {
+       "id": 17,
+       "value": 180
+      }
+     ]
+    },
+    {
+     "slot": "EQI_ACC_R",
+     "item": 2607,
+     "refine": 0,
+     "step": 3,
+     "cards": [
+      63217
+     ],
+     "options": [
+      {
+       "id": 102,
+       "value": 48
+      },
+      {
+       "id": 39,
+       "value": 48
+      }
+     ]
+    },
+    {
+     "slot": "EQI_HAND_L",
+     "item": 2101,
+     "refine": 10,
+     "step": 3,
+     "cards": [],
+     "options": [
+      {
+       "id": 602,
+       "value": 48
+      },
+      {
+       "id": 9,
+       "value": 23
+      }
+     ]
+    }
+   ],
+   "trained": 0,
+   "caps": {
+    "race": 205,
+    "size": 205,
+    "element": 205,
+    "boss": 30,
+    "skill": 360,
+    "atkRate": 40,
+    "range": 110,
+    "critDamage": 60,
+    "magicRace": 165,
+    "magicSize": 140,
+    "magicElement": 205,
+    "magicBoss": 30,
+    "magicSkillElement": 215,
+    "matkRate": 40,
+    "subRace": 40,
+    "subElement": 85,
+    "subSize": 40,
+    "subBoss": 40,
+    "melee": 40,
+    "ranged": 40,
+    "magicReduction": 40
+   },
+   "mastery": [],
+   "extra": [
+    {
+     "command": 2,
+     "name": "bAddRace",
+     "args": [
+      "RC_All",
+      205
+     ]
+    },
+    {
+     "command": 2,
+     "name": "bAddSize",
+     "args": [
+      "Size_All",
+      205
+     ]
+    },
+    {
+     "command": 2,
+     "name": "bAddEle",
+     "args": [
+      "Ele_All",
+      205
+     ]
+    },
+    {
+     "command": 2,
+     "name": "bAddClass",
+     "args": [
+      "Class_All",
+      30
+     ]
+    },
+    {
+     "command": 2,
+     "name": "bSkillAtk",
+     "args": [
+      "SU_PICKYPECK",
+      216
+     ]
+    },
+    {
+     "command": 1,
+     "name": "bAtkRate",
+     "args": [
+      40
+     ]
+    },
+    {
+     "command": 1,
+     "name": "bShortAtkRate",
+     "args": [
+      110
+     ]
+    },
+    {
+     "command": 1,
+     "name": "bCritAtkRate",
+     "args": [
+      60
+     ]
+    },
+    {
+     "command": 2,
+     "name": "bMagicAddRace",
+     "args": [
+      "RC_All",
+      165
+     ]
+    },
+    {
+     "command": 2,
+     "name": "bMagicAddSize",
+     "args": [
+      "Size_All",
+      140
+     ]
+    },
+    {
+     "command": 2,
+     "name": "bMagicAddEle",
+     "args": [
+      "Ele_All",
+      205
+     ]
+    },
+    {
+     "command": 2,
+     "name": "bMagicAddClass",
+     "args": [
+      "Class_All",
+      30
+     ]
+    },
+    {
+     "command": 2,
+     "name": "bMagicAtkEle",
+     "args": [
+      "Ele_All",
+      215
+     ]
+    },
+    {
+     "command": 1,
+     "name": "bMatkRate",
+     "args": [
+      40
+     ]
+    },
+    {
+     "command": 2,
+     "name": "bSubRace",
+     "args": [
+      "RC_All",
+      40
+     ]
+    },
+    {
+     "command": 2,
+     "name": "bSubEle",
+     "args": [
+      "Ele_All",
+      85
+     ]
+    },
+    {
+     "command": 2,
+     "name": "bSubSize",
+     "args": [
+      "Size_All",
+      40
+     ]
+    },
+    {
+     "command": 2,
+     "name": "bSubClass",
+     "args": [
+      "Class_All",
+      40
+     ]
+    },
+    {
+     "command": 1,
+     "name": "bNearAtkDef",
+     "args": [
+      40
+     ]
+    },
+    {
+     "command": 1,
+     "name": "bLongAtkDef",
+     "args": [
+      40
+     ]
+    },
+    {
+     "command": 1,
+     "name": "bMagicAtkDef",
+     "args": [
+      40
+     ]
+    }
+   ]
+  },
+  "power": {
+   "skill": "SU_PICKYPECK",
+   "damage": 3485146,
+   "seconds": 1.32,
+   "dps": 2631738,
+   "ehp": 2987311,
    "hitTaken": 0.1,
    "layers": {
     "race": 205,

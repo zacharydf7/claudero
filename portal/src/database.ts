@@ -10,6 +10,7 @@ export type DbItem = {
   slots?: number;
   buy?: number;
   attack?: number;
+  matk?: number;
   defense?: number;
   range?: number;
   weaponLevel?: number;

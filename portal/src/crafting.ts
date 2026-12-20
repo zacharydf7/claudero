@@ -255,7 +255,9 @@ export function affixPool(db: Database, itemId: number) {
   const shadow = SHADOW.findIndex((place) => locations.includes(place));
   if (item?.type === "ShadowGear" && shadow >= 0) return 5 + shadow;
   if (item?.type !== "Weapon") return locations.some((place) => ACCESSORY.includes(place)) ? 4 : 3;
-  return RANGED.includes(item.sub ?? "") ? 1 : MAGIC.includes(item.sub ?? "") ? 2 : 0;
+  // A Foxtail staff with no MATK is a ranged weapon.
+  if (RANGED.includes(item.sub ?? "") || (item.sub === "Staff" && !item.matk)) return 1;
+  return MAGIC.includes(item.sub ?? "") ? 2 : 0;
 }
 
 /**

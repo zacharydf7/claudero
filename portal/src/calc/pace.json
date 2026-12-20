@@ -430,6 +430,28 @@
    "p90": 28.93
   },
   {
+   "item": 61560,
+   "name": "Understudy's Knife",
+   "kind": "skill unique",
+   "band": "emberfall",
+   "job": "Super_Novice_E",
+   "source": "Rotscale Naga (L127), 0.06% a kill, farming a3_tide01 (drop alone: median 8.1 h, 90th percentile 27 h), or the Cash Shop",
+   "sure": 28.93,
+   "median": 8.07,
+   "p90": 26.8
+  },
+  {
+   "item": 61563,
+   "name": "Crowcall Foxtail",
+   "kind": "skill unique",
+   "band": "emberfall",
+   "job": "Summoner",
+   "source": "Bogback Toad (L125), 0.06% a kill, farming a3_tide01 (drop alone: median 5.4 h, 90th percentile 18 h), or the Cash Shop",
+   "sure": 28.93,
+   "median": 5.38,
+   "p90": 17.87
+  },
+  {
    "item": 61515,
    "name": "Glasstorm Pike",
    "kind": "skill unique",
@@ -650,6 +672,28 @@
    "p90": 24.79
   },
   {
+   "item": 61560,
+   "name": "Understudy's Knife",
+   "kind": "skill unique",
+   "band": "glassfall",
+   "job": "Super_Novice_E",
+   "source": "Rotscale Naga (L127), 0.06% a kill, farming a3_tide01 (drop alone: median 8.1 h, 90th percentile 27 h), or the Cash Shop",
+   "sure": 24.79,
+   "median": 8.07,
+   "p90": 24.79
+  },
+  {
+   "item": 61563,
+   "name": "Crowcall Foxtail",
+   "kind": "skill unique",
+   "band": "glassfall",
+   "job": "Summoner",
+   "source": "Bogback Toad (L125), 0.06% a kill, farming a3_tide01 (drop alone: median 5.4 h, 90th percentile 18 h), or the Cash Shop",
+   "sure": 24.79,
+   "median": 5.38,
+   "p90": 17.87
+  },
+  {
    "item": 61515,
    "name": "Glasstorm Pike",
    "kind": "skill unique",
@@ -868,6 +912,28 @@
    "sure": 27.81,
    "median": 10.52,
    "p90": 27.81
+  },
+  {
+   "item": 61560,
+   "name": "Understudy's Knife",
+   "kind": "skill unique",
+   "band": "tidefall",
+   "job": "Super_Novice_E",
+   "source": "Rotscale Naga (L127), 0.06% a kill, farming a3_tide01 (drop alone: median 8.1 h, 90th percentile 27 h), or the Cash Shop",
+   "sure": 27.81,
+   "median": 8.07,
+   "p90": 26.8
+  },
+  {
+   "item": 61563,
+   "name": "Crowcall Foxtail",
+   "kind": "skill unique",
+   "band": "tidefall",
+   "job": "Summoner",
+   "source": "Bogback Toad (L125), 0.06% a kill, farming a3_tide01 (drop alone: median 5.4 h, 90th percentile 18 h), or the Cash Shop",
+   "sure": 27.81,
+   "median": 5.38,
+   "p90": 17.87
   },
   {
    "item": 61173,

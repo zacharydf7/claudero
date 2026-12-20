@@ -76,6 +76,7 @@ OPTIONS = {1: 'Max HP +%s', 2: 'Max SP +%s', 3: 'STR +%s', 4: 'AGI +%s', 5: 'VIT
 # A base item's own bonuses, which its unique keeps, as description lines.
 BASE_TEXT = [
     (r'bonus b(Str|Agi|Vit|Int|Dex|Luk),(\d+);', lambda m: '%s +%s' % (m[1].upper(), m[2])),
+    (r'bonus bAllStats,(\d+);', lambda m: 'All stats +%s' % m[1]),
     (r'bonus bMatkRate,(\d+);', lambda m: 'MATK +%s%%' % m[1]),
     (r'bonus bMaxHP,(\d+);', lambda m: 'Max HP +%s' % m[1]),
     (r'bonus bMaxSP,(\d+);', lambda m: 'Max SP +%s' % m[1]),
@@ -244,6 +245,11 @@ def tier_items():
 _lift = None
 
 
+def foxtail(item):
+    """Whether an item is a Foxtail staff made for a Summoner's physical skills, with no MATK."""
+    return item.get('SubType') == 'Staff' and 'Summoner' in item.get('Jobs', {}) and not item.get('MagicAttack')
+
+
 def floors(item, level):
     """The item_db fields of item (an item_db entry, or a base with its replacements) that are under the floors of
     tier(level), with the floors' values. A weapon's level is at least its tier; its Attack, or an armor piece's
@@ -256,7 +262,7 @@ def floors(item, level):
         out['WeaponLevel'] = t
     if stat and item.get(stat[0], 0) < _lift.get((stat, t), table_floor(stat, t)):
         out[stat[0]] = _lift.get((stat, t), table_floor(stat, t))
-    magic = MAGIC_FLOOR[item['SubType']][t - 1] if item.get('SubType') in MAGIC_FLOOR else 0
+    magic = MAGIC_FLOOR[item['SubType']][t - 1] if item.get('SubType') in MAGIC_FLOOR and not foxtail(item) else 0
     if item.get('MagicAttack', 0) < magic:
         out['MagicAttack'] = magic
     return out
@@ -298,7 +304,8 @@ def tier_bonus(item, level, script, rolls):
     if short <= 0:
         return None
     if kind == 'weapon':
-        kind = 'staff' if item['SubType'] in ('Staff', '2hStaff') or MAGIC.search(script) else 'weapon'
+        staff = item['SubType'] in ('Staff', '2hStaff') and not foxtail(item)
+        kind = 'staff' if staff or MAGIC.search(script) else 'weapon'
     elif kind != 'accessory':
         kind = 'armor'
     bonus = TIER_BONUS[kind][0]
@@ -400,7 +407,8 @@ ITEM_JOBS = {'Novice': [], 'SuperNovice': ['Super Novice'], 'Swordman': [], 'Kni
              'Monk': ['Sura'], 'Merchant': [], 'Blacksmith': ['Mechanic'], 'Alchemist': ['Genetic'], 'Thief': [],
              'Assassin': ['Guillotine Cross'], 'Rogue': ['Shadow Chaser'], 'Taekwon': [],
              'StarGladiator': ['Star Emperor'], 'SoulLinker': ['Soul Reaper'], 'Gunslinger': [],
-             'Rebellion': ['Rebellion'], 'Ninja': [], 'KagerouOboro': ['Kagerou', 'Oboro'], 'Summoner': ['Summoner']}
+             'Rebellion': ['Rebellion'], 'Ninja': [], 'KagerouOboro': ['Kagerou', 'Oboro'], 'Summoner': ['Summoner'],
+             'Spirit_Handler': []}
 # Those whose names in skill_tree.yml differ.
 JOB_NAMES = {'SuperNovice': ['Supernovice'], 'BardDancer': ['Bard', 'Dancer'], 'StarGladiator': ['Star_Gladiator'],
              'SoulLinker': ['Soul_Linker'], 'KagerouOboro': ['Kagerou', 'Oboro']}
@@ -953,6 +961,18 @@ def supporters():
     return support
 
 
+def wearers():
+    """The item_db jobs of each unique with a list of its own, by name."""
+    return {item['Name']: set(item['Jobs']) for item in yaml.safe_load(ITEM_DB.read_text(encoding='utf-8'))['Body']
+            if 61000 <= item['Id'] < 62000 and 'Jobs' in item}
+
+
+def in_group(job, jobs):
+    """Whether a unique worn by jobs belongs with a class of TARGETS. Super Novices learn other classes' skills, so their
+    gear is kept apart from those classes'."""
+    return bool(jobs & {'SuperNovice', 'All'}) if job == 'Super_Novice' else jobs != {'SuperNovice'}
+
+
 def write_browser():
     """What the portal's unique browser needs beyond the item database: each unique's tier, the skills it supports and
     the classes whose skills they are, its price in Marks where the Cash Shop sells it, and a 1 for an exclusive one."""
@@ -960,7 +980,7 @@ def write_browser():
     exclusive = {int(n) for n in re.findall(r'^\t\.Exclusive\[(\d+)\] = 1;', LOOT.read_text(encoding='utf-8'), re.M)}
     prices = {name: int(cost) for name, cost in
               re.findall(r'- Item: (\w+)\n        Price: (\d+)\n', CASH.read_text(encoding='utf-8'))}
-    names, support, entries = skill_names(), supporters(), []
+    names, support, worn, entries = skill_names(), supporters(), wearers(), []
     for m in re.finditer(r'^  - Id: (61\d{3})\n    AegisName: (\w+)\n    Name: (.*)\n',
                          ITEM_DB.read_text(encoding='utf-8'), re.M):
         item_id = int(m[1])
@@ -968,7 +988,8 @@ def write_browser():
             continue
         skills = [skill for skill, uniques in support.items() if m[3].strip('"') in uniques]
         entry = {'id': item_id, 'tier': tier(levels[item_id]), 'skills': sorted(names.get(s, s) for s in skills),
-                 'classes': [job.replace('_', ' ') for job, own in TARGETS.items() if set(own) & set(skills)]}
+                 'classes': [job.replace('_', ' ') for job, own in TARGETS.items()
+                             if set(own) & set(skills) and in_group(job, worn.get(m[3].strip('"'), {'All'}))]}
         if m[2] in prices:
             entry['price'] = prices[m[2]]
         if item_id in exclusive:
@@ -979,7 +1000,7 @@ def write_browser():
 
 
 def write_doc():
-    skills, support = skill_names(), supporters()
+    skills, support, worn = skill_names(), supporters(), wearers()
     lines = ['# Uniques by skill', '',
              'Every skill a build can grow around should have a unique that changes how it plays. This lists those '
              'skills', 'by class and the uniques that support each. The skill uniques come from deploy/uniques/spec.py '
@@ -989,7 +1010,7 @@ def write_doc():
     for job, targets in TARGETS.items():
         lines += ['## %s' % job.replace('_', ' '), '', '| Skill | Uniques |', '| --- | --- |']
         for skill in targets:
-            names = support.get(skill, [])
+            names = [name for name in support.get(skill, []) if in_group(job, worn.get(name, {'All'}))]
             missing += not names
             lines.append('| %s | %s |' % (skills.get(skill, skill), ', '.join(sorted(set(names))) or '-'))
         lines.append('')

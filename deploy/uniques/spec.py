@@ -15,8 +15,9 @@ Each Unique has:
   100 and up) has none: its bonuses are fixed (fixed()), and it takes fused affixes instead (F_Fuse in crafting.txt);
 - step: what an endgame unique's effect becomes at +15, for the description. Its code asks F_UniqueStep;
 - event: the body of its case in F_UniqueEvent (npc/custom/uniques.txt). An on-skill trigger (autobonus3) sets
-  @skilltarget, @skillx and @skilly to where the skill landed. An endgame unique's runs once a cast, at the first
-  monster hit or where a ground skill lands; an older one's runs for every monster hit;
+  @skilltarget, @skillx and @skilly to where the skill landed: for a cast's first hit, the monster it was cast on or a
+  ground skill's cell, and after that each monster hit. An endgame unique's runs once a cast, on that first hit; an
+  older one's runs for every monster hit;
 - kill: code run when its wearer kills a monster, with the corpse at .@x, .@y on .@map$. Item and zeny drops scale by
   .@drop, the monster's drop rate in percent (lower for a run's packs and the Bestiary's Echoes, #176);
 - labels: more labels for the Uniques NPC, for effects that run on a timer;
@@ -4330,6 +4331,48 @@ if (callfunc("F_UniqueStep", 61558))
         labels=echo("Mourner's Rosary: the curse Curse Explosion leaves.", 'OnMourner', 61559, 'mourner',
                     'callfunc "F_UniqueAreaCast", "SP_SOULCURSE", 2 + 3 * callfunc("F_UniqueStep", 61559),\n\t\t'
                     '@mournerx, @mournery, 2, 1, 0;')),
+    # Wave 3 (PROGRESSION.md, phase 7): three each for the Super Novice and the Summoner, dropped in the Tidefall like
+    # wave 2's. The Super Novice's borrow from the classes it never joined, and their bases fit nobody else.
+    # Super Novice
+    Unique(61560, "Understudy's Knife", 1246, 105, ['RG_BACKSTAP'], "It knows everyone else's lines by heart.",
+           fixed('weapon', 'STR', 'AGI') + [
+        ('Back Stab damage +30%', 'bonus2 bSkillAtk,"RG_BACKSTAP",30;'),
+        ('Every 4th Back Stab is followed by Sonic Blow Lv 10 on its target', on_skills(['RG_BACKSTAP'])),
+    ], step='every 3rd', event=every(61560, 4, 3, 'uniquecast "AS_SONICBLOW", 10, @skilltarget;'),
+        stats={'Attack': 150}),
+    Unique(61561, "Spendthrift's Cap", 5119, 105, ['MC_MAMMONITE'], 'Money is no object. It is ammunition.',
+           fixed('head', 'STR', 'AGI') + [
+        ('Mammonite damage +20%', 'bonus2 bSkillAtk,"MC_MAMMONITE",20;'),
+        ('Mammonite also strikes up to 2 more monsters within 2 cells of its target, for no extra zeny',
+         on_skills(['MC_MAMMONITE'])),
+    ], step='up to 4 more', event=step(61561) + area('MC_MAMMONITE', lv('MC_MAMMONITE'), 2, '2 + 2 * .@up')),
+    Unique(61562, 'Unlikely Vow', 2628, 105, ['CR_HOLYCROSS'], 'Sworn by someone nobody expected to keep it.',
+           fixed('accessory', 'STR', 'DEX') + [
+        ('Each Holy Cross strengthens the next ones: Holy Cross damage +10% for 5 seconds, stacking up to 5 times',
+         on_skills(['CR_HOLYCROSS']) + '\nbonus2 bSkillAtk,"CR_HOLYCROSS",10*@charge61562;'),
+        (None, 'if (getrefine() >= 15) bonus2 bSubRace,RC_All,2*@charge61562;'),
+    ], step='each stack also cuts damage taken from monsters by 2%',
+        event='callfunc "F_UniqueCharge", 61562, 5, 5, "Vow";'),
+    # Summoner
+    Unique(61563, 'Crowcall Foxtail', 1686, 105, ['SU_PICKYPECK'],
+           'Wave it once, and something with a beak takes an interest.', fixed('weapon', 'STR', 'DEX') + [
+        ('Picky Peck damage +30%', 'bonus2 bSkillAtk,"SU_PICKYPECK",30;'),
+        ('Every 4th Picky Peck sets off Lunatic Carrot Beat Lv 5 on its target', on_skills(['SU_PICKYPECK'])),
+    ], step='every 3rd', event=every(61563, 4, 3, 'uniquecast "SU_LUNATICCARROTBEAT", 5, @skilltarget;'),
+        stats={'Attack': 150}),
+    Unique(61564, 'Carrotpatch Cloak', 2503, 105, ['SU_LUNATICCARROTBEAT'],
+           'Something is always burrowing toward it.', fixed('garment', 'STR', 'DEX') + [
+        ('Lunatic Carrot Beat cooldown -3 seconds', 'bonus2 bSkillCooldown,"SU_LUNATICCARROTBEAT",-3000;'),
+        ('Lunatic Carrot Beat drags up to 6 monsters within 4 cells onto its target. Bosses hold their ground',
+         on_skills(['SU_LUNATICCARROTBEAT'])),
+    ], step='up to 10 monsters', event='callfunc "F_UniquePull", @skillx, @skilly, 4, '
+                                       '6 + 4 * callfunc("F_UniqueStep", 61564), @skillx, @skilly;'),
+    Unique(61565, "Clawkeeper's Bell", 2611, 105, ['SU_SCRATCH'], 'The bell is a warning. The claws are not.',
+           fixed('accessory', 'STR', 'DEX') + [
+        ('Scratch damage +20%', 'bonus2 bSkillAtk,"SU_SCRATCH",20;'),
+        ('After Scratch, Picky Peck has no cast time for 5 seconds', on_skills(['SU_SCRATCH'])),
+    ], step='8 seconds', event='''bonus_script "{ bonus2 bVariableCastrate,\\"SU_PICKYPECK\\",-100; bonus2 bFixedCastrate,\\"SU_PICKYPECK\\",-100; }",
+	5 + 3 * callfunc("F_UniqueStep", 61565), 1|8|1024, 1;'''),
     # Bangungot Hospital (npc/custom/relics.txt): its boss's own trick, the Pillar of Spirit that heals him, for the
     # wearer. The pillar is where the last of eight kills fell, so it rewards holding a spot.
     Unique(61517, "Night Nurse's Lamp", 2611, 105, [], "The ward it lit never did get back to sleep.", [
@@ -4748,6 +4791,8 @@ TARGETS = {
     'Rebellion': ['RL_FIREDANCE', 'GS_DESPERADO', 'GS_RAPIDSHOWER'],
     'Star_Emperor': ['SJ_PROMINENCEKICK', 'SJ_FULLMOONKICK', 'SJ_FLASHKICK'],
     'Soul_Reaper': ['SP_SPA', 'SL_SMA', 'SP_CURSEEXPLOSION'],
+    'Super_Novice': ['RG_BACKSTAP', 'MC_MAMMONITE', 'CR_HOLYCROSS'],
+    'Summoner': ['SU_PICKYPECK', 'SU_LUNATICCARROTBEAT', 'SU_SCRATCH'],
 }
 
 

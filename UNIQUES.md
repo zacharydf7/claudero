@@ -495,3 +495,19 @@ deploy/uniques/build.py); the rest are hand-written in db/import/item_db.yml and
 | Espa | Cowl of Restless Souls, Ferryman's Lantern |
 | Esma | Cowl of Restless Souls, Spiritbinder's Rod |
 | Curse Explosion | Mourner's Rosary |
+
+## Super Novice
+
+| Skill | Uniques |
+| --- | --- |
+| Back Stab | Understudy's Knife |
+| Mammonite | Spendthrift's Cap |
+| Holy Cross | Unlikely Vow |
+
+## Summoner
+
+| Skill | Uniques |
+| --- | --- |
+| Picky Peck | Crowcall Foxtail |
+| Lunatic Carrot Beat | Carrotpatch Cloak |
+| Scratch | Clawkeeper's Bell |

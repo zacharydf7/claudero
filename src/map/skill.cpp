@@ -1596,6 +1596,10 @@ int32 skill_onskillusage(map_session_data *sd, block_list *bl, uint16 skill_id, 
 	if( sd == nullptr || !skill_id )
 		return 0;
 
+	// Lunatic Carrot Beat runs as this second version of itself, which no item's bonus names.
+	if (skill_id == SU_LUNATICCARROTBEAT2)
+		skill_id = SU_LUNATICCARROTBEAT;
+
 	for (auto &it : sd->autospell3) {
 		if (it.trigger_skill != skill_id)
 			continue;
@@ -1688,13 +1692,18 @@ int32 skill_onskillusage(map_session_data *sd, block_list *bl, uint16 skill_id, 
 		// Player
 		if (!sd->autobonus3.empty()) {
 			// The autobonus scripts of uniques (npc/custom/uniques.txt) read where the skill landed: its target, or
-			// for a ground skill its cell.
-			pc_setreg(sd, add_str("@skilltarget"), bl ? bl->id : 0);
-			pc_setreg(sd, add_str("@skillx"), bl ? bl->x : x);
-			pc_setreg(sd, add_str("@skilly"), bl ? bl->y : y);
-			// Every monster hit triggers this, and so do a ground skill's ticks and delayed hits. The first one of a
-			// cast sets @skillcast, for effects that count casts.
+			// for a ground skill its cell. Every monster hit triggers this, and so do a ground skill's ticks and delayed
+			// hits. The first one of a cast sets @skillcast, for effects that count casts.
 			bool first = sd->skill_cast_new == skill_id;
+			block_list* target = bl;
+			// A splash hits its monsters in no set order, so the first one may not be the one the skill was cast on.
+			if (first && sd->ud.skill_id == skill_id && (skill_get_inf(skill_id) & INF_ATTACK_SKILL)) {
+				if (block_list* aimed = map_id2bl(sd->ud.skilltarget); aimed != nullptr)
+					target = aimed;
+			}
+			pc_setreg(sd, add_str("@skilltarget"), target ? target->id : 0);
+			pc_setreg(sd, add_str("@skillx"), target ? target->x : x);
+			pc_setreg(sd, add_str("@skilly"), target ? target->y : y);
 			if (first) {
 				sd->skill_cast_new = 0;
 				// Some ground skills hit a monster at once, before their cell counts as where they landed.

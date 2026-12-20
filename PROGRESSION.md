@@ -163,8 +163,8 @@ contradicts it, and then the decision rules pick the change.
 - **New endgame skill uniques, in waves:** wave 1 has three for each of the 13 core third classes, one for each of the
   class's top three skills in the phase 1 calculator, so 39 in all (the 14 rebuilt ones among them). They drop where
   each class's endgame starts and re-forge into later bands. Wave 2 covers Kagerou and Oboro (who share three),
-  Rebellion, Star Emperor and Soul Reaper, and wave 3 the fourth classes, Super Novice and Summoner. Every one changes
-  how its skill plays (goal 3).
+  Rebellion, Star Emperor and Soul Reaper, and wave 3 the Super Novice and the Summoner. The fourth classes get theirs
+  with the first band they can enter, since they start at level 200. Every one changes how its skill plays (goal 3).
 - **A unique tied to particular skills fits only the jobs that have them** (#204): those it strengthens or reacts to when
   the wearer uses them, or if its script names none, the ones it was made for. A job qualifies if the skill tree gives
   it, or a class it advanced from, at least one of those skills; Plagiarism and Reproduce don't count. If only reborn
@@ -468,11 +468,12 @@ Playtest: the owner spends an evening in Memory Instances. Is there a reason to 
 
 ### Phase 7: mythics and later waves (L, ongoing)
 
-Builds: mythics rebuilt for Renewal, wave 2 for the expanded classes, wave 3 for the fourth classes, Super Novice and
-Summoner, and new bands' uniques and stones as each band opens.
+Builds: mythics rebuilt for Renewal, wave 2 for the expanded classes, wave 3 for the Super Novice and the Summoner, and
+new bands' uniques and stones as each band opens, the fourth classes' among them.
 
 - [x] Each mythic lands at about 1.5 times its class's best unique build in the calculator
 - [x] Wave 2: Kagerou and Oboro, Rebellion, Star Emperor and Soul Reaper have their uniques, which only they can wear
+- [x] Wave 3: the Super Novice and the Summoner have theirs, and Foxtail staves drop, so a Summoner has a weapon
 - [ ] Every class has skill uniques in every band it can enter
 
 Playtest: one per wave, on the newest class covered.

@@ -1790,6 +1790,12 @@ OnInit:
 	.Marks[61557] = 525;	// Ferryman's Lantern
 	.Marks[61558] = 525;	// Cowl of Restless Souls
 	.Marks[61559] = 525;	// Mourner's Rosary
+	.Marks[61560] = 525;	// Understudy's Knife
+	.Marks[61561] = 525;	// Spendthrift's Cap
+	.Marks[61562] = 525;	// Unlikely Vow
+	.Marks[61563] = 525;	// Crowcall Foxtail
+	.Marks[61564] = 525;	// Carrotpatch Cloak
+	.Marks[61565] = 525;	// Clawkeeper's Bell
 	// End of Celestial uniques' prices.
 	// Act uniques that re-forge (F_NextStep), for older skills that still rank among a third class's top three, written
 	// by deploy/uniques/build.py.
@@ -2981,6 +2987,47 @@ function	script	F_UniqueEvent	{
 		@mournery = @skilly;
 		deltimer "Uniques::OnMourner";
 		addtimer 100, "Uniques::OnMourner";
+		break;
+	case 61560:	// Understudy's Knife
+		if (@uniquecast || !@skillcast)
+			break;
+		.@up = callfunc("F_UniqueStep", 61560);
+		if (++@n61560 >= 4 - .@up) {
+			@n61560 = 0;
+			uniquecast "AS_SONICBLOW", 10, @skilltarget;
+		}
+		break;
+	case 61561:	// Spendthrift's Cap
+		if (@uniquecast || !@skillcast)
+			break;
+		.@up = callfunc("F_UniqueStep", 61561);
+		callfunc "F_UniqueAreaCast", "MC_MAMMONITE", max(1, getskilllv("MC_MAMMONITE")),
+			@skillx, @skilly, 2, 2 + 2 * .@up, @skilltarget;
+		break;
+	case 61562:	// Unlikely Vow
+		if (@uniquecast || !@skillcast)
+			break;
+		callfunc "F_UniqueCharge", 61562, 5, 5, "Vow";
+		break;
+	case 61563:	// Crowcall Foxtail
+		if (@uniquecast || !@skillcast)
+			break;
+		.@up = callfunc("F_UniqueStep", 61563);
+		if (++@n61563 >= 4 - .@up) {
+			@n61563 = 0;
+			uniquecast "SU_LUNATICCARROTBEAT", 5, @skilltarget;
+		}
+		break;
+	case 61564:	// Carrotpatch Cloak
+		if (@uniquecast || !@skillcast)
+			break;
+		callfunc "F_UniquePull", @skillx, @skilly, 4, 6 + 4 * callfunc("F_UniqueStep", 61564), @skillx, @skilly;
+		break;
+	case 61565:	// Clawkeeper's Bell
+		if (@uniquecast || !@skillcast)
+			break;
+		bonus_script "{ bonus2 bVariableCastrate,\"SU_PICKYPECK\",-100; bonus2 bFixedCastrate,\"SU_PICKYPECK\",-100; }",
+			5 + 3 * callfunc("F_UniqueStep", 61565), 1|8|1024, 1;
 		break;
 	case 61547:	// Vest of the Borrowed Hour
 		if (@uniquecast)
