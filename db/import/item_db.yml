@@ -1438,6 +1438,37 @@ Body:
       bonus bMatkRate,3;
       bonus2 bSubEle,Ele_Wind,15;
       bonus4 bAutoSpellWhenHit,"MG_LIGHTNINGBOLT",5,100,1;
+  - Id: 2277
+    Slots: 1
+    Jobs:
+      All: true
+    Script: |
+      bonus bInt,2;
+      bonus bMaxSPrate,5;
+      bonus bAtkRate,3;
+      bonus bMatkRate,3;
+      bonus2 bSubEle,Ele_Dark,15;
+      bonus5 bAutoSpellWhenHit,"AL_HEAL",5,100,BF_WEAPON|BF_MAGIC,0;
+  # Bangungot Hospital's official rewards, which its relics buy (npc/custom/relics.txt, #193), scaled to its level. The
+  # boots officially quicken at +12, past our refining.
+  - Id: 2492
+    Defense: 30
+    EquipLevelMin: 100
+    Script: |
+      .@r = getrefine();
+      bonus bMaxHPrate,10;
+      bonus bMdef,10 + .@r;
+      bonus2 bResEff,Eff_Sleep,10000;
+      if (.@r >= 9)
+         bonus bSpeedRate,25;
+  - Id: 2911
+    EquipLevelMin: 100
+    Script: |
+      bonus bInt,4;
+      bonus bMaxSPrate,10;
+      bonus bHealPower,15;
+      bonus bHealPower2,15;
+      bonus bAddItemHealRate,15;
   # Crafting shards (npc/custom/crafting.txt), dropped by npc/custom/loot.txt; also a currency between players, so NPC
   # shops don't buy them. Client names and sprites are in client-patch/SystemEN/itemInfo_C.lua. Shards show a pillar
   # of light when dropped: blue for the common Awakening Shard, green for rarer ones and red for the rarest.
@@ -3965,6 +3996,15 @@ Body:
       Costume_Head_Top: true
     ArmorLevel: 1
     View: 567
+  - Id: 60276
+    AegisName: C_Nurse_Cap_Sewn
+    Name: Costume Nurse Cap
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+    ArmorLevel: 1
+    View: 64
   # The Ventures' mastery costumes (npc/custom/hatter.txt): the Hatter sews one free for an account with all five of a
   # Venture's stars. They can go in Kafra storage, so the account's characters can share them, but can't be traded.
   - Id: 60214
@@ -24678,6 +24718,31 @@ Body:
       bonus2 bAddClass,Class_Boss,12;
       bonus bAtkRate,20;
       autobonus "{ bonus bAtkRate,10; bonus bAspdRate,10; }",80,6000,BF_WEAPON,"{ specialeffect2 EF_POTION_BERSERK; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61517
+    AegisName: Night_Nurses_Lamp
+    Name: Night Nurse's Lamp
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 105
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      bonus bAllStats,4;
+      bonus bMaxHPrate,10; bonus bMaxSPrate,10;
+      if (@pillarnear) { bonus bNoCastCancel; bonus bAtkRate,10; bonus bMatkRate,10; }
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -63224,6 +63289,60 @@ Body:
       bonus2 bAddClass,Class_Boss,12;
       bonus bAtkRate,20;
       autobonus "{ bonus bAtkRate,10; bonus bAspdRate,10; }",80,6000,BF_WEAPON,"{ specialeffect2 EF_POTION_BERSERK; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 685171
+    AegisName: Night_Nurses_Lamp_S1
+    Original: Night_Nurses_Lamp
+    Name: Night Nurse's Lamp
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 105
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      bonus bAllStats,4;
+      bonus bMaxHPrate,10; bonus bMaxSPrate,10;
+      if (@pillarnear) { bonus bNoCastCancel; bonus bAtkRate,10; bonus bMatkRate,10; }
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 685172
+    AegisName: Night_Nurses_Lamp_S2
+    Original: Night_Nurses_Lamp
+    Name: Night Nurse's Lamp
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 105
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      bonus bAllStats,4;
+      bonus bMaxHPrate,10; bonus bMaxSPrate,10;
+      if (@pillarnear) { bonus bNoCastCancel; bonus bAtkRate,10; bonus bMatkRate,10; }
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";

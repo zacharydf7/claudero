@@ -95,7 +95,8 @@ Uniques come in five tiers. Each tier rolls once per kill, but only on monsters 
 - **Tier 4, Legendary** (orange): monsters of level 60 and up, about one kill in 100,000.
 - **Tier 5, Celestial** (teal): monsters of level 100 and up, but no tier roll yet. For now, the only Tier 5 uniques
   are Emberfall's exclusive ones (see Exclusive uniques below), and to wear one you need the base level of the monster
-  that drops it.
+  that drops it, and Bangungot Hospital's Night Nurse's Lamp, worn from level 105 (see the
+  [Relics guide](/guide/relics)).
 
 Each unique also has a lowest monster level, so a monster drops only uniques it's high enough level for. Elites roll
 0.5% for each of the first three tiers and 0.1% for Tier 4. Mini-bosses roll 1.5% for Tier 2, 1% for Tier 3 and

@@ -15,7 +15,9 @@ import { Game } from "../src/calc/game.ts";
 import { SKILLS } from "../src/calc/skills.ts";
 import { LAYERS, layerValues } from "../src/calc/layers.ts";
 import { runScript, type BonusCall, type ScriptContext } from "../src/calc/script.ts";
-import { geometricTimes, materialRows, refineNeed } from "../src/calc/pace.ts";
+import { geometricTimes, materialRows, refineNeed, relicTimes } from "../src/calc/pace.ts";
+import { loadRelics } from "../src/relics.ts";
+import { loadRuns, runMinutes } from "../src/calc/runs.ts";
 import {
   Bonuses, type Build, computeStatus, ownMastery, savedAccountLayer, type Status, trainedClass,
 } from "../src/calc/status.ts";
@@ -861,6 +863,24 @@ test("geometricTimes_ShouldGiveMedianAndUnluckyTries_WhenGivenAChance", () => {
   // At 10% a try, half of players succeed by try 7 and nine in ten by try 22.
   assert.deepEqual(geometricTimes(0.1, 1), { median: 7, p90: 22 });
   assert.deepEqual(geometricTimes(0, 1), { median: Infinity, p90: Infinity });
+});
+
+test("runMinutes_ShouldUseTheKindsOwnMedian_WhenItHasThreeClears", () => {
+  const runs = { logged: { A4Deep: [60, 600, 120], A5Deep: [1200] }, before: { V1Feast: [60], V2Mines: [300, 180] } };
+  assert.equal(runMinutes(runs, "A4Deep"), 2);
+  // One clear of its own isn't enough, so the family's count: 60, 120, 600 and 1,200 seconds.
+  assert.equal(runMinutes(runs, "A5Deep"), 6);
+  assert.equal(runMinutes(runs, "V8Abbey"), 3);
+  assert.throws(() => runMinutes(runs, "Mem4"), /No clear of Mem4/);
+});
+
+test("relicTimes_ShouldTakeTenClearsAndFifteenHoursAtMost_WhenGivenTheLoggedClears", () => {
+  const times = relicTimes(game, loadRuns(), loadRelics());
+  assert.equal(times.length, 4);
+  for (const time of times) {
+    assert.ok(time.clears >= 10, `${time.name}: ${time.clears} clears`);
+    assert.ok(time.hours <= 15, `${time.name}: ${time.hours} hours`);
+  }
 });
 
 test("materialRows_ShouldKeepEachSupplyWithinTheRule_WhenGivenTheSavedBenchmarks", () => {

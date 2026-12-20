@@ -5,18 +5,26 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { BANDS, type Benchmark } from "./benchmark.ts";
 import { Game } from "./game.ts";
-import { exclusiveTimes, hours, killsPerHour, marksPerHour, materialRows, PACE, skillUniqueTimes } from "./pace.ts";
+import {
+  exclusiveTimes, hours, killsPerHour, marksPerHour, materialRows, PACE, relicTimes, skillUniqueTimes,
+} from "./pace.ts";
+import { loadRelics } from "../relics.ts";
+import { loadRuns, runMinutes } from "./runs.ts";
 
 const game = Game.load();
 const benchmarks: Benchmark[] = JSON.parse(readFileSync(new URL("benchmarks.json", import.meta.url), "utf8"));
 const skillUniques = skillUniqueTimes(game, benchmarks);
-const exclusives = exclusiveTimes(game, benchmarks);
+const runs = loadRuns();
+const relics = loadRelics();
+const exclusives = exclusiveTimes(game, benchmarks, runs, relics);
+const relicRewards = relicTimes(game, runs, relics);
 const materials = materialRows(game, benchmarks);
 const finite = (value: number) => Number.isFinite(value) ? Math.round(value * 100) / 100 : null;
 writeFileSync(new URL("pace.json", import.meta.url), JSON.stringify({
   assumptions: PACE,
   chase: [...skillUniques, ...exclusives].map((c) => ({ ...c, median: finite(c.median), p90: finite(c.p90),
     sure: c.sure === undefined ? undefined : finite(c.sure) })),
+  relics: relicRewards.map((r) => ({ ...r, hours: finite(r.hours) })),
   materials: materials.map((m) => ({ ...m, ratio: finite(m.ratio) })),
 }, null, 1) + "\n");
 
@@ -34,10 +42,14 @@ for (const c of skillUniques) {
     `${hours(c.p90)} | ${c.sure === undefined ? "not sold" : hours(c.sure)} | ${c.source} |`);
 }
 lines.push("", "## Exclusive uniques, Venture chase uniques and mythics", "",
-  "| Unique | Kind | Median | 90th percentile | Source |", "| --- | --- | --- | --- | --- |");
+  "| Unique | Kind | Median | 90th percentile | With relics | Source |", "| --- | --- | --- | --- | --- | --- |");
 for (const c of [...exclusives].sort((a, b) => a.median - b.median)) {
-  lines.push(`| ${c.name} | ${c.kind} | ${hours(c.median)} | ${hours(c.p90)} | ${c.source} |`);
+  lines.push(`| ${c.name} | ${c.kind} | ${hours(c.median)} | ${hours(c.p90)} | ` +
+    `${c.sure === undefined ? "-" : hours(c.sure)} | ${c.source} |`);
 }
+lines.push("", `## Relics (a ${relics.instance} run takes ${runMinutes(runs, relics.run).toFixed(1)} minutes)`, "",
+  "| Reward | Clears | Hours |", "| --- | --- | --- |",
+  ...relicRewards.map((r) => `| ${r.name} | ${r.clears} | ${hours(r.hours)} |`));
 lines.push("", `## Upgrade materials (need: ${PACE.refinedPieces} pieces to +10 in ${PACE.bandHours} hours)`, "",
   "| Band | Material | Drop a kill | Income an hour | Need an hour | Ratio | Sources |",
   "| --- | --- | --- | --- | --- | --- | --- |");

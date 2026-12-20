@@ -4,7 +4,8 @@
 //= Fortune charges (ENDGAME.md, section 9). The account gains six a day and banks up to 42. Each share of a Waystone
 //= chest (DeepChest, instances.txt) uses a charge while one is left, unless the account saves its charges at the Star
 //= Atlas. A charged share draws twice as much and adds a targeted cache: the player picks a weapon, armor, an
-//= accessory, a charm, a card of the run's monsters or shards, and what's inside is still random.
+//= accessory, a charm, a card of the run's monsters or shards, and what's inside is still random. A charge also opens
+//= the boss's chest in a Memory Instance that pays relics (F_MemChest in relics.txt).
 //============================================================
 
 // callfunc("F_Fortune"): the account's charges, after adding six for each day (UTC) since they were last counted, up
@@ -26,12 +27,15 @@ function	script	F_FortuneReady	{
 	return callfunc("F_Fortune") > 0;
 }
 
-// callfunc("F_FortunePick"): asks a player whose share of a Waystone chest will use a charge what its cache should
-// hold, before anything is taken, so a Cancel costs nothing. Returns the pick (1 to 6) for F_FortuneCache.
+// callfunc("F_FortunePick"{, <intro>}): asks a player whose share of a Waystone chest will use a charge what its cache
+// should hold, before anything is taken, so a Cancel costs nothing. Returns the pick (1 to 6) for F_FortuneCache. With
+// <intro> false it only shows the menu, for a chest with words of its own (F_MemChest in relics.txt).
 function	script	F_FortunePick	{
-	mes "^0000FFFortune:^000000 a charge will double your finds, and a cache waits under the rest. " +
-		"Pick what it holds.";
-	next;
+	if (getarg(0, true)) {
+		mes "^0000FFFortune:^000000 a charge will double your finds, and a cache waits under the rest. " +
+			"Pick what it holds.";
+		next;
+	}
 	.@c = select("A weapon:A piece of armor:An accessory:A charm:A card from this memory's monsters:Shards");
 	mes "[" + strnpcinfo(1) + "]";
 	return .@c;

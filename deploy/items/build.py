@@ -2,6 +2,7 @@
 it ("Used for") and where it comes from besides the monsters' drop lists ("Obtained from"). It reads:
 - portal/src/acts.json and events.json (deploy/acts/build.py): the items fetch quests take;
 - portal/src/hall.json (deploy/hall/build.py): the Guild Hall's materials and their Supplies;
+- portal/src/relics.json (deploy/relics/build.py): the relic exchange;
 - portal/src/adventures.json and database.json: the Ventures' names, map names and shop prices;
 - the scripts npc/scripts_custom.conf loads: quest rewards (the bounties and wave events too), the Hatter, the
   Artisan's jobs (crafting.txt, refiner.txt, marks.txt), the Armory, the Camp Cooks, the card album,
@@ -50,6 +51,7 @@ EVERY_CAMP = 'Every camp'
 CAMPS = [f'a{act}_camp' for act in range(1, 6)]
 LUTIE = 'Lutie, in December'
 ALBUM = 'Album Keeper, every camp'
+DUST = 60006  # Shard Dust
 GETITEM = re.compile(r'getitem (\d+), (\d+);')
 
 
@@ -188,6 +190,20 @@ def hatter(tables, ventures):
                                                note=f'free for all five stars in {ventures[venture]}'))
     album = int(re.search(r'\.AlbumCostume = (\d+);', body)[1])
     tables.sources[album].append(row('Hatter', EVERY_CAMP, note='free once every album set of all five acts is full'))
+
+
+def relics(tables, data):
+    """The relic exchange (deploy/relics/build.py), and what each clear and chest pays."""
+    guide = "Old Delver, Hunter's Rest"
+    for reward in data['rewards']:
+        base = [[reward['base'], 1]] if 'base' in reward else []
+        tables.trade('Relics', guide, reward['price'] + base, reward['id'])
+    for relic in data['relics']:
+        tables.trade('Relics', guide, [[relic['id'], 1]], DUST, amount=relic['dust'])
+    paid, amount = data['pays']
+    tables.sources[paid].append(row(data['instance'], 'Every clear', amount=amount, note='for each player inside'))
+    tables.sources[paid].append(row(data['instance'], 'The locked chest', amount=data['chest'],
+                                    note='for a Fortune charge'))
 
 
 def christmas(tables):
@@ -502,6 +518,7 @@ def render():
     quests(tables, quest_list)
     hatter(tables, ventures)
     christmas(tables)
+    relics(tables, load('relics.json'))
     hall(tables, load('hall.json'))
     artisan(tables)
     armory(tables)

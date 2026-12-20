@@ -374,11 +374,11 @@ Builds: the relic exchange at Bangungot's guide (Bayani Boots, the tattoo, a Hat
 unlimited entry, the bonus chest on a Fortune charge, and the exchange on the portal with relic balances, prices and
 hours to each item.
 
-- [ ] Every relic has a Shard Dust exit
-- [ ] The pace simulation takes each kind of run's length from logged clear times instead of its 15-minute guess, and
+- [x] Every relic has a Shard Dust exit
+- [x] The pace simulation takes each kind of run's length from logged clear times instead of its 15-minute guess, and
   Venture boss drops are retuned where a shorter run makes them too common
-- [ ] The pace simulation puts the median player at the exchange's top item within about 15 hours
-- [ ] Clear times and spending are logged for review
+- [x] The pace simulation puts the median player at the exchange's top item within about 15 hours
+- [x] Clear times and spending are logged for review
 
 Playtest: the owner runs Bangungot three times. Does each clear feel worth it? Is the next purchase in sight?
 

@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { slotCards } from "./accountViews.ts";
 import type { Database, DbItem } from "./database.ts";
+import { GEAR_LOCKER } from "./lockers.ts";
 import type { AccountCharacter, ItemHolding, ItemStack } from "./store.ts";
 
 /** A family of bonuses as bonuses.txt adds it. */
@@ -249,12 +250,12 @@ export interface CraftChoices {
   offering: number | null;
 }
 
-/** How many of an item `character` has in its bag and Kafra storage, as F_Have counts them. */
+/** How many of an item `character` has in its bag, Kafra storage and bought lockers, as F_Have counts them. */
 export const haveIn = (holdings: ItemHolding[], character: AccountCharacter) => (id: number) => holdings
-  .filter((h) => h.itemId === id && (h.place === "storage" || (h.place === "inventory"
-    && h.character === character.name))).reduce((sum, h) => sum + h.amount, 0);
+  .filter((h) => h.itemId === id && (h.place === "storage" || (h.place === "locker" && h.tab !== GEAR_LOCKER)
+    || (h.place === "inventory" && h.character === character.name))).reduce((sum, h) => sum + h.amount, 0);
 
-/** The Artificer's choices for a worn item, with `have` counting a catalyst in the bag and Kafra storage (F_Have). */
+/** The Artificer's choices for a worn item, with `have` counting a catalyst as haveIn does. */
 export function craftChoices(data: CraftingData, db: Database, stack: ItemStack, have: (id: number) => number):
   CraftChoices | null {
   const review = reviewGear(data, db, stack);

@@ -1,0 +1,196 @@
+//===== Relics ===============================================
+//= The relic exchange (#193): a Memory Instance's exclusive drops, its relics, trade at the camp's instance guide
+//= (F_MemInst in memory_instances.txt) and on the portal (webrequests.txt) for the instance's own rewards, or for
+//= Shard Dust at a loss. Bangungot Hospital is the first. Each clear pays its relics to everyone inside (F_MemClear),
+//= and the boss's chest pays more for a Fortune charge (F_MemChest).
+//= Each trade goes to the NPC log, with the clears, to tune the prices by (PROGRESSION.md, phase 2b).
+//= deploy/relics/build.py copies the tables below to the portal, so rerun it after changing them.
+//============================================================
+
+-	script	Relics	-1,{
+	end;
+
+OnInit:
+	// Each relic and the Shard Dust the guide pays for one: Ancient Grudge, Bangungot Doll, Piece of Bangungot's
+	// Spirit. A run's relics come to about half the dust that hunting brings in the same time.
+	setarray .Relics, 6499, 6517, 6524;
+	setarray .Dust, 1, 5, 15;
+	// What the guide trades for them: each reward, its price as "relic,amount,...", and the plain item it's made from,
+	// if any. Night Nurse's Lamp, Bayani Bangungot Boots of Nightmare, Bangungot Agimat Tattoo.
+	setarray .Rewards, 61517, 2492, 2911;
+	setarray .Price$, "6499,300", "6499,60,6524,2", "6499,60,6517,3";
+	setarray .Base, 0, 2491, 0;
+	end;
+}
+
+// F_RelicPrice <reward's index>: the reward's price in words.
+function	script	F_RelicPrice	{
+	explode(.@cost$, getelementofarray(getvariableofnpc(.Price$, "Relics"), getarg(0)), ",");
+	.@base = getelementofarray(getvariableofnpc(.Base, "Relics"), getarg(0));
+	for (.@i = 0; .@i < getarraysize(.@cost$); .@i += 2) {
+		if (.@i)
+			.@text$ += .@base || .@i + 2 < getarraysize(.@cost$) ? ", " : " and ";
+		.@text$ += .@cost$[.@i + 1] + " " + getitemname(atoi(.@cost$[.@i]));
+	}
+	if (.@base)
+		.@text$ += " and a plain " + getitemname(.@base);
+	return .@text$;
+}
+
+// F_WebRelicBuy "<reward>": trades the attached player's relics for the reward, taking them from the bag, Kafra storage
+// and bought lockers (F_Have, F_Take) and putting it in the bag. The item a reward is made from must be in the bag,
+// with no refine, cards or bonuses, so nothing put into one is lost. Returns what happened, and sets @web_ok on a
+// trade. The guide calls it too.
+function	script	F_WebRelicBuy	{
+	.@item = atoi(getarg(0));
+	copyarray .@rewards, getvariableofnpc(.Rewards, "Relics"), getarraysize(getvariableofnpc(.Rewards, "Relics"));
+	.@i = inarray(.@rewards, .@item);
+	if (.@i < 0)
+		return "That isn't one of the relic exchange's rewards.";
+	.@price$ = callfunc("F_RelicPrice", .@i);
+	.@base = getelementofarray(getvariableofnpc(.Base, "Relics"), .@i);
+	explode(.@cost$, getelementofarray(getvariableofnpc(.Price$, "Relics"), .@i), ",");
+	// The engine can't count or take from a storage window that's open.
+	if (storagecountitem(atoi(.@cost$[0])) < 0)
+		return "Close your Kafra storage in the game, then trade again.";
+	for (.@c = 0; .@c < getarraysize(.@cost$); .@c += 2)
+		.@short += F_Have(atoi(.@cost$[.@c])) < atoi(.@cost$[.@c + 1]);
+	if (.@base)
+		.@short += !countitem3(.@base, 1, 0, 0, 0, 0, 0, 0, .@none, .@none, .@none);
+	if (.@short)
+		return getitemname(.@item) + " takes " + .@price$
+			+ (.@base ? ", which must be in your bag with no refine, cards or bonuses" : "") + ".";
+	if (!checkweight(.@item, 1))
+		return "That's too much to carry. Make some room first.";
+	for (.@c = 0; .@c < getarraysize(.@cost$); .@c += 2)
+		F_Take(atoi(.@cost$[.@c]), atoi(.@cost$[.@c + 1]));
+	if (.@base)
+		delitem3 .@base, 1, 1, 0, 0, 0, 0, 0, 0, .@none, .@none, .@none;
+	if (.@item >= 61000 && .@item < 62000)
+		callfunc "F_GetUnique", .@item;
+	else
+		getitem .@item, 1;
+	logmes "Relic trade: " + .@price$ + " for " + getitemname(.@item);
+	@web_ok = 1;
+	return getitemname(.@item) + " for " + .@price$ + ".";
+}
+
+// F_WebRelicDust "<relic>,<amount>": trades the attached player's relics for Shard Dust, as F_WebRelicBuy does for a
+// reward.
+function	script	F_WebRelicDust	{
+	explode(.@arg$, getarg(0), ",");
+	.@relic = atoi(.@arg$[0]);
+	.@n = atoi(.@arg$[1]);
+	copyarray .@relics, getvariableofnpc(.Relics, "Relics"), getarraysize(getvariableofnpc(.Relics, "Relics"));
+	.@i = inarray(.@relics, .@relic);
+	if (.@i < 0 || .@n < 1)
+		return "The guide doesn't pay dust for that.";
+	if (storagecountitem(.@relic) < 0)
+		return "Close your Kafra storage in the game, then trade again.";
+	.@have = F_Have(.@relic);
+	if (.@have < .@n)
+		return "You have " + .@have + " " + getitemname(.@relic) + ", not " + .@n + ".";
+	.@dust = .@n * getelementofarray(getvariableofnpc(.Dust, "Relics"), .@i);
+	if (!checkweight(60006, .@dust))
+		return "That much Shard Dust is too heavy to carry. Make some room first.";
+	F_Take(.@relic, .@n);
+	getitem 60006, .@dust;
+	logmes "Relic trade: " + .@n + " " + getitemname(.@relic) + " for " + .@dust + " Shard Dust";
+	@web_ok = 1;
+	return .@dust + " Shard Dust for " + .@n + " " + getitemname(.@relic) + ".";
+}
+
+// F_RelicMenu "<guide>": the guide's relic exchange.
+function	script	F_RelicMenu	{
+	.@guide$ = "[" + getarg(0) + "]";
+	copyarray .@relics, getvariableofnpc(.Relics, "Relics"), getarraysize(getvariableofnpc(.Relics, "Relics"));
+	copyarray .@dust, getvariableofnpc(.Dust, "Relics"), getarraysize(.@relics);
+	copyarray .@rewards, getvariableofnpc(.Rewards, "Relics"), getarraysize(getvariableofnpc(.Rewards, "Relics"));
+	mes .@guide$;
+	mes "Bangungot's relics are worth something to the right people. I can trade them for you. You have:";
+	for (.@i = 0; .@i < getarraysize(.@relics); .@i++)
+		mes "- " + getitemname(.@relics[.@i]) + ": " + F_Have(.@relics[.@i]);
+	next;
+	for (.@i = 0; .@i < getarraysize(.@rewards); .@i++)
+		.@menu$ += getitemname(.@rewards[.@i]) + ":";
+	.@pick = select(.@menu$ + "Shard Dust:Never mind") - 1;
+	if (.@pick > getarraysize(.@rewards))
+		close;
+	if (.@pick < getarraysize(.@rewards)) {
+		mes .@guide$;
+		mes "<ITEM>" + getitemname(.@rewards[.@pick]) + "<INFO>" + .@rewards[.@pick] + "</INFO></ITEM>";
+		mes "That takes " + callfunc("F_RelicPrice", .@pick) + ".";
+		if (getelementofarray(getvariableofnpc(.Base, "Relics"), .@pick))
+			mes "The plain one must be in your bag, with no refine, cards or bonuses.";
+		next;
+		if (select("Trade:Never mind") == 2)
+			close;
+		mes .@guide$;
+		mes callfunc("F_WebRelicBuy", .@rewards[.@pick] + "");
+		close;
+	}
+	.@menu$ = "";
+	for (.@i = 0; .@i < getarraysize(.@relics); .@i++)
+		.@menu$ += getitemname(.@relics[.@i]) + " - " + .@dust[.@i] + " dust each (you have " + F_Have(.@relics[.@i]) + "):";
+	.@pick = select(.@menu$ + "Never mind") - 1;
+	if (.@pick == getarraysize(.@relics))
+		close;
+	.@have = F_Have(.@relics[.@pick]);
+	mes .@guide$;
+	if (!.@have) {
+		mes "You have none of those.";
+		close;
+	}
+	mes "How many? You have " + .@have + ".";
+	next;
+	if (input(.@n, 1, .@have))
+		close;
+	mes .@guide$;
+	mes callfunc("F_WebRelicDust", .@relics[.@pick] + "," + .@n);
+	close;
+}
+
+// F_MemChest <instance>: the boss's chest in a Memory Instance that pays relics: one share for each player and run, for
+// a Fortune charge: more relics and a targeted cache (F_FortuneCache in fortune.txt). It asks first, so it doesn't
+// follow the Star Atlas's setting for Waystone chests.
+function	script	F_MemChest	{
+	.@relic = $@MemRelic[getarg(0)];
+	.@n = $@MemChestN[getarg(0)];
+	mes "[" + strnpcinfo(1) + "]";
+	if ('ChestGot[getcharid(0)]) {
+		mes "You've already had your share.";
+		close;
+	}
+	.@charges = callfunc("F_Fortune");
+	mes "It's locked tight, but a little fortune would open it. Inside are " + .@n + " " + getitemname(.@relic)
+		+ " and a cache of your choice.";
+	mes "^777777(It takes 1 Fortune charge. You have " + .@charges + ", and gain 6 each day.)^000000";
+	if (!.@charges)
+		close;
+	next;
+	if (select("Open it for 1 Fortune charge:Leave it") == 2)
+		close;
+	mes "[" + strnpcinfo(1) + "]";
+	// Room for the heaviest cache there is, four shards and the relics.
+	setarray .@id, callfunc("F_SideGear", 0, true, 0, true), 60003, 60005, 60007, 60008, .@relic;
+	setarray .@amount, 1, 1, 1, 1, 1, .@n;
+	if (!checkweight2(.@id, .@amount)) {
+		mes "You're carrying too much for what's inside. Make some room and come back.";
+		close;
+	}
+	mes "Pick what the cache holds.";
+	next;
+	.@cache = callfunc("F_FortunePick", false);
+	// Checked again: the menu leaves time to open the chest from another window or spend the charge elsewhere.
+	if ('ChestGot[getcharid(0)] || callfunc("F_Fortune") < 1 || !checkweight2(.@id, .@amount)) {
+		mes "The lock won't turn now. Try again.";
+		close;
+	}
+	'ChestGot[getcharid(0)] = 1;
+	#Fortune--;
+	getitem .@relic, .@n;
+	callfunc "F_FortuneCache", .@cache;
+	logmes "Relic chest: opened for a Fortune charge";
+	mes "The lock gives. Fortune charges left: " + #Fortune + ".";
+	close;
+}

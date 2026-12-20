@@ -115,7 +115,24 @@ drops, time limits and per-character cooldowns, and the guide shows each one's r
 clear of each pays 1,000 Legacy XP, like an MVP's first kill, and Bangungot Hospital's also pays the 7 Ancient Grudge
 its official quest gives, though not that quest's 500,000 EXP. They aren't Ventures: they have no tiers, party scaling,
 stars or Adventure Board entry.
-PROGRESSION.md's phase 6 drops their cooldowns and gives each one a relic exchange.
+
+**Relics (#193).** Bangungot Hospital is the pilot for PROGRESSION.md's relic exchanges; phase 6 gives the other five
+theirs. It has no cooldown, and a run ends when Bangungot's Pillar of Spirit breaks, not when he falls: a pillar left
+standing brings him back, and after his first fall he leaves nothing. Each clear pays everyone inside 3 Ancient Grudge,
+his locked chest holds 5 more and a targeted cache for a Fortune charge, and the pillar drops the hospital's unique, the
+Night Nurse's Lamp, 2% of the time. The guide trades relics (npc/custom/relics.txt, F_WebRelicBuy), and so does the
+portal's Relics page:
+
+| Reward | Price | Clears alone, near level 115 |
+| --- | --- | --- |
+| Night Nurse's Lamp | 300 Ancient Grudge | 52 |
+| Bayani Bangungot Boots of Nightmare | 60 Ancient Grudge, 2 Piece of Bangungot's Spirit, the plain boots | 11 |
+| Bangungot Agimat Tattoo | 60 Ancient Grudge, 3 Bangungot Doll | 11 |
+| Nurse Cap (the Hatter) | 30 Ancient Grudge, 8 Bangungot Doll, 2 Piece of Bangungot's Spirit, 300,000 zeny | 10 |
+| Shard Dust | 1, 5 or 15 for a Grudge, a Doll or a Piece | any |
+
+Prices follow two rules: every reward takes at least 10 clears on average, and the Lamp takes the median player at most
+about 15 hours. portal/test/calc.test.ts checks both, at the run lengths the server logs.
 
 ## 5. Assets we can reuse (question 2)
 
@@ -455,7 +472,7 @@ crystal, and a piece of gear with three bonuses for every three relics, besides 
 zeny grow with each level. Leaving before the bottom, or a collapse, still counts as a clear but sets no best time. Its
 stars: the secret is Old Brann's lamp in the west tunnels (every vein after it is worth one more), the optional
 objective is beating the Tyrant, and the challenge is beating him with no drill ever jammed. The Tyrant drops its three
-uniques, 8% each: Deepdelver's Lamp (a hat whose wearer digs in against knockback when hit), the Seamfinder Ring
+uniques, 3% each: Deepdelver's Lamp (a hat whose wearer digs in against knockback when hit), the Seamfinder Ring
 (attacks cast Heaven's Drive) and the Cave-In Shroud (kills bring the ceiling down as Earth Spike).
 
 Both Ventures have their Empowered versions, in the Nightmare band only for now, since Waystones stop at Tier 5. A
@@ -504,7 +521,7 @@ adding the next Venture is mostly data.
     hasn't opened it. Falling out keeps what the chests paid.
   - **The Memory Eater** is the third floor's boss, the Labyrinth's own, so its drops stay in the Labyrinth: the Coat
     of Many Doors (Resolve drains a quarter slower in the Labyrinth), Wayfinder's Boots (a quarter more Threads from
-    the floors' chests) and the Spindle of Memories (Soul Strike on kills), 8% each. An account's first clear gives an
+    the floors' chests) and the Spindle of Memories (Soul Strike on kills), 3% each. An account's first clear gives an
     Old Card Album and one of the three. Every run has a tier, so the Memory Eater can leave its chase unique, the
     Memory Eater's Veil (stacking damage reduction on kills), in any run: 1% of the time at Tier 1, up to 3% at Tier 5.
   - **Stars**, like the other Ventures': the clear, the secret (someone still in holds a Favor of all five families
@@ -539,7 +556,7 @@ adding the next Venture is mostly data.
     pour into the tunnels about every 15 seconds while it lives. The party flees to the guide, or climbs up and fights
     it. Its rule: greed feeds it, so every pile taken gives it 3% more HP. It calls dragonkin at 75%, 50% and 25%.
     Beating it doubles the take and is the full clear, with the chest in the nest.
-  - **The Shadow's uniques**, 8% each: Hoardscale Mail (treasure raises Wrath by 1 less), the Wyrmfire Ring
+  - **The Shadow's uniques**, 3% each: Hoardscale Mail (treasure raises Wrath by 1 less), the Wyrmfire Ring
     (dragonfire on kills) and the Shadowwing Mantle (treasure opens in a second). An account's first clear gives an
     Old Card Album and one of the three, and the Shadow can leave its chase unique, Nidhoggur's Hoardheart (stacking
     damage against bosses on kills), 1% of the time at Tier 1, up to 3% at Tier 5.
@@ -566,7 +583,7 @@ adding the next Venture is mostly data.
     holy light (chosen before Renewal, when Magnus Exorcismus couldn't hit players), the Champion combos into Asura
     Strike, and the Creator throws Acid Demonstration and summons plants.
   - **The final.** The fifth bout is the final, and the champion picked for it fights at full strength. That pick
-    steers the chest: the final champion leaves its class's unique 8% of the time, so a player hunting one class's
+    steers the chest: the final champion leaves its class's unique 3% of the time, so a player hunting one class's
     unique keeps that champion for the final when it's offered.
   - **The chest.** Each bout won adds to the purse: zeny, Shards and Shard Dust, with a piece of top gear and a
     Waystone of the run's tier for the final. Winning the final is the full clear.
@@ -634,7 +651,7 @@ adding the next Venture is mostly data.
   - **The chest.** The act's chest at Act 2, plus a share of the cargo for each crate delivered: four of an Act 2
     material and ten Shard Dust, with a piece of gear for every two crates. An account's first clear gives a Baby Desert
     Wolf's egg and one of the uniques.
-  - **The uniques.** Three that Ashur drops, 8% each: the Caravaneer's Boots (movement speed and weight limit), the
+  - **The uniques.** Three that Ashur drops, 3% each: the Caravaneer's Boots (movement speed and weight limit), the
     Sunbrand Mantle (Fire resistance, and a sun flare at whoever strikes its wearer) and the Camel-Bell Charm (weight
     limit and Max HP, and a bell that slows nearby foes when its wearer is hit). The chase unique is Ashur's spear,
     the Sunbrand, which only an Empowered Ashur leaves (1% of the time at Tier 1, up to 3% at Tier 5).
@@ -669,7 +686,7 @@ adding the next Venture is mostly data.
   - **The chest.** The act's chest at Act 3, four each of three Act 3 materials, and a piece of armor with Water
     resistance among its bonuses. The temple's monsters drop official aquatic cards (Kapha, Swordfish, Merman, Marse
     and Marc) at the usual card rates. An account's first clear gives a Medusa's pet egg and one of the uniques.
-  - **The uniques.** Three that Bakonawa drops, 8% each: Moon-Eater's Scales (Water property armor with Max HP, and
+  - **The uniques.** Three that Bakonawa drops, 3% each: Moon-Eater's Scales (Water property armor with Max HP, and
     Frost Nova when its wearer is hit), the Tidewall Shield (Water and Fish resistance, and Frost Diver at whoever
     strikes its bearer) and the Pearl of the Drowned Moon (a necklace for casters, with Cold Bolt on their magic
     attacks). The chase unique is Bakonawa's Fang, a Water katar with Sonic Blow, which only an Empowered Bakonawa
@@ -707,7 +724,7 @@ adding the next Venture is mostly data.
   - **The chest.** The act's chest at Act 5, four each of three Act 5 materials, and a piece of gear. One time in three
     it's a Masterwork of the Spiritual family (#96), which only the Monastery gives. An account's first clear gives a
     Sohee's pet egg and one of the uniques.
-  - **The uniques.** Three that the Spirit drops, 8% each (#96 asked for two or three here, with the Spiritual family
+  - **The uniques.** Three that the Spirit drops, 3% each (#96 asked for two or three here, with the Spiritual family
     as the Venture's main reward): the First Master's Knuckles (Monk and Champion knuckles: a chance on attack to
     gather a spirit sphere), the Litany Vestment (armor: a chance when hit to cast Kyrie Eleison on its wearer) and
     the Abbot's Rosary (an accessory for healers: more healing and SP). The chase unique is the

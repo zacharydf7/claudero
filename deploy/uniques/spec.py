@@ -3971,6 +3971,47 @@ uniquecastpos "AM_DEMONSTRATION", 5, @skillx, @skilly;''', exclusive=True),
          'autobonus "{ bonus bAtkRate,10; bonus bAspdRate,10; }",80,6000,BF_WEAPON,"{ specialeffect2 '
          'EF_POTION_BERSERK; }";'),
     ], [(3, 15, 30), (17, 96, 192), (5, 15, 30)], exclusive=True, stats={'Attack': 280}),
+    # Bangungot Hospital (npc/custom/relics.txt): its boss's own trick, the Pillar of Spirit that heals him, for the
+    # wearer. The pillar is where the last of eight kills fell, so it rewards holding a spot.
+    Unique(61517, "Night Nurse's Lamp", 2602, 105, [], "The ward it lit never did get back to sleep.", [
+        ('All stats +4', 'bonus bAllStats,4;'),
+        ('Max HP +10%, Max SP +10%', 'bonus bMaxHPrate,10; bonus bMaxSPrate,10;'),
+        ('Every 8 kills raise your Pillar of Spirit where the last monster fell, for 20 seconds. The mini-map marks it',
+         None),
+        ('Within 4 cells of your pillar, recover 2% of Max HP and Max SP every second, your casts can\'t be '
+         'interrupted, and ATK and MATK +10%',
+         'if (@pillarnear) { bonus bNoCastCancel; bonus bAtkRate,10; bonus bMatkRate,10; }'),
+    ], [(1, 1440, 2880), (2, 256, 512), (21, 16, 26)],
+        kill='''if (++@pillarkills >= 8) {
+	@pillarkills = 0;
+	@pillarx = .@x;
+	@pillary = .@y;
+	@pillarmap$ = .@map$;
+	@pillarend = gettimetick(2) + 20;
+	viewpoint 1, .@x, .@y, 60, 0x66CCFF;
+	dispbottom "A Pillar of Spirit rises.", 0x66CCFF;
+	deltimer "Uniques::OnPillar";
+	addtimer 100, "Uniques::OnPillar";
+}''',
+        labels='''// Night Nurse's Lamp: once a second, whether the wearer stands by the pillar, until it fades.
+OnPillar:
+	getmapxy(.@map$, .@x, .@y);
+	.@up = isequipped(61517) && !isdead() && @pillarend > gettimetick(2) && .@map$ == @pillarmap$;
+	.@near = .@up && distance(.@x, .@y, @pillarx, @pillary) <= 4;
+	if (.@near != @pillarnear) {
+		@pillarnear = .@near;
+		recalculatestat;
+	}
+	if (!.@up) {
+		viewpoint 2, 0, 0, 60, 0;
+		end;
+	}
+	if (.@near) {
+		percentheal 2, 2;
+		specialeffect2 EF_MAPPILLAR2;
+	}
+	addtimer 1000, "Uniques::OnPillar";
+	end;''', exclusive=True),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),

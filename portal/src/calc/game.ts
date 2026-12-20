@@ -148,6 +148,8 @@ export type LootData = {
   skills: Record<string, string[]>;
   /** The Venture chase uniques, which only an Empowered run's boss leaves. */
   ventureChase: number[];
+  /** Each Venture boss's kind of run, as its clear times are logged, by monster ID. */
+  runBosses: Record<string, string>;
   refiner: Record<string, number | number[]>;
   broker: Record<string, number | number[]>;
   /** Cash Shop prices in Marks, by item ID. */

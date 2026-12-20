@@ -502,6 +502,14 @@ function	script	F_DeepUnmark	{
 	return;
 }
 
+// F_TopLevelOn "<map>": the highest base level among the players on a map, for the log of a run's clear.
+function	script	F_TopLevelOn	{
+	.@n = getmapunits(BL_PC, getarg(0), .@aids);
+	for (.@i = 0; .@i < .@n; .@i++)
+		.@top = max(.@top, readparam(BaseLevel, convertpcinfo(.@aids[.@i], CPC_CHAR)));
+	return .@top;
+}
+
 // F_DeepClear <x>, <y>: the run is won, and the chest moves to the first open cell beside that spot (it stays by the
 // entrance if none is open). Call it only from the guide, whose timer it stops and whose name it announces with. A
 // Venture with stages left goes on to its next stage instead (F_VenNext in ventures.txt).
@@ -514,8 +522,8 @@ function	script	F_DeepClear	{
 	'State = 2;
 	'ClearTick = gettimetick(2);
 	// Each clear's length, by kind of run, objective and party size, to tune the chest's pay for length (#176)
-	logmes "Run cleared: " + 'Daily$ + " " + 'ObjFunc$ + ", " + 'StartUsers + " inside at the start, " +
-		('ClearTick - 'StartTick) + " s";
+	logmes "Run cleared: " + 'Daily$ + " " + 'ObjFunc$ + ", " + 'StartUsers + " inside at the start, top level " +
+		callfunc("F_TopLevelOn", instance_mapname('Map$)) + ", " + ('ClearTick - 'StartTick) + " s";
 	callfunc "F_DeepUnmark";
 	.@map$ = instance_mapname('Map$);
 	killmonster .@map$, "All";

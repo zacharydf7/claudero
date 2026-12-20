@@ -5970,6 +5970,17 @@ tbl_custom = {
 		ClassNum = 49,
 		costume = false
 	},
+	[61517] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "¸µ",
+		unidentifiedDescriptionName = { "An unidentified ^178C8CTier 5 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Night Nurse's Lamp",
+		identifiedResourceName = "ÀÌ¾î¸µ",
+		identifiedDescriptionName = { "^178C8CTier 5 Celestial Unique^000000", "The ward it lit never did get back to sleep.", "^C47A00All stats +4^000000", "^C47A00Max HP +10%, Max SP +10%^000000", "^C47A00Every 8 kills raise your Pillar of Spirit where the last monster fell, for 20 seconds. The mini-map marks it^000000", "^C47A00Within 4 cells of your pillar, recover 2% of Max HP and Max SP every second, your casts can't be interrupted, and ATK and MATK +10%^000000", "^C47A00Max HP +1440~2880^000000", "^C47A00Max SP +256~512^000000", "^C47A00MDEF +16~26^000000", "INT +2", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 105^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[61192] = {
 		unidentifiedDisplayName = "Unique Garment",
 		unidentifiedResourceName = "ÈÄµå",
@@ -12102,6 +12113,17 @@ tbl_custom = {
 		identifiedDescriptionName = { "A costume the Hatter made from a Desert Prince.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
 		slotCount = 0,
 		ClassNum = 567,
+		costume = true
+	},
+	[60276] = {
+		unidentifiedDisplayName = "Costume Nurse Cap",
+		unidentifiedResourceName = "°£È£¸ð",
+		unidentifiedDescriptionName = { "A costume the Hatter made from a Nurse Cap.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
+		identifiedDisplayName = "Costume Nurse Cap",
+		identifiedResourceName = "°£È£¸ð",
+		identifiedDescriptionName = { "A costume the Hatter made from a Nurse Cap.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
+		slotCount = 0,
+		ClassNum = 64,
 		costume = true
 	},
 	[60214] = {
@@ -23687,6 +23709,28 @@ tbl_custom = {
 		identifiedDescriptionName = { "^178C8CTier 5 Celestial Unique^000000", "Sealed in with its king, and just as eager to get out.", "^C47A00STR +4, ATK +25^000000", "^C47A00Ignores 25% of monsters' DEF^000000", "^C47A00Damage against Boss monsters +12%^000000", "^C47A00ATK +20%^000000", "^C47A00Attacks have an 8% chance to break the seal for 6 seconds: ATK +10% and ASPD +10%^000000", "^C47A00STR +15~30^000000", "^C47A00ATK +96~192^000000", "^C47A00VIT +15~30^000000", "Class:^6666CC Two-Handed Sword^000000", "Attack:^CC0000 280^000000", "Weight:^009900 250^000000", "Weapon Level:^009900 5^000000", "Level Requirement:^009900 125^000000", "Jobs:^6666CC Knight and Crusader classes^000000" },
 		slotCount = 4,
 		ClassNum = 49,
+		costume = false
+	},
+	[685171] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "¸µ",
+		unidentifiedDescriptionName = { "An unidentified ^178C8CTier 5 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Night Nurse's Lamp",
+		identifiedResourceName = "ÀÌ¾î¸µ",
+		identifiedDescriptionName = { "^178C8CTier 5 Celestial Unique^000000", "The ward it lit never did get back to sleep.", "^C47A00All stats +4^000000", "^C47A00Max HP +10%, Max SP +10%^000000", "^C47A00Every 8 kills raise your Pillar of Spirit where the last monster fell, for 20 seconds. The mini-map marks it^000000", "^C47A00Within 4 cells of your pillar, recover 2% of Max HP and Max SP every second, your casts can't be interrupted, and ATK and MATK +10%^000000", "^C47A00Max HP +1440~2880^000000", "^C47A00Max SP +256~512^000000", "^C47A00MDEF +16~26^000000", "INT +2", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 105^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[685172] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "¸µ",
+		unidentifiedDescriptionName = { "An unidentified ^178C8CTier 5 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Night Nurse's Lamp",
+		identifiedResourceName = "ÀÌ¾î¸µ",
+		identifiedDescriptionName = { "^178C8CTier 5 Celestial Unique^000000", "The ward it lit never did get back to sleep.", "^C47A00All stats +4^000000", "^C47A00Max HP +10%, Max SP +10%^000000", "^C47A00Every 8 kills raise your Pillar of Spirit where the last monster fell, for 20 seconds. The mini-map marks it^000000", "^C47A00Within 4 cells of your pillar, recover 2% of Max HP and Max SP every second, your casts can't be interrupted, and ATK and MATK +10%^000000", "^C47A00Max HP +1440~2880^000000", "^C47A00Max SP +256~512^000000", "^C47A00MDEF +16~26^000000", "INT +2", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 105^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 2,
+		ClassNum = 0,
 		costume = false
 	},
 	[681921] = {
@@ -57775,6 +57819,39 @@ tbl_override = {
 		identifiedDescriptionName = { "A desert prince's headdress, stiff with fused glass and still crackling with the storm, sewn from what the Glassfall left behind. The Act 2 camp's Hatter can sew one.", "DEX +2", "Max SP +5%", "ATK +3%, MATK +3%", "Damage taken from Wind attacks -15%", "When hit, 10% chance to cast Lightning Bolt Lv 5 on the attacker", "Class:^6666CC Headgear^000000", "Defense:^0000FF 3^000000", "Position:^6666CC Upper^000000", "Weight:^009900 10^000000", "Jobs:^6666CC All^000000" },
 		slotCount = 1,
 		ClassNum = 567,
+		costume = false
+	},
+	[2277] = {
+		unidentifiedDisplayName = "Hat",
+		unidentifiedResourceName = "°£È£¸ð",
+		unidentifiedDescriptionName = { "" },
+		identifiedDisplayName = "Nurse Cap",
+		identifiedResourceName = "°£È£¸ð",
+		identifiedDescriptionName = { "The cap of the last nurse to leave Bangungot Hospital, or the first to come back. The Act 1 camp's Hatter can sew one.", "INT +2", "Max SP +5%", "ATK +3%, MATK +3%", "Damage taken from Dark attacks -15%", "When hit, 10% chance to cast Heal Lv 5 on yourself", "Class:^6666CC Headgear^000000", "Defense:^0000FF 4^000000", "Position:^6666CC Upper^000000", "Weight:^009900 10^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 1,
+		ClassNum = 64,
+		costume = false
+	},
+	[2492] = {
+		unidentifiedDisplayName = "Shoes",
+		unidentifiedResourceName = "¹Ù¾ß´Ï¾Ç¸ùÀÇº¡¿õ°÷ºÎÃ÷",
+		unidentifiedDescriptionName = { "" },
+		identifiedDisplayName = "Bayani Bangungot Boots of Nightmare",
+		identifiedResourceName = "¹Ù¾ß´Ï¾Ç¸ùÀÇº¡¿õ°÷ºÎÃ÷",
+		identifiedDescriptionName = { "Bangungot's own boots, calmed by Bayani the smith. The Old Delver in Hunter's Rest trades them for relics.", "Max HP +10%", "MDEF +10, and 1 more per refine level", "Immune to Sleep", "At +9 or higher, movement speed +25%", "Class:^6666CC Footgear^000000", "Defense:^0000FF 30^000000", "Weight:^009900 60^000000", "Required Level:^009900 100^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[2911] = {
+		unidentifiedDisplayName = "Accessory",
+		unidentifiedResourceName = "º¡¿õ°÷ºÎÀûÅ¸Åõ",
+		unidentifiedDescriptionName = { "" },
+		identifiedDisplayName = "Bangungot Agimat Tattoo",
+		identifiedResourceName = "º¡¿õ°÷ºÎÀûÅ¸Åõ",
+		identifiedDescriptionName = { "A charm against Bangungot, drawn on the skin to keep its wearer whole. The Old Delver in Hunter's Rest trades it for relics.", "INT +4", "Max SP +10%", "Healing skills +15%", "HP recovered from healing skills and items +15%", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Required Level:^009900 100^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 0,
 		costume = false
 	},
 	[2628] = {

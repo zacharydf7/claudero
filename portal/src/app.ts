@@ -51,6 +51,9 @@ import {
 } from "./journalViews.ts";
 import { GEAR_LOCKER, LOCKER_MARKS, lockerRequest, nextLocker } from "./lockers.ts";
 import type { LooksData } from "./looks.ts";
+import type { Runs } from "./calc/runs.ts";
+import { isRelicTrade, MAX_RELIC_TRADE, type RelicData } from "./relics.ts";
+import { relicsPage } from "./relicsViews.ts";
 import { currentLootKeep, LOOT_KEEP_KEYS, lootKeepArg, lootKeepChange, lootKeepList } from "./lootKeep.ts";
 import { marketCard, marketPage, SALES_SHOWN } from "./marketViews.ts";
 import type { ParagonData } from "./paragon.ts";
@@ -100,6 +103,10 @@ export interface AppOptions {
   skills: SkillData;
   /** Where each piece of a character's look sits, from looks.json. */
   looks: LooksData;
+  /** The relic exchange, from relics.json. */
+  relics: RelicData;
+  /** How long runs take, from calc/runs.json. */
+  runs: Runs;
   /** The player guides, from src/guides. */
   guides: Guide[];
   serverName: string;
@@ -144,7 +151,7 @@ const SAVING_SECONDS = 5;
 export function createApp(options: AppOptions): Hono<Env> {
   const {
     store, probe, listDownloads, readUpdates, hunt, database, itemUses, adventures, paragon, journal, hall, acts, events,
-    obtainable, crafting, bonuses, skills, looks, guides, serverName, secret,
+    obtainable, crafting, bonuses, skills, looks, relics, runs, guides, serverName, secret,
   } = options;
   const now = options.now ?? (() => Math.floor(Date.now() / 1000));
   const copies = albumCopies(bonuses.album, crafting.originals);
@@ -355,6 +362,24 @@ export function createApp(options: AppOptions): Hono<Env> {
   };
 
   app.get("/crafting", (c) => showCrafting(c));
+
+  // The relic exchange, after a refused request with its `error`; `charId` or ?char= picks the character that trades.
+  // It reloads as the crafting page does.
+  const showRelics = async (c: Context<Env>, charId: number | null = null, error: string | null = null) => {
+    const account = c.get("account");
+    if (!account) return page(c, "Relics", relicsPage(relics, database, runs, null));
+    const [holdings, characters, requests] = await Promise.all([
+      store.itemHoldings(account.accountId, [...relics.relics.map((relic) => relic.id),
+        ...relics.rewards.flatMap((reward) => reward.base ?? [])]),
+      store.accountCharacters(account.accountId), store.webRequests(account.accountId, REQUESTS_READ)]);
+    const character = characters.find((ch) => ch.charId === charId) ?? chosenCharacter(c, characters);
+    const mine = requests.filter((r) => isRelicTrade(r.kind) && r.charId === character?.charId);
+    const reload = !error && character?.online && mine.some(settling) ? PENDING_REFRESH_SECONDS : 0;
+    return page(c, "Relics", relicsPage(relics, database, runs, { holdings, characters, character, requests: mine },
+      reload, error), error ? 400 : 200, reload);
+  };
+
+  app.get("/relics", (c) => showRelics(c));
 
   // Everything below requires a signed-in account.
   app.use(async (c, next) => (c.get("account") ? next() : c.redirect("/login")));
@@ -1168,6 +1193,42 @@ export function createApp(options: AppOptions): Hono<Env> {
       ? sendCrafting(c, accountId, character.charId, "Salvage", `${pick.most},${pick.stacks.length},${pick.dust}`, back)
       : sendCrafting(c, accountId, character.charId, "SalvageOne",
         [pick.stack.itemId, ...pick.stack.options.flat()].join(","), back);
+  });
+
+  // A Trade button on the Relics page: a reward, or Shard Dust for some relics.
+  app.post("/relics/trade", async (c) => {
+    const { accountId } = me(c);
+    const form = await c.req.parseBody();
+    const [charId, item, amount] = [form.char, form.item, form.amount].map(wholeNumber);
+    const character = (await store.accountCharacters(accountId)).find((ch) => ch.charId === charId);
+    const arg = form.kind === "RelicBuy" ? relics.rewards.some((reward) => reward.id === item) && String(item)
+      : form.kind === "RelicDust" && amount !== null && amount >= 1 && amount <= MAX_RELIC_TRADE
+        && relics.relics.some((relic) => relic.id === item) && `${item},${amount}`;
+    if (!character || !arg) return showRelics(c, charId, "That trade isn't valid. Reload the page and try again.");
+    const pending = (await store.webRequests(accountId, REQUESTS_READ))
+      .filter((r) => isRelicTrade(r.kind) && r.state === "pending").length;
+    if (pending >= MAX_PENDING) {
+      return showRelics(c, charId, `You have ${pending} relic trades waiting for the game. Take some back, or try `
+        + "again once they're applied.");
+    }
+    await store.addWebRequest(accountId, character.charId, form.kind as WebRequest["kind"], arg);
+    return c.redirect(`/relics?char=${character.charId}#requests`);
+  });
+
+  app.post("/relics/cancel", async (c) => {
+    const { accountId } = me(c);
+    const id = wholeNumber((await c.req.parseBody()).request);
+    const request = (await store.webRequests(accountId, REQUESTS_READ)).find((r) => r.id === id && isRelicTrade(r.kind));
+    const character = (await store.accountCharacters(accountId)).find((ch) => ch.charId === request?.charId);
+    if (character?.online) {
+      return showRelics(c, character.charId, `${character.name} is online, so the game is already applying that trade `
+        + "and it can't be taken back.");
+    }
+    if (!request || !await store.cancelWebRequests(accountId, request.charId, request.id, [request.kind])) {
+      return showRelics(c, request?.charId ?? null, "That trade isn't waiting anymore. Reload the page to see where it "
+        + "stands.");
+    }
+    return c.redirect(`/relics?char=${request.charId}#requests`);
   });
 
   // Takes back a waiting crafting request. While its character is online, the game applies them within seconds.

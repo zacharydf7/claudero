@@ -33,6 +33,8 @@ Every hat also carries bonuses of its own; the site's Database shows them.
 - **Kitsune Mask:** 80 Nine Tails, 50 Foxfire Ember, 50 Lacquer Shard and 5 Elunium, plus 60,000 zeny.
 - **Camp Fire Hat:** 40 Forge Heartcoal, 30 Smoldering Hide and 30 Kindled Wing, plus 300,000 zeny. Its materials
   drop in Emberfall, and the Hatter offers it once you've beaten the Valkyrie Queen.
+- **Nurse Cap:** 8 Bangungot Doll, 30 Ancient Grudge and 2 Piece of Bangungot's Spirit, plus 300,000 zeny. They're
+  Bangungot Hospital's relics (see the [Relics guide](/guide/relics)).
 
 ### Act 2 camp
 

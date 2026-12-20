@@ -521,7 +521,11 @@ OnInstanceInit:
 OnEnable:
 	enablenpc instance_npcname("#Summon Boss");
 	monster 'map_name$,143,158,"Bangungot",2317,1,instance_npcname("#Summon Boss") + "::OnMyMobDead";
-	setunitdata $@mobid[0], UMOB_KILLEVENT, 1;	// Custom: the kill hooks count it (memory_instances.txt)
+	// Custom: the kill hooks count it once a run, and it leaves nothing when its pillar brings it back (relics.txt)
+	if ('BossFell)
+		setunitdata $@mobid[0], UMOB_DROPRATE, 0;
+	else
+		setunitdata $@mobid[0], UMOB_KILLEVENT, 1;
 	donpcevent instance_npcname("#Boss Room Entry") + "::OnEnableEntry";
 	donpcevent instance_npcname("#Boss Room Entry") + "::OnEnable";
 	end;
@@ -533,6 +537,7 @@ OnTimer1000:
 		donpcevent instance_npcname("#Summon Pillar") + "::OnEnable1";
 		mapannounce 'map_name$, "Bangungot: I....cannot.....finish...like.......this.",bc_map,"0xFF82FF";
 		disablenpc instance_npcname("#Summon Boss");
+		'BossFell = 1;	// Custom
 	}
 	stopnpctimer;
 	end;
@@ -841,6 +846,7 @@ OnEnable1:
 	donpcevent instance_npcname("#Boss Room Entry_time") + "::OnStopTimer";
 	donpcevent instance_npcname("#Summon Pillar_time") + "::OnEnable";
 	monster 'map_name$,131,157,"Pillar of Spirit",2327,1,instance_npcname("#Summon Pillar") + "::OnMyMobDead";
+	setunitdata $@mobid[0], UMOB_KILLEVENT, 1;	// Custom: its kill clears the run (memory_instances.txt) and drops loot
 	end;
 OnEnable3:
 	enablenpc instance_npcname("#Boss Room Exit");
@@ -860,6 +866,7 @@ OnTimer1000:
 		mapannounce 'map_name$, "Bangungot: Oh....cannot believe that I lost...",bc_map,"0xFF4500";
 		mapannounce 'map_name$, "Bangungot: But don't think this is the end!!",bc_map,"0xFF4500";
 		mapannounce 'map_name$, "Bangungot: I WILL BE BACK!!!!!",bc_map,"0xFF4500";
+		enablenpc instance_npcname("Locked Chest#ma_h");	// Custom: the boss's chest (relics.txt)
 	}
 	stopnpctimer;
 	end;
@@ -1086,6 +1093,17 @@ OnTimer30000:
 1@ma_h,117,49,0	duplicate(#Patternwarp10)	#Patternwarp31	10,10
 1@ma_h,131,49,0	duplicate(#Patternwarp10)	#Patternwarp32	10,10
 1@ma_h,146,49,0	duplicate(#Patternwarp10)	#Patternwarp33	10,10
+
+// Custom: the boss's chest, for a Fortune charge (F_MemChest in relics.txt). 'Mobs are the monsters whose cards its
+// cache can hold.
+1@ma_h,134,160,4	script	Locked Chest#ma_h	4_TREASURE_BOX,{
+	callfunc "F_MemChest", inarray($@MemName$, "Bangungot Hospital 2F");
+	end;
+OnInstanceInit:
+	setarray 'Mobs, 2311, 2312;
+	disablenpc instance_npcname(strnpcinfo(0));
+	end;
+}
 
 // Disable select warps.
 // Custom, but saves processing and lines.

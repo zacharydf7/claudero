@@ -1,9 +1,9 @@
 """Writes portal/src/obtainable.json for the portal's database (#120): the monsters and items players can't come across,
 which search leaves out, and the ones only a calendar event brings, which show whether it's running.
 
-A monster can be met when it spawns somewhere (database.json's maps, which include the instances' bosses) or is one of
-this server's own (IDs from CUSTOM_MONSTERS), which scripts spawn in Ventures, side quests and events. An item can be
-had when:
+A monster can be met when it spawns somewhere (database.json's maps, which include the instances' bosses), a Memory
+Instance's script spawns it, or it's one of this server's own (IDs from CUSTOM_MONSTERS), which scripts spawn in
+Ventures, side quests and events. An item can be had when:
 - a monster that can be met drops it, or drops it to players on a quest (database.json);
 - items.json names a source for it: quests, shops, crafting, the Hatter, the extra loot every kill rolls and so on;
 - a script npc/scripts_custom.conf loads gives it by number (getitem, makeitem and the like), or names one of this
@@ -44,6 +44,7 @@ EVERY_CAMP = 'Every camp'
 RENDER_CONFIG = ROOT / 'deploy/render-config.sh'
 GIVES = re.compile(r'\b(?:getitem[23]?|makeitem[234]?|rentitem2?|getnameditem)\s*\(?\s*(\d+)\s*,')
 NUMBER = re.compile(r'\b(\d{5,6})\b')
+SPAWNS = re.compile(r'\b(?:area)?monster\b[^;"]*"[^"]*",(\d+),')
 OPENS = re.compile(r'\bget(?:rand)?groupitem\s*\(?\s*(IG_\w+)')
 # Scripts that list items as data, not as rewards.
 DATA_TABLES = {'sockets.txt', 'uniques.txt', 'power.txt', 'area_power.txt', 'hunt_data.txt', 'tombs.txt'}
@@ -86,6 +87,19 @@ def groups(by_aegis):
     return found
 
 
+def memory_monsters():
+    """The monsters the Memory Instances' official scripts spawn by number."""
+    text = (ROOT / 'npc/custom/memory_instances.txt').read_text(encoding='utf-8')
+    names = re.findall(r'"([^"]+)"', re.search(r'setarray \$@MemName\$, ([^;]+);', text)[1])
+    found = set()
+    for path in hunt.bestiary.loaded_files('npc/re/scripts_main.conf', set()):
+        if '/instances/' in path:
+            script = (ROOT / path).read_text(encoding='utf-8', errors='replace')
+            if any(f'"{name}"' in script for name in names):
+                found |= {int(n) for n in SPAWNS.findall(script)}
+    return found
+
+
 def render():
     """obtainable.json's text."""
     db, sources = load('database.json'), load('items.json')['sources']
@@ -95,9 +109,10 @@ def render():
 
     # {monster ID: the events it belongs to, or NORMAL} for every monster players can meet.
     met = {}
+    memories = memory_monsters()
     for monster in db['monsters']:
         maps = {name for name, _ in monster['maps']}
-        if maps or monster['id'] >= CUSTOM_MONSTERS:
+        if maps or monster['id'] >= CUSTOM_MONSTERS or monster['id'] in memories:
             met[monster['id']] = {key for key, prefix in prefixes.items()
                                   if maps and all(name.startswith(prefix) for name in maps)} or {NORMAL}
 

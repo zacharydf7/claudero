@@ -21287,9 +21287,9 @@ Body:
       - Item: Crown
         Rate: 50
       - Item: Poring_Kings_Signet
-        Rate: 800
+        Rate: 300
       - Item: Clutch_Shell_Brooch
-        Rate: 800
+        Rate: 300
   # The kinglets the Poring King splits into. The script stops them fighting and walks them back to him.
   - Id: 31431
     AegisName: VEN_PORING_KINGLET
@@ -21615,11 +21615,11 @@ Body:
       - Item: Old_Blue_Box
         Rate: 3000
       - Item: Deepdelvers_Lamp
-        Rate: 800
+        Rate: 300
       - Item: Seamfinder_Ring
-        Rate: 800
+        Rate: 300
       - Item: Cave_In_Shroud
-        Rate: 800
+        Rate: 300
   # The old foreman that an Empowered run's fifth level adds beside the Mine Tyrant (npc/custom/ventures.txt).
   - Id: 31439
     AegisName: VEN_PIT_FOREMAN
@@ -21713,11 +21713,11 @@ Body:
       - Item: Old_Card_Album
         Rate: 75
       - Item: Coat_of_Many_Doors
-        Rate: 800
+        Rate: 300
       - Item: Wayfinders_Boots
-        Rate: 800
+        Rate: 300
       - Item: Spindle_of_Memories
-        Rate: 800
+        Rate: 300
   - Id: 31441
     AegisName: VEN_HOARD_DRAKE
     Name: Hoard Drake
@@ -21890,11 +21890,11 @@ Body:
       - Item: Old_Card_Album
         Rate: 75
       - Item: Hoardscale_Mail
-        Rate: 800
+        Rate: 300
       - Item: Wyrmfire_Ring
-        Rate: 800
+        Rate: 300
       - Item: Shadowwing_Mantle
-        Rate: 800
+        Rate: 300
   - Id: 31445
     AegisName: VEN_HOARD_HATCHLING
     Name: Hoard Hatchling
@@ -22016,7 +22016,7 @@ Body:
       - Item: Old_Card_Album
         Rate: 75
       - Item: Caddocs_Pennant
-        Rate: 800
+        Rate: 300
   - Id: 31447
     AegisName: VEN_TOUR_PALADIN
     Name: Dame Ysolde
@@ -22101,7 +22101,7 @@ Body:
       - Item: Old_Card_Album
         Rate: 75
       - Item: Ysoldes_Aegis
-        Rate: 800
+        Rate: 300
   - Id: 31448
     AegisName: VEN_TOUR_HIGH_WIZARD
     Name: Magister Orrin
@@ -22186,7 +22186,7 @@ Body:
       - Item: Old_Card_Album
         Rate: 75
       - Item: Orrins_Stormglass
-        Rate: 800
+        Rate: 300
   - Id: 31449
     AegisName: VEN_TOUR_SNIPER
     Name: Wren Farshot
@@ -22271,7 +22271,7 @@ Body:
       - Item: Old_Card_Album
         Rate: 75
       - Item: Farshots_Quiver
-        Rate: 800
+        Rate: 300
   - Id: 31450
     AegisName: VEN_TOUR_ASSASSIN
     Name: Vesper
@@ -22356,7 +22356,7 @@ Body:
       - Item: Old_Card_Album
         Rate: 75
       - Item: Vespers_Shroud
-        Rate: 800
+        Rate: 300
   - Id: 31451
     AegisName: VEN_TOUR_HIGH_PRIEST
     Name: Mother Agathe
@@ -22441,7 +22441,7 @@ Body:
       - Item: Old_Card_Album
         Rate: 75
       - Item: Agathes_Rosary
-        Rate: 800
+        Rate: 300
   - Id: 31452
     AegisName: VEN_TOUR_CHAMPION
     Name: Brother Kai
@@ -22526,7 +22526,7 @@ Body:
       - Item: Old_Card_Album
         Rate: 75
       - Item: Kais_Wraps
-        Rate: 800
+        Rate: 300
   - Id: 31453
     AegisName: VEN_TOUR_CREATOR
     Name: Doctor Sabine
@@ -22611,7 +22611,7 @@ Body:
       - Item: Old_Card_Album
         Rate: 75
       - Item: Sabines_Satchel
-        Rate: 800
+        Rate: 300
   - Id: 31462
     AegisName: VEN_TOUR_MASKED
     Name: Masked Challenger
@@ -22891,11 +22891,11 @@ Body:
       - Item: Old_Violet_Box
         Rate: 400
       - Item: Caravaneers_Boots
-        Rate: 800
+        Rate: 300
       - Item: Sunbrand_Mantle
-        Rate: 800
+        Rate: 300
       - Item: Camel_Bell_Charm
-        Rate: 800
+        Rate: 300
   - Id: 31469
     AegisName: VEN_SUN_ZEALOT
     Name: Sun Zealot
@@ -23244,11 +23244,11 @@ Body:
       - Item: Old_Violet_Box
         Rate: 500
       - Item: Moon_Eaters_Scales
-        Rate: 800
+        Rate: 300
       - Item: Tidewall_Shield
-        Rate: 800
+        Rate: 300
       - Item: Pearl_of_the_Drowned_Moon
-        Rate: 800
+        Rate: 300
   # Bakonawa's Wills rise from the lake while it's under water.
   - Id: 31478
     AegisName: VEN_BAKONAWA_WILL
@@ -23547,11 +23547,11 @@ Body:
       - Item: Yggdrasilberry
         Rate: 1000
       - Item: First_Masters_Knuckles
-        Rate: 800
+        Rate: 300
       - Item: Litany_Vestment
-        Rate: 800
+        Rate: 300
       - Item: Abbots_Rosary
-        Rate: 800
+        Rate: 300
   # The Spirit of the Abbey's first life in an Empowered run (the script spawns it): the same monster without
   # drops, so they roll once, when it rises again as VEN_ABBEY_SPIRIT.
   - Id: 31486
@@ -25748,3 +25748,9 @@ Body:
   - Id: 1921  # Incarnation of Morocc
     Modes:
       Crowd: true
+  # Bangungot Hospital's last kill, his Pillar of Spirit (npc/re/instances/BangungotHospital.txt): the instance's unique,
+  # which its relics also buy (npc/custom/relics.txt, #193).
+  - Id: 2327
+    Drops:
+      - Item: Night_Nurses_Lamp
+        Rate: 200

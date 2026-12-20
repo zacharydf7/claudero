@@ -17,6 +17,7 @@ import { loadCrafting, type CraftingData } from "../src/crafting.ts";
 import type { HuntData } from "../src/hunt.ts";
 import { journalRecord, loadJournal, type JournalData } from "../src/journal.ts";
 import { loadLooks } from "../src/looks.ts";
+import type { RelicData } from "../src/relics.ts";
 import { Obtainable } from "../src/obtainable.ts";
 import type { ParagonData } from "../src/paragon.ts";
 import { loadSkills } from "../src/skills.ts";
@@ -165,6 +166,12 @@ const CRAFTING: CraftingData = { ...loadCrafting(),
   // Jellopy costs 10 Poring Cards (the dust), and 4 Jellopys make a Knife.
   dustPrices: [[909, 10]], tradeUp: { line: [909, 1201], cost: 4 } };
 
+// Jellopy is the only relic: 2 a clear, worth 5 Shard Dust. 30 buy a Knife, and 10 with a Poring Card a Brawler's Club.
+const RELICS: RelicData = { instance: "Bangungot Hospital", bossLevel: 115, run: "Mem4", pays: [909, 1], chest: 5,
+  relics: [{ id: 909, dust: 5, perClear: 2 }],
+  rewards: [{ id: 1201, price: [[909, 30]] }, { id: 61010, price: [[909, 10]], base: 4001 }],
+  hat: { id: 60018, price: [[909, 20]], zeny: 300000 } };
+
 const PARAGON: ParagonData = {
   cap: 50, from: 99, every: 2, fees: 0, paths: ["Might"],
   nodes: [{ text: "STR +%d", step: 1, max: 1 }, { text: "ATK +%d", step: 1, max: 20 },
@@ -206,6 +213,8 @@ function setup(updatesDirectory = join(tmpdir(), "no-such-updates-folder"), para
     bonuses: loadBonuses(),
     skills: loadSkills(),
     looks: loadLooks(),
+    relics: RELICS,
+    runs: { logged: { Mem4: [600, 600, 600] }, before: {} },
     guides: [parseGuide("first-steps", "# First steps\n\nWhere it all **begins**.\n\n## Camp\n\n- The fire.")],
     serverName: "TestRO",
     secret: "x".repeat(32),
@@ -299,7 +308,7 @@ test("board_ShouldHideClosedItemsUntilAsked_WhenSignedIn", async () => {
   assert.match(item, /<p class="band-title">Board<\/p>/);
 });
 
-test("layout_ShouldListCommunityBonusesMarketAndDownloadUnderMore_WhenSignedIn", async () => {
+test("layout_ShouldListTheRestUnderMore_WhenSignedIn", async () => {
   const { get, signIn } = setup();
   const cookie = await signIn();
   const body = await (await get("/updates", cookie)).text();
@@ -308,7 +317,7 @@ test("layout_ShouldListCommunityBonusesMarketAndDownloadUnderMore_WhenSignedIn",
   // Acts, Hall and Ranking are there too, shown only when the bar is too narrow for them.
   assert.deepEqual([...more.matchAll(/<a href="([^"]+)"( class="squeeze")?/g)].map((link) => link[1] + (link[2] ?? "")),
     ['/acts class="squeeze"', '/hall class="squeeze"', '/records class="squeeze"', "/community", "/bonuses",
-      "/market", "/download"]);
+      "/market", "/relics", "/download"]);
   // Board, Events and Updates are reached from the Community page, which is marked while you're on one of them.
   assert.match(more, /<a href="\/community" aria-current="page">Community<\/a>/);
   assert.doesNotMatch(body, /<a href="\/(board|events|updates)"[^>]*><svg/);
@@ -892,6 +901,87 @@ test("crafting_ShouldSayWhyNoShardTakes_WhenGivenACorruptedItem", async () => {
   assert.match(body, /It's corrupted, so no shard or Essence will change it again\./);
   assert.doesNotMatch(body, /id="job-2-\d+"/);
   assert.match(body, /id="job-2-refine" checked>/);
+});
+
+test("relics_ShouldShowWhatEachRewardTakes_WhenSignedOut", async () => {
+  const { get } = setup();
+  const body = await (await get("/relics")).text();
+  assert.match(body, /<a href="\/login">Sign in<\/a> to see your relics/);
+  // 30 relics at 2 a clear are 15 clears, and 15 runs of 10 minutes take 2.5 hours.
+  assert.match(body, /<td>15 clears, 2\.5 hours<\/td>/);
+  assert.match(body, /And 300,000 zeny, at the Hatter/);
+  assert.doesNotMatch(body, /<form method="post" action="\/relics/);
+});
+
+test("relics_ShouldCountTheBagStorageAndBoughtLockers_WhenSignedIn", async () => {
+  const { get, signIn, store } = setup();
+  const cookie = await signIn();
+  store.characters = [{ ...CHARACTER, accountId: 2000000, online: false }];
+  store.itemHoldings = async () => [
+    { itemId: 909, place: "storage", tab: 0, character: null, amount: 8, equipped: 0 },
+    { itemId: 909, place: "locker", tab: 5, locker: "Loot", character: null, amount: 3, equipped: 0 },
+    { itemId: 909, place: "locker", tab: 4, character: null, amount: 100, equipped: 0 },
+    { itemId: 909, place: "inventory", tab: 0, character: CHARACTER.name, amount: 4, equipped: 0 },
+    { itemId: 909, place: "inventory", tab: 0, character: "Someone Else", amount: 100, equipped: 0 },
+    { itemId: 4001, place: "inventory", tab: 0, character: CHARACTER.name, amount: 1, equipped: 0 }];
+  const body = await (await get("/relics", cookie)).text();
+  assert.match(body, /: 15 of 30</);
+  assert.match(body, /: 10 of 10</);
+  assert.match(body, /Not enough yet/);
+  assert.match(body, /<input type="hidden" name="item" value="61010">/);
+  assert.doesNotMatch(body, /<input type="hidden" name="item" value="1201">/);
+});
+
+test("relics_ShouldOfferNoTrade_WhenTheRewardsPlainItemIsNotInTheBag", async () => {
+  const { get, signIn, store } = setup();
+  const cookie = await signIn();
+  store.characters = [{ ...CHARACTER, accountId: 2000000, online: false }];
+  store.itemHoldings = async () => [
+    { itemId: 909, place: "storage", tab: 0, character: null, amount: 10, equipped: 0 },
+    { itemId: 4001, place: "storage", tab: 0, character: null, amount: 1, equipped: 0 }];
+  const body = await (await get("/relics", cookie)).text();
+  assert.match(body, /: 10 of 10</);
+  assert.doesNotMatch(body, /<input type="hidden" name="item" value="61010">/);
+});
+
+test("relics_ShouldQueueAndTakeBackATrade_WhenItsCharacterIsOffline", async () => {
+  const { get, post, signIn, store } = setup();
+  const cookie = await signIn();
+  store.characters = [{ ...CHARACTER, accountId: 2000000, online: false }];
+  const bought = await post("/relics/trade", { char: "150000", kind: "RelicBuy", item: "1201" }, cookie);
+  assert.equal(bought.headers.get("location"), "/relics?char=150000#requests");
+  await post("/relics/trade", { char: "150000", kind: "RelicDust", item: "909", amount: "3" }, cookie);
+  assert.deepEqual(store.requests.map((r) => [r.accountId, r.charId, r.kind, r.arg]),
+    [[2000000, 150000, "RelicBuy", "1201"], [2000000, 150000, "RelicDust", "909,3"]]);
+  assert.match(await (await get("/relics", cookie)).text(), /15 Shard Dust for 3 Jellopy<\/span>/);
+  const cancelled = await post("/relics/cancel", { request: String(store.requests[0].id) }, cookie);
+  assert.equal(cancelled.status, 302);
+  assert.deepEqual(store.requests.map((r) => r.kind), ["RelicDust"]);
+});
+
+test("relics_ShouldRefuseTheTrade_WhenGivenWhatTheGuideDoesNotTradeOrAnotherAccountsCharacter", async () => {
+  const { post, signIn, store } = setup();
+  const cookie = await signIn();
+  store.characters = [{ ...CHARACTER, accountId: 2000000 }, { ...CHARACTER, charId: 150001, accountId: 2000001 }];
+  for (const fields of [{ char: "150000", kind: "RelicBuy", item: "60018" },
+    { char: "150000", kind: "RelicDust", item: "1201", amount: "1" },
+    { char: "150000", kind: "RelicDust", item: "909", amount: "0" },
+    { char: "150000", kind: "ShardBuy", item: "909", amount: "1" },
+    { char: "150001", kind: "RelicBuy", item: "1201" }]) {
+    assert.equal((await post("/relics/trade", fields as Record<string, string>, cookie)).status, 400);
+  }
+  assert.equal(store.requests.length, 0);
+});
+
+test("relics_ShouldKeepTheTrade_WhenItsCharacterIsOnline", async () => {
+  const { post, signIn, store } = setup();
+  const cookie = await signIn();
+  store.characters = [{ ...CHARACTER, accountId: 2000000, online: true }];
+  await post("/relics/trade", { char: "150000", kind: "RelicBuy", item: "1201" }, cookie);
+  const refused = await post("/relics/cancel", { request: String(store.requests[0].id) }, cookie);
+  assert.equal(refused.status, 400);
+  assert.match(await refused.text(), /already applying that trade/);
+  assert.equal(store.requests.length, 1);
 });
 
 test("crafting_ShouldQueueATradeForTheChosenCharacter_WhenGivenATrade", async () => {

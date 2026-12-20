@@ -471,7 +471,8 @@ def script_settings(path):
 
 def loot(aegis_ids):
     """What the pace simulation reads: loot.txt's settings, the exclusive uniques, each spec.py unique's skills, the
-    Refiner's and the Shard Broker's settings, the Venture chase uniques, and the Cash Shop's prices."""
+    Refiner's and the Shard Broker's settings, the Venture chase uniques, the Ventures' bosses, and the Cash Shop's
+    prices."""
     settings, init = script_settings('npc/custom/loot.txt')
     exclusive = sorted(int(item) for item in re.findall(r'^\t\.Exclusive\[(\d+)\] = 1;', init, re.M))
     spec = importlib.util.spec_from_file_location('unique_spec', ROOT / 'deploy/uniques/spec.py')
@@ -480,6 +481,13 @@ def loot(aegis_ids):
     skills = {unique.id: list(unique.skills) for unique in module.UNIQUES if unique.skills}
     venture_chase = sorted({int(item) for path in ('npc/custom/ventures.txt', 'npc/custom/labyrinth.txt')
                             for item in re.findall(r"'Chase = (\d+);", (ROOT / path).read_text(encoding='utf-8'))})
+    # The kind of run whose boss each is, as the clear times are logged ('Daily$): the Labyrinth's, whose boss is picked
+    # in the run, isn't listed.
+    run_bosses = {}
+    for run in re.split(r"(?='Daily\$ = )", (ROOT / 'npc/custom/ventures.txt').read_text(encoding='utf-8'))[1:]:
+        kind = re.match(r"'Daily\$ = \"(\w+)\"", run)[1]
+        for bosses in re.findall(r"'BossId = (\d+);|setarray 'FinalId, ([\d, ]+);", run):
+            run_bosses.update({int(boss): kind for boss in ''.join(bosses).split(',')})
     cash = {}
     for tab in body(ROOT / 'db/import/item_cash.yml'):
         for entry in tab.get('Items') or []:
@@ -487,7 +495,7 @@ def loot(aegis_ids):
                 cash[aegis_ids[entry['Item']]] = entry['Price']
     return {'settings': settings, 'exclusive': exclusive, 'skills': skills, 'ventureChase': venture_chase,
             'refiner': script_settings('npc/custom/refiner.txt')[0], 'broker': script_settings('npc/custom/marks.txt')[0],
-            'cash': cash}
+            'cash': cash, 'runBosses': run_bosses}
 
 
 def spawns():

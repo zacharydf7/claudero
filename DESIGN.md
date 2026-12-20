@@ -84,9 +84,9 @@ and exciting to see.
   no bonus floor: their strength is the set. A kill rolls once for each tier its monster's level allows, from about one
   Tier 1 unique in 10,000 kills to one Tier 4 in 100,000. Elites have far better odds at every tier, mini-bosses from
   Tier 2 (1.5% at Tier 2 down to 0.25% at Tier 4) and MVPs from Tier 3 (4% and 1.5%). A field boss drops its own
-  unique 1.5 to 2.5% of the time and an act MVP 4% (#155); instance and Venture bosses keep 8%. Map Stars chests can
-  hold uniques and set pieces too. Set pieces get a separate roll at the same chance. More uniques in a tier share its
-  drops rather than adding to them.
+  unique 1.5 to 2.5% of the time and an act MVP 4% (#155); Venture bosses 3%, since their runs turned out to take
+  minutes (#195). Map Stars chests can hold uniques and set pieces too. Set pieces get a separate roll at the same
+  chance. More uniques in a tier share its drops rather than adding to them.
   A tier's chance doubles after twice its expected kills without a unique, and one drops for sure at three times. At
   least 60% of drops are ones the finder's job can wear, and the tier shows in the description and in the announcement,
   which only the finder sees. Uniques that drop only from their own monsters also come with their bonuses rolled and are
@@ -620,7 +620,7 @@ to the next, so a new player always knows where to go and never has to look up a
   Porings, once the account has found Wolfrun Hills' waypoint. Players clear three Poring families, smash four
   clutches that keep hatching more, then fight the Poring King, who splits off kinglets at 75%, 50% and 25% HP and
   heals by eating the ones that waddle back to him. The first clear gives a Poring Egg, which clutches drop now and
-  then too. The King drops two uniques of his own (8% each): Poring King's Signet, a ring whose attacks now and then
+  then too. The King drops two uniques of his own (3% each): Poring King's Signet, a ring whose attacks now and then
   split off a Poring Kinglet to fight beside its wearer, and the Clutch-Shell Brooch.
   Each Venture has five stars, earned once each for 300 Legacy XP: the clear, its secret, its optional objective, a full
   Empowered clear and its challenge. The Feast's secret is an apple crate at the end of Mossbrook's west road that hides
@@ -633,7 +633,7 @@ to the next, so a new player always knows where to go and never has to look up a
   run's leader mines a vein (ore for Tempering Stones, crystal for shards, relics for gear) and leaves with the haul
   or goes deeper. Each level is worth more and shakes the mine harder; at 100% collapse the run ends with half the
   haul. The fifth level holds the Mine Tyrant instead of a vein: he calls his diggers as he weakens, and his hoard adds
-  two to each vein's haul. Only a run to the bottom sets a best time. The Tyrant drops three uniques of his own (8%
+  two to each vein's haul. Only a run to the bottom sets a best time. The Tyrant drops three uniques of his own (3%
   each): Deepdelver's Lamp, a hat that digs in against knockback; the Seamfinder Ring, whose attacks cast Heaven's
   Drive; and the Cave-In Shroud, whose kills bring the ceiling down as Earth Spike.
   Both have Empowered versions for characters who could open Waystones: a Waystone tier from 1 to 5 picked at the

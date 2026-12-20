@@ -59,10 +59,13 @@ opens its own:
 - **Skyreach (Act 5):** Nidhogg's Nest, from base level 70.
 
 They only open for a party, so if you're on your own, the NPC offers to make you a party of one. The party leader
-opens the instance, and the rest of the party steps in through the same NPC. Each instance keeps its classic cooldown
-for every character who enters, shown by its timer in your quest log; until it runs out you can only go back into the
-run you were in. No classic quests are needed first. Leaving brings you back beside the NPC.
+opens the instance, and the rest of the party steps in through the same NPC. No classic quests are needed first.
+Leaving brings you back beside the NPC.
 
-The monsters and drops are the classic ones, and the extra loot falls off from 6 levels past the last boss's level
-(see the [Loot guide](/guide/loot)). The first time any of your characters is there when an instance's last
-boss falls, your account gets 1,000 Legacy XP (see the [Legacy guide](/guide/legacy)).
+Each instance keeps its classic cooldown for every character who enters, shown by its timer in your quest log; until it
+runs out you can only go back into the run you were in. **Bangungot Hospital** has no cooldown: run it as often as you
+like, and trade the relics every clear pays (see the [Relics guide](/guide/relics)).
+
+Apart from the hospital's relics, the monsters and drops are the classic ones, and the extra loot falls off from 6
+levels past the last boss's level (see the [Loot guide](/guide/loot)). The first time any of your characters is there
+when an instance is cleared, your account gets 1,000 Legacy XP (see the [Legacy guide](/guide/legacy)).

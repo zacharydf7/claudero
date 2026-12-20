@@ -2,12 +2,14 @@
 //= rAthena's official instances (npc/instances, npc/re/instances), opened from the camps (#173). Their entrance NPCs
 //= stand in the classic towns, which players never reach, so each camp's instance guide (F_GuideMenu in
 //= instances.txt) lists the ones for its act and lets a party straight in, without the official prerequisite quests.
-//= Official cooldowns, monsters and drops stay as they are. The official exits lead to classic maps; a player who
+//= Official cooldowns, monsters and drops stay as they are, but Bangungot Hospital has no cooldown and pays relics at
+//= every clear, which its guide trades (relics.txt, #193). The official exits lead to classic maps; a player who
 //= arrives on one of them from here goes back beside the guide (OnPCLoadMapEvent below). The first time any of an
 //= account's characters is there when an instance's last boss falls, it gets a one-time Legacy XP reward, as for an
-//= MVP's first kill (F_MemKill, a kill hook). Those bosses are spawned with a death event, which skips the kill hooks
-//= unless UMOB_KILLEVENT is set, so the official scripts set it on each (marked Custom). Bangungot Hospital's nurse is
-//= out of reach too, so its completion reward is paid then as well, on that first clear only.
+//= MVP's first kill (F_MemClear). Those bosses are spawned with a death event, which skips the kill hooks (F_MemKill)
+//= unless UMOB_KILLEVENT is set, so the official scripts set it on each (marked Custom). Bangungot Hospital's last boss
+//= is its Pillar of Spirit. Its nurse is out of reach too, so its completion reward is paid as well, on that first
+//= clear only. Each clear's length goes to the NPC log, as the act instances' do (F_DeepClear in instances.txt).
 //============================================================
 
 -	script	MemoryInstances	-1,{
@@ -16,9 +18,11 @@
 OnInit:
 	// Each instance: its instance_db.yml name, the name shown, the camp that lists it, the base level it takes, the
 	// level range its recommended power comes from (its entry level to its last boss's), the party it was built for,
-	// the quest whose timer is its cooldown, the quests set on entry, the quests cleared when the cooldown ends, the
-	// quests set before entry when not begun (instances that read them inside), its last boss with its map, and the item
-	// and amount its official quest pays for a clear, where the entrance NPC that pays it is out of reach.
+	// the quest whose timer is its cooldown (0 for none), the quests set on entry, the quests cleared when the
+	// cooldown ends, the quests set before entry when not begun (instances that read them inside), its last boss with
+	// its map, the item and amount its official quest pays for a clear, where the entrance NPC that pays it is out of
+	// reach, and the relic each player inside gets at every clear, with how many, and how many more the boss's chest
+	// holds (relics.txt).
 	setarray $@MemName$, "Orc's Memory", "Endless Tower", "Sealed Catacomb", "Nidhoggur's Nest",
 		"Bangungot Hospital 2F", "Old Glast Heim";
 	setarray $@MemLabel$, "Orc's Memory", "Endless Tower", "Sealed Shrine", "Nidhogg's Nest", "Bangungot Hospital",
@@ -28,14 +32,17 @@ OnInit:
 	setarray $@MemPowerLv, 35, 50, 75, 90, 100, 130;
 	setarray $@MemBossLv, 80, 99, 98, 117, 115, 150;
 	setarray $@MemParty, 3, 4, 4, 6, 3, 5;
-	setarray $@MemCool, 12059, 60200, 3040, 3135, 9224, 12317;
-	setarray $@MemSet$, "12059", "60200,60201", "3040", "3135,3136", "9222,9224", "12317";
+	setarray $@MemCool, 12059, 60200, 3040, 3135, 0, 12317;
+	setarray $@MemSet$, "12059", "60200,60201", "3040", "3135,3136", "", "12317";
 	setarray $@MemErase$, "12059", "60200,60201", "3040,3041,3045", "3135,3136", "9222,9223,9224", "12317,12322";
 	setarray $@MemPre$, "", "", "", "", "", "12318";
-	setarray $@MemBoss, 1984, 1956, 1929, 2022, 2317, 2476;
+	setarray $@MemBoss, 1984, 1956, 1929, 2022, 2327, 2476;
 	setarray $@MemBossMap$, "2@orcs", "6@tower", "2@cata", "2@nyd", "1@ma_h", "2@gl_k";
 	setarray $@MemReward, 0, 0, 0, 0, 6499, 0;	// Ancient Grudge
 	setarray $@MemRewardN, 0, 0, 0, 0, 7, 0;
+	setarray $@MemRelic, 0, 0, 0, 0, 6499, 0;
+	setarray $@MemRelicN, 0, 0, 0, 0, 3, 0;
+	setarray $@MemChestN, 0, 0, 0, 0, 5, 0;
 	// Where each act's guide stands, as the instance guides' own exits (instances.txt).
 	setarray $@MemBackX, 0, 48, 346, 170, 214, 115;
 	setarray $@MemBackY, 0, 126, 206, 95, 188, 154;
@@ -66,6 +73,7 @@ function	script	F_MemInst	{
 			continue;
 		.@list[.@n] = .@i;
 		.@n++;
+		.@relics += $@MemRelic[.@i];
 		// Menu options don't wrap, so each stays short: the name, its power and its party.
 		.@menu$ += $@MemLabel$[.@i] + ", power " + callfunc("F_RecPower", $@MemPowerLv[.@i], $@MemBossLv[.@i])
 			+ ", party of " + $@MemParty[.@i] + ":";
@@ -75,9 +83,13 @@ function	script	F_MemInst	{
 	mes "^777777(Each shows the power it takes and the party it was built for. Your power is " + callfunc("F_Power", 0)
 		+ ".)^000000";
 	next;
-	.@k = select(.@menu$ + "Leave it") - 1;
-	if (.@k == .@n)
+	.@k = select(.@menu$ + (.@relics ? "Trade relics" : "") + ":Leave it") - 1;
+	if (.@k > .@n)
 		close;
+	if (.@k == .@n) {
+		callfunc "F_RelicMenu", getarg(1);
+		end;
+	}
 	callfunc "F_MemEnter", .@list[.@k], getarg(1);
 	end;
 }
@@ -115,7 +127,10 @@ function	script	F_MemEnter	{
 		next;
 		mes .@guide$;
 	}
-	.@state = checkquest($@MemCool[.@i], PLAYTIME);
+	.@state = 2;	// no cooldown, or one that has run out
+	.@cool = $@MemCool[.@i];
+	if (.@cool)
+		.@state = checkquest(.@cool, PLAYTIME);
 	if (.@state == 2) {
 		explode(.@erase$, $@MemErase$[.@i], ",");
 		for (.@e = 0; .@e < getarraysize(.@erase$); .@e++) {
@@ -130,6 +145,12 @@ function	script	F_MemEnter	{
 			"you again.";
 		close;
 	}
+	// Without a cooldown, the guide closes a finished run once everyone is out, so the next one can open.
+	.@old = instance_id(IM_PARTY);
+	if (.@old && !.@cool) {
+		if (getinstancevar('MemDone, .@old) && !getmapusers(instance_mapname($@MemBossMap$[.@i], .@old)))
+			instance_destroy .@old;
+	}
 	if (!instance_id(IM_PARTY)) {
 		if (!is_party_leader()) {
 			mes "Your party leader opens " + .@label$ + ". Once it's open, come back and I'll let you in.";
@@ -139,6 +160,7 @@ function	script	F_MemEnter	{
 			mes "The memory won't open right now. Try again in a moment.";
 			close;
 		}
+		setinstancevar 'MemStart, gettimetick(2), instance_id(IM_PARTY);
 	}
 	.@run = instance_id(IM_PARTY);
 	if (instance_mapname($@MemBossMap$[.@i], .@run) == $@MemBossMap$[.@i]) {
@@ -162,7 +184,7 @@ function	script	F_MemEnter	{
 	if (.@state == -1) {
 		setd .@run$, $@MemBoot + ":" + .@run;
 		explode(.@set$, $@MemSet$[.@i], ",");
-		for (.@e = 0; .@e < getarraysize(.@set$); .@e++) {
+		for (.@e = 0; .@e < getarraysize(.@set$) && .@cool; .@e++) {
 			if (checkquest(atoi(.@set$[.@e])) != -1)
 				erasequest atoi(.@set$[.@e]);
 			setquest atoi(.@set$[.@e]);
@@ -171,29 +193,54 @@ function	script	F_MemEnter	{
 	end;
 }
 
-// F_MemKill (a kill hook, killhook.txt): the first time any of an account's characters is there when a Memory
-// Instance's last boss falls, a one-time Legacy XP reward, as for an MVP's first kill, and its completion reward.
+// F_MemKill (a kill hook, killhook.txt): a Memory Instance is cleared when its last boss falls in it.
 function	script	F_MemKill	{
 	.@i = inarray($@MemBoss, getarg(0));
 	if (.@i < 0)
 		return;
-	if (strcharinfo(3) != instance_mapname($@MemBossMap$[.@i], instance_id(IM_PARTY)))
+	.@run = instance_id(IM_PARTY);
+	if (strcharinfo(3) != instance_mapname($@MemBossMap$[.@i], .@run))
 		return;
-	for (.@k = 0; .@k < getarg(5); .@k++) {
-		attachrid getelementofarray(getarg(4), .@k);
+	callfunc "F_MemClear", .@i, .@run;
+	return;
+}
+
+// F_MemClear <index>, <instance id>: a Memory Instance is won, once a run. It logs the run's length, and gives each
+// player on its last boss's map, the fallen included, the instance's relics. The first time any of an account's
+// characters is there, it also gives a one-time Legacy XP reward, as for an MVP's first kill, and the instance's
+// completion reward. It leaves the last of the players attached.
+function	script	F_MemClear	{
+	.@i = getarg(0);
+	.@run = getarg(1);
+	if (getinstancevar('MemDone, .@run))
+		return;
+	setinstancevar 'MemDone, 1, .@run;
+	.@map$ = instance_mapname($@MemBossMap$[.@i], .@run);
+	.@n = getmapunits(BL_PC, .@map$, .@aids);
+	logmes "Run cleared: Mem" + .@i + " F_MemClear, " + .@n + " inside at the end, top level "
+		+ callfunc("F_TopLevelOn", .@map$) + ", " + (gettimetick(2) - getinstancevar('MemStart, .@run)) + " s";
+	for (.@k = 0; .@k < .@n; .@k++) {
+		if (!attachrid(.@aids[.@k]))
+			continue;
+		if ($@MemRelic[.@i])
+			callsub S_Give, $@MemRelic[.@i], $@MemRelicN[.@i];
 		if (#MemCleared & (1 << .@i))
 			continue;
 		#MemCleared |= 1 << .@i;
 		callfunc "F_LegacyAddXP", $@LegacyMvp, "first clear of " + $@MemLabel$[.@i];
-		if (!$@MemReward[.@i])
-			continue;
-		if (checkweight($@MemReward[.@i], $@MemRewardN[.@i]))
-			getitem $@MemReward[.@i], $@MemRewardN[.@i];
-		else {
-			getmapxy(.@map$, .@x, .@y, BL_PC);
-			makeitem $@MemReward[.@i], $@MemRewardN[.@i], .@map$, .@x, .@y, 1, getcharid(0);
-			dispbottom getitemname($@MemReward[.@i]) + " x" + $@MemRewardN[.@i] + " didn't fit in your bag. It's at your feet.";
-		}
+		if ($@MemReward[.@i])
+			callsub S_Give, $@MemReward[.@i], $@MemRewardN[.@i];
 	}
+	return;
+
+// S_Give <item>, <amount>: puts it in the bag, or at the player's feet when it doesn't fit.
+S_Give:
+	if (checkweight(getarg(0), getarg(1))) {
+		getitem getarg(0), getarg(1);
+		return;
+	}
+	getmapxy(.@map$, .@x, .@y, BL_PC);
+	makeitem getarg(0), getarg(1), .@map$, .@x, .@y, 1, getcharid(0);
+	dispbottom getitemname(getarg(0)) + " x" + getarg(1) + " didn't fit in your bag. It's at your feet.";
 	return;
 }

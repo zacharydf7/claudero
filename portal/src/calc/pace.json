@@ -1,7 +1,6 @@
 {
  "assumptions": {
   "travelSeconds": 3,
-  "runMinutes": 15,
   "rareSearchSeconds": 60,
   "trials": 2000,
   "bandHours": 20,
@@ -2392,289 +2391,289 @@
    "item": 61465,
    "name": "Poring King's Signet",
    "kind": "exclusive",
-   "source": "Poring King (L26), 8.00% a kill, once a run",
-   "median": 2.25,
-   "p90": 7
+   "source": "Poring King (L26), 3.00% a kill, once a run",
+   "median": 1.69,
+   "p90": 5.59
   },
   {
    "item": 61466,
    "name": "Clutch-Shell Brooch",
    "kind": "exclusive",
-   "source": "Poring King (L26), 8.00% a kill, once a run",
-   "median": 2.25,
-   "p90": 7
+   "source": "Poring King (L26), 3.00% a kill, once a run",
+   "median": 1.69,
+   "p90": 5.59
   },
   {
    "item": 61467,
    "name": "Deepdelver's Lamp",
    "kind": "exclusive",
-   "source": "Mine Tyrant (L85), 8.00% a kill, once a run",
-   "median": 2.25,
-   "p90": 7
+   "source": "Mine Tyrant (L85), 3.00% a kill, once a run",
+   "median": 1.69,
+   "p90": 5.59
   },
   {
    "item": 61468,
    "name": "Seamfinder Ring",
    "kind": "exclusive",
-   "source": "Mine Tyrant (L85), 8.00% a kill, once a run",
-   "median": 2.25,
-   "p90": 7
+   "source": "Mine Tyrant (L85), 3.00% a kill, once a run",
+   "median": 1.69,
+   "p90": 5.59
   },
   {
    "item": 61469,
    "name": "Cave-In Shroud",
    "kind": "exclusive",
-   "source": "Mine Tyrant (L85), 8.00% a kill, once a run",
-   "median": 2.25,
-   "p90": 7
+   "source": "Mine Tyrant (L85), 3.00% a kill, once a run",
+   "median": 1.69,
+   "p90": 5.59
   },
   {
    "item": 61470,
    "name": "Poring King's Crown",
    "kind": "Venture chase",
    "source": "Empowered Venture run at Waystone tier 1, 1.0% a run",
-   "median": 17.25,
-   "p90": 57.5
+   "median": 5.08,
+   "p90": 16.93
   },
   {
    "item": 61471,
    "name": "Mine Tyrant's Pick",
    "kind": "Venture chase",
    "source": "Empowered Venture run at Waystone tier 1, 1.0% a run",
-   "median": 17.25,
-   "p90": 57.5
+   "median": 5.08,
+   "p90": 16.93
   },
   {
    "item": 61472,
    "name": "Coat of Many Doors",
    "kind": "exclusive",
-   "source": "Memory Eater (L90), 8.00% a kill, once a run",
-   "median": 2.25,
-   "p90": 7
+   "source": "Memory Eater (L90), 3.00% a kill, once a run",
+   "median": 1.69,
+   "p90": 5.59
   },
   {
    "item": 61473,
    "name": "Wayfinder's Boots",
    "kind": "exclusive",
-   "source": "Memory Eater (L90), 8.00% a kill, once a run",
-   "median": 2.25,
-   "p90": 7
+   "source": "Memory Eater (L90), 3.00% a kill, once a run",
+   "median": 1.69,
+   "p90": 5.59
   },
   {
    "item": 61474,
    "name": "Spindle of Memories",
    "kind": "exclusive",
-   "source": "Memory Eater (L90), 8.00% a kill, once a run",
-   "median": 2.25,
-   "p90": 7
+   "source": "Memory Eater (L90), 3.00% a kill, once a run",
+   "median": 1.69,
+   "p90": 5.59
   },
   {
    "item": 61475,
    "name": "Memory Eater's Veil",
    "kind": "Venture chase",
    "source": "Empowered Venture run at Waystone tier 1, 1.0% a run",
-   "median": 17.25,
-   "p90": 57.5
+   "median": 5.08,
+   "p90": 16.93
   },
   {
    "item": 61476,
    "name": "Hoardscale Mail",
    "kind": "exclusive",
-   "source": "Nidhoggur's Shadow (L95), 8.00% a kill, once a run",
-   "median": 2.25,
-   "p90": 7
+   "source": "Nidhoggur's Shadow (L95), 3.00% a kill, once a run",
+   "median": 1.69,
+   "p90": 5.59
   },
   {
    "item": 61477,
    "name": "Wyrmfire Ring",
    "kind": "exclusive",
-   "source": "Nidhoggur's Shadow (L95), 8.00% a kill, once a run",
-   "median": 2.25,
-   "p90": 7
+   "source": "Nidhoggur's Shadow (L95), 3.00% a kill, once a run",
+   "median": 1.69,
+   "p90": 5.59
   },
   {
    "item": 61478,
    "name": "Shadowwing Mantle",
    "kind": "exclusive",
-   "source": "Nidhoggur's Shadow (L95), 8.00% a kill, once a run",
-   "median": 2.25,
-   "p90": 7
+   "source": "Nidhoggur's Shadow (L95), 3.00% a kill, once a run",
+   "median": 1.69,
+   "p90": 5.59
   },
   {
    "item": 61479,
    "name": "Nidhoggur's Hoardheart",
    "kind": "Venture chase",
    "source": "Empowered Venture run at Waystone tier 1, 1.0% a run",
-   "median": 17.25,
-   "p90": 57.5
+   "median": 5.08,
+   "p90": 16.93
   },
   {
    "item": 61480,
    "name": "Caddoc's Pennant",
    "kind": "exclusive",
-   "source": "Sir Caddoc (L95), 8.00% a kill, a Tournament final, one of eight champions",
-   "median": 18,
-   "p90": 56
+   "source": "Sir Caddoc (L95), 3.00% a kill, a Tournament final, one of eight champions",
+   "median": 13.54,
+   "p90": 44.76
   },
   {
    "item": 61481,
    "name": "Ysolde's Aegis",
    "kind": "exclusive",
-   "source": "Dame Ysolde (L95), 8.00% a kill, a Tournament final, one of eight champions",
-   "median": 18,
-   "p90": 56
+   "source": "Dame Ysolde (L95), 3.00% a kill, a Tournament final, one of eight champions",
+   "median": 13.54,
+   "p90": 44.76
   },
   {
    "item": 61482,
    "name": "Orrin's Stormglass",
    "kind": "exclusive",
-   "source": "Magister Orrin (L95), 8.00% a kill, a Tournament final, one of eight champions",
-   "median": 18,
-   "p90": 56
+   "source": "Magister Orrin (L95), 3.00% a kill, a Tournament final, one of eight champions",
+   "median": 13.54,
+   "p90": 44.76
   },
   {
    "item": 61483,
    "name": "Farshot's Quiver",
    "kind": "exclusive",
-   "source": "Wren Farshot (L95), 8.00% a kill, a Tournament final, one of eight champions",
-   "median": 18,
-   "p90": 56
+   "source": "Wren Farshot (L95), 3.00% a kill, a Tournament final, one of eight champions",
+   "median": 13.54,
+   "p90": 44.76
   },
   {
    "item": 61484,
    "name": "Vesper's Shroud",
    "kind": "exclusive",
-   "source": "Vesper (L95), 8.00% a kill, a Tournament final, one of eight champions",
-   "median": 18,
-   "p90": 56
+   "source": "Vesper (L95), 3.00% a kill, a Tournament final, one of eight champions",
+   "median": 13.54,
+   "p90": 44.76
   },
   {
    "item": 61485,
    "name": "Agathe's Rosary",
    "kind": "exclusive",
-   "source": "Mother Agathe (L95), 8.00% a kill, a Tournament final, one of eight champions",
-   "median": 18,
-   "p90": 56
+   "source": "Mother Agathe (L95), 3.00% a kill, a Tournament final, one of eight champions",
+   "median": 13.54,
+   "p90": 44.76
   },
   {
    "item": 61486,
    "name": "Kai's Wraps",
    "kind": "exclusive",
-   "source": "Brother Kai (L95), 8.00% a kill, a Tournament final, one of eight champions",
-   "median": 18,
-   "p90": 56
+   "source": "Brother Kai (L95), 3.00% a kill, a Tournament final, one of eight champions",
+   "median": 13.54,
+   "p90": 44.76
   },
   {
    "item": 61487,
    "name": "Sabine's Satchel",
    "kind": "exclusive",
-   "source": "Doctor Sabine (L95), 8.00% a kill, a Tournament final, one of eight champions",
-   "median": 18,
-   "p90": 56
+   "source": "Doctor Sabine (L95), 3.00% a kill, a Tournament final, one of eight champions",
+   "median": 13.54,
+   "p90": 44.76
   },
   {
    "item": 61488,
    "name": "Champion's Laurel",
    "kind": "Venture chase",
    "source": "Empowered Venture run at Waystone tier 1, 1.0% a run",
-   "median": 17.25,
-   "p90": 57.5
+   "median": 5.08,
+   "p90": 16.93
   },
   {
    "item": 61489,
    "name": "Caravaneer's Boots",
    "kind": "exclusive",
-   "source": "Ashur the Sunbrand (L53), 8.00% a kill, once a run",
-   "median": 2.25,
-   "p90": 7
+   "source": "Ashur the Sunbrand (L53), 3.00% a kill, once a run",
+   "median": 1.69,
+   "p90": 5.59
   },
   {
    "item": 61490,
    "name": "Sunbrand Mantle",
    "kind": "exclusive",
-   "source": "Ashur the Sunbrand (L53), 8.00% a kill, once a run",
-   "median": 2.25,
-   "p90": 7
+   "source": "Ashur the Sunbrand (L53), 3.00% a kill, once a run",
+   "median": 1.69,
+   "p90": 5.59
   },
   {
    "item": 61491,
    "name": "Camel-Bell Charm",
    "kind": "exclusive",
-   "source": "Ashur the Sunbrand (L53), 8.00% a kill, once a run",
-   "median": 2.25,
-   "p90": 7
+   "source": "Ashur the Sunbrand (L53), 3.00% a kill, once a run",
+   "median": 1.69,
+   "p90": 5.59
   },
   {
    "item": 61492,
    "name": "Ashur's Sunbrand",
    "kind": "Venture chase",
    "source": "Empowered Venture run at Waystone tier 1, 1.0% a run",
-   "median": 17.25,
-   "p90": 57.5
+   "median": 5.08,
+   "p90": 16.93
   },
   {
    "item": 61493,
    "name": "Moon-Eater's Scales",
    "kind": "exclusive",
-   "source": "Bakonawa (L72), 8.00% a kill, once a run",
-   "median": 2.25,
-   "p90": 7
+   "source": "Bakonawa (L72), 3.00% a kill, once a run",
+   "median": 1.69,
+   "p90": 5.59
   },
   {
    "item": 61494,
    "name": "Tidewall Shield",
    "kind": "exclusive",
-   "source": "Bakonawa (L72), 8.00% a kill, once a run",
-   "median": 2.25,
-   "p90": 7
+   "source": "Bakonawa (L72), 3.00% a kill, once a run",
+   "median": 1.69,
+   "p90": 5.59
   },
   {
    "item": 61495,
    "name": "Pearl of the Drowned Moon",
    "kind": "exclusive",
-   "source": "Bakonawa (L72), 8.00% a kill, once a run",
-   "median": 2.25,
-   "p90": 7
+   "source": "Bakonawa (L72), 3.00% a kill, once a run",
+   "median": 1.69,
+   "p90": 5.59
   },
   {
    "item": 61496,
    "name": "Bakonawa's Fang",
    "kind": "Venture chase",
    "source": "Empowered Venture run at Waystone tier 1, 1.0% a run",
-   "median": 17.25,
-   "p90": 57.5
+   "median": 5.08,
+   "p90": 16.93
   },
   {
    "item": 61497,
    "name": "First Master's Knuckles",
    "kind": "exclusive",
-   "source": "Spirit of the Abbey (L98), 8.00% a kill, once a run",
-   "median": 2.25,
-   "p90": 7
+   "source": "Spirit of the Abbey (L98), 3.00% a kill, once a run",
+   "median": 1.69,
+   "p90": 5.59
   },
   {
    "item": 61498,
    "name": "Litany Vestment",
    "kind": "exclusive",
-   "source": "Spirit of the Abbey (L98), 8.00% a kill, once a run",
-   "median": 2.25,
-   "p90": 7
+   "source": "Spirit of the Abbey (L98), 3.00% a kill, once a run",
+   "median": 1.69,
+   "p90": 5.59
   },
   {
    "item": 61499,
    "name": "Abbot's Rosary",
    "kind": "exclusive",
-   "source": "Spirit of the Abbey (L98), 8.00% a kill, once a run",
-   "median": 2.25,
-   "p90": 7
+   "source": "Spirit of the Abbey (L98), 3.00% a kill, once a run",
+   "median": 1.69,
+   "p90": 5.59
   },
   {
    "item": 61500,
    "name": "Tolling Bell",
    "kind": "Venture chase",
    "source": "Empowered Venture run at Waystone tier 1, 1.0% a run",
-   "median": 17.25,
-   "p90": 57.5
+   "median": 5.08,
+   "p90": 16.93
   },
   {
    "item": 61503,
@@ -2789,6 +2788,15 @@
    "p90": 98.18
   },
   {
+   "item": 61517,
+   "name": "Night Nurse's Lamp",
+   "kind": "exclusive",
+   "source": "Bangungot (L115), 2.00% a kill, once a run",
+   "median": 8.46,
+   "p90": 27.55,
+   "sure": 12.57
+  },
+  {
    "item": 66001,
    "name": "Last Rite",
    "kind": "mythic",
@@ -2803,6 +2811,32 @@
    "source": "no source yet",
    "median": null,
    "p90": null
+  }
+ ],
+ "relics": [
+  {
+   "item": 61517,
+   "name": "Night Nurse's Lamp",
+   "clears": 52,
+   "hours": 12.57
+  },
+  {
+   "item": 2492,
+   "name": "Bayani Bangungot Boots of Nightmare",
+   "clears": 11,
+   "hours": 2.66
+  },
+  {
+   "item": 2911,
+   "name": "Bangungot Agimat Tattoo",
+   "clears": 11,
+   "hours": 2.66
+  },
+  {
+   "item": 2277,
+   "name": "Nurse Cap",
+   "clears": 10,
+   "hours": 2.42
   }
  ],
  "materials": [

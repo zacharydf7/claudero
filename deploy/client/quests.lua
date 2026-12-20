@@ -1012,3 +1012,10 @@ QuestInfoList[96062] = {
 	},
 	Summary = "Act 2"
 }
+QuestInfoList[96063] = {
+	Title = "Hat: Nurse Cap",
+	Description = {
+		"The Hatter in the Act 1 camp will make you a Nurse Cap for 8 Bangungot Doll, 30 Ancient Grudge, 2 Piece of Bangungot's Spirit and 300,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "Act 1"
+}

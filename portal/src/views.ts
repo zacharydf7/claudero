@@ -496,6 +496,9 @@ const NAV: { href: string; label: string; signedIn: boolean; icon: string; headi
     about: "What players have on sale at their stalls in the Market Square.",
     icon: "M3 9l2-5h14l2 5M3 9h18M3 9c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3M5 "
       + "12v9h14v-9" },
+  { href: "/relics", label: "Relics", signedIn: true, more: true,
+    about: "Your Bangungot Hospital relics, and what they trade for.",
+    icon: "M12 3c3 0 5 2 5 5 0 2-1 3-1 5H8c0-2-1-3-1-5 0-3 2-5 5-5Zm-4 13h8m-7 3h6" },
   { href: "/download", label: "Download", signedIn: true, more: true,
     about: "The game client and its launcher, with steps to install them and fix common problems.",
     icon: "M12 3v12m-5-5 5 5 5-5M4 19h16" },

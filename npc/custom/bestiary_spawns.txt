@@ -119,7 +119,7 @@ OnInit:
 		3232, 20364, 20682, 3209, 3210, 3212, 3226, 3228, 3229, 3230, 20360, 3208, 3211, 3213,
 		20637, 20639, 20691, 20693, 20694, 20692;
 	$@BestMaps$[1002] = " sec_in02 prt_maze01 xmas_dun01 gef_fild00 gef_fild07 pay_fild01 pay_fild03 pay_fild04 prt_fild01 prt_fild06 prt_fild08 a1_rift a1_rift001 a1_rift002 a1_rift003 a1_rift005 a1_rift010 a1_rift017 a1_rift034 a1_rift044 a1_rift073 ";
-	$@BestMaps$[2398] = " new_1-3 prt_fild08 a1_rift ";
+	$@BestMaps$[2398] = " prt_fild08 a1_rift ";
 	$@BestMaps$[2696] = " lhz_fild01 prt_fild08 a1_rift a1_rift088 ";
 	$@BestMaps$[2697] = " lhz_fild01 prt_fild08 a1_rift a1_rift088 ";
 	$@BestMaps$[2698] = " lhz_fild01 prt_fild08 a1_rift a1_rift088 ";
