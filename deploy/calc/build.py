@@ -24,6 +24,33 @@ Loader = getattr(yaml, 'CSafeLoader', yaml.SafeLoader)
 BATTLE_SETTINGS = ('max_aspd', 'max_third_aspd', 'max_extended_aspd', 'max_summoner_aspd', 'item_rate_equip',
                    'item_rate_equip_boss', 'item_rate_equip_mvp', 'agi_penalty_count', 'agi_penalty_num')
 
+# What each hit of a field monster's attack skill deals: % of ATK (MATK for magic) at level 1, and what each further
+# level adds (calculateSkillRatio in src/map/skills). The build stops at an attack that isn't here.
+MONSTER_ATTACKS = {
+    **dict.fromkeys(('NPC_STUNATTACK', 'NPC_POISON', 'NPC_CURSEATTACK', 'NPC_BLINDATTACK', 'NPC_SLEEPATTACK',
+                     'NPC_SILENCEATTACK', 'NPC_PETRIFYATTACK', 'NPC_CRITICALSLASH', 'NPC_ARMORBRAKE', 'NPC_BLEEDING',
+                     'NPC_GUIDEDATTACK', 'NPC_DARKBREATH', 'MG_FIREBOLT',
+                     'MG_COLDBOLT', 'MG_LIGHTNINGBOLT', 'MG_THUNDERSTORM', 'MG_SOULSTRIKE', 'WZ_JUPITEL',
+                     'TF_THROWSTONE'), (100, 0)),
+    **dict.fromkeys(('NPC_WATERATTACK', 'NPC_GROUNDATTACK', 'NPC_FIREATTACK', 'NPC_WINDATTACK', 'NPC_POISONATTACK',
+                     'NPC_HOLYATTACK', 'NPC_DARKNESSATTACK', 'NPC_TELEKINESISATTACK', 'NPC_UNDEADATTACK',
+                     'NPC_BLOODDRAIN', 'NPC_FIREBREATH', 'NPC_ICEBREATH', 'NPC_THUNDERBREATH',
+                     'NPC_ACIDBREATH'), (100, 100)),
+    'NPC_PIERCINGATT': (75, 0), 'NPC_COMBOATTACK': (125, 25), 'NPC_ENERGYDRAIN': (200, 100),
+    'MG_FROSTDIVER': (110, 10), 'MG_FIREBALL': (160, 20), 'MG_FIREWALL': (50, 0), 'WZ_WATERBALL': (130, 30),
+    'WZ_METEOR': (125, 0), 'WZ_EARTHSPIKE': (200, 0), 'WZ_STORMGUST': (120, 50), 'WZ_VERMILION': (100, 20),
+    'WZ_FROSTNOVA': (110, 10), 'WZ_SIGHTRASHER': (120, 20), 'AL_HOLYLIGHT': (125, 0), 'AC_DOUBLE': (100, 10),
+    'AC_SHOWER': (160, 10), 'SM_BASH': (130, 30), 'SM_MAGNUM': (120, 20), 'KN_BOWLINGBASH': (140, 40),
+    'KN_SPEARBOOMERANG': (150, 50),
+    'CR_SHIELDCHARGE': (120, 20), 'CR_HOLYCROSS': (135, 35), 'AS_GRIMTOOTH': (120, 20), 'MC_MAMMONITE': (150, 50),
+    'TF_SPRINKLESAND': (130, 0),
+}
+# A monster's Water Ball turns each cell around it into a ball, at levels 1 to 5; skill_db lists one hit.
+WATER_BALLS = (1, 9, 9, 25, 25)
+# Deals the HP left to whoever hurt the Smugglers' Mine, which sits still and takes 2 seconds: the power window's limits
+# leave it out (PROGRESSION.md).
+UNRATED_ATTACKS = {'NPC_SELFDESTRUCTION'}
+
 # Nested fields that rAthena merges key by key when an import entry names an existing ID; every other field is
 # replaced whole.
 MERGED_FIELDS = {'Jobs', 'Classes', 'Locations', 'Flags', 'Modes', 'Trade', 'NoUse', 'Delay', 'Stack'}
@@ -101,9 +128,50 @@ def guided_attacks():
     return {int(row[0]): int(row[7]) for row in rows if len(row) > 7 and row[3] == '172'}
 
 
+def field_attacks():
+    """{monster: its attack skills at their highest level}, for the ordinary monsters of the acts' maps."""
+    mobs = merged(['db/re/mob_db.yml', 'db/import/mob_db.yml'])
+    field = {spawn['mob'] for spawn in spawns() if re.match(r'a[1-5]_(?!rift)', spawn['map'])
+             and mobs[spawn['mob']].get('Class') != 'Boss'}
+    entries = merged(['db/re/skill_db.yml', 'db/import/skill_db.yml'])
+    levels = {mob: {} for mob in sorted(field)}
+    for path in ('db/re/mob_skill_db.txt', 'db/import/mob_skill_db.txt'):
+        for line in (ROOT / path).read_text(encoding='utf-8').splitlines():
+            cols = line.split(',')
+            if not cols[0].isdigit() or int(cols[0]) not in field:
+                continue
+            uses = levels[int(cols[0])]
+            if cols[1] == 'clear':
+                uses.clear()  # the import replaces the monster's official skills
+            else:
+                uses[int(cols[3])] = max(uses.get(int(cols[3]), 0), int(cols[4]))
+    out = {}
+    for mob, skill_id, level in ((mob, *use) for mob, uses in levels.items() for use in sorted(uses.items())):
+        skill = entries[skill_id]
+        if skill['Name'] not in MONSTER_ATTACKS:
+            # Brandish Spear damages through its splash, so it's flagged as dealing none.
+            if (skill['Name'] not in UNRATED_ATTACKS and skill.get('Type') in ('Weapon', 'Magic', 'Misc')
+                    and skill.get('TargetType') in ('Attack', 'Ground', 'Self')
+                    and (not skill.get('DamageFlags', {}).get('NoDamage') or skill['Name'] == 'KN_BRANDISHSPEAR')):
+                raise ValueError(f'{mobs[mob]["Name"]} uses {skill["Name"]}, which MONSTER_ATTACKS lacks')
+            continue
+        base, step = MONSTER_ATTACKS[skill['Name']]
+        hits = WATER_BALLS if skill['Name'] == 'WZ_WATERBALL' else per_level(skill.get('HitCount', 1), 'Count')
+        element = per_level(skill.get('Element', 'Neutral'), 'Element')[0]
+        out.setdefault(mob, []).append({
+            'skill': skill['Name'], 'level': level, 'ratio': base + step * (level - 1),
+            # A negative count only splits the damage.
+            'hits': max(1, hits[min(level, len(hits)) - 1]), 'magic': skill['Type'] == 'Magic',
+            'ignoreDef': skill.get('DamageFlags', {}).get('IgnoreDefense', False),
+            'critical': skill['Name'] == 'NPC_CRITICALSLASH',
+            'element': 'Neutral' if element == 'Weapon' else element})
+    return out
+
+
 def monsters(card_ids):
     out = []
     guided = guided_attacks()
+    attacks = field_attacks()
     keep = (('Level', 'level'), ('Hp', 'hp'), ('Attack', 'atk'), ('Attack2', 'matk'), ('Defense', 'def'),
             ('MagicDefense', 'mdef'), ('Resistance', 'res'), ('MagicResistance', 'mres'), ('Str', 'str'),
             ('Agi', 'agi'), ('Vit', 'vit'), ('Int', 'int'), ('Dex', 'dex'), ('Luk', 'luk'),
@@ -124,6 +192,8 @@ def monsters(card_ids):
             entry['mvp'] = True
         if mob['Id'] in guided:
             entry['guidedDelay'] = guided[mob['Id']]
+        if mob['Id'] in attacks:
+            entry['attacks'] = attacks[mob['Id']]
         cards = [{'item': card_ids[drop['Item']], 'rate': drop['Rate']} for drop in mob.get('Drops') or []
                  if drop['Item'] in card_ids]
         if cards:

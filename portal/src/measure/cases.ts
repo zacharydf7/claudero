@@ -27,7 +27,10 @@ export type BenchCase = {
   spheres?: number;
   /** Whether the character casts every self-buff it has learned (buffs.ts) before the first action. */
   buffed?: boolean;
-  /** Measures the hits the monster lands on the character instead, each waited for up to `wait`. */
+  /**
+   * Measures the hits the monster lands on the character instead, each waited for up to `wait`: plain swings, or the
+   * monster's attack skill named by `skill`.
+   */
   incoming?: boolean;
   /** What the skill needs, named like skill_db's State: a cart, a mado, a warg. */
   mount?: string;
@@ -283,6 +286,10 @@ export const CASES: BenchCase[] = [
   { name: "incoming", build: knight, monster: HIGH_ORC, actions: 25, wait: 5000, incoming: true },
   { name: "account-reduction", build: { ...knight, account: { melee: 0, ranged: 0, crit: 0, magic: 0, reduction: 30,
     subMelee: 0, subRanged: 0, hp: 6 } }, monster: HIGH_ORC, actions: 25, wait: 5000, incoming: true },
+  // Monsters' attack skills: an elemental one, one that ignores DEF, hits that land together, and spells.
+  ...Object.entries({ NPC_FIREATTACK: 31515, NPC_CRITICALSLASH: 31409, KN_BOWLINGBASH: 31491, AC_DOUBLE: 31496,
+    MG_FIREBOLT: 31509, WZ_JUPITEL: 31511, MG_FIREBALL: 31506, WZ_WATERBALL: 31385 }).map(([skill, monster]) => ({
+    name: `incoming-${skill}`, build: knight, monster, skill, actions: 25, wait: 8000, incoming: true })),
 ];
 
 /** The stance to cast ahead of the buffs for a skill whose state needs one, by skill_db's State. */

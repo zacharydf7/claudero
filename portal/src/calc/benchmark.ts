@@ -222,34 +222,48 @@ export type Power = {
 const EVERY: LayerTarget = { race: "All", size: "All", element: "All" };
 
 /** How much longer the account layer's reductions make the character last, in % (battle_account_toughness). */
-function accountToughness(status: Status, monster: MonsterData, ranged: boolean): number {
+function accountToughness(status: Status, monster: MonsterData, kind: "bNearAtkDef" | "bLongAtkDef" | "bMagicAtkDef",
+  element = "Neutral"): number {
   const known = status.build.account;
-  if (known) return Math.min(known.reduction + (ranged ? known.subRanged : known.subMelee), ACCOUNT_CAP - known.hp);
+  if (known) {
+    const share = kind === "bNearAtkDef" ? known.subMelee : kind === "bLongAtkDef" ? known.subRanged : 0;
+    return Math.min(known.reduction + share, ACCOUNT_CAP - known.hp);
+  }
   const b = status.account;
   const target = targetOf(monster);
   const rate = b.with("bSubRace", `RC_${target.race}`, "RC_All") +
     b.with("bSubSize", `Size_${target.size}`, "Size_All") +
     b.with("bSubClass", target.boss ? "Class_Boss" : "Class_Normal", "Class_All") +
-    b.with("bSubEle", "Ele_Neutral", "Ele_All") + b.get(ranged ? "bLongAtkDef" : "bNearAtkDef");
+    b.with("bSubEle", `Ele_${element}`, "Ele_All") + b.get(kind);
   return Math.min(rate, Math.max(0, ACCOUNT_CAP - b.get("bMaxHPrate")));
 }
 
+/** A plain swing is Neutral, whatever the monster's own element is. */
+const SWING = { ratio: 100, magic: false, ignoreDef: false, critical: false, element: "Neutral" };
+
 /**
- * The average physical hit a monster lands on the status: renewal mob ATK (80% to 120% of its Attack, plus STR and
- * level), DEF, VIT DEF and reductions. Generic counts only the reductions that work on every monster.
+ * The average hit a monster lands on the status with a plain swing or an attack skill: renewal mob ATK (80% to 120% of
+ * its Attack, plus STR and level) or MATK (INT instead of STR), DEF or MDEF, and reductions. A critical hit has the
+ * full 120%, and the server adds its 40% twice. Generic counts only the reductions that work on every monster.
  */
-export function monsterHit(monster: MonsterData, status: Status, generic = false): { raw: number; taken: number } {
-  const atk = monster.atk ?? 0;
-  const raw = atk + (monster.str ?? 0) + (monster.level ?? 1);
-  let taken = raw * (4000 + status.def) / (4000 + status.def * 10) - status.def2;
-  // The attack is Neutral, whatever the monster's own element is.
-  const layers = layerValues(status, generic ? EVERY : { ...targetOf(monster), element: "Neutral" });
+export function monsterHit(monster: MonsterData, status: Status, generic = false, attack = SWING):
+  { raw: number; taken: number } {
+  const { magic, element } = attack;
+  const power = magic ? (monster.matk ?? 0) + (monster.int ?? 0)
+    : (monster.atk ?? 0) * (attack.critical ? 1.2 : 1) + (monster.str ?? 0);
+  const raw = (power + (monster.level ?? 1)) * attack.ratio / 100 * (attack.critical ? 1.4 * 1.4 : 1);
+  let taken = magic ? raw * (1000 + status.mdef) / (1000 + status.mdef * 10) - status.mdef2
+    : attack.ignoreDef ? raw : raw * (4000 + status.def) / (4000 + status.def * 10) - status.def2;
+  const layers = layerValues(status, generic ? EVERY : { ...targetOf(monster), element });
   const cls = status.bonuses.with("bSubClass", monster.class === "Boss" ? "Class_Boss" : "Class_Normal", "Class_All");
   for (const value of [layers.subRace, layers.subElement, layers.subSize, cls]) taken *= Math.max(0, 100 - value) / 100;
   const ranged = (monster.range ?? 1) > 3;
-  taken *= (100 - Math.min(MAX_ATTACK_DEF_RATE, ranged ? layers.ranged : layers.melee)) / 100;
-  taken *= 100 / (100 + accountToughness(status, monster, ranged));
-  if (status.res > 0) taken -= taken * status.res / (status.res + 400) * 0.8;
+  const rate = magic ? layers.magicReduction : ranged ? layers.ranged : layers.melee;
+  taken *= (100 - Math.min(MAX_ATTACK_DEF_RATE, rate)) / 100;
+  const kind = magic ? "bMagicAtkDef" : ranged ? "bLongAtkDef" : "bNearAtkDef";
+  taken *= 100 / (100 + accountToughness(status, monster, kind, element));
+  const resistance = magic ? status.mres : status.res;
+  if (resistance > 0) taken -= taken * resistance / (resistance + 400) * 0.8;
   return { raw, taken: Math.max(1, taken) };
 }
 
@@ -580,6 +594,9 @@ export const WINDOW = {
   fresh: { middle: [0, 3], maxSeconds: 9, maxHit: 25 },
   invested: { middle: [1, 2], maxSeconds: 6, maxHit: 15 },
 };
+
+/** The most the hits of one attack that land together may take of an invested character's Max HP, in %. */
+export const MAX_TOGETHER = 25;
 
 /** The middle value, or the mean of the middle two. */
 export function median(values: number[]): number {

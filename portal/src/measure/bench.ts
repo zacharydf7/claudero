@@ -11,7 +11,7 @@ import type { Connection, RowDataPacket } from "mysql2/promise";
 import { expectedDamage, targetOf } from "../calc/battle.ts";
 import { capsFor, castCycle, monsterHit } from "../calc/benchmark.ts";
 import { selfBuffs, withSelfBuffs } from "../calc/buffs.ts";
-import { Game } from "../calc/game.ts";
+import { Game, type MonsterAttack } from "../calc/game.ts";
 import { runScript } from "../calc/script.ts";
 import { skillModel } from "../calc/skills.ts";
 import { EQUIP_BITS } from "../calc/character.ts";
@@ -55,10 +55,21 @@ function caseBuild(game: Game, bench: BenchCase): Build {
   return { ...build, extra: [...(build.extra ?? []), ...result.bonuses] };
 }
 
+/** The attack skill the monster of an incoming case uses, if it names one. */
+function monsterAttack(game: Game, bench: BenchCase): MonsterAttack | undefined {
+  if (!bench.incoming || !bench.skill) return undefined;
+  const attack = game.monster(bench.monster).attacks?.find(({ skill }) => skill === bench.skill);
+  if (!attack) throw new Error(`Monster ${bench.monster} doesn't use ${bench.skill}`);
+  return attack;
+}
+
 export function expected(game: Game, bench: BenchCase): number {
   const build = caseBuild(game, bench);
   const status = computeStatus(game, build);
-  if (bench.incoming) return monsterHit(game.monster(bench.monster), status).taken;
+  if (bench.incoming) {
+    const attack = monsterAttack(game, bench);
+    return monsterHit(game.monster(bench.monster), status, false, attack).taken * (attack?.hits ?? 1);
+  }
   const target = targetOf(game.monster(bench.monster));
   const skill = bench.skill ? skillModel(bench.skill) : undefined;
   const before = bench.pre ? expectedDamage(game, status, target, skillModel(bench.pre), build.skills[bench.pre]) : 0;
@@ -156,7 +167,8 @@ async function measure(db: Connection, game: Game, id: number, bench: BenchCase)
       [id, item, game.items.has(item) ? 1 : 2 * bench.actions]);
   }
   const caseId = await whileLoggedIn(`bench${id}`, 0, () => runCase(db, {
-    account_id: id, char_id: id, mob_id: bench.monster, skill_id: skill?.id ?? 0, skill_lv: bench.level ?? 0,
+    account_id: id, char_id: id, mob_id: bench.monster, skill_id: skill?.id ?? 0,
+    skill_lv: bench.level ?? monsterAttack(game, bench)?.level ?? 0,
     ground: skill?.target === "Ground" ? 1 : skill?.target === "Self" ? 2 : 0, actions: bench.actions,
     wait_ms: bench.wait, rest_ms: bench.rest ?? 0,
     spheres: build.spheres ?? 0, buffs: buffs.map((buff) => `${game.skill(buff.skill).id},${buff.level}`).join(";"),

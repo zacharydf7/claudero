@@ -349,8 +349,12 @@ can still keep their distance. It never disables. Monsters wait 5 seconds betwee
 middle class would otherwise die too soon. Monster HIT stays as it is, because it would hurt everyone who gets hit
 today. The starter map (levels 1 to 12) is left out.
 
-Then the monsters' elemental attacks, which the power window never counted: at level 3 they deal three swings' damage,
-15% to 28% of the middle class's max HP from the Emberfall on. Their levels come down until they meet the window.
+Then the monsters' attack skills, which the power window never counted. An elemental attack at level 3 deals three
+swings' damage, and the hardest attack, Brandish Spear, took up to all of a class's max HP. Their levels come down until
+each hit meets the window's 15% for every invested class, and hits that land together take 25% at most. An attack that
+can't fit at level 1 goes. They are rare (mostly 3% to 10% of a monster's turns), so this removes sudden deaths without
+making a map much safer. Bosses and rare spawns are left out, and so is the Smugglers' Mine, which only blows up 2
+seconds after it's hurt.
 
 - [x] Every field map but the starter has two to four common melee monsters with Guided Attack, at least 5 seconds
   apart, and a test checks every map
@@ -358,7 +362,8 @@ Then the monsters' elemental attacks, which the power window never counted: at l
   the character never attacks, and a monster without it lands almost nothing
 - [x] On every map, five monsters left alive need at least 15 seconds to kill the middle class, or at most 8% less time
   than without the pass, and a test checks it
-- [ ] Every monster attack on a field map, elemental ones included, meets the power window's limits per hit
+- [x] Every attack skill of the field maps' ordinary monsters meets those limits, and a test checks them all
+- [x] On the test server, eight kinds of attack skill match the calculator within 5%
 
 Playtest: the owner hunts on one mid-level map and in the Tidefall, there also with the Warlock. Did I need healing
 items? Did a large pack worry me? Did any death feel unfair? Was the Warlock no harder to play than before?

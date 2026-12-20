@@ -314,7 +314,7 @@ a2_glass01,0,0	boss_monster	Sunfire Scarab	31515,1,900000
 a2_glass01,0,0	boss_monster	Glasshide Mammoth	31516,1,600000
 a2_glass01,0,0	boss_monster	Glassmaw	31517,1,1350000,450000
 
-// The Glasstorm Wastes (116-118): the storm's creatures. Shardmane Wolves hunt in packs and strike through armor;
+// The Glasstorm Wastes (116-118): the storm's creatures. Shardmane Wolves hunt in packs and strike with wind;
 // Tempest Eyes cast Lightning Bolt and Jupitel Thunder from range; Shardwing Gargoyles shoot Double Strafe and Arrow
 // Shower; Glass Wanderers cut through armor; and Whirling Shards come to their own kind's aid and blind.
 a2_glass02,0,0	monster	Shardmane Wolf	31510,40

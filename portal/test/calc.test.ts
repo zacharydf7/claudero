@@ -4,8 +4,8 @@ import { test } from "node:test";
 import { critChance, expectedDamage, magicDamage, type SkillModel, targetOf, weaponDamage } from "../src/calc/battle.ts";
 import {
   ATTACKS, attackSkills, BANDS, bandCaps, type Benchmark, canWear, capBuild, capFor, capsFor, castCycle, fieldMix,
-  median, middleSeconds, type Mix, monsterHit, type Power, power, RARE_DELAY_MS, readJson, secondsToDie, UNCAPPED,
-  usableSkills, WINDOW, windowMisses,
+  MAX_TOGETHER, median, middleSeconds, type Mix, monsterHit, type Power, power, RARE_DELAY_MS, readJson, secondsToDie,
+  UNCAPPED, usableSkills, WINDOW, windowMisses,
 } from "../src/calc/benchmark.ts";
 import { selfBuffs, withSelfBuffs } from "../src/calc/buffs.ts";
 import { capsYaml } from "../src/calc/capsFile.ts";
@@ -573,29 +573,59 @@ test("secondsToDie_ShouldLowerFleeFromTheFifthAttacker_WhenGivenACrowd", () => {
   assert.ok(Math.abs(each(1) / each(5) - 57.5 / 50) < 1e-9, `${each(1) / each(5)}`);
 });
 
-test("secondsToDie_ShouldStayAboveFifteenOrBarelyDrop_WhenFieldMonstersHaveGuidedAttack", () => {
-  const benchmarks: Benchmark[] = readJson("./benchmarks.json").filter((b: Benchmark) => b.kind === "invested");
-  const statuses = new Map(BANDS.map(({ key }) => [key, benchmarks.filter(({ band }) => band === key)
-    .map(({ build, power: { skill } }) =>
-      computeStatus(game, withSelfBuffs(game, { ...build, caps: capsFor(build.baseLevel) }, skill)))]));
+/** Each field map's ordinary monsters. */
+function fieldMaps(): Map<string, Mix> {
   const mixes = new Map<string, Mix>();
   for (const { map, mob, count, delay } of game.data.spawns) {
     const monster = game.monster(mob);
-    if (!/^a\d_(?!rift|fild01)|^a[2-5]_fild01/.test(map) || delay >= RARE_DELAY_MS || monster.class === "Boss" ||
-      !monster.atk) continue;
+    if (!/^a\d_(?!rift)/.test(map) || delay >= RARE_DELAY_MS || monster.class === "Boss" || !monster.atk) continue;
     mixes.set(map, [...mixes.get(map) ?? [], { monster, weight: count }]);
   }
+  return mixes;
+}
+
+/** The invested characters to judge a level by: those of the first band that reaches it, as they're at its end. */
+function investedAt(): (level: number) => Status[] {
+  const benchmarks: Benchmark[] = readJson("./benchmarks.json").filter((b: Benchmark) => b.kind === "invested");
+  const bands = BANDS.map(({ key, maxLevel }) => ({ maxLevel, statuses: benchmarks.filter(({ band }) => band === key)
+    .map(({ build, power: { skill } }) =>
+      computeStatus(game, withSelfBuffs(game, { ...build, caps: capsFor(build.baseLevel) }, skill))) }));
+  return (level) => bands.find(({ maxLevel }) => level <= maxLevel + 0.5)!.statuses;
+}
+
+test("secondsToDie_ShouldStayAboveFifteenOrBarelyDrop_WhenFieldMonstersHaveGuidedAttack", () => {
+  const mixes = fieldMaps();
   assert.ok(mixes.size > 60);
+  const invested = investedAt();
   for (const [map, mix] of mixes) {
+    // Where a new character learns to play.
+    if (map === "a1_fild01") continue;
     assert.ok(mix.some(({ monster }) => monster.guidedDelay), map);
     const level = mix.reduce((sum, { monster, weight }) => sum + monster.level! * weight, 0) /
       mix.reduce((sum, { weight }) => sum + weight, 0);
-    // Benchmarks are at the end of their band, so the first band that reaches the map is the closest.
-    const { key } = BANDS.find(({ maxLevel }) => level <= maxLevel + 0.5)!;
     const seconds = (guided: boolean) =>
-      median(statuses.get(key)!.map((status) => secondsToDie(game, mix, status, 5, guided)));
+      median(invested(level).map((status) => secondsToDie(game, mix, status, 5, guided)));
     assert.ok(seconds(true) >= Math.min(15, seconds(false) * 0.92), `${map} ${seconds(false)} -> ${seconds(true)}`);
   }
+});
+
+test("monsterHit_ShouldStayInsideThePowerWindow_WhenFieldMonstersUseAttackSkills", () => {
+  const invested = investedAt();
+  const monsters = new Set([...fieldMaps().values()].flat().map(({ monster }) => monster));
+  const misses: string[] = [];
+  let checked = 0;
+  for (const monster of monsters) {
+    for (const attack of monster.attacks ?? []) {
+      checked++;
+      const worst = Math.max(...invested(monster.level!).map((status) =>
+        monsterHit(monster, status, false, attack).taken / status.maxHp * 100));
+      if (worst > WINDOW.invested.maxHit || worst * attack.hits > MAX_TOGETHER) {
+        misses.push(`${monster.id} ${monster.name} ${attack.skill} ${worst.toFixed(1)} x${attack.hits}`);
+      }
+    }
+  }
+  assert.deepEqual(misses, []);
+  assert.ok(checked > 500, `${checked}`);
 });
 
 test("fieldMix_ShouldThrow_WhenGivenAMonsterNoMapSpawns", () => {

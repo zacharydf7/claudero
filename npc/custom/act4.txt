@@ -161,7 +161,7 @@ a4_fild02,0,0	boss_monster	Will-o'-the-Mire	31402,1,900000
 
 // Nameless Shore (77-80). Drowned Dead strike with water and stun, Shore Ghouls poison and drain blood,
 // Wailing Wives silence and curse, Shellback Crawlers strike twice and harden when hurt, and Salt Wights
-// strike with water and blind. Tide Revenants strike with shadow, drain blood and sweep with a spear, and Bell Sirens
+// strike with water and blind. Tide Revenants strike with shadow and drain blood, and Bell Sirens
 // sing their prey to sleep and cast Water Ball and Frost Diver.
 a4_shore,0,0	monster	Veiled Mourner	31024,10
 a4_shore,0,0	monster	Drowned Dead	31352,18
@@ -177,7 +177,7 @@ a4_shore,0,0	boss_monster	Drowned Bosun	31404,1,900000
 
 // Ashen Cathedral (78-82). Charred Monks strike with fire and strike twice, Cinder Nuns blind and cast Fire Bolt,
 // Flagellants strike with undeath and grow stronger when badly hurt, Soot Gargoyles strike with wind and
-// shoot Double Strafe, and Relic Keepers curse and petrify. Ashen Saints strike with fire and cast Fire Ball,
+// shoot Double Strafe, and Relic Keepers curse and petrify. Ashen Saints strike with fire,
 // and Censer Bearers strike with shadow, put their prey to sleep and silence it. A few Ash Necromancers walk
 // the second floor, and the Ash Bishop comes every 5 minutes to its southeast hall.
 a4_abbey01,0,0	monster	Ember Skull	31025,20
@@ -199,9 +199,9 @@ a4_abbey02,0,0	boss_monster	Bellwarden	31406,1,900000
 
 // Damned City (80-85). Fallen Seraphs strike with holy light and silence, Pit Imps strike with fire and make
 // their targets see things, Damned Sellswords strike twice and make wounds bleed, Gate Hounds bite with fire
-// and provoke, Hell's Jesters make their targets see things and curse them, and Ash Duelists land critical
-// slashes and guard against arrows. Blood Countesses on the second floor drain blood, curse and blind, and Hell
-// Wardens on the third strike with fire, stun and swing Brandish Spear.
+// and provoke, Hell's Jesters make their targets see things and curse them, and Ash Duelists guard
+// against arrows. Blood Countesses on the second floor drain blood, curse and blind, and Hell
+// Wardens on the third strike with fire and stun.
 a4_dun01,0,0	monster	Fallen Seraph	31026,25
 a4_dun01,0,0	monster	Pit Imp	31028,22
 a4_dun01,0,0	monster	Damned Sellsword	31366,22
@@ -224,8 +224,8 @@ a4_dun03,0,0	boss_monster	Pyre Executioner	31409,1,900000
 
 // Burning Deep (79-84), with the Emberlord every 5 minutes in the second floor's wide cave at its west
 // end. Every monster strikes with fire. Hellfire Mules breathe it, Forge Bulls stun and cast Magnum Break,
-// Slag Constructs guard against arrows and Magma Sprites cast Fire Bolt. The rarer Pyre Knights (first floor)
-// cast Bowling Bash, and Ashbound Ronin (second floor) land critical slashes and cast Fire Ball.
+// Slag Constructs guard against arrows and Magma Sprites cast Fire Bolt. The rarer Pyre Knights haunt
+// the first floor, and Ashbound Ronin, who cast Fire Ball, the second.
 a4_fire01,0,0	monster	Hellhound	31027,25
 a4_fire01,0,0	monster	Hellfire Mule	31372,22
 a4_fire01,0,0	monster	Forge Bull	31373,22

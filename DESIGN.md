@@ -989,7 +989,7 @@ to the next, so a new player always knows where to go and never has to look up a
 - The Overgrown Ruins (levels 64 to 68) have eight monsters of their own, each with a card: Temple Wardens that stun
   and break armor, Ruin Raiders that strike twice and cause bleeding, Rubble Crawlers that strike with earth and raise
   Earth Spikes, Mossy Colossi that stun, Vine Dryads that put their prey to sleep from range, Vine-Choked Statues that
-  never move and throw blinding stones, Lost Temple Blades that strike with wind and land critical slashes, and Cursed
+  never move and throw blinding stones, Lost Temple Blades that strike with wind, and Cursed
   Scriptures that curse and silence. The Lost Temple Blade and Cursed Scripture cards are the ruins' chase cards, and
   the Temple Warden, Mossy Colossus and Vine-Choked Statue cards make the Templeguard set. Temple Wardens drop the
   Tengu Noses and Ruin Raiders the Broken Liquor Jars that the Hatter's Act 3 hats need. The ruins' monsters also
@@ -1103,7 +1103,7 @@ to the next, so a new player always knows where to go and never has to look up a
 - The Nameless Shore (levels 77 to 80) has monsters of its own beside the Veiled Mourners, each with a card: Drowned
   Dead that strike with water and stun, Shore Ghouls that poison and drain blood, Wailing Wives that silence and curse,
   Shellback Crawlers that strike twice and harden their shells when hurt, and Salt Wights that strike with water and
-  blind. Tide Revenants, which strike with shadow, drain blood and swing Brandish Spear, and Bell Sirens, which sing
+  blind. Tide Revenants, which strike with shadow and drain blood, and Bell Sirens, which sing
   their targets to sleep and cast Water Ball and Frost Diver, spawn in smaller numbers and drop the shore's chase
   cards. The Drowned Dead, Shore Ghoul and Wailing Wife cards make the Shore set. The Zombie Slaughters, Ragged Zombies
   and Banshees have left the shore; they still walk the rifts, so their cards keep a source.
@@ -1119,8 +1119,8 @@ to the next, so a new player always knows where to go and never has to look up a
   floor, Charred Monks strike with fire and strike twice, Cinder Nuns blind and cast Fire Bolt, and Flagellants strike
   with undeath and grow stronger when badly hurt. On the second, Soot Gargoyles strike with wind and shoot Double
   Strafe, Relic Keepers curse and petrify, and Flagellants walk there too. Ashen Saints on the first floor and Censer
-  Bearers on the second spawn in smaller numbers and drop the Cathedral's chase cards. Ashen Saints strike with fire
-  and cast Fire Ball; Censer Bearers strike with shadow, put their targets to sleep and silence them. The Charred
+  Bearers on the second spawn in smaller numbers and drop the Cathedral's chase cards. Ashen Saints strike with fire;
+  Censer Bearers strike with shadow, put their targets to sleep and silence them. The Charred
   Monk, Cinder Nun and Flagellant cards make the Cathedral set. The Zombie Slaughters, Banshees and Ragged Zombies have
   left the Cathedral, and the Ash Necromancers now raise Flagellants instead of Zombie Slaughters.
   The Cathedral's monsters also drop Votive Ash, Scourge Barbs and Bell Bronze, which Arrow Crafting turns into 15 Holy
@@ -1135,9 +1135,9 @@ to the next, so a new player always knows where to go and never has to look up a
   cards. Fallen Seraphs strike with holy light and silence, and Pit Imps strike with fire and make their targets see
   things. On every floor, Damned Sellswords strike twice and make wounds bleed. Gate Hounds (first and third floors)
   bite with fire and provoke, Hell's Jesters (second) make their targets see things and curse them, and Ash Duelists
-  (third) land critical slashes and guard against arrows. Blood Countesses on the second floor and Hell Wardens on the
+  (third) guard against arrows. Blood Countesses on the second floor and Hell Wardens on the
   third spawn in smaller numbers and drop the city's chase cards. Blood Countesses drain blood, curse and blind; Hell
-  Wardens strike with fire, stun and swing Brandish Spear. The Fallen Seraph, Pit Imp and Damned Sellsword cards make
+  Wardens strike with fire and stun. The Fallen Seraph, Pit Imp and Damned Sellsword cards make
   the Damned set. The Incubi, Succubi, Abysmal Knights and Bloody Knights have left the city; they still walk the rifts,
   so their cards keep a source. The city's monsters also drop Sellsword Rivets, Hexed Soulstones and Hellfire Fangs,
   which Arrow Crafting turns into 12 Oridecon Arrows, 30 Cursed Arrows and 20 Rusty Arrows. A rare monster on each floor
@@ -1153,7 +1153,7 @@ to the next, so a new player always knows where to go and never has to look up a
   all of them have cards. Every monster in the Deep strikes with fire. On the first floor, Hellfire Mules breathe fire
   and Forge Bulls stun and cast Magnum Break. On the second, Slag Constructs guard against arrows and Magma Sprites cast
   Fire Bolt. Pyre Knights on the first floor and Ashbound Ronin on the second spawn in smaller numbers and drop the
-  Deep's chase cards. Pyre Knights cast Bowling Bash; Ashbound Ronin land critical slashes and cast Fire Ball. The
+  Deep's chase cards. Ashbound Ronin cast Fire Ball. The
   Hellhound, Cinder Fiend and Ember Skull cards make the Brimstone set, and the Ember Skulls in the Ashen Cathedral drop
   their card and strike with fire too. The Lava Golems and Nightmare Terrors have left the Deep; they still walk the
   rifts, so their cards keep a source. The Deep's monsters also drop Molten Nails, Slag Ingots and Magma Sparks,
@@ -1244,7 +1244,7 @@ to the next, so a new player always knows where to go and never has to look up a
   the Sentinels, which dropped no card before, now drop one. Thralls strike with shadow and cast Bowling Bash,
   Shieldmaidens strike with shadow and cast Shield Charge, Storm Spirits strike with wind and cast Lord of Vermilion,
   and Sentinels strike with holy power and cast Holy Cross; Thralls, Storm Spirits and Sentinels now attack about once a
-  second, less often than before. Runeblades strike with shadow and slash hard on the first and second floors, and
+  second, less often than before. Runeblades strike with shadow on the first and second floors, and
   Temple Heralds cast Holy Light and heal themselves on the second and third. Greedwolves spawn in smaller numbers on
   the third floor and drop the Temple's chase card; they drain blood and stun. The Thrall, Shieldmaiden and Storm Spirit
   cards make the Allfather's Guard set. The Frus, Skogul and Skeggiold cards these monsters dropped before still drop in
@@ -1261,8 +1261,8 @@ to the next, so a new player always knows where to go and never has to look up a
   the Fallen Valkyrie's Lance from the Fallen Valkyrie and the Hlidskjalf Raven Cape from the Hlidskjalf Watcher.
 - The Einherjar Forge (levels 96 to 98) keeps its six Einherjar, and each now drops a card of its own in place of the
   official one (Seyren, Eremes, Howard, Margaretha, Cecil and Kathryne still drop theirs in the Biolab rift). Knights
-  strike with fire and cast Bowling Bash and Spear Boomerang; Assassins strike with poison and cast Sonic Blow and
-  Grimtooth; Smiths strike with water, cast Mammonite and use Adrenaline Rush; Archers strike with wind and cast Double
+  strike with fire and cast Bowling Bash and Spear Boomerang; Assassins strike with poison and cast Grimtooth;
+  Smiths strike with water, cast Mammonite and use Adrenaline Rush; Archers strike with wind and cast Double
   Strafe and Arrow Shower; Priestesses strike with holy power, cast Holy Light and Lex Divina and heal themselves; and
   Sorceresses strike with ghost power and cast Jupitel Thunder and Frost Diver. Knights, Assassins, Smiths and Archers
   now attack about once a second, far less often than before, though Smiths attack faster while Adrenaline Rush lasts.

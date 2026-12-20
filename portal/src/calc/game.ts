@@ -23,6 +23,10 @@ export type ItemData = {
   jobs?: string[];
 };
 
+/** A monster's attack skill: the % of ATK, or MATK for magic, that each hit deals, and how many land together. */
+export type MonsterAttack = { skill: string; level: number; ratio: number; hits: number; magic: boolean;
+  ignoreDef: boolean; critical: boolean; element: string };
+
 export type MonsterData = {
   id: number;
   aegis: string;
@@ -54,6 +58,8 @@ export type MonsterData = {
   mvp?: boolean;
   /** Milliseconds between its Guided Attacks, swings that Flee can't dodge. */
   guidedDelay?: number;
+  /** Its attack skills, for ordinary monsters on the acts' maps. */
+  attacks?: MonsterAttack[];
   /** Card drops, with mob_db's rate in hundredths of a percent before the server's drop rates. */
   cards?: Array<{ item: number; rate: number }>;
 };

@@ -157,7 +157,7 @@ a5_ice03,145,181,15,4	boss_monster	Rimefang	31053,1,300000
 
 // The Allfather's Temple (92-96). Einherjar Thralls strike with shadow and cast Bowling Bash, Shieldmaidens strike with
 // shadow and cast Shield Charge, Storm Spirits strike with wind and cast Lord of Vermilion, and Valkyrie Sentinels
-// strike with holy power and cast Holy Cross. Runeblades strike with shadow and slash hard on the first and second
+// strike with holy power and cast Holy Cross. Runeblades strike with shadow on the first and second
 // floors, and Temple Heralds cast Holy Light and heal on the second and third. The rarer Greedwolves on the third drain
 // blood and stun.
 a5_tem01,0,0	monster	Einherjar Thrall	31042,25
@@ -182,7 +182,7 @@ a5_tem03,0,0	monster	Greedwolf	31394,3
 a5_tem03,0,0	boss_monster	Hlidskjalf Watcher	31422,1,900000
 
 // The Einherjar Forge (96-98). Einherjar Knights strike with fire and cast Bowling Bash and Spear Boomerang;
-// Assassins strike with poison and cast Sonic Blow and Grimtooth; Smiths strike with water, cast Mammonite and use
+// Assassins strike with poison and cast Grimtooth; Smiths strike with water, cast Mammonite and use
 // Adrenaline Rush; Archers strike with wind and cast Double Strafe and Arrow Shower; Priestesses strike with holy
 // power, cast Holy Light and Lex Divina and heal themselves; and the rarer Sorceresses strike with ghost power and
 // cast Jupitel Thunder and Frost Diver.
