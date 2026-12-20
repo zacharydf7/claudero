@@ -1231,7 +1231,8 @@ static void mob_roll_elite(mob_data& md)
 
 	// More elites while boosted accounts are on the map (#99, #162), and Exalted ones with more modifiers
 	const int32 devotion = mob_map_devotion(md.m);
-	const int32 rate = mob_elite_rate(md);
+	// Half as many on an Overgrown map, where new characters start out
+	const int32 rate = mob_elite_rate(md) / (map_getmapflag(md.m, MF_OVERGROWN) ? 2 : 1);
 	const int32 least_mods = devotion == 2 ? battle_config.exalted_elite_modifiers : 1;
 
 	if (!rnd_chance(battle_config.elite_chance * rate / 100, 10000))
@@ -1246,6 +1247,9 @@ static void mob_roll_elite(mob_data& md)
 	if (map_getmapflag(md.m, MF_POSSESSED) && mobdb_checkid(battle_config.elite_possessed_mob)) {
 		md.elite_mods |= ELITEMOD_POSSESSED;
 		names[count++] = "Possessed";
+	} else if (map_getmapflag(md.m, MF_OVERGROWN)) {
+		md.elite_mods |= ELITEMOD_OVERGROWN;
+		names[count++] = "Overgrown";
 	}
 
 	// One modifier, then each extra one at elite_extra_modifier_chance in 10000
@@ -1256,7 +1260,9 @@ static void mob_roll_elite(mob_data& md)
 		int32 choice_count = 0;
 
 		for (const s_elite_modifier& mod : elite_modifiers) {
-			if (!(md.elite_mods & mod.flag) && !(mod.flag & ELITEMOD_ELEMENTS && md.elite_mods & ELITEMOD_ELEMENTS))
+			// An Overgrown elite is never Swift, so it can always be walked away from
+			if (!(md.elite_mods & mod.flag) && !(mod.flag & ELITEMOD_ELEMENTS && md.elite_mods & ELITEMOD_ELEMENTS)
+				&& !(mod.flag == ELITEMOD_SWIFT && md.elite_mods & ELITEMOD_OVERGROWN))
 				choices[choice_count++] = &mod;
 		}
 
@@ -1267,8 +1273,8 @@ static void mob_roll_elite(mob_data& md)
 	} while (count - first_random < ELITE_MAX_MODIFIERS
 		&& (count - first_random < least_mods || rnd_chance(battle_config.elite_extra_modifier_chance, 10000)));
 
-	// Names it after as many of its modifiers as fit, then, when Possessed leaves no room, as many of its random ones as
-	// fit, or "Elite <name>" when none does
+	// Names it after as many of its modifiers as fit, then, when the map's own leaves no room, as many of its random ones
+	// as fit, or "Elite <name>" when none does
 	for (int32 first : { 0, first_random }) {
 		for (int32 last = count; last > first; last--) {
 			std::string name;
@@ -1287,12 +1293,13 @@ static void mob_roll_elite(mob_data& md)
 	safesnprintf(md.name, NAME_LENGTH, "Elite %s", md.spawn->name);
 }
 
-/// The number of random modifiers an elite or minion has (0 for anything else): Possessed doesn't count.
+/// The number of random modifiers an elite or minion has (0 for anything else): a map's own, Possessed
+/// or Overgrown, doesn't count.
 int32 mob_elite_modifier_count(const mob_data& md)
 {
 	int32 count = 0;
 
-	for (uint16 mods = md.elite_mods & ~ELITEMOD_POSSESSED; mods != 0; mods &= mods - 1)
+	for (uint16 mods = md.elite_mods & ~(ELITEMOD_POSSESSED | ELITEMOD_OVERGROWN); mods != 0; mods &= mods - 1)
 		count++;
 
 	return count;

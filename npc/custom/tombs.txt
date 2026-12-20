@@ -14,8 +14,7 @@ OnInit:
 	// yields while waiting out the respawn. The Hollow King is left out: the Haunted Woods' script (haunted_woods.txt)
 	// runs his phases for one King at a time. It also drives only the spawned Headless Horseman, so a summoned one
 	// fights where it stands rather than riding the woods' loop.
-	// Greenwood Road (a1_fild01): Greenwood Twig, Nettle Stinger, Briar Silk
-	setarray .Cost31128, 60038, 15;	// Lucky Hare
+	// Greenwood Road (a1_fild01): Nettle Stinger, Briar Silk
 	setarray .Cost31129, 60039, 10;	// Old Tusker
 	setarray .Cost31130, 60040, 20;	// Briar Matron
 	// a1_fild02: Mossy Pebble, Shriekroot Fiber, Puffcap Dust
@@ -218,6 +217,7 @@ OnTomb:
 	callfunc "F_Take", .@item, .@need;
 	monster strcharinfo(3), @tomb_x, @tomb_y, "--ja--", .@mob, 1;
 	setd ".Out" + .@cid, $@mobid[0];
+	$@TombSummon[.@mob] = $@mobid[0];	// for greenwood.txt, which drives its bosses
 	setd ".OutMob" + .@cid, .@mob;
 	setd ".OutTime" + .@cid, gettimetick(2);
 	mes "The ground shakes, and the " + .@name$ + " claws its way out of the grave!";

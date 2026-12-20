@@ -13,7 +13,7 @@ _spec.loader.exec_module(bestiary)
 ROOT = Path(__file__).resolve().parent.parent
 GUIDED_ATTACK = '172'
 # Levels 1 to 12, where a new character learns to play.
-STARTER_MAP = 'a1_fild01'
+STARTER_MAPS = ('a1_fild01', 'a1_fild05')
 # A spawn that takes this long to come back is a rare.
 RARE_DELAY = 60000
 SPAWN = re.compile(r'^(a\d_\w+),\d+,\d+\S*\tmonster\t[^\t]+\t(\d+),(\d+)(?:,(\d+))?', re.M)
@@ -23,11 +23,11 @@ MELEE_RANGE = 3
 
 
 def field_maps():
-    """{map: Counter of its monsters} for the acts' field maps, rares and the starter map left out."""
+    """{map: Counter of its monsters} for the acts' field maps, rares and the starter maps left out."""
     maps = defaultdict(Counter)
     for path in (ROOT / 'npc/custom').glob('act[1-5].txt'):
         for name, mob, count, delay in SPAWN.findall(path.read_text(encoding='utf-8')):
-            if name != STARTER_MAP and int(delay or 0) < RARE_DELAY:
+            if name not in STARTER_MAPS and int(delay or 0) < RARE_DELAY:
                 maps[name][int(mob)] += int(count)
     return maps
 

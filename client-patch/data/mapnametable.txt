@@ -1738,4 +1738,5 @@ a2_glass02.rsw#Glasstorm Wastes#
 a2_sealed.rsw#The Sealed Tomb#
 a3_tide01.rsw#Rotmire Mangrove#
 a3_tide02.rsw#Stormtide Coast#
+a1_fild05.rsw#Fallowfield Farms#
 // --- End of custom maps ---

@@ -66,3 +66,13 @@ Body:
   - Id: 1011
     Color: 0xC8C8FF
     Dialog: "Mine! All mine!"
+  # Greenwood Road's (#199)
+  - Id: 1012
+    Color: 0xC8C8FF
+    Dialog: "Bloop!"
+  - Id: 1013
+    Color: 0xC8C8FF
+    Dialog: "Oink?!"
+  - Id: 1014
+    Color: 0xC8C8FF
+    Dialog: "Achoo!"

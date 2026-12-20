@@ -354,6 +354,7 @@ function	script	F_HallWhere	{
 // <quiet> 1, for a donation from the portal, which has no dialog open.
 function	script	F_HallAdd	{
 	.@b = getarg(0);
+	callfunc "F_FirstTime", 8;
 	#HallSup[.@b] += getarg(1);
 	.@name$ = getelementofarray(getvariableofnpc(.Names$, "Guild Hall"), .@b);
 	while (#HallLv[.@b] < 20) {

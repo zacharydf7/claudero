@@ -16,3 +16,18 @@ Body:
     Name: NPC_GUIDEDATTACK
     Description: Guided Attack
     Range: 3
+  # The Dust Moth's sneeze uses level 4, which blinds for 3 seconds instead of 18 (mob_skill_db.txt).
+  - Id: 177
+    Name: NPC_BLINDATTACK
+    Description: Blind Attack
+    Duration2:
+      - Level: 1
+        Time: 18000
+      - Level: 2
+        Time: 18000
+      - Level: 3
+        Time: 18000
+      - Level: 4
+        Time: 3000
+      - Level: 5
+        Time: 18000

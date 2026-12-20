@@ -2504,6 +2504,231 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
+  # Greenwood Road's other materials, its quests' items and the Roadside Tinker's gear (npc/custom/greenwood.txt, #199),
+  # which sells to NPCs for less than its materials (deploy/test_tinker.py).
+  - Id: 60330
+    AegisName: Dewdrop_Gel
+    Name: Dewdrop Gel
+    Type: Etc
+    Buy: 24
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60331
+    AegisName: Piglet_Bristle
+    Name: Piglet Bristle
+    Type: Etc
+    Buy: 40
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60332
+    AegisName: Tuskers_Tusk
+    Name: "Tusker's Tusk"
+    Type: Etc
+    Buy: 600
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60333
+    AegisName: Banana_Peel
+    Name: Banana Peel
+    Type: Usable
+    Buy: 30
+    Weight: 10
+    Flags:
+      BuyingStore: true
+    Script: |
+      itemskill "HT_SKIDTRAP",1;
+  - Id: 60334
+    AegisName: Wardens_Whistle
+    Name: "Warden's Whistle"
+    Type: Etc
+    Weight: 10
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+  - Id: 60335
+    AegisName: Stolen_Trinket
+    Name: Stolen Trinket
+    Type: Etc
+    Weight: 10
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+  - Id: 60336
+    AegisName: C_Highwaymans_Bandana
+    Name: "Costume Highwayman's Bandana"
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+    ArmorLevel: 1
+    View: 309
+  - Id: 60337
+    AegisName: C_Beekeepers_Veil
+    Name: "Costume Beekeeper's Veil"
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+    ArmorLevel: 1
+    View: 44
+  - Id: 60338
+    AegisName: C_Duckling_Hat
+    Name: Costume Duckling Hat
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+    ArmorLevel: 1
+    View: 311
+  - Id: 60339
+    AegisName: Wayfarers_Cap
+    Name: "Wayfarer's Cap"
+    Type: Armor
+    Buy: 3200
+    Sell: 50
+    Weight: 200
+    Defense: 6
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 146
+    Script: |
+      bonus bLuk,1;
+      bonus2 bAddRace,RC_Plant,5;
+      bonus2 bMagicAddRace,RC_Plant,5;
+  - Id: 60340
+    AegisName: Bristle_Boots
+    Name: Bristle Boots
+    Type: Armor
+    Buy: 3600
+    Sell: 50
+    Weight: 400
+    Defense: 10
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    Script: |
+      bonus bAgi,1;
+      bonus bFlee,3;
+  - Id: 60341
+    AegisName: Mothwing_Cloak
+    Name: Mothwing Cloak
+    Type: Armor
+    Buy: 4000
+    Sell: 50
+    Weight: 300
+    Defense: 8
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    Script: |
+      bonus bFlee,2;
+      bonus2 bSubEle,Ele_Wind,10;
+  - Id: 60342
+    AegisName: Stinger_Dagger
+    Name: Stinger Dagger
+    Type: Weapon
+    SubType: Dagger
+    Buy: 4200
+    Sell: 50
+    Weight: 600
+    Attack: 75
+    Range: 1
+    Slots: 1
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Hunter: true
+      KagerouOboro: true
+      Knight: true
+      Mage: true
+      Merchant: true
+      Ninja: true
+      Novice: true
+      Rogue: true
+      Sage: true
+      SoulLinker: true
+      SuperNovice: true
+      Swordman: true
+      Thief: true
+      Wizard: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 1
+    Refineable: true
+    Script: |
+      bonus2 bAddEff,Eff_Poison,300;
+  - Id: 60343
+    AegisName: Tusk_Pendant
+    Name: Tusk Pendant
+    Type: Armor
+    Buy: 4400
+    Sell: 50
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    Script: |
+      bonus bStr,1;
+      bonus bVit,1;
+  - Id: 60344
+    AegisName: Briar_Shawl
+    Name: Briar Shawl
+    Type: Armor
+    Buy: 4800
+    Sell: 50
+    Weight: 300
+    Defense: 10
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    Script: |
+      bonus bMaxHPrate,3;
+      bonus2 bSubEle,Ele_Poison,10;
+  - Id: 60345
+    AegisName: Peddlers_Pack
+    Name: "Peddler's Pack"
+    Type: Armor
+    Buy: 4000
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    Script: |
+      bonus bAddMaxWeight,1000;
+  - Id: 60346
+    AegisName: Lucky_Locket
+    Name: Lucky Locket
+    Type: Armor
+    Buy: 4000
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    Script: |
+      bonus bLuk,2;
+      bonus bFlee2,1;
   # Spore Hollow's materials, for Arrow Crafting (db/import/create_arrow_db.yml).
   - Id: 60041
     AegisName: Puffcap_Dust
@@ -4381,6 +4606,9 @@ Body:
       NoGuildStorage: true
       NoMail: true
       NoAuction: true
+  # Yoyos share it with the Grove Monkeys of Greenwood Road, so it's named for both (#199).
+  - Id: 942
+    Name: Monkey Tail
   # Every HP potion heals half again as much as the official one (DESIGN.md). The ones Alchemists brew (Red, Yellow,
   # White and Blue Potions and the Slim ones) heal more again and weigh less, so brewing is worth it (#140). Their
   # client descriptions are in tbl_override in client-patch/SystemEN/itemInfo_C.lua. Red, Yellow, White and Blue
@@ -102206,6 +102434,16 @@ Body:
       BuyingStore: true
     Script: |
       callfunc "F_AlbBook", 2, 42;
+  - Id: 60322
+    AegisName: Album_FallowfieldFarms
+    Name: Fallowfield Farms Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 43;
   # End of card albums.
 
 

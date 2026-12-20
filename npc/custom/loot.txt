@@ -361,7 +361,7 @@ S_Roll:
 			continue;
 		.@chance = .ChaseChance[.@t];
 		if (.@elite == 1 && .EliteChase[.@t] > .@chance)
-			.@chance = .EliteChase[.@t];
+			.@chance = .EliteChase[.@t] * (getmapflag(strcharinfo(3), MF_OVERGROWN) ? 2 : 1);
 		if (.@boss && .BossChase[.@t] > .@chance)
 			.@chance = .BossChase[.@t];
 		if (.@mvp && .MvpChase[.@t] > .@chance)

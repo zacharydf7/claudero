@@ -2,9 +2,10 @@
 - db/import/quest_db.yml: each act's main quests (90001 for Act 1, 90101 for Act 2 and so on) and side quests (91001
   for Act 1, 92001 for Act 2), with their titles and the kills they count;
 - deploy/client/quests.lua: each quest's description and the area its Summary names;
-- npc/custom/act<N>_quests.txt and act<N>_side.txt: who gives each quest and where they stand (the NPC whose "!"
-  marker waits for the quest), the items a fetch quest takes (its "?" marker's F_Have checks) and the counters other
-  quests keep in character variables (the marker's other checks, such as A1Crates == 15);
+- npc/custom/act<N>_quests.txt, act<N>_side.txt and the areas' own scripts in AREA_SCRIPTS: who gives each quest and
+  where they stand (the NPC whose "!" marker waits for the quest), the items a fetch quest takes (its "?" marker's
+  F_Have checks) and the counters other quests keep in character variables (the marker's other checks, such as
+  A1Crates == 15);
 - the spawn lines npc/scripts_custom.conf loads: each act map's slow spawns, whose respawn times the map server keeps
   in respawn_timer (src/map/mob.cpp, #116), its Memory Rift's maps included (the portal shows those while open).
 It also writes portal/src/events.json, the same for each calendar event in EVENTS from its script, with its album set's
@@ -69,9 +70,13 @@ def lua_quests():
 EVENTS = {'christmas': {'script': 'christmas.txt', 'quests': range(90501, 90600), 'maps': 'xm_', 'album': 'Christmas'}}
 
 
+# The areas with a script of their own that gives quests, by act
+AREA_SCRIPTS = {1: ('greenwood.txt',)}
+
+
 def npcs(act):
     """The act's quest scripts as (map, name, copied script, body) for each NPC, the map None for one with no place."""
-    return script_npcs((f'act{act}_quests.txt', f'act{act}_side.txt'))
+    return script_npcs((f'act{act}_quests.txt', f'act{act}_side.txt', *AREA_SCRIPTS.get(act, ())))
 
 
 def script_npcs(files):

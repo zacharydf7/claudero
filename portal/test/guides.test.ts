@@ -33,7 +33,7 @@ test("parseGuide_ShouldThrow_WhenGivenNoTitle", () => {
 
 test("loadGuides_ShouldLoadEveryGuide_WhenCalled", () => {
   assert.deepEqual(loadGuides().map((guide) => guide.slug),
-    ["getting-started", "commands", "camp", "loot", "masterworks", "stars", "crafting", "hatter", "marks", "album",
+    ["getting-started", "greenwood", "commands", "camp", "loot", "masterworks", "stars", "crafting", "hatter", "marks", "album",
       "legacy", "mastery", "lasting", "armory", "ascendancy", "guild-hall", "expeditions", "ventures", "waystones",
       "rifts", "relics", "christmas"]);
 });

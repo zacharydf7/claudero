@@ -63,6 +63,8 @@ AREAS = [
     (7, 'Glassrain Flats', 'Glasswalker', ['a2_glass01'], ('maxhp', None, 3)),
     (7, 'Glasstorm Wastes', 'Stormrider', ['a2_glass02'], ('aspd', None, 3)),
     (7, 'The Sealed Tomb', 'Sealbreaker', ['a2_sealed'], ('race', 'Undead', 6)),
+    # Later areas go last, whatever their act: a set's place here numbers its Regional Album (60280 on).
+    (1, 'Fallowfield Farms', 'Fieldhand', ['a1_fild05'], ('subrace', 'Brute', 4)),
 ]
 
 # Each act's set, done when every area set of the act is full: its name, title and bonuses.

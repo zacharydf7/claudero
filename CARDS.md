@@ -515,14 +515,14 @@ Haunted Woods' cards were already at this level and didn't change. The other act
 | Card | Map | Slot | Bonuses |
 |---|---|---|---|
 | Dew Slime | Greenwood Road | Armor | Max HP +10%; Natural HP recovery +50%; Gain 30 HP for each monster you kill |
-| Clover Grub | Greenwood Road | Headgear | LUK +5; Critical +5; Perfect Dodge +3 |
+| Clover Grub | Fallowfield Farms | Headgear | LUK +5; Critical +5; Perfect Dodge +3 |
 | Hedge Piglet | Greenwood Road | Shield | Damage taken from Brute monsters and Doram players -30%; Max HP +500 |
 | Dust Moth | Greenwood Road | Garment | FLEE +15; Damage taken from Wind attacks -25%; When hit, 10% chance to Blind the attacker |
-| Brook Toad | Greenwood Road | Footgear | Max SP +12%; Natural SP recovery +40%; AGI +2 |
-| Thornback Beetle (chase) | Greenwood Road | Armor | DEF +4; Reflects 15% of melee physical damage taken; Max HP +300 |
+| Brook Toad | Fallowfield Farms | Footgear | Max SP +12%; Natural SP recovery +40%; AGI +2 |
+| Thornback Beetle (chase) | Fallowfield Farms | Armor | DEF +4; Reflects 15% of melee physical damage taken; Max HP +300 |
 | Nettle Wasp | Greenwood Road | Weapon | ATK +20; 15% chance to Poison the target on attack |
-| Roadside Cutpurse | Greenwood Road | Accessory | AGI +3; DEX +3; 20% chance to gain 1 to 100 zeny for each monster you kill |
-| Burrow Mole | Greenwood Road | Weapon | Damage against small monsters +25%; ATK +10 |
+| Roadside Cutpurse | Fallowfield Farms | Accessory | AGI +3; DEX +3; 20% chance to gain 1 to 100 zeny for each monster you kill |
+| Burrow Mole | Fallowfield Farms | Weapon | Damage against small monsters +25%; ATK +10 |
 | Grove Monkey | Greenwood Road | Accessory | AGI +4; ASPD +5% |
 | Briar Spider | Greenwood Road | Shield | Damage taken from Poison attacks -35%; When hit, 10% chance to Poison the attacker; DEF +2 |
 | Lucky Hare (chase) | Greenwood Road | Footgear | AGI +5; Perfect Dodge +5; When hit, 5% chance to gain movement speed +25% and FLEE +30 for 5 seconds |

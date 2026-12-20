@@ -384,6 +384,7 @@ function	script	F_StarCheck	{
 					+ callfunc("F_StarFind", .@i) + "% drops there.";
 		}
 		specialeffect2 EF_ANGEL2;
+		callfunc "F_FirstTime", 4;
 		callfunc "F_DropBonus", 1;
 	}
 	if (.@got != .@all)
@@ -471,6 +472,7 @@ function	script	F_StarKeys	{
 	setd "#StarLoot_" + .@map$, .@today * 4 + (.@opened | .@bit);
 	specialeffect EF_COIN;
 	callsub S_Loot, .@i, $@StarTier[.@i];
+	callfunc "F_FirstTime", 2;
 	if (!(getd("#StarChest_" + .@map$) & .@bit)) {
 		setd "#StarChest_" + .@map$, getd("#StarChest_" + .@map$) | .@bit;
 		callfunc "F_StarCheck", .@i;

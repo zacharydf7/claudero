@@ -173,6 +173,8 @@ enum e_elite_modifier : uint16 {
 	// Every elite on a map with mf_possessed, on top of its random modifiers: sheds a spirit (elite_possessed_mob) at
 	// each quarter of its HP lost
 	ELITEMOD_POSSESSED = 0x400,
+	// Every elite on a map with mf_overgrown, on top of its random modifiers: 20% more HP, but 20% slower
+	ELITEMOD_OVERGROWN = 0x800,
 };
 
 /// Monster Aegis AI types

@@ -2435,7 +2435,6 @@ a1_camp.rsw#pay_arche.rsw#
 a1_camp.gat#pay_arche.gat#
 a1_camp.gnd#pay_arche.gnd#
 유저인터페이스\map\a1_camp.bmp#유저인터페이스\map\pay_arche.bmp#
-a1_fild01.rsw#pay_fild08.rsw#
 a1_fild01.gat#pay_fild08.gat#
 a1_fild01.gnd#pay_fild08.gnd#
 유저인터페이스\map\a1_fild01.bmp#유저인터페이스\map\pay_fild08.bmp#
@@ -4000,4 +3999,8 @@ a3_tide01.gnd#um_fild02.gnd#
 a3_tide02.gat#cmd_fild01.gat#
 a3_tide02.gnd#cmd_fild01.gnd#
 유저인터페이스\map\a3_tide02.bmp#유저인터페이스\map\cmd_fild01.bmp#
+a1_fild05.rsw#gef_fild05.rsw#
+a1_fild05.gat#gef_fild05.gat#
+a1_fild05.gnd#gef_fild05.gnd#
+유저인터페이스\map\a1_fild05.bmp#유저인터페이스\map\gef_fild05.bmp#
 // --- End of custom maps ---

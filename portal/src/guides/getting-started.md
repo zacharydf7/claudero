@@ -10,6 +10,9 @@ New characters start in Hunter's Rest, the camp of Act 1. Everything you need is
 - **By the fire:** the Healer and the Job Master.
 - **East:** the Artisan, who handles crafting, refining, salvaging and card pulling for your gear, and the Gambler.
 
+The road south leads to Greenwood Road, where the Trail Warden by the gate gives new hunters a few short lessons. The
+[Greenwood Road guide](/guide/greenwood) says what else is out there.
+
 The [Camp services guide](/guide/camp) covers the Camp Cook's meals, the Shrine of Plenty and the Hire Master's
 mercenaries.
 

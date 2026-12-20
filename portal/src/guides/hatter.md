@@ -22,7 +22,7 @@ Every hat also carries bonuses of its own; the site's Database shows them.
 
 - **Baseball Cap:** 30 Animal Skin, 50 Fluff and 20 Cobweb, plus 20,000 zeny.
 - **Bunny Band:** 40 Fluff, 30 Stem and 20 Raccoon Leaf, plus 15,000 zeny.
-- **Kitty Band:** 30 Yoyo Tail, 30 Fluff and 20 Animal Skin, plus 15,000 zeny.
+- **Kitty Band:** 30 Monkey Tail, 30 Fluff and 20 Animal Skin, plus 15,000 zeny.
 - **Renown Detective's Cap:** 30 Black Hair, 20 Decayed Nail and 30 Fabric, plus 40,000 zeny.
 - **Spore Hat:** 25 Poison Spore and 20 Puffcap Dust, plus 15,000 zeny.
 - **Bandit Beard:** 25 Wolf Claw and 15 Briar Silk, plus 15,000 zeny.

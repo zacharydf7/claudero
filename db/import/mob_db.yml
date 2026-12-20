@@ -7055,14 +7055,16 @@ Body:
     DamageMotion: 480
     Ai: 01
     Drops:
+      - Item: Dewdrop_Gel
+        Rate: 3000
       - Item: Jellopy
-        Rate: 7000
+        Rate: 4500
       - Item: Empty_Bottle
         Rate: 1500
+      - Item: Clover
+        Rate: 1000
       - Item: Apple
         Rate: 1000
-      - Item: Sticky_Mucus
-        Rate: 400
       - Item: Knife_
         Rate: 100
       - Item: Dew_Slime_Card
@@ -7145,12 +7147,14 @@ Body:
     DamageMotion: 576
     Ai: 03
     Drops:
+      - Item: Piglet_Bristle
+        Rate: 2500
       - Item: Animal's_Skin
-        Rate: 4000
+        Rate: 3000
       - Item: Meat
         Rate: 1500
       - Item: Carrot
-        Rate: 1100
+        Rate: 1000
       - Item: Red_Herb
         Rate: 600
       - Item: Cotton_Shirt_
@@ -7189,14 +7193,14 @@ Body:
     DamageMotion: 384
     Ai: 01
     Drops:
+      - Item: Moth_Dust
+        Rate: 2000
       - Item: Powder_Of_Butterfly
-        Rate: 4000
-      - Item: Jellopy
         Rate: 3000
+      - Item: Jellopy
+        Rate: 2000
       - Item: Feather
         Rate: 800
-      - Item: Moth_Dust
-        Rate: 300
       - Item: Hood_
         Rate: 60
       - Item: Dust_Moth_Card
@@ -7321,20 +7325,20 @@ Body:
     AttackMotion: 768
     ClientAttackMotion: 576
     DamageMotion: 384
-    Ai: 03
+    Ai: 05
     Drops:
+      - Item: Nettle_Stinger
+        Rate: 2000
       - Item: Bee_Sting
-        Rate: 7000
-      - Item: Honey
-        Rate: 300
+        Rate: 4500
       - Item: Jellopy
         Rate: 2500
+      - Item: Honey
+        Rate: 300
       - Item: Green_Herb
-        Rate: 400
+        Rate: 700
       - Item: Main_Gauche_
         Rate: 30
-      - Item: Nettle_Stinger
-        Rate: 1500
       - Item: Nettle_Wasp_Card
         Rate: 1
         StealProtected: true
@@ -7457,20 +7461,20 @@ Body:
     AttackMotion: 54
     ClientAttackMotion: 360
     DamageMotion: 384
-    Ai: 03
+    Ai: 07
     Drops:
       - Item: Yoyo_Tail
-        Rate: 4000
-      - Item: Banana
-        Rate: 1500
-      - Item: Grape
-        Rate: 800
-      - Item: Orange
-        Rate: 800
-      - Item: Monkey_Doll
-        Rate: 10
+        Rate: 3500
+      - Item: Banana_Peel
+        Rate: 2500
       - Item: Greenwood_Twig
         Rate: 1500
+      - Item: Clover
+        Rate: 1000
+      - Item: Banana
+        Rate: 1000
+      - Item: Monkey_Doll
+        Rate: 10
       - Item: Grove_Monkey_Card
         Rate: 1
         StealProtected: true
@@ -7507,31 +7511,63 @@ Body:
     DamageMotion: 336
     Ai: 04
     Drops:
+      - Item: Briar_Silk
+        Rate: 2000
       - Item: Spiderweb
-        Rate: 3500
+        Rate: 3000
       - Item: Poison_Spore
         Rate: 1000
       - Item: Insect_Feeler
         Rate: 1000
+      - Item: Yellow_Herb
+        Rate: 500
       - Item: Bow_
         Rate: 50
-      - Item: Yellow_Herb
-        Rate: 300
-      - Item: Briar_Silk
-        Rate: 1500
       - Item: Briar_Spider_Card
         Rate: 1
         StealProtected: true
-  # Greenwood Road's rare monsters and boss (npc/custom/act1.txt). The Lucky Hare carries treasure and teleports away
-  # when hit; the Old Tusker, a great boar, calls two Hedge Piglets at half HP; and the Briar Matron, the road's boss,
-  # webs its prey and brings Briar Spiders (mob_skill_db.txt).
+  # What a Dew Slime sometimes splits into (greenwood.txt), small Dew Slimes with no card.
+  - Id: 31536
+    AegisName: A1_DEW_DROPLET
+    Name: Dew Droplet
+    Level: 1
+    Hp: 15
+    BaseExp: 10
+    JobExp: 3
+    Attack: 1
+    Attack2: 1
+    Str: 1
+    Agi: 1
+    Vit: 1
+    Int: 1
+    Dex: 3
+    Luk: 5
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Plant
+    Element: Water
+    ElementLevel: 1
+    WalkSpeed: 300
+    AttackDelay: 1872
+    AttackMotion: 672
+    ClientAttackMotion: 288
+    DamageMotion: 480
+    Ai: 01
+    Drops:
+      - Item: Jellopy
+        Rate: 3000
+  # Greenwood Road's Lucky Hare, which never fights and bolts when hit, its mini-boss and its boss
+  # (npc/custom/act1.txt). The Old Tusker, a great boar, calls two Hedge Piglets once it's attacked and charges
+  # (greenwood.txt); the Briar Matron webs its prey and brings Briar Spiders (mob_skill_db.txt).
   - Id: 31128
     AegisName: A1_LUCKY_HARE
     Name: Lucky Hare
     Level: 10
-    Hp: 315
-    BaseExp: 380
-    JobExp: 190
+    Hp: 200
+    BaseExp: 65
+    JobExp: 36
     Attack: 3
     Attack2: 13
     Defense: 20
@@ -7555,26 +7591,22 @@ Body:
     ClientAttackMotion: 264
     DamageMotion: 336
     Ai: 01
+    Modes:
+      CanAttack: false
     Drops:
       - Item: Clover
-        Rate: 5000
-      - Item: Four_Leaf_Clover
-        Rate: 300
+        Rate: 1500
       - Item: Carrot
         Rate: 2000
-      - Item: Bronze_Chest_Key
-        Rate: 1500
-      - Item: Old_Blue_Box
-        Rate: 500
-      - Item: Elunium_Stone
-        Rate: 500
+      - Item: Four_Leaf_Clover
+        Rate: 30
       - Item: Bunny_Band
-        Rate: 50
+        Rate: 1
       - Item: Lucky_Hare_Card
         Rate: 1
         StealProtected: true
       - Item: Lucky_Hares_Foot
-        Rate: 100
+        Rate: 5
   - Id: 31129
     AegisName: A1_OLD_TUSKER
     Name: Old Tusker
@@ -7606,6 +7638,8 @@ Body:
     DamageMotion: 384
     Ai: 03
     Drops:
+      - Item: Tuskers_Tusk
+        Rate: 10000
       - Item: Wild_Boar's_Mane
         Rate: 6000
       - Item: Greenwood_Twig
@@ -7656,7 +7690,7 @@ Body:
     Class: Boss
     Drops:
       - Item: Briar_Silk
-        Rate: 5000
+        Rate: 10000
       - Item: Spiderweb
         Rate: 5000
       - Item: Short_Leg

@@ -481,7 +481,11 @@
 31114,Hollow King@NPC_SUMMONSLAVE,attack,196,2,10000,1000,30000,no,self,slavele,1,31100,,,,,,
 31114,Hollow King@NPC_WIDECURSE,attack,677,1,2000,800,15000,no,self,myhpltmaxrate,60,,,,,,,
 
-// Greenwood Road's monsters (npc/custom/act1.txt), with chat lines from mob_chat_db.yml.
+// Greenwood Road's monsters (npc/custom/act1.txt), with chat lines from mob_chat_db.yml. Dust Moths' dust makes their
+// prey sneeze, a short Blind (NPC_BLINDATTACK level 4, skill_db.yml).
+31117,Dew Slime@NPC_EMOTION,attack,197,1,500,0,20000,yes,self,always,0,18,,,,,,1012
+31119,Hedge Piglet@NPC_EMOTION,attack,197,1,500,0,20000,yes,self,always,0,0,,,,,,1013
+31120,Dust Moth@NPC_BLINDATTACK,attack,177,4,300,0,5000,yes,target,always,0,,,,,,,1014
 31121,Brook Toad@NPC_WATERATTACK,attack,184,1,500,0,5000,yes,target,always,0,,,,,,,
 31122,Thornback Beetle@NPC_STUNATTACK,attack,179,1,300,0,5000,yes,target,always,0,,,,,,,
 31123,Nettle Wasp@NPC_POISON,attack,176,1,1000,0,5000,no,target,always,0,,,,,,,
@@ -490,14 +494,15 @@
 31125,Burrow Mole@TF_HIDING,attack,51,1,500,0,30000,no,self,myhpltmaxrate,30,,,,,,,
 31126,Grove Monkey@NPC_EMOTION,chase,197,1,500,0,20000,yes,self,always,0,2,,,,,,1009
 31127,Briar Spider@NPC_POISON,attack,176,2,1000,0,5000,no,target,always,0,,,,,,,
-// Greenwood Road's rare monsters and boss (npc/custom/act1.txt)
-31128,Lucky Hare@AL_TELEPORT,attack,26,1,3000,0,5000,no,self,myhpltmaxrate,99,,,,,,,
-31128,Lucky Hare@AL_TELEPORT,chase,26,1,3000,0,5000,yes,self,myhpltmaxrate,99,,,,,,,
+31127,Briar Spider@WZ_QUAGMIRE,attack,92,1,500,0,10000,yes,target,always,0,,,,,,,
+// Greenwood Road's Lucky Hare, which bolts whenever it's hit, and its mini-boss and boss (npc/custom/act1.txt). The Old
+// Tusker's charge and the Matron's broods are in greenwood.txt.
+31128,Lucky Hare@NPC_RUN,any,354,10,10000,0,2000,no,self,damagedgt,0,,,,,,,
 31129,Old Tusker@NPC_STUNATTACK,attack,179,1,500,0,5000,yes,target,always,0,,,,,,,
-31129,Old Tusker@NPC_SUMMONSLAVE,anytarget,196,2,10000,1000,600000,no,self,myhpltmaxrate,50,31119,,,,,,
+31129,Old Tusker@NPC_SUMMONSLAVE,anytarget,196,2,10000,1000,600000,no,self,always,0,31119,,,,,,
 31130,Briar Matron@NPC_POISON,attack,176,3,1000,0,5000,no,target,always,0,,,,,,,
 31130,Briar Matron@PF_SPIDERWEB,attack,405,1,1500,0,10000,yes,target,always,0,,,,,,,
-31130,Briar Matron@NPC_SUMMONSLAVE,attack,196,3,10000,0,30000,no,self,slavele,1,31127,,,,,,
+31130,Briar Matron@WZ_QUAGMIRE,attack,92,2,2000,500,10000,yes,self,myhpltmaxrate,50,,,,,,,
 // Spore Hollow's monsters (npc/custom/act1.txt), with chat lines from mob_chat_db.yml.
 31134,Nutthief@NPC_EMOTION,chase,197,1,500,0,20000,yes,self,always,0,2,,,,,,1011
 31135,Glowfly@NPC_SLEEPATTACK,attack,182,1,500,0,5000,yes,target,always,0,,,,,,,

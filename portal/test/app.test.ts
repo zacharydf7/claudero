@@ -2988,14 +2988,14 @@ test("journal_ShouldShowTheAlbumsSetsAndWhatItsStoredCardsCanDo_WhenGivenTheAlbu
   store.accountNumberVars.set(2000000, new Map([["#AlbC", [...Array(58).fill(0), (1 << 1) | (1 << 3)]],
     ["#AlbSpare", spares]]));
   // Five spares of 63801, which it takes two of, and one of 63803, which takes it only partway to rank 3. Then the
-  // set's card 63802 and the Poring Card, which is in no set, both new to the album.
+  // set's card 63804 and the Poring Card, which is in no set, both new to the album.
   store.storages.set(2000000, [{ ...STACK, itemId: 63801, amount: 5 }, { ...STACK, itemId: 63803 },
-    { ...STACK, itemId: 63802 }, { ...STACK, itemId: 4001, amount: 2 }, { ...STACK, amount: 7 }]);
+    { ...STACK, itemId: 63804 }, { ...STACK, itemId: 4001, amount: 2 }, { ...STACK, amount: 7 }]);
   const body = await (await get("/journal?tab=album&act=1", await signIn())).text();
   assert.match(body, /<a href="\/journal\?tab=album" class="here" aria-current="page">Album<\/a>/);
   assert.match(body, /<strong>2 of 976<\/strong> cards in your album/);
   assert.match(body,
-    /Register:<\/strong> 2 cards in your\s+Kafra storage are new to your album: Card 63802, Poring Card\./);
+    /Register:<\/strong> 2 cards in your\s+Kafra storage are new to your album: Card 63804, Poring Card\./);
   assert.match(body,
     /Rank up:<\/strong> spares in your Kafra storage can rank up 1 card, and bring 1 more partway to the next rank\./);
   assert.match(body,
@@ -3005,15 +3005,15 @@ test("journal_ShouldShowTheAlbumsSetsAndWhatItsStoredCardsCanDo_WhenGivenTheAlbu
   assert.match(body, /Card 63803 × 1<\/span><span><span class="muted">rank 2, partway to 3</);
   assert.match(body, /<h2>Act 1: Greenwood<\/h2>/);
   assert.match(body, /Card 63801<\/span><span class="muted">rank 2, 5 in storage</);
-  assert.match(body, /<li class="missing"><span>Card 63802<\/span><span class="muted">missing, 1 in storage</);
+  assert.match(body, /<li class="missing"><span>Card 63804<\/span><span class="muted">missing, 1 in storage</);
   assert.doesNotMatch(body, /<h2>Christmas<\/h2>|Jellopy/);
   // The buttons send requests for the cards in storage, and the trade form picks a missing card to get and three spares
   // that aren't it.
   assert.match(body, /name="action" value="register"><button type="submit">Register them all<\/button>/);
-  assert.match(body, /name="card" value="63802"><button type="submit" class="link" aria-label="Register Card 63802">/);
+  assert.match(body, /name="card" value="63804"><button type="submit" class="link" aria-label="Register Card 63804">/);
   assert.match(body, /name="card" value="63801"><button type="submit" class="link" aria-label="Rank up Card 63801">/);
   assert.match(body, /<input type="number" name="count" min="1" max="5" value="5"\s+aria-label="Copies of Card 63801/);
-  assert.match(body, /<option value="63802" selected>Card 63802 \(missing\)<\/option>/);
+  assert.match(body, /<option value="63804" selected>Card 63804 \(missing\)<\/option>/);
   assert.equal(body.match(/<option value="63801" selected>Card 63801 ×\s+5<\/option>/g)?.length, 3);
 });
 
@@ -3130,17 +3130,17 @@ test("journal_ShouldQueueAlbumRequestsForTheWholeAccount_WhenGivenAlbumForms", a
   const response = await post("/journal/album", { action: "register" }, cookie);
   assert.equal(response.status, 302);
   assert.equal(response.headers.get("location"), "/journal?tab=album#album");
-  await post("/journal/album", { action: "trade", want: "63802", spare1: "63801", spare2: "63801", spare3: "63803" },
+  await post("/journal/album", { action: "trade", want: "63804", spare1: "63801", spare2: "63801", spare3: "63803" },
     cookie);
   await post("/journal/album", { action: "salvage", card: "63801", count: "2" }, cookie);
   assert.deepEqual(store.requests.map((r) => [r.accountId, r.charId, r.kind, r.arg]), [
-    [2000000, 0, "AlbumRegister", ""], [2000000, 0, "AlbumTrade", "63802,63801,63801,63803"],
+    [2000000, 0, "AlbumRegister", ""], [2000000, 0, "AlbumTrade", "63804,63801,63801,63803"],
     [2000000, 0, "AlbumSalvage", "63801,2"]]);
 });
 
 test("journal_ShouldRefuseTheAlbumRequest_WhenGivenATradeOfSparesFromAnotherSet", async () => {
   const { post, signIn, store } = setup();
-  const response = await post("/journal/album", { action: "trade", want: "63802", spare1: "63801", spare2: "63801",
+  const response = await post("/journal/album", { action: "trade", want: "63804", spare1: "63801", spare2: "63801",
     spare3: "4001" }, await signIn());
   assert.equal(response.status, 400);
   const body = await response.text();

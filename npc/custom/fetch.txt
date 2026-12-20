@@ -106,3 +106,46 @@ function	script	F_LockerSqlTake	{
 	}
 	return getarg(1) - .@left;
 }
+
+// F_TradeFor <NPC>, <items>, <recipes>: an NPC's offer to make one of <items> from materials, inside its dialog. Each
+// recipe is a string of "<item> <count>" pairs. Shows the picked item's materials against what the attached player has,
+// takes them once they agree, and returns the item's index for the NPC to give, or -1.
+function	script	F_TradeFor	{
+	.@n = getarraysize(getarg(1));
+	for (.@g = 0; .@g < .@n; .@g++)
+		.@menu$ += getitemname(getelementofarray(getarg(1), .@g)) + ":";
+	.@g = select(.@menu$ + "Never mind") - 1;
+	if (.@g == .@n)
+		return -1;
+	.@make = getelementofarray(getarg(1), .@g);
+	explode(.@part$, getelementofarray(getarg(2), .@g), " ");
+	.@parts = getarraysize(.@part$) / 2;
+	.@ready = true;
+	mes "[" + getarg(0) + "]";
+	mes "The " + getitemname(.@make) + " takes:";
+	for (.@i = 0; .@i < .@parts; .@i++) {
+		.@item[.@i] = atoi(.@part$[.@i * 2]);
+		.@need[.@i] = atoi(.@part$[.@i * 2 + 1]);
+		.@have = F_Have(.@item[.@i]);
+		mes (.@have >= .@need[.@i] ? "^008800" : "^CC0000") + .@need[.@i] + " " + getitemname(.@item[.@i])
+			+ "^000000 (you have " + .@have + ")";
+		if (.@have < .@need[.@i])
+			.@ready = false;
+	}
+	next;
+	if (!.@ready) {
+		mes "[" + getarg(0) + "]";
+		mes "Bring me all of it and I'll get to work.";
+		return -1;
+	}
+	if (select("Make it:Not yet") == 2)
+		return -1;
+	if (!checkweight(.@make, 1)) {
+		mes "[" + getarg(0) + "]";
+		mes "You can't carry it. Make some room first.";
+		return -1;
+	}
+	for (.@i = 0; .@i < .@parts; .@i++)
+		F_Take(.@item[.@i], .@need[.@i]);
+	return .@g;
+}

@@ -3172,6 +3172,12 @@ int32 status_calc_mob_(mob_data* md, uint8 opt)
 			status->adelay = status->adelay * 3 / 4;
 			status->amotion = status->amotion * 3 / 4;
 		}
+		if (md->elite_mods & ELITEMOD_OVERGROWN) {
+			status->max_hp = (uint32)cap_value((int64)status->max_hp * 6 / 5, 1, INT32_MAX);
+			status->hp = status->max_hp;
+			if (!(flag&8))
+				status->speed = cap_value(status->speed * 6 / 5, MIN_WALK_SPEED, MAX_WALK_SPEED);
+		}
 		if (md->elite_mods & ELITEMOD_STONESKIN) {
 			if (status->def < 99)
 				status->def += (99 - status->def) / 3;

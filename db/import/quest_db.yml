@@ -168,6 +168,62 @@ Body:
         Count: 20
   - Id: 91021
     Title: Where the Fire Fell
+  # Greenwood Road's (npc/custom/greenwood.txt): the Trail Warden's First Steps, 91022 to 91028, and its side quests
+  - Id: 91022
+    Title: "First Steps: The Gate"
+    Targets:
+      - Mob: A1_DEW_SLIME
+        Count: 10
+  - Id: 91023
+    Title: "First Steps: One at a Time"
+    Targets:
+      - Mob: A1_HEDGE_PIGLET
+        Count: 10
+  - Id: 91024
+    Title: "First Steps: Elements"
+    Targets:
+      - Mob: A1_DUST_MOTH
+        Count: 10
+  - Id: 91025
+    Title: "First Steps: A Nasty Sting"
+  - Id: 91026
+    Title: "First Steps: The Warden's Whistle"
+    Drops:
+      - Mob: A1_GROVE_MONKEY
+        Item: Wardens_Whistle
+        Rate: 3000
+  - Id: 91027
+    Title: "First Steps: Stand Aside"
+    Targets:
+      - Mob: A1_OLD_TUSKER
+        Count: 1
+  - Id: 91028
+    Title: "First Steps: The Briar Matron"
+    Targets:
+      - Mob: A1_BRIAR_MATRON
+        Count: 1
+  - Id: 91029
+    Title: Hive Trouble
+    Targets:
+      - Mob: A1_NETTLE_WASP
+        Count: 30
+  - Id: 91030
+    Title: Monkey Business
+    Drops:
+      - Mob: A1_GROVE_MONKEY
+        Item: Stolen_Trinket
+        Rate: 4000
+  - Id: 91031
+    Title: Duckling Days
+  - Id: 91032
+    Title: Lucky Charm
+    Targets:
+      - Mob: A1_LUCKY_HARE
+        Count: 3
+  - Id: 91033
+    Title: "Wanted: The Roadside Gang"
+  - Id: 91034
+    Title: "The Tusker's Grudge"
   # Act 2's side quests (npc/custom/act2_side.txt).
   - Id: 92001
     Title: The Silted Well

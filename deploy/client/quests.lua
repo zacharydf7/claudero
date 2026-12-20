@@ -34,7 +34,7 @@ QuestInfoList[90004] = {
 QuestInfoList[91001] = {
 	Title = "Spoiled Rations",
 	Description = {
-		"The Camp Cook's rations have spoiled. Bring her 10 Savage Meat from the Hedge Piglets and Brook Toads of Greenwood Road."
+		"The Camp Cook's rations have spoiled. Bring her 10 Savage Meat from the Hedge Piglets of Greenwood Road or the Brook Toads of Fallowfield Farms, off its west side."
 	},
 	Summary = "Greenwood Road"
 }
@@ -122,6 +122,98 @@ QuestInfoList[91021] = {
 	},
 	Summary = "Emberfall"
 }
+-- Greenwood Road's (npc/custom/greenwood.txt)
+QuestInfoList[91022] = {
+	Title = "First Steps: The Gate",
+	Description = {
+		"Defeat 10 Dew Slimes by the camp's gate and along Greenwood Road, then return to the Trail Warden by the gate."
+	},
+	Summary = "Greenwood Road"
+}
+QuestInfoList[91023] = {
+	Title = "First Steps: One at a Time",
+	Description = {
+		"Defeat 10 Hedge Piglets in the meadows in the south of Greenwood Road, then return to the Trail Warden. Their friends come to help, so fight one at a time."
+	},
+	Summary = "Greenwood Road"
+}
+QuestInfoList[91024] = {
+	Title = "First Steps: Elements",
+	Description = {
+		"Defeat 10 Dust Moths in the flower fields in the middle of Greenwood Road, then return to the Trail Warden. They're Wind, so Earth hurts them most."
+	},
+	Summary = "Greenwood Road"
+}
+QuestInfoList[91025] = {
+	Title = "First Steps: A Nasty Sting",
+	Description = {
+		"Bring the Trail Warden 5 Nettle Stingers from the Nettle Wasps around the hives, up the west side of Greenwood Road. He'll show you how to cure poison."
+	},
+	Summary = "Greenwood Road"
+}
+QuestInfoList[91026] = {
+	Title = "First Steps: The Warden's Whistle",
+	Description = {
+		"A Grove Monkey has run off with the Trail Warden's whistle. Get it back from the monkeys at the woodland's edge, in the north of Greenwood Road."
+	},
+	Summary = "Greenwood Road"
+}
+QuestInfoList[91027] = {
+	Title = "First Steps: Stand Aside",
+	Description = {
+		"Defeat the Old Tusker in the meadow in the southeast of Greenwood Road, then return to the Trail Warden. When he paws the ground, step aside."
+	},
+	Summary = "Greenwood Road"
+}
+QuestInfoList[91028] = {
+	Title = "First Steps: The Briar Matron",
+	Description = {
+		"Defeat the Briar Matron in the thorns in the northeast of Greenwood Road, then return to the Trail Warden. Bring Green Herbs."
+	},
+	Summary = "Greenwood Road"
+}
+QuestInfoList[91029] = {
+	Title = "Hive Trouble",
+	Description = {
+		"Nettle Wasps have taken the Beekeeper's hives on Greenwood Road. Defeat 30 of them and smoke out the three marked hives, then return to her."
+	},
+	Summary = "Greenwood Road"
+}
+QuestInfoList[91030] = {
+	Title = "Monkey Business",
+	Description = {
+		"The Grove Monkeys in the north of Greenwood Road stole the Trinket Seller's stock. Get back 5 Stolen Trinkets from them."
+	},
+	Summary = "Greenwood Road"
+}
+QuestInfoList[91031] = {
+	Title = "Duckling Days",
+	Description = {
+		"Posy's five ducklings are lost on Greenwood Road. Every few minutes there, one finds you and follows you. Walk each one home to its nest by the farm track, on the west side."
+	},
+	Summary = "Greenwood Road"
+}
+QuestInfoList[91032] = {
+	Title = "Lucky Charm",
+	Description = {
+		"Tam, by the camp's gate on Greenwood Road, wants to make you a charm. Catch 3 Lucky Hares and bring him 3 Clovers."
+	},
+	Summary = "Greenwood Road"
+}
+QuestInfoList[91033] = {
+	Title = "Wanted: The Roadside Gang",
+	Description = {
+		"Beat three Highwayman ambushes on Greenwood Road, and escort one Merchant Caravan from the camp's gate to the end of the road. Then return to the Wanted Board by the Spore Hollow end."
+	},
+	Summary = "Greenwood Road"
+}
+QuestInfoList[91034] = {
+	Title = "The Tusker's Grudge",
+	Description = {
+		"Defeat the Old Tusker on Greenwood Road without his charge ever hitting you, then return to the Old Hunter. If the charge hits you, wait for him to come back."
+	},
+	Summary = "Greenwood Road"
+}
 QuestInfoList[91009] = {
 	Title = "The Stolen Stash",
 	Description = {
@@ -139,7 +231,7 @@ QuestInfoList[91010] = {
 QuestInfoList[91011] = {
 	Title = "Cutpurses on the Road",
 	Description = {
-		"Roadside Cutpurses keep robbing the Peddler on Greenwood Road. Defeat 10 Roadside Cutpurses, then return to the Peddler."
+		"Roadside Cutpurses keep robbing the Peddler on Greenwood Road. Defeat 10 of them at Fallowfield Farms, off the road's west side, then return to the Peddler."
 	},
 	Summary = "Greenwood Road"
 }
@@ -595,7 +687,7 @@ QuestInfoList[96002] = {
 QuestInfoList[96003] = {
 	Title = "Hat: Kitty Band",
 	Description = {
-		"The Hatter in any camp will sew you a Kitty Band for 30 Yoyo Tail, 30 Fluff, 20 Animal Skin and 15,000 zeny. Type @hats to see how much of each you have."
+		"The Hatter in any camp will sew you a Kitty Band for 30 Monkey Tail, 30 Fluff, 20 Animal Skin and 15,000 zeny. Type @hats to see how much of each you have."
 	},
 	Summary = "Act 1"
 }

@@ -25,6 +25,36 @@ function	script	F_HWWalk	{
 	return;
 }
 
+// F_MapMob <last GID>, <map>, <monster>: the GID of the map's monster of that kind, dead or alive, or 0 when there is
+// none. Spawn-line monsters keep their GID when they respawn, so the map is only searched when the last one is gone.
+function	script	F_MapMob	{
+	if (getarg(0) && unitexists(getarg(0))) {
+		getunitdata getarg(0), .@unit;
+		if (.@unit[UMOB_MOBID] == getarg(2))
+			return getarg(0);
+	}
+	.@n = getmapunits(BL_MOB, getarg(1), .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@unit;
+		if (.@unit[UMOB_MOBID] == getarg(2))
+			return .@gids[.@i];
+	}
+	return 0;
+}
+
+// F_SpotNear <nearest>, <farthest>: a walkable cell <nearest> to <farthest> cells from the attached player, as
+// x * 1000 + y, or 0 when none turns up.
+function	script	F_SpotNear	{
+	getmapxy(.@m$, .@px, .@py, BL_PC);
+	for (.@try = 0; .@try < 20; .@try++) {
+		.@x = .@px + rand(-getarg(1), getarg(1));
+		.@y = .@py + rand(-getarg(1), getarg(1));
+		if (distance(.@px, .@py, .@x, .@y) >= getarg(0) && checkcell(.@m$, .@x, .@y, cell_chkpass))
+			return .@x * 1000 + .@y;
+	}
+	return 0;
+}
+
 -	script	HauntedWoods	-1,{
 OnInit:
 	.Map$ = "a1_fild04";
@@ -47,8 +77,8 @@ OnInit:
 	end;
 
 OnTimer2000:
-	.Horseman = callsub(S_Find, .Horseman, .HorsemanId);
-	.King = callsub(S_Find, .King, .KingId);
+	.Horseman = callfunc("F_MapMob", .Horseman, .Map$, .HorsemanId);
+	.King = callfunc("F_MapMob", .King, .Map$, .KingId);
 	callsub S_Horseman;
 	callsub S_King;
 	initnpctimer;
@@ -58,22 +88,6 @@ OnTimer2000:
 OnWalked:
 	$@HWWalking[getattachedrid()] = 0;
 	end;
-
-// S_Find <last GID>, <monster>: the GID of the woods' monster of that kind, dead or alive, or 0 when there is none.
-// Spawn-line monsters keep their GID when they respawn, so the map is only searched when the last one is gone.
-S_Find:
-	if (getarg(0) && unitexists(getarg(0))) {
-		getunitdata getarg(0), .@unit;
-		if (.@unit[UMOB_MOBID] == getarg(1))
-			return getarg(0);
-	}
-	.@n = getmapunits(BL_MOB, .Map$, .@gids);
-	for (.@i = 0; .@i < .@n; .@i++) {
-		getunitdata .@gids[.@i], .@unit;
-		if (.@unit[UMOB_MOBID] == getarg(1))
-			return .@gids[.@i];
-	}
-	return 0;
 
 S_Horseman:
 	if (!.Horseman) {
@@ -184,7 +198,13 @@ a1_fild04,42,220,4	script	Woods Hermit	4_M_EINOLD,{
 	next;
 	switch (select("Make something:Buy supplies:Trade Witching Hour Tokens:Leave")) {
 	case 1:
-		callsub S_Make;
+		.@g = callfunc("F_TradeFor", "Woods Hermit", .Gear, .Recipe$);
+		if (.@g < 0)
+			break;
+		callfunc "F_GetUnique", .Gear[.@g];
+		specialeffect EF_REPAIRWEAPON;
+		mes "[Woods Hermit]";
+		mes "There. Take it to a Magnifier and see what the woods put into it.";
 		break;
 	case 2:
 		close2;
@@ -219,49 +239,6 @@ S_Tokens:
 	F_Take(60036, .@costs[.@pick]);
 	getitem .@items[.@pick], 1;
 	mes "A fair trade. Mind the bells.";
-	return;
-
-// S_Make: shows a piece's materials, checked against the player's, and makes it if they have them all.
-S_Make:
-	.@n = getarraysize(.Gear);
-	for (.@g = 0; .@g < .@n; .@g++)
-		.@menu$ += getitemname(.Gear[.@g]) + ":";
-	.@g = select(.@menu$ + "Never mind") - 1;
-	if (.@g == .@n)
-		return;
-	explode(.@part$, .Recipe$[.@g], " ");
-	.@parts = getarraysize(.@part$) / 2;
-	.@ready = true;
-	mes "[Woods Hermit]";
-	mes "The " + getitemname(.Gear[.@g]) + " takes:";
-	for (.@i = 0; .@i < .@parts; .@i++) {
-		.@item[.@i] = atoi(.@part$[.@i * 2]);
-		.@need[.@i] = atoi(.@part$[.@i * 2 + 1]);
-		.@have = F_Have(.@item[.@i]);
-		mes (.@have >= .@need[.@i] ? "^008800" : "^CC0000") + .@need[.@i] + " " + getitemname(.@item[.@i])
-			+ "^000000 (you have " + .@have + ")";
-		if (.@have < .@need[.@i])
-			.@ready = false;
-	}
-	next;
-	if (!.@ready) {
-		mes "[Woods Hermit]";
-		mes "Bring me all of it and I'll get to work.";
-		return;
-	}
-	if (select("Make it:Not yet") == 2)
-		return;
-	if (!checkweight(.Gear[.@g], 1)) {
-		mes "[Woods Hermit]";
-		mes "You can't carry it. Make some room first.";
-		return;
-	}
-	for (.@i = 0; .@i < .@parts; .@i++)
-		F_Take(.@item[.@i], .@need[.@i]);
-	callfunc "F_GetUnique", .Gear[.@g];
-	specialeffect EF_REPAIRWEAPON;
-	mes "[Woods Hermit]";
-	mes "There. Take it to a Magnifier and see what the woods put into it.";
 	return;
 
 OnInit:
@@ -533,24 +510,12 @@ S_Next:
 	addtimer (getvariableofnpc(.Active, "WitchingHour") ? 60 : rand(180, 360)) * 1000, strnpcinfo(3) + "::OnScare";
 	return;
 
-// S_Spot <nearest>, <farthest>: a walkable cell <nearest> to <farthest> cells from the attached player, as
-// x * 1000 + y, or 0 when none turns up.
-S_Spot:
-	getmapxy(.@m$, .@px, .@py, BL_PC);
-	for (.@try = 0; .@try < 20; .@try++) {
-		.@x = .@px + rand(-getarg(1), getarg(1));
-		.@y = .@py + rand(-getarg(1), getarg(1));
-		if (distance(.@px, .@py, .@x, .@y) >= getarg(0) && checkcell(.Map$, .@x, .@y, cell_chkpass))
-			return .@x * 1000 + .@y;
-	}
-	return 0;
-
 S_Whisper:
 	dispbottom .Whispers$[rand(getarraysize(.Whispers$))], 0xAAAAAA;
 	return;
 
 S_Apparition:
-	.@spot = callsub(S_Spot, 3, 6);
+	.@spot = callfunc("F_SpotNear", 3, 6);
 	if (!.@spot || gettimetick(2) < .GhostBusy) {
 		callsub S_Whisper;
 		return;
@@ -566,7 +531,7 @@ S_Apparition:
 
 // S_LostGirl: a crying girl stands a little way off. Walk up to her and she turns into a Weeping Maiden.
 S_LostGirl:
-	.@spot = callsub(S_Spot, 5, 7);
+	.@spot = callfunc("F_SpotNear", 5, 7);
 	if (!.@spot || gettimetick(2) < .GirlBusy) {
 		callsub S_Whisper;
 		return;
@@ -604,7 +569,7 @@ S_Footsteps:
 
 // S_HungryChest: an old chest turns up nearby for 30 seconds. Open it and it bites: a Hungry Chest.
 S_HungryChest:
-	.@spot = callsub(S_Spot, 3, 5);
+	.@spot = callfunc("F_SpotNear", 3, 5);
 	if (!.@spot || gettimetick(2) < .ChestBusy) {
 		callsub S_Whisper;
 		return;

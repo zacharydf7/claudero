@@ -254,7 +254,7 @@ OnInit:
 	setarray .Mats$,
 		"919,30,914,50,1025,20",	// Baseball Cap: Animal Skin, Fluff, Cobweb
 		"914,40,905,30,945,20",	// Bunny Band: Fluff, Stem, Raccoon Leaf
-		"942,30,914,30,919,20",	// Kitty Band: Yoyo Tail, Fluff, Animal Skin
+		"942,30,914,30,919,20",	// Kitty Band: Monkey Tail, Fluff, Animal Skin
 		"1020,30,957,20,1059,30",	// Renown Detective's Cap: Black Hair, Decayed Nail, Fabric
 		"944,20,904,30,926,30",	// Cowboy Hat: Horseshoe, Scorpion Tail, Snake Scale
 		"7012,50,1012,20,7193,30",	// Panda Hat: Tough Scalelike Stem, Frill, Sprout

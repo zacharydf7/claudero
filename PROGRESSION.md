@@ -354,7 +354,7 @@ Builds: Guided Attack, a normal swing that Flee can't dodge, on two to four of t
 field map. It replaces a swing, so it does little to characters who already get hit, and it reaches 3 cells, so casters
 can still keep their distance. It never disables. Monsters wait 5 seconds between them, and up to 12 on maps where the
 middle class would otherwise die too soon. Monster HIT stays as it is, because it would hurt everyone who gets hit
-today. The starter map (levels 1 to 12) is left out.
+today. The starter maps, Greenwood Road and Fallowfield Farms (levels 1 to 12), are left out.
 
 Then the monsters' attack skills, which the power window never counted. An elemental attack at level 3 deals three
 swings' damage, and the hardest attack, Brandish Spear, took up to all of a class's max HP. Their levels come down until

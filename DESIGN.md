@@ -390,17 +390,35 @@ to the next, so a new player always knows where to go and never has to look up a
   leads out through Greenwood Road, Spore Hollow, Wolfrun Hills and the Haunted Woods into the Moonlit Hollows.
   Every exit a minimap marks leads somewhere, so the act has side ways too: Rotwood Den is a cave passage from Spore
   Hollow to Wolfrun Hills.
-- Greenwood Road, the act's first field (levels 1 to 12), has eleven monsters of its own, with looks that fit a sunlit
-  forest road: Dew Slimes, Clover Grubs, Hedge Piglets, Dust Moths, Brook Toads, Thornback Beetles, Nettle Wasps,
-  Roadside Cutpurses, Burrow Moles, Grove Monkeys and Briar Spiders. Piglets, beetles, wasps, cutpurses and monkeys come
-  to the aid of their own kind; cutpurses pick up loot; moles hide when hurt; and the spiders attack
-  on sight. Two rare monsters respawn slowly: the Lucky Hare, which carries treasure and teleports away when hit, and
-  the Old Tusker, a great boar that calls Hedge Piglets at half HP. The road's boss, the Briar Matron, comes every 22 to
-  30 minutes, webs its prey and brings Briar Spiders. Every one of them, the rare monsters and the boss included, has a
-  card of its own. The road's monsters also drop Greenwood Twigs, Nettle Stingers and Briar Silk, which an Archer can
-  turn into arrows with Arrow Crafting. Six uniques drop only there: the Thornback Shell from the beetles, Cutpurse's
-  Knife from the cutpurses, the Greenwood Bow from the monkeys, Lucky Hare's Foot, the Tuskhide Guard from the Old
-  Tusker and Matron's Silk Shawl from the Briar Matron.
+- Greenwood Road, the act's first field (levels 1 to 12), is a sunny forest road where new characters find their feet
+  (#199). Its seven monsters live in bands that get harder the farther they are from the camp's gate: Dew Slimes, Hedge
+  Piglets, Dust Moths, Nettle Wasps around the hives up the west side, Grove Monkeys, and Briar Spiders in the thorns,
+  with Lucky Hares in the meadows. About 235 of them spawn. Each teaches one thing: slimes sometimes split into two Dew
+  Droplets; piglets and monkeys come to the aid of their own kind; a moth's dust makes its prey sneeze, a short
+  Blind; wasps poison and attack on sight, but only by their hives; monkeys pick up loot; hares never fight and bolt
+  when hit; and spiders web the ground. Only the mini-boss and the boss are rare. The Old Tusker, a great boar in the
+  southern meadow, calls two piglets once he is attacked, and every 15 seconds he paws the ground for a second and
+  then charges where his target stood, so stepping aside avoids it. The Briar Matron, every 22 to 30 minutes, webs the
+  ground and calls three Briar Spiders at a time, or five once she's below half HP. Elites are half as common as
+  elsewhere and always Overgrown: 20% more HP, 20% slower, 3 extra Clovers and twice the chance at a unique. Four
+  uniques drop only there: the Greenwood Bow from the monkeys, Lucky Hare's Foot, the Tuskhide Guard from the Old Tusker
+  and Matron's Silk Shawl from the Briar Matron. Greenwood Twigs, Nettle Stingers and Briar Silk turn into arrows with
+  Arrow Crafting.
+- The road's people and events are in npc/custom/greenwood.txt. The Trail Warden by the gate gives First Steps, seven
+  optional tasks that each teach something and end at the Briar Matron. The Roadside Tinker makes six pieces of starter
+  gear from the road's materials, each with one random bonus. Six side quests about the road's monsters open after the
+  second First Step, or at level 12, and signposts give tips. A Merchant Caravan waits at the gate for an escort, two
+  hours after the last one left: Highwaymen (Roadside Cutpurses) attack the wagon twice on the way, its escorts share a
+  reward with a 10% chance of a Tier 1 unique, and the merchant then sells supplies at 20% off for half an hour. Three
+  Highwaymen also ambush each player every 20 to 30 minutes, and steal a few zeny that beating them gives back with a
+  bonus. Every 4 to 7 minutes a player gets a friendly moment instead: travelers, a signpost's tip, a lost duckling to
+  walk home, or rarely a rainbow with 5% more drops. The first card, chest, star and Guild Hall gift on an account each
+  explain themselves once.
+- Fallowfield Farms (levels 2 to 9), off the road's west side, took in the five monsters that used to share the road:
+  Clover Grubs by the gate, Brook Toads at the lake, Thornback Beetles and Burrow Moles in the fields and Roadside
+  Cutpurses in the barns to the south, 200 in all. Beetles and cutpurses come to the aid of their own kind, cutpurses
+  pick up loot and moles hide when hurt. The Thornback Shell drops only from its beetles and the Cutpurse's Knife only
+  from its cutpurses. Its west and south roads are closed.
 - Spore Hollow, the next field (levels 12 to 18), is a damp, fungal forest with nine monsters of its own: Capspores, Rot
   Roaches, Mosshoppers, Nutthieves, Glowflies, Rootworms, Shriekroots, Bloomtraps and Hollow Bats. Roaches and Rootworms
   come to the aid of their own kind; Nutthieves pick up loot; Glowflies put their prey to

@@ -259,6 +259,7 @@ toward the reward rates.
 | Modifier | Maps | Effect |
 | --- | --- | --- |
 | Possessed | Haunted Woods | Sheds a Wisp at each quarter of its HP lost, up to three. If every Wisp dies before the elite, each looter gets one more gear piece |
+| Overgrown | Greenwood Road | 20% more HP and 20% slower, with 3 extra Clovers and twice an elite's usual chance at a unique. Half as many elites spawn there |
 
 Ideas: extra minions, aura modifiers that buff minions, an explosion on death.
 

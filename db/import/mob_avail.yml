@@ -1354,3 +1354,5 @@ Body:
     Sprite: MD_CRAB
   - Mob: A_SEALING_TOTEM
     Sprite: S_EMPEL_1
+  - Mob: A1_DEW_DROPLET
+    Sprite: A1_DEW_SLIME

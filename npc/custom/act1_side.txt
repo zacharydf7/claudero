@@ -10,9 +10,11 @@
 //= or where their quest happens. Scout Ylva, on the camp's road south, speaks only to characters who have beaten Act 5,
 //= and so do Brandr and Scout Eir by the waypoints of Emberfall Road and Emberfall Hollow.
 //=
+//= Greenwood Road's own side quests are in greenwood.txt.
+//=
 //= Spoiled Rations (Camp Cook, Greenwood Road), The Herbalist's Satchel (Herbalist, Spore Hollow), The Stolen Stash
 //= (Forager, Spore Hollow), Lights Out (Woodcutter, Spore Hollow), The Lost Caravan (Caravan Hand, four field maps),
-//= Cutpurses on the Road (Peddler, Greenwood Road), Silk for the Weaver (Weaver, Greenwood Road), Thief in the Den
+//= Cutpurses on the Road (Peddler, Fallowfield Farms), Silk for the Weaver (Weaver, Greenwood Road), Thief in the Den
 //= (Salvager's Apprentice, Rotwood Den), Laid to Rest (Old Prospector, Rotwood Den), Chitin for the Shieldwright
 //= (Shieldwright, Rotwood Den), Wanted: Elites (Bounty Board, daily), Hold the Ward Fire (Haunted Woods), The
 //= Fletcher's Order (Fletcher, Wolfrun Hills and the Haunted Woods), Poachers in the Hills (Game Warden, Wolfrun
@@ -83,7 +85,8 @@ a1_camp,54,128,6	script	Camp Cook	1_F_MERCHANT_01,{
 	case -1:
 		mes "Damp got into the stores and every scrap of meat went green. I've got hungry hunters and nothing to " +
 			"feed them.";
-		mes "The Hedge Piglets and Brook Toads on Greenwood Road are meaty enough. Bring me 10 good cuts?";
+		mes "The Hedge Piglets on Greenwood Road are meaty enough, and so are the Brook Toads by the lake at Fallowfield " +
+			"Farms. Bring me 10 good cuts?";
 		mes "^777777(" + callfunc("F_PowerLine", 3, 10) + ")^000000";
 		next;
 		if (select("I'll bring them:Not now") == 2)
@@ -94,7 +97,7 @@ a1_camp,54,128,6	script	Camp Cook	1_F_MERCHANT_01,{
 		close;
 	case 1:
 		if (F_Have(6249) < 10) {
-			mes "Ten cuts of Savage Meat from Greenwood Road, dear. You have " + F_Have(6249) + " so far.";
+			mes "Ten cuts of Savage Meat from the piglets or the toads, dear. You have " + F_Have(6249) + " so far.";
 			close;
 		}
 		F_Take(6249, 10);	// Savage Meat
@@ -316,8 +319,8 @@ OnInit:
 	if (A1Crates != 15)
 		dispbottom "Still out there: " + callfunc("F_PiecesLeft", 91003) + ".";
 	if (rand(100) < 40) {
-		// Thornback Beetles, Capspores, Hill Wolves and Lost Woodsmen, by crate
-		setarray .@ambush, 31122, 31131, 31153, 31100;
+		// Grove Monkeys, Capspores, Hill Wolves and Lost Woodsmen, by crate
+		setarray .@ambush, 31126, 31131, 31153, 31100;
 		getmapxy(.@map$, .@x, .@y, BL_NPC);
 		areamonster .@map$, .@x - 3, .@y - 3, .@x + 3, .@y + 3, "--ja--", .@ambush[.@bit], 3;
 		dispbottom "The noise drew company!";
@@ -345,8 +348,8 @@ a1_fild01,37,76,4	script	Peddler	1_M_MERCHANT,{
 	case -1:
 		mes "Third time this month! I'd barely left Hunter's Rest when a pack of cutpurses jumped out of the " +
 			"hedges and helped themselves.";
-		mes "I can't sell on a road where I get robbed. Teach 10 of those Roadside Cutpurses a lesson, would " +
-			"you? I'll make it worth your while.";
+		mes "They've holed up in the old barns at Fallowfield Farms, down the track off the road's west side. Teach 10 " +
+			"of those Roadside Cutpurses a lesson, would you? I'll make it worth your while.";
 		mes "^777777(" + callfunc("F_PowerLine", 6, 10) + ")^000000";
 		next;
 		if (select("I'll deal with them:Not now") == 2)
@@ -357,7 +360,7 @@ a1_fild01,37,76,4	script	Peddler	1_M_MERCHANT,{
 		close;
 	case 1:
 		if (checkquest(91011, HUNTING) != 2) {
-			mes "The road's still crawling with cutpurses. 10 of them, please.";
+			mes "The cutpurses are still at Fallowfield Farms. 10 of them, please.";
 			close;
 		}
 		completequest 91011;

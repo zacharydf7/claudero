@@ -10905,6 +10905,193 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[60330] = {
+		unidentifiedDisplayName = "Dewdrop Gel",
+		unidentifiedResourceName = "²öÀû²öÀûÇÑ¾×Ã¼",
+		unidentifiedDescriptionName = { "Cool, clear jelly from a Dew Slime. It never quite dries.", "Used for the Roadside Tinker's gear.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Dewdrop Gel",
+		identifiedResourceName = "²öÀû²öÀûÇÑ¾×Ã¼",
+		identifiedDescriptionName = { "Cool, clear jelly from a Dew Slime. It never quite dries.", "Used for the Roadside Tinker's gear.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60331] = {
+		unidentifiedDisplayName = "Piglet Bristle",
+		unidentifiedResourceName = "¸ËµÅÁöÀÇ°¥±âÅÐ",
+		unidentifiedDescriptionName = { "Stiff bristles combed out of a Hedge Piglet, thorns and all.", "Used for the Roadside Tinker's gear.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Piglet Bristle",
+		identifiedResourceName = "¸ËµÅÁöÀÇ°¥±âÅÐ",
+		identifiedDescriptionName = { "Stiff bristles combed out of a Hedge Piglet, thorns and all.", "Used for the Roadside Tinker's gear.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60332] = {
+		unidentifiedDisplayName = "Tusker's Tusk",
+		unidentifiedResourceName = "°í´ë¾îÀÇÀÌ»¡",
+		unidentifiedDescriptionName = { "A chipped tusk from the Old Tusker.", "Used for the Roadside Tinker's gear.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Tusker's Tusk",
+		identifiedResourceName = "°í´ë¾îÀÇÀÌ»¡",
+		identifiedDescriptionName = { "A chipped tusk from the Old Tusker.", "Used for the Roadside Tinker's gear.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60333] = {
+		unidentifiedDisplayName = "Banana Peel",
+		unidentifiedResourceName = "¹Ù³ª³ª",
+		unidentifiedDescriptionName = { "All that a Grove Monkey leaves behind.", "Throw it on the ground and the next monster to step on it goes skidding.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Banana Peel",
+		identifiedResourceName = "¹Ù³ª³ª",
+		identifiedDescriptionName = { "All that a Grove Monkey leaves behind.", "Throw it on the ground and the next monster to step on it goes skidding.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60334] = {
+		unidentifiedDisplayName = "Warden's Whistle",
+		unidentifiedResourceName = "ÈÖÆÄ¶÷",
+		unidentifiedDescriptionName = { "The Trail Warden's brass whistle, with tooth marks on it.", "A quest item.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Warden's Whistle",
+		identifiedResourceName = "ÈÖÆÄ¶÷",
+		identifiedDescriptionName = { "The Trail Warden's brass whistle, with tooth marks on it.", "A quest item.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60335] = {
+		unidentifiedDisplayName = "Stolen Trinket",
+		unidentifiedResourceName = "À¯¸®±¸½½",
+		unidentifiedDescriptionName = { "A glass trinket from the Trinket Seller's pack.", "A quest item.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Stolen Trinket",
+		identifiedResourceName = "À¯¸®±¸½½",
+		identifiedDescriptionName = { "A glass trinket from the Trinket Seller's pack.", "A quest item.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60336] = {
+		unidentifiedDisplayName = "Costume Highwayman's Bandana",
+		unidentifiedResourceName = "³ë¶õ»öµÎ°Ç",
+		unidentifiedDescriptionName = { "A highwayman's bandana, taken in a fair fight on Greenwood Road.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
+		identifiedDisplayName = "Costume Highwayman's Bandana",
+		identifiedResourceName = "³ë¶õ»öµÎ°Ç",
+		identifiedDescriptionName = { "A highwayman's bandana, taken in a fair fight on Greenwood Road.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
+		slotCount = 0,
+		ClassNum = 309,
+		costume = true
+	},
+	[60337] = {
+		unidentifiedDisplayName = "Costume Beekeeper's Veil",
+		unidentifiedResourceName = "¸é»çÆ÷",
+		unidentifiedDescriptionName = { "The Beekeeper's spare veil. The wasps will know you by it.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
+		identifiedDisplayName = "Costume Beekeeper's Veil",
+		identifiedResourceName = "¸é»çÆ÷",
+		identifiedDescriptionName = { "The Beekeeper's spare veil. The wasps will know you by it.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
+		slotCount = 0,
+		ClassNum = 44,
+		costume = true
+	},
+	[60338] = {
+		unidentifiedDisplayName = "Costume Duckling Hat",
+		unidentifiedResourceName = "º´¾Æ¸®¸ðÀÚ",
+		unidentifiedDescriptionName = { "A very round duckling that has decided you're its mother.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
+		identifiedDisplayName = "Costume Duckling Hat",
+		identifiedResourceName = "º´¾Æ¸®¸ðÀÚ",
+		identifiedDescriptionName = { "A very round duckling that has decided you're its mother.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
+		slotCount = 0,
+		ClassNum = 311,
+		costume = true
+	},
+	[60339] = {
+		unidentifiedDisplayName = "Wayfarer's Cap",
+		unidentifiedResourceName = "¹ÐÂ¤¸ðÀÚ",
+		unidentifiedDescriptionName = { "Woven by the Roadside Tinker, with a clover tucked in the band.", "^008800LUK +1^000000", "^008800Damage against Plant monsters +5%^000000", "Class:^6666CC Headgear^000000", "Position:^6666CC Upper^000000", "Defense:^0000FF 6^000000", "Weight:^009900 20^000000", "Jobs:^6666CC All Jobs^000000" },
+		identifiedDisplayName = "Wayfarer's Cap",
+		identifiedResourceName = "¹ÐÂ¤¸ðÀÚ",
+		identifiedDescriptionName = { "Woven by the Roadside Tinker, with a clover tucked in the band.", "^008800LUK +1^000000", "^008800Damage against Plant monsters +5%^000000", "Class:^6666CC Headgear^000000", "Position:^6666CC Upper^000000", "Defense:^0000FF 6^000000", "Weight:^009900 20^000000", "Jobs:^6666CC All Jobs^000000" },
+		slotCount = 0,
+		ClassNum = 146,
+		costume = false
+	},
+	[60340] = {
+		unidentifiedDisplayName = "Bristle Boots",
+		unidentifiedResourceName = "ºÎÃ÷",
+		unidentifiedDescriptionName = { "Piglet bristles on the soles keep you on your feet.", "^008800AGI +1, FLEE +3^000000", "Class:^6666CC Footgear^000000", "Defense:^0000FF 10^000000", "Weight:^009900 40^000000", "Jobs:^6666CC All Jobs^000000" },
+		identifiedDisplayName = "Bristle Boots",
+		identifiedResourceName = "ºÎÃ÷",
+		identifiedDescriptionName = { "Piglet bristles on the soles keep you on your feet.", "^008800AGI +1, FLEE +3^000000", "Class:^6666CC Footgear^000000", "Defense:^0000FF 10^000000", "Weight:^009900 40^000000", "Jobs:^6666CC All Jobs^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60341] = {
+		unidentifiedDisplayName = "Mothwing Cloak",
+		unidentifiedResourceName = "¸ÁÅä",
+		unidentifiedDescriptionName = { "It leaves a little glitter wherever you sit.", "^008800FLEE +2^000000", "^008800Damage taken from Wind attacks -10%^000000", "Class:^6666CC Garment^000000", "Defense:^0000FF 8^000000", "Weight:^009900 30^000000", "Jobs:^6666CC All Jobs^000000" },
+		identifiedDisplayName = "Mothwing Cloak",
+		identifiedResourceName = "¸ÁÅä",
+		identifiedDescriptionName = { "It leaves a little glitter wherever you sit.", "^008800FLEE +2^000000", "^008800Damage taken from Wind attacks -10%^000000", "Class:^6666CC Garment^000000", "Defense:^0000FF 8^000000", "Weight:^009900 30^000000", "Jobs:^6666CC All Jobs^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60342] = {
+		unidentifiedDisplayName = "Stinger Dagger",
+		unidentifiedResourceName = "½ºÆ¿·¹Åä",
+		unidentifiedDescriptionName = { "Twenty stingers ground into one very rude edge.", "^008800Attacks have a 3% chance to Poison the target^000000", "Class:^6666CC Dagger^000000", "Attack:^CC0000 75^000000", "Weapon Level:^CC0000 1^000000", "Weight:^009900 60^000000", "Jobs:^6666CC Novice, Swordman, Merchant, Thief and Ninja classes, Mage, Archer and Soul Linker^000000" },
+		identifiedDisplayName = "Stinger Dagger",
+		identifiedResourceName = "½ºÆ¿·¹Åä",
+		identifiedDescriptionName = { "Twenty stingers ground into one very rude edge.", "^008800Attacks have a 3% chance to Poison the target^000000", "Class:^6666CC Dagger^000000", "Attack:^CC0000 75^000000", "Weapon Level:^CC0000 1^000000", "Weight:^009900 60^000000", "Jobs:^6666CC Novice, Swordman, Merchant, Thief and Ninja classes, Mage, Archer and Soul Linker^000000" },
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[60343] = {
+		unidentifiedDisplayName = "Tusk Pendant",
+		unidentifiedResourceName = "È°°ñ¹«",
+		unidentifiedDescriptionName = { "Half the hunters in camp claim they took the tusk themselves.", "^008800STR +1, VIT +1^000000", "Class:^6666CC Accessory^000000", "Weight:^009900 10^000000", "Jobs:^6666CC All Jobs^000000" },
+		identifiedDisplayName = "Tusk Pendant",
+		identifiedResourceName = "È°°ñ¹«",
+		identifiedDescriptionName = { "Half the hunters in camp claim they took the tusk themselves.", "^008800STR +1, VIT +1^000000", "Class:^6666CC Accessory^000000", "Weight:^009900 10^000000", "Jobs:^6666CC All Jobs^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60344] = {
+		unidentifiedDisplayName = "Briar Shawl",
+		unidentifiedResourceName = "¸ÓÇÃ·¯",
+		unidentifiedDescriptionName = { "Silk and stingers. It keeps out the cold and most spiders.", "^008800Max HP +3%^000000", "^008800Damage taken from Poison attacks -10%^000000", "Class:^6666CC Garment^000000", "Defense:^0000FF 10^000000", "Weight:^009900 30^000000", "Jobs:^6666CC All Jobs^000000" },
+		identifiedDisplayName = "Briar Shawl",
+		identifiedResourceName = "¸ÓÇÃ·¯",
+		identifiedDescriptionName = { "Silk and stingers. It keeps out the cold and most spiders.", "^008800Max HP +3%^000000", "^008800Damage taken from Poison attacks -10%^000000", "Class:^6666CC Garment^000000", "Defense:^0000FF 10^000000", "Weight:^009900 30^000000", "Jobs:^6666CC All Jobs^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60345] = {
+		unidentifiedDisplayName = "Peddler's Pack",
+		unidentifiedResourceName = "Èü»ö",
+		unidentifiedDescriptionName = { "The Trinket Seller's old pack. It holds more than it should.", "^008800Weight limit +100^000000", "Class:^6666CC Accessory^000000", "Weight:^009900 10^000000", "Jobs:^6666CC All Jobs^000000" },
+		identifiedDisplayName = "Peddler's Pack",
+		identifiedResourceName = "Èü»ö",
+		identifiedDescriptionName = { "The Trinket Seller's old pack. It holds more than it should.", "^008800Weight limit +100^000000", "Class:^6666CC Accessory^000000", "Weight:^009900 10^000000", "Jobs:^6666CC All Jobs^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60346] = {
+		unidentifiedDisplayName = "Lucky Locket",
+		unidentifiedResourceName = "È°°ñ¹«",
+		unidentifiedDescriptionName = { "Three clovers pressed behind glass, for three hares caught fair and square.", "^008800LUK +2, Perfect Dodge +1^000000", "Class:^6666CC Accessory^000000", "Weight:^009900 10^000000", "Jobs:^6666CC All Jobs^000000" },
+		identifiedDisplayName = "Lucky Locket",
+		identifiedResourceName = "È°°ñ¹«",
+		identifiedDescriptionName = { "Three clovers pressed behind glass, for three hares caught fair and square.", "^008800LUK +2, Perfect Dodge +1^000000", "Class:^6666CC Accessory^000000", "Weight:^009900 10^000000", "Jobs:^6666CC All Jobs^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[60041] = {
 		unidentifiedDisplayName = "Puffcap Dust",
 		unidentifiedResourceName = "º°ÀÇ°¡·ç",
@@ -58236,11 +58423,33 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[60322] = {
+		unidentifiedDisplayName = "Fallowfield Farms Album",
+		unidentifiedResourceName = "³°ÀºÄ«µåÃ¸",
+		unidentifiedDescriptionName = { "A card album from Fallowfield Farms with one card still tucked inside.", "Opens into a random regular card from the Fallowfield Farms set. If your album already holds the card, a second one is rolled and you keep the one you pick.", "Weight:^009900 2^000000" },
+		identifiedDisplayName = "Fallowfield Farms Album",
+		identifiedResourceName = "³°ÀºÄ«µåÃ¸",
+		identifiedDescriptionName = { "A card album from Fallowfield Farms with one card still tucked inside.", "Opens into a random regular card from the Fallowfield Farms set. If your album already holds the card, a second one is rolled and you keep the one you pick.", "Weight:^009900 2^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	-- End of card albums.
 }
 
 -- Table for Official Overrides
 tbl_override = {
+	[942] = {
+		unidentifiedDisplayName = "Monkey Tail",
+		unidentifiedResourceName = "¿ø¼þÀÌ²¿¸®",
+		unidentifiedDescriptionName = { "The long, springy tail of a monkey.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Monkey Tail",
+		identifiedResourceName = "¿ø¼þÀÌ²¿¸®",
+		identifiedDescriptionName = { "The long, springy tail of a monkey.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[501] = {
 		unidentifiedDisplayName = "Red Potion",
 		unidentifiedResourceName = "»¡°£Æ÷¼Ç",

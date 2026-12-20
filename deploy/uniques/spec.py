@@ -1360,8 +1360,8 @@ for (.@i = 0; .@i < .@n; .@i++)
         ("With the Hollow King's Crown: all stats +2", 'if (isequipped(61210)) bonus bAllStats,2;'),
     ], [(9, 7, 14), (22, 15, 30), (21, 6, 9)], exclusive=True),
 
-    # Greenwood Road (npc/custom/act1.txt): its beetles, cutpurses and monkeys drop the first three, the Lucky Hare and
-    # the Old Tusker one each, and the road's boss, the Briar Matron, drops the shawl.
+    # Greenwood Road and Fallowfield Farms (npc/custom/act1.txt): the farm's beetles and cutpurses and the road's monkeys
+    # drop the first three, the Lucky Hares and the Old Tusker one each, and the road's boss, the Briar Matron, the shawl.
     Unique(61220, 'Thornback Shell', 2305, 6, [], 'Still prickly on the inside.', [
         ('DEF +2, VIT +1', 'bonus bDef,2; bonus bVit,1;'),
         ('Damage taken from Insect and Brute monsters -10%',

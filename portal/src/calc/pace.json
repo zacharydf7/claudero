@@ -29,9 +29,9 @@
    "band": "act1",
    "job": "Taekwon",
    "source": "Tier 1 roll (drop alone: median 297 h, 90th percentile 1036 h), or the Cash Shop",
-   "sure": 7.2,
-   "median": 7.2,
-   "p90": 7.2
+   "sure": 6.85,
+   "median": 6.85,
+   "p90": 6.85
   },
   {
    "item": 61118,
@@ -1179,33 +1179,33 @@
    "item": 61220,
    "name": "Thornback Shell",
    "kind": "exclusive",
-   "source": "Thornback Beetle (L6), 0.10% a kill, farming a1_fild01",
-   "median": 9.26,
-   "p90": 30.78
+   "source": "Thornback Beetle (L6), 0.10% a kill, farming a1_fild05",
+   "median": 3.62,
+   "p90": 12.02
   },
   {
    "item": 61221,
    "name": "Cutpurse's Knife",
    "kind": "exclusive",
-   "source": "Roadside Cutpurse (L8), 0.10% a kill, farming a1_fild01",
-   "median": 11.58,
-   "p90": 38.47
+   "source": "Roadside Cutpurse (L8), 0.10% a kill, farming a1_fild05",
+   "median": 3.22,
+   "p90": 10.69
   },
   {
    "item": 61222,
    "name": "Greenwood Bow",
    "kind": "exclusive",
    "source": "Grove Monkey (L10), 0.10% a kill, farming a1_fild01",
-   "median": 11.58,
-   "p90": 38.47
+   "median": 6.8,
+   "p90": 22.6
   },
   {
    "item": 61223,
    "name": "Lucky Hare's Foot",
    "kind": "exclusive",
-   "source": "Lucky Hare (L10), 2.00% a kill, 1 on a respawn timer",
-   "median": 9.33,
-   "p90": 30.4
+   "source": "Lucky Hare (L10), 0.10% a kill, farming a1_fild01",
+   "median": 17.01,
+   "p90": 56.5
   },
   {
    "item": 61224,
@@ -3605,16 +3605,16 @@
  "marks": [
   {
    "band": "act1",
-   "perHour": 17.37,
+   "perHour": 18.26,
    "chase": {
     "price": 225,
-    "hours": 18.19
+    "hours": 16.97
    },
    "sources": {
     "shards": 5.9,
-    "bestiary": 5.5,
-    "album": 2.91,
-    "collection": 1.72,
+    "bestiary": 5.88,
+    "album": 3.41,
+    "collection": 1.73,
     "bounties": 1.33
    }
   },

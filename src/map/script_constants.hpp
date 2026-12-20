@@ -541,6 +541,7 @@
 	export_constant(MF_POSSESSED);
 	export_constant(MF_DARK);
 	export_constant(MF_DROPBONUS);
+	export_constant(MF_OVERGROWN);
 
 	/* setcell types */
 	export_constant(CELL_WALKABLE);

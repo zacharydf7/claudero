@@ -704,6 +704,7 @@ enum e_mapflag : int16 {
 	MF_POSSESSED, // Elites are Possessed (ELITEMOD_POSSESSED in mob.hpp)
 	MF_DARK, // The map shows the night's darkness, night or not
 	MF_DROPBONUS, // Monsters drop their items <value>% more often
+	MF_OVERGROWN, // Elites come half as often and are Overgrown (ELITEMOD_OVERGROWN in mob.hpp)
 	MF_MAX
 };
 

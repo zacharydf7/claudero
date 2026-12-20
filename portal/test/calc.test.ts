@@ -643,8 +643,8 @@ test("secondsToDie_ShouldStayAboveFifteenOrBarelyDrop_WhenFieldMonstersHaveGuide
   assert.ok(mixes.size > 60);
   const invested = investedAt();
   for (const [map, mix] of mixes) {
-    // Where a new character learns to play.
-    if (map === "a1_fild01") continue;
+    // Where new characters learn to play
+    if (map === "a1_fild01" || map === "a1_fild05") continue;
     assert.ok(mix.some(({ monster }) => monster.guidedDelay), map);
     const level = mix.reduce((sum, { monster, weight }) => sum + monster.level! * weight, 0) /
       mix.reduce((sum, { weight }) => sum + weight, 0);
