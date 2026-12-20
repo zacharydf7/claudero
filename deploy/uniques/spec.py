@@ -11,9 +11,12 @@ Each Unique has:
 - flavor: one line of text under its name;
 - effects: (description line, item script line) pairs, either of which can be None. In a script line, EVENT calls
   its F_UniqueEvent case (event) and EVENT:<n> calls it with <n> as the second argument;
-- rolls: (random option, min, max) for its rolled bonuses (db/import/item_randomopt_db.yml);
+- rolls: (random option, min, max) for its rolled bonuses (db/import/item_randomopt_db.yml). An endgame unique (level
+  100 and up) has none: its bonuses are fixed (fixed()), and it takes fused affixes instead (F_Fuse in crafting.txt);
+- step: what an endgame unique's effect becomes at +15, for the description. Its code asks F_UniqueStep;
 - event: the body of its case in F_UniqueEvent (npc/custom/uniques.txt). An on-skill trigger (autobonus3) sets
-  @skilltarget, @skillx and @skilly to where the skill landed;
+  @skilltarget, @skillx and @skilly to where the skill landed. An endgame unique's runs once a cast, at the first
+  monster hit or where a ground skill lands; an older one's runs for every monster hit;
 - kill: code run when its wearer kills a monster, with the corpse at .@x, .@y on .@map$. Item and zeny drops scale by
   .@drop, the monster's drop rate in percent (lower for a run's packs and the Bestiary's Echoes, #176);
 - labels: more labels for the Uniques NPC, for effects that run on a timer;
@@ -35,7 +38,8 @@ class Unique:
     skills: list
     flavor: str
     effects: list
-    rolls: list
+    rolls: list = field(default_factory=list)
+    step: str = ''
     event: str = ''
     kill: str = ''
     labels: str = ''
@@ -50,10 +54,72 @@ def lv(skill, least=1):
     return 'max(%d, getskilllv("%s"))' % (least, skill)
 
 
-def area(skill, level, cells, most):
-    """Event code casting the skill on up to <most> more monsters within <cells> of where the triggering skill hit."""
-    return ('callfunc "F_UniqueAreaCast", "%s", %s,\n\t@skillx, @skilly, %d, %d, @skilltarget;'
-            % (skill, level, cells, most))
+def area(skill, level, cells, most, spare='@skilltarget'):
+    """Event code casting the skill on up to <most> monsters within <cells> of where the triggering skill hit, besides
+    the one it hit. spare=0 counts that one too. Each number can be a script expression."""
+    return ('callfunc "F_UniqueAreaCast", "%s", %s,\n\t@skillx, @skilly, %s, %s, %s;'
+            % (skill, level, cells, most, spare))
+
+
+# An endgame unique's fixed bonuses by slot, from PROGRESSION.md's template: the first stat's, the second's, then the
+# rest as (description, script).
+FIXED = {
+    'weapon': (25, 20, ('ATK +120', 'bonus bBaseAtk,120;')),
+    'staff': (25, 20, ('MATK +120', 'bonus bMatk,120;')),
+    'body': (20, 20, ('Max HP +2000, MDEF +15', 'bonus bMaxHP,2000; bonus bMdef,15;')),
+    'shield': (20, 20, ('Max HP +2000, MDEF +15', 'bonus bMaxHP,2000; bonus bMdef,15;')),
+    'head': (20, 15, ('Max HP +1500, Max SP +250', 'bonus bMaxHP,1500; bonus bMaxSP,250;')),
+    'garment': (20, 15, ('Max HP +1500, FLEE +30', 'bonus bMaxHP,1500; bonus bFlee,30;')),
+    'shoes': (20, 15, ('Max HP +2000, movement speed +10%', 'bonus bMaxHP,2000; bonus bSpeedRate,10;')),
+    'accessory': (25, 20, ('Max HP +1500', 'bonus bMaxHP,1500;')),
+}
+
+
+def fixed(slot, first, second):
+    """An endgame unique's fixed bonuses, as effects: its two stats, then its slot's."""
+    a, b, rest = FIXED[slot]
+    return [('%s +%d, %s +%d' % (first, a, second, b), 'bonus b%s,%d; bonus b%s,%d;'
+             % (first.capitalize(), a, second.capitalize(), b)), rest]
+
+
+def step(item):
+    """Event code setting .@up to 1 when the wearer's copy of the item is at +15 or more, else 0."""
+    return '.@up = callfunc("F_UniqueStep", %d);\n' % item
+
+
+def nested(code):
+    return code.replace('\n', '\n\t')
+
+
+def every(item, n, at15, code, ready=''):
+    """Event code running code every nth time, or every at15th from +15. While the script expression ready is false, it
+    waits for the next time."""
+    count = '%d - %s.@up' % (n, '' if n - at15 == 1 else '%d * ' % (n - at15)) if n != at15 else n
+    return step(item) + ('if (++@n%d >= %s%s) {\n\t@n%d = 0;\n\t%s\n}'
+                         % (item, count, ready and ' && ' + ready, item, nested(code)))
+
+
+def ground(item, var, seconds, at15, code):
+    """Event code running code at most once every so many seconds, or every at15 seconds from +15."""
+    wait = '%d - %d * .@up' % (seconds * 1000, (seconds - at15) * 1000) if seconds != at15 else seconds * 1000
+    return step(item) + ('if (gettimetick(0) >= @%s) {\n\t@%s = gettimetick(0) + %s;\n\t%s\n}'
+                         % (var, var, wait, nested(code)))
+
+
+def later(var, label, ms):
+    """Event code that runs the label (echo) ms milliseconds later, where the triggering skill landed."""
+    return ('getmapxy(@%smap$, .@x, .@y);\n@%sx = @skillx;\n@%sy = @skilly;\ndeltimer "Uniques::%s";\n'
+            'addtimer %d, "Uniques::%s";' % (var, var, var, label, ms, label))
+
+
+def echo(comment, label, item, var, code):
+    """The label that later() runs: code, if the wearer is still up, wearing the item and on the same map."""
+    return ('''// %s
+%s:
+	getmapxy(.@map$, .@x, .@y);
+	if (!isdead() && isequipped(%d) && .@map$ == @%smap$)
+		%s
+	end;''' % (comment, label, item, var, code))
 
 
 BARD_SONGS = ['BA_WHISTLE', 'BA_ASSASSINCROSS', 'BA_POEMBRAGI', 'BA_APPLEIDUN', 'BA_DISSONANCE']
@@ -1259,6 +1325,8 @@ for (.@i = 0; .@i < .@n; .@i++)
     Unique(61216, 'Ghostweave Hood', 2274, 24, [], 'Woven from what the wraiths left behind.', [
         ('Damage taken from Undead monsters -10%', 'bonus2 bSubRace,RC_Undead,10;'),
         ('Resistance to Blind and Curse +30%', 'bonus2 bResEff,Eff_Blind,3000; bonus2 bResEff,Eff_Curse,3000;'),
+        ('When hit, 10% chance to fade for 5 seconds: your armor turns Ghost element, so most Neutral attacks barely '
+         'touch you', 'autobonus2 "{ bonus bDefEle,Ele_Ghost; }",100,5000,BF_WEAPON|BF_MAGIC;'),
     ], [(4, 5, 10), (22, 10, 20), (21, 4, 7)], exclusive=True),
     Unique(61217, 'Bark Buckler', 2104, 22, [], 'The bark still flinches when struck.', [
         ('VIT +2', 'bonus bVit,2;'),
@@ -1272,7 +1340,11 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Immunity to Blind', 'bonus2 bResEff,Eff_Blind,10000;'),
         ('Damage against the Undead and Ghost elements +5%', 'bonus2 bAddEle,Ele_Undead,5; '
          'bonus2 bAddEle,Ele_Ghost,5; bonus2 bMagicAddEle,Ele_Undead,5; bonus2 bMagicAddEle,Ele_Ghost,5;'),
-    ], [(6, 4, 8), (12, 17, 34), (19, 13, 26)], exclusive=True),
+        ('Killing an Undead or Ghost element monster frees its spirit to light your way: recover 3% of Max SP, and '
+         'movement speed +25% for 4 seconds', None),
+    ], [(6, 4, 8), (12, 17, 34), (19, 13, 26)], kill='.@element = getmonsterinfo(killedrid, MOB_ELEMENT);\n'
+        'if (.@element == Ele_Undead || .@element == Ele_Ghost) {\n\tpercentheal 0, 3;\n'
+        '\tbonus_script "{ bonus bSpeedAddRate,25; }", 4, 1|8|1024, 1;\n}', exclusive=True),
     Unique(61219, 'Hollow Mantle', 2504, 30, [], 'Cut from the Hollow King\'s own shadow.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),
         ('Damage taken from Undead and Demon monsters -10%', 'bonus2 bSubRace,RC_Undead,10; '
@@ -3839,151 +3911,338 @@ uniquecastpos "AM_DEMONSTRATION", 5, @skillx, @skilly;''', exclusive=True),
         ('Kills toll the bell: ATK +2% for 20 seconds, stacking up to 10 times', 'bonus bAtkRate,2*@charge61500;'),
     ], [(3, 12, 24), (17, 60, 120), (24, 11, 22)],
         kill='callfunc "F_UniqueCharge", 61500, 10, 20, "Toll";', exclusive=True, stats={'Attack': 200}),
-    # Emberfall (npc/custom/act1.txt): on the road, the Molten Hare drops the foot, the Slag Tusker the guard and the
-    # Ember Matron the shawl; in the hollow, the Cinderdrop drops the wand, the Ashwing the bow and the Kindled Queen
-    # the crown.
-    Unique(61503, "Molten Hare's Foot", 2605, 106, [], 'Still warm. It has never once stopped being lucky.', [
-        ('LUK +5, Perfect Dodge +5', 'bonus bLuk,5; bonus bFlee2,5;'),
-        ('Critical +8', 'bonus bCritical,8;'),
-        ('Damage taken from Fire attacks -15%', 'bonus2 bSubEle,Ele_Fire,15;'),
-        ('Max HP +12%', 'bonus bMaxHPrate,12;'),
-        ('When hit, 8% chance to bolt for 5 seconds: FLEE +30 and movement speed +25%',
-         'autobonus2 "{ bonus bFlee,30; bonus bSpeedRate,25; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 '
-         'EF_INCAGILITY; }";'),
-    ], [(8, 15, 30), (24, 13, 26), (21, 16, 26)], exclusive=True),
-    Unique(61504, 'Slagtusk Guard', 2105, 108, [],
-           'The tusk cooled into the shape of a shield. It still remembers charging.', [
-        ('VIT +4, Max HP +8%', 'bonus bVit,4; bonus bMaxHPrate,8;'),
-        ('Damage taken from Fire and Earth attacks -15%', 'bonus2 bSubEle,Ele_Fire,15; bonus2 bSubEle,Ele_Earth,15;'),
-        ('Reflects 10% of melee physical damage taken', 'bonus bShortWeaponDamageReturn,10;'),
-        ('Max HP +12%', 'bonus bMaxHPrate,12;'),
-        ("When hit, 8% chance to brace behind the slag for 5 seconds: damage taken -15%, and you can't be knocked "
-         'back',
-         'autobonus2 "{ bonus2 bSubRace,RC_All,15; bonus bNoKnockback; }",80,5000,BF_WEAPON|BF_MAGIC,"{ '
-         'specialeffect2 EF_GUARD; }";'),
-    ], [(5, 15, 30), (1, 1440, 2880), (21, 16, 26)], exclusive=True),
-    Unique(61505, 'Embersilk Shawl', 2505, 109, [], 'Spun from threads that glow like a banked fire.', [
-        ('AGI +3, FLEE +12', 'bonus bAgi,3; bonus bFlee,12;'),
-        ('Damage taken from Fire attacks -20%', 'bonus2 bSubEle,Ele_Fire,20;'),
-        ('Damage taken from Insect monsters -20%', 'bonus2 bSubRace,RC_Insect,20;'),
-        ('Max HP +15%', 'bonus bMaxHPrate,15;'),
-        ('When hit in melee, 10% chance to cast Spider Web on the attacker',
-         'bonus5 bAutoSpellWhenHit,"PF_SPIDERWEB",1,100,BF_WEAPON|BF_SHORT,1;'),
-    ], [(4, 15, 30), (22, 48, 96), (21, 16, 26)], exclusive=True),
-    Unique(61506, 'Cinderdrop Wand', 1610, 106, [], 'A drop of the fallen forge, caught before it could flee.', [
-        ('INT +3, Max SP +5%', 'bonus bInt,3; bonus bMaxSPrate,5;'),
-        ('Fire magic damage +15%', 'bonus2 bMagicAtkEle,Ele_Fire,15;'),
-        ('Cast time -8%', 'bonus bCastrate,-8;'),
-        ('Spells have an 8% chance to boil over for 5 seconds: Fire magic damage +20% and cast time -10%',
-         'autobonus "{ bonus2 bMagicAtkEle,Ele_Fire,20; bonus bCastrate,-10; }",80,5000,BF_MAGIC,"{ specialeffect2 '
-         'EF_ENERGYCOAT; }";'),
-    ], [(6, 15, 30), (2, 256, 512), (21, 16, 26)], exclusive=True),
-    Unique(61507, 'Ashwing Bow', 1705, 108, [], 'Strung with a sinew that leaves a trail of ash in the air.', [
-        ('DEX +3, ATK +10', 'bonus bDex,3; bonus bBaseAtk,10;'),
-        ('Ranged physical damage +8%', 'bonus bLongAtkRate,8;'),
-        ('Damage against Plant and Insect monsters +10%',
-         'bonus2 bAddRace,RC_Plant,10; bonus2 bAddRace,RC_Insect,10;'),
-        ('ATK +13%', 'bonus bAtkRate,13;'),
-        ('Attacks have an 8% chance to scatter ash for 5 seconds: ranged physical damage +10% and ASPD +10%',
-         'autobonus "{ bonus bLongAtkRate,10; bonus bAspdRate,10; }",80,5000,BF_WEAPON,"{ specialeffect2 '
-         'EF_SIGHT; }";'),
-    ], [(7, 15, 30), (17, 96, 192), (4, 15, 30)], exclusive=True, stats={'Attack': 175}),
-    Unique(61508, 'Kindled Crown', 2235, 109, [], 'Every kindlefly in the hollow bows to whoever wears it.', [
-        ('INT +4, DEX +2', 'bonus bInt,4; bonus bDex,2;'),
-        ('MATK +10%', 'bonus bMatkRate,10;'),
-        ('Fire magic damage +15%', 'bonus2 bMagicAtkEle,Ele_Fire,15;'),
-        ('Cast time -8%', 'bonus bCastrate,-8;'),
-        ('Magic attacks have a 10% chance to cast Fire Ball Lv 5 at the target',
-         'bonus5 bAutoSpell,"MG_FIREBALL",5,100,BF_MAGIC,1;'),
-    ], [(6, 15, 30), (10, 16, 31), (21, 16, 26)], exclusive=True),
-    Unique(61509, 'Heartfire Plate', 2316, 112, [], 'Hammered from the forge that fell. It never quite cools.', [
-        ('VIT +5, Max HP +10%', 'bonus bVit,5; bonus bMaxHPrate,10;'),
-        ('Damage taken from Fire attacks -20%', 'bonus2 bSubEle,Ele_Fire,20;'),
-        ('DEF +8', 'bonus bDef,8;'),
-        ('ATK +5%, MATK +5%', 'bonus bAtkRate,5; bonus bMatkRate,5;'),
-        ('When hit by a melee attack, 10% chance to cast Fire Wall Lv 5 under the attacker',
-         'bonus5 bAutoSpellWhenHit,"MG_FIREWALL",5,100,BF_WEAPON|BF_SHORT,1;'),
-    ], [(5, 15, 30), (1, 1440, 2880), (21, 16, 26)], exclusive=True),
-    # The Glassfall (npc/custom/act2.txt): on Glassrain Flats, the Sunfire Scarab drops the brooch, the Glasshide
-    # Mammoth the bulwark and Glassmaw the shroud; in the Glasstorm Wastes, the Squall Wisp drops the rod, Old
-    # Stormfang the greaves and the Glasstorm Serpent the pike.
-    Unique(61510, 'Sunfire Scarab Brooch', 2605, 113, [],
-           'The scarab rolled the sun across the sand. Now it shines on you.', [
-        ('LUK +5, Critical +5', 'bonus bLuk,5; bonus bCritical,5;'),
-        ('Perfect Dodge +6', 'bonus bFlee2,6;'),
-        ('Damage taken from Fire attacks -15%', 'bonus2 bSubEle,Ele_Fire,15;'),
-        ('Max HP +12%', 'bonus bMaxHPrate,12;'),
-        ('Attacks have an 8% chance to flare for 5 seconds: Critical +15 and ATK +5%',
-         'autobonus "{ bonus bCritical,15; bonus bAtkRate,5; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_SIGHT; }";'),
-    ], [(8, 15, 30), (24, 13, 26), (21, 16, 26)], exclusive=True),
-    Unique(61511, 'Glasshide Bulwark', 2105, 115, [], 'Glass grown over hide, thick enough to turn a charge.', [
-        ('VIT +5, Max HP +8%', 'bonus bVit,5; bonus bMaxHPrate,8;'),
-        ('Damage taken from Earth and Wind attacks -15%', 'bonus2 bSubEle,Ele_Earth,15; bonus2 bSubEle,Ele_Wind,15;'),
-        ('Reflects 12% of melee physical damage taken', 'bonus bShortWeaponDamageReturn,12;'),
-        ('Max HP +12%', 'bonus bMaxHPrate,12;'),
-        ('When hit, 8% chance to harden for 5 seconds: DEF +50 and MDEF +20',
-         'autobonus2 "{ bonus bDef,50; bonus bMdef,20; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 '
-         'EF_GUARD; }";'),
-    ], [(5, 15, 30), (1, 1440, 2880), (21, 16, 26)], exclusive=True),
-    Unique(61512, 'Glassmaw Shroud', 2505, 116, [],
-           'Shed by the thing that ate the sand. It still glitters when it moves.', [
-        ('AGI +3, FLEE +12', 'bonus bAgi,3; bonus bFlee,12;'),
-        ('Damage taken from Fire attacks -20%', 'bonus2 bSubEle,Ele_Fire,20;'),
-        ('Damage taken from Formless and Insect monsters -15%',
-         'bonus2 bSubRace,RC_Formless,15; bonus2 bSubRace,RC_Insect,15;'),
-        ('Max HP +15%', 'bonus bMaxHPrate,15;'),
-        ("When hit in melee, 10% chance to cast Heaven's Drive Lv 5 on the attacker",
-         'bonus5 bAutoSpellWhenHit,"WZ_HEAVENDRIVE",5,100,BF_WEAPON|BF_SHORT,1;'),
-    ], [(4, 15, 30), (22, 48, 96), (21, 16, 26)], exclusive=True),
-    Unique(61513, 'Squall Wisp Rod', 1610, 117, [],
-           'A wisp of the storm, caught in glass. It hums before it strikes.', [
-        ('INT +3, Max SP +5%', 'bonus bInt,3; bonus bMaxSPrate,5;'),
-        ('Wind magic damage +20%', 'bonus2 bMagicAtkEle,Ele_Wind,20;'),
-        ('Cast time -8%', 'bonus bCastrate,-8;'),
-        ('Magic attacks have a 10% chance to cast Jupitel Thunder Lv 5 at the target',
-         'bonus5 bAutoSpell,"WZ_JUPITEL",5,100,BF_MAGIC,1;'),
-    ], [(6, 15, 30), (2, 256, 512), (21, 16, 26)], exclusive=True),
-    Unique(61514, 'Stormfang Greaves', 2405, 118, [],
-           "Lined with the old wolf's mane. Your feet never quite touch the ground.", [
-        ('AGI +4, Max HP +10%', 'bonus bAgi,4; bonus bMaxHPrate,10;'),
-        ('Movement speed +10%', 'bonus bSpeedRate,10;'),
-        ('Damage taken from Wind attacks -15%', 'bonus2 bSubEle,Ele_Wind,15;'),
-        ('FLEE +15', 'bonus bFlee,15;'),
-        ('When hit, 8% chance to howl for 5 seconds: ATK +10% and ASPD +10%',
-         'autobonus2 "{ bonus bAtkRate,10; bonus bAspdRate,10; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 '
-         'EF_POTION_BERSERK; }";'),
-    ], [(4, 15, 30), (22, 48, 96), (21, 16, 26)], exclusive=True),
-    Unique(61515, 'Glasstorm Pike', 1461, 119, [], 'A fang of the serpent, sharpened by the storm it lived in.', [
-        ('STR +3, ATK +20', 'bonus bStr,3; bonus bBaseAtk,20;'),
-        ("Ignores 20% of monsters' DEF", 'bonus2 bIgnoreDefRaceRate,RC_All,20;'),
-        ('Damage against Large monsters +10%', 'bonus2 bAddSize,Size_Large,10;'),
-        ('ATK +20%', 'bonus bAtkRate,20;'),
-        ('Attacks have an 8% chance to call the storm for 5 seconds: ATK +8% and ASPD +10%',
-         'autobonus "{ bonus bAtkRate,8; bonus bAspdRate,10; }",80,5000,BF_WEAPON,"{ specialeffect2 '
-         'EF_POTION_BERSERK; }";'),
-    ], [(3, 15, 30), (17, 96, 192), (4, 15, 30)], exclusive=True, stats={'Attack': 220}),
-    # The Sealed Tomb (npc/custom/act2.txt): the Sealed King's blade.
-    Unique(61516, "Sealed King's Blade", 1163, 125, [], 'Sealed in with its king, and just as eager to get out.', [
-        ('STR +4, ATK +25', 'bonus bStr,4; bonus bBaseAtk,25;'),
-        ("Ignores 25% of monsters' DEF", 'bonus2 bIgnoreDefRaceRate,RC_All,25;'),
-        ('Damage against Boss monsters +12%', 'bonus2 bAddClass,Class_Boss,12;'),
-        ('ATK +20%', 'bonus bAtkRate,20;'),
-        ('Attacks have an 8% chance to break the seal for 6 seconds: ATK +10% and ASPD +10%',
-         'autobonus "{ bonus bAtkRate,10; bonus bAspdRate,10; }",80,6000,BF_WEAPON,"{ specialeffect2 '
-         'EF_POTION_BERSERK; }";'),
-    ], [(3, 15, 30), (17, 96, 192), (5, 15, 30)], exclusive=True, stats={'Attack': 280}),
+    # Wave 1 (PROGRESSION.md, phase 4): three for each core third class, one for each of its top skills. The rare and
+    # boss monsters of Emberfall (npc/custom/act1.txt), the Glassfall and the Sealed Tomb (act2.txt) drop them too
+    # (db/import/mob_db.yml).
+    # Rune Knight
+    Unique(61516, "Sealed King's Blade", 1163, 105, ['RK_SONICWAVE'],
+           'Sealed in with its king, and just as eager to get out.', fixed('weapon', 'STR', 'AGI') + [
+        ('Sonic Wave damage +30%', 'bonus2 bSkillAtk,"RK_SONICWAVE",30;'),
+        ('Sonic Wave also strikes up to 2 more monsters within 2 cells of its target', on_skills(['RK_SONICWAVE'])),
+    ], step='up to 4 more, within 3 cells', event='.@up = callfunc("F_UniqueStep", 61516);\n'
+        + area('RK_SONICWAVE', lv('RK_SONICWAVE'), '2 + .@up', '2 + 2 * .@up')),
+    Unique(61515, 'Glasstorm Pike', 1461, 105, ['RK_WINDCUTTER'],
+           'A fang of the serpent, sharpened by the storm it lived in.', fixed('weapon', 'STR', 'AGI') + [
+        ('Wind Cutter damage +30%', 'bonus2 bSkillAtk,"RK_WINDCUTTER",30;'),
+        ('Every 4th Wind Cutter sends a Sonic Wave Lv 5 at up to 3 monsters within 5 cells',
+         on_skills(['RK_WINDCUTTER'])),
+    ], step='every 3rd', event=every(61515, 4, 3, area('RK_SONICWAVE', 5, 5, 3, spare=0))),
+    Unique(61509, 'Heartfire Plate', 2316, 105, ['RK_IGNITIONBREAK'],
+           "Forged around the mountain's heart. It still beats.", fixed('body', 'STR', 'VIT') + [
+        ('Ignition Break damage +20%', 'bonus2 bSkillAtk,"RK_IGNITIONBREAK",20;'),
+        ('Ignition Break cooldown -0.5 seconds', 'bonus2 bSkillCooldown,"RK_IGNITIONBREAK",-500;'),
+        ('Ignition Break restores 2% of your Max HP for each monster within 4 cells, up to 10%',
+         on_skills(['RK_IGNITIONBREAK'])),
+    ], step='up to 20%', event='''getmapxy(.@map$, .@x, .@y);
+.@n = callfunc("F_UniqueFoes", .@x, .@y, 4, 5 + 5 * callfunc("F_UniqueStep", 61509), 0, .@gid);
+percentheal 2 * .@n, 0;'''),
+    # Royal Guard
+    Unique(61518, "Dawnbreaker's Vow", 1408, 105, ['LG_HESPERUSLIT'],
+           'Sworn at first light, over a spear, by someone who meant it.', fixed('weapon', 'STR', 'VIT') + [
+        ('Hesperus Lit damage +20%', 'bonus2 bSkillAtk,"LG_HESPERUSLIT",20;'),
+        ('Every 4th Hesperus Lit is followed by Over Brand Lv 5', on_skills(['LG_HESPERUSLIT'])),
+    ], step='every 3rd', event=every(61518, 4, 3, 'uniquecast "LG_OVERBRAND", 5, getcharid(3);')),
+    Unique(61519, "Banneret's Mantle", 2505, 105, ['LG_OVERBRAND'], 'Where it goes, a line forms behind it.',
+           fixed('garment', 'STR', 'VIT') + [
+        ('Over Brand after-cast delay -0.5 seconds', 'bonus2 bSkillDelay,"LG_OVERBRAND",-500;'),
+        ('Over Brand opens a guard for 3 seconds: Hesperus Lit damage +25% and damage taken from monsters -10%',
+         on_skills(['LG_OVERBRAND'])),
+    ], step='6 seconds', event='''bonus_script "{ bonus2 bSkillAtk,\\"LG_HESPERUSLIT\\",25; bonus2 bSubRace,RC_All,10; }",
+	3 + 3 * callfunc("F_UniqueStep", 61519), 1|8|1024, 1;'''),
+    Unique(61504, 'Slagtusk Guard', 2105, 105, ['LG_BANISHINGPOINT'],
+           'Boar tusk set in slag. It remembers how to charge.', fixed('shield', 'VIT', 'STR') + [
+        ('Banishing Point damage +20%', 'bonus2 bSkillAtk,"LG_BANISHINGPOINT",20;'),
+        ('Banishing Point drags up to 4 monsters within 3 cells of its target to you, once every 3 seconds. Bosses '
+         'hold their ground', on_skills(['LG_BANISHINGPOINT'])),
+    ], step='up to 8 monsters', event='''if (gettimetick(0) >= @slagtusk) {
+	@slagtusk = gettimetick(0) + 3000;
+	getmapxy(.@map$, .@x, .@y);
+	callfunc "F_UniquePull", @skillx, @skilly, 3, 4 + 4 * callfunc("F_UniqueStep", 61504), .@x, .@y;
+}'''),
+    # Warlock
+    Unique(61508, 'Kindled Crown', 2235, 105, ['WL_SOULEXPANSION'],
+           'The queen lit it herself, and it never went out.', fixed('head', 'INT', 'DEX') + [
+        ('Each Soul Expansion kindles the crown: Soul Expansion cast time -10% for 5 seconds, stacking up to 5 times',
+         on_skills(['WL_SOULEXPANSION']) + '\nbonus2 bVariableCastrate,"WL_SOULEXPANSION",-10*@charge61508;'),
+        (None, 'if (getrefine() >= 15) bonus2 bSkillAtk,"WL_SOULEXPANSION",2*@charge61508;'),
+    ], step='each stack also adds Soul Expansion damage +2%',
+        event='callfunc "F_UniqueCharge", 61508, 5, 5, "Kindled";'),
+    Unique(61506, 'Cinderdrop Wand', 1610, 105, ['WL_HELLINFERNO'],
+           'A drop of the forge, cooled just enough to hold.', fixed('staff', 'INT', 'DEX') + [
+        ('Hell Inferno damage +30%', 'bonus2 bSkillAtk,"WL_HELLINFERNO",30;'),
+        ('Hell Inferno boils over: 1.5 seconds later it strikes a monster within 2 cells of where it landed',
+         on_skills(['WL_HELLINFERNO'])),
+    ], step='up to 3 monsters', event=later('cinderdrop', 'OnCinderdrop', 1500),
+        labels=echo("Cinderdrop Wand: Hell Inferno's second strike.", 'OnCinderdrop', 61506, 'cinderdrop',
+                    'callfunc "F_UniqueAreaCast", "WL_HELLINFERNO", %s, @cinderdropx, @cinderdropy, 2,\n\t\t'
+                    '1 + 2 * callfunc("F_UniqueStep", 61506), 0;' % lv('WL_HELLINFERNO'))),
+    Unique(61520, 'Rimewalker Slippers', 2404, 105, ['WL_JACKFROST'], 'The frost that follows you home.',
+           fixed('shoes', 'INT', 'DEX') + [
+        ('Jack Frost damage +20%', 'bonus2 bSkillAtk,"WL_JACKFROST",20;'),
+        ('Jack Frost leaves Frosty Misty Lv 5 where it lands, once every 6 seconds', on_skills(['WL_JACKFROST'])),
+    ], step='once every 3 seconds',
+        event=ground(61520, 'rimewalker', 6, 3, 'uniquecastpos "WL_FROSTMISTY", 5, @skillx, @skilly;')),
+    # Sorcerer
+    Unique(61521, 'Miasma Censer', 2611, 105, ['SO_CLOUD_KILL'], 'Swing it once. The smoke does the rest.',
+           fixed('accessory', 'INT', 'DEX') + [
+        ('For 10 seconds after you cast Cloud Kill, a monster you kill leaves Cloud Kill Lv 2 where it falls, once '
+         'every 3 seconds', on_skills(['SO_CLOUD_KILL'])),
+    ], step='Cloud Kill Lv 5', event='@miasma = gettimetick(0) + 10000;',
+        kill='''if (gettimetick(0) < @miasma && gettimetick(0) >= @miasmawait) {
+	@miasmawait = gettimetick(0) + 3000;
+	uniquecastpos "SO_CLOUD_KILL", 2 + 3 * callfunc("F_UniqueStep", 61521), .@x, .@y;
+}''', look=2608),
+    Unique(61512, 'Glassmaw Shroud', 2503, 105, ['SO_POISON_BUSTER'],
+           'Shed by the thing that ate the sand. It still glitters when it moves.', fixed('garment', 'INT', 'DEX') + [
+        ('Poison Buster damage +20%', 'bonus2 bSkillAtk,"SO_POISON_BUSTER",20;'),
+        ('Poison Buster leaves Cloud Kill Lv 2 under its target, once every 6 seconds',
+         on_skills(['SO_POISON_BUSTER'])),
+    ], step='Cloud Kill Lv 5', event=ground(61512, 'glassmaw', 6, 6,
+                                            'uniquecastpos "SO_CLOUD_KILL", 2 + 3 * .@up, @skillx, @skilly;'),
+        look=2505),
+    Unique(61513, 'Squall Wisp Rod', 1610, 105, ['SO_PSYCHIC_WAVE'],
+           'A wisp of the storm, caught in glass. It hums before it strikes.', fixed('staff', 'INT', 'DEX') + [
+        ('Psychic Wave cast time -40%', 'bonus2 bVariableCastrate,"SO_PSYCHIC_WAVE",-40;'),
+        ('Psychic Wave draws in up to 6 monsters within 5 cells of it. Bosses hold their ground',
+         on_skills(['SO_PSYCHIC_WAVE'])),
+    ], step='up to 10 monsters', event='callfunc "F_UniquePull", @skillx, @skilly, 5, '
+                                       '6 + 4 * callfunc("F_UniqueStep", 61513), @skillx, @skilly;'),
+    # Ranger
+    Unique(61514, 'Stormfang Greaves', 2405, 105, ['RA_WUGSTRIKE'],
+           "Lined with the old wolf's mane. Your feet never quite touch the ground.", fixed('shoes', 'DEX', 'AGI') + [
+        ('Warg Strike damage +20%', 'bonus2 bSkillAtk,"RA_WUGSTRIKE",20;'),
+        ('Warg Strike leaps on to 1 more monster within 4 cells of its target', on_skills(['RA_WUGSTRIKE'])),
+    ], step='2 more monsters',
+        event=area('RA_WUGSTRIKE', lv('RA_WUGSTRIKE'), 4, '1 + callfunc("F_UniqueStep", 61514)')),
+    Unique(61522, 'Stillwater Quiver', 2611, 105, ['RA_AIMEDBOLT'],
+           'Breathe out. Let the whole world go quiet first.', fixed('accessory', 'DEX', 'AGI') + [
+        ('Each Aimed Bolt steadies you: Aimed Bolt cast time -15% and after-cast delay -0.3 seconds for 8 seconds, '
+         'stacking up to 4 times. Firing from a different cell starts the count over', on_skills(['RA_AIMEDBOLT'])
+         + '\nbonus2 bVariableCastrate,"RA_AIMEDBOLT",-15*@charge61522;'
+         + '\nbonus2 bSkillDelay,"RA_AIMEDBOLT",-300*@charge61522;'),
+        (None, 'if (getrefine() >= 15) bonus2 bSkillAtk,"RA_AIMEDBOLT",3*@charge61522;'),
+    ], step='each stack also adds Aimed Bolt damage +3%', event='''getmapxy(.@map$, .@x, .@y);
+if (.@map$ != @stillmap$ || .@x != @stillx || .@y != @stilly)
+	@charge61522 = 0;
+@stillmap$ = .@map$;
+@stillx = .@x;
+@stilly = .@y;
+callfunc "F_UniqueCharge", 61522, 4, 8, "Still Water";''', look=2627),
+    Unique(61507, 'Ashwing Bow', 1705, 105, ['RA_ARROWSTORM', 'RA_AIMEDBOLT'],
+           "Strung with a moth's silk that never quite stopped burning.", fixed('weapon', 'DEX', 'AGI') + [
+        ('Arrow Storm damage +30%', 'bonus2 bSkillAtk,"RA_ARROWSTORM",30;'),
+        ('After Arrow Storm, Aimed Bolt has no cast time for 4 seconds', on_skills(['RA_ARROWSTORM'])),
+    ], step='Aimed Bolt damage +25% as well',
+        event='''bonus_script "{ bonus2 bVariableCastrate,\\"RA_AIMEDBOLT\\",-100; bonus2 bFixedCastrate,\\"RA_AIMEDBOLT\\",-100; }",
+	4, 1|8|1024, 1;
+if (callfunc("F_UniqueStep", 61507))
+	bonus_script "{ bonus2 bSkillAtk,\\"RA_AIMEDBOLT\\",25; }", 4, 1|8|1024, 1;'''),
+    # Minstrel
+    Unique(61523, "Wayfarer's Refrain", 1905, 105, ['BA_MUSICALSTRIKE'],
+           'Every road has a song, and this one knows them all.', fixed('weapon', 'DEX', 'AGI') + [
+        ('Melody Strike damage +30%', 'bonus2 bSkillAtk,"BA_MUSICALSTRIKE",30;'),
+        ('Every 4th Melody Strike ends the verse with Great Echo Lv 3 on its target', on_skills(['BA_MUSICALSTRIKE'])),
+    ], step='Great Echo Lv 5',
+        event=every(61523, 4, 4, 'uniquecastpos "WM_GREAT_ECHO", 3 + 2 * .@up, @skillx, @skilly;')),
+    Unique(61524, 'Crown of Answering Halls', 2235, 105, ['WM_GREAT_ECHO'],
+           'Sing to it, and something far away sings back.', fixed('head', 'INT', 'DEX') + [
+        ('Great Echo damage +20%', 'bonus2 bSkillAtk,"WM_GREAT_ECHO",20;'),
+        ('Great Echo is answered: Great Echo Lv 3 sounds where it landed 2 seconds later',
+         on_skills(['WM_GREAT_ECHO'])),
+    ], step='Great Echo Lv 5', event=later('answering', 'OnAnswering', 2000),
+        labels=echo('Crown of Answering Halls: the second Great Echo.', 'OnAnswering', 61524, 'answering',
+                    'uniquecastpos "WM_GREAT_ECHO", 3 + 2 * callfunc("F_UniqueStep", 61524), @answeringx, '
+                    '@answeringy;')),
+    Unique(61525, 'Tremolo Locket', 2611, 105, ['WM_REVERBERATION'],
+           'Hold it to your ear and it shakes your teeth.', fixed('accessory', 'INT', 'DEX') + [
+        ('For 4 seconds after Reverberation, a monster you kill passes it on to 1 more monster within 4 cells',
+         on_skills(['WM_REVERBERATION'])),
+    ], step='2 more monsters', event='@tremolo = gettimetick(0) + 4000;',
+        kill='''if (gettimetick(0) < @tremolo)
+	callfunc "F_UniqueAreaCast", "WM_REVERBERATION", %s, .@x, .@y, 4, 1 + callfunc("F_UniqueStep", 61525),
+		killedgid;''' % lv('WM_REVERBERATION')),
+    # Wanderer
+    Unique(61526, "Serpent's Cadence", 1955, 105, ['DC_THROWARROW'], 'It keeps time, and it keeps moving.',
+           fixed('weapon', 'DEX', 'AGI') + [
+        ('Slinging Arrow damage +30%', 'bonus2 bSkillAtk,"DC_THROWARROW",30;'),
+        ('Each Slinging Arrow adds a step: ASPD +2% and FLEE +6 for 5 seconds, stacking up to 6 times. At 6 steps it '
+         'also strikes 1 more monster within 3 cells of its target',
+         on_skills(['DC_THROWARROW']) + '\nbonus bAspdRate,2*@charge61526; bonus bFlee,6*@charge61526;'),
+    ], step='2 more monsters', event='callfunc "F_UniqueCharge", 61526, 6, 5, "Step";\nif (@charge61526 >= 6)\n\t'
+        + area('DC_THROWARROW', lv('DC_THROWARROW'), 3, '1 + callfunc("F_UniqueStep", 61526)')),
+    Unique(61527, 'Veil of the Last Encore', 2503, 105, ['WM_GREAT_ECHO'],
+           'Worn once by a dancer who would not leave the stage.', fixed('garment', 'INT', 'DEX') + [
+        ('Great Echo damage +20%', 'bonus2 bSkillAtk,"WM_GREAT_ECHO",20;'),
+        ('Great Echo restores 6% of Max HP and 4% of Max SP to you and party members within 7 cells',
+         on_skills(['WM_GREAT_ECHO'])),
+    ], step='12% of Max HP', event='''.@heal = 6 + 6 * callfunc("F_UniqueStep", 61527);
+.@n = callfunc("F_UniqueAllies", 7, .@ally);
+for (.@i = 0; .@i < .@n; .@i++)
+	percentheal .@heal, 4, .@ally[.@i];'''),
+    Unique(61528, 'Quakestep Slippers', 2404, 105, ['WM_REVERBERATION'],
+           'The floor gives up before the dancer does.', fixed('shoes', 'INT', 'DEX') + [
+        ('Reverberation damage +20%', 'bonus2 bSkillAtk,"WM_REVERBERATION",20;'),
+        ('Reverberation slows up to 5 monsters within 3 cells of its target for 4 seconds. Bosses resist',
+         on_skills(['WM_REVERBERATION'])),
+    ], step='8 seconds', event='''.@ms = 4000 + 4000 * callfunc("F_UniqueStep", 61528);
+.@n = callfunc("F_UniqueFoes", @skillx, @skilly, 3, 5, 1, .@gid);
+for (.@i = 0; .@i < .@n; .@i++)
+	sc_start SC_DECREASEAGI, .@ms, 10, 10000, SCSTART_NONE, .@gid[.@i];'''),
+    # Arch Bishop
+    Unique(61510, 'Sunfire Scarab Brooch', 2611, 105, ['AB_JUDEX'],
+           'The scarab rolled the sun across the sand. Now it shines on you.', fixed('accessory', 'INT', 'DEX') + [
+        ('Judex damage +20%', 'bonus2 bSkillAtk,"AB_JUDEX",20;'),
+        ('Every 4th Judex calls down Adoramus Lv 5 on its target', on_skills(['AB_JUDEX'])),
+    ], step='every 3rd', event=every(61510, 4, 3, 'uniquecast "AB_ADORAMUS", 5, @skilltarget;'), look=2605),
+    Unique(61529, 'Halo of the Ninth Choir', 2235, 105, ['AB_ADORAMUS'], 'Eight choirs sing. The ninth only listens.',
+           fixed('head', 'INT', 'DEX') + [
+        ('Your skills need no gemstones', 'bonus bNoGemStone;'),
+        ('Adoramus damage +20%', 'bonus2 bSkillAtk,"AB_ADORAMUS",20;'),
+        ('Adoramus restores 2% of Max HP to you and party members within 7 cells for each monster within 3 cells of '
+         'its target, up to 8%', on_skills(['AB_ADORAMUS'])),
+    ], step='up to 16%',
+        event='''.@foes = callfunc("F_UniqueFoes", @skillx, @skilly, 3, 4 + 4 * callfunc("F_UniqueStep", 61529), 0, .@gid);
+.@n = callfunc("F_UniqueAllies", 7, .@ally);
+for (.@i = 0; .@i < .@n; .@i++)
+	percentheal 2 * .@foes, 0, .@ally[.@i];''', look=2254),
+    Unique(61530, 'Twinlight Gavel', 1510, 105, ['AB_DUPLELIGHT', 'AB_JUDEX'],
+           'One light to see by, and one to strike with.', fixed('weapon', 'STR', 'INT') + [
+        ('Holy magic damage +20%', 'bonus2 bMagicAtkEle,Ele_Holy,20;'),
+        ('While Duple Light is up, normal attacks have a 20% chance to cast Judex Lv 5 on the target',
+         'autobonus "{}",200,1,BF_WEAPON|BF_NORMAL,EVENT;'),
+    ], step='Judex Lv 10', event='if (getstatus(SC_DUPLELIGHT))\n\tuniquecast "AB_JUDEX", '
+                                 '5 + 5 * callfunc("F_UniqueStep", 61530);'),
+    # Sura
+    Unique(61531, 'Dragonspine Fists', 1811, 105, ['SR_DRAGONCOMBO'],
+           'Knuckles cut from a spine that was still moving.', fixed('weapon', 'STR', 'AGI') + [
+        ('Dragon Combo damage +20%', 'bonus2 bSkillAtk,"SR_DRAGONCOMBO",20;'),
+        ('Every 4th Dragon Combo flows into Sky Net Blow Lv 5', on_skills(['SR_DRAGONCOMBO'])),
+    ], step='every 3rd', event=every(61531, 4, 3, 'uniquecast "SR_SKYNETBLOW", 5, getcharid(3);')),
+    Unique(61532, 'Thunderhead Beads', 2611, 105, ['SR_RIDEINLIGHTNING'],
+           'Count them in a storm. There is always one more.', fixed('accessory', 'STR', 'DEX') + [
+        ('Ride In Lightening damage +20%', 'bonus2 bSkillAtk,"SR_RIDEINLIGHTNING",20;'),
+        ('Ride In Lightening gathers a spirit sphere for each monster within 3 cells of where it lands, up to 2',
+         on_skills(['SR_RIDEINLIGHTNING'])),
+    ], step='up to 4',
+        event='''.@n = callfunc("F_UniqueFoes", @skillx, @skilly, 3, 2 + 2 * callfunc("F_UniqueStep", 61532), 0, .@gid);
+if (.@n)
+	addspiritball .@n, 600000;''', look=2608),
+    Unique(61533, 'Hellgate Sandals', 2404, 105, ['SR_GATEOFHELL'],
+           'Scorched on the way in, and again on the way out.', fixed('shoes', 'STR', 'DEX') + [
+        ('Gate of Hell cast time -30%', 'bonus2 bVariableCastrate,"SR_GATEOFHELL",-30;'),
+        ('The first kill within 2 seconds of Gate of Hell restores 8% of Max HP and 12% of Max SP',
+         on_skills(['SR_GATEOFHELL'])),
+    ], step='16% of Max HP and 24% of Max SP', event='@hellgate = gettimetick(0) + 2000;',
+        kill='''if (gettimetick(0) < @hellgate) {
+	@hellgate = 0;
+	.@times = 1 + callfunc("F_UniqueStep", 61533);
+	percentheal 8 * .@times, 12 * .@times;
+}'''),
+    # Mechanic
+    Unique(61534, "Foundry's Verdict", 1355, 105, ['NC_POWERSWING'],
+           'The hammer asked the question. This is the answer.', fixed('weapon', 'STR', 'DEX') + [
+        ('Power Swing damage +20%', 'bonus2 bSkillAtk,"NC_POWERSWING",20;'),
+        ('Every 4th Power Swing carries through into Axe Tornado Lv 5', on_skills(['NC_POWERSWING'])),
+    ], step='every 3rd', event=every(61534, 4, 3, 'uniquecast "NC_AXETORNADO", 5, getcharid(3);')),
+    Unique(61535, 'Piston Harness', 2309, 105, ['NC_BOOSTKNUCKLE'], 'It breathes when you do, only louder.',
+           fixed('body', 'DEX', 'VIT') + [
+        ('Each Boost Knuckle builds pressure: Boost Knuckle damage +4% for 4 seconds, stacking up to 8 times',
+         on_skills(['NC_BOOSTKNUCKLE']) + '\nbonus2 bSkillAtk,"NC_BOOSTKNUCKLE",4*@charge61535;'),
+        (None, 'if (getrefine() >= 15) bonus bAspdRate,@charge61535;'),
+    ], step='each stack also adds ASPD +1%', event='callfunc "F_UniqueCharge", 61535, 8, 4, "Pressure";', look=2316),
+    Unique(61536, "Bombardier's Cowl", 2505, 105, ['NC_ARMSCANNON'],
+           'Sewn with extra pockets, none of them fireproof.', fixed('garment', 'STR', 'DEX') + [
+        ('Arm Cannon damage +20%', 'bonus2 bSkillAtk,"NC_ARMSCANNON",20;'),
+        ('Arm Cannon leaves Magma Eruption Lv 2 where it lands, once every 5 seconds', on_skills(['NC_ARMSCANNON'])),
+    ], step='Magma Eruption Lv 5', event=ground(61536, 'bombardier', 5, 5, 'uniquecastpos "NC_MAGMA_ERUPTION", '
+                                                '2 + 3 * .@up, @skillx, @skilly;')),
+    # Genetic
+    Unique(61511, 'Glasshide Bulwark', 2105, 105, ['GN_CART_TORNADO'],
+           'Glass grown over hide, thick enough to turn a charge.', fixed('shield', 'VIT', 'STR') + [
+        ('Cart Tornado cooldown -0.5 seconds', 'bonus2 bSkillCooldown,"GN_CART_TORNADO",-500;'),
+        ('Cart Tornado hardens you for 4 seconds: damage taken from monsters -10%, and you reflect 10% of melee '
+         'physical damage taken', on_skills(['GN_CART_TORNADO'])),
+    ], step='damage taken from monsters -15%, and you reflect 20%', event='''if (callfunc("F_UniqueStep", 61511))
+	bonus_script "{ bonus2 bSubRace,RC_All,15; bonus bShortWeaponDamageReturn,20; }", 4, 1|8|1024, 1;
+else
+	bonus_script "{ bonus2 bSubRace,RC_All,10; bonus bShortWeaponDamageReturn,10; }", 4, 1|8|1024, 1;''',
+        jobs='alchemist'),
+    Unique(61537, 'Powderkeg Satchel', 2611, 105, ['GN_CARTCANNON'], 'Do not shake. Do not drop. Do not ask.',
+           fixed('accessory', 'STR', 'INT') + [
+        ('Cart Cannon damage +20%', 'bonus2 bSkillAtk,"GN_CARTCANNON",20;'),
+        ('Every 3rd Cart Cannon also fires at up to 3 more monsters within 5 cells of its target',
+         on_skills(['GN_CARTCANNON'])),
+    ], step='every 2nd', event=every(61537, 3, 2, area('GN_CARTCANNON', lv('GN_CARTCANNON'), 5, 3)), look=2627),
+    Unique(61538, "Briarmother's Wreath", 2235, 105, ['GN_CRAZYWEED'],
+           'She wore it to every funeral, and started most of them.', fixed('head', 'INT', 'DEX') + [
+        ('Crazy Weed cast time -30%', 'bonus2 bVariableCastrate,"GN_CRAZYWEED",-30;'),
+        ('Crazy Weed holds up to 8 monsters within 4 cells of where it lands for 2 seconds. Bosses break free',
+         on_skills(['GN_CRAZYWEED'])),
+    ], step='4 seconds', event='''.@ms = 2000 + 2000 * callfunc("F_UniqueStep", 61538);
+.@n = callfunc("F_UniqueFoes", @skillx, @skilly, 4, 8, 1, .@gid);
+for (.@i = 0; .@i < .@n; .@i++)
+	sc_start SC_STOP, .@ms, 1, 10000, SCSTART_NONE, .@gid[.@i];''', look=2207),
+    # Guillotine Cross
+    Unique(61539, 'Nightglass Talons', 1250, 105, ['GC_CROSSIMPACT'],
+           'You see your face in them, and then nothing at all.', fixed('weapon', 'STR', 'AGI') + [
+        ('Cross Impact damage +15%', 'bonus2 bSkillAtk,"GC_CROSSIMPACT",15;'),
+        ('A kill within 2 seconds of Cross Impact sharpens the next ones for 4 seconds: Cross Impact damage +20%, and '
+         'it costs no SP', on_skills(['GC_CROSSIMPACT'])),
+    ], step='8 seconds', event='@nightglass = gettimetick(0) + 2000;',
+        kill='''if (gettimetick(0) < @nightglass)
+	bonus_script "{ bonus2 bSkillAtk,\\"GC_CROSSIMPACT\\",20; bonus2 bSkillUseSPrate,\\"GC_CROSSIMPACT\\",100; }",
+		4 + 4 * callfunc("F_UniqueStep", 61539), 1|8|1024, 1;'''),
+    Unique(61505, 'Embersilk Shawl', 2505, 105, ['GC_ROLLINGCUTTER', 'GC_CROSSRIPPERSLASHER'],
+           "Spun from the Matron's own web. It doesn't burn.", fixed('garment', 'STR', 'AGI') + [
+        ('Rolling Cutter damage +30%', 'bonus2 bSkillAtk,"GC_ROLLINGCUTTER",30;'),
+        ('Every 5th Rolling Cutter throws Cross Ripper Slasher Lv 5 at up to 3 monsters within 5 cells',
+         on_skills(['GC_ROLLINGCUTTER'])),
+    ], step='every 3rd', event=every(61505, 5, 3, area('GC_CROSSRIPPERSLASHER', 5, 5, 3, spare=0),
+                                     ready='getstatus(SC_ROLLINGCUTTER)')),
+    Unique(61540, "Ripper's Stride", 2405, 105, ['GC_CROSSRIPPERSLASHER'],
+           'It walks in circles until something is in the middle.', fixed('shoes', 'STR', 'AGI') + [
+        ('Cross Ripper Slasher damage +20%', 'bonus2 bSkillAtk,"GC_CROSSRIPPERSLASHER",20;'),
+        ('Cross Ripper Slasher adds 1 rotation counter', on_skills(['GC_CROSSRIPPERSLASHER'])),
+    ], step='2 rotation counters', event='''// Rolling Cutter's own limits: at most 10 counters, for 10 seconds from the last.
+.@counters = getstatus(SC_ROLLINGCUTTER, 1) + 1 + callfunc("F_UniqueStep", 61540);
+sc_start SC_ROLLINGCUTTER, 10000, min(.@counters, 10);'''),
+    # Shadow Chaser
+    Unique(61541, "Trickster's Recurve", 1705, 105, ['SC_TRIANGLESHOT'], 'Three arrows, two targets, one alibi.',
+           fixed('weapon', 'DEX', 'AGI') + [
+        ('Triangle Shot damage +15%', 'bonus2 bSkillAtk,"SC_TRIANGLESHOT",15;'),
+        ('Every 3rd Triangle Shot also strikes up to 2 more monsters within 3 cells of its target',
+         on_skills(['SC_TRIANGLESHOT'])),
+    ], step='every 2nd', event=every(61541, 3, 2, area('SC_TRIANGLESHOT', lv('SC_TRIANGLESHOT'), 3, 2))),
+    Unique(61542, "Menace's Grin", 2235, 105, ['SC_FATALMENACE'], 'The last thing they saw, and they saw it twice.',
+           fixed('head', 'STR', 'AGI') + [
+        ('Fatal Menace damage +30%', 'bonus2 bSkillAtk,"SC_FATALMENACE",30;'),
+        ('Fatal Menace restores 2% of Max HP and gives Perfect Dodge +20 for 3 seconds', on_skills(['SC_FATALMENACE'])),
+    ], step='4% of Max HP and Perfect Dodge +40', event='''if (callfunc("F_UniqueStep", 61542)) {
+	percentheal 4, 0;
+	bonus_script "{ bonus bFlee2,40; }", 3, 1|8|1024, 1;
+} else {
+	percentheal 2, 0;
+	bonus_script "{ bonus bFlee2,20; }", 3, 1|8|1024, 1;
+}''', look=5019),
+    Unique(61503, "Molten Hare's Foot", 2611, 105, ['SC_FEINTBOMB'],
+           'Still warm, and lucky for everyone but the hare.', fixed('accessory', 'DEX', 'AGI') + [
+        ('Feint Bomb cooldown -2 seconds', 'bonus2 bSkillCooldown,"SC_FEINTBOMB",-2000;'),
+        ('Feint Bomb lets you bolt for 4 seconds: movement speed +25%, and Triangle Shot and Fatal Menace damage +20%',
+         on_skills(['SC_FEINTBOMB'])),
+    ], step='8 seconds', event='''bonus_script "{ bonus bSpeedAddRate,25; bonus2 bSkillAtk,\\"SC_TRIANGLESHOT\\",20; bonus2 bSkillAtk,\\"SC_FATALMENACE\\",20; }",
+	4 + 4 * callfunc("F_UniqueStep", 61503), 1|8|1024, 1;''', look=2605),
     # Bangungot Hospital (npc/custom/relics.txt): its boss's own trick, the Pillar of Spirit that heals him, for the
     # wearer. The pillar is where the last of eight kills fell, so it rewards holding a spot.
-    Unique(61517, "Night Nurse's Lamp", 2602, 105, [], "The ward it lit never did get back to sleep.", [
-        ('All stats +4', 'bonus bAllStats,4;'),
+    Unique(61517, "Night Nurse's Lamp", 2611, 105, [], "The ward it lit never did get back to sleep.", [
+        ('All stats +8, ATK +8%, MATK +8%', 'bonus bAllStats,8; bonus bAtkRate,8; bonus bMatkRate,8;'),
         ('Max HP +10%, Max SP +10%', 'bonus bMaxHPrate,10; bonus bMaxSPrate,10;'),
         ('Every 8 kills raise your Pillar of Spirit where the last monster fell, for 20 seconds. The mini-map marks it',
          None),
         ('Within 4 cells of your pillar, recover 2% of Max HP and Max SP every second, your casts can\'t be '
          'interrupted, and ATK and MATK +10%',
          'if (@pillarnear) { bonus bNoCastCancel; bonus bAtkRate,10; bonus bMatkRate,10; }'),
-    ], [(1, 1440, 2880), (2, 256, 512), (21, 16, 26)],
-        kill='''if (++@pillarkills >= 8) {
+    ], step='every 6 kills',
+        kill='''if (++@pillarkills >= 8 - 2 * callfunc("F_UniqueStep", 61517)) {
 	@pillarkills = 0;
 	@pillarx = .@x;
 	@pillary = .@y;
@@ -4201,7 +4460,7 @@ HAND_WRITTEN = {'MG_SAFETYWALL': ['Ironwood Staff'], 'PR_SANCTUARY': ['Robe of t
                 'KN_TWOHANDQUICKEN': ['Ruinous Claymore'], 'WZ_METEOR': ['Starlight Pendant'],
                 'AS_SONICBLOW': ['Ninefold Katar'], 'AL_HEAL': ['Rosary of Mercy'], 'SM_MAGNUM': ['Pulseheart Charm']}
 
-# The skills a build can grow around, by class, that UNIQUES.md tracks.
+# The skills a build can grow around, by class, that UNIQUES.md tracks. The third classes' are wave 1's.
 TARGETS = {
     'Swordman': ['SM_BASH', 'SM_PROVOKE', 'SM_MAGNUM', 'SM_ENDURE'],
     'Mage': ['MG_NAPALMBEAT', 'MG_SOULSTRIKE', 'MG_COLDBOLT', 'MG_FIREBOLT', 'MG_LIGHTNINGBOLT', 'MG_FROSTDIVER',
@@ -4255,6 +4514,18 @@ TARGETS = {
                    'GS_PIERCINGSHOT'],
     'Ninja': ['NJ_KASUMIKIRI', 'NJ_KOUENKA', 'NJ_HUUMA', 'NJ_BAKUENRYU', 'NJ_HYOUSYOURAKU', 'NJ_RAIGEKISAI',
               'NJ_ISSEN', 'NJ_UTSUSEMI', 'NJ_BUNSINJYUTSU'],
+    'Rune_Knight': ['RK_SONICWAVE', 'RK_WINDCUTTER', 'RK_IGNITIONBREAK'],
+    'Royal_Guard': ['LG_HESPERUSLIT', 'LG_OVERBRAND', 'LG_BANISHINGPOINT'],
+    'Warlock': ['WL_SOULEXPANSION', 'WL_HELLINFERNO', 'WL_JACKFROST'],
+    'Sorcerer': ['SO_CLOUD_KILL', 'SO_POISON_BUSTER', 'SO_PSYCHIC_WAVE'],
+    'Ranger': ['RA_WUGSTRIKE', 'RA_AIMEDBOLT', 'RA_ARROWSTORM'],
+    'Minstrel_and_Wanderer': ['BA_MUSICALSTRIKE', 'DC_THROWARROW', 'WM_GREAT_ECHO', 'WM_REVERBERATION'],
+    'Archbishop': ['AB_JUDEX', 'AB_ADORAMUS', 'AB_DUPLELIGHT'],
+    'Sura': ['SR_DRAGONCOMBO', 'SR_RIDEINLIGHTNING', 'SR_GATEOFHELL'],
+    'Mechanic': ['NC_POWERSWING', 'NC_BOOSTKNUCKLE', 'NC_ARMSCANNON'],
+    'Genetic': ['GN_CART_TORNADO', 'GN_CARTCANNON', 'GN_CRAZYWEED'],
+    'Guillotine_Cross': ['GC_CROSSIMPACT', 'GC_ROLLINGCUTTER', 'GC_CROSSRIPPERSLASHER'],
+    'Shadow_Chaser': ['SC_TRIANGLESHOT', 'SC_FATALMENACE', 'SC_FEINTBOMB'],
 }
 
 

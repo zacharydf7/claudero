@@ -1,10 +1,11 @@
 import { html, raw } from "hono/html";
 import { lookPicture, optionText, slotCards, slotName, slotOrder } from "./accountViews.ts";
 import {
-  craftChoices, craftedRange, dropRange, haveIn, isTrade, materialGroups, materialIds, POOLS, poolShares,
+  craftChoices, craftedRange, dropRange, entryBonuses, fuseChoices, haveIn, isTrade, materialGroups, materialIds, POOLS, poolShares,
   craftTrade, ownEffects, pullCost, refinedOption, refineGain, refinerGoods, refineTry, reviewGear, salvageAll, salvageYield, tierStones,
   type TradeKind,
-  type AffixFamily, type CraftChoices, type CraftingData, type EffectPart, type GearReview,
+  type AffixFamily, type CraftChoices, type CraftingData, type EffectPart, type FuseChoices, type FuseSource,
+  type GearReview,
 } from "./crafting.ts";
 import { BANDS } from "./calc/benchmark.ts";
 import { MARKS, MARKS_SOURCES, type MarksSource, savedMarks } from "./calc/marks.ts";
@@ -291,7 +292,7 @@ const refineShare = (gain: number, percent: boolean) =>
 
 /** A rolled option's text at its refined value, with what refining adds. */
 function optionLine(data: CraftingData, db: Database, review: GearReview, option: number, value: number) {
-  const refined = refinedOption(data, review.scale, option, value);
+  const refined = refinedOption(data, review.rolledScale, option, value);
   return html`${optionText(db, option, refined)}${refineShare(refined - value,
     db.options[option]?.includes("%d%%") ?? false)}`;
 }
@@ -401,6 +402,58 @@ function refineJob(data: CraftingData, db: Database, stack: ItemStack, charId: n
       <span class="muted">${refineCost(data, db, go)}</span>` : ""}</form>`;
 }
 
+/** A fusion to send: which fusion slot of the worn `stack` takes which bonus of a carried item. */
+export interface FusePick { stack: ItemStack; to: number; source: FuseSource; bonus: [number, number] }
+
+/** A bonus to fuse, as the fuse form's choices name it: the carried item, the bonus and all the item's bonuses. */
+export const fuseValue = (source: FuseSource, option: number) =>
+  `${source.stack.itemId},${option},${entryBonuses(source.stack)}`;
+
+/** The hidden fields that name a worn unique for a fusion: its character, slots, item and unique ID. */
+const fuseFields = (charId: number, stack: ItemStack) => html`<input type="hidden" name="char" value="${charId}">
+  <input type="hidden" name="slots" value="${stack.equip}"><input type="hidden" name="item" value="${stack.itemId}">
+  <input type="hidden" name="uid" value="${stack.uniqueId}">`;
+
+/** The fusion job: the bonuses carried gear could give an endgame unique, and the fusion slot once there are two. */
+function fuseJob(db: Database, stack: ItemStack, character: AccountCharacter, { price, slots, sources }: FuseChoices) {
+  const id = `fuse-${stack.equip}`;
+  if (!sources.length) {
+    return html`<p>It has room for a bonus of your choosing, and for a second at +20. The Artisan takes it from a
+      rolled piece in ${character.name}'s bag that goes in the same slot.</p><p class="muted">Nothing
+      ${character.name} carries fits: it takes an identified monster drop that has at least 1 bonus and isn't
+      refined, carded or marked as a favorite.</p>`;
+  }
+  return html`<form method="post" action="/crafting/fuse" class="job">${fuseFields(character.charId, stack)}
+    <label for="${id}">Bonus to fuse</label><select id="${id}" name="bonus">${sources.map((source) =>
+      html`<optgroup label="${itemName(db, source.stack.itemId)}">${source.bonuses.map(([option, value]) =>
+        html`<option value="${fuseValue(source, option)}">${optionText(db, option, value)}</option>`)}</optgroup>`)}
+    </select>
+    ${slots.length > 1 ? html`<label for="${id}-to">Fusion slot</label><select id="${id}-to" name="to">${slots.map(
+      (held, i) => html`<option value="${i}"${held ? "" : raw(" selected")}>${held
+        ? `Replace ${optionText(db, ...held)}` : "The empty one"}</option>`)}</select>` : ""}
+    ${reviewTable([["Target", wornName(db, stack)], ["Takes", "The piece the bonus comes from"],
+      ["Zeny", `${count(price)} zeny`], ["Chance", "Always works"],
+      ["Outcome", slots.length === 1 && slots[0] ? `The bonus replaces ${optionText(db, ...slots[0])}.`
+        : "The bonus goes into the unique. Refining doesn't raise it."]])}
+    <button type="submit">Fuse it</button></form>`;
+}
+
+/** The page that asks before a fusion, which destroys the carried item `pick` takes the bonus from. */
+export function fuseConfirmPage(db: Database, character: AccountCharacter, pick: FusePick, price: number) {
+  const { stack, to, source, bonus } = pick;
+  const held = stack.options[to];
+  return html`<div class="card"><h2>Fuse it into the ${itemName(db, stack.itemId)}?</h2>
+    <p>${optionText(db, ...bonus)} goes into ${character.name}'s ${itemName(db, stack.itemId)} for ${count(price)}
+      zeny${held ? `, replacing ${optionText(db, ...held)}` : ""}. The piece it comes from is gone for good:</p>
+    <ul><li>${itemName(db, source.stack.itemId)} (${source.stack.options.map(([option, value]) =>
+      optionText(db, option, value)).join(", ")})</li></ul>
+    <form method="post" action="/crafting/fuse" class="actions">${fuseFields(character.charId, stack)}
+      <input type="hidden" name="bonus" value="${fuseValue(source, bonus[0])}"><input type="hidden" name="to"
+      value="${to}"><input type="hidden" name="confirm" value="1">
+      <button type="submit">Fuse it</button>
+      <a href="${benchLink(character.charId, stack, "fuse")}">Never mind</a></form></div>`;
+}
+
 /** The hidden fields for a card pull: the worn item's character, slots, item and unique ID, and the quick fee shown,
  * which also fixes the safe one. */
 const pullFields = (charId: number, stack: ItemStack, quick: number) => html`<input type="hidden" name="char"
@@ -491,12 +544,18 @@ interface Job {
   pane: unknown;
 }
 
-/** Every job the Artisan can do for a worn item now: each shard that takes to it, a refine and a card pull. */
-function jobs(data: CraftingData, db: Database, stack: ItemStack, character: AccountCharacter,
+/** Every job the Artisan can do for a worn item now, with what's in the character's bag (`inventory`): each shard that
+ * takes to it, a fusion, a refine and a card pull. */
+function jobs(data: CraftingData, db: Database, stack: ItemStack, character: AccountCharacter, inventory: ItemStack[],
   have: (id: number) => number, review: GearReview, hallBonus: number, fails: number): Job[] {
   const choices = craftChoices(data, db, stack, have);
   const list: Job[] = (choices?.shards ?? []).map((shard) => ({ key: String(shard), label: `Use ${itemName(db, shard)}`,
     icon: shard, pane: shardJob(data, db, stack, character, have, choices!, review, shard) }));
+  const fuse = fuseChoices(data, db, stack, inventory);
+  if (fuse) {
+    list.unshift({ key: "fuse", label: "Fuse a bonus into it", icon: data.materials.dust,
+      pane: fuseJob(db, stack, character, fuse) });
+  }
   const one = db.item.get(stack.itemId)?.refineable ? refineTry(data, stack.refine, false, hallBonus, fails) : null;
   if (one) {
     list.push({ key: "refine", label: `Refine to +${one.to}`,
@@ -514,9 +573,9 @@ function jobs(data: CraftingData, db: Database, stack: ItemStack, character: Acc
 /** A worn item's pane on the workbench: the item, and its jobs as tiles with the one picked (`job`, else the first)
  * showing. Gives the pane and its jobs' radio IDs. */
 function benchPane(data: CraftingData, db: Database, stack: ItemStack, character: AccountCharacter,
-  have: (id: number) => number, hallBonus: number, fails: number, job: string | null) {
+  inventory: ItemStack[], have: (id: number) => number, hallBonus: number, fails: number, job: string | null) {
   const review = reviewGear(data, db, stack, character.baseLevel);
-  const list = jobs(data, db, stack, character, have, review, hallBonus, fails);
+  const list = jobs(data, db, stack, character, inventory, have, review, hallBonus, fails);
   const group = `job-${stack.equip}`;
   const on = list.find(({ key }) => key === job) ?? list[0];
   const icon = (id: number) => {
@@ -556,7 +615,7 @@ function arsenalCard(data: CraftingData, db: Database, pick: CraftingPick, arsen
     .sort((a, b) => slotOrder(a.equip) - slotOrder(b.equip));
   const on = worn.find((stack) => stack.equip === view.gear) ?? worn[0];
   const have = character ? haveIn(holdings, character) : () => 0;
-  const panes = character ? worn.map((stack) => benchPane(data, db, stack, character, have, hallBonus,
+  const panes = character ? worn.map((stack) => benchPane(data, db, stack, character, inventory, have, hallBonus,
     arsenal.fails.get(stack.uniqueId) ?? 0, stack === on ? view.job : null)) : [];
   const ids = ["equip-list", "equip-doll", ...worn.map((stack) => `gear-${stack.equip}`),
     ...panes.flatMap((pane) => pane.ids)];
@@ -609,8 +668,9 @@ function tabsCard(tabs: [string, string, unknown][], tab: string | null) {
 }
 
 /**
- * What a crafting request asked for, as text: a trade (arg "<item>,<amount>", as craftTrade takes them), a refine
- * (arg "<slots>,<item>,<level>,<seal>,<go>,<unique ID>", as F_WebRefine takes them), a card pull
+ * What a crafting request asked for, as text: a trade (arg "<item>,<amount>", as craftTrade takes them), a unique
+ * bought with Marks (arg "<item>,<price>"), a refine
+ * (arg "<slots>,<item>,<level>,<seal>,<go>,<unique ID>", as F_WebRefine takes them), a fusion (F_WebFuse), a card pull
  * (F_WebPullCards), a salvage (F_WebSalvage, F_WebSalvageOne) or a shard spent on gear (F_WebCraft).
  */
 function requestText(data: CraftingData, db: Database, request: WebRequest) {
@@ -621,6 +681,11 @@ function requestText(data: CraftingData, db: Database, request: WebRequest) {
       : catalyst >= 0 ? `${article(catalystName)} ${catalystName}` : "";
     return `Use ${article(itemName(db, shard))} ${itemName(db, shard)} on the ${itemName(db, item)}`
       + `${lock >= 0 ? `, locking its ${ORDINALS[lock]} bonus` : ""}${added ? `, with ${added}` : ""}`;
+  }
+  if (request.kind === "Fuse") {
+    const [, unique, , , , item, option] = request.arg.split(",").map(Number);
+    const value = Number(request.arg.match(new RegExp(`[, ]${option}:(\\d+) `))?.[1] ?? 0);
+    return `Fuse ${optionText(db, option, value)} from the ${itemName(db, item)} into the ${itemName(db, unique)}`;
   }
   if (request.kind === "Salvage") {
     const [most, items, dust] = request.arg.split(",").map(Number);
@@ -641,6 +706,7 @@ function requestText(data: CraftingData, db: Database, request: WebRequest) {
       + (go ? " in one go" : seal ? ` with a ${itemName(db, data.materials.seal)}` : "");
   }
   const [item, amount] = request.arg.split(",").map(Number);
+  if (request.kind === "UniqueBuy") return `${itemName(db, item)} for ${count(amount)} Marks`;
   const trade = isTrade(request.kind) ? craftTrade(data, request.kind, item, amount) : null;
   if (!trade) return `A trade the Artisan no longer makes (${request.arg})`;
   const some = (id: number | null, n: number) => id === null ? `${count(n)} Marks`
@@ -689,7 +755,9 @@ function marksCard(data: CraftingData, db: Database, character: AccountCharacter
     <p>Hunting pays a steady trickle of Marks. That covers a small purchase, such as a Battle Manual, every few hours while
       you save up for a unique. The table estimates what an hour pays a character with typical gear, averaged over its
       first ${MARKS.hours} hours in the area. It assumes ${MARKS.weekHours} hours of play a week, with every weekly bounty
-      finished and every shard and all your salvage dust sold, so you'll earn less if you craft with them. The <a href="/guide/marks">Marks guide</a> has every price.</p>
+      finished and every shard and all your salvage dust sold, so you'll earn less if you craft with them. The
+      <a href="/uniques">Uniques page</a> sells Celestial uniques, and the <a href="/guide/marks">Marks guide</a> has every
+      price.</p>
     <table class="data"><thead><tr><th>Marks an hour</th>${bands.map((band) => html`<th>${band.name}</th>`)}</tr></thead>
       <tbody>${(Object.entries(MARKS_SOURCES) as [MarksSource, string][]).map(([source, label]) =>
         html`<tr><td>${label}</td>${bands.map((band) => html`<td>${row(band.key).sources[source].toFixed(1)}</td>`)}</tr>`)}

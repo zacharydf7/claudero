@@ -163,7 +163,7 @@ export type LootData = {
   };
   /** Cash Shop prices in Marks, by item ID. */
   cash: Record<string, number>;
-  /** Each exclusive unique's droppers, with mob_db's rate in hundredths of a percent. */
+  /** The droppers of each unique on a monster's drop list, with mob_db's rate in hundredths of a percent. */
   drops: Record<string, Array<{ mob: number; rate: number }>>;
   /** The names of loot's etc items: shards, stones, seals and dust. */
   names: Record<string, string>;

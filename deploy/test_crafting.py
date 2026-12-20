@@ -103,16 +103,21 @@ class CraftingTests(unittest.TestCase):
         self.assertEqual(refine['amounts']['61502'], [3, 10, 15, 25])
 
     def test_refine_scale_should_agree_in_the_engine_the_scripts_and_the_portal_when_given_their_formulas(self):
-        # The same formula three times: 10% a level up to +10, then 5%, which rolled bonuses don't get. pc.cpp is the
-        # one that counts, and crafting.test.ts and the bench check the portal's results.
+        # The same formula three times: 10% a level up to +10, then 5%, which rolled bonuses don't get, and an endgame
+        # unique's fused ones none of it. pc.cpp is the one that counts, and crafting.test.ts and the bench check the
+        # portal's results.
         engine = (crafting.ROOT / 'src/map/pc.cpp').read_text(encoding='utf-8')
         engine = engine[engine.index('int32 pc_refine_scale('):]
         self.assertIn('return 100 + 10 * min( refine, 10 ) + ( rolled ? 0 : 5 * max( refine - 10, 0 ) );',
                       engine[:engine.index('\n}')])
-        self.assertIn('return 100 + 10 * min(.@refine, 10) + (getarg(1, 0) ? 0 : 5 * max(.@refine - 10, 0));',
-                      (crafting.CUSTOM / 'bonuses.txt').read_text(encoding='utf-8'))
-        self.assertIn('100 + 10 * Math.min(level, 10) + 5 * Math.max(level - 10, 0);',
-                      (crafting.ROOT / 'portal/src/calc/status.ts').read_text(encoding='utf-8'))
+        self.assertIn('if( rolled && nameid < 62000 && sd->inventory_data[index]->elv >= 100 )\n\t\t\t\treturn 100;',
+                      engine)
+        scripts = (crafting.CUSTOM / 'bonuses.txt').read_text(encoding='utf-8')
+        self.assertIn('return 100 + 10 * min(.@refine, 10) + 5 * max(.@refine - 10, 0);', scripts)
+        self.assertIn('.@id < 62000 && getiteminfo(.@id, ITEMINFO_EQUIPLEVELMIN) >= 100;', scripts)
+        portal = (crafting.ROOT / 'portal/src/calc/status.ts').read_text(encoding='utf-8')
+        self.assertIn('100 + 10 * Math.min(level, 10) + 5 * Math.max(level - 10, 0);', portal)
+        self.assertIn('itemId < 62000 && equipLevel >= 100 ? 100 : 200;', portal)
 
     def test_script_scaled_should_name_amounts_the_bond_gives_when_given_uniques_txt(self):
         text = (crafting.CUSTOM / 'uniques.txt').read_text(encoding='utf-8')

@@ -402,6 +402,14 @@ OnNPCKillEvent:
 		if (rand(100) < 10)
 			bonus_script "{ bonus bSpeedAddRate,25; }", 3, 1|8|1024, 1;
 	}
+	// Lantern of the Lost
+	if (isequipped(61218)) {
+		.@element = getmonsterinfo(killedrid, MOB_ELEMENT);
+		if (.@element == Ele_Undead || .@element == Ele_Ghost) {
+			percentheal 0, 3;
+			bonus_script "{ bonus bSpeedAddRate,25; }", 4, 1|8|1024, 1;
+		}
+	}
 	// Cutpurse's Knife
 	if (isequipped(61221)) {
 		if (rand(10000) < 40 * .@drop)
@@ -674,9 +682,36 @@ OnNPCKillEvent:
 	if (isequipped(61500)) {
 		callfunc "F_UniqueCharge", 61500, 10, 20, "Toll";
 	}
+	// Miasma Censer
+	if (isequipped(61521)) {
+		if (gettimetick(0) < @miasma && gettimetick(0) >= @miasmawait) {
+			@miasmawait = gettimetick(0) + 3000;
+			uniquecastpos "SO_CLOUD_KILL", 2 + 3 * callfunc("F_UniqueStep", 61521), .@x, .@y;
+		}
+	}
+	// Tremolo Locket
+	if (isequipped(61525)) {
+		if (gettimetick(0) < @tremolo)
+			callfunc "F_UniqueAreaCast", "WM_REVERBERATION", max(1, getskilllv("WM_REVERBERATION")), .@x, .@y, 4, 1 + callfunc("F_UniqueStep", 61525),
+				killedgid;
+	}
+	// Hellgate Sandals
+	if (isequipped(61533)) {
+		if (gettimetick(0) < @hellgate) {
+			@hellgate = 0;
+			.@times = 1 + callfunc("F_UniqueStep", 61533);
+			percentheal 8 * .@times, 12 * .@times;
+		}
+	}
+	// Nightglass Talons
+	if (isequipped(61539)) {
+		if (gettimetick(0) < @nightglass)
+			bonus_script "{ bonus2 bSkillAtk,\"GC_CROSSIMPACT\",20; bonus2 bSkillUseSPrate,\"GC_CROSSIMPACT\",100; }",
+				4 + 4 * callfunc("F_UniqueStep", 61539), 1|8|1024, 1;
+	}
 	// Night Nurse's Lamp
 	if (isequipped(61517)) {
-		if (++@pillarkills >= 8) {
+		if (++@pillarkills >= 8 - 2 * callfunc("F_UniqueStep", 61517)) {
 			@pillarkills = 0;
 			@pillarx = .@x;
 			@pillary = .@y;
@@ -1012,6 +1047,21 @@ OnHuumaReturn:
 OnLastBreath:
 	if (!isdead())
 		percentheal 50, 0;
+	end;
+
+// Cinderdrop Wand: Hell Inferno's second strike.
+OnCinderdrop:
+	getmapxy(.@map$, .@x, .@y);
+	if (!isdead() && isequipped(61506) && .@map$ == @cinderdropmap$)
+		callfunc "F_UniqueAreaCast", "WL_HELLINFERNO", max(1, getskilllv("WL_HELLINFERNO")), @cinderdropx, @cinderdropy, 2,
+		1 + 2 * callfunc("F_UniqueStep", 61506), 0;
+	end;
+
+// Crown of Answering Halls: the second Great Echo.
+OnAnswering:
+	getmapxy(.@map$, .@x, .@y);
+	if (!isdead() && isequipped(61524) && .@map$ == @answeringmap$)
+		uniquecastpos "WM_GREAT_ECHO", 3 + 2 * callfunc("F_UniqueStep", 61524), @answeringx, @answeringy;
 	end;
 
 // Night Nurse's Lamp: once a second, whether the wearer stands by the pillar, until it fades.
@@ -1572,21 +1622,6 @@ OnInit:
 	.Rolls$[61492] = "3 12 24 17 60 120 4 12 24";
 	.Rolls$[61496] = "3 12 24 17 60 120 4 12 24";
 	.Rolls$[61500] = "3 12 24 17 60 120 24 11 22";
-	.Rolls$[61503] = "8 15 30 24 13 26 21 16 26";
-	.Rolls$[61504] = "5 15 30 1 1440 2880 21 16 26";
-	.Rolls$[61505] = "4 15 30 22 48 96 21 16 26";
-	.Rolls$[61506] = "6 15 30 2 256 512 21 16 26";
-	.Rolls$[61507] = "7 15 30 17 96 192 4 15 30";
-	.Rolls$[61508] = "6 15 30 10 16 31 21 16 26";
-	.Rolls$[61509] = "5 15 30 1 1440 2880 21 16 26";
-	.Rolls$[61510] = "8 15 30 24 13 26 21 16 26";
-	.Rolls$[61511] = "5 15 30 1 1440 2880 21 16 26";
-	.Rolls$[61512] = "4 15 30 22 48 96 21 16 26";
-	.Rolls$[61513] = "6 15 30 2 256 512 21 16 26";
-	.Rolls$[61514] = "4 15 30 22 48 96 21 16 26";
-	.Rolls$[61515] = "3 15 30 17 96 192 4 15 30";
-	.Rolls$[61516] = "3 15 30 17 96 192 5 15 30";
-	.Rolls$[61517] = "1 1440 2880 2 256 512 21 16 26";
 	.Rolls$[61192] = "1 150 300 5 5 10 21 4 7";
 	.Rolls$[61193] = "8 5 10 24 4 8 244 20 30";
 	.Rolls$[61194] = "1 150 300 2 35 70 242 10 15";
@@ -1605,6 +1640,47 @@ OnInit:
 	.Rolls$[61207] = "13 11 22 14 11 22 7 12 24";
 	.Rolls$[61208] = "9 12 24 10 13 26 242 16 24";
 	// End of skill uniques' rolls.
+	// Celestial uniques' prices in Marks, written by deploy/uniques/build.py.
+	.Marks[61516] = 525;	// Sealed King's Blade
+	.Marks[61515] = 525;	// Glasstorm Pike
+	.Marks[61509] = 525;	// Heartfire Plate
+	.Marks[61518] = 525;	// Dawnbreaker's Vow
+	.Marks[61519] = 525;	// Banneret's Mantle
+	.Marks[61504] = 525;	// Slagtusk Guard
+	.Marks[61508] = 525;	// Kindled Crown
+	.Marks[61506] = 525;	// Cinderdrop Wand
+	.Marks[61520] = 525;	// Rimewalker Slippers
+	.Marks[61521] = 525;	// Miasma Censer
+	.Marks[61512] = 525;	// Glassmaw Shroud
+	.Marks[61513] = 525;	// Squall Wisp Rod
+	.Marks[61514] = 525;	// Stormfang Greaves
+	.Marks[61522] = 525;	// Stillwater Quiver
+	.Marks[61507] = 525;	// Ashwing Bow
+	.Marks[61523] = 525;	// Wayfarer's Refrain
+	.Marks[61524] = 525;	// Crown of Answering Halls
+	.Marks[61525] = 525;	// Tremolo Locket
+	.Marks[61526] = 525;	// Serpent's Cadence
+	.Marks[61527] = 525;	// Veil of the Last Encore
+	.Marks[61528] = 525;	// Quakestep Slippers
+	.Marks[61510] = 525;	// Sunfire Scarab Brooch
+	.Marks[61529] = 525;	// Halo of the Ninth Choir
+	.Marks[61530] = 525;	// Twinlight Gavel
+	.Marks[61531] = 525;	// Dragonspine Fists
+	.Marks[61532] = 525;	// Thunderhead Beads
+	.Marks[61533] = 525;	// Hellgate Sandals
+	.Marks[61534] = 525;	// Foundry's Verdict
+	.Marks[61535] = 525;	// Piston Harness
+	.Marks[61536] = 525;	// Bombardier's Cowl
+	.Marks[61511] = 525;	// Glasshide Bulwark
+	.Marks[61537] = 525;	// Powderkeg Satchel
+	.Marks[61538] = 525;	// Briarmother's Wreath
+	.Marks[61539] = 525;	// Nightglass Talons
+	.Marks[61505] = 525;	// Embersilk Shawl
+	.Marks[61540] = 525;	// Ripper's Stride
+	.Marks[61541] = 525;	// Trickster's Recurve
+	.Marks[61542] = 525;	// Menace's Grin
+	.Marks[61503] = 525;	// Molten Hare's Foot
+	// End of Celestial uniques' prices.
 	end;
 }
 
@@ -1630,6 +1706,24 @@ function	script	F_GetUnique	{
 	else
 		getitem2 getarg(0), 1, 0, 0, 0, 0, 0, 0, 0;
 	return;
+}
+
+// F_WebUniqueBuy "<item>,<price>": sells the attached player a Celestial unique for Marks at the Cash Shop's price, which
+// must be the one the page showed. For the portal (webrequests.txt).
+function	script	F_WebUniqueBuy	{
+	explode(.@arg$, getarg(0), ",");
+	.@item = atoi(.@arg$[0]);
+	.@price = getelementofarray(getvariableofnpc(.Marks, "Uniques"), .@item);
+	if (!.@price || .@price != atoi(.@arg$[1]))
+		return "That unique isn't for sale at that price. Reload the page and try again.";
+	if (#CASHPOINTS < .@price)
+		return getitemname(.@item) + " costs " + .@price + " Marks, and you have " + #CASHPOINTS + ".";
+	if (!checkweight(.@item, 1))
+		return strcharinfo(0) + " can't carry it.";
+	#CASHPOINTS -= .@price;
+	getitem .@item, 1;
+	@web_ok = 1;
+	return getitemname(.@item) + " for " + .@price + " Marks.";
 }
 
 // callfunc("F_RandomSlots", <item>): what a monster drops for a unique or set item: 1 time in 25 its copy with 2
@@ -1725,22 +1819,54 @@ function	script	F_UniqueNearbyEnemy	{
 	return 0;
 }
 
-// F_UniqueAreaCast "<skill>", <level>, <x>, <y>, <range>, <most>, <skip>: casts the skill on up to <most> living
-// monsters within <range> cells of the cell, other than <skip> and players' summons, and returns how many.
-function	script	F_UniqueAreaCast	{
+// F_UniqueFoes <x>, <y>, <range>, <most>, <movable>, <game ids>{, <skip>}: fills the array with up to <most> living
+// monsters within <range> cells of the cell on the attached player's map, other than <skip> and players' summons, and
+// returns how many. <movable> 1 leaves out bosses and whatever can't walk, which hold their ground.
+function	script	F_UniqueFoes	{
 	getmapxy(.@map$, .@px, .@py);
-	.@r = getarg(4);
-	.@n = getareaunits(BL_MOB, .@map$, getarg(2) - .@r, getarg(3) - .@r, getarg(2) + .@r, getarg(3) + .@r, .@gid);
-	for (.@i = 0; .@i < .@n && .@count < getarg(5); .@i++) {
-		if (.@gid[.@i] == getarg(6))
+	.@r = getarg(2);
+	.@n = getareaunits(BL_MOB, .@map$, getarg(0) - .@r, getarg(1) - .@r, getarg(0) + .@r, getarg(1) + .@r, .@unit);
+	for (.@i = 0; .@i < .@n && .@count < getarg(3); .@i++) {
+		if (.@unit[.@i] == getarg(6, 0))
 			continue;
-		getunitdata .@gid[.@i], .@unit;
-		if (.@unit[UMOB_HP] <= 0 || (.@unit[UMOB_MASTERAID] != 0 && getunittype(.@unit[UMOB_MASTERAID]) == BL_PC))
+		getunitdata .@unit[.@i], .@data;
+		if (.@data[UMOB_HP] <= 0 || (.@data[UMOB_MASTERAID] != 0 && getunittype(.@data[UMOB_MASTERAID]) == BL_PC))
 			continue;
-		uniquecast getarg(0), getarg(1), .@gid[.@i];
+		if (getarg(4) && (.@data[UMOB_MODE] & (MD_STATUSIMMUNE | MD_CANMOVE)) != MD_CANMOVE)
+			continue;
+		set getelementofarray(getarg(5), .@count), .@unit[.@i];
 		.@count++;
 	}
 	return .@count;
+}
+
+// F_UniqueAreaCast "<skill>", <level>, <x>, <y>, <range>, <most>, <skip>: casts the skill on up to <most> living
+// monsters within <range> cells of the cell, other than <skip> and players' summons, and returns how many.
+function	script	F_UniqueAreaCast	{
+	.@n = callfunc("F_UniqueFoes", getarg(2), getarg(3), getarg(4), getarg(5), 0, .@gid, getarg(6));
+	for (.@i = 0; .@i < .@n; .@i++)
+		uniquecast getarg(0), getarg(1), .@gid[.@i];
+	return .@n;
+}
+
+// F_UniquePull <x>, <y>, <range>, <most>, <to x>, <to y>: moves up to <most> monsters within <range> cells of the cell
+// to the cell <to x>, <to y>. Bosses and monsters that can't walk stay.
+function	script	F_UniquePull	{
+	.@n = callfunc("F_UniqueFoes", getarg(0), getarg(1), getarg(2), getarg(3), 1, .@gid);
+	for (.@i = 0; .@i < .@n; .@i++)
+		unitwarp .@gid[.@i], "this", getarg(4), getarg(5);
+	return;
+}
+
+// callfunc("F_UniqueStep", <unique>): 1 when the attached player wears the endgame unique at +15 or more, which takes
+// its effect a step further (deploy/uniques/spec.py), else 0.
+function	script	F_UniqueStep	{
+	.@n = callfunc("F_WornParts", .@slots);	// refiner.txt
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (originalitem(getequipid(.@slots[.@i])) == getarg(0) && getequiprefinerycnt(.@slots[.@i]) >= 15)
+			return 1;
+	}
+	return 0;
 }
 
 // F_UniqueEvent <unique>{, <value>}: an effect a unique's autobonus calls, on attack or when hit.
@@ -2334,6 +2460,310 @@ function	script	F_UniqueEvent	{
 			break;
 		@satchel = gettimetick(0) + 3000;
 		uniquecastpos "AM_DEMONSTRATION", 5, @skillx, @skilly;
+		break;
+	case 61516:	// Sealed King's Blade
+		if (@uniquecast || !@skillcast)
+			break;
+		.@up = callfunc("F_UniqueStep", 61516);
+		callfunc "F_UniqueAreaCast", "RK_SONICWAVE", max(1, getskilllv("RK_SONICWAVE")),
+			@skillx, @skilly, 2 + .@up, 2 + 2 * .@up, @skilltarget;
+		break;
+	case 61515:	// Glasstorm Pike
+		if (@uniquecast || !@skillcast)
+			break;
+		.@up = callfunc("F_UniqueStep", 61515);
+		if (++@n61515 >= 4 - .@up) {
+			@n61515 = 0;
+			callfunc "F_UniqueAreaCast", "RK_SONICWAVE", 5,
+				@skillx, @skilly, 5, 3, 0;
+		}
+		break;
+	case 61509:	// Heartfire Plate
+		if (@uniquecast || !@skillcast)
+			break;
+		getmapxy(.@map$, .@x, .@y);
+		.@n = callfunc("F_UniqueFoes", .@x, .@y, 4, 5 + 5 * callfunc("F_UniqueStep", 61509), 0, .@gid);
+		percentheal 2 * .@n, 0;
+		break;
+	case 61518:	// Dawnbreaker's Vow
+		if (@uniquecast || !@skillcast)
+			break;
+		.@up = callfunc("F_UniqueStep", 61518);
+		if (++@n61518 >= 4 - .@up) {
+			@n61518 = 0;
+			uniquecast "LG_OVERBRAND", 5, getcharid(3);
+		}
+		break;
+	case 61519:	// Banneret's Mantle
+		if (@uniquecast || !@skillcast)
+			break;
+		bonus_script "{ bonus2 bSkillAtk,\"LG_HESPERUSLIT\",25; bonus2 bSubRace,RC_All,10; }",
+			3 + 3 * callfunc("F_UniqueStep", 61519), 1|8|1024, 1;
+		break;
+	case 61504:	// Slagtusk Guard
+		if (@uniquecast || !@skillcast)
+			break;
+		if (gettimetick(0) >= @slagtusk) {
+			@slagtusk = gettimetick(0) + 3000;
+			getmapxy(.@map$, .@x, .@y);
+			callfunc "F_UniquePull", @skillx, @skilly, 3, 4 + 4 * callfunc("F_UniqueStep", 61504), .@x, .@y;
+		}
+		break;
+	case 61508:	// Kindled Crown
+		if (@uniquecast || !@skillcast)
+			break;
+		callfunc "F_UniqueCharge", 61508, 5, 5, "Kindled";
+		break;
+	case 61506:	// Cinderdrop Wand
+		if (@uniquecast || !@skillcast)
+			break;
+		getmapxy(@cinderdropmap$, .@x, .@y);
+		@cinderdropx = @skillx;
+		@cinderdropy = @skilly;
+		deltimer "Uniques::OnCinderdrop";
+		addtimer 1500, "Uniques::OnCinderdrop";
+		break;
+	case 61520:	// Rimewalker Slippers
+		if (@uniquecast || !@skillcast)
+			break;
+		.@up = callfunc("F_UniqueStep", 61520);
+		if (gettimetick(0) >= @rimewalker) {
+			@rimewalker = gettimetick(0) + 6000 - 3000 * .@up;
+			uniquecastpos "WL_FROSTMISTY", 5, @skillx, @skilly;
+		}
+		break;
+	case 61521:	// Miasma Censer
+		if (@uniquecast || !@skillcast)
+			break;
+		@miasma = gettimetick(0) + 10000;
+		break;
+	case 61512:	// Glassmaw Shroud
+		if (@uniquecast || !@skillcast)
+			break;
+		.@up = callfunc("F_UniqueStep", 61512);
+		if (gettimetick(0) >= @glassmaw) {
+			@glassmaw = gettimetick(0) + 6000;
+			uniquecastpos "SO_CLOUD_KILL", 2 + 3 * .@up, @skillx, @skilly;
+		}
+		break;
+	case 61513:	// Squall Wisp Rod
+		if (@uniquecast || !@skillcast)
+			break;
+		callfunc "F_UniquePull", @skillx, @skilly, 5, 6 + 4 * callfunc("F_UniqueStep", 61513), @skillx, @skilly;
+		break;
+	case 61514:	// Stormfang Greaves
+		if (@uniquecast || !@skillcast)
+			break;
+		callfunc "F_UniqueAreaCast", "RA_WUGSTRIKE", max(1, getskilllv("RA_WUGSTRIKE")),
+			@skillx, @skilly, 4, 1 + callfunc("F_UniqueStep", 61514), @skilltarget;
+		break;
+	case 61522:	// Stillwater Quiver
+		if (@uniquecast || !@skillcast)
+			break;
+		getmapxy(.@map$, .@x, .@y);
+		if (.@map$ != @stillmap$ || .@x != @stillx || .@y != @stilly)
+			@charge61522 = 0;
+		@stillmap$ = .@map$;
+		@stillx = .@x;
+		@stilly = .@y;
+		callfunc "F_UniqueCharge", 61522, 4, 8, "Still Water";
+		break;
+	case 61507:	// Ashwing Bow
+		if (@uniquecast || !@skillcast)
+			break;
+		bonus_script "{ bonus2 bVariableCastrate,\"RA_AIMEDBOLT\",-100; bonus2 bFixedCastrate,\"RA_AIMEDBOLT\",-100; }",
+			4, 1|8|1024, 1;
+		if (callfunc("F_UniqueStep", 61507))
+			bonus_script "{ bonus2 bSkillAtk,\"RA_AIMEDBOLT\",25; }", 4, 1|8|1024, 1;
+		break;
+	case 61523:	// Wayfarer's Refrain
+		if (@uniquecast || !@skillcast)
+			break;
+		.@up = callfunc("F_UniqueStep", 61523);
+		if (++@n61523 >= 4) {
+			@n61523 = 0;
+			uniquecastpos "WM_GREAT_ECHO", 3 + 2 * .@up, @skillx, @skilly;
+		}
+		break;
+	case 61524:	// Crown of Answering Halls
+		if (@uniquecast || !@skillcast)
+			break;
+		getmapxy(@answeringmap$, .@x, .@y);
+		@answeringx = @skillx;
+		@answeringy = @skilly;
+		deltimer "Uniques::OnAnswering";
+		addtimer 2000, "Uniques::OnAnswering";
+		break;
+	case 61525:	// Tremolo Locket
+		if (@uniquecast || !@skillcast)
+			break;
+		@tremolo = gettimetick(0) + 4000;
+		break;
+	case 61526:	// Serpent's Cadence
+		if (@uniquecast || !@skillcast)
+			break;
+		callfunc "F_UniqueCharge", 61526, 6, 5, "Step";
+		if (@charge61526 >= 6)
+			callfunc "F_UniqueAreaCast", "DC_THROWARROW", max(1, getskilllv("DC_THROWARROW")),
+			@skillx, @skilly, 3, 1 + callfunc("F_UniqueStep", 61526), @skilltarget;
+		break;
+	case 61527:	// Veil of the Last Encore
+		if (@uniquecast || !@skillcast)
+			break;
+		.@heal = 6 + 6 * callfunc("F_UniqueStep", 61527);
+		.@n = callfunc("F_UniqueAllies", 7, .@ally);
+		for (.@i = 0; .@i < .@n; .@i++)
+			percentheal .@heal, 4, .@ally[.@i];
+		break;
+	case 61528:	// Quakestep Slippers
+		if (@uniquecast || !@skillcast)
+			break;
+		.@ms = 4000 + 4000 * callfunc("F_UniqueStep", 61528);
+		.@n = callfunc("F_UniqueFoes", @skillx, @skilly, 3, 5, 1, .@gid);
+		for (.@i = 0; .@i < .@n; .@i++)
+			sc_start SC_DECREASEAGI, .@ms, 10, 10000, SCSTART_NONE, .@gid[.@i];
+		break;
+	case 61510:	// Sunfire Scarab Brooch
+		if (@uniquecast || !@skillcast)
+			break;
+		.@up = callfunc("F_UniqueStep", 61510);
+		if (++@n61510 >= 4 - .@up) {
+			@n61510 = 0;
+			uniquecast "AB_ADORAMUS", 5, @skilltarget;
+		}
+		break;
+	case 61529:	// Halo of the Ninth Choir
+		if (@uniquecast || !@skillcast)
+			break;
+		.@foes = callfunc("F_UniqueFoes", @skillx, @skilly, 3, 4 + 4 * callfunc("F_UniqueStep", 61529), 0, .@gid);
+		.@n = callfunc("F_UniqueAllies", 7, .@ally);
+		for (.@i = 0; .@i < .@n; .@i++)
+			percentheal 2 * .@foes, 0, .@ally[.@i];
+		break;
+	case 61530:	// Twinlight Gavel
+		if (@uniquecast)
+			break;
+		if (getstatus(SC_DUPLELIGHT))
+			uniquecast "AB_JUDEX", 5 + 5 * callfunc("F_UniqueStep", 61530);
+		break;
+	case 61531:	// Dragonspine Fists
+		if (@uniquecast || !@skillcast)
+			break;
+		.@up = callfunc("F_UniqueStep", 61531);
+		if (++@n61531 >= 4 - .@up) {
+			@n61531 = 0;
+			uniquecast "SR_SKYNETBLOW", 5, getcharid(3);
+		}
+		break;
+	case 61532:	// Thunderhead Beads
+		if (@uniquecast || !@skillcast)
+			break;
+		.@n = callfunc("F_UniqueFoes", @skillx, @skilly, 3, 2 + 2 * callfunc("F_UniqueStep", 61532), 0, .@gid);
+		if (.@n)
+			addspiritball .@n, 600000;
+		break;
+	case 61533:	// Hellgate Sandals
+		if (@uniquecast || !@skillcast)
+			break;
+		@hellgate = gettimetick(0) + 2000;
+		break;
+	case 61534:	// Foundry's Verdict
+		if (@uniquecast || !@skillcast)
+			break;
+		.@up = callfunc("F_UniqueStep", 61534);
+		if (++@n61534 >= 4 - .@up) {
+			@n61534 = 0;
+			uniquecast "NC_AXETORNADO", 5, getcharid(3);
+		}
+		break;
+	case 61535:	// Piston Harness
+		if (@uniquecast || !@skillcast)
+			break;
+		callfunc "F_UniqueCharge", 61535, 8, 4, "Pressure";
+		break;
+	case 61536:	// Bombardier's Cowl
+		if (@uniquecast || !@skillcast)
+			break;
+		.@up = callfunc("F_UniqueStep", 61536);
+		if (gettimetick(0) >= @bombardier) {
+			@bombardier = gettimetick(0) + 5000;
+			uniquecastpos "NC_MAGMA_ERUPTION", 2 + 3 * .@up, @skillx, @skilly;
+		}
+		break;
+	case 61511:	// Glasshide Bulwark
+		if (@uniquecast || !@skillcast)
+			break;
+		if (callfunc("F_UniqueStep", 61511))
+			bonus_script "{ bonus2 bSubRace,RC_All,15; bonus bShortWeaponDamageReturn,20; }", 4, 1|8|1024, 1;
+		else
+			bonus_script "{ bonus2 bSubRace,RC_All,10; bonus bShortWeaponDamageReturn,10; }", 4, 1|8|1024, 1;
+		break;
+	case 61537:	// Powderkeg Satchel
+		if (@uniquecast || !@skillcast)
+			break;
+		.@up = callfunc("F_UniqueStep", 61537);
+		if (++@n61537 >= 3 - .@up) {
+			@n61537 = 0;
+			callfunc "F_UniqueAreaCast", "GN_CARTCANNON", max(1, getskilllv("GN_CARTCANNON")),
+				@skillx, @skilly, 5, 3, @skilltarget;
+		}
+		break;
+	case 61538:	// Briarmother's Wreath
+		if (@uniquecast || !@skillcast)
+			break;
+		.@ms = 2000 + 2000 * callfunc("F_UniqueStep", 61538);
+		.@n = callfunc("F_UniqueFoes", @skillx, @skilly, 4, 8, 1, .@gid);
+		for (.@i = 0; .@i < .@n; .@i++)
+			sc_start SC_STOP, .@ms, 1, 10000, SCSTART_NONE, .@gid[.@i];
+		break;
+	case 61539:	// Nightglass Talons
+		if (@uniquecast || !@skillcast)
+			break;
+		@nightglass = gettimetick(0) + 2000;
+		break;
+	case 61505:	// Embersilk Shawl
+		if (@uniquecast || !@skillcast)
+			break;
+		.@up = callfunc("F_UniqueStep", 61505);
+		if (++@n61505 >= 5 - 2 * .@up && getstatus(SC_ROLLINGCUTTER)) {
+			@n61505 = 0;
+			callfunc "F_UniqueAreaCast", "GC_CROSSRIPPERSLASHER", 5,
+				@skillx, @skilly, 5, 3, 0;
+		}
+		break;
+	case 61540:	// Ripper's Stride
+		if (@uniquecast || !@skillcast)
+			break;
+		// Rolling Cutter's own limits: at most 10 counters, for 10 seconds from the last.
+		.@counters = getstatus(SC_ROLLINGCUTTER, 1) + 1 + callfunc("F_UniqueStep", 61540);
+		sc_start SC_ROLLINGCUTTER, 10000, min(.@counters, 10);
+		break;
+	case 61541:	// Trickster's Recurve
+		if (@uniquecast || !@skillcast)
+			break;
+		.@up = callfunc("F_UniqueStep", 61541);
+		if (++@n61541 >= 3 - .@up) {
+			@n61541 = 0;
+			callfunc "F_UniqueAreaCast", "SC_TRIANGLESHOT", max(1, getskilllv("SC_TRIANGLESHOT")),
+				@skillx, @skilly, 3, 2, @skilltarget;
+		}
+		break;
+	case 61542:	// Menace's Grin
+		if (@uniquecast || !@skillcast)
+			break;
+		if (callfunc("F_UniqueStep", 61542)) {
+			percentheal 4, 0;
+			bonus_script "{ bonus bFlee2,40; }", 3, 1|8|1024, 1;
+		} else {
+			percentheal 2, 0;
+			bonus_script "{ bonus bFlee2,20; }", 3, 1|8|1024, 1;
+		}
+		break;
+	case 61503:	// Molten Hare's Foot
+		if (@uniquecast || !@skillcast)
+			break;
+		bonus_script "{ bonus bSpeedAddRate,25; bonus2 bSkillAtk,\"SC_TRIANGLESHOT\",20; bonus2 bSkillAtk,\"SC_FATALMENACE\",20; }",
+			4 + 4 * callfunc("F_UniqueStep", 61503), 1|8|1024, 1;
 		break;
 	case 61192:	// Second Wind Sash
 		if (@uniquecast)

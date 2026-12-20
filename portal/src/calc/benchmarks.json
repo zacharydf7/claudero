@@ -70458,7 +70458,7 @@
   "power": {
    "skill": "RK_WINDCUTTER",
    "damage": 90539,
-   "seconds": 0.73,
+   "seconds": 0.88,
    "dps": 181079,
    "ehp": 33277,
    "hitTaken": 3.8,
@@ -70684,7 +70684,7 @@
   "power": {
    "skill": "RK_WINDCUTTER",
    "damage": 87175,
-   "seconds": 0.86,
+   "seconds": 1,
    "dps": 174351,
    "ehp": 33192,
    "hitTaken": 4,
@@ -70944,7 +70944,7 @@
   "power": {
    "skill": "LG_HESPERUSLIT",
    "damage": 299007,
-   "seconds": 0.5,
+   "seconds": 0.6,
    "dps": 598014,
    "ehp": 83941,
    "hitTaken": 2.1,
@@ -71204,7 +71204,7 @@
   "power": {
    "skill": "LG_BANISHINGPOINT",
    "damage": 94785,
-   "seconds": 0.66,
+   "seconds": 0.88,
    "dps": 215421,
    "ehp": 81436,
    "hitTaken": 1.7,
@@ -71692,7 +71692,7 @@
   "power": {
    "skill": "WL_SOULEXPANSION",
    "damage": 59282,
-   "seconds": 1.84,
+   "seconds": 1.99,
    "dps": 70400,
    "ehp": 19363,
    "hitTaken": 6.9,
@@ -72457,7 +72457,7 @@
   "power": {
    "skill": "RA_WUGSTRIKE",
    "damage": 43923,
-   "seconds": 0.83,
+   "seconds": 0.87,
    "dps": 146409,
    "ehp": 19139,
    "hitTaken": 6.7,
@@ -72953,7 +72953,7 @@
   "power": {
    "skill": "BA_MUSICALSTRIKE",
    "damage": 11324,
-   "seconds": 1.76,
+   "seconds": 2.01,
    "dps": 58978,
    "ehp": 23748,
    "hitTaken": 5.4,
@@ -73202,7 +73202,7 @@
   "power": {
    "skill": "BA_MUSICALSTRIKE",
    "damage": 12336,
-   "seconds": 2.12,
+   "seconds": 2.4,
    "dps": 50594,
    "ehp": 24220,
    "hitTaken": 5.5,
@@ -73463,7 +73463,7 @@
   "power": {
    "skill": "DC_THROWARROW",
    "damage": 17525,
-   "seconds": 2.94,
+   "seconds": 3.24,
    "dps": 47015,
    "ehp": 24178,
    "hitTaken": 5.3,
@@ -73724,7 +73724,7 @@
   "power": {
    "skill": "DC_THROWARROW",
    "damage": 9967,
-   "seconds": 2.45,
+   "seconds": 2.88,
    "dps": 42015,
    "ehp": 24249,
    "hitTaken": 5.5,
@@ -74226,7 +74226,7 @@
   "power": {
    "skill": "AB_JUDEX",
    "damage": 25530,
-   "seconds": 6.3,
+   "seconds": 7.08,
    "dps": 19496,
    "ehp": 25932,
    "hitTaken": 5.2,
@@ -74478,7 +74478,7 @@
   "power": {
    "skill": "SR_DRAGONCOMBO",
    "damage": 14347,
-   "seconds": 0.7,
+   "seconds": 0.82,
    "dps": 143470,
    "ehp": 22138,
    "hitTaken": 5.8,
@@ -74730,7 +74730,7 @@
   "power": {
    "skill": "SR_DRAGONCOMBO",
    "damage": 17834,
-   "seconds": 1.05,
+   "seconds": 1.19,
    "dps": 104905,
    "ehp": 20538,
    "hitTaken": 6.5,
@@ -75270,7 +75270,7 @@
   "power": {
    "skill": "NC_POWERSWING",
    "damage": 48627,
-   "seconds": 0.79,
+   "seconds": 0.93,
    "dps": 151959,
    "ehp": 24143,
    "hitTaken": 5.5,
@@ -75780,7 +75780,7 @@
   "power": {
    "skill": "MC_MAMMONITE",
    "damage": 16813,
-   "seconds": 1.98,
+   "seconds": 2.3,
    "dps": 52541,
    "ehp": 20859,
    "hitTaken": 6.4,
@@ -76020,7 +76020,7 @@
   "power": {
    "skill": "GC_CROSSIMPACT",
    "damage": 55944,
-   "seconds": 0.82,
+   "seconds": 0.91,
    "dps": 159840,
    "ehp": 24525,
    "hitTaken": 5.2,
@@ -76260,7 +76260,7 @@
   "power": {
    "skill": "GC_CROSSIMPACT",
    "damage": 52701,
-   "seconds": 0.81,
+   "seconds": 0.92,
    "dps": 150575,
    "ehp": 24099,
    "hitTaken": 5.6,
@@ -76520,7 +76520,7 @@
   "power": {
    "skill": "SC_TRIANGLESHOT",
    "damage": 70461,
-   "seconds": 0.51,
+   "seconds": 0.58,
    "dps": 242551,
    "ehp": 25071,
    "hitTaken": 5.1,
@@ -76780,7 +76780,7 @@
   "power": {
    "skill": "SC_TRIANGLESHOT",
    "damage": 85128,
-   "seconds": 0.62,
+   "seconds": 0.75,
    "dps": 243224,
    "ehp": 24655,
    "hitTaken": 5.4,
@@ -77038,7 +77038,7 @@
   "power": {
    "skill": "NJ_KUNAI",
    "damage": 36128,
-   "seconds": 1.25,
+   "seconds": 1.4,
    "dps": 112900,
    "ehp": 19880,
    "hitTaken": 6.4,
@@ -77296,7 +77296,7 @@
   "power": {
    "skill": "NJ_KUNAI",
    "damage": 26767,
-   "seconds": 1.48,
+   "seconds": 1.67,
    "dps": 76476,
    "ehp": 20687,
    "hitTaken": 6.5,
@@ -77554,7 +77554,7 @@
   "power": {
    "skill": "NJ_KUNAI",
    "damage": 36128,
-   "seconds": 1.25,
+   "seconds": 1.4,
    "dps": 112900,
    "ehp": 19880,
    "hitTaken": 6.4,
@@ -77812,7 +77812,7 @@
   "power": {
    "skill": "NJ_KUNAI",
    "damage": 26767,
-   "seconds": 1.48,
+   "seconds": 1.67,
    "dps": 76476,
    "ehp": 20687,
    "hitTaken": 6.5,
@@ -78063,7 +78063,7 @@
   "power": {
    "skill": "RL_FIREDANCE",
    "damage": 46812,
-   "seconds": 1.01,
+   "seconds": 1.19,
    "dps": 114175,
    "ehp": 27635,
    "hitTaken": 5.3,
@@ -78314,7 +78314,7 @@
   "power": {
    "skill": "GS_DESPERADO",
    "damage": 46294,
-   "seconds": 1.29,
+   "seconds": 1.43,
    "dps": 94477,
    "ehp": 27181,
    "hitTaken": 4.9,
@@ -78574,7 +78574,7 @@
   "power": {
    "skill": "SJ_PROMINENCEKICK",
    "damage": 18396,
-   "seconds": 2.06,
+   "seconds": 2.42,
    "dps": 57488,
    "ehp": 18915,
    "hitTaken": 6.8,
@@ -78834,7 +78834,7 @@
   "power": {
    "skill": "SJ_PROMINENCEKICK",
    "damage": 18147,
-   "seconds": 2.31,
+   "seconds": 2.66,
    "dps": 56708,
    "ehp": 18585,
    "hitTaken": 7.2,
@@ -79097,7 +79097,7 @@
   "power": {
    "skill": "SP_SPA",
    "damage": 99615,
-   "seconds": 2.68,
+   "seconds": 2.97,
    "dps": 66321,
    "ehp": 22840,
    "hitTaken": 5.6,
@@ -79360,7 +79360,7 @@
   "power": {
    "skill": "SP_SPA",
    "damage": 50650,
-   "seconds": 3.51,
+   "seconds": 4.06,
    "dps": 34069,
    "ehp": 24023,
    "hitTaken": 5.6,
@@ -81073,7 +81073,7 @@
   "power": {
    "skill": "MG_FROSTDIVER",
    "damage": 56666,
-   "seconds": 1.83,
+   "seconds": 1.98,
    "dps": 72606,
    "ehp": 331559,
    "hitTaken": 0.4,
@@ -81501,7 +81501,7 @@
   "power": {
    "skill": "HT_PHANTASMIC",
    "damage": 147809,
-   "seconds": 0.3,
+   "seconds": 0.36,
    "dps": 492698,
    "ehp": 292907,
    "hitTaken": 0.4,
@@ -83687,10 +83687,10 @@
    ]
   },
   "power": {
-   "skill": "MC_MAMMONITE",
-   "damage": 121546,
-   "seconds": 0.27,
-   "dps": 450172,
+   "skill": "NC_POWERSWING",
+   "damage": 1296726,
+   "seconds": 0.32,
+   "dps": 4052268,
    "ehp": 372042,
    "hitTaken": 0.3,
    "layers": {
@@ -84125,7 +84125,7 @@
   "power": {
    "skill": "MC_MAMMONITE",
    "damage": 56809,
-   "seconds": 0.77,
+   "seconds": 0.86,
    "dps": 162312,
    "ehp": 306869,
    "hitTaken": 0.4,
@@ -87180,10 +87180,10 @@
    ]
   },
   "power": {
-   "skill": "SL_STUN",
-   "damage": 48380,
-   "seconds": 1.39,
-   "dps": 90477,
+   "skill": "SP_SPA",
+   "damage": 5103035,
+   "seconds": 1.5,
+   "dps": 3397461,
    "ehp": 349558,
    "hitTaken": 0.4,
    "layers": {
@@ -88901,7 +88901,7 @@
   "power": {
    "skill": "SO_POISON_BUSTER",
    "damage": 173132,
-   "seconds": 4.09,
+   "seconds": 4.64,
    "dps": 58373,
    "ehp": 25900,
    "hitTaken": 7.1,
@@ -89407,7 +89407,7 @@
   "power": {
    "skill": "RA_WUGSTRIKE",
    "damage": 49160,
-   "seconds": 1.09,
+   "seconds": 1.19,
    "dps": 158582,
    "ehp": 22783,
    "hitTaken": 8.1,
@@ -89903,7 +89903,7 @@
   "power": {
    "skill": "BA_MUSICALSTRIKE",
    "damage": 25874,
-   "seconds": 1.86,
+   "seconds": 1.91,
    "dps": 94470,
    "ehp": 28752,
    "hitTaken": 6.4,
@@ -90152,7 +90152,7 @@
   "power": {
    "skill": "BA_MUSICALSTRIKE",
    "damage": 10790,
-   "seconds": 2.78,
+   "seconds": 2.84,
    "dps": 56197,
    "ehp": 24369,
    "hitTaken": 6.4,
@@ -90413,7 +90413,7 @@
   "power": {
    "skill": "DC_THROWARROW",
    "damage": 27323,
-   "seconds": 2.4,
+   "seconds": 2.47,
    "dps": 75174,
    "ehp": 28776,
    "hitTaken": 6.4,
@@ -90674,7 +90674,7 @@
   "power": {
    "skill": "DC_THROWARROW",
    "damage": 12712,
-   "seconds": 4.6,
+   "seconds": 4.79,
    "dps": 34307,
    "ehp": 24825,
    "hitTaken": 6.3,
@@ -90925,7 +90925,7 @@
   "power": {
    "skill": "AB_JUDEX",
    "damage": 65373,
-   "seconds": 3.62,
+   "seconds": 4.12,
    "dps": 49697,
    "ehp": 29768,
    "hitTaken": 6.2,
@@ -91176,7 +91176,7 @@
   "power": {
    "skill": "AB_JUDEX",
    "damage": 38938,
-   "seconds": 5.99,
+   "seconds": 6.3,
    "dps": 28661,
    "ehp": 24942,
    "hitTaken": 7.1,
@@ -91428,7 +91428,7 @@
   "power": {
    "skill": "SR_DRAGONCOMBO",
    "damage": 22195,
-   "seconds": 0.75,
+   "seconds": 0.81,
    "dps": 221954,
    "ehp": 26659,
    "hitTaken": 7,
@@ -91680,7 +91680,7 @@
   "power": {
    "skill": "SR_DRAGONCOMBO",
    "damage": 13202,
-   "seconds": 1.18,
+   "seconds": 1.22,
    "dps": 132015,
    "ehp": 22518,
    "hitTaken": 6.9,
@@ -91950,7 +91950,7 @@
   "power": {
    "skill": "NC_POWERSWING",
    "damage": 53143,
-   "seconds": 0.83,
+   "seconds": 0.88,
    "dps": 212574,
    "ehp": 29582,
    "hitTaken": 6.3,
@@ -92220,7 +92220,7 @@
   "power": {
    "skill": "NC_POWERSWING",
    "damage": 52728,
-   "seconds": 1,
+   "seconds": 1.09,
    "dps": 164775,
    "ehp": 25016,
    "hitTaken": 6.2,
@@ -92970,7 +92970,7 @@
   "power": {
    "skill": "GC_CROSSIMPACT",
    "damage": 86900,
-   "seconds": 0.99,
+   "seconds": 1.05,
    "dps": 211950,
    "ehp": 28696,
    "hitTaken": 6.5,
@@ -93730,7 +93730,7 @@
   "power": {
    "skill": "SC_TRIANGLESHOT",
    "damage": 70470,
-   "seconds": 0.75,
+   "seconds": 0.82,
    "dps": 242583,
    "ehp": 25823,
    "hitTaken": 6,
@@ -93988,7 +93988,7 @@
   "power": {
    "skill": "NJ_KUNAI",
    "damage": 52778,
-   "seconds": 1.1,
+   "seconds": 1.18,
    "dps": 159934,
    "ehp": 22005,
    "hitTaken": 8.4,
@@ -94246,7 +94246,7 @@
   "power": {
    "skill": "NJ_KUNAI",
    "damage": 19206,
-   "seconds": 2.65,
+   "seconds": 2.84,
    "dps": 60020,
    "ehp": 20137,
    "hitTaken": 7.7,
@@ -94504,7 +94504,7 @@
   "power": {
    "skill": "NJ_KUNAI",
    "damage": 52778,
-   "seconds": 1.1,
+   "seconds": 1.18,
    "dps": 159934,
    "ehp": 22005,
    "hitTaken": 8.4,
@@ -94762,7 +94762,7 @@
   "power": {
    "skill": "NJ_KUNAI",
    "damage": 19206,
-   "seconds": 2.65,
+   "seconds": 2.84,
    "dps": 60020,
    "ehp": 20137,
    "hitTaken": 7.7,
@@ -95013,7 +95013,7 @@
   "power": {
    "skill": "RL_FIREDANCE",
    "damage": 50624,
-   "seconds": 1.16,
+   "seconds": 1.22,
    "dps": 153406,
    "ehp": 36263,
    "hitTaken": 5.1,
@@ -95524,7 +95524,7 @@
   "power": {
    "skill": "SJ_PROMINENCEKICK",
    "damage": 27617,
-   "seconds": 2.14,
+   "seconds": 2.18,
    "dps": 81228,
    "ehp": 23815,
    "hitTaken": 7.8,
@@ -95784,7 +95784,7 @@
   "power": {
    "skill": "SJ_PROMINENCEKICK",
    "damage": 23276,
-   "seconds": 2.83,
+   "seconds": 3.06,
    "dps": 72737,
    "ehp": 19491,
    "hitTaken": 8,
@@ -96310,7 +96310,7 @@
   "power": {
    "skill": "SP_SPA",
    "damage": 70442,
-   "seconds": 3.88,
+   "seconds": 4.23,
    "dps": 47001,
    "ehp": 23355,
    "hitTaken": 6.7,
@@ -101075,7 +101075,7 @@
   "power": {
    "skill": "MC_MAMMONITE",
    "damage": 139144,
-   "seconds": 0.53,
+   "seconds": 0.6,
    "dps": 409248,
    "ehp": 638890,
    "hitTaken": 0.3,

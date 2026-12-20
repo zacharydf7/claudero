@@ -42,8 +42,9 @@ function	script	F_WornParts	{
 
 // F_RefinedBonuses "<speaker>": shows the attached player's refined gear in a dialog headed by <speaker>, since the
 // client's tooltip always shows base values. A unique's or mythic's own bonuses are raised by its multiplier
-// (F_RefineScale in bonuses.txt), and its random bonuses are listed at their refined values; other gear's keep theirs. For HP and SP drain (options 173 and 174) that's the share drained; the chance
-// stays as it is.
+// (F_RefineScale in bonuses.txt), and its random bonuses are listed at their refined values (F_RolledScale); other
+// gear's and endgame uniques' fused ones keep theirs. For HP and SP drain (options 173 and 174) that's the share
+// drained; the chance stays as it is.
 function	script	F_RefinedBonuses	{
 	.@npc$ = getarg(0);
 	mes .@npc$;
@@ -56,11 +57,9 @@ function	script	F_RefinedBonuses	{
 		.@id = getequipid(.@s);
 		.@shown++;
 		.@own = callfunc("F_RefineScale", .@r);
-		.@scales = callfunc("F_RefineScales", .@id);
 		mes "^0055FF+" + .@r + " " + getitemname(.@id) + "^000000"
-			+ (.@scales ? ": its own bonuses x" + sprintf("%d.%02d", .@own / 100, .@own % 100) : "");
-		// Other gear's rolled bonuses keep their values.
-		.@scale = callfunc("F_RefineScale", .@scales ? .@r : 0, 1);
+			+ (callfunc("F_RefineScales", .@id) ? ": its own bonuses x" + sprintf("%d.%02d", .@own / 100, .@own % 100) : "");
+		.@scale = callfunc("F_RolledScale", .@id, .@r);
 		for (.@o = 0; .@o < 5; .@o++) {
 			.@opt = getequiprandomoption(.@s, .@o, ROA_ID);
 			if (.@opt == 0)
@@ -85,6 +84,15 @@ function	script	F_RefinedBonuses	{
 	if (.@shown == 0)
 		mes "None of the gear you're wearing is refined.";
 	close;
+}
+
+// callfunc("F_OptionText", <option>, <value>): the bonus as the item's description shows it, such as "STR +8".
+function	script	F_OptionText	{
+	.@text$ = getelementofarray(getvariableofnpc(.Text$, "OptionNames"), getarg(0));
+	// The share drained is 5% for HP and 2% for SP in their scripts (db/import/item_randomopt_db.yml).
+	if (getarg(0) == 173 || getarg(0) == 174)
+		return sprintf(.@text$, getarg(1), getarg(0) == 173 ? 5 : 2);
+	return compare(.@text$, "%d") ? sprintf(.@text$, getarg(1)) : .@text$;
 }
 
 // F_SlotOf <slots>: the equipment slot (EQI_*) of a worn item that covers <slots> (the inventory's equip bits): the

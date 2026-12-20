@@ -21,6 +21,7 @@ more card slots (#50); run deploy/power/build.py after it.
 Rerunning it replaces what it wrote before. Run it from anywhere after changing the spec:
 python deploy/uniques/build.py
 """
+import json
 import math
 import re
 import runpy
@@ -43,6 +44,7 @@ UNIQUES_NPC = ROOT / 'npc/custom/uniques.txt'
 LOOT = ROOT / 'npc/custom/loot.txt'
 CASH = ROOT / 'db/import/item_cash.yml'
 DOC = ROOT / 'UNIQUES.md'
+BROWSER = ROOT / 'portal/src/uniques.json'
 
 DB_START = '\n  # Skill uniques, written by deploy/uniques/build.py from deploy/uniques/spec.py.\n'
 DB_END = '  # End of skill uniques.\n'
@@ -123,7 +125,8 @@ BONUS_FLOOR = {'weapon': (0, 136, 151, 166, 438), 'body': (0, 97, 136, 150, 364)
                'head': (0, 106, 132, 145, 353), 'garment': (0, 82, 97, 107, 345), 'shoes': (0, 103, 113, 124, 383),
                'accessory': (0, 75, 143, 157, 397)}
 # A unique whose own bonuses add more than twice the next tier's floor belongs in a higher tier: deploy/test_uniques.py
-# flags it, to be moved up by raising its level (generated uniques) or minimum monster level (hand-written ones).
+# flags it, to be moved up by raising its level (generated uniques) or minimum monster level (hand-written ones). The
+# top tier, with no next one, stops at twice its own floor.
 CEILING_FACTOR = 2
 # The bonus that raises a unique to its floor, and its description: ATK for weapons (MATK for staves and weapons whose
 # own bonuses are magical, MAGIC below), Max HP for armor and all stats for accessories.
@@ -133,6 +136,9 @@ TIER_BONUS_MARK = ' // Tier bonus'
 EFFECT_MARK = ' // Effect %d'
 MAGIC = re.compile(r'\bbonus\s+b(?:MatkRate|Matk|Castrate|VariableCastrate|HealPower)\b', re.I)
 TIER_BONUS_TEXT = 'Tier bonus: '
+# An endgame unique's lines about refining: the step its effect takes, and its fusion slots (F_Fuse in crafting.txt).
+STEP_TEXT = G + 'At +15: %s' + E
+FUSION_TEXT = GRAY + 'Holds 1 fused bonus, and a second at +20' + E
 
 
 _skills = None
@@ -151,9 +157,14 @@ def aegis(name):
     return re.sub(r'\W', '', name.replace(' ', '_').replace('-', '_'))
 
 
+# An endgame unique (tier 5) costs about 40 hours of a third-class band's Marks (PROGRESSION.md, portal/src/calc).
+ENDGAME_PRICE = 525
+
+
 def price(level):
-    """Marks in the Cash Shop, like the hand-written uniques: 100, and 5 more for each level past 10."""
-    return max(100, 100 + 5 * (level - 10))
+    """Marks in the Cash Shop, like the hand-written uniques: 100, and 5 more for each level past 10, up to
+    ENDGAME_PRICE."""
+    return min(ENDGAME_PRICE, max(100, 100 + 5 * (level - 10)))
 
 
 _tiers = None
@@ -294,9 +305,9 @@ def tier_bonus(item, level, script, rolls):
 
 
 def bonus_ceiling(item, level):
-    """The most power a unique's own bonuses may add in tier(level), or None in the top tier."""
-    t = tier(level)
-    return CEILING_FACTOR * BONUS_FLOOR[slot_kind(item)][t] if t < len(BONUS_FLOOR['weapon']) else None
+    """The most power a unique's own bonuses may add in tier(level)."""
+    floors = BONUS_FLOOR[slot_kind(item)]
+    return CEILING_FACTOR * floors[min(tier(level), len(floors) - 1)]
 
 
 def tier_bonus_script(bonus):
@@ -410,7 +421,8 @@ def item_db_block(equip):
         lines = script_lines(u, base)
         bonus = unique_tier_bonus(u, base)
         item['Script'] = Literal('\n'.join(lines + ([tier_bonus_script(bonus)] if bonus else [])) + '\n')
-        item['EquipScript'] = Literal('deltimer "Uniques::OnRollEquipped";\naddtimer 1, "Uniques::OnRollEquipped";\n')
+        if u.rolls:
+            item['EquipScript'] = Literal('deltimer "Uniques::OnRollEquipped";\naddtimer 1, "Uniques::OnRollEquipped";\n')
         dumped = yaml.safe_dump([item], sort_keys=False, allow_unicode=True, width=1000)
         out += ['  ' + line for line in dumped.rstrip('\n').split('\n')]
     return DB_START + '\n'.join(out) + '\n' + DB_END
@@ -560,8 +572,10 @@ def item_info_block(official):
         # Bonuses for wearing another item (isequipped) get the sets' green to stand out from the unique's effects.
         lines += [(G if script and 'isequipped(' in script else U) + text + E for text, script in u.effects if text]
         lines += [U + OPTIONS[option] % ('%d~%d' % (low, high)) + E for option, low, high in u.rolls]
+        lines += [STEP_TEXT % u.step] if u.step else []
         bonus = unique_tier_bonus(u, equip_db()[u.base])
         lines += [tier_bonus_text(bonus)] if bonus else []
+        lines += [FUSION_TEXT] if u.step else []
         lines += base_text(u, equip_db()[u.base]) + stat_lines(base.stats, unique_stats(u))
         lines += [] if base.stats else accessory_stats(equip_db()[u.base])
         lines += ['Level Requirement:^009900 %d^000000' % u.level]
@@ -611,9 +625,14 @@ def indent(code, tabs):
 
 def write_npc():
     text = UNIQUES_NPC.read_text(encoding='utf-8')
-    rolls = ''.join('\t.Rolls$[%d] = "%s";\n' % (u.id, ' '.join('%d %d %d' % r for r in u.rolls)) for u in UNIQUES)
+    rolls = ''.join('\t.Rolls$[%d] = "%s";\n' % (u.id, ' '.join('%d %d %d' % r for r in u.rolls)) for u in UNIQUES
+                    if u.rolls)
     text = replace_between(text, '\t// Skill uniques\' rolls, written by deploy/uniques/build.py.\n',
                            '\t// End of skill uniques\' rolls.\n', rolls)
+    marks = ''.join('\t.Marks[%d] = %d;\t// %s\n' % (u.id, price(u.level), u.name) for u in UNIQUES
+                    if tier(u.level) == 5 and not u.exclusive)
+    text = replace_between(text, '\t// Celestial uniques\' prices in Marks, written by deploy/uniques/build.py.\n',
+                           '\t// End of Celestial uniques\' prices.\n', marks)
     kills = ''.join('\t// %s\n\tif (isequipped(%d)) {\n%s\t}\n' % (u.name, u.id, indent(u.kill, 2))
                     for u in UNIQUES if u.kill)
     text = replace_between(text, '\t// Skill uniques\' kills, written by deploy/uniques/build.py.\n',
@@ -621,8 +640,12 @@ def write_npc():
     # (F_UniqueEvent case, name, event, labels) of the uniques and sets
     scripted = [(u.id, u.name, u.event, u.labels) for u in UNIQUES]
     scripted += [(s.pieces[0].id, s.name, s.event, s.labels) for s in SETS]
-    events = ''.join('\tcase %d:\t// %s\n\t\tif (@uniquecast)\n\t\t\tbreak;\n%s\t\tbreak;\n'
-                     % (case, name, indent(event, 2)) for case, name, event, _ in scripted if event)
+    # An endgame unique's on-skill event runs once a cast, not for every monster the cast hits (@skillcast, set by
+    # src/map/skill.cpp). The older uniques are tuned for every hit.
+    casts = {u.id for u in UNIQUES if u.step and 'autobonus3' in '\n'.join(own_lines(u))}
+    events = ''.join('\tcase %d:\t// %s\n\t\tif (@uniquecast%s)\n\t\t\tbreak;\n%s\t\tbreak;\n'
+                     % (case, name, ' || !@skillcast' if case in casts else '', indent(event, 2))
+                     for case, name, event, _ in scripted if event)
     text = replace_between(text, '\t// Skill uniques\' events, written by deploy/uniques/build.py.\n',
                            '\t// End of skill uniques\' events.\n', events)
     labels = ''.join(labels + '\n\n' for _, _, _, labels in scripted if labels)
@@ -819,8 +842,8 @@ def write_cash():
     CASH.write_text(text, encoding='utf-8', newline='\n')
 
 
-def write_doc():
-    skills = skill_names()
+def supporters():
+    """The names of the uniques that support each skill."""
     db = ITEM_DB.read_text(encoding='utf-8')
     support = {}
     # Hand-written uniques count for the skills their scripts name.
@@ -835,6 +858,36 @@ def write_doc():
     for u in UNIQUES:
         for skill in u.skills:
             support.setdefault(skill, []).append(u.name)
+    return support
+
+
+def write_browser():
+    """What the portal's unique browser needs beyond the item database: each unique's tier, the skills it supports and
+    the classes whose skills they are, its price in Marks where the Cash Shop sells it, and a 1 for an exclusive one."""
+    levels = {**hand_written_levels(), **{u.id: u.level for u in UNIQUES}}
+    exclusive = {int(n) for n in re.findall(r'^\t\.Exclusive\[(\d+)\] = 1;', LOOT.read_text(encoding='utf-8'), re.M)}
+    prices = {name: int(cost) for name, cost in
+              re.findall(r'- Item: (\w+)\n        Price: (\d+)\n', CASH.read_text(encoding='utf-8'))}
+    names, support, entries = skill_names(), supporters(), []
+    for m in re.finditer(r'^  - Id: (61\d{3})\n    AegisName: (\w+)\n    Name: (.*)\n',
+                         ITEM_DB.read_text(encoding='utf-8'), re.M):
+        item_id = int(m[1])
+        if item_id not in levels:
+            continue
+        skills = [skill for skill, uniques in support.items() if m[3].strip('"') in uniques]
+        entry = {'id': item_id, 'tier': tier(levels[item_id]), 'skills': sorted(names.get(s, s) for s in skills),
+                 'classes': [job.replace('_', ' ') for job, own in TARGETS.items() if set(own) & set(skills)]}
+        if m[2] in prices:
+            entry['price'] = prices[m[2]]
+        if item_id in exclusive:
+            entry['exclusive'] = 1
+        entries.append(entry)
+    data = {'classes': [job.replace('_', ' ') for job in TARGETS], 'uniques': sorted(entries, key=lambda e: e['id'])}
+    BROWSER.write_text(json.dumps(data, separators=(',', ':')) + '\n', encoding='utf-8', newline='\n')
+
+
+def write_doc():
+    skills, support = skill_names(), supporters()
     lines = ['# Uniques by skill', '',
              'Every skill a build can grow around should have a unique that changes how it plays. This lists those '
              'skills', 'by class and the uniques that support each. The skill uniques come from deploy/uniques/spec.py '
@@ -888,6 +941,7 @@ def main():
     write_loot()
     write_tiers()
     write_cash()
+    write_browser()
     missing = write_doc()
     print('%d skill uniques and %d sets written; %d tracked skills have no unique yet'
           % (len(UNIQUES), len(SETS), missing))

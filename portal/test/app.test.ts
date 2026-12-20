@@ -18,6 +18,7 @@ import type { HuntData } from "../src/hunt.ts";
 import { journalRecord, loadJournal, type JournalData } from "../src/journal.ts";
 import { loadLooks } from "../src/looks.ts";
 import type { RelicData } from "../src/relics.ts";
+import type { UniqueData } from "../src/uniques.ts";
 import { Obtainable } from "../src/obtainable.ts";
 import type { ParagonData } from "../src/paragon.ts";
 import { loadSkills } from "../src/skills.ts";
@@ -63,6 +64,10 @@ const DATABASE = indexDatabase({
       description: ["^C47A00Knocks the wind out of anyone^000000", "^C47A00STR +5~10^000000"] },
     { id: 61011, name: "Hunter's Recurve", type: "Weapon", sub: "Bow", attack: 40, weaponLevel: 1, level: 1, weight: 50,
       locations: ["Both_Hand"], description: [] },
+    // A Celestial unique and a piece whose bonuses fuse into it.
+    { id: 61503, name: "Shade's Mantle", type: "Armor", level: 105, weight: 1, locations: ["Garment"],
+      description: ["^178C8CTier 5 Celestial Unique^000000", "Feint Bomb leaves a second image"] },
+    { id: 2503, name: "Muffler", type: "Armor", level: 120, weight: 1, locations: ["Garment"], description: [] },
   ],
   monsters: [PORING, { ...PORING, id: 1063, name: "Lunatic", race: "Brute", drops: [], rolls: [],
     maps: [["a1_fild02", 5]] }],
@@ -181,6 +186,11 @@ const PARAGON: ParagonData = {
     { text: "ATK +%d%", step: 1, max: 2 }],
 };
 
+const UNIQUES: UniqueData = { classes: ["Shadow Chaser", "Genetic"], uniques: [
+  { id: 61010, tier: 1, skills: ["Mace Mastery"], classes: [], price: 100 },
+  { id: 61503, tier: 5, skills: ["Feint Bomb"], classes: ["Shadow Chaser"], price: 525 },
+] };
+
 let nextCharId = 150000;
 /** A character at Paragon for the store, offline and never reset unless `fields` says otherwise. */
 function atParagon(fields: Omit<OwnParagonCharacter, "charId" | "online" | "resets" | "paid" | "week">
@@ -216,6 +226,7 @@ function setup(updatesDirectory = join(tmpdir(), "no-such-updates-folder"), para
     skills: loadSkills(),
     looks: loadLooks(),
     relics: RELICS,
+    uniques: UNIQUES,
     runs: { logged: { Mem4: [600, 600, 600] }, before: {} },
     guides: [parseGuide("first-steps", "# First steps\n\nWhere it all **begins**.\n\n## Camp\n\n- The fire.")],
     serverName: "TestRO",
@@ -319,7 +330,7 @@ test("layout_ShouldListTheRestUnderMore_WhenSignedIn", async () => {
   // Acts, Hall and Ranking are there too, shown only when the bar is too narrow for them.
   assert.deepEqual([...more.matchAll(/<a href="([^"]+)"( class="squeeze")?/g)].map((link) => link[1] + (link[2] ?? "")),
     ['/acts class="squeeze"', '/hall class="squeeze"', '/records class="squeeze"', "/community", "/bonuses",
-      "/market", "/relics", "/download"]);
+      "/market", "/uniques", "/relics", "/download"]);
   // Board, Events and Updates are reached from the Community page, which is marked while you're on one of them.
   assert.match(more, /<a href="\/community" aria-current="page">Community<\/a>/);
   assert.doesNotMatch(body, /<a href="\/(board|events|updates)"[^>]*><svg/);
@@ -1223,6 +1234,64 @@ test("crafting_ShouldAskBeforeCorruptingAndSendAUniqueReroll_WhenGivenAUnique", 
   await post("/crafting/craft", { ...fields, shard: "60005" }, cookie);
   assert.deepEqual(store.requests.map((r) => r.arg),
     ["64,61001,78,60007,-1,-1,0,4,10,22,12,1,300", "64,61001,78,60005,-1,-1,0,4,10,22,12,1,300"]);
+});
+
+test("crafting_ShouldAskBeforeFusingAndSendIt_WhenGivenAFittingPiece", async () => {
+  const { get, post, signIn, store } = setup();
+  const cookie = await signIn();
+  store.characters = [{ ...CHARACTER, accountId: 2000000 }];
+  const option = CRAFTING.families[0].options[0];
+  store.inventories.set(150000, [{ ...STACK, itemId: 61503, equip: 4, uniqueId: "78" },
+    { ...STACK, itemId: 2503, options: [[option, 1]] }]);
+  const card = await (await get("/crafting?gear=4&job=fuse", cookie)).text();
+  assert.match(card, /action="\/crafting\/fuse"/);
+  const bonus = `2503,${option},${option}:1 `;
+  assert.ok(card.includes(`value="${bonus}"`), card.match(/<option value="2503[^>]*>/)?.[0]);
+  const fields = { char: "150000", slots: "4", item: "61503", uid: "78", bonus };
+  assert.match(await (await post("/crafting/fuse", fields, cookie)).text(), /The piece it comes from is gone for good/);
+  assert.match(await (await post("/crafting/fuse", { ...fields, bonus: `2503,${option},${option}:9 `, confirm: "1" },
+    cookie)).text(), /That fusion isn&#39;t valid/);
+  // A second slot needs +20.
+  assert.equal((await post("/crafting/fuse", { ...fields, to: "1", confirm: "1" }, cookie)).status, 400);
+  assert.equal(store.requests.length, 0);
+  await post("/crafting/fuse", { ...fields, to: "0", confirm: "1" }, cookie);
+  assert.deepEqual(store.requests.map((r) => [r.kind, r.arg]),
+    [["Fuse", `4,61503,78,0,${CRAFTING.lockPrices[4]},${bonus}`]]);
+});
+
+test("uniques_ShouldListCelestialOnesFirstAndNarrowBySearchTierAndClass_WhenSignedOut", async () => {
+  const { get } = setup();
+  const listed = async (query: string) => [...(await (await get(`/uniques${query}`)).text())
+    .matchAll(/<a href="\/database\/items\/(\d+)"/g)].map((link) => Number(link[1]));
+  assert.deepEqual(await listed(""), [61503]);
+  assert.deepEqual(await listed("?tier=0"), [61503, 61010]);
+  assert.deepEqual(await listed("?tier=0&class=Genetic"), []);
+  assert.deepEqual(await listed("?tier=0&q=mace"), [61010]);
+  assert.deepEqual(await listed("?tier=0&q=second+image"), [61503]);
+  const body = await (await get("/uniques")).text();
+  assert.match(body, /525 Marks/);
+  assert.doesNotMatch(body, /\/uniques\/buy/);
+});
+
+test("uniques_ShouldAskWhoGetsItAndSendThePurchase_WhenTheAccountHasTheMarks", async () => {
+  const { get, post, signIn, store } = setup();
+  const cookie = await signIn();
+  store.characters = [{ ...CHARACTER, accountId: 2000000 }];
+  store.marks.set(2000000, 500);
+  assert.match(await (await get("/uniques", cookie)).text(), /<a href="\/uniques\/buy\?item=61503">Buy<\/a>/);
+  assert.match(await (await get("/uniques/buy?item=61503", cookie)).text(), /You need 25 more Marks/);
+  store.marks.set(2000000, 525);
+  assert.match(await (await get("/uniques/buy?item=61503", cookie)).text(), /name="price" value="525"/);
+  // Only Celestial uniques are sold here, at the price shown.
+  assert.equal((await get("/uniques/buy?item=61010", cookie)).headers.get("location"), "/uniques");
+  const fields = { char: "150000", item: "61503", price: "525" };
+  for (const wrong of [{ price: "1" }, { item: "61010", price: "100" }, { char: "150001" }]) {
+    assert.equal((await post("/uniques/buy", { ...fields, ...wrong }, cookie)).status, 400);
+  }
+  const bought = await post("/uniques/buy", fields, cookie);
+  assert.equal(bought.headers.get("location"), "/crafting?char=150000&tab=marks#requests");
+  assert.deepEqual(store.requests.map((r) => [r.kind, r.arg]), [["UniqueBuy", "61503,525"]]);
+  assert.match(await (await get("/crafting", cookie)).text(), /Shade&#39;s Mantle for 525 Marks/);
 });
 
 test("crafting_ShouldAskBeforeSalvagingAndSendIt_WhenGivenCarriedLootGear", async () => {

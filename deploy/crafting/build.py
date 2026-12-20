@@ -350,7 +350,7 @@ def render():
         'corruptions': id_ranges(script, 'F_IsCorrupted')[0],
         'uniqueRolls': unique_rolls(),
         'uniques': [int(n) - i for i, n in enumerate(
-            re.search(r'if \(\.@item >= (\d+) && \.@item < (\d+)\)\s*callfunc "F_RollUnique"', script).groups())],
+            re.search(r'if \(\.@item >= (\d+) && \.@item < (\d+)[^\n]*\)\s*callfunc "F_RollUnique"', script).groups())],
         'socketable': array(sockets, 'From'),
         'dustPrices': [list(pair) for pair in
                        zip(array(salvager, 'Shards'), array(salvager, 'ShardPrice'), strict=True)],

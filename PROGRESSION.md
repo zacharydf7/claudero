@@ -424,10 +424,10 @@ rebuilt uniques and the rest of wave 1 (39 third-class skill uniques); their Mar
 portal; Bangungot's exclusive unique; and a portal unique browser with each unique's effect, lines and price. Existing
 copies are converted or replaced.
 
-- [ ] Each of the 13 core third classes has three skill uniques at 99 and up, each also sold for Marks
-- [ ] Every unique has an effect beyond plain numbers
-- [ ] Every unique's power score falls inside its tier's range
-- [ ] No character or storage row points at an item ID that no longer exists (a test scans the dump)
+- [x] Each of the 13 core third classes has three skill uniques at 99 and up, each also sold for Marks
+- [x] Every unique has an effect beyond plain numbers
+- [x] Every unique's power score falls inside its tier's range
+- [x] No character or storage row points at an item ID that no longer exists (a test scans the dump)
 
 Playtest: the owner plays a third class with a wave 1 unique. Does it change how the skill plays, or only how hard it
 hits?

@@ -23621,7 +23621,7 @@ Body:
     AegisName: A1_EMBER_BOAR
     Name: Ember Boar
     Level: 105
-    Hp: 96700
+    Hp: 111200
     BaseExp: 4240
     JobExp: 5450
     Attack: 940
@@ -23661,7 +23661,7 @@ Body:
     AegisName: A1_SLAGBACK_BEETLE
     Name: Slagback Beetle
     Level: 106
-    Hp: 115100
+    Hp: 132400
     BaseExp: 4820
     JobExp: 6210
     Attack: 905
@@ -23701,7 +23701,7 @@ Body:
     AegisName: A1_CINDERWASP
     Name: Cinderwasp
     Level: 105
-    Hp: 78400
+    Hp: 90200
     BaseExp: 3400
     JobExp: 4380
     Attack: 990
@@ -23741,7 +23741,7 @@ Body:
     AegisName: A1_SCORCHED_APE
     Name: Scorched Ape
     Level: 106
-    Hp: 99100
+    Hp: 114000
     BaseExp: 4130
     JobExp: 5300
     Attack: 985
@@ -23783,7 +23783,7 @@ Body:
     AegisName: A1_UNFINISHED_EINHERJAR
     Name: Unfinished Einherjar
     Level: 107
-    Hp: 110500
+    Hp: 127100
     BaseExp: 4480
     JobExp: 5760
     Attack: 1065
@@ -23823,7 +23823,7 @@ Body:
     AegisName: A1_SOULCAP
     Name: Soulcap
     Level: 106
-    Hp: 92200
+    Hp: 106000
     BaseExp: 3860
     JobExp: 4960
     Attack: 925
@@ -23863,7 +23863,7 @@ Body:
     AegisName: A1_KINDLEFLY
     Name: Kindlefly
     Level: 106
-    Hp: 76000
+    Hp: 87400
     BaseExp: 3220
     JobExp: 4130
     Attack: 975
@@ -23903,7 +23903,7 @@ Body:
     AegisName: A1_COAL_ROACH
     Name: Coal Roach
     Level: 107
-    Hp: 110500
+    Hp: 127100
     BaseExp: 4420
     JobExp: 5680
     Attack: 960
@@ -23945,7 +23945,7 @@ Body:
     AegisName: A1_BLAZEROOT
     Name: Blazeroot
     Level: 108
-    Hp: 115100
+    Hp: 132400
     BaseExp: 4440
     JobExp: 5720
     Attack: 1020
@@ -23985,7 +23985,7 @@ Body:
     AegisName: A1_UNFINISHED_ARCHER
     Name: Unfinished Archer
     Level: 108
-    Hp: 89800
+    Hp: 103300
     BaseExp: 3500
     JobExp: 4510
     Attack: 1045
@@ -24065,6 +24065,10 @@ Body:
         Rate: 500
       - Item: Molten_Hares_Foot
         Rate: 100
+      - Item: Hellgate_Sandals
+        Rate: 100
+      - Item: Powderkeg_Satchel
+        Rate: 100
       - Item: Molten_Hare_Card
         Rate: 1
         StealProtected: true
@@ -24112,6 +24116,10 @@ Body:
       - Item: Old_Violet_Box
         Rate: 200
       - Item: Slagtusk_Guard
+        Rate: 70
+      - Item: Foundrys_Verdict
+        Rate: 70
+      - Item: Piston_Harness
         Rate: 70
       - Item: Slag_Tusker_Card
         Rate: 1
@@ -24164,6 +24172,8 @@ Body:
         Rate: 1000
       - Item: Embersilk_Shawl
         Rate: 150
+      - Item: Briarmothers_Wreath
+        Rate: 150
       - Item: Ember_Matron_Card
         Rate: 1
         StealProtected: true
@@ -24209,6 +24219,12 @@ Body:
       - Item: Oridecon
         Rate: 500
       - Item: Cinderdrop_Wand
+        Rate: 100
+      - Item: Bombardiers_Cowl
+        Rate: 100
+      - Item: Miasma_Censer
+        Rate: 100
+      - Item: Tremolo_Locket
         Rate: 100
       - Item: Cinderdrop_Card
         Rate: 1
@@ -24257,6 +24273,10 @@ Body:
       - Item: Old_Violet_Box
         Rate: 200
       - Item: Ashwing_Bow
+        Rate: 70
+      - Item: Veil_of_the_Last_Encore
+        Rate: 70
+      - Item: Halo_of_the_Ninth_Choir
         Rate: 70
       - Item: Ashwing_Card
         Rate: 1
@@ -24309,6 +24329,8 @@ Body:
         Rate: 1000
       - Item: Kindled_Crown
         Rate: 150
+      - Item: Crown_of_Answering_Halls
+        Rate: 150
       - Item: Kindled_Queen_Card
         Rate: 1
         StealProtected: true
@@ -24357,6 +24379,12 @@ Body:
         Rate: 2000
       - Item: Heartfire_Plate
         Rate: 150
+      - Item: Dawnbreakers_Vow
+        Rate: 150
+      - Item: Bannerets_Mantle
+        Rate: 150
+      - Item: Dragonspine_Fists
+        Rate: 150
       - Item: Heartfire_Card
         Rate: 1
         StealProtected: true
@@ -24385,7 +24413,7 @@ Body:
     AegisName: A2_GLASSBACK_CRAWLER
     Name: Glassback Crawler
     Level: 112
-    Hp: 158700
+    Hp: 166600
     BaseExp: 6990
     JobExp: 9010
     Attack: 1112
@@ -24424,7 +24452,7 @@ Body:
     AegisName: A2_GLASSFIRE_SALAMANDER
     Name: Glassfire Salamander
     Level: 113
-    Hp: 148400
+    Hp: 155800
     BaseExp: 6960
     JobExp: 8950
     Attack: 1238
@@ -24463,7 +24491,7 @@ Body:
     AegisName: A2_SHARDAXE_KOBOLD
     Name: Shardaxe Kobold
     Level: 113
-    Hp: 144200
+    Hp: 151400
     BaseExp: 6380
     JobExp: 8180
     Attack: 1253
@@ -24502,7 +24530,7 @@ Body:
     AegisName: A2_PRISM_MOTH
     Name: Prism Moth
     Level: 114
-    Hp: 123800
+    Hp: 130000
     BaseExp: 5080
     JobExp: 6540
     Attack: 1285
@@ -24541,7 +24569,7 @@ Body:
     AegisName: A2_MIRAGE_CALLER
     Name: Mirage Caller
     Level: 115
-    Hp: 167400
+    Hp: 175800
     BaseExp: 6850
     JobExp: 8830
     Attack: 1298
@@ -24580,7 +24608,7 @@ Body:
     AegisName: A2_SHARDMANE_WOLF
     Name: Shardmane Wolf
     Level: 116
-    Hp: 141300
+    Hp: 148400
     BaseExp: 6730
     JobExp: 8670
     Attack: 1445
@@ -24619,7 +24647,7 @@ Body:
     AegisName: A2_TEMPEST_EYE
     Name: Tempest Eye
     Level: 117
-    Hp: 186400
+    Hp: 195700
     BaseExp: 7760
     JobExp: 10000
     Attack: 1390
@@ -24658,7 +24686,7 @@ Body:
     AegisName: A2_SHARDWING_GARGOYLE
     Name: Shardwing Gargoyle
     Level: 117
-    Hp: 145400
+    Hp: 152700
     BaseExp: 6120
     JobExp: 7880
     Attack: 1424
@@ -24697,7 +24725,7 @@ Body:
     AegisName: A2_GLASS_WANDERER
     Name: Glass Wanderer
     Level: 118
-    Hp: 199100
+    Hp: 209100
     BaseExp: 8860
     JobExp: 11400
     Attack: 1555
@@ -24736,7 +24764,7 @@ Body:
     AegisName: A2_WHIRLING_SHARD
     Name: Whirling Shard
     Level: 116
-    Hp: 129800
+    Hp: 136300
     BaseExp: 5990
     JobExp: 7680
     Attack: 1375
@@ -24813,6 +24841,10 @@ Body:
         Rate: 500
       - Item: Sunfire_Scarab_Brooch
         Rate: 100
+      - Item: Twinlight_Gavel
+        Rate: 100
+      - Item: Nightglass_Talons
+        Rate: 100
       - Item: Sunfire_Scarab_Card
         Rate: 1
         StealProtected: true
@@ -24859,6 +24891,10 @@ Body:
       - Item: Old_Violet_Box
         Rate: 200
       - Item: Glasshide_Bulwark
+        Rate: 70
+      - Item: Quakestep_Slippers
+        Rate: 70
+      - Item: Menaces_Grin
         Rate: 70
       - Item: Glasshide_Mammoth_Card
         Rate: 1
@@ -24910,6 +24946,8 @@ Body:
         Rate: 1000
       - Item: Glassmaw_Shroud
         Rate: 150
+      - Item: Rippers_Stride
+        Rate: 150
       - Item: Glassmaw_Card
         Rate: 1
         StealProtected: true
@@ -24954,6 +24992,12 @@ Body:
       - Item: Oridecon
         Rate: 500
       - Item: Squall_Wisp_Rod
+        Rate: 100
+      - Item: Wayfarers_Refrain
+        Rate: 100
+      - Item: Thunderhead_Beads
+        Rate: 100
+      - Item: Stillwater_Quiver
         Rate: 100
       - Item: Squall_Wisp_Card
         Rate: 1
@@ -25001,6 +25045,10 @@ Body:
       - Item: Old_Violet_Box
         Rate: 200
       - Item: Stormfang_Greaves
+        Rate: 70
+      - Item: Rimewalker_Slippers
+        Rate: 70
+      - Item: Tricksters_Recurve
         Rate: 70
       - Item: Old_Stormfang_Card
         Rate: 1
@@ -25051,6 +25099,8 @@ Body:
       - Item: Old_Violet_Box
         Rate: 1000
       - Item: Glasstorm_Pike
+        Rate: 150
+      - Item: Serpents_Cadence
         Rate: 150
       - Item: Glasstorm_Serpent_Card
         Rate: 1

@@ -104,8 +104,20 @@ catalyst is used up whatever the bonus turns out to be.
   tier.
 
 **Uniques, set items and mythics** have set power, so most shards won't take to them. A Radiant Shard
-rerolls a unique's rolled bonuses within their ranges, and none comes out lower. The Socket and Corruption Shards work
-on them as below.
+rerolls a unique's rolled bonuses within their ranges, and none comes out lower. Celestial uniques have no rolled
+bonuses, so they take fused ones instead. The Socket and Corruption Shards work on them all as below.
+
+## Fusing a bonus into a Celestial unique
+
+Choose **Fuse a bonus into a Celestial unique** to move one bonus from a carried piece of gear into the unique you're
+wearing, for 300,000 zeny. The Crafting page does it too. The piece is gone for good, whatever else it had.
+
+- **What fits:** an identified piece for the same slot that has at least 1 bonus and that the Salvager would take. Any
+  weapon fits a weapon.
+- **How strong:** the bonus keeps its value, up to the best a Tier 5 drop can have.
+- **How many:** one, and a second once the unique is at +20. Fusing into a filled slot replaces the bonus there, and a
+  unique can't hold the same bonus twice.
+- **Refining** doesn't raise fused bonuses, and a corrupted unique can't take any more.
 
 ## The Corruption Shard
 
@@ -116,7 +128,7 @@ will ever change the item again. One of these happens:
 - **35%:** a blessing, an extra bonus no shard gives: All Stats, MaxHP, ASPD, damage to monsters, shorter cast time,
   Experience, or less damage from monsters.
 - **20%:** every bonus grows by half its value.
-- **10%:** every bonus is rerolled into new ones (a unique's within their ranges).
+- **10%:** every bonus is rerolled into new ones (a unique's rolled bonuses within their ranges).
 - **10%:** a curse, less MaxHP or more damage from monsters.
 
 An item with no bonuses gets a blessing instead of growing or rerolling. Blessings and curses are bigger on higher
@@ -194,6 +206,8 @@ level 110, Glassfall's from 124 and Tidefall's from 135. The Crafting page's Mar
 
 On a unique or mythic, each level up to +10 also raises all the item's bonuses by 10%, so +10 doubles them. Each level
 past +10 raises its own bonuses by another 5%, up to two and a half times at +20, but its rolled bonuses stop growing.
+Fused bonuses don't grow at all. A Celestial unique's effect also gets stronger at +15, and at +20 it can hold a second
+fused bonus.
 Tooltips show base values, so ask the Artisan for your gear's refined bonuses, or type `@refined`.
 
 A +20 item gives whoever wears it a golden aura. `@aura` hides it or shows it again.

@@ -258,7 +258,7 @@ S_Roll:
 	.@findboost = .@boost * (100 + .@itemfind) / 100;	// percent
 	.@shardboost = .@findboost * (100 + callfunc("F_EquippedBonus", 238)) / 100;
 
-	// The map server leaves exclusive uniques on the monster's own drop list (db/import/mob_db.yml) to this script
+	// The map server leaves the uniques on the monster's own drop list (db/import/mob_db.yml) to this script
 	// ($@ScriptDrop in mob.cpp), so they drop with their bonuses rolled and are announced like the tier rolls. Their
 	// chance is the list's, raised by Item Find, the bestiary's drop bonus for the monster and the other drop bonuses
 	// mob_getdroprate adds: Bubble Gum (SC_ITEMBOOST), a Camp Cook meal (SC_CAMP_DROP), the Shrine of Plenty's blessing
@@ -280,7 +280,7 @@ S_Roll:
 		.@unique = $@MobDrop_item[.@d];
 		.@chance = $@MobDrop_rate[.@d] * .@boost / 100 * (100 + .@itemfind + .@bestdrop + .@dropbonus) / 100
 			* .@waymult;
-		if (!.Exclusive[.@unique])
+		if (!$@ScriptDrop[.@unique])
 			continue;
 		// The portal's monster pages (#119) count it on its drop list's row, as mob.cpp counts the list's other items:
 		// the chance of each roll added up (#DropX_), and the drops under the unique's own ID, whatever its sockets,
@@ -298,7 +298,7 @@ S_Roll:
 		@DropMob = .@mob;
 		.@got$ = "#Drop_" + .@mob + "[" + .@unique + "]";
 		setd .@got$, getd(.@got$) + 1;
-		callfunc "F_ChaseFound", .@unique, .ExclusiveTier[.@unique], false;
+		callfunc "F_ChaseFound", .@unique, .UniqueTier[.@unique], false;
 	}
 
 	// Coinsplitter doubles the chance of coins.
@@ -516,14 +516,13 @@ OnInit:
 	setarray .ChaseTierLevel, 0, 1, 30, 45, 60, 100;	// the lowest minimum monster level of each tier, from Tier 1
 	setarray .ChaseName$, "", "Wayfarer", "Veteran", "Heroic", "Legendary", "Celestial";
 	setarray .ChaseColor, 0, 0x40C040, 0x4A90FF, 0xB070FF, 0xFF9020, 0x40D0D0;	// green, blue, purple, orange, teal
-	setarray .ChaseMax, 0, 40, 60, 80, 999;	// the highest monster level that rolls each tier
+	setarray .ChaseMax, 0, 40, 60, 80, 999, 999;	// the highest monster level that rolls each tier
 	// Chances out of 1000000 per kill: about one Tier 1 unique in 10000 kills of the monsters that roll it, one Tier 2
-	// in 12500, one Tier 3 in 20000 and one Tier 4 in 100000. Tier 5 has only exclusive uniques so far, so it has no
-	// roll yet.
-	setarray .ChaseChance, 0, 100, 80, 50, 10;
-	setarray .EliteChase, 0, 5000, 5000, 5000, 1000;
-	setarray .BossChase, 0, 0, 15000, 10000, 2500;	// mini-bosses: immune to status effects, not MVPs or crowds
-	setarray .MvpChase, 0, 0, 0, 40000, 15000;
+	// in 12500, one Tier 3 in 20000, one Tier 4 in 100000 and one Tier 5 in 50000.
+	setarray .ChaseChance, 0, 100, 80, 50, 10, 20;
+	setarray .EliteChase, 0, 5000, 5000, 5000, 1000, 2000;
+	setarray .BossChase, 0, 0, 15000, 10000, 2500, 5000;	// mini-bosses: immune to status effects, not MVPs or crowds
+	setarray .MvpChase, 0, 0, 0, 40000, 15000, 20000;
 	.SetRate = 100;	// percent of a tier's chance, for its set pieces
 	.SmartLoot = 60;	// percent of drops picked from what the finder's job can wear
 	setarray .Uniques,        61001, 61002, 61003, 61004, 61005, 61006, 61007, 61008, 61009, 61010, 61011, 61012, 61013,
@@ -558,9 +557,11 @@ OnInit:
 		61449, 61450, 61451, 61452, 61453, 61454, 61455, 61456, 61457, 61458, 61459, 61460, 61461, 61462, 61463,
 		61464, 61465, 61466, 61467, 61468, 61469, 61472, 61473, 61474, 61476, 61477, 61478, 61480, 61481, 61482,
 		61483, 61484, 61485, 61486, 61487, 61489, 61490, 61491, 61493, 61494, 61495, 61497, 61498, 61499, 61470,
-		61471, 61475, 61479, 61488, 61492, 61496, 61500, 61503, 61504, 61505, 61506, 61507, 61508, 61509, 61510,
-		61511, 61512, 61513, 61514, 61515, 61516, 61517, 61192, 61193, 61194, 61195, 61196, 61197, 61198, 61199,
-		61200, 61201, 61202, 61203, 61204, 61205, 61206, 61207, 61208;
+		61471, 61475, 61479, 61488, 61492, 61496, 61500, 61516, 61515, 61509, 61518, 61519, 61504, 61508, 61506,
+		61520, 61521, 61512, 61513, 61514, 61522, 61507, 61523, 61524, 61525, 61526, 61527, 61528, 61510, 61529,
+		61530, 61531, 61532, 61533, 61534, 61535, 61536, 61511, 61537, 61538, 61539, 61505, 61540, 61541, 61542,
+		61503, 61517, 61192, 61193, 61194, 61195, 61196, 61197, 61198, 61199, 61200, 61201, 61202, 61203, 61204,
+		61205, 61206, 61207, 61208;
 	setarray .UniqueMinLevel,     1,     1,     1,     1,     1,     1,     1,    60,     1,     1,     1,     1,     1,
 		    1,     1,     1,     1,    45,     1,     1,     1,    20,     1,    20,    50,    30,     1,     1,
 		   20,     1,     1,    20,    50,    30,    40,    50,    30,    45,    30,    20,    40,    20,     1,
@@ -593,9 +594,11 @@ OnInit:
 		   93,    93,    95,    93,    94,    95,    92,    94,    94,    95,    96,    96,    96,    96,    97,
 		   98,    25,    25,    84,    84,    84,    99,    99,    99,    99,    99,    99,    99,    99,    99,
 		   99,    99,    99,    99,    99,    52,    52,    52,    70,    70,    70,    99,    99,    99,    99,
-		   99,    99,    99,    99,    99,    99,    99,   106,   108,   109,   106,   108,   109,   112,   113,
-		  115,   116,   117,   118,   119,   125,   105,     8,    12,    22,    28,    35,    42,    48,    55,
-		   60,    65,    68,    72,    76,    80,    85,    90,    95;
+		   99,    99,    99,    99,    99,    99,    99,   105,   105,   105,   105,   105,   105,   105,   105,
+		  105,   105,   105,   105,   105,   105,   105,   105,   105,   105,   105,   105,   105,   105,   105,
+		  105,   105,   105,   105,   105,   105,   105,   105,   105,   105,   105,   105,   105,   105,   105,
+		  105,   105,     8,    12,    22,    28,    35,    42,    48,    55,    60,    65,    68,    72,    76,
+		   80,    85,    90,    95;
 
 	// Uniques that drop only from their own monsters, never in the tier rolls, from the Gambler or as quest rewards.
 	// Exclusive uniques, written by deploy/uniques/build.py.
@@ -909,20 +912,6 @@ OnInit:
 	.Exclusive[61492] = 1;	// Ashur's Sunbrand
 	.Exclusive[61496] = 1;	// Bakonawa's Fang
 	.Exclusive[61500] = 1;	// Tolling Bell
-	.Exclusive[61503] = 1;	// Molten Hare's Foot
-	.Exclusive[61504] = 1;	// Slagtusk Guard
-	.Exclusive[61505] = 1;	// Embersilk Shawl
-	.Exclusive[61506] = 1;	// Cinderdrop Wand
-	.Exclusive[61507] = 1;	// Ashwing Bow
-	.Exclusive[61508] = 1;	// Kindled Crown
-	.Exclusive[61509] = 1;	// Heartfire Plate
-	.Exclusive[61510] = 1;	// Sunfire Scarab Brooch
-	.Exclusive[61511] = 1;	// Glasshide Bulwark
-	.Exclusive[61512] = 1;	// Glassmaw Shroud
-	.Exclusive[61513] = 1;	// Squall Wisp Rod
-	.Exclusive[61514] = 1;	// Stormfang Greaves
-	.Exclusive[61515] = 1;	// Glasstorm Pike
-	.Exclusive[61516] = 1;	// Sealed King's Blade
 	.Exclusive[61517] = 1;	// Night Nurse's Lamp
 	// End of exclusive uniques.
 
@@ -944,10 +933,8 @@ OnInit:
 	for (.@i = 0; .@i < getarraysize(.Uniques); .@i++) {
 		if (!.Exclusive[.Uniques[.@i]])
 			callsub S_AddChase, .Uniques[.@i], .UniqueMinLevel[.@i], .UniqueLow;
-		else {
-			.ExclusiveTier[.Uniques[.@i]] = callsub(S_ChaseTier, .UniqueMinLevel[.@i]);
-			$@ScriptDrop[.Uniques[.@i]] = 1;
-		}
+		.UniqueTier[.Uniques[.@i]] = callsub(S_ChaseTier, .UniqueMinLevel[.@i]);
+		$@ScriptDrop[.Uniques[.@i]] = 1;
 	}
 	.ChaseSets = getarraysize(.Chase);
 	for (.@i = 0; .@i < getarraysize(.SetItems); .@i++)

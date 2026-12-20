@@ -1367,8 +1367,10 @@ int32 skill_additional_effect( block_list* src, block_list *bl, uint16 skill_id,
 						if (pc_isfalcon(sd))
 							rate = rate / 3;
 
-						if (rnd() % 1000 <= rate)
+						if (rnd() % 1000 <= rate) {
+							sd->skill_cast_new = RA_WUGSTRIKE;	// counts as a cast for @skillcast
 							skill_castend_damage_id(src, bl, RA_WUGSTRIKE, skill, tick, 0);
+						}
 					}
 					// Automatic trigger of Hawk Rush
 					if (pc_isfalcon(sd) && sd->status.weapon == W_BOW && (skill = pc_checkskill(sd, WH_HAWKRUSH)) > 0) {
@@ -1690,6 +1692,17 @@ int32 skill_onskillusage(map_session_data *sd, block_list *bl, uint16 skill_id, 
 			pc_setreg(sd, add_str("@skilltarget"), bl ? bl->id : 0);
 			pc_setreg(sd, add_str("@skillx"), bl ? bl->x : x);
 			pc_setreg(sd, add_str("@skilly"), bl ? bl->y : y);
+			// Every monster hit triggers this, and so do a ground skill's ticks and delayed hits. The first one of a
+			// cast sets @skillcast, for effects that count casts.
+			bool first = sd->skill_cast_new == skill_id;
+			if (first) {
+				sd->skill_cast_new = 0;
+				// Some ground skills hit a monster at once, before their cell counts as where they landed.
+				if (skill_get_casttype(skill_id) == CAST_GROUND) {
+					pc_setreg(sd, add_str("@skillx"), sd->ud.skillx);
+					pc_setreg(sd, add_str("@skilly"), sd->ud.skilly);
+				}
+			}
 			for (auto &it : sd->autobonus3) {
 				if (it == nullptr)
 					continue;
@@ -1698,6 +1711,7 @@ int32 skill_onskillusage(map_session_data *sd, block_list *bl, uint16 skill_id, 
 				if (it->atk_type != skill_id)
 					continue;
 
+				pc_setreg(sd, add_str("@skillcast"), first);
 				pc_exeautobonus(*sd, &sd->autobonus3, it);
 			}
 		}
@@ -3923,6 +3937,7 @@ TIMER_FUNC(skill_timerskill){
 					if( src->type == BL_PC ) {
 						if( distance_xy(src->x, src->y, target->x, target->y) >= 3 )
 							break;
+						((TBL_PC *)src)->skill_cast_new = skl->skill_id;	// counts as a cast for @skillcast
 						skill_castend_damage_id(src, target, skl->skill_id, pc_checkskill(((TBL_PC *)src), skl->skill_id), tick, 0);
 					}
 					break;
@@ -5188,6 +5203,8 @@ TIMER_FUNC(skill_castend_id){
 
 		FreeBlockLock freeLock;
 
+		if (sd)
+			sd->skill_cast_new = ud->skill_id;
 		if (skill_get_casttype(ud->skill_id) == CAST_NODAMAGE)
 			skill_castend_nodamage_id(src,target,ud->skill_id,ud->skill_lv,tick,flag);
 		else
@@ -5396,6 +5413,8 @@ TIMER_FUNC(skill_castend_pos){
 		else
 			unit_set_walkdelay(src, tick, battle_config.default_walk_delay + skill_get_walkdelay(ud->skill_id, ud->skill_lv), 1);
 		FreeBlockLock freeLock;
+		if (sd)
+			sd->skill_cast_new = ud->skill_id;
 		skill_castend_pos2(src,ud->skillx,ud->skilly,ud->skill_id,ud->skill_lv,tick,0);
 
 		if (ud->skill_id != RA_CAMOUFLAGE)

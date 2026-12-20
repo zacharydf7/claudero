@@ -496,6 +496,9 @@ const NAV: { href: string; label: string; signedIn: boolean; icon: string; headi
     about: "What players have on sale at their stalls in the Market Square.",
     icon: "M3 9l2-5h14l2 5M3 9h18M3 9c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3M5 "
       + "12v9h14v-9" },
+  { href: "/uniques", label: "Uniques", signedIn: true, more: true,
+    about: "Every unique with its effect, the skills it supports and its price in Marks.",
+    icon: "M6 3h12l4 6-10 12L2 9l4-6Zm-4 6h20M9 9l3 12 3-12" },
   { href: "/relics", label: "Relics", signedIn: true, more: true,
     about: "Your Bangungot Hospital relics, and what they trade for.",
     icon: "M12 3c3 0 5 2 5 5 0 2-1 3-1 5H8c0-2-1-3-1-5 0-3 2-5 5-5Zm-4 13h8m-7 3h6" },

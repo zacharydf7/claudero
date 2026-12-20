@@ -545,6 +545,7 @@ public:
 	int16 skillitem,skillitemlv;
 	bool skillitem_keep_requirement;
 	uint16 skill_id_old,skill_lv_old;
+	uint16 skill_cast_new;	// the skill just cast, until skill_onskillusage sees its first trigger
 	uint16 skill_id_dance,skill_lv_dance;
 	uint16 skill_id_song, skill_lv_song;
 	int16 cook_mastery; // range: [0,1999] [Inkfish]

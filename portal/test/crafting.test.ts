@@ -2,8 +2,9 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { BANDS } from "../src/calc/benchmark.ts";
 import {
-  affixPool, craftChoices, craftedRange, groupOpen, loadCrafting, ownEffects, poolShares, pullCost,
-  refinedOption, refineGain, refineScale, refineTry, reviewGear, rollTier, salvageAll, salvageYield, scaleAmount, craftTrade, tierStones,
+  affixPool, craftChoices, craftedRange, entryBonuses, fuseChoices, groupOpen, loadCrafting, ownEffects, poolShares, pullCost,
+  refinedOption, refineGain, refineScale, refineTry, reviewGear, rollTier,
+  salvageAll, salvageYield, scaleAmount, craftTrade, tierStones,
   type AffixFamily, type CraftingData,
 } from "../src/crafting.ts";
 import { indexDatabase } from "../src/database.ts";
@@ -53,7 +54,7 @@ test("poolShares_ShouldLeaveTheSharesAlone_WhenGivenACatalystThePoolDoesntRoll",
 test("reviewGear_ShouldTierByPriceAndGiveEachBonusItsShardBest_WhenGivenLootGear", () => {
   const review = reviewGear(DATA, DB, { ...STACK, options: [[3, 12], [999, 5]] });
   assert.deepEqual({ ...review, bonuses: undefined }, { fixed: false, unique: false, tier: 1, rolls: 1,
-    bonuses: undefined, corruption: null, scale: 0, canSocket: true });
+    bonuses: undefined, corruption: null, scale: 0, rolledScale: 0, canSocket: true });
   // B's tier 1 drop range is 10 to 20, so shards reach 25; option 999 is in no family.
   assert.deepEqual(review.bonuses, [{ option: 3, value: 12, best: 25 }, { option: 999, value: 5, best: null }]);
 });
@@ -61,7 +62,7 @@ test("reviewGear_ShouldTierByPriceAndGiveEachBonusItsShardBest_WhenGivenLootGear
 test("reviewGear_ShouldFollowTheCopyToItsOriginal_WhenGivenACorruptedSocketedUnique", () => {
   const review = reviewGear(DATA, DB, { ...STACK, itemId: 680012, refine: 4, options: [[3, 5], [246, 4]] });
   assert.deepEqual(review, { fixed: true, unique: true, tier: null, rolls: null,
-    bonuses: [{ option: 3, value: 5, best: null }], corruption: [246, 4], scale: 140, canSocket: false });
+    bonuses: [{ option: 3, value: 5, best: null }], corruption: [246, 4], scale: 140, rolledScale: 140, canSocket: false });
 });
 
 test("reviewGear_ShouldTierByEquipLevelAndCapTheRollByTheCharactersLevel_WhenGivenLevel120Gear", () => {
@@ -97,8 +98,15 @@ test("refinedOption_ShouldRaiseOnlyOptionsRefiningScales_WhenGivenAScale", () =>
   assert.equal(refinedOption(DATA, 140, 3, 8), 11);
   assert.equal(refinedOption(DATA, 140, 233, 5), 5);
   assert.equal(refinedOption(DATA, 0, 3, 8), 8);
-  // Rolled bonuses stop growing at +10, where they've doubled.
-  assert.equal(refinedOption(DATA, 250, 3, 8), 16);
+});
+
+test("reviewGear_ShouldStopRolledBonusesAtTheirMost_WhenGivenAPlus20Unique", () => {
+  // An Act unique's rolls have doubled at +10; an endgame unique's fused bonuses never grow.
+  const worn = { ...STACK, itemId: 61001, refine: 20 };
+  const act = new Map(DB.item).set(61001, { ...DB.item.get(680012)!, id: 61001, level: 30 });
+  const endgame = new Map(DB.item).set(61001, { ...DB.item.get(680012)!, id: 61001, level: 105 });
+  assert.equal(reviewGear(DATA, { ...DB, item: act }, worn).rolledScale, 200);
+  assert.equal(reviewGear(DATA, { ...DB, item: endgame }, worn).rolledScale, 100);
 });
 
 test("ownEffects_ShouldRefineTheAmountsItsBonusesRaise_WhenGivenARefinedUnique", () => {
@@ -300,4 +308,49 @@ test("craftChoices_ShouldOfferARadiantShardUntilEveryRollIsAtItsTop_WhenGivenAUn
 
 test("craftChoices_ShouldGiveNothing_WhenGivenACorruptedItem", () => {
   assert.equal(craftChoices(CRAFT_DATA, POOL_DB, { ...WORN_KNIFE, options: [[245, 1]] }, both), null);
+});
+
+// A Celestial unique garment and what could go into it: a plain level 120 garment, and shoes.
+const FUSE_DATA: CraftingData = { ...DATA, salvage: { ...DATA.salvage, bases: [2503, 2403], masterworks: [] },
+  families: [family("B", [3], 1, [10, 20, 0, 0, 0, 0, 40, 60, 50, 80, 0, 0])] };
+const FUSE_DB = indexDatabase({ items: [
+  { id: 61503, name: "Shade's Mantle", type: "Armor", level: 105, weight: 1, locations: ["Garment"], description: [] },
+  { id: 2503, name: "Muffler", type: "Armor", level: 120, weight: 1, locations: ["Garment"], description: [] },
+  { id: 2403, name: "Shoes", type: "Armor", level: 120, weight: 1, locations: ["Shoes"], description: [] },
+], monsters: [], maps: [], options: {}, mapNames: {}, acts: [], riftWeekly: 0 });
+const MANTLE = { ...STACK, itemId: 61503, equip: 0x4 };
+const MUFFLER = { ...STACK, itemId: 2503, equip: 0, options: [[3, 95], [999, 1]] as [number, number][] };
+
+test("fuseChoices_ShouldCapTheBonusAtTheTiersBestDrop_WhenGivenAPieceForTheSameSlot", () => {
+  // Shards can craft B up to 100 at tier 5, but drops stop at 80. Option 999 is in no family.
+  assert.deepEqual(fuseChoices(FUSE_DATA, FUSE_DB, MANTLE, [MUFFLER]),
+    { price: FUSE_DATA.lockPrices[4], slots: [undefined], sources: [{ stack: MUFFLER, bonuses: [[3, 80]] }] });
+});
+
+test("fuseChoices_ShouldLeaveABonusOut_WhenDropsNeverHoldIt", () => {
+  const families = FUSE_DATA.families.map((f) => ({ ...f, ranges: f.ranges.map(() => 0) }));
+  assert.deepEqual(fuseChoices({ ...FUSE_DATA, families }, FUSE_DB, MANTLE, [MUFFLER])?.sources, []);
+});
+
+test("fuseChoices_ShouldLeaveItemsOut_WhenTheyDontFitOrTheSalvagerWouldntTakeThem", () => {
+  const bag = [{ ...MUFFLER, itemId: 2403 }, { ...MUFFLER, identified: false }, { ...MUFFLER, favorite: true },
+    { ...MUFFLER, refine: 1 }, { ...MUFFLER, options: [] }, MANTLE];
+  assert.deepEqual(fuseChoices(FUSE_DATA, FUSE_DB, MANTLE, bag)?.sources, []);
+});
+
+test("fuseChoices_ShouldOpenASecondSlot_WhenTheUniqueIsAt20AndTheFirstIsFilled", () => {
+  const slots = (refine: number, options: [number, number][]) =>
+    fuseChoices(FUSE_DATA, FUSE_DB, { ...MANTLE, refine, options }, [])?.slots;
+  assert.deepEqual(slots(19, [[3, 80]]), [[3, 80]]);
+  assert.deepEqual(slots(20, []), [undefined]);
+  assert.deepEqual(slots(20, [[3, 80]]), [[3, 80], undefined]);
+});
+
+test("fuseChoices_ShouldGiveNothing_WhenGivenACorruptedUniqueOrOtherGear", () => {
+  assert.equal(fuseChoices(FUSE_DATA, FUSE_DB, { ...MANTLE, options: [[245, 1]] }, [MUFFLER]), null);
+  assert.equal(fuseChoices(FUSE_DATA, FUSE_DB, { ...MUFFLER, equip: 0x4 }, [MUFFLER]), null);
+});
+
+test("entryBonuses_ShouldListEachBonusWithATrailingSpace_WhenCalled", () => {
+  assert.equal(entryBonuses(MUFFLER), "3:95 999:1 ");
 });

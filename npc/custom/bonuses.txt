@@ -644,16 +644,31 @@ function	script	F_RefineScales	{
 	return (.@id >= 61000 && .@id < 62000) || (.@id >= 66000 && .@id < 67000);
 }
 
-// callfunc("F_RefineScale", <refine level>{, <rolled>}): the percentage of a bonus's base value a unique or mythic
-// gives at that level, as pc_refine_scale in src/map/pc.cpp works it out: 10% more a level up to +10, then 5% more a
-// level for its own bonuses and nothing more for its rolled ones (<rolled> 1).
+// callfunc("F_RefineScale", <refine level>): the percentage of its own bonuses' base values a unique or mythic gives
+// at that level, as pc_refine_scale in src/map/pc.cpp works it out: 10% more a level up to +10, then 5%.
 function	script	F_RefineScale	{
 	.@refine = getarg(0);
-	return 100 + 10 * min(.@refine, 10) + (getarg(1, 0) ? 0 : 5 * max(.@refine - 10, 0));
+	return 100 + 10 * min(.@refine, 10) + 5 * max(.@refine - 10, 0);
+}
+
+// callfunc("F_IsEndgame", <item ID>): whether the item is an endgame unique, one that needs level 100 or more. Those
+// have fixed bonuses and fusion slots (F_Fuse, crafting.txt) where others have rolled bonuses.
+function	script	F_IsEndgame	{
+	.@id = originalitem(getarg(0));
+	return .@id >= 61000 && .@id < 62000 && getiteminfo(.@id, ITEMINFO_EQUIPLEVELMIN) >= 100;
+}
+
+// callfunc("F_RolledScale", <item ID>, <refine level>): the same percentage for the item's rolled bonuses: on a unique
+// or mythic they stop growing at +10, an endgame unique's fused ones never grow, and other gear's keep their values.
+function	script	F_RolledScale	{
+	if (!callfunc("F_RefineScales", getarg(0)) || callfunc("F_IsEndgame", getarg(0)))
+		return 100;
+	.@refine = getarg(1);
+	return callfunc("F_RefineScale", min(.@refine, 10));
 }
 
 // callfunc("F_EquippedBonus", <id>): the sum of the bonus <id>'s values over the attached player's equipped items, on a
-// unique or mythic raised by its refine, as the engine does for the bonuses it applies (F_RefineScale).
+// unique or mythic raised by its refine, as the engine does for the bonuses it applies (F_RolledScale).
 function	script	F_EquippedBonus	{
 	setarray .@slots, EQI_HEAD_TOP, EQI_HEAD_MID, EQI_HEAD_LOW, EQI_HAND_R, EQI_HAND_L, EQI_ARMOR, EQI_GARMENT, EQI_SHOES,
 		EQI_ACC_L, EQI_ACC_R, EQI_SHADOW_WEAPON, EQI_SHADOW_SHIELD, EQI_SHADOW_ARMOR, EQI_SHADOW_SHOES, EQI_SHADOW_ACC_R,
@@ -673,10 +688,9 @@ function	script	F_EquippedBonus	{
 			.@id = getequiprandomoption(.@slot, .@i, ROA_ID);
 			if (.@id == 0)
 				break;
-			if (.@id == getarg(0)) {
-				.@refine = callfunc("F_RefineScales", getequipid(.@slot)) ? getequiprefinerycnt(.@slot) : 0;
-				.@sum += (getequiprandomoption(.@slot, .@i, ROA_VALUE) * callfunc("F_RefineScale", .@refine, 1) + 50) / 100;
-			}
+			if (.@id == getarg(0))
+				.@sum += (getequiprandomoption(.@slot, .@i, ROA_VALUE)
+					* callfunc("F_RolledScale", getequipid(.@slot), getequiprefinerycnt(.@slot)) + 50) / 100;
 		}
 	}
 	return .@sum;

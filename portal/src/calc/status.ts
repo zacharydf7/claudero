@@ -101,8 +101,10 @@ export function refineScales(itemId: number): boolean {
  * 10% more a level up to +10, then 5%. */
 export const refineScale = (level: number): number => 100 + 10 * Math.min(level, 10) + 5 * Math.max(level - 10, 0);
 
-/** The most refining raises a unique's or mythic's rolled bonuses to, which they reach at +10. */
-export const ROLLED_SCALE_MAX = 200;
+/** The most refining raises a unique's or mythic's rolled bonuses to, which they reach at +10. An endgame unique's
+ * fused bonuses, the ones on a unique that needs level 100 or more, keep their values (F_RolledScale). */
+export const rolledScaleMax = (itemId: number, equipLevel: number): number =>
+  itemId < 62000 && equipLevel >= 100 ? 100 : 200;
 
 /** Bonus totals by bonus name and target, as "bAddRace|RC_Demon" or "bStr", the way the game adds them up. */
 export class Bonuses {
@@ -361,7 +363,8 @@ export function collectBonuses(game: Game, build: Build, params: Record<string, 
       }
     }
     for (const option of piece.options ?? []) {
-      run(game.data.options[String(option.id)], { ...ctx, optionValue: option.value }, Math.min(scale, ROLLED_SCALE_MAX), arrow);
+      run(game.data.options[String(option.id)], { ...ctx, optionValue: option.value },
+        Math.min(scale, rolledScaleMax(item.id, item.equipLevel ?? 0)), arrow);
     }
   }
   for (const combo of game.data.combos) {

@@ -2,7 +2,7 @@
 equipment, card and ammo item with its script, every monster's combat stats, every skill's timings and flags, each
 job's HP, SP, stat bonuses, base ASPD, class IDs and skill tree with its prerequisites and earlier jobs, the refine,
 size, element and status point tables, each monster's card drops, the battle settings the formulas read, the EAJ_
-script constants, loot.txt's drop settings with each unique's skills and the exclusive uniques' droppers, the
+script constants, loot.txt's drop settings with each unique's skills and droppers, the
 Refiner's, Shard Broker's and Cash Shop's prices, what else pays Marks, and the custom maps' spawns. Each comes from
 db/re with the server's db/import entries merged on top, field by field, as rAthena merges a YAML import, and
 conf/battle with conf/import/battle_conf.txt over it.
@@ -538,11 +538,11 @@ def spawns():
     return out
 
 
-def exclusive_drops(exclusive):
-    """Each exclusive unique's droppers and their raw rates (out of 10000)."""
+def unique_drops(uniques):
+    """The monsters whose drop lists hold each of the uniques, and their raw rates (out of 10000)."""
     aegis = {}
     for item in merged(['db/re/item_db_equip.yml', 'db/import/item_db.yml']).values():
-        if item['Id'] in exclusive:
+        if item['Id'] in uniques:
             aegis[item['AegisName']] = item['Id']
     out = {}
     for mob in merged(['db/re/mob_db.yml', 'db/import/mob_db.yml']).values():
@@ -564,8 +564,8 @@ def main():
     loot_data = loot({item['aegis']: item['id'] for item in item_list})
     item_ids = {item['AegisName']: item['Id'] for item in merged(['db/re/item_db_equip.yml', 'db/re/item_db_etc.yml',
                 'db/re/item_db_usable.yml', 'db/import/item_db.yml']).values()}
-    loot_data['drops'] = exclusive_drops(set(loot_data['exclusive']))
     settings = loot_data['settings']
+    loot_data['drops'] = unique_drops(set(settings['Uniques']))
     loot_data['names'] = material_names(set(settings['Supplies'] + settings['RefineStones'] + settings['BandStones'] +
                                             [settings['SealItem'], 60006]))
     data = {'items': item_list, 'monsters': monsters(card_ids), 'skills': skills(item_ids), 'jobs': jobs(),

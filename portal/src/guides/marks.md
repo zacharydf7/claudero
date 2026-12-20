@@ -55,7 +55,9 @@ use.
 Open the Cash Shop from its button in the game window, wherever you are. Its tabs:
 
 - **Weapons, Armor and Accessories** (three tabs): uniques, from 100 to 525 Marks. A unique costs more the higher the
-  level of the monsters that drop it. A unique you buy comes with its bonuses rolled, like one that drops.
+  level of the monsters that drop it. A unique you buy comes with its bonuses rolled, like one that drops,
+  except a Celestial one, whose bonuses are fixed. The [Uniques page](/uniques) shows every unique and its price, and
+  sells the Celestial ones too.
 - **Set Items:** from 100 to 425 Marks, priced the same way.
 - **Shards:** the crafting shards (below).
 - **Consumables:** boosts, foods and handy items (below).

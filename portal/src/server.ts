@@ -17,6 +17,7 @@ import { loadHall } from "./hall.ts";
 import { loadJournal } from "./journal.ts";
 import { loadLooks } from "./looks.ts";
 import { loadRelics } from "./relics.ts";
+import { loadUniques } from "./uniques.ts";
 import { loadRuns } from "./calc/runs.ts";
 import { loadParagon } from "./paragon.ts";
 import { tcpProbe } from "./probe.ts";
@@ -60,6 +61,7 @@ const app = createApp({
   skills: loadSkills(),
   looks: loadLooks(),
   relics: loadRelics(),
+  uniques: loadUniques(),
   runs: loadRuns(),
   guides: loadGuides(),
   serverName: process.env.SERVER_NAME || "EvermoreRO",

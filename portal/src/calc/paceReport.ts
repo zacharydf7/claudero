@@ -15,10 +15,10 @@ import { loadRuns, runMinutes } from "./runs.ts";
 const game = Game.load();
 const benchmarks: Benchmark[] = JSON.parse(readFileSync(new URL("benchmarks.json", import.meta.url), "utf8"));
 const marks = marksIncome(game, benchmarks);
-const skillUniques = skillUniqueTimes(game, benchmarks,
-  Object.fromEntries(marks.map((row) => [row.band, row.perHour])));
 const runs = loadRuns();
 const relics = loadRelics();
+const skillUniques = skillUniqueTimes(game, benchmarks,
+  Object.fromEntries(marks.map((row) => [row.band, row.perHour])), runs, relics);
 const exclusives = exclusiveTimes(game, benchmarks, runs, relics);
 const relicRewards = relicTimes(game, runs, relics);
 const materials = materialRows(game, benchmarks);

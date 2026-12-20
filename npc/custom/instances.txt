@@ -1466,7 +1466,7 @@ OnInstanceInit:
 			getitem 60008, 1;	// Socket Shard
 		if (rand(100) < 2 * 'Tier * .@rare / 100)
 			getitem 60005, 1;	// Radiant Shard
-		// A unique of the character's own tier, as Map Star chests give (stars.txt)
+		// A unique of the character's own tier, up to Tier 4, as Map Star chests give (stars.txt)
 		if (rand(100) < 'Tier) {
 			.@tier = 1;
 			while (.@tier < 4 && BaseLevel >= getelementofarray(getvariableofnpc(.ChaseTierLevel, "Loot"), .@tier + 1))

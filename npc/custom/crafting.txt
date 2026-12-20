@@ -7,7 +7,8 @@
 //= nothing else uses, and no shard changes a corrupted item again (F_Corrupt). The Socket Shard opens another card slot
 //= in the loot's armor and in uniques and set items (sockets.txt). Bonuses a shard adds or rerolls use the crafted
 //= range (F_BonusValue), which runs higher than the drop range. The Salvager, below, breaks gear into Shard Dust that
-//= buys shards, and the Shard Exchange trades four of a shard for one of the next kind up.
+//= buys shards, and the Shard Exchange trades four of a shard for one of the next kind up. The Fuser moves a bonus from
+//= a carried item into a worn endgame unique, which has fusion slots instead of rolled bonuses.
 //============================================================
 
 // The Artisan in each camp does every gear job from one menu: shard crafting, Essences, salvaging and the shard
@@ -30,10 +31,11 @@
 	end;
 
 OnInit:
-	setarray .Npc$, "Artificer#camp", "Essences#camp", "Attuner#camp", "Refiner#camp", "Salvager#camp",
+	setarray .Npc$, "Artificer#camp", "Essences#camp", "Attuner#camp", "Refiner#camp", "Fuser#camp", "Salvager#camp",
 		"Shard Exchange#camp", "Card Remover#camp", "Shard Broker#camp";
 	setarray .Job$, "Craft with shards", "Make or set Essences", "Attune a Masterwork", "Refine gear",
-		"Salvage gear for Shard Dust", "Trade shards up", "Pull cards out of gear", "Sell shards for Marks";
+		"Fuse a bonus into a Celestial unique", "Salvage gear for Shard Dust", "Trade shards up",
+		"Pull cards out of gear", "Sell shards for Marks";
 	end;
 }
 a1_camp,80,136,2	duplicate(Artisan)	Artisan#a1	4_M_JOB_BLACKSMITH
@@ -683,6 +685,251 @@ function	script	F_WebCraft	{
 		+ ", within a few minutes.";
 }
 
+// Fusion (PROGRESSION.md, phase 4): an endgame unique (F_IsEndgame, bonuses.txt), which rolls no bonuses of its own, has
+// a fusion slot, and a second one at +20. The Artisan, or the portal, destroys a rolled item from the bag that goes in
+// the same slot and gives the unique one of its bonuses, in the first two random option slots. Fusing again replaces it.
+
+// callfunc("F_EntryBonuses", <entry>): the bonuses on inventory entry <entry> (from getinventorylist), in slot order,
+// as "<option>:<value> " each.
+function	script	F_EntryBonuses	{
+	for (.@k = 1; .@k <= 5; .@k++) {
+		.@option = getd("@inventorylist_option_id" + .@k + "[" + getarg(0) + "]");
+		if (.@option)
+			.@bonuses$ += .@option + ":" + getd("@inventorylist_option_value" + .@k + "[" + getarg(0) + "]") + " ";
+	}
+	return .@bonuses$;
+}
+
+// callfunc("F_FuseFits", <entry>, <unique>): whether inventory entry <entry> (from getinventorylist) can be fused into
+// the item <unique>: an identified item with bonuses that the Salvager would take (F_SalvageYield) and that goes in the
+// same slot, any weapon for a weapon.
+function	script	F_FuseFits	{
+	.@id = @inventorylist_id[getarg(0)];
+	return @inventorylist_identify[getarg(0)] && callfunc("F_SalvageYield", getarg(0))
+		&& callfunc("F_ItemBonuses", getarg(0))
+		&& getiteminfo(.@id, ITEMINFO_TYPE) == getiteminfo(getarg(1), ITEMINFO_TYPE)
+		&& getiteminfo(.@id, ITEMINFO_LOCATIONS) & getiteminfo(getarg(1), ITEMINFO_LOCATIONS);
+}
+
+// callfunc("F_FuseValue", <unique>, <option>, <value>): the value a bonus has once it's fused into the item <unique>,
+// which is at most the top of the drop range for the unique's tier, or 0 for a bonus that can't be fused.
+function	script	F_FuseValue	{
+	.@family = getelementofarray(getvariableofnpc(.FamilyOf, "Affixes"), getarg(1)) - 1;
+	if (.@family < 0)
+		return 0;
+	.@top = getelementofarray(getvariableofnpc(.Range, "Affixes"),
+		.@family * 12 + callfunc("F_ItemTier", getarg(0)) * 2 - 1);
+	.@value = getarg(2);
+	return min(.@value, .@top);
+}
+
+// callfunc("F_FusePrice", <unique>): the zeny a fusion into the item <unique> costs, as much as a first bonus lock.
+function	script	F_FusePrice	{
+	return callfunc("F_LockPrice", getarg(0), 0);
+}
+
+// callfunc("F_Fuse", <slot>, <fusion slot>, <entry>, <option>): fuses the bonus <option> of inventory entry <entry>
+// (from getinventorylist) into fusion slot <fusion slot>, 0 or 1, of the unique the attached player wears at <slot> (an
+// EQI_ constant), destroying the entry and taking the zeny. Returns "", or why it did nothing.
+function	script	F_Fuse	{
+	.@slot = getarg(0);
+	.@to = getarg(1);
+	.@e = getarg(2);
+	.@unique = getequipid(.@slot);
+	if (.@unique <= 0)
+		return "Wear the unique while I work on it.";
+	if (!callfunc("F_IsEndgame", .@unique))
+		return "Only a Celestial unique has room for a fused bonus.";
+	if (callfunc("F_IsCorrupted", getequiprandomoption(.@slot, 4, ROA_ID)))
+		return "Your " + getitemname(.@unique) + " is corrupted, so nothing will change it now.";
+	if (.@to < 0 || .@to > 1)
+		return "A unique holds 2 fused bonuses at most.";
+	if (.@to == 1 && (getequiprefinerycnt(.@slot) < 20 || !getequiprandomoption(.@slot, 0, ROA_ID)))
+		return "The second fusion slot opens at +20, once the first is filled.";
+	if (!callfunc("F_FuseFits", .@e, .@unique))
+		return "That item can't be fused into your " + getitemname(.@unique) + ".";
+	for (.@k = 1; .@k <= 5; .@k++) {
+		if (getd("@inventorylist_option_id" + .@k + "[" + .@e + "]") == getarg(3))
+			.@value = callfunc("F_FuseValue", .@unique, getarg(3),
+				getd("@inventorylist_option_value" + .@k + "[" + .@e + "]"));
+	}
+	if (!.@value)
+		return "That bonus can't be fused.";
+	if (getequiprandomoption(.@slot, !.@to, ROA_ID) == getarg(3))
+		return "Your " + getitemname(.@unique) + " already holds that bonus in its other fusion slot.";
+	.@price = callfunc("F_FusePrice", .@unique);
+	if (Zeny < .@price)
+		return "That costs " + F_InsertComma(.@price) + " zeny, and you have " + F_InsertComma(Zeny) + ".";
+	Zeny -= .@price;
+	delitemidx @inventorylist_idx[.@e], 1;
+	setrandomoption(.@slot, .@to, getarg(3), .@value, 0);
+	return "";
+}
+
+-	script	Fuser#camp	-1,{
+OnTalk:
+	// Listing a full inventory takes more loop steps than the script engine's runaway-loop guard allows.
+	freeloop(1);
+	mes "[Artisan]";
+	mes "A Celestial unique rolls no bonuses, but it has room for one of your choosing, and for a second at +20. I melt "
+		+ "down a rolled piece from your bag that goes in the same slot, and one of its bonuses goes into the unique.";
+	mes "A fused bonus doesn't grow as you refine. You can fuse over it later.";
+	next;
+	// .@listed counts the entries: EQI_ACC_L is 0, and an element set to 0 isn't stored.
+	.@worn = callfunc("F_WornParts", .@parts);
+	for (.@i = 0; .@i < .@worn; .@i++) {
+		if (!callfunc("F_IsEndgame", getequipid(.@parts[.@i])))
+			continue;
+		.@uniques[.@listed] = .@parts[.@i];
+		.@listed++;
+		.@menu$ += "+" + getequiprefinerycnt(.@parts[.@i]) + " " + getequipname(.@parts[.@i]) + ":";
+	}
+	if (!.@listed) {
+		mes "[Artisan]";
+		mes "You aren't wearing a Celestial unique. Monsters of level 105 and up drop them, and the Cash Shop sells them "
+			+ "for Marks.";
+		close;
+	}
+	.@pick = select(.@menu$ + "Never mind") - 1;
+	if (.@pick == .@listed)
+		close;
+	.@slot = .@uniques[.@pick];
+	.@unique = getequipid(.@slot);
+	.@uid$ = getequipuniqueid(.@slot);
+	.@to = 0;
+	if (getequiprefinerycnt(.@slot) >= 20 && getequiprandomoption(.@slot, 0, ROA_ID)) {
+		mes "[Artisan]";
+		mes "Which fusion slot?";
+		next;
+		for (.@i = 0; .@i < 2; .@i++) {
+			.@held = getequiprandomoption(.@slot, .@i, ROA_ID);
+			// select() splits its choices at colons.
+			.@slotmenu$ += (.@held ? "Replace " + replacestr(callfunc("F_OptionText", .@held,
+				getequiprandomoption(.@slot, .@i, ROA_VALUE)), ":", " -") : "The empty one") + ":";
+		}
+		.@to = select(.@slotmenu$ + "Never mind") - 1;
+		if (.@to == 2)
+			close;
+	}
+
+	getinventorylist;
+	for (.@i = 0; .@i < @inventorylist_count; .@i++) {
+		if (!callfunc("F_FuseFits", .@i, .@unique))
+			continue;
+		.@entry[.@items] = .@i;
+		.@items++;
+		.@bonuses = callfunc("F_ItemBonuses", .@i);
+		.@itemmenu$ += getitemname(@inventorylist_id[.@i]) + " (" + .@bonuses
+			+ (.@bonuses == 1 ? " bonus):" : " bonuses):");
+	}
+	mes "[Artisan]";
+	if (!.@items) {
+		mes "You aren't carrying anything I can fuse into your " + getequipname(.@slot) + ". It takes an identified monster "
+			+ "drop for the same slot that has at least 1 bonus and isn't refined, carded or marked as a favorite.";
+		close;
+	}
+	mes "Which piece shall I melt down?";
+	next;
+	.@pick = select(.@itemmenu$ + "Never mind") - 1;
+	if (.@pick == .@items)
+		close;
+	.@e = .@entry[.@pick];
+	.@idx = @inventorylist_idx[.@e];
+	.@id = @inventorylist_id[.@e];
+	.@sig$ = callfunc("F_EntryBonuses", .@e);
+	for (.@k = 1; .@k <= 5; .@k++) {
+		.@option = getd("@inventorylist_option_id" + .@k + "[" + .@e + "]");
+		.@value = callfunc("F_FuseValue", .@unique, .@option,
+			getd("@inventorylist_option_value" + .@k + "[" + .@e + "]"));
+		// select() hides an empty choice.
+		if (.@value)
+			.@optionmenu$ += replacestr(callfunc("F_OptionText", .@option, .@value), ":", " -");
+		.@optionmenu$ += ":";
+		.@options[.@k] = .@option;
+		.@values[.@k] = .@value;
+	}
+	mes "[Artisan]";
+	mes "Which bonus should it keep? These are the values it would hold: a bonus past what a Tier "
+		+ callfunc("F_ItemTier", .@unique) + " drop can roll is cut down to that.";
+	next;
+	.@k = select(.@optionmenu$ + "Never mind");
+	if (.@k == 6)
+		close;
+	mes "[Artisan]";
+	mes callfunc("F_OptionText", .@options[.@k], .@values[.@k]) + " goes into your " + getequipname(.@slot) + " for "
+		+ F_InsertComma(callfunc("F_FusePrice", .@unique)) + " zeny, and the " + getitemname(.@id) + " is gone for good.";
+	if (getequiprandomoption(.@slot, .@to, ROA_ID))
+		mes "It replaces " + callfunc("F_OptionText", getequiprandomoption(.@slot, .@to, ROA_ID),
+			getequiprandomoption(.@slot, .@to, ROA_VALUE)) + ".";
+	next;
+	if (select("Fuse it:Never mind") == 2)
+		close;
+	// The menus wait on the player, and the gear or the bag may have changed meanwhile.
+	mes "[Artisan]";
+	if (getequipid(.@slot) != .@unique) {
+		mes "Keep the unique on while I work on it.";
+		close;
+	}
+	getinventorylist;
+	for (.@e = 0; .@e < @inventorylist_count; .@e++) {
+		if (@inventorylist_idx[.@e] == .@idx)
+			break;
+	}
+	if (getequipuniqueid(.@slot) != .@uid$ || .@e == @inventorylist_count || @inventorylist_id[.@e] != .@id
+		|| callfunc("F_EntryBonuses", .@e) != .@sig$) {
+		mes "Your gear changed while we talked, so I haven't used anything. Let's start again.";
+		close;
+	}
+	.@error$ = callfunc("F_Fuse", .@slot, .@to, .@e, .@options[.@k]);
+	if (.@error$ != "") {
+		mes .@error$;
+		close;
+	}
+	specialeffect2 EF_REFINEOK;
+	mes "Done. Take a look.";
+	close;
+}
+
+// F_WebFuse "<slots>,<unique>,<unique ID>,<fusion slot>,<zeny>,<item>,<option>,<bonuses>": fuses the bonus <option> of
+// an <item> in the attached player's bag whose bonuses are <bonuses> (F_EntryBonuses) into the worn <unique>, as the
+// Artisan does. Carried items alike in these fuse alike, so the first that matches is used. For the portal
+// (webrequests.txt), which sends what the player saw, so anything changed since is refused.
+function	script	F_WebFuse	{
+	// A full inventory takes more loop steps than the script engine's runaway-loop guard allows.
+	freeloop(1);
+	explode(.@arg$, getarg(0), ",");
+	.@slot = callfunc("F_SlotOf", atoi(.@arg$[0]));
+	if (.@slot < 0)
+		return "The Artisan doesn't work that way.";
+	// An empty slot reads as item -1. getequipuniqueid fails on an empty slot, so it gets its own check.
+	.@unique = atoi(.@arg$[1]);
+	.@changed$ = "Your gear changed since you sent this, so nothing was fused.";
+	if (getequipid(.@slot) != .@unique)
+		return .@changed$;
+	if (getequipuniqueid(.@slot) != .@arg$[2])
+		return .@changed$;
+	if (callfunc("F_FusePrice", .@unique) != atoi(.@arg$[4]))
+		return "The price has changed since the site showed it, so nothing was fused.";
+	getinventorylist;
+	for (.@e = 0; .@e < @inventorylist_count; .@e++) {
+		if (@inventorylist_id[.@e] != atoi(.@arg$[5]))
+			continue;
+		if (callfunc("F_EntryBonuses", .@e) != .@arg$[7])
+			continue;
+		if (callfunc("F_FuseFits", .@e, .@unique))
+			break;
+	}
+	if (.@e == @inventorylist_count)
+		return "No " + getitemname(atoi(.@arg$[5])) + " with those bonuses in your bag can be fused now, so nothing was.";
+	.@error$ = callfunc("F_Fuse", .@slot, atoi(.@arg$[3]), .@e, atoi(.@arg$[6]));
+	if (.@error$ != "")
+		return .@error$ + " Nothing was fused.";
+	@web_ok = 1;
+	return "Done: your " + getitemname(.@unique) + " holds "
+		+ callfunc("F_OptionText", atoi(.@arg$[6]), getequiprandomoption(.@slot, atoi(.@arg$[3]), ROA_VALUE))
+		+ " now. The site shows it once the game saves " + strcharinfo(0) + ", within a few minutes.";
+}
+
 // callfunc("F_FixedPower", <item ID>): whether the item's power is set, so shards and Essences don't add bonuses to
 // it: uniques (61000-61999), set items (62000-62999), mythics (66000-66999) and Waystones (60209-60213,
 // waystones.txt).
@@ -698,7 +945,7 @@ function	script	F_IsCorrupted	{
 
 // callfunc("F_Corrupt", <equipment slot>): corrupts the item in it, writing a corruption in its fifth option slot, and
 // returns what happened. 0 (25%): nothing else. 1 (35%): a blessing, an extra bonus no shard gives. 2 (20%): every
-// bonus half again past its range. 3 (10%): every bonus rerolled into new ones (a unique's within their ranges).
+// bonus half again past its range. 3 (10%): every bonus rerolled into new ones (a unique's own within their ranges).
 // 4 (10%): a curse. An item with no bonuses to grow or twist gets a blessing instead. Blessings and curses grow with
 // the item's tier: a unique's or set item's is the tier of the monster level it drops from. Like any roll, the tier is
 // capped by the player's level (F_RollTier).
@@ -756,7 +1003,7 @@ function	script	F_Corrupt	{
 	case 3:
 		deletearray .@id;
 		deletearray .@value;
-		if (.@item >= 61000 && .@item < 62000)
+		if (.@item >= 61000 && .@item < 62000 && !callfunc("F_IsEndgame", .@item))
 			callfunc "F_RollUnique", .@item, .@id, .@value;
 		else
 			callfunc "F_AddBonuses", .@item, .@id, .@value, .@count, 1;

@@ -83,7 +83,7 @@ export function rollChance(rate: number, bonus: number, luck: number, cap: numbe
   return Math.min(chance > cap && rate < cap ? cap : chance, 10000);
 }
 
-/** An exclusive unique's chance out of 10000, as loot.txt rolls it: raised by the bonuses, with no cap or card luck. */
+/** A unique's chance out of 10000 from a drop list, as loot.txt rolls it: raised by the bonuses, with no cap or card luck. */
 export const lootChance = (rate: number, bonus: number) => Math.min(Math.floor(rate * bonus / 100), 10000);
 
 /** The chance of at least one drop from rolls with these chances out of 10000. */
@@ -111,7 +111,7 @@ export function dropRows(db: Database, monster: DbMonster, record: MonsterRecord
     const lucks = rolls.map(([, rate]) => card && rate > 0
       ? Math.min(cardLuckMax, Math.floor((record.cardLuck.get(item) ?? 0) * rate / 100)) : 0);
     const chance = prize ? listed / 100 : bonuses === null || boost === null ? null : anyOf(rolls.map(
-      ([, rate, exclusive], i) => exclusive ? lootChance(rate, 100 + bonuses.lootFind + boost)
+      ([, rate, scripted], i) => scripted ? lootChance(rate, 100 + bonuses.lootFind + boost)
         : rollChance(rate, 100 + bonuses.itemFind + boost, lucks[i], cap)));
     return { chance, luck: Math.max(0, ...lucks), dropped: (prize ? record.prizes : record.drops).get(item) ?? 0,
       expected: prize ? null : record.expected.get(item) ?? 0 };

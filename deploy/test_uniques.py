@@ -176,6 +176,13 @@ def built_uniques():
     return checks
 
 
+def shipped_tier_bonuses():
+    """The tier bonus line in each item's built script, by item id."""
+    db = uniques.yaml.safe_load(uniques.ITEM_DB.read_text(encoding='utf-8'))['Body']
+    return {item['Id']: line for item in db for line in (item.get('Script') or '').splitlines()
+            if line.endswith(uniques.TIER_BONUS_MARK)}
+
+
 def family_ranges():
     """Each random option id's drop ranges from bonuses.txt: [T1 low, T1 high, ..., T4 low, T4 high]."""
     text = (Path(__file__).resolve().parent.parent / 'npc' / 'custom' / 'bonuses.txt').read_text(encoding='utf-8')
@@ -192,7 +199,7 @@ class TierCeilingTests(unittest.TestCase):
         for name, item, level, script, item_rolls in built_uniques():
             ceiling = uniques.bonus_ceiling(item, level)
             power = uniques.bonus_power(script, item_rolls, item['Id'])
-            if ceiling is not None and power > ceiling:
+            if power > ceiling:
                 too_strong.append('%s: %d over %d' % (name, power, ceiling))
 
         self.assertEqual(too_strong, [], 'move these up a tier')
@@ -206,10 +213,98 @@ class TierCeilingTests(unittest.TestCase):
                     for o, lo, hi in item_rolls]
             ceiling = uniques.bonus_ceiling(item, level)
             power = uniques.bonus_power(script, full, item['Id'])
-            if full != list(item_rolls) and (ceiling is None or power <= ceiling):
+            if full != list(item_rolls) and power <= ceiling:
                 short.append('%s: %s, could be %s' % (name, item_rolls, full))
 
         self.assertEqual(short, [], 'raise these rolls to their tier\'s drop range')
+
+    def test_uniques_should_reach_tier_floor_when_built(self):
+        shipped, short = shipped_tier_bonuses(), []
+        for name, item, level, script, item_rolls in built_uniques():
+            floor = uniques.BONUS_FLOOR[uniques.slot_kind(item)][uniques.tier(level) - 1]
+            power = uniques.bonus_power(script + '\n' + shipped.get(item['Id'], ''), item_rolls, item['Id'])
+            if power < floor:
+                short.append('%s: %d under %d' % (name, power, floor))
+
+        self.assertEqual(short, [])
+
+
+class EffectTests(unittest.TestCase):
+    # Lines that only raise a number, as any rolled bonus does.
+    PLAIN = re.compile(
+        r'bonus2? b(Str|Agi|Vit|Int|Dex|Luk|AllStats|(Max)?[HS]P(rate|recovRate)?|(Base)?Atk(Rate)?|Matk(Rate)?|Def2?|'
+        r'Mdef2?|Hit(Rate)?|Flee2?(Rate)?|Critical|CritAtkRate|Aspd(Rate)?|(Long|Short)AtkRate|Speed(Add)?Rate|'
+        r'(Magic)?(Add|Sub)(Race|Ele|Size|Class)|MagicAtkEle|(Long|Near|Magic)AtkDef|(Variable)?Castrate|Delayrate|'
+        r'HealPower2?|AddMaxWeight|UseSPrate|PerfectHit(Add)?Rate|SkillAtk|Weapon(Atk|DamageRate)|ResEff|'
+        r'IgnoreM?[Dd]ef(Race|Class)(Rate)?)\b', re.I)
+    # The effect is in loot.txt, or the number grows with the account or trades off against a drawback.
+    EXCEPTIONS = {61002: 'elites drop more', 61028: 'grows with base level', 61088: 'trades away Max HP',
+                  61095: 'cuts through boss DEF but takes more damage', 61194: 'grows with Legacy', 61195: 'grows with mastered monsters'}
+
+    def test_uniques_should_do_more_than_raise_numbers_when_built(self):
+        events = re.sub(r'(?m)^\t\.(Rolls\$|Marks)\[.*\n', '',
+                        uniques.UNIQUES_NPC.read_text(encoding='utf-8'))
+        plain = []
+        for name, item, _, script, _ in built_uniques():
+            lines = [line.strip() for line in re.split(r'[;\n]', re.sub(r'//.*', '', script)) if line.strip()]
+            if all(self.PLAIN.match(line) for line in lines) and not re.search(r'\b%d\b' % item['Id'], events):
+                plain.append(item['Id'])
+
+        self.assertEqual(sorted(plain), sorted(self.EXCEPTIONS))
+
+
+class WaveOneTests(unittest.TestCase):
+    # Each third class's group in TARGETS, with the job its gear names (item_db has no third classes of its own).
+    CLASSES = {'Rune_Knight': 'Knight', 'Royal_Guard': 'Crusader', 'Warlock': 'Wizard', 'Sorcerer': 'Sage',
+               'Ranger': 'Hunter', 'Minstrel_and_Wanderer': 'BardDancer', 'Archbishop': 'Priest', 'Sura': 'Monk',
+               'Mechanic': 'Blacksmith', 'Genetic': 'Alchemist', 'Guillotine_Cross': 'Assassin',
+               'Shadow_Chaser': 'Rogue'}
+
+    def test_uniques_should_give_each_third_class_three_to_buy_when_built(self):
+        db = {item['Id']: item for item in uniques.yaml.safe_load(uniques.ITEM_DB.read_text(encoding='utf-8'))['Body']}
+        sold = dict(re.findall(r'- Item: (\w+)\n        Price: (\d+)', uniques.CASH.read_text(encoding='utf-8')))
+        for group, job in self.CLASSES.items():
+            with self.subTest(group):
+                own = [u for u in uniques.UNIQUES if u.level >= 99 and set(u.skills) & set(uniques.TARGETS[group])]
+                wearable = [u for u in own if {'All', job} & {name for name, on in
+                                                              db[u.id].get('Jobs', {'All': True}).items() if on}]
+                prices = [sold.get(uniques.aegis(u.name)) for u in wearable]
+
+                self.assertEqual({skill for u in wearable for skill in u.skills} & set(uniques.TARGETS[group]),
+                                 set(uniques.TARGETS[group]))
+                self.assertGreaterEqual(len(prices), 3)
+                self.assertEqual(set(prices), {str(uniques.ENDGAME_PRICE)})
+
+    def test_celestial_uniques_should_have_a_step_and_no_rolls_when_built(self):
+        celestial = [u for u in uniques.UNIQUES if uniques.tier(u.level) == 5]
+
+        self.assertEqual([u.name for u in celestial if u.rolls or not u.step], [])
+
+    def test_celestial_uniques_should_count_casts_and_name_targets_when_triggered_by_skills(self):
+        cases = dict(re.findall(r'^\tcase (\d+):(.*?)^\t\tbreak;', uniques.UNIQUES_NPC.read_text(encoding='utf-8'),
+                                re.M | re.S))
+        for u in uniques.UNIQUES:
+            if u.step and 'autobonus3' in '\n'.join(uniques.own_lines(u)):
+                with self.subTest(u.name):
+                    self.assertIn('!@skillcast', cases[str(u.id)])
+                    # Without a target, uniquecast needs one the wearer is attacking, and casters have none.
+                    for cast in re.findall(r'uniquecast (".*?);', cases[str(u.id)], re.S):
+                        self.assertRegex(cast, r', (@skilltarget|getcharid\(3\)|\.@\w+(\[\.@\w+\])?)$')
+
+    def test_celestial_uniques_should_spare_the_target_only_when_they_strike_more_monsters(self):
+        for u in uniques.UNIQUES:
+            if u.step and 'F_UniqueAreaCast' in u.event:
+                with self.subTest(u.name):
+                    text = ' '.join(text for text, _ in u.effects if text)
+                    self.assertEqual('@skilltarget' in u.event, ' more monster' in text)
+
+    def test_marks_prices_should_match_cash_shop_when_built(self):
+        marks = {int(i): cost for i, cost in re.findall(
+            r'^\t\.Marks\[(\d+)\] = (\d+);', uniques.UNIQUES_NPC.read_text(encoding='utf-8'), re.M)}
+        sold = dict(re.findall(r'- Item: (\w+)\n        Price: (\d+)', uniques.CASH.read_text(encoding='utf-8')))
+
+        self.assertEqual(marks, {u.id: sold[uniques.aegis(u.name)] for u in uniques.UNIQUES
+                                 if uniques.tier(u.level) == 5 and uniques.aegis(u.name) in sold})
 
 
 class ProcFloorTests(unittest.TestCase):
@@ -248,9 +343,10 @@ class ProcFloorTests(unittest.TestCase):
                     for rate in re.findall(r'bHPVanishRate,(\d+),', entry) if int(rate) < 80]
         # Kill and skill effects cast through script commands with the level written out.
         events = (root / 'npc' / 'custom' / 'uniques.txt').read_text(encoding='utf-8')
-        low += ['uniques.txt: %s Lv %s' % (skill, level) for skill, level in
-                re.findall(r'(?:uniquecast(?:pos)? |"F_UniqueAreaCast", )"(\w+)", (\d+)\b', events)
-                if int(level) < min(5, max_level[skill])]
+        # A level that grows at +15, as in "2 + 3 * .@up", counts as the level it reaches.
+        low += ['uniques.txt: %s Lv %s' % (skill, level) for skill, level, step in
+                re.findall(r'(?:uniquecast(?:pos)? |"F_UniqueAreaCast", )"(\w+)", (\d+)\b(?: \+ (\d+) \*)?', events)
+                if int(level) + int(step or 0) < min(5, max_level[skill])]
 
         self.assertEqual([proc for proc in low if proc not in self.BASE_PROCS], [], 'raise these procs to 8% and Lv 5')
 
@@ -293,6 +389,7 @@ class ConstantsTests(unittest.TestCase):
         root = Path(__file__).resolve().parent.parent
         header = (root / 'src' / 'map' / 'script_constants.hpp').read_text(encoding='utf-8')
         exported = {name.lower() for name in re.findall(r'export_constant2?\("?(\w+)', header)}
+        exported |= {name.lower() for name in uniques.skill_names()}  # the Shadow Chaser's start with SC_
         spec = (UNIQUES / 'spec.py').read_text(encoding='utf-8')
         used = set(re.findall(r'\b(?:EF|EFST|SC|Eff|RC|Ele|Size|BF|Class|ATF|MOB|UMOB|BL|MD|MF)_\w+', spec))
 

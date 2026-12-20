@@ -17,11 +17,11 @@ import { Game } from "./calc/game.ts";
 import { savedAccountLayer } from "./calc/status.ts";
 import { COMMUNITY_PLAYERS, communityPage } from "./communityViews.ts";
 import {
-  craftChoices, craftTrade, haveIn, isCrafting, isTrade, materialIds, POOLS, pullCost, refineTry, salvageAll,
+  craftChoices, craftTrade, fuseChoices, haveIn, isCrafting, isTrade, materialIds, POOLS, pullCost, refineTry, salvageAll,
   salvageYield, type CraftingData,
 } from "./crafting.ts";
 import {
-  corruptConfirmPage, craftingPage, pullConfirmPage, salvageConfirmPage, type BenchView,
+  corruptConfirmPage, craftingPage, fuseConfirmPage, fuseValue, pullConfirmPage, salvageConfirmPage, type BenchView,
 } from "./craftingViews.ts";
 import type { ActRespawn, ActsData } from "./acts.ts";
 import { actsPage, listedRespawns } from "./actsViews.ts";
@@ -32,6 +32,8 @@ import { searchByEffect, searchByName, type Database, type DbMonster } from "./d
 import { monsterYou } from "./drops.ts";
 import type { ItemUses } from "./items.ts";
 import type { Obtainable } from "./obtainable.ts";
+import { findUniques, UNIQUE_TIERS, type UniqueData, uniquePrice } from "./uniques.ts";
+import { uniqueBuyPage, uniquesPage } from "./uniquesViews.ts";
 import { DATABASE_KINDS, databasePage, itemPage, mapPage, monsterPage } from "./databaseViews.ts";
 import {
   decodeSession, encodeSession, FailedLoginLimiter, generatePassword, GM_GROUP, md5Hex, passwordMatches,
@@ -105,6 +107,8 @@ export interface AppOptions {
   looks: LooksData;
   /** The relic exchange, from relics.json. */
   relics: RelicData;
+  /** Every unique's tier, skills and price, from uniques.json. */
+  uniques: UniqueData;
   /** How long runs take, from calc/runs.json. */
   runs: Runs;
   /** The player guides, from src/guides. */
@@ -151,7 +155,7 @@ const SAVING_SECONDS = 5;
 export function createApp(options: AppOptions): Hono<Env> {
   const {
     store, probe, listDownloads, readUpdates, hunt, database, itemUses, adventures, paragon, journal, hall, acts, events,
-    obtainable, crafting, bonuses, skills, looks, relics, runs, guides, serverName, secret,
+    obtainable, crafting, bonuses, skills, looks, relics, uniques, runs, guides, serverName, secret,
   } = options;
   const now = options.now ?? (() => Math.floor(Date.now() / 1000));
   const copies = albumCopies(bonuses.album, crafting.originals);
@@ -382,6 +386,17 @@ export function createApp(options: AppOptions): Hono<Env> {
   };
 
   app.get("/relics", (c) => showRelics(c));
+
+  // Every unique, Celestial ones first shown: ?tier= (0 for all), ?class= and ?q= narrow the list.
+  app.get("/uniques", async (c) => {
+    const account = c.get("account");
+    const tier = wholeNumber(c.req.query("tier")) ?? UNIQUE_TIERS.length;
+    const className = uniques.classes.find((name) => name === c.req.query("class")) ?? "";
+    const pick = { tier: tier <= UNIQUE_TIERS.length ? tier : 0, className, search: (c.req.query("q") ?? "").trim() };
+    const rows = findUniques(uniques, database, pick).filter(({ id }) => !obtainable.isHidden("items", id));
+    return page(c, "Uniques", uniquesPage(uniques, pick, rows,
+      account ? await store.accountMarks(account.accountId) : null));
+  });
 
   // Everything below requires a signed-in account.
   app.use(async (c, next) => (c.get("account") ? next() : c.redirect("/login")));
@@ -1073,6 +1088,27 @@ export function createApp(options: AppOptions): Hono<Env> {
       { tab: kind === "StoneMarks" ? "marks" : "trade" });
   });
 
+  // A Celestial unique to buy with Marks: the page that asks, then the purchase.
+  app.get("/uniques/buy", async (c) => {
+    const { accountId } = me(c);
+    const item = database.item.get(wholeNumber(c.req.query("item")) ?? 0);
+    const price = item && uniquePrice(uniques, item.id);
+    if (!item || price === undefined) return c.redirect("/uniques");
+    const [characters, marks] = await Promise.all([store.accountCharacters(accountId), store.accountMarks(accountId)]);
+    return page(c, "Uniques", uniqueBuyPage(item, price, marks, characters, chosenCharacter(c, characters)));
+  });
+
+  app.post("/uniques/buy", async (c) => {
+    const { accountId } = me(c);
+    const form = await c.req.parseBody();
+    const [charId, item, price] = [form.char, form.item, form.price].map(wholeNumber);
+    const character = (await store.accountCharacters(accountId)).find((ch) => ch.charId === charId);
+    if (!character || price === null || uniquePrice(uniques, item) !== price) {
+      return showCrafting(c, charId, "That purchase isn't valid. Reload the Uniques page and try again.", { tab: "marks" });
+    }
+    return sendCrafting(c, accountId, character.charId, "UniqueBuy", `${item},${price}`, { tab: "marks" });
+  });
+
   // A Refine button on a worn item: the game refines it as the Refiner does.
   app.post("/crafting/refine", async (c) => {
     const { accountId } = me(c);
@@ -1091,6 +1127,34 @@ export function createApp(options: AppOptions): Hono<Env> {
     }
     return sendCrafting(c, accountId, character.charId, "Refine",
       `${stack.equip},${stack.itemId},${stack.refine},${seal ? 1 : 0},${go ? 1 : 0},${stack.uniqueId}`, back);
+  });
+
+  // A Fuse button on a worn endgame unique: the game moves the bonus picked over from a carried item, which is gone for
+  // good, so it first shows a page that asks.
+  app.post("/crafting/fuse", async (c) => {
+    const { accountId } = me(c);
+    const form = await c.req.parseBody();
+    const [charId, slots, item] = [form.char, form.slots, form.item].map(wholeNumber);
+    const to = form.to === undefined ? 0 : wholeNumber(form.to);
+    const character = (await store.accountCharacters(accountId)).find((ch) => ch.charId === charId);
+    const inventory = character ? await store.characterItems(accountId, character.charId, "inventory") : [];
+    const stack = inventory.find((s) => s.equip !== 0 && s.equip === slots && s.itemId === item
+      && s.uniqueId === form.uid);
+    const choices = stack ? fuseChoices(crafting, database, stack, inventory) : null;
+    const picked = choices?.sources.flatMap((source) => source.bonuses.map((bonus) => ({ source, bonus })))
+      .find(({ source, bonus }) => fuseValue(source, bonus[0]) === form.bonus);
+    const back = { gear: slots, job: "fuse" };
+    if (!character || !stack || !choices || !picked || to === null || to >= choices.slots.length) {
+      return showCrafting(c, charId, "That fusion isn't valid. Reload the page and try again.", back);
+    }
+    if (choices.slots.some((held, i) => i !== to && held?.[0] === picked.bonus[0])) {
+      return showCrafting(c, charId, "The unique already holds that bonus in its other fusion slot.", back);
+    }
+    if (form.confirm !== "1") {
+      return page(c, "Crafting", fuseConfirmPage(database, character, { stack, to, ...picked }, choices.price));
+    }
+    return sendCrafting(c, accountId, character.charId, "Fuse",
+      `${stack.equip},${stack.itemId},${stack.uniqueId},${to},${choices.price},${form.bonus}`, back);
   });
 
   // A card pull button on a worn item. A quick pull, which can crumble the cards, first shows a page

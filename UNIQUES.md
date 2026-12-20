@@ -173,7 +173,7 @@ deploy/uniques/build.py); the rest are hand-written in db/import/item_db.yml and
 
 | Skill | Uniques |
 | --- | --- |
-| Melody Strike | Lullaby Harp |
+| Melody Strike | Lullaby Harp, Wayfarer's Refrain |
 | Unbarring Octave | Lullaby Harp |
 | Unchained Serenade | Hearthsong Violin |
 | Perfect Tablature | Hearthsong Violin |
@@ -185,7 +185,7 @@ deploy/uniques/build.py); the rest are hand-written in db/import/item_db.yml and
 
 | Skill | Uniques |
 | --- | --- |
-| Slinging Arrow | Gale Dancer's Ribbon, Siren's Lash |
+| Slinging Arrow | Gale Dancer's Ribbon, Serpent's Cadence, Siren's Lash |
 | Dazzler | Siren's Lash |
 | Hip Shaker | Whirling Ribbon |
 | Focus Ballet | Whirling Ribbon |
@@ -366,3 +366,100 @@ deploy/uniques/build.py); the rest are hand-written in db/import/item_db.yml and
 | Final Strike | Last Breath Blade |
 | Cicada Skin Sheeding | Shadowveil Mask |
 | Mirror Image | Shadowveil Mask |
+
+## Rune Knight
+
+| Skill | Uniques |
+| --- | --- |
+| Sonic Wave | Sealed King's Blade |
+| Wind Cutter | Glasstorm Pike |
+| Ignition Break | Heartfire Plate |
+
+## Royal Guard
+
+| Skill | Uniques |
+| --- | --- |
+| Hesperus Lit | Dawnbreaker's Vow |
+| Over Brand | Banneret's Mantle |
+| Banishing Point | Slagtusk Guard |
+
+## Warlock
+
+| Skill | Uniques |
+| --- | --- |
+| Soul Expansion | Kindled Crown |
+| Hell Inferno | Cinderdrop Wand |
+| Jack Frost | Rimewalker Slippers |
+
+## Sorcerer
+
+| Skill | Uniques |
+| --- | --- |
+| Cloud Kill | Miasma Censer |
+| Poison Buster | Glassmaw Shroud |
+| Psychic Wave | Squall Wisp Rod |
+
+## Ranger
+
+| Skill | Uniques |
+| --- | --- |
+| Warg Strike | Stormfang Greaves |
+| Aimed Bolt | Ashwing Bow, Stillwater Quiver |
+| Arrow Storm | Ashwing Bow |
+
+## Minstrel and Wanderer
+
+| Skill | Uniques |
+| --- | --- |
+| Melody Strike | Lullaby Harp, Wayfarer's Refrain |
+| Slinging Arrow | Gale Dancer's Ribbon, Serpent's Cadence, Siren's Lash |
+| Great Echo | Crown of Answering Halls, Veil of the Last Encore |
+| Reverberation | Quakestep Slippers, Tremolo Locket |
+
+## Archbishop
+
+| Skill | Uniques |
+| --- | --- |
+| Judex | Sunfire Scarab Brooch, Twinlight Gavel |
+| Adoramus | Halo of the Ninth Choir |
+| Duple Light | Twinlight Gavel |
+
+## Sura
+
+| Skill | Uniques |
+| --- | --- |
+| Dragon Combo | Dragonspine Fists |
+| Ride In Lightening | Thunderhead Beads |
+| Gate of Hell | Hellgate Sandals |
+
+## Mechanic
+
+| Skill | Uniques |
+| --- | --- |
+| Power Swing | Foundry's Verdict |
+| Boost Knuckle | Piston Harness |
+| Arm Cannon | Bombardier's Cowl |
+
+## Genetic
+
+| Skill | Uniques |
+| --- | --- |
+| Cart Tornado | Glasshide Bulwark |
+| Cart Cannon | Powderkeg Satchel |
+| Crazy Weed | Briarmother's Wreath |
+
+## Guillotine Cross
+
+| Skill | Uniques |
+| --- | --- |
+| Cross Impact | Nightglass Talons |
+| Rolling Cutter | Embersilk Shawl |
+| Cross Ripper Slasher | Embersilk Shawl, Ripper's Stride |
+
+## Shadow Chaser
+
+| Skill | Uniques |
+| --- | --- |
+| Triangle Shot | Trickster's Recurve |
+| Fatal Menace | Menace's Grin |
+| Feint Bomb | Molten Hare's Foot |

@@ -15784,6 +15784,7 @@ Body:
       bonus2 bSubEle,Ele_Ghost,10;
       bonus2 bSubRace,RC_Undead,10;
       bonus2 bResEff,Eff_Blind,3000; bonus2 bResEff,Eff_Curse,3000;
+      autobonus2 "{ bonus bDefEle,Ele_Ghost; }",100,5000,BF_WEAPON|BF_MAGIC;
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -24314,65 +24315,112 @@ Body:
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
-  - Id: 61503
-    AegisName: Molten_Hares_Foot
-    Name: Molten Hare's Foot
-    Type: Armor
-    Buy: 30000
-    Weight: 100
+  - Id: 61516
+    AegisName: Sealed_Kings_Blade
+    Name: Sealed King's Blade
+    Type: Weapon
+    SubType: 2hSword
+    Buy: 74000
+    Weight: 2500
+    Attack: 225
+    Range: 1
     Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
+      Crusader: true
+      Knight: true
     Locations:
-      Both_Accessory: true
-    ArmorLevel: 1
-    EquipLevelMin: 106
+      Both_Hand: true
+    WeaponLevel: 5
     Refineable: true
+    EquipLevelMin: 105
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAgi,2;
-      bonus bLuk,5; bonus bFlee2,5;
-      bonus bCritical,8;
-      bonus2 bSubEle,Ele_Fire,15;
-      bonus bMaxHPrate,12;
-      autobonus2 "{ bonus bFlee,30; bonus bSpeedRate,25; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_INCAGILITY; }";
-      bonus bAllStats,3; // Tier bonus
-    EquipScript: |
-      deltimer "Uniques::OnRollEquipped";
-      addtimer 1, "Uniques::OnRollEquipped";
-  - Id: 61504
-    AegisName: Slagtusk_Guard
-    Name: Slagtusk Guard
-    Type: Armor
-    Buy: 56000
-    Weight: 1300
-    Defense: 103
+      bonus bStr,25; bonus bAgi,20;
+      bonus bBaseAtk,120;
+      bonus2 bSkillAtk,"RK_SONICWAVE",30;
+      autobonus3 "{}",1000,1,"RK_SONICWAVE","{ callfunc \"F_UniqueEvent\",61516; }";
+      bonus bAtkRate,13; // Tier bonus
+  - Id: 61515
+    AegisName: Glasstorm_Pike
+    Name: Glasstorm Pike
+    Type: Weapon
+    SubType: 2hSpear
+    Buy: 51000
+    Weight: 1200
+    Attack: 220
+    Range: 3
+    Slots: 3
     Jobs:
       Crusader: true
       Knight: true
       Swordman: true
     Locations:
-      Left_Hand: true
-    ArmorLevel: 1
+      Both_Hand: true
+    WeaponLevel: 5
     Refineable: true
-    View: 3
-    EquipLevelMin: 108
+    EquipLevelMin: 105
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bVit,4; bonus bMaxHPrate,8;
-      bonus2 bSubEle,Ele_Fire,15; bonus2 bSubEle,Ele_Earth,15;
-      bonus bShortWeaponDamageReturn,10;
-      bonus bMaxHPrate,12;
-      autobonus2 "{ bonus2 bSubRace,RC_All,15; bonus bNoKnockback; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_GUARD; }";
-    EquipScript: |
-      deltimer "Uniques::OnRollEquipped";
-      addtimer 1, "Uniques::OnRollEquipped";
-  - Id: 61505
-    AegisName: Embersilk_Shawl
-    Name: Embersilk Shawl
+      bonus bStr,25; bonus bAgi,20;
+      bonus bBaseAtk,120;
+      bonus2 bSkillAtk,"RK_WINDCUTTER",30;
+      autobonus3 "{}",1000,1,"RK_WINDCUTTER","{ callfunc \"F_UniqueEvent\",61515; }";
+      bonus bAtkRate,13; // Tier bonus
+  - Id: 61509
+    AegisName: Heartfire_Plate
+    Name: Heartfire Plate
+    Type: Armor
+    Buy: 80000
+    Weight: 4500
+    Defense: 86
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,20; bonus bVit,20;
+      bonus bMaxHP,2000; bonus bMdef,15;
+      bonus2 bSkillAtk,"RK_IGNITIONBREAK",20;
+      bonus2 bSkillCooldown,"RK_IGNITIONBREAK",-500;
+      autobonus3 "{}",1000,1,"RK_IGNITIONBREAK","{ callfunc \"F_UniqueEvent\",61509; }";
+  - Id: 61518
+    AegisName: Dawnbreakers_Vow
+    Name: Dawnbreaker's Vow
+    Type: Weapon
+    SubType: 1hSpear
+    Buy: 3450
+    Weight: 1000
+    Attack: 185
+    Range: 3
+    Slots: 4
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 5
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,25; bonus bVit,20;
+      bonus bBaseAtk,120;
+      bonus2 bSkillAtk,"LG_HESPERUSLIT",20;
+      autobonus3 "{}",1000,1,"LG_HESPERUSLIT","{ callfunc \"F_UniqueEvent\",61518; }";
+      bonus bAtkRate,13; // Tier bonus
+  - Id: 61519
+    AegisName: Bannerets_Mantle
+    Name: Banneret's Mantle
     Type: Armor
     Buy: 32000
     Weight: 600
@@ -24393,18 +24441,66 @@ Body:
       Garment: true
     ArmorLevel: 1
     Refineable: true
-    EquipLevelMin: 109
+    EquipLevelMin: 105
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAgi,3; bonus bFlee,12;
-      bonus2 bSubEle,Ele_Fire,20;
-      bonus2 bSubRace,RC_Insect,20;
-      bonus bMaxHPrate,15;
-      bonus5 bAutoSpellWhenHit,"PF_SPIDERWEB",1,100,BF_WEAPON|BF_SHORT,1;
-    EquipScript: |
-      deltimer "Uniques::OnRollEquipped";
-      addtimer 1, "Uniques::OnRollEquipped";
+      bonus bStr,20; bonus bVit,15;
+      bonus bMaxHP,1500; bonus bFlee,30;
+      bonus2 bSkillDelay,"LG_OVERBRAND",-500;
+      autobonus3 "{}",1000,1,"LG_OVERBRAND","{ callfunc \"F_UniqueEvent\",61519; }";
+      bonus bMaxHPrate,3; // Tier bonus
+  - Id: 61504
+    AegisName: Slagtusk_Guard
+    Name: Slagtusk Guard
+    Type: Armor
+    Buy: 56000
+    Weight: 1300
+    Defense: 103
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 3
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,20; bonus bStr,20;
+      bonus bMaxHP,2000; bonus bMdef,15;
+      bonus2 bSkillAtk,"LG_BANISHINGPOINT",20;
+      autobonus3 "{}",1000,1,"LG_BANISHINGPOINT","{ callfunc \"F_UniqueEvent\",61504; }";
+  - Id: 61508
+    AegisName: Kindled_Crown
+    Name: Kindled Crown
+    Type: Armor
+    Buy: 20
+    Weight: 400
+    Defense: 14
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 45
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      bonus bInt,20; bonus bDex,15;
+      bonus bMaxHP,1500; bonus bMaxSP,250;
+      autobonus3 "{}",1000,1,"WL_SOULEXPANSION","{ callfunc \"F_UniqueEvent\",61508; }";
+      bonus2 bVariableCastrate,"WL_SOULEXPANSION",-10*@charge61508;
+      if (getrefine() >= 15) bonus2 bSkillAtk,"WL_SOULEXPANSION",2*@charge61508;
+      bonus bMaxHPrate,5; // Tier bonus
   - Id: 61506
     AegisName: Cinderdrop_Wand
     Name: Cinderdrop Wand
@@ -24428,198 +24524,83 @@ Body:
       Right_Hand: true
     WeaponLevel: 5
     Refineable: true
-    EquipLevelMin: 106
+    EquipLevelMin: 105
     Flags:
       DropEffect: RED_PILLAR
     Script: |
       bonus bInt,3;
-      bonus bInt,3; bonus bMaxSPrate,5;
-      bonus2 bMagicAtkEle,Ele_Fire,15;
-      bonus bCastrate,-8;
-      autobonus "{ bonus2 bMagicAtkEle,Ele_Fire,20; bonus bCastrate,-10; }",80,5000,BF_MAGIC,"{ specialeffect2 EF_ENERGYCOAT; }";
-      bonus bMatkRate,25; // Tier bonus
-    EquipScript: |
-      deltimer "Uniques::OnRollEquipped";
-      addtimer 1, "Uniques::OnRollEquipped";
-  - Id: 61507
-    AegisName: Ashwing_Bow
-    Name: Ashwing Bow
-    Type: Weapon
-    SubType: Bow
-    Buy: 2500
-    Weight: 600
-    Attack: 175
-    Range: 5
-    Slots: 4
-    Jobs:
-      Archer: true
-      BardDancer: true
-      Hunter: true
-      Rogue: true
-      Thief: true
-    Locations:
-      Both_Hand: true
-    WeaponLevel: 5
-    Refineable: true
-    EquipLevelMin: 108
-    Flags:
-      DropEffect: RED_PILLAR
-    Script: |
-      bonus bDex,3; bonus bBaseAtk,10;
-      bonus bLongAtkRate,8;
-      bonus2 bAddRace,RC_Plant,10; bonus2 bAddRace,RC_Insect,10;
-      bonus bAtkRate,13;
-      autobonus "{ bonus bLongAtkRate,10; bonus bAspdRate,10; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_SIGHT; }";
-    EquipScript: |
-      deltimer "Uniques::OnRollEquipped";
-      addtimer 1, "Uniques::OnRollEquipped";
-  - Id: 61508
-    AegisName: Kindled_Crown
-    Name: Kindled Crown
+      bonus bInt,25; bonus bDex,20;
+      bonus bMatk,120;
+      bonus2 bSkillAtk,"WL_HELLINFERNO",30;
+      autobonus3 "{}",1000,1,"WL_HELLINFERNO","{ callfunc \"F_UniqueEvent\",61506; }";
+      bonus bMatkRate,13; // Tier bonus
+  - Id: 61520
+    AegisName: Rimewalker_Slippers
+    Name: Rimewalker Slippers
     Type: Armor
-    Buy: 20
+    Buy: 3500
     Weight: 400
-    Defense: 14
+    Defense: 27
+    Slots: 1
     Jobs:
       All: true
       Novice: false
       SuperNovice: false
     Locations:
-      Head_Top: true
+      Shoes: true
     ArmorLevel: 1
     Refineable: true
-    View: 45
-    EquipLevelMin: 109
+    EquipLevelMin: 105
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bInt,2;
-      bonus bInt,4; bonus bDex,2;
-      bonus bMatkRate,10;
-      bonus2 bMagicAtkEle,Ele_Fire,15;
-      bonus bCastrate,-8;
-      bonus5 bAutoSpell,"MG_FIREBALL",5,100,BF_MAGIC,1;
-    EquipScript: |
-      deltimer "Uniques::OnRollEquipped";
-      addtimer 1, "Uniques::OnRollEquipped";
-  - Id: 61509
-    AegisName: Heartfire_Plate
-    Name: Heartfire Plate
+      bonus bInt,20; bonus bDex,15;
+      bonus bMaxHP,2000; bonus bSpeedRate,10;
+      bonus2 bSkillAtk,"WL_JACKFROST",20;
+      autobonus3 "{}",1000,1,"WL_JACKFROST","{ callfunc \"F_UniqueEvent\",61520; }";
+      bonus bMaxHPrate,15; // Tier bonus
+  - Id: 61521
+    AegisName: Miasma_Censer
+    Name: Miasma Censer
     Type: Armor
-    Buy: 80000
-    Weight: 4500
-    Defense: 86
-    Jobs:
-      Crusader: true
-      Knight: true
-      Swordman: true
-    Locations:
-      Armor: true
-    ArmorLevel: 1
-    Refineable: true
-    EquipLevelMin: 112
-    Flags:
-      DropEffect: RED_PILLAR
-    Script: |
-      bonus bVit,5; bonus bMaxHPrate,10;
-      bonus2 bSubEle,Ele_Fire,20;
-      bonus bDef,8;
-      bonus bAtkRate,5; bonus bMatkRate,5;
-      bonus5 bAutoSpellWhenHit,"MG_FIREWALL",5,100,BF_WEAPON|BF_SHORT,1;
-    EquipScript: |
-      deltimer "Uniques::OnRollEquipped";
-      addtimer 1, "Uniques::OnRollEquipped";
-  - Id: 61510
-    AegisName: Sunfire_Scarab_Brooch
-    Name: Sunfire Scarab Brooch
-    Type: Armor
-    Buy: 30000
+    Buy: 20000
     Weight: 100
-    Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
-    EquipLevelMin: 113
+    EquipLevelMin: 105
     Refineable: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAgi,2;
-      bonus bLuk,5; bonus bCritical,5;
-      bonus bFlee2,6;
-      bonus2 bSubEle,Ele_Fire,15;
-      bonus bMaxHPrate,12;
-      autobonus "{ bonus bCritical,15; bonus bAtkRate,5; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_SIGHT; }";
+      bonus bInt,25; bonus bDex,20;
+      bonus bMaxHP,1500;
+      autobonus3 "{}",1000,1,"SO_CLOUD_KILL","{ callfunc \"F_UniqueEvent\",61521; }";
       bonus bAllStats,3; // Tier bonus
-    EquipScript: |
-      deltimer "Uniques::OnRollEquipped";
-      addtimer 1, "Uniques::OnRollEquipped";
-  - Id: 61511
-    AegisName: Glasshide_Bulwark
-    Name: Glasshide Bulwark
-    Type: Armor
-    Buy: 56000
-    Weight: 1300
-    Defense: 103
-    Jobs:
-      Crusader: true
-      Knight: true
-      Swordman: true
-    Locations:
-      Left_Hand: true
-    ArmorLevel: 1
-    Refineable: true
-    View: 3
-    EquipLevelMin: 115
-    Flags:
-      DropEffect: RED_PILLAR
-    Script: |
-      bonus bVit,5; bonus bMaxHPrate,8;
-      bonus2 bSubEle,Ele_Earth,15; bonus2 bSubEle,Ele_Wind,15;
-      bonus bShortWeaponDamageReturn,12;
-      bonus bMaxHPrate,12;
-      autobonus2 "{ bonus bDef,50; bonus bMdef,20; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_GUARD; }";
-    EquipScript: |
-      deltimer "Uniques::OnRollEquipped";
-      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61512
     AegisName: Glassmaw_Shroud
     Name: Glassmaw Shroud
     Type: Armor
-    Buy: 32000
-    Weight: 600
+    Buy: 5000
+    Weight: 400
     Defense: 28
     Jobs:
-      Alchemist: true
-      Assassin: true
-      Blacksmith: true
-      Crusader: true
-      Knight: true
-      Merchant: true
-      Rogue: true
-      StarGladiator: true
-      Swordman: true
-      Taekwon: true
-      Thief: true
+      All: true
+      Novice: false
+      SuperNovice: false
     Locations:
       Garment: true
     ArmorLevel: 1
     Refineable: true
-    EquipLevelMin: 116
+    EquipLevelMin: 105
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAgi,3; bonus bFlee,12;
-      bonus2 bSubEle,Ele_Fire,20;
-      bonus2 bSubRace,RC_Formless,15; bonus2 bSubRace,RC_Insect,15;
-      bonus bMaxHPrate,15;
-      bonus5 bAutoSpellWhenHit,"WZ_HEAVENDRIVE",5,100,BF_WEAPON|BF_SHORT,1;
-    EquipScript: |
-      deltimer "Uniques::OnRollEquipped";
-      addtimer 1, "Uniques::OnRollEquipped";
+      bonus bInt,20; bonus bDex,15;
+      bonus bMaxHP,1500; bonus bFlee,30;
+      bonus2 bSkillAtk,"SO_POISON_BUSTER",20;
+      autobonus3 "{}",1000,1,"SO_POISON_BUSTER","{ callfunc \"F_UniqueEvent\",61512; }";
+      bonus bMaxHPrate,6; // Tier bonus
   - Id: 61513
     AegisName: Squall_Wisp_Rod
     Name: Squall Wisp Rod
@@ -24643,19 +24624,16 @@ Body:
       Right_Hand: true
     WeaponLevel: 5
     Refineable: true
-    EquipLevelMin: 117
+    EquipLevelMin: 105
     Flags:
       DropEffect: RED_PILLAR
     Script: |
       bonus bInt,3;
-      bonus bInt,3; bonus bMaxSPrate,5;
-      bonus2 bMagicAtkEle,Ele_Wind,20;
-      bonus bCastrate,-8;
-      bonus5 bAutoSpell,"WZ_JUPITEL",5,100,BF_MAGIC,1;
-      bonus bMatkRate,23; // Tier bonus
-    EquipScript: |
-      deltimer "Uniques::OnRollEquipped";
-      addtimer 1, "Uniques::OnRollEquipped";
+      bonus bInt,25; bonus bDex,20;
+      bonus bMatk,120;
+      bonus2 bVariableCastrate,"SO_PSYCHIC_WAVE",-40;
+      autobonus3 "{}",1000,1,"SO_PSYCHIC_WAVE","{ callfunc \"F_UniqueEvent\",61513; }";
+      bonus bMatkRate,11; // Tier bonus
   - Id: 61514
     AegisName: Stormfang_Greaves
     Name: Stormfang Greaves
@@ -24684,86 +24662,21 @@ Body:
       Shoes: true
     ArmorLevel: 1
     Refineable: true
-    EquipLevelMin: 118
+    EquipLevelMin: 105
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAgi,4; bonus bMaxHPrate,10;
-      bonus bSpeedRate,10;
-      bonus2 bSubEle,Ele_Wind,15;
-      bonus bFlee,15;
-      autobonus2 "{ bonus bAtkRate,10; bonus bAspdRate,10; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_POTION_BERSERK; }";
-    EquipScript: |
-      deltimer "Uniques::OnRollEquipped";
-      addtimer 1, "Uniques::OnRollEquipped";
-  - Id: 61515
-    AegisName: Glasstorm_Pike
-    Name: Glasstorm Pike
-    Type: Weapon
-    SubType: 2hSpear
-    Buy: 51000
-    Weight: 1200
-    Attack: 220
-    Range: 3
-    Slots: 3
-    Jobs:
-      Crusader: true
-      Knight: true
-      Swordman: true
-    Locations:
-      Both_Hand: true
-    WeaponLevel: 5
-    Refineable: true
-    EquipLevelMin: 119
-    Flags:
-      DropEffect: RED_PILLAR
-    Script: |
-      bonus bStr,3; bonus bBaseAtk,20;
-      bonus2 bIgnoreDefRaceRate,RC_All,20;
-      bonus2 bAddSize,Size_Large,10;
-      bonus bAtkRate,20;
-      autobonus "{ bonus bAtkRate,8; bonus bAspdRate,10; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_POTION_BERSERK; }";
-    EquipScript: |
-      deltimer "Uniques::OnRollEquipped";
-      addtimer 1, "Uniques::OnRollEquipped";
-  - Id: 61516
-    AegisName: Sealed_Kings_Blade
-    Name: Sealed King's Blade
-    Type: Weapon
-    SubType: 2hSword
-    Buy: 74000
-    Weight: 2500
-    Attack: 280
-    Range: 1
-    Jobs:
-      Crusader: true
-      Knight: true
-    Locations:
-      Both_Hand: true
-    WeaponLevel: 5
-    Refineable: true
-    EquipLevelMin: 125
-    Flags:
-      DropEffect: RED_PILLAR
-    Script: |
-      bonus bStr,4; bonus bBaseAtk,25;
-      bonus2 bIgnoreDefRaceRate,RC_All,25;
-      bonus2 bAddClass,Class_Boss,12;
-      bonus bAtkRate,20;
-      autobonus "{ bonus bAtkRate,10; bonus bAspdRate,10; }",80,6000,BF_WEAPON,"{ specialeffect2 EF_POTION_BERSERK; }";
-    EquipScript: |
-      deltimer "Uniques::OnRollEquipped";
-      addtimer 1, "Uniques::OnRollEquipped";
-  - Id: 61517
-    AegisName: Night_Nurses_Lamp
-    Name: Night Nurse's Lamp
+      bonus bDex,20; bonus bAgi,15;
+      bonus bMaxHP,2000; bonus bSpeedRate,10;
+      bonus2 bSkillAtk,"RA_WUGSTRIKE",20;
+      autobonus3 "{}",1000,1,"RA_WUGSTRIKE","{ callfunc \"F_UniqueEvent\",61514; }";
+      bonus bMaxHPrate,15; // Tier bonus
+  - Id: 61522
+    AegisName: Stillwater_Quiver
+    Name: Stillwater Quiver
     Type: Armor
-    Buy: 30000
+    Buy: 20000
     Weight: 100
-    Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
@@ -24772,13 +24685,675 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
+      bonus bDex,25; bonus bAgi,20;
+      bonus bMaxHP,1500;
+      autobonus3 "{}",1000,1,"RA_AIMEDBOLT","{ callfunc \"F_UniqueEvent\",61522; }";
+      bonus2 bVariableCastrate,"RA_AIMEDBOLT",-15*@charge61522;
+      bonus2 bSkillDelay,"RA_AIMEDBOLT",-300*@charge61522;
+      if (getrefine() >= 15) bonus2 bSkillAtk,"RA_AIMEDBOLT",3*@charge61522;
+      bonus bAllStats,1; // Tier bonus
+  - Id: 61507
+    AegisName: Ashwing_Bow
+    Name: Ashwing Bow
+    Type: Weapon
+    SubType: Bow
+    Buy: 2500
+    Weight: 600
+    Attack: 170
+    Range: 5
+    Slots: 4
+    Jobs:
+      Archer: true
+      BardDancer: true
+      Hunter: true
+      Rogue: true
+      Thief: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 5
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,25; bonus bAgi,20;
+      bonus bBaseAtk,120;
+      bonus2 bSkillAtk,"RA_ARROWSTORM",30;
+      autobonus3 "{}",1000,1,"RA_ARROWSTORM","{ callfunc \"F_UniqueEvent\",61507; }";
+      bonus bAtkRate,13; // Tier bonus
+  - Id: 61523
+    AegisName: Wayfarers_Refrain
+    Name: Wayfarer's Refrain
+    Type: Weapon
+    SubType: Musical
+    Buy: 24500
+    Weight: 500
+    Attack: 150
+    Range: 1
+    Slots: 2
+    Jobs:
+      BardDancer: true
+    Gender: Male
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 5
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,25; bonus bAgi,20;
+      bonus bBaseAtk,120;
+      bonus2 bSkillAtk,"BA_MUSICALSTRIKE",30;
+      autobonus3 "{}",1000,1,"BA_MUSICALSTRIKE","{ callfunc \"F_UniqueEvent\",61523; }";
+      bonus bAtkRate,13; // Tier bonus
+  - Id: 61524
+    AegisName: Crown_of_Answering_Halls
+    Name: Crown of Answering Halls
+    Type: Armor
+    Buy: 20
+    Weight: 400
+    Defense: 14
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 45
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
       bonus bInt,2;
-      bonus bAllStats,4;
+      bonus bInt,20; bonus bDex,15;
+      bonus bMaxHP,1500; bonus bMaxSP,250;
+      bonus2 bSkillAtk,"WM_GREAT_ECHO",20;
+      autobonus3 "{}",1000,1,"WM_GREAT_ECHO","{ callfunc \"F_UniqueEvent\",61524; }";
+      bonus bMaxHPrate,13; // Tier bonus
+  - Id: 61525
+    AegisName: Tremolo_Locket
+    Name: Tremolo Locket
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 105
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,25; bonus bDex,20;
+      bonus bMaxHP,1500;
+      autobonus3 "{}",1000,1,"WM_REVERBERATION","{ callfunc \"F_UniqueEvent\",61525; }";
+      bonus bAllStats,3; // Tier bonus
+  - Id: 61526
+    AegisName: Serpents_Cadence
+    Name: Serpent's Cadence
+    Type: Weapon
+    SubType: Whip
+    Buy: 17500
+    Weight: 1000
+    Attack: 145
+    Range: 2
+    Slots: 3
+    Jobs:
+      BardDancer: true
+    Gender: Female
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 5
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,25; bonus bAgi,20;
+      bonus bBaseAtk,120;
+      bonus2 bSkillAtk,"DC_THROWARROW",30;
+      autobonus3 "{}",1000,1,"DC_THROWARROW","{ callfunc \"F_UniqueEvent\",61526; }";
+      bonus bAspdRate,2*@charge61526; bonus bFlee,6*@charge61526;
+      bonus bAtkRate,5; // Tier bonus
+  - Id: 61527
+    AegisName: Veil_of_the_Last_Encore
+    Name: Veil of the Last Encore
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 28
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,20; bonus bDex,15;
+      bonus bMaxHP,1500; bonus bFlee,30;
+      bonus2 bSkillAtk,"WM_GREAT_ECHO",20;
+      autobonus3 "{}",1000,1,"WM_GREAT_ECHO","{ callfunc \"F_UniqueEvent\",61527; }";
+      bonus bMaxHPrate,6; // Tier bonus
+  - Id: 61528
+    AegisName: Quakestep_Slippers
+    Name: Quakestep Slippers
+    Type: Armor
+    Buy: 3500
+    Weight: 400
+    Defense: 27
+    Slots: 1
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,20; bonus bDex,15;
+      bonus bMaxHP,2000; bonus bSpeedRate,10;
+      bonus2 bSkillAtk,"WM_REVERBERATION",20;
+      autobonus3 "{}",1000,1,"WM_REVERBERATION","{ callfunc \"F_UniqueEvent\",61528; }";
+      bonus bMaxHPrate,15; // Tier bonus
+  - Id: 61510
+    AegisName: Sunfire_Scarab_Brooch
+    Name: Sunfire Scarab Brooch
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 105
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,25; bonus bDex,20;
+      bonus bMaxHP,1500;
+      bonus2 bSkillAtk,"AB_JUDEX",20;
+      autobonus3 "{}",1000,1,"AB_JUDEX","{ callfunc \"F_UniqueEvent\",61510; }";
+      bonus bAllStats,3; // Tier bonus
+  - Id: 61529
+    AegisName: Halo_of_the_Ninth_Choir
+    Name: Halo of the Ninth Choir
+    Type: Armor
+    Buy: 20
+    Weight: 400
+    Defense: 14
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 38
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      bonus bInt,20; bonus bDex,15;
+      bonus bMaxHP,1500; bonus bMaxSP,250;
+      bonus bNoGemStone;
+      bonus2 bSkillAtk,"AB_ADORAMUS",20;
+      autobonus3 "{}",1000,1,"AB_ADORAMUS","{ callfunc \"F_UniqueEvent\",61529; }";
+      bonus bMaxHPrate,10; // Tier bonus
+  - Id: 61530
+    AegisName: Twinlight_Gavel
+    Name: Twinlight Gavel
+    Type: Weapon
+    SubType: Mace
+    Buy: 16000
+    Weight: 900
+    Attack: 200
+    Range: 1
+    Slots: 2
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Swordman: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 5
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,25; bonus bInt,20;
+      bonus bBaseAtk,120;
+      bonus2 bMagicAtkEle,Ele_Holy,20;
+      autobonus "{}",200,1,BF_WEAPON|BF_NORMAL,"{ callfunc \"F_UniqueEvent\",61530; }";
+      bonus bAtkRate,9; // Tier bonus
+  - Id: 61531
+    AegisName: Dragonspine_Fists
+    Name: Dragonspine Fists
+    Type: Weapon
+    SubType: Knuckle
+    Buy: 58000
+    Weight: 500
+    Attack: 190
+    Range: 1
+    Slots: 1
+    Jobs:
+      Monk: true
+      Priest: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 5
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,25; bonus bAgi,20;
+      bonus bBaseAtk,120;
+      bonus2 bSkillAtk,"SR_DRAGONCOMBO",20;
+      autobonus3 "{}",1000,1,"SR_DRAGONCOMBO","{ callfunc \"F_UniqueEvent\",61531; }";
+      bonus bAtkRate,13; // Tier bonus
+  - Id: 61532
+    AegisName: Thunderhead_Beads
+    Name: Thunderhead Beads
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 105
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,25; bonus bDex,20;
+      bonus bMaxHP,1500;
+      bonus2 bSkillAtk,"SR_RIDEINLIGHTNING",20;
+      autobonus3 "{}",1000,1,"SR_RIDEINLIGHTNING","{ callfunc \"F_UniqueEvent\",61532; }";
+      bonus bAllStats,3; // Tier bonus
+  - Id: 61533
+    AegisName: Hellgate_Sandals
+    Name: Hellgate Sandals
+    Type: Armor
+    Buy: 3500
+    Weight: 400
+    Defense: 27
+    Slots: 1
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,20; bonus bDex,15;
+      bonus bMaxHP,2000; bonus bSpeedRate,10;
+      bonus2 bVariableCastrate,"SR_GATEOFHELL",-30;
+      autobonus3 "{}",1000,1,"SR_GATEOFHELL","{ callfunc \"F_UniqueEvent\",61533; }";
+      bonus bMaxHPrate,12; // Tier bonus
+  - Id: 61534
+    AegisName: Foundrys_Verdict
+    Name: Foundry's Verdict
+    Type: Weapon
+    SubType: 2hAxe
+    Buy: 15500
+    Weight: 2000
+    Attack: 230
+    Range: 1
+    Slots: 3
+    Jobs:
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Swordman: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 5
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,25; bonus bDex,20;
+      bonus bBaseAtk,120;
+      bonus2 bSkillAtk,"NC_POWERSWING",20;
+      autobonus3 "{}",1000,1,"NC_POWERSWING","{ callfunc \"F_UniqueEvent\",61534; }";
+      bonus bAtkRate,13; // Tier bonus
+  - Id: 61535
+    AegisName: Piston_Harness
+    Name: Piston Harness
+    Type: Armor
+    Buy: 22000
+    Weight: 1200
+    Defense: 86
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,20; bonus bVit,20;
+      bonus bMaxHP,2000; bonus bMdef,15;
+      autobonus3 "{}",1000,1,"NC_BOOSTKNUCKLE","{ callfunc \"F_UniqueEvent\",61535; }";
+      bonus2 bSkillAtk,"NC_BOOSTKNUCKLE",4*@charge61535;
+      if (getrefine() >= 15) bonus bAspdRate,@charge61535;
+  - Id: 61536
+    AegisName: Bombardiers_Cowl
+    Name: Bombardier's Cowl
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 28
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,20; bonus bDex,15;
+      bonus bMaxHP,1500; bonus bFlee,30;
+      bonus2 bSkillAtk,"NC_ARMSCANNON",20;
+      autobonus3 "{}",1000,1,"NC_ARMSCANNON","{ callfunc \"F_UniqueEvent\",61536; }";
+      bonus bMaxHPrate,6; // Tier bonus
+  - Id: 61511
+    AegisName: Glasshide_Bulwark
+    Name: Glasshide Bulwark
+    Type: Armor
+    Buy: 56000
+    Weight: 1300
+    Defense: 103
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 3
+    EquipLevelMin: 105
+    Jobs:
+      Alchemist: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,20; bonus bStr,20;
+      bonus bMaxHP,2000; bonus bMdef,15;
+      bonus2 bSkillCooldown,"GN_CART_TORNADO",-500;
+      autobonus3 "{}",1000,1,"GN_CART_TORNADO","{ callfunc \"F_UniqueEvent\",61511; }";
+  - Id: 61537
+    AegisName: Powderkeg_Satchel
+    Name: Powderkeg Satchel
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 105
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,25; bonus bInt,20;
+      bonus bMaxHP,1500;
+      bonus2 bSkillAtk,"GN_CARTCANNON",20;
+      autobonus3 "{}",1000,1,"GN_CARTCANNON","{ callfunc \"F_UniqueEvent\",61537; }";
+      bonus bAllStats,3; // Tier bonus
+  - Id: 61538
+    AegisName: Briarmothers_Wreath
+    Name: Briarmother's Wreath
+    Type: Armor
+    Buy: 20
+    Weight: 400
+    Defense: 14
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 4
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      bonus bInt,20; bonus bDex,15;
+      bonus bMaxHP,1500; bonus bMaxSP,250;
+      bonus2 bVariableCastrate,"GN_CRAZYWEED",-30;
+      autobonus3 "{}",1000,1,"GN_CRAZYWEED","{ callfunc \"F_UniqueEvent\",61538; }";
+      bonus bMaxHPrate,10; // Tier bonus
+  - Id: 61539
+    AegisName: Nightglass_Talons
+    Name: Nightglass Talons
+    Type: Weapon
+    SubType: Katar
+    Buy: 19500
+    Weight: 800
+    Attack: 180
+    Range: 1
+    Slots: 2
+    Jobs:
+      Assassin: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 5
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,25; bonus bAgi,20;
+      bonus bBaseAtk,120;
+      bonus2 bSkillAtk,"GC_CROSSIMPACT",15;
+      autobonus3 "{}",1000,1,"GC_CROSSIMPACT","{ callfunc \"F_UniqueEvent\",61539; }";
+      bonus bAtkRate,14; // Tier bonus
+  - Id: 61505
+    AegisName: Embersilk_Shawl
+    Name: Embersilk Shawl
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 28
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,20; bonus bAgi,15;
+      bonus bMaxHP,1500; bonus bFlee,30;
+      bonus2 bSkillAtk,"GC_ROLLINGCUTTER",30;
+      autobonus3 "{}",1000,1,"GC_ROLLINGCUTTER","{ callfunc \"F_UniqueEvent\",61505; }";
+      bonus bMaxHPrate,5; // Tier bonus
+  - Id: 61540
+    AegisName: Rippers_Stride
+    Name: Ripper's Stride
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 27
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Gunslinger: true
+      Hunter: true
+      Knight: true
+      Merchant: true
+      Rebellion: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,20; bonus bAgi,15;
+      bonus bMaxHP,2000; bonus bSpeedRate,10;
+      bonus2 bSkillAtk,"GC_CROSSRIPPERSLASHER",20;
+      autobonus3 "{}",1000,1,"GC_CROSSRIPPERSLASHER","{ callfunc \"F_UniqueEvent\",61540; }";
+      bonus bMaxHPrate,15; // Tier bonus
+  - Id: 61541
+    AegisName: Tricksters_Recurve
+    Name: Trickster's Recurve
+    Type: Weapon
+    SubType: Bow
+    Buy: 2500
+    Weight: 600
+    Attack: 170
+    Range: 5
+    Slots: 4
+    Jobs:
+      Archer: true
+      BardDancer: true
+      Hunter: true
+      Rogue: true
+      Thief: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 5
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,25; bonus bAgi,20;
+      bonus bBaseAtk,120;
+      bonus2 bSkillAtk,"SC_TRIANGLESHOT",15;
+      autobonus3 "{}",1000,1,"SC_TRIANGLESHOT","{ callfunc \"F_UniqueEvent\",61541; }";
+      bonus bAtkRate,14; // Tier bonus
+  - Id: 61542
+    AegisName: Menaces_Grin
+    Name: Menace's Grin
+    Type: Armor
+    Buy: 20
+    Weight: 400
+    Defense: 14
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 105
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      bonus bStr,20; bonus bAgi,15;
+      bonus bMaxHP,1500; bonus bMaxSP,250;
+      bonus2 bSkillAtk,"SC_FATALMENACE",30;
+      autobonus3 "{}",1000,1,"SC_FATALMENACE","{ callfunc \"F_UniqueEvent\",61542; }";
+      bonus bMaxHPrate,12; // Tier bonus
+  - Id: 61503
+    AegisName: Molten_Hares_Foot
+    Name: Molten Hare's Foot
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 105
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,25; bonus bAgi,20;
+      bonus bMaxHP,1500;
+      bonus2 bSkillCooldown,"SC_FEINTBOMB",-2000;
+      autobonus3 "{}",1000,1,"SC_FEINTBOMB","{ callfunc \"F_UniqueEvent\",61503; }";
+      bonus bAllStats,3; // Tier bonus
+  - Id: 61517
+    AegisName: Night_Nurses_Lamp
+    Name: Night Nurse's Lamp
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 105
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,8; bonus bAtkRate,8; bonus bMatkRate,8;
       bonus bMaxHPrate,10; bonus bMaxSPrate,10;
       if (@pillarnear) { bonus bNoCastCancel; bonus bAtkRate,10; bonus bMatkRate,10; }
-    EquipScript: |
-      deltimer "Uniques::OnRollEquipped";
-      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61192
     AegisName: Second_Wind_Sash
     Name: Second Wind Sash
@@ -43879,6 +44454,7 @@ Body:
       bonus2 bSubEle,Ele_Ghost,10;
       bonus2 bSubRace,RC_Undead,10;
       bonus2 bResEff,Eff_Blind,3000; bonus2 bResEff,Eff_Curse,3000;
+      autobonus2 "{ bonus bDefEle,Ele_Ghost; }",100,5000,BF_WEAPON|BF_MAGIC;
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -43908,6 +44484,7 @@ Body:
       bonus2 bSubEle,Ele_Ghost,10;
       bonus2 bSubRace,RC_Undead,10;
       bonus2 bResEff,Eff_Blind,3000; bonus2 bResEff,Eff_Curse,3000;
+      autobonus2 "{ bonus bDefEle,Ele_Ghost; }",100,5000,BF_WEAPON|BF_MAGIC;
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -62271,66 +62848,288 @@ Body:
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
-  - Id: 685031
-    AegisName: Molten_Hares_Foot_S1
-    Original: Molten_Hares_Foot
-    Name: Molten Hare's Foot
-    Type: Armor
-    Buy: 30000
-    Weight: 100
+  - Id: 685161
+    AegisName: Sealed_Kings_Blade_S1
+    Original: Sealed_Kings_Blade
+    Name: Sealed King's Blade
+    Type: Weapon
+    SubType: 2hSword
+    Buy: 74000
+    Weight: 2500
+    Attack: 225
+    Range: 1
     Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
+      Crusader: true
+      Knight: true
     Slots: 1
     Locations:
-      Both_Accessory: true
-    ArmorLevel: 1
-    EquipLevelMin: 106
+      Both_Hand: true
+    WeaponLevel: 5
     Refineable: true
+    EquipLevelMin: 105
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAgi,2;
-      bonus bLuk,5; bonus bFlee2,5;
-      bonus bCritical,8;
-      bonus2 bSubEle,Ele_Fire,15;
-      bonus bMaxHPrate,12;
-      autobonus2 "{ bonus bFlee,30; bonus bSpeedRate,25; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_INCAGILITY; }";
-      bonus bAllStats,3; // Tier bonus
-    EquipScript: |
-      deltimer "Uniques::OnRollEquipped";
-      addtimer 1, "Uniques::OnRollEquipped";
-  - Id: 685032
-    AegisName: Molten_Hares_Foot_S2
-    Original: Molten_Hares_Foot
-    Name: Molten Hare's Foot
-    Type: Armor
-    Buy: 30000
-    Weight: 100
+      bonus bStr,25; bonus bAgi,20;
+      bonus bBaseAtk,120;
+      bonus2 bSkillAtk,"RK_SONICWAVE",30;
+      autobonus3 "{}",1000,1,"RK_SONICWAVE","{ callfunc \"F_UniqueEvent\",61516; }";
+      bonus bAtkRate,13; // Tier bonus
+  - Id: 685162
+    AegisName: Sealed_Kings_Blade_S2
+    Original: Sealed_Kings_Blade
+    Name: Sealed King's Blade
+    Type: Weapon
+    SubType: 2hSword
+    Buy: 74000
+    Weight: 2500
+    Attack: 225
+    Range: 1
     Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
+      Crusader: true
+      Knight: true
     Slots: 2
     Locations:
-      Both_Accessory: true
-    ArmorLevel: 1
-    EquipLevelMin: 106
+      Both_Hand: true
+    WeaponLevel: 5
     Refineable: true
+    EquipLevelMin: 105
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAgi,2;
-      bonus bLuk,5; bonus bFlee2,5;
-      bonus bCritical,8;
-      bonus2 bSubEle,Ele_Fire,15;
-      bonus bMaxHPrate,12;
-      autobonus2 "{ bonus bFlee,30; bonus bSpeedRate,25; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_INCAGILITY; }";
-      bonus bAllStats,3; // Tier bonus
-    EquipScript: |
-      deltimer "Uniques::OnRollEquipped";
-      addtimer 1, "Uniques::OnRollEquipped";
+      bonus bStr,25; bonus bAgi,20;
+      bonus bBaseAtk,120;
+      bonus2 bSkillAtk,"RK_SONICWAVE",30;
+      autobonus3 "{}",1000,1,"RK_SONICWAVE","{ callfunc \"F_UniqueEvent\",61516; }";
+      bonus bAtkRate,13; // Tier bonus
+  - Id: 685163
+    AegisName: Sealed_Kings_Blade_S3
+    Original: Sealed_Kings_Blade
+    Name: Sealed King's Blade
+    Type: Weapon
+    SubType: 2hSword
+    Buy: 74000
+    Weight: 2500
+    Attack: 225
+    Range: 1
+    Jobs:
+      Crusader: true
+      Knight: true
+    Slots: 3
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 5
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,25; bonus bAgi,20;
+      bonus bBaseAtk,120;
+      bonus2 bSkillAtk,"RK_SONICWAVE",30;
+      autobonus3 "{}",1000,1,"RK_SONICWAVE","{ callfunc \"F_UniqueEvent\",61516; }";
+      bonus bAtkRate,13; // Tier bonus
+  - Id: 685164
+    AegisName: Sealed_Kings_Blade_S4
+    Original: Sealed_Kings_Blade
+    Name: Sealed King's Blade
+    Type: Weapon
+    SubType: 2hSword
+    Buy: 74000
+    Weight: 2500
+    Attack: 225
+    Range: 1
+    Jobs:
+      Crusader: true
+      Knight: true
+    Slots: 4
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 5
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,25; bonus bAgi,20;
+      bonus bBaseAtk,120;
+      bonus2 bSkillAtk,"RK_SONICWAVE",30;
+      autobonus3 "{}",1000,1,"RK_SONICWAVE","{ callfunc \"F_UniqueEvent\",61516; }";
+      bonus bAtkRate,13; // Tier bonus
+  - Id: 685154
+    AegisName: Glasstorm_Pike_S4
+    Original: Glasstorm_Pike
+    Name: Glasstorm Pike
+    Type: Weapon
+    SubType: 2hSpear
+    Buy: 51000
+    Weight: 1200
+    Attack: 220
+    Range: 3
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 4
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 5
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,25; bonus bAgi,20;
+      bonus bBaseAtk,120;
+      bonus2 bSkillAtk,"RK_WINDCUTTER",30;
+      autobonus3 "{}",1000,1,"RK_WINDCUTTER","{ callfunc \"F_UniqueEvent\",61515; }";
+      bonus bAtkRate,13; // Tier bonus
+  - Id: 685091
+    AegisName: Heartfire_Plate_S1
+    Original: Heartfire_Plate
+    Name: Heartfire Plate
+    Type: Armor
+    Buy: 80000
+    Weight: 4500
+    Defense: 86
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 1
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,20; bonus bVit,20;
+      bonus bMaxHP,2000; bonus bMdef,15;
+      bonus2 bSkillAtk,"RK_IGNITIONBREAK",20;
+      bonus2 bSkillCooldown,"RK_IGNITIONBREAK",-500;
+      autobonus3 "{}",1000,1,"RK_IGNITIONBREAK","{ callfunc \"F_UniqueEvent\",61509; }";
+  - Id: 685092
+    AegisName: Heartfire_Plate_S2
+    Original: Heartfire_Plate
+    Name: Heartfire Plate
+    Type: Armor
+    Buy: 80000
+    Weight: 4500
+    Defense: 86
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 2
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,20; bonus bVit,20;
+      bonus bMaxHP,2000; bonus bMdef,15;
+      bonus2 bSkillAtk,"RK_IGNITIONBREAK",20;
+      bonus2 bSkillCooldown,"RK_IGNITIONBREAK",-500;
+      autobonus3 "{}",1000,1,"RK_IGNITIONBREAK","{ callfunc \"F_UniqueEvent\",61509; }";
+  - Id: 685093
+    AegisName: Heartfire_Plate_S3
+    Original: Heartfire_Plate
+    Name: Heartfire Plate
+    Type: Armor
+    Buy: 80000
+    Weight: 4500
+    Defense: 86
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 3
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,20; bonus bVit,20;
+      bonus bMaxHP,2000; bonus bMdef,15;
+      bonus2 bSkillAtk,"RK_IGNITIONBREAK",20;
+      bonus2 bSkillCooldown,"RK_IGNITIONBREAK",-500;
+      autobonus3 "{}",1000,1,"RK_IGNITIONBREAK","{ callfunc \"F_UniqueEvent\",61509; }";
+  - Id: 685191
+    AegisName: Bannerets_Mantle_S1
+    Original: Bannerets_Mantle
+    Name: Banneret's Mantle
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 28
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,20; bonus bVit,15;
+      bonus bMaxHP,1500; bonus bFlee,30;
+      bonus2 bSkillDelay,"LG_OVERBRAND",-500;
+      autobonus3 "{}",1000,1,"LG_OVERBRAND","{ callfunc \"F_UniqueEvent\",61519; }";
+      bonus bMaxHPrate,3; // Tier bonus
+  - Id: 685192
+    AegisName: Bannerets_Mantle_S2
+    Original: Bannerets_Mantle
+    Name: Banneret's Mantle
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 28
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,20; bonus bVit,15;
+      bonus bMaxHP,1500; bonus bFlee,30;
+      bonus2 bSkillDelay,"LG_OVERBRAND",-500;
+      autobonus3 "{}",1000,1,"LG_OVERBRAND","{ callfunc \"F_UniqueEvent\",61519; }";
+      bonus bMaxHPrate,3; // Tier bonus
   - Id: 685041
     AegisName: Slagtusk_Guard_S1
     Original: Slagtusk_Guard
@@ -62349,18 +63148,14 @@ Body:
     ArmorLevel: 1
     Refineable: true
     View: 3
-    EquipLevelMin: 108
+    EquipLevelMin: 105
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bVit,4; bonus bMaxHPrate,8;
-      bonus2 bSubEle,Ele_Fire,15; bonus2 bSubEle,Ele_Earth,15;
-      bonus bShortWeaponDamageReturn,10;
-      bonus bMaxHPrate,12;
-      autobonus2 "{ bonus2 bSubRace,RC_All,15; bonus bNoKnockback; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_GUARD; }";
-    EquipScript: |
-      deltimer "Uniques::OnRollEquipped";
-      addtimer 1, "Uniques::OnRollEquipped";
+      bonus bVit,20; bonus bStr,20;
+      bonus bMaxHP,2000; bonus bMdef,15;
+      bonus2 bSkillAtk,"LG_BANISHINGPOINT",20;
+      autobonus3 "{}",1000,1,"LG_BANISHINGPOINT","{ callfunc \"F_UniqueEvent\",61504; }";
   - Id: 685042
     AegisName: Slagtusk_Guard_S2
     Original: Slagtusk_Guard
@@ -62379,18 +63174,14 @@ Body:
     ArmorLevel: 1
     Refineable: true
     View: 3
-    EquipLevelMin: 108
+    EquipLevelMin: 105
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bVit,4; bonus bMaxHPrate,8;
-      bonus2 bSubEle,Ele_Fire,15; bonus2 bSubEle,Ele_Earth,15;
-      bonus bShortWeaponDamageReturn,10;
-      bonus bMaxHPrate,12;
-      autobonus2 "{ bonus2 bSubRace,RC_All,15; bonus bNoKnockback; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_GUARD; }";
-    EquipScript: |
-      deltimer "Uniques::OnRollEquipped";
-      addtimer 1, "Uniques::OnRollEquipped";
+      bonus bVit,20; bonus bStr,20;
+      bonus bMaxHP,2000; bonus bMdef,15;
+      bonus2 bSkillAtk,"LG_BANISHINGPOINT",20;
+      autobonus3 "{}",1000,1,"LG_BANISHINGPOINT","{ callfunc \"F_UniqueEvent\",61504; }";
   - Id: 685043
     AegisName: Slagtusk_Guard_S3
     Original: Slagtusk_Guard
@@ -62409,92 +63200,72 @@ Body:
     ArmorLevel: 1
     Refineable: true
     View: 3
-    EquipLevelMin: 108
+    EquipLevelMin: 105
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bVit,4; bonus bMaxHPrate,8;
-      bonus2 bSubEle,Ele_Fire,15; bonus2 bSubEle,Ele_Earth,15;
-      bonus bShortWeaponDamageReturn,10;
-      bonus bMaxHPrate,12;
-      autobonus2 "{ bonus2 bSubRace,RC_All,15; bonus bNoKnockback; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_GUARD; }";
-    EquipScript: |
-      deltimer "Uniques::OnRollEquipped";
-      addtimer 1, "Uniques::OnRollEquipped";
-  - Id: 685051
-    AegisName: Embersilk_Shawl_S1
-    Original: Embersilk_Shawl
-    Name: Embersilk Shawl
+      bonus bVit,20; bonus bStr,20;
+      bonus bMaxHP,2000; bonus bMdef,15;
+      bonus2 bSkillAtk,"LG_BANISHINGPOINT",20;
+      autobonus3 "{}",1000,1,"LG_BANISHINGPOINT","{ callfunc \"F_UniqueEvent\",61504; }";
+  - Id: 685081
+    AegisName: Kindled_Crown_S1
+    Original: Kindled_Crown
+    Name: Kindled Crown
     Type: Armor
-    Buy: 32000
-    Weight: 600
-    Defense: 28
+    Buy: 20
+    Weight: 400
+    Defense: 14
     Jobs:
-      Alchemist: true
-      Assassin: true
-      Blacksmith: true
-      Crusader: true
-      Knight: true
-      Merchant: true
-      Rogue: true
-      StarGladiator: true
-      Swordman: true
-      Taekwon: true
-      Thief: true
+      All: true
+      Novice: false
+      SuperNovice: false
     Slots: 1
     Locations:
-      Garment: true
+      Head_Top: true
     ArmorLevel: 1
     Refineable: true
-    EquipLevelMin: 109
+    View: 45
+    EquipLevelMin: 105
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAgi,3; bonus bFlee,12;
-      bonus2 bSubEle,Ele_Fire,20;
-      bonus2 bSubRace,RC_Insect,20;
-      bonus bMaxHPrate,15;
-      bonus5 bAutoSpellWhenHit,"PF_SPIDERWEB",1,100,BF_WEAPON|BF_SHORT,1;
-    EquipScript: |
-      deltimer "Uniques::OnRollEquipped";
-      addtimer 1, "Uniques::OnRollEquipped";
-  - Id: 685052
-    AegisName: Embersilk_Shawl_S2
-    Original: Embersilk_Shawl
-    Name: Embersilk Shawl
+      bonus bInt,2;
+      bonus bInt,20; bonus bDex,15;
+      bonus bMaxHP,1500; bonus bMaxSP,250;
+      autobonus3 "{}",1000,1,"WL_SOULEXPANSION","{ callfunc \"F_UniqueEvent\",61508; }";
+      bonus2 bVariableCastrate,"WL_SOULEXPANSION",-10*@charge61508;
+      if (getrefine() >= 15) bonus2 bSkillAtk,"WL_SOULEXPANSION",2*@charge61508;
+      bonus bMaxHPrate,5; // Tier bonus
+  - Id: 685082
+    AegisName: Kindled_Crown_S2
+    Original: Kindled_Crown
+    Name: Kindled Crown
     Type: Armor
-    Buy: 32000
-    Weight: 600
-    Defense: 28
+    Buy: 20
+    Weight: 400
+    Defense: 14
     Jobs:
-      Alchemist: true
-      Assassin: true
-      Blacksmith: true
-      Crusader: true
-      Knight: true
-      Merchant: true
-      Rogue: true
-      StarGladiator: true
-      Swordman: true
-      Taekwon: true
-      Thief: true
+      All: true
+      Novice: false
+      SuperNovice: false
     Slots: 2
     Locations:
-      Garment: true
+      Head_Top: true
     ArmorLevel: 1
     Refineable: true
-    EquipLevelMin: 109
+    View: 45
+    EquipLevelMin: 105
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAgi,3; bonus bFlee,12;
-      bonus2 bSubEle,Ele_Fire,20;
-      bonus2 bSubRace,RC_Insect,20;
-      bonus bMaxHPrate,15;
-      bonus5 bAutoSpellWhenHit,"PF_SPIDERWEB",1,100,BF_WEAPON|BF_SHORT,1;
-    EquipScript: |
-      deltimer "Uniques::OnRollEquipped";
-      addtimer 1, "Uniques::OnRollEquipped";
+      bonus bInt,2;
+      bonus bInt,20; bonus bDex,15;
+      bonus bMaxHP,1500; bonus bMaxSP,250;
+      autobonus3 "{}",1000,1,"WL_SOULEXPANSION","{ callfunc \"F_UniqueEvent\",61508; }";
+      bonus2 bVariableCastrate,"WL_SOULEXPANSION",-10*@charge61508;
+      if (getrefine() >= 15) bonus2 bSkillAtk,"WL_SOULEXPANSION",2*@charge61508;
+      bonus bMaxHPrate,5; // Tier bonus
   - Id: 685062
     AegisName: Cinderdrop_Wand_S2
     Original: Cinderdrop_Wand
@@ -62519,19 +63290,16 @@ Body:
       Right_Hand: true
     WeaponLevel: 5
     Refineable: true
-    EquipLevelMin: 106
+    EquipLevelMin: 105
     Flags:
       DropEffect: RED_PILLAR
     Script: |
       bonus bInt,3;
-      bonus bInt,3; bonus bMaxSPrate,5;
-      bonus2 bMagicAtkEle,Ele_Fire,15;
-      bonus bCastrate,-8;
-      autobonus "{ bonus2 bMagicAtkEle,Ele_Fire,20; bonus bCastrate,-10; }",80,5000,BF_MAGIC,"{ specialeffect2 EF_ENERGYCOAT; }";
-      bonus bMatkRate,25; // Tier bonus
-    EquipScript: |
-      deltimer "Uniques::OnRollEquipped";
-      addtimer 1, "Uniques::OnRollEquipped";
+      bonus bInt,25; bonus bDex,20;
+      bonus bMatk,120;
+      bonus2 bSkillAtk,"WL_HELLINFERNO",30;
+      autobonus3 "{}",1000,1,"WL_HELLINFERNO","{ callfunc \"F_UniqueEvent\",61506; }";
+      bonus bMatkRate,13; // Tier bonus
   - Id: 685063
     AegisName: Cinderdrop_Wand_S3
     Original: Cinderdrop_Wand
@@ -62556,19 +63324,16 @@ Body:
       Right_Hand: true
     WeaponLevel: 5
     Refineable: true
-    EquipLevelMin: 106
+    EquipLevelMin: 105
     Flags:
       DropEffect: RED_PILLAR
     Script: |
       bonus bInt,3;
-      bonus bInt,3; bonus bMaxSPrate,5;
-      bonus2 bMagicAtkEle,Ele_Fire,15;
-      bonus bCastrate,-8;
-      autobonus "{ bonus2 bMagicAtkEle,Ele_Fire,20; bonus bCastrate,-10; }",80,5000,BF_MAGIC,"{ specialeffect2 EF_ENERGYCOAT; }";
-      bonus bMatkRate,25; // Tier bonus
-    EquipScript: |
-      deltimer "Uniques::OnRollEquipped";
-      addtimer 1, "Uniques::OnRollEquipped";
+      bonus bInt,25; bonus bDex,20;
+      bonus bMatk,120;
+      bonus2 bSkillAtk,"WL_HELLINFERNO",30;
+      autobonus3 "{}",1000,1,"WL_HELLINFERNO","{ callfunc \"F_UniqueEvent\",61506; }";
+      bonus bMatkRate,13; // Tier bonus
   - Id: 685064
     AegisName: Cinderdrop_Wand_S4
     Original: Cinderdrop_Wand
@@ -62593,392 +63358,134 @@ Body:
       Right_Hand: true
     WeaponLevel: 5
     Refineable: true
-    EquipLevelMin: 106
+    EquipLevelMin: 105
     Flags:
       DropEffect: RED_PILLAR
     Script: |
       bonus bInt,3;
-      bonus bInt,3; bonus bMaxSPrate,5;
-      bonus2 bMagicAtkEle,Ele_Fire,15;
-      bonus bCastrate,-8;
-      autobonus "{ bonus2 bMagicAtkEle,Ele_Fire,20; bonus bCastrate,-10; }",80,5000,BF_MAGIC,"{ specialeffect2 EF_ENERGYCOAT; }";
-      bonus bMatkRate,25; // Tier bonus
-    EquipScript: |
-      deltimer "Uniques::OnRollEquipped";
-      addtimer 1, "Uniques::OnRollEquipped";
-  - Id: 685081
-    AegisName: Kindled_Crown_S1
-    Original: Kindled_Crown
-    Name: Kindled Crown
+      bonus bInt,25; bonus bDex,20;
+      bonus bMatk,120;
+      bonus2 bSkillAtk,"WL_HELLINFERNO",30;
+      autobonus3 "{}",1000,1,"WL_HELLINFERNO","{ callfunc \"F_UniqueEvent\",61506; }";
+      bonus bMatkRate,13; // Tier bonus
+  - Id: 685202
+    AegisName: Rimewalker_Slippers_S2
+    Original: Rimewalker_Slippers
+    Name: Rimewalker Slippers
     Type: Armor
-    Buy: 20
+    Buy: 3500
     Weight: 400
-    Defense: 14
-    Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
-    Slots: 1
-    Locations:
-      Head_Top: true
-    ArmorLevel: 1
-    Refineable: true
-    View: 45
-    EquipLevelMin: 109
-    Flags:
-      DropEffect: RED_PILLAR
-    Script: |
-      bonus bInt,2;
-      bonus bInt,4; bonus bDex,2;
-      bonus bMatkRate,10;
-      bonus2 bMagicAtkEle,Ele_Fire,15;
-      bonus bCastrate,-8;
-      bonus5 bAutoSpell,"MG_FIREBALL",5,100,BF_MAGIC,1;
-    EquipScript: |
-      deltimer "Uniques::OnRollEquipped";
-      addtimer 1, "Uniques::OnRollEquipped";
-  - Id: 685082
-    AegisName: Kindled_Crown_S2
-    Original: Kindled_Crown
-    Name: Kindled Crown
-    Type: Armor
-    Buy: 20
-    Weight: 400
-    Defense: 14
+    Defense: 27
     Jobs:
       All: true
       Novice: false
       SuperNovice: false
     Slots: 2
     Locations:
-      Head_Top: true
+      Shoes: true
     ArmorLevel: 1
     Refineable: true
-    View: 45
-    EquipLevelMin: 109
+    EquipLevelMin: 105
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bInt,2;
-      bonus bInt,4; bonus bDex,2;
-      bonus bMatkRate,10;
-      bonus2 bMagicAtkEle,Ele_Fire,15;
-      bonus bCastrate,-8;
-      bonus5 bAutoSpell,"MG_FIREBALL",5,100,BF_MAGIC,1;
-    EquipScript: |
-      deltimer "Uniques::OnRollEquipped";
-      addtimer 1, "Uniques::OnRollEquipped";
-  - Id: 685091
-    AegisName: Heartfire_Plate_S1
-    Original: Heartfire_Plate
-    Name: Heartfire Plate
+      bonus bInt,20; bonus bDex,15;
+      bonus bMaxHP,2000; bonus bSpeedRate,10;
+      bonus2 bSkillAtk,"WL_JACKFROST",20;
+      autobonus3 "{}",1000,1,"WL_JACKFROST","{ callfunc \"F_UniqueEvent\",61520; }";
+      bonus bMaxHPrate,15; // Tier bonus
+  - Id: 685211
+    AegisName: Miasma_Censer_S1
+    Original: Miasma_Censer
+    Name: Miasma Censer
     Type: Armor
-    Buy: 80000
-    Weight: 4500
-    Defense: 86
-    Jobs:
-      Crusader: true
-      Knight: true
-      Swordman: true
-    Slots: 1
-    Locations:
-      Armor: true
-    ArmorLevel: 1
-    Refineable: true
-    EquipLevelMin: 112
-    Flags:
-      DropEffect: RED_PILLAR
-    Script: |
-      bonus bVit,5; bonus bMaxHPrate,10;
-      bonus2 bSubEle,Ele_Fire,20;
-      bonus bDef,8;
-      bonus bAtkRate,5; bonus bMatkRate,5;
-      bonus5 bAutoSpellWhenHit,"MG_FIREWALL",5,100,BF_WEAPON|BF_SHORT,1;
-    EquipScript: |
-      deltimer "Uniques::OnRollEquipped";
-      addtimer 1, "Uniques::OnRollEquipped";
-  - Id: 685092
-    AegisName: Heartfire_Plate_S2
-    Original: Heartfire_Plate
-    Name: Heartfire Plate
-    Type: Armor
-    Buy: 80000
-    Weight: 4500
-    Defense: 86
-    Jobs:
-      Crusader: true
-      Knight: true
-      Swordman: true
-    Slots: 2
-    Locations:
-      Armor: true
-    ArmorLevel: 1
-    Refineable: true
-    EquipLevelMin: 112
-    Flags:
-      DropEffect: RED_PILLAR
-    Script: |
-      bonus bVit,5; bonus bMaxHPrate,10;
-      bonus2 bSubEle,Ele_Fire,20;
-      bonus bDef,8;
-      bonus bAtkRate,5; bonus bMatkRate,5;
-      bonus5 bAutoSpellWhenHit,"MG_FIREWALL",5,100,BF_WEAPON|BF_SHORT,1;
-    EquipScript: |
-      deltimer "Uniques::OnRollEquipped";
-      addtimer 1, "Uniques::OnRollEquipped";
-  - Id: 685093
-    AegisName: Heartfire_Plate_S3
-    Original: Heartfire_Plate
-    Name: Heartfire Plate
-    Type: Armor
-    Buy: 80000
-    Weight: 4500
-    Defense: 86
-    Jobs:
-      Crusader: true
-      Knight: true
-      Swordman: true
-    Slots: 3
-    Locations:
-      Armor: true
-    ArmorLevel: 1
-    Refineable: true
-    EquipLevelMin: 112
-    Flags:
-      DropEffect: RED_PILLAR
-    Script: |
-      bonus bVit,5; bonus bMaxHPrate,10;
-      bonus2 bSubEle,Ele_Fire,20;
-      bonus bDef,8;
-      bonus bAtkRate,5; bonus bMatkRate,5;
-      bonus5 bAutoSpellWhenHit,"MG_FIREWALL",5,100,BF_WEAPON|BF_SHORT,1;
-    EquipScript: |
-      deltimer "Uniques::OnRollEquipped";
-      addtimer 1, "Uniques::OnRollEquipped";
-  - Id: 685101
-    AegisName: Sunfire_Scarab_Brooch_S1
-    Original: Sunfire_Scarab_Brooch
-    Name: Sunfire Scarab Brooch
-    Type: Armor
-    Buy: 30000
+    Buy: 20000
     Weight: 100
-    Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
     Slots: 1
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
-    EquipLevelMin: 113
+    EquipLevelMin: 105
     Refineable: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAgi,2;
-      bonus bLuk,5; bonus bCritical,5;
-      bonus bFlee2,6;
-      bonus2 bSubEle,Ele_Fire,15;
-      bonus bMaxHPrate,12;
-      autobonus "{ bonus bCritical,15; bonus bAtkRate,5; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_SIGHT; }";
+      bonus bInt,25; bonus bDex,20;
+      bonus bMaxHP,1500;
+      autobonus3 "{}",1000,1,"SO_CLOUD_KILL","{ callfunc \"F_UniqueEvent\",61521; }";
       bonus bAllStats,3; // Tier bonus
-    EquipScript: |
-      deltimer "Uniques::OnRollEquipped";
-      addtimer 1, "Uniques::OnRollEquipped";
-  - Id: 685102
-    AegisName: Sunfire_Scarab_Brooch_S2
-    Original: Sunfire_Scarab_Brooch
-    Name: Sunfire Scarab Brooch
+  - Id: 685212
+    AegisName: Miasma_Censer_S2
+    Original: Miasma_Censer
+    Name: Miasma Censer
     Type: Armor
-    Buy: 30000
+    Buy: 20000
     Weight: 100
-    Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
     Slots: 2
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
-    EquipLevelMin: 113
+    EquipLevelMin: 105
     Refineable: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAgi,2;
-      bonus bLuk,5; bonus bCritical,5;
-      bonus bFlee2,6;
-      bonus2 bSubEle,Ele_Fire,15;
-      bonus bMaxHPrate,12;
-      autobonus "{ bonus bCritical,15; bonus bAtkRate,5; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_SIGHT; }";
+      bonus bInt,25; bonus bDex,20;
+      bonus bMaxHP,1500;
+      autobonus3 "{}",1000,1,"SO_CLOUD_KILL","{ callfunc \"F_UniqueEvent\",61521; }";
       bonus bAllStats,3; // Tier bonus
-    EquipScript: |
-      deltimer "Uniques::OnRollEquipped";
-      addtimer 1, "Uniques::OnRollEquipped";
-  - Id: 685111
-    AegisName: Glasshide_Bulwark_S1
-    Original: Glasshide_Bulwark
-    Name: Glasshide Bulwark
-    Type: Armor
-    Buy: 56000
-    Weight: 1300
-    Defense: 103
-    Jobs:
-      Crusader: true
-      Knight: true
-      Swordman: true
-    Slots: 1
-    Locations:
-      Left_Hand: true
-    ArmorLevel: 1
-    Refineable: true
-    View: 3
-    EquipLevelMin: 115
-    Flags:
-      DropEffect: RED_PILLAR
-    Script: |
-      bonus bVit,5; bonus bMaxHPrate,8;
-      bonus2 bSubEle,Ele_Earth,15; bonus2 bSubEle,Ele_Wind,15;
-      bonus bShortWeaponDamageReturn,12;
-      bonus bMaxHPrate,12;
-      autobonus2 "{ bonus bDef,50; bonus bMdef,20; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_GUARD; }";
-    EquipScript: |
-      deltimer "Uniques::OnRollEquipped";
-      addtimer 1, "Uniques::OnRollEquipped";
-  - Id: 685112
-    AegisName: Glasshide_Bulwark_S2
-    Original: Glasshide_Bulwark
-    Name: Glasshide Bulwark
-    Type: Armor
-    Buy: 56000
-    Weight: 1300
-    Defense: 103
-    Jobs:
-      Crusader: true
-      Knight: true
-      Swordman: true
-    Slots: 2
-    Locations:
-      Left_Hand: true
-    ArmorLevel: 1
-    Refineable: true
-    View: 3
-    EquipLevelMin: 115
-    Flags:
-      DropEffect: RED_PILLAR
-    Script: |
-      bonus bVit,5; bonus bMaxHPrate,8;
-      bonus2 bSubEle,Ele_Earth,15; bonus2 bSubEle,Ele_Wind,15;
-      bonus bShortWeaponDamageReturn,12;
-      bonus bMaxHPrate,12;
-      autobonus2 "{ bonus bDef,50; bonus bMdef,20; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_GUARD; }";
-    EquipScript: |
-      deltimer "Uniques::OnRollEquipped";
-      addtimer 1, "Uniques::OnRollEquipped";
-  - Id: 685113
-    AegisName: Glasshide_Bulwark_S3
-    Original: Glasshide_Bulwark
-    Name: Glasshide Bulwark
-    Type: Armor
-    Buy: 56000
-    Weight: 1300
-    Defense: 103
-    Jobs:
-      Crusader: true
-      Knight: true
-      Swordman: true
-    Slots: 3
-    Locations:
-      Left_Hand: true
-    ArmorLevel: 1
-    Refineable: true
-    View: 3
-    EquipLevelMin: 115
-    Flags:
-      DropEffect: RED_PILLAR
-    Script: |
-      bonus bVit,5; bonus bMaxHPrate,8;
-      bonus2 bSubEle,Ele_Earth,15; bonus2 bSubEle,Ele_Wind,15;
-      bonus bShortWeaponDamageReturn,12;
-      bonus bMaxHPrate,12;
-      autobonus2 "{ bonus bDef,50; bonus bMdef,20; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_GUARD; }";
-    EquipScript: |
-      deltimer "Uniques::OnRollEquipped";
-      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 685121
     AegisName: Glassmaw_Shroud_S1
     Original: Glassmaw_Shroud
     Name: Glassmaw Shroud
     Type: Armor
-    Buy: 32000
-    Weight: 600
+    Buy: 5000
+    Weight: 400
     Defense: 28
     Jobs:
-      Alchemist: true
-      Assassin: true
-      Blacksmith: true
-      Crusader: true
-      Knight: true
-      Merchant: true
-      Rogue: true
-      StarGladiator: true
-      Swordman: true
-      Taekwon: true
-      Thief: true
+      All: true
+      Novice: false
+      SuperNovice: false
     Slots: 1
     Locations:
       Garment: true
     ArmorLevel: 1
     Refineable: true
-    EquipLevelMin: 116
+    EquipLevelMin: 105
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAgi,3; bonus bFlee,12;
-      bonus2 bSubEle,Ele_Fire,20;
-      bonus2 bSubRace,RC_Formless,15; bonus2 bSubRace,RC_Insect,15;
-      bonus bMaxHPrate,15;
-      bonus5 bAutoSpellWhenHit,"WZ_HEAVENDRIVE",5,100,BF_WEAPON|BF_SHORT,1;
-    EquipScript: |
-      deltimer "Uniques::OnRollEquipped";
-      addtimer 1, "Uniques::OnRollEquipped";
+      bonus bInt,20; bonus bDex,15;
+      bonus bMaxHP,1500; bonus bFlee,30;
+      bonus2 bSkillAtk,"SO_POISON_BUSTER",20;
+      autobonus3 "{}",1000,1,"SO_POISON_BUSTER","{ callfunc \"F_UniqueEvent\",61512; }";
+      bonus bMaxHPrate,6; // Tier bonus
   - Id: 685122
     AegisName: Glassmaw_Shroud_S2
     Original: Glassmaw_Shroud
     Name: Glassmaw Shroud
     Type: Armor
-    Buy: 32000
-    Weight: 600
+    Buy: 5000
+    Weight: 400
     Defense: 28
     Jobs:
-      Alchemist: true
-      Assassin: true
-      Blacksmith: true
-      Crusader: true
-      Knight: true
-      Merchant: true
-      Rogue: true
-      StarGladiator: true
-      Swordman: true
-      Taekwon: true
-      Thief: true
+      All: true
+      Novice: false
+      SuperNovice: false
     Slots: 2
     Locations:
       Garment: true
     ArmorLevel: 1
     Refineable: true
-    EquipLevelMin: 116
+    EquipLevelMin: 105
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAgi,3; bonus bFlee,12;
-      bonus2 bSubEle,Ele_Fire,20;
-      bonus2 bSubRace,RC_Formless,15; bonus2 bSubRace,RC_Insect,15;
-      bonus bMaxHPrate,15;
-      bonus5 bAutoSpellWhenHit,"WZ_HEAVENDRIVE",5,100,BF_WEAPON|BF_SHORT,1;
-    EquipScript: |
-      deltimer "Uniques::OnRollEquipped";
-      addtimer 1, "Uniques::OnRollEquipped";
+      bonus bInt,20; bonus bDex,15;
+      bonus bMaxHP,1500; bonus bFlee,30;
+      bonus2 bSkillAtk,"SO_POISON_BUSTER",20;
+      autobonus3 "{}",1000,1,"SO_POISON_BUSTER","{ callfunc \"F_UniqueEvent\",61512; }";
+      bonus bMaxHPrate,6; // Tier bonus
   - Id: 685132
     AegisName: Squall_Wisp_Rod_S2
     Original: Squall_Wisp_Rod
@@ -63003,19 +63510,16 @@ Body:
       Right_Hand: true
     WeaponLevel: 5
     Refineable: true
-    EquipLevelMin: 117
+    EquipLevelMin: 105
     Flags:
       DropEffect: RED_PILLAR
     Script: |
       bonus bInt,3;
-      bonus bInt,3; bonus bMaxSPrate,5;
-      bonus2 bMagicAtkEle,Ele_Wind,20;
-      bonus bCastrate,-8;
-      bonus5 bAutoSpell,"WZ_JUPITEL",5,100,BF_MAGIC,1;
-      bonus bMatkRate,23; // Tier bonus
-    EquipScript: |
-      deltimer "Uniques::OnRollEquipped";
-      addtimer 1, "Uniques::OnRollEquipped";
+      bonus bInt,25; bonus bDex,20;
+      bonus bMatk,120;
+      bonus2 bVariableCastrate,"SO_PSYCHIC_WAVE",-40;
+      autobonus3 "{}",1000,1,"SO_PSYCHIC_WAVE","{ callfunc \"F_UniqueEvent\",61513; }";
+      bonus bMatkRate,11; // Tier bonus
   - Id: 685133
     AegisName: Squall_Wisp_Rod_S3
     Original: Squall_Wisp_Rod
@@ -63040,19 +63544,16 @@ Body:
       Right_Hand: true
     WeaponLevel: 5
     Refineable: true
-    EquipLevelMin: 117
+    EquipLevelMin: 105
     Flags:
       DropEffect: RED_PILLAR
     Script: |
       bonus bInt,3;
-      bonus bInt,3; bonus bMaxSPrate,5;
-      bonus2 bMagicAtkEle,Ele_Wind,20;
-      bonus bCastrate,-8;
-      bonus5 bAutoSpell,"WZ_JUPITEL",5,100,BF_MAGIC,1;
-      bonus bMatkRate,23; // Tier bonus
-    EquipScript: |
-      deltimer "Uniques::OnRollEquipped";
-      addtimer 1, "Uniques::OnRollEquipped";
+      bonus bInt,25; bonus bDex,20;
+      bonus bMatk,120;
+      bonus2 bVariableCastrate,"SO_PSYCHIC_WAVE",-40;
+      autobonus3 "{}",1000,1,"SO_PSYCHIC_WAVE","{ callfunc \"F_UniqueEvent\",61513; }";
+      bonus bMatkRate,11; // Tier bonus
   - Id: 685134
     AegisName: Squall_Wisp_Rod_S4
     Original: Squall_Wisp_Rod
@@ -63077,19 +63578,16 @@ Body:
       Right_Hand: true
     WeaponLevel: 5
     Refineable: true
-    EquipLevelMin: 117
+    EquipLevelMin: 105
     Flags:
       DropEffect: RED_PILLAR
     Script: |
       bonus bInt,3;
-      bonus bInt,3; bonus bMaxSPrate,5;
-      bonus2 bMagicAtkEle,Ele_Wind,20;
-      bonus bCastrate,-8;
-      bonus5 bAutoSpell,"WZ_JUPITEL",5,100,BF_MAGIC,1;
-      bonus bMatkRate,23; // Tier bonus
-    EquipScript: |
-      deltimer "Uniques::OnRollEquipped";
-      addtimer 1, "Uniques::OnRollEquipped";
+      bonus bInt,25; bonus bDex,20;
+      bonus bMatk,120;
+      bonus2 bVariableCastrate,"SO_PSYCHIC_WAVE",-40;
+      autobonus3 "{}",1000,1,"SO_PSYCHIC_WAVE","{ callfunc \"F_UniqueEvent\",61513; }";
+      bonus bMatkRate,11; // Tier bonus
   - Id: 685141
     AegisName: Stormfang_Greaves_S1
     Original: Stormfang_Greaves
@@ -63120,18 +63618,15 @@ Body:
       Shoes: true
     ArmorLevel: 1
     Refineable: true
-    EquipLevelMin: 118
+    EquipLevelMin: 105
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAgi,4; bonus bMaxHPrate,10;
-      bonus bSpeedRate,10;
-      bonus2 bSubEle,Ele_Wind,15;
-      bonus bFlee,15;
-      autobonus2 "{ bonus bAtkRate,10; bonus bAspdRate,10; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_POTION_BERSERK; }";
-    EquipScript: |
-      deltimer "Uniques::OnRollEquipped";
-      addtimer 1, "Uniques::OnRollEquipped";
+      bonus bDex,20; bonus bAgi,15;
+      bonus bMaxHP,2000; bonus bSpeedRate,10;
+      bonus2 bSkillAtk,"RA_WUGSTRIKE",20;
+      autobonus3 "{}",1000,1,"RA_WUGSTRIKE","{ callfunc \"F_UniqueEvent\",61514; }";
+      bonus bMaxHPrate,15; // Tier bonus
   - Id: 685142
     AegisName: Stormfang_Greaves_S2
     Original: Stormfang_Greaves
@@ -63162,180 +63657,1242 @@ Body:
       Shoes: true
     ArmorLevel: 1
     Refineable: true
-    EquipLevelMin: 118
+    EquipLevelMin: 105
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAgi,4; bonus bMaxHPrate,10;
-      bonus bSpeedRate,10;
-      bonus2 bSubEle,Ele_Wind,15;
-      bonus bFlee,15;
-      autobonus2 "{ bonus bAtkRate,10; bonus bAspdRate,10; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_POTION_BERSERK; }";
-    EquipScript: |
-      deltimer "Uniques::OnRollEquipped";
-      addtimer 1, "Uniques::OnRollEquipped";
-  - Id: 685154
-    AegisName: Glasstorm_Pike_S4
-    Original: Glasstorm_Pike
-    Name: Glasstorm Pike
+      bonus bDex,20; bonus bAgi,15;
+      bonus bMaxHP,2000; bonus bSpeedRate,10;
+      bonus2 bSkillAtk,"RA_WUGSTRIKE",20;
+      autobonus3 "{}",1000,1,"RA_WUGSTRIKE","{ callfunc \"F_UniqueEvent\",61514; }";
+      bonus bMaxHPrate,15; // Tier bonus
+  - Id: 685221
+    AegisName: Stillwater_Quiver_S1
+    Original: Stillwater_Quiver
+    Name: Stillwater Quiver
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 105
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,25; bonus bAgi,20;
+      bonus bMaxHP,1500;
+      autobonus3 "{}",1000,1,"RA_AIMEDBOLT","{ callfunc \"F_UniqueEvent\",61522; }";
+      bonus2 bVariableCastrate,"RA_AIMEDBOLT",-15*@charge61522;
+      bonus2 bSkillDelay,"RA_AIMEDBOLT",-300*@charge61522;
+      if (getrefine() >= 15) bonus2 bSkillAtk,"RA_AIMEDBOLT",3*@charge61522;
+      bonus bAllStats,1; // Tier bonus
+  - Id: 685222
+    AegisName: Stillwater_Quiver_S2
+    Original: Stillwater_Quiver
+    Name: Stillwater Quiver
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 105
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,25; bonus bAgi,20;
+      bonus bMaxHP,1500;
+      autobonus3 "{}",1000,1,"RA_AIMEDBOLT","{ callfunc \"F_UniqueEvent\",61522; }";
+      bonus2 bVariableCastrate,"RA_AIMEDBOLT",-15*@charge61522;
+      bonus2 bSkillDelay,"RA_AIMEDBOLT",-300*@charge61522;
+      if (getrefine() >= 15) bonus2 bSkillAtk,"RA_AIMEDBOLT",3*@charge61522;
+      bonus bAllStats,1; // Tier bonus
+  - Id: 685233
+    AegisName: Wayfarers_Refrain_S3
+    Original: Wayfarers_Refrain
+    Name: Wayfarer's Refrain
     Type: Weapon
-    SubType: 2hSpear
-    Buy: 51000
-    Weight: 1200
-    Attack: 220
-    Range: 3
+    SubType: Musical
+    Buy: 24500
+    Weight: 500
+    Attack: 150
+    Range: 1
     Jobs:
+      BardDancer: true
+    Gender: Male
+    Slots: 3
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 5
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,25; bonus bAgi,20;
+      bonus bBaseAtk,120;
+      bonus2 bSkillAtk,"BA_MUSICALSTRIKE",30;
+      autobonus3 "{}",1000,1,"BA_MUSICALSTRIKE","{ callfunc \"F_UniqueEvent\",61523; }";
+      bonus bAtkRate,13; // Tier bonus
+  - Id: 685234
+    AegisName: Wayfarers_Refrain_S4
+    Original: Wayfarers_Refrain
+    Name: Wayfarer's Refrain
+    Type: Weapon
+    SubType: Musical
+    Buy: 24500
+    Weight: 500
+    Attack: 150
+    Range: 1
+    Jobs:
+      BardDancer: true
+    Gender: Male
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 5
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,25; bonus bAgi,20;
+      bonus bBaseAtk,120;
+      bonus2 bSkillAtk,"BA_MUSICALSTRIKE",30;
+      autobonus3 "{}",1000,1,"BA_MUSICALSTRIKE","{ callfunc \"F_UniqueEvent\",61523; }";
+      bonus bAtkRate,13; // Tier bonus
+  - Id: 685241
+    AegisName: Crown_of_Answering_Halls_S1
+    Original: Crown_of_Answering_Halls
+    Name: Crown of Answering Halls
+    Type: Armor
+    Buy: 20
+    Weight: 400
+    Defense: 14
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 45
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      bonus bInt,20; bonus bDex,15;
+      bonus bMaxHP,1500; bonus bMaxSP,250;
+      bonus2 bSkillAtk,"WM_GREAT_ECHO",20;
+      autobonus3 "{}",1000,1,"WM_GREAT_ECHO","{ callfunc \"F_UniqueEvent\",61524; }";
+      bonus bMaxHPrate,13; // Tier bonus
+  - Id: 685242
+    AegisName: Crown_of_Answering_Halls_S2
+    Original: Crown_of_Answering_Halls
+    Name: Crown of Answering Halls
+    Type: Armor
+    Buy: 20
+    Weight: 400
+    Defense: 14
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 45
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      bonus bInt,20; bonus bDex,15;
+      bonus bMaxHP,1500; bonus bMaxSP,250;
+      bonus2 bSkillAtk,"WM_GREAT_ECHO",20;
+      autobonus3 "{}",1000,1,"WM_GREAT_ECHO","{ callfunc \"F_UniqueEvent\",61524; }";
+      bonus bMaxHPrate,13; // Tier bonus
+  - Id: 685251
+    AegisName: Tremolo_Locket_S1
+    Original: Tremolo_Locket
+    Name: Tremolo Locket
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 105
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,25; bonus bDex,20;
+      bonus bMaxHP,1500;
+      autobonus3 "{}",1000,1,"WM_REVERBERATION","{ callfunc \"F_UniqueEvent\",61525; }";
+      bonus bAllStats,3; // Tier bonus
+  - Id: 685252
+    AegisName: Tremolo_Locket_S2
+    Original: Tremolo_Locket
+    Name: Tremolo Locket
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 105
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,25; bonus bDex,20;
+      bonus bMaxHP,1500;
+      autobonus3 "{}",1000,1,"WM_REVERBERATION","{ callfunc \"F_UniqueEvent\",61525; }";
+      bonus bAllStats,3; // Tier bonus
+  - Id: 685264
+    AegisName: Serpents_Cadence_S4
+    Original: Serpents_Cadence
+    Name: Serpent's Cadence
+    Type: Weapon
+    SubType: Whip
+    Buy: 17500
+    Weight: 1000
+    Attack: 145
+    Range: 2
+    Jobs:
+      BardDancer: true
+    Gender: Female
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 5
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,25; bonus bAgi,20;
+      bonus bBaseAtk,120;
+      bonus2 bSkillAtk,"DC_THROWARROW",30;
+      autobonus3 "{}",1000,1,"DC_THROWARROW","{ callfunc \"F_UniqueEvent\",61526; }";
+      bonus bAspdRate,2*@charge61526; bonus bFlee,6*@charge61526;
+      bonus bAtkRate,5; // Tier bonus
+  - Id: 685271
+    AegisName: Veil_of_the_Last_Encore_S1
+    Original: Veil_of_the_Last_Encore
+    Name: Veil of the Last Encore
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 28
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,20; bonus bDex,15;
+      bonus bMaxHP,1500; bonus bFlee,30;
+      bonus2 bSkillAtk,"WM_GREAT_ECHO",20;
+      autobonus3 "{}",1000,1,"WM_GREAT_ECHO","{ callfunc \"F_UniqueEvent\",61527; }";
+      bonus bMaxHPrate,6; // Tier bonus
+  - Id: 685272
+    AegisName: Veil_of_the_Last_Encore_S2
+    Original: Veil_of_the_Last_Encore
+    Name: Veil of the Last Encore
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 28
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,20; bonus bDex,15;
+      bonus bMaxHP,1500; bonus bFlee,30;
+      bonus2 bSkillAtk,"WM_GREAT_ECHO",20;
+      autobonus3 "{}",1000,1,"WM_GREAT_ECHO","{ callfunc \"F_UniqueEvent\",61527; }";
+      bonus bMaxHPrate,6; // Tier bonus
+  - Id: 685282
+    AegisName: Quakestep_Slippers_S2
+    Original: Quakestep_Slippers
+    Name: Quakestep Slippers
+    Type: Armor
+    Buy: 3500
+    Weight: 400
+    Defense: 27
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,20; bonus bDex,15;
+      bonus bMaxHP,2000; bonus bSpeedRate,10;
+      bonus2 bSkillAtk,"WM_REVERBERATION",20;
+      autobonus3 "{}",1000,1,"WM_REVERBERATION","{ callfunc \"F_UniqueEvent\",61528; }";
+      bonus bMaxHPrate,15; // Tier bonus
+  - Id: 685101
+    AegisName: Sunfire_Scarab_Brooch_S1
+    Original: Sunfire_Scarab_Brooch
+    Name: Sunfire Scarab Brooch
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 105
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,25; bonus bDex,20;
+      bonus bMaxHP,1500;
+      bonus2 bSkillAtk,"AB_JUDEX",20;
+      autobonus3 "{}",1000,1,"AB_JUDEX","{ callfunc \"F_UniqueEvent\",61510; }";
+      bonus bAllStats,3; // Tier bonus
+  - Id: 685102
+    AegisName: Sunfire_Scarab_Brooch_S2
+    Original: Sunfire_Scarab_Brooch
+    Name: Sunfire Scarab Brooch
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 105
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,25; bonus bDex,20;
+      bonus bMaxHP,1500;
+      bonus2 bSkillAtk,"AB_JUDEX",20;
+      autobonus3 "{}",1000,1,"AB_JUDEX","{ callfunc \"F_UniqueEvent\",61510; }";
+      bonus bAllStats,3; // Tier bonus
+  - Id: 685291
+    AegisName: Halo_of_the_Ninth_Choir_S1
+    Original: Halo_of_the_Ninth_Choir
+    Name: Halo of the Ninth Choir
+    Type: Armor
+    Buy: 20
+    Weight: 400
+    Defense: 14
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 38
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      bonus bInt,20; bonus bDex,15;
+      bonus bMaxHP,1500; bonus bMaxSP,250;
+      bonus bNoGemStone;
+      bonus2 bSkillAtk,"AB_ADORAMUS",20;
+      autobonus3 "{}",1000,1,"AB_ADORAMUS","{ callfunc \"F_UniqueEvent\",61529; }";
+      bonus bMaxHPrate,10; // Tier bonus
+  - Id: 685292
+    AegisName: Halo_of_the_Ninth_Choir_S2
+    Original: Halo_of_the_Ninth_Choir
+    Name: Halo of the Ninth Choir
+    Type: Armor
+    Buy: 20
+    Weight: 400
+    Defense: 14
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 38
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      bonus bInt,20; bonus bDex,15;
+      bonus bMaxHP,1500; bonus bMaxSP,250;
+      bonus bNoGemStone;
+      bonus2 bSkillAtk,"AB_ADORAMUS",20;
+      autobonus3 "{}",1000,1,"AB_ADORAMUS","{ callfunc \"F_UniqueEvent\",61529; }";
+      bonus bMaxHPrate,10; // Tier bonus
+  - Id: 685303
+    AegisName: Twinlight_Gavel_S3
+    Original: Twinlight_Gavel
+    Name: Twinlight Gavel
+    Type: Weapon
+    SubType: Mace
+    Buy: 16000
+    Weight: 900
+    Attack: 200
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
       Crusader: true
       Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Swordman: true
+    Slots: 3
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 5
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,25; bonus bInt,20;
+      bonus bBaseAtk,120;
+      bonus2 bMagicAtkEle,Ele_Holy,20;
+      autobonus "{}",200,1,BF_WEAPON|BF_NORMAL,"{ callfunc \"F_UniqueEvent\",61530; }";
+      bonus bAtkRate,9; // Tier bonus
+  - Id: 685304
+    AegisName: Twinlight_Gavel_S4
+    Original: Twinlight_Gavel
+    Name: Twinlight Gavel
+    Type: Weapon
+    SubType: Mace
+    Buy: 16000
+    Weight: 900
+    Attack: 200
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Swordman: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 5
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,25; bonus bInt,20;
+      bonus bBaseAtk,120;
+      bonus2 bMagicAtkEle,Ele_Holy,20;
+      autobonus "{}",200,1,BF_WEAPON|BF_NORMAL,"{ callfunc \"F_UniqueEvent\",61530; }";
+      bonus bAtkRate,9; // Tier bonus
+  - Id: 685312
+    AegisName: Dragonspine_Fists_S2
+    Original: Dragonspine_Fists
+    Name: Dragonspine Fists
+    Type: Weapon
+    SubType: Knuckle
+    Buy: 58000
+    Weight: 500
+    Attack: 190
+    Range: 1
+    Jobs:
+      Monk: true
+      Priest: true
+    Slots: 2
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 5
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,25; bonus bAgi,20;
+      bonus bBaseAtk,120;
+      bonus2 bSkillAtk,"SR_DRAGONCOMBO",20;
+      autobonus3 "{}",1000,1,"SR_DRAGONCOMBO","{ callfunc \"F_UniqueEvent\",61531; }";
+      bonus bAtkRate,13; // Tier bonus
+  - Id: 685313
+    AegisName: Dragonspine_Fists_S3
+    Original: Dragonspine_Fists
+    Name: Dragonspine Fists
+    Type: Weapon
+    SubType: Knuckle
+    Buy: 58000
+    Weight: 500
+    Attack: 190
+    Range: 1
+    Jobs:
+      Monk: true
+      Priest: true
+    Slots: 3
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 5
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,25; bonus bAgi,20;
+      bonus bBaseAtk,120;
+      bonus2 bSkillAtk,"SR_DRAGONCOMBO",20;
+      autobonus3 "{}",1000,1,"SR_DRAGONCOMBO","{ callfunc \"F_UniqueEvent\",61531; }";
+      bonus bAtkRate,13; // Tier bonus
+  - Id: 685314
+    AegisName: Dragonspine_Fists_S4
+    Original: Dragonspine_Fists
+    Name: Dragonspine Fists
+    Type: Weapon
+    SubType: Knuckle
+    Buy: 58000
+    Weight: 500
+    Attack: 190
+    Range: 1
+    Jobs:
+      Monk: true
+      Priest: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 5
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,25; bonus bAgi,20;
+      bonus bBaseAtk,120;
+      bonus2 bSkillAtk,"SR_DRAGONCOMBO",20;
+      autobonus3 "{}",1000,1,"SR_DRAGONCOMBO","{ callfunc \"F_UniqueEvent\",61531; }";
+      bonus bAtkRate,13; // Tier bonus
+  - Id: 685321
+    AegisName: Thunderhead_Beads_S1
+    Original: Thunderhead_Beads
+    Name: Thunderhead Beads
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 105
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,25; bonus bDex,20;
+      bonus bMaxHP,1500;
+      bonus2 bSkillAtk,"SR_RIDEINLIGHTNING",20;
+      autobonus3 "{}",1000,1,"SR_RIDEINLIGHTNING","{ callfunc \"F_UniqueEvent\",61532; }";
+      bonus bAllStats,3; // Tier bonus
+  - Id: 685322
+    AegisName: Thunderhead_Beads_S2
+    Original: Thunderhead_Beads
+    Name: Thunderhead Beads
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 105
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,25; bonus bDex,20;
+      bonus bMaxHP,1500;
+      bonus2 bSkillAtk,"SR_RIDEINLIGHTNING",20;
+      autobonus3 "{}",1000,1,"SR_RIDEINLIGHTNING","{ callfunc \"F_UniqueEvent\",61532; }";
+      bonus bAllStats,3; // Tier bonus
+  - Id: 685332
+    AegisName: Hellgate_Sandals_S2
+    Original: Hellgate_Sandals
+    Name: Hellgate Sandals
+    Type: Armor
+    Buy: 3500
+    Weight: 400
+    Defense: 27
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,20; bonus bDex,15;
+      bonus bMaxHP,2000; bonus bSpeedRate,10;
+      bonus2 bVariableCastrate,"SR_GATEOFHELL",-30;
+      autobonus3 "{}",1000,1,"SR_GATEOFHELL","{ callfunc \"F_UniqueEvent\",61533; }";
+      bonus bMaxHPrate,12; // Tier bonus
+  - Id: 685344
+    AegisName: Foundrys_Verdict_S4
+    Original: Foundrys_Verdict
+    Name: Foundry's Verdict
+    Type: Weapon
+    SubType: 2hAxe
+    Buy: 15500
+    Weight: 2000
+    Attack: 230
+    Range: 1
+    Jobs:
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
       Swordman: true
     Slots: 4
     Locations:
       Both_Hand: true
     WeaponLevel: 5
     Refineable: true
-    EquipLevelMin: 119
+    EquipLevelMin: 105
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bStr,3; bonus bBaseAtk,20;
-      bonus2 bIgnoreDefRaceRate,RC_All,20;
-      bonus2 bAddSize,Size_Large,10;
-      bonus bAtkRate,20;
-      autobonus "{ bonus bAtkRate,8; bonus bAspdRate,10; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_POTION_BERSERK; }";
-    EquipScript: |
-      deltimer "Uniques::OnRollEquipped";
-      addtimer 1, "Uniques::OnRollEquipped";
-  - Id: 685161
-    AegisName: Sealed_Kings_Blade_S1
-    Original: Sealed_Kings_Blade
-    Name: Sealed King's Blade
-    Type: Weapon
-    SubType: 2hSword
-    Buy: 74000
-    Weight: 2500
-    Attack: 280
-    Range: 1
+      bonus bStr,25; bonus bDex,20;
+      bonus bBaseAtk,120;
+      bonus2 bSkillAtk,"NC_POWERSWING",20;
+      autobonus3 "{}",1000,1,"NC_POWERSWING","{ callfunc \"F_UniqueEvent\",61534; }";
+      bonus bAtkRate,13; // Tier bonus
+  - Id: 685351
+    AegisName: Piston_Harness_S1
+    Original: Piston_Harness
+    Name: Piston Harness
+    Type: Armor
+    Buy: 22000
+    Weight: 1200
+    Defense: 86
     Jobs:
-      Crusader: true
-      Knight: true
+      All: true
+      Novice: false
+      SuperNovice: false
     Slots: 1
     Locations:
-      Both_Hand: true
-    WeaponLevel: 5
+      Armor: true
+    ArmorLevel: 1
     Refineable: true
-    EquipLevelMin: 125
+    EquipLevelMin: 105
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bStr,4; bonus bBaseAtk,25;
-      bonus2 bIgnoreDefRaceRate,RC_All,25;
-      bonus2 bAddClass,Class_Boss,12;
-      bonus bAtkRate,20;
-      autobonus "{ bonus bAtkRate,10; bonus bAspdRate,10; }",80,6000,BF_WEAPON,"{ specialeffect2 EF_POTION_BERSERK; }";
-    EquipScript: |
-      deltimer "Uniques::OnRollEquipped";
-      addtimer 1, "Uniques::OnRollEquipped";
-  - Id: 685162
-    AegisName: Sealed_Kings_Blade_S2
-    Original: Sealed_Kings_Blade
-    Name: Sealed King's Blade
-    Type: Weapon
-    SubType: 2hSword
-    Buy: 74000
-    Weight: 2500
-    Attack: 280
-    Range: 1
+      bonus bDex,20; bonus bVit,20;
+      bonus bMaxHP,2000; bonus bMdef,15;
+      autobonus3 "{}",1000,1,"NC_BOOSTKNUCKLE","{ callfunc \"F_UniqueEvent\",61535; }";
+      bonus2 bSkillAtk,"NC_BOOSTKNUCKLE",4*@charge61535;
+      if (getrefine() >= 15) bonus bAspdRate,@charge61535;
+  - Id: 685352
+    AegisName: Piston_Harness_S2
+    Original: Piston_Harness
+    Name: Piston Harness
+    Type: Armor
+    Buy: 22000
+    Weight: 1200
+    Defense: 86
     Jobs:
-      Crusader: true
-      Knight: true
+      All: true
+      Novice: false
+      SuperNovice: false
     Slots: 2
     Locations:
-      Both_Hand: true
-    WeaponLevel: 5
+      Armor: true
+    ArmorLevel: 1
     Refineable: true
-    EquipLevelMin: 125
+    EquipLevelMin: 105
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bStr,4; bonus bBaseAtk,25;
-      bonus2 bIgnoreDefRaceRate,RC_All,25;
-      bonus2 bAddClass,Class_Boss,12;
-      bonus bAtkRate,20;
-      autobonus "{ bonus bAtkRate,10; bonus bAspdRate,10; }",80,6000,BF_WEAPON,"{ specialeffect2 EF_POTION_BERSERK; }";
-    EquipScript: |
-      deltimer "Uniques::OnRollEquipped";
-      addtimer 1, "Uniques::OnRollEquipped";
-  - Id: 685163
-    AegisName: Sealed_Kings_Blade_S3
-    Original: Sealed_Kings_Blade
-    Name: Sealed King's Blade
-    Type: Weapon
-    SubType: 2hSword
-    Buy: 74000
-    Weight: 2500
-    Attack: 280
-    Range: 1
+      bonus bDex,20; bonus bVit,20;
+      bonus bMaxHP,2000; bonus bMdef,15;
+      autobonus3 "{}",1000,1,"NC_BOOSTKNUCKLE","{ callfunc \"F_UniqueEvent\",61535; }";
+      bonus2 bSkillAtk,"NC_BOOSTKNUCKLE",4*@charge61535;
+      if (getrefine() >= 15) bonus bAspdRate,@charge61535;
+  - Id: 685353
+    AegisName: Piston_Harness_S3
+    Original: Piston_Harness
+    Name: Piston Harness
+    Type: Armor
+    Buy: 22000
+    Weight: 1200
+    Defense: 86
     Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 3
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,20; bonus bVit,20;
+      bonus bMaxHP,2000; bonus bMdef,15;
+      autobonus3 "{}",1000,1,"NC_BOOSTKNUCKLE","{ callfunc \"F_UniqueEvent\",61535; }";
+      bonus2 bSkillAtk,"NC_BOOSTKNUCKLE",4*@charge61535;
+      if (getrefine() >= 15) bonus bAspdRate,@charge61535;
+  - Id: 685361
+    AegisName: Bombardiers_Cowl_S1
+    Original: Bombardiers_Cowl
+    Name: Bombardier's Cowl
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 28
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
       Crusader: true
       Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,20; bonus bDex,15;
+      bonus bMaxHP,1500; bonus bFlee,30;
+      bonus2 bSkillAtk,"NC_ARMSCANNON",20;
+      autobonus3 "{}",1000,1,"NC_ARMSCANNON","{ callfunc \"F_UniqueEvent\",61536; }";
+      bonus bMaxHPrate,6; // Tier bonus
+  - Id: 685362
+    AegisName: Bombardiers_Cowl_S2
+    Original: Bombardiers_Cowl
+    Name: Bombardier's Cowl
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 28
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,20; bonus bDex,15;
+      bonus bMaxHP,1500; bonus bFlee,30;
+      bonus2 bSkillAtk,"NC_ARMSCANNON",20;
+      autobonus3 "{}",1000,1,"NC_ARMSCANNON","{ callfunc \"F_UniqueEvent\",61536; }";
+      bonus bMaxHPrate,6; // Tier bonus
+  - Id: 685111
+    AegisName: Glasshide_Bulwark_S1
+    Original: Glasshide_Bulwark
+    Name: Glasshide Bulwark
+    Type: Armor
+    Buy: 56000
+    Weight: 1300
+    Defense: 103
+    Slots: 1
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 3
+    EquipLevelMin: 105
+    Jobs:
+      Alchemist: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,20; bonus bStr,20;
+      bonus bMaxHP,2000; bonus bMdef,15;
+      bonus2 bSkillCooldown,"GN_CART_TORNADO",-500;
+      autobonus3 "{}",1000,1,"GN_CART_TORNADO","{ callfunc \"F_UniqueEvent\",61511; }";
+  - Id: 685112
+    AegisName: Glasshide_Bulwark_S2
+    Original: Glasshide_Bulwark
+    Name: Glasshide Bulwark
+    Type: Armor
+    Buy: 56000
+    Weight: 1300
+    Defense: 103
+    Slots: 2
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 3
+    EquipLevelMin: 105
+    Jobs:
+      Alchemist: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,20; bonus bStr,20;
+      bonus bMaxHP,2000; bonus bMdef,15;
+      bonus2 bSkillCooldown,"GN_CART_TORNADO",-500;
+      autobonus3 "{}",1000,1,"GN_CART_TORNADO","{ callfunc \"F_UniqueEvent\",61511; }";
+  - Id: 685113
+    AegisName: Glasshide_Bulwark_S3
+    Original: Glasshide_Bulwark
+    Name: Glasshide Bulwark
+    Type: Armor
+    Buy: 56000
+    Weight: 1300
+    Defense: 103
+    Slots: 3
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 3
+    EquipLevelMin: 105
+    Jobs:
+      Alchemist: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,20; bonus bStr,20;
+      bonus bMaxHP,2000; bonus bMdef,15;
+      bonus2 bSkillCooldown,"GN_CART_TORNADO",-500;
+      autobonus3 "{}",1000,1,"GN_CART_TORNADO","{ callfunc \"F_UniqueEvent\",61511; }";
+  - Id: 685371
+    AegisName: Powderkeg_Satchel_S1
+    Original: Powderkeg_Satchel
+    Name: Powderkeg Satchel
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 105
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,25; bonus bInt,20;
+      bonus bMaxHP,1500;
+      bonus2 bSkillAtk,"GN_CARTCANNON",20;
+      autobonus3 "{}",1000,1,"GN_CARTCANNON","{ callfunc \"F_UniqueEvent\",61537; }";
+      bonus bAllStats,3; // Tier bonus
+  - Id: 685372
+    AegisName: Powderkeg_Satchel_S2
+    Original: Powderkeg_Satchel
+    Name: Powderkeg Satchel
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 105
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,25; bonus bInt,20;
+      bonus bMaxHP,1500;
+      bonus2 bSkillAtk,"GN_CARTCANNON",20;
+      autobonus3 "{}",1000,1,"GN_CARTCANNON","{ callfunc \"F_UniqueEvent\",61537; }";
+      bonus bAllStats,3; // Tier bonus
+  - Id: 685381
+    AegisName: Briarmothers_Wreath_S1
+    Original: Briarmothers_Wreath
+    Name: Briarmother's Wreath
+    Type: Armor
+    Buy: 20
+    Weight: 400
+    Defense: 14
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 4
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      bonus bInt,20; bonus bDex,15;
+      bonus bMaxHP,1500; bonus bMaxSP,250;
+      bonus2 bVariableCastrate,"GN_CRAZYWEED",-30;
+      autobonus3 "{}",1000,1,"GN_CRAZYWEED","{ callfunc \"F_UniqueEvent\",61538; }";
+      bonus bMaxHPrate,10; // Tier bonus
+  - Id: 685382
+    AegisName: Briarmothers_Wreath_S2
+    Original: Briarmothers_Wreath
+    Name: Briarmother's Wreath
+    Type: Armor
+    Buy: 20
+    Weight: 400
+    Defense: 14
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 4
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      bonus bInt,20; bonus bDex,15;
+      bonus bMaxHP,1500; bonus bMaxSP,250;
+      bonus2 bVariableCastrate,"GN_CRAZYWEED",-30;
+      autobonus3 "{}",1000,1,"GN_CRAZYWEED","{ callfunc \"F_UniqueEvent\",61538; }";
+      bonus bMaxHPrate,10; // Tier bonus
+  - Id: 685393
+    AegisName: Nightglass_Talons_S3
+    Original: Nightglass_Talons
+    Name: Nightglass Talons
+    Type: Weapon
+    SubType: Katar
+    Buy: 19500
+    Weight: 800
+    Attack: 180
+    Range: 1
+    Jobs:
+      Assassin: true
     Slots: 3
     Locations:
       Both_Hand: true
     WeaponLevel: 5
     Refineable: true
-    EquipLevelMin: 125
+    EquipLevelMin: 105
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bStr,4; bonus bBaseAtk,25;
-      bonus2 bIgnoreDefRaceRate,RC_All,25;
-      bonus2 bAddClass,Class_Boss,12;
-      bonus bAtkRate,20;
-      autobonus "{ bonus bAtkRate,10; bonus bAspdRate,10; }",80,6000,BF_WEAPON,"{ specialeffect2 EF_POTION_BERSERK; }";
-    EquipScript: |
-      deltimer "Uniques::OnRollEquipped";
-      addtimer 1, "Uniques::OnRollEquipped";
-  - Id: 685164
-    AegisName: Sealed_Kings_Blade_S4
-    Original: Sealed_Kings_Blade
-    Name: Sealed King's Blade
+      bonus bStr,25; bonus bAgi,20;
+      bonus bBaseAtk,120;
+      bonus2 bSkillAtk,"GC_CROSSIMPACT",15;
+      autobonus3 "{}",1000,1,"GC_CROSSIMPACT","{ callfunc \"F_UniqueEvent\",61539; }";
+      bonus bAtkRate,14; // Tier bonus
+  - Id: 685394
+    AegisName: Nightglass_Talons_S4
+    Original: Nightglass_Talons
+    Name: Nightglass Talons
     Type: Weapon
-    SubType: 2hSword
-    Buy: 74000
-    Weight: 2500
-    Attack: 280
+    SubType: Katar
+    Buy: 19500
+    Weight: 800
+    Attack: 180
     Range: 1
     Jobs:
-      Crusader: true
-      Knight: true
+      Assassin: true
     Slots: 4
     Locations:
       Both_Hand: true
     WeaponLevel: 5
     Refineable: true
-    EquipLevelMin: 125
+    EquipLevelMin: 105
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bStr,4; bonus bBaseAtk,25;
-      bonus2 bIgnoreDefRaceRate,RC_All,25;
-      bonus2 bAddClass,Class_Boss,12;
-      bonus bAtkRate,20;
-      autobonus "{ bonus bAtkRate,10; bonus bAspdRate,10; }",80,6000,BF_WEAPON,"{ specialeffect2 EF_POTION_BERSERK; }";
-    EquipScript: |
-      deltimer "Uniques::OnRollEquipped";
-      addtimer 1, "Uniques::OnRollEquipped";
-  - Id: 685171
-    AegisName: Night_Nurses_Lamp_S1
-    Original: Night_Nurses_Lamp
-    Name: Night Nurse's Lamp
+      bonus bStr,25; bonus bAgi,20;
+      bonus bBaseAtk,120;
+      bonus2 bSkillAtk,"GC_CROSSIMPACT",15;
+      autobonus3 "{}",1000,1,"GC_CROSSIMPACT","{ callfunc \"F_UniqueEvent\",61539; }";
+      bonus bAtkRate,14; // Tier bonus
+  - Id: 685051
+    AegisName: Embersilk_Shawl_S1
+    Original: Embersilk_Shawl
+    Name: Embersilk Shawl
     Type: Armor
-    Buy: 30000
-    Weight: 100
+    Buy: 32000
+    Weight: 600
+    Defense: 28
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,20; bonus bAgi,15;
+      bonus bMaxHP,1500; bonus bFlee,30;
+      bonus2 bSkillAtk,"GC_ROLLINGCUTTER",30;
+      autobonus3 "{}",1000,1,"GC_ROLLINGCUTTER","{ callfunc \"F_UniqueEvent\",61505; }";
+      bonus bMaxHPrate,5; // Tier bonus
+  - Id: 685052
+    AegisName: Embersilk_Shawl_S2
+    Original: Embersilk_Shawl
+    Name: Embersilk Shawl
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 28
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,20; bonus bAgi,15;
+      bonus bMaxHP,1500; bonus bFlee,30;
+      bonus2 bSkillAtk,"GC_ROLLINGCUTTER",30;
+      autobonus3 "{}",1000,1,"GC_ROLLINGCUTTER","{ callfunc \"F_UniqueEvent\",61505; }";
+      bonus bMaxHPrate,5; // Tier bonus
+  - Id: 685401
+    AegisName: Rippers_Stride_S1
+    Original: Rippers_Stride
+    Name: Ripper's Stride
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 27
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Gunslinger: true
+      Hunter: true
+      Knight: true
+      Merchant: true
+      Rebellion: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Slots: 1
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,20; bonus bAgi,15;
+      bonus bMaxHP,2000; bonus bSpeedRate,10;
+      bonus2 bSkillAtk,"GC_CROSSRIPPERSLASHER",20;
+      autobonus3 "{}",1000,1,"GC_CROSSRIPPERSLASHER","{ callfunc \"F_UniqueEvent\",61540; }";
+      bonus bMaxHPrate,15; // Tier bonus
+  - Id: 685402
+    AegisName: Rippers_Stride_S2
+    Original: Rippers_Stride
+    Name: Ripper's Stride
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 27
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Gunslinger: true
+      Hunter: true
+      Knight: true
+      Merchant: true
+      Rebellion: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Slots: 2
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,20; bonus bAgi,15;
+      bonus bMaxHP,2000; bonus bSpeedRate,10;
+      bonus2 bSkillAtk,"GC_CROSSRIPPERSLASHER",20;
+      autobonus3 "{}",1000,1,"GC_CROSSRIPPERSLASHER","{ callfunc \"F_UniqueEvent\",61540; }";
+      bonus bMaxHPrate,15; // Tier bonus
+  - Id: 685421
+    AegisName: Menaces_Grin_S1
+    Original: Menaces_Grin
+    Name: Menace's Grin
+    Type: Armor
+    Buy: 20
+    Weight: 400
+    Defense: 14
     Jobs:
       All: true
       Novice: false
       SuperNovice: false
+    Slots: 1
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 105
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      bonus bStr,20; bonus bAgi,15;
+      bonus bMaxHP,1500; bonus bMaxSP,250;
+      bonus2 bSkillAtk,"SC_FATALMENACE",30;
+      autobonus3 "{}",1000,1,"SC_FATALMENACE","{ callfunc \"F_UniqueEvent\",61542; }";
+      bonus bMaxHPrate,12; // Tier bonus
+  - Id: 685422
+    AegisName: Menaces_Grin_S2
+    Original: Menaces_Grin
+    Name: Menace's Grin
+    Type: Armor
+    Buy: 20
+    Weight: 400
+    Defense: 14
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 105
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      bonus bStr,20; bonus bAgi,15;
+      bonus bMaxHP,1500; bonus bMaxSP,250;
+      bonus2 bSkillAtk,"SC_FATALMENACE",30;
+      autobonus3 "{}",1000,1,"SC_FATALMENACE","{ callfunc \"F_UniqueEvent\",61542; }";
+      bonus bMaxHPrate,12; // Tier bonus
+  - Id: 685031
+    AegisName: Molten_Hares_Foot_S1
+    Original: Molten_Hares_Foot
+    Name: Molten Hare's Foot
+    Type: Armor
+    Buy: 20000
+    Weight: 100
     Slots: 1
     Locations:
       Both_Accessory: true
@@ -63345,24 +64902,18 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bInt,2;
-      bonus bAllStats,4;
-      bonus bMaxHPrate,10; bonus bMaxSPrate,10;
-      if (@pillarnear) { bonus bNoCastCancel; bonus bAtkRate,10; bonus bMatkRate,10; }
-    EquipScript: |
-      deltimer "Uniques::OnRollEquipped";
-      addtimer 1, "Uniques::OnRollEquipped";
-  - Id: 685172
-    AegisName: Night_Nurses_Lamp_S2
-    Original: Night_Nurses_Lamp
-    Name: Night Nurse's Lamp
+      bonus bDex,25; bonus bAgi,20;
+      bonus bMaxHP,1500;
+      bonus2 bSkillCooldown,"SC_FEINTBOMB",-2000;
+      autobonus3 "{}",1000,1,"SC_FEINTBOMB","{ callfunc \"F_UniqueEvent\",61503; }";
+      bonus bAllStats,3; // Tier bonus
+  - Id: 685032
+    AegisName: Molten_Hares_Foot_S2
+    Original: Molten_Hares_Foot
+    Name: Molten Hare's Foot
     Type: Armor
-    Buy: 30000
+    Buy: 20000
     Weight: 100
-    Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
     Slots: 2
     Locations:
       Both_Accessory: true
@@ -63372,13 +64923,49 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bInt,2;
-      bonus bAllStats,4;
+      bonus bDex,25; bonus bAgi,20;
+      bonus bMaxHP,1500;
+      bonus2 bSkillCooldown,"SC_FEINTBOMB",-2000;
+      autobonus3 "{}",1000,1,"SC_FEINTBOMB","{ callfunc \"F_UniqueEvent\",61503; }";
+      bonus bAllStats,3; // Tier bonus
+  - Id: 685171
+    AegisName: Night_Nurses_Lamp_S1
+    Original: Night_Nurses_Lamp
+    Name: Night Nurse's Lamp
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 105
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,8; bonus bAtkRate,8; bonus bMatkRate,8;
       bonus bMaxHPrate,10; bonus bMaxSPrate,10;
       if (@pillarnear) { bonus bNoCastCancel; bonus bAtkRate,10; bonus bMatkRate,10; }
-    EquipScript: |
-      deltimer "Uniques::OnRollEquipped";
-      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 685172
+    AegisName: Night_Nurses_Lamp_S2
+    Original: Night_Nurses_Lamp
+    Name: Night Nurse's Lamp
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 105
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,8; bonus bAtkRate,8; bonus bMatkRate,8;
+      bonus bMaxHPrate,10; bonus bMaxSPrate,10;
+      if (@pillarnear) { bonus bNoCastCancel; bonus bAtkRate,10; bonus bMatkRate,10; }
   - Id: 681921
     AegisName: Second_Wind_Sash_S1
     Original: Second_Wind_Sash

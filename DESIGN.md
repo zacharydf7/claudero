@@ -70,9 +70,9 @@ and exciting to see.
   lines, and far rarer than a Tier 4 unique. MYTHICS.md has their standards and each mythic. Last Rite and Tenfold
   Fury are in the game but drop nowhere yet: mythics get drop sources together once several are ready.
 - Uniques and set pieces come in tiers by the lowest monster level they drop from: Tier 1 (Wayfarer) below 30, Tier 2
-  (Veteran) from 30, Tier 3 (Heroic) from 45, Tier 4 (Legendary) from 60 and Tier 5 (Celestial) from 100 (#171, so
-  far only Emberfall's exclusive uniques). Each tier's lowest level is also the
-  minimum level requirement of its items. Each tier also sets floors for base stats (deploy/uniques/build.py): a
+  (Veteran) from 30, Tier 3 (Heroic) from 45, Tier 4 (Legendary) from 60 and Tier 5 (Celestial) from 100. Each tier's
+  lowest level is also the minimum level requirement of its items. Tier 5 uniques have no rolls: they have fixed
+  lines, an effect with a stronger step at +15, and fusion slots (PROGRESSION.md, phase 4). Each tier also sets floors for base stats (deploy/uniques/build.py): a
   weapon's level is at least its tier, its attack is at least a set amount for its type, mostly about the median of
   official weapons of that type at that level, and an armor piece's defense (accessories aside) is at least a set amount
   for its slot. No floor is below the same floor of the tier under it, and no unique or set piece has less base attack
@@ -80,10 +80,11 @@ and exciting to see.
   own bonuses (its script less what its base item gives, the midpoints of its rolls and any aura, scored as Power scores
   them) also have a floor for its slot and tier, 10% over the tier below's median: one under it gets a tier bonus that
   makes up the rest, ATK% on weapons (MATK% on staves and magic weapons), Max HP% on armor and all stats on accessories.
-  One with more than twice the next tier's floor belongs a tier up, and deploy/test_uniques.py flags it. Set pieces have
+  One with more than twice the next tier's floor (its own floor at Tier 5) belongs a tier up, and
+  deploy/test_uniques.py flags it. Set pieces have
   no bonus floor: their strength is the set. A kill rolls once for each tier its monster's level allows, from about one
-  Tier 1 unique in 10,000 kills to one Tier 4 in 100,000. Elites have far better odds at every tier, mini-bosses from
-  Tier 2 (1.5% at Tier 2 down to 0.25% at Tier 4) and MVPs from Tier 3 (4% and 1.5%). A field boss drops its own
+  Tier 1 unique in 10,000 kills to one Tier 4 in 100,000 and one Tier 5 in 50,000. Elites have far better odds at every tier, mini-bosses from
+  Tier 2 (1.5% at Tier 2 down to 0.25% at Tier 4, and 0.5% at Tier 5) and MVPs from Tier 3 (4%, 1.5% and 2%). A field boss drops its own
   unique 1.5 to 2.5% of the time and an act MVP 4% (#155); Venture bosses 3%, since their runs turned out to take
   minutes (#195). Map Stars chests can hold uniques and set pieces too. Set pieces get a separate roll at the same
   chance. More uniques in a tier share its drops rather than adding to them.

@@ -9,8 +9,8 @@
   alike share the picture named after the first of them. deploy/database/publish.sh uploads them to the server.
 
 Drop chances are scaled by the battle settings and places come from the hunt planner's tables (deploy/hunt/build.py).
-Each monster's rolls keep its regular drops one roll each, with the rate out of 10000 and a 1 for the exclusive uniques
-loot.txt rolls, which the monster pages work out each player's chances from (#125).
+Each monster's rolls keep its regular drops one roll each, with the rate out of 10000 and a 1 for the uniques loot.txt
+rolls, which the monster pages work out each player's chances from (#125).
 It needs the game client, with the server's patch, for the pictures and descriptions:
 python deploy/database/build.py [client folder, default c:/Games/ClaudeRO]
 """
@@ -173,8 +173,9 @@ def main():
     place = hunt.place_finder()
     settings = hunt.battle_settings()
     info = item_info()
-    # The exclusive uniques on monsters' drop lists, which loot.txt rolls instead of the map server.
-    exclusive = {int(n) for n in re.findall(r'\.Exclusive\[(\d+)\] = 1;', hunt.LOOT.read_text(encoding='utf-8'))}
+    # The uniques on monsters' drop lists, which loot.txt rolls instead of the map server.
+    uniques = {item_id for item_id, _ in hunt.uniques.drop_pairs(hunt.LOOT.read_text(encoding='utf-8'), 'Uniques',
+                                                                 'UniqueMinLevel')}
 
     mob_maps = defaultdict(lambda: defaultdict(int))   # monster ID: {map: amount}
     for map_name, lines in spawns.items():
@@ -220,7 +221,7 @@ def main():
                     rate = hunt.drop_rate(drop.get('Rate', 1), items[item_id], mob, prize, settings)
                     rolls[item_id, prize] = 1 - (1 - rolls[item_id, prize]) * (1 - rate / 10000)
                     if not prize:
-                        entry['rolls'].append([item_id, rate] + ([1] if item_id in exclusive else []))
+                        entry['rolls'].append([item_id, rate] + ([1] if item_id in uniques else []))
         entry['drops'] = [[item_id, percent(p)] + ([1] if prize else []) for (item_id, prize), p in rolls.items()]
         if mob_id in mob_maps:
             for item_id in {item_id for item_id, _ in rolls}:

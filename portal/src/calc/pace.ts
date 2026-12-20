@@ -152,19 +152,20 @@ function pickChance(game: Game, unique: Unique, level: number, job: string, char
   return (wearable ? smart / wear.length : 0) + (1 - smart) / pool.length;
 }
 
-/** The hours to one skill unique in a band: its tier drop, or buying it at `marks` an hour, whichever comes first. */
+/** The hours to a drop, `sure` hours of saving up at most. */
+const orSure = (drop: Times, sure?: number): Times => sure === undefined ? drop
+  : { median: Math.min(drop.median, sure), p90: Math.min(drop.p90, sure) };
+
+/** The hours to one skill unique in a band from its tier's roll, and from buying it at `marks` an hour. */
 export function skillUniqueTime(game: Game, unique: Unique, band: Band, job: string, kills: number, marks: number,
-  seed = unique.id): { drop: Times; sure?: number; times: Times } {
+  seed = unique.id): { drop: Times; sure?: number } {
   const level = game.monster(band.reference).level ?? 1;
   const tierChance = setting(game, "ChaseChance")[unique.tier] / 1e6;
   const rolls = level <= setting(game, "ChaseMax")[unique.tier];
   const pick = rolls ? pickChance(game, unique, level, job, band.maxLevel) : 0;
   const price = game.data.loot.cash[String(unique.id)];
   const sure = price && marks > 0 ? price / marks : undefined;
-  if (!pick || !tierChance || kills <= 0) {
-    const none = { median: Infinity, p90: Infinity };
-    return { drop: none, sure, times: sure ? { median: sure, p90: sure } : none };
-  }
+  if (!pick || !tierChance || kills <= 0) return { drop: { median: Infinity, p90: Infinity }, sure };
   const rand = random(seed);
   const drops: number[] = [];
   for (let trial = 0; trial < PACE.trials; trial++) {
@@ -175,14 +176,13 @@ export function skillUniqueTime(game: Game, unique: Unique, band: Band, job: str
     }
     drops.push(total / kills);
   }
-  const drop = percentiles(drops);
-  const times = sure === undefined ? drop : percentiles(drops.map((hours) => Math.min(hours, sure)));
-  return { drop, sure, times };
+  return { drop: percentiles(drops), sure };
 }
 
 /** Each band's main-skill uniques, at its Marks an hour: for every class, the uniques that name its invested build's
- * main skill. */
-export function skillUniqueTimes(game: Game, benchmarks: Benchmark[], marks: Record<string, number>): ChaseTime[] {
+ * main skill, from the tier roll or the monster that drops it most, whichever is faster. */
+export function skillUniqueTimes(game: Game, benchmarks: Benchmark[], marks: Record<string, number>, runs: Runs,
+  relics: RelicData): ChaseTime[] {
   const pool = chasePool(game);
   const skills = game.data.loot.skills;
   const out: ChaseTime[] = [];
@@ -192,11 +192,14 @@ export function skillUniqueTimes(game: Game, benchmarks: Benchmark[], marks: Rec
       const main = invested.power.skill;
       if (!main) continue;
       for (const unique of pool.filter((u) => (skills[String(u.id)] ?? []).includes(main) && u.minLevel <= band.maxLevel)) {
-        const { drop, sure, times } = skillUniqueTime(game, unique, band, invested.job, kills,
-          marks[band.key]);
+        const { drop: roll, sure } = skillUniqueTime(game, unique, band, invested.job, kills, marks[band.key]);
+        const named = bestDropper(game, benchmarks, runs, relics, unique.id);
+        const [drop, from] = named && named.times.median < roll.median ? [named.times, named.source]
+          : [roll, `Tier ${unique.tier} roll`];
         out.push({ item: unique.id, name: game.item(unique.id).name, kind: "skill unique", band: band.key,
-          job: invested.job, source: `Tier ${unique.tier} roll (drop alone: median ${hours(drop.median)}, ` +
-            `90th percentile ${hours(drop.p90)})${sure === undefined ? "" : ", or the Cash Shop"}`, sure, ...times });
+          job: invested.job, source: `${from} (drop alone: median ${hours(drop.median)}, ` +
+            `90th percentile ${hours(drop.p90)})${sure === undefined ? "" : ", or the Cash Shop"}`, sure,
+          ...orSure(drop, sure) });
       }
     }
   }
@@ -249,6 +252,17 @@ export function dropperKills(game: Game, benchmarks: Benchmark[], runs: Runs, re
   return { perHour: best, how: `farming ${where}` };
 }
 
+/** The fastest of the monsters whose drop list holds a unique, and the hours it takes; undefined when there's none. */
+function bestDropper(game: Game, benchmarks: Benchmark[], runs: Runs, relics: RelicData, id: number) {
+  return (game.data.loot.drops[String(id)] ?? []).map(({ mob, rate }) => {
+    const monster = game.monster(mob);
+    const chance = Math.min(1, rate * equipRate(game, monster) / 100 / 10000);
+    const { perHour, how } = dropperKills(game, benchmarks, runs, relics, mob);
+    return { times: geometricTimes(chance, perHour), source: `${monster.name} (L${monster.level}), ` +
+      `${(chance * 100).toFixed(2)}% a kill, ${how}` };
+  }).sort((a, b) => a.times.median - b.times.median)[0];
+}
+
 /** Every exclusive unique's hours from its fastest dropper, the Venture chase uniques', and the mythics'. */
 export function exclusiveTimes(game: Game, benchmarks: Benchmark[], runs: Runs, relics: RelicData): ChaseTime[] {
   const out: ChaseTime[] = [];
@@ -263,21 +277,11 @@ export function exclusiveTimes(game: Game, benchmarks: Benchmark[], runs: Runs, 
         ...geometricTimes(chance, 60 / runMinutes(runs, "V")) });
       continue;
     }
-    let best: ChaseTime | undefined;
-    for (const { mob, rate } of game.data.loot.drops[String(id)] ?? []) {
-      const monster = game.monster(mob);
-      const chance = Math.min(1, rate * equipRate(game, monster) / 100 / 10000);
-      const { perHour, how } = dropperKills(game, benchmarks, runs, relics, mob);
-      const times = geometricTimes(chance, perHour);
-      if (!best || times.median < best.median) {
-        best = { item: id, name: item.name, kind: "exclusive", source: `${monster.name} (L${monster.level}), ` +
-          `${(chance * 100).toFixed(2)}% a kill, ${how}`, ...times };
-      }
-    }
+    const best = bestDropper(game, benchmarks, runs, relics, id);
     const reward = relics.rewards.find((r) => r.id === id);
-    if (best && reward) best.sure = relicHours(relics, runs, reward.price);
-    out.push(best ?? { item: id, name: item.name, kind: "exclusive", source: "no drop: a script or quest reward",
-      median: Infinity, p90: Infinity });
+    out.push({ item: id, name: item.name, kind: "exclusive",
+      ...best ? { source: best.source, ...best.times, ...reward ? { sure: relicHours(relics, runs, reward.price) } : {} }
+        : { source: "no drop: a script or quest reward", median: Infinity, p90: Infinity } });
   }
   for (const item of game.data.items.filter((i) => i.id >= 66000 && i.id < 67000)) {
     out.push({ item: item.id, name: item.name, kind: "mythic", source: "no source yet", median: Infinity,

@@ -208,6 +208,32 @@ Body:
         Price: 425
       - Item: Alembic_Axe
         Price: 425
+      - Item: Sealed_Kings_Blade
+        Price: 525
+      - Item: Glasstorm_Pike
+        Price: 525
+      - Item: Dawnbreakers_Vow
+        Price: 525
+      - Item: Cinderdrop_Wand
+        Price: 525
+      - Item: Squall_Wisp_Rod
+        Price: 525
+      - Item: Ashwing_Bow
+        Price: 525
+      - Item: Wayfarers_Refrain
+        Price: 525
+      - Item: Serpents_Cadence
+        Price: 525
+      - Item: Twinlight_Gavel
+        Price: 525
+      - Item: Dragonspine_Fists
+        Price: 525
+      - Item: Foundrys_Verdict
+        Price: 525
+      - Item: Nightglass_Talons
+        Price: 525
+      - Item: Tricksters_Recurve
+        Price: 525
   # Armor (uniques)
   - Tab: Hot
     Items:
@@ -345,6 +371,44 @@ Body:
         Price: 450
       - Item: Sandals_of_Serenity
         Price: 475
+      - Item: Heartfire_Plate
+        Price: 525
+      - Item: Bannerets_Mantle
+        Price: 525
+      - Item: Slagtusk_Guard
+        Price: 525
+      - Item: Kindled_Crown
+        Price: 525
+      - Item: Rimewalker_Slippers
+        Price: 525
+      - Item: Glassmaw_Shroud
+        Price: 525
+      - Item: Stormfang_Greaves
+        Price: 525
+      - Item: Crown_of_Answering_Halls
+        Price: 525
+      - Item: Veil_of_the_Last_Encore
+        Price: 525
+      - Item: Quakestep_Slippers
+        Price: 525
+      - Item: Halo_of_the_Ninth_Choir
+        Price: 525
+      - Item: Hellgate_Sandals
+        Price: 525
+      - Item: Piston_Harness
+        Price: 525
+      - Item: Bombardiers_Cowl
+        Price: 525
+      - Item: Glasshide_Bulwark
+        Price: 525
+      - Item: Briarmothers_Wreath
+        Price: 525
+      - Item: Embersilk_Shawl
+        Price: 525
+      - Item: Rippers_Stride
+        Price: 525
+      - Item: Menaces_Grin
+        Price: 525
       - Item: Ascendants_Laurel
         Price: 525
   # Accessories (uniques)
@@ -430,6 +494,20 @@ Body:
         Price: 425
       - Item: Worldrender_Sigil
         Price: 500
+      - Item: Miasma_Censer
+        Price: 525
+      - Item: Stillwater_Quiver
+        Price: 525
+      - Item: Tremolo_Locket
+        Price: 525
+      - Item: Sunfire_Scarab_Brooch
+        Price: 525
+      - Item: Thunderhead_Beads
+        Price: 525
+      - Item: Powderkeg_Satchel
+        Price: 525
+      - Item: Molten_Hares_Foot
+        Price: 525
   # Set items
   - Tab: Rental
     Items:

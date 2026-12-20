@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { slotCards } from "./accountViews.ts";
-import { refineScale as scaleAt, ROLLED_SCALE_MAX } from "./calc/status.ts";
+import { refineScale as scaleAt, rolledScaleMax } from "./calc/status.ts";
 import type { Database, DbItem } from "./database.ts";
 import { GEAR_LOCKER } from "./lockers.ts";
 import type { AccountCharacter, ItemHolding, ItemStack } from "./store.ts";
@@ -95,8 +95,10 @@ export interface GearReview {
   /** Its bonuses, each with the best value shards give at the tier it rolls at (null when that isn't known or it has
    * none). */
   bonuses: { option: number; value: number; best: number | null }[];
-  /** The percentage its refine scales its bonuses by (refineScale), 0 when it doesn't. */
+  /** The percentage its refine scales its own bonuses by (refineScale), 0 when it doesn't, and its rolled or fused
+   * ones by. */
   scale: number;
+  rolledScale: number;
   /** The corruption's [option, value], when it has one. */
   corruption: [number, number] | null;
   canSocket: boolean;
@@ -132,8 +134,10 @@ export function reviewGear(data: CraftingData, db: Database, stack: ItemStack, l
     const best = rolls && family && dropRange(family, rolls)[1] ? craftedRange(family, rolls)[1] : null;
     return { option, value, best };
   });
+  const scale = refineScale(data, stack.itemId, stack.refine);
   return { fixed, unique: within(original, data.uniques), tier, rolls, bonuses, corruption,
-    scale: refineScale(data, stack.itemId, stack.refine), canSocket: data.socketable.includes(stack.itemId) };
+    scale, rolledScale: Math.min(scale, rolledScaleMax(original, db.item.get(original)?.level ?? 0)),
+    canSocket: data.socketable.includes(stack.itemId) };
 }
 
 /** The percentage refining to +`level` scales an item's own bonuses by on a unique or mythic (pc_refine_scale); 0 at +0
@@ -146,10 +150,9 @@ export function refineScale(data: CraftingData, itemId: number, level: number) {
 export const scaleAmount = (value: number, scale: number) =>
   Math.trunc((value * scale + (value < 0 ? -50 : 50)) / 100);
 
-/** A rolled option's value on an item whose refine scales its own bonuses by `scale` percent (refineScale). Rolled
- * ones stop growing at +10. */
+/** A rolled option's value on an item whose refine scales its rolled bonuses by `scale` percent (GearReview). */
 export const refinedOption = (data: CraftingData, scale: number, option: number, value: number) =>
-  scale && data.refine.options.includes(option) ? scaleAmount(value, Math.min(scale, ROLLED_SCALE_MAX)) : value;
+  scale && data.refine.options.includes(option) ? scaleAmount(value, scale) : value;
 
 /** A signed amount in an effect's text, such as "+80%", not part of a longer number like "-2.1" or "+20,000". */
 const AMOUNT = /([+-])(\d+)(?!\d|[.,]\d)(%?)/g;
@@ -199,7 +202,9 @@ export function refineGain(data: CraftingData, db: Database, itemId: number, lev
   } else gains.push(`+${armor[level] / 100} DEF`);
   const scale = refineScale(data, itemId, level);
   if (scale) {
-    gains.push(`+${scale - 100}% to its own bonuses${scale > ROLLED_SCALE_MAX ? ` and +${ROLLED_SCALE_MAX - 100}% to its `
+    const original = originalOf(data, itemId);
+    const rolled = rolledScaleMax(original, db.item.get(original)?.level ?? 0);
+    gains.push(`+${scale - 100}% to its own bonuses${scale > rolled && rolled > 100 ? ` and +${rolled - 100}% to its `
       + "rolled ones" : ""} (proc and autospell chances stay the same)`);
   }
   return gains.join(", ");
@@ -212,10 +217,10 @@ export type TradeKind = "ShardBuy" | "ShardUp" | "StoneSell" | "StoneMarks";
 export const isTrade = (kind: string): kind is TradeKind =>
   ["ShardBuy", "ShardUp", "StoneSell", "StoneMarks"].includes(kind);
 
-/** Whether a web request's kind is one the Crafting page sends: a trade, a refine, a card pull, a salvage or
- * a shard spent on gear. */
-export const isCrafting = (kind: string) => isTrade(kind) || kind === "Refine"
-  || kind === "PullCards" || kind === "Salvage" || kind === "SalvageOne" || kind === "Craft";
+/** Whether a web request's kind is one the Crafting page lists: a trade, a unique bought with Marks, a refine, a fusion,
+ * a card pull, a salvage or a shard spent on gear. */
+export const isCrafting = (kind: string) => isTrade(kind) || kind === "UniqueBuy"
+  || kind === "Refine" || kind === "Fuse" || kind === "PullCards" || kind === "Salvage" || kind === "SalvageOne" || kind === "Craft";
 
 // The weapon types whose bonuses roll from the ranged and the magic weapons' pools, and the shadow slots in the order
 // of the charms' pools (F_AffixPool), as the item database names them.
@@ -309,6 +314,51 @@ export function salvageYield(data: CraftingData, db: Database, stack: ItemStack,
     || stack.rental) return 0;
   return itemTier(data, db, stack.itemId) * base * (1 + stack.options.length);
 }
+
+/** A carried item whose bonuses can be fused, each with the value it would have (F_FuseValue). */
+export interface FuseSource { stack: ItemStack; bonuses: [number, number][] }
+
+/** What fusing into a worn endgame unique takes: its price, the slots open to it with the bonus each holds (undefined
+ * when empty), and the carried items that fit. */
+export interface FuseChoices { price: number; slots: ([number, number] | undefined)[]; sources: FuseSource[] }
+
+/** Whether an item is an endgame unique, which has fusion slots instead of rolled bonuses (F_IsEndgame). */
+export const isEndgame = (data: CraftingData, db: Database, id: number) =>
+  within(originalOf(data, id), data.uniques) && (db.item.get(id)?.level ?? 0) >= data.tierLevels[0];
+
+/** The slots an item goes in, a two-slot one's as both. */
+const places = (item: DbItem) => item.locations?.flatMap((place) => place === "Both_Accessory"
+  ? ["Right_Accessory", "Left_Accessory"] : place === "Both_Hand" ? ["Right_Hand", "Left_Hand"] : [place]) ?? [];
+
+/**
+ * What the Artisan can fuse into a worn item (F_Fuse): null unless it's an endgame unique that isn't corrupted. A
+ * second slot opens at +20 once the first is filled. Each source is an identified item with bonuses that the Salvager
+ * would take, of the unique's type and slot (F_FuseFits).
+ */
+export function fuseChoices(data: CraftingData, db: Database, stack: ItemStack, inventory: ItemStack[]):
+  FuseChoices | null {
+  const unique = db.item.get(stack.itemId);
+  if (!unique || !isEndgame(data, db, stack.itemId)
+    || stack.options.some(([option]) => within(option, data.corruptions))) return null;
+  const tier = itemTier(data, db, stack.itemId);
+  const sources = inventory.flatMap((source) => {
+    const item = db.item.get(source.itemId);
+    if (!item || !source.identified || !salvageYield(data, db, source) || item.type !== unique.type
+      || !places(item).some((place) => places(unique).includes(place))) return [];
+    const bonuses = source.options.flatMap(([option, value]): [number, number][] => {
+      const family = data.families.find((f) => f.options.includes(option));
+      const most = family ? Math.min(value, dropRange(family, tier)[1]) : 0;
+      return most ? [[option, most]] : [];
+    });
+    return bonuses.length ? [{ stack: source, bonuses }] : [];
+  });
+  const slots = stack.refine >= 20 && stack.options.length ? [stack.options[0], stack.options[1]] : [stack.options[0]];
+  return { price: data.lockPrices[tier - 1], slots, sources };
+}
+
+/** A carried item's bonuses as F_WebFuse takes them (F_EntryBonuses). */
+export const entryBonuses = (stack: ItemStack) =>
+  stack.options.map(([option, value]) => `${option}:${value} `).join("");
 
 /** The carried items with at most `most` bonuses that the Salvager's bulk choices take (F_SalvageAll), and their
  * dust. */

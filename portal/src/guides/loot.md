@@ -96,23 +96,35 @@ Uniques come in five tiers. Each tier rolls once per kill, but only on monsters 
 - **Tier 2, Veteran** (blue): monsters of level 30 to 60, about one kill in 12,500.
 - **Tier 3, Heroic** (purple): monsters of level 45 to 80, about one kill in 20,000.
 - **Tier 4, Legendary** (orange): monsters of level 60 and up, about one kill in 100,000.
-- **Tier 5, Celestial** (teal): monsters of level 100 and up, but no tier roll yet. For now, the only Tier 5 uniques
-  are Emberfall's exclusive ones (see Exclusive uniques below) and Bangungot Hospital's Night Nurse's Lamp (see the
-  [Relics guide](/guide/relics)). To wear one of Emberfall's, you need the base level of the monster that drops it; the
-  Lamp needs base level 105.
+- **Tier 5, Celestial** (teal): monsters of level 105 and up, about one kill in 50,000. You need base level 105 to
+  wear one.
 
 Each unique also has a lowest monster level, so a monster drops only uniques it's high enough level for. Elites roll
-0.5% for each of the first three tiers and 0.1% for Tier 4. Mini-bosses roll 1.5% for Tier 2, 1% for Tier 3 and
-0.25% for Tier 4, and MVPs 4% for Tier 3 and 1.5% for Tier 4.
+0.5% for each of the first three tiers, 0.1% for Tier 4 and 0.2% for Tier 5. Mini-bosses roll 1.5% for Tier 2, 1% for
+Tier 3, 0.25% for Tier 4 and 0.5% for Tier 5, and MVPs 4% for Tier 3, 1.5% for Tier 4 and 2% for Tier 5.
 
 Set items roll separately, at the same chance as their tier's uniques. When you find either, a message in the
 tier's color tells you, and only you. Six times in ten, it's picked from those your job can wear. A unique drops
-unidentified, with bonuses rolled within its own ranges, so no two copies are quite alike, and sometimes with an extra
-card slot or two.
+unidentified, sometimes with an extra card slot or two. Below Tier 5, its bonuses are rolled within its own ranges, so
+no two copies are quite alike.
 
 The Gambler trades zeny for a random item of the kind you pick: mostly plain gear, with a 1% chance of a unique or set
 item. For 40 Marks, the item is always a unique or set item. Some quests give a random unique or set item, once per
 account.
+
+### Celestial uniques
+
+There are three for each third class, one for each of its main skills. Each changes how its skill plays: Arm Cannon
+leaves burning ground, say, or every 4th Judex calls down Adoramus. The [Uniques page](/uniques) lists them all by
+class and skill.
+
+- **Where to find them:** the Tier 5 roll, or a rare monster that carries it. Each one's page in the
+  [Database](/database) names the monster. You can also buy them for 525 Marks, about 40 hours of hunting, in the Cash
+  Shop or on the Uniques page.
+- **Fixed bonuses:** they have no rolled bonuses, so every copy starts out the same. Instead, the Artisan can
+  [fuse a bonus](/guide/crafting) from another piece of gear into them.
+- **+15 and +20:** refining one to +15 makes its effect stronger, as its description says. At +20 it can hold a second
+  fused bonus.
 
 ### Bad-luck protection
 
@@ -122,7 +134,8 @@ monsters that roll it. Finding a unique of the tier starts the count over.
 
 ### Exclusive uniques
 
-Some uniques drop only from their own monster, never from the tier rolls, the Gambler or quest rewards. The
+Some uniques drop only from their own monster, though you can also trade [relics](/guide/relics) for Bangungot
+Hospital's Night Nurse's Lamp. These uniques never come from the tier rolls, the Gambler or quest rewards. The
 [Database](/database) shows which monster drops each. Item Find, the bestiary and other drop bonuses raise their chance,
 and Waystone runs (but not Empowered Ventures) drop them three times as often. Finding one doesn't start your bad-luck
 count over.
