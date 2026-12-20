@@ -165,10 +165,12 @@ contradicts it, and then the decision rules pick the change.
   each class's endgame starts and re-forge into later bands. Wave 2 covers Kagerou and Oboro (who share three),
   Rebellion, Star Emperor and Soul Reaper, and wave 3 the fourth classes, Super Novice and Summoner. Every one changes
   how its skill plays (goal 3).
-- **A unique made for particular skills fits only the jobs that have them:** a job qualifies if the skill tree gives it,
-  or a class it advanced from, at least one of those skills. The official base item's job list doesn't widen this, and a
-  weapon still needs a class that can hold it. Uniques tied to no skill keep their base's jobs. New uniques follow this
-  from wave 2 on, and #204 brings the older uniques and the mythics in line.
+- **A unique tied to particular skills fits only the jobs that have them** (#204): those it strengthens or reacts to when
+  the wearer uses them, or if its script names none, the ones it was made for. A job qualifies if the skill tree gives
+  it, or a class it advanced from, at least one of those skills; Plagiarism and Reproduce don't count. If only reborn
+  classes learn them, only those can wear it. The official base item's job list doesn't widen this, and a weapon still
+  needs a class that can hold it. Uniques that cast a skill by themselves or grant it work for anybody, so they keep
+  their base's jobs, as set pieces do. deploy/uniques/build.py works the jobs out from the skill tree.
 - **The sure path for skill uniques:** each can also be bought with Marks at its band camp and on the portal, priced at
   about 40 hours of band play.
 - **Mythics are rebuilt for Renewal after wave 1:** each targets 1.5 times the best unique build its class can wear

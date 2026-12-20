@@ -38,6 +38,7 @@ from spec import HAND_WRITTEN, REFORGED, SETS, TARGETS, UNIQUES  # noqa: E402
 
 EQUIP_DB = ROOT / 'db/re/item_db_equip.yml'
 SKILL_DB = ROOT / 'db/re/skill_db.yml'
+SKILL_TREE = ROOT / 'db/re/skill_tree.yml'
 ITEM_DB = ROOT / 'db/import/item_db.yml'
 ITEM_INFO = ROOT / 'client-patch/SystemEN/itemInfo_C.lua'
 UNIQUES_NPC = ROOT / 'npc/custom/uniques.txt'
@@ -388,14 +389,94 @@ def set_script_lines(s, i):
     return lines
 
 
-JOBS = {'all': None, 'nonovice': {'All': True, 'Novice': False, 'SuperNovice': False}, 'alchemist': {'Alchemist': True},
-        'kagerou_oboro': {'KagerouOboro': True}, 'rebellion': {'Rebellion': True},
-        # item_db names these two by their second class, which stops at level 99.
-        'star_emperor': {'StarGladiator': True}, 'soul_reaper': {'SoulLinker': True}}
+JOBS = {'all': None, 'nonovice': {'All': True, 'Novice': False, 'SuperNovice': False}, 'alchemist': {'Alchemist': True}}
 JOBS_TEXT = {'all': 'Jobs:^6666CC All^000000', 'nonovice': 'Jobs:^6666CC All except Novice^000000',
-             'alchemist': 'Jobs:^6666CC Alchemist^000000', 'kagerou_oboro': 'Jobs:^6666CC Kagerou and Oboro^000000',
-             'rebellion': 'Jobs:^6666CC Rebellion^000000', 'star_emperor': 'Jobs:^6666CC Star Emperor^000000',
-             'soul_reaper': 'Jobs:^6666CC Soul Reaper^000000'}
+             'alchemist': 'Jobs:^6666CC Alchemist^000000'}
+# item_db's jobs, each with its names from level 100 on, when only third classes and the expanded ones are left. It
+# counts a third class as its second class.
+ITEM_JOBS = {'Novice': [], 'SuperNovice': ['Super Novice'], 'Swordman': [], 'Knight': ['Rune Knight'],
+             'Crusader': ['Royal Guard'], 'Mage': [], 'Wizard': ['Warlock'], 'Sage': ['Sorcerer'], 'Archer': [],
+             'Hunter': ['Ranger'], 'BardDancer': ['Minstrel', 'Wanderer'], 'Acolyte': [], 'Priest': ['Archbishop'],
+             'Monk': ['Sura'], 'Merchant': [], 'Blacksmith': ['Mechanic'], 'Alchemist': ['Genetic'], 'Thief': [],
+             'Assassin': ['Guillotine Cross'], 'Rogue': ['Shadow Chaser'], 'Taekwon': [],
+             'StarGladiator': ['Star Emperor'], 'SoulLinker': ['Soul Reaper'], 'Gunslinger': [],
+             'Rebellion': ['Rebellion'], 'Ninja': [], 'KagerouOboro': ['Kagerou', 'Oboro'], 'Summoner': ['Summoner']}
+# Those whose names in skill_tree.yml differ.
+JOB_NAMES = {'SuperNovice': ['Supernovice'], 'BardDancer': ['Bard', 'Dancer'], 'StarGladiator': ['Star_Gladiator'],
+             'SoulLinker': ['Soul_Linker'], 'KagerouOboro': ['Kagerou', 'Oboro']}
+# The classes reached only by rebirth, the transcendent one first, with the Classes of an item only they fit.
+REBORN = {'Knight': ['Lord_Knight', 'reborn Rune_Knight', 'Dragon_Knight'],
+          'Crusader': ['Paladin', 'reborn Royal_Guard', 'Imperial_Guard'],
+          'Wizard': ['High_Wizard', 'reborn Warlock', 'Arch_Mage'],
+          'Sage': ['Professor', 'reborn Sorcerer', 'Elemental_Master'],
+          'Hunter': ['Sniper', 'reborn Ranger', 'Windhawk'],
+          'BardDancer': ['Clown', 'Gypsy', 'reborn Minstrel', 'reborn Wanderer', 'Troubadour', 'Trouvere'],
+          'Priest': ['High_Priest', 'reborn Archbishop', 'Cardinal'],
+          'Monk': ['Champion', 'reborn Sura', 'Inquisitor'],
+          'Blacksmith': ['Whitesmith', 'reborn Mechanic', 'Meister'],
+          'Alchemist': ['Creator', 'reborn Genetic', 'Biolo'],
+          'Assassin': ['Assassin_Cross', 'reborn Guillotine_Cross', 'Shadow_Cross'],
+          'Rogue': ['Stalker', 'reborn Shadow_Chaser', 'Abyss_Chaser']}
+REBORN_CLASSES = ('Upper', 'Third_Upper', 'Fourth')
+# A bonus that strengthens the wearer's own skill or reacts to it, rather than casting one for them.
+OWN_SKILL = re.compile(r'bonus2 b\w+,"([A-Z]+_\w+)"|bAutoSpellOnSkill,"(\w+)"|autobonus3 ".*?",\d+,\d+,"(\w+)"')
+
+
+_learns = {}
+
+
+def learns(reborn=True):
+    """The skills each item_db job can learn, with its earlier classes' and, for a second class, its later ones'. With
+    reborn=False, only those it can learn without rebirth."""
+    if reborn not in _learns:
+        tree = {job['Job']: job for job in yaml.safe_load(SKILL_TREE.read_text(encoding='utf-8'))['Body']}
+        line = {name: {name, *(entry.get('Inherit') or {})} for name, entry in tree.items()}
+        if not reborn:
+            after = {name for names in REBORN.values() for name in names}
+            line = {name: classes for name, classes in line.items() if not classes & after}
+        _learns[reborn] = {}
+        for job, later in ITEM_JOBS.items():
+            names = set(JOB_NAMES.get(job, [job]))
+            _learns[reborn][job] = {skill['Name'] for name, classes in line.items()
+                                    if name in names or later and names & classes
+                                    for at in classes for skill in tree[at].get('Tree') or []}
+    return _learns[reborn]
+
+
+def skill_limits(skills, item):
+    """The item_db fields that limit an item tied to these skills: Jobs, those of its own (an item_db entry, or a base)
+    that can learn at least one of them, and Classes if they can only after rebirth. Empty if it leaves out nobody."""
+    own = item.get('Jobs') or {'All': True}
+    worn = [job for job in ITEM_JOBS if own.get(job, own.get('All'))]
+    able = [job for job in worn if learns()[job] & skills]
+    assert able, '%s: none of its jobs learns any of %s' % (item['Name'], sorted(skills))
+    jobs = {'Jobs': {job: True for job in sorted(able)}}
+    if not any(learns(reborn=False)[job] & skills for job in able):
+        return {**jobs, 'Classes': {name: True for name in REBORN_CLASSES}}
+    return {} if able == worn else jobs
+
+
+def own_skills(script, skills=()):
+    """The skills an item is tied to: those its script strengthens or reacts to, or else those given, the ones it was
+    made for. None of them if it grants one itself, since then anybody can use it."""
+    skills = {skill for found in OWN_SKILL.findall(script) for skill in found if skill} or set(skills)
+    return set() if skills & set(re.findall(r'\bskill "(\w+)"', script)) else skills
+
+
+def jobs_text(limits, level):
+    """The Jobs line of an item with these skill_limits and this level."""
+    names = [name for job in ITEM_JOBS if job in limits['Jobs']
+             for name in (REBORN[job] if 'Classes' in limits else ITEM_JOBS[job] if level >= 100
+                          else JOB_NAMES.get(job, [job]))]
+    names = [{'Supernovice': 'Super Novice'}.get(name, name).replace('_', ' ') for name in names]
+    return 'Jobs:^6666CC %s^000000' % ' and '.join(filter(None, [', '.join(names[:-1]), names[-1]]))
+
+
+def unique_limits(u):
+    """The skill_limits of a spec unique, or empty where its own jobs or its base's stand."""
+    base = equip_db()[u.base]
+    skills = not u.jobs and own_skills('\n'.join(script_lines(u, base)), u.skills)
+    return skill_limits(skills, base) if skills else {}
 
 
 class Literal(str):
@@ -419,6 +500,8 @@ def item_db_block(equip):
         if u.jobs:
             item.pop('Jobs', None)
             item.update({'Jobs': JOBS[u.jobs]} if JOBS[u.jobs] else {})
+        else:
+            item.update(unique_limits(u))
         item.update(unique_stats(u))
         if u.look and 'View' in equip[u.look]:
             item['View'] = equip[u.look]['View']
@@ -584,7 +667,9 @@ def item_info_block(official):
         lines += base_text(u, equip_db()[u.base]) + stat_lines(base.stats, unique_stats(u))
         lines += [] if base.stats else accessory_stats(equip_db()[u.base])
         lines += ['Level Requirement:^009900 %d^000000' % u.level]
-        lines += [JOBS_TEXT[u.jobs]] if u.jobs else base_jobs(base, equip_db()[u.base])
+        limits = unique_limits(u)
+        lines += ([JOBS_TEXT[u.jobs]] if u.jobs else [jobs_text(limits, u.level)] if limits
+                  else base_jobs(base, equip_db()[u.base]))
         kind = 'Unique %s' % base.get('unidentifiedDisplayName').strip('"').removeprefix('Unidentified ')
         look = Official(official, u.look) if u.look else None
         out += info_entry(u.id, u.name, kind, tier_word(u.level, 'unique'), lines, base, look)

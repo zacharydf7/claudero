@@ -10842,13 +10842,8 @@ Body:
     Range: 1
     Slots: 3
     Jobs:
-      Acolyte: true
       Mage: true
-      Monk: true
-      Novice: true
-      Priest: true
       Sage: true
-      SoulLinker: true
       SuperNovice: true
       Wizard: true
     Locations:
@@ -11582,12 +11577,8 @@ Body:
     Attack: 60
     Range: 1
     Jobs:
-      Acolyte: true
       Mage: true
-      Monk: true
-      Priest: true
       Sage: true
-      SoulLinker: true
       Wizard: true
     Locations:
       Right_Hand: true
@@ -11616,9 +11607,7 @@ Body:
     Range: 1
     Slots: 3
     Jobs:
-      Priest: true
       Sage: true
-      StarGladiator: true
     Locations:
       Right_Hand: true
     WeaponLevel: 2
@@ -11675,7 +11664,6 @@ Body:
     Attack: 180
     Range: 1
     Jobs:
-      Crusader: true
       Knight: true
     Locations:
       Both_Hand: true
@@ -11701,9 +11689,7 @@ Body:
     Attack: 102
     Range: 3
     Jobs:
-      Crusader: true
       Knight: true
-      Swordman: true
     Locations:
       Right_Hand: true
     WeaponLevel: 2
@@ -11727,8 +11713,6 @@ Body:
     Defense: 70
     Jobs:
       Crusader: true
-      Knight: true
-      Swordman: true
     Locations:
       Left_Hand: true
     ArmorLevel: 1
@@ -11791,7 +11775,6 @@ Body:
     Slots: 3
     Jobs:
       Monk: true
-      Priest: true
     Locations:
       Right_Hand: true
     WeaponLevel: 1
@@ -11817,11 +11800,7 @@ Body:
     Range: 5
     Slots: 1
     Jobs:
-      Archer: true
-      BardDancer: true
       Hunter: true
-      Rogue: true
-      Thief: true
     Locations:
       Both_Hand: true
     WeaponLevel: 3
@@ -11848,10 +11827,7 @@ Body:
     Jobs:
       Alchemist: true
       Blacksmith: true
-      Crusader: true
-      Knight: true
       Merchant: true
-      Swordman: true
     Locations:
       Both_Hand: true
     WeaponLevel: 1
@@ -11967,9 +11943,7 @@ Body:
     Range: 1
     Slots: 3
     Jobs:
-      Priest: true
       Sage: true
-      StarGladiator: true
     Locations:
       Right_Hand: true
     WeaponLevel: 2
@@ -12155,7 +12129,6 @@ Body:
     Slots: 2
     Jobs:
       Monk: true
-      Priest: true
     Locations:
       Right_Hand: true
     WeaponLevel: 2
@@ -12208,9 +12181,7 @@ Body:
     Range: 3
     Slots: 2
     Jobs:
-      Crusader: true
       Knight: true
-      Swordman: true
     Locations:
       Both_Hand: true
     WeaponLevel: 2
@@ -12432,17 +12403,7 @@ Body:
     Range: 1
     Slots: 3
     Jobs:
-      Acolyte: true
       Alchemist: true
-      Blacksmith: true
-      Crusader: true
-      Knight: true
-      Merchant: true
-      Monk: true
-      Novice: true
-      Priest: true
-      SuperNovice: true
-      Swordman: true
     Locations:
       Right_Hand: true
     WeaponLevel: 1
@@ -12767,8 +12728,6 @@ Body:
     Defense: 90
     Jobs:
       Crusader: true
-      Knight: true
-      Swordman: true
     Locations:
       Left_Hand: true
     ArmorLevel: 1
@@ -12909,6 +12868,11 @@ Body:
     Type: ShadowGear
     Buy: 20
     Weight: 0
+    Jobs:
+      Mage: true
+      Sage: true
+      SuperNovice: true
+      Wizard: true
     Locations:
       Shadow_Right_Accessory: true
     EquipLevelMin: 50
@@ -12995,13 +12959,8 @@ Body:
     Range: 1
     Slots: 3
     Jobs:
-      Acolyte: true
       Mage: true
-      Monk: true
-      Novice: true
-      Priest: true
       Sage: true
-      SoulLinker: true
       SuperNovice: true
       Wizard: true
     Locations:
@@ -13026,12 +12985,8 @@ Body:
     Weight: 300
     Defense: 6
     Jobs:
-      Acolyte: true
       Mage: true
-      Monk: true
-      Priest: true
       Sage: true
-      SoulLinker: true
       Wizard: true
     Locations:
       Head_Top: true
@@ -13055,9 +13010,9 @@ Body:
     Buy: 30000
     Weight: 100
     Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
+      Mage: true
+      Sage: true
+      Wizard: true
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
@@ -13083,7 +13038,6 @@ Body:
     Jobs:
       Mage: true
       Sage: true
-      SoulLinker: true
       Wizard: true
     Locations:
       Armor: true
@@ -13113,8 +13067,6 @@ Body:
       Archer: true
       BardDancer: true
       Hunter: true
-      Rogue: true
-      Thief: true
     Locations:
       Both_Hand: true
     WeaponLevel: 1
@@ -13136,9 +13088,9 @@ Body:
     Buy: 30000
     Weight: 100
     Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
+      Archer: true
+      BardDancer: true
+      Hunter: true
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
@@ -13165,16 +13117,9 @@ Body:
     Slots: 3
     Jobs:
       Acolyte: true
-      Alchemist: true
-      Blacksmith: true
-      Crusader: true
-      Knight: true
-      Merchant: true
       Monk: true
-      Novice: true
       Priest: true
       SuperNovice: true
-      Swordman: true
     Locations:
       Right_Hand: true
     WeaponLevel: 1
@@ -13199,9 +13144,6 @@ Body:
     Defense: 50
     Jobs:
       Acolyte: true
-      Alchemist: true
-      Blacksmith: true
-      Merchant: true
       Monk: true
       Priest: true
     Locations:
@@ -13230,14 +13172,9 @@ Body:
     Slots: 2
     Jobs:
       Acolyte: true
-      Mage: true
       Monk: true
-      Novice: true
       Priest: true
-      Sage: true
-      SoulLinker: true
       SuperNovice: true
-      Wizard: true
     Locations:
       Right_Hand: true
     WeaponLevel: 2
@@ -13259,9 +13196,9 @@ Body:
     Buy: 15000
     Weight: 100
     Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
+      Acolyte: true
+      Monk: true
+      Priest: true
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
@@ -13293,6 +13230,11 @@ Body:
     ArmorLevel: 1
     Refineable: true
     EquipLevelMin: 15
+    Jobs:
+      Acolyte: true
+      Monk: true
+      Priest: true
+      SuperNovice: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -13336,9 +13278,7 @@ Body:
     Range: 3
     Slots: 3
     Jobs:
-      Crusader: true
       Knight: true
-      Swordman: true
     Locations:
       Right_Hand: true
     WeaponLevel: 2
@@ -13364,15 +13304,7 @@ Body:
     Range: 1
     Slots: 2
     Jobs:
-      Alchemist: true
-      Assassin: true
-      Blacksmith: true
-      Crusader: true
       Knight: true
-      Merchant: true
-      Rogue: true
-      Swordman: true
-      Thief: true
     Locations:
       Right_Hand: true
     WeaponLevel: 3
@@ -13428,12 +13360,6 @@ Body:
     Range: 1
     Slots: 1
     Jobs:
-      Acolyte: true
-      Mage: true
-      Monk: true
-      Priest: true
-      Sage: true
-      SoulLinker: true
       Wizard: true
     Locations:
       Right_Hand: true
@@ -13462,6 +13388,9 @@ Body:
     Refineable: true
     View: 16
     EquipLevelMin: 35
+    Jobs:
+      SuperNovice: true
+      Wizard: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -13484,12 +13413,8 @@ Body:
     Range: 1
     Slots: 2
     Jobs:
-      Acolyte: true
       Mage: true
-      Monk: true
-      Priest: true
       Sage: true
-      SoulLinker: true
       Wizard: true
     Locations:
       Right_Hand: true
@@ -13515,9 +13440,7 @@ Body:
     Weight: 400
     Defense: 14
     Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
+      Wizard: true
     Locations:
       Garment: true
     ArmorLevel: 1
@@ -13539,9 +13462,7 @@ Body:
     Buy: 30000
     Weight: 100
     Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
+      Wizard: true
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
@@ -13569,6 +13490,9 @@ Body:
     ArmorLevel: 1
     EquipLevelMin: 35
     Refineable: true
+    Jobs:
+      Hunter: true
+      SuperNovice: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -13616,8 +13540,6 @@ Body:
     Slots: 2
     Jobs:
       Priest: true
-      Sage: true
-      StarGladiator: true
     Locations:
       Right_Hand: true
     WeaponLevel: 3
@@ -13646,6 +13568,8 @@ Body:
     ArmorLevel: 1
     EquipLevelMin: 40
     Refineable: true
+    Jobs:
+      Priest: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -13667,15 +13591,7 @@ Body:
     Range: 1
     Slots: 1
     Jobs:
-      Acolyte: true
-      Alchemist: true
-      Blacksmith: true
-      Crusader: true
-      Knight: true
-      Merchant: true
-      Monk: true
       Priest: true
-      Swordman: true
     Locations:
       Right_Hand: true
     WeaponLevel: 3
@@ -13699,12 +13615,7 @@ Body:
     Defense: 55
     Slots: 1
     Jobs:
-      Alchemist: true
       Blacksmith: true
-      Crusader: true
-      Knight: true
-      Merchant: true
-      Swordman: true
     Locations:
       Armor: true
     ArmorLevel: 1
@@ -13755,19 +13666,7 @@ Body:
     Weight: 600
     Defense: 45
     Jobs:
-      Acolyte: true
-      Alchemist: true
-      Assassin: true
-      BardDancer: true
-      Blacksmith: true
       Crusader: true
-      Knight: true
-      Merchant: true
-      Monk: true
-      Priest: true
-      Rogue: true
-      Swordman: true
-      Thief: true
     Locations:
       Left_Hand: true
     ArmorLevel: 1
@@ -13794,8 +13693,6 @@ Body:
     Slots: 1
     Jobs:
       Crusader: true
-      Knight: true
-      Swordman: true
     Locations:
       Both_Hand: true
     WeaponLevel: 2
@@ -13897,7 +13794,6 @@ Body:
     Slots: 2
     Jobs:
       Monk: true
-      Priest: true
     Locations:
       Right_Hand: true
     WeaponLevel: 2
@@ -13919,9 +13815,7 @@ Body:
     Buy: 30000
     Weight: 100
     Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
+      Monk: true
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
@@ -13947,9 +13841,7 @@ Body:
     Range: 1
     Slots: 3
     Jobs:
-      Priest: true
       Sage: true
-      StarGladiator: true
     Locations:
       Right_Hand: true
     WeaponLevel: 2
@@ -13975,9 +13867,7 @@ Body:
     Range: 1
     Slots: 1
     Jobs:
-      Priest: true
       Sage: true
-      StarGladiator: true
     Locations:
       Right_Hand: true
     WeaponLevel: 3
@@ -14004,9 +13894,7 @@ Body:
     Attack: 125
     Range: 1
     Jobs:
-      Priest: true
       Sage: true
-      StarGladiator: true
     Locations:
       Right_Hand: true
     WeaponLevel: 3
@@ -14035,14 +13923,6 @@ Body:
     Slots: 3
     Jobs:
       Alchemist: true
-      Assassin: true
-      Blacksmith: true
-      Crusader: true
-      Knight: true
-      Merchant: true
-      Novice: true
-      SuperNovice: true
-      Swordman: true
     Locations:
       Right_Hand: true
     WeaponLevel: 2
@@ -14109,6 +13989,8 @@ Body:
     ArmorLevel: 1
     EquipLevelMin: 40
     Refineable: true
+    Jobs:
+      Rogue: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -14131,26 +14013,8 @@ Body:
     Range: 1
     Slots: 2
     Jobs:
-      Alchemist: true
-      Archer: true
-      Assassin: true
-      BardDancer: true
-      Blacksmith: true
-      Crusader: true
-      Hunter: true
-      KagerouOboro: true
-      Knight: true
-      Mage: true
-      Merchant: true
-      Ninja: true
-      Novice: true
       Rogue: true
-      Sage: true
-      SoulLinker: true
       SuperNovice: true
-      Swordman: true
-      Thief: true
-      Wizard: true
     Locations:
       Right_Hand: true
     WeaponLevel: 2
@@ -14176,13 +14040,7 @@ Body:
     MagicAttack: 120
     Range: 1
     Jobs:
-      Acolyte: true
-      Mage: true
-      Monk: true
       Priest: true
-      Sage: true
-      SoulLinker: true
-      Wizard: true
     Locations:
       Right_Hand: true
     WeaponLevel: 3
@@ -14207,17 +14065,7 @@ Body:
     Weight: 600
     Defense: 14
     Jobs:
-      Alchemist: true
       Assassin: true
-      Blacksmith: true
-      Crusader: true
-      Knight: true
-      Merchant: true
-      Rogue: true
-      StarGladiator: true
-      Swordman: true
-      Taekwon: true
-      Thief: true
     Locations:
       Garment: true
     ArmorLevel: 1
@@ -14243,14 +14091,16 @@ Body:
     Range: 1
     Slots: 1
     Jobs:
-      Crusader: true
       Knight: true
-      Swordman: true
     Locations:
       Both_Hand: true
     WeaponLevel: 4
     Refineable: true
     EquipLevelMin: 75
+    Classes:
+      Upper: true
+      Third_Upper: true
+      Fourth: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -14271,14 +14121,16 @@ Body:
     Range: 3
     Slots: 1
     Jobs:
-      Crusader: true
       Knight: true
-      Swordman: true
     Locations:
       Both_Hand: true
     WeaponLevel: 4
     Refineable: true
     EquipLevelMin: 75
+    Classes:
+      Upper: true
+      Third_Upper: true
+      Fourth: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -14301,18 +14153,16 @@ Body:
     Range: 1
     Slots: 1
     Jobs:
-      Acolyte: true
-      Mage: true
-      Monk: true
-      Priest: true
-      Sage: true
-      SoulLinker: true
       Wizard: true
     Locations:
       Right_Hand: true
     WeaponLevel: 4
     Refineable: true
     EquipLevelMin: 75
+    Classes:
+      Upper: true
+      Third_Upper: true
+      Fourth: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -14329,14 +14179,16 @@ Body:
     Buy: 30000
     Weight: 100
     Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
+      Wizard: true
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
     EquipLevelMin: 75
     Refineable: true
+    Classes:
+      Upper: true
+      Third_Upper: true
+      Fourth: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -14357,24 +14209,16 @@ Body:
     Defense: 75
     Slots: 1
     Jobs:
-      Acolyte: true
-      Alchemist: true
-      Blacksmith: true
-      Crusader: true
-      Knight: true
-      Mage: true
-      Merchant: true
-      Monk: true
-      Priest: true
-      Sage: true
-      SoulLinker: true
-      Swordman: true
       Wizard: true
     Locations:
       Armor: true
     ArmorLevel: 1
     Refineable: true
     EquipLevelMin: 75
+    Classes:
+      Upper: true
+      Third_Upper: true
+      Fourth: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -14396,16 +14240,16 @@ Body:
     Range: 5
     Slots: 1
     Jobs:
-      Archer: true
-      BardDancer: true
       Hunter: true
-      Rogue: true
-      Thief: true
     Locations:
       Both_Hand: true
     WeaponLevel: 4
     Refineable: true
     EquipLevelMin: 75
+    Classes:
+      Upper: true
+      Third_Upper: true
+      Fourth: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -14422,9 +14266,7 @@ Body:
     Buy: 30000
     Weight: 100
     Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
+      Hunter: true
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
@@ -14453,10 +14295,7 @@ Body:
     Jobs:
       Alchemist: true
       Blacksmith: true
-      Crusader: true
-      Knight: true
       Merchant: true
-      Swordman: true
     Locations:
       Both_Hand: true
     WeaponLevel: 4
@@ -14488,6 +14327,10 @@ Body:
     WeaponLevel: 4
     Refineable: true
     EquipLevelMin: 75
+    Classes:
+      Upper: true
+      Third_Upper: true
+      Fourth: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -14506,15 +14349,16 @@ Body:
     Defense: 90
     Jobs:
       Crusader: true
-      Knight: true
-      StarGladiator: true
-      Swordman: true
     Locations:
       Left_Hand: true
     ArmorLevel: 1
     Refineable: true
     View: 4
     EquipLevelMin: 75
+    Classes:
+      Upper: true
+      Third_Upper: true
+      Fourth: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -14534,13 +14378,15 @@ Body:
     Defense: 75
     Jobs:
       Crusader: true
-      Knight: true
-      Swordman: true
     Locations:
       Armor: true
     ArmorLevel: 1
     Refineable: true
     EquipLevelMin: 75
+    Classes:
+      Upper: true
+      Third_Upper: true
+      Fourth: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -14560,9 +14406,7 @@ Body:
     Range: 1
     Slots: 2
     Jobs:
-      Priest: true
       Sage: true
-      StarGladiator: true
     Locations:
       Right_Hand: true
     WeaponLevel: 4
@@ -14586,14 +14430,16 @@ Body:
     Buy: 10000
     Weight: 100
     Jobs:
-      Archer: true
       BardDancer: true
-      Hunter: true
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
     EquipLevelMin: 75
     Refineable: true
+    Classes:
+      Upper: true
+      Third_Upper: true
+      Fourth: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -14615,12 +14461,15 @@ Body:
     Slots: 1
     Jobs:
       Monk: true
-      Priest: true
     Locations:
       Right_Hand: true
     WeaponLevel: 4
     Refineable: true
     EquipLevelMin: 75
+    Classes:
+      Upper: true
+      Third_Upper: true
+      Fourth: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -14642,16 +14491,15 @@ Body:
     Slots: 3
     Jobs:
       Alchemist: true
-      Blacksmith: true
-      Crusader: true
-      Knight: true
-      Merchant: true
-      Swordman: true
     Locations:
       Both_Hand: true
     WeaponLevel: 4
     Refineable: true
     EquipLevelMin: 75
+    Classes:
+      Upper: true
+      Third_Upper: true
+      Fourth: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -14670,11 +14518,7 @@ Body:
     Weight: 100
     Defense: 75
     Jobs:
-      Assassin: true
-      KagerouOboro: true
-      Ninja: true
       Rogue: true
-      Thief: true
     Locations:
       Armor: true
     ArmorLevel: 1
@@ -14699,22 +14543,8 @@ Body:
     Weight: 600
     Defense: 16
     Jobs:
-      Alchemist: true
-      Archer: true
-      Assassin: true
-      BardDancer: true
-      Blacksmith: true
-      Crusader: true
-      Gunslinger: true
-      Hunter: true
-      Knight: true
-      Merchant: true
-      Rebellion: true
-      Rogue: true
       StarGladiator: true
-      Swordman: true
       Taekwon: true
-      Thief: true
     Locations:
       Shoes: true
     ArmorLevel: 1
@@ -14740,6 +14570,10 @@ Body:
     ArmorLevel: 1
     Refineable: true
     EquipLevelMin: 15
+    Jobs:
+      SoulLinker: true
+      StarGladiator: true
+      Taekwon: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -14756,17 +14590,7 @@ Body:
     Weight: 600
     Defense: 18
     Jobs:
-      Alchemist: true
-      Assassin: true
-      Blacksmith: true
-      Crusader: true
-      Knight: true
-      Merchant: true
-      Rogue: true
       StarGladiator: true
-      Swordman: true
-      Taekwon: true
-      Thief: true
     Locations:
       Garment: true
     ArmorLevel: 1
@@ -14791,15 +14615,7 @@ Body:
     Range: 1
     Slots: 3
     Jobs:
-      Acolyte: true
-      Mage: true
-      Monk: true
-      Novice: true
-      Priest: true
-      Sage: true
       SoulLinker: true
-      SuperNovice: true
-      Wizard: true
     Locations:
       Right_Hand: true
     WeaponLevel: 3
@@ -14879,22 +14695,8 @@ Body:
     Weight: 600
     Defense: 16
     Jobs:
-      Alchemist: true
-      Archer: true
-      Assassin: true
-      BardDancer: true
-      Blacksmith: true
-      Crusader: true
       Gunslinger: true
-      Hunter: true
-      Knight: true
-      Merchant: true
       Rebellion: true
-      Rogue: true
-      StarGladiator: true
-      Swordman: true
-      Taekwon: true
-      Thief: true
     Locations:
       Shoes: true
     ArmorLevel: 1
@@ -14977,6 +14779,9 @@ Body:
     Refineable: true
     View: 6
     EquipLevelMin: 30
+    Jobs:
+      KagerouOboro: true
+      Ninja: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -14993,9 +14798,8 @@ Body:
     Buy: 30000
     Weight: 100
     Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
+      KagerouOboro: true
+      Ninja: true
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
@@ -16586,7 +16390,6 @@ Body:
       BardDancer: true
       Hunter: true
       Rogue: true
-      Thief: true
     Locations:
       Both_Hand: true
     WeaponLevel: 2
@@ -16768,9 +16571,9 @@ Body:
     Buy: 30000
     Weight: 100
     Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
+      Mage: true
+      Sage: true
+      Wizard: true
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
@@ -20071,13 +19874,8 @@ Body:
     Range: 1
     Slots: 3
     Jobs:
-      Acolyte: true
       Mage: true
-      Monk: true
-      Novice: true
-      Priest: true
       Sage: true
-      SoulLinker: true
       SuperNovice: true
       Wizard: true
     Locations:
@@ -20851,13 +20649,8 @@ Body:
     Range: 1
     Slots: 3
     Jobs:
-      Acolyte: true
       Mage: true
-      Monk: true
-      Novice: true
-      Priest: true
       Sage: true
-      SoulLinker: true
       SuperNovice: true
       Wizard: true
     Locations:
@@ -20977,12 +20770,8 @@ Body:
     Range: 1
     Slots: 1
     Jobs:
-      Acolyte: true
       Mage: true
-      Monk: true
-      Priest: true
       Sage: true
-      SoulLinker: true
       Wizard: true
     Locations:
       Right_Hand: true
@@ -21552,7 +21341,6 @@ Body:
     Range: 1
     Jobs:
       Monk: true
-      Priest: true
     Locations:
       Right_Hand: true
     WeaponLevel: 4
@@ -21580,8 +21368,6 @@ Body:
     Slots: 2
     Jobs:
       Priest: true
-      Sage: true
-      StarGladiator: true
     Locations:
       Right_Hand: true
     WeaponLevel: 4
@@ -23107,9 +22893,10 @@ Body:
     Weight: 200
     Slots: 1
     Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
+      Acolyte: true
+      Crusader: true
+      Monk: true
+      Priest: true
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
@@ -23680,22 +23467,16 @@ Body:
     Weight: 600
     Defense: 24
     Jobs:
-      Alchemist: true
-      Assassin: true
-      Blacksmith: true
-      Crusader: true
       Knight: true
-      Merchant: true
-      Rogue: true
-      StarGladiator: true
-      Swordman: true
-      Taekwon: true
-      Thief: true
     Locations:
       Garment: true
     ArmorLevel: 1
     Refineable: true
     EquipLevelMin: 99
+    Classes:
+      Upper: true
+      Third_Upper: true
+      Fourth: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -23715,9 +23496,7 @@ Body:
     Defense: 90
     Slots: 1
     Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
+      Crusader: true
     Locations:
       Left_Hand: true
     ArmorLevel: 1
@@ -23747,9 +23526,7 @@ Body:
     Buy: 30000
     Weight: 100
     Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
+      Wizard: true
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
@@ -23779,6 +23556,12 @@ Body:
     ArmorLevel: 1
     Refineable: true
     EquipLevelMin: 99
+    Jobs:
+      Hunter: true
+    Classes:
+      Upper: true
+      Third_Upper: true
+      Fourth: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -23797,9 +23580,7 @@ Body:
     Weight: 400
     Defense: 24
     Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
+      Assassin: true
     Locations:
       Garment: true
     ArmorLevel: 1
@@ -23822,9 +23603,10 @@ Body:
     Buy: 15000
     Weight: 100
     Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
+      Acolyte: true
+      Crusader: true
+      Monk: true
+      Priest: true
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
@@ -23850,9 +23632,7 @@ Body:
     Buy: 30000
     Weight: 100
     Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
+      Monk: true
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
@@ -23879,24 +23659,16 @@ Body:
     Defense: 75
     Slots: 1
     Jobs:
-      Acolyte: true
       Alchemist: true
-      Blacksmith: true
-      Crusader: true
-      Knight: true
-      Mage: true
-      Merchant: true
-      Monk: true
-      Priest: true
-      Sage: true
-      SoulLinker: true
-      Swordman: true
-      Wizard: true
     Locations:
       Armor: true
     ArmorLevel: 1
     Refineable: true
     EquipLevelMin: 99
+    Classes:
+      Upper: true
+      Third_Upper: true
+      Fourth: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -24100,7 +23872,6 @@ Body:
     Slots: 2
     Jobs:
       Monk: true
-      Priest: true
     Locations:
       Right_Hand: true
     WeaponLevel: 4
@@ -24150,9 +23921,10 @@ Body:
     Buy: 15000
     Weight: 100
     Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
+      Acolyte: true
+      Crusader: true
+      Monk: true
+      Priest: true
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
@@ -24423,7 +24195,6 @@ Body:
     Attack: 225
     Range: 1
     Jobs:
-      Crusader: true
       Knight: true
     Locations:
       Both_Hand: true
@@ -24449,9 +24220,7 @@ Body:
     Range: 3
     Slots: 3
     Jobs:
-      Crusader: true
       Knight: true
-      Swordman: true
     Locations:
       Both_Hand: true
     WeaponLevel: 5
@@ -24473,9 +24242,7 @@ Body:
     Weight: 4500
     Defense: 86
     Jobs:
-      Crusader: true
       Knight: true
-      Swordman: true
     Locations:
       Armor: true
     ArmorLevel: 1
@@ -24501,8 +24268,6 @@ Body:
     Slots: 4
     Jobs:
       Crusader: true
-      Knight: true
-      Swordman: true
     Locations:
       Right_Hand: true
     WeaponLevel: 5
@@ -24524,17 +24289,7 @@ Body:
     Weight: 600
     Defense: 28
     Jobs:
-      Alchemist: true
-      Assassin: true
-      Blacksmith: true
       Crusader: true
-      Knight: true
-      Merchant: true
-      Rogue: true
-      StarGladiator: true
-      Swordman: true
-      Taekwon: true
-      Thief: true
     Locations:
       Garment: true
     ArmorLevel: 1
@@ -24557,8 +24312,6 @@ Body:
     Defense: 103
     Jobs:
       Crusader: true
-      Knight: true
-      Swordman: true
     Locations:
       Left_Hand: true
     ArmorLevel: 1
@@ -24580,9 +24333,7 @@ Body:
     Weight: 400
     Defense: 14
     Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
+      Wizard: true
     Locations:
       Head_Top: true
     ArmorLevel: 1
@@ -24611,12 +24362,6 @@ Body:
     Range: 1
     Slots: 1
     Jobs:
-      Acolyte: true
-      Mage: true
-      Monk: true
-      Priest: true
-      Sage: true
-      SoulLinker: true
       Wizard: true
     Locations:
       Right_Hand: true
@@ -24641,9 +24386,7 @@ Body:
     Defense: 27
     Slots: 1
     Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
+      Wizard: true
     Locations:
       Shoes: true
     ArmorLevel: 1
@@ -24668,6 +24411,8 @@ Body:
     ArmorLevel: 1
     EquipLevelMin: 105
     Refineable: true
+    Jobs:
+      Sage: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -24683,9 +24428,7 @@ Body:
     Weight: 400
     Defense: 28
     Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
+      Sage: true
     Locations:
       Garment: true
     ArmorLevel: 1
@@ -24711,13 +24454,7 @@ Body:
     Range: 1
     Slots: 1
     Jobs:
-      Acolyte: true
-      Mage: true
-      Monk: true
-      Priest: true
       Sage: true
-      SoulLinker: true
-      Wizard: true
     Locations:
       Right_Hand: true
     WeaponLevel: 5
@@ -24740,22 +24477,7 @@ Body:
     Weight: 600
     Defense: 27
     Jobs:
-      Alchemist: true
-      Archer: true
-      Assassin: true
-      BardDancer: true
-      Blacksmith: true
-      Crusader: true
-      Gunslinger: true
       Hunter: true
-      Knight: true
-      Merchant: true
-      Rebellion: true
-      Rogue: true
-      StarGladiator: true
-      Swordman: true
-      Taekwon: true
-      Thief: true
     Locations:
       Shoes: true
     ArmorLevel: 1
@@ -24780,6 +24502,8 @@ Body:
     ArmorLevel: 1
     EquipLevelMin: 105
     Refineable: true
+    Jobs:
+      Hunter: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -24801,11 +24525,7 @@ Body:
     Range: 5
     Slots: 4
     Jobs:
-      Archer: true
-      BardDancer: true
       Hunter: true
-      Rogue: true
-      Thief: true
     Locations:
       Both_Hand: true
     WeaponLevel: 5
@@ -24853,9 +24573,7 @@ Body:
     Weight: 400
     Defense: 14
     Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
+      BardDancer: true
     Locations:
       Head_Top: true
     ArmorLevel: 1
@@ -24882,6 +24600,8 @@ Body:
     ArmorLevel: 1
     EquipLevelMin: 105
     Refineable: true
+    Jobs:
+      BardDancer: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -24924,9 +24644,7 @@ Body:
     Weight: 400
     Defense: 28
     Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
+      BardDancer: true
     Locations:
       Garment: true
     ArmorLevel: 1
@@ -24949,9 +24667,7 @@ Body:
     Defense: 27
     Slots: 1
     Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
+      BardDancer: true
     Locations:
       Shoes: true
     ArmorLevel: 1
@@ -24976,6 +24692,8 @@ Body:
     ArmorLevel: 1
     EquipLevelMin: 105
     Refineable: true
+    Jobs:
+      Priest: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -24992,9 +24710,7 @@ Body:
     Weight: 400
     Defense: 14
     Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
+      Priest: true
     Locations:
       Head_Top: true
     ArmorLevel: 1
@@ -25022,15 +24738,7 @@ Body:
     Range: 1
     Slots: 2
     Jobs:
-      Acolyte: true
-      Alchemist: true
-      Blacksmith: true
-      Crusader: true
-      Knight: true
-      Merchant: true
-      Monk: true
       Priest: true
-      Swordman: true
     Locations:
       Right_Hand: true
     WeaponLevel: 5
@@ -25056,7 +24764,6 @@ Body:
     Slots: 1
     Jobs:
       Monk: true
-      Priest: true
     Locations:
       Right_Hand: true
     WeaponLevel: 5
@@ -25081,6 +24788,8 @@ Body:
     ArmorLevel: 1
     EquipLevelMin: 105
     Refineable: true
+    Jobs:
+      Monk: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -25098,9 +24807,7 @@ Body:
     Defense: 27
     Slots: 1
     Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
+      Monk: true
     Locations:
       Shoes: true
     ArmorLevel: 1
@@ -25125,12 +24832,7 @@ Body:
     Range: 1
     Slots: 3
     Jobs:
-      Alchemist: true
       Blacksmith: true
-      Crusader: true
-      Knight: true
-      Merchant: true
-      Swordman: true
     Locations:
       Both_Hand: true
     WeaponLevel: 5
@@ -25152,9 +24854,7 @@ Body:
     Weight: 1200
     Defense: 86
     Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
+      Blacksmith: true
     Locations:
       Armor: true
     ArmorLevel: 1
@@ -25176,17 +24876,7 @@ Body:
     Weight: 600
     Defense: 28
     Jobs:
-      Alchemist: true
-      Assassin: true
       Blacksmith: true
-      Crusader: true
-      Knight: true
-      Merchant: true
-      Rogue: true
-      StarGladiator: true
-      Swordman: true
-      Taekwon: true
-      Thief: true
     Locations:
       Garment: true
     ArmorLevel: 1
@@ -25233,6 +24923,8 @@ Body:
     ArmorLevel: 1
     EquipLevelMin: 105
     Refineable: true
+    Jobs:
+      Alchemist: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -25249,9 +24941,7 @@ Body:
     Weight: 400
     Defense: 14
     Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
+      Alchemist: true
     Locations:
       Head_Top: true
     ArmorLevel: 1
@@ -25300,17 +24990,7 @@ Body:
     Weight: 600
     Defense: 28
     Jobs:
-      Alchemist: true
       Assassin: true
-      Blacksmith: true
-      Crusader: true
-      Knight: true
-      Merchant: true
-      Rogue: true
-      StarGladiator: true
-      Swordman: true
-      Taekwon: true
-      Thief: true
     Locations:
       Garment: true
     ArmorLevel: 1
@@ -25332,22 +25012,7 @@ Body:
     Weight: 600
     Defense: 27
     Jobs:
-      Alchemist: true
-      Archer: true
       Assassin: true
-      BardDancer: true
-      Blacksmith: true
-      Crusader: true
-      Gunslinger: true
-      Hunter: true
-      Knight: true
-      Merchant: true
-      Rebellion: true
-      Rogue: true
-      StarGladiator: true
-      Swordman: true
-      Taekwon: true
-      Thief: true
     Locations:
       Shoes: true
     ArmorLevel: 1
@@ -25372,11 +25037,7 @@ Body:
     Range: 5
     Slots: 4
     Jobs:
-      Archer: true
-      BardDancer: true
-      Hunter: true
       Rogue: true
-      Thief: true
     Locations:
       Both_Hand: true
     WeaponLevel: 5
@@ -25398,9 +25059,7 @@ Body:
     Weight: 400
     Defense: 14
     Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
+      Rogue: true
     Locations:
       Head_Top: true
     ArmorLevel: 1
@@ -25427,6 +25086,8 @@ Body:
     ArmorLevel: 1
     EquipLevelMin: 105
     Refineable: true
+    Jobs:
+      Rogue: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -25445,13 +25106,14 @@ Body:
     Attack: 150
     Range: 1
     Slots: 1
+    Jobs:
+      KagerouOboro: true
+      Ninja: true
     Locations:
       Right_Hand: true
     WeaponLevel: 5
     Refineable: true
     EquipLevelMin: 105
-    Jobs:
-      KagerouOboro: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -25468,13 +25130,13 @@ Body:
     Buy: 5000
     Weight: 400
     Defense: 28
+    Jobs:
+      KagerouOboro: true
     Locations:
       Garment: true
     ArmorLevel: 1
     Refineable: true
     EquipLevelMin: 105
-    Jobs:
-      KagerouOboro: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -25514,13 +25176,13 @@ Body:
     Attack: 150
     Range: 7
     Slots: 2
+    Jobs:
+      Rebellion: true
     Locations:
       Both_Hand: true
     WeaponLevel: 5
     Refineable: true
     EquipLevelMin: 105
-    Jobs:
-      Rebellion: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -25536,13 +25198,14 @@ Body:
     Buy: 5000
     Weight: 400
     Defense: 28
+    Jobs:
+      Gunslinger: true
+      Rebellion: true
     Locations:
       Garment: true
     ArmorLevel: 1
     Refineable: true
     EquipLevelMin: 105
-    Jobs:
-      Rebellion: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -25563,6 +25226,7 @@ Body:
     EquipLevelMin: 105
     Refineable: true
     Jobs:
+      Gunslinger: true
       Rebellion: true
     Flags:
       DropEffect: RED_PILLAR
@@ -25583,13 +25247,13 @@ Body:
     Attack: 145
     Range: 1
     Slots: 2
+    Jobs:
+      StarGladiator: true
     Locations:
       Right_Hand: true
     WeaponLevel: 5
     Refineable: true
     EquipLevelMin: 105
-    Jobs:
-      StarGladiator: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -25607,13 +25271,13 @@ Body:
     Weight: 400
     Defense: 27
     Slots: 1
+    Jobs:
+      StarGladiator: true
     Locations:
       Shoes: true
     ArmorLevel: 1
     Refineable: true
     EquipLevelMin: 105
-    Jobs:
-      StarGladiator: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -25654,13 +25318,13 @@ Body:
     MagicAttack: 195
     Range: 1
     Slots: 1
+    Jobs:
+      SoulLinker: true
     Locations:
       Right_Hand: true
     WeaponLevel: 5
     Refineable: true
     EquipLevelMin: 105
-    Jobs:
-      SoulLinker: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -25677,14 +25341,14 @@ Body:
     Buy: 20
     Weight: 400
     Defense: 14
+    Jobs:
+      SoulLinker: true
     Locations:
       Head_Top: true
     ArmorLevel: 1
     Refineable: true
     View: 45
     EquipLevelMin: 105
-    Jobs:
-      SoulLinker: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -26359,9 +26023,7 @@ Body:
     Range: 3
     Slots: 1
     Jobs:
-      Crusader: true
       Knight: true
-      Swordman: true
     Locations:
       Both_Hand: true
     WeaponLevel: 4
@@ -26388,23 +26050,7 @@ Body:
     Range: 1
     Slots: 1
     Jobs:
-      Alchemist: true
-      Archer: true
-      Assassin: true
-      BardDancer: true
-      Blacksmith: true
-      Crusader: true
-      Hunter: true
-      Knight: true
-      Mage: true
-      Merchant: true
-      Ninja: true
       Rogue: true
-      Sage: true
-      SoulLinker: true
-      Swordman: true
-      Thief: true
-      Wizard: true
     Locations:
       Right_Hand: true
     WeaponLevel: 4
@@ -26435,7 +26081,6 @@ Body:
       BardDancer: true
       Hunter: true
       Rogue: true
-      Thief: true
     Locations:
       Both_Hand: true
     WeaponLevel: 4
@@ -26557,8 +26202,6 @@ Body:
     Slots: 2
     Jobs:
       Priest: true
-      Sage: true
-      StarGladiator: true
     Locations:
       Right_Hand: true
     WeaponLevel: 4
@@ -26587,7 +26230,6 @@ Body:
     Slots: 1
     Jobs:
       Monk: true
-      Priest: true
     Locations:
       Right_Hand: true
     WeaponLevel: 4
@@ -26616,10 +26258,7 @@ Body:
     Jobs:
       Alchemist: true
       Blacksmith: true
-      Crusader: true
-      Knight: true
       Merchant: true
-      Swordman: true
     Locations:
       Both_Hand: true
     WeaponLevel: 4
@@ -27294,7 +26933,7 @@ Body:
     Trade:
       NoSell: true
     Script: |
-      bonus2 bSkillAtk,"ASC_BREAKER",20;
+      bonus2 bSkillAtk,"ASC_BREAKER",40;
       bonus2 bSkillDelay,"ASC_BREAKER",-750;
       bonus bStr,20;
       bonus bInt,20;
@@ -27323,7 +26962,7 @@ Body:
     Trade:
       NoSell: true
     Script: |
-      bonus2 bSkillAtk,"MO_FINGEROFFENSIVE",125;
+      bonus2 bSkillAtk,"MO_FINGEROFFENSIVE",140;
       bonus bStr,20;
       bonus bDex,20;
       bonus bUnboundSpirit,1;
@@ -33665,13 +33304,8 @@ Body:
     Attack: 15
     Range: 1
     Jobs:
-      Acolyte: true
       Mage: true
-      Monk: true
-      Novice: true
-      Priest: true
       Sage: true
-      SoulLinker: true
       SuperNovice: true
       Wizard: true
     Slots: 4
@@ -35046,12 +34680,8 @@ Body:
     Attack: 60
     Range: 1
     Jobs:
-      Acolyte: true
       Mage: true
-      Monk: true
-      Priest: true
       Sage: true
-      SoulLinker: true
       Wizard: true
     Slots: 1
     Locations:
@@ -35082,12 +34712,8 @@ Body:
     Attack: 60
     Range: 1
     Jobs:
-      Acolyte: true
       Mage: true
-      Monk: true
-      Priest: true
       Sage: true
-      SoulLinker: true
       Wizard: true
     Slots: 2
     Locations:
@@ -35118,12 +34744,8 @@ Body:
     Attack: 60
     Range: 1
     Jobs:
-      Acolyte: true
       Mage: true
-      Monk: true
-      Priest: true
       Sage: true
-      SoulLinker: true
       Wizard: true
     Slots: 3
     Locations:
@@ -35154,12 +34776,8 @@ Body:
     Attack: 60
     Range: 1
     Jobs:
-      Acolyte: true
       Mage: true
-      Monk: true
-      Priest: true
       Sage: true
-      SoulLinker: true
       Wizard: true
     Slots: 4
     Locations:
@@ -35189,9 +34807,7 @@ Body:
     Attack: 85
     Range: 1
     Jobs:
-      Priest: true
       Sage: true
-      StarGladiator: true
     Slots: 4
     Locations:
       Right_Hand: true
@@ -35309,7 +34925,6 @@ Body:
     Attack: 180
     Range: 1
     Jobs:
-      Crusader: true
       Knight: true
     Slots: 1
     Locations:
@@ -35337,7 +34952,6 @@ Body:
     Attack: 180
     Range: 1
     Jobs:
-      Crusader: true
       Knight: true
     Slots: 2
     Locations:
@@ -35365,7 +34979,6 @@ Body:
     Attack: 180
     Range: 1
     Jobs:
-      Crusader: true
       Knight: true
     Slots: 3
     Locations:
@@ -35393,7 +35006,6 @@ Body:
     Attack: 180
     Range: 1
     Jobs:
-      Crusader: true
       Knight: true
     Slots: 4
     Locations:
@@ -35421,9 +35033,7 @@ Body:
     Attack: 102
     Range: 3
     Jobs:
-      Crusader: true
       Knight: true
-      Swordman: true
     Slots: 1
     Locations:
       Right_Hand: true
@@ -35450,9 +35060,7 @@ Body:
     Attack: 102
     Range: 3
     Jobs:
-      Crusader: true
       Knight: true
-      Swordman: true
     Slots: 2
     Locations:
       Right_Hand: true
@@ -35479,9 +35087,7 @@ Body:
     Attack: 102
     Range: 3
     Jobs:
-      Crusader: true
       Knight: true
-      Swordman: true
     Slots: 3
     Locations:
       Right_Hand: true
@@ -35508,9 +35114,7 @@ Body:
     Attack: 102
     Range: 3
     Jobs:
-      Crusader: true
       Knight: true
-      Swordman: true
     Slots: 4
     Locations:
       Right_Hand: true
@@ -35536,8 +35140,6 @@ Body:
     Defense: 70
     Jobs:
       Crusader: true
-      Knight: true
-      Swordman: true
     Slots: 1
     Locations:
       Left_Hand: true
@@ -35564,8 +35166,6 @@ Body:
     Defense: 70
     Jobs:
       Crusader: true
-      Knight: true
-      Swordman: true
     Slots: 2
     Locations:
       Left_Hand: true
@@ -35592,8 +35192,6 @@ Body:
     Defense: 70
     Jobs:
       Crusader: true
-      Knight: true
-      Swordman: true
     Slots: 3
     Locations:
       Left_Hand: true
@@ -35730,7 +35328,6 @@ Body:
     Range: 1
     Jobs:
       Monk: true
-      Priest: true
     Slots: 4
     Locations:
       Right_Hand: true
@@ -35757,11 +35354,7 @@ Body:
     Attack: 100
     Range: 5
     Jobs:
-      Archer: true
-      BardDancer: true
       Hunter: true
-      Rogue: true
-      Thief: true
     Slots: 2
     Locations:
       Both_Hand: true
@@ -35788,11 +35381,7 @@ Body:
     Attack: 100
     Range: 5
     Jobs:
-      Archer: true
-      BardDancer: true
       Hunter: true
-      Rogue: true
-      Thief: true
     Slots: 3
     Locations:
       Both_Hand: true
@@ -35819,11 +35408,7 @@ Body:
     Attack: 100
     Range: 5
     Jobs:
-      Archer: true
-      BardDancer: true
       Hunter: true
-      Rogue: true
-      Thief: true
     Slots: 4
     Locations:
       Both_Hand: true
@@ -35852,10 +35437,7 @@ Body:
     Jobs:
       Alchemist: true
       Blacksmith: true
-      Crusader: true
-      Knight: true
       Merchant: true
-      Swordman: true
     Slots: 1
     Locations:
       Both_Hand: true
@@ -35885,10 +35467,7 @@ Body:
     Jobs:
       Alchemist: true
       Blacksmith: true
-      Crusader: true
-      Knight: true
       Merchant: true
-      Swordman: true
     Slots: 2
     Locations:
       Both_Hand: true
@@ -35918,10 +35497,7 @@ Body:
     Jobs:
       Alchemist: true
       Blacksmith: true
-      Crusader: true
-      Knight: true
       Merchant: true
-      Swordman: true
     Slots: 3
     Locations:
       Both_Hand: true
@@ -35951,10 +35527,7 @@ Body:
     Jobs:
       Alchemist: true
       Blacksmith: true
-      Crusader: true
-      Knight: true
       Merchant: true
-      Swordman: true
     Slots: 4
     Locations:
       Both_Hand: true
@@ -36166,9 +35739,7 @@ Body:
     Attack: 85
     Range: 1
     Jobs:
-      Priest: true
       Sage: true
-      StarGladiator: true
     Slots: 4
     Locations:
       Right_Hand: true
@@ -36557,7 +36128,6 @@ Body:
     Range: 1
     Jobs:
       Monk: true
-      Priest: true
     Slots: 3
     Locations:
       Right_Hand: true
@@ -36586,7 +36156,6 @@ Body:
     Range: 1
     Jobs:
       Monk: true
-      Priest: true
     Slots: 4
     Locations:
       Right_Hand: true
@@ -36668,9 +36237,7 @@ Body:
     Attack: 104
     Range: 3
     Jobs:
-      Crusader: true
       Knight: true
-      Swordman: true
     Slots: 3
     Locations:
       Both_Hand: true
@@ -36698,9 +36265,7 @@ Body:
     Attack: 104
     Range: 3
     Jobs:
-      Crusader: true
       Knight: true
-      Swordman: true
     Slots: 4
     Locations:
       Both_Hand: true
@@ -37171,17 +36736,7 @@ Body:
     Attack: 37
     Range: 1
     Jobs:
-      Acolyte: true
       Alchemist: true
-      Blacksmith: true
-      Crusader: true
-      Knight: true
-      Merchant: true
-      Monk: true
-      Novice: true
-      Priest: true
-      SuperNovice: true
-      Swordman: true
     Slots: 4
     Locations:
       Right_Hand: true
@@ -37904,8 +37459,6 @@ Body:
     Defense: 90
     Jobs:
       Crusader: true
-      Knight: true
-      Swordman: true
     Slots: 1
     Locations:
       Left_Hand: true
@@ -37933,8 +37486,6 @@ Body:
     Defense: 90
     Jobs:
       Crusader: true
-      Knight: true
-      Swordman: true
     Slots: 2
     Locations:
       Left_Hand: true
@@ -37962,8 +37513,6 @@ Body:
     Defense: 90
     Jobs:
       Crusader: true
-      Knight: true
-      Swordman: true
     Slots: 3
     Locations:
       Left_Hand: true
@@ -38165,13 +37714,8 @@ Body:
     MagicAttack: 50
     Range: 1
     Jobs:
-      Acolyte: true
       Mage: true
-      Monk: true
-      Novice: true
-      Priest: true
       Sage: true
-      SoulLinker: true
       SuperNovice: true
       Wizard: true
     Slots: 4
@@ -38198,12 +37742,8 @@ Body:
     Weight: 300
     Defense: 6
     Jobs:
-      Acolyte: true
       Mage: true
-      Monk: true
-      Priest: true
       Sage: true
-      SoulLinker: true
       Wizard: true
     Slots: 1
     Locations:
@@ -38230,12 +37770,8 @@ Body:
     Weight: 300
     Defense: 6
     Jobs:
-      Acolyte: true
       Mage: true
-      Monk: true
-      Priest: true
       Sage: true
-      SoulLinker: true
       Wizard: true
     Slots: 2
     Locations:
@@ -38261,9 +37797,9 @@ Body:
     Buy: 30000
     Weight: 100
     Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
+      Mage: true
+      Sage: true
+      Wizard: true
     Slots: 1
     Locations:
       Both_Accessory: true
@@ -38288,9 +37824,9 @@ Body:
     Buy: 30000
     Weight: 100
     Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
+      Mage: true
+      Sage: true
+      Wizard: true
     Slots: 2
     Locations:
       Both_Accessory: true
@@ -38318,7 +37854,6 @@ Body:
     Jobs:
       Mage: true
       Sage: true
-      SoulLinker: true
       Wizard: true
     Slots: 1
     Locations:
@@ -38346,7 +37881,6 @@ Body:
     Jobs:
       Mage: true
       Sage: true
-      SoulLinker: true
       Wizard: true
     Slots: 2
     Locations:
@@ -38374,7 +37908,6 @@ Body:
     Jobs:
       Mage: true
       Sage: true
-      SoulLinker: true
       Wizard: true
     Slots: 3
     Locations:
@@ -38405,8 +37938,6 @@ Body:
       Archer: true
       BardDancer: true
       Hunter: true
-      Rogue: true
-      Thief: true
     Slots: 4
     Locations:
       Both_Hand: true
@@ -38430,9 +37961,9 @@ Body:
     Buy: 30000
     Weight: 100
     Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
+      Archer: true
+      BardDancer: true
+      Hunter: true
     Slots: 1
     Locations:
       Both_Accessory: true
@@ -38456,9 +37987,9 @@ Body:
     Buy: 30000
     Weight: 100
     Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
+      Archer: true
+      BardDancer: true
+      Hunter: true
     Slots: 2
     Locations:
       Both_Accessory: true
@@ -38486,16 +38017,9 @@ Body:
     Range: 1
     Jobs:
       Acolyte: true
-      Alchemist: true
-      Blacksmith: true
-      Crusader: true
-      Knight: true
-      Merchant: true
       Monk: true
-      Novice: true
       Priest: true
       SuperNovice: true
-      Swordman: true
     Slots: 4
     Locations:
       Right_Hand: true
@@ -38522,9 +38046,6 @@ Body:
     Defense: 50
     Jobs:
       Acolyte: true
-      Alchemist: true
-      Blacksmith: true
-      Merchant: true
       Monk: true
       Priest: true
     Slots: 1
@@ -38551,9 +38072,6 @@ Body:
     Defense: 50
     Jobs:
       Acolyte: true
-      Alchemist: true
-      Blacksmith: true
-      Merchant: true
       Monk: true
       Priest: true
     Slots: 2
@@ -38580,9 +38098,6 @@ Body:
     Defense: 50
     Jobs:
       Acolyte: true
-      Alchemist: true
-      Blacksmith: true
-      Merchant: true
       Monk: true
       Priest: true
     Slots: 3
@@ -38612,14 +38127,9 @@ Body:
     Range: 1
     Jobs:
       Acolyte: true
-      Mage: true
       Monk: true
-      Novice: true
       Priest: true
-      Sage: true
-      SoulLinker: true
       SuperNovice: true
-      Wizard: true
     Slots: 3
     Locations:
       Right_Hand: true
@@ -38648,14 +38158,9 @@ Body:
     Range: 1
     Jobs:
       Acolyte: true
-      Mage: true
       Monk: true
-      Novice: true
       Priest: true
-      Sage: true
-      SoulLinker: true
       SuperNovice: true
-      Wizard: true
     Slots: 4
     Locations:
       Right_Hand: true
@@ -38679,9 +38184,9 @@ Body:
     Buy: 15000
     Weight: 100
     Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
+      Acolyte: true
+      Monk: true
+      Priest: true
     Slots: 1
     Locations:
       Both_Accessory: true
@@ -38710,9 +38215,9 @@ Body:
     Buy: 15000
     Weight: 100
     Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
+      Acolyte: true
+      Monk: true
+      Priest: true
     Slots: 2
     Locations:
       Both_Accessory: true
@@ -38747,6 +38252,11 @@ Body:
     ArmorLevel: 1
     Refineable: true
     EquipLevelMin: 15
+    Jobs:
+      Acolyte: true
+      Monk: true
+      Priest: true
+      SuperNovice: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -38770,6 +38280,11 @@ Body:
     ArmorLevel: 1
     Refineable: true
     EquipLevelMin: 15
+    Jobs:
+      Acolyte: true
+      Monk: true
+      Priest: true
+      SuperNovice: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -38840,9 +38355,7 @@ Body:
     Attack: 102
     Range: 3
     Jobs:
-      Crusader: true
       Knight: true
-      Swordman: true
     Slots: 4
     Locations:
       Right_Hand: true
@@ -38869,15 +38382,7 @@ Body:
     Attack: 115
     Range: 1
     Jobs:
-      Alchemist: true
-      Assassin: true
-      Blacksmith: true
-      Crusader: true
       Knight: true
-      Merchant: true
-      Rogue: true
-      Swordman: true
-      Thief: true
     Slots: 3
     Locations:
       Right_Hand: true
@@ -38905,15 +38410,7 @@ Body:
     Attack: 115
     Range: 1
     Jobs:
-      Alchemist: true
-      Assassin: true
-      Blacksmith: true
-      Crusader: true
       Knight: true
-      Merchant: true
-      Rogue: true
-      Swordman: true
-      Thief: true
     Slots: 4
     Locations:
       Right_Hand: true
@@ -39062,12 +38559,6 @@ Body:
     MagicAttack: 110
     Range: 1
     Jobs:
-      Acolyte: true
-      Mage: true
-      Monk: true
-      Priest: true
-      Sage: true
-      SoulLinker: true
       Wizard: true
     Slots: 2
     Locations:
@@ -39096,12 +38587,6 @@ Body:
     MagicAttack: 110
     Range: 1
     Jobs:
-      Acolyte: true
-      Mage: true
-      Monk: true
-      Priest: true
-      Sage: true
-      SoulLinker: true
       Wizard: true
     Slots: 3
     Locations:
@@ -39130,12 +38615,6 @@ Body:
     MagicAttack: 110
     Range: 1
     Jobs:
-      Acolyte: true
-      Mage: true
-      Monk: true
-      Priest: true
-      Sage: true
-      SoulLinker: true
       Wizard: true
     Slots: 4
     Locations:
@@ -39167,6 +38646,9 @@ Body:
     Refineable: true
     View: 16
     EquipLevelMin: 35
+    Jobs:
+      SuperNovice: true
+      Wizard: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -39192,6 +38674,9 @@ Body:
     Refineable: true
     View: 16
     EquipLevelMin: 35
+    Jobs:
+      SuperNovice: true
+      Wizard: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -39214,12 +38699,8 @@ Body:
     MagicAttack: 110
     Range: 1
     Jobs:
-      Acolyte: true
       Mage: true
-      Monk: true
-      Priest: true
       Sage: true
-      SoulLinker: true
       Wizard: true
     Slots: 3
     Locations:
@@ -39250,12 +38731,8 @@ Body:
     MagicAttack: 110
     Range: 1
     Jobs:
-      Acolyte: true
       Mage: true
-      Monk: true
-      Priest: true
       Sage: true
-      SoulLinker: true
       Wizard: true
     Slots: 4
     Locations:
@@ -39283,9 +38760,7 @@ Body:
     Weight: 400
     Defense: 14
     Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
+      Wizard: true
     Slots: 1
     Locations:
       Garment: true
@@ -39310,9 +38785,7 @@ Body:
     Weight: 400
     Defense: 14
     Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
+      Wizard: true
     Slots: 2
     Locations:
       Garment: true
@@ -39336,9 +38809,7 @@ Body:
     Buy: 30000
     Weight: 100
     Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
+      Wizard: true
     Slots: 1
     Locations:
       Both_Accessory: true
@@ -39363,9 +38834,7 @@ Body:
     Buy: 30000
     Weight: 100
     Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
+      Wizard: true
     Slots: 2
     Locations:
       Both_Accessory: true
@@ -39395,6 +38864,9 @@ Body:
     ArmorLevel: 1
     EquipLevelMin: 35
     Refineable: true
+    Jobs:
+      Hunter: true
+      SuperNovice: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -39471,8 +38943,6 @@ Body:
     Range: 1
     Jobs:
       Priest: true
-      Sage: true
-      StarGladiator: true
     Slots: 3
     Locations:
       Right_Hand: true
@@ -39502,8 +38972,6 @@ Body:
     Range: 1
     Jobs:
       Priest: true
-      Sage: true
-      StarGladiator: true
     Slots: 4
     Locations:
       Right_Hand: true
@@ -39534,6 +39002,8 @@ Body:
     ArmorLevel: 1
     EquipLevelMin: 40
     Refineable: true
+    Jobs:
+      Priest: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -39555,15 +39025,7 @@ Body:
     Attack: 110
     Range: 1
     Jobs:
-      Acolyte: true
-      Alchemist: true
-      Blacksmith: true
-      Crusader: true
-      Knight: true
-      Merchant: true
-      Monk: true
       Priest: true
-      Swordman: true
     Slots: 2
     Locations:
       Right_Hand: true
@@ -39590,15 +39052,7 @@ Body:
     Attack: 110
     Range: 1
     Jobs:
-      Acolyte: true
-      Alchemist: true
-      Blacksmith: true
-      Crusader: true
-      Knight: true
-      Merchant: true
-      Monk: true
       Priest: true
-      Swordman: true
     Slots: 3
     Locations:
       Right_Hand: true
@@ -39625,15 +39079,7 @@ Body:
     Attack: 110
     Range: 1
     Jobs:
-      Acolyte: true
-      Alchemist: true
-      Blacksmith: true
-      Crusader: true
-      Knight: true
-      Merchant: true
-      Monk: true
       Priest: true
-      Swordman: true
     Slots: 4
     Locations:
       Right_Hand: true
@@ -39658,12 +39104,7 @@ Body:
     Weight: 1000
     Defense: 55
     Jobs:
-      Alchemist: true
       Blacksmith: true
-      Crusader: true
-      Knight: true
-      Merchant: true
-      Swordman: true
     Slots: 2
     Locations:
       Armor: true
@@ -39689,12 +39130,7 @@ Body:
     Weight: 1000
     Defense: 55
     Jobs:
-      Alchemist: true
       Blacksmith: true
-      Crusader: true
-      Knight: true
-      Merchant: true
-      Swordman: true
     Slots: 3
     Locations:
       Armor: true
@@ -39776,19 +39212,7 @@ Body:
     Weight: 600
     Defense: 45
     Jobs:
-      Acolyte: true
-      Alchemist: true
-      Assassin: true
-      BardDancer: true
-      Blacksmith: true
       Crusader: true
-      Knight: true
-      Merchant: true
-      Monk: true
-      Priest: true
-      Rogue: true
-      Swordman: true
-      Thief: true
     Slots: 1
     Locations:
       Left_Hand: true
@@ -39813,19 +39237,7 @@ Body:
     Weight: 600
     Defense: 45
     Jobs:
-      Acolyte: true
-      Alchemist: true
-      Assassin: true
-      BardDancer: true
-      Blacksmith: true
       Crusader: true
-      Knight: true
-      Merchant: true
-      Monk: true
-      Priest: true
-      Rogue: true
-      Swordman: true
-      Thief: true
     Slots: 2
     Locations:
       Left_Hand: true
@@ -39850,19 +39262,7 @@ Body:
     Weight: 600
     Defense: 45
     Jobs:
-      Acolyte: true
-      Alchemist: true
-      Assassin: true
-      BardDancer: true
-      Blacksmith: true
       Crusader: true
-      Knight: true
-      Merchant: true
-      Monk: true
-      Priest: true
-      Rogue: true
-      Swordman: true
-      Thief: true
     Slots: 3
     Locations:
       Left_Hand: true
@@ -39890,8 +39290,6 @@ Body:
     Range: 3
     Jobs:
       Crusader: true
-      Knight: true
-      Swordman: true
     Slots: 2
     Locations:
       Both_Hand: true
@@ -39918,8 +39316,6 @@ Body:
     Range: 3
     Jobs:
       Crusader: true
-      Knight: true
-      Swordman: true
     Slots: 3
     Locations:
       Both_Hand: true
@@ -39946,8 +39342,6 @@ Body:
     Range: 3
     Jobs:
       Crusader: true
-      Knight: true
-      Swordman: true
     Slots: 4
     Locations:
       Both_Hand: true
@@ -40052,7 +39446,6 @@ Body:
     Range: 1
     Jobs:
       Monk: true
-      Priest: true
     Slots: 3
     Locations:
       Right_Hand: true
@@ -40080,7 +39473,6 @@ Body:
     Range: 1
     Jobs:
       Monk: true
-      Priest: true
     Slots: 4
     Locations:
       Right_Hand: true
@@ -40104,9 +39496,7 @@ Body:
     Buy: 30000
     Weight: 100
     Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
+      Monk: true
     Slots: 1
     Locations:
       Both_Accessory: true
@@ -40130,9 +39520,7 @@ Body:
     Buy: 30000
     Weight: 100
     Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
+      Monk: true
     Slots: 2
     Locations:
       Both_Accessory: true
@@ -40159,9 +39547,7 @@ Body:
     Attack: 85
     Range: 1
     Jobs:
-      Priest: true
       Sage: true
-      StarGladiator: true
     Slots: 4
     Locations:
       Right_Hand: true
@@ -40188,9 +39574,7 @@ Body:
     Attack: 125
     Range: 1
     Jobs:
-      Priest: true
       Sage: true
-      StarGladiator: true
     Slots: 2
     Locations:
       Right_Hand: true
@@ -40219,9 +39603,7 @@ Body:
     Attack: 125
     Range: 1
     Jobs:
-      Priest: true
       Sage: true
-      StarGladiator: true
     Slots: 3
     Locations:
       Right_Hand: true
@@ -40250,9 +39632,7 @@ Body:
     Attack: 125
     Range: 1
     Jobs:
-      Priest: true
       Sage: true
-      StarGladiator: true
     Slots: 4
     Locations:
       Right_Hand: true
@@ -40281,9 +39661,7 @@ Body:
     Attack: 125
     Range: 1
     Jobs:
-      Priest: true
       Sage: true
-      StarGladiator: true
     Slots: 1
     Locations:
       Right_Hand: true
@@ -40312,9 +39690,7 @@ Body:
     Attack: 125
     Range: 1
     Jobs:
-      Priest: true
       Sage: true
-      StarGladiator: true
     Slots: 2
     Locations:
       Right_Hand: true
@@ -40343,9 +39719,7 @@ Body:
     Attack: 125
     Range: 1
     Jobs:
-      Priest: true
       Sage: true
-      StarGladiator: true
     Slots: 3
     Locations:
       Right_Hand: true
@@ -40374,9 +39748,7 @@ Body:
     Attack: 125
     Range: 1
     Jobs:
-      Priest: true
       Sage: true
-      StarGladiator: true
     Slots: 4
     Locations:
       Right_Hand: true
@@ -40406,14 +39778,6 @@ Body:
     Range: 1
     Jobs:
       Alchemist: true
-      Assassin: true
-      Blacksmith: true
-      Crusader: true
-      Knight: true
-      Merchant: true
-      Novice: true
-      SuperNovice: true
-      Swordman: true
     Slots: 4
     Locations:
       Right_Hand: true
@@ -40509,6 +39873,8 @@ Body:
     ArmorLevel: 1
     EquipLevelMin: 40
     Refineable: true
+    Jobs:
+      Rogue: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -40533,6 +39899,8 @@ Body:
     ArmorLevel: 1
     EquipLevelMin: 40
     Refineable: true
+    Jobs:
+      Rogue: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -40555,26 +39923,8 @@ Body:
     Attack: 87
     Range: 1
     Jobs:
-      Alchemist: true
-      Archer: true
-      Assassin: true
-      BardDancer: true
-      Blacksmith: true
-      Crusader: true
-      Hunter: true
-      KagerouOboro: true
-      Knight: true
-      Mage: true
-      Merchant: true
-      Ninja: true
-      Novice: true
       Rogue: true
-      Sage: true
-      SoulLinker: true
       SuperNovice: true
-      Swordman: true
-      Thief: true
-      Wizard: true
     Slots: 3
     Locations:
       Right_Hand: true
@@ -40601,26 +39951,8 @@ Body:
     Attack: 87
     Range: 1
     Jobs:
-      Alchemist: true
-      Archer: true
-      Assassin: true
-      BardDancer: true
-      Blacksmith: true
-      Crusader: true
-      Hunter: true
-      KagerouOboro: true
-      Knight: true
-      Mage: true
-      Merchant: true
-      Ninja: true
-      Novice: true
       Rogue: true
-      Sage: true
-      SoulLinker: true
       SuperNovice: true
-      Swordman: true
-      Thief: true
-      Wizard: true
     Slots: 4
     Locations:
       Right_Hand: true
@@ -40648,13 +39980,7 @@ Body:
     MagicAttack: 120
     Range: 1
     Jobs:
-      Acolyte: true
-      Mage: true
-      Monk: true
       Priest: true
-      Sage: true
-      SoulLinker: true
-      Wizard: true
     Slots: 1
     Locations:
       Right_Hand: true
@@ -40684,13 +40010,7 @@ Body:
     MagicAttack: 120
     Range: 1
     Jobs:
-      Acolyte: true
-      Mage: true
-      Monk: true
       Priest: true
-      Sage: true
-      SoulLinker: true
-      Wizard: true
     Slots: 2
     Locations:
       Right_Hand: true
@@ -40720,13 +40040,7 @@ Body:
     MagicAttack: 120
     Range: 1
     Jobs:
-      Acolyte: true
-      Mage: true
-      Monk: true
       Priest: true
-      Sage: true
-      SoulLinker: true
-      Wizard: true
     Slots: 3
     Locations:
       Right_Hand: true
@@ -40756,13 +40070,7 @@ Body:
     MagicAttack: 120
     Range: 1
     Jobs:
-      Acolyte: true
-      Mage: true
-      Monk: true
       Priest: true
-      Sage: true
-      SoulLinker: true
-      Wizard: true
     Slots: 4
     Locations:
       Right_Hand: true
@@ -40789,17 +40097,7 @@ Body:
     Weight: 600
     Defense: 14
     Jobs:
-      Alchemist: true
       Assassin: true
-      Blacksmith: true
-      Crusader: true
-      Knight: true
-      Merchant: true
-      Rogue: true
-      StarGladiator: true
-      Swordman: true
-      Taekwon: true
-      Thief: true
     Slots: 1
     Locations:
       Garment: true
@@ -40824,17 +40122,7 @@ Body:
     Weight: 600
     Defense: 14
     Jobs:
-      Alchemist: true
       Assassin: true
-      Blacksmith: true
-      Crusader: true
-      Knight: true
-      Merchant: true
-      Rogue: true
-      StarGladiator: true
-      Swordman: true
-      Taekwon: true
-      Thief: true
     Slots: 2
     Locations:
       Garment: true
@@ -40861,15 +40149,17 @@ Body:
     Attack: 195
     Range: 1
     Jobs:
-      Crusader: true
       Knight: true
-      Swordman: true
     Slots: 2
     Locations:
       Both_Hand: true
     WeaponLevel: 4
     Refineable: true
     EquipLevelMin: 75
+    Classes:
+      Upper: true
+      Third_Upper: true
+      Fourth: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -40890,15 +40180,17 @@ Body:
     Attack: 195
     Range: 1
     Jobs:
-      Crusader: true
       Knight: true
-      Swordman: true
     Slots: 3
     Locations:
       Both_Hand: true
     WeaponLevel: 4
     Refineable: true
     EquipLevelMin: 75
+    Classes:
+      Upper: true
+      Third_Upper: true
+      Fourth: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -40919,15 +40211,17 @@ Body:
     Attack: 195
     Range: 1
     Jobs:
-      Crusader: true
       Knight: true
-      Swordman: true
     Slots: 4
     Locations:
       Both_Hand: true
     WeaponLevel: 4
     Refineable: true
     EquipLevelMin: 75
+    Classes:
+      Upper: true
+      Third_Upper: true
+      Fourth: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -40948,15 +40242,17 @@ Body:
     Attack: 185
     Range: 3
     Jobs:
-      Crusader: true
       Knight: true
-      Swordman: true
     Slots: 2
     Locations:
       Both_Hand: true
     WeaponLevel: 4
     Refineable: true
     EquipLevelMin: 75
+    Classes:
+      Upper: true
+      Third_Upper: true
+      Fourth: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -40978,15 +40274,17 @@ Body:
     Attack: 185
     Range: 3
     Jobs:
-      Crusader: true
       Knight: true
-      Swordman: true
     Slots: 3
     Locations:
       Both_Hand: true
     WeaponLevel: 4
     Refineable: true
     EquipLevelMin: 75
+    Classes:
+      Upper: true
+      Third_Upper: true
+      Fourth: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -41008,15 +40306,17 @@ Body:
     Attack: 185
     Range: 3
     Jobs:
-      Crusader: true
       Knight: true
-      Swordman: true
     Slots: 4
     Locations:
       Both_Hand: true
     WeaponLevel: 4
     Refineable: true
     EquipLevelMin: 75
+    Classes:
+      Upper: true
+      Third_Upper: true
+      Fourth: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -41039,12 +40339,6 @@ Body:
     MagicAttack: 170
     Range: 1
     Jobs:
-      Acolyte: true
-      Mage: true
-      Monk: true
-      Priest: true
-      Sage: true
-      SoulLinker: true
       Wizard: true
     Slots: 2
     Locations:
@@ -41052,6 +40346,10 @@ Body:
     WeaponLevel: 4
     Refineable: true
     EquipLevelMin: 75
+    Classes:
+      Upper: true
+      Third_Upper: true
+      Fourth: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -41073,12 +40371,6 @@ Body:
     MagicAttack: 170
     Range: 1
     Jobs:
-      Acolyte: true
-      Mage: true
-      Monk: true
-      Priest: true
-      Sage: true
-      SoulLinker: true
       Wizard: true
     Slots: 3
     Locations:
@@ -41086,6 +40378,10 @@ Body:
     WeaponLevel: 4
     Refineable: true
     EquipLevelMin: 75
+    Classes:
+      Upper: true
+      Third_Upper: true
+      Fourth: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -41107,12 +40403,6 @@ Body:
     MagicAttack: 170
     Range: 1
     Jobs:
-      Acolyte: true
-      Mage: true
-      Monk: true
-      Priest: true
-      Sage: true
-      SoulLinker: true
       Wizard: true
     Slots: 4
     Locations:
@@ -41120,6 +40410,10 @@ Body:
     WeaponLevel: 4
     Refineable: true
     EquipLevelMin: 75
+    Classes:
+      Upper: true
+      Third_Upper: true
+      Fourth: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -41137,15 +40431,17 @@ Body:
     Buy: 30000
     Weight: 100
     Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
+      Wizard: true
     Slots: 1
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
     EquipLevelMin: 75
     Refineable: true
+    Classes:
+      Upper: true
+      Third_Upper: true
+      Fourth: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -41165,15 +40461,17 @@ Body:
     Buy: 30000
     Weight: 100
     Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
+      Wizard: true
     Slots: 2
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
     EquipLevelMin: 75
     Refineable: true
+    Classes:
+      Upper: true
+      Third_Upper: true
+      Fourth: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -41194,18 +40492,6 @@ Body:
     Weight: 400
     Defense: 75
     Jobs:
-      Acolyte: true
-      Alchemist: true
-      Blacksmith: true
-      Crusader: true
-      Knight: true
-      Mage: true
-      Merchant: true
-      Monk: true
-      Priest: true
-      Sage: true
-      SoulLinker: true
-      Swordman: true
       Wizard: true
     Slots: 2
     Locations:
@@ -41213,6 +40499,10 @@ Body:
     ArmorLevel: 1
     Refineable: true
     EquipLevelMin: 75
+    Classes:
+      Upper: true
+      Third_Upper: true
+      Fourth: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -41232,18 +40522,6 @@ Body:
     Weight: 400
     Defense: 75
     Jobs:
-      Acolyte: true
-      Alchemist: true
-      Blacksmith: true
-      Crusader: true
-      Knight: true
-      Mage: true
-      Merchant: true
-      Monk: true
-      Priest: true
-      Sage: true
-      SoulLinker: true
-      Swordman: true
       Wizard: true
     Slots: 3
     Locations:
@@ -41251,6 +40529,10 @@ Body:
     ArmorLevel: 1
     Refineable: true
     EquipLevelMin: 75
+    Classes:
+      Upper: true
+      Third_Upper: true
+      Fourth: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -41272,17 +40554,17 @@ Body:
     Attack: 145
     Range: 5
     Jobs:
-      Archer: true
-      BardDancer: true
       Hunter: true
-      Rogue: true
-      Thief: true
     Slots: 2
     Locations:
       Both_Hand: true
     WeaponLevel: 4
     Refineable: true
     EquipLevelMin: 75
+    Classes:
+      Upper: true
+      Third_Upper: true
+      Fourth: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -41303,17 +40585,17 @@ Body:
     Attack: 145
     Range: 5
     Jobs:
-      Archer: true
-      BardDancer: true
       Hunter: true
-      Rogue: true
-      Thief: true
     Slots: 3
     Locations:
       Both_Hand: true
     WeaponLevel: 4
     Refineable: true
     EquipLevelMin: 75
+    Classes:
+      Upper: true
+      Third_Upper: true
+      Fourth: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -41334,17 +40616,17 @@ Body:
     Attack: 145
     Range: 5
     Jobs:
-      Archer: true
-      BardDancer: true
       Hunter: true
-      Rogue: true
-      Thief: true
     Slots: 4
     Locations:
       Both_Hand: true
     WeaponLevel: 4
     Refineable: true
     EquipLevelMin: 75
+    Classes:
+      Upper: true
+      Third_Upper: true
+      Fourth: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -41362,9 +40644,7 @@ Body:
     Buy: 30000
     Weight: 100
     Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
+      Hunter: true
     Slots: 1
     Locations:
       Both_Accessory: true
@@ -41389,9 +40669,7 @@ Body:
     Buy: 30000
     Weight: 100
     Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
+      Hunter: true
     Slots: 2
     Locations:
       Both_Accessory: true
@@ -41421,10 +40699,7 @@ Body:
     Jobs:
       Alchemist: true
       Blacksmith: true
-      Crusader: true
-      Knight: true
       Merchant: true
-      Swordman: true
     Slots: 2
     Locations:
       Both_Hand: true
@@ -41454,10 +40729,7 @@ Body:
     Jobs:
       Alchemist: true
       Blacksmith: true
-      Crusader: true
-      Knight: true
       Merchant: true
-      Swordman: true
     Slots: 3
     Locations:
       Both_Hand: true
@@ -41487,10 +40759,7 @@ Body:
     Jobs:
       Alchemist: true
       Blacksmith: true
-      Crusader: true
-      Knight: true
       Merchant: true
-      Swordman: true
     Slots: 4
     Locations:
       Both_Hand: true
@@ -41525,6 +40794,10 @@ Body:
     WeaponLevel: 4
     Refineable: true
     EquipLevelMin: 75
+    Classes:
+      Upper: true
+      Third_Upper: true
+      Fourth: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -41552,6 +40825,10 @@ Body:
     WeaponLevel: 4
     Refineable: true
     EquipLevelMin: 75
+    Classes:
+      Upper: true
+      Third_Upper: true
+      Fourth: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -41579,6 +40856,10 @@ Body:
     WeaponLevel: 4
     Refineable: true
     EquipLevelMin: 75
+    Classes:
+      Upper: true
+      Third_Upper: true
+      Fourth: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -41606,6 +40887,10 @@ Body:
     WeaponLevel: 4
     Refineable: true
     EquipLevelMin: 75
+    Classes:
+      Upper: true
+      Third_Upper: true
+      Fourth: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -41625,9 +40910,6 @@ Body:
     Defense: 90
     Jobs:
       Crusader: true
-      Knight: true
-      StarGladiator: true
-      Swordman: true
     Slots: 1
     Locations:
       Left_Hand: true
@@ -41635,6 +40917,10 @@ Body:
     Refineable: true
     View: 4
     EquipLevelMin: 75
+    Classes:
+      Upper: true
+      Third_Upper: true
+      Fourth: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -41655,9 +40941,6 @@ Body:
     Defense: 90
     Jobs:
       Crusader: true
-      Knight: true
-      StarGladiator: true
-      Swordman: true
     Slots: 2
     Locations:
       Left_Hand: true
@@ -41665,6 +40948,10 @@ Body:
     Refineable: true
     View: 4
     EquipLevelMin: 75
+    Classes:
+      Upper: true
+      Third_Upper: true
+      Fourth: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -41685,9 +40972,6 @@ Body:
     Defense: 90
     Jobs:
       Crusader: true
-      Knight: true
-      StarGladiator: true
-      Swordman: true
     Slots: 3
     Locations:
       Left_Hand: true
@@ -41695,6 +40979,10 @@ Body:
     Refineable: true
     View: 4
     EquipLevelMin: 75
+    Classes:
+      Upper: true
+      Third_Upper: true
+      Fourth: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -41715,14 +41003,16 @@ Body:
     Defense: 75
     Jobs:
       Crusader: true
-      Knight: true
-      Swordman: true
     Slots: 1
     Locations:
       Armor: true
     ArmorLevel: 1
     Refineable: true
     EquipLevelMin: 75
+    Classes:
+      Upper: true
+      Third_Upper: true
+      Fourth: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -41741,14 +41031,16 @@ Body:
     Defense: 75
     Jobs:
       Crusader: true
-      Knight: true
-      Swordman: true
     Slots: 2
     Locations:
       Armor: true
     ArmorLevel: 1
     Refineable: true
     EquipLevelMin: 75
+    Classes:
+      Upper: true
+      Third_Upper: true
+      Fourth: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -41767,14 +41059,16 @@ Body:
     Defense: 75
     Jobs:
       Crusader: true
-      Knight: true
-      Swordman: true
     Slots: 3
     Locations:
       Armor: true
     ArmorLevel: 1
     Refineable: true
     EquipLevelMin: 75
+    Classes:
+      Upper: true
+      Third_Upper: true
+      Fourth: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -41794,9 +41088,7 @@ Body:
     Attack: 125
     Range: 1
     Jobs:
-      Priest: true
       Sage: true
-      StarGladiator: true
     Slots: 3
     Locations:
       Right_Hand: true
@@ -41825,9 +41117,7 @@ Body:
     Attack: 125
     Range: 1
     Jobs:
-      Priest: true
       Sage: true
-      StarGladiator: true
     Slots: 4
     Locations:
       Right_Hand: true
@@ -41853,15 +41143,17 @@ Body:
     Buy: 10000
     Weight: 100
     Jobs:
-      Archer: true
       BardDancer: true
-      Hunter: true
     Slots: 1
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
     EquipLevelMin: 75
     Refineable: true
+    Classes:
+      Upper: true
+      Third_Upper: true
+      Fourth: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -41879,15 +41171,17 @@ Body:
     Buy: 10000
     Weight: 100
     Jobs:
-      Archer: true
       BardDancer: true
-      Hunter: true
     Slots: 2
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
     EquipLevelMin: 75
     Refineable: true
+    Classes:
+      Upper: true
+      Third_Upper: true
+      Fourth: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -41909,13 +41203,16 @@ Body:
     Range: 1
     Jobs:
       Monk: true
-      Priest: true
     Slots: 2
     Locations:
       Right_Hand: true
     WeaponLevel: 4
     Refineable: true
     EquipLevelMin: 75
+    Classes:
+      Upper: true
+      Third_Upper: true
+      Fourth: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -41937,13 +41234,16 @@ Body:
     Range: 1
     Jobs:
       Monk: true
-      Priest: true
     Slots: 3
     Locations:
       Right_Hand: true
     WeaponLevel: 4
     Refineable: true
     EquipLevelMin: 75
+    Classes:
+      Upper: true
+      Third_Upper: true
+      Fourth: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -41965,13 +41265,16 @@ Body:
     Range: 1
     Jobs:
       Monk: true
-      Priest: true
     Slots: 4
     Locations:
       Right_Hand: true
     WeaponLevel: 4
     Refineable: true
     EquipLevelMin: 75
+    Classes:
+      Upper: true
+      Third_Upper: true
+      Fourth: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -41993,17 +41296,16 @@ Body:
     Range: 1
     Jobs:
       Alchemist: true
-      Blacksmith: true
-      Crusader: true
-      Knight: true
-      Merchant: true
-      Swordman: true
     Slots: 4
     Locations:
       Both_Hand: true
     WeaponLevel: 4
     Refineable: true
     EquipLevelMin: 75
+    Classes:
+      Upper: true
+      Third_Upper: true
+      Fourth: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -42023,11 +41325,7 @@ Body:
     Weight: 100
     Defense: 75
     Jobs:
-      Assassin: true
-      KagerouOboro: true
-      Ninja: true
       Rogue: true
-      Thief: true
     Slots: 1
     Locations:
       Armor: true
@@ -42054,11 +41352,7 @@ Body:
     Weight: 100
     Defense: 75
     Jobs:
-      Assassin: true
-      KagerouOboro: true
-      Ninja: true
       Rogue: true
-      Thief: true
     Slots: 2
     Locations:
       Armor: true
@@ -42085,11 +41379,7 @@ Body:
     Weight: 100
     Defense: 75
     Jobs:
-      Assassin: true
-      KagerouOboro: true
-      Ninja: true
       Rogue: true
-      Thief: true
     Slots: 3
     Locations:
       Armor: true
@@ -42116,22 +41406,8 @@ Body:
     Weight: 600
     Defense: 16
     Jobs:
-      Alchemist: true
-      Archer: true
-      Assassin: true
-      BardDancer: true
-      Blacksmith: true
-      Crusader: true
-      Gunslinger: true
-      Hunter: true
-      Knight: true
-      Merchant: true
-      Rebellion: true
-      Rogue: true
       StarGladiator: true
-      Swordman: true
       Taekwon: true
-      Thief: true
     Slots: 1
     Locations:
       Shoes: true
@@ -42155,22 +41431,8 @@ Body:
     Weight: 600
     Defense: 16
     Jobs:
-      Alchemist: true
-      Archer: true
-      Assassin: true
-      BardDancer: true
-      Blacksmith: true
-      Crusader: true
-      Gunslinger: true
-      Hunter: true
-      Knight: true
-      Merchant: true
-      Rebellion: true
-      Rogue: true
       StarGladiator: true
-      Swordman: true
       Taekwon: true
-      Thief: true
     Slots: 2
     Locations:
       Shoes: true
@@ -42199,6 +41461,10 @@ Body:
     ArmorLevel: 1
     Refineable: true
     EquipLevelMin: 15
+    Jobs:
+      SoulLinker: true
+      StarGladiator: true
+      Taekwon: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -42221,6 +41487,10 @@ Body:
     ArmorLevel: 1
     Refineable: true
     EquipLevelMin: 15
+    Jobs:
+      SoulLinker: true
+      StarGladiator: true
+      Taekwon: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -42238,17 +41508,7 @@ Body:
     Weight: 600
     Defense: 18
     Jobs:
-      Alchemist: true
-      Assassin: true
-      Blacksmith: true
-      Crusader: true
-      Knight: true
-      Merchant: true
-      Rogue: true
       StarGladiator: true
-      Swordman: true
-      Taekwon: true
-      Thief: true
     Slots: 1
     Locations:
       Garment: true
@@ -42271,17 +41531,7 @@ Body:
     Weight: 600
     Defense: 18
     Jobs:
-      Alchemist: true
-      Assassin: true
-      Blacksmith: true
-      Crusader: true
-      Knight: true
-      Merchant: true
-      Rogue: true
       StarGladiator: true
-      Swordman: true
-      Taekwon: true
-      Thief: true
     Slots: 2
     Locations:
       Garment: true
@@ -42307,15 +41557,7 @@ Body:
     MagicAttack: 145
     Range: 1
     Jobs:
-      Acolyte: true
-      Mage: true
-      Monk: true
-      Novice: true
-      Priest: true
-      Sage: true
       SoulLinker: true
-      SuperNovice: true
-      Wizard: true
     Slots: 4
     Locations:
       Right_Hand: true
@@ -42511,22 +41753,8 @@ Body:
     Weight: 600
     Defense: 16
     Jobs:
-      Alchemist: true
-      Archer: true
-      Assassin: true
-      BardDancer: true
-      Blacksmith: true
-      Crusader: true
       Gunslinger: true
-      Hunter: true
-      Knight: true
-      Merchant: true
       Rebellion: true
-      Rogue: true
-      StarGladiator: true
-      Swordman: true
-      Taekwon: true
-      Thief: true
     Slots: 1
     Locations:
       Shoes: true
@@ -42550,22 +41778,8 @@ Body:
     Weight: 600
     Defense: 16
     Jobs:
-      Alchemist: true
-      Archer: true
-      Assassin: true
-      BardDancer: true
-      Blacksmith: true
-      Crusader: true
       Gunslinger: true
-      Hunter: true
-      Knight: true
-      Merchant: true
       Rebellion: true
-      Rogue: true
-      StarGladiator: true
-      Swordman: true
-      Taekwon: true
-      Thief: true
     Slots: 2
     Locations:
       Shoes: true
@@ -42711,6 +41925,9 @@ Body:
     Refineable: true
     View: 6
     EquipLevelMin: 30
+    Jobs:
+      KagerouOboro: true
+      Ninja: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -42735,6 +41952,9 @@ Body:
     Refineable: true
     View: 6
     EquipLevelMin: 30
+    Jobs:
+      KagerouOboro: true
+      Ninja: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -42752,9 +41972,8 @@ Body:
     Buy: 30000
     Weight: 100
     Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
+      KagerouOboro: true
+      Ninja: true
     Slots: 1
     Locations:
       Both_Accessory: true
@@ -42779,9 +41998,8 @@ Body:
     Buy: 30000
     Weight: 100
     Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
+      KagerouOboro: true
+      Ninja: true
     Slots: 2
     Locations:
       Both_Accessory: true
@@ -46250,7 +45468,6 @@ Body:
       BardDancer: true
       Hunter: true
       Rogue: true
-      Thief: true
     Slots: 3
     Locations:
       Both_Hand: true
@@ -46282,7 +45499,6 @@ Body:
       BardDancer: true
       Hunter: true
       Rogue: true
-      Thief: true
     Slots: 4
     Locations:
       Both_Hand: true
@@ -46708,9 +45924,9 @@ Body:
     Buy: 30000
     Weight: 100
     Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
+      Mage: true
+      Sage: true
+      Wizard: true
     Slots: 1
     Locations:
       Both_Accessory: true
@@ -46735,9 +45951,9 @@ Body:
     Buy: 30000
     Weight: 100
     Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
+      Mage: true
+      Sage: true
+      Wizard: true
     Slots: 2
     Locations:
       Both_Accessory: true
@@ -54112,13 +53328,8 @@ Body:
     MagicAttack: 170
     Range: 1
     Jobs:
-      Acolyte: true
       Mage: true
-      Monk: true
-      Novice: true
-      Priest: true
       Sage: true
-      SoulLinker: true
       SuperNovice: true
       Wizard: true
     Slots: 4
@@ -55740,13 +54951,8 @@ Body:
     MagicAttack: 170
     Range: 1
     Jobs:
-      Acolyte: true
       Mage: true
-      Monk: true
-      Novice: true
-      Priest: true
       Sage: true
-      SoulLinker: true
       SuperNovice: true
       Wizard: true
     Slots: 4
@@ -55930,12 +55136,8 @@ Body:
     MagicAttack: 170
     Range: 1
     Jobs:
-      Acolyte: true
       Mage: true
-      Monk: true
-      Priest: true
       Sage: true
-      SoulLinker: true
       Wizard: true
     Slots: 2
     Locations:
@@ -55966,12 +55168,8 @@ Body:
     MagicAttack: 170
     Range: 1
     Jobs:
-      Acolyte: true
       Mage: true
-      Monk: true
-      Priest: true
       Sage: true
-      SoulLinker: true
       Wizard: true
     Slots: 3
     Locations:
@@ -56002,12 +55200,8 @@ Body:
     MagicAttack: 170
     Range: 1
     Jobs:
-      Acolyte: true
       Mage: true
-      Monk: true
-      Priest: true
       Sage: true
-      SoulLinker: true
       Wizard: true
     Slots: 4
     Locations:
@@ -57465,7 +56659,6 @@ Body:
     Range: 1
     Jobs:
       Monk: true
-      Priest: true
     Slots: 1
     Locations:
       Right_Hand: true
@@ -57494,7 +56687,6 @@ Body:
     Range: 1
     Jobs:
       Monk: true
-      Priest: true
     Slots: 2
     Locations:
       Right_Hand: true
@@ -57523,7 +56715,6 @@ Body:
     Range: 1
     Jobs:
       Monk: true
-      Priest: true
     Slots: 3
     Locations:
       Right_Hand: true
@@ -57552,7 +56743,6 @@ Body:
     Range: 1
     Jobs:
       Monk: true
-      Priest: true
     Slots: 4
     Locations:
       Right_Hand: true
@@ -57581,8 +56771,6 @@ Body:
     Range: 1
     Jobs:
       Priest: true
-      Sage: true
-      StarGladiator: true
     Slots: 3
     Locations:
       Right_Hand: true
@@ -57613,8 +56801,6 @@ Body:
     Range: 1
     Jobs:
       Priest: true
-      Sage: true
-      StarGladiator: true
     Slots: 4
     Locations:
       Right_Hand: true
@@ -60442,9 +59628,10 @@ Body:
     Buy: 30000
     Weight: 200
     Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
+      Acolyte: true
+      Crusader: true
+      Monk: true
+      Priest: true
     Slots: 2
     Locations:
       Both_Accessory: true
@@ -61685,23 +60872,17 @@ Body:
     Weight: 600
     Defense: 24
     Jobs:
-      Alchemist: true
-      Assassin: true
-      Blacksmith: true
-      Crusader: true
       Knight: true
-      Merchant: true
-      Rogue: true
-      StarGladiator: true
-      Swordman: true
-      Taekwon: true
-      Thief: true
     Slots: 1
     Locations:
       Garment: true
     ArmorLevel: 1
     Refineable: true
     EquipLevelMin: 99
+    Classes:
+      Upper: true
+      Third_Upper: true
+      Fourth: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -61721,23 +60902,17 @@ Body:
     Weight: 600
     Defense: 24
     Jobs:
-      Alchemist: true
-      Assassin: true
-      Blacksmith: true
-      Crusader: true
       Knight: true
-      Merchant: true
-      Rogue: true
-      StarGladiator: true
-      Swordman: true
-      Taekwon: true
-      Thief: true
     Slots: 2
     Locations:
       Garment: true
     ArmorLevel: 1
     Refineable: true
     EquipLevelMin: 99
+    Classes:
+      Upper: true
+      Third_Upper: true
+      Fourth: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -61757,9 +60932,7 @@ Body:
     Weight: 500
     Defense: 90
     Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
+      Crusader: true
     Slots: 2
     Locations:
       Left_Hand: true
@@ -61792,9 +60965,7 @@ Body:
     Weight: 500
     Defense: 90
     Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
+      Crusader: true
     Slots: 3
     Locations:
       Left_Hand: true
@@ -61826,9 +60997,7 @@ Body:
     Buy: 30000
     Weight: 100
     Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
+      Wizard: true
     Slots: 1
     Locations:
       Both_Accessory: true
@@ -61855,9 +61024,7 @@ Body:
     Buy: 30000
     Weight: 100
     Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
+      Wizard: true
     Slots: 2
     Locations:
       Both_Accessory: true
@@ -61890,6 +61057,12 @@ Body:
     ArmorLevel: 1
     Refineable: true
     EquipLevelMin: 99
+    Jobs:
+      Hunter: true
+    Classes:
+      Upper: true
+      Third_Upper: true
+      Fourth: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -61914,6 +61087,12 @@ Body:
     ArmorLevel: 1
     Refineable: true
     EquipLevelMin: 99
+    Jobs:
+      Hunter: true
+    Classes:
+      Upper: true
+      Third_Upper: true
+      Fourth: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -61933,9 +61112,7 @@ Body:
     Weight: 400
     Defense: 24
     Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
+      Assassin: true
     Slots: 1
     Locations:
       Garment: true
@@ -61961,9 +61138,7 @@ Body:
     Weight: 400
     Defense: 24
     Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
+      Assassin: true
     Slots: 2
     Locations:
       Garment: true
@@ -61988,9 +61163,10 @@ Body:
     Buy: 15000
     Weight: 100
     Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
+      Acolyte: true
+      Crusader: true
+      Monk: true
+      Priest: true
     Slots: 1
     Locations:
       Both_Accessory: true
@@ -62018,9 +61194,10 @@ Body:
     Buy: 15000
     Weight: 100
     Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
+      Acolyte: true
+      Crusader: true
+      Monk: true
+      Priest: true
     Slots: 2
     Locations:
       Both_Accessory: true
@@ -62048,9 +61225,7 @@ Body:
     Buy: 30000
     Weight: 100
     Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
+      Monk: true
     Slots: 1
     Locations:
       Both_Accessory: true
@@ -62077,9 +61252,7 @@ Body:
     Buy: 30000
     Weight: 100
     Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
+      Monk: true
     Slots: 2
     Locations:
       Both_Accessory: true
@@ -62107,25 +61280,17 @@ Body:
     Weight: 400
     Defense: 75
     Jobs:
-      Acolyte: true
       Alchemist: true
-      Blacksmith: true
-      Crusader: true
-      Knight: true
-      Mage: true
-      Merchant: true
-      Monk: true
-      Priest: true
-      Sage: true
-      SoulLinker: true
-      Swordman: true
-      Wizard: true
     Slots: 2
     Locations:
       Armor: true
     ArmorLevel: 1
     Refineable: true
     EquipLevelMin: 99
+    Classes:
+      Upper: true
+      Third_Upper: true
+      Fourth: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -62146,25 +61311,17 @@ Body:
     Weight: 400
     Defense: 75
     Jobs:
-      Acolyte: true
       Alchemist: true
-      Blacksmith: true
-      Crusader: true
-      Knight: true
-      Mage: true
-      Merchant: true
-      Monk: true
-      Priest: true
-      Sage: true
-      SoulLinker: true
-      Swordman: true
-      Wizard: true
     Slots: 3
     Locations:
       Armor: true
     ArmorLevel: 1
     Refineable: true
     EquipLevelMin: 99
+    Classes:
+      Upper: true
+      Third_Upper: true
+      Fourth: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -62599,7 +61756,6 @@ Body:
     Range: 1
     Jobs:
       Monk: true
-      Priest: true
     Slots: 3
     Locations:
       Right_Hand: true
@@ -62629,7 +61785,6 @@ Body:
     Range: 1
     Jobs:
       Monk: true
-      Priest: true
     Slots: 4
     Locations:
       Right_Hand: true
@@ -62739,9 +61894,10 @@ Body:
     Buy: 15000
     Weight: 100
     Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
+      Acolyte: true
+      Crusader: true
+      Monk: true
+      Priest: true
     Slots: 1
     Locations:
       Both_Accessory: true
@@ -62768,9 +61924,10 @@ Body:
     Buy: 15000
     Weight: 100
     Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
+      Acolyte: true
+      Crusader: true
+      Monk: true
+      Priest: true
     Slots: 2
     Locations:
       Both_Accessory: true
@@ -63338,7 +62495,6 @@ Body:
     Attack: 225
     Range: 1
     Jobs:
-      Crusader: true
       Knight: true
     Slots: 1
     Locations:
@@ -63365,7 +62521,6 @@ Body:
     Attack: 225
     Range: 1
     Jobs:
-      Crusader: true
       Knight: true
     Slots: 2
     Locations:
@@ -63392,7 +62547,6 @@ Body:
     Attack: 225
     Range: 1
     Jobs:
-      Crusader: true
       Knight: true
     Slots: 3
     Locations:
@@ -63419,7 +62573,6 @@ Body:
     Attack: 225
     Range: 1
     Jobs:
-      Crusader: true
       Knight: true
     Slots: 4
     Locations:
@@ -63446,9 +62599,7 @@ Body:
     Attack: 220
     Range: 3
     Jobs:
-      Crusader: true
       Knight: true
-      Swordman: true
     Slots: 4
     Locations:
       Both_Hand: true
@@ -63472,9 +62623,7 @@ Body:
     Weight: 4500
     Defense: 86
     Jobs:
-      Crusader: true
       Knight: true
-      Swordman: true
     Slots: 1
     Locations:
       Armor: true
@@ -63498,9 +62647,7 @@ Body:
     Weight: 4500
     Defense: 86
     Jobs:
-      Crusader: true
       Knight: true
-      Swordman: true
     Slots: 2
     Locations:
       Armor: true
@@ -63524,9 +62671,7 @@ Body:
     Weight: 4500
     Defense: 86
     Jobs:
-      Crusader: true
       Knight: true
-      Swordman: true
     Slots: 3
     Locations:
       Armor: true
@@ -63550,17 +62695,7 @@ Body:
     Weight: 600
     Defense: 28
     Jobs:
-      Alchemist: true
-      Assassin: true
-      Blacksmith: true
       Crusader: true
-      Knight: true
-      Merchant: true
-      Rogue: true
-      StarGladiator: true
-      Swordman: true
-      Taekwon: true
-      Thief: true
     Slots: 1
     Locations:
       Garment: true
@@ -63584,17 +62719,7 @@ Body:
     Weight: 600
     Defense: 28
     Jobs:
-      Alchemist: true
-      Assassin: true
-      Blacksmith: true
       Crusader: true
-      Knight: true
-      Merchant: true
-      Rogue: true
-      StarGladiator: true
-      Swordman: true
-      Taekwon: true
-      Thief: true
     Slots: 2
     Locations:
       Garment: true
@@ -63619,8 +62744,6 @@ Body:
     Defense: 103
     Jobs:
       Crusader: true
-      Knight: true
-      Swordman: true
     Slots: 1
     Locations:
       Left_Hand: true
@@ -63645,8 +62768,6 @@ Body:
     Defense: 103
     Jobs:
       Crusader: true
-      Knight: true
-      Swordman: true
     Slots: 2
     Locations:
       Left_Hand: true
@@ -63671,8 +62792,6 @@ Body:
     Defense: 103
     Jobs:
       Crusader: true
-      Knight: true
-      Swordman: true
     Slots: 3
     Locations:
       Left_Hand: true
@@ -63696,9 +62815,7 @@ Body:
     Weight: 400
     Defense: 14
     Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
+      Wizard: true
     Slots: 1
     Locations:
       Head_Top: true
@@ -63725,9 +62842,7 @@ Body:
     Weight: 400
     Defense: 14
     Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
+      Wizard: true
     Slots: 2
     Locations:
       Head_Top: true
@@ -63757,12 +62872,6 @@ Body:
     MagicAttack: 195
     Range: 1
     Jobs:
-      Acolyte: true
-      Mage: true
-      Monk: true
-      Priest: true
-      Sage: true
-      SoulLinker: true
       Wizard: true
     Slots: 2
     Locations:
@@ -63791,12 +62900,6 @@ Body:
     MagicAttack: 195
     Range: 1
     Jobs:
-      Acolyte: true
-      Mage: true
-      Monk: true
-      Priest: true
-      Sage: true
-      SoulLinker: true
       Wizard: true
     Slots: 3
     Locations:
@@ -63825,12 +62928,6 @@ Body:
     MagicAttack: 195
     Range: 1
     Jobs:
-      Acolyte: true
-      Mage: true
-      Monk: true
-      Priest: true
-      Sage: true
-      SoulLinker: true
       Wizard: true
     Slots: 4
     Locations:
@@ -63856,9 +62953,7 @@ Body:
     Weight: 400
     Defense: 27
     Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
+      Wizard: true
     Slots: 2
     Locations:
       Shoes: true
@@ -63886,6 +62981,8 @@ Body:
     ArmorLevel: 1
     EquipLevelMin: 105
     Refineable: true
+    Jobs:
+      Sage: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -63906,6 +63003,8 @@ Body:
     ArmorLevel: 1
     EquipLevelMin: 105
     Refineable: true
+    Jobs:
+      Sage: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -63922,9 +63021,7 @@ Body:
     Weight: 400
     Defense: 28
     Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
+      Sage: true
     Slots: 1
     Locations:
       Garment: true
@@ -63948,9 +63045,7 @@ Body:
     Weight: 400
     Defense: 28
     Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
+      Sage: true
     Slots: 2
     Locations:
       Garment: true
@@ -63977,13 +63072,7 @@ Body:
     MagicAttack: 195
     Range: 1
     Jobs:
-      Acolyte: true
-      Mage: true
-      Monk: true
-      Priest: true
       Sage: true
-      SoulLinker: true
-      Wizard: true
     Slots: 2
     Locations:
       Right_Hand: true
@@ -64011,13 +63100,7 @@ Body:
     MagicAttack: 195
     Range: 1
     Jobs:
-      Acolyte: true
-      Mage: true
-      Monk: true
-      Priest: true
       Sage: true
-      SoulLinker: true
-      Wizard: true
     Slots: 3
     Locations:
       Right_Hand: true
@@ -64045,13 +63128,7 @@ Body:
     MagicAttack: 195
     Range: 1
     Jobs:
-      Acolyte: true
-      Mage: true
-      Monk: true
-      Priest: true
       Sage: true
-      SoulLinker: true
-      Wizard: true
     Slots: 4
     Locations:
       Right_Hand: true
@@ -64076,22 +63153,7 @@ Body:
     Weight: 600
     Defense: 27
     Jobs:
-      Alchemist: true
-      Archer: true
-      Assassin: true
-      BardDancer: true
-      Blacksmith: true
-      Crusader: true
-      Gunslinger: true
       Hunter: true
-      Knight: true
-      Merchant: true
-      Rebellion: true
-      Rogue: true
-      StarGladiator: true
-      Swordman: true
-      Taekwon: true
-      Thief: true
     Slots: 1
     Locations:
       Shoes: true
@@ -64115,22 +63177,7 @@ Body:
     Weight: 600
     Defense: 27
     Jobs:
-      Alchemist: true
-      Archer: true
-      Assassin: true
-      BardDancer: true
-      Blacksmith: true
-      Crusader: true
-      Gunslinger: true
       Hunter: true
-      Knight: true
-      Merchant: true
-      Rebellion: true
-      Rogue: true
-      StarGladiator: true
-      Swordman: true
-      Taekwon: true
-      Thief: true
     Slots: 2
     Locations:
       Shoes: true
@@ -64158,6 +63205,8 @@ Body:
     ArmorLevel: 1
     EquipLevelMin: 105
     Refineable: true
+    Jobs:
+      Hunter: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -64181,6 +63230,8 @@ Body:
     ArmorLevel: 1
     EquipLevelMin: 105
     Refineable: true
+    Jobs:
+      Hunter: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -64254,9 +63305,7 @@ Body:
     Weight: 400
     Defense: 14
     Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
+      BardDancer: true
     Slots: 1
     Locations:
       Head_Top: true
@@ -64282,9 +63331,7 @@ Body:
     Weight: 400
     Defense: 14
     Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
+      BardDancer: true
     Slots: 2
     Locations:
       Head_Top: true
@@ -64314,6 +63361,8 @@ Body:
     ArmorLevel: 1
     EquipLevelMin: 105
     Refineable: true
+    Jobs:
+      BardDancer: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -64334,6 +63383,8 @@ Body:
     ArmorLevel: 1
     EquipLevelMin: 105
     Refineable: true
+    Jobs:
+      BardDancer: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -64378,9 +63429,7 @@ Body:
     Weight: 400
     Defense: 28
     Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
+      BardDancer: true
     Slots: 1
     Locations:
       Garment: true
@@ -64404,9 +63453,7 @@ Body:
     Weight: 400
     Defense: 28
     Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
+      BardDancer: true
     Slots: 2
     Locations:
       Garment: true
@@ -64430,9 +63477,7 @@ Body:
     Weight: 400
     Defense: 27
     Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
+      BardDancer: true
     Slots: 2
     Locations:
       Shoes: true
@@ -64460,6 +63505,8 @@ Body:
     ArmorLevel: 1
     EquipLevelMin: 105
     Refineable: true
+    Jobs:
+      Priest: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -64481,6 +63528,8 @@ Body:
     ArmorLevel: 1
     EquipLevelMin: 105
     Refineable: true
+    Jobs:
+      Priest: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -64498,9 +63547,7 @@ Body:
     Weight: 400
     Defense: 14
     Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
+      Priest: true
     Slots: 1
     Locations:
       Head_Top: true
@@ -64527,9 +63574,7 @@ Body:
     Weight: 400
     Defense: 14
     Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
+      Priest: true
     Slots: 2
     Locations:
       Head_Top: true
@@ -64558,15 +63603,7 @@ Body:
     Attack: 200
     Range: 1
     Jobs:
-      Acolyte: true
-      Alchemist: true
-      Blacksmith: true
-      Crusader: true
-      Knight: true
-      Merchant: true
-      Monk: true
       Priest: true
-      Swordman: true
     Slots: 3
     Locations:
       Right_Hand: true
@@ -64592,15 +63629,7 @@ Body:
     Attack: 200
     Range: 1
     Jobs:
-      Acolyte: true
-      Alchemist: true
-      Blacksmith: true
-      Crusader: true
-      Knight: true
-      Merchant: true
-      Monk: true
       Priest: true
-      Swordman: true
     Slots: 4
     Locations:
       Right_Hand: true
@@ -64627,7 +63656,6 @@ Body:
     Range: 1
     Jobs:
       Monk: true
-      Priest: true
     Slots: 2
     Locations:
       Right_Hand: true
@@ -64654,7 +63682,6 @@ Body:
     Range: 1
     Jobs:
       Monk: true
-      Priest: true
     Slots: 3
     Locations:
       Right_Hand: true
@@ -64681,7 +63708,6 @@ Body:
     Range: 1
     Jobs:
       Monk: true
-      Priest: true
     Slots: 4
     Locations:
       Right_Hand: true
@@ -64709,6 +63735,8 @@ Body:
     ArmorLevel: 1
     EquipLevelMin: 105
     Refineable: true
+    Jobs:
+      Monk: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -64730,6 +63758,8 @@ Body:
     ArmorLevel: 1
     EquipLevelMin: 105
     Refineable: true
+    Jobs:
+      Monk: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -64747,9 +63777,7 @@ Body:
     Weight: 400
     Defense: 27
     Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
+      Monk: true
     Slots: 2
     Locations:
       Shoes: true
@@ -64775,12 +63803,7 @@ Body:
     Attack: 230
     Range: 1
     Jobs:
-      Alchemist: true
       Blacksmith: true
-      Crusader: true
-      Knight: true
-      Merchant: true
-      Swordman: true
     Slots: 4
     Locations:
       Both_Hand: true
@@ -64804,9 +63827,7 @@ Body:
     Weight: 1200
     Defense: 86
     Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
+      Blacksmith: true
     Slots: 1
     Locations:
       Armor: true
@@ -64830,9 +63851,7 @@ Body:
     Weight: 1200
     Defense: 86
     Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
+      Blacksmith: true
     Slots: 2
     Locations:
       Armor: true
@@ -64856,9 +63875,7 @@ Body:
     Weight: 1200
     Defense: 86
     Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
+      Blacksmith: true
     Slots: 3
     Locations:
       Armor: true
@@ -64882,17 +63899,7 @@ Body:
     Weight: 600
     Defense: 28
     Jobs:
-      Alchemist: true
-      Assassin: true
       Blacksmith: true
-      Crusader: true
-      Knight: true
-      Merchant: true
-      Rogue: true
-      StarGladiator: true
-      Swordman: true
-      Taekwon: true
-      Thief: true
     Slots: 1
     Locations:
       Garment: true
@@ -64916,17 +63923,7 @@ Body:
     Weight: 600
     Defense: 28
     Jobs:
-      Alchemist: true
-      Assassin: true
       Blacksmith: true
-      Crusader: true
-      Knight: true
-      Merchant: true
-      Rogue: true
-      StarGladiator: true
-      Swordman: true
-      Taekwon: true
-      Thief: true
     Slots: 2
     Locations:
       Garment: true
@@ -65026,6 +64023,8 @@ Body:
     ArmorLevel: 1
     EquipLevelMin: 105
     Refineable: true
+    Jobs:
+      Alchemist: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -65047,6 +64046,8 @@ Body:
     ArmorLevel: 1
     EquipLevelMin: 105
     Refineable: true
+    Jobs:
+      Alchemist: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -65064,9 +64065,7 @@ Body:
     Weight: 400
     Defense: 14
     Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
+      Alchemist: true
     Slots: 1
     Locations:
       Head_Top: true
@@ -65092,9 +64091,7 @@ Body:
     Weight: 400
     Defense: 14
     Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
+      Alchemist: true
     Slots: 2
     Locations:
       Head_Top: true
@@ -65172,17 +64169,7 @@ Body:
     Weight: 600
     Defense: 28
     Jobs:
-      Alchemist: true
       Assassin: true
-      Blacksmith: true
-      Crusader: true
-      Knight: true
-      Merchant: true
-      Rogue: true
-      StarGladiator: true
-      Swordman: true
-      Taekwon: true
-      Thief: true
     Slots: 1
     Locations:
       Garment: true
@@ -65206,17 +64193,7 @@ Body:
     Weight: 600
     Defense: 28
     Jobs:
-      Alchemist: true
       Assassin: true
-      Blacksmith: true
-      Crusader: true
-      Knight: true
-      Merchant: true
-      Rogue: true
-      StarGladiator: true
-      Swordman: true
-      Taekwon: true
-      Thief: true
     Slots: 2
     Locations:
       Garment: true
@@ -65240,22 +64217,7 @@ Body:
     Weight: 600
     Defense: 27
     Jobs:
-      Alchemist: true
-      Archer: true
       Assassin: true
-      BardDancer: true
-      Blacksmith: true
-      Crusader: true
-      Gunslinger: true
-      Hunter: true
-      Knight: true
-      Merchant: true
-      Rebellion: true
-      Rogue: true
-      StarGladiator: true
-      Swordman: true
-      Taekwon: true
-      Thief: true
     Slots: 1
     Locations:
       Shoes: true
@@ -65279,22 +64241,7 @@ Body:
     Weight: 600
     Defense: 27
     Jobs:
-      Alchemist: true
-      Archer: true
       Assassin: true
-      BardDancer: true
-      Blacksmith: true
-      Crusader: true
-      Gunslinger: true
-      Hunter: true
-      Knight: true
-      Merchant: true
-      Rebellion: true
-      Rogue: true
-      StarGladiator: true
-      Swordman: true
-      Taekwon: true
-      Thief: true
     Slots: 2
     Locations:
       Shoes: true
@@ -65318,9 +64265,7 @@ Body:
     Weight: 400
     Defense: 14
     Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
+      Rogue: true
     Slots: 1
     Locations:
       Head_Top: true
@@ -65346,9 +64291,7 @@ Body:
     Weight: 400
     Defense: 14
     Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
+      Rogue: true
     Slots: 2
     Locations:
       Head_Top: true
@@ -65378,6 +64321,8 @@ Body:
     ArmorLevel: 1
     EquipLevelMin: 105
     Refineable: true
+    Jobs:
+      Rogue: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -65399,6 +64344,8 @@ Body:
     ArmorLevel: 1
     EquipLevelMin: 105
     Refineable: true
+    Jobs:
+      Rogue: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -65417,14 +64364,15 @@ Body:
     Weight: 700
     Attack: 150
     Range: 1
+    Jobs:
+      KagerouOboro: true
+      Ninja: true
     Slots: 2
     Locations:
       Right_Hand: true
     WeaponLevel: 5
     Refineable: true
     EquipLevelMin: 105
-    Jobs:
-      KagerouOboro: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -65444,14 +64392,15 @@ Body:
     Weight: 700
     Attack: 150
     Range: 1
+    Jobs:
+      KagerouOboro: true
+      Ninja: true
     Slots: 3
     Locations:
       Right_Hand: true
     WeaponLevel: 5
     Refineable: true
     EquipLevelMin: 105
-    Jobs:
-      KagerouOboro: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -65471,14 +64420,15 @@ Body:
     Weight: 700
     Attack: 150
     Range: 1
+    Jobs:
+      KagerouOboro: true
+      Ninja: true
     Slots: 4
     Locations:
       Right_Hand: true
     WeaponLevel: 5
     Refineable: true
     EquipLevelMin: 105
-    Jobs:
-      KagerouOboro: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -65496,14 +64446,14 @@ Body:
     Buy: 5000
     Weight: 400
     Defense: 28
+    Jobs:
+      KagerouOboro: true
     Slots: 1
     Locations:
       Garment: true
     ArmorLevel: 1
     Refineable: true
     EquipLevelMin: 105
-    Jobs:
-      KagerouOboro: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -65520,14 +64470,14 @@ Body:
     Buy: 5000
     Weight: 400
     Defense: 28
+    Jobs:
+      KagerouOboro: true
     Slots: 2
     Locations:
       Garment: true
     ArmorLevel: 1
     Refineable: true
     EquipLevelMin: 105
-    Jobs:
-      KagerouOboro: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -65592,14 +64542,14 @@ Body:
     Weight: 100
     Attack: 150
     Range: 7
+    Jobs:
+      Rebellion: true
     Slots: 3
     Locations:
       Both_Hand: true
     WeaponLevel: 5
     Refineable: true
     EquipLevelMin: 105
-    Jobs:
-      Rebellion: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -65618,14 +64568,14 @@ Body:
     Weight: 100
     Attack: 150
     Range: 7
+    Jobs:
+      Rebellion: true
     Slots: 4
     Locations:
       Both_Hand: true
     WeaponLevel: 5
     Refineable: true
     EquipLevelMin: 105
-    Jobs:
-      Rebellion: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -65642,14 +64592,15 @@ Body:
     Buy: 5000
     Weight: 400
     Defense: 28
+    Jobs:
+      Gunslinger: true
+      Rebellion: true
     Slots: 1
     Locations:
       Garment: true
     ArmorLevel: 1
     Refineable: true
     EquipLevelMin: 105
-    Jobs:
-      Rebellion: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -65666,14 +64617,15 @@ Body:
     Buy: 5000
     Weight: 400
     Defense: 28
+    Jobs:
+      Gunslinger: true
+      Rebellion: true
     Slots: 2
     Locations:
       Garment: true
     ArmorLevel: 1
     Refineable: true
     EquipLevelMin: 105
-    Jobs:
-      Rebellion: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -65696,6 +64648,7 @@ Body:
     EquipLevelMin: 105
     Refineable: true
     Jobs:
+      Gunslinger: true
       Rebellion: true
     Flags:
       DropEffect: RED_PILLAR
@@ -65720,6 +64673,7 @@ Body:
     EquipLevelMin: 105
     Refineable: true
     Jobs:
+      Gunslinger: true
       Rebellion: true
     Flags:
       DropEffect: RED_PILLAR
@@ -65740,14 +64694,14 @@ Body:
     Weight: 1000
     Attack: 145
     Range: 1
+    Jobs:
+      StarGladiator: true
     Slots: 3
     Locations:
       Right_Hand: true
     WeaponLevel: 5
     Refineable: true
     EquipLevelMin: 105
-    Jobs:
-      StarGladiator: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -65767,14 +64721,14 @@ Body:
     Weight: 1000
     Attack: 145
     Range: 1
+    Jobs:
+      StarGladiator: true
     Slots: 4
     Locations:
       Right_Hand: true
     WeaponLevel: 5
     Refineable: true
     EquipLevelMin: 105
-    Jobs:
-      StarGladiator: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -65792,14 +64746,14 @@ Body:
     Buy: 3500
     Weight: 400
     Defense: 27
+    Jobs:
+      StarGladiator: true
     Slots: 2
     Locations:
       Shoes: true
     ArmorLevel: 1
     Refineable: true
     EquipLevelMin: 105
-    Jobs:
-      StarGladiator: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -65865,14 +64819,14 @@ Body:
     Attack: 70
     MagicAttack: 195
     Range: 1
+    Jobs:
+      SoulLinker: true
     Slots: 2
     Locations:
       Right_Hand: true
     WeaponLevel: 5
     Refineable: true
     EquipLevelMin: 105
-    Jobs:
-      SoulLinker: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -65893,14 +64847,14 @@ Body:
     Attack: 70
     MagicAttack: 195
     Range: 1
+    Jobs:
+      SoulLinker: true
     Slots: 3
     Locations:
       Right_Hand: true
     WeaponLevel: 5
     Refineable: true
     EquipLevelMin: 105
-    Jobs:
-      SoulLinker: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -65921,14 +64875,14 @@ Body:
     Attack: 70
     MagicAttack: 195
     Range: 1
+    Jobs:
+      SoulLinker: true
     Slots: 4
     Locations:
       Right_Hand: true
     WeaponLevel: 5
     Refineable: true
     EquipLevelMin: 105
-    Jobs:
-      SoulLinker: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -65946,6 +64900,8 @@ Body:
     Buy: 20
     Weight: 400
     Defense: 14
+    Jobs:
+      SoulLinker: true
     Slots: 1
     Locations:
       Head_Top: true
@@ -65953,8 +64909,6 @@ Body:
     Refineable: true
     View: 45
     EquipLevelMin: 105
-    Jobs:
-      SoulLinker: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -65972,6 +64926,8 @@ Body:
     Buy: 20
     Weight: 400
     Defense: 14
+    Jobs:
+      SoulLinker: true
     Slots: 2
     Locations:
       Head_Top: true
@@ -65979,8 +64935,6 @@ Body:
     Refineable: true
     View: 45
     EquipLevelMin: 105
-    Jobs:
-      SoulLinker: true
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -67680,9 +66634,7 @@ Body:
     Attack: 185
     Range: 3
     Jobs:
-      Crusader: true
       Knight: true
-      Swordman: true
     Slots: 2
     Locations:
       Both_Hand: true
@@ -67710,9 +66662,7 @@ Body:
     Attack: 185
     Range: 3
     Jobs:
-      Crusader: true
       Knight: true
-      Swordman: true
     Slots: 3
     Locations:
       Both_Hand: true
@@ -67740,9 +66690,7 @@ Body:
     Attack: 185
     Range: 3
     Jobs:
-      Crusader: true
       Knight: true
-      Swordman: true
     Slots: 4
     Locations:
       Both_Hand: true
@@ -67770,23 +66718,7 @@ Body:
     Attack: 118
     Range: 1
     Jobs:
-      Alchemist: true
-      Archer: true
-      Assassin: true
-      BardDancer: true
-      Blacksmith: true
-      Crusader: true
-      Hunter: true
-      Knight: true
-      Mage: true
-      Merchant: true
-      Ninja: true
       Rogue: true
-      Sage: true
-      SoulLinker: true
-      Swordman: true
-      Thief: true
-      Wizard: true
     Slots: 2
     Locations:
       Right_Hand: true
@@ -67814,23 +66746,7 @@ Body:
     Attack: 118
     Range: 1
     Jobs:
-      Alchemist: true
-      Archer: true
-      Assassin: true
-      BardDancer: true
-      Blacksmith: true
-      Crusader: true
-      Hunter: true
-      Knight: true
-      Mage: true
-      Merchant: true
-      Ninja: true
       Rogue: true
-      Sage: true
-      SoulLinker: true
-      Swordman: true
-      Thief: true
-      Wizard: true
     Slots: 3
     Locations:
       Right_Hand: true
@@ -67858,23 +66774,7 @@ Body:
     Attack: 118
     Range: 1
     Jobs:
-      Alchemist: true
-      Archer: true
-      Assassin: true
-      BardDancer: true
-      Blacksmith: true
-      Crusader: true
-      Hunter: true
-      Knight: true
-      Mage: true
-      Merchant: true
-      Ninja: true
       Rogue: true
-      Sage: true
-      SoulLinker: true
-      Swordman: true
-      Thief: true
-      Wizard: true
     Slots: 4
     Locations:
       Right_Hand: true
@@ -67906,7 +66806,6 @@ Body:
       BardDancer: true
       Hunter: true
       Rogue: true
-      Thief: true
     Slots: 2
     Locations:
       Both_Hand: true
@@ -67938,7 +66837,6 @@ Body:
       BardDancer: true
       Hunter: true
       Rogue: true
-      Thief: true
     Slots: 3
     Locations:
       Both_Hand: true
@@ -67970,7 +66868,6 @@ Body:
       BardDancer: true
       Hunter: true
       Rogue: true
-      Thief: true
     Slots: 4
     Locations:
       Both_Hand: true
@@ -68331,8 +67228,6 @@ Body:
     Range: 1
     Jobs:
       Priest: true
-      Sage: true
-      StarGladiator: true
     Slots: 3
     Locations:
       Right_Hand: true
@@ -68362,8 +67257,6 @@ Body:
     Range: 1
     Jobs:
       Priest: true
-      Sage: true
-      StarGladiator: true
     Slots: 4
     Locations:
       Right_Hand: true
@@ -68393,7 +67286,6 @@ Body:
     Range: 1
     Jobs:
       Monk: true
-      Priest: true
     Slots: 2
     Locations:
       Right_Hand: true
@@ -68422,7 +67314,6 @@ Body:
     Range: 1
     Jobs:
       Monk: true
-      Priest: true
     Slots: 3
     Locations:
       Right_Hand: true
@@ -68451,7 +67342,6 @@ Body:
     Range: 1
     Jobs:
       Monk: true
-      Priest: true
     Slots: 4
     Locations:
       Right_Hand: true
@@ -68481,10 +67371,7 @@ Body:
     Jobs:
       Alchemist: true
       Blacksmith: true
-      Crusader: true
-      Knight: true
       Merchant: true
-      Swordman: true
     Slots: 2
     Locations:
       Both_Hand: true
@@ -68515,10 +67402,7 @@ Body:
     Jobs:
       Alchemist: true
       Blacksmith: true
-      Crusader: true
-      Knight: true
       Merchant: true
-      Swordman: true
     Slots: 3
     Locations:
       Both_Hand: true
@@ -68549,10 +67433,7 @@ Body:
     Jobs:
       Alchemist: true
       Blacksmith: true
-      Crusader: true
-      Knight: true
       Merchant: true
-      Swordman: true
     Slots: 4
     Locations:
       Both_Hand: true

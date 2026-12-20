@@ -276,14 +276,6 @@ class ThirdClassUniqueTests(unittest.TestCase):
                 self.assertGreaterEqual(len(prices), 3)
                 self.assertEqual(set(prices), {str(uniques.ENDGAME_PRICE)})
 
-    def test_uniques_should_fit_only_the_class_with_their_skills_when_made_for_expanded_classes(self):
-        db = {item['Id']: item for item in uniques.yaml.safe_load(uniques.ITEM_DB.read_text(encoding='utf-8'))['Body']}
-        for group in ('Kagerou_and_Oboro', 'Rebellion', 'Star_Emperor', 'Soul_Reaper'):
-            own = [u for u in uniques.UNIQUES if u.level >= 99 and set(u.skills) & set(uniques.TARGETS[group])]
-            for u in own:
-                with self.subTest(u.name):
-                    self.assertEqual(db[u.id].get('Jobs'), {self.CLASSES[group]: True})
-
     def test_celestial_uniques_should_have_a_step_and_no_rolls_when_built(self):
         celestial = [u for u in uniques.UNIQUES if uniques.tier(u.level) == 5]
 
@@ -361,6 +353,59 @@ class ProcFloorTests(unittest.TestCase):
 
 
 class JobsTests(unittest.TestCase):
+    def test_item_db_should_give_uniques_tied_to_skills_only_jobs_that_learn_one_when_built(self):
+        db = uniques.yaml.safe_load(uniques.ITEM_DB.read_text(encoding='utf-8'))['Body']
+        tags = {u.name: u.skills for u in uniques.UNIQUES}
+        tied = 0
+        for item in db:
+            skills = uniques.own_skills(item.get('Script', ''), tags.get(item.get('Name'), []))
+            # Uniques and mythics, with their socketed versions, share this effect with MVP cards. Set pieces have their
+            # own, since they work without the set's skills.
+            if item.get('Flags', {}).get('DropEffect') == 'RED_PILLAR' and item['Type'] != 'Card' and skills:
+                tied += 1
+                with self.subTest(item['Name']):
+                    self.assertNotIn('All', item['Jobs'])
+                    learns = uniques.learns(reborn='Classes' in item)
+                    self.assertEqual([job for job in item['Jobs'] if not learns[job] & skills], [])
+        self.assertGreater(tied, 150)
+
+    def test_skill_limits_should_leave_out_jobs_without_the_skills_when_the_base_fits_more(self):
+        spear = {'Name': 'Spear', 'Jobs': {'Crusader': True, 'Knight': True, 'Swordman': True}}
+
+        self.assertEqual(uniques.skill_limits({'RK_WINDCUTTER'}, spear), {'Jobs': {'Knight': True}})
+        self.assertEqual(uniques.skill_limits({'RK_WINDCUTTER', 'LG_BANISHINGPOINT'}, spear),
+                         {'Jobs': {'Crusader': True, 'Knight': True}})
+        self.assertEqual(uniques.skill_limits({'SM_BASH'}, spear), {})
+        with self.assertRaises(AssertionError):
+            uniques.skill_limits({'GN_CART_TORNADO'}, spear)
+
+    def test_skill_limits_should_fit_only_reborn_classes_when_the_others_never_learn_the_skills(self):
+        sword = {'Name': 'Sword', 'Jobs': {'Knight': True}}
+        reborn = {'Jobs': {'Knight': True}, 'Classes': {'Upper': True, 'Third_Upper': True, 'Fourth': True}}
+
+        self.assertEqual(uniques.skill_limits({'LK_BERSERK'}, sword), reborn)
+        self.assertEqual(uniques.skill_limits({'LK_BERSERK', 'KN_PIERCE'}, sword), {})
+        self.assertIn(' Lord Knight, reborn Rune Knight and Dragon Knight^', uniques.jobs_text(reborn, 75))
+
+    def test_unique_limits_should_be_empty_when_the_base_grants_the_skill(self):
+        cutlass = next(u for u in uniques.UNIQUES if u.name == "Saltbones' Cutlass")  # its base enables Bash
+
+        self.assertEqual(uniques.unique_limits(cutlass), {})
+
+    def test_own_skills_should_skip_skills_the_item_casts_or_grants_when_given_script(self):
+        self.assertEqual(uniques.own_skills('bonus3 bAutoSpell,"MG_FIREBOLT",5,80;'), set())
+        self.assertEqual(uniques.own_skills('skill "AL_HEAL",10;\nbonus2 bSkillUseSPrate,"AL_HEAL",100;'), set())
+        self.assertEqual(uniques.own_skills('bonus4 bAutoSpellOnSkill,"KN_PIERCE","LK_SPIRALPIERCE",5,150;\n'
+                                            'bonus2 bSkillAtk,"KN_PIERCE",70;'), {'KN_PIERCE'})
+
+    def test_own_skills_should_use_the_given_skills_only_when_the_script_names_none(self):
+        self.assertEqual(uniques.own_skills('bonus2 bSkillAtk,"RG_RAID",30;', ['RG_RAID', 'TF_HIDING']), {'RG_RAID'})
+        self.assertEqual(uniques.own_skills('bonus bAtkRate,8;', ['CR_SPEARQUICKEN']), {'CR_SPEARQUICKEN'})
+
+    def test_jobs_text_should_name_third_classes_when_given_level_past_99(self):
+        self.assertIn(' Wizard^', uniques.jobs_text({'Jobs': {'Wizard': True}}, 75))
+        self.assertIn(' Warlock^', uniques.jobs_text({'Jobs': {'Wizard': True}}, 105))
+
     def test_item_db_block_should_replace_base_jobs_when_given_unique_with_jobs(self):
         block = uniques.item_db_block(uniques.equip_db())
         entry = block[block.index('  - Id: 61501\n'):block.index('  - Id: 61502\n')]  # Forager's Harness

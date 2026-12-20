@@ -28,7 +28,7 @@
    "kind": "skill unique",
    "band": "act1",
    "job": "Taekwon",
-   "source": "Tier 1 roll (drop alone: median 344 h, 90th percentile 1176 h), or the Cash Shop",
+   "source": "Tier 1 roll (drop alone: median 297 h, 90th percentile 1036 h), or the Cash Shop",
    "sure": 7.2,
    "median": 7.2,
    "p90": 7.2
@@ -39,7 +39,7 @@
    "kind": "skill unique",
    "band": "act2",
    "job": "Knight",
-   "source": "Tier 2 roll (drop alone: median 398 h, 90th percentile 1324 h), or the Cash Shop",
+   "source": "Tier 2 roll (drop alone: median 258 h, 90th percentile 842 h), or the Cash Shop",
    "sure": 13.84,
    "median": 13.84,
    "p90": 13.84
@@ -50,7 +50,7 @@
    "kind": "skill unique",
    "band": "act2",
    "job": "Monk",
-   "source": "Tier 2 roll (drop alone: median 319 h, 90th percentile 1008 h), or the Cash Shop",
+   "source": "Tier 2 roll (drop alone: median 195 h, 90th percentile 611 h), or the Cash Shop",
    "sure": 13.84,
    "median": 13.84,
    "p90": 13.84
@@ -72,7 +72,7 @@
    "kind": "skill unique",
    "band": "act2",
    "job": "Soul_Linker",
-   "source": "Tier 3 roll (drop alone: median 187 h, 90th percentile 629 h), or the Cash Shop",
+   "source": "Tier 3 roll (drop alone: median 138 h, 90th percentile 460 h), or the Cash Shop",
    "sure": 15.23,
    "median": 15.23,
    "p90": 15.23
@@ -83,7 +83,7 @@
    "kind": "skill unique",
    "band": "act2",
    "job": "Gunslinger",
-   "source": "Tier 2 roll (drop alone: median 265 h, 90th percentile 920 h), or the Cash Shop",
+   "source": "Tier 2 roll (drop alone: median 179 h, 90th percentile 564 h), or the Cash Shop",
    "sure": 13.84,
    "median": 13.84,
    "p90": 13.84
@@ -116,7 +116,7 @@
    "kind": "skill unique",
    "band": "act3",
    "job": "Soul_Linker",
-   "source": "Tier 3 roll (drop alone: median 215 h, 90th percentile 704 h), or the Cash Shop",
+   "source": "Tier 3 roll (drop alone: median 164 h, 90th percentile 555 h), or the Cash Shop",
    "sure": 14.31,
    "median": 14.31,
    "p90": 14.31

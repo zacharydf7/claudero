@@ -26,7 +26,9 @@ Each Unique has:
   random, from the Cash Shop or the Gambler, or as a quest reward;
 - look: an official item whose look (sprite and icon) it takes in place of its base's;
 - stats: item_db fields that replace its base's, such as {'Attack': 55};
-- jobs: None for its base's jobs, or a key of build.py's JOBS, such as 'alchemist' for Alchemists only.
+- jobs: None for its base's jobs, or a key of build.py's JOBS, such as 'alchemist' for Alchemists only. A unique tied to
+  skills fits only those of its base's jobs that can learn one of them (build.py's own_skills), so it needs none unless
+  its base leaves out their class.
 """
 from dataclasses import dataclass, field
 
@@ -4242,27 +4244,26 @@ sc_start SC_ROLLINGCUTTER, 10000, min(.@counters, 10);'''),
         ('Throw Kunai damage +30%', 'bonus2 bSkillAtk,"NJ_KUNAI",30;'),
         ('Every 4th Throw Kunai bursts into Kunai Explosion Lv 5 on its target', on_skills(['NJ_KUNAI'])),
     ], step='every 3rd', event=every(61548, 4, 3, 'uniquecast "KO_BAKURETSU", 5, @skilltarget;'),
-        stats={'Attack': 150}, jobs='kagerou_oboro'),
+        stats={'Attack': 150}),
     Unique(61549, 'Smokepowder Mantle', 2503, 105, ['KO_BAKURETSU'],
            'The smoke clears, and there are more knives than before.', fixed('garment', 'STR', 'DEX') + [
         ('Kunai Explosion damage +20%', 'bonus2 bSkillAtk,"KO_BAKURETSU",20;'),
         ('Kunai Explosion scatters Throw Kunai at up to 3 monsters within 3 cells of its target',
          on_skills(['KO_BAKURETSU'])),
     ], step='up to 5 monsters',
-        event=step(61549) + area('NJ_KUNAI', lv('NJ_KUNAI'), 3, '3 + 2 * .@up', spare=0), jobs='kagerou_oboro'),
+        event=step(61549) + area('NJ_KUNAI', lv('NJ_KUNAI'), 3, '3 + 2 * .@up', spare=0)),
     Unique(61550, 'Thread of Parting', 2611, 105, ['KO_SETSUDAN'], 'It was tied to someone once. Now it only cuts.',
            fixed('accessory', 'STR', 'DEX') + [
         ('Soul Cutter damage +20%', 'bonus2 bSkillAtk,"KO_SETSUDAN",20;'),
         ('Soul Cutter also strikes up to 3 more monsters within 3 cells of its target', on_skills(['KO_SETSUDAN'])),
-    ], step='up to 6 more', event=step(61550) + area('KO_SETSUDAN', lv('KO_SETSUDAN'), 3, '3 + 3 * .@up'),
-        jobs='kagerou_oboro'),
+    ], step='up to 6 more', event=step(61550) + area('KO_SETSUDAN', lv('KO_SETSUDAN'), 3, '3 + 3 * .@up')),
     # Rebellion
     Unique(61551, 'Sundance Repeater', 13119, 105, ['RL_FIREDANCE'],
            'It was made for one last dance. It has danced ever since.', fixed('weapon', 'DEX', 'AGI') + [
         ('Fire Dance damage +30%', 'bonus2 bSkillAtk,"RL_FIREDANCE",30;'),
         ('Every 4th Fire Dance ends with Desperado Lv 5 around you', on_skills(['RL_FIREDANCE'])),
     ], step='every 3rd', event=every(61551, 4, 3, 'uniquecast "GS_DESPERADO", 5, getcharid(3);'),
-        stats={'Attack': 150}, jobs='rebellion'),
+        stats={'Attack': 150}),
     Unique(61552, 'Last Stand Duster', 2503, 105, ['GS_DESPERADO'], 'Come closer, it says. They always do.',
            fixed('garment', 'DEX', 'AGI') + [
         ('Desperado damage +20%', 'bonus2 bSkillAtk,"GS_DESPERADO",20;'),
@@ -4272,7 +4273,7 @@ sc_start SC_ROLLINGCUTTER, 10000, min(.@counters, 10);'''),
 	@laststand = gettimetick(0) + 3000;
 	getmapxy(.@map$, .@x, .@y);
 	callfunc "F_UniquePull", .@x, .@y, 5, 6 + 4 * callfunc("F_UniqueStep", 61552), .@x, .@y;
-}''', jobs='rebellion'),
+}'''),
     Unique(61553, 'Fanfire Bandolier', 2611, 105, ['GS_RAPIDSHOWER'],
            'One hand on the trigger, the other on the hammer, and no hands for anything else.',
            fixed('accessory', 'DEX', 'AGI') + [
@@ -4280,22 +4281,20 @@ sc_start SC_ROLLINGCUTTER, 10000, min(.@counters, 10);'''),
          'times', on_skills(['GS_RAPIDSHOWER']) + '\nbonus2 bSkillDelay,"GS_RAPIDSHOWER",-200*@charge61553;'),
         (None, 'if (getrefine() >= 15) bonus2 bSkillAtk,"GS_RAPIDSHOWER",3*@charge61553;'),
     ], step='each stack also adds Rapid Shower damage +3%',
-        event='callfunc "F_UniqueCharge", 61553, 5, 5, "Fanfire";', jobs='rebellion'),
+        event='callfunc "F_UniqueCharge", 61553, 5, 5, "Fanfire";'),
     # Star Emperor
     Unique(61554, 'Daybreak Codex', 1551, 105, ['SJ_PROMINENCEKICK'],
            'Every page is the same morning, written down by someone who saw it.', fixed('weapon', 'LUK', 'STR') + [
         ('Prominence Kick damage +30%', 'bonus2 bSkillAtk,"SJ_PROMINENCEKICK",30;'),
         ('Every 4th Prominence Kick is followed by Solar Burst Lv 5 around you', on_skills(['SJ_PROMINENCEKICK'])),
-    ], step='every 3rd', event=every(61554, 4, 3, 'uniquecast "SJ_SOLARBURST", 5, getcharid(3);'),
-        jobs='star_emperor'),
+    ], step='every 3rd', event=every(61554, 4, 3, 'uniquecast "SJ_SOLARBURST", 5, getcharid(3);')),
     Unique(61555, 'Moonrise Sandals', 2404, 105, ['SJ_FULLMOONKICK'], 'The moon goes down, and they pull it up again.',
            fixed('shoes', 'LUK', 'STR') + [
         ('Full Moon Kick damage +20%', 'bonus2 bSkillAtk,"SJ_FULLMOONKICK",20;'),
         ("Full Moon Kick puts you back under New Moon Kick's cover, ready for another Full Moon Kick, "
          'once every 6 seconds', on_skills(['SJ_FULLMOONKICK'])),
     ], step='once every 3 seconds',
-        event=ground(61555, 'moonrise', 6, 3, 'sc_start SC_NEWMOON, 15000, %s;' % lv('SJ_NEWMOONKICK')),
-        jobs='star_emperor'),
+        event=ground(61555, 'moonrise', 6, 3, 'sc_start SC_NEWMOON, 15000, %s;' % lv('SJ_NEWMOONKICK'))),
     Unique(61556, 'Thousand-Star Sash', 2611, 105, ['SJ_FLASHKICK'], 'Pick a star. It has already picked you.',
            fixed('accessory', 'LUK', 'STR') + [
         ('Flash Kick damage +20%', 'bonus2 bSkillAtk,"SJ_FLASHKICK",20;'),
@@ -4306,13 +4305,13 @@ sc_start SC_ROLLINGCUTTER, 10000, min(.@counters, 10);'''),
     ], step='up to 3 more', event='@starsgid = @skilltarget;\n' + later('stars', 'OnThousandStars', 100),
         labels=echo('Thousand-Star Sash: Flash Kick strikes and marks others.', 'OnThousandStars', 61556, 'stars',
                     'callfunc "F_UniqueAreaCast", "SJ_FLASHKICK", %s, @starsx, @starsy, 5,\n\t\t'
-                    '2 + callfunc("F_UniqueStep", 61556), @starsgid;' % lv('SJ_FLASHKICK')), jobs='star_emperor'),
+                    '2 + callfunc("F_UniqueStep", 61556), @starsgid;' % lv('SJ_FLASHKICK'))),
     # Soul Reaper
     Unique(61557, "Ferryman's Lantern", 1610, 105, ['SP_SPA'], 'Follow the light. Everyone does, in the end.',
            fixed('staff', 'INT', 'DEX') + [
         ('Espa damage +30%', 'bonus2 bSkillAtk,"SP_SPA",30;'),
         ('Every 4th Espa also strikes up to 3 more monsters within 4 cells of its target', on_skills(['SP_SPA'])),
-    ], step='every 3rd', event=every(61557, 4, 3, area('SP_SPA', lv('SP_SPA'), 4, 3)), jobs='soul_reaper'),
+    ], step='every 3rd', event=every(61557, 4, 3, area('SP_SPA', lv('SP_SPA'), 4, 3))),
     Unique(61558, 'Cowl of Restless Souls', 2235, 105, ['SL_SMA', 'SP_SPA'],
            'They whisper all at once, and one of them is always right.', fixed('head', 'INT', 'DEX') + [
         ('Esma damage +20%', 'bonus2 bSkillAtk,"SL_SMA",20;'),
@@ -4320,7 +4319,7 @@ sc_start SC_ROLLINGCUTTER, 10000, min(.@counters, 10);'''),
     ], step='Esma also has no cast time for those 3 seconds', event='''sc_start SC_SMA, 3000, 10;
 if (callfunc("F_UniqueStep", 61558))
 	bonus_script "{ bonus2 bVariableCastrate,\\"SL_SMA\\",-100; bonus2 bFixedCastrate,\\"SL_SMA\\",-100; }",
-		3, 1|8|1024, 1;''', jobs='soul_reaper'),
+		3, 1|8|1024, 1;'''),
     Unique(61559, "Mourner's Rosary", 2611, 105, ['SP_CURSEEXPLOSION'], 'A bead for every grudge. The string is long.',
            fixed('accessory', 'INT', 'DEX') + [
         ('Curse Explosion damage +20%', 'bonus2 bSkillAtk,"SP_CURSEEXPLOSION",20;'),
@@ -4330,7 +4329,7 @@ if (callfunc("F_UniqueStep", 61558))
     ], step='Soul Curse Lv 5, with an 80% chance', event=later('mourner', 'OnMourner', 100),
         labels=echo("Mourner's Rosary: the curse Curse Explosion leaves.", 'OnMourner', 61559, 'mourner',
                     'callfunc "F_UniqueAreaCast", "SP_SOULCURSE", 2 + 3 * callfunc("F_UniqueStep", 61559),\n\t\t'
-                    '@mournerx, @mournery, 2, 1, 0;'), jobs='soul_reaper'),
+                    '@mournerx, @mournery, 2, 1, 0;')),
     # Bangungot Hospital (npc/custom/relics.txt): its boss's own trick, the Pillar of Spirit that heals him, for the
     # wearer. The pillar is where the last of eight kills fell, so it rewards holding a spot.
     Unique(61517, "Night Nurse's Lamp", 2611, 105, [], "The ward it lit never did get back to sleep.", [
