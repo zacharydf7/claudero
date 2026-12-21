@@ -1,0 +1,483 @@
+//===== Moonlit Hollows ======================================
+//= What happens on the Moonlit Hollows' four floors (a1_dun01 to a1_dun04, act1.txt), the flooded grotto, the sunken
+//= gaol, the moon shrine and the Lady's court (#203): the guardians' warned attacks and calls, the Mire Kappas' bow,
+//= the Moon Acolytes' blessing, the Moon Jellies' glow, the Moon-touched elites and each floor's moments. The
+//= monsters' own skills are in db/import/mob_skill_db.txt.
+//============================================================
+
+// F_HollowsKill (a kill hook, killhook.txt): a Moon Jelly's dying glow uncovers the Silt Crabs buried within 5 cells,
+// and a Moon-touched elite leaves a pool of moonlight where it fell (MoonlitHollows::S_Pool).
+function	script	F_HollowsKill	{
+	.@map$ = strcharinfo(3);
+	.@f = inarray($@HollowsMaps$, .@map$);
+	if (.@f < 0 || !getarg(1))
+		return;
+	.@x = getarg(1);
+	.@y = getarg(2);
+	if (getarg(0) == 31163) {
+		.@n = getareaunits(BL_MOB, .@map$, .@x - 5, .@y - 5, .@x + 5, .@y + 5, .@gids);
+		for (.@i = 0; .@i < .@n; .@i++) {
+			getunitdata .@gids[.@i], .@mob;
+			if (.@mob[UMOB_MOBID] == 31011 && .@mob[UMOB_HP] > 0) {
+				sc_end SC_CLOAKING, .@gids[.@i];
+				.@lit++;
+			}
+		}
+		if (.@lit)
+			dispbottom "The jelly's dying glow lights up the silt, and something buried in it stirs.", 0xAACCFF;
+	}
+	if (getarg(3) == 1) {
+		$@HollowsPoolX[.@f] = .@x;
+		$@HollowsPoolY[.@f] = .@y;
+		$@HollowsPoolEnd[.@f] = gettimetick(2) + 8;
+		dispbottom "Moonlight pools where it fell. Stand in it to heal.", 0xAACCFF;
+	}
+	return;
+}
+
+-	script	MoonlitHollows	-1,{
+OnInit:
+	setarray .Maps$, "a1_dun01", "a1_dun02", "a1_dun03", "a1_dun04";
+	copyarray $@HollowsMaps$[0], .Maps$[0], 4;
+	.DashEvery = 12;	// seconds between the Giant Dragonfly's dashes
+	.DashLength = 10;	// how far it dashes, in cells
+	.DashHurt = 20;	// the percent of Max HP a dash takes
+	.ShotEvery = 15;	// seconds between the Deadeye Warden's aimed shots
+	.ShotRange = 14;
+	.ShotHurt = 35;
+	.ChainEvery = 14;	// seconds between the Crypt Warden's chain and slam
+	.SlamHurt = 30;
+	.BowEvery = 15;	// seconds of a fight between a Mire Kappa's bows
+	.BowLasts = 3;
+	.SpillLasts = 10;	// how long a kappa hit while bowing fights at half attack
+	.StepEvery = 10;	// seconds between a Moon-touched elite's steps
+	.PoolHeal = 2;	// the percent of Max HP and SP a pool of moonlight heals a second
+
+	// Each floor's moments: what the player notices, and the sound that goes with it ("" for none).
+	setarray .Say0$, "Water drips somewhere in the dark.", "A shaft of moonlight sweeps slowly across the water.",
+		"A dead pilgrim's lantern by the path flickers once, then goes dark again.";
+	setarray .Sound0$, "se_subterranean_waterdrop_02.wav", "", "";
+	setarray .Say1$, "Chains rattle in an empty cell.", "A far-off voice calls the roll. Nobody answers.",
+		"A cell door creaks open on its own.";
+	setarray .Sound1$, "se_chain01.wav", "", "se_creak01.wav";
+	setarray .Say2$, "A temple bell rings once, somewhere deeper in.", "Censer smoke drifts past, sweet and cold.",
+		"A moonstone statue's eyes seem to follow you.";
+	setarray .Sound2$, "se_prtchbell_02.wav", "", "";
+	setarray .Say3$, "A fox laughs somewhere close.", "Festival music plays faintly, then stops.",
+		"The lanterns all dim at once, then glow again.";
+	setarray .Sound3$, "nine_tail_move.wav", "tr_musical_interlude.wav", "";
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	freeloop(1);	// several busy floors take more loop jumps than one script run allows
+	.@now = gettimetick(2);
+	for (.@f = 0; .@f < 4; .@f++) {
+		if (!getmapusers(.Maps$[.@f]))
+			continue;
+		if (.@f == 0)
+			callsub S_Dragonfly;
+		else if (.@f == 1)
+			callsub S_Deadeye;
+		else if (.@f == 2)
+			callsub S_Crypt;
+		callsub S_Floor, .@f;
+		if ($@HollowsPoolEnd[.@f] > .@now)
+			callsub S_Pool, .@f;
+	}
+	end;
+
+// S_Floor <floor>: one pass over the floor's monsters for the Mire Kappas' bow (F1), the Moon Acolytes' blessing (F3)
+// and the Moon-touched elites (every floor).
+S_Floor:
+	.@f = getarg(0);
+	.@map$ = .Maps$[.@f];
+	.@now = gettimetick(2);
+	.@n = getmapunits(BL_MOB, .@map$, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@g = .@gids[.@i];
+		getunitdata .@g, .@mob;
+		if (.@f == 0 && .@mob[UMOB_MOBID] == 31010)
+			callsub S_Kappa, .@g;
+		if (.@mob[UMOB_HP] <= 0)
+			continue;
+		if (.@f == 2 && .@mob[UMOB_MOBID] == 31070 && .@now % 5 == 0)
+			callsub S_Acolyte, .@g;
+		if (.@mob[UMOB_ELITE] == 1)
+			callsub S_Touched, .@g;
+	}
+	return;
+
+// S_Kappa <GID>: every .BowEvery seconds of a fight a Mire Kappa stops to bow for .BowLasts seconds. Hit it while it
+// bows, and the water spills from the dish on its head: it fights at half attack for .SpillLasts seconds.
+S_Kappa:
+	.@g = getarg(0);
+	getunitdata .@g, .@mob;
+	.@now = gettimetick(2);
+	if (getd(".KappaEnd" + .@g)) {
+		if (.@now < getd(".KappaEnd" + .@g) && .@mob[UMOB_HP] > 0)
+			return;
+		setd ".KappaEnd" + .@g, 0;
+		if (.@mob[UMOB_HP] <= 0)
+			return;
+		setunitdata .@g, UMOB_MODE, getd(".KappaMode" + .@g);
+		if (.@mob[UMOB_HP] < getd(".KappaHp" + .@g)) {
+			sc_start SC_INCATKRATE, .SpillLasts * 1000, -50, 10000, SCSTART_NOAVOID, .@g;
+			unittalk .@g, "Mire Kappa : *the water spills from the dish on its head*";
+		}
+		return;
+	}
+	if (!.@mob[UMOB_TARGETID] || .@mob[UMOB_HP] <= 0) {
+		setd ".KappaAt" + .@g, 0;
+		return;
+	}
+	if (!getd(".KappaAt" + .@g)) {
+		setd ".KappaAt" + .@g, .@now + .BowEvery;
+		return;
+	}
+	if (.@now < getd(".KappaAt" + .@g))
+		return;
+	setd ".KappaAt" + .@g, .@now + .BowEvery;
+	setd ".KappaEnd" + .@g, .@now + .BowLasts;
+	setd ".KappaHp" + .@g, .@mob[UMOB_HP];
+	setd ".KappaMode" + .@g, .@mob[UMOB_MODE];
+	setunitdata .@g, UMOB_MODE, .@mob[UMOB_MODE] & ~(MD_CANMOVE | MD_CANATTACK);
+	unitstopattack .@g;
+	unitstopwalk .@g;
+	emotion ET_THANKS, .@g;
+	unittalk .@g, "Mire Kappa : *bows politely*";
+	return;
+
+// S_Acolyte <GID>: a Moon Acolyte in a fight blesses the monsters within 5 cells: 15% more attack (renewed every 5
+// seconds while it fights).
+S_Acolyte:
+	.@g = getarg(0);
+	getunitdata .@g, .@mob;
+	if (!.@mob[UMOB_TARGETID]) {
+		setd ".Blessing" + .@g, false;
+		return;
+	}
+	if (!getd(".Blessing" + .@g)) {
+		setd ".Blessing" + .@g, true;
+		unittalk .@g, "Moon Acolyte : *raises its hands to the moon*";
+	}
+	.@n = getareaunits(BL_MOB, .Maps$[2], .@mob[UMOB_X] - 5, .@mob[UMOB_Y] - 5, .@mob[UMOB_X] + 5, .@mob[UMOB_Y] + 5,
+		.@near);
+	for (.@j = 0; .@j < .@n; .@j++) {
+		if (.@near[.@j] != .@g)
+			sc_start SC_INCATKRATE, 6000, 15, 10000, SCSTART_NOAVOID, .@near[.@j];
+	}
+	return;
+
+// S_Touched <GID>: every elite in the Hollows is Moon-touched. Names stop at 23 characters, so it's "Moon-touched" and
+// the last word of its kind's name, without its modifiers. Every .StepEvery seconds of a fight with a player it steps
+// through the moonlight to a spot within 5 cells of them, and its next blows hit 30% harder.
+S_Touched:
+	.@g = getarg(0);
+	getunitdata .@g, .@mob;
+	// A spawned monster keeps its GID when it respawns, and an elite's respawn resets its name: then it's a new one.
+	.@name$ = getunitname(.@g);
+	if (strpos(.@name$, "Moon-touched ") != 0) {
+		explode(.@words$, getmonsterinfo(.@mob[UMOB_MOBID], MOB_NAME), " ");
+		.@name$ = "Moon-touched " + .@words$[getarraysize(.@words$) - 1];
+		setunitname .@g, .@name$;
+		setd ".StepAt" + .@g, 0;
+	}
+	.@target = .@mob[UMOB_TARGETID];
+	// || evaluates both sides, and getunittype complains about a GID of 0.
+	if (.@target)
+		.@pc = getunittype(.@target) == BL_PC;
+	if (!.@pc) {
+		setd ".StepAt" + .@g, 0;
+		return;
+	}
+	.@now = gettimetick(2);
+	if (!getd(".StepAt" + .@g)) {
+		setd ".StepAt" + .@g, .@now + .StepEvery;
+		return;
+	}
+	if (.@now < getd(".StepAt" + .@g))
+		return;
+	setd ".StepAt" + .@g, .@now + .StepEvery;
+	getmapxy(.@m$, .@tx, .@ty, BL_PC, .@target);
+	for (.@try = 0; .@try < 10; .@try++) {
+		.@x = .@tx + rand(-5, 5);
+		.@y = .@ty + rand(-5, 5);
+		if (distance(.@tx, .@ty, .@x, .@y) >= 2 && checkcell(.@m$, .@x, .@y, cell_chkpass))
+			break;
+	}
+	if (.@try == 10)
+		return;
+	unitwarp .@g, .@m$, .@x, .@y;
+	sc_start SC_INCATKRATE, 3000, 30, 10000, SCSTART_NOAVOID, .@g;
+	unitattack .@g, .@target;
+	unittalk .@g, .@name$ + " : *steps through the moonlight*";
+	return;
+
+// S_Pool <floor>: the floor's pool of moonlight heals the living players within 2 cells of it.
+S_Pool:
+	.@f = getarg(0);
+	.@x = $@HollowsPoolX[.@f];
+	.@y = $@HollowsPoolY[.@f];
+	movenpc "#hlpool" + .@f, .@x, .@y;
+	specialeffect EF_LIGHTSPHERE, AREA, "#hlpool" + .@f;
+	.@n = getareaunits(BL_PC, .Maps$[.@f], .@x - 2, .@y - 2, .@x + 2, .@y + 2, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		attachrid .@aids[.@i];
+		if (Hp) {
+			specialeffect2 EF_HEAL2;
+			percentheal .PoolHeal, .PoolHeal;
+		}
+		detachrid;
+	}
+	return;
+
+// S_Dragonfly: every .DashEvery seconds of a fight the Giant Dragonfly's wings buzz, and two seconds later it dashes
+// .DashLength cells in a straight line through where its target stood, hitting everyone it passes.
+S_Dragonfly:
+	.@map$ = .Maps$[0];
+	.@last = .Fly;
+	.Fly = callfunc("F_Boss", .@map$, 31012);
+	if (!.Fly)
+		return;
+	getunitdata .Fly, .@d;
+	if (.Fly != .@last || .@d[UMOB_HP] <= 0) {
+		.Dash = 0;
+		.DashAt = 0;
+	}
+	if (.@d[UMOB_HP] <= 0)
+		return;
+	.@now = gettimetick(2);
+	if (.DashAt && .@now >= .DashAt) {
+		.DashAt = 0;
+		unitwarp .Fly, .@map$, .DashX2, .DashY2;
+		callsub S_Line, .@map$, .DashX1, .DashY1, .DashX2, .DashY2, .DashHurt,
+			"The Giant Dragonfly tears through you! Step aside when its wings buzz.";
+	}
+	.@target = .@d[UMOB_TARGETID];
+	if (!.@target)
+		return;
+	if (getunittype(.@target) != BL_PC)
+		return;
+	if (++.Dash < .DashEvery)
+		return;
+	.Dash = 0;
+	getmapxy(.@m$, .@tx, .@ty, BL_PC, .@target);
+	.DashX1 = .@d[UMOB_X];
+	.DashY1 = .@d[UMOB_Y];
+	.@dx = .@tx - .DashX1;
+	.@dy = .@ty - .DashY1;
+	.@len = max(.@dx, -.@dx, .@dy, -.@dy);
+	if (!.@len) {
+		.@dx = 1;
+		.@len = 1;
+	}
+	// It stops at the last cell it can reach on the line.
+	.DashX2 = .DashX1;
+	.DashY2 = .DashY1;
+	for (.@s = 1; .@s <= .DashLength; .@s++) {
+		.@x = .DashX1 + .@dx * .@s / .@len;
+		.@y = .DashY1 + .@dy * .@s / .@len;
+		if (!checkcell(.@map$, .@x, .@y, cell_chkpass))
+			break;
+		.DashX2 = .@x;
+		.DashY2 = .@y;
+	}
+	.DashAt = .@now + 2;
+	emotion ET_FRET, .Fly;
+	unittalk .Fly, "Giant Dragonfly : *its wings buzz louder and louder*";
+	return;
+
+// S_Line <map>, <x1>, <y1>, <x2>, <y2>, <percent>, <text>: an attack along a line that hits every living player within
+// a cell of it for <percent> of their Max HP, and tells them why.
+S_Line:
+	.@x1 = getarg(1);
+	.@y1 = getarg(2);
+	.@dx = getarg(3) - .@x1;
+	.@dy = getarg(4) - .@y1;
+	.@len = max(.@dx, -.@dx, .@dy, -.@dy, 1);
+	.@n = getareaunits(BL_PC, getarg(0), min(.@x1, getarg(3)) - 1, min(.@y1, getarg(4)) - 1, max(.@x1, getarg(3)) + 1,
+		max(.@y1, getarg(4)) + 1, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		attachrid .@aids[.@i];
+		getmapxy(.@m$, .@px, .@py, BL_PC);
+		for (.@s = 0; .@s <= .@len; .@s++) {
+			if (distance(.@px, .@py, .@x1 + .@dx * .@s / .@len, .@y1 + .@dy * .@s / .@len) <= 1)
+				break;
+		}
+		if (Hp && .@s <= .@len) {
+			specialeffect2 EF_BASH;
+			percentheal -getarg(5), 0;
+			dispbottom getarg(6), 0xFFAA66;
+		}
+		detachrid;
+	}
+	return;
+
+// S_Deadeye: every .ShotEvery seconds of a fight the Deadeye Warden takes aim at its target, and two seconds later
+// looses a heavy arrow at them. It hits unless they've moved out of range or put a wall or pillar between them. At
+// half HP it calls four Tomb Hoppers, once.
+S_Deadeye:
+	.@map$ = .Maps$[1];
+	.@last = .Eye;
+	.Eye = callfunc("F_Boss", .@map$, 31170);
+	if (!.Eye)
+		return;
+	getunitdata .Eye, .@d;
+	if (.Eye != .@last || .@d[UMOB_HP] <= 0) {
+		.Shot = 0;
+		.ShotAt = 0;
+		.EyeCalled = false;
+	}
+	if (.@d[UMOB_HP] <= 0)
+		return;
+	.@now = gettimetick(2);
+	if (.ShotAt && .@now >= .ShotAt) {
+		.ShotAt = 0;
+		if (isloggedin(.ShotAid)) {
+			attachrid .ShotAid;
+			getmapxy(.@m$, .@px, .@py, BL_PC);
+			if (.@m$ == .@map$ && Hp) {
+				if (distance(.@d[UMOB_X], .@d[UMOB_Y], .@px, .@py) <= .ShotRange
+					&& callsub(S_Clear, .@map$, .@d[UMOB_X], .@d[UMOB_Y], .@px, .@py)) {
+					specialeffect2 EF_BASH;
+					percentheal -.ShotHurt, 0;
+					dispbottom "The Deadeye Warden's arrow finds you. Get out of its sight when it takes aim.",
+						0xFFAA66;
+				} else
+					dispbottom "The Deadeye Warden's arrow cracks against the stone. It couldn't see you.", 0xDDCC88;
+			}
+			detachrid;
+		}
+	}
+	.@target = .@d[UMOB_TARGETID];
+	if (!.@target)
+		return;
+	if (getunittype(.@target) != BL_PC)
+		return;
+	if (.@d[UMOB_HP] * 2 < .@d[UMOB_MAXHP] && !.EyeCalled) {
+		.EyeCalled = true;
+		unittalk .Eye, "Deadeye Warden : *rattles the bars of the nearest cell*";
+		callfunc "F_BroodCall", .Eye, .@map$, 31066, 4;
+	}
+	if (++.Shot < .ShotEvery)
+		return;
+	.Shot = 0;
+	.ShotAid = .@target;
+	.ShotAt = .@now + 2;
+	unittalk .Eye, "Deadeye Warden : *draws a heavy arrow and takes aim*";
+	attachrid .ShotAid;
+	specialeffect2 EF_LOCKON;
+	dispbottom "The Deadeye Warden takes aim at you! Get a wall or pillar between you and it.", 0xFFAA66;
+	detachrid;
+	return;
+
+// S_Clear <map>, <x1>, <y1>, <x2>, <y2>: whether no cell on the line between the two points is a wall (the cells the
+// engine's line of sight treats as walls, though it steps along a diagonal a little differently).
+S_Clear:
+	.@x1 = getarg(1);
+	.@y1 = getarg(2);
+	.@dx = getarg(3) - .@x1;
+	.@dy = getarg(4) - .@y1;
+	.@len = max(.@dx, -.@dx, .@dy, -.@dy, 1);
+	for (.@s = 1; .@s < .@len; .@s++) {
+		if (checkcell(getarg(0), .@x1 + .@dx * .@s / .@len, .@y1 + .@dy * .@s / .@len, cell_chkwall))
+			return false;
+	}
+	return true;
+
+// S_Crypt: every .ChainEvery seconds of a fight the Crypt Warden throws its chain at its target and drags them to its
+// side, then raises its hammer and slams the ground two seconds later, hitting everyone within 3 cells. At half HP it
+// raises four Chained Mourners, once.
+S_Crypt:
+	.@map$ = .Maps$[2];
+	.@last = .Crypt;
+	.Crypt = callfunc("F_Boss", .@map$, 31172);
+	if (!.Crypt)
+		return;
+	getunitdata .Crypt, .@d;
+	if (.Crypt != .@last || .@d[UMOB_HP] <= 0) {
+		.Chain = 0;
+		.SlamAt = 0;
+		.CryptCalled = false;
+	}
+	if (.@d[UMOB_HP] <= 0)
+		return;
+	.@now = gettimetick(2);
+	if (.SlamAt && .@now >= .SlamAt) {
+		.SlamAt = 0;
+		movenpc "#hlslam", .@d[UMOB_X], .@d[UMOB_Y];
+		specialeffect EF_CRASHEARTH, AREA, "#hlslam";
+		callfunc "F_Burst", .@map$, .@d[UMOB_X], .@d[UMOB_Y], 3, .SlamHurt,
+			"The Crypt Warden's hammer slams down on you! Get clear when it raises its hammer.";
+	}
+	.@target = .@d[UMOB_TARGETID];
+	if (!.@target)
+		return;
+	if (getunittype(.@target) != BL_PC)
+		return;
+	if (.@d[UMOB_HP] * 2 < .@d[UMOB_MAXHP] && !.CryptCalled) {
+		.CryptCalled = true;
+		unittalk .Crypt, "Crypt Warden : RISE, AND SERVE YOUR SENTENCE!";
+		callfunc "F_BroodCall", .Crypt, .@map$, 31071, 4;
+	}
+	if (++.Chain < .ChainEvery)
+		return;
+	.Chain = 0;
+	getmapxy(.@m$, .@px, .@py, BL_PC, .@target);
+	if (distance(.@d[UMOB_X], .@d[UMOB_Y], .@px, .@py) > 2) {
+		for (.@try = 0; .@try < 10; .@try++) {
+			.@x = .@d[UMOB_X] + rand(-1, 1);
+			.@y = .@d[UMOB_Y] + rand(-1, 1);
+			if (checkcell(.@map$, .@x, .@y, cell_chkpass))
+				break;
+		}
+		if (.@try < 10) {
+			unitwarp .@target, .@map$, .@x, .@y;
+			attachrid .@target;
+			specialeffect2 EF_HITLINE;
+			dispbottom "The Crypt Warden's chain wraps around you and drags you to its side!", 0xFFAA66;
+			detachrid;
+		}
+	}
+	.SlamAt = .@now + 2;
+	unittalk .Crypt, "Crypt Warden : *raises its hammer high*";
+	return;
+
+//===== Moments
+OnPCLoadMapEvent:
+	.@f = inarray(.Maps$, strcharinfo(3));
+	if (.@f >= 0 && !@hollows) {
+		@hollows = true;
+		addtimer rand(240, 420) * 1000, strnpcinfo(3) + "::OnMoment";
+	}
+	end;
+
+// OnMoment: one of the attached player's floor's moments: a line, and the sound that goes with it.
+OnMoment:
+	.@f = inarray(.Maps$, strcharinfo(3));
+	if (.@f < 0) {
+		@hollows = false;
+		end;
+	}
+	addtimer rand(240, 420) * 1000, strnpcinfo(3) + "::OnMoment";
+	if (!Hp)
+		end;
+	.@k = rand(getarraysize(getd(".Say" + .@f + "$")));
+	if (getd(".Sound" + .@f + "$[" + .@k + "]") != "")
+		soundeffect getd(".Sound" + .@f + "$[" + .@k + "]"), 0;
+	if (.@f == 0 && .@k == 1)
+		specialeffect2 EF_LIGHTSPHERE;
+	dispbottom getd(".Say" + .@f + "$[" + .@k + "]"), 0xAACCFF;
+	end;
+}
+
+// Where each floor's pool of moonlight shines and the Crypt Warden's hammer lands
+a1_dun01,1,1,0	script	#hlpool0	HIDDEN_NPC,{
+	end;
+}
+a1_dun02,1,1,0	duplicate(#hlpool0)	#hlpool1	HIDDEN_NPC
+a1_dun03,1,1,0	duplicate(#hlpool0)	#hlpool2	HIDDEN_NPC
+a1_dun04,1,1,0	duplicate(#hlpool0)	#hlpool3	HIDDEN_NPC
+a1_dun03,1,1,0	duplicate(#hlpool0)	#hlslam	HIDDEN_NPC

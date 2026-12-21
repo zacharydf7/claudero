@@ -1476,16 +1476,6 @@
     {
      "map": "a1_dun03",
      "place": "Moonlit Hollows F3",
-     "mob": 31171,
-     "amount": 1,
-     "minutes": [
-      10,
-      10
-     ]
-    },
-    {
-     "map": "a1_dun03",
-     "place": "Moonlit Hollows F3",
      "mob": 31172,
      "amount": 1,
      "minutes": [

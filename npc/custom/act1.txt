@@ -42,6 +42,7 @@ a1_ember03	mapflag	loadevent
 a1_fild05	mapflag	loadevent
 a1_fild06	mapflag	loadevent
 a1_fild07	mapflag	loadevent
+a1_fild08	mapflag	loadevent
 
 //===== Warps ================================================
 // Each warp sits where the original map's own warp was, with the same size, so every exit the minimaps mark leads
@@ -79,6 +80,10 @@ a1_fild04,163,17,0	warp	a1_fild04_fild03b	5,2,a1_fild03,134,19
 // the original's south exit was.
 a1_fild03,50,124,0	warp	a1_fild03_fild07	1,2,a1_fild07,69,28
 a1_fild07,69,23,0	warp	a1_fild07_fild03	1,1,a1_fild03,54,124
+// Mirefen opens off the hollow's south-western tip, where the original has no exit, into the marsh's south-western
+// shallows.
+a1_fild02,55,28,0	warp	a1_fild02_fild08	1,1,a1_fild08,80,34
+a1_fild08,72,33,0	warp	a1_fild08_fild02	1,1,a1_fild02,57,33
 a1_fild01,160,16,0	warp	a1_fild01_fild04	4,2,a1_fild04,280,379
 a1_fild04,280,382,0	warp	a1_fild04_fild01	4,2,a1_fild01,160,19
 a1_fild04,382,290,0	warp	a1_fild04_dun01	2,5,a1_dun01,40,20
@@ -309,50 +314,63 @@ a1_fild04,158,240,20,18	monster	Wailing Banshee	31112,10
 a1_fild04,0,0	boss_monster	Headless Horseman	31113,1,1800000,900000
 a1_fild04,204,152,10,10	boss_monster	Hollow King	31114,1,7200000,900000
 
-// Moonlit Hollows. The first floor (16-24), a flooded cave, has its own monsters (db/import/mob_db.yml), the
-// creatures of its shallows and dark water, and a Giant Dragonfly every 5 minutes. Bog Rats,
-// like the Silt Crabs, come to the aid of their own kind; Pale Newts poison, Moon Jellies sting their prey to sleep
-// and Mire Kappas curse; Ink Squids squirt blinding ink from range, and Gloom Eels close in unseen to strike with a
-// shock; the slow Mossback Turtles are hard as rock and stun, and Fen Drakes strike with water and spit frost.
-a1_dun01,0,0	monster	Pale Newt	31008,20
-a1_dun01,0,0	monster	Bog Rat	31162,16
-a1_dun01,0,0	monster	Moon Jelly	31163,14
-a1_dun01,0,0	monster	Silt Crab	31011,15
-a1_dun01,0,0	monster	Ink Squid	31009,12
-a1_dun01,0,0	monster	Gloom Eel	31164,12
-a1_dun01,0,0	monster	Mire Kappa	31010,12
-a1_dun01,0,0	monster	Mossback Turtle	31165,10
-a1_dun01,0,0	monster	Fen Drake	31007,9
-a1_dun01,0,0	boss_monster	Giant Dragonfly	31012,1,300000
+// Moonlit Hollows (#203). Each floor keeps four or five kinds, each in its own part of the floor; their tricks are
+// in db/import/mob_skill_db.txt and moonlit_hollows.txt. The first floor (22-27), a flooded grotto: Moon Jellies
+// drift by the way in and sting to slow, Silt Crabs bury themselves in the silt of the southern pools, Ink Squids
+// blind from the eastern rings and the northern water, Mire Kappas bow to whoever fights them on the western islands,
+// and Fen Drakes hold the far north-east. The Giant Dragonfly comes every 5 minutes, at the crossing before them.
+a1_dun01,60,45,45,30	monster	Moon Jelly	31163,20
+a1_dun01,75,120,40,35	monster	Moon Jelly	31163,20
+a1_dun01,165,75,45,25	monster	Silt Crab	31011,36
+a1_dun01,240,75,45,25	monster	Ink Squid	31009,18
+a1_dun01,150,225,40,30	monster	Ink Squid	31009,14
+a1_dun01,75,200,40,30	monster	Mire Kappa	31010,18
+a1_dun01,140,160,25,20	monster	Mire Kappa	31010,10
+a1_dun01,235,200,45,60	monster	Fen Drake	31007,24
+a1_dun01,195,200,15,15	boss_monster	Giant Dragonfly	31012,1,300000
 
-// The drowned crypt below it (F2 and F3, 28-32) has its own monsters (db/import/mob_db.yml), the dead of an old
-// moon-worshipping court and their keepers: Tomb Hoppers stun; Chained Mourners curse; Drowned Prisoners
-// come to their own kind's aid and slow their prey; Funeral Puppets cast Soul Strike; Moon Acolytes silence
-// casters; and Moonstone Sentinels never move but shoot from range. They pay the act's best Job experience.
-a1_dun02,0,0	monster	Tomb Hopper	31066,25
-a1_dun02,0,0	monster	Drowned Prisoner	31067,20
-a1_dun02,0,0	monster	Chained Mourner	31071,20
-a1_dun02,0,0	monster	Funeral Puppet	31068,10
-a1_dun03,0,0	monster	Chained Mourner	31071,12
-a1_dun03,0,0	monster	Tomb Hopper	31066,12
-a1_dun03,0,0	monster	Funeral Puppet	31068,12
-a1_dun03,0,0	monster	Moonstone Sentinel	31069,10
-a1_dun03,0,0	monster	Moon Acolyte	31070,12
-a1_dun03,0,0	monster	Drowned Prisoner	31067,10
-// Two rare monsters, the Deadeye Warden on F2 and the Moon Hermit on F3, respawn every 10 minutes;
-// the crypt's boss, the Crypt Warden, comes to F3 every 20 to 30 minutes.
-a1_dun02,0,0	boss_monster	Deadeye Warden	31170,1,600000
-a1_dun03,0,0	boss_monster	Moon Hermit	31171,1,600000
+// The sunken gaol (F2, 28-31): Drowned Prisoners fill the cell block in the west and leave slowing puddles, Chained
+// Mourners swing their chains in the halls before it, Tomb Hoppers curse in the eastern caves and Funeral Puppets
+// snare between them. The Deadeye Warden keeps the watch post outside the cells, every 10 minutes.
+a1_dun02,215,240,45,35	monster	Tomb Hopper	31066,20
+a1_dun02,215,105,50,40	monster	Tomb Hopper	31066,19
+a1_dun02,225,165,35,25	monster	Funeral Puppet	31068,22
+a1_dun02,115,85,35,35	monster	Chained Mourner	31071,23
+a1_dun02,100,145,30,20	monster	Chained Mourner	31071,20
+a1_dun02,70,200,40,45	monster	Drowned Prisoner	31067,43
+a1_dun02,125,180,5,5	boss_monster	Deadeye Warden	31170,1,600000
+
+// The moon shrine (F3, 29-35): Tomb Hoppers in the eastern halls, Moonstone Sentinels standing still along the
+// southern run, Funeral Puppets in the chambers above them, and Moon Acolytes blessing whatever fights beside them in
+// the western temple. Moon Hermits, no longer rare, keep to the northern chambers. The Crypt Warden guards the sealed
+// door in the north-west, every 20 to 30 minutes.
+a1_dun03,245,150,45,130	monster	Tomb Hopper	31066,24
+a1_dun03,100,50,95,40	monster	Moonstone Sentinel	31069,28
+a1_dun03,80,130,75,35	monster	Funeral Puppet	31068,38
+a1_dun03,60,220,55,70	monster	Moon Acolyte	31070,42
+a1_dun03,150,220,35,70	monster	Moon Hermit	31171,20
 a1_dun03,40,268,12,12	boss_monster	Crypt Warden	31172,1,1200000,600000
 
-// The Moonlit Lady's court (F4, 32-36): her Moon Foxes come to each other's aid, Foxfires cast Fire Bolt, Masked
-// Dancers put their prey to sleep, and Lady's Sworn, her dead knights, stun. The act's boss (db/import/mob_db.yml)
-// comes every 5 to 7.5 minutes, in the far corner.
-a1_dun04,0,0	monster	Moon Fox	31072,15
-a1_dun04,0,0	monster	Foxfire	31073,12
-a1_dun04,0,0	monster	Masked Dancer	31168,12
-a1_dun04,0,0	monster	Lady's Sworn	31169,12
+// The Lady's court (F4, 33-36): Moon Foxes in the southern halls, Foxfires in the middle and northern rooms, Masked
+// Dancers along the eastern wing, and Lady's Sworn guarding the doorways to her court. The act's boss
+// (db/import/mob_db.yml) comes every 5 to 7.5 minutes, in the far corner.
+a1_dun04,165,70,55,35	monster	Moon Fox	31072,18
+a1_dun04,50,75,35,30	monster	Moon Fox	31072,15
+a1_dun04,150,160,45,25	monster	Foxfire	31073,15
+a1_dun04,165,225,50,35	monster	Foxfire	31073,14
+a1_dun04,245,150,25,100	monster	Masked Dancer	31168,26
+a1_dun04,65,215,30,40	monster	Lady's Sworn	31169,12
+a1_dun04,55,140,20,22	monster	Lady's Sworn	31169,5
+a1_dun04,115,240,15,15	monster	Lady's Sworn	31169,5
 a1_dun04,55,247,15,7	boss_monster	Moonlit Lady	31001,1,300000,150000
+
+// Mirefen (#203, 16-23), a marsh off Spore Hollow's south-west, holds the four kinds the Moonlit Hollows' first floor
+// gave up: Pale Newts in the shallows by the way in, Bog Rats on the western bank, Gloom Eels in the open water and
+// Mossback Turtles on the far eastern mud.
+a1_fild08,100,65,45,35	monster	Pale Newt	31008,35
+a1_fild08,80,170,45,55	monster	Bog Rat	31162,35
+a1_fild08,185,80,60,40	monster	Gloom Eel	31164,35
+a1_fild08,270,65,50,30	monster	Mossback Turtle	31165,35
 
 // Emberfall Road (105-107): Greenwood Road's beasts, forged by the fallen fire, and the unfinished Einherjar who fell
 // with it (db/import/mob_db.yml). Everything in Emberfall attacks on sight, and its maps are crowded. Ember Boars and
@@ -403,14 +421,15 @@ a1_ember03,212,30,6,6	boss_monster	Heartfire	31503,1,1800000,900000
 
 OnInit:
 	setarray $@A1Maps$, "a1_camp", "a1_fild01", "a1_fild02", "a1_den", "a1_fild03", "a1_fild04", "a1_dun01", "a1_dun02",
-		"a1_dun03", "a1_dun04", "a1_ember01", "a1_ember02", "a1_ember03", "a1_fild05", "a1_fild06", "a1_fild07";
+		"a1_dun03", "a1_dun04", "a1_ember01", "a1_ember02", "a1_ember03", "a1_fild05", "a1_fild06", "a1_fild07",
+		"a1_fild08";
 	setarray $@A1Names$, "Hunter's Rest", "Greenwood Road", "Spore Hollow", "Rotwood Den", "Wolfrun Hills",
 		"Haunted Woods", "Moonlit Hollows F1", "Moonlit Hollows F2", "Moonlit Hollows F3", "Moonlit Hollows F4",
 		"Emberfall Road", "Emberfall Hollow", "Forgefall Crater", "Fallowfield Farms", "Mossgate Gardens",
-		"Adderstone Gulch";
+		"Adderstone Gulch", "Mirefen";
 	// 0 for the camp, which has no monsters.
-	setarray $@A1MinLevel, 0, 1, 12, 15, 20, 18, 16, 28, 28, 32, 105, 106, 107, 2, 13, 18;
-	setarray $@A1MaxLevel, 0, 12, 19, 20, 26, 28, 24, 29, 32, 36, 107, 109, 109, 9, 17, 19;
+	setarray $@A1MinLevel, 0, 1, 12, 15, 20, 18, 22, 28, 29, 33, 105, 106, 107, 2, 13, 18, 16;
+	setarray $@A1MaxLevel, 0, 12, 19, 20, 26, 28, 27, 31, 35, 36, 107, 109, 109, 9, 17, 19, 23;
 	// The quest a character must have finished to travel to an area, 0 for none (F_ActLocked in acts.txt): Emberfall
 	// opens with the Valkyrie Queen's, and Forgefall Crater with Where the Fire Fell.
 	setarray $@A1Unlock[10], 90404, 90404, 91021;
@@ -418,9 +437,9 @@ OnInit:
 	// keep the ones they found): the map and where travel lands, next to its stone.
 	setarray $@A1WaypointMaps$, "a1_camp", "a1_fild02", "a1_fild03", "a1_fild04", "a1_dun02", "a1_fild01", "a1_den",
 		"a1_dun01", "a1_dun03", "a1_dun04", "a1_ember01", "a1_ember02", "a1_ember03", "a1_fild05",
-		"a1_fild06", "a1_fild07";
-	setarray $@A1WaypointX, 66, 375, 90, 22, 214, 28, 36, 44, 281, 160, 53, 375, 48, 354, 42, 72;
-	setarray $@A1WaypointY, 129, 201, 371, 202, 195, 70, 162, 19, 19, 38, 347, 201, 47, 309, 236, 33;
+		"a1_fild06", "a1_fild07", "a1_fild08";
+	setarray $@A1WaypointX, 66, 375, 90, 22, 214, 28, 36, 44, 281, 160, 53, 375, 48, 354, 42, 72, 84;
+	setarray $@A1WaypointY, 129, 201, 371, 202, 195, 70, 162, 19, 19, 38, 347, 201, 47, 309, 236, 33, 35;
 	end;
 
 // The camp's cave opens once the account has been in the Moonlit Hollows.
@@ -470,6 +489,7 @@ a1_ember03,48,50,4	duplicate(Waypoint)	Waypoint#12	1_JOURNEY_STONE_D,3,3
 a1_fild05,354,313,4	duplicate(Waypoint)	Waypoint#13	1_JOURNEY_STONE_F,3,3
 a1_fild06,42,240,4	duplicate(Waypoint)	Waypoint#14	1_JOURNEY_STONE_F,3,3
 a1_fild07,72,36,4	duplicate(Waypoint)	Waypoint#15	1_JOURNEY_STONE_F,3,3
+a1_fild08,84,38,4	duplicate(Waypoint)	Waypoint#16	1_JOURNEY_STONE_F,3,3
 
 //===== Prontera =============================================
 

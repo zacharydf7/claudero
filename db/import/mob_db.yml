@@ -2325,18 +2325,19 @@ Body:
       - Item: Sun_King_Card
         Rate: 1
         StealProtected: true
-  # Moonlit Hollows F1 (npc/custom/act1.txt): its own monsters for levels 16 to 24, the creatures of a flooded,
-  # moonlit cave (mob_avail.yml, mob_skill_db.txt), each with its own card. Its old official monsters now live on in
-  # Act 1's Memory Rift. The Giant Dragonfly, its mini-boss, borrows an official sprite and drops. The first five
-  # took over the old swamp monsters' IDs, so bestiary kills of those count for them.
+  # Moonlit Hollows F1 (npc/custom/act1.txt): its own monsters, the creatures of a flooded, moonlit cave
+  # (mob_avail.yml, mob_skill_db.txt), each with its own card. Five of them stay on the floor at levels 22 to 26
+  # (#203); Pale Newts, Bog Rats, Gloom Eels and Mossback Turtles moved to Mirefen at their old levels. Its old
+  # official monsters now live on in Act 1's Memory Rift. The Giant Dragonfly, its mini-boss, borrows an official
+  # sprite and drops. The first five took over the old swamp monsters' IDs, so bestiary kills of those count for them.
   - Id: 31007
     AegisName: A1_FEN_DRAKE
     Name: Fen Drake
-    Level: 24
-    Hp: 2200
-    BaseExp: 116
-    JobExp: 116
-    Attack: 16
+    Level: 26
+    Hp: 2800
+    BaseExp: 155
+    JobExp: 140
+    Attack: 20
     Attack2: 25
     Defense: 34
     MagicDefense: 10
@@ -2426,11 +2427,11 @@ Body:
   - Id: 31009
     AegisName: A1_INK_SQUID
     Name: Ink Squid
-    Level: 20
-    Hp: 835
-    BaseExp: 95
-    JobExp: 88
-    Attack: 10
+    Level: 24
+    Hp: 1500
+    BaseExp: 125
+    JobExp: 112
+    Attack: 14
     Attack2: 21
     Defense: 24
     MagicDefense: 9
@@ -2472,11 +2473,11 @@ Body:
   - Id: 31010
     AegisName: A1_MIRE_KAPPA
     Name: Mire Kappa
-    Level: 22
-    Hp: 1490
-    BaseExp: 104
-    JobExp: 101
-    Attack: 14
+    Level: 25
+    Hp: 2150
+    BaseExp: 140
+    JobExp: 128
+    Attack: 18
     Attack2: 13
     Defense: 30
     MagicDefense: 9
@@ -2516,13 +2517,13 @@ Body:
   - Id: 31011
     AegisName: A1_SILT_CRAB
     Name: Silt Crab
-    Level: 19
-    Hp: 840
-    BaseExp: 93
-    JobExp: 84
-    Attack: 10
+    Level: 23
+    Hp: 1500
+    BaseExp: 118
+    JobExp: 106
+    Attack: 14
     Attack2: 5
-    Defense: 38
+    Defense: 42
     MagicDefense: 0
     Str: 22
     Agi: 8
@@ -2542,7 +2543,7 @@ Body:
     AttackMotion: 432
     ClientAttackMotion: 420
     DamageMotion: 540
-    Ai: 03
+    Ai: 04
     Drops:
       - Item: Nipper
         Rate: 5000
@@ -2608,19 +2609,19 @@ Body:
   - Id: 31163
     AegisName: A1_MOON_JELLY
     Name: Moon Jelly
-    Level: 18
-    Hp: 725
-    BaseExp: 93
-    JobExp: 83
-    Attack: 7
+    Level: 22
+    Hp: 1250
+    BaseExp: 110
+    JobExp: 100
+    Attack: 11
     Attack2: 30
     Defense: 17
     MagicDefense: 19
-    Str: 6
+    Str: 10
     Agi: 6
     Vit: 8
     Int: 16
-    Dex: 12
+    Dex: 16
     Luk: 5
     AttackRange: 1
     SkillRange: 10
@@ -2744,11 +2745,11 @@ Body:
   - Id: 31012
     AegisName: A1_GIANT_DRAGONFLY
     Name: Giant Dragonfly
-    Level: 24
-    Hp: 8000
-    BaseExp: 625
-    JobExp: 525
-    Attack: 28
+    Level: 27
+    Hp: 12000
+    BaseExp: 820
+    JobExp: 700
+    Attack: 34
     Attack2: 18
     Defense: 42
     MagicDefense: 10
@@ -5901,7 +5902,7 @@ Body:
     Race: Undead
     Element: Dark
     ElementLevel: 1
-    WalkSpeed: 200
+    WalkSpeed: 300
     AttackDelay: 824
     AttackMotion: 780
     ClientAttackMotion: 384
@@ -5923,10 +5924,11 @@ Body:
       - Item: Ladys_Sworn_Card
         Rate: 1
         StealProtected: true
-  # Moonlit Hollows F2 and F3's rare monsters and boss (npc/custom/act1.txt). The Deadeye Warden, a dead archer
-  # of the court, shoots twice at a time and blinds; the Moon Hermit freezes and silences from range; and the
-  # Crypt Warden, the crypt's boss, curses, strikes with darkness and raises Chained Mourners at half HP
-  # (mob_skill_db.txt).
+  # Moonlit Hollows F2 and F3's guardians and the Moon Hermit (npc/custom/act1.txt). The Deadeye Warden, a dead
+  # archer of the court, shoots twice at a time and blinds; the Moon Hermit, a regular F3 monster since #203, fights
+  # only once hit, then slips back and casts from range; and the Crypt Warden, the crypt's boss,
+  # curses and strikes with darkness (mob_skill_db.txt). Both guardians' warned attacks and calls are in
+  # moonlit_hollows.txt.
   - Id: 31170
     AegisName: A1_DEADEYE_WARDEN
     Name: Deadeye Warden
@@ -5981,11 +5983,11 @@ Body:
     AegisName: A1_MOON_HERMIT
     Name: Moon Hermit
     Level: 32
-    Hp: 10700
-    BaseExp: 690
-    JobExp: 1120
+    Hp: 4800
+    BaseExp: 335
+    JobExp: 535
     Attack: 39
-    Attack2: 72
+    Attack2: 53
     Defense: 41
     MagicDefense: 41
     Str: 24
@@ -6006,34 +6008,32 @@ Body:
     AttackMotion: 840
     ClientAttackMotion: 624
     DamageMotion: 432
-    Ai: 21
+    Ai: 01
     Drops:
       - Item: Moon_Cake
-        Rate: 4000
-      - Item: Mourning_Veil
-        Rate: 4000
-      - Item: Blue_Gemstone
-        Rate: 2000
-      - Item: Bronze_Chest_Key
-        Rate: 1500
-      - Item: Elunium_Stone
         Rate: 300
-      - Item: Old_Blue_Box
+      - Item: Mourning_Veil
+        Rate: 1500
+      - Item: Blue_Gemstone
         Rate: 200
+      - Item: Elunium_Stone
+        Rate: 120
+      - Item: Old_Blue_Box
+        Rate: 20
       - Item: Worn_Out_Scroll
-        Rate: 1000
+        Rate: 400
       - Item: Moon_Hermit_Card
         Rate: 1
         StealProtected: true
       - Item: Moon_Hermits_Staff
-        Rate: 70
+        Rate: 7
   - Id: 31172
     AegisName: A1_CRYPT_WARDEN
     Name: Crypt Warden
-    Level: 34
-    Hp: 29300
-    BaseExp: 1300
-    JobExp: 2140
+    Level: 35
+    Hp: 32000
+    BaseExp: 1400
+    JobExp: 2300
     Attack: 53
     Attack2: 54
     Defense: 59

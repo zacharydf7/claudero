@@ -34,7 +34,6 @@ OnInit:
 	setarray .Cost31012, 1024, 5;	// Giant Dragonfly
 	// a1_dun02 and a1_dun03: Tarnished Silver, Mourning Veil, Moonstone Chip
 	setarray .Cost31170, 60070, 10;	// Deadeye Warden
-	setarray .Cost31171, 60071, 10;	// Moon Hermit
 	setarray .Cost31172, 60072, 20;	// Crypt Warden
 	// a1_dun04: Lacquer Shard
 	setarray .Cost31001, 60074, 5;	// Moonlit Lady

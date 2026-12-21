@@ -322,7 +322,7 @@ OnInit:
 		"the Ashen Cathedral and the Burning Deep", "the Damned City", "Windscar and the Wyrm's Roost",
 		"Rimeholt and the Allfather's Temple";
 	setarray .Act, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 5, 5;
-	setarray .Maps$, "a1_fild01 a1_fild05 a1_fild02 a1_fild06 a1_den", "a1_fild03 a1_fild07 a1_fild04",
+	setarray .Maps$, "a1_fild01 a1_fild05 a1_fild02 a1_fild06 a1_fild08 a1_den", "a1_fild03 a1_fild07 a1_fild04",
 		"a1_dun01 a1_dun02 a1_dun03 a1_dun04",
 		"a2_fild01 a2_crypt a2_fild02", "a2_hive01 a2_hive02", "a2_fild03 a2_fild04 a2_fild05",
 		"a2_dun01 a2_dun02 a2_dun03 a2_dun04", "a3_fild01 a3_root01 a3_root02", "a3_fild02 a3_fild03 a3_nest",

@@ -554,7 +554,7 @@ S_Puffball:
 	sleep2 3000;
 	if (!playerattached())
 		end;
-	specialeffect EF_FLOWERSMOKE, SELF, "Giant Puffball#sh";
+	specialeffect EF_FLOWERLEAF, SELF, "Giant Puffball#sh";
 	dispbottom "POP! The puffball bursts in a shower of sparkles. You'll be shaking them out of your hair all day.",
 		0x66DDBB;
 	sleep2 1000;

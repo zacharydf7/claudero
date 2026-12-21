@@ -517,27 +517,39 @@ to the next, so a new player always knows where to go and never has to look up a
   Lantern Ghosts and a Possessed elite beaten after all its Wisps, a stablehand at the north entrance wants the
   Horseman beaten during a Witching Hour (the Rider's Spur is faster in the woods only), and a farmer at the east
   entrance wants 15 gourds back from the Pumpkin Wraiths and Jack-o'-Lurkers.
-- The Moonlit Hollows' first floor (levels 16 to 24), a flooded cave past the Haunted Woods, has nine monsters of its
-  own: Pale Newts, Bog Rats, Silt Crabs and Mossback Turtles in the shallows, Moon Jellies, Ink Squids and Gloom Eels
-  in the dark water, and the Mire Kappas and Fen Drakes that hunt them all. Bog Rats, like the Silt
-  Crabs, come to the aid of their own kind; Pale Newts poison, Moon Jellies sting their prey to sleep and Mire Kappas
-  curse; Ink Squids squirt blinding ink from range, and Gloom Eels close in unseen to strike with a shock; the slow
-  Mossback Turtles are hard as rock and stun, and Fen Drakes strike with water and spit frost. The Giant Dragonfly
-  still comes every 5 minutes. Each of the nine has a card of its own.
+- The Moonlit Hollows' first floor (levels 22 to 26, #203), a flooded cave past the Haunted Woods, has five monsters of
+  its own: Moon Jellies, which slow their prey; Silt Crabs, which hide in the silt until a Moon Jelly dies within 5
+  cells of them; Ink Squids, which blind; Mire Kappas, which curse and every 15 seconds of a fight stop to bow for 3
+  seconds (hit one while it bows and it spills the water from its dish, fighting at half attack for 10 seconds); and
+  Fen Drakes, which strike with splashing water and spit frost. The Giant Dragonfly still comes every 5 minutes; every
+  12 seconds of a fight it buzzes, and 2 seconds later it dashes 10 cells through its target, taking 20% HP from
+  everyone in its line. Each of the five has a card of its own. Every elite in the Hollows is Moon-touched: every 10
+  seconds of a fight it steps to within 5 cells of its target and hits 30% harder for 3 seconds, and where it dies
+  moonlight pools for 8 seconds, healing 2% HP and SP a second to whoever stands in it. Each floor has its moments, a
+  line and a sound every 4 to 7 minutes (npc/custom/moonlit_hollows.txt).
+- Mirefen (levels 16 to 23, #203), a marsh off Spore Hollow's south-west corner, is where the Pale Newts, Bog Rats,
+  Gloom Eels and Mossback Turtles moved from the Hollows' first floor, 35 of each. Bog Rats come to the aid of their
+  own kind; Pale Newts poison; Gloom Eels close in unseen to strike with a shock; and the slow Mossback Turtles are
+  hard as rock and stun. It has the Fenstalker album set (Stun resistance) and keeps the official jungle music.
 - Below it, the Moonlit Hollows' drowned crypt (F2 and F3, levels 28 to 32) holds the dead of an old moon-worshipping
-  court and their keepers: Tomb Hoppers that stun; Chained Mourners that curse; Drowned Prisoners that
-  help their own kind and slow their prey; Funeral Puppets that cast Soul Strike; Moon Acolytes that silence casters;
-  and Moonstone Sentinels that never move but shoot from range. The Moonlit Lady's court on F4 (levels 32 to 36) has her
-  Moon Foxes, which come to each other's aid; Foxfires that cast Fire Bolt; Masked Dancers that put their prey to sleep;
-  and her dead knights, the Lady's Sworn, who stun. Each of the ten has a card of its own, and all ten pay the act's
-  best Job experience. They also drop Tarnished Silver, Mourning Veils, Moonstone Chips, Foxfire Embers and Lacquer
-  Shards, which Arrow Crafting turns into Silver, Cursed, Crystal, Fire and Sleep Arrows. Two rare monsters respawn
-  slowly: the Deadeye Warden on F2, a dead archer of the court who shoots twice at a time and blinds, and the Moon
-  Hermit on F3, who freezes and silences from range. The crypt's boss, the Crypt Warden, comes to F3 every 20 to 30
-  minutes; it curses and raises Chained Mourners at half HP. All three have a card of their own. Six uniques drop only
-  in the crypt and the court: the Tomb Seal from the Tomb Hoppers, the Puppeteer's Strings from the Funeral Puppets, the
-  Foxfur Wrap from the Moon Foxes, the Deadeye's Longbow from the Deadeye Warden, the Moon Hermit's Staff from the Moon
-  Hermit and the Warden's Shroud from the Crypt Warden.
+  court and their keepers: Tomb Hoppers that curse; Chained Mourners that curse and knock their prey back with Spear
+  Stab; Drowned Prisoners that help their own kind, slow their prey and cast Quagmire; Funeral Puppets that cast Soul
+  Strike and hold their prey in place; Moon Acolytes that silence casters and, in a fight, make the monsters within 5
+  cells hit 15% harder; Moon Hermits that fight only once attacked, then freeze and silence from range and hop back; and
+  Moonstone Sentinels that never move but shoot from range. The Moonlit Lady's court on F4 (levels 33 to 36) has her
+  Moon Foxes, which come to each other's aid and cast Fire Bolt; Foxfires that cast Fire Bolt and Meteor Storm; Masked
+  Dancers that slow their prey; and her dead knights, the Lady's Sworn, who stun. Each of the eleven has a card of its
+  own, and all eleven pay the act's best Job experience. They also drop Tarnished Silver, Mourning Veils, Moonstone
+  Chips, Foxfire Embers and Lacquer Shards, which Arrow Crafting turns into Silver, Cursed, Crystal, Fire and Sleep
+  Arrows. The Deadeye Warden, a dead archer of the court, respawns on F2 every 10 minutes; it shoots twice at a time and
+  blinds, and every 15 seconds of a fight it takes aim, then 2 seconds later shoots for 35% HP unless its target is more
+  than 14 cells away or behind a wall. At half HP it calls four Tomb Hoppers. The crypt's boss, the Crypt Warden, comes
+  to F3 every 20 to 30 minutes; it curses, every 14 seconds chains a target more than 2 cells away to its side and
+  raises its hammer, and 2 seconds later slams everyone within 3 cells for 30% HP. It raises four Chained Mourners at
+  half HP. The Deadeye Warden and the Crypt Warden have a card of their own. Six uniques drop only in the crypt and the
+  court: the Tomb Seal from the Tomb Hoppers, the Puppeteer's Strings from the Funeral Puppets, the Foxfur Wrap from the
+  Moon Foxes, the Deadeye's Longbow from the Deadeye Warden, the Moon Hermit's Staff from the Moon Hermit and the
+  Warden's Shroud from the Crypt Warden.
 - Emberfall (#164) is the pilot of a world that changes after Act 5: rather than more acts, the acts players already
   know change, with new monsters, quests and secrets for third classes at levels 105 to 112 (95 to 99 until #171).
   When the Valkyrie Queen falls, a burning piece of her Einherjar Forge comes down in the Greenwood. Emberfall Road

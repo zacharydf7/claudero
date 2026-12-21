@@ -1,13 +1,19 @@
 """Run with: python -m unittest discover -s deploy -p "test_*.py" """
 import importlib.util
+import json
 import unittest
 from pathlib import Path
+
+import yaml
 
 from test_database import act, sprite
 
 _spec = importlib.util.spec_from_file_location('looks_build', Path(__file__).resolve().parent / 'looks' / 'build.py')
 looks = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(looks)
+
+ROOT = Path(__file__).resolve().parent.parent
+HEADS = ('Head_Top', 'Head_Mid', 'Head_Low', 'Costume_Head_Top', 'Costume_Head_Mid', 'Costume_Head_Low')
 
 
 class FakeClient:
@@ -33,6 +39,21 @@ class PieceTests(unittest.TestCase):
 
     def test_piece_should_give_none_when_given_a_sprite_the_client_lacks(self):
         self.assertIsNone(looks.piece(FakeClient({}), 'body'))
+
+
+class GearTests(unittest.TestCase):
+    def test_import_headgear_should_have_a_look_the_client_draws_when_given_its_view(self):
+        def items(path):
+            return yaml.load((ROOT / path).read_text(encoding='utf-8'), Loader=yaml.CSafeLoader)['Body']
+
+        official = {item['Id']: item for item in items('db/re/item_db_equip.yml')}
+        gear = json.loads((ROOT / 'portal/src/looks.json').read_text(encoding='utf-8'))['gear']
+        # An override that leaves out View or Locations keeps the official item's.
+        worn = [{**official.get(item['Id'], {}), **item} for item in items('db/import/item_db.yml')]
+        missing = [(item['Id'], item['View']) for item in worn if item.get('View')
+                   and any((item.get('Locations') or {}).get(head) for head in HEADS) and f"M{item['View']}" not in gear]
+
+        self.assertEqual(missing, [])
 
 
 if __name__ == '__main__':

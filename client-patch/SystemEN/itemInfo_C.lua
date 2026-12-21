@@ -11182,13 +11182,13 @@ tbl_custom = {
 	},
 	[60355] = {
 		unidentifiedDisplayName = "Costume Dreamcap",
-		unidentifiedResourceName = "슬리퍼모자",
+		unidentifiedResourceName = "파란파자마모자",
 		unidentifiedDescriptionName = { "The Sleepy Hermit's nightcap. It smells faintly of mushrooms and good sleep.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
 		identifiedDisplayName = "Costume Dreamcap",
-		identifiedResourceName = "슬리퍼모자",
+		identifiedResourceName = "파란파자마모자",
 		identifiedDescriptionName = { "The Sleepy Hermit's nightcap. It smells faintly of mushrooms and good sleep.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
 		slotCount = 0,
-		ClassNum = 590,
+		ClassNum = 501,
 		costume = true
 	},
 	[60356] = {
@@ -13437,24 +13437,24 @@ tbl_custom = {
 	},
 	[60274] = {
 		unidentifiedDisplayName = "Costume Camp Fire Hat",
-		unidentifiedResourceName = "캠프파이어모자",
+		unidentifiedResourceName = "불꽃의텐겔론햇",
 		unidentifiedDescriptionName = { "A costume the Hatter made from a Camp Fire Hat.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
 		identifiedDisplayName = "Costume Camp Fire Hat",
-		identifiedResourceName = "캠프파이어모자",
+		identifiedResourceName = "불꽃의텐겔론햇",
 		identifiedDescriptionName = { "A costume the Hatter made from a Camp Fire Hat.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
 		slotCount = 0,
-		ClassNum = 416,
+		ClassNum = 1075,
 		costume = true
 	},
 	[60275] = {
 		unidentifiedDisplayName = "Costume Desert Prince",
-		unidentifiedResourceName = "사막의왕자",
+		unidentifiedResourceName = "스핑크스모자",
 		unidentifiedDescriptionName = { "A costume the Hatter made from a Desert Prince.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
 		identifiedDisplayName = "Costume Desert Prince",
-		identifiedResourceName = "사막의왕자",
+		identifiedResourceName = "스핑크스모자",
 		identifiedDescriptionName = { "A costume the Hatter made from a Desert Prince.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
 		slotCount = 0,
-		ClassNum = 567,
+		ClassNum = 137,
 		costume = true
 	},
 	[60276] = {
@@ -59061,6 +59061,17 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[60325] = {
+		unidentifiedDisplayName = "Mirefen Album",
+		unidentifiedResourceName = "낡은카드첩",
+		unidentifiedDescriptionName = { "A card album from Mirefen with one card still tucked inside.", "Opens into a random regular card from the Mirefen set. If your album already holds the card, a second one is rolled and you keep the one you pick.", "Weight:^009900 2^000000" },
+		identifiedDisplayName = "Mirefen Album",
+		identifiedResourceName = "낡은카드첩",
+		identifiedDescriptionName = { "A card album from Mirefen with one card still tucked inside.", "Opens into a random regular card from the Mirefen set. If your album already holds the card, a second one is rolled and you keep the one you pick.", "Weight:^009900 2^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	-- End of card albums.
 }
 
@@ -60199,24 +60210,24 @@ tbl_override = {
 	},
 	[5414] = {
 		unidentifiedDisplayName = "Hat",
-		unidentifiedResourceName = "캠프파이어모자",
+		unidentifiedResourceName = "불꽃의텐겔론햇",
 		unidentifiedDescriptionName = { "" },
 		identifiedDisplayName = "Camp Fire Hat",
-		identifiedResourceName = "캠프파이어모자",
+		identifiedResourceName = "불꽃의텐겔론햇",
 		identifiedDescriptionName = { "A hat with a little fire on top that never goes out, sewn from what Emberfall left behind. The Act 1 camp's Hatter can sew one.", "VIT +2", "Max HP +5%", "ATK +3%, MATK +3%", "Damage taken from Fire attacks -15%", "When hit, 10% chance to cast Fire Ball Lv 5 on the attacker", "Class:^6666CC Headgear^000000", "Defense:^0000FF 2^000000", "Position:^6666CC Upper^000000", "Weight:^009900 30^000000", "Jobs:^6666CC All^000000" },
 		slotCount = 0,
-		ClassNum = 416,
+		ClassNum = 1075,
 		costume = false
 	},
 	[5591] = {
 		unidentifiedDisplayName = "Hat",
-		unidentifiedResourceName = "사막의왕자",
+		unidentifiedResourceName = "스핑크스모자",
 		unidentifiedDescriptionName = { "" },
 		identifiedDisplayName = "Desert Prince",
-		identifiedResourceName = "사막의왕자",
+		identifiedResourceName = "스핑크스모자",
 		identifiedDescriptionName = { "A desert prince's headdress, stiff with fused glass and still crackling with the storm, sewn from what the Glassfall left behind. The Act 2 camp's Hatter can sew one.", "DEX +2", "Max SP +5%", "ATK +3%, MATK +3%", "Damage taken from Wind attacks -15%", "When hit, 10% chance to cast Lightning Bolt Lv 5 on the attacker", "Class:^6666CC Headgear^000000", "Defense:^0000FF 3^000000", "Position:^6666CC Upper^000000", "Weight:^009900 10^000000", "Jobs:^6666CC All^000000" },
 		slotCount = 1,
-		ClassNum = 567,
+		ClassNum = 137,
 		costume = false
 	},
 	[2277] = {

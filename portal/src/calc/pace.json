@@ -29,9 +29,9 @@
    "band": "act1",
    "job": "Taekwon",
    "source": "Tier 1 roll (drop alone: median 297 h, 90th percentile 1036 h), or the Cash Shop",
-   "sure": 6.79,
-   "median": 6.79,
-   "p90": 6.79
+   "sure": 6.8,
+   "median": 6.8,
+   "p90": 6.8
   },
   {
    "item": 61118,
@@ -1404,24 +1404,24 @@
    "name": "Tomb Seal",
    "kind": "exclusive",
    "source": "Tomb Hopper (L29), 0.10% a kill, farming a1_dun02",
-   "median": 2.17,
-   "p90": 7.21
+   "median": 2.73,
+   "p90": 9.06
   },
   {
    "item": 61249,
    "name": "Puppeteer's Strings",
    "kind": "exclusive",
    "source": "Funeral Puppet (L30), 0.10% a kill, farming a1_dun03",
-   "median": 4.1,
-   "p90": 13.62
+   "median": 2.9,
+   "p90": 9.62
   },
   {
    "item": 61250,
    "name": "Foxfur Wrap",
    "kind": "exclusive",
    "source": "Moon Fox (L33), 0.10% a kill, farming a1_dun04",
-   "median": 2.46,
-   "p90": 8.17
+   "median": 2.41,
+   "p90": 8.01
   },
   {
    "item": 61251,
@@ -1435,15 +1435,15 @@
    "item": 61252,
    "name": "Moon Hermit's Staff",
    "kind": "exclusive",
-   "source": "Moon Hermit (L32), 1.40% a kill, 1 on a respawn timer",
-   "median": 9.17,
-   "p90": 30.07
+   "source": "Moon Hermit (L32), 0.14% a kill, farming a1_dun03",
+   "median": 3.93,
+   "p90": 13.05
   },
   {
    "item": 61253,
    "name": "Warden's Shroud",
    "kind": "exclusive",
-   "source": "Crypt Warden (L34), 1.50% a kill, 1 on a respawn timer",
+   "source": "Crypt Warden (L35), 1.50% a kill, 1 on a respawn timer",
    "median": 19.93,
    "p90": 66.3
   },
@@ -3605,16 +3605,16 @@
  "marks": [
   {
    "band": "act1",
-   "perHour": 18.4,
+   "perHour": 18.39,
    "chase": {
     "price": 225,
-    "hours": 16.79
+    "hours": 16.8
    },
    "sources": {
     "shards": 5.9,
-    "bestiary": 5.77,
-    "album": 3.66,
-    "collection": 1.73,
+    "bestiary": 6.12,
+    "album": 3.29,
+    "collection": 1.75,
     "bounties": 1.33
    }
   },
