@@ -41997,9 +41997,9 @@
    "marks": 525,
    "monsters": [
     {
-     "name": "Rotscale Naga",
-     "level": 127,
-     "chance": 0.06,
+     "name": "Old Mudjaw",
+     "level": 128,
+     "chance": 1.4,
      "boss": false,
      "places": [
       {
@@ -42076,9 +42076,9 @@
    "marks": 525,
    "monsters": [
     {
-     "name": "Mire Nepenthes",
-     "level": 126,
-     "chance": 0.06,
+     "name": "Mangrove Dryad",
+     "level": 127,
+     "chance": 2.0,
      "boss": false,
      "places": [
       {
@@ -42155,9 +42155,9 @@
    "marks": 525,
    "monsters": [
     {
-     "name": "Mangrove Louse",
-     "level": 126,
-     "chance": 0.06,
+     "name": "Mangrove Dryad",
+     "level": 127,
+     "chance": 2.0,
      "boss": false,
      "places": [
       {
@@ -42234,10 +42234,10 @@
    "marks": 525,
    "monsters": [
     {
-     "name": "Drowned Bowman",
-     "level": 133,
-     "chance": 0.06,
-     "boss": false,
+     "name": "Wreckmother",
+     "level": 134,
+     "chance": 1.5,
+     "boss": true,
      "places": [
       {
        "map": "a3_tide02",
@@ -42313,10 +42313,10 @@
    "marks": 525,
    "monsters": [
     {
-     "name": "Drowned Bowman",
-     "level": 133,
-     "chance": 0.06,
-     "boss": false,
+     "name": "Wreckmother",
+     "level": 134,
+     "chance": 1.5,
+     "boss": true,
      "places": [
       {
        "map": "a3_tide02",
@@ -42392,9 +42392,9 @@
    "marks": 525,
    "monsters": [
     {
-     "name": "Bogback Toad",
-     "level": 125,
-     "chance": 0.06,
+     "name": "Old Mudjaw",
+     "level": 128,
+     "chance": 1.4,
      "boss": false,
      "places": [
       {
@@ -42471,9 +42471,9 @@
    "marks": 525,
    "monsters": [
     {
-     "name": "Reef Swordfish",
-     "level": 131,
-     "chance": 0.06,
+     "name": "Stormcaller Squid",
+     "level": 132,
+     "chance": 2.0,
      "boss": false,
      "places": [
       {
@@ -42550,9 +42550,9 @@
    "marks": 525,
    "monsters": [
     {
-     "name": "Tideborn Kapha",
-     "level": 130,
-     "chance": 0.06,
+     "name": "Stormcaller Squid",
+     "level": 132,
+     "chance": 2.0,
      "boss": false,
      "places": [
       {
@@ -42629,9 +42629,9 @@
    "marks": 525,
    "monsters": [
     {
-     "name": "Coralback Crab",
-     "level": 131,
-     "chance": 0.06,
+     "name": "Old Ironclaw",
+     "level": 133,
+     "chance": 1.4,
      "boss": false,
      "places": [
       {
@@ -42708,10 +42708,10 @@
    "marks": 525,
    "monsters": [
     {
-     "name": "Bog Wraith",
-     "level": 128,
-     "chance": 0.06,
-     "boss": false,
+     "name": "Drowned Banyan",
+     "level": 129,
+     "chance": 1.5,
+     "boss": true,
      "places": [
       {
        "map": "a3_tide01",
@@ -42787,10 +42787,10 @@
    "marks": 525,
    "monsters": [
     {
-     "name": "Bog Wraith",
-     "level": 128,
-     "chance": 0.06,
-     "boss": false,
+     "name": "Drowned Banyan",
+     "level": 129,
+     "chance": 1.5,
+     "boss": true,
      "places": [
       {
        "map": "a3_tide01",
@@ -42866,9 +42866,9 @@
    "marks": 525,
    "monsters": [
     {
-     "name": "Brine Siren",
+     "name": "Stormcaller Squid",
      "level": 132,
-     "chance": 0.06,
+     "chance": 2.0,
      "boss": false,
      "places": [
       {
@@ -42945,9 +42945,9 @@
    "marks": 525,
    "monsters": [
     {
-     "name": "Rotscale Naga",
+     "name": "Mangrove Dryad",
      "level": 127,
-     "chance": 0.06,
+     "chance": 2.0,
      "boss": false,
      "places": [
       {
@@ -43024,9 +43024,9 @@
    "marks": 525,
    "monsters": [
     {
-     "name": "Tideborn Kapha",
-     "level": 130,
-     "chance": 0.06,
+     "name": "Old Ironclaw",
+     "level": 133,
+     "chance": 1.4,
      "boss": false,
      "places": [
       {
@@ -43103,9 +43103,9 @@
    "marks": 525,
    "monsters": [
     {
-     "name": "Mangrove Louse",
-     "level": 126,
-     "chance": 0.06,
+     "name": "Old Mudjaw",
+     "level": 128,
+     "chance": 1.4,
      "boss": false,
      "places": [
       {
@@ -43182,9 +43182,9 @@
    "marks": 525,
    "monsters": [
     {
-     "name": "Bogback Toad",
-     "level": 125,
-     "chance": 0.06,
+     "name": "Mangrove Dryad",
+     "level": 127,
+     "chance": 2.0,
      "boss": false,
      "places": [
       {
@@ -43261,9 +43261,9 @@
    "marks": 525,
    "monsters": [
     {
-     "name": "Brine Siren",
+     "name": "Stormcaller Squid",
      "level": 132,
-     "chance": 0.06,
+     "chance": 2.0,
      "boss": false,
      "places": [
       {
@@ -43340,9 +43340,9 @@
    "marks": 525,
    "monsters": [
     {
-     "name": "Coralback Crab",
-     "level": 131,
-     "chance": 0.06,
+     "name": "Old Ironclaw",
+     "level": 133,
+     "chance": 1.4,
      "boss": false,
      "places": [
       {
@@ -51276,6 +51276,138 @@
        "name": "Moonlit Hollows F4",
        "act": 1,
        "power": 728
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 63222,
+   "name": "Mangrove Dryad Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Mangrove Dryad",
+     "level": 127,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_tide01",
+       "name": "Rotmire Mangrove",
+       "act": 3,
+       "power": 3386
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 63223,
+   "name": "Old Mudjaw Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Old Mudjaw",
+     "level": 128,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_tide01",
+       "name": "Rotmire Mangrove",
+       "act": 3,
+       "power": 3386
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 63224,
+   "name": "Drowned Banyan Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Drowned Banyan",
+     "level": 129,
+     "chance": 0.5,
+     "boss": true,
+     "places": [
+      {
+       "map": "a3_tide01",
+       "name": "Rotmire Mangrove",
+       "act": 3,
+       "power": 3386
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 63225,
+   "name": "Stormcaller Squid Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Stormcaller Squid",
+     "level": 132,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_tide02",
+       "name": "Stormtide Coast",
+       "act": 3,
+       "power": 3345
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 63226,
+   "name": "Old Ironclaw Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Old Ironclaw",
+     "level": 133,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_tide02",
+       "name": "Stormtide Coast",
+       "act": 3,
+       "power": 3345
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 63227,
+   "name": "Wreckmother Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Wreckmother",
+     "level": 134,
+     "chance": 0.5,
+     "boss": true,
+     "places": [
+      {
+       "map": "a3_tide02",
+       "name": "Stormtide Coast",
+       "act": 3,
+       "power": 3345
       }
      ],
      "total": 1

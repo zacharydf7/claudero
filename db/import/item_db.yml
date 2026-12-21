@@ -12184,6 +12184,99 @@ Body:
       bonus bMaxHPrate,8;
       bonus bDef,15;
       bonus2 bSubEle,Ele_Water,10;
+  - Id: 63222
+    AegisName: Mangrove_Dryad_Card
+    Name: Mangrove Dryad Card
+    Type: Card
+    Buy: 25600
+    Weight: 10
+    Locations:
+      Left_Accessory: true
+      Right_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAgi,5;
+      bonus bFlee,10;
+      bonus2 bResEff,Eff_Poison,3000;
+      bonus2 bResEff,Eff_Silence,3000;
+      bonus2 bSubEle,Ele_Poison,10;
+  - Id: 63223
+    AegisName: Old_Mudjaw_Card
+    Name: Old Mudjaw Card
+    Type: Card
+    Buy: 25800
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,15;
+      bonus bVit,4;
+      bonus2 bSubEle,Ele_Water,10;
+      bonus bDef,10;
+  - Id: 63224
+    AegisName: Drowned_Banyan_Card
+    Name: Drowned Banyan Card
+    Type: Card
+    Buy: 26000
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubEle,Ele_Poison,15;
+      bonus2 bSubEle,Ele_Water,15;
+      bonus bFlee,15;
+      bonus bMaxHPrate,8;
+      bonus3 bAutoSpellWhenHit,"WZ_HEAVENDRIVE",5,100;
+  - Id: 63225
+    AegisName: Stormcaller_Squid_Card
+    Name: Stormcaller Squid Card
+    Type: Card
+    Buy: 26200
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bAddRace,RC_Fish,15;
+      bonus2 bMagicAddRace,RC_Fish,15;
+      bonus bBaseAtk,20;
+      bonus bMatkRate,5;
+  - Id: 63226
+    AegisName: Old_Ironclaw_Card
+    Name: Old Ironclaw Card
+    Type: Card
+    Buy: 26400
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubRace,RC_Fish,15;
+      bonus2 bSubRace,RC_Plant,15;
+      bonus bMaxHPrate,8;
+      bonus bUnbreakableArmor;
+  - Id: 63227
+    AegisName: Wreckmother_Card
+    Name: Wreckmother Card
+    Type: Card
+    Buy: 26600
+    Weight: 10
+    Locations:
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAtkRate,6;
+      bonus bMatkRate,6;
+      bonus2 bSubEle,Ele_Water,15;
+      bonus2 bResEff,Eff_Poison,10000;
   # Uniques: fixed powers on an existing base, with its stats and sprite. They use IDs 61000-61999 (crafting.txt
   # refuses that range), drop unidentified from npc/custom/loot.txt with a server announcement, and show a red pillar.
   # Client names, sprites and descriptions are in client-patch/SystemEN/itemInfo_C.lua.
@@ -86034,6 +86127,111 @@ Body:
       bonus2 bSubEle,Ele_Fire,18;
       bonus bMaxSPrate,6;
       bonus3 bAutoSpellWhenHit,"AL_DECAGI",5,60;
+  - Id: 73222
+    AegisName: Foil_Mangrove_Dryad_Card
+    Name: Foil Mangrove Dryad Card
+    Original: Mangrove_Dryad_Card
+    Type: Card
+    Buy: 25600
+    Weight: 10
+    Locations:
+      Left_Accessory: true
+      Right_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAgi,6;
+      bonus bFlee,12;
+      bonus2 bResEff,Eff_Poison,3600;
+      bonus2 bResEff,Eff_Silence,3600;
+      bonus2 bSubEle,Ele_Poison,12;
+  - Id: 73223
+    AegisName: Foil_Old_Mudjaw_Card
+    Name: Foil Old Mudjaw Card
+    Original: Old_Mudjaw_Card
+    Type: Card
+    Buy: 25800
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHPrate,18;
+      bonus bVit,5;
+      bonus2 bSubEle,Ele_Water,12;
+      bonus bDef,12;
+  - Id: 73224
+    AegisName: Foil_Drowned_Banyan_Card
+    Name: Foil Drowned Banyan Card
+    Original: Drowned_Banyan_Card
+    Type: Card
+    Buy: 26000
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Poison,18;
+      bonus2 bSubEle,Ele_Water,18;
+      bonus bFlee,18;
+      bonus bMaxHPrate,9;
+      bonus3 bAutoSpellWhenHit,"WZ_HEAVENDRIVE",5,120;
+  - Id: 73225
+    AegisName: Foil_Stormcaller_Squid_Card
+    Name: Foil Stormcaller Squid Card
+    Original: Stormcaller_Squid_Card
+    Type: Card
+    Buy: 26200
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bAddRace,RC_Fish,18;
+      bonus2 bMagicAddRace,RC_Fish,18;
+      bonus bBaseAtk,24;
+      bonus bMatkRate,6;
+  - Id: 73226
+    AegisName: Foil_Old_Ironclaw_Card
+    Name: Foil Old Ironclaw Card
+    Original: Old_Ironclaw_Card
+    Type: Card
+    Buy: 26400
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubRace,RC_Fish,18;
+      bonus2 bSubRace,RC_Plant,18;
+      bonus bMaxHPrate,9;
+      bonus bUnbreakableArmor;
+  - Id: 73227
+    AegisName: Foil_Wreckmother_Card
+    Name: Foil Wreckmother Card
+    Original: Wreckmother_Card
+    Type: Card
+    Buy: 26600
+    Weight: 10
+    Locations:
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAtkRate,7;
+      bonus bMatkRate,7;
+      bonus2 bSubEle,Ele_Water,18;
+      bonus2 bResEff,Eff_Poison,10000;
   - Id: 73786
     AegisName: Foil_Withered_Willow_Card
     Name: Foil Withered Willow Card
@@ -100108,6 +100306,76 @@ Body:
       bonus bMaxHPrate,11;
       bonus bDef,21;
       bonus2 bSubEle,Ele_Water,14;
+  - Id: 83222
+    AegisName: Elite_Mangrove_Dryad_Card
+    Name: Elite Mangrove Dryad Card
+    Original: Mangrove_Dryad_Card
+    Type: Card
+    Buy: 25600
+    Weight: 10
+    Locations:
+      Left_Accessory: true
+      Right_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,7;
+      bonus bFlee,14;
+      bonus2 bResEff,Eff_Poison,4200;
+      bonus2 bResEff,Eff_Silence,4200;
+      bonus2 bSubEle,Ele_Poison,14;
+  - Id: 83223
+    AegisName: Elite_Old_Mudjaw_Card
+    Name: Elite Old Mudjaw Card
+    Original: Old_Mudjaw_Card
+    Type: Card
+    Buy: 25800
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,21;
+      bonus bVit,6;
+      bonus2 bSubEle,Ele_Water,14;
+      bonus bDef,14;
+  - Id: 83225
+    AegisName: Elite_Stormcaller_Squid_Card
+    Name: Elite Stormcaller Squid Card
+    Original: Stormcaller_Squid_Card
+    Type: Card
+    Buy: 26200
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bAddRace,RC_Fish,21;
+      bonus2 bMagicAddRace,RC_Fish,21;
+      bonus bBaseAtk,28;
+      bonus bMatkRate,7;
+  - Id: 83226
+    AegisName: Elite_Old_Ironclaw_Card
+    Name: Elite Old Ironclaw Card
+    Original: Old_Ironclaw_Card
+    Type: Card
+    Buy: 26400
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bSubRace,RC_Fish,21;
+      bonus2 bSubRace,RC_Plant,21;
+      bonus bMaxHPrate,11;
+      bonus bUnbreakableArmor;
   - Id: 83786
     AegisName: Elite_Withered_Willow_Card
     Name: Elite Withered Willow Card

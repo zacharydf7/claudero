@@ -25428,8 +25428,6 @@ Body:
         Rate: 800
       - Item: Tidestone
         Rate: 300
-      - Item: Smokepowder_Mantle
-        Rate: 3
       - Item: Mire_Nepenthes_Card
         Rate: 1
         StealProtected: true
@@ -25469,10 +25467,6 @@ Body:
         Rate: 800
       - Item: Tidestone
         Rate: 300
-      - Item: Fanfire_Bandolier
-        Rate: 3
-      - Item: Crowcall_Foxtail
-        Rate: 3
       - Item: Bogback_Toad_Card
         Rate: 1
         StealProtected: true
@@ -25512,10 +25506,6 @@ Body:
         Rate: 800
       - Item: Tidestone
         Rate: 300
-      - Item: Hundred_Petal_Tanto
-        Rate: 3
-      - Item: Understudys_Knife
-        Rate: 3
       - Item: Rotscale_Naga_Card
         Rate: 1
         StealProtected: true
@@ -25555,10 +25545,6 @@ Body:
         Rate: 800
       - Item: Tidestone
         Rate: 300
-      - Item: Thread_of_Parting
-        Rate: 3
-      - Item: Unlikely_Vow
-        Rate: 3
       - Item: Mangrove_Louse_Card
         Rate: 1
         StealProtected: true
@@ -25598,10 +25584,6 @@ Body:
         Rate: 800
       - Item: Tidestone
         Rate: 300
-      - Item: Ferrymans_Lantern
-        Rate: 3
-      - Item: Cowl_of_Restless_Souls
-        Rate: 3
       - Item: Bog_Wraith_Card
         Rate: 1
         StealProtected: true
@@ -25641,10 +25623,6 @@ Body:
         Rate: 800
       - Item: Tidestone
         Rate: 300
-      - Item: Moonrise_Sandals
-        Rate: 3
-      - Item: Spendthrifts_Cap
-        Rate: 3
       - Item: Tideborn_Kapha_Card
         Rate: 1
         StealProtected: true
@@ -25684,10 +25662,6 @@ Body:
         Rate: 800
       - Item: Tidestone
         Rate: 300
-      - Item: Mourners_Rosary
-        Rate: 3
-      - Item: Carrotpatch_Cloak
-        Rate: 3
       - Item: Brine_Siren_Card
         Rate: 1
         StealProtected: true
@@ -25727,8 +25701,6 @@ Body:
         Rate: 800
       - Item: Tidestone
         Rate: 300
-      - Item: Daybreak_Codex
-        Rate: 3
       - Item: Reef_Swordfish_Card
         Rate: 1
         StealProtected: true
@@ -25768,10 +25740,6 @@ Body:
         Rate: 800
       - Item: Tidestone
         Rate: 300
-      - Item: Sundance_Repeater
-        Rate: 3
-      - Item: Last_Stand_Duster
-        Rate: 3
       - Item: Drowned_Bowman_Card
         Rate: 1
         StealProtected: true
@@ -25811,11 +25779,315 @@ Body:
         Rate: 800
       - Item: Tidestone
         Rate: 300
-      - Item: Thousand_Star_Sash
-        Rate: 3
-      - Item: Clawkeepers_Bell
-        Rate: 3
       - Item: Coralback_Crab_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31538
+    AegisName: A3_MANGROVE_DRYAD
+    Name: Mangrove Dryad
+    Level: 127
+    Hp: 110900
+    BaseExp: 15750
+    JobExp: 20310
+    Attack: 1486
+    Attack2: 344
+    Defense: 142
+    MagicDefense: 91
+    Str: 111
+    Agi: 211
+    Vit: 67
+    Int: 73
+    Dex: 140
+    Luk: 167
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Plant
+    Element: Poison
+    ElementLevel: 3
+    WalkSpeed: 150
+    AttackDelay: 2520
+    AttackMotion: 2520
+    DamageMotion: 576
+    Ai: 05
+    Drops:
+      - Item: Bog_Venom
+        Rate: 5000
+      - Item: Rotmire_Peat
+        Rate: 2000
+      - Item: Gold_Chest_Key
+        Rate: 1500
+      - Item: Old_Violet_Box
+        Rate: 300
+      - Item: Oridecon
+        Rate: 500
+      - Item: Smokepowder_Mantle
+        Rate: 100
+      - Item: Crowcall_Foxtail
+        Rate: 100
+      - Item: Thread_of_Parting
+        Rate: 100
+      - Item: Understudys_Knife
+        Rate: 100
+      - Item: Mangrove_Dryad_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31539
+    AegisName: A3_OLD_MUDJAW
+    Name: Old Mudjaw
+    Level: 128
+    Hp: 295700
+    BaseExp: 22590
+    JobExp: 29040
+    Attack: 2221
+    Attack2: 169
+    Defense: 193
+    MagicDefense: 63
+    Str: 189
+    Agi: 110
+    Vit: 125
+    Int: 41
+    Dex: 153
+    Luk: 62
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Brute
+    Element: Water
+    ElementLevel: 3
+    WalkSpeed: 200
+    AttackDelay: 1100
+    AttackMotion: 900
+    DamageMotion: 480
+    Ai: 13
+    Drops:
+      - Item: Rotmire_Peat
+        Rate: 5000
+      - Item: Bog_Venom
+        Rate: 3000
+      - Item: Tidestone
+        Rate: 2000
+      - Item: Oridecon
+        Rate: 300
+      - Item: Elunium
+        Rate: 300
+      - Item: Old_Violet_Box
+        Rate: 200
+      - Item: Fanfire_Bandolier
+        Rate: 70
+      - Item: Hundred_Petal_Tanto
+        Rate: 70
+      - Item: Unlikely_Vow
+        Rate: 70
+      - Item: Old_Mudjaw_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31540
+    AegisName: A3_DROWNED_BANYAN
+    Name: Drowned Banyan
+    Level: 129
+    Hp: 775800
+    BaseExp: 39390
+    JobExp: 50800
+    Attack: 2320
+    Attack2: 687
+    Defense: 180
+    MagicDefense: 104
+    Str: 176
+    Agi: 139
+    Vit: 108
+    Int: 137
+    Dex: 177
+    Luk: 88
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Plant
+    Element: Poison
+    ElementLevel: 3
+    WalkSpeed: 200
+    AttackDelay: 1468
+    AttackMotion: 960
+    DamageMotion: 576
+    Class: Boss
+    Ai: 21
+    Drops:
+      - Item: Rotmire_Peat
+        Rate: 5000
+      - Item: Bog_Venom
+        Rate: 5000
+      - Item: Tidestone
+        Rate: 3000
+      - Item: Gold_Chest_Key
+        Rate: 3000
+      - Item: Elunium
+        Rate: 1500
+      - Item: Oridecon
+        Rate: 1000
+      - Item: Old_Violet_Box
+        Rate: 1000
+      - Item: Ferrymans_Lantern
+        Rate: 150
+      - Item: Cowl_of_Restless_Souls
+        Rate: 150
+      - Item: Drowned_Banyan_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31541
+    AegisName: A3_STORMCALLER_SQUID
+    Name: Stormcaller Squid
+    Level: 132
+    Hp: 98900
+    BaseExp: 23600
+    JobExp: 30380
+    Attack: 1684
+    Attack2: 727
+    Defense: 185
+    MagicDefense: 109
+    Str: 92
+    Agi: 161
+    Vit: 88
+    Int: 129
+    Dex: 135
+    Luk: 142
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Fish
+    Element: Water
+    ElementLevel: 4
+    WalkSpeed: 150
+    AttackDelay: 1472
+    AttackMotion: 792
+    DamageMotion: 432
+    Ai: 05
+    Drops:
+      - Item: Stormtide_Pearl
+        Rate: 5000
+      - Item: Stormkelp
+        Rate: 2000
+      - Item: Gold_Chest_Key
+        Rate: 1500
+      - Item: Old_Violet_Box
+        Rate: 300
+      - Item: Oridecon
+        Rate: 500
+      - Item: Mourners_Rosary
+        Rate: 100
+      - Item: Daybreak_Codex
+        Rate: 100
+      - Item: Moonrise_Sandals
+        Rate: 100
+      - Item: Carrotpatch_Cloak
+        Rate: 100
+      - Item: Stormcaller_Squid_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31542
+    AegisName: A3_OLD_IRONCLAW
+    Name: Old Ironclaw
+    Level: 133
+    Hp: 272600
+    BaseExp: 33690
+    JobExp: 43280
+    Attack: 2551
+    Attack2: 155
+    Defense: 225
+    MagicDefense: 67
+    Str: 198
+    Agi: 98
+    Vit: 144
+    Int: 37
+    Dex: 145
+    Luk: 59
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Fish
+    Element: Water
+    ElementLevel: 3
+    WalkSpeed: 200
+    AttackDelay: 1100
+    AttackMotion: 720
+    DamageMotion: 720
+    Ai: 13
+    Drops:
+      - Item: Stormkelp
+        Rate: 5000
+      - Item: Stormtide_Pearl
+        Rate: 3000
+      - Item: Tidestone
+        Rate: 2000
+      - Item: Oridecon
+        Rate: 300
+      - Item: Elunium
+        Rate: 300
+      - Item: Old_Violet_Box
+        Rate: 200
+      - Item: Thousand_Star_Sash
+        Rate: 70
+      - Item: Clawkeepers_Bell
+        Rate: 70
+      - Item: Spendthrifts_Cap
+        Rate: 70
+      - Item: Old_Ironclaw_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31543
+    AegisName: A3_WRECKMOTHER
+    Name: Wreckmother
+    Level: 134
+    Hp: 749700
+    BaseExp: 61330
+    JobExp: 78930
+    Attack: 2597
+    Attack2: 779
+    Defense: 217
+    MagicDefense: 121
+    Str: 171
+    Agi: 110
+    Vit: 135
+    Int: 141
+    Dex: 168
+    Luk: 82
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Fish
+    Element: Water
+    ElementLevel: 4
+    WalkSpeed: 200
+    AttackDelay: 864
+    AttackMotion: 864
+    DamageMotion: 360
+    Class: Boss
+    Ai: 21
+    Drops:
+      - Item: Stormkelp
+        Rate: 5000
+      - Item: Stormtide_Pearl
+        Rate: 5000
+      - Item: Tidestone
+        Rate: 3000
+      - Item: Gold_Chest_Key
+        Rate: 3000
+      - Item: Elunium
+        Rate: 1500
+      - Item: Oridecon
+        Rate: 1000
+      - Item: Old_Violet_Box
+        Rate: 1000
+      - Item: Sundance_Repeater
+        Rate: 150
+      - Item: Last_Stand_Duster
+        Rate: 150
+      - Item: Wreckmother_Card
         Rate: 1
         StealProtected: true
   # Official boss-class monsters that our maps spawn in crowds (4 or more on a map) or that come back within 5 minutes

@@ -4238,7 +4238,7 @@ sc_start SC_ROLLINGCUTTER, 10000, min(.@counters, 10);'''),
     ], step='8 seconds', event='''bonus_script "{ bonus bSpeedAddRate,25; bonus2 bSkillAtk,\\"SC_TRIANGLESHOT\\",20; bonus2 bSkillAtk,\\"SC_FATALMENACE\\",20; }",
 	4 + 4 * callfunc("F_UniqueStep", 61503), 1|8|1024, 1;''', look=2605),
     # Wave 2 (PROGRESSION.md, phase 7): three for each expanded class, Kagerou and Oboro sharing theirs, one for each of
-    # its top skills. The monsters of the Tidefall (npc/custom/act3.txt) drop them too (db/import/mob_db.yml).
+    # its top skills. The Tidefall's rares and bosses (npc/custom/act3.txt) drop them too (db/import/mob_db.yml).
     # Kagerou and Oboro
     Unique(61548, 'Hundred-Petal Tanto', 13003, 105, ['NJ_KUNAI'],
            'Count the petals as they fall. Nobody ever reaches a hundred.', fixed('weapon', 'STR', 'DEX') + [

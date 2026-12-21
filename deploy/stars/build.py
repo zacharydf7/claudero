@@ -45,8 +45,10 @@ PLACED = re.compile(r'^([\w@-]+),(\d+),(\d+)(?:,\d+)?\t(?:script|warp|warp2|dupl
 # Lutie's maps (npc/custom/christmas.txt), with where its warps from town land as each map's starting point.
 EVENT_MAPS = [('xm_fild01', 'Lutie Snowfield', (80, 248)), ('xm_toy01', 'Toy Factory F1', (205, 16)),
               ('xm_toy02', 'Toy Factory F2', (131, 130))]
-# The regions of the act areas that a quest unlocks ($@A<act>Unlock), by act: Emberfall's, the Glassfall's and the
-# Tidefall's after Act 5, so that mastering an act doesn't wait on them. They're stars.txt's last region names.
+# The regions of the third-class act areas (from level THIRD_CLASS) that a quest unlocks ($@A<act>Unlock), by act:
+# Emberfall's, the Glassfall's and the Tidefall's after Act 5, so that mastering an act doesn't wait on them. They're
+# stars.txt's last region names. An earlier area behind a story quest, such as the Lady's court, stays in its act.
+THIRD_CLASS = 100
 UNLOCKED_REGIONS = {1: 7, 2: 8, 3: 9}
 FIELDS = ('fild', 'shore', 'isle', 'ember', 'glass', 'tide')  # every other area is a dungeon floor, with two chests
 # Bosses that a quest script spawns rather than a spawn line, by map.
@@ -74,8 +76,8 @@ def map_cells(name):
 
 def act_areas():
     """[(map, name, region, waypoint)] for every act area but the camps, in the acts' order (the region is the act's),
-    then Lutie's (region 6), then the areas a quest unlocks (UNLOCKED_REGIONS). They come last so that adding one
-    doesn't move the chests' saved spots ($StarSpot, by map index) on the maps after it."""
+    then Lutie's (region 6), then the third-class areas a quest unlocks (UNLOCKED_REGIONS). They come last so that
+    adding one doesn't move the chests' saved spots ($StarSpot, by map index) on the maps after it."""
     areas, unlocked = [], []
     for act in range(1, 6):
         text = (ROOT / f'npc/custom/act{act}.txt').read_text(encoding='utf-8')
@@ -87,9 +89,10 @@ def act_areas():
         locked = set()
         for start, quests in re.findall(r'setarray \$@A%dUnlock(?:\[(\d+)\])?,(.*?);' % act, text, re.S):
             locked |= {int(start or 0) + i for i, q in enumerate(quests.split(',')) if int(q)}
+        levels = list(map(int, array('MinLevel')))
         for i, (m, n) in enumerate(zip(array('Maps$'), array('Names$'))):
             if i:
-                (unlocked if i in locked else areas).append((m, n, act, waypoints[m]))
+                (unlocked if i in locked and levels[i] >= THIRD_CLASS else areas).append((m, n, act, waypoints[m]))
     return (areas + [(m, n, 6, at) for m, n, at in EVENT_MAPS]
             + [(m, n, UNLOCKED_REGIONS[act], at) for m, n, act, at in unlocked])
 

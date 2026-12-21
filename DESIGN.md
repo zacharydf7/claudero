@@ -676,7 +676,11 @@ to the next, so a new player always knows where to go and never has to look up a
   the coast Tideborn Kaphas, Brine Sirens, Reef Swordfish, Drowned Bowmen and Coralback Crabs; as in the Glassfall,
   about half of them cast or shoot, and several strike through armor. Each has a card (CARDS.md) and each map a
   three-card set. They drop Rotmire Peat, Bog Venom, Stormtide Pearls and Stormkelp, and all of them Tidestones. Map Stars
-  gives the Tidefall a region of its own after the Glassfall.
+  gives the Tidefall a region of its own after the Glassfall. Like the Glassfall's, each map has two rare monsters and a
+  boss, each with a card: in the mangrove the Mangrove Dryad, Old Mudjaw and the Drowned Banyan, and on the coast the
+  Stormcaller Squid, Old Ironclaw and Wreckmother. Instead of exclusive uniques they carry the Tidefall's eighteen
+  Celestial uniques (deploy/uniques/spec.py), which its regular monsters no longer drop. The bosses cast area spells
+  after a warning and stand in the Guild Hall's trophy room.
 - Every act map is a clone of an official map with its own name, monsters and NPCs, so official content stays where
   it was and can be replaced piece by piece. deploy/maps.py builds the clones on the server and in the client.
 - Each area shows its name and recommended power when a player walks in.

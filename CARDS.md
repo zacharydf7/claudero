@@ -935,6 +935,12 @@ The Tidefall, Act 3's areas for third classes (#191), has cards a step above the
 | Reef Swordfish | Stormtide Coast | Weapon | ATK +20; Critical damage +10% |
 | Drowned Bowman | Stormtide Coast | Accessory | DEX +3; Ranged physical damage +10%; ASPD +5% |
 | Coralback Crab | Stormtide Coast | Armor | Max HP +8%; DEF +15; Damage taken from Water attacks -10% |
+| Mangrove Dryad | Rotmire Mangrove | Accessory | AGI +5; FLEE +10; Resistance to Poison +30%; Resistance to Silence +30%; Damage taken from Poison attacks -10% |
+| Old Mudjaw | Rotmire Mangrove | Armor | Max HP +15%; VIT +4; Damage taken from Water attacks -10%; DEF +10 |
+| Drowned Banyan (chase) | Rotmire Mangrove | Garment | Damage taken from Poison and Water attacks -15%; FLEE +15; Max HP +8%; When hit, 10% chance to cast Heaven's Drive level 5 on the attacker |
+| Stormcaller Squid | Stormtide Coast | Weapon | Physical and magic damage against Fish monsters +15%; ATK +20; MATK +5% |
+| Old Ironclaw | Stormtide Coast | Shield | Damage taken from Fish and Plant monsters -15%; Max HP +8%; Your armor can't be broken |
+| Wreckmother (chase) | Stormtide Coast | Headgear | ATK +6%; MATK +6%; Damage taken from Water attacks -15%; Immune to Poison |
 
 The endgame's guardians (ENDGAME.md) drop cards of their own, a step above the act bosses' cards:
 

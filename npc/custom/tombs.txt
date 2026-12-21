@@ -105,6 +105,13 @@ OnInit:
 	setarray .Cost31335, 60130, 15;	// Font Devourer
 	// a3_dun03: Tortoise Scute
 	setarray .Cost31021, 60132, 10;	// Drowned Tyrant
+	// The Tidefall (a3_tide01 and 02): Bog Venom, Rotmire Peat, Stormtide Pearl, Stormkelp
+	setarray .Cost31538, 60416, 15;	// Mangrove Dryad
+	setarray .Cost31539, 60415, 10;	// Old Mudjaw
+	setarray .Cost31540, 60415, 20;	// Drowned Banyan
+	setarray .Cost31541, 60417, 15;	// Stormcaller Squid
+	setarray .Cost31542, 60418, 10;	// Old Ironclaw
+	setarray .Cost31543, 60418, 20;	// Wreckmother
 	// a4_fild01: Cleaver Shard, Hallowed Earth, Lantern Wick
 	setarray .Cost31030, 60136, 15;	// Headless Rider
 	setarray .Cost31399, 60134, 10;	// Gallows Shroud

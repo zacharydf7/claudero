@@ -989,6 +989,12 @@ OnInit:
 	callsub S_Card, 63219, 0, 1, 2, 3, 4, 4, 30, 1, 2, 3, 4, 5, 49, 2, 4, 6, 8, 10, 57, 2, 4, 6, 8, 10;	// Pack Leader Card
 	callsub S_Card, 63220, 1, 1, 2, 3, 4, 5, 21, 1, 2, 3, 4, 5;	// Giant Dragonfly Card
 	callsub S_Card, 63221, 102, 2, 3, 5, 6, 8, 10, 1, 2, 3, 4, 5, 17, 1, 2, 3, 4, 5;	// Moonlit Lady Card
+	callsub S_Card, 63222, 1, 1, 2, 3, 4, 5, 30, 1, 2, 3, 4, 5, 131, 300, 600, 900, 1200, 1500, 132, 300, 600, 900, 1200, 1500, 106, 1, 2, 3, 4, 5;	// Mangrove Dryad Card
+	callsub S_Card, 63223, 8, 2, 3, 5, 6, 8, 2, 1, 2, 3, 4, 4, 108, 1, 2, 3, 4, 5, 28, 1, 2, 3, 4, 5;	// Old Mudjaw Card
+	callsub S_Card, 63224, 106, 2, 3, 5, 6, 8, 108, 2, 3, 5, 6, 8, 30, 2, 3, 5, 6, 8, 8, 1, 2, 3, 4, 5, 94, 1, 2, 3, 4, 5;	// Drowned Banyan Card
+	callsub S_Card, 63225, 53, 2, 3, 5, 6, 8, 65, 2, 3, 5, 6, 8, 13, 2, 4, 6, 8, 10, 16, 1, 2, 3, 4, 5;	// Stormcaller Squid Card
+	callsub S_Card, 63226, 77, 2, 3, 5, 6, 8, 80, 2, 3, 5, 6, 8, 8, 1, 2, 3, 4, 5, 28, 1, 2, 3, 4, 5;	// Old Ironclaw Card
+	callsub S_Card, 63227, 14, 1, 2, 3, 4, 5, 16, 1, 2, 3, 4, 5, 108, 2, 3, 5, 6, 8, 131, 1000, 2000, 3000, 4000, 5000;	// Wreckmother Card
 	callsub S_Card, 63786, 8, 2, 3, 4, 5, 6, 2, 1, 2, 2, 2, 2;	// Withered Willow Card
 	callsub S_Card, 63787, 83, 4, 7, 11, 14, 18, 7, 30, 60, 90, 120, 150;	// Lost Woodsman Card
 	callsub S_Card, 63788, 13, 2, 4, 6, 8, 10, 142, 150, 300, 450, 600, 750;	// Grave Spore Card

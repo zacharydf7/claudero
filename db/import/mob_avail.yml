@@ -1352,6 +1352,18 @@ Body:
     Sprite: ARCHER_SKELETON
   - Mob: A3_CORALBACK_CRAB
     Sprite: MD_CRAB
+  - Mob: A3_MANGROVE_DRYAD
+    Sprite: DRYAD
+  - Mob: A3_OLD_MUDJAW
+    Sprite: ALLIGATOR
+  - Mob: A3_DROWNED_BANYAN
+    Sprite: ANCIENT_TREE
+  - Mob: A3_STORMCALLER_SQUID
+    Sprite: SROPHO
+  - Mob: A3_OLD_IRONCLAW
+    Sprite: KING_DRAMOH
+  - Mob: A3_WRECKMOTHER
+    Sprite: KRAKEN
   - Mob: A_SEALING_TOTEM
     Sprite: S_EMPEL_1
   - Mob: A1_DEW_DROPLET

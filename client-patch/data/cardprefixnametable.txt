@@ -2050,6 +2050,12 @@
 63216#Reef#
 63217#Waterlogged#
 63218#Coralback#
+63222#Treebound#
+63223#Mudjaw#
+63224#Banyan#
+63225#Stormcalling#
+63226#Ironclaw#
+63227#Wrecking#
 63220#Moonwing#
 63221#Foxmoon#
 74174#Deviant#
@@ -2898,6 +2904,12 @@
 73219#Matriarch's#
 73220#Moonwing#
 73221#Foxmoon#
+73222#Treebound#
+73223#Mudjaw#
+73224#Banyan#
+73225#Stormcalling#
+73226#Ironclaw#
+73227#Wrecking#
 73786#Barkskin#
 73787#Lost#
 73788#Graveborn#
@@ -3772,6 +3784,10 @@
 83216#Reef#
 83217#Waterlogged#
 83218#Coralback#
+83222#Treebound#
+83223#Mudjaw#
+83225#Stormcalling#
+83226#Ironclaw#
 83786#Barkskin#
 83787#Lost#
 83788#Graveborn#

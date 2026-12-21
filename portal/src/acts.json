@@ -5341,6 +5341,66 @@
       5,
       7
      ]
+    },
+    {
+     "map": "a3_tide01",
+     "place": "Rotmire Mangrove",
+     "mob": 31538,
+     "amount": 1,
+     "minutes": [
+      15,
+      15
+     ]
+    },
+    {
+     "map": "a3_tide01",
+     "place": "Rotmire Mangrove",
+     "mob": 31539,
+     "amount": 1,
+     "minutes": [
+      10,
+      10
+     ]
+    },
+    {
+     "map": "a3_tide01",
+     "place": "Rotmire Mangrove",
+     "mob": 31540,
+     "amount": 1,
+     "minutes": [
+      22,
+      30
+     ]
+    },
+    {
+     "map": "a3_tide02",
+     "place": "Stormtide Coast",
+     "mob": 31541,
+     "amount": 1,
+     "minutes": [
+      15,
+      15
+     ]
+    },
+    {
+     "map": "a3_tide02",
+     "place": "Stormtide Coast",
+     "mob": 31542,
+     "amount": 1,
+     "minutes": [
+      10,
+      10
+     ]
+    },
+    {
+     "map": "a3_tide02",
+     "place": "Stormtide Coast",
+     "mob": 31543,
+     "amount": 1,
+     "minutes": [
+      22,
+      30
+     ]
     }
    ]
   },

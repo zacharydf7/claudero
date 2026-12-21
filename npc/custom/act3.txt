@@ -329,6 +329,12 @@ a3_tide01,0,0	monster	Bogback Toad	31527,45
 a3_tide01,0,0	monster	Rotscale Naga	31528,30
 a3_tide01,0,0	monster	Mangrove Louse	31529,38
 a3_tide01,0,0	monster	Bog Wraith	31530,23
+// Its rares and boss: the Mangrove Dryad teleports away once it's hurt and spits poison and silence; Old Mudjaw
+// stuns, strikes with water and sheds Mangrove Lice when it's hurt; and the Drowned Banyan, the boss, casts Heaven's
+// Drive after a moment's warning and calls Mire Nepenthes.
+a3_tide01,0,0	boss_monster	Mangrove Dryad	31538,1,900000
+a3_tide01,0,0	boss_monster	Old Mudjaw	31539,1,600000
+a3_tide01,0,0	boss_monster	Drowned Banyan	31540,1,1350000,450000
 
 // The Stormtide Coast (130-134): the sea's creatures, come ashore. Tideborn Kaphas hunt in packs and strike through
 // armor; Brine Sirens cast Cold Bolt and put players to sleep from range; Reef Swordfish strike with
@@ -338,6 +344,12 @@ a3_tide02,0,0	monster	Brine Siren	31532,23
 a3_tide02,0,0	monster	Reef Swordfish	31533,30
 a3_tide02,0,0	monster	Drowned Bowman	31534,30
 a3_tide02,0,0	monster	Coralback Crab	31535,38
+// Its rares and boss: the Stormcaller Squid casts Jupitel Thunder and teleports away once it's hurt; Old Ironclaw
+// strikes through armor, stuns and calls Coralback Crabs when it's hurt; and Wreckmother, the boss, casts Storm Gust
+// after a long warning and calls Tideborn Kaphas.
+a3_tide02,0,0	boss_monster	Stormcaller Squid	31541,1,900000
+a3_tide02,0,0	boss_monster	Old Ironclaw	31542,1,600000
+a3_tide02,0,0	boss_monster	Wreckmother	31543,1,1350000,450000
 
 //===== Areas ================================================
 // Act 3's areas and waypoints, for the area banners and waypoints in acts.txt.

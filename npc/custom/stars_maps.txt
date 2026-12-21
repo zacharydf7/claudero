@@ -55,15 +55,15 @@ function	script	F_StarData	{
 	$@StarMobs$[7] = " 31066 31069 31068 31070 31171 ";
 	$@StarBosses$[7] = " 31172 ";
 	$@StarChests[7] = 2;
-	setarray $@StarSpotX[56], 32, 243, 213, 38; setarray $@StarSpotY[56], 278, 49, 230, 15; $@StarSpots[14] = 4;
-	setarray $@StarSpotX[60], 109, 14, 143; setarray $@StarSpotY[60], 197, 121, 273; $@StarSpots[15] = 3;
+	setarray $@StarSpotX[56], 12, 243, 86, 205; setarray $@StarSpotY[56], 280, 49, 128, 253; $@StarSpots[14] = 4;
+	setarray $@StarSpotX[60], 16, 118, 176; setarray $@StarSpotY[60], 67, 218, 183; $@StarSpots[15] = 3;
 	$@StarMaps$[8] = "a1_dun04"; $@StarNames$[8] = "Moonlit Hollows F4";
 	$@StarRegion[8] = 1; $@StarHunt[8] = 500; $@StarTier[8] = 1;
 	$@StarMobs$[8] = " 31072 31073 31168 31169 ";
 	$@StarBosses$[8] = " 31001 ";
 	$@StarChests[8] = 2;
-	setarray $@StarSpotX[64], 49, 248, 36, 236; setarray $@StarSpotY[64], 249, 87, 57, 255; $@StarSpots[16] = 4;
-	setarray $@StarSpotX[68], 77, 30, 63; setarray $@StarSpotY[68], 175, 201, 211; $@StarSpots[17] = 3;
+	setarray $@StarSpotX[64], 83, 248, 36, 236; setarray $@StarSpotY[64], 206, 87, 57, 255; $@StarSpots[16] = 4;
+	setarray $@StarSpotX[68], 30, 37, 50; setarray $@StarSpotY[68], 250, 204, 230; $@StarSpots[17] = 3;
 	$@StarMaps$[9] = "a1_fild05"; $@StarNames$[9] = "Fallowfield Farms";
 	$@StarRegion[9] = 1; $@StarHunt[9] = 500; $@StarTier[9] = 1;
 	$@StarMobs$[9] = " 31118 31121 31122 31125 31124 ";
@@ -435,11 +435,13 @@ function	script	F_StarData	{
 	$@StarMaps$[70] = "a3_tide01"; $@StarNames$[70] = "Rotmire Mangrove";
 	$@StarRegion[70] = 9; $@StarHunt[70] = 500; $@StarTier[70] = 3;
 	$@StarMobs$[70] = " 31526 31527 31528 31529 31530 ";
+	$@StarBosses$[70] = " 31540 ";
 	$@StarChests[70] = 1;
 	setarray $@StarSpotX[560], 38, 313, 88, 186; setarray $@StarSpotY[560], 275, 63, 63, 196; $@StarSpots[140] = 4;
 	$@StarMaps$[71] = "a3_tide02"; $@StarNames$[71] = "Stormtide Coast";
 	$@StarRegion[71] = 9; $@StarHunt[71] = 500; $@StarTier[71] = 3;
 	$@StarMobs$[71] = " 31531 31532 31533 31534 31535 ";
+	$@StarBosses$[71] = " 31543 ";
 	$@StarChests[71] = 1;
 	setarray $@StarSpotX[568], 343, 116, 174, 62; setarray $@StarSpotY[568], 234, 63, 347, 224; $@StarSpots[142] = 4;
 	return;
@@ -455,10 +457,10 @@ a1_dun01,261,199,0	duplicate(StarChest)	Treasure Chest#a1_dun01_0	1324,8,8
 a1_dun01,190,275,0	duplicate(StarChest)	Treasure Chest#a1_dun01_1	1324,8,8
 a1_dun02,37,211,0	duplicate(StarChest)	Treasure Chest#a1_dun02_0	1324,8,8
 a1_dun02,117,235,0	duplicate(StarChest)	Treasure Chest#a1_dun02_1	1324,8,8
-a1_dun03,32,278,0	duplicate(StarChest)	Treasure Chest#a1_dun03_0	1324,8,8
-a1_dun03,109,197,0	duplicate(StarChest)	Treasure Chest#a1_dun03_1	1324,8,8
-a1_dun04,49,249,0	duplicate(StarChest)	Treasure Chest#a1_dun04_0	1324,8,8
-a1_dun04,77,175,0	duplicate(StarChest)	Treasure Chest#a1_dun04_1	1324,8,8
+a1_dun03,12,280,0	duplicate(StarChest)	Treasure Chest#a1_dun03_0	1324,8,8
+a1_dun03,16,67,0	duplicate(StarChest)	Treasure Chest#a1_dun03_1	1324,8,8
+a1_dun04,83,206,0	duplicate(StarChest)	Treasure Chest#a1_dun04_0	1324,8,8
+a1_dun04,30,250,0	duplicate(StarChest)	Treasure Chest#a1_dun04_1	1324,8,8
 a1_fild05,79,56,0	duplicate(StarChest)	Treasure Chest#a1_fild05_0	1324,8,8
 a1_fild06,188,59,0	duplicate(StarChest)	Treasure Chest#a1_fild06_0	1324,8,8
 a1_fild07,51,219,0	duplicate(StarChest)	Treasure Chest#a1_fild07_0	1324,8,8

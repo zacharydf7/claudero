@@ -369,10 +369,10 @@
    "kind": "skill unique",
    "band": "emberfall",
    "job": "Kagerou",
-   "source": "Rotscale Naga (L127), 0.06% a kill, farming a3_tide01 (drop alone: median 8.1 h, 90th percentile 27 h), or the Cash Shop",
+   "source": "Old Mudjaw (L128), 1.40% a kill, 1 on a respawn timer (drop alone: median 9.2 h, 90th percentile 30 h), or the Cash Shop",
    "sure": 28.93,
-   "median": 8.07,
-   "p90": 26.8
+   "median": 9.17,
+   "p90": 28.93
   },
   {
    "item": 61548,
@@ -380,10 +380,10 @@
    "kind": "skill unique",
    "band": "emberfall",
    "job": "Oboro",
-   "source": "Rotscale Naga (L127), 0.06% a kill, farming a3_tide01 (drop alone: median 8.1 h, 90th percentile 27 h), or the Cash Shop",
+   "source": "Old Mudjaw (L128), 1.40% a kill, 1 on a respawn timer (drop alone: median 9.2 h, 90th percentile 30 h), or the Cash Shop",
    "sure": 28.93,
-   "median": 8.07,
-   "p90": 26.8
+   "median": 9.17,
+   "p90": 28.93
   },
   {
    "item": 61551,
@@ -391,10 +391,10 @@
    "kind": "skill unique",
    "band": "emberfall",
    "job": "Rebellion",
-   "source": "Drowned Bowman (L133), 0.06% a kill, farming a3_tide02 (drop alone: median 7.8 h, 90th percentile 26 h), or the Cash Shop",
+   "source": "Wreckmother (L134), 1.50% a kill, 1 on a respawn timer (drop alone: median 21 h, 90th percentile 69 h), or the Cash Shop",
    "sure": 28.93,
-   "median": 7.83,
-   "p90": 26
+   "median": 20.89,
+   "p90": 28.93
   },
   {
    "item": 61554,
@@ -402,10 +402,10 @@
    "kind": "skill unique",
    "band": "emberfall",
    "job": "Star_Emperor",
-   "source": "Reef Swordfish (L131), 0.06% a kill, farming a3_tide02 (drop alone: median 7.8 h, 90th percentile 26 h), or the Cash Shop",
+   "source": "Stormcaller Squid (L132), 2.00% a kill, 1 on a respawn timer (drop alone: median 9.3 h, 90th percentile 30 h), or the Cash Shop",
    "sure": 28.93,
-   "median": 7.83,
-   "p90": 26
+   "median": 9.33,
+   "p90": 28.93
   },
   {
    "item": 61557,
@@ -413,9 +413,9 @@
    "kind": "skill unique",
    "band": "emberfall",
    "job": "Soul_Reaper",
-   "source": "Bog Wraith (L128), 0.06% a kill, farming a3_tide01 (drop alone: median 11 h, 90th percentile 35 h), or the Cash Shop",
+   "source": "Drowned Banyan (L129), 1.50% a kill, 1 on a respawn timer (drop alone: median 21 h, 90th percentile 69 h), or the Cash Shop",
    "sure": 28.93,
-   "median": 10.52,
+   "median": 20.89,
    "p90": 28.93
   },
   {
@@ -424,9 +424,9 @@
    "kind": "skill unique",
    "band": "emberfall",
    "job": "Soul_Reaper",
-   "source": "Bog Wraith (L128), 0.06% a kill, farming a3_tide01 (drop alone: median 11 h, 90th percentile 35 h), or the Cash Shop",
+   "source": "Drowned Banyan (L129), 1.50% a kill, 1 on a respawn timer (drop alone: median 21 h, 90th percentile 69 h), or the Cash Shop",
    "sure": 28.93,
-   "median": 10.52,
+   "median": 20.89,
    "p90": 28.93
   },
   {
@@ -435,10 +435,10 @@
    "kind": "skill unique",
    "band": "emberfall",
    "job": "Super_Novice_E",
-   "source": "Rotscale Naga (L127), 0.06% a kill, farming a3_tide01 (drop alone: median 8.1 h, 90th percentile 27 h), or the Cash Shop",
+   "source": "Mangrove Dryad (L127), 2.00% a kill, 1 on a respawn timer (drop alone: median 9.3 h, 90th percentile 30 h), or the Cash Shop",
    "sure": 28.93,
-   "median": 8.07,
-   "p90": 26.8
+   "median": 9.33,
+   "p90": 28.93
   },
   {
    "item": 61563,
@@ -446,10 +446,10 @@
    "kind": "skill unique",
    "band": "emberfall",
    "job": "Summoner",
-   "source": "Bogback Toad (L125), 0.06% a kill, farming a3_tide01 (drop alone: median 5.4 h, 90th percentile 18 h), or the Cash Shop",
+   "source": "Mangrove Dryad (L127), 2.00% a kill, 1 on a respawn timer (drop alone: median 9.3 h, 90th percentile 30 h), or the Cash Shop",
    "sure": 28.93,
-   "median": 5.38,
-   "p90": 17.87
+   "median": 9.33,
+   "p90": 28.93
   },
   {
    "item": 61515,
@@ -611,9 +611,9 @@
    "kind": "skill unique",
    "band": "glassfall",
    "job": "Kagerou",
-   "source": "Rotscale Naga (L127), 0.06% a kill, farming a3_tide01 (drop alone: median 8.1 h, 90th percentile 27 h), or the Cash Shop",
+   "source": "Old Mudjaw (L128), 1.40% a kill, 1 on a respawn timer (drop alone: median 9.2 h, 90th percentile 30 h), or the Cash Shop",
    "sure": 24.79,
-   "median": 8.07,
+   "median": 9.17,
    "p90": 24.79
   },
   {
@@ -622,9 +622,9 @@
    "kind": "skill unique",
    "band": "glassfall",
    "job": "Oboro",
-   "source": "Rotscale Naga (L127), 0.06% a kill, farming a3_tide01 (drop alone: median 8.1 h, 90th percentile 27 h), or the Cash Shop",
+   "source": "Old Mudjaw (L128), 1.40% a kill, 1 on a respawn timer (drop alone: median 9.2 h, 90th percentile 30 h), or the Cash Shop",
    "sure": 24.79,
-   "median": 8.07,
+   "median": 9.17,
    "p90": 24.79
   },
   {
@@ -633,9 +633,9 @@
    "kind": "skill unique",
    "band": "glassfall",
    "job": "Rebellion",
-   "source": "Drowned Bowman (L133), 0.06% a kill, farming a3_tide02 (drop alone: median 7.8 h, 90th percentile 26 h), or the Cash Shop",
+   "source": "Wreckmother (L134), 1.50% a kill, 1 on a respawn timer (drop alone: median 21 h, 90th percentile 69 h), or the Cash Shop",
    "sure": 24.79,
-   "median": 7.83,
+   "median": 20.89,
    "p90": 24.79
   },
   {
@@ -644,10 +644,10 @@
    "kind": "skill unique",
    "band": "glassfall",
    "job": "Star_Emperor",
-   "source": "Tideborn Kapha (L130), 0.06% a kill, farming a3_tide02 (drop alone: median 5.9 h, 90th percentile 19 h), or the Cash Shop",
+   "source": "Stormcaller Squid (L132), 2.00% a kill, 1 on a respawn timer (drop alone: median 9.3 h, 90th percentile 30 h), or the Cash Shop",
    "sure": 24.79,
-   "median": 5.87,
-   "p90": 19.5
+   "median": 9.33,
+   "p90": 24.79
   },
   {
    "item": 61557,
@@ -655,9 +655,9 @@
    "kind": "skill unique",
    "band": "glassfall",
    "job": "Soul_Reaper",
-   "source": "Bog Wraith (L128), 0.06% a kill, farming a3_tide01 (drop alone: median 11 h, 90th percentile 35 h), or the Cash Shop",
+   "source": "Drowned Banyan (L129), 1.50% a kill, 1 on a respawn timer (drop alone: median 21 h, 90th percentile 69 h), or the Cash Shop",
    "sure": 24.79,
-   "median": 10.52,
+   "median": 20.89,
    "p90": 24.79
   },
   {
@@ -666,9 +666,9 @@
    "kind": "skill unique",
    "band": "glassfall",
    "job": "Soul_Reaper",
-   "source": "Bog Wraith (L128), 0.06% a kill, farming a3_tide01 (drop alone: median 11 h, 90th percentile 35 h), or the Cash Shop",
+   "source": "Drowned Banyan (L129), 1.50% a kill, 1 on a respawn timer (drop alone: median 21 h, 90th percentile 69 h), or the Cash Shop",
    "sure": 24.79,
-   "median": 10.52,
+   "median": 20.89,
    "p90": 24.79
   },
   {
@@ -677,9 +677,9 @@
    "kind": "skill unique",
    "band": "glassfall",
    "job": "Super_Novice_E",
-   "source": "Rotscale Naga (L127), 0.06% a kill, farming a3_tide01 (drop alone: median 8.1 h, 90th percentile 27 h), or the Cash Shop",
+   "source": "Mangrove Dryad (L127), 2.00% a kill, 1 on a respawn timer (drop alone: median 9.3 h, 90th percentile 30 h), or the Cash Shop",
    "sure": 24.79,
-   "median": 8.07,
+   "median": 9.33,
    "p90": 24.79
   },
   {
@@ -688,10 +688,10 @@
    "kind": "skill unique",
    "band": "glassfall",
    "job": "Summoner",
-   "source": "Bogback Toad (L125), 0.06% a kill, farming a3_tide01 (drop alone: median 5.4 h, 90th percentile 18 h), or the Cash Shop",
+   "source": "Mangrove Dryad (L127), 2.00% a kill, 1 on a respawn timer (drop alone: median 9.3 h, 90th percentile 30 h), or the Cash Shop",
    "sure": 24.79,
-   "median": 5.38,
-   "p90": 17.87
+   "median": 9.33,
+   "p90": 24.79
   },
   {
    "item": 61515,
@@ -853,10 +853,10 @@
    "kind": "skill unique",
    "band": "tidefall",
    "job": "Kagerou",
-   "source": "Rotscale Naga (L127), 0.06% a kill, farming a3_tide01 (drop alone: median 8.1 h, 90th percentile 27 h), or the Cash Shop",
+   "source": "Old Mudjaw (L128), 1.40% a kill, 1 on a respawn timer (drop alone: median 9.2 h, 90th percentile 30 h), or the Cash Shop",
    "sure": 27.81,
-   "median": 8.07,
-   "p90": 26.8
+   "median": 9.17,
+   "p90": 27.81
   },
   {
    "item": 61548,
@@ -864,10 +864,10 @@
    "kind": "skill unique",
    "band": "tidefall",
    "job": "Oboro",
-   "source": "Rotscale Naga (L127), 0.06% a kill, farming a3_tide01 (drop alone: median 8.1 h, 90th percentile 27 h), or the Cash Shop",
+   "source": "Old Mudjaw (L128), 1.40% a kill, 1 on a respawn timer (drop alone: median 9.2 h, 90th percentile 30 h), or the Cash Shop",
    "sure": 27.81,
-   "median": 8.07,
-   "p90": 26.8
+   "median": 9.17,
+   "p90": 27.81
   },
   {
    "item": 61551,
@@ -875,10 +875,10 @@
    "kind": "skill unique",
    "band": "tidefall",
    "job": "Rebellion",
-   "source": "Drowned Bowman (L133), 0.06% a kill, farming a3_tide02 (drop alone: median 7.8 h, 90th percentile 26 h), or the Cash Shop",
+   "source": "Wreckmother (L134), 1.50% a kill, 1 on a respawn timer (drop alone: median 21 h, 90th percentile 69 h), or the Cash Shop",
    "sure": 27.81,
-   "median": 7.83,
-   "p90": 26
+   "median": 20.89,
+   "p90": 27.81
   },
   {
    "item": 61554,
@@ -886,10 +886,10 @@
    "kind": "skill unique",
    "band": "tidefall",
    "job": "Star_Emperor",
-   "source": "Reef Swordfish (L131), 0.06% a kill, farming a3_tide02 (drop alone: median 7.8 h, 90th percentile 26 h), or the Cash Shop",
+   "source": "Stormcaller Squid (L132), 2.00% a kill, 1 on a respawn timer (drop alone: median 9.3 h, 90th percentile 30 h), or the Cash Shop",
    "sure": 27.81,
-   "median": 7.83,
-   "p90": 26
+   "median": 9.33,
+   "p90": 27.81
   },
   {
    "item": 61557,
@@ -897,9 +897,9 @@
    "kind": "skill unique",
    "band": "tidefall",
    "job": "Soul_Reaper",
-   "source": "Bog Wraith (L128), 0.06% a kill, farming a3_tide01 (drop alone: median 11 h, 90th percentile 35 h), or the Cash Shop",
+   "source": "Drowned Banyan (L129), 1.50% a kill, 1 on a respawn timer (drop alone: median 21 h, 90th percentile 69 h), or the Cash Shop",
    "sure": 27.81,
-   "median": 10.52,
+   "median": 20.89,
    "p90": 27.81
   },
   {
@@ -908,9 +908,9 @@
    "kind": "skill unique",
    "band": "tidefall",
    "job": "Soul_Reaper",
-   "source": "Bog Wraith (L128), 0.06% a kill, farming a3_tide01 (drop alone: median 11 h, 90th percentile 35 h), or the Cash Shop",
+   "source": "Drowned Banyan (L129), 1.50% a kill, 1 on a respawn timer (drop alone: median 21 h, 90th percentile 69 h), or the Cash Shop",
    "sure": 27.81,
-   "median": 10.52,
+   "median": 20.89,
    "p90": 27.81
   },
   {
@@ -919,10 +919,10 @@
    "kind": "skill unique",
    "band": "tidefall",
    "job": "Super_Novice_E",
-   "source": "Rotscale Naga (L127), 0.06% a kill, farming a3_tide01 (drop alone: median 8.1 h, 90th percentile 27 h), or the Cash Shop",
+   "source": "Mangrove Dryad (L127), 2.00% a kill, 1 on a respawn timer (drop alone: median 9.3 h, 90th percentile 30 h), or the Cash Shop",
    "sure": 27.81,
-   "median": 8.07,
-   "p90": 26.8
+   "median": 9.33,
+   "p90": 27.81
   },
   {
    "item": 61563,
@@ -930,10 +930,10 @@
    "kind": "skill unique",
    "band": "tidefall",
    "job": "Summoner",
-   "source": "Bogback Toad (L125), 0.06% a kill, farming a3_tide01 (drop alone: median 5.4 h, 90th percentile 18 h), or the Cash Shop",
+   "source": "Mangrove Dryad (L127), 2.00% a kill, 1 on a respawn timer (drop alone: median 9.3 h, 90th percentile 30 h), or the Cash Shop",
    "sure": 27.81,
-   "median": 5.38,
-   "p90": 17.87
+   "median": 9.33,
+   "p90": 27.81
   },
   {
    "item": 61173,
