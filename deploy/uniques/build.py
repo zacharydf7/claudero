@@ -161,6 +161,9 @@ def aegis(name):
 
 # An endgame unique (tier 5) costs about 40 hours of a third-class band's Marks (PROGRESSION.md, portal/src/calc).
 ENDGAME_PRICE = 525
+# A shadow set piece: a set's three pieces take about 40 hours of the band's Marks left for chase items (PROGRESSION.md,
+# portal/src/calc/pace.ts shadowSetTimes).
+SHADOW_PRICE = 200
 
 
 def price(level):
@@ -929,7 +932,8 @@ def write_cash():
         tab = 'weapon' if base['Type'] == 'Weapon' else (
             'accessory' if 'Accessory' in ''.join(base['Locations']) else 'armor')
         items.append((aegis(u.name), tab, price(u.level)))
-    items += [(aegis(p.name), 'set', price(s.level)) for s in SETS for p in s.pieces]
+    items += [(aegis(p.name), 'set', SHADOW_PRICE if equip_db()[p.base]['Type'].lower() == 'shadowgear'
+               else price(s.level)) for s in SETS for p in s.pieces]
     # Every unique's entry goes, so one made exclusive leaves the shop.
     names = {name for name, _, _ in items} | {aegis(u.name) for u in UNIQUES}
     text = re.sub(r'      - Item: (\w+)\n        Price: \d+\n',

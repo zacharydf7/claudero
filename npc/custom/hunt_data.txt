@@ -5781,62 +5781,62 @@ OnInit:
 		"Tier 5 Celestial set piece",
 		"Elites and bosses of level 125 and up.",
 		"Easiest: Memory Rift: Manuk Field 2 (Act 5, power 3276), Stormtide Coast (Act 3, power 3303), Rotmire Mangrove (Act 3, power 3324).",
-		"Also in the Cash Shop for 525 Marks.";
+		"Also in the Cash Shop for 200 Marks.";
 	setarray $@Hunt_62048$,
 		"Tier 5 Celestial set piece",
 		"Elites and bosses of level 125 and up.",
 		"Easiest: Memory Rift: Manuk Field 2 (Act 5, power 3276), Stormtide Coast (Act 3, power 3303), Rotmire Mangrove (Act 3, power 3324).",
-		"Also in the Cash Shop for 525 Marks.";
+		"Also in the Cash Shop for 200 Marks.";
 	setarray $@Hunt_62049$,
 		"Tier 5 Celestial set piece",
 		"Elites and bosses of level 125 and up.",
 		"Easiest: Memory Rift: Manuk Field 2 (Act 5, power 3276), Stormtide Coast (Act 3, power 3303), Rotmire Mangrove (Act 3, power 3324).",
-		"Also in the Cash Shop for 525 Marks.";
+		"Also in the Cash Shop for 200 Marks.";
 	setarray $@Hunt_62050$,
 		"Tier 5 Celestial set piece",
 		"Elites and bosses of level 125 and up.",
 		"Easiest: Memory Rift: Manuk Field 2 (Act 5, power 3276), Stormtide Coast (Act 3, power 3303), Rotmire Mangrove (Act 3, power 3324).",
-		"Also in the Cash Shop for 525 Marks.";
+		"Also in the Cash Shop for 200 Marks.";
 	setarray $@Hunt_62051$,
 		"Tier 5 Celestial set piece",
 		"Elites and bosses of level 125 and up.",
 		"Easiest: Memory Rift: Manuk Field 2 (Act 5, power 3276), Stormtide Coast (Act 3, power 3303), Rotmire Mangrove (Act 3, power 3324).",
-		"Also in the Cash Shop for 525 Marks.";
+		"Also in the Cash Shop for 200 Marks.";
 	setarray $@Hunt_62052$,
 		"Tier 5 Celestial set piece",
 		"Elites and bosses of level 125 and up.",
 		"Easiest: Memory Rift: Manuk Field 2 (Act 5, power 3276), Stormtide Coast (Act 3, power 3303), Rotmire Mangrove (Act 3, power 3324).",
-		"Also in the Cash Shop for 525 Marks.";
+		"Also in the Cash Shop for 200 Marks.";
 	setarray $@Hunt_62053$,
 		"Tier 5 Celestial set piece",
 		"Elites and bosses of level 125 and up.",
 		"Easiest: Memory Rift: Manuk Field 2 (Act 5, power 3276), Stormtide Coast (Act 3, power 3303), Rotmire Mangrove (Act 3, power 3324).",
-		"Also in the Cash Shop for 525 Marks.";
+		"Also in the Cash Shop for 200 Marks.";
 	setarray $@Hunt_62054$,
 		"Tier 5 Celestial set piece",
 		"Elites and bosses of level 125 and up.",
 		"Easiest: Memory Rift: Manuk Field 2 (Act 5, power 3276), Stormtide Coast (Act 3, power 3303), Rotmire Mangrove (Act 3, power 3324).",
-		"Also in the Cash Shop for 525 Marks.";
+		"Also in the Cash Shop for 200 Marks.";
 	setarray $@Hunt_62055$,
 		"Tier 5 Celestial set piece",
 		"Elites and bosses of level 125 and up.",
 		"Easiest: Memory Rift: Manuk Field 2 (Act 5, power 3276), Stormtide Coast (Act 3, power 3303), Rotmire Mangrove (Act 3, power 3324).",
-		"Also in the Cash Shop for 525 Marks.";
+		"Also in the Cash Shop for 200 Marks.";
 	setarray $@Hunt_62056$,
 		"Tier 5 Celestial set piece",
 		"Elites and bosses of level 125 and up.",
 		"Easiest: Memory Rift: Manuk Field 2 (Act 5, power 3276), Stormtide Coast (Act 3, power 3303), Rotmire Mangrove (Act 3, power 3324).",
-		"Also in the Cash Shop for 525 Marks.";
+		"Also in the Cash Shop for 200 Marks.";
 	setarray $@Hunt_62057$,
 		"Tier 5 Celestial set piece",
 		"Elites and bosses of level 125 and up.",
 		"Easiest: Memory Rift: Manuk Field 2 (Act 5, power 3276), Stormtide Coast (Act 3, power 3303), Rotmire Mangrove (Act 3, power 3324).",
-		"Also in the Cash Shop for 525 Marks.";
+		"Also in the Cash Shop for 200 Marks.";
 	setarray $@Hunt_62058$,
 		"Tier 5 Celestial set piece",
 		"Elites and bosses of level 125 and up.",
 		"Easiest: Memory Rift: Manuk Field 2 (Act 5, power 3276), Stormtide Coast (Act 3, power 3303), Rotmire Mangrove (Act 3, power 3324).",
-		"Also in the Cash Shop for 525 Marks.";
+		"Also in the Cash Shop for 200 Marks.";
 	setarray $@Hunt_63001$,
 		"Card",
 		"Webwood Weaver, 0.1%, in Webwood (Act 3, power 1017).";

@@ -136,14 +136,16 @@ function	script	F_LootGear	{
 	return .@item;
 }
 
-// F_ChaseItem <tier>, <monster level>, <set>: picks a unique (or a set piece, when <set> is true) of the tier that a
-// monster of the level drops, and returns its ID, or 0 when there is none. .SmartLoot percent of the time it picks
-// from those the attached player's job can wear, if there are any.
+// F_ChaseItem <tier>, <monster level>, <kind>: picks a unique (<kind> 0 or false), a set piece (1 or true) or a shadow
+// gear piece (2) of the tier that a monster of the level drops, and returns its ID, or 0 when there is none.
+// .SmartLoot percent of the time it picks from those the attached player's job can wear, if there are any.
 function	script	F_ChaseItem	{
 	// Looping over every unique can take more jumps than one script run allows (check_gotocount).
 	freeloop(1);
-	.@first = getarg(2) ? getvariableofnpc(.ChaseSets, "Loot") : 0;
-	.@last = getarg(2) ? getarraysize(getvariableofnpc(.Chase, "Loot")) : getvariableofnpc(.ChaseSets, "Loot");
+	setarray .@bounds, 0, getvariableofnpc(.ChaseSets, "Loot"), getvariableofnpc(.ChaseShadow, "Loot"),
+		getarraysize(getvariableofnpc(.Chase, "Loot"));
+	.@first = .@bounds[getarg(2)];
+	.@last = .@bounds[getarg(2) + 1];
 	for (.@i = .@first; .@i < .@last; .@i++) {
 		.@item = getelementofarray(getvariableofnpc(.Chase, "Loot"), .@i);
 		if (getelementofarray(getvariableofnpc(.ChaseTier, "Loot"), .@i) != getarg(0)
@@ -386,14 +388,23 @@ S_Roll:
 		}
 		if (.SetLow[.@t] && .@level >= .SetLow[.@t] && rand(1000000) < .@chance * .SetRate / 100) {
 			.@setitem = callfunc("F_ChaseItem", .@t, .@level, true);
-			// Shadow gear comes only from elites, bosses and MVPs (PROGRESSION.md).
-			if (getiteminfo(.@setitem, ITEMINFO_TYPE) == IT_SHADOWGEAR && .@elite != 1 && !.@boss && !.@mvp)
-				.@setitem = 0;
-			if (.@setitem) {
-				makeitem2 callfunc("F_RandomSlots", .@setitem), 1, "this", .@x, .@y, 0, 0, 0, 0, 0, 0, 0, true, .@owner,
-					max(1, .@chance / 100);
-				callfunc "F_ChaseFound", .@setitem, .@t, true;
-			}
+			makeitem2 callfunc("F_RandomSlots", .@setitem), 1, "this", .@x, .@y, 0, 0, 0, 0, 0, 0, 0, true, .@owner,
+				max(1, .@chance / 100);
+			callfunc "F_ChaseFound", .@setitem, .@t, true;
+		}
+	}
+
+	// Shadow gear (PROGRESSION.md, "It's found by playing"): an elite, a mini-boss or an MVP rolls once for a piece of
+	// the tier its level reaches, at .ShadowChance for its kind. Other monsters never drop it. Item Find raises it.
+	.@kind = .@mvp ? 2 : (.@boss ? 1 : (.@elite == 1 ? 0 : -1));
+	.@t = callsub(S_ChaseTier, .@level);
+	if (.@kind >= 0 && .ShadowLow[.@t] && .@level >= .ShadowLow[.@t]) {
+		// Its own if: rAthena evaluates every operand, and index -1 would end the script.
+		.@chance = .ShadowChance[.@kind] * .@chaseboost / 100;
+		if (rand(1000000) < .@chance) {
+			.@shadow = callfunc("F_ChaseItem", .@t, .@level, 2);
+			makeitem2 .@shadow, 1, "this", .@x, .@y, 0, 0, 0, 0, 0, 0, 0, true, .@owner, max(1, .@chance / 100);
+			callfunc "F_ChaseFound", .@shadow, .@t, true;
 		}
 	}
 
@@ -546,6 +557,9 @@ OnInit:
 	setarray .BossChase, 0, 0, 15000, 10000, 2500, 5000;	// mini-bosses: immune to status effects, not MVPs or crowds
 	setarray .MvpChase, 0, 0, 0, 40000, 15000, 20000;
 	.SetRate = 100;	// percent of a tier's chance, for its set pieces
+	// Out of 1000000, for an elite, a mini-boss and an MVP (a Memory Instance's loot boss counts as one of the last
+	// two): about 20 hours of a band's field elites to a full shadow set, the median of PROGRESSION.md's pace.
+	setarray .ShadowChance, 80000, 150000, 300000;
 	.SmartLoot = 60;	// percent of drops picked from what the finder's job can wear
 	setarray .Uniques,        61001, 61002, 61003, 61004, 61005, 61006, 61007, 61008, 61009, 61010, 61011, 61012, 61013,
 		61014, 61015, 61016, 61017, 61018, 61019, 61020, 61021, 61022, 61023, 61024, 61025, 61026, 61027, 61028,
@@ -957,9 +971,10 @@ OnInit:
 		   20,    20,    50,    50,    50,    50,    50,    50,    50,    50,    75,    75,    75,    75,    75,
 		   75,    75,    75,   125,   125,   125,   125,   125,   125,   125,   125,   125,   125,   125,   125;
 
-	// .Chase holds every unique except the exclusive ones, then, from index .ChaseSets on, the set pieces, each with its
-	// minimum monster level (.ChaseLevel) and tier (.ChaseTier). .UniqueLow and .SetLow hold each tier's lowest minimum
-	// level. Building it takes more loop steps than the script engine's runaway-loop guard allows, so lift the guard.
+	// .Chase holds every unique except the exclusive ones, then, from index .ChaseSets on, the set pieces, and from
+	// .ChaseShadow on the shadow gear pieces, each with its minimum monster level (.ChaseLevel) and tier (.ChaseTier).
+	// .UniqueLow, .SetLow and .ShadowLow hold each tier's lowest minimum level. Building it takes more loop steps than
+	// the script engine's runaway-loop guard allows, so lift the guard.
 	freeloop(1);
 	deletearray .Chase;
 	for (.@i = 0; .@i < getarraysize(.Uniques); .@i++) {
@@ -970,7 +985,12 @@ OnInit:
 	}
 	.ChaseSets = getarraysize(.Chase);
 	for (.@i = 0; .@i < getarraysize(.SetItems); .@i++)
-		callsub S_AddChase, .SetItems[.@i], .SetItemMinLevel[.@i], .SetLow;
+		if (getiteminfo(.SetItems[.@i], ITEMINFO_TYPE) != IT_SHADOWGEAR)
+			callsub S_AddChase, .SetItems[.@i], .SetItemMinLevel[.@i], .SetLow;
+	.ChaseShadow = getarraysize(.Chase);
+	for (.@i = 0; .@i < getarraysize(.SetItems); .@i++)
+		if (getiteminfo(.SetItems[.@i], ITEMINFO_TYPE) == IT_SHADOWGEAR)
+			callsub S_AddChase, .SetItems[.@i], .SetItemMinLevel[.@i], .ShadowLow;
 	freeloop(0);
 
 	// Gear, dropped unidentified (a Magnifier reveals its bonuses). Each base item has a tier from its shop price

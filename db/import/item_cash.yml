@@ -593,6 +593,30 @@ Body:
         Price: 200
       - Item: Sharpshooters_Boots
         Price: 200
+      - Item: Warcry_Shadow_Armor
+        Price: 200
+      - Item: Warcry_Shadow_Shoes
+        Price: 200
+      - Item: Warcry_Shadow_Earring
+        Price: 200
+      - Item: Spellweave_Shadow_Armor
+        Price: 200
+      - Item: Spellweave_Shadow_Shoes
+        Price: 200
+      - Item: Spellweave_Shadow_Earring
+        Price: 200
+      - Item: Bastion_Shadow_Pendant
+        Price: 200
+      - Item: Bastion_Shadow_Armor
+        Price: 200
+      - Item: Bastion_Shadow_Shoes
+        Price: 200
+      - Item: Mending_Shadow_Weapon
+        Price: 200
+      - Item: Mending_Shadow_Shield
+        Price: 200
+      - Item: Mending_Shadow_Shoes
+        Price: 200
       - Item: Nightstalkers_Patch
         Price: 250
       - Item: Nightstalkers_Coat
@@ -639,30 +663,6 @@ Body:
         Price: 425
       - Item: Wraithwalkers_Brooch
         Price: 425
-      - Item: Warcry_Shadow_Armor
-        Price: 525
-      - Item: Warcry_Shadow_Shoes
-        Price: 525
-      - Item: Warcry_Shadow_Earring
-        Price: 525
-      - Item: Spellweave_Shadow_Armor
-        Price: 525
-      - Item: Spellweave_Shadow_Shoes
-        Price: 525
-      - Item: Spellweave_Shadow_Earring
-        Price: 525
-      - Item: Bastion_Shadow_Pendant
-        Price: 525
-      - Item: Bastion_Shadow_Armor
-        Price: 525
-      - Item: Bastion_Shadow_Shoes
-        Price: 525
-      - Item: Mending_Shadow_Weapon
-        Price: 525
-      - Item: Mending_Shadow_Shield
-        Price: 525
-      - Item: Mending_Shadow_Shoes
-        Price: 525
   # Shards
   - Tab: Permanent
     Items:

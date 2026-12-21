@@ -6,11 +6,12 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { BANDS, type Benchmark } from "./benchmark.ts";
 import { Game } from "./game.ts";
 import {
-  exclusiveTimes, hours, killsPerHour, materialRows, PACE, refineTimes, relicTimes, skillUniqueTimes,
+  exclusiveTimes, hours, killsPerHour, materialRows, PACE, refineTimes, relicTimes, shadowSetTimes, skillUniqueTimes,
 } from "./pace.ts";
 import { marksIncome, MARKS, MARKS_SOURCES, type MarksSource } from "./marks.ts";
 import { loadRelics } from "../relics.ts";
 import { hasOwnTimes, loadRuns, runMinutes } from "./runs.ts";
+import { SHADOW_SETS } from "./shadow.ts";
 
 const game = Game.load();
 const benchmarks: Benchmark[] = JSON.parse(readFileSync(new URL("benchmarks.json", import.meta.url), "utf8"));
@@ -23,6 +24,12 @@ const exclusives = exclusiveTimes(game, benchmarks, runs, relics);
 const relicRewards = relicTimes(game, runs, relics);
 const materials = materialRows(game, benchmarks);
 const refines = refineTimes(game, materials);
+const shadows = SHADOW_SETS.map(({ name, band: key, items }) => {
+  const { chase } = marks.find((row) => row.band === key)!;
+  const { drop, sure } = shadowSetTimes(game, benchmarks, BANDS.find((band) => band.key === key)!, items,
+    chase.price / chase.hours);
+  return { name, band: key, ...drop, sure };
+});
 const finite = (value: number) => Number.isFinite(value) ? Math.round(value * 100) / 100 : null;
 writeFileSync(new URL("pace.json", import.meta.url), JSON.stringify({
   assumptions: PACE,
@@ -30,6 +37,7 @@ writeFileSync(new URL("pace.json", import.meta.url), JSON.stringify({
     sure: c.sure === undefined ? undefined : finite(c.sure) })),
   relics: relicRewards.map((r) => ({ ...r, hours: finite(r.hours) })),
   refines: refines.map((r) => ({ ...r, median: finite(r.median), p90: finite(r.p90) })),
+  shadows: shadows.map((s) => ({ ...s, median: finite(s.median), p90: finite(s.p90), sure: finite(s.sure) })),
   marks: marks.map(({ band, sources, perHour, chase }) => ({ band, perHour: finite(perHour),
     chase: { ...chase, hours: finite(chase.hours) },
     sources: Object.fromEntries(Object.entries(sources).map(([source, value]) => [source, finite(value)])) })),
@@ -59,6 +67,9 @@ for (const c of [...exclusives].sort((a, b) => a.median - b.median)) {
   lines.push(`| ${c.name} | ${c.kind} | ${hours(c.median)} | ${hours(c.p90)} | ` +
     `${c.sure === undefined ? "-" : hours(c.sure)} | ${c.source} |`);
 }
+lines.push("", "## Shadow sets (field elites, or Marks)", "", "| Band | Set | Median | 90th percentile | Cash Shop |",
+  "| --- | --- | --- | --- | --- |", ...shadows.map((s) =>
+    `| ${bandName(s.band)} | ${s.name} | ${hours(s.median)} | ${hours(s.p90)} | ${hours(s.sure)} |`));
 lines.push("", "## Relics", "", "| Instance | Minutes a run | Reward | Clears | Hours |", "| --- | --- | --- | --- | --- |",
   ...relicRewards.map((r) => {
     const { run } = relics.find((i) => i.instance === r.instance)!;

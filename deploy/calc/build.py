@@ -22,7 +22,8 @@ Loader = getattr(yaml, 'CSafeLoader', yaml.SafeLoader)
 
 # The battle settings the calculator and the pace simulation read.
 BATTLE_SETTINGS = ('max_aspd', 'max_third_aspd', 'max_extended_aspd', 'max_summoner_aspd', 'item_rate_equip',
-                   'item_rate_equip_boss', 'item_rate_equip_mvp', 'item_rate_card', 'agi_penalty_count', 'agi_penalty_num')
+                   'item_rate_equip_boss', 'item_rate_equip_mvp', 'item_rate_card', 'agi_penalty_count',
+                   'agi_penalty_num', 'elite_chance', 'elite_minion_min', 'elite_minion_max')
 
 # What each hit of a field monster's attack skill deals: % of ATK (MATK for magic) at level 1, and what each further
 # level adds (calculateSkillRatio in src/map/skills). The build stops at an attack that isn't here.

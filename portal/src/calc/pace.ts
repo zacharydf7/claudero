@@ -151,6 +151,41 @@ function pickChance(game: Game, unique: Unique, level: number, job: string, char
   return (wearable ? smart / wear.length : 0) + (1 - smart) / pool.length;
 }
 
+/**
+ * The hours to a full shadow set (PROGRESSION.md, phase 3b). From drops: the median player's field kills in the band,
+ * of which elites (elite_chance in 10000 spawns, each with its minions) roll at loot.txt's .ShadowChance for one of the
+ * shadow pieces a monster of the band's level drops, until every piece of the set has dropped. Every piece fits every
+ * class, so .SmartLoot doesn't change the pick. Sure: the pieces' Cash Shop price at `marks` an hour, the band's Marks
+ * left for chase items once small purchases are paid (as marksIncome's chase hours count them).
+ */
+export function shadowSetTimes(game: Game, benchmarks: Benchmark[], band: Band, set: readonly number[], marks: number,
+  seed = set[0]): { drop: Times; sure: number } {
+  const { elite_chance: eliteChance, elite_minion_min: fewest, elite_minion_max: most } = game.data.battle;
+  const share = eliteChance / 10000;
+  const elitesPerHour = killsPerHour(benchmarks, band) * share / (1 + share * (fewest + most) / 2);
+  const chance = setting(game, "ShadowChance")[0] / 1e6;
+  const level = game.monster(band.reference).level ?? 1;
+  const levels = setting(game, "SetItemMinLevel");
+  const pool = setting(game, "SetItems")
+    .filter((id, i) => levels[i] <= level && game.item(id).type?.toLowerCase() === "shadowgear");
+  const sure = set.reduce((sum, id) => sum + (game.data.loot.cash[String(id)] ?? 0), 0) / marks;
+  if (!chance || !elitesPerHour || set.some((id) => !pool.includes(id))) {
+    return { drop: { median: Infinity, p90: Infinity }, sure };
+  }
+  const rand = random(seed);
+  const drops: number[] = [];
+  for (let trial = 0; trial < PACE.trials; trial++) {
+    const missing = new Set(set);
+    let elites = 0;
+    while (missing.size) {
+      elites++;
+      if (rand() < chance) missing.delete(pool[Math.floor(rand() * pool.length)]);
+    }
+    drops.push(elites / elitesPerHour);
+  }
+  return { drop: percentiles(drops), sure };
+}
+
 /** The hours to a drop, `sure` hours of saving up at most. */
 const orSure = (drop: Times, sure?: number): Times => sure === undefined ? drop
   : { median: Math.min(drop.median, sure), p90: Math.min(drop.p90, sure) };

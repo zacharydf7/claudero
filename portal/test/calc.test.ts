@@ -17,7 +17,8 @@ import { marksIncome } from "../src/calc/marks.ts";
 import { SKILLS } from "../src/calc/skills.ts";
 import { LAYERS, layerValues } from "../src/calc/layers.ts";
 import { runScript, type BonusCall, type ScriptContext } from "../src/calc/script.ts";
-import { geometricTimes, materialRows, refineNeed, refineTimes, relicTimes } from "../src/calc/pace.ts";
+import { geometricTimes, materialRows, refineNeed, refineTimes, relicTimes, shadowSetTimes } from "../src/calc/pace.ts";
+import { SHADOW_SETS } from "../src/calc/shadow.ts";
 import { loadCrafting, stepValue } from "../src/crafting.ts";
 import { loadItemUses } from "../src/items.ts";
 import { loadRelics } from "../src/relics.ts";
@@ -728,6 +729,19 @@ test("mythicPowers_ShouldAverageOneAndAHalfTimesTheBestUniqueBuild_WhenSavedForT
     const average = ratios.reduce((sum, ratio) => sum + ratio, 0) / ratios.length;
     assert.ok(average >= 1.4 && average <= 1.6, `${item}: ${average} on average`);
     assert.ok(Math.min(...ratios) >= 1.25 && Math.max(...ratios) <= 2, `${item}: ${ratios}`);
+  }
+});
+
+test("shadowSetTimes_ShouldTakeAbout20HoursFromDropsAnd40FromMarks_WhenGivenEachTidefallSet", () => {
+  // PROGRESSION.md, phase 3b: about 20 hours of band play to a full set from drops, about 40 from Marks alone.
+  const benchmarks = readJson("./benchmarks.json");
+  const marks = marksIncome(game, benchmarks);
+  for (const { name, band: key, items } of SHADOW_SETS) {
+    const band = BANDS.find((b) => b.key === key)!;
+    const { chase } = marks.find((row) => row.band === key)!;
+    const { drop, sure } = shadowSetTimes(game, benchmarks, band, items, chase.price / chase.hours);
+    assert.ok(drop.median >= 15 && drop.median <= 25, `${name}: ${drop.median} h from drops`);
+    assert.ok(sure >= 35 && sure <= 45, `${name}: ${sure} h from Marks`);
   }
 });
 

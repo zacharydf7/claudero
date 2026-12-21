@@ -542,10 +542,17 @@ def loot(tables):
     for item in skill_catalysts():
         tables.sources[item].append(row('Monsters', 'Any map', note='from elites, mini-bosses and MVPs only'))
     exclusive = {int(n) for n in re.findall(r'\.Exclusive\[(\d+)\] = 1;', body)}
+    items, _ = hunt.item_table()
+    elite, boss, mvp = (chance(odds // 100) for odds in array(body, 'ShadowChance'))
     for kind in ('Unique', 'SetItem'):
         for item, low in zip(array(body, kind + 's'), array(body, kind + 'MinLevel')):
-            if item not in exclusive:
-                tables.sources[item].append(row('Monsters', 'Any map', note=f'a rare drop from {levels(low, 999)}'))
+            if item in exclusive:
+                continue
+            note = f'a rare drop from {levels(low, 999)}'
+            if kind == 'SetItem' and items[item].get('Type') == 'ShadowGear':
+                note = (f'{elite} from elites, {boss} from mini-bosses and {mvp} from MVPs among {levels(low, 999)}; '
+                        'never from other monsters')
+            tables.sources[item].append(row('Monsters', 'Any map', note=note))
 
 
 def cash_shop(tables):
