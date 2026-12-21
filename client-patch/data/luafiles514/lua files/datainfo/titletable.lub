@@ -54,7 +54,8 @@ title_tbl = {
 	[1046] = "King Maker",
 	-- Custom (db/import/achievement_db.yml)
 	[1100] = "Twice-Born",
-	[1101] = "Captain's Oath"
+	[1101] = "Captain's Oath",
+	[1102] = "Moonbreaker"
 }
 
 GetTitleString = function(titleID)

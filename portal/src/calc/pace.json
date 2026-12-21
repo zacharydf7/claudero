@@ -979,9 +979,9 @@
    "item": 61178,
    "name": "Moonlit Lady's Veil",
    "kind": "exclusive",
-   "source": "Moonlit Lady (L36), 4.00% a kill, 1 on a respawn timer",
-   "median": 2.05,
-   "p90": 6.89
+   "source": "Moonlit Lady (L38), 6.00% a kill, 1 on a respawn timer",
+   "median": 4.7,
+   "p90": 14.88
   },
   {
    "item": 61179,

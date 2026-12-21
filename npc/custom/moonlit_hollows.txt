@@ -1,13 +1,16 @@
 //===== Moonlit Hollows ======================================
 //= What happens on the Moonlit Hollows' four floors (a1_dun01 to a1_dun04, act1.txt), the flooded grotto, the sunken
 //= gaol, the moon shrine and the Lady's court (#203): the guardians' warned attacks and calls, the Mire Kappas' bow,
-//= the Moon Acolytes' blessing, the Moon Jellies' glow, the Moon-touched elites and each floor's moments. The
-//= monsters' own skills are in db/import/mob_skill_db.txt.
+//= the Moon Acolytes' blessing, the Moon Jellies' glow, the Moon-touched elites, the Moonlit Lady's three phases and
+//= each floor's moments. The monsters' own skills are in db/import/mob_skill_db.txt.
 //============================================================
 
 // F_HollowsKill (a kill hook, killhook.txt): a Moon Jelly's dying glow uncovers the Silt Crabs buried within 5 cells,
-// a Moon-touched elite drops a Moon Shard and leaves a pool of moonlight where it fell (MoonlitHollows::S_Pool), and
-// the killer's party gets the side quests' credit for a Mire Kappa beaten mid-bow and a Moon-touched Funeral Puppet.
+// a Moon-touched elite drops a Moon Shard and leaves a pool of moonlight where it fell (MoonlitHollows::S_Pool), the
+// Moonlit Lady always drops her Lady's Moon Hairpin (here, so no drop rate cap or level penalty can cut it), and
+// the killer's party gets the side quests' credit for a Mire Kappa beaten mid-bow and a Moon-touched Funeral Puppet
+// and, the first time each beats the Moonlit Lady, the title Moonbreaker (achievement 290003) and 2,500 Legacy XP once
+// per account.
 function	script	F_HollowsKill	{
 	.@map$ = strcharinfo(3);
 	.@f = inarray($@HollowsMaps$, .@map$);
@@ -29,7 +32,8 @@ function	script	F_HollowsKill	{
 	}
 	.@bowed = getarg(0) == 31010 && gettimetick(2) < getvariableofnpc(getd(".KappaEnd" + killedgid), "MoonlitHollows");
 	.@puppet = getarg(0) == 31068 && getarg(3) == 1;
-	if (.@bowed || .@puppet) {
+	.@lady = getarg(0) == 31001;
+	if (.@bowed || .@puppet || .@lady) {
 		for (.@i = 0; .@i < getarg(5); .@i++) {
 			attachrid getelementofarray(getarg(4), .@i);
 			if (.@bowed && checkquest(91067) == 1 && A1Bows < 3) {
@@ -42,9 +46,18 @@ function	script	F_HollowsKill	{
 				questinfo_refresh;
 				dispbottom "The Moon-touched puppet's strings go slack. Its dance is over.", 0xAACCFF;
 			}
+			if (.@lady && !achievementexists(290003)) {
+				achievementcomplete 290003;
+				callfunc "F_AreaLegacy", "#HollowsLegacy", 256, 2500, "the Moonlit Lady";
+				dispbottom "As she fades, the Moonlit Lady whispers: \"Foolish child. The moon was never mine to " +
+					"command.\"", 0xAACCFF;
+				dispbottom "You've earned the title Moonbreaker: claim it in your achievements window.", 0xAACCFF;
+			}
 		}
 		attachrid getelementofarray(getarg(4), 0);
 	}
+	if (.@lady)
+		makeitem 60468, 1, "this", .@x, .@y, false, getcharid(0);	// Lady's Moon Hairpin
 	if (getarg(3) == 1) {
 		makeitem 60437, 1, "this", .@x, .@y, false, getcharid(0);	// Moon Shard
 		$@HollowsPoolX[.@f] = .@x;
@@ -72,6 +85,21 @@ OnInit:
 	.SpillLasts = 10;	// how long a kappa hit while bowing fights at half attack
 	.StepEvery = 10;	// seconds between a Moon-touched elite's steps
 	.PoolHeal = 2;	// the percent of Max HP and SP a pool of moonlight heals a second
+	.LadyX = 55;	// where the Moonlit Lady comes down from her dais
+	.LadyY = 240;
+	.DaisX = 49;
+	.DaisY = 247;
+	setarray .LanternX, 38, 58, 38, 58;	// her four moon lanterns, at the court's corners
+	setarray .LanternY, 254, 254, 237, 237;
+	.SwornCut = 15;	// the percent of her damage each Lady's Sworn within 9 cells turns aside
+	.SwornMax = 60;
+	.MoonfallFor = 60;	// seconds to break her lanterns before she drinks their light
+	.MoonfallHeal = 10;	// the percent of Max HP she heals then
+	.FoxfireEvery = 10;	// seconds between each lantern's Foxfires
+	.FoxfireMost = 8;	// the most Foxfires around her court at once
+	.RingEvery = 12;	// seconds between her true form's rings of foxfire
+	.RingHurt = 25;
+	.FoxEvery = 30;	// seconds between her true form's Moon Foxes
 
 	// Each floor's moments: what the player notices, and the sound that goes with it ("" for none).
 	setarray .Say0$, "Water drips somewhere in the dark.", "A shaft of moonlight sweeps slowly across the water.",
@@ -102,6 +130,8 @@ OnTimer1000:
 			callsub S_Deadeye;
 		else if (.@f == 2)
 			callsub S_Crypt;
+		else
+			callsub S_Lady;
 		callsub S_Floor, .@f;
 		if ($@HollowsPoolEnd[.@f] > .@now)
 			callsub S_Pool, .@f;
@@ -465,6 +495,204 @@ S_Crypt:
 	unittalk .Crypt, "Crypt Warden : *raises its hammer high*";
 	return;
 
+// S_Lady: the Moonlit Lady's fight in three phases. Each Lady's Sworn within 9 cells of her turns aside .SwornCut% of
+// the damage she takes, up to .SwornMax% (she heals that share back each second). Below 60% HP she rises onto her
+// dais, out of reach, and lights four moon lanterns (S_Moonfall). Below 30% she shows her true form: she attacks
+// faster, a ring of foxfire erupts around her every .RingEvery seconds, two seconds after a red mark warns of it, and
+// two Moon Foxes join her every .FoxEvery seconds.
+S_Lady:
+	.@map$ = .Maps$[3];
+	.@last = .Lady;
+	.Lady = callfunc("F_Boss", .@map$, 31001);
+	if (!.Lady)
+		return;
+	getunitdata .Lady, .@d;
+	if (.Lady != .@last || .@d[UMOB_HP] <= 0) {
+		callfunc "F_BroodLeft", .@last, true;
+		callsub S_Lanterns, false;
+		// One left on her dais when another takes her place (a tomb's) gets back her moves and her hurt.
+		if (.Moonfall == 1 && .@last && unitexists(.@last)) {
+			setunitdata .@last, UMOB_MODE, .LadyMode;
+			setunitdata .@last, UMOB_DMGIMMUNE, 0;
+		}
+		.Moonfall = 0;
+		.TrueForm = false;
+		.Shielded = false;
+		.RingWarn = 0;
+		.LadyHp = 0;
+	}
+	if (.@d[UMOB_HP] <= 0)
+		return;
+	.@now = gettimetick(2);
+	.@hp = .@d[UMOB_HP];
+	if (.LadyHp && .@hp < .LadyHp) {
+		.@sworn = callsub(S_MobsNear, 31169, .@d[UMOB_X], .@d[UMOB_Y], 9);
+		.@cut = min(.@sworn * .SwornCut, .SwornMax);
+		if (.@cut) {
+			.@hp += (.LadyHp - .@hp) * .@cut / 100;
+			setunitdata .Lady, UMOB_HP, .@hp;
+			if (!.Shielded) {
+				.Shielded = true;
+				unittalk .Lady, "Moonlit Lady : My Sworn stand with me. Your blows can't reach me through them.";
+			}
+		}
+	}
+	.LadyHp = .@hp;
+	if (.Moonfall == 1) {
+		callsub S_Moonfall;
+		return;
+	}
+	if (.RingWarn && .@now >= .RingWarn) {
+		.RingWarn = 0;
+		specialeffect EF_FIREPILLARBOMB, AREA, "#hlring";
+		callfunc "F_Burst", .@map$, .RingX, .RingY, 3, .RingHurt,
+			"Foxfire erupts around the Moonlit Lady! Step away when the ground glows red.";
+	}
+	.@target = .@d[UMOB_TARGETID];
+	if (!.@target)
+		return;
+	if (getunittype(.@target) != BL_PC)
+		return;
+	.@pct = .@hp * 100 / .@d[UMOB_MAXHP];
+	if (.@pct < 60 && !.Moonfall) {
+		.Moonfall = 1;
+		.LadyMode = .@d[UMOB_MODE];
+		setunitdata .Lady, UMOB_MODE, .LadyMode & ~(MD_CANMOVE | MD_CANATTACK);
+		setunitdata .Lady, UMOB_DMGIMMUNE, 1;
+		unitwarp .Lady, .@map$, .DaisX, .DaisY;
+		unittalk .Lady, "Moonlit Lady : Dance for me, little ones. The moon is rising.";
+		mapannounce .@map$, "The Moonlit Lady rises onto her dais and lights four moon lanterns! Break them all " +
+			"within a minute.", bc_map, 0xAACCFF;
+		callsub S_Lanterns, true;
+		return;
+	}
+	if (.@pct < 30 && .Moonfall == 2 && !.TrueForm) {
+		.TrueForm = true;
+		setunitdata .Lady, UMOB_ADELAY, .@d[UMOB_ADELAY] * 7 / 10;
+		setunitdata .Lady, UMOB_AMOTION, .@d[UMOB_AMOTION] * 7 / 10;
+		unittalk .Lady, "Moonlit Lady : Enough. See me as I truly am.";
+		mapannounce .@map$, "The Moonlit Lady casts off her disguise and shows all nine tails!", bc_map, 0xAACCFF;
+		.RingAt = .@now + .RingEvery;
+		.FoxAt = .@now;
+	}
+	if (!.TrueForm)
+		return;
+	if (.@now >= .RingAt) {
+		.RingAt = .@now + .RingEvery;
+		.RingWarn = .@now + 2;
+		.RingX = .@d[UMOB_X];
+		.RingY = .@d[UMOB_Y];
+		movenpc "#hlring", .RingX, .RingY;
+		specialeffect EF_LOCKON, AREA, "#hlring";
+		unittalk .Lady, "Moonlit Lady : *her tails blaze*";
+	}
+	if (.@now >= .FoxAt) {
+		.FoxAt = .@now + .FoxEvery;
+		// Six Moon Foxes at most. They're counted here, as F_BroodLeft would count the lanterns' Foxfires too.
+		if (callsub(S_MobsNear, 31072, .@d[UMOB_X], .@d[UMOB_Y], 12) < 6)
+			callfunc "F_BroodCall", .Lady, .@map$, 31072, 2;
+	}
+	return;
+
+// S_Moonfall: the Lady's second phase, on her dais. Each lantern still burning sends out a Foxfire every
+// .FoxfireEvery seconds, up to .FoxfireMost around her. Break them all and she comes back down; leave any burning for
+// .MoonfallFor seconds and she drinks their light, heals .MoonfallHeal% and lights them again. If no living player is
+// left in her court she comes down too, and rises again once she's in a fight.
+S_Moonfall:
+	.@map$ = .Maps$[3];
+	.@now = gettimetick(2);
+	for (.@i = 0; .@i < 4; .@i++) {
+		if (!unitexists(.Lantern[.@i]))
+			continue;
+		getunitdata .Lantern[.@i], .@l;
+		if (.@l[UMOB_MOBID] == 31537 && .@l[UMOB_HP] > 0)
+			.@lit[getarraysize(.@lit)] = .Lantern[.@i];
+	}
+	.@k = getareaunits(BL_PC, .@map$, .LadyX - 25, .LadyY - 25, .LadyX + 25, .LadyY + 25, .@pcs);
+	for (.@i = 0; .@i < .@k; .@i++) {
+		attachrid .@pcs[.@i];
+		if (Hp) {
+			.@aids[.@n] = .@pcs[.@i];
+			.@n++;
+		}
+		detachrid;
+	}
+	if (!getarraysize(.@lit) || !.@n) {
+		callsub S_Lanterns, false;
+		setunitdata .Lady, UMOB_MODE, .LadyMode;
+		setunitdata .Lady, UMOB_DMGIMMUNE, 0;
+		unitwarp .Lady, .@map$, .LadyX, .LadyY;
+		if (!.@n) {
+			.Moonfall = 0;
+			return;
+		}
+		.Moonfall = 2;
+		unittalk .Lady, "Moonlit Lady : My lanterns! You'll pay for every one.";
+		mapannounce .@map$, "The last lantern gutters out, and the Moonlit Lady comes down from her dais!", bc_map,
+			0xAACCFF;
+		return;
+	}
+	if (.@now >= .MoonEnd) {
+		getunitdata .Lady, .@d;
+		.@max = .@d[UMOB_MAXHP];
+		.@hp = .@d[UMOB_HP] + .@max * .MoonfallHeal / 100;
+		if (.@hp > .@max)
+			.@hp = .@max;
+		setunitdata .Lady, UMOB_HP, .@hp;
+		.LadyHp = .@hp;
+		unittalk .Lady, "Moonlit Lady : *drinks in the lanterns' light*";
+		mapannounce .@map$, "The Moonlit Lady drinks her lanterns' light and heals, and they burn anew!", bc_map,
+			0xAACCFF;
+		callsub S_Lanterns, true;
+		return;
+	}
+	if (.@now < .FoxfireAt)
+		return;
+	.FoxfireAt = .@now + .FoxfireEvery;
+	.@fires = callsub(S_MobsNear, 31073, .LadyX, .LadyY, 25);
+	for (.@i = 0; .@i < getarraysize(.@lit) && .@fires < .FoxfireMost; .@i++) {
+		.@fires++;
+		getunitdata .@lit[.@i], .@l;
+		monster .@map$, .@l[UMOB_X], .@l[UMOB_Y], "--ja--", 31073, 1;
+		.@k = getarraysize($@BroodGid);
+		$@BroodGid[.@k] = $@mobid[0];
+		$@BroodBoss[.@k] = .Lady;
+		unitattack $@mobid[0], .@aids[rand(.@n)];
+	}
+	return;
+
+// S_MobsNear <monster>, <x>, <y>, <range>: how many living monsters of that kind are within <range> cells of the
+// point in the Lady's court.
+S_MobsNear:
+	.@n = getareaunits(BL_MOB, .Maps$[3], getarg(1) - getarg(3), getarg(2) - getarg(3), getarg(1) + getarg(3),
+		getarg(2) + getarg(3), .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@m;
+		if (.@m[UMOB_MOBID] == getarg(0) && .@m[UMOB_HP] > 0)
+			.@count++;
+	}
+	return .@count;
+
+// S_Lanterns <light>: puts out the Lady's lanterns still burning, and with <light> lights four new ones.
+S_Lanterns:
+	for (.@i = 0; .@i < 4; .@i++) {
+		if (unitexists(.Lantern[.@i])) {
+			getunitdata .Lantern[.@i], .@l;
+			if (.@l[UMOB_MOBID] == 31537)
+				removemonster .Lantern[.@i];
+		}
+		.Lantern[.@i] = 0;
+		if (getarg(0)) {
+			monster .Maps$[3], .LanternX[.@i], .LanternY[.@i], "--ja--", 31537, 1;
+			.Lantern[.@i] = $@mobid[0];
+		}
+	}
+	if (getarg(0)) {
+		.MoonEnd = gettimetick(2) + .MoonfallFor;
+		.FoxfireAt = gettimetick(2) + .FoxfireEvery;
+	}
+	return;
+
 //===== Moments
 OnPCLoadMapEvent:
 	.@f = inarray(.Maps$, strcharinfo(3));
@@ -563,12 +791,13 @@ OnInit:
 	// (60429), Rusted Name Plates (60428), Censer Ash (60432), Funeral Strings (60431), Paper Charms (60430) and Hermit
 	// Beads (60433); the Court set from Moon Fox Tails (60434), Foxfire Embers (60073), Dancer's Veils (60435), Lacquer
 	// Shards (60074), Oath Ribbons (60436) and Tarnished Silver (60070); the guardians' accessories from the Dragonfly
-	// Wing (60438), Deadeye Arrowhead (60439) and Warden's Seal Fragment (60440) with Moon Shards (60437); and a Moon
-	// Shard from Moonstone Chips (60072).
-	setarray .Gear, 60441, 60442, 60443, 60447, 60448, 60449, 60453, 60454, 60455, 60459, 60460, 60461, 60437;
+	// Wing (60438), Deadeye Arrowhead (60439), Warden's Seal Fragment (60440) and Lady's Moon Hairpin (60468) with
+	// Moon Shards (60437); and a Moon Shard from Moonstone Chips (60072).
+	setarray .Gear, 60441, 60442, 60443, 60447, 60448, 60449, 60453, 60454, 60455, 60459, 60460, 60461, 60469, 60437;
 	setarray .Recipe$, "60424 30 60427 10", "60427 30 60425 10", "60423 30 60426 10", "60429 30 60428 10",
 		"60432 30 60431 10", "60430 30 60433 10", "60434 30 60073 10", "60435 30 60074 10", "60436 30 60070 10",
-		"60438 3 60437 3", "60439 3 60437 3", "60440 3 60437 3", "60072 30";
+		"60438 3 60437 3", "60439 3 60437 3", "60440 3 60437 3", "60468 5 60437 5",
+		"60072 30";
 	// Each set piece and its Moonlit version
 	setarray .Base, 60441, 60442, 60443, 60447, 60448, 60449, 60453, 60454, 60455;
 	setarray .Moonlit, 60444, 60445, 60446, 60450, 60451, 60452, 60456, 60457, 60458;
@@ -1066,7 +1295,7 @@ OnInit:
 	end;
 }
 
-// Where each floor's pool of moonlight shines and the Crypt Warden's hammer lands
+// Where each floor's pool of moonlight shines, the Crypt Warden's hammer lands and the Moonlit Lady's ring erupts
 a1_dun01,1,1,0	script	#hlpool0	HIDDEN_NPC,{
 	end;
 }
@@ -1074,3 +1303,4 @@ a1_dun02,1,1,0	duplicate(#hlpool0)	#hlpool1	HIDDEN_NPC
 a1_dun03,1,1,0	duplicate(#hlpool0)	#hlpool2	HIDDEN_NPC
 a1_dun04,1,1,0	duplicate(#hlpool0)	#hlpool3	HIDDEN_NPC
 a1_dun03,1,1,0	duplicate(#hlpool0)	#hlslam	HIDDEN_NPC
+a1_dun04,1,1,0	duplicate(#hlpool0)	#hlring	HIDDEN_NPC

@@ -353,7 +353,7 @@ a1_dun03,40,268,12,12	boss_monster	Crypt Warden	31172,1,1200000,600000
 
 // The Lady's court (F4, 33-36): Moon Foxes in the southern halls, Foxfires in the middle and northern rooms, Masked
 // Dancers along the eastern wing, and Lady's Sworn guarding the doorways to her court. The act's boss
-// (db/import/mob_db.yml) comes every 5 to 7.5 minutes, in the far corner.
+// (db/import/mob_db.yml, moonlit_hollows.txt) comes every 20 to 25 minutes, in her court in the north-west.
 a1_dun04,165,70,55,35	monster	Moon Fox	31072,18
 a1_dun04,50,75,35,30	monster	Moon Fox	31072,15
 a1_dun04,150,160,45,25	monster	Foxfire	31073,15
@@ -362,7 +362,7 @@ a1_dun04,245,150,25,100	monster	Masked Dancer	31168,26
 a1_dun04,65,215,30,40	monster	Lady's Sworn	31169,12
 a1_dun04,55,140,20,22	monster	Lady's Sworn	31169,5
 a1_dun04,115,240,15,15	monster	Lady's Sworn	31169,5
-a1_dun04,55,247,15,7	boss_monster	Moonlit Lady	31001,1,300000,150000
+a1_dun04,55,247,15,7	boss_monster	Moonlit Lady	31001,1,1200000,300000
 
 // Mirefen (#203, 16-23), a marsh off Spore Hollow's south-west, holds the four kinds the Moonlit Hollows' first floor
 // gave up: Pale Newts in the shallows by the way in, Bog Rats on the western bank, Gloom Eels in the open water and

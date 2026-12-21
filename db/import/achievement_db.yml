@@ -60,3 +60,9 @@ Body:
     Rewards:
       TitleId: 1101
     Score: 20
+  # The title for beating the Moonlit Lady the first time (npc/custom/moonlit_hollows.txt)
+  - Id: 290003
+    Name: Moonbreaker
+    Rewards:
+      TitleId: 1102
+    Score: 30

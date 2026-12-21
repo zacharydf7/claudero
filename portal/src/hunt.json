@@ -6393,21 +6393,6 @@
       }
      ],
      "total": 2
-    },
-    {
-     "name": "Moonlit Lady",
-     "level": 36,
-     "chance": 1.0,
-     "boss": true,
-     "places": [
-      {
-       "map": "a1_dun04",
-       "name": "Moonlit Hollows F4",
-       "act": 1,
-       "power": 728
-      }
-     ],
-     "total": 1
     }
    ]
   },
@@ -30111,8 +30096,8 @@
    "monsters": [
     {
      "name": "Moonlit Lady",
-     "level": 36,
-     "chance": 4.0,
+     "level": 38,
+     "chance": 6.0,
      "boss": true,
      "places": [
       {
@@ -51269,6 +51254,28 @@
        "name": "Moonlit Hollows F1",
        "act": 1,
        "power": 515
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 63221,
+   "name": "Moonlit Lady Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Moonlit Lady",
+     "level": 38,
+     "chance": 2.0,
+     "boss": true,
+     "places": [
+      {
+       "map": "a1_dun04",
+       "name": "Moonlit Hollows F4",
+       "act": 1,
+       "power": 728
       }
      ],
      "total": 1

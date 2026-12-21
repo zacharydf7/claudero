@@ -3607,6 +3607,29 @@ Body:
       Costume_Head_Low: true
     ArmorLevel: 1
     View: 857
+  # The Moonlit Lady's hairpin, which she always drops, and the brooch Ilse makes from it (#203)
+  - Id: 60468
+    AegisName: Ladys_Moon_Hairpin
+    Name: "Lady's Moon Hairpin"
+    Type: Etc
+    Buy: 2000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60469
+    AegisName: Foxmoon_Brooch
+    Name: Foxmoon Brooch
+    Type: Armor
+    Buy: 4000
+    Sell: 50
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    Script: |
+      bonus bInt,2;
+      bonus bMatkRate,3;
+      bonus2 bSubEle,Ele_Fire,5;
   # Wolfrun Hills' materials, Moon Tokens and quest items (npc/custom/wolfrun_hills.txt, #202)
   - Id: 60376
     AegisName: Hill_Wolf_Fang
@@ -6433,6 +6456,21 @@ Body:
     Script: |
       bonus bAgi,8;
       bonus bAspdRate,8;
+  # The Moonlit Lady's card (#203): her own, so the official Moonlight Flower Card stays the rifts'.
+  - Id: 63221
+    AegisName: Moonlit_Lady_Card
+    Name: Moonlit Lady Card
+    Type: Card
+    Buy: 24000
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubEle,Ele_Fire,15;
+      bonus bMaxSPrate,5;
+      bonus3 bAutoSpellWhenHit,"AL_DECAGI",5,50;
   # The Pack Leader's card (#202), on a free official card ID: her own, so the official Vagabond Wolf Card stays the
   # rift Vagabond Wolves'.
   - Id: 63219
@@ -85973,6 +86011,22 @@ Body:
     Script: |
       bonus bAgi,9;
       bonus bAspdRate,9;
+  - Id: 73221
+    AegisName: Foil_Moonlit_Lady_Card
+    Name: Foil Moonlit Lady Card
+    Original: Moonlit_Lady_Card
+    Type: Card
+    Buy: 24000
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Fire,18;
+      bonus bMaxSPrate,6;
+      bonus3 bAutoSpellWhenHit,"AL_DECAGI",5,60;
   - Id: 73786
     AegisName: Foil_Withered_Willow_Card
     Name: Foil Withered Willow Card

@@ -573,6 +573,18 @@ to the next, so a new player always knows where to go and never has to look up a
   Hermit's Prayer Beads), The Broken Oath (the Sworn captain's grave on F4: 15 Oath Ribbons; the title Captain's Oath,
   achievement 290002, and an hour of +3% damage against Dark monsters) and The Last Dance (a lucid Masked Dancer on F4:
   20 Masked Dancers, then five random dance steps repeated in order; a Costume Dancer's Fan and a Silver Chest Key).
+- The Moonlit Lady (#203) is level 38 with 90,000 HP and comes every 20 to 25 minutes, with four Lady's Sworn (her only
+  summon now). Each Sworn within 9 cells turns aside 15% of the damage she takes, up to 60% (moonlit_hollows.txt heals
+  it back each second). Below 60% HP she goes immune on her dais and lights four Moon Lanterns (2,000 HP, no experience
+  or drops), each sending out a Foxfire every 10 seconds, up to eight around her court; if any still burn after 60
+  seconds she heals 10% and they relight, and if no living player is left in her court she comes down. Below 30% she
+  attacks 30% faster, a ring of foxfire hits everyone within 3 cells for 25% HP every 12 seconds, 2 seconds after a
+  mark, and two Moon Foxes join her every 30 seconds, up to six. Her official MVP weapons and the Moonlight Flower Card
+  gave way to her own card (Fire resistance 15%, Max SP 5% and Decrease AGI on whoever hits, on a garment, at 0.02%),
+  Oridecon, an Old Blue Box, an Old Card Album and Moon Shards (50%), the Veil rose from 4% to 6%, and an Old Violet Box
+  and a Yggdrasil Berry replace the Fox Tail for the MVP. The kill hook always drops a Lady's Moon Hairpin, and Ilse
+  makes the Foxmoon Brooch from 5 of them and 5 Moon Shards. A character's first kill gives the title Moonbreaker
+  (achievement 290003) and, once per account, 2,500 Legacy XP.
 - Emberfall (#164) is the pilot of a world that changes after Act 5: rather than more acts, the acts players already
   know change, with new monsters, quests and secrets for third classes at levels 105 to 112 (95 to 99 until #171).
   When the Valkyrie Queen falls, a burning piece of her Einherjar Forge comes down in the Greenwood. Emberfall Road

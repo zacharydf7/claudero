@@ -32,3 +32,19 @@ achievement_tbl[290002] = {
 	reward = { title = 1101 },
 	score = 20
 }
+
+-- The title for beating the Moonlit Lady (npc/custom/moonlit_hollows.txt)
+achievement_tbl[290003] = {
+	UI_Type = 0,
+	group = "ADVENTURE",
+	major = 1,
+	minor = 0,
+	title = "Moonbreaker",
+	content = {
+		summary = "Defeat the Moonlit Lady.",
+		details = "Defeat the Moonlit Lady in her court, deep in the Moonlit Hollows."
+	},
+	resource = { [1] = { text = "Defeat the Moonlit Lady" } },
+	reward = { title = 1102 },
+	score = 30
+}

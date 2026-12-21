@@ -141,15 +141,13 @@
 
 // Here you can place your custom mob skills
 
-// Act 1's boss, the Moonlit Lady (db/import/mob_db.yml): the Moonlight Flower's heal, bolts and summons, at lower
-// levels and with Moon Foxes.
-31001,Moonlit Lady@AL_HEAL,attack,28,5,10000,0,15000,no,self,myhpltmaxrate,30,,,,,,21,
+// Act 1's boss, the Moonlit Lady (db/import/mob_db.yml): fire bolts, a charm that slows (Decrease AGI) and her four
+// Lady's Sworn, who come with her and aren't called again. Her dais, lanterns and true form are scripted in
+// moonlit_hollows.txt.
 31001,Moonlit Lady@MG_FIREBOLT,chase,19,3,2000,800,5000,yes,target,always,0,,,,,,,
-31001,Moonlit Lady@MG_COLDBOLT,attack,14,3,1500,800,5000,yes,target,always,0,,,,,,,
-31001,Moonlit Lady@MC_MAMMONITE,attack,42,5,1500,0,5000,no,target,always,0,,,,,,,
-31001,Moonlit Lady@NPC_SUMMONSLAVE,idle,196,3,10000,0,0,no,self,onspawn,0,31072,,,,,,
-31001,Moonlit Lady@NPC_SUMMONSLAVE,attack,196,2,10000,700,30000,no,self,slavele,1,31072,,,,,,
-31001,Moonlit Lady@NPC_CALLSLAVE,attack,352,1,10000,0,30000,yes,self,always,0,,,,,,,
+31001,Moonlit Lady@MG_FIREBOLT,attack,19,3,1500,800,5000,yes,target,always,0,,,,,,,
+31001,Moonlit Lady@AL_DECAGI,attack,30,5,1000,0,12000,yes,target,always,0,,,,,,,
+31001,Moonlit Lady@NPC_SUMMONSLAVE,idle,196,4,10000,0,0,no,self,onspawn,0,31169,,,,,,
 
 // Moonlit Hollows F2 to F4's monsters (db/import/mob_db.yml).
 31066,Tomb Hopper@NPC_CURSEATTACK,attack,181,1,500,0,5000,yes,target,always,0,,,,,,,

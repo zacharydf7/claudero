@@ -43,7 +43,16 @@ stand in it to heal.
 - **The Crypt Warden** comes to the crypt's lower floor every 20 to 30 minutes. Stand more than 2 cells away
   and its chain drags you to its side; when it raises its hammer, get clear before it slams the ground. At half HP it
   raises four Chained Mourners.
-- **The Moonlit Lady** holds the court at the bottom with her Sworn and her foxes.
+- **The Moonlit Lady** holds the court at the bottom, and comes back every 20 to 25 minutes. Four Lady's Sworn come
+  with her, and each one within 9 cells of her turns aside 15% of the damage she takes: kill them or pull them away
+  first. Below 60% HP she rises onto her dais, out of reach, and lights four moon lanterns around the court, each
+  sending out a Foxfire every 10 seconds. Break all four within a minute, or she drinks their light, heals 10% and
+  lights them again. Below 30% she shows all nine tails: she attacks faster, two Moon Foxes join her every 30 seconds,
+  and every 12 seconds a red mark warns of a ring of foxfire around her. Step away before it erupts.
+
+She always drops a Lady's Moon Hairpin, and can drop the Moonlit Lady's Veil and her own card, a garment card that cuts
+Fire damage and sometimes slows whoever hits you. The first time you beat her you earn the title Moonbreaker, and the
+first time on your account also gives 2,500 Legacy XP.
 
 ## Pilgrim's Rest
 
@@ -59,12 +68,13 @@ material of their own, and she makes three sets from them, one for each part of 
 Each piece is useful alone, and all three together add a set bonus. Wear a piece to Ilse with 5 Moon Shards and she
 makes it Moonlit: stronger, with its refine and cards kept. Moonlit and plain pieces count together for the set bonus.
 All three sets' accessories go in the same accessory slot, so you can wear only one of them at a time, plain or
-Moonlit. Moon Shards come from Moon-touched elites, the Giant Dragonfly and both Wardens, or Ilse makes one from 30
-Moonstone Chips.
+Moonlit. Moon Shards come from Moon-touched elites, the Giant Dragonfly, both Wardens and the Lady, or Ilse makes one
+from 30 Moonstone Chips.
 
-Those three guardians drop trophies too: bring Ilse 3 of a guardian's trophies and 3 Moon Shards for its accessory, the
-Dragonwing Brooch (AGI and attack speed), the Deadeye Charm (DEX and ranged damage) or the Warden's Seal (VIT and less
-damage from the Undead).
+The Giant Dragonfly and both Wardens drop trophies too: bring Ilse 3 of a guardian's trophies and 3 Moon Shards for its
+accessory, the Dragonwing Brooch (AGI and attack speed), the Deadeye Charm (DEX and ranged damage) or the Warden's Seal
+(VIT and less damage from the Undead). Bring her 5 of the Lady's Moon Hairpins and 5 Moon Shards for the Foxmoon Brooch
+(INT, magic attack and less damage from Fire).
 
 ## Side quests
 

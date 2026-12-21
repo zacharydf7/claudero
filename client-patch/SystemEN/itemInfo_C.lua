@@ -12016,6 +12016,39 @@ tbl_custom = {
 		ClassNum = 857,
 		costume = true
 	},
+	[60468] = {
+		unidentifiedDisplayName = "Lady's Moon Hairpin",
+		unidentifiedResourceName = "비녀",
+		unidentifiedDescriptionName = { "A crescent-moon hairpin of old silver. The Moonlit Lady leaves one behind every time she falls.", "Ilse the moon-silver smith at Pilgrim's Rest, just inside the Moonlit Hollows' entrance, makes gear from it.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Lady's Moon Hairpin",
+		identifiedResourceName = "비녀",
+		identifiedDescriptionName = { "A crescent-moon hairpin of old silver. The Moonlit Lady leaves one behind every time she falls.", "Ilse the moon-silver smith at Pilgrim's Rest, just inside the Moonlit Hollows' entrance, makes gear from it.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60469] = {
+		unidentifiedDisplayName = "Foxmoon Brooch",
+		unidentifiedResourceName = "링",
+		unidentifiedDescriptionName = { "The Lady's hairpin, bent into a brooch around a chip of moon-silver.", "^008800INT +2^000000", "^008800MATK +3%^000000", "^008800Damage taken from Fire attacks -5%^000000", "Class:^6666CC Accessory^000000", "Weight:^009900 10^000000", "Jobs:^6666CC All Jobs^000000" },
+		identifiedDisplayName = "Foxmoon Brooch",
+		identifiedResourceName = "링",
+		identifiedDescriptionName = { "The Lady's hairpin, bent into a brooch around a chip of moon-silver.", "^008800INT +2^000000", "^008800MATK +3%^000000", "^008800Damage taken from Fire attacks -5%^000000", "Class:^6666CC Accessory^000000", "Weight:^009900 10^000000", "Jobs:^6666CC All Jobs^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63221] = {
+		unidentifiedDisplayName = "Moonlit Lady Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "^008800Damage taken from Fire attacks -15%^000000", "^008800Max SP +5%^000000", "^008800When hit, 5% chance to cast Decrease AGI Lv 5 on the attacker^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Moonlit Lady Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "^008800Damage taken from Fire attacks -15%^000000", "^008800Max SP +5%^000000", "^008800When hit, 5% chance to cast Decrease AGI Lv 5 on the attacker^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[63220] = {
 		unidentifiedDisplayName = "Giant Dragonfly Card",
 		unidentifiedResourceName = "이름없는카드",
@@ -43285,6 +43318,17 @@ tbl_custom = {
 		identifiedDisplayName = "Foil Giant Dragonfly Card",
 		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = { "^008800AGI +9^000000", "^008800ASPD +9%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73221] = {
+		unidentifiedDisplayName = "Foil Moonlit Lady Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "^008800Damage taken from Fire attacks -18%^000000", "^008800Max SP +6%^000000", "^008800When hit, 6% chance to cast Decrease AGI Lv 5 on the attacker^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Moonlit Lady Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "^008800Damage taken from Fire attacks -18%^000000", "^008800Max SP +6%^000000", "^008800When hit, 6% chance to cast Decrease AGI Lv 5 on the attacker^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false

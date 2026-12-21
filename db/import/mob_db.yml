@@ -1149,16 +1149,16 @@ Header:
 
 # The server's own monsters use IDs from 31001, past the official ones, and borrow official sprites (mob_avail.yml).
 Body:
-  # Act 1's boss (npc/custom/act1.txt): the Moonlight Flower scaled down to the end of the act, with Moon Foxes for
-  # minions (mob_skill_db.txt).
+  # Act 1's boss (npc/custom/act1.txt), a fox spirit who has ruled her court for a hundred years, with four Lady's
+  # Sworn (mob_skill_db.txt). Her dais, lanterns and true form are scripted in moonlit_hollows.txt.
   - Id: 31001
     AegisName: A1_MOONLIT_LADY
     Name: Moonlit Lady
-    Level: 36
-    Hp: 62500
-    BaseExp: 3000
-    JobExp: 2000
-    MvpExp: 1350
+    Level: 38
+    Hp: 90000
+    BaseExp: 4500
+    JobExp: 3000
+    MvpExp: 2000
     Attack: 120
     Attack2: 192
     Defense: 46
@@ -1186,24 +1186,26 @@ Body:
     Modes:
       Mvp: true
     MvpDrops:
-      - Item: Fox_Tail
-        Rate: 5000
+      - Item: Old_Violet_Box
+        Rate: 2000
+      - Item: Yggdrasilberry
+        Rate: 1000
     Drops:
-      - Item: Silver_Knife_Of_Chaste
-        Rate: 1500
-      - Item: Punisher
-        Rate: 500
-      - Item: Spectral_Spear
-        Rate: 500
-      - Item: Moonlight_Sword
-        Rate: 100
+      - Item: Moonlit_Ladys_Veil
+        Rate: 600
       - Item: Elunium
         Rate: 2600
-      - Item: Moonlight_Flower_Card
-        Rate: 1
+      - Item: Oridecon
+        Rate: 1500
+      - Item: Old_Blue_Box
+        Rate: 1500
+      - Item: Moon_Shard
+        Rate: 5000
+      - Item: Old_Card_Album
+        Rate: 30
+      - Item: Moonlit_Lady_Card
+        Rate: 2
         StealProtected: true
-      - Item: Moonlit_Ladys_Veil
-        Rate: 400
   # The Pack Leader (npc/custom/act1.txt and wolfrun_hills.txt): the hills' old matriarch, driven savage by a
   # poacher's arrowhead, and Act 1's first quest boss. Her howls, her retreat to the ledge with its wolf waves and her
   # last stand are scripted in wolfrun_hills.txt; her bites and her bleeding bites below 30% HP in mob_skill_db.txt.
@@ -7580,6 +7582,37 @@ Body:
     Drops:
       - Item: Jellopy
         Rate: 3000
+  # The Moonlit Lady's moon lanterns (moonlit_hollows.txt): lit around her court while she stands on her dais, each
+  # sending out a Foxfire every 10 seconds until it's broken. They give no experience and drop nothing.
+  - Id: 31537
+    AegisName: A1_MOON_LANTERN
+    Name: Moon Lantern
+    Level: 36
+    Hp: 2000
+    Defense: 20
+    MagicDefense: 10
+    Str: 1
+    Agi: 1
+    Vit: 20
+    Int: 1
+    Dex: 1
+    Luk: 1
+    AttackRange: 0
+    SkillRange: 0
+    ChaseRange: 0
+    Size: Small
+    Race: Formless
+    Element: Neutral
+    ElementLevel: 1
+    WalkSpeed: 1000
+    AttackDelay: 2612
+    AttackMotion: 912
+    ClientAttackMotion: 912
+    DamageMotion: 288
+    Ai: 01
+    Modes:
+      CanMove: false
+      NoCast: true
   # Greenwood Road's Lucky Hare, which never fights and bolts when hit, its mini-boss and its boss
   # (npc/custom/act1.txt). The Old Tusker, a great boar, calls two Hedge Piglets once it's attacked and charges
   # (greenwood.txt); the Briar Matron webs its prey and brings Briar Spiders (mob_skill_db.txt).

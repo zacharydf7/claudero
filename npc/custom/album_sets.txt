@@ -32,7 +32,7 @@ function	script	F_AlbAreaSets	{
 	setd "$@AlbMap_a1_dun01", $@AlbSets - 1;
 	// Moonlit Hollows: a1_dun02, a1_dun03, a1_dun04
 	callfunc "F_AlbSet", 1, "Moonlit Hollows", "Moonwarden", 12, 0, 0, 63868, 63867, 63872, 63869, 63870, 63871, 63877,
-		63878, 63873, 63874, 63875, 63876, 63879, 4131;
+		63878, 63873, 63874, 63875, 63876, 63879, 63221;
 	setd "$@AlbMap_a1_dun02", $@AlbSets - 1;
 	setd "$@AlbMap_a1_dun03", $@AlbSets - 1;
 	setd "$@AlbMap_a1_dun04", $@AlbSets - 1;

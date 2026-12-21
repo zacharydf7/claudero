@@ -1356,3 +1356,5 @@ Body:
     Sprite: S_EMPEL_1
   - Mob: A1_DEW_DROPLET
     Sprite: A1_DEW_SLIME
+  - Mob: A1_MOON_LANTERN
+    Sprite: FIREPIT
