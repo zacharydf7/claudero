@@ -33,20 +33,29 @@ Header:
   Version: 1
 
 # Custom: monsters well below a character give less EXP than renewal's own table (db/re/level_penalty.yml), so
-# characters move on to areas of their level sooner. Differences are the monster's level minus the character's; each
-# rate holds down to the next difference listed, and differences not listed keep renewal's.
+# characters move on to areas of their level sooner (#205). Differences are the monster's level minus the character's;
+# each rate holds down to the next difference listed, and differences not listed keep renewal's, so -6 and -11, which
+# renewal lists, are repeated here.
 Body:
   - Type: Exp
     LevelDifferences:
+      - Difference: -4
+        Rate: 90
       - Difference: -6
         Rate: 90
-      - Difference: -11
+      - Difference: -7
         Rate: 75
-      - Difference: -16
-        Rate: 60
-      - Difference: -21
+      - Difference: -10
+        Rate: 55
+      - Difference: -11
+        Rate: 55
+      - Difference: -13
         Rate: 40
+      - Difference: -16
+        Rate: 25
+      - Difference: -21
+        Rate: 15
       - Difference: -26
-        Rate: 20
-      - Difference: -31
         Rate: 10
+      - Difference: -31
+        Rate: 5
