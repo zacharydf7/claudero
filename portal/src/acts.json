@@ -1655,6 +1655,26 @@
      ],
      "items": [],
      "counters": []
+    },
+    {
+     "id": 91074,
+     "title": "Lost Ducklings",
+     "kind": "side",
+     "daily": false,
+     "giver": "Posy",
+     "place": "Fallowfield Farms",
+     "area": "Fallowfield Farms",
+     "description": "Posy's five ducklings are hiding around Fallowfield Farms, off Greenwood Road's west side. Find each one and shoo it home, then return to Posy by the farm's gate. She marks the ones still missing on your minimap.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A1Ducklings",
+       "count": 5,
+       "label": "ducklings",
+       "bits": true
+      }
+     ]
     }
    ],
    "respawns": [

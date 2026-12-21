@@ -416,7 +416,8 @@ to the next, so a new player always knows where to go and never has to look up a
   Clover Grubs by the gate, Brook Toads at the lake, Thornback Beetles and Burrow Moles in the fields and Roadside
   Cutpurses in the barns to the south, 200 in all. Beetles and cutpurses come to the aid of their own kind, cutpurses
   pick up loot and moles hide when hurt. The Thornback Shell drops only from its beetles and the Cutpurse's Knife only
-  from its cutpurses. Its west and south roads are closed.
+  from its cutpurses. Its west and south roads are closed. By the gate, Posy's Lost Ducklings sends players to find
+  her five ducklings hiding around the farm, marked on the minimap, for the Costume Duckling Hat.
 - Spore Hollow, the next field (levels 12 to 18), is a damp, glowing forest of fungus, reworked for #200 around status
   effects and elements. About 230 monsters of six kinds spawn, weaker by the road and harder to the west: Capspores,
   which puff Sleep at anyone up close; Rot Roaches around the rotting logs, which attack on sight, poison and scatter

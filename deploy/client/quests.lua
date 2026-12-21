@@ -545,6 +545,13 @@ QuestInfoList[91073] = {
 	},
 	Summary = "Moonlit Hollows"
 }
+QuestInfoList[91074] = {
+	Title = "Lost Ducklings",
+	Description = {
+		"Posy's five ducklings are hiding around Fallowfield Farms, off Greenwood Road's west side. Find each one and shoo it home, then return to Posy by the farm's gate. She marks the ones still missing on your minimap."
+	},
+	Summary = "Fallowfield Farms"
+}
 QuestInfoList[91009] = {
 	Title = "The Stolen Stash",
 	Description = {

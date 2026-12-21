@@ -414,6 +414,8 @@ Body:
     Targets:
       - Mob: A1_MASKED_DANCER
         Count: 20
+  - Id: 91074
+    Title: Lost Ducklings
   # Greenwood's Duckling Days, which was 91031, is gone (#199), and Gourd Gathering took its number so the Act 1 side
   # quests stay numbered without a gap (npc/custom/acts.txt).
   - Id: 91031
