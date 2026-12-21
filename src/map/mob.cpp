@@ -1216,6 +1216,8 @@ static constexpr uint16 ELITEMOD_ELEMENTS = ELITEMOD_BURNING | ELITEMOD_FRIGID |
 static constexpr int32 ELITE_MAX_MODIFIERS = 3;
 static constexpr int32 POSSESSED_MAX_SPIRITS = 3;
 
+static void mob_elite_modifiers(mob_data& md, int32 least_mods, const char* base_name);
+
 /// Makes a normal monster from a map's spawn list an elite (elite_chance in 10000): giant, with modifiers and, through
 /// status_calc_mob_, tougher. A former elite turns back into a normal monster.
 static void mob_roll_elite(mob_data& md)
@@ -1238,6 +1240,13 @@ static void mob_roll_elite(mob_data& md)
 	if (!rnd_chance(battle_config.elite_chance * rate / 100, 10000))
 		return;
 
+	mob_elite_modifiers(md, least_mods, md.spawn->name);
+}
+
+/// Makes md a giant elite leader with least_mods or more random modifiers (up to ELITE_MAX_MODIFIERS), after the map's
+/// own, and names it after them and base_name.
+static void mob_elite_modifiers(mob_data& md, int32 least_mods, const char* base_name)
+{
 	md.elite = MOBELITE_LEADER;
 	md.special_state.size = SZ_BIG;
 
@@ -1284,7 +1293,7 @@ static void mob_roll_elite(mob_data& md)
 
 			for (int32 i = first; i < last; i++)
 				name.append(names[i]).append(" ");
-			name.append(md.spawn->name);
+			name.append(base_name);
 
 			if (name.size() < NAME_LENGTH) {
 				safestrncpy(md.name, name.c_str(), NAME_LENGTH);
@@ -1293,7 +1302,35 @@ static void mob_roll_elite(mob_data& md)
 		}
 	}
 
-	safesnprintf(md.name, NAME_LENGTH, "Elite %s", md.spawn->name);
+	safesnprintf(md.name, NAME_LENGTH, "Elite %s", base_name);
+}
+
+/// Custom: makes a monster a script spawned an elite with mods or more random modifiers (UMOB_ELITE), with the elite's
+/// status but no minions. Bosses, MVPs and monsters that give no EXP stay as they are, as in mob_roll_elite, and so
+/// does any monster when mods is 0 or less. The status is recalculated from the database: the mode, rates and
+/// resistance a script set (UMOB_MODE, UMOB_DROPRATE, UMOB_EXPRATE, UMOB_DAMAGETAKEN, UMOB_RESISTELE, UMOB_RESISTRATE)
+/// are kept, but other stats it set are lost, so it sets them after this.
+void mob_make_elite(mob_data& md, int32 mods)
+{
+	if (mods <= 0 || md.elite != MOBELITE_NONE || md.db->get_bosstype() != BOSSTYPE_NONE || md.db->base_exp == 0)
+		return;
+
+	char base_name[NAME_LENGTH];
+	const auto mode = md.status.mode;
+	const uint16 droprate = md.droprate, exprate = md.exprate, damagetaken = md.damagetaken;
+	const uint8 resist_ele = md.resist_ele, resist_rate = md.resist_rate;
+
+	safestrncpy(base_name, md.name, NAME_LENGTH);
+	mob_elite_modifiers(md, cap_value(mods, 1, ELITE_MAX_MODIFIERS), base_name);
+	status_calc_mob(&md, SCO_FIRST);
+	md.base_status->mode = mode;	// an elite always has a base_status (status_calc_mob_)
+	md.status.mode = mode;
+	md.droprate = droprate;
+	md.exprate = exprate;
+	md.damagetaken = damagetaken;
+	md.resist_ele = resist_ele;
+	md.resist_rate = resist_rate;
+	unit_refresh(&md);
 }
 
 /// The number of random modifiers an elite or minion has (0 for anything else): a map's own, Possessed,
@@ -1557,7 +1594,7 @@ int32 mob_spawn (mob_data *md)
 		clif_spawn(md);
 	skill_unit_move(md,tick,1);
 	mobskill_use(md, tick, MSC_SPAWN);
-	if (md->elite == MOBELITE_LEADER)
+	if (md->elite == MOBELITE_LEADER && md->spawn != nullptr)	// Custom: script elites (mob_make_elite) have no spawn
 		mob_spawn_minions(*md);
 	return 0;
 }

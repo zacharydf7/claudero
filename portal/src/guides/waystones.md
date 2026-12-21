@@ -1,6 +1,6 @@
 # Waystones
 
-The first endgame mode: runs through memories of twelve maps at five tiers, all stronger than anything in the acts,
+The first endgame mode: runs through memories of twelve maps at ten tiers, all stronger than anything in the acts,
 with modifiers that make a run harder and pay more.
 
 ## Opening Waystones
@@ -10,7 +10,8 @@ Queen at the top of Act 5. Once one of your characters has opened them, your acc
 use them without beating Act 5.
 
 The Atlas always opens a plain Tier 1 Waystone for free. It also sells plain Waystones for 10 Marks per tier, up to
-one tier past your account's best clear. A Waystone is used up when its run opens. The run belongs to your party: the
+one tier past your account's best clear. Tiers 6 to 10, the Hell band, open once your account has beaten the Dread
+guardian. A Waystone is used up when its run opens. The run belongs to your party: the
 others go in by talking to the Atlas and choosing **Go back in**.
 
 Elites and MVPs on Act 5's maps and in Act 4's and Act 5's Memory Rifts sometimes drop a Waystone for each party member
@@ -19,10 +20,10 @@ up to one modifier.
 
 ## Tiers and maps
 
-A run's monsters are raised to level 102 at Tier 1, and 4 levels more for each tier after it, up to 118 at Tier 5. Their
-attack, HIT, FLEE and HP rise in proportion, toward a typical monster of that level. The Atlas shows each tier's power,
-and with a Waystone in hand it shows the attack and defense power it recommends next to yours. That's advice only:
-nothing stops you from going in under it.
+A run's monsters are raised to level 102 at Tier 1, and 4 levels more for each tier after it, up to 118 at Tier 5 and
+138 at Tier 10. Their attack, HIT, FLEE and HP rise in proportion, toward a typical monster of that level. The Atlas
+shows each tier's power, and with a Waystone in hand it shows the attack and defense power it recommends next to yours.
+That's advice only: nothing stops you from going in under it.
 
 The twelve maps are Gallows Heath, Ashen Cathedral, Damned City, Cloudbreak Ridge, Rimeholt, Allfather's Temple, Glast
 Heim Churchyard, Payon Cave, Clock Tower, Pyramid, Sunken Ship and Geffen Dungeon. Each run picks one of five
@@ -62,14 +63,16 @@ Choose **Work a Waystone from my bag** at the Atlas. It takes the same shards as
   element, all of them kinds that drop cards.
 - **A Corruption Shard** is final. The Waystone can't be worked again, and its chest has two more finds. It also has a
   30% chance to rise a tier, a 15% chance to fall one, and a 35% chance to get two modifiers, other than Timed, at 1.5
-  times their highest value. If it has fewer than two modifiers besides Timed, it gains new ones first. A rise at Tier 5
-  or a fall at Tier 1 gives the two modifiers instead. Otherwise nothing more happens.
+  times their highest value. If it has fewer than two modifiers besides Timed, it gains new ones first. A rise at the
+  highest tier your account can open, or a fall at Tier 1, gives the two modifiers instead. Otherwise nothing more
+  happens.
 
 ## The chest
 
 Clearing a run earns Act 5's chest, plus:
 
-- **EXP and zeny** that grow with the tier, and 10% more EXP for each modifier.
+- **EXP and zeny** that grow with the tier, and 10% more EXP for each modifier. At Tiers 6 to 10, the Hell band's
+  resistance counts as one more modifier for EXP.
 - **One more find** for each modifier other than Timed, three for beating Timed's clock, and two for a corrupted
   Waystone.
 - **A Waystone back** 70% of the time, of the same tier. After the map's boss or the rift's guardian, there's also a
@@ -90,6 +93,21 @@ Once your account has cleared Tier 5, you can use a Tier 5 Waystone to face Drea
 of the run's objective: choose **Face the Dread guardian with it** when the Atlas opens it. At 75% of its HP it
 calls the run's monsters. At 50% it raises four Dread Shards, each healing it until broken. At 25% it calls more
 monsters and gets faster. Its chest's EXP is doubled, it always gives a Tier 5 Waystone back, and beating it earns your
-account an Honor.
+account an Honor and opens the Hell band.
+
+## The Hell band
+
+Tiers 6 to 10 aren't just harder. They add three traits:
+
+- **Elites:** one monster in ten comes as an elite with three modifiers. Bosses never do.
+- **Resistance:** each run picks Fire, Water, Wind or Earth, and a third of its monster kinds (at least one) take half
+  damage from that element. The run announces which when it starts, and the Waykeeper repeats it. The resistance never
+  goes past half and nothing becomes immune, so a build that relies on one element can still finish any run.
+- **Casting:** every two seconds, each player has a one in four chance that a monster within 9 cells casts at them: a
+  bolt of its own element, or Soul Strike when its element has none. The bolts get stronger with the tier.
+
+Empowered Ventures and the Labyrinth run at the Hell tiers too, with elites and casting. The Labyrinth and the Dragon's
+Hoard also have the resistance. In the Labyrinth, the element stays the same for the whole run, but each floor picks
+its own monsters to resist it.
 
 Once you're signed in, the [Ranking](/records) page lists the best Waystone clears.

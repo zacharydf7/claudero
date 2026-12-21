@@ -439,6 +439,8 @@ struct mob_data : public block_list {
 	uint16 damagetaken;
 	uint16 droprate; // Custom: the percent of its drop chances it keeps (UMOB_DROPRATE), 100 unless a script sets it
 	uint16 exprate; // Custom: the percent of its base and job EXP it gives (UMOB_EXPRATE), 100 unless a script sets it
+	uint8 resist_ele; // Custom: the element it resists (UMOB_RESISTELE), with resist_rate
+	uint8 resist_rate; // Custom: the percent less damage it takes from resist_ele (UMOB_RESISTRATE), 0 to 50
 
 	e_mob_bosstype get_bosstype() const;
 	map_session_data* get_mvp_player(map_session_data* first_sd);
@@ -584,6 +586,7 @@ void mob_elite_hit(mob_data& md, block_list& target, int64 damage, uint16 skill_
 void mob_elite_struck(mob_data& md, block_list& src, t_tick tick);
 void mob_elite_damaged(mob_data& md);
 bool mob_elite_exorcised(const mob_data& md);
+void mob_make_elite(mob_data& md, int32 mods);
 int32 mob_dead(mob_data *md, block_list *src, int32 type);
 void mob_revive(mob_data *md, uint32 hp);
 void mob_heal(mob_data *md,uint32 heal);

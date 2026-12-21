@@ -512,6 +512,8 @@ enum unitdata_mobtypes {
 	UMOB_KILLEVENT,
 	UMOB_DROPRATE,
 	UMOB_EXPRATE,
+	UMOB_RESISTELE,
+	UMOB_RESISTRATE,
 };
 
 enum unitdata_homuntypes {

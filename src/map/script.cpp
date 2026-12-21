@@ -19395,6 +19395,8 @@ BUILDIN_FUNC(getunitdata)
 			getunitdata_sub(UMOB_KILLEVENT, md->state.killevent);
 			getunitdata_sub(UMOB_DROPRATE, md->droprate);
 			getunitdata_sub(UMOB_EXPRATE, md->exprate);
+			getunitdata_sub(UMOB_RESISTELE, md->resist_ele);
+			getunitdata_sub(UMOB_RESISTRATE, md->resist_rate);
 			} break;
 
 		case BL_HOM: {
@@ -19774,6 +19776,9 @@ BUILDIN_FUNC(setunitdata)
 			case UMOB_KILLEVENT: md->state.killevent = value > 0; break;
 			case UMOB_DROPRATE: md->droprate = (uint16)value; break;
 			case UMOB_EXPRATE: md->exprate = (uint16)value; break;
+			case UMOB_ELITE: mob_make_elite(*md, value); break;
+			case UMOB_RESISTELE: md->resist_ele = (uint8)cap_value(value, ELE_NEUTRAL, ELE_MAX - 1); break;
+			case UMOB_RESISTRATE: md->resist_rate = (uint8)cap_value(value, 0, 50); break;
 			default:
 				ShowError("buildin_setunitdata: Unknown data identifier %d for BL_MOB.\n", type);
 				return SCRIPT_CMD_FAILURE;

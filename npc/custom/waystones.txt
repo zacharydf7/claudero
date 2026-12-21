@@ -4,7 +4,7 @@
 //= Paragon (paragon.txt) and has beaten Act 5, or whose account has opened the Atlas's Waystones before (#WayOpen).
 //= The runs use the act instances' framework (instances.txt). The Rift objective (F_DeepRift) is here, and the act
 //= runs use it too.
-//= - A Waystone ($@WayItem, one item for each tier from 1 to 5) holds its map and up to four modifiers in its random
+//= - A Waystone ($@WayItem, one item for each tier from 1 to 10) holds its map and up to four modifiers in its random
 //=   options: option $@WayMapOpt - 1 + <map> for the map (value 1), then $@WayModOpt + <modifier> with its value. They
 //=   are armor that no job can wear, so the client shows the options, whose text is in the client's
 //=   addrandomoptionnametable.lub. A catalyst takes a modifier's slot: option $@WayCatOpt[<catalyst>] (value 1). A
@@ -12,7 +12,8 @@
 //= - The Atlas works a Waystone from the bag with shards and catalysts, as the Artisan works gear (S_Work). A
 //=   catalyst brings monsters of its race or element that drop cards ($@WayCatMob<catalyst>) into the run.
 //= - Once the account has cleared Tier 5, a Tier 5 Waystone can call the Dread guardian in place of the run's
-//=   objective (F_WayGuardian). Its kill earns the first Honor (honors.txt).
+//=   objective (F_WayGuardian). Its kill earns the first Honor (honors.txt) and opens the Hell band, Tiers 6 to 10
+//=   (F_WayMax).
 //= - The Atlas uses up a Waystone for each run. It always opens a plain Tier 1 for free, and sells a plain Waystone
 //=   of any tier up to one past the account's best clear (#WayBest) for Marks.
 //= - A run's monsters are raised to level 98 + 4 per tier, with the HIT and FLEE of a typical monster of that level
@@ -31,7 +32,7 @@
 	end;
 
 OnInit:
-	setarray $@WayItem[1], 60209, 60210, 60211, 60212, 60213;
+	setarray $@WayItem[1], 60209, 60210, 60211, 60212, 60213, 60474, 60475, 60476, 60477, 60478;
 	$@WayMapOpt = 127;
 	$@WayModOpt = 139;
 	// The modifiers, in option order: Swarming, Hardened, Savage, Hasty, Evasive, Armored, Accurate and Timed, with the
@@ -42,6 +43,12 @@ OnInit:
 	$@WayPrice = 10;	// Marks per tier for a plain Waystone
 	$@WayGuardian = 31424;	// Dreadmare, the Dread guardian (F_WayGuardian)
 	$@WayShard = 31425;	// its Dread Shards
+	// The Hell band (Tiers 6 to 10): the percent of its monsters that come as elites with three modifiers, the percent
+	// chance each player is cast at every 2 seconds (F_WayCast), and the elements a third of a run's kinds of monster
+	// resist by half (F_WayResist).
+	$@WayHellElite = 10;
+	$@WayHellCast = 25;
+	setarray $@WayHellEle, Ele_Fire, Ele_Water, Ele_Wind, Ele_Earth;
 	end;
 }
 
@@ -172,10 +179,16 @@ function	script	F_WayLevel	{
 	return 98 + 4 * getarg(0);
 }
 
+// callfunc("F_WayMax"): the highest tier the attached player's account can open: the Dread band's Tier 5, or the Hell
+// band's Tier 10 once it has beaten the Dread guardian (#WayGuardian).
+function	script	F_WayMax	{
+	return #WayGuardian ? 10 : 5;
+}
+
 // callfunc("F_WayTierMenu"): a menu of the tiers the account can take, up to one past its best Waystone (#WayBest),
 // with each tier's level and power. Returns the tier picked, or 0 for "Never mind".
 function	script	F_WayTierMenu	{
-	.@top = min(#WayBest + 1, 5);
+	.@top = min(#WayBest + 1, callfunc("F_WayMax"));
 	for (.@t = 1; .@t <= .@top; .@t++)
 		.@menu$ += "Tier " + .@t + " - monsters at level " + callfunc("F_WayLevel", .@t) + ", power " +
 			callfunc("F_RecPower", callfunc("F_WayLevel", .@t), callfunc("F_WayLevel", .@t)) + ":";
@@ -221,7 +234,10 @@ function	script	F_WayStart	{
 		case 7: 'WayTimed = .@v; break;
 		}
 	}
-	'RewardExp = 500000 * ('WayTier + 1) * (10 + 'WayMods) / 10;
+	if ('WayTier > 5)
+		callfunc "F_WayResist";
+	// Hell's resistance pays as one more modifier would (ENDGAME.md's immunity rule).
+	'RewardExp = 500000 * ('WayTier + 1) * (10 + 'WayMods + ('WayResist > 0)) / 10;
 	'RewardJobExp = 'RewardExp * 7 / 10;
 	'RewardZeny = 60000 + 20000 * 'WayTier;
 	if ('Venture) {
@@ -250,7 +266,15 @@ function	script	F_WayScale	{
 		if (!unitexists(.@gid))
 			continue;
 		setunitdata .@gid, UMOB_KILLEVENT, 1;
+		// Hell's elites have three modifiers (mob.cpp; bosses never become elites), and its kinds that resist the
+		// run's element take half of it ('WayResist, F_WayStart).
+		if ('WayTier > 5 && rand(100) < $@WayHellElite)
+			setunitdata .@gid, UMOB_ELITE, 3;
 		getunitdata .@gid, .@u;
+		if ('WayTier > 5 && inarray('WayResistMob, .@u[UMOB_MOBID]) >= 0) {
+			setunitdata .@gid, UMOB_RESISTELE, 'WayResist;
+			setunitdata .@gid, UMOB_RESISTRATE, 50;
+		}
 		.@lv = cap_value(.@u[UMOB_LEVEL], 1, 150);
 		.@ele = .@u[UMOB_ELETYPE];
 		.@cap = 1;
@@ -296,6 +320,83 @@ function	script	F_WayScale	{
 	return;
 }
 
+// F_WayResist: a Hell run's resistance (ENDGAME.md, section 7). A third of its kinds of monster ('Mobs), at least one,
+// resist one element ('WayResist, picked once a run) by half through F_WayScale, and the run announces them. A run
+// with no list of monsters (most Ventures) has none. The Labyrinth calls it again on each floor, for that floor's kinds.
+function	script	F_WayResist	{
+	deletearray 'WayResistMob;
+	.@n = getarraysize('Mobs);
+	for (.@i = 0; .@i < .@n; .@i++)
+		if (inarray(.@kinds, 'Mobs[.@i]) < 0)
+			.@kinds[getarraysize(.@kinds)] = 'Mobs[.@i];
+	.@n = getarraysize(.@kinds);
+	if (!.@n)
+		return;
+	if (!'WayResist)
+		'WayResist = $@WayHellEle[rand(getarraysize($@WayHellEle))];
+	for (.@i = 0; .@i < (.@n + 2) / 3; .@i++) {
+		.@j = .@i + rand(.@n - .@i);
+		'WayResistMob[.@i] = .@kinds[.@j];
+		.@kinds[.@j] = .@kinds[.@i];
+		.@names$ += (.@i ? ", " : "") + getmonsterinfo('WayResistMob[.@i], MOB_NAME);
+	}
+	instance_announce 0, "Hell: " + $@BestElement$['WayResist] + " does half damage to " + .@names$ + ".", bc_map,
+		"0xFF6666";
+	return;
+}
+
+// F_WayLocked <tier>, "<speaker>": refuses a Hell Waystone, in a dialog headed by <speaker>, to an account that hasn't
+// beaten the Dread guardian (F_WayMax). The Star Atlas and the Ventures' entrances use it.
+function	script	F_WayLocked	{
+	if (getarg(0) <= callfunc("F_WayMax"))
+		return;
+	mes "[" + getarg(1) + "]";
+	mes "A Hell Waystone won't open for your account yet. Beat the Dread guardian first: a Tier 5 Waystone calls it " +
+		"once you've cleared Tier 5.";
+	close;
+}
+
+// F_WayCast: Hell's monsters cast (ENDGAME.md, section 7). Every 2 seconds (the guide's tick), for each player in
+// the run, one time in four ($@WayHellCast) a monster within 9 cells casts a bolt of its element at them, Soul Strike
+// for the elements without one, at a level that grows with the tier. Players' summons and monsters that can't attack
+// (an objective's totems) don't cast.
+function	script	F_WayCast	{
+	.@map$ = instance_mapname('Map$);
+	.@lv = 'WayTier - 3;
+	.@n = getmapunits(BL_PC, .@map$, .@pcs);
+	for (.@p = 0; .@p < .@n; .@p++) {
+		if (rand(100) >= $@WayHellCast)
+			continue;
+		if (getmapxy(.@m$, .@x, .@y, BL_PC, rid2name(.@pcs[.@p])) != 0)
+			continue;
+		.@a = getareaunits(BL_MOB, .@map$, .@x - 9, .@y - 9, .@x + 9, .@y + 9, .@mobs);
+		.@k = 0;
+		for (.@i = 0; .@i < .@a; .@i++) {
+			getunitdata .@mobs[.@i], .@u;
+			.@master = .@u[UMOB_MASTERAID];
+			if (.@u[UMOB_HP] > 0 && .@u[UMOB_MODE] & MD_CANATTACK) {
+				if (!.@master)
+					.@can[.@k++] = .@mobs[.@i];
+				else if (getunittype(.@master) != BL_PC)
+					.@can[.@k++] = .@mobs[.@i];
+			}
+		}
+		if (!.@k)
+			continue;
+		.@gid = .@can[rand(.@k)];
+		getunitdata .@gid, .@u;
+		switch (.@u[UMOB_ELETYPE]) {
+		case Ele_Fire: .@skill$ = "MG_FIREBOLT"; break;
+		case Ele_Water: .@skill$ = "MG_COLDBOLT"; break;
+		case Ele_Wind: .@skill$ = "MG_LIGHTNINGBOLT"; break;
+		case Ele_Earth: .@skill$ = "WZ_EARTHSPIKE"; break;
+		default: .@skill$ = "MG_SOULSTRIKE"; break;
+		}
+		unitskilluseid .@gid, .@skill$, .@lv, .@pcs[.@p];
+	}
+	return;
+}
+
 // F_WayBrief: the guide's lines on a Waystone run's tier, modifiers, catalyst and corruption, and the time left for
 // Timed's bonus.
 function	script	F_WayBrief	{
@@ -307,6 +408,11 @@ function	script	F_WayBrief	{
 		mes "^0000FF" + callfunc("F_WayCatText", 'WayCat) + "^000000";
 	if ('WayCorrupt)
 		mes "^990099Corrupted:^000000 two more finds in the chest.";
+	if ('WayTier > 5) {
+		mes "^CC3333Hell:^000000 elites with three modifiers and monsters that cast.";
+		if ('WayResist)
+			mes "A third of the monster kinds take half damage from " + $@BestElement$['WayResist] + ".";
+	}
 	if ('WayTimed && 'State == 1) {
 		.@left = 'WayTimed * 60 - (gettimetick(2) - 'StartTick);
 		if (.@left > 0)
@@ -559,7 +665,7 @@ function	script	F_WayChest	{
 	if ('ObjFunc$ == "F_WayGuardian")
 		callfunc "F_WayGive", 5, 0, rand(3);
 	else if (('ObjFunc$ == "F_DeepBoss" || 'ObjFunc$ == "F_DeepRift") && rand(3) == 0)
-		callfunc "F_WayGive", min('WayTier + 1, 5), 0, rand(3);
+		callfunc "F_WayGive", min('WayTier + 1, callfunc("F_WayMax")), 0, rand(3);
 	if ('ObjFunc$ == "F_WayGuardian") {
 		// The kill is the account's, with the classes that have made it, for the Honors (honors.txt).
 		if (!#WayGuardian)
@@ -571,8 +677,8 @@ function	script	F_WayChest	{
 	}
 	if (!'Venture && 'WayTier > #WayBest) {
 		#WayBest = 'WayTier;
-		mes "^0000FFNew best:^000000 Tier " + 'WayTier + " cleared." + ('WayTier < 5 ? " The Star Atlas sells " +
-			"Waystones up to Tier " + ('WayTier + 1) + " now." : "");
+		mes "^0000FFNew best:^000000 Tier " + 'WayTier + " cleared." + ('WayTier < callfunc("F_WayMax") ?
+			" The Star Atlas sells Waystones up to Tier " + ('WayTier + 1) + " now." : "");
 	}
 	if (getarg(0))
 		callfunc "F_FortuneCache", getarg(0);
@@ -625,7 +731,7 @@ function	script	F_WayKill	{
 
 // callfunc("F_WayTier", <item>): the tier of a Waystone item, or 0 for any other item.
 function	script	F_WayTier	{
-	for (.@t = 1; .@t <= 5; .@t++)
+	for (.@t = 1; .@t < getarraysize($@WayItem); .@t++)
 		if ($@WayItem[.@t] == getarg(0))
 			return .@t;
 	return 0;
@@ -771,6 +877,7 @@ function	script	F_WayAtlas	{
 		.@tier = callfunc("F_WayTier", @inventorylist_id[.@entry]);
 		.@way = @inventorylist_option_id1[.@entry] - $@WayMapOpt + 1;
 		next;
+		callfunc "F_WayLocked", .@tier, "Star Atlas";
 		// A Tier 5 Waystone can also call the Dread guardian, once the account has cleared Tier 5.
 		.@c = select("Open it:" + (.@tier == 5 && #WayBest >= 5 ? "Face the Dread guardian with it" : "") +
 			":Not now");
@@ -791,7 +898,7 @@ function	script	F_WayAtlas	{
 		break;
 	case 4:
 		mes "[Star Atlas]";
-		.@top = min(#WayBest + 1, 5);
+		.@top = min(#WayBest + 1, callfunc("F_WayMax"));
 		mes "I sell plain Waystones, with no modifiers, up to one tier past your account's best clear. You have " +
 			#CASHPOINTS + " Marks.";
 		next;
@@ -975,7 +1082,7 @@ S_Work:
 	case 5:
 		.@corrupt = 1;
 		.@r = rand(100);
-		if (.@r < 30 && .@tier < 5) {
+		if (.@r < 30 && .@tier < callfunc("F_WayMax")) {
 			.@tier++;
 			.@done$ = "The corruption raised it to Tier " + .@tier + ".";
 		} else if (.@r >= 30 && .@r < 45 && .@tier > 1) {

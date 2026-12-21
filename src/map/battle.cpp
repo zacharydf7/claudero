@@ -717,6 +717,15 @@ int64 battle_attr_fix(block_list *src, block_list *target, int64 damage,int32 at
 		}
 	}
 
+	// Custom: a monster a script made resist this element (UMOB_RESISTELE) takes resist_rate percent less of it, after
+	// the statuses that raise it
+	if (target != nullptr && target->type == BL_MOB) {
+		const mob_data* tmd = reinterpret_cast<const mob_data*>(target);
+
+		if (tmd->resist_rate > 0 && tmd->resist_ele == atk_elem)
+			ratio = ratio * (100 - tmd->resist_rate) / 100;
+	}
+
 	if (battle_config.attr_recover == 0 && !(flag & 1) && ratio < 0)
 		ratio = 0;
 

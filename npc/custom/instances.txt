@@ -1176,6 +1176,8 @@ OnTimer2000:
 	if ('State != 1)
 		end;
 	callfunc 'ObjFunc$, "tick";
+	if ('WayTier > 5)
+		callfunc "F_WayCast";
 	initnpctimer;
 	end;
 

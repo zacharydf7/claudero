@@ -524,6 +524,61 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[60474] = {
+		unidentifiedDisplayName = "Waystone (Tier 6)",
+		unidentifiedResourceName = "喉风联胶沛",
+		unidentifiedDescriptionName = { "A stone that holds the memory of a place. Bring it to the Star Atlas in the Guild Hall to open a Tier 6 run on the map and with the modifiers listed below. Opening it uses up the stone.", "The Star Atlas can also work it with shards, and add a catalyst to steer its monsters.", "Monsters in the run are level 122.", "A Hell Waystone: it opens once your account has beaten the Dread guardian.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Waystone (Tier 6)",
+		identifiedResourceName = "喉风联胶沛",
+		identifiedDescriptionName = { "A stone that holds the memory of a place. Bring it to the Star Atlas in the Guild Hall to open a Tier 6 run on the map and with the modifiers listed below. Opening it uses up the stone.", "The Star Atlas can also work it with shards, and add a catalyst to steer its monsters.", "Monsters in the run are level 122.", "A Hell Waystone: it opens once your account has beaten the Dread guardian.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60475] = {
+		unidentifiedDisplayName = "Waystone (Tier 7)",
+		unidentifiedResourceName = "喉风联胶沛",
+		unidentifiedDescriptionName = { "A stone that holds the memory of a place. Bring it to the Star Atlas in the Guild Hall to open a Tier 7 run on the map and with the modifiers listed below. Opening it uses up the stone.", "The Star Atlas can also work it with shards, and add a catalyst to steer its monsters.", "Monsters in the run are level 126.", "A Hell Waystone: it opens once your account has beaten the Dread guardian.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Waystone (Tier 7)",
+		identifiedResourceName = "喉风联胶沛",
+		identifiedDescriptionName = { "A stone that holds the memory of a place. Bring it to the Star Atlas in the Guild Hall to open a Tier 7 run on the map and with the modifiers listed below. Opening it uses up the stone.", "The Star Atlas can also work it with shards, and add a catalyst to steer its monsters.", "Monsters in the run are level 126.", "A Hell Waystone: it opens once your account has beaten the Dread guardian.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60476] = {
+		unidentifiedDisplayName = "Waystone (Tier 8)",
+		unidentifiedResourceName = "喉风联胶沛",
+		unidentifiedDescriptionName = { "A stone that holds the memory of a place. Bring it to the Star Atlas in the Guild Hall to open a Tier 8 run on the map and with the modifiers listed below. Opening it uses up the stone.", "The Star Atlas can also work it with shards, and add a catalyst to steer its monsters.", "Monsters in the run are level 130.", "A Hell Waystone: it opens once your account has beaten the Dread guardian.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Waystone (Tier 8)",
+		identifiedResourceName = "喉风联胶沛",
+		identifiedDescriptionName = { "A stone that holds the memory of a place. Bring it to the Star Atlas in the Guild Hall to open a Tier 8 run on the map and with the modifiers listed below. Opening it uses up the stone.", "The Star Atlas can also work it with shards, and add a catalyst to steer its monsters.", "Monsters in the run are level 130.", "A Hell Waystone: it opens once your account has beaten the Dread guardian.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60477] = {
+		unidentifiedDisplayName = "Waystone (Tier 9)",
+		unidentifiedResourceName = "喉风联胶沛",
+		unidentifiedDescriptionName = { "A stone that holds the memory of a place. Bring it to the Star Atlas in the Guild Hall to open a Tier 9 run on the map and with the modifiers listed below. Opening it uses up the stone.", "The Star Atlas can also work it with shards, and add a catalyst to steer its monsters.", "Monsters in the run are level 134.", "A Hell Waystone: it opens once your account has beaten the Dread guardian.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Waystone (Tier 9)",
+		identifiedResourceName = "喉风联胶沛",
+		identifiedDescriptionName = { "A stone that holds the memory of a place. Bring it to the Star Atlas in the Guild Hall to open a Tier 9 run on the map and with the modifiers listed below. Opening it uses up the stone.", "The Star Atlas can also work it with shards, and add a catalyst to steer its monsters.", "Monsters in the run are level 134.", "A Hell Waystone: it opens once your account has beaten the Dread guardian.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60478] = {
+		unidentifiedDisplayName = "Waystone (Tier 10)",
+		unidentifiedResourceName = "喉风联胶沛",
+		unidentifiedDescriptionName = { "A stone that holds the memory of a place. Bring it to the Star Atlas in the Guild Hall to open a Tier 10 run on the map and with the modifiers listed below. Opening it uses up the stone.", "The Star Atlas can also work it with shards, and add a catalyst to steer its monsters.", "Monsters in the run are level 138.", "A Hell Waystone: it opens once your account has beaten the Dread guardian.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Waystone (Tier 10)",
+		identifiedResourceName = "喉风联胶沛",
+		identifiedDescriptionName = { "A stone that holds the memory of a place. Bring it to the Star Atlas in the Guild Hall to open a Tier 10 run on the map and with the modifiers listed below. Opening it uses up the stone.", "The Star Atlas can also work it with shards, and add a catalyst to steer its monsters.", "Monsters in the run are level 138.", "A Hell Waystone: it opens once your account has beaten the Dread guardian.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[60010] = {
 		unidentifiedDisplayName = "Health Potion",
 		unidentifiedResourceName = "HP刘啊器记_家",

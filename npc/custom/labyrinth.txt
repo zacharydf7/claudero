@@ -441,6 +441,8 @@ function	script	F_LabGo	{
 	if (.@kind == 6) {
 		'Floor++;
 		callfunc "F_LabFloor", 'Floor;
+		if ('WayTier > 5)
+			callfunc "F_WayResist";	// for the new floor's monsters
 		'Rooms = 0;
 		'Place = 0;
 		instance_warpall instance_mapname('Map$), 'RoomX[0], 'RoomY[0], instance_id();
@@ -659,6 +661,12 @@ OnTimer1000:
 	}
 	detachrid;
 	callfunc "F_LabCheck";
+	// Hell's casting, every other second as in a Waystone run (F_WayCast)
+	if ('WayTier > 5) {
+		'CastTick = !'CastTick;
+		if ('CastTick)
+			callfunc "F_WayCast";
+	}
 	initnpctimer;
 	end;
 

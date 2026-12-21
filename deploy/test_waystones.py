@@ -101,5 +101,34 @@ class WaystoneMapsTest(unittest.TestCase):
                 self.assertEqual(changers, [])
 
 
+class WaystoneTiersTest(unittest.TestCase):
+    def test_tiers_should_each_have_their_item_and_client_text_when_called(self):
+        stones = (ROOT / 'npc/custom/waystones.txt').read_text(encoding='utf-8')
+        items = (ROOT / 'db/import/item_db.yml').read_text(encoding='utf-8')
+        info = (ROOT / 'client-patch/SystemEN/itemInfo_C.lua').read_bytes().decode('latin-1')
+        ids = [int(i) for i in re.search(r'setarray \$@WayItem\[1\], ([\d, ]+);', stones).group(1).split(', ')]
+        self.assertEqual(len(ids), 10)
+        for tier, item in enumerate(ids, 1):
+            with self.subTest(tier=tier):
+                self.assertRegex(items, r'- Id: %d\s+AegisName: Waystone_%d\s+Name: Waystone \(Tier %d\)'
+                                 % (item, tier, tier))
+                entry = re.search(r'\[%d\] = \{.*?\n\t\},' % item, info, re.S).group(0)
+                self.assertIn('"Waystone (Tier %d)"' % tier, entry)
+                self.assertIn('level %d.' % (98 + 4 * tier), entry)
+                self.assertEqual('Hell Waystone' in entry, tier > 5)
+    def test_bag_waystones_should_check_the_hell_gate_when_they_open_a_run(self):
+        for name in ('waystones.txt', 'ventures.txt'):
+            script = (ROOT / 'npc/custom' / name).read_text(encoding='utf-8')
+            checked = 0
+            for pick in re.finditer(r'callfunc\("F_WayPick"', script):
+                end = re.compile(r'F_DeepOpen|^S_\w+:|^function\t', re.M).search(script, pick.end())
+                if end.group(0) != 'F_DeepOpen':
+                    continue  # it works a Waystone (S_Work) without opening a run
+                with self.subTest(file=name, at=pick.start()):
+                    self.assertIn('callfunc "F_WayLocked"', script[pick.end():end.start()])
+                checked += 1
+            self.assertEqual(checked, 1, name)  # one bag path opens a run in each file
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -9058,7 +9058,9 @@ Parameters (indexes) for monsters are:
 	UMOB_RES
 	UMOB_MRES
 	UMOB_DAMAGETAKEN
-	UMOB_ELITE (read only: 0 normal, 1 elite, 2 elite's minion)
+	UMOB_ELITE (reads 0 normal, 1 elite, 2 elite's minion; setting it to 1 to 3 makes a monster a script spawned an
+		elite with at least that many modifiers and no minions, unless it's a boss or gives no EXP. Its status is
+		recalculated: mode, rates and resistance a script set are kept, other stats are not, so set it first)
 	UMOB_ELITEMODS (read only: the number of an elite's or minion's random modifiers)
 	UMOB_EXORCISED (read only: 1 when a Possessed elite has shed spirits and all of them are dead)
 	UMOB_MOBID (read only: the monster's ID, where UMOB_CLASS is the look it shows)
@@ -9067,6 +9069,9 @@ Parameters (indexes) for monsters are:
 	UMOB_DROPRATE (the percent of its drop chances the monster keeps, 100 normally: its own and MVP drops, and
 		npc/custom/loot.txt's rolls)
 	UMOB_EXPRATE (the percent of its base and job EXP the monster gives, 100 normally)
+	UMOB_RESISTELE (the element, an Ele_* constant, the monster resists by UMOB_RESISTRATE)
+	UMOB_RESISTRATE (the percent less damage, 0 to 50, the monster takes from UMOB_RESISTELE, after any statuses that
+		raise it)
 
 -----
 

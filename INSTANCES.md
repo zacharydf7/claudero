@@ -18,7 +18,7 @@ already exist in the game. Section 18 maps each of the brief's 20 questions to t
   with Act 1 getting a pilot. The endgame (a character at Paragon, which players see as Ascendancy: base level 99 and up
   on a third or fourth class, or a class with no third) gets its own catalog of six to eight. "At 99" below means that.
   That's about a dozen Ventures over the roadmap, not dozens: each one has to be worth replaying.
-- **Every leveling Venture stays useful at 99.** Each has an **Empowered** version that runs at a Waystone tier (1 to 5
+- **Every leveling Venture stays useful at 99.** Each has an **Empowered** version that runs at a Waystone tier (1 to 10
   so far, 1 to 15 planned), with an extra stage or boss phase per band and an endgame-only chase drop.
 - **Story once, then Adventure.** The account's first clear plays the full story. Later runs skip the dialog and
   start at the first fight.
@@ -496,7 +496,7 @@ objective is beating the Tyrant, and the challenge is beating him with no drill 
 uniques, 3% each: Deepdelver's Lamp (a hat whose wearer digs in against knockback when hit), the Seamfinder Ring
 (attacks cast Heaven's Drive) and the Cave-In Shroud (kills bring the ceiling down as Earth Spike).
 
-Both Ventures have their Empowered versions, in the Dread band only for now, since Waystones stop at Tier 5. A
+Both Ventures have their Empowered versions, in the Dread and Hell bands (Tiers 1 to 10). A
 character who could open Waystones at the Star Atlas picks "Go in Empowered" at the entrance and a tier up to one past
 the account's best Waystone clear, as the Atlas sells them. The run's monsters are raised to the tier as a Waystone's
 are (F_WayScale), kills top up the party's experience the same way, and the chest is Act 5's with a Waystone's extras
@@ -629,7 +629,7 @@ adding the next Venture is mostly data.
 - **The Adventure Board** next, the way to find a Venture (section 14).
   - **One list.** deploy/adventure/build.py writes it from the Ventures' own scripts, plus a short table for what
     they can't say (each one's length and what it favors). For each Venture: its name; who opens it, where and in
-    which act; its levels, or Paragon and Waystone tiers 1 to 5 for the endgame ones; its recommended power (the
+    which act; its levels, or Paragon and Waystone tiers 1 to 10 for the endgame ones; its recommended power (the
     entrance's own figure for a Normal run, and as hard as a Waystone of the same tier for an Empowered one); how
     long it takes; what it's known for and what it favors (crowds, single targets, moving); its own uniques and its
     chase unique; and its five stars. The portal reads the list as JSON, and the game as data lines, as with the hunt

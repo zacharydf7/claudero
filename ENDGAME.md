@@ -395,6 +395,13 @@ without being expensive.
   Timed: an Elite modifier would need the engine, which rolls elites only for a map's own spawns, so Accurate (more HIT)
   took its place. Timed works with any objective, and its record waits for the portal's records. World drops are 1 in 40
   elites and 1 in 4 MVPs. The Map Star drop bonus doesn't reach the runs yet.
+- **Built (phase 2): the Hell band, tiers 6 to 10.** Opened by killing the Dread guardian (F_WayMax), at level 98 + 4
+  per tier as below. One monster in ten is an elite with three modifiers: a custom UMOB_ELITE setter runs the engine's
+  own elite roll on a script spawn. A third of the run's kinds of monster, picked when it starts, resist one of Fire,
+  Water, Wind or Earth by half (custom UMOB_RESISTELE and UMOB_RESISTRATE, applied in battle_attr_fix and capped at
+  50%, F_WayResist), and the resistance counts as one more modifier in the chest's EXP. Every 2 seconds each player has a one in
+  four chance that a monster within 9 cells casts a bolt of its element at them (F_WayCast). MVPs as map bosses and the
+  Hell guardian come next.
 - **Built (phase 1): Waystone crafting.** The Star Atlas works a Waystone from the bag, since no one can wear one and
   the Artisan works only worn gear. Awakening Shards (two for each tier), a Growth Shard and an Ascension Shard add
   the first, second, and third or fourth modifier; Turmoil rerolls the modifiers and Radiant their values. A catalyst

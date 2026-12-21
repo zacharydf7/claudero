@@ -4080,6 +4080,8 @@
 	export_constant(UMOB_KILLEVENT);
 	export_constant(UMOB_DROPRATE);
 	export_constant(UMOB_EXPRATE);
+	export_constant(UMOB_RESISTELE);
+	export_constant(UMOB_RESISTRATE);
 
 	/* unit control - homunculus */
 	export_constant(UHOM_SIZE);

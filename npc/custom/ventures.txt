@@ -720,6 +720,7 @@ function	script	F_VenOffer	{
 			.@sig$ = callfunc("F_WaySig", .@entry);
 			.@tier = callfunc("F_WayTier", @inventorylist_id[.@entry]);
 			next;
+			callfunc "F_WayLocked", .@tier, getarg(1);
 			if (select("Use it:Not now") == 2)
 				close;
 			// Checked before the run opens, since a missing Waystone ends the talk.

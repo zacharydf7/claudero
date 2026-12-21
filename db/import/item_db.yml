@@ -1999,8 +1999,8 @@ Body:
         bonus bLongAtkRate,3;
       }
       bonus bAddMaxWeight,3000;
-  # Waystones (npc/custom/waystones.txt), one for each tier: the Star Atlas opens a run from one, on the map and with the
-  # modifiers its random options hold. They're armor only so the client shows those options: no job can wear them.
+  # Waystones (npc/custom/waystones.txt), one for each tier (Tier 6 to 10, the Hell band, from 60474): the Star Atlas
+  # opens a run from one, on the map and with the modifiers its random options hold. They're armor only so the client shows those options: no job can wear them.
   - Id: 60209
     AegisName: Waystone_1
     Name: Waystone (Tier 1)
@@ -2056,6 +2056,71 @@ Body:
   - Id: 60213
     AegisName: Waystone_5
     Name: Waystone (Tier 5)
+    Type: Armor
+    Buy: 2
+    Weight: 10
+    Jobs:
+      All: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    Flags:
+      DropEffect: PURPLE_PILLAR
+  - Id: 60474
+    AegisName: Waystone_6
+    Name: Waystone (Tier 6)
+    Type: Armor
+    Buy: 2
+    Weight: 10
+    Jobs:
+      All: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    Flags:
+      DropEffect: PURPLE_PILLAR
+  - Id: 60475
+    AegisName: Waystone_7
+    Name: Waystone (Tier 7)
+    Type: Armor
+    Buy: 2
+    Weight: 10
+    Jobs:
+      All: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    Flags:
+      DropEffect: PURPLE_PILLAR
+  - Id: 60476
+    AegisName: Waystone_8
+    Name: Waystone (Tier 8)
+    Type: Armor
+    Buy: 2
+    Weight: 10
+    Jobs:
+      All: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    Flags:
+      DropEffect: PURPLE_PILLAR
+  - Id: 60477
+    AegisName: Waystone_9
+    Name: Waystone (Tier 9)
+    Type: Armor
+    Buy: 2
+    Weight: 10
+    Jobs:
+      All: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    Flags:
+      DropEffect: PURPLE_PILLAR
+  - Id: 60478
+    AegisName: Waystone_10
+    Name: Waystone (Tier 10)
     Type: Armor
     Buy: 2
     Weight: 10

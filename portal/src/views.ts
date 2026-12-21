@@ -992,9 +992,10 @@ function ventureCard(venture: Venture, record: VentureRecord | undefined, signed
       ${venture.waypoint ? `${venture.npc} offers it once you've found ${venture.waypoint.name}.` : ""}
       ${venture.levels
         ? `Levels ${venture.levels[0]} to ${venture.levels[1]}, recommended power ${venture.power}. At Ascendancy, once
-          you can open Waystones, you can also run it Empowered at Waystone tiers 1 to 5.`
-        : `Ascendancy only: once you can open Waystones, you can run it at Waystone tiers 1 to 5. Each tier is as hard as
-          a Waystone of the same tier.`}</p>
+          you can open Waystones, you can also run it Empowered at Waystone tiers 1 to 10 (6 to 10 once your account
+          beats the Dread guardian).`
+        : `Ascendancy only: once you can open Waystones, you can run it at Waystone tiers 1 to 10 (6 to 10 once your
+          account beats the Dread guardian). Each tier is as hard as a Waystone of the same tier.`}</p>
     <ul class="files">
       <li>Length: ${venture.length.toLowerCase()}</li>
       <li>Known for: ${venture.knownFor}</li>

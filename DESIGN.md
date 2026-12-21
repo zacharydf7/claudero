@@ -792,14 +792,14 @@ to the next, so a new player always knows where to go and never has to look up a
   two to each vein's haul. Only a run to the bottom sets a best time. The Tyrant drops three uniques of his own (3%
   each): Deepdelver's Lamp, a hat that digs in against knockback; the Seamfinder Ring, whose attacks cast Heaven's
   Drive; and the Cave-In Shroud, whose kills bring the ceiling down as Earth Spike.
-  Both have Empowered versions for characters who could open Waystones: a Waystone tier from 1 to 5 picked at the
+  Both have Empowered versions for characters who could open Waystones: a Waystone tier from 1 to 10 picked at the
   entrance, monsters raised to it, and Act 5's chest with a Waystone's extras. The Feast's kinglets each carry an
   element and hurry faster, and the Mines collapse half again as fast with a Pit Foreman beside the Tyrant. A full
   Empowered clear earns the fourth star, and the account's first one gives another of the Venture's uniques.
   Empowered, the boss sometimes leaves its chase unique (1% at Tier 1 to 3% at Tier 5): the Poring King's Crown and
   the Mine Tyrant's Pick.
   The third is the Labyrinth (npc/custom/labyrinth.txt, the first endgame Venture), opened by the Labyrinth Warden
-  beside the Star Atlas at a Waystone tier from 1 to 5. Its three floors are copies of the Rootdeep's first floor, the
+  beside the Star Atlas at a Waystone tier from 1 to 10. Its three floors are copies of the Rootdeep's first floor, the
   Valley of Kings and the Pale Throne, with their monsters and bosses raised to the tier (deploy/labyrinth.py places
   the rooms). Each floor has four rooms and its boss; after each, the leader picks the next from two or three doors:
   Fight (two waves, then a Favor), Elite (a champion and two waves, then a Greater Favor), Treasure (a guarded cache
@@ -812,7 +812,7 @@ to the next, so a new player always knows where to go and never has to look up a
   Spindle of Memories and sometimes leaves its chase unique, the Memory Eater's Veil. Its five stars (the Warden lists
   them) give the title Threadwalker, its statue in the Guild Hall and the Costume Evil Wings at the Hatter.
   The fourth is the Dragon's Hoard (npc/custom/ventures.txt), opened by the Hoard Seeker beside the Warden at a
-  Waystone tier from 1 to 5, on a copy of Nidhoggur's Nest's second floor. Twelve treasure piles and four gilded
+  Waystone tier from 1 to 10, on a copy of Nidhoggur's Nest's second floor. Twelve treasure piles and four gilded
   hoards, each guarded by dragonkin, go into the party's take, which every share of the chest pays in full: zeny,
   shards and Shard Dust for the piles, and gear, Gold Keys, Old Violet Boxes, Radiant and Socket Shards and sometimes
   a Waystone for the gilded hoards. The chest's EXP and zeny grow with the take too. Each piece raises the dragon's
@@ -824,7 +824,7 @@ to the next, so a new player always knows where to go and never has to look up a
   Hoardheart. Its secret is a Dragon Egg in the far west tunnels, whose hatchling's nest adds a quarter to the take's
   zeny, and its five stars give the title Hoardbreaker, the Shadow's statue and the Costume Gold Dragon Helm.
   The fifth is the Tournament of Champions (npc/custom/ventures.txt), opened by the Tournament Herald beside the
-  Hoard Seeker at a Waystone tier from 1 to 5, in a copy of the Geffen Magic Tournament's ring. Eight champions, one
+  Hoard Seeker at a Waystone tier from 1 to 10, in a copy of the Geffen Magic Tournament's ring. Eight champions, one
   per class (Lord Knight, Paladin, High Wizard, Sniper, Assassin Cross, High Priest, Champion and Creator), each with
   its class's skills; a run is five bouts of 3 minutes, each against one of two champions the party hasn't faced,
   picked by the leader at the guide, with a quarter more HP for each bout won. Running out of time ends the run with
@@ -1565,9 +1565,9 @@ in depth; a few starting points:
 - Waystones (npc/custom/waystones.txt, ENDGAME.md section 7): the Star Atlas in the Guild Hall opens a Waystone as a
   run of the act instances' kind on one of twelve maps (Act 4's and Act 5's fields and dungeons, and six classic
   dungeons from the Memory Rifts), for a character with Paragon who has beaten Act 5. A Waystone is one item per tier
-  (1 to 5) whose random options hold its map and up to four modifiers (more monsters, or monsters with more HP,
-  attack, speed, FLEE, DEF or HIT, or a clock that pays for a fast clear). Monsters are raised to level 98 + 4 per
-  tier. A fifth objective, the Rift, fills a kill bar that calls the map's boss. The chest is Act 5's with EXP and finds
+  (1 to 10, 6 to 10 once the account has killed the Dread guardian) whose random options hold its map and up to four
+  modifiers (more monsters, or monsters with more HP, attack, speed, FLEE, DEF or HIT, or a clock that pays for a fast
+  clear). Monsters are raised to level 98 + 4 per tier. A fifth objective, the Rift, fills a kill bar that calls the map's boss. The chest is Act 5's with EXP and finds
   that grow with the tier and the modifiers, and usually a Waystone back; the map's own uniques drop three times as
   often. The Atlas opens a plain Tier 1 for free and sells plain Waystones up to one tier past the account's best clear
   for Marks. Elites and MVPs on Act 5's maps and the later Memory Rifts drop Tier 1 to 3 Waystones. The Atlas also
@@ -1582,7 +1582,14 @@ in depth; a few starting points:
 - The Dread guardian and Honors (npc/custom/waystones.txt and honors.txt, ENDGAME.md sections 5 and 8): once an
   account has cleared Tier 5, a Tier 5 Waystone can call Dreadmare, a guardian that calls monsters, raises Dread
   Shards that mend it and enrages. Killing it is recorded for the account and earns the first Honor, Dread's Bane,
-  an account-wide bonus for characters at Paragon; @honors lists the Honors.
+  an account-wide bonus for characters at Paragon; @honors lists the Honors. It also opens the Hell band.
+- The Hell band (npc/custom/waystones.txt, ENDGAME.md section 7): Waystone Tiers 6 to 10 (items 60474-60478, monsters
+  at level 122 to 138), sold and opened once the account has killed the Dread guardian (F_WayMax). One monster in ten
+  is an elite with three modifiers (setunitdata UMOB_ELITE, a custom setter); a third of the run's kinds of monster
+  resist one of Fire, Water, Wind or Earth by half (UMOB_RESISTELE and UMOB_RESISTRATE, custom, read in
+  battle_attr_fix); and monsters near a player cast a bolt of their element (F_WayCast). The resistance counts as one
+  more modifier in the chest's EXP. Empowered Ventures and the Labyrinth reach these tiers too; the resistance needs a
+  run's list of monsters, so only the Labyrinth (picked again on each floor) and the Dragon's Hoard have it.
 - Collections (npc/custom/collections.txt): an account-wide log of the uniques, set items and monster cards found,
   each logged the first time a character carries or wears it. Each new entry pays Marks (3 for a unique or set item,
   1 for a card, 15 more for a set's last piece), and the log gives every character on the account All stats +1 for
