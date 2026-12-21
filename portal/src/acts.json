@@ -59,13 +59,190 @@
     },
     {
      "id": 90004,
-     "title": "Beneath the Woods",
+     "title": "Missing Pilgrims",
      "kind": "main",
      "daily": false,
      "giver": "Camp Elder",
      "place": "Hunter's Rest",
      "area": "Moonlit Hollows",
-     "description": "The dead in the Moonlit Hollows answer to the Moonlit Lady, deep below the third floor. Defeat her, then return to the Camp Elder.",
+     "description": "Pilgrims who went down into the Moonlit Hollows, past the Haunted Woods, haven't come back. Talk to Sister Avel at Pilgrim's Rest, just inside the Hollows' entrance.",
+     "targets": [],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 90005,
+     "title": "Lights in the Water",
+     "kind": "main",
+     "daily": false,
+     "giver": "Sister Avel",
+     "place": "Moonlit Hollows F1",
+     "area": "Moonlit Hollows",
+     "description": "Sister Avel's missing pilgrims went down along the water of the Hollows' flooded cave. Defeat 30 Moon Jellies and 20 Mire Kappas, ask the Kappa Elder on his island in the kappas' pool about the pilgrims, then return to Sister Avel.",
+     "targets": [
+      {
+       "count": 30,
+       "mob": 31163
+      },
+      {
+       "count": 20,
+       "mob": 31010
+      }
+     ],
+     "items": [],
+     "counters": [
+      {
+       "var": "A1Satchel",
+       "count": 1,
+       "label": "satchel",
+       "bits": true
+      }
+     ]
+    },
+    {
+     "id": 90006,
+     "title": "The Dragonfly",
+     "kind": "main",
+     "daily": false,
+     "giver": "Sister Avel",
+     "place": "Moonlit Hollows F1",
+     "area": "Moonlit Hollows",
+     "description": "A Giant Dragonfly hunts over the water of the flooded cave. Defeat it, stepping aside when its wings buzz louder, then return to Sister Avel.",
+     "targets": [
+      {
+       "count": 1,
+       "mob": 31012
+      }
+     ],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 90007,
+     "title": "The Roll Call",
+     "kind": "main",
+     "daily": false,
+     "giver": "Sister Avel",
+     "place": "Moonlit Hollows F1",
+     "area": "Moonlit Hollows",
+     "description": "The pilgrims' trail leads down to the sunken gaol. Defeat 30 Drowned Prisoners and 30 Chained Mourners, ask the Ghostly Clerk in the cell block about the pilgrims, then return to Sister Avel.",
+     "targets": [
+      {
+       "count": 30,
+       "mob": 31067
+      },
+      {
+       "count": 30,
+       "mob": 31071
+      }
+     ],
+     "items": [],
+     "counters": [
+      {
+       "var": "A1Ledger",
+       "count": 1,
+       "label": "ledger",
+       "bits": true
+      }
+     ]
+    },
+    {
+     "id": 90008,
+     "title": "The Watch Post",
+     "kind": "main",
+     "daily": false,
+     "giver": "Sister Avel",
+     "place": "Moonlit Hollows F1",
+     "area": "Moonlit Hollows",
+     "description": "The Deadeye Warden watches over the gaol. Defeat it, breaking its line of sight when it takes aim, then return to Sister Avel.",
+     "targets": [
+      {
+       "count": 1,
+       "mob": 31170
+      }
+     ],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 90009,
+     "title": "The Moon Cult",
+     "kind": "main",
+     "daily": false,
+     "giver": "Sister Avel",
+     "place": "Moonlit Hollows F1",
+     "area": "Moonlit Hollows",
+     "description": "Defeat 40 Moon Acolytes in the moon shrine, then bring Sister Avel 10 Moonstone Chips from the Moonstone Sentinels.",
+     "targets": [
+      {
+       "count": 40,
+       "mob": 31070
+      }
+     ],
+     "items": [
+      [
+       60072,
+       10
+      ]
+     ],
+     "counters": []
+    },
+    {
+     "id": 90010,
+     "title": "The Shrine Seal",
+     "kind": "main",
+     "daily": false,
+     "giver": "Sister Avel",
+     "place": "Moonlit Hollows F1",
+     "area": "Moonlit Hollows",
+     "description": "The Crypt Warden carries the Shrine Seal, which opens the door to the Lady's court. Defeat it and take the seal.",
+     "targets": [
+      {
+       "count": 1,
+       "mob": 31172
+      }
+     ],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 90011,
+     "title": "The Court",
+     "kind": "main",
+     "daily": false,
+     "giver": "Sister Avel",
+     "place": "Moonlit Hollows F1",
+     "area": "Moonlit Hollows",
+     "description": "Defeat 30 Moon Foxes and 20 Lady's Sworn in the Lady's court, find Brother Oren in a side room off its southern halls, then return to Sister Avel.",
+     "targets": [
+      {
+       "count": 30,
+       "mob": 31072
+      },
+      {
+       "count": 20,
+       "mob": 31169
+      }
+     ],
+     "items": [],
+     "counters": [
+      {
+       "var": "A1Pilgrim",
+       "count": 1,
+       "label": "pilgrim",
+       "bits": true
+      }
+     ]
+    },
+    {
+     "id": 90012,
+     "title": "The Moonlit Lady",
+     "kind": "main",
+     "daily": false,
+     "giver": "Sister Avel",
+     "place": "Moonlit Hollows F1",
+     "area": "Moonlit Hollows",
+     "description": "Defeat the Moonlit Lady in her court, in the north-west of the fourth floor, then tell the ranger captain at Pilgrim's Rest.",
      "targets": [
       {
        "count": 1,

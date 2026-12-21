@@ -10,7 +10,9 @@
 // Moonlit Lady always drops her Lady's Moon Hairpin (here, so no drop rate cap or level penalty can cut it), and
 // the killer's party gets the side quests' credit for a Mire Kappa beaten mid-bow and a Moon-touched Funeral Puppet
 // and, the first time each beats the Moonlit Lady, the title Moonbreaker (achievement 290003) and 2,500 Legacy XP once
-// per account.
+// per account. A player on the Moonlit Vigil's seventh step who beats the Crypt Warden takes its Shrine Seal, which
+// finishes the step, opens the court (F_ActLocked) and starts the next step; Sister Avel gives its reward with the
+// next step's.
 function	script	F_HollowsKill	{
 	.@map$ = strcharinfo(3);
 	.@f = inarray($@HollowsMaps$, .@map$);
@@ -33,7 +35,8 @@ function	script	F_HollowsKill	{
 	.@bowed = getarg(0) == 31010 && gettimetick(2) < getvariableofnpc(getd(".KappaEnd" + killedgid), "MoonlitHollows");
 	.@puppet = getarg(0) == 31068 && getarg(3) == 1;
 	.@lady = getarg(0) == 31001;
-	if (.@bowed || .@puppet || .@lady) {
+	.@seal = getarg(0) == 31172;
+	if (.@bowed || .@puppet || .@lady || .@seal) {
 		for (.@i = 0; .@i < getarg(5); .@i++) {
 			attachrid getelementofarray(getarg(4), .@i);
 			if (.@bowed && checkquest(91067) == 1 && A1Bows < 3) {
@@ -52,6 +55,17 @@ function	script	F_HollowsKill	{
 				dispbottom "As she fades, the Moonlit Lady whispers: \"Foolish child. The moon was never mine to " +
 					"command.\"", 0xAACCFF;
 				dispbottom "You've earned the title Moonbreaker: claim it in your achievements window.", 0xAACCFF;
+			}
+			if (.@seal && checkquest(90010) == 1) {
+				completequest 90010;
+				setquest 90011;
+				getexp getelementofarray(getvariableofnpc(.Exp, "Sister Avel"), 6),
+					getelementofarray(getvariableofnpc(.Job, "Sister Avel"), 6);
+				questinfo_refresh;
+				dispbottom "You take the Shrine Seal from the Crypt Warden's chain. The door to the Lady's court will " +
+					"open for you now.", 0xAACCFF;
+				dispbottom "The Moonlit Vigil goes on: in the court below, beat 30 Moon Foxes and 20 Lady's Sworn " +
+					"and find Brother Oren, then go back to Sister Avel.", 0xAACCFF;
 			}
 		}
 		attachrid getelementofarray(getarg(4), 0);
@@ -812,6 +826,19 @@ OnInit:
 // Relight the Path. Each Dead Lantern takes 3 Jelly Glows (A1Lamps has a bit for each lantern lit), and the last
 // one shows the Pilgrims' Cache (A1HollowsCache once it's opened).
 a1_dun01,36,24,4	script	Sister Avel	4_F_SISTER,{
+	if (checkquest(90004) == 1) {
+		callsub S_Vigil;
+		close;
+	}
+	if (checkquest(90004) == 2 && checkquest(90012) != 2) {
+		mes "[Sister Avel]";
+		mes "Any word of my pilgrims?";
+		next;
+		if (select("The missing pilgrims:The dead lanterns") == 1) {
+			callsub S_Vigil;
+			close;
+		}
+	}
 	mes "[Sister Avel]";
 	switch (checkquest(91066)) {
 	case -1:
@@ -846,9 +873,271 @@ a1_dun01,36,24,4	script	Sister Avel	4_F_SISTER,{
 		close;
 	}
 
+// S_Vigil: the Moonlit Vigil's step the player is on, .@s from 0 (quest 90004, Missing Pilgrims) to 8 (90012, the
+// Moonlit Lady). Avel finishes the first step and starts the second at once, then gives each step and takes it back,
+// but for the seventh, which taking the Shrine Seal from the Crypt Warden finishes (F_HollowsKill above), and the
+// last, which the ranger captain takes (Ranger Captain#hl below).
+S_Vigil:
+	setarray .@quests, 90004, 90005, 90006, 90007, 90008, 90009, 90010, 90011, 90012;
+	while (.@s < 8 && checkquest(.@quests[.@s]) == 2)
+		.@s++;
+	.@quest = .@quests[.@s];
+	mes "[Sister Avel]";
+	if (!.@s) {
+		mes .Done$[0];
+		next;
+		completequest 90004;
+		setquest 90005;
+		mes "[Sister Avel]";
+		mes .Offer$[1];
+		mes "^777777(" + callfunc("F_PowerLine", .Low[1], .High[1]) + ")^000000";
+		return;
+	}
+	if (checkquest(.@quest) == -1) {
+		mes .Offer$[.@s];
+		mes "^777777(" + callfunc("F_PowerLine", .Low[.@s], .High[.@s]) + (.@s == 8 ? " Bring friends." : "") +
+			")^000000";
+		next;
+		if (select("I'll do it:Not now") == 2)
+			return;
+		setquest .@quest;
+		mes "[Sister Avel]";
+		mes .Hint$[.@s];
+		return;
+	}
+	switch (.@s) {
+	case 1:
+		.@done = checkquest(.@quest, HUNTING) == 2 && A1Satchel;
+		break;
+	case 3:
+		.@done = checkquest(.@quest, HUNTING) == 2 && A1Ledger;
+		break;
+	case 5:
+		.@done = checkquest(.@quest, HUNTING) == 2 && F_Have(60072) >= 10;
+		break;
+	case 7:
+		.@done = checkquest(.@quest, HUNTING) == 2 && A1Pilgrim;
+		break;
+	case 6:
+	case 8:
+		.@done = false;
+		break;
+	default:
+		.@done = checkquest(.@quest, HUNTING) == 2;
+	}
+	if (!.@done) {
+		mes .Hint$[.@s];
+		return;
+	}
+	if (!callfunc("F_QuestRoom")) {
+		mes "You're carrying too much to take your reward. Make some room and come back.";
+		return;
+	}
+	completequest .@quest;
+	mes .Done$[.@s];
+	getexp .Exp[.@s], .Job[.@s];
+	callsub S_Reward, .@s;
+	return;
+
+// S_Reward <step>: the items for the Vigil's step <step>, its index in S_Vigil's .@quests.
+S_Reward:
+	switch (getarg(0)) {
+	case 1:
+		getitem 60011, 10;	// Medium Health Potion
+		break;
+	case 2:
+		callfunc "F_QuestReward", 90006, 20, 40;
+		getitem 60023, 1;	// Silver Chest Key
+		getitem 60012, 5;	// Large Health Potion
+		break;
+	case 3:
+		getitem 60014, 10;	// Medium Mana Potion
+		break;
+	case 4:
+		callfunc "F_QuestReward", 90008, 20, 40;
+		getitem 60023, 1;	// Silver Chest Key
+		getitem 60012, 5;	// Large Health Potion
+		break;
+	case 5:
+		F_Take(60072, 10);	// Moonstone Chips
+		getitem 985, 1;	// Elunium
+		break;
+	case 7:
+		// The Shrine Seal's reward, which the Crypt Warden's kill can't hand over.
+		callfunc "F_QuestReward", 90010, 20, 40;
+		getitem 60023, 1;	// Silver Chest Key
+		getitem 60012, 5;	// Large Health Potion
+		getitem 60015, 5;	// Large Mana Potion
+		break;
+	}
+	return;
+
 OnInit:
+	// Each step of the Vigil, from Missing Pilgrims (0) to the Moonlit Lady (8): what Avel says to give it, to remind
+	// the player of it and to take it back, its EXP (the seventh's comes with the Shrine Seal) and its recommended
+	// power. Avel neither takes back the seventh nor the last.
+	setarray .Offer$, "",
+		"They went down along the water, and the Moon Jellies and the kappas have taken the path since. Beat 30 " +
+			"jellies and 20 Mire Kappas, and look for any sign of them. The old kappa on the island sees everything " +
+			"that falls into his pool.",
+		"Something big hunts over the water down there, a Giant Dragonfly. The pilgrims would have had to pass it, and " +
+			"so will everyone who goes looking for them. Beat it.",
+		"Wenna wrote that they were being taken down. Below the cave is the old gaol, and the drowned dead there " +
+			"were prisoners once. Beat 30 Drowned Prisoners and 30 Chained Mourners, and find out whether anyone wrote " +
+			"our pilgrims down. Gaols keep records.",
+		"A Deadeye Warden watches the gaol, and it never misses. Beat it, or nobody goes any deeper.",
+		"The floor below the gaol is the moon cult's shrine, and its Acolytes still hold their services. Beat 40 Moon " +
+			"Acolytes, and bring me 10 Moonstone Chips from the Sentinels. I want to know what the cult is making.",
+		"The Crypt Warden guards the door to the court, and its seal hangs from its chain. Beat it and take the seal, " +
+			"and the door will open for you. Then go on into the court and find them.",
+		"Oren and the others were taken down to the court. Beat 30 Moon Foxes and 20 Lady's Sworn, and find him.",
+		"Oren says the Lady keeps the others in her court, to dance for her forever. End it. The ranger captain came " +
+			"down when she heard, and she wants to hear it from you when it's done.";
+	setarray .Hint$, "",
+		"30 Moon Jellies and 20 Mire Kappas along the water, and ask the old kappa on the island about the pilgrims.",
+		"The Giant Dragonfly, out over the water. When its wings buzz louder, step aside: it dashes straight through " +
+			"where you stand.",
+		"30 Drowned Prisoners and 30 Chained Mourners in the gaol, and a record of the pilgrims. They say the gaol's " +
+			"old clerk is still down there.",
+		"The Deadeye Warden, in the gaol. When it takes aim, put a wall or pillar between you, or get well away.",
+		"40 Moon Acolytes in the shrine, and 10 Moonstone Chips from the Moonstone Sentinels. Take the Acolytes first: " +
+			"they make everything near them hit harder.",
+		"The Crypt Warden, at the far end of the shrine. When it raises its hammer, get clear.",
+		"30 Moon Foxes and 20 Lady's Sworn in the court, and Brother Oren. He'll be hiding, if he's alive.",
+		"The Moonlit Lady, in her court in the north-west of the bottom floor. Kill her Sworn or pull them away, and " +
+			"break her lanterns when she climbs onto her dais. Then tell the ranger captain. She's waiting here.";
+	setarray .Done$, "The Camp Elder sent you? Bless him. Seven pilgrims went down into the Hollows this month to pray " +
+			"at the old moon shrine, as pilgrims have for a hundred years. Not one has come back up. You'll keep the " +
+			"vigil with me, then. Thank you.",
+		"Wenna's satchel! She never let it out of her sight. Her prayer book's still in it, with a torn-out page " +
+			"tucked inside: \"Singing, below. They're taking us down.\" Take these. You'll need them further down.",
+		"Then the path along the water is safe again. Pilgrims have left offerings here for a hundred years, and they'd want " +
+			"you to have some of them.",
+		"\"To the court, by the Lady's order.\" All seven of them, Brother Oren too. He's the oldest of us. If " +
+			"anyone could last down there, he could. Take these, and go carefully.",
+		"No more arrows from the dark. Take the key too. The old pilgrims' chests still open to it.",
+		"Moonstone, cut to a shape. The cult was making seals. The court below is sealed, and the Crypt Warden " +
+			"carries the seal that opens it. Take this for your trouble.",
+		"",
+		"Oren's here! He came up the path an hour ago, half-starved, but alive. He told me about the others. Take all " +
+			"of this. The Warden's seal earned half of it, and Oren the rest.",
+		"";
+	setarray .Exp, 0, 3000, 3500, 4000, 4500, 5000, 5500, 6000;
+	setarray .Job, 0, 2000, 2300, 2700, 3000, 3400, 3700, 4000;
+	setarray .Low, 0, 22, 26, 28, 30, 31, 33, 33, 36;
+	setarray .High, 0, 26, 28, 30, 32, 33, 36, 36, 40;
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(90004) == 1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(90005) == 1 && A1Satchel == 1 && checkquest(90005, HUNTING) == 2";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(90006) == 1 && checkquest(90006, HUNTING) == 2";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(90007) == 1 && A1Ledger == 1 && checkquest(90007, HUNTING) == 2";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(90008) == 1 && checkquest(90008, HUNTING) == 2";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW,
+		"checkquest(90009) == 1 && F_Have(60072, 1) >= 10 && checkquest(90009, HUNTING) == 2";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(90011) == 1 && A1Pilgrim == 1 && checkquest(90011, HUNTING) == 2";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90005) == 2 && checkquest(90006) == -1";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90006) == 2 && checkquest(90007) == -1";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90007) == 2 && checkquest(90008) == -1";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90008) == 2 && checkquest(90009) == -1";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90009) == 2 && checkquest(90010) == -1";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90010) == 2 && checkquest(90011) == -1";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90011) == 2 && checkquest(90012) == -1";
+	// Starting the Vigil starts its second step, so Avel's marker for it holds only before that.
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90004) == 2 && checkquest(90005) == -1";
 	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(91066) == -1";
 	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(91066) == 1 && A1Lamps == 31";
+	end;
+}
+
+// The ranger captain from Wolfrun Hills (wolfrun_hills.txt) waits at Pilgrim's Rest to close Act 1. She takes back
+// the Vigil's last step, the Moonlit Lady, with the reward the Camp Elder gave for her before the Vigil.
+a1_dun01,30,28,4	script	Ranger Captain#hl	4_F_RANGER,{
+	mes "[Ranger Captain]";
+	if (checkquest(90012) == 2) {
+		mes "The camp is safe, the hills have their balance and the Hollows are quiet. Not bad for one season.";
+		mes "\"The moon was never mine to command\"? Then someone else commands it. When you want to find out who, the " +
+			"Caravan Master in Hunter's Rest will take you on to Dunewatch.";
+		close;
+	}
+	if (checkquest(90012) != 1 || checkquest(90012, HUNTING) != 2) {
+		mes "Sister Avel sent word about her pilgrims, so I came down myself. The rangers have lost two scouts in " +
+			"these halls already.";
+		mes "She knows the Hollows better than anyone. Do what she asks, and when the Lady falls, come and tell me.";
+		close;
+	}
+	if (!callfunc("F_QuestRoom")) {
+		mes "You're carrying too much to take your reward. Make some room and come back.";
+		close;
+	}
+	completequest 90012;
+	mes "The Lady's gone? Then the woods are ours again, from the camp to the bottom of the Hollows. Take the best " +
+		"of what the camp sent down with me.";
+	getexp 10000, 6000;
+	callfunc "F_QuestReward", 90012, 1, 40;
+	getitem 60003, 1;	// Ascension Shard
+	getitem 60004, 1;	// Turmoil Shard
+	announce strcharinfo(0) + " has freed the woods of Hunter's Rest from the Moonlit Lady!", bc_all, 0xFFE070;
+	next;
+	mes "[Ranger Captain]";
+	mes "\"The moon was never mine to command\"? Then someone else commands it. The Caravan Master in Hunter's Rest " +
+		"can take you on to Dunewatch now, when you want to find out who.";
+	close;
+
+OnInit:
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(90012) == 1 && checkquest(90012, HUNTING) == 2";
+	end;
+}
+
+// Brother Oren, the last of the pilgrims, back at Pilgrim's Rest beside the waypoint stone once the player has found
+// him in the court (A1Pilgrim, Brother Oren#hl4 below). He's cloaked for everyone else, and shown again each time the
+// player comes in, as the engine forgets a player's uncloaked NPCs when they leave a map.
+a1_dun01,47,25,4	script	Brother Oren#hl	1_M_PASTOR,{
+	mes "[Brother Oren]";
+	if (checkquest(90012) == 2) {
+		mes "All of them are free now, even the ones who'll never come back up. Thank you.";
+		mes "I'll keep the lamps lit by this stone for whoever comes next. It remembers every floor you've walked.";
+		close;
+	}
+	mes "Avel won't let me out of her sight now. I don't blame her.";
+	mes "If you're going back down, the stone beside me remembers every floor you've walked. It took me a week to " +
+		"climb what it carries you through in a heartbeat.";
+	close;
+
+OnInit:
+	cloakonnpc strnpcinfo(0);
+	end;
+
+OnPCLoadMapEvent:
+	if (!A1Pilgrim)
+		end;
+	if (strcharinfo(3) == "a1_dun01")
+		cloakoffnpcself strnpcinfo(0);
+	else if (strcharinfo(3) == "a1_dun04")
+		cloakonnpcself "Brother Oren#hl4";
+	end;
+}
+
+// Where Brother Oren hides, in a side room off the court's southern halls, until the player finds him on the Vigil's
+// eighth step (A1Pilgrim). Then he's gone from here for them.
+a1_dun04,91,99,4	script	Brother Oren#hl4	1_M_PASTOR,{
+	mes "[Brother Oren]";
+	if (checkquest(90011) != 1) {
+		mes "Who's there? ...You're no fox. Go away, please. They'll hear us.";
+		close;
+	}
+	mes "You're alive? Did Avel send you? She did. Of course she did.";
+	next;
+	mes "[Brother Oren]";
+	mes "There were seven of us. The Sworn took the others to the Lady's court, to dance for her. I slipped my rope " +
+		"in the dark and hid in here, and I've been hiding ever since.";
+	mes "The halls are quieter now. I can find my way up. Tell Avel I'm coming.";
+	A1Pilgrim = 1;
+	questinfo_refresh;
+	close2;
+	cloakonnpcself strnpcinfo(0);
+	end;
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90011) == 1 && !A1Pilgrim";
 	end;
 }
 
@@ -908,6 +1197,20 @@ a1_dun01,66,158,4	script	Pilgrims' Cache#hl	4_TREASURE_BOX,{
 // Mind Your Manners. F_HollowsKill counts each Mire Kappa beaten while it bows.
 a1_dun01,86,207,4	script	Kappa Elder	1406,{
 	mes "[Kappa Elder]";
+	// The pilgrim's satchel the Moonlit Vigil's second step asks for (A1Satchel).
+	if (checkquest(90005) == 1 && !A1Satchel) {
+		mes "^777777(The old kappa holds out a sodden leather satchel, and frowns at you as if you'd dropped " +
+			"it.)^000000";
+		mes "A pilgrim threw this in my pool. Ran past, didn't bow, didn't stop. Six more behind her, and the " +
+			"Sworn behind them.";
+		next;
+		mes "[Kappa Elder]";
+		mes "Take it back to the sister. And tell her: bow, next time.";
+		mes "^777777(You take the pilgrim's satchel.)^000000";
+		A1Satchel = 1;
+		questinfo_refresh;
+		close;
+	}
 	switch (checkquest(91067)) {
 	case -1:
 		mes "...";
@@ -957,6 +1260,7 @@ a1_dun01,86,207,4	script	Kappa Elder	1406,{
 	}
 
 OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90005) == 1 && !A1Satchel";
 	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(91067) == -1";
 	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(91067) == 1 && A1Bows >= 3";
 	end;
@@ -965,6 +1269,19 @@ OnInit:
 // Names on the Wall. The Drowned Prisoners drop Rusted Name Plates.
 a1_dun02,69,175,4	script	Ghostly Clerk	4_GHOST_STAND,{
 	mes "[Ghostly Clerk]";
+	// The record of the pilgrims the Moonlit Vigil's fourth step asks for (A1Ledger).
+	if (checkquest(90007) == 1 && !A1Ledger) {
+		mes "Pilgrims? Seven, this month. The Sworn brought them down roped together. I wrote them in. I still " +
+			"do, you know. Habit.";
+		mes "\"Wenna Holt. Dav and Mirie Cole. Old Hesk. Tam the drover's boy. Ada Lusk. Brother Oren.\"";
+		next;
+		mes "[Ghostly Clerk]";
+		mes "They weren't kept here. Beside every name I wrote the same thing: \"To the court, by the Lady's " +
+			"order.\"";
+		A1Ledger = 1;
+		questinfo_refresh;
+		close;
+	}
 	switch (checkquest(91068)) {
 	case -1:
 		mes "Name? Crime? Sentence? No... no, you're alive. Forgive me. I kept the gaol's ledger, and I keep it still.";
@@ -1008,6 +1325,7 @@ a1_dun02,69,175,4	script	Ghostly Clerk	4_GHOST_STAND,{
 	}
 
 OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90007) == 1 && !A1Ledger";
 	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(91068) == -1";
 	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(91068) == 1 && F_Have(60428, 1) >= 6";
 	end;

@@ -94,7 +94,18 @@ a1_dun01,261,265,0	warp	a1_dun01_dun02	1,1,a1_dun02,218,195
 a1_dun02,221,195,0	warp	a1_dun02_dun01	1,1,a1_dun01,261,262
 a1_dun02,40,201,0	warp	a1_dun02_dun03	1,1,a1_dun03,285,18
 a1_dun03,288,18,0	warp	a1_dun03_dun02	1,1,a1_dun02,38,203
-a1_dun03,165,269,0	warp	a1_dun03_dun04	1,1,a1_dun04,165,38
+// The door to the Lady's court opens only for characters who have taken the Shrine Seal from the Crypt Warden (The
+// Shrine Seal, the Moonlit Vigil's seventh step: F_ActLocked in acts.txt, F_HollowsKill in moonlit_hollows.txt).
+a1_dun03,165,269,0	script	Shrine Door	WARPNPC,1,1,{
+OnTouch:
+	if (callfunc("F_ActLocked", 1, inarray($@A1Maps$, "a1_dun04"))) {
+		dispbottom "A door of moon-silver bars the way, with a seal-shaped hollow in its middle. The Crypt Warden " +
+			"carries the seal that fits it.";
+		end;
+	}
+	warp "a1_dun04", 165, 38;
+	end;
+}
 a1_dun04,165,35,0	warp	a1_dun04_dun03	1,1,a1_dun03,165,266
 
 // The camp's cave, the way into the Moonlit Hollows on the original map, opens once the account has been there
@@ -430,9 +441,10 @@ OnInit:
 	// 0 for the camp, which has no monsters.
 	setarray $@A1MinLevel, 0, 1, 12, 15, 20, 18, 22, 28, 29, 33, 105, 106, 107, 2, 13, 18, 16;
 	setarray $@A1MaxLevel, 0, 12, 19, 20, 26, 28, 27, 31, 35, 36, 107, 109, 109, 9, 17, 19, 23;
-	// The quest a character must have finished to travel to an area, 0 for none (F_ActLocked in acts.txt): Emberfall
-	// opens with the Valkyrie Queen's, and Forgefall Crater with Where the Fire Fell.
-	setarray $@A1Unlock[10], 90404, 90404, 91021;
+	// The quest a character must have finished to travel to an area, 0 for none (F_ActLocked in acts.txt): the Lady's
+	// court opens with The Shrine Seal, Emberfall with the Valkyrie Queen's quest, and Forgefall Crater with Where the
+	// Fire Fell.
+	setarray $@A1Unlock[9], 90010, 90404, 90404, 91021;
 	// Waypoints, one on every map, in the order of their bits in #A1Waypoints (new ones go at the end, so accounts
 	// keep the ones they found): the map and where travel lands, next to its stone.
 	setarray $@A1WaypointMaps$, "a1_camp", "a1_fild02", "a1_fild03", "a1_fild04", "a1_dun02", "a1_fild01", "a1_den",

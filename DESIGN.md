@@ -585,6 +585,17 @@ to the next, so a new player always knows where to go and never has to look up a
   and a Yggdrasil Berry replace the Fox Tail for the MVP. The kill hook always drops a Lady's Moon Hairpin, and Ilse
   makes the Foxmoon Brooch from 5 of them and 5 Moon Shards. A character's first kill gives the title Moonbreaker
   (achievement 290003) and, once per account, 2,500 Legacy XP.
+- The Moonlit Vigil (#203, quests 90004 to 90012) took the place of Beneath the Woods, the Camp Elder's Lady quest.
+  The Elder's Missing Pilgrims sends the player to Sister Avel at Pilgrim's Rest, who gives the next steps and takes
+  them back: 30 Moon Jellies and 20 Mire Kappas and the satchel the Kappa Elder found (A1Satchel), the Giant
+  Dragonfly, 30 Drowned Prisoners and 30 Chained Mourners and the Ghostly Clerk's roll (A1Ledger), the Deadeye
+  Warden, 40 Moon Acolytes and 10 Moonstone Chips, the Crypt Warden, and 30 Moon Foxes and 20 Lady's Sworn and
+  Brother Oren in a side room of the court (A1Pilgrim). Beating the Crypt Warden on its step takes its Shrine Seal
+  (F_HollowsKill), which finishes the step and starts the next, and F_ActLocked keeps F4's door and waypoint shut
+  until then. The ranger captain at Pilgrim's Rest takes the last step, the Lady, with the Elder's old reward. Steps
+  3, 5 and 7 each give a unique from monsters of levels 20 to 40, a Silver Key and potions; Avel gives step 7's with
+  step 8's. Once found, Oren stands by Pilgrim's Rest's waypoint, cloaked for everyone else. Characters who had
+  beaten the Lady or finished Beneath the Woods get the Vigil done at their next login (the Camp Elder).
 - Emberfall (#164) is the pilot of a world that changes after Act 5: rather than more acts, the acts players already
   know change, with new monsters, quests and secrets for third classes at levels 105 to 112 (95 to 99 until #171).
   When the Valkyrie Queen falls, a burning piece of her Einherjar Forge comes down in the Greenwood. Emberfall Road
@@ -680,7 +691,8 @@ to the next, so a new player always knows where to go and never has to look up a
   Lanternhold and `@go sky` to Skyreach.
 - The Camp Elder explains the basics and gives the act's quests in order, each leading further out with a reward worth
   the walk: clearing Greenwood Road, the Rotwood Den for a skill point (like Diablo 2's Den of Evil), the Wolfrun
-  Hills' pack leader for a unique and the act boss, the Moonlit Lady, below the Moonlit Hollows. The quest window
+  Hills' pack leader for a unique and the Moonlit Hollows' missing pilgrims, whose Moonlit Vigil leads down to the
+  act boss, the Moonlit Lady. The quest window
   counts their kills. A quest's unique or set item comes once per account, so new characters can't farm it. A "!" over
   an NPC, with a yellow dot on the minimap, marks a quest to pick up or a place to act on one, and a "?" marks a
   finished quest to hand in.

@@ -76,6 +76,28 @@ accessory, the Dragonwing Brooch (AGI and attack speed), the Deadeye Charm (DEX 
 (VIT and less damage from the Undead). Bring her 5 of the Lady's Moon Hairpins and 5 Moon Shards for the Foxmoon Brooch
 (INT, magic attack and less damage from Fire).
 
+## The Moonlit Vigil
+
+Act 1's last main quest. Once you've finished The Pack Leader, the Camp Elder sends you to Sister Avel at Pilgrim's
+Rest: seven pilgrims went down into the Hollows this month, and none came back. Her vigil takes you down all four
+floors one step at a time, and the [Acts page](/acts) tracks every step.
+
+- **Missing Pilgrims:** talk to Sister Avel.
+- **Lights in the Water:** beat 30 Moon Jellies and 20 Mire Kappas, and ask the Kappa Elder about the pilgrims.
+- **The Dragonfly:** beat the Giant Dragonfly.
+- **The Roll Call:** beat 30 Drowned Prisoners and 30 Chained Mourners, and ask the Ghostly Clerk about the pilgrims.
+- **The Watch Post:** beat the Deadeye Warden.
+- **The Moon Cult:** beat 40 Moon Acolytes, and bring Avel 10 Moonstone Chips.
+- **The Shrine Seal:** beat the Crypt Warden and take its Shrine Seal. The door to the Lady's court, and its
+  waypoint, open only for characters who have taken it.
+- **The Court:** beat 30 Moon Foxes and 20 Lady's Sworn, and find Brother Oren, hiding in a side room off the court's
+  southern halls.
+- **The Moonlit Lady:** beat her, then tell the ranger captain at Pilgrim's Rest.
+
+The Dragonfly, The Watch Post and The Shrine Seal each give a unique (once per account), a Silver Chest Key and
+potions. Avel hands over The Shrine Seal's rewards when you finish The Court. The ranger captain gives the
+finale's reward: a unique, an Ascension Shard and a Turmoil Shard.
+
 ## Side quests
 
 Each one can be done once on each character, and the first time on your account gives Legacy XP. The

@@ -1,6 +1,6 @@
 -- The server's own quests (db/import/quest_db.yml), appended to the translation's quest list by deploy/build-patch.py.
 
--- Act 1 (npc/custom/act1_quests.txt)
+-- Act 1 (npc/custom/act1_quests.txt; the Moonlit Vigil, 90004 to 90012, in moonlit_hollows.txt)
 QuestInfoList[90001] = {
 	Title = "The Road Out",
 	Description = {
@@ -23,9 +23,65 @@ QuestInfoList[90003] = {
 	Summary = "Wolfrun Hills"
 }
 QuestInfoList[90004] = {
-	Title = "Beneath the Woods",
+	Title = "Missing Pilgrims",
 	Description = {
-		"The dead in the Moonlit Hollows answer to the Moonlit Lady, deep below the third floor. Defeat her, then return to the Camp Elder."
+		"Pilgrims who went down into the Moonlit Hollows, past the Haunted Woods, haven't come back. Talk to Sister Avel at Pilgrim's Rest, just inside the Hollows' entrance."
+	},
+	Summary = "Moonlit Hollows"
+}
+QuestInfoList[90005] = {
+	Title = "Lights in the Water",
+	Description = {
+		"Sister Avel's missing pilgrims went down along the water of the Hollows' flooded cave. Defeat 30 Moon Jellies and 20 Mire Kappas, ask the Kappa Elder on his island in the kappas' pool about the pilgrims, then return to Sister Avel."
+	},
+	Summary = "Moonlit Hollows"
+}
+QuestInfoList[90006] = {
+	Title = "The Dragonfly",
+	Description = {
+		"A Giant Dragonfly hunts over the water of the flooded cave. Defeat it, stepping aside when its wings buzz louder, then return to Sister Avel."
+	},
+	Summary = "Moonlit Hollows"
+}
+QuestInfoList[90007] = {
+	Title = "The Roll Call",
+	Description = {
+		"The pilgrims' trail leads down to the sunken gaol. Defeat 30 Drowned Prisoners and 30 Chained Mourners, ask the Ghostly Clerk in the cell block about the pilgrims, then return to Sister Avel."
+	},
+	Summary = "Moonlit Hollows"
+}
+QuestInfoList[90008] = {
+	Title = "The Watch Post",
+	Description = {
+		"The Deadeye Warden watches over the gaol. Defeat it, breaking its line of sight when it takes aim, then return to Sister Avel."
+	},
+	Summary = "Moonlit Hollows"
+}
+QuestInfoList[90009] = {
+	Title = "The Moon Cult",
+	Description = {
+		"Defeat 40 Moon Acolytes in the moon shrine, then bring Sister Avel 10 Moonstone Chips from the Moonstone Sentinels."
+	},
+	Summary = "Moonlit Hollows"
+}
+QuestInfoList[90010] = {
+	Title = "The Shrine Seal",
+	Description = {
+		"The Crypt Warden carries the Shrine Seal, which opens the door to the Lady's court. Defeat it and take the seal."
+	},
+	Summary = "Moonlit Hollows"
+}
+QuestInfoList[90011] = {
+	Title = "The Court",
+	Description = {
+		"Defeat 30 Moon Foxes and 20 Lady's Sworn in the Lady's court, find Brother Oren in a side room off its southern halls, then return to Sister Avel."
+	},
+	Summary = "Moonlit Hollows"
+}
+QuestInfoList[90012] = {
+	Title = "The Moonlit Lady",
+	Description = {
+		"Defeat the Moonlit Lady in her court, in the north-west of the fourth floor, then tell the ranger captain at Pilgrim's Rest."
 	},
 	Summary = "Moonlit Hollows"
 }

@@ -3,16 +3,17 @@
 //= act quests: each leads further from camp and has a reward worth the walk. The quests are in
 //= db/import/quest_db.yml, so the quest window counts their kills, and their text is in deploy/client/quests.lua.
 //=
-//= The Road Out (Greenwood Road) > The Rotwood Den (a skill point) > The Pack Leader (a unique) > Beneath the Woods
-//= (the act boss, the Moonlit Lady)
+//= The Road Out (Greenwood Road) > The Rotwood Den (a skill point) > The Pack Leader (a unique) > Missing Pilgrims
+//= (to Sister Avel at Pilgrim's Rest, whose Moonlit Vigil leads down to the act boss, the Moonlit Lady:
+//= moonlit_hollows.txt)
 //============================================================
 
 a1_camp,60,128,7	script	Camp Elder	1_M_PAY_ELDER,{
 	setarray .@quests, 90001, 90002, 90003, 90004;
-	setarray .@names$, "The Road Out", "The Rotwood Den", "The Pack Leader", "Beneath the Woods";
+	setarray .@names$, "The Road Out", "The Rotwood Den", "The Pack Leader", "Missing Pilgrims";
 	mes "[Camp Elder]";
-	// A finished quest is handed in first.
-	for (.@q = 0; .@q < getarraysize(.@quests); .@q++) {
+	// A finished quest is handed in first. Missing Pilgrims ends with Sister Avel, so only the first three come back.
+	for (.@q = 0; .@q < 3; .@q++) {
 		if (checkquest(.@quests[.@q]) == 1 && checkquest(.@quests[.@q], HUNTING) == 2) {
 			if (!callfunc("F_QuestRoom")) {
 				mes "You're carrying too much to take your reward. Make some room and come back.";
@@ -162,15 +163,19 @@ S_Task:
 		mes "^777777(" + callfunc("F_PowerLine", 20, 25) + ")^000000";
 		break;
 	case 3:
-		mes "The dead in the Moonlit Hollows, past the Haunted Woods, answer to someone: the Moonlit Lady, deep " +
-			"below the third floor. Until she falls, this camp will never be safe.";
-		mes "^777777(" + callfunc("F_PowerLine", 30, 35) + " Bring friends.)^000000";
+		mes "For a hundred years, pilgrims have walked into the Moonlit Hollows, past the Haunted Woods, to pray at " +
+			"the old moon shrine. This month, none of them came back. Sister Avel keeps Pilgrim's Rest, just " +
+			"inside the entrance. Go and see her.";
+		mes "^777777(" + callfunc("F_PowerLine", 22, 26) + ")^000000";
 		break;
 	}
 	if (.@started) {
 		next;
 		mes "[Camp Elder]";
-		mes "Come back to me when it's done. The quest window (Alt+U) shows how far you've got.";
+		if (.@q == 3)
+			mes "Sister Avel is waiting for you at Pilgrim's Rest, just inside the Moonlit Hollows.";
+		else
+			mes "Come back to me when it's done. The quest window (Alt+U) shows how far you've got.";
 		return;
 	}
 	next;
@@ -178,7 +183,10 @@ S_Task:
 		return;
 	setquest .@quest;
 	mes "[Camp Elder]";
-	mes "Good. Come back to me when it's done. The quest window (Alt+U) keeps count for you.";
+	if (.@q == 3)
+		mes "Good. Sister Avel will tell you more than I can.";
+	else
+		mes "Good. Come back to me when it's done. The quest window (Alt+U) keeps count for you.";
 	return;
 
 // S_Reward <index>: rewards the player for finishing quest <index>.
@@ -205,15 +213,6 @@ S_Reward:
 		getexp 5000, 3500;
 		callfunc "F_QuestReward", 90003, 1, 20;
 		break;
-	case 3:
-		mes "The Moonlit Lady, gone? Then the woods are ours again, thanks to you. Take the best of what we " +
-			"have.";
-		getexp 10000, 6000;
-		callfunc "F_QuestReward", 90004, 1, 40;
-		getitem 60003, 1;	// Ascension Shard
-		getitem 60004, 1;	// Turmoil Shard
-		announce strcharinfo(0) + " has freed the woods of Hunter's Rest from the Moonlit Lady!", bc_all, 0xFFE070;
-		break;
 	}
 	return;
 
@@ -223,11 +222,35 @@ OnInit:
 	questinfo QTYPE_QUEST2, QMARK_YELLOW,
 		"(checkquest(90001) == 1 && checkquest(90001, HUNTING) == 2) || " +
 		"(checkquest(90002) == 1 && checkquest(90002, HUNTING) == 2) || " +
-		"(checkquest(90003) == 1 && checkquest(90003, HUNTING) == 2) || " +
-		"(checkquest(90004) == 1 && checkquest(90004, HUNTING) == 2)";
+		"(checkquest(90003) == 1 && checkquest(90003, HUNTING) == 2)";
 	questinfo QTYPE_QUEST, QMARK_YELLOW,
 		"checkquest(90001) == -1 || (checkquest(90001) == 2 && checkquest(90002) == -1) || " +
 		"(checkquest(90002) == 2 && checkquest(90003) == -1) || (checkquest(90003) == 2 && checkquest(90004) == -1)";
+	end;
+
+// Characters who had beaten the Moonlit Lady, or finished Beneath the Woods, the Elder's fourth quest before the
+// Moonlit Vigil (#203) took its place, keep the Lady's court and the next act: at login the Vigil counts as done for
+// them. Sister Avel starts the Vigil's second step as she finishes its first, so no one who has begun it since
+// passes this check. The login event can run before the quest log has loaded, when every quest reads -1 and a
+// setquest would save over the log, so a character with no Road Out is left alone: everyone this is for has one.
+// The check runs once per character (A1VigilChecked), at its first login with its quest log loaded, so nobody who
+// reaches the court or the Lady later some other way, such as a Warp Portal, loses the Vigil to it.
+OnPCLoginEvent:
+	// Accounts given the Lady's unique for Beneath the Woods (F_QuestReward) don't get a second for the Vigil.
+	if (#QuestReward[90004])
+		#QuestReward[90012] = 1;
+	if (checkquest(90001) == -1 || A1VigilChecked)
+		end;
+	A1VigilChecked = 1;
+	if (checkquest(90005) != -1 || (checkquest(90004) != 2 && !A2Open))
+		end;
+	for (.@q = 90004; .@q <= 90012; .@q++) {
+		if (checkquest(.@q) == -1)
+			setquest .@q;
+		if (checkquest(.@q) == 1)
+			completequest .@q;
+	}
+	A1Pilgrim = 1;
 	end;
 }
 

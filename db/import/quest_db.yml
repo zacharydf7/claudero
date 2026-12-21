@@ -51,7 +51,7 @@ Header:
 
 # The server's own quests use IDs from 90001; their client text is in deploy/client/quests.lua.
 Body:
-  # Act 1 (npc/custom/act1_quests.txt)
+  # Act 1 (npc/custom/act1_quests.txt; the Moonlit Vigil, 90004 to 90012, in moonlit_hollows.txt)
   - Id: 90001
     Title: The Road Out
     Targets:
@@ -72,7 +72,50 @@ Body:
       - Mob: A1_PACK_LEADER
         Count: 1
   - Id: 90004
-    Title: Beneath the Woods
+    Title: Missing Pilgrims
+  - Id: 90005
+    Title: Lights in the Water
+    Targets:
+      - Mob: A1_MOON_JELLY
+        Count: 30
+      - Mob: A1_MIRE_KAPPA
+        Count: 20
+  - Id: 90006
+    Title: The Dragonfly
+    Targets:
+      - Mob: A1_GIANT_DRAGONFLY
+        Count: 1
+  - Id: 90007
+    Title: The Roll Call
+    Targets:
+      - Mob: A1_DROWNED_PRISONER
+        Count: 30
+      - Mob: A1_CHAINED_MOURNER
+        Count: 30
+  - Id: 90008
+    Title: The Watch Post
+    Targets:
+      - Mob: A1_DEADEYE_WARDEN
+        Count: 1
+  - Id: 90009
+    Title: The Moon Cult
+    Targets:
+      - Mob: A1_MOON_ACOLYTE
+        Count: 40
+  - Id: 90010
+    Title: The Shrine Seal
+    Targets:
+      - Mob: A1_CRYPT_WARDEN
+        Count: 1
+  - Id: 90011
+    Title: The Court
+    Targets:
+      - Mob: A1_MOON_FOX
+        Count: 30
+      - Mob: A1_LADYS_SWORN
+        Count: 20
+  - Id: 90012
+    Title: The Moonlit Lady
     Targets:
       - Mob: A1_MOONLIT_LADY
         Count: 1

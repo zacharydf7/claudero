@@ -155,7 +155,10 @@ def quests(tables, quest_list):
                 tables.sources[int(item)].append(row('Quest', where(quest), name=quest['title'],
                                                      amount=int(n) if int(n) > 1 else None, note=note))
 
-    files = [f'act{act}_{kind}.txt' for act in range(1, 6) for kind in ('quests', 'side')] + ['christmas.txt']
+    # moonlit_hollows.txt has Act 1's last main quests, the Moonlit Vigil's: Sister Avel's S_Reward and the ranger
+    # captain's finale.
+    files = [f'act{act}_{kind}.txt' for act in range(1, 6) for kind in ('quests', 'side')] + ['christmas.txt',
+                                                                                         'moonlit_hollows.txt']
     npcs = bodies(*files)
     for body in npcs.values():
         if 'S_Reward:' in body and 'setarray .@quests' in body:
