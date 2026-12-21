@@ -306,8 +306,9 @@ class ThirdClassUniqueTests(unittest.TestCase):
             r'^\t\.Marks\[(\d+)\] = (\d+);', uniques.UNIQUES_NPC.read_text(encoding='utf-8'), re.M)}
         sold = dict(re.findall(r'- Item: (\w+)\n        Price: (\d+)', uniques.CASH.read_text(encoding='utf-8')))
 
-        self.assertEqual(marks, {u.id: sold[uniques.aegis(u.name)] for u in uniques.UNIQUES
-                                 if uniques.tier(u.level) == 5 and uniques.aegis(u.name) in sold})
+        self.assertEqual(marks, {**{u.id: sold[uniques.aegis(u.name)] for u in uniques.UNIQUES
+                                    if uniques.tier(u.level) == 5 and uniques.aegis(u.name) in sold},
+                                 **{p.id: sold[uniques.aegis(p.name)] for p in uniques.shadow_pieces()}})
 
 
 class ProcFloorTests(unittest.TestCase):

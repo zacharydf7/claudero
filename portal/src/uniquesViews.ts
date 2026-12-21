@@ -1,11 +1,11 @@
-// The Uniques page: every unique with its effect and bonuses, the skills it supports and its price, and the page that
-// asks before buying one with Marks.
+// The Uniques page: every unique with its effect and bonuses, the skills it supports and its price, the shadow gear
+// sets, and the page that asks before buying one with Marks.
 
 import { html, raw } from "hono/html";
 import { DATABASE_RESULTS, descriptionLine, itemIcon, itemLink } from "./databaseViews.ts";
 import type { DbItem } from "./database.ts";
 import type { AccountCharacter } from "./store.ts";
-import { UNIQUE_TIERS, type UniqueData, type UniquePick, type UniqueRow } from "./uniques.ts";
+import { type ShadowSet, UNIQUE_TIERS, type UniqueData, type UniquePick, type UniqueRow } from "./uniques.ts";
 import { count } from "./views.ts";
 
 const option = (value: string, label: string, picked: boolean) =>
@@ -19,8 +19,22 @@ function price(row: UniqueRow, canBuy: boolean) {
     ? html`<br><a href="/uniques/buy?item=${row.id}">Buy</a>` : ""}`;
 }
 
-/** The list of uniques. `marks` is the account's balance, or null for a visitor. */
-export function uniquesPage(data: UniqueData, pick: UniquePick, rows: UniqueRow[], marks: number | null) {
+/** The shadow gear sets, each piece with its bonuses and price. `canBuy` adds a Buy link to each. */
+function shadowSets(sets: (ShadowSet & { pieces: DbItem[] })[], canBuy: boolean) {
+  return html`<div class="card"><h2>Shadow gear</h2>
+    <p>Shadow gear goes in the shadow slots and grows stronger with each refine level. Elites, mini-bosses and MVPs drop
+      the pieces (the <a href="/guide/loot">Loot guide</a> has the chances), and the Cash Shop and this page sell
+      them.</p>
+    <table class="data"><thead><tr><th></th><th>Piece</th><th>Set</th><th>Price</th></tr></thead>
+    <tbody>${sets.flatMap((set) => set.pieces.map((item) => html`<tr><td class="pic">${itemIcon(item)}</td>
+      <td><strong>${itemLink(item)}</strong><div class="desc">${item.description.map(descriptionLine)}</div></td>
+      <td>${set.name}</td><td>${count(set.price)} Marks${canBuy
+        ? html`<br><a href="/uniques/buy?item=${item.id}">Buy</a>` : ""}</td></tr>`))}</tbody></table></div>`;
+}
+
+/** The list of uniques, then the shadow gear sets. `marks` is the account's balance, or null for a visitor. */
+export function uniquesPage(data: UniqueData, pick: UniquePick, rows: UniqueRow[],
+  shadow: (ShadowSet & { pieces: DbItem[] })[], marks: number | null) {
   return html`<div class="card">
     <p>Uniques are rare drops that change how you play. Each one's name links to the monsters that drop it. The
       <a href="/guide/loot">Loot guide</a> has the chances, and the <a href="/guide/crafting">Crafting guide</a> explains
@@ -34,7 +48,7 @@ export function uniquesPage(data: UniqueData, pick: UniquePick, rows: UniqueRow[
         ${data.classes.map((name) => option(name, `${name} skills`, pick.className === name))}</select>
       <button type="submit">Show</button>
     </form>
-    <p class="muted">${rows.length === 0 ? "No uniques match."
+    <p class="muted">${rows.length === 0 ? `No uniques match${shadow.length ? ", but some shadow gear does" : ""}.`
       : rows.length > DATABASE_RESULTS ? `${count(rows.length)} uniques match. Showing the first ${DATABASE_RESULTS}: `
         + "pick a tier or class, or search, to narrow it down."
       : `${count(rows.length)} ${rows.length === 1 ? "unique matches" : "uniques match"}.`}
@@ -45,7 +59,8 @@ export function uniquesPage(data: UniqueData, pick: UniquePick, rows: UniqueRow[
     <tbody>${rows.slice(0, DATABASE_RESULTS).map((row) => html`<tr><td class="pic">${itemIcon(row.item)}</td>
       <td><strong>${itemLink(row.item)}</strong><div class="desc">${row.item.description.map(descriptionLine)}</div></td>
       <td>${row.skills.length ? row.skills.join(", ") : html`<span class="muted">Any</span>`}</td>
-      <td>${price(row, marks !== null)}</td></tr>`)}</tbody></table></div>` : ""}`;
+      <td>${price(row, marks !== null)}</td></tr>`)}</tbody></table></div>` : ""}
+  ${shadow.length ? shadowSets(shadow, marks !== null) : ""}`;
 }
 
 /** The page that asks which character gets a unique before it's bought for `cost` of the account's `marks`. */

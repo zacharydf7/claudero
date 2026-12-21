@@ -32,7 +32,7 @@ import { searchByEffect, searchByName, type Database, type DbMonster } from "./d
 import { monsterYou } from "./drops.ts";
 import type { ItemUses } from "./items.ts";
 import type { Obtainable } from "./obtainable.ts";
-import { findUniques, UNIQUE_TIERS, type UniqueData, uniquePrice } from "./uniques.ts";
+import { findUniques, shadowSetRows, UNIQUE_TIERS, type UniqueData, uniquePrice } from "./uniques.ts";
 import { uniqueBuyPage, uniquesPage } from "./uniquesViews.ts";
 import { DATABASE_KINDS, databasePage, itemPage, mapPage, monsterPage } from "./databaseViews.ts";
 import {
@@ -413,7 +413,11 @@ export function createApp(options: AppOptions): Hono<Env> {
     const className = uniques.classes.find((name) => name === c.req.query("class")) ?? "";
     const pick = { tier: tier <= UNIQUE_TIERS.length ? tier : 0, className, search: (c.req.query("q") ?? "").trim() };
     const rows = findUniques(uniques, database, pick).filter(({ id }) => !obtainable.isHidden("items", id));
-    return page(c, "Uniques", uniquesPage(uniques, pick, rows,
+    // The shadow gear sets are all Celestial and support no class's skills, so they show with that tier's or every
+    // tier's uniques unless a class narrows the list.
+    const shadow = !pick.className && [0, UNIQUE_TIERS.length].includes(pick.tier)
+      ? shadowSetRows(uniques, database, (id) => obtainable.isHidden("items", id), pick.search) : [];
+    return page(c, "Uniques", uniquesPage(uniques, pick, rows, shadow,
       account ? await store.accountMarks(account.accountId) : null));
   });
 
@@ -1107,7 +1111,7 @@ export function createApp(options: AppOptions): Hono<Env> {
       { tab: kind === "StoneMarks" ? "marks" : "trade" });
   });
 
-  // A Celestial unique to buy with Marks: the page that asks, then the purchase.
+  // A Celestial unique or a shadow gear piece to buy with Marks: the page that asks, then the purchase.
   app.get("/uniques/buy", async (c) => {
     const { accountId } = me(c);
     const item = database.item.get(wholeNumber(c.req.query("item")) ?? 0);

@@ -7,8 +7,12 @@ export interface UniqueEntry {
   id: number; tier: number; skills: string[]; classes: string[]; price?: number; exclusive?: 1;
 }
 
-/** uniques.json, written by deploy/uniques/build.py: the classes with their own skill uniques, and every unique. */
-export interface UniqueData { classes: string[]; uniques: UniqueEntry[] }
+/** A shadow gear set: its name, its pieces and the price in Marks of each piece. */
+export interface ShadowSet { name: string; items: number[]; price: number }
+
+/** uniques.json, written by deploy/uniques/build.py: the classes with their own skill uniques, every unique and the
+ * shadow gear sets. */
+export interface UniqueData { classes: string[]; uniques: UniqueEntry[]; shadowSets: ShadowSet[] }
 
 export const loadUniques = (): UniqueData =>
   JSON.parse(readFileSync(new URL("./uniques.json", import.meta.url), "utf8")) as UniqueData;
@@ -21,22 +25,38 @@ export interface UniquePick { tier: number; className: string; search: string }
 
 export type UniqueRow = UniqueEntry & { item: DbItem };
 
+/** Whether a search finds an item: part of one of its `names`, or the search's whole words in its description. An
+ * empty search finds every item. */
+function matches(search: string, item: DbItem, names: string[]) {
+  const pattern = effectPattern(search);
+  return !pattern || names.some((name) => name.toLowerCase().includes(search.toLowerCase()))
+    || item.description.some((line) => pattern.test(plainLine(line)));
+}
+
 /** The uniques a pick lists, the highest tier first and then by name. The search looks for part of a name or of a
  * supported skill's name, or for whole words in the description. */
 export function findUniques(data: UniqueData, db: Database, pick: UniquePick): UniqueRow[] {
-  const part = pick.search.toLowerCase();
-  const pattern = effectPattern(pick.search);
   return data.uniques.flatMap((unique) => {
     const item = db.item.get(unique.id);
     return item && (!pick.tier || unique.tier === pick.tier)
       && (!pick.className || unique.classes.includes(pick.className))
-      && (!pattern || [item.name, ...unique.skills].some((name) => name.toLowerCase().includes(part))
-        || item.description.some((line) => pattern.test(plainLine(line)))) ? [{ ...unique, item }] : [];
+      && matches(pick.search, item, [item.name, ...unique.skills]) ? [{ ...unique, item }] : [];
   }).sort((a, b) => b.tier - a.tier || a.item.name.localeCompare(b.item.name));
 }
 
-/** The price of a unique the portal sells, or undefined: a Celestial one that isn't exclusive (F_WebUniqueBuy). */
+/** The price of an item the portal sells, or undefined: a Celestial unique that isn't exclusive, or a shadow gear set
+ * piece (F_WebUniqueBuy). */
 export const uniquePrice = (data: UniqueData, id: number | null) => {
   const unique = data.uniques.find((entry) => entry.id === id);
-  return unique?.tier === UNIQUE_TIERS.length ? unique.price : undefined;
+  if (unique) return unique.tier === UNIQUE_TIERS.length ? unique.price : undefined;
+  return data.shadowSets.find((set) => set.items.includes(id ?? 0))?.price;
 };
+
+/** The shadow gear sets with their pieces from the item database, leaving out the pieces `hidden` says players can't
+ * get. A search keeps the pieces whose name or set's name has it, or whose description has its whole words. */
+export function shadowSetRows(data: UniqueData, db: Database, hidden: (id: number) => boolean, search: string) {
+  return data.shadowSets.map((set) => ({ ...set, pieces: set.items.flatMap((id) => {
+    const item = db.item.get(id);
+    return item && !hidden(id) && matches(search, item, [item.name, set.name]) ? [item] : [];
+  }) })).filter((set) => set.pieces.length);
+}

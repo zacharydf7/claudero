@@ -1742,7 +1742,7 @@ OnInit:
 	.Rolls$[61207] = "13 11 22 14 11 22 7 12 24";
 	.Rolls$[61208] = "9 12 24 10 13 26 242 16 24";
 	// End of skill uniques' rolls.
-	// Celestial uniques' prices in Marks, written by deploy/uniques/build.py.
+	// The portal's prices in Marks, written by deploy/uniques/build.py.
 	.Marks[61516] = 525;	// Sealed King's Blade
 	.Marks[61515] = 525;	// Glasstorm Pike
 	.Marks[61509] = 525;	// Heartfire Plate
@@ -1800,7 +1800,19 @@ OnInit:
 	.Marks[61563] = 525;	// Crowcall Foxtail
 	.Marks[61564] = 525;	// Carrotpatch Cloak
 	.Marks[61565] = 525;	// Clawkeeper's Bell
-	// End of Celestial uniques' prices.
+	.Marks[62047] = 200;	// Warcry Shadow Armor
+	.Marks[62048] = 200;	// Warcry Shadow Shoes
+	.Marks[62049] = 200;	// Warcry Shadow Earring
+	.Marks[62050] = 200;	// Spellweave Shadow Armor
+	.Marks[62051] = 200;	// Spellweave Shadow Shoes
+	.Marks[62052] = 200;	// Spellweave Shadow Earring
+	.Marks[62053] = 200;	// Bastion Shadow Pendant
+	.Marks[62054] = 200;	// Bastion Shadow Armor
+	.Marks[62055] = 200;	// Bastion Shadow Shoes
+	.Marks[62056] = 200;	// Mending Shadow Weapon
+	.Marks[62057] = 200;	// Mending Shadow Shield
+	.Marks[62058] = 200;	// Mending Shadow Shoes
+	// End of the portal's prices.
 	// Act uniques that re-forge (F_NextStep), for older skills that still rank among a third class's top three, written
 	// by deploy/uniques/build.py.
 	setarray .Reforge, 61177, 61484, 61485;
@@ -1832,14 +1844,14 @@ function	script	F_GetUnique	{
 	return;
 }
 
-// F_WebUniqueBuy "<item>,<price>": sells the attached player a Celestial unique for Marks at the Cash Shop's price, which
-// must be the one the page showed. For the portal (webrequests.txt).
+// F_WebUniqueBuy "<item>,<price>": sells the attached player a Celestial unique or a shadow gear set piece for Marks at
+// the Cash Shop's price, which must be the one the page showed. For the portal (webrequests.txt).
 function	script	F_WebUniqueBuy	{
 	explode(.@arg$, getarg(0), ",");
 	.@item = atoi(.@arg$[0]);
 	.@price = getelementofarray(getvariableofnpc(.Marks, "Uniques"), .@item);
 	if (!.@price || .@price != atoi(.@arg$[1]))
-		return "That unique isn't for sale at that price. Reload the page and try again.";
+		return "That item isn't for sale at that price. Reload the page and try again.";
 	if (#CASHPOINTS < .@price)
 		return getitemname(.@item) + " costs " + .@price + " Marks, and you have " + #CASHPOINTS + ".";
 	if (!checkweight(.@item, 1))

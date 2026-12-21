@@ -67,6 +67,8 @@ const DATABASE = indexDatabase({
     // A Celestial unique and a piece whose bonuses fuse into it.
     { id: 61503, name: "Shade's Mantle", type: "Armor", level: 105, weight: 1, locations: ["Garment"],
       description: ["^178C8CTier 5 Celestial Unique^000000", "Feint Bomb leaves a second image"] },
+    { id: 62047, name: "Warcry Shadow Armor", type: "Shadowgear", level: 125, weight: 0, locations: ["Shadow_Armor"],
+      description: ["^178C8CTier 5 Celestial Set Item^000000", "ATK +1% for each refine level"] },
     { id: 22000, name: "Temporal Str Boots", type: "Armor", level: 99, weight: 60, locations: ["Shoes"], description: [] },
     { id: 2503, name: "Muffler", type: "Armor", level: 120, weight: 1, locations: ["Garment"], description: [] },
   ],
@@ -196,7 +198,7 @@ const PARAGON: ParagonData = {
 const UNIQUES: UniqueData = { classes: ["Shadow Chaser", "Genetic"], uniques: [
   { id: 61010, tier: 1, skills: ["Mace Mastery"], classes: [], price: 100 },
   { id: 61503, tier: 5, skills: ["Feint Bomb"], classes: ["Shadow Chaser"], price: 525 },
-] };
+], shadowSets: [{ name: "Warcry Shadows", items: [62047, 62048], price: 200 }] };
 
 let nextCharId = 150000;
 /** A character at Paragon for the store, offline and never reset unless `fields` says otherwise. */
@@ -1356,11 +1358,16 @@ test("uniques_ShouldListCelestialOnesFirstAndNarrowBySearchTierAndClass_WhenSign
   const { get } = setup();
   const listed = async (query: string) => [...(await (await get(`/uniques${query}`)).text())
     .matchAll(/<a href="\/database\/items\/(\d+)"/g)].map((link) => Number(link[1]));
-  assert.deepEqual(await listed(""), [61503]);
-  assert.deepEqual(await listed("?tier=0"), [61503, 61010]);
+  // Then the shadow gear, leaving out a piece the item database doesn't have.
+  assert.deepEqual(await listed(""), [61503, 62047]);
+  assert.deepEqual(await listed("?tier=0"), [61503, 61010, 62047]);
+  assert.deepEqual(await listed("?tier=1"), [61010]);
   assert.deepEqual(await listed("?tier=0&class=Genetic"), []);
   assert.deepEqual(await listed("?tier=0&q=mace"), [61010]);
   assert.deepEqual(await listed("?tier=0&q=second+image"), [61503]);
+  assert.deepEqual(await listed("?q=warcry+shadows"), [62047]);
+  assert.match(await (await get("/uniques?q=warcry")).text(), /No uniques match, but some shadow gear does/);
+  assert.deepEqual(await listed("?q=refine+level"), [62047]);
   const body = await (await get("/uniques")).text();
   assert.match(body, /525 Marks/);
   assert.doesNotMatch(body, /\/uniques\/buy/);
@@ -1385,6 +1392,18 @@ test("uniques_ShouldAskWhoGetsItAndSendThePurchase_WhenTheAccountHasTheMarks", a
   assert.equal(bought.headers.get("location"), "/crafting?char=150000&tab=marks#requests");
   assert.deepEqual(store.requests.map((r) => [r.kind, r.arg]), [["UniqueBuy", "61503,525"]]);
   assert.match(await (await get("/crafting", cookie)).text(), /Shade&#39;s Mantle for 525 Marks/);
+});
+
+test("uniques_ShouldSellAShadowGearPieceAtItsSetPrice_WhenTheAccountHasTheMarks", async () => {
+  const { get, post, signIn, store } = setup();
+  const cookie = await signIn();
+  store.characters = [{ ...CHARACTER, accountId: 2000000 }];
+  store.marks.set(2000000, 200);
+  assert.match(await (await get("/uniques", cookie)).text(), /<a href="\/uniques\/buy\?item=62047">Buy<\/a>/);
+  assert.match(await (await get("/uniques/buy?item=62047", cookie)).text(), /name="price" value="200"/);
+  assert.equal((await post("/uniques/buy", { char: "150000", item: "62047", price: "525" }, cookie)).status, 400);
+  await post("/uniques/buy", { char: "150000", item: "62047", price: "200" }, cookie);
+  assert.deepEqual(store.requests.map((r) => [r.kind, r.arg]), [["UniqueBuy", "62047,200"]]);
 });
 
 test("crafting_ShouldAskBeforeSalvagingAndSendIt_WhenGivenCarriedLootGear", async () => {

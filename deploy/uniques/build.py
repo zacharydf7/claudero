@@ -727,6 +727,11 @@ def indent(code, tabs):
     return ''.join('\t' * tabs + line + '\n' if line else '\n' for line in code.split('\n'))
 
 
+def shadow_pieces():
+    """The set pieces on shadow gear bases, which the Cash Shop and the portal sell at SHADOW_PRICE."""
+    return [p for s in SETS for p in s.pieces if equip_db()[p.base]['Type'].lower() == 'shadowgear']
+
+
 def write_npc():
     text = UNIQUES_NPC.read_text(encoding='utf-8')
     rolls = ''.join('\t.Rolls$[%d] = "%s";\n' % (u.id, ' '.join('%d %d %d' % r for r in u.rolls)) for u in UNIQUES
@@ -735,8 +740,9 @@ def write_npc():
                            '\t// End of skill uniques\' rolls.\n', rolls)
     marks = ''.join('\t.Marks[%d] = %d;\t// %s\n' % (u.id, price(u.level), u.name) for u in UNIQUES
                     if tier(u.level) == 5 and not u.exclusive)
-    text = replace_between(text, '\t// Celestial uniques\' prices in Marks, written by deploy/uniques/build.py.\n',
-                           '\t// End of Celestial uniques\' prices.\n', marks)
+    marks += ''.join('\t.Marks[%d] = %d;\t// %s\n' % (p.id, SHADOW_PRICE, p.name) for p in shadow_pieces())
+    text = replace_between(text, '\t// The portal\'s prices in Marks, written by deploy/uniques/build.py.\n',
+                           '\t// End of the portal\'s prices.\n', marks)
     text = replace_between(text, '\t// by deploy/uniques/build.py.\n', '\t// End of Act uniques that re-forge.\n',
                            '\tsetarray .Reforge, %s;\n' % ', '.join(str(u.id) for u in REFORGED))
     kills = ''.join('\t// %s\n\tif (isequipped(%d)) {\n%s\t}\n' % (u.name, u.id, indent(u.kill, 2))
@@ -932,8 +938,8 @@ def write_cash():
         tab = 'weapon' if base['Type'] == 'Weapon' else (
             'accessory' if 'Accessory' in ''.join(base['Locations']) else 'armor')
         items.append((aegis(u.name), tab, price(u.level)))
-    items += [(aegis(p.name), 'set', SHADOW_PRICE if equip_db()[p.base]['Type'].lower() == 'shadowgear'
-               else price(s.level)) for s in SETS for p in s.pieces]
+    shadow = shadow_pieces()
+    items += [(aegis(p.name), 'set', SHADOW_PRICE if p in shadow else price(s.level)) for s in SETS for p in s.pieces]
     # Every unique's entry goes, so one made exclusive leaves the shop.
     names = {name for name, _, _ in items} | {aegis(u.name) for u in UNIQUES}
     text = re.sub(r'      - Item: (\w+)\n        Price: \d+\n',
@@ -982,7 +988,8 @@ def in_group(job, jobs):
 
 def write_browser():
     """What the portal's unique browser needs beyond the item database: each unique's tier, the skills it supports and
-    the classes whose skills they are, its price in Marks where the Cash Shop sells it, and a 1 for an exclusive one."""
+    the classes whose skills they are, its price in Marks where the Cash Shop sells it, and a 1 for an exclusive one;
+    and each shadow gear set's name, pieces and the price of each piece."""
     levels = {**hand_written_levels(), **{u.id: u.level for u in UNIQUES}}
     exclusive = {int(n) for n in re.findall(r'^\t\.Exclusive\[(\d+)\] = 1;', LOOT.read_text(encoding='utf-8'), re.M)}
     prices = {name: int(cost) for name, cost in
@@ -1002,7 +1009,10 @@ def write_browser():
         if item_id in exclusive:
             entry['exclusive'] = 1
         entries.append(entry)
-    data = {'classes': [job.replace('_', ' ') for job in TARGETS], 'uniques': sorted(entries, key=lambda e: e['id'])}
+    shadow = shadow_pieces()
+    data = {'classes': [job.replace('_', ' ') for job in TARGETS], 'uniques': sorted(entries, key=lambda e: e['id']),
+            'shadowSets': [{'name': s.name, 'items': [p.id for p in s.pieces], 'price': SHADOW_PRICE}
+                           for s in SETS if s.pieces[0] in shadow]}
     BROWSER.write_text(json.dumps(data, separators=(',', ':')) + '\n', encoding='utf-8', newline='\n')
 
 
