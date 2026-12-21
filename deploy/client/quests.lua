@@ -746,6 +746,20 @@ QuestInfoList[93008] = {
 	},
 	Summary = "Drowned Temple"
 }
+QuestInfoList[93009] = {
+	Title = "Venom in the Water",
+	Description = {
+		"The sea changed the Rotmire Mangrove's poisons, and Vinehaven's antidotes stopped working. Bring Mirewarden Talia 15 Bog Venom and 5 Tidestones from the monsters of the Rotmire Mangrove. She waits by the mangrove's waypoint."
+	},
+	Summary = "Rotmire Mangrove"
+}
+QuestInfoList[93010] = {
+	Title = "The Drowning Song",
+	Description = {
+		"The Stormtide Coast's sirens are singing Vinehaven's boats onto the rocks. Defeat 15 Brine Sirens and 15 Tideborn Kaphas, then return to Tidewatcher Halvard by the coast's waypoint."
+	},
+	Summary = "Stormtide Coast"
+}
 
 -- Act 4's side quests (npc/custom/act4_side.txt)
 QuestInfoList[94001] = {

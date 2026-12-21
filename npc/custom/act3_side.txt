@@ -3,13 +3,14 @@
 //= mix of EXP, zeny, gear, shards and potions, scaled up from Act 2's (act2_side.txt). Their text is in
 //= deploy/client/quests.lua, and the Man-Eater's kill and drop are in db/import/quest_db.yml. The Drowned Temple's
 //= reliquary gives a unique once per account (F_QuestReward in acts.txt). The Jungle Medic, the Outfitter, the Webwood
-//= Ranger, the Big-Game Hunter, the Wreck Diver and the Pilgrim wait by the waypoints of their maps; the Bounty Board
-//= is in Vinehaven.
+//= Ranger, the Big-Game Hunter, the Wreck Diver and the Pilgrim wait by the waypoints of their maps, as, in the
+//= Tidefall, do the Mirewarden and the Tidewatcher; the Bounty Board is in Vinehaven.
 //=
 //= The Antivenom (Jungle Medic, Strangler's Path), The Outfitter's Order (Outfitter, Deep Jungle), Cocoons in the
 //= Grotto (Webwood Ranger, Spider Grotto), The Man-Eater (Big-Game Hunter, Overgrown Ruins), Wanted: Elites (Bounty
 //= Board, daily), Hold the Beacon (Wreckers' Coast), Salvage the Wrecks (Wreck Diver, the coast, Smugglers' Cove and
-//= the Drowned Isle) and The Drowned Hymns (Pilgrim, Drowned Isle and Drowned Temple)
+//= the Drowned Isle), The Drowned Hymns (Pilgrim, Drowned Isle and Drowned Temple), Venom in the Water (Mirewarden,
+//= Rotmire Mangrove) and The Drowning Song (Tidewatcher, Stormtide Coast)
 //============================================================
 
 //===== The Antivenom ========================================
@@ -488,5 +489,114 @@ a3_dun03,170,30,4	script	Reliquary	4_TREASURE_BOX,{
 
 OnInit:
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(93008) == 1 && A3Hymns == 7";
+	end;
+}
+
+//===== Venom in the Water ===================================
+// The Rotmire Mangrove (act3.txt), for characters who have beaten the Valkyrie Queen (quest 90404): Mirewarden Talia
+// came down from Vinehaven to learn why the jungle's poisons changed when the sea came back.
+
+a3_tide01,206,356,4	script	Mirewarden Talia	4_F_ALCHE,{
+	mes "[Mirewarden Talia]";
+	if (checkquest(90404) != 2) {
+		mes "Turn back. The water here would rot the boots off your feet before anything else found you.";
+		close;
+	}
+	switch (checkquest(93009)) {
+	case -1:
+		mes "I keep Vinehaven's antidotes. When the sea came back and drowned the Deep Jungle, every poison in it " +
+			"changed, and half my remedies stopped working overnight.";
+		mes "The salt's in everything now. It's in the venom, and it's in the strange blue stones the tide leaves in " +
+			"the mud.";
+		next;
+		mes "[Mirewarden Talia]";
+		mes "Bring me 15 " + getitemname(60416) + " and 5 " + getitemname(60419) + "s. The mangrove's creatures " +
+			"carry the venom, and everything in the Tidefall carries a little of the sea.";
+		mes "^777777(" + callfunc("F_PowerLine", 125, 129) + ")^000000";
+		next;
+		if (select("I'll bring them:Not now") == 2)
+			close;
+		setquest 93009;
+		mes "[Mirewarden Talia]";
+		mes "Watch the Bog Wraiths. Their cold goes straight through you.";
+		close;
+	case 1:
+		if (F_Have(60416) < 15 || F_Have(60419) < 5) {
+			mes "15 " + getitemname(60416) + " and 5 " + getitemname(60419) + "s. You have " + F_Have(60416) +
+				" and " + F_Have(60419) + ".";
+			close;
+		}
+		if (!callfunc("F_QuestRoom")) {
+			mes "You're carrying too much to take your reward. Make some room and come back.";
+			close;
+		}
+		F_Take(60416, 15);	// Bog Venom
+		F_Take(60419, 5);	// Tidestone
+		completequest 93009;
+		mes "There. Grind a Tidestone into the venom and it draws the salt out. My old remedies will work again.";
+		mes "Take this for your trouble. Something the mud gave up while I was gathering.";
+		callfunc "F_SideGear", 4;
+		getexp 3600000, 2900000;
+		Zeny += 100000;
+		mes "^777777(The gear is unidentified: a Magnifier shows its bonuses.)^000000";
+		close;
+	default:
+		mes "The remedies work again, for now. While the sea keeps rising, the poisons will keep changing.";
+		close;
+	}
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90404) == 2 && checkquest(93009) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW,
+		"checkquest(93009) == 1 && F_Have(60416, 1) >= 15 && F_Have(60419, 1) >= 5";
+	end;
+}
+
+//===== The Drowning Song ====================================
+// The Stormtide Coast (act3.txt), for characters who have beaten the Valkyrie Queen: Tidewatcher Halvard keeps the
+// lookout for Vinehaven's boats, and the coast's sirens have started singing them onto the rocks.
+
+a3_tide02,72,359,4	script	Tidewatcher Halvard	4_M_SEAMAN,{
+	mes "[Tidewatcher Halvard]";
+	if (checkquest(90404) != 2) {
+		mes "Turn back. The storm on this coast never lets up, and the things in it don't either.";
+		close;
+	}
+	switch (checkquest(93010)) {
+	case -1:
+		mes "I watch this coast for Vinehaven's boats. Three have gone onto the rocks this month, and every survivor " +
+			"said the same thing: they heard singing.";
+		mes "The Brine Sirens sing the boats in, and the Tideborn Kaphas drag the sailors under. Thin them out: 15 " +
+			"of each.";
+		mes "^777777(" + callfunc("F_PowerLine", 130, 134) + ")^000000";
+		next;
+		if (select("I'll go:Not now") == 2)
+			close;
+		setquest 93010;
+		mes "[Tidewatcher Halvard]";
+		mes "Don't stand and listen to them. The song makes you drowsy, and the Kaphas wait for that.";
+		close;
+	case 1:
+		if (checkquest(93010, HUNTING) != 2) {
+			mes "15 Brine Sirens and 15 Tideborn Kaphas. Every night they sing, another boat's at risk.";
+			close;
+		}
+		completequest 93010;
+		mes "Listen. Nothing but the wind. That'll do for tonight.";
+		mes "Vinehaven's fishers pooled these for whoever could do that.";
+		getexp 3800000, 3100000;
+		Zeny += 110000;
+		getitem 60006, 8;	// Shard Dust
+		getitem 60003, 2;	// Ascension Shard
+		getitem 60005, 1;	// Radiant Shard
+		close;
+	default:
+		mes "The boats come in safe now. Mostly.";
+		close;
+	}
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90404) == 2 && checkquest(93010) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(93010) == 1 && checkquest(93010, HUNTING) == 2";
 	end;
 }

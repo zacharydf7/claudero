@@ -681,7 +681,8 @@ to the next, so a new player always knows where to go and never has to look up a
   boss, each with a card: in the mangrove the Mangrove Dryad, Old Mudjaw and the Drowned Banyan, and on the coast the
   Stormcaller Squid, Old Ironclaw and Wreckmother. Instead of exclusive uniques they carry the Tidefall's eighteen
   Celestial uniques (deploy/uniques/spec.py), which its regular monsters no longer drop. The bosses cast area spells
-  after a warning and stand in the Guild Hall's trophy room.
+  after a warning and stand in the Guild Hall's trophy room. Mirewarden Talia in the mangrove wants its Bog Venom and
+  Tidestones, and Tidewatcher Halvard on the coast wants its Brine Sirens and Tideborn Kaphas thinned (act3_side.txt).
 - Every act map is a clone of an official map with its own name, monsters and NPCs, so official content stays where
   it was and can be replaced piece by piece. deploy/maps.py builds the clones on the server and in the client.
 - Each area shows its name and recommended power when a player walks in.

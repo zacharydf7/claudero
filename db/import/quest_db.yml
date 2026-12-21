@@ -486,6 +486,15 @@ Body:
     Title: Salvage the Wrecks
   - Id: 93008
     Title: The Drowned Hymns
+  - Id: 93009
+    Title: Venom in the Water
+  - Id: 93010
+    Title: The Drowning Song
+    Targets:
+      - Mob: A3_BRINE_SIREN
+        Count: 15
+      - Mob: A3_TIDEBORN_KAPHA
+        Count: 15
   # Act 4's side quests (npc/custom/act4_side.txt).
   - Id: 94001
     Title: The Hanged of the Heath
