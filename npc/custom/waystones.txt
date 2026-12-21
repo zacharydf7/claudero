@@ -13,7 +13,7 @@
 //=   catalyst brings monsters of its race or element that drop cards ($@WayCatMob<catalyst>) into the run.
 //= - Once the account has cleared Tier 5, a Tier 5 Waystone can call the Dread guardian in place of the run's
 //=   objective (F_WayGuardian). Its kill earns the first Honor (honors.txt) and opens the Hell band, Tiers 6 to 10
-//=   (F_WayMax).
+//=   (F_WayMax). In a Hell run an MVP rules the map (F_WayHell).
 //= - The Atlas uses up a Waystone for each run. It always opens a plain Tier 1 for free, and sells a plain Waystone
 //=   of any tier up to one past the account's best clear (#WayBest) for Marks.
 //= - A run's monsters are raised to level 98 + 4 per tier, with the HIT and FLEE of a typical monster of that level
@@ -151,14 +151,12 @@ function	script	F_WaySetup	{
 	'Chest$ = "Waystone Chest" + .@tag$;
 	setarray 'WaveCount, 4, 3, 4, 4, 4, 3, 4, 2;
 	setarray 'Rune$, "Sun", "Moon", "Star", "Comet";
-	.@boss$ = getmonsterinfo('BossId, MOB_NAME);
-	setarray 'Goal$, "Hold the ward!", "Bring back " + 'RelicCount + " star shards!", "Light the beacons in order!",
-		"Kill " + .@boss$ + "!", "Fill the rift, then kill its guardian!";
+	setarray 'Goal$, "Hold the ward!", "Bring back " + 'RelicCount + " star shards!", "Light the beacons in order!", "",
+		"Fill the rift, then kill its guardian!";
 	setarray 'Brief$, "This memory holds together around the ward, and the ward is failing.",
 		"Star shards are scattered all over this memory, and its monsters guard them.",
-		"Four beacons hold this memory in place.",
-		.@boss$ + " rules this memory from its far edge. Kill it.",
-		"This memory is tearing open.";
+		"Four beacons hold this memory in place.", "", "This memory is tearing open.";
+	callfunc "F_WayBossText";
 	'Wrong$ = "stirs the memory";
 	'Done$ = "Well done. Take your share from the chest where you won, and it'll send you back to the Guild Hall.";
 	'WardText$ = "Starlight pulses in the ward. Keep the monsters off it.";
@@ -171,6 +169,26 @@ function	script	F_WaySetup	{
 	'BossRage$ = "You don't belong here!";
 	'ChestText$ = "Coins, shard dust and a few finds, pulled out of the memory.";
 	'RewardPotion = 60012;	// Large Health Potion
+	return;
+}
+
+// F_WayBossText: the Kill the Boss objective's goal and brief ('Goal$[3] and 'Brief$[3]), naming the map's boss.
+function	script	F_WayBossText	{
+	.@boss$ = getmonsterinfo('BossId, MOB_NAME);
+	'Goal$[3] = "Kill " + .@boss$ + "!";
+	'Brief$[3] = .@boss$ + " rules this memory from its far edge. Kill it.";
+	return;
+}
+
+// F_WayHell: in a Hell run (Tiers 6 to 10) from the Star Atlas, an MVP rules the map ('HellBossId, F_WayMap): the
+// map's own when it has one, else an official MVP of about the same strength (ENDGAME.md, section 7). The guide calls
+// it before its brief, since the Atlas sets the run's tier after F_WaySetup. The Dread guardian sets its own boss when
+// its run starts, and an Empowered Venture keeps its own.
+function	script	F_WayHell	{
+	if ('WayTier > 5 && !'Venture && 'BossId != 'HellBossId) {
+		'BossId = 'HellBossId;
+		callfunc "F_WayBossText";
+	}
 	return;
 }
 
@@ -409,7 +427,7 @@ function	script	F_WayBrief	{
 	if ('WayCorrupt)
 		mes "^990099Corrupted:^000000 two more finds in the chest.";
 	if ('WayTier > 5) {
-		mes "^CC3333Hell:^000000 elites with three modifiers and monsters that cast.";
+		mes "^CC3333Hell:^000000 elites with three modifiers, monsters that cast, and an MVP as the map's boss.";
 		if ('WayResist)
 			mes "A third of the monster kinds take half damage from " + $@BestElement$['WayResist] + ".";
 	}

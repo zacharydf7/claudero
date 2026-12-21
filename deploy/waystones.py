@@ -2,8 +2,8 @@
 framework in npc/custom/instances.txt. For each map it picks the entrance and spreads the objectives over the ground
 players can walk to from it, and it takes the monsters: an Act 4 or 5 area's own spawns, or a classic floor's
 official ones. It writes:
-- F_WayMap <map>, which sets the map's run variables (its map, monsters, waves, boss, roaming box and entrance), and
-  $@WayMap$ and $@WayName$, the maps and their names, in the Atlas's order
+- F_WayMap <map>, which sets the map's run variables (its map, monsters, waves, boss and Hell boss, roaming box and
+  entrance), and $@WayMap$ and $@WayName$, the maps and their names, in the Atlas's order
 - each map's duplicates of DeepGuide, DeepWard, DeepRelic, DeepBrazier and DeepChest, named <name>#<100 + map> so the
   framework's number after # still ends in the relic's or brazier's digit
 - db/import/instance_db.yml's Waystone entries, between their markers
@@ -61,6 +61,10 @@ CATALYSTS += [('BODY_ATTR_' + option, 'Element', element, shown) for option, ele
 # The most monsters a catalyst can bring, and the fewest it may have
 CATALYST_POOL = 10
 CATALYST_LEAST = 4
+# The Hell band's boss for each map whose own boss isn't an MVP (ENDGAME.md, section 7): an official MVP of about the
+# level and HP of the maps' own MVPs (68 to 98, up to about 1.3 million), which F_WayScale raises alike.
+HELL_BOSSES = {'ws_heath': 1373, 'ws_abbey': 1039, 'ws_damned': 1630, 'ws_cloud': 1059, 'ws_rime': 1252,
+               'ws_temple': 1251, 'ws_clock': 1046}
 INSTANCE_BEGIN = '  # --- Waystone maps, written by deploy/waystones.py ---'
 INSTANCE_END = '  # --- End of Waystone maps ---'
 
@@ -209,6 +213,7 @@ def main():
         guide = next(c for c in sorted(reach, key=lambda c: (abs(c[0] - door[0] - 2) + abs(c[1] - door[1])))
                      if c != door)
 
+        hell = boss if mobs[boss].get('MvpExp', 0) else HELL_BOSSES[name]
         # Waves: two kinds each, from the four commonest monsters, and the strongest regular one in the last.
         a, b, c, d = pool[:4]
         last = max(pool, key=lambda m: mobs[m].get('Level', 1))
@@ -220,6 +225,7 @@ def main():
                   f'\t\tsetarray \'Mobs, {", ".join(map(str, pool))};',
                   f'\t\tsetarray \'WaveMob, {a}, {b}, {c}, {d}, {b}, {c}, {a}, {last};',
                   f'\t\t\'BossId = {boss};\t// {mobs[boss]["Name"]}',
+                  f'\t\t\'HellBossId = {hell};\t// {mobs[hell]["Name"]}',
                   f'\t\t\'BossX = {boss_at[0]};',
                   f'\t\t\'BossY = {boss_at[1]};',
                   f'\t\tsetarray \'Roam, {roam[0]}, {roam[1]}, {roam[2]}, {roam[3]};',

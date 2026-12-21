@@ -10,26 +10,26 @@ OnInit:
 	setarray $@WayMap$[1], "ws_heath", "ws_abbey", "ws_damned", "ws_cloud", "ws_rime", "ws_temple", "ws_church", "ws_payon", "ws_clock", "ws_pyramid", "ws_ship", "ws_geffen";
 	setarray $@WayName$[1], "Gallows Heath", "Ashen Cathedral", "Damned City", "Cloudbreak Ridge", "Rimeholt", "Allfather's Temple", "Glast Heim Churchyard", "Payon Cave", "Clock Tower", "Pyramid", "Sunken Ship", "Geffen Dungeon";
 	setarray $@WayCatOpt[1], 147, 151, 153, 154, 155, 156, 175, 239, 240, 241, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85;
-	setarray $@WayCatMob1, 1309, 2024, 1774, 1365, 1978, 2016, 1633, 1693, 1694, 1696;
-	setarray $@WayCatMob2, 1290, 1864, 1865, 1291, 1682, 1298, 1132, 1297, 1504, 1509;
-	setarray $@WayCatMob3, 1986, 1989, 1311, 1992, 1306, 1993, 1310, 1106, 1680, 1030;
-	setarray $@WayCatMob4, 1988, 2015, 1780, 1995, 1781, 31495, 31492, 1410, 1162, 1215;
-	setarray $@WayCatMob5, 1294, 1987, 1300, 1305, 1303, 1999, 1293, 1304, 1994, 1194;
-	setarray $@WayCatMob6, 1206, 1216, 1406, 31355, 31320, 31321, 31306, 31313, 31315, 31305;
-	setarray $@WayCatMob7, 1634, 1301, 1635, 1867, 1837, 1753, 1752, 1838, 1773, 1869;
+	setarray $@WayCatMob1, 1309, 31547, 2024, 1774, 31524, 1365, 1978, 2016, 1633, 1693;
+	setarray $@WayCatMob2, 1290, 31534, 31530, 1864, 1865, 1291, 1682, 31522, 31521, 1298;
+	setarray $@WayCatMob3, 1986, 31528, 31527, 1989, 1311, 1992, 1306, 1993, 31510, 1310;
+	setarray $@WayCatMob4, 31526, 1988, 2015, 31495, 31492, 1780, 1995, 1781, 1410, 1162;
+	setarray $@WayCatMob5, 1294, 31529, 1987, 1300, 1305, 1303, 1999, 1293, 1304, 31508;
+	setarray $@WayCatMob6, 31546, 31544, 31532, 31533, 31535, 31531, 1206, 1216, 1406, 31355;
+	setarray $@WayCatMob7, 1634, 1301, 1635, 31545, 1867, 1837, 1753, 1752, 1838, 1773;
 	setarray $@WayCatMob8, 1636, 1638, 1639, 1637, 1652, 1656, 1654, 1655, 1657, 1653;
 	setarray $@WayCatMob9, 1371, 31045, 31044, 31393, 31026;
 	setarray $@WayCatMob10, 1716, 1714, 1717, 2013, 1384, 1385, 2014, 31041, 31390, 31040;
 	setarray $@WayCatMob11, 1769, 1770, 1772, 1771, 1365, 1978, 1797, 1668, 1390, 1735;
-	setarray $@WayCatMob12, 1636, 2016, 1671, 1697, 1679, 1777, 1206, 1778, 1775, 1776;
-	setarray $@WayCatMob13, 1294, 1654, 2024, 1986, 1717, 1838, 1989, 1300, 1311, 1306;
-	setarray $@WayCatMob14, 1634, 1309, 1652, 1837, 1714, 1694, 1673, 1836, 1282, 1310;
-	setarray $@WayCatMob15, 1638, 1656, 1716, 1774, 1208, 1303, 1633, 1293, 1670, 1677;
-	setarray $@WayCatMob16, 1635, 1653, 1987, 1305, 1999, 1304, 1988, 2015, 1134, 1030;
+	setarray $@WayCatMob12, 1636, 31546, 31545, 31544, 31532, 31533, 31535, 31531, 31527, 2016;
+	setarray $@WayCatMob13, 1294, 31547, 1654, 2024, 1986, 1717, 1838, 31529, 1989, 31524;
+	setarray $@WayCatMob14, 1634, 1309, 1652, 1837, 1714, 1694, 1673, 31509, 31506, 1836;
+	setarray $@WayCatMob15, 1638, 1656, 1716, 1774, 1208, 1303, 1633, 31513, 1293, 31511;
+	setarray $@WayCatMob16, 1635, 1653, 31528, 31526, 1987, 1305, 1999, 1304, 1988, 2015;
 	setarray $@WayCatMob17, 1637, 1655, 1992, 1371, 31049, 31045, 31393, 31390, 31026, 1246;
 	setarray $@WayCatMob18, 1301, 1867, 1753, 1752, 1219, 1773, 1374, 1370, 1632, 1974;
-	setarray $@WayCatMob19, 1639, 1657, 1869, 1693, 31496, 31051, 31491, 1143, 1620, 31380;
-	setarray $@WayCatMob20, 1290, 1864, 1865, 1291, 1682, 1298, 1132, 1297, 1504, 1098;
+	setarray $@WayCatMob19, 1639, 1657, 1869, 1693, 31496, 31491, 31051, 1143, 1620, 31380;
+	setarray $@WayCatMob20, 1290, 31534, 31530, 1864, 1865, 31523, 1291, 1682, 31522, 31521;
 	end;
 }
 
@@ -41,6 +41,7 @@ function	script	F_WayMap	{
 		setarray 'Mobs, 31022, 31340, 31341, 31342, 31343, 31023;
 		setarray 'WaveMob, 31022, 31340, 31341, 31342, 31340, 31341, 31022, 31023;
 		'BossId = 31030;	// Headless Rider
+		'HellBossId = 1373;	// Lord of the Dead
 		'BossX = 140;
 		'BossY = 220;
 		setarray 'Roam, 140, 203, 280, 248;
@@ -50,6 +51,7 @@ function	script	F_WayMap	{
 		setarray 'Mobs, 31362, 31363, 31025, 31361;
 		setarray 'WaveMob, 31362, 31363, 31025, 31361, 31363, 31025, 31362, 31363;
 		'BossId = 31031;	// Ash Bishop
+		'HellBossId = 1039;	// Baphomet
 		'BossX = 80;
 		'BossY = 141;
 		setarray 'Roam, 80, 80, 220, 174;
@@ -59,6 +61,7 @@ function	script	F_WayMap	{
 		setarray 'Mobs, 31028, 31368, 31366, 31026;
 		setarray 'WaveMob, 31028, 31368, 31366, 31026, 31368, 31366, 31028, 31368;
 		'BossId = 31408;	// Painted Duchess
+		'HellBossId = 1630;	// White Lady
 		'BossX = 181;
 		'BossY = 218;
 		setarray 'Roam, 181, 148, 247, 218;
@@ -68,6 +71,7 @@ function	script	F_WayMap	{
 		setarray 'Mobs, 31382, 31383, 31035, 31036;
 		setarray 'WaveMob, 31382, 31383, 31035, 31036, 31383, 31035, 31382, 31382;
 		'BossId = 31052;	// Stormwing
+		'HellBossId = 1059;	// Mistress
 		'BossX = 153;
 		'BossY = 51;
 		setarray 'Roam, 153, 46, 291, 147;
@@ -77,6 +81,7 @@ function	script	F_WayMap	{
 		setarray 'Mobs, 31037, 31038, 31387, 31039;
 		setarray 'WaveMob, 31037, 31038, 31387, 31039, 31038, 31387, 31037, 31387;
 		'BossId = 31416;	// Rimemane Prowler
+		'HellBossId = 1252;	// Hatii
 		'BossX = 147;
 		'BossY = 80;
 		setarray 'Roam, 131, 80, 168, 160;
@@ -86,6 +91,7 @@ function	script	F_WayMap	{
 		setarray 'Mobs, 31042, 31043, 31044, 31393, 31392;
 		setarray 'WaveMob, 31042, 31043, 31044, 31393, 31043, 31044, 31042, 31044;
 		'BossId = 31421;	// Fallen Valkyrie
+		'HellBossId = 1251;	// Stormy Knight
 		'BossX = 203;
 		'BossY = 132;
 		setarray 'Roam, 179, 132, 236, 272;
@@ -95,6 +101,7 @@ function	script	F_WayMap	{
 		setarray 'Mobs, 1192, 1036, 1015, 1117;
 		setarray 'WaveMob, 1192, 1036, 1015, 1117, 1036, 1015, 1192, 1117;
 		'BossId = 1272;	// Dark Lord
+		'HellBossId = 1272;	// Dark Lord
 		'BossX = 110;
 		'BossY = 151;
 		setarray 'Roam, 110, 109, 221, 222;
@@ -104,6 +111,7 @@ function	script	F_WayMap	{
 		setarray 'Mobs, 1110, 1129, 1180, 1277, 1016;
 		setarray 'WaveMob, 1110, 1129, 1180, 1277, 1129, 1180, 1110, 1180;
 		'BossId = 1150;	// Moonlight Flower
+		'HellBossId = 1150;	// Moonlight Flower
 		'BossX = 71;
 		'BossY = 75;
 		setarray 'Roam, 71, 64, 161, 177;
@@ -113,6 +121,7 @@ function	script	F_WayMap	{
 		setarray 'Mobs, 1269, 1193, 1320, 1179;
 		setarray 'WaveMob, 1269, 1193, 1320, 1179, 1193, 1320, 1269, 1320;
 		'BossId = 1205;	// Executioner
+		'HellBossId = 1046;	// Doppelganger
 		'BossX = 125;
 		'BossY = 101;
 		setarray 'Roam, 83, 81, 129, 135;
@@ -122,6 +131,7 @@ function	script	F_WayMap	{
 		setarray 'Mobs, 1029, 1041, 1146, 1191;
 		setarray 'WaveMob, 1029, 1041, 1146, 1191, 1041, 1146, 1029, 1029;
 		'BossId = 1038;	// Osiris
+		'HellBossId = 1038;	// Osiris
 		'BossX = 30;
 		'BossY = 63;
 		setarray 'Roam, 30, 61, 170, 187;
@@ -131,6 +141,7 @@ function	script	F_WayMap	{
 		setarray 'Mobs, 1216, 1070, 1071, 1191, 1179;
 		setarray 'WaveMob, 1216, 1070, 1071, 1191, 1070, 1071, 1216, 1216;
 		'BossId = 1112;	// Drake
+		'HellBossId = 1112;	// Drake
 		'BossX = 95;
 		'BossY = 25;
 		setarray 'Roam, 95, 25, 112, 56;
@@ -140,6 +151,7 @@ function	script	F_WayMap	{
 		setarray 'Mobs, 1036, 1130, 1061, 1015, 1111;
 		setarray 'WaveMob, 1036, 1130, 1061, 1015, 1130, 1061, 1036, 1061;
 		'BossId = 1389;	// Dracula
+		'HellBossId = 1389;	// Dracula
 		'BossX = 83;
 		'BossY = 105;
 		setarray 'Roam, 83, 96, 223, 190;

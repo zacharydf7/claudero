@@ -53,6 +53,17 @@ class WaystoneMapsTest(unittest.TestCase):
                 self.assertTrue(set(waves) <= set(mobs))
                 self.assertNotIn(boss, mobs)
 
+    def test_maps_should_give_every_map_an_mvp_for_hell_when_called(self):
+        mobs = bestiary.monsters()
+        for index, (name, *_rest) in enumerate(WAYSTONES, 1):
+            with self.subTest(name=name):
+                body = case(index)
+                boss = int(re.search(r"'BossId = (\d+);", body).group(1))
+                hell = int(re.search(r"'HellBossId = (\d+);", body).group(1))
+                self.assertGreater(mobs[hell].get('MvpExp', 0), 0)
+                if mobs[boss].get('MvpExp', 0):
+                    self.assertEqual(hell, boss)
+
     def test_name_table_should_name_each_map_option_after_its_map_when_called(self):
         table = NAME_TABLE.read_text(encoding='utf-8', errors='replace')
         names = re.findall(r'\] = "Map: ([^"]*)"', table)
@@ -92,7 +103,8 @@ class WaystoneMapsTest(unittest.TestCase):
                 else:
                     skills.setdefault(fields[0], []).append(fields)
         labyrinth = (ROOT / 'npc/custom/labyrinth_maps.txt').read_text(encoding='utf-8')
-        pools = re.findall(r"(?:'Mobs|'WaveMob|\$@WayCatMob\d+), ([\d, ]+);|'BossId = (\d+);|\$@WayGuardian = (\d+);",
+        pools = re.findall(r"(?:'Mobs|'WaveMob|\$@WayCatMob\d+), ([\d, ]+);|'(?:Hell)?BossId = (\d+);"
+                           r"|\$@WayGuardian = (\d+);",
                            SCRIPT + labyrinth + (ROOT / 'npc/custom/waystones.txt').read_text(encoding='utf-8'))
         for mob in {n for found in pools for n in ', '.join(filter(None, found)).split(', ')}:
             with self.subTest(mob=mob):

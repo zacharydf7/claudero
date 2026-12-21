@@ -1066,6 +1066,8 @@ function	script	F_DeepEscort	{
 	mes "[" + strnpcinfo(1) + "]";
 	switch ('State) {
 	case 0:
+		if ('WayTier)
+			callfunc "F_WayHell";
 		callfunc 'ObjFunc$, "brief";
 		if ('WayTier)
 			callfunc "F_WayBrief";

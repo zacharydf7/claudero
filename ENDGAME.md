@@ -400,8 +400,10 @@ without being expensive.
   own elite roll on a script spawn. A third of the run's kinds of monster, picked when it starts, resist one of Fire,
   Water, Wind or Earth by half (custom UMOB_RESISTELE and UMOB_RESISTRATE, applied in battle_attr_fix and capped at
   50%, F_WayResist), and the resistance counts as one more modifier in the chest's EXP. Every 2 seconds each player has a one in
-  four chance that a monster within 9 cells casts a bolt of its element at them (F_WayCast). MVPs as map bosses and the
-  Hell guardian come next.
+  four chance that a monster within 9 cells casts a bolt of its element at them (F_WayCast). An MVP rules each map
+  (F_WayHell): the map's own, or for a map without one an official MVP of about the same level and HP
+  (deploy/waystones.py, HELL_BOSSES). Bosses can't be elites, so they have no modifiers of their own. The Hell
+  guardian comes next.
 - **Built (phase 1): Waystone crafting.** The Star Atlas works a Waystone from the bag, since no one can wear one and
   the Artisan works only worn gear. Awakening Shards (two for each tier), a Growth Shard and an Ascension Shard add
   the first, second, and third or fourth modifier; Turmoil rerolls the modifiers and Radiant their values. A catalyst

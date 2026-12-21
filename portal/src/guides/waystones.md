@@ -97,7 +97,7 @@ account an Honor and opens the Hell band.
 
 ## The Hell band
 
-Tiers 6 to 10 aren't just harder. They add three traits:
+Tiers 6 to 10 aren't just harder. They add four traits:
 
 - **Elites:** one monster in ten comes as an elite with three modifiers. Bosses never do.
 - **Resistance:** each run picks Fire, Water, Wind or Earth, and a third of its monster kinds (at least one) take half
@@ -105,6 +105,10 @@ Tiers 6 to 10 aren't just harder. They add three traits:
   goes past half and nothing becomes immune, so a build that relies on one element can still finish any run.
 - **Casting:** every two seconds, each player has a one in four chance that a monster within 9 cells casts at them: a
   bolt of its own element, or Soul Strike when its element has none. The bolts get stronger with the tier.
+- **MVPs:** the map's boss is an MVP, with an MVP's loot, and it's also the guardian that comes through a full rift. A
+  map whose boss is already an MVP keeps it. The others get an MVP of about the same strength as the other maps' MVPs:
+  Lord of Death on Gallows Heath, Baphomet in the Ashen Cathedral, Bacsojin in the Damned City, Mistress on Cloudbreak
+  Ridge, Garm in Rimeholt, Knight of Windstorm in Allfather's Temple and Doppelganger in the Clock Tower.
 
 Empowered Ventures and the Labyrinth run at the Hell tiers too, with elites and casting. The Labyrinth and the Dragon's
 Hoard also have the resistance. In the Labyrinth, the element stays the same for the whole run, but each floor picks
