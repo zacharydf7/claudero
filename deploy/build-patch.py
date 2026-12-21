@@ -4,7 +4,8 @@ This client reads data\\ files from its GRF archives before loose files, and new
 clientinfo.xml pointing at 127.0.0.1. So everything under client-patch/data/, plus clientinfo.xml and
 ExternalSettings_kr.lub rendered from deploy/client/, is packed into patch.grf, and deploy/client/DATA.INI makes the
 client load patch.grf before its other GRFs. Other files under client-patch/ (System/ Lua files, for example) ship
-loose.
+loose. The item and headgear pictures copied from iRO (client-iro/, deploy/iro.py) go in iro.grf, loaded next, so a
+change to the patch doesn't make players download them again.
 
 The English translation's SystemEN/ files (see translation.py) ship too, unless client-patch/ has a file at the same
 path, and then each is copied to the System/ name this Ragexe loads. The server's own quests (deploy/client/quests.lua)
@@ -26,13 +27,14 @@ from translation import add_system_copies, translation_files  # noqa: E402
 
 repo = Path(__file__).resolve().parent.parent
 source = repo / "client-patch"
+iro = repo / "client-iro"
 client_config = repo / "deploy" / "client"
 output = repo / "deploy" / "generated" / "patch"
 files_dir = output / "files"
 EXTERNAL_SETTINGS = "data/luafiles514/lua files/service_korea/ExternalSettings_kr.lub"
 QUESTS = "SystemEN/OngoingQuests.lub"
 ACHIEVEMENTS = "SystemEN/achievements.lub"
-GENERATED = {"patch.grf", "data.ini", "data/clientinfo.xml", "data/sclientinfo.xml", EXTERNAL_SETTINGS.lower()}
+GENERATED = {"patch.grf", "iro.grf", "data.ini", "data/clientinfo.xml", "data/sclientinfo.xml", EXTERNAL_SETTINGS.lower()}
 
 
 def render(name: str) -> str:
@@ -68,6 +70,8 @@ def wanted_files() -> dict[str, bytes]:
     loose[ACHIEVEMENTS] = loose[ACHIEVEMENTS] + b"\n" + (client_config / "achievements.lua").read_bytes()
     add_system_copies(loose)
     loose["patch.grf"] = build_grf(packed)
+    loose["iro.grf"] = build_grf({path.relative_to(iro).as_posix().replace("/", "\\"): path.read_bytes()
+                                  for path in sorted(iro.rglob("*")) if path.is_file()})
     loose["DATA.INI"] = (client_config / "DATA.INI").read_bytes()
     return loose
 

@@ -1448,7 +1448,6 @@ Body:
       bonus bMatkRate,8;
       bonus bMaxSPrate,8;
   - Id: 5414
-    View: 1075
     Script: |
       bonus bVit,2;
       bonus bMaxHPrate,5;
@@ -1457,7 +1456,6 @@ Body:
       bonus2 bSubEle,Ele_Fire,15;
       bonus4 bAutoSpellWhenHit,"MG_FIREBALL",5,100,1;
   - Id: 5591
-    View: 137
     Script: |
       bonus bDex,2;
       bonus bMaxSPrate,5;
@@ -2811,7 +2809,7 @@ Body:
     Locations:
       Costume_Head_Top: true
     ArmorLevel: 1
-    View: 501
+    View: 590
   - Id: 60356
     AegisName: Banding_Kit
     Name: Banding Kit
@@ -5541,7 +5539,7 @@ Body:
     Locations:
       Costume_Head_Top: true
     ArmorLevel: 1
-    View: 1075
+    View: 416
   - Id: 60275
     AegisName: C_Desert_Prince_Sewn
     Name: Costume Desert Prince
@@ -5550,7 +5548,7 @@ Body:
     Locations:
       Costume_Head_Top: true
     ArmorLevel: 1
-    View: 137
+    View: 567
   - Id: 60276
     AegisName: C_Nurse_Cap_Sewn
     Name: Costume Nurse Cap

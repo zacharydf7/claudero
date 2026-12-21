@@ -1,8 +1,9 @@
 """Reads what the portal's database pages show from the game client: item icons and pictures, monster sprites and
 minimaps, and the client's tables that say which sprite each monster uses.
 
-Files are looked up as the client does: the server's own patch files (client-patch/data) first, then the archives in
-the order DATA.INI lists them (new.grf, then data.grf).
+Files are looked up as the client does: the server's own patch files (client-patch/data) first, then the pictures
+copied from iRO (client-iro/data, deploy/iro.py), then the archives in the order DATA.INI lists them (new.grf, then
+data.grf).
 """
 import io
 import re
@@ -17,6 +18,7 @@ sys.path.insert(0, str(ROOT / 'deploy'))
 from grf import ClientGrf  # noqa: E402
 
 PATCH = ROOT / 'client-patch'
+IRO = ROOT / 'client-iro'
 UI = 'data\\texture\\유저인터페이스\\'
 JOB_NAMES = 'data\\luafiles514\\lua files\\datainfo\\jobname.lub'
 NPC_IDENTITY = 'data\\luafiles514\\lua files\\datainfo\\npcidentity.lub'
@@ -35,9 +37,10 @@ class Client:
         self.archives = [ClientGrf(folder / name) for name in order]
 
     def read(self, name):
-        loose = PATCH / name.replace('\\', '/')
-        if loose.is_file():
-            return loose.read_bytes()
+        for folder in (PATCH, IRO):
+            loose = folder / name.replace('\\', '/')
+            if loose.is_file():
+                return loose.read_bytes()
         for archive in self.archives:
             data = archive.read(name)
             if data is not None:

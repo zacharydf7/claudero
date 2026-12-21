@@ -64,6 +64,11 @@ archives before loose files, so anything under `client-patch/data/` is packed in
 [client/client.json](client/client.json). Patches go live with `deploy/release.sh`, like server changes, without
 restarting the game servers.
 
+The client's data is kRO's, so items only iRO sold have no pictures in it. [iro.py](iro.py) copies the missing item
+icons, pictures and headgear sprites from an iRO client installed on the PC into [client-iro/](../client-iro/), which
+ships as its own `iro.grf` after `patch.grf`, so players download those pictures only when they change. Run it again
+(`python deploy/iro.py <iRO folder>`) after adding items whose pictures the client lacks.
+
 The patch also carries the Lua files of the English fan translation
 [ROenglishRE](https://github.com/llchrisll/ROenglishRE), at the commit pinned in [translation.py](translation.py);
 the client's `new.grf` already has its `data\` files. To take a newer translation, change `COMMIT` there and release.
