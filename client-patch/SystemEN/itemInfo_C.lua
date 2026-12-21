@@ -14161,6 +14161,17 @@ tbl_custom = {
 		ClassNum = 64,
 		costume = true
 	},
+	[60473] = {
+		unidentifiedDisplayName = "Costume Octopus Hat",
+		unidentifiedResourceName = "문어모자",
+		unidentifiedDescriptionName = { "A costume the Hatter made from an Octopus Hat.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
+		identifiedDisplayName = "Costume Octopus Hat",
+		identifiedResourceName = "문어모자",
+		identifiedDescriptionName = { "A costume the Hatter made from an Octopus Hat.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
+		slotCount = 0,
+		ClassNum = 538,
+		costume = true
+	},
 	[60214] = {
 		unidentifiedDisplayName = "Costume Poring Hat",
 		unidentifiedResourceName = "포링모자",
@@ -61226,6 +61237,17 @@ tbl_override = {
 		identifiedDescriptionName = { "The cap of the last nurse to leave Bangungot Hospital, or the first to come back. The Act 1 camp's Hatter can sew one.", "INT +2", "Max SP +5%", "ATK +3%, MATK +3%", "Damage taken from Dark attacks -15%", "When hit, 10% chance to cast Heal Lv 5 on yourself", "Class:^6666CC Headgear^000000", "Defense:^0000FF 4^000000", "Position:^6666CC Upper^000000", "Weight:^009900 10^000000", "Jobs:^6666CC All^000000" },
 		slotCount = 1,
 		ClassNum = 64,
+		costume = false
+	},
+	[5554] = {
+		unidentifiedDisplayName = "Hat",
+		unidentifiedResourceName = "문어모자",
+		unidentifiedDescriptionName = { "" },
+		identifiedDisplayName = "Octopus Hat",
+		identifiedResourceName = "문어모자",
+		identifiedDescriptionName = { "A plush octopus that sits on your head, sewn from what the Tidefall left behind and still smelling of brine. The Act 3 camp's Hatter can sew one.", "AGI +2", "Max HP +5%", "ATK +3%, MATK +3%", "Damage taken from Water attacks -15%", "When hit, 10% chance to cast Frost Diver Lv 5 on the attacker", "Class:^6666CC Headgear^000000", "Defense:^0000FF 3^000000", "Position:^6666CC Upper^000000", "Weight:^009900 200^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 1,
+		ClassNum = 538,
 		costume = false
 	},
 	[22000] = {

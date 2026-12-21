@@ -1471,3 +1471,10 @@ QuestInfoList[96063] = {
 	},
 	Summary = "Act 1"
 }
+QuestInfoList[96064] = {
+	Title = "Hat: Octopus Hat",
+	Description = {
+		"The Hatter in the Act 3 camp will make you an Octopus Hat for 40 Rotmire Peat, 30 Stormtide Pearl, 30 Tidestone and 300,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "Act 3"
+}

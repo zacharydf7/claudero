@@ -689,7 +689,8 @@ to the next, so a new player always knows where to go and never has to look up a
   Colossi guard it, curse and turn players to stone, three of their cards make a set with curse and stone resistance,
   and they drop Shrine Coral and Drowned Prayer Beads. The Gorgon Matriarch waits in the shrine's far corner, turns
   everyone around her to stone after a warning, and carries Gorgon's Gaze, an exclusive Royal Guard shield, and a
-  trophy.
+  trophy. Vinehaven's cook makes two dishes from its drops, a salad against poison and silence and a chowder against
+  Water attacks, and Act 3's Hatter sews the Octopus Hat from them.
 - Every act map is a clone of an official map with its own name, monsters and NPCs, so official content stays where
   it was and can be replaced piece by piece. deploy/maps.py builds the clones on the server and in the client.
 - Each area shows its name and recommended power when a player walks in.
@@ -909,12 +910,13 @@ to the next, so a new player always knows where to go and never has to look up a
   Hat, Panda Hat, Wandering Minstrel Hat and Romantic Leaf from Act 2, the Sakkat, Pirate Bandana and Romantic Flower
   from Act 3, the Evil Wing Ears from Act 4 and the Angel Wing Ears from Act 5; each act's Hatter sews only its own
   act's hats (#66), and for characters who have beaten the Valkyrie Queen, Act 1's sews the Camp Fire Hat from
-  Emberfall drops (#164) and Act 2's the Desert Prince from the Glassfall's (#191). The Romantic Leaf and Flower sit
-  in the lower slot and the Wing Ears in the middle, so any of them can be worn with an upper hat. The Baseball Cap,
-  for example, takes 30 Animal Skin, 50 Fluff, 20 Cobweb and 20,000 zeny, and gives DEX +1, LUK +1, 5% less damage
-  from ranged attacks and spells, and a 2% chance on each weapon attack of a "Home run!": Critical +30 for 5 seconds.
-  Tracking a hat puts its recipe in the quest log, and @hats lists the tracked
-  hats' materials against what the player has, since the quest log can't count items. The Hatter also turns any of these
+  Emberfall drops (#164), Act 2's the Desert Prince from the Glassfall's (#191) and Act 3's the Octopus Hat from the
+  Tidefall's (#205; AGI, Max HP, ATK and MATK, water resistance and a Frost Diver when hit). The Romantic Leaf and
+  Flower sit in the lower slot and the Wing Ears in the middle, so any of them can be worn with an upper hat. The
+  Baseball Cap, for example, takes 30 Animal Skin, 50 Fluff, 20 Cobweb and 20,000 zeny, and gives DEX +1, LUK +1, 5%
+  less damage from ranged attacks and spells, and a 2% chance on each weapon attack of a "Home run!": Critical +30 for 5
+  seconds. Tracking a hat puts its recipe in the quest log, and @hats lists the tracked hats' materials against what the
+  player has, since the quest log can't count items. The Hatter also turns any of these
   hats into its costume, which shows over the wearer's real headgear but has none of the hat's bonuses; it takes only a
   plain hat (no refine, cards or crafted bonuses), so nothing put into one is lost. An account with all five of a
   Venture's stars gets that Venture's costume from any Hatter for free (the Feast's Poring Hat and the Mines' Safety

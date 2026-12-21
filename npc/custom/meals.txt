@@ -10,12 +10,14 @@
 //= or a usual of their own choosing, and the stew costs more for its strength (#91). Hunter's Rest's cook also makes
 //= two Emberfall dishes from Emberfall drops, for characters who have beaten the Valkyrie Queen (#164): a roast for ATK
 //= and MATK and a broth against bosses' blows. Dunewatch's cook makes two from the Glassfall's drops for them too
-//= (#191): a stew against ranged attacks and a tea for quicker casting.
+//= (#191): a stew against ranged attacks and a tea for quicker casting; and Vinehaven's two from the Tidefall's (#205):
+//= a salad against poison and silence, and a chowder against Water attacks.
 //= Act 1's cook is the one with the Spoiled Rations quest (act1_side.txt); the others are below.
 //= Meals use their own statuses or ones the Cash Shop's items don't (#54), so they stack with the +10 stat foods,
 //= resist potions, Battle Manuals and Bubble Gum. A stew is ordinary stat food, which stacks with the Cash Shop's;
 //= experience, drops and the broth's resist use SC_CAMP_EXP, SC_CAMP_DROP and SC_CAMP_WARD, Emberfall's dishes
-//= SC_CAMP_FORGE and SC_CAMP_ASH, and the Glassfall's SC_CAMP_GLASS and SC_CAMP_STORM. All but the resist
+//= SC_CAMP_FORGE and SC_CAMP_ASH, the Glassfall's SC_CAMP_GLASS and SC_CAMP_STORM, and the Tidefall's SC_CAMP_KELP
+//= and SC_CAMP_PEARL. All but the resist
 //= survive death (some through db/import/status.yml). A meal can be eaten again while its statuses are active, which
 //= starts its hour over (#75), but not while one of them is stronger than the meal's, whatever gave it: the meal would
 //= be wasted, or for ATK and MATK (which ignore levels) would replace the stronger effect with a weaker one.
@@ -66,14 +68,21 @@ function	script	F_CampMeal	{
 	.@glassZeny = 200000;
 	.@ranged = 10;
 	.@cast = 8;
+	// The Tidefall's dishes (#205), from Vinehaven's cook for the same characters: Stormkelp and Bog Venom for the
+	// salad, Stormtide Pearl and Rotmire Peat for the chowder, five of each.
+	setarray .@tide, 60418, 60416, 60417, 60415;
+	.@tideOpen = .@camp == 3 && checkquest(90404) == 2;
+	.@tideZeny = 250000;
+	.@kelp = 30;
+	.@brine = 15;
 	// Every dish and the menu's options after them.
-	.@dishes = 11;
+	.@dishes = 13;
 
 	// Each dish d: its name, its effect short enough for a menu option (they don't wrap) and in full, the act it first
 	// appears in, what it takes (.@na of the first common drop, .@nb of the second, .@nr of the rare one and .@zeny),
 	// and its statuses: .@count of them in .@sc, .@val and .@val2 from .@first. Most take five of each common drop and
-	// the act's price; Emberfall's and the Glassfall's take their own two drops (.@ia and .@ib) instead. .@here marks
-	// the dishes this cook makes for this character.
+	// the act's price; Emberfall's, the Glassfall's and the Tidefall's take their own two drops (.@ia and .@ib) instead.
+	// .@here marks the dishes this cook makes for this character.
 	for (.@d = 0; .@d < .@dishes; .@d++) {
 		.@from[.@d] = 1;
 		.@ia[.@d] = .@a;
@@ -192,8 +201,31 @@ function	script	F_CampMeal	{
 			setarray .@sc[.@s], SC_CAMP_STORM;
 			setarray .@val[.@s], .@cast;
 			break;
+		case 11:
+			.@name$[.@d] = "Stormkelp salad";
+			.@short$[.@d] = "+" + .@kelp + "% poison and silence resist";
+			.@effect$[.@d] = "+" + .@kelp + "% resistance to poison and silence";
+			.@tideDish[.@d] = 1;
+			.@ia[.@d] = .@tide[0];
+			.@ib[.@d] = .@tide[1];
+			.@zeny[.@d] = .@tideZeny;
+			setarray .@sc[.@s], SC_CAMP_KELP;
+			setarray .@val[.@s], .@kelp;
+			break;
+		case 12:
+			.@name$[.@d] = "Pearl chowder";
+			.@short$[.@d] = .@brine + "% less Water damage";
+			.@effect$[.@d] = .@brine + "% less damage from Water attacks";
+			.@tideDish[.@d] = 1;
+			.@ia[.@d] = .@tide[2];
+			.@ib[.@d] = .@tide[3];
+			.@zeny[.@d] = .@tideZeny;
+			setarray .@sc[.@s], SC_CAMP_PEARL;
+			setarray .@val[.@s], .@brine;
+			break;
 		}
-		.@here[.@d] = .@act >= .@from[.@d] && (!.@emberDish[.@d] || .@emberOpen) && (!.@glassDish[.@d] || .@glassOpen);
+		.@here[.@d] = .@act >= .@from[.@d] && (!.@emberDish[.@d] || .@emberOpen) && (!.@glassDish[.@d] || .@glassOpen)
+			&& (!.@tideDish[.@d] || .@tideOpen);
 		.@count[.@d] = getarraysize(.@sc) - .@s;
 		.@s += .@count[.@d];
 		if (.@from[.@d] < getarraysize(.@price))

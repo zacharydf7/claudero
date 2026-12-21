@@ -3,8 +3,9 @@
 //= zeny, the way the classic headgear quests work (#29 on the request board), and turns a plain hat into its costume
 //= (L_Costume), which shows over the wearer's real headgear, for the hat's zeny again (#139). Each act's Hatter sews
 //= only that act's hats (#66); Act 1's also sews a Nurse Cap from Bangungot Hospital's relics (#193) and a Camp Fire
-//= Hat from Emberfall drops (#164), and Act 2's a Desert Prince from the Glassfall's (#191), the last two shown only to
-//= characters who have beaten the Valkyrie Queen (.HatUnlock, the quest a hat waits for). Each hat is one entry in OnInit, so adding a hat means adding an entry and its .Costume, a
+//= Hat from Emberfall drops (#164), Act 2's a Desert Prince from the Glassfall's (#191) and Act 3's an Octopus Hat from
+//= the Tidefall's (#205), the last three shown only to characters who have beaten the Valkyrie Queen (.HatUnlock, the
+//= quest a hat waits for). Each hat is one entry in OnInit, so adding a hat means adding an entry and its .Costume, a
 //= quest in db/import/quest_db.yml and its text in deploy/client/quests.lua, and the costume item in
 //= db/import/item_db.yml with its entry in client-patch/SystemEN/itemInfo_C.lua. Tracking a hat puts it in the quest
 //= log, and @hats lists the tracked hats' materials against what the player has.
@@ -244,13 +245,13 @@ OnInit:
 	setarray .Hats, 5147, 2214, 2213, 5108, 5075, 5030, 5188, 2280, 2287, 2270, 2269, 5068, 5074, 5029, 2237, 5004,
 		18536, 5971, 18527, 5069, 2276, 5067, 5245, 2292, 5411, 5490, 5080, 5054, 5403, 5078, 5305, 5447, 5071, 5397,
 		5130, 5359, 5972, 5135, 5028, 5530, 5667, 5102, 2295, 5314, 5091, 5294, 5038, 5121, 5131, 5115, 5243, 5389,
-		5610, 5104, 5483, 5498, 5373, 5171, 5467, 18827, 5414, 5591, 2277;
+		5610, 5104, 5483, 5498, 5373, 5171, 5467, 18827, 5414, 5591, 2277, 5554;
 	setarray .Where$, "Act 1", "Act 1", "Act 1", "Act 1", "Act 2", "Act 2", "Act 2", "Act 3", "Act 3", "Act 2", "Act 3",
 		"Act 4", "Act 5", "Act 1", "Act 1", "Act 1", "Act 1", "Act 1", "Act 1", "Act 1", "Act 2", "Act 2", "Act 2",
 		"Act 2", "Act 2", "Act 2", "Act 2", "Act 2", "Act 3", "Act 3", "Act 3", "Act 3", "Act 3", "Act 3", "Act 3",
 		"Act 3", "Act 3", "Act 3", "Act 4", "Act 4", "Act 4", "Act 4", "Act 4", "Act 4", "Act 4", "Act 4", "Act 4",
 		"Act 4", "Act 4", "Act 5", "Act 5", "Act 5", "Act 5", "Act 5", "Act 5", "Act 5", "Act 5", "Act 5", "Act 5",
-		"Act 5", "Act 1", "Act 2", "Act 1";
+		"Act 5", "Act 1", "Act 2", "Act 1", "Act 3";
 	setarray .Mats$,
 		"919,30,914,50,1025,20",	// Baseball Cap: Animal Skin, Fluff, Cobweb
 		"914,40,905,30,945,20",	// Bunny Band: Fluff, Stem, Raccoon Leaf
@@ -314,22 +315,24 @@ OnInit:
 		"747,50,60170,50,60180,50,749,2",	// Valkyrie Circlet: Crystal Mirror, Winter Tear, Fallen Memory, Frozen Rose
 		"60178,40,60401,30,60404,30",	// Camp Fire Hat (Emberfall): Forge Heartcoal, Smoldering Hide, Kindled Wing
 		"60408,40,60410,30,60412,30",	// Desert Prince (Glassfall): Fused Glass, Storm Shard, Glassheart Ember
-		"6517,8,6499,30,6524,2";	// Nurse Cap (Bangungot Hospital): Bangungot Doll, Ancient Grudge, Bangungot's Spirit
+		"6517,8,6499,30,6524,2",	// Nurse Cap (Bangungot Hospital): Bangungot Doll, Ancient Grudge, Bangungot's Spirit
+		"60415,40,60417,30,60419,30";	// Octopus Hat (Tidefall): Rotmire Peat, Stormtide Pearl, Tidestone
 	setarray .Zeny, 20000, 15000, 15000, 40000, 60000, 60000, 80000, 100000, 100000, 60000, 100000, 150000, 200000,
 		15000, 15000, 25000, 30000, 35000, 50000, 60000, 40000, 50000, 60000, 80000, 70000, 80000, 120000, 120000,
 		70000, 80000, 80000, 110000, 110000, 120000, 130000, 180000, 180000, 200000, 120000, 120000, 130000, 160000,
 		160000, 170000, 170000, 190000, 260000, 260000, 280000, 180000, 190000, 200000, 240000, 250000, 260000, 260000,
-		280000, 380000, 400000, 420000, 300000, 300000, 300000;
+		280000, 380000, 400000, 420000, 300000, 300000, 300000, 300000;
 	// Each hat's costume (db/import/item_db.yml), in the same order.
 	setarray .Costume, 60137, 60138, 60139, 60140, 60141, 60142, 60143, 60144, 60145, 60148, 60149, 60150, 60151, 60223,
 		60224, 60225, 60226, 60227, 60228, 60229, 60230, 60231, 60232, 60233, 60234, 60235, 60236, 60237, 60238, 60239,
 		60240, 60241, 60242, 60243, 60244, 60245, 60246, 60247, 60248, 60249, 60250, 60251, 60252, 60253, 60254, 60255,
 		60256, 60257, 60258, 60259, 60260, 60261, 60262, 60263, 60264, 60265, 60266, 60267, 60268, 60269, 60274,
-		60275, 60276;
-	// The quest a character must finish to see a hat, by the hat's index: Emberfall's and the Glassfall's wait for the
-	// Valkyrie Queen.
+		60275, 60276, 60473;
+	// The quest a character must finish to see a hat, by the hat's index: Emberfall's, the Glassfall's and the
+	// Tidefall's wait for the Valkyrie Queen.
 	.HatUnlock[inarray(.Hats, 5414)] = 90404;
 	.HatUnlock[inarray(.Hats, 5591)] = 90404;
+	.HatUnlock[inarray(.Hats, 5554)] = 90404;
 	// Each Venture's mastery costume (L_Venture), by the Venture's number (ventures.txt).
 	setarray .VenCostume[1], 60214, 60215, 60216, 60217, 60218, 60219, 60220, 60221;
 	.AlbumCostume = 60222;	// for every album set of all five acts full (L_Venture)

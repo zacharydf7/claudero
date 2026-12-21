@@ -69,6 +69,8 @@ Every hat also carries bonuses of its own; the site's Database shows them.
 - **Ship Captain Hat:** 60 Lantern Soot, 50 Blasting Powder, 50 Kraken Ink and 5 Elunium, plus 180,000 zeny.
 - **Chatty Parrot:** 80 Feather of Birds, 50 Brigan and 3 Pearl, plus 180,000 zeny.
 - **Cyclop's Eye:** 40 Ancient Lips, 20 Crystalized Teardrop, 50 Abyssal Brine and 3 Mystic Frozen, plus 200,000 zeny.
+- **Octopus Hat:** 40 Rotmire Peat, 30 Stormtide Pearl and 30 Tidestone, plus 300,000 zeny. Its materials drop in the
+  Tidefall, and the Hatter offers it once you've beaten the Valkyrie Queen.
 
 ### Act 4 camp
 

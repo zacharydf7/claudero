@@ -43,6 +43,11 @@ Once you've beaten her, Dunewatch's cook also makes two dishes from the Glassfal
 - **Glasshide stew:** 10% less damage from ranged attacks. Takes 5 Glass-Studded Pelt and 5 Fused Glass.
 - **Stormglass tea:** cast time and after-cast delay 8% shorter. Takes 5 Storm Shard and 5 Prism Dust.
 
+Once you've beaten her, Vinehaven's cook also makes two dishes from the Tidefall's drops, at 250,000 zeny each:
+
+- **Stormkelp salad:** poison and silence resistance +30%. Takes 5 Stormkelp and 5 Bog Venom.
+- **Pearl chowder:** 15% less damage from Water attacks. Takes 5 Stormtide Pearl and 5 Rotmire Peat.
+
 Meals stack with the Cash Shop's stat foods, resist potions, Battle Manuals and Bubble Gum. Every meal but the
 warding broth lasts through death. Eating a meal again while it's working starts its hour over, but the cook won't
 serve a dish while something stronger is already giving you the same boost.
