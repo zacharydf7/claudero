@@ -130,7 +130,8 @@ class RelicTests(unittest.TestCase):
         caught = re.search(r'setarray \.Exits\$, ([^;]+);', SCRIPT.read_text(encoding='utf-8'))[1]
         exits = set()
         for path in ('instances/OrcsMemory', 'instances/EndlessTower', 'instances/SealedShrine',
-                     'instances/NydhoggsNest', 're/instances/BangungotHospital', 're/instances/OldGlastHeim'):
+                     'instances/NydhoggsNest', 're/instances/BangungotHospital', 're/instances/OldGlastHeim',
+                     're/instances/BuwayaCave'):
             text = (ROOT / f'npc/{path}.txt').read_text(encoding='utf-8')
             exits.update(re.findall(r'\b(?:instance_warpall|warp)\s*\(?\s*"([a-z]\w*)"|\twarp2?\t[^\t\n]*\t\d+,\d+,([a-z]\w*),', text))
         exits = {a or b for a, b in exits}
@@ -194,6 +195,20 @@ class RelicTests(unittest.TestCase):
         # Without them the map server drops its unique unrolled (mob.cpp), and nothing clears the run.
         self.assertRegex(script, r'"Pillar of Spirit",2327,1,[^\n]*\n\tsetunitdata \$@mobid\[0\], UMOB_KILLEVENT, 1;')
         self.assertEqual(tables()['MemBoss'][tables()['MemName$'].index('Bangungot Hospital 2F')], '2327')
+
+    def test_buwaya_should_run_the_kill_hooks_when_it_spawns(self):
+        script = (ROOT / 'npc/re/instances/BuwayaCave.txt').read_text(encoding='utf-8')
+
+        self.assertRegex(script, r'"Buwaya",2319,1,[^\n]*\n\tsetunitdata \$@mobid\[0\], UMOB_KILLEVENT, 1;')
+        self.assertEqual(tables()['MemBoss'][tables()['MemName$'].index('Buwaya Cave')], '2319')
+
+    def test_gates_should_each_be_a_real_quest_when_an_instance_waits_for_one(self):
+        quests = {entry['Id'] for entry in yaml.safe_load((ROOT / 'db/import/quest_db.yml').read_text(
+            encoding='utf-8'))['Body']}
+
+        gates = [int(quest) for quest in tables()['MemQuest'] if quest != '0']
+        self.assertTrue(gates)
+        self.assertLessEqual(set(gates), quests)
 
 
 class ClearTests(unittest.TestCase):

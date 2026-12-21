@@ -27360,6 +27360,23 @@ Body:
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61567
+    AegisName: Riverbed_Jaw
+    Name: Riverbed Jaw
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 105
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,8; bonus bAtkRate,8; bonus bMatkRate,8;
+      bonus bMaxHPrate,10; bonus2 bSubEle,Ele_Water,15;
+      bonus bAllStats,2; // Tier bonus
   - Id: 61192
     AegisName: Second_Wind_Sash
     Name: Second Wind Sash
@@ -67478,6 +67495,44 @@ Body:
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 685671
+    AegisName: Riverbed_Jaw_S1
+    Original: Riverbed_Jaw
+    Name: Riverbed Jaw
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 105
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,8; bonus bAtkRate,8; bonus bMatkRate,8;
+      bonus bMaxHPrate,10; bonus2 bSubEle,Ele_Water,15;
+      bonus bAllStats,2; // Tier bonus
+  - Id: 685672
+    AegisName: Riverbed_Jaw_S2
+    Original: Riverbed_Jaw
+    Name: Riverbed Jaw
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 105
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,8; bonus bAtkRate,8; bonus bMatkRate,8;
+      bonus bMaxHPrate,10; bonus2 bSubEle,Ele_Water,15;
+      bonus bAllStats,2; // Tier bonus
   - Id: 681921
     AegisName: Second_Wind_Sash_S1
     Original: Second_Wind_Sash

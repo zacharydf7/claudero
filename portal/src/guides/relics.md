@@ -4,7 +4,7 @@ What each Memory Instance pays at every clear, and what its relics buy.
 
 ## Earning relics
 
-The six Memory Instances open from the camps' instance guides, with no cooldowns (see the
+The seven Memory Instances open from the camps' instance guides, with no cooldowns (see the
 [Rifts guide](/guide/rifts)). Every clear pays each player on the last boss's map, even if they've fallen, at any
 level:
 
@@ -18,6 +18,8 @@ level:
 - **Old Glast Heim:** 3 Temporal Crystal. The Corrupted Soul and Amdarais drop more, and Varmundt and Hugin each hand
   you another along with a **Coagulated Spell**. Monsters in the castle and the treasure room after Amdarais falls also
   hold Coagulated Spells.
+- **Buwaya Cave:** 3 Buwaya Doll. Buwaya sometimes drops one more. Vinehaven's guide opens the cave once you've
+  beaten the Valkyrie Queen.
 
 Bosses drop fewer relics the further your level is from theirs, down to half from 16 levels away.
 
@@ -67,6 +69,8 @@ Spirit) drops it 2% of the time, less often from 6 levels past the boss and neve
   While you stay near it, you recover HP and SP, your casts can't be interrupted, and your ATK and MATK are higher.
 - **Vest of the Borrowed Hour**, from Old Glast Heim: 360 Temporal Crystal. Armor that turns your time back when a hit
   leaves you below 35% HP, and gives you back the HP and SP you had.
+- **Riverbed Jaw**, from Buwaya Cave: 190 Buwaya Doll. An accessory that casts Frost Diver on the monsters around each
+  one you kill, dragging them under the cold water.
 
 The hospital's relics also buy official gear:
 

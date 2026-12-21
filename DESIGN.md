@@ -692,7 +692,8 @@ to the next, so a new player always knows where to go and never has to look up a
   trophy. Vinehaven's cook makes two dishes from its drops, a salad against poison and silence and a chowder against
   Water attacks, and Act 3's Hatter sews the Octopus Hat from them. The card album lists three Tidefall sets, the
   Rotmire Mangrove, the Stormtide Coast and the Coral Sanctum, under a Tidefall heading after the Glassfall's, in no
-  act either.
+  act either. Vinehaven's instance guide opens Buwaya Cave as a Memory Instance for the same characters
+  (INSTANCES.md), and its relics buy the Riverbed Jaw.
 - Every act map is a clone of an official map with its own name, monsters and NPCs, so official content stays where
   it was and can be replaced piece by piece. deploy/maps.py builds the clones on the server and in the client.
 - Each area shows its name and recommended power when a player walks in.

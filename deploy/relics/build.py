@@ -22,10 +22,10 @@ _spec.loader.exec_module(hunt)
 OUT = ROOT / 'portal/src/relics.json'
 # Each instance's bosses that drop relics once a run: the last one, with Bangungot, whose Pillar of Spirit ends his, and
 # Old Glast Heim's Corrupted Soul.
-BOSSES = ((1984,), (1956,), (1929,), (2022,), (2317, 2327), (2475, 2476))
+BOSSES = ((1984,), (1956,), (1929,), (2022,), (2317, 2327), (2475, 2476), (2319,))
 # The relics the official scripts hand every player on the way: an Ashes of Darkness at the tower's 25th, 50th, 75th and
 # 99th floors, and Varmundt's and Hugin's pay in Old Glast Heim with the seven cracks of its treasure room.
-HANDED = ({}, {6000: 4}, {}, {}, {}, {6607: 2, 6608: 9})
+HANDED = ({}, {6000: 4}, {}, {}, {}, {6607: 2, 6608: 9}, {})
 # The Hatter's hats made from relics: the instance whose relics they take and the act whose camp sells them.
 HATS = {2277: (4, '1')}
 

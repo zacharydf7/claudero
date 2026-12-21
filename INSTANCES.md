@@ -49,7 +49,7 @@ The act instances (instances.txt) and Waystones (waystones.txt) already provide 
   through UMOB_KILLEVENT.
 - **Around the runs:** the power score and recommended power per area, the hunt planner (portal and @hunt), Map Stars,
   the Bestiary, Legacy, Paragon, the mercenaries and the Guild Hall.
-- **Memory Instances:** six official instances, opened from the camps' instance guides (section 4).
+- **Memory Instances:** seven official instances, opened from the camps' instance guides (section 4).
 
 What was missing has since been built (section 17): runs with more than one stage, scripted scenes, escorts, choices
 that change the run, and a way to find all of it. Allies (Rescue) are still to come.
@@ -74,7 +74,7 @@ Venture. One who wants to grind a tier or a map picks a Waystone.
 
 ## 4. Official instances: what to borrow (questions 1 and 3)
 
-Ventures borrow ideas, not scripts: the official instances assume party compositions we don't have. Six of them are also
+Ventures borrow ideas, not scripts: the official instances assume party compositions we don't have. Seven of them are also
 open as they are, as Memory Instances (below). The client already has every official instance map, renewal ones
 included, and the server's map cache has them too, so any of them can be copied for a Venture at no client cost.
 
@@ -101,12 +101,13 @@ included, and the server's map cache has them too, so any of them can be copied 
 What translates best: story in short scenes, stages that change what you do, bosses that summon or split, things to
 destroy or defend, and choices. What doesn't: mechanics that need four specific classes, and long walking puzzles.
 
-**Memory Instances (#173).** Six official instances are open as they are, from the camps' instance guides
+**Memory Instances (#173).** Seven official instances are open as they are, from the camps' instance guides
 (npc/custom/memory_instances.txt). Each has a lowest base level and the party size it was built for:
 
 - **Hunter's Rest:** Bangungot Hospital (level 100, party of 3)
 - **Dunewatch:** the Sealed Shrine (75, 4)
-- **Vinehaven:** Orc's Memory (30, 3), Nidhogg's Nest (70, 6) and Old Glast Heim (130, 5)
+- **Vinehaven:** Orc's Memory (30, 3), Nidhogg's Nest (70, 6), Old Glast Heim (130, 5) and, once the Valkyrie Queen
+  has fallen, Buwaya Cave (130, 4), the Tidefall's (#205)
 - **Skyreach:** the Endless Tower (50, 4)
 
 They need a party, even a party of one, but skip the official prerequisite quests. They keep the official monsters,
@@ -134,6 +135,7 @@ trade relics (npc/custom/relics.txt, F_WebRelicBuy), and so does the portal's Re
 | Shade of the Root-Gnawer (Nidhogg's Nest) | 190 Darkred Scale Piece | 59 |
 | Vest of the Borrowed Hour (Old Glast Heim) | 360 Temporal Crystal | 60 |
 | Temporal Boots, plain (Old Glast Heim) | 60 Temporal Crystal | 10 |
+| Riverbed Jaw (Buwaya Cave) | 190 Buwaya Doll | 60 |
 | Night Nurse's Lamp | 300 Ancient Grudge | 52 |
 | Bayani Bangungot Boots of Nightmare | 60 Ancient Grudge, 2 Piece of Bangungot's Spirit, the plain boots | 11 |
 | Bangungot Agimat Tattoo | 60 Ancient Grudge, 3 Bangungot Doll | 11 |
@@ -161,7 +163,7 @@ and Speed of Light's ASPD and FLEE are cut too, by eye.
 - **Monsters.** Every official sprite is in the client. Official monsters work as they are, and a Venture's are clones
   with our stats. The Biolab's job-sprite monsters (Seyren, Eremes, Howard and the rest) give class-looking opponents
   without new sprites.
-- **Scripts.** The official instance scripts (npc/instances and npc/re/instances) are loaded, but only the six Memory
+- **Scripts.** The official instance scripts (npc/instances and npc/re/instances) are loaded, but only the seven Memory
   Instances have a way in. All are worth reading for how each mechanic was done: spawn timing, NPC movement, phase
   triggers.
 - **Effects.** Every client effect (specialeffect, misceffect and skill animations cast by a hidden unit) is

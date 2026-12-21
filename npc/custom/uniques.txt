@@ -757,6 +757,10 @@ OnNPCKillEvent:
 		.@caster = readparam(bInt) > readparam(bStr) && readparam(bInt) > readparam(bDex);
 		callfunc "F_UniqueAreaCast", .@caster ? "NPC_DARKSTRIKE" : "NPC_DARKCROSS", 10, .@x, .@y, 3, 3 + 3 * callfunc("F_UniqueStep", 61546), killedgid;
 	}
+	// Riverbed Jaw
+	if (isequipped(61567)) {
+		callfunc "F_UniqueAreaCast", "MG_FROSTDIVER", 10, .@x, .@y, 3, 3 + 3 * callfunc("F_UniqueStep", 61567), killedgid;
+	}
 	// Tinderbox Pouch
 	if (isequipped(61193)) {
 		if (rand(100) < 25)

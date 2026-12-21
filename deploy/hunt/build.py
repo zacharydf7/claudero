@@ -64,7 +64,8 @@ INSTANCE_MOBS = {31430: ('a1_feast', "the Poring King's Feast"), 31438: ('a4_min
 # The Memory Instances' last bosses, each with its instance's unique (npc/custom/memory_instances.txt).
 INSTANCE_MOBS.update({1984: ('2@orcs', "Orc's Memory"), 1956: ('6@tower', 'the Endless Tower'),
                       1929: ('2@cata', 'the Sealed Shrine'), 2022: ('2@nyd', "Nidhogg's Nest"),
-                      2327: ('1@ma_h', 'Bangungot Hospital'), 2476: ('2@gl_k', 'Old Glast Heim')})
+                      2327: ('1@ma_h', 'Bangungot Hospital'), 2476: ('2@gl_k', 'Old Glast Heim'),
+                      2319: ('1@ma_c', 'Buwaya Cave')})
 # The Tournament of Champions' final champions, each of which drops its own unique.
 INSTANCE_MOBS.update({mob_id: ('tou_ring', 'the Tournament of Champions') for mob_id in range(31454, 31462)})
 CRAFTED = {item_id: ("Made by the Woods Hermit in the Haunted Woods from the Hollow King's shards and the woods'"

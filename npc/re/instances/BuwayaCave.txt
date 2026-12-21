@@ -389,6 +389,7 @@ OnDisable:
 	end;
 OnInstanceInit:
 	areamonster instance_mapname("1@ma_c"),90,67,104,81,"Buwaya",2319,1,instance_npcname("#buwaya_con")+"::OnMyMobDead";
+	setunitdata $@mobid[0], UMOB_KILLEVENT, 1;	// Custom: the kill hooks count it (memory_instances.txt)
 	end;
 OnMyMobDead:
 	set .@map$, instance_mapname("1@ma_c");

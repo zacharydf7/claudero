@@ -6520,6 +6520,17 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[61567] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "링",
+		unidentifiedDescriptionName = { "An unidentified ^178C8CTier 5 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Riverbed Jaw",
+		identifiedResourceName = "은반지",
+		identifiedDescriptionName = { "^178C8CTier 5 Celestial Unique^000000", "It let go of the last one only because the river had it.", "^C47A00All stats +8, ATK +8%, MATK +8%^000000", "^C47A00Max HP +10%, 15% less damage from Water attacks^000000", "^C47A00Kills cast Frost Diver Lv 10 on up to 3 monsters within 3 cells of the corpse, dragging them under the cold water^000000", "^2E8B57At +15: up to 6 monsters^000000", "^C47A00Tier bonus: All stats +2^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 105^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[61192] = {
 		unidentifiedDisplayName = "Unique Garment",
 		unidentifiedResourceName = "후드",
@@ -26810,6 +26821,28 @@ tbl_custom = {
 		identifiedResourceName = "어드밴쳐슈츠",
 		identifiedDescriptionName = { "^178C8CTier 5 Celestial Unique^000000", "It has been taken off only once, and then it was not.", "^C47A00All stats +8, ATK +8%, MATK +8%^000000", "^C47A00Max HP +10%, Max SP +10%^000000", "^C47A00When hit below 35% HP, your time turns back: HP and SP return to the most you had in the last 5 seconds, and for 8 seconds ATK and MATK +20% and cast time -30%. At most once every 60 seconds^000000", "^2E8B57At +15: every 40 seconds^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "Class:^6666CC Armor^000000", "Defense:^0000FF 86^000000", "Weight:^009900 30^000000", "Level Requirement:^009900 105^000000", "Jobs:^6666CC All^000000" },
 		slotCount = 3,
+		ClassNum = 0,
+		costume = false
+	},
+	[685671] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "링",
+		unidentifiedDescriptionName = { "An unidentified ^178C8CTier 5 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Riverbed Jaw",
+		identifiedResourceName = "은반지",
+		identifiedDescriptionName = { "^178C8CTier 5 Celestial Unique^000000", "It let go of the last one only because the river had it.", "^C47A00All stats +8, ATK +8%, MATK +8%^000000", "^C47A00Max HP +10%, 15% less damage from Water attacks^000000", "^C47A00Kills cast Frost Diver Lv 10 on up to 3 monsters within 3 cells of the corpse, dragging them under the cold water^000000", "^2E8B57At +15: up to 6 monsters^000000", "^C47A00Tier bonus: All stats +2^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 105^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[685672] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "링",
+		unidentifiedDescriptionName = { "An unidentified ^178C8CTier 5 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Riverbed Jaw",
+		identifiedResourceName = "은반지",
+		identifiedDescriptionName = { "^178C8CTier 5 Celestial Unique^000000", "It let go of the last one only because the river had it.", "^C47A00All stats +8, ATK +8%, MATK +8%^000000", "^C47A00Max HP +10%, 15% less damage from Water attacks^000000", "^C47A00Kills cast Frost Diver Lv 10 on up to 3 monsters within 3 cells of the corpse, dragging them under the cold water^000000", "^2E8B57At +15: up to 6 monsters^000000", "^C47A00Tier bonus: All stats +2^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 105^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 2,
 		ClassNum = 0,
 		costume = false
 	},

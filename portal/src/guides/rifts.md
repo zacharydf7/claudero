@@ -55,7 +55,8 @@ opens its own:
 - **Hunter's Rest (Act 1):** Bangungot Hospital, for third classes from base level 100.
 - **Dunewatch (Act 2):** Sealed Shrine, from base level 75. Most of its monsters are above level 110.
 - **Vinehaven (Act 3):** Orc's Memory, from base level 30; Nidhogg's Nest, from base level 70, though its monsters are
-  level 113 and up; and Old Glast Heim, for third classes from base level 130.
+  level 113 and up; Old Glast Heim, for third classes from base level 130; and Buwaya Cave, a crocodile's lair whose
+  monsters are level 135 to 151, from base level 130 once you've beaten the Valkyrie Queen.
 - **Skyreach (Act 5):** Endless Tower, from base level 50.
 
 They only open for a party, so if you're on your own, the NPC offers to make you a party of one. The party leader

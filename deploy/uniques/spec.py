@@ -4428,8 +4428,8 @@ OnPillar:
 	addtimer 1000, "Uniques::OnPillar";
 	end;''', exclusive=True),
     # The other Memory Instances' uniques (npc/custom/relics.txt), each on its instance's own trick: Orc's Memory's
-    # crowds, the Endless Tower's climb, the Sealed Shrine's seals, Nidhogg's shadow, and Old Glast Heim's turned-back
-    # time.
+    # crowds, the Endless Tower's climb, the Sealed Shrine's seals, Nidhogg's shadow, Old Glast Heim's turned-back
+    # time, and Buwaya Cave's crocodile, who drags its prey under (#205).
     Unique(61543, 'Warband Drape', 2501, 50, [], 'Cut from a banner that never once stood alone.', [
         ('For each monster within 5 cells, up to 8: ATK and MATK +2%, and damage taken from monsters -1%',
          'bonus bAtkRate,2*@horde; bonus bMatkRate,2*@horde; bonus2 bSubRace,RC_All,@horde;'),
@@ -4540,6 +4540,15 @@ OnHour:
 		addtimer 1000, "Uniques::OnHour";
 	}
 	end;''', starts=True, exclusive=True),
+    Unique(61567, 'Riverbed Jaw', 2611, 105, [], 'It let go of the last one only because the river had it.', [
+        ('All stats +8, ATK +8%, MATK +8%', 'bonus bAllStats,8; bonus bAtkRate,8; bonus bMatkRate,8;'),
+        ('Max HP +10%, 15% less damage from Water attacks', 'bonus bMaxHPrate,10; bonus2 bSubEle,Ele_Water,15;'),
+        ('Kills cast Frost Diver Lv 10 on up to 3 monsters within 3 cells of the corpse, dragging them under the cold '
+         'water', None),
+    ], step='up to 6 monsters',
+        kill='callfunc "F_UniqueAreaCast", "MG_FROSTDIVER", 10, .@x, .@y, 3, 3 + 3 * callfunc("F_UniqueStep", 61567), '
+             'killedgid;',
+        exclusive=True),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),

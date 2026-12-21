@@ -26418,3 +26418,7 @@ Body:
     Drops:
       - Item: Vest_of_the_Borrowed_Hour
         Rate: 200
+  - Id: 2319  # Buwaya Cave
+    Drops:
+      - Item: Riverbed_Jaw
+        Rate: 200

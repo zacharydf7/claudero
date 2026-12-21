@@ -358,5 +358,36 @@
     150
    ]
   }
+ },
+ {
+  "instance": "Buwaya Cave",
+  "guide": "Pearl Diver in Vinehaven",
+  "boss": 2319,
+  "bossLevel": 151,
+  "run": "Mem6",
+  "pays": [
+   6518,
+   3
+  ],
+  "chest": 5,
+  "relics": [
+   {
+    "id": 6518,
+    "dust": 5,
+    "perClear": 3.2
+   }
+  ],
+  "rewards": [
+   {
+    "id": 61567,
+    "price": [
+     [
+      6518,
+      190
+     ]
+    ]
+   }
+  ],
+  "hats": []
  }
 ]
