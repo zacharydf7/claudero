@@ -3092,6 +3092,443 @@ Body:
       Costume_Head_Top: true
     ArmorLevel: 1
     View: 206
+  # The Moonlit Hollows' materials, Moon Shards and guardian trophies (npc/custom/moonlit_hollows.txt, #203)
+  - Id: 60423
+    AegisName: Jelly_Glow
+    Name: Jelly Glow
+    Type: Etc
+    Buy: 200
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60424
+    AegisName: Silt_Shell
+    Name: Silt Shell
+    Type: Etc
+    Buy: 200
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60425
+    AegisName: Ink_Sac
+    Name: Ink Sac
+    Type: Etc
+    Buy: 200
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60426
+    AegisName: Kappa_Dish_Shard
+    Name: Kappa Dish Shard
+    Type: Etc
+    Buy: 200
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60427
+    AegisName: Drake_Scale
+    Name: Drake Scale
+    Type: Etc
+    Buy: 200
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60428
+    AegisName: Rusted_Name_Plate
+    Name: Rusted Name Plate
+    Type: Etc
+    Buy: 200
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60429
+    AegisName: Broken_Shackle
+    Name: Broken Shackle
+    Type: Etc
+    Buy: 200
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60430
+    AegisName: Paper_Charm
+    Name: Paper Charm
+    Type: Etc
+    Buy: 200
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60431
+    AegisName: Funeral_String
+    Name: Funeral String
+    Type: Etc
+    Buy: 200
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60432
+    AegisName: Censer_Ash
+    Name: Censer Ash
+    Type: Etc
+    Buy: 200
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60433
+    AegisName: Hermit_Bead
+    Name: Hermit Bead
+    Type: Etc
+    Buy: 200
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60434
+    AegisName: Moon_Fox_Tail
+    Name: Moon Fox Tail
+    Type: Etc
+    Buy: 200
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60435
+    AegisName: Dancers_Veil
+    Name: "Dancer's Veil"
+    Type: Etc
+    Buy: 200
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60436
+    AegisName: Oath_Ribbon
+    Name: Oath Ribbon
+    Type: Etc
+    Buy: 200
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60437
+    AegisName: Moon_Shard
+    Name: Moon Shard
+    Type: Etc
+    Buy: 1000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60438
+    AegisName: Dragonfly_Wing
+    Name: Dragonfly Wing
+    Type: Etc
+    Buy: 1000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60439
+    AegisName: Deadeye_Arrowhead
+    Name: Deadeye Arrowhead
+    Type: Etc
+    Buy: 1000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60440
+    AegisName: Wardens_Seal_Fragment
+    Name: "Warden's Seal Fragment"
+    Type: Etc
+    Buy: 1000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  # Ilse the moon-silver smith's gear at Pilgrim's Rest: the Grotto, Gaol and Court sets, their Moonlit
+  # versions (item_combos.yml has the set bonuses) and the guardians' accessories
+  - Id: 60441
+    AegisName: Siltshell_Mail
+    Name: Siltshell Mail
+    Type: Armor
+    Buy: 4000
+    Sell: 50
+    Weight: 600
+    Defense: 4
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    Script: |
+      bonus2 bSubEle,Ele_Water,10;
+  - Id: 60442
+    AegisName: Drakescale_Cloak
+    Name: Drakescale Cloak
+    Type: Armor
+    Buy: 4000
+    Sell: 50
+    Weight: 100
+    Defense: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    Script: |
+      bonus2 bAddEle,Ele_Water,5;
+  - Id: 60443
+    AegisName: Jellyglow_Charm
+    Name: Jellyglow Charm
+    Type: Armor
+    Buy: 4000
+    Sell: 50
+    Weight: 100
+    Locations:
+      Left_Accessory: true
+    ArmorLevel: 1
+    Script: |
+      bonus bAgi,1;
+      bonus2 bSubEle,Ele_Water,5;
+  - Id: 60444
+    AegisName: Moonlit_Siltshell_Mail
+    Name: Moonlit Siltshell Mail
+    Type: Armor
+    Buy: 4000
+    Sell: 50
+    Weight: 600
+    Defense: 5
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    Script: |
+      bonus2 bSubEle,Ele_Water,15;
+      bonus bMaxHPrate,3;
+  - Id: 60445
+    AegisName: Moonlit_Drakescale_Cloak
+    Name: Moonlit Drakescale Cloak
+    Type: Armor
+    Buy: 4000
+    Sell: 50
+    Weight: 100
+    Defense: 3
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    Script: |
+      bonus2 bAddEle,Ele_Water,8;
+      bonus bFlee,5;
+  - Id: 60446
+    AegisName: Moonlit_Jellyglow_Charm
+    Name: Moonlit Jellyglow Charm
+    Type: Armor
+    Buy: 4000
+    Sell: 50
+    Weight: 100
+    Locations:
+      Left_Accessory: true
+    ArmorLevel: 1
+    Script: |
+      bonus bAgi,2;
+      bonus2 bSubEle,Ele_Water,8;
+  - Id: 60447
+    AegisName: Shackle_Greaves
+    Name: Shackle Greaves
+    Type: Armor
+    Buy: 4000
+    Sell: 50
+    Weight: 100
+    Defense: 2
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    Script: |
+      bonus2 bSubRace,RC_Undead,8;
+  - Id: 60448
+    AegisName: Censer_Robe
+    Name: Censer Robe
+    Type: Armor
+    Buy: 4000
+    Sell: 50
+    Weight: 600
+    Defense: 3
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    Script: |
+      bonus2 bSubEle,Ele_Ghost,10;
+  - Id: 60449
+    AegisName: Paper_Charm_Talisman
+    Name: Paper Charm Talisman
+    Type: Armor
+    Buy: 4000
+    Sell: 50
+    Weight: 100
+    Locations:
+      Left_Accessory: true
+    ArmorLevel: 1
+    Script: |
+      bonus2 bAddRace,RC_Undead,5;
+  - Id: 60450
+    AegisName: Moonlit_Shackle_Greaves
+    Name: Moonlit Shackle Greaves
+    Type: Armor
+    Buy: 4000
+    Sell: 50
+    Weight: 100
+    Defense: 3
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    Script: |
+      bonus2 bSubRace,RC_Undead,12;
+      bonus bMaxHPrate,3;
+  - Id: 60451
+    AegisName: Moonlit_Censer_Robe
+    Name: Moonlit Censer Robe
+    Type: Armor
+    Buy: 4000
+    Sell: 50
+    Weight: 600
+    Defense: 4
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    Script: |
+      bonus2 bSubEle,Ele_Ghost,15;
+      bonus bMaxSPrate,3;
+  - Id: 60452
+    AegisName: Moonlit_Paper_Charm_Talisman
+    Name: Moonlit Paper Charm Talisman
+    Type: Armor
+    Buy: 4000
+    Sell: 50
+    Weight: 100
+    Locations:
+      Left_Accessory: true
+    ArmorLevel: 1
+    Script: |
+      bonus2 bAddRace,RC_Undead,8;
+      bonus bInt,1;
+  - Id: 60453
+    AegisName: Foxtail_Muffler
+    Name: Foxtail Muffler
+    Type: Armor
+    Buy: 4000
+    Sell: 50
+    Weight: 100
+    Defense: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    Script: |
+      bonus2 bSubEle,Ele_Fire,10;
+  - Id: 60454
+    AegisName: Dancers_Slippers
+    Name: "Dancer's Slippers"
+    Type: Armor
+    Buy: 4000
+    Sell: 50
+    Weight: 100
+    Defense: 1
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    Script: |
+      bonus2 bAddRace,RC_Demon,5;
+  - Id: 60455
+    AegisName: Oath_Ribbon_Band
+    Name: Oath Ribbon Band
+    Type: Armor
+    Buy: 4000
+    Sell: 50
+    Weight: 100
+    Locations:
+      Left_Accessory: true
+    ArmorLevel: 1
+    Script: |
+      bonus bStr,1;
+      bonus2 bSubEle,Ele_Fire,5;
+  - Id: 60456
+    AegisName: Moonlit_Foxtail_Muffler
+    Name: Moonlit Foxtail Muffler
+    Type: Armor
+    Buy: 4000
+    Sell: 50
+    Weight: 100
+    Defense: 3
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    Script: |
+      bonus2 bSubEle,Ele_Fire,15;
+      bonus bMaxHPrate,3;
+  - Id: 60457
+    AegisName: Moonlit_Dancers_Slippers
+    Name: "Moonlit Dancer's Slippers"
+    Type: Armor
+    Buy: 4000
+    Sell: 50
+    Weight: 100
+    Defense: 2
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    Script: |
+      bonus2 bAddRace,RC_Demon,8;
+      bonus bDex,1;
+  - Id: 60458
+    AegisName: Moonlit_Oath_Ribbon_Band
+    Name: Moonlit Oath Ribbon Band
+    Type: Armor
+    Buy: 4000
+    Sell: 50
+    Weight: 100
+    Locations:
+      Left_Accessory: true
+    ArmorLevel: 1
+    Script: |
+      bonus bStr,2;
+      bonus2 bSubEle,Ele_Fire,8;
+  - Id: 60459
+    AegisName: Dragonwing_Brooch
+    Name: Dragonwing Brooch
+    Type: Armor
+    Buy: 4000
+    Sell: 50
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    Script: |
+      bonus bAgi,2;
+      bonus bAspdRate,3;
+  - Id: 60460
+    AegisName: Deadeye_Charm
+    Name: Deadeye Charm
+    Type: Armor
+    Buy: 4000
+    Sell: 50
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    Script: |
+      bonus bDex,2;
+      bonus bLongAtkRate,3;
+  - Id: 60461
+    AegisName: Wardens_Seal
+    Name: "Warden's Seal"
+    Type: Armor
+    Buy: 4000
+    Sell: 50
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    Script: |
+      bonus bVit,2;
+      bonus2 bSubRace,RC_Undead,5;
   # Wolfrun Hills' materials, Moon Tokens and quest items (npc/custom/wolfrun_hills.txt, #202)
   - Id: 60376
     AegisName: Hill_Wolf_Fang
@@ -5904,6 +6341,20 @@ Body:
       bonus bCastrate,-8;
       bonus2 bAddEffWhenHit,Eff_Sleep,1000;
 
+  # The Giant Dragonfly's card (#203): its own, so the official Dragon Fly Card stays the rift Dragon Flies'.
+  - Id: 63220
+    AegisName: Giant_Dragonfly_Card
+    Name: Giant Dragonfly Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAgi,8;
+      bonus bAspdRate,8;
   # The Pack Leader's card (#202), on a free official card ID: her own, so the official Vagabond Wolf Card stays the
   # rift Vagabond Wolves'.
   - Id: 63219
@@ -85429,6 +85880,21 @@ Body:
       bonus bFlee,12;
       bonus2 bAddRace,RC_Brute,24;
       bonus2 bAddRace,RC_Player_Doram,24;
+  - Id: 73220
+    AegisName: Foil_Giant_Dragonfly_Card
+    Name: Foil Giant Dragonfly Card
+    Original: Giant_Dragonfly_Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAgi,9;
+      bonus bAspdRate,9;
   - Id: 73786
     AegisName: Foil_Withered_Willow_Card
     Name: Foil Withered Willow Card

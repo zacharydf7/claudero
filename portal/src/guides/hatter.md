@@ -27,10 +27,10 @@ Every hat also carries bonuses of its own; the site's Database shows them.
 - **Spore Hat:** 25 Poison Spore and 20 Spore Cap, plus 15,000 zeny.
 - **Bandit Beard:** 25 Wolf Claw and 15 Briar Silk, plus 15,000 zeny.
 - **Oxygen Mask:** 40 Poison Spore, 40 Sticky Mucus and 25 Brood Chitin, plus 25,000 zeny.
-- **Foxtail:** 40 Nine Tails and 25 Foxfire Ember, plus 30,000 zeny.
+- **Foxtail:** 40 Moon Fox Tail and 25 Foxfire Ember, plus 30,000 zeny.
 - **Moon Eyepatch:** 30 Moonstone Chip, 30 Mourning Veil and 30 Tarnished Silver, plus 35,000 zeny.
 - **Dark Pumpkin-head:** 60 Pumpkin Lantern, 40 Jack o' Pumpkin, 60 Cursed Bark and 2 Silver Key, plus 50,000 zeny.
-- **Kitsune Mask:** 80 Nine Tails, 50 Foxfire Ember, 50 Lacquer Shard and 5 Elunium, plus 60,000 zeny.
+- **Kitsune Mask:** 80 Moon Fox Tail, 50 Foxfire Ember, 50 Lacquer Shard and 5 Elunium, plus 60,000 zeny.
 - **Camp Fire Hat:** 40 Forge Heartcoal, 30 Smoldering Hide and 30 Kindled Wing, plus 300,000 zeny. Its materials
   drop in Emberfall, and the Hatter offers it once you've beaten the Valkyrie Queen.
 - **Nurse Cap:** 8 Bangungot Doll, 30 Ancient Grudge and 2 Piece of Bangungot's Spirit, plus 300,000 zeny. They're

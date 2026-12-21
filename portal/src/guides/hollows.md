@@ -30,7 +30,8 @@ Moonlit Lady's court at the bottom.
 - **Masked Dancers** dance to slow you, and the **Lady's Sworn** stun.
 
 Elites here are always Moon-touched. Every 10 seconds a Moon-touched monster steps through the moonlight to your side
-and hits 30% harder for a moment. When one dies, moonlight pools where it fell for 8 seconds: stand in it to heal.
+and hits 30% harder for a moment. When one dies, it drops a Moon Shard and moonlight pools where it fell for 8 seconds:
+stand in it to heal.
 
 ## The guardians
 
@@ -43,6 +44,27 @@ and hits 30% harder for a moment. When one dies, moonlight pools where it fell f
   and its chain drags you to its side; when it raises its hammer, get clear before it slams the ground. At half HP it
   raises four Chained Mourners.
 - **The Moonlit Lady** holds the court at the bottom with her Sworn and her foxes.
+
+## Pilgrim's Rest
+
+Ilse the moon-silver smith camps at Pilgrim's Rest, just inside the entrance. Most monsters in the Hollows drop a
+material of their own, and she makes three sets from them, one for each part of the Hollows:
+
+- **Grotto set**, from the flooded cave: Siltshell Mail, Drakescale Cloak and Jellyglow Charm, for fighting Water
+  monsters.
+- **Gaol set**, from the crypt: Shackle Greaves, Censer Robe and Paper Charm Talisman, against the Undead and Ghosts.
+- **Court set**, from the Lady's court: Foxtail Muffler, Dancer's Slippers and Oath Ribbon Band, against Demons and
+  Fire.
+
+Each piece is useful alone, and all three together add a set bonus. Wear a piece to Ilse with 5 Moon Shards and she
+makes it Moonlit: stronger, with its refine and cards kept. Moonlit and plain pieces count together for the set bonus.
+All three sets' accessories go in the same accessory slot, so you can wear only one of them at a time, plain or
+Moonlit. Moon Shards come from Moon-touched elites, the Giant Dragonfly and both Wardens, or Ilse makes one from 30
+Moonstone Chips.
+
+Those three guardians drop trophies too: bring Ilse 3 of a guardian's trophies and 3 Moon Shards for its accessory, the
+Dragonwing Brooch (AGI and attack speed), the Deadeye Charm (DEX and ranged damage) or the Warden's Seal (VIT and less
+damage from the Undead).
 
 ## Moments
 

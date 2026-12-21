@@ -268,10 +268,10 @@ OnInit:
 		"7033,25,60347,20",	// Spore Hat: Poison Spore, Spore Cap
 		"920,25,60040,15",	// Bandit Beard: Wolf Claw, Briar Silk
 		"7033,40,938,40,60045,25",	// Oxygen Mask: Poison Spore, Sticky Mucus, Brood Chitin
-		"1022,40,60073,25",	// Foxtail: Nine Tails, Foxfire Ember
+		"60434,40,60073,25",	// Foxtail: Moon Fox Tail, Foxfire Ember
 		"60072,30,60071,30,60070,30",	// Moon Eyepatch: Moonstone Chip, Mourning Veil, Tarnished Silver
 		"7225,60,1062,40,60025,60,60023,2",	// Dark Pumpkin-head: Lantern, Jack o' Pumpkin, Cursed Bark, Silver Key
-		"1022,80,60073,50,60074,50,985,5",	// Kitsune Mask: Nine Tails, Foxfire Ember, Lacquer Shard, Elunium
+		"60434,80,60073,50,60074,50,985,5",	// Kitsune Mask: Moon Fox Tail, Foxfire Ember, Lacquer Shard, Elunium
 		"60076,25,1056,20",	// Angled Glasses: Glass Barb, Grit
 		"1056,30,60077,20",	// Sombrero: Grit, Whirlwind Grit
 		"60075,30,60092,25,1012,30",	// Elven Sunglasses: Sunscale Plate, Mirage Frost, Frill

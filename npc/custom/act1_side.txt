@@ -1257,7 +1257,7 @@ OnInit:
 	mes "An explorer, dead for weeks. A journal page is tucked in the satchel:";
 	switch (.@bit) {
 	case 0:
-		mes "^555555\"Day 3. The first floor is all water, newts and eels. Maren says the crypt below is older " +
+		mes "^555555\"Day 3. The first floor is all water, jellies and crabs. Maren says the crypt below is older " +
 			"than the camp, old enough to be rich.\"^000000";
 		break;
 	case 1:

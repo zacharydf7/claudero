@@ -406,11 +406,26 @@ def album(tables):
                                         note='once your album holds a card of its area'))
 
 
+def crafters(tables, names):
+    """Each NPC that makes gear with F_TradeFor (fetch.txt), at its .Recipe$ prices for its .Gear, and the Moonlit work
+    of one with .Base and .Moonlit arrays, which turns a worn piece into its Moonlit version for .MoonlitCost shards."""
+    files = [Path(script).name for script in loaded_scripts() if script.startswith('npc/custom/')]
+    for map_name, name, _, body in acts_build.script_npcs(files):
+        if 'callfunc("F_TradeFor"' not in body:
+            continue
+        how, where = name.split('#')[0], place_name(names, map_name)
+        for gear, recipe in zip(array(body, 'Gear'), array(body, 'Recipe$')):
+            tables.trade(how, where, pairs(recipe, ' '), gear)
+        if 'setarray .Moonlit,' in body:
+            cost = int(re.search(r'\.MoonlitCost = (\d+);', body)[1])
+            shard = int(re.search(r'F_Take\((\d+), \.MoonlitCost\)', body)[1])
+            for base, moonlit in zip(array(body, 'Base'), array(body, 'Moonlit')):
+                tables.trade(how, where, [[base, 1], [shard, cost]], moonlit)
+
+
 def woods_hermit(tables, names):
     hermit = bodies('haunted_woods.txt')['Woods Hermit']
     where = place_name(names, 'a1_fild04')
-    for gear, recipe in zip(array(hermit, 'Gear'), array(hermit, 'Recipe$')):
-        tables.trade('Woods Hermit', where, pairs(recipe, ' '), gear)
     tokens = section(hermit, 'S_Tokens')
     token = int(re.search(r'F_Have\((\d+)\) < \.@costs', tokens)[1])
     for item, cost in zip(array(tokens, '@items'), array(tokens, '@costs')):
@@ -553,6 +568,7 @@ def render():
     armory(tables)
     meals(tables)
     album(tables)
+    crafters(tables, names)
     woods_hermit(tables, names)
     stars(tables)
     magnifier(tables)

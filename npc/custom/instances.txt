@@ -229,7 +229,7 @@ function	script	F_DeepSetup	{
 		setarray 'Roam, 53, 58, 183, 188;
 		'ExitX = 48;
 		'ExitY = 126;
-		// The Moonlit Hollows' aggressive monsters (Fen Drake, Ink Squid, Mire Kappa and Gloom Eel), and a Mantis
+		// Aggressive monsters from the Moonlit Hollows (Fen Drake, Ink Squid, Mire Kappa), the Gloom Eel and a Mantis
 		setarray 'Mobs, 31007, 31009, 31010, 31164, 1139;
 		// Two kinds per wave: Gloom Eels and Mire Kappas, Ink Squids and Smokies, Fen Drakes and Mantises, Mire Kappas
 		// and Elder Willows

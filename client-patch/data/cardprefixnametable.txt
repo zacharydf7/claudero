@@ -2050,6 +2050,7 @@
 63216#Reef#
 63217#Waterlogged#
 63218#Coralback#
+63220#Moonwing#
 74174#Deviant#
 74198#of True Sight#
 74001#Lucky#
@@ -2894,6 +2895,7 @@
 73217#Waterlogged#
 73218#Coralback#
 73219#Matriarch's#
+73220#Buzzing#
 73786#Barkskin#
 73787#Lost#
 73788#Graveborn#

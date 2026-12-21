@@ -550,6 +550,18 @@ to the next, so a new player always knows where to go and never has to look up a
   court: the Tomb Seal from the Tomb Hoppers, the Puppeteer's Strings from the Funeral Puppets, the Foxfur Wrap from the
   Moon Foxes, the Deadeye's Longbow from the Deadeye Warden, the Moon Hermit's Staff from the Moon Hermit and the
   Warden's Shroud from the Crypt Warden.
+- Pilgrim's Rest, at the Hollows' entrance (#203), is the camp of Ilse the moon-silver smith. Every regular monster in
+  the Hollows but the Foxfires and Moonstone Sentinels drops a material of its own (20%; the Ink Squid's Ink Sac, the
+  Funeral Puppet's Funeral String, the Moon Acolyte's Censer Ash, the Moon Hermit's Hermit Bead and the Moon Fox's Moon
+  Fox Tail replace official drops), and Ilse makes three sets from them: the Grotto set from the flooded cave (Water),
+  the Gaol set from the crypt (Undead and Ghost) and the Court set from the Lady's court (Demon and Fire). Each set has
+  three pieces, one of them an accessory; each piece takes 30 of one material and 10 of another, and all three add a set
+  bonus. For 5 Moon Shards she makes a worn piece Moonlit, its stronger version, keeping its refine, cards and options;
+  plain and Moonlit pieces mix in the set. Moon-touched elites drop one Moon Shard each, the Giant Dragonfly (20%),
+  Deadeye Warden (30%) and Crypt Warden (50%) drop them too, and Ilse makes one from 30 Moonstone Chips. The three
+  guardians also drop a trophy (30%, 30% and 50%), and 3 trophies and 3 Moon Shards make its accessory: the Dragonwing
+  Brooch, Deadeye Charm and Warden's Seal. The Giant Dragonfly has its own card now (AGI +8, ASPD +8% on a garment), and
+  Ink Sacs replace Squid Ink in its tomb, Moon Fox Tails replace Nine Tails in the Hatter's Foxtail and Kitsune Mask.
 - Emberfall (#164) is the pilot of a world that changes after Act 5: rather than more acts, the acts players already
   know change, with new monsters, quests and secrets for third classes at levels 105 to 112 (95 to 99 until #171).
   When the Valkyrie Queen falls, a burning piece of her Einherjar Forge comes down in the Greenwood. Emberfall Road

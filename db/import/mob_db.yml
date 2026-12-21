@@ -2361,6 +2361,8 @@ Body:
     DamageMotion: 480
     Ai: 04
     Drops:
+      - Item: Drake_Scale
+        Rate: 2000
       - Item: Gill
         Rate: 4500
       - Item: Fin
@@ -2455,8 +2457,8 @@ Body:
     DamageMotion: 528
     Ai: 04
     Drops:
-      - Item: Chinese_Ink
-        Rate: 5000
+      - Item: Ink_Sac
+        Rate: 2000
       - Item: Tentacle
         Rate: 3000
       - Item: Grape
@@ -2501,6 +2503,8 @@ Body:
     DamageMotion: 672
     Ai: 04
     Drops:
+      - Item: Kappa_Dish_Shard
+        Rate: 2000
       - Item: Yellow_Plate
         Rate: 4000
       - Item: Cyfar
@@ -2545,6 +2549,8 @@ Body:
     DamageMotion: 540
     Ai: 04
     Drops:
+      - Item: Silt_Shell
+        Rate: 2000
       - Item: Nipper
         Rate: 5000
       - Item: Garlet
@@ -2637,6 +2643,8 @@ Body:
     DamageMotion: 864
     Ai: 01
     Drops:
+      - Item: Jelly_Glow
+        Rate: 2000
       - Item: Single_Cell
         Rate: 4500
       - Item: Sticky_Mucus
@@ -2780,15 +2788,15 @@ Body:
         Rate: 8000
       - Item: Violet_Jewel
         Rate: 1500
-      - Item: Chonchon_Doll
-        Rate: 2000
+      - Item: Dragonfly_Wing
+        Rate: 3000
       - Item: Clip
         Rate: 3000
-      - Item: Lusty_Iron
-        Rate: 50
+      - Item: Moon_Shard
+        Rate: 2000
       - Item: Grape_Juice
         Rate: 3000
-      - Item: Dragon_Fly_Card
+      - Item: Giant_Dragonfly_Card
         Rate: 1
         StealProtected: true
   # Moonlit Hollows F2 to F4 (npc/custom/act1.txt): the drowned crypt below the first floor (F2 and F3, levels
@@ -2827,6 +2835,8 @@ Body:
     DamageMotion: 720
     Ai: 04
     Drops:
+      - Item: Paper_Charm
+        Rate: 2000
       - Item: Skel_Bone
         Rate: 5000
       - Item: Mementos
@@ -2875,6 +2885,8 @@ Body:
     DamageMotion: 192
     Ai: 03
     Drops:
+      - Item: Rusted_Name_Plate
+        Rate: 2000
       - Item: Rotten_Bandage
         Rate: 5000
       - Item: Manacles
@@ -2929,8 +2941,8 @@ Body:
         Rate: 150
       - Item: Blue_Herb
         Rate: 150
-      - Item: Worn_Out_Scroll
-        Rate: 60
+      - Item: Funeral_String
+        Rate: 2000
       - Item: Mourning_Veil
         Rate: 1500
       - Item: Funeral_Puppet_Card
@@ -3017,10 +3029,8 @@ Body:
     Drops:
       - Item: Holy_Water
         Rate: 1500
-      - Item: Worn_Out_Scroll
-        Rate: 400
-      - Item: Amulet
-        Rate: 30
+      - Item: Censer_Ash
+        Rate: 2000
       - Item: Blue_Herb
         Rate: 300
       - Item: Moon_Cake
@@ -3061,6 +3071,8 @@ Body:
     DamageMotion: 576
     Ai: 04
     Drops:
+      - Item: Broken_Shackle
+        Rate: 2000
       - Item: Manacles
         Rate: 3000
       - Item: Skel_Bone
@@ -3107,8 +3119,8 @@ Body:
     DamageMotion: 480
     Ai: 13
     Drops:
-      - Item: Fox_Tail
-        Rate: 4500
+      - Item: Moon_Fox_Tail
+        Rate: 2000
       - Item: Live_Coal
         Rate: 1200
       - Item: Elunium_Stone
@@ -5863,6 +5875,8 @@ Body:
     DamageMotion: 768
     Ai: 21
     Drops:
+      - Item: Dancers_Veil
+        Rate: 2000
       - Item: Long_Hair
         Rate: 3500
       - Item: Shining_Scales
@@ -5909,6 +5923,8 @@ Body:
     DamageMotion: 420
     Ai: 04
     Drops:
+      - Item: Oath_Ribbon
+        Rate: 2000
       - Item: Broken_Armor_Piece
         Rate: 3500
       - Item: Iron
@@ -5960,6 +5976,8 @@ Body:
     DamageMotion: 576
     Ai: 04
     Drops:
+      - Item: Moon_Shard
+        Rate: 3000
       - Item: Skel_Bone
         Rate: 5000
       - Item: Tarnished_Silver
@@ -5972,8 +5990,8 @@ Body:
         Rate: 300
       - Item: Elunium_Stone
         Rate: 300
-      - Item: Old_Blue_Box
-        Rate: 200
+      - Item: Deadeye_Arrowhead
+        Rate: 3000
       - Item: Deadeye_Warden_Card
         Rate: 1
         StealProtected: true
@@ -6020,8 +6038,8 @@ Body:
         Rate: 120
       - Item: Old_Blue_Box
         Rate: 20
-      - Item: Worn_Out_Scroll
-        Rate: 400
+      - Item: Hermit_Bead
+        Rate: 2000
       - Item: Moon_Hermit_Card
         Rate: 1
         StealProtected: true
@@ -6059,6 +6077,8 @@ Body:
     Ai: 21
     Class: Boss
     Drops:
+      - Item: Moon_Shard
+        Rate: 5000
       - Item: Mementos
         Rate: 5000
       - Item: Tarnished_Silver
@@ -6069,8 +6089,8 @@ Body:
         Rate: 1000
       - Item: Elunium
         Rate: 1000
-      - Item: Old_Violet_Box
-        Rate: 300
+      - Item: Wardens_Seal_Fragment
+        Rate: 5000
       - Item: Crypt_Warden_Card
         Rate: 1
         StealProtected: true

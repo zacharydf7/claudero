@@ -7959,21 +7959,6 @@
       }
      ],
      "total": 1
-    },
-    {
-     "name": "Giant Dragonfly",
-     "level": 27,
-     "chance": 0.5,
-     "boss": true,
-     "places": [
-      {
-       "map": "a1_dun01",
-       "name": "Moonlit Hollows F1",
-       "act": 1,
-       "power": 515
-      }
-     ],
-     "total": 1
     }
    ]
   },
@@ -51262,6 +51247,28 @@
        "name": "Wolfrun Hills",
        "act": 1,
        "power": 413
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 63220,
+   "name": "Giant Dragonfly Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Giant Dragonfly",
+     "level": 27,
+     "chance": 0.5,
+     "boss": true,
+     "places": [
+      {
+       "map": "a1_dun01",
+       "name": "Moonlit Hollows F1",
+       "act": 1,
+       "power": 515
       }
      ],
      "total": 1

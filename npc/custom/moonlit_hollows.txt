@@ -6,7 +6,7 @@
 //============================================================
 
 // F_HollowsKill (a kill hook, killhook.txt): a Moon Jelly's dying glow uncovers the Silt Crabs buried within 5 cells,
-// and a Moon-touched elite leaves a pool of moonlight where it fell (MoonlitHollows::S_Pool).
+// and a Moon-touched elite drops a Moon Shard and leaves a pool of moonlight where it fell (MoonlitHollows::S_Pool).
 function	script	F_HollowsKill	{
 	.@map$ = strcharinfo(3);
 	.@f = inarray($@HollowsMaps$, .@map$);
@@ -27,6 +27,7 @@ function	script	F_HollowsKill	{
 			dispbottom "The jelly's dying glow lights up the silt, and something buried in it stirs.", 0xAACCFF;
 	}
 	if (getarg(3) == 1) {
+		makeitem 60437, 1, "this", .@x, .@y, false, getcharid(0);	// Moon Shard
 		$@HollowsPoolX[.@f] = .@x;
 		$@HollowsPoolY[.@f] = .@y;
 		$@HollowsPoolEnd[.@f] = gettimetick(2) + 8;
@@ -470,6 +471,89 @@ OnMoment:
 	if (.@f == 0 && .@k == 1)
 		specialeffect2 EF_LIGHTSPHERE;
 	dispbottom getd(".Say" + .@f + "$[" + .@k + "]"), 0xAACCFF;
+	end;
+}
+
+//===== Pilgrim's Rest ===========================================
+// Ilse, a moon-silver smith camped by the entrance, makes the Grotto, Gaol and Court sets from the floors' materials,
+// the guardians' accessories from their trophies, and Moon Shards from Moonstone Chips (F_TradeFor). Her Moonlit work
+// turns a worn set piece into its Moonlit version for Moon Shards, keeping its refine, cards and options.
+a1_dun01,52,20,4	script	Ilse#hl	4_F_ALCHE,{
+	mes "[Ilse]";
+	mes "Moon-silver, pilgrim. The things down here are made of moonlight, and so is what I make from them.";
+	next;
+	switch (select("Make something:Make a worn piece Moonlit:Leave")) {
+	case 1:
+		.@g = callfunc("F_TradeFor", "Ilse", .Gear, .Recipe$);
+		if (.@g < 0)
+			break;
+		getitem2 .Gear[.@g], 1, 1, 0, 0, 0, 0, 0, 0;
+		specialeffect EF_REPAIRWEAPON;
+		mes "[Ilse]";
+		mes "There. Moon-silver, made to last.";
+		break;
+	case 2:
+		callsub S_Moonlit;
+		break;
+	}
+	close;
+
+// S_Moonlit: turns a set piece the player is wearing into its Moonlit version for .MoonlitCost Moon Shards.
+S_Moonlit:
+	setarray .@slots, EQI_ARMOR, EQI_GARMENT, EQI_SHOES, EQI_ACC_L, EQI_ACC_R;
+	for (.@i = 0; .@i < getarraysize(.@slots); .@i++) {
+		.@k = inarray(.Base, getequipid(.@slots[.@i]));
+		if (.@k < 0)
+			continue;
+		.@pick[.@n] = .@slots[.@i];
+		.@from[.@n] = .Base[.@k];
+		.@into[.@n] = .Moonlit[.@k];
+		.@menu$ += getitemname(.Moonlit[.@k]) + ":";
+		.@n++;
+	}
+	mes "[Ilse]";
+	if (!.@n) {
+		mes "Put on the piece of mine you want silvered, and come back. " + .MoonlitCost + " Moon Shards a piece. " +
+			"Moon-touched monsters carry them.";
+		return;
+	}
+	mes "Which piece? It takes " + .MoonlitCost + " Moon Shards, and it keeps its refine and cards. You have " +
+		F_Have(60437) + ".";
+	next;
+	.@c = select(.@menu$ + "Never mind") - 1;
+	if (.@c == .@n)
+		return;
+	mes "[Ilse]";
+	if (getequipid(.@pick[.@c]) != .@from[.@c]) {
+		mes "Keep it on while I work.";
+		return;
+	}
+	if (F_Have(60437) < .MoonlitCost) {
+		mes "That takes " + .MoonlitCost + " Moon Shards.";
+		return;
+	}
+	F_Take(60437, .MoonlitCost);
+	.@on = callfunc("F_SwapWorn", .@pick[.@c], .@into[.@c]);
+	specialeffect2 EF_REPAIRWEAPON;
+	mes "Hold still... there. Moonlit, and it'll stay that way." + (.@on ? "" : " It's in your bag.");
+	return;
+
+OnInit:
+	// Each piece and its materials, as "<item> <count>" pairs: the Grotto set from Silt Shells (60424), Drake Scales
+	// (60427), Ink Sacs (60425), Jelly Glows (60423) and Kappa Dish Shards (60426); the Gaol set from Broken Shackles
+	// (60429), Rusted Name Plates (60428), Censer Ash (60432), Funeral Strings (60431), Paper Charms (60430) and Hermit
+	// Beads (60433); the Court set from Moon Fox Tails (60434), Foxfire Embers (60073), Dancer's Veils (60435), Lacquer
+	// Shards (60074), Oath Ribbons (60436) and Tarnished Silver (60070); the guardians' accessories from the Dragonfly
+	// Wing (60438), Deadeye Arrowhead (60439) and Warden's Seal Fragment (60440) with Moon Shards (60437); and a Moon
+	// Shard from Moonstone Chips (60072).
+	setarray .Gear, 60441, 60442, 60443, 60447, 60448, 60449, 60453, 60454, 60455, 60459, 60460, 60461, 60437;
+	setarray .Recipe$, "60424 30 60427 10", "60427 30 60425 10", "60423 30 60426 10", "60429 30 60428 10",
+		"60432 30 60431 10", "60430 30 60433 10", "60434 30 60073 10", "60435 30 60074 10", "60436 30 60070 10",
+		"60438 3 60437 3", "60439 3 60437 3", "60440 3 60437 3", "60072 30";
+	// Each set piece and its Moonlit version
+	setarray .Base, 60441, 60442, 60443, 60447, 60448, 60449, 60453, 60454, 60455;
+	setarray .Moonlit, 60444, 60445, 60446, 60450, 60451, 60452, 60456, 60457, 60458;
+	.MoonlitCost = 5;
 	end;
 }
 

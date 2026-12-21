@@ -28,7 +28,7 @@ function	script	F_AlbAreaSets	{
 		63793, 63794, 63796, 63795, 63797, 63798, 63799, 63800;
 	setd "$@AlbMap_a1_fild04", $@AlbSets - 1;
 	// Moonlit Waters: a1_dun01
-	callfunc "F_AlbSet", 1, "Moonlit Waters", "Fenwader", 5, 0, 0, 63848, 63849, 63850, 63852, 63854, 4179;
+	callfunc "F_AlbSet", 1, "Moonlit Waters", "Fenwader", 5, 0, 0, 63848, 63849, 63850, 63852, 63854, 63220;
 	setd "$@AlbMap_a1_dun01", $@AlbSets - 1;
 	// Moonlit Hollows: a1_dun02, a1_dun03, a1_dun04
 	callfunc "F_AlbSet", 1, "Moonlit Hollows", "Moonwarden", 12, 0, 0, 63868, 63867, 63872, 63869, 63870, 63871, 63877,

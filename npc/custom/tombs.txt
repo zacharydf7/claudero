@@ -30,8 +30,8 @@ OnInit:
 	setarray .Cost31002, 60048, 15;	// Pack Leader
 	// The Haunted Woods (a1_fild04): Wraith Thread
 	setarray .Cost31113, 60030, 25;	// Headless Horseman
-	// a1_dun01 has no material of its own: Squid Ink
-	setarray .Cost31012, 1024, 5;	// Giant Dragonfly
+	// a1_dun01: Ink Sac
+	setarray .Cost31012, 60425, 5;	// Giant Dragonfly
 	// a1_dun02 and a1_dun03: Tarnished Silver, Mourning Veil, Moonstone Chip
 	setarray .Cost31170, 60070, 10;	// Deadeye Warden
 	setarray .Cost31172, 60072, 20;	// Crypt Warden

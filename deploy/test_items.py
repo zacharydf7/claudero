@@ -39,6 +39,16 @@ class ItemUseTests(unittest.TestCase):
         self.assertIn({'how': 'Hatter', 'where': 'Every camp', 'item': 60137, 'amount': 1, 'zeny': 20000,
                        'note': 'turns the hat into its costume'}, self.rows('uses', 5147))
 
+    def test_written_file_should_list_a_crafters_gear_and_moonlit_work_when_given_ilses_mail(self):
+        mail = {'how': 'Ilse', 'where': 'Moonlit Hollows F1', 'cost': [[60424, 30], [60427, 10]]}
+        self.assertIn(mail, self.rows('sources', 60441))
+        self.assertIn({'how': 'Ilse', 'where': 'Moonlit Hollows F1', 'item': 60441, 'amount': 30,
+                       'cost': [[60427, 10]]}, self.rows('uses', 60424))
+        self.assertIn({'how': 'Ilse', 'where': 'Moonlit Hollows F1', 'cost': [[60441, 1], [60437, 5]]},
+                      self.rows('sources', 60444))
+        self.assertIn({'how': 'Quartermaster', 'where': 'Wolfrun Hills', 'cost': [[60376, 30]]},
+                      self.rows('sources', 60391))
+
     def test_written_file_should_list_quest_hand_ins_and_rewards_when_given_quest_items(self):
         self.assertIn({'how': 'Quest', 'where': "Camp Cook, Hunter's Rest", 'name': 'Spoiled Rations', 'amount': 10},
                       self.rows('uses', 6249))

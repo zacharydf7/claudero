@@ -90,7 +90,7 @@ QuestInfoList[91008] = {
 QuestInfoList[91017] = {
 	Title = "The Crypt Warden",
 	Description = {
-		"The expedition's last journal page tells of something singing deep in the crypt. The Scholar thinks it is the crypt's warden, which comes to the north-west halls of the Moonlit Hollows' third floor every 40 to 60 minutes. Defeat it and return to the Scholar at the Moonlit Hollows' entrance in the Haunted Woods."
+		"The expedition's last journal page tells of something singing deep in the crypt. The Scholar thinks it is the crypt's warden, which comes to the north-west halls of the Moonlit Hollows' third floor every 20 to 30 minutes. Defeat it and return to the Scholar at the Moonlit Hollows' entrance in the Haunted Woods."
 	},
 	Summary = "Moonlit Hollows F3"
 }
