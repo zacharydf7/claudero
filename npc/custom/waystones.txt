@@ -707,8 +707,8 @@ function	script	F_WayChest	{
 // a Waystone run, a kill whose EXP falls short of the tier's floor tops up the party's EXP, shared out as the party's
 // members on the map, at the monster's <exp rate> (half for a run's packs, F_RunHalf in instances.txt). Elsewhere, an
 // elite on Act 5's maps or Act 4's and Act 5's Memory Rifts drops a Waystone 1 time in 40 and an MVP 1 time in 4, for
-// each party member there who has reached Paragon: Tier 1, 2 or 3 (60%, 30% and 10%), on a random map with up to one
-// modifier.
+// a killer who has reached Paragon (and each such party member there while personal loot is on, F_LootRollers in
+// loot.txt): Tier 1, 2 or 3 (60%, 30% and 10%), on a random map with up to one modifier.
 function	script	F_WayKill	{
 	.@mob = getarg(0);
 	.@n = getarg(5);
@@ -733,7 +733,7 @@ function	script	F_WayKill	{
 	.@map$ = strcharinfo(3);
 	if (strpos(.@map$, "a5_") != 0 && strpos(.@map$, "a4_rift") != 0)
 		return;
-	for (.@i = 0; .@i < .@n; .@i++) {
+	for (.@i = 0; .@i < callfunc("F_LootRollers", .@n); .@i++) {
 		attachrid getelementofarray(getarg(4), .@i);
 		if (!callfunc("F_ParagonReady") || rand(1000) >= (.@mvp ? 250 : 25))
 			continue;

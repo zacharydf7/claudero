@@ -1184,6 +1184,7 @@ void clif_manner_message( const map_session_data* sd, uint32 type);
 void clif_GM_silence( map_session_data& sd, map_session_data& tsd, bool muted );
 
 void clif_disp_overhead_( const block_list* bl, const char* mes, enum send_target flag);
+void clif_disp_overhead_single( const block_list* bl, const char* mes, const map_session_data& sd );
 #define clif_disp_overhead(bl, mes) clif_disp_overhead_(bl, mes, AREA)
 
 void clif_party_xy_remove( const map_session_data* sd ); //Fix for minimap [Kevin]

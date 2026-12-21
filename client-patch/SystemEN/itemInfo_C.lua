@@ -11378,6 +11378,17 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[60479] = {
+		unidentifiedDisplayName = "Wakeful Tonic",
+		unidentifiedResourceName = "안티페인멘트",
+		unidentifiedDescriptionName = { "A bitter brew of the Mycologist's that keeps the eyes open.", "For 5 minutes, nothing can put you to Sleep. You can't drink it once you're asleep, so drink it first.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Wakeful Tonic",
+		identifiedResourceName = "안티페인멘트",
+		identifiedDescriptionName = { "A bitter brew of the Mycologist's that keeps the eyes open.", "For 5 minutes, nothing can put you to Sleep. You can't drink it once you're asleep, so drink it first.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[60353] = {
 		unidentifiedDisplayName = "Bloom Token",
 		unidentifiedResourceName = "황혼의노을",
@@ -60368,6 +60379,17 @@ tbl_override = {
 		identifiedDisplayName = "Bat Wing",
 		identifiedResourceName = "붉은박쥐의날개",
 		identifiedDescriptionName = { "A dry, leathery wing from a bat.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[753] = {
+		unidentifiedDisplayName = "Monkey Doll",
+		unidentifiedResourceName = "원숭이인형",
+		unidentifiedDescriptionName = { "A doll made to look like one of the monkeys that live in groups and are used to people.", "Can be traded for a ^990099Seed of Yggdrasil^000000 if you bring it to <NAVI>Elin<INFO>alberta,117,135,0,100,0,0</INFO></NAVI> in Alberta.", "Weight:^009900 10^000000" },
+		identifiedDisplayName = "Monkey Doll",
+		identifiedResourceName = "원숭이인형",
+		identifiedDescriptionName = { "A doll made to look like one of the monkeys that live in groups and are used to people.", "Can be traded for a ^990099Seed of Yggdrasil^000000 if you bring it to <NAVI>Elin<INFO>alberta,117,135,0,100,0,0</INFO></NAVI> in Alberta.", "Weight:^009900 10^000000" },
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false

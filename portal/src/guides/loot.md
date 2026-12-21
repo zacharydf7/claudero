@@ -52,13 +52,15 @@ Waystone runs and Empowered Ventures pay in full. Act instances, Ventures and Wa
 monsters in each pack, and each of them gives half its EXP and drops, so the chest stays the main reward. Bosses, an
 objective's key monsters and the ambushes some Ventures send at a drill, camel or other charge give full EXP and drops.
 
-A **Herb Pouch** from the Alchemy Supplier in the Market Square adds herbs for an hour: each monster you or your party
-kills on your map has an 8% chance to drop one for its level, and the herb drops for you. Red Herbs come from monsters
-below level 30, Yellow below 60 and White from 60, and from level 40 one herb in four is a Blue Herb instead. Another
-pouch adds an hour, and the time runs while you're logged out. Event hunting maps drop no herbs.
+A **Herb Pouch** from the Alchemy Supplier in the Market Square adds herbs for an hour: each monster you kill has an 8%
+chance to drop one for its level. Red Herbs come from monsters below level 30, Yellow below 60 and White from 60, and
+from level 40 one herb in four is a Blue Herb instead. Another pouch adds an hour, and the time runs while you're logged
+out. Event hunting maps drop no herbs.
 
-In a party, each member on the same map who's alive rolls a kill's extra loot for themselves, with their own Item Find.
-Your drops are yours alone for a minute, unless the party shares item pickup. Drops stay on the ground for five minutes.
+In a party, a kill's drops are rolled once, with the Item Find of the member who killed it. For the first few seconds,
+the members who did the most damage can pick up the monster's own drops, and the killer the extra loot. If the party
+shares item pickup, whatever a member picks up goes to a random member on the map. Drops stay on the ground for five
+minutes.
 
 ## Gear and bonuses
 

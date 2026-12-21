@@ -1,7 +1,7 @@
 # Spore Hollow
 
 The glowing hollow past Greenwood Road, for levels 12 to 18: spores, screaming roots and the first Dark monsters, with a
-survey to join and an event every two hours.
+survey to join and an event every hour.
 
 ## The Mycologist's Survey
 
@@ -14,7 +14,8 @@ account, 500 Legacy XP. None of it is required.
 
 The farther you are from the road, the harder they get:
 
-- **Around the entrance:** Capspores. Hit one up close and it may puff spores that put you to Sleep for 3 seconds.
+- **Around the entrance:** Capspores. Hit one up close and it may puff spores that put you to Sleep for 3 seconds. The
+  Mycologist sells Wakeful Tonics: drink one first, and nothing can put you to Sleep for 5 minutes.
 - **The rotting logs, north and southeast:** Rot Roaches, which attack on sight and poison. Below a quarter of their HP
   they run, then come back.
 - **The glow pools in the north:** Glowflies, in swarms of three. Hit one and the others join in.
@@ -36,14 +37,14 @@ Newts, Bog Rats, Gloom Eels and Mossback Turtles.
 
 ## The Glow Bloom
 
-Every two hours, on the even hour, the hollow lights up for 15 minutes:
+Every hour, on the hour, the hollow lights up for 15 minutes:
 
-- 20 patches of Glowcaps come up across the map. Each gives you 1 to 3.
+- 30 patches of Glowcaps come up across the map. Each gives you 1 to 3, and disappears for you once you've picked it.
 - Monsters give 20% more base EXP and drop their items 20% more often.
 - There are 50% more Glowflies, and nothing can put you to Sleep.
 
-Pick 5 patches or beat 50 monsters in one bloom for a Bloom Token. The Mycologist trades 5 of them for a Silver Chest
-Key, or 20 for a Costume Glowcap Hat.
+Every 5 patches you pick give you 1 to 3 Bloom Tokens, and beating 50 monsters in one bloom gives you one more. The
+Mycologist trades 5 tokens for a Silver Chest Key, or 20 for a Costume Glowcap Hat.
 
 ## The Mycologist's gear
 

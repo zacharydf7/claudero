@@ -925,7 +925,7 @@
      "giver": "Mycologist",
      "place": "Spore Hollow",
      "area": "Spore Hollow",
-     "description": "Bring the Mycologist 10 Spore Caps from the Capspores around the entrance of Spore Hollow. Their puff puts you to sleep, so carry Awakening Potions.",
+     "description": "Bring the Mycologist 10 Spore Caps from the Capspores around the entrance of Spore Hollow. Their puff puts you to sleep, so drink a Wakeful Tonic first.",
      "targets": [],
      "items": [
       [
@@ -1169,7 +1169,7 @@
      "giver": "Painter",
      "place": "Spore Hollow",
      "area": "Spore Hollow",
-     "description": "See three Glow Blooms in Spore Hollow, pick at least one patch of Glowcaps in each, and return to the Painter. The hollow blooms every two hours, on the even hour, for 15 minutes.",
+     "description": "See three Glow Blooms in Spore Hollow, pick at least one patch of Glowcaps in each, and return to the Painter. The hollow blooms every hour, on the hour, for 15 minutes.",
      "targets": [],
      "items": [],
      "counters": [

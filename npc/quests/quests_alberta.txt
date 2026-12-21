@@ -85,7 +85,7 @@ alberta,117,135,0	script	Elin	96,{
 		mes "[Elin]";
 		mes "What kind of doll are you going to give me? Are you really gonna give me one?";
 		next;
-		switch(select("Poring Doll:Chonchon Doll:Puppet:Rocker Doll:Spore Doll:Osiris Doll:Baphomet Doll:Raccoon Doll:Yoyo Doll:I'm as adorable as a doll.")) {
+		switch(select("Poring Doll:Chonchon Doll:Puppet:Rocker Doll:Spore Doll:Osiris Doll:Baphomet Doll:Raccoon Doll:Monkey Doll:I'm as adorable as a doll.")) {
 		case 1:
 			if (countitem(741) >= 1) {
 				delitem 741,1; //Poring_Doll
@@ -347,7 +347,7 @@ alberta,117,135,0	script	Elin	96,{
 				mes "Woooooooow~!";
 				next;
 				mes "[Elin]";
-				mes "A Yoyo doll! It's so pretty! You're really gonna give it to me?! Yay! Thank you so much! I really like it! Hee hee!";
+				mes "A Monkey doll! It's so pretty! You're really gonna give it to me?! Yay! Thank you so much! I really like it! Hee hee!";
 				next;
 				mes "[Elin]";
 				mes "Since you gave";

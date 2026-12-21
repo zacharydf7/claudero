@@ -21,7 +21,6 @@ a1_camp	mapflag	autotrade
 a1_camp	mapflag	nobranch
 a1_camp	mapflag	loadevent
 a1_fild01	mapflag	loadevent
-a1_fild01	mapflag	clouds
 a1_fild01	mapflag	leaves
 a1_fild01	mapflag	overgrown
 a1_fild02	mapflag	loadevent
@@ -466,14 +465,14 @@ OnPCLoadMapEvent:
 }
 
 // F_A1BowKill (a kill hook, killhook.txt): the Hill Wolves of Wolfrun Hills now and then drop the Forest Hunter's
-// Recurve, the bow that goes with the Pack Leader's Ulle's Cap (deploy/uniques/spec.py). The killer and each party
-// member on the map roll for their own bow. The chance went from 6 to 2 when the hills' wolves went from 25 to 70
-// (#202), so the bows come about as often as before.
+// Recurve, the bow that goes with the Pack Leader's Ulle's Cap (deploy/uniques/spec.py). The killer rolls for it, and
+// so does each party member on the map while personal loot is on (F_LootRollers in loot.txt). The chance went from 6 to
+// 2 when the hills' wolves went from 25 to 70 (#202), so the bows come about as often as before.
 function	script	F_A1BowKill	{
 	if (getarg(0) != 31153 || strcharinfo(3) != "a1_fild03")
 		return;
 	.@chance = 2;	// out of 10000
-	for (.@i = 0; .@i < getarg(5); .@i++) {
+	for (.@i = 0; .@i < callfunc("F_LootRollers", getarg(5)); .@i++) {
 		if (rand(10000) >= .@chance)
 			continue;
 		attachrid getelementofarray(getarg(4), .@i);

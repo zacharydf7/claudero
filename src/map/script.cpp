@@ -20506,8 +20506,14 @@ BUILDIN_FUNC(unittalk)
 		if (script_hasdata(st, 4)) {
 			if (script_getnum(st, 4) == BC_SELF) {
 				if (map_id2sd(bl->id) == nullptr) {
-					ShowWarning("script: unittalk: bc_self can't be used for non-players objects.\n");
-					return SCRIPT_CMD_FAILURE;
+					// A unit that isn't a player speaks over its head to the attached player alone.
+					map_session_data* sd;
+					if (!script_rid2sd(sd)) {
+						ShowWarning("script: unittalk: bc_self needs an attached player for non-players objects.\n");
+						return SCRIPT_CMD_FAILURE;
+					}
+					clif_disp_overhead_single(bl, message, *sd);
+					return SCRIPT_CMD_SUCCESS;
 				}
 				target = SELF;
 			}

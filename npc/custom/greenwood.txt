@@ -25,8 +25,9 @@ function	script	F_GreenKill	{
 	.@x = getarg(1);
 	.@y = getarg(2);
 	.@elite = getarg(3);
+	// The droplets are shrunk, as @monstersmall does: a spawn's Size_Medium draws it at half size (#199).
 	if (.@mob == 31117 && !.@elite && .@x && rand(10) == 0)
-		monster "a1_fild01", .@x, .@y, "--ja--", 31536, 2;
+		monster "a1_fild01", .@x, .@y, "--ja--", 31536, 2, "", Size_Medium;
 	if (.@elite == 1)
 		makeitem 705, 3, "this", .@x, .@y, false, getcharid(0);
 	if (.@mob == 31126 && rand(10) == 0)
@@ -355,14 +356,15 @@ S_Ambush:
 	}
 	return true;
 
-// S_Travelers: two adventurers stroll past the player, and one of them says hello.
+// S_Travelers: two adventurers stroll up to the player, one of them says hello over their head, and after a short stop
+// they walk on past (#199).
 S_Travelers:
 	.@spot = callfunc("F_SpotNear", 3, 6);
 	if (!.@spot || gettimetick(2) < .TravelBusy) {
 		callsub S_Tip;
 		return;
 	}
-	.TravelBusy = gettimetick(2) + 12;
+	.TravelBusy = gettimetick(2) + 30;
 	.@x = .@spot / 1000;
 	.@y = .@spot % 1000;
 	movenpc "Traveler#gw1", .@x, .@y;
@@ -370,13 +372,24 @@ S_Travelers:
 	cloakoffnpcself "Traveler#gw1";
 	cloakoffnpcself "Traveler#gw2";
 	getmapxy(.@m$, .@px, .@py, BL_PC);
-	// On past the player, to the other side
-	npcwalkto .@px * 2 - .@x, .@py * 2 - .@y, "Traveler#gw1";
+	// Up to two cells from the player, on the side they came from
+	.@dx = .@x > .@px ? 2 : (.@x < .@px ? -2 : 0);
+	.@dy = .@y > .@py ? 2 : (.@y < .@py ? -2 : 0);
+	npcwalkto .@px + .@dx, .@py + .@dy, "Traveler#gw1";
 	sleep2 600;
 	if (!playerattached())
 		end;
+	npcwalkto .@px + .@dx + (.@dx ? .@dx / 2 : 1), .@py + .@dy + (.@dy ? .@dy / 2 : 1), "Traveler#gw2";
+	sleep2 2400;
+	if (!playerattached())
+		end;
+	unittalk getnpcid(0, "Traveler#gw1"), "Traveler : " + .Hellos$[rand(getarraysize(.Hellos$))], bc_self;
+	sleep2 8000;
+	if (!playerattached())
+		end;
+	// On past the player, to the other side
+	npcwalkto .@px * 2 - .@x, .@py * 2 - .@y, "Traveler#gw1";
 	npcwalkto .@px * 2 - .@x, .@py * 2 - .@y, "Traveler#gw2";
-	npctalk "Traveler : " + .Hellos$[rand(getarraysize(.Hellos$))], "Traveler#gw1", bc_self;
 	sleep2 9000;
 	if (!playerattached())
 		end;

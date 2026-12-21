@@ -31,32 +31,43 @@ function	script	F_HollowKill	{
 }
 
 // F_BloomCount <patch>, <killed>: adds the patch picked (its bit, or 0) and the monsters beaten to what the attached
-// player has done in this Glow Bloom, which earns one Bloom Token for 5 patches of Glowcaps or 50 monsters.
+// player has done in this Glow Bloom. Every 5 patches of Glowcaps earn 1 to 3 Bloom Tokens, and 50 monsters one more,
+// once a bloom (#200).
 function	script	F_BloomCount	{
 	.@bloom = getvariableofnpc(.BloomEnd, "SporeHollow");
 	// Its end tells this bloom from the last one. What's been picked and paid is saved, so relogging can't repeat it.
 	if (HollowBloom != .@bloom) {
 		HollowBloom = .@bloom;
 		HollowPicked = 0;
+		HollowPaid = 0;
 		HollowToken = false;
 		@bloomkills = 0;
 		@bloomfull = false;
 	}
 	HollowPicked |= getarg(0);
 	@bloomkills += getarg(1);
-	if (HollowToken || (callfunc("F_BitCount", HollowPicked) < 5 && @bloomkills < 50))
+	// HollowPaid counts the fives of patches already paid for, and HollowToken the monsters' token.
+	.@fives = callfunc("F_BitCount", HollowPicked) / 5 - HollowPaid;
+	.@kills = !HollowToken && @bloomkills >= 50;
+	if (!.@fives && !.@kills)
 		return;
-	if (!checkweight(60353, 1)) {
+	.@n = .@kills;
+	for (.@i = 0; .@i < .@fives; .@i++)
+		.@n += rand(1, 3);
+	if (!checkweight(60353, .@n)) {
 		if (!@bloomfull)
-			dispbottom "You've earned a Bloom Token, but you can't carry it. Make some room, and your next patch or kill "
-				+ "this bloom will bring it.", 0xFFAA66;
+			dispbottom "You've earned " + (.@n == 1 ? "a Bloom Token, but you can't carry it" : "Bloom Tokens, but you "
+				+ "can't carry them") + ". Make some room, and your next patch or kill this bloom will bring "
+				+ (.@n == 1 ? "it." : "them."), 0xFFAA66;
 		@bloomfull = true;
 		return;
 	}
-	HollowToken = true;
-	getitem 60353, 1;
-	dispbottom "The Hollow remembers you, and leaves you a Bloom Token. The Mycologist by the entrance takes them in " +
-		"trade.", 0x66DDBB;
+	HollowPaid += .@fives;
+	if (.@kills)
+		HollowToken = true;
+	getitem 60353, .@n;
+	dispbottom "The Hollow remembers you, and leaves you " + (.@n == 1 ? "a Bloom Token" : .@n + " Bloom Tokens") +
+		". The Mycologist by the entrance takes them in trade.", 0x66DDBB;
 	return;
 }
 
@@ -104,7 +115,7 @@ OnInit:
 	.LightHurt = 40;	// the percent of Max HP a Final Radiance takes
 
 	.BloomLasts = 900;
-	.BloomPatches = 20;	// Glowcaps#sh0 to #sh19 below
+	.BloomPatches = 30;	// Glowcaps#sh0 to #sh29 below
 	// The bloom's music, and the hollow's own (deploy/maps.py) to bring back at its end
 	.BloomBGM$ = "128";
 	.MapBGM$ = "evermore_a1_spore_hollow";
@@ -114,7 +125,7 @@ OnInit:
 	.BloomFlies = 23;
 
 	// The signposts (Signpost#sh1 to #sh5 below) and their tips
-	setarray .Tips$, "Spores make you sleepy. Fight Capspores from a step away, or carry Awakening Potions.",
+	setarray .Tips$, "Spores make you sleepy. Fight Capspores from a step away, or drink a Wakeful Tonic.",
 		"Shriekroots can't move. Let them scream, then step in.", "Snail shells are hard. Magic slips right through.",
 		"Bats come from the dark. Light, Holy light, sends them back.",
 		"When the mushrooms glow, the Hollow blooms. Harvest while you can.";
@@ -272,10 +283,10 @@ S_Clouds:
 	return;
 
 //===== Glow Bloom
-// Every two hours, on the even hour, the hollow lights up for 15 minutes: 20 patches of Glowcaps to harvest, half as
-// many Glowflies again, no Sleep, and 20% more base EXP and drops.
+// Every hour, on the hour, the hollow lights up for 15 minutes: 30 patches of Glowcaps to harvest, half as many
+// Glowflies again, no Sleep, and 20% more base EXP and drops (#200).
 OnMinute00:
-	if (gettime(DT_HOUR) % 2 || .BloomEnd)
+	if (.BloomEnd)
 		end;
 OnBloom:
 	.BloomEnd = gettimetick(2) + .BloomLasts;
@@ -333,6 +344,13 @@ OnPCLoadMapEvent:
 		end;
 	callfunc "F_HollowLanterns";
 	callsub S_Calm;
+	// Changing maps shows every NPC again, so hide the patches this player has picked this bloom.
+	if (.BloomEnd && HollowBloom == .BloomEnd) {
+		for (.@i = 0; .@i < .BloomPatches; .@i++) {
+			if (HollowPicked & (1 << .@i))
+				cloakonnpcself "Glowcaps#sh" + .@i;
+		}
+	}
 	if (!@sporehollow) {
 		@sporehollow = true;
 		addtimer rand(240, 420) * 1000, strnpcinfo(3) + "::OnMoment";
@@ -586,7 +604,8 @@ a1_fild02,1,1,4	duplicate(Fairy Ring#sh)	Glow Mote#sh	4_ENERGY_YELLOW
 a1_fild02,1,1,4	duplicate(Fairy Ring#sh)	Wandering Mycologist#sh	4_M_FAIRYSCHOLAR
 a1_fild02,1,1,4	duplicate(Fairy Ring#sh)	Giant Puffball#sh	1084
 
-// The Glow Bloom's patches, each to be picked once a bloom by everyone who finds it
+// The Glow Bloom's patches, each to be picked once a bloom by everyone who finds it. A picked patch disappears for its
+// picker until the next bloom (enablenpc shows it to everyone again).
 -	script	GlowcapPatch	-1,{
 	.@bit = 1 << atoi(substr(strnpcinfo(2), 2, getstrlen(strnpcinfo(2)) - 1));
 	.@bloom = getvariableofnpc(.BloomEnd, "SporeHollow");
@@ -602,6 +621,7 @@ a1_fild02,1,1,4	duplicate(Fairy Ring#sh)	Giant Puffball#sh	1084
 	if (getvariableofnpc(.BloomEnd, "SporeHollow") != .@bloom)
 		end;
 	getitem 60352, rand(1, 3);
+	cloakonnpcself strnpcinfo(0);
 	callfunc "F_BloomCount", .@bit, 0;
 	// Bloom Chaser counts each bloom once, whatever the player does in between.
 	if (checkquest(91047) == 1 && A1BloomLast != .@bloom && A1Blooms < 3) {
@@ -618,25 +638,35 @@ OnInit:
 	end;
 }
 a1_fild02,164,260,4	duplicate(GlowcapPatch)	Glowcaps#sh0	1085
-a1_fild02,310,215,4	duplicate(GlowcapPatch)	Glowcaps#sh1	1085
+a1_fild02,313,218,4	duplicate(GlowcapPatch)	Glowcaps#sh1	1085
 a1_fild02,210,303,4	duplicate(GlowcapPatch)	Glowcaps#sh2	1085
 a1_fild02,99,126,4	duplicate(GlowcapPatch)	Glowcaps#sh3	1085
 a1_fild02,346,61,4	duplicate(GlowcapPatch)	Glowcaps#sh4	1085
 a1_fild02,214,185,4	duplicate(GlowcapPatch)	Glowcaps#sh5	1085
 a1_fild02,304,297,4	duplicate(GlowcapPatch)	Glowcaps#sh6	1085
-a1_fild02,34,208,4	duplicate(GlowcapPatch)	Glowcaps#sh7	1085
+a1_fild02,39,208,4	duplicate(GlowcapPatch)	Glowcaps#sh7	1085
 a1_fild02,45,316,4	duplicate(GlowcapPatch)	Glowcaps#sh8	1085
 a1_fild02,325,152,4	duplicate(GlowcapPatch)	Glowcaps#sh9	1085
-a1_fild02,133,334,4	duplicate(GlowcapPatch)	Glowcaps#sh10	1085
-a1_fild02,178,128,4	duplicate(GlowcapPatch)	Glowcaps#sh11	1085
-a1_fild02,90,268,4	duplicate(GlowcapPatch)	Glowcaps#sh12	1085
+a1_fild02,131,334,4	duplicate(GlowcapPatch)	Glowcaps#sh10	1085
+a1_fild02,180,138,4	duplicate(GlowcapPatch)	Glowcaps#sh11	1085
+a1_fild02,93,266,4	duplicate(GlowcapPatch)	Glowcaps#sh12	1085
 a1_fild02,103,187,4	duplicate(GlowcapPatch)	Glowcaps#sh13	1085
-a1_fild02,281,47,4	duplicate(GlowcapPatch)	Glowcaps#sh14	1085
+a1_fild02,279,46,4	duplicate(GlowcapPatch)	Glowcaps#sh14	1085
 a1_fild02,40,102,4	duplicate(GlowcapPatch)	Glowcaps#sh15	1085
-a1_fild02,352,343,4	duplicate(GlowcapPatch)	Glowcaps#sh16	1085
-a1_fild02,340,232,4	duplicate(GlowcapPatch)	Glowcaps#sh17	1085
-a1_fild02,77,43,4	duplicate(GlowcapPatch)	Glowcaps#sh18	1085
-a1_fild02,254,227,4	duplicate(GlowcapPatch)	Glowcaps#sh19	1085
+a1_fild02,350,342,4	duplicate(GlowcapPatch)	Glowcaps#sh16	1085
+a1_fild02,343,222,4	duplicate(GlowcapPatch)	Glowcaps#sh17	1085
+a1_fild02,77,46,4	duplicate(GlowcapPatch)	Glowcaps#sh18	1085
+a1_fild02,256,229,4	duplicate(GlowcapPatch)	Glowcaps#sh19	1085
+a1_fild02,216,78,4	duplicate(GlowcapPatch)	Glowcaps#sh20	1085
+a1_fild02,144,66,4	duplicate(GlowcapPatch)	Glowcaps#sh21	1085
+a1_fild02,270,120,4	duplicate(GlowcapPatch)	Glowcaps#sh22	1085
+a1_fild02,363,285,4	duplicate(GlowcapPatch)	Glowcaps#sh23	1085
+a1_fild02,159,204,4	duplicate(GlowcapPatch)	Glowcaps#sh24	1085
+a1_fild02,297,351,4	duplicate(GlowcapPatch)	Glowcaps#sh25	1085
+a1_fild02,57,159,4	duplicate(GlowcapPatch)	Glowcaps#sh26	1085
+a1_fild02,315,99,4	duplicate(GlowcapPatch)	Glowcaps#sh27	1085
+a1_fild02,261,168,4	duplicate(GlowcapPatch)	Glowcaps#sh28	1085
+a1_fild02,213,252,4	duplicate(GlowcapPatch)	Glowcaps#sh29	1085
 
 //===== Signposts
 a1_fild02,366,198,4	script	Signpost#sh1	2_BOARD1,{
@@ -655,7 +685,7 @@ a1_fild02,366,211,4	script	Mycologist	4_M_FAIRYSCHOLAR,{
 	mes "[Mycologist]";
 	mes "Mind where you step, please. I'm counting them.";
 	next;
-	switch (select("The Mycologist's Survey:Make something:Trade Bloom Tokens:Leave")) {
+	switch (select("The Mycologist's Survey:Make something:Trade Bloom Tokens:Buy Wakeful Tonics:Leave")) {
 	case 1:
 		callsub S_Survey;
 		break;
@@ -677,6 +707,10 @@ a1_fild02,366,211,4	script	Mycologist	4_M_FAIRYSCHOLAR,{
 	case 3:
 		callsub S_Tokens;
 		break;
+	case 4:
+		close2;
+		callshop "Mycologist#tonic", 1;
+		end;
 	}
 	close;
 
@@ -738,7 +772,7 @@ S_Survey:
 	switch (.@step) {
 	case 0:
 		F_Take(60347, 10);	// Spore Cap
-		getitem 656, 5;	// Awakening Potion
+		getitem 60479, 5;	// Wakeful Tonic
 		break;
 	case 1:
 		getitem 60357, 1;	// Surveyor's Pin
@@ -779,7 +813,7 @@ S_Tokens:
 	setarray .@costs, 5, 20;
 	mes "[Mycologist]";
 	if (F_Have(60353) < .@costs[.@pick]) {
-		mes "That takes " + .@costs[.@pick] + " tokens. The Hollow blooms every two hours, on the even hour.";
+		mes "That takes " + .@costs[.@pick] + " tokens. The Hollow blooms every hour, on the hour.";
 		return;
 	}
 	if (!checkweight(.@items[.@pick], 1)) {
@@ -806,7 +840,7 @@ OnInit:
 			+ "it lands where you were standing. So don't be standing there.",
 		"Last page. The Glowfly Queen sits in her grotto in the northwest. She puts out the lights when she's hurt, and at "
 			+ "the end she gathers them all in and lets go. Get out of the circle when she does.";
-	setarray .Hint$, "10 Spore Caps, from the Capspores around the entrance. Awakening Potions help.",
+	setarray .Hint$, "10 Spore Caps, from the Capspores around the entrance. Wakeful Tonics help.",
 		"15 Rot Roaches, among the rotting logs in the north and the southeast. When they run, wait. They come back.",
 		"10 Shriekroots, in the root tangle south of the spring. Step close to set one off, back out before the "
 			+ "scream lands, then go in while it catches its breath.",
@@ -847,6 +881,8 @@ OnInit:
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91041) == 1 && checkquest(91041, HUNTING) == 2";
 	end;
 }
+// The Mycologist's Wakeful Tonics (#200)
+-	shop	Mycologist#tonic	-1,60479:-1
 
 //===== Side quests ==========================================
 // Six quests about the hollow's monsters and quirks, offered once a character has done the first two pages of the
@@ -1187,7 +1223,7 @@ a1_fild02,222,310,4	script	Painter	4_F_02,{
 	switch (checkquest(91047)) {
 	case -1:
 		mes "I've painted the Hollow in bloom eleven times, and it's never right. The light won't hold still.";
-		mes "Be my eyes. Every two hours, on the even hour, it blooms. See three blooms, pick at least one patch of " +
+		mes "Be my eyes. Every hour, on the hour, it blooms. See three blooms, pick at least one patch of " +
 			"Glowcaps in each, and tell me what the light was doing.";
 		next;
 		if (select("I'll watch them:Not now") == 2)
@@ -1198,7 +1234,7 @@ a1_fild02,222,310,4	script	Painter	4_F_02,{
 		close;
 	case 1:
 		if (A1Blooms < 3) {
-			mes A1Blooms + " of 3 blooms. It blooms on the even hour, for fifteen minutes. Pick something while you're there.";
+			mes A1Blooms + " of 3 blooms. It blooms on the hour, for fifteen minutes. Pick something while you're there.";
 			close;
 		}
 		callfunc "F_SideDone", 91047, "#HollowLegacy", 64, 500, "Bloom Chaser";

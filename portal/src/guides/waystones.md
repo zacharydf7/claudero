@@ -14,9 +14,9 @@ one tier past your account's best clear. Tiers 6 to 10, the Hell band, open once
 guardian. A Waystone is used up when its run opens. The run belongs to your party: the
 others go in by talking to the Atlas and choosing **Go back in**.
 
-Elites and MVPs on Act 5's maps and in Act 4's and Act 5's Memory Rifts sometimes drop a Waystone for each party member
-there who has reached Ascendancy: an elite 1 time in 40 and an MVP 1 time in 4. It's Tier 1, 2 or 3, on a random map, with
-up to one modifier.
+Elites and MVPs on Act 5's maps and in Act 4's and Act 5's Memory Rifts sometimes drop a Waystone when the player who
+kills them has reached Ascendancy: an elite 1 time in 40 and an MVP 1 time in 4. It's Tier 1, 2 or 3, on a random map,
+with up to one modifier.
 
 ## Tiers and maps
 

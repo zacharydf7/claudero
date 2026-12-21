@@ -1,9 +1,10 @@
 //===== Loot =================================================
 //= Extra drops from every monster a player kills, on top of its own drop list, scaled by its level (see DESIGN.md):
 //= zeny coins (item 60000, which goes straight into zeny on pickup), Health and Mana Potions, wings, crafting shards,
-//= uniques, set items, gear of the monster's tier with 0-4 random bonuses (bonuses.txt), and charms with 1-3. The
-//= killer and each member of their party on the map roll for themselves, and each one's drops are theirs alone for a
-//= minute (personal_loot_time), unless the party shares item pickup.
+//= uniques, set items, gear of the monster's tier with 0-4 random bonuses (bonuses.txt), and charms with 1-3. Only the
+//= killer rolls, as with the monster's own drops, unless personal loot is on (personal_loot_time): then each member of
+//= their party on the map rolls for themselves, and each one's drops are theirs alone for that long, unless the party
+//= shares item pickup.
 //= The number of bonuses sets the color of the pillar of light the client shows on the drop (rndopt_drop_pillar): none,
 //= blue (1), yellow (2) or purple (3+). Elites and their minions (the elite_* battle settings) raise every chance here
 //= by their drop rate, more for each modifier past the first, except that elites have chances of their own for uniques
@@ -12,7 +13,8 @@
 //============================================================
 
 // F_PartyHere <account IDs>: fills the array with the attached player's account ID and then those of their party
-// members who are on the same map and alive, and returns how many. A kill's loot and kill counts go to each of them.
+// members who are on the same map and alive, and returns how many. A kill's counts go to each of them, and its loot
+// too while personal loot is on (F_LootRollers).
 // The attached player is still attached afterward.
 function	script	F_PartyHere	{
 	.@aid = getcharid(3);
@@ -39,6 +41,12 @@ function	script	F_PartyHere	{
 	}
 	attachrid .@aid;
 	return .@n;
+}
+
+// F_LootRollers <count>: how many of F_PartyHere's <count> players roll a kill's items: each of them while personal
+// loot is on (personal_loot_time in conf/import/battle_conf.txt), otherwise only the killer, who comes first (#206).
+function	script	F_LootRollers	{
+	return getbattleflag("personal_loot_time") > 0 ? getarg(0) : 1;
 }
 
 // F_RunPay <top level>[, <level>]: the percent of a run's payouts kept by a character of <level> (BaseLevel by default)
@@ -191,8 +199,8 @@ OnNPCKillEvent:
 	// element, min() and max() read the rest of the array from it too (#95).
 	if (.@unit[UMOB_LEVEL] > .@level)
 		.@level = .@unit[UMOB_LEVEL];
-	// The killer and each member of their party on the map roll it all for themselves, as personal loot
-	// (personal_loot_time in conf/import/battle_conf.txt), each with their own Item Find and Zeny Find.
+	// The killer rolls it all, with their own Item Find and Zeny Find, and so does each member of their party on the
+	// map while personal loot is on (F_LootRollers).
 	.@n = callfunc("F_PartyHere", .@aids);
 	// A whole party's rolls can take more jumps than one script run allows.
 	freeloop(1);
@@ -203,15 +211,16 @@ OnNPCKillEvent:
 		attachrid .@aids[.@m];
 		if (BaseLevel > .@top)
 			.@top = BaseLevel;
+		@LastKill = .@mob;	// for @drops (stars.txt)
 	}
 	.@rare = callfunc("F_OverLevel", .@top - .@level);
 	// Inside a run, each member's whole roll comes only with the chance F_RunPay gives for that highest level (#176),
 	// so everything in it falls off alike, the bad-luck protection for uniques included.
 	attachrid .@aids[0];
 	.@pay = callfunc("F_RunPay", callfunc("F_RunTop"), .@top);
-	for (.@m = 0; .@m < .@n; .@m++) {
+	.@rollers = callfunc("F_LootRollers", .@n);
+	for (.@m = 0; .@m < .@rollers; .@m++) {
 		attachrid .@aids[.@m];
-		@LastKill = .@mob;	// for @drops (stars.txt)
 		if (rand(100) >= .@pay)
 			continue;
 		// makeitem counts what it drops as the monster's extra loot while @DropMob names it, for the portal's monster

@@ -267,7 +267,7 @@ QuestInfoList[91034] = {
 QuestInfoList[91035] = {
 	Title = "The Survey: Sleepy Spores",
 	Description = {
-		"Bring the Mycologist 10 Spore Caps from the Capspores around the entrance of Spore Hollow. Their puff puts you to sleep, so carry Awakening Potions."
+		"Bring the Mycologist 10 Spore Caps from the Capspores around the entrance of Spore Hollow. Their puff puts you to sleep, so drink a Wakeful Tonic first."
 	},
 	Summary = "Spore Hollow"
 }
@@ -351,7 +351,7 @@ QuestInfoList[91046] = {
 QuestInfoList[91047] = {
 	Title = "Bloom Chaser",
 	Description = {
-		"See three Glow Blooms in Spore Hollow, pick at least one patch of Glowcaps in each, and return to the Painter. The hollow blooms every two hours, on the even hour, for 15 minutes."
+		"See three Glow Blooms in Spore Hollow, pick at least one patch of Glowcaps in each, and return to the Painter. The hollow blooms every hour, on the hour, for 15 minutes."
 	},
 	Summary = "Spore Hollow"
 }

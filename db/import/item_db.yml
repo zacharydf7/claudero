@@ -2609,7 +2609,7 @@ Body:
   - Id: 60333
     AegisName: Banana_Peel
     Name: Banana Peel
-    Type: Usable
+    Type: DelayConsume
     Buy: 30
     Weight: 10
     Flags:
@@ -2868,6 +2868,18 @@ Body:
       NoGuildStorage: true
       NoMail: true
       NoAuction: true
+  # Spore Hollow's guard against Sleep (#200). A sleeping player can't use items (pc.cpp), so it's drunk before a fight.
+  # The Mycologist sells it, and the survey's first task pays 5.
+  - Id: 60479
+    AegisName: Wakeful_Tonic
+    Name: Wakeful Tonic
+    Type: Usable
+    Buy: 100
+    Weight: 10
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus_script "{ bonus2 bResEff,Eff_Sleep,10000; }",300,1|1024,1;
   - Id: 60354
     AegisName: C_Glowcap_Hat
     Name: Costume Glowcap Hat
@@ -5910,6 +5922,9 @@ Body:
   # Yoyos share it with the Grove Monkeys of Greenwood Road, so it's named for both (#199).
   - Id: 942
     Name: Monkey Tail
+  # The Grove Monkeys drop it too, so it's named for them and the Yoyos (#199).
+  - Id: 753
+    Name: Monkey Doll
   # Spore Hollow's bats drop it, and no Red Bat lives here (#200).
   - Id: 7006
     Name: Bat Wing

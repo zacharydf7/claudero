@@ -25,9 +25,9 @@ Your account remembers every area it has found. A camp's gate into a later area 
 so it's a shortcut back, not a way to skip ahead. If you die, or use a Butterfly Wing, anywhere in an act, you return to
 its camp.
 
-Monsters well below your level give less experience, so it pays to move on to areas of your level. From 4 levels
-above a monster you get 90% of its experience, then 75% from 7, 55% from 10, 40% from 13, 25% from 16, 15% from 21,
-10% from 26 and 5% from 31. In a party, each member's share follows their own level.
+Monsters well below your level give less experience, so it pays to move on to areas of your level. From 3 levels
+above a monster you get 90% of its experience, then 80% from 5, 65% from 7, 50% from 9, 35% from 11, 25% from 13, 15%
+from 16, 8% from 21, 4% from 26 and 2% from 31. In a party, each member's share follows their own level.
 
 ## Waypoints
 

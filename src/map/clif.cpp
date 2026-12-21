@@ -10153,6 +10153,20 @@ void clif_disp_overhead_( const block_list* bl, const char* mes, enum send_targe
 	}
 }
 
+/// Shows a unit's message over its head to one player only (ZC_NOTIFY_CHAT), for unittalk's bc_self on a unit that
+/// isn't a player.
+void clif_disp_overhead_single( const block_list* bl, const char* mes, const map_session_data& sd )
+{
+	unsigned char buf[256];
+	int16 len_mes = static_cast<int16>( std::min<size_t>( strlen( mes ) + 1, sizeof( buf ) - 8 ) );
+
+	WBUFW(buf,0) = 0x8d;
+	WBUFW(buf,2) = len_mes + 8;
+	WBUFL(buf,4) = bl->id;
+	safestrncpy(WBUFCP(buf,8), mes, len_mes);
+	clif_send(buf, WBUFW(buf,2), &sd, SELF);
+}
+
 /*==========================
  * Minimap fix [Kevin]
  * Remove dot from minimap

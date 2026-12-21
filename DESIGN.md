@@ -10,11 +10,11 @@ Emperium is off: its castles and schedule don't load (npc/pre-re/scripts_main.co
 - Every class should be able to play solo from the early game through the endgame, MVPs included.
 - Parties can earn a bonus (more experience or better drops per extra member), but the solo rate is the baseline:
   playing alone should never feel like a penalty.
-- In a party, each member on the map and alive rolls a kill's drops (official and custom) for themselves, and their
-  drops are theirs alone for a minute unless the party shares item pickup. When it does (the client's "Party Share"),
-  what any member picks up from a monster goes to a random member. Every kill counter (quests, bounties, the bestiary,
-  the camps a boss opens) counts for each of them. Each also gets 105% of the kill's Legacy XP, and of its experience
-  when the party shares experience evenly, instead of a split.
+- In a party, a kill's drops (official and custom) are rolled once, for the killer, as in official play (#206; it was
+  a roll for each member on the map until then, which personal_loot_time can turn back on). When the party shares
+  item pickup (the client's "Party Share"), what any member picks up from a monster goes to a random member. Every
+  kill counter (quests, bounties, the bestiary, the camps a boss opens) counts for each of them. Each also gets 105% of
+  the kill's Legacy XP, and of its experience when the party shares experience evenly, instead of a split.
 
 ## Power fantasy
 
@@ -434,8 +434,9 @@ to the next, so a new player always knows where to go and never has to look up a
 - The hollow's people and events are in npc/custom/spore_hollow.txt. The Mycologist's Survey is seven optional tasks on
   resistances, distance, elements and reading a warning, ending at the Queen. The Mycologist also makes seven pieces of
   gear from the hollow's materials, mostly resistances. Six side quests open after the second survey task, or at level
-  16. Every two hours, on the even hour, the Glow Bloom lights the hollow for 15 minutes: Glowcap patches to pick, 20%
-  more base EXP and drops, half as many Glowflies again and no Sleep, with a Bloom Token for taking part. Every 4 to 7
+  16. Every hour, on the hour, the Glow Bloom lights the hollow for 15 minutes: Glowcap patches to pick, 20% more base
+  EXP and drops, half as many Glowflies again and no Sleep, with 1 to 3 Bloom Tokens for every 5 patches picked and
+  one for 50 monsters beaten. Every 4 to 7
   minutes a player gets a quiet moment, none of which starts a fight.
 - Mossgate Gardens (levels 13 to 17), off the hollow's southeast, took in the four monsters that no longer fit it:
   Mosshoppers, Nutthieves, Rootworms and Bloomtraps, 140 in all. Rootworms come to the aid of their own kind, Nutthieves
