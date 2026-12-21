@@ -258,6 +258,11 @@ CLONES += [
 CLONES += [
     ("a1_fild06", "ayo_fild01", "Mossgate Gardens", "evermore_a1_mossgate_gardens"),
 ]
+# Adderstone Gulch (npc/custom/act1.txt, #202): a rocky canyon off Wolfrun Hills, home to the Scrub Raccoons and Rock
+# Adders that used to share the hills, Act 1's, last for the same reason. It keeps the canyon's own music for now.
+CLONES += [
+    ("a1_fild07", "dic_fild01", "Adderstone Gulch", None),
+]
 
 BEGIN = "// --- Custom maps, written by deploy/maps.py ---"
 END = "// --- End of custom maps ---"

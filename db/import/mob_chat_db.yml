@@ -83,3 +83,16 @@ Body:
   - Id: 1016
     Color: 0xC8C8FF
     Dialog: "Skree!"
+  # Wolfrun Hills' monsters (mob_skill_db.txt, #202).
+  - Id: 1017
+    Color: 0xFFFFFF
+    Dialog: "Awoooo!"
+  - Id: 1018
+    Color: 0xFFFFFF
+    Dialog: "That pelt's mine!"
+  - Id: 1019
+    Color: 0xFFFFFF
+    Dialog: "Back to camp!"
+  - Id: 1020
+    Color: 0xFFFFFF
+    Dialog: "GRRRAAH!"

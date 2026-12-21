@@ -4006,4 +4006,8 @@ a1_fild06.rsw#ayo_fild01.rsw#
 a1_fild06.gat#ayo_fild01.gat#
 a1_fild06.gnd#ayo_fild01.gnd#
 유저인터페이스\map\a1_fild06.bmp#유저인터페이스\map\ayo_fild01.bmp#
+a1_fild07.rsw#dic_fild01.rsw#
+a1_fild07.gat#dic_fild01.gat#
+a1_fild07.gnd#dic_fild01.gnd#
+유저인터페이스\map\a1_fild07.bmp#유저인터페이스\map\dic_fild01.bmp#
 // --- End of custom maps ---

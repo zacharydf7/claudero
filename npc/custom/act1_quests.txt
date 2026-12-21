@@ -155,9 +155,10 @@ S_Task:
 		mes "^777777(" + callfunc("F_PowerLine", 15, 20) + ")^000000";
 		break;
 	case 2:
-		mes "The wolves of Wolfrun Hills follow a leader, a Vagabond Wolf bigger than any I've seen. One of our " +
-			"hunters went after it and didn't come back. Find where he fell, in the middle of the hills, and the " +
-			"beast won't be far. Bring it down and I'll give you something from our stores you'll want to keep.";
+		mes "The wolves of Wolfrun Hills follow a leader, an old she-wolf bigger than any I've seen, and lately " +
+			"she's gone mad. One of our hunters went after her and didn't come back. She gathers her pack at the " +
+			"standing stones in the north-east, the Howling Crown. Bring her down and I'll give you something from " +
+			"our stores you'll want to keep.";
 		mes "^777777(" + callfunc("F_PowerLine", 20, 25) + ")^000000";
 		break;
 	case 3:
@@ -200,7 +201,7 @@ S_Reward:
 		getitem 60002, 1;	// Growth Shard
 		break;
 	case 2:
-		mes "So the beast is dead, and our hunter can rest. He'd want you to have this.";
+		mes "So she's beaten, and our hunter can rest. He'd want you to have this.";
 		getexp 5000, 3500;
 		callfunc "F_QuestReward", 90003, 1, 20;
 		break;
@@ -230,28 +231,18 @@ OnInit:
 	end;
 }
 
-// The Pack Leader: where the camp's hunter fell, a player on the quest can draw out the Pack Leader with its pack.
+// The Pack Leader: where the camp's hunter fell, on the way to the Howling Crown, where she gathers her pack
+// (npc/custom/act1.txt and wolfrun_hills.txt).
 a1_fild03,140,215,4	script	Fallen Hunter	4_M_DSTMANDEAD,{
-	if (checkquest(90003) != 1 || checkquest(90003, HUNTING) == 2) {
-		mes "A hunter from the camp lies here, torn by wolves.";
-		close;
+	mes "A hunter from the camp lies here, torn by wolves.";
+	if (checkquest(90003) == 1 && checkquest(90003, HUNTING) != 2) {
+		mes "The tracks around him are huge, and they all lead north-east, toward the standing stones of the " +
+			"Howling Crown. The Pack Leader comes back there every quarter of an hour or so.";
+		viewpoint 1, 230, 262, 1, 0xFFE070;
 	}
-	if (.Leader && unitexists(.Leader)) {
-		mes "The pack leader is already close. You can hear it.";
-		close;
-	}
-	mes "A hunter from the camp lies here, torn by wolves. The tracks around him are fresh, and huge.";
-	next;
-	if (select("Wait for the wolves:Leave") == 2)
-		close;
-	close2;
-	// It brings its own pack (db/import/mob_skill_db.txt).
-	monster "a1_fild03", 140, 220, "--ja--", 31002, 1;
-	.Leader = $@mobid[0];
-	unittalk .Leader, "Pack Leader : Awoooo!";
-	end;
+	close;
 
-// A "!" and a minimap dot lead a player on the quest to the hunter until the Pack Leader is dead.
+// A "!" and a minimap dot lead a player on the quest to the hunter until the Pack Leader is beaten.
 OnInit:
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90003) == 1 && checkquest(90003, HUNTING) != 2";
 	end;

@@ -184,6 +184,16 @@ class AreaPowerTests(unittest.TestCase):
         self.assertTrue(all(len(line.expandtabs(4)) <= 120 for line in lines))
         self.assertTrue(lines[-1].endswith('1199;'))
 
+    def test_area_power_should_cover_every_act_map_when_given_the_spawn_lines(self):
+        spawned = set()
+        for path in (areas.ROOT / 'npc/custom').glob('*.txt'):
+            spawned.update(m.group(1) for m in areas.SPAWN.finditer(path.read_text(encoding='utf-8', errors='replace'))
+                           if areas.ACT_MAP.match(m.group(1)))
+        written = areas.OUT.read_text(encoding='utf-8')
+
+        missing = sorted(name for name in spawned if f'$@MapPower_{name} =' not in written)
+        self.assertEqual(missing, [], 'rerun python deploy/power/areas.py')
+
 
 if __name__ == '__main__':
     unittest.main()

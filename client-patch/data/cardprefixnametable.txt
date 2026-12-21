@@ -1670,6 +1670,7 @@
 63836#Regal#
 63837#Howling#
 63838#Ursine#
+63219#Matriarch's#
 63839#Coiled#
 63840#Scrounging#
 63841#Soaring#
@@ -2892,6 +2893,7 @@
 73216#Reef#
 73217#Waterlogged#
 73218#Coralback#
+73219#Matriarch's#
 73786#Barkskin#
 73787#Lost#
 73788#Graveborn#

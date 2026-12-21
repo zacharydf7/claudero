@@ -183,13 +183,12 @@
 31172,Crypt Warden@NPC_DARKNESSATTACK,attack,190,3,1000,0,5000,yes,target,always,0,,,,,,,
 31172,Crypt Warden@NPC_SUMMONSLAVE,attack,196,3,10000,0,600000,no,self,myhpltmaxrate,50,31071,,,,,,
 
-// Act 1's Pack Leader (db/import/mob_db.yml): the Vagabond Wolf's attacks, four Hill Wolves on spawn and one howl for
-// two more at half HP. No teleport when it can't reach its attacker, and no refills.
+// Act 1's Pack Leader (db/import/mob_db.yml): the Vagabond Wolf's attacks, and bleeding bites in her last stand below
+// 30% HP. Her howls and wolf waves are in npc/custom/wolfrun_hills.txt. No teleport when she can't reach her attacker.
 31002,Pack Leader@NPC_COMBOATTACK,attack,171,1,500,700,5000,no,target,always,0,,,,,,6,
 31002,Pack Leader@NPC_EMOTION,chase,197,1,2000,0,5000,yes,self,always,0,27,,,,,,
 31002,Pack Leader@NPC_GROUNDATTACK,attack,185,3,500,500,5000,no,target,always,0,,,,,,6,
-31002,Pack Leader@NPC_SUMMONSLAVE,idle,196,4,10000,0,0,no,self,onspawn,0,31153,,,,,27,
-31002,Pack Leader@NPC_SUMMONSLAVE,anytarget,196,2,10000,1000,600000,no,self,myhpltmaxrate,50,31153,,,,,27,
+31002,Pack Leader@NPC_BLEEDING,attack,660,2,2000,0,3000,yes,target,myhpltmaxrate,30,,,,,,,
 
 // Act 1's side quests (db/import/mob_db.yml): the Den Thief brings three Smokies, and the Grave Warden curses and
 // strikes with undead power, like the Wraith.
@@ -538,20 +537,27 @@
 31151,Delver Foreman@NPC_SUMMONSLAVE,anytarget,196,2,10000,1000,600000,no,self,myhpltmaxrate,50,31147,,,,,,
 31152,Brood Queen@NPC_STUNATTACK,attack,179,2,1000,0,5000,yes,target,always,0,,,,,,,
 31152,Brood Queen@NPC_SUMMONSLAVE,attack,196,3,10000,0,30000,no,self,slavele,1,31145,31145,31146,,,,
-// Wolfrun Hills' monsters (npc/custom/act1.txt).
+// Wolfrun Hills' and Adderstone Gulch's monsters (npc/custom/act1.txt). Hill Wolves howl as they give chase, Crag
+// Condors leap back out of reach after a strike, Poachers set snares and run for camp below 30% HP, and Cave Bears roar.
+31153,Hill Wolf@NPC_EMOTION,chase,197,1,300,0,30000,yes,self,always,0,27,,,,,,1017
 31154,Cave Bear@NPC_STUNATTACK,attack,179,1,500,0,5000,yes,target,always,0,,,,,,,
 31154,Cave Bear@NPC_STUNATTACK,angry,179,1,500,0,5000,yes,target,always,0,,,,,,,
+31154,Cave Bear@NPC_EMOTION,attack,197,1,500,0,30000,yes,self,always,0,6,,,,,,1020
 31155,Rock Adder@NPC_POISON,attack,176,1,1000,0,5000,no,target,always,0,,,,,,,
 31156,Scrub Raccoon@TF_THROWSTONE,attack,152,1,2000,0,5000,yes,target,always,0,,,,,,,
 31156,Scrub Raccoon@NPC_GUIDEDATTACK,attack,172,1,5000,0,5000,no,target,always,0,,,,,,,
 31157,Crag Condor@NPC_WINDATTACK,attack,187,1,1000,0,5000,yes,target,always,0,,,,,,,
 31157,Crag Condor@NPC_WINDATTACK,angry,187,1,1000,0,5000,yes,target,always,0,,,,,,,
+31157,Crag Condor@TF_BACKSLIDING,attack,150,1,3000,0,3000,yes,self,always,0,,,,,,,
 31158,Poacher@AC_DOUBLE,attack,46,3,1000,0,5000,yes,target,always,0,,,,,,,
 31158,Poacher@AC_DOUBLE,angry,46,3,1000,0,5000,yes,target,always,0,,,,,,,
-// Wolfrun Hills' rare monsters (npc/custom/act1.txt).
+31158,Poacher@HT_ANKLESNARE,attack,117,1,300,0,15000,yes,target,always,0,,,,,,,
+31158,Poacher@NPC_EMOTION,attack,197,1,500,0,30000,yes,self,always,0,1,,,,,,1018
+31158,Poacher@NPC_RUN,attack,354,1,10000,0,30000,yes,self,myhpltmaxrate,30,,,,,,,1019
+// Wolfrun Hills' mini-bosses (npc/custom/act1.txt). The Poacher Chief's whistle and net and Old Greyback's roar and
+// call for Cave Bears are in npc/custom/wolfrun_hills.txt.
 31160,Poacher Chief@NPC_SLEEPATTACK,attack,182,2,500,0,5000,yes,target,always,0,,,,,,,
 31160,Poacher Chief@NPC_SLEEPATTACK,angry,182,2,500,0,5000,yes,target,always,0,,,,,,,
-31160,Poacher Chief@NPC_SUMMONSLAVE,anytarget,196,2,10000,1000,600000,no,self,myhpltmaxrate,50,31158,,,,,,
 31161,Old Greyback@NPC_STUNATTACK,attack,179,2,500,0,5000,yes,target,always,0,,,,,,,
 31161,Old Greyback@NPC_STUNATTACK,angry,179,2,500,0,5000,yes,target,always,0,,,,,,,
 31161,Old Greyback@LK_CONCENTRATION,attack,357,1,10000,0,600000,yes,self,myhpltmaxrate,30,,,,,,,
@@ -1986,6 +1992,9 @@
 31136,Rootworm@NPC_GUIDEDATTACK,attack,172,1,5000,0,5000,no,target,always,0,,,,,,,
 31143,Brood Worker@NPC_GUIDEDATTACK,attack,172,1,5000,0,5000,no,target,always,0,,,,,,,
 31153,Hill Wolf@NPC_GUIDEDATTACK,attack,172,1,5000,0,5000,no,target,always,0,,,,,,,
+31154,Cave Bear@NPC_GUIDEDATTACK,attack,172,1,5000,0,5000,no,target,always,0,,,,,,,
+31154,Cave Bear@NPC_GUIDEDATTACK,angry,172,1,5000,0,5000,no,target,always,0,,,,,,,
+31155,Rock Adder@NPC_GUIDEDATTACK,attack,172,1,5000,0,5000,no,target,always,0,,,,,,,
 31162,Bog Rat@NPC_GUIDEDATTACK,attack,172,1,5000,0,5000,no,target,always,0,,,,,,,
 
 // Emberfall (npc/custom/act1.txt)

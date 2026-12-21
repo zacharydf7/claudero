@@ -41,6 +41,7 @@ a1_ember02	mapflag	loadevent
 a1_ember03	mapflag	loadevent
 a1_fild05	mapflag	loadevent
 a1_fild06	mapflag	loadevent
+a1_fild07	mapflag	loadevent
 
 //===== Warps ================================================
 // Each warp sits where the original map's own warp was, with the same size, so every exit the minimaps mark leads
@@ -74,6 +75,10 @@ a1_fild03,284,108,0	warp	a1_fild03_fild04	2,7,a1_fild04,22,200
 a1_fild04,16,200,0	warp	a1_fild04_fild03	3,3,a1_fild03,278,108
 a1_fild03,134,16,0	warp	a1_fild03_fild04b	5,2,a1_fild04,164,20
 a1_fild04,163,17,0	warp	a1_fild04_fild03b	5,2,a1_fild03,134,19
+// Adderstone Gulch opens off a trail in the hills' west, where the original has no exit. Its own way out sits where
+// the original's south exit was.
+a1_fild03,50,124,0	warp	a1_fild03_fild07	1,2,a1_fild07,69,28
+a1_fild07,69,23,0	warp	a1_fild07_fild03	1,1,a1_fild03,54,124
 a1_fild01,160,16,0	warp	a1_fild01_fild04	4,2,a1_fild04,280,379
 a1_fild04,280,382,0	warp	a1_fild04_fild01	4,2,a1_fild01,160,19
 a1_fild04,382,290,0	warp	a1_fild04_dun01	2,5,a1_dun01,40,20
@@ -249,21 +254,32 @@ a1_den,0,0	boss_monster	Amber Egg Sac	31150,1,900000
 a1_den,60,65,12,12	boss_monster	Delver Foreman	31151,1,600000
 a1_den,0,0	boss_monster	Brood Queen	31152,1,1350000,450000
 
-// Wolfrun Hills (18-24): its own monsters (db/import/mob_db.yml), the beasts of the rocky hills and the poachers who
-// hunt them. Hill Wolves come to the aid of their own kind and Scrub Raccoons throw stones; Cave
-// Bears stun, Rock Adders poison and Crag Condors strike with the wind; Poachers shoot from range, and the Cairn
-// Golems stand slow and hard as rock. Two rare ones respawn slowly: the Poacher Chief every 10 minutes and
-// Old Greyback every 15. The hills' boss, the Pack Leader, comes every 15 to 20 minutes.
-a1_fild03,0,0	monster	Hill Wolf	31153,25
-a1_fild03,0,0	monster	Cave Bear	31154,10
-a1_fild03,0,0	monster	Rock Adder	31155,15
-a1_fild03,0,0	monster	Scrub Raccoon	31156,18
-a1_fild03,0,0	monster	Crag Condor	31157,12
-a1_fild03,0,0	monster	Poacher	31158,10
-a1_fild03,0,0	monster	Cairn Golem	31159,8
-a1_fild03,220,125,15,15	boss_monster	Poacher Chief	31160,1,600000
-a1_fild03,0,0	boss_monster	Old Greyback	31161,1,900000
-a1_fild03,0,0	boss_monster	Pack Leader	31002,1,900000,300000
+// Wolfrun Hills (20-26): its own monsters (db/import/mob_db.yml), the beasts of the rocky hills and the poachers who
+// hunt them, each kind in its own part of the hills (#202). Hill Wolves run the western slopes and the middle, and
+// come to the aid of their own kind; Crag Condors nest on the northern crags and the eastern ridge, and leap back
+// after they strike; Poachers camp in the south-east and set snares along the trails; Cave Bears den in the southern
+// bowl and stun; and Cairn Golems stand slow and hard as rock among the western cairns, shrugging off every status.
+// Two rare ones respawn slowly: the Poacher Chief, at his camp, every 10 minutes and Old Greyback, in the bears'
+// bowl, every 15. The hills' boss, the Pack Leader, comes to the Howling Crown in the north-east every 15 to 20
+// minutes. Their tricks are in wolfrun_hills.txt.
+a1_fild03,82,285,18,50	monster	Hill Wolf	31153,25
+a1_fild03,150,225,45,15	monster	Hill Wolf	31153,30
+a1_fild03,40,195,18,15	monster	Hill Wolf	31153,15
+a1_fild03,190,340,22,45	monster	Crag Condor	31157,25
+a1_fild03,245,150,20,15	monster	Crag Condor	31157,15
+a1_fild03,220,122,18,12	monster	Poacher	31158,25
+a1_fild03,165,182,22,12	monster	Poacher	31158,15
+a1_fild03,125,65,35,30	monster	Cave Bear	31154,35
+a1_fild03,75,125,25,22	monster	Cairn Golem	31159,20
+a1_fild03,140,150,25,15	monster	Cairn Golem	31159,10
+a1_fild03,220,122,8,6	boss_monster	Poacher Chief	31160,1,600000
+a1_fild03,130,50,8,8	boss_monster	Old Greyback	31161,1,900000
+a1_fild03,230,258,10,10	boss_monster	Pack Leader	31002,1,900000,300000
+
+// Adderstone Gulch (18-19, #202): a rocky canyon off the hills' west, where the Scrub Raccoons, which throw stones,
+// and the Rock Adders, which poison, moved from the hills. Raccoons keep to the west and adders to the east.
+a1_fild07,80,150,65,130	monster	Scrub Raccoon	31156,35
+a1_fild07,218,150,67,130	monster	Rock Adder	31155,35
 
 // Haunted Woods (18-28): official monsters retuned to the woods, with new names, elements and behaviors
 // (db/import/mob_db.yml). Ghost Wolves hunt in packs of three and Grave Spores grow in clusters, each kept to a
@@ -387,13 +403,14 @@ a1_ember03,212,30,6,6	boss_monster	Heartfire	31503,1,1800000,900000
 
 OnInit:
 	setarray $@A1Maps$, "a1_camp", "a1_fild01", "a1_fild02", "a1_den", "a1_fild03", "a1_fild04", "a1_dun01", "a1_dun02",
-		"a1_dun03", "a1_dun04", "a1_ember01", "a1_ember02", "a1_ember03", "a1_fild05", "a1_fild06";
+		"a1_dun03", "a1_dun04", "a1_ember01", "a1_ember02", "a1_ember03", "a1_fild05", "a1_fild06", "a1_fild07";
 	setarray $@A1Names$, "Hunter's Rest", "Greenwood Road", "Spore Hollow", "Rotwood Den", "Wolfrun Hills",
 		"Haunted Woods", "Moonlit Hollows F1", "Moonlit Hollows F2", "Moonlit Hollows F3", "Moonlit Hollows F4",
-		"Emberfall Road", "Emberfall Hollow", "Forgefall Crater", "Fallowfield Farms", "Mossgate Gardens";
+		"Emberfall Road", "Emberfall Hollow", "Forgefall Crater", "Fallowfield Farms", "Mossgate Gardens",
+		"Adderstone Gulch";
 	// 0 for the camp, which has no monsters.
-	setarray $@A1MinLevel, 0, 1, 12, 15, 18, 18, 16, 28, 28, 32, 105, 106, 107, 2, 13;
-	setarray $@A1MaxLevel, 0, 12, 19, 20, 24, 28, 24, 29, 32, 36, 107, 109, 109, 9, 17;
+	setarray $@A1MinLevel, 0, 1, 12, 15, 20, 18, 16, 28, 28, 32, 105, 106, 107, 2, 13, 18;
+	setarray $@A1MaxLevel, 0, 12, 19, 20, 26, 28, 24, 29, 32, 36, 107, 109, 109, 9, 17, 19;
 	// The quest a character must have finished to travel to an area, 0 for none (F_ActLocked in acts.txt): Emberfall
 	// opens with the Valkyrie Queen's, and Forgefall Crater with Where the Fire Fell.
 	setarray $@A1Unlock[10], 90404, 90404, 91021;
@@ -401,9 +418,9 @@ OnInit:
 	// keep the ones they found): the map and where travel lands, next to its stone.
 	setarray $@A1WaypointMaps$, "a1_camp", "a1_fild02", "a1_fild03", "a1_fild04", "a1_dun02", "a1_fild01", "a1_den",
 		"a1_dun01", "a1_dun03", "a1_dun04", "a1_ember01", "a1_ember02", "a1_ember03", "a1_fild05",
-		"a1_fild06";
-	setarray $@A1WaypointX, 66, 375, 90, 22, 214, 28, 36, 44, 281, 160, 53, 375, 48, 354, 42;
-	setarray $@A1WaypointY, 129, 201, 371, 202, 195, 70, 162, 19, 19, 38, 347, 201, 47, 309, 236;
+		"a1_fild06", "a1_fild07";
+	setarray $@A1WaypointX, 66, 375, 90, 22, 214, 28, 36, 44, 281, 160, 53, 375, 48, 354, 42, 72;
+	setarray $@A1WaypointY, 129, 201, 371, 202, 195, 70, 162, 19, 19, 38, 347, 201, 47, 309, 236, 33;
 	end;
 
 // The camp's cave opens once the account has been in the Moonlit Hollows.
@@ -415,11 +432,12 @@ OnPCLoadMapEvent:
 
 // F_A1BowKill (a kill hook, killhook.txt): the Hill Wolves of Wolfrun Hills now and then drop the Forest Hunter's
 // Recurve, the bow that goes with the Pack Leader's Ulle's Cap (deploy/uniques/spec.py). The killer and each party
-// member on the map roll for their own bow.
+// member on the map roll for their own bow. The chance went from 6 to 2 when the hills' wolves went from 25 to 70
+// (#202), so the bows come about as often as before.
 function	script	F_A1BowKill	{
 	if (getarg(0) != 31153 || strcharinfo(3) != "a1_fild03")
 		return;
-	.@chance = 6;	// out of 10000
+	.@chance = 2;	// out of 10000
 	for (.@i = 0; .@i < getarg(5); .@i++) {
 		if (rand(10000) >= .@chance)
 			continue;
@@ -451,6 +469,7 @@ a1_ember02,375,204,4	duplicate(Waypoint)	Waypoint#11	1_JOURNEY_STONE_F,3,3
 a1_ember03,48,50,4	duplicate(Waypoint)	Waypoint#12	1_JOURNEY_STONE_D,3,3
 a1_fild05,354,313,4	duplicate(Waypoint)	Waypoint#13	1_JOURNEY_STONE_F,3,3
 a1_fild06,42,240,4	duplicate(Waypoint)	Waypoint#14	1_JOURNEY_STONE_F,3,3
+a1_fild07,72,36,4	duplicate(Waypoint)	Waypoint#15	1_JOURNEY_STONE_F,3,3
 
 //===== Prontera =============================================
 

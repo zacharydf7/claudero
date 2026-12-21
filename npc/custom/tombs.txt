@@ -24,7 +24,7 @@ OnInit:
 	setarray .Cost31150, 60045, 15;	// Amber Egg Sac
 	setarray .Cost31151, 60046, 10;	// Delver Foreman
 	setarray .Cost31152, 60047, 20;	// Brood Queen
-	// a1_fild03: Condor Plume, Bear Sinew, Cairn Shard
+	// a1_fild03: Crag Plume, Bear Sinew, Cairn Shard
 	setarray .Cost31160, 60050, 10;	// Poacher Chief
 	setarray .Cost31161, 60049, 15;	// Old Greyback
 	setarray .Cost31002, 60048, 15;	// Pack Leader

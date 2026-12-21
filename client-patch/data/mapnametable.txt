@@ -1740,4 +1740,5 @@ a3_tide01.rsw#Rotmire Mangrove#
 a3_tide02.rsw#Stormtide Coast#
 a1_fild05.rsw#Fallowfield Farms#
 a1_fild06.rsw#Mossgate Gardens#
+a1_fild07.rsw#Adderstone Gulch#
 // --- End of custom maps ---

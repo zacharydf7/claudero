@@ -47,7 +47,7 @@
      "giver": "Camp Elder",
      "place": "Hunter's Rest",
      "area": "Wolfrun Hills",
-     "description": "A huge Vagabond Wolf leads the packs of Wolfrun Hills. Find the camp hunter it killed, near the middle of the hills, to draw it out. Defeat it, then return to the Camp Elder.",
+     "description": "An old she-wolf, driven mad, leads the packs of Wolfrun Hills. She gathers them at the Howling Crown, the ring of standing stones in the north-east of the hills, every quarter of an hour or so. Defeat her, then return to the Camp Elder.",
      "targets": [
       {
        "count": 1,
@@ -1089,6 +1089,246 @@
      "description": "Defeat the Headless Horseman during a Witching Hour, then return to the stablehand by the north entrance of the Haunted Woods.",
      "targets": [],
      "items": [],
+     "counters": []
+    },
+    {
+     "id": 91053,
+     "title": "The Wolfrun Hunt: Thin and Desperate",
+     "kind": "side",
+     "daily": false,
+     "giver": "Ranger Captain",
+     "place": "Wolfrun Hills",
+     "area": "Wolfrun Hills",
+     "description": "The ranger captain at the outpost in the north-west of Wolfrun Hills wants to know why the wolves have turned on travelers. Defeat 15 Hill Wolves, then return to her.",
+     "targets": [
+      {
+       "count": 15,
+       "mob": 31153
+      }
+     ],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 91054,
+     "title": "The Wolfrun Hunt: Snares",
+     "kind": "side",
+     "daily": false,
+     "giver": "Ranger Captain",
+     "place": "Wolfrun Hills",
+     "area": "Wolfrun Hills",
+     "description": "Someone has been trapping the hills. Bring the ranger captain 10 Snare Wires from the Poachers.",
+     "targets": [],
+     "items": [
+      [
+       60377,
+       10
+      ]
+     ],
+     "counters": []
+    },
+    {
+     "id": 91055,
+     "title": "The Wolfrun Hunt: The Old Cairn",
+     "kind": "side",
+     "daily": false,
+     "giver": "Ranger Captain",
+     "place": "Wolfrun Hills",
+     "area": "Wolfrun Hills",
+     "description": "Defeat 10 Cairn Golems in the cairn fields in the south-west, and read the old cairn's inscription. Then return to the ranger captain.",
+     "targets": [
+      {
+       "count": 10,
+       "mob": 31159
+      }
+     ],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 91056,
+     "title": "The Wolfrun Hunt: Greyback's Cave",
+     "kind": "side",
+     "daily": false,
+     "giver": "Ranger Captain",
+     "place": "Wolfrun Hills",
+     "area": "Wolfrun Hills",
+     "description": "Defeat Old Greyback in the south of the hills and search its den, by the pines. Then return to the ranger captain.",
+     "targets": [
+      {
+       "count": 1,
+       "mob": 31161
+      }
+     ],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 91057,
+     "title": "The Wolfrun Hunt: The Chief's Bounty",
+     "kind": "side",
+     "daily": false,
+     "giver": "Ranger Captain",
+     "place": "Wolfrun Hills",
+     "area": "Wolfrun Hills",
+     "description": "Defeat the Poacher Chief at his camp in the south-east and search the strongbox in his tent. Then return to the ranger captain.",
+     "targets": [
+      {
+       "count": 1,
+       "mob": 31160
+      }
+     ],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 91058,
+     "title": "The Wolfrun Hunt: The Wolf Den",
+     "kind": "side",
+     "daily": false,
+     "giver": "Ranger Captain",
+     "place": "Wolfrun Hills",
+     "area": "Wolfrun Hills",
+     "description": "Fight through the wolf trails: defeat 20 Hill Wolves. Then return to the ranger captain.",
+     "targets": [
+      {
+       "count": 20,
+       "mob": 31153
+      }
+     ],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 91059,
+     "title": "The Wolfrun Hunt: The Howling Crown",
+     "kind": "side",
+     "daily": false,
+     "giver": "Ranger Captain",
+     "place": "Wolfrun Hills",
+     "area": "Wolfrun Hills",
+     "description": "Defeat the Pack Leader at the Howling Crown, the ring of standing stones in the north-east of the hills, and decide what to do with her. Then return to the ranger captain.",
+     "targets": [
+      {
+       "count": 1,
+       "mob": 31002
+      }
+     ],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 91060,
+     "title": "Snares and Snarls",
+     "kind": "side",
+     "daily": false,
+     "giver": "Ranger Scout",
+     "place": "Wolfrun Hills",
+     "area": "Wolfrun Hills",
+     "description": "Break 15 poacher snares in Wolfrun Hills: the ones set along the trails between the middle of the hills and the poacher camp, the hidden ones that catch you as you walk, or the snare lines of a Moonrise Hunt. Then return to the ranger scout in the middle of the hills.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A1Snares",
+       "count": 15,
+       "label": "snares",
+       "bits": false
+      }
+     ]
+    },
+    {
+     "id": 91061,
+     "title": "The Lost Pups",
+     "kind": "side",
+     "daily": false,
+     "giver": "Wren",
+     "place": "Wolfrun Hills",
+     "area": "Wolfrun Hills",
+     "description": "Free 5 wolf pups in Wolfrun Hills: from the snares you come across, the cages at the poacher camp once you've beaten the Poacher Chief, or the cages of a Moonrise Hunt. Then return to Wren at the outpost.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A1Pups",
+       "count": 5,
+       "label": "pups",
+       "bits": false
+      }
+     ]
+    },
+    {
+     "id": 91062,
+     "title": "Stones of the Fallen",
+     "kind": "side",
+     "daily": false,
+     "giver": "Stonecutter",
+     "place": "Wolfrun Hills",
+     "area": "Wolfrun Hills",
+     "description": "Rebuild the 5 fallen cairns in Wolfrun Hills, each with 3 Cairn Shards from the Cairn Golems. Then return to the Stonecutter at the outpost.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A1Cairns",
+       "count": 5,
+       "label": "cairns",
+       "bits": true
+      }
+     ]
+    },
+    {
+     "id": 91063,
+     "title": "Feathers on the Wind",
+     "kind": "side",
+     "daily": false,
+     "giver": "Fletcher",
+     "place": "Wolfrun Hills",
+     "area": "Wolfrun Hills",
+     "description": "Bring the Fletcher at the outpost 20 Crag Plumes from the Crag Condors.",
+     "targets": [],
+     "items": [
+      [
+       60050,
+       20
+      ]
+     ],
+     "counters": []
+    },
+    {
+     "id": 91064,
+     "title": "A Bear's Winter",
+     "kind": "side",
+     "daily": false,
+     "giver": "Old Trapper",
+     "place": "Wolfrun Hills",
+     "area": "Wolfrun Hills",
+     "description": "Pull 5 Poacher's Arrows from Cave Bears, then defeat Old Greyback without its roar stunning you. Then return to the old trapper by the bear cave in the south of the hills.",
+     "targets": [],
+     "items": [
+      [
+       60383,
+       5
+      ]
+     ],
+     "counters": []
+    },
+    {
+     "id": 91065,
+     "title": "The Chief's Ledger",
+     "kind": "side",
+     "daily": false,
+     "giver": "Game Warden",
+     "place": "Wolfrun Hills",
+     "area": "Wolfrun Hills",
+     "description": "Defeat the Poacher Chief 3 times and bring the Game Warden at the outpost the 3 pages torn from his ledger.",
+     "targets": [],
+     "items": [
+      [
+       60382,
+       3
+      ]
+     ],
      "counters": []
     }
    ],

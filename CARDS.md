@@ -552,13 +552,14 @@ Haunted Woods' cards were already at this level and didn't change. The other act
 | Brood Queen (chase) | Rotwood Den | Footgear | Max HP +12%; Max SP +12%; When hit, 10% chance to Stun the attacker |
 | Hill Wolf (chase) | Wolfrun Hills | Weapon | Damage against Brute monsters and Doram players +30%; HIT +10 |
 | Cave Bear | Wolfrun Hills | Armor | VIT +5; Max HP +10% |
-| Rock Adder | Wolfrun Hills | Garment | Immune to Poison; FLEE +15 |
-| Scrub Raccoon | Wolfrun Hills | Footgear | AGI +3; LUK +5; Enables Stone Fling |
+| Rock Adder | Adderstone Gulch | Garment | Immune to Poison; FLEE +15 |
+| Scrub Raccoon | Adderstone Gulch | Footgear | AGI +3; LUK +5; Enables Stone Fling |
 | Crag Condor | Wolfrun Hills | Headgear | HIT +10; Damage taken from Wind attacks -20%; DEX +2 |
 | Poacher (chase) | Wolfrun Hills | Accessory | DEX +3; Ranged physical damage +12%; Double Strafe damage +25% |
 | Cairn Golem | Wolfrun Hills | Shield | DEF +6; Max HP +8% |
 | Poacher Chief | Wolfrun Hills | Weapon | ATK +25; DEX +4; 15% chance to put the target to Sleep on attack |
 | Old Greyback | Wolfrun Hills | Armor | Max HP +12%; Damage taken from Brute monsters -20%; When hit, 5% chance to gain ATK +20% for 10 seconds |
+| Pack Leader | Wolfrun Hills | Garment | STR +4; FLEE +10; Damage against Brute monsters and Doram players +20% |
 | Pale Newt | Moonlit Hollows | Weapon | ATK +15; 15% chance to Poison the target on attack; HIT +5 |
 | Bog Rat | Moonlit Hollows | Footgear | AGI +4; FLEE +10 |
 | Moon Jelly | Moonlit Hollows | Headgear | Resistance to Sleep +60%; Max SP +10%; INT +2 |

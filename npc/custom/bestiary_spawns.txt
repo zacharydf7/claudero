@@ -18,8 +18,8 @@ OnInit:
 		31432, 1094, 2905, 31011, 31100, 31148, 31155, 31427, 1048, 3502, 31009, 31101, 31142, 31149,
 		31151, 31153, 31429, 1051, 1174, 2632, 2633, 2634, 2645, 31081, 31102, 31157, 31164, 31428,
 		1175, 2638, 31010, 31103, 31152, 31154, 31158, 1018, 1055, 2406, 2741, 2863, 31104, 31160,
-		31165, 1005, 2833, 31002, 31007, 31012, 31105, 31159, 31161, 31433, 1019, 1103, 2718, 2878,
-		31106, 31116, 1077, 2705, 31107, 31109, 31115, 31430, 1076, 1089, 31108, 31110, 1053, 1097,
+		31165, 1005, 2833, 31007, 31012, 31105, 31159, 31161, 31433, 1019, 1103, 2718, 2878, 31106,
+		31116, 1077, 2705, 31002, 31107, 31109, 31115, 31430, 1076, 1089, 31108, 31110, 1053, 1097,
 		31067, 31082, 31083, 31111, 31112, 1056, 1060, 2654, 2884, 31066, 31071, 1031, 1054, 2701,
 		2702, 2703, 31068, 31113, 1093, 1105, 2857, 31069, 31070, 31170, 1128, 1160, 2800, 31171,
 		1095, 2902, 31072, 31073, 31173, 1028, 1033, 1068, 1185, 2648, 2649, 2839, 2840, 31168,
@@ -216,14 +216,14 @@ OnInit:
 	$@BestMaps$[31147] = " a1_den ";
 	$@BestMaps$[31150] = " a1_den ";
 	$@BestRare[31150] = 1;
-	$@BestMaps$[31156] = " a1_fild03 ";
+	$@BestMaps$[31156] = " a1_fild07 ";
 	$@BestMaps$[31163] = " a1_dun01 ";
 	$@BestMaps$[1094] = " gef_fild01 prt_fild00 prt_fild04 a1_rift012 a1_rift016 a1_rift023 a1_rift041 ";
 	$@BestMaps$[2905] = " prt_fild04 a1_rift023 ";
 	$@BestMaps$[31011] = " a1_dun01 ";
 	$@BestMaps$[31100] = " a1_fild04 ";
 	$@BestMaps$[31148] = " a1_den ";
-	$@BestMaps$[31155] = " a1_fild03 ";
+	$@BestMaps$[31155] = " a1_fild07 ";
 	$@BestMaps$[1048] = " prt_sewb1 prt_sewb2 prt_sewb3 prt_sewb4 gef_fild05 prt_fild05 a1_rift004 a1_rift013 a1_rift024 a1_rift036 a1_rift056 a1_rift082 ";
 	$@BestMaps$[3502] = " lasa_fild02 ";
 	$@BestMaps$[31009] = " a1_dun01 ";
@@ -263,8 +263,6 @@ OnInit:
 	$@BestMaps$[31165] = " a1_dun01 ";
 	$@BestMaps$[1005] = " anthell01 anthell02 mjo_dun01 moc_pryd01 orcsdun01 pay_dun00 prt_sewb1 prt_sewb2 prt_sewb3 a1_rift013 a1_rift024 a1_rift026 a1_rift027 a1_rift031 a1_rift032 a1_rift036 a1_rift045 a1_rift065 ";
 	$@BestMaps$[2833] = " prt_sewb1 a1_rift013 ";
-	$@BestMaps$[31002] = " a1_fild03 ";
-	$@BestBoss[31002] = 1;
 	$@BestMaps$[31007] = " a1_dun01 ";
 	$@BestMaps$[31012] = " a1_dun01 ";
 	$@BestBoss[31012] = 1;
@@ -279,6 +277,8 @@ OnInit:
 	$@BestMaps$[31106] = " a1_fild04 ";
 	$@BestMaps$[1077] = " gef_dun00 prt_sewb3 mjolnir_06 a1_rift036 a1_rift047 a1_rift067 a1_rift081 ";
 	$@BestMaps$[2705] = " mjolnir_06 a1_rift047 ";
+	$@BestMaps$[31002] = " a1_fild03 ";
+	$@BestBoss[31002] = 1;
 	$@BestMaps$[31107] = " a1_fild04 ";
 	$@BestMaps$[31109] = " a1_fild04 ";
 	$@BestBoss[31430] = 1;

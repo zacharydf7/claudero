@@ -18,7 +18,7 @@ QuestInfoList[90002] = {
 QuestInfoList[90003] = {
 	Title = "The Pack Leader",
 	Description = {
-		"A huge Vagabond Wolf leads the packs of Wolfrun Hills. Find the camp hunter it killed, near the middle of the hills, to draw it out. Defeat it, then return to the Camp Elder."
+		"An old she-wolf, driven mad, leads the packs of Wolfrun Hills. She gathers them at the Howling Crown, the ring of standing stones in the north-east of the hills, every quarter of an hour or so. Defeat her, then return to the Camp Elder."
 	},
 	Summary = "Wolfrun Hills"
 }
@@ -341,6 +341,97 @@ QuestInfoList[91031] = {
 		"Collect 15 Haunted Gourds from the Pumpkin Wraiths and Jack-o'-Lurkers of the Haunted Woods, and bring them to the pumpkin farmer by the east entrance."
 	},
 	Summary = "Haunted Woods"
+}
+QuestInfoList[91053] = {
+	Title = "The Wolfrun Hunt: Thin and Desperate",
+	Description = {
+		"The ranger captain at the outpost in the north-west of Wolfrun Hills wants to know why the wolves have turned on travelers. Defeat 15 Hill Wolves, then return to her."
+	},
+	Summary = "Wolfrun Hills"
+}
+QuestInfoList[91054] = {
+	Title = "The Wolfrun Hunt: Snares",
+	Description = {
+		"Someone has been trapping the hills. Bring the ranger captain 10 Snare Wires from the Poachers."
+	},
+	Summary = "Wolfrun Hills"
+}
+QuestInfoList[91055] = {
+	Title = "The Wolfrun Hunt: The Old Cairn",
+	Description = {
+		"Defeat 10 Cairn Golems in the cairn fields in the south-west, and read the old cairn's inscription. Then return to the ranger captain."
+	},
+	Summary = "Wolfrun Hills"
+}
+QuestInfoList[91056] = {
+	Title = "The Wolfrun Hunt: Greyback's Cave",
+	Description = {
+		"Defeat Old Greyback in the south of the hills and search its den, by the pines. Then return to the ranger captain."
+	},
+	Summary = "Wolfrun Hills"
+}
+QuestInfoList[91057] = {
+	Title = "The Wolfrun Hunt: The Chief's Bounty",
+	Description = {
+		"Defeat the Poacher Chief at his camp in the south-east and search the strongbox in his tent. Then return to the ranger captain."
+	},
+	Summary = "Wolfrun Hills"
+}
+QuestInfoList[91058] = {
+	Title = "The Wolfrun Hunt: The Wolf Den",
+	Description = {
+		"Fight through the wolf trails: defeat 20 Hill Wolves. Then return to the ranger captain."
+	},
+	Summary = "Wolfrun Hills"
+}
+QuestInfoList[91059] = {
+	Title = "The Wolfrun Hunt: The Howling Crown",
+	Description = {
+		"Defeat the Pack Leader at the Howling Crown, the ring of standing stones in the north-east of the hills, and decide what to do with her. Then return to the ranger captain."
+	},
+	Summary = "Wolfrun Hills"
+}
+QuestInfoList[91060] = {
+	Title = "Snares and Snarls",
+	Description = {
+		"Break 15 poacher snares in Wolfrun Hills: the ones set along the trails between the middle of the hills and the poacher camp, the hidden ones that catch you as you walk, or the snare lines of a Moonrise Hunt. Then return to the ranger scout in the middle of the hills."
+	},
+	Summary = "Wolfrun Hills"
+}
+QuestInfoList[91061] = {
+	Title = "The Lost Pups",
+	Description = {
+		"Free 5 wolf pups in Wolfrun Hills: from the snares you come across, the cages at the poacher camp once you've beaten the Poacher Chief, or the cages of a Moonrise Hunt. Then return to Wren at the outpost."
+	},
+	Summary = "Wolfrun Hills"
+}
+QuestInfoList[91062] = {
+	Title = "Stones of the Fallen",
+	Description = {
+		"Rebuild the 5 fallen cairns in Wolfrun Hills, each with 3 Cairn Shards from the Cairn Golems. Then return to the Stonecutter at the outpost."
+	},
+	Summary = "Wolfrun Hills"
+}
+QuestInfoList[91063] = {
+	Title = "Feathers on the Wind",
+	Description = {
+		"Bring the Fletcher at the outpost 20 Crag Plumes from the Crag Condors."
+	},
+	Summary = "Wolfrun Hills"
+}
+QuestInfoList[91064] = {
+	Title = "A Bear's Winter",
+	Description = {
+		"Pull 5 Poacher's Arrows from Cave Bears, then defeat Old Greyback without its roar stunning you. Then return to the old trapper by the bear cave in the south of the hills."
+	},
+	Summary = "Wolfrun Hills"
+}
+QuestInfoList[91065] = {
+	Title = "The Chief's Ledger",
+	Description = {
+		"Defeat the Poacher Chief 3 times and bring the Game Warden at the outpost the 3 pages torn from his ledger."
+	},
+	Summary = "Wolfrun Hills"
 }
 QuestInfoList[91009] = {
 	Title = "The Stolen Stash",

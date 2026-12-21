@@ -1,0 +1,1284 @@
+//===== Wolfrun Hills ========================================
+//= What happens in Wolfrun Hills (a1_fild03, act1.txt), the hills of wolves and poachers (#202): its bosses' tricks,
+//= the Alpha elites, the Moonrise Hunt and the hills' moments (WolfrunHills below), the ranger captain's Wolfrun Hunt
+//= (seven tasks that end with the Pack Leader), the Quartermaster's gear and Moon Token trades, and the hills' side
+//= quests. The Fletcher's, Game Warden's and Stonecutter's follow-ups are with their first quests in act1_side.txt.
+//= The quests' text is in deploy/client/quests.lua and their kill counts in db/import/quest_db.yml.
+//= deploy/acts/build.py reads the questinfo lines for the portal's Acts page.
+//============================================================
+
+// F_WolfKill (a kill hook, killhook.txt): an Alpha elite drops three Hill Wolf Fangs; the Poacher Chief's fall opens
+// his camp's pup cages for 10 minutes; Old Greyback's counts for A Bear's Winter for whoever its roar never caught; and
+// the Pack Leader's leaves her at the heart of the Howling Crown for everyone there who hasn't yet decided her fate.
+function	script	F_WolfKill	{
+	if (strcharinfo(3) != "a1_fild03")
+		return;
+	.@mob = getarg(0);
+	if (getarg(3) == 1 && getarg(1))
+		makeitem 60376, 3, "this", getarg(1), getarg(2), false, getcharid(0);	// Hill Wolf Fang
+	if (.@mob == 31160) {
+		$@WolfCampOpen = gettimetick(2) + 600;
+		mapannounce "a1_fild03", "The Poacher Chief has fallen, and his keys with him. The pup cages at his camp hang open!",
+			bc_map, 0xDDCC88;
+	}
+	if (.@mob != 31161 && .@mob != 31002)
+		return;
+	for (.@i = 0; .@i < getarg(5); .@i++) {
+		attachrid getelementofarray(getarg(4), .@i);
+		if (.@mob == 31161) {
+			if (checkquest(91064) == 1 && !A1BearDone && F_Have(60383) >= 5 && A1Roared != $@WolfGrey) {
+				A1BearDone = true;
+				questinfo_refresh;
+				dispbottom "Old Greyback is down, and its roar never caught you. The old trapper will want to hear it.",
+					0xDDCC88;
+			}
+		} else if (!WolfChoice) {
+			WolfPackDown = true;
+			cloakoffnpcself "Wounded Matriarch#wh";
+			dispbottom "The Pack Leader drags herself to the heart of the Howling Crown and lies down. Go to her.",
+				0xDDCC88;
+		}
+	}
+	return;
+}
+
+// F_WolfSide: whether the attached player sees the hills' side quests yet.
+function	script	F_WolfSide	{
+	return checkquest(91054) == 2 || BaseLevel >= 20;
+}
+
+// F_WolfSnare: counts a broken snare for Snares and Snarls.
+function	script	F_WolfSnare	{
+	if (checkquest(91060) != 1 || A1Snares >= 15)
+		return;
+	A1Snares++;
+	questinfo_refresh;
+	dispbottom "Snares and Snarls: " + A1Snares + " of 15 snares broken.", 0xDDCC88;
+	return;
+}
+
+// F_WolfPup: counts a freed pup for The Lost Pups.
+function	script	F_WolfPup	{
+	if (checkquest(91061) != 1 || A1Pups >= 5)
+		return;
+	A1Pups++;
+	questinfo_refresh;
+	dispbottom "The Lost Pups: " + A1Pups + " of 5 freed.", 0xDDCC88;
+	return;
+}
+
+// F_MoonCount <pup bit>, <snare bit>: adds the cage or snare line the attached player has cleared to what they've done
+// in this Moonrise Hunt, which earns one Moon Token for 2 pups or 5 snares.
+function	script	F_MoonCount	{
+	.@moon = getvariableofnpc(.MoonEnd, "WolfrunHills");
+	// Its end tells this hunt from the last one. What's been done and paid is saved, so relogging can't repeat it.
+	if (WolfMoon != .@moon) {
+		WolfMoon = .@moon;
+		WolfMoonDone = 0;
+		WolfMoonToken = false;
+	}
+	WolfMoonDone |= getarg(0) | getarg(1);
+	if (WolfMoonToken || (callfunc("F_BitCount", WolfMoonDone & 31) < 2 && callfunc("F_BitCount", WolfMoonDone >> 5) < 5))
+		return;
+	if (!checkweight(60381, 1)) {
+		dispbottom "You've earned a Moon Token, but you can't carry it. Make some room, and you'll get it with the " +
+			"next cage or snare line you clear in this hunt.", 0xFFAA66;
+		return;
+	}
+	WolfMoonToken = true;
+	getitem 60381, 1;
+	dispbottom "A ranger tosses you a Moon Token. The Quartermaster at the outpost takes them in trade.", 0xDDCC88;
+	return;
+}
+
+//===== The hills ============================================
+// One timer, every second, runs the Poacher Chief's whistle and nets, Old Greyback's roar, the Pack Leader's three
+// phases, the Alpha elites and the Moonrise Hunt's packs. Each player gets a moment every 4 to 7 minutes.
+-	script	WolfrunHills	-1,{
+OnInit:
+	.Map$ = "a1_fild03";
+	.NetEvery = 15;	// seconds between the Poacher Chief's nets
+	.RoarEvery = 15;	// seconds between Old Greyback's roars
+	.PounceEvery = 12;	// seconds between the Pack Leader's pounces
+	.PounceHurt = 20;	// the percent of Max HP a pounce takes
+	.HowlEvery = 20;	// seconds between her howls
+	// The ledge she leaps to at 65% HP, and the middle of the Howling Crown she leaps back into
+	.LedgeX = 206;
+	.LedgeY = 290;
+	.CrownX = 230;
+	.CrownY = 262;
+
+	.MoonLasts = 1200;
+	.MoonCages = 5;	// Moon Cage#wh0 to #wh4 below
+	.MoonSnares = 10;	// Snare Line#wh0 to #wh9 below
+	.MoonPoachers = 20;
+	// The hunt's music, and the hills' own (deploy/maps.py) to bring back at its end
+	.MoonBGM$ = "42";
+	.MapBGM$ = "evermore_a1_territory_of_the_wolf";
+	// The two running packs' loops, the west's and the middle and east's, as walkable waypoints 10 steps apart: a walk
+	// can't be longer than 32 steps.
+	setarray .RouteAX, 82, 72, 62, 57, 56, 66, 70, 60, 57, 60, 68, 78, 85, 76, 66, 56, 46, 45, 55, 65, 74, 73, 75, 72,
+		69, 60, 70, 80, 90, 94, 104, 114, 119, 119, 120, 117, 116, 106, 96, 87, 81, 73, 73, 76, 85, 95, 100, 90, 80, 70,
+		61, 56, 56, 56, 57, 62, 72, 82, 88, 84, 82, 87, 88, 88, 88, 83, 79, 88, 87;
+	setarray .RouteAY, 320, 310, 304, 294, 284, 274, 270, 260, 250, 240, 230, 220, 210, 200, 197, 197, 196, 195, 197,
+		197, 189, 179, 169, 159, 149, 140, 138, 134, 124, 126, 134, 138, 148, 158, 160, 150, 140, 140, 150, 160, 170,
+		180, 190, 200, 210, 220, 225, 224, 234, 244, 254, 264, 274, 284, 294, 304, 310, 315, 312, 302, 292, 282, 272,
+		267, 277, 287, 297, 307, 317;
+	setarray .RouteBX, 120, 130, 140, 150, 160, 165, 175, 185, 195, 205, 195, 185, 175, 165, 155, 145, 135, 125, 115,
+		105, 95, 90, 88, 97, 107, 117, 127, 137, 147, 157, 167, 177, 187, 197, 207, 217, 227, 236, 226, 224, 230, 220,
+		210, 200, 190, 180, 170, 160, 150, 140, 130, 120, 110, 100, 90, 89, 92, 102, 112, 122, 132, 142, 152, 162, 172,
+		182, 190, 180, 170, 160, 150, 140, 130, 120;
+	setarray .RouteBY, 225, 220, 210, 217, 226, 230, 224, 216, 215, 225, 215, 207, 198, 192, 202, 205, 207, 197, 193,
+		189, 179, 169, 159, 149, 139, 138, 137, 127, 119, 114, 105, 95, 97, 107, 117, 127, 137, 146, 136, 126, 120, 110,
+		100, 94, 94, 92, 102, 111, 119, 124, 134, 141, 136, 146, 156, 166, 176, 186, 194, 195, 204, 207, 205, 195, 188,
+		178, 180, 180, 190, 197, 205, 207, 215, 222;
+
+	setarray .Rumors$, "Wolves never hunt alone in these hills. Pull one and the rest come running.",
+		"The condors hit and hop back. Don't chase them off a ledge.",
+		"Poachers set snares along the trails. Watch your feet between the camp and the middle of the hills.",
+		"Old Greyback rears up before it roars. Get clear when it stands.",
+		"The Pack Leader wasn't always like this. Something's hurting her.";
+	setarray .Sounds$, "grey_wolf_stand.wav", "se_field_wind_01.wav", "se_field_wind_02.wav", "se_prtbird_01.wav";
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	.@now = gettimetick(2);
+	if (getmapusers(.Map$)) {
+		callsub S_Chief;
+		callsub S_Greyback;
+		callsub S_Leader;
+		if (.@now % 5 == 0)
+			callsub S_Alphas;
+		if (.@now >= .NextSound) {
+			.NextSound = .@now + rand(20, 45);
+			soundeffectall .Sounds$[rand(getarraysize(.Sounds$))], 0, .Map$;
+		}
+	}
+	if (.MoonEnd) {
+		if (.@now >= .MoonEnd)
+			callsub S_MoonEnd;
+		else if (.@now % 2 == 0)
+			callsub S_MoonPacks;
+	}
+	initnpctimer;
+	end;
+
+// S_Chief: the Poacher Chief blows his horn for three Poachers the first time he's in a fight, and every .NetEvery
+// seconds throws a net at his target's spot, which lands a second later and holds everyone within a cell for 3.
+S_Chief:
+	.@last = .Chief;
+	.Chief = callfunc("F_Boss", .Map$, 31160);
+	if (!.Chief)
+		return;
+	getunitdata .Chief, .@chief;
+	if (.Chief != .@last || .@chief[UMOB_HP] <= 0) {
+		.Whistled = false;
+		.Net = 0;
+		.NetAt = 0;
+	}
+	if (.@chief[UMOB_HP] <= 0)
+		return;
+	if (.NetAt && gettimetick(2) >= .NetAt) {
+		.NetAt = 0;
+		specialeffect EF_NPC_WIDEWEB, AREA, "#whnet";
+		.@n = getareaunits(BL_PC, .Map$, .NetX - 1, .NetY - 1, .NetX + 1, .NetY + 1, .@aids);
+		for (.@i = 0; .@i < .@n; .@i++) {
+			attachrid .@aids[.@i];
+			if (Hp) {
+				sc_start SC_ANKLE, 3000, 0, 10000, SCSTART_NOTICKDEF;
+				dispbottom "The Poacher Chief's net pins you down! Step aside when he takes aim.", 0xFFAA66;
+			}
+			detachrid;
+		}
+	}
+	if (!.@chief[UMOB_TARGETID])
+		return;
+	if (!.Whistled) {
+		.Whistled = true;
+		unittalk .Chief, "Poacher Chief : *blows his horn* To me, lads!";
+		callfunc "F_BroodCall", .Chief, .Map$, 31158, 3;
+	}
+	if (++.Net < .NetEvery || getunittype(.@chief[UMOB_TARGETID]) != BL_PC)
+		return;
+	.Net = 0;
+	getmapxy(.@m$, .NetX, .NetY, BL_PC, .@chief[UMOB_TARGETID]);
+	.NetAt = gettimetick(2) + 1;
+	movenpc "#whnet", .NetX, .NetY;
+	specialeffect EF_LOCKON, AREA, "#whnet";
+	unittalk .Chief, "Poacher Chief : Hold still!";
+	return;
+
+// S_Greyback: every .RoarEvery seconds of a fight Old Greyback rears up, and two seconds later roars, stunning
+// everyone within 3 cells for a second. Below half HP it calls two Cave Bears, once. A spawned Greyback keeps its GID
+// when it respawns, so each life gets its own mark, $@WolfGrey (a time stamp taken as each life starts): A1Roared keeps the
+// mark of the last one whose roar caught the player, for A Bear's Winter.
+S_Greyback:
+	.@last = .Grey;
+	.Grey = callfunc("F_Boss", .Map$, 31161);
+	if (!.Grey)
+		return;
+	getunitdata .Grey, .@grey;
+	if (.Grey != .@last || .@grey[UMOB_HP] <= 0) {
+		$@WolfGrey = gettimetick(2);
+		.Roar = 0;
+		.RoarAt = 0;
+		.GreyCalled = false;
+	}
+	if (.@grey[UMOB_HP] <= 0)
+		return;
+	if (.RoarAt && gettimetick(2) >= .RoarAt) {
+		.RoarAt = 0;
+		unittalk .Grey, "Old Greyback : RRRRAAAAAWR!";
+		.@n = getareaunits(BL_PC, .Map$, .@grey[UMOB_X] - 3, .@grey[UMOB_Y] - 3, .@grey[UMOB_X] + 3, .@grey[UMOB_Y] + 3,
+			.@aids);
+		for (.@i = 0; .@i < .@n; .@i++) {
+			attachrid .@aids[.@i];
+			if (Hp) {
+				A1Roared = $@WolfGrey;
+				specialeffect2 EF_BASH;
+				sc_start SC_STUN, 1000, 0, 10000, SCSTART_NOTICKDEF;
+				dispbottom "Old Greyback's roar knocks the wind out of you. Back off when it rears up.", 0xFFAA66;
+			}
+			detachrid;
+		}
+	}
+	if (!.@grey[UMOB_TARGETID])
+		return;
+	if (.@grey[UMOB_HP] * 2 < .@grey[UMOB_MAXHP] && !.GreyCalled) {
+		.GreyCalled = true;
+		callfunc "F_BroodCall", .Grey, .Map$, 31154, 2;
+	}
+	if (++.Roar < .RoarEvery)
+		return;
+	.Roar = 0;
+	.RoarAt = gettimetick(2) + 2;
+	emotion ET_ANGER, .Grey;
+	unittalk .Grey, "Old Greyback : *rears up on its hind legs*";
+	return;
+
+// S_Leader: the Pack Leader's fight in three phases. In the first she pounces on her target's spot a second after
+// crouching, and howls for three Hill Wolves every .HowlEvery seconds unless three of hers still live. At 65% HP she
+// leaps to the ledge above the Crown, out of reach, and sends three waves of four wolves, each 20% stronger, then
+// leaps back down. Below 30% HP she fights on faster, and her bites bleed (mob_skill_db.txt).
+S_Leader:
+	.@last = .Leader;
+	.Leader = callfunc("F_Boss", .Map$, 31002);
+	if (!.Leader)
+		return;
+	getunitdata .Leader, .@pl;
+	if (.Leader != .@last || .@pl[UMOB_HP] <= 0) {
+		callfunc "F_BroodLeft", .@last, true;
+		// One left on the ledge when another takes her place (a gravestone's) gets back her moves and her hurt.
+		if (.OnLedge && .@last && unitexists(.@last)) {
+			setunitdata .@last, UMOB_MODE, .Mode;
+			setunitdata .@last, UMOB_DMGIMMUNE, 0;
+		}
+		.OnLedge = false;
+		.Ledged = false;
+		.LastStand = false;
+		.Pounce = 0;
+		.PounceAt = 0;
+		.HowlAt = 0;
+	}
+	if (.@pl[UMOB_HP] <= 0)
+		return;
+	.@now = gettimetick(2);
+	if (.OnLedge) {
+		callsub S_Ledge;
+		return;
+	}
+	if (.PounceAt && .@now >= .PounceAt) {
+		.PounceAt = 0;
+		unitwarp .Leader, .Map$, .PounceX, .PounceY;
+		specialeffect EF_HITLINE, AREA, "#whpounce";
+		callfunc "F_Burst", .Map$, .PounceX, .PounceY, 1, .PounceHurt,
+			"The Pack Leader lands on you! Move when she crouches.";
+	}
+	if (!.@pl[UMOB_TARGETID])
+		return;
+	.@hp = .@pl[UMOB_HP] * 100 / .@pl[UMOB_MAXHP];
+	if (.@hp < 65 && !.Ledged) {
+		.Ledged = true;
+		.OnLedge = true;
+		.Wave = 0;
+		deletearray .WaveGid;
+		.WaveAt = .@now + 2;
+		.LedgeEnd = .@now + 90;
+		.Mode = .@pl[UMOB_MODE];
+		setunitdata .Leader, UMOB_MODE, .Mode & ~(MD_CANMOVE | MD_CANATTACK);
+		setunitdata .Leader, UMOB_DMGIMMUNE, 1;
+		unitwarp .Leader, .Map$, .LedgeX, .LedgeY;
+		mapannounce .Map$, "The Pack Leader leaps to the ledge above the Howling Crown and calls her pack!", bc_map,
+			0xDDCC88;
+		return;
+	}
+	if (.@hp < 30 && !.LastStand) {
+		.LastStand = true;
+		setunitdata .Leader, UMOB_ADELAY, .@pl[UMOB_ADELAY] * 7 / 10;
+		setunitdata .Leader, UMOB_AMOTION, .@pl[UMOB_AMOTION] * 7 / 10;
+		unittalk .Leader, "Pack Leader : *snarls, blood in her eyes*";
+	}
+	if (.@now >= .HowlAt && callfunc("F_BroodLeft", .Leader) < 3) {
+		.HowlAt = .@now + .HowlEvery;
+		unittalk .Leader, "Pack Leader : Awoooooo!";
+		callfunc "F_BroodCall", .Leader, .Map$, 31153, 3;
+	}
+	if (++.Pounce < .PounceEvery || getunittype(.@pl[UMOB_TARGETID]) != BL_PC)
+		return;
+	.Pounce = 0;
+	getmapxy(.@m$, .PounceX, .PounceY, BL_PC, .@pl[UMOB_TARGETID]);
+	.PounceAt = .@now + 1;
+	movenpc "#whpounce", .PounceX, .PounceY;
+	specialeffect EF_LOCKON, AREA, "#whpounce";
+	unittalk .Leader, "Pack Leader : *crouches low*";
+	return;
+
+// S_Ledge: the Pack Leader's second phase. A wave comes once the last wave (.WaveGid) is beaten, two seconds apart at
+// least; the wolves her howls brought before don't hold it up. After the third, or once nobody's left within 20 cells
+// of the Crown, or after 90 seconds, she leaps back down.
+S_Ledge:
+	.@now = gettimetick(2);
+	.@n = getareaunits(BL_PC, .Map$, .CrownX - 20, .CrownY - 20, .CrownX + 20, .CrownY + 20, .@aids);
+	for (.@i = 0; .@i < getarraysize(.WaveGid); .@i++) {
+		if (unitexists(.WaveGid[.@i])) {
+			getunitdata .WaveGid[.@i], .@wolf;
+			if (.@wolf[UMOB_HP] > 0)
+				.@left++;
+		}
+	}
+	if (!.@n || .@now >= .LedgeEnd || (.Wave >= 3 && !.@left)) {
+		setunitdata .Leader, UMOB_MODE, .Mode;
+		setunitdata .Leader, UMOB_DMGIMMUNE, 0;
+		.OnLedge = false;
+		.Pounce = 0;
+		if (!.@n) {
+			unitwarp .Leader, .Map$, .CrownX, .CrownY;
+			return;
+		}
+		getmapxy(.@m$, .PounceX, .PounceY, BL_PC, .@aids[rand(.@n)]);
+		.PounceAt = .@now;
+		movenpc "#whpounce", .PounceX, .PounceY;
+		unittalk .Leader, "Pack Leader : *leaps down from the ledge*";
+		return;
+	}
+	if (.@left || .Wave >= 3 || .@now < .WaveAt)
+		return;
+	.Wave++;
+	.WaveAt = .@now + 2;
+	unittalk .Leader, "Pack Leader : Awoooooo!";
+	areamonster .Map$, .CrownX - 6, .CrownY + 6, .CrownX + 6, .CrownY + 12, "--ja--", 31153, 4;
+	copyarray .WaveGid[0], $@mobid[0], 4;
+	.@k = getarraysize($@BroodGid);
+	for (.@i = 0; .@i < 4; .@i++) {
+		$@BroodGid[.@k + .@i] = $@mobid[.@i];
+		$@BroodBoss[.@k + .@i] = .Leader;
+		sc_start SC_INCATKRATE, 600000, 20, 10000, SCSTART_NOAVOID, $@mobid[.@i];
+		unitattack $@mobid[.@i], .@aids[rand(.@n)];
+	}
+	return;
+
+// S_Alphas: every elite in the hills is an Alpha. It takes the name, calls two of its kind the first time it's in a
+// fight, and lifts the attack of the monsters within 7 cells by 10% while it lives (refreshed every 5 seconds).
+S_Alphas:
+	.@n = getmapunits(BL_MOB, .Map$, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_ELITE] != 1 || .@mob[UMOB_HP] <= 0)
+			continue;
+		.@name$ = getunitname(.@gids[.@i]);
+		.@a = getarraysize(.Alpha);
+		for (.@k = 0; .@k < .@a; .@k++) {
+			if (.Alpha[.@k] == .@gids[.@i])
+				break;
+		}
+		// A spawned monster keeps its GID when it respawns, and an elite's respawn resets its name: then it's a new Alpha.
+		if (.@k == .@a || strpos(.@name$, "Alpha ") != 0) {
+			// Names stop at 23 characters, so a long one drops its modifiers instead of its end.
+			.@name$ = "Alpha " + .@name$;
+			if (getstrlen(.@name$) > 23)
+				.@name$ = "Alpha " + getmonsterinfo(.@mob[UMOB_MOBID], MOB_NAME);
+			setunitname .@gids[.@i], .@name$;
+			.Alpha[.@k] = .@gids[.@i];
+			.AlphaCalled[.@k] = false;
+		}
+		if (.@mob[UMOB_TARGETID] && !.AlphaCalled[.@k]) {
+			.AlphaCalled[.@k] = true;
+			unittalk .@gids[.@i], .@name$ + " : *calls its pack*";
+			callfunc "F_BroodCall", .@gids[.@i], .Map$, .@mob[UMOB_MOBID], 2;
+		}
+		.@m = getareaunits(BL_MOB, .Map$, .@mob[UMOB_X] - 7, .@mob[UMOB_Y] - 7, .@mob[UMOB_X] + 7, .@mob[UMOB_Y] + 7,
+			.@near);
+		for (.@j = 0; .@j < .@m; .@j++) {
+			if (.@near[.@j] != .@gids[.@i])
+				sc_start SC_INCATKRATE, 6000, 10, 10000, SCSTART_NOAVOID, .@near[.@j];
+		}
+	}
+	// Forget the Alphas that are gone.
+	for (.@k = getarraysize(.Alpha) - 1; .@k >= 0; .@k--) {
+		if (!unitexists(.Alpha[.@k])) {
+			deletearray .Alpha[.@k], 1;
+			deletearray .AlphaCalled[.@k], 1;
+		}
+	}
+	return;
+
+//===== The Moonrise Hunt
+// Every three hours, at half past one, four, seven and ten, the rangers and the poachers race for the hills by moonlight
+// for 20 minutes: 20 more Poachers, two packs of eight running wolves, five pup cages and ten snare lines to clear, and
+// 20% more base EXP and drops.
+OnMinute30:
+	if (gettime(DT_HOUR) % 3 != 1 || .MoonEnd)
+		end;
+OnMoonrise:
+	.MoonEnd = gettimetick(2) + .MoonLasts;
+	mapannounce .Map$, "The moon rises over Wolfrun Hills. The poachers are out in force, and the packs are running!",
+		bc_map, 0xDDCC88;
+	setmapflag .Map$, MF_BEXP, 120;
+	setmapflag .Map$, MF_DROPBONUS, 20;
+	playBGMall .MoonBGM$, .Map$;
+	for (.@i = 0; .@i < .MoonCages; .@i++)
+		enablenpc "Moon Cage#wh" + .@i;
+	for (.@i = 0; .@i < .MoonSnares; .@i++)
+		enablenpc "Snare Line#wh" + .@i;
+	areamonster .Map$, 202, 110, 238, 134, "--ja--", 31158, .MoonPoachers / 2;
+	copyarray .Poacher[0], $@mobid[0], .MoonPoachers / 2;
+	areamonster .Map$, 143, 170, 187, 194, "--ja--", 31158, .MoonPoachers / 2;
+	copyarray .Poacher[.MoonPoachers / 2], $@mobid[0], .MoonPoachers / 2;
+	deletearray .PackStop;
+	areamonster .Map$, .RouteAX[0] - 3, .RouteAY[0] - 3, .RouteAX[0] + 3, .RouteAY[0] + 3, "--ja--", 31153, 8;
+	copyarray .Pack[0], $@mobid[0], 8;
+	areamonster .Map$, .RouteBX[0] - 3, .RouteBY[0] - 3, .RouteBX[0] + 3, .RouteBY[0] + 3, "--ja--", 31153, 8;
+	copyarray .Pack[8], $@mobid[0], 8;
+	for (.@i = 0; .@i < 16; .@i++) {
+		getunitdata .Pack[.@i], .@wolf;
+		setunitdata .Pack[.@i], UMOB_SPEED, .@wolf[UMOB_SPEED] * 2 / 3;
+	}
+	end;
+
+// S_MoonPacks: each pack wolf runs on along its pack's loop (.PackStop is the waypoint it's heading for), unless it's
+// busy with someone. F_HWWalk (haunted_woods.txt) restarts a walk that a stun or snare stopped. A wolf that's far off
+// the loop after a fight picks it up again at the nearest waypoint.
+S_MoonPacks:
+	for (.@i = 0; .@i < 16; .@i++) {
+		if (!unitexists(.Pack[.@i]))
+			continue;
+		getunitdata .Pack[.@i], .@wolf;
+		if (.@wolf[UMOB_TARGETID] || .@wolf[UMOB_HP] <= 0)
+			continue;
+		if (.@i < 8) {
+			copyarray .@rx, .RouteAX, getarraysize(.RouteAX);
+			copyarray .@ry, .RouteAY, getarraysize(.RouteAY);
+		} else {
+			copyarray .@rx, .RouteBX, getarraysize(.RouteBX);
+			copyarray .@ry, .RouteBY, getarraysize(.RouteBY);
+		}
+		.@n = getarraysize(.@rx);
+		.@s = .PackStop[.@i];
+		.@d = distance(.@wolf[UMOB_X], .@wolf[UMOB_Y], .@rx[.@s], .@ry[.@s]);
+		if (.@d > 20) {
+			for (.@k = 0; .@k < .@n; .@k++) {
+				.@dk = distance(.@wolf[UMOB_X], .@wolf[UMOB_Y], .@rx[.@k], .@ry[.@k]);
+				if (.@dk < .@d) {
+					.@d = .@dk;
+					.@s = .@k;
+				}
+			}
+		}
+		if (.@d <= 3)
+			.@s = (.@s + 1) % .@n;
+		.PackStop[.@i] = .@s;
+		callfunc "F_HWWalk", .Pack[.@i], .@rx[.@s], .@ry[.@s];
+		deletearray .@rx;
+		deletearray .@ry;
+	}
+	return;
+
+S_MoonEnd:
+	.MoonEnd = 0;
+	mapannounce .Map$, "The moon sets, and the hills go quiet.", bc_map, 0xDDCC88;
+	// Every map's bexp is 100 unless set, and 0 would mean no base EXP at all.
+	setmapflag .Map$, MF_BEXP, 100;
+	removemapflag .Map$, MF_DROPBONUS;
+	playBGMall .MapBGM$, .Map$;
+	for (.@i = 0; .@i < .MoonCages; .@i++)
+		disablenpc "Moon Cage#wh" + .@i;
+	for (.@i = 0; .@i < .MoonSnares; .@i++)
+		disablenpc "Snare Line#wh" + .@i;
+	for (.@i = 0; .@i < .MoonPoachers; .@i++) {
+		if (.Poacher[.@i] && unitexists(.Poacher[.@i]))
+			removemonster .Poacher[.@i];
+	}
+	for (.@i = 0; .@i < 16; .@i++) {
+		if (.Pack[.@i] && unitexists(.Pack[.@i]))
+			removemonster .Pack[.@i];
+	}
+	deletearray .Poacher;
+	deletearray .Pack;
+	return;
+
+//===== Moments
+OnPCLoadMapEvent:
+	if (strcharinfo(3) != .Map$)
+		end;
+	if (WolfPackDown && !WolfChoice)
+		cloakoffnpcself "Wounded Matriarch#wh";
+	if (!@wolfrun) {
+		@wolfrun = true;
+		addtimer rand(240, 420) * 1000, strnpcinfo(3) + "::OnMoment";
+	}
+	end;
+
+// OnMoment: one of the hills' moments for the attached player. The NPCs they show stay cloaked for everyone else, and
+// while one is busy with someone else, or there's no room for it, the moment is a howl instead.
+OnMoment:
+	if (strcharinfo(3) != .Map$) {
+		@wolfrun = false;
+		end;
+	}
+	addtimer rand(240, 420) * 1000, strnpcinfo(3) + "::OnMoment";
+	if (!Hp)
+		end;
+	switch (rand(.MoonEnd ? 6 : 5)) {
+	case 0:
+		callsub S_Pup;
+		break;
+	case 1:
+		callsub S_Snare;
+		break;
+	case 2:
+		callsub S_Cairn;
+		break;
+	case 3:
+		callsub S_Shepherd;
+		break;
+	case 5:
+		callsub S_Eyes;
+		break;
+	default:
+		callsub S_Howl;
+	}
+	end;
+
+// S_Show <name>, <nearest>, <farthest>, <seconds>: shows the moment's NPC to the attached player alone, on a cell that
+// far from them. Returns whether it could.
+S_Show:
+	.@spot = callfunc("F_SpotNear", getarg(1), getarg(2));
+	if (!.@spot || gettimetick(2) < getd(".Busy_" + getarg(0)))
+		return false;
+	setd ".Busy_" + getarg(0), gettimetick(2) + getarg(3) + 2;
+	movenpc getarg(0) + "#wh", .@spot / 1000, .@spot % 1000;
+	cloakoffnpcself getarg(0) + "#wh";
+	return true;
+
+// S_Howl: a howl rolls over the hills. While the Pack Leader's out, the minimap shows where it came from for 10 seconds.
+S_Howl:
+	soundeffect "grey_wolf_stand.wav", 0;
+	if (!.Leader || !unitexists(.Leader)) {
+		dispbottom "A howl rolls over the hills, and another answers it from far away.", 0xDDCC88;
+		return;
+	}
+	getunitdata .Leader, .@pl;
+	if (.@pl[UMOB_HP] <= 0) {
+		dispbottom "A howl rolls over the hills, and another answers it from far away.", 0xDDCC88;
+		return;
+	}
+	dispbottom "A deep howl rolls down from the Howling Crown. The Pack Leader is out.", 0xDDCC88;
+	viewpoint 1, .@pl[UMOB_X], .@pl[UMOB_Y], 202, 0xDDCC88;
+	sleep2 10000;
+	if (playerattached())
+		viewpoint 2, 0, 0, 202, 0xDDCC88;
+	return;
+
+// S_Pup: a wolf pup caught in a snare. Freeing it within a minute gives 5% more FLEE for 5 minutes and counts for The
+// Lost Pups.
+S_Pup:
+	if (!callsub(S_Show, "Trapped Pup", 3, 6, 60)) {
+		callsub S_Howl;
+		return;
+	}
+	@wolfpup = gettimetick(2) + 60;
+	dispbottom "Something whimpers in the grass nearby. A wolf pup, caught in a snare.", 0xDDCC88;
+	sleep2 60000;
+	if (playerattached() && @wolfpup) {
+		@wolfpup = 0;
+		cloakonnpcself "Trapped Pup#wh";
+		dispbottom "The pup slips its snare on its own and bolts.", 0xDDCC88;
+	}
+	return;
+
+// S_Snare: a hidden snare holds the attached player for 2 seconds, and now and then its poacher comes to check it. It
+// counts as a broken snare for Snares and Snarls.
+S_Snare:
+	specialeffect2 EF_BIND_TRAP1;
+	sc_start SC_ANKLE, 2000, 0, 10000, SCSTART_NOTICKDEF;
+	dispbottom "Snap! A hidden snare bites your ankle. You kick it apart.", 0xFFAA66;
+	callfunc "F_WolfSnare";
+	if (rand(3))
+		return;
+	getmapxy(.@m$, .@x, .@y, BL_PC);
+	areamonster .Map$, .@x - 4, .@y - 4, .@x + 4, .@y + 4, "--ja--", 31158, 1;
+	unitattack $@mobid[0], getcharid(3);
+	unittalk $@mobid[0], "Poacher : Oi! That's my snare!";
+	return;
+
+// S_Cairn: an old cairn stone, warm in the sun. Touching it within a minute gives VIT +2 for 5 minutes, once an hour.
+S_Cairn:
+	if (gettimetick(2) < WolfCairnAt || !callsub(S_Show, "Cairnstone", 3, 6, 60)) {
+		callsub S_Howl;
+		return;
+	}
+	@wolfcairn = gettimetick(2) + 60;
+	dispbottom "An old cairn stands nearby, warm from the sun. The rangers say it's lucky to touch one.", 0xDDCC88;
+	sleep2 60000;
+	if (playerattached() && @wolfcairn) {
+		@wolfcairn = 0;
+		cloakonnpcself "Cairnstone#wh";
+	}
+	return;
+
+// S_Shepherd: a shepherd walks by with a tip about the hills.
+S_Shepherd:
+	if (!callsub(S_Show, "Shepherd", 3, 5, 12)) {
+		callsub S_Howl;
+		return;
+	}
+	npctalk "Shepherd : " + .Rumors$[rand(getarraysize(.Rumors$))], "Shepherd#wh", bc_self;
+	sleep2 12000;
+	if (playerattached())
+		cloakonnpcself "Shepherd#wh";
+	return;
+
+// S_Eyes: during a Moonrise Hunt, eyes in the grass.
+S_Eyes:
+	specialeffect2 EF_SUFFRAGIUM;
+	dispbottom "Yellow eyes blink at you from the long grass, then they're gone. The packs are running tonight.", 0xDDCC88;
+	return;
+}
+
+// Where the Poacher Chief's net lands and the Pack Leader pounces
+a1_fild03,1,1,0	script	#whnet	HIDDEN_NPC,{
+	end;
+}
+a1_fild03,1,1,0	duplicate(#whnet)	#whpounce	HIDDEN_NPC
+
+// The moments' NPCs, each cloaked until a moment shows it to one player
+a1_fild03,1,1,4	script	Shepherd#wh	4_M_EINOLD,{
+	end;
+
+OnInit:
+	cloakonnpc strnpcinfo(0);
+	end;
+}
+
+a1_fild03,1,1,4	script	Trapped Pup#wh	4_DESERTWOLF_B,{
+	if (@wolfpup < gettimetick(2))
+		end;
+	progressbar "DDCC88", 2;
+	@wolfpup = 0;
+	cloakonnpcself strnpcinfo(0);
+	bonus_script "bonus bFleeRate,5;", 300;
+	dispbottom "You work the snare loose. The pup licks your hand and bounds off. (FLEE +5% for 5 minutes.)",
+		0xDDCC88;
+	callfunc "F_WolfPup";
+	end;
+
+OnInit:
+	cloakonnpc strnpcinfo(0);
+	end;
+}
+
+a1_fild03,1,1,4	script	Cairnstone#wh	4_RUNESTONE,{
+	if (@wolfcairn < gettimetick(2))
+		end;
+	@wolfcairn = 0;
+	WolfCairnAt = gettimetick(2) + 3600;
+	cloakonnpcself strnpcinfo(0);
+	specialeffect2 EF_BLESSING;
+	bonus_script "bonus bVit,2;", 300;
+	dispbottom "The stone is warm under your hand, and you feel steadier for it. (VIT +2 for 5 minutes.)", 0xDDCC88;
+	end;
+
+OnInit:
+	cloakonnpc strnpcinfo(0);
+	end;
+}
+
+//===== The Howling Crown ====================================
+// The Pack Leader's ring of standing stones, and the old matriarch herself once she's beaten. Each character decides
+// her fate once: Mercy pulls the poacher's arrowhead that drove her mad (the Moonfang Pendant), Bounty sells her pelt
+// (Pack Leader's Mantle). WolfChoice keeps the choice, 1 or 2.
+a1_fild03,225,262,4	script	Howling Crown	2_BOARD1,{
+	mes "[Howling Crown]";
+	mes "The wolves of these hills have gathered at these stones for longer than anyone remembers. Their leader " +
+		"comes back to them every quarter of an hour or so.";
+	close;
+}
+a1_fild03,218,272,4	script	Standing Stone#wh0	4_RUNESTONE,{
+	dispbottom "A tall stone, scored with claw marks.", 0xDDCC88;
+	end;
+}
+a1_fild03,242,272,4	duplicate(Standing Stone#wh0)	Standing Stone#wh1	4_RUNESTONE
+a1_fild03,216,250,4	duplicate(Standing Stone#wh0)	Standing Stone#wh2	4_RUNESTONE
+a1_fild03,244,250,4	duplicate(Standing Stone#wh0)	Standing Stone#wh3	4_RUNESTONE
+
+a1_fild03,232,262,4	script	Wounded Matriarch#wh	1092,{
+	if (!WolfPackDown || WolfChoice)
+		end;
+	mes "[Wounded Matriarch]";
+	mes "The Pack Leader lies among the stones, breathing hard. An old arrowhead is buried in her shoulder, the flesh " +
+		"black around it. This is what drove her mad.";
+	mes "The ranger captain posted a bounty on her pelt.";
+	next;
+	switch (select("Pull the arrowhead and let her go:Take her pelt for the bounty:Leave her for now")) {
+	case 1:
+		.@gear = 60385;	// Moonfang Pendant
+		break;
+	case 2:
+		.@gear = 60386;	// Pack Leader's Mantle
+		break;
+	default:
+		close;
+	}
+	if (!checkweight(.@gear, 1)) {
+		mes "^777777(You can't carry anything more. Make some room first.)^000000";
+		close;
+	}
+	WolfChoice = (.@gear == 60385) ? 1 : 2;
+	WolfPackDown = false;
+	questinfo_refresh;
+	cloakonnpcself strnpcinfo(0);
+	getitem .@gear, 1;
+	mes "[Wounded Matriarch]";
+	if (WolfChoice == 1) {
+		specialeffect2 EF_HEAL;
+		mes "The arrowhead comes out clean. She lies still a long moment, then stands, looks at you, and walks out of " +
+			"the Crown. You keep the arrowhead. It's still sharp.";
+	} else
+		mes "It's quick. The ranger captain will pay for the pelt, and you'll have it back as a mantle, cured and " +
+			"lined. The hills will need a new leader.";
+	close;
+
+OnInit:
+	cloakonnpc strnpcinfo(0);
+	end;
+}
+
+//===== The camp's pup cages =================================
+// The Poacher Chief keeps the pups he's caught at his camp. For 10 minutes after he falls (F_WolfKill) each cage can be
+// opened once by everyone; WolfCage keeps which opening, and WolfCaged which cages, the character has done.
+-	script	PupCage	-1,{
+	.@bit = 1 << atoi(charat(strnpcinfo(2), 2));
+	if ($@WolfCampOpen < gettimetick(2)) {
+		dispbottom "A pup whines behind the bars. The cage is locked, and the Poacher Chief has the key.", 0xDDCC88;
+		end;
+	}
+	if (WolfCage != $@WolfCampOpen) {
+		WolfCage = $@WolfCampOpen;
+		WolfCaged = 0;
+	}
+	if (WolfCaged & .@bit) {
+		dispbottom "This cage is empty now.", 0xDDCC88;
+		end;
+	}
+	progressbar "DDCC88", 3;
+	WolfCaged |= .@bit;
+	dispbottom "The cage door swings open and the pup tumbles out and away into the grass.", 0xDDCC88;
+	callfunc "F_WolfPup";
+	end;
+}
+a1_fild03,214,126,4	duplicate(PupCage)	Pup Cage#wh0	4_DESERTWOLF_B
+a1_fild03,222,118,4	duplicate(PupCage)	Pup Cage#wh1	4_DESERTWOLF_B
+a1_fild03,230,126,4	duplicate(PupCage)	Pup Cage#wh2	4_DESERTWOLF_B
+
+// Snares along the poachers' trails. A character on Snares and Snarls can break each once an hour (A1SnareAt).
+-	script	PoacherSnare	-1,{
+	.@i = atoi(charat(strnpcinfo(2), 3));
+	if (checkquest(91060) != 1) {
+		dispbottom "A poacher's snare, set across the trail.", 0xDDCC88;
+		end;
+	}
+	if (A1SnareAt[.@i] > gettimetick(2)) {
+		dispbottom "You've broken this one already. The poachers will have it set again within the hour.", 0xDDCC88;
+		end;
+	}
+	progressbar "DDCC88", 2;
+	A1SnareAt[.@i] = gettimetick(2) + 3600;
+	dispbottom "You cut the snare and kick it into the brush.", 0xDDCC88;
+	callfunc "F_WolfSnare";
+	end;
+}
+a1_fild03,170,188,4	duplicate(PoacherSnare)	Poacher's Snare#whs0	4_NPC_TRAP
+a1_fild03,150,175,4	duplicate(PoacherSnare)	Poacher's Snare#whs1	4_NPC_TRAP
+a1_fild03,185,178,4	duplicate(PoacherSnare)	Poacher's Snare#whs2	4_NPC_TRAP
+a1_fild03,120,225,4	duplicate(PoacherSnare)	Poacher's Snare#whs3	4_NPC_TRAP
+a1_fild03,198,228,4	duplicate(PoacherSnare)	Poacher's Snare#whs4	4_NPC_TRAP
+a1_fild03,95,160,4	duplicate(PoacherSnare)	Poacher's Snare#whs5	4_NPC_TRAP
+
+// The Moonrise Hunt's cages (bits 0 to 4 of WolfMoonDone) and snare lines (bits 5 to 14), each cleared once a hunt by
+// everyone who finds it
+-	script	MoonCage	-1,{
+	.@snare = compare(strnpcinfo(1), "Snare");
+	.@bit = 1 << (atoi(substr(strnpcinfo(2), 2, getstrlen(strnpcinfo(2)) - 1)) + (.@snare ? 5 : 0));
+	.@moon = getvariableofnpc(.MoonEnd, "WolfrunHills");
+	if (WolfMoon == .@moon && WolfMoonDone & .@bit) {
+		dispbottom .@snare ? "You've cut this line already." : "This cage is empty now.", 0xDDCC88;
+		end;
+	}
+	progressbar "DDCC88", .@snare ? 2 : 3;
+	if (getvariableofnpc(.MoonEnd, "WolfrunHills") != .@moon)
+		end;
+	if (.@snare) {
+		dispbottom "You cut the snare line, and a dozen traps spring shut on nothing.", 0xDDCC88;
+		callfunc "F_WolfSnare";
+		callfunc "F_MoonCount", 0, .@bit;
+	} else {
+		dispbottom "The cage door swings open and the pup bolts for the moonlight.", 0xDDCC88;
+		callfunc "F_WolfPup";
+		callfunc "F_MoonCount", .@bit, 0;
+	}
+	end;
+
+OnInit:
+	if (strnpcinfo(2) != "")
+		disablenpc strnpcinfo(0);
+	end;
+}
+a1_fild03,218,130,4	duplicate(MoonCage)	Moon Cage#wh0	4_DESERTWOLF_B
+a1_fild03,168,180,4	duplicate(MoonCage)	Moon Cage#wh1	4_DESERTWOLF_B
+a1_fild03,128,62,4	duplicate(MoonCage)	Moon Cage#wh2	4_DESERTWOLF_B
+a1_fild03,80,300,4	duplicate(MoonCage)	Moon Cage#wh3	4_DESERTWOLF_B
+a1_fild03,240,150,4	duplicate(MoonCage)	Moon Cage#wh4	4_DESERTWOLF_B
+a1_fild03,205,124,4	duplicate(MoonCage)	Snare Line#wh0	4_ROPEPILE
+a1_fild03,160,190,4	duplicate(MoonCage)	Snare Line#wh1	4_ROPEPILE
+a1_fild03,140,225,4	duplicate(MoonCage)	Snare Line#wh2	4_ROPEPILE
+a1_fild03,100,230,4	duplicate(MoonCage)	Snare Line#wh3	4_ROPEPILE
+a1_fild03,75,280,4	duplicate(MoonCage)	Snare Line#wh4	4_ROPEPILE
+a1_fild03,45,195,4	duplicate(MoonCage)	Snare Line#wh5	4_ROPEPILE
+a1_fild03,110,140,4	duplicate(MoonCage)	Snare Line#wh6	4_ROPEPILE
+a1_fild03,150,80,4	duplicate(MoonCage)	Snare Line#wh7	4_ROPEPILE
+a1_fild03,190,330,4	duplicate(MoonCage)	Snare Line#wh8	4_ROPEPILE
+a1_fild03,235,140,4	duplicate(MoonCage)	Snare Line#wh9	4_ROPEPILE
+
+//===== The Wolfrun Hunt =====================================
+// The ranger captain's seven tasks (quests 91053 to 91059), which end with the Pack Leader. A1Inscription, A1Den and
+// A1Strongbox keep the places the third, fourth and fifth ask the player to visit.
+a1_fild03,86,368,4	script	Ranger Captain	4_F_RANGER,{
+	mes "[Ranger Captain]";
+	mes "Keep your voice down. The wolves hear everything up here.";
+	next;
+	while (.@step < 7 && checkquest(91053 + .@step) == 2)
+		.@step++;
+	mes "[Ranger Captain]";
+	if (.@step == 7) {
+		mes "The hills have a new balance, and you set it. The rangers won't forget it.";
+		close;
+	}
+	.@quest = 91053 + .@step;
+	if (checkquest(.@quest) == -1) {
+		if (!.@step)
+			mes "The wolves used to keep to the high ground. This year they're coming down on travelers, and I want " +
+				"to know why before somebody else gets hurt.";
+		mes .Offer$[.@step];
+		mes "^777777(" + callfunc("F_PowerLine", .Low[.@step], .High[.@step]) + ")^000000";
+		next;
+		if (select("I'll do it:Not now") == 2)
+			close;
+		setquest .@quest;
+		mes "[Ranger Captain]";
+		mes .Hint$[.@step];
+		close;
+	}
+	switch (.@step) {
+	case 1:
+		.@done = F_Have(60377) >= 10;
+		break;
+	case 2:
+		.@done = checkquest(.@quest, HUNTING) == 2 && A1Inscription;
+		break;
+	case 3:
+		.@done = checkquest(.@quest, HUNTING) == 2 && A1Den;
+		break;
+	case 4:
+		.@done = checkquest(.@quest, HUNTING) == 2 && A1Strongbox;
+		break;
+	case 6:
+		.@done = checkquest(.@quest, HUNTING) == 2 && WolfChoice;
+		break;
+	default:
+		.@done = checkquest(.@quest, HUNTING) == 2;
+	}
+	if (!.@done) {
+		mes .Hint$[.@step];
+		if (.@step == 6 && checkquest(.@quest, HUNTING) == 2)
+			mes "She's beaten. Now go to her, in the middle of the Crown, and decide.";
+		close;
+	}
+	if (!callfunc("F_QuestRoom")) {
+		mes "You're carrying too much to take your reward. Make some room and come back.";
+		close;
+	}
+	completequest .@quest;
+	mes .Done$[.@step];
+	if (.@step == 6)
+		mes (WolfChoice == 1) ? "You let her go. Good. The pack will follow her somewhere quieter." :
+			"The bounty's yours, as promised. The pack will scatter for a while, then find a new leader.";
+	getexp .Exp[.@step], .Job[.@step];
+	switch (.@step) {
+	case 0:
+		getitem 60011, 10;	// Medium Health Potion
+		break;
+	case 1:
+		F_Take(60377, 10);	// Snare Wire
+		callfunc "F_SideGear", 2;
+		getitem 611, 1;	// Magnifier
+		mes "^777777(The gear is unidentified: a Magnifier shows its bonuses.)^000000";
+		break;
+	case 2:
+		getitem 12114, 10;	// Elemental Converter (Fire)
+		break;
+	case 3:
+		getitem 984, 1;	// Oridecon
+		break;
+	case 4:
+		getitem 60023, 1;	// Silver Chest Key
+		break;
+	case 5:
+		getitem 60012, 5;	// Large Health Potion
+		break;
+	case 6:
+		getitem 60023, 1;	// Silver Chest Key
+		getitem $@AlbBook[0], 1;	// Album Page
+		callfunc "F_AreaLegacy", "#WolfLegacy", 1, 1000, "the Wolfrun Hunt";
+		break;
+	}
+	close;
+
+OnInit:
+	setarray .Offer$, "Start with the wolves themselves. Thin 15 of them out on the western slopes and tell me what " +
+			"you see.",
+		"They're thin because something's taking their prey. Snares, all over the hills. Bring me 10 Snare Wires off " +
+			"the Poachers, so I can show the warden.",
+		"The old cairns in the south-west were the hunters' markers. Now the stone's walking around on its own. " +
+			"Beat 10 Cairn Golems, and read the inscription on the old cairn among them. I want to know what it says.",
+		"Old Greyback dens in the bowl to the south. It's been dragging something back to its cave. Beat it, and search " +
+			"the den by the pines.",
+		"Time we dealt with the man behind the snares. The Poacher Chief camps in the south-east. Beat him and search " +
+			"the strongbox in his tent.",
+		"The pack's gathering for her now. 20 Hill Wolves along the trails to the Howling Crown, and mind the Alphas.",
+		"The Pack Leader. She comes to the standing stones in the north-east, the Howling Crown, every quarter of an " +
+			"hour or so. Beat her, then decide what to do with her. I'll back you either way.";
+	setarray .Hint$, "15 Hill Wolves, on the western slopes and in the middle of the hills.",
+		"10 Snare Wires, from the Poachers at their camp in the south-east and on the trails.",
+		"10 Cairn Golems, in the cairn fields in the south-west, and the old cairn's inscription among them.",
+		"Old Greyback, in the bears' bowl in the south, and its den by the pines.",
+		"The Poacher Chief, at his camp in the south-east, and the strongbox in his tent.",
+		"20 Hill Wolves.",
+		"The Pack Leader, at the Howling Crown in the north-east. When she leaps to the ledge, fight her wolves until " +
+			"she comes back down.";
+	setarray .Done$, "Thin as rakes, aren't they? They're starving. Take these, you'll need them.",
+		"Wire like this costs more than a pelt's worth. Someone's paying them well. Here, something a traveler left " +
+			"with me, and a Magnifier to go with it.",
+		"\"Here the pack keeps the hills, and the hills keep the pack.\" Huh. Somebody knew. Take some converters.",
+		"Snares. A whole cave full of broken snares, and bones. Greyback's been tearing them out for years. Take this " +
+			"ore, it was in the pile.",
+		"The ledger says he sold the pups and kept the pelts. And this: \"Shot the old she-wolf, lost the arrow.\" That's " +
+			"why she's mad. Take the key from his strongbox.",
+		"That's the last of them that'll come between you and her.",
+		"It's done.";
+	setarray .Exp, 2000, 2400, 2800, 3200, 3600, 4000, 6000;
+	setarray .Job, 1300, 1550, 1800, 2100, 2350, 2600, 4000;
+	setarray .Low, 20, 20, 20, 21, 22, 23, 24;
+	setarray .High, 22, 22, 24, 24, 24, 26, 28;
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91053) == -1 && BaseLevel >= 18";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91053) == 2 && checkquest(91054) == -1";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91054) == 2 && checkquest(91055) == -1";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91055) == 2 && checkquest(91056) == -1";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91056) == 2 && checkquest(91057) == -1";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91057) == 2 && checkquest(91058) == -1";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91058) == 2 && checkquest(91059) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91053) == 1 && checkquest(91053, HUNTING) == 2";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91054) == 1 && F_Have(60377, 1) >= 10";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91055) == 1 && checkquest(91055, HUNTING) == 2 && A1Inscription";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91056) == 1 && checkquest(91056, HUNTING) == 2 && A1Den";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91057) == 1 && checkquest(91057, HUNTING) == 2 && A1Strongbox";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91058) == 1 && checkquest(91058, HUNTING) == 2";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91059) == 1 && checkquest(91059, HUNTING) == 2 && WolfChoice";
+	end;
+}
+
+// The places the Wolfrun Hunt sends the player: the old cairn's inscription (91055), Greyback's den (91056) and the
+// Poacher Chief's strongbox (91057)
+a1_fild03,76,128,4	script	Old Cairn#wh	4_RUNESTONE,{
+	if (checkquest(91055) != 1 || A1Inscription) {
+		dispbottom "An old cairn, older than the others. Words are cut into the stone.", 0xDDCC88;
+		end;
+	}
+	progressbar "DDCC88", 3;
+	A1Inscription = true;
+	questinfo_refresh;
+	dispbottom "You brush the moss off the inscription: \"Here the pack keeps the hills, and the hills keep the pack.\"",
+		0xDDCC88;
+	end;
+
+OnInit:
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91055) == 1 && !A1Inscription";
+	end;
+}
+
+a1_fild03,128,42,4	script	Bear Den#wh	4_BRICKPILE,{
+	if (checkquest(91056) != 1 || A1Den) {
+		dispbottom "A cave mouth between the pines, smelling strongly of bear.", 0xDDCC88;
+		end;
+	}
+	progressbar "DDCC88", 3;
+	A1Den = true;
+	questinfo_refresh;
+	dispbottom "Inside: bones, and a heap of broken snares, torn out of the ground by something very strong.", 0xDDCC88;
+	end;
+
+OnInit:
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91056) == 1 && !A1Den";
+	end;
+}
+
+a1_fild03,226,128,4	script	Strongbox#wh	4_STEELBOX,{
+	if (checkquest(91057) != 1 || A1Strongbox) {
+		dispbottom "The Poacher Chief's strongbox. You have no business with it.", 0xDDCC88;
+		end;
+	}
+	if (checkquest(91057, HUNTING) != 2) {
+		dispbottom "Locked, and the Poacher Chief has the key. Beat him first.", 0xDDCC88;
+		end;
+	}
+	progressbar "DDCC88", 3;
+	A1Strongbox = true;
+	questinfo_refresh;
+	dispbottom "Inside: a ledger, and a chest key. The ranger captain will want the ledger.", 0xDDCC88;
+	end;
+
+OnInit:
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91057) == 1 && checkquest(91057, HUNTING) == 2 && !A1Strongbox";
+	end;
+}
+
+//===== Quartermaster ========================================
+// Gear from the hills' materials, and what Moon Tokens trade for.
+a1_fild03,97,365,4	script	Quartermaster#wh	4_M_HUMERCHANT,{
+	mes "[Quartermaster]";
+	mes "Rangers' stores. Bring me what the hills give you and I'll turn it into something useful.";
+	next;
+	switch (select("Make something:Trade Moon Tokens:Leave")) {
+	case 1:
+		.@g = callfunc("F_TradeFor", "Quartermaster", .Gear, .Recipe$);
+		if (.@g < 0)
+			break;
+		getitem2 .Gear[.@g], 1, 1, 0, 0, 0, 0, 0, 0;
+		specialeffect EF_REPAIRWEAPON;
+		mes "[Quartermaster]";
+		mes "There. Ranger-made. It'll outlast you.";
+		break;
+	case 2:
+		mes "[Quartermaster]";
+		mes "Moon Tokens? Then you were out in the Moonrise Hunt. I'll trade a Silver Chest Key for 5 of them, or a " +
+			"pup that sleeps on your head for 20. You have " + F_Have(60381) + ".";
+		next;
+		.@pick = select("Silver Chest Key (5 tokens):Costume Wolf Pup Hat (20 tokens):Never mind") - 1;
+		if (.@pick == 2)
+			break;
+		setarray .@items, 60023, 60384;
+		setarray .@costs, 5, 20;
+		mes "[Quartermaster]";
+		if (F_Have(60381) < .@costs[.@pick]) {
+			mes "That takes " + .@costs[.@pick] + " tokens. The moon rises every three hours, at half past one, four, " +
+				"seven and ten.";
+			break;
+		}
+		if (!checkweight(.@items[.@pick], 1)) {
+			mes "You can't carry it. Make some room first.";
+			break;
+		}
+		F_Take(60381, .@costs[.@pick]);
+		getitem .@items[.@pick], 1;
+		mes "Pleasure doing business.";
+		break;
+	}
+	close;
+
+OnInit:
+	// Each piece and its materials, as "<item> <count>" pairs: Cairn Shard (60048), Bear Sinew (60049), Crag Plume
+	// (60050), Hill Wolf Fang (60376), Snare Wire (60377), Chief's Hunting Horn (60378), Greyback Claw (60379) and
+	// Alpha's Fang (60380)
+	setarray .Gear, 60391, 60392, 60393, 60394, 60395, 60396, 60397, 60398;
+	setarray .Recipe$, "60376 30", "60050 25", "60377 25", "60049 25", "60048 30", "60378 1 60377 10",
+		"60379 1 60049 20", "60380 2 60376 30";
+	end;
+}
+
+//===== Side quests ==========================================
+// Six quests about the hills' wolves and poachers, offered once a character has done the Wolfrun Hunt's first two
+// tasks, or is past them at level 20. Three are the Fletcher's, the Game Warden's and the Stonecutter's follow-ups, in
+// act1_side.txt.
+
+// Snares and Snarls. F_WolfSnare counts the snares in A1Snares.
+a1_fild03,151,199,4	script	Ranger Scout	4_M_ARCHER,{
+	mes "[Ranger Scout]";
+	if (checkquest(91060) == -1 && !callfunc("F_WolfSide")) {
+		mes "Can't talk, I'm counting snares. Ask the captain at the outpost what's going on.";
+		close;
+	}
+	switch (checkquest(91060)) {
+	case -1:
+		mes "The poachers string snares across every trail in these hills. Wolves, deer, people, it doesn't matter " +
+			"to a snare.";
+		mes "Break 15 of them for me. Some are along the trails between here and their camp, some you'll find with " +
+			"your ankle, and on a Moonrise Hunt they string whole lines of them.";
+		mes "^777777(" + callfunc("F_PowerLine", 20, 24) + ")^000000";
+		next;
+		if (select("I'll break them:Not now") == 2)
+			close;
+		setquest 91060;
+		mes "[Ranger Scout]";
+		mes "Watch where you put your feet.";
+		close;
+	case 1:
+		if (A1Snares < 15) {
+			mes A1Snares + " of 15 snares broken.";
+			close;
+		}
+		callfunc "F_SideDone", 91060, "#WolfLegacy", 2, 100, "Snares and Snarls";
+		mes "Fifteen! The deer will throw you a parade. Take these boots. They don't snap twigs.";
+		getexp 2800, 1800;
+		getitem 60387, 1;	// Ranger's Boots
+		close;
+	default:
+		mes "Fewer snares every day. They're running out of wire.";
+		close;
+	}
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(91060) == -1 && F_WolfSide()";
+	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(91060) == 1 && A1Snares >= 15";
+	end;
+}
+
+// The Lost Pups. F_WolfPup counts the pups in A1Pups.
+a1_fild03,80,372,6	script	Wren	4_F_KID3,{
+	mes "[Wren]";
+	if (checkquest(91061) == -1 && !callfunc("F_WolfSide")) {
+		mes "Mama says I can't go past the outpost. Go and talk to the captain, she knows everything.";
+		close;
+	}
+	switch (checkquest(91061)) {
+	case -1:
+		mes "The poachers catch wolf pups and sell them. I heard one crying in the grass and I couldn't reach it.";
+		mes "Can you free 5 of them? Sometimes they're stuck in snares, and the poachers keep cages at their camp. The " +
+			"captain says the cages open when the chief goes down.";
+		mes "^777777(" + callfunc("F_PowerLine", 20, 24) + ")^000000";
+		next;
+		if (select("I'll find them:Not now") == 2)
+			close;
+		setquest 91061;
+		mes "[Wren]";
+		mes "Be gentle! They bite when they're scared.";
+		close;
+	case 1:
+		if (A1Pups < 5) {
+			mes A1Pups + " of 5 pups. Are they okay? Were they fluffy?";
+			close;
+		}
+		callfunc "F_SideDone", 91061, "#WolfLegacy", 4, 100, "The Lost Pups";
+		mes "FIVE! One of them followed you back, look! He was too little to keep up with the others. He likes you.";
+		mes "^777777(Wren hands you a wolf pup's egg. Hatch it to keep him as a pet.)^000000";
+		getexp 3000, 2000;
+		getitem 9010, 1;	// Baby Desert Wolf egg
+		close;
+	default:
+		mes "I hear them howling at night now. Mama says that means they're happy.";
+		close;
+	}
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(91061) == -1 && F_WolfSide()";
+	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(91061) == 1 && A1Pups >= 5";
+	end;
+}
+
+// Stones of the Fallen: the Stonecutter's fallen cairns (A1Cairns has a bit for each one rebuilt).
+-	script	FallenCairn	-1,{
+	.@bit = 1 << atoi(charat(strnpcinfo(2), 2));
+	if (checkquest(91062) != 1 || A1Cairns & .@bit) {
+		dispbottom (A1Cairns & .@bit) ? "The cairn stands tall again." : "A tumbled heap of stones that was a cairn once.",
+			0xDDCC88;
+		end;
+	}
+	if (F_Have(60048) < 3) {
+		dispbottom "It takes 3 " + getitemname(60048) + "s to rebuild a cairn. You have " + F_Have(60048) + ".", 0xFFAA66;
+		end;
+	}
+	progressbar "DDCC88", 3;
+	F_Take(60048, 3);	// Cairn Shard
+	A1Cairns |= .@bit;
+	questinfo_refresh;
+	dispbottom "Stone by stone, the cairn rises again. " + callfunc("F_BitCount", A1Cairns) + " of 5 rebuilt.", 0xDDCC88;
+	end;
+
+OnInit:
+	// A mark over each one still to rebuild (the template itself has no place on a map)
+	if (strnpcinfo(2) != "")
+		questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91062) == 1 && !(A1Cairns & " +
+			(1 << atoi(charat(strnpcinfo(2), 2))) + ")";
+	end;
+}
+a1_fild03,60,130,4	duplicate(FallenCairn)	Fallen Cairn#wh0	4_BRICKPILE
+a1_fild03,140,160,4	duplicate(FallenCairn)	Fallen Cairn#wh1	4_BRICKPILE
+a1_fild03,99,251,4	duplicate(FallenCairn)	Fallen Cairn#wh2	4_BRICKPILE
+a1_fild03,175,312,4	duplicate(FallenCairn)	Fallen Cairn#wh3	4_BRICKPILE
+a1_fild03,239,139,4	duplicate(FallenCairn)	Fallen Cairn#wh4	4_BRICKPILE
+
+// A Bear's Winter: Poacher's Arrows from the Cave Bears (quest_db.yml), then Old Greyback without its roar catching
+// the player (A1BearDone, set by F_WolfKill).
+a1_fild03,150,95,4	script	Old Trapper	4_M_DEWOLDMAN,{
+	mes "[Old Trapper]";
+	if (checkquest(91064) == -1 && !callfunc("F_WolfSide")) {
+		mes "Hm. Go and see the captain first. Then we'll talk about bears.";
+		close;
+	}
+	switch (checkquest(91064)) {
+	case -1:
+		mes "I trapped these hills for thirty years. Then one winter I found a bear in one of my snares, half dead, " +
+			"and I let it go. That was Old Greyback. I haven't set a snare since.";
+		mes "The poachers shoot the bears now. Pull 5 of their arrows out of the Cave Bears, so they heal clean. Then " +
+			"beat Greyback without letting its roar catch you. Show it you're quicker than any poacher.";
+		mes "^777777(" + callfunc("F_PowerLine", 22, 26) + ")^000000";
+		next;
+		if (select("I'll do it:Not now") == 2)
+			close;
+		setquest 91064;
+		mes "[Old Trapper]";
+		mes "It rears up before it roars. When it stands, you run.";
+		close;
+	case 1:
+		if (F_Have(60383) < 5 || !A1BearDone) {
+			mes "5 " + getitemname(60383) + "s, and Greyback beaten without its roar catching you. You have " +
+				F_Have(60383) + " arrows" + (A1BearDone ? ", and Greyback's done." : ".");
+			if (F_Have(60383) < 5)
+				mes "Get the arrows first. Greyback only counts after.";
+			close;
+		}
+		callfunc "F_SideDone", 91064, "#WolfLegacy", 32, 100, "A Bear's Winter";
+		F_Take(60383, 5);	// Poacher's Arrow
+		mes "Never touched you? Ha! Old Greyback's met its match. Here, my old vest. I won't be needing it.";
+		getexp 3600, 2400;
+		getitem 60389, 1;	// Trapper's Bearhide Vest
+		close;
+	default:
+		mes "Greyback came down to the stream yesterday. Looked right at me. I think it remembers.";
+		close;
+	}
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(91064) == -1 && F_WolfSide()";
+	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(91064) == 1 && F_Have(60383, 1) >= 5 && A1BearDone";
+	end;
+}

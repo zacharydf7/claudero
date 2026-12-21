@@ -981,8 +981,37 @@ a1_fild03,83,377,5	script	Fletcher	4_F_JOB_HUNTER,{
 		Zeny += 8000;
 		getitem 60008, 1;	// Socket Shard
 		close;
+	}
+	// Feathers on the Wind (#202)
+	switch (checkquest(91063)) {
+	case -1:
+		if (!callfunc("F_WolfSide")) {
+			mes "Half the camp's carrying my bows now. Thank you.";
+			close;
+		}
+		mes "Bows are only half of it. The best fletching in the land comes off the Crag Condors on the northern " +
+			"crags. Bring me 20 " + getitemname(60050) + "s and I'll fletch you arrows like you've never shot.";
+		mes "^777777(" + callfunc("F_PowerLine", 20, 24) + ")^000000";
+		next;
+		if (select("I'll bring the plumes:Not now") == 2)
+			close;
+		setquest 91063;
+		mes "[Fletcher]";
+		mes "They hit and hop back. Let them come to you.";
+		close;
+	case 1:
+		if (F_Have(60050) < 20) {
+			mes "20 " + getitemname(60050) + "s. You have " + F_Have(60050) + ".";
+			close;
+		}
+		callfunc "F_SideDone", 91063, "#WolfLegacy", 16, 100, "Feathers on the Wind";
+		F_Take(60050, 20);	// Crag Plume
+		mes "Feel the balance on these. Five hundred of them, and every one flies true.";
+		getexp 2800, 1800;
+		getitem 60399, 500;	// Plume-fletched Arrow
+		close;
 	default:
-		mes "Half the camp's carrying my bows now. Thank you.";
+		mes "Every archer in Hunter's Rest wants plume fletching now. I blame you.";
 		close;
 	}
 
@@ -990,6 +1019,8 @@ OnInit:
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91007) == -1 && Power >= 360";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW,
 		"checkquest(91007) == 1 && F_Have(920, 1) >= 20 && F_Have(948, 1) >= 10 && F_Have(907, 1) >= 15";
+	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(91007) == 2 && checkquest(91063) == -1 && F_WolfSide()";
+	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(91063) == 1 && F_Have(60050, 1) >= 20";
 	end;
 }
 
@@ -1023,14 +1054,46 @@ a1_fild03,94,378,4	script	Game Warden	4_M_JOB_HUNTER,{
 		getitem 60002, 2;	// Growth Shard
 		getitem 60011, 5;	// Medium Health Potion
 		close;
+	}
+	// The Chief's Ledger (#202): pages from the Poacher Chief while the quest is on (quest_db.yml)
+	switch (checkquest(91065)) {
+	case -1:
+		if (!callfunc("F_WolfSide")) {
+			mes "The deer are coming back. Mind the wolves, though. They're coming back too.";
+			close;
+		}
+		mes "The chief's back. They always come back. But he keeps a ledger: every pelt, every buyer. With that, I " +
+			"can shut down the people paying him.";
+		mes "He tears out a page whenever he's beaten, to keep it from us. Beat him 3 times and bring me the 3 pages.";
+		mes "^777777(" + callfunc("F_PowerLine", 22, 26) + ")^000000";
+		next;
+		if (select("I'll get the pages:Not now") == 2)
+			close;
+		setquest 91065;
+		mes "[Game Warden]";
+		mes "Mind his blade. It still puts people to sleep.";
+		close;
+	case 1:
+		if (F_Have(60382) < 3) {
+			mes "3 " + getitemname(60382) + "s. You have " + F_Have(60382) + ".";
+			close;
+		}
+		callfunc "F_SideDone", 91065, "#WolfLegacy", 64, 100, "The Chief's Ledger";
+		F_Take(60382, 3);	// Ledger Page
+		mes "Names, prices, places. This'll keep the magistrate busy for a year. Have his bandolier. He won't miss it.";
+		getexp 3400, 2200;
+		getitem 60390, 1;	// Poacher's Bandolier
+		close;
 	default:
-		mes "The deer are coming back. Mind the wolves, though. They're coming back too.";
+		mes "Three buyers arrested this week. The snares are drying up.";
 		close;
 	}
 
 OnInit:
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91015) == -1 && Power >= 360";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91015) == 1 && checkquest(91015, HUNTING) == 2";
+	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(91015) == 2 && checkquest(91065) == -1 && F_WolfSide()";
+	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(91065) == 1 && F_Have(60382, 1) >= 3";
 	end;
 }
 
@@ -1069,14 +1132,45 @@ a1_fild03,96,372,4	script	Stonecutter	4_M_DWARF,{
 		getitem 611, 1;	// Magnifier
 		mes "^777777(The gear is unidentified: a Magnifier shows its bonuses.)^000000";
 		close;
+	}
+	// Stones of the Fallen (#202): the fallen cairns are FallenCairn in wolfrun_hills.txt.
+	switch (checkquest(91062)) {
+	case -1:
+		if (!callfunc("F_WolfSide")) {
+			mes "Follow the new cairns and you'll never get lost in these hills.";
+			close;
+		}
+		mes "The new markers stand. But five of the old cairns, the ones raised over hunters who fell in these hills, " +
+			"have tumbled down.";
+		mes "Rebuild them, would you? Each one takes 3 " + getitemname(60048) + "s.";
+		mes "^777777(" + callfunc("F_PowerLine", 20, 24) + ")^000000";
+		next;
+		if (select("I'll rebuild them:Not now") == 2)
+			close;
+		setquest 91062;
+		mes "[Stonecutter]";
+		mes "Big stones at the bottom. Everybody forgets that.";
+		close;
+	case 1:
+		if (A1Cairns != 31) {
+			mes callfunc("F_BitCount", A1Cairns) + " of 5 rebuilt.";
+			close;
+		}
+		callfunc "F_SideDone", 91062, "#WolfLegacy", 8, 100, "Stones of the Fallen";
+		mes "Five cairns, standing straight. The fallen can rest. Here, I cut this from the leftover stone.";
+		getexp 3000, 2000;
+		getitem 60388, 1;	// Cairnstone Amulet
+		close;
 	default:
-		mes "Follow the new cairns and you'll never get lost in these hills.";
+		mes "I go out and check on them every week. Not one stone's moved.";
 		close;
 	}
 
 OnInit:
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91016) == -1 && Power >= 360";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91016) == 1 && F_Have(60048, 1) >= 4";
+	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(91016) == 2 && checkquest(91062) == -1 && F_WolfSide()";
+	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(91062) == 1 && A1Cairns == 31";
 	end;
 }
 

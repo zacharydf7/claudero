@@ -294,6 +294,60 @@ Body:
         Count: 5
   - Id: 91052
     Title: Ride at Midnight
+  # Wolfrun Hills' (npc/custom/wolfrun_hills.txt, #202): the ranger captain's Wolfrun Hunt, 91053 to 91059, and the
+  # hills' side quests
+  - Id: 91053
+    Title: "The Wolfrun Hunt: Thin and Desperate"
+    Targets:
+      - Mob: A1_HILL_WOLF
+        Count: 15
+  - Id: 91054
+    Title: "The Wolfrun Hunt: Snares"
+  - Id: 91055
+    Title: "The Wolfrun Hunt: The Old Cairn"
+    Targets:
+      - Mob: A1_CAIRN_GOLEM
+        Count: 10
+  - Id: 91056
+    Title: "The Wolfrun Hunt: Greyback's Cave"
+    Targets:
+      - Mob: A1_OLD_GREYBACK
+        Count: 1
+  - Id: 91057
+    Title: "The Wolfrun Hunt: The Chief's Bounty"
+    Targets:
+      - Mob: A1_POACHER_CHIEF
+        Count: 1
+  - Id: 91058
+    Title: "The Wolfrun Hunt: The Wolf Den"
+    Targets:
+      - Mob: A1_HILL_WOLF
+        Count: 20
+  - Id: 91059
+    Title: "The Wolfrun Hunt: The Howling Crown"
+    Targets:
+      - Mob: A1_PACK_LEADER
+        Count: 1
+  - Id: 91060
+    Title: Snares and Snarls
+  - Id: 91061
+    Title: The Lost Pups
+  - Id: 91062
+    Title: Stones of the Fallen
+  - Id: 91063
+    Title: Feathers on the Wind
+  - Id: 91064
+    Title: "A Bear's Winter"
+    Drops:
+      - Mob: A1_CAVE_BEAR
+        Item: Poachers_Arrow
+        Rate: 2500
+  - Id: 91065
+    Title: "The Chief's Ledger"
+    Drops:
+      - Mob: A1_POACHER_CHIEF
+        Item: Ledger_Page
+        Rate: 10000
   # Greenwood's Duckling Days, which was 91031, is gone (#199), and Gourd Gathering took its number so the Act 1 side
   # quests stay numbered without a gap (npc/custom/acts.txt).
   - Id: 91031

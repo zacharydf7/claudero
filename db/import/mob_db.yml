@@ -1204,16 +1204,16 @@ Body:
         StealProtected: true
       - Item: Moonlit_Ladys_Veil
         Rate: 400
-  # The Pack Leader (npc/custom/act1.txt and act1_quests.txt): the Vagabond Wolf made fit for one player in the middle
-  # of the act. It has about half the HP, comes with four Hill Wolves and howls for two more at half HP, and never
-  # teleports away or keeps refilling its pack (mob_skill_db.txt).
+  # The Pack Leader (npc/custom/act1.txt and wolfrun_hills.txt): the hills' old matriarch, driven savage by a
+  # poacher's arrowhead, and Act 1's first quest boss. Her howls, her retreat to the ledge with its wolf waves and her
+  # last stand are scripted in wolfrun_hills.txt; her bites and her bleeding bites below 30% HP in mob_skill_db.txt.
   - Id: 31002
     AegisName: A1_PACK_LEADER
     Name: Pack Leader
-    Level: 24
-    Hp: 9330
-    BaseExp: 415
-    JobExp: 350
+    Level: 26
+    Hp: 12000
+    BaseExp: 600
+    JobExp: 500
     Attack: 29
     Attack2: 25
     Defense: 32
@@ -1238,25 +1238,27 @@ Body:
     Ai: 21
     Class: Boss
     Drops:
-      - Item: Western_Grace
-        Rate: 200
+      - Item: Alphas_Fang
+        Rate: 10000
       - Item: Claw_Of_Wolves
-        Rate: 8000
+        Rate: 5000
       - Item: Golden_Jewel
         Rate: 1500
-      - Item: Star_Dust_Blade
-        Rate: 100
-      - Item: Angel's_Warmth
+      - Item: Silver_Chest_Key
+        Rate: 2000
+      - Item: Elunium_Stone
+        Rate: 1500
+      - Item: Oridecon_Stone
         Rate: 1000
-      - Item: Red_Jewel
-        Rate: 10
-      - Item: Monster_Juice
-        Rate: 50
-      - Item: Vagabond_Wolf_Card
+      - Item: Old_Blue_Box
+        Rate: 1000
+      - Item: Pack_Leader_Card
         Rate: 1
         StealProtected: true
       - Item: Ulles_Cap
         Rate: 250
+      - Item: Star_Dust_Blade
+        Rate: 100
   # Act 1's side quests (npc/custom/act1_side.txt). The Den Thief, a Smokie that stole the Salvager's tools, hides in
   # the Rotwood Den with three more Smokies. The Grave Warden, a Wraith scaled down to the Haunted Woods, ends the
   # ward fire's last wave. Both are fights for one player at the quests' levels.
@@ -8787,8 +8789,9 @@ Body:
       - Item: Brood_Queens_Carapace
         Rate: 150
   # Wolfrun Hills (npc/custom/act1.txt): its own monsters for levels 18 to 24, the beasts of the rocky hills and the
-  # poachers who hunt them (mob_avail.yml, mob_skill_db.txt), each with its own card. The official monsters they
-  # replace live on in Act 1's Memory Rift.
+  # poachers who hunt them (mob_avail.yml, mob_skill_db.txt), each with its own card. Scrub Raccoons and Rock Adders
+  # live in Adderstone Gulch, off the hills (#202). Cairn Golems shrug off every status effect. The official monsters
+  # they replace live on in Act 1's Memory Rift.
   - Id: 31153
     AegisName: A1_HILL_WOLF
     Name: Hill Wolf
@@ -8820,20 +8823,18 @@ Body:
     DamageMotion: 432
     Ai: 03
     Drops:
+      - Item: Hill_Wolf_Fang
+        Rate: 2500
       - Item: Claw_Of_Wolves
-        Rate: 5000
+        Rate: 3000
       - Item: Animal's_Skin
-        Rate: 3500
-      - Item: Monster's_Feed
-        Rate: 1000
+        Rate: 2000
       - Item: Meat
-        Rate: 650
-      - Item: Strawberry
         Rate: 600
       - Item: Emveretarcon
-        Rate: 20
+        Rate: 8
       - Item: Mantle_
-        Rate: 5
+        Rate: 2
       - Item: Hill_Wolf_Card
         Rate: 1
         StealProtected: true
@@ -8868,25 +8869,21 @@ Body:
     DamageMotion: 192
     Ai: 04
     Drops:
+      - Item: Bear_Sinew
+        Rate: 2000
       - Item: Bear's_Foot
-        Rate: 4000
+        Rate: 3000
       - Item: Animal's_Skin
-        Rate: 4000
-      - Item: Sweet_Potato
-        Rate: 1500
+        Rate: 2500
       - Item: Honey
-        Rate: 800
-      - Item: Stuffed_Doll
-        Rate: 40
+        Rate: 600
       - Item: Oridecon_Stone
-        Rate: 30
+        Rate: 10
       - Item: Poo_Poo_Hat
-        Rate: 3
+        Rate: 1
       - Item: Cave_Bear_Card
         Rate: 1
         StealProtected: true
-      - Item: Bear_Sinew
-        Rate: 1500
   - Id: 31155
     AegisName: A1_ROCK_ADDER
     Name: Rock Adder
@@ -8919,17 +8916,17 @@ Body:
     Ai: 01
     Drops:
       - Item: Scale_Of_Snakes
-        Rate: 4000
+        Rate: 3000
       - Item: Posionous_Canine
         Rate: 1500
       - Item: White_Herb
         Rate: 500
       - Item: Shining_Scales
-        Rate: 300
+        Rate: 150
       - Item: Zargon
         Rate: 150
       - Item: Oridecon_Stone
-        Rate: 15
+        Rate: 8
       - Item: Rock_Adder_Card
         Rate: 1
         StealProtected: true
@@ -8965,15 +8962,15 @@ Body:
     Ai: 01
     Drops:
       - Item: Raccoon_Leaf
-        Rate: 4000
-      - Item: Animal's_Skin
         Rate: 3000
+      - Item: Animal's_Skin
+        Rate: 2500
       - Item: Sweet_Potato
         Rate: 800
       - Item: Bluish_Green_Jewel
-        Rate: 5
-      - Item: Raccoondog_Doll
         Rate: 3
+      - Item: Raccoondog_Doll
+        Rate: 2
       - Item: Cat_Hairband
         Rate: 1
       - Item: Scrub_Raccoon_Card
@@ -9010,25 +9007,21 @@ Body:
     DamageMotion: 480
     Ai: 04
     Drops:
+      - Item: Condor_Plume
+        Rate: 2000
       - Item: Talon
-        Rate: 4000
-      - Item: Feather_Of_Birds
-        Rate: 2500
-      - Item: Arrow
         Rate: 3000
+      - Item: Feather_Of_Birds
+        Rate: 2000
       - Item: Meat
-        Rate: 600
+        Rate: 500
       - Item: Yellow_Gemstone
-        Rate: 80
-      - Item: Bow_
-        Rate: 40
+        Rate: 25
+      - Item: Updraft_Mantle
+        Rate: 2
       - Item: Crag_Condor_Card
         Rate: 1
         StealProtected: true
-      - Item: Updraft_Mantle
-        Rate: 5
-      - Item: Condor_Plume
-        Rate: 1500
   - Id: 31158
     AegisName: A1_POACHER
     Name: Poacher
@@ -9060,18 +9053,18 @@ Body:
     DamageMotion: 420
     Ai: 04
     Drops:
+      - Item: Snare_Wire
+        Rate: 2000
       - Item: Iron_Arrow
         Rate: 2500
       - Item: Animal's_Skin
         Rate: 2000
-      - Item: Claw_Of_Wolves
-        Rate: 1500
       - Item: Red_Herb
         Rate: 600
       - Item: Iron
-        Rate: 200
+        Rate: 50
       - Item: Composite_Bow_
-        Rate: 15
+        Rate: 4
       - Item: Poacher_Card
         Rate: 1
         StealProtected: true
@@ -9105,31 +9098,27 @@ Body:
     ClientAttackMotion: 912
     DamageMotion: 396
     Ai: 01
+    Modes:
+      StatusImmune: true
     Drops:
+      - Item: Cairn_Shard
+        Rate: 2000
       - Item: Stone_Heart
         Rate: 3000
       - Item: Iron
         Rate: 300
-      - Item: Coal
-        Rate: 200
       - Item: Zargon
         Rate: 150
-      - Item: Yellow_Gemstone
-        Rate: 150
       - Item: Elunium_Stone
-        Rate: 60
-      - Item: Steel
-        Rate: 40
+        Rate: 16
+      - Item: Waymarker_Buckler
+        Rate: 1
       - Item: Cairn_Golem_Card
         Rate: 1
         StealProtected: true
-      - Item: Waymarker_Buckler
-        Rate: 5
-      - Item: Cairn_Shard
-        Rate: 1500
-  # Wolfrun Hills' rare monsters (npc/custom/act1.txt); the Pack Leader is the hills' boss. The Poacher Chief drugs
-  # his prey to sleep and calls Poachers at half HP, and Old Greyback, a grizzly, stuns and lashes out in a short fury
-  # once badly hurt (mob_skill_db.txt).
+  # Wolfrun Hills' mini-bosses (npc/custom/act1.txt); the Pack Leader is the hills' boss. The Poacher Chief drugs
+  # his prey to sleep, and Old Greyback, a grizzly, stuns and lashes out in a short fury once badly hurt
+  # (mob_skill_db.txt). Their whistles, nets and roars are in npc/custom/wolfrun_hills.txt.
   - Id: 31160
     AegisName: A1_POACHER_CHIEF
     Name: Poacher Chief
@@ -9161,12 +9150,12 @@ Body:
     DamageMotion: 240
     Ai: 04
     Drops:
+      - Item: Chiefs_Hunting_Horn
+        Rate: 10000
       - Item: Animal's_Skin
         Rate: 4000
       - Item: Claw_Of_Wolves
         Rate: 3000
-      - Item: Bear's_Foot
-        Rate: 1500
       - Item: Bronze_Chest_Key
         Rate: 1500
       - Item: Elunium_Stone
@@ -9211,11 +9200,11 @@ Body:
     DamageMotion: 192
     Ai: 04
     Drops:
-      - Item: Bear's_Foot
-        Rate: 5000
+      - Item: Greyback_Claw
+        Rate: 10000
       - Item: Bear_Sinew
         Rate: 3000
-      - Item: Animal's_Skin
+      - Item: Bear's_Foot
         Rate: 3000
       - Item: Honey
         Rate: 2000

@@ -3090,6 +3090,300 @@ Body:
       Costume_Head_Top: true
     ArmorLevel: 1
     View: 206
+  # Wolfrun Hills' materials, Moon Tokens and quest items (npc/custom/wolfrun_hills.txt, #202)
+  - Id: 60376
+    AegisName: Hill_Wolf_Fang
+    Name: Hill Wolf Fang
+    Type: Etc
+    Buy: 200
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60377
+    AegisName: Snare_Wire
+    Name: Snare Wire
+    Type: Etc
+    Buy: 200
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60378
+    AegisName: Chiefs_Hunting_Horn
+    Name: "Chief's Hunting Horn"
+    Type: Etc
+    Buy: 200
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60379
+    AegisName: Greyback_Claw
+    Name: Greyback Claw
+    Type: Etc
+    Buy: 200
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60380
+    AegisName: Alphas_Fang
+    Name: "Alpha's Fang"
+    Type: Etc
+    Buy: 200
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60381
+    AegisName: Moon_Token
+    Name: Moon Token
+    Type: Etc
+    Weight: 1
+  - Id: 60382
+    AegisName: Ledger_Page
+    Name: Ledger Page
+    Type: Etc
+    Weight: 10
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+  - Id: 60383
+    AegisName: Poachers_Arrow
+    Name: "Poacher's Arrow"
+    Type: Etc
+    Weight: 10
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+  - Id: 60384
+    AegisName: C_Wolf_Pup_Hat
+    Name: Costume Wolf Pup Hat
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+    ArmorLevel: 1
+    View: 783
+  # Wolfrun Hills' gear: the Pack Leader's two first-victory rewards, the side quests' and the Quartermaster's
+  - Id: 60385
+    AegisName: Moonfang_Pendant
+    Name: Moonfang Pendant
+    Type: Armor
+    Buy: 4000
+    Sell: 50
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    Script: |
+      bonus2 bAddRace,RC_DemiHuman,5;
+      bonus2 bAddRace,RC_Player_Human,5;
+      bonus2 bSubRace,RC_Brute,5;
+  - Id: 60386
+    AegisName: Pack_Leaders_Mantle
+    Name: "Pack Leader's Mantle"
+    Type: Armor
+    Buy: 4000
+    Sell: 50
+    Weight: 100
+    Defense: 10
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    Script: |
+      bonus2 bAddRace,RC_Brute,5;
+      bonus2 bAddRace,RC_Player_Doram,5;
+      bonus bMaxHPrate,3;
+  - Id: 60387
+    AegisName: Rangers_Boots
+    Name: "Ranger's Boots"
+    Type: Armor
+    Buy: 4000
+    Sell: 50
+    Weight: 100
+    Defense: 10
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    Script: |
+      bonus bAgi,1;
+      bonus bFlee,5;
+  - Id: 60388
+    AegisName: Cairnstone_Amulet
+    Name: Cairnstone Amulet
+    Type: Armor
+    Buy: 4000
+    Sell: 50
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    Script: |
+      bonus bVit,2;
+  - Id: 60389
+    AegisName: Trappers_Bearhide_Vest
+    Name: "Trapper's Bearhide Vest"
+    Type: Armor
+    Buy: 4000
+    Sell: 50
+    Weight: 600
+    Defense: 25
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    Script: |
+      bonus bMaxHPrate,5;
+      bonus2 bSubRace,RC_Brute,5;
+  - Id: 60390
+    AegisName: Poachers_Bandolier
+    Name: "Poacher's Bandolier"
+    Type: Armor
+    Buy: 4000
+    Sell: 50
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    Script: |
+      bonus bAddMaxWeight,1500;
+  - Id: 60391
+    AegisName: Fang_Necklace
+    Name: Fang Necklace
+    Type: Armor
+    Buy: 4000
+    Sell: 50
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    Script: |
+      bonus bStr,1;
+      bonus2 bAddRace,RC_Brute,5;
+      bonus2 bAddRace,RC_Player_Doram,5;
+  - Id: 60392
+    AegisName: Plume_Cap
+    Name: Plume Cap
+    Type: Armor
+    Buy: 4000
+    Sell: 50
+    Weight: 100
+    Defense: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 389
+    Script: |
+      bonus bAgi,1;
+      bonus2 bSubEle,Ele_Wind,5;
+  - Id: 60393
+    AegisName: Wirebound_Gloves
+    Name: Wirebound Gloves
+    Type: Armor
+    Buy: 4000
+    Sell: 50
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    Script: |
+      bonus bDex,1;
+      bonus bHit,5;
+  - Id: 60394
+    AegisName: Bearhide_Cloak
+    Name: Bearhide Cloak
+    Type: Armor
+    Buy: 4000
+    Sell: 50
+    Weight: 100
+    Defense: 10
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    Script: |
+      bonus bMaxHPrate,5;
+      bonus2 bResEff,Eff_Stun,1000;
+  - Id: 60395
+    AegisName: Cairnstone_Shield
+    Name: Cairnstone Shield
+    Type: Armor
+    Buy: 4000
+    Sell: 50
+    Weight: 600
+    Defense: 50
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 2
+    Script: |
+      bonus2 bSubEle,Ele_Neutral,5;
+  - Id: 60396
+    AegisName: Huntsmans_Horn
+    Name: "Huntsman's Horn"
+    Type: Armor
+    Buy: 4000
+    Sell: 50
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    Script: |
+      bonus2 bAddRace,RC_DemiHuman,5;
+      bonus2 bAddRace,RC_Player_Human,5;
+  - Id: 60397
+    AegisName: Greyback_Gauntlet
+    Name: Greyback Gauntlet
+    Type: Armor
+    Buy: 4000
+    Sell: 50
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    Script: |
+      bonus bStr,2;
+  - Id: 60398
+    AegisName: Alphas_Crown
+    Name: "Alpha's Crown"
+    Type: Armor
+    Buy: 4000
+    Sell: 50
+    Weight: 100
+    Defense: 3
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 18
+    Script: |
+      bonus bStr,1;
+      bonus bAgi,1;
+      bonus bAtkRate,3;
+  # The Plume-fletched Arrow, the fletcher's thanks for Feathers on the Wind
+  - Id: 60399
+    AegisName: Plume_Fletched_Arrow
+    Name: Plume-fletched Arrow
+    Type: Ammo
+    SubType: Arrow
+    Buy: 2
+    Weight: 1
+    Attack: 30
+    Locations:
+      Ammo: true
+    Script: |
+      bonus bHit,5;
   # Spore Hollow's materials, for Arrow Crafting (db/import/create_arrow_db.yml).
   - Id: 60041
     AegisName: Glowdust
@@ -3159,7 +3453,7 @@ Body:
       BuyingStore: true
   - Id: 60050
     AegisName: Condor_Plume
-    Name: Condor Plume
+    Name: Crag Plume
     Type: Etc
     Buy: 220
     Weight: 10
@@ -5607,6 +5901,24 @@ Body:
       bonus bInt,4;
       bonus bCastrate,-8;
       bonus2 bAddEffWhenHit,Eff_Sleep,1000;
+
+  # The Pack Leader's card (#202), on a free official card ID: her own, so the official Vagabond Wolf Card stays the
+  # rift Vagabond Wolves'.
+  - Id: 63219
+    AegisName: Pack_Leader_Card
+    Name: Pack Leader Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bStr,4;
+      bonus bFlee,10;
+      bonus2 bAddRace,RC_Brute,20;
+      bonus2 bAddRace,RC_Player_Doram,20;
 
   # Rotwood Den's cards (npc/custom/act1.txt), on free official card IDs like Spore Hollow's above.
   - Id: 63827
@@ -85098,6 +85410,23 @@ Body:
       bonus bMaxHPrate,9;
       bonus bDef,18;
       bonus2 bSubEle,Ele_Water,12;
+  - Id: 73219
+    AegisName: Foil_Pack_Leader_Card
+    Name: Foil Pack Leader Card
+    Original: Pack_Leader_Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bStr,5;
+      bonus bFlee,12;
+      bonus2 bAddRace,RC_Brute,24;
+      bonus2 bAddRace,RC_Player_Doram,24;
   - Id: 73786
     AegisName: Foil_Withered_Willow_Card
     Name: Foil Withered Willow Card
@@ -102818,6 +103147,16 @@ Body:
       BuyingStore: true
     Script: |
       callfunc "F_AlbBook", 2, 44;
+  - Id: 60324
+    AegisName: Album_AdderstoneGulch
+    Name: Adderstone Gulch Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 45;
   # End of card albums.
 
 
