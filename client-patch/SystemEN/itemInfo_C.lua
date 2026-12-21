@@ -6531,6 +6531,17 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[61568] = {
+		unidentifiedDisplayName = "Unique Shoes",
+		unidentifiedResourceName = "»÷µé",
+		unidentifiedDescriptionName = { "An unidentified ^178C8CTier 5 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Wrathtide Treads",
+		identifiedResourceName = "½´Áî",
+		identifiedDescriptionName = { "^178C8CTier 5 Celestial Unique^000000", "They walked out of the culverts. The sea came with them.", "^C47A00All stats +8, ATK +8%, MATK +8%^000000", "^C47A00Max HP +10%, movement speed +10%^000000", "^C47A00When hit, an 8% chance to cast Storm Gust Lv 5 at the attacker, raising the sea god's wrath around it^000000", "^2E8B57At +15: a 16% chance^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "Class:^6666CC Footgear^000000", "Defense:^0000FF 27^000000", "Weight:^009900 40^000000", "Level Requirement:^009900 105^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[61192] = {
 		unidentifiedDisplayName = "Unique Garment",
 		unidentifiedResourceName = "ÈÄµå",
@@ -26842,6 +26853,28 @@ tbl_custom = {
 		identifiedDisplayName = "Riverbed Jaw",
 		identifiedResourceName = "Àº¹ÝÁö",
 		identifiedDescriptionName = { "^178C8CTier 5 Celestial Unique^000000", "It let go of the last one only because the river had it.", "^C47A00All stats +8, ATK +8%, MATK +8%^000000", "^C47A00Max HP +10%, 15% less damage from Water attacks^000000", "^C47A00Kills cast Frost Diver Lv 10 on up to 3 monsters within 3 cells of the corpse, dragging them under the cold water^000000", "^2E8B57At +15: up to 6 monsters^000000", "^C47A00Tier bonus: All stats +2^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 105^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 2,
+		ClassNum = 0,
+		costume = false
+	},
+	[685681] = {
+		unidentifiedDisplayName = "Unique Shoes",
+		unidentifiedResourceName = "»÷µé",
+		unidentifiedDescriptionName = { "An unidentified ^178C8CTier 5 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Wrathtide Treads",
+		identifiedResourceName = "½´Áî",
+		identifiedDescriptionName = { "^178C8CTier 5 Celestial Unique^000000", "They walked out of the culverts. The sea came with them.", "^C47A00All stats +8, ATK +8%, MATK +8%^000000", "^C47A00Max HP +10%, movement speed +10%^000000", "^C47A00When hit, an 8% chance to cast Storm Gust Lv 5 at the attacker, raising the sea god's wrath around it^000000", "^2E8B57At +15: a 16% chance^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "Class:^6666CC Footgear^000000", "Defense:^0000FF 27^000000", "Weight:^009900 40^000000", "Level Requirement:^009900 105^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[685682] = {
+		unidentifiedDisplayName = "Unique Shoes",
+		unidentifiedResourceName = "»÷µé",
+		unidentifiedDescriptionName = { "An unidentified ^178C8CTier 5 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Wrathtide Treads",
+		identifiedResourceName = "½´Áî",
+		identifiedDescriptionName = { "^178C8CTier 5 Celestial Unique^000000", "They walked out of the culverts. The sea came with them.", "^C47A00All stats +8, ATK +8%, MATK +8%^000000", "^C47A00Max HP +10%, movement speed +10%^000000", "^C47A00When hit, an 8% chance to cast Storm Gust Lv 5 at the attacker, raising the sea god's wrath around it^000000", "^2E8B57At +15: a 16% chance^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "Class:^6666CC Footgear^000000", "Defense:^0000FF 27^000000", "Weight:^009900 40^000000", "Level Requirement:^009900 105^000000", "Jobs:^6666CC All except Novice^000000" },
 		slotCount = 2,
 		ClassNum = 0,
 		costume = false

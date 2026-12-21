@@ -27377,6 +27377,28 @@ Body:
       bonus bAllStats,8; bonus bAtkRate,8; bonus bMatkRate,8;
       bonus bMaxHPrate,10; bonus2 bSubEle,Ele_Water,15;
       bonus bAllStats,2; // Tier bonus
+  - Id: 61568
+    AegisName: Wrathtide_Treads
+    Name: Wrathtide Treads
+    Type: Armor
+    Buy: 3500
+    Weight: 400
+    Defense: 27
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,8; bonus bAtkRate,8; bonus bMatkRate,8;
+      bonus bMaxHPrate,10; bonus bSpeedRate,10;
+      bonus3 bAutoSpellWhenHit,"WZ_STORMGUST",5,80 + 80 * (getrefine() >= 15);
   - Id: 61192
     AegisName: Second_Wind_Sash
     Name: Second Wind Sash
@@ -67533,6 +67555,54 @@ Body:
       bonus bAllStats,8; bonus bAtkRate,8; bonus bMatkRate,8;
       bonus bMaxHPrate,10; bonus2 bSubEle,Ele_Water,15;
       bonus bAllStats,2; // Tier bonus
+  - Id: 685681
+    AegisName: Wrathtide_Treads_S1
+    Original: Wrathtide_Treads
+    Name: Wrathtide Treads
+    Type: Armor
+    Buy: 3500
+    Weight: 400
+    Defense: 27
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,8; bonus bAtkRate,8; bonus bMatkRate,8;
+      bonus bMaxHPrate,10; bonus bSpeedRate,10;
+      bonus3 bAutoSpellWhenHit,"WZ_STORMGUST",5,80 + 80 * (getrefine() >= 15);
+  - Id: 685682
+    AegisName: Wrathtide_Treads_S2
+    Original: Wrathtide_Treads
+    Name: Wrathtide Treads
+    Type: Armor
+    Buy: 3500
+    Weight: 400
+    Defense: 27
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,8; bonus bAtkRate,8; bonus bMatkRate,8;
+      bonus bMaxHPrate,10; bonus bSpeedRate,10;
+      bonus3 bAutoSpellWhenHit,"WZ_STORMGUST",5,80 + 80 * (getrefine() >= 15);
   - Id: 681921
     AegisName: Second_Wind_Sash_S1
     Original: Second_Wind_Sash

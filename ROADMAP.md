@@ -23,8 +23,8 @@ item on the board.
   the album sets, two dishes and a hat. Then the Tidefall (levels 125 to 140): the Rotmire Mangrove and the
   Stormtide Coast, the Deep Jungle and the Wreckers' Coast under the returning sea, with new monsters and cards, then
   their rare monsters and bosses, who carry its uniques, two side quests and the Coral Sanctum under the mangrove
-  with the Gorgon Matriarch, opened by a quest for its bells, two dishes, a hat, the album sets and Buwaya Cave as a
-  Memory Instance; next a second Memory Instance and shadow gear.
+  with the Gorgon Matriarch, opened by a quest for its bells, two dishes, a hat, the album sets and Buwaya Cave and the
+  Malangdo Culvert as Memory Instances; next shadow gear.
 
 ## Next
 

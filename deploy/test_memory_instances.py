@@ -131,7 +131,7 @@ class RelicTests(unittest.TestCase):
         exits = set()
         for path in ('instances/OrcsMemory', 'instances/EndlessTower', 'instances/SealedShrine',
                      'instances/NydhoggsNest', 're/instances/BangungotHospital', 're/instances/OldGlastHeim',
-                     're/instances/BuwayaCave'):
+                     're/instances/BuwayaCave', 're/instances/MalangdoCulvert'):
             text = (ROOT / f'npc/{path}.txt').read_text(encoding='utf-8')
             exits.update(re.findall(r'\b(?:instance_warpall|warp)\s*\(?\s*"([a-z]\w*)"|\twarp2?\t[^\t\n]*\t\d+,\d+,([a-z]\w*),', text))
         exits = {a or b for a, b in exits}
@@ -201,6 +201,17 @@ class RelicTests(unittest.TestCase):
 
         self.assertRegex(script, r'"Buwaya",2319,1,[^\n]*\n\tsetunitdata \$@mobid\[0\], UMOB_KILLEVENT, 1;')
         self.assertEqual(tables()['MemBoss'][tables()['MemName$'].index('Buwaya Cave')], '2319')
+
+    def test_coelacanths_should_both_clear_the_culvert_when_either_spawns(self):
+        script = (ROOT / 'npc/re/instances/MalangdoCulvert.txt').read_text(encoding='utf-8')
+        culvert = tables()['MemName$'].index('Culvert')
+
+        self.assertRegex(script, r'"Violent Coelacanth",2190,1,[^\n]*\n[^\n]*\n\t}\n\tsetunitdata \$@mobid\[0\], '
+                                 r'UMOB_KILLEVENT, 1;')
+        self.assertEqual({tables()['MemBoss'][culvert], tables()['MemBossAlt'][culvert]}, {'2189', '2190'})
+        # The other one clears the run and gives the boss's loot too.
+        self.assertIn('.@i = inarray($@MemBossAlt, getarg(0));', SCRIPT.read_text(encoding='utf-8'))
+        self.assertIn('.@mob == $@MemBossAlt[.@mem]', (ROOT / 'npc/custom/loot.txt').read_text(encoding='utf-8'))
 
     def test_gates_should_each_be_a_real_quest_when_an_instance_waits_for_one(self):
         quests = {entry['Id'] for entry in yaml.safe_load((ROOT / 'db/import/quest_db.yml').read_text(

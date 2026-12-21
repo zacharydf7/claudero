@@ -26422,3 +26422,11 @@ Body:
     Drops:
       - Item: Riverbed_Jaw
         Rate: 200
+  - Id: 2189  # Malangdo Culvert, one of its two last bosses
+    Drops:
+      - Item: Wrathtide_Treads
+        Rate: 200
+  - Id: 2190  # Malangdo Culvert, the other
+    Drops:
+      - Item: Wrathtide_Treads
+        Rate: 200

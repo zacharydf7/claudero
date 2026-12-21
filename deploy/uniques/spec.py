@@ -4429,7 +4429,7 @@ OnPillar:
 	end;''', exclusive=True),
     # The other Memory Instances' uniques (npc/custom/relics.txt), each on its instance's own trick: Orc's Memory's
     # crowds, the Endless Tower's climb, the Sealed Shrine's seals, Nidhogg's shadow, Old Glast Heim's turned-back
-    # time, and Buwaya Cave's crocodile, who drags its prey under (#205).
+    # time, Buwaya Cave's crocodile, who drags its prey under, and the Malangdo Culvert's angry sea god (#205).
     Unique(61543, 'Warband Drape', 2501, 50, [], 'Cut from a banner that never once stood alone.', [
         ('For each monster within 5 cells, up to 8: ATK and MATK +2%, and damage taken from monsters -1%',
          'bonus bAtkRate,2*@horde; bonus bMatkRate,2*@horde; bonus2 bSubRace,RC_All,@horde;'),
@@ -4549,6 +4549,12 @@ OnHour:
         kill='callfunc "F_UniqueAreaCast", "MG_FROSTDIVER", 10, .@x, .@y, 3, 3 + 3 * callfunc("F_UniqueStep", 61567), '
              'killedgid;',
         exclusive=True),
+    Unique(61568, 'Wrathtide Treads', 2403, 105, [], 'They walked out of the culverts. The sea came with them.', [
+        ('All stats +8, ATK +8%, MATK +8%', 'bonus bAllStats,8; bonus bAtkRate,8; bonus bMatkRate,8;'),
+        ('Max HP +10%, movement speed +10%', 'bonus bMaxHPrate,10; bonus bSpeedRate,10;'),
+        ("When hit, an 8% chance to cast Storm Gust Lv 5 at the attacker, raising the sea god's wrath around it",
+         'bonus3 bAutoSpellWhenHit,"WZ_STORMGUST",5,80 + 80 * (getrefine() >= 15);'),
+    ], step='a 16% chance', exclusive=True),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),

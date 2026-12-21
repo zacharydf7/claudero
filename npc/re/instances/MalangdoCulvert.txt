@@ -466,7 +466,8 @@ L_Enter:
 	mes "[Missing, the Cleaner]";
 	mes "I'll open the door first. By the way, do you know how to fight?";
 	next;
-	switch(select("I'm pretty good at delivering bread.:I know how to fight.:^ffffffGive me the diamond.^000000")) {
+	// Custom: the first choice hidden, as the Memory Instance is the hard service only (memory_instances.txt).
+	switch(select(":I know how to fight.:^ffffffGive me the diamond.^000000")) {
 	case 1:
 		mes "[Missing, the Cleaner]";
 		mes "Ok then, I'll let you clean the culverts here as usual! I will prepare at the right-hand corner, please follow me!";
@@ -809,6 +810,7 @@ OnTimer20000:
 			monster instance_mapname("2@pump"),0,0,"Violent Coelacanth",2190,1,.@label$;
 		mapannounce strnpcinfo(4),"Something savage inside the abyss appears with a huge noise.",bc_map,"0x00ffcc",FW_NORMAL,15;
 	}
+	setunitdata $@mobid[0], UMOB_KILLEVENT, 1;	// Custom: the kill hooks count it (memory_instances.txt)
 	end;
 OnMyMobDead:
 	if (mobcount(strnpcinfo(4),instance_npcname(strnpcinfo(0))+"::OnMyMobDead") < 1) {

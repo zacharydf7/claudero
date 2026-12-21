@@ -27,30 +27,33 @@ OnInit:
 	// clear, with how many, how many more the boss's chest holds (relics.txt), and the monsters whose cards the
 	// chest's cache can hold. The Endless Tower pays four times the others, with four times their floors and monsters.
 	setarray $@MemName$, "Orc's Memory", "Endless Tower", "Sealed Catacomb", "Nidhoggur's Nest",
-		"Bangungot Hospital 2F", "Old Glast Heim", "Buwaya Cave";
+		"Bangungot Hospital 2F", "Old Glast Heim", "Buwaya Cave", "Culvert";
 	setarray $@MemLabel$, "Orc's Memory", "Endless Tower", "Sealed Shrine", "Nidhogg's Nest", "Bangungot Hospital",
-		"Old Glast Heim", "Buwaya Cave";
-	setarray $@MemAct, 3, 5, 2, 3, 1, 3, 3;
-	setarray $@MemMinLv, 30, 50, 75, 70, 100, 130, 130;
-	setarray $@MemPowerLv, 35, 50, 75, 90, 100, 130, 135;
-	setarray $@MemBossLv, 80, 99, 98, 117, 115, 150, 151;
-	setarray $@MemParty, 3, 4, 4, 6, 3, 5, 4;
-	// Buwaya Cave is the Tidefall's (#205), so it waits for the Valkyrie Queen like the Tidefall itself.
-	setarray $@MemQuest, 0, 0, 0, 0, 0, 0, 90404;
+		"Old Glast Heim", "Buwaya Cave", "Malangdo Culvert";
+	setarray $@MemAct, 3, 5, 2, 3, 1, 3, 3, 3;
+	setarray $@MemMinLv, 30, 50, 75, 70, 100, 130, 130, 140;
+	setarray $@MemPowerLv, 35, 50, 75, 90, 100, 130, 135, 145;
+	setarray $@MemBossLv, 80, 99, 98, 117, 115, 150, 151, 155;
+	setarray $@MemParty, 3, 4, 4, 6, 3, 5, 4, 4;
+	// Buwaya Cave and the Culvert are the Tidefall's (#205), so they wait for the Valkyrie Queen like the Tidefall itself.
+	setarray $@MemQuest, 0, 0, 0, 0, 0, 0, 90404, 90404;
 	setarray $@MemErase$, "12059", "60200,60201", "3040,3041", "3135,3136", "9222,9223,9224", "12317,12318,12319,12322",
-		"4229";
-	setarray $@MemPre$, "", "", "", "", "", "12318", "";
-	setarray $@MemBoss, 1984, 1956, 1929, 2022, 2327, 2476, 2319;
-	setarray $@MemLootBoss, 1984, 1956, 1929, 2022, 2317, 2476, 2319;
-	setarray $@MemBossMap$, "2@orcs", "6@tower", "2@cata", "2@nyd", "1@ma_h", "2@gl_k", "1@ma_c";
-	setarray $@MemReward, 0, 0, 0, 0, 6499, 0, 0;	// Ancient Grudge
-	setarray $@MemRewardN, 0, 0, 0, 0, 7, 0, 0;
-	setarray $@MemRelic, 968, 6000, 6004, 6091, 6499, 6607, 6518;
-	setarray $@MemRelicN, 3, 12, 3, 3, 3, 3, 3;
-	setarray $@MemChestN, 5, 20, 5, 5, 5, 5, 5;
-	// None of Buwaya Cave's monsters but Buwaya drops a card, so its cache holds shards (F_FortuneCache).
+		"4229", "12254,12271,12272,12273,12274";
+	setarray $@MemPre$, "", "", "", "", "", "12318", "", "";
+	setarray $@MemBoss, 1984, 1956, 1929, 2022, 2327, 2476, 2319, 2189;
+	// The Culvert's last boss is a coin flip between two Coelacanths: the other one, which counts the same.
+	setarray $@MemBossAlt, 0, 0, 0, 0, 0, 0, 0, 2190;
+	setarray $@MemLootBoss, 1984, 1956, 1929, 2022, 2317, 2476, 2319, 2189;
+	setarray $@MemBossMap$, "2@orcs", "6@tower", "2@cata", "2@nyd", "1@ma_h", "2@gl_k", "1@ma_c", "2@pump";
+	setarray $@MemReward, 0, 0, 0, 0, 6499, 0, 0, 0;	// Ancient Grudge
+	setarray $@MemRewardN, 0, 0, 0, 0, 7, 0, 0, 0;
+	setarray $@MemRelic, 968, 6000, 6004, 6091, 6499, 6607, 6518, 6423;
+	setarray $@MemRelicN, 3, 12, 3, 3, 3, 3, 3, 3;
+	setarray $@MemChestN, 5, 20, 5, 5, 5, 5, 5, 5;
+	// None of Buwaya Cave's monsters but Buwaya drops a card, and none of the Culvert's but its Coelacanths and its
+	// level 34 Hydras, so their caches hold shards (F_FortuneCache).
 	setarray $@MemCards$, "1023,1152,1153,1189,1213", "1163,1219,1294,1303,1305", "1117,1132,1290,1291,1298,1869",
-		"2015,2016,2019,2020,2021,2023", "2311,2312", "1132,1163,1219,1268", "";
+		"2015,2016,2019,2020,2021,2023", "2311,2312", "1132,1163,1219,1268", "", "";
 	// Where each act's guide stands, as the instance guides' own exits (instances.txt).
 	setarray $@MemBackX, 0, 48, 346, 170, 214, 115;
 	setarray $@MemBackY, 0, 126, 206, 95, 188, 154;
@@ -58,7 +61,7 @@ OnInit:
 	$@MemBoot = gettimetick(2);
 	// The classic maps the official exits lead to.
 	setarray .Exits$, "alberta", "e_tower", "monk_test", "gef_fild10", "man_in01", "mid_camp", "nyd_dun02", "spl_in01",
-		"glast_01", "ma_dun01", "ma_fild02";
+		"glast_01", "ma_dun01", "ma_fild02", "mal_in01";
 	for (.@i = 0; .@i < getarraysize(.Exits$); .@i++)
 		setmapflag .Exits$[.@i], MF_LOADEVENT;
 	end;
@@ -202,6 +205,8 @@ function	script	F_MemEnter	{
 function	script	F_MemKill	{
 	.@i = inarray($@MemBoss, getarg(0));
 	if (.@i < 0)
+		.@i = inarray($@MemBossAlt, getarg(0));
+	if (.@i < 0)
 		return;
 	.@run = instance_id(IM_PARTY);
 	if (strcharinfo(3) != instance_mapname($@MemBossMap$[.@i], .@run))
@@ -278,3 +283,4 @@ OnInstanceInit:
 1@ma_h,134,160,4	duplicate(Locked Chest#Mem0)	Locked Chest#Mem4	4_TREASURE_BOX
 2@gl_k,163,241,4	duplicate(Locked Chest#Mem0)	Locked Chest#Mem5	4_TREASURE_BOX
 1@ma_c,97,77,4	duplicate(Locked Chest#Mem0)	Locked Chest#Mem6	4_TREASURE_BOX
+2@pump,41,86,4	duplicate(Locked Chest#Mem0)	Locked Chest#Mem7	4_TREASURE_BOX

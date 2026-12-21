@@ -21,11 +21,11 @@ hunt = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(hunt)
 OUT = ROOT / 'portal/src/relics.json'
 # Each instance's bosses that drop relics once a run: the last one, with Bangungot, whose Pillar of Spirit ends his, and
-# Old Glast Heim's Corrupted Soul.
-BOSSES = ((1984,), (1956,), (1929,), (2022,), (2317, 2327), (2475, 2476), (2319,))
+# Old Glast Heim's Corrupted Soul. The Culvert's last boss is either of its two Coelacanths, at random ($@MemBossAlt).
+BOSSES = ((1984,), (1956,), (1929,), (2022,), (2317, 2327), (2475, 2476), (2319,), (2189, 2190))
 # The relics the official scripts hand every player on the way: an Ashes of Darkness at the tower's 25th, 50th, 75th and
 # 99th floors, and Varmundt's and Hugin's pay in Old Glast Heim with the seven cracks of its treasure room.
-HANDED = ({}, {6000: 4}, {}, {}, {}, {6607: 2, 6608: 9}, {})
+HANDED = ({}, {6000: 4}, {}, {}, {}, {6607: 2, 6608: 9}, {}, {})
 # The Hatter's hats made from relics: the instance whose relics they take and the act whose camp sells them.
 HATS = {2277: (4, '1')}
 
@@ -77,8 +77,8 @@ def render():
     boots_of = int(re.search(r'\.BootsOf = (\d+);', relics)[1])
     guide = dict(re.findall(r'"F_GuideMenu", (\d), "([^"]+)"', guides))
     camp = dict(re.findall(r'"a(\d)_camp", "\w+", "([^"]+)"', (ROOT / 'deploy/maps.py').read_text(encoding='utf-8')))
-    table = {name: array(instances, f'$@Mem{name}') for name in ('Label$', 'Act', 'Boss', 'BossLv', 'Relic', 'RelicN',
-                                                                 'ChestN')}
+    table = {name: array(instances, f'$@Mem{name}') for name in ('Label$', 'Act', 'Boss', 'BossAlt', 'BossLv', 'Relic',
+                                                                 'RelicN', 'ChestN')}
     items, ids = hunt.item_table()
     mobs, settings = hunt.load('db/re/mob_db.yml'), hunt.battle_settings()
     hats = {hat: {'id': hat, 'price': price(mats), 'zeny': zeny} for hat, mats, zeny in
@@ -88,6 +88,8 @@ def render():
         act = str(table['Act'][index])
         paid, pays = table['Relic'][index], table['RelicN'][index]
         brings = drops(BOSSES[index], mobs, items, ids, settings)
+        if table['BossAlt'][index]:
+            brings = {item: amount / len(BOSSES[index]) for item, amount in brings.items()}
         for item, amount in [(paid, pays), *HANDED[index].items()]:
             brings[item] = brings.get(item, 0) + amount
         data.append({

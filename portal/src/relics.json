@@ -389,5 +389,36 @@
    }
   ],
   "hats": []
+ },
+ {
+  "instance": "Malangdo Culvert",
+  "guide": "Pearl Diver in Vinehaven",
+  "boss": 2189,
+  "bossLevel": 155,
+  "run": "Mem7",
+  "pays": [
+   6423,
+   3
+  ],
+  "chest": 5,
+  "relics": [
+   {
+    "id": 6423,
+    "dust": 5,
+    "perClear": 3.6
+   }
+  ],
+  "rewards": [
+   {
+    "id": 61568,
+    "price": [
+     [
+      6423,
+      215
+     ]
+    ]
+   }
+  ],
+  "hats": []
  }
 ]

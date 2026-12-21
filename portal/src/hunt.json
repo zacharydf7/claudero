@@ -43403,6 +43403,44 @@
    ]
   },
   {
+   "id": 61568,
+   "name": "Wrathtide Treads",
+   "kind": "unique",
+   "tier": 5,
+   "monsters": [
+    {
+     "name": "Mutant Coelacanth",
+     "level": 155,
+     "chance": 2.0,
+     "boss": true,
+     "places": [
+      {
+       "map": "2@pump",
+       "name": "Malangdo Culvert",
+       "act": null,
+       "power": null
+      }
+     ],
+     "total": 1
+    },
+    {
+     "name": "Violent Coelacanth",
+     "level": 155,
+     "chance": 2.0,
+     "boss": true,
+     "places": [
+      {
+       "map": "2@pump",
+       "name": "Malangdo Culvert",
+       "act": null,
+       "power": null
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
    "id": 62001,
    "name": "Wanderer's Hat",
    "kind": "set",

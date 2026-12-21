@@ -4,7 +4,7 @@ What each Memory Instance pays at every clear, and what its relics buy.
 
 ## Earning relics
 
-The seven Memory Instances open from the camps' instance guides, with no cooldowns (see the
+The eight Memory Instances open from the camps' instance guides, with no cooldowns (see the
 [Rifts guide](/guide/rifts)). Every clear pays each player on the last boss's map, even if they've fallen, at any
 level:
 
@@ -20,6 +20,8 @@ level:
   hold Coagulated Spells.
 - **Buwaya Cave:** 3 Buwaya Doll. Buwaya sometimes drops one more. Vinehaven's guide opens the cave once you've
   beaten the Valkyrie Queen.
+- **Malangdo Culvert:** 3 Sea God's Wrath. The Coelacanth at its end often drops one more. Vinehaven's guide opens the
+  Culvert once you've beaten the Valkyrie Queen.
 
 Bosses drop fewer relics the further your level is from theirs, down to half from 16 levels away.
 
@@ -71,6 +73,8 @@ Spirit) drops it 2% of the time, less often from 6 levels past the boss and neve
   leaves you below 35% HP, and gives you back the HP and SP you had.
 - **Riverbed Jaw**, from Buwaya Cave: 190 Buwaya Doll. An accessory that casts Frost Diver on the monsters around each
   one you kill, dragging them under the cold water.
+- **Wrathtide Treads**, from the Malangdo Culvert: 215 Sea God's Wrath. Shoes that sometimes raise a Storm Gust around
+  whoever hits you.
 
 The hospital's relics also buy official gear:
 
