@@ -596,6 +596,13 @@ to the next, so a new player always knows where to go and never has to look up a
   3, 5 and 7 each give a unique from monsters of levels 20 to 40, a Silver Key and potions; Avel gives step 7's with
   step 8's. Once found, Oren stands by Pilgrim's Rest's waypoint, cloaked for everyone else. Characters who had
   beaten the Lady or finished Beneath the Woods get the Vigil done at their next login (the Camp Elder).
+- The Lady's Procession (#203) crosses F3 every even hour and the first time each character comes down to F3
+  (A1Procession): the Lady's Herald, an NPC, walks from the west halls to the Shrine Door in about 5 minutes with 6
+  Masked Dancers and 4 Lady's Sworn that fight only when attacked. Breaking the escort before she gets there drops a
+  Moonlit Invitation (60470) at the feet of everyone within 15 cells of her. On F4 the Fox-Sealed Door, in the side
+  room northeast of the court, takes one for 10 minutes in the Lady's guest room (a1_guest, a clone of Amatsu
+  castle's top floor): a gift box with a Silver chest's loot from F4 (F_StarLoot in stars.txt) and 3 Moon Shards,
+  and her diary.
 - Emberfall (#164) is the pilot of a world that changes after Act 5: rather than more acts, the acts players already
   know change, with new monsters, quests and secrets for third classes at levels 105 to 112 (95 to 99 until #171).
   When the Valkyrie Queen falls, a burning piece of her Einherjar Forge comes down in the Greenwood. Emberfall Road

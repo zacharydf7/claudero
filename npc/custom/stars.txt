@@ -449,47 +449,17 @@ function	script	F_StarKeys	{
 	return;
 }
 
-// The chests (stars_maps.txt places them): "Treasure Chest#<map>_<chest>".
--	script	StarChest	-1,{
-	.@map$ = strnpcinfo(4);
-	.@i = callfunc("F_StarAt", .@map$);
-	.@bit = 1 << atoi(substr(strnpcinfo(2), getstrlen(.@map$) + 1, getstrlen(strnpcinfo(2)) - 1));
-	.@key = $@StarKey[$@StarTier[.@i]];
-	.@today = gettime(DT_YYYYMMDD);
-	.@opened = getd("#StarLoot_" + .@map$);
-	.@opened = .@opened / 4 == .@today ? .@opened % 4 : 0;	// the chests opened today
-	if (.@opened & .@bit) {
-		mes "[Treasure Chest]";
-		mes "It's empty. Your account has opened this chest today, and it fills again at midnight.";
-		close;
-	}
-	if (!countitem(.@key)) {
-		mes "[Treasure Chest]";
-		mes "It's locked. It takes a " + getitemname(.@key) + ".";
-		close;
-	}
-	delitem .@key, 1;
-	setd "#StarLoot_" + .@map$, .@today * 4 + (.@opened | .@bit);
-	specialeffect EF_COIN;
-	callsub S_Loot, .@i, $@StarTier[.@i];
-	callfunc "F_FirstTime", 2;
-	if (!(getd("#StarChest_" + .@map$) & .@bit)) {
-		setd "#StarChest_" + .@map$, getd("#StarChest_" + .@map$) | .@bit;
-		callfunc "F_StarCheck", .@i;
-	}
-	end;
-
-// S_Loot <map index>, <tier>: gives the attached player a chest's loot, from the map's own monsters. Bronze: potions,
-// common materials, and a 10% chance of gear. Silver: rare materials, 25% gear and 5% an Old Blue Box. Gold: rare
-// materials, gear one tier higher with at least one bonus, 10% an Old Purple Box and 1% a card. Silver also has a 5%
-// chance of a Worn Album, and Gold 5% of the Regional Album of the map's area set (#158). Every
+// F_StarLoot <map index>, <tier>: gives the attached player a chest's loot, from the map's own monsters. Bronze:
+// potions, common materials, and a 10% chance of gear. Silver: rare materials, 25% gear and 5% an Old Blue Box.
+// Gold: rare materials, gear one tier higher with at least one bonus, 10% an Old Purple Box and 1% a card. Silver also
+// has a 5% chance of a Worn Album, and Gold 5% of the Regional Album of the map's area set (#158). Every
 // chest also gives crafting materials (#73): the act's Tempering Stone (Bronze half the time, Silver one, Gold two)
 // and Shard Dust (Bronze 5-10, Silver 10-20, Gold 20-40). Each can also hold
 // uniques and set pieces whose minimum monster level the map's strongest monster meets (F_ChaseItem in loot.txt):
 // Bronze a 3% chance of Tier 1, Silver 5% of Tier 1 and 3% of Tier 2, and Gold 5% of Tier 2, 2% of Tier 3 and 0.2% of
 // Tier 4. Set pieces get a separate roll at the Loot NPC's .SetRate percent of the chance. The Christmas event's
 // hunting maps give the event's own loot instead (F_XmasChest in christmas.txt).
-S_Loot:
+function	script	F_StarLoot	{
 	.@i = getarg(0);
 	.@tier = getarg(1);
 	if (callfunc("F_XmasMap", $@StarMaps$[.@i])) {
@@ -565,6 +535,37 @@ S_Loot:
 		}
 	}
 	return;
+}
+
+// The chests (stars_maps.txt places them): "Treasure Chest#<map>_<chest>".
+-	script	StarChest	-1,{
+	.@map$ = strnpcinfo(4);
+	.@i = callfunc("F_StarAt", .@map$);
+	.@bit = 1 << atoi(substr(strnpcinfo(2), getstrlen(.@map$) + 1, getstrlen(strnpcinfo(2)) - 1));
+	.@key = $@StarKey[$@StarTier[.@i]];
+	.@today = gettime(DT_YYYYMMDD);
+	.@opened = getd("#StarLoot_" + .@map$);
+	.@opened = .@opened / 4 == .@today ? .@opened % 4 : 0;	// the chests opened today
+	if (.@opened & .@bit) {
+		mes "[Treasure Chest]";
+		mes "It's empty. Your account has opened this chest today, and it fills again at midnight.";
+		close;
+	}
+	if (!countitem(.@key)) {
+		mes "[Treasure Chest]";
+		mes "It's locked. It takes a " + getitemname(.@key) + ".";
+		close;
+	}
+	delitem .@key, 1;
+	setd "#StarLoot_" + .@map$, .@today * 4 + (.@opened | .@bit);
+	specialeffect EF_COIN;
+	callfunc "F_StarLoot", .@i, $@StarTier[.@i];
+	callfunc "F_FirstTime", 2;
+	if (!(getd("#StarChest_" + .@map$) & .@bit)) {
+		setd "#StarChest_" + .@map$, getd("#StarChest_" + .@map$) | .@bit;
+		callfunc "F_StarCheck", .@i;
+	}
+	end;
 
 OnTouch:
 	specialeffect EF_FORESTLIGHT, SELF;

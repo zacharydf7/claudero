@@ -2468,6 +2468,10 @@ a1_dun04.rsw#lou_dun03.rsw#
 a1_dun04.gat#lou_dun03.gat#
 a1_dun04.gnd#lou_dun03.gnd#
 유저인터페이스\map\a1_dun04.bmp#유저인터페이스\map\lou_dun03.bmp#
+a1_guest.rsw#ama_in02.rsw#
+a1_guest.gat#ama_in02.gat#
+a1_guest.gnd#ama_in02.gnd#
+유저인터페이스\map\a1_guest.bmp#유저인터페이스\map\ama_in02.bmp#
 a2_camp.rsw#harboro1.rsw#
 a2_camp.gat#harboro1.gat#
 a2_camp.gnd#harboro1.gnd#

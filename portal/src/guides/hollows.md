@@ -121,6 +121,17 @@ Each one can be done once on each character, and the first time on your account 
 - **The Last Dance**, from the Lucid Dancer in the court, a Masked Dancer who still remembers who she was: beat 20
   Masked Dancers, then follow her five steps, for a Costume Dancer's Fan and a Silver Chest Key.
 
+## The Lady's Procession
+
+Every two hours, on the even hour, and the first time you come down to the crypt's lower floor, the Lady's Herald
+leads 6 Masked Dancers and 4 Lady's Sworn from the west halls to the Shrine Door. It takes her about 5 minutes, and
+your minimap marks her on the way. Her escort fights only when attacked. Beat all ten before she reaches the door, and
+everyone within 15 cells of her finds a Moonlit Invitation at their feet.
+
+Show the Invitation at the Fox-Sealed Door, in the side room northeast of the Lady's court, to spend 10 minutes in
+her guest room. Her gift box holds a Silver chest's loot from the court and 3 Moon Shards, and her diary tells her
+side of the story.
+
 ## Moments
 
 Every few minutes something happens on your floor: water dripping in the dark, chains rattling in an empty cell, a

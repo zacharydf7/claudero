@@ -9,6 +9,7 @@ a1_dun01
 a1_dun02
 a1_dun03
 a1_dun04
+a1_guest
 a2_camp
 a2_fild01
 a2_crypt

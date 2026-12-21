@@ -88,6 +88,8 @@ CLONES = [
     ("a1_dun02", "lou_dun01", "Moonlit Hollows F2", "evermore_a1_moonlit_hollows"),
     ("a1_dun03", "lou_dun02", "Moonlit Hollows F3", "evermore_a1_moonlit_hollows"),
     ("a1_dun04", "lou_dun03", "Moonlit Hollows F4", "evermore_a1_moonlit_lady"),
+    # The Lady's guest room (#203): Amatsu castle's top floor, opened by her Moonlit Invitation.
+    ("a1_guest", "ama_in02", "The Lady's Guest Room", "evermore_a1_moonlit_lady"),
     # Act 2, in the desert: a frontier town, canyon fields and a buried sun temple reached through volcanic caves.
     ("a2_camp", "harboro1", "Dunewatch", None),
     ("a2_fild01", "rockrdg1", "Sunscorch Flats", None),

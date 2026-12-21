@@ -1354,6 +1354,7 @@ a1_dun01.rsw#Moonlit Hollows F1#
 a1_dun02.rsw#Moonlit Hollows F2#
 a1_dun03.rsw#Moonlit Hollows F3#
 a1_dun04.rsw#Moonlit Hollows F4#
+a1_guest.rsw#The Lady's Guest Room#
 a2_camp.rsw#Dunewatch#
 a2_fild01.rsw#Sunscorch Flats#
 a2_crypt.rsw#Embalmer's Crypt#

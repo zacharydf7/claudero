@@ -3630,6 +3630,13 @@ Body:
       bonus bInt,2;
       bonus bMatkRate,3;
       bonus2 bSubEle,Ele_Fire,5;
+  # The Moonlit Lady's invitation, from her Herald's procession (#203)
+  - Id: 60470
+    AegisName: Moonlit_Invitation
+    Name: Moonlit Invitation
+    Type: Etc
+    Buy: 20
+    Weight: 10
   # Wolfrun Hills' materials, Moon Tokens and quest items (npc/custom/wolfrun_hills.txt, #202)
   - Id: 60376
     AegisName: Hill_Wolf_Fang

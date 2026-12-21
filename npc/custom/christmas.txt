@@ -594,7 +594,7 @@ function	script	F_XmasLoot	{
 	return;
 }
 
-// F_XmasChest: gives the attached player a Map Stars chest's loot (S_Loot in stars.txt) on the event's hunting maps,
+// F_XmasChest: gives the attached player a Map Stars chest's loot (F_StarLoot in stars.txt) on the event's hunting maps,
 // in place of the usual: 2 to 4 of each of two materials, 3 to 6 Candy Canes, 2 or 3 of a treat and a Christmas
 // Present, plus one of the event's uniques 2% of the time and a card (F_XmasCard) 1%.
 function	script	F_XmasChest	{

@@ -12038,6 +12038,17 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[60470] = {
+		unidentifiedDisplayName = "Moonlit Invitation",
+		unidentifiedResourceName = "매끈한종이",
+		unidentifiedDescriptionName = { "A card of silver paper, sealed with a fox. The Lady's Herald leaves one at the feet of each guest who breaks her escort.", "Show it at the Fox-Sealed Door beside the Lady's court, deep in the Moonlit Hollows, to be her guest for 10 minutes.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Moonlit Invitation",
+		identifiedResourceName = "매끈한종이",
+		identifiedDescriptionName = { "A card of silver paper, sealed with a fox. The Lady's Herald leaves one at the feet of each guest who breaks her escort.", "Show it at the Fox-Sealed Door beside the Lady's court, deep in the Moonlit Hollows, to be her guest for 10 minutes.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[63221] = {
 		unidentifiedDisplayName = "Moonlit Lady Card",
 		unidentifiedResourceName = "이름없는카드",
