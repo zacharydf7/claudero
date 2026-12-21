@@ -456,7 +456,7 @@ class JobsTests(unittest.TestCase):
 
 class RefineableTests(unittest.TestCase):
     def test_item_db_should_make_every_unique_and_mythic_refineable_when_built(self):
-        # Charms (ShadowGear) are left out: the Refiner works on the ten gear slots only.
+        # Charms (ShadowGear) are left out: they don't refine.
         db = uniques.yaml.safe_load(uniques.ITEM_DB.read_text(encoding='utf-8'))['Body']
         ids = {item['AegisName']: item['Id'] for item in db if 'AegisName' in item}
         scaled = [item for item in db if item.get('Type') in ('Weapon', 'Armor')
@@ -465,6 +465,16 @@ class RefineableTests(unittest.TestCase):
 
         self.assertGreater(len(scaled), 1500)
         self.assertEqual([item['Name'] for item in scaled if not item.get('Refineable')], [])
+
+    def test_set_db_block_should_write_refineable_shadow_gear_when_the_base_spells_the_type_shadowgear(self):
+        # The official database spells it both ways, and 24321 (a Bastion Shadows base) is one with a lower-case g.
+        bases = uniques.equip_db()
+        db = {item['Id']: item for item in uniques.yaml.safe_load(uniques.ITEM_DB.read_text(encoding='utf-8'))['Body']}
+        shadow = [p for s in uniques.SETS for p in s.pieces if bases[p.base]['Type'].lower() == 'shadowgear']
+
+        self.assertEqual(bases[24321]['Type'], 'Shadowgear')
+        self.assertEqual(len(shadow), 12)
+        self.assertEqual({(db[p.id]['Type'], db[p.id].get('Refineable')) for p in shadow}, {('ShadowGear', True)})
 
 
 class EquipScriptTests(unittest.TestCase):

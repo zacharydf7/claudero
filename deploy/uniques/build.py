@@ -535,6 +535,9 @@ def set_db_block(equip):
                     item['Jobs'] = JOBS[s.jobs]
                 if key not in ('Id', 'AegisName', 'Name', 'Script', 'Flags') and not (key == 'Jobs' and s.jobs):
                     item[key] = value
+            # The official database spells the type both ways; the builders and the portal read ShadowGear.
+            if item.get('Type', '').lower() == 'shadowgear':
+                item['Type'] = 'ShadowGear'
             item.update(floors(item, s.level))
             level = required_level(s.level, item.get('EquipLevelMin'))
             if level > 1:

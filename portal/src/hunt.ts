@@ -6,8 +6,11 @@ export type HuntPlace = { map: string; name: string; act: number | null; power: 
 export type HuntMonster = {
   name: string; level: number; chance: number; boss: boolean; places: HuntPlace[]; total: number;
 };
-/** Drops from any monster of level low to high (999 for no top), at the easiest of total places, easiest first. */
-export type HuntRoll = { low: number; high: number; places: HuntPlace[]; total: number };
+/**
+ * Drops from any monster of level low to high (999 for no top), or only from elites and bosses when elite is set
+ * (shadow set pieces), at the easiest of total places, easiest first.
+ */
+export type HuntRoll = { low: number; high: number; places: HuntPlace[]; total: number; elite?: boolean };
 export type HuntItem = {
   id: number;
   name: string;

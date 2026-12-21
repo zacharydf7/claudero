@@ -4850,6 +4850,22 @@ class Set:
     labels: str = ''
 
 
+# The shadow sets' shared bonuses, for each piece (SETS).
+WARCRY = [('Max HP +100 for each refine level', 'bonus bMaxHP,100*getrefine();'),
+          ('ATK +1% for each refine level', 'bonus bAtkRate,getrefine();'),
+          ('Melee and ranged physical damage +1% for each refine level',
+           'bonus bShortAtkRate,getrefine(); bonus bLongAtkRate,getrefine();')]
+SPELLWEAVE = [('Max HP +100 for each refine level', 'bonus bMaxHP,100*getrefine();'),
+              ('Cast time -2% for each refine level', 'bonus bVariableCastrate,-2*getrefine();'),
+              ('After-cast delay -1% for each refine level', 'bonus bDelayrate,-getrefine();'),
+              ('MATK +1% and INT +2 for each refine level', 'bonus bMatkRate,getrefine(); bonus bInt,2*getrefine();')]
+BASTION = [('Max HP +200 for each refine level', 'bonus bMaxHP,200*getrefine();'),
+           ('Max HP +1% for each refine level', 'bonus bMaxHPrate,getrefine();')]
+MENDING = [('Max HP +200 for each refine level', 'bonus bMaxHP,200*getrefine();'),
+           ('Max HP +1% for each refine level', 'bonus bMaxHPrate,getrefine();'),
+           ('Healing skills +1% for each refine level', 'bonus bHealPower,getrefine();')]
+
+
 SETS = [
     Set("Brawler's Kit", 1, [
         Piece(62022, "Brawler's Bandana", 2211, 'Tied tight enough to keep the blood out of your eyes.',
@@ -4977,4 +4993,35 @@ OnWraithBlink:
 		}
 	}
 	end;'''),
+    # Shadow gear (PROGRESSION.md, "Selected official gear"): the predictable alternative to charms in the shadow slots.
+    # Each piece's bonuses grow with refining, and three slots are left for charms.
+    Set('Warcry Shadows', 125, [
+        Piece(62047, 'Warcry Shadow Armor', 24679, 'It hums when the fighting starts.', WARCRY),
+        Piece(62048, 'Warcry Shadow Shoes', 24680, 'They never step back.', WARCRY),
+        Piece(62049, 'Warcry Shadow Earring', 24681, 'It rings with every blow.', WARCRY),
+    ], {3: [('ATK +10%', 'bonus bAtkRate,10;')]}),
+    Set('Spellweave Shadows', 125, [
+        Piece(62050, 'Spellweave Shadow Armor', 24747, 'Threads of old spells are sewn into the lining.', SPELLWEAVE),
+        Piece(62051, 'Spellweave Shadow Shoes', 24748, 'Each step traces a rune.', SPELLWEAVE),
+        Piece(62052, 'Spellweave Shadow Earring', 24749, 'It whispers the next word of the spell.', SPELLWEAVE),
+    ], {3: [('MATK +10%, All stats +10', 'bonus bMatkRate,10; bonus bAllStats,10;')]}),
+    Set('Bastion Shadows', 125, [
+        Piece(62053, 'Bastion Shadow Pendant', 24321, 'Heavy, and it means to be.', BASTION),
+        Piece(62054, 'Bastion Shadow Armor', 24337, 'Every dent is a blow someone else didn\'t take.',
+              BASTION + [('DEF +5 for each refine level', 'bonus bDef,5*getrefine();')]),
+        Piece(62055, 'Bastion Shadow Shoes', 24338, 'Planted, they don\'t move.',
+              BASTION + [('MDEF +2 for each refine level', 'bonus bMdef,2*getrefine();')]),
+    ], {3: [('Max HP +10%', 'bonus bMaxHPrate,10;')]}),
+    Set('Mending Shadows', 125, [
+        Piece(62056, 'Mending Shadow Weapon', 24033, 'It was never meant to cut.', [
+            ('MATK +10 for each refine level', 'bonus bMatk,10*getrefine();'),
+            ('Healing skills +2% for each refine level', 'bonus bHealPower,2*getrefine();'),
+            ('Max HP +1% for each refine level', 'bonus bMaxHPrate,getrefine();'),
+            ('Damage taken from every element -2% for each refine level', 'bonus2 bSubEle,Ele_All,2*getrefine();')]),
+        Piece(62057, 'Mending Shadow Shield', 24366, 'It covers whoever stands behind it.', MENDING + [
+            ('Damage taken from melee physical attacks -2% for each refine level', 'bonus bNearAtkDef,2*getrefine();')]),
+        Piece(62058, 'Mending Shadow Shoes', 24367, 'They walk toward the wounded.', MENDING + [
+            ('Damage taken from ranged physical attacks -2% for each refine level', 'bonus bLongAtkDef,2*getrefine();')]),
+    ], {3: [('Healing skills +10%, Max HP +5%, Damage taken from monsters -10%',
+             'bonus bHealPower,10; bonus bMaxHPrate,5; bonus2 bSubRace,RC_All,10;')]}),
 ]

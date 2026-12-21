@@ -17,17 +17,23 @@
 //= job level past 50, as the official skill gives.
 //= The Refiner and @refined list worn gear at its refined values (F_RefinedBonuses), since the item tooltip can't.
 //============================================================
-// F_WornParts <slots>: fills the array with the equip slots of the attached player's worn items and returns how many.
-// An item that fills several slots, like a two-handed weapon or a full helm, is listed under the first one only. The
-// check goes by the slots it covers, as F_EquippedBonus does (bonuses.txt), not by unique ID, since starting items all
-// share unique ID 0.
+// F_WornParts <slots>{, <shadow>}: fills the array with the equip slots of the attached player's worn items and returns
+// how many. An item that fills several slots, like a two-handed weapon or a full helm, is listed under the first one
+// only. The check goes by the slots it covers, as F_EquippedBonus does (bonuses.txt), not by unique ID, since starting
+// items all share unique ID 0. With <shadow> 1, the shadow slots' items that can be refined (shadow sets, not charms)
+// come after them.
 function	script	F_WornParts	{
 	setarray .@slots, EQI_HEAD_TOP, EQI_HEAD_MID, EQI_HEAD_LOW, EQI_ARMOR, EQI_HAND_R, EQI_HAND_L, EQI_GARMENT,
 		EQI_SHOES, EQI_ACC_L, EQI_ACC_R;
+	if (getarg(1, 0))
+		setarray .@slots[10], EQI_SHADOW_ARMOR, EQI_SHADOW_WEAPON, EQI_SHADOW_SHIELD, EQI_SHADOW_SHOES,
+			EQI_SHADOW_ACC_R, EQI_SHADOW_ACC_L;
 	.@n = 0;
 	for (.@i = 0; .@i < getarraysize(.@slots); .@i++) {
 		.@s = .@slots[.@i];
 		if (!getequipisequiped(.@s))
+			continue;
+		if (.@i >= 10 && !getequipisenableref(.@s))
 			continue;
 		.@locations = getiteminfo(getequipid(.@s), ITEMINFO_LOCATIONS);
 		if (.@s == EQI_HEAD_MID && .@locations & EQP_HEAD_TOP
@@ -48,7 +54,7 @@ function	script	F_WornParts	{
 function	script	F_RefinedBonuses	{
 	.@npc$ = getarg(0);
 	mes .@npc$;
-	.@worn = callfunc("F_WornParts", .@parts);
+	.@worn = callfunc("F_WornParts", .@parts, 1);
 	for (.@i = 0; .@i < .@worn; .@i++) {
 		.@s = .@parts[.@i];
 		.@r = getequiprefinerycnt(.@s);
@@ -97,14 +103,21 @@ function	script	F_OptionText	{
 	return compare(.@text$, "%d") ? sprintf(.@text$, getarg(1)) : .@text$;
 }
 
-// F_SlotOf <slots>: the equipment slot (EQI_*) of a worn item that covers <slots> (the inventory's equip bits): the
-// first one it covers, as F_WornParts lists it, or -1 for slots the Refiner and the Card Remover don't work on.
+// F_SlotOf <slots>{, <shadow>}: the equipment slot (EQI_*) of a worn item that covers <slots> (the inventory's equip
+// bits): the first one it covers, as F_WornParts lists it, or -1 for slots the Refiner and the Card Remover don't work
+// on. With <shadow> 1 the shadow slots count too, for the Refiner and the Artificer.
 function	script	F_SlotOf	{
 	// EQI_ACC_L is 0, so it's left out of .@eqi's size; .@eqp's sets the loop.
 	setarray .@eqp, EQP_HEAD_TOP, EQP_HEAD_MID, EQP_HEAD_LOW, EQP_ARMOR, EQP_HAND_R, EQP_HAND_L, EQP_GARMENT,
 		EQP_SHOES, EQP_ACC_L, EQP_ACC_R;
 	setarray .@eqi, EQI_HEAD_TOP, EQI_HEAD_MID, EQI_HEAD_LOW, EQI_ARMOR, EQI_HAND_R, EQI_HAND_L, EQI_GARMENT,
 		EQI_SHOES, EQI_ACC_L, EQI_ACC_R;
+	if (getarg(1, 0)) {
+		setarray .@eqp[10], EQP_SHADOW_ARMOR, EQP_SHADOW_WEAPON, EQP_SHADOW_SHIELD, EQP_SHADOW_SHOES, EQP_SHADOW_ACC_R,
+			EQP_SHADOW_ACC_L;
+		setarray .@eqi[10], EQI_SHADOW_ARMOR, EQI_SHADOW_WEAPON, EQI_SHADOW_SHIELD, EQI_SHADOW_SHOES, EQI_SHADOW_ACC_R,
+			EQI_SHADOW_ACC_L;
+	}
 	for (.@i = 0; .@i < getarraysize(.@eqp); .@i++) {
 		if (getarg(0) & .@eqp[.@i])
 			return .@eqi[.@i];
@@ -206,7 +219,10 @@ OnPCStatCalcEvent:
 		|| getequiprefinerycnt(EQI_HEAD_LOW) >= 20 || getequiprefinerycnt(EQI_ARMOR) >= 20
 		|| getequiprefinerycnt(EQI_HAND_R) >= 20 || getequiprefinerycnt(EQI_HAND_L) >= 20
 		|| getequiprefinerycnt(EQI_GARMENT) >= 20 || getequiprefinerycnt(EQI_SHOES) >= 20
-		|| getequiprefinerycnt(EQI_ACC_L) >= 20 || getequiprefinerycnt(EQI_ACC_R) >= 20;
+		|| getequiprefinerycnt(EQI_ACC_L) >= 20 || getequiprefinerycnt(EQI_ACC_R) >= 20
+		|| getequiprefinerycnt(EQI_SHADOW_ARMOR) >= 20 || getequiprefinerycnt(EQI_SHADOW_WEAPON) >= 20
+		|| getequiprefinerycnt(EQI_SHADOW_SHIELD) >= 20 || getequiprefinerycnt(EQI_SHADOW_SHOES) >= 20
+		|| getequiprefinerycnt(EQI_SHADOW_ACC_R) >= 20 || getequiprefinerycnt(EQI_SHADOW_ACC_L) >= 20;
 	if (.@glow != @refineglow) {
 		@refineglow = .@glow;
 		addtimer 1, "RefineGlow::OnGlow";
@@ -240,7 +256,7 @@ function	script	F_WebRefine	{
 	.@seal = atoi(.@arg$[3]);
 	.@go = atoi(.@arg$[4]);
 	.@uid$ = .@arg$[5];
-	.@part = callfunc("F_SlotOf", .@slots);
+	.@part = callfunc("F_SlotOf", .@slots, 1);
 	if (.@part < 0)
 		return "The Refiner doesn't work on that.";
 	// An empty slot reads as item -1, so it fails here too. Another copy of the item at the same level, worn since,
@@ -339,7 +355,8 @@ OnTalk:
 	// Refiner#camp itself is only reached through the Artisan; the town Refiners are its duplicates.
 	.@npc$ = strnpcinfo(3) == "Refiner#camp" ? "[Artisan]" : "[Refiner]";
 	mes .@npc$;
-	mes "I refine gear up to +" + .Max + ", and nothing ever breaks. Every level adds the usual ATK or DEF.";
+	mes "I refine gear up to +" + .Max + ", and nothing ever breaks. Every level adds the usual ATK or DEF, "
+		+ "or on shadow gear another round of the item's own bonuses instead.";
 	mes "On a unique or mythic it also raises the item's own bonuses, to double at +10 and two and a half times at +20. "
 		+ "Its rolled bonuses stop at double.";
 	next;
@@ -368,7 +385,7 @@ L_Pick:
 		.@max = min(.Max, getskilllv("WS_WEAPONREFINE"));
 	// .@listed counts the entries: appending at getarraysize(.@parts) would lose EQI_ACC_L, which is 0, since an
 	// element set to 0 isn't stored and the next entry would take its place.
-	.@worn = callfunc("F_WornParts", .@slots);
+	.@worn = callfunc("F_WornParts", .@slots, 1);
 	for (.@i = 0; .@i < .@worn; .@i++) {
 		.@s = .@slots[.@i];
 		if (.@ws) {

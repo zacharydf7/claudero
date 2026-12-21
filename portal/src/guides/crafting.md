@@ -177,9 +177,10 @@ Radiant.
 
 ## Refining
 
-**Refine gear** goes up to +20, and Refiners in the towns do the same. Each level adds the usual ATK or DEF. Nothing
-ever breaks. Each try costs 1,000 zeny times the square of the level you're aiming for (25,000 for +5, 100,000 for +10,
-400,000 for +20), plus Tempering Stones for that level:
+**Refine gear** goes up to +20, and Refiners in the towns do the same. Each level adds the usual ATK or DEF, or on
+shadow gear another round of the item's own bonuses instead. Nothing ever breaks. Each try costs 1,000 zeny times the
+square of the level you're aiming for (25,000 for +5, 100,000 for +10, 400,000 for +20), plus Tempering Stones for
+that level:
 
 - **Rough Tempering Stone:** 1 for +1, 2 for +2, 3 for +3 and 4 for +4.
 - **Tempering Stone:** 2 for +5 and 3 for +6.

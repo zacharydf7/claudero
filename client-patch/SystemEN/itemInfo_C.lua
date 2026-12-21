@@ -7501,6 +7501,138 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[62047] = {
+		unidentifiedDisplayName = "Set Shadow Armor",
+		unidentifiedResourceName = "¾Æ¸Ó½¦µµ¿ì",
+		unidentifiedDescriptionName = { "An unidentified ^178C8CTier 5 set^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Warcry Shadow Armor",
+		identifiedResourceName = "¾Æ¸Ó½¦µµ¿ì3",
+		identifiedDescriptionName = { "^178C8CTier 5 Celestial Set: Warcry Shadows^000000", "It hums when the fighting starts.", "^2E8B57Max HP +100 for each refine level^000000", "^2E8B57ATK +1% for each refine level^000000", "^2E8B57Melee and ranged physical damage +1% for each refine level^000000", "^777777Warcry Shadow Armor^000000", "^777777Warcry Shadow Shoes^000000", "^777777Warcry Shadow Earring^000000", "^2E8B573 pieces: ATK +10%^000000", "Class:^6666CC Shadow Armor^000000", "Level Requirement:^009900 100^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[62048] = {
+		unidentifiedDisplayName = "Set Shadow Shoes",
+		unidentifiedResourceName = "½´Áî½¦µµ¿ì",
+		unidentifiedDescriptionName = { "An unidentified ^178C8CTier 5 set^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Warcry Shadow Shoes",
+		identifiedResourceName = "½´Áî½¦µµ¿ì3",
+		identifiedDescriptionName = { "^178C8CTier 5 Celestial Set: Warcry Shadows^000000", "They never step back.", "^2E8B57Max HP +100 for each refine level^000000", "^2E8B57ATK +1% for each refine level^000000", "^2E8B57Melee and ranged physical damage +1% for each refine level^000000", "^777777Warcry Shadow Armor^000000", "^777777Warcry Shadow Shoes^000000", "^777777Warcry Shadow Earring^000000", "^2E8B573 pieces: ATK +10%^000000", "Class:^6666CC Shadow Shoes^000000", "Level Requirement:^009900 100^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[62049] = {
+		unidentifiedDisplayName = "Set Shadow Accessory",
+		unidentifiedResourceName = "ÀÌ¾î¸µ½¦µµ¿ì",
+		unidentifiedDescriptionName = { "An unidentified ^178C8CTier 5 set^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Warcry Shadow Earring",
+		identifiedResourceName = "ÀÌ¾î¸µ½¦µµ¿ì3",
+		identifiedDescriptionName = { "^178C8CTier 5 Celestial Set: Warcry Shadows^000000", "It rings with every blow.", "^2E8B57Max HP +100 for each refine level^000000", "^2E8B57ATK +1% for each refine level^000000", "^2E8B57Melee and ranged physical damage +1% for each refine level^000000", "^777777Warcry Shadow Armor^000000", "^777777Warcry Shadow Shoes^000000", "^777777Warcry Shadow Earring^000000", "^2E8B573 pieces: ATK +10%^000000", "Class:^6666CC Shadow Earring^000000", "Level Requirement:^009900 100^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[62050] = {
+		unidentifiedDisplayName = "Set Shadow Armor",
+		unidentifiedResourceName = "¾Æ¸Ó½¦µµ¿ì",
+		unidentifiedDescriptionName = { "An unidentified ^178C8CTier 5 set^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Spellweave Shadow Armor",
+		identifiedResourceName = "¾Æ¸Ó½¦µµ¿ì3",
+		identifiedDescriptionName = { "^178C8CTier 5 Celestial Set: Spellweave Shadows^000000", "Threads of old spells are sewn into the lining.", "^2E8B57Max HP +100 for each refine level^000000", "^2E8B57Cast time -2% for each refine level^000000", "^2E8B57After-cast delay -1% for each refine level^000000", "^2E8B57MATK +1% and INT +2 for each refine level^000000", "^777777Spellweave Shadow Armor^000000", "^777777Spellweave Shadow Shoes^000000", "^777777Spellweave Shadow Earring^000000", "^2E8B573 pieces: MATK +10%, All stats +10^000000", "Class:^6666CC Shadow Armor^000000", "Level Requirement:^009900 100^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[62051] = {
+		unidentifiedDisplayName = "Set Shadow Shoes",
+		unidentifiedResourceName = "½´Áî½¦µµ¿ì",
+		unidentifiedDescriptionName = { "An unidentified ^178C8CTier 5 set^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Spellweave Shadow Shoes",
+		identifiedResourceName = "½´Áî½¦µµ¿ì3",
+		identifiedDescriptionName = { "^178C8CTier 5 Celestial Set: Spellweave Shadows^000000", "Each step traces a rune.", "^2E8B57Max HP +100 for each refine level^000000", "^2E8B57Cast time -2% for each refine level^000000", "^2E8B57After-cast delay -1% for each refine level^000000", "^2E8B57MATK +1% and INT +2 for each refine level^000000", "^777777Spellweave Shadow Armor^000000", "^777777Spellweave Shadow Shoes^000000", "^777777Spellweave Shadow Earring^000000", "^2E8B573 pieces: MATK +10%, All stats +10^000000", "Class:^6666CC Shadow Shoes^000000", "Level Requirement:^009900 100^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[62052] = {
+		unidentifiedDisplayName = "Set Shadow Accessory",
+		unidentifiedResourceName = "ÀÌ¾î¸µ½¦µµ¿ì",
+		unidentifiedDescriptionName = { "An unidentified ^178C8CTier 5 set^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Spellweave Shadow Earring",
+		identifiedResourceName = "ÀÌ¾î¸µ½¦µµ¿ì3",
+		identifiedDescriptionName = { "^178C8CTier 5 Celestial Set: Spellweave Shadows^000000", "It whispers the next word of the spell.", "^2E8B57Max HP +100 for each refine level^000000", "^2E8B57Cast time -2% for each refine level^000000", "^2E8B57After-cast delay -1% for each refine level^000000", "^2E8B57MATK +1% and INT +2 for each refine level^000000", "^777777Spellweave Shadow Armor^000000", "^777777Spellweave Shadow Shoes^000000", "^777777Spellweave Shadow Earring^000000", "^2E8B573 pieces: MATK +10%, All stats +10^000000", "Class:^6666CC Shadow Earring^000000", "Level Requirement:^009900 100^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[62053] = {
+		unidentifiedDisplayName = "Set Shadow Pendant",
+		unidentifiedResourceName = "Ææ´øÆ®½¦µµ¿ì",
+		unidentifiedDescriptionName = { "An unidentified ^178C8CTier 5 set^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Bastion Shadow Pendant",
+		identifiedResourceName = "Ææ´øÆ®½¦µµ¿ì2",
+		identifiedDescriptionName = { "^178C8CTier 5 Celestial Set: Bastion Shadows^000000", "Heavy, and it means to be.", "^2E8B57Max HP +200 for each refine level^000000", "^2E8B57Max HP +1% for each refine level^000000", "^777777Bastion Shadow Pendant^000000", "^777777Bastion Shadow Armor^000000", "^777777Bastion Shadow Shoes^000000", "^2E8B573 pieces: Max HP +10%^000000", "Class:^6666CC Shadow Pendant^000000", "Level Requirement:^009900 100^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[62054] = {
+		unidentifiedDisplayName = "Set Shadow Armor",
+		unidentifiedResourceName = "¾Æ¸Ó½¦µµ¿ì",
+		unidentifiedDescriptionName = { "An unidentified ^178C8CTier 5 set^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Bastion Shadow Armor",
+		identifiedResourceName = "¾Æ¸Ó½¦µµ¿ì3",
+		identifiedDescriptionName = { "^178C8CTier 5 Celestial Set: Bastion Shadows^000000", "Every dent is a blow someone else didn't take.", "^2E8B57Max HP +200 for each refine level^000000", "^2E8B57Max HP +1% for each refine level^000000", "^2E8B57DEF +5 for each refine level^000000", "^777777Bastion Shadow Pendant^000000", "^777777Bastion Shadow Armor^000000", "^777777Bastion Shadow Shoes^000000", "^2E8B573 pieces: Max HP +10%^000000", "Class:^6666CC Shadow Armor^000000", "Level Requirement:^009900 100^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[62055] = {
+		unidentifiedDisplayName = "Set Shadow Shoes",
+		unidentifiedResourceName = "½´Áî½¦µµ¿ì",
+		unidentifiedDescriptionName = { "An unidentified ^178C8CTier 5 set^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Bastion Shadow Shoes",
+		identifiedResourceName = "½´Áî½¦µµ¿ì3",
+		identifiedDescriptionName = { "^178C8CTier 5 Celestial Set: Bastion Shadows^000000", "Planted, they don't move.", "^2E8B57Max HP +200 for each refine level^000000", "^2E8B57Max HP +1% for each refine level^000000", "^2E8B57MDEF +2 for each refine level^000000", "^777777Bastion Shadow Pendant^000000", "^777777Bastion Shadow Armor^000000", "^777777Bastion Shadow Shoes^000000", "^2E8B573 pieces: Max HP +10%^000000", "Class:^6666CC Shadow Shoes^000000", "Level Requirement:^009900 100^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[62056] = {
+		unidentifiedDisplayName = "Set Shadow Weapon",
+		unidentifiedResourceName = "¿þÆù½¦µµ¿ì",
+		unidentifiedDescriptionName = { "An unidentified ^178C8CTier 5 set^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Mending Shadow Weapon",
+		identifiedResourceName = "¿þÆù½¦µµ¿ì",
+		identifiedDescriptionName = { "^178C8CTier 5 Celestial Set: Mending Shadows^000000", "It was never meant to cut.", "^2E8B57MATK +10 for each refine level^000000", "^2E8B57Healing skills +2% for each refine level^000000", "^2E8B57Max HP +1% for each refine level^000000", "^2E8B57Damage taken from every element -2% for each refine level^000000", "^777777Mending Shadow Weapon^000000", "^777777Mending Shadow Shield^000000", "^777777Mending Shadow Shoes^000000", "^2E8B573 pieces: Healing skills +10%, Max HP +5%, Damage taken from monsters -10%^000000", "Class:^6666CC Shadow Weapon^000000", "Level Requirement:^009900 100^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[62057] = {
+		unidentifiedDisplayName = "Set Shadow Shield",
+		unidentifiedResourceName = "½¯µå½¦µµ¿ì",
+		unidentifiedDescriptionName = { "An unidentified ^178C8CTier 5 set^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Mending Shadow Shield",
+		identifiedResourceName = "½¯µå½¦µµ¿ì",
+		identifiedDescriptionName = { "^178C8CTier 5 Celestial Set: Mending Shadows^000000", "It covers whoever stands behind it.", "^2E8B57Max HP +200 for each refine level^000000", "^2E8B57Max HP +1% for each refine level^000000", "^2E8B57Healing skills +1% for each refine level^000000", "^2E8B57Damage taken from melee physical attacks -2% for each refine level^000000", "^777777Mending Shadow Weapon^000000", "^777777Mending Shadow Shield^000000", "^777777Mending Shadow Shoes^000000", "^2E8B573 pieces: Healing skills +10%, Max HP +5%, Damage taken from monsters -10%^000000", "Class:^6666CC Shadow Shield^000000", "Level Requirement:^009900 100^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[62058] = {
+		unidentifiedDisplayName = "Set Shadow Shoes",
+		unidentifiedResourceName = "½´Áî½¦µµ¿ì",
+		unidentifiedDescriptionName = { "An unidentified ^178C8CTier 5 set^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Mending Shadow Shoes",
+		identifiedResourceName = "½´Áî½¦µµ¿ì",
+		identifiedDescriptionName = { "^178C8CTier 5 Celestial Set: Mending Shadows^000000", "They walk toward the wounded.", "^2E8B57Max HP +200 for each refine level^000000", "^2E8B57Max HP +1% for each refine level^000000", "^2E8B57Healing skills +1% for each refine level^000000", "^2E8B57Damage taken from ranged physical attacks -2% for each refine level^000000", "^777777Mending Shadow Weapon^000000", "^777777Mending Shadow Shield^000000", "^777777Mending Shadow Shoes^000000", "^2E8B573 pieces: Healing skills +10%, Max HP +5%, Damage taken from monsters -10%^000000", "Class:^6666CC Shadow Shoes^000000", "Level Requirement:^009900 100^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	-- End of sets.
 	[64001] = {
 		unidentifiedDisplayName = "Test Charm",

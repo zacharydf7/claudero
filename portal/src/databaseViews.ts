@@ -286,7 +286,8 @@ function whereToFind({ roll, event, crafted, monsters: hunted }: HuntItem, dropp
   return html`<div class="card">
     <h2>Where to find it</h2>
     ${roll
-      ? html`<p>Drops from any monster of level ${roll.low}${roll.high >= 999 ? " and up" : ` to ${roll.high}`}.
+      ? html`<p>Drops from ${roll.elite ? "elites and bosses" : "any monster"} of level ${roll.low}${roll.high >= 999
+          ? " and up" : ` to ${roll.high}`}.
           ${roll.places.length ? "The easiest places for it:" : ""}</p>
         ${roll.places.length
           ? html`<ul class="files">${roll.places.map((place) => html`<li>${huntPlace(place)}</li>`)}</ul>`

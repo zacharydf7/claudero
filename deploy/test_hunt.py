@@ -1,5 +1,6 @@
 """Run with: python -m unittest discover -s deploy -p "test_*.py" """
 import importlib.util
+import json
 import unittest
 from pathlib import Path
 
@@ -61,6 +62,14 @@ class RollMapsTests(unittest.TestCase):
 
     def test_event_maps_should_read_the_christmas_maps_when_called(self):
         self.assertIn('xm_fild01', hunt.event_maps())
+
+    def test_hunt_json_should_send_only_shadow_set_pieces_to_elites_when_built(self):
+        # loot.txt drops shadow set pieces from elites, bosses and MVPs only; unique charms (shadow gear too) drop from
+        # any monster.
+        items = json.loads((hunt.ROOT / 'portal/src/hunt.json').read_text(encoding='utf-8'))['items']
+        elite = {item['id'] for item in items if item.get('roll', {}).get('elite')}
+
+        self.assertEqual(elite, set(range(62047, 62059)))
 
 
 if __name__ == '__main__':

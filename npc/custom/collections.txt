@@ -68,10 +68,11 @@ OnInit:
 	$@CollSetMarks = 15;
 	// The sets' first pieces, in order, then the ID after the last set's last piece. Add a new set here.
 	setarray $@CollSetFirst, 62001, 62004, 62006, 62009, 62012, 62015, 62018, 62022, 62025, 62028, 62031, 62035,
-		62039, 62043, 62047;
+		62039, 62043, 62047, 62050, 62053, 62056, 62059;
 	setarray $@CollSetName$, "Wanderer's Kit", "Twin Fangs", "Stormwatch Regalia", "Gravewarden's Vigil",
 		"Sharpshooter's Kit", "Nightstalker's Garb", "Tidebreaker's Plate", "Brawler's Kit", "Apprentice's Regalia",
-		"Pathfinder's Gear", "Bloodsworn Regalia", "Arcane Conclave", "Dragonslayer's Panoply", "Wraithwalker's Shroud";
+		"Pathfinder's Gear", "Bloodsworn Regalia", "Arcane Conclave", "Dragonslayer's Panoply", "Wraithwalker's Shroud",
+		"Warcry Shadows", "Spellweave Shadows", "Bastion Shadows", "Mending Shadows";
 	$@CollSets = getarraysize($@CollSetName$);
 	end;
 

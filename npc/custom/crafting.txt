@@ -561,16 +561,8 @@ function	script	F_WebCraft	{
 	.@lock = atoi(.@arg$[4]);
 	.@catalyst = atoi(.@arg$[5]);
 	.@zeny = atoi(.@arg$[6]);
-	.@slot = callfunc("F_SlotOf", atoi(.@arg$[0]));
-	// Charms are worn in the shadow slots, which the Artificer works on too but the Refiner (F_SlotOf) doesn't.
-	setarray .@shadow, EQP_SHADOW_WEAPON, EQP_SHADOW_SHIELD, EQP_SHADOW_ARMOR, EQP_SHADOW_SHOES, EQP_SHADOW_ACC_R,
-		EQP_SHADOW_ACC_L;
-	setarray .@shadowSlot, EQI_SHADOW_WEAPON, EQI_SHADOW_SHIELD, EQI_SHADOW_ARMOR, EQI_SHADOW_SHOES, EQI_SHADOW_ACC_R,
-		EQI_SHADOW_ACC_L;
-	for (.@i = 0; .@i < getarraysize(.@shadow); .@i++) {
-		if (.@slot < 0 && atoi(.@arg$[0]) & .@shadow[.@i])
-			.@slot = .@shadowSlot[.@i];
-	}
+	// Charms are worn in the shadow slots, which the Artificer works on too.
+	.@slot = callfunc("F_SlotOf", atoi(.@arg$[0]), 1);
 	.@offering = getarraysize(getvariableofnpc(.CatalystItem, "Artificer#camp"));
 	// 60006 is Shard Dust.
 	if (.@slot < 0 || .@shard < 60001 || .@shard > 60008 || .@shard == 60006 || .@catalyst < -1

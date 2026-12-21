@@ -5,9 +5,10 @@ the recommended power of each place.
 
 An item drops in one or more of these ways:
 - the tier rolls (npc/custom/loot.txt): every unique but the exclusive ones, and every set piece, drops from any
-  monster from its minimum level up to its tier's .ChaseMax. The places listed are the hunting maps where most of the
-  regular monsters fall in that range, easiest first. The Christmas event's maps (F_XmasMap in christmas.txt) don't
-  roll them: they give the event's own loot instead, which is how the event's uniques drop;
+  monster (only elites, bosses and MVPs for shadow set pieces) from its minimum level up to its tier's .ChaseMax. The places
+  listed are the hunting maps where most of the regular monsters fall in that range, easiest first. The Christmas
+  event's maps (F_XmasMap in christmas.txt) don't roll them: they give the event's own loot instead, which is how the
+  event's uniques drop;
 - a monster's drop list (db/re and db/import mob_db.yml), scaled by the battle settings as the map server does: the
   exclusive uniques and the cards. The places listed are the maps each monster spawns on;
 - a script: the few exclusive uniques in SCRIPT_DROPS and CRAFTED, and the drop lists of the monsters that only an
@@ -238,6 +239,8 @@ def main():
                 high = tier_max[entry['tier']]
                 places = easiest(roll_maps(regulars, level, high))
                 entry['roll'] = {'low': level, 'high': high, 'places': places[:PORTAL_MAPS], 'total': len(places)}
+                if rolled[item_id][1] == 'set' and item.get('Type') == 'ShadowGear':
+                    entry['roll']['elite'] = True
             if item_id in marks and item_id not in exclusive:
                 entry['marks'] = marks[item_id]
         monsters_out = []
@@ -278,7 +281,8 @@ def game_lines(entry, tier_names):
     roll = entry.get('roll')
     if roll:
         high = 'and up' if roll['high'] >= 999 else 'to %d' % roll['high']
-        lines.append('Any monster of level %d %s.' % (roll['low'], high))
+        who = 'Elites and bosses' if roll.get('elite') else 'Any monster'
+        lines.append('%s of level %d %s.' % (who, roll['low'], high))
         if roll['places']:
             lines.append('Easiest: ' + ', '.join(where(p) for p in roll['places'][:GAME_MAPS]) + '.')
     for mob in entry.get('monsters', [])[:GAME_MONSTERS]:

@@ -205,9 +205,9 @@ export function ownEffects(data: CraftingData, item: DbItem, scale: number): Eff
 
 /**
  * What an item gains from being refined to +`level`, as text: ATK by its weapon level, with the most a hit adds on top
- * past refine.yml's safe level for that weapon level, or DEF, and on a unique or mythic what its own and rolled
- * bonuses gain, all but proc and autospell chances (script_refine_scaled). Empty at +0 or for an item that can't be
- * refined.
+ * past refine.yml's safe level for that weapon level, or DEF (none on shadow gear, whose own bonuses grow with each
+ * level instead), and on a unique or mythic what its own and rolled bonuses gain, all but proc and autospell chances
+ * (script_refine_scaled). Empty at +0 or for an item that can't be refined.
  */
 export function refineGain(data: CraftingData, db: Database, itemId: number, level: number) {
   const item = db.item.get(itemId);
@@ -217,6 +217,8 @@ export function refineGain(data: CraftingData, db: Database, itemId: number, lev
   if (item.type === "Weapon") {
     const random = weaponRandom[item.weaponLevel! - 1][level] / 100;
     gains.push(`+${weapon[item.weaponLevel! - 1][level] / 100} ATK${random ? ` (up to ${random} more a hit)` : ""}`);
+  } else if (item.type === "ShadowGear") {
+    gains.push(`its per-level bonuses, counted ${level} time${level === 1 ? "" : "s"}`);
   } else gains.push(`+${armor[level] / 100} DEF`);
   const scale = refineScale(data, itemId, level);
   if (scale) {

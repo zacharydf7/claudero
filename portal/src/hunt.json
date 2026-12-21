@@ -46293,6 +46293,762 @@
    "marks": 425
   },
   {
+   "id": 62047,
+   "name": "Warcry Shadow Armor",
+   "kind": "set",
+   "tier": 5,
+   "roll": {
+    "low": 125,
+    "high": 999,
+    "places": [
+     {
+      "map": "a5_rift004",
+      "name": "Memory Rift: Manuk Field 2",
+      "act": 5,
+      "power": 3276
+     },
+     {
+      "map": "a3_tide02",
+      "name": "Stormtide Coast",
+      "act": 3,
+      "power": 3303
+     },
+     {
+      "map": "a3_tide01",
+      "name": "Rotmire Mangrove",
+      "act": 3,
+      "power": 3324
+     },
+     {
+      "map": "a2_rift071",
+      "name": "Memory Rift: Thor Volcano Dungeon",
+      "act": 2,
+      "power": 3511
+     },
+     {
+      "map": "a3_rift035",
+      "name": "Memory Rift: Freya's Sacred Precinct F4",
+      "act": 3,
+      "power": 3783
+     },
+     {
+      "map": "a3_rift036",
+      "name": "Memory Rift: Freya's Sacred Precinct F5",
+      "act": 3,
+      "power": 3783
+     },
+     {
+      "map": "a3_shrine",
+      "name": "The Coral Sanctum",
+      "act": 3,
+      "power": 3942
+     },
+     {
+      "map": "a4_rift015",
+      "name": "Memory Rift: Cursed Abbey Dungeon F3",
+      "act": 4,
+      "power": 3961
+     }
+    ],
+    "total": 23,
+    "elite": true
+   },
+   "marks": 525
+  },
+  {
+   "id": 62048,
+   "name": "Warcry Shadow Shoes",
+   "kind": "set",
+   "tier": 5,
+   "roll": {
+    "low": 125,
+    "high": 999,
+    "places": [
+     {
+      "map": "a5_rift004",
+      "name": "Memory Rift: Manuk Field 2",
+      "act": 5,
+      "power": 3276
+     },
+     {
+      "map": "a3_tide02",
+      "name": "Stormtide Coast",
+      "act": 3,
+      "power": 3303
+     },
+     {
+      "map": "a3_tide01",
+      "name": "Rotmire Mangrove",
+      "act": 3,
+      "power": 3324
+     },
+     {
+      "map": "a2_rift071",
+      "name": "Memory Rift: Thor Volcano Dungeon",
+      "act": 2,
+      "power": 3511
+     },
+     {
+      "map": "a3_rift035",
+      "name": "Memory Rift: Freya's Sacred Precinct F4",
+      "act": 3,
+      "power": 3783
+     },
+     {
+      "map": "a3_rift036",
+      "name": "Memory Rift: Freya's Sacred Precinct F5",
+      "act": 3,
+      "power": 3783
+     },
+     {
+      "map": "a3_shrine",
+      "name": "The Coral Sanctum",
+      "act": 3,
+      "power": 3942
+     },
+     {
+      "map": "a4_rift015",
+      "name": "Memory Rift: Cursed Abbey Dungeon F3",
+      "act": 4,
+      "power": 3961
+     }
+    ],
+    "total": 23,
+    "elite": true
+   },
+   "marks": 525
+  },
+  {
+   "id": 62049,
+   "name": "Warcry Shadow Earring",
+   "kind": "set",
+   "tier": 5,
+   "roll": {
+    "low": 125,
+    "high": 999,
+    "places": [
+     {
+      "map": "a5_rift004",
+      "name": "Memory Rift: Manuk Field 2",
+      "act": 5,
+      "power": 3276
+     },
+     {
+      "map": "a3_tide02",
+      "name": "Stormtide Coast",
+      "act": 3,
+      "power": 3303
+     },
+     {
+      "map": "a3_tide01",
+      "name": "Rotmire Mangrove",
+      "act": 3,
+      "power": 3324
+     },
+     {
+      "map": "a2_rift071",
+      "name": "Memory Rift: Thor Volcano Dungeon",
+      "act": 2,
+      "power": 3511
+     },
+     {
+      "map": "a3_rift035",
+      "name": "Memory Rift: Freya's Sacred Precinct F4",
+      "act": 3,
+      "power": 3783
+     },
+     {
+      "map": "a3_rift036",
+      "name": "Memory Rift: Freya's Sacred Precinct F5",
+      "act": 3,
+      "power": 3783
+     },
+     {
+      "map": "a3_shrine",
+      "name": "The Coral Sanctum",
+      "act": 3,
+      "power": 3942
+     },
+     {
+      "map": "a4_rift015",
+      "name": "Memory Rift: Cursed Abbey Dungeon F3",
+      "act": 4,
+      "power": 3961
+     }
+    ],
+    "total": 23,
+    "elite": true
+   },
+   "marks": 525
+  },
+  {
+   "id": 62050,
+   "name": "Spellweave Shadow Armor",
+   "kind": "set",
+   "tier": 5,
+   "roll": {
+    "low": 125,
+    "high": 999,
+    "places": [
+     {
+      "map": "a5_rift004",
+      "name": "Memory Rift: Manuk Field 2",
+      "act": 5,
+      "power": 3276
+     },
+     {
+      "map": "a3_tide02",
+      "name": "Stormtide Coast",
+      "act": 3,
+      "power": 3303
+     },
+     {
+      "map": "a3_tide01",
+      "name": "Rotmire Mangrove",
+      "act": 3,
+      "power": 3324
+     },
+     {
+      "map": "a2_rift071",
+      "name": "Memory Rift: Thor Volcano Dungeon",
+      "act": 2,
+      "power": 3511
+     },
+     {
+      "map": "a3_rift035",
+      "name": "Memory Rift: Freya's Sacred Precinct F4",
+      "act": 3,
+      "power": 3783
+     },
+     {
+      "map": "a3_rift036",
+      "name": "Memory Rift: Freya's Sacred Precinct F5",
+      "act": 3,
+      "power": 3783
+     },
+     {
+      "map": "a3_shrine",
+      "name": "The Coral Sanctum",
+      "act": 3,
+      "power": 3942
+     },
+     {
+      "map": "a4_rift015",
+      "name": "Memory Rift: Cursed Abbey Dungeon F3",
+      "act": 4,
+      "power": 3961
+     }
+    ],
+    "total": 23,
+    "elite": true
+   },
+   "marks": 525
+  },
+  {
+   "id": 62051,
+   "name": "Spellweave Shadow Shoes",
+   "kind": "set",
+   "tier": 5,
+   "roll": {
+    "low": 125,
+    "high": 999,
+    "places": [
+     {
+      "map": "a5_rift004",
+      "name": "Memory Rift: Manuk Field 2",
+      "act": 5,
+      "power": 3276
+     },
+     {
+      "map": "a3_tide02",
+      "name": "Stormtide Coast",
+      "act": 3,
+      "power": 3303
+     },
+     {
+      "map": "a3_tide01",
+      "name": "Rotmire Mangrove",
+      "act": 3,
+      "power": 3324
+     },
+     {
+      "map": "a2_rift071",
+      "name": "Memory Rift: Thor Volcano Dungeon",
+      "act": 2,
+      "power": 3511
+     },
+     {
+      "map": "a3_rift035",
+      "name": "Memory Rift: Freya's Sacred Precinct F4",
+      "act": 3,
+      "power": 3783
+     },
+     {
+      "map": "a3_rift036",
+      "name": "Memory Rift: Freya's Sacred Precinct F5",
+      "act": 3,
+      "power": 3783
+     },
+     {
+      "map": "a3_shrine",
+      "name": "The Coral Sanctum",
+      "act": 3,
+      "power": 3942
+     },
+     {
+      "map": "a4_rift015",
+      "name": "Memory Rift: Cursed Abbey Dungeon F3",
+      "act": 4,
+      "power": 3961
+     }
+    ],
+    "total": 23,
+    "elite": true
+   },
+   "marks": 525
+  },
+  {
+   "id": 62052,
+   "name": "Spellweave Shadow Earring",
+   "kind": "set",
+   "tier": 5,
+   "roll": {
+    "low": 125,
+    "high": 999,
+    "places": [
+     {
+      "map": "a5_rift004",
+      "name": "Memory Rift: Manuk Field 2",
+      "act": 5,
+      "power": 3276
+     },
+     {
+      "map": "a3_tide02",
+      "name": "Stormtide Coast",
+      "act": 3,
+      "power": 3303
+     },
+     {
+      "map": "a3_tide01",
+      "name": "Rotmire Mangrove",
+      "act": 3,
+      "power": 3324
+     },
+     {
+      "map": "a2_rift071",
+      "name": "Memory Rift: Thor Volcano Dungeon",
+      "act": 2,
+      "power": 3511
+     },
+     {
+      "map": "a3_rift035",
+      "name": "Memory Rift: Freya's Sacred Precinct F4",
+      "act": 3,
+      "power": 3783
+     },
+     {
+      "map": "a3_rift036",
+      "name": "Memory Rift: Freya's Sacred Precinct F5",
+      "act": 3,
+      "power": 3783
+     },
+     {
+      "map": "a3_shrine",
+      "name": "The Coral Sanctum",
+      "act": 3,
+      "power": 3942
+     },
+     {
+      "map": "a4_rift015",
+      "name": "Memory Rift: Cursed Abbey Dungeon F3",
+      "act": 4,
+      "power": 3961
+     }
+    ],
+    "total": 23,
+    "elite": true
+   },
+   "marks": 525
+  },
+  {
+   "id": 62053,
+   "name": "Bastion Shadow Pendant",
+   "kind": "set",
+   "tier": 5,
+   "roll": {
+    "low": 125,
+    "high": 999,
+    "places": [
+     {
+      "map": "a5_rift004",
+      "name": "Memory Rift: Manuk Field 2",
+      "act": 5,
+      "power": 3276
+     },
+     {
+      "map": "a3_tide02",
+      "name": "Stormtide Coast",
+      "act": 3,
+      "power": 3303
+     },
+     {
+      "map": "a3_tide01",
+      "name": "Rotmire Mangrove",
+      "act": 3,
+      "power": 3324
+     },
+     {
+      "map": "a2_rift071",
+      "name": "Memory Rift: Thor Volcano Dungeon",
+      "act": 2,
+      "power": 3511
+     },
+     {
+      "map": "a3_rift035",
+      "name": "Memory Rift: Freya's Sacred Precinct F4",
+      "act": 3,
+      "power": 3783
+     },
+     {
+      "map": "a3_rift036",
+      "name": "Memory Rift: Freya's Sacred Precinct F5",
+      "act": 3,
+      "power": 3783
+     },
+     {
+      "map": "a3_shrine",
+      "name": "The Coral Sanctum",
+      "act": 3,
+      "power": 3942
+     },
+     {
+      "map": "a4_rift015",
+      "name": "Memory Rift: Cursed Abbey Dungeon F3",
+      "act": 4,
+      "power": 3961
+     }
+    ],
+    "total": 23,
+    "elite": true
+   },
+   "marks": 525
+  },
+  {
+   "id": 62054,
+   "name": "Bastion Shadow Armor",
+   "kind": "set",
+   "tier": 5,
+   "roll": {
+    "low": 125,
+    "high": 999,
+    "places": [
+     {
+      "map": "a5_rift004",
+      "name": "Memory Rift: Manuk Field 2",
+      "act": 5,
+      "power": 3276
+     },
+     {
+      "map": "a3_tide02",
+      "name": "Stormtide Coast",
+      "act": 3,
+      "power": 3303
+     },
+     {
+      "map": "a3_tide01",
+      "name": "Rotmire Mangrove",
+      "act": 3,
+      "power": 3324
+     },
+     {
+      "map": "a2_rift071",
+      "name": "Memory Rift: Thor Volcano Dungeon",
+      "act": 2,
+      "power": 3511
+     },
+     {
+      "map": "a3_rift035",
+      "name": "Memory Rift: Freya's Sacred Precinct F4",
+      "act": 3,
+      "power": 3783
+     },
+     {
+      "map": "a3_rift036",
+      "name": "Memory Rift: Freya's Sacred Precinct F5",
+      "act": 3,
+      "power": 3783
+     },
+     {
+      "map": "a3_shrine",
+      "name": "The Coral Sanctum",
+      "act": 3,
+      "power": 3942
+     },
+     {
+      "map": "a4_rift015",
+      "name": "Memory Rift: Cursed Abbey Dungeon F3",
+      "act": 4,
+      "power": 3961
+     }
+    ],
+    "total": 23,
+    "elite": true
+   },
+   "marks": 525
+  },
+  {
+   "id": 62055,
+   "name": "Bastion Shadow Shoes",
+   "kind": "set",
+   "tier": 5,
+   "roll": {
+    "low": 125,
+    "high": 999,
+    "places": [
+     {
+      "map": "a5_rift004",
+      "name": "Memory Rift: Manuk Field 2",
+      "act": 5,
+      "power": 3276
+     },
+     {
+      "map": "a3_tide02",
+      "name": "Stormtide Coast",
+      "act": 3,
+      "power": 3303
+     },
+     {
+      "map": "a3_tide01",
+      "name": "Rotmire Mangrove",
+      "act": 3,
+      "power": 3324
+     },
+     {
+      "map": "a2_rift071",
+      "name": "Memory Rift: Thor Volcano Dungeon",
+      "act": 2,
+      "power": 3511
+     },
+     {
+      "map": "a3_rift035",
+      "name": "Memory Rift: Freya's Sacred Precinct F4",
+      "act": 3,
+      "power": 3783
+     },
+     {
+      "map": "a3_rift036",
+      "name": "Memory Rift: Freya's Sacred Precinct F5",
+      "act": 3,
+      "power": 3783
+     },
+     {
+      "map": "a3_shrine",
+      "name": "The Coral Sanctum",
+      "act": 3,
+      "power": 3942
+     },
+     {
+      "map": "a4_rift015",
+      "name": "Memory Rift: Cursed Abbey Dungeon F3",
+      "act": 4,
+      "power": 3961
+     }
+    ],
+    "total": 23,
+    "elite": true
+   },
+   "marks": 525
+  },
+  {
+   "id": 62056,
+   "name": "Mending Shadow Weapon",
+   "kind": "set",
+   "tier": 5,
+   "roll": {
+    "low": 125,
+    "high": 999,
+    "places": [
+     {
+      "map": "a5_rift004",
+      "name": "Memory Rift: Manuk Field 2",
+      "act": 5,
+      "power": 3276
+     },
+     {
+      "map": "a3_tide02",
+      "name": "Stormtide Coast",
+      "act": 3,
+      "power": 3303
+     },
+     {
+      "map": "a3_tide01",
+      "name": "Rotmire Mangrove",
+      "act": 3,
+      "power": 3324
+     },
+     {
+      "map": "a2_rift071",
+      "name": "Memory Rift: Thor Volcano Dungeon",
+      "act": 2,
+      "power": 3511
+     },
+     {
+      "map": "a3_rift035",
+      "name": "Memory Rift: Freya's Sacred Precinct F4",
+      "act": 3,
+      "power": 3783
+     },
+     {
+      "map": "a3_rift036",
+      "name": "Memory Rift: Freya's Sacred Precinct F5",
+      "act": 3,
+      "power": 3783
+     },
+     {
+      "map": "a3_shrine",
+      "name": "The Coral Sanctum",
+      "act": 3,
+      "power": 3942
+     },
+     {
+      "map": "a4_rift015",
+      "name": "Memory Rift: Cursed Abbey Dungeon F3",
+      "act": 4,
+      "power": 3961
+     }
+    ],
+    "total": 23,
+    "elite": true
+   },
+   "marks": 525
+  },
+  {
+   "id": 62057,
+   "name": "Mending Shadow Shield",
+   "kind": "set",
+   "tier": 5,
+   "roll": {
+    "low": 125,
+    "high": 999,
+    "places": [
+     {
+      "map": "a5_rift004",
+      "name": "Memory Rift: Manuk Field 2",
+      "act": 5,
+      "power": 3276
+     },
+     {
+      "map": "a3_tide02",
+      "name": "Stormtide Coast",
+      "act": 3,
+      "power": 3303
+     },
+     {
+      "map": "a3_tide01",
+      "name": "Rotmire Mangrove",
+      "act": 3,
+      "power": 3324
+     },
+     {
+      "map": "a2_rift071",
+      "name": "Memory Rift: Thor Volcano Dungeon",
+      "act": 2,
+      "power": 3511
+     },
+     {
+      "map": "a3_rift035",
+      "name": "Memory Rift: Freya's Sacred Precinct F4",
+      "act": 3,
+      "power": 3783
+     },
+     {
+      "map": "a3_rift036",
+      "name": "Memory Rift: Freya's Sacred Precinct F5",
+      "act": 3,
+      "power": 3783
+     },
+     {
+      "map": "a3_shrine",
+      "name": "The Coral Sanctum",
+      "act": 3,
+      "power": 3942
+     },
+     {
+      "map": "a4_rift015",
+      "name": "Memory Rift: Cursed Abbey Dungeon F3",
+      "act": 4,
+      "power": 3961
+     }
+    ],
+    "total": 23,
+    "elite": true
+   },
+   "marks": 525
+  },
+  {
+   "id": 62058,
+   "name": "Mending Shadow Shoes",
+   "kind": "set",
+   "tier": 5,
+   "roll": {
+    "low": 125,
+    "high": 999,
+    "places": [
+     {
+      "map": "a5_rift004",
+      "name": "Memory Rift: Manuk Field 2",
+      "act": 5,
+      "power": 3276
+     },
+     {
+      "map": "a3_tide02",
+      "name": "Stormtide Coast",
+      "act": 3,
+      "power": 3303
+     },
+     {
+      "map": "a3_tide01",
+      "name": "Rotmire Mangrove",
+      "act": 3,
+      "power": 3324
+     },
+     {
+      "map": "a2_rift071",
+      "name": "Memory Rift: Thor Volcano Dungeon",
+      "act": 2,
+      "power": 3511
+     },
+     {
+      "map": "a3_rift035",
+      "name": "Memory Rift: Freya's Sacred Precinct F4",
+      "act": 3,
+      "power": 3783
+     },
+     {
+      "map": "a3_rift036",
+      "name": "Memory Rift: Freya's Sacred Precinct F5",
+      "act": 3,
+      "power": 3783
+     },
+     {
+      "map": "a3_shrine",
+      "name": "The Coral Sanctum",
+      "act": 3,
+      "power": 3942
+     },
+     {
+      "map": "a4_rift015",
+      "name": "Memory Rift: Cursed Abbey Dungeon F3",
+      "act": 4,
+      "power": 3961
+     }
+    ],
+    "total": 23,
+    "elite": true
+   },
+   "marks": 525
+  },
+  {
    "id": 63001,
    "name": "Webwood Weaver Card",
    "kind": "card",

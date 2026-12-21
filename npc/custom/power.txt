@@ -6583,6 +6583,18 @@ OnInit:
 	.Item[62044] = 235;
 	.Item[62045] = 147;
 	.Item[62046] = 119;
+	.Item[62047] = 100;
+	.Item[62048] = 100;
+	.Item[62049] = 100;
+	.Item[62050] = 140;
+	.Item[62051] = 140;
+	.Item[62052] = 140;
+	.Item[62053] = 60;
+	.Item[62054] = 80;
+	.Item[62055] = 80;
+	.Item[62056] = 140;
+	.Item[62057] = 140;
+	.Item[62058] = 140;
 	.Item[64001] = 3;
 	.Item[65001] = 2;
 	.Item[65005] = 18;
@@ -18951,8 +18963,8 @@ function	script	F_GearScores	{
 			.@p += (getequipweaponlv(.@slot)
 				? getiteminfo(.@id, ITEMINFO_ATTACK) + getiteminfo(.@id, ITEMINFO_MAGICATTACK)
 				: getiteminfo(.@id, ITEMINFO_DEFENSE) * 8 / 5) * getgearstep(.@step, "Stats") / 100;
-		if (.@refine) {
-			// Each level adds its ATK or DEF step.
+		if (.@refine && getiteminfo(.@id, ITEMINFO_TYPE) != IT_SHADOWGEAR) {
+			// Each level adds its ATK or DEF step; shadow gear gets neither.
 			.@wlv = getequipweaponlv(.@slot);
 			.@p += .@refine * (.@wlv ? getelementofarray(getvariableofnpc(.RefineAtk, "Power"), .@wlv) : 6);
 		}

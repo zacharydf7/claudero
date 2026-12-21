@@ -29522,6 +29522,203 @@ Body:
       bonus bAgi,2; bonus bLuk,3;
       .@n = isequipped(62043) + isequipped(62044) + isequipped(62045) + isequipped(62046);
       if (!isequipped(62043) && !isequipped(62044) && !isequipped(62045)) { if (.@n >= 2) { bonus bFlee,15; bonus bCritical,5; } if (.@n >= 3) { bonus bAspdRate,10; bonus bFlee2,5; } if (.@n >= 4) { autobonus2 "{}",100,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",62043; }"; } }
+  - Id: 62047
+    AegisName: Warcry_Shadow_Armor
+    Name: Warcry Shadow Armor
+    Type: ShadowGear
+    Locations:
+      Shadow_Armor: true
+    Refineable: true
+    EquipLevelMin: 100
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHP,100*getrefine();
+      bonus bAtkRate,getrefine();
+      bonus bShortAtkRate,getrefine(); bonus bLongAtkRate,getrefine();
+      .@n = isequipped(62047) + isequipped(62048) + isequipped(62049);
+      if (.@n >= 3) { bonus bAtkRate,10; }
+  - Id: 62048
+    AegisName: Warcry_Shadow_Shoes
+    Name: Warcry Shadow Shoes
+    Type: ShadowGear
+    Locations:
+      Shadow_Shoes: true
+    Refineable: true
+    EquipLevelMin: 100
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHP,100*getrefine();
+      bonus bAtkRate,getrefine();
+      bonus bShortAtkRate,getrefine(); bonus bLongAtkRate,getrefine();
+      .@n = isequipped(62047) + isequipped(62048) + isequipped(62049);
+      if (!isequipped(62047)) { if (.@n >= 3) { bonus bAtkRate,10; } }
+  - Id: 62049
+    AegisName: Warcry_Shadow_Earring
+    Name: Warcry Shadow Earring
+    Type: ShadowGear
+    Locations:
+      Shadow_Right_Accessory: true
+    Refineable: true
+    EquipLevelMin: 100
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHP,100*getrefine();
+      bonus bAtkRate,getrefine();
+      bonus bShortAtkRate,getrefine(); bonus bLongAtkRate,getrefine();
+      .@n = isequipped(62047) + isequipped(62048) + isequipped(62049);
+      if (!isequipped(62047) && !isequipped(62048)) { if (.@n >= 3) { bonus bAtkRate,10; } }
+  - Id: 62050
+    AegisName: Spellweave_Shadow_Armor
+    Name: Spellweave Shadow Armor
+    Type: ShadowGear
+    Locations:
+      Shadow_Armor: true
+    Refineable: true
+    EquipLevelMin: 100
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHP,100*getrefine();
+      bonus bVariableCastrate,-2*getrefine();
+      bonus bDelayrate,-getrefine();
+      bonus bMatkRate,getrefine(); bonus bInt,2*getrefine();
+      .@n = isequipped(62050) + isequipped(62051) + isequipped(62052);
+      if (.@n >= 3) { bonus bMatkRate,10; bonus bAllStats,10; }
+  - Id: 62051
+    AegisName: Spellweave_Shadow_Shoes
+    Name: Spellweave Shadow Shoes
+    Type: ShadowGear
+    Locations:
+      Shadow_Shoes: true
+    Refineable: true
+    EquipLevelMin: 100
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHP,100*getrefine();
+      bonus bVariableCastrate,-2*getrefine();
+      bonus bDelayrate,-getrefine();
+      bonus bMatkRate,getrefine(); bonus bInt,2*getrefine();
+      .@n = isequipped(62050) + isequipped(62051) + isequipped(62052);
+      if (!isequipped(62050)) { if (.@n >= 3) { bonus bMatkRate,10; bonus bAllStats,10; } }
+  - Id: 62052
+    AegisName: Spellweave_Shadow_Earring
+    Name: Spellweave Shadow Earring
+    Type: ShadowGear
+    Locations:
+      Shadow_Right_Accessory: true
+    Refineable: true
+    EquipLevelMin: 100
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHP,100*getrefine();
+      bonus bVariableCastrate,-2*getrefine();
+      bonus bDelayrate,-getrefine();
+      bonus bMatkRate,getrefine(); bonus bInt,2*getrefine();
+      .@n = isequipped(62050) + isequipped(62051) + isequipped(62052);
+      if (!isequipped(62050) && !isequipped(62051)) { if (.@n >= 3) { bonus bMatkRate,10; bonus bAllStats,10; } }
+  - Id: 62053
+    AegisName: Bastion_Shadow_Pendant
+    Name: Bastion Shadow Pendant
+    Type: ShadowGear
+    Locations:
+      Shadow_Left_Accessory: true
+    EquipLevelMin: 100
+    Refineable: true
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHP,200*getrefine();
+      bonus bMaxHPrate,getrefine();
+      .@n = isequipped(62053) + isequipped(62054) + isequipped(62055);
+      if (.@n >= 3) { bonus bMaxHPrate,10; }
+  - Id: 62054
+    AegisName: Bastion_Shadow_Armor
+    Name: Bastion Shadow Armor
+    Type: ShadowGear
+    Locations:
+      Shadow_Armor: true
+    EquipLevelMin: 100
+    Refineable: true
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHP,200*getrefine();
+      bonus bMaxHPrate,getrefine();
+      bonus bDef,5*getrefine();
+      .@n = isequipped(62053) + isequipped(62054) + isequipped(62055);
+      if (!isequipped(62053)) { if (.@n >= 3) { bonus bMaxHPrate,10; } }
+  - Id: 62055
+    AegisName: Bastion_Shadow_Shoes
+    Name: Bastion Shadow Shoes
+    Type: ShadowGear
+    Locations:
+      Shadow_Shoes: true
+    EquipLevelMin: 100
+    Refineable: true
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHP,200*getrefine();
+      bonus bMaxHPrate,getrefine();
+      bonus bMdef,2*getrefine();
+      .@n = isequipped(62053) + isequipped(62054) + isequipped(62055);
+      if (!isequipped(62053) && !isequipped(62054)) { if (.@n >= 3) { bonus bMaxHPrate,10; } }
+  - Id: 62056
+    AegisName: Mending_Shadow_Weapon
+    Name: Mending Shadow Weapon
+    Type: ShadowGear
+    Locations:
+      Shadow_Weapon: true
+    EquipLevelMin: 100
+    Refineable: true
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMatk,10*getrefine();
+      bonus bHealPower,2*getrefine();
+      bonus bMaxHPrate,getrefine();
+      bonus2 bSubEle,Ele_All,2*getrefine();
+      .@n = isequipped(62056) + isequipped(62057) + isequipped(62058);
+      if (.@n >= 3) { bonus bHealPower,10; bonus bMaxHPrate,5; bonus2 bSubRace,RC_All,10; }
+  - Id: 62057
+    AegisName: Mending_Shadow_Shield
+    Name: Mending Shadow Shield
+    Type: ShadowGear
+    Locations:
+      Shadow_Shield: true
+    EquipLevelMin: 100
+    Refineable: true
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHP,200*getrefine();
+      bonus bMaxHPrate,getrefine();
+      bonus bHealPower,getrefine();
+      bonus bNearAtkDef,2*getrefine();
+      .@n = isequipped(62056) + isequipped(62057) + isequipped(62058);
+      if (!isequipped(62056)) { if (.@n >= 3) { bonus bHealPower,10; bonus bMaxHPrate,5; bonus2 bSubRace,RC_All,10; } }
+  - Id: 62058
+    AegisName: Mending_Shadow_Shoes
+    Name: Mending Shadow Shoes
+    Type: ShadowGear
+    Locations:
+      Shadow_Shoes: true
+    EquipLevelMin: 100
+    Refineable: true
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHP,200*getrefine();
+      bonus bMaxHPrate,getrefine();
+      bonus bHealPower,getrefine();
+      bonus bLongAtkDef,2*getrefine();
+      .@n = isequipped(62056) + isequipped(62057) + isequipped(62058);
+      if (!isequipped(62056) && !isequipped(62057)) { if (.@n >= 3) { bonus bHealPower,10; bonus bMaxHPrate,5; bonus2 bSubRace,RC_All,10; } }
   # End of sets.
   # Common cards: twelve common cards (Poring, Fabre and the rest) that fit any equipment, with bonuses of their own.
   # Their client descriptions are in tbl_override in client-patch/SystemEN/itemInfo_C.lua.

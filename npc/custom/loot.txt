@@ -386,9 +386,14 @@ S_Roll:
 		}
 		if (.SetLow[.@t] && .@level >= .SetLow[.@t] && rand(1000000) < .@chance * .SetRate / 100) {
 			.@setitem = callfunc("F_ChaseItem", .@t, .@level, true);
-			makeitem2 callfunc("F_RandomSlots", .@setitem), 1, "this", .@x, .@y, 0, 0, 0, 0, 0, 0, 0, true, .@owner,
-				max(1, .@chance / 100);
-			callfunc "F_ChaseFound", .@setitem, .@t, true;
+			// Shadow gear comes only from elites, bosses and MVPs (PROGRESSION.md).
+			if (getiteminfo(.@setitem, ITEMINFO_TYPE) == IT_SHADOWGEAR && .@elite != 1 && !.@boss && !.@mvp)
+				.@setitem = 0;
+			if (.@setitem) {
+				makeitem2 callfunc("F_RandomSlots", .@setitem), 1, "this", .@x, .@y, 0, 0, 0, 0, 0, 0, 0, true, .@owner,
+					max(1, .@chance / 100);
+				callfunc "F_ChaseFound", .@setitem, .@t, true;
+			}
 		}
 	}
 
@@ -946,11 +951,11 @@ OnInit:
 	setarray .SetItems,        62001, 62002, 62003, 62004, 62005, 62006, 62007, 62008, 62009, 62010, 62011, 62012, 62013,
 		62014, 62015, 62016, 62017, 62018, 62019, 62020, 62021, 62022, 62023, 62024, 62025, 62026, 62027, 62028,
 		62029, 62030, 62031, 62032, 62033, 62034, 62035, 62036, 62037, 62038, 62039, 62040, 62041, 62042, 62043,
-		62044, 62045, 62046;
+		62044, 62045, 62046, 62047, 62048, 62049, 62050, 62051, 62052, 62053, 62054, 62055, 62056, 62057, 62058;
 	setarray .SetItemMinLevel,     1,     1,     1,    20,    30,    60,    60,    60,    30,    30,    30,    30,    30,
 		   30,    40,    40,    40,    45,    45,    45,    45,     1,     1,     1,     1,     1,     1,    20,
 		   20,    20,    50,    50,    50,    50,    50,    50,    50,    50,    75,    75,    75,    75,    75,
-		   75,    75,    75;
+		   75,    75,    75,   125,   125,   125,   125,   125,   125,   125,   125,   125,   125,   125,   125;
 
 	// .Chase holds every unique except the exclusive ones, then, from index .ChaseSets on, the set pieces, each with its
 	// minimum monster level (.ChaseLevel) and tier (.ChaseTier). .UniqueLow and .SetLow hold each tier's lowest minimum

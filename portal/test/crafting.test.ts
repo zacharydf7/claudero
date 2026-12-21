@@ -266,11 +266,14 @@ test("refineGain_ShouldGiveTheLevelsAtkOrDefAndAUniquesShare_WhenGivenARefinedIt
   const db = indexDatabase({ items: [{ ...item, id: 1201, name: "Knife", type: "Weapon", weaponLevel: 1 },
     { ...item, id: 1999, name: "Blade", type: "Weapon", weaponLevel: 4 },
     { ...item, id: 2201, name: "Sunglasses", type: "Armor" }, { ...item, id: 680012, name: "Sandals", type: "Armor" },
+    { ...item, id: 62047, name: "Shadow Armor", type: "ShadowGear" },
     { id: 2202, name: "Glasses", type: "Armor", buy: 10, weight: 1, description: [] }],
   monsters: [], maps: [], options: {}, mapNames: {}, acts: [], riftWeekly: 0 });
   assert.equal(refineGain(DATA, db, 1201, 4), "+8 ATK");
   assert.equal(refineGain(DATA, db, 1999, 5), "+35 ATK (up to 14 more a hit)");
   assert.equal(refineGain(DATA, db, 2201, 4), "+4 DEF");
+  assert.equal(refineGain(DATA, db, 62047, 4), "its per-level bonuses, counted 4 times");
+  assert.equal(refineGain(DATA, db, 62047, 1), "its per-level bonuses, counted 1 time");
   assert.equal(refineGain(DATA, db, 680012, 3),
     "+3 DEF, +30% to its own bonuses (proc and autospell chances stay the same)");
   assert.equal(refineGain(DATA, db, 680012, 20), "+60 DEF, +150% to its own bonuses and +100% to its rolled ones "
