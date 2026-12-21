@@ -60070,6 +60070,39 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[60326] = {
+		unidentifiedDisplayName = "Rotmire Mangrove Album",
+		unidentifiedResourceName = "³°ÀºÄ«µåÃ¸",
+		unidentifiedDescriptionName = { "A card album from Rotmire Mangrove with one card still tucked inside.", "Opens into a random regular card from the Rotmire Mangrove set. If your album already holds the card, a second one is rolled and you keep the one you pick.", "Weight:^009900 2^000000" },
+		identifiedDisplayName = "Rotmire Mangrove Album",
+		identifiedResourceName = "³°ÀºÄ«µåÃ¸",
+		identifiedDescriptionName = { "A card album from Rotmire Mangrove with one card still tucked inside.", "Opens into a random regular card from the Rotmire Mangrove set. If your album already holds the card, a second one is rolled and you keep the one you pick.", "Weight:^009900 2^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60327] = {
+		unidentifiedDisplayName = "Stormtide Coast Album",
+		unidentifiedResourceName = "³°ÀºÄ«µåÃ¸",
+		unidentifiedDescriptionName = { "A card album from Stormtide Coast with one card still tucked inside.", "Opens into a random regular card from the Stormtide Coast set. If your album already holds the card, a second one is rolled and you keep the one you pick.", "Weight:^009900 2^000000" },
+		identifiedDisplayName = "Stormtide Coast Album",
+		identifiedResourceName = "³°ÀºÄ«µåÃ¸",
+		identifiedDescriptionName = { "A card album from Stormtide Coast with one card still tucked inside.", "Opens into a random regular card from the Stormtide Coast set. If your album already holds the card, a second one is rolled and you keep the one you pick.", "Weight:^009900 2^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60328] = {
+		unidentifiedDisplayName = "The Coral Sanctum Album",
+		unidentifiedResourceName = "³°ÀºÄ«µåÃ¸",
+		unidentifiedDescriptionName = { "A card album from The Coral Sanctum with one card still tucked inside.", "Opens into a random regular card from the Coral Sanctum set. If your album already holds the card, a second one is rolled and you keep the one you pick.", "Weight:^009900 2^000000" },
+		identifiedDisplayName = "The Coral Sanctum Album",
+		identifiedResourceName = "³°ÀºÄ«µåÃ¸",
+		identifiedDescriptionName = { "A card album from The Coral Sanctum with one card still tucked inside.", "Opens into a random regular card from the Coral Sanctum set. If your album already holds the card, a second one is rolled and you keep the one you pick.", "Weight:^009900 2^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	-- End of card albums.
 }
 

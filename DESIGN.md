@@ -690,7 +690,9 @@ to the next, so a new player always knows where to go and never has to look up a
   and they drop Shrine Coral and Drowned Prayer Beads. The Gorgon Matriarch waits in the shrine's far corner, turns
   everyone around her to stone after a warning, and carries Gorgon's Gaze, an exclusive Royal Guard shield, and a
   trophy. Vinehaven's cook makes two dishes from its drops, a salad against poison and silence and a chowder against
-  Water attacks, and Act 3's Hatter sews the Octopus Hat from them.
+  Water attacks, and Act 3's Hatter sews the Octopus Hat from them. The card album lists three Tidefall sets, the
+  Rotmire Mangrove, the Stormtide Coast and the Coral Sanctum, under a Tidefall heading after the Glassfall's, in no
+  act either.
 - Every act map is a clone of an official map with its own name, monsters and NPCs, so official content stays where
   it was and can be replaced piece by piece. deploy/maps.py builds the clones on the server and in the client.
 - Each area shows its name and recommended power when a player walks in.
@@ -1602,8 +1604,8 @@ in depth; a few starting points:
 - Card album (npc/custom/album.txt): where the Collector logs the cards found, the album takes them for good. The Album
   Keeper in each camp registers each card once per account and keeps it. Each field and named area of the five acts has
   a set of the cards its monsters drop, a dungeon's floors sharing one (37 sets, #97; npc/custom/album_sets.txt, written
-  by deploy/album/sets.py). Emberfall has two more and the Glassfall three, each under a heading of its own and in no
-  act (#164, #191). A monster found
+  by deploy/album/sets.py). Emberfall has two more and the Glassfall and the Tidefall three each, each under a heading of
+  its own and in no act (#164, #191, #205). A monster found
   in several areas belongs to the first one players meet, and bosses' cards are a set's boss cards. All of a set's
   regular cards give a small bonus and a title, and its boss cards raise the bonus by half.
   Every set of an act full gives the act's title, a bigger bonus (EXP +5% and one or two more) and 100

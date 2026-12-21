@@ -68,6 +68,9 @@ AREAS = [
     (1, 'Mossgate Gardens', 'Gardener', ['a1_fild06'], ('subrace', 'Plant', 4)),
     (1, 'Adderstone Gulch', 'Gulchrunner', ['a1_fild07'], ('ele', 'Earth', 4)),
     (1, 'Mirefen', 'Fenstalker', ['a1_fild08'], ('res', 'Stun', 20)),
+    (8, 'Rotmire Mangrove', 'Mirewalker', ['a3_tide01'], ('matk', None, 4)),
+    (8, 'Stormtide Coast', 'Stormbreaker', ['a3_tide02'], ('atk', None, 4)),
+    (8, 'The Coral Sanctum', 'Gorgonbane', ['a3_shrine'], ('race', 'Fish', 8)),
 ]
 
 # Each act's set, done when every area set of the act is full: its name, title and bonuses.
@@ -80,8 +83,9 @@ ACTS = [
 ]
 
 # The headings after the acts, for area sets that belong to no act (numbered on from the last act in AREAS), so their
-# sets don't hold back an act's title and bonus: Emberfall (#164) and the Glassfall (#191) open only after Act 5.
-GROUPS = ['Emberfall', 'Glassfall']
+# sets don't hold back an act's title and bonus: Emberfall (#164), the Glassfall (#191) and the Tidefall (#205) open
+# only after Act 5.
+GROUPS = ['Emberfall', 'Glassfall', 'Tidefall']
 
 RACES = {'Insect': 'Insects', 'Plant': 'Plants', 'Brute': 'Brutes', 'Fish': 'Fish', 'DemiHuman': 'Demi-Humans',
          'Undead': 'the Undead', 'Demon': 'Demons', 'Formless': 'Formless', 'Dragon': 'Dragons', 'Angel': 'Angels'}

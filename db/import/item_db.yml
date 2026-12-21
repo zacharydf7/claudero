@@ -104371,6 +104371,36 @@ Body:
       BuyingStore: true
     Script: |
       callfunc "F_AlbBook", 2, 46;
+  - Id: 60326
+    AegisName: Album_RotmireMangrove
+    Name: Rotmire Mangrove Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 47;
+  - Id: 60327
+    AegisName: Album_StormtideCoast
+    Name: Stormtide Coast Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 48;
+  - Id: 60328
+    AegisName: Album_TheCoralSanctum
+    Name: The Coral Sanctum Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 49;
   # End of card albums.
 
 

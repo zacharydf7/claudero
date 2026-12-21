@@ -202,6 +202,17 @@ function	script	F_AlbAreaSets	{
 	// Mirefen: a1_fild08
 	callfunc "F_AlbSet", 1, "Mirefen", "Fenstalker", 4, 0, 0, 63846, 63847, 63851, 63853;
 	setd "$@AlbMap_a1_fild08", $@AlbSets - 1;
+	// Rotmire Mangrove: a3_tide01
+	callfunc "F_AlbSet", 8, "Rotmire Mangrove", "Mirewalker", 7, 0, 0, 63210, 63209, 63212, 63211, 63222, 63213, 63223,
+		63224;
+	setd "$@AlbMap_a3_tide01", $@AlbSets - 1;
+	// Stormtide Coast: a3_tide02
+	callfunc "F_AlbSet", 8, "Stormtide Coast", "Stormbreaker", 7, 0, 0, 63214, 63216, 63218, 63215, 63225, 63217, 63226,
+		63227;
+	setd "$@AlbMap_a3_tide02", $@AlbSets - 1;
+	// The Coral Sanctum: a3_shrine
+	callfunc "F_AlbSet", 8, "The Coral Sanctum", "Gorgonbane", 4, 0, 0, 63228, 63229, 63230, 63231, 63232;
+	setd "$@AlbMap_a3_shrine", $@AlbSets - 1;
 	// What each set gives when full, and with its boss cards (F_AlbStage), from .@first on.
 	$@AlbFull$[.@first + 0] = "+4% damage against Insects.";
 	$@AlbComplete$[.@first + 0] = "+6% damage against Insects instead.";
@@ -272,27 +283,34 @@ function	script	F_AlbAreaSets	{
 	$@AlbFull$[.@first + 43] = "-4% damage from Plants.";
 	$@AlbFull$[.@first + 44] = "+4% damage against the Earth element.";
 	$@AlbFull$[.@first + 45] = "+20% resistance to Stun.";
+	$@AlbFull$[.@first + 46] = "MATK +4%.";
+	$@AlbComplete$[.@first + 46] = "MATK +6% instead.";
+	$@AlbFull$[.@first + 47] = "ATK +4%.";
+	$@AlbComplete$[.@first + 47] = "ATK +6% instead.";
+	$@AlbFull$[.@first + 48] = "+8% damage against Fish.";
+	$@AlbComplete$[.@first + 48] = "+12% damage against Fish instead.";
 	setarray $@AlbSBFirst[.@first], 0, 2, 4, 5, 7, 8, 10, 12, 13, 14, 15, 16, 17, 18, 20, 22, 23, 24, 26, 28, 29, 31,
-		32, 33, 34, 35, 36, 37, 38, 39, 41, 42, 43, 45, 47, 49, 51, 52, 53, 54, 55, 56, 58, 59, 60, 62;
+		32, 33, 34, 35, 36, 37, 38, 39, 41, 42, 43, 45, 47, 49, 51, 52, 53, 54, 55, 56, 58, 59, 60, 62, 63, 64, 65;
 	setarray $@AlbSBCount[.@first], 2, 2, 1, 2, 1, 2, 2, 1, 1, 1, 1, 1, 1, 2, 2, 1, 1, 2, 2, 1, 2, 1, 1, 1, 1, 1, 1, 1,
-		1, 2, 1, 1, 2, 2, 2, 2, 1, 1, 1, 1, 1, 2, 1, 1, 2, 1;
+		1, 2, 1, 1, 2, 2, 2, 2, 1, 1, 1, 1, 1, 2, 1, 1, 2, 1, 1, 1, 2;
 	setarray $@AlbSBForm, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 2, 2, 2, 2, 2, 2, 2, 1, 2, 2, 2, 2, 2, 2, 2,
-		1, 1, 2, 2, 2, 1, 2, 1, 2, 2, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2;
+		1, 1, 2, 2, 2, 1, 2, 1, 2, 2, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 1, 1, 2, 2;
 	setarray $@AlbSBType, bAddRace, bMagicAddRace, bAddRace, bMagicAddRace, bResEff, bAddRace, bMagicAddRace, bSubEle,
 		bAddRace, bMagicAddRace, bAddEle, bMagicAddEle, bSubEle, bResEff, bSubRace, bAddMaxWeight, bSubEle, bSubEle,
 		bAddRace, bMagicAddRace, bAddEle, bMagicAddEle, bSubEle, bMaxHPrate, bAddRace, bMagicAddRace, bAddEle,
 		bMagicAddEle, bSubEle, bAddRace, bMagicAddRace, bFlee, bHit, bResEff, bSubEle, bSubRace, bMaxSPrate, bResEff,
 		bHealPower, bAddRace, bMagicAddRace, bAspdRate, bCritical, bAddEle, bMagicAddEle, bAddRace, bMagicAddRace,
 		bAddEle, bMagicAddEle, bAddRace, bMagicAddRace, bCastrate, bAtkRate, bMatkRate, bMaxHPrate, bAspdRate, bAddRace,
-		bMagicAddRace, bSubRace, bSubRace, bAddEle, bMagicAddEle, bResEff;
+		bMagicAddRace, bSubRace, bSubRace, bAddEle, bMagicAddEle, bResEff, bMatkRate, bAtkRate, bAddRace, bMagicAddRace;
 	setarray $@AlbSBArg, RC_Insect, RC_Insect, RC_Plant, RC_Plant, Eff_Poison, RC_Brute, RC_Brute, Ele_Ghost, RC_Fish,
 		RC_Fish, Ele_Undead, Ele_Undead, Ele_Fire, Eff_Curse, RC_Insect, 0, Ele_Wind, Ele_Water, RC_Undead, RC_Undead,
 		Ele_Fire, Ele_Fire, Ele_Earth, 0, RC_DemiHuman, RC_DemiHuman, Ele_Poison, Ele_Poison, Ele_Poison, RC_Formless,
 		RC_Formless, 0, 0, Eff_Silence, Ele_Dark, RC_Undead, 0, Eff_Freeze, 0, RC_Demon, RC_Demon, 0, 0, Ele_Wind,
 		Ele_Wind, RC_Dragon, RC_Dragon, Ele_Water, Ele_Water, RC_Angel, RC_Angel, 0, 0, 0, 0, 0, RC_Undead, RC_Undead,
-		RC_Brute, RC_Plant, Ele_Earth, Ele_Earth, Eff_Stun;
+		RC_Brute, RC_Plant, Ele_Earth, Ele_Earth, Eff_Stun, 0, 0, RC_Fish, RC_Fish;
 	setarray $@AlbSBVal, 4, 4, 4, 4, 2000, 4, 4, 4, 4, 4, 4, 4, 4, 2000, 4, 5000, 4, 4, 4, 4, 4, 4, 4, 2, 4, 4, 4, 4, 4,
-		4, 4, 4, 4, 2000, 4, 4, 2, 2000, 4, 4, 4, 2, 2, 4, 4, 4, 4, 4, 4, 4, 4, -3, 2, 2, 3, 3, 6, 6, 4, 4, 4, 4, 2000;
+		4, 4, 4, 4, 2000, 4, 4, 2, 2000, 4, 4, 4, 2, 2, 4, 4, 4, 4, 4, 4, 4, 4, -3, 2, 2, 3, 3, 6, 6, 4, 4, 4, 4, 2000,
+		4, 4, 8, 8;
 	// Each regular card and its monster, for the weekly card bounties (card_bounties.txt).
 	setarray .@mob, 63801, 31117, 63803, 31119, 63804, 31120, 63807, 31123, 63810, 31126, 63811, 31127, 63812, 31128,
 		63813, 31129, 63815, 31131, 63816, 31132, 63819, 31135, 63824, 31140, 63821, 31137, 63823, 31139, 63825, 31141,
@@ -342,7 +360,9 @@ function	script	F_AlbAreaSets	{
 		63191, 31508, 63192, 31509, 63198, 31515, 63199, 31516, 63193, 31510, 63194, 31511, 63195, 31512, 63196, 31513,
 		63197, 31514, 63201, 31518, 63202, 31519, 63204, 31521, 63205, 31522, 63206, 31523, 63207, 31524, 63802, 31118,
 		63805, 31121, 63806, 31122, 63809, 31125, 63808, 31124, 63817, 31133, 63818, 31134, 63820, 31136, 63822, 31138,
-		63840, 31156, 63839, 31155, 63846, 31008, 63847, 31162, 63851, 31164, 63853, 31165;
+		63840, 31156, 63839, 31155, 63846, 31008, 63847, 31162, 63851, 31164, 63853, 31165, 63209, 31526, 63210, 31527,
+		63211, 31528, 63212, 31529, 63213, 31530, 63222, 31538, 63223, 31539, 63214, 31531, 63215, 31532, 63216, 31533,
+		63217, 31534, 63218, 31535, 63225, 31541, 63226, 31542, 63228, 31544, 63229, 31545, 63230, 31546, 63231, 31547;
 	freeloop(1);	// with the Album NPC's other OnInit work, more loop jumps than one script run allows
 	for (.@i = 0; .@i < getarraysize(.@mob); .@i += 2)
 		$@AlbMobOf[.@mob[.@i]] = .@mob[.@i + 1];
@@ -360,8 +380,8 @@ function	script	F_AlbAreaSets	{
 	setarray $@AlbABArg, RC_All, 0, RC_All, 0, RC_All, 0, RC_All, RC_Demon, RC_Undead, RC_All, 0, 0;
 	setarray $@AlbABVal, 5, 3, 5, 3, 5, 5, 5, 5, 5, 5, 2, 2;
 	// The headings after the acts, whose sets give no act bonus.
-	setarray $@AlbActName$[6], "Emberfall", "Glassfall";
+	setarray $@AlbActName$[6], "Emberfall", "Glassfall", "Tidefall";
 	$@AlbActs = 5;
-	$@AlbHeadings = 7;
+	$@AlbHeadings = 8;
 	return;
 }
