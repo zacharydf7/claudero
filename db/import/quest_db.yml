@@ -348,6 +348,29 @@ Body:
       - Mob: A1_POACHER_CHIEF
         Item: Ledger_Page
         Rate: 10000
+  # The Moonlit Hollows' (npc/custom/moonlit_hollows.txt)
+  - Id: 91066
+    Title: Relight the Path
+  - Id: 91067
+    Title: Mind Your Manners
+  - Id: 91068
+    Title: Names on the Wall
+  - Id: 91069
+    Title: Strike Off the Chains
+  - Id: 91070
+    Title: Cut the Strings
+  - Id: 91071
+    Title: "The Hermit's Riddles"
+    Targets:
+      - Mob: A1_MOON_HERMIT
+        Count: 10
+  - Id: 91072
+    Title: The Broken Oath
+  - Id: 91073
+    Title: The Last Dance
+    Targets:
+      - Mob: A1_MASKED_DANCER
+        Count: 20
   # Greenwood's Duckling Days, which was 91031, is gone (#199), and Gourd Gathering took its number so the Act 1 side
   # quests stay numbered without a gap (npc/custom/acts.txt).
   - Id: 91031

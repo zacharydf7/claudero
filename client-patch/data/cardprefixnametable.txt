@@ -2895,7 +2895,7 @@
 73217#Waterlogged#
 73218#Coralback#
 73219#Matriarch's#
-73220#Buzzing#
+73220#Moonwing#
 73786#Barkskin#
 73787#Lost#
 73788#Graveborn#

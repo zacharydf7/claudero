@@ -66,6 +66,29 @@ Those three guardians drop trophies too: bring Ilse 3 of a guardian's trophies a
 Dragonwing Brooch (AGI and attack speed), the Deadeye Charm (DEX and ranged damage) or the Warden's Seal (VIT and less
 damage from the Undead).
 
+## Side quests
+
+Each one can be done once on each character, and the first time on your account gives Legacy XP. The
+[Acts page](/acts) tracks them all.
+
+- **Relight the Path**, from Sister Avel at Pilgrim's Rest: light the five dead lanterns along the water of the
+  flooded cave with 3 Jelly Glows each. The last one shows a pilgrims' cache with a Bronze Chest Key, and Avel gives
+  the Grotto Lantern (HIT +5, 20% resistance to Blind).
+- **Mind Your Manners**, from the Kappa Elder on his island in the kappas' pool: greet him politely, then beat 3 Mire
+  Kappas while they bow, for the Kappa's Dish (a shield: +5% damage against Mire Kappas, 5% less damage from Water).
+- **Names on the Wall**, from the Ghostly Clerk in the gaol's cell block: bring 6 Rusted Name Plates from the Drowned
+  Prisoners and read them aloud, for the gaol's story and a Silver Chest Key.
+- **Strike Off the Chains**, from the Ghost Blacksmith in the gaol: bring 20 Broken Shackles from the Chained Mourners,
+  for the Mourner's Shackle (VIT +1, +5% damage against Undead monsters).
+- **Cut the Strings**, from the Grieving Puppeteer in the crypt: bring 15 Funeral Strings and beat a Moon-touched
+  Funeral Puppet, for the Puppeteer's Spool (DEX +2, 3% faster casting).
+- **The Hermit's Riddles**, from the Old Hermit in a side chamber of the crypt: answer his three riddles, whose answers
+  are somewhere on the same floor, then beat 10 Moon Hermits, for the Hermit's Prayer Beads (INT +1, +3% Holy magic).
+- **The Broken Oath**, at the captain's grave in the Lady's court: lay 15 Oath Ribbons from the Lady's Sworn on it, for
+  the title Captain's Oath and an hour of +3% damage against Dark monsters.
+- **The Last Dance**, from the Lucid Dancer in the court, a Masked Dancer who still remembers who she was: beat 20
+  Masked Dancers, then follow her five steps, for a Costume Dancer's Fan and a Silver Chest Key.
+
 ## Moments
 
 Every few minutes something happens on your floor: water dripping in the dark, chains rattling in an empty cell, a

@@ -562,6 +562,17 @@ to the next, so a new player always knows where to go and never has to look up a
   guardians also drop a trophy (30%, 30% and 50%), and 3 trophies and 3 Moon Shards make its accessory: the Dragonwing
   Brooch, Deadeye Charm and Warden's Seal. The Giant Dragonfly has its own card now (AGI +8, ASPD +8% on a garment), and
   Ink Sacs replace Squid Ink in its tomb, Moon Fox Tails replace Nine Tails in the Hatter's Foxtail and Kitsune Mask.
+- The Hollows have two side quests on each floor (#203, 91066 to 91073, 100 Legacy XP each through #HollowsLegacy):
+  Relight the Path (Sister Avel at Pilgrim's Rest: five Dead Lanterns along the F1 water at 3 Jelly Glows each, the last
+  showing a cache with a Bronze Chest Key; the Grotto Lantern), Mind Your Manners (the Kappa Elder on his island: the
+  polite greeting, then 3 Mire Kappas beaten mid-bow; the Kappa's Dish, a shield), Names on the Wall (a ghostly clerk on
+  F2: 6 Rusted Name Plates read aloud; the gaol's story and a Silver Chest Key), Strike Off the Chains (a ghost
+  blacksmith on F2: 20 Broken Shackles; the Mourner's Shackle), Cut the Strings (a grieving puppeteer on F3: 15 Funeral
+  Strings and a Moon-touched Funeral Puppet; the Puppeteer's Spool), The Hermit's Riddles (an old hermit in an F3 side
+  chamber: three riddles answered by the floor's four Moon Statues, Cracked Bell and Censer, then 10 Moon Hermits; the
+  Hermit's Prayer Beads), The Broken Oath (the Sworn captain's grave on F4: 15 Oath Ribbons; the title Captain's Oath,
+  achievement 290002, and an hour of +3% damage against Dark monsters) and The Last Dance (a lucid Masked Dancer on F4:
+  20 Masked Dancers, then five random dance steps repeated in order; a Costume Dancer's Fan and a Silver Chest Key).
 - Emberfall (#164) is the pilot of a world that changes after Act 5: rather than more acts, the acts players already
   know change, with new monsters, quests and secrets for third classes at levels 105 to 112 (95 to 99 until #171).
   When the Valkyrie Queen falls, a burning piece of her Einherjar Forge comes down in the Greenwood. Emberfall Road

@@ -433,6 +433,62 @@ QuestInfoList[91065] = {
 	},
 	Summary = "Wolfrun Hills"
 }
+QuestInfoList[91066] = {
+	Title = "Relight the Path",
+	Description = {
+		"Light the 5 Dead Lanterns along the water of the Moonlit Hollows' first floor with 3 Jelly Glows each, then return to Sister Avel at Pilgrim's Rest."
+	},
+	Summary = "Moonlit Hollows"
+}
+QuestInfoList[91067] = {
+	Title = "Mind Your Manners",
+	Description = {
+		"Defeat 3 Mire Kappas while they bow, then return to the Kappa Elder on his island in the Moonlit Hollows' first floor."
+	},
+	Summary = "Moonlit Hollows"
+}
+QuestInfoList[91068] = {
+	Title = "Names on the Wall",
+	Description = {
+		"Bring 6 Rusted Name Plates from the Drowned Prisoners to the Ghostly Clerk on the Moonlit Hollows' second floor."
+	},
+	Summary = "Moonlit Hollows"
+}
+QuestInfoList[91069] = {
+	Title = "Strike Off the Chains",
+	Description = {
+		"Bring 20 Broken Shackles from the Chained Mourners to the Ghost Blacksmith on the Moonlit Hollows' second floor."
+	},
+	Summary = "Moonlit Hollows"
+}
+QuestInfoList[91070] = {
+	Title = "Cut the Strings",
+	Description = {
+		"Collect 15 Funeral Strings and defeat a Moon-touched Funeral Puppet, then return to the Grieving Puppeteer on the Moonlit Hollows' third floor."
+	},
+	Summary = "Moonlit Hollows"
+}
+QuestInfoList[91071] = {
+	Title = "The Hermit's Riddles",
+	Description = {
+		"Defeat 10 Moon Hermits, then return to the Old Hermit in his side chamber on the Moonlit Hollows' third floor."
+	},
+	Summary = "Moonlit Hollows"
+}
+QuestInfoList[91072] = {
+	Title = "The Broken Oath",
+	Description = {
+		"Lay 15 Oath Ribbons from the Lady's Sworn on the captain's grave on the Moonlit Hollows' fourth floor."
+	},
+	Summary = "Moonlit Hollows"
+}
+QuestInfoList[91073] = {
+	Title = "The Last Dance",
+	Description = {
+		"Defeat 20 Masked Dancers, then return to the Lucid Dancer on the Moonlit Hollows' fourth floor and follow her dance."
+	},
+	Summary = "Moonlit Hollows"
+}
 QuestInfoList[91009] = {
 	Title = "The Stolen Stash",
 	Description = {

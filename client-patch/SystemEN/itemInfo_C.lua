@@ -11950,6 +11950,72 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[60462] = {
+		unidentifiedDisplayName = "Grotto Lantern",
+		unidentifiedResourceName = "랜턴",
+		unidentifiedDescriptionName = { "A pilgrim's lantern that never needs oil in the Moonlit Hollows.", "^008800HIT +5^000000", "^008800Resistance to Blind +20%^000000", "Class:^6666CC Accessory^000000", "Weight:^009900 10^000000", "Jobs:^6666CC All Jobs^000000" },
+		identifiedDisplayName = "Grotto Lantern",
+		identifiedResourceName = "랜턴",
+		identifiedDescriptionName = { "A pilgrim's lantern that never needs oil in the Moonlit Hollows.", "^008800HIT +5^000000", "^008800Resistance to Blind +20%^000000", "Class:^6666CC Accessory^000000", "Weight:^009900 10^000000", "Jobs:^6666CC All Jobs^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60463] = {
+		unidentifiedDisplayName = "Kappa's Dish",
+		unidentifiedResourceName = "버클러",
+		unidentifiedDescriptionName = { "The Kappa Elder's old dish. Cracked, but it still holds water.", "^008800Damage against Mire Kappas +5%^000000", "^008800Damage taken from Water attacks -5%^000000", "Class:^6666CC Shield^000000", "Defense:^0000FF 50^000000", "Weight:^009900 60^000000", "Jobs:^6666CC All Jobs^000000" },
+		identifiedDisplayName = "Kappa's Dish",
+		identifiedResourceName = "버클러",
+		identifiedDescriptionName = { "The Kappa Elder's old dish. Cracked, but it still holds water.", "^008800Damage against Mire Kappas +5%^000000", "^008800Damage taken from Water attacks -5%^000000", "Class:^6666CC Shield^000000", "Defense:^0000FF 50^000000", "Weight:^009900 60^000000", "Jobs:^6666CC All Jobs^000000" },
+		slotCount = 0,
+		ClassNum = 2,
+		costume = false
+	},
+	[60464] = {
+		unidentifiedDisplayName = "Mourner's Shackle",
+		unidentifiedResourceName = "세이프티링",
+		unidentifiedDescriptionName = { "The last link left when the gaol's chains were melted down to free the souls they held.", "^008800VIT +1^000000", "^008800Damage against Undead monsters +5%^000000", "Class:^6666CC Accessory^000000", "Weight:^009900 10^000000", "Jobs:^6666CC All Jobs^000000" },
+		identifiedDisplayName = "Mourner's Shackle",
+		identifiedResourceName = "세이프티링",
+		identifiedDescriptionName = { "The last link left when the gaol's chains were melted down to free the souls they held.", "^008800VIT +1^000000", "^008800Damage against Undead monsters +5%^000000", "Class:^6666CC Accessory^000000", "Weight:^009900 10^000000", "Jobs:^6666CC All Jobs^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60465] = {
+		unidentifiedDisplayName = "Puppeteer's Spool",
+		unidentifiedResourceName = "글러브",
+		unidentifiedDescriptionName = { "An old spool wound with funeral strings, laid to rest.", "^008800DEX +2^000000", "^008800Variable cast time -3%^000000", "Class:^6666CC Accessory^000000", "Weight:^009900 10^000000", "Jobs:^6666CC All Jobs^000000" },
+		identifiedDisplayName = "Puppeteer's Spool",
+		identifiedResourceName = "글러브",
+		identifiedDescriptionName = { "An old spool wound with funeral strings, laid to rest.", "^008800DEX +2^000000", "^008800Variable cast time -3%^000000", "Class:^6666CC Accessory^000000", "Weight:^009900 10^000000", "Jobs:^6666CC All Jobs^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60466] = {
+		unidentifiedDisplayName = "Hermit's Prayer Beads",
+		unidentifiedResourceName = "로자리",
+		unidentifiedDescriptionName = { "Forty years of prayers to the morning, not the moon.", "^008800INT +1^000000", "^008800Holy magic damage +3%^000000", "Class:^6666CC Accessory^000000", "Weight:^009900 10^000000", "Jobs:^6666CC All Jobs^000000" },
+		identifiedDisplayName = "Hermit's Prayer Beads",
+		identifiedResourceName = "로자리",
+		identifiedDescriptionName = { "Forty years of prayers to the morning, not the moon.", "^008800INT +1^000000", "^008800Holy magic damage +3%^000000", "Class:^6666CC Accessory^000000", "Weight:^009900 10^000000", "Jobs:^6666CC All Jobs^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60467] = {
+		unidentifiedDisplayName = "Costume Dancer's Fan",
+		unidentifiedResourceName = "입에무는부채",
+		unidentifiedDescriptionName = { "A court dancer's fan, from before the moon.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Lower^000000", "Weight:^009900 0^000000" },
+		identifiedDisplayName = "Costume Dancer's Fan",
+		identifiedResourceName = "입에무는부채",
+		identifiedDescriptionName = { "A court dancer's fan, from before the moon.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Lower^000000", "Weight:^009900 0^000000" },
+		slotCount = 0,
+		ClassNum = 857,
+		costume = true
+	},
 	[63220] = {
 		unidentifiedDisplayName = "Giant Dragonfly Card",
 		unidentifiedResourceName = "이름없는카드",

@@ -53,3 +53,10 @@ Body:
     Rewards:
       TitleId: 1100
     Score: 50
+  # The title for laying the Sworn's oath ribbons on their captain's grave (The Broken Oath,
+  # npc/custom/moonlit_hollows.txt)
+  - Id: 290002
+    Name: "Captain's Oath"
+    Rewards:
+      TitleId: 1101
+    Score: 20

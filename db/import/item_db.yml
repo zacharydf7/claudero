@@ -3529,6 +3529,84 @@ Body:
     Script: |
       bonus bVit,2;
       bonus2 bSubRace,RC_Undead,5;
+  # The Moonlit Hollows' side quest rewards (npc/custom/moonlit_hollows.txt, #203)
+  - Id: 60462
+    AegisName: Grotto_Lantern
+    Name: Grotto Lantern
+    Type: Armor
+    Buy: 5000
+    Sell: 50
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    Script: |
+      bonus bHit,5;
+      bonus2 bResEff,Eff_Blind,2000;
+  - Id: 60463
+    AegisName: Kappas_Dish
+    Name: "Kappa's Dish"
+    Type: Armor
+    Buy: 5000
+    Sell: 50
+    Weight: 600
+    Defense: 50
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 2
+    Script: |
+      bonus2 bAddDamageClass,31010,5;
+      bonus2 bSubEle,Ele_Water,5;
+  - Id: 60464
+    AegisName: Mourners_Shackle
+    Name: "Mourner's Shackle"
+    Type: Armor
+    Buy: 5000
+    Sell: 50
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    Script: |
+      bonus bVit,1;
+      bonus2 bAddEle,Ele_Undead,5;
+  - Id: 60465
+    AegisName: Puppeteers_Spool
+    Name: "Puppeteer's Spool"
+    Type: Armor
+    Buy: 5000
+    Sell: 50
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    Script: |
+      bonus bDex,2;
+      bonus bVariableCastrate,-3;
+  - Id: 60466
+    AegisName: Hermits_Prayer_Beads
+    Name: "Hermit's Prayer Beads"
+    Type: Armor
+    Buy: 5000
+    Sell: 50
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    Script: |
+      bonus bInt,1;
+      bonus2 bMagicAtkEle,Ele_Holy,3;
+  - Id: 60467
+    AegisName: C_Dancers_Fan
+    Name: "Costume Dancer's Fan"
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Low: true
+    ArmorLevel: 1
+    View: 857
   # Wolfrun Hills' materials, Moon Tokens and quest items (npc/custom/wolfrun_hills.txt, #202)
   - Id: 60376
     AegisName: Hill_Wolf_Fang

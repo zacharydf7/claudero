@@ -16,3 +16,19 @@ achievement_tbl[290001] = {
 	reward = { title = 1100 },
 	score = 50
 }
+
+-- The title for The Broken Oath (npc/custom/moonlit_hollows.txt)
+achievement_tbl[290002] = {
+	UI_Type = 0,
+	group = "ADVENTURE",
+	major = 1,
+	minor = 0,
+	title = "Captain's Oath",
+	content = {
+		summary = "Free the Lady's Sworn.",
+		details = "Lay 15 Oath Ribbons on the grave of the Sworn's captain in the Moonlit Hollows."
+	},
+	resource = { [1] = { text = "Free the Lady's Sworn" } },
+	reward = { title = 1101 },
+	score = 20
+}

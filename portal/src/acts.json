@@ -1330,6 +1330,154 @@
       ]
      ],
      "counters": []
+    },
+    {
+     "id": 91066,
+     "title": "Relight the Path",
+     "kind": "side",
+     "daily": false,
+     "giver": "Sister Avel",
+     "place": "Moonlit Hollows F1",
+     "area": "Moonlit Hollows",
+     "description": "Light the 5 Dead Lanterns along the water of the Moonlit Hollows' first floor with 3 Jelly Glows each, then return to Sister Avel at Pilgrim's Rest.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A1Lamps",
+       "count": 5,
+       "label": "lamps",
+       "bits": true
+      }
+     ]
+    },
+    {
+     "id": 91067,
+     "title": "Mind Your Manners",
+     "kind": "side",
+     "daily": false,
+     "giver": "Kappa Elder",
+     "place": "Moonlit Hollows F1",
+     "area": "Moonlit Hollows",
+     "description": "Defeat 3 Mire Kappas while they bow, then return to the Kappa Elder on his island in the Moonlit Hollows' first floor.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A1Bows",
+       "count": 3,
+       "label": "bows",
+       "bits": false
+      }
+     ]
+    },
+    {
+     "id": 91068,
+     "title": "Names on the Wall",
+     "kind": "side",
+     "daily": false,
+     "giver": "Ghostly Clerk",
+     "place": "Moonlit Hollows F2",
+     "area": "Moonlit Hollows",
+     "description": "Bring 6 Rusted Name Plates from the Drowned Prisoners to the Ghostly Clerk on the Moonlit Hollows' second floor.",
+     "targets": [],
+     "items": [
+      [
+       60428,
+       6
+      ]
+     ],
+     "counters": []
+    },
+    {
+     "id": 91069,
+     "title": "Strike Off the Chains",
+     "kind": "side",
+     "daily": false,
+     "giver": "Ghost Blacksmith",
+     "place": "Moonlit Hollows F2",
+     "area": "Moonlit Hollows",
+     "description": "Bring 20 Broken Shackles from the Chained Mourners to the Ghost Blacksmith on the Moonlit Hollows' second floor.",
+     "targets": [],
+     "items": [
+      [
+       60429,
+       20
+      ]
+     ],
+     "counters": []
+    },
+    {
+     "id": 91070,
+     "title": "Cut the Strings",
+     "kind": "side",
+     "daily": false,
+     "giver": "Grieving Puppeteer",
+     "place": "Moonlit Hollows F3",
+     "area": "Moonlit Hollows",
+     "description": "Collect 15 Funeral Strings and defeat a Moon-touched Funeral Puppet, then return to the Grieving Puppeteer on the Moonlit Hollows' third floor.",
+     "targets": [],
+     "items": [
+      [
+       60431,
+       15
+      ]
+     ],
+     "counters": []
+    },
+    {
+     "id": 91071,
+     "title": "The Hermit's Riddles",
+     "kind": "side",
+     "daily": false,
+     "giver": "Old Hermit",
+     "place": "Moonlit Hollows F3",
+     "area": "Moonlit Hollows",
+     "description": "Defeat 10 Moon Hermits, then return to the Old Hermit in his side chamber on the Moonlit Hollows' third floor.",
+     "targets": [
+      {
+       "count": 10,
+       "mob": 31171
+      }
+     ],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 91072,
+     "title": "The Broken Oath",
+     "kind": "side",
+     "daily": false,
+     "giver": "Captain's Grave",
+     "place": "Moonlit Hollows F4",
+     "area": "Moonlit Hollows",
+     "description": "Lay 15 Oath Ribbons from the Lady's Sworn on the captain's grave on the Moonlit Hollows' fourth floor.",
+     "targets": [],
+     "items": [
+      [
+       60436,
+       15
+      ]
+     ],
+     "counters": []
+    },
+    {
+     "id": 91073,
+     "title": "The Last Dance",
+     "kind": "side",
+     "daily": false,
+     "giver": "Lucid Dancer",
+     "place": "Moonlit Hollows F4",
+     "area": "Moonlit Hollows",
+     "description": "Defeat 20 Masked Dancers, then return to the Lucid Dancer on the Moonlit Hollows' fourth floor and follow her dance.",
+     "targets": [
+      {
+       "count": 20,
+       "mob": 31168
+      }
+     ],
+     "items": [],
+     "counters": []
     }
    ],
    "respawns": [

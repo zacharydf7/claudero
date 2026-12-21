@@ -6,7 +6,8 @@
 //============================================================
 
 // F_HollowsKill (a kill hook, killhook.txt): a Moon Jelly's dying glow uncovers the Silt Crabs buried within 5 cells,
-// and a Moon-touched elite drops a Moon Shard and leaves a pool of moonlight where it fell (MoonlitHollows::S_Pool).
+// a Moon-touched elite drops a Moon Shard and leaves a pool of moonlight where it fell (MoonlitHollows::S_Pool), and
+// the killer's party gets the side quests' credit for a Mire Kappa beaten mid-bow and a Moon-touched Funeral Puppet.
 function	script	F_HollowsKill	{
 	.@map$ = strcharinfo(3);
 	.@f = inarray($@HollowsMaps$, .@map$);
@@ -25,6 +26,24 @@ function	script	F_HollowsKill	{
 		}
 		if (.@lit)
 			dispbottom "The jelly's dying glow lights up the silt, and something buried in it stirs.", 0xAACCFF;
+	}
+	.@bowed = getarg(0) == 31010 && gettimetick(2) < getvariableofnpc(getd(".KappaEnd" + killedgid), "MoonlitHollows");
+	.@puppet = getarg(0) == 31068 && getarg(3) == 1;
+	if (.@bowed || .@puppet) {
+		for (.@i = 0; .@i < getarg(5); .@i++) {
+			attachrid getelementofarray(getarg(4), .@i);
+			if (.@bowed && checkquest(91067) == 1 && A1Bows < 3) {
+				A1Bows++;
+				questinfo_refresh;
+				dispbottom "You beat a Mire Kappa while it bowed. " + A1Bows + " of 3.", 0xAACCFF;
+			}
+			if (.@puppet && checkquest(91070) == 1 && !(A1HollowsHunt & 1)) {
+				A1HollowsHunt |= 1;
+				questinfo_refresh;
+				dispbottom "The Moon-touched puppet's strings go slack. Its dance is over.", 0xAACCFF;
+			}
+		}
+		attachrid getelementofarray(getarg(4), 0);
 	}
 	if (getarg(3) == 1) {
 		makeitem 60437, 1, "this", .@x, .@y, false, getcharid(0);	// Moon Shard
@@ -554,6 +573,496 @@ OnInit:
 	setarray .Base, 60441, 60442, 60443, 60447, 60448, 60449, 60453, 60454, 60455;
 	setarray .Moonlit, 60444, 60445, 60446, 60450, 60451, 60452, 60456, 60457, 60458;
 	.MoonlitCost = 5;
+	end;
+}
+
+//===== Side quests (#203) ===================================
+// Two optional side quests on each floor (91066 to 91073), each with 100 Legacy XP once per account (#HollowsLegacy).
+// F_HollowsKill counts the kappas beaten mid-bow (A1Bows) and the Moon-touched Funeral Puppet (A1HollowsHunt & 1).
+
+// Relight the Path. Each Dead Lantern takes 3 Jelly Glows (A1Lamps has a bit for each lantern lit), and the last
+// one shows the Pilgrims' Cache (A1HollowsCache once it's opened).
+a1_dun01,36,24,4	script	Sister Avel	4_F_SISTER,{
+	mes "[Sister Avel]";
+	switch (checkquest(91066)) {
+	case -1:
+		mes "Welcome to Pilgrim's Rest. Pilgrims came this way for a hundred years to pray to the moon. Their lanterns " +
+			"lit the path along the water.";
+		mes "The lanterns went dark one by one. Now nobody comes back up the path.";
+		next;
+		mes "[Sister Avel]";
+		mes "Would you light them again? The Moon Jellies' glow still burns. Three Jelly Glows will light a lantern, " +
+			"and there are five between here and the kappas' pool.";
+		mes "^777777(" + callfunc("F_PowerLine", 22, 26) + ")^000000";
+		next;
+		if (select("I'll light them:Not now") == 2)
+			close;
+		setquest 91066;
+		mes "[Sister Avel]";
+		mes "Follow the water north. The lanterns stand right beside it.";
+		close;
+	case 1:
+		if (A1Lamps != 31) {
+			mes callfunc("F_BitCount", A1Lamps) + " of 5 lanterns lit. Three Jelly Glows to each one.";
+			close;
+		}
+		callfunc "F_SideDone", 91066, "#HollowsLegacy", 1, 100, "Relight the Path";
+		mes "I can see them from here. Five little lights, all the way up the water.";
+		mes "Take this lantern. A pilgrim left it with me years ago. It never needs oil down here.";
+		getexp 3200, 2200;
+		getitem 60462, 1;	// Grotto Lantern
+		close;
+	default:
+		mes "Someone came up the path last night. Only a lost miner, but he found his way by your lanterns.";
+		close;
+	}
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(91066) == -1";
+	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(91066) == 1 && A1Lamps == 31";
+	end;
+}
+
+-	script	HollowsLantern	-1,{
+	.@bit = 1 << atoi(charat(strnpcinfo(2), 1));
+	if (A1Lamps & .@bit) {
+		dispbottom "The pilgrim's lantern burns with a soft blue light.", 0xAACCFF;
+		end;
+	}
+	if (checkquest(91066) != 1) {
+		dispbottom "A pilgrim's lantern, cold and dark.", 0xAACCFF;
+		end;
+	}
+	if (F_Have(60423) < 3) {
+		dispbottom "A pilgrim's lantern, cold and dark. It needs 3 Jelly Glows.", 0xAACCFF;
+		end;
+	}
+	F_Take(60423, 3);
+	A1Lamps |= .@bit;
+	questinfo_refresh;
+	specialeffect EF_TORCH, SELF;
+	if (A1Lamps == 31) {
+		dispbottom "The last lantern lights, and its glow shows a ledge above the water with a small chest on it.",
+			0xAACCFF;
+		end;
+	}
+	dispbottom "The lantern catches, and a blue light spreads over the water. " + callfunc("F_BitCount", A1Lamps) +
+		" of 5 lit.", 0xAACCFF;
+	end;
+}
+a1_dun01,44,36,4	duplicate(HollowsLantern)	Dead Lantern#l0	4_NFWISP
+a1_dun01,60,65,4	duplicate(HollowsLantern)	Dead Lantern#l1	4_NFWISP
+a1_dun01,75,86,4	duplicate(HollowsLantern)	Dead Lantern#l2	4_NFWISP
+a1_dun01,70,137,4	duplicate(HollowsLantern)	Dead Lantern#l3	4_NFWISP
+a1_dun01,63,157,4	duplicate(HollowsLantern)	Dead Lantern#l4	4_NFWISP
+
+a1_dun01,66,158,4	script	Pilgrims' Cache#hl	4_TREASURE_BOX,{
+	if (A1Lamps != 31) {
+		dispbottom "You can't see anything up there in the dark.", 0xAACCFF;
+		end;
+	}
+	if (A1HollowsCache) {
+		dispbottom "The pilgrims' cache is empty.", 0xAACCFF;
+		end;
+	}
+	if (!callfunc("F_QuestRoom")) {
+		dispbottom "You're carrying too much. Make some room first.", 0xAACCFF;
+		end;
+	}
+	A1HollowsCache = true;
+	getitem 60022, 1;	// Bronze Chest Key
+	getitem 505, 3;	// Blue Potion
+	dispbottom "The pilgrims' cache: a Bronze Chest Key and three Blue Potions, kept dry all these years.", 0xAACCFF;
+	end;
+}
+
+// Mind Your Manners. F_HollowsKill counts each Mire Kappa beaten while it bows.
+a1_dun01,86,207,4	script	Kappa Elder	1406,{
+	mes "[Kappa Elder]";
+	switch (checkquest(91067)) {
+	case -1:
+		mes "...";
+		mes "^777777(An old kappa sits on the island, very still. He is watching you, and waiting.)^000000";
+		next;
+		switch (select("Bow and wish him good evening:Wave:Ask what he is")) {
+		case 1:
+			break;
+		case 2:
+			mes "[Kappa Elder]";
+			mes "...";
+			mes "^777777(He looks at your hand, then away. He doesn't say anything.)^000000";
+			close;
+		case 3:
+			mes "[Kappa Elder]";
+			mes "WHAT he is? Hmph. Ask the water what it is.";
+			close;
+		}
+		mes "[Kappa Elder]";
+		mes "^777777(He bows back, very low. Water spills from the dish on his head, and he laughs.)^000000";
+		mes "Manners! Nobody bows anymore. The young ones bow in a fight, did you know? Old habit. They can't help it.";
+		next;
+		mes "[Kappa Elder]";
+		mes "Beat 3 of them while they're bowing. Then we'll see whose manners are better.";
+		mes "^777777(" + callfunc("F_PowerLine", 22, 26) + ")^000000";
+		next;
+		if (select("I accept:Not now") == 2)
+			close;
+		setquest 91067;
+		mes "[Kappa Elder]";
+		mes "Wait for the bow. Then strike. It's rude, but they started it.";
+		close;
+	case 1:
+		if (A1Bows < 3) {
+			mes A1Bows + " of 3. Wait for the bow!";
+			close;
+		}
+		callfunc "F_SideDone", 91067, "#HollowsLegacy", 2, 100, "Mind Your Manners";
+		mes "Three! While they bowed! Terrible manners. Wonderful.";
+		mes "Here. My old dish. It's cracked, but it still holds water, and the young ones remember it.";
+		getexp 3200, 2200;
+		getitem 60463, 1;	// Kappa's Dish
+		close;
+	default:
+		mes "^777777(He bows. A little water spills.)^000000";
+		close;
+	}
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(91067) == -1";
+	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(91067) == 1 && A1Bows >= 3";
+	end;
+}
+
+// Names on the Wall. The Drowned Prisoners drop Rusted Name Plates.
+a1_dun02,69,175,4	script	Ghostly Clerk	4_GHOST_STAND,{
+	mes "[Ghostly Clerk]";
+	switch (checkquest(91068)) {
+	case -1:
+		mes "Name? Crime? Sentence? No... no, you're alive. Forgive me. I kept the gaol's ledger, and I keep it still.";
+		mes "The ledger rotted. The names were on plates nailed to the cell doors. The prisoners wear them now.";
+		next;
+		mes "[Ghostly Clerk]";
+		mes "Bring me 6 Rusted Name Plates from the Drowned Prisoners and read them to me. A name read aloud is a name " +
+			"remembered.";
+		mes "^777777(" + callfunc("F_PowerLine", 28, 30) + ")^000000";
+		next;
+		if (select("I'll bring them:Not now") == 2)
+			close;
+		setquest 91068;
+		mes "[Ghostly Clerk]";
+		mes "Six. I'll be here. I'm always here.";
+		close;
+	case 1:
+		if (F_Have(60428) < 6) {
+			mes "Six plates, please. You have " + F_Have(60428) + ".";
+			close;
+		}
+		callfunc "F_SideDone", 91068, "#HollowsLegacy", 4, 100, "Names on the Wall";
+		F_Take(60428, 6);	// Rusted Name Plates
+		getexp 3800, 2600;
+		getitem 60023, 1;	// Silver Chest Key
+		setarray .@names$, "Tomas Reed, who would not kneel", "Agna of the Mill, who hid her brother",
+			"Old Corwin, who sang the wrong hymn", "Lisbet Hale, who asked why", "Pell the Ferryman, who carried them out",
+			"Sister Mara, who prayed to the sun";
+		for (.@i = 0; .@i < 6; .@i++) {
+			mes "^777777(You read the plate aloud.)^000000";
+			mes "\"" + .@names$[.@i] + ".\"";
+			next;
+			mes "[Ghostly Clerk]";
+		}
+		mes "They refused the moon cult, every one. The Lady's priests sent them down here, and the water came up.";
+		mes "Thank you. I found this key in the warden's desk when I died. I was going to give it back. Take it.";
+		close;
+	default:
+		mes "Tomas Reed. Agna of the Mill. Old Corwin... I say them every night now.";
+		close;
+	}
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(91068) == -1";
+	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(91068) == 1 && F_Have(60428, 1) >= 6";
+	end;
+}
+
+// Strike Off the Chains. The Chained Mourners drop Broken Shackles.
+a1_dun02,117,93,4	script	Ghost Blacksmith	4_M_DIEMAN,{
+	mes "[Ghost Blacksmith]";
+	switch (checkquest(91069)) {
+	case -1:
+		mes "I forged every shackle in this gaol. Every one. I was proud of them.";
+		mes "Now the Mourners wear them, dead and still chained. My work holds them here.";
+		next;
+		mes "[Ghost Blacksmith]";
+		mes "Break 20 of their shackles and bring me the pieces. I'll melt them down, and the souls tied to them can go.";
+		mes "^777777(" + callfunc("F_PowerLine", 28, 30) + ")^000000";
+		next;
+		if (select("I'll break them:Not now") == 2)
+			close;
+		setquest 91069;
+		mes "[Ghost Blacksmith]";
+		mes "Hit the chain, not the mourner. Well. Hit both.";
+		close;
+	case 1:
+		if (F_Have(60429) < 20) {
+			mes "Twenty pieces. You have " + F_Have(60429) + ".";
+			close;
+		}
+		callfunc "F_SideDone", 91069, "#HollowsLegacy", 8, 100, "Strike Off the Chains";
+		F_Take(60429, 20);	// Broken Shackles
+		mes "^777777(He feeds the pieces into a cold forge, and it burns blue. Somewhere in the gaol, chains fall.)^000000";
+		mes "There. One last piece, from the last link. Wear it. The dead will know you freed them.";
+		getexp 3800, 2600;
+		getitem 60464, 1;	// Mourner's Shackle
+		close;
+	default:
+		mes "Quieter now. I hope they found the way up.";
+		close;
+	}
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(91069) == -1";
+	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(91069) == 1 && F_Have(60429, 1) >= 20";
+	end;
+}
+
+// Cut the Strings. The Funeral Puppets drop Funeral Strings, and F_HollowsKill notes a Moon-touched one.
+a1_dun03,130,110,4	script	Grieving Puppeteer	4_F_NFLOSTGIRL,{
+	mes "[Grieving Puppeteer]";
+	switch (checkquest(91070)) {
+	case -1:
+		mes "I made them to dance at funerals. To make the mourners smile, just a little.";
+		mes "The moon got into them. They walk the halls on their own now, still dancing for the dead.";
+		next;
+		mes "[Grieving Puppeteer]";
+		mes "Bring me 15 of their strings so I can lay them to rest. And the one the moon touched most, with the " +
+			"silver in its eyes... cut its strings yourself.";
+		mes "^777777(" + callfunc("F_PowerLine", 30, 32) + ")^000000";
+		next;
+		if (select("I'll cut them:Not now") == 2)
+			close;
+		setquest 91070;
+		mes "[Grieving Puppeteer]";
+		mes "Be quick about it. They don't feel anything. I do.";
+		close;
+	case 1:
+		if (F_Have(60431) < 15 || !(A1HollowsHunt & 1)) {
+			mes F_Have(60431) + " of 15 strings. The Moon-touched puppet, " + (A1HollowsHunt & 1 ? "done" : "not yet") +
+				".";
+			close;
+		}
+		callfunc "F_SideDone", 91070, "#HollowsLegacy", 16, 100, "Cut the Strings";
+		F_Take(60431, 15);	// Funeral Strings
+		mes "^777777(She winds the strings onto an old spool, slowly, one by one.)^000000";
+		mes "They can rest now. Keep the spool. Your hands are steadier than mine.";
+		getexp 4400, 3000;
+		getitem 60465, 1;	// Puppeteer's Spool
+		close;
+	default:
+		mes "I still hear music sometimes. Only sometimes.";
+		close;
+	}
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(91070) == -1";
+	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(91070) == 1 && F_Have(60431, 1) >= 15 && A1HollowsHunt & 1";
+	end;
+}
+
+// The Hermit's Riddles. Each riddle's answer is on the floor: the Moon Statues, the Cracked Bell and the Censer.
+// A1Riddles has a bit for each riddle solved; solving all three starts the hunt for 10 Moon Hermits (quest_db.yml).
+a1_dun03,187,220,4	script	Old Hermit	4_M_EINOLD,{
+	mes "[Old Hermit]";
+	if (checkquest(91071) == 1) {
+		if (checkquest(91071, HUNTING) != 2) {
+			mes "Ten of my moonstruck brothers. Then come back.";
+			close;
+		}
+		callfunc "F_SideDone", 91071, "#HollowsLegacy", 32, 100, "The Hermit's Riddles";
+		mes "Ten. They were good men once. They'll sleep now.";
+		mes "Take my beads. I prayed on them for forty years. Not to the moon. To the morning.";
+		getexp 4400, 3000;
+		getitem 60466, 1;	// Hermit's Prayer Beads
+		close;
+	}
+	if (checkquest(91071) == 2) {
+		mes "Morning will come. Even down here.";
+		close;
+	}
+	if (!A1Riddles) {
+		mes "A visitor! With eyes! Most of my brothers lost theirs to the moon. They wander the halls now, throwing " +
+			"bolts at anything that breathes.";
+		mes "Are you clever? Answer my three riddles and I'll ask a favor of you. The answers are all on this floor.";
+		mes "^777777(" + callfunc("F_PowerLine", 30, 32) + ")^000000";
+		next;
+		mes "[Old Hermit]";
+	}
+	if (A1Riddles == 7)
+		callsub S_Favor;
+	.@s = select((A1Riddles & 1 ? "^777777" : "") + "How many stone moons watch the west hall?^000000:" +
+		(A1Riddles & 2 ? "^777777" : "") + "What word is cast on the bell?^000000:" +
+		(A1Riddles & 4 ? "^777777" : "") + "What burns in the censer?^000000:Leave") - 1;
+	if (.@s == 3)
+		close;
+	if (A1Riddles & (1 << .@s)) {
+		mes "You've solved that one. Try another.";
+		close;
+	}
+	setarray .@ask$, "How many stone moons watch the west hall?", "What word is cast on the bell?",
+		"What burns in the censer?";
+	setarray .@options$, "Two:Three:Four:Five", "DAWN:VIGIL:SILVER:MERCY", "Myrrh:Cedar:Juniper:Sandalwood";
+	setarray .@right, 3, 2, 2;
+	mes .@ask$[.@s];
+	next;
+	if (select(.@options$[.@s]) != .@right[.@s]) {
+		mes "[Old Hermit]";
+		mes "No. Go and look again.";
+		close;
+	}
+	A1Riddles |= 1 << .@s;
+	mes "[Old Hermit]";
+	if (A1Riddles != 7) {
+		mes "Right! " + (3 - callfunc("F_BitCount", A1Riddles)) + " to go.";
+		close;
+	}
+	mes "Clever. Very clever. Now the favor.";
+	callsub S_Favor;
+
+// S_Favor: the hermit's favor, once all three riddles are solved.
+S_Favor:
+	mes "Put 10 of my brothers to rest. The Moon Hermits. They'll throw their bolts at you, so keep moving.";
+	next;
+	if (select("I'll do it:Not now") == 2)
+		close;
+	setquest 91071;
+	mes "[Old Hermit]";
+	mes "Go gently. They don't know what they've become.";
+	close;
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(91071) == -1";
+	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(91071) == 1 && checkquest(91071, HUNTING) == 2";
+	end;
+}
+
+// The riddles' answers: four Moon Statues, the Cracked Bell and the Censer.
+-	script	HermitClue	-1,{
+	switch (atoi(charat(strnpcinfo(2), 1))) {
+	case 0:
+		dispbottom "A stone statue of a moon goddess, worn smooth by the water.", 0xAACCFF;
+		break;
+	case 1:
+		dispbottom "A cracked temple bell. One word is cast around its rim: VIGIL.", 0xAACCFF;
+		break;
+	case 2:
+		dispbottom "A censer, still warm somehow. It smells of cedar.", 0xAACCFF;
+		break;
+	}
+	end;
+}
+a1_dun03,60,204,4	duplicate(HermitClue)	Moon Statue#c0	4_F_08_STATUE
+a1_dun03,64,204,4	duplicate(HermitClue)	Moon Statue#c0a	4_F_08_STATUE
+a1_dun03,68,204,4	duplicate(HermitClue)	Moon Statue#c0b	4_F_08_STATUE
+a1_dun03,72,204,4	duplicate(HermitClue)	Moon Statue#c0c	4_F_08_STATUE
+a1_dun03,140,157,4	duplicate(HermitClue)	Cracked Bell#c1	4_RUNESTONE
+a1_dun03,40,217,4	duplicate(HermitClue)	Censer#c2	4_BONFIRE
+
+// The Broken Oath. The Lady's Sworn drop Oath Ribbons. The title Captain's Oath is achievement 290002.
+a1_dun04,50,133,4	script	Captain's Grave	MOB_TOMB,{
+	switch (checkquest(91072)) {
+	case -1:
+		mes "^777777A soldier's grave, older than the others. Faded ribbons are tied around the stone.^000000";
+		mes "\"Here lies the captain of the Lady's guard. He swore to protect her, and when she changed, he would not " +
+			"break his oath. Neither would his men.\"";
+		next;
+		mes "^777777The Lady's Sworn wear ribbons like these. Their oaths still bind them to her. Laid on their " +
+			"captain's grave, the ribbons might set them free.^000000";
+		mes "^777777(" + callfunc("F_PowerLine", 33, 36) + ")^000000";
+		next;
+		if (select("Bring 15 Oath Ribbons:Leave") == 2)
+			close;
+		setquest 91072;
+		mes "^777777You'll need 15 Oath Ribbons from the Lady's Sworn.^000000";
+		close;
+	case 1:
+		if (F_Have(60436) < 15) {
+			mes "^777777The ribbons on the stone are faded. You have " + F_Have(60436) + " of 15 Oath Ribbons.^000000";
+			close;
+		}
+		callfunc "F_SideDone", 91072, "#HollowsLegacy", 64, 100, "The Broken Oath";
+		F_Take(60436, 15);	// Oath Ribbons
+		mes "^777777You lay the ribbons on the grave one by one. The last one stirs, though there's no wind.^000000";
+		mes "^777777A voice, very tired: \"Released. All of us. Thank you.\"^000000";
+		if (!achievementexists(290002))
+			achievementcomplete 290002;
+		bonus_script "{ bonus2 bAddEle,Ele_Dark,3; }", 3600;
+		mes "^777777You've earned the title Captain's Oath: claim it in your achievements window. For an hour you hit " +
+			"Dark monsters 3% harder.^000000";
+		getexp 5200, 3600;
+		close;
+	default:
+		mes "^777777The ribbons on the grave are bright again.^000000";
+		close;
+	}
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(91072) == -1";
+	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(91072) == 1 && F_Have(60436, 1) >= 15";
+	end;
+}
+
+// The Last Dance: 20 Masked Dancers (quest_db.yml), then her five steps in order, new ones each try.
+a1_dun04,240,190,4	script	Lucid Dancer	1404,{
+	mes "[Lucid Dancer]";
+	switch (checkquest(91073)) {
+	case -1:
+		mes "You can see me? Truly see me? The others dance for the Lady and don't know why. I remember.";
+		mes "I danced for the court, before the moon. I'd like to dance once more for someone who'll remember it.";
+		next;
+		mes "[Lucid Dancer]";
+		mes "But my sisters won't let us. Quiet 20 of them first. Then come and dance with me.";
+		mes "^777777(" + callfunc("F_PowerLine", 33, 36) + ")^000000";
+		next;
+		if (select("I'll be back:Not now") == 2)
+			close;
+		setquest 91073;
+		mes "[Lucid Dancer]";
+		mes "Mind their slowing dance. Step out of it.";
+		close;
+	case 1:
+		if (checkquest(91073, HUNTING) != 2) {
+			mes "My sisters are still dancing. Twenty of them, please.";
+			close;
+		}
+		setarray .@step$, "Step left", "Step right", "Spin", "Bow";
+		for (.@i = 0; .@i < 5; .@i++)
+			.@dance[.@i] = rand(4);
+		mes "Watch closely, then follow me.";
+		for (.@i = 0; .@i < 5; .@i++)
+			mes "^777777" + (.@i + 1) + ". " + .@step$[.@dance[.@i]] + "^000000";
+		next;
+		for (.@i = 0; .@i < 5; .@i++) {
+			if (select(implode(.@step$, ":")) - 1 != .@dance[.@i]) {
+				mes "[Lucid Dancer]";
+				mes "Oh! You stepped on my foot. Again, from the start?";
+				close;
+			}
+		}
+		callfunc "F_SideDone", 91073, "#HollowsLegacy", 128, 100, "The Last Dance";
+		mes "[Lucid Dancer]";
+		mes "Perfect. Just like the court, before.";
+		mes "Take my fan, and this key the Lady's steward dropped. Remember me when you dance.";
+		getexp 5200, 3600;
+		getitem 60467, 1;	// Costume Dancer's Fan
+		getitem 60023, 1;	// Silver Chest Key
+		close;
+	default:
+		mes "I remember every step now.";
+		close;
+	}
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(91073) == -1";
+	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(91073) == 1 && checkquest(91073, HUNTING) == 2";
 	end;
 }
 
