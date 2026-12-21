@@ -28,10 +28,10 @@
    "kind": "skill unique",
    "band": "act1",
    "job": "Taekwon",
-   "source": "Tier 1 roll (drop alone: median 297 h, 90th percentile 1036 h), or the Cash Shop",
-   "sure": 6.8,
-   "median": 6.8,
-   "p90": 6.8
+   "source": "Tier 1 roll (drop alone: median 297 h, 90th percentile 1035 h), or the Cash Shop",
+   "sure": 6.79,
+   "median": 6.79,
+   "p90": 6.79
   },
   {
    "item": 61118,
@@ -700,9 +700,9 @@
    "band": "tidefall",
    "job": "Rune_Knight",
    "source": "Glasstorm Serpent (L119), 1.50% a kill, 1 on a respawn timer (drop alone: median 21 h, 90th percentile 69 h), or the Cash Shop",
-   "sure": 27.81,
+   "sure": 26.54,
    "median": 20.89,
-   "p90": 27.81
+   "p90": 26.54
   },
   {
    "item": 61504,
@@ -711,9 +711,9 @@
    "band": "tidefall",
    "job": "Royal_Guard",
    "source": "Slag Tusker (L108), 1.40% a kill, 1 on a respawn timer (drop alone: median 9.2 h, 90th percentile 30 h), or the Cash Shop",
-   "sure": 27.81,
+   "sure": 26.54,
    "median": 9.17,
-   "p90": 27.81
+   "p90": 26.54
   },
   {
    "item": 61508,
@@ -722,9 +722,9 @@
    "band": "tidefall",
    "job": "Warlock",
    "source": "Kindled Queen (L109), 1.50% a kill, 1 on a respawn timer (drop alone: median 21 h, 90th percentile 69 h), or the Cash Shop",
-   "sure": 27.81,
+   "sure": 26.54,
    "median": 20.89,
-   "p90": 27.81
+   "p90": 26.54
   },
   {
    "item": 61521,
@@ -733,9 +733,9 @@
    "band": "tidefall",
    "job": "Sorcerer",
    "source": "Cinderdrop (L106), 2.00% a kill, 1 on a respawn timer (drop alone: median 9.3 h, 90th percentile 30 h), or the Cash Shop",
-   "sure": 27.81,
+   "sure": 26.54,
    "median": 9.33,
-   "p90": 27.81
+   "p90": 26.54
   },
   {
    "item": 61514,
@@ -744,9 +744,9 @@
    "band": "tidefall",
    "job": "Ranger",
    "source": "Old Stormfang (L118), 1.40% a kill, 1 on a respawn timer (drop alone: median 9.2 h, 90th percentile 30 h), or the Cash Shop",
-   "sure": 27.81,
+   "sure": 26.54,
    "median": 9.17,
-   "p90": 27.81
+   "p90": 26.54
   },
   {
    "item": 61523,
@@ -755,9 +755,9 @@
    "band": "tidefall",
    "job": "Minstrel",
    "source": "Squall Wisp (L117), 2.00% a kill, 1 on a respawn timer (drop alone: median 9.3 h, 90th percentile 30 h), or the Cash Shop",
-   "sure": 27.81,
+   "sure": 26.54,
    "median": 9.33,
-   "p90": 27.81
+   "p90": 26.54
   },
   {
    "item": 61526,
@@ -766,9 +766,9 @@
    "band": "tidefall",
    "job": "Wanderer",
    "source": "Glasstorm Serpent (L119), 1.50% a kill, 1 on a respawn timer (drop alone: median 21 h, 90th percentile 69 h), or the Cash Shop",
-   "sure": 27.81,
+   "sure": 26.54,
    "median": 20.89,
-   "p90": 27.81
+   "p90": 26.54
   },
   {
    "item": 61510,
@@ -777,9 +777,9 @@
    "band": "tidefall",
    "job": "Arch_Bishop",
    "source": "Sunfire Scarab (L113), 2.00% a kill, 1 on a respawn timer (drop alone: median 9.3 h, 90th percentile 30 h), or the Cash Shop",
-   "sure": 27.81,
+   "sure": 26.54,
    "median": 9.33,
-   "p90": 27.81
+   "p90": 26.54
   },
   {
    "item": 61530,
@@ -788,9 +788,9 @@
    "band": "tidefall",
    "job": "Arch_Bishop",
    "source": "Sunfire Scarab (L113), 2.00% a kill, 1 on a respawn timer (drop alone: median 9.3 h, 90th percentile 30 h), or the Cash Shop",
-   "sure": 27.81,
+   "sure": 26.54,
    "median": 9.33,
-   "p90": 27.81
+   "p90": 26.54
   },
   {
    "item": 61531,
@@ -799,9 +799,9 @@
    "band": "tidefall",
    "job": "Sura",
    "source": "Heartfire (L112), 1.50% a kill, 1 on a respawn timer (drop alone: median 30 h, 90th percentile 98 h), or the Cash Shop",
-   "sure": 27.81,
-   "median": 27.81,
-   "p90": 27.81
+   "sure": 26.54,
+   "median": 26.54,
+   "p90": 26.54
   },
   {
    "item": 61534,
@@ -810,9 +810,9 @@
    "band": "tidefall",
    "job": "Mechanic",
    "source": "Slag Tusker (L108), 1.40% a kill, 1 on a respawn timer (drop alone: median 9.2 h, 90th percentile 30 h), or the Cash Shop",
-   "sure": 27.81,
+   "sure": 26.54,
    "median": 9.17,
-   "p90": 27.81
+   "p90": 26.54
   },
   {
    "item": 61511,
@@ -821,9 +821,9 @@
    "band": "tidefall",
    "job": "Genetic",
    "source": "Glasshide Mammoth (L115), 1.40% a kill, 1 on a respawn timer (drop alone: median 9.2 h, 90th percentile 30 h), or the Cash Shop",
-   "sure": 27.81,
+   "sure": 26.54,
    "median": 9.17,
-   "p90": 27.81
+   "p90": 26.54
   },
   {
    "item": 61539,
@@ -832,9 +832,9 @@
    "band": "tidefall",
    "job": "Guillotine_Cross",
    "source": "Sunfire Scarab (L113), 2.00% a kill, 1 on a respawn timer (drop alone: median 9.3 h, 90th percentile 30 h), or the Cash Shop",
-   "sure": 27.81,
+   "sure": 26.54,
    "median": 9.33,
-   "p90": 27.81
+   "p90": 26.54
   },
   {
    "item": 61541,
@@ -843,9 +843,9 @@
    "band": "tidefall",
    "job": "Shadow_Chaser",
    "source": "Old Stormfang (L118), 1.40% a kill, 1 on a respawn timer (drop alone: median 9.2 h, 90th percentile 30 h), or the Cash Shop",
-   "sure": 27.81,
+   "sure": 26.54,
    "median": 9.17,
-   "p90": 27.81
+   "p90": 26.54
   },
   {
    "item": 61548,
@@ -854,9 +854,9 @@
    "band": "tidefall",
    "job": "Kagerou",
    "source": "Old Mudjaw (L128), 1.40% a kill, 1 on a respawn timer (drop alone: median 9.2 h, 90th percentile 30 h), or the Cash Shop",
-   "sure": 27.81,
+   "sure": 26.54,
    "median": 9.17,
-   "p90": 27.81
+   "p90": 26.54
   },
   {
    "item": 61548,
@@ -865,9 +865,9 @@
    "band": "tidefall",
    "job": "Oboro",
    "source": "Old Mudjaw (L128), 1.40% a kill, 1 on a respawn timer (drop alone: median 9.2 h, 90th percentile 30 h), or the Cash Shop",
-   "sure": 27.81,
+   "sure": 26.54,
    "median": 9.17,
-   "p90": 27.81
+   "p90": 26.54
   },
   {
    "item": 61551,
@@ -876,9 +876,9 @@
    "band": "tidefall",
    "job": "Rebellion",
    "source": "Wreckmother (L134), 1.50% a kill, 1 on a respawn timer (drop alone: median 21 h, 90th percentile 69 h), or the Cash Shop",
-   "sure": 27.81,
+   "sure": 26.54,
    "median": 20.89,
-   "p90": 27.81
+   "p90": 26.54
   },
   {
    "item": 61554,
@@ -887,9 +887,9 @@
    "band": "tidefall",
    "job": "Star_Emperor",
    "source": "Stormcaller Squid (L132), 2.00% a kill, 1 on a respawn timer (drop alone: median 9.3 h, 90th percentile 30 h), or the Cash Shop",
-   "sure": 27.81,
+   "sure": 26.54,
    "median": 9.33,
-   "p90": 27.81
+   "p90": 26.54
   },
   {
    "item": 61557,
@@ -898,9 +898,9 @@
    "band": "tidefall",
    "job": "Soul_Reaper",
    "source": "Drowned Banyan (L129), 1.50% a kill, 1 on a respawn timer (drop alone: median 21 h, 90th percentile 69 h), or the Cash Shop",
-   "sure": 27.81,
+   "sure": 26.54,
    "median": 20.89,
-   "p90": 27.81
+   "p90": 26.54
   },
   {
    "item": 61558,
@@ -909,9 +909,9 @@
    "band": "tidefall",
    "job": "Soul_Reaper",
    "source": "Drowned Banyan (L129), 1.50% a kill, 1 on a respawn timer (drop alone: median 21 h, 90th percentile 69 h), or the Cash Shop",
-   "sure": 27.81,
+   "sure": 26.54,
    "median": 20.89,
-   "p90": 27.81
+   "p90": 26.54
   },
   {
    "item": 61560,
@@ -920,9 +920,9 @@
    "band": "tidefall",
    "job": "Super_Novice_E",
    "source": "Mangrove Dryad (L127), 2.00% a kill, 1 on a respawn timer (drop alone: median 9.3 h, 90th percentile 30 h), or the Cash Shop",
-   "sure": 27.81,
+   "sure": 26.54,
    "median": 9.33,
-   "p90": 27.81
+   "p90": 26.54
   },
   {
    "item": 61563,
@@ -931,9 +931,9 @@
    "band": "tidefall",
    "job": "Summoner",
    "source": "Mangrove Dryad (L127), 2.00% a kill, 1 on a respawn timer (drop alone: median 9.3 h, 90th percentile 30 h), or the Cash Shop",
-   "sure": 27.81,
+   "sure": 26.54,
    "median": 9.33,
-   "p90": 27.81
+   "p90": 26.54
   },
   {
    "item": 61173,
@@ -1108,24 +1108,24 @@
    "name": "Gravedigger's Spade",
    "kind": "exclusive",
    "source": "Lost Woodsman (L19), 0.10% a kill, farming a1_fild04",
-   "median": 3.26,
-   "p90": 10.82
+   "median": 3.25,
+   "p90": 10.81
   },
   {
    "item": 61212,
    "name": "Weeping Veil",
    "kind": "exclusive",
    "source": "Weeping Maiden (L25), 0.10% a kill, farming a1_fild04",
-   "median": 16.29,
-   "p90": 54.1
+   "median": 16.26,
+   "p90": 54.03
   },
   {
    "item": 61213,
    "name": "Jack's Grin",
    "kind": "exclusive",
    "source": "Jack-o'-Lurker (L26), 0.10% a kill, farming a1_fild04",
-   "median": 19.54,
-   "p90": 64.92
+   "median": 19.52,
+   "p90": 64.83
   },
   {
    "item": 61214,
@@ -1140,8 +1140,8 @@
    "name": "Night Mare's Horseshoe",
    "kind": "exclusive",
    "source": "Night Mare (L27), 0.10% a kill, farming a1_fild04",
-   "median": 9.77,
-   "p90": 32.46
+   "median": 9.76,
+   "p90": 32.42
   },
   {
    "item": 61216,
@@ -1180,16 +1180,16 @@
    "name": "Thornback Shell",
    "kind": "exclusive",
    "source": "Thornback Beetle (L6), 0.10% a kill, farming a1_fild05",
-   "median": 3.62,
-   "p90": 12.02
+   "median": 3.61,
+   "p90": 12.01
   },
   {
    "item": 61221,
    "name": "Cutpurse's Knife",
    "kind": "exclusive",
    "source": "Roadside Cutpurse (L8), 0.10% a kill, farming a1_fild05",
-   "median": 3.22,
-   "p90": 10.69
+   "median": 3.21,
+   "p90": 10.67
   },
   {
    "item": 61222,
@@ -1197,15 +1197,15 @@
    "kind": "exclusive",
    "source": "Grove Monkey (L10), 0.10% a kill, farming a1_fild01",
    "median": 4.63,
-   "p90": 15.39
+   "p90": 15.37
   },
   {
    "item": 61223,
    "name": "Lucky Hare's Foot",
    "kind": "exclusive",
    "source": "Lucky Hare (L10), 0.10% a kill, farming a1_fild01",
-   "median": 11.58,
-   "p90": 38.47
+   "median": 11.57,
+   "p90": 38.42
   },
   {
    "item": 61224,
@@ -1229,31 +1229,31 @@
    "kind": "exclusive",
    "source": "Capspore (L12), 0.10% a kill, farming a1_fild02",
    "median": 2.77,
-   "p90": 9.22
+   "p90": 9.2
   },
   {
    "item": 61227,
    "name": "Nutcracker",
    "kind": "exclusive",
    "source": "Nutthief (L13), 0.10% a kill, farming a1_fild06",
-   "median": 2.9,
-   "p90": 9.62
+   "median": 2.89,
+   "p90": 9.6
   },
   {
    "item": 61228,
    "name": "Shriekroot Staff",
    "kind": "exclusive",
    "source": "Shriekroot (L15), 0.10% a kill, farming a1_fild02",
-   "median": 5.55,
-   "p90": 18.43
+   "median": 5.54,
+   "p90": 18.41
   },
   {
    "item": 61229,
    "name": "Hollow Pearl",
    "kind": "exclusive",
    "source": "Pearl Snail (L16), 0.10% a kill, farming a1_fild02",
-   "median": 11.1,
-   "p90": 36.87
+   "median": 11.08,
+   "p90": 36.82
   },
   {
    "item": 61230,
@@ -1276,24 +1276,24 @@
    "name": "Soldier's Mandible",
    "kind": "exclusive",
    "source": "Brood Soldier (L17), 0.10% a kill, farming a1_den",
-   "median": 4.77,
-   "p90": 15.83
+   "median": 4.76,
+   "p90": 15.81
   },
   {
    "item": 61233,
    "name": "Delver's Helm",
    "kind": "exclusive",
    "source": "Dead Delver (L18), 0.10% a kill, farming a1_den",
-   "median": 5.72,
-   "p90": 18.99
+   "median": 5.71,
+   "p90": 18.97
   },
   {
    "item": 61234,
    "name": "Carrion Treads",
    "kind": "exclusive",
    "source": "Carrion Fly (L20), 0.10% a kill, farming a1_den",
-   "median": 7.15,
-   "p90": 23.74
+   "median": 7.14,
+   "p90": 23.71
   },
   {
    "item": 61235,
@@ -1324,16 +1324,16 @@
    "name": "Waymarker Buckler",
    "kind": "exclusive",
    "source": "Cairn Golem (L24), 0.02% a kill, farming a1_fild03",
-   "median": 25.94,
-   "p90": 86.17
+   "median": 25.91,
+   "p90": 86.05
   },
   {
    "item": 61239,
    "name": "Updraft Mantle",
    "kind": "exclusive",
    "source": "Crag Condor (L21), 0.04% a kill, farming a1_fild03",
-   "median": 9.73,
-   "p90": 32.31
+   "median": 9.72,
+   "p90": 32.27
   },
   {
    "item": 61240,
@@ -1404,16 +1404,16 @@
    "name": "Tomb Seal",
    "kind": "exclusive",
    "source": "Tomb Hopper (L29), 0.10% a kill, farming a1_dun02",
-   "median": 2.73,
-   "p90": 9.06
+   "median": 2.72,
+   "p90": 9.05
   },
   {
    "item": 61249,
    "name": "Puppeteer's Strings",
    "kind": "exclusive",
    "source": "Funeral Puppet (L30), 0.10% a kill, farming a1_dun03",
-   "median": 2.9,
-   "p90": 9.62
+   "median": 2.89,
+   "p90": 9.6
   },
   {
    "item": 61250,
@@ -1421,7 +1421,7 @@
    "kind": "exclusive",
    "source": "Moon Fox (L33), 0.10% a kill, farming a1_dun04",
    "median": 2.41,
-   "p90": 8.01
+   "p90": 8
   },
   {
    "item": 61251,
@@ -1436,8 +1436,8 @@
    "name": "Moon Hermit's Staff",
    "kind": "exclusive",
    "source": "Moon Hermit (L32), 0.14% a kill, farming a1_dun03",
-   "median": 3.93,
-   "p90": 13.05
+   "median": 3.92,
+   "p90": 13.03
   },
   {
    "item": 61253,
@@ -1453,23 +1453,23 @@
    "kind": "exclusive",
    "source": "Dune Crawler (L33), 0.10% a kill, farming a2_fild01",
    "median": 3.59,
-   "p90": 11.93
+   "p90": 11.91
   },
   {
    "item": 61255,
    "name": "Sunscale Guard",
    "kind": "exclusive",
    "source": "Sunscale Lizard (L34), 0.10% a kill, farming a2_fild01",
-   "median": 4.49,
-   "p90": 14.91
+   "median": 4.48,
+   "p90": 14.89
   },
   {
    "item": 61256,
    "name": "Glass Stinger",
    "kind": "exclusive",
    "source": "Glass Scorpion (L36), 0.10% a kill, farming a2_fild01",
-   "median": 7.48,
-   "p90": 24.84
+   "median": 7.47,
+   "p90": 24.81
   },
   {
    "item": 61257,
@@ -1501,15 +1501,15 @@
    "kind": "exclusive",
    "source": "Embalmer's Acolyte (L35), 0.10% a kill, farming a2_crypt",
    "median": 4.05,
-   "p90": 13.46
+   "p90": 13.45
   },
   {
    "item": 61261,
    "name": "Jackal-Hide Boots",
    "kind": "exclusive",
    "source": "Jackal Warden (L36), 0.10% a kill, farming a2_crypt",
-   "median": 5.07,
-   "p90": 16.83
+   "median": 5.06,
+   "p90": 16.81
   },
   {
    "item": 61262,
@@ -3470,6 +3470,14 @@
    "sure": 14.5
   },
   {
+   "item": 61566,
+   "name": "Gorgon's Gaze",
+   "kind": "exclusive",
+   "source": "The Gorgon Matriarch (L140), 1.50% a kill, 1 on a respawn timer",
+   "median": 29.52,
+   "p90": 98.18
+  },
+  {
    "item": 66001,
    "name": "Last Rite",
    "kind": "mythic",
@@ -3605,13 +3613,13 @@
  "marks": [
   {
    "band": "act1",
-   "perHour": 18.39,
+   "perHour": 18.41,
    "chase": {
     "price": 225,
-    "hours": 16.8
+    "hours": 16.78
    },
    "sources": {
-    "shards": 5.9,
+    "shards": 5.91,
     "bestiary": 6.12,
     "album": 3.29,
     "collection": 1.75,
@@ -3710,16 +3718,16 @@
   },
   {
    "band": "tidefall",
-   "perHour": 18.88,
+   "perHour": 19.78,
    "chase": {
     "price": 525,
-    "hours": 37.83
+    "hours": 35.52
    },
    "sources": {
     "shards": 5.94,
-    "bestiary": 2.04,
-    "album": 1.57,
-    "collection": 0.38,
+    "bestiary": 2.86,
+    "album": 1.58,
+    "collection": 0.45,
     "bounties": 8.95
    }
   }
@@ -3731,7 +3739,7 @@
    "name": "Rough Tempering Stone",
    "dropChance": 0.32,
    "sources": "monsters, act instance chests, the Refiner for 8 Shard Dust",
-   "incomePerHour": 3.063829787234043,
+   "incomePerHour": 3.067909454061252,
    "needPerHour": 2.5,
    "ratio": 1.23,
    "dust": 8
@@ -3742,7 +3750,7 @@
    "name": "Tempering Stone",
    "dropChance": 0.27999999999999997,
    "sources": "monsters, act instance chests, the Refiner for 15 Shard Dust",
-   "incomePerHour": 2.6808510638297873,
+   "incomePerHour": 2.684420772303595,
    "needPerHour": 2.16375,
    "ratio": 1.24,
    "dust": 15
@@ -3753,7 +3761,7 @@
    "name": "Fine Tempering Stone",
    "dropChance": 0.44,
    "sources": "monsters, act instance chests, the Refiner for 25 Shard Dust",
-   "incomePerHour": 4.212765957446809,
+   "incomePerHour": 4.218375499334221,
    "needPerHour": 3.284375,
    "ratio": 1.28,
    "dust": 25
@@ -3764,7 +3772,7 @@
    "name": "Flawless Tempering Stone",
    "dropChance": 0.32,
    "sources": "monsters, act instance chests, the Refiner for 40 Shard Dust",
-   "incomePerHour": 3.063829787234043,
+   "incomePerHour": 3.067909454061252,
    "needPerHour": 2.399,
    "ratio": 1.28,
    "dust": 40
@@ -3775,7 +3783,7 @@
    "name": "Divine Tempering Stone",
    "dropChance": 0.5,
    "sources": "monsters, act instance chests, the Refiner for 60 Shard Dust",
-   "incomePerHour": 4.787234042553192,
+   "incomePerHour": 4.793608521970706,
    "needPerHour": 3.790625,
    "ratio": 1.26,
    "dust": 60
@@ -3786,7 +3794,7 @@
    "name": "Warding Seal",
    "dropChance": 0.18,
    "sources": "monsters (far more from elites, mini-bosses and MVPs), act instance chests, the Refiner for 150 Shard Dust",
-   "incomePerHour": 1.7234042553191489,
+   "incomePerHour": 1.7256990679094542,
    "needPerHour": 1.287,
    "ratio": 1.34,
    "dust": 150
@@ -3797,7 +3805,7 @@
    "name": "Shard Dust",
    "dropChance": 0,
    "sources": "salvaging gear drops, instance and Map Star chests, Venture payouts",
-   "incomePerHour": 128.6808510638298,
+   "incomePerHour": 128.85219707057257,
    "needPerHour": 0,
    "ratio": null
   },

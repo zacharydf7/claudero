@@ -683,6 +683,13 @@ to the next, so a new player always knows where to go and never has to look up a
   Celestial uniques (deploy/uniques/spec.py), which its regular monsters no longer drop. The bosses cast area spells
   after a warning and stand in the Guild Hall's trophy room. Mirewarden Talia in the mangrove wants its Bog Venom and
   Tidestones, and Tidewatcher Halvard on the coast wants its Brine Sirens and Tideborn Kaphas thinned (act3_side.txt).
+  Under the mangrove the sea took back the Coral Sanctum (135 to 140, Byalan's sunken ruins). Halvard then sends
+  players after its three bronze bells, one in the mangrove and two on the coast (The Sanctum Bells), and the stair in
+  the middle of the mangrove opens for those who found them. Drowned Templars, Shrine Gorgons, Tide Oracles and Coral
+  Colossi guard it, curse and turn players to stone, three of their cards make a set with curse and stone resistance,
+  and they drop Shrine Coral and Drowned Prayer Beads. The Gorgon Matriarch waits in the shrine's far corner, turns
+  everyone around her to stone after a warning, and carries Gorgon's Gaze, an exclusive Royal Guard shield, and a
+  trophy.
 - Every act map is a clone of an official map with its own name, monsters and NPCs, so official content stays where
   it was and can be replaced piece by piece. deploy/maps.py builds the clones on the server and in the client.
 - Each area shows its name and recommended power when a player walks in.

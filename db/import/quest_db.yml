@@ -495,6 +495,8 @@ Body:
         Count: 15
       - Mob: A3_TIDEBORN_KAPHA
         Count: 15
+  - Id: 93011
+    Title: The Sanctum Bells
   # Act 4's side quests (npc/custom/act4_side.txt).
   - Id: 94001
     Title: The Hanged of the Heath

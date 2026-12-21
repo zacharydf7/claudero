@@ -941,6 +941,11 @@ The Tidefall, Act 3's areas for third classes (#191), has cards a step above the
 | Stormcaller Squid | Stormtide Coast | Weapon | Physical and magic damage against Fish monsters +15%; ATK +20; MATK +5% |
 | Old Ironclaw | Stormtide Coast | Shield | Damage taken from Fish and Plant monsters -15%; Max HP +8%; Your armor can't be broken |
 | Wreckmother (chase) | Stormtide Coast | Headgear | ATK +6%; MATK +6%; Damage taken from Water attacks -15%; Immune to Poison |
+| Drowned Templar | The Coral Sanctum | Weapon | ATK +25; Damage against Fish and Demon monsters +10% |
+| Shrine Gorgon | The Coral Sanctum | Armor | Max HP +8%; Damage taken from Water attacks -15%; Resistance to Stone +50% |
+| Tide Oracle | The Coral Sanctum | Headgear | INT +3; Water magic damage +15%; Resistance to Silence +50% |
+| Coral Colossus | The Coral Sanctum | Shield | DEF +10; Damage taken from Earth attacks -15%; Max HP +6%; Resistance to Stun +50% |
+| The Gorgon Matriarch (chase) | The Coral Sanctum | Garment | Damage taken from Water and Earth attacks -20%; Max HP +10%; ATK +4%; MATK +4% |
 
 The endgame's guardians (ENDGAME.md) drop cards of their own, a step above the act bosses' cards:
 
@@ -999,6 +1004,7 @@ cards and the bonus.
 | Glassfused | Glassrain Flats | Glassfire Salamander, Shardaxe Kobold, Prism Moth | Max HP +6%, damage taken from Earth attacks -10%, damage against Formless monsters +10% |
 | Stormglass | Glasstorm Wastes | Shardmane Wolf, Tempest Eye, Whirling Shard | Max HP +5%, damage taken from Wind attacks -10%, FLEE +10 |
 | Sealed | The Sealed Tomb | Woken Legionnaire, Glass-Bound Mummy, Obsidian Sentinel | Max HP +6%, damage taken from Undead monsters -10%, damage against Undead monsters +10% |
+| Sunken | The Coral Sanctum | Drowned Templar, Shrine Gorgon, Coral Colossus | Max HP +6%, resistance to Curse +50%, resistance to Stone +50% |
 | Rotmire | Rotmire Mangrove | Mire Nepenthes, Bogback Toad, Rotscale Naga | Max HP +6%, damage taken from Poison attacks -10%, damage against Brute monsters +10% |
 | Stormtide | Stormtide Coast | Tideborn Kapha, Brine Siren, Reef Swordfish | Max HP +5%, damage taken from Water attacks -10%, damage against Fish monsters +10% |
 

@@ -270,6 +270,11 @@ CLONES += [
 CLONES += [
     ("a1_fild08", "bra_fild01", "Mirefen", None),
 ]
+# The Coral Sanctum (npc/custom/act3.txt, #205): a drowned temple under the Rotmire Mangrove, Tidefall's dungeon, last
+# for the same reason. It keeps the undersea caves' own music for now.
+CLONES += [
+    ("a3_shrine", "iz_dun04", "The Coral Sanctum", None),
+]
 
 BEGIN = "// --- Custom maps, written by deploy/maps.py ---"
 END = "// --- End of custom maps ---"

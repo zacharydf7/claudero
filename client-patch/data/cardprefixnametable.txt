@@ -2056,6 +2056,11 @@
 63225#Stormcalling#
 63226#Ironclaw#
 63227#Wrecking#
+63228#Templar#
+63229#Gorgon#
+63230#Oracle#
+63231#Colossal#
+63232#Matriarchal#
 63220#Moonwing#
 63221#Foxmoon#
 74174#Deviant#
@@ -2910,6 +2915,11 @@
 73225#Stormcalling#
 73226#Ironclaw#
 73227#Wrecking#
+73228#Templar#
+73229#Gorgon#
+73230#Oracle#
+73231#Colossal#
+73232#Matriarchal#
 73786#Barkskin#
 73787#Lost#
 73788#Graveborn#
@@ -3788,6 +3798,10 @@
 83223#Mudjaw#
 83225#Stormcalling#
 83226#Ironclaw#
+83228#Templar#
+83229#Gorgon#
+83230#Oracle#
+83231#Colossal#
 83786#Barkskin#
 83787#Lost#
 83788#Graveborn#

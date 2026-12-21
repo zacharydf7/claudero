@@ -1199,6 +1199,15 @@ Body:
       bonus2 bAddRace,RC_Undead,10;
   - Combos:
       - Combo:
+          - Drowned_Templar_Card
+          - Shrine_Gorgon_Card
+          - Coral_Colossus_Card
+    Script: |
+      bonus bMaxHPrate,6;
+      bonus2 bResEff,Eff_Curse,5000;
+      bonus2 bResEff,Eff_Stone,5000;
+  - Combos:
+      - Combo:
           - Mire_Nepenthes_Card
           - Bogback_Toad_Card
           - Rotscale_Naga_Card

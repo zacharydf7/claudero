@@ -26090,6 +26090,212 @@ Body:
       - Item: Wreckmother_Card
         Rate: 1
         StealProtected: true
+  - Id: 31544
+    AegisName: A3_DROWNED_TEMPLAR
+    Name: Drowned Templar
+    Level: 135
+    Hp: 212000
+    BaseExp: 23910
+    JobExp: 30720
+    Attack: 2682
+    Attack2: 474
+    Defense: 206
+    MagicDefense: 71
+    Str: 185
+    Agi: 141
+    Vit: 112
+    Int: 87
+    Dex: 166
+    Luk: 90
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Fish
+    Element: Water
+    ElementLevel: 2
+    WalkSpeed: 160
+    AttackDelay: 1000
+    AttackMotion: 816
+    DamageMotion: 336
+    Ai: 13
+    Drops:
+      - Item: Shrine_Coral
+        Rate: 3000
+      - Item: Drowned_Prayer_Bead
+        Rate: 800
+      - Item: Tidestone
+        Rate: 300
+      - Item: Drowned_Templar_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31545
+    AegisName: A3_SHRINE_GORGON
+    Name: Shrine Gorgon
+    Level: 136
+    Hp: 223700
+    BaseExp: 25080
+    JobExp: 32250
+    Attack: 2502
+    Attack2: 194
+    Defense: 214
+    MagicDefense: 72
+    Str: 173
+    Agi: 149
+    Vit: 123
+    Int: 45
+    Dex: 155
+    Luk: 67
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demon
+    Element: Water
+    ElementLevel: 3
+    WalkSpeed: 200
+    AttackDelay: 1320
+    AttackMotion: 1320
+    DamageMotion: 360
+    Ai: 13
+    Drops:
+      - Item: Shrine_Coral
+        Rate: 3000
+      - Item: Drowned_Prayer_Bead
+        Rate: 800
+      - Item: Tidestone
+        Rate: 300
+      - Item: Shrine_Gorgon_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31546
+    AegisName: A3_TIDE_ORACLE
+    Name: Tide Oracle
+    Level: 137
+    Hp: 181800
+    BaseExp: 19860
+    JobExp: 25600
+    Attack: 2724
+    Attack2: 490
+    Defense: 174
+    MagicDefense: 79
+    Str: 147
+    Agi: 176
+    Vit: 96
+    Int: 89
+    Dex: 202
+    Luk: 91
+    AttackRange: 9
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Fish
+    Element: Water
+    ElementLevel: 3
+    WalkSpeed: 180
+    AttackDelay: 1000
+    AttackMotion: 672
+    DamageMotion: 288
+    Ai: 05
+    Drops:
+      - Item: Drowned_Prayer_Bead
+        Rate: 3000
+      - Item: Shrine_Coral
+        Rate: 800
+      - Item: Tidestone
+        Rate: 300
+      - Item: Tide_Oracle_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31547
+    AegisName: A3_CORAL_COLOSSUS
+    Name: Coral Colossus
+    Level: 138
+    Hp: 249100
+    BaseExp: 28410
+    JobExp: 36510
+    Attack: 2681
+    Attack2: 208
+    Defense: 219
+    MagicDefense: 74
+    Str: 175
+    Agi: 151
+    Vit: 125
+    Int: 48
+    Dex: 157
+    Luk: 69
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Formless
+    Element: Earth
+    ElementLevel: 3
+    WalkSpeed: 250
+    AttackDelay: 988
+    AttackMotion: 864
+    DamageMotion: 288
+    Ai: 05
+    Drops:
+      - Item: Drowned_Prayer_Bead
+        Rate: 3000
+      - Item: Shrine_Coral
+        Rate: 800
+      - Item: Tidestone
+        Rate: 300
+      - Item: Coral_Colossus_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31548
+    AegisName: A3_GORGON_MATRIARCH
+    Name: The Gorgon Matriarch
+    Level: 140
+    Hp: 3339300
+    BaseExp: 202730
+    JobExp: 259820
+    Attack: 3790
+    Attack2: 1292
+    Defense: 233
+    MagicDefense: 139
+    Str: 225
+    Agi: 148
+    Vit: 148
+    Int: 188
+    Dex: 189
+    Luk: 103
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Demon
+    Element: Water
+    ElementLevel: 4
+    WalkSpeed: 200
+    AttackDelay: 768
+    AttackMotion: 768
+    DamageMotion: 336
+    Class: Boss
+    Ai: 21
+    Drops:
+      - Item: Shrine_Coral
+        Rate: 8000
+      - Item: Drowned_Prayer_Bead
+        Rate: 5000
+      - Item: Tidestone
+        Rate: 3000
+      - Item: Gold_Chest_Key
+        Rate: 5000
+      - Item: Oridecon
+        Rate: 2500
+      - Item: Elunium
+        Rate: 2500
+      - Item: Old_Violet_Box
+        Rate: 2000
+      - Item: Gorgons_Gaze
+        Rate: 150
+      - Item: The_Gorgon_Matriarch_Card
+        Rate: 1
+        StealProtected: true
   # Official boss-class monsters that our maps spawn in crowds (4 or more on a map) or that come back within 5 minutes
   # (deploy/test_hunt.py checks the list). They fight like bosses but drop loot like normal monsters, since the boss
   # drop rates, uniques, Warding Seals and catalysts are for the few true mini-bosses (MD_CROWD in src/common/mmo.hpp).

@@ -779,6 +779,11 @@ OnInit:
 	$@AlbCard[63225] = 12;
 	$@AlbCard[63226] = 22;
 	$@AlbCard[63227] = 22;
+	$@AlbCard[63228] = 12;
+	$@AlbCard[63229] = 12;
+	$@AlbCard[63230] = 12;
+	$@AlbCard[63231] = 23;
+	$@AlbCard[63232] = 22;
 	$@AlbCard[63786] = 13;
 	$@AlbCard[63787] = 20;
 	$@AlbCard[63788] = 20;

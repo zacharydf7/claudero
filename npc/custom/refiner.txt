@@ -638,7 +638,7 @@ OnInit:
 	.BandTier = 5;
 	// Each of those bands' stones also costs .StoneMarks Marks from the level after its monsters' highest on
 	// (portal/src/calc/bands.json), so a stone for a band already cleared doesn't take going back there.
-	setarray .StoneLevel, 110, 124, 135;
+	setarray .StoneLevel, 110, 124, 139;
 	.StoneMarks = 12;
 	.Seal = 60056;
 	.SealDust = 150;

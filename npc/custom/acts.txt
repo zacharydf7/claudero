@@ -135,6 +135,11 @@ function	script	F_PiecesLeft	{
 		.@bits = A3Hymns;
 		setarray .@at$, "the Drowned Isle", "Drowned Temple F1", "Drowned Temple F2";
 		break;
+	case 93011:	// The Sanctum Bells
+		.@bits = A3Bells;
+		setarray .@at$, "the northwest of the Rotmire Mangrove", "the southeast of the Stormtide Coast",
+			"the southwest of the Stormtide Coast";
+		break;
 	case 94007:	// the road lanterns
 		.@bits = A4Lanterns;
 		setarray .@at$, "Gallows Heath", "the Weeping Fields", "the Nameless Shore", "Ashen Cathedral F1";
@@ -432,7 +437,7 @@ OnInit:
 	// Act 2). The counts below say how many of each there are, and deploy/test_act_quests.py checks them against
 	// db/import/quest_db.yml.
 	setarray .Main[1], 12, 4, 4, 4, 4;
-	setarray .Side[1], 74, 11, 10, 8, 8;
+	setarray .Side[1], 74, 11, 11, 8, 8;
 	end;
 
 OnCommand:

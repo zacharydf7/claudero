@@ -4018,4 +4018,8 @@ a1_fild08.rsw#bra_fild01.rsw#
 a1_fild08.gat#bra_fild01.gat#
 a1_fild08.gnd#bra_fild01.gnd#
 유저인터페이스\map\a1_fild08.bmp#유저인터페이스\map\bra_fild01.bmp#
+a3_shrine.rsw#iz_dun04.rsw#
+a3_shrine.gat#iz_dun04.gat#
+a3_shrine.gnd#iz_dun04.gnd#
+유저인터페이스\map\a3_shrine.bmp#유저인터페이스\map\iz_dun04.bmp#
 // --- End of custom maps ---

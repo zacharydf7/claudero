@@ -112,6 +112,8 @@ OnInit:
 	setarray .Cost31541, 60417, 15;	// Stormcaller Squid
 	setarray .Cost31542, 60418, 10;	// Old Ironclaw
 	setarray .Cost31543, 60418, 20;	// Wreckmother
+	// a3_shrine: Shrine Coral
+	setarray .Cost31548, 60471, 25;	// The Gorgon Matriarch
 	// a4_fild01: Cleaver Shard, Hallowed Earth, Lantern Wick
 	setarray .Cost31030, 60136, 15;	// Headless Rider
 	setarray .Cost31399, 60134, 10;	// Gallows Shroud

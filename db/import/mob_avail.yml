@@ -1364,6 +1364,16 @@ Body:
     Sprite: KING_DRAMOH
   - Mob: A3_WRECKMOTHER
     Sprite: KRAKEN
+  - Mob: A3_DROWNED_TEMPLAR
+    Sprite: MERMAN
+  - Mob: A3_SHRINE_GORGON
+    Sprite: MEDUSA
+  - Mob: A3_TIDE_ORACLE
+    Sprite: OBEAUNE
+  - Mob: A3_CORAL_COLOSSUS
+    Sprite: STALACTIC_GOLEM
+  - Mob: A3_GORGON_MATRIARCH
+    Sprite: ISIS
   - Mob: A_SEALING_TOTEM
     Sprite: S_EMPEL_1
   - Mob: A1_DEW_DROPLET

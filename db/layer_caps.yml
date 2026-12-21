@@ -20,7 +20,7 @@ Body:
     Class: 30
     Skill: 235
     AtkRate: 40
-    Range: 85
+    Range: 75
     CritDamage: 60
     MagicRace: 60
     MagicSize: 40
@@ -45,7 +45,7 @@ Body:
     Class: 30
     Skill: 235
     AtkRate: 40
-    Range: 85
+    Range: 75
     CritDamage: 60
     MagicRace: 65
     MagicSize: 125
@@ -70,7 +70,7 @@ Body:
     Class: 30
     Skill: 235
     AtkRate: 40
-    Range: 85
+    Range: 75
     CritDamage: 60
     MagicRace: 65
     MagicSize: 125
@@ -189,7 +189,7 @@ Body:
     AccountToughness: 20
   # Tidefall
   - Level: 125
-    Race: 205
+    Race: 210
     Size: 205
     Element: 205
     Class: 30

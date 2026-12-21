@@ -3919,7 +3919,7 @@ uniquecastpos "AM_DEMONSTRATION", 5, @skillx, @skilly;''', exclusive=True),
         kill='callfunc "F_UniqueCharge", 61500, 10, 20, "Toll";', exclusive=True, stats={'Attack': 200}),
     # Wave 1 (PROGRESSION.md, phase 4): three for each core third class, one for each of its top skills. The rare and
     # boss monsters of Emberfall (npc/custom/act1.txt), the Glassfall and the Sealed Tomb (act2.txt) drop them too
-    # (db/import/mob_db.yml).
+    # (db/import/mob_db.yml). Gorgon's Gaze, for the Royal Guard's Shield Press, came later with the Coral Sanctum.
     # Rune Knight
     Unique(61516, "Sealed King's Blade", 1163, 105, ['RK_SONICWAVE'],
            'Sealed in with its king, and just as eager to get out.', fixed('weapon', 'STR', 'AGI') + [
@@ -3965,6 +3965,19 @@ percentheal 2 * .@n, 0;'''),
 	getmapxy(.@map$, .@x, .@y);
 	callfunc "F_UniquePull", @skillx, @skilly, 3, 4 + 4 * callfunc("F_UniqueStep", 61504), .@x, .@y;
 }'''),
+    # The Coral Sanctum (npc/custom/act3.txt): the Gorgon Matriarch's shield, which only she drops.
+    Unique(61566, "Gorgon's Gaze", 2108, 105, ['LG_SHIELDPRESS'],
+           'A mirror that learned to look back.', fixed('shield', 'VIT', 'STR') + [
+        ('Shield Press damage +25%', 'bonus2 bSkillAtk,"LG_SHIELDPRESS",25;'),
+        ('Shield Press turns up to 4 other monsters within 3 cells of its target to stone for 4 seconds or until '
+         'they are hit, once every 6 seconds. Bosses and the Undead are immune', on_skills(['LG_SHIELDPRESS'])),
+    ], step='up to 8 monsters', event='''if (gettimetick(0) >= @gorgon) {
+	@gorgon = gettimetick(0) + 6000;
+	.@n = callfunc("F_UniqueFoes", @skillx, @skilly, 3, 4 + 4 * callfunc("F_UniqueStep", 61566), 0, .@gid,
+		@skilltarget);
+	for (.@i = 0; .@i < .@n; .@i++)
+		sc_start SC_STONE, 4000, 0, 10000, SCSTART_NORATEDEF | SCSTART_NOTICKDEF, .@gid[.@i];
+}''', exclusive=True),
     # Warlock
     Unique(61508, 'Kindled Crown', 2235, 105, ['WL_SOULEXPANSION'],
            'The queen lit it herself, and it never went out.', fixed('head', 'INT', 'DEX') + [

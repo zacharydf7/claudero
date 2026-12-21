@@ -761,6 +761,14 @@ QuestInfoList[93010] = {
 	Summary = "Stormtide Coast"
 }
 
+QuestInfoList[93011] = {
+	Title = "The Sanctum Bells",
+	Description = {
+		"A shrine under the Rotmire Mangrove was shut with three bronze bells, and the tide scattered them: one in the mangrove and two on the Stormtide Coast. Find all three, then return to Tidewatcher Halvard by the coast's waypoint."
+	},
+	Summary = "Tidefall"
+}
+
 -- Act 4's side quests (npc/custom/act4_side.txt)
 QuestInfoList[94001] = {
 	Title = "The Hanged of the Heath",

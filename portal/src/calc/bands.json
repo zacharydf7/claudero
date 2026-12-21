@@ -7,6 +7,6 @@
     { "key": "act5", "name": "Act 5", "minLevel": 87, "maxLevel": 99, "classes": "second", "entry": 31034, "reference": 31045, "boss": 31055 },
     { "key": "emberfall", "name": "Emberfall", "minLevel": 105, "maxLevel": 109, "classes": "third", "entry": 31487, "reference": 31492, "boss": 31503 },
     { "key": "glassfall", "name": "Glassfall", "minLevel": 112, "maxLevel": 123, "classes": "third", "entry": 31505, "reference": 31510, "boss": 31525 },
-    { "key": "tidefall", "name": "Tidefall", "minLevel": 125, "maxLevel": 134, "classes": "third", "entry": 31527, "reference": 31531 }
+    { "key": "tidefall", "name": "Tidefall", "minLevel": 125, "maxLevel": 138, "classes": "third", "entry": 31527, "reference": 31531, "boss": 31548 }
   ]
 }

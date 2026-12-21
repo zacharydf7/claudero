@@ -10,7 +10,8 @@
 //= Grotto (Webwood Ranger, Spider Grotto), The Man-Eater (Big-Game Hunter, Overgrown Ruins), Wanted: Elites (Bounty
 //= Board, daily), Hold the Beacon (Wreckers' Coast), Salvage the Wrecks (Wreck Diver, the coast, Smugglers' Cove and
 //= the Drowned Isle), The Drowned Hymns (Pilgrim, Drowned Isle and Drowned Temple), Venom in the Water (Mirewarden,
-//= Rotmire Mangrove) and The Drowning Song (Tidewatcher, Stormtide Coast)
+//= Rotmire Mangrove), The Drowning Song (Tidewatcher, Stormtide Coast) and The Sanctum Bells (Tidewatcher, the
+//= mangrove and the coast)
 //============================================================
 
 //===== The Antivenom ========================================
@@ -554,7 +555,8 @@ OnInit:
 
 //===== The Drowning Song ====================================
 // The Stormtide Coast (act3.txt), for characters who have beaten the Valkyrie Queen: Tidewatcher Halvard keeps the
-// lookout for Vinehaven's boats, and the coast's sirens have started singing them onto the rocks.
+// lookout for Vinehaven's boats, and the coast's sirens have started singing them onto the rocks. Then he sends
+// characters after the three bells that open the Coral Sanctum (act3.txt).
 
 a3_tide02,72,359,4	script	Tidewatcher Halvard	4_M_SEAMAN,{
 	mes "[Tidewatcher Halvard]";
@@ -590,13 +592,75 @@ a3_tide02,72,359,4	script	Tidewatcher Halvard	4_M_SEAMAN,{
 		getitem 60003, 2;	// Ascension Shard
 		getitem 60005, 1;	// Radiant Shard
 		close;
+	}
+	switch (checkquest(93011)) {
+	case -1:
+		mes "The sirens are quiet, but the song isn't gone. At night I still hear it, low, under the water. It comes " +
+			"from the middle of the Rotmire Mangrove, where an old shrine went under when the sea came back.";
+		mes "Its door was hung with three bronze bells, and the tide tore them loose: one in the mangrove, two along " +
+			"this coast. The door won't open without them.";
+		mes "Find all three. Something down there taught the sirens that song, and I want it to stop for good.";
+		mes "^777777(" + callfunc("F_PowerLine", 130, 135) + ")^000000";
+		next;
+		if (select("I'll find them:Not now") == 2)
+			close;
+		setquest 93011;
+		mes "[Tidewatcher Halvard]";
+		mes "They still glow from inside, the sailors say. Look for a light where no light should be.";
+		close;
+	case 1:
+		if (A3Bells != 7) {
+			mes "You've found " + callfunc("F_BitCount", A3Bells) + " of the 3 bells. Still out there: " +
+				callfunc("F_PiecesLeft", 93011) + ".";
+			close;
+		}
+		completequest 93011;
+		mes "I heard them ring, all three, out over the water. A woman with snakes for hair and her eyes shut, you " +
+			"say? Then the people who built that shrine didn't worship her. They locked her in.";
+		mes "The door will open for the bells now. If you go down, don't look her in the eye.";
+		getexp 3400000, 2600000;
+		Zeny += 100000;
+		close;
 	default:
-		mes "The boats come in safe now. Mostly.";
+		mes "The Gorgon Matriarch is down there. While she's awake, the sea will keep singing.";
 		close;
 	}
 
 OnInit:
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90404) == 2 && checkquest(93010) == -1";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(93010) == 1 && checkquest(93010, HUNTING) == 2";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(93010) == 2 && checkquest(93011) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(93011) == 1 && A3Bells == 7";
 	end;
 }
+
+// The Sanctum Bells: the three bells Tidewatcher Halvard sends characters to find, bits in A3Bells. Finding all three
+// opens the Coral Sanctum (act3.txt).
+-	script	ShrineBell	-1,{
+	.@bit = atoi(strnpcinfo(2));
+	if (checkquest(93011) != 1 || A3Bells & 1 << .@bit) {
+		mes "A bronze bell, half sunk in the mud.";
+		close;
+	}
+	mes "A bronze bell crusted with coral, half sunk in the mud, with a pale light inside it. A woman's face is cast " +
+		"into its side, her hair a knot of snakes and her eyes shut. You scrape the coral away, and it rings once, " +
+		"low and long.";
+	A3Bells |= 1 << .@bit;
+	questinfo_refresh;
+	close2;
+	dispbottom "Shrine bells found: " + callfunc("F_BitCount", A3Bells) + " of 3.";
+	if (A3Bells != 7)
+		dispbottom "Still out there: " + callfunc("F_PiecesLeft", 93011) + ".";
+	end;
+
+OnInit:
+	// A mark over each one still to find while the quest is active (the template itself has no place on a map).
+	if (strnpcinfo(2) != "")
+		questinfo QTYPE_CLICKME, QMARK_PURPLE,
+			"checkquest(93011) == 1 && !(A3Bells & " + (1 << atoi(strnpcinfo(2))) + ")";
+	end;
+}
+
+a3_tide01,89,306,4	duplicate(ShrineBell)	Shrine Bell#0	4_ENERGY_BLUE
+a3_tide02,296,96,4	duplicate(ShrineBell)	Shrine Bell#1	4_ENERGY_BLUE
+a3_tide02,100,100,4	duplicate(ShrineBell)	Shrine Bell#2	4_ENERGY_BLUE

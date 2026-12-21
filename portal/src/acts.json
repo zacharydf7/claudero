@@ -4983,6 +4983,26 @@
      ],
      "items": [],
      "counters": []
+    },
+    {
+     "id": 93011,
+     "title": "The Sanctum Bells",
+     "kind": "side",
+     "daily": false,
+     "giver": "Tidewatcher Halvard",
+     "place": "Stormtide Coast",
+     "area": "Tidefall",
+     "description": "A shrine under the Rotmire Mangrove was shut with three bronze bells, and the tide scattered them: one in the mangrove and two on the Stormtide Coast. Find all three, then return to Tidewatcher Halvard by the coast's waypoint.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A3Bells",
+       "count": 3,
+       "label": "bells",
+       "bits": true
+      }
+     ]
     }
    ],
    "respawns": [
@@ -5464,6 +5484,16 @@
      "minutes": [
       22,
       30
+     ]
+    },
+    {
+     "map": "a3_shrine",
+     "place": "The Coral Sanctum",
+     "mob": 31548,
+     "amount": 1,
+     "minutes": [
+      30,
+      45
      ]
     }
    ]

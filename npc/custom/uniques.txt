@@ -2631,6 +2631,17 @@ function	script	F_UniqueEvent	{
 			callfunc "F_UniquePull", @skillx, @skilly, 3, 4 + 4 * callfunc("F_UniqueStep", 61504), .@x, .@y;
 		}
 		break;
+	case 61566:	// Gorgon's Gaze
+		if (@uniquecast || !@skillcast)
+			break;
+		if (gettimetick(0) >= @gorgon) {
+			@gorgon = gettimetick(0) + 6000;
+			.@n = callfunc("F_UniqueFoes", @skillx, @skilly, 3, 4 + 4 * callfunc("F_UniqueStep", 61566), 0, .@gid,
+				@skilltarget);
+			for (.@i = 0; .@i < .@n; .@i++)
+				sc_start SC_STONE, 4000, 0, 10000, SCSTART_NORATEDEF | SCSTART_NOTICKDEF, .@gid[.@i];
+		}
+		break;
 	case 61508:	// Kindled Crown
 		if (@uniquecast || !@skillcast)
 			break;

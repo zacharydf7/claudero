@@ -1890,4 +1890,5 @@ a1_fild05.rsw#bgm\\evermore_a1_fallowfield_farms.mp3#
 a1_fild06.rsw#bgm\\evermore_a1_mossgate_gardens.mp3#
 a1_fild07.rsw#bgm\\138.mp3#
 a1_fild08.rsw#bgm\\134.mp3#
+a3_shrine.rsw#bgm\\49.mp3#
 // --- End of custom maps ---

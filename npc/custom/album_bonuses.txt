@@ -995,6 +995,11 @@ OnInit:
 	callsub S_Card, 63225, 53, 2, 3, 5, 6, 8, 65, 2, 3, 5, 6, 8, 13, 2, 4, 6, 8, 10, 16, 1, 2, 3, 4, 5;	// Stormcaller Squid Card
 	callsub S_Card, 63226, 77, 2, 3, 5, 6, 8, 80, 2, 3, 5, 6, 8, 8, 1, 2, 3, 4, 5, 28, 1, 2, 3, 4, 5;	// Old Ironclaw Card
 	callsub S_Card, 63227, 14, 1, 2, 3, 4, 5, 16, 1, 2, 3, 4, 5, 108, 2, 3, 5, 6, 8, 131, 1000, 2000, 3000, 4000, 5000;	// Wreckmother Card
+	callsub S_Card, 63228, 13, 3, 5, 8, 10, 13, 53, 1, 2, 3, 4, 5, 51, 1, 2, 3, 4, 5;	// Drowned Templar Card
+	callsub S_Card, 63229, 8, 1, 2, 3, 4, 5, 108, 2, 3, 5, 6, 8, 134, 500, 1000, 1500, 2000, 2500;	// Shrine Gorgon Card
+	callsub S_Card, 63230, 3, 1, 2, 3, 3, 3, 98, 2, 3, 5, 6, 8, 132, 500, 1000, 1500, 2000, 2500;	// Tide Oracle Card
+	callsub S_Card, 63231, 28, 1, 2, 3, 4, 5, 101, 2, 3, 5, 6, 8, 8, 1, 2, 3, 4, 5, 135, 500, 1000, 1500, 2000, 2500;	// Coral Colossus Card
+	callsub S_Card, 63232, 108, 2, 4, 6, 8, 10, 101, 2, 4, 6, 8, 10, 8, 1, 2, 3, 4, 5, 14, 1, 2, 3, 4, 4, 16, 1, 2, 3, 4, 4;	// The Gorgon Matriarch Card
 	callsub S_Card, 63786, 8, 2, 3, 4, 5, 6, 2, 1, 2, 2, 2, 2;	// Withered Willow Card
 	callsub S_Card, 63787, 83, 4, 7, 11, 14, 18, 7, 30, 60, 90, 120, 150;	// Lost Woodsman Card
 	callsub S_Card, 63788, 13, 2, 4, 6, 8, 10, 142, 150, 300, 450, 600, 750;	// Grave Spore Card

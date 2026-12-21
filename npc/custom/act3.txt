@@ -11,7 +11,8 @@
 //= The Tidefall, for third classes who have beaten Act 5 (the Valkyrie Queen, quest 90404, #191): when the Queen
 //= fell, the Drowned Tyrant's sea came back. The Rotmire Mangrove and the Stormtide Coast are the Deep Jungle, rotted
 //= into a mangrove, and the Wreckers' Coast, flooded, with creatures of the swamp and the sea. A tidal portal near the
-//= Deep Jungle's road from Strangler's Path leads in.
+//= Deep Jungle's road from Strangler's Path leads in. A stair in the middle of the mangrove leads down to the Coral
+//= Sanctum, a drowned temple, for those who have found its three bells.
 //============================================================
 
 a3_camp	mapflag	town
@@ -33,6 +34,7 @@ a3_dun02	mapflag	loadevent
 a3_dun03	mapflag	loadevent
 a3_tide01	mapflag	loadevent
 a3_tide02	mapflag	loadevent
+a3_shrine	mapflag	loadevent
 
 //===== Warps ================================================
 // As in the other acts, each warp sits where the original map's own warp was, and exits whose original neighbors
@@ -149,6 +151,19 @@ OnTouch:
 a3_tide01,210,362,0	warp	a3_tide01_fild02	1,1,a3_fild02,210,358
 a3_tide01,373,148,0	warp	a3_tide01_tide02	1,1,a3_tide02,74,363
 a3_tide02,77,366,0	warp	a3_tide02_tide01	1,1,a3_tide01,370,148
+
+// The Coral Sanctum: its stair opens in the middle of the Rotmire Mangrove, for characters who have found its three
+// bells (The Sanctum Bells, act3_side.txt, $@A3Unlock).
+a3_tide01,200,200,0	script	Sunken Stair	WARPNPC,1,1,{
+OnTouch:
+	if (callfunc("F_ActLocked", 3, inarray($@A3Maps$, "a3_shrine"))) {
+		dispbottom "Steps lead down into black water, to a door with three bells carved above it. It won't move.";
+		end;
+	}
+	warp "a3_shrine", 30, 30;
+	end;
+}
+a3_shrine,26,24,0	warp	a3_shrine_tide01	1,1,a3_tide01,200,196
 
 //===== Spawns ===============================================
 // The act's own monsters and bosses are in db/import/mob_db.yml. Chief Ironhide also comes out for a player on his
@@ -351,6 +366,17 @@ a3_tide02,0,0	boss_monster	Stormcaller Squid	31541,1,900000
 a3_tide02,0,0	boss_monster	Old Ironclaw	31542,1,600000
 a3_tide02,0,0	boss_monster	Wreckmother	31543,1,1350000,450000
 
+// The Coral Sanctum (135-140): the temple the sea took back, and what it kept. Drowned Templars and Shrine Gorgons
+// come to their own kind's aid; Templars strike through armor and with water, and Gorgons curse and turn players to
+// stone; Tide Oracles cast Cold Bolt and silence from range; and Coral Colossi strike through armor, stun and turn
+// players to stone. The Gorgon Matriarch waits in the shrine's far corner, turns everyone around her to stone after a
+// moment's warning, and calls Shrine Gorgons when she's hurt.
+a3_shrine,0,0	monster	Drowned Templar	31544,40
+a3_shrine,0,0	monster	Shrine Gorgon	31545,36
+a3_shrine,0,0	monster	Tide Oracle	31546,30
+a3_shrine,0,0	monster	Coral Colossus	31547,30
+a3_shrine,240,232,4,4	boss_monster	The Gorgon Matriarch	31548,1,1800000,900000
+
 //===== Areas ================================================
 // Act 3's areas and waypoints, for the area banners and waypoints in acts.txt.
 
@@ -359,19 +385,22 @@ a3_tide02,0,0	boss_monster	Wreckmother	31543,1,1350000,450000
 
 OnInit:
 	setarray $@A3Maps$, "a3_camp", "a3_fild01", "a3_root01", "a3_root02", "a3_fild02", "a3_fild03", "a3_nest",
-		"a3_fild04", "a3_fild05", "a3_cove", "a3_isle", "a3_dun01", "a3_dun02", "a3_dun03", "a3_tide01", "a3_tide02";
+		"a3_fild04", "a3_fild05", "a3_cove", "a3_isle", "a3_dun01", "a3_dun02", "a3_dun03", "a3_tide01", "a3_tide02",
+		"a3_shrine";
 	setarray $@A3Names$, "Vinehaven", "Strangler's Path", "The Rootdeep F1", "The Rootdeep F2", "Deep Jungle",
 		"Webwood", "Spider Grotto", "Overgrown Ruins", "Wreckers' Coast", "Smugglers' Cove", "Drowned Isle",
-		"Drowned Temple F1", "Drowned Temple F2", "Tyrant's Throne", "Rotmire Mangrove", "Stormtide Coast";
-	setarray $@A3MinLevel, 0, 57, 58, 60, 59, 61, 63, 64, 63, 66, 67, 68, 69, 70, 125, 130;
-	setarray $@A3MaxLevel, 0, 60, 62, 64, 63, 64, 66, 68, 67, 69, 70, 71, 72, 72, 129, 134;
+		"Drowned Temple F1", "Drowned Temple F2", "Tyrant's Throne", "Rotmire Mangrove", "Stormtide Coast",
+		"The Coral Sanctum";
+	setarray $@A3MinLevel, 0, 57, 58, 60, 59, 61, 63, 64, 63, 66, 67, 68, 69, 70, 125, 130, 135;
+	setarray $@A3MaxLevel, 0, 60, 62, 64, 63, 64, 66, 68, 67, 69, 70, 71, 72, 72, 129, 134, 140;
 	// The quest a character must have finished to travel to an area, 0 for none (F_ActLocked in acts.txt): the
-	// Tidefall opens with the Valkyrie Queen's.
-	setarray $@A3Unlock[14], 90404, 90404;
+	// Tidefall opens with the Valkyrie Queen's, and the Coral Sanctum with The Sanctum Bells.
+	setarray $@A3Unlock[14], 90404, 90404, 93011;
 	setarray $@A3WaypointMaps$, "a3_camp", "a3_fild01", "a3_root01", "a3_root02", "a3_fild02", "a3_fild03", "a3_nest",
-		"a3_fild04", "a3_fild05", "a3_cove", "a3_isle", "a3_dun01", "a3_dun02", "a3_dun03", "a3_tide01", "a3_tide02";
-	setarray $@A3WaypointX, 132, 215, 42, 52, 190, 366, 254, 36, 74, 281, 157, 148, 132, 100, 210, 74;
-	setarray $@A3WaypointY, 83, 336, 30, 22, 371, 277, 244, 145, 363, 56, 39, 264, 189, 192, 358, 363;
+		"a3_fild04", "a3_fild05", "a3_cove", "a3_isle", "a3_dun01", "a3_dun02", "a3_dun03", "a3_tide01", "a3_tide02",
+		"a3_shrine";
+	setarray $@A3WaypointX, 132, 215, 42, 52, 190, 366, 254, 36, 74, 281, 157, 148, 132, 100, 210, 74, 30;
+	setarray $@A3WaypointY, 83, 336, 30, 22, 371, 277, 244, 145, 363, 56, 39, 264, 189, 192, 358, 363, 30;
 	end;
 }
 
@@ -393,6 +422,7 @@ a3_dun02,136,186,4	duplicate(Waypoint)	Waypoint#212	1_JOURNEY_STONE_D,3,3
 a3_dun03,104,189,4	duplicate(Waypoint)	Waypoint#213	1_JOURNEY_STONE_D,3,3
 a3_tide01,214,358,4	duplicate(Waypoint)	Waypoint#214	1_JOURNEY_STONE_F,3,3
 a3_tide02,77,361,4	duplicate(Waypoint)	Waypoint#215	1_JOURNEY_STONE_F,3,3
+a3_shrine,28,32,4	duplicate(Waypoint)	Waypoint#216	1_JOURNEY_STONE_D,3,3
 
 //===== Vinehaven ============================================
 // Every service Hunter's Rest has (starter_camp.txt and the files it names), in small groups near the south gate: the

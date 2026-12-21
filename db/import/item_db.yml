@@ -4961,6 +4961,22 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
+  - Id: 60471
+    AegisName: Shrine_Coral
+    Name: Shrine Coral
+    Type: Etc
+    Buy: 1000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60472
+    AegisName: Drowned_Prayer_Bead
+    Name: Drowned Prayer Bead
+    Type: Etc
+    Buy: 1000
+    Weight: 10
+    Flags:
+      BuyingStore: true
   # The Hatter's costumes (npc/custom/hatter.txt): each shows one hat's look over the wearer's real headgear,
   # and the Hatter makes it from a plain copy of that hat.
   - Id: 60137
@@ -12277,6 +12293,79 @@ Body:
       bonus bMatkRate,6;
       bonus2 bSubEle,Ele_Water,15;
       bonus2 bResEff,Eff_Poison,10000;
+  - Id: 63228
+    AegisName: Drowned_Templar_Card
+    Name: Drowned Templar Card
+    Type: Card
+    Buy: 26800
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bBaseAtk,25;
+      bonus2 bAddRace,RC_Fish,10;
+      bonus2 bAddRace,RC_Demon,10;
+  - Id: 63229
+    AegisName: Shrine_Gorgon_Card
+    Name: Shrine Gorgon Card
+    Type: Card
+    Buy: 27000
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,8;
+      bonus2 bSubEle,Ele_Water,15;
+      bonus2 bResEff,Eff_Stone,5000;
+  - Id: 63230
+    AegisName: Tide_Oracle_Card
+    Name: Tide Oracle Card
+    Type: Card
+    Buy: 27200
+    Weight: 10
+    Locations:
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bInt,3;
+      bonus2 bMagicAtkEle,Ele_Water,15;
+      bonus2 bResEff,Eff_Silence,5000;
+  - Id: 63231
+    AegisName: Coral_Colossus_Card
+    Name: Coral Colossus Card
+    Type: Card
+    Buy: 27400
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bDef,10;
+      bonus2 bSubEle,Ele_Earth,15;
+      bonus bMaxHPrate,6;
+      bonus2 bResEff,Eff_Stun,5000;
+  - Id: 63232
+    AegisName: The_Gorgon_Matriarch_Card
+    Name: The Gorgon Matriarch Card
+    Type: Card
+    Buy: 27600
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubEle,Ele_Water,20;
+      bonus2 bSubEle,Ele_Earth,20;
+      bonus bMaxHPrate,10;
+      bonus bAtkRate,4;
+      bonus bMatkRate,4;
   # Uniques: fixed powers on an existing base, with its stats and sprite. They use IDs 61000-61999 (crafting.txt
   # refuses that range), drop unidentified from npc/custom/loot.txt with a server announcement, and show a red pillar.
   # Client names, sprites and descriptions are in client-patch/SystemEN/itemInfo_C.lua.
@@ -25912,6 +26001,30 @@ Body:
       bonus bMaxHP,2000; bonus bMdef,15;
       bonus2 bSkillAtk,"LG_BANISHINGPOINT",20;
       autobonus3 "{}",1000,1,"LG_BANISHINGPOINT","{ callfunc \"F_UniqueEvent\",61504; }";
+  - Id: 61566
+    AegisName: Gorgons_Gaze
+    Name: Gorgon's Gaze
+    Type: Armor
+    Buy: 60000
+    Weight: 1000
+    Defense: 103
+    Slots: 1
+    Jobs:
+      Crusader: true
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 4
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMdef,5;
+      bonus bVit,20; bonus bStr,20;
+      bonus bMaxHP,2000; bonus bMdef,15;
+      bonus2 bSkillAtk,"LG_SHIELDPRESS",25;
+      autobonus3 "{}",1000,1,"LG_SHIELDPRESS","{ callfunc \"F_UniqueEvent\",61566; }";
   - Id: 61508
     AegisName: Kindled_Crown
     Name: Kindled Crown
@@ -64542,6 +64655,56 @@ Body:
       bonus bMaxHP,2000; bonus bMdef,15;
       bonus2 bSkillAtk,"LG_BANISHINGPOINT",20;
       autobonus3 "{}",1000,1,"LG_BANISHINGPOINT","{ callfunc \"F_UniqueEvent\",61504; }";
+  - Id: 685662
+    AegisName: Gorgons_Gaze_S2
+    Original: Gorgons_Gaze
+    Name: Gorgon's Gaze
+    Type: Armor
+    Buy: 60000
+    Weight: 1000
+    Defense: 103
+    Jobs:
+      Crusader: true
+    Slots: 2
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 4
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMdef,5;
+      bonus bVit,20; bonus bStr,20;
+      bonus bMaxHP,2000; bonus bMdef,15;
+      bonus2 bSkillAtk,"LG_SHIELDPRESS",25;
+      autobonus3 "{}",1000,1,"LG_SHIELDPRESS","{ callfunc \"F_UniqueEvent\",61566; }";
+  - Id: 685663
+    AegisName: Gorgons_Gaze_S3
+    Original: Gorgons_Gaze
+    Name: Gorgon's Gaze
+    Type: Armor
+    Buy: 60000
+    Weight: 1000
+    Defense: 103
+    Jobs:
+      Crusader: true
+    Slots: 3
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 4
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMdef,5;
+      bonus bVit,20; bonus bStr,20;
+      bonus bMaxHP,2000; bonus bMdef,15;
+      bonus2 bSkillAtk,"LG_SHIELDPRESS",25;
+      autobonus3 "{}",1000,1,"LG_SHIELDPRESS","{ callfunc \"F_UniqueEvent\",61566; }";
   - Id: 685081
     AegisName: Kindled_Crown_S1
     Original: Kindled_Crown
@@ -86232,6 +86395,89 @@ Body:
       bonus bMatkRate,7;
       bonus2 bSubEle,Ele_Water,18;
       bonus2 bResEff,Eff_Poison,10000;
+  - Id: 73228
+    AegisName: Foil_Drowned_Templar_Card
+    Name: Foil Drowned Templar Card
+    Original: Drowned_Templar_Card
+    Type: Card
+    Buy: 26800
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bBaseAtk,30;
+      bonus2 bAddRace,RC_Fish,12;
+      bonus2 bAddRace,RC_Demon,12;
+  - Id: 73229
+    AegisName: Foil_Shrine_Gorgon_Card
+    Name: Foil Shrine Gorgon Card
+    Original: Shrine_Gorgon_Card
+    Type: Card
+    Buy: 27000
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHPrate,9;
+      bonus2 bSubEle,Ele_Water,18;
+      bonus2 bResEff,Eff_Stone,6000;
+  - Id: 73230
+    AegisName: Foil_Tide_Oracle_Card
+    Name: Foil Tide Oracle Card
+    Original: Tide_Oracle_Card
+    Type: Card
+    Buy: 27200
+    Weight: 10
+    Locations:
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bInt,4;
+      bonus2 bMagicAtkEle,Ele_Water,18;
+      bonus2 bResEff,Eff_Silence,6000;
+  - Id: 73231
+    AegisName: Foil_Coral_Colossus_Card
+    Name: Foil Coral Colossus Card
+    Original: Coral_Colossus_Card
+    Type: Card
+    Buy: 27400
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bDef,12;
+      bonus2 bSubEle,Ele_Earth,18;
+      bonus bMaxHPrate,7;
+      bonus2 bResEff,Eff_Stun,6000;
+  - Id: 73232
+    AegisName: Foil_The_Gorgon_Matriarch_Card
+    Name: Foil The Gorgon Matriarch Card
+    Original: The_Gorgon_Matriarch_Card
+    Type: Card
+    Buy: 27600
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Water,24;
+      bonus2 bSubEle,Ele_Earth,24;
+      bonus bMaxHPrate,12;
+      bonus bAtkRate,5;
+      bonus bMatkRate,5;
   - Id: 73786
     AegisName: Foil_Withered_Willow_Card
     Name: Foil Withered Willow Card
@@ -100376,6 +100622,71 @@ Body:
       bonus2 bSubRace,RC_Plant,21;
       bonus bMaxHPrate,11;
       bonus bUnbreakableArmor;
+  - Id: 83228
+    AegisName: Elite_Drowned_Templar_Card
+    Name: Elite Drowned Templar Card
+    Original: Drowned_Templar_Card
+    Type: Card
+    Buy: 26800
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bBaseAtk,35;
+      bonus2 bAddRace,RC_Fish,14;
+      bonus2 bAddRace,RC_Demon,14;
+  - Id: 83229
+    AegisName: Elite_Shrine_Gorgon_Card
+    Name: Elite Shrine Gorgon Card
+    Original: Shrine_Gorgon_Card
+    Type: Card
+    Buy: 27000
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,11;
+      bonus2 bSubEle,Ele_Water,21;
+      bonus2 bResEff,Eff_Stone,7000;
+  - Id: 83230
+    AegisName: Elite_Tide_Oracle_Card
+    Name: Elite Tide Oracle Card
+    Original: Tide_Oracle_Card
+    Type: Card
+    Buy: 27200
+    Weight: 10
+    Locations:
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,5;
+      bonus2 bMagicAtkEle,Ele_Water,21;
+      bonus2 bResEff,Eff_Silence,7000;
+  - Id: 83231
+    AegisName: Elite_Coral_Colossus_Card
+    Name: Elite Coral Colossus Card
+    Original: Coral_Colossus_Card
+    Type: Card
+    Buy: 27400
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDef,14;
+      bonus2 bSubEle,Ele_Earth,21;
+      bonus bMaxHPrate,8;
+      bonus2 bResEff,Eff_Stun,7000;
   - Id: 83786
     AegisName: Elite_Withered_Willow_Card
     Name: Elite Withered Willow Card
