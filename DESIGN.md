@@ -1491,10 +1491,10 @@ Not built yet; noted so they aren't lost, and to be fleshed out over time.
   how a signature skill plays (more damage, a shorter cast or cooldown, another element, or a skill cast along with
   it) or that grant a skill from another job, so two players of one job can play it differently.
 
-### Nightmare and Hell maps
+### Dread and Hell maps
 
 Difficulty as places rather than a game-wide setting: harder versions of familiar maps, such as Prontera Field
-(Nightmare) or Payon Dungeon (Hell), so maps players outgrew become worth revisiting, as in Diablo 2.
+(Dread) or Payon Dungeon (Hell), so maps players outgrew become worth revisiting, as in Diablo 2.
 
 - Permanent copies, shared and always open with normal respawns. The client needs files for every map name, so the
   client patch would ship copies of the chosen maps' files (and minimaps and display names) under new names. Private
@@ -1503,21 +1503,21 @@ Difficulty as places rather than a game-wide setting: harder versions of familia
   map setting (a server change) that multiplies the HP, damage and DEF of everything on the map; and more elites with
   more modifiers.
 - New spawns are the fun part:
-  - Themed corruption: an overgrown Prontera Field (Nightmare) with Mandragoras, Floras and Hunter Flies among buffed
+  - Themed corruption: an overgrown Prontera Field (Dread) with Mandragoras, Floras and Hunter Flies among buffed
     Porings, or Payon Dungeon (Hell) as a necropolis whose undead bring their own spellcasters.
-  - Corrupted versions of monsters (a Nightmare Poring) as new monster entries that reuse existing sprites, with
+  - Corrupted versions of monsters (a Dread Poring) as new monster entries that reuse existing sprites, with
     their own stats, element and skills; the client patch adds their names and sprites.
   - Immunities like Diablo 2's Hell, which RO already has: monsters with level 4 elements (Ghost 4 shrugs off
     Neutral, Fire 4 ignores Fire), forcing a second damage type or a weapon swap. Elemental bonuses matter more.
   - A named champion roaming the map, rare MVP spawns, and invasions: an announced pack from another region.
 - Experience and loot scale with the difficulty: the per-map bexp and jexp settings for experience (say 150% in
-  Nightmare and 250% in Hell); loot.txt reading the map's difficulty for higher chances, a higher gear tier (a fifth
+  Dread and 250% in Hell); loot.txt reading the map's difficulty for higher chances, a higher gear tier (a fifth
   tier with bigger ranges in Hell), more bonuses per item and uniques and sets that drop only there; and a server
   change to scale monsters' own drop lists, cards included, on those maps.
 - Hell versions of low-level maps scaled to levels 85 to 99, so Prontera Field (Hell) is endgame content.
 - Reached through a rift NPC or portal on the normal map, unlocked or just labeled with a recommended level.
 - A start: five or six iconic maps along the leveling path (Prontera Field, Payon Dungeon, the Orc Village or Geffen
-  fields, Glast Heim), each with Nightmare and Hell versions, with hand-made spawn lists before any automatic
+  fields, Glast Heim), each with Dread and Hell versions, with hand-made spawn lists before any automatic
   scaling.
 - Open questions: open at any level or unlocked; whether death in Hell costs more; a few showcase maps or eventually
   every major one.
@@ -1574,9 +1574,9 @@ in depth; a few starting points:
   Each share of a Waystone chest uses one while any are left: twice the draws and finds, plus a cache the player picks
   (a top-tier weapon, armor piece or accessory with 3 or 4 bonuses, a charm, a card of the run's monsters, or rare
   shards). The Star Atlas can save the charges for harder runs.
-- The Nightmare guardian and Honors (npc/custom/waystones.txt and honors.txt, ENDGAME.md sections 5 and 8): once an
-  account has cleared Tier 5, a Tier 5 Waystone can call Dreadmare, a guardian that calls monsters, raises Nightmare
-  Shards that mend it and enrages. Killing it is recorded for the account and earns the first Honor, Nightmare's Bane,
+- The Dread guardian and Honors (npc/custom/waystones.txt and honors.txt, ENDGAME.md sections 5 and 8): once an
+  account has cleared Tier 5, a Tier 5 Waystone can call Dreadmare, a guardian that calls monsters, raises Dread
+  Shards that mend it and enrages. Killing it is recorded for the account and earns the first Honor, Dread's Bane,
   an account-wide bonus for characters at Paragon; @honors lists the Honors.
 - Collections (npc/custom/collections.txt): an account-wide log of the uniques, set items and monster cards found,
   each logged the first time a character carries or wears it. Each new entry pays Marks (3 for a unique or set item,

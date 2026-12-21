@@ -1741,7 +1741,7 @@
 1638,Cecil Damon@NPC_CRITICALSLASH,attack,170,1,1000,0,5000,yes,target,always,0,,,,,,,
 1638,Cecil Damon@NPC_STUNATTACK,attack,179,5,1000,0,5000,yes,target,always,0,,,,,,,
 1638,Cecil Damon@NPC_WINDATTACK,attack,187,5,1000,0,5000,yes,target,always,0,,,,,,,
-// The Nightmare guardian (npc/custom/waystones.txt).
+// The Dread guardian (npc/custom/waystones.txt).
 31424,Dreadmare@NPC_DARKNESSATTACK,attack,190,5,1000,500,5000,no,target,always,0,,,,,,6,
 31424,Dreadmare@NPC_SLEEPATTACK,attack,182,3,800,0,5000,yes,target,always,0,,,,,,,
 31424,Dreadmare@NPC_HALLUCINATION,attack,207,1,500,0,10000,yes,target,always,0,,,,,,,

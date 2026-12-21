@@ -1570,8 +1570,8 @@ test("records_ShouldListParagonLevelsAndWaystoneClears_WhenGivenRecords", async 
   assert.match(body, /2\. <img[^>]*><strong>Middle<\/strong>[\s\S]*?Sniper, Ascendancy level 16<\/span>/);
   assert.match(body, /3\. <img[^>]*><strong>Second<\/strong>[\s\S]*?High Wizard, Ascendancy level 12<\/span>/);
   assert.doesNotMatch(body, /Newcomer/);
-  assert.match(body, /1\. <img[^>]*><strong>Slayer<\/strong>[\s\S]*best clear Tier 5, Nightmare guardian slain 3 times/);
-  assert.match(body, /2\. <img[^>]*><strong>Lucky<\/strong>[\s\S]*best clear Tier 5, Nightmare guardian slain once/);
+  assert.match(body, /1\. <img[^>]*><strong>Slayer<\/strong>[\s\S]*best clear Tier 5, Dread guardian slain 3 times/);
+  assert.match(body, /2\. <img[^>]*><strong>Lucky<\/strong>[\s\S]*best clear Tier 5, Dread guardian slain once/);
   assert.match(body, /3\. <img[^>]*><strong>Climber<\/strong>[\s\S]*best clear Tier 3<\/span>/);
 });
 
@@ -2075,7 +2075,7 @@ test("characters_ShouldShowWhatTheAccountHasDone_WhenItHasProgress", async () =>
   assert.match(body, /<strong>Act 1:<\/strong> 2 of 3 areas found,\s+1 of 2 waypoints\./);
   assert.match(body, /<span class="muted">Hunter&#39;s Rest, Rotwood Den<\/span>/);
   assert.match(body, /<a href="\/adventures">Ventures<\/a>:<\/strong> 3 of 10\s+stars, 1 of 2 cleared\./);
-  assert.match(body, /<strong>Waystones:<\/strong> best clear Tier 3, Nightmare guardian slain once\./);
+  assert.match(body, /<strong>Waystones:<\/strong> best clear Tier 3, Dread guardian slain once\./);
   assert.match(body, /<strong>Fortune charges:<\/strong> 6 of\s+42, saved for later\./);
   assert.match(body, /<strong>Marks:<\/strong> 1,500\./);
   assert.match(body, /<strong>Time played:<\/strong> 2h 5m\./);
@@ -3338,7 +3338,7 @@ test("bonuses_ShouldTotalEachSourceAndAddThePickedCharactersOwn_WhenSignedIn", a
   const cookie = await signIn();
   const you = store.accounts[0].accountId;
   store.characters = [{ ...CHARACTER, accountId: you }, { ...CHARACTER, accountId: you, charId: 150001, name: "Bo" }];
-  // Suyin is at Paragon with a point in STR +1, and the account has Nightmare's Bane.
+  // The first character is at Paragon with a point in STR +1, and the account has Dread's Bane.
   store.paragon = [atParagon({ accountId: you, charId: 150000, name: "Suyin", classId: 4010, level: 3,
     power: null, ranks: [1] })];
   store.accountNumberVars.set(you, new Map([["#LegacyLv", [12]], ["#LegacyXP", [100]], ["#Mastery", [2]],

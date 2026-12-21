@@ -26,7 +26,7 @@ BUDGET = 180
 
 # Each feat: the condition, on the attached account's variables, that says it's done, and how the player earns it.
 FEATS = {
-    'nightmare_guardian': ('#WayGuardian > 0', 'Kill the Nightmare guardian, Dreadmare, in a Tier 5 Waystone run '
+    'dread_guardian': ('#WayGuardian > 0', 'Kill the Dread guardian, Dreadmare, in a Tier 5 Waystone run '
                            "(the Star Atlas offers the fight once you've cleared Tier 5)"),
 }
 
@@ -42,6 +42,6 @@ class Honor:
 
 
 HONORS = [
-    Honor(1, "Nightmare's Bane", 'Damage and magic damage against Boss monsters +5%', 'nightmare_guardian',
+    Honor(1, "Dread's Bane", 'Damage and magic damage against Boss monsters +5%', 'dread_guardian',
           'bonus2 bAddClass,Class_Boss,5; bonus2 bMagicAddClass,Class_Boss,5;'),
 ]

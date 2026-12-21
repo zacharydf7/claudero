@@ -11487,7 +11487,7 @@ Body:
       bonus bStr,3;
       bonus bBaseAtk,20;
       bonus bAspdRate,3;
-  # The Nightmare guardian's card (mob_db.yml, waystones.txt).
+  # The Dread guardian's card (mob_db.yml, waystones.txt).
   - Id: 63170
     AegisName: Dreadmare_Card
     Name: Dreadmare Card

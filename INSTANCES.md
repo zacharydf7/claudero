@@ -319,7 +319,7 @@ the most replayable Venture, so it belongs at 99, where people replay.
 - **Empowered** is the same Venture at a Waystone tier (1 to 15), using F_WayScale. The tiers unlock with the
   account's Waystone progress, so there's one difficulty ladder for the whole endgame, not a second one.
 - **Each band changes how it plays,** as the brief prefers to bigger numbers alone:
-  - Nightmare (tiers 1 to 5): one extra stage or more elite packs, written for that Venture.
+  - Dread (tiers 1 to 5): one extra stage or more elite packs, written for that Venture.
   - Hell (tiers 6 to 10): a new boss phase and an optional boss.
   - Inferno (tiers 11 to 15): an affliction on the map and the Empowered chase drop at its best rate.
 - **Modifiers:** an Empowered Venture can take Waystone modifiers from a Waystone item used at its entrance, so the
@@ -402,7 +402,7 @@ An extension of Map Stars, not a new system. Each Venture has five stars:
 1. Clear it.
 2. Find its secret (a hidden room, an optional boss, a switch).
 3. Finish its optional objective (save every soldier, leave the Mines at level five, break every crystal).
-4. Clear it Empowered in the Nightmare band.
+4. Clear it Empowered in the Dread band.
 5. A challenge written for it (the Feast without letting the King eat, the Caravan without the camel dropping below
    half HP).
 
@@ -493,7 +493,7 @@ objective is beating the Tyrant, and the challenge is beating him with no drill 
 uniques, 3% each: Deepdelver's Lamp (a hat whose wearer digs in against knockback when hit), the Seamfinder Ring
 (attacks cast Heaven's Drive) and the Cave-In Shroud (kills bring the ceiling down as Earth Spike).
 
-Both Ventures have their Empowered versions, in the Nightmare band only for now, since Waystones stop at Tier 5. A
+Both Ventures have their Empowered versions, in the Dread band only for now, since Waystones stop at Tier 5. A
 character who could open Waystones at the Star Atlas picks "Go in Empowered" at the entrance and a tier up to one past
 the account's best Waystone clear, as the Atlas sells them. The run's monsters are raised to the tier as a Waystone's
 are (F_WayScale), kills top up the party's experience the same way, and the chest is Act 5's with a Waystone's extras

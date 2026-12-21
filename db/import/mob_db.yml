@@ -21085,10 +21085,10 @@ Body:
         StealProtected: true
       - Item: Warlords_Claymore
         Rate: 100
-  # The Nightmare guardian (npc/custom/waystones.txt, F_WayGuardian): the boss at the end of the Waystones' Nightmare
+  # The Dread guardian (npc/custom/waystones.txt, F_WayGuardian): the boss at the end of the Waystones' Dread
   # band, faced at the Star Atlas with a Tier 5 Waystone. The run raises it to the tier's level (F_WayScale). It
   # puts its foes to sleep and makes them see things, strikes with shadow and breathes darkness (mob_skill_db.txt);
-  # the run's script calls its servants, raises the Nightmare Shards that mend it and enrages it.
+  # the run's script calls its servants, raises the Dread Shards that mend it and enrages it.
   - Id: 31424
     AegisName: WAY_DREADMARE
     Name: Dreadmare
@@ -21140,10 +21140,10 @@ Body:
       - Item: Dreadmare_Card
         Rate: 1
         StealProtected: true
-  # The Nightmare Shards that Dreadmare raises at half its HP: they don't move or fight, and mend it while they last.
+  # The Dread Shards that Dreadmare raises at half its HP: they don't move or fight, and mend it while they last.
   - Id: 31425
     AegisName: WAY_NIGHTMARE_SHARD
-    Name: Nightmare Shard
+    Name: Dread Shard
     Level: 99
     Hp: 21300
     Attack: 1

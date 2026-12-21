@@ -1030,7 +1030,7 @@ Body:
   # The rare monster of the Einherjar Forge (mob_db.yml).
   - Mob: A5_EINHERJAR_WARLORD
     Sprite: NAGHT_SIEGER
-  # The Nightmare guardian and its shards (mob_db.yml).
+  # The Dread guardian and its shards (mob_db.yml).
   - Mob: WAY_DREADMARE
     Sprite: NIGHTMARE_TERROR
   - Mob: WAY_NIGHTMARE_SHARD

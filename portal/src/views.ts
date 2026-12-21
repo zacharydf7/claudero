@@ -972,10 +972,10 @@ export function earnedStars(record: VentureRecord | undefined) {
   return (record?.stars ?? 0) | (record?.clears ? 1 : 0);
 }
 
-/** "best clear Tier 5, Nightmare guardian slain 3 times": an account's Waystone records. */
+/** "best clear Tier 5, Dread guardian slain 3 times": an account's Waystone records. */
 export function waystoneText(bestTier: number, guardianKills: number) {
   return `best clear Tier ${bestTier}${guardianKills === 0 ? ""
-    : `, Nightmare guardian slain ${guardianKills === 1 ? "once" : `${count(guardianKills)} times`}`}`;
+    : `, Dread guardian slain ${guardianKills === 1 ? "once" : `${count(guardianKills)} times`}`}`;
 }
 
 /** A Venture's card, with the account's stars and records when `signedIn`, and its boss's `picture` from the game. */

@@ -84,11 +84,11 @@ often.
 any: it gives twice as many finds and adds a cache of the kind you pick, such as a weapon, a card or shards. To keep
 them for later, choose **Save my Fortune charges for later** at the Atlas.
 
-## The Nightmare guardian
+## The Dread guardian
 
-Once your account has cleared Tier 5, you can use a Tier 5 Waystone to face Dreadmare, the Nightmare guardian, instead
-of the run's objective: choose **Face the Nightmare guardian with it** when the Atlas opens it. At 75% of its HP it
-calls the run's monsters. At 50% it raises four Nightmare Shards, each healing it until broken. At 25% it calls more
+Once your account has cleared Tier 5, you can use a Tier 5 Waystone to face Dreadmare, the Dread guardian, instead
+of the run's objective: choose **Face the Dread guardian with it** when the Atlas opens it. At 75% of its HP it
+calls the run's monsters. At 50% it raises four Dread Shards, each healing it until broken. At 25% it calls more
 monsters and gets faster. Its chest's EXP is doubled, it always gives a Tier 5 Waystone back, and beating it earns your
 account an Honor.
 

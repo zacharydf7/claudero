@@ -255,7 +255,7 @@ Honors will need tuning for as long as the endgame grows, so changing one should
 - **Built (phase 1): the first Honor.** deploy/honors/spec.py holds the table, the slot settings and the budget;
   deploy/honors/build.py writes npc/custom/honors_data.txt, and npc/custom/honors.txt grants Honors when their feat
   is done (and at login, for feats done before), applies them on characters at Paragon and lists them with @honors.
-  Nightmare's Bane (damage and magic damage against Boss monsters +5%) comes from killing the Nightmare guardian.
+  Dread's Bane (damage and magic damage against Boss monsters +5%) comes from killing the Dread guardian.
   Until slots are built, every earned Honor applies, and a test keeps the table within the starting three. Renown
   and conveniences wait for more Honors.
 
@@ -275,14 +275,14 @@ It's never a setting that follows them around.
 
 ### Three bands, numbered tiers
 
-Five named difficulties (Normal, Nightmare, Hell, Inferno, Ascendant) would mean five versions of everything to
+Five named difficulties (Normal, Dread, Hell, Inferno, Ascendant) would mean five versions of everything to
 balance. Instead, difficulty is a Waystone tier from 1 to 15, grouped in three named bands, with the World Root's
 depths and the pinnacle bosses' Torment levels as open-ended difficulty above them:
 
 | Band | Tiers | Unlocked by | What changes beyond bigger numbers |
 |---|---|---|---|
-| Nightmare | 1-5 | Beating Act 5 with a character that has Paragon | More elites; monsters from several families mixed; corrupted monster variants (a Nightmare Poring) that reuse existing sprites |
-| Hell | 6-10 | Killing the Nightmare guardian | Elites with three or more modifiers; packs whose element resists one damage type (never fully immune; see below); MVPs as map bosses; monsters that cast |
+| Dread | 1-5 | Beating Act 5 with a character that has Paragon | More elites; monsters from several families mixed; corrupted monster variants (a Dread Poring) that reuse existing sprites |
+| Hell | 6-10 | Killing the Dread guardian | Elites with three or more modifiers; packs whose element resists one damage type (never fully immune; see below); MVPs as map bosses; monsters that cast |
 | Inferno | 11-15 | Killing the Hell guardian | Afflictions on the whole map (no natural regen, cursed ground, darkness that cuts sight); champion packs with an MVP's skills; Ancient uniques drop more |
 
 The unlocks are account-wide, so an alt with Paragon can start at the account's highest band. Each band raises
@@ -302,11 +302,11 @@ RO's elements make immunity a build-killer: a Fire 4 pack shrugs off a Fire-only
 
 ### The Hot Zone: shared open-world endgame
 
-Permanent Nightmare and Hell copies of open maps would need client files for every copy, and they'd split a small
+Permanent Dread and Hell copies of open maps would need client files for every copy, and they'd split a small
 population across many maps. The Memory Rift maps already exist as copies. Each day one rift map becomes the **Hot
 Zone**: its monsters are lifted to endgame strength, with more EXP and drops and a chest that its own kills fill.
 It's announced at midnight and shown in @endgame. This needs a server change, a multiplier for monster strength on
-the map, which is the "custom map setting" already in DESIGN.md's Nightmare and Hell idea. It gives friends a shared
+the map, which is the "custom map setting" already in DESIGN.md's Dread and Hell idea. It gives friends a shared
 place to meet without anyone having to schedule it.
 
 ### Scaling rules
@@ -505,9 +505,9 @@ than inventing an "ultimate" boss, and it never runs out.
 - SP-draining auras.
 - Optional side objectives that weaken the boss.
 
-**Built (phase 1): the Nightmare guardian.** Dreadmare (db/import/mob_db.yml, on the Nightmare Terror's sprite) is
+**Built (phase 1): the Dread guardian.** Dreadmare (db/import/mob_db.yml, on the Nightmare Terror's sprite) is
 faced at the Star Atlas with a Tier 5 Waystone once the account has cleared Tier 5, so the Waystone's map and
-modifiers apply (F_WayGuardian in npc/custom/waystones.txt). It calls the run's monsters at 75%, raises four Nightmare
+modifiers apply (F_WayGuardian in npc/custom/waystones.txt). It calls the run's monsters at 75%, raises four Dread
 Shards at 50% that mend it until broken (the healing crystals above), and enrages at 25%. Its chest doubles the EXP
 and always gives a Tier 5 Waystone, and each share records the kill for the account (#WayGuardian, with the classes
 that made it in #WayGuardianJob$ for the class Honors) and earns the first Honor. It drops its own card. Mythic
@@ -710,7 +710,7 @@ Hell's immunity rule and the optional immune packs mean no element build is lock
 - **Encounters.** The #44 encounter system already planned (shrines, cursed chests, mimics, kill streaks, session
   summaries, hunt chains) is the endgame's source of surprises. Its endgame additions:
   - **Gilded Poring:** a fleeing treasure monster that drops a Vault Waystone if caught before it escapes.
-  - **Nemesis:** the monster that last killed a character in Nightmare or harder returns, named, in its later
+  - **Nemesis:** the monster that last killed a character in Dread or harder returns, named, in its later
     Waystones, gaining a modifier for each further kill and paying more when finally beaten.
   - **Rare boss clues** that lead to a Sigil.
 - **Breaches, the events.** Elites at Hell and above sometimes drop a Breach Stone. Using one on any field opens a
@@ -732,8 +732,8 @@ stops at 88:
 
 | Stage | Marks of the stage | Roughly |
 |---|---|---|
-| Entry | First Paragon level, Nightmare open, first Waystones, Honors switched on | Week 1 |
-| Established | Paragon 50, a working build, Waystone tier 5, the Nightmare guardian, first Sigils | Weeks 2 to 6 |
+| Entry | First Paragon level, Dread open, first Waystones, Honors switched on | Week 1 |
+| Established | Paragon 50, a working build, Waystone tier 5, the Dread guardian, first Sigils | Weeks 2 to 6 |
 | Advanced | Hell band, Empowered MVPs, Codex ranks, depth 50, Paragon 100 and a class keystone | Months 2 to 4 |
 | Pinnacle | Inferno, Uber pairs, first pinnacle kill, Ancient uniques, depth 100 | Months 4 to 8 |
 | Aspirational | Torment levels, mythics, depth records, Codex rank 5s, Paragon 200 and beyond, more classes at 99 | Open-ended |
@@ -786,7 +786,7 @@ depth, records, more classes and rare drops.
 |---|---|---|
 | A raised level cap | Done with Renewal (#171) | Third classes reach 200 and fourth 275; Paragon runs beside them (section 4) |
 | Five named difficulty tiers | Merge into three bands plus tiers | Fewer versions to balance; Torment and depth cover the top end |
-| Permanent Nightmare and Hell copies of maps | Replace with instances and the Hot Zone | Client files for every copy; it splits a small population |
+| Permanent Dread and Hell copies of maps | Replace with instances and the Hot Zone | Client files for every copy; it splits a small population |
 | Timed Rifts as a mode | Merge into Waystones | A Timed Rift objective is enough; a separate mode would push everyone toward speed builds |
 | Treasure Vaults as a system | Merge into Waystones | Vault Waystones |
 | Boss Gauntlets as a system | Merge into the Sanctum | Gauntlet Sigils |
@@ -848,17 +848,17 @@ it adds to them, and the order between them is the owners' call (section 22).
 
 - **Paragon levels 1 to 50** (88 since #184). The five paths, no keystones yet, and @paragon (@ascendancy since #184).
   Rested XP and Paragon wake were retired with #171.
-- **The Star Atlas opens Waystone tiers 1 to 5 (Nightmare)** on about a dozen maps: Act 4 and Act 5 maps plus the
+- **The Star Atlas opens Waystone tiers 1 to 5 (Dread)** on about a dozen maps: Act 4 and Act 5 maps plus the
   six rift maps. It uses the existing four objectives plus Rift, eight modifiers, a map boss, and a chest built from
   the act instances' reward pools raised to the tier. Shards and catalysts work on Waystones.
 - **Each map's Waystone carries that map's own uniques** at three times the rate. This is target farming from day
   one.
 - **Fortune charges.**
 - **Recommended attack and defense power** for each tier, at the Atlas.
-- **The Nightmare guardian** at tier 5. Killing it is recorded and earns the first Honor, so Hell has something to
+- **The Dread guardian** at tier 5. Killing it is recorded and earns the first Honor, so Hell has something to
   unlock when it arrives.
 - **Portal pages** for Paragon and best tiers. Built: the portal's Records page (/records) lists the top 50 Paragon
-  levels and the top 50 accounts by best Waystone tier and Nightmare guardian kills, each account under its
+  levels and the top 50 accounts by best Waystone tier and Dread guardian kills, each account under its
   highest-Paragon character's name and never its login. The Ascendancy page shows the signed-in account's characters:
   level, the base level that brings the next one and the points on each board node, whose text deploy/paragon/build.py
   copies from paragon.txt into portal/src/paragon.json.
@@ -933,7 +933,7 @@ Phase 1 is sized so it can ship and be tuned before anything else depends on it:
   - Fortune
   - the power recommendations
 - **Monsters:** one custom guardian (a clone of an existing sprite with its own skills and phases), and corrupted
-  variants of a few families for Nightmare (not built).
+  variants of a few families for Dread (not built).
 - **Portal:** a Paragon and records page.
 - **Tests:** Paragon's power at 50 checked against the budget through deploy/power; a dry load; a test that a
   Waystone's options give the run its tier and modifiers.

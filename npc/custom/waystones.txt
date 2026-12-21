@@ -11,7 +11,7 @@
 //=   corrupted Waystone's map option has the value 2.
 //= - The Atlas works a Waystone from the bag with shards and catalysts, as the Artisan works gear (S_Work). A
 //=   catalyst brings monsters of its race or element that drop cards ($@WayCatMob<catalyst>) into the run.
-//= - Once the account has cleared Tier 5, a Tier 5 Waystone can call the Nightmare guardian in place of the run's
+//= - Once the account has cleared Tier 5, a Tier 5 Waystone can call the Dread guardian in place of the run's
 //=   objective (F_WayGuardian). Its kill earns the first Honor (honors.txt).
 //= - The Atlas uses up a Waystone for each run. It always opens a plain Tier 1 for free, and sells a plain Waystone
 //=   of any tier up to one past the account's best clear (#WayBest) for Marks.
@@ -40,8 +40,8 @@ OnInit:
 	setarray $@WayModLow,  20, 20, 15, 10, 15, 20, 15, 10;
 	setarray $@WayModHigh, 50, 60, 40, 25, 40, 50, 40, 15;
 	$@WayPrice = 10;	// Marks per tier for a plain Waystone
-	$@WayGuardian = 31424;	// Dreadmare, the Nightmare guardian (F_WayGuardian)
-	$@WayShard = 31425;	// its Nightmare Shards
+	$@WayGuardian = 31424;	// Dreadmare, the Dread guardian (F_WayGuardian)
+	$@WayShard = 31425;	// its Dread Shards
 	end;
 }
 
@@ -439,19 +439,19 @@ S_Pack:
 	return;
 }
 
-// The Nightmare guardian (ENDGAME.md, section 8), faced with a Tier 5 Waystone once the account has cleared Tier 5:
+// The Dread guardian (ENDGAME.md, section 8), faced with a Tier 5 Waystone once the account has cleared Tier 5:
 // Dreadmare ($@WayGuardian) comes as the run's boss (F_DeepBoss), raised like the run's monsters and with the boss's
 // party scaling, and the chest's EXP is doubled. At 75% of its HP it calls the run's monsters. At 50% it raises four
-// Nightmare Shards around it ('Shard), and each mends it by 1% of its HP every 2 seconds until broken. At 25% it
+// Dread Shards around it ('Shard), and each mends it by 1% of its HP every 2 seconds until broken. At 25% it
 // calls more monsters and moves and attacks faster. Only Dreadmare carries the run's label, so any "dead" is its.
 function	script	F_WayGuardian	{
 	.@do$ = getarg(0);
 	.@name$ = getmonsterinfo($@WayGuardian, MOB_NAME);
 	if (.@do$ == "brief")
-		mes .@name$ + ", the Nightmare guardian, has followed you into this memory. Kill it. At half health it " +
-			"raises Nightmare Shards that mend it, so break them.";
+		mes .@name$ + ", the Dread guardian, has followed you into this memory. Kill it. At half health it " +
+			"raises Dread Shards that mend it, so break them.";
 	else if (.@do$ == "goal")
-		return "Kill " + .@name$ + ", the Nightmare guardian!";
+		return "Kill " + .@name$ + ", the Dread guardian!";
 	else if (.@do$ == "start") {
 		'BossId = $@WayGuardian;
 		callfunc "F_DeepBoss", "start";
@@ -475,7 +475,7 @@ function	script	F_WayGuardian	{
 		}
 		if ('Phase == 1 && .@pct <= 50) {
 			'Phase = 2;
-			unittalk 'Boss, .@name$ + " : The nightmare holds me together!";
+			unittalk 'Boss, .@name$ + " : The dread holds me together!";
 			setarray .@dx, 6, -6, 0, 0;
 			setarray .@dy, 0, 0, 6, -6;
 			for (.@i = 0; .@i < 4; .@i++) {
@@ -489,7 +489,7 @@ function	script	F_WayGuardian	{
 				'Shard[.@i] = $@mobid[0];
 				callfunc "F_WayScale", 1;
 			}
-			instance_announce 0, "Nightmare Shards are mending " + .@name$ + "! Break them!", bc_map, "0xAA44FF";
+			instance_announce 0, "Dread Shards are mending " + .@name$ + "! Break them!", bc_map, "0xAA44FF";
 		}
 		if ('Phase >= 2) {
 			.@mend = 0;
@@ -525,7 +525,7 @@ function	script	F_WayRoom	{
 // except Timed, three more for clearing within Timed's minutes, two more for a corrupted Waystone (all doubled, and the
 // Fortune cache picked, when <cache> isn't 0 because the share used a charge), a Waystone back 70% of the time after a
 // full run ('Partial: a Venture left early), another a tier higher a third of the time after the boss or the Rift's
-// guardian (a Tier 5 every time after the Nightmare guardian, whose kill is also recorded for the account), and the
+// guardian (a Tier 5 every time after the Dread guardian, whose kill is also recorded for the account), and the
 // account's best clear (#WayBest), which an Empowered Venture leaves alone.
 function	script	F_WayChest	{
 	.@finds = 'WayMods;
@@ -563,7 +563,7 @@ function	script	F_WayChest	{
 	if ('ObjFunc$ == "F_WayGuardian") {
 		// The kill is the account's, with the classes that have made it, for the Honors (honors.txt).
 		if (!#WayGuardian)
-			mes "^0000FFFirst kill:^000000 your account has beaten the Nightmare guardian.";
+			mes "^0000FFFirst kill:^000000 your account has beaten the Dread guardian.";
 		#WayGuardian++;
 		if (!compare(" " + #WayGuardianJob$ + " ", " " + Class + " "))
 			#WayGuardianJob$ = #WayGuardianJob$ + (#WayGuardianJob$ == "" ? "" : " ") + Class;
@@ -771,8 +771,8 @@ function	script	F_WayAtlas	{
 		.@tier = callfunc("F_WayTier", @inventorylist_id[.@entry]);
 		.@way = @inventorylist_option_id1[.@entry] - $@WayMapOpt + 1;
 		next;
-		// A Tier 5 Waystone can also call the Nightmare guardian, once the account has cleared Tier 5.
-		.@c = select("Open it:" + (.@tier == 5 && #WayBest >= 5 ? "Face the Nightmare guardian with it" : "") +
+		// A Tier 5 Waystone can also call the Dread guardian, once the account has cleared Tier 5.
+		.@c = select("Open it:" + (.@tier == 5 && #WayBest >= 5 ? "Face the Dread guardian with it" : "") +
 			":Not now");
 		if (.@c == 3)
 			close;

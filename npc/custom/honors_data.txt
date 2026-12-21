@@ -5,16 +5,16 @@
 //============================================================
 -	script	Honor Data	-1,{
 OnInit:
-	setarray $@HonorName$[1], "Nightmare's Bane";
+	setarray $@HonorName$[1], "Dread's Bane";
 	setarray $@HonorText$[1], "Damage and magic damage against Boss monsters +5%";
-	setarray $@HonorHow$[1], "Kill the Nightmare guardian, Dreadmare, in a Tier 5 Waystone run (the Star Atlas offers the fight once you've cleared Tier 5)";
+	setarray $@HonorHow$[1], "Kill the Dread guardian, Dreadmare, in a Tier 5 Waystone run (the Star Atlas offers the fight once you've cleared Tier 5)";
 	end;
 }
 
 // F_HonorBonus <honor>: gives the attached character the Honor's bonus (OnPCStatCalcEvent).
 function	script	F_HonorBonus	{
 	switch (getarg(0)) {
-	case 1:	// Nightmare's Bane
+	case 1:	// Dread's Bane
 		bonus2 bAddClass,Class_Boss,5;
 		bonus2 bMagicAddClass,Class_Boss,5;
 		break;

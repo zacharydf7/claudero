@@ -99,7 +99,7 @@ The trip back to 99 is quicker the second time:
 Honors are account-wide rewards for endgame feats. Every character on your account gets the Honors you've earned, but
 only once it reaches Ascendancy (see the [Ascendancy guide](/guide/ascendancy)). Type `@honors` to see yours.
 
-- **Nightmare's Bane:** Damage and magic damage against Boss monsters +5%. Kill the Nightmare guardian, Dreadmare, in a
+- **Dread's Bane:** Damage and magic damage against Boss monsters +5%. Kill the Dread guardian, Dreadmare, in a
   Tier 5 Waystone run (the Star Atlas offers the fight once you've cleared Tier 5).
 
 Once you're signed in, the site's [Bonuses](/bonuses) page shows the full training, quest rewards and Honors your

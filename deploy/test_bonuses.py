@@ -27,7 +27,7 @@ class BonusesTests(unittest.TestCase):
         self.assertEqual(sorted(mastery['order']), list(range(len(mastery['names']))))
 
     def test_render_should_read_each_honor_when_given_honors_data_txt(self):
-        self.assertEqual(self.DATA['honors'][0]['name'], "Nightmare's Bane")
+        self.assertEqual(self.DATA['honors'][0]['name'], "Dread's Bane")
 
     def test_render_should_read_the_collectors_log_when_given_collections_txt(self):
         collections = self.DATA['collections']
