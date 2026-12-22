@@ -81,4 +81,4 @@ touch the stone for VIT +2, each for 5 minutes.
 
 Six side quests open up once you've finished the first two tasks of the Wolfrun Hunt or reached level 20. Three come
 from the Fletcher, the Game Warden and the Stonecutter at the outpost, once you've done their first quests. The
-[Acts page](/acts) tracks them all. They pay in gear, arrows and a pet, and in Legacy XP once for your account.
+[Quests page](/quests) tracks them all. They pay in gear, arrows and a pet, and in Legacy XP once for your account.

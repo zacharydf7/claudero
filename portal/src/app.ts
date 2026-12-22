@@ -25,8 +25,9 @@ import {
 } from "./craftingViews.ts";
 import type { ActRespawn, ActsData } from "./acts.ts";
 import { actsPage, listedRespawns } from "./actsViews.ts";
+import { QUEST_SHOWS, questsPage, questZones } from "./questsViews.ts";
 import { CALENDAR, calendarEvents, eventState, type EventsData } from "./events.ts";
-import { eventsPage } from "./eventsViews.ts";
+import { eventsPage, gameDay } from "./eventsViews.ts";
 import type { AdventureData } from "./adventures.ts";
 import { searchByEffect, searchByName, type Database, type DbMonster } from "./database.ts";
 import { monsterYou } from "./drops.ts";
@@ -863,26 +864,52 @@ export function createApp(options: AppOptions): Hono<Env> {
     return c.redirect(`/characters/${character.charId}#requests`);
   });
 
-  // One act's quests for one of the account's characters (chosenCharacter). Without an act, the act that character is
-  // in, else Act 1.
+  // The act a page asks for, else the one the character is in, else Act 1.
+  const chosenAct = (c: Context<Env>, character: AccountCharacter | null) => {
+    const inAct = Number(/^a(\d)_/.exec(character?.map ?? "")?.[1] ?? 1);
+    return acts.acts.find((a) => a.act === wholeNumber(c.req.query("act")))?.act
+      ?? acts.acts.find((a) => a.act === inAct)?.act ?? 1;
+  };
+
+  // The quests of an act (chosenAct) or every act, for one of the account's characters (chosenCharacter).
+  app.get("/quests", async (c) => {
+    const { accountId } = me(c);
+    const characters = await store.accountCharacters(accountId);
+    const character = chosenCharacter(c, characters);
+    const act = c.req.query("act") === "all" ? null : chosenAct(c, character);
+    const listed = acts.acts.filter((a) => act === null || a.act === act);
+    const counters = listed.flatMap((a) => a.quests.flatMap((quest) => quest.counters.map((n) => n.var)));
+    const bountyDay = (a: number) => `A${a}BountyDay`;
+    const [entries, numbers, carried, stored] = await Promise.all([
+      character ? store.characterQuests(accountId, character.charId) : [],
+      character ? store.characterNumbers(accountId, character.charId, [...counters, ...listed.map((a) =>
+        bountyDay(a.act))]) : new Map<string, number>(),
+      character ? store.characterItems(accountId, character.charId, "inventory") : [],
+      store.storageItems(accountId)]);
+    // The bounty board offers a new bounty the day after the last one was paid (act1_side.txt), so the old one is gone.
+    const renewed = new Set(listed.filter((a) => numbers.get(bountyDay(a.act)) !== gameDay(now()))
+      .flatMap((a) => a.quests.filter((quest) => quest.daily).map((quest) => quest.id)));
+    const log = entries.filter((entry) => entry.state !== 2 || !renewed.has(entry.questId));
+    const zone = act === null ? null
+      : questZones(listed[0], database).find((z) => z.zone === c.req.query("zone"))?.zone ?? null;
+    const show = QUEST_SHOWS.find((s) => character && s.show === c.req.query("show"))?.show ?? "all";
+    return page(c, "Quests", questsPage(acts, database, { act, zone, show, query: (c.req.query("q") ?? "").trim()
+      .slice(0, 60), characters, character, log, numbers, carried, stored }));
+  });
+
+  // How far one of the account's characters (chosenCharacter) has come in an act (chosenAct).
   app.get("/acts", async (c) => {
     const { accountId } = me(c);
     const characters = await store.accountCharacters(accountId);
     const character = chosenCharacter(c, characters);
-    const inAct = Number(/^a(\d)_/.exec(character?.map ?? "")?.[1] ?? 1);
-    const act = acts.acts.find((a) => a.act === wholeNumber(c.req.query("act")))?.act
-      ?? acts.acts.find((a) => a.act === inAct)?.act ?? 1;
-    const counters = acts.acts.find((a) => a.act === act)!.quests.flatMap((quest) => quest.counters.map((n) => n.var));
+    const act = chosenAct(c, character);
     const allActs = c.req.query("respawns") === "all";
     const spawnMaps = acts.acts.filter((a) => allActs || a.act === act)
       .flatMap((a) => listedRespawns(a.respawns, database).map((r) => r.map));
-    const [log, numbers, carried, stored, progress, respawns] = await Promise.all([
+    const [log, progress, respawns] = await Promise.all([
       character ? store.characterQuests(accountId, character.charId) : [],
-      character ? store.characterNumbers(accountId, character.charId, counters) : new Map<string, number>(),
-      character ? store.characterItems(accountId, character.charId, "inventory") : [],
-      store.storageItems(accountId), store.accountActs(accountId), store.respawnTimers([...new Set(spawnMaps)])]);
-    return page(c, "Acts", actsPage(acts, database,
-      { act, characters, character, log, numbers, carried, stored, progress, allActs, respawns }));
+      store.accountActs(accountId), store.respawnTimers([...new Set(spawnMaps)])]);
+    return page(c, "Acts", actsPage(acts, database, { act, characters, character, log, progress, allActs, respawns }));
   });
 
   // The calendar events, with one of the account's characters' progress (chosenCharacter) and the account's.

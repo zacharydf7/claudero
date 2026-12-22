@@ -74,4 +74,4 @@ When you're done, any mirror on the flats sends the light wherever you ask.
   monsters around each.
 - **The Sealed Door:** Samira again, once that's done. One seal is on the flats and two are in the wastes.
 
-The [Acts page](/acts) tracks them all.
+The [Quests page](/quests) tracks them all.

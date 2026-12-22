@@ -1,4 +1,5 @@
-"""Writes portal/src/acts.json, the acts' quests for the portal's Acts page (portal/src/acts.ts), from the game's data:
+"""Writes portal/src/acts.json, the acts' quests for the portal's Quests page and the slow
+spawns for its Acts page (portal/src/acts.ts), from the game's data:
 - db/import/quest_db.yml: each act's main quests (90001 for Act 1, 90101 for Act 2 and so on) and side quests (91001
   for Act 1, 92001 for Act 2), with their titles and the kills they count;
 - deploy/client/quests.lua: each quest's description and the area its Summary names;

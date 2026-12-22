@@ -67,4 +67,4 @@ pieces of gear.
 - **The Falling Star and Where the Fire Fell:** Scout Ylva, on the road south out of Hunter's Rest.
 - **Roots of Fire:** Scout Eir, by the hollow's waypoint, wants 8 Blazeroots beaten while they're Charred.
 
-The [Acts page](/acts) tracks them all.
+The [Quests page](/quests) tracks them all.

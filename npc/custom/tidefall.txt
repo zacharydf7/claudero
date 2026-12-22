@@ -6,7 +6,7 @@
 //= (TideTable). In the Coral Sanctum (a3_shrine) four bells each do something for whoever's near, and shut the Gorgon
 //= Matriarch's eyes when they're rung in the right order (SanctumSong). The Last Ferry, a story over all three maps, is
 //= at the end. The quests' text is in deploy/client/quests.lua and their list in db/import/quest_db.yml.
-//= deploy/acts/build.py reads the questinfo lines for the portal's Acts page.
+//= deploy/acts/build.py reads the questinfo lines for the portal's Quests page.
 //============================================================
 
 //===== Rotmire Mangrove =====================================
@@ -410,6 +410,12 @@ function	script	F_TideLine	{
 		getitem 60024, 1;	// Gold Key
 	end;
 
+OnInit:
+	// A mark over the one with the sail in it.
+	if (strnpcinfo(2) == "tw3")
+		questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(93014) == 1";
+	end;
+
 OnPCLoadMapEvent:
 	// The template sees every warp, and the sail doesn't come along.
 	if (strnpcinfo(2) == "" && @tidesail) {
@@ -669,6 +675,7 @@ OnInit:
 	if (strnpcinfo(2) != "") {
 		.@k = atoi(replacestr(strnpcinfo(2), "sb", ""));
 		getmapxy .@m$, $@BellX[.@k], $@BellY[.@k], BL_NPC, strnpcinfo(3);
+		questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(93015) == 1 && !A3Pilot";
 	}
 	end;
 }
@@ -867,7 +874,7 @@ S_Needs:
 	return;
 
 OnInit:
-	// She gives all four at once, and the Acts page looks for each one's marker (deploy/acts/build.py).
+	// She gives all four at once, and the Quests page looks for each one's marker (deploy/acts/build.py).
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90404) == 2 && checkquest(93012) == -1 && " +
 		"checkquest(93013) == -1 && checkquest(93014) == -1 && checkquest(93015) == -1";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(93013) == 1 && F_BitCount(A3Planks) >= 3";

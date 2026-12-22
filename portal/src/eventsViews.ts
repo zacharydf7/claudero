@@ -38,7 +38,7 @@ export interface EventsView extends QuestView {
 const eventsHref = (charId: number) => `/events?char=${charId}`;
 
 /** A Unix time's date in the game's calendar (UTC), as a number like 20261215, as gettime(DT_YYYYMMDD) gives it. */
-const gameDay = (now: number) => Number(new Date(now * 1000).toISOString().slice(0, 10).replaceAll("-", ""));
+export const gameDay = (now: number) => Number(new Date(now * 1000).toISOString().slice(0, 10).replaceAll("-", ""));
 
 const have = (view: EventsView, itemId: number) => heldAmount(view.carried, view.stored, itemId);
 

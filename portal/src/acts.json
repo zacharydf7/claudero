@@ -5950,7 +5950,7 @@
      "giver": "Hesper",
      "place": "Rotmire Mangrove",
      "area": "Stormtide Coast",
-     "description": "The ferry's sail is in a wreck in the east of the Stormtide Coast. Take it out at low tide and get it to Tidewatcher Aldous by the coast's waypoint before the tide turns. It is too heavy to warp with.",
+     "description": "The ferry's sail is in the wreck at (320, 250), in the east of the Stormtide Coast. Take it out at low tide and walk it to Tidewatcher Aldous (72, 359), by the coast's waypoint, before the tide turns. If you warp, use a Fly Wing or die on the way, it goes back to the wreck.",
      "targets": [],
      "items": [],
      "counters": []
@@ -5963,7 +5963,7 @@
      "giver": "Hesper",
      "place": "Rotmire Mangrove",
      "area": "The Coral Sanctum",
-     "description": "Hesper's pilot, Blind Tobiah, is lost in the Coral Sanctum, near its front steps. He can only hear the way out once the four bells have been rung in the right order within 5 minutes. The Tide Oracles hum the order when they die, and clicking any bell shows what you have heard. Then talk to Tobiah.",
+     "description": "Hesper's pilot, Blind Tobiah (60, 39), is lost in the Coral Sanctum, near its front steps. The Sunken Stair in the middle of the Rotmire Mangrove leads there, once you have finished The Sanctum Bells for Aldous. Ring the four bells in the right order within 5 minutes, so that he hears the way out, then talk to him. The bells are Slumber (95, 150), Calling (130, 100), Clear (222, 140) and Quick (185, 240). Their order changes: the Tide Oracles around them sometimes hum part of it when they die, and clicking any bell shows what you have heard.",
      "targets": [],
      "items": [],
      "counters": []

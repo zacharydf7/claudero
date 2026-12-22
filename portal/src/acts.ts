@@ -50,6 +50,12 @@ export function loadActs(): ActsData {
   return JSON.parse(readFileSync(new URL("./acts.json", import.meta.url), "utf8"));
 }
 
+/** The zone a quest is listed under: its area without a floor, or "Anywhere" for one that spans the act. */
+export const questZone = (area: string) => /^Act \d/.test(area) ? "Anywhere" : area.replace(/ F\d$/, "");
+
+/** The story a quest is one part of ("The Last Shift: Laid to Rest" is part of "The Last Shift"), or null. */
+export const questStory = (quest: ActQuest) => /^(.+?): /.exec(quest.title)?.[1] ?? null;
+
 /** How many of an item a character has as the game's quest givers count it (F_Have): in its bag and Kafra storage. */
 export const heldAmount = (carried: ItemStack[], stored: ItemStack[], itemId: number) => [...carried, ...stored]
   .filter((stack) => stack.itemId === itemId).reduce((sum, stack) => sum + stack.amount, 0);

@@ -3,7 +3,7 @@
 //= Highwayman Ambushes and the friendly moments (GreenRoad below), the Trail Warden's First Steps
 //= (seven short tasks that teach the game), the Roadside Tinker's starter gear, the signposts, the Wishing Flower and
 //= the road's side quests. The quests' text is in deploy/client/quests.lua and their kill counts and quest drops in
-//= db/import/quest_db.yml. deploy/acts/build.py reads the questinfo lines for the portal's Acts page.
+//= db/import/quest_db.yml. deploy/acts/build.py reads the questinfo lines for the portal's Quests page.
 //= The road stays bright and friendly: nothing here but the ambushes ever starts a fight.
 //============================================================
 

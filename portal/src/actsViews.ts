@@ -15,6 +15,7 @@ export const ACTS_STYLE = `
     padding: .6rem 0; border-bottom: 1px solid var(--line); }
   .quests > li:last-child { border-bottom: 0; }
   .quests ul { margin: .2rem 0 0; padding-left: 1.1rem; }
+  .quests summary { cursor: pointer; }
   @media (max-width: 640px) { .quests > li { grid-template-columns: 1fr; } }
 `;
 
@@ -28,9 +29,11 @@ export interface QuestView {
   stored: ItemStack[];
 }
 
-/** What the Acts page shows: the act, the character whose quests it shows, and that character's data. */
-export interface ActsView extends QuestView {
+/** What the Acts page shows: the act, the account's progress there, and one character's quest log to count from. */
+export interface ActsView {
   act: number;
+  character: AccountCharacter | null;
+  log: CharacterQuest[];
   characters: AccountCharacter[];
   progress: ActProgress[];
   /** Whether the respawn timers are every act's, rather than the act's. */
@@ -43,10 +46,9 @@ const actsHref = (act: number, charId: number | undefined, allActs: boolean) =>
   `/acts?act=${act}${charId ? `&char=${charId}` : ""}${allActs ? "&respawns=all" : ""}`;
 
 function statusCell(quest: ActQuest, status: QuestStatus, database: Database) {
-  if (status.state === "new") return html`<div class="muted">Not started</div>`;
-  if (status.state === "done") {
-    return html`<div><span class="notice">Done</span>${quest.daily
-      ? html` <span class="muted">A new bounty is posted each day.</span>` : ""}</div>`;
+  if (status.state !== "active") {
+    return html`<details class="muted"><summary>${status.state === "new" ? "Not started"
+      : html`<span class="notice">Done</span>`}</summary>${quest.description}</details>`;
   }
   const kills = status.kills.map(({ target, done }) => {
     const monster = target.mob ? database.monster.get(target.mob) : undefined;
@@ -69,9 +71,11 @@ function statusCell(quest: ActQuest, status: QuestStatus, database: Database) {
 export const statusOf = (quest: ActQuest, view: QuestView) => questStatus(quest,
   view.log.find((entry) => entry.questId === quest.id), view.carried, view.stored, view.numbers);
 
-export function questList(quests: ActQuest[], view: QuestView, database: Database) {
+/** Quests with where the character stands on each. `kinds` marks the main quests, for a list with both kinds. */
+export function questList(quests: ActQuest[], view: QuestView, database: Database, kinds = false) {
   return html`<ul class="quests">${quests.map((quest) => html`<li>
-    <div><strong>${quest.title}</strong>${quest.daily ? html` <span class="badge">Daily</span>` : ""}
+    <div><strong>${quest.title}</strong>${kinds && quest.kind === "main" ? html` <span class="badge">Main</span>`
+      : ""}${quest.daily ? html` <span class="badge">Daily</span>` : ""}
       <div class="muted">${quest.giver} in ${quest.place}${quest.area !== quest.place ? ` · ${quest.area}` : ""}</div>
     </div>
     ${view.character ? statusCell(quest, statusOf(quest, view), database) : ""}</li>`)}</ul>`;
@@ -105,17 +109,18 @@ function respawnCard(data: ActsData, view: ActsView, database: Database) {
     <script>${raw(RESPAWN_SCRIPT)}</script></section>`;
 }
 
-/** Each act's quests, with where the chosen character stands on each, and how far the account has come there. */
+/** How far the account and the chosen character have come in an act, and when its slow spawns are back. */
 export function actsPage(data: ActsData, database: Database, view: ActsView) {
   const charId = view.character?.charId;
   const act = data.acts.find((a) => a.act === view.act)!;
   const area = database.acts.find((a) => a.act === view.act);
   const found = view.progress.find((p) => p.act === view.act);
-  const done = (kind: ActQuest["kind"]) => act.quests.filter((quest) => quest.kind === kind
-    && statusOf(quest, view).state === "done").length;
-  const main = act.quests.filter((quest) => quest.kind === "main");
-  const side = act.quests.filter((quest) => quest.kind === "side");
-  return html`<style>${raw(JOURNAL_STYLE)}${raw(ACTS_STYLE)}</style>
+  const finished = new Set(view.log.filter((entry) => entry.state === 2).map((entry) => entry.questId));
+  const questsDone = (kind: ActQuest["kind"]) => {
+    const quests = act.quests.filter((quest) => quest.kind === kind);
+    return `${quests.filter((quest) => finished.has(quest.id)).length} / ${quests.length}`;
+  };
+  return html`<style>${raw(JOURNAL_STYLE)}</style>
     <nav class="tabs" aria-label="Act">${data.acts.map((a) => html`<a href="${actsHref(a.act, charId,
       view.allActs)}"${a.act === view.act ? raw(' class="here" aria-current="page"') : ""}>Act ${a.act}</a>`)}</nav>
     <section class="card">
@@ -127,13 +132,12 @@ export function actsPage(data: ActsData, database: Database, view: ActsView) {
       <div class="summary">
         ${area ? html`<div><strong>${bitCount(found?.reached ?? 0)} / ${area.areas.length}</strong> areas found</div>
           <div><strong>${bitCount(found?.waypoints ?? 0)} / ${area.waypoints.length}</strong> waypoints</div>` : ""}
-        ${view.character ? html`<div><strong>${done("main")} / ${main.length}</strong> main quests done</div>
-          <div><strong>${done("side")} / ${side.length}</strong> side quests done</div>` : ""}
+        ${view.character ? html`<div><strong>${questsDone("main")}</strong> main quests done</div>
+          <div><strong>${questsDone("side")}</strong> side quests done</div>` : ""}
       </div>
+      <p><a href="/quests?act=${view.act}${charId ? `&char=${charId}` : ""}">See the act's quests</a></p>
       <p class="muted">Areas and waypoints count for the whole account, quests for ${view.character?.name
         ?? "each character"}. Everything here is as the game last saved it.</p>
     </section>
-    <section class="card"><h2>Main quests</h2>${questList(main, view, database)}</section>
-    <section class="card"><h2>Side quests</h2>${questList(side, view, database)}</section>
     ${respawnCard(data, view, database)}`;
 }

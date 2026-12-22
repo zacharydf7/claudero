@@ -4,7 +4,7 @@
 //= Vashk; Fenwarden Mira's The Drowned Village (five tasks, with Old Toll's walk home and the choice at its end); and
 //= the side quests, Slippery Customers, Forwarding Address and The Shell Shrine. The quests' text is in
 //= deploy/client/quests.lua and their kill counts in db/import/quest_db.yml. deploy/acts/build.py reads the questinfo
-//= lines for the portal's Acts page.
+//= lines for the portal's Quests page.
 //============================================================
 
 // F_FenKill (a kill hook, killhook.txt): every monster beaten in the fen thickens the mist, and a Reedcutter on its way

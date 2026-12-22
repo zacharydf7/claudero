@@ -4,7 +4,7 @@
 //= when the gallows are dressed for him (both GroveWatch); Magistrate Thale's Dead to Rights, five tasks with a choice
 //= at the end; and the side quests, A Tree With Nobody In It and Exhibits. The quests' text is in
 //= deploy/client/quests.lua and their kill counts in db/import/quest_db.yml. deploy/acts/build.py reads the questinfo
-//= lines for the portal's Acts page.
+//= lines for the portal's Quests page.
 //============================================================
 
 // One timer, every second, runs the trees and the Hangman.

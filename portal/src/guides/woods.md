@@ -52,7 +52,7 @@ candles against Blind, tonics against Curse and wards against Shadow and Ghost d
 ## Side quests
 
 Each one can be done once on each character, and the first time on your account gives Legacy XP. The
-[Acts page](/acts) tracks them all.
+[Quests page](/quests) tracks them all.
 
 - **The Weeping Mother**, by the chapel: find her child's three keepsakes on the Weeping Maidens and lay them at the
   small grave. She gives the Mother's Veil (MDEF +2, 5% less damage from Dark attacks), and the crying girl stops

@@ -61,5 +61,5 @@ Every few minutes something happens just for you: drifting spores, a mote of lig
 Mycologist, a puffball going off, or a fairy ring. Step into the ring for a small blessing, once an hour.
 
 Six side quests open up once you've finished the first two tasks of the survey or reached level 16. The
-[Acts page](/acts) tracks them all. They pay in gear, half-price recipes, a costume and a painting for your Guild Hall,
+[Quests page](/quests) tracks them all. They pay in gear, half-price recipes, a costume and a painting for your Guild Hall,
 and in Legacy XP once for your account.

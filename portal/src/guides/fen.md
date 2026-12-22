@@ -59,4 +59,4 @@ an old friend of hers home, and decide who the place belongs to. What she gives 
   Fish Tails. You get the Shrinekeeper's Mantle (VIT +1, MDEF +2, Water resistance).
 
 Slippery Customers and The Shell Shrine open up once you've listened at the doors for Mira or reached level 21. The
-[Acts page](/acts) tracks them all.
+[Quests page](/quests) tracks them all.

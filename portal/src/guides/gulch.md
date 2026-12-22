@@ -68,4 +68,4 @@ the crevasses, and find out what drove Whiteface out of his hollow.
 - **The Lost Rope Team:** the Climbers' Cairn, at the top of the gulch, has four empty hooks and four clues. Bring the
   tokens home for a Silver Key.
 
-These open up once you've carried the fire for Kessa or reached level 19. The [Acts page](/acts) tracks them all.
+These open up once you've carried the fire for Kessa or reached level 19. The [Quests page](/quests) tracks them all.

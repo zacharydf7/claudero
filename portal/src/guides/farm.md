@@ -58,4 +58,4 @@ ore, and sometimes his claw.
   Molehide Gloves (DEX +1, +3% damage against Brutes).
 
 Lost Ducklings opens up once you've finished the Trail Warden's first two tasks on Greenwood Road or reached level 12,
-and the other two once you've delivered the lunches or reached level 8. The [Acts page](/acts) tracks them all.
+and the other two once you've delivered the lunches or reached level 8. The [Quests page](/quests) tracks them all.

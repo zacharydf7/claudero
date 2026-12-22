@@ -80,4 +80,4 @@ takes you between nine landings all over the Tidefall.
   low tide.
 - **The Sanctum Bells:** Aldous again, once that's done. One bell is in the mangrove and two are on the coast.
 
-The [Acts page](/acts) tracks them all.
+The [Quests page](/quests) tracks them all.

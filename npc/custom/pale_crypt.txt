@@ -553,7 +553,7 @@ function	script	F_CryptKill	{
 //   94012 A Name in Hock: Oona Oake sold her name to the Black Broker: pay him, kill 40 holding three bargains
 //         (A4Oona), or make him go away (A4Oona -1)
 //   94013 The One Who Chose: the False Chooser, then A4List: 1 Nib keeps the list, 2 it's burned, 3 the Ferryman has it
-// Whoever takes a step gives the next, so each has a "!" for it as well as a "?": the Acts page looks for each quest's
+// Whoever takes a step gives the next, so each has a "!" for it as well as a "?": the Quests page looks for each quest's
 // "!" (deploy/acts/build.py).
 
 // F_ListReward: what each step but the last pays. The caller has checked for room.

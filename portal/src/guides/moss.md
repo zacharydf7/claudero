@@ -60,4 +60,4 @@ Hoarder, work out what the old gardener was growing, and beat the Thornmother.
 - **Flowers for the Lady:** promise the Lady's statue in the south one flower from each of the five beds. You can only
   cut them while the garden's in bloom. It pays the Lady's Locket (INT +1, Max SP +3%).
 
-Once Around opens up once you've seen the sights for Bryony or reached level 14. The [Acts page](/acts) tracks them all.
+Once Around opens up once you've seen the sights for Bryony or reached level 14. The [Quests page](/quests) tracks them all.

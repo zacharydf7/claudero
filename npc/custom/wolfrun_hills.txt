@@ -4,7 +4,7 @@
 //= (seven tasks that end with the Pack Leader), the Quartermaster's gear and Moon Token trades, and the hills' side
 //= quests. The Fletcher's, Game Warden's and Stonecutter's follow-ups are with their first quests in act1_side.txt.
 //= The quests' text is in deploy/client/quests.lua and their kill counts in db/import/quest_db.yml.
-//= deploy/acts/build.py reads the questinfo lines for the portal's Acts page.
+//= deploy/acts/build.py reads the questinfo lines for the portal's Quests page.
 //============================================================
 
 // F_WolfKill (a kill hook, killhook.txt): an Alpha elite drops three Hill Wolf Fangs; the Poacher Chief's fall opens

@@ -6,7 +6,7 @@
 //= the forge breathes, and the Heartfire sleeps until its furnace mouths are fed (EmberCrater). Brandr the Unfinished's
 //= quest, Finishing Brandr, goes through all three, and Scout Eir's Roots of Fire uses the walking fire. Scout Ylva and
 //= the cooling slag are in act1_side.txt. The quests' text is in deploy/client/quests.lua and their kill counts in
-//= db/import/quest_db.yml. deploy/acts/build.py reads the questinfo lines for the portal's Acts page.
+//= db/import/quest_db.yml. deploy/acts/build.py reads the questinfo lines for the portal's Quests page.
 //============================================================
 
 // F_EmberKill (a kill hook, killhook.txt): a weld gives back what went into it, a big one is what Brandr asked for, and

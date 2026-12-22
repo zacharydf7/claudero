@@ -80,7 +80,7 @@ accessory, the Dragonwing Brooch (AGI and attack speed), the Deadeye Charm (DEX 
 
 Act 1's last main quest. Once you've finished The Pack Leader, the Camp Elder sends you to Sister Avel at Pilgrim's
 Rest: seven pilgrims went down into the Hollows this month, and none came back. Her vigil takes you down all four
-floors one step at a time, and the [Acts page](/acts) tracks every step.
+floors one step at a time, and the [Quests page](/quests) tracks every step.
 
 - **Missing Pilgrims:** talk to Sister Avel.
 - **Lights in the Water:** beat 30 Moon Jellies and 20 Mire Kappas, and ask the Kappa Elder about the pilgrims.
@@ -101,7 +101,7 @@ finale's reward: a unique, an Ascension Shard and a Turmoil Shard.
 ## Side quests
 
 Each one can be done once on each character, and the first time on your account gives Legacy XP. The
-[Acts page](/acts) tracks them all.
+[Quests page](/quests) tracks them all.
 
 - **Relight the Path**, from Sister Avel at Pilgrim's Rest: light the five dead lanterns along the water of the
   flooded cave with 3 Jelly Glows each. The last one shows a pilgrims' cache with a Bronze Chest Key, and Avel gives

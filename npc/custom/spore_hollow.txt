@@ -3,7 +3,7 @@
 //= spore clouds its elites leave, the Glow Bloom and the hollow's quiet moments (SporeHollow below), the Mycologist's
 //= Survey (seven tasks that teach status effects, elements and reading a fight), gear and Bloom Token trades, the
 //= signposts and the hollow's side quests. The quests' text is in deploy/client/quests.lua and their kill counts in
-//= db/import/quest_db.yml. deploy/acts/build.py reads the questinfo lines for the portal's Acts page.
+//= db/import/quest_db.yml. deploy/acts/build.py reads the questinfo lines for the portal's Quests page.
 //= The hollow is strange and lovely, never scary: none of its moments starts a fight.
 //============================================================
 

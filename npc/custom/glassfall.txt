@@ -6,7 +6,7 @@
 //= (GlassStorm). In the Sealed Tomb (a2_sealed) the Sealed King walks the maze, warded, after whoever is nearest
 //= (GlassKing). The Glass Apprentice, Ruya's quest, goes through all three. Glasswright Nadim, Stormwatcher Samira and
 //= the glass seals are in act2_side.txt. The quests' text is in deploy/client/quests.lua and their list in
-//= db/import/quest_db.yml. deploy/acts/build.py reads the questinfo lines for the portal's Acts page.
+//= db/import/quest_db.yml. deploy/acts/build.py reads the questinfo lines for the portal's Quests page.
 //============================================================
 
 //===== Glassrain Flats ======================================

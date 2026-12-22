@@ -79,4 +79,4 @@ Dead Delvers.
   that she makes Brood Salve, which heals and cures Poison, from Nurse Nectar.
 - **Chitin for the Shieldwright** and the Salvager's Apprentice's **Thief in the Den** pay in gear and shards.
 
-The first two open up once you've found the crew's tags or reached level 16. The [Acts page](/acts) tracks them all.
+The first two open up once you've found the crew's tags or reached level 16. The [Quests page](/quests) tracks them all.

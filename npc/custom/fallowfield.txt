@@ -3,7 +3,7 @@
 //= pop up underfoot, the Fattened elites, Rook and Furrow, and the Harvest Raid (FallowFarm below); Farmer Hale's A
 //= Bad Season (five tasks); and the farm's side quests, Posy's Lost Ducklings among them.
 //= The quests' text is in deploy/client/quests.lua and their kill counts in db/import/quest_db.yml.
-//= deploy/acts/build.py reads the questinfo lines for the portal's Acts page.
+//= deploy/acts/build.py reads the questinfo lines for the portal's Quests page.
 //============================================================
 
 // F_FarmKill (a kill hook, killhook.txt): a Fattened elite bursts with food; a raider beaten with a sack gives it back

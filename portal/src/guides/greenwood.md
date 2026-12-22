@@ -51,5 +51,5 @@ The Tinker, a little north of the gate, makes six pieces of gear from the road's
 ## Side quests
 
 Five side quests open up along the road, and a sixth at Fallowfield Farms, once you've finished the Trail Warden's
-first two tasks or reached level 12. The [Acts page](/acts) tracks them all. They pay in gear, costumes and 100
+first two tasks or reached level 12. The [Quests page](/quests) tracks them all. They pay in gear, costumes and 100
 Legacy XP each, once for your account.
