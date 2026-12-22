@@ -24633,9 +24633,9 @@ Body:
     AegisName: A1_SOULCAP
     Name: Soulcap
     Level: 106
-    Hp: 127200
-    BaseExp: 3860
-    JobExp: 4960
+    Hp: 152600
+    BaseExp: 4630
+    JobExp: 5950
     Attack: 925
     Attack2: 266
     Defense: 125
@@ -24673,9 +24673,9 @@ Body:
     AegisName: A1_KINDLEFLY
     Name: Kindlefly
     Level: 106
-    Hp: 104900
-    BaseExp: 3220
-    JobExp: 4130
+    Hp: 125900
+    BaseExp: 3860
+    JobExp: 4960
     Attack: 975
     Attack2: 152
     Defense: 98
