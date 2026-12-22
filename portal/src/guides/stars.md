@@ -30,9 +30,9 @@ and the timer pauses while you're logged out. A kill on a sixth map replaces the
 ## Treasure chests
 
 Each field has one treasure chest and each dungeon floor two, hidden at one of a few spots that change at midnight. A
-chest's tier (Bronze, Silver or Gold) goes by its map's monster levels, and opening it takes a key of the same tier.
-Your account can open each chest once a day. Keys drop from monsters (see the [Loot guide](/guide/loot)), and the Star
-Atlas trades 3 keys for 1 of the next tier.
+chest's tier (Bronze, Silver or Gold) goes by its map's monster levels, and opening it takes a key of the same tier from
+your bag, storage or lockers. Your account can open each chest once a day. Keys drop from monsters (see the [Loot
+guide](/guide/loot)), and the Star Atlas trades 3 keys for 1 of the next tier.
 
 Chests hold loot from the map's own monsters:
 

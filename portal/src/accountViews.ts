@@ -416,9 +416,8 @@ function restockCard(character: AccountCharacter, database: Database, list: Rest
     <h2>Restock</h2>
     <p class="muted">Restock refills each item here to its amount, first from your lockers that take it, then from your
       Kafra storage. Use it in a town or camp: ask a camp Kafra, or type @restock. Quick Stash (also at camp Kafras, or
-      @stash) puts your loot away and keeps these amounts in your bag. Anything above these amounts goes to a locker
-      you've set to take its kind, or stays in your bag if none does. The In storage column counts your Kafra storage
-      plus the lockers Restock can take each item from.</p>
+      @stash) puts away everything but equipped gear, favorites and these amounts. The In storage column
+      counts your Kafra storage plus the lockers Restock can take each item from.</p>
     ${list.length ? html`<form method="post" action="${action}">
       <input type="hidden" name="do" value="save">
       <table class="data"><thead><tr><th></th><th>Item</th><th>Keep</th><th>In storage</th></tr></thead><tbody>

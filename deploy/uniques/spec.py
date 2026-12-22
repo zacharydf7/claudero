@@ -572,7 +572,8 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Your homunculus forages: every 2 seconds it picks up the monster drops within 3 cells of it that you\'re '
          'allowed to loot. Turning area loot off with @arealoot stops it too', None),
         ('Outside towns, when your bag is 80% full by weight, your homunculus takes a load to storage following your '
-         'Quick Stash rules, at most once a minute', None),
+         'Quick Stash rules, at most once a minute. It leaves chest keys, and supplies and Restock items no locker '
+         'takes', None),
         ('Your homunculus gets hungry half as fast and never starves', None),
         ("Your homunculus's loyalty gains are doubled", None),
     ], [(5, 7, 14), (9, 7, 14), (22, 15, 30)], jobs='alchemist',

@@ -53,10 +53,11 @@ function	script	F_StashLoad	{
 
 // F_QuickStash: puts away the attached player's bag and returns a message for the player. Each item goes to the first
 // locker the player bought whose rules take its kind (F_LockerKind in lockers.txt), then gear to the Gear Locker
-// (storage 4) and anything else to Kafra storage. Equipped gear, favorites and chest keys ($@StarKey in stars.txt)
-// stay in the bag. So do supplies (healing, usable, delayed-use and cash shop items, and ammo) and the items on the
-// character's Restock list, up to their Restock amounts, unless a locker takes their kind. Whatever can't be stored
-// or doesn't fit stays in the bag. F_QuickStash(1) works outside towns too, for the Forager's Harness (uniques.txt).
+// (storage 4) and anything else to Kafra storage. Equipped gear and favorites stay in the bag, and so do the items on
+// the character's Restock list, up to their Restock amounts. Whatever can't be stored or doesn't fit stays too.
+// F_QuickStash(1) works outside towns, for the Forager's Harness (uniques.txt). Its wearer is still hunting, so chest
+// keys ($@StarKey in stars.txt), supplies (healing, usable, delayed-use and cash shop items, and ammo) and Restock
+// items stay in the bag as well, apart from supplies and Restock items a locker takes.
 function	script	F_QuickStash	{
 	.@anywhere = getarg(0, 0);
 	if (!.@anywhere && !getmapflag(strcharinfo(3), MF_TOWN))
@@ -81,30 +82,28 @@ function	script	F_QuickStash	{
 		.@id = @inventorylist_id[.@i];
 		.@amount = @inventorylist_amount[.@i];
 		.@kind = callfunc("F_LockerKind", .@id);
-		if (@inventorylist_equip[.@i] || @inventorylist_favorite[.@i] || inarray(.@keys, .@id) >= 0)
+		if (@inventorylist_equip[.@i] || @inventorylist_favorite[.@i] || (.@anywhere && inarray(.@keys, .@id) >= 0))
 			continue;
-		// Supplies and Restock items leave the bag only for a locker, keeping what the Restock list asks for.
 		.@k = inarray(.@keep, .@id);
-		if (.@kind == 1 || .@k >= 0) {
-			if (!(.@lockerKinds & (1 << .@kind)))
+		.@held = .@anywhere && (.@kind == 1 || .@k >= 0);
+		if (.@held && !(.@lockerKinds & (1 << .@kind)))
+			continue;
+		if (.@k >= 0) {
+			.@amount = min(.@amount, countitem(.@id) - .@keepAmount[.@k]);
+			if (.@amount <= 0)
 				continue;
-			if (.@k >= 0) {
-				.@amount = min(.@amount, countitem(.@id) - .@keepAmount[.@k]);
-				if (.@amount <= 0)
-					continue;
-				.@keepAmount[.@k] += .@amount;
-			}
-			.@lockerOnly[.@n] = 1;
+			.@keepAmount[.@k] += .@amount;
 		}
 		.@idx[.@n] = @inventorylist_idx[.@i];
 		.@amounts[.@n] = .@amount;
 		.@kinds[.@n] = .@kind;
+		.@lockerOnly[.@n] = .@held;
 		.@n++;
 	}
 	freeloop(0);
 	if (!.@n)
-		return "There's nothing to put away. Equipped gear, favorites and chest keys stay in your bag, and so do " +
-			"supplies and the items on your Restock list unless one of your lockers takes their kind.";
+		return "There's nothing to put away. Equipped gear, favorites and the amounts on your Restock list stay in your " +
+			"bag.";
 	for (.@t = 0; .@t < .@nt; .@t++) {
 		.@stor = .@targets[.@t];
 		.@mask = .@stor >= $@LockerFirst ? getd("#LockerKinds" + .@stor) : 0;
@@ -280,12 +279,11 @@ function	script	F_Restock	{
 // with next, or 0 when the player picked Never mind.
 function	script	F_StashMenu	{
 	mes getarg(0);
-	mes "Quick Stash puts away everything but equipped gear, favorites, supplies, chest keys and the items on your " +
-		"Restock list. Each item goes to the first locker you've set to take its kind. Other gear goes to your Gear " +
-		"Locker and the rest to storage. If a locker takes their kind, supplies and Restock items go there too, " +
-		"keeping as many as your list asks for. Restock then refills the items on your list from your lockers and " +
-		"storage. If you turn buying on, it also buys what's still missing from the Tool Dealer and the Alchemy " +
-		"Supplier in the Market Square, at their prices.";
+	mes "Quick Stash puts away everything but equipped gear, favorites and the amounts on your Restock list. Each item " +
+		"goes to the first locker you've set to take its kind. Other gear goes to your Gear Locker and the rest to " +
+		"storage. Restock then refills the items on your list from your lockers and storage. If you turn buying on, it " +
+		"also buys what's still missing from the Tool Dealer and the Alchemy Supplier in the Market Square, at their " +
+		"prices.";
 	.@pick = select("Quick Stash:Restock:Both:Set my Restock list to what I carry:Show my Restock list:" +
 		(RestockBuy ? "Turn off buying from the shops" : "Turn on buying from the shops") + ":Never mind");
 	if (.@pick == 7)
@@ -322,7 +320,7 @@ function	script	F_StashMenu	{
 		mes "Your Restock list will keep these on hand, in place of what's on it now:";
 		for (.@i = 0; .@i < .@n; .@i++)
 			mes "- " + getitemname(.@ids[.@i]) + " x" + .@amounts[.@i];
-		mes "If any loot is on it, pick Never mind and use Quick Stash first.";
+		mes "If any loot is on it, pick Never mind and put that away first.";
 		if (select("Save this list:Never mind") == 2) {
 			next;
 			mes getarg(0);

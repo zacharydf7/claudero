@@ -344,11 +344,11 @@ to the next, so a new player always knows where to go and never has to look up a
   Baby Taekwon).
 - Fetch quests, recipe NPCs and a few trades count the items in Kafra storage and bought lockers too, so players don't
   have to carry materials around: the side quests, the Hatter, the Camp Cook, the Woods Hermit, the expedition recruits
-  and Santa's Workshop Elf, the trades of the Woods Hermit, Santa and the Star Atlas, the Shard Dust trades at the
-  Artisan and the Refiners, the Artisan's Shard Exchange and trade of shards for Marks, and the Tempering Stones and
-  Warding Seals that refining uses. What the inventory and storage can't cover comes from the lockers (plain copies
-  only: not refined, carded, broken or with random options), then the rest from the inventory and then storage. Every
-  new hand-in works the same way (npc/custom/fetch.txt).
+  and Santa's Workshop Elf, the maps' treasure chests (#186), the trades of the Woods Hermit, Santa and the Star Atlas,
+  the Shard Dust trades at the Artisan and the Refiners, the Artisan's Shard Exchange and trade of shards for Marks, and
+  the Tempering Stones and Warding Seals that refining uses. What the inventory and storage can't cover comes from the
+  lockers (plain copies only: not refined, carded, broken or with random options), then the rest from the inventory and
+  then storage. Every new hand-in works the same way (npc/custom/fetch.txt).
 - Each account has a Gear Locker beside its Kafra storage: 600 more slots shared by its characters. It's meant for
   gear they swap often but takes any item, and opens sorted like storage. Players open it with @locker or at a camp
   Kafra, though not during the War of Emperium or on PvP and GvG maps.
@@ -357,12 +357,13 @@ to the next, so a new player always knows where to go and never has to look up a
   supplies, materials and loot, gear, uniques with set items and mythics, costumes). @locker and the camp Kafras open,
   buy and manage them. Hand-ins count what's in them (above), and the rules menu says so.
 - In towns and camps, Quick Stash (@stash, or a camp Kafra) puts the bag's loot away in one go: each item to the first
-  bought locker whose rules take its kind, then gear to the Gear Locker and everything else to Kafra storage. It
-  leaves equipped gear, favorites and chest keys, and leaves supplies and the items on the character's Restock list
-  (up to their amounts) unless a locker takes their kind. Restock (@restock, or a camp Kafra) tops each Restock item
-  back up to its amount from the lockers that take its kind, then Kafra storage, and with the character's opt-in
-  setting buys what's still short from the Tool Dealer's and the Alchemy Supplier's stock at their prices. Players
-  set the list in game from what they carry, or item by item on their character's portal page (npc/custom/stash.txt).
+  bought locker whose rules take its kind, then gear to the Gear Locker and everything else to Kafra storage. It leaves
+  equipped gear, favorites and the items on the character's Restock list, up to their amounts (#226). The Forager's
+  Harness's courier, which runs in the field, also leaves chest keys, and supplies and Restock items no locker takes.
+  Restock (@restock, or a camp Kafra) tops each Restock item back up to its amount from the lockers that take its kind,
+  then Kafra storage, and with the character's opt-in setting buys what's still short from the Tool Dealer's and the
+  Alchemy Supplier's stock at their prices. Players set the list in game from what they carry, or item by item on their
+  character's portal page (npc/custom/stash.txt).
 - The Market Square (#153; `market`, a clone of Mora, reached from each camp's Hall Porter or @market) has eight NPC
   stalls whose shared stock of regular-monster gear, cards, materials, potions and ammo rerolls every 3 hours
   (npc/custom/market.txt). Its Alchemy Supplier sells what alchemists and homunculus owners need, apart from the camps'
@@ -1758,19 +1759,19 @@ in depth; a few starting points:
   elites), Explorer (open each of its chests once), Bestiary (50 bestiary kills of each of its monsters) and Conqueror
   (each of its bosses once). Each star raises every drop on its map by 4%, cards included (Conqueror 8%), and mastering
   the map adds 10% more. Mastering a map gives 1,000 Legacy XP (2,000 with a boss), and mastering every map of an act
-  gives 5,000 and another 2% on all of them (Emberfall's maps are a region of their own, not Act 1's). A hunting
-  streak adds 1% to a map's drops for every 50 kills there, up to
-  15% (25% where the account is Devoted). A character keeps a streak on up to five maps at once, each for an hour after
-  its last kill there (#102), so hunting elsewhere while a boss respawns doesn't lose it; the hour doesn't run while the
-  character is logged out (#109). Each field hides one treasure
-  chest and each dungeon floor two, each at one of three or four spots (picked by deploy/stars/build.py) chosen again at
-  midnight. A chest needs a Bronze, Silver or Gold Key, depending on its monsters' levels, and gives potions, the map's
-  materials (but not the official refine ores), its act's Tempering Stone, Shard Dust (#73) and sometimes gear, boxes or
-  a card, and refills once a day per account. Keys drop from any monster, more from elites, and always a Gold Key from
-  an MVP. The Star Atlas in the Guild Hall shows every map's stars and trades three keys for one of the next tier;
-  @stars shows the map you're on, and @drops everything that raises your drops there. Card luck: each kill that misses a
-  card raises its chance for the account, doubling it after as many misses as the card takes on average and tripling it,
-  the most it goes, after twice that; the card dropping resets it (#CardLuck, in mob.cpp).
+  gives 5,000 and another 2% on all of them (Emberfall's maps are a region of their own, not Act 1's). A hunting streak
+  adds 1% to a map's drops for every 50 kills there, up to 15% (25% where the account is Devoted). A character keeps a
+  streak on up to five maps at once, each for an hour after its last kill there (#102), so hunting elsewhere while a
+  boss respawns doesn't lose it; the hour doesn't run while the character is logged out (#109). Each field hides one
+  treasure chest and each dungeon floor two, each at one of three or four spots (picked by deploy/stars/build.py) chosen
+  again at midnight. A chest needs a Bronze, Silver or Gold Key, depending on its monsters' levels, from the bag,
+  storage or a locker (#186), and gives potions, the map's materials (but not the official refine ores), its act's
+  Tempering Stone, Shard Dust (#73) and sometimes gear, boxes or a card, and refills once a day per account. Keys drop
+  from any monster, more from elites, and always a Gold Key from an MVP. The Star Atlas in the Guild Hall shows every
+  map's stars and trades three keys for one of the next tier; @stars shows the map you're on, and @drops everything that
+  raises your drops there. Card luck: each kill that misses a card raises its chance for the account, doubling it after
+  as many misses as the card takes on average and tripling it, the most it goes, after twice that; the card dropping
+  resets it (#CardLuck, in mob.cpp).
 - Expeditions (npc/custom/expeditions.txt): an account keeps a crew of up to 12 NPC adventurers at the Expedition
   Table in the Guild Hall, starting with one Novice, and sends crews of 1 to 3 on 2, 6, 12 or 24-hour missions to the
   act regions it has reached. Success depends on the crew's levels against the region's, how many suit the region by

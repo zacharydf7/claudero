@@ -18,9 +18,9 @@
 //= the streak's bonus for the player's current map in @DropBonus, for the map server (mob_getdroprate) and loot.txt.
 //= @stars shows the map's stars, and @drops what raises the player's drops there.
 //= Chests: one on each field and two on each dungeon floor, hidden at one of a few spots, chosen again at midnight.
-//= A chest takes a key of its tier (Bronze, Silver or Gold, by its monsters' levels), and each refills
-//= once a day per account. Keys drop from any monster (F_StarKeys, from loot.txt), and the Star Atlas in the Guild
-//= Hall trades three for one of the next tier.
+//= A chest takes a key of its tier (Bronze, Silver or Gold, by its monsters' levels), from the bag, storage or a locker,
+//= and each refills once a day per account. Keys drop from any monster (F_StarKeys, from loot.txt), and the Star Atlas
+//= in the Guild Hall trades three for one of the next tier.
 //= The maps, what their stars need and the chests' spots are in stars_maps.txt, written by deploy/stars/build.py.
 //= Account variables, by map: #StarKill_<map>, #StarElite_<map>, #StarChest_<map> (the chests ever opened, a bit
 //= each), #StarLoot_<map> (the day * 4 plus the chests opened that day, a bit each) and #StarGot_<map> (the stars
@@ -551,12 +551,17 @@ function	script	F_StarLoot	{
 		mes "It's empty. Your account has opened this chest today, and it fills again at midnight.";
 		close;
 	}
-	if (!countitem(.@key)) {
-		mes "[Treasure Chest]";
+	.@have = F_Have(.@key);
+	mes "[Treasure Chest]";
+	if (!.@have) {
 		mes "It's locked. It takes a " + getitemname(.@key) + ".";
 		close;
 	}
-	delitem .@key, 1;
+	mes "It takes a " + getitemname(.@key) + ". You have " + .@have + ", counting your storage and lockers.";
+	if (select("Open it:Leave it") == 2)
+		close;
+	close2;
+	F_Take(.@key, 1);
 	setd "#StarLoot_" + .@map$, .@today * 4 + (.@opened | .@bit);
 	specialeffect EF_COIN;
 	callfunc "F_StarLoot", .@i, $@StarTier[.@i];
