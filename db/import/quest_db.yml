@@ -657,6 +657,26 @@ Body:
     Title: The Lantern Road
   - Id: 94008
     Title: The Pale King's Name
+  # The Last List and Soulfall's side quests (npc/custom/pale_crypt.txt)
+  - Id: 94009
+    Title: "The Last List: Torn Strips"
+  - Id: 94010
+    Title: "The Last List: Forty Souls"
+  - Id: 94011
+    Title: "The Last List: Slow March"
+  - Id: 94012
+    Title: "The Last List: A Name in Hock"
+  - Id: 94013
+    Title: "The Last List: The One Who Chose"
+    Targets:
+      - Mob: A4_FALSE_CHOOSER
+        Count: 1
+  - Id: 94014
+    Title: Six Fires
+  - Id: 94015
+    Title: Roll Call
+  - Id: 94016
+    Title: Paid in Full
   # Act 5's side quests (npc/custom/act5_side.txt).
   - Id: 95001
     Title: The Huntmaster's Stores
@@ -928,3 +948,5 @@ Body:
     Title: "Where Next: Soulfall"
   - Id: 97010
     Title: "Notes: The Glass Panes"
+  - Id: 97011
+    Title: "Roll Call: The Stones"

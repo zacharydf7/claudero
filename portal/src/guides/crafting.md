@@ -211,7 +211,7 @@ Emberfall, Glassfall, Tidefall and Soulfall stones, and for Warding Seals at 150
 that, rounded down. The Crafting page's Trade tab makes both trades too.
 
 Once you've outgrown Emberfall, Glassfall, Tidefall or Soulfall, they also sell its stones for 12 Marks each:
-Emberfall's from level 110, Glassfall's from 124, Tidefall's from 139 and Soulfall's from 152. The Crafting page's Marks
+Emberfall's from level 110, Glassfall's from 124, Tidefall's from 139 and Soulfall's from 161. The Crafting page's Marks
 tab sells them too.
 
 On a unique or mythic, each level up to +10 also raises all the item's bonuses by 10%, so +10 doubles them. Each level

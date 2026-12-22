@@ -1401,3 +1401,21 @@ Body:
       bonus bMaxHPrate,6;
       bonus2 bSubEle,Ele_Dark,10;
       bonus2 bAddRace,RC_DemiHuman,12;
+  - Combos:
+      - Combo:
+          - Burning_Debt_Card
+          - Candle_Reader_Card
+          - Crypt_Bailiff_Card
+    Script: |
+      bonus bMaxHPrate,6;
+      bonus2 bSubEle,Ele_Fire,10;
+      bonus2 bAddRace,RC_Undead,12;
+  - Combos:
+      - Combo:
+          - Pardoned_Pilgrim_Card
+          - Condemned_Pair_Card
+          - Condemned_Butcher_Card
+    Script: |
+      bonus bMaxHPrate,6;
+      bonus2 bSubEle,Ele_Holy,10;
+      bonus2 bAddRace,RC_Angel,12;

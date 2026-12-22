@@ -1029,8 +1029,9 @@ test("marksIncome_ShouldBeASteadyStreamThatMakesPurchasesAChoice_WhenGivenTheSav
   const rows = marksIncome(game, readJson("./benchmarks.json"));
   assert.equal(rows.length, BANDS.length);
   for (const { band, perHour, chase, wantsOverIncome } of rows) {
-    // A 20-Mark Battle Manual takes about an hour.
-    assert.ok(perHour >= 15 && perHour <= 22, `${band}: ${perHour} Marks an hour`);
+    // A 20-Mark Battle Manual takes about an hour. Soulfall pays the most, with the most cards to find
+    // of the third-class bands.
+    assert.ok(perHour >= 15 && perHour <= 23, `${band}: ${perHour} Marks an hour`);
     // About 40 hours, but less in the first acts, which have the lowest prices.
     assert.ok(chase.hours <= 40 * 1.1, `${band}: ${chase.hours} hours to its dearest unique`);
     assert.ok(wantsOverIncome >= 2, `${band}: ${wantsOverIncome} times its income`);

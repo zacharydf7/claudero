@@ -4620,7 +4620,8 @@ OnHour:
         ("When hit, an 8% chance to cast Storm Gust Lv 5 at the attacker, raising the sea god's wrath around it",
          'bonus3 bAutoSpellWhenHit,"WZ_STORMGUST",5,80 + 80 * (getrefine() >= 15);'),
     ], step='a 16% chance', exclusive=True),
-    # Soulfall's bosses, on the Wakeful Heath, in the Burdened Fields and on the Listening Shore (npc/custom/act4.txt)
+    # Soulfall's bosses, on the Wakeful Heath, in the Burdened Fields, on the Listening Shore and on the Pale Crypt's two
+    # floors (npc/custom/act4.txt)
     Unique(61578, 'The Third Rope', 2611, 105, [], 'The first two broke. He was fond of this one.', [
         ('All stats +8, ATK +8%, MATK +8%', 'bonus bAllStats,8; bonus bAtkRate,8; bonus bMatkRate,8;'),
         ('Max HP +10%, 15% less damage from Undead attacks', 'bonus bMaxHPrate,10; bonus2 bSubEle,Ele_Undead,15;'),
@@ -4648,6 +4649,31 @@ OnHour:
         ('Movement speed +10%', 'bonus bSpeedRate,10;'),
     ], step='lasts 15 seconds',
         kill='callfunc "F_UniqueCharge", 61580, 10, 10 + 5 * callfunc("F_UniqueStep", 61580), "March";', exclusive=True),
+    Unique(61581, 'The Fine Print', 2105, 105, [], 'Clause nine says you were never here.', [
+        ('All stats +8, ATK +8%, MATK +8%', 'bonus bAllStats,8; bonus bAtkRate,8; bonus bMatkRate,8;'),
+        ('Every 40 kills, a clause comes into force: 20% less damage taken for 30 seconds', None),
+        ('Max HP +10%', 'bonus bMaxHPrate,10;'),
+    ], step='every 25 kills',
+        kill='''if (++@clause >= 40 - 15 * callfunc("F_UniqueStep", 61581)) {
+	@clause = 0;
+	bonus_script "{ bonus2 bSubRace,RC_All,20; }", 30, 1|8|1024, 1;
+	specialeffect2 EF_GUARD;
+	showscript "Clause nine!", getcharid(3), SELF;
+}''',
+        exclusive=True),
+    Unique(61582, 'Tilted Circlet', 2234, 105, [], 'It never sits straight. Neither did she.', [
+        ('All stats +8, ATK +8%, MATK +8%', 'bonus bAllStats,8; bonus bAtkRate,8; bonus bMatkRate,8;'),
+        ('Tilts to the other side every 10 kills. Light: ATK and MATK +12%. Heavy: 12% less damage taken',
+         'bonus bAtkRate,@tiltby*(@tilt==1); bonus bMatkRate,@tiltby*(@tilt==1); bonus2 bSubRace,RC_All,@tiltby*(@tilt==2);'),
+        ('Max SP +15%', 'bonus bMaxSPrate,15;'),
+    ], step='16% either way',
+        kill='''if (++@tiltkills % 10 == 0 || !@tilt) {
+	@tilt = @tilt == 1 ? 2 : 1;
+	@tiltby = 12 + 4 * callfunc("F_UniqueStep", 61582);
+	showscript @tilt == 1 ? "Light" : "Heavy", getcharid(3), SELF;
+	recalculatestat;
+}''',
+        exclusive=True),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),

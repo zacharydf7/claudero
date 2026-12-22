@@ -551,6 +551,7 @@ OnTimer2000:
 	if (!getmapusers(.Map$))
 		end;
 	freeloop(1);
+	callsub S_Marks;
 	.@king = callfunc("F_Boss", .Map$, 31525);
 	if (!.@king || .@king == $@TombSummon[31525])
 		end;
@@ -592,6 +593,29 @@ OnTimer2000:
 	}
 	callsub S_Walk, .@king, .@x, .@y;
 	end;
+
+// The client drops its marks on every map change.
+OnPCLoadMapEvent:
+	if (strcharinfo(3) == .Map$)
+		@SlabMarks = 0;
+	end;
+
+// S_Marks: for players on A King's Reflection (92015), the minimap marks the slabs he hasn't looked into yet
+// (@SlabMarks has a bit for each one shown).
+S_Marks:
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		attachrid .@aids[.@i];
+		.@marks = checkquest(92015) == 1 && !A2Mirror ? 7 & ~.Broken : 0;
+		for (.@k = 0; .@k < 3; .@k++) {
+			if ((.@marks ^ @SlabMarks) & 1 << .@k)
+				viewpoint .@marks & 1 << .@k ? 1 : 2, 10 + .Slab[.@k] % 16 * 14, 10 + .Slab[.@k] / 16 * 14, 211 + .@k,
+					0xCC99FF;
+		}
+		@SlabMarks = .@marks;
+		detachrid;
+	}
+	return;
 
 // S_Room <x>, <y>: the number of the room the cell is in.
 S_Room:

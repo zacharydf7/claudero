@@ -128263,7 +128263,7 @@
   "kind": "invested",
   "build": {
    "job": 4054,
-   "baseLevel": 151,
+   "baseLevel": 160,
    "jobLevel": 50,
    "skills": {
     "KN_SPEARMASTERY": 10,
@@ -128306,12 +128306,12 @@
     "ALL_FULL_THROTTLE": 5
    },
    "stats": {
-    "str": 112,
-    "agi": 74,
+    "str": 115,
+    "agi": 77,
     "vit": 1,
     "int": 1,
-    "dex": 37,
-    "luk": 124,
+    "dex": 39,
+    "luk": 128,
     "pow": 0,
     "sta": 0,
     "wis": 0,
@@ -128413,7 +128413,7 @@
      "refine": 0,
      "step": 4,
      "cards": [
-      63262
+      63272
      ],
      "options": [
       {
@@ -128436,12 +128436,12 @@
      ],
      "options": [
       {
-       "id": 17,
-       "value": 198
+       "id": 171,
+       "value": 20
       },
       {
-       "id": 158,
-       "value": 50
+       "id": 17,
+       "value": 198
       }
      ]
     }
@@ -128458,18 +128458,18 @@
   },
   "power": {
    "skill": "RK_WINDCUTTER",
-   "damage": 338039,
-   "seconds": 0.53,
-   "dps": 711661,
-   "ehp": 67568,
-   "hitTaken": 7.5,
+   "damage": 304157,
+   "seconds": 0.45,
+   "dps": 760392,
+   "ehp": 71939,
+   "hitTaken": 7,
    "layers": {
     "race": 10,
-    "size": 100,
+    "size": 50,
     "element": 0,
     "boss": 0,
     "skill": 150,
-    "atkRate": 6,
+    "atkRate": 11,
     "range": 25,
     "critDamage": 0,
     "patk": 0,
@@ -128478,7 +128478,7 @@
     "magicElement": 0,
     "magicBoss": 0,
     "magicSkillElement": 0,
-    "matkRate": 6,
+    "matkRate": 11,
     "smatk": 0,
     "subRace": 0,
     "subElement": 0,
@@ -128729,7 +128729,7 @@
   "kind": "invested",
   "build": {
    "job": 4066,
-   "baseLevel": 151,
+   "baseLevel": 160,
    "jobLevel": 50,
    "skills": {
     "KN_RIDING": 1,
@@ -128787,11 +128787,11 @@
     "ALL_FULL_THROTTLE": 5
    },
    "stats": {
-    "str": 129,
+    "str": 130,
     "agi": 1,
-    "vit": 103,
+    "vit": 104,
     "int": 52,
-    "dex": 64,
+    "dex": 65,
     "luk": 1,
     "pow": 0,
     "sta": 0,
@@ -128809,11 +128809,11 @@
      "cards": [
       63266,
       63266,
-      63266
+      63261
      ],
      "options": [
       {
-       "id": 283,
+       "id": 281,
        "value": 50
       },
       {
@@ -128830,7 +128830,7 @@
      "cards": [],
      "options": [
       {
-       "id": 283,
+       "id": 281,
        "value": 50
       },
       {
@@ -128881,7 +128881,7 @@
      "cards": [],
      "options": [
       {
-       "id": 219,
+       "id": 166,
        "value": 25
       },
       {
@@ -128900,7 +128900,7 @@
      ],
      "options": [
       {
-       "id": 283,
+       "id": 281,
        "value": 50
       },
       {
@@ -128958,20 +128958,20 @@
    ]
   },
   "power": {
-   "skill": "LG_HESPERUSLIT",
-   "damage": 514062,
-   "seconds": 0.47,
-   "dps": 1209559,
-   "ehp": 200385,
-   "hitTaken": 2.5,
+   "skill": "LG_BANISHINGPOINT",
+   "damage": 420984,
+   "seconds": 0.46,
+   "dps": 1026790,
+   "ehp": 224589,
+   "hitTaken": 2.2,
    "layers": {
-    "race": 50,
+    "race": 60,
     "size": 100,
     "element": 0,
     "boss": 0,
     "skill": 150,
-    "atkRate": 18,
-    "range": 25,
+    "atkRate": 12,
+    "range": 0,
     "critDamage": 0,
     "patk": 0,
     "magicRace": 0,
@@ -128979,7 +128979,7 @@
     "magicElement": 0,
     "magicBoss": 0,
     "magicSkillElement": 0,
-    "matkRate": 18,
+    "matkRate": 12,
     "smatk": 0,
     "subRace": 0,
     "subElement": 0,
@@ -129265,7 +129265,7 @@
   "kind": "invested",
   "build": {
    "job": 4055,
-   "baseLevel": 151,
+   "baseLevel": 160,
    "jobLevel": 50,
    "skills": {
     "MG_SRECOVERY": 10,
@@ -129386,8 +129386,8 @@
        "value": 198
       },
       {
-       "id": 1,
-       "value": 2970
+       "id": 20,
+       "value": 142
       }
      ]
     },
@@ -129403,8 +129403,8 @@
        "value": 50
       },
       {
-       "id": 20,
-       "value": 142
+       "id": 1,
+       "value": 2970
       }
      ]
     },
@@ -129478,11 +129478,11 @@
   },
   "power": {
    "skill": "WL_SOULEXPANSION",
-   "damage": 275253,
-   "seconds": 1.33,
-   "dps": 347991,
-   "ehp": 43528,
-   "hitTaken": 9.1,
+   "damage": 292457,
+   "seconds": 1.24,
+   "dps": 369741,
+   "ehp": 47876,
+   "hitTaken": 8.3,
    "layers": {
     "race": 0,
     "size": 0,
@@ -129767,7 +129767,7 @@
   "kind": "invested",
   "build": {
    "job": 4067,
-   "baseLevel": 151,
+   "baseLevel": 160,
    "jobLevel": 50,
    "skills": {
     "MG_SRECOVERY": 10,
@@ -129919,8 +129919,8 @@
        "value": 50
       },
       {
-       "id": 1,
-       "value": 2970
+       "id": 220,
+       "value": 19
       }
      ]
     },
@@ -129995,11 +129995,11 @@
   },
   "power": {
    "skill": "SO_CLOUD_KILL",
-   "damage": 809875,
+   "damage": 861253,
    "seconds": 5.41,
-   "dps": 149669,
-   "ehp": 49176,
-   "hitTaken": 8.1,
+   "dps": 159164,
+   "ehp": 57251,
+   "hitTaken": 8.8,
    "layers": {
     "race": 0,
     "size": 0,
@@ -130021,7 +130021,7 @@
     "subElement": 0,
     "subSize": 0,
     "subBoss": 0,
-    "melee": 19,
+    "melee": 38,
     "ranged": 0,
     "magicReduction": 0
    }
@@ -130299,7 +130299,7 @@
   "kind": "invested",
   "build": {
    "job": 4056,
-   "baseLevel": 151,
+   "baseLevel": 160,
    "jobLevel": 50,
    "skills": {
     "AC_OWL": 10,
@@ -130404,8 +130404,8 @@
        "value": 50
       },
       {
-       "id": 1,
-       "value": 2970
+       "id": 5,
+       "value": 25
       }
      ]
     },
@@ -130455,8 +130455,8 @@
        "value": 50
       },
       {
-       "id": 1,
-       "value": 2970
+       "id": 220,
+       "value": 19
       }
      ]
     },
@@ -130474,8 +130474,8 @@
        "value": 198
       },
       {
-       "id": 7,
-       "value": 25
+       "id": 370,
+       "value": 50
       }
      ]
     },
@@ -130489,12 +130489,12 @@
      ],
      "options": [
       {
-       "id": 370,
-       "value": 50
-      },
-      {
        "id": 17,
        "value": 198
+      },
+      {
+       "id": 7,
+       "value": 25
       }
      ]
     }
@@ -130515,11 +130515,11 @@
   },
   "power": {
    "skill": "RA_WUGSTRIKE",
-   "damage": 75448,
+   "damage": 75610,
    "seconds": 1.14,
-   "dps": 279437,
-   "ehp": 40837,
-   "hitTaken": 9.4,
+   "dps": 280036,
+   "ehp": 44754,
+   "hitTaken": 8.9,
    "layers": {
     "race": 0,
     "size": 0,
@@ -130541,7 +130541,7 @@
     "subElement": 0,
     "subSize": 0,
     "subBoss": 0,
-    "melee": 0,
+    "melee": 19,
     "ranged": 0,
     "magicReduction": 0
    }
@@ -130807,7 +130807,7 @@
   "kind": "invested",
   "build": {
    "job": 4068,
-   "baseLevel": 151,
+   "baseLevel": 160,
    "jobLevel": 50,
    "skills": {
     "AC_OWL": 10,
@@ -131025,11 +131025,11 @@
   },
   "power": {
    "skill": "BA_MUSICALSTRIKE",
-   "damage": 43121,
+   "damage": 43149,
    "seconds": 1.88,
-   "dps": 224590,
-   "ehp": 56114,
-   "hitTaken": 9,
+   "dps": 224736,
+   "ehp": 62605,
+   "hitTaken": 8.1,
    "layers": {
     "race": 50,
     "size": 100,
@@ -131319,7 +131319,7 @@
   "kind": "invested",
   "build": {
    "job": 4069,
-   "baseLevel": 151,
+   "baseLevel": 160,
    "jobLevel": 50,
    "skills": {
     "AC_OWL": 10,
@@ -131549,11 +131549,11 @@
   },
   "power": {
    "skill": "DC_THROWARROW",
-   "damage": 54473,
+   "damage": 54515,
    "seconds": 3.1,
-   "dps": 153947,
-   "ehp": 56142,
-   "hitTaken": 9,
+   "dps": 154065,
+   "ehp": 62637,
+   "hitTaken": 8.1,
    "layers": {
     "race": 50,
     "size": 150,
@@ -131855,7 +131855,7 @@
   "kind": "invested",
   "build": {
    "job": 4057,
-   "baseLevel": 151,
+   "baseLevel": 160,
    "jobLevel": 50,
    "skills": {
     "AL_DP": 10,
@@ -132024,7 +132024,7 @@
      "refine": 0,
      "step": 4,
      "cards": [
-      63259
+      63274
      ],
      "options": [
       {
@@ -132043,7 +132043,7 @@
      "refine": 0,
      "step": 4,
      "cards": [
-      63259
+      63274
      ],
      "options": [
       {
@@ -132075,11 +132075,11 @@
   },
   "power": {
    "skill": "AB_JUDEX",
-   "damage": 207069,
-   "seconds": 3.24,
-   "dps": 166578,
-   "ehp": 54424,
-   "hitTaken": 9.3,
+   "damage": 230142,
+   "seconds": 3.02,
+   "dps": 189718,
+   "ehp": 59376,
+   "hitTaken": 8.5,
    "layers": {
     "race": 0,
     "size": 0,
@@ -132094,8 +132094,8 @@
     "magicSize": 100,
     "magicElement": 50,
     "magicBoss": 0,
-    "magicSkillElement": 100,
-    "matkRate": 10,
+    "magicSkillElement": 130,
+    "matkRate": 0,
     "smatk": 0,
     "subRace": 0,
     "subElement": 0,
@@ -132371,7 +132371,7 @@
   "kind": "invested",
   "build": {
    "job": 4070,
-   "baseLevel": 151,
+   "baseLevel": 160,
    "jobLevel": 50,
    "skills": {
     "AL_DP": 10,
@@ -132478,8 +132478,8 @@
        "value": 25
       },
       {
-       "id": 1,
-       "value": 2970
+       "id": 9,
+       "value": 24
       }
      ]
     },
@@ -132495,8 +132495,8 @@
        "value": 198
       },
       {
-       "id": 9,
-       "value": 24
+       "id": 5,
+       "value": 25
       }
      ]
     },
@@ -132540,7 +132540,7 @@
      "refine": 0,
      "step": 4,
      "cards": [
-      63262
+      63272
      ],
      "options": [
       {
@@ -132559,7 +132559,7 @@
      "refine": 0,
      "step": 4,
      "cards": [
-      63262
+      63272
      ],
      "options": [
       {
@@ -132592,18 +132592,18 @@
   },
   "power": {
    "skill": "SR_DRAGONCOMBO",
-   "damage": 64830,
-   "seconds": 0.69,
-   "dps": 648298,
-   "ehp": 43422,
-   "hitTaken": 9.1,
+   "damage": 70739,
+   "seconds": 0.57,
+   "dps": 707385,
+   "ehp": 48074,
+   "hitTaken": 8.3,
    "layers": {
     "race": 50,
     "size": 100,
     "element": 50,
     "boss": 0,
     "skill": 0,
-    "atkRate": 0,
+    "atkRate": 10,
     "range": 25,
     "critDamage": 0,
     "patk": 0,
@@ -132612,7 +132612,7 @@
     "magicElement": 0,
     "magicBoss": 0,
     "magicSkillElement": 0,
-    "matkRate": 0,
+    "matkRate": 10,
     "smatk": 0,
     "subRace": 0,
     "subElement": 0,
@@ -132889,7 +132889,7 @@
   "kind": "invested",
   "build": {
    "job": 4058,
-   "baseLevel": 151,
+   "baseLevel": 160,
    "jobLevel": 50,
    "skills": {
     "BS_IRON": 5,
@@ -132988,12 +132988,12 @@
      ],
      "options": [
       {
-       "id": 18,
-       "value": 99
-      },
-      {
        "id": 450,
        "value": 50
+      },
+      {
+       "id": 18,
+       "value": 99
       }
      ]
     },
@@ -133075,7 +133075,7 @@
      "refine": 0,
      "step": 4,
      "cards": [
-      63262
+      63274
      ],
      "options": [
       {
@@ -133094,7 +133094,7 @@
      "refine": 0,
      "step": 4,
      "cards": [
-      63262
+      63274
      ],
      "options": [
       {
@@ -133128,11 +133128,11 @@
   },
   "power": {
    "skill": "NC_POWERSWING",
-   "damage": 127646,
-   "seconds": 0.69,
-   "dps": 497646,
-   "ehp": 51895,
-   "hitTaken": 7.7,
+   "damage": 135049,
+   "seconds": 0.64,
+   "dps": 562003,
+   "ehp": 57830,
+   "hitTaken": 6.9,
    "layers": {
     "race": 10,
     "size": 50,
@@ -133147,7 +133147,7 @@
     "magicSize": 0,
     "magicElement": 0,
     "magicBoss": 0,
-    "magicSkillElement": 0,
+    "magicSkillElement": 30,
     "matkRate": 6,
     "smatk": 0,
     "subRace": 0,
@@ -133443,7 +133443,7 @@
   "kind": "invested",
   "build": {
    "job": 4071,
-   "baseLevel": 151,
+   "baseLevel": 160,
    "jobLevel": 50,
    "skills": {
     "AM_AXEMASTERY": 10,
@@ -133502,12 +133502,12 @@
     "ALL_FULL_THROTTLE": 5
    },
    "stats": {
-    "str": 112,
-    "agi": 74,
+    "str": 115,
+    "agi": 77,
     "vit": 1,
     "int": 1,
-    "dex": 37,
-    "luk": 124,
+    "dex": 39,
+    "luk": 128,
     "pow": 0,
     "sta": 0,
     "wis": 0,
@@ -133613,7 +133613,7 @@
      "refine": 0,
      "step": 4,
      "cards": [
-      63262
+      63272
      ],
      "options": [
       {
@@ -133632,7 +133632,7 @@
      "refine": 0,
      "step": 4,
      "cards": [
-      63262
+      63272
      ],
      "options": [
       {
@@ -133667,18 +133667,18 @@
   },
   "power": {
    "skill": "GN_CART_TORNADO",
-   "damage": 389202,
+   "damage": 416653,
    "seconds": 1.34,
-   "dps": 324335,
-   "ehp": 39057,
-   "hitTaken": 9.9,
+   "dps": 347211,
+   "ehp": 41248,
+   "hitTaken": 9.3,
    "layers": {
     "race": 10,
     "size": 50,
     "element": 0,
     "boss": 0,
     "skill": 150,
-    "atkRate": 0,
+    "atkRate": 10,
     "range": 25,
     "critDamage": 0,
     "patk": 0,
@@ -133687,7 +133687,7 @@
     "magicElement": 0,
     "magicBoss": 0,
     "magicSkillElement": 0,
-    "matkRate": 0,
+    "matkRate": 10,
     "smatk": 0,
     "subRace": 0,
     "subElement": 0,
@@ -133967,7 +133967,7 @@
   "kind": "invested",
   "build": {
    "job": 4059,
-   "baseLevel": 151,
+   "baseLevel": 160,
    "jobLevel": 50,
    "skills": {
     "AS_RIGHT": 5,
@@ -134059,8 +134059,8 @@
        "value": 198
       },
       {
-       "id": 5,
-       "value": 25
+       "id": 9,
+       "value": 24
       }
      ]
     },
@@ -134076,8 +134076,8 @@
        "value": 50
       },
       {
-       "id": 9,
-       "value": 24
+       "id": 5,
+       "value": 25
       }
      ]
     },
@@ -134121,7 +134121,7 @@
      "refine": 0,
      "step": 4,
      "cards": [
-      63262
+      63274
      ],
      "options": [
       {
@@ -134140,7 +134140,7 @@
      "refine": 0,
      "step": 4,
      "cards": [
-      63262
+      63274
      ],
      "options": [
       {
@@ -134176,11 +134176,11 @@
   },
   "power": {
    "skill": "GC_CROSSIMPACT",
-   "damage": 225200,
-   "seconds": 0.81,
-   "dps": 584934,
-   "ehp": 52784,
-   "hitTaken": 7.5,
+   "damage": 239412,
+   "seconds": 0.66,
+   "dps": 661541,
+   "ehp": 58746,
+   "hitTaken": 6.8,
    "layers": {
     "race": 0,
     "size": 100,
@@ -134195,7 +134195,7 @@
     "magicSize": 0,
     "magicElement": 0,
     "magicBoss": 0,
-    "magicSkillElement": 0,
+    "magicSkillElement": 30,
     "matkRate": 0,
     "smatk": 0,
     "subRace": 0,
@@ -134461,7 +134461,7 @@
   "kind": "invested",
   "build": {
    "job": 4072,
-   "baseLevel": 151,
+   "baseLevel": 160,
    "jobLevel": 50,
    "skills": {
     "NV_BASIC": 9,
@@ -134547,12 +134547,12 @@
      ],
      "options": [
       {
-       "id": 18,
-       "value": 99
-      },
-      {
        "id": 500,
        "value": 50
+      },
+      {
+       "id": 17,
+       "value": 198
       }
      ]
     },
@@ -134568,8 +134568,8 @@
      "cards": [],
      "options": [
       {
-       "id": 17,
-       "value": 198
+       "id": 18,
+       "value": 99
       },
       {
        "id": 9,
@@ -134690,11 +134690,11 @@
   },
   "power": {
    "skill": "SC_TRIANGLESHOT",
-   "damage": 267232,
-   "seconds": 0.44,
-   "dps": 1018028,
-   "ehp": 53594,
-   "hitTaken": 7.4,
+   "damage": 283575,
+   "seconds": 0.35,
+   "dps": 1080285,
+   "ehp": 57335,
+   "hitTaken": 6.9,
    "layers": {
     "race": 10,
     "size": 100,
@@ -134995,7 +134995,7 @@
   "kind": "invested",
   "build": {
    "job": 4211,
-   "baseLevel": 151,
+   "baseLevel": 160,
    "jobLevel": 50,
    "skills": {
     "NJ_TOBIDOUGU": 10,
@@ -135100,8 +135100,8 @@
        "value": 198
       },
       {
-       "id": 1,
-       "value": 2970
+       "id": 9,
+       "value": 24
       }
      ]
     },
@@ -135117,8 +135117,8 @@
        "value": 25
       },
       {
-       "id": 9,
-       "value": 24
+       "id": 1,
+       "value": 2970
       }
      ]
     },
@@ -135134,8 +135134,8 @@
        "value": 198
       },
       {
-       "id": 1,
-       "value": 2970
+       "id": 20,
+       "value": 142
       }
      ]
     },
@@ -135151,8 +135151,8 @@
        "value": 50
       },
       {
-       "id": 20,
-       "value": 142
+       "id": 220,
+       "value": 19
       }
      ]
     },
@@ -135222,11 +135222,11 @@
   },
   "power": {
    "skill": "NJ_KUNAI",
-   "damage": 95341,
+   "damage": 95443,
    "seconds": 1.52,
-   "dps": 317802,
-   "ehp": 38290,
-   "hitTaken": 10.1,
+   "dps": 318142,
+   "ehp": 45033,
+   "hitTaken": 8.8,
    "layers": {
     "race": 60,
     "size": 150,
@@ -135248,7 +135248,7 @@
     "subElement": 0,
     "subSize": 0,
     "subBoss": 0,
-    "melee": 0,
+    "melee": 19,
     "ranged": 0,
     "magicReduction": 0
    }
@@ -135525,7 +135525,7 @@
   "kind": "invested",
   "build": {
    "job": 4212,
-   "baseLevel": 151,
+   "baseLevel": 160,
    "jobLevel": 50,
    "skills": {
     "NJ_TOBIDOUGU": 10,
@@ -135630,8 +135630,8 @@
        "value": 198
       },
       {
-       "id": 1,
-       "value": 2970
+       "id": 9,
+       "value": 24
       }
      ]
     },
@@ -135647,8 +135647,8 @@
        "value": 25
       },
       {
-       "id": 9,
-       "value": 24
+       "id": 1,
+       "value": 2970
       }
      ]
     },
@@ -135664,8 +135664,8 @@
        "value": 198
       },
       {
-       "id": 1,
-       "value": 2970
+       "id": 20,
+       "value": 142
       }
      ]
     },
@@ -135681,8 +135681,8 @@
        "value": 50
       },
       {
-       "id": 20,
-       "value": 142
+       "id": 220,
+       "value": 19
       }
      ]
     },
@@ -135752,11 +135752,11 @@
   },
   "power": {
    "skill": "NJ_KUNAI",
-   "damage": 95341,
+   "damage": 95443,
    "seconds": 1.52,
-   "dps": 317802,
-   "ehp": 37954,
-   "hitTaken": 10.2,
+   "dps": 318142,
+   "ehp": 43814,
+   "hitTaken": 9.1,
    "layers": {
     "race": 60,
     "size": 150,
@@ -135778,7 +135778,7 @@
     "subElement": 0,
     "subSize": 0,
     "subBoss": 0,
-    "melee": 0,
+    "melee": 19,
     "ranged": 0,
     "magicReduction": 0
    }
@@ -136055,7 +136055,7 @@
   "kind": "invested",
   "build": {
    "job": 4215,
-   "baseLevel": 151,
+   "baseLevel": 160,
    "jobLevel": 50,
    "skills": {
     "GS_GLITTERING": 5,
@@ -136184,8 +136184,8 @@
      "cards": [],
      "options": [
       {
-       "id": 158,
-       "value": 50
+       "id": 558,
+       "value": 23
       },
       {
        "id": 220,
@@ -136201,8 +136201,8 @@
      "cards": [],
      "options": [
       {
-       "id": 17,
-       "value": 198
+       "id": 158,
+       "value": 50
       },
       {
        "id": 220,
@@ -136216,12 +136216,12 @@
      "refine": 0,
      "step": 4,
      "cards": [
-      63262
+      63274
      ],
      "options": [
       {
-       "id": 558,
-       "value": 23
+       "id": 17,
+       "value": 198
       },
       {
        "id": 219,
@@ -136235,7 +136235,7 @@
      "refine": 0,
      "step": 4,
      "cards": [
-      63262
+      63274
      ],
      "options": [
       {
@@ -136275,11 +136275,11 @@
   },
   "power": {
    "skill": "RL_FIREDANCE",
-   "damage": 143717,
-   "seconds": 0.86,
-   "dps": 392938,
-   "ehp": 66163,
-   "hitTaken": 7.6,
+   "damage": 149134,
+   "seconds": 0.81,
+   "dps": 435238,
+   "ehp": 73058,
+   "hitTaken": 6.9,
    "layers": {
     "race": 10,
     "size": 100,
@@ -136287,14 +136287,14 @@
     "boss": 0,
     "skill": 150,
     "atkRate": 6,
-    "range": 22,
+    "range": 0,
     "critDamage": 0,
     "patk": 0,
     "magicRace": 0,
     "magicSize": 0,
     "magicElement": 0,
     "magicBoss": 0,
-    "magicSkillElement": 0,
+    "magicSkillElement": 30,
     "matkRate": 6,
     "smatk": 0,
     "subRace": 0,
@@ -136571,7 +136571,7 @@
   "kind": "invested",
   "build": {
    "job": 4239,
-   "baseLevel": 151,
+   "baseLevel": 160,
    "jobLevel": 50,
    "skills": {
     "NV_BASIC": 9,
@@ -136634,12 +136634,12 @@
     "SJ_PROMINENCEKICK": 7
    },
    "stats": {
-    "str": 112,
-    "agi": 74,
+    "str": 115,
+    "agi": 77,
     "vit": 1,
     "int": 1,
-    "dex": 37,
-    "luk": 124,
+    "dex": 39,
+    "luk": 128,
     "pow": 0,
     "sta": 0,
     "wis": 0,
@@ -136743,7 +136743,7 @@
      "refine": 0,
      "step": 4,
      "cards": [
-      63262
+      63274
      ],
      "options": [
       {
@@ -136762,7 +136762,7 @@
      "refine": 0,
      "step": 4,
      "cards": [
-      63262
+      63274
      ],
      "options": [
       {
@@ -136800,11 +136800,11 @@
   },
   "power": {
    "skill": "SJ_PROMINENCEKICK",
-   "damage": 80602,
-   "seconds": 2.33,
-   "dps": 179116,
-   "ehp": 47084,
-   "hitTaken": 8.4,
+   "damage": 81760,
+   "seconds": 1.97,
+   "dps": 209640,
+   "ehp": 53879,
+   "hitTaken": 7.4,
    "layers": {
     "race": 30,
     "size": 100,
@@ -136819,7 +136819,7 @@
     "magicSize": 0,
     "magicElement": 0,
     "magicBoss": 0,
-    "magicSkillElement": 0,
+    "magicSkillElement": 30,
     "matkRate": 18,
     "smatk": 0,
     "subRace": 0,
@@ -137105,7 +137105,7 @@
   "kind": "invested",
   "build": {
    "job": 4240,
-   "baseLevel": 151,
+   "baseLevel": 160,
    "jobLevel": 50,
    "skills": {
     "NV_BASIC": 9,
@@ -137234,8 +137234,8 @@
        "value": 50
       },
       {
-       "id": 1,
-       "value": 2970
+       "id": 20,
+       "value": 142
       }
      ]
     },
@@ -137251,8 +137251,8 @@
        "value": 50
       },
       {
-       "id": 20,
-       "value": 142
+       "id": 220,
+       "value": 19
       }
      ]
     },
@@ -137337,11 +137337,11 @@
   },
   "power": {
    "skill": "SP_SPA",
-   "damage": 302358,
+   "damage": 321511,
    "seconds": 2.94,
-   "dps": 206446,
-   "ehp": 47258,
-   "hitTaken": 8.4,
+   "dps": 219524,
+   "ehp": 53734,
+   "hitTaken": 9.4,
    "layers": {
     "race": 0,
     "size": 0,
@@ -137363,7 +137363,7 @@
     "subElement": 0,
     "subSize": 0,
     "subBoss": 0,
-    "melee": 19,
+    "melee": 38,
     "ranged": 0,
     "magicReduction": 0
    }
@@ -137645,7 +137645,7 @@
   "kind": "invested",
   "build": {
    "job": 4190,
-   "baseLevel": 151,
+   "baseLevel": 160,
    "jobLevel": 50,
    "skills": {
     "NV_BASIC": 9,
@@ -137846,8 +137846,8 @@
      "cards": [],
      "options": [
       {
-       "id": 18,
-       "value": 99
+       "id": 17,
+       "value": 198
       },
       {
        "id": 9,
@@ -137865,12 +137865,12 @@
      ],
      "options": [
       {
-       "id": 17,
-       "value": 198
-      },
-      {
        "id": 158,
        "value": 50
+      },
+      {
+       "id": 17,
+       "value": 198
       }
      ]
     },
@@ -137879,15 +137879,17 @@
      "item": 2607,
      "refine": 0,
      "step": 4,
-     "cards": [],
+     "cards": [
+      63262
+     ],
      "options": [
-      {
-       "id": 17,
-       "value": 198
-      },
       {
        "id": 158,
        "value": 50
+      },
+      {
+       "id": 219,
+       "value": 25
       }
      ]
     },
@@ -137899,8 +137901,8 @@
      "cards": [],
      "options": [
       {
-       "id": 219,
-       "value": 25
+       "id": 215,
+       "value": 50
       },
       {
        "id": 1,
@@ -137919,17 +137921,17 @@
   },
   "power": {
    "skill": "RG_BACKSTAP",
-   "damage": 111595,
-   "seconds": 1.78,
-   "dps": 223191,
-   "ehp": 34942,
+   "damage": 125730,
+   "seconds": 1.42,
+   "dps": 251460,
+   "ehp": 35101,
    "hitTaken": 11,
    "layers": {
     "race": 20,
     "size": 100,
     "element": 0,
     "boss": 0,
-    "skill": 150,
+    "skill": 200,
     "atkRate": 0,
     "range": 50,
     "critDamage": 0,
@@ -138271,7 +138273,7 @@
   "kind": "invested",
   "build": {
    "job": 4218,
-   "baseLevel": 151,
+   "baseLevel": 160,
    "jobLevel": 50,
    "skills": {
     "SU_BASIC_SKILL": 1,
@@ -138481,11 +138483,11 @@
   },
   "power": {
    "skill": "SU_PICKYPECK",
-   "damage": 173071,
+   "damage": 173238,
    "seconds": 2.71,
-   "dps": 150197,
-   "ehp": 79917,
-   "hitTaken": 6.3,
+   "dps": 150342,
+   "ehp": 92764,
+   "hitTaken": 5.5,
    "layers": {
     "race": 50,
     "size": 100,
@@ -138767,7 +138769,7 @@
   "kind": "capped",
   "build": {
    "job": 4054,
-   "baseLevel": 151,
+   "baseLevel": 160,
    "jobLevel": 50,
    "skills": {
     "KN_SPEARMASTERY": 10,
@@ -138810,12 +138812,12 @@
     "ALL_FULL_THROTTLE": 5
    },
    "stats": {
-    "str": 112,
-    "agi": 74,
+    "str": 115,
+    "agi": 77,
     "vit": 1,
     "int": 1,
-    "dex": 37,
-    "luk": 124,
+    "dex": 39,
+    "luk": 128,
     "pow": 0,
     "sta": 0,
     "wis": 0,
@@ -138917,7 +138919,7 @@
      "refine": 0,
      "step": 4,
      "cards": [
-      63262
+      63272
      ],
      "options": [
       {
@@ -138940,12 +138942,12 @@
      ],
      "options": [
       {
-       "id": 17,
-       "value": 198
+       "id": 171,
+       "value": 20
       },
       {
-       "id": 158,
-       "value": 50
+       "id": 17,
+       "value": 198
       }
      ]
     }
@@ -139022,7 +139024,7 @@
      "command": 1,
      "name": "bAtkRate",
      "args": [
-      34
+      29
      ]
     },
     {
@@ -139083,7 +139085,7 @@
      "command": 1,
      "name": "bMatkRate",
      "args": [
-      34
+      29
      ]
     },
     {
@@ -139142,12 +139144,12 @@
    ]
   },
   "power": {
-   "skill": "SM_BASH",
-   "damage": 309796,
-   "seconds": 0.42,
-   "dps": 815251,
-   "ehp": 674935,
-   "hitTaken": 0.6,
+   "skill": "RK_WINDCUTTER",
+   "damage": 21280964,
+   "seconds": 0.4,
+   "dps": 53202409,
+   "ehp": 718592,
+   "hitTaken": 0.5,
    "layers": {
     "race": 210,
     "size": 225,
@@ -139181,7 +139183,7 @@
   "kind": "capped",
   "build": {
    "job": 4066,
-   "baseLevel": 151,
+   "baseLevel": 160,
    "jobLevel": 50,
    "skills": {
     "KN_RIDING": 1,
@@ -139239,11 +139241,11 @@
     "ALL_FULL_THROTTLE": 5
    },
    "stats": {
-    "str": 129,
+    "str": 130,
     "agi": 1,
-    "vit": 103,
+    "vit": 104,
     "int": 52,
-    "dex": 64,
+    "dex": 65,
     "luk": 1,
     "pow": 0,
     "sta": 0,
@@ -139261,11 +139263,11 @@
      "cards": [
       63266,
       63266,
-      63266
+      63261
      ],
      "options": [
       {
-       "id": 283,
+       "id": 281,
        "value": 50
       },
       {
@@ -139282,7 +139284,7 @@
      "cards": [],
      "options": [
       {
-       "id": 283,
+       "id": 281,
        "value": 50
       },
       {
@@ -139333,7 +139335,7 @@
      "cards": [],
      "options": [
       {
-       "id": 219,
+       "id": 166,
        "value": 25
       },
       {
@@ -139352,7 +139354,7 @@
      ],
      "options": [
       {
-       "id": 283,
+       "id": 281,
        "value": 50
       },
       {
@@ -139463,22 +139465,22 @@
      "command": 2,
      "name": "bSkillAtk",
      "args": [
-      "LG_HESPERUSLIT",
-      375
+      "LG_BANISHINGPOINT",
+      225
      ]
     },
     {
      "command": 1,
      "name": "bAtkRate",
      "args": [
-      22
+      28
      ]
     },
     {
      "command": 1,
      "name": "bShortAtkRate",
      "args": [
-      85
+      110
      ]
     },
     {
@@ -139532,7 +139534,7 @@
      "command": 1,
      "name": "bMatkRate",
      "args": [
-      22
+      28
      ]
     },
     {
@@ -139592,10 +139594,10 @@
   },
   "power": {
    "skill": "LG_BANISHINGPOINT",
-   "damage": 1817437,
+   "damage": 11754805,
    "seconds": 0.41,
-   "dps": 4432773,
-   "ehp": 2001896,
+   "dps": 28670255,
+   "ehp": 2243728,
    "hitTaken": 0.2,
    "layers": {
     "race": 210,
@@ -139630,7 +139632,7 @@
   "kind": "capped",
   "build": {
    "job": 4055,
-   "baseLevel": 151,
+   "baseLevel": 160,
    "jobLevel": 50,
    "skills": {
     "MG_SRECOVERY": 10,
@@ -139751,8 +139753,8 @@
        "value": 198
       },
       {
-       "id": 1,
-       "value": 2970
+       "id": 20,
+       "value": 142
       }
      ]
     },
@@ -139768,8 +139770,8 @@
        "value": 50
       },
       {
-       "id": 20,
-       "value": 142
+       "id": 1,
+       "value": 2970
       }
      ]
     },
@@ -140024,11 +140026,11 @@
   },
   "power": {
    "skill": "WL_SOULEXPANSION",
-   "damage": 17657021,
+   "damage": 18762705,
    "seconds": 0.79,
-   "dps": 22323012,
-   "ehp": 553456,
-   "hitTaken": 0.7,
+   "dps": 23720880,
+   "ehp": 608745,
+   "hitTaken": 0.6,
    "layers": {
     "race": 210,
     "size": 225,
@@ -140062,7 +140064,7 @@
   "kind": "capped",
   "build": {
    "job": 4067,
-   "baseLevel": 151,
+   "baseLevel": 160,
    "jobLevel": 50,
    "skills": {
     "MG_SRECOVERY": 10,
@@ -140214,8 +140216,8 @@
        "value": 50
       },
       {
-       "id": 1,
-       "value": 2970
+       "id": 220,
+       "value": 19
       }
      ]
     },
@@ -140450,7 +140452,7 @@
      "command": 1,
      "name": "bNearAtkDef",
      "args": [
-      21
+      2
      ]
     },
     {
@@ -140471,11 +140473,11 @@
   },
   "power": {
    "skill": "MG_FIREBALL",
-   "damage": 217040,
+   "damage": 217706,
    "seconds": 1.84,
-   "dps": 215725,
-   "ehp": 625280,
-   "hitTaken": 0.6,
+   "dps": 216387,
+   "ehp": 571886,
+   "hitTaken": 0.7,
    "layers": {
     "race": 210,
     "size": 225,
@@ -140509,7 +140511,7 @@
   "kind": "capped",
   "build": {
    "job": 4056,
-   "baseLevel": 151,
+   "baseLevel": 160,
    "jobLevel": 50,
    "skills": {
     "AC_OWL": 10,
@@ -140614,8 +140616,8 @@
        "value": 50
       },
       {
-       "id": 1,
-       "value": 2970
+       "id": 5,
+       "value": 25
       }
      ]
     },
@@ -140665,8 +140667,8 @@
        "value": 50
       },
       {
-       "id": 1,
-       "value": 2970
+       "id": 220,
+       "value": 19
       }
      ]
     },
@@ -140684,8 +140686,8 @@
        "value": 198
       },
       {
-       "id": 7,
-       "value": 25
+       "id": 370,
+       "value": 50
       }
      ]
     },
@@ -140699,12 +140701,12 @@
      ],
      "options": [
       {
-       "id": 370,
-       "value": 50
-      },
-      {
        "id": 17,
        "value": 198
+      },
+      {
+       "id": 7,
+       "value": 25
       }
      ]
     }
@@ -140885,7 +140887,7 @@
      "command": 1,
      "name": "bNearAtkDef",
      "args": [
-      40
+      21
      ]
     },
     {
@@ -140906,11 +140908,11 @@
   },
   "power": {
    "skill": "HT_PHANTASMIC",
-   "damage": 864585,
+   "damage": 864637,
    "seconds": 0.27,
-   "dps": 3202166,
-   "ehp": 625000,
-   "hitTaken": 0.6,
+   "dps": 3202361,
+   "ehp": 569055,
+   "hitTaken": 0.7,
    "layers": {
     "race": 210,
     "size": 225,
@@ -140944,7 +140946,7 @@
   "kind": "capped",
   "build": {
    "job": 4068,
-   "baseLevel": 151,
+   "baseLevel": 160,
    "jobLevel": 50,
    "skills": {
     "AC_OWL": 10,
@@ -141343,11 +141345,11 @@
   },
   "power": {
    "skill": "BA_MUSICALSTRIKE",
-   "damage": 3819425,
+   "damage": 3819633,
    "seconds": 0.19,
-   "dps": 19892837,
-   "ehp": 560533,
-   "hitTaken": 0.7,
+   "dps": 19893924,
+   "ehp": 625376,
+   "hitTaken": 0.6,
    "layers": {
     "race": 210,
     "size": 225,
@@ -141381,7 +141383,7 @@
   "kind": "capped",
   "build": {
    "job": 4069,
-   "baseLevel": 151,
+   "baseLevel": 160,
    "jobLevel": 50,
    "skills": {
     "AC_OWL": 10,
@@ -141792,11 +141794,11 @@
   },
   "power": {
    "skill": "DC_THROWARROW",
-   "damage": 4014064,
+   "damage": 4014375,
    "seconds": 0.35,
-   "dps": 11344214,
-   "ehp": 560814,
-   "hitTaken": 0.7,
+   "dps": 11345094,
+   "ehp": 625690,
+   "hitTaken": 0.6,
    "layers": {
     "race": 210,
     "size": 225,
@@ -141830,7 +141832,7 @@
   "kind": "capped",
   "build": {
    "job": 4057,
-   "baseLevel": 151,
+   "baseLevel": 160,
    "jobLevel": 50,
    "skills": {
     "AL_DP": 10,
@@ -141999,7 +142001,7 @@
      "refine": 0,
      "step": 4,
      "cards": [
-      63259
+      63274
      ],
      "options": [
       {
@@ -142018,7 +142020,7 @@
      "refine": 0,
      "step": 4,
      "cards": [
-      63259
+      63274
      ],
      "options": [
       {
@@ -142164,14 +142166,14 @@
      "name": "bMagicAtkEle",
      "args": [
       "Ele_All",
-      125
+      95
      ]
     },
     {
      "command": 1,
      "name": "bMatkRate",
      "args": [
-      30
+      40
      ]
     },
     {
@@ -142231,10 +142233,10 @@
   },
   "power": {
    "skill": "AB_JUDEX",
-   "damage": 12345764,
-   "seconds": 1.24,
-   "dps": 9931648,
-   "ehp": 543654,
+   "damage": 13120249,
+   "seconds": 1.21,
+   "dps": 10815713,
+   "ehp": 593125,
    "hitTaken": 0.7,
    "layers": {
     "race": 210,
@@ -142269,7 +142271,7 @@
   "kind": "capped",
   "build": {
    "job": 4070,
-   "baseLevel": 151,
+   "baseLevel": 160,
    "jobLevel": 50,
    "skills": {
     "AL_DP": 10,
@@ -142376,8 +142378,8 @@
        "value": 25
       },
       {
-       "id": 1,
-       "value": 2970
+       "id": 9,
+       "value": 24
       }
      ]
     },
@@ -142393,8 +142395,8 @@
        "value": 198
       },
       {
-       "id": 9,
-       "value": 24
+       "id": 5,
+       "value": 25
       }
      ]
     },
@@ -142438,7 +142440,7 @@
      "refine": 0,
      "step": 4,
      "cards": [
-      63262
+      63272
      ],
      "options": [
       {
@@ -142457,7 +142459,7 @@
      "refine": 0,
      "step": 4,
      "cards": [
-      63262
+      63272
      ],
      "options": [
       {
@@ -142550,7 +142552,7 @@
      "command": 1,
      "name": "bAtkRate",
      "args": [
-      40
+      30
      ]
     },
     {
@@ -142611,7 +142613,7 @@
      "command": 1,
      "name": "bMatkRate",
      "args": [
-      40
+      30
      ]
     },
     {
@@ -142671,11 +142673,11 @@
   },
   "power": {
    "skill": "SR_DRAGONCOMBO",
-   "damage": 6653058,
+   "damage": 7050111,
    "seconds": 0.1,
-   "dps": 66530580,
-   "ehp": 552115,
-   "hitTaken": 0.7,
+   "dps": 70501109,
+   "ehp": 611271,
+   "hitTaken": 0.6,
    "layers": {
     "race": 210,
     "size": 225,
@@ -142709,7 +142711,7 @@
   "kind": "capped",
   "build": {
    "job": 4058,
-   "baseLevel": 151,
+   "baseLevel": 160,
    "jobLevel": 50,
    "skills": {
     "BS_IRON": 5,
@@ -142808,12 +142810,12 @@
      ],
      "options": [
       {
-       "id": 18,
-       "value": 99
-      },
-      {
        "id": 450,
        "value": 50
+      },
+      {
+       "id": 18,
+       "value": 99
       }
      ]
     },
@@ -142895,7 +142897,7 @@
      "refine": 0,
      "step": 4,
      "cards": [
-      63262
+      63274
      ],
      "options": [
       {
@@ -142914,7 +142916,7 @@
      "refine": 0,
      "step": 4,
      "cards": [
-      63262
+      63274
      ],
      "options": [
       {
@@ -143062,7 +143064,7 @@
      "name": "bMagicAtkEle",
      "args": [
       "Ele_All",
-      225
+      195
      ]
     },
     {
@@ -143129,11 +143131,11 @@
   },
   "power": {
    "skill": "MC_MAMMONITE",
-   "damage": 547019,
-   "seconds": 0.22,
-   "dps": 2486451,
-   "ehp": 659853,
-   "hitTaken": 0.6,
+   "damage": 547041,
+   "seconds": 0.23,
+   "dps": 2378440,
+   "ehp": 735328,
+   "hitTaken": 0.5,
    "layers": {
     "race": 210,
     "size": 225,
@@ -143167,7 +143169,7 @@
   "kind": "capped",
   "build": {
    "job": 4071,
-   "baseLevel": 151,
+   "baseLevel": 160,
    "jobLevel": 50,
    "skills": {
     "AM_AXEMASTERY": 10,
@@ -143226,12 +143228,12 @@
     "ALL_FULL_THROTTLE": 5
    },
    "stats": {
-    "str": 112,
-    "agi": 74,
+    "str": 115,
+    "agi": 77,
     "vit": 1,
     "int": 1,
-    "dex": 37,
-    "luk": 124,
+    "dex": 39,
+    "luk": 128,
     "pow": 0,
     "sta": 0,
     "wis": 0,
@@ -143337,7 +143339,7 @@
      "refine": 0,
      "step": 4,
      "cards": [
-      63262
+      63272
      ],
      "options": [
       {
@@ -143356,7 +143358,7 @@
      "refine": 0,
      "step": 4,
      "cards": [
-      63262
+      63272
      ],
      "options": [
       {
@@ -143451,7 +143453,7 @@
      "command": 1,
      "name": "bAtkRate",
      "args": [
-      40
+      30
      ]
     },
     {
@@ -143512,7 +143514,7 @@
      "command": 1,
      "name": "bMatkRate",
      "args": [
-      40
+      30
      ]
     },
     {
@@ -143572,10 +143574,10 @@
   },
   "power": {
    "skill": "MC_MAMMONITE",
-   "damage": 433110,
-   "seconds": 0.35,
-   "dps": 1397129,
-   "ehp": 597752,
+   "damage": 437935,
+   "seconds": 0.37,
+   "dps": 1327076,
+   "ehp": 631279,
    "hitTaken": 0.6,
    "layers": {
     "race": 210,
@@ -143610,7 +143612,7 @@
   "kind": "capped",
   "build": {
    "job": 4059,
-   "baseLevel": 151,
+   "baseLevel": 160,
    "jobLevel": 50,
    "skills": {
     "AS_RIGHT": 5,
@@ -143702,8 +143704,8 @@
        "value": 198
       },
       {
-       "id": 5,
-       "value": 25
+       "id": 9,
+       "value": 24
       }
      ]
     },
@@ -143719,8 +143721,8 @@
        "value": 50
       },
       {
-       "id": 9,
-       "value": 24
+       "id": 5,
+       "value": 25
       }
      ]
     },
@@ -143764,7 +143766,7 @@
      "refine": 0,
      "step": 4,
      "cards": [
-      63262
+      63274
      ],
      "options": [
       {
@@ -143783,7 +143785,7 @@
      "refine": 0,
      "step": 4,
      "cards": [
-      63262
+      63274
      ],
      "options": [
       {
@@ -143933,7 +143935,7 @@
      "name": "bMagicAtkEle",
      "args": [
       "Ele_All",
-      225
+      195
      ]
     },
     {
@@ -144000,11 +144002,11 @@
   },
   "power": {
    "skill": "GC_ROLLINGCUTTER",
-   "damage": 516818,
-   "seconds": 0.28,
-   "dps": 2067273,
-   "ehp": 671152,
-   "hitTaken": 0.6,
+   "damage": 549656,
+   "seconds": 0.3,
+   "dps": 2035763,
+   "ehp": 746963,
+   "hitTaken": 0.5,
    "layers": {
     "race": 210,
     "size": 225,
@@ -144038,7 +144040,7 @@
   "kind": "capped",
   "build": {
    "job": 4072,
-   "baseLevel": 151,
+   "baseLevel": 160,
    "jobLevel": 50,
    "skills": {
     "NV_BASIC": 9,
@@ -144124,12 +144126,12 @@
      ],
      "options": [
       {
-       "id": 18,
-       "value": 99
-      },
-      {
        "id": 500,
        "value": 50
+      },
+      {
+       "id": 17,
+       "value": 198
       }
      ]
     },
@@ -144145,8 +144147,8 @@
      "cards": [],
      "options": [
       {
-       "id": 17,
-       "value": 198
+       "id": 18,
+       "value": 99
       },
       {
        "id": 9,
@@ -144448,11 +144450,11 @@
   },
   "power": {
    "skill": "AC_DOUBLE",
-   "damage": 334957,
+   "damage": 334984,
    "seconds": 0.26,
-   "dps": 1456333,
-   "ehp": 681461,
-   "hitTaken": 0.6,
+   "dps": 1456450,
+   "ehp": 729034,
+   "hitTaken": 0.5,
    "layers": {
     "race": 210,
     "size": 225,
@@ -144486,7 +144488,7 @@
   "kind": "capped",
   "build": {
    "job": 4211,
-   "baseLevel": 151,
+   "baseLevel": 160,
    "jobLevel": 50,
    "skills": {
     "NJ_TOBIDOUGU": 10,
@@ -144591,8 +144593,8 @@
        "value": 198
       },
       {
-       "id": 1,
-       "value": 2970
+       "id": 9,
+       "value": 24
       }
      ]
     },
@@ -144608,8 +144610,8 @@
        "value": 25
       },
       {
-       "id": 9,
-       "value": 24
+       "id": 1,
+       "value": 2970
       }
      ]
     },
@@ -144625,8 +144627,8 @@
        "value": 198
       },
       {
-       "id": 1,
-       "value": 2970
+       "id": 20,
+       "value": 142
       }
      ]
     },
@@ -144642,8 +144644,8 @@
        "value": 50
       },
       {
-       "id": 20,
-       "value": 142
+       "id": 220,
+       "value": 19
       }
      ]
     },
@@ -144873,7 +144875,7 @@
      "command": 1,
      "name": "bNearAtkDef",
      "args": [
-      40
+      21
      ]
     },
     {
@@ -144894,10 +144896,10 @@
   },
   "power": {
    "skill": "NJ_KUNAI",
-   "damage": 4617632,
+   "damage": 4618160,
    "seconds": 0.3,
-   "dps": 15392105,
-   "ehp": 586012,
+   "dps": 15393867,
+   "ehp": 572604,
    "hitTaken": 0.7,
    "layers": {
     "race": 210,
@@ -144932,7 +144934,7 @@
   "kind": "capped",
   "build": {
    "job": 4212,
-   "baseLevel": 151,
+   "baseLevel": 160,
    "jobLevel": 50,
    "skills": {
     "NJ_TOBIDOUGU": 10,
@@ -145037,8 +145039,8 @@
        "value": 198
       },
       {
-       "id": 1,
-       "value": 2970
+       "id": 9,
+       "value": 24
       }
      ]
     },
@@ -145054,8 +145056,8 @@
        "value": 25
       },
       {
-       "id": 9,
-       "value": 24
+       "id": 1,
+       "value": 2970
       }
      ]
     },
@@ -145071,8 +145073,8 @@
        "value": 198
       },
       {
-       "id": 1,
-       "value": 2970
+       "id": 20,
+       "value": 142
       }
      ]
     },
@@ -145088,8 +145090,8 @@
        "value": 50
       },
       {
-       "id": 20,
-       "value": 142
+       "id": 220,
+       "value": 19
       }
      ]
     },
@@ -145319,7 +145321,7 @@
      "command": 1,
      "name": "bNearAtkDef",
      "args": [
-      40
+      21
      ]
     },
     {
@@ -145340,10 +145342,10 @@
   },
   "power": {
    "skill": "NJ_KUNAI",
-   "damage": 4617632,
+   "damage": 4618160,
    "seconds": 0.3,
-   "dps": 15392105,
-   "ehp": 580865,
+   "dps": 15393867,
+   "ehp": 557101,
    "hitTaken": 0.7,
    "layers": {
     "race": 210,
@@ -145378,7 +145380,7 @@
   "kind": "capped",
   "build": {
    "job": 4215,
-   "baseLevel": 151,
+   "baseLevel": 160,
    "jobLevel": 50,
    "skills": {
     "GS_GLITTERING": 5,
@@ -145507,8 +145509,8 @@
      "cards": [],
      "options": [
       {
-       "id": 158,
-       "value": 50
+       "id": 558,
+       "value": 23
       },
       {
        "id": 220,
@@ -145524,8 +145526,8 @@
      "cards": [],
      "options": [
       {
-       "id": 17,
-       "value": 198
+       "id": 158,
+       "value": 50
       },
       {
        "id": 220,
@@ -145539,12 +145541,12 @@
      "refine": 0,
      "step": 4,
      "cards": [
-      63262
+      63274
      ],
      "options": [
       {
-       "id": 558,
-       "value": 23
+       "id": 17,
+       "value": 198
       },
       {
        "id": 219,
@@ -145558,7 +145560,7 @@
      "refine": 0,
      "step": 4,
      "cards": [
-      63262
+      63274
      ],
      "options": [
       {
@@ -145665,7 +145667,7 @@
      "command": 1,
      "name": "bLongAtkRate",
      "args": [
-      88
+      110
      ]
     },
     {
@@ -145712,7 +145714,7 @@
      "name": "bMagicAtkEle",
      "args": [
       "Ele_All",
-      225
+      195
      ]
     },
     {
@@ -145779,11 +145781,11 @@
   },
   "power": {
    "skill": "RL_FIREDANCE",
-   "damage": 5117635,
-   "seconds": 0.37,
-   "dps": 13992168,
-   "ehp": 660904,
-   "hitTaken": 0.6,
+   "damage": 5310902,
+   "seconds": 0.34,
+   "dps": 15499496,
+   "ehp": 729791,
+   "hitTaken": 0.5,
    "layers": {
     "race": 210,
     "size": 225,
@@ -145817,7 +145819,7 @@
   "kind": "capped",
   "build": {
    "job": 4239,
-   "baseLevel": 151,
+   "baseLevel": 160,
    "jobLevel": 50,
    "skills": {
     "NV_BASIC": 9,
@@ -145880,12 +145882,12 @@
     "SJ_PROMINENCEKICK": 7
    },
    "stats": {
-    "str": 112,
-    "agi": 74,
+    "str": 115,
+    "agi": 77,
     "vit": 1,
     "int": 1,
-    "dex": 37,
-    "luk": 124,
+    "dex": 39,
+    "luk": 128,
     "pow": 0,
     "sta": 0,
     "wis": 0,
@@ -145989,7 +145991,7 @@
      "refine": 0,
      "step": 4,
      "cards": [
-      63262
+      63274
      ],
      "options": [
       {
@@ -146008,7 +146010,7 @@
      "refine": 0,
      "step": 4,
      "cards": [
-      63262
+      63274
      ],
      "options": [
       {
@@ -146160,7 +146162,7 @@
      "name": "bMagicAtkEle",
      "args": [
       "Ele_All",
-      225
+      195
      ]
     },
     {
@@ -146227,10 +146229,10 @@
   },
   "power": {
    "skill": "SJ_PROMINENCEKICK",
-   "damage": 10970517,
-   "seconds": 0.45,
-   "dps": 24378927,
-   "ehp": 598681,
+   "damage": 11110109,
+   "seconds": 0.39,
+   "dps": 28487460,
+   "ehp": 685073,
    "hitTaken": 0.6,
    "layers": {
     "race": 210,
@@ -146265,7 +146267,7 @@
   "kind": "capped",
   "build": {
    "job": 4240,
-   "baseLevel": 151,
+   "baseLevel": 160,
    "jobLevel": 50,
    "skills": {
     "NV_BASIC": 9,
@@ -146394,8 +146396,8 @@
        "value": 50
       },
       {
-       "id": 1,
-       "value": 2970
+       "id": 20,
+       "value": 142
       }
      ]
     },
@@ -146411,8 +146413,8 @@
        "value": 50
       },
       {
-       "id": 20,
-       "value": 142
+       "id": 220,
+       "value": 19
       }
      ]
     },
@@ -146657,7 +146659,7 @@
      "command": 1,
      "name": "bNearAtkDef",
      "args": [
-      21
+      2
      ]
     },
     {
@@ -146678,11 +146680,11 @@
   },
   "power": {
    "skill": "SL_STUN",
-   "damage": 152088,
+   "damage": 152540,
    "seconds": 1.12,
-   "dps": 286778,
-   "ehp": 600892,
-   "hitTaken": 0.6,
+   "dps": 287630,
+   "ehp": 536752,
+   "hitTaken": 0.7,
    "layers": {
     "race": 210,
     "size": 225,
@@ -146716,7 +146718,7 @@
   "kind": "capped",
   "build": {
    "job": 4190,
-   "baseLevel": 151,
+   "baseLevel": 160,
    "jobLevel": 50,
    "skills": {
     "NV_BASIC": 9,
@@ -146917,8 +146919,8 @@
      "cards": [],
      "options": [
       {
-       "id": 18,
-       "value": 99
+       "id": 17,
+       "value": 198
       },
       {
        "id": 9,
@@ -146936,12 +146938,12 @@
      ],
      "options": [
       {
-       "id": 17,
-       "value": 198
-      },
-      {
        "id": 158,
        "value": 50
+      },
+      {
+       "id": 17,
+       "value": 198
       }
      ]
     },
@@ -146950,15 +146952,17 @@
      "item": 2607,
      "refine": 0,
      "step": 4,
-     "cards": [],
+     "cards": [
+      63262
+     ],
      "options": [
-      {
-       "id": 17,
-       "value": 198
-      },
       {
        "id": 158,
        "value": 50
+      },
+      {
+       "id": 219,
+       "value": 25
       }
      ]
     },
@@ -146970,8 +146974,8 @@
      "cards": [],
      "options": [
       {
-       "id": 219,
-       "value": 25
+       "id": 215,
+       "value": 50
       },
       {
        "id": 1,
@@ -147043,7 +147047,7 @@
      "name": "bSkillAtk",
      "args": [
       "RG_BACKSTAP",
-      225
+      175
      ]
     },
     {
@@ -147170,11 +147174,11 @@
    ]
   },
   "power": {
-   "skill": "CR_HOLYCROSS",
-   "damage": 450371,
-   "seconds": 0.44,
-   "dps": 1154796,
-   "ehp": 534775,
+   "skill": "MC_MAMMONITE",
+   "damage": 405814,
+   "seconds": 0.41,
+   "dps": 1096795,
+   "ehp": 537204,
    "hitTaken": 0.7,
    "layers": {
     "race": 210,
@@ -147209,7 +147213,7 @@
   "kind": "capped",
   "build": {
    "job": 4218,
-   "baseLevel": 151,
+   "baseLevel": 160,
    "jobLevel": 50,
    "skills": {
     "SU_BASIC_SKILL": 1,
@@ -147600,11 +147604,11 @@
   },
   "power": {
    "skill": "SU_PICKYPECK",
-   "damage": 4806388,
+   "damage": 4806735,
    "seconds": 1.15,
-   "dps": 4171144,
-   "ehp": 798298,
-   "hitTaken": 0.5,
+   "dps": 4171445,
+   "ehp": 926636,
+   "hitTaken": 0.4,
    "layers": {
     "race": 210,
     "size": 225,

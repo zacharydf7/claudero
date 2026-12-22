@@ -465,19 +465,33 @@ function	script	F_StarData	{
 	$@StarMobs$[74] = " 31567 31568 31569 31570 31571 ";
 	$@StarBosses$[74] = " 31572 ";
 	$@StarChests[74] = 1;
-	setarray $@StarSpotX[592], 48, 343, 131, 128; setarray $@StarSpotY[592], 67, 118, 282, 135; $@StarSpots[148] = 4;
+	setarray $@StarSpotX[592], 52, 343, 130, 114; setarray $@StarSpotY[592], 63, 118, 286, 146; $@StarSpots[148] = 4;
 	$@StarMaps$[75] = "a4_soul02"; $@StarNames$[75] = "Burdened Fields";
 	$@StarRegion[75] = 10; $@StarHunt[75] = 500; $@StarTier[75] = 3;
 	$@StarMobs$[75] = " 31573 31574 31575 31576 31577 ";
 	$@StarBosses$[75] = " 31578 ";
 	$@StarChests[75] = 1;
-	setarray $@StarSpotX[600], 333, 124, 181, 109; setarray $@StarSpotY[600], 138, 305, 70, 151; $@StarSpots[150] = 4;
+	setarray $@StarSpotX[600], 318, 128, 120, 193; setarray $@StarSpotY[600], 91, 343, 134, 251; $@StarSpots[150] = 4;
 	$@StarMaps$[76] = "a4_soul03"; $@StarNames$[76] = "Listening Shore";
 	$@StarRegion[76] = 10; $@StarHunt[76] = 500; $@StarTier[76] = 3;
 	$@StarMobs$[76] = " 31579 31581 31580 31582 31583 ";
 	$@StarBosses$[76] = " 31584 ";
 	$@StarChests[76] = 1;
-	setarray $@StarSpotX[608], 76, 248, 120, 160; setarray $@StarSpotY[608], 107, 137, 242, 167; $@StarSpots[152] = 4;
+	setarray $@StarSpotX[608], 72, 263, 141, 173; setarray $@StarSpotY[608], 110, 87, 256, 168; $@StarSpots[152] = 4;
+	$@StarMaps$[77] = "a4_crypt01"; $@StarNames$[77] = "Pale Crypt F1";
+	$@StarRegion[77] = 10; $@StarHunt[77] = 500; $@StarTier[77] = 3;
+	$@StarMobs$[77] = " 31585 31586 31587 31588 31589 ";
+	$@StarBosses$[77] = " 31590 ";
+	$@StarChests[77] = 2;
+	setarray $@StarSpotX[616], 124, 217, 72, 144; setarray $@StarSpotY[616], 276, 153, 126, 187; $@StarSpots[154] = 4;
+	setarray $@StarSpotX[620], 75, 189, 176; setarray $@StarSpotY[620], 217, 236, 275; $@StarSpots[155] = 3;
+	$@StarMaps$[78] = "a4_crypt02"; $@StarNames$[78] = "Pale Crypt F2";
+	$@StarRegion[78] = 10; $@StarHunt[78] = 500; $@StarTier[78] = 3;
+	$@StarMobs$[78] = " 31591 31594 31593 31595 31592 ";
+	$@StarBosses$[78] = " 31596 ";
+	$@StarChests[78] = 2;
+	setarray $@StarSpotX[624], 122, 267, 51, 222; setarray $@StarSpotY[624], 188, 96, 51, 169; $@StarSpots[156] = 4;
+	setarray $@StarSpotX[628], 181, 139, 161; setarray $@StarSpotY[628], 212, 212, 196; $@StarSpots[157] = 3;
 	return;
 }
 
@@ -596,6 +610,10 @@ a3_tide01,51,284,0	duplicate(StarChest)	Treasure Chest#a3_tide01_0	1324,8,8
 a3_tide02,338,247,0	duplicate(StarChest)	Treasure Chest#a3_tide02_0	1324,8,8
 a3_shrine,196,223,0	duplicate(StarChest)	Treasure Chest#a3_shrine_0	1324,8,8
 a3_shrine,249,272,0	duplicate(StarChest)	Treasure Chest#a3_shrine_1	1324,8,8
-a4_soul01,48,67,0	duplicate(StarChest)	Treasure Chest#a4_soul01_0	1324,8,8
-a4_soul02,333,138,0	duplicate(StarChest)	Treasure Chest#a4_soul02_0	1324,8,8
-a4_soul03,76,107,0	duplicate(StarChest)	Treasure Chest#a4_soul03_0	1324,8,8
+a4_soul01,52,63,0	duplicate(StarChest)	Treasure Chest#a4_soul01_0	1324,8,8
+a4_soul02,318,91,0	duplicate(StarChest)	Treasure Chest#a4_soul02_0	1324,8,8
+a4_soul03,72,110,0	duplicate(StarChest)	Treasure Chest#a4_soul03_0	1324,8,8
+a4_crypt01,124,276,0	duplicate(StarChest)	Treasure Chest#a4_crypt01_0	1324,8,8
+a4_crypt01,75,217,0	duplicate(StarChest)	Treasure Chest#a4_crypt01_1	1324,8,8
+a4_crypt02,122,188,0	duplicate(StarChest)	Treasure Chest#a4_crypt02_0	1324,8,8
+a4_crypt02,181,212,0	duplicate(StarChest)	Treasure Chest#a4_crypt02_1	1324,8,8

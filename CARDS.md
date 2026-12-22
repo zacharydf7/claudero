@@ -984,6 +984,18 @@ Soulfall, Act 4's areas for third classes (#205), has cards a step above the Tid
 | Bone Angler | Listening Shore | Shield | DEF +6; Damage taken from Water attacks -15%; Max HP +5% |
 | Breaker Brute | Listening Shore | Armor | Max HP +8%; DEF +18; Damage taken from melee attacks -5% |
 | Captain Hark | Listening Shore | Weapon | ATK +6%; MATK +6%; After-cast delay -5%; Damage against Undead monsters +10% |
+| Burning Debt | Pale Crypt F1 | Garment | Damage taken from Fire attacks -20%; Max HP +4%; FLEE +12 |
+| Grinning Lackey | Pale Crypt F1 | Footgear | Max HP +8%; LUK +5; Resistance to Stun +50% |
+| Candle Reader | Pale Crypt F1 | Headgear | INT +4; Fire magic damage +18%; Cast time -6% |
+| Crypt Bailiff | Pale Crypt F1 | Shield | DEF +10; Damage taken from Neutral attacks -5%; Max HP +6% |
+| Headless Usher | Pale Crypt F1 | Weapon | ATK +30; Critical damage +12% |
+| The Black Broker | Pale Crypt F1 | Accessory | ATK +5%; MATK +5%; Max SP +10%; SP costs -8% |
+| Pardoned Pilgrim | Pale Crypt F2 | Armor | Max HP +9%; Damage taken from Holy attacks -12%; VIT +3 |
+| Pardoned Chorister | Pale Crypt F2 | Accessory | INT +4; Holy magic damage +15%; After-cast delay -3% |
+| Pardoned Blade | Pale Crypt F2 | Weapon | ATK +30; Damage against Demon monsters +10% |
+| Condemned Pair | Pale Crypt F2 | Garment | Damage taken from Dark attacks -20%; Max HP +5%; FLEE +10 |
+| Condemned Butcher | Pale Crypt F2 | Weapon | ATK +30; Damage against Angel monsters +12% |
+| The False Chooser | Pale Crypt F2 | Armor | Max HP +12%; All stats +3; Damage taken from Holy attacks -12%; Damage taken from Dark attacks -12% |
 
 The endgame's guardians (ENDGAME.md) drop cards of their own, a step above the act bosses' cards:
 
@@ -1048,6 +1060,8 @@ cards and the bonus.
 | Unburied | Wakeful Heath | Restless Bones, Gallows Warden, Cairn Hound | Max HP +6%, damage taken from Undead attacks -10%, damage against Undead monsters +12% |
 | Burdened | Burdened Fields | Clinging Shade, Mourning Imp, Driverless Courser | Max HP +6%, damage taken from Ghost attacks -10%, damage against Demon monsters +12% |
 | Listening | Listening Shore | Sandsworn Blade, Sandsworn Archer, Deaf Drowned | Max HP +6%, damage taken from Dark attacks -10%, damage against Demihuman monsters +12% |
+| Indentured | Pale Crypt F1 | Burning Debt, Candle Reader, Crypt Bailiff | Max HP +6%, damage taken from Fire attacks -10%, damage against Undead monsters +12% |
+| Weighed | Pale Crypt F2 | Pardoned Pilgrim, Condemned Pair, Condemned Butcher | Max HP +6%, damage taken from Holy attacks -10%, damage against Angel monsters +12% |
 
 ## Next
 

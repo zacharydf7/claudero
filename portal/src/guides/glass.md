@@ -64,8 +64,8 @@ Glasswright Nadim's apprentice has walked off after a voice in the glass. Do his
 him again. The last two of her four tasks are in the tomb, so you'll need The Sealed Door done by then. The four go
 through all three places: three panes you can only read with light behind them, a rod to charge with lightning, a king
 to listen to, and the same king to lead over his slabs. You don't have to beat him, and while you're in the tomb for
-either of his tasks, he gets up within a minute. When you're done, any mirror on the flats sends the light wherever you
-ask.
+either of his tasks, he gets up within a minute. For the last task, the minimap marks the slabs he hasn't crossed yet.
+When you're done, any mirror on the flats sends the light wherever you ask.
 
 ## Side quests
 

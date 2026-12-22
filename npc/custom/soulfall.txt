@@ -106,6 +106,8 @@ a4_soul01,1,1,0	script	#heathrise	HIDDEN_NPC,{
 
 // The pyres, where whatever falls is burned. $@PyreX and $@PyreY are where they are.
 -	script	HeathPyre	-1,{
+	if (callfunc("F_Torch", atoi(replacestr(strnpcinfo(2), "py", ""))))	// Six Fires, pale_crypt.txt
+		end;
 	dispbottom "Somebody keeps these lit. Whatever falls within six steps of the fire stays down.", 0xFFCC66;
 	end;
 
@@ -164,8 +166,8 @@ function	script	F_HeathKill	{
 // and drops, and 5% more damage taken (OnPCStatCalcEvent below). Laid down at one of the crossing stones they pay EXP
 // and pennies, more for each the more there are. Dying drops them where it happened for .WaitFor seconds, and leaving
 // the fields loses them. The Toll-Taker comes for whoever carries .TollAt or more, and takes them back a few at a time;
-// what he took makes him drop more, and comes back double with his death. The same script keeps the shore's chains,
-// since both are something a player carries only as long as they stay.
+// what he took makes him drop more, and comes back double with his death. The same script keeps the shore's chains
+// and the crypt's bargains and scales (pale_crypt.txt), since a player has all of them only as long as they stay.
 -	script	SoulBurden	-1,{
 OnInit:
 	.Map$ = "a4_soul02";
@@ -215,13 +217,24 @@ S_Look:
 			@SoulsLost = 0;
 			viewpoint 2, 0, 0, 40, 0xAACCEE;
 			recalculatestat;
+			if (checkquest(94010) == 1)
+				questinfo_refresh;
 			specialeffect2 EF_SOULLIGHT;
 			dispbottom "Your souls were waiting for you. You're carrying " + @Souls + ".", 0xAACCEE;
 		}
 	}
 	if (@Chain && (.@map$ != "a4_soul03" || gettimetick(0) > @ChainEnds))
 		callfunc "F_ChainEnd";
-	.@done = !@Souls && !@SoulsLost && !@Chain;
+	if (@Deals && .@map$ != "a4_crypt01") {
+		@Deals = 0;
+		recalculatestat;
+		dispbottom "Your bargains stay behind on the crypt's first floor.", 0xCC99CC;
+	}
+	if (@ScaleSaw && .@map$ != "a4_crypt02") {
+		@ScaleSaw = 0;
+		recalculatestat;
+	}
+	.@done = !@Souls && !@SoulsLost && !@Chain && !@Deals && !@ScaleSaw;
 	detachrid;
 	return .@done;
 
@@ -288,6 +301,8 @@ S_Toll:
 		$@TollTaken += .@took;
 		if (@Souls / 10 != .@tens) {
 			recalculatestat;
+			if (checkquest(94010) == 1)
+				questinfo_refresh;
 			dispbottom "The Toll-Taker has had " + $@TollTaken + " of your souls. You're down to " + @Souls + ".", 0xAACCEE;
 		}
 		setunitdata .@boss, UMOB_DROPRATE, 100 + .TollDrops * $@TollTaken;
@@ -296,6 +311,11 @@ S_Toll:
 	return;
 
 OnPCDieEvent:
+	if (@Deals) {
+		@Deals = 0;
+		recalculatestat;
+		dispbottom "That ends every bargain you'd signed.", 0xCC99CC;
+	}
 	if (strcharinfo(3) != "a4_soul02" || !@Souls)
 		end;
 	getmapxy .@m$, @SoulsX, @SoulsY, BL_PC;
@@ -355,6 +375,8 @@ function	script	F_FieldsKill	{
 		if (@Souls / 10 == .@had / 10)
 			continue;
 		recalculatestat;
+		if (checkquest(94010) == 1)
+			questinfo_refresh;	// Sergeant Crane wants 40 (pale_crypt.txt)
 		dispbottom "You're carrying " + @Souls + " souls" + (@Souls >= $@SoulMost ? ", and can't take any more" : "") +
 			". Crossing stones by the water will take them off you.", 0xAACCEE;
 	}
@@ -619,21 +641,24 @@ S_Trade:
 	mes "The dead pay in pennies, and I've nowhere to spend them. You might. You have ^0000FF" + F_Have(60534) +
 		"^000000, counting your storage.";
 	next;
-	for (.@i = 0; .@i < getarraysize(.Sells); .@i++)
-		.@menu$ += getitemname(.Sells[.@i]) + " - " + .Costs[.@i] + " pennies:";
+	for (.@i = 0; .@i < getarraysize(.Sells); .@i++) {
+		// A fifth off for those who burned the last list (A4List, pale_crypt.txt)
+		.@cost[.@i] = A4List == 2 ? .Costs[.@i] * 4 / 5 : .Costs[.@i];
+		.@menu$ += getitemname(.Sells[.@i]) + " - " + .@cost[.@i] + " pennies:";
+	}
 	.@k = select(.@menu$ + "Never mind") - 1;
 	if (.@k == getarraysize(.Sells))
 		close;
 	mes "[Ferryman of the Dead]";
-	if (F_Have(60534) < .Costs[.@k]) {
-		mes "You haven't got " + .Costs[.@k] + ". Put a few more of them to rest.";
+	if (F_Have(60534) < .@cost[.@k]) {
+		mes "You haven't got " + .@cost[.@k] + ". Put a few more of them to rest.";
 		close;
 	}
 	if (!checkweight(.Sells[.@k], 1)) {
 		mes "You're carrying too much already. The boat won't take it either.";
 		close;
 	}
-	F_Take(60534, .Costs[.@k]);
+	F_Take(60534, .@cost[.@k]);
 	getitem .Sells[.@k], 1;
 	mes "Done. Don't lose it in the water.";
 	close;

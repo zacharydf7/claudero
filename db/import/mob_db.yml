@@ -9219,6 +9219,514 @@ Body:
       - Item: Captain_Hark_Card
         Rate: 1
         StealProtected: true
+  # The Pale Crypt's monsters (npc/custom/act4.txt and pale_crypt.txt, #205), level 152 to 160: the first floor's, who
+  # work for the Black Broker, and the second's, the Pardoned and the Condemned, five and a boss each.
+  - Id: 31585
+    AegisName: A4_BURNING_DEBT
+    Name: Burning Debt
+    Level: 152
+    Hp: 246000
+    BaseExp: 57000
+    JobExp: 73530
+    Attack: 3087
+    Attack2: 420
+    Defense: 176
+    MagicDefense: 84
+    Str: 178
+    Agi: 184
+    Vit: 108
+    Int: 90
+    Dex: 184
+    Luk: 84
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Demon
+    Element: Fire
+    ElementLevel: 3
+    WalkSpeed: 140
+    AttackDelay: 1000
+    AttackMotion: 600
+    ClientAttackMotion: 480
+    DamageMotion: 300
+    Ai: 13
+    Drops:
+      - Item: Burnt_Promise
+        Rate: 3000
+      - Item: Wax_Thumbprint
+        Rate: 800
+      - Item: Choosers_Feather
+        Rate: 300
+      - Item: Burning_Debt_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31586
+    AegisName: A4_GRINNING_LACKEY
+    Name: Grinning Lackey
+    Level: 153
+    Hp: 285000
+    BaseExp: 60000
+    JobExp: 77400
+    Attack: 3250
+    Attack2: 300
+    Defense: 196
+    MagicDefense: 80
+    Str: 190
+    Agi: 170
+    Vit: 116
+    Int: 70
+    Dex: 186
+    Luk: 90
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Neutral
+    ElementLevel: 3
+    WalkSpeed: 160
+    AttackDelay: 1100
+    AttackMotion: 700
+    ClientAttackMotion: 480
+    DamageMotion: 360
+    Ai: 13
+    Drops:
+      - Item: Burnt_Promise
+        Rate: 3000
+      - Item: Wax_Thumbprint
+        Rate: 800
+      - Item: Choosers_Feather
+        Rate: 300
+      - Item: Grinning_Lackey_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31587
+    AegisName: A4_CANDLE_READER
+    Name: Candle Reader
+    Level: 154
+    Hp: 225000
+    BaseExp: 57000
+    JobExp: 73530
+    Attack: 2925
+    Attack2: 1250
+    Defense: 170
+    MagicDefense: 118
+    Str: 150
+    Agi: 120
+    Vit: 104
+    Int: 190
+    Dex: 200
+    Luk: 88
+    AttackRange: 9
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Undead
+    Element: Fire
+    ElementLevel: 3
+    WalkSpeed: 180
+    AttackDelay: 1200
+    AttackMotion: 900
+    ClientAttackMotion: 384
+    DamageMotion: 336
+    Ai: 05
+    Drops:
+      - Item: Wax_Thumbprint
+        Rate: 3000
+      - Item: Burnt_Promise
+        Rate: 800
+      - Item: Choosers_Feather
+        Rate: 300
+      - Item: Candle_Reader_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31588
+    AegisName: A4_CRYPT_BAILIFF
+    Name: Crypt Bailiff
+    Level: 155
+    Hp: 450000
+    BaseExp: 90000
+    JobExp: 116100
+    Attack: 3510
+    Attack2: 260
+    Defense: 250
+    MagicDefense: 92
+    Str: 224
+    Agi: 84
+    Vit: 166
+    Int: 66
+    Dex: 172
+    Luk: 64
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Undead
+    Element: Neutral
+    ElementLevel: 3
+    WalkSpeed: 240
+    AttackDelay: 1900
+    AttackMotion: 1200
+    ClientAttackMotion: 900
+    DamageMotion: 480
+    Ai: 13
+    Drops:
+      - Item: Wax_Thumbprint
+        Rate: 3000
+      - Item: Burnt_Promise
+        Rate: 800
+      - Item: Choosers_Feather
+        Rate: 300
+      - Item: Crypt_Bailiff_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31589
+    AegisName: A4_HEADLESS_USHER
+    Name: Headless Usher
+    Level: 154
+    Hp: 315000
+    BaseExp: 63000
+    JobExp: 81270
+    Attack: 3315
+    Attack2: 280
+    Defense: 216
+    MagicDefense: 84
+    Str: 204
+    Agi: 168
+    Vit: 128
+    Int: 64
+    Dex: 186
+    Luk: 88
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Undead
+    Element: Dark
+    ElementLevel: 2
+    WalkSpeed: 150
+    AttackDelay: 1200
+    AttackMotion: 800
+    ClientAttackMotion: 480
+    DamageMotion: 420
+    Ai: 13
+    Drops:
+      - Item: Wax_Thumbprint
+        Rate: 3000
+      - Item: Burnt_Promise
+        Rate: 800
+      - Item: Choosers_Feather
+        Rate: 300
+      - Item: Headless_Usher_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31590
+    AegisName: A4_BLACK_BROKER
+    Name: The Black Broker
+    Level: 155
+    Hp: 2000000
+    BaseExp: 180000
+    JobExp: 232200
+    Attack: 3800
+    Attack2: 1500
+    Defense: 240
+    MagicDefense: 140
+    Str: 206
+    Agi: 160
+    Vit: 152
+    Int: 190
+    Dex: 204
+    Luk: 120
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demon
+    Element: Dark
+    ElementLevel: 4
+    WalkSpeed: 140
+    AttackDelay: 1000
+    AttackMotion: 864
+    ClientAttackMotion: 800
+    DamageMotion: 480
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Wax_Thumbprint
+        Rate: 5000
+      - Item: Burnt_Promise
+        Rate: 5000
+      - Item: Choosers_Feather
+        Rate: 3000
+      - Item: Gold_Chest_Key
+        Rate: 3000
+      - Item: Elunium
+        Rate: 1500
+      - Item: Oridecon
+        Rate: 1000
+      - Item: Spendthrifts_Cap
+        Rate: 150
+      - Item: Cowl_of_Restless_Souls
+        Rate: 150
+      - Item: The_Fine_Print
+        Rate: 150
+      - Item: The_Black_Broker_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31591
+    AegisName: A4_PARDONED_PILGRIM
+    Name: Pardoned Pilgrim
+    Level: 156
+    Hp: 304000
+    BaseExp: 65390
+    JobExp: 84350
+    Attack: 3249
+    Attack2: 320
+    Defense: 198
+    MagicDefense: 96
+    Str: 188
+    Agi: 164
+    Vit: 120
+    Int: 90
+    Dex: 188
+    Luk: 90
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Holy
+    ElementLevel: 2
+    WalkSpeed: 180
+    AttackDelay: 1100
+    AttackMotion: 700
+    ClientAttackMotion: 480
+    DamageMotion: 360
+    Ai: 13
+    Drops:
+      - Item: Light_Heart
+        Rate: 3000
+      - Item: Leaden_Heart
+        Rate: 800
+      - Item: Choosers_Feather
+        Rate: 300
+      - Item: Pardoned_Pilgrim_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31592
+    AegisName: A4_PARDONED_CHORISTER
+    Name: Pardoned Chorister
+    Level: 158
+    Hp: 240000
+    BaseExp: 64040
+    JobExp: 82610
+    Attack: 3015
+    Attack2: 1300
+    Defense: 172
+    MagicDefense: 124
+    Str: 152
+    Agi: 124
+    Vit: 108
+    Int: 196
+    Dex: 206
+    Luk: 92
+    AttackRange: 9
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Angel
+    Element: Holy
+    ElementLevel: 3
+    WalkSpeed: 170
+    AttackDelay: 1200
+    AttackMotion: 900
+    ClientAttackMotion: 576
+    DamageMotion: 420
+    Ai: 05
+    Drops:
+      - Item: Light_Heart
+        Rate: 3000
+      - Item: Leaden_Heart
+        Rate: 800
+      - Item: Choosers_Feather
+        Rate: 300
+      - Item: Pardoned_Chorister_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31593
+    AegisName: A4_PARDONED_BLADE
+    Name: Pardoned Blade
+    Level: 158
+    Hp: 352000
+    BaseExp: 74150
+    JobExp: 95650
+    Attack: 3450
+    Attack2: 420
+    Defense: 214
+    MagicDefense: 102
+    Str: 208
+    Agi: 184
+    Vit: 130
+    Int: 110
+    Dex: 198
+    Luk: 96
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Angel
+    Element: Holy
+    ElementLevel: 3
+    WalkSpeed: 130
+    AttackDelay: 1000
+    AttackMotion: 700
+    ClientAttackMotion: 480
+    DamageMotion: 300
+    Ai: 13
+    Drops:
+      - Item: Light_Heart
+        Rate: 3000
+      - Item: Leaden_Heart
+        Rate: 800
+      - Item: Choosers_Feather
+        Rate: 300
+      - Item: Pardoned_Blade_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31594
+    AegisName: A4_CONDEMNED_PAIR
+    Name: Condemned Pair
+    Level: 156
+    Hp: 304000
+    BaseExp: 65390
+    JobExp: 84350
+    Attack: 3249
+    Attack2: 280
+    Defense: 200
+    MagicDefense: 82
+    Str: 196
+    Agi: 160
+    Vit: 124
+    Int: 60
+    Dex: 184
+    Luk: 76
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demon
+    Element: Dark
+    ElementLevel: 2
+    WalkSpeed: 180
+    AttackDelay: 1200
+    AttackMotion: 700
+    ClientAttackMotion: 480
+    DamageMotion: 360
+    Ai: 13
+    Drops:
+      - Item: Leaden_Heart
+        Rate: 3000
+      - Item: Light_Heart
+        Rate: 800
+      - Item: Choosers_Feather
+        Rate: 300
+      - Item: Condemned_Pair_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31595
+    AegisName: A4_CONDEMNED_BUTCHER
+    Name: Condemned Butcher
+    Level: 159
+    Hp: 496000
+    BaseExp: 104490
+    JobExp: 134790
+    Attack: 3618
+    Attack2: 260
+    Defense: 256
+    MagicDefense: 94
+    Str: 232
+    Agi: 90
+    Vit: 172
+    Int: 62
+    Dex: 178
+    Luk: 66
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Demon
+    Element: Dark
+    ElementLevel: 3
+    WalkSpeed: 240
+    AttackDelay: 1900
+    AttackMotion: 1200
+    ClientAttackMotion: 900
+    DamageMotion: 480
+    Ai: 13
+    Drops:
+      - Item: Leaden_Heart
+        Rate: 3000
+      - Item: Light_Heart
+        Rate: 800
+      - Item: Choosers_Feather
+        Rate: 300
+      - Item: Condemned_Butcher_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31596
+    AegisName: A4_FALSE_CHOOSER
+    Name: The False Chooser
+    Level: 160
+    Hp: 2600000
+    BaseExp: 230000
+    JobExp: 296700
+    Attack: 4000
+    Attack2: 1700
+    Defense: 246
+    MagicDefense: 150
+    Str: 214
+    Agi: 170
+    Vit: 160
+    Int: 200
+    Dex: 212
+    Luk: 120
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Angel
+    Element: Holy
+    ElementLevel: 4
+    WalkSpeed: 140
+    AttackDelay: 1000
+    AttackMotion: 864
+    ClientAttackMotion: 800
+    DamageMotion: 480
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Light_Heart
+        Rate: 5000
+      - Item: Leaden_Heart
+        Rate: 5000
+      - Item: Choosers_Feather
+        Rate: 3000
+      - Item: Gold_Chest_Key
+        Rate: 3000
+      - Item: Elunium
+        Rate: 1500
+      - Item: Oridecon
+        Rate: 1000
+      - Item: Crown_of_Answering_Halls
+        Rate: 150
+      - Item: Vest_of_the_Borrowed_Hour
+        Rate: 150
+      - Item: Tilted_Circlet
+        Rate: 150
+      - Item: The_False_Chooser_Card
+        Rate: 1
+        StealProtected: true
   # Spore Hollow (npc/custom/act1.txt): its own monsters for levels 12 to 18, with looks that fit a damp,
   # fungal forest (mob_avail.yml), with behaviors (mob_skill_db.txt, mob_chat_db.yml) and their own cards.
   # The official monsters they replace live on in Act 1's Memory Rift.

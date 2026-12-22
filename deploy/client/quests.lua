@@ -1054,7 +1054,7 @@ QuestInfoList[92014] = {
 QuestInfoList[92015] = {
 	Title = "The Glass Apprentice: A King's Reflection",
 	Description = {
-		"The Sealed King follows whoever is nearest. Lead him over all three slabs of black glass in the Sealed Tomb before he goes back to his chamber, and be close by at the last. Then return to Ruya by the Sealed Door."
+		"The Sealed King follows whoever is nearest. Lead him over all three slabs of black glass in the Sealed Tomb before he goes back to his chamber, and be close by at the last. The minimap marks the slabs he hasn't crossed yet. Then return to Ruya by the Sealed Door."
 	},
 	Summary = "The Sealed Tomb"
 }
@@ -1225,6 +1225,64 @@ QuestInfoList[94008] = {
 		"The Chronicler wants the Pale King's forgotten name. Read the epitaph on each floor of the Damned City, then speak the whole name at the nameless tomb in the Pale Throne."
 	},
 	Summary = "Damned City"
+}
+
+-- The Last List and Soulfall's side quests (npc/custom/pale_crypt.txt)
+QuestInfoList[94009] = {
+	Title = "The Last List: Torn Strips",
+	Description = {
+		"Nib, the Valkyrie Queen's clerk, never got to read out her last list of the dead. She still has the top half. The wind took the rest across the Wakeful Heath in five strips. The first went north of Nib, near the way in. Each strip says in the margin which way the wind took the next, and you can read a strip again where you found it. The last one points to a woman by the far wall, who picked up the corner. Talk to her once you've found all five."
+	},
+	Summary = "Wakeful Heath"
+}
+QuestInfoList[94010] = {
+	Title = "The Last List: Forty Souls",
+	Description = {
+		"Sergeant Crane, in the north of the Burdened Fields, doesn't believe his company was sent up until he can count them. Carry 40 souls at once and talk to him. The Toll-Taker comes for anyone who carries that many."
+	},
+	Summary = "Burdened Fields"
+}
+QuestInfoList[94011] = {
+	Title = "The Last List: Slow March",
+	Description = {
+		"Old Sorrel, the drummer on the Listening Shore, wants to hear the slow march. Defeat six monsters there in slow time, each 4 to 12 seconds after the last. A quicker or slower one starts the count again, and your party's kills count too. Then talk to Old Sorrel."
+	},
+	Summary = "Listening Shore"
+}
+QuestInfoList[94012] = {
+	Title = "The Last List: A Name in Hock",
+	Description = {
+		"Oona Oake sold her name to the Black Broker, and can't be read out without it. She's by the way into the Pale Crypt, under the abbey on the Listening Shore. Get it back for her in one of three ways: pay 150 Ferry Pennies, defeat 40 monsters on the first floor while you hold three of the Broker's bargains, or beat the Broker or take his chest. Then talk to Oona."
+	},
+	Summary = "Pale Crypt F1"
+}
+QuestInfoList[94013] = {
+	Title = "The Last List: The One Who Chose",
+	Description = {
+		"The last name on the list is Ysmay, the Queen's other clerk, who wrote herself in as the one who chooses. On the Pale Crypt's second floor, keep the scales level until there are 40 in each pan, and defeat the False Chooser when she comes down to the dais in the middle. Then tell Nib, by the stairs, what to do with the list."
+	},
+	Summary = "Pale Crypt F2"
+}
+QuestInfoList[94014] = {
+	Title = "Six Fires",
+	Description = {
+		"Bettony, in the northwest of the Wakeful Heath, wants the six pyres lit from the one flame. Light a torch at her fire and click all six pyres within 3 minutes. If the torch burns out or you die, light another. Then return to her."
+	},
+	Summary = "Wakeful Heath"
+}
+QuestInfoList[94015] = {
+	Title = "Roll Call",
+	Description = {
+		"Quartermaster Dunn on the Listening Shore has forgotten the order five of the crew went into the water: Abel, Corrin, Fisk, Maud and Tull. Read the four scratched stones along the shore, work out the order and call the roll with him. Once you've read them all, your quest log keeps what they say."
+	},
+	Summary = "Listening Shore"
+}
+QuestInfoList[94016] = {
+	Title = "Paid in Full",
+	Description = {
+		"The Auditor on the Pale Crypt's first floor buys up the Black Broker's debts. Bring 40 Burnt Promises from the Burning Debts and Grinning Lackeys, and 12 Wax Thumbprints from the Candle Readers, Crypt Bailiffs and Headless Ushers. What's in your storage counts too."
+	},
+	Summary = "Pale Crypt F1"
 }
 
 -- Act 5's side quests (npc/custom/act5_side.txt)
@@ -1969,4 +2027,14 @@ QuestInfoList[97010] = {
 		"He's under the storm. He's been there so long he's forgotten his own face. I make mirrors, Master. I'm going to go and help. Don't be cross. Feed the kiln cat."
 	},
 	Summary = "Glasstorm Wastes"
+}
+QuestInfoList[97011] = {
+	Title = "Roll Call: The Stones",
+	Description = {
+		"Fisk hung back till there was nobody left behind him.",
+		"Abel went in on Maud's heels, holding her coat.",
+		"Tull wouldn't go until he'd seen Corrin do it.",
+		"Corrin wasn't first, whatever he tells you."
+	},
+	Summary = "Listening Shore"
 }

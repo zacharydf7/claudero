@@ -1,0 +1,1190 @@
+//===== The Pale Crypt =======================================
+//= What happens in the crypt under the Listening Shore (act4.txt, #205), and the quests that run through all of
+//= Soulfall. On the first floor (a4_crypt01) the Black Broker's altars trade a gift for a price (PaleAltar), and he
+//= comes to collect from whoever holds three. On the second (a4_crypt02) the dead are weighed: the Pardoned in one pan,
+//= the Condemned in the other, and both have to stay even (PaleScales). The Last List (94009 to 94013) is the area's
+//= story quest, and Six Fires (94014), Roll Call (94015) and Paid in Full (94016) are its side quests.
+//============================================================
+
+//===== Bargains =============================================
+// Six chapels off the first floor's nave, each with a ledger that gives something and takes something for as long as
+// the player stays on the floor (@Deals, one bit each, at most .Most at once). Dying or leaving ends them all, and a
+// ledger takes its own back for the asking. Every 10 kills (@DealKills) pay pennies for each one held (F_BargainKill).
+// While the Broker fights on after his offer ($@BrokerCross) the prices stay and the gifts don't.
+-	script	PaleAltar	-1,{
+	.@k = atoi(replacestr(strnpcinfo(2), "pa", ""));
+	mes "[" + .Name$[.@k] + "]";
+	mes "^777777" + .Says$[.@k] + "^000000";
+	mes "^008800Gives^000000 " + .Gives$[.@k] + ".";
+	mes "^CC0000Takes^000000 " + .Takes$[.@k] + ".";
+	.@held = callfunc("F_BitCount", @Deals);
+	if (@Deals & 1 << .@k) {
+		next;
+		if (select("Cross your name out:Leave it there") == 2)
+			close;
+		@Deals &= ~(1 << .@k);
+		recalculatestat;
+		dispbottom "That bargain is off. You hold " + callfunc("F_BitCount", @Deals) + ".", 0xCC99CC;
+		close;
+	}
+	if (.@held >= .Most) {
+		mes "You already hold three bargains. Cross your name out of one of them first.";
+		close;
+	}
+	mes "It lasts until you cross your name out, leave this floor or die.";
+	next;
+	if (select("Sign your name:Not today") == 2)
+		close;
+	@Deals |= 1 << .@k;
+	callfunc "F_Laden";
+	recalculatestat;
+	specialeffect2 EF_DEVIL;
+	.@held = callfunc("F_BitCount", @Deals);
+	dispbottom "Signed. You hold " + .@held + " of " + .Most + " bargains.", 0xCC99CC;
+	if (.@held == .Most)
+		dispbottom "In the north hall, somebody has started counting.", 0xCC99CC;
+	close;
+
+OnInit:
+	.Most = 3;
+	setarray .Name$, "Ledger of Breath", "Ledger of Haste", "Ledger of Coin", "Ledger of Eyes", "Ledger of Blood",
+		"Ledger of Silence";
+	setarray .Says$, "The candles lean toward you when you breathe in.", "The clock over the ledger has no hands.",
+		"There's a bowl of coins beside it. Every one is cold.",
+		"Somebody has drawn eyes in the margins. They follow you.",
+		"The ink is brown, and it isn't dry.", "You read a line aloud, and don't hear it.";
+	setarray .Gives$, "15% more ATK and MATK", "15% faster attacks and steps", "30% more drops", "25% more EXP",
+		"3% of your HP and SP back with every kill", "25% less damage taken";
+	setarray .Takes$, "25% of your Max HP", "15% more damage from everything", "300 zeny with every kill",
+		"your peace: two more monsters come for you every 10 kills", "your natural HP and SP recovery",
+		"50% more SP for every skill";
+	end;
+}
+a4_crypt01,84,212,4	duplicate(PaleAltar)	Ledger of Breath#pa0	4_VR_BOOK_WHITE
+a4_crypt01,88,148,4	duplicate(PaleAltar)	Ledger of Haste#pa1	4_VR_BOOK_GREEN
+a4_crypt01,82,78,4	duplicate(PaleAltar)	Ledger of Coin#pa2	4_VR_BOOK_YELLOW
+a4_crypt01,210,213,4	duplicate(PaleAltar)	Ledger of Eyes#pa3	4_VR_BOOK_FAIRY
+a4_crypt01,200,145,4	duplicate(PaleAltar)	Ledger of Blood#pa4	4_VR_BOOK_RED
+a4_crypt01,205,78,4	duplicate(PaleAltar)	Ledger of Silence#pa5	4_VR_BOOK_BLUE
+
+// What the bargains and the scales do to a player's stats, in a script of its own: each copy of a script runs its
+// events. It runs without an NPC, so it can't read one's variables. Both end when the player leaves, so they work past
+// the caps like a buff.
+-	script	CryptStats	-1,{
+OnPCRunCalcEvent:
+	if (@Deals) {
+		.@gives = !$@BrokerCross;
+		if (@Deals & 1) {
+			bonus bMaxHPrate, -25;
+			if (.@gives) {
+				bonus bAtkRate, 15;
+				bonus bMatkRate, 15;
+			}
+		}
+		if (@Deals & 2) {
+			bonus2 bSubRace, RC_All, -15;
+			if (.@gives) {
+				bonus bAspdRate, 15;
+				bonus bSpeedAddRate, 15;
+			}
+		}
+		if (@Deals & 4 && .@gives)
+			bonus2 bDropAddRace, RC_All, 30;
+		if (@Deals & 8 && .@gives)
+			bonus2 bExpAddRace, RC_All, 25;
+		if (@Deals & 16) {
+			bonus bNoRegen, 1;
+			bonus bNoRegen, 2;
+		}
+		if (@Deals & 32) {
+			bonus bUseSPrate, 50;
+			if (.@gives)
+				bonus2 bSubRace, RC_All, 25;
+		}
+	}
+	// What the scales on the second floor are doing (PaleScales below): level, or one side's dead angry
+	if (@ScaleSaw == 1) {
+		bonus2 bExpAddRace, RC_All, 15;
+		bonus2 bDropAddRace, RC_All, 15;
+	} else if (@ScaleSaw == 2) {
+		bonus2 bSubRace, RC_DemiHuman, -30;
+		bonus2 bSubRace, RC_Angel, -30;
+	} else if (@ScaleSaw == 3) {
+		bonus2 bSubRace, RC_Demon, -30;
+	}
+	end;
+}
+
+// F_BargainKill <account ids>, <count>: a kill on the first floor.
+function	script	F_BargainKill	{
+	copyarray .@aids, getarg(0), getarg(1);
+	setarray .@pays, 0, 1, 2, 4;	// pennies every 10 kills, by how many bargains are held
+	for (.@i = 0; .@i < getarg(1); .@i++) {
+		attachrid .@aids[.@i];
+		.@held = callfunc("F_BitCount", @Deals);
+		if (!.@held)
+			continue;
+		if (@Deals & 4) {
+			if (Zeny < 300) {
+				@Deals &= ~4;
+				recalculatestat;
+				dispbottom "You can't pay, so the Ledger of Coin has crossed your name out.", 0xCC99CC;
+			} else
+				Zeny -= 300;
+		}
+		if (@Deals & 16 && !$@BrokerCross)
+			percentheal 3, 3;
+		if (++@DealKills % 10)
+			continue;
+		getitem 60534, .@pays[.@held];
+		if (@Deals & 8) {
+			getmapxy .@m$, .@x, .@y, BL_PC;
+			areamonster .@m$, .@x - 5, .@y - 5, .@x + 5, .@y + 5, "--ja--", 31585 + rand(2), 2;
+			.@a = $@mobid[0];
+			.@b = $@mobid[1];
+			unitattack .@a, .@aids[.@i];
+			unitattack .@b, .@aids[.@i];
+		}
+	}
+	return;
+}
+
+// The Black Broker waits out of sight in the north hall until a player with three bargains comes in. At half his HP he
+// stops for .OfferFor seconds with an offer: a chest now and he leaves (OnPaid), or they fight on (S_FightOn), him
+// harder and dropping twice as much, with every bargain's gift called in. After a chest he rests as long as he'd have
+// been dead.
+-	script	PaleBroker	-1,{
+OnInit:
+	.Map$ = "a4_crypt01";
+	.OfferFor = 20;
+	.Rest = 1500;
+	.Quits = 90;
+	initnpctimer;
+	disablenpc "The Broker's Offer#pb";
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	if (getmapusers(.Map$) || .Up)
+		callsub S_Broker;
+	end;
+
+S_Broker:
+	.@now = gettimetick(2);
+	.@boss = callfunc("F_Boss", .Map$, 31590);
+	if (.@boss) {
+		if (.@boss == $@TombSummon[31590])
+			return;
+		getunitdata .@boss, .@mob;
+	}
+	if (.@mob[UMOB_HP] <= 0) {
+		if (.Up)
+			callsub S_Settle;
+		.Under = 0;
+		return;
+	}
+	if (.Up != .@boss) {
+		if (.Under != .@boss) {
+			callfunc "F_BossHide", .@boss, .Map$, 146, 264;
+			.Under = .@boss;
+		}
+		if (.@now < .RestUntil)
+			return;
+		.@n = getareaunits(BL_PC, .Map$, 112, 252, 180, 280, .@aids);
+		for (.@i = 0; .@i < .@n && !.@who; .@i++) {
+			attachrid .@aids[.@i];
+			if (!isdead() && callfunc("F_BitCount", @Deals) >= 3) {
+				.@who = .@aids[.@i];
+				getmapxy .@m$, .@x, .@y, BL_PC;
+			}
+			detachrid;
+		}
+		if (!.@who)
+			return;
+		callfunc "F_BossRise", .@boss, .Map$, .@x, .@y, "#palebroker";
+		unitattack .@boss, .@who;
+		.Up = .@boss;
+		.Under = .Offered = .Idle = 0;
+		mapannounce .Map$, "Three signatures, and all of them yours. The Black Broker has come to collect.", bc_map,
+			0xCC99CC;
+		return;
+	}
+	if ($@BrokerOffer) {
+		if (.@now >= $@BrokerOffer)
+			callsub S_FightOn;
+		return;
+	}
+	if (!.Offered && .@mob[UMOB_HP] <= .@mob[UMOB_MAXHP] / 2) {
+		.Offered = true;
+		$@BrokerOffer = .@now + .OfferFor;
+		unitstopattack .@boss;
+		unitstopwalk .@boss, USW_FORCE_STOP;
+		setunitdata .@boss, UMOB_DMGIMMUNE, 1;
+		setunitdata .@boss, UMOB_MODE, 0;
+		movenpc "The Broker's Offer#pb", .@mob[UMOB_X], .@mob[UMOB_Y] - 1;
+		enablenpc "The Broker's Offer#pb";
+		mapannounce .Map$, "The Black Broker holds up a hand. \"One moment. Let's not be hasty.\" He has an offer " +
+			"for you, for " + .OfferFor + " seconds.", bc_map, 0xCC99CC;
+		return;
+	}
+	if (.@mob[UMOB_TARGETID]) {
+		.Idle = 0;
+		return;
+	}
+	if (++.Idle >= .Quits) {
+		callsub S_Leave;
+		mapannounce .Map$, "The Black Broker checks the time, and goes back to his books.", bc_map, 0xCC99CC;
+	}
+	return;
+
+// OnRefused: somebody said no before the offer ran out.
+OnRefused:
+	if ($@BrokerOffer)
+		callsub S_FightOn;
+	end;
+
+// OnPaid: somebody took the chest. Everyone in reach gets one, and he's gone.
+OnPaid:
+	if (!$@BrokerOffer)
+		end;
+	getunitdata .Up, .@mob;
+	callsub S_Leave;
+	.RestUntil = gettimetick(2) + .Rest;
+	.@n = getareaunits(BL_PC, .Map$, .@mob[UMOB_X] - 18, .@mob[UMOB_Y] - 18, .@mob[UMOB_X] + 18,
+		.@mob[UMOB_Y] + 18, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		attachrid .@aids[.@i];
+		if (!isdead() && @Deals) {
+			getitem 60534, 20;	// Ferry Penny
+			getitem rand(2) ? 60024 : 60056, 1;	// Gold Key or Warding Seal
+			callfunc "F_OonaFreed", 2;
+			specialeffect2 EF_STEAL;
+		}
+		detachrid;
+	}
+	mapannounce .Map$, "\"A pleasure.\" The Black Broker leaves a chest for everybody who signed, and doesn't look " +
+		"back.", bc_map, 0xCC99CC;
+	end;
+
+S_FightOn:
+	disablenpc "The Broker's Offer#pb";
+	$@BrokerOffer = 0;
+	setunitdata .Up, UMOB_MODE, getmonsterinfo(31590, MOB_MODE);
+	setunitdata .Up, UMOB_DMGIMMUNE, 0;
+	setunitdata .Up, UMOB_ATKMIN, getmonsterinfo(31590, MOB_ATKMIN) * 14 / 10;
+	setunitdata .Up, UMOB_ATKMAX, getmonsterinfo(31590, MOB_ATKMAX) * 14 / 10;
+	setunitdata .Up, UMOB_DROPRATE, 200;
+	callsub S_Cross, true;
+	mapannounce .Map$, "\"Then I'm calling it all in.\" Every gift you signed for is gone. The prices aren't.", bc_map,
+		0xFF6666;
+	return;
+
+// S_Leave: he goes back out of sight, whole again.
+S_Leave:
+	.@boss = .Up;
+	callsub S_Settle;
+	setunitdata .@boss, UMOB_HP, getmonsterinfo(31590, MOB_MAXHP);
+	setunitdata .@boss, UMOB_ATKMIN, getmonsterinfo(31590, MOB_ATKMIN);
+	setunitdata .@boss, UMOB_ATKMAX, getmonsterinfo(31590, MOB_ATKMAX);
+	setunitdata .@boss, UMOB_DROPRATE, 100;
+	return;
+
+// S_Settle: the fight is over, one way or another.
+S_Settle:
+	disablenpc "The Broker's Offer#pb";
+	.Up = $@BrokerOffer = 0;
+	if ($@BrokerCross)
+		callsub S_Cross, false;
+	return;
+
+// S_Cross <crossed>: whether he has called the bargains' gifts in.
+S_Cross:
+	$@BrokerCross = getarg(0);
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		attachrid .@aids[.@i];
+		if (@Deals)
+			recalculatestat;
+		detachrid;
+	}
+	return;
+}
+a4_crypt01,1,1,0	script	#palebroker	HIDDEN_NPC,{
+	end;
+}
+a4_crypt01,146,263,4	script	The Broker's Offer#pb	4_VR_BOOK_RED,{
+	mes "[The Black Broker]";
+	if (!@Deals) {
+		mes "I don't believe you've signed anything. This is between me and my clients.";
+		close;
+	}
+	mes "You're good at this. I'm bored of it. Take a chest each, and I walk away.";
+	mes "Or say no, and I collect on everything you've signed. I won't be gentle about it, but I do carry a lot in " +
+		"these pockets.";
+	next;
+	.@choice = select("Take the chest:Fight on");
+	if (!$@BrokerOffer) {
+		mes "[The Black Broker]";
+		mes "Too slow.";
+		close;
+	}
+	close2;
+	donpcevent .@choice == 1 ? "PaleBroker::OnPaid" : "PaleBroker::OnRefused";
+	end;
+}
+
+//===== The scales ===========================================
+// Each of the second floor's dead that's killed drops into a pan: the Pardoned (31591 to 31593) into the first, the
+// Condemned (31594 and 31595) into the second ($@Pan). Within .Even of each other they're level: 15% more EXP and
+// drops, and pennies whenever both have another ten (F_ScaleKill). More than .Tilt apart, the side that's behind is
+// angry: its dead hit 30% harder, and more of them come every .MoreEvery seconds. Level with .Full in both, the False
+// Chooser comes down. She takes less damage the further apart the pans are, and every .ThumbEvery seconds she drops
+// .Thumb hearts into one of them and calls the dead that would even it out. Players see it as @ScaleSaw: 1 level, 2 the
+// Pardoned angry, 3 the Condemned, 4 neither.
+-	script	PaleScales	-1,{
+OnInit:
+	.Map$ = "a4_crypt02";
+	$@ScaleEven = 5;
+	.Tilt = 10;
+	.MoreEvery = 15;
+	.MostCalled = 12;
+	.Full = 40;
+	.ThumbEvery = 25;
+	.Thumb = 4;
+	.Quits = 180;
+	setarray .Pardoned, 31591, 31591, 31592, 31593;
+	setarray .Condemned, 31594, 31594, 31594, 31595;
+	setarray .Says$[1], "The pans hang level, and the whole floor goes easy on you.",
+		"There aren't enough Pardoned in the pan, and the rest are angry. They hit harder, and more are coming.",
+		"There aren't enough Condemned in the pan, and the rest are angry. They hit harder, and more are coming.";
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	if (!getmapusers(.Map$) && !.Up) {
+		$@Pan[0] = $@Pan[1] = 0;
+		.Time = 0;
+		.@n = callsub(S_Called);
+		for (.@i = 0; .@i < .@n; .@i++)
+			removemonster .Called[.@i];
+		deletearray .Called;
+		end;
+	}
+	.Time++;
+	.@off = $@Pan[0] - $@Pan[1];
+	.@apart = max(.@off, -.@off);
+	.@state = .@apart <= $@ScaleEven ? 1 : .@off < -.Tilt ? 2 : .@off > .Tilt ? 3 : 4;
+	if ($@Pan[0] + $@Pan[1] == 0)
+		.@state = 4;
+	.@more = .@state != 1 && .@state != 4 && !.Up && .Time % .MoreEvery == 0;
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	.@pick = -1;
+	if (.@more && .@n)
+		.@pick = rand(.@n);	// not in a ?:, which works out both sides: rand(0) ends the script
+	for (.@i = 0; .@i < .@n; .@i++) {
+		attachrid .@aids[.@i];
+		if (@ScaleSaw != .@state) {
+			@ScaleSaw = .@state;
+			callfunc "F_Laden";
+			recalculatestat;
+			if (.@state != 4)
+				dispbottom .Says$[.@state], .@state == 1 ? 0x99DDEE : 0xFF9977;
+		}
+		if (.@i == .@pick && !isdead())
+			callsub S_More, .@aids[.@i], .@state == 2;
+		detachrid;
+	}
+	callsub S_Chooser, .@apart;
+	end;
+
+// S_Called: how many of the ones S_More sent are up, forgetting those that aren't.
+S_Called:
+	for (.@i = getarraysize(.Called) - 1; .@i >= 0; .@i--)
+		if (!unitexists(.Called[.@i]))
+			deletearray .Called[.@i], 1;
+	return getarraysize(.Called);
+
+// S_More <account>, <Pardoned>: three of the side that's behind come for the attached player, up to .MostCalled at a
+// time.
+S_More:
+	.@up = callsub(S_Called);
+	if (.@up > .MostCalled - 3)
+		return;
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	for (.@i = 0; .@i < 3; .@i++) {
+		.@mob = getarg(1) ? .Pardoned[rand(getarraysize(.Pardoned))] : .Condemned[rand(getarraysize(.Condemned))];
+		areamonster .Map$, .@x - 6, .@y - 6, .@x + 6, .@y + 6, "--ja--", .@mob, 1;
+		.@gid = $@mobid[0];
+		if (!.@gid)
+			continue;
+		.Called[.@up] = .@gid;
+		.@up++;
+		unitattack .@gid, getarg(0);
+	}
+	return;
+
+// S_Chooser <how far apart the pans are>: the False Chooser waits out of sight until the pans call her down.
+S_Chooser:
+	.@apart = getarg(0);
+	.@boss = callfunc("F_Boss", .Map$, 31596);
+	if (.@boss) {
+		if (.@boss == $@TombSummon[31596])
+			return;
+		getunitdata .@boss, .@mob;
+	}
+	if (.@mob[UMOB_HP] <= 0) {
+		if (.Up) {
+			callfunc "F_BroodLeft", .Up, true;
+			$@Pan[0] = $@Pan[1] = 0;
+			.Up = 0;
+			mapannounce .Map$, "Both pans swing up, empty. The scales start again from nothing.", bc_map, 0x99DDEE;
+		}
+		.Under = 0;
+		return;
+	}
+	if (.Up != .@boss) {
+		if (.Under != .@boss) {
+			callfunc "F_BossHide", .@boss, .Map$, 146, 195;
+			.Under = .@boss;
+		}
+		if ($@Pan[0] < .Full || $@Pan[1] < .Full || .@apart > $@ScaleEven)
+			return;
+		callfunc "F_BossRise", .@boss, .Map$, 146, 195, "#palescales";
+		.Up = .@boss;
+		.Under = .Idle = .Since = 0;
+		mapannounce .Map$, "The pans hang dead level. On the dais in the middle, somebody with borrowed wings gets " +
+			"up to say who goes where.", bc_map, 0xFFEEAA;
+		return;
+	}
+	.@takes = 110 - 8 * .@apart;
+	if (.@takes < 30)
+		.@takes = 30;
+	if (.@mob[UMOB_DAMAGETAKEN] != .@takes)
+		setunitdata .@boss, UMOB_DAMAGETAKEN, .@takes;
+	if (!.@mob[UMOB_TARGETID]) {
+		if (++.Idle < .Quits)
+			return;
+		callfunc "F_BroodLeft", .@boss, true;
+		setunitdata .@boss, UMOB_HP, .@mob[UMOB_MAXHP];
+		$@Pan[0] = $@Pan[1] = 0;
+		.Up = 0;
+		mapannounce .Map$, "Nobody's left to choose from. The False Chooser empties both pans and leaves the dais.",
+			bc_map, 0xFFEEAA;
+		return;
+	}
+	.Idle = 0;
+	if (++.Since % .ThumbEvery)
+		return;
+	.@k = rand(2);
+	$@Pan[.@k] = $@Pan[.@k] + .Thumb;
+	if (callfunc("F_BroodLeft", .@boss) < 9)
+		callfunc "F_BroodCall", .@boss, .Map$, .@k ? 31591 : 31594, 3;
+	mapannounce .Map$, "She puts her thumb on the scales: " + .Thumb + " more " + (.@k ? "Condemned" : "Pardoned") +
+		". It's " + $@Pan[0] + " Pardoned to " + $@Pan[1] + " Condemned.", bc_map, 0xFFEEAA;
+	return;
+}
+a4_crypt02,1,1,0	script	#palescales	HIDDEN_NPC,{
+	end;
+}
+a4_crypt02,142,56,4	script	The Scales#ps	4_F_08_STATUE,{
+	mes "[The Scales]";
+	mes "^777777Two pans hang from the statue's hands. In one, light hearts. In the other, heavy ones.^000000";
+	mes "Pardoned: ^0000FF" + $@Pan[0] + "^000000. Condemned: ^0000FF" + $@Pan[1] + "^000000.";
+	next;
+	mes "[The Scales]";
+	mes "^777777Somebody has carved the rules around the base:^000000";
+	mes "Whoever you put down goes in a pan. Keep the pans within 5 of each other, and everything here gives you " +
+		"more, with pennies for every ten in both.";
+	mes "Let them get more than 10 apart, and the side that's behind gets angry, and sends for help.";
+	next;
+	mes "[The Scales]";
+	mes "At forty and forty, level, the Chooser comes down. She's only as strong as the pans are uneven.";
+	close;
+}
+
+// F_ScaleKill <monster>, <account ids>, <count>: a kill on the second floor.
+function	script	F_ScaleKill	{
+	.@mob = getarg(0);
+	if (.@mob < 31591 || .@mob > 31595)
+		return;
+	.@k = .@mob > 31593;
+	.@other = $@Pan[!.@k];
+	.@was = $@Pan[.@k];
+	$@Pan[.@k] = .@was + 1;
+	// Another ten in both pans, while they're level
+	if (.@was >= .@other || (.@was + 1) % 10 || .@other - .@was - 1 > $@ScaleEven)
+		return;
+	copyarray .@aids, getarg(1), getarg(2);
+	for (.@i = 0; .@i < getarg(2); .@i++) {
+		attachrid .@aids[.@i];
+		getitem 60534, 8;
+		dispbottom "Level, at " + (.@was + 1) + " and " + .@other + ". The scales pay you for it.", 0x99DDEE;
+	}
+	return;
+}
+
+// F_CryptKill (a kill hook, killhook.txt): what a kill does on the crypt's two floors, and for The Last List anywhere
+// in Soulfall.
+function	script	F_CryptKill	{
+	.@map$ = strcharinfo(3);
+	.@crypt = compare(.@map$, "a4_crypt");
+	if (!.@crypt && !compare(.@map$, "a4_soul"))
+		return;
+	copyarray .@aids, getarg(4), getarg(5);
+	.@mob = getarg(0);
+	callfunc "F_ListKill", .@mob, .@aids, getarg(5), getarg(8);
+	if (!.@crypt)
+		return;
+	if (.@map$ == "a4_crypt01")
+		callfunc "F_BargainKill", .@aids, getarg(5);
+	else
+		callfunc "F_ScaleKill", .@mob, .@aids, getarg(5);
+	return;
+}
+
+//===== The Last List ========================================
+// Nib was the Valkyrie Queen's clerk, and wrote the names she read out. The Last List (94009 to 94013) is the list from
+// the night she fell, which nobody has read. Each step gives the next one:
+//   94009 Torn Strips: five strips on the Wakeful Heath, each saying where the wind took the next (A4Strips counts
+//         them), ending at Ingrid Vael, who picked up the last
+//   94010 Forty Souls: Sergeant Crane in the Burdened Fields wants 40 souls laid down at once, his whole company
+//   94011 Slow March: Old Sorrel on the shore wants six kills in slow time, .Slow to .Late milliseconds apart (A4March)
+//   94012 A Name in Hock: Oona Oake sold her name to the Black Broker: pay him, kill 40 holding three bargains
+//         (A4Oona), or make him go away (A4Oona -1)
+//   94013 The One Who Chose: the False Chooser, then A4List: 1 Nib keeps the list, 2 it's burned, 3 the Ferryman has it
+// Whoever takes a step gives the next, so each has a "!" for it as well as a "?": the Acts page looks for each quest's
+// "!" (deploy/acts/build.py).
+
+// F_ListReward: what each step but the last pays. The caller has checked for room.
+function	script	F_ListReward	{
+	getexp 5400000, 4300000;
+	Zeny += 150000;
+	getitem 60006, 10;	// Shard Dust
+	getitem 60003, 2;	// Ascension Shard
+	return;
+}
+
+// F_OonaFreed <how>: the Broker has let Oona's name go: 1 beaten, 2 bought off for the attached player.
+function	script	F_OonaFreed	{
+	if (checkquest(94012) != 1 || A4Oona < 0)
+		return;
+	A4Oona = -1;
+	questinfo_refresh;
+	dispbottom getarg(0) == 1 ? "Oona's page was in his pocket. Take it to her, by the way in." :
+		"Oona's page is in the chest, right at the bottom. Take it to her, by the way in.", 0xCC99CC;
+	return;
+}
+
+// F_ListKill <monster>, <account ids>, <count>, <drop rate>: a kill anywhere in Soulfall, for the players on The Last
+// List, and for those who gave the list to the Ferryman and are paid for bosses. Thrice-Hanged Jack's later lives keep
+// only part of his drops (soulfall.txt), and don't pay again.
+function	script	F_ListKill	{
+	.@mob = getarg(0);
+	copyarray .@aids, getarg(1), getarg(2);
+	setarray .@bosses, 31572, 31578, 31584, 31590, 31596;
+	.@boss = inarray(.@bosses, .@mob) >= 0;
+	.@now = gettimetick(0);
+	for (.@i = 0; .@i < getarg(2); .@i++) {
+		attachrid .@aids[.@i];
+		if (.@boss && A4List == 3 && getarg(3) >= 100) {
+			getitem 60534, 15;
+			dispbottom "The Ferryman crosses a name off your list, and pays you for the trouble.", 0xAACCEE;
+		}
+		if (.@mob == 31590)
+			callfunc "F_OonaFreed", 1;
+		.@map$ = strcharinfo(3);
+		if (.@map$ == "a4_soul03" && checkquest(94011) == 1 && A4March < 6) {
+			.@since = .@now - @MarchAt;
+			@MarchAt = .@now;
+			if (A4March && .@since < 4000) {
+				A4March = 1;
+				dispbottom "Too quick! Old Sorrel starts the count again. One.", 0xEECC88;
+			} else if (A4March && .@since > 12000) {
+				A4March = 1;
+				dispbottom "The beat's gone cold. Old Sorrel starts the count again. One.", 0xEECC88;
+			} else if (++A4March == 6) {
+				questinfo_refresh;
+				dispbottom "Six, in slow time. Go back to Old Sorrel.", 0xEECC88;
+			} else
+				dispbottom "That's " + A4March + ". Wait for it...", 0xEECC88;
+		}
+		if (.@map$ == "a4_crypt01" && checkquest(94012) == 1 && A4Oona >= 0 && A4Oona < 40 &&
+			callfunc("F_BitCount", @Deals) >= 3) {
+			if (++A4Oona == 40) {
+				questinfo_refresh;
+				dispbottom "Somewhere a page tears. That's Oona's debt worked off. Tell her, by the way in.", 0xCC99CC;
+			} else if (A4Oona % 10 == 0)
+				dispbottom "Worked off for Oona: " + A4Oona + " of 40.", 0xCC99CC;
+		}
+	}
+	return;
+}
+
+a4_soul01,350,262,4	script	Nib#heath	20939,{
+	mes "[Nib]";
+	switch (checkquest(94009)) {
+	case -1:
+		mes "Name? No, don't tell me. You're not on it. You're breathing.";
+		mes "^777777She's holding half a sheet of paper in both hands, as if it might be taken off her.^000000";
+		next;
+		mes "[Nib]";
+		mes "I'm Nib. I was Her Majesty's clerk. She chose, and I wrote it down: these ones up, those ones down. And " +
+			"at the end of the night I read it out loud, and everybody went.";
+		mes "She'd just finished choosing when you people came. I never got to read it. That's what they're all " +
+			"waiting for out there. They're waiting for me.";
+		next;
+		mes "[Nib]";
+		mes "The wind got it before I could read it. I've got the top half. The rest is in strips, all over this " +
+			"heath, and I'm not allowed off my spot until I'm dismissed, and there's nobody to dismiss me.";
+		mes "^777777(" + callfunc("F_PowerLine", 140, 160) + ")^000000";
+		next;
+		if (select("I'll find the rest of it:Not now") == 2)
+			close;
+		setquest 94009;
+		mes "[Nib]";
+		mes "The first one went straight ^0000FFnorth^000000 of here, not far. Each one's got a bit of my " +
+			"handwriting on it. I always note which way the wind is blowing. Habit.";
+		close;
+	case 1:
+		mes "Five strips. You've got " + A4Strips + ". The first one went ^0000FFnorth^000000 of here, and every one " +
+			"of them says which way the wind was going next.";
+		close;
+	}
+	if (checkquest(94013) == 2)
+		mes A4List == 2 ? "It's very quiet, not having a list. I think I like it." : "One of me's down in the crypt " +
+			"too. Don't ask how. It's a clerk thing.";
+	else
+		mes "They're all going to be on it, aren't they? Everybody you've talked to. I remember the names. I just " +
+			"never remember that they're people until somebody says them back to me.";
+	close;
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90404) == 2 && checkquest(94009) == -1 && BaseLevel >= 138";
+	end;
+}
+
+// Nib by the stairs of the second floor, where the list ends.
+a4_crypt02,150,32,4	script	Nib#crypt	20939,{
+	mes "[Nib]";
+	if (checkquest(94013) == -1) {
+		mes "This is as far down as I'm allowed. If you see any of my list up on the heath, I'd like it back.";
+		close;
+	}
+	if (checkquest(94013) == 2) {
+		if (A4List == 1) {
+			.@today = atoi(gettimestr("%Y%m%d", 9));
+			if (A4ListDay == .@today) {
+				mes "I'm on the M's. Come back tomorrow, there'll be more change.";
+				close;
+			}
+			if (!checkweight(60534, 25)) {
+				mes "I've got pennies for you, only you've no room for them. Put something down first.";
+				close;
+			}
+			A4ListDay = .@today;
+			getitem 60534, 25;
+			mes "Twenty-five more of them went today, and every one left a penny for whoever got the list back. " +
+				"That's you.";
+			close;
+		}
+		mes A4List == 2 ? "They're choosing for themselves. It's taking ages. Nobody seems to mind." :
+			"The Ferryman reads it out like a shopping list. But he does read it out.";
+		close;
+	}
+	if (checkquest(94013, HUNTING) != 2) {
+		mes "You've got nearly all of it. Read me the bottom. No, I know what it says. I wrote it.";
+		mes "The last name's ^0000FFYsmay^000000. She was the other clerk. She was going down, so she took my pen " +
+			"and wrote herself in at the top as the one who chooses.";
+		next;
+		mes "[Nib]";
+		mes "She's on the dais in the middle, in Her Majesty's spare wings. She only comes down when the scales are " +
+			"level with ^0000FF40 in each pan^000000. The statue up ahead has the rules on it.";
+		mes "Make her stop. Then come and tell me what to do with the list.";
+		close;
+	}
+	mes "She's stopped. I heard the pans go.";
+	mes "She wasn't wicked, you know. She just couldn't stand to read her own name out.";
+	next;
+	setarray .@id, 60005, 60024, $@AlbBook[0];	// Radiant Shard, Gold Key, Album Page
+	setarray .@amount, 4, 2, 1;
+	.@id[3] = callfunc("F_SideGear", 0, true);
+	.@amount[3] = 1;
+	mes "[Nib]";
+	if (!checkweight2(.@id, .@amount)) {
+		mes "I've got something for you, only you've no room for it. I'll wait. I'm a clerk.";
+		close;
+	}
+	mes "So that's all of it. Every name. I could read it out now. I don't know if I should. She's gone, and I never " +
+		"asked her why, about any of them.";
+	mes "^777777What you tell her can't be changed later.^000000";
+	next;
+	.@choice = select("Keep it, Nib. Read it your way. (25 Ferry Pennies a day from her):" +
+		"Burn it. Let them choose. (the Ferryman's prices drop by a fifth):" +
+		"Give it to the Ferryman. (15 Ferry Pennies for every Soulfall boss)");
+	mes "[Nib]";
+	switch (.@choice) {
+	case 1:
+		mes "My way? I'd have to talk to them. All of them. I'd have to ask what they want.";
+		mes "^777777She gets a pen out from behind her ear and crosses out the words at the top of the page. Then " +
+			"she writes \"Good evening\" there instead.^000000";
+		break;
+	case 2:
+		mes "^777777She holds it over the candle herself. It takes a long time to burn, for something so thin.^000000";
+		mes "Oh. Listen. They've started talking to each other.";
+		break;
+	default:
+		mes "He'll get jam on it. But he knows the way, and he never once asked me who deserved it.";
+		mes "^777777She folds it twice, very neatly, and writes his name on the outside.^000000";
+	}
+	completequest 94013;
+	A4List = .@choice;
+	callfunc "F_SideGear", 4;
+	for (.@i = 0; .@i < 3; .@i++)
+		getitem .@id[.@i], .@amount[.@i];
+	getexp 10800000, 8700000;
+	Zeny += 350000;
+	callfunc "F_AreaLegacy", "#SoulLegacy", 1, 350, "The Last List";
+	next;
+	mes "[Nib]";
+	mes "I think you just dismissed me. Nobody's ever done that. Thank you.";
+	mes "^777777(The gear she gives you is unidentified: a Magnifier shows its bonuses.)^000000";
+	close;
+
+OnInit:
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(94013, HUNTING) == 2";
+	end;
+}
+
+// The torn strips, in the order the wind left them (the number after "ls").
+-	script	ListStrip	-1,{
+	.@k = atoi(replacestr(strnpcinfo(2), "ls", ""));
+	mes "^777777A strip of paper, held down by a stone.^000000";
+	if (checkquest(94009) == -1) {
+		mes "^777777It's covered in names, in very small handwriting.^000000";
+		close;
+	}
+	if (A4Strips < .@k) {
+		mes "^777777The writing starts halfway through a word. There must be one that comes before it.^000000";
+		close;
+	}
+	mes "^0000FF" + .Reads$[.@k] + "^000000";
+	mes "In the margin: ^0000FF" + .Wind$[.@k] + "^000000";
+	if (A4Strips == .@k && checkquest(94009) == 1) {
+		A4Strips++;
+		if (A4Strips == 5)
+			questinfo_refresh;
+		close2;
+		dispbottom "Strips found: " + A4Strips + " of 5. You can read them again where they were.", 0xFFCC66;
+		end;
+	}
+	close;
+
+OnInit:
+	setarray .Reads$, "Hollis Arden, down. Wren Arden, up. They asked to go together. H.M. said no.",
+		"Sergeant A. Crane, down, for losing his company. The company, forty, up. He has not been told.",
+		"Old Sorrel, drummer, up. He says he will not go without Captain Hark.",
+		"Oona Oake. No entry. She says she sold her name. Can one do that? Ask H.M.",
+		"Clerk Ysmay, down. She watched me write it.";
+	setarray .Wind$, "wind to the southeast, down the slope.",
+		"wind to the west, a long gust. Lost sight of it by the broken ground.",
+		"wind to the northwest. Mild.", "wind to the northwest again, toward the bridge.",
+		"wind to the northwest. A woman by the far wall picked something up.";
+	end;
+}
+a4_soul01,344,290,4	duplicate(ListStrip)	Torn Strip#ls0	4_EP18_PAPERS
+a4_soul01,372,232,4	duplicate(ListStrip)	Torn Strip#ls1	4_EP18_PAPERS
+a4_soul01,256,204,4	duplicate(ListStrip)	Torn Strip#ls2	4_EP18_PAPERS
+a4_soul01,192,240,4	duplicate(ListStrip)	Torn Strip#ls3	4_EP18_PAPERS
+a4_soul01,112,288,4	duplicate(ListStrip)	Torn Strip#ls4	4_EP18_PAPERS
+
+a4_soul01,60,330,4	script	Ingrid Vael	4_F_NFLOSTGIRL,{
+	mes "[Ingrid Vael]";
+	if (checkquest(94009) != 1) {
+		mes checkquest(94009) == 2 ? "I went looking for my name on it. Then I stopped. I don't mind not knowing, " +
+			"for one more night." : "You can hear them calling names, if you listen. It's only the wind. I've checked.";
+		close;
+	}
+	if (A4Strips < 5) {
+		mes "I found a piece of paper. It has a name on it, and it isn't mine to give to just anybody. If you had " +
+			"the piece that comes before it, I'd know you were collecting them.";
+		close;
+	}
+	if (!callfunc("F_QuestRoom")) {
+		mes "Your hands are full. Put something down first, and I'll give it to you.";
+		close;
+	}
+	mes "You've got the piece before it! Here, this is the corner. It only says \"see over\", and there's nothing " +
+		"over.";
+	mes "I read a bit. I know I shouldn't. There's a sergeant on it, down in the fields, who doesn't know his men " +
+		"got in.";
+	next;
+	mes "[Ingrid Vael]";
+	mes "Somebody ought to tell him, don't you think? Before any list gets read out loud. If it were me, I'd want to " +
+		"know.";
+	mes "He's in the ^0000FFBurdened Fields^000000, in the north. He's been counting the same forty heads since I " +
+		"got here.";
+	completequest 94009;
+	setquest 94010;
+	callfunc "F_ListReward";
+	close;
+
+OnInit:
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(94009) == 1 && A4Strips >= 5";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(94009) == 1 && A4Strips >= 5 && checkquest(94010) == -1";
+	end;
+}
+
+a4_soul02,166,289,4	script	Sergeant Crane	4_M_NFDEADSWDMAN,{
+	mes "[Sergeant Crane]";
+	if (checkquest(94010) == -1) {
+		mes "Thirty-seven, thirty-eight... Stand still, can't you? I'm counting.";
+		close;
+	}
+	if (checkquest(94010) == 2) {
+		mes "All forty, all up. I don't care what it says next to mine.";
+		close;
+	}
+	if (@Souls < 40) {
+		mes "Up? My lot? The whole company?";
+		mes "I'll believe it when I've counted them. They're out there in that crowd, hanging on to whoever gives " +
+			"them a kicking. Bring me ^0000FFforty souls, all at once^000000. I won't have them coming in dribs and " +
+			"drabs.";
+		mes "^777777You're carrying " + @Souls + ". At 40, the Toll-Taker comes for them.^000000";
+		close;
+	}
+	if (!callfunc("F_QuestRoom")) {
+		mes "You're loaded like a mule, and not just with my men. Put some of your own kit away first.";
+		close;
+	}
+	// Paid before the talk goes on: a dialog left open closes after a minute.
+	@Souls -= 40;
+	recalculatestat;
+	completequest 94010;
+	setquest 94011;
+	callfunc "F_ListReward";
+	specialeffect2 EF_SOULLIGHT;
+	mes "Thirty-eight. Thirty-nine. ...Forty.";
+	mes "^777777He counts them again. He gets forty again. He sits down in the mud.^000000";
+	next;
+	mes "[Sergeant Crane]";
+	mes "I marched them into that river. I thought they'd all be on their way down on account of me.";
+	mes "You want the rest of that list? There's a drummer over on the ^0000FFListening Shore^000000, Old Sorrel. He " +
+		"was at the front of the line that night. Take the ferry. And walk soft.";
+	close;
+
+OnInit:
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(94010) == 1 && @Souls >= 40";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(94010) == 1 && @Souls >= 40 && checkquest(94011) == -1";
+	end;
+}
+
+a4_soul03,178,248,4	script	Old Sorrel	4_M_NFDEADMAN,{
+	mes "[Old Sorrel]";
+	if (checkquest(94011) == -1) {
+		mes "Listen to them all, rushing about. No wonder nobody can sleep. In my day you did it to a beat.";
+		close;
+	}
+	if (checkquest(94011) == 2) {
+		mes "That's the slow march. Captain'll hear it, down there. He'll know it's me.";
+		close;
+	}
+	if (A4March < 6) {
+		mes "I've got one bit of that list. The clerk dropped it on my drum. I'll swap it for a tune.";
+		mes "I want the ^0000FFslow march^000000. I've no sticks, so you'll have to be the drum. Put one down. Wait. " +
+			"Then the next. ^0000FFSix of them, each 4 to 12 seconds after the last^000000. Any quicker and it's a " +
+			"jig.";
+		mes "^777777Kills by your party on this map count too.^000000";
+		close;
+	}
+	if (!callfunc("F_QuestRoom")) {
+		mes "You're jingling. A drummer notices. Put some of that away and come back.";
+		close;
+	}
+	mes "Ahh. There it is. That's how we went down to the water, you know. Nice and slow. Nobody ran.";
+	mes "Here's your bit of paper. I'm on it. Up, it says. I told her, I'm not going till the Captain's going.";
+	next;
+	mes "[Old Sorrel]";
+	mes "There's a blank on there too. Oona Oake. Lovely voice. She went into the ^0000FFcrypt under the " +
+		"abbey^000000, south of here, to see a man about her name.";
+	completequest 94011;
+	setquest 94012;
+	callfunc "F_ListReward";
+	close;
+
+OnInit:
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(94011) == 1 && A4March >= 6";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(94011) == 1 && A4March >= 6 && checkquest(94012) == -1";
+	end;
+}
+
+a4_crypt01,155,44,4	script	Oona Oake	4_F_NFDEADMGCIAN,{
+	mes "[Oona Oake]";
+	if (checkquest(94012) == -1) {
+		mes "Don't sign anything. That's all I've got to say to anybody. Don't sign anything.";
+		close;
+	}
+	if (checkquest(94012) == 2) {
+		mes "Oona Oake. Oona Oake. I say it every morning now, just to have it in my mouth.";
+		close;
+	}
+	if (A4Oona >= 0 && A4Oona < 40) {
+		mes "You called me something, just now. When you came down the stairs. Was that me?";
+		mes "I sold it. I wanted one more song at the front of the house, and he said it wouldn't hurt. Now there's " +
+			"a gap on the list where I go, and I can't be read out.";
+		next;
+		mes "[Oona Oake]";
+		mes "He'll let it go for ^0000FF150 Ferry Pennies^000000. Or somebody could work it off: ^0000FF40 kills on " +
+			"this floor, holding three of his bargains^000000. Or you could beat him, or take his chest. He keeps " +
+			"the page on him.";
+		mes "^777777You have " + F_Have(60534) + " pennies, and you've worked off " + A4Oona + " of 40.^000000";
+		if (F_Have(60534) < 150)
+			close;
+		next;
+		if (select("Pay 150 Ferry Pennies:Not yet") == 2)
+			close;
+		mes "[Oona Oake]";
+		if (F_Have(60534) < 150)
+			close;
+		if (!callfunc("F_QuestRoom")) {
+			mes "You couldn't carry what I owe you. Make some room first.";
+			close;
+		}
+		F_Take(60534, 150);
+	} else if (!callfunc("F_QuestRoom")) {
+		mes "You couldn't carry what I owe you. Make some room first.";
+		close;
+	}
+	A4Oona = -1;
+	completequest 94012;
+	setquest 94013;
+	callfunc "F_ListReward";
+	mes "^777777Her page changes hands. She reads it, and her mouth moves.^000000";
+	mes "Oona. Oona Oake! Oh, that's a good one. I'd have liked that one.";
+	next;
+	mes "[Oona Oake]";
+	mes "Write it in for me, will you? My hands go through the pen. And take the whole thing down to the clerk. " +
+		"She's by the stairs on the ^0000FFfloor below^000000, past his hall in the north.";
+	close;
+
+OnInit:
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(94012) == 1 && (A4Oona < 0 || A4Oona >= 40)";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(94012) == 1 && (A4Oona < 0 || A4Oona >= 40) && " +
+		"checkquest(94013) == -1";
+	end;
+}
+
+//===== Six Fires ============================================
+// Bettony keeps the heath's six pyres, and hasn't the legs for it any more. A torch lit at her fire has to touch all
+// six before it burns out (@TorchUntil; @Torched has a bit for each pyre, as HeathPyre in soulfall.txt numbers them).
+a4_soul01,39,312,4	script	Bettony	4_F_HUWOMAN,{
+	mes "[Bettony]";
+	if (checkquest(94014) == 2) {
+		mes "Still burning, all six. My knees thank you. The rest of the heath won't.";
+		close;
+	}
+	if (checkquest(94014) == -1) {
+		mes "Six fires, six rounds a night, and every one of those rounds with something chewing on my skirts. I'm " +
+			"alive, before you ask. Somebody has to be.";
+		mes "They all want relighting from the one flame. It's got to be the same fire in all of them, or it doesn't " +
+			"hold the dead. And a torch out here lasts ^0000FF3 minutes^000000.";
+		mes "^777777(" + callfunc("F_PowerLine", 140, 143) + ")^000000";
+		next;
+		if (select("I'll do your round:Not now") == 2)
+			close;
+		setquest 94014;
+		mes "[Bettony]";
+	}
+	if (@Torched == 63) {
+		callfunc "F_SideDone", 94014, "#SoulLegacy", 2, 150, "Six Fires";
+		@Torched = @TorchUntil = 0;
+		mes "I can see all six from here. Would you look at that. I haven't sat down after dark in nine years.";
+		getexp 5400000, 4300000;
+		Zeny += 150000;
+		getitem 60534, 40;	// Ferry Penny
+		getitem 60056, 1;	// Warding Seal
+		close;
+	}
+	mes "Light the torch here, then touch it to all six pyres. The dead don't like it, but they won't put it out. " +
+		"Falling over will. Plan your way round before you start.";
+	next;
+	if (select("Light a torch:Not yet") == 2)
+		close;
+	@Torched = 0;
+	@TorchUntil = gettimetick(2) + 180;
+	close2;
+	specialeffect2 EF_FIREHIT;
+	dispbottom "The torch is lit. You have 3 minutes to touch all six pyres.", 0xFFCC66;
+	end;
+
+OnPCDieEvent:
+	if (@TorchUntil && @Torched != 63) {
+		@TorchUntil = 0;
+		dispbottom "The torch goes out under you. Bettony has more.", 0xFFCC66;
+	}
+	end;
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90404) == 2 && checkquest(94014) == -1 && BaseLevel >= 138";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(94014) == 1 && @Torched == 63";
+	end;
+}
+
+// F_Torch <pyre>: the attached player touches a pyre. Returns whether they had a torch to touch it with.
+function	script	F_Torch	{
+	if (checkquest(94014) != 1 || !@TorchUntil || @Torched == 63)
+		return false;
+	.@left = @TorchUntil - gettimetick(2);
+	if (.@left <= 0) {
+		@TorchUntil = 0;
+		dispbottom "Your torch burned out before you got here. Bettony has more.", 0xFFCC66;
+		return true;
+	}
+	if (@Torched & 1 << getarg(0)) {
+		dispbottom "This one's lit already. The torch has " + .@left + " seconds left.", 0xFFCC66;
+		return true;
+	}
+	@Torched |= 1 << getarg(0);
+	specialeffect EF_FIREHIT;
+	.@n = callfunc("F_BitCount", @Torched);
+	if (.@n == 6) {
+		questinfo_refresh;
+		dispbottom "All six, from the one flame, with " + .@left + " seconds to spare. Tell Bettony.", 0xFFCC66;
+	} else
+		dispbottom "Lit: " + .@n + " of 6. The torch has " + .@left + " seconds left.", 0xFFCC66;
+	return true;
+}
+
+//===== Roll Call ============================================
+// Quartermaster Dunn has five of Hark's crew to muster and has lost the order. Four stones on the shore each remember
+// something about it (A4Muster has a bit for each one read; the quest log keeps them, 97011). The order is .Order.
+a4_soul03,200,263,4	script	Quartermaster Dunn	4_M_NFLOSTMAN,{
+	mes "[Quartermaster Dunn]";
+	if (checkquest(94015) == 2) {
+		mes "Maud, Abel, Corrin, Tull, Fisk. Got it. Won't forget it again. Maud, Abel... Got it.";
+		close;
+	}
+	if (checkquest(94015) == -1) {
+		mes "I had five to muster. Five! ^0000FFAbel, Corrin, Fisk, Maud and Tull^000000. They only get up if I call " +
+			"them in the order they went in the water, and I can't remember it, and every wrong one makes it worse.";
+		mes "They scratched it on the stones while they waited. Four of them, along this shore. I can't read any " +
+			"more. Things go straight through.";
+		mes "^777777(" + callfunc("F_PowerLine", 148, 151) + ")^000000";
+		next;
+		if (select("I'll read them for you:Not now") == 2)
+			close;
+		setquest 94015;
+		mes "[Quartermaster Dunn]";
+		mes "They'll be scattered about. Not one next to another, knowing that lot.";
+		close;
+	}
+	if (A4Muster != 15) {
+		mes "Four stones, up and down the shore. You've read " + callfunc("F_BitCount", A4Muster) + ".";
+		close;
+	}
+	mes "You've read all four? Then help me call it. Who went in first?";
+	mes "^777777Your quest log has what the stones say.^000000";
+	next;
+	setarray .@left$, "Abel", "Corrin", "Fisk", "Maud", "Tull";
+	for (.@i = 0; .@i < 5; .@i++) {
+		.@k = select(implode(.@left$, ":")) - 1;
+		.@said$ += (.@i ? ", " : "") + .@left$[.@k];
+		deletearray .@left$[.@k], 1;
+		mes "[Quartermaster Dunn]";
+		mes .@said$ + (.@i < 4 ? "..." : ".");
+		next;
+	}
+	mes "[Quartermaster Dunn]";
+	if (.@said$ != .Order$) {
+		mes "^777777Nothing moves. One of the mounds sighs.^000000";
+		mes "No. No, that's not it. Read those stones again, and we'll have another go.";
+		close;
+	}
+	callfunc "F_SideDone", 94015, "#SoulLegacy", 4, 150, "Roll Call";
+	callfunc "F_ClueNotes", 97011, false;
+	mes "^777777Five mounds of sand sit up, one after another, and salute.^000000";
+	mes "Present! All present! Oh, you beauty. Here, stores. They were for the crew, but I don't think they eat.";
+	getexp 5400000, 4300000;
+	Zeny += 150000;
+	getitem 60534, 40;	// Ferry Penny
+	getitem 60024, 1;	// Gold Key
+	close;
+
+OnInit:
+	.Order$ = "Maud, Abel, Corrin, Tull, Fisk";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90404) == 2 && checkquest(94015) == -1 && BaseLevel >= 146";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(94015) == 1 && A4Muster == 15";
+	end;
+}
+
+-	script	MusterStone	-1,{
+	.@k = atoi(replacestr(strnpcinfo(2), "ms", ""));
+	mes "^777777Somebody scratched this with a knife:^000000";
+	mes "^0000FF" + .Says$[.@k] + "^000000";
+	if (checkquest(94015) != 1 || A4Muster & 1 << .@k)
+		close;
+	A4Muster |= 1 << .@k;
+	close2;
+	.@n = callfunc("F_BitCount", A4Muster);
+	if (.@n == 4) {
+		callfunc "F_ClueNotes", 97011, true;
+		questinfo_refresh;
+		dispbottom "That's all four stones. Your quest log has what they say. Go back to Quartermaster Dunn.", 0xEECC88;
+	} else
+		dispbottom "Stones read: " + .@n + " of 4.", 0xEECC88;
+	end;
+
+OnInit:
+	setarray .Says$, "Fisk hung back till there was nobody left behind him.",
+		"Abel went in on Maud's heels, holding her coat.",
+		"Tull wouldn't go until he'd seen Corrin do it.", "Corrin wasn't first, whatever he tells you.";
+	end;
+}
+a4_soul03,251,148,4	duplicate(MusterStone)	Scratched Stone#ms0	4_RUNESTONE
+a4_soul03,232,84,4	duplicate(MusterStone)	Scratched Stone#ms1	4_RUNESTONE
+a4_soul03,100,99,4	duplicate(MusterStone)	Scratched Stone#ms2	4_RUNESTONE
+a4_soul03,110,240,4	duplicate(MusterStone)	Scratched Stone#ms3	4_RUNESTONE
+
+//===== Paid in Full =========================================
+// The Auditor buys up the crypt's debts: what the first floor's monsters drop.
+a4_crypt01,176,50,4	script	The Auditor	4_M_NFMAN,{
+	mes "[The Auditor]";
+	if (checkquest(94016) == 2) {
+		mes "The books balance. Do you know how long it's been since I could say that? I've been saying it all day.";
+		close;
+	}
+	if (checkquest(94016) == -1) {
+		mes "I audit him. Him with the ledgers. Nobody asked me to. It's a matter of principle.";
+		mes "Every promise he's holding is a debt, and a debt can be bought. Bring me ^0000FF40 " + getitemname(60540) +
+			"s^000000 from the Burning Debts and the Grinning Lackeys, and ^0000FF12 " + getitemname(60541) +
+			"s^000000 from everybody else here, and I'll tear up the lot.";
+		mes "^777777(" + callfunc("F_PowerLine", 152, 155) + ")^000000";
+		next;
+		if (select("I'll collect them:Not now") == 2)
+			close;
+		setquest 94016;
+		mes "[The Auditor]";
+		mes "I'll want receipts. No, I won't. Just the promises.";
+		close;
+	}
+	if (F_Have(60540) < 40 || F_Have(60541) < 12) {
+		mes "40 " + getitemname(60540) + "s and 12 " + getitemname(60541) + "s. You have " + F_Have(60540) + " and " +
+			F_Have(60541) + ", counting your storage.";
+		close;
+	}
+	callfunc "F_SideDone", 94016, "#SoulLegacy", 8, 150, "Paid in Full";
+	F_Take(60540, 40);
+	F_Take(60541, 12);
+	mes "^777777He tears them up one at a time. Somewhere behind the walls, people start leaving.^000000";
+	mes "Fifty-odd debts, settled in full. He'll be furious. Here's your fee. I've itemized it.";
+	getexp 5400000, 4300000;
+	Zeny += 150000;
+	getitem 60534, 40;	// Ferry Penny
+	getitem 60538, 3;	// Soulfall Tempering Stone
+	close;
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90404) == 2 && checkquest(94016) == -1 && BaseLevel >= 150";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(94016) == 1 && F_Have(60540, 1) >= 40 && F_Have(60541, 1) >= 12";
+	end;
+}

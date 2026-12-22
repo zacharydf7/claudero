@@ -445,7 +445,8 @@ def soulfall_ferryman(tables, names):
     where = '%s and %s' % (place_name(names, 'a4_soul02'), place_name(names, 'a4_soul03'))
     penny = int(re.search(r'F_Have\((\d+)\)', ferryman)[1])
     tables.sources[penny].append(row('Monsters', 'Soulfall', note='for laying the risen to rest on the Wakeful Heath, '
-                                     'souls down in the Burdened Fields and long chains of kills on the Listening Shore'))
+                                     'souls down in the Burdened Fields, long chains of kills on the Listening Shore, and holding '
+                                     'bargains or keeping the scales level in the Pale Crypt'))
     for item, cost in zip(array(ferryman, 'Sells'), array(ferryman, 'Costs')):
         tables.trade('Ferryman of the Dead', where, [[penny, cost]], item)
 

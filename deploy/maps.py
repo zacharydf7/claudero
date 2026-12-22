@@ -12,8 +12,9 @@ light. a1_fild04.rsw is pay_fild07.rsw with darker, blue-green diffuse and ambie
 a1_ember02.rsw are pay_fild08.rsw and pay_fild01.rsw with ember-red light. a2_glass01.rsw is rockrdg1.rsw with
 white-gold glare, and a2_glass02.rsw is ve_fild01.rsw with cold blue storm light. a3_tide01.rsw is um_fild02.rsw with
 murky green-brown light, and a3_tide02.rsw is cmd_fild01.rsw with gray-teal storm light.
-a4_soul01.rsw is nif_fild02.rsw with cold teal moonlight, a4_soul02.rsw is nif_fild01.rsw with dull mauve dusk, and
-a4_soul03.rsw is nameless_n.rsw with low amber light.
+a4_soul01.rsw is nif_fild02.rsw with cold teal moonlight, a4_soul02.rsw is nif_fild01.rsw with dull mauve dusk, 
+a4_soul03.rsw is nameless_n.rsw with low amber light, a4_crypt01.rsw is nif_dun01.rsw by candlelight and
+a4_crypt02.rsw is nif_dun02.rsw in cold gray light.
 """
 import struct
 from pathlib import Path
@@ -300,12 +301,14 @@ CLONES += [
 # The bands' Memory Rifts, last for the same reason.
 CLONES += [(rift_name(pool, i), source, None, None) for pool in BAND_RIFTS for i, source in enumerate(RIFTS[pool])]
 # Soulfall (npc/custom/act4.txt, #205): Gallows Heath, the Weeping Fields and the Nameless Shore since the Valkyrie
-# Queen fell and the dead have nowhere to go, for third classes, with the originals' music, last so that the maps before
+# Queen fell and the dead have nowhere to go, and the crypt under the shore, for third classes, with the originals' music, last so that the maps before
 # them keep their IDs.
 CLONES += [
     ("a4_soul01", "nif_fild02", "Wakeful Heath", None),
     ("a4_soul02", "nif_fild01", "Burdened Fields", None),
     ("a4_soul03", "nameless_n", "Listening Shore", None),
+    ("a4_crypt01", "nif_dun01", "Pale Crypt F1", None),
+    ("a4_crypt02", "nif_dun02", "Pale Crypt F2", None),
 ]
 
 BEGIN = "// --- Custom maps, written by deploy/maps.py ---"

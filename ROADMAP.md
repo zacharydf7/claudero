@@ -26,7 +26,8 @@ item on the board.
   opened by a quest for its bells, two dishes, a hat, the album sets and Buwaya Cave and the Malangdo Culvert as Memory
   Instances, then shadow gear. Then Soulfall (levels 140 to 160): the Wakeful Heath, the Burdened Fields and the
   Listening Shore, Gallows Heath, the Weeping Fields and the Nameless Shore with the dead piling up on them, with new
-  monsters, cards and bosses; next the Pale Crypt below the shore, the area's quests, two dishes and a hat.
+  monsters, cards and bosses, then the Pale Crypt below the shore and the area's quests; next two dishes, a hat and
+  Memory Instances.
 
 ## Next
 

@@ -413,3 +413,5 @@ a3_rift2_09
 a4_soul01
 a4_soul02
 a4_soul03
+a4_crypt01
+a4_crypt02

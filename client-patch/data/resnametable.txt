@@ -4075,4 +4075,10 @@ a4_soul02.gnd#nif_fild01.gnd#
 a4_soul03.gat#nameless_n.gat#
 a4_soul03.gnd#nameless_n.gnd#
 유저인터페이스\map\a4_soul03.bmp#유저인터페이스\map\nameless_n.bmp#
+a4_crypt01.gat#nif_dun01.gat#
+a4_crypt01.gnd#nif_dun01.gnd#
+유저인터페이스\map\a4_crypt01.bmp#유저인터페이스\map\nif_dun01.bmp#
+a4_crypt02.gat#nif_dun02.gat#
+a4_crypt02.gnd#nif_dun02.gnd#
+유저인터페이스\map\a4_crypt02.bmp#유저인터페이스\map\nif_dun02.bmp#
 // --- End of custom maps ---

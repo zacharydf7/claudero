@@ -4862,7 +4862,7 @@
      "giver": "Ruya",
      "place": "Glasstorm Wastes",
      "area": "The Sealed Tomb",
-     "description": "The Sealed King follows whoever is nearest. Lead him over all three slabs of black glass in the Sealed Tomb before he goes back to his chamber, and be close by at the last. Then return to Ruya by the Sealed Door.",
+     "description": "The Sealed King follows whoever is nearest. Lead him over all three slabs of black glass in the Sealed Tomb before he goes back to his chamber, and be close by at the last. The minimap marks the slabs he hasn't crossed yet. Then return to Ruya by the Sealed Door.",
      "targets": [],
      "items": [],
      "counters": []
@@ -6711,6 +6711,145 @@
        "bits": true
       }
      ]
+    },
+    {
+     "id": 94009,
+     "title": "The Last List: Torn Strips",
+     "kind": "side",
+     "daily": false,
+     "giver": "Nib",
+     "place": "Wakeful Heath",
+     "area": "Wakeful Heath",
+     "description": "Nib, the Valkyrie Queen's clerk, never got to read out her last list of the dead. She still has the top half. The wind took the rest across the Wakeful Heath in five strips. The first went north of Nib, near the way in. Each strip says in the margin which way the wind took the next, and you can read a strip again where you found it. The last one points to a woman by the far wall, who picked up the corner. Talk to her once you've found all five.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A4Strips",
+       "count": 5,
+       "label": "strips",
+       "bits": false
+      }
+     ]
+    },
+    {
+     "id": 94010,
+     "title": "The Last List: Forty Souls",
+     "kind": "side",
+     "daily": false,
+     "giver": "Ingrid Vael",
+     "place": "Wakeful Heath",
+     "area": "Burdened Fields",
+     "description": "Sergeant Crane, in the north of the Burdened Fields, doesn't believe his company was sent up until he can count them. Carry 40 souls at once and talk to him. The Toll-Taker comes for anyone who carries that many.",
+     "targets": [],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 94011,
+     "title": "The Last List: Slow March",
+     "kind": "side",
+     "daily": false,
+     "giver": "Sergeant Crane",
+     "place": "Burdened Fields",
+     "area": "Listening Shore",
+     "description": "Old Sorrel, the drummer on the Listening Shore, wants to hear the slow march. Defeat six monsters there in slow time, each 4 to 12 seconds after the last. A quicker or slower one starts the count again, and your party's kills count too. Then talk to Old Sorrel.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A4March",
+       "count": 6,
+       "label": "march",
+       "bits": false
+      }
+     ]
+    },
+    {
+     "id": 94012,
+     "title": "The Last List: A Name in Hock",
+     "kind": "side",
+     "daily": false,
+     "giver": "Old Sorrel",
+     "place": "Listening Shore",
+     "area": "Pale Crypt F1",
+     "description": "Oona Oake sold her name to the Black Broker, and can't be read out without it. She's by the way into the Pale Crypt, under the abbey on the Listening Shore. Get it back for her in one of three ways: pay 150 Ferry Pennies, defeat 40 monsters on the first floor while you hold three of the Broker's bargains, or beat the Broker or take his chest. Then talk to Oona.",
+     "targets": [],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 94013,
+     "title": "The Last List: The One Who Chose",
+     "kind": "side",
+     "daily": false,
+     "giver": "Oona Oake",
+     "place": "Pale Crypt F1",
+     "area": "Pale Crypt F2",
+     "description": "The last name on the list is Ysmay, the Queen's other clerk, who wrote herself in as the one who chooses. On the Pale Crypt's second floor, keep the scales level until there are 40 in each pan, and defeat the False Chooser when she comes down to the dais in the middle. Then tell Nib, by the stairs, what to do with the list.",
+     "targets": [
+      {
+       "count": 1,
+       "mob": 31596
+      }
+     ],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 94014,
+     "title": "Six Fires",
+     "kind": "side",
+     "daily": false,
+     "giver": "Bettony",
+     "place": "Wakeful Heath",
+     "area": "Wakeful Heath",
+     "description": "Bettony, in the northwest of the Wakeful Heath, wants the six pyres lit from the one flame. Light a torch at her fire and click all six pyres within 3 minutes. If the torch burns out or you die, light another. Then return to her.",
+     "targets": [],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 94015,
+     "title": "Roll Call",
+     "kind": "side",
+     "daily": false,
+     "giver": "Quartermaster Dunn",
+     "place": "Listening Shore",
+     "area": "Listening Shore",
+     "description": "Quartermaster Dunn on the Listening Shore has forgotten the order five of the crew went into the water: Abel, Corrin, Fisk, Maud and Tull. Read the four scratched stones along the shore, work out the order and call the roll with him. Once you've read them all, your quest log keeps what they say.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A4Muster",
+       "count": 4,
+       "label": "muster",
+       "bits": true
+      }
+     ]
+    },
+    {
+     "id": 94016,
+     "title": "Paid in Full",
+     "kind": "side",
+     "daily": false,
+     "giver": "The Auditor",
+     "place": "Pale Crypt F1",
+     "area": "Pale Crypt F1",
+     "description": "The Auditor on the Pale Crypt's first floor buys up the Black Broker's debts. Bring 40 Burnt Promises from the Burning Debts and Grinning Lackeys, and 12 Wax Thumbprints from the Candle Readers, Crypt Bailiffs and Headless Ushers. What's in your storage counts too.",
+     "targets": [],
+     "items": [
+      [
+       60540,
+       40
+      ],
+      [
+       60541,
+       12
+      ]
+     ],
+     "counters": []
     }
    ],
    "respawns": [
@@ -7028,6 +7167,26 @@
      "map": "a4_soul03",
      "place": "Listening Shore",
      "mob": 31584,
+     "amount": 1,
+     "minutes": [
+      20,
+      25
+     ]
+    },
+    {
+     "map": "a4_crypt01",
+     "place": "Pale Crypt F1",
+     "mob": 31590,
+     "amount": 1,
+     "minutes": [
+      20,
+      25
+     ]
+    },
+    {
+     "map": "a4_crypt02",
+     "place": "Pale Crypt F2",
+     "mob": 31596,
      "amount": 1,
      "minutes": [
       20,

@@ -1758,4 +1758,6 @@ a3_rift2_09.rsw#Memory Rift: Varmundt's Great Bath#
 a4_soul01.rsw#Wakeful Heath#
 a4_soul02.rsw#Burdened Fields#
 a4_soul03.rsw#Listening Shore#
+a4_crypt01.rsw#Pale Crypt F1#
+a4_crypt02.rsw#Pale Crypt F2#
 // --- End of custom maps ---

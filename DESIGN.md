@@ -815,20 +815,30 @@ to the next, so a new player always knows where to go and never has to look up a
 - Soulfall (#205) is Act 4's second part, for third classes at levels 140 to 160. The Valkyrie Queen chose which of the
   dead went up and which went down, and since she fell nobody does. The Wakeful Heath (levels 140 to 143), the Burdened
   Fields (144 to 147) and the Listening Shore (148 to 151) are Gallows Heath, the Weeping Fields and the Nameless Shore
-  with the dead piling up on them, under teal, mauve and amber light. A portal on Gallows Heath, north of the road from
-  Lanternhold, leads in for characters who have beaten the Valkyrie Queen (F_ActLocked, from $@A4Unlock). The spawns are
-  in act4.txt and everything the maps do is in npc/custom/soulfall.txt.
+  with the dead piling up on them, under teal, mauve and amber light. The Pale Crypt (152 to 160) under the shore is the
+  two floors of Niflheim's dungeon, by candlelight and in cold gray light. A portal on Gallows Heath, north of the road
+  from Lanternhold, leads in for characters who have beaten the Valkyrie Queen (F_ActLocked, from $@A4Unlock). The spawns
+  are in act4.txt, everything the three open maps do is in npc/custom/soulfall.txt, and the crypt and the area's quests
+  are in npc/custom/pale_crypt.txt.
 - On the heath whatever is killed gets up again after 2.5 seconds, up to three times, hitting harder and worth more each time,
   unless the last blow was Fire or Holy (UMOB_HITELEMENT) or it fell by one of six pyres (HeathRise). Elites stay down.
   In the fields each kill hangs a soul on the killer and their party (SoulBurden): every ten are 6% more EXP and drops
   and 5% more damage taken, they pay at three crossing stones, more for each the more there are, and they stay where
   their carrier dies for 8 minutes. On the shore kills within 12 seconds of each other make a chain (ShoreEcho), and
-  every ten wake sleepers near the kill and are 4% more EXP and drops. All three pay Ferry Pennies, which the Ferryman of
-  the Dead trades for Gold Keys, Warding Seals and Soulfall Tempering Stones.
+  every ten wake sleepers near the kill and are 4% more EXP and drops. On the crypt's first floor six ledgers each give
+  something and take something (PaleAltar), three at most at once, and pay for being held. On its second the killed drop
+  into two pans, the Pardoned and the Condemned (PaleScales): level is worth more EXP and drops, and the side that falls
+  behind hits harder and sends for help. All five pay Ferry Pennies, which the Ferryman of the Dead trades for Gold Keys,
+  Warding Seals and Soulfall Tempering Stones.
 - Their bosses answer to the same rules. Thrice-Hanged Jack gets up four times. The Toll-Taker waits out of sight until
   somebody carries 40 souls, takes them two at a time and gives them back double when he dies. Captain Hark comes up at
-  100 kills in a row and can hardly be hurt by anybody without a chain. Each drops a Celestial unique of his own, whose
-  power comes from kills, and two of the third classes' uniques.
+  100 kills in a row and can hardly be hurt by anybody without a chain. The Black Broker comes for whoever brings three
+  bargains to the north hall, and at half HP offers a chest to be rid of him, or a harder fight for twice the drops with
+  every gift called in. The False Chooser comes down at 40 in each pan, and takes less damage the further apart they are.
+  Each drops a Celestial unique of their own, whose power comes from kills, and two of the third classes' uniques.
+- The Last List (94009 to 94013) is Soulfall's story quest: the Queen's clerk never read out her last list of the dead,
+  and each step brings back a piece of it from a different map. It ends with a choice of who keeps the list, and each
+  answer pays in Ferry Pennies its own way (A4List).
 - Soulfall's monsters each have a card and each map a three-card set (CARDS.md), a Tempering Stone of its own, and the
   fourth re-forging step (db/gear_steps.yml), which is the last the enchant grade has room for.
 - Every act map is a clone of an official map with its own name, monsters and NPCs, so official content stays where
@@ -1751,8 +1761,8 @@ in depth; a few starting points:
 - Card album (npc/custom/album.txt): where the Collector logs the cards found, the album takes them for good. The Album
   Keeper in each camp registers each card once per account and keeps it. Each field and named area of the five acts has
   a set of the cards its monsters drop, a dungeon's floors sharing one (37 sets, #97; npc/custom/album_sets.txt, written
-  by deploy/album/sets.py). Emberfall has two more and the Glassfall, the Tidefall and Soulfall three each, each under a
-  heading of its own and in no act (#164, #191, #205). A monster found in several areas belongs to the first one players
+  by deploy/album/sets.py). Emberfall has two more and the Glassfall and the Tidefall three each and Soulfall five, each
+  under a heading of its own and in no act (#164, #191, #205). A monster found in several areas belongs to the first one players
   meet, and bosses' cards are a set's boss cards. All of a set's regular cards give a small bonus and a title, and its
   boss cards raise the bonus by half. Every set of an act full gives the act's title, a bigger bonus (EXP +5% and one or
   two more) and 100 Marks, and every act's the title Master Archivist and the Costume Spare Card at the Hatter. Cards

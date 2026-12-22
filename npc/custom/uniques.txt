@@ -803,6 +803,24 @@ OnNPCKillEvent:
 	if (isequipped(61580)) {
 		callfunc "F_UniqueCharge", 61580, 10, 10 + 5 * callfunc("F_UniqueStep", 61580), "March";
 	}
+	// The Fine Print
+	if (isequipped(61581)) {
+		if (++@clause >= 40 - 15 * callfunc("F_UniqueStep", 61581)) {
+			@clause = 0;
+			bonus_script "{ bonus2 bSubRace,RC_All,20; }", 30, 1|8|1024, 1;
+			specialeffect2 EF_GUARD;
+			showscript "Clause nine!", getcharid(3), SELF;
+		}
+	}
+	// Tilted Circlet
+	if (isequipped(61582)) {
+		if (++@tiltkills % 10 == 0 || !@tilt) {
+			@tilt = @tilt == 1 ? 2 : 1;
+			@tiltby = 12 + 4 * callfunc("F_UniqueStep", 61582);
+			showscript @tilt == 1 ? "Light" : "Heavy", getcharid(3), SELF;
+			recalculatestat;
+		}
+	}
 	// Tinderbox Pouch
 	if (isequipped(61193)) {
 		if (rand(100) < 25)

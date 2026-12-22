@@ -118,10 +118,13 @@ OnInit:
 	setarray .Cost31543, 60418, 20;	// Keelbreaker
 	// a3_shrine: Shrine Coral
 	setarray .Cost31548, 60471, 25;	// The Gorgon Matriarch
-	// Soulfall (a4_soul01 to 03): Burial Linen, Unshed Tear, Listening Shell
+	// Soulfall (a4_soul01 to 03, a4_crypt01 and 02): Burial Linen, Unshed Tear, Listening Shell, Wax Thumbprint,
+	// Leaden Heart
 	setarray .Cost31572, 60531, 20;	// Thrice-Hanged Jack
 	setarray .Cost31578, 60533, 20;	// The Toll-Taker
 	setarray .Cost31584, 60536, 20;	// Captain Hark
+	setarray .Cost31590, 60541, 20;	// The Black Broker
+	setarray .Cost31596, 60543, 20;	// The False Chooser
 	// a4_fild01: Cleaver Shard, Hallowed Earth, Lantern Wick
 	setarray .Cost31030, 60136, 15;	// Headless Rider
 	setarray .Cost31399, 60134, 10;	// Gallows Shroud

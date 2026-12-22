@@ -76,6 +76,8 @@ AREAS = [
     (9, 'Wakeful Heath', 'Laid to Rest', ['a4_soul01'], ('maxhp', None, 4)),
     (9, 'Burdened Fields', 'Soulbearer', ['a4_soul02'], ('race', 'Demon', 8)),
     (9, 'Listening Shore', 'Light Sleeper', ['a4_soul03'], ('aspd', None, 4)),
+    (9, 'Pale Crypt F1', 'Never Signed', ['a4_crypt01'], ('subrace', 'Undead', 4)),
+    (9, 'Pale Crypt F2', 'Weighed Fairly', ['a4_crypt02'], ('race', 'Angel', 8)),
 ]
 
 # Each act's set, done when every area set of the act is full: its name, title and bonuses.

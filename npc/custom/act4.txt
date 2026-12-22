@@ -12,7 +12,8 @@
 //= Soulfall, for third classes who have beaten Act 5 (the Valkyrie Queen, quest 90404, #205): she chose which of the dead
 //= went up and which went down, and now nobody does. The Wakeful Heath, the Burdened Fields and the Listening Shore are
 //= Gallows Heath, the Weeping Fields and the Nameless Shore with the dead piling up on them. A portal north of the
-//= camp's end of Gallows Heath leads in, and soulfall.txt has what happens there.
+//= camp's end of Gallows Heath leads in, and soulfall.txt has what happens there. The abbey door on the shore leads down
+//= to the Pale Crypt (pale_crypt.txt), the two floors of Niflheim's dungeon.
 //============================================================
 
 a4_camp	mapflag	town
@@ -33,6 +34,8 @@ a4_dun04	mapflag	loadevent
 a4_soul01	mapflag	loadevent
 a4_soul02	mapflag	loadevent
 a4_soul03	mapflag	loadevent
+a4_crypt01	mapflag	loadevent
+a4_crypt02	mapflag	loadevent
 
 //===== Warps ================================================
 // As in the other acts, each warp sits where the original map's own warp was, and exits whose original neighbors
@@ -146,6 +149,10 @@ OnTouch:
 a4_soul01,362,262,0	warp	a4_soul01_fild01	1,1,a4_fild01,359,266
 a4_soul01,21,312,0	warp	a4_soul01_soul02	1,1,a4_soul02,343,322
 a4_soul02,345,323,0	warp	a4_soul02_soul01	1,1,a4_soul01,24,312
+a4_soul03,157,184,0	warp	a4_soul03_crypt01	1,1,a4_crypt01,146,38
+a4_crypt01,146,31,0	warp	a4_crypt01_soul03	1,1,a4_soul03,162,184
+a4_crypt01,146,277,0	warp	a4_crypt01_crypt02	1,1,a4_crypt02,146,22
+a4_crypt02,146,15,0	warp	a4_crypt02_crypt01	1,1,a4_crypt01,146,272
 
 //===== Spawns ===============================================
 // The act's own monsters and bosses are in db/import/mob_db.yml. The Headless Rider also comes out for a player on
@@ -328,6 +335,33 @@ a4_soul03,95,95,25,20	monster	Breaker Brute	31583,6,20000,10000
 a4_soul03,240,110,20,20	monster	Breaker Brute	31583,4,25000,10000
 a4_soul03,0,0	boss_monster	Captain Hark	31584,1,1200000,300000
 
+// The Pale Crypt's first floor (152-155), where players sign for gifts with a price (pale_crypt.txt). Burning Debts,
+// who explode with nothing but their anger, and Grinning Lackeys are everywhere. Candle Readers, who cast Fire Bolt and
+// curse from range, keep to the middle of the nave; the Crypt Bailiffs to its north end and the north hall; and
+// Headless Ushers to its south and middle. The Black Broker waits out of sight in the north hall.
+a4_crypt01,0,0	monster	Burning Debt	31585,50
+a4_crypt01,0,0	monster	Grinning Lackey	31586,50
+a4_crypt01,146,150,30,25	monster	Candle Reader	31587,14,15000,15000
+a4_crypt01,146,215,30,20	monster	Crypt Bailiff	31588,8,20000,10000
+a4_crypt01,146,264,28,10	monster	Crypt Bailiff	31588,6,20000,10000
+a4_crypt01,146,90,32,30	monster	Headless Usher	31589,12,12000,8000
+a4_crypt01,146,165,32,15	monster	Headless Usher	31589,8,12000,8000
+a4_crypt01,0,0	boss_monster	The Black Broker	31590,1,1200000,300000
+
+// The second floor (156-160), where the dead are weighed (pale_crypt.txt). Pardoned Pilgrims, who count for the light
+// pan, and Condemned Pairs, for the heavy one, are everywhere. Pardoned Blades keep to the west wing and Condemned
+// Butchers to the east wing, and Pardoned Choristers, who cast Holy Light and silence from range, to the rooms in the
+// north. The False Chooser waits out of sight on the dais in the middle.
+a4_crypt02,0,0	monster	Pardoned Pilgrim	31591,50
+a4_crypt02,0,0	monster	Condemned Pair	31594,60
+a4_crypt02,52,85,25,28	monster	Pardoned Blade	31593,14,12000,8000
+a4_crypt02,83,125,6,45	monster	Pardoned Blade	31593,6,12000,8000
+a4_crypt02,243,85,25,28	monster	Condemned Butcher	31595,10,20000,10000
+a4_crypt02,216,125,6,45	monster	Condemned Butcher	31595,4,20000,10000
+a4_crypt02,146,265,110,15	monster	Pardoned Chorister	31592,12,15000,15000
+a4_crypt02,146,220,60,8	monster	Pardoned Chorister	31592,8,15000,15000
+a4_crypt02,0,0	boss_monster	The False Chooser	31596,1,1200000,300000
+
 //===== Areas ================================================
 // Act 4's areas and waypoints, for the area banners and waypoints in acts.txt.
 
@@ -336,20 +370,22 @@ a4_soul03,0,0	boss_monster	Captain Hark	31584,1,1200000,300000
 
 OnInit:
 	setarray $@A4Maps$, "a4_camp", "a4_fild01", "a4_fild02", "a4_shore", "a4_abbey01", "a4_abbey02", "a4_dun01",
-		"a4_fire01", "a4_fire02", "a4_dun02", "a4_dun03", "a4_dun04", "a4_soul01", "a4_soul02", "a4_soul03";
+		"a4_fire01", "a4_fire02", "a4_dun02", "a4_dun03", "a4_dun04", "a4_soul01", "a4_soul02", "a4_soul03",
+		"a4_crypt01", "a4_crypt02";
 	setarray $@A4Names$, "Lanternhold", "Gallows Heath", "Weeping Fields", "Nameless Shore", "Ashen Cathedral F1",
 		"Ashen Cathedral F2", "Damned City F1", "Burning Deep F1", "Burning Deep F2", "Damned City F2",
-		"Damned City F3", "Pale Throne", "Wakeful Heath", "Burdened Fields", "Listening Shore";
-	setarray $@A4MinLevel, 0, 73, 75, 77, 78, 79, 80, 79, 81, 81, 82, 84, 140, 144, 148;
-	setarray $@A4MaxLevel, 0, 76, 78, 80, 81, 82, 83, 82, 84, 84, 85, 86, 143, 147, 151;
+		"Damned City F3", "Pale Throne", "Wakeful Heath", "Burdened Fields", "Listening Shore", "Pale Crypt F1",
+		"Pale Crypt F2";
+	setarray $@A4MinLevel, 0, 73, 75, 77, 78, 79, 80, 79, 81, 81, 82, 84, 140, 144, 148, 152, 156;
+	setarray $@A4MaxLevel, 0, 76, 78, 80, 81, 82, 83, 82, 84, 84, 85, 86, 143, 147, 151, 155, 160;
 	// The quest a character must have finished to travel to an area, 0 for none (F_ActLocked in acts.txt): Soulfall opens
 	// with the Valkyrie Queen's.
-	setarray $@A4Unlock[12], 90404, 90404, 90404;
+	setarray $@A4Unlock[12], 90404, 90404, 90404, 90404, 90404;
 	setarray $@A4WaypointMaps$, "a4_camp", "a4_fild01", "a4_fild02", "a4_shore", "a4_abbey01", "a4_abbey02",
 		"a4_dun01", "a4_fire01", "a4_fire02", "a4_dun02", "a4_dun03", "a4_dun04", "a4_soul01", "a4_soul02",
-		"a4_soul03";
-	setarray $@A4WaypointX, 192, 376, 343, 255, 51, 149, 40, 126, 47, 203, 266, 33, 359, 343, 255;
-	setarray $@A4WaypointY, 183, 235, 322, 215, 12, 11, 103, 68, 30, 34, 168, 270, 266, 322, 215;
+		"a4_soul03", "a4_crypt01", "a4_crypt02";
+	setarray $@A4WaypointX, 192, 376, 343, 255, 51, 149, 40, 126, 47, 203, 266, 33, 359, 343, 255, 146, 146;
+	setarray $@A4WaypointY, 183, 235, 322, 215, 12, 11, 103, 68, 30, 34, 168, 270, 266, 322, 215, 38, 22;
 	end;
 }
 
@@ -370,6 +406,8 @@ a4_dun04,36,270,4	duplicate(Waypoint)	Waypoint#311	1_JOURNEY_STONE_D,3,3
 a4_soul01,354,270,4	duplicate(Waypoint)	Waypoint#312	1_JOURNEY_STONE_F,3,3
 a4_soul02,340,322,4	duplicate(Waypoint)	Waypoint#313	1_JOURNEY_STONE_F,3,3
 a4_soul03,250,216,4	duplicate(Waypoint)	Waypoint#314	1_JOURNEY_STONE_F,3,3
+a4_crypt01,137,40,4	duplicate(Waypoint)	Waypoint#315	1_JOURNEY_STONE_D,3,3
+a4_crypt02,141,24,4	duplicate(Waypoint)	Waypoint#316	1_JOURNEY_STONE_D,3,3
 
 //===== Lanternhold ==========================================
 // Every service Hunter's Rest has (starter_camp.txt and the files it names), in small groups around the waypoint: the

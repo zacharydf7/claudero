@@ -1905,4 +1905,6 @@ a3_rift2_09.rsw#bgm\\179.mp3#
 a4_soul01.rsw#bgm\\85.mp3#
 a4_soul02.rsw#bgm\\85.mp3#
 a4_soul03.rsw#bgm\\112.mp3#
+a4_crypt01.rsw#bgm\\84.mp3#
+a4_crypt02.rsw#bgm\\85.mp3#
 // --- End of custom maps ---

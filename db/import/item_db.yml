@@ -2834,6 +2834,39 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
+  # The Pale Crypt's materials (npc/custom/pale_crypt.txt, #205)
+  - Id: 60540
+    AegisName: Burnt_Promise
+    Name: Burnt Promise
+    Type: Etc
+    Buy: 1000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60541
+    AegisName: Wax_Thumbprint
+    Name: Wax Thumbprint
+    Type: Etc
+    Buy: 1000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60542
+    AegisName: Light_Heart
+    Name: Light Heart
+    Type: Etc
+    Buy: 1000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60543
+    AegisName: Leaden_Heart
+    Name: Leaden Heart
+    Type: Etc
+    Buy: 1000
+    Weight: 10
+    Flags:
+      BuyingStore: true
   # The official Character Slot Expansion Card, sold in the Cash Shop. F_CharSlotCard (npc/custom/marks.txt) takes it.
   - Id: 103307
     Flags:
@@ -7991,6 +8024,173 @@ Body:
       bonus bMatkRate,6;
       bonus bDelayrate,-5;
       bonus2 bAddRace,RC_Undead,10;
+  - Id: 63267
+    AegisName: Burning_Debt_Card
+    Name: Burning Debt Card
+    Type: Card
+    Buy: 35200
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubEle,Ele_Fire,20;
+      bonus bMaxHPrate,4;
+      bonus bFlee,12;
+  - Id: 63268
+    AegisName: Grinning_Lackey_Card
+    Name: Grinning Lackey Card
+    Type: Card
+    Buy: 35600
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,8;
+      bonus bLuk,5;
+      bonus2 bResEff,Eff_Stun,5000;
+  - Id: 63269
+    AegisName: Candle_Reader_Card
+    Name: Candle Reader Card
+    Type: Card
+    Buy: 36000
+    Weight: 10
+    Locations:
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bInt,4;
+      bonus2 bMagicAtkEle,Ele_Fire,18;
+      bonus bCastrate,-6;
+  - Id: 63270
+    AegisName: Crypt_Bailiff_Card
+    Name: Crypt Bailiff Card
+    Type: Card
+    Buy: 36400
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bDef,10;
+      bonus2 bSubEle,Ele_Neutral,5;
+      bonus bMaxHPrate,6;
+  - Id: 63271
+    AegisName: Headless_Usher_Card
+    Name: Headless Usher Card
+    Type: Card
+    Buy: 36800
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bBaseAtk,30;
+      bonus bCritAtkRate,12;
+  - Id: 63272
+    AegisName: The_Black_Broker_Card
+    Name: The Black Broker Card
+    Type: Card
+    Buy: 37200
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAtkRate,5;
+      bonus bMatkRate,5;
+      bonus bMaxSPrate,10;
+      bonus bUseSPrate,-8;
+  - Id: 63273
+    AegisName: Pardoned_Pilgrim_Card
+    Name: Pardoned Pilgrim Card
+    Type: Card
+    Buy: 37600
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,9;
+      bonus2 bSubEle,Ele_Holy,12;
+      bonus bVit,3;
+  - Id: 63274
+    AegisName: Pardoned_Chorister_Card
+    Name: Pardoned Chorister Card
+    Type: Card
+    Buy: 38000
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bInt,4;
+      bonus2 bMagicAtkEle,Ele_Holy,15;
+      bonus bDelayrate,-3;
+  - Id: 63275
+    AegisName: Pardoned_Blade_Card
+    Name: Pardoned Blade Card
+    Type: Card
+    Buy: 38400
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bBaseAtk,30;
+      bonus2 bAddRace,RC_Demon,10;
+  - Id: 63276
+    AegisName: Condemned_Pair_Card
+    Name: Condemned Pair Card
+    Type: Card
+    Buy: 38800
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubEle,Ele_Dark,20;
+      bonus bMaxHPrate,5;
+      bonus bFlee,10;
+  - Id: 63277
+    AegisName: Condemned_Butcher_Card
+    Name: Condemned Butcher Card
+    Type: Card
+    Buy: 39200
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bBaseAtk,30;
+      bonus2 bAddRace,RC_Angel,12;
+  - Id: 63278
+    AegisName: The_False_Chooser_Card
+    Name: The False Chooser Card
+    Type: Card
+    Buy: 39600
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,12;
+      bonus bAllStats,3;
+      bonus2 bSubEle,Ele_Holy,12;
+      bonus2 bSubEle,Ele_Dark,12;
   - Id: 63843
     AegisName: Cairn_Golem_Card
     Name: Cairn Golem Card
@@ -28974,6 +29174,53 @@ Body:
       bonus bAspdRate,@charge61580; bonus bDelayrate,-@charge61580;
       bonus bSpeedRate,10;
       bonus bMaxHPrate,5; // Tier bonus
+  - Id: 61581
+    AegisName: The_Fine_Print
+    Name: The Fine Print
+    Type: Armor
+    Buy: 56000
+    Weight: 1300
+    Defense: 103
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 3
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,8; bonus bAtkRate,8; bonus bMatkRate,8;
+      bonus bMaxHPrate,10;
+      bonus bMaxHPrate,2; // Tier bonus
+  - Id: 61582
+    AegisName: Tilted_Circlet
+    Name: Tilted Circlet
+    Type: Armor
+    Buy: 20
+    Weight: 400
+    Defense: 14
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 19
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      bonus bAllStats,8; bonus bAtkRate,8; bonus bMatkRate,8;
+      bonus bAtkRate,@tiltby*(@tilt==1); bonus bMatkRate,@tiltby*(@tilt==1); bonus2 bSubRace,RC_All,@tiltby*(@tilt==2);
+      bonus bMaxSPrate,15;
   - Id: 61192
     AegisName: Second_Wind_Sash
     Name: Second Wind Sash
@@ -69908,6 +70155,133 @@ Body:
       bonus bAspdRate,@charge61580; bonus bDelayrate,-@charge61580;
       bonus bSpeedRate,10;
       bonus bMaxHPrate,5; // Tier bonus
+  - Id: 685811
+    AegisName: The_Fine_Print_S1
+    Original: The_Fine_Print
+    Name: The Fine Print
+    Type: Armor
+    Buy: 56000
+    Weight: 1300
+    Defense: 103
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 1
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 3
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,8; bonus bAtkRate,8; bonus bMatkRate,8;
+      bonus bMaxHPrate,10;
+      bonus bMaxHPrate,2; // Tier bonus
+  - Id: 685812
+    AegisName: The_Fine_Print_S2
+    Original: The_Fine_Print
+    Name: The Fine Print
+    Type: Armor
+    Buy: 56000
+    Weight: 1300
+    Defense: 103
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 2
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 3
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,8; bonus bAtkRate,8; bonus bMatkRate,8;
+      bonus bMaxHPrate,10;
+      bonus bMaxHPrate,2; // Tier bonus
+  - Id: 685813
+    AegisName: The_Fine_Print_S3
+    Original: The_Fine_Print
+    Name: The Fine Print
+    Type: Armor
+    Buy: 56000
+    Weight: 1300
+    Defense: 103
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 3
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 3
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,8; bonus bAtkRate,8; bonus bMatkRate,8;
+      bonus bMaxHPrate,10;
+      bonus bMaxHPrate,2; // Tier bonus
+  - Id: 685821
+    AegisName: Tilted_Circlet_S1
+    Original: Tilted_Circlet
+    Name: Tilted Circlet
+    Type: Armor
+    Buy: 20
+    Weight: 400
+    Defense: 14
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 19
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      bonus bAllStats,8; bonus bAtkRate,8; bonus bMatkRate,8;
+      bonus bAtkRate,@tiltby*(@tilt==1); bonus bMatkRate,@tiltby*(@tilt==1); bonus2 bSubRace,RC_All,@tiltby*(@tilt==2);
+      bonus bMaxSPrate,15;
+  - Id: 685822
+    AegisName: Tilted_Circlet_S2
+    Original: Tilted_Circlet
+    Name: Tilted Circlet
+    Type: Armor
+    Buy: 20
+    Weight: 400
+    Defense: 14
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 19
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      bonus bAllStats,8; bonus bAtkRate,8; bonus bMatkRate,8;
+      bonus bAtkRate,@tiltby*(@tilt==1); bonus bMatkRate,@tiltby*(@tilt==1); bonus2 bSubRace,RC_All,@tiltby*(@tilt==2);
+      bonus bMaxSPrate,15;
   - Id: 681921
     AegisName: Second_Wind_Sash_S1
     Original: Second_Wind_Sash
@@ -92687,6 +93061,197 @@ Body:
       bonus bMatkRate,7;
       bonus bDelayrate,-6;
       bonus2 bAddRace,RC_Undead,12;
+  - Id: 73267
+    AegisName: Foil_Burning_Debt_Card
+    Name: Foil Burning Debt Card
+    Original: Burning_Debt_Card
+    Type: Card
+    Buy: 35200
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Fire,24;
+      bonus bMaxHPrate,5;
+      bonus bFlee,14;
+  - Id: 73268
+    AegisName: Foil_Grinning_Lackey_Card
+    Name: Foil Grinning Lackey Card
+    Original: Grinning_Lackey_Card
+    Type: Card
+    Buy: 35600
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHPrate,9;
+      bonus bLuk,6;
+      bonus2 bResEff,Eff_Stun,6000;
+  - Id: 73269
+    AegisName: Foil_Candle_Reader_Card
+    Name: Foil Candle Reader Card
+    Original: Candle_Reader_Card
+    Type: Card
+    Buy: 36000
+    Weight: 10
+    Locations:
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bInt,5;
+      bonus2 bMagicAtkEle,Ele_Fire,21;
+      bonus bCastrate,-7;
+  - Id: 73270
+    AegisName: Foil_Crypt_Bailiff_Card
+    Name: Foil Crypt Bailiff Card
+    Original: Crypt_Bailiff_Card
+    Type: Card
+    Buy: 36400
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bDef,12;
+      bonus2 bSubEle,Ele_Neutral,6;
+      bonus bMaxHPrate,7;
+  - Id: 73271
+    AegisName: Foil_Headless_Usher_Card
+    Name: Foil Headless Usher Card
+    Original: Headless_Usher_Card
+    Type: Card
+    Buy: 36800
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bBaseAtk,36;
+      bonus bCritAtkRate,14;
+  - Id: 73272
+    AegisName: Foil_The_Black_Broker_Card
+    Name: Foil The Black Broker Card
+    Original: The_Black_Broker_Card
+    Type: Card
+    Buy: 37200
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAtkRate,6;
+      bonus bMatkRate,6;
+      bonus bMaxSPrate,12;
+      bonus bUseSPrate,-9;
+  - Id: 73273
+    AegisName: Foil_Pardoned_Pilgrim_Card
+    Name: Foil Pardoned Pilgrim Card
+    Original: Pardoned_Pilgrim_Card
+    Type: Card
+    Buy: 37600
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHPrate,10;
+      bonus2 bSubEle,Ele_Holy,14;
+      bonus bVit,4;
+  - Id: 73274
+    AegisName: Foil_Pardoned_Chorister_Card
+    Name: Foil Pardoned Chorister Card
+    Original: Pardoned_Chorister_Card
+    Type: Card
+    Buy: 38000
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bInt,5;
+      bonus2 bMagicAtkEle,Ele_Holy,18;
+      bonus bDelayrate,-4;
+  - Id: 73275
+    AegisName: Foil_Pardoned_Blade_Card
+    Name: Foil Pardoned Blade Card
+    Original: Pardoned_Blade_Card
+    Type: Card
+    Buy: 38400
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bBaseAtk,36;
+      bonus2 bAddRace,RC_Demon,12;
+  - Id: 73276
+    AegisName: Foil_Condemned_Pair_Card
+    Name: Foil Condemned Pair Card
+    Original: Condemned_Pair_Card
+    Type: Card
+    Buy: 38800
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Dark,24;
+      bonus bMaxHPrate,6;
+      bonus bFlee,12;
+  - Id: 73277
+    AegisName: Foil_Condemned_Butcher_Card
+    Name: Foil Condemned Butcher Card
+    Original: Condemned_Butcher_Card
+    Type: Card
+    Buy: 39200
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bBaseAtk,36;
+      bonus2 bAddRace,RC_Angel,14;
+  - Id: 73278
+    AegisName: Foil_The_False_Chooser_Card
+    Name: Foil The False Chooser Card
+    Original: The_False_Chooser_Card
+    Type: Card
+    Buy: 39600
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHPrate,14;
+      bonus bAllStats,4;
+      bonus2 bSubEle,Ele_Holy,14;
+      bonus2 bSubEle,Ele_Dark,14;
   - Id: 73786
     AegisName: Foil_Withered_Willow_Card
     Name: Foil Withered Willow Card
@@ -107284,6 +107849,163 @@ Body:
       bonus bMaxHPrate,11;
       bonus bDef,25;
       bonus bNearAtkDef,7;
+  - Id: 83267
+    AegisName: Elite_Burning_Debt_Card
+    Name: Elite Burning Debt Card
+    Original: Burning_Debt_Card
+    Type: Card
+    Buy: 35200
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Fire,28;
+      bonus bMaxHPrate,6;
+      bonus bFlee,16;
+  - Id: 83268
+    AegisName: Elite_Grinning_Lackey_Card
+    Name: Elite Grinning Lackey Card
+    Original: Grinning_Lackey_Card
+    Type: Card
+    Buy: 35600
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,11;
+      bonus bLuk,7;
+      bonus2 bResEff,Eff_Stun,7000;
+  - Id: 83269
+    AegisName: Elite_Candle_Reader_Card
+    Name: Elite Candle Reader Card
+    Original: Candle_Reader_Card
+    Type: Card
+    Buy: 36000
+    Weight: 10
+    Locations:
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,6;
+      bonus2 bMagicAtkEle,Ele_Fire,25;
+      bonus bCastrate,-8;
+  - Id: 83270
+    AegisName: Elite_Crypt_Bailiff_Card
+    Name: Elite Crypt Bailiff Card
+    Original: Crypt_Bailiff_Card
+    Type: Card
+    Buy: 36400
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDef,14;
+      bonus2 bSubEle,Ele_Neutral,7;
+      bonus bMaxHPrate,8;
+  - Id: 83271
+    AegisName: Elite_Headless_Usher_Card
+    Name: Elite Headless Usher Card
+    Original: Headless_Usher_Card
+    Type: Card
+    Buy: 36800
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bBaseAtk,42;
+      bonus bCritAtkRate,16;
+  - Id: 83273
+    AegisName: Elite_Pardoned_Pilgrim_Card
+    Name: Elite Pardoned Pilgrim Card
+    Original: Pardoned_Pilgrim_Card
+    Type: Card
+    Buy: 37600
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,12;
+      bonus2 bSubEle,Ele_Holy,16;
+      bonus bVit,5;
+  - Id: 83274
+    AegisName: Elite_Pardoned_Chorister_Card
+    Name: Elite Pardoned Chorister Card
+    Original: Pardoned_Chorister_Card
+    Type: Card
+    Buy: 38000
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,6;
+      bonus2 bMagicAtkEle,Ele_Holy,21;
+      bonus bDelayrate,-5;
+  - Id: 83275
+    AegisName: Elite_Pardoned_Blade_Card
+    Name: Elite Pardoned Blade Card
+    Original: Pardoned_Blade_Card
+    Type: Card
+    Buy: 38400
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bBaseAtk,42;
+      bonus2 bAddRace,RC_Demon,14;
+  - Id: 83276
+    AegisName: Elite_Condemned_Pair_Card
+    Name: Elite Condemned Pair Card
+    Original: Condemned_Pair_Card
+    Type: Card
+    Buy: 38800
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Dark,28;
+      bonus bMaxHPrate,7;
+      bonus bFlee,14;
+  - Id: 83277
+    AegisName: Elite_Condemned_Butcher_Card
+    Name: Elite Condemned Butcher Card
+    Original: Condemned_Butcher_Card
+    Type: Card
+    Buy: 39200
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bBaseAtk,42;
+      bonus2 bAddRace,RC_Angel,16;
   - Id: 83786
     AegisName: Elite_Withered_Willow_Card
     Name: Elite Withered Willow Card
@@ -111020,6 +111742,26 @@ Body:
       BuyingStore: true
     Script: |
       callfunc "F_AlbBook", 2, 53;
+  - Id: 62104
+    AegisName: Album_PaleCryptF1
+    Name: Pale Crypt F1 Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 54;
+  - Id: 62105
+    AegisName: Album_PaleCryptF2
+    Name: Pale Crypt F2 Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 55;
   # End of card albums.
 
 
