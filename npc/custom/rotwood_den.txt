@@ -890,11 +890,11 @@ OnInit:
 			(1 << atoi(charat(strnpcinfo(2), 2))) + ")";
 	end;
 }
-a1_den,36,153,4	duplicate(CrewTag)	Crew Tag#rd0	4_SKULL_MUD
-a1_den,36,88,4	duplicate(CrewTag)	Crew Tag#rd1	4_SKULL_MUD
-a1_den,112,169,4	duplicate(CrewTag)	Crew Tag#rd2	4_SKULL_MUD
-a1_den,115,54,4	duplicate(CrewTag)	Crew Tag#rd3	4_SKULL_MUD
-a1_den,144,44,4	duplicate(CrewTag)	Crew Tag#rd4	4_SKULL_MUD
+a1_den,36,153,4	duplicate(CrewTag)	Crew Tag#rd0	4_ROPEPILE
+a1_den,36,88,4	duplicate(CrewTag)	Crew Tag#rd1	4_ROPEPILE
+a1_den,112,169,4	duplicate(CrewTag)	Crew Tag#rd2	4_ROPEPILE
+a1_den,115,54,4	duplicate(CrewTag)	Crew Tag#rd3	4_ROPEPILE
+a1_den,144,44,4	duplicate(CrewTag)	Crew Tag#rd4	4_ROPEPILE
 
 // Fire in the Hole's charges
 -	script	BlastCharge	-1,{

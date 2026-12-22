@@ -645,7 +645,7 @@ OnFed:
 		close;
 	}
 	$@EmberFed[.@k] = true;
-	setnpcdisplay strnpcinfo(3), 4_FIRERING;
+	setnpcdisplay strnpcinfo(3), 4_BONFIRE;
 	specialeffect EF_FIREPILLARBOMB;
 	donpcevent "EmberCrater::OnFed";
 	close;
