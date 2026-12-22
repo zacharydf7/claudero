@@ -1,0 +1,948 @@
+//===== The Glassfall ========================================
+//= What happens in the Glassfall (act2.txt), the desert where the forge's fire turned the sand to glass (#215). On
+//= Glassrain Flats (a2_glass01) five mirrors pass one ray of sun along, and players turn them to choose where it ends
+//= (GlassLight below); Glassmaw only comes up while it ends on its lair. In the Glasstorm Wastes (a2_glass02) lightning
+//= leaves glass spires that players shatter beside their enemies, and the noise brings the Glasstorm Serpent
+//= (GlassStorm). In the Sealed Tomb (a2_sealed) the Sealed King walks the maze, warded, after whoever is nearest
+//= (GlassKing). The Glass Apprentice, Ruya's quest, goes through all three. Glasswright Nadim, Stormwatcher Samira and
+//= the glass seals are in act2_side.txt. The quests' text is in deploy/client/quests.lua and their list in
+//= db/import/quest_db.yml. deploy/acts/build.py reads the questinfo lines for the portal's Acts page.
+//============================================================
+
+// F_GlassSink <boss>, <map>, <x>, <y>: the boss goes under the sand at the point: it can't be seen or hurt.
+function	script	F_GlassSink	{
+	unitstopattack getarg(0);
+	unitstopwalk getarg(0), USW_FORCE_STOP;
+	setunitdata getarg(0), UMOB_DMGIMMUNE, 1;
+	setunitdata getarg(0), UMOB_MODE, 0;
+	// SC_CLOAKING would end after 10 seconds on a monster. The warp shows the change to players nearby.
+	setunitdata getarg(0), UMOB_SCOPTION, OPTION_CLOAK;
+	unitwarp getarg(0), getarg(1), getarg(2), getarg(3);
+	return;
+}
+
+// F_GlassRise <boss>, <map>, <x>, <y>, <marker>: the boss comes up at the point, where the hidden NPC <marker> shows
+// it.
+function	script	F_GlassRise	{
+	getunitdata getarg(0), .@mob;
+	setunitdata getarg(0), UMOB_SCOPTION, 0;
+	unitwarp getarg(0), getarg(1), getarg(2), getarg(3);
+	setunitdata getarg(0), UMOB_MODE, getmonsterinfo(.@mob[UMOB_MOBID], MOB_MODE);
+	setunitdata getarg(0), UMOB_DMGIMMUNE, 0;
+	movenpc getarg(4), getarg(2), getarg(3);
+	specialeffect EF_HEAVENSDRIVE, AREA, getarg(4);
+	soundeffectall "earth_quake.wav", 0, getarg(1);
+	return;
+}
+
+//===== Glassrain Flats ======================================
+// The mirrors: the sun falls on the first, and each one passes it to another mirror or to one of six places. Monsters
+// where it ends are dazzled: they don't attack first and give more EXP, and Prism Moths keep flying in.
+-	script	GlassLight	-1,{
+OnInit:
+	.Map$ = "a2_glass01";
+	.LitExp = 125;	// percent of the EXP a dazzled monster gives
+	.MothsMost = 10;
+	.SlipsAfter = 30;	// seconds of fighting Glassmaw until its mirror slips
+	.StaysFor = 6;	// seconds it stays up out of the light
+	setarray .Kinds, 31505, 31506, 31507, 31508, 31509, 31515;
+	// Where the light can end: 1 to 6 (the lair).
+	setarray $@GlassPlace$, "", "the western sands", "the southern sands", "the middle of the flats",
+		"the northern shelf", "the hollow in the south", "Glassmaw's lair";
+	setarray .X[1], 70, 75, 215, 295, 165, 300;
+	setarray .Y[1], 195, 110, 225, 255, 95, 100;
+	.Range = 22;
+	// What each of the five mirrors can face, three apiece: a place, or 10 and a mirror.
+	setarray $@GlassFaces[0], 1, 11, 12;
+	setarray $@GlassFaces[3], 3, 13, 0;
+	setarray $@GlassFaces[6], 2, 5, 0;
+	setarray $@GlassFaces[9], 4, 14, 0;
+	setarray $@GlassFaces[12], 3, 6, 0;
+	initnpctimer;
+	end;
+
+OnTurned:
+	callsub S_Trace;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	if (!getmapusers(.Map$))
+		end;
+	freeloop(1);
+	if (!$@GlassLit)
+		callsub S_Trace;
+	if (++.Tick % 3 == 0) {
+		for (.@i = 0; .@i < .Beams; .@i++)
+			specialeffect EF_HOLYHIT, AREA, "#gbeam" + .@i;
+		callsub S_Dazzle;
+		callsub S_Tell;
+	}
+	if (.Tick % 8 == 0)
+		callsub S_Moths;
+	callsub S_Maw;
+	end;
+
+// S_Trace: follows the light from the first mirror to where it ends.
+S_Trace:
+	cleararray $@GlassOn, 0, 5;
+	.Beams = 0;
+	do {
+		$@GlassOn[.@m] = true;
+		.@to = $@GlassFaces[.@m * 3 + $@GlassFace[.@m]];
+		if (.@to < 10) {
+			callsub S_Ray, $@GlassMirrorX[.@m], $@GlassMirrorY[.@m], .X[.@to], .Y[.@to];
+		} else {
+			callsub S_Ray, $@GlassMirrorX[.@m], $@GlassMirrorY[.@m], $@GlassMirrorX[.@to - 10],
+				$@GlassMirrorY[.@to - 10];
+			.@m = .@to - 10;
+		}
+	} while (.@to >= 10);
+	$@GlassLit = .@to;
+	return;
+
+// S_Ray <x>, <y>, <to x>, <to y>: puts a glint every 12 cells or so along the way.
+S_Ray:
+	.@steps = max(distance(getarg(0), getarg(1), getarg(2), getarg(3)) / 12, 1);
+	for (.@s = 1; .@s <= .@steps; .@s++) {
+		movenpc "#gbeam" + .Beams, getarg(0) + (getarg(2) - getarg(0)) * .@s / .@steps,
+			getarg(1) + (getarg(3) - getarg(1)) * .@s / .@steps;
+		.Beams++;
+	}
+	return;
+
+// S_InLight <x>, <y>: whether the light ends there.
+S_InLight:
+	return distance(getarg(0), getarg(1), .X[$@GlassLit], .Y[$@GlassLit]) <= .Range;
+
+S_Dazzle:
+	for (.@i = getarraysize(.Dazzled) - 1; .@i >= 0; .@i--) {
+		.@gid = .Dazzled[.@i];
+		if (unitexists(.@gid)) {
+			getunitdata .@gid, .@mob;
+			// One that has respawned is itself again already.
+			if (.@mob[UMOB_EXPRATE] == .LitExp && .@mob[UMOB_HP] > 0) {
+				if (callsub(S_InLight, .@mob[UMOB_X], .@mob[UMOB_Y]))
+					continue;
+				setunitdata .@gid, UMOB_EXPRATE, 100;
+				setunitdata .@gid, UMOB_MODE, .@mob[UMOB_MODE] | MD_AGGRESSIVE;
+			}
+		}
+		deletearray .Dazzled[.@i], 1;
+	}
+	.@n = getareaunits(BL_MOB, .Map$, .X[$@GlassLit] - .Range, .Y[$@GlassLit] - .Range, .X[$@GlassLit] + .Range,
+		.Y[$@GlassLit] + .Range, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@gid = .@gids[.@i];
+		getunitdata .@gid, .@mob;
+		// An elite has an EXP rate of its own, and one in a fight can see well enough.
+		if (.@mob[UMOB_HP] <= 0 || .@mob[UMOB_ELITE] || .@mob[UMOB_TARGETID] || .@mob[UMOB_EXPRATE] != 100)
+			continue;
+		if (inarray(.Kinds, .@mob[UMOB_MOBID]) < 0)
+			continue;
+		setunitdata .@gid, UMOB_EXPRATE, .LitExp;
+		setunitdata .@gid, UMOB_MODE, .@mob[UMOB_MODE] & ~MD_AGGRESSIVE;
+		.Dazzled[getarraysize(.Dazzled)] = .@gid;
+	}
+	return;
+
+// S_Tell: tells players when they walk into the light and out of it.
+S_Tell:
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getmapxy .@m$, .@x, .@y, BL_PC, .@aids[.@i];
+		.@in = callsub(S_InLight, .@x, .@y);
+		attachrid .@aids[.@i];
+		if (.@in && !@glasslit)
+			dispbottom "You're where the light ends. Everything here is squinting at the ground.", 0xFFEE99;
+		else if (!.@in && @glasslit)
+			dispbottom "You're out of the light, and everything can see you again.", 0xFFEE99;
+		@glasslit = .@in;
+		detachrid;
+	}
+	return;
+
+// S_Moths: one more Prism Moth flies to the light while somebody's there.
+S_Moths:
+	.@x = .X[$@GlassLit];
+	.@y = .Y[$@GlassLit];
+	if (!getareaunits(BL_PC, .Map$, .@x - .Range, .@y - .Range, .@x + .Range, .@y + .Range))
+		return;
+	.@n = getmapunits(BL_MOB, .Map$, .@gids);
+	.@from = rand(.@n);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@gid = .@gids[(.@from + .@i) % .@n];
+		getunitdata .@gid, .@mob;
+		if (.@mob[UMOB_MOBID] != 31508 || .@mob[UMOB_HP] <= 0)
+			continue;
+		if (callsub(S_InLight, .@mob[UMOB_X], .@mob[UMOB_Y]))
+			.@there++;
+		else if (!.@mob[UMOB_TARGETID] && !.@mob[UMOB_ELITE])
+			.@moth = .@gid;
+	}
+	if (!.@moth || .@there >= .MothsMost)
+		return;
+	do {
+		.@to_x = .@x + rand(-16, 16);
+		.@to_y = .@y + rand(-16, 16);
+	} while (!checkcell(.Map$, .@to_x, .@to_y, cell_chkpass) && ++.@try < 20);
+	if (.@try < 20)
+		unitwarp .@moth, .Map$, .@to_x, .@to_y;
+	return;
+
+// S_Maw: Glassmaw is only up while the light ends on its lair and it's in it. The fight shakes the mirror over the lair
+// out of place every .SlipsAfter seconds, and it goes under unless somebody turns it back within .StaysFor. One
+// summoned at a gravestone fights like any other monster.
+S_Maw:
+	.@maw = callfunc("F_Boss", .Map$, 31517);
+	if (!.@maw || .@maw == $@TombSummon[31517])
+		return;
+	getunitdata .@maw, .@mob;
+	if (.@mob[UMOB_HP] <= 0) {
+		.Under = 0;
+		.Slip = 0;
+		return;
+	}
+	if (.Under == .@maw) {
+		if ($@GlassLit != 6)
+			return;
+		callfunc "F_GlassRise", .@maw, .Map$, .X[6], .Y[6], "#gmaw";
+		.Under = 0;
+		.Slip = 0;
+		mapannounce .Map$, "The sand boils in the light. Glassmaw is up!", bc_map, 0xFFCC44;
+		return;
+	}
+	if ($@GlassLit == 6 && callsub(S_InLight, .@mob[UMOB_X], .@mob[UMOB_Y])) {
+		.Dark = 0;
+		if (.@mob[UMOB_TARGETID])
+			.Slip++;
+		if (.Slip < .SlipsAfter)
+			return;
+		.Slip = 0;
+		$@GlassFace[4] = 0;
+		callsub S_Trace;
+		mapannounce .Map$, "Glassmaw shakes the ground, and the mirror north of its lair slips. Turn it back!", bc_map,
+			0xFFCC44;
+		return;
+	}
+	if (++.Dark < .StaysFor)
+		return;
+	.Dark = 0;
+	.Under = .@maw;
+	callfunc "F_GlassSink", .@maw, .Map$, .X[6], .Y[6];
+	if (.@mob[UMOB_TARGETID])
+		mapannounce .Map$, "Glassmaw digs itself back under. It'll be up again when its lair is lit.", bc_map, 0xFFCC44;
+	return;
+}
+
+// The mirrors. Those who have finished The Glass Apprentice send the light anywhere from any of them.
+-	script	SunMirror	-1,{
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	if (A2Ruya) {
+		.@place = select("Light up " + $@GlassPlace$[1], "Light up " + $@GlassPlace$[2], "Light up " + $@GlassPlace$[3],
+			"Light up " + $@GlassPlace$[4], "Light up " + $@GlassPlace$[5], "Light up " + $@GlassPlace$[6],
+			"Leave it");
+		if (.@place == 7)
+			close;
+		for (.@m = 0; .@m < 5; .@m++)
+			$@GlassFace[.@m] = .Face[.@place * 5 + .@m];
+		donpcevent "GlassLight::OnTurned";
+		specialeffect EF_HOLYHIT;
+		close2;
+	} else {
+		$@GlassFace[.@k] = ($@GlassFace[.@k] + 1) % 3;
+		if (!$@GlassFaces[.@k * 3 + $@GlassFace[.@k]])
+			$@GlassFace[.@k] = 0;
+		donpcevent "GlassLight::OnTurned";
+		specialeffect EF_HOLYHIT;
+		.@to = $@GlassFaces[.@k * 3 + $@GlassFace[.@k]];
+		if (.@to < 10)
+			.@at$ = $@GlassPlace$[.@to];
+		else
+			.@at$ = "the mirror " + .Where$[.@to - 10];
+		dispbottom "The mirror swings around to face " + .@at$ + "." + ($@GlassOn[.@k] ? "" : " There's no light on " +
+			"it to pass along."), 0xFFEE99;
+	}
+	dispbottom "The light ends on " + $@GlassPlace$[$@GlassLit] + ".", 0xFFEE99;
+	end;
+
+OnInit:
+	setarray .Where$, "in the west", "in the middle", "in the southwest", "in the east", "north of Glassmaw's lair";
+	// How the five mirrors face for each place, five numbers a place.
+	setarray .Face[5], 0, 0, 0, 0, 0;	// the western sands
+	setarray .Face[10], 2, 0, 0, 0, 0;	// the southern sands
+	setarray .Face[15], 1, 0, 0, 0, 0;	// the middle of the flats
+	setarray .Face[20], 1, 1, 0, 0, 0;	// the northern shelf
+	setarray .Face[25], 2, 0, 1, 0, 0;	// the hollow in the south
+	setarray .Face[30], 1, 1, 0, 1, 1;	// Glassmaw's lair
+	if (strnpcinfo(2) != "") {
+		.@k = atoi(charat(strnpcinfo(2), 2));
+		getmapxy .@m$, $@GlassMirrorX[.@k], $@GlassMirrorY[.@k], BL_NPC, strnpcinfo(3);
+	}
+	end;
+}
+a2_glass01,105,205,4	duplicate(SunMirror)	Sun Mirror#gm0	4_ED_ORB
+a2_glass01,190,215,4	duplicate(SunMirror)	Sun Mirror#gm1	4_ED_ORB
+a2_glass01,115,135,4	duplicate(SunMirror)	Sun Mirror#gm2	4_ED_ORB
+a2_glass01,270,200,4	duplicate(SunMirror)	Sun Mirror#gm3	4_ED_ORB
+a2_glass01,285,140,4	duplicate(SunMirror)	Sun Mirror#gm4	4_ED_ORB
+
+a2_glass01,1,1,0	script	#gmaw	HIDDEN_NPC,{
+	end;
+}
+// The glints along the light's way.
+a2_glass01,1,1,0	duplicate(#gmaw)	#gbeam0	HIDDEN_NPC
+a2_glass01,1,1,0	duplicate(#gmaw)	#gbeam1	HIDDEN_NPC
+a2_glass01,1,1,0	duplicate(#gmaw)	#gbeam2	HIDDEN_NPC
+a2_glass01,1,1,0	duplicate(#gmaw)	#gbeam3	HIDDEN_NPC
+a2_glass01,1,1,0	duplicate(#gmaw)	#gbeam4	HIDDEN_NPC
+a2_glass01,1,1,0	duplicate(#gmaw)	#gbeam5	HIDDEN_NPC
+a2_glass01,1,1,0	duplicate(#gmaw)	#gbeam6	HIDDEN_NPC
+a2_glass01,1,1,0	duplicate(#gmaw)	#gbeam7	HIDDEN_NPC
+a2_glass01,1,1,0	duplicate(#gmaw)	#gbeam8	HIDDEN_NPC
+a2_glass01,1,1,0	duplicate(#gmaw)	#gbeam9	HIDDEN_NPC
+a2_glass01,1,1,0	duplicate(#gmaw)	#gbeam10	HIDDEN_NPC
+a2_glass01,1,1,0	duplicate(#gmaw)	#gbeam11	HIDDEN_NPC
+a2_glass01,1,1,0	duplicate(#gmaw)	#gbeam12	HIDDEN_NPC
+a2_glass01,1,1,0	duplicate(#gmaw)	#gbeam13	HIDDEN_NPC
+a2_glass01,1,1,0	duplicate(#gmaw)	#gbeam14	HIDDEN_NPC
+a2_glass01,1,1,0	duplicate(#gmaw)	#gbeam15	HIDDEN_NPC
+a2_glass01,1,1,0	duplicate(#gmaw)	#gbeam16	HIDDEN_NPC
+a2_glass01,1,1,0	duplicate(#gmaw)	#gbeam17	HIDDEN_NPC
+a2_glass01,1,1,0	duplicate(#gmaw)	#gbeam18	HIDDEN_NPC
+a2_glass01,1,1,0	duplicate(#gmaw)	#gbeam19	HIDDEN_NPC
+a2_glass01,1,1,0	duplicate(#gmaw)	#gbeam20	HIDDEN_NPC
+a2_glass01,1,1,0	duplicate(#gmaw)	#gbeam21	HIDDEN_NPC
+a2_glass01,1,1,0	duplicate(#gmaw)	#gbeam22	HIDDEN_NPC
+a2_glass01,1,1,0	duplicate(#gmaw)	#gbeam23	HIDDEN_NPC
+a2_glass01,1,1,0	duplicate(#gmaw)	#gbeam24	HIDDEN_NPC
+
+//===== The Glasstorm Wastes =================================
+// The lightning: every .StrikeEvery seconds for each player it marks a spot near them, and strikes it 2 seconds later.
+// It hurts whoever's on it and leaves a spire of glass for .StandsFor seconds (GlassSpire below).
+-	script	GlassStorm	-1,{
+OnInit:
+	.Map$ = "a2_glass02";
+	.StrikeEvery = 12;
+	.StrikeHurts = 10;	// percent of a player's Max HP
+	.StandsFor = 90;
+	.Count = 40;	// spires shattered until the Glasstorm Serpent comes
+	.Serpent_X = 188;
+	.Serpent_Y = 110;
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	if (!getmapusers(.Map$))
+		end;
+	freeloop(1);
+	.@now = gettimetick(2);
+	for (.@k = 0; .@k < 14; .@k++) {
+		if (.Falls[.@k] && .@now >= .Falls[.@k]) {
+			callsub S_Strike, .@k;
+		} else if ($@GlassUp[.@k] && .@now >= $@GlassUp[.@k]) {
+			$@GlassUp[.@k] = 0;
+			movenpc "Glass Spire#gs" + .@k, 1, 1;
+		}
+	}
+	callsub S_Aim;
+	callsub S_Serpent;
+	end;
+
+// S_Aim: marks a spot for the next player who's due, unless they're by a way in or out.
+S_Aim:
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (getd(".Next" + .@aids[.@i]) > gettimetick(2))
+			continue;
+		getmapxy .@m$, .@x, .@y, BL_PC, .@aids[.@i];
+		if (distance(.@x, .@y, 187, 27) <= 14 || distance(.@x, .@y, 215, 186) <= 12)
+			continue;
+		setd ".Next" + .@aids[.@i], gettimetick(2) + .StrikeEvery;
+		// Old Stormfang draws the lightning.
+		.@fang = callfunc("F_Boss", .Map$, 31519);
+		if (.@fang) {
+			getunitdata .@fang, .@mob;
+			if (.@mob[UMOB_HP] > 0 && .@mob[UMOB_TARGETID] && distance(.@x, .@y, .@mob[UMOB_X], .@mob[UMOB_Y]) <= 14) {
+				.@x = .@mob[UMOB_X];
+				.@y = .@mob[UMOB_Y];
+			}
+		}
+		for (.@k = 0; .@k < 14; .@k++) {
+			if (!.Falls[.@k] && !$@GlassUp[.@k])
+				break;
+		}
+		if (.@k == 14)
+			return;
+		.@try = 0;
+		do {
+			.X[.@k] = .@x + rand(-4, 4);
+			.Y[.@k] = .@y + rand(-4, 4);
+		} while (!checkcell(.Map$, .X[.@k], .Y[.@k], cell_chkpass) && ++.@try < 20);
+		if (.@try == 20)
+			return;
+		.Falls[.@k] = gettimetick(2) + 2;
+		movenpc "#gsmark" + .@k, .X[.@k], .Y[.@k];
+		specialeffect EF_LOCKON, AREA, "#gsmark" + .@k;
+		return;
+	}
+	return;
+
+// S_Strike <spire>: the lightning lands. Those who hold Ruya's rod (92013) out to it catch it.
+S_Strike:
+	.@k = getarg(0);
+	.Falls[.@k] = 0;
+	$@GlassUp[.@k] = gettimetick(2) + .StandsFor;
+	specialeffect EF_THUNDERSTORM, AREA, "#gsmark" + .@k;
+	movenpc "Glass Spire#gs" + .@k, .X[.@k], .Y[.@k];
+	.@n = getareaunits(BL_PC, .Map$, .X[.@k] - 1, .Y[.@k] - 1, .X[.@k] + 1, .Y[.@k] + 1, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		attachrid .@aids[.@i];
+		if (Hp) {
+			percentheal -.StrikeHurts, 0;
+			if (checkquest(92013) == 1 && A2Bolts < 3) {
+				A2Bolts++;
+				dispbottom "The rod drinks it down. You taste coins. " + A2Bolts + " of 3.", 0x88CCFF;
+				if (A2Bolts == 3)
+					questinfo_refresh;
+			} else {
+				dispbottom "The lightning finds you. It marks the spot first, two seconds ahead.", 0x88CCFF;
+			}
+		}
+		detachrid;
+	}
+	return;
+
+// S_Serpent: the Glasstorm Serpent waits under the walled basin in the south until .Count spires have been shattered
+// ($@GlassBroken), and comes up under whoever broke the last one. A minute without a fight and it's gone again. A spire
+// that breaks beside it grounds it: it takes more damage until $@GlassGrounded.
+S_Serpent:
+	.@boss = callfunc("F_Boss", .Map$, 31520);
+	if (!.@boss || .@boss == $@TombSummon[31520])
+		return;
+	getunitdata .@boss, .@mob;
+	if (.@mob[UMOB_HP] <= 0) {
+		$@GlassSerpent = 0;
+		.Under = 0;
+		return;
+	}
+	if ($@GlassSerpent == .@boss) {
+		if (.@mob[UMOB_DAMAGETAKEN] > 100 && gettimetick(2) >= $@GlassGrounded)
+			setunitdata .@boss, UMOB_DAMAGETAKEN, 100;
+		if (.@mob[UMOB_TARGETID])
+			.Idle = 0;
+		if (++.Idle < 60)
+			return;
+		mapannounce .Map$, "The Glasstorm Serpent gets bored and sinks back into the glass.", bc_map, 0x88CCFF;
+	} else if (.Under == .@boss) {
+		return;
+	}
+	$@GlassSerpent = 0;
+	.Under = .@boss;
+	callfunc "F_GlassSink", .@boss, .Map$, .Serpent_X, .Serpent_Y;
+	return;
+
+// OnShatter: another spire has been shattered, by $@GlassBreaker.
+OnShatter:
+	$@GlassBroken = min($@GlassBroken + 1, .Count);
+	if ($@GlassBroken == .Count / 2)
+		mapannounce .Map$, "Something under the wastes has started listening to the glass break.", bc_map, 0x88CCFF;
+	if ($@GlassBroken < .Count || !.Under)
+		end;
+	getmapxy .@m$, .@x, .@y, BL_PC, $@GlassBreaker;
+	$@GlassBroken = 0;
+	$@GlassSerpent = .Under;
+	.Under = 0;
+	.Idle = 0;
+	callfunc "F_GlassRise", $@GlassSerpent, .Map$, .@x, .@y, "#gsburst";
+	unitattack $@GlassSerpent, $@GlassBreaker;
+	mapannounce .Map$, "One spire too many. The Glasstorm Serpent is up!", bc_map, 0x88CCFF;
+	end;
+}
+
+// A spire: clicked, it bursts, and takes .Cuts percent of the Max HP of every regular monster in a fight within 4
+// cells, and 10% of the players'. It takes less from Old Stormfang, and grounds the Glasstorm Serpent.
+-	script	GlassSpire	-1,{
+	.@k = atoi(charat(strnpcinfo(2), 2) + charat(strnpcinfo(2), 3));
+	if (!$@GlassUp[.@k])
+		end;
+	$@GlassUp[.@k] = 0;
+	getmapxy .@m$, .@x, .@y, BL_NPC, strnpcinfo(3);
+	movenpc strnpcinfo(3), 1, 1;
+	movenpc "#gsburst", .@x, .@y;
+	specialeffect EF_ICECRASH, AREA, "#gsburst";
+	.@n = getareaunits(BL_MOB, .@m$, .@x - 4, .@y - 4, .@x + 4, .@y + 4, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		// Only those in a fight: monsters don't regenerate, so it would wear the others down.
+		if (.@mob[UMOB_HP] <= 0 || !.@mob[UMOB_TARGETID])
+			continue;
+		if (.@gids[.@i] == $@GlassSerpent) {
+			setunitdata .@gids[.@i], UMOB_DAMAGETAKEN, .Grounds;
+			$@GlassGrounded = gettimetick(2) + 15;
+			dispbottom "The glass takes the charge out of the serpent. Hit it now!", 0x88CCFF;
+			continue;
+		}
+		if (.@mob[UMOB_MOBID] == 31520)
+			continue;
+		.@hits += .@mob[UMOB_MOBID] != 31519;
+		.@hp = .@mob[UMOB_HP] - .@mob[UMOB_MAXHP] / 100 * (.@mob[UMOB_MOBID] == 31519 ? 5 : .Cuts);
+		setunitdata .@gids[.@i], UMOB_HP, .@hp > 0 ? .@hp : 1;
+	}
+	if (.@hits >= 3 && checkquest(92010) == 1 && A2Spires < 6) {
+		A2Spires++;
+		dispbottom "The spire goes off among " + .@hits + " of them. " + A2Spires + " of 6.", 0x88CCFF;
+		if (A2Spires == 6)
+			questinfo_refresh;
+	}
+	$@GlassBreaker = getcharid(3);
+	callfunc "F_Burst", .@m$, .@x, .@y, 4, 10, "The spire bursts, and it isn't careful about who's standing there.";
+	donpcevent "GlassStorm::OnShatter";
+	end;
+
+OnInit:
+	.Cuts = 40;
+	.Grounds = 150;	// percent of the damage
+	end;
+}
+a2_glass02,1,1,0	script	#gsburst	HIDDEN_NPC,{
+	end;
+}
+a2_glass02,1,1,0	duplicate(#gsburst)	#gsmark0	HIDDEN_NPC
+a2_glass02,1,1,4	duplicate(GlassSpire)	Glass Spire#gs0	3742
+a2_glass02,1,1,0	duplicate(#gsburst)	#gsmark1	HIDDEN_NPC
+a2_glass02,1,1,4	duplicate(GlassSpire)	Glass Spire#gs1	3742
+a2_glass02,1,1,0	duplicate(#gsburst)	#gsmark2	HIDDEN_NPC
+a2_glass02,1,1,4	duplicate(GlassSpire)	Glass Spire#gs2	3742
+a2_glass02,1,1,0	duplicate(#gsburst)	#gsmark3	HIDDEN_NPC
+a2_glass02,1,1,4	duplicate(GlassSpire)	Glass Spire#gs3	3742
+a2_glass02,1,1,0	duplicate(#gsburst)	#gsmark4	HIDDEN_NPC
+a2_glass02,1,1,4	duplicate(GlassSpire)	Glass Spire#gs4	3742
+a2_glass02,1,1,0	duplicate(#gsburst)	#gsmark5	HIDDEN_NPC
+a2_glass02,1,1,4	duplicate(GlassSpire)	Glass Spire#gs5	3742
+a2_glass02,1,1,0	duplicate(#gsburst)	#gsmark6	HIDDEN_NPC
+a2_glass02,1,1,4	duplicate(GlassSpire)	Glass Spire#gs6	3742
+a2_glass02,1,1,0	duplicate(#gsburst)	#gsmark7	HIDDEN_NPC
+a2_glass02,1,1,4	duplicate(GlassSpire)	Glass Spire#gs7	3742
+a2_glass02,1,1,0	duplicate(#gsburst)	#gsmark8	HIDDEN_NPC
+a2_glass02,1,1,4	duplicate(GlassSpire)	Glass Spire#gs8	3742
+a2_glass02,1,1,0	duplicate(#gsburst)	#gsmark9	HIDDEN_NPC
+a2_glass02,1,1,4	duplicate(GlassSpire)	Glass Spire#gs9	3742
+a2_glass02,1,1,0	duplicate(#gsburst)	#gsmark10	HIDDEN_NPC
+a2_glass02,1,1,4	duplicate(GlassSpire)	Glass Spire#gs10	3742
+a2_glass02,1,1,0	duplicate(#gsburst)	#gsmark11	HIDDEN_NPC
+a2_glass02,1,1,4	duplicate(GlassSpire)	Glass Spire#gs11	3742
+a2_glass02,1,1,0	duplicate(#gsburst)	#gsmark12	HIDDEN_NPC
+a2_glass02,1,1,4	duplicate(GlassSpire)	Glass Spire#gs12	3742
+a2_glass02,1,1,0	duplicate(#gsburst)	#gsmark13	HIDDEN_NPC
+a2_glass02,1,1,4	duplicate(GlassSpire)	Glass Spire#gs13	3742
+
+//===== The Sealed Tomb ======================================
+// The Sealed King: he lies in his chamber for .RestsFor seconds, then walks the maze for .WalksFor, room by room, after
+// the nearest player. Three wards keep most damage off him (.Takes percent gets through with none, one, two or all
+// three broken). Each breaks when he steps on one of the slabs of black glass, so players have to lead him there. The
+// maze is 16 by 16 rooms of 14 cells, numbered from the south-west; .Open has the sides each one is open to (1 north, 2
+// east, 4 south, 8 west).
+-	script	GlassKing	-1,{
+OnInit:
+	.Map$ = "a2_sealed";
+	.RestsFor = 480;
+	.WalksFor = 360;
+	setarray .Takes, 10, 40, 70, 100;
+	setarray .Slab, 200, 94, 29;	// the slabs' rooms
+	setarray .Says$, "Who's that? He looks tired.", "That's my father. No. That's my father's crown.",
+		"...Oh. It's only me.";
+	setarray .Mutters$, "They broke every mirror in the country. I asked them to. I'd seen a gray hair.",
+		"The last glasswright made one anyway. He held it up. I had him... no. No, he had me. That's how it went.",
+		"I only want to see. It's dark, and nobody who comes will tell me what I look like. They just scream.";
+	setarray .Near$, "He's here.", "Armor scrapes on stone, one room away.", "Something heavy walks past, two rooms " +
+		"away.",
+		"Far off in the maze, something heavy takes a step, and stops.";
+	.MD_X = 220;
+	.MD_Y = 219;
+	setarray .Open, 1, 2, 11, 10, 8, 2, 11, 11, 8, 2, 11, 10, 11, 8, 3, 8, 6, 10, 15, 9, 2, 10, 12, 7, 11, 10, 13, 1, 4,
+		3, 14, 9, 3, 8, 5, 6, 10, 11, 11, 12, 6, 9, 5, 6, 11, 12, 1, 4, 7, 10, 12, 3, 8, 5, 5, 3, 8, 4, 6, 10, 14, 8, 6,
+		9, 4, 2, 11, 12, 3, 13, 6, 14, 10, 9, 1, 2, 11, 8, 1, 5, 3, 10, 14, 9, 4, 4, 3, 9, 2, 13, 7, 8, 6, 10, 15, 12,
+		5, 1, 3, 12, 3, 8, 4, 7, 8, 6, 14, 10, 11, 9, 6, 9, 5, 5, 7, 10, 13, 3, 11, 12, 3, 8, 3, 10, 12, 7, 8, 5, 5, 5,
+		6, 10, 13, 5, 6, 10, 14, 9, 7, 11, 8, 4, 3, 12, 5, 6, 11, 9, 6, 12, 3, 10, 8, 5, 5, 4, 2, 10, 13, 1, 6, 9, 5, 6,
+		10, 11, 12, 3, 10, 12, 6, 10, 10, 11, 12, 5, 3, 14, 14, 11, 8, 5, 2, 12, 2, 9, 2, 10, 9, 5, 3, 12, 5, 1, 3, 14,
+		8, 6, 8, 3, 10, 14, 10, 11, 13, 5, 6, 9, 7, 12, 6, 11, 11, 8, 1, 5, 3, 8, 2, 13, 5, 6, 10, 13, 5, 3, 10, 12, 5,
+		3, 14, 12, 7, 8, 3, 12, 6, 10, 8, 5, 4, 4, 2, 10, 14, 14, 10, 10, 14, 8, 6, 10, 10, 10, 10, 12;
+	initnpctimer;
+	end;
+
+OnTimer2000:
+	initnpctimer;
+	if (!getmapusers(.Map$))
+		end;
+	freeloop(1);
+	.@king = callfunc("F_Boss", .Map$, 31525);
+	if (!.@king || .@king == $@TombSummon[31525])
+		end;
+	getunitdata .@king, .@mob;
+	if (.@mob[UMOB_HP] <= 0) {
+		.Broken = 0;
+		.Walks = false;
+		.Until = 0;
+		end;
+	}
+	.@now = gettimetick(2);
+	if (!.Until)
+		.Until = .@now + .RestsFor;
+	.@x = .@mob[UMOB_X];
+	.@y = .@mob[UMOB_Y];
+	callsub S_Slabs, .@king, .@x, .@y;
+	.@takes = .Takes[callfunc("F_BitCount", .Broken)];
+	if (.@mob[UMOB_DAMAGETAKEN] != .@takes)
+		setunitdata .@king, UMOB_DAMAGETAKEN, .@takes;
+	if (!.Walks) {
+		// Those who came to hear him or to lead him (92014, 92015) don't wait longer than a minute.
+		if (.Until > .@now + 60 && callsub(S_Awaited))
+			.Until = .@now + 60;
+		if (.@now < .Until && !.@mob[UMOB_TARGETID])
+			end;
+		.Walks = true;
+		.Until = .@now + .WalksFor;
+		mapannounce .Map$, "Somewhere in the maze, a stone lid moves. The Sealed King is walking.", bc_map, 0xCC99FF;
+		soundeffectall "black_hammerfall.wav", 0, .Map$;
+	} else if (.@now >= .Until && !.@mob[UMOB_TARGETID]) {
+		.Walks = false;
+		.Broken = 0;
+		.Until = .@now + .RestsFor;
+		unitstopwalk .@king, USW_FORCE_STOP;
+		unitwarp .@king, .Map$, .MD_X, .MD_Y;
+		mapannounce .Map$, "The stone lid grinds shut. The Sealed King has gone back to bed, and his wards are whole " +
+			"again.", bc_map, 0xCC99FF;
+		end;
+	}
+	callsub S_Walk, .@king, .@x, .@y;
+	end;
+
+// S_Room <x>, <y>: the number of the room the cell is in.
+S_Room:
+	return cap_value((getarg(0) - 3) / 14, 0, 15) + 16 * cap_value((getarg(1) - 3) / 14, 0, 15);
+
+// S_Awaited: whether anybody's here for the quests that need him up.
+S_Awaited:
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		attachrid .@aids[.@i];
+		.@wait = checkquest(92014) == 1 && A2Heard < 30 || checkquest(92015) == 1 && !A2Mirror;
+		detachrid;
+		if (.@wait)
+			return true;
+	}
+	return false;
+
+// S_Slabs <king>, <x>, <y>: a slab he stands on breaks its ward. The third one finishes A King's Reflection (92015) for
+// those who led him there.
+S_Slabs:
+	for (.@k = 0; .@k < 3; .@k++) {
+		if (.Broken & 1 << .@k)
+			continue;
+		if (distance(getarg(1), getarg(2), 10 + .Slab[.@k] % 16 * 14, 10 + .Slab[.@k] / 16 * 14) > 4)
+			continue;
+		.Broken |= 1 << .@k;
+		.@count = callfunc("F_BitCount", .Broken);
+		.Until = gettimetick(2) + .WalksFor;
+		specialeffect EF_ICECRASH, AREA, "Black Glass Slab#sl" + .@k;
+		unittalk getarg(0), "The Sealed King : " + .Says$[.@count - 1];
+		mapannounce .Map$, "The Sealed King looks down into the black glass, and " + (.@count == 3 ?
+			"his last ward breaks." : "one of his wards breaks. " + .@count + " of 3."), bc_map, 0xCC99FF;
+		if (.@count < 3)
+			return;
+		.@n = getareaunits(BL_PC, .Map$, getarg(1) - 20, getarg(2) - 20, getarg(1) + 20, getarg(2) + 20, .@aids);
+		for (.@i = 0; .@i < .@n; .@i++) {
+			attachrid .@aids[.@i];
+			if (checkquest(92015) == 1 && !A2Mirror) {
+				A2Mirror = true;
+				questinfo_refresh;
+				dispbottom "He looks for a long time. Ruya will want to hear about this.", 0xCC99FF;
+			}
+			detachrid;
+		}
+		return;
+	}
+	return;
+
+// S_Walk <king>, <x>, <y>: tells everybody how near he is, and sends him a room closer to the nearest of them. The room
+// by the way in is safe. Within a room of somebody he stops walking and goes for them himself.
+S_Walk:
+	.@room = callsub(S_Room, getarg(1), getarg(2));
+	setarray .@by, 16, 1, -16, -1;
+	// How many rooms away each room is, plus 1, and the room before it on the way there.
+	.@rooms[0] = .@room;
+	.@far[.@room] = 1;
+	for (.@h = 0; .@h <= .@t; .@h++) {
+		for (.@s = 0; .@s < 4; .@s++) {
+			.@to = .@rooms[.@h] + .@by[.@s];
+			if (!(.Open[.@rooms[.@h]] & 1 << .@s) || .@far[.@to < 0 ? 0 : .@to])
+				continue;
+			.@far[.@to] = .@far[.@rooms[.@h]] + 1;
+			.@from[.@to] = .@rooms[.@h];
+			.@t++;
+			.@rooms[.@t] = .@to;
+		}
+	}
+	.@least = 1000;
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getmapxy .@m$, .@px, .@py, BL_PC, .@aids[.@i];
+		.@in = callsub(S_Room, .@px, .@py);
+		.@away = .@far[.@in] - 1;
+		attachrid .@aids[.@i];
+		.@alive = Hp > 0;
+		if (.@alive && .@away < 4 && .@away + 1 != @sealedking)
+			dispbottom .Near$[.@away], 0xCC99FF;
+		@sealedking = .@away < 4 ? .@away + 1 : 0;
+		if (.@alive && .@away <= 2 && checkquest(92014) == 1 && A2Heard < 30) {
+			A2Heard += 2;
+			if (A2Heard % 10 == 0)
+				dispbottom "The Sealed King : " + .Mutters$[A2Heard / 10 - 1], 0xCC99FF;
+			if (A2Heard == 30) {
+				questinfo_refresh;
+				dispbottom "You've heard enough. Get back to Ruya, quietly.", 0xCC99FF;
+			}
+		}
+		detachrid;
+		if (.@alive && .@in && .@away < .@least) {
+			.@least = .@away;
+			.@target = .@in;
+			.@cells = distance(getarg(1), getarg(2), .@px, .@py);
+		}
+	}
+	if (.@least == 1000)
+		return;
+	if (!.@least || (.@least == 1 && .@cells <= 9)) {
+		if (.Forced) {
+			unitstopwalk getarg(0), USW_FORCE_STOP;
+			setunitdata getarg(0), UMOB_SPEED, 200;
+		}
+		.Forced = false;
+		return;
+	}
+	while (.@from[.@target] != .@room)
+		.@target = .@from[.@target];
+	// He walks at a player's pace, and fights at his own.
+	if (.Forced)
+		unitstopwalk getarg(0), USW_FORCE_STOP;
+	else
+		setunitdata getarg(0), UMOB_SPEED, 150;
+	.Forced = true;
+	.@to_x = 10 + .@target % 16 * 14;
+	.@to_y = 10 + .@target / 16 * 14;
+	// Three steps in the same room: something's in his way.
+	.Stuck = .@room == .LastRoom ? .Stuck + 1 : 0;
+	.LastRoom = .@room;
+	if (.Stuck < 3) {
+		if (unitwalk(getarg(0), .@to_x, .@to_y))
+			return;
+	}
+	.Stuck = 0;
+	unitstopwalk getarg(0), USW_FORCE_STOP;
+	unitwarp getarg(0), .Map$, .@to_x, .@to_y;
+	return;
+}
+
+-	script	GlassSlab	-1,{
+	mes "[Black Glass Slab]";
+	mes "^777777A slab of black glass set into the floor, polished until it shows you your own chin. Somebody has " +
+		"scratched a crown into the corner, and struck it through.^000000";
+	mes "^777777Whatever keeps the Sealed King safe wouldn't survive him looking into this.^000000";
+	close;
+}
+a2_sealed,122,178,4	duplicate(GlassSlab)	Black Glass Slab#sl0	4_RUNESTONE
+a2_sealed,206,80,4	duplicate(GlassSlab)	Black Glass Slab#sl1	4_RUNESTONE
+a2_sealed,192,24,4	duplicate(GlassSlab)	Black Glass Slab#sl2	4_RUNESTONE
+
+//===== The Glass Apprentice =================================
+// Ruya, Glasswright Nadim's apprentice, went after a voice in the glass. Four tasks for characters who have done
+// Nadim's Glass From the Sky (92009): Read by Light (92012, A2Panes has a bit for each of her three panes read while
+// the light is on it), Catching Lightning (92013, A2Bolts counts the strikes taken with her rod), He Talks to Himself
+// (92014, A2Heard counts the seconds near the walking Sealed King) and A King's Reflection (92015, A2Mirror once he's
+// been led over the last slab). A2Ruya lets those who finish send the mirrors' light anywhere (SunMirror). Nadim gives
+// the first one (act2_side.txt), and Ruya, by the Sealed Door, takes it and gives the rest.
+-	script	GlassPane	-1,{
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	mes "[Glass Pane]";
+	if (checkquest(92012) == -1) {
+		mes "^777777A pane of glass, standing upright in the sand on purpose. There's something scratched on it, too " +
+			"fine to make out.^000000";
+		close;
+	}
+	if ($@GlassLit != .Place[.@k]) {
+		mes "^777777There's writing on it, small and in a hurry. You could read it if there were any light behind " +
+			"it.^000000";
+		mes "^777777(Turn the mirrors until the light ends on " + $@GlassPlace$[.Place[.@k]] + ".)^000000";
+		close;
+	}
+	mes "^777777The sun comes through the pane, and the scratches stand up in gold:^000000";
+	mes .Text$[.@k];
+	if (checkquest(92012) == 1 && !(A2Panes & 1 << .@k)) {
+		A2Panes |= 1 << .@k;
+		questinfo_refresh;
+		mes "^777777(" + callfunc("F_BitCount", A2Panes) + " of 3 panes read)^000000";
+		if (A2Panes == 7)
+			mes "^777777The last line on every one of them is an arrow, and they all point to the Glasstorm Wastes. " +
+				"That's where the Sealed Door is.^000000";
+	}
+	close;
+
+OnInit:
+	setarray .Place, 2, 5, 4;
+	setarray .Text$, "\"Master, if you're reading this, you've worked out the mirrors, and I'm very proud of you. " +
+			"The glass won't cool because somebody's talking in it. Put your ear to a bead. I'm not joking.\"",
+		"\"It's a man. He asks the same thing over and over: what do I look like? I said, I can't see you, sir. He " +
+			"was quiet for an hour. I felt terrible.\"",
+		"\"He's under the storm. He's been there so long he's forgotten his own face. I make mirrors, Master. I'm " +
+			"going to go and help. Don't be cross. Feed the kiln cat.\"";
+	if (strnpcinfo(2) != "") {
+		.@k = atoi(charat(strnpcinfo(2), 2));
+		questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(92012) == 1 && !(A2Panes & " + (1 << .@k) + ")";
+	}
+	end;
+}
+a2_glass01,75,112,4	duplicate(GlassPane)	Glass Pane#gp0	4_ENERGY_WHITE
+a2_glass01,165,97,4	duplicate(GlassPane)	Glass Pane#gp1	4_ENERGY_WHITE
+a2_glass01,295,257,4	duplicate(GlassPane)	Glass Pane#gp2	4_ENERGY_WHITE
+
+a2_glass02,222,182,4	script	Ruya	4_F_ALCHE_A,{
+	mes "[Ruya]";
+	while (.@step < 4 && checkquest(.Quest[.@step]) == 2)
+		.@step++;
+	if (.@step == 4) {
+		mes "He's stopped asking. He still walks, I think he likes the exercise, but he hums now. Give my master my " +
+			"love and tell him I'll be home when I've sketched the whole tomb. Has he fed the cat?";
+		close;
+	}
+	if (checkquest(.Quest[.@step]) == -1) {
+		if (.@step == 2 && checkquest(92011) != 2) {
+			mes "The next part's downstairs, and the door won't open for us. Samira's looking for the seals that " +
+				"shut it. She's south of here, by the way in. Help her, and then come and help me. I'll be here, " +
+				"being patient.";
+			close;
+		}
+		mes .Offer$[.@step];
+		mes "^777777(" + callfunc("F_PowerLine", .Low[.@step], .High[.@step]) + ")^000000";
+		next;
+		if (select("I'll do it:Not now") == 2)
+			close;
+		setquest .Quest[.@step];
+		mes "[Ruya]";
+		mes .Hint$[.@step];
+		close;
+	}
+	switch (.@step) {
+	case 0:
+		.@done = A2Panes == 7;
+		break;
+	case 1:
+		.@done = A2Bolts >= 3;
+		break;
+	case 2:
+		.@done = A2Heard >= 30;
+		break;
+	case 3:
+		.@done = A2Mirror;
+		break;
+	}
+	if (!.@done) {
+		mes .Hint$[.@step];
+		if (.@step == 0)
+			mes "You've read " + callfunc("F_BitCount", A2Panes) + " of 3. Still unread: " +
+				callfunc("F_PiecesLeft", 92012) + ".";
+		if (.@step == 1)
+			mes "You've caught " + A2Bolts + " of 3.";
+		close;
+	}
+	if (.@step == 3) {
+		setarray .@id, 60005, 60024, $@AlbBook[0];	// Radiant Shard, Gold Key, Album Page
+		setarray .@amount, 2, 1, 1;
+		.@id[3] = callfunc("F_SideGear", 0, true);
+		.@amount[3] = 1;
+		.@room = checkweight2(.@id, .@amount);
+	} else {
+		.@room = callfunc("F_QuestRoom");
+	}
+	if (!.@room) {
+		mes "You can't carry what I've got for you. Go and put something down. I'm not going anywhere.";
+		close;
+	}
+	completequest .Quest[.@step];
+	mes .Done$[.@step];
+	switch (.@step) {
+	case 0:
+		getitem 60006, 8;	// Shard Dust
+		break;
+	case 1:
+		getitem 60006, 8;
+		getitem 60003, 2;	// Ascension Shard
+		break;
+	case 2:
+		getitem 60005, 1;
+		break;
+	case 3:
+		mes "Look at my hand. It's warm. I can bend the little finger. Here, this was in the storm, and it's more " +
+			"your size than mine. And let me show you the trick with the mirrors. You've been doing it one at a " +
+			"time, haven't you? Bless you.";
+		callfunc "F_SideGear", 4;
+		mes "^777777(The gear is unidentified: a Magnifier shows its bonuses. From now on, any mirror on Glassrain " +
+			"Flats sends the light wherever you ask.)^000000";
+		for (.@i = 0; .@i < 3; .@i++)
+			getitem .@id[.@i], .@amount[.@i];
+		A2Ruya = true;
+		Zeny += 100000;
+		getexp 1600000, 1300000;
+		callfunc "F_AreaLegacy", "#GlassLegacy", 1, 300, "The Glass Apprentice";
+		break;
+	}
+	Zeny += 80000;
+	getexp 1600000, 1300000;
+	close;
+
+OnInit:
+	cloakonnpc strnpcinfo(3);
+	setarray .Quest, 92012, 92013, 92014, 92015;
+	setarray .Offer$[1], "I touched his door, and now look at my left hand. It's glass up to the wrist. It doesn't " +
+			"hurt. It hums. He wants to talk to me, and I can nearly make it out, but there's not enough of a " +
+			"charge. This is my rod. It'd do, if somebody stood in the lightning with it a few times. I would, but " +
+			"I've only got the one hand.",
+		"I can hear him now. He's asleep a lot, and then he gets up and walks. He talks while he walks, but not to " +
+			"me. Go down and listen. Don't fight him. You'd only hurt your sword, he's got wards on him as thick as " +
+			"a wall, and anyway it's rude.",
+		"He had every mirror in the country smashed, so his own glasswrights walled him up in the dark and warded " +
+			"him, so he'd last. That's horrible. I looked in their notes. They left three slabs of black glass down " +
+			"there, polished on one side, face up. They wanted him to find them. He's just never looked down.";
+	setarray .Hint$, "Did my master send you? I left him three panes on the flats, and he'll never read them, he'll " +
+			"be trying to dust them. They want light behind them. You turn the mirrors. Go and read them, and then I " +
+			"won't have to explain everything twice.",
+		"When the ground shows you where it's going to land, stand there. I know. Three times, with the rod. It " +
+			"takes a tenth out of you each time. Out in the open, not here. Here's sheltered.",
+		"Get within a couple of rooms of him while he's walking, and stay there for half a minute altogether. You'll " +
+			"hear when you're close. If he comes for you, go around a corner. He's old.",
+		"He goes after whoever's nearest. So be nearest, on the far side of a slab, and let him walk over it. All " +
+			"three, before he goes back to bed. One's north of the middle, one's in the east, and one's down in the " +
+			"southeast. Be close by for the last.";
+	setarray .Done$, "You read them! All of them? Even the part about the cat? Then you know. He's right under us. " +
+			"Have some dust, it gets into everything out here.",
+		"Ow. Good ow. Oh, he's loud. He's not angry at all, he's just... he's only ever asking the one thing.",
+		"A gray hair. All that over a gray hair. I've got two, look, and I'm nineteen. It's this job.",
+		"I heard it. Through my hand. \"It's only me.\" He sounded so relieved. I've never made anything that made " +
+			"anybody feel like that, and all we did was make him look at the floor.";
+	setarray .Low, 112, 116, 118, 120;
+	setarray .High, 115, 118, 121, 124;
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(92012) == 1 && A2Panes == 7";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(92012) == 2 && checkquest(92013) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(92013) == 1 && A2Bolts >= 3";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(92013) == 2 && checkquest(92014) == -1 && checkquest(92011) == 2";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(92014) == 1 && A2Heard >= 30";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(92014) == 2 && checkquest(92015) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(92015) == 1 && A2Mirror";
+	end;
+
+OnPCLoadMapEvent:
+	if (strcharinfo(3) == "a2_glass02" && checkquest(92012) != -1)
+		cloakoffnpcself strnpcinfo(3);
+	end;
+}

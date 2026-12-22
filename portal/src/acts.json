@@ -4652,19 +4652,17 @@
      "giver": "Stormwatcher Samira",
      "place": "Glasstorm Wastes",
      "area": "Glasstorm Wastes",
-     "description": "The storm over the Glasstorm Wastes never ends. Defeat 15 Shardmane Wolves and 15 Tempest Eyes, then return to Stormwatcher Samira by the wastes' waypoint.",
-     "targets": [
-      {
-       "count": 15,
-       "mob": 31510
-      },
-      {
-       "count": 15,
-       "mob": 31511
-      }
-     ],
+     "description": "Lightning in the Glasstorm Wastes leaves spires of glass behind. Shatter six of them with three or more monsters around each, then return to Stormwatcher Samira by the wastes' waypoint.",
+     "targets": [],
      "items": [],
-     "counters": []
+     "counters": [
+      {
+       "var": "A2Spires",
+       "count": 6,
+       "label": "spires",
+       "bits": false
+      }
+     ]
     },
     {
      "id": 92011,
@@ -4685,6 +4683,79 @@
        "bits": true
       }
      ]
+    },
+    {
+     "id": 92012,
+     "title": "The Glass Apprentice: Read by Light",
+     "kind": "side",
+     "daily": false,
+     "giver": "Glasswright Nadim",
+     "place": "Glassrain Flats",
+     "area": "Glassrain Flats",
+     "description": "Glasswright Nadim's apprentice left three glass panes on Glassrain Flats that can only be read with light behind them. Turn the mirrors until the light ends on each one, read it, then look for her by the Sealed Door in the Glasstorm Wastes.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A2Panes",
+       "count": 3,
+       "label": "panes",
+       "bits": true
+      }
+     ]
+    },
+    {
+     "id": 92013,
+     "title": "The Glass Apprentice: Catching Lightning",
+     "kind": "side",
+     "daily": false,
+     "giver": "Ruya",
+     "place": "Glasstorm Wastes",
+     "area": "Glasstorm Wastes",
+     "description": "Ruya needs her rod charged. In the Glasstorm Wastes, stand on the spot the lightning has marked and let it hit you, three times. Then take the rod back to her by the Sealed Door.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A2Bolts",
+       "count": 3,
+       "label": "bolts",
+       "bits": false
+      }
+     ]
+    },
+    {
+     "id": 92014,
+     "title": "The Glass Apprentice: He Talks to Himself",
+     "kind": "side",
+     "daily": false,
+     "giver": "Ruya",
+     "place": "Glasstorm Wastes",
+     "area": "The Sealed Tomb",
+     "description": "Listen to the Sealed King. Stay within two rooms of him for 30 seconds in all while he walks the Sealed Tomb's maze, then return to Ruya by the Sealed Door.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A2Heard",
+       "count": 30,
+       "label": "heard",
+       "bits": false
+      }
+     ]
+    },
+    {
+     "id": 92015,
+     "title": "The Glass Apprentice: A King's Reflection",
+     "kind": "side",
+     "daily": false,
+     "giver": "Ruya",
+     "place": "Glasstorm Wastes",
+     "area": "The Sealed Tomb",
+     "description": "The Sealed King follows whoever is nearest. Lead him over all three slabs of black glass in the Sealed Tomb before he goes back to his chamber, and be close by at the last. Then return to Ruya by the Sealed Door.",
+     "targets": [],
+     "items": [],
+     "counters": []
     }
    ],
    "respawns": [
@@ -5381,16 +5452,6 @@
     {
      "map": "a2_glass01",
      "place": "Glassrain Flats",
-     "mob": 31515,
-     "amount": 1,
-     "minutes": [
-      15,
-      15
-     ]
-    },
-    {
-     "map": "a2_glass01",
-     "place": "Glassrain Flats",
      "mob": 31516,
      "amount": 1,
      "minutes": [
@@ -5406,16 +5467,6 @@
      "minutes": [
       22,
       30
-     ]
-    },
-    {
-     "map": "a2_glass02",
-     "place": "Glasstorm Wastes",
-     "mob": 31518,
-     "amount": 1,
-     "minutes": [
-      15,
-      15
      ]
     },
     {

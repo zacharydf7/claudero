@@ -721,31 +721,48 @@ to the next, so a new player always knows where to go and never has to look up a
   crater (A1Brandr 1: Assumptio in the Heartfire's fight, and a furnace mouth fed for free once a day, A1BrandrDay) or
   goes (2: two pieces of gear). Scout Eir's Roots of Fire counts Blazeroots beaten while Charred (A1Roots).
 - The Glassfall (#191) is Act 2's second part, for third classes at levels 112 to 125, built like Emberfall. When the
-  Valkyrie Queen fell, the forge's fire rained on the desert too and fused the sand into glass. Glassrain Flats
-  (levels 112 to 115) and the Glasstorm Wastes (116 to 118) are Sunscorch Flats and the Windswept Wastes where it fell,
-  with white-gold glare and cold blue storm light. A glittering portal in Sunscorch Flats' north-west pocket, near the
-  road from Dunewatch, leads in for characters who have beaten the Valkyrie Queen (F_ActLocked, from $@A2Unlock), and
+  Valkyrie Queen fell, the forge's fire rained on the desert too and fused the sand into glass. Glassrain Flats (levels
+  112 to 115) and the Glasstorm Wastes (116 to 118) are Sunscorch Flats and the Windswept Wastes where it fell, with
+  white-gold glare and cold blue storm light. A glittering portal in Sunscorch Flats' north-west pocket, near the road
+  from Dunewatch, leads in for characters who have beaten the Valkyrie Queen (F_ActLocked, from $@A2Unlock), and
   Glassrain Flats' east road leads on to the Wastes. Their monsters lean on spells, ranged attacks and skills that
   ignore DEF (#185), so stacking DEF isn't the whole answer: the flats have Glassback Crawlers, Glassfire Salamanders,
   Shardaxe Kobolds, Prism Moths and Mirage Callers, and the wastes Shardmane Wolves, Tempest Eyes, Shardwing Gargoyles,
   Glass Wanderers and Whirling Shards. Everything attacks on sight and the maps are crowded, as on every third-class
   map. Each has a card (CARDS.md) and each map a three-card set. They drop Fused Glass, Prism Dust, Storm Shards and
   Glass-Studded Pelts, and all of them Glassheart Embers. Map Stars gives the Glassfall a region of its own after
-  Emberfall. Like Emberfall's, each map has two rare monsters and a boss, glassed versions of their fields' own, each
-  with a card and an exclusive unique: on the flats the Sunfire Scarab, the Glasshide Mammoth and Glassmaw, and in the
-  wastes the Squall Wisp, Old Stormfang and the Glasstorm Serpent. The bosses cast area spells after a warning and
-  stand in the Guild Hall's trophy room. Glasswright Nadim on the flats wants their glass and embers, and Stormwatcher
-  Samira in the wastes wants the storm's wolves and eyes thinned (act2_side.txt). The fire also cracked open the
-  Sealed Tomb (120 to 125), a maze older than the Sun King's under the Wastes (the Nightmare Pyramid's maze). Samira
-  then sends players after its three glass seals, one on the flats and two in the wastes (The Sealed Door), and the
-  door in the middle of the wastes opens for those who found them. Woken Legionnaires, Glass-Bound Mummies, Tomb Seers
-  and Obsidian Sentinels guard it, three of their cards make a set, and they drop Sealed Linen and Obsidian Slivers.
-  The Sealed King waits in the maze's far corner with Meteor Storm, the Sealed King's Blade and a trophy. The card
-  album lists three Glassfall sets, Glassrain Flats, the Glasstorm Wastes and the Sealed Tomb, under a Glassfall
-  heading after Emberfall's, in no act either. Dunewatch's Camp Cook makes characters who have beaten the Valkyrie Queen
-  two dishes from Glassfall drops (meals.txt): a glasshide stew (10% less damage from ranged attacks) and a stormglass
-  tea (cast time and after-cast delay 8% shorter). Its Hatter sews them a Desert Prince from Glassfall drops (DEX, Max
-  SP, ATK and MATK, wind resistance and a Lightning Bolt when hit).
+  Emberfall. The Sunfire Scarab, the Glasshide Mammoth and Glassmaw on the flats, and the Squall Wisp, Old Stormfang and
+  the Glasstorm Serpent in the wastes, are glassed versions of their fields' own rares and bosses, each with a card and
+  an exclusive unique. The bosses cast area spells after a warning and stand in the Guild Hall's trophy room.
+  Glasswright Nadim on the flats wants its glass and embers, and Stormwatcher Samira in the wastes wants spires
+  shattered (act2_side.txt). The fire also cracked open the Sealed Tomb (120 to 125), a maze older than the Sun King's
+  under the Wastes (the Nightmare Pyramid's maze). Samira then sends players after its three glass seals, one on the
+  flats and two in the wastes (The Sealed Door), and the door in the middle of the wastes opens for those who found
+  them. Woken Legionnaires, Glass-Bound Mummies, Tomb Seers and Obsidian Sentinels guard it, three of their cards make a
+  set, and they drop Sealed Linen and Obsidian Slivers. The Sealed King has Meteor Storm, the Sealed King's Blade and a
+  trophy. What happens on the three maps is the next item's. The card album lists three Glassfall sets, Glassrain Flats,
+  the Glasstorm Wastes and the Sealed Tomb, under a Glassfall heading after Emberfall's, in no act either. Dunewatch's
+  Camp Cook makes characters who have beaten the Valkyrie Queen two dishes from Glassfall drops (meals.txt): a glasshide
+  stew (10% less damage from ranged attacks) and a stormglass tea (cast time and after-cast delay 8% shorter). Its
+  Hatter sews them a Desert Prince from Glassfall drops (DEX, Max SP, ATK and MATK, wind resistance and a Lightning Bolt
+  when hit).
+- The Glassfall's three maps were reworked together (#215, npc/custom/glassfall.txt). None has a scheduled event, an
+  elite trait or map tokens, and each has one kind of monster that attacks from range. On the flats, five mirrors pass
+  one ray of sun along ($@GlassFaces: what each can face, a place or another mirror), and players turn them to choose
+  which of six places it ends on (GlassLight). Monsters there don't attack first and give 125% EXP, and up to ten Prism
+  Moths fly in. Glassmaw is out of sight and immune (F_GlassSink) unless the light ends on its lair, and each 30 seconds
+  of fighting turns the last mirror away. In the wastes, lightning strikes near every player each 12 seconds, after a
+  2-second mark, and leaves a glass spire for 90 seconds (GlassStorm). A shattered spire takes 40% of the Max HP of the
+  regular monsters in a fight within 4 cells and 10% of the players' (GlassSpire). The fortieth brings the Glasstorm
+  Serpent up under whoever broke it, and a spire beside it raises the damage it takes to 150% for 15 seconds. In the
+  tomb, the Sealed King rests for 8 minutes and walks the maze for 6 (GlassKing), a room at a time by the shortest way
+  (.Open has the maze's 256 rooms), after the nearest player outside the first room. He takes 10% of all damage, then
+  40%, 70% and 100% as he steps on the three slabs. The Sunfire Scarab and the Squall Wisp, rare spawns until #215, are
+  regular monsters in a corner of their maps with their rare drops cut to match. The Glass Apprentice (quests 92012 to
+  92015) goes through all three maps: three panes that can only be read while the light ends on them (A2Panes), three
+  strikes caught with Ruya's rod (A2Bolts), 30 seconds within two rooms of the walking king (A2Heard), and leading him
+  over the last slab (A2Mirror), which needs no kill. It ends with A2Ruya, a menu at every mirror that sends the light
+  straight to a place.
 - The Tidefall (#191) is Act 3's second part, for third classes at levels 125 to 140, built like the Glassfall. When
   the Valkyrie Queen fell, the Drowned Tyrant's sea came back: the Rotmire Mangrove (levels 125 to 129) is the Deep
   Jungle rotted into a mangrove, with murky green-brown light, and the Stormtide Coast (130 to 134) is the Wreckers'

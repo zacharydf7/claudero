@@ -564,13 +564,17 @@ Body:
     Title: Glass From the Sky
   - Id: 92010
     Title: Eye of the Storm
-    Targets:
-      - Mob: A2_SHARDMANE_WOLF
-        Count: 15
-      - Mob: A2_TEMPEST_EYE
-        Count: 15
   - Id: 92011
     Title: The Sealed Door
+  # The Glass Apprentice (npc/custom/glassfall.txt, #215)
+  - Id: 92012
+    Title: "The Glass Apprentice: Read by Light"
+  - Id: 92013
+    Title: "The Glass Apprentice: Catching Lightning"
+  - Id: 92014
+    Title: "The Glass Apprentice: He Talks to Himself"
+  - Id: 92015
+    Title: "The Glass Apprentice: A King's Reflection"
   # Act 3's side quests (npc/custom/act3_side.txt).
   - Id: 93001
     Title: The Antivenom

@@ -25356,7 +25356,7 @@ Body:
     Int: 66
     Dex: 177
     Luk: 66
-    AttackRange: 9
+    AttackRange: 1
     SkillRange: 10
     ChaseRange: 12
     Size: Medium
@@ -25473,7 +25473,7 @@ Body:
     Int: 141
     Dex: 158
     Luk: 49
-    AttackRange: 9
+    AttackRange: 1
     SkillRange: 10
     ChaseRange: 12
     Size: Medium
@@ -25517,7 +25517,7 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Demon
-    Element: Wind
+    Element: Earth
     ElementLevel: 2
     WalkSpeed: 170
     AttackDelay: 1000
@@ -25617,8 +25617,8 @@ Body:
     Name: Sunfire Scarab
     Level: 113
     Hp: 100500
-    BaseExp: 7440
-    JobExp: 9590
+    BaseExp: 4490
+    JobExp: 5780
     Attack: 941
     Attack2: 193
     Defense: 123
@@ -25643,21 +25643,21 @@ Body:
     Ai: 05
     Drops:
       - Item: Prism_Dust
-        Rate: 5000
+        Rate: 3000
       - Item: Fused_Glass
-        Rate: 2000
-      - Item: Gold_Chest_Key
-        Rate: 1500
-      - Item: Old_Violet_Box
+        Rate: 800
+      - Item: Glassheart_Ember
         Rate: 300
+      - Item: Old_Violet_Box
+        Rate: 15
       - Item: Oridecon
-        Rate: 500
+        Rate: 25
       - Item: Sunfire_Scarab_Brooch
-        Rate: 100
+        Rate: 5
       - Item: Twinlight_Gavel
-        Rate: 100
+        Rate: 5
       - Item: Nightglass_Talons
-        Rate: 100
+        Rate: 5
       - Item: Sunfire_Scarab_Card
         Rate: 1
         StealProtected: true
@@ -25769,8 +25769,8 @@ Body:
     Name: Squall Wisp
     Level: 117
     Hp: 114100
-    BaseExp: 9000
-    JobExp: 11590
+    BaseExp: 3050
+    JobExp: 3930
     Attack: 1029
     Attack2: 496
     Defense: 142
@@ -25795,23 +25795,23 @@ Body:
     Ai: 05
     Drops:
       - Item: Storm_Shard
-        Rate: 5000
+        Rate: 3000
       - Item: Glass_Studded_Pelt
-        Rate: 2000
-      - Item: Gold_Chest_Key
-        Rate: 1500
-      - Item: Old_Violet_Box
+        Rate: 800
+      - Item: Glassheart_Ember
         Rate: 300
+      - Item: Old_Violet_Box
+        Rate: 15
       - Item: Oridecon
-        Rate: 500
+        Rate: 25
       - Item: Squall_Wisp_Rod
-        Rate: 100
+        Rate: 5
       - Item: Wayfarers_Refrain
-        Rate: 100
+        Rate: 5
       - Item: Thunderhead_Beads
-        Rate: 100
+        Rate: 5
       - Item: Stillwater_Quiver
-        Rate: 100
+        Rate: 5
       - Item: Squall_Wisp_Card
         Rate: 1
         StealProtected: true

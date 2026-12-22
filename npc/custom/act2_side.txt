@@ -420,8 +420,8 @@ a2_camp,345,222,4	script	Archivist	4_M_ORIENT01,{
 	mes "[Archivist]";
 	switch (checkquest(92008)) {
 	case -1:
-		mes "The Sun King's priests carved his whole reign into the walls of his Descent. Every scholar who went down " +
-			"to copy it came back short of breath, or didn't come back.";
+		mes "The Sun King's priests carved his whole reign into the walls of his Descent. Every scholar who went " +
+			"down to copy it came back short of breath, or didn't come back.";
 		mes "Read the chronicle tablets for me, one on each of the first three floors. The legend says the last one " +
 			"tells where his vault is sealed.";
 		mes "^777777(" + callfunc("F_PowerLine", 49, 54) + ")^000000";
@@ -542,7 +542,8 @@ a2_glass01,58,296,4	script	Glasswright Nadim	4_M_DSTMAN,{
 			close;
 		setquest 92009;
 		mes "[Glasswright Nadim]";
-		mes "Mind the Mirage Callers. They're never quite where they look.";
+		mes "Mind the Mirage Callers. They're never quite where they look. And if somebody's turned the mirrors, " +
+			"thank them: things squint where the light ends, and they won't go for you first.";
 		close;
 	case 1:
 		if (F_Have(60408) < 15 || F_Have(60412) < 5) {
@@ -557,16 +558,42 @@ a2_glass01,58,296,4	script	Glasswright Nadim	4_M_DSTMAN,{
 		F_Take(60408, 15);	// Fused Glass
 		F_Take(60412, 5);	// Glassheart Ember
 		completequest 92009;
-		mes "So that's it. There's an ember at the heart of every bead, and it keeps the glass from ever setting.";
+		mes "So that's it. There's an ember at the heart of every bead, and it keeps the glass from ever setting. My " +
+			"apprentice said it was a voice. I told her glass doesn't talk.";
 		mes "Take this for your trouble. Something the sand gave up while I was digging.";
 		callfunc "F_SideGear", 4;
 		getexp 1500000, 1200000;
 		Zeny += 80000;
 		mes "^777777(The gear is unidentified: a Magnifier shows its bonuses.)^000000";
 		close;
+	}
+	switch (checkquest(92012)) {
+	case -1:
+		mes "She's gone. Ruya, my apprentice. Her tools are gone too, and she's stood three panes of our best glass " +
+			"up on the flats with something scratched on them. I can't read a word. I thought she was tidying.";
+		mes "She always said a pane's no good without the sun behind it. The mirrors out here are the old " +
+			"glasswrights', and they still turn. Would you go and look?";
+		mes "^777777(" + callfunc("F_PowerLine", 112, 115) + ")^000000";
+		next;
+		if (select("I'll find her:Not now") == 2)
+			close;
+		setquest 92012;
+		mes "[Glasswright Nadim]";
+		mes "The first mirror's the one the sun falls on, southeast of here. Each one passes the light to the next, " +
+			"or lets it land. Read all three panes, and if they say where she is, go. Tell her I'm not cross. I'm a " +
+			"bit cross.";
+		close;
+	case 1:
+		if (A2Panes == 7)
+			mes "By the Sealed Door? In the Wastes? In those shoes? Go on, please, before she touches anything.";
+		else
+			mes "Three panes: one on the southern sands, one in the hollow in the south, one on the northern shelf. " +
+				"Get the light to end where the pane is. You've read " + callfunc("F_BitCount", A2Panes) + ".";
+		close;
 	default:
-		mes "The glass out here will never cool while that fire burns in it. Wherever the fire's coming from, it " +
-			"hasn't stopped.";
+		mes A2Ruya ? "A king. My apprentice made friends with a king, by making him look at the floor. I've fed the " +
+			"cat, tell her. It bit me." :
+			"She's all right? You're sure? Which hand?";
 		close;
 	}
 
@@ -574,6 +601,7 @@ OnInit:
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90404) == 2 && checkquest(92009) == -1";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW,
 		"checkquest(92009) == 1 && F_Have(60408, 1) >= 15 && F_Have(60412, 1) >= 5";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(92009) == 2 && checkquest(92012) == -1";
 	end;
 }
 
@@ -589,21 +617,24 @@ a2_glass02,191,27,4	script	Stormwatcher Samira	4_F_JOB_HUNTER,{
 	}
 	switch (checkquest(92010)) {
 	case -1:
-		mes "I watch the storms for Dunewatch. This one never ends. The wind picks up the glass and throws it, and " +
-			"the creatures out here have learned to ride it.";
-		mes "The Shardmane Wolves run with the storm, and the Tempest Eyes steer it. Thin them out and the wind " +
-			"might drop: 15 of each.";
+		mes "I watch the storms for Dunewatch. This one never ends, and lightning that hits this sand stays " +
+			"standing. You'll see: a spire of glass, tall as you, humming.";
+		mes "Hit one and it goes off like a dropped tray. Do it with three or more of the creatures around it, six " +
+			"times, and they might learn to leave my tent alone.";
 		mes "^777777(" + callfunc("F_PowerLine", 116, 118) + ")^000000";
 		next;
 		if (select("I'll go:Not now") == 2)
 			close;
 		setquest 92010;
 		mes "[Stormwatcher Samira]";
-		mes "The Tempest Eyes cast from far off. Close in fast, or they'll bury you in lightning.";
+		mes "The ground shows you where the lightning's going to land. Don't be there. And break the glass from a " +
+			"few steps off, or you'll be wearing it. One more thing: every one you break, something under the sand " +
+			"wakes up a little more.";
 		close;
 	case 1:
-		if (checkquest(92010, HUNTING) != 2) {
-			mes "15 Shardmane Wolves and 15 Tempest Eyes. The storm won't wait.";
+		if (A2Spires < 6) {
+			mes "That's " + A2Spires + " of 6 I've heard. Three or more of the creatures around it, and they have to " +
+				"be coming for you, or it doesn't count.";
 			close;
 		}
 		completequest 92010;
@@ -620,8 +651,8 @@ a2_glass02,191,27,4	script	Stormwatcher Samira	4_F_JOB_HUNTER,{
 	case -1:
 		mes "Something out there still feeds the storm. It pours up out of the ground in the middle of the wastes, " +
 			"through a stair of black glass.";
-		mes "There's a tomb down there, older than the Sun King's. Its door was shut with three glass seals. The fire " +
-			"cracked them loose and the storm carried them off: one onto Glassrain Flats, two somewhere out here.";
+		mes "There's a tomb down there, older than the Sun King's. Its door was shut with three glass seals. The " +
+			"fire cracked them loose and the storm carried them off: one onto Glassrain Flats, two somewhere out here.";
 		mes "Find all three. Whoever sealed that door wanted it to stay shut, and I'd like to know why.";
 		mes "^777777(" + callfunc("F_PowerLine", 116, 120) + ")^000000";
 		next;
@@ -645,13 +676,14 @@ a2_glass02,191,27,4	script	Stormwatcher Samira	4_F_JOB_HUNTER,{
 		Zeny += 80000;
 		close;
 	default:
-		mes "The Sealed King is down there. While he's awake, the storm won't stop.";
+		mes "The Sealed King's down there, and he walks. If you hear him close by, be somewhere else. Nadim's " +
+			"apprentice says he only wants a mirror. I've told her what I think of that.";
 		close;
 	}
 
 OnInit:
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90404) == 2 && checkquest(92010) == -1";
-	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(92010) == 1 && checkquest(92010, HUNTING) == 2";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(92010) == 1 && A2Spires >= 6";
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(92010) == 2 && checkquest(92011) == -1";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(92011) == 1 && A2Seals == 7";
 	end;

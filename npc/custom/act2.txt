@@ -297,46 +297,82 @@ a2_dun04,0,0	monster	Gilded Mimic	31079,15
 a2_dun04,0,0	monster	Royal Mummy	31078,10
 a2_dun04,148,238,15,10	boss_monster	Sun King	31006,1,300000,150000
 
-// Glassrain Flats (112-115): Sunscorch Flats' creatures, glassed by the forge's fire (db/import/mob_db.yml).
-// Everything in the Glassfall attacks on sight, and its maps are crowded. Glassback Crawlers strike the ground and
-// blind with flying glass; Glassfire Salamanders breathe fire and cast Fire Ball; Shardaxe Kobolds come to their own
-// kind's aid with axes that cut through armor; Prism Moths shoot Lightning Bolts and blind from range; and Mirage
-// Callers cast Fire Bolt and Sightrasher.
-a2_glass01,0,0	monster	Glassback Crawler	31505,45
-a2_glass01,0,0	monster	Glassfire Salamander	31506,30
-a2_glass01,0,0	monster	Shardaxe Kobold	31507,38
-a2_glass01,0,0	monster	Prism Moth	31508,30
-a2_glass01,0,0	monster	Mirage Caller	31509,23
-// Its rares and boss, glassed versions of Sunscorch Flats': the Sunfire Scarab teleports away once it's hurt; the
-// Glasshide Mammoth stuns, strikes the ground and calls Glassback Crawlers when it's hurt; and Glassmaw, the boss,
-// casts Heaven's Drive after a moment's warning and calls Glassback Crawlers.
-a2_glass01,0,0	boss_monster	Sunfire Scarab	31515,1,900000
+// Glassrain Flats (112-115): Sunscorch Flats' creatures, glassed by the forge's fire (db/import/mob_db.yml). Everything
+// in the Glassfall attacks on sight, and its maps are crowded. Glassback Crawlers and Shardaxe Kobolds are everywhere,
+// and come to their own kind's aid. Glassfire Salamanders, which breathe fire and cast Fire Ball, keep to the south and
+// Glassmaw's lair; Prism Moths to the middle, the north and the west, until the light calls them; Mirage Callers, which
+// cast from range, to the east and the middle; and Sunfire Scarabs, which may be gone before they can be finished, to
+// the far south-east. The Glasshide Mammoth, which strikes the ground and calls Glassback Crawlers, comes back after 10
+// minutes. Glassmaw only comes up while the light ends on its lair (glassfall.txt, with everything else that happens in
+// the Glassfall, #215).
+a2_glass01,0,0	monster	Glassback Crawler	31505,46
+a2_glass01,0,0	monster	Shardaxe Kobold	31507,40
+a2_glass01,66,131,8,8	monster	Glassfire Salamander	31506,6,12000
+a2_glass01,86,95,9,9	monster	Glassfire Salamander	31506,6,12000
+a2_glass01,165,82,8,8	monster	Glassfire Salamander	31506,6,12000
+a2_glass01,160,112,6,6	monster	Glassfire Salamander	31506,5,12000
+a2_glass01,290,90,9,9	monster	Glassfire Salamander	31506,6,12000
+a2_glass01,311,115,8,8	monster	Glassfire Salamander	31506,6,12000
+a2_glass01,212,212,9,9	monster	Prism Moth	31508,6,12000
+a2_glass01,212,235,8,8	monster	Prism Moth	31508,5,12000
+a2_glass01,280,272,9,9	monster	Prism Moth	31508,6,12000
+a2_glass01,312,243,9,9	monster	Prism Moth	31508,6,12000
+a2_glass01,60,210,9,9	monster	Prism Moth	31508,6,12000
+a2_glass01,322,212,8,8	monster	Mirage Caller	31509,7,15000
+a2_glass01,235,200,8,8	monster	Mirage Caller	31509,5,15000
+a2_glass01,165,215,8,8	monster	Mirage Caller	31509,5,15000
+a2_glass01,80,172,8,8	monster	Mirage Caller	31509,6,15000
+a2_glass01,275,62,9,9	monster	Sunfire Scarab	31515,4,40000
+a2_glass01,340,96,7,7	monster	Sunfire Scarab	31515,4,40000
+a2_glass01,330,132,7,7	monster	Sunfire Scarab	31515,4,40000
 a2_glass01,0,0	boss_monster	Glasshide Mammoth	31516,1,600000
-a2_glass01,0,0	boss_monster	Glassmaw	31517,1,1350000,450000
+a2_glass01,300,100,3,3	boss_monster	Glassmaw	31517,1,1350000,450000
 
-// The Glasstorm Wastes (116-118): the storm's creatures. Shardmane Wolves hunt in packs and strike with wind;
-// Tempest Eyes cast Lightning Bolt and Jupitel Thunder from range; Shardwing Gargoyles shoot Double Strafe and Arrow
-// Shower; Glass Wanderers cut through armor; and Whirling Shards come to their own kind's aid and blind.
-a2_glass02,0,0	monster	Shardmane Wolf	31510,40
-a2_glass02,0,0	monster	Tempest Eye	31511,23
-a2_glass02,0,0	monster	Shardwing Gargoyle	31512,30
-a2_glass02,0,0	monster	Glass Wanderer	31513,30
-a2_glass02,0,0	monster	Whirling Shard	31514,38
-// Its rares and boss, glassed versions of the Windswept Wastes': the Squall Wisp casts Jupitel Thunder and teleports
-// away once it's hurt; Old Stormfang strikes with wind and calls Shardmane Wolves when it's hurt; and the Glasstorm
-// Serpent, the boss, casts Lord of Vermilion after a long warning and calls Shardmane Wolves.
-a2_glass02,0,0	boss_monster	Squall Wisp	31518,1,900000
+// The Glasstorm Wastes (116-118): the storm's creatures. Shardmane Wolves and Whirling Shards are everywhere, and come
+// to their own kind's aid. Shardwing Gargoyles, which shoot, keep to the north; Glass Wanderers, which cut through
+// armor, to the middle; Tempest Eyes, which silence whoever they touch, to the west and the east; and Squall Wisps,
+// which may be gone before they can be finished, to the walled basin in the south. Old Stormfang, which calls Shardmane
+// Wolves and draws the lightning, comes back after 10 minutes. The Glasstorm Serpent waits under the basin until enough
+// spires have been shattered.
+a2_glass02,0,0	monster	Shardmane Wolf	31510,42
+a2_glass02,0,0	monster	Whirling Shard	31514,40
+a2_glass02,250,335,10,10	monster	Shardwing Gargoyle	31512,7,12000
+a2_glass02,165,325,9,9	monster	Shardwing Gargoyle	31512,6,12000
+a2_glass02,72,316,9,9	monster	Shardwing Gargoyle	31512,6,12000
+a2_glass02,100,326,8,8	monster	Shardwing Gargoyle	31512,6,12000
+a2_glass02,262,312,9,9	monster	Shardwing Gargoyle	31512,6,12000
+a2_glass02,239,168,9,9	monster	Glass Wanderer	31513,8,15000
+a2_glass02,180,172,8,8	monster	Glass Wanderer	31513,8,15000
+a2_glass02,130,172,9,9	monster	Glass Wanderer	31513,7,15000
+a2_glass02,128,125,9,9	monster	Glass Wanderer	31513,8,15000
+a2_glass02,172,220,10,10	monster	Tempest Eye	31511,6,15000
+a2_glass02,331,250,10,10	monster	Tempest Eye	31511,7,15000
+a2_glass02,350,268,9,9	monster	Tempest Eye	31511,6,15000
+a2_glass02,72,225,10,10	monster	Tempest Eye	31511,6,15000
+a2_glass02,188,122,9,9	monster	Squall Wisp	31518,6,40000
+a2_glass02,188,96,8,8	monster	Squall Wisp	31518,6,40000
 a2_glass02,0,0	boss_monster	Old Stormfang	31519,1,600000
-a2_glass02,0,0	boss_monster	Glasstorm Serpent	31520,1,1350000,450000
+a2_glass02,188,110,3,3	boss_monster	Glasstorm Serpent	31520,1,1350000,450000
 
-// The Sealed Tomb (120-125): the tomb's dead and its guards, woken by the fire. Woken Legionnaires come to their own
-// kind's aid and cut through armor; Glass-Bound Mummies curse and stun; Tomb Seers cast Soul Strike and silence from
-// range; and Obsidian Sentinels strike the ground and stun. The Sealed King waits in the maze's far corner, casts
-// Meteor Storm after a long warning, and calls Woken Legionnaires when he's hurt.
-a2_sealed,0,0	monster	Woken Legionnaire	31521,40
-a2_sealed,0,0	monster	Glass-Bound Mummy	31522,36
-a2_sealed,0,0	monster	Tomb Seer	31523,30
-a2_sealed,0,0	monster	Obsidian Sentinel	31524,30
+// The Sealed Tomb (120-125): the tomb's dead and its guards, woken by the fire. Woken Legionnaires and Glass-Bound
+// Mummies are everywhere, and come to their own kind's aid. Tomb Seers, which cast Soul Strike and silence from range,
+// keep to the west, and Obsidian Sentinels stand around the three slabs of black glass. The Sealed King casts Meteor
+// Storm after a long warning, calls Woken Legionnaires when he's hurt, and gets up from his chamber in the north-east
+// to walk the maze.
+a2_sealed,0,0	monster	Woken Legionnaire	31521,42
+a2_sealed,0,0	monster	Glass-Bound Mummy	31522,38
+a2_sealed,38,122,5,5	monster	Tomb Seer	31523,5,15000
+a2_sealed,52,108,5,5	monster	Tomb Seer	31523,5,15000
+a2_sealed,24,150,5,5	monster	Tomb Seer	31523,5,15000
+a2_sealed,52,164,5,5	monster	Tomb Seer	31523,5,15000
+a2_sealed,80,136,5,5	monster	Tomb Seer	31523,5,15000
+a2_sealed,94,94,5,5	monster	Tomb Seer	31523,5,15000
+a2_sealed,108,178,5,5	monster	Obsidian Sentinel	31524,5,20000
+a2_sealed,136,178,5,5	monster	Obsidian Sentinel	31524,5,20000
+a2_sealed,206,94,5,5	monster	Obsidian Sentinel	31524,5,20000
+a2_sealed,192,80,5,5	monster	Obsidian Sentinel	31524,5,20000
+a2_sealed,192,38,5,5	monster	Obsidian Sentinel	31524,5,20000
+a2_sealed,206,24,5,5	monster	Obsidian Sentinel	31524,5,20000
 a2_sealed,220,219,4,4	boss_monster	The Sealed King	31525,1,1800000,900000
 
 //===== Areas ================================================

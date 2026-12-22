@@ -542,8 +542,8 @@ OnInit:
 	.SealItem = 60056;
 	.SealChance = 17;
 	setarray .MaterialLevel,   1,  33,  57,  73,  87,   105,   112,   125;
-	setarray .MaterialRate,  100, 106, 114, 125, 133,   118,   122,   122;
-	setarray .SealRate,       36,  36,  36,  72, 133,   211,   217,   217;
+	setarray .MaterialRate,  100, 106, 114, 125, 133,   118,   114,   122;
+	setarray .SealRate,       36,  36,  36,  72, 133,   211,   203,   217;
 	setarray .BandStones,      0,   0,   0,   0,   0, 60420, 60421, 60422;
 	.BandStoneChance = 60;
 	.BandStoneBossChance = 1000;

@@ -949,7 +949,7 @@ QuestInfoList[92009] = {
 QuestInfoList[92010] = {
 	Title = "Eye of the Storm",
 	Description = {
-		"The storm over the Glasstorm Wastes never ends. Defeat 15 Shardmane Wolves and 15 Tempest Eyes, then return to Stormwatcher Samira by the wastes' waypoint."
+		"Lightning in the Glasstorm Wastes leaves spires of glass behind. Shatter six of them with three or more monsters around each, then return to Stormwatcher Samira by the wastes' waypoint."
 	},
 	Summary = "Glasstorm Wastes"
 }
@@ -960,6 +960,34 @@ QuestInfoList[92011] = {
 		"A tomb under the Glasstorm Wastes was shut with three glass seals, and the storm scattered them: one on Glassrain Flats and two in the wastes. Find all three, then return to Stormwatcher Samira by the wastes' waypoint."
 	},
 	Summary = "Glassfall"
+}
+QuestInfoList[92012] = {
+	Title = "The Glass Apprentice: Read by Light",
+	Description = {
+		"Glasswright Nadim's apprentice left three glass panes on Glassrain Flats that can only be read with light behind them. Turn the mirrors until the light ends on each one, read it, then look for her by the Sealed Door in the Glasstorm Wastes."
+	},
+	Summary = "Glassrain Flats"
+}
+QuestInfoList[92013] = {
+	Title = "The Glass Apprentice: Catching Lightning",
+	Description = {
+		"Ruya needs her rod charged. In the Glasstorm Wastes, stand on the spot the lightning has marked and let it hit you, three times. Then take the rod back to her by the Sealed Door."
+	},
+	Summary = "Glasstorm Wastes"
+}
+QuestInfoList[92014] = {
+	Title = "The Glass Apprentice: He Talks to Himself",
+	Description = {
+		"Listen to the Sealed King. Stay within two rooms of him for 30 seconds in all while he walks the Sealed Tomb's maze, then return to Ruya by the Sealed Door."
+	},
+	Summary = "The Sealed Tomb"
+}
+QuestInfoList[92015] = {
+	Title = "The Glass Apprentice: A King's Reflection",
+	Description = {
+		"The Sealed King follows whoever is nearest. Lead him over all three slabs of black glass in the Sealed Tomb before he goes back to his chamber, and be close by at the last. Then return to Ruya by the Sealed Door."
+	},
+	Summary = "The Sealed Tomb"
 }
 
 -- Act 3's side quests (npc/custom/act3_side.txt)

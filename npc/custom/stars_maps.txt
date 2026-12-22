@@ -418,23 +418,23 @@ function	script	F_StarData	{
 	setarray $@StarSpotX[528], 199, 141, 63, 217; setarray $@StarSpotY[528], 219, 66, 185, 30; $@StarSpots[132] = 4;
 	$@StarMaps$[67] = "a2_glass01"; $@StarNames$[67] = "Glassrain Flats";
 	$@StarRegion[67] = 8; $@StarHunt[67] = 500; $@StarTier[67] = 3;
-	$@StarMobs$[67] = " 31505 31506 31507 31508 31509 ";
+	$@StarMobs$[67] = " 31505 31507 31506 31508 31509 31515 ";
 	$@StarBosses$[67] = " 31517 ";
 	$@StarChests[67] = 1;
-	setarray $@StarSpotX[536], 342, 54, 156, 200; setarray $@StarSpotY[536], 238, 75, 290, 129; $@StarSpots[134] = 4;
+	setarray $@StarSpotX[536], 347, 63, 256, 176; setarray $@StarSpotY[536], 78, 186, 232, 103; $@StarSpots[134] = 4;
 	$@StarMaps$[68] = "a2_glass02"; $@StarNames$[68] = "Glasstorm Wastes";
 	$@StarRegion[68] = 8; $@StarHunt[68] = 500; $@StarTier[68] = 3;
-	$@StarMobs$[68] = " 31510 31511 31512 31513 31514 ";
+	$@StarMobs$[68] = " 31510 31514 31512 31513 31511 31518 ";
 	$@StarBosses$[68] = " 31520 ";
 	$@StarChests[68] = 1;
-	setarray $@StarSpotX[544], 265, 74, 348, 100; setarray $@StarSpotY[544], 343, 183, 96, 335; $@StarSpots[136] = 4;
+	setarray $@StarSpotX[544], 244, 348, 60, 297; setarray $@StarSpotY[544], 355, 106, 206, 237; $@StarSpots[136] = 4;
 	$@StarMaps$[69] = "a2_sealed"; $@StarNames$[69] = "The Sealed Tomb";
 	$@StarRegion[69] = 8; $@StarHunt[69] = 500; $@StarTier[69] = 3;
 	$@StarMobs$[69] = " 31521 31522 31523 31524 ";
 	$@StarBosses$[69] = " 31525 ";
 	$@StarChests[69] = 2;
-	setarray $@StarSpotX[552], 138, 197, 8, 28; setarray $@StarSpotY[552], 108, 223, 179, 63; $@StarSpots[138] = 4;
-	setarray $@StarSpotX[556], 68, 95, 111; setarray $@StarSpotY[556], 140, 77, 163; $@StarSpots[139] = 3;
+	setarray $@StarSpotX[552], 126, 222, 28, 215; setarray $@StarSpotY[552], 147, 55, 63, 223; $@StarSpots[138] = 4;
+	setarray $@StarSpotX[556], 68, 111, 67; setarray $@StarSpotY[556], 110, 78, 48; $@StarSpots[139] = 3;
 	$@StarMaps$[70] = "a3_tide01"; $@StarNames$[70] = "Rotmire Mangrove";
 	$@StarRegion[70] = 9; $@StarHunt[70] = 500; $@StarTier[70] = 3;
 	$@StarMobs$[70] = " 31526 31527 31528 31529 31530 ";
@@ -563,10 +563,10 @@ xm_toy02,131,250,0	duplicate(StarChest)	Treasure Chest#xm_toy02_1	1324,8,8
 a1_ember01,219,63,0	duplicate(StarChest)	Treasure Chest#a1_ember01_0	1324,8,8
 a1_ember02,41,141,0	duplicate(StarChest)	Treasure Chest#a1_ember02_0	1324,8,8
 a1_ember03,199,219,0	duplicate(StarChest)	Treasure Chest#a1_ember03_0	1324,8,8
-a2_glass01,342,238,0	duplicate(StarChest)	Treasure Chest#a2_glass01_0	1324,8,8
-a2_glass02,265,343,0	duplicate(StarChest)	Treasure Chest#a2_glass02_0	1324,8,8
-a2_sealed,138,108,0	duplicate(StarChest)	Treasure Chest#a2_sealed_0	1324,8,8
-a2_sealed,68,140,0	duplicate(StarChest)	Treasure Chest#a2_sealed_1	1324,8,8
+a2_glass01,347,78,0	duplicate(StarChest)	Treasure Chest#a2_glass01_0	1324,8,8
+a2_glass02,244,355,0	duplicate(StarChest)	Treasure Chest#a2_glass02_0	1324,8,8
+a2_sealed,126,147,0	duplicate(StarChest)	Treasure Chest#a2_sealed_0	1324,8,8
+a2_sealed,68,110,0	duplicate(StarChest)	Treasure Chest#a2_sealed_1	1324,8,8
 a3_tide01,52,277,0	duplicate(StarChest)	Treasure Chest#a3_tide01_0	1324,8,8
 a3_tide02,355,263,0	duplicate(StarChest)	Treasure Chest#a3_tide02_0	1324,8,8
 a3_shrine,231,237,0	duplicate(StarChest)	Treasure Chest#a3_shrine_0	1324,8,8

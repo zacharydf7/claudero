@@ -1398,7 +1398,6 @@ OnInit:
 	$@BestMaps$[31506] = " a2_glass01 ";
 	$@BestMaps$[31507] = " a2_glass01 ";
 	$@BestMaps$[31515] = " a2_glass01 ";
-	$@BestRare[31515] = 1;
 	$@BestMaps$[1204] = " gefenia01 gefenia02 gefenia03 gefenia04 gl_cas02 a3_rift015 a3_rift041 a3_rift042 a3_rift043 a4_rift000 ";
 	$@BestBoss[1204] = 1;
 	$@BestMaps$[1297] = " moc_pryd04 moc_pryd06 a2_rift028 a2_rift080 ";
@@ -1448,7 +1447,6 @@ OnInit:
 	$@BestMaps$[31511] = " a2_glass02 ";
 	$@BestMaps$[31512] = " a2_glass02 ";
 	$@BestMaps$[31518] = " a2_glass02 ";
-	$@BestRare[31518] = 1;
 	$@BestMaps$[1132] = " pvp_n_8-5 gl_cas02 gl_knt01 gl_knt02 a2_rift057 a3_rift003 a3_rift015 ";
 	$@BestMaps$[1306] = " gld_dun01 lou_dun01 prt_maze02 a1_rift061 a2_rift034 a3_rift025 ";
 	$@BestMaps$[1390] = " gefenia01 gefenia02 gefenia03 gefenia04 a3_rift041 a3_rift042 a3_rift043 a4_rift000 ";
