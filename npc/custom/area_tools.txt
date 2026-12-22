@@ -45,6 +45,16 @@ function	script	F_BossShow	{
 	return;
 }
 
+// F_BossRise <boss>, <map>, <x>, <y>, <marker>: a hidden boss comes up out of the ground at the point,
+// where the hidden NPC <marker> shows it.
+function	script	F_BossRise	{
+	callfunc "F_BossShow", getarg(0), getarg(1), getarg(2), getarg(3);
+	movenpc getarg(4), getarg(2), getarg(3);
+	specialeffect EF_HEAVENSDRIVE, AREA, getarg(4);
+	soundeffectall "earth_quake.wav", 0, getarg(1);
+	return;
+}
+
 // F_BroodCall <boss>, <map>, <monster>, <count>{, <target>}: the boss calls <count> monsters to its side, after its
 // target or the one given.
 function	script	F_BroodCall	{

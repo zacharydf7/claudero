@@ -954,8 +954,8 @@ The Tidefall, Act 3's areas for third classes (#191), has cards a step above the
 | Old Mudjaw | Rotmire Mangrove | Armor | Max HP +15%; VIT +4; Damage taken from Water attacks -10%; DEF +10 |
 | Drowned Banyan (chase) | Rotmire Mangrove | Garment | Damage taken from Poison and Water attacks -15%; FLEE +15; Max HP +8%; When hit, 10% chance to cast Heaven's Drive level 5 on the attacker |
 | Stormcaller Squid | Stormtide Coast | Weapon | Physical and magic damage against Fish monsters +15%; ATK +20; MATK +5% |
-| Old Ironclaw | Stormtide Coast | Shield | Damage taken from Fish and Plant monsters -15%; Max HP +8%; Your armor can't be broken |
-| Wreckmother (chase) | Stormtide Coast | Headgear | ATK +6%; MATK +6%; Damage taken from Water attacks -15%; Immune to Poison |
+| Ironclaw | Stormtide Coast | Shield | Damage taken from Fish and Plant monsters -15%; Max HP +8%; Your armor can't be broken |
+| Keelbreaker (chase) | Stormtide Coast | Headgear | ATK +6%; MATK +6%; Damage taken from Water attacks -15%; Immune to Poison |
 | Drowned Templar | The Coral Sanctum | Weapon | ATK +25; Damage against Fish and Demon monsters +10% |
 | Shrine Gorgon | The Coral Sanctum | Armor | Max HP +8%; Damage taken from Water attacks -15%; Resistance to Stone +50% |
 | Tide Oracle | The Coral Sanctum | Headgear | INT +3; Water magic damage +15%; Resistance to Silence +50% |

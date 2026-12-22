@@ -18,6 +18,7 @@ a5_camp,97,168,4	script	Skyward Seer#a5	4_F_HUGRANMA,{
 			}
 			callsub S_Reward, .@q;
 			completequest .@quests[.@q];
+			callfunc "F_WhereNext";
 			close;
 		}
 	}

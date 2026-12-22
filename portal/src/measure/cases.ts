@@ -316,7 +316,7 @@ export const CASES: BenchCase[] = [
     subMelee: 0, subRanged: 0, hp: 6 } }, monster: HIGH_ORC, actions: 25, wait: 5000, incoming: true },
   // Monsters' attack skills: an elemental one, one that ignores DEF, hits that land together, and spells.
   ...Object.entries({ NPC_FIREATTACK: 31040, NPC_CRITICALSLASH: 31409, KN_BOWLINGBASH: 31491, AC_DOUBLE: 31496,
-    MG_FIREBOLT: 31509, WZ_JUPITEL: 31541, MG_FIREBALL: 31506, WZ_WATERBALL: 31385 }).map(([skill, monster]) => ({
+    MG_FIREBOLT: 31509, WZ_JUPITEL: 31051, MG_FIREBALL: 31506, WZ_WATERBALL: 31385 }).map(([skill, monster]) => ({
     name: `incoming-${skill}`, build: knight, monster, skill, actions: 25, wait: 8000, incoming: true })),
 ];
 

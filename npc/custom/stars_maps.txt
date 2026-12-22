@@ -443,23 +443,23 @@ function	script	F_StarData	{
 	setarray $@StarSpotX[564], 68, 111, 67; setarray $@StarSpotY[564], 110, 78, 48; $@StarSpots[141] = 3;
 	$@StarMaps$[71] = "a3_tide01"; $@StarNames$[71] = "Rotmire Mangrove";
 	$@StarRegion[71] = 9; $@StarHunt[71] = 500; $@StarTier[71] = 3;
-	$@StarMobs$[71] = " 31526 31527 31528 31529 31530 ";
+	$@StarMobs$[71] = " 31527 31529 31528 31526 31530 31538 ";
 	$@StarBosses$[71] = " 31540 ";
 	$@StarChests[71] = 1;
-	setarray $@StarSpotX[568], 52, 330, 105, 189; setarray $@StarSpotY[568], 277, 105, 55, 201; $@StarSpots[142] = 4;
+	setarray $@StarSpotX[568], 51, 319, 83, 202; setarray $@StarSpotY[568], 284, 68, 85, 193; $@StarSpots[142] = 4;
 	$@StarMaps$[72] = "a3_tide02"; $@StarNames$[72] = "Stormtide Coast";
 	$@StarRegion[72] = 9; $@StarHunt[72] = 500; $@StarTier[72] = 3;
-	$@StarMobs$[72] = " 31531 31532 31533 31534 31535 ";
+	$@StarMobs$[72] = " 31535 31531 31533 31534 31532 31541 ";
 	$@StarBosses$[72] = " 31543 ";
 	$@StarChests[72] = 1;
-	setarray $@StarSpotX[576], 355, 58, 307, 87; setarray $@StarSpotY[576], 263, 44, 52, 306; $@StarSpots[144] = 4;
+	setarray $@StarSpotX[576], 338, 63, 86, 159; setarray $@StarSpotY[576], 247, 70, 328, 193; $@StarSpots[144] = 4;
 	$@StarMaps$[73] = "a3_shrine"; $@StarNames$[73] = "The Coral Sanctum";
 	$@StarRegion[73] = 9; $@StarHunt[73] = 500; $@StarTier[73] = 3;
-	$@StarMobs$[73] = " 31544 31545 31546 31547 ";
+	$@StarMobs$[73] = " 31544 31545 31547 31546 ";
 	$@StarBosses$[73] = " 31548 ";
 	$@StarChests[73] = 2;
-	setarray $@StarSpotX[584], 231, 125, 37, 160; setarray $@StarSpotY[584], 237, 57, 216, 166; $@StarSpots[146] = 4;
-	setarray $@StarSpotX[588], 231, 195, 193; setarray $@StarSpotY[588], 28, 96, 270; $@StarSpots[147] = 3;
+	setarray $@StarSpotX[584], 196, 130, 33, 232; setarray $@StarSpotY[584], 223, 25, 172, 64; $@StarSpots[146] = 4;
+	setarray $@StarSpotX[588], 249, 197, 218; setarray $@StarSpotY[588], 272, 28, 170; $@StarSpots[147] = 3;
 	return;
 }
 
@@ -574,7 +574,7 @@ a2_glass01,347,78,0	duplicate(StarChest)	Treasure Chest#a2_glass01_0	1324,8,8
 a2_glass02,244,355,0	duplicate(StarChest)	Treasure Chest#a2_glass02_0	1324,8,8
 a2_sealed,126,147,0	duplicate(StarChest)	Treasure Chest#a2_sealed_0	1324,8,8
 a2_sealed,68,110,0	duplicate(StarChest)	Treasure Chest#a2_sealed_1	1324,8,8
-a3_tide01,52,277,0	duplicate(StarChest)	Treasure Chest#a3_tide01_0	1324,8,8
-a3_tide02,355,263,0	duplicate(StarChest)	Treasure Chest#a3_tide02_0	1324,8,8
-a3_shrine,231,237,0	duplicate(StarChest)	Treasure Chest#a3_shrine_0	1324,8,8
-a3_shrine,231,28,0	duplicate(StarChest)	Treasure Chest#a3_shrine_1	1324,8,8
+a3_tide01,51,284,0	duplicate(StarChest)	Treasure Chest#a3_tide01_0	1324,8,8
+a3_tide02,338,247,0	duplicate(StarChest)	Treasure Chest#a3_tide02_0	1324,8,8
+a3_shrine,196,223,0	duplicate(StarChest)	Treasure Chest#a3_shrine_0	1324,8,8
+a3_shrine,249,272,0	duplicate(StarChest)	Treasure Chest#a3_shrine_1	1324,8,8

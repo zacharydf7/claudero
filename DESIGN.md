@@ -784,32 +784,32 @@ to the next, so a new player always knows where to go and never has to look up a
   strikes caught with Ruya's rod (A2Bolts), 30 seconds within two rooms of the walking king (A2Heard), and leading him
   over the last slab (A2Mirror), which needs no kill. It ends with A2Ruya, a menu at every mirror that sends the light
   straight to a place.
-- The Tidefall (#191) is Act 3's second part, for third classes at levels 125 to 140, built like the Glassfall. When
-  the Valkyrie Queen fell, the Drowned Tyrant's sea came back: the Rotmire Mangrove (levels 125 to 129) is the Deep
-  Jungle rotted into a mangrove, with murky green-brown light, and the Stormtide Coast (130 to 134) is the Wreckers'
-  Coast flooded, under gray-teal storm light. A tidal portal near the Deep Jungle's road from Strangler's Path leads in
-  for characters who have beaten the Valkyrie Queen (F_ActLocked, from $@A3Unlock), and the mangrove's east road leads
-  on to the coast. The mangrove has Mire Nepenthes, Bogback Toads, Rotscale Nagas, Mangrove Lice and Bog Wraiths, and
-  the coast Tideborn Kaphas, Brine Sirens, Reef Swordfish, Drowned Bowmen and Coralback Crabs; as in the Glassfall,
-  about half of them cast or shoot, and several strike through armor. Each has a card (CARDS.md) and each map a
-  three-card set. They drop Rotmire Peat, Bog Venom, Stormtide Pearls and Stormkelp, and all of them Tidestones. Map Stars
-  gives the Tidefall a region of its own after the Glassfall. Like the Glassfall's, each map has two rare monsters and a
-  boss, each with a card: in the mangrove the Mangrove Dryad, Old Mudjaw and the Drowned Banyan, and on the coast the
-  Stormcaller Squid, Old Ironclaw and Wreckmother. Instead of exclusive uniques they carry the Tidefall's eighteen
-  Celestial uniques (deploy/uniques/spec.py), which its regular monsters no longer drop. The bosses cast area spells
-  after a warning and stand in the Guild Hall's trophy room. Mirewarden Talia in the mangrove wants its Bog Venom and
-  Tidestones, and Tidewatcher Halvard on the coast wants its Brine Sirens and Tideborn Kaphas thinned (act3_side.txt).
-  Under the mangrove the sea took back the Coral Sanctum (135 to 140, Byalan's sunken ruins). Halvard then sends
-  players after its three bronze bells, one in the mangrove and two on the coast (The Sanctum Bells), and the stair in
-  the middle of the mangrove opens for those who found them. Drowned Templars, Shrine Gorgons, Tide Oracles and Coral
-  Colossi guard it, curse and turn players to stone, three of their cards make a set with curse and stone resistance,
-  and they drop Shrine Coral and Drowned Prayer Beads. The Gorgon Matriarch waits in the shrine's far corner, turns
-  everyone around her to stone after a warning, and carries Gorgon's Gaze, an exclusive Royal Guard shield, and a
-  trophy. Vinehaven's cook makes two dishes from its drops, a salad against poison and silence and a chowder against
-  Water attacks, and Act 3's Hatter sews the Octopus Hat from them. The card album lists three Tidefall sets, the
-  Rotmire Mangrove, the Stormtide Coast and the Coral Sanctum, under a Tidefall heading after the Glassfall's, in no
-  act either. Vinehaven's instance guide opens Buwaya Cave and the Malangdo Culvert's hard service as Memory Instances
-  for the same characters (INSTANCES.md), and their relics buy the Riverbed Jaw and the Wrathtide Treads.
+- The Tidefall (#191, reworked in #216) is Act 3's second part, for third classes at levels 125 to 140. When the
+  Valkyrie Queen fell, the Drowned Tyrant's sea came back: the Rotmire Mangrove (levels 125 to 129) is the Deep Jungle
+  rotted into a mangrove, with murky green-brown light, and the Stormtide Coast (130 to 134) is the Wreckers' Coast
+  flooded, under gray-teal storm light. A tidal portal near the Deep Jungle's road from Strangler's Path leads in for
+  characters who have beaten the Valkyrie Queen (F_ActLocked, from $@A3Unlock), and the mangrove's east road leads on to
+  the coast. Under the mangrove the sea took back the Coral Sanctum (135 to 140, Byalan's sunken ruins), whose stair
+  opens for those who found its three bronze bells (The Sanctum Bells, act3_side.txt). Its spawns are in act3.txt and
+  everything it does is in npc/custom/tidefall.txt.
+- In the mangrove a rot spreads along the chain of fifteen root rings (MangroveRot): a rotten ring's monsters are tougher
+  and pay better, and cutting the rot out of its tree salts it, which keeps the rot out and heals. The Drowned Banyan
+  stays under until ten rings have rotted, and each one makes it tougher and better paid. On the coast the tide turns
+  every six minutes by the clock (TideTable). What's out of its tide is hidden, immune and still until it turns, unless
+  it's fighting. In the Sanctum four bells each have an effect, and rung in an order that changes with each of her deaths
+  they shut the Gorgon Matriarch's eyes (SanctumSong). Tide Oracles hum parts of the order when they die (F_TideKill),
+  and a character's bells list the parts it has heard (A3SongHeard), so they aren't in the quest log.
+- The Last Ferry (93012 to 93015) runs over all three maps, its parts in any order, and ends with A3Ferry, which shows a
+  character the ferry at nine landings (FerryLanding).
+- The Tidefall's monsters each have a card (CARDS.md) and each map a three-card set. They drop Rotmire Peat, Bog Venom,
+  Stormtide Pearls, Stormkelp, Shrine Coral and Drowned Prayer Beads, and all of them Tidestones. The mini-bosses and
+  bosses, with the Mangrove Dryads and Stormcaller Squids, carry the Tidefall's eighteen Celestial uniques
+  (deploy/uniques/spec.py), and the Matriarch Gorgon's Gaze, an exclusive Royal Guard shield. The bosses stand in the
+  Guild Hall's trophy room. Vinehaven's cook makes two dishes from the Sanctum's drops, a salad against poison and silence
+  and a chowder against Water attacks, and Act 3's Hatter sews the Octopus Hat from them. Map Stars and the card album
+  give the Tidefall a region of its own after the Glassfall's. Vinehaven's instance guide opens Buwaya Cave and the
+  Malangdo Culvert's hard service as Memory Instances for the same characters (INSTANCES.md), and their relics buy the
+  Riverbed Jaw and the Wrathtide Treads.
 - Every act map is a clone of an official map with its own name, monsters and NPCs, so official content stays where
   it was and can be replaced piece by piece. deploy/maps.py builds the clones on the server and in the client.
 - Each area shows its name and recommended power when a player walks in.

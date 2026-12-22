@@ -1567,7 +1567,6 @@ OnInit:
 	$@BestMaps$[2726] = " tha_t12 a4_rift011 ";
 	$@BestMaps$[31528] = " a3_tide01 ";
 	$@BestMaps$[31538] = " a3_tide01 ";
-	$@BestRare[31538] = 1;
 	$@BestMaps$[1685] = " jupe_core a4_rift016 ";
 	$@BestBoss[1685] = 1;
 	$@BestMaps$[1753] = " odin_tem01 odin_tem02 odin_tem03 a2_rift020 a2_rift061 a3_rift018 ";
@@ -1628,7 +1627,6 @@ OnInit:
 	$@BestMaps$[2850] = " dic_fild02 ";
 	$@BestMaps$[31532] = " a3_tide02 ";
 	$@BestMaps$[31541] = " a3_tide02 ";
-	$@BestRare[31541] = 1;
 	$@BestMaps$[1655] = " lhz_dun01 lhz_dun02 a2_rift027 a3_rift016 ";
 	$@BestMaps$[1657] = " lhz_dun01 lhz_dun02 a2_rift027 a3_rift016 ";
 	$@BestMaps$[1829] = " thor_v01 thor_v02 thor_v03 a2_rift071 a4_rift012 a5_rift001 ";

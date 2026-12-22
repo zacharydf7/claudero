@@ -190,7 +190,7 @@ Body:
   # Tidefall
   - Level: 125
     Race: 210
-    Size: 205
+    Size: 140
     Element: 205
     Class: 30
     Skill: 360
@@ -199,12 +199,12 @@ Body:
     CritDamage: 60
     MagicRace: 165
     MagicSize: 140
-    MagicElement: 205
+    MagicElement: 215
     MagicClass: 30
     MagicSkillElement: 215
     MatkRate: 40
     SubRace: 40
-    SubElement: 85
+    SubElement: 45
     SubSize: 40
     SubClass: 40
     Melee: 40

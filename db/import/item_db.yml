@@ -13203,8 +13203,8 @@ Body:
       bonus bBaseAtk,20;
       bonus bMatkRate,5;
   - Id: 63226
-    AegisName: Old_Ironclaw_Card
-    Name: Old Ironclaw Card
+    AegisName: Ironclaw_Card
+    Name: Ironclaw Card
     Type: Card
     Buy: 26400
     Weight: 10
@@ -13218,8 +13218,8 @@ Body:
       bonus bMaxHPrate,8;
       bonus bUnbreakableArmor;
   - Id: 63227
-    AegisName: Wreckmother_Card
-    Name: Wreckmother Card
+    AegisName: Keelbreaker_Card
+    Name: Keelbreaker Card
     Type: Card
     Buy: 26600
     Weight: 10
@@ -30812,7 +30812,7 @@ Body:
       bonus bMaxHPrate,getrefine();
       bonus2 bSubEle,Ele_All,2*getrefine();
       .@n = isequipped(62056) + isequipped(62057) + isequipped(62058);
-      if (.@n >= 3) { bonus bHealPower,10; bonus bMaxHPrate,5; bonus2 bSubRace,RC_All,10; }
+      if (.@n >= 3) { bonus bHealPower,10; bonus bMaxHPrate,10; bonus2 bSubRace,RC_All,10; }
   - Id: 62057
     AegisName: Mending_Shadow_Shield
     Name: Mending Shadow Shield
@@ -30829,7 +30829,7 @@ Body:
       bonus bHealPower,getrefine();
       bonus bNearAtkDef,2*getrefine();
       .@n = isequipped(62056) + isequipped(62057) + isequipped(62058);
-      if (!isequipped(62056)) { if (.@n >= 3) { bonus bHealPower,10; bonus bMaxHPrate,5; bonus2 bSubRace,RC_All,10; } }
+      if (!isequipped(62056)) { if (.@n >= 3) { bonus bHealPower,10; bonus bMaxHPrate,10; bonus2 bSubRace,RC_All,10; } }
   - Id: 62058
     AegisName: Mending_Shadow_Shoes
     Name: Mending Shadow Shoes
@@ -30846,7 +30846,7 @@ Body:
       bonus bHealPower,getrefine();
       bonus bLongAtkDef,2*getrefine();
       .@n = isequipped(62056) + isequipped(62057) + isequipped(62058);
-      if (!isequipped(62056) && !isequipped(62057)) { if (.@n >= 3) { bonus bHealPower,10; bonus bMaxHPrate,5; bonus2 bSubRace,RC_All,10; } }
+      if (!isequipped(62056) && !isequipped(62057)) { if (.@n >= 3) { bonus bHealPower,10; bonus bMaxHPrate,10; bonus2 bSubRace,RC_All,10; } }
   # End of sets.
   # Common cards: twelve common cards (Poring, Fabre and the rest) that fit any equipment, with bonuses of their own.
   # Their client descriptions are in tbl_override in client-patch/SystemEN/itemInfo_C.lua.
@@ -91529,9 +91529,9 @@ Body:
       bonus bBaseAtk,24;
       bonus bMatkRate,6;
   - Id: 73226
-    AegisName: Foil_Old_Ironclaw_Card
-    Name: Foil Old Ironclaw Card
-    Original: Old_Ironclaw_Card
+    AegisName: Foil_Ironclaw_Card
+    Name: Foil Ironclaw Card
+    Original: Ironclaw_Card
     Type: Card
     Buy: 26400
     Weight: 10
@@ -91546,9 +91546,9 @@ Body:
       bonus bMaxHPrate,9;
       bonus bUnbreakableArmor;
   - Id: 73227
-    AegisName: Foil_Wreckmother_Card
-    Name: Foil Wreckmother Card
-    Original: Wreckmother_Card
+    AegisName: Foil_Keelbreaker_Card
+    Name: Foil Keelbreaker Card
+    Original: Keelbreaker_Card
     Type: Card
     Buy: 26600
     Weight: 10
@@ -106005,9 +106005,9 @@ Body:
       bonus bBaseAtk,28;
       bonus bMatkRate,7;
   - Id: 83226
-    AegisName: Elite_Old_Ironclaw_Card
-    Name: Elite Old Ironclaw Card
-    Original: Old_Ironclaw_Card
+    AegisName: Elite_Ironclaw_Card
+    Name: Elite Ironclaw Card
+    Original: Ironclaw_Card
     Type: Card
     Buy: 26400
     Weight: 10

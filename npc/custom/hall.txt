@@ -892,7 +892,7 @@ guild_hall,266,88,4	duplicate(HallTrophy)	Glassmaw#ht57	2532
 guild_hall,284,88,4	duplicate(HallTrophy)	Glasstorm Serpent#ht58	1716
 guild_hall,282,84,4	duplicate(HallTrophy)	The Sealed King#ht59	2476
 guild_hall,278,84,4	duplicate(HallTrophy)	Drowned Banyan#ht60	2019
-guild_hall,270,84,4	duplicate(HallTrophy)	Wreckmother#ht61	2202
+guild_hall,270,84,4	duplicate(HallTrophy)	Keelbreaker#ht61	2202
 guild_hall,266,84,4	duplicate(HallTrophy)	The Gorgon Matriarch#ht62	1029
 
 // The Ventures' bosses, along the hall's south wall below the east room

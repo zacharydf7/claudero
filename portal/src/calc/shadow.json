@@ -3,7 +3,7 @@
   {
    "set": "Warcry Shadows",
    "job": "Rune_Knight",
-   "ratio": 0.96
+   "ratio": 0.95
   },
   {
    "set": "Warcry Shadows",
@@ -13,17 +13,17 @@
   {
    "set": "Warcry Shadows",
    "job": "Guillotine_Cross",
-   "ratio": 1.1
+   "ratio": 1.09
   },
   {
    "set": "Warcry Shadows",
    "job": "Sura",
-   "ratio": 1.15
+   "ratio": 1.14
   },
   {
    "set": "Warcry Shadows",
    "job": "Mechanic",
-   "ratio": 1.01
+   "ratio": 0.96
   },
   {
    "set": "Warcry Shadows",
@@ -33,7 +33,7 @@
   {
    "set": "Warcry Shadows",
    "job": "Rebellion",
-   "ratio": 0.98
+   "ratio": 1
   },
   {
    "set": "Warcry Shadows",
@@ -43,12 +43,12 @@
   {
    "set": "Spellweave Shadows",
    "job": "Warlock",
-   "ratio": 1.01
+   "ratio": 0.97
   },
   {
    "set": "Spellweave Shadows",
    "job": "Sorcerer",
-   "ratio": 0.82
+   "ratio": 0.86
   },
   {
    "set": "Spellweave Shadows",
@@ -78,12 +78,12 @@
   {
    "set": "Mending Shadows",
    "job": "Minstrel",
-   "ratio": 0.91
+   "ratio": 0.92
   },
   {
    "set": "Mending Shadows",
    "job": "Wanderer",
-   "ratio": 0.91
+   "ratio": 0.92
   }
  ],
  "items": {
@@ -192,7 +192,7 @@
    "name": "Mending Shadow Weapon",
    "type": "Shadowgear",
    "equipLevel": 100,
-   "script": "bonus bMatk,10*getrefine();\nbonus bHealPower,2*getrefine();\nbonus bMaxHPrate,getrefine();\nbonus2 bSubEle,Ele_All,2*getrefine();\n.@n = isequipped(62056) + isequipped(62057) + isequipped(62058);\nif (.@n >= 3) { bonus bHealPower,10; bonus bMaxHPrate,5; bonus2 bSubRace,RC_All,10; }",
+   "script": "bonus bMatk,10*getrefine();\nbonus bHealPower,2*getrefine();\nbonus bMaxHPrate,getrefine();\nbonus2 bSubEle,Ele_All,2*getrefine();\n.@n = isequipped(62056) + isequipped(62057) + isequipped(62058);\nif (.@n >= 3) { bonus bHealPower,10; bonus bMaxHPrate,10; bonus2 bSubRace,RC_All,10; }",
    "locations": [
     "Shadow_Weapon"
    ]
@@ -203,7 +203,7 @@
    "name": "Mending Shadow Shield",
    "type": "Shadowgear",
    "equipLevel": 100,
-   "script": "bonus bMaxHP,200*getrefine();\nbonus bMaxHPrate,getrefine();\nbonus bHealPower,getrefine();\nbonus bNearAtkDef,2*getrefine();\n.@n = isequipped(62056) + isequipped(62057) + isequipped(62058);\nif (!isequipped(62056)) { if (.@n >= 3) { bonus bHealPower,10; bonus bMaxHPrate,5; bonus2 bSubRace,RC_All,10; } }",
+   "script": "bonus bMaxHP,200*getrefine();\nbonus bMaxHPrate,getrefine();\nbonus bHealPower,getrefine();\nbonus bNearAtkDef,2*getrefine();\n.@n = isequipped(62056) + isequipped(62057) + isequipped(62058);\nif (!isequipped(62056)) { if (.@n >= 3) { bonus bHealPower,10; bonus bMaxHPrate,10; bonus2 bSubRace,RC_All,10; } }",
    "locations": [
     "Shadow_Shield"
    ]
@@ -214,7 +214,7 @@
    "name": "Mending Shadow Shoes",
    "type": "Shadowgear",
    "equipLevel": 100,
-   "script": "bonus bMaxHP,200*getrefine();\nbonus bMaxHPrate,getrefine();\nbonus bHealPower,getrefine();\nbonus bLongAtkDef,2*getrefine();\n.@n = isequipped(62056) + isequipped(62057) + isequipped(62058);\nif (!isequipped(62056) && !isequipped(62057)) { if (.@n >= 3) { bonus bHealPower,10; bonus bMaxHPrate,5; bonus2 bSubRace,RC_All,10; } }",
+   "script": "bonus bMaxHP,200*getrefine();\nbonus bMaxHPrate,getrefine();\nbonus bHealPower,getrefine();\nbonus bLongAtkDef,2*getrefine();\n.@n = isequipped(62056) + isequipped(62057) + isequipped(62058);\nif (!isequipped(62056) && !isequipped(62057)) { if (.@n >= 3) { bonus bHealPower,10; bonus bMaxHPrate,10; bonus2 bSubRace,RC_All,10; } }",
    "locations": [
     "Shadow_Shoes"
    ]

@@ -621,13 +621,17 @@ Body:
     Title: Venom in the Water
   - Id: 93010
     Title: The Drowning Song
-    Targets:
-      - Mob: A3_BRINE_SIREN
-        Count: 15
-      - Mob: A3_TIDEBORN_KAPHA
-        Count: 15
   - Id: 93011
     Title: The Sanctum Bells
+  # The Last Ferry (npc/custom/tidefall.txt).
+  - Id: 93012
+    Title: The Last Ferry
+  - Id: 93013
+    Title: "The Last Ferry: Sound Wood"
+  - Id: 93014
+    Title: "The Last Ferry: Ahead of the Tide"
+  - Id: 93015
+    Title: "The Last Ferry: The Blind Pilot"
   # Act 4's side quests (npc/custom/act4_side.txt).
   - Id: 94001
     Title: The Hanged of the Heath
@@ -916,3 +920,7 @@ Body:
     Title: "Notes: The Rune Tablets"
   - Id: 97006
     Title: "Notes: The Dead Trees"
+  - Id: 97007
+    Title: "Where Next: The Glassfall"
+  - Id: 97008
+    Title: "Where Next: The Tidefall"

@@ -1126,7 +1126,7 @@ QuestInfoList[93009] = {
 QuestInfoList[93010] = {
 	Title = "The Drowning Song",
 	Description = {
-		"The Stormtide Coast's sirens are singing Vinehaven's boats onto the rocks. Defeat 15 Brine Sirens and 15 Tideborn Kaphas, then return to Tidewatcher Halvard by the coast's waypoint."
+		"The Stormtide Coast's sirens are singing Vinehaven's boats onto the rocks. At low tide, while the sirens are under the sand, knock over the three flat rocks they sing from. Then return to Tidewatcher Aldous by the coast's waypoint."
 	},
 	Summary = "Stormtide Coast"
 }
@@ -1134,9 +1134,39 @@ QuestInfoList[93010] = {
 QuestInfoList[93011] = {
 	Title = "The Sanctum Bells",
 	Description = {
-		"A shrine under the Rotmire Mangrove was shut with three bronze bells, and the tide scattered them: one in the mangrove and two on the Stormtide Coast. Find all three, then return to Tidewatcher Halvard by the coast's waypoint."
+		"A shrine under the Rotmire Mangrove was shut with three bronze bells, and the tide scattered them: one in the mangrove and two on the Stormtide Coast. Find all three, then return to Tidewatcher Aldous by the coast's waypoint."
 	},
 	Summary = "Tidefall"
+}
+
+-- The Last Ferry (npc/custom/tidefall.txt)
+QuestInfoList[93012] = {
+	Title = "The Last Ferry",
+	Description = {
+		"Hesper wants to run the Saltmere ferry again: eleven people are waiting for her on the far side. She needs planks from the Rotmire Mangrove (Sound Wood), her sail from the Stormtide Coast (Ahead of the Tide) and her pilot from the Coral Sanctum (The Blind Pilot), in any order. Return to her at the south end of the mangrove's north bank once she has all three."
+	},
+	Summary = "Tidefall"
+}
+QuestInfoList[93013] = {
+	Title = "The Last Ferry: Sound Wood",
+	Description = {
+		"There is good wood behind the rot in the Rotmire Mangrove's ring trees. Find a ring whose tree has turned red, defeat the monsters around it, then click the tree to cut the rot out. A hit interrupts you. Take one plank from each of three different trees to Hesper, at the south end of the north bank."
+	},
+	Summary = "Rotmire Mangrove"
+}
+QuestInfoList[93014] = {
+	Title = "The Last Ferry: Ahead of the Tide",
+	Description = {
+		"The ferry's sail is in a wreck in the east of the Stormtide Coast. Take it out at low tide and get it to Tidewatcher Aldous by the coast's waypoint before the tide turns. It is too heavy to warp with."
+	},
+	Summary = "Stormtide Coast"
+}
+QuestInfoList[93015] = {
+	Title = "The Last Ferry: The Blind Pilot",
+	Description = {
+		"Hesper's pilot, Blind Tobiah, is lost in the Coral Sanctum, near its front steps. He can only hear the way out once the four bells have been rung in the right order within 5 minutes. The Tide Oracles hum the order when they die, and clicking any bell shows what you have heard. Then talk to Tobiah."
+	},
+	Summary = "The Coral Sanctum"
 }
 
 -- Act 4's side quests (npc/custom/act4_side.txt)
@@ -1908,4 +1938,18 @@ QuestInfoList[97006] = {
 		"The branches are crooked, and there's a nest in every fork. Some of them must be older than you are. Nobody's ever disturbed them."
 	},
 	Summary = "Hangman's Grove"
+}
+QuestInfoList[97007] = {
+	Title = "Where Next: The Glassfall",
+	Description = {
+		"The Valkyrie Queen's fire came down on the desert too. In Act 2, a glittering portal has opened in Sunscorch Flats, about 50 cells north of the waypoint. It leads to the Glassfall, for levels 112 to 125."
+	},
+	Summary = "Sunscorch Flats"
+}
+QuestInfoList[97008] = {
+	Title = "Where Next: The Tidefall",
+	Description = {
+		"The Drowned Tyrant's sea has come back. In Act 3, a tidal portal has opened in the Deep Jungle, about 20 cells east of the waypoint. It leads to the Tidefall, for levels 125 to 140."
+	},
+	Summary = "Deep Jungle"
 }

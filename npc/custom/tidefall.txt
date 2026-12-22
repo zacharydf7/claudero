@@ -1,0 +1,975 @@
+//===== The Tidefall =========================================
+//= What happens in the Tidefall (act3.txt), the coast the Drowned Tyrant's sea took back (#216). In the Rotmire
+//= Mangrove (a3_tide01) a rot creeps along the causeways from one ring of roots to the next, and players cut it out or
+//= let it run (MangroveRot below); the more of it there is, the harder the Drowned Banyan is to kill and the more it
+//= drops. On the Stormtide Coast (a3_tide02) the tide turns every six minutes, and the monsters turn with it
+//= (TideTable). In the Coral Sanctum (a3_shrine) four bells each do something for whoever's near, and shut the Gorgon
+//= Matriarch's eyes when they're rung in the right order (SanctumSong). The Last Ferry, a story over all three maps, is
+//= at the end. The quests' text is in deploy/client/quests.lua and their list in db/import/quest_db.yml.
+//= deploy/acts/build.py reads the questinfo lines for the portal's Acts page.
+//============================================================
+
+//===== Rotmire Mangrove =====================================
+// The fifteen rings of roots, in a chain along the causeways from the north bank to the south, each with a tree in
+// the middle (RingTree). Every .CreepsEvery seconds the rot takes a clean ring next to a rotten one. Cutting it out
+// of the tree cleans the ring and salts it for .SaltFor seconds: the rot can't come in, and it's a place to rest.
+// $@RotRings has a bit for each rotten ring, $@RotSalt when each ring's salt washes out, and $@RotX and $@RotY where
+// its tree is.
+-	script	MangroveRot	-1,{
+OnInit:
+	.Map$ = "a3_tide01";
+	// The rings each one's causeways lead to, a bit each. The third is a dead end but for the north bank.
+	setarray .Next, 2, 13, 2, 18, 40, 80, 160, 320, 640, 1280, 2560, 5120, 10240, 20480, 8192;
+	.Range = 12;	// cells from a ring's tree to its edge
+	.CreepsEvery = 150;
+	.CreepsFast = 40;	// while the Drowned Banyan is up
+	.CleanFor = 300;	// seconds without any rot, once every ring has been cut clean
+	.SaltFor = 180;
+	.SaltHeals = 2;	// percent of Max HP and SP every 3 seconds
+	// What the rot does to a ring's monsters: the percent of the damage they take, and of the EXP and drops they give
+	.RotTakes = 80;
+	.RotGives = 125;
+	setarray .Kinds, 31526, 31527, 31528, 31529, 31530, 31538;
+	// How many rotten rings bring the Drowned Banyan up, what each one takes off the damage it takes, down to
+	// .BossLeast percent, and what each one adds to its drop chances
+	.BossRings = 10;
+	.BossTakes = 6;
+	.BossLeast = 10;
+	.BossDrops = 5;
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	if (!getmapusers(.Map$))
+		end;
+	.Now = gettimetick(2);
+	freeloop(1);
+	if (!.Creeps)
+		.Creeps = .Now;
+	if (.Now >= .Creeps)
+		callsub S_Creep;
+	if (++.Tick % 3 == 0) {
+		callsub S_Sicken;
+		callsub S_Rest;
+	}
+	callsub S_Banyan;
+	end;
+
+// OnCut: somebody has cut the rot out of a ring ($@RotCut).
+OnCut:
+	$@RotRings &= ~(1 << $@RotCut);
+	$@RotSalt[$@RotCut] = gettimetick(2) + .SaltFor;
+	donpcevent "Ring Tree#rr" + $@RotCut + "::OnLook";
+	if (!$@RotRings) {
+		.Creeps = gettimetick(2) + .CleanFor;
+		mapannounce .Map$, "The last of the rot is out, and the whole mangrove smells of salt. It won't last.", bc_map,
+			0x99DDBB;
+	}
+	end;
+
+// S_Creep: the rot takes one more ring, from those next to a rotten one that aren't salted. With none rotten yet, it
+// starts anywhere.
+S_Creep:
+	.Creeps = .Now + (.Up ? .CreepsFast : .CreepsEvery);
+	for (.@k = 0; .@k < 15; .@k++) {
+		if ($@RotRings & 1 << .@k || $@RotSalt[.@k] > .Now)
+			continue;
+		if (!$@RotRings || .Next[.@k] & $@RotRings)
+			.@can[getarraysize(.@can)] = .@k;
+	}
+	.@n = getarraysize(.@can);
+	if (!.@n)
+		return;
+	.@ring = .@can[rand(.@n)];
+	$@RotRings |= 1 << .@ring;
+	donpcevent "Ring Tree#rr" + .@ring + "::OnLook";
+	areaannounce .Map$, $@RotX[.@ring] - 16, $@RotY[.@ring] - 16, $@RotX[.@ring] + 16, $@RotY[.@ring] + 16,
+		"The water around this ring turns black. The rot is in the roots.", bc_area, 0xAACC66;
+	return;
+
+// S_Sicken: the monsters on a rotten ring are Rotten, and themselves again once they or the rot are gone from it.
+S_Sicken:
+	for (.@i = getarraysize(.Sick) - 1; .@i >= 0; .@i--) {
+		.@gid = .Sick[.@i];
+		if (unitexists(.@gid)) {
+			getunitdata .@gid, .@mob;
+			// One that respawned is itself already, and may be an elite with a name of its own.
+			if (.@mob[UMOB_DAMAGETAKEN] == .RotTakes) {
+				if (.@mob[UMOB_HP] > 0 && callsub(S_RottenAt, .@mob[UMOB_X], .@mob[UMOB_Y]))
+					continue;
+				setunitdata .@gid, UMOB_DAMAGETAKEN, 100;
+				setunitdata .@gid, UMOB_EXPRATE, 100;
+				setunitdata .@gid, UMOB_DROPRATE, 100;
+				setunitname .@gid, getmonsterinfo(.@mob[UMOB_MOBID], MOB_NAME);
+			}
+		}
+		deletearray .Sick[.@i], 1;
+	}
+	for (.@k = 0; .@k < 15; .@k++) {
+		if (!($@RotRings & 1 << .@k))
+			continue;
+		.@n = getareaunits(BL_MOB, .Map$, $@RotX[.@k] - .Range, $@RotY[.@k] - .Range, $@RotX[.@k] + .Range,
+			$@RotY[.@k] + .Range, .@gids);
+		for (.@i = 0; .@i < .@n; .@i++) {
+			.@gid = .@gids[.@i];
+			getunitdata .@gid, .@mob;
+			// An elite has rates of its own.
+			if (.@mob[UMOB_HP] <= 0 || .@mob[UMOB_ELITE] || .@mob[UMOB_DAMAGETAKEN] != 100)
+				continue;
+			if (inarray(.Kinds, .@mob[UMOB_MOBID]) < 0)
+				continue;
+			setunitdata .@gid, UMOB_DAMAGETAKEN, .RotTakes;
+			setunitdata .@gid, UMOB_EXPRATE, .RotGives;
+			setunitdata .@gid, UMOB_DROPRATE, .RotGives;
+			setunitname .@gid, "Rotten " + getmonsterinfo(.@mob[UMOB_MOBID], MOB_NAME);
+			.Sick[getarraysize(.Sick)] = .@gid;
+		}
+	}
+	return;
+
+// S_RottenAt <x>, <y>: whether that's on a rotten ring.
+S_RottenAt:
+	for (.@k = 0; .@k < 15; .@k++)
+		if (distance(getarg(0), getarg(1), $@RotX[.@k], $@RotY[.@k]) <= .Range)
+			return $@RotRings >> .@k & 1;
+	return false;
+
+// S_Rest: a salted ring heals whoever is on it.
+S_Rest:
+	for (.@k = 0; .@k < 15; .@k++) {
+		if ($@RotSalt[.@k] <= .Now)
+			continue;
+		.@n = getareaunits(BL_PC, .Map$, $@RotX[.@k] - .Range, $@RotY[.@k] - .Range, $@RotX[.@k] + .Range,
+			$@RotY[.@k] + .Range, .@aids);
+		for (.@i = 0; .@i < .@n; .@i++) {
+			if (isdead(.@aids[.@i]))
+				continue;
+			attachrid .@aids[.@i];
+			percentheal .SaltHeals, .SaltHeals;
+			detachrid;
+		}
+	}
+	return;
+
+// S_Banyan: the Drowned Banyan stays under until .BossRings rings are rotten, then comes up on one of them. When it
+// falls, the rot goes with it. One summoned at a gravestone fights like any other monster.
+S_Banyan:
+	.@boss = callfunc("F_Boss", .Map$, 31540);
+	if (!.@boss || .@boss == $@TombSummon[31540])
+		return;
+	getunitdata .@boss, .@mob;
+	if (.@mob[UMOB_HP] <= 0) {
+		.Under = 0;
+		if (!.Up)
+			return;
+		.Up = 0;
+		.@was = $@RotRings;
+		$@RotRings = 0;
+		for (.@k = 0; .@k < 15; .@k++)
+			if (.@was & 1 << .@k)
+				donpcevent "Ring Tree#rr" + .@k + "::OnLook";
+		.Creeps = .Now + .CreepsEvery;
+		mapannounce .Map$, "The Drowned Banyan goes back under, and the rot lets go of the roots.", bc_map,
+			0x99DDBB;
+		return;
+	}
+	.@rings = callfunc("F_BitCount", $@RotRings);
+	if (!.Up) {
+		if (.@rings < .BossRings) {
+			if (.Under != .@boss) {
+				callfunc "F_BossHide", .@boss, .Map$, $@RotX[7], $@RotY[7] - 9;
+				.Under = .@boss;
+			}
+			return;
+		}
+		do {
+			.@ring = rand(15);
+		} while (!($@RotRings & 1 << .@ring));
+		callfunc "F_BossRise", .@boss, .Map$, $@RotX[.@ring], $@RotY[.@ring] - 9, "#rotboss";
+		.Up = .@boss;
+		.Under = 0;
+		.BossAt = 0;
+		.Creeps = .Now + .CreepsFast;
+		mapannounce .Map$, "Too many rings have rotted through. The Drowned Banyan drags itself up out of the water!",
+			bc_map, 0xAACC66;
+	}
+	if (.@rings == .BossAt)
+		return;
+	.BossAt = .@rings;
+	setunitdata .@boss, UMOB_DAMAGETAKEN, max(100 - .BossTakes * .@rings, .BossLeast);
+	setunitdata .@boss, UMOB_DROPRATE, 100 + .BossDrops * .@rings;
+	return;
+}
+
+a3_tide01,1,1,0	script	#rotboss	HIDDEN_NPC,{
+	end;
+}
+
+// The tree in the middle of each ring: brown while it's healthy, red once the rot is in it. The number after #rr is its
+// ring.
+-	script	RingTree	-1,{
+	.@k = atoi(replacestr(strnpcinfo(2), "rr", ""));
+	.@salt = $@RotSalt[.@k] - gettimetick(2);
+	if (!($@RotRings & 1 << .@k)) {
+		if (.@salt > 0)
+			dispbottom "Salt crusts the roots. The rot can't come back here for " + (.@salt / 60 + 1) + " minute" +
+				(.@salt < 60 ? "" : "s") + ".", 0x99DDBB;
+		else
+			dispbottom "The tree's still sound. You can't say that for all of them.", 0x99DDBB;
+		end;
+	}
+	progressbar "AACC66", 5;
+	// Somebody else may have been quicker.
+	if (!($@RotRings & 1 << .@k))
+		end;
+	$@RotCut = .@k;
+	donpcevent "MangroveRot::OnCut";
+	callfunc "F_FerryPlank", .@k;
+	specialeffect EF_HEALSP;
+	getitem 60416, 2;	// Bog Venom
+	dispbottom "You cut the black wood out down to the white, and the seawater does the rest.", 0x99DDBB;
+	end;
+
+OnInit:
+	if (strnpcinfo(2) != "") {
+		.@k = atoi(replacestr(strnpcinfo(2), "rr", ""));
+		getmapxy .@m$, $@RotX[.@k], $@RotY[.@k], BL_NPC, strnpcinfo(3);
+	}
+	end;
+
+OnLook:
+	.@k = atoi(replacestr(strnpcinfo(2), "rr", ""));
+	setnpcdisplay strnpcinfo(3), $@RotRings & 1 << .@k ? 1033 : 1010;
+	specialeffect $@RotRings & 1 << .@k ? EF_VENOMDUST : EF_HEALSP;
+	end;
+}
+a3_tide01,299,315,4	duplicate(RingTree)	Ring Tree#rr0	1010
+a3_tide01,325,263,4	duplicate(RingTree)	Ring Tree#rr1	1010
+a3_tide01,281,251,4	duplicate(RingTree)	Ring Tree#rr2	1010
+a3_tide01,291,187,4	duplicate(RingTree)	Ring Tree#rr3	1010
+a3_tide01,290,106,4	duplicate(RingTree)	Ring Tree#rr4	1010
+a3_tide01,252,135,4	duplicate(RingTree)	Ring Tree#rr5	1010
+a3_tide01,252,221,4	duplicate(RingTree)	Ring Tree#rr6	1010
+a3_tide01,169,221,4	duplicate(RingTree)	Ring Tree#rr7	1010
+a3_tide01,158,280,4	duplicate(RingTree)	Ring Tree#rr8	1010
+a3_tide01,99,308,4	duplicate(RingTree)	Ring Tree#rr9	1010
+a3_tide01,119,246,4	duplicate(RingTree)	Ring Tree#rr10	1010
+a3_tide01,119,198,4	duplicate(RingTree)	Ring Tree#rr11	1010
+a3_tide01,121,133,4	duplicate(RingTree)	Ring Tree#rr12	1010
+a3_tide01,156,175,4	duplicate(RingTree)	Ring Tree#rr13	1010
+a3_tide01,193,194,4	duplicate(RingTree)	Ring Tree#rr14	1010
+
+//===== Stormtide Coast ======================================
+// The tide turns every .Every seconds by the clock. Coralback Crabs, Drowned Bowmen and Ironclaw are out at low
+// tide, and Tideborn Kaphas, Brine Sirens, Stormcaller Squids and Keelbreaker at high tide. The rest are under the
+// sand or the water: they can't be seen, hurt or hurt anybody. One that's in a fight stays out until it's over. Reef
+// Swordfish hunt at high tide and lie stranded at low tide. $@TideHigh is whether the tide is high, $@TideTurn how
+// many times it has turned, and $@TideLeft the seconds until it turns again.
+-	script	TideTable	-1,{
+OnInit:
+	.Map$ = "a3_tide02";
+	.Every = 360;
+	.Warns = 30;
+	setarray .Out[0], 31534, 31535, 31542;	// at low tide
+	setarray .Out[3], 31531, 31532, 31541, 31543;	// at high tide
+	.Stranded = 31533;
+	.StrandedTakes = 150;	// percent of the damage a stranded one takes
+	callsub S_Clock;
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	.@was = $@TideTurn;
+	callsub S_Clock;
+	if (!getmapusers(.Map$))
+		end;
+	if ($@TideTurn != .@was)
+		mapannounce .Map$, $@TideHigh ? "The sea comes back in all at once. High tide!" :
+			"The sea drags itself out, and leaves its wrecks behind. Low tide!", bc_map, 0x88CCFF;
+	else if ($@TideLeft <= .Warns && .Warned != $@TideTurn) {
+		.Warned = $@TideTurn;
+		mapannounce .Map$, $@TideHigh ? "The water stops climbing. The tide's about to turn." :
+			"The wind swings around to the sea. The tide's about to turn.", bc_map, 0x88CCFF;
+	}
+	if ($@TideTurn != .@was || ++.Tick % 3 == 0)
+		callsub S_Shift;
+	end;
+
+S_Clock:
+	.@now = gettimetick(2);
+	$@TideTurn = .@now / .Every;
+	$@TideHigh = $@TideTurn % 2;
+	$@TideLeft = .Every - .@now % .Every;
+	return;
+
+// S_Shift: brings up what this tide has out, and sends the rest under. Whatever respawned since the last look is out.
+S_Shift:
+	freeloop(1);
+	.@n = getmapunits(BL_MOB, .Map$, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@gid = .@gids[.@i];
+		getunitdata .@gid, .@mob;
+		if (.@mob[UMOB_HP] <= 0 || .@gid == $@TombSummon[.@mob[UMOB_MOBID]])
+			continue;
+		if (.@mob[UMOB_MOBID] == .Stranded) {
+			callsub S_Strand, .@gid, .@mob[UMOB_DAMAGETAKEN], .@mob[UMOB_ELITE];
+			continue;
+		}
+		.@k = inarray(.Out, .@mob[UMOB_MOBID]);
+		if (.@k < 0)
+			continue;
+		.@under = .@mob[UMOB_SCOPTION] & OPTION_HIDE;
+		if ((.@k > 2) == $@TideHigh) {
+			if (!.@under)
+				continue;
+			setunitdata .@gid, UMOB_SCOPTION, 0;
+			setunitdata .@gid, UMOB_DMGIMMUNE, 0;
+			setunitdata .@gid, UMOB_MODE, getmonsterinfo(.@mob[UMOB_MOBID], MOB_MODE);
+		} else if (!.@under && !.@mob[UMOB_TARGETID]) {
+			unitstopwalk .@gid, USW_FORCE_STOP;
+			// Hidden as well as cloaked, or attacks on the ground would still show a miss on it.
+			setunitdata .@gid, UMOB_SCOPTION, OPTION_HIDE | OPTION_CLOAK;
+			setunitdata .@gid, UMOB_DMGIMMUNE, 1;
+			setunitdata .@gid, UMOB_MODE, 0;
+		}
+	}
+	return;
+
+// S_Strand <swordfish>, <percent of damage it takes>, <elite>: at low tide it can't move and takes more damage.
+S_Strand:
+	if (getarg(2))
+		return;
+	.@mode = getmonsterinfo(.Stranded, MOB_MODE);
+	if (!$@TideHigh && getarg(1) == 100) {
+		unitstopwalk getarg(0), USW_FORCE_STOP;
+		setunitdata getarg(0), UMOB_DAMAGETAKEN, .StrandedTakes;
+		setunitdata getarg(0), UMOB_MODE, .@mode & ~MD_CANMOVE;
+		setunitname getarg(0), "Stranded " + getmonsterinfo(.Stranded, MOB_NAME);
+	} else if ($@TideHigh && getarg(1) == .StrandedTakes) {
+		setunitdata getarg(0), UMOB_DAMAGETAKEN, 100;
+		setunitdata getarg(0), UMOB_MODE, .@mode;
+		setunitname getarg(0), getmonsterinfo(.Stranded, MOB_NAME);
+	}
+	return;
+}
+
+// F_TideLine: the tide and when it turns, for whoever on the coast is asked.
+function	script	F_TideLine	{
+	return "The tide's " + ($@TideHigh ? "in" : "out") + ". It turns in " + ($@TideLeft < 60 ? "less than a minute" :
+		"about " + ($@TideLeft / 60) + " minute" + ($@TideLeft < 120 ? "" : "s")) + ".";
+}
+
+// Five wrecks to search at low tide, once each per tide and character. A3Salvage is the last tide a character searched
+// one in, and A3Searched has a bit for each it searched. The fourth has the ferry's sail in it (93014).
+-	script	TideWreck	-1,{
+	.@k = atoi(replacestr(strnpcinfo(2), "tw", ""));
+	if ($@TideHigh) {
+		dispbottom "Only the top of a mast shows. The rest is under the water until the tide goes out.", 0x88CCFF;
+		end;
+	}
+	if (.@k == 3 && checkquest(93014) == 1 && @tidesail != $@TideTurn) {
+		mes "[Wreck]";
+		mes "^777777There's a sail in here, a big one, folded by somebody who knew how. It's heavy enough that you " +
+			"won't be warping anywhere with it.^000000";
+		mes "^777777The tide turns in " + ($@TideLeft / 60) + " min " + ($@TideLeft % 60) + " sec.^000000";
+		next;
+		if (select("Take the sail:Leave it") == 1) {
+			if ($@TideHigh) {
+				mes "[Wreck]";
+				mes "^777777The water's already over it.^000000";
+				close;
+			}
+			@tidesail = $@TideTurn;
+			close2;
+			dispbottom "Get the sail to Tidewatcher Aldous, in the northwest, before the water's back.", 0x88CCFF;
+		}
+		end;
+	}
+	if (A3Salvage == $@TideTurn && A3Searched & 1 << .@k) {
+		dispbottom "You've been through this one. The next tide will bring something new in.", 0x88CCFF;
+		end;
+	}
+	if (!callfunc("F_QuestRoom")) {
+		dispbottom "You're carrying too much to take anything out of here.", 0x88CCFF;
+		end;
+	}
+	progressbar "88CCFF", 4;
+	if ($@TideHigh || (A3Salvage == $@TideTurn && A3Searched & 1 << .@k))
+		end;
+	if (A3Salvage != $@TideTurn) {
+		A3Salvage = $@TideTurn;
+		A3Searched = 0;
+	}
+	A3Searched |= 1 << .@k;
+	getitem 60417, 3;	// Stormtide Pearl
+	getitem 60418, 3;	// Stormkelp
+	getitem 60419, 1;	// Tidestone
+	if (!rand(20))
+		getitem 60024, 1;	// Gold Key
+	end;
+
+OnPCLoadMapEvent:
+	// The template sees every warp, and the sail doesn't come along.
+	if (strnpcinfo(2) == "" && @tidesail) {
+		@tidesail = 0;
+		dispbottom "The sail was too heavy to bring. It's back in the wreck.", 0x88CCFF;
+	}
+	end;
+}
+a3_tide02,210,60,4	duplicate(TideWreck)	Wreck#tw0	4_WOODPILE
+a3_tide02,264,180,4	duplicate(TideWreck)	Wreck#tw1	4_WOODPILE
+a3_tide02,167,170,4	duplicate(TideWreck)	Wreck#tw2	4_WOODPILE
+a3_tide02,320,250,4	duplicate(TideWreck)	Wreck#tw3	4_WOODPILE
+a3_tide02,230,328,4	duplicate(TideWreck)	Wreck#tw4	4_WOODPILE
+
+// The three rocks the Brine Sirens sing from (The Drowning Song, 93010, act3_side.txt), bits in A3Perches. At high tide
+// they're sitting on them.
+-	script	SirenPerch	-1,{
+	.@k = atoi(replacestr(strnpcinfo(2), "sp", ""));
+	if (checkquest(93010) != 1 || A3Perches & 1 << .@k) {
+		dispbottom A3Perches & 1 << .@k ? "What's left of a rock. Nobody's going to sit on that." :
+			"A flat rock, worn smooth on top, as if somebody sits here every night.", 0x88CCFF;
+		end;
+	}
+	if ($@TideHigh) {
+		dispbottom "The water's up to the top of the rock, and something in it hums at you. Wait for low tide.",
+			0x88CCFF;
+		end;
+	}
+	progressbar "88CCFF", 6;
+	if ($@TideHigh || A3Perches & 1 << .@k)
+		end;
+	A3Perches |= 1 << .@k;
+	questinfo_refresh;
+	specialeffect EF_HEAVENSDRIVE;
+	dispbottom "You get your shoulder under it, and it goes over and breaks. " + callfunc("F_BitCount", A3Perches) +
+		" of 3.", 0x88CCFF;
+	if (A3Perches != 7)
+		dispbottom "Still standing: " + callfunc("F_PiecesLeft", 93010) + ".", 0x88CCFF;
+	end;
+
+OnInit:
+	if (strnpcinfo(2) != "")
+		questinfo QTYPE_CLICKME, QMARK_PURPLE,
+			"checkquest(93010) == 1 && !(A3Perches & " + (1 << atoi(replacestr(strnpcinfo(2), "sp", ""))) + ")";
+	end;
+}
+a3_tide02,59,240,4	duplicate(SirenPerch)	Singing Rock#sp0	4_RUNESTONE
+a3_tide02,200,300,4	duplicate(SirenPerch)	Singing Rock#sp1	4_RUNESTONE
+a3_tide02,250,118,4	duplicate(SirenPerch)	Singing Rock#sp2	4_RUNESTONE
+
+//===== The Coral Sanctum ====================================
+// Four bells, one to a hall, each of which does something for whoever's near it and then has to rest. Rung one after
+// another in the right order within .SongFor seconds, they shut the Gorgon Matriarch's eyes for .ShutFor: no petrifying
+// gaze, and she takes more damage. The order ($@SongOrder) is new after each time she falls. Tide Oracles hum a part of
+// it when they die (F_TideKill): A3Song is the song a character has been hearing ($@SongId), and A3SongHeard has a bit
+// for each part, first which bell begins it and then what follows each of the first three.
+-	script	SanctumSong	-1,{
+OnInit:
+	.Map$ = "a3_shrine";
+	setarray $@BellName$, "Slumber Bell", "Calling Bell", "Clear Bell", "Quick Bell";
+	setarray $@BellDoes$, "puts the monsters around it to sleep for 8 seconds",
+		"brings up to 12 monsters out of its hall to whoever rang it",
+		"cures everyone around it of stone, and keeps them from being turned to stone for 5 minutes",
+		"gives everyone around it 15% faster attacks and 15% shorter skill delays for 90 seconds";
+	.Range = 14;
+	.Rests = 120;
+	.SongFor = 300;
+	.ShutFor = 300;
+	.ShutTakes = 130;	// percent of the damage the Matriarch takes with her eyes shut
+	.GazeEvery = 20;
+	callsub S_NewSong;
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	if (!getmapusers(.Map$))
+		end;
+	.Now = gettimetick(2);
+	if (.Shut && .Now >= .Shut) {
+		.Shut = 0;
+		mapannounce .Map$, "The last of the song dies away. In the far corner, the Matriarch opens her eyes.", bc_map,
+			0xCC99FF;
+	}
+	callsub S_Gaze;
+	end;
+
+// OnRing: $@BellRung was rung by $@BellRinger.
+OnRing:
+	.Now = gettimetick(2);
+	.@k = $@BellRung;
+	$@BellNext[.@k] = .Now + .Rests;
+	specialeffect EF_HOLYHIT, AREA, $@BellName$[.@k] + "#sb" + .@k;
+	soundeffectall "se_prtchbell_02.wav", 0, .Map$, $@BellX[.@k] - 20, $@BellY[.@k] - 20, $@BellX[.@k] + 20,
+		$@BellY[.@k] + 20;
+	callsub S_Effect, .@k;
+	if (.Shut)
+		end;
+	if ($@SongAt && .Now > .SongEnds)
+		$@SongAt = 0;
+	if (.@k != $@SongOrder[$@SongAt]) {
+		// A wrong bell may still be the first one of a new try.
+		$@SongAt = .@k == $@SongOrder[0];
+		if (!$@SongAt) {
+			mapannounce .Map$, "The " + $@BellName$[.@k] + " rings, and the notes clash. The halls go quiet again.",
+				bc_map, 0xCC99FF;
+			end;
+		}
+	} else {
+		$@SongAt++;
+	}
+	if ($@SongAt == 1)
+		.SongEnds = .Now + .SongFor;
+	if ($@SongAt < 4) {
+		.@left = (.SongEnds - .Now + 59) / 60;
+		mapannounce .Map$, "The " + $@BellName$[.@k] + " rings, and the note stays in the air: " + $@SongAt +
+			" of 4. The song has " + .@left + " minute" + (.@left == 1 ? "" : "s") + " left in it.", bc_map, 0xCC99FF;
+		end;
+	}
+	$@SongAt = 0;
+	.Shut = .Now + .ShutFor;
+	mapannounce .Map$, "The four bells answer each other. In the far corner, the Gorgon Matriarch's eyes fall shut.",
+		bc_map, 0xCC99FF;
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		attachrid .@aids[.@i];
+		if (checkquest(93015) == 1 && !A3Pilot) {
+			A3Pilot = true;
+			questinfo_refresh;
+			dispbottom "Somewhere by the front steps, an old man laughs out loud. Go and see Tobiah.", 0xCC99FF;
+		}
+		detachrid;
+	}
+	end;
+
+// OnFallen: the Matriarch has been killed.
+OnFallen:
+	.Shut = 0;
+	callsub S_NewSong;
+	mapannounce .Map$, "The Gorgon Matriarch falls, and the bells forget their song. There'll be a new one.", bc_map,
+		0xCC99FF;
+	end;
+
+S_NewSong:
+	setarray $@SongOrder, 0, 1, 2, 3;
+	for (.@i = 3; .@i > 0; .@i--) {
+		.@j = rand(.@i + 1);
+		.@was = $@SongOrder[.@i];
+		$@SongOrder[.@i] = $@SongOrder[.@j];
+		$@SongOrder[.@j] = .@was;
+	}
+	$@SongAt = 0;
+	$@SongId = gettimetick(2);
+	return;
+
+// S_Effect <bell>: what the bell does for whoever is near.
+S_Effect:
+	.@k = getarg(0);
+	.@range = .@k == 1 ? 30 : .Range;
+	.@n = getareaunits(.@k < 2 ? BL_MOB : BL_PC, .Map$, $@BellX[.@k] - .@range, $@BellY[.@k] - .@range,
+		$@BellX[.@k] + .@range, $@BellY[.@k] + .@range, .@ids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (.@k < 2) {
+			getunitdata .@ids[.@i], .@mob;
+			if (.@mob[UMOB_HP] <= 0 || .@mob[UMOB_MOBID] == 31548)
+				continue;
+			if (!.@k) {
+				sc_start SC_SLEEP, 8000, 0, 10000, SCSTART_NORATEDEF | SCSTART_NOTICKDEF, .@ids[.@i];
+			} else if (!.@mob[UMOB_TARGETID] && .@came < 12) {
+				.@came++;
+				unitwarp .@ids[.@i], .Map$, $@BellX[1] + rand(-4, 4), $@BellY[1] + rand(-4, 4);
+				unitattack .@ids[.@i], $@BellRinger;
+			}
+			continue;
+		}
+		if (isdead(.@ids[.@i]))
+			continue;
+		attachrid .@ids[.@i];
+		if (.@k == 2) {
+			sc_end SC_STONEWAIT;
+			sc_end SC_STONE;
+			bonus_script "{ bonus2 bResEff,Eff_Stone,10000; }", 300, 1 | 8 | 1024, 1;
+			dispbottom "The Clear Bell's note settles behind your eyes. Stone won't take you for 5 minutes.", 0xCC99FF;
+		} else {
+			bonus_script "{ bonus bAspdRate,15; bonus bDelayrate,-15; }", 90, 1 | 8 | 1024, 1;
+			dispbottom "The Quick Bell gets into your hands and feet.", 0xCC99FF;
+		}
+		detachrid;
+	}
+	return;
+
+// S_Gaze: with her eyes open and a fight on, the Matriarch looks at whoever's close every .GazeEvery seconds, 3 seconds
+// after a warning.
+S_Gaze:
+	.@boss = callfunc("F_Boss", .Map$, 31548);
+	if (!.@boss)
+		return;
+	getunitdata .@boss, .@mob;
+	if (.@mob[UMOB_HP] <= 0)
+		return;
+	.@takes = .Shut ? .ShutTakes : 100;
+	if (.@mob[UMOB_DAMAGETAKEN] != .@takes)
+		setunitdata .@boss, UMOB_DAMAGETAKEN, .@takes;
+	if (.Shut || !.@mob[UMOB_TARGETID]) {
+		.Gaze = 0;
+		return;
+	}
+	if (++.Gaze == .GazeEvery - 3) {
+		unittalk .@boss, "Look at me.", bc_area;
+		areaannounce .Map$, .@mob[UMOB_X] - 16, .@mob[UMOB_Y] - 16, .@mob[UMOB_X] + 16, .@mob[UMOB_Y] + 16,
+			"The Matriarch's eyelids lift. Get ten steps away from her!", bc_area, 0xCC99FF;
+		return;
+	}
+	if (.Gaze < .GazeEvery)
+		return;
+	.Gaze = 0;
+	.@n = getareaunits(BL_PC, .Map$, .@mob[UMOB_X] - 9, .@mob[UMOB_Y] - 9, .@mob[UMOB_X] + 9, .@mob[UMOB_Y] + 9,
+		.@aids);
+	for (.@i = 0; .@i < .@n; .@i++)
+		if (!isdead(.@aids[.@i]))
+			sc_start SC_STONEWAIT, 5000, 0, 10000, SCSTART_NOTICKDEF, .@aids[.@i];	// what stone resistance and MDEF stop
+	return;
+}
+
+-	script	SanctumBell	-1,{
+	.@k = atoi(replacestr(strnpcinfo(2), "sb", ""));
+	.@rests = $@BellNext[.@k] - gettimetick(2);
+	mes "[" + $@BellName$[.@k] + "]";
+	mes "^777777Ringing it " + $@BellDoes$[.@k] + ". Four bells rung in the right order, one after another inside " +
+		"5 minutes, shut the Matriarch's eyes.^000000";
+	if (A3Song != $@SongId || !A3SongHeard) {
+		mes "^777777You haven't heard any of the song yet. The Tide Oracles hum it when they die.^000000";
+	} else {
+		if (A3SongHeard & 1)
+			mes "The song begins with the ^0000FF" + $@BellName$[$@SongOrder[0]] + "^000000.";
+		for (.@i = 1; .@i < 4; .@i++)
+			if (A3SongHeard & 1 << .@i)
+				mes "After the ^0000FF" + $@BellName$[$@SongOrder[.@i - 1]] + "^000000 comes the ^0000FF" +
+					$@BellName$[$@SongOrder[.@i]] + "^000000.";
+	}
+	if (.@rests > 0) {
+		mes "^777777It's still humming from the last time. Give it " + .@rests + " seconds.^000000";
+		close;
+	}
+	next;
+	if (select("Ring the bell:Leave it") == 2)
+		close;
+	close2;
+	if ($@BellNext[.@k] > gettimetick(2))
+		end;	// somebody else rang it meanwhile
+	$@BellRung = .@k;
+	$@BellRinger = getcharid(3);
+	donpcevent "SanctumSong::OnRing";
+	end;
+
+OnInit:
+	if (strnpcinfo(2) != "") {
+		.@k = atoi(replacestr(strnpcinfo(2), "sb", ""));
+		getmapxy .@m$, $@BellX[.@k], $@BellY[.@k], BL_NPC, strnpcinfo(3);
+	}
+	end;
+}
+a3_shrine,95,150,4	duplicate(SanctumBell)	Slumber Bell#sb0	4_ENERGY_BLUE
+a3_shrine,130,100,4	duplicate(SanctumBell)	Calling Bell#sb1	4_ENERGY_RED
+a3_shrine,222,140,4	duplicate(SanctumBell)	Clear Bell#sb2	4_ENERGY_WHITE
+a3_shrine,185,240,4	duplicate(SanctumBell)	Quick Bell#sb3	4_ENERGY_YELLOW
+
+// F_TideKill (a kill hook, killhook.txt): one Tide Oracle in five hums a part of the Sanctum's song that its killer and
+// their party haven't heard, and the Matriarch's death ends the song.
+function	script	F_TideKill	{
+	if (strcharinfo(3) != "a3_shrine")
+		return;
+	if (getarg(0) == 31548)
+		donpcevent "SanctumSong::OnFallen";
+	if (getarg(0) != 31546 || rand(5))
+		return;
+	copyarray .@aids, getarg(4), getarg(5);
+	for (.@i = 0; .@i < getarg(5); .@i++) {
+		attachrid .@aids[.@i];
+		if (A3Song != $@SongId) {
+			A3Song = $@SongId;
+			A3SongHeard = 0;
+		}
+		if (A3SongHeard == 15)
+			continue;
+		do {
+			.@part = rand(4);
+		} while (A3SongHeard & 1 << .@part);
+		A3SongHeard |= 1 << .@part;
+		dispbottom "The Tide Oracle hums as it goes under. " + (.@part ? "After the " +
+			$@BellName$[$@SongOrder[.@part - 1]] + " comes the " + $@BellName$[$@SongOrder[.@part]] :
+			"The song begins with the " + $@BellName$[$@SongOrder[0]]) + ".", 0xCC99FF;
+		if (callfunc("F_BitCount", A3SongHeard) == 3)
+			dispbottom "That's enough to work out the whole song. Any of the bells will remind you.", 0xCC99FF;
+	}
+	return;
+}
+
+//===== The Last Ferry =======================================
+// Hesper ran the last ferry out of Saltmere the night the sea came back, and wants her boat mended: eleven people are
+// waiting for her on the far side. The Last Ferry (93012) ends with it mended, and its three parts can be done in any
+// order: Sound Wood (93013, A3Planks has a bit for each ring tree cut clean of rot), Ahead of the Tide (93014, the sail
+// from the fourth wreck, TideWreck, brought to Tidewatcher Aldous before the tide turns) and The Blind Pilot (93015,
+// A3Pilot once he has heard the Sanctum's song). A3Ferry lets those who finish ride it between its landings.
+function	script	F_FerryPlank	{
+	if (checkquest(93013) != 1 || A3Planks & 1 << getarg(0))
+		return;
+	.@n = callfunc("F_BitCount", A3Planks);
+	if (.@n >= 3)
+		return;
+	A3Planks |= 1 << getarg(0);
+	questinfo_refresh;
+	dispbottom "Behind the rot there's a plank's worth of white wood. " + (.@n + 1) + " of 3" +
+		(.@n == 2 ? ". Take them to Hesper." : ", and the next has to come from another tree."), 0x99DDBB;
+	return;
+}
+
+// F_FerrySail: Tidewatcher Aldous, brought the ferry's sail (act3_side.txt).
+function	script	F_FerrySail	{
+	if (@tidesail != $@TideTurn) {
+		@tidesail = 0;
+		mes "What's that you've got, a sail? The tide's turned on you. Let go of it before it pulls you in. It'll be back " +
+			"in the same wreck when the water goes out. Things here always are.";
+		close;
+	}
+	if (!callfunc("F_QuestRoom")) {
+		mes "Put that down before you fall down. You're carrying too much. Make some room, and be quick, the tide " +
+			"won't wait.";
+		close;
+	}
+	@tidesail = 0;
+	completequest 93014;
+	mes "That's the Saltmere ferry's sail. I'd know that patch anywhere. Who sent you for this?";
+	mes "Hesper? Is that what she told you, eleven on the rocks?";
+	mes "I was in the boat that took them off. Eleven, all well, that same night. The youngest has a bakery in " +
+		"Vinehaven now. They said the ferrywoman saw them safe and then turned around, for some old blind man who " +
+		"wouldn't leave his house. That was the last anybody saw of her.";
+	mes "I'll see the sail gets there. You think about what you're going to say.";
+	getexp 3600000, 2900000;
+	Zeny += 100000;
+	getitem 60006, 8;	// Shard Dust
+	getitem 60003, 2;	// Ascension Shard
+	close;
+}
+
+a3_tide01,235,292,4	script	Hesper	4_F_CAPEGIRL,{
+	mes "[Hesper]";
+	if (checkquest(90404) != 2) {
+		mes "Ferry's not running. Mind the edge, it's not where it was yesterday.";
+		close;
+	}
+	if (checkquest(93012) == 2) {
+		mes "Not late at all.";
+		close;
+	}
+	if (checkquest(93012) == -1) {
+		mes "You've got arms and legs and you're not trying to bite me. That'll do. I'm Hesper. I run the Saltmere " +
+			"ferry, only it's in pieces, and I've eleven people waiting on the far side.";
+		mes "^777777Her coat is dripping. It hasn't rained.^000000";
+		next;
+		mes "[Hesper]";
+		mes "The night the sea came back I took the last load over and told them I'd be straight back. That was, " +
+			"what. A while ago. They'll be cold. They'll be hungry, and there's a little lad with them who gets " +
+			"seasick standing on a dock.";
+		mes "So. I need planks, I need my sail, and I need my pilot. I don't mind which comes first.";
+		mes "^777777(" + callfunc("F_PowerLine", 125, 140) + ")^000000";
+		next;
+		if (select("I'll help:Not now") == 2)
+			close;
+		for (.@i = 93012; .@i <= 93015; .@i++)
+			setquest .@i;
+		callsub S_Needs;
+		close;
+	}
+	if (checkquest(93013) == 1 && callfunc("F_BitCount", A3Planks) >= 3) {
+		if (!callfunc("F_QuestRoom")) {
+			mes "I'd pay you, but where would you put it? Go and make some room.";
+			close;
+		}
+		completequest 93013;
+		mes "Look at that. White all the way through. You'd never think it, from the outside of them.";
+		mes "^777777She runs her thumb down the grain. It leaves the plank wet.^000000";
+		getexp 3600000, 2900000;
+		Zeny += 100000;
+		getitem 60006, 8;	// Shard Dust
+		getitem 60003, 2;	// Ascension Shard
+		close;
+	}
+	if (checkquest(93013) != 2 || checkquest(93014) != 2 || checkquest(93015) != 2) {
+		callsub S_Needs;
+		close;
+	}
+	mes "She floats! Tobiah's been over every inch of her with his hands and found nothing to complain about, and " +
+		"believe me, he looked.";
+	mes "Right. Eleven people. If I go now I can be there before it's properly dark.";
+	next;
+	setarray .@id, 60005, 60024, $@AlbBook[0];	// Radiant Shard, Gold Key, Album Page
+	setarray .@amount, 3, 1, 1;
+	.@id[3] = callfunc("F_SideGear", 0, true);
+	.@amount[3] = 1;
+	if (!checkweight2(.@id, .@amount)) {
+		mes "[Hesper]";
+		mes "Only I've something for you first, and you've no room for it. Go on, I'll wait. I'm good at it.";
+		close;
+	}
+	.@choice = select("They're safe, Hesper. They have been for years.:Go on, then. Safe crossing.");
+	completequest 93012;
+	A3Ferry = true;
+	callfunc "F_SideGear", 4;
+	for (.@i = 0; .@i < 3; .@i++)
+		getitem .@id[.@i], .@amount[.@i];
+	getexp 7200000, 5800000;
+	Zeny += 250000;
+	callfunc "F_AreaLegacy", "#TideLegacy", 1, 350, "The Last Ferry";
+	mes "[Hesper]";
+	if (.@choice == 1) {
+		mes "...All of them?";
+		mes "^777777You tell her about the boat from Vinehaven, and the bakery. She listens to the part about the " +
+			"bakery twice.^000000";
+		mes "He threw up on my boots, you know. The whole way over. A bakery.";
+		mes "Then I'm not late. I thought I was so late.";
+	} else {
+		mes "I'll give them your best. If the little lad's sick on my boots again, I'm sending you the bill.";
+	}
+	next;
+	mes "^777777She steps down into the ferry and puts her hand on the tiller, and there's nobody at the tiller. " +
+		"The boat goes out without a sound, and stops at the edge of the dark, and comes back.^000000";
+	mes "^777777There's an old man in the bow, with his face turned to the water. A coat is folded on the bench " +
+		"behind him. It's dry.^000000";
+	next;
+	mes "[Blind Tobiah]";
+	mes "She came back for me, that night. Nobody else would have. It's my turn to drive, I think. Where do you want " +
+		"to go?";
+	mes "^777777(The gear she left you is unidentified: a Magnifier shows its bonuses. From now on, the last ferry " +
+		"takes you between its landings all over the Tidefall.)^000000";
+	close2;
+	callfunc "F_FerrySeen", "a3_tide01";
+	end;
+
+// S_Needs: what the ferry is still missing.
+S_Needs:
+	mes "[Hesper]";
+	if (checkquest(93013) == 1)
+		mes "^0000FFPlanks^000000. Every tree out on the rings has good wood in it, behind the rot. Wait till one's " +
+			"gone red, cut the rot out, and there's your plank. Three, from three different trees. You have " +
+			callfunc("F_BitCount", A3Planks) + ".";
+	if (checkquest(93014) == 1)
+		mes "^0000FFMy sail^000000. It's in a wreck in the east of the Stormtide Coast. You can only get at it at low " +
+			"tide, it's too heavy to warp with, and it has to be up at Tidewatcher Aldous's before the water comes " +
+			"back. So don't stop to look at crabs.";
+	if (checkquest(93015) == 1)
+		mes "^0000FFMy pilot^000000. Tobiah. Blind as a boot, best on the water. He's got himself into the Coral " +
+			"Sanctum, down the Sunken Stair. " + (checkquest(93011) == 2 ? "" : "Aldous on the coast knows how to " +
+			"open the door. ") + "Tell him I'm waiting.";
+	return;
+
+OnInit:
+	// She gives all four at once, and the Acts page looks for each one's marker (deploy/acts/build.py).
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90404) == 2 && checkquest(93012) == -1 && " +
+		"checkquest(93013) == -1 && checkquest(93014) == -1 && checkquest(93015) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(93013) == 1 && F_BitCount(A3Planks) >= 3";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW,
+		"checkquest(93012) == 1 && checkquest(93013) == 2 && checkquest(93014) == 2 && checkquest(93015) == 2";
+	end;
+}
+
+a3_shrine,60,39,4	script	Blind Tobiah	4_M_OLDFRIAR,{
+	mes "[Blind Tobiah]";
+	if (checkquest(93015) != 1) {
+		mes "Four bells in this place, one to a hall, and every one of them's good for something. Ring them in the " +
+			"right order and she shuts her eyes, her in the far corner. The Tide Oracles know the order. They can't " +
+			"help humming it when they go.";
+		close;
+	}
+	if (!A3Pilot) {
+		mes "Hesper sent you? Is she still... Of course she is. Oh, that woman.";
+		mes "I can't see my way out of here, and I can't hear it either, not with these halls muttering. But when all " +
+			"four bells ring in the right order, the whole place goes quiet, and I can hear the sea at the door.";
+		mes "The Tide Oracles hum the order when they die, a bit at a time. Any bell will remind you what you've " +
+			"heard. Four bells inside 5 minutes. I'll be listening.";
+		close;
+	}
+	if (!callfunc("F_QuestRoom")) {
+		mes "You're puffing like a man with too much in his bag. Put some of it away, and then I've something for you.";
+		close;
+	}
+	completequest 93015;
+	mes "There it is! There's the sea. Twenty paces and a bit to the left. I could kiss you.";
+	mes "She'd got her eleven over, you know. She could have stayed. She turned that boat around in the worst of it, " +
+		"because somebody told her I was still in my kitchen.";
+	mes "I've never known how to tell her we didn't make it. You'll know better than me. Go on. I'll find my own way " +
+		"to the boat.";
+	getexp 3600000, 2900000;
+	Zeny += 100000;
+	getitem 60006, 8;	// Shard Dust
+	getitem 60005, 1;	// Radiant Shard
+	close;
+
+OnInit:
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(93015) == 1 && A3Pilot";
+	end;
+}
+
+// The ferry's landings, for characters who have finished The Last Ferry.
+-	script	FerryLanding	-1,{
+	.@at = atoi(replacestr(strnpcinfo(2), "fl", ""));
+	mes "[Blind Tobiah]";
+	mes "Mind the coat. Where to?";
+	next;
+	for (.@i = 0; .@i < getarraysize(.Name$); .@i++) {
+		if (.@i == .@at)
+			continue;
+		.@to[getarraysize(.@to)] = .@i;
+		.@menu$[getarraysize(.@menu$)] = .Name$[.@i];
+	}
+	.@to[getarraysize(.@to)] = -1;
+	.@menu$[getarraysize(.@menu$)] = "Nowhere";
+	.@i = .@to[select(implode(.@menu$, ":")) - 1];
+	if (.@i < 0)
+		close;
+	close2;
+	warp .Map$[.@i], .X[.@i], .Y[.@i] - 3;
+	end;
+
+OnInit:
+	setarray .Name$, "Rotmire Mangrove - north bank", "Rotmire Mangrove - south bank", "Rotmire Mangrove - west bank",
+		"Rotmire Mangrove - east bank", "Stormtide Coast - northwest", "Stormtide Coast - east",
+		"Stormtide Coast - southwest", "Coral Sanctum - front steps", "Coral Sanctum - north hall";
+	if (strnpcinfo(2) == "")
+		end;
+	cloakonnpc strnpcinfo(3);
+	.@k = atoi(replacestr(strnpcinfo(2), "fl", ""));
+	getmapxy .Map$[.@k], .X[.@k], .Y[.@k], BL_NPC, strnpcinfo(3);
+	end;
+
+OnPCLoadMapEvent:
+	if (strnpcinfo(2) == "" && A3Ferry)
+		callfunc "F_FerrySeen", strcharinfo(3);
+	end;
+}
+
+// F_FerrySeen <map>: shows the attached player the ferry at that map's landings, instead of whoever waited for it.
+function	script	F_FerrySeen	{
+	.@first = inarray(getvariableofnpc(.Map$, "FerryLanding"), getarg(0));
+	if (.@first < 0)
+		return;
+	for (.@i = .@first; getvariableofnpc(.Map$[.@i], "FerryLanding") == getarg(0); .@i++)
+		cloakoffnpcself "The Last Ferry#fl" + .@i;
+	if (getarg(0) == "a3_tide01")
+		cloakonnpcself "Hesper";
+	if (getarg(0) == "a3_shrine")
+		cloakonnpcself "Blind Tobiah";
+	return;
+}
+a3_tide01,230,300,4	duplicate(FerryLanding)	The Last Ferry#fl0	4_M_OLDFRIAR
+a3_tide01,200,130,4	duplicate(FerryLanding)	The Last Ferry#fl1	4_M_OLDFRIAR
+a3_tide01,75,230,4	duplicate(FerryLanding)	The Last Ferry#fl2	4_M_OLDFRIAR
+a3_tide01,331,150,4	duplicate(FerryLanding)	The Last Ferry#fl3	4_M_OLDFRIAR
+a3_tide02,103,320,4	duplicate(FerryLanding)	The Last Ferry#fl4	4_M_OLDFRIAR
+a3_tide02,340,300,4	duplicate(FerryLanding)	The Last Ferry#fl5	4_M_OLDFRIAR
+a3_tide02,100,60,4	duplicate(FerryLanding)	The Last Ferry#fl6	4_M_OLDFRIAR
+a3_shrine,50,44,4	duplicate(FerryLanding)	The Last Ferry#fl7	4_M_OLDFRIAR
+a3_shrine,165,230,4	duplicate(FerryLanding)	The Last Ferry#fl8	4_M_OLDFRIAR

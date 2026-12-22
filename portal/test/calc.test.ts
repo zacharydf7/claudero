@@ -549,7 +549,7 @@ test("windowMisses_ShouldNameOnlyTheKnownSlowClasses_WhenGivenTheInvestedBenchma
   const slow = benchmarks.filter((b) => b.kind === "invested" && windowMisses("invested", b.power).length)
     .map((b) => `${b.band} ${b.job}`).sort();
   // Each is inside the window once it wears a unique (PROGRESSION.md, phase 2).
-  assert.deepEqual(slow, ["act4 Priest", "act5 Priest", "act5 Sage", "tidefall Sorcerer"]);
+  assert.deepEqual(slow, ["act4 Priest", "act5 Priest", "act5 Sage"]);
 });
 
 test("middleSeconds_ShouldGiveTheMedianClass_WhenGivenAnOddOrEvenNumberOfClasses", () => {

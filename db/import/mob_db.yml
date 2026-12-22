@@ -26237,7 +26237,7 @@ Body:
     Int: 78
     Dex: 189
     Luk: 78
-    AttackRange: 9
+    AttackRange: 1
     SkillRange: 10
     ChaseRange: 12
     Size: Large
@@ -26614,9 +26614,9 @@ Body:
     AegisName: A3_MANGROVE_DRYAD
     Name: Mangrove Dryad
     Level: 127
-    Hp: 110900
-    BaseExp: 15750
-    JobExp: 20310
+    Hp: 170000
+    BaseExp: 13940
+    JobExp: 17940
     Attack: 1486
     Attack2: 344
     Defense: 142
@@ -26641,23 +26641,23 @@ Body:
     Ai: 05
     Drops:
       - Item: Bog_Venom
-        Rate: 5000
+        Rate: 3000
       - Item: Rotmire_Peat
-        Rate: 2000
-      - Item: Gold_Chest_Key
-        Rate: 1500
-      - Item: Old_Violet_Box
+        Rate: 800
+      - Item: Tidestone
         Rate: 300
+      - Item: Old_Violet_Box
+        Rate: 15
       - Item: Oridecon
-        Rate: 500
+        Rate: 25
       - Item: Smokepowder_Mantle
-        Rate: 100
+        Rate: 5
       - Item: Crowcall_Foxtail
-        Rate: 100
+        Rate: 5
       - Item: Thread_of_Parting
-        Rate: 100
+        Rate: 5
       - Item: Understudys_Knife
-        Rate: 100
+        Rate: 5
       - Item: Mangrove_Dryad_Card
         Rate: 1
         StealProtected: true
@@ -26768,9 +26768,9 @@ Body:
     AegisName: A3_STORMCALLER_SQUID
     Name: Stormcaller Squid
     Level: 132
-    Hp: 98900
-    BaseExp: 23600
-    JobExp: 30380
+    Hp: 200000
+    BaseExp: 17000
+    JobExp: 21870
     Attack: 1684
     Attack2: 727
     Defense: 185
@@ -26795,29 +26795,29 @@ Body:
     Ai: 05
     Drops:
       - Item: Stormtide_Pearl
-        Rate: 5000
+        Rate: 3000
       - Item: Stormkelp
-        Rate: 2000
-      - Item: Gold_Chest_Key
-        Rate: 1500
-      - Item: Old_Violet_Box
+        Rate: 800
+      - Item: Tidestone
         Rate: 300
+      - Item: Old_Violet_Box
+        Rate: 15
       - Item: Oridecon
-        Rate: 500
+        Rate: 25
       - Item: Mourners_Rosary
-        Rate: 100
+        Rate: 5
       - Item: Daybreak_Codex
-        Rate: 100
+        Rate: 5
       - Item: Moonrise_Sandals
-        Rate: 100
+        Rate: 5
       - Item: Carrotpatch_Cloak
-        Rate: 100
+        Rate: 5
       - Item: Stormcaller_Squid_Card
         Rate: 1
         StealProtected: true
   - Id: 31542
     AegisName: A3_OLD_IRONCLAW
-    Name: Old Ironclaw
+    Name: Ironclaw
     Level: 133
     Hp: 272600
     BaseExp: 33690
@@ -26863,12 +26863,12 @@ Body:
         Rate: 70
       - Item: Spendthrifts_Cap
         Rate: 70
-      - Item: Old_Ironclaw_Card
+      - Item: Ironclaw_Card
         Rate: 1
         StealProtected: true
   - Id: 31543
     AegisName: A3_WRECKMOTHER
-    Name: Wreckmother
+    Name: Keelbreaker
     Level: 134
     Hp: 749700
     BaseExp: 61330
@@ -26915,7 +26915,7 @@ Body:
         Rate: 150
       - Item: Last_Stand_Duster
         Rate: 150
-      - Item: Wreckmother_Card
+      - Item: Keelbreaker_Card
         Rate: 1
         StealProtected: true
   - Id: 31544

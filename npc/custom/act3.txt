@@ -336,45 +336,68 @@ a3_dun03,0,0	monster	Tide Elemental	31339,4
 a3_dun03,99,93,20,20	boss_monster	Drowned Tyrant	31021,1,300000,150000
 
 // The Rotmire Mangrove (125-129): the Deep Jungle rotted under the returning sea (db/import/mob_db.yml). Everything
-// in the Tidefall attacks on sight, and its maps are crowded. Mire Nepenthes spit poison and silence from range;
-// Bogback Toads strike with water and stun; Rotscale Nagas bite through armor with poison; Mangrove Lice come to their
-// own kind's aid, bite through armor and curse; and Bog Wraiths cast Cold Bolt and Frost Diver.
-a3_tide01,0,0	monster	Mire Nepenthes	31526,30
-a3_tide01,0,0	monster	Bogback Toad	31527,45
-a3_tide01,0,0	monster	Rotscale Naga	31528,30
-a3_tide01,0,0	monster	Mangrove Louse	31529,38
-a3_tide01,0,0	monster	Bog Wraith	31530,23
-// Its rares and boss: the Mangrove Dryad teleports away once it's hurt and spits poison and silence; Old Mudjaw
-// stuns, strikes with water and sheds Mangrove Lice when it's hurt; and the Drowned Banyan, the boss, casts Heaven's
-// Drive after a moment's warning and calls Mire Nepenthes.
-a3_tide01,0,0	boss_monster	Mangrove Dryad	31538,1,900000
-a3_tide01,0,0	boss_monster	Old Mudjaw	31539,1,600000
-a3_tide01,0,0	boss_monster	Drowned Banyan	31540,1,1350000,450000
+// in the Tidefall attacks on sight, and its maps are crowded. Bogback Toads, which strike with water and stun, and
+// Mangrove Lice, which bite through armor and curse, are everywhere. Three Rotscale Nagas, which bite through armor with
+// poison, keep each ring of roots (tidefall.txt), Mire Nepenthes poison and silence on the north and west banks, Bog
+// Wraiths cast Cold Bolt and Frost Diver on the south bank, and Mangrove Dryads, which spit poison and teleport away
+// once they're hurt, live on the east bank.
+a3_tide01,0,0	monster	Bogback Toad	31527,42
+a3_tide01,0,0	monster	Mangrove Louse	31529,40
+a3_tide01,299,315,11,11	monster	Rotscale Naga	31528,3,20000,10000
+a3_tide01,325,263,11,11	monster	Rotscale Naga	31528,3,20000,10000
+a3_tide01,281,251,11,11	monster	Rotscale Naga	31528,3,20000,10000
+a3_tide01,291,187,11,11	monster	Rotscale Naga	31528,3,20000,10000
+a3_tide01,290,106,11,11	monster	Rotscale Naga	31528,3,20000,10000
+a3_tide01,252,135,11,11	monster	Rotscale Naga	31528,3,20000,10000
+a3_tide01,252,221,11,11	monster	Rotscale Naga	31528,3,20000,10000
+a3_tide01,169,221,11,11	monster	Rotscale Naga	31528,3,20000,10000
+a3_tide01,158,280,11,11	monster	Rotscale Naga	31528,3,20000,10000
+a3_tide01,99,308,11,11	monster	Rotscale Naga	31528,3,20000,10000
+a3_tide01,119,246,11,11	monster	Rotscale Naga	31528,3,20000,10000
+a3_tide01,119,198,11,11	monster	Rotscale Naga	31528,3,20000,10000
+a3_tide01,121,133,11,11	monster	Rotscale Naga	31528,3,20000,10000
+a3_tide01,156,175,11,11	monster	Rotscale Naga	31528,3,20000,10000
+a3_tide01,193,194,11,11	monster	Rotscale Naga	31528,3,20000,10000
+a3_tide01,200,322,45,17	monster	Mire Nepenthes	31526,9,15000,10000
+a3_tide01,59,175,39,115	monster	Mire Nepenthes	31526,17,15000,10000
+a3_tide01,192,90,115,50	monster	Bog Wraith	31530,22,15000,10000
+a3_tide01,338,140,27,80	monster	Mangrove Dryad	31538,12,15000,10000
+// Old Mudjaw, on the south bank, stuns, strikes with water and sheds Mangrove Lice when it's hurt. The Drowned Banyan,
+// the boss, casts Heaven's Drive after a moment's warning and calls Mire Nepenthes. It stays under until enough rings
+// have rotted (tidefall.txt), so it's back soon after it falls.
+a3_tide01,192,85,100,40	boss_monster	Old Mudjaw	31539,1,600000
+a3_tide01,169,212	boss_monster	Drowned Banyan	31540,1,300000
 
-// The Stormtide Coast (130-134): the sea's creatures, come ashore. Tideborn Kaphas hunt in packs and strike through
-// armor; Brine Sirens cast Cold Bolt and put players to sleep from range; Reef Swordfish strike with
-// water; Drowned Bowmen shoot from afar; and Coralback Crabs, shelled hard, strike with water and stun.
-a3_tide02,0,0	monster	Tideborn Kapha	31531,40
-a3_tide02,0,0	monster	Brine Siren	31532,23
-a3_tide02,0,0	monster	Reef Swordfish	31533,30
-a3_tide02,0,0	monster	Drowned Bowman	31534,30
-a3_tide02,0,0	monster	Coralback Crab	31535,38
-// Its rares and boss: the Stormcaller Squid casts Jupitel Thunder and teleports away once it's hurt; Old Ironclaw
-// strikes through armor, stuns and calls Coralback Crabs when it's hurt; and Wreckmother, the boss, casts Storm Gust
-// after a long warning and calls Tideborn Kaphas.
-a3_tide02,0,0	boss_monster	Stormcaller Squid	31541,1,900000
-a3_tide02,0,0	boss_monster	Old Ironclaw	31542,1,600000
-a3_tide02,0,0	boss_monster	Wreckmother	31543,1,1350000,450000
+// The Stormtide Coast (130-134): the sea's creatures, come ashore. The tide (tidefall.txt) decides which of them are out.
+// At low tide it's Coralback Crabs, shelled hard, which strike with water and stun, Drowned Bowmen, who shoot from afar,
+// and Ironclaw, which strikes through armor, stuns and calls Coralback Crabs when it's hurt. At high tide it's Tideborn
+// Kaphas, which hunt in packs and strike through armor, Brine Sirens, which cast Cold Bolt and put players to sleep from
+// range, Stormcaller Squids, which strike with wind and teleport away once they're hurt, and Keelbreaker, the boss, who
+// casts Storm Gust after a long warning and calls Tideborn Kaphas. Reef Swordfish, which strike with water, hunt at high
+// tide and lie stranded at low tide.
+a3_tide02,0,0	monster	Coralback Crab	31535,75
+a3_tide02,0,0	monster	Tideborn Kapha	31531,75
+a3_tide02,0,0	monster	Reef Swordfish	31533,45,10000,10000
+a3_tide02,200,130,160,100	monster	Drowned Bowman	31534,45,10000,10000
+a3_tide02,250,270,110,80	monster	Brine Siren	31532,20,15000,10000
+a3_tide02,90,190,70,150	monster	Brine Siren	31532,14,15000,10000
+a3_tide02,230,150,130,90	monster	Stormcaller Squid	31541,14,15000,10000
+a3_tide02,0,0	boss_monster	Ironclaw	31542,1,600000
+a3_tide02,0,0	boss_monster	Keelbreaker	31543,1,1350000,450000
 
-// The Coral Sanctum (135-140): the temple the sea took back, and what it kept. Drowned Templars and Shrine Gorgons
-// come to their own kind's aid; Templars strike through armor and with water, and Gorgons curse and turn players to
-// stone; Tide Oracles cast Cold Bolt and silence from range; and Coral Colossi strike through armor, stun and turn
-// players to stone. The Gorgon Matriarch waits in the shrine's far corner, turns everyone around her to stone after a
-// moment's warning, and calls Shrine Gorgons when she's hurt.
-a3_shrine,0,0	monster	Drowned Templar	31544,40
-a3_shrine,0,0	monster	Shrine Gorgon	31545,36
-a3_shrine,0,0	monster	Tide Oracle	31546,30
-a3_shrine,0,0	monster	Coral Colossus	31547,30
+// The Coral Sanctum (135-140): the temple the sea took back, and what it kept. Drowned Templars, which strike through
+// armor and with water, and Shrine Gorgons, which curse and turn players to stone, are everywhere, and come to their own
+// kind's aid. Coral Colossi, which strike through armor, stun and turn players to stone, stand in the long nave and the
+// southern halls. Tide Oracles, who cast Cold Bolt and silence from range, keep the halls with the bells (tidefall.txt).
+// The Gorgon Matriarch waits in the shrine's far corner, turns whoever's close to stone unless the bells have shut her
+// eyes, and calls Shrine Gorgons when she's hurt.
+a3_shrine,0,0	monster	Drowned Templar	31544,44
+a3_shrine,0,0	monster	Shrine Gorgon	31545,40
+a3_shrine,130,150,25,85	monster	Coral Colossus	31547,18,15000,10000
+a3_shrine,190,55,45,30	monster	Coral Colossus	31547,8,15000,10000
+a3_shrine,95,150,28,40	monster	Tide Oracle	31546,9,15000,10000
+a3_shrine,200,130,35,55	monster	Tide Oracle	31546,9,15000,10000
+a3_shrine,180,230,40,30	monster	Tide Oracle	31546,9,15000,10000
 a3_shrine,240,232,4,4	boss_monster	The Gorgon Matriarch	31548,1,1800000,900000
 
 //===== Areas ================================================

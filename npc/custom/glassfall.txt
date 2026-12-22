@@ -9,16 +9,6 @@
 //= db/import/quest_db.yml. deploy/acts/build.py reads the questinfo lines for the portal's Acts page.
 //============================================================
 
-// F_GlassRise <boss>, <map>, <x>, <y>, <marker>: the boss comes up at the point, where the hidden NPC <marker> shows
-// it.
-function	script	F_GlassRise	{
-	callfunc "F_BossShow", getarg(0), getarg(1), getarg(2), getarg(3);
-	movenpc getarg(4), getarg(2), getarg(3);
-	specialeffect EF_HEAVENSDRIVE, AREA, getarg(4);
-	soundeffectall "earth_quake.wav", 0, getarg(1);
-	return;
-}
-
 //===== Glassrain Flats ======================================
 // The mirrors: the sun falls on the first, and each one passes it to another mirror or to one of six places. Monsters
 // where it ends are dazzled: they don't attack first and give more EXP, and Prism Moths keep flying in.
@@ -190,7 +180,7 @@ S_Maw:
 	if (.Under == .@maw) {
 		if ($@GlassLit != 6)
 			return;
-		callfunc "F_GlassRise", .@maw, .Map$, .X[6], .Y[6], "#gmaw";
+		callfunc "F_BossRise", .@maw, .Map$, .X[6], .Y[6], "#gmaw";
 		.Under = 0;
 		.Slip = 0;
 		mapannounce .Map$, "The sand boils in the light. Glassmaw is up!", bc_map, 0xFFCC44;
@@ -439,7 +429,7 @@ OnShatter:
 	$@GlassSerpent = .Under;
 	.Under = 0;
 	.Idle = 0;
-	callfunc "F_GlassRise", $@GlassSerpent, .Map$, .@x, .@y, "#gsburst";
+	callfunc "F_BossRise", $@GlassSerpent, .Map$, .@x, .@y, "#gsburst";
 	unitattack $@GlassSerpent, $@GlassBreaker;
 	mapannounce .Map$, "One spire too many. The Glasstorm Serpent is up!", bc_map, 0x88CCFF;
 	end;

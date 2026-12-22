@@ -5089,6 +5089,6 @@ OnWraithBlink:
             ('Damage taken from melee physical attacks -2% for each refine level', 'bonus bNearAtkDef,2*getrefine();')]),
         Piece(62058, 'Mending Shadow Shoes', 24367, 'They walk toward the wounded.', MENDING + [
             ('Damage taken from ranged physical attacks -2% for each refine level', 'bonus bLongAtkDef,2*getrefine();')]),
-    ], {3: [('Healing skills +10%, Max HP +5%, Damage taken from monsters -10%',
-             'bonus bHealPower,10; bonus bMaxHPrate,5; bonus2 bSubRace,RC_All,10;')]}),
+    ], {3: [('Healing skills +10%, Max HP +10%, Damage taken from monsters -10%',
+             'bonus bHealPower,10; bonus bMaxHPrate,10; bonus2 bSubRace,RC_All,10;')]}),
 ]

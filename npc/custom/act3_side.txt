@@ -517,7 +517,9 @@ a3_tide01,206,356,4	script	Mirewarden Talia	4_F_ALCHE,{
 			close;
 		setquest 93009;
 		mes "[Mirewarden Talia]";
-		mes "Watch the Bog Wraiths. Their cold goes straight through you.";
+		mes "There's a rot in the roots, too. When a ring's tree turns red, whatever lives there gets harder to kill, " +
+			"and richer. You can cut it out of the tree if nothing's hitting you. Leave it, and it creeps on to the " +
+			"next ring. And something very big is waiting for it to get far enough.";
 		close;
 	case 1:
 		if (F_Have(60416) < 15 || F_Have(60419) < 5) {
@@ -541,6 +543,9 @@ a3_tide01,206,356,4	script	Mirewarden Talia	4_F_ALCHE,{
 		close;
 	default:
 		mes "The remedies work again, for now. While the sea keeps rising, the poisons will keep changing.";
+		if (checkquest(93012) == 1)
+			mes "A ferrywoman? Down at the end of this bank? I walk past there every morning. There's nobody there. " +
+				"There's a puddle.";
 		close;
 	}
 
@@ -552,33 +557,43 @@ OnInit:
 }
 
 //===== The Drowning Song ====================================
-// The Stormtide Coast (act3.txt), for characters who have beaten the Valkyrie Queen: Tidewatcher Halvard keeps the
+// The Stormtide Coast (act3.txt), for characters who have beaten the Valkyrie Queen: Tidewatcher Aldous keeps the
 // lookout for Vinehaven's boats, and the coast's sirens have started singing them onto the rocks. Then he sends
 // characters after the three bells that open the Coral Sanctum (act3.txt).
 
-a3_tide02,72,359,4	script	Tidewatcher Halvard	4_M_SEAMAN,{
-	mes "[Tidewatcher Halvard]";
+a3_tide02,72,359,4	script	Tidewatcher Aldous	4_M_SEAMAN,{
+	mes "[Tidewatcher Aldous]";
 	if (checkquest(90404) != 2) {
 		mes "Turn back. The storm on this coast never lets up, and the things in it don't either.";
 		close;
 	}
+	if (checkquest(93014) == 1 && @tidesail)
+		callfunc "F_FerrySail";
+	mes "^777777" + callfunc("F_TideLine") + "^000000";
 	switch (checkquest(93010)) {
 	case -1:
 		mes "I watch this coast for Vinehaven's boats. Three have gone onto the rocks this month, and every survivor " +
 			"said the same thing: they heard singing.";
-		mes "The Brine Sirens sing the boats in, and the Tideborn Kaphas drag the sailors under. Thin them out: 15 " +
-			"of each.";
+		mes "The Brine Sirens do it from three flat rocks, sitting up there like ladies at a concert. You won't get " +
+			"them off those rocks at high tide. But when the water's out they're under the sand, and the rocks are just rocks. Go and " +
+			"knock them over.";
 		mes "^777777(" + callfunc("F_PowerLine", 130, 134) + ")^000000";
 		next;
 		if (select("I'll go:Not now") == 2)
 			close;
 		setquest 93010;
-		mes "[Tidewatcher Halvard]";
-		mes "Don't stand and listen to them. The song makes you drowsy, and the Kaphas wait for that.";
+		mes "[Tidewatcher Aldous]";
+		mes "The tide turns every six minutes on this coast. It never used to. If the water comes in while you're " +
+			"out there, don't stand and listen to them. The song makes you drowsy, and the Kaphas wait for that.";
 		close;
 	case 1:
-		if (checkquest(93010, HUNTING) != 2) {
-			mes "15 Brine Sirens and 15 Tideborn Kaphas. Every night they sing, another boat's at risk.";
+		if (A3Perches != 7) {
+			mes "You've knocked over " + callfunc("F_BitCount", A3Perches) + " of the 3 rocks. Still standing: " +
+				callfunc("F_PiecesLeft", 93010) + ".";
+			close;
+		}
+		if (!callfunc("F_QuestRoom")) {
+			mes "You're carrying too much to take your reward. Make some room and come back.";
 			close;
 		}
 		completequest 93010;
@@ -603,7 +618,7 @@ a3_tide02,72,359,4	script	Tidewatcher Halvard	4_M_SEAMAN,{
 		if (select("I'll find them:Not now") == 2)
 			close;
 		setquest 93011;
-		mes "[Tidewatcher Halvard]";
+		mes "[Tidewatcher Aldous]";
 		mes "They still glow from inside, the sailors say. Look for a light where no light should be.";
 		close;
 	case 1:
@@ -626,13 +641,13 @@ a3_tide02,72,359,4	script	Tidewatcher Halvard	4_M_SEAMAN,{
 
 OnInit:
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90404) == 2 && checkquest(93010) == -1";
-	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(93010) == 1 && checkquest(93010, HUNTING) == 2";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(93010) == 1 && A3Perches == 7";
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(93010) == 2 && checkquest(93011) == -1";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(93011) == 1 && A3Bells == 7";
 	end;
 }
 
-// The Sanctum Bells: the three bells Tidewatcher Halvard sends characters to find, bits in A3Bells. Finding all three
+// The Sanctum Bells: the three bells Tidewatcher Aldous sends characters to find, bits in A3Bells. Finding all three
 // opens the Coral Sanctum (act3.txt).
 -	script	ShrineBell	-1,{
 	.@bit = atoi(strnpcinfo(2));
