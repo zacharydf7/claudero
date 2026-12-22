@@ -1266,6 +1266,46 @@ test("crafting_ShouldSendTheLockAndOfferingPricesTogether_WhenGivenATurmoilCraft
   assert.deepEqual(store.requests.map((r) => r.arg), ["2,1201,77,60004,0,1,15000,1,5,9,3"]);
 });
 
+test("crafting_ShouldSendTwoCatalystsAndThreeShards_WhenGivenAPickOfThree", async () => {
+  const { get, post, signIn, store } = setup();
+  const cookie = await signIn();
+  store.characters = [{ ...CHARACTER, accountId: 2000000 }];
+  store.inventories.set(150000, [{ ...STACK, itemId: 1201, equip: 2, uniqueId: "77" }, { ...STACK, amount: 3 },
+    { ...STACK, itemId: 1201, amount: 2 }]);
+  const card = await (await get("/crafting", cookie)).text();
+  assert.match(card, /value="0\+0">2 Knifes: 2 in 3 chance, 3 possible bonuses<\/option>/);
+  const fields = { char: "150000", slots: "2", item: "1201", uid: "77", options: "", lockPrice: "",
+    offerPrice: /name="offerPrice"\s+value="(\d*)"/.exec(card)?.[1] ?? "missing", shard: "909" };
+  assert.match(await (await post("/crafting/craft", { ...fields, catalyst: "0+1" }, cookie)).text(),
+    /That craft isn&#39;t valid|That craft isn't valid/);
+  await post("/crafting/craft", { ...fields, catalyst: "0+0", shards: "3" }, cookie);
+  assert.deepEqual(store.requests.map((r) => r.arg), ["2,1201,77,909*3,-1,0+0,0"]);
+  assert.match(await (await get("/crafting", cookie)).text(),
+    /Use 3 Jellopys on the Knife, with 2 Knifes, to choose from three bonuses/);
+});
+
+test("crafting_ShouldShowThePickOfThreeAndSendTheChoice_WhenGivenAWaitingOffer", async () => {
+  const { get, post, signIn, store } = setup();
+  const cookie = await signIn();
+  store.characters = [{ ...CHARACTER, accountId: 2000000 }];
+  // The pick is for the second of two like items, so the bonus that goes is the one saved with it.
+  store.inventories.set(150000, [{ ...STACK, itemId: 1201, equip: 32, uniqueId: "76", options: [[1, 5], [97, 8]] },
+    { ...STACK, itemId: 1201, equip: 2, uniqueId: "77", options: [[1, 5], [9, 3]] }]);
+  store.characterArrayVars.set(150000, new Map([["CraftOffer", [1201, 2, 2, 9, 3, 1, 40, 97, 12]]]));
+  const card = await (await get("/crafting", cookie)).text();
+  assert.match(card, /<h2>Choose a bonus<\/h2>/);
+  assert.match(card, /in place of <strong>MaxHP \+3%<\/strong>/);
+  assert.match(card, /name="pick"\s+value="1">MaxHP \+40<\/button>/);
+  const craft = { char: "150000", slots: "2", item: "1201", uid: "77", options: "1,5,9,3", shard: "60005" };
+  assert.match(await (await post("/crafting/craft", craft, cookie)).text(), /still waiting for you to choose/);
+  const keep = { char: "150000", pick: "2", bonuses: "1,40,97,12" };
+  assert.match(await (await post("/crafting/keep", { ...keep, bonuses: "1,41,97,12" }, cookie)).text(),
+    /Those bonuses aren/);
+  assert.match(await (await post("/crafting/keep", { ...keep, pick: "3" }, cookie)).text(), /Those bonuses aren/);
+  await post("/crafting/keep", keep, cookie);
+  assert.deepEqual(store.requests.map((r) => [r.kind, r.arg]), [["CraftKeep", "2,1,40,97,12"]]);
+});
+
 test("crafting_ShouldAskBeforeCorruptingAndSendAUniqueReroll_WhenGivenAUnique", async () => {
   const { get, post, signIn, store } = setup();
   const cookie = await signIn();
@@ -1482,8 +1522,16 @@ test("crafting_ShouldShowTheCatalystsOptionsAndRaisedChances_WhenGivenACatalyst"
 test("crafting_ShouldSayTheArtisanWontOfferIt_WhenGivenACatalystTheGearDoesntRoll", async () => {
   const { get } = setup();
   const body = await (await get("/crafting?pool=7&catalyst=1201")).text();
-  assert.match(body, /This gear rolls none of the Knife's bonuses, so the Artisan won't offer it\./);
+  assert.match(body, /This gear can't roll a bonus from the Knife, so\s+the Artisan won't offer it\./);
   assert.doesNotMatch(body, /<th>With /);
+});
+
+test("crafting_ShouldShowTwoInThreeOrSayTheyDontGoTogether_WhenGivenASecondCatalyst", async () => {
+  const { get } = setup();
+  assert.match(await (await get("/crafting?pool=0&tier=4&catalyst=1201&second=same")).text(),
+    /With two Knifes, two new bonuses in three come from their group/);
+  assert.match(await (await get("/crafting?pool=0&tier=4&catalyst=offering&second=1201")).text(),
+    /Those two don't go together/);
 });
 
 test("crafting_ShouldPriceTheOfferingAndFallBack_WhenGivenTheOfferingOrBadValues", async () => {

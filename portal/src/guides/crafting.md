@@ -109,6 +109,26 @@ catalyst is used up whatever the bonus turns out to be.
 - **An offering of zeny:** Experience, Zeny Find, Item Find or Shard Find, for 10,000 to 1,000,000 zeny by the item's
   tier.
 
+**Two catalysts:** you can add a second catalyst to the first, and both are used up.
+
+- **Another of the same** makes it a two in three chance.
+- **A Skill Catalyst with an element's** keeps the one in three chance, but only for bonuses to your class line's skills
+  of that element. Force with Fire, for example, gives a Warlock more damage with Crimson Rock, Hell Inferno, Meteor
+  Storm or Fire Bolt. Skills that take your weapon's element don't count, so the Artisan only offers the elements your
+  class has bonuses for.
+
+The [Crafting page](/crafting) shows your character's chance of each bonus with the catalysts you pick, before you use
+them.
+
+**Choosing from three:** spend 3 Awakening, Growth, Ascension or Turmoil Shards of the same kind at once, and the
+Artisan finds up to three different bonuses. You choose the one that goes in, or none, but the shards are used up either
+way. You pay for a lock and catalysts only once, and each bonus found has the catalysts' chance. They always differ, though,
+so a catalyst's group with one bonus left can only come up once. With a Turmoil Shard, you see which bonus you'd
+lose before you choose.
+
+The bonuses wait for you, at any Artisan or on the Crafting page. Until you've chosen, you can't use another shard, set an
+Essence, move a bonus, attune or re-forge. To add one, wear the piece with its bonuses unchanged.
+
 **Uniques, set items and mythics** have set power, so most shards won't take to them. A Radiant Shard
 rerolls a unique's rolled bonuses within their ranges, and none comes out lower. Celestial uniques have no rolled
 bonuses, so they take [moved ones](#moving-a-bonus) instead. The Socket and Corruption Shards work on them all as below.

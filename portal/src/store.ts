@@ -53,7 +53,8 @@ export interface WebRequest {
   id: number;
   charId: number;
   kind: "ParagonSpend" | "ParagonReset" | "HallDonate" | "ShardBuy" | "ShardUp" | "StoneSell" | "StoneMarks"
-    | "UniqueBuy" | "Refine" | "Reforge" | "Fuse" | "PullCards" | "Salvage" | "SalvageOne" | "Craft" | "Reset" | "StatUp"
+    | "UniqueBuy" | "Refine" | "Reforge" | "Fuse" | "PullCards" | "Salvage" | "SalvageOne" | "Craft" | "CraftKeep" | "Reset"
+    | "StatUp"
     | "SkillUp" | "SkillPlan" | "AlbumRegister" | "AlbumRank" | "AlbumTrade" | "AlbumSalvage"
     | "LockerBuy" | "LockerGrow" | "LockerName" | "LockerKinds" | "RestockBuy" | "LootKeep" | "RelicBuy" | "RelicDust"
     | "RelicBoots" | "CaneDust" | "Repair";

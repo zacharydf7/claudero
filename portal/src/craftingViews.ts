@@ -1,12 +1,12 @@
 import { html, raw } from "hono/html";
 import { lookPicture, optionText, slotCards, slotName, slotOrder } from "./accountViews.ts";
 import {
-  craftChoices, craftedRange, dropRange, entryBonuses, fuseChoices, gearStepName, haveIn, isTrade, materialGroups,
-  materialIds, POOLS, poolShares, craftTrade, ownEffects, pullCost, refinedOption, refineGain, refinerGoods, refineTry,
-  reviewGear, salvageAll, salvageYield, tierStones,
+  catalystGroup, catalystKey, catalystThirds, craftChoices, craftedRange, dropRange, ELEMENTS, entryBonuses, fuseChoices,
+  gearStepName, haveIn, isTrade, materialGroups, materialIds, POOLS, poolShares, craftTrade, ownEffects, pullCost,
+  refinedOption, refineGain, refinerGoods, refineTry, reviewGear, salvageAll, salvageYield, tierStones,
   type TradeKind,
-  type AffixFamily, type CraftChoices, type CraftingData, type EffectPart, type FuseChoices, type FusePlace, type FuseSource,
-  type GearReview, reforgeReview, type ReforgeReview,
+  type AffixFamily, type CatalystChoice, type CraftChoices, type CraftingData, type CraftOffer, type EffectPart,
+  type FuseChoices, type FusePlace, type FuseSource, type GearReview, reforgeReview, type ReforgeReview,
 } from "./crafting.ts";
 import { BANDS } from "./calc/benchmark.ts";
 import { MARKS, MARKS_SOURCES, type MarksSource, savedMarks } from "./calc/marks.ts";
@@ -14,6 +14,7 @@ import { savedMaterials } from "./calc/pace.ts";
 import type { Database } from "./database.ts";
 import { facts, holdingPlaces, itemIcon, itemLink } from "./databaseViews.ts";
 import { JOURNAL_STYLE, meter } from "./journalViews.ts";
+import { jobName } from "./jobs.ts";
 import type { LooksData } from "./looks.ts";
 import type { AccountCharacter, ItemHolding, ItemStack, WebRequest } from "./store.ts";
 import { count, requestLog, switchInput, switchRules } from "./views.ts";
@@ -93,11 +94,13 @@ const EQUIP_VIEW_SCRIPT = `(() => {
 // Ammunition and costumes (rAthena's EQP_ bits), which the Artisan's menu leaves out.
 const NOT_CRAFTED = 0x8000 | 0x400 | 0x800 | 0x1000 | 0x2000;
 
-/** The gear, tier and catalyst the bonus table shows: an item ID, "offering" for the offering of zeny, or null. */
+/** The gear, tier and catalyst the bonus table shows: an item ID, "offering" for the offering of zeny, or null. `second`
+ * is the item ID of the catalyst used with it. */
 export interface CraftingPick {
   pool: number;
   tier: number;
   catalyst: number | "offering" | null;
+  second: number | null;
 }
 
 const percent = (share: number) => `${(share * 100).toFixed(1)}%`;
@@ -179,17 +182,24 @@ const rangeCell = (family: AffixFamily, tier: number, range: [number, number]) =
 const changed = (share: number, withCatalyst: number) => html`<td class="${withCatalyst > share ? "up"
   : withCatalyst < share ? "down" : ""}">${percent(withCatalyst)}</td>`;
 
-/** The bonuses a kind of gear rolls at a tier, with a catalyst's effect on the odds when one is picked. The form keeps
- * the Arsenal's character, `charId`. */
-function bonusesCard(data: CraftingData, db: Database, pick: CraftingPick, charId: number | null) {
-  const group = pick.catalyst === "offering" ? data.offering.options
-    : data.catalysts.find(([id]) => id === pick.catalyst)?.[1] ?? [];
-  const { families, options } = poolShares(data, pick.pool, group);
+/** The bonuses a kind of gear rolls at a tier, with one or two catalysts' effect on the odds when they're picked, for
+ * the Arsenal's character, which the form keeps, or for any class. */
+function bonusesCard(data: CraftingData, db: Database, pick: CraftingPick, character: AccountCharacter | null) {
+  const at = (id: number | "offering" | null) => data.catalysts.findIndex(([item]) => item === id);
+  const [first, second] = [at(pick.catalyst), at(pick.second)];
+  const group = pick.catalyst === "offering" ? second < 0 ? data.offering.options : null
+    : first < 0 ? [] : catalystGroup(data, first, second);
+  const thirds = second < 0 ? 1 : catalystThirds(first, second);
+  const { families, options } = poolShares(data, pick.pool, group ?? [], thirds, character?.classId ?? null);
   // A Skill Catalyst's group (#183) rolls only the character's class line's options, so which of them it rolls, and
-  // how likely each is, depend on the class: the tables leave its odds out.
-  const classed = group.length > 0 && group.every((id) => data.families.some((f) => f.skill && f.options.includes(id)));
+  // how likely each is, depend on the class: the tables leave its odds out for a visitor.
+  const classed = !character && !!group?.length && group.every((id) => data.skillOptions[id]);
+  const named = (id: number) => db.item.get(id)?.name ?? "catalyst";
   const catalyst = pick.catalyst === null ? null : pick.catalyst === "offering" ? "the offering"
-    : `the ${db.item.get(pick.catalyst)?.name ?? "catalyst"}`;
+    : second < 0 ? `the ${named(pick.catalyst)}` : first === second ? `two ${named(pick.catalyst)}s`
+    : `the ${named(pick.catalyst)} and the ${named(pick.second!)}`;
+  const chance = thirds === 2 ? "two new bonuses in three" : "one new bonus in three";
+  const used = second < 0 ? "it's used up" : "they're used up";
   const option = (value: string | number, label: string, selected: boolean) =>
     html`<option value="${value}"${selected ? " selected" : ""}>${label}</option>`;
   return html`<section id="bonuses"><h2 class="visually-hidden">Bonuses by gear</h2>
@@ -198,9 +208,11 @@ function bonusesCard(data: CraftingData, db: Database, pick: CraftingPick, charI
       ${data.tierLevels[0]} or more is tier 5, and other gear's shop price sets its tier from 1 to 4. The character's
       level caps the tier that bonuses roll at: ${data.rollLevels.map((top, i) => `tier ${i + 1} up to level ${top}`)
         .join(", ")}, and tier 6 above that. Monsters' drops roll in the drop range; shards roll from its middle to a
-      quarter past its top. Later bonuses roll the same way among the ones the item doesn't have yet.</p>
+      quarter past its top. Later bonuses roll the same way among the ones the item doesn't have yet.${character
+        ? ` The chances are for ${character.name}, ${article(jobName(character.classId))} ${jobName(character.classId)}.`
+        : ""}</p>
     <form class="picker" method="get" action="/crafting#more"><input type="hidden" name="tab" value="bonuses">
-      ${charId === null ? "" : html`<input type="hidden" name="char" value="${charId}">`}
+      ${character ? html`<input type="hidden" name="char" value="${character.charId}">` : ""}
       <div><label for="pool">Gear</label><select id="pool" name="pool">${POOLS.map((name, pool) =>
         option(pool, name, pool === pick.pool))}</select></div>
       <div><label for="tier">Tier</label><select id="tier" name="tier">${[1, 2, 3, 4, 5, 6].map((tier) =>
@@ -210,22 +222,32 @@ function bonusesCard(data: CraftingData, db: Database, pick: CraftingPick, charI
         ${data.catalysts.map(([id]) => option(id, db.item.get(id)?.name ?? `Item ${id}`, id === pick.catalyst))}
         ${option("offering", "An offering of zeny", pick.catalyst === "offering")}
       </select></div>
+      <div><label for="second">Second catalyst</label><select id="second" name="second">
+        ${option("", "None", pick.second === null)}
+        ${option("same", "Another of the same", pick.second !== null && first === second)}
+        ${data.catalysts.slice(ELEMENTS, ELEMENTS + 10).map(([id]) => option(id, db.item.get(id)?.name ?? `Item ${id}`,
+          id === pick.second && first !== second))}
+      </select></div>
       <div><button type="submit">Show</button></div>
     </form>
-    ${catalyst === null ? "" : options.length && classed
-      ? html`<p>With ${catalyst}, one new bonus in three is a bonus to one of your class line's skills, and the catalyst
-          is used up whatever the bonus turns out to be. Which bonuses it can roll depends on your class, so the table
-          leaves out the catalyst's odds.</p>`
+    ${catalyst === null ? "" : !group
+      ? html`<p class="error">Those two don't go together. A second catalyst has to be another of the same, or an
+          element's with a Skill Catalyst.</p>`
+      : options.length && classed
+      ? html`<p>With ${catalyst}, ${chance} ${thirds === 2 ? "are" : "is"} for one of your class line's
+          skills${second < 0 || thirds === 2 ? "" : " of that element"}, and ${used} whatever the bonus turns out to be.
+          Which bonuses you can get depends on your class, so sign in to see the odds.</p>`
       : options.length
-      ? html`<p>With ${catalyst}, one new bonus in three comes from its group, and it's used up whatever the bonus turns
-          out to be.${pick.catalyst === "offering"
+      ? html`<p>With ${catalyst}, ${chance} ${thirds === 2 ? "come" : "comes"} from ${second < 0 ? "its" : "their"} group,
+          and ${used} whatever the bonus turns out to be.${pick.catalyst === "offering"
             ? ` At tier ${pick.tier} the offering costs ${count(data.offering.prices[pick.tier - 1])} zeny.` : ""}</p>
-        <table class="data"><thead><tr><th>Its group's bonuses on this gear, at shard values</th><th>Chance</th><th>With
+        <table class="data"><thead><tr><th>${second < 0 ? "Its" : "Their"} group's bonuses on this gear, at shard values</th><th>Chance</th><th>With
           ${catalyst}</th></tr></thead>
           <tbody>${options.map((entry) => html`<tr>
             <td>${optionText(db, entry.option, rangeText(craftedRange(entry.family, pick.tier)))}</td>
             <td>${percent(entry.share)}</td>${changed(entry.share, entry.withCatalyst)}</tr>`)}</tbody></table>`
-      : html`<p class="error">This gear rolls none of ${catalyst}'s bonuses, so the Artisan won't offer it.</p>`}
+      : html`<p class="error">This gear can't roll a bonus from ${catalyst}${character ? ` for ${character.name}` : ""}, so
+          the Artisan won't offer it.</p>`}
     <table class="data"><thead><tr><th>Bonus</th><th>Chance</th>${options.length && !classed
         ? html`<th>With ${catalyst}</th>` : ""}<th>Drop range</th><th>From shards</th></tr></thead>
       <tbody>${families.map(({ family, share, withCatalyst }) => html`<tr>
@@ -257,10 +279,13 @@ export interface ArsenalView {
   marks: number;
   /** The site's character pictures, for the paper doll. */
   looks: LooksData;
+  /** The pick of three waiting for the character's choice, or null. */
+  offer: CraftOffer | null;
 }
 
 const pickQuery = (pick: CraftingPick) =>
-  `pool=${pick.pool}&tier=${pick.tier}${pick.catalyst === null ? "" : `&catalyst=${pick.catalyst}`}`;
+  `pool=${pick.pool}&tier=${pick.tier}${pick.catalyst === null ? "" : `&catalyst=${pick.catalyst}`}${
+    pick.second === null ? "" : `&second=${pick.second === pick.catalyst ? "same" : pick.second}`}`;
 
 /** The refine level's chance as the Refiner rolls a first try, with the Guild Hall's bonus. */
 const refineOdds = (data: CraftingData, level: number, hallBonus: number) =>
@@ -558,37 +583,67 @@ export function shardOutcome(data: CraftingData, shard: number, review: GearRevi
   return "Opens another card slot.";
 }
 
+/** A catalyst choice as its menu shows it: the catalysts, their chance and how many bonuses it's spread over. */
+function catalystText(data: CraftingData, db: Database, choice: CatalystChoice, have: (id: number) => number) {
+  const [first, second = -1] = choice.catalysts;
+  const name = (i: number) => itemName(db, data.catalysts[i][0]);
+  const thirds = catalystThirds(first, second);
+  return `${second < 0 ? `${name(first)} (you have ${count(have(data.catalysts[first][0]))})`
+    : first === second ? `2 ${name(first)}s` : `${name(first)} and ${name(second)}`}: ${thirds} in 3 chance, ${
+    choice.options} possible ${choice.options === 1 ? "bonus" : "bonuses"}`;
+}
+
+/** The pick of three waiting for `character`'s choice, with a button for each bonus and one for none. */
+function offerCard(db: Database, character: AccountCharacter, offer: CraftOffer) {
+  const name = itemName(db, offer.item);
+  return html`<form method="post" action="/crafting/keep" class="card" id="offer"><h2>Choose a bonus</h2>
+    <p>The Artisan found these for ${character.name}'s ${name}. One of them can go in${offer.lost
+      ? html`, in place of <strong>${optionText(db, ...offer.lost)}</strong>` : ""}. To add one, wear the ${name} with
+      its bonuses unchanged. Until you've chosen, you can't use another shard, set an Essence, move a bonus, attune or
+      re-forge.</p>
+    <input type="hidden" name="char" value="${character.charId}"><input type="hidden" name="bonuses"
+      value="${offer.bonuses.flat().join(",")}">
+    <p class="actions">${offer.bonuses.map(([option, value], i) => html`<button type="submit" name="pick"
+      value="${i + 1}">${optionText(db, option, value)}</button> `)}<button type="submit" name="pick" value="0">None of
+      them, leave it as it is</button></p></form>`;
+}
+
 /**
- * A shard's job on a worn item: the bonus lock and the catalyst to pick first when the shard takes them, its review
- * and its button. `have` counts a shard or catalyst in `character`'s bag and Kafra storage.
+ * A shard's job on a worn item: the bonus lock and the catalysts to pick first when the shard takes them, its review
+ * and its buttons, one for a pick of three when it adds or swaps a bonus. `have` counts a shard or catalyst in
+ * `character`'s bag and Kafra storage.
  */
 function shardJob(data: CraftingData, db: Database, stack: ItemStack, character: AccountCharacter,
   have: (id: number) => number, choices: CraftChoices, review: GearReview, shard: number) {
   const [awakening, growth, ascension, turmoil, radiant, corruption] = data.materials.shards;
   const id = `craft-${stack.equip}-${shard}`;
   const lockPrice = shard === turmoil || shard === radiant ? choices.lockPrice : null;
-  const catalyst = [awakening, growth, ascension, turmoil].includes(shard)
-    && (choices.catalysts.length > 0 || choices.offering !== null);
+  const adds = [awakening, growth, ascension, turmoil].includes(shard);
+  const catalyst = adds && (choices.catalysts.length > 0 || choices.offering !== null);
   const zeny = [lockPrice === null ? null : `${count(lockPrice)} zeny if you lock a bonus`,
     catalyst && choices.offering !== null ? `${count(choices.offering)} zeny if you make an offering` : null]
     .filter(Boolean);
   const name = itemName(db, shard);
   return html`<form method="post" action="/crafting/craft" class="job">${craftFields(character.charId, stack, choices)}
+    <input type="hidden" name="shard" value="${shard}">
     ${lockPrice === null ? "" : html`<label for="${id}-lock">Lock a bonus so the ${name} leaves it alone
       (${count(lockPrice)} zeny)</label><select id="${id}-lock" name="lock"><option value="-1">No lock</option>
       ${stack.options.map(([option, value], i) => html`<option value="${i}">The ${ORDINALS[i]} bonus:
         ${optionText(db, option, value)}</option>`)}</select>`}
     ${catalyst ? html`<label for="${id}-catalyst">Catalyst (optional)</label><select id="${id}-catalyst"
-      name="catalyst"><option value="-1">No catalyst</option>${choices.catalysts.map((i) => html`<option
-        value="${i}">${itemName(db, data.catalysts[i][0])} (you have ${count(have(data.catalysts[i][0]))})</option>`)}
+      name="catalyst"><option value="-1">No catalyst</option>${choices.catalysts.map((choice) => html`<option
+        value="${catalystKey(choice)}">${catalystText(data, db, choice, have)}</option>`)}
       ${choices.offering === null ? "" : html`<option value="${data.catalysts.length}">An offering of
         ${count(choices.offering)} zeny</option>`}</select>` : ""}
     ${reviewTable([["Target", wornName(db, stack)], ["Takes", html`<ul class="spend">${spend(db, shard, 1,
-      have(shard))}</ul>${catalyst ? html`<span class="muted">A catalyst you pick is used up too.</span>` : ""}`],
+      have(shard))}</ul>${adds ? html`<span class="muted">Or 3 to choose from three bonuses.${catalyst
+        ? " The catalysts you pick are used up too." : ""}</span>` : ""}`],
       ["Zeny", zeny.length ? zeny.join("; ") : "None"],
       ["Chance", shard === corruption ? "A gamble" : "Always works"], ["Outcome", shardOutcome(data, shard, review)]])}
-    <button type="submit" name="shard" value="${shard}"${have(shard) ? "" : raw(" disabled")}>Use ${article(name)}
-      ${name}</button></form>`;
+    <button type="submit"${have(shard) ? "" : raw(" disabled")}>Use ${article(name)} ${name}</button>
+    ${adds ? html`<button type="submit" name="shards" value="3"${have(shard) >= 3 ? "" : raw(" disabled")}>Use 3 and choose
+      from three bonuses</button><span class="muted">With 3 of them, the Artisan finds three bonuses, each with the
+      catalysts' chance, and you choose the one that goes in, or none. All 3 are used up either way.</span>` : ""}</form>`;
 }
 
 /** A job the workbench offers for a worn item: its key in the page's query, its tile's words and icon, and its pane. */
@@ -603,7 +658,7 @@ interface Job {
  * takes to it, a bonus moved in, a refine, a re-forge and a card pull. */
 function jobs(data: CraftingData, db: Database, stack: ItemStack, character: AccountCharacter, inventory: ItemStack[],
   have: (id: number) => number, review: GearReview, hallBonus: number, fails: number, forge: ForgeState): Job[] {
-  const choices = craftChoices(data, db, stack, have);
+  const choices = craftChoices(data, db, stack, character.classId, have);
   const list: Job[] = (choices?.shards ?? []).map((shard) => ({ key: String(shard), label: `Use ${itemName(db, shard)}`,
     icon: shard, pane: shardJob(data, db, stack, character, have, choices!, review, shard) }));
   const fuse = fuseChoices(data, db, stack, inventory);
@@ -733,17 +788,30 @@ function tabsCard(tabs: [string, string, unknown][], tab: string | null) {
  * What a crafting request asked for, as text: a trade (arg "<item>,<amount>", as craftTrade takes them), a unique
  * bought with Marks (arg "<item>,<price>"), a refine
  * (arg "<slots>,<item>,<level>,<seal>,<go>,<unique ID>", as F_WebRefine takes them), a re-forge (F_WebReforge), a
- * moved bonus (F_WebFuse), a card pull (F_WebPullCards), a salvage (F_WebSalvage, F_WebSalvageOne) or a shard spent on gear
- * (F_WebCraft).
+ * moved bonus (F_WebFuse), a card pull (F_WebPullCards), a salvage (F_WebSalvage, F_WebSalvageOne), a shard spent on gear
+ * (F_WebCraft) or a choice from a pick of three (F_WebCraftKeep).
  */
 function requestText(data: CraftingData, db: Database, request: WebRequest) {
   if (request.kind === "Craft") {
-    const [, item, , shard, lock, catalyst] = request.arg.split(",").map(Number);
-    const catalystName = itemName(db, data.catalysts[catalyst]?.[0] ?? 0);
-    const added = catalyst === data.catalysts.length ? "an offering"
-      : catalyst >= 0 ? `${article(catalystName)} ${catalystName}` : "";
-    return `Use ${article(itemName(db, shard))} ${itemName(db, shard)} on the ${itemName(db, item)}`
-      + `${lock >= 0 ? `, locking its ${ORDINALS[lock]} bonus` : ""}${added ? `, with ${added}` : ""}`;
+    const [, item, , shardPart, lockPart, catalystPart] = request.arg.split(",");
+    const [shard, three] = shardPart.split("*").map(Number);
+    const lock = Number(lockPart);
+    const [catalyst, second] = catalystPart.split("+").map(Number);
+    const some = (i: number) => {
+      const name = itemName(db, data.catalysts[i]?.[0] ?? 0);
+      return i === data.catalysts.length ? "an offering" : `${article(name)} ${name}`;
+    };
+    const added = catalyst < 0 ? "" : second === undefined ? some(catalyst)
+      : catalyst === second ? `2 ${itemName(db, data.catalysts[catalyst]?.[0] ?? 0)}s` : `${some(catalyst)} and ${some(second)}`;
+    const name = itemName(db, shard);
+    return `Use ${three ? `3 ${name}s` : `${article(name)} ${name}`} on the ${itemName(db, Number(item))}`
+      + `${lock >= 0 ? `, locking its ${ORDINALS[lock]} bonus` : ""}${added ? `, with ${added}` : ""}`
+      + (three ? ", to choose from three bonuses" : "");
+  }
+  if (request.kind === "CraftKeep") {
+    const [pick, ...bonuses] = request.arg.split(",").map(Number);
+    return pick ? `Choose ${optionText(db, bonuses[2 * pick - 2], bonuses[2 * pick - 1])}`
+      : "Choose none of the bonuses the Artisan found";
   }
   if (request.kind === "Fuse") {
     const parts = request.arg.split(",").map(Number);
@@ -987,13 +1055,14 @@ export function craftingPage(data: CraftingData, db: Database, pick: CraftingPic
   const tabs: [string, string, unknown][] = [
     ...character ? [["trade", "Trade", tradeCard(data, db, character)] as [string, string, unknown],
       ["salvage", "Salvage", salvageCard(data, db, character, arsenal!.inventory)] as [string, string, unknown]] : [],
-    ["bonuses", "Bonuses by gear", bonusesCard(data, db, pick, character?.charId ?? null)],
+    ["bonuses", "Bonuses by gear", bonusesCard(data, db, pick, character ?? null)],
     ["refining", "Refining", html`${refiningCard(data, db, hallBonus)}${supplyCard(db)}`],
     ["marks", "Marks", marksCard(data, db, character ?? null, arsenal?.marks ?? 0)]];
   return html`<style>${raw(JOURNAL_STYLE)}${raw(STYLE)}</style>
     ${error ? html`<p class="error">${error}</p>` : ""}
     <p>The Artisan in every camp does this work; the <a href="/guide/crafting">Crafting guide</a> explains each
       step.</p>
+    ${character && arsenal.offer ? offerCard(db, character, arsenal.offer) : ""}
     ${arsenalCard(data, db, pick, arsenal, holdings ?? [], hallBonus ?? 0, view)}
     ${character && arsenal.requests.length ? html`<div class="card" id="requests">${requestLog(
       "Crafting activity", arsenal.requests, (request) => requestText(data, db, request), character.online,

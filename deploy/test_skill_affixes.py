@@ -36,6 +36,14 @@ class SkillAffixTests(unittest.TestCase):
     def test_kinds_should_roll_damage_when_given_skill_that_hits_through_helper_skill(self):
         self.assertIn('damage', skill_affixes.kinds('WM_SEVERE_RAINSTORM', self.DB['WM_SEVERE_RAINSTORM']))
 
+    def test_element_should_follow_the_attack_when_given_skill_db(self):
+        names = {skill: skill_affixes.element(skill, self.DB) for skill in
+                 ('WL_CRIMSONROCK', 'WL_CHAINLIGHTNING', 'WL_COMET', 'RK_SONICWAVE', 'AB_HIGHNESSHEAL', 'GN_CARTBOOST')}
+        # Chain Lightning's helper skill has its element; Comet names none, so it's Neutral; Sonic Wave takes the
+        # weapon's, and Cart Boost neither attacks nor heals.
+        self.assertEqual(names, {'WL_CRIMSONROCK': 3, 'WL_CHAINLIGHTNING': 4, 'WL_COMET': 0, 'RK_SONICWAVE': None,
+                                 'AB_HIGHNESSHEAL': 6, 'GN_CARTBOOST': None})
+
     def test_name_table_should_add_class_line_when_given_skills_sharing_a_name(self):
         table = skill_affixes.NAME_TABLE.read_text(encoding='utf-8')
 

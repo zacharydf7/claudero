@@ -109,6 +109,9 @@ function	script	F_WebRelicBoots	{
 		return .@refusal$;
 	if (getequipuniqueid(EQI_SHOES) != .@arg$[0])
 		return "You're wearing another pair now, so nothing was changed or paid.";
+	// The upgraded pair is a new item, which a pick of three at the Artisan (crafting.txt) couldn't go into.
+	if (callfunc("F_OfferSlot") == EQI_SHOES)
+		return "The Artisan found bonuses for these boots. Choose one of them, or none, before you upgrade them.";
 	.@price$ = @bootsprice + " " + getitemname(@bootsrelic);
 	// The engine can't count or take from a storage window that's open.
 	if (storagecountitem(@bootsrelic) < 0)

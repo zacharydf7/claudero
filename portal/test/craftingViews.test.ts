@@ -36,11 +36,11 @@ test("bonusQuality_ShouldRateTheAverageShareOfTheBest_WhenGivenBonusesWithABest"
   assert.equal(rated([40, 20]), "Excellent");
 });
 
-test("craftingPage_ShouldLeaveOutTheOdds_WhenGivenASkillCatalyst", () => {
+test("craftingPage_ShouldLeaveOutTheOdds_WhenGivenASkillCatalystAndNoCharacter", () => {
   const [force] = DATA.catalysts.find(([, group]) => group.includes(DATA.families.find((f) => f.skill)!.options[0]))!;
-  const body = String(craftingPage(DATA, loadDatabase(), { pool: 0, tier: 6, catalyst: force }, null, null, null,
+  const body = String(craftingPage(DATA, loadDatabase(), { pool: 0, tier: 6, catalyst: force, second: null }, null, null, null,
     { gear: null, job: null, tab: "bonuses" }));
-  assert.match(body, /one new bonus in three is a bonus to one of your class line's skills/);
+  assert.match(body, /one new bonus in three is for one of your class line's\s+skills/);
   assert.doesNotMatch(body, /<th>With /);
   assert.doesNotMatch(body, /Its group's bonuses on this gear/);
 });

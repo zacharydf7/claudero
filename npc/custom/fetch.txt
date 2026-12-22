@@ -181,6 +181,12 @@ function	script	F_WornWork	{
 		mes "Keep it on while I work.";
 		return -1;
 	}
+	// The better piece is a new item, which a pick of three at the Artisan (crafting.txt) couldn't go into.
+	if (callfunc("F_OfferSlot") == .@pick[.@c]) {
+		mes "[" + getarg(0) + "]";
+		mes "The Artisan found bonuses for this piece. Choose one of them, or none, before I change it.";
+		return -1;
+	}
 	if (F_Have(getarg(3)) < getarg(4)) {
 		mes "[" + getarg(0) + "]";
 		mes "That takes " + .@takes$ + ".";

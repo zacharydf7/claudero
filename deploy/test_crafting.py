@@ -59,6 +59,20 @@ class CraftingTests(unittest.TestCase):
         self.assertTrue(set(families['Skill power']['options']) <= set(force[1]))
         self.assertEqual(families['Fourth-class traits (+n)']['options'], list(range(981, 991)))
 
+    def test_render_should_give_each_skill_bonus_its_jobs_and_element_when_given_bonuses_txt(self):
+        lines, options = self.DATA['skillLines'], self.DATA['skillOptions']
+        # Crimson Rock's damage (302) is a Fire skill's, for Warlocks (4055) and the Arch Mages (4255) they become, but
+        # not for High Wizards (4010); Sonic Wave's (258) takes the weapon's element.
+        line, element = options['302']
+        self.assertEqual(element, 3)
+        self.assertLessEqual({4055, 4255}, set(lines[line]))
+        self.assertNotIn(4010, lines[line])
+        self.assertEqual(options['258'][1], -1)
+        # Every Skill Catalyst option has its line, and the traits are the fourth classes'.
+        self.assertLessEqual({str(n) for _, group in self.DATA['catalysts'][-2:] for n in group}, set(options))
+        self.assertNotIn(4055, lines[options['981'][0]])
+        self.assertIn(4255, lines[options['981'][0]])
+
     def test_render_should_read_the_card_removers_fees_when_given_pull_cards_txt(self):
         pull = self.DATA['pull']
         self.assertEqual([pull[k] for k in ('extractRate', 'safeFactor', 'crumble')], [5, 4, 15])
@@ -141,7 +155,7 @@ class CraftingTests(unittest.TestCase):
     def test_item_marks_should_be_written_with_both_halves_when_the_first_bonus_is_rewritten(self):
         # The first bonus's param holds the lock count and which bonus was moved in, so writing one has to keep the other.
         text = (crafting.CUSTOM / 'crafting.txt').read_text(encoding='utf-8')
-        for name in ('F_CraftApply', 'F_Fuse'):
+        for name in ('F_CraftApply', 'F_SwapBonus', 'F_Fuse'):
             body = text[text.index(f'function\tscript\t{name}\t{{'):]
             self.assertRegex(body[:body.index('\n}')], r'\.@locks \+ 16 \* \(')
         store = (crafting.ROOT / 'portal/src/mariadb.ts').read_text(encoding='utf-8')

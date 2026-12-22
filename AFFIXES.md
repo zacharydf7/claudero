@@ -209,6 +209,17 @@ Ascension or Turmoil Shard, the player can add one: the bonus the shard adds the
 from the catalyst's group (any of its options the item's pool can roll and doesn't already have), and otherwise rolls
 as usual. A Radiant Shard only rerolls values, so it takes no catalyst. The catalyst is used up either way.
 
+Two catalysts can go in together (#233). Two of the same raise the chance to two in three. A Skill Catalyst with an
+element's keeps one in three, but only for its skills of that element: Force and Fire together aim at the class line's
+fire skills. A skill's element is the one it attacks or heals with (.SkillElement$, from deploy/skill_affixes/build.py).
+No other pair goes together, and neither does one whose group has nothing the item can still take.
+
+Three of an Awakening, Growth, Ascension or Turmoil Shard find three different bonuses instead of adding one, each with
+the catalysts' chance, and the player picks one or none. A Turmoil Shard's bonus to lose is drawn first, so it shows
+with the three. The pick is saved with the character and waits, in the game or on the portal, and until it's settled no
+other shard can be used and no job that changes the piece's bonuses or replaces it (Essences, attuning, re-forging,
+moving a bonus, Temporal Boots, Moonlit and Ambered pieces) can be done.
+
 | Catalyst | Items | Dropped by | Group |
 |---|---|---|---|
 | Race (Formless to Dragon) | 60186-60195 | Monsters of that race | Damage and magic damage against the race, resistance to it (97-116, 87-96) |

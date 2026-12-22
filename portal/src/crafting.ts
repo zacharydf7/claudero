@@ -36,6 +36,10 @@ export interface CraftingData {
   rollLevels: number[];
   /** Each catalyst item with its group's options. */
   catalysts: [number, number[]][];
+  /** The class lines skill bonuses roll for, each as its job IDs, and by option ID each skill bonus's class line (an
+   * index into them) and its skill's element, or -1 (.SkillElement$). */
+  skillLines: number[][];
+  skillOptions: Record<string, [line: number, element: number]>;
   /** The offering of zeny: its options and its price at tiers 1 to 6. */
   offering: { options: number[]; prices: number[] };
   /** The bonus lock's price at tiers 1 to 6, doubled for each lock already on the item (F_LockPrice). */
@@ -243,7 +247,7 @@ export const isTrade = (kind: string): kind is TradeKind =>
 /** Whether a web request's kind is one the Crafting page lists: a trade, a unique bought with Marks, a refine, a fusion,
  * a re-forge, a card pull, a salvage or a shard spent on gear. */
 export const isCrafting = (kind: string) => isTrade(kind) || kind === "UniqueBuy"
-  || ["Reforge", "Refine", "Fuse", "PullCards", "Salvage", "SalvageOne", "Craft"].includes(kind);
+  || ["Reforge", "Refine", "Fuse", "PullCards", "Salvage", "SalvageOne", "Craft", "CraftKeep"].includes(kind);
 
 // The weapon types whose bonuses roll from the ranged and the magic weapons' pools, and the shadow slots in the order
 // of the charms' pools (F_AffixPool), as the item database names them.
@@ -265,18 +269,51 @@ export function affixPool(db: Database, itemId: number) {
   return MAGIC.includes(item.sub ?? "") ? 2 : 0;
 }
 
+/** The first of the ten element catalysts among the crafting data's catalysts, after the ten races' (crafting.txt). */
+export const ELEMENTS = 10;
+
 /**
- * Whether an item with the options `held` can still roll one of a catalyst group's options (F_GroupPick): one its
- * pool rolls and it doesn't have, of a family it holds none of when the family allows only one. A Skill Catalyst's
- * options must also fit the character's class line, which this leaves to the game (#183).
+ * The options of a catalyst's group, or null for two that don't go together (F_CatalystGroup). `second` is the catalyst
+ * used with it, or -1: another of the same keeps the group and makes it likelier, and an element's with a Skill Catalyst
+ * leaves the group's options for skills of that element (#233). Both are indexes into the crafting data's catalysts.
  */
-export function groupOpen(data: CraftingData, pool: number, held: number[], group: number[]) {
-  return group.some((option) => {
+export function catalystGroup(data: CraftingData, catalyst: number, second = -1) {
+  const [, group] = data.catalysts[catalyst];
+  if (second < 0 || second === catalyst) return group;
+  const element = second - ELEMENTS;
+  const skill = group.some((option) => data.skillOptions[option]);
+  return skill && element >= 0 && element < 10 ? group.filter((option) => data.skillOptions[option]?.[1] === element)
+    : null;
+}
+
+/** Whether a bonus rolls for a job: a skill bonus only for its class line's (F_SkillFits), any other for all. */
+export const fitsJob = (data: CraftingData, option: number, job: number) => {
+  const skill = data.skillOptions[option];
+  return !skill || data.skillLines[skill[0]].includes(job);
+};
+
+/**
+ * The options of a catalyst group that an item with the options `held` can still roll for a character of `job`
+ * (F_GroupPick): ones its pool rolls and it doesn't have, of a family it holds none of when the family allows only one,
+ * that fit the job.
+ */
+export function openOptions(data: CraftingData, pool: number, held: number[], group: number[], job: number) {
+  return group.filter((option) => {
     const family = data.families.find((f) => f.options.includes(option));
-    return !!family && family.weights[pool] > 0 && !held.includes(option)
+    return !!family && family.weights[pool] > 0 && !held.includes(option) && fitsJob(data, option, job)
       && !(family.exclusive && family.options.some((o) => held.includes(o)));
   });
 }
+
+/** One or two catalysts to use with a shard, as indexes into the crafting data's catalysts, and how many bonuses their
+ * group can still give. */
+export interface CatalystChoice { catalysts: number[]; options: number }
+
+/** A catalyst choice as a form and F_WebCraft write it: "20", or "20+13" for two. */
+export const catalystKey = ({ catalysts }: CatalystChoice) => catalysts.join("+");
+
+/** How many new bonuses in three come from the catalysts' group: two of the same double it. */
+export const catalystThirds = (catalyst: number, second: number) => (catalyst === second ? 2 : 1);
 
 /** What the Artificer can do with shards to a worn item that isn't corrupted (crafting.txt). */
 export interface CraftChoices {
@@ -287,8 +324,8 @@ export interface CraftChoices {
   /** A bonus lock's price, when it has 2 or more bonuses for a Turmoil or Radiant Shard to leave one alone; else
    * null. */
   lockPrice: number | null;
-  /** The catalysts the character has whose group it can still roll, as indexes into the crafting data's catalysts. */
-  catalysts: number[];
+  /** The catalysts the character has, alone and in twos, whose group it can still roll. */
+  catalysts: CatalystChoice[];
   /** The offering's price, when it can still roll from the offering's group; else null. */
   offering: number | null;
 }
@@ -298,9 +335,22 @@ export const haveIn = (holdings: ItemHolding[], character: AccountCharacter) => 
   .filter((h) => h.itemId === id && (h.place === "storage" || (h.place === "locker" && h.tab !== GEAR_LOCKER)
     || (h.place === "inventory" && h.character === character.name))).reduce((sum, h) => sum + h.amount, 0);
 
-/** The Artificer's choices for a worn item, with `have` counting a catalyst as haveIn does. */
-export function craftChoices(data: CraftingData, db: Database, stack: ItemStack, have: (id: number) => number):
-  CraftChoices | null {
+/** A pick of three waiting for the player's choice (F_CraftApply's CraftOffer): the item it's for, the bonus that goes to
+ * make room as [option, value], or null for none, and the bonuses found. */
+export interface CraftOffer { item: number; lost: [number, number] | null; bonuses: [number, number][] }
+
+/** The pick of three in a character's CraftOffer variable, or null when none waits. */
+export function craftOffer(saved: number[] | undefined): CraftOffer | null {
+  if (!saved?.[0]) return null;
+  // A 0, such as a weapon element's value, isn't saved.
+  const at = (i: number) => saved[i] ?? 0;
+  return { item: at(0), lost: at(1) ? [at(3), at(4)] : null,
+    bonuses: Array.from({ length: at(2) }, (_, i) => [at(5 + 2 * i), at(6 + 2 * i)]) };
+}
+
+/** The Artificer's choices for an item a character of `job` wears, with `have` counting a catalyst as haveIn does. */
+export function craftChoices(data: CraftingData, db: Database, stack: ItemStack, job: number,
+  have: (id: number) => number): CraftChoices | null {
   const review = reviewGear(data, db, stack);
   if (review.corruption) return null;
   const count = stack.options.length;
@@ -320,11 +370,19 @@ export function craftChoices(data: CraftingData, db: Database, stack: ItemStack,
   const tier = itemTier(data, db, stack.itemId, stack.step);
   const pool = affixPool(db, stack.itemId);
   const held = stack.options.map(([option]) => option);
+  const catalysts = data.catalysts.flatMap(([id], first) => {
+    if (!have(id)) return [];
+    const seconds = data.catalysts.flatMap(([other], second) =>
+      (have(other) > Number(other === id) && catalystGroup(data, first, second) ? [second] : []));
+    return [[first], ...seconds.map((second) => [first, second])];
+  }).map((pair) => ({ catalysts: pair,
+    options: openOptions(data, pool, held, catalystGroup(data, pair[0], pair[1]) ?? [], job).length }))
+    .filter(({ options }) => options);
   return {
     shards,
     lockPrice: count >= 2 ? data.lockPrices[tier - 1] * 2 ** Math.min(stack.locks, 10) : null,
-    catalysts: data.catalysts.flatMap(([id, group], i) => (have(id) && groupOpen(data, pool, held, group) ? [i] : [])),
-    offering: groupOpen(data, pool, held, data.offering.options) ? data.offering.prices[tier - 1] : null,
+    catalysts,
+    offering: openOptions(data, pool, held, data.offering.options, job).length ? data.offering.prices[tier - 1] : null,
   };
 }
 
@@ -572,19 +630,22 @@ export interface Share {
 
 /**
  * The chance of each family a pool rolls being a Normal item's first bonus, the likeliest first, without and with the
- * catalyst group `group` (F_AddBonuses and F_GroupPick): one roll in three picks one of the group's options the pool
- * rolls, the rest roll as usual. `options` gives the same for each of those options; with none (`options` empty), the
- * Artisan doesn't offer the catalyst.
+ * catalyst group `group` (F_AddBonuses and F_GroupPick): `thirds` rolls in three pick one of the group's options the
+ * pool rolls, the rest roll as usual. `options` gives the same for each of those options; with none (`options` empty),
+ * the Artisan doesn't offer the catalyst. With a `job`, only the bonuses that roll for it count.
  */
-export function poolShares(data: CraftingData, pool: number, group: number[] = []) {
-  const rolled = data.families.filter((family) => family.weights[pool] > 0);
+export function poolShares(data: CraftingData, pool: number, group: number[] = [], thirds = 1,
+  job: number | null = null) {
+  const rolled = data.families.map((family) => ({ ...family,
+    options: family.options.filter((option) => job === null || fitsJob(data, option, job)) }))
+    .filter((family) => family.weights[pool] > 0 && family.options.length);
   const total = rolled.reduce((sum, family) => sum + family.weights[pool], 0);
   const open = group.flatMap((option) => {
     const family = rolled.find((f) => f.options.includes(option));
     return family ? [{ option, family }] : [];
   });
   const withCatalyst = (share: number, picked: number) =>
-    (open.length ? picked / open.length / 3 + share * 2 / 3 : share);
+    (open.length ? picked / open.length * thirds / 3 + share * (3 - thirds) / 3 : share);
   const families: Share[] = rolled.map((family) => {
     const share = family.weights[pool] / total;
     return { family, share,

@@ -1,13 +1,14 @@
 """Writes portal/src/crafting.json for the portal's Crafting page (#117): the materials the Artisan, the Refiner and
-their helpers use, the bonus families shards roll and their weights in each gear pool, the catalysts' groups, the
-offering of zeny, the bonus lock's price, what moving a bonus costs, the refining table, the items whose power is set,
+their helpers use, the bonus families shards roll and their weights in each gear pool, the catalysts' groups, the jobs
+and element each skill bonus is for, the offering of zeny, the bonus lock's price, what moving a bonus costs, the refining table, the items whose power is set,
 the corruptions, the top of each unique's rolled bonuses, the items a Socket Shard takes, the original of each copied
 item, the shards the Artisan trades for dust or trades up, with the most one portal trade asks for, the Card Remover's
 fee and chances, and the items the Salvager takes.
 It reads:
 - npc/custom/bonuses.txt: the Affixes NPC's S_Family, S_Skill and S_Charm calls (the families, their weights in the
-  eleven pools of F_AffixPool and their value range at each tier), F_ItemTier's shop prices and equip levels, and
-  F_RollTier's levels;
+  eleven pools of F_AffixPool and their value range at each tier), the class lines of S_Skill, S_ClassSkill and S_Trait,
+  .SkillElement$, F_ItemTier's shop prices and equip levels, and F_RollTier's levels;
+- src/map's class IDs (deploy/calc/build.py's class_maps), for the jobs in each class line as F_SkillFits checks them;
 - npc/custom/crafting.txt: the Artificer's shards and offering, F_LockPrice's prices, what F_FusePrice and F_FuseDust
   make of them for moving a bonus, the Salvager's Shard Dust and dust prices, the Shard Exchange's line,
   F_WebTradeMost, the Essences, the item ranges of F_FixedPower, the option range of F_IsCorrupted and the uniques'
@@ -42,8 +43,10 @@ FAMILY = re.compile(r'callsub S_Family, ("[\d ]*"|\.SkillIds\$|\.Kind\$\[\d\]|\.
                     r'"([\d ]+)"(, 1)?;(?:\t// (.*))?')
 COMMENT = re.compile(r'^\t// (.*)$')
 ISSUE = re.compile(r' \(#\d+\)')
-SKILL = re.compile(r'callsub S_Skill, "([\d ]+)"')
-CLASS_SKILL = re.compile(r'callsub S_ClassSkill, \w+, ([\d, ]+);')
+# An S_Skill or S_ClassSkill call: its options and class line or lines, in either order.
+CLASS_LINE = re.compile(r'callsub S_Skill, "(?P<power>[\d ]+)", (?P<lines>\w+(?:, \w+)?);'
+                        r'|callsub S_ClassSkill, (?P<line>\w+), (?P<kinds>[\d, ]+);')
+ELEMENT = re.compile(r'\.SkillElement\$\[(\d+)\] = ("[\d "+\s]*");')
 TRAIT = re.compile(r'callsub S_Trait, "([\d ]+)";')
 CHARM = re.compile(r'callsub S_Charm, (\d+), "([\d ]+)";')
 SCALED = re.compile(r'\bbonus(2?) (b\w+),([^;]*);')
@@ -72,6 +75,8 @@ items_build = _module('items_build', 'deploy/items/build.py')
 array, bodies = items_build.array, items_build.bodies
 # The hunt planner's builder, for its item table
 hunt_build = _module('hunt_build', 'deploy/hunt/build.py')
+# The calculator's builder, for the class IDs
+calc_build = _module('calc_build', 'deploy/calc/build.py')
 # The album's bonus kinds, for the divisor each bonus's amount is shown with (bAddMaxWeight's 5000 reads +500)
 album_bonuses = _module('album_bonuses', 'deploy/album/bonuses.py')
 
@@ -87,9 +92,10 @@ def numbers(text):
 def skill_options(body):
     """bonuses.txt's skill power options (#83) and its skill bonuses (#183) by kind: .Kind$[<kind>] in S_ClassSkill's
     order."""
-    skills = [n for found in SKILL.findall(body) for n in numbers(found)]
-    kinds = [[n for n in column if n] for column in zip(*(numbers(found.replace(',', ' '))
-                                                           for found in CLASS_SKILL.findall(body)))]
+    calls = list(CLASS_LINE.finditer(body))
+    skills = [n for call in calls if call['power'] for n in numbers(call['power'])]
+    kinds = [[n for n in column if n] for column in zip(*(numbers(call['kinds'].replace(',', ' '))
+                                                           for call in calls if call['kinds']))]
     return skills, kinds
 
 
@@ -128,6 +134,30 @@ def families():
     return found
 
 
+def skill_jobs():
+    """The class lines skill bonuses roll for, each as its job IDs (F_SkillFits), and {option: [its class line's index,
+    its skill's element or -1]} for every skill power option, skill bonus and fourth-class trait."""
+    body = (CUSTOM / 'bonuses.txt').read_text(encoding='utf-8')
+    values, mapids, _, eaj = calc_build.class_maps()
+    jobs = {job_id: mapids[name.upper()] for name, job_id in calc_build.job_ids().items() if name.upper() in mapids}
+    masks = [eaj[name] for name in ('EAJ_BASEMASK', 'EAJ_UPPERMASK', 'EAJ_THIRDMASK', 'EAJ_FOURTHMASK')]
+    element_of = {option: int(element) for element, ids in ELEMENT.findall(body)
+                  for option in numbers(re.sub(r'\D+', ' ', ids))}
+    lines, options = [], {}
+
+    def add(ids, fits):
+        line = sorted(job for job, mapid in jobs.items() if fits(mapid))
+        if line not in lines:
+            lines.append(line)
+        options.update({str(n): [lines.index(line), element_of.get(n, -1)] for n in ids if n})
+    for call in CLASS_LINE.finditer(body):
+        want = [eaj[name] for name in (call['lines'] or call['line']).split(', ')]
+        add(numbers((call['power'] or call['kinds']).replace(',', ' ')),
+            lambda mapid: any(mapid & mask in want for mask in masks))
+    add(numbers(TRAIT.search(body)[1]), lambda mapid: mapid & eaj['EAJL_FOURTH'])
+    return lines, options
+
+
 def tier_prices():
     """The shop prices F_ItemTier starts tiers 4, 3 and 2 at, lowest first."""
     return sorted(int(n) for n in re.findall(r'\.@buy >= (\d+)', function_body('F_ItemTier')))
@@ -149,7 +179,7 @@ def catalyst_groups():
     damage against a race and resistance to it, then an element's damage, magic damage and resistance, with magic
     skill damage of the element and the weapon element for every element but Neutral; then the Skill Catalysts (#183),
     Force with skill damage, healing and skill power, and Flow with the skill bonuses' other kinds. A Skill Catalyst
-    rolls only the receiver's class line's options, which the portal leaves to the families' notes."""
+    rolls only the receiver's class line's options (skill_jobs)."""
     crafting = (CUSTOM / 'crafting.txt').read_text(encoding='utf-8')
     bonuses = (CUSTOM / 'bonuses.txt').read_text(encoding='utf-8')
     if CATALYST_LOOP not in crafting or SKILL_CATALYSTS not in crafting or SKILL_GROUPS not in bonuses:
@@ -324,6 +354,7 @@ def render():
     shards = array(artificer, '@shards')
     scales = id_ranges((CUSTOM / 'bonuses.txt').read_text(encoding='utf-8'), 'F_RefineScales', r'\.@id')
     scaled_options, scaled_amounts = refine_scaling(scales)
+    lines, skill_options_of = skill_jobs()
     data = {
         'materials': {'shards': shards, 'dust': int(re.search(r'\.Dust = (\d+);', salvager)[1]),
                       'essences': array(essences, 'Essence'), 'stones': array(refiner, 'Stones'),
@@ -336,6 +367,8 @@ def render():
         'reforged': array(bodies('uniques.txt')['Uniques'], 'Reforge'),
         'rollLevels': array(function_body('F_RollTier'), '@top'),
         'catalysts': catalyst_groups(),
+        'skillLines': lines,
+        'skillOptions': skill_options_of,
         'offering': {'options': numbers(re.search(r'\.Group\$\[\d+\] = "([\d ]+)";', artificer)[1]),
                      'prices': array(artificer, 'OfferPrice')[1:]},
         'lockPrices': array(re.search(r'function\tscript\tF_LockPrice\t\{(.*?)\n\}', script, re.S)[1],

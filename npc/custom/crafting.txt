@@ -27,6 +27,10 @@
 	.@i = select(.@menu$ + "Never mind") - 1;
 	if (.@i == .@n)
 		close;
+	// Essences, attuning, re-forging and moving a bonus change the piece a pick of three waits for (F_OfferSlot), so the
+	// Artificer has the player choose from it first.
+	if (CraftOffer[0] && (.@i == 1 || .@i == 2 || .@i == 4 || .@i == 5))
+		.@i = 0;
 	close2;
 	// doevent runs once this script ends.
 	doevent .Npc$[.@i] + "::OnTalk";
@@ -70,6 +74,8 @@ function	script	F_WebRepair	{
 -	script	Artificer#camp	-1,{
 OnTalk:
 	mes "[Artisan]";
+	if (CraftOffer[0])
+		goto L_Offer;
 	mes "Shards wake the power sleeping in gear, and what I add can outdo anything that drops. Wear the "
 		+ "piece you want me to work on, and have the shards to spend in your bag or Kafra storage.";
 	next;
@@ -179,6 +185,7 @@ OnTalk:
 	// and Shard Find. A Radiant Shard only rerolls values, so it takes none. Only groups the item can still roll are
 	// offered (F_GroupPick): charms' pools leave out most of them.
 	.@catalyst = -1;
+	.@second = -1;
 	.@offering = getarraysize(.CatalystItem);
 	if (.@shard != 60005) {
 		for (.@i = 0; .@i < .@offering; .@i++) {
@@ -225,6 +232,55 @@ OnTalk:
 			close;
 		}
 	}
+	// A second catalyst (#233): another of the same, or an element's with a Skill Catalyst, whichever came first.
+	if (.@catalyst >= 0 && .@catalyst < .@offering) {
+		for (.@i = 0; .@i < .@offering; .@i++) {
+			.@swap = .@i >= 20 && .@catalyst < 20;
+			.@group$ = callfunc("F_CatalystGroup", .@swap ? .@i : .@catalyst, .@swap ? .@catalyst : .@i);
+			// Nested, since && doesn't short-circuit: only held catalysts' groups are checked.
+			if (.@group$ != "") {
+				if (F_Have(.CatalystItem[.@i]) > (.@i == .@catalyst)) {
+					if (callfunc("F_GroupPick", .@item, .@id, .@group$)) {
+						.@pairmenu$ += (.@i == .@catalyst ? "Another " : "") + getitemname(.CatalystItem[.@i]);
+						.@paired = 1;
+						if (.@i != .@catalyst)
+							.@elements = 1;
+					}
+				}
+			}
+			.@pairmenu$ += ":";
+		}
+		if (.@paired) {
+			mes "[Artisan]";
+			mes "I can use a second catalyst with that one. Another of the same raises the chance to two in three."
+				+ (.@elements ? " A Skill Catalyst and an element's together keep the one in three, but only for skills "
+				+ "of that element." : "");
+			next;
+			.@pick = select(.@pairmenu$ + "Just one catalyst:Never mind") - 1;
+			if (.@pick == .@offering + 1)
+				close;
+			if (.@pick < .@offering) {
+				// The Skill Catalyst goes first (F_CatalystGroup).
+				.@swap = .@pick >= 20 && .@catalyst < 20;
+				.@second = .@swap ? .@catalyst : .@pick;
+				if (.@swap)
+					.@catalyst = .@pick;
+			}
+		}
+	}
+	// Three shards for a pick of three (F_CraftApply), which a Radiant Shard has nothing to pick from.
+	.@shardcount = 1;
+	if (.@shard != 60005 && F_Have(.@shard) >= 3) {
+		mes "[Artisan]";
+		mes "With 3 " + getitemname(.@shard) + "s, I can find three bonuses, and you choose the one that goes in, or "
+			+ "none. What you spend is used up either way.";
+		next;
+		.@pick = select("Use 1 " + getitemname(.@shard) + ":Use 3 and choose from three bonuses:Never mind");
+		if (.@pick == 3)
+			close;
+		if (.@pick == 2)
+			.@shardcount = 3;
+	}
 	if (getequipid(.@slot) != .@item) {
 		mes "[Artisan]";
 		mes "Keep the item on while I work on it.";
@@ -238,21 +294,63 @@ OnTalk:
 	.@cost = 0;
 	if (.@lock >= 0)
 		.@cost = .@price;
-	.@catheld = 1;
 	if (.@catalyst == .@offering)
 		.@cost += .@offer;
-	else if (.@catalyst >= 0)
-		.@catheld = F_Have(.CatalystItem[.@catalyst]);
-	if (F_Have(.@shard) < 1 || .@catheld < 1 || Zeny < .@cost) {
+	if (F_Have(.@shard) < .@shardcount || callfunc("F_CatalystMissing", .@catalyst, .@second) || Zeny < .@cost) {
 		mes "[Artisan]";
 		mes "Something's gone missing: the shard, the catalyst or the zeny. I haven't used any of it.";
 		close;
 	}
 
-	.@count = callfunc("F_CraftApply", .@slot, .@shard, .@lock, .@catalyst);
+	// A portal craft meanwhile may have left a pick of three to settle.
+	if (CraftOffer[0]) {
+		mes "[Artisan]";
+		goto L_Offer;
+	}
+	.@count = callfunc("F_CraftApply", .@slot, .@shard, .@lock, .@catalyst, .@second, .@shardcount);
 	specialeffect2 EF_REFINEOK;
 	mes "[Artisan]";
+	if (.@shardcount == 3)
+		goto L_Offer;
 	mes "Done. It has " + .@count + (.@count == 1 ? " bonus" : " bonuses") + " now. Take a look.";
+	close;
+
+// A pick of three waits on the player's choice (F_CraftApply), the "[Artisan]" line already up.
+L_Offer:
+	.@slot = callfunc("F_OfferSlot");
+	mes "I found these for your " + getitemname(CraftOffer[0]) + ". One of them can go in"
+		+ (CraftOffer[1] ? ", in place of one it has now" : "") + ":";
+	.@offers = CraftOffer[2];
+	for (.@i = 0; .@i < .@offers; .@i++) {
+		.@text$ = callfunc("F_OptionText", CraftOffer[5 + 2 * .@i], CraftOffer[6 + 2 * .@i]);
+		mes "- " + .@text$;
+		// select() splits its choices at colons, and hides an empty one.
+		.@foundmenu$ += (.@slot >= 0 ? replacestr(.@text$, ":", " -") : "") + ":";
+	}
+	if (CraftOffer[1])
+		mes "It would lose " + callfunc("F_OptionText", CraftOffer[3], CraftOffer[4]) + ".";
+	if (.@slot < 0)
+		mes "Put it on, with its bonuses unchanged, and I'll add the one you choose.";
+	.@sig$ = callfunc("F_OfferSig");
+	next;
+	.@pick = select(.@foundmenu$ + "None of them, leave it as it is:Let me think about it");
+	if (.@pick == .@offers + 2) {
+		mes "[Artisan]";
+		mes "They'll keep. I can't use any more shards for you or rework your gear until you've chosen, so come back when "
+			+ "you're ready.";
+		close;
+	}
+	mes "[Artisan]";
+	// The choice may have been made on the portal meanwhile.
+	if (callfunc("F_OfferSig") != .@sig$) {
+		mes "Those are gone. You've already chosen.";
+		close;
+	}
+	.@error$ = callfunc("F_OfferEnd", .@pick > .@offers ? 0 : .@pick);
+	if (.@error$ == "" && .@pick <= .@offers)
+		specialeffect2 EF_REFINEOK;
+	mes .@error$ != "" ? .@error$ : (.@pick > .@offers ? "All right, I've left it as it was."
+		: "Done. Take a look.");
 	close;
 
 // The Socket Shard: the loot's armor, a Masterwork, or a unique or set item gets one more slot (sockets.txt), keeping
@@ -447,17 +545,52 @@ function	script	F_LockPrice	{
 	return .@lockprice[callfunc("F_ItemTier", getarg(0), getarg(2, 0))] * (1 << min(getarg(1), 10));
 }
 
-// callfunc("F_CraftApply", <slot>, <shard>, <lock>, <catalyst>): spends an Awakening, Growth, Ascension, Turmoil or
-// Radiant Shard on the attached player's item worn at <slot> (an EQI_ constant), as the Artificer does. A Turmoil Shard
-// swaps one bonus, any but the <lock>ed one (-1 for no lock), for a new one; a Radiant Shard rerolls every value but
-// the locked one's; the others add a bonus. <catalyst> is an index into the Artificer's catalysts, the offering just
-// past them, or -1 for none. Takes the shard and the catalyst from the bag and then Kafra storage (F_Take), or the
-// offering's zeny, and the lock's zeny, and returns the item's number of bonuses. Check everything first.
+// callfunc("F_CatalystGroup", <catalyst>, <second>): the bonus group (F_GroupPick) of the Artificer's catalyst
+// <catalyst>, an index into .CatalystItem with the offering just past them, or -1 for none. <second> is the catalyst
+// used with it (#233), or -1: another of the same makes the group likelier (F_CraftApply), and an element's with a Skill
+// Catalyst narrows it to skills of that element. Returns "" when the two don't go together.
+function	script	F_CatalystGroup	{
+	if (getarg(0) < 0)
+		return "";
+	.@group$ = getelementofarray(getvariableofnpc(.Group$, "Artificer#camp"), getarg(0));
+	if (getarg(1) < 0)
+		return .@group$;
+	if (getarg(0) == getarg(1))
+		return getarg(0) < getarraysize(getvariableofnpc(.CatalystItem, "Artificer#camp")) ? .@group$ : "";
+	return compare(.@group$, "skill:") && getarg(1) >= 10 && getarg(1) < 20 ? .@group$ + ":" + (getarg(1) - 10) : "";
+}
+
+// callfunc("F_CatalystMissing", <catalyst>, <second>): the item of a catalyst the attached player is short of for the two
+// (F_CatalystGroup), or 0 with both on hand. The offering, which is zeny, is never missing.
+function	script	F_CatalystMissing	{
+	for (.@i = 0; .@i < 2; .@i++) {
+		if (getarg(.@i) < 0 || getarg(.@i) >= getarraysize(getvariableofnpc(.CatalystItem, "Artificer#camp")))
+			continue;
+		.@item = getelementofarray(getvariableofnpc(.CatalystItem, "Artificer#camp"), getarg(.@i));
+		if (F_Have(.@item) < 1 + (getarg(0) == getarg(1)))
+			return .@item;
+	}
+	return 0;
+}
+
+// callfunc("F_CraftApply", <slot>, <shard>, <lock>, <catalyst>, <second>, <shards>): spends an Awakening, Growth,
+// Ascension, Turmoil or Radiant Shard on the attached player's item worn at <slot> (an EQI_ constant), as the Artificer
+// does. A Turmoil Shard swaps one bonus, any but the <lock>ed one (-1 for no lock), for a new one; a Radiant Shard
+// rerolls every value but the locked one's; the others add a bonus. <catalyst> and <second> are its catalysts
+// (F_CatalystGroup), which give the new bonus a chance in three of coming from their group, or two for two of the same.
+// Takes the shard and the catalysts from the bag and then Kafra storage (F_Take), or the offering's zeny, and the lock's
+// zeny, and returns the item's number of bonuses. Check everything first.
+// With <shards> 3 (#233), it takes three of the shard and finds up to three different bonuses, each with the catalysts'
+// chance, but adds none: they wait in CraftOffer for the player to choose one or none (F_OfferEnd), in the game or on the
+// portal, and no other shard is used until then. The character keeps CraftOffer: the item's ID, the place of the bonus
+// that goes (1 for the first, 0 for none), how many bonuses were found, the option and value of the one that goes, and
+// those of each found; and CraftOffer$: the item's unique ID and its F_BonusSig.
 function	script	F_CraftApply	{
 	.@slot = getarg(0);
 	.@shard = getarg(1);
 	.@lock = getarg(2);
 	.@catalyst = getarg(3);
+	.@second = getarg(4);
 	.@item = getequipid(.@slot);
 	.@step = getenchantgrade(.@slot);
 	// Bonuses fill the item's random option slots from the first.
@@ -470,45 +603,132 @@ function	script	F_CraftApply	{
 	.@count = getarraysize(.@id);
 	.@locks = callfunc("F_ItemLocks", .@slot);
 	.@moved = callfunc("F_MovedBonus", .@slot);
-	.@offering = getarraysize(getvariableofnpc(.CatalystItem, "Artificer#camp"));
-	// Read only for a real index: an index of -1 would end the script.
-	if (.@catalyst >= 0)
-		.@group$ = getelementofarray(getvariableofnpc(.Group$, "Artificer#camp"), .@catalyst);
+	.@removed = -1;
 	if (.@shard == 60004) {
 		// The bonus that goes is any but the locked one.
 		.@removed = rand(.@count - (.@lock >= 0));
 		if (.@lock >= 0 && .@removed >= .@lock)
 			.@removed++;
-		deletearray .@id[.@removed], 1;
-		deletearray .@value[.@removed], 1;
-		// Rolling the moved bonus away makes room to move another; the ones after the gap move up.
-		if (.@removed == .@moved)
-			.@moved = -1;
-		else if (.@removed < .@moved)
-			.@moved--;
-		callfunc "F_AddBonuses", .@item, .@id, .@value, 1, 1, .@group$, .@step;
-	} else if (.@shard == 60005) {
+	}
+	// The new bonuses, found before anything is taken: rolls on a copy of the item's bonuses without the one that goes,
+	// again when one found already comes up. It gives up after 20 rolls, since a small pool can run out of others.
+	for (.@try = 0; .@shard != 60005 && .@found < getarg(5) && .@try < 20; .@try++) {
+		deletearray .@newid;
+		deletearray .@newvalue;
+		for (.@i = 0; .@i < .@count; .@i++) {
+			if (.@i == .@removed)
+				continue;
+			.@newid[getarraysize(.@newid)] = .@id[.@i];
+			.@newvalue[getarraysize(.@newid) - 1] = .@value[.@i];
+		}
+		callfunc "F_AddBonuses", .@item, .@newid, .@newvalue, 1, 1, callfunc("F_CatalystGroup", .@catalyst, .@second),
+			.@step, .@catalyst == .@second ? 2 : 1;
+		.@last = getarraysize(.@newid) - 1;
+		if (.@last < .@count - (.@removed >= 0))
+			break;
+		if (inarray(.@options, .@newid[.@last]) >= 0)
+			continue;
+		.@options[.@found] = .@newid[.@last];
+		.@optionvalues[.@found] = .@newvalue[.@last];
+		.@found++;
+	}
+	if (.@shard == 60005) {
 		.@tier = callfunc("F_RollTier", callfunc("F_ItemTier", .@item, .@step), .@step);
 		for (.@i = 0; .@i < .@count; .@i++)
 			if (.@i != .@lock)
 				.@value[.@i] = callfunc("F_BonusValue", .@id[.@i], .@tier, .@count >= 3, 1, .@step);
-	} else
-		callfunc "F_AddBonuses", .@item, .@id, .@value, 1, 1, .@group$, .@step;
-	F_Take(.@shard, 1);
-	if (.@catalyst == .@offering)
-		Zeny -= getelementofarray(getvariableofnpc(.OfferPrice, "Artificer#camp"),
-			callfunc("F_ItemTier", .@item, .@step));
-	else if (.@catalyst >= 0)
-		F_Take(getelementofarray(getvariableofnpc(.CatalystItem, "Artificer#camp"), .@catalyst), 1);
+	}
+	F_Take(.@shard, getarg(5));
+	for (.@i = 3; .@i < 5; .@i++) {
+		if (getarg(.@i) == getarraysize(getvariableofnpc(.CatalystItem, "Artificer#camp")))
+			Zeny -= getelementofarray(getvariableofnpc(.OfferPrice, "Artificer#camp"),
+				callfunc("F_ItemTier", .@item, .@step));
+		else if (getarg(.@i) >= 0)
+			F_Take(getelementofarray(getvariableofnpc(.CatalystItem, "Artificer#camp"), getarg(.@i)), 1);
+	}
 	if (.@lock >= 0) {
 		Zeny -= callfunc("F_LockPrice", .@item, .@locks, .@step);
 		.@locks = min(.@locks + 1, 15);
 	}
-	// No shard lowers the number of bonuses, so rewriting the slots in use leaves no stale ones.
-	.@count = getarraysize(.@id);
 	for (.@i = 0; .@i < .@count; .@i++)
 		setrandomoption(.@slot, .@i, .@id[.@i], .@value[.@i], .@i == 0 ? .@locks + 16 * (.@moved + 1) : 0);
+	if (getarg(5) == 1) {
+		if (.@found)
+			callfunc "F_SwapBonus", .@slot, .@removed, .@options[0], .@optionvalues[0];
+		return .@count + (.@found && .@removed < 0);
+	}
+	setarray CraftOffer, .@item, .@removed + 1, .@found;
+	if (.@removed >= 0) {
+		CraftOffer[3] = .@id[.@removed];
+		CraftOffer[4] = .@value[.@removed];
+	}
+	for (.@i = 0; .@i < .@found; .@i++) {
+		CraftOffer[5 + 2 * .@i] = .@options[.@i];
+		CraftOffer[6 + 2 * .@i] = .@optionvalues[.@i];
+	}
+	setarray CraftOffer$, getequipuniqueid(.@slot), callfunc("F_BonusSig", .@slot);
 	return .@count;
+}
+
+// callfunc("F_SwapBonus", <slot>, <place>, <option>, <value>): takes the bonus at <place> (0 for the first, -1 for none)
+// off the item the attached player wears at <slot> (an EQI_ constant), and adds <option> with <value> after the rest,
+// keeping the item's marks (F_ItemLocks, F_MovedBonus).
+function	script	F_SwapBonus	{
+	.@slot = getarg(0);
+	.@removed = getarg(1);
+	.@moved = callfunc("F_MovedBonus", .@slot);
+	.@locks = callfunc("F_ItemLocks", .@slot);
+	for (.@i = 0; .@i < 5; .@i++) {
+		if (.@i == .@removed || !getequiprandomoption(.@slot, .@i, ROA_ID))
+			continue;
+		.@id[.@count] = getequiprandomoption(.@slot, .@i, ROA_ID);
+		.@value[.@count] = getequiprandomoption(.@slot, .@i, ROA_VALUE);
+		.@count++;
+	}
+	.@id[.@count] = getarg(2);
+	.@value[.@count] = getarg(3);
+	// Taking the moved bonus away makes room to move another; the ones after the gap move up.
+	if (.@removed >= 0 && .@removed == .@moved)
+		.@moved = -1;
+	else if (.@removed >= 0 && .@removed < .@moved)
+		.@moved--;
+	for (.@i = 0; .@i <= .@count; .@i++)
+		setrandomoption(.@slot, .@i, .@id[.@i], .@value[.@i], .@i == 0 ? .@locks + 16 * (.@moved + 1) : 0);
+	return;
+}
+
+// callfunc("F_OfferSlot"): where the attached player wears the item a pick of three waits for (F_CraftApply), with the
+// bonuses it had then, as an EQI_ constant, or -1.
+function	script	F_OfferSlot	{
+	.@n = callfunc("F_WornParts", .@parts, 2);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (getequipid(.@parts[.@i]) == CraftOffer[0] && getequipuniqueid(.@parts[.@i]) == CraftOffer$[0]
+			&& callfunc("F_BonusSig", .@parts[.@i]) == CraftOffer$[1])
+			return .@parts[.@i];
+	}
+	return -1;
+}
+
+// callfunc("F_OfferSig"): the bonuses of the attached player's pick of three (F_CraftApply) as ",<option>,<value>..." in
+// order, or "" when none waits.
+function	script	F_OfferSig	{
+	for (.@i = 0; .@i < CraftOffer[2]; .@i++)
+		.@sig$ += "," + CraftOffer[5 + 2 * .@i] + "," + CraftOffer[6 + 2 * .@i];
+	return .@sig$;
+}
+
+// callfunc("F_OfferEnd", <pick>): adds the bonus <pick>, 1 for the first, of the attached player's pick of three
+// (F_CraftApply) to its item, or none of them for 0, and forgets the rest. Returns "", or why it did nothing.
+function	script	F_OfferEnd	{
+	if (getarg(0)) {
+		.@slot = callfunc("F_OfferSlot");
+		if (.@slot < 0)
+			return "Wear your " + getitemname(CraftOffer[0]) + ", with the same bonuses it had when I found these.";
+		callfunc "F_SwapBonus", .@slot, CraftOffer[1] - 1, CraftOffer[3 + 2 * getarg(0)], CraftOffer[4 + 2 * getarg(0)];
+	}
+	deletearray CraftOffer;
+	deletearray CraftOffer$;
+	return "";
 }
 
 // callfunc("F_SocketApply", <slot>, <next>): takes a Socket Shard from the attached player's bag and then Kafra
@@ -591,9 +811,9 @@ function	script	F_RerollUnique	{
 // the attached player's worn <item> in <slots> (the inventory's equip bits), as the Artificer does: an Awakening,
 // Growth, Ascension, Turmoil or Radiant Shard on gear whose power isn't set (F_CraftApply, which says what <lock> and
 // <catalyst> mean), a Radiant Shard on a unique (F_RerollUnique), or a Corruption or Socket Shard (F_Corrupt,
-// F_SocketApply), those last three with no lock, catalyst or zeny. For the portal (webrequests.txt), which sends the
-// gear, its bonuses in slot order and the <zeny> the lock and offering cost as the player saw them, so anything
-// changed since is refused.
+// F_SocketApply), those last three with no lock, catalyst or zeny. "<catalyst>+<second>" uses two catalysts, and
+// "<shard>*3" three shards for a pick of three. For the portal (webrequests.txt), which sends the gear, its bonuses in
+// slot order and the <zeny> the lock and offering cost as the player saw them, so anything changed since is refused.
 function	script	F_WebCraft	{
 	// Checking the catalyst's group and rolling a bonus take more loop steps than the runaway-loop guard allows.
 	freeloop(1);
@@ -602,13 +822,22 @@ function	script	F_WebCraft	{
 	.@shard = atoi(.@arg$[3]);
 	.@lock = atoi(.@arg$[4]);
 	.@catalyst = atoi(.@arg$[5]);
+	.@second = -1;
+	if (compare(.@arg$[5], "+")) {
+		explode(.@pair$, .@arg$[5], "+");
+		.@second = atoi(.@pair$[1]);
+	}
+	.@shards = compare(.@arg$[3], "*3") ? 3 : 1;
 	.@zeny = atoi(.@arg$[6]);
+	if (CraftOffer[0])
+		return "The Artisan is still waiting for you to choose a bonus for your " + getitemname(CraftOffer[0])
+			+ ", so nothing was used.";
 	// Charms are worn in the shadow slots, which the Artificer works on too.
 	.@slot = callfunc("F_SlotOf", atoi(.@arg$[0]), 1);
 	.@offering = getarraysize(getvariableofnpc(.CatalystItem, "Artificer#camp"));
 	// 60006 is Shard Dust.
 	if (.@slot < 0 || .@shard < 60001 || .@shard > 60008 || .@shard == 60006 || .@catalyst < -1
-		|| .@catalyst > .@offering)
+		|| .@catalyst > .@offering || .@second < -1 || .@second > .@offering)
 		return "The Artisan doesn't work that way.";
 	// An empty slot reads as item -1. getequipuniqueid fails on an empty slot, so it gets its own check.
 	.@changed$ = "Your gear changed since you sent this, so nothing was used.";
@@ -637,7 +866,7 @@ function	script	F_WebCraft	{
 	.@base = originalitem(.@item);
 	.@fixed = callfunc("F_FixedPower", .@base);
 	if (.@shard == 60007 || .@shard == 60008 || .@fixed) {
-		if (.@lock != -1 || .@catalyst != -1 || .@zeny)
+		if (.@lock != -1 || .@catalyst != -1 || .@zeny || .@shards > 1)
 			return "The Artisan doesn't work that way.";
 		// Only a unique's rolled bonuses (uniques.txt) take a Radiant Shard once its power is set.
 		if (.@shard != 60007 && .@shard != 60008
@@ -683,28 +912,29 @@ function	script	F_WebCraft	{
 	if (.@rule$ != "")
 		return getitemname(.@shard) + "s only work on " + .@rule$ + ", so nothing was used.";
 	if (.@lock < -1 || .@lock >= .@count || (.@lock >= 0 && (.@count < 2 || (.@shard != 60004 && .@shard != 60005)))
-		|| (.@shard == 60005 && .@catalyst >= 0))
+		|| (.@shard == 60005 && (.@catalyst >= 0 || .@shards > 1)))
 		return "The Artisan doesn't work that way.";
 	.@price = 0;
 	if (.@lock >= 0)
 		.@price += callfunc("F_LockPrice", .@item, callfunc("F_ItemLocks", .@slot), getenchantgrade(.@slot));
 	if (.@catalyst >= 0) {
-		if (!callfunc("F_GroupPick", .@item, .@id, getelementofarray(getvariableofnpc(.Group$, "Artificer#camp"),
-			.@catalyst)))
-			return "Your " + getitemname(.@item) + " can't roll anything from that catalyst's group, so nothing was "
-				+ "used.";
+		.@group$ = callfunc("F_CatalystGroup", .@catalyst, .@second);
+		if (.@group$ == "")
+			return "The Artisan doesn't work that way.";
+		if (!callfunc("F_GroupPick", .@item, .@id, .@group$))
+			return "Your " + getitemname(.@item) + " can't roll anything from " + (.@second < 0 ? "that catalyst's group"
+				: "those catalysts together") + ", so nothing was used.";
 		if (.@catalyst == .@offering)
 			.@price += getelementofarray(getvariableofnpc(.OfferPrice, "Artificer#camp"),
 				callfunc("F_ItemTier", .@item, getenchantgrade(.@slot)));
 	}
-	if (.@catalyst >= 0 && .@catalyst < .@offering) {
-		.@held = getelementofarray(getvariableofnpc(.CatalystItem, "Artificer#camp"), .@catalyst);
-		// The engine can't count or take from a storage window that's open.
-		if (storagecountitem(.@held) < 0)
-			return "Close your Kafra storage in the game, then try again.";
-		if (F_Have(.@held) < 1)
-			return "There's no " + getitemname(.@held) + " in your bag or Kafra storage, so nothing was used.";
-	}
+	// The engine can't count or take from a storage window that's open.
+	if (storagecountitem(.@shard) < 0)
+		return "Close your Kafra storage in the game, then try again.";
+	.@missing = callfunc("F_CatalystMissing", .@catalyst, .@second);
+	if (.@missing)
+		return (.@catalyst == .@second ? "There aren't 2 " + getitemname(.@missing) + "s" : "There's no "
+			+ getitemname(.@missing)) + " in your bag or Kafra storage, so nothing was used.";
 	if (.@price != .@zeny)
 		return "That costs " + F_InsertComma(.@price) + " zeny now, not the " + F_InsertComma(.@zeny) + " the site "
 			+ "showed, so nothing was used. The site shows the new price once the game saves " + strcharinfo(0)
@@ -712,15 +942,33 @@ function	script	F_WebCraft	{
 	if (Zeny < .@price)
 		return "That costs " + F_InsertComma(.@price) + " zeny, and " + strcharinfo(0) + " has " + F_InsertComma(Zeny)
 			+ ", so nothing was used.";
-	if (storagecountitem(.@shard) < 0)
-		return "Close your Kafra storage in the game, then try again.";
-	if (F_Have(.@shard) < 1)
-		return "There's no " + getitemname(.@shard) + " in your bag or Kafra storage, so nothing was used.";
-	.@count = callfunc("F_CraftApply", .@slot, .@shard, .@lock, .@catalyst);
+	if (F_Have(.@shard) < .@shards)
+		return (.@shards > 1 ? "There aren't 3 " + getitemname(.@shard) + "s" : "There's no " + getitemname(.@shard))
+			+ " in your bag or Kafra storage, so nothing was used.";
+	.@count = callfunc("F_CraftApply", .@slot, .@shard, .@lock, .@catalyst, .@second, .@shards);
 	@web_ok = 1;
+	if (.@shards > 1)
+		return "Done: the Artisan found bonuses to choose from for your " + getitemname(.@item) + ". They show here once "
+			+ "the game saves " + strcharinfo(0) + ", within a few minutes, and at any Artisan in the game right away.";
 	return "Done: your " + getitemname(.@item) + " took the " + getitemname(.@shard) + " and has " + .@count
 		+ (.@count == 1 ? " bonus" : " bonuses") + " now. The site shows them once the game saves " + strcharinfo(0)
 		+ ", within a few minutes.";
+}
+
+// F_WebCraftKeep "<pick>,<option>,<value>...": the attached player's choice from a pick of three (F_OfferEnd), for the
+// portal (webrequests.txt): bonus <pick>, 1 for the first, or 0 for none of them. The portal sends the bonuses it showed.
+function	script	F_WebCraftKeep	{
+	explode(.@arg$, getarg(0), ",");
+	.@pick = atoi(.@arg$[0]);
+	if (!CraftOffer[0] || .@pick < 0 || .@pick > CraftOffer[2] || getarg(0) != .@pick + callfunc("F_OfferSig"))
+		return "Those bonuses aren't waiting for a choice anymore.";
+	.@item$ = getitemname(CraftOffer[0]);
+	if (callfunc("F_OfferEnd", .@pick) != "")
+		return "Your " + .@item$ + " has to be on, with the same bonuses it had when you used the shards, so nothing "
+			+ "changed.";
+	@web_ok = 1;
+	return "Done: your " + .@item$ + (.@pick ? " has the bonus you chose." : " stays as it was.") + " The site "
+		+ "shows it once the game saves " + strcharinfo(0) + ", within a few minutes.";
 }
 
 // Moving a bonus (#229) and fusion (PROGRESSION.md, phase 4): the Artisan, or the portal, destroys a rolled item from
@@ -832,6 +1080,8 @@ function	script	F_Fuse	{
 	.@slot = getarg(0);
 	.@to = getarg(1);
 	.@e = getarg(2);
+	if (CraftOffer[0])
+		return "Choose from the bonuses I found for your " + getitemname(CraftOffer[0]) + " first.";
 	.@error$ = callfunc("F_FuseRefusal", .@slot);
 	if (.@error$ != "")
 		return .@error$;
@@ -1169,6 +1419,8 @@ function	script	F_ReforgeRefusal	{
 // stones from the bag and then Kafra storage (F_Take). Returns "", or why it did nothing.
 function	script	F_Reforge	{
 	.@slot = getarg(0);
+	if (CraftOffer[0])
+		return "Choose from the bonuses I found for your " + getitemname(CraftOffer[0]) + " first.";
 	.@refusal$ = callfunc("F_ReforgeRefusal", .@slot);
 	if (.@refusal$ != "")
 		return .@refusal$;

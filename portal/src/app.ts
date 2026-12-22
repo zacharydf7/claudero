@@ -17,8 +17,8 @@ import { Game } from "./calc/game.ts";
 import { savedAccountLayer } from "./calc/status.ts";
 import { COMMUNITY_PLAYERS, communityPage } from "./communityViews.ts";
 import {
-  craftChoices, craftTrade, fuseChoices, haveIn, isCrafting, isTrade, materialIds, POOLS, pullCost, reforgeReview,
-  refineTry, salvageAll, salvageYield, type CraftingData,
+  catalystKey, craftChoices, craftOffer, craftTrade, fuseChoices, haveIn, isCrafting, isTrade, materialIds, POOLS,
+  pullCost, reforgeReview, refineTry, salvageAll, salvageYield, type CraftingData,
 } from "./crafting.ts";
 import {
   corruptConfirmPage, craftingPage, fuseConfirmPage, fuseValue, pullConfirmPage, salvageConfirmPage, type BenchView,
@@ -338,6 +338,10 @@ export function createApp(options: AppOptions): Hono<Env> {
     return page(c, guide.title, guidePage(guide));
   });
 
+  // The pick of three waiting for a character's choice (F_CraftApply), or null.
+  const waitingOffer = async (accountId: number, charId: number) =>
+    craftOffer((await store.characterArrays(accountId, charId, ["CraftOffer"])).get("CraftOffer"));
+
   // The crafting page, after a refused request with its `error`. The bonus table's gear, tier and catalyst come from
   // the query, each falling back to the first, and so do the workbench's item, job and tab unless `back` gives them.
   // Signed in, the page also counts the account's materials and its Guild Hall's refine bonus, and shows a
@@ -353,7 +357,10 @@ export function createApp(options: AppOptions): Hono<Env> {
     const asked = c.req.query("catalyst");
     const catalyst = asked === "offering" ? "offering" as const
       : crafting.catalysts.find(([id]) => String(id) === asked)?.[0] ?? null;
-    const pick = { pool: pool < POOLS.length ? pool : 0, tier: tier >= 1 && tier <= 6 ? tier : 1, catalyst };
+    const secondAsked = c.req.query("second");
+    const second = secondAsked === "same" && catalyst !== "offering" ? catalyst
+      : crafting.catalysts.find(([id]) => String(id) === secondAsked)?.[0] ?? null;
+    const pick = { pool: pool < POOLS.length ? pool : 0, tier: tier >= 1 && tier <= 6 ? tier : 1, catalyst, second };
     if (!account) return page(c, "Crafting", craftingPage(crafting, database, pick, null, null, null, view));
     const [holdings, record, characters, requests, marks] = await Promise.all([
       store.itemHoldings(account.accountId, materialIds(crafting)), store.accountHall(account.accountId),
@@ -361,16 +368,16 @@ export function createApp(options: AppOptions): Hono<Env> {
       store.accountMarks(account.accountId)]);
     const character = characters.find((ch) => ch.charId === charId) ?? chosenCharacter(c, characters);
     const inventory = character ? await store.characterItems(account.accountId, character.charId, "inventory") : [];
-    const [fails, quests, best] = await Promise.all([
+    const [fails, quests, best, offer] = await Promise.all([
       store.refineFails(inventory.filter((s) => s.equip).map((s) => s.uniqueId)),
       character ? store.characterQuests(account.accountId, character.charId) : [],
-      store.accountReforged(account.accountId)]);
+      store.accountReforged(account.accountId), character ? waitingOffer(account.accountId, character.charId) : null]);
     const forge = { opened: quests.some((q) => q.questId === VALKYRIE_QUEST && q.state === 2), best };
     const mine = requests.filter((r) => isCrafting(r.kind) && r.charId === character?.charId);
     // A refused post's page stays put, since reloading it would post again.
     const reload = !error && character?.online && mine.some(settling) ? PENDING_REFRESH_SECONDS : 0;
     return page(c, "Crafting", craftingPage(crafting, database, pick, holdings,
-      { characters, character, inventory, requests: mine, fails, forge, marks, looks },
+      { characters, character, inventory, requests: mine, fails, forge, marks, looks, offer },
       hallBonus(hall, record.levels, hall.refineBonus),
       view, reload, error),
     error ? 400 : 200, reload);
@@ -1235,26 +1242,33 @@ export function createApp(options: AppOptions): Hono<Env> {
       `${stack.equip},${stack.itemId},${stack.uniqueId},${safe ? 1 : 0},${safe ? cost.safe : cost.quick}`, back);
   });
 
-  // A shard button on a worn item: any of the Artificer's shards, with the bonus lock and catalyst picked beside it.
+  // A shard button on a worn item: any of the Artificer's shards, with the bonus lock and catalysts picked beside it,
+  // or three of one for a pick of three.
   // The form carries the item's bonuses and the prices it showed, so a change since is refused. A Corruption Shard
   // can't be undone, so it first shows a page that asks.
   app.post("/crafting/craft", async (c) => {
     const { accountId } = me(c);
     const form = await c.req.parseBody();
     const [charId, slots, item, shard] = [form.char, form.slots, form.item, form.shard].map(wholeNumber);
-    const [lock, catalyst] = [form.lock, form.catalyst].map((value) =>
-      value === undefined || value === "-1" ? -1 : wholeNumber(value));
+    const lock = form.lock === undefined || form.lock === "-1" ? -1 : wholeNumber(form.lock);
+    const catalyst = form.catalyst === undefined ? "-1" : form.catalyst;
+    const three = form.shards === "3";
     const character = (await store.accountCharacters(accountId)).find((ch) => ch.charId === charId);
     const [inventory, holdings] = character ? await Promise.all([
       store.characterItems(accountId, character.charId, "inventory"),
       store.itemHoldings(accountId, materialIds(crafting))]) : [[], []];
     const stack = inventory.find((s) => s.equip !== 0 && s.equip === slots && s.itemId === item
       && s.uniqueId === form.uid);
-    const choices = character && stack ? craftChoices(crafting, database, stack, haveIn(holdings, character)) : null;
+    const choices = character && stack ? craftChoices(crafting, database, stack, character.classId,
+      haveIn(holdings, character)) : null;
     const back = { gear: slots, job: String(shard) };
-    if (!character || !stack || !choices || shard === null || !choices.shards.includes(shard) || lock === null
-      || catalyst === null) {
+    if (!character || !stack || !choices || shard === null || !choices.shards.includes(shard)
+      || lock === null) {
       return showCrafting(c, charId, "That craft isn't valid. Reload the page and try again.", back);
+    }
+    if (await waitingOffer(accountId, character.charId)) {
+      return showCrafting(c, charId, "The Artisan is still waiting for you to choose a bonus. Choose one, or none, "
+        + "before you use another shard.", back);
     }
     if (stack.options.flat().join(",") !== form.options || String(choices.lockPrice ?? "") !== form.lockPrice
       || String(choices.offering ?? "") !== form.offerPrice) {
@@ -1262,16 +1276,18 @@ export function createApp(options: AppOptions): Hono<Env> {
         + "them and try again.", back);
     }
     const [awakening, growth, ascension, turmoil, radiant, corruption] = crafting.materials.shards;
-    const offering = crafting.catalysts.length;
+    const offering = String(crafting.catalysts.length);
+    const adds = [awakening, growth, ascension, turmoil].includes(shard);
     if (lock >= 0 && (choices.lockPrice === null || lock >= stack.options.length
       || (shard !== turmoil && shard !== radiant))) {
       return showCrafting(c, charId, "A lock only works with a Turmoil or Radiant Shard. Pick No lock for the others.",
         back);
     }
-    if (catalyst >= 0 && ![awakening, growth, ascension, turmoil].includes(shard)) {
+    if (catalyst !== "-1" && !adds) {
       return showCrafting(c, charId, "Only a shard that adds or swaps a bonus takes a catalyst.", back);
     }
-    if (catalyst >= 0 && !(catalyst === offering ? choices.offering !== null : choices.catalysts.includes(catalyst))) {
+    if ((three && !adds) || (catalyst !== "-1" && !(catalyst === offering ? choices.offering !== null
+      : choices.catalysts.some((choice) => catalystKey(choice) === catalyst)))) {
       return showCrafting(c, charId, "That craft isn't valid. Reload the page and try again.", back);
     }
     if (shard === corruption && form.confirm !== "1") {
@@ -1279,8 +1295,22 @@ export function createApp(options: AppOptions): Hono<Env> {
     }
     const zeny = (lock >= 0 ? choices.lockPrice ?? 0 : 0) + (catalyst === offering ? choices.offering ?? 0 : 0);
     return sendCrafting(c, accountId, character.charId, "Craft",
-      [stack.equip, stack.itemId, stack.uniqueId, shard, lock, catalyst, zeny, ...stack.options.flat()].join(","),
-      back);
+      [stack.equip, stack.itemId, stack.uniqueId, three ? `${shard}*3` : shard, lock, catalyst, zeny,
+        ...stack.options.flat()].join(","), back);
+  });
+
+  // A bonus chosen from a pick of three, or none of them. The form carries the bonuses it showed.
+  app.post("/crafting/keep", async (c) => {
+    const { accountId } = me(c);
+    const form = await c.req.parseBody();
+    const [charId, pick] = [form.char, form.pick].map(wholeNumber);
+    const character = (await store.accountCharacters(accountId)).find((ch) => ch.charId === charId);
+    const offer = character ? await waitingOffer(accountId, character.charId) : null;
+    if (!character || !offer || pick === null || pick > offer.bonuses.length
+      || form.bonuses !== offer.bonuses.flat().join(",")) {
+      return showCrafting(c, charId, "Those bonuses aren't waiting for a choice anymore.");
+    }
+    return sendCrafting(c, accountId, character.charId, "CraftKeep", [pick, ...offer.bonuses.flat()].join(","), {});
   });
 
   // A salvage button: everything carried with at most some bonuses, or one item. A salvage can't be undone, so it

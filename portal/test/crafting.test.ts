@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { BANDS } from "../src/calc/benchmark.ts";
 import {
-  affixPool, craftChoices, craftedRange, entryBonuses, fuseChoices, groupOpen, loadCrafting, ownEffects, poolShares, pullCost,
+  affixPool, catalystGroup, craftChoices, craftedRange, craftOffer, entryBonuses, fuseChoices, loadCrafting, openOptions,
+  ownEffects, poolShares, pullCost,
   refinedOption, reforgeReview, refineGain, refineScale, refineTry, reviewGear, rollTier, stepValue,
   salvageAll, salvageYield, scaleAmount, craftTrade, tierStones,
   type AffixFamily, type CraftingData,
@@ -13,7 +14,7 @@ const family = (name: string, options: number[], weight: number, ranges = [10, 2
   ({ name, options, weights: [weight, ...Array(10).fill(0)], ranges, exclusive: false, skill: false });
 // In pool 0, A is three times as likely as B, and C never rolls.
 const DATA: CraftingData = { ...loadCrafting(),
-  families: [family("B", [3], 1), family("A", [1, 2], 3), family("C", [4], 0)], socketable: [2201],
+  families: [family("B", [3], 1), family("A", [1, 2], 3), family("C", [4], 0)], skillOptions: {}, socketable: [2201],
   originals: [[680012, 61001]] };
 // Sunglasses are tier 1 loot gear; the Stepless Sandals with 2 slots are a copy of the unique 61001. The Veteran's Mail
 // needs level 120, so it's tier 5 whatever its price.
@@ -50,6 +51,19 @@ test("poolShares_ShouldLeaveTheSharesAlone_WhenGivenACatalystThePoolDoesntRoll",
   const { families, options } = poolShares(DATA, 0, [4]);
   assert.deepEqual(options, []);
   assert.deepEqual(families.map((share) => share.withCatalyst), [0.75, 0.25]);
+});
+
+test("poolShares_ShouldPickTwoRollsInThreeFromTheGroup_WhenGivenTwoThirds", () => {
+  const { options } = poolShares(DATA, 0, [3], 2);
+  near(options[0].withCatalyst, 2 / 3 + 0.25 / 3);
+});
+
+test("poolShares_ShouldCountOnlyTheJobsBonuses_WhenGivenAJob", () => {
+  // Option 1 rolls only for job 7, and so does all of B.
+  const data = { ...DATA, skillLines: [[7]], skillOptions: { 1: [0, 3], 3: [0, -1] } as Record<string, [number, number]> };
+  assert.deepEqual(poolShares(data, 0, [1, 2, 3], 1, 8).options.map((entry) => entry.option), [2]);
+  assert.deepEqual(poolShares(data, 0, [], 1, 8).families.map((share) => share.share), [1]);
+  assert.deepEqual(poolShares(data, 0, [1, 2, 3], 1, 7).options.map((entry) => entry.option), [1, 2, 3]);
 });
 
 test("reviewGear_ShouldTierByPriceAndGiveEachBonusItsShardBest_WhenGivenLootGear", () => {
@@ -356,14 +370,38 @@ test("affixPool_ShouldPickThePoolByWeaponTypeSlotOrCharmSlot_WhenGivenGear", () 
     [0, 1, 1, 2, 3, 4, 5, 10]);
 });
 
-test("groupOpen_ShouldNeedAnOptionThePoolRollsNotHeldOrBarredByItsFamily_WhenGivenAGroup", () => {
-  assert.equal(groupOpen(DATA, 0, [], [3]), true);
-  assert.equal(groupOpen(DATA, 0, [3], [3]), false);
+test("openOptions_ShouldKeepWhatThePoolRollsNotHeldOrBarredByItsFamily_WhenGivenAGroup", () => {
   // C never rolls in pool 0.
-  assert.equal(groupOpen(DATA, 0, [], [4]), false);
+  assert.deepEqual(openOptions(DATA, 0, [], [3, 4], 0), [3]);
+  assert.deepEqual(openOptions(DATA, 0, [3], [3], 0), []);
   const exclusive = { ...DATA, families: [{ ...family("X", [1, 2], 1), exclusive: true }] };
-  assert.equal(groupOpen(exclusive, 0, [1], [2]), false);
-  assert.equal(groupOpen(exclusive, 0, [], [2]), true);
+  assert.deepEqual(openOptions(exclusive, 0, [1], [2], 0), []);
+  assert.deepEqual(openOptions(exclusive, 0, [], [2], 0), [2]);
+});
+
+test("catalystGroup_ShouldNarrowASkillCatalystToAnElement_WhenGivenTheRealCatalysts", () => {
+  const data = loadCrafting();
+  const [fire, formless, force, flow] = [60199, 60186, 60406, 60407].map((id) =>
+    data.catalysts.findIndex(([item]) => item === id));
+  const warlock = 4055;
+  const open = (first: number, second: number) => openOptions(data, 0, [], catalystGroup(data, first, second)!, warlock);
+  // Fire Bolt, Meteor Storm, Crimson Rock and Hell Inferno's damage, and none of the Knights' or Alchemists' fire.
+  assert.deepEqual(open(force, fire).sort((a, b) => a - b), [54, 66, 302, 323]);
+  assert.ok(open(flow, fire).every((option) => data.skillOptions[option][1] === 3));
+  assert.equal(catalystGroup(data, force, force), data.catalysts[force][1]);
+  assert.equal(catalystGroup(data, fire, fire), data.catalysts[fire][1]);
+  for (const [first, second] of [[fire, force], [force, flow], [force, formless], [formless, fire]]) {
+    assert.equal(catalystGroup(data, first, second), null);
+  }
+});
+
+test("craftOffer_ShouldReadTheBonusesWithTheirUnsavedZeros_WhenGivenASavedOffer", () => {
+  // The last bonus's value is 0, and so is everything about a bonus that goes, so the database holds none of them.
+  const saved = [1201, , 2, , , 17, 40, 176] as number[];
+  assert.deepEqual(craftOffer(saved), { item: 1201, lost: null, bonuses: [[17, 40], [176, 0]] });
+  assert.deepEqual(craftOffer([1201, 2, 1, 9, 3, 17, 40]), { item: 1201, lost: [9, 3], bonuses: [[17, 40]] });
+  assert.equal(craftOffer(undefined), null);
+  assert.equal(craftOffer([]), null);
 });
 
 // Catalyst 909's group is option 3 (family B), 910's is option 4 (C, which pool 0 never rolls), and the offering's is
@@ -374,20 +412,25 @@ const WORN_KNIFE = { ...STACK, itemId: 1201, equip: 2 };
 const both = (id: number) => (id === 909 || id === 910 ? 1 : 0);
 
 test("craftChoices_ShouldOfferAwakeningAndTheOpenGroups_WhenGivenANormalItem", () => {
-  assert.deepEqual(craftChoices(CRAFT_DATA, POOL_DB, WORN_KNIFE, both),
-    { shards: [60001, 60007], lockPrice: null, catalysts: [0], offering: 100 });
-  assert.deepEqual(craftChoices(CRAFT_DATA, POOL_DB, WORN_KNIFE, () => 0)?.catalysts, []);
+  assert.deepEqual(craftChoices(CRAFT_DATA, POOL_DB, WORN_KNIFE, 0, both),
+    { shards: [60001, 60007], lockPrice: null, catalysts: [{ catalysts: [0], options: 1 }], offering: 100 });
+  assert.deepEqual(craftChoices(CRAFT_DATA, POOL_DB, WORN_KNIFE, 0, () => 0)?.catalysts, []);
+});
+
+test("craftChoices_ShouldOfferTwoOfTheSame_WhenGivenTwoOfACatalyst", () => {
+  assert.deepEqual(craftChoices(CRAFT_DATA, POOL_DB, WORN_KNIFE, 0, (id) => (id === 909 ? 2 : 0))?.catalysts,
+    [{ catalysts: [0], options: 1 }, { catalysts: [0, 0], options: 1 }]);
 });
 
 test("craftChoices_ShouldDoubleTheLockAndCloseHeldGroups_WhenGivenAnItemWithTwoBonusesAndALock", () => {
   // The Knife is tier 1, and one lock is on it already.
-  assert.deepEqual(craftChoices(CRAFT_DATA, POOL_DB, { ...WORN_KNIFE, options: [[1, 5], [3, 2]], locks: 1 }, both),
+  assert.deepEqual(craftChoices(CRAFT_DATA, POOL_DB, { ...WORN_KNIFE, options: [[1, 5], [3, 2]], locks: 1 }, 0, both),
     { shards: [60003, 60004, 60005, 60007], lockPrice: 10000, catalysts: [], offering: null });
 });
 
 test("craftChoices_ShouldOfferASocketButNoCorruption_WhenGivenSocketableArmorWithFiveBonuses", () => {
   const options: [number, number][] = [[1, 5], [3, 2], [4, 1], [5, 1], [6, 1]];
-  assert.deepEqual(craftChoices(CRAFT_DATA, POOL_DB, { ...STACK, equip: 0x10, options }, both)?.shards,
+  assert.deepEqual(craftChoices(CRAFT_DATA, POOL_DB, { ...STACK, equip: 0x10, options }, 0, both)?.shards,
     [60004, 60005, 60008]);
 });
 
@@ -395,14 +438,14 @@ test("craftChoices_ShouldOfferARadiantShardUntilEveryRollIsAtItsTop_WhenGivenAUn
   // Stepless Sandals roll options 4 (5 to 10), 22 (10 to 20) and 1 (150 to 300); its 2-slot copy rolls the same.
   const sandals = { ...STACK, itemId: 680012, equip: 0x40,
     options: [[4, 10], [22, 12], [1, 300]] as [number, number][] };
-  assert.deepEqual(craftChoices(CRAFT_DATA, POOL_DB, sandals, both),
+  assert.deepEqual(craftChoices(CRAFT_DATA, POOL_DB, sandals, 0, both),
     { shards: [60005, 60007], lockPrice: null, catalysts: [], offering: null });
-  assert.deepEqual(craftChoices(CRAFT_DATA, POOL_DB, { ...sandals, options: [[4, 10], [22, 20], [1, 300]] }, both)
+  assert.deepEqual(craftChoices(CRAFT_DATA, POOL_DB, { ...sandals, options: [[4, 10], [22, 20], [1, 300]] }, 0, both)
     ?.shards, [60007]);
 });
 
 test("craftChoices_ShouldGiveNothing_WhenGivenACorruptedItem", () => {
-  assert.equal(craftChoices(CRAFT_DATA, POOL_DB, { ...WORN_KNIFE, options: [[245, 1]] }, both), null);
+  assert.equal(craftChoices(CRAFT_DATA, POOL_DB, { ...WORN_KNIFE, options: [[245, 1]] }, 0, both), null);
 });
 
 // A Celestial unique garment and what could go into it: a plain level 120 garment, and shoes.
