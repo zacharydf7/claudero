@@ -444,6 +444,11 @@ OnNPCKillEvent:
 		if (rand(100) < 15)
 			callfunc "F_UniqueSummon", "@bloomtraps", 2, 31138, 30000;
 	}
+	// Rimecoil's Fang
+	if (isequipped(61574)) {
+		if (rand(100) < 15)
+			bonus_script "{ bonus bFlee,20; }", 5, 1|8|1024, 1;
+	}
 	// Sporecap Hat
 	if (isequipped(61226)) {
 		if (rand(100) < 15)
@@ -1469,6 +1474,8 @@ OnInit:
 	.Rolls$[61570] = "3 5 10 17 15 30 13 4 8";
 	.Rolls$[61571] = "1 150 300 5 5 10 244 20 30";
 	.Rolls$[61572] = "6 5 10 2 35 70 19 15 30";
+	.Rolls$[61573] = "5 5 10 22 10 20 1 150 300";
+	.Rolls$[61574] = "4 5 10 17 15 30 24 4 8";
 	.Rolls$[61224] = "5 5 10 1 150 300 20 20 35";
 	.Rolls$[61225] = "22 10 20 21 4 7 9 5 10";
 	.Rolls$[61226] = "2 35 70 6 5 10 21 4 7";

@@ -66,7 +66,7 @@ AREAS = [
     # Later areas go last, whatever their act: a set's place here numbers its Regional Album (60280 on).
     (1, 'Fallowfield Farms', 'Fieldhand', ['a1_fild05'], ('subrace', 'Brute', 4)),
     (1, 'Mossgate Gardens', 'Gardener', ['a1_fild06'], ('subrace', 'Plant', 4)),
-    (1, 'Adderstone Gulch', 'Gulchrunner', ['a1_fild07'], ('ele', 'Earth', 4)),
+    (1, 'Adderstone Gulch', 'Gulchrunner', ['a1_fild07'], ('ele', 'Water', 4)),
     (1, 'Mirefen', 'Fenstalker', ['a1_fild08'], ('res', 'Stun', 20)),
     (8, 'Rotmire Mangrove', 'Mirewalker', ['a3_tide01'], ('matk', None, 4)),
     (8, 'Stormtide Coast', 'Stormbreaker', ['a3_tide02'], ('atk', None, 4)),

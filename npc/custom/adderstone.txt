@@ -1,0 +1,1031 @@
+//===== Adderstone Gulch =====================================
+//= What happens in Adderstone Gulch (a1_fild07, act1.txt), a frozen canyon off Wolfrun Hills (#211): Chill, and the
+//= springs and fires that clear it; the adders that stiffen away from their springs; the Whiteout, when embers have to
+//= be carried out to snowed-in travelers (GulchFrost below); Whiteface and Rimecoil; Mountaineer Kessa's The Cooling
+//= Springs (four tasks) and her guest book; and the side quests, Gold in the Snow, Snake Study and The Lost Rope Team.
+//= The quests' text is in deploy/client/quests.lua and their kill counts in db/import/quest_db.yml.
+//= deploy/acts/build.py reads the questinfo lines for the portal's Acts page.
+//============================================================
+
+//===== Chill, warmth and embers =============================
+// F_GulchWarm <x>, <y>: whether that cell in the gulch is warm: beside a spring, Kessa's hut or a fire that's burning.
+function	script	F_GulchWarm	{
+	for (.@i = 0; .@i < 5; .@i++) {
+		if (distance(getarg(0), getarg(1), $@GulchWarmX[.@i], $@GulchWarmY[.@i]) <= 7)
+			return true;
+	}
+	for (.@i = 0; .@i < 7; .@i++) {
+		if ($@GulchFire[.@i] && distance(getarg(0), getarg(1), $@GulchFireX[.@i], $@GulchFireY[.@i]) <= 4)
+			return true;
+	}
+	return false;
+}
+
+// F_Chill <stacks>: chills the attached player: each stack, up to five, slows them by 6% for a minute (@chill, until
+// @chillat).
+function	script	F_Chill	{
+	if (@chillat <= gettimetick(2))
+		@chill = 0;
+	.@before = @chill;
+	@chill = min(5, @chill + getarg(0));
+	@chillat = gettimetick(2) + 60;
+	sc_start SC_SLOWDOWN, 60000, @chill * 6, 10000, SCSTART_NOAVOID;
+	if (@chill == .@before)
+		return;
+	specialeffect2 EF_FROSTDIVER2;
+	dispbottom "The cold gets into your boots. Chill: " + @chill + " of 5.", 0x99CCFF;
+	return;
+}
+
+// F_Thaw: clears the attached player's Chill. Salted Cocoa (60511) does it anywhere.
+function	script	F_Thaw	{
+	if (@chillat <= gettimetick(2))
+		return;
+	@chill = 0;
+	@chillat = 0;
+	sc_end SC_SLOWDOWN;
+	dispbottom "You can feel your toes again.", 0xFFBB66;
+	return;
+}
+
+// F_Ember: gives the attached player an ember, which burns until @ember.
+function	script	F_Ember	{
+	@ember = gettimetick(2) + 30;
+	soundeffect "ef_firewall.wav", 0;
+	dispbottom "You pick out a glowing ember. It'll last 30 seconds.", 0xFFBB66;
+	return;
+}
+
+// F_GulchKill (a kill hook, killhook.txt): a stiff Rock Adder counts for Snake Study, Scrub Raccoons have Gil's lost
+// things, and Whiteface has one of the rope team's tokens.
+function	script	F_GulchKill	{
+	if (strcharinfo(3) != "a1_fild07")
+		return;
+	.@mob = getarg(0);
+	.@stiff = getd("$@GulchCold" + killedgid) >= $@GulchStiffens;
+	if (.@mob == 31155)
+		setd "$@GulchCold" + killedgid, 0;
+	if (.@mob != 31155 && .@mob != 31156 && .@mob != 31560)
+		return;
+	for (.@i = 0; .@i < getarg(5); .@i++) {
+		attachrid getelementofarray(getarg(4), .@i);
+		switch (.@mob) {
+		case 31155:
+			if (!.@stiff || checkquest(91100) != 1 || A1Adders >= 8)
+				break;
+			A1Adders++;
+			questinfo_refresh;
+			dispbottom "Snake Study: " + A1Adders + " of 8 stiff adders.", 0x99CCFF;
+			break;
+		case 31156:
+			callfunc "F_GulchDig";
+			break;
+		case 31560:
+			if (checkquest(91101) != 1 || A1Rope & 1)
+				break;
+			callfunc "F_GulchToken", 0, "There's a brass token on a cord around Whiteface's wrist. He'd kept it.";
+			break;
+		}
+	}
+	return;
+}
+
+// F_GulchDig: the attached player beat a Scrub Raccoon, which may have one of Gil's three lost things (A1Lost has a bit
+// for each). The 15th raccoon in a row without one always does.
+function	script	F_GulchDig	{
+	if (checkquest(91099) != 1 || A1Lost == 7)
+		return;
+	@gulchdigs++;
+	if (rand(100) >= 10 && @gulchdigs < 15)
+		return;
+	@gulchdigs = 0;
+	while (A1Lost & 1 << .@bit)
+		.@bit++;
+	A1Lost |= 1 << .@bit;
+	questinfo_refresh;
+	setarray .@lost$, "pan. There's a hole in it", "lantern. There's still oil in it", "pick. It was digging with it";
+	dispbottom "The raccoon had Gil's " + .@lost$[.@bit] + ". " + callfunc("F_BitCount", A1Lost) + " of 3 found.",
+		0x99CCFF;
+	return;
+}
+
+// F_GulchToken <bit>, <text>: one of The Lost Rope Team's four tokens (A1Rope has a bit for each).
+function	script	F_GulchToken	{
+	A1Rope |= 1 << getarg(0);
+	questinfo_refresh;
+	dispbottom getarg(1) + " " + callfunc("F_BitCount", A1Rope) + " of 4 tokens.", 0x99CCFF;
+	return;
+}
+
+//===== The gulch ============================================
+// One timer, every second, runs Chill, the Whiteout, the bosses, the Rimebound elites and the adders. Each player gets
+// a moment every 4 to 7 minutes.
+-	script	GulchFrost	-1,{
+OnInit:
+	.Map$ = "a1_fild07";
+	// The warm places: the four springs (West, North, Middle, High) and Kessa's hut
+	setarray $@GulchWarmX, 48, 96, 164, 176, 110;
+	setarray $@GulchWarmY, 90, 118, 114, 192, 72;
+	// The four braziers and Rimecoil's three fire pits. $@GulchFire has when each burns out, or 0.
+	setarray $@GulchFireX, 104, 167, 196, 140, 212, 230, 221;
+	setarray $@GulchFireY, 142, 178, 120, 250, 66, 70, 84;
+	$@GulchStiffens = 10;	// how many seconds away from its spring stiffen an adder
+
+	.StormLasts = 600;
+	.ChillEvery = 20;	// seconds between the storm's stacks of Chill
+	.Buried = 5;	// travelers snowed in by a Whiteout
+
+	.BallEvery = 14;	// seconds between Whiteface's snowballs, and the percent of Max HP one takes
+	.BallHurt = 10;
+	.BreathEvery = 13;	// seconds between Rimecoil's breaths
+	.BreathHurt = 9;
+	.IceEvery = 9;	// and between showers of icicles, below 40% HP
+	.IceHurt = 8;
+	.IceTakes = 15;	// the percent of each hit that gets through Rimecoil's ice
+
+	setarray .Sounds$, "se_field_wind_01.wav", "se_field_wind_02.wav", "se_prtbird_01.wav", "se_field_wind_01.wav";
+	for (.@i = 0; .@i < 12; .@i++)
+		disablenpc "Snowman#gd" + .@i;
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	.@now = gettimetick(2);
+	for (.@i = 0; .@i < 7; .@i++) {
+		if ($@GulchFire[.@i] && .@now >= $@GulchFire[.@i])
+			callfunc "F_GulchOut", .@i;
+	}
+	if ($@GulchStorm && .@now >= $@GulchStorm)
+		callsub S_Clear;
+	if (!getmapusers(.Map$))
+		end;
+	callsub S_Players;
+	callsub S_Whiteface;
+	callsub S_Rimecoil;
+	if (.@now % 2 == 0)
+		callsub S_Monsters;
+	if (.@now % 4 == 0) {
+		for (.@i = 0; .@i < 4; .@i++)
+			specialeffect EF_SMOKE, AREA, "Hot Spring#gs" + .@i;
+	}
+	if (.@now >= .NextSound) {
+		.NextSound = .@now + rand(20, 45);
+		soundeffectall .Sounds$[rand(getarraysize(.Sounds$))], 0, .Map$;
+	}
+	end;
+
+// S_Players: warm places clear Chill, the Whiteout adds it everywhere else, and embers burn out.
+S_Players:
+	freeloop(1);
+	.@now = gettimetick(2);
+	.@gust = $@GulchStorm && .@now % .ChillEvery == 0;
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		getmapxy .@m$, .@x, .@y, BL_PC;
+		if (Hp) {
+			if (callfunc("F_GulchWarm", .@x, .@y))
+				callfunc "F_Thaw";
+			else if (.@gust)
+				callfunc "F_Chill", 1;
+		}
+		if (@ember && .@now >= @ember) {
+			@ember = 0;
+			dispbottom "Your ember goes out.", 0x99CCFF;
+		}
+		detachrid;
+	}
+	return;
+
+// S_Monsters: every elite in the gulch is Rimebound, and it and the Frost Wisps chill whoever they reach. A Rock Adder
+// that's led away from its spring for $@GulchStiffens seconds stiffens and crawls until it's back ($@GulchCold<GID>).
+// One that wandered off by itself is put back once nobody's near it: unitwalk refuses the distance.
+S_Monsters:
+	freeloop(1);
+	.@n = getmapunits(BL_MOB, .Map$, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@gid = .@gids[.@i];
+		getunitdata .@gid, .@mob;
+		if (.@mob[UMOB_HP] <= 0)
+			continue;
+		// A respawn resets an elite's name.
+		if (.@mob[UMOB_ELITE] == 1 && strpos(getunitname(.@gid), "Rimebound ") != 0)
+			setunitname .@gid, "Rimebound " + getmonsterinfo(.@mob[UMOB_MOBID], MOB_NAME);
+		if (.@mob[UMOB_MOBID] == 31155)
+			callsub S_Adder, .@gid, .@mob[UMOB_X], .@mob[UMOB_Y], .@mob[UMOB_TARGETID];
+		.@aid = .@mob[UMOB_TARGETID];
+		if (!.@aid || rand(3))
+			continue;
+		if (.@mob[UMOB_ELITE] != 1 && .@mob[UMOB_MOBID] != 31558)
+			continue;
+		if (getunittype(.@aid) != BL_PC)
+			continue;
+		getmapxy .@m$, .@x, .@y, BL_PC, .@aid;
+		if (distance(.@x, .@y, .@mob[UMOB_X], .@mob[UMOB_Y]) > 1)
+			continue;
+		if (attachrid(.@aid)) {
+			if (Hp)
+				callfunc "F_Chill", 1;
+			detachrid;
+		}
+	}
+	return;
+
+S_Adder:
+	.@cold$ = "$@GulchCold" + getarg(0);
+	.@off = 1000;
+	for (.@i = 0; .@i < 4; .@i++) {
+		.@far = distance(getarg(1), getarg(2), $@GulchWarmX[.@i], $@GulchWarmY[.@i]);
+		if (.@far < .@off) {
+			.@off = .@far;
+			.@home = .@i;
+		}
+	}
+	if (.@off <= 24 || !getarg(3)) {
+		if (getd(.@cold$))
+			setd .@cold$, 0;
+		if (.@off > 24) {
+			.@seen = getareaunits(BL_PC, .Map$, getarg(1) - 14, getarg(2) - 14, getarg(1) + 14, getarg(2) + 14);
+			if (!.@seen)
+				unitwarp getarg(0), .Map$, $@GulchWarmX[.@home], $@GulchWarmY[.@home];
+		}
+		return;
+	}
+	setd .@cold$, getd(.@cold$) + 2;
+	if (getd(.@cold$) < $@GulchStiffens)
+		return;
+	if (getd(.@cold$) < $@GulchStiffens + 2)
+		unittalk getarg(0), getunitname(getarg(0)) + " : *stiffens in the cold*";
+	sc_start SC_SLOWDOWN, 3000, 150, 10000, SCSTART_NOAVOID, getarg(0);
+	return;
+
+//===== The Whiteout
+// At a quarter to every hour, for .StormLasts seconds: the braziers blow out, .Buried travelers are snowed in, each at
+// one of the drifts (Snowman#gd0 to #gd11 below, $@GulchBuried), and Frost Wisps ride the storm.
+OnMinute45:
+	if ($@GulchStorm || !getmapusers(.Map$))
+		end;
+	$@GulchStorm = gettimetick(2) + .StormLasts;
+	for (.@i = 0; .@i < 4; .@i++)
+		callfunc "F_GulchOut", .@i;
+	for (.@i = 0; .@i < 12; .@i++) {
+		.@drifts[.@i] = .@i;
+		.@guests[.@i] = .@i;
+	}
+	for (.@i = 0; .@i < .Buried; .@i++) {
+		.@d = rand(12 - .@i);
+		.@g = rand(12 - .@i);
+		.@k = .@drifts[.@d];
+		$@GulchBuried[.@k] = .@guests[.@g] + 1;
+		deletearray .@drifts[.@d], 1;
+		deletearray .@guests[.@g], 1;
+		setnpcdisplay "Snowman#gd" + .@k, "Snowman", 4_M_SNOWMAN;
+		enablenpc "Snowman#gd" + .@k;
+	}
+	$@GulchLeft = .Buried;
+	setmapflag .Map$, MF_BEXP, 120;
+	setmapflag .Map$, MF_DROPBONUS, 20;
+	monster .Map$, 0, 0, "--ja--", 31558, 15;
+	copyarray .Wisps, $@mobid, 15;
+	mapannounce .Map$, "A whiteout rolls down the gulch! Find warmth. " + .Buried + " travelers are out there, " +
+		"snowed in up to their hats. Carry embers to them from Kessa's stove.", bc_map, 0x99CCFF;
+	end;
+
+// OnThawed: someone has just dug out a traveler.
+OnThawed:
+	$@GulchLeft--;
+	if ($@GulchLeft)
+		mapannounce .Map$, "A traveler's on the way to Kessa's hut. " + $@GulchLeft + " still out there.", bc_map,
+			0xFFBB66;
+	else
+		mapannounce .Map$, "That's everyone! Kessa's putting the kettle on.", bc_map, 0xFFBB66;
+	end;
+
+S_Clear:
+	$@GulchStorm = 0;
+	// Every map's bexp is 100 unless set, and 0 would mean no base EXP at all.
+	setmapflag .Map$, MF_BEXP, 100;
+	removemapflag .Map$, MF_DROPBONUS;
+	for (.@i = 0; .@i < 15; .@i++) {
+		if (unitexists(.Wisps[.@i]))
+			removemonster .Wisps[.@i];
+	}
+	deletearray .Wisps;
+	for (.@i = 0; .@i < 12; .@i++) {
+		$@GulchBuried[.@i] = 0;
+		disablenpc "Snowman#gd" + .@i;
+	}
+	mapannounce .Map$, "The whiteout blows itself out." + ($@GulchLeft ? " Kessa's gone to dig out whoever's " +
+		"left." : ""),
+		bc_map, 0x99CCFF;
+	return;
+
+//===== Whiteface
+// S_Whiteface: every .BallEvery seconds he scoops up snow, and two seconds later it lands where his target stood. At
+// half HP two Ridge Apes come down to him.
+S_Whiteface:
+	.@last = .Whiteface;
+	.Whiteface = callfunc("F_Boss", .Map$, 31560);
+	if (!.Whiteface)
+		return;
+	getunitdata .Whiteface, .@white;
+	if (.Whiteface != .@last || .@white[UMOB_HP] <= 0) {
+		.Ball = 0;
+		.BallAt = 0;
+		.Called = false;
+		callfunc "F_BroodLeft", .@last, true;
+	}
+	if (.@white[UMOB_HP] <= 0)
+		return;
+	.@now = gettimetick(2);
+	if (.BallAt && .@now >= .BallAt) {
+		.BallAt = 0;
+		specialeffect EF_FROSTDIVER2, AREA, "#gcball";
+		callsub S_Freeze, .BallX, .BallY, .BallHurt, 2, "A snowball the size of a cow! Step off the mark.";
+	}
+	.@aid = .@white[UMOB_TARGETID];
+	if (!.@aid)
+		return;
+	if (getunittype(.@aid) != BL_PC)
+		return;
+	if (!.Called && .@white[UMOB_HP] * 2 <= .@white[UMOB_MAXHP]) {
+		.Called = true;
+		unittalk .Whiteface, "Whiteface : *roars up the ridge*";
+		callfunc "F_BroodCall", .Whiteface, .Map$, 31559, 2;
+	}
+	if (++.Ball < .BallEvery)
+		return;
+	.Ball = 0;
+	.BallAt = .@now + 2;
+	getmapxy .@m$, .BallX, .BallY, BL_PC, .@aid;
+	movenpc "#gcball", .BallX, .BallY;
+	specialeffect EF_LOCKON, AREA, "#gcball";
+	unittalk .Whiteface, "Whiteface : *scoops up an armful of snow*";
+	return;
+
+// S_Freeze <x>, <y>, <percent>, <Chill>, <text>: a boss's snow or breath lands on the cells around a point. A snowball
+// (Chill 2) also stuns.
+S_Freeze:
+	callfunc "F_Burst", .Map$, getarg(0), getarg(1), 1, getarg(2), getarg(4);
+	.@n = getareaunits(BL_PC, .Map$, getarg(0) - 1, getarg(1) - 1, getarg(0) + 1, getarg(1) + 1, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		attachrid .@aids[.@i];
+		if (Hp) {
+			callfunc "F_Chill", getarg(3);
+			if (getarg(3) == 2)
+				sc_start SC_STUN, 2000, 0, 10000, SCSTART_NOTICKDEF;
+		}
+		detachrid;
+	}
+	return;
+
+//===== Rimecoil
+// S_Rimecoil: he's cased in ice, which takes most of what hits him, except within six cells of a fire pit that's
+// burning. Every .BreathEvery seconds he draws breath, and two seconds later it freezes a line toward his target and
+// puts out the fire pits near it. Below 40% HP, icicles come down on three marks as well.
+S_Rimecoil:
+	.@last = .Rimecoil;
+	.Rimecoil = callfunc("F_Boss", .Map$, 31561);
+	if (!.Rimecoil)
+		return;
+	getunitdata .Rimecoil, .@rime;
+	if (.Rimecoil != .@last || .@rime[UMOB_HP] <= 0) {
+		.Breath = 0;
+		.BreathAt = 0;
+		.Ice = 0;
+		.IceAt = 0;
+		.Bare = -1;	// not known yet
+	}
+	if (.@rime[UMOB_HP] <= 0)
+		return;
+	.@now = gettimetick(2);
+	for (.@i = 4; .@i < 7; .@i++) {
+		if ($@GulchFire[.@i] && distance(.@rime[UMOB_X], .@rime[UMOB_Y], $@GulchFireX[.@i], $@GulchFireY[.@i]) <= 6)
+			.@near = true;
+	}
+	if (.@near != .Bare) {
+		if (.Bare >= 0)
+			unittalk .Rimecoil, "Rimecoil : " + (.@near ? "*the ice on his scales cracks and slides off*" :
+				"*ice creeps back over his scales*");
+		.Bare = .@near;
+		setunitdata .Rimecoil, UMOB_DAMAGETAKEN, .Bare ? 100 : .IceTakes;
+	}
+	if (.BreathAt && .@now >= .BreathAt) {
+		.BreathAt = 0;
+		for (.@i = 0; .@i < 3; .@i++) {
+			specialeffect EF_FROSTDIVER2, AREA, "#gcbreath" + .@i;
+			callsub S_Freeze, .BreathX[.@i], .BreathY[.@i], .BreathHurt, 1, "Freezing breath! Get out of its line.";
+			for (.@k = 4; .@k < 7; .@k++) {
+				if ($@GulchFire[.@k] &&
+					distance(.BreathX[.@i], .BreathY[.@i], $@GulchFireX[.@k], $@GulchFireY[.@k]) <= 4)
+					callfunc "F_GulchOut", .@k;
+			}
+		}
+	}
+	if (.IceAt && .@now >= .IceAt) {
+		.IceAt = 0;
+		for (.@i = 0; .@i < 3; .@i++) {
+			specialeffect EF_FROSTDIVER2, AREA, "#gcice" + .@i;
+			callsub S_Freeze, .IceX[.@i], .IceY[.@i], .IceHurt, 1, "Icicles! Watch for the marks.";
+		}
+	}
+	.@aid = .@rime[UMOB_TARGETID];
+	if (!.@aid)
+		return;
+	if (getunittype(.@aid) != BL_PC)
+		return;
+	getmapxy .@m$, .@x, .@y, BL_PC, .@aid;
+	if (.@rime[UMOB_HP] * 5 < .@rime[UMOB_MAXHP] * 2) {
+		if (++.Ice >= .IceEvery) {
+			.Ice = 0;
+			.IceAt = .@now + 1;
+			for (.@i = 0; .@i < 3; .@i++) {
+				.IceX[.@i] = .@x + (.@i ? rand(-4, 4) : 0);
+				.IceY[.@i] = .@y + (.@i ? rand(-4, 4) : 0);
+				movenpc "#gcice" + .@i, .IceX[.@i], .IceY[.@i];
+				specialeffect EF_LOCKON, AREA, "#gcice" + .@i;
+			}
+		}
+	}
+	if (++.Breath < .BreathEvery)
+		return;
+	.Breath = 0;
+	.BreathAt = .@now + 2;
+	unittalk .Rimecoil, "Rimecoil : *rears back and draws breath*";
+	if (.@x == .@rime[UMOB_X] && .@y == .@rime[UMOB_Y])
+		.@y--;
+	// Three marks in a line toward the target, 2, 5 and 8 cells out, so that a breath hits nobody twice
+	.@far = distance(.@rime[UMOB_X], .@rime[UMOB_Y], .@x, .@y);
+	for (.@i = 0; .@i < 3; .@i++) {
+		.BreathX[.@i] = .@rime[UMOB_X] + (.@x - .@rime[UMOB_X]) * (2 + 3 * .@i) / .@far;
+		.BreathY[.@i] = .@rime[UMOB_Y] + (.@y - .@rime[UMOB_Y]) * (2 + 3 * .@i) / .@far;
+		movenpc "#gcbreath" + .@i, .BreathX[.@i], .BreathY[.@i];
+		specialeffect EF_LOCKON, AREA, "#gcbreath" + .@i;
+	}
+	return;
+
+//===== Moments
+OnPCLoadMapEvent:
+	if (strcharinfo(3) != .Map$)
+		end;
+	if (!@gulch) {
+		@gulch = true;
+		addtimer rand(240, 420) * 1000, strnpcinfo(3) + "::OnMoment";
+	}
+	end;
+
+// OnMoment: a sound and a line for the attached player.
+OnMoment:
+	if (strcharinfo(3) != .Map$) {
+		@gulch = false;
+		end;
+	}
+	addtimer rand(240, 420) * 1000, strnpcinfo(3) + "::OnMoment";
+	if (!Hp)
+		end;
+	switch (rand(5)) {
+	case 0:
+		soundeffect "se_field_wind_01.wav", 0;
+		dispbottom "The wind comes down the ravine, finds the gap in your collar, and stays there.", 0x99CCFF;
+		break;
+	case 1:
+		dispbottom "A shelf of snow slides off the cliff behind you. It lands where you were standing.", 0x99CCFF;
+		break;
+	case 2:
+		dispbottom "Steam drifts past, and for a moment the air smells like bathwater.", 0x99CCFF;
+		break;
+	case 3:
+		soundeffect "ice_close.wav", 0;
+		dispbottom "Somewhere in the crevasses, the ice cracks. Something in there cracks it back.", 0x99CCFF;
+		break;
+	case 4:
+		dispbottom "Far to the northeast, something huge beats its chest, twice, and listens.", 0x99CCFF;
+		break;
+	}
+	end;
+}
+
+// Where Whiteface's snowball, Rimecoil's breath and the icicles are about to land
+a1_fild07,1,1,0	script	#gcball	HIDDEN_NPC,{
+	end;
+}
+a1_fild07,1,1,0	duplicate(#gcball)	#gcbreath0	HIDDEN_NPC
+a1_fild07,1,1,0	duplicate(#gcball)	#gcbreath1	HIDDEN_NPC
+a1_fild07,1,1,0	duplicate(#gcball)	#gcbreath2	HIDDEN_NPC
+a1_fild07,1,1,0	duplicate(#gcball)	#gcice0	HIDDEN_NPC
+a1_fild07,1,1,0	duplicate(#gcball)	#gcice1	HIDDEN_NPC
+a1_fild07,1,1,0	duplicate(#gcball)	#gcice2	HIDDEN_NPC
+
+//===== The fires ============================================
+// The four braziers (#gf0 to #gf3) are lit with an ember and burn for ten minutes. Carry the Fire (91095) counts each
+// one a player brings an ember to (A1Fires). The three fire pits in Rimecoil's hollow (#gf4 to #gf6) are laid ready,
+// and light without one.
+-	script	GulchFire	-1,{
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	.@ember = @ember > gettimetick(2);
+	if ($@GulchFire[.@k]) {
+		if (.@ember)
+			callfunc "F_GulchFed", .@k;
+		callfunc "F_Ember";
+		end;
+	}
+	if (.@k < 4 && !.@ember) {
+		dispbottom "A brazier, stacked and ready. It needs an ember: from Kessa's stove, or from another brazier " +
+			"that's burning.", 0x99CCFF;
+		end;
+	}
+	progressbar "FFBB66", .@k < 4 ? 1 : 3;
+	callfunc "F_GulchFed", .@k;
+	if ($@GulchFire[.@k])
+		end;
+	$@GulchFire[.@k] = gettimetick(2) + 600;
+	setnpcdisplay strnpcinfo(0), 4_BONFIRE;
+	specialeffect EF_FIREHIT;
+	if (.@k < 4)
+		callfunc "F_Ember";
+	end;
+
+OnInit:
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	if (strnpcinfo(2) != "" && .@k < 4)
+		questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91095) == 1 && !(A1Fires & " + (1 << .@k) + ")";
+	end;
+}
+a1_fild07,104,142,4	duplicate(GulchFire)	Brazier#gf0	4_WOODBOX
+a1_fild07,167,178,4	duplicate(GulchFire)	Brazier#gf1	4_WOODBOX
+a1_fild07,196,120,4	duplicate(GulchFire)	Brazier#gf2	4_WOODBOX
+a1_fild07,140,250,4	duplicate(GulchFire)	Brazier#gf3	4_WOODBOX
+a1_fild07,212,66,4	duplicate(GulchFire)	Fire Pit#gf4	4_WOODBOX
+a1_fild07,230,70,4	duplicate(GulchFire)	Fire Pit#gf5	4_WOODBOX
+a1_fild07,221,84,4	duplicate(GulchFire)	Fire Pit#gf6	4_WOODBOX
+
+// F_GulchOut <fire>: puts a brazier or fire pit out.
+function	script	F_GulchOut	{
+	if (!$@GulchFire[getarg(0)])
+		return;
+	$@GulchFire[getarg(0)] = 0;
+	.@fire$ = (getarg(0) < 4 ? "Brazier#gf" : "Fire Pit#gf") + getarg(0);
+	setnpcdisplay .@fire$, 4_WOODBOX;
+	return;
+}
+
+// F_GulchFed <fire>: the attached player brought an ember to a brazier.
+function	script	F_GulchFed	{
+	.@bit = 1 << getarg(0);
+	if (getarg(0) > 3 || checkquest(91095) != 1 || A1Fires & .@bit)
+		return;
+	A1Fires |= .@bit;
+	questinfo_refresh;
+	setarray .@water$, "The North Spring, just below, is still hot. You could cook an egg in it.",
+		"The Middle Spring, back down the ravine, is lukewarm at best.",
+		"There's no spring out here, only a wind from the crevasses that's colder than the snow.",
+		"The High Spring, on the way up here, had a skin of ice at the edges.";
+	dispbottom .@water$[getarg(0)] + " " + callfunc("F_BitCount", A1Fires) + " of 4 braziers.", 0x99CCFF;
+	return;
+}
+
+a1_fild07,113,74,4	script	Kessa's Stove	4_BONFIRE,{
+	callfunc "F_Ember";
+	end;
+}
+
+a1_fild07,48,90,4	script	Hot Spring#gs0	1_JOURNEY_STONE_D,{
+	setarray .@name$, "West", "North", "Middle", "High";
+	dispbottom "The " + .@name$[atoi(charat(strnpcinfo(2), 2))] + " Spring. Stay a minute. The adders do.", 0xFFBB66;
+	end;
+}
+a1_fild07,96,118,4	duplicate(Hot Spring#gs0)	Hot Spring#gs1	1_JOURNEY_STONE_D
+a1_fild07,164,114,4	duplicate(Hot Spring#gs0)	Hot Spring#gs2	1_JOURNEY_STONE_D
+a1_fild07,176,192,4	duplicate(Hot Spring#gs0)	Hot Spring#gs3	1_JOURNEY_STONE_D
+
+//===== The travelers ========================================
+// A drift with someone in it during a Whiteout ($@GulchBuried has who, from 1). An ember thaws them, and they sign
+// Kessa's guest book for everyone nearby.
+-	script	GulchDrift	-1,{
+	.@me$ = strnpcinfo(3);	// setnpcdisplay changes the others
+	.@k = atoi(replacestr(.@me$, "Snowman#gd", ""));
+	.@guest = $@GulchBuried[.@k] - 1;
+	if (.@guest < 0)
+		end;
+	if (@ember <= gettimetick(2)) {
+		dispbottom "A snowman. It blinks at you. Whoever's in there needs an ember, and quickly.", 0x99CCFF;
+		end;
+	}
+	progressbar "FFBB66", 2;
+	if ($@GulchBuried[.@k] != .@guest + 1)
+		end;
+	$@GulchBuried[.@k] = 0;
+	@ember = 0;
+	setnpcdisplay .@me$, $@GulchGuest$[.@guest], $@GulchLook[.@guest];
+	npctalk $@GulchSays$[.@guest], .@me$;
+	getmapxy .@m$, .@x, .@y, BL_NPC;
+	.@n = getareaunits(BL_PC, .@m$, .@x - 14, .@y - 14, .@x + 14, .@y + 14, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		attachrid .@aids[.@i];
+		callfunc "F_GulchSigned", .@guest;
+		detachrid;
+	}
+	donpcevent "GulchFrost::OnThawed";
+	sleep 8000;
+	if (!$@GulchBuried[.@k])
+		disablenpc .@me$;
+	end;
+
+OnInit:
+	setarray $@GulchGuest$, "Osric", "Tilda", "Brother Anselm", "Pepin", "Wren", "Aunt Hedda", "Lucan", "Marigold",
+		"Tobias", "Greta", "The Postman", "Professor Quill";
+	setarray $@GulchLook, 4_M_NFLOSTMAN, 4_F_RANGER, 4_M_DOGTRAVELER2, 4_M_NFLOSTMAN, 4_F_NFLOSTGIRL, 4_F_DOGTRAVELER,
+		4_M_NFLOSTMAN, 4_F_NFLOSTGIRL, 4_M_DOGTRAVELER, 4_F_RANGER, 4_M_NFLOSTMAN, 4_M_POORSCHOLAR;
+	setarray $@GulchSays$, "Is it spring? It's not spring, is it.",
+		"I wasn't lost. I was waiting for the mountain to move.",
+		"I took a vow of silence. I'd like to take it back.",
+		"Somebody put a carrot on me. SOMEBODY PUT A CARROT ON ME.",
+		"I counted eleven thousand snowflakes. They're not all different.",
+		"I told them it was too cold for a picnic. There's still pie, if you've got a chisel.",
+		"Did we win? Oh. There wasn't a contest?",
+		"A raccoon sat on my head the whole time. We've become close.",
+		"I'm fine. I can't feel anything at all. I'm fine!",
+		"If my sister asks, I was only out here for ten minutes.",
+		"I have a letter for Whiteface. He won't sign for it.",
+		"Fascinating. The left ear goes first.";
+	end;
+}
+a1_fild07,70,160,4	duplicate(GulchDrift)	Snowman#gd0	4_M_SNOWMAN
+a1_fild07,40,142,4	duplicate(GulchDrift)	Snowman#gd1	4_M_SNOWMAN
+a1_fild07,46,206,4	duplicate(GulchDrift)	Snowman#gd2	4_M_SNOWMAN
+a1_fild07,84,212,4	duplicate(GulchDrift)	Snowman#gd3	4_M_SNOWMAN
+a1_fild07,205,251,4	duplicate(GulchDrift)	Snowman#gd4	4_M_SNOWMAN
+a1_fild07,119,237,4	duplicate(GulchDrift)	Snowman#gd5	4_M_SNOWMAN
+a1_fild07,260,154,4	duplicate(GulchDrift)	Snowman#gd6	4_M_SNOWMAN
+a1_fild07,250,128,4	duplicate(GulchDrift)	Snowman#gd7	4_M_SNOWMAN
+a1_fild07,180,68,4	duplicate(GulchDrift)	Snowman#gd8	4_M_SNOWMAN
+a1_fild07,48,40,4	duplicate(GulchDrift)	Snowman#gd9	4_M_SNOWMAN
+a1_fild07,150,196,4	duplicate(GulchDrift)	Snowman#gd10	4_M_SNOWMAN
+a1_fild07,216,196,4	duplicate(GulchDrift)	Snowman#gd11	4_M_SNOWMAN
+
+// F_GulchSigned <guest>: a traveler the attached player helped dig out signs their page of Kessa's guest book (A1Guests
+// has a bit for each).
+function	script	F_GulchSigned	{
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	if (checkweight(60511, 1))
+		getitem 60511, 1;	// Salted Cocoa
+	else
+		makeitem 60511, 1, .@m$, .@x, .@y, false, getcharid(0);
+	if (A1Guests & 1 << getarg(0))
+		return;
+	A1Guests |= 1 << getarg(0);
+	dispbottom $@GulchGuest$[getarg(0)] + " signs your page of Kessa's guest book. " +
+		callfunc("F_BitCount", A1Guests) + " of 12 names.", 0xFFBB66;
+	callfunc "F_GulchGifts";
+	return;
+}
+
+// F_GulchGifts: what the attached player's page of the guest book has earned: something at 4, 8 and 12 names, which
+// waits until there's room for it (A1GuestGifts has a bit for each).
+function	script	F_GulchGifts	{
+	setarray .@gift, 60022, 60023, 60514;	// Bronze Key, Silver Key, Costume Fur-lined Earmuffs
+	.@names = callfunc("F_BitCount", A1Guests);
+	for (.@i = 0; .@i < 3; .@i++) {
+		if (.@names < (.@i + 1) * 4 || A1GuestGifts & 1 << .@i)
+			continue;
+		if (!checkweight(.@gift[.@i], 1)) {
+			dispbottom "Kessa has something for your guest book, but you don't have room for it. Talk to her when " +
+				"you do.",
+				0xFFBB66;
+			return;
+		}
+		A1GuestGifts |= 1 << .@i;
+		getitem .@gift[.@i], 1;
+		dispbottom "That's " + (.@i + 1) * 4 + " names in the guest book. Kessa sends you something: " +
+			getitemname(.@gift[.@i]) + ".", 0xFFBB66;
+	}
+	return;
+}
+
+//===== The Cooling Springs ==================================
+// Mountaineer Kessa's four tasks: Carry the Fire (91095, A1Fires has a bit for each brazier), The Frost Trail (91096,
+// A1Trail counts the marks followed), Whiteface (91097) and Rimecoil (91098).
+a1_fild07,110,72,4	script	Mountaineer Kessa	4_F_NFLOSTGIRL,{
+	while (.@step < 4 && checkquest(.Quest[.@step]) == 2)
+		.@step++;
+	callfunc "F_GulchGifts";
+	mes "[Mountaineer Kessa]";
+	if (.@step == 4) {
+		mes "The High Spring was steaming this morning. I washed my socks in it. Best day of my life.";
+		next;
+		callsub S_Book;
+	}
+	.@quest = .Quest[.@step];
+	if (checkquest(.@quest) == -1) {
+		mes .Offer$[.@step];
+		mes "^777777(" + callfunc("F_PowerLine", .Low[.@step], .High[.@step]) + ")^000000";
+		next;
+		.@menu = select("I'll do it:About the cold:Not now");
+		if (.@menu == 3)
+			close;
+		if (.@menu == 2)
+			callsub S_Book;
+		mes "[Mountaineer Kessa]";
+		setquest .@quest;
+		mes .Hint$[.@step];
+		close;
+	}
+	switch (.@step) {
+	case 0:
+		.@done = A1Fires == 15;
+		break;
+	case 1:
+		.@done = A1Trail == 5;
+		break;
+	default:
+		.@done = checkquest(.@quest, HUNTING) == 2;
+	}
+	if (!.@done) {
+		mes .Hint$[.@step];
+		if (!.@step)
+			mes "You've done " + callfunc("F_BitCount", A1Fires) + " of 4.";
+		next;
+		callsub S_Book;
+	}
+	if (!callfunc("F_QuestRoom")) {
+		mes "You're carrying too much to take your reward. Make some room and come back.";
+		close;
+	}
+	completequest .@quest;
+	mes .Done$[.@step];
+	getexp .Exp[.@step], .Job[.@step];
+	switch (.@step) {
+	case 0:
+		getitem 60511, 5;	// Salted Cocoa
+		break;
+	case 1:
+		callfunc "F_SideGear", 1;
+		getitem 611, 1;	// Magnifier
+		mes "^777777(The gear is unidentified: a Magnifier shows its bonuses.)^000000";
+		break;
+	case 2:
+		getitem 60022, 1;	// Bronze Key
+		getitem 60511, 5;
+		break;
+	case 3:
+		getitem 60023, 1;	// Silver Key
+		getitem $@AlbBook[0], 1;	// Album Page
+		callfunc "F_AreaLegacy", "#GulchLegacy", 1, 300, "The Cooling Springs";
+		break;
+	}
+	close;
+
+// S_Book: how the cold works, and the guest book.
+S_Book:
+	mes "[Mountaineer Kessa]";
+	mes "Rules of the gulch. The cold adds up, and it slows you down. The springs, my hut and any fire that's " +
+		"burning take it off you. So does cocoa.";
+	mes "At a quarter to every hour the whiteout comes through, and it always catches somebody. Take an ember from " +
+		"my stove, light the braziers as you go, and dig them out.";
+	next;
+	mes "[Mountaineer Kessa]";
+	.@names = callfunc("F_BitCount", A1Guests);
+	mes "Everyone you dig out signs your page of the guest book. You have " + .@names + " of 12 names" +
+		(.@names == 12 ? ". A full page! Nobody's ever done that." : ".");
+	for (.@i = 0; .@i < 12; .@i++) {
+		if (A1Guests & 1 << .@i)
+			.@list$[getarraysize(.@list$)] = $@GulchGuest$[.@i];
+	}
+	if (.@names)
+		mes "^2E8B57" + implode(.@list$, ", ") + "^000000";
+	close;
+
+OnInit:
+	setarray .Quest, 91095, 91096, 91097, 91098;
+	setarray .Offer$, "Shut the door! There isn't a door. I say it to everyone, it helps. I'm Kessa. I keep this " +
+			"hut, and the braziers, and between them people get across the gulch alive. Lately they've been going " +
+			"out. The braziers, I mean. Mostly.",
+		"Hot in the north, lukewarm in the middle, ice on the High Spring. The heat's going out of them one at a " +
+			"time, and the cold's worst out east. I went that way last week. There's a trail of frost out there, on " +
+			"top of the snow. I followed it until I couldn't feel my nose.",
+		"Whiteface. He's the biggest ape on the ridge, and he only ever came down off it to sleep, in the hollow by " +
+			"the frozen falls. Something's thrown him out of there. He's been taking it out on my braziers.",
+		"So he had a scale stuck in his foot. Look at it! It's as big as a dinner plate, and it's freezing my hand. " +
+			"There's an old climbers' story about an adder that slept under the falls. Rimecoil. It didn't find a " +
+			"warm spring. It's been drinking them.";
+	setarray .Hint$, "Take an ember from my stove and carry it to each of the four braziers: up the north ravine, on " +
+			"the climb above it, at the mouth of the crevasses out east, and at the very top in the north. An ember " +
+			"lasts 30 seconds. Every brazier you light gives you a new one. Have a look at the springs while you're " +
+			"out there.",
+		"The trail starts past the Middle Spring, heading east. Follow it as far as it goes. Warm up first, and " +
+			"again on the way.",
+		"He's on the ridge, up in the northeast. When he scoops up snow, don't be where you were.",
+		"Rimecoil's in the hollow, all the way southeast. The climbers left three fire pits there, laid and ready. " +
+			"He's cased in ice, and you won't get through it in the cold. Light a pit and make him come to you.";
+	setarray .Done$, "All four? In one go? I usually have a cry around the third. Here, cocoa. I put salt in it. " +
+			"Don't make that face.",
+		"A shed skin. Made of frost. As long as a ferry rope, you say, and with a handprint next to it the size of a " +
+			"door. Well, I know whose hand that is. Take this, somebody left it here instead of paying.",
+		"You didn't have to be rude to him. Well, you did. He'll be back on his ridge by supper. What's that he " +
+			"dropped?",
+		"I heard it from here. It went crack, all the way up the gulch, and then every spring let go at once. You " +
+			"should've seen the steam. I couldn't, it was too thick. Take these. You've got a bunk here for life.";
+	setarray .Exp, 3000, 3200, 4500, 7500;
+	setarray .Job, 2000, 2100, 3000, 5000;
+	setarray .Low, 17, 18, 20, 21;
+	setarray .High, 21, 22, 24, 26;
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91095) == -1 && BaseLevel >= 16";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91095) == 2 && checkquest(91096) == -1";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91096) == 2 && checkquest(91097) == -1";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91097) == 2 && checkquest(91098) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91095) == 1 && A1Fires == 15";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91096) == 1 && A1Trail >= 5";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91097) == 1 && checkquest(91097, HUNTING) == 2";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91098) == 1 && checkquest(91098, HUNTING) == 2";
+	end;
+}
+
+// The Frost Trail's five marks, in order. Each one chills whoever finds it.
+-	script	FrostTrail	-1,{
+OnTouch:
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	if (checkquest(91096) != 1 || A1Trail != .@k) {
+		if (A1Trail < .@k)
+			dispbottom "A streak of frost on top of the snow. You can't tell which way it goes from here.", 0x99CCFF;
+		end;
+	}
+	A1Trail++;
+	questinfo_refresh;
+	callfunc "F_Chill", 1;
+	setarray .@mark$, "A streak of frost as wide as a cart, on top of the snow. It heads east.",
+		"The frost runs straight over a boulder and down the other side. It doesn't go around things.",
+		"A Rock Adder, frozen solid in mid-strike. It was striking at the trail.",
+		"The trail squeezes between the ice walls. They've been polished smooth, up to twice your height.",
+		"A shed skin made of frost, as long as a ferry rope. In the snow beside it, there's a handprint the size of " +
+			"a door. Kessa needs to hear about this.";
+	dispbottom .@mark$[.@k] + " (" + A1Trail + " of 5)", 0x99CCFF;
+	end;
+
+OnInit:
+	if (strnpcinfo(2) != "")
+		questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91096) == 1 && A1Trail == " + charat(strnpcinfo(2), 2);
+	end;
+}
+a1_fild07,207,114,0	duplicate(FrostTrail)	Frost#gt0	CLEAR_NPC,3,3
+a1_fild07,226,116,0	duplicate(FrostTrail)	Frost#gt1	CLEAR_NPC,3,3
+a1_fild07,244,122,0	duplicate(FrostTrail)	Frost#gt2	CLEAR_NPC,3,3
+a1_fild07,252,140,0	duplicate(FrostTrail)	Frost#gt3	CLEAR_NPC,3,3
+a1_fild07,250,164,0	duplicate(FrostTrail)	Frost#gt4	CLEAR_NPC,3,3
+
+//===== Side quests ==========================================
+// F_GulchSide: whether the gulch's side quests are open to the attached player: once they've carried the fire for
+// Kessa, or from level 19.
+function	script	F_GulchSide	{
+	return checkquest(91095) == 2 || BaseLevel >= 19;
+}
+
+// Gold in the Snow (91099): the Scrub Raccoons have Gil's pan, lantern and pick (F_GulchDig).
+a1_fild07,45,95,4	script	Gil	4_M_DWARF,{
+	mes "[Gil]";
+	switch (checkquest(91099)) {
+	case -1:
+		if (!callfunc("F_GulchSide")) {
+			mes "There's gold in this gulch. I've been here nineteen years. I'm this close.";
+			close;
+		}
+		mes "Robbed! By raccoons! I put my things down to look at a rock, and it was a nice rock, and when I turned " +
+			"back around they had my pan, my lantern and my pick. They were DIGGING with it.";
+		mes "Get them back for me, will you? Any raccoon might have them. They pass them along.";
+		mes "^777777(" + callfunc("F_PowerLine", 18, 22) + ")^000000";
+		next;
+		if (select("I'll get them back:Not now") == 2)
+			close;
+		setquest 91099;
+		mes "[Gil]";
+		mes "Good! And if they've found any gold, you didn't hear me say any of this.";
+		close;
+	case 1:
+		if (A1Lost != 7) {
+			mes "Three things: a pan, a lantern and a pick. You've found " + callfunc("F_BitCount", A1Lost) + ". " +
+				"They're out there laughing at me. Listen.";
+			close;
+		}
+		callfunc "F_SideDone", 91099, "#GulchLegacy", 2, 100, "Gold in the Snow";
+		mes "My pan! My lantern! My... no, you keep the pick. That raccoon's worn a groove in the handle, and it " +
+			"doesn't fit my hand anymore. There was gold in the pan, by the way. Just a speck. Nineteen years!";
+		getexp 3000, 2000;
+		getitem 60512, 1;	// Gil's Prospector Pick
+		close;
+	default:
+		mes "They're finding more than I am. I've started following them around.";
+		close;
+	}
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(91099) == -1 && F_GulchSide()";
+	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(91099) == 1 && A1Lost == 7";
+	end;
+}
+
+// Snake Study (91100): Rock Adders beaten while they're stiff with cold (A1Adders).
+a1_fild07,156,108,4	script	Ivo	4_M_POORSCHOLAR,{
+	mes "[Ivo]";
+	switch (checkquest(91100)) {
+	case -1:
+		if (!callfunc("F_GulchSide")) {
+			mes "Shh. They're basking.";
+			close;
+		}
+		mes "Why would a snake live in the snow? That's the question. That's my whole thesis. They keep to the " +
+			"springs, you see, and I believe that away from one they simply stop. I've tried to test it. I'm not a " +
+			"fast runner.";
+		mes "Lead them away from their spring, until they stiffen, and then, well. Eight should do.";
+		mes "^777777(" + callfunc("F_PowerLine", 19, 23) + ")^000000";
+		next;
+		if (select("I'll test it:Not now") == 2)
+			close;
+		setquest 91100;
+		mes "[Ivo]";
+		mes "Hit one, then walk. It'll follow. Keep going until you can't see the spring, and give it ten seconds.";
+		close;
+	case 1:
+		if (A1Adders < 8) {
+			mes "Hit one, lead it well away from the spring, and wait for it to stiffen. " + A1Adders + " of 8 so " +
+				"far. I'm writing it all down.";
+			close;
+		}
+		callfunc "F_SideDone", 91100, "#GulchLegacy", 4, 100, "Snake Study";
+		mes "Eight out of eight! Ten seconds, every time! Do you know what this means? Neither do I yet, but it's " +
+			"going to be a very thick book. The adders won't miss these.";
+		getexp 3200, 2100;
+		getitem 60513, 1;	// Adderskin Boots
+		close;
+	default:
+		mes "Chapter one. \"It was cold.\" I think it sets the scene.";
+		close;
+	}
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(91100) == -1 && F_GulchSide()";
+	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(91100) == 1 && A1Adders >= 8";
+	end;
+}
+
+// The Lost Rope Team (91101): four climbers' tokens (A1Rope). Whiteface has one (F_GulchKill), and the other three are
+// at the Climber's Tokens below.
+a1_fild07,152,264,4	script	Climbers' Cairn	1_JOURNEY_STONE_D,{
+	mes "[Climbers' Cairn]";
+	switch (checkquest(91101)) {
+	case -1:
+		mes "^777777A pile of stones with four hooks in it, all empty.^000000";
+		mes "\"Every rope team leaves a token here on the way up, and takes it home on the way down. The last team " +
+			"took theirs with them, for luck.\"";
+		if (!callfunc("F_GulchSide"))
+			close;
+		mes "^777777(" + callfunc("F_PowerLine", 20, 24) + ")^000000";
+		next;
+		if (select("Look for their tokens:Leave it") == 2)
+			close;
+		setquest 91101;
+		mes "[Climbers' Cairn]";
+		// Falls through to what's scratched below.
+	case 1:
+		if (A1Rope == 15) {
+			callfunc "F_SideDone", 91101, "#GulchLegacy", 8, 100, "The Lost Rope Team";
+			mes "^777777You hang the four tokens on the four hooks. There's a loose stone underneath, and a tin box " +
+				"behind it. \"For whoever brings us home. Have one on us.\"^000000";
+			getexp 3400, 2200;
+			getitem 60023, 1;	// Silver Key
+			getitem 60511, 5;	// Salted Cocoa
+			close;
+		}
+		mes "^777777Four lines are scratched underneath, in four different hands:^000000";
+		mes "\"Hedy: going to look at the ice walls from the inside.\"";
+		mes "\"Marsh: having a bath at the highest spring. Don't wait up.\"";
+		mes "\"Little Joss: gone to see what's behind the frozen falls.\"";
+		mes "\"Bram: made a friend on the ridge. He's enormous.\"";
+		close;
+	default:
+		mes "^777777Four tokens, clinking in the wind.^000000";
+		close;
+	}
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(91101) == -1 && F_GulchSide()";
+	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(91101) == 1 && A1Rope == 15";
+	end;
+}
+
+-	script	RopeToken	-1,{
+	.@bit = atoi(charat(strnpcinfo(2), 2));
+	if (checkquest(91101) != 1 || A1Rope & 1 << .@bit) {
+		dispbottom "Somebody from a rope team was here, a long time ago.", 0x99CCFF;
+		end;
+	}
+	progressbar "99CCFF", 2;
+	setarray .@where$, "", "Hedy's token, frozen into the wall at eye level.",
+		"Marsh's token, on a folded towel. The towel's stiff as a board.",
+		"Little Joss's token, hung on an icicle, where the light comes through the falls.";
+	callfunc "F_GulchToken", .@bit, .@where$[.@bit];
+	end;
+}
+a1_fild07,260,144,4	duplicate(RopeToken)	Glint in the Ice#gr1	CLEAR_NPC
+a1_fild07,183,185,4	duplicate(RopeToken)	Folded Towel#gr2	CLEAR_NPC
+a1_fild07,234,80,4	duplicate(RopeToken)	Glint in the Ice#gr3	CLEAR_NPC

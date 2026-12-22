@@ -1420,6 +1420,20 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Kills have a 15% chance to grow a Bloomtrap that fights for you for 30 seconds (up to 2)', None),
     ], [(6, 5, 10), (2, 35, 70), (19, 15, 30)],
         kill='if (rand(100) < 15)\n\tcallfunc "F_UniqueSummon", "@bloomtraps", 2, 31138, 30000;', exclusive=True),
+    # Adderstone Gulch's Whiteface and Rimecoil (npc/custom/act1.txt and adderstone.txt)
+    Unique(61573, "Whiteface's Mantle", 2505, 22, [], 'It was his coat first. He grew it himself.', [
+        ('VIT +2, DEF +1', 'bonus bVit,2; bonus bDef,1;'),
+        ('Damage taken from Water attacks -15%', 'bonus2 bSubEle,Ele_Water,15;'),
+        ('Resistance to Freezing +50%', 'bonus2 bResEff,Eff_Freeze,5000;'),
+        ('When hit, 10% chance to cast Frost Nova Lv 5', 'bonus3 bAutoSpellWhenHit,"WZ_FROSTNOVA",5,100;'),
+    ], [(5, 5, 10), (22, 10, 20), (1, 150, 300)], exclusive=True),
+    Unique(61574, "Rimecoil's Fang", 1207, 23, [], 'Hold it too long and it holds you.', [
+        ('AGI +2, STR +1', 'bonus bAgi,2; bonus bStr,1;'),
+        ('Damage against Water monsters +15%', 'bonus2 bAddEle,Ele_Water,15;'),
+        ('Attacks have a 10% chance to cast Frost Diver Lv 5 on the target', 'bonus3 bAutoSpell,"MG_FROSTDIVER",5,100;'),
+        ('Kills have a 15% chance to shed your skin: FLEE +20 for 5 seconds', None),
+    ], [(4, 5, 10), (17, 15, 30), (24, 4, 8)],
+        kill='if (rand(100) < 15)\n\tbonus_script "{ bonus bFlee,20; }", 5, 1|8|1024, 1;', exclusive=True),
     Unique(61224, 'Tuskhide Guard', 2101, 14, [], 'The old boar wore it for twenty winters first.', [
         ('VIT +2', 'bonus bVit,2;'),
         ('Damage taken from Brute and Demi-Human monsters -10%',

@@ -196,7 +196,7 @@ function	script	F_AlbAreaSets	{
 	callfunc "F_AlbSet", 1, "Mossgate Gardens", "Gardener", 6, 0, 0, 63817, 63818, 63820, 63237, 63822, 63832, 63238;
 	setd "$@AlbMap_a1_fild06", $@AlbSets - 1;
 	// Adderstone Gulch: a1_fild07
-	callfunc "F_AlbSet", 1, "Adderstone Gulch", "Gulchrunner", 2, 0, 0, 63840, 63839;
+	callfunc "F_AlbSet", 1, "Adderstone Gulch", "Gulchrunner", 6, 0, 0, 63239, 63840, 63839, 63240, 63241, 63242, 63243;
 	setd "$@AlbMap_a1_fild07", $@AlbSets - 1;
 	// Mirefen: a1_fild08
 	callfunc "F_AlbSet", 1, "Mirefen", "Fenstalker", 5, 0, 0, 63846, 63847, 63833, 63851, 63853;
@@ -281,7 +281,8 @@ function	script	F_AlbAreaSets	{
 	$@AlbFull$[.@first + 42] = "-4% damage from Brutes.";
 	$@AlbFull$[.@first + 43] = "-4% damage from Plants.";
 	$@AlbComplete$[.@first + 43] = "-6% damage from Plants instead.";
-	$@AlbFull$[.@first + 44] = "+4% damage against the Earth element.";
+	$@AlbFull$[.@first + 44] = "+4% damage against the Water element.";
+	$@AlbComplete$[.@first + 44] = "+6% damage against the Water element instead.";
 	$@AlbFull$[.@first + 45] = "+20% resistance to Stun.";
 	$@AlbFull$[.@first + 46] = "MATK +4%.";
 	$@AlbComplete$[.@first + 46] = "MATK +6% instead.";
@@ -307,7 +308,7 @@ function	script	F_AlbAreaSets	{
 		Ele_Fire, Ele_Fire, Ele_Earth, 0, RC_DemiHuman, RC_DemiHuman, Ele_Poison, Ele_Poison, Ele_Poison, RC_Formless,
 		RC_Formless, 0, 0, Eff_Silence, Ele_Dark, RC_Undead, 0, Eff_Freeze, 0, RC_Demon, RC_Demon, 0, 0, Ele_Wind,
 		Ele_Wind, RC_Dragon, RC_Dragon, Ele_Water, Ele_Water, RC_Angel, RC_Angel, 0, 0, 0, 0, 0, RC_Undead, RC_Undead,
-		RC_Brute, RC_Plant, Ele_Earth, Ele_Earth, Eff_Stun, 0, 0, RC_Fish, RC_Fish;
+		RC_Brute, RC_Plant, Ele_Water, Ele_Water, Eff_Stun, 0, 0, RC_Fish, RC_Fish;
 	setarray $@AlbSBVal, 4, 4, 4, 4, 2000, 4, 4, 4, 4, 4, 4, 4, 4, 2000, 4, 5000, 4, 4, 4, 4, 4, 4, 4, 2, 4, 4, 4, 4, 4,
 		4, 4, 4, 4, 2000, 4, 4, 2, 2000, 4, 4, 4, 2, 2, 4, 4, 4, 4, 4, 4, 4, 4, -3, 2, 2, 3, 3, 6, 6, 4, 4, 4, 4, 2000,
 		4, 4, 8, 8;
@@ -360,10 +361,10 @@ function	script	F_AlbAreaSets	{
 		63192, 31509, 63198, 31515, 63199, 31516, 63193, 31510, 63194, 31511, 63195, 31512, 63196, 31513, 63197, 31514,
 		63201, 31518, 63202, 31519, 63204, 31521, 63205, 31522, 63206, 31523, 63207, 31524, 63802, 31118, 63809, 31125,
 		63806, 31122, 63805, 31121, 63808, 31124, 63235, 31552, 63236, 31553, 63817, 31133, 63820, 31136, 63818, 31134,
-		63822, 31138, 63832, 31148, 63237, 31554, 63840, 31156, 63839, 31155, 63846, 31008, 63847, 31162, 63851, 31164,
-		63853, 31165, 63833, 31149, 63209, 31526, 63210, 31527, 63211, 31528, 63212, 31529, 63213, 31530, 63222, 31538,
-		63223, 31539, 63214, 31531, 63215, 31532, 63216, 31533, 63217, 31534, 63218, 31535, 63225, 31541, 63226, 31542,
-		63228, 31544, 63229, 31545, 63230, 31546, 63231, 31547;
+		63822, 31138, 63832, 31148, 63237, 31554, 63239, 31557, 63840, 31156, 63839, 31155, 63240, 31558, 63241, 31559,
+		63242, 31560, 63846, 31008, 63847, 31162, 63851, 31164, 63853, 31165, 63833, 31149, 63209, 31526, 63210, 31527,
+		63211, 31528, 63212, 31529, 63213, 31530, 63222, 31538, 63223, 31539, 63214, 31531, 63215, 31532, 63216, 31533,
+		63217, 31534, 63218, 31535, 63225, 31541, 63226, 31542, 63228, 31544, 63229, 31545, 63230, 31546, 63231, 31547;
 	freeloop(1);	// with the Album NPC's other OnInit work, more loop jumps than one script run allows
 	for (.@i = 0; .@i < getarraysize(.@mob); .@i += 2)
 		$@AlbMobOf[.@mob[.@i]] = .@mob[.@i + 1];

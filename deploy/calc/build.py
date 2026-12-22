@@ -45,7 +45,7 @@ MONSTER_ATTACKS = {
     'AC_SHOWER': (160, 10), 'SM_BASH': (130, 30), 'SM_MAGNUM': (120, 20), 'KN_BOWLINGBASH': (140, 40),
     'KN_SPEARBOOMERANG': (150, 50), 'KN_SPEARSTAB': (120, 20),
     'CR_SHIELDCHARGE': (120, 20), 'CR_HOLYCROSS': (135, 35), 'AS_GRIMTOOTH': (120, 20), 'MC_MAMMONITE': (150, 50),
-    'TF_SPRINKLESAND': (130, 0),
+    'TF_SPRINKLESAND': (130, 0), 'MC_CARTREVOLUTION': (250, 0),
 }
 # A monster's Water Ball turns each cell around it into a ball, at levels 1 to 5; skill_db lists one hit.
 WATER_BALLS = (1, 9, 9, 25, 25)

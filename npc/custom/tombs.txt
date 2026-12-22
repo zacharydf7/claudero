@@ -22,6 +22,9 @@ OnInit:
 	setarray .Cost31553, 1055, 25;	// Furrow
 	// Mossgate Gardens (a1_fild06): Acorn
 	setarray .Cost31554, 1026, 25;	// The Hoarder
+	// Adderstone Gulch (a1_fild07): Bear's Footskin, Scale of Snakes
+	setarray .Cost31560, 948, 15;	// Whiteface
+	setarray .Cost31561, 926, 25;	// Rimecoil
 	// Spore Hollow (a1_fild02): Shriekroot Fiber, Glowdust
 	setarray .Cost31141, 60042, 10;	// Bloodwing
 	setarray .Cost31142, 60041, 20;	// Glowfly Queen

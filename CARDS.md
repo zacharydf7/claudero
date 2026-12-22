@@ -558,6 +558,11 @@ Haunted Woods' cards were already at this level and didn't change. The other act
 | Cave Bear | Wolfrun Hills | Armor | VIT +5; Max HP +10% |
 | Rock Adder | Adderstone Gulch | Garment | Immune to Poison; FLEE +15 |
 | Scrub Raccoon | Adderstone Gulch | Footgear | AGI +3; LUK +5; Enables Stone Fling |
+| Snow Hare | Adderstone Gulch | Footgear | AGI +2; FLEE +8 |
+| Frost Wisp | Adderstone Gulch | Weapon | MATK +10; 8% chance to cast Cold Bolt level 3 on attack |
+| Ridge Ape | Adderstone Gulch | Armor | STR +2; VIT +2; Damage taken from Water attacks -10% |
+| Whiteface | Adderstone Gulch | Garment | VIT +3; Damage taken from Water attacks -20% |
+| Rimecoil | Adderstone Gulch | Weapon | Damage against Water monsters +20%; 5% chance to Freeze the target on attack |
 | Crag Condor | Wolfrun Hills | Headgear | HIT +10; Damage taken from Wind attacks -20%; DEX +2 |
 | Poacher (chase) | Wolfrun Hills | Accessory | DEX +3; Ranged physical damage +12%; Double Strafe damage +25% |
 | Poacher Trapper | Wolfrun Hills | Accessory | STR +3; Melee physical damage +10%; 5% chance to Stun the target on melee attack |

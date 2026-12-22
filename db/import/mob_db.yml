@@ -7990,6 +7990,230 @@ Body:
     ClientAttackMotion: 0
     DamageMotion: 0
     Ai: 06
+  # Adderstone Gulch's cold-blooded newcomers and its bosses (npc/custom/act1.txt and adderstone.txt, #211). Snow Hares
+  # bolt when they're hit, Frost Wisps and Rimebound elites chill whoever they reach, and Ridge Apes slam the ground.
+  # Whiteface throws snowballs, and Rimecoil is cased in ice wherever no fire's burning.
+  - Id: 31557
+    AegisName: A1_SNOW_HARE
+    Name: Snow Hare
+    Level: 16
+    Hp: 430
+    BaseExp: 90
+    JobExp: 64
+    Attack: 7
+    Attack2: 4
+    Defense: 14
+    MagicDefense: 6
+    Str: 12
+    Agi: 26
+    Vit: 8
+    Int: 4
+    Dex: 16
+    Luk: 20
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Brute
+    Element: Water
+    ElementLevel: 1
+    WalkSpeed: 130
+    AttackDelay: 1456
+    AttackMotion: 456
+    ClientAttackMotion: 456
+    DamageMotion: 336
+    Ai: 01
+    Drops:
+      - Item: Fluff
+        Rate: 4500
+      - Item: Carrot
+        Rate: 1500
+      - Item: Animal's_Skin
+        Rate: 2500
+      - Item: Long_Hair
+        Rate: 600
+      - Item: Snow_Hare_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31558
+    AegisName: A1_FROST_WISP
+    Name: Frost Wisp
+    Level: 20
+    Hp: 640
+    BaseExp: 100
+    JobExp: 92
+    Attack: 11
+    Attack2: 9
+    Defense: 12
+    MagicDefense: 24
+    Str: 16
+    Agi: 28
+    Vit: 8
+    Int: 20
+    Dex: 22
+    Luk: 10
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Formless
+    Element: Water
+    ElementLevel: 2
+    WalkSpeed: 140
+    AttackDelay: 1288
+    AttackMotion: 576
+    ClientAttackMotion: 480
+    DamageMotion: 384
+    Ai: 04
+    Drops:
+      - Item: Cold_Ice
+        Rate: 6000
+      - Item: Ice_Piece
+        Rate: 1500
+      - Item: Crystal_Blue
+        Rate: 100
+      - Item: Frost_Wisp_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31559
+    AegisName: A1_RIDGE_APE
+    Name: Ridge Ape
+    Level: 21
+    Hp: 1500
+    BaseExp: 135
+    JobExp: 104
+    Attack: 17
+    Attack2: 9
+    Defense: 34
+    MagicDefense: 8
+    Str: 34
+    Agi: 10
+    Vit: 22
+    Int: 6
+    Dex: 18
+    Luk: 8
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Brute
+    Element: Water
+    ElementLevel: 1
+    WalkSpeed: 260
+    AttackDelay: 1760
+    AttackMotion: 760
+    ClientAttackMotion: 480
+    DamageMotion: 480
+    Ai: 04
+    Drops:
+      - Item: Fur
+        Rate: 3500
+      - Item: Bear's_Foot
+        Rate: 3500
+      - Item: Ice_Piece
+        Rate: 700
+      - Item: Oridecon_Stone
+        Rate: 10
+      - Item: Ridge_Ape_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31560
+    AegisName: A1_WHITEFACE
+    Name: Whiteface
+    Level: 22
+    Hp: 3300
+    BaseExp: 300
+    JobExp: 240
+    Attack: 17
+    Attack2: 10
+    Defense: 33
+    MagicDefense: 10
+    Str: 38
+    Agi: 14
+    Vit: 24
+    Int: 8
+    Dex: 22
+    Luk: 12
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Brute
+    Element: Water
+    ElementLevel: 1
+    WalkSpeed: 220
+    AttackDelay: 1460
+    AttackMotion: 960
+    ClientAttackMotion: 504
+    DamageMotion: 480
+    Ai: 04
+    Drops:
+      - Item: Whitefaces_Handful
+        Rate: 10000
+      - Item: Bear's_Foot
+        Rate: 5000
+      - Item: Bronze_Chest_Key
+        Rate: 1500
+      - Item: Elunium_Stone
+        Rate: 300
+      - Item: Oridecon_Stone
+        Rate: 200
+      - Item: Old_Blue_Box
+        Rate: 200
+      - Item: Whiteface_Card
+        Rate: 1
+        StealProtected: true
+      - Item: Whitefaces_Mantle
+        Rate: 70
+  - Id: 31561
+    AegisName: A1_RIMECOIL
+    Name: Rimecoil
+    Level: 23
+    Hp: 8200
+    BaseExp: 640
+    JobExp: 520
+    Attack: 18
+    Attack2: 24
+    Defense: 32
+    MagicDefense: 20
+    Str: 40
+    Agi: 20
+    Vit: 26
+    Int: 20
+    Dex: 28
+    Luk: 14
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Brute
+    Element: Water
+    ElementLevel: 2
+    WalkSpeed: 200
+    AttackDelay: 1472
+    AttackMotion: 872
+    ClientAttackMotion: 504
+    DamageMotion: 480
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Rimecoils_Shed_Skin
+        Rate: 10000
+      - Item: Scale_Of_Snakes
+        Rate: 5000
+      - Item: Bronze_Chest_Key
+        Rate: 3000
+      - Item: Elunium_Stone
+        Rate: 1500
+      - Item: Oridecon_Stone
+        Rate: 1000
+      - Item: Old_Blue_Box
+        Rate: 1000
+      - Item: Rimecoil_Card
+        Rate: 1
+        StealProtected: true
+      - Item: Rimecoils_Fang
+        Rate: 150
   # Spore Hollow (npc/custom/act1.txt): its own monsters for levels 12 to 18, with looks that fit a damp,
   # fungal forest (mob_avail.yml), with behaviors (mob_skill_db.txt, mob_chat_db.yml) and their own cards.
   # The official monsters they replace live on in Act 1's Memory Rift.
@@ -9247,7 +9471,7 @@ Body:
     AttackMotion: 576
     ClientAttackMotion: 480
     DamageMotion: 420
-    Ai: 01
+    Ai: 03
     Drops:
       - Item: Raccoon_Leaf
         Rate: 3000
@@ -26787,3 +27011,10 @@ Body:
     Drops:
       - Item: Wrathtide_Treads
         Rate: 200
+  # Two newer official monsters that only lend their looks (mob_avail.yml): db/re/mob_db.yml has them commented out.
+  - Id: 21969
+    AegisName: EP20_RABBIT_ICESLUG
+    Name: Rabbit Iceslug
+  - Id: 22300
+    AegisName: EP21_NPC_SERPENT
+    Name: Serpent

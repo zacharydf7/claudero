@@ -474,6 +474,27 @@ Body:
     Title: Once Around
   - Id: 91094
     Title: Flowers for the Lady
+  # Adderstone Gulch's (npc/custom/adderstone.txt, #211): Kessa's The Cooling Springs, and the gulch's side quests
+  - Id: 91095
+    Title: "The Cooling Springs: Carry the Fire"
+  - Id: 91096
+    Title: "The Cooling Springs: The Frost Trail"
+  - Id: 91097
+    Title: "The Cooling Springs: Whiteface"
+    Targets:
+      - Mob: A1_WHITEFACE
+        Count: 1
+  - Id: 91098
+    Title: "The Cooling Springs: Rimecoil"
+    Targets:
+      - Mob: A1_RIMECOIL
+        Count: 1
+  - Id: 91099
+    Title: Gold in the Snow
+  - Id: 91100
+    Title: Snake Study
+  - Id: 91101
+    Title: The Lost Rope Team
   # Greenwood's Duckling Days, which was 91031, is gone (#199), and Gourd Gathering took its number so the Act 1 side
   # quests stay numbered without a gap (npc/custom/acts.txt).
   - Id: 91031

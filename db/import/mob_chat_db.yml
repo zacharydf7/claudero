@@ -102,3 +102,6 @@ Body:
   - Id: 1022
     Color: 0xFFFFFF
     Dialog: "*rolls into a ball*"
+  - Id: 1023
+    Color: 0xFFFFFF
+    Dialog: "*beats its chest*"

@@ -2923,6 +2923,28 @@ tbl_custom = {
 		ClassNum = 10,
 		costume = false
 	},
+	[61573] = {
+		unidentifiedDisplayName = "Unique Garment",
+		unidentifiedResourceName = "후드",
+		unidentifiedDescriptionName = { "An unidentified ^1E9E1ETier 1 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Whiteface's Mantle",
+		identifiedResourceName = "망토",
+		identifiedDescriptionName = { "^1E9E1ETier 1 Wayfarer Unique^000000", "It was his coat first. He grew it himself.", "^C47A00VIT +2, DEF +1^000000", "^C47A00Damage taken from Water attacks -15%^000000", "^C47A00Resistance to Freezing +50%^000000", "^C47A00When hit, 10% chance to cast Frost Nova Lv 5^000000", "^C47A00VIT +5~10^000000", "^C47A00FLEE +10~20^000000", "^C47A00Max HP +150~300^000000", "Class:^6666CC Garment^000000", "Defense:^0000FF 13^000000", "Weight:^009900 60^000000", "Level Requirement:^009900 22^000000", "Jobs:^6666CC Swordman, Merchant, Thief, Taekwon and Star Gladiator^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61574] = {
+		unidentifiedDisplayName = "Unique Dagger",
+		unidentifiedResourceName = "나이프",
+		unidentifiedDescriptionName = { "An unidentified ^1E9E1ETier 1 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Rimecoil's Fang",
+		identifiedResourceName = "망고슈",
+		identifiedDescriptionName = { "^1E9E1ETier 1 Wayfarer Unique^000000", "Hold it too long and it holds you.", "^C47A00AGI +2, STR +1^000000", "^C47A00Damage against Water monsters +15%^000000", "^C47A00Attacks have a 10% chance to cast Frost Diver Lv 5 on the target^000000", "^C47A00Kills have a 15% chance to shed your skin: FLEE +20 for 5 seconds^000000", "^C47A00AGI +5~10^000000", "^C47A00ATK +15~30^000000", "^C47A00Critical +4~8^000000", "Class:^6666CC Dagger^000000", "Attack:^CC0000 43^000000", "Weight:^009900 60^000000", "Weapon Level:^009900 1^000000", "Level Requirement:^009900 23^000000", "Jobs:^6666CC Swordman, Magician, Archer, Merchant, Thief, Soul Linker and Ninja classes^000000" },
+		slotCount = 3,
+		ClassNum = 31,
+		costume = false
+	},
 	[61224] = {
 		unidentifiedDisplayName = "Unique Shield",
 		unidentifiedResourceName = "가드",
@@ -11730,6 +11752,72 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[60511] = {
+		unidentifiedDisplayName = "Salted Cocoa",
+		unidentifiedResourceName = "초콜렛드링크",
+		unidentifiedDescriptionName = { "Kessa's own. There's salt in it.", "Restores 150 to 190 HP and takes all the Chill off you.", "Weight:^009900 2^000000" },
+		identifiedDisplayName = "Salted Cocoa",
+		identifiedResourceName = "초콜렛드링크",
+		identifiedDescriptionName = { "Kessa's own. There's salt in it.", "Restores 150 to 190 HP and takes all the Chill off you.", "Weight:^009900 2^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60512] = {
+		unidentifiedDisplayName = "Gil's Prospector Pick",
+		unidentifiedResourceName = "메이스",
+		unidentifiedDescriptionName = { "A raccoon wore the groove in the handle. It fits you perfectly.", "^008800STR +1^000000", "^008800LUK +1^000000", "^008800Damage against Earth monsters +5%^000000", "Class:^6666CC Mace^000000", "Attack:^CC0000 78^000000", "Weight:^009900 80^000000", "Weapon Level:^009900 2^000000", "Jobs:^6666CC Novice, Swordman, Merchant and Acolyte classes^000000" },
+		identifiedDisplayName = "Gil's Prospector Pick",
+		identifiedResourceName = "메이스",
+		identifiedDescriptionName = { "A raccoon wore the groove in the handle. It fits you perfectly.", "^008800STR +1^000000", "^008800LUK +1^000000", "^008800Damage against Earth monsters +5%^000000", "Class:^6666CC Mace^000000", "Attack:^CC0000 78^000000", "Weight:^009900 80^000000", "Weapon Level:^009900 2^000000", "Jobs:^6666CC Novice, Swordman, Merchant and Acolyte classes^000000" },
+		slotCount = 1,
+		ClassNum = 8,
+		costume = false
+	},
+	[60513] = {
+		unidentifiedDisplayName = "Adderskin Boots",
+		unidentifiedResourceName = "부츠",
+		unidentifiedDescriptionName = { "Ivo's sample, eight adders long. They like a warm floor.", "^008800AGI +1^000000", "^008800Damage taken from Poison attacks -10%^000000", "^008800Resistance to Poison +30%^000000", "Class:^6666CC Footgear^000000", "Defense:^009900 8^000000", "Weight:^009900 30^000000", "Jobs:^6666CC All Jobs^000000" },
+		identifiedDisplayName = "Adderskin Boots",
+		identifiedResourceName = "부츠",
+		identifiedDescriptionName = { "Ivo's sample, eight adders long. They like a warm floor.", "^008800AGI +1^000000", "^008800Damage taken from Poison attacks -10%^000000", "^008800Resistance to Poison +30%^000000", "Class:^6666CC Footgear^000000", "Defense:^009900 8^000000", "Weight:^009900 30^000000", "Jobs:^6666CC All Jobs^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60514] = {
+		unidentifiedDisplayName = "Costume Fur-lined Earmuffs",
+		unidentifiedResourceName = "귀마개",
+		unidentifiedDescriptionName = { "Twelve people went in on them. One of them was a postman.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
+		identifiedDisplayName = "Costume Fur-lined Earmuffs",
+		identifiedResourceName = "귀마개",
+		identifiedDescriptionName = { "Twelve people went in on them. One of them was a postman.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
+		slotCount = 0,
+		ClassNum = 70,
+		costume = true
+	},
+	[60515] = {
+		unidentifiedDisplayName = "Whiteface's Handful",
+		unidentifiedResourceName = "주머니",
+		unidentifiedDescriptionName = { "Whatever he was holding, packed in snow.", "Holds 3 Salted Cocoas and 2 Phracon, and sometimes an Emveretarcon.", "Weight:^009900 15^000000" },
+		identifiedDisplayName = "Whiteface's Handful",
+		identifiedResourceName = "주머니",
+		identifiedDescriptionName = { "Whatever he was holding, packed in snow.", "Holds 3 Salted Cocoas and 2 Phracon, and sometimes an Emveretarcon.", "Weight:^009900 15^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60516] = {
+		unidentifiedDisplayName = "Rimecoil's Shed Skin",
+		unidentifiedResourceName = "음식보자기",
+		unidentifiedDescriptionName = { "It never melts. There are things frozen into it.", "Holds 5 Salted Cocoas and an Emveretarcon, and sometimes a second one.", "Weight:^009900 30^000000" },
+		identifiedDisplayName = "Rimecoil's Shed Skin",
+		identifiedResourceName = "음식보자기",
+		identifiedDescriptionName = { "It never melts. There are things frozen into it.", "Holds 5 Salted Cocoas and an Emveretarcon, and sometimes a second one.", "Weight:^009900 30^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[60510] = {
 		unidentifiedDisplayName = "Thornmother's Seedpod",
 		unidentifiedResourceName = "음식보자기",
@@ -19914,6 +20002,39 @@ tbl_custom = {
 		identifiedDescriptionName = { "^1E9E1ETier 1 Wayfarer Unique^000000", "It still leans toward the light.", "^C47A00INT +2, VIT +1^000000", "^C47A00MATK +5%^000000", "^C47A00Kills have a 15% chance to grow a Bloomtrap that fights for you for 30 seconds (up to 2)^000000", "^C47A00INT +5~10^000000", "^C47A00Max SP +35~70^000000", "^C47A00MATK +15~30^000000", "Class:^6666CC One-Handed Staff^000000", "Attack:^CC0000 15^000000", "MATK:^CC0000 50^000000", "Weight:^009900 40^000000", "Weapon Level:^009900 1^000000", "Level Requirement:^009900 18^000000", "Jobs:^6666CC Novice, Magician, Acolyte and Soul Linker^000000" },
 		slotCount = 4,
 		ClassNum = 10,
+		costume = false
+	},
+	[685731] = {
+		unidentifiedDisplayName = "Unique Garment",
+		unidentifiedResourceName = "후드",
+		unidentifiedDescriptionName = { "An unidentified ^1E9E1ETier 1 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Whiteface's Mantle",
+		identifiedResourceName = "망토",
+		identifiedDescriptionName = { "^1E9E1ETier 1 Wayfarer Unique^000000", "It was his coat first. He grew it himself.", "^C47A00VIT +2, DEF +1^000000", "^C47A00Damage taken from Water attacks -15%^000000", "^C47A00Resistance to Freezing +50%^000000", "^C47A00When hit, 10% chance to cast Frost Nova Lv 5^000000", "^C47A00VIT +5~10^000000", "^C47A00FLEE +10~20^000000", "^C47A00Max HP +150~300^000000", "Class:^6666CC Garment^000000", "Defense:^0000FF 13^000000", "Weight:^009900 60^000000", "Level Requirement:^009900 22^000000", "Jobs:^6666CC Swordman, Merchant, Thief, Taekwon and Star Gladiator^000000" },
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[685732] = {
+		unidentifiedDisplayName = "Unique Garment",
+		unidentifiedResourceName = "후드",
+		unidentifiedDescriptionName = { "An unidentified ^1E9E1ETier 1 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Whiteface's Mantle",
+		identifiedResourceName = "망토",
+		identifiedDescriptionName = { "^1E9E1ETier 1 Wayfarer Unique^000000", "It was his coat first. He grew it himself.", "^C47A00VIT +2, DEF +1^000000", "^C47A00Damage taken from Water attacks -15%^000000", "^C47A00Resistance to Freezing +50%^000000", "^C47A00When hit, 10% chance to cast Frost Nova Lv 5^000000", "^C47A00VIT +5~10^000000", "^C47A00FLEE +10~20^000000", "^C47A00Max HP +150~300^000000", "Class:^6666CC Garment^000000", "Defense:^0000FF 13^000000", "Weight:^009900 60^000000", "Level Requirement:^009900 22^000000", "Jobs:^6666CC Swordman, Merchant, Thief, Taekwon and Star Gladiator^000000" },
+		slotCount = 2,
+		ClassNum = 0,
+		costume = false
+	},
+	[685744] = {
+		unidentifiedDisplayName = "Unique Dagger",
+		unidentifiedResourceName = "나이프",
+		unidentifiedDescriptionName = { "An unidentified ^1E9E1ETier 1 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Rimecoil's Fang",
+		identifiedResourceName = "망고슈",
+		identifiedDescriptionName = { "^1E9E1ETier 1 Wayfarer Unique^000000", "Hold it too long and it holds you.", "^C47A00AGI +2, STR +1^000000", "^C47A00Damage against Water monsters +15%^000000", "^C47A00Attacks have a 10% chance to cast Frost Diver Lv 5 on the target^000000", "^C47A00Kills have a 15% chance to shed your skin: FLEE +20 for 5 seconds^000000", "^C47A00AGI +5~10^000000", "^C47A00ATK +15~30^000000", "^C47A00Critical +4~8^000000", "Class:^6666CC Dagger^000000", "Attack:^CC0000 43^000000", "Weight:^009900 60^000000", "Weapon Level:^009900 1^000000", "Level Requirement:^009900 23^000000", "Jobs:^6666CC Swordman, Magician, Archer, Merchant, Thief, Soul Linker and Ninja classes^000000" },
+		slotCount = 4,
+		ClassNum = 31,
 		costume = false
 	},
 	[682241] = {
@@ -45777,6 +45898,61 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[73239] = {
+		unidentifiedDisplayName = "Foil Snow Hare Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "AGI +3", "FLEE +9", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Snow Hare Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "AGI +3", "FLEE +9", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73240] = {
+		unidentifiedDisplayName = "Foil Frost Wisp Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "MATK +12", "9.6% chance to cast Cold Bolt level 3 on attack", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Frost Wisp Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "MATK +12", "9.6% chance to cast Cold Bolt level 3 on attack", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73241] = {
+		unidentifiedDisplayName = "Foil Ridge Ape Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "STR +3", "VIT +3", "Damage taken from Water attacks -12%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Ridge Ape Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "STR +3", "VIT +3", "Damage taken from Water attacks -12%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73242] = {
+		unidentifiedDisplayName = "Foil Whiteface Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "VIT +4", "Damage taken from Water attacks -24%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Whiteface Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "VIT +4", "Damage taken from Water attacks -24%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73243] = {
+		unidentifiedDisplayName = "Foil Rimecoil Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage against Water monsters +24%", "6% chance to Freeze the target on attack", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Rimecoil Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage against Water monsters +24%", "6% chance to Freeze the target on attack", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[73786] = {
 		unidentifiedDisplayName = "Foil Withered Willow Card",
 		unidentifiedResourceName = "이름없는카드",
@@ -59312,6 +59488,50 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[83239] = {
+		unidentifiedDisplayName = "Elite Snow Hare Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "AGI +4", "FLEE +11", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Snow Hare Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "AGI +4", "FLEE +11", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[83240] = {
+		unidentifiedDisplayName = "Elite Frost Wisp Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "MATK +14", "11.2% chance to cast Cold Bolt level 3 on attack", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Frost Wisp Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "MATK +14", "11.2% chance to cast Cold Bolt level 3 on attack", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[83241] = {
+		unidentifiedDisplayName = "Elite Ridge Ape Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "STR +4", "VIT +4", "Damage taken from Water attacks -14%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Ridge Ape Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "STR +4", "VIT +4", "Damage taken from Water attacks -14%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[83242] = {
+		unidentifiedDisplayName = "Elite Whiteface Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "VIT +5", "Damage taken from Water attacks -28%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Whiteface Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "VIT +5", "Damage taken from Water attacks -28%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[83786] = {
 		unidentifiedDisplayName = "Elite Withered Willow Card",
 		unidentifiedResourceName = "이름없는카드",
@@ -64714,6 +64934,61 @@ tbl_override = {
 		ClassNum = 0,
 		costume = false,
 		EffectID = 1186
+	},
+	[63239] = {
+		unidentifiedDisplayName = "Snow Hare Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "AGI +2", "FLEE +8", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Snow Hare Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "AGI +2", "FLEE +8", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63240] = {
+		unidentifiedDisplayName = "Frost Wisp Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "MATK +10", "8% chance to cast Cold Bolt level 3 on attack", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Frost Wisp Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "MATK +10", "8% chance to cast Cold Bolt level 3 on attack", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63241] = {
+		unidentifiedDisplayName = "Ridge Ape Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "STR +2", "VIT +2", "Damage taken from Water attacks -10%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Ridge Ape Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "STR +2", "VIT +2", "Damage taken from Water attacks -10%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63242] = {
+		unidentifiedDisplayName = "Whiteface Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "VIT +3", "Damage taken from Water attacks -20%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Whiteface Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "VIT +3", "Damage taken from Water attacks -20%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63243] = {
+		unidentifiedDisplayName = "Rimecoil Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage against Water monsters +20%", "5% chance to Freeze the target on attack", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Rimecoil Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage against Water monsters +20%", "5% chance to Freeze the target on attack", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
 	},
 	[63237] = {
 		unidentifiedDisplayName = "Hoarder Card",

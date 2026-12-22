@@ -516,8 +516,24 @@ to the next, so a new player always knows where to go and never has to look up a
   the first three into Steel, Stun and Sharp Arrows. Six uniques drop only there: the Forest Hunter's Recurve from the
   Hill Wolves, the Waymarker Buckler from the Cairn Golems, the Updraft Mantle from the Crag Condors, the Poacher's
   Skinner from the Poacher Chief, the Greyback Hide from Old Greyback and Ulle's Cap from the Pack Leader.
-- Adderstone Gulch (levels 18 to 19, #202), a rocky canyon off a trail in the hills' west, is where the Scrub
-  Raccoons, which throw stones, and the Rock Adders, which poison, moved from the hills, 35 of each.
+- Adderstone Gulch (levels 16 to 21), off a trail in the hills' west, is a frozen canyon whose hot springs are the only
+  warmth, and they're going cold (#211, npc/custom/adderstone.txt). Snow Hares, which bolt when hit, and Scrub Raccoons,
+  which stand up for each other, roam all of it. Rock Adders keep to the four springs, and stiffen and crawl once
+  they've been led away from one for 10 seconds. Frost Wisps drift through the eastern crevasses and Ridge Apes, which
+  knock players back, hold the northeast ridge. The gulch's own condition is Chill: up to five stacks, each slowing a
+  player by 6% for a minute, from Frost Wisps, Rimebound elites, both bosses and the storm. Springs, Mountaineer Kessa's
+  hut, burning fires and Salted Cocoa clear it. Embers from her stove last 30 seconds and light four braziers, which burn
+  for 10 minutes and give new embers. At a quarter to every hour the Whiteout blows them out for 10 minutes: anyone away
+  from warmth gains a stack every 20 seconds, base EXP and drops are up 20%, and five of twelve named travelers are
+  snowed in as snowmen, each needing an ember brought from fire to fire. There's no token shop. Everyone near a traveler
+  who's dug out gets Salted Cocoa and that traveler's name in their page of the guest book, and 4, 8 and 12 names give a
+  Bronze Key, a Silver Key and a costume. Whiteface, on the ridge every 10 minutes, throws snowballs that stun and calls
+  two apes at half HP. Rimecoil, in the southeast hollow every 15 to 20 minutes, is cased in ice that takes most of what
+  hits him, except within 6 cells of a burning fire pit: players light the hollow's three pits and draw him to them,
+  while his breath freezes a line and puts out the pits near it, and icicles fall below 40% HP. Kessa's The Cooling
+  Springs is four tasks: carry embers to the four braziers, follow a trail of frost, and beat Whiteface and Rimecoil.
+  The side quests are Gil's lost tools (gather), Ivo's stiff adders (a hunt with a condition) and a lost rope team's
+  tokens (a search with clues). Whiteface's Mantle drops only from Whiteface and Rimecoil's Fang from Rimecoil.
 - Memory Rifts (npc/custom/rifts.txt): as the act maps get monsters of their own, the classic ones live on in the rifts.
   Each camp has one, opened by the camp's instance guide, leading onto copies of the official maps, a set for
   each act, kept apart from the rest of the world: 140 in Act 1, 81 in Act 2, 44 in Act 3, 19 in Act 4 and 7 in Act

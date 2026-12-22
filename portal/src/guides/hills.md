@@ -30,8 +30,7 @@ seconds throws a net at your spot: step aside when he takes aim, or it holds you
 dens in the bowl in the south. When it rears up on its hind legs, get away from it: two seconds later its roar stuns
 everyone nearby. At half HP it calls two Cave Bears.
 
-A trail in the west of the hills leads to Adderstone Gulch, for levels 18 and 19: a rocky canyon of Scrub Raccoons,
-which throw stones, and Rock Adders, which poison.
+A trail in the west of the hills leads to [Adderstone Gulch](/guide/gulch), a frozen canyon for levels 16 to 21.
 
 ## The Pack Leader
 

@@ -45,6 +45,7 @@ a1_ember03	mapflag	loadevent
 a1_fild05	mapflag	loadevent
 a1_fild06	mapflag	loadevent
 a1_fild07	mapflag	loadevent
+a1_fild07	mapflag	snow
 a1_fild08	mapflag	loadevent
 
 //===== Warps ================================================
@@ -302,10 +303,21 @@ a1_fild03,220,122,8,6	boss_monster	Poacher Chief	31160,1,600000
 a1_fild03,130,50,8,8	boss_monster	Old Greyback	31161,1,900000
 a1_fild03,230,258,10,10	boss_monster	Pack Leader	31002,1,900000,300000
 
-// Adderstone Gulch (18-19, #202): a rocky canyon off the hills' west, where the Scrub Raccoons, which throw stones,
-// and the Rock Adders, which poison, moved from the hills. Raccoons keep to the west and adders to the east.
-a1_fild07,80,150,65,130	monster	Scrub Raccoon	31156,35
-a1_fild07,218,150,67,130	monster	Rock Adder	31155,35
+// Adderstone Gulch (16-21, #211), a frozen canyon off the hills' west. Snow Hares, which bolt when hit, and Scrub
+// Raccoons, which stand up for each other, are everywhere. Rock Adders keep to the four springs, Frost Wisps to the
+// crevasses in the east and Ridge Apes to the northeast ridge, where Whiteface lives. Rimecoil has the hollow in the
+// southeast. adderstone.txt has the rest.
+a1_fild07,0,0	monster	Snow Hare	31557,40
+a1_fild07,0,0	monster	Scrub Raccoon	31156,45
+a1_fild07,62,92,8,8	monster	Rock Adder	31155,10,15000
+a1_fild07,110,128,9,8	monster	Rock Adder	31155,10,15000
+a1_fild07,180,114,8,7	monster	Rock Adder	31155,10,15000
+a1_fild07,192,200,8,7	monster	Rock Adder	31155,10,15000
+a1_fild07,228,111,20,11	monster	Frost Wisp	31558,16,5000
+a1_fild07,252,146,14,20	monster	Frost Wisp	31558,14,5000
+a1_fild07,248,240,22,14	monster	Ridge Ape	31559,15,30000
+a1_fild07,250,242,8,8	boss_monster	Whiteface	31560,1,600000
+a1_fild07,222,72,8,8	boss_monster	Rimecoil	31561,1,900000,300000
 
 // Haunted Woods (18-28): official monsters retuned to the woods, with new names, elements and behaviors
 // (db/import/mob_db.yml). Ghost Wolves hunt in packs of three and Grave Spores grow in clusters, each kept to a

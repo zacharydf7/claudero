@@ -692,6 +692,55 @@ QuestInfoList[91094] = {
 	},
 	Summary = "Mossgate Gardens"
 }
+QuestInfoList[91095] = {
+	Title = "The Cooling Springs: Carry the Fire",
+	Description = {
+		"Light an ember at Kessa's stove in Adderstone Gulch and carry it to the four braziers: up the north ravine, on the climb above it, at the mouth of the crevasses in the east and at the top of the gulch. An ember burns for 30 seconds, and each brazier gives you a new one. Then return to Mountaineer Kessa."
+	},
+	Summary = "Adderstone Gulch"
+}
+QuestInfoList[91096] = {
+	Title = "The Cooling Springs: The Frost Trail",
+	Description = {
+		"Follow the trail of frost that starts east of the Middle Spring in Adderstone Gulch and runs into the crevasses. It has five marks. Then return to Mountaineer Kessa."
+	},
+	Summary = "Adderstone Gulch"
+}
+QuestInfoList[91097] = {
+	Title = "The Cooling Springs: Whiteface",
+	Description = {
+		"Defeat Whiteface on the northeast ridge of Adderstone Gulch. When he scoops up snow, step off the mark. Then return to Mountaineer Kessa."
+	},
+	Summary = "Adderstone Gulch"
+}
+QuestInfoList[91098] = {
+	Title = "The Cooling Springs: Rimecoil",
+	Description = {
+		"Defeat Rimecoil in the hollow in the southeast of Adderstone Gulch. The ice on his scales only comes off beside a burning fire pit, so light the three in the hollow and fight him next to one. Then return to Mountaineer Kessa."
+	},
+	Summary = "Adderstone Gulch"
+}
+QuestInfoList[91099] = {
+	Title = "Gold in the Snow",
+	Description = {
+		"Get Gil's pan, lantern and pick back from the Scrub Raccoons of Adderstone Gulch, then return to Gil in the west."
+	},
+	Summary = "Adderstone Gulch"
+}
+QuestInfoList[91100] = {
+	Title = "Snake Study",
+	Description = {
+		"Lead Rock Adders away from their spring until they stiffen in the cold, and defeat eight of them that way. Then return to Ivo by the Middle Spring in Adderstone Gulch."
+	},
+	Summary = "Adderstone Gulch"
+}
+QuestInfoList[91101] = {
+	Title = "The Lost Rope Team",
+	Description = {
+		"Find the lost climbers' four tokens in Adderstone Gulch: one in the ice walls, one at the highest spring, one behind the frozen falls in the southeast, and one with a big friend on the ridge. Then hang them on the Climbers' Cairn in the north."
+	},
+	Summary = "Adderstone Gulch"
+}
 QuestInfoList[91009] = {
 	Title = "The Stolen Stash",
 	Description = {
