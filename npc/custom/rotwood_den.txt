@@ -1,0 +1,1229 @@
+//===== Rotwood Den ==========================================
+//= What happens in the Rotwood Den (a1_den, act1.txt), the ant nest that swallowed an old mine (#208): egg sacs that
+//= hatch when they're left alone, nurses that heal the brood, workers carrying loot, the Broodcaller elites, the
+//= Delver Foreman's cave-ins, the Brood Queen's three phases and the shift bell (RotwoodDen below); the Mine Clerk's
+//= The Last Shift (four tasks around the Old Prospector's Laid to Rest), the Shieldwright's forge, and the den's side
+//= quests. Thief in the Den is in act1_side.txt.
+//= The quests' text is in deploy/client/quests.lua and their kill counts in db/import/quest_db.yml.
+//= deploy/acts/build.py reads the questinfo lines for the portal's Acts page.
+//============================================================
+
+// F_DenKill (a kill hook, killhook.txt): a Broodcaller drops three Brood Morsels and now and then an Amber Shard; a
+// laden Brood Worker drops what it carries, which may be the ring of The Thieving Worker; a Corpse Bloom leaves a cloud
+// of spores (RotwoodDen's S_Clouds); and a Brood Nurse beaten before it started a heal counts for Triage.
+function	script	F_DenKill	{
+	if (strcharinfo(3) != "a1_den")
+		return;
+	.@mob = getarg(0);
+	.@x = getarg(1);
+	.@y = getarg(2);
+	if (getarg(3) == 1 && .@x) {
+		makeitem 60480, 3, "this", .@x, .@y, false, getcharid(0);	// Brood Morsel
+		if (rand(100) < 30)
+			makeitem 60482, 1, "this", .@x, .@y, false, getcharid(0);	// Amber Shard
+	}
+	switch (.@mob) {
+	case 31143:
+		.@i = inarray($@DenLaden, killedgid);
+		if (.@i < 0)
+			return;
+		deletearray $@DenLaden[.@i], 1;
+		if (.@x)
+			makeitem 60480, 2, "this", .@x, .@y, false, getcharid(0);
+		break;
+	case 31144:
+		if (.@x) {
+			.@c = $@DenCloud;
+			$@DenCloud = (.@c + 1) % 4;
+			$@DenCloudX[.@c] = .@x;
+			$@DenCloudY[.@c] = .@y;
+			$@DenCloudAt[.@c] = gettimetick(2) + 1;
+			movenpc "#rdspore" + .@c, .@x, .@y;
+			specialeffect EF_VENOMDUST, AREA, "#rdspore" + .@c;
+		}
+		return;
+	case 31146:
+		.@i = inarray($@DenHealed, killedgid);
+		.@healed = .@i >= 0;
+		if (.@healed)
+			deletearray $@DenHealed[.@i], 1;
+		break;
+	case 31150:
+		setd "$@DenSac" + killedgid, 0;
+		return;
+	default:
+		return;
+	}
+	for (.@i = 0; .@i < getarg(5); .@i++) {
+		attachrid getelementofarray(getarg(4), .@i);
+		if (.@mob == 31143) {
+			if (checkquest(91079) == 1 && !F_Have(60487) && !rand(4) && checkweight(60487, 1)) {
+				getitem 60487, 1;	// Engraved Ring
+				dispbottom "Among the crumbs the worker dropped is a wedding ring. There are names inside the band: " +
+					"\"Harl and Ines\".", 0xE0B060;
+			}
+		} else if (checkquest(91080) == 1 && A1Triage < 15) {
+			if (.@healed) {
+				dispbottom "Triage: that nurse had already started a heal, so it doesn't count.", 0xFFAA66;
+			} else {
+				A1Triage++;
+				questinfo_refresh;
+				dispbottom "Triage: " + A1Triage + " of 15 nurses beaten before they started healing.", 0xE0B060;
+			}
+		}
+	}
+	return;
+}
+
+// F_DenSide: whether the attached player sees the den's side quests yet.
+function	script	F_DenSide	{
+	return checkquest(91075) == 2 || BaseLevel >= 16;
+}
+
+//===== The den ==============================================
+// One timer, every second, runs the den's monsters, both bosses and the shift bell. Each player gets a moment every 4
+// to 7 minutes.
+-	script	RotwoodDen	-1,{
+OnInit:
+	.Map$ = "a1_den";
+	.HatchAfter = 30;	// seconds an egg sac waits with someone near before it hatches
+	.HatchLimit = 8;	// the most hatched Brood Workers alive at once
+	.ClutchAfter = 20;	// seconds until a sac the Queen or the bell brought hatches
+	.HealEvery = 8;	// seconds between a Brood Nurse's heals
+	.HealBelow = 70;	// the percent of HP below which an ant gets healed
+	.LadenWorkers = 6;
+	.CaveEvery = 15;	// seconds between the Delver Foreman's cave-ins
+	.CaveHurt = 15;	// the percent of Max HP a cave-in takes
+	.ShriekEvery = 20;	// seconds between the Brood Queen's shrieks
+	.ClutchEvery = 40;	// and between her clutches
+	.NurseEvery = 30;	// and between the nurses that come to her below 30% HP
+
+	.BellX = 66;
+	.BellY = 116;
+	.BellReach = 15;	// how near the bell counts as holding it
+	.BellWaves = 5;
+	.BellRest = 3600;	// seconds until the bell can ring again once it's been held
+	.BellRetry = 600;	// and once it's been lost
+	.BellBoost = 900;	// seconds that a bell's extra EXP, drops and egg sacs last
+	// Where the waves come in: the way from the entrance, the Old Dig and the east tunnel
+	setarray .MouthX, 60, 50, 84;
+	setarray .MouthY, 128, 104, 118;
+
+	// The brood, which nurses heal
+	setarray .Ants, 31143, 31145, 31146, 31152;
+	setarray .Sounds$, "soldier_andre_stand.wav", "andre_move.wav", "andre_stand.wav", "skel_worker_move.wav";
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	.@now = gettimetick(2);
+	if (getmapusers(.Map$)) {
+		callsub S_Foreman;
+		callsub S_Queen;
+		callsub S_Clutch;
+		callsub S_Clouds;
+		if (.@now % 2 == 0)
+			callsub S_Brood;
+		if (.@now >= .NextSound) {
+			.NextSound = .@now + rand(20, 45);
+			soundeffectall .Sounds$[rand(getarraysize(.Sounds$))], 0, .Map$;
+		}
+	}
+	if (.BellEnd)
+		callsub S_Bell;
+	end;
+
+// S_Brood: every two seconds, looks over the den's monsters: its elites, nurses, egg sacs and laden workers.
+S_Brood:
+	freeloop(1);
+	.@now = gettimetick(2);
+	.@n = getmapunits(BL_MOB, .Map$, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@gid = .@gids[.@i];
+		getunitdata .@gid, .@mob;
+		if (.@mob[UMOB_HP] <= 0)
+			continue;
+		.@id = .@mob[UMOB_MOBID];
+		.@listed = inarray($@DenLaden, .@gid);
+		if (.@mob[UMOB_ELITE] == 1) {
+			if (.@listed >= 0)
+				deletearray $@DenLaden[.@listed], 1;
+			callsub S_Broodcaller, .@gid;
+		} else if (.@id == 31143) {
+			.@name$ = getunitname(.@gid);
+			if (.@listed >= 0) {
+				.@laden++;
+				if (.@name$ != "Laden Brood Worker")
+					setunitname .@gid, "Laden Brood Worker";
+			} else if (.@name$ == "Laden Brood Worker") {
+				// A spawned worker keeps its GID, and its name, when it comes back.
+				setunitname .@gid, "Brood Worker";
+			} else if (!.@mob[UMOB_TARGETID]) {
+				.@free[getarraysize(.@free)] = .@gid;
+			}
+		}
+		if (.@id == 31146)
+			callsub S_Nurse, .@gid;
+		else if (.@id == 31150)
+			callsub S_Sac, .@gid;
+	}
+	while (.@laden < .LadenWorkers && getarraysize(.@free)) {
+		.@k = rand(getarraysize(.@free));
+		$@DenLaden[getarraysize($@DenLaden)] = .@free[.@k];
+		setunitname .@free[.@k], "Laden Brood Worker";
+		deletearray .@free[.@k], 1;
+		.@laden++;
+	}
+	return;
+
+// S_Broodcaller <elite>: every elite in the den is a Broodcaller. It takes the name, and lays two egg sacs around it
+// once it's down to half HP.
+S_Broodcaller:
+	.@gid = getarg(0);
+	getunitdata .@gid, .@mob;
+	// Names stop at 23 characters, so a Broodcaller keeps only the last word of its kind's.
+	explode(.@words$, getmonsterinfo(.@mob[UMOB_MOBID], MOB_NAME), " ");
+	.@name$ = "Broodcaller " + .@words$[getarraysize(.@words$) - 1];
+	// A spawned monster keeps its GID when it respawns, and an elite's respawn resets its name: then it's a new one.
+	if (getunitname(.@gid) != .@name$) {
+		setunitname .@gid, .@name$;
+		setd ".Called" + .@gid, 0;
+	}
+	if (.@mob[UMOB_HP] * 2 <= .@mob[UMOB_MAXHP] && !getd(".Called" + .@gid)) {
+		setd ".Called" + .@gid, 1;
+		unittalk .@gid, .@name$ + " : *drops two eggs. They're already moving*";
+		callsub S_Lay, .@mob[UMOB_X], .@mob[UMOB_Y], 3, 2, .@gid;
+	}
+	return;
+
+// S_Nurse <nurse>: every .HealEvery seconds, a Brood Nurse spends a second healing another hurt ant within 7 cells, the
+// Queen first. A hit stops it, but even a heal it only started keeps it out of Triage ($@DenHealed).
+S_Nurse:
+	.@gid = getarg(0);
+	if (gettimetick(2) < getd(".HealAt" + .@gid))
+		return;
+	getunitdata .@gid, .@mob;
+	.@n = getareaunits(BL_MOB, .Map$, .@mob[UMOB_X] - 7, .@mob[UMOB_Y] - 7, .@mob[UMOB_X] + 7, .@mob[UMOB_Y] + 7,
+		.@near);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@near[.@i], .@ant;
+		if (.@ant[UMOB_HP] <= 0 || .@ant[UMOB_HP] * 100 >= .@ant[UMOB_MAXHP] * .HealBelow)
+			continue;
+		if (.@near[.@i] == .@gid || inarray(.Ants, .@ant[UMOB_MOBID]) < 0)
+			continue;
+		if (!.@hurt || .@ant[UMOB_MOBID] == 31152)
+			.@hurt = .@near[.@i];
+	}
+	if (!.@hurt)
+		return;
+	setd ".HealAt" + .@gid, gettimetick(2) + .HealEvery;
+	if (inarray($@DenHealed, .@gid) < 0)
+		$@DenHealed[getarraysize($@DenHealed)] = .@gid;
+	unitskilluseid .@gid, "AL_HEAL", 2, .@hurt, 1, true;
+	return;
+
+// S_Sac <egg sac>: an egg sac that has had someone within 8 cells for .HatchAfter seconds cracks open, and a Brood
+// Worker crawls out. It cracks a few seconds before. $@DenSac<GID> keeps how long it's waited.
+S_Sac:
+	.@gid = getarg(0);
+	if (inarray(.EggGid, .@gid) >= 0)
+		return;	// S_Clutch hatches these
+	getunitdata .@gid, .@sac;
+	.@x = .@sac[UMOB_X];
+	.@y = .@sac[UMOB_Y];
+	.@n = getareaunits(BL_PC, .Map$, .@x - 8, .@y - 8, .@x + 8, .@y + 8, .@aids);
+	.@waited = .@n ? getd("$@DenSac" + .@gid) + 2 : 0;
+	setd "$@DenSac" + .@gid, .@waited;
+	if (.@waited == .HatchAfter - 6)
+		unittalk .@gid, "Amber Egg Sac : *crack*";
+	if (.@waited < .HatchAfter)
+		return;
+	setd "$@DenSac" + .@gid, 0;
+	for (.@i = getarraysize(.Hatched) - 1; .@i >= 0; .@i--) {
+		if (!unitexists(.Hatched[.@i]))
+			deletearray .Hatched[.@i], 1;
+	}
+	if (getarraysize(.Hatched) >= .HatchLimit)
+		return;
+	unitkill .@gid;
+	soundeffectall "ant_egg_die.wav", 0, .Map$, .@x - 10, .@y - 10, .@x + 10, .@y + 10;
+	monster .Map$, .@x, .@y, "--ja--", 31143, 1;
+	.Hatched[getarraysize(.Hatched)] = $@mobid[0];
+	unitattack $@mobid[0], .@aids[0];
+	return;
+
+// S_Lay <x>, <y>, <cells>, <count>{, <mother>}: lays egg sacs around a point that hatch into Brood Soldiers after
+// .ClutchAfter seconds unless they're broken: the Queen's or a Broodcaller's, which join its brood, or the bell's.
+S_Lay:
+	areamonster .Map$, getarg(0) - getarg(2), getarg(1) - getarg(2), getarg(0) + getarg(2), getarg(1) + getarg(2),
+		"--ja--", 31150, getarg(3);
+	for (.@i = 0; .@i < getarg(3); .@i++) {
+		.@k = getarraysize(.EggGid);
+		.EggGid[.@k] = $@mobid[.@i];
+		.EggAt[.@k] = gettimetick(2) + .ClutchAfter;
+		.EggBoss[.@k] = getarg(4, 0);
+	}
+	return;
+
+// S_Clutch: hatches the sacs S_Lay laid when their time comes, and forgets the broken ones.
+S_Clutch:
+	.@now = gettimetick(2);
+	for (.@i = getarraysize(.EggGid) - 1; .@i >= 0; .@i--) {
+		.@gid = .EggGid[.@i];
+		.@boss = .EggBoss[.@i];
+		.@alive = unitexists(.@gid);
+		if (.@alive) {
+			getunitdata .@gid, .@sac;
+			.@alive = .@sac[UMOB_HP] > 0;
+		}
+		if (.@alive && .@now < .EggAt[.@i])
+			continue;
+		deletearray .EggGid[.@i], 1;
+		deletearray .EggAt[.@i], 1;
+		deletearray .EggBoss[.@i], 1;
+		if (!.@alive)
+			continue;
+		removemonster .@gid;
+		.@x = .@sac[UMOB_X];
+		.@y = .@sac[UMOB_Y];
+		monster .Map$, .@x, .@y, "--ja--", 31145, 1;
+		.@soldier = $@mobid[0];
+		if (.@boss) {
+			.@k = getarraysize($@BroodGid);
+			$@BroodGid[.@k] = .@soldier;
+			$@BroodBoss[.@k] = .@boss;
+		} else {
+			.WaveGid[getarraysize(.WaveGid)] = .@soldier;
+		}
+		.@n = getareaunits(BL_PC, .Map$, .@x - 12, .@y - 12, .@x + 12, .@y + 12, .@aids);
+		if (.@n)
+			unitattack .@soldier, .@aids[rand(.@n)];
+	}
+	return;
+
+// S_Clouds: the spores a Corpse Bloom leaves (F_DenKill) hang for four seconds, and from the second one they can poison
+// whoever stands within a cell.
+S_Clouds:
+	.@now = gettimetick(2);
+	for (.@c = 0; .@c < 4; .@c++) {
+		if (!$@DenCloudAt[.@c] || .@now < $@DenCloudAt[.@c])
+			continue;
+		if (.@now > $@DenCloudAt[.@c] + 3) {
+			$@DenCloudAt[.@c] = 0;
+			continue;
+		}
+		.@n = getareaunits(BL_PC, .Map$, $@DenCloudX[.@c] - 1, $@DenCloudY[.@c] - 1, $@DenCloudX[.@c] + 1,
+			$@DenCloudY[.@c] + 1, .@aids);
+		for (.@i = 0; .@i < .@n; .@i++) {
+			attachrid .@aids[.@i];
+			if (Hp && !getstatus(SC_POISON)) {
+				sc_start SC_POISON, 10000, 0, 5000;
+				if (getstatus(SC_POISON))
+					dispbottom "The bloom's spores get into your lungs. Step back when one bursts.", 0xFFAA66;
+			}
+			detachrid;
+		}
+	}
+	return;
+
+// S_Foreman: every .CaveEvery seconds of a fight the Delver Foreman raises his pick over his target's spot, and two
+// seconds later the roof comes down on it, for .CaveHurt% of Max HP and a 2 second stun within a cell. At half HP he
+// whistles up three Dead Delvers, once.
+S_Foreman:
+	.@last = .Foreman;
+	.Foreman = callfunc("F_Boss", .Map$, 31151);
+	if (!.Foreman)
+		return;
+	getunitdata .Foreman, .@boss;
+	if (.Foreman != .@last || .@boss[UMOB_HP] <= 0) {
+		.Whistled = false;
+		.Pick = 0;
+		.CaveAt = 0;
+	}
+	if (.@boss[UMOB_HP] <= 0)
+		return;
+	if (.CaveAt && gettimetick(2) >= .CaveAt) {
+		.CaveAt = 0;
+		specialeffect EF_CRASHEARTH, AREA, "#rdrock";
+		.@n = getareaunits(BL_PC, .Map$, .CaveX - 1, .CaveY - 1, .CaveX + 1, .CaveY + 1, .@aids);
+		for (.@i = 0; .@i < .@n; .@i++) {
+			attachrid .@aids[.@i];
+			if (Hp)
+				sc_start SC_STUN, 2000, 0, 10000, SCSTART_NOTICKDEF;
+			detachrid;
+		}
+		callfunc "F_Burst", .Map$, .CaveX, .CaveY, 1, .CaveHurt,
+			"The roof comes down on you! Step aside when the Foreman raises his pick.";
+	}
+	if (!.@boss[UMOB_TARGETID])
+		return;
+	if (.@boss[UMOB_HP] * 2 < .@boss[UMOB_MAXHP] && !.Whistled) {
+		.Whistled = true;
+		unittalk .Foreman, "Delver Foreman : *blows the shift whistle* Back to work!";
+		callfunc "F_BroodCall", .Foreman, .Map$, 31147, 3;
+	}
+	if (++.Pick < .CaveEvery || getunittype(.@boss[UMOB_TARGETID]) != BL_PC)
+		return;
+	.Pick = 0;
+	getmapxy(.@m$, .CaveX, .CaveY, BL_PC, .@boss[UMOB_TARGETID]);
+	.CaveAt = gettimetick(2) + 2;
+	movenpc "#rdrock", .CaveX, .CaveY;
+	specialeffect EF_LOCKON, AREA, "#rdrock";
+	unittalk .Foreman, "Delver Foreman : *raises his pick at the roof*";
+	return;
+
+// S_Queen: the Brood Queen's fight in three phases. Down to 60% HP, she shrieks every .ShriekEvery seconds, and two
+// seconds later two Brood Soldiers dig their way in, unless four of hers still live. Then she lays four egg sacs around
+// her every .ClutchEvery seconds. Below 30% HP she fights faster, her bites poison (mob_skill_db.txt), and a Brood
+// Nurse comes to heal her every .NurseEvery seconds.
+S_Queen:
+	.@last = .Queen;
+	.Queen = callfunc("F_Boss", .Map$, 31152);
+	if (!.Queen)
+		return;
+	getunitdata .Queen, .@queen;
+	if (.Queen != .@last || .@queen[UMOB_HP] <= 0) {
+		callfunc "F_BroodLeft", .@last, true;
+		for (.@i = getarraysize(.EggGid) - 1; .@i >= 0; .@i--) {
+			if (.@last && .EggBoss[.@i] == .@last) {
+				if (unitexists(.EggGid[.@i]))
+					removemonster .EggGid[.@i];
+				deletearray .EggGid[.@i], 1;
+				deletearray .EggAt[.@i], 1;
+				deletearray .EggBoss[.@i], 1;
+			}
+		}
+		.Shriek = 0;
+		.ShriekAt = 0;
+		.ClutchAt = 0;
+		.NurseAt = 0;
+		.Frenzy = false;
+	}
+	if (.@queen[UMOB_HP] <= 0)
+		return;
+	.@now = gettimetick(2);
+	if (.ShriekAt && .@now >= .ShriekAt) {
+		.ShriekAt = 0;
+		callfunc "F_BroodCall", .Queen, .Map$, 31145, 2;
+	}
+	if (!.@queen[UMOB_TARGETID])
+		return;
+	.@hp = .@queen[UMOB_HP] * 100 / .@queen[UMOB_MAXHP];
+	if (.@hp >= 60) {
+		if (++.Shriek < .ShriekEvery || callfunc("F_BroodLeft", .Queen) >= 4)
+			return;
+		.Shriek = 0;
+		.ShriekAt = .@now + 2;
+		emotion ET_ANGER, .Queen;
+		unittalk .Queen, "Brood Queen : *shrieks, and the walls start to crumble*";
+		return;
+	}
+	if (.@hp >= 30) {
+		if (.@now < .ClutchAt)
+			return;
+		.ClutchAt = .@now + .ClutchEvery;
+		unittalk .Queen, "Brood Queen : *lays a clutch of eggs. They're already moving*";
+		callsub S_Lay, .@queen[UMOB_X], .@queen[UMOB_Y], 5, 4, .Queen;
+		return;
+	}
+	if (!.Frenzy) {
+		.Frenzy = true;
+		.NurseAt = .@now + 5;
+		setunitdata .Queen, UMOB_ADELAY, .@queen[UMOB_ADELAY] * 7 / 10;
+		setunitdata .Queen, UMOB_AMOTION, .@queen[UMOB_AMOTION] * 7 / 10;
+		unittalk .Queen, "Brood Queen : *goes into a frenzy, and calls for her nurses*";
+	}
+	if (.@now >= .NurseAt) {
+		.NurseAt = .@now + .NurseEvery;
+		callfunc "F_BroodCall", .Queen, .Map$, 31146, 1;
+	}
+	return;
+
+//===== The shift bell
+// Whoever rings the miners' old bell (Shift Bell#rd) calls the brood to it in five waves. A wave comes once the last
+// one is beaten, or when .WaveLimit runs out. Holding the bell through all five pays 3 Swarm Amber, and 1 more to
+// whoever never fell, or 1 to whoever fell and isn't back at the bell; losing it from the fourth wave on still pays 1.
+// From the ring, the den gives 20% more base EXP and drops for .BellBoost seconds, with 8 more egg sacs in the
+// hatchery, unless the bell is lost.
+OnRing:
+	if (.Holding || gettimetick(2) < .BellNext)
+		end;
+	.@now = gettimetick(2);
+	.Holding = true;
+	.BellEnd = .@now + .BellBoost;
+	.Wave = 0;
+	.WaveAt = .@now + 5;
+	.Rest = false;
+	.Empty = 0;
+	deletearray .WaveGid;
+	deletearray .Fell;
+	mapannounce .Map$, "The shift bell rings through the den. The brood stirs, and it's coming for the bell!",
+		bc_map, 0xE0B060;
+	soundeffectall "se_prtchbell_02.wav", 0, .Map$;
+	setmapflag .Map$, MF_BEXP, 120;
+	setmapflag .Map$, MF_DROPBONUS, 20;
+	areamonster .Map$, 136, 106, 170, 154, "--ja--", 31150, 8;
+	copyarray .BellSac[0], $@mobid[0], 8;
+	end;
+
+S_Bell:
+	.@now = gettimetick(2);
+	if (!.Holding) {
+		if (.@now >= .BellEnd)
+			callsub S_BellQuiet;
+		return;
+	}
+	.@n = getareaunits(BL_PC, .Map$, .BellX - .BellReach, .BellY - .BellReach, .BellX + .BellReach, .BellY + .BellReach,
+		.@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		attachrid .@aids[.@i];
+		.@alive = Hp > 0;
+		detachrid;
+		if (.@alive)
+			.@up[getarraysize(.@up)] = .@aids[.@i];
+		else if (inarray(.Fell, .@aids[.@i]) < 0)
+			.Fell[getarraysize(.Fell)] = .@aids[.@i];
+	}
+	.@holding = getarraysize(.@up);
+	.Empty = .@holding ? 0 : .Empty + 1;
+	for (.@i = getarraysize(.WaveGid) - 1; .@i >= 0; .@i--) {
+		if (!unitexists(.WaveGid[.@i]))
+			deletearray .WaveGid[.@i], 1;
+	}
+	.@left = getarraysize(.WaveGid);
+	for (.@i = 0; .@i < getarraysize(.EggGid); .@i++) {
+		if (!.EggBoss[.@i])
+			.@left++;
+	}
+	if (.Empty >= 15 || (.Wave == .BellWaves && .@left && .@now >= .WaveLimit)) {
+		mapannounce .Map$, "The brood swarms over the shift bell, and it falls silent.", bc_map, 0xFFAA66;
+		if (.Wave >= 4) {
+			for (.@i = 0; .@i < .@holding; .@i++) {
+				if (inarray(.Fell, .@up[.@i]) < 0)
+					callsub S_BellPay, .@up[.@i], 1;
+			}
+			for (.@i = 0; .@i < getarraysize(.Fell); .@i++)
+				callsub S_BellPay, .Fell[.@i], 1;
+		}
+		.BellNext = .@now + .BellRetry;
+		callsub S_BellQuiet;
+		return;
+	}
+	if (.Wave && !.@left && !.Rest) {
+		if (.Wave == .BellWaves) {
+			.Holding = false;
+			.BellNext = .BellEnd - .BellBoost + .BellRest;
+			mapannounce .Map$, "The last of the swarm breaks. The shift bell has held!", bc_map, 0xE0B060;
+			soundeffectall "se_prtchbell_02.wav", 0, .Map$;
+			for (.@i = 0; .@i < .@holding; .@i++)
+				callsub S_BellPay, .@up[.@i], inarray(.Fell, .@up[.@i]) < 0 ? 4 : 3;
+			for (.@i = 0; .@i < getarraysize(.Fell); .@i++) {
+				if (inarray(.@up, .Fell[.@i]) < 0)
+					callsub S_BellPay, .Fell[.@i], 1;
+			}
+			return;
+		}
+		.Rest = true;
+		.WaveAt = .@now + 4;
+	}
+	if (.@now < .WaveAt || !.@holding || .Wave == .BellWaves)
+		return;
+	.Wave++;
+	.Rest = false;
+	.WaveLimit = .@now + (.Wave == .BellWaves ? 150 : 75);
+	.WaveAt = .WaveLimit;
+	mapannounce .Map$, "Wave " + .Wave + " of " + .BellWaves + ".", bc_map, 0xE0B060;
+	switch (.Wave) {
+	case 1:
+		callsub S_Send, 31143, 6;
+		break;
+	case 2:
+		callsub S_Send, 31143, 4;
+		callsub S_Send, 31145, 2;
+		break;
+	case 3:
+		callsub S_Send, 31143, 3;
+		callsub S_Lay, .BellX, .BellY, 6, 3;
+		break;
+	case 4:
+		callsub S_Send, 31145, 4;
+		callsub S_Send, 31146, 1;
+		break;
+	case 5:
+		callsub S_Send, 31145, 5;
+		callsub S_Send, 31146, 1;
+		callsub S_Lay, .BellX, .BellY, 6, 2;
+		break;
+	}
+	return;
+
+// S_Send <monster>, <count>: sends that many of a wave's monsters at the bell, from one of the ways in.
+S_Send:
+	.@m = rand(getarraysize(.MouthX));
+	areamonster .Map$, .MouthX[.@m] - 4, .MouthY[.@m] - 4, .MouthX[.@m] + 4, .MouthY[.@m] + 4, "--ja--", getarg(0),
+		getarg(1);
+	copyarray .@gids[0], $@mobid[0], getarg(1);
+	.@n = getareaunits(BL_PC, .Map$, .BellX - .BellReach, .BellY - .BellReach, .BellX + .BellReach, .BellY + .BellReach,
+		.@aids);
+	for (.@i = 0; .@i < getarg(1); .@i++) {
+		.WaveGid[getarraysize(.WaveGid)] = .@gids[.@i];
+		if (.@n)
+			unitattack .@gids[.@i], .@aids[rand(.@n)];
+	}
+	return;
+
+// S_BellPay <account>, <count>: Swarm Amber for one of the bell's holders, wherever they are: someone who fell may be
+// back at their save point. The first time a character holds it to the
+// end, the crew's old lamp comes with it.
+S_BellPay:
+	if (!attachrid(getarg(0)))
+		return;
+	getmapxy(.@m$, .@x, .@y, BL_PC);
+	if (checkweight(60486, getarg(1)))
+		getitem 60486, getarg(1);	// Swarm Amber
+	else
+		makeitem 60486, getarg(1), "this", .@x, .@y, false, getcharid(0);
+	dispbottom "You chip " + getarg(1) + " Swarm Amber off the bell. The Shieldwright, in the Old Dig, can set gear " +
+		"in it.", 0xE0B060;
+	if (getarg(1) >= 3 && !DenLamp && checkweight(60489, 1)) {
+		DenLamp = true;
+		getitem 60489, 1;	// Costume Miner's Lamp
+		dispbottom "A miner's lamp hangs from the bell rope, still lit. It's yours: you held the shift.", 0xE0B060;
+	}
+	detachrid;
+	return;
+
+// S_BellQuiet: ends the bell's boost and takes away what it brought.
+S_BellQuiet:
+	if (!.Holding)
+		mapannounce .Map$, "The brood settles, and the den is quiet again.", bc_map, 0xE0B060;
+	.Holding = false;
+	.BellEnd = 0;
+	// Every map's bexp is 100 unless set, and 0 would mean no base EXP at all.
+	setmapflag .Map$, MF_BEXP, 100;
+	removemapflag .Map$, MF_DROPBONUS;
+	for (.@i = 0; .@i < getarraysize(.BellSac); .@i++) {
+		if (unitexists(.BellSac[.@i]))
+			removemonster .BellSac[.@i];
+	}
+	for (.@i = 0; .@i < getarraysize(.WaveGid); .@i++) {
+		if (unitexists(.WaveGid[.@i]))
+			removemonster .WaveGid[.@i];
+	}
+	for (.@i = getarraysize(.EggGid) - 1; .@i >= 0; .@i--) {
+		if (.EggBoss[.@i])
+			continue;
+		if (unitexists(.EggGid[.@i]))
+			removemonster .EggGid[.@i];
+		deletearray .EggGid[.@i], 1;
+		deletearray .EggAt[.@i], 1;
+		deletearray .EggBoss[.@i], 1;
+	}
+	deletearray .BellSac;
+	deletearray .WaveGid;
+	return;
+
+//===== Moments
+OnPCLoadMapEvent:
+	if (strcharinfo(3) != .Map$)
+		end;
+	// Logging out drops OnFuse's timer.
+	if (A1Charges && A1Charges != 7) {
+		deltimer strnpcinfo(3) + "::OnFuse";
+		addtimer max(1, (A1Fuse - gettimetick(2) + 1) * 1000), strnpcinfo(3) + "::OnFuse";
+	}
+	if (!@rotwood) {
+		@rotwood = true;
+		addtimer rand(240, 420) * 1000, strnpcinfo(3) + "::OnMoment";
+	}
+	end;
+
+// OnMoment: a sound and a line for the attached player.
+OnMoment:
+	if (strcharinfo(3) != .Map$) {
+		@rotwood = false;
+		end;
+	}
+	addtimer rand(240, 420) * 1000, strnpcinfo(3) + "::OnMoment";
+	if (!Hp)
+		end;
+	switch (rand(5)) {
+	case 0:
+		soundeffect "andre_stand.wav", 0;
+		dispbottom "The hum of the brood rises around you, holds, then fades.", 0xE0B060;
+		break;
+	case 1:
+		soundeffect "skel_worker_attack.wav", 0;
+		dispbottom "Somewhere in the Old Dig, a pickaxe strikes stone. Then again.", 0xE0B060;
+		break;
+	case 2:
+		specialeffect2 EF_DUST;
+		dispbottom "Dirt trickles from the ceiling and down the back of your neck.", 0xE0B060;
+		break;
+	case 3:
+		soundeffect "ant_egg_die.wav", 0;
+		dispbottom "A bloom opens in the dark with a soft, wet pop.", 0xE0B060;
+		break;
+	case 4:
+		soundeffect "andre_move.wav", 0;
+		dispbottom "A worker hurries past with something shiny in its jaws. The laden ones are worth catching.",
+			0xE0B060;
+		break;
+	}
+	end;
+
+// OnFuse: the fuse of Fire in the Hole has burned down. Charges lit in time already blew.
+OnFuse:
+	if (checkquest(91077) != 1 || A1Charges == 7 || !A1Charges || A1Fuse > gettimetick(2))
+		end;
+	A1Charges = 0;
+	questinfo_refresh;
+	dispbottom "The fuse sputters out before the last charge is lit. You'll have to start over.", 0xFFAA66;
+	end;
+}
+
+// Where the Foreman's roof comes down, and the spores of the last four Corpse Blooms
+a1_den,1,1,0	script	#rdrock	HIDDEN_NPC,{
+	end;
+}
+a1_den,1,1,0	duplicate(#rdrock)	#rdspore0	HIDDEN_NPC
+a1_den,1,1,0	duplicate(#rdrock)	#rdspore1	HIDDEN_NPC
+a1_den,1,1,0	duplicate(#rdrock)	#rdspore2	HIDDEN_NPC
+a1_den,1,1,0	duplicate(#rdrock)	#rdspore3	HIDDEN_NPC
+
+a1_den,66,116,4	script	Shift Bell#rd	4_ENERGY_YELLOW,{
+	.@now = gettimetick(2);
+	if (getvariableofnpc(.Holding, "RotwoodDen")) {
+		dispbottom "The bell's still swinging. Hold your ground!", 0xE0B060;
+		end;
+	}
+	.@next = getvariableofnpc(.BellNext, "RotwoodDen") - .@now;
+	mes "The miners' shift bell, grown over with amber that glows from the inside. The rope looks new.";
+	if (.@next > 0) {
+		mes "It's still humming. Give it " + (.@next / 60 + 1) + " minute" + (.@next < 60 ? "" : "s") + " before you " +
+			"ring it again.";
+		close;
+	}
+	mes "Ring it, and the brood will come running in five waves. Stay near the bell, and stay on your feet.";
+	mes "^777777(" + callfunc("F_PowerLine", 17, 21) + ")^000000";
+	next;
+	if (select("Ring the bell:Leave it") == 2)
+		close;
+	close2;
+	donpcevent "RotwoodDen::OnRing";
+	end;
+}
+
+//===== The Last Shift =======================================
+// The Mine Clerk's five tasks: Roll Call (91075, A1Tags has a bit for each crew tag found), The Shift Ledger (91076,
+// the order the crew was lost in), the Old Prospector's Laid to Rest (91013, below), Fire in the Hole (91077, A1Charges
+// has a bit for each charge lit before A1Fuse) and The Queen Below (91078).
+a1_den,60,132,4	script	Mine Clerk	4_F_EINWOMAN,{
+	mes "[Mine Clerk]";
+	mes "Seven went down on the last shift, counting the foreman, and one came back. I've had the ledger open on " +
+		"that page ever since.";
+	next;
+	while (.@step < 5 && checkquest(.Quest[.@step]) == 2)
+		.@step++;
+	mes "[Mine Clerk]";
+	if (.@step == 5) {
+		mes "Every name has a line through it now, and the page is turned. Thank you.";
+		close;
+	}
+	.@quest = .Quest[.@step];
+	if (.@quest == 91013) {
+		mes "The ledger balances, but the foreman never signed it off. He's still down there, giving orders.";
+		mes "Harl's the one who came back up. The Old Prospector, they call him now. He's by the crew's memorial, " +
+			"at the bottom of the Old Dig. Ask him how to end it.";
+		close;
+	}
+	if (checkquest(.@quest) == -1) {
+		mes .Offer$[.@step];
+		mes "^777777(" + callfunc("F_PowerLine", .Low[.@step], .High[.@step]) + ")^000000";
+		next;
+		if (select("I'll do it:Not now") == 2)
+			close;
+		setquest .@quest;
+		mes "[Mine Clerk]";
+		mes .Hint$[.@step];
+		close;
+	}
+	switch (.@step) {
+	case 0:
+		.@done = A1Tags == 31;
+		break;
+	case 1:
+		mes "Let's balance the page, then. Who did we lose first?";
+		next;
+		.@done = callsub(S_Ledger);
+		mes "[Mine Clerk]";
+		if (!.@done) {
+			mes "That doesn't add up. Read the tags again. Each of them says who was still there.";
+			close;
+		}
+		break;
+	case 3:
+		.@done = A1Charges == 7;
+		break;
+	default:
+		.@done = checkquest(.@quest, HUNTING) == 2;
+	}
+	if (!.@done) {
+		mes .Hint$[.@step];
+		if (!.@step)
+			mes "You've found " + callfunc("F_BitCount", A1Tags) + " of 5.";
+		close;
+	}
+	if (!callfunc("F_QuestRoom")) {
+		mes "You're carrying too much to take your reward. Make some room and come back.";
+		close;
+	}
+	completequest .@quest;
+	mes .Done$[.@step];
+	getexp .Exp[.@step], .Job[.@step];
+	switch (.@step) {
+	case 0:
+		getitem 60011, 10;	// Medium Health Potion
+		break;
+	case 1:
+		getitem 12114, 10;	// Elemental Converter (Fire)
+		break;
+	case 3:
+		callfunc "F_SideGear", 2;
+		getitem 611, 1;	// Magnifier
+		mes "^777777(The gear is unidentified: a Magnifier shows its bonuses.)^000000";
+		break;
+	case 4:
+		getitem 60023, 1;	// Silver Chest Key
+		getitem $@AlbBook[0], 1;	// Album Page
+		callfunc "F_AreaLegacy", "#DenLegacy", 1, 500, "The Last Shift";
+		break;
+	}
+	close;
+
+// S_Ledger: asks for the crew in the order they were lost, and returns whether it's right.
+S_Ledger:
+	setarray .@crew$, "Bram", "Odda", "Pell", "Tove", "Wick";
+	setarray .@order$, "Odda", "Bram", "Tove", "Pell", "Wick";
+	.@right = true;
+	for (.@i = 0; .@i < 4; .@i++) {
+		.@pick = select(implode(.@crew$, ":")) - 1;
+		if (.@crew$[.@pick] != .@order$[.@i])
+			.@right = false;
+		.@name$ = .@crew$[.@pick];
+		deletearray .@crew$[.@pick], 1;
+		if (.@i < 3) {
+			mes "[Mine Clerk]";
+			mes .@name$ + ". And after " + .@name$ + "?";
+			next;
+		}
+	}
+	return .@right;
+
+OnInit:
+	setarray .Quest, 91075, 91076, 91013, 91077, 91078;
+	setarray .Offer$, "Nobody ever told me what happened to them, and I can't close a page on \"nobody knows\". " +
+			"Every miner wears a brass tag. Find the crew's five, and bring me what's scratched on them.",
+		"They were writing to whoever came after, so we can put them in order: who went first, who was left. Read " +
+			"the tags again if you need to, then we'll balance the page together.",
+		"",
+		"The crew was going to seal the breach. They set three charges, at the east end of the Old Dig, at the " +
+			"west mouth of the hatchery and in the east tunnel, and never got to light them. It's one long fuse. " +
+			"Light the first, and you'll have 4 minutes for the other two.",
+		"The nest's shut in with whatever's still inside, and that means her. As long as the Queen lives, she'll dig " +
+			"her way out again. She lays in the far northeast of the hatchery.";
+	setarray .Hint$, "Five brass tags: in the first tunnel, the Old Dig, the north gallery, on the way to the " +
+			"blooms in the Rot Garden, and above the back way out.",
+		"Come and talk to me when you know the order.",
+		"",
+		"Three charges, 4 minutes from the first. Know your way before you light it.",
+		"The Brood Queen, in the northeast of the hatchery. Break her eggs before they hatch, and beat the nurses " +
+		"first.";
+	setarray .Done$, "Bram, Odda, Pell, Tove. And Wick. He was fifteen. Take these, they were for the crew.",
+		"Odda, Bram, Tove, Pell, Wick. It balances. And it was the nest that took them, not the mine. Take " +
+			"these converters. The brood hates fire.",
+		"",
+		"I felt that through the floor! That's the breach shut. This was in Tove's locker, and she'd want it used.",
+		"Then that's the shift over. There's a key that goes with this page. I won't need it now.";
+	setarray .Exp, 1400, 1500, 0, 2600, 4200;
+	setarray .Job, 950, 1000, 0, 1750, 2800;
+	setarray .Low, 15, 15, 0, 17, 20;
+	setarray .High, 19, 19, 0, 21, 24;
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91075) == -1 && BaseLevel >= 13";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91075) == 2 && checkquest(91076) == -1";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91076) == 2 && checkquest(91013) == 2 && checkquest(91077) == -1";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91077) == 2 && checkquest(91078) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91075) == 1 && A1Tags == 31";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91076) == 1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91077) == 1 && A1Charges == 7";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91078) == 1 && checkquest(91078, HUNTING) == 2";
+	end;
+}
+
+// The crew's tags, each where its miner was lost. They can be read again until the ledger balances.
+-	script	CrewTag	-1,{
+	.@bit = atoi(charat(strnpcinfo(2), 2));
+	if (checkquest(91075) != 1 && checkquest(91076) != 1) {
+		dispbottom "A miner's bones, half buried. Someone set a lamp beside them.", 0xE0B060;
+		end;
+	}
+	if (checkquest(91075) == 1 && !(A1Tags & 1 << .@bit)) {
+		progressbar "E0B060", 2;
+		A1Tags |= 1 << .@bit;
+		questinfo_refresh;
+	}
+	mes "A brass tag: ^0055AA" + .Name$[.@bit] + "^000000. Words are scratched on the back.";
+	mes "\"" + .Note$[.@bit] + "\"";
+	close;
+
+OnInit:
+	setarray .Name$, "Wick", "Pell", "Tove", "Odda", "Bram";
+	setarray .Note$, "Pell stopped shouting behind me. I can see daylight. I should have gone when he told me to.",
+		"Tove's gone. I told the boy to run for the light. It's only the foreman and me now, and he keeps ringing.",
+		"Three of us left, and the foreman. He says dig on. I can hear them in the wall, right beside me.",
+		"First bell. We broke through, and it's hollow behind. Something's humming. I'm going in with the lamp.",
+		"I saw what took Odda. It carried her like a crumb. My lamp's going out.";
+	// A mark over each one still to find (the template itself has no place on a map)
+	if (strnpcinfo(2) != "")
+		questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91075) == 1 && !(A1Tags & " +
+			(1 << atoi(charat(strnpcinfo(2), 2))) + ")";
+	end;
+}
+a1_den,36,153,4	duplicate(CrewTag)	Crew Tag#rd0	4_SKULL_MUD
+a1_den,36,88,4	duplicate(CrewTag)	Crew Tag#rd1	4_SKULL_MUD
+a1_den,112,169,4	duplicate(CrewTag)	Crew Tag#rd2	4_SKULL_MUD
+a1_den,115,54,4	duplicate(CrewTag)	Crew Tag#rd3	4_SKULL_MUD
+a1_den,144,44,4	duplicate(CrewTag)	Crew Tag#rd4	4_SKULL_MUD
+
+// Fire in the Hole's charges
+-	script	BlastCharge	-1,{
+	.@bit = 1 << atoi(charat(strnpcinfo(2), 2));
+	if (checkquest(91077) != 1 || A1Charges == 7) {
+		dispbottom "The crew packed a blasting charge into this wall, years ago.", 0xE0B060;
+		end;
+	}
+	if (A1Charges && A1Fuse <= gettimetick(2))
+		A1Charges = 0;
+	if (A1Charges & .@bit) {
+		dispbottom "This one's lit. " + (A1Fuse - gettimetick(2)) + " seconds left for the rest!", 0xE0B060;
+		end;
+	}
+	progressbar "FFAA66", 3;
+	if (!A1Charges || A1Fuse <= gettimetick(2)) {
+		A1Charges = 0;
+		A1Fuse = gettimetick(2) + 240;
+		deltimer "RotwoodDen::OnFuse";
+		addtimer 241000, "RotwoodDen::OnFuse";
+	}
+	A1Charges |= .@bit;
+	questinfo_refresh;
+	if (A1Charges != 7) {
+		dispbottom "The fuse catches. " + callfunc("F_BitCount", A1Charges) + " of 3 lit, and " +
+			(A1Fuse - gettimetick(2)) + " seconds left.", 0xE0B060;
+		end;
+	}
+	deltimer "RotwoodDen::OnFuse";
+	specialeffect2 EF_SCREEN_QUAKE;
+	soundeffect "earth_quake.wav", 0;
+	dispbottom "Three dull thumps, one after another, and the whole den shakes. The breach is shut. The Mine Clerk " +
+		"will want to know.", 0xE0B060;
+	end;
+
+OnInit:
+	if (strnpcinfo(2) != "")
+		questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91077) == 1 && !(A1Charges & " +
+			(1 << atoi(charat(strnpcinfo(2), 2))) + ")";
+	end;
+}
+a1_den,95,57,4	duplicate(BlastCharge)	Blasting Charge#rd0	4_WOODBOX
+a1_den,127,133,4	duplicate(BlastCharge)	Blasting Charge#rd1	4_WOODBOX
+a1_den,169,74,4	duplicate(BlastCharge)	Blasting Charge#rd2	4_WOODBOX
+
+a1_den,53,31,4	script	Crew Memorial#rd	MOB_TOMB,{
+	mes "Five names, cut by the same careful hand:";
+	mes "Bram. Odda. Pell. Tove. Wick.";
+	if (checkquest(91078) == 2)
+		mes "Under them, freshly cut: \"The shift is over.\"";
+	else
+		mes "There's room left underneath, as if someone meant to add a line.";
+	close;
+}
+
+// Laid to Rest, the third part of The Last Shift, which anyone can take without the first two. He also takes back the
+// ring of The Thieving Worker, which was his.
+a1_den,48,30,6	script	Old Prospector	4_M_EINMINER,{
+	mes "[Old Prospector]";
+	if (checkquest(91079) == 1 && F_Have(60487)) {
+		mes "Where did you get that? That's my wedding ring. It went missing from my peg the morning of the last " +
+			"shift.";
+		next;
+		if (select("Give him the ring:Say nothing yet") == 1) {
+			mes "[Old Prospector]";
+			callfunc "F_SideDone", 91079, "#DenLegacy", 2, 100, "The Thieving Worker";
+			F_Take(60487, F_Have(60487));	// Engraved Ring
+			A1Ring = 2;
+			mes "Wick had it? The boy... He was always looking at it. I'd told him he'd have one of his own someday.";
+			mes "Tell him I'm not angry. No. I'll go up and tell him myself. Here, take this. It got me out of there.";
+			getexp 2200, 1450;
+			getitem 60499, 1;	// Prospector's Band
+			close;
+		}
+		mes "[Old Prospector]";
+	}
+	switch (checkquest(91013)) {
+	case -1:
+		mes "My crew went down after the ore under these roots, and on the last shift we broke through into the " +
+			"nest. I'm the only one who made it back.";
+		mes "They still walk down there with their lamps lit, them and everyone the mine took before. Put 10 to " +
+			"rest, and the foreman too. He won't stop digging until someone stops him, right here in the Old Dig.";
+		mes "^777777(" + callfunc("F_PowerLine", 17, 21) + ")^000000";
+		next;
+		if (select("I'll lay them to rest:Not now") == 2)
+			close;
+		setquest 91013;
+		mes "[Old Prospector]";
+		mes "Watch their picks. And when the foreman lifts his over his head, don't stand where you're standing.";
+		close;
+	case 1:
+		if (checkquest(91013, HUNTING) != 2) {
+			mes "Their lamps are still burning. 10 of them, and the foreman, all around the Old Dig.";
+			close;
+		}
+		completequest 91013;
+		mes "Then the lamps are out at last. Here, it's what was left of the crew's wages. They'd want it spent on " +
+			"someone who came back.";
+		if (checkquest(91076) == 2)
+			mes "And tell the clerk he's signed off. There's still that breach to shut.";
+		getexp 2500, 1700;
+		Zeny += 5000;
+		getitem 60011, 5;	// Medium Health Potion
+		getitem 60014, 3;	// Medium Mana Potion
+		close;
+	default:
+		mes "The tunnels are quiet now. I can almost sleep.";
+		close;
+	}
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91013) == -1 && Power >= 300";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91013) == 1 && checkquest(91013, HUNTING) == 2";
+	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(91079) == 1 && F_Have(60487, 1) >= 1";
+	end;
+}
+
+//===== The forge ============================================
+// Chitin for the Shieldwright, the Delver's set and the bosses' gear from the den's materials, and the set's pieces
+// set in Swarm Amber.
+a1_den,44,102,4	script	Shieldwright	4_M_JOB_BLACKSMITH,{
+	mes "[Shieldwright]";
+	if (checkquest(91014) == 1 && F_Have(60045) >= 12) {
+		if (!callfunc("F_QuestRoom")) {
+			mes "You're carrying too much to take your reward. Make some room and come back.";
+			close;
+		}
+		F_Take(60045, 12);	// Brood Chitin
+		completequest 91014;
+		mes "Good plates, hardly cracked. Take this from my last batch, and a Magnifier to see what it can do.";
+		callfunc "F_SideGear", 2;
+		getexp 1800, 1200;
+		Zeny += 2500;
+		getitem 611, 1;	// Magnifier
+		mes "^777777(The gear is unidentified: a Magnifier shows its bonuses.)^000000";
+		close;
+	}
+	mes "The old mine forge still draws. Bring me what the den gives you, and I'll make something of it.";
+	next;
+	.@help$ = checkquest(91014) == 2 ? "" : "Need a hand?";
+	switch (select("Make something:Set a piece in amber:" + .@help$ + ":Leave")) {
+	case 1:
+		.@g = callfunc("F_TradeFor", "Shieldwright", .Gear, .Recipe$);
+		if (.@g < 0)
+			break;
+		getitem2 .Gear[.@g], 1, 1, 0, 0, 0, 0, 0, 0;
+		specialeffect EF_REPAIRWEAPON;
+		mes "[Shieldwright]";
+		mes "There. It won't shine, but it won't break either.";
+		break;
+	case 2:
+		.@set = callfunc("F_WornWork", "Shieldwright", .Base, .Ambered, 60486, 4);
+		if (.@set < 0)
+			break;
+		mes "[Shieldwright]";
+		if (!.@set)
+			mes "Put on a piece of the Delver's set, and I'll set it in Swarm Amber, 4 lumps a piece. It only forms " +
+				"on the shift bell, up at the crossroads, when the whole nest comes for it.";
+		else
+			mes "Warm to the touch, isn't it? The ants won't know what to make of you." +
+				(.@set == 2 ? " It's in your bag." : "");
+		break;
+	case 3:
+		mes "[Shieldwright]";
+		if (checkquest(91014) == 1) {
+			mes "12 " + getitemname(60045) + ". You have " + F_Have(60045) + ".";
+			break;
+		}
+		mes "Brood chitin is lighter than iron and turns a blade just as well. I came all the way out here for it, " +
+			"and I'm not going any deeper myself.";
+		mes "Bring me 12 " + getitemname(60045) + " from the ants, and I'll pay you in something better than coin.";
+		mes "^777777(" + callfunc("F_PowerLine", 15, 20) + ")^000000";
+		next;
+		if (select("I'll bring the chitin:Not now") == 2)
+			break;
+		setquest 91014;
+		mes "[Shieldwright]";
+		mes "Mind the soldiers. When one of them fights, the rest come running.";
+		break;
+	}
+	close;
+
+OnInit:
+	// Each piece and its materials, as "<item> <count>" pairs: Brood Chitin (60045), Lamp Oil (60046), Brood Morsel
+	// (60480), Nurse Nectar (60481), Amber Shard (60482), Rot Petal (60483), Bent Pick Head (60484) and Queen's Resin
+	// (60485)
+	setarray .Gear, 60490, 60491, 60492, 60496, 60497;
+	setarray .Recipe$, "60045 25", "60480 25 60046 5", "60483 20 60481 5", "60484 1 60046 15", "60485 1 60482 10";
+	// Each set piece and its amber version
+	setarray .Base, 60490, 60491, 60492;
+	setarray .Ambered, 60493, 60494, 60495;
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91014) == -1 && Power >= 260";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91014) == 1 && F_Have(60045, 1) >= 12";
+	end;
+}
+
+//===== Side quests ==========================================
+// Two quests about the brood, offered once a character has found the crew's tags or reached level 16.
+
+// The Thieving Worker. A laden Brood Worker may carry the ring (F_DenKill). Wick, the crew's boy, claims it; the names
+// inside are the Old Prospector's and his wife's. A1Ring keeps who got it: 1 for Wick, 2 for the Old Prospector.
+a1_den,40,148,4	script	Miner's Ghost#rd	4_GHOST_STAND,{
+	mes "[Miner's Ghost]";
+	if (checkquest(91079) == -1 && !callfunc("F_DenSide")) {
+		mes "The light... it's that way, isn't it? I was so close. Has the clerk asked after us?";
+		close;
+	}
+	switch (checkquest(91079)) {
+	case -1:
+		mes "You can see me? Good. I've been robbed. A worker ran off with my wedding ring. Mine! I was married. Very.";
+		mes "The ones loaded down with loot, those are the thieves. You can't miss them. Get it back for me?";
+		mes "^777777(" + callfunc("F_PowerLine", 15, 19) + ")^000000";
+		next;
+		if (select("I'll find your ring:Not now") == 2)
+			close;
+		setquest 91079;
+		mes "[Miner's Ghost]";
+		mes "Laden Brood Workers, they're all over the tunnels. And if there's writing inside, you don't need to " +
+			"read it.";
+		close;
+	case 1:
+		if (!F_Have(60487)) {
+			mes "Any of the laden workers could have it. Keep looking. Please.";
+			close;
+		}
+		mes "You found it! That's the one. Give it here.";
+		next;
+		if (select("Give him the ring:\"Harl and Ines\"? Your name's Wick.") == 2) {
+			mes "[Miner's Ghost]";
+			mes "...I only wanted to try it on. I was going to put it back on his peg after the shift. Then there " +
+				"wasn't an after.";
+			mes "He's down at the memorial, you know. He talks to us. You could take it to him. Or I could keep it, " +
+				"and he'd never have to know.";
+			next;
+			if (select("Let him keep it:Take it to the Old Prospector") == 2)
+				close;
+		}
+		mes "[Miner's Ghost]";
+		callfunc "F_SideDone", 91079, "#DenLegacy", 2, 100, "The Thieving Worker";
+		F_Take(60487, F_Have(60487));	// Engraved Ring
+		A1Ring = 1;
+		mes "It's warm. I'd forgotten warm. Take mine, then. It's only brass, but the ants never liked it.";
+		getexp 2200, 1450;
+		getitem 60498, 1;	// Delver's Band
+		close;
+	default:
+		if (A1Ring == 2)
+			mes "He came all the way up here. He wasn't even angry. He just sat with me for a while.";
+		else
+			mes "I'd have given it back. After the shift. I really would have.";
+		close;
+	}
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(91079) == -1 && F_DenSide()";
+	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(91079) == 1 && F_Have(60487, 1) >= 1";
+	end;
+}
+
+// Triage. F_DenKill counts the nurses in A1Triage. It teaches her to make Brood Salve.
+a1_den,178,14,2	script	Salve-Maker	4_F_ALCHE,{
+	mes "[Salve-Maker]";
+	mes "Mind the blooms if you're going up. I sell the cure as well, so I'm not sure why I'm telling you.";
+	next;
+	switch (select("What are you making?:Make me something:Buy medicine:Leave")) {
+	case 1:
+		callsub S_Triage;
+		break;
+	case 2:
+		if (checkquest(91080) != 2) {
+			mes "[Salve-Maker]";
+			mes "I would, if I knew how the nurses do it. Ask me what I'm making.";
+			break;
+		}
+		if (callfunc("F_TradeFor", "Salve-Maker", .Gear, .Recipe$, 5) < 0)
+			break;
+		getitem 60488, 5;	// Brood Salve
+		mes "[Salve-Maker]";
+		mes "That's 5 of them. Don't get it in your eyes.";
+		break;
+	case 3:
+		close2;
+		callshop "Salve-Maker#shop", 1;
+		end;
+	}
+	close;
+
+S_Triage:
+	mes "[Salve-Maker]";
+	if (checkquest(91080) == -1 && !callfunc("F_DenSide")) {
+		mes "Nothing yet. Have a word with the Mine Clerk, and come back when you've seen more of the den.";
+		return;
+	}
+	switch (checkquest(91080)) {
+	case -1:
+		mes "Have you watched a Brood Nurse work? One breath, and the ant's back on its feet. I want what's in the " +
+			"gland.";
+		mes "But once she starts on a heal, it's empty. Get to 15 nurses before that. Pick one whose friends aren't " +
+			"hurt, or be quick.";
+		mes "^777777(" + callfunc("F_PowerLine", 17, 21) + ")^000000";
+		next;
+		if (select("I'll get to them first:Not now") == 2)
+			return;
+		setquest 91080;
+		mes "[Salve-Maker]";
+		mes "They're all up in the hatchery. Leave the wounded alone until the nurse is down.";
+		return;
+	case 1:
+		if (A1Triage < 15) {
+			mes A1Triage + " of 15. Only the ones who haven't started healing.";
+			return;
+		}
+		callfunc "F_SideDone", 91080, "#DenLegacy", 4, 100, "Triage";
+		mes "Full to the brim, every one! Give me a minute with the mortar... There. Brood Salve. Take these, and " +
+			"bring me Nurse Nectar whenever you want more.";
+		getexp 2400, 1600;
+		getitem 60488, 15;	// Brood Salve
+		return;
+	default:
+		mes "Brood Salve. It smells like the inside of an ant, because it is.";
+		return;
+	}
+
+OnInit:
+	// Brood Salve, 5 at a time, from Nurse Nectar (60481)
+	setarray .Gear, 60488;
+	setarray .Recipe$, "60481 3";
+	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(91080) == -1 && F_DenSide()";
+	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(91080) == 1 && A1Triage >= 15";
+	end;
+}
+-	shop	Salve-Maker#shop	-1,511:-1,506:-1,60010:-1,60011:-1

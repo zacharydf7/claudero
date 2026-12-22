@@ -439,22 +439,31 @@ to the next, so a new player always knows where to go and never has to look up a
   one for 50 monsters beaten. Every 4 to 7
   minutes a player gets a quiet moment, none of which starts a fight.
 - Mossgate Gardens (levels 13 to 17), off the hollow's southeast, took in the four monsters that no longer fit it:
-  Mosshoppers, Nutthieves, Rootworms and Bloomtraps, 140 in all. Rootworms come to the aid of their own kind, Nutthieves
-  pick up loot, and the traps hold whoever comes close. The Nutcracker drops only from its Nutthieves. Its south road
-  leads on to Wolfrun Hills.
-- Rotwood Den (levels 15 to 20), the cave of rotting roots between Spore Hollow and Wolfrun Hills, has seven monsters of
-  its own: an ant brood of Brood Workers, Brood Soldiers and Brood Nurses, nesting among Corpse Blooms, Root Lurkers,
-  Carrion Flies and the Dead Delvers, miners who never came out. Each brood caste comes to the aid of its own kind,
-  and the Brood Nurses heal the hurt; Corpse Blooms poison; Root Lurkers vanish into the roots as they
-  give chase; and the Dead Delvers and Carrion Flies attack on sight, the flies blinding their prey. Two rare monsters
-  respawn slowly: the Amber Egg Sac, which carries treasure, cannot move and only spits feebly, but sends out Brood
-  Soldiers to guard it once hurt, and the Delver Foreman, a dead overseer that calls Dead Delvers at half HP. The den's
-  boss, the Brood Queen, comes every 22 to 30 minutes, stuns her prey and brings Brood Soldiers and Nurses. Every one of
-  them, the rare monsters and the boss included, has a card of its own. The den's monsters also drop Brood Chitin, Lamp
-  Oil and Carrion Wings, which Arrow Crafting turns into Iron and Fire Arrows and Arrows of Wind. Six uniques drop only
-  there: the Soldier's Mandible from the Brood Soldiers, the Delver's Helm from the Dead Delvers, the Carrion Treads
-  from the Carrion Flies, the Amber Charm from the Amber Egg Sac, the Foreman's Axe from the Delver Foreman and the
-  Brood Queen's Carapace from the Brood Queen.
+  Mosshoppers, Nutthieves, Rootworms and Bloomtraps, 140 in all, and later the Rotwood Den's Root Lurkers, which vanish
+  into the roots as they give chase. Rootworms come to the aid of their own kind, Nutthieves pick up loot, and the traps
+  hold whoever comes close. The Nutcracker drops only from its Nutthieves. Its south road leads on to Wolfrun Hills.
+- Rotwood Den (levels 15 to 20), between Spore Hollow and Wolfrun Hills, is an ant nest that swallowed an old mine, and
+  ringing the miners' shift bell still wakes it (#208, npc/custom/rotwood_den.txt). Brood Workers carry food along every
+  tunnel, and six at a time are laden and drop it. The rest keep to their own part of the den: Brood Soldiers, which
+  come to the aid of their own kind, in the north gallery and by the way out to the hills; the Dead Delvers, miners who
+  never came out, in the Old Dig in the west; rooted Corpse Blooms, which poison from range and leave a cloud of spores
+  where they die, around the ring in the middle; and Brood Nurses, which heal the hurt, among the Amber Egg Sacs in the
+  hatchery in the north-east. An egg sac hatches a Brood Worker once someone has been near it for 30 seconds. Every elite
+  is a Broodcaller, which lays two eggs at half HP. The Delver Foreman comes back every 10 minutes: he brings the roof
+  down on his target's spot every 15 seconds and whistles up three Dead Delvers at half HP. The den's boss, the Brood
+  Queen, comes every 22 to 30 minutes and stuns her prey. She calls Brood Soldiers out of the walls, below 60% HP lays
+  clutches of eggs that hatch into more, and below 30% attacks faster, poisons and has nurses come to heal her.
+  Anyone can ring the shift bell at the crossroads, once an hour (10 minutes after a loss), and hold it against five
+  waves for Swarm Amber; until 15 minutes after the ring the den gives 20% more EXP and drops and has 8 more egg sacs.
+  The Shieldwright's forge in the Old Dig makes the Delver's set (Insect damage), the Foreman's Pick and the Broodplate
+  Shield from the den's materials, and sets a worn piece of the set in Swarm Amber, its better version. The Mine Clerk's
+  The Last Shift is five tasks: find the lost crew's tags, work out from them the order the crew was lost in, lay the
+  crew and the foreman to rest, light three charges in four minutes and beat the Queen. Two side quests come after its
+  first task: a stolen wedding ring, with a choice of whom to give it back to, and nurses to beat before they heal.
+  Every monster has a card of its own, the boss included. The den's monsters also drop Brood Chitin and Lamp Oil, which
+  Arrow Crafting turns into Iron and Fire Arrows. Five uniques drop only there: the Soldier's Mandible from the Brood
+  Soldiers, the Delver's Helm from the Dead Delvers, the Amber Charm from the Amber Egg Sacs, the Foreman's Axe from the
+  Delver Foreman and the Brood Queen's Carapace from the Brood Queen.
 - Wolfrun Hills (levels 20 to 26), the rocky hills past the Rotwood Den, is the hills of wolves and poachers (#202,
   npc/custom/wolfrun_hills.txt). Hill Wolves, which come to the aid of their own kind, roam everywhere but the outpost,
   thickest on the western slopes. The rest keep to their own part of the hills and take 10 to 25 seconds to come back:
@@ -530,9 +539,10 @@ to the next, so a new player always knows where to go and never has to look up a
   moonlight pools for 8 seconds, healing 2% HP and SP a second to whoever stands in it. Each floor has its moments, a
   line and a sound every 4 to 7 minutes (npc/custom/moonlit_hollows.txt).
 - Mirefen (levels 16 to 23, #203), a marsh off Spore Hollow's south-west corner, is where the Pale Newts, Bog Rats,
-  Gloom Eels and Mossback Turtles moved from the Hollows' first floor, 35 of each. Bog Rats come to the aid of their
-  own kind; Pale Newts poison; Gloom Eels close in unseen to strike with a shock; and the slow Mossback Turtles are
-  hard as rock and stun. It has the Fenstalker album set (Stun resistance) and keeps the official jungle music.
+  Gloom Eels and Mossback Turtles moved from the Hollows' first floor, 35 of each, and the Carrion Flies from the
+  Rotwood Den, which attack on sight and blind; they drop the Carrion Treads. Bog Rats come to the aid of their own
+  kind; Pale Newts poison; Gloom Eels close in unseen to strike with a shock; and the slow Mossback Turtles are hard as
+  rock and stun. It has the Fenstalker album set (Stun resistance) and keeps the official jungle music.
 - Below it, the Moonlit Hollows' drowned crypt (F2 and F3, levels 28 to 32) holds the dead of an old moon-worshipping
   court and their keepers: Tomb Hoppers that curse; Chained Mourners that curse and knock their prey back with Spear
   Stab; Drowned Prisoners that help their own kind, slow their prey and cast Quagmire; Funeral Puppets that cast Soul
@@ -722,22 +732,21 @@ to the next, so a new player always knows where to go and never has to look up a
   an NPC, with a yellow dot on the minimap, marks a quest to pick up or a place to act on one, and a "?" marks a
   finished quest to hand in.
 - Act 1's side quests (npc/custom/act1_side.txt) give the act more to do between the Elder's quests, each with a
-  different objective and a different reward: meat for the Camp Cook (zeny and potions), spores for the Herbalist
-  (Mana Potions and shards), pouches the Nutthieves stole from the Forager (Health Potions and an Old Blue Box), the
-  Glowflies and their queen for the Woodcutter (Bronze Keys), four lost caravan crates across the fields, some guarded
-  (gear with bonuses), the cutpurses robbing the Peddler on Greenwood Road (zeny and potions), Briar Silk for the
-  Weaver (gear), a thief hiding in the Rotwood Den (Shard Dust and shards), the Old Prospector's lost crew, now Dead
-  Delvers, and their foreman (EXP, zeny and potions), Brood Chitin for the Shieldwright (gear), a daily bounty on five
-  elites (EXP the first time, then shards), three waves and a Grave Warden at a ward fire in the Haunted Woods (better
-  gear), bow materials for the Fletcher (a Socket Shard), the poachers in Wolfrun Hills and their chief for the Game
-  Warden (EXP, zeny, shards and potions), Cairn Shards for the Stonecutter (gear), an expedition's journal pages in the
-  Moonlit Hollows for the Scholar (a set item, once per account) and then the crypt's boss for the same Scholar (EXP,
-  zeny, a Silver Key and a shard). Each is once per character except the bounty, and the later acts will get their own,
-  harder and better paid. The Herbalist, the Caravan Hand and the Fletcher don't wait in Hunter's Rest: they stand by
-  the waypoints in Spore Hollow, Greenwood Road and Wolfrun Hills, with the Woodcutter beside the Herbalist, the Peddler
-  by the track to Fallowfield Farms and the Weaver where the Briar Spiders start, so the fields feel lived in. The Forager waits at Mossgate Gardens'
-  waypoint, near the Nutthieves. The Old Prospector and the Shieldwright stand beside the Salvager's Apprentice in the Rotwood Den, and the Game Warden and the Stonecutter
-  beside the Fletcher in Wolfrun Hills.
+  different objective and a different reward: meat for the Camp Cook (zeny and potions), spores for the Herbalist (Mana
+  Potions and shards), pouches the Nutthieves stole from the Forager (Health Potions and an Old Blue Box), the Glowflies
+  and their queen for the Woodcutter (Bronze Keys), four lost caravan crates across the fields, some guarded (gear with
+  bonuses), the cutpurses robbing the Peddler on Greenwood Road (zeny and potions), Briar Silk for the Weaver (gear), a
+  thief hiding in the Rotwood Den (Shard Dust and shards), a daily bounty on five elites (EXP the first time, then
+  shards), three waves and a Grave Warden at a ward fire in the Haunted Woods (better gear), bow materials for the
+  Fletcher (a Socket Shard), the poachers in Wolfrun Hills and their chief for the Game Warden (EXP, zeny, shards and
+  potions), Cairn Shards for the Stonecutter (gear), an expedition's journal pages in the Moonlit Hollows for the
+  Scholar (a set item, once per account) and then the crypt's boss for the same Scholar (EXP, zeny, a Silver Key and a
+  shard). Each is once per character except the bounty, and the later acts will get their own, harder and better paid.
+  The Herbalist, the Caravan Hand and the Fletcher don't wait in Hunter's Rest: they stand by the waypoints in Spore
+  Hollow, Greenwood Road and Wolfrun Hills, with the Woodcutter beside the Herbalist, the Peddler by the track to
+  Fallowfield Farms and the Weaver where the Briar Spiders start, so the fields feel lived in. The Forager waits at
+  Mossgate Gardens' waypoint, near the Nutthieves. The Game Warden and the Stonecutter stand beside the Fletcher in
+  Wolfrun Hills.
 - Side quests that send players looking for things (crates, journal pages, cairns, stones, lanterns and the like) mark
   each one still to find, overhead and in purple on the minimap, while the quest is active, so a search means walking
   to the marks, not combing whole maps. Where the right spot is one of several, or the spots must be used in the right

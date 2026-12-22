@@ -8388,6 +8388,8 @@ Body:
         StealProtected: true
       - Item: Brood_Chitin
         Rate: 1000
+      - Item: Brood_Morsel
+        Rate: 1500
   - Id: 31144
     AegisName: A1_CORPSE_BLOOM
     Name: Corpse Bloom
@@ -8405,7 +8407,7 @@ Body:
     Int: 14
     Dex: 10
     Luk: 3
-    AttackRange: 2
+    AttackRange: 5
     SkillRange: 10
     ChaseRange: 12
     Size: Small
@@ -8417,7 +8419,7 @@ Body:
     AttackMotion: 528
     ClientAttackMotion: 432
     DamageMotion: 240
-    Ai: 01
+    Ai: 10
     Drops:
       - Item: Poison_Spore
         Rate: 9000
@@ -8434,6 +8436,8 @@ Body:
       - Item: Corpse_Bloom_Card
         Rate: 1
         StealProtected: true
+      - Item: Rot_Petal
+        Rate: 1500
   - Id: 31145
     AegisName: A1_BROOD_SOLDIER
     Name: Brood Soldier
@@ -8464,6 +8468,8 @@ Body:
     ClientAttackMotion: 144
     DamageMotion: 576
     Ai: 03
+    Modes:
+      Aggressive: true
     Drops:
       - Item: Worm_Peelings
         Rate: 5000
@@ -8534,6 +8540,8 @@ Body:
         StealProtected: true
       - Item: Brood_Chitin
         Rate: 800
+      - Item: Nurse_Nectar
+        Rate: 2000
   - Id: 31147
     AegisName: A1_DEAD_DELVER
     Name: Dead Delver
@@ -8684,17 +8692,16 @@ Body:
         Rate: 5
       - Item: Carrion_Wing
         Rate: 1500
-  # Rotwood Den's rare monsters and boss (npc/custom/act1.txt). The Amber Egg Sac carries treasure, cannot move and only
-  # spits feebly, but Brood Soldiers pour out to guard it once it is hurt; the Delver Foreman, a dead overseer, calls
-  # Dead Delvers at half HP; and the Brood Queen, the den's boss, brings Brood Soldiers and Nurses and stuns her prey
-  # (mob_skill_db.txt).
+  # The Rotwood Den's egg sac, mini-boss and boss (npc/custom/act1.txt). The Amber Egg Sac can't move or attack, and
+  # hatches if it's left alone; the Delver Foreman, a dead overseer, brings down the roof and whistles up Dead Delvers;
+  # and the Brood Queen has a fight in three phases (rotwood_den.txt).
   - Id: 31150
     AegisName: A1_AMBER_EGG_SAC
     Name: Amber Egg Sac
     Level: 18
-    Hp: 1610
-    BaseExp: 220
-    JobExp: 175
+    Hp: 420
+    BaseExp: 62
+    JobExp: 52
     Attack: 1
     Attack2: 5
     Defense: 37
@@ -8705,7 +8712,7 @@ Body:
     Int: 1
     Dex: 1
     Luk: 33
-    AttackRange: 9
+    AttackRange: 1
     SkillRange: 10
     ChaseRange: 12
     Size: Medium
@@ -8718,26 +8725,27 @@ Body:
     ClientAttackMotion: 672
     DamageMotion: 1
     Ai: 10
+    Modes:
+      Aggressive: false
+      CanAttack: false
     Drops:
       - Item: Royal_Jelly
-        Rate: 3000
+        Rate: 200
       - Item: Sticky_Mucus
         Rate: 3000
-      - Item: Bronze_Chest_Key
-        Rate: 1500
-      - Item: Old_Blue_Box
-        Rate: 500
       - Item: Elunium_Stone
-        Rate: 500
+        Rate: 35
       - Item: Oridecon_Stone
-        Rate: 300
+        Rate: 20
       - Item: Phracon
         Rate: 1000
       - Item: Amber_Egg_Sac_Card
         Rate: 1
         StealProtected: true
       - Item: Amber_Charm
-        Rate: 100
+        Rate: 7
+      - Item: Amber_Shard
+        Rate: 2000
   - Id: 31151
     AegisName: A1_DELVER_FOREMAN
     Name: Delver Foreman
@@ -8769,8 +8777,8 @@ Body:
     DamageMotion: 432
     Ai: 04
     Drops:
-      - Item: Lantern
-        Rate: 5000
+      - Item: Bent_Pick_Head
+        Rate: 10000
       - Item: Iron_Ore
         Rate: 3000
       - Item: Coal
@@ -8841,6 +8849,8 @@ Body:
         StealProtected: true
       - Item: Brood_Queens_Carapace
         Rate: 150
+      - Item: Queens_Resin
+        Rate: 10000
   # Wolfrun Hills (npc/custom/act1.txt): its own monsters for levels 18 to 24, the beasts of the rocky hills and the
   # poachers who hunt them (mob_avail.yml, mob_skill_db.txt), each with its own card. Scrub Raccoons and Rock Adders
   # live in Adderstone Gulch, off the hills (#202). Cairn Golems shrug off every status effect. The official monsters

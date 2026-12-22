@@ -1,23 +1,21 @@
 //===== Act 1 side quests ====================================
 //= Optional quests around Hunter's Rest (act1.txt), once per character except the daily bounty, each paying a different
 //= mix of EXP, zeny, gear, shards and potions. Their text is in deploy/client/quests.lua, and the quest drops and the
-//= kill counts for Thief in the Den, Lights Out, Cutpurses on the Road, Laid to Rest, Poachers in the Hills, The
-//= Falling Star and Roots of Fire are in db/import/quest_db.yml.
+//= kill counts for Thief in the Den, Lights Out, Cutpurses on the Road, Poachers in the Hills, The Falling Star and
+//= Roots of Fire are in db/import/quest_db.yml.
 //= The expedition's set item is once per account (F_QuestReward in acts.txt). The Herbalist, the Caravan Hand and the
 //= Fletcher wait by the waypoints in Spore Hollow, Greenwood Road and Wolfrun Hills, the Woodcutter stands by the
 //= Herbalist, the Forager by the waypoint in Mossgate Gardens, the Peddler by the track to Fallowfield Farms, the Weaver
-//= where Greenwood Road's Briar Spiders start, the Old Prospector and the Shieldwright by the Salvager's Apprentice, and
-//= the Game Warden and the Stonecutter by the Fletcher; the others are in Hunter's Rest or where their quest happens.
-//= Scout Ylva, on the camp's road south, speaks only to characters who have beaten Act 5, and so do Brandr and Scout Eir
-//= by the waypoints of Emberfall Road and Emberfall Hollow.
+//= where Greenwood Road's Briar Spiders start, and the Game Warden and the Stonecutter by the Fletcher; the others are in
+//= Hunter's Rest or where their quest happens. Scout Ylva, on the camp's road south, speaks only to characters who have
+//= beaten Act 5, and so do Brandr and Scout Eir by the waypoints of Emberfall Road and Emberfall Hollow.
 //=
-//= Greenwood Road's own side quests are in greenwood.txt.
+//= Greenwood Road's own side quests are in greenwood.txt, and the Rotwood Den's others in rotwood_den.txt.
 //=
 //= Spoiled Rations (Camp Cook, Greenwood Road), The Herbalist's Satchel (Herbalist, Spore Hollow), The Stolen Stash
 //= (Forager, Mossgate Gardens), Lights Out (Woodcutter, Spore Hollow), The Lost Caravan (Caravan Hand, four field maps),
 //= Cutpurses on the Road (Peddler, Fallowfield Farms), Silk for the Weaver (Weaver, Greenwood Road), Thief in the Den
-//= (Salvager's Apprentice, Rotwood Den), Laid to Rest (Old Prospector, Rotwood Den), Chitin for the Shieldwright
-//= (Shieldwright, Rotwood Den), Wanted: Elites (Bounty Board, daily), Hold the Ward Fire (Haunted Woods), The
+//= (Salvager's Apprentice, Rotwood Den), Wanted: Elites (Bounty Board, daily), Hold the Ward Fire (Haunted Woods), The
 //= Fletcher's Order (Fletcher, Wolfrun Hills and the Haunted Woods), Poachers in the Hills (Game Warden, Wolfrun
 //= Hills), Mending the Cairns (Stonecutter, Wolfrun Hills), The Lost Expedition (Scholar, Moonlit Hollows), The
 //= Crypt Warden (Scholar, Moonlit Hollows F3), The Falling Star (Scout Ylva, Emberfall Road), Unfinished Business
@@ -521,95 +519,6 @@ OnInit:
 a1_den,83,116,4	duplicate(ThiefStash)	Stash#0	4_WOODBOX
 a1_den,155,53,4	duplicate(ThiefStash)	Stash#1	4_WOODBOX
 a1_den,60,40,4	duplicate(ThiefStash)	Stash#2	4_WOODBOX
-
-//===== Laid to Rest =========================================
-
-a1_den,31,160,6	script	Old Prospector	4_M_EINMINER,{
-	mes "[Old Prospector]";
-	switch (checkquest(91013)) {
-	case -1:
-		mes "My crew went down after the ore under these roots. The rot got into the tunnels while we were still " +
-			"down there, and I'm the only one who made it back.";
-		mes "They still walk down there with their lamps lit. Put 10 of them to rest, and their foreman too. He " +
-			"won't stop digging until someone stops him. He'll be in the south-west workings.";
-		mes "^777777(" + callfunc("F_PowerLine", 17, 21) + ")^000000";
-		next;
-		if (select("I'll lay them to rest:Not now") == 2)
-			close;
-		setquest 91013;
-		mes "[Old Prospector]";
-		mes "Watch their picks. They still know where to swing.";
-		close;
-	case 1:
-		if (checkquest(91013, HUNTING) != 2) {
-			mes "Their lamps are still burning down there. 10 of them, and the foreman in the south-west workings.";
-			close;
-		}
-		completequest 91013;
-		mes "Then the lamps are out at last. Here, it's what was left of the crew's wages. They'd want it spent on " +
-			"someone who came back.";
-		getexp 2500, 1700;
-		Zeny += 5000;
-		getitem 60011, 5;	// Medium Health Potion
-		getitem 60014, 3;	// Medium Mana Potion
-		close;
-	default:
-		mes "The tunnels are quiet now. I can almost sleep.";
-		close;
-	}
-
-OnInit:
-	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91013) == -1 && Power >= 300";
-	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91013) == 1 && checkquest(91013, HUNTING) == 2";
-	end;
-}
-
-//===== Chitin for the Shieldwright ==========================
-
-a1_den,46,157,2	script	Shieldwright	4_M_JOB_BLACKSMITH,{
-	mes "[Shieldwright]";
-	switch (checkquest(91014)) {
-	case -1:
-		mes "Brood chitin is lighter than iron and turns a blade just as well. I came all the way out here for it, " +
-			"and I'm not going in there myself.";
-		mes "Bring me 12 " + getitemname(60045) + " from the ants and the Root Lurkers, and I'll pay you in " +
-			"something better than coin.";
-		mes "^777777(" + callfunc("F_PowerLine", 15, 20) + ")^000000";
-		next;
-		if (select("I'll bring the chitin:Not now") == 2)
-			close;
-		setquest 91014;
-		mes "[Shieldwright]";
-		mes "Mind the soldiers. When one of them fights, the rest come running.";
-		close;
-	case 1:
-		if (F_Have(60045) < 12) {
-			mes "12 " + getitemname(60045) + ". You have " + F_Have(60045) + ".";
-			close;
-		}
-		if (!callfunc("F_QuestRoom")) {
-			mes "You're carrying too much to take your reward. Make some room and come back.";
-			close;
-		}
-		F_Take(60045, 12);	// Brood Chitin
-		completequest 91014;
-		mes "Good plates, hardly cracked. Take this from my last batch, and a Magnifier to see what it can do.";
-		callfunc "F_SideGear", 2;
-		getexp 1800, 1200;
-		Zeny += 2500;
-		getitem 611, 1;	// Magnifier
-		mes "^777777(The gear is unidentified: a Magnifier shows its bonuses.)^000000";
-		close;
-	default:
-		mes "Every shield I make now has a little of the den in it.";
-		close;
-	}
-
-OnInit:
-	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91014) == -1 && Power >= 260";
-	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91014) == 1 && F_Have(60045, 1) >= 12";
-	end;
-}
 
 //===== Wanted: Elites =======================================
 // Every camp's Bounty Board, the act's number after its "#a" (Bounty Board#a2 is Act 2's): five elites anywhere in that

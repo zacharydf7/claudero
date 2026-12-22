@@ -545,8 +545,8 @@ Haunted Woods' cards were already at this level and didn't change. The other act
 | Brood Soldier | Rotwood Den | Armor | STR +4; DEF +5 |
 | Brood Nurse | Rotwood Den | Accessory | Potions and food heal 25% more; VIT +3; Natural HP recovery +25% |
 | Dead Delver (chase) | Rotwood Den | Weapon | Critical +12; Critical damage +20% |
-| Root Lurker | Rotwood Den | Garment | FLEE +15; Damage taken from Brute monsters -20%; Enables Hiding |
-| Carrion Fly | Rotwood Den | Headgear | Resistance to Blind +60%; DEX +3; DEF +3 |
+| Root Lurker | Mossgate Gardens | Garment | FLEE +15; Damage taken from Brute monsters -20%; Enables Hiding |
+| Carrion Fly | Mirefen | Headgear | Resistance to Blind +60%; DEX +3; DEF +3 |
 | Amber Egg Sac | Rotwood Den | Armor | MDEF +5; Damage taken from Earth attacks -30%; Max HP +12%; VIT +3 |
 | Delver Foreman | Rotwood Den | Weapon | Damage against medium monsters +25%; ATK +15 |
 | Brood Queen (chase) | Rotwood Den | Footgear | Max HP +12%; Max SP +12%; When hit, 10% chance to Stun the attacker |
@@ -962,7 +962,7 @@ cards and the bonus.
 |---|---|---|---|
 | Road Warden | Greenwood Road | Thornback Beetle, Hedge Piglet, Brook Toad | VIT +3, Max HP +10%, natural HP and SP recovery +30% |
 | Sporecaller | Spore Hollow | Glowfly, Capspore, Rot Roach | INT +3, MATK +5%, cast time -5% |
-| Deep Delver | Rotwood Den | Dead Delver, Brood Soldier, Carrion Fly | STR +3, Critical +5, critical damage +10% |
+| Deep Delver | Rotwood Den, Mirefen | Dead Delver, Brood Soldier, Carrion Fly | STR +3, Critical +5, critical damage +10% |
 | Hillstalker | Wolfrun Hills | Hill Wolf, Poacher, Crag Condor | DEX +3, ranged physical damage +8%, HIT +10 |
 | Witchwalker | Haunted Woods | Withered Willow, Wisp, Pumpkin Wraith | AGI +3, FLEE +10, damage taken from Ghost and Shadow attacks -15% |
 | Tidewalker | Moonlit Hollows | Mossback Turtle, Silt Crab, Bog Rat | DEF +3, MDEF +3, damage taken from Water attacks -15%, Max HP +8% |

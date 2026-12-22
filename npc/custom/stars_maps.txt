@@ -20,11 +20,11 @@ function	script	F_StarData	{
 	setarray $@StarSpotX[8], 52, 362, 174, 260; setarray $@StarSpotY[8], 139, 27, 325, 149; $@StarSpots[2] = 4;
 	$@StarMaps$[2] = "a1_den"; $@StarNames$[2] = "Rotwood Den";
 	$@StarRegion[2] = 1; $@StarHunt[2] = 500; $@StarTier[2] = 1;
-	$@StarMobs$[2] = " 31143 31144 31145 31146 31147 31148 31149 ";
+	$@StarMobs$[2] = " 31143 31145 31147 31144 31146 31150 ";
 	$@StarBosses$[2] = " 31152 ";
 	$@StarChests[2] = 2;
-	setarray $@StarSpotX[16], 167, 28, 116, 137; setarray $@StarSpotY[16], 16, 88, 165, 85; $@StarSpots[4] = 4;
-	setarray $@StarSpotX[20], 145, 169, 185; setarray $@StarSpotY[20], 42, 52, 32; $@StarSpots[5] = 3;
+	setarray $@StarSpotX[16], 183, 100, 37, 166; setarray $@StarSpotY[16], 24, 165, 70, 122; $@StarSpots[4] = 4;
+	setarray $@StarSpotX[20], 150, 168, 165; setarray $@StarSpotY[20], 44, 36, 14; $@StarSpots[5] = 3;
 	$@StarMaps$[3] = "a1_fild03"; $@StarNames$[3] = "Wolfrun Hills";
 	$@StarRegion[3] = 1; $@StarHunt[3] = 500; $@StarTier[3] = 1;
 	$@StarMobs$[3] = " 31153 31157 31551 31158 31154 31159 ";
@@ -71,7 +71,7 @@ function	script	F_StarData	{
 	setarray $@StarSpotX[72], 82, 234, 29, 155; setarray $@StarSpotY[72], 54, 308, 201, 142; $@StarSpots[18] = 4;
 	$@StarMaps$[10] = "a1_fild06"; $@StarNames$[10] = "Mossgate Gardens";
 	$@StarRegion[10] = 1; $@StarHunt[10] = 500; $@StarTier[10] = 1;
-	$@StarMobs$[10] = " 31133 31134 31136 31138 ";
+	$@StarMobs$[10] = " 31133 31134 31136 31138 31148 ";
 	$@StarChests[10] = 1;
 	setarray $@StarSpotX[80], 188, 326, 87, 50; setarray $@StarSpotY[80], 59, 284, 300, 102; $@StarSpots[20] = 4;
 	$@StarMaps$[11] = "a1_fild07"; $@StarNames$[11] = "Adderstone Gulch";
@@ -81,7 +81,7 @@ function	script	F_StarData	{
 	setarray $@StarSpotX[88], 51, 243, 204, 127; setarray $@StarSpotY[88], 219, 70, 242, 158; $@StarSpots[22] = 4;
 	$@StarMaps$[12] = "a1_fild08"; $@StarNames$[12] = "Mirefen";
 	$@StarRegion[12] = 1; $@StarHunt[12] = 500; $@StarTier[12] = 1;
-	$@StarMobs$[12] = " 31008 31162 31164 31165 ";
+	$@StarMobs$[12] = " 31008 31162 31164 31165 31149 ";
 	$@StarChests[12] = 1;
 	setarray $@StarSpotX[96], 182, 266, 53, 316; setarray $@StarSpotY[96], 297, 34, 127, 165; $@StarSpots[24] = 4;
 	$@StarMaps$[13] = "a2_fild01"; $@StarNames$[13] = "Sunscorch Flats";
@@ -456,8 +456,8 @@ function	script	F_StarData	{
 
 a1_fild01,214,306,0	duplicate(StarChest)	Treasure Chest#a1_fild01_0	1324,8,8
 a1_fild02,52,139,0	duplicate(StarChest)	Treasure Chest#a1_fild02_0	1324,8,8
-a1_den,167,16,0	duplicate(StarChest)	Treasure Chest#a1_den_0	1324,8,8
-a1_den,145,42,0	duplicate(StarChest)	Treasure Chest#a1_den_1	1324,8,8
+a1_den,183,24,0	duplicate(StarChest)	Treasure Chest#a1_den_0	1324,8,8
+a1_den,150,44,0	duplicate(StarChest)	Treasure Chest#a1_den_1	1324,8,8
 a1_fild03,246,116,0	duplicate(StarChest)	Treasure Chest#a1_fild03_0	1324,8,8
 a1_fild04,356,75,0	duplicate(StarChest)	Treasure Chest#a1_fild04_0	1324,8,8
 a1_dun01,261,199,0	duplicate(StarChest)	Treasure Chest#a1_dun01_0	1324,8,8

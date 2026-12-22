@@ -492,13 +492,13 @@
     },
     {
      "id": 91013,
-     "title": "Laid to Rest",
+     "title": "The Last Shift: Laid to Rest",
      "kind": "side",
      "daily": false,
      "giver": "Old Prospector",
      "place": "Rotwood Den",
      "area": "Rotwood Den",
-     "description": "The Old Prospector's crew never made it out of the Rotwood Den. Defeat 10 Dead Delvers and the Delver Foreman, who keeps to the den's south-west workings, then return to the Old Prospector.",
+     "description": "The Old Prospector's crew never made it out of the Rotwood Den. Defeat 10 Dead Delvers and the Delver Foreman in the Old Dig, the den's western cave, then return to the Old Prospector by the crew's memorial at the bottom of it.",
      "targets": [
       {
        "count": 10,
@@ -520,7 +520,7 @@
      "giver": "Shieldwright",
      "place": "Rotwood Den",
      "area": "Rotwood Den",
-     "description": "The Shieldwright in the Rotwood Den makes shields of brood chitin. Bring him 12 Brood Chitin from the den's ants and Root Lurkers.",
+     "description": "The Shieldwright in the Rotwood Den makes shields of brood chitin. Bring him 12 Brood Chitin from the den's ants. His forge is at the top of the Old Dig, the western cave.",
      "targets": [],
      "items": [
       [
@@ -1679,6 +1679,115 @@
        "bits": true
       }
      ]
+    },
+    {
+     "id": 91075,
+     "title": "The Last Shift: Roll Call",
+     "kind": "side",
+     "daily": false,
+     "giver": "Mine Clerk",
+     "place": "Rotwood Den",
+     "area": "Rotwood Den",
+     "description": "Find the brass tags of the five miners lost on the last shift, in the Rotwood Den's first tunnel, the Old Dig, the north gallery, on the way to the Corpse Blooms in the Rot Garden, and above the back way out. Then return to the Mine Clerk.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A1Tags",
+       "count": 5,
+       "label": "tags",
+       "bits": true
+      }
+     ]
+    },
+    {
+     "id": 91076,
+     "title": "The Last Shift: The Ledger",
+     "kind": "side",
+     "daily": false,
+     "giver": "Mine Clerk",
+     "place": "Rotwood Den",
+     "area": "Rotwood Den",
+     "description": "Tell the Mine Clerk the order the five miners were lost in. The words on their tags say who was still there. You can read the tags again in the Rotwood Den.",
+     "targets": [],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 91077,
+     "title": "The Last Shift: Fire in the Hole",
+     "kind": "side",
+     "daily": false,
+     "giver": "Mine Clerk",
+     "place": "Rotwood Den",
+     "area": "Rotwood Den",
+     "description": "Light the crew's three blasting charges in the Rotwood Den: at the east end of the Old Dig, at the west mouth of the hatchery and in the east tunnel. All three have to be lit within 4 minutes of the first. Then return to the Mine Clerk.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A1Charges",
+       "count": 3,
+       "label": "charges",
+       "bits": true
+      }
+     ]
+    },
+    {
+     "id": 91078,
+     "title": "The Last Shift: The Queen Below",
+     "kind": "side",
+     "daily": false,
+     "giver": "Mine Clerk",
+     "place": "Rotwood Den",
+     "area": "Rotwood Den",
+     "description": "Defeat the Brood Queen in the far northeast of the Rotwood Den's hatchery, then return to the Mine Clerk.",
+     "targets": [
+      {
+       "count": 1,
+       "mob": 31152
+      }
+     ],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 91079,
+     "title": "The Thieving Worker",
+     "kind": "side",
+     "daily": false,
+     "giver": "Miner's Ghost",
+     "place": "Rotwood Den",
+     "area": "Rotwood Den",
+     "description": "A Laden Brood Worker in the Rotwood Den ran off with the Miner's Ghost's wedding ring. Beat laden workers until one drops it, then return to the ghost in the first tunnel.",
+     "targets": [],
+     "items": [
+      [
+       60487,
+       1
+      ]
+     ],
+     "counters": []
+    },
+    {
+     "id": 91080,
+     "title": "Triage",
+     "kind": "side",
+     "daily": false,
+     "giver": "Salve-Maker",
+     "place": "Rotwood Den",
+     "area": "Rotwood Den",
+     "description": "Beat 15 Brood Nurses in the Rotwood Den's hatchery before they start healing anyone, then return to the Salve-Maker by the den's back way out.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A1Triage",
+       "count": 15,
+       "label": "triage",
+       "bits": false
+      }
+     ]
     }
    ],
    "respawns": [
@@ -1720,16 +1829,6 @@
      "minutes": [
       22,
       30
-     ]
-    },
-    {
-     "map": "a1_den",
-     "place": "Rotwood Den",
-     "mob": 31150,
-     "amount": 1,
-     "minutes": [
-      15,
-      15
      ]
     },
     {

@@ -49,6 +49,10 @@ class ItemUseTests(unittest.TestCase):
         self.assertIn({'how': 'Quartermaster', 'where': 'Wolfrun Hills', 'cost': [[60376, 30]]},
                       self.rows('sources', 60391))
 
+    def test_written_file_should_list_how_many_a_recipe_makes_when_given_brood_salve(self):
+        self.assertIn({'how': 'Salve-Maker', 'where': 'Rotwood Den', 'amount': 5, 'cost': [[60481, 3]]},
+                      self.rows('sources', 60488))
+
     def test_written_file_should_list_quest_hand_ins_and_rewards_when_given_quest_items(self):
         self.assertIn({'how': 'Quest', 'where': "Camp Cook, Hunter's Rest", 'name': 'Spoiled Rations', 'amount': 10},
                       self.rows('uses', 6249))

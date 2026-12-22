@@ -524,24 +524,19 @@
 31141,Bloodwing@NPC_SUMMONSLAVE,anytarget,196,2,10000,0,600000,no,self,always,0,31139,,,,,,
 31142,Glowfly Queen@NPC_SLEEPATTACK,attack,182,4,1000,0,5000,yes,target,always,0,,,,,,,
 31142,Glowfly Queen@MG_LIGHTNINGBOLT,attack,20,3,2000,1000,5000,yes,target,always,0,,,,,,,
-// Rotwood Den's monsters (npc/custom/act1.txt).
+// The Rotwood Den's monsters (npc/custom/act1.txt). The Brood Nurses' heals, the egg sacs, the Foreman's cave-in and
+// whistle, and the Queen's shrieks, clutches and nurses are in rotwood_den.txt.
 31144,Corpse Bloom@NPC_POISON,attack,176,1,1000,0,5000,no,target,always,0,,,,,,,
-31144,Corpse Bloom@NPC_GUIDEDATTACK,attack,172,1,5000,0,5000,no,target,always,0,,,,,,,
 31145,Brood Soldier@NPC_PIERCINGATT,attack,158,1,500,0,5000,yes,target,always,0,,,,,,,
-31146,Brood Nurse@AM_POTIONPITCHER,attack,231,2,10000,500,5000,yes,friend,friendhpltmaxrate,60,,,,,,,
-31146,Brood Nurse@AM_POTIONPITCHER,attack,231,2,10000,500,5000,yes,self,myhpltmaxrate,30,,,,,,,
-31146,Brood Nurse@AM_POTIONPITCHER,chase,231,2,10000,500,5000,yes,friend,friendhpltmaxrate,60,,,,,,,
 31147,Dead Delver@NPC_CRITICALSLASH,attack,170,1,500,500,5000,no,target,always,0,,,,,,,
 31147,Dead Delver@NPC_CRITICALSLASH,angry,170,1,500,500,5000,no,target,always,0,,,,,,,
 31148,Root Lurker@AS_CLOAKING,chase,135,1,2000,200,5000,yes,self,always,0,,,,,,,
 31149,Carrion Fly@NPC_BLINDATTACK,attack,177,1,500,0,5000,yes,target,always,0,,,,,,,
 31149,Carrion Fly@NPC_BLINDATTACK,angry,177,1,500,0,5000,yes,target,always,0,,,,,,,
-31150,Amber Egg Sac@NPC_SUMMONSLAVE,any,196,2,10000,0,600000,no,self,myhpltmaxrate,90,31145,,,,,,
 31151,Delver Foreman@NPC_CRITICALSLASH,attack,170,1,500,500,5000,no,target,always,0,,,,,,,
 31151,Delver Foreman@NPC_CRITICALSLASH,angry,170,1,500,500,5000,no,target,always,0,,,,,,,
-31151,Delver Foreman@NPC_SUMMONSLAVE,anytarget,196,2,10000,1000,600000,no,self,myhpltmaxrate,50,31147,,,,,,
 31152,Brood Queen@NPC_STUNATTACK,attack,179,2,1000,0,5000,yes,target,always,0,,,,,,,
-31152,Brood Queen@NPC_SUMMONSLAVE,attack,196,3,10000,0,30000,no,self,slavele,1,31145,31145,31146,,,,
+31152,Brood Queen@NPC_POISON,attack,176,3,3000,0,5000,yes,target,myhpltmaxrate,30,,,,,,,
 // Wolfrun Hills' and Adderstone Gulch's monsters (npc/custom/act1.txt). Hill Wolves howl as they give chase, Crag
 // Condors leap back out of reach after a strike, Poachers run for camp below 30% HP, Poacher Trappers draw back their
 // knives for a second before a slash, and Cave Bears roar.
@@ -2009,7 +2004,9 @@
 31132,Rot Roach@NPC_GUIDEDATTACK,attack,172,1,5000,0,5000,no,target,always,0,,,,,,,
 31133,Mosshopper@NPC_GUIDEDATTACK,attack,172,1,5000,0,5000,no,target,always,0,,,,,,,
 31136,Rootworm@NPC_GUIDEDATTACK,attack,172,1,5000,0,5000,no,target,always,0,,,,,,,
-31143,Brood Worker@NPC_GUIDEDATTACK,attack,172,1,5000,0,5000,no,target,always,0,,,,,,,
+31145,Brood Soldier@NPC_GUIDEDATTACK,attack,172,1,5000,0,5000,no,target,always,0,,,,,,,
+31147,Dead Delver@NPC_GUIDEDATTACK,attack,172,1,5000,0,5000,no,target,always,0,,,,,,,
+31147,Dead Delver@NPC_GUIDEDATTACK,angry,172,1,5000,0,5000,no,target,always,0,,,,,,,
 31153,Hill Wolf@NPC_GUIDEDATTACK,attack,172,1,5000,0,5000,no,target,always,0,,,,,,,
 31154,Cave Bear@NPC_GUIDEDATTACK,attack,172,1,5000,0,5000,no,target,always,0,,,,,,,
 31154,Cave Bear@NPC_GUIDEDATTACK,angry,172,1,5000,0,5000,no,target,always,0,,,,,,,

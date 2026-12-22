@@ -107,9 +107,10 @@ function	script	F_LockerSqlTake	{
 	return getarg(1) - .@left;
 }
 
-// F_TradeFor <NPC>, <items>, <recipes>: an NPC's offer to make one of <items> from materials, inside its dialog. Each
-// recipe is a string of "<item> <count>" pairs. Shows the picked item's materials against what the attached player has,
-// takes them once they agree, and returns the item's index for the NPC to give, or -1.
+// F_TradeFor <NPC>, <items>, <recipes>{, <amount>}: an NPC's offer to make one of <items> from materials, inside its
+// dialog. Each recipe is a string of "<item> <count>" pairs, and makes <amount>, 1 by default. Shows the picked item's
+// materials against what the attached player has, takes them once they agree, and returns the item's index for the NPC to
+// give, or -1.
 function	script	F_TradeFor	{
 	.@n = getarraysize(getarg(1));
 	for (.@g = 0; .@g < .@n; .@g++)
@@ -122,7 +123,8 @@ function	script	F_TradeFor	{
 	.@parts = getarraysize(.@part$) / 2;
 	.@ready = true;
 	mes "[" + getarg(0) + "]";
-	mes "The " + getitemname(.@make) + " takes:";
+	.@amount = getarg(3, 1);
+	mes (.@amount > 1 ? "For " + .@amount + " " + getitemname(.@make) + ", I need:" : "The " + getitemname(.@make) + " takes:");
 	for (.@i = 0; .@i < .@parts; .@i++) {
 		.@item[.@i] = atoi(.@part$[.@i * 2]);
 		.@need[.@i] = atoi(.@part$[.@i * 2 + 1]);
@@ -140,7 +142,7 @@ function	script	F_TradeFor	{
 	}
 	if (select("Make it:Not yet") == 2)
 		return -1;
-	if (!checkweight(.@make, 1)) {
+	if (!checkweight(.@make, .@amount)) {
 		mes "[" + getarg(0) + "]";
 		mes "You can't carry it. Make some room first.";
 		return -1;
@@ -148,4 +150,44 @@ function	script	F_TradeFor	{
 	for (.@i = 0; .@i < .@parts; .@i++)
 		F_Take(.@item[.@i], .@need[.@i]);
 	return .@g;
+}
+
+// F_WornWork <NPC>, <pieces>, <better pieces>, <material>, <cost>: an NPC's offer to turn a piece the attached player
+// is wearing into its better version, which keeps its refine and cards, inside its dialog. Returns 0 when none of
+// <pieces> is worn, 1 when it's done, 2 when it's done but the piece is in the bag, and -1 when nothing came of it.
+function	script	F_WornWork	{
+	setarray .@slots, EQI_ARMOR, EQI_GARMENT, EQI_SHOES, EQI_ACC_L, EQI_ACC_R;
+	for (.@i = 0; .@i < getarraysize(.@slots); .@i++) {
+		.@k = inarray(getarg(1), getequipid(.@slots[.@i]));
+		if (.@k < 0)
+			continue;
+		.@pick[.@n] = .@slots[.@i];
+		.@from[.@n] = getelementofarray(getarg(1), .@k);
+		.@into[.@n] = getelementofarray(getarg(2), .@k);
+		.@menu$ += getitemname(.@into[.@n]) + ":";
+		.@n++;
+	}
+	if (!.@n)
+		return 0;
+	.@takes$ = getitemname(getarg(3)) + " x" + getarg(4);
+	mes "[" + getarg(0) + "]";
+	mes "Which piece? It takes " + .@takes$ + ", and it keeps its refine and cards. You have " + F_Have(getarg(3)) + ".";
+	next;
+	.@c = select(.@menu$ + "Never mind") - 1;
+	if (.@c == .@n)
+		return -1;
+	if (getequipid(.@pick[.@c]) != .@from[.@c]) {
+		mes "[" + getarg(0) + "]";
+		mes "Keep it on while I work.";
+		return -1;
+	}
+	if (F_Have(getarg(3)) < getarg(4)) {
+		mes "[" + getarg(0) + "]";
+		mes "That takes " + .@takes$ + ".";
+		return -1;
+	}
+	F_Take(getarg(3), getarg(4));
+	.@on = callfunc("F_SwapWorn", .@pick[.@c], .@into[.@c]);
+	specialeffect2 EF_REPAIRWEAPON;
+	return .@on ? 1 : 2;
 }

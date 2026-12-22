@@ -529,7 +529,7 @@ OnInit:
 	callsub S_Ammo, 60207, 5, 16, 25, 0;	// Wyrmbane Arrow
 
 	// Donations: the act maps' materials for 3 XP each, Awakening Shards for 5 and Growth Shards for 10.
-	setarray .@ranges, 60038, 60043, 60045, 60050, 60070, 60136, 60146, 60147, 60152, 60180;
+	setarray .@ranges, 60038, 60043, 60045, 60050, 60070, 60136, 60146, 60147, 60152, 60180, 60480, 60485;
 	for (.@r = 0; .@r < getarraysize(.@ranges); .@r += 2) {
 		for (.@id = .@ranges[.@r]; .@id <= .@ranges[.@r + 1]; .@id++) {
 			.@i = getarraysize(.Donate);

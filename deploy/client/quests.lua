@@ -552,6 +552,48 @@ QuestInfoList[91074] = {
 	},
 	Summary = "Fallowfield Farms"
 }
+QuestInfoList[91075] = {
+	Title = "The Last Shift: Roll Call",
+	Description = {
+		"Find the brass tags of the five miners lost on the last shift, in the Rotwood Den's first tunnel, the Old Dig, the north gallery, on the way to the Corpse Blooms in the Rot Garden, and above the back way out. Then return to the Mine Clerk."
+	},
+	Summary = "Rotwood Den"
+}
+QuestInfoList[91076] = {
+	Title = "The Last Shift: The Ledger",
+	Description = {
+		"Tell the Mine Clerk the order the five miners were lost in. The words on their tags say who was still there. You can read the tags again in the Rotwood Den."
+	},
+	Summary = "Rotwood Den"
+}
+QuestInfoList[91077] = {
+	Title = "The Last Shift: Fire in the Hole",
+	Description = {
+		"Light the crew's three blasting charges in the Rotwood Den: at the east end of the Old Dig, at the west mouth of the hatchery and in the east tunnel. All three have to be lit within 4 minutes of the first. Then return to the Mine Clerk."
+	},
+	Summary = "Rotwood Den"
+}
+QuestInfoList[91078] = {
+	Title = "The Last Shift: The Queen Below",
+	Description = {
+		"Defeat the Brood Queen in the far northeast of the Rotwood Den's hatchery, then return to the Mine Clerk."
+	},
+	Summary = "Rotwood Den"
+}
+QuestInfoList[91079] = {
+	Title = "The Thieving Worker",
+	Description = {
+		"A Laden Brood Worker in the Rotwood Den ran off with the Miner's Ghost's wedding ring. Beat laden workers until one drops it, then return to the ghost in the first tunnel."
+	},
+	Summary = "Rotwood Den"
+}
+QuestInfoList[91080] = {
+	Title = "Triage",
+	Description = {
+		"Beat 15 Brood Nurses in the Rotwood Den's hatchery before they start healing anyone, then return to the Salve-Maker by the den's back way out."
+	},
+	Summary = "Rotwood Den"
+}
 QuestInfoList[91009] = {
 	Title = "The Stolen Stash",
 	Description = {
@@ -581,16 +623,16 @@ QuestInfoList[91012] = {
 	Summary = "Greenwood Road"
 }
 QuestInfoList[91013] = {
-	Title = "Laid to Rest",
+	Title = "The Last Shift: Laid to Rest",
 	Description = {
-		"The Old Prospector's crew never made it out of the Rotwood Den. Defeat 10 Dead Delvers and the Delver Foreman, who keeps to the den's south-west workings, then return to the Old Prospector."
+		"The Old Prospector's crew never made it out of the Rotwood Den. Defeat 10 Dead Delvers and the Delver Foreman in the Old Dig, the den's western cave, then return to the Old Prospector by the crew's memorial at the bottom of it."
 	},
 	Summary = "Rotwood Den"
 }
 QuestInfoList[91014] = {
 	Title = "Chitin for the Shieldwright",
 	Description = {
-		"The Shieldwright in the Rotwood Den makes shields of brood chitin. Bring him 12 Brood Chitin from the den's ants and Root Lurkers."
+		"The Shieldwright in the Rotwood Den makes shields of brood chitin. Bring him 12 Brood Chitin from the den's ants. His forge is at the top of the Old Dig, the western cave."
 	},
 	Summary = "Rotwood Den"
 }

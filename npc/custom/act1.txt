@@ -250,29 +250,31 @@ a1_fild02,165,260,15,15	boss_monster	Glowfly Queen	31142,1,1350000,450000
 // (db/import/mob_db.yml). Mosshoppers feed in the garden on the west side, Nutthieves have the woods in the north,
 // Rootworms the fallow fields in the southwest, and Bloomtraps the jungle in the east, where they hold whoever comes
 // close. Rootworms come to the aid of their own kind, and Nutthieves pick up loot. They used to live in Spore Hollow.
+// Root Lurkers, from the Rotwood Den (#208), hide in the tangle between the west and the south.
 a1_fild06,95,240,40,80	monster	Mosshopper	31133,35
 a1_fild06,215,310,55,28	monster	Nutthief	31134,35
 a1_fild06,90,115,55,35	monster	Rootworm	31136,35
 a1_fild06,310,215,30,85	monster	Bloomtrap	31138,15
 a1_fild06,255,80,45,45	monster	Bloomtrap	31138,20
+a1_fild06,175,132,30,14	monster	Root Lurker	31148,14,15000
 
-// Rotwood Den (15-20): its own monsters (db/import/mob_db.yml), an ant brood nesting among dead miners and scavengers.
-// Each brood caste comes to the aid of its own kind, and the Brood Nurses heal the hurt; Corpse
-// Blooms poison; Root Lurkers vanish into the roots as they give chase; and the Dead Delvers and Carrion Flies attack
-// on sight, the flies blinding their prey.
-// Two rare ones respawn slowly: the Amber Egg Sac every 15 minutes and the Delver Foreman every 10.
-// The den's boss, the Brood Queen, comes every 22 to 30 minutes.
-a1_den,0,0	monster	Brood Worker	31143,18
-a1_den,0,0	monster	Corpse Bloom	31144,15
-a1_den,0,0	monster	Brood Soldier	31145,12
-a1_den,0,0	monster	Brood Nurse	31146,8
-a1_den,0,0	monster	Dead Delver	31147,10
-a1_den,0,0	monster	Root Lurker	31148,8
-a1_den,0,0	monster	Carrion Fly	31149,8
-a1_den,0,0	boss_monster	Amber Egg Sac	31150,1,900000
+// Rotwood Den (15-20): an ant nest that swallowed an old mine (#208). Brood Workers carry food along every tunnel, and
+// the rest keep to their own part of the den: Brood Soldiers guard the north gallery and the way out to the hills, and
+// come to the aid of their own kind; the Dead Delvers still work the Old Dig in the west; Corpse Blooms are rooted
+// around the ring in the middle; and the hatchery in the north-east has the Brood Nurses, which heal the hurt, and the
+// Amber Egg Sacs, which hatch if they're left alone.
+// The Delver Foreman comes back to the Old Dig every 10 minutes, and the den's boss, the Brood Queen, to the hatchery's
+// far corner every 22 to 30. Their tricks are in rotwood_den.txt.
+a1_den,0,0	monster	Brood Worker	31143,45
+a1_den,106,145,14,17	monster	Brood Soldier	31145,10,12000
+a1_den,171,29,21,9	monster	Brood Soldier	31145,10,12000
+a1_den,62,69,18,23	monster	Dead Delver	31147,20,20000
+a1_den,137,78,13,26	monster	Corpse Bloom	31144,10,25000
+a1_den,168,56,8,8	monster	Corpse Bloom	31144,5,25000
+a1_den,153,130,17,24	monster	Brood Nurse	31146,10,15000
+a1_den,153,130,17,24	monster	Amber Egg Sac	31150,12,25000
 a1_den,60,65,12,12	boss_monster	Delver Foreman	31151,1,600000
-a1_den,0,0	boss_monster	Brood Queen	31152,1,1350000,450000
-
+a1_den,158,146,7,6	boss_monster	Brood Queen	31152,1,1350000,450000
 // Wolfrun Hills (20-26): its own monsters (db/import/mob_db.yml), the beasts of the rocky hills and the poachers who
 // hunt them (#202). Hill Wolves roam everywhere but the ranger outpost, thickest on the western slopes, and come to the
 // aid of their own kind. The rest keep to their own part of the hills and take a while to come back: Crag Condors nest
@@ -388,6 +390,7 @@ a1_fild08,100,65,45,35	monster	Pale Newt	31008,35
 a1_fild08,80,170,45,55	monster	Bog Rat	31162,35
 a1_fild08,185,80,60,40	monster	Gloom Eel	31164,35
 a1_fild08,270,65,50,30	monster	Mossback Turtle	31165,35
+a1_fild08,200,125,30,25	monster	Carrion Fly	31149,15,12000
 
 // Emberfall Road (105-107): Greenwood Road's beasts, forged by the fallen fire, and the unfinished Einherjar who fell
 // with it (db/import/mob_db.yml). Everything in Emberfall attacks on sight, and its maps are crowded. Ember Boars and

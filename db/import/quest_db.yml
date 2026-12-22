@@ -171,7 +171,7 @@ Body:
   - Id: 91012
     Title: Silk for the Weaver
   - Id: 91013
-    Title: Laid to Rest
+    Title: "The Last Shift: Laid to Rest"
     Targets:
       - Mob: A1_DEAD_DELVER
         Count: 10
@@ -418,6 +418,23 @@ Body:
         Count: 20
   - Id: 91074
     Title: Lost Ducklings
+  # The Rotwood Den's (npc/custom/rotwood_den.txt, #208): the Mine Clerk's The Last Shift, 91075 to 91078 around the Old
+  # Prospector's 91013, and the den's side quests
+  - Id: 91075
+    Title: "The Last Shift: Roll Call"
+  - Id: 91076
+    Title: "The Last Shift: The Ledger"
+  - Id: 91077
+    Title: "The Last Shift: Fire in the Hole"
+  - Id: 91078
+    Title: "The Last Shift: The Queen Below"
+    Targets:
+      - Mob: A1_BROOD_QUEEN
+        Count: 1
+  - Id: 91079
+    Title: The Thieving Worker
+  - Id: 91080
+    Title: Triage
   # Greenwood's Duckling Days, which was 91031, is gone (#199), and Gourd Gathering took its number so the Act 1 side
   # quests stay numbered without a gap (npc/custom/acts.txt).
   - Id: 91031

@@ -2132,6 +2132,252 @@ Body:
     Flags:
       DropEffect: PURPLE_PILLAR
 
+  # The Rotwood Den's materials, Swarm Amber, quest item, salve and gear (npc/custom/rotwood_den.txt, #208)
+  - Id: 60480
+    AegisName: Brood_Morsel
+    Name: Brood Morsel
+    Type: Etc
+    Buy: 100
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60481
+    AegisName: Nurse_Nectar
+    Name: Nurse Nectar
+    Type: Etc
+    Buy: 100
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60482
+    AegisName: Amber_Shard
+    Name: Amber Shard
+    Type: Etc
+    Buy: 200
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60483
+    AegisName: Rot_Petal
+    Name: Rot Petal
+    Type: Etc
+    Buy: 100
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60484
+    AegisName: Bent_Pick_Head
+    Name: Bent Pick Head
+    Type: Etc
+    Buy: 200
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60485
+    AegisName: Queens_Resin
+    Name: "Queen's Resin"
+    Type: Etc
+    Buy: 200
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60486
+    AegisName: Swarm_Amber
+    Name: Swarm Amber
+    Type: Etc
+    Weight: 1
+  - Id: 60487
+    AegisName: Engraved_Ring
+    Name: Engraved Ring
+    Type: Etc
+    Weight: 10
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+  - Id: 60488
+    AegisName: Brood_Salve
+    Name: Brood Salve
+    Type: Healing
+    Buy: 40
+    Weight: 20
+    Script: |
+      itemheal rand(180,240),0;
+      sc_end SC_POISON;
+  - Id: 60489
+    AegisName: C_Miners_Lamp
+    Name: "Costume Miner's Lamp"
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+    ArmorLevel: 1
+    View: 116
+  - Id: 60490
+    AegisName: Delvers_Coat
+    Name: "Delver's Coat"
+    Type: Armor
+    Buy: 4000
+    Sell: 50
+    Weight: 600
+    Defense: 25
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    Script: |
+      bonus2 bSubEle,Ele_Earth,5;
+      bonus bMaxHPrate,3;
+  - Id: 60491
+    AegisName: Delvers_Boots
+    Name: "Delver's Boots"
+    Type: Armor
+    Buy: 4000
+    Sell: 50
+    Weight: 100
+    Defense: 10
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    Script: |
+      bonus bVit,1;
+      bonus2 bSubEle,Ele_Earth,3;
+  - Id: 60492
+    AegisName: Delvers_Cloak
+    Name: "Delver's Cloak"
+    Type: Armor
+    Buy: 4000
+    Sell: 50
+    Weight: 100
+    Defense: 10
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    Script: |
+      bonus2 bResEff,Eff_Poison,1000;
+      bonus2 bSubEle,Ele_Undead,3;
+  - Id: 60493
+    AegisName: Ambered_Delvers_Coat
+    Name: "Ambered Delver's Coat"
+    Type: Armor
+    Buy: 4000
+    Sell: 50
+    Weight: 600
+    Defense: 30
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    Script: |
+      bonus2 bSubEle,Ele_Earth,8;
+      bonus bMaxHPrate,5;
+  - Id: 60494
+    AegisName: Ambered_Delvers_Boots
+    Name: "Ambered Delver's Boots"
+    Type: Armor
+    Buy: 4000
+    Sell: 50
+    Weight: 100
+    Defense: 12
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    Script: |
+      bonus bVit,2;
+      bonus bMaxHPrate,2;
+      bonus2 bSubEle,Ele_Earth,5;
+  - Id: 60495
+    AegisName: Ambered_Delvers_Cloak
+    Name: "Ambered Delver's Cloak"
+    Type: Armor
+    Buy: 4000
+    Sell: 50
+    Weight: 100
+    Defense: 12
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    Script: |
+      bonus bFlee,3;
+      bonus2 bResEff,Eff_Poison,2000;
+      bonus2 bSubEle,Ele_Undead,5;
+  - Id: 60496
+    AegisName: Foremans_Pick
+    Name: "Foreman's Pick"
+    Type: Weapon
+    SubType: 1hAxe
+    Buy: 4000
+    Sell: 50
+    Weight: 800
+    Attack: 75
+    Range: 1
+    Slots: 1
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Novice: true
+      SuperNovice: true
+      Swordman: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 2
+    EquipLevelMin: 18
+    Refineable: true
+    Script: |
+      bonus bStr,1;
+      bonus2 bAddRace,RC_Undead,5;
+  - Id: 60497
+    AegisName: Broodplate_Shield
+    Name: Broodplate Shield
+    Type: Armor
+    Buy: 4000
+    Sell: 50
+    Weight: 600
+    Defense: 50
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 2
+    Script: |
+      bonus2 bSubRace,RC_Insect,5;
+      bonus2 bSubEle,Ele_Earth,3;
+  - Id: 60498
+    AegisName: Delvers_Band
+    Name: "Delver's Band"
+    Type: Armor
+    Buy: 4000
+    Sell: 50
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    Script: |
+      bonus2 bAddRace,RC_Insect,3;
+  - Id: 60499
+    AegisName: Prospectors_Band
+    Name: "Prospector's Band"
+    Type: Armor
+    Buy: 4000
+    Sell: 50
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    Script: |
+      bonus2 bAddRace,RC_Undead,3;
   # The official Character Slot Expansion Card, sold in the Cash Shop. F_CharSlotCard (npc/custom/marks.txt) takes it.
   - Id: 103307
     Flags:

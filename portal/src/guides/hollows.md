@@ -140,4 +140,4 @@ temple bell, a fox laughing close by.
 ## Mirefen
 
 A path from Spore Hollow's southwest corner leads to Mirefen, for levels 16 to 23: a marsh of Pale Newts, Bog Rats,
-Gloom Eels and Mossback Turtles, which moved there from the flooded cave.
+Gloom Eels, Mossback Turtles and Carrion Flies.

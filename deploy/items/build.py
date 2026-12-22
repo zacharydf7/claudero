@@ -415,20 +415,19 @@ def album(tables):
 
 
 def crafters(tables, names):
-    """Each NPC that makes gear with F_TradeFor (fetch.txt), at its .Recipe$ prices for its .Gear, and the Moonlit work
-    of one with .Base and .Moonlit arrays, which turns a worn piece into its Moonlit version for .MoonlitCost shards."""
+    """Each NPC that makes gear with F_TradeFor (fetch.txt), at its .Recipe$ prices for its .Gear, and the work of one
+    that calls F_WornWork, which turns a worn piece into a better version for so many of a material."""
     files = [Path(script).name for script in loaded_scripts() if script.startswith('npc/custom/')]
     for map_name, name, _, body in acts_build.script_npcs(files):
-        if 'callfunc("F_TradeFor"' not in body:
+        trade = re.search(r'"F_TradeFor", "[^"]*", \.Gear, [.@\w]+\$(?:, (\d+))?\)', body)
+        if not trade:
             continue
         how, where = name.split('#')[0], place_name(names, map_name)
         for gear, recipe in zip(array(body, 'Gear'), array(body, 'Recipe$')):
-            tables.trade(how, where, pairs(recipe, ' '), gear)
-        if 'setarray .Moonlit,' in body:
-            cost = int(re.search(r'\.MoonlitCost = (\d+);', body)[1])
-            shard = int(re.search(r'F_Take\((\d+), \.MoonlitCost\)', body)[1])
-            for base, moonlit in zip(array(body, 'Base'), array(body, 'Moonlit')):
-                tables.trade(how, where, [[base, 1], [shard, cost]], moonlit)
+            tables.trade(how, where, pairs(recipe, ' '), gear, amount=int(trade[1] or 1))
+        if work := re.search(r'"F_WornWork", "[^"]*", \.(\w+), \.(\w+), (\d+), (\d+)\)', body):
+            for base, better in zip(array(body, work[1]), array(body, work[2])):
+                tables.trade(how, where, [[base, 1], [int(work[3]), int(work[4])]], better)
 
 
 def woods_hermit(tables, names):

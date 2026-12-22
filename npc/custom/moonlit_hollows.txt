@@ -760,44 +760,17 @@ a1_dun01,52,20,4	script	Ilse#hl	4_F_ALCHE,{
 	}
 	close;
 
-// S_Moonlit: turns a set piece the player is wearing into its Moonlit version for .MoonlitCost Moon Shards.
+// S_Moonlit: turns a set piece the player is wearing into its Moonlit version for 5 Moon Shards.
 S_Moonlit:
-	setarray .@slots, EQI_ARMOR, EQI_GARMENT, EQI_SHOES, EQI_ACC_L, EQI_ACC_R;
-	for (.@i = 0; .@i < getarraysize(.@slots); .@i++) {
-		.@k = inarray(.Base, getequipid(.@slots[.@i]));
-		if (.@k < 0)
-			continue;
-		.@pick[.@n] = .@slots[.@i];
-		.@from[.@n] = .Base[.@k];
-		.@into[.@n] = .Moonlit[.@k];
-		.@menu$ += getitemname(.Moonlit[.@k]) + ":";
-		.@n++;
-	}
+	.@set = callfunc("F_WornWork", "Ilse", .Base, .Moonlit, 60437, 5);
+	if (.@set < 0)
+		return;
 	mes "[Ilse]";
-	if (!.@n) {
-		mes "Put on the piece of mine you want silvered, and come back. " + .MoonlitCost + " Moon Shards a piece. " +
+	if (!.@set)
+		mes "Put on the piece of mine you want silvered, and come back. 5 Moon Shards a piece. " +
 			"Moon-touched monsters carry them.";
-		return;
-	}
-	mes "Which piece? It takes " + .MoonlitCost + " Moon Shards, and it keeps its refine and cards. You have " +
-		F_Have(60437) + ".";
-	next;
-	.@c = select(.@menu$ + "Never mind") - 1;
-	if (.@c == .@n)
-		return;
-	mes "[Ilse]";
-	if (getequipid(.@pick[.@c]) != .@from[.@c]) {
-		mes "Keep it on while I work.";
-		return;
-	}
-	if (F_Have(60437) < .MoonlitCost) {
-		mes "That takes " + .MoonlitCost + " Moon Shards.";
-		return;
-	}
-	F_Take(60437, .MoonlitCost);
-	.@on = callfunc("F_SwapWorn", .@pick[.@c], .@into[.@c]);
-	specialeffect2 EF_REPAIRWEAPON;
-	mes "Hold still... there. Moonlit, and it'll stay that way." + (.@on ? "" : " It's in your bag.");
+	else
+		mes "Hold still... there. Moonlit, and it'll stay that way." + (.@set == 2 ? " It's in your bag." : "");
 	return;
 
 OnInit:
@@ -816,7 +789,6 @@ OnInit:
 	// Each set piece and its Moonlit version
 	setarray .Base, 60441, 60442, 60443, 60447, 60448, 60449, 60453, 60454, 60455;
 	setarray .Moonlit, 60444, 60445, 60446, 60450, 60451, 60452, 60456, 60457, 60458;
-	.MoonlitCost = 5;
 	end;
 }
 

@@ -1335,3 +1335,42 @@ Body:
     Script: |
       bonus2 bAddRace,RC_Demon,5;
       bonus2 bSubEle,Ele_Fire,5;
+  # The Delver's set (npc/custom/rotwood_den.txt, #208), any mix of plain and ambered pieces, and all three ambered
+  - Combos:
+      - Combo:
+          - Delvers_Coat
+          - Delvers_Boots
+          - Delvers_Cloak
+      - Combo:
+          - Delvers_Coat
+          - Delvers_Boots
+          - Ambered_Delvers_Cloak
+      - Combo:
+          - Delvers_Coat
+          - Ambered_Delvers_Boots
+          - Delvers_Cloak
+      - Combo:
+          - Delvers_Coat
+          - Ambered_Delvers_Boots
+          - Ambered_Delvers_Cloak
+      - Combo:
+          - Ambered_Delvers_Coat
+          - Delvers_Boots
+          - Delvers_Cloak
+      - Combo:
+          - Ambered_Delvers_Coat
+          - Delvers_Boots
+          - Ambered_Delvers_Cloak
+      - Combo:
+          - Ambered_Delvers_Coat
+          - Ambered_Delvers_Boots
+          - Delvers_Cloak
+    Script: |
+      bonus2 bAddRace,RC_Insect,5;
+  - Combos:
+      - Combo:
+          - Ambered_Delvers_Coat
+          - Ambered_Delvers_Boots
+          - Ambered_Delvers_Cloak
+    Script: |
+      bonus2 bAddRace,RC_Insect,10;
