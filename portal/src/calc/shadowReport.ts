@@ -14,4 +14,6 @@ const powers = shadowPowers(game, readJson("./benchmarks.json"))
 writeFileSync(new URL("shadow.json", import.meta.url), JSON.stringify({ powers,
   items: Object.fromEntries(SHADOW_SETS.flatMap(({ items }) => items).map((item) => [item, game.item(item)])) }, null,
   1) + "\n");
-for (const { set, job, ratio } of powers) console.log(`${set}, ${job}: ${ratio} times its charms`);
+for (const { set, job, ratio, even } of powers) {
+  console.log(`${set}, ${job}: ${ratio} times its charms, ${even === null ? "never even" : `even at +${even}`}`);
+}

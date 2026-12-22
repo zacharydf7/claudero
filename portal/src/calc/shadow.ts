@@ -13,7 +13,8 @@ import type { Build, Slot } from "./status.ts";
  */
 export const SHADOW_SETS = [
   { name: "Warcry Shadows", band: "tidefall", items: [62047, 62048, 62049], role: "damage",
-    jobs: ["Rune_Knight", "Ranger", "Guillotine_Cross", "Sura", "Mechanic", "Shadow_Chaser", "Rebellion", "Genetic"] },
+    jobs: ["Rune_Knight", "Ranger", "Guillotine_Cross", "Sura", "Mechanic", "Shadow_Chaser", "Rebellion", "Genetic",
+      "Kagerou", "Oboro", "Star_Emperor", "Super_Novice_E", "Summoner"] },
   { name: "Spellweave Shadows", band: "tidefall", items: [62050, 62051, 62052], role: "damage",
     jobs: ["Warlock", "Sorcerer", "Soul_Reaper"] },
   { name: "Bastion Shadows", band: "tidefall", items: [62053, 62054, 62055], role: "survival",
@@ -31,6 +32,7 @@ const SHADOW_SLOTS: [string, Slot][] = [["Shadow_Weapon", "EQI_SHADOW_WEAPON"], 
 const CHARM = { bonuses: 3, share: 5 / 6 };
 /** The set's refine for the gate. */
 const SET_REFINE = 10;
+const MAX_REFINE = 20;
 
 /** A build's power for the set's role, fighting with its main skill, or with plain attacks. */
 const measure = (game: Game, build: Build, mix: Mix, role: string, main: string | undefined) =>
@@ -50,8 +52,13 @@ function withCharms(game: Game, build: Build, slots: number[], tier: number, mix
   return out;
 }
 
-/** Each shadow set's power at +10 over its charms', for each class it's for, on the band's invested benchmark. */
-export function shadowPowers(game: Game, benchmarks: Benchmark[]): { set: string; job: string; ratio: number }[] {
+/**
+ * Each shadow set's power at +10 over its charms', for each class it's for, on the band's invested benchmark; the first
+ * refine at which it's no weaker than they are, or null if +20 isn't enough; and the skill a damage set was measured
+ * with, or null for plain attacks and survival sets.
+ */
+export function shadowPowers(game: Game, benchmarks: Benchmark[]):
+  { set: string; job: string; skill: string | null; ratio: number; even: number | null }[] {
   return SHADOW_SETS.flatMap(({ name, band: key, items, role, jobs }) => {
     const band = BANDS.find((b) => b.key === key)!;
     const mix = fieldMix(game, game.monster(band.reference));
@@ -62,10 +69,13 @@ export function shadowPowers(game: Game, benchmarks: Benchmark[]): { set: string
       const bench = benchmarks.find((b) => b.band === key && b.job === job && b.kind === "invested")!;
       const main = bench.power.skill;
       const build = { ...bench.build, caps: capsFor(band.maxLevel) };
-      const set = { ...build, equipment: [...build.equipment, ...items.map((item, i) =>
-        ({ slot: SHADOW_SLOTS[slots[i]][1], item, refine: SET_REFINE, cards: [], options: [] }))] };
-      const charms = withCharms(game, build, slots, tier, mix, role, main);
-      return { set: name, job, ratio: measure(game, set, mix, role, main) / measure(game, charms, mix, role, main) };
+      const charms = measure(game, withCharms(game, build, slots, tier, mix, role, main), mix, role, main);
+      const ratios = Array.from({ length: MAX_REFINE + 1 }, (_, refine) => measure(game, { ...build,
+        equipment: [...build.equipment, ...items.map((item, i) =>
+          ({ slot: SHADOW_SLOTS[slots[i]][1], item, refine, cards: [], options: [] }))] }, mix, role, main) / charms);
+      const even = ratios.findIndex((ratio) => ratio >= 1);
+      return { set: name, job, skill: role === "damage" && main || null, ratio: ratios[SET_REFINE],
+        even: even < 0 ? null : even };
     });
   });
 }

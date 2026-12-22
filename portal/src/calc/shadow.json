@@ -3,87 +3,156 @@
   {
    "set": "Warcry Shadows",
    "job": "Rune_Knight",
-   "ratio": 0.95
+   "skill": "RK_WINDCUTTER",
+   "ratio": 0.95,
+   "even": 13
   },
   {
    "set": "Warcry Shadows",
    "job": "Ranger",
-   "ratio": 0.73
+   "skill": "RA_WUGSTRIKE",
+   "ratio": 0.73,
+   "even": null
   },
   {
    "set": "Warcry Shadows",
    "job": "Guillotine_Cross",
-   "ratio": 1.09
+   "skill": "GC_CROSSIMPACT",
+   "ratio": 1.09,
+   "even": 8
   },
   {
    "set": "Warcry Shadows",
    "job": "Sura",
-   "ratio": 1.14
+   "skill": "SR_DRAGONCOMBO",
+   "ratio": 1.14,
+   "even": 6
   },
   {
    "set": "Warcry Shadows",
    "job": "Mechanic",
-   "ratio": 0.96
+   "skill": "NC_POWERSWING",
+   "ratio": 0.96,
+   "even": 12
   },
   {
    "set": "Warcry Shadows",
    "job": "Shadow_Chaser",
-   "ratio": 0.94
+   "skill": "SC_TRIANGLESHOT",
+   "ratio": 0.94,
+   "even": 14
   },
   {
    "set": "Warcry Shadows",
    "job": "Rebellion",
-   "ratio": 1
+   "skill": "RL_FIREDANCE",
+   "ratio": 1,
+   "even": 10
   },
   {
    "set": "Warcry Shadows",
    "job": "Genetic",
-   "ratio": 1.22
+   "skill": "GN_CART_TORNADO",
+   "ratio": 1.22,
+   "even": 4
+  },
+  {
+   "set": "Warcry Shadows",
+   "job": "Kagerou",
+   "skill": "NJ_KUNAI",
+   "ratio": 0.97,
+   "even": 12
+  },
+  {
+   "set": "Warcry Shadows",
+   "job": "Oboro",
+   "skill": "NJ_KUNAI",
+   "ratio": 0.97,
+   "even": 12
+  },
+  {
+   "set": "Warcry Shadows",
+   "job": "Star_Emperor",
+   "skill": "SJ_PROMINENCEKICK",
+   "ratio": 0.88,
+   "even": 17
+  },
+  {
+   "set": "Warcry Shadows",
+   "job": "Super_Novice_E",
+   "skill": "RG_BACKSTAP",
+   "ratio": 1.08,
+   "even": 7
+  },
+  {
+   "set": "Warcry Shadows",
+   "job": "Summoner",
+   "skill": "SU_PICKYPECK",
+   "ratio": 0.89,
+   "even": 17
   },
   {
    "set": "Spellweave Shadows",
    "job": "Warlock",
-   "ratio": 0.97
+   "skill": "WL_SOULEXPANSION",
+   "ratio": 0.97,
+   "even": 11
   },
   {
    "set": "Spellweave Shadows",
    "job": "Sorcerer",
-   "ratio": 0.86
+   "skill": "SO_POISON_BUSTER",
+   "ratio": 0.86,
+   "even": 15
   },
   {
    "set": "Spellweave Shadows",
    "job": "Soul_Reaper",
-   "ratio": 0.98
+   "skill": "SP_SPA",
+   "ratio": 0.98,
+   "even": 12
   },
   {
    "set": "Bastion Shadows",
    "job": "Royal_Guard",
-   "ratio": 0.95
+   "skill": null,
+   "ratio": 0.95,
+   "even": 12
   },
   {
    "set": "Bastion Shadows",
    "job": "Rune_Knight",
-   "ratio": 0.88
+   "skill": null,
+   "ratio": 0.88,
+   "even": 13
   },
   {
    "set": "Bastion Shadows",
    "job": "Sura",
-   "ratio": 0.95
+   "skill": null,
+   "ratio": 0.95,
+   "even": 12
   },
   {
    "set": "Mending Shadows",
    "job": "Arch_Bishop",
-   "ratio": 0.94
+   "skill": null,
+   "ratio": 0.94,
+   "even": 11
   },
   {
    "set": "Mending Shadows",
    "job": "Minstrel",
-   "ratio": 0.92
+   "skill": null,
+   "ratio": 0.92,
+   "even": 11
   },
   {
    "set": "Mending Shadows",
    "job": "Wanderer",
-   "ratio": 0.92
+   "skill": null,
+   "ratio": 0.92,
+   "even": 11
   }
  ],
  "items": {

@@ -3,13 +3,16 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { loadActs } from "../src/acts.ts";
 import { loadAdventures } from "../src/adventures.ts";
+import { readJson } from "../src/calc/benchmark.ts";
 import { Game } from "../src/calc/game.ts";
+import type { shadowPowers } from "../src/calc/shadow.ts";
 import { LEGACY_LAST, legacyNeed, loadBonuses, trainingBonuses } from "../src/bonuses.ts";
 import { loadCrafting } from "../src/crafting.ts";
 import { loadDatabase } from "../src/database.ts";
 import { loadGuides, parseGuide, renderMarkdown } from "../src/guides.ts";
 import { loadHall, MAX_LEVEL, STOREHOUSE } from "../src/hall.ts";
 import { loadItemUses } from "../src/items.ts";
+import { jobName } from "../src/jobs.ts";
 import { loadJournal } from "../src/journal.ts";
 import { FREE_RESETS, loadParagon, nodeText, resetCost } from "../src/paragon.ts";
 
@@ -33,7 +36,7 @@ test("parseGuide_ShouldThrow_WhenGivenNoTitle", () => {
 
 test("loadGuides_ShouldLoadEveryGuide_WhenCalled", () => {
   assert.deepEqual(loadGuides().map((guide) => guide.slug),
-    ["getting-started", "greenwood", "farm", "hollow", "moss", "den", "hills", "gulch", "fen", "woods", "grove", "hollows", "ember", "glass", "tide", "commands", "camp", "loot", "masterworks",
+    ["getting-started", "greenwood", "farm", "hollow", "moss", "den", "hills", "gulch", "fen", "woods", "grove", "hollows", "ember", "glass", "tide", "commands", "camp", "loot", "shadow-gear", "masterworks",
       "stars", "crafting", "hatter", "marks", "album", "legacy", "mastery", "lasting", "armory", "ascendancy", "guild-hall",
       "expeditions", "ventures", "waystones", "rifts", "relics", "christmas"]);
 });
@@ -66,6 +69,20 @@ test("hallGuide_ShouldMatchTheGamesHall_WhenGivenItsHallData", () => {
   assert.ok(barracks.every((found, i) => (i % 2 ? found?.[1] === step : !found)));
   const loot = readFileSync(new URL("../src/guides/loot.md", import.meta.url), "utf8").replace(/\s+/g, " ");
   assert.ok(loot.includes(`+${step}% at every even level, up to +${step * MAX_LEVEL / 2}% at level ${MAX_LEVEL}`));
+});
+
+test("shadowGearGuide_ShouldGiveEveryClassItsMeasuredPower_WhenGivenTheSavedReport", () => {
+  const text = readFileSync(new URL("../src/guides/shadow-gear.md", import.meta.url), "utf8");
+  const listed = text.split("\n### ").slice(1).flatMap((section) => [...section.matchAll(
+    /^- \*\*(.+?):?\*\*(?: \((.+)\):)? (?:even from \+(\d+)|never even), (\d+)% at \+10\./gm)]
+    .map(([, job, skill, even, percent]) =>
+      [section.split(",")[0], job, skill, even ? Number(even) : null, Number(percent)].join()));
+  const game = Game.load();
+  const { powers }: { powers: ReturnType<typeof shadowPowers> } = readJson("./shadow.json");
+  const measured = powers.map(({ set, job, skill, even, ratio }) =>
+    [set, jobName(game.jobIds[job.toUpperCase()]), game.skillsByName.get(skill ?? "")?.description, even,
+      Math.round(ratio * 100)].join());
+  assert.deepEqual(listed.sort(), measured.sort());
 });
 
 test("venturesGuide_ShouldListEveryActVentureAsTheGameDoes_WhenGivenItsAdventureData", () => {

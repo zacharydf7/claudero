@@ -91,7 +91,8 @@ About one kill in 170 drops a charm, unidentified, for your shadow gear slots. I
 theme: the **Fang Charm** offense, **Ward** defense, **Heart** life, stats and recovery, **Stride** speed and evasion,
 **Whisper** spellcasting, and **Star** fortune, such as Item Find and experience. Its tier follows the monster's level
 (Faint from level 1, Glowing from 25, Bright from 45, Blazing from 65, Searing from 100 and Stellar from 170), and you
-need the same base level to wear it.
+need the same base level to wear it. Shadow gear sets go in the same slots, and the
+[Shadow Gear or Charms guide](/guide/shadow-gear) compares the two for each class.
 
 ## Uniques and set items
 
