@@ -479,7 +479,7 @@ S_Bellows:
 	if (.Breath == .BreathEvery - .BreathWarns) {
 		mapannounce .Map$, "The bellows draw in, and the air runs back down the tunnels. Get to a cold vent!", bc_map,
 			0xFF8844;
-		soundeffectall "ef_firewall.wav", 0, .Map$;
+		soundeffectall "effect\\ef_firewall.wav", 0, .Map$;
 		return;
 	}
 	if (.Breath < .BreathEvery)

@@ -69,6 +69,14 @@ icons, pictures and headgear sprites from an iRO client installed on the PC into
 ships as its own `iro.grf` after `patch.grf`, so players download those pictures only when they change. Run it again
 (`python deploy/iro.py <iRO folder>`) after adding items whose pictures the client lacks.
 
+Two kinds of file stand in for ones the client can't find, which it answers with an error box (test_npc_looks.py and
+test_sounds.py look for more). [client-patch/data/wav/](../client-patch/data/wav/) has the client's own sounds under
+names short enough for the server to send, 23 characters: `water_drop1.wav` to `water_drop4.wav` are
+`se_subterranean_waterdrop_01.wav` to `_04.wav`, `brook.wav` is `se_prtthewaterofabrook.wav`, `festival_music.wav` is
+`effect\tr_musical_interlude.wav` and `ice_crack.wav` is `effect\ef_frostdiver2.wav`. And no client we have has the
+sprite of the look `4_SKULL_MUD`, so [ours](../client-patch/data/sprite/npc/) is the Clattering Skull's item sprite,
+made half as large again.
+
 The patch also carries the Lua files of the English fan translation
 [ROenglishRE](https://github.com/llchrisll/ROenglishRE), at the commit pinned in [translation.py](translation.py);
 the client's `new.grf` already has its `data\` files. To take a newer translation, change `COMMIT` there and release.

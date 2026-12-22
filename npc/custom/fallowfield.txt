@@ -547,7 +547,7 @@ OnMoment:
 		dispbottom "The wind runs through what's left of the wheat.", 0x99DD77;
 		break;
 	case 2:
-		soundeffect "toad_stand.wav", 0;
+		soundeffect "se_inwater1.wav", 0;
 		dispbottom "Something jumps in the lake. By the time you look, there's only the ripple.", 0x99DD77;
 		break;
 	case 3:

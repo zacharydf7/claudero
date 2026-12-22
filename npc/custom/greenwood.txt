@@ -101,7 +101,7 @@ OnInit:
 	setarray .Hellos$, "First time out? Good luck!", "Lovely morning for a hunt, isn't it?",
 		"Watch the big boar. When he paws the ground, step aside!", "The Tinker by the road makes a fine pair of boots.";
 	setarray .Sounds$, "se_prtbird_01.wav", "se_prtbird_02.wav", "se_prtbird_03.wav", "se_prtbird_04.wav",
-		"se_prtbird_05.wav", "se_prtthewaterofabrook.wav", "se_field_wind_01.wav";
+		"se_prtbird_05.wav", "brook.wav", "se_field_wind_01.wav";
 	initnpctimer;
 	end;
 

@@ -847,7 +847,7 @@ OnTouch:
 	.@flag = atoi(substr(strnpcinfo(2), 2, getstrlen(strnpcinfo(2)) - 1));
 	if (@lap != .@flag)
 		end;
-	soundeffect "ice_close.wav", 0;
+	soundeffect "se_ding1.wav", 0;
 	if (.@flag < 10) {
 		@lap++;
 		questinfo_refresh;

@@ -119,7 +119,7 @@ OnInit:
 	// Each floor's moments: what the player notices, and the sound that goes with it ("" for none).
 	setarray .Say0$, "Water drips somewhere in the dark.", "A shaft of moonlight sweeps slowly across the water.",
 		"A dead pilgrim's lantern by the path flickers once, then goes dark again.";
-	setarray .Sound0$, "se_subterranean_waterdrop_02.wav", "", "";
+	setarray .Sound0$, "water_drop2.wav", "", "";
 	setarray .Say1$, "Chains rattle in an empty cell.", "A far-off voice calls the roll. Nobody answers.",
 		"A cell door creaks open on its own.";
 	setarray .Sound1$, "se_chain01.wav", "", "se_creak01.wav";
@@ -128,7 +128,7 @@ OnInit:
 	setarray .Sound2$, "se_prtchbell_02.wav", "", "";
 	setarray .Say3$, "A fox laughs somewhere close.", "Festival music plays faintly, then stops.",
 		"The lanterns all dim at once, then glow again.";
-	setarray .Sound3$, "nine_tail_move.wav", "tr_musical_interlude.wav", "";
+	setarray .Sound3$, "nine_tail_move.wav", "festival_music.wav", "";
 	initnpctimer;
 	end;
 

@@ -51,7 +51,7 @@ function	script	F_Thaw	{
 // F_Ember: gives the attached player an ember, which burns until @ember.
 function	script	F_Ember	{
 	@ember = gettimetick(2) + 30;
-	soundeffect "ef_firewall.wav", 0;
+	soundeffect "effect\\ef_firewall.wav", 0;
 	dispbottom "You pick out a glowing ember. It'll last 30 seconds.", 0xFFBB66;
 	return;
 }
@@ -497,7 +497,7 @@ OnMoment:
 		dispbottom "Steam drifts past, and for a moment the air smells like bathwater.", 0x99CCFF;
 		break;
 	case 3:
-		soundeffect "ice_close.wav", 0;
+		soundeffect "ice_crack.wav", 0;
 		dispbottom "Somewhere in the crevasses, the ice cracks. Something in there cracks it back.", 0x99CCFF;
 		break;
 	case 4:

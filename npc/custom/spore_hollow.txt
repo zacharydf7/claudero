@@ -135,8 +135,8 @@ OnInit:
 		"Hit one Glowfly and its whole swarm takes offense. Fascinating. Painful, too.",
 		"The Shriekroots need ten seconds to find their breath again. I've timed it.",
 		"The Bloodwing always screeches before it dives. It's only polite.";
-	setarray .Sounds$, "se_subterranean_waterdrop_01.wav", "se_subterranean_waterdrop_02.wav",
-		"se_subterranean_waterdrop_03.wav", "se_subterranean_waterdrop_04.wav", "se_frog01.wav", "se_frog02.wav";
+	setarray .Sounds$, "water_drop1.wav", "water_drop2.wav", "water_drop3.wav", "water_drop4.wav", "se_frog01.wav",
+		"se_frog02.wav";
 	initnpctimer;
 	end;
 
