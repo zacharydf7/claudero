@@ -13,9 +13,9 @@ The guidelines have two halves:
 
 - **Rules (Spawns through Audits):** the baseline every map must meet, such as farmable cards, fair fights and tidy NPC
   placement.
-- **Variety (Keeping maps from feeling samey, and the Variety registry):** how to break the pattern so maps don't feel
-  like copies. The Act 1 overhauls drifted toward one template (every map with a story quest, a 4-token-per-hour event,
-  an identical shop and an "Old" mini-boss). The variety half exists to stop that.
+- **Variety (Keeping maps from feeling samey, and the Variety and Format registries):** how to break the pattern so maps
+  don't look or play like copies. The Act 1 overhauls drifted toward one template (every map with a story quest, a
+  4-token-per-hour event, an identical shop and an "Old" mini-boss). The variety half exists to stop that.
 
 The rules are a floor, not a template. A map that meets every rule but feels like the last one has failed the second
 half.
@@ -176,6 +176,10 @@ elite trait, an hourly 15-minute event paying 4 tokens to an identical shop, a 6
 side quests. Each piece is fine. Repeated on every map, they make the world predictable. Use these rules to break the
 pattern.
 
+Samey means repeated gameplay as much as repeated looks. A kill-count quest with a new monster's name, or a
+collect-for-tokens event in new scenery, is the same content again. Judge variety by what the player does (fight,
+defend, chase, gather, search, choose, find the way, solve), not by names, art or story.
+
 ### 1. Start from one sentence
 
 Before picking monsters, write the map's pitch in one sentence: what makes it unlike any other map. Examples: "snakes
@@ -231,6 +235,39 @@ piece. A third-class area (Emberfall, the Glassfall, the Tidefall and later ones
 an earlier one (Emberfall Road is the Greenwood Road after the fire) shares its ground, not its design: it never reuses
 its source map's signature mechanic, event type, elite trait or boss format.
 
+### 7. Vary what the player does
+
+Every quest, event and reward loop has a shape, whatever its story. Pick shapes from these lists and record them in the
+Format registry, so repeats show up before they're built.
+
+**Quest shapes**
+
+- **Hunt:** kill a number of monsters, or one named target.
+- **Gather:** collect drops, or pick things up from the map.
+- **Deliver or fetch:** carry something between people or places.
+- **Escort or protect:** keep someone or something alive along a route or in place.
+- **Investigate:** find clues, question people, work out who or where.
+- **Explore:** reach places, find hidden spots.
+- **Puzzle:** work out an order, a pattern or a riddle on the map.
+- **Choice:** pick a side or an outcome that changes the reward or the map.
+- **Timed or unseen:** beat a clock, or get through without being seen or hit.
+- **Craft or repair:** make or mend something from what the map gives.
+
+**Event shapes:** defend, escort, intercept, hunt one target, survive waves, gather or harvest, race, follow a trail,
+puzzle, environmental hazard, or a choice between two outcomes.
+
+**Reward loops:** map tokens and a shop, a regional currency shared by several maps, direct item rewards, a crafting
+material only the event gives, a set or collection built across several maps, or an unlock (a shortcut, a service, a
+new area).
+
+- A story quest uses at least three shapes, and no more than half its steps are hunt or gather.
+- A map's quests, story and side together, use at least three shapes, and its side quests don't share a shape.
+- Within an act, an event shape, a story-quest structure or a reward loop appears on at most two maps, and never on two
+  neighboring maps.
+- Before reusing a shape, check the Format registry for the act and the one before it, and prefer the shapes they used
+  least.
+- New names, art or story on a repeated shape don't count as variety.
+
 ## Variety registry
 
 Check this table before designing a map, and add a row when one is done. A new map shouldn't repeat a signature
@@ -255,6 +292,16 @@ mechanic, event type or elite trait already listed here.
 - Collect-for-tokens events with the same shop (Bronze Key 8, Silver Key 20, costume 50).
 - 6-step kill-count story quests ending at the boss.
 - A unique elite trait on every map.
+- Hourly 15-minute event timers, and four side quests on every map.
+
+## Format registry
+
+Record each finished map's gameplay shapes here, one row per map, and check the act's rows and the previous act's before
+choosing (Vary what the player does). Act 1 shares one row, from its overhaul skeleton.
+
+| Map                  | Event (trigger, shape)                                                                                                                   | Story quest                                                                     | Side quests  | Rewards                      | Boss format                                                                            |
+|----------------------|------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------|--------------|------------------------------|----------------------------------------------------------------------------------------|
+| Act 1 (all ten maps) | Hourly, 15 minutes; mostly collect or defend, except intercept (Lady's Procession), follow a trail (Mirelights) and hazard and rescue (Whiteout) | 6 kill-count steps ending at the boss, except Wolfrun's Mercy or Bounty choice | Four per map | Map tokens and the same shop | A mini-boss and a three-phase boss on timers, except Mossgate's stationary Thornmother |
 
 ## Checklist for every new map
 
@@ -265,6 +312,10 @@ mechanic, event type or elite trait already listed here.
 - [ ] It skips or changes at least two default slots (event, rewards, bosses, elite, story, side quests).
 - [ ] Its pace differs from the maps on either side of it.
 - [ ] No name pattern is reused that the act has already spent.
+- [ ] Its quests use at least three shapes, its story quest is at most half hunt or gather, and its side quests don't
+  share a shape.
+- [ ] Its event shape, story-quest structure and reward loop each appear on at most two maps in the act, and not on a
+  neighboring map.
 
 **Rules**
 
@@ -277,4 +328,4 @@ mechanic, event type or elite trait already listed here.
 - [ ] Loot per hour is within about 10% of the old map or a similar-level neighbor.
 - [ ] NPCs follow the placement rules, placed from the minimap.
 - [ ] Drops, names and quests pass the audits.
-- [ ] The registry has a new row for this map.
+- [ ] The Variety and Format registries have a new row for this map.
