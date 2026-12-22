@@ -410,3 +410,6 @@ a3_rift2_06
 a3_rift2_07
 a3_rift2_08
 a3_rift2_09
+a4_soul01
+a4_soul02
+a4_soul03

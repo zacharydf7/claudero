@@ -1953,6 +1953,13 @@ QuestInfoList[97008] = {
 	},
 	Summary = "Deep Jungle"
 }
+QuestInfoList[97009] = {
+	Title = "Where Next: Soulfall",
+	Description = {
+		"With the Valkyrie Queen gone, nobody chooses where the dead go. In Act 4, a portal has opened on Gallows Heath, north of the road just outside Lanternhold. It leads to Soulfall, for levels 140 to 151."
+	},
+	Summary = "Gallows Heath"
+}
 QuestInfoList[97010] = {
 	Title = "Notes: The Glass Panes",
 	Description = {

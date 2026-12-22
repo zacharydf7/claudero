@@ -4,9 +4,9 @@ it ("Used for") and where it comes from besides the monsters' drop lists ("Obtai
 - portal/src/hall.json (deploy/hall/build.py): the Guild Hall's materials and their Supplies;
 - portal/src/relics.json (deploy/relics/build.py): the relic exchange;
 - portal/src/adventures.json and database.json: the Ventures' names, map names and shop prices;
-- the scripts npc/scripts_custom.conf loads: quest rewards (the bounties and wave events too), the Hatter, the
-  Artisan's jobs (crafting.txt, refiner.txt, marks.txt), the Armory, the Camp Cooks, the card album,
-  Christmas, the Woods Hermit, Map Stars' keys and chests, the Star Atlas's Waystone work, @magnify, the NPC shops and
+- the scripts npc/scripts_custom.conf loads: quest rewards (the bounties and wave events too), the Hatter, the Artisan's
+  jobs (crafting.txt, refiner.txt, marks.txt), the Armory, the Camp Cooks, the card album, Christmas, the Woods Hermit,
+  Soulfall's Ferryman, Map Stars' keys and chests, the Star Atlas's Waystone work, @magnify, the NPC shops and
   loot.txt's extra monster loot;
 - db/import/item_cash.yml: the Cash Shop.
 Random rewards (what chests, Ventures, delves, expeditions and boxes hold, and quests' random uniques and gear) aren't
@@ -400,7 +400,8 @@ def album(tables):
             if int(item):
                 tables.sources[int(item)].append(row('Card Album', ALBUM, note=note))
     # The card albums (#158): Album Pages bind into a Worn Album, and the Album Keeper sells every album for Marks.
-    page, worn, collector, regional = array(text, '$@AlbBook')
+    page, worn, collector, regional, more = array(text, '$@AlbBook')
+    room = int(re.search(r'\$@AlbBookRoom = (\d+);', text)[1])
     pages = int(re.search(r'\$@AlbPages = (\d+);', text)[1])
     worn_marks, regional_marks, collector_marks = array(text, '$@AlbBookMarks')
     tables.uses[page].append(row('Card Album', ALBUM, item=worn, amount=pages))
@@ -409,7 +410,7 @@ def album(tables):
     tables.sources[worn] += [row('Card Album', ALBUM, cost=[[page, pages]]), row('Card Album', ALBUM, marks=worn_marks)]
     tables.sources[collector].append(row('Card Album', ALBUM, marks=collector_marks))
     areas = len(re.findall(r'callfunc "F_AlbSet", [1-9]', text))
-    for item in range(regional, regional + areas):
+    for item in [*range(regional, regional + min(areas, room)), *range(more, more + areas - room)]:
         tables.sources[item].append(row('Card Album', ALBUM, marks=regional_marks,
                                         note='once your album holds a card of its area'))
 
@@ -437,6 +438,16 @@ def woods_hermit(tables, names):
     token = int(re.search(r'F_Have\((\d+)\) < \.@costs', tokens)[1])
     for item, cost in zip(array(tokens, '@items'), array(tokens, '@costs')):
         tables.trade('Woods Hermit', where, [[token, cost]], item)
+
+
+def soulfall_ferryman(tables, names):
+    ferryman = bodies('soulfall.txt')['Soulfall Ferryman']
+    where = '%s and %s' % (place_name(names, 'a4_soul02'), place_name(names, 'a4_soul03'))
+    penny = int(re.search(r'F_Have\((\d+)\)', ferryman)[1])
+    tables.sources[penny].append(row('Monsters', 'Soulfall', note='for laying the risen to rest on the Wakeful Heath, '
+                                     'souls down in the Burdened Fields and long chains of kills on the Listening Shore'))
+    for item, cost in zip(array(ferryman, 'Sells'), array(ferryman, 'Costs')):
+        tables.trade('Ferryman of the Dead', where, [[penny, cost]], item)
 
 
 def stars(tables):
@@ -586,6 +597,7 @@ def render():
     album(tables)
     crafters(tables, names)
     woods_hermit(tables, names)
+    soulfall_ferryman(tables, names)
     stars(tables)
     magnifier(tables)
     shops(tables, names, buy)

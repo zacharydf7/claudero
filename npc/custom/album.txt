@@ -254,7 +254,7 @@ S_Books:
 		for (.@s = 1; .@s < $@AlbSets; .@s++) {
 			if (#AlbSet[.@s] + #AlbBoss[.@s]) {
 				.@sets[.@n] = .@s;
-				.@menu$[.@n] = getitemname($@AlbBook[3] + .@s - 1);
+				.@menu$[.@n] = getitemname(callfunc("F_RegionalAlbum", .@s));
 				.@n++;
 			}
 		}
@@ -268,7 +268,7 @@ S_Books:
 		.@c = select(implode(.@menu$, ":") + ":Never mind") - 1;
 		if (.@c == .@n)
 			return;
-		.@item = $@AlbBook[3] + .@sets[.@c] - 1;
+		.@item = callfunc("F_RegionalAlbum", .@sets[.@c]);
 		.@price = $@AlbBookMarks[1];
 		break;
 	case 4:
@@ -711,9 +711,11 @@ OnInit:
 	setarray $@AlbEliteOffset, 80000, 20000;
 	setarray $@AlbCardDust, 15, 40;	// the Shard Dust a spare salvages for, and for a boss or MVP card
 	$@AlbTrade = 3;
-	// Card albums (#158, deploy/album/books.py): the Album Page, the Worn and Collector's Albums and the first area
-	// set's Regional Album, then the pages a Worn Album takes and the Marks a Worn, Regional and Collector's Album cost.
-	setarray $@AlbBook, 60270, 60271, 60272, 60280;
+	// Card albums (#158, deploy/album/books.py): the Album Page, the Worn and Collector's Albums, the first area set's
+	// Regional Album and that of the first set past the $@AlbBookRoom there was room for, then the pages a Worn Album
+	// takes and the Marks a Worn, Regional and Collector's Album cost.
+	setarray $@AlbBook, 60270, 60271, 60272, 60280, 62101;
+	$@AlbBookRoom = 50;
 	$@AlbPages = 10;
 	setarray $@AlbBookMarks, 20, 40, 75;
 	end;
@@ -834,6 +836,13 @@ function	script	F_AlbHas	{
 	return (#AlbC[.@i / 31] & (1 << (.@i % 31))) != 0;
 }
 
+// F_RegionalAlbum <set>: the Regional Album of area set <set> (books.py's regional).
+function	script	F_RegionalAlbum	{
+	if (getarg(0) <= $@AlbBookRoom)
+		return $@AlbBook[3] + getarg(0) - 1;
+	return $@AlbBook[4] + getarg(0) - $@AlbBookRoom - 1;
+}
+
 // F_AlbBook <kind>[, <set>]: opens a card album (#158, album_books.txt) for the attached player: kind 0 a Worn Album, 1
 // a Collector's Album, 2 the Regional Album of area set <set>. Each gives a regular card, a foil 2% of the time. A Worn
 // or Regional Album that rolls a card the album holds rolls a second, and the player keeps the one they pick. The
@@ -846,7 +855,7 @@ function	script	F_AlbBook	{
 	.@kind = getarg(0);
 	.@set = getarg(1, 0);
 	if (!checkweight(2631, 1)) {	// a Celebration Ring: unstackable, and as heavy as a card
-		getitem .@kind == 2 ? $@AlbBook[3] + .@set - 1 : $@AlbBook[.@kind + 1], 1;
+		getitem .@kind == 2 ? callfunc("F_RegionalAlbum", .@set) : $@AlbBook[.@kind + 1], 1;
 		dispbottom "Your bag has no room for a card. Make some room first.";
 		end;
 	}

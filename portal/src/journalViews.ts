@@ -128,7 +128,7 @@ tick();
 setInterval(tick, 1000);`;
 
 export const REGION_NAMES = ["", "Act 1", "Act 2", "Act 3", "Act 4", "Act 5", "Lutie", "Emberfall",
-  "Glassfall", "Tidefall"];
+  "Glassfall", "Tidefall", "Soulfall"];
 
 export const JOURNAL_TABS = ["bestiary", "stars", "album"] as const;
 export type JournalTab = (typeof JOURNAL_TABS)[number];
@@ -670,7 +670,7 @@ function starsTab(data: Stars, record: JournalRecord, view: JournalView) {
   const entries = data.maps.filter((map) => regions.includes(map.region))
     .map((map) => ({ map, ...mapStars(data, map, record.stars.get(map.map), record.kills, false) }));
   const nav = html`${filters(view, [6, "Lutie"], [7, "Emberfall"], [8, "Glassfall"],
-    [9, "Tidefall"])}
+    [9, "Tidefall"], [10, "Soulfall"])}
     <nav class="journal-filters" aria-label="Show">${JOURNAL_SHOWS.map(({ show, label }) => html`<a
       href="${journalHref({ ...view, show })}"${show === view.show ? raw(' class="here" aria-current="page"') : ""}>${
       label}</a>`)}</nav>`;

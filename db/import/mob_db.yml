@@ -8458,6 +8458,767 @@ Body:
         StealProtected: true
       - Item: Black_Hood
         Rate: 150
+  # Soulfall's monsters (npc/custom/act4.txt and soulfall.txt, #205), level 140 to 151: the Wakeful Heath's, the Burdened
+  # Fields' and the Listening Shore's, five and a boss each. The souls nobody chooses any more, and what feeds on them.
+  - Id: 31567
+    AegisName: A4_RESTLESS_BONES
+    Name: Restless Bones
+    Level: 140
+    Hp: 167000
+    BaseExp: 33060
+    JobExp: 42650
+    Attack: 2707
+    Attack2: 210
+    Defense: 195
+    MagicDefense: 70
+    Str: 176
+    Agi: 150
+    Vit: 112
+    Int: 50
+    Dex: 168
+    Luk: 80
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Undead
+    Element: Undead
+    ElementLevel: 2
+    WalkSpeed: 180
+    AttackDelay: 1200
+    AttackMotion: 528
+    ClientAttackMotion: 336
+    DamageMotion: 480
+    Ai: 13
+    Drops:
+      - Item: Burial_Linen
+        Rate: 3000
+      - Item: Restless_Marrow
+        Rate: 800
+      - Item: Choosers_Feather
+        Rate: 300
+      - Item: Restless_Bones_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31568
+    AegisName: A4_GALLOWS_WARDEN
+    Name: Gallows Warden
+    Level: 141
+    Hp: 219000
+    BaseExp: 36540
+    JobExp: 47140
+    Attack: 2850
+    Attack2: 190
+    Defense: 222
+    MagicDefense: 72
+    Str: 186
+    Agi: 96
+    Vit: 130
+    Int: 46
+    Dex: 158
+    Luk: 60
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Undead
+    Element: Undead
+    ElementLevel: 3
+    WalkSpeed: 260
+    AttackDelay: 1500
+    AttackMotion: 1100
+    ClientAttackMotion: 900
+    DamageMotion: 480
+    Ai: 13
+    Drops:
+      - Item: Burial_Linen
+        Rate: 3000
+      - Item: Restless_Marrow
+        Rate: 800
+      - Item: Choosers_Feather
+        Rate: 300
+      - Item: Gallows_Warden_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31569
+    AegisName: A4_CAIRN_HOUND
+    Name: Cairn Hound
+    Level: 142
+    Hp: 177500
+    BaseExp: 34800
+    JobExp: 44890
+    Attack: 2793
+    Attack2: 260
+    Defense: 176
+    MagicDefense: 66
+    Str: 180
+    Agi: 186
+    Vit: 104
+    Int: 60
+    Dex: 172
+    Luk: 90
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Brute
+    Element: Dark
+    ElementLevel: 2
+    WalkSpeed: 130
+    AttackDelay: 1000
+    AttackMotion: 500
+    ClientAttackMotion: 240
+    DamageMotion: 350
+    Ai: 13
+    Drops:
+      - Item: Restless_Marrow
+        Rate: 3000
+      - Item: Burial_Linen
+        Rate: 800
+      - Item: Choosers_Feather
+        Rate: 300
+      - Item: Cairn_Hound_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31570
+    AegisName: A4_CUTDOWN_HULK
+    Name: Cutdown Hulk
+    Level: 143
+    Hp: 313000
+    BaseExp: 52200
+    JobExp: 67340
+    Attack: 3078
+    Attack2: 150
+    Defense: 238
+    MagicDefense: 80
+    Str: 208
+    Agi: 70
+    Vit: 150
+    Int: 40
+    Dex: 150
+    Luk: 50
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Undead
+    Element: Undead
+    ElementLevel: 2
+    WalkSpeed: 280
+    AttackDelay: 1900
+    AttackMotion: 1200
+    ClientAttackMotion: 900
+    DamageMotion: 480
+    Ai: 13
+    Drops:
+      - Item: Restless_Marrow
+        Rate: 3000
+      - Item: Burial_Linen
+        Rate: 800
+      - Item: Choosers_Feather
+        Rate: 300
+      - Item: Cutdown_Hulk_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31571
+    AegisName: A4_HEATH_HEXER
+    Name: Heath Hexer
+    Level: 142
+    Hp: 157000
+    BaseExp: 33060
+    JobExp: 42650
+    Attack: 2565
+    Attack2: 1050
+    Defense: 158
+    MagicDefense: 104
+    Str: 140
+    Agi: 110
+    Vit: 96
+    Int: 176
+    Dex: 186
+    Luk: 80
+    AttackRange: 9
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Dark
+    ElementLevel: 2
+    WalkSpeed: 170
+    AttackDelay: 1200
+    AttackMotion: 900
+    ClientAttackMotion: 700
+    DamageMotion: 480
+    Ai: 05
+    Drops:
+      - Item: Restless_Marrow
+        Rate: 3000
+      - Item: Burial_Linen
+        Rate: 800
+      - Item: Choosers_Feather
+        Rate: 300
+      - Item: Heath_Hexer_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31572
+    AegisName: A4_THRICE_HANGED_JACK
+    Name: Thrice-Hanged Jack
+    Level: 144
+    Hp: 900000
+    BaseExp: 75000
+    JobExp: 96750
+    Attack: 3300
+    Attack2: 900
+    Defense: 226
+    MagicDefense: 120
+    Str: 200
+    Agi: 140
+    Vit: 140
+    Int: 130
+    Dex: 190
+    Luk: 90
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Undead
+    Element: Undead
+    ElementLevel: 4
+    WalkSpeed: 160
+    AttackDelay: 1100
+    AttackMotion: 900
+    ClientAttackMotion: 800
+    DamageMotion: 480
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Burial_Linen
+        Rate: 5000
+      - Item: Restless_Marrow
+        Rate: 5000
+      - Item: Choosers_Feather
+        Rate: 3000
+      - Item: Gold_Chest_Key
+        Rate: 3000
+      - Item: Elunium
+        Rate: 1500
+      - Item: Oridecon
+        Rate: 1000
+      - Item: Mourners_Rosary
+        Rate: 150
+      - Item: Menaces_Grin
+        Rate: 150
+      - Item: The_Third_Rope
+        Rate: 150
+      - Item: Thrice_Hanged_Jack_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31573
+    AegisName: A4_CLINGING_SHADE
+    Name: Clinging Shade
+    Level: 144
+    Hp: 224500
+    BaseExp: 39810
+    JobExp: 51350
+    Attack: 2850
+    Attack2: 420
+    Defense: 170
+    MagicDefense: 92
+    Str: 176
+    Agi: 168
+    Vit: 104
+    Int: 90
+    Dex: 176
+    Luk: 84
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Demon
+    Element: Ghost
+    ElementLevel: 2
+    WalkSpeed: 170
+    AttackDelay: 1200
+    AttackMotion: 600
+    ClientAttackMotion: 480
+    DamageMotion: 480
+    Ai: 13
+    Drops:
+      - Item: Unshed_Tear
+        Rate: 3000
+      - Item: Grief_Knot
+        Rate: 800
+      - Item: Choosers_Feather
+        Rate: 300
+      - Item: Clinging_Shade_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31574
+    AegisName: A4_MOURNING_IMP
+    Name: Mourning Imp
+    Level: 145
+    Hp: 202000
+    BaseExp: 37720
+    JobExp: 48660
+    Attack: 2850
+    Attack2: 300
+    Defense: 162
+    MagicDefense: 74
+    Str: 172
+    Agi: 194
+    Vit: 98
+    Int: 70
+    Dex: 178
+    Luk: 96
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Demon
+    Element: Dark
+    ElementLevel: 2
+    WalkSpeed: 120
+    AttackDelay: 900
+    AttackMotion: 672
+    ClientAttackMotion: 288
+    DamageMotion: 360
+    Ai: 13
+    Drops:
+      - Item: Unshed_Tear
+        Rate: 3000
+      - Item: Grief_Knot
+        Rate: 800
+      - Item: Choosers_Feather
+        Rate: 300
+      - Item: Mourning_Imp_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31575
+    AegisName: A4_GRIEF_EATER
+    Name: Grief-Eater
+    Level: 147
+    Hp: 435000
+    BaseExp: 64960
+    JobExp: 83800
+    Attack: 3240
+    Attack2: 200
+    Defense: 240
+    MagicDefense: 84
+    Str: 212
+    Agi: 72
+    Vit: 156
+    Int: 60
+    Dex: 156
+    Luk: 56
+    AttackRange: 3
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Undead
+    Element: Undead
+    ElementLevel: 3
+    WalkSpeed: 240
+    AttackDelay: 1900
+    AttackMotion: 1200
+    ClientAttackMotion: 432
+    DamageMotion: 480
+    Ai: 13
+    Drops:
+      - Item: Grief_Knot
+        Rate: 3000
+      - Item: Unshed_Tear
+        Rate: 800
+      - Item: Choosers_Feather
+        Rate: 300
+      - Item: Grief_Eater_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31576
+    AegisName: A4_DRIVERLESS_COURSER
+    Name: Driverless Courser
+    Level: 146
+    Hp: 294500
+    BaseExp: 44010
+    JobExp: 56770
+    Attack: 3060
+    Attack2: 260
+    Defense: 198
+    MagicDefense: 72
+    Str: 190
+    Agi: 178
+    Vit: 118
+    Int: 56
+    Dex: 168
+    Luk: 80
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Brute
+    Element: Dark
+    ElementLevel: 3
+    WalkSpeed: 120
+    AttackDelay: 1216
+    AttackMotion: 816
+    ClientAttackMotion: 720
+    DamageMotion: 432
+    Ai: 13
+    Drops:
+      - Item: Grief_Knot
+        Rate: 3000
+      - Item: Unshed_Tear
+        Rate: 800
+      - Item: Choosers_Feather
+        Rate: 300
+      - Item: Driverless_Courser_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31577
+    AegisName: A4_PALE_KEENER
+    Name: Pale Keener
+    Level: 146
+    Hp: 210500
+    BaseExp: 39810
+    JobExp: 51350
+    Attack: 2700
+    Attack2: 1120
+    Defense: 166
+    MagicDefense: 112
+    Str: 146
+    Agi: 114
+    Vit: 98
+    Int: 182
+    Dex: 192
+    Luk: 84
+    AttackRange: 9
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demon
+    Element: Water
+    ElementLevel: 3
+    WalkSpeed: 170
+    AttackDelay: 1200
+    AttackMotion: 900
+    ClientAttackMotion: 384
+    DamageMotion: 336
+    Ai: 05
+    Drops:
+      - Item: Unshed_Tear
+        Rate: 3000
+      - Item: Grief_Knot
+        Rate: 800
+      - Item: Choosers_Feather
+        Rate: 300
+      - Item: Pale_Keener_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31578
+    AegisName: A4_TOLL_TAKER
+    Name: The Toll-Taker
+    Level: 148
+    Hp: 1500000
+    BaseExp: 125000
+    JobExp: 161250
+    Attack: 3500
+    Attack2: 1300
+    Defense: 232
+    MagicDefense: 132
+    Str: 208
+    Agi: 134
+    Vit: 146
+    Int: 160
+    Dex: 194
+    Luk: 90
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Demon
+    Element: Dark
+    ElementLevel: 4
+    WalkSpeed: 150
+    AttackDelay: 1000
+    AttackMotion: 864
+    ClientAttackMotion: 800
+    DamageMotion: 480
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Grief_Knot
+        Rate: 5000
+      - Item: Unshed_Tear
+        Rate: 5000
+      - Item: Choosers_Feather
+        Rate: 3000
+      - Item: Gold_Chest_Key
+        Rate: 3000
+      - Item: Elunium
+        Rate: 1500
+      - Item: Oridecon
+        Rate: 1000
+      - Item: Night_Nurses_Lamp
+        Rate: 150
+      - Item: Thread_of_Parting
+        Rate: 150
+      - Item: Toll_Takers_Shroud
+        Rate: 150
+      - Item: The_Toll_Taker_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31579
+    AegisName: A4_SANDSWORN_BLADE
+    Name: Sandsworn Blade
+    Level: 149
+    Hp: 277500
+    BaseExp: 49950
+    JobExp: 64440
+    Attack: 3213
+    Attack2: 260
+    Defense: 210
+    MagicDefense: 76
+    Str: 196
+    Agi: 164
+    Vit: 120
+    Int: 60
+    Dex: 180
+    Luk: 86
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Dark
+    ElementLevel: 2
+    WalkSpeed: 140
+    AttackDelay: 1100
+    AttackMotion: 780
+    ClientAttackMotion: 384
+    DamageMotion: 420
+    Ai: 13
+    Drops:
+      - Item: Listening_Shell
+        Rate: 3000
+      - Item: Oath_Rust
+        Rate: 800
+      - Item: Choosers_Feather
+        Rate: 300
+      - Item: Sandsworn_Blade_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31580
+    AegisName: A4_SANDSWORN_ARCHER
+    Name: Sandsworn Archer
+    Level: 149
+    Hp: 208000
+    BaseExp: 47450
+    JobExp: 61210
+    Attack: 2992
+    Attack2: 300
+    Defense: 172
+    MagicDefense: 80
+    Str: 170
+    Agi: 176
+    Vit: 100
+    Int: 70
+    Dex: 206
+    Luk: 92
+    AttackRange: 9
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Dark
+    ElementLevel: 2
+    WalkSpeed: 170
+    AttackDelay: 1152
+    AttackMotion: 900
+    ClientAttackMotion: 700
+    DamageMotion: 480
+    Ai: 05
+    Drops:
+      - Item: Listening_Shell
+        Rate: 3000
+      - Item: Oath_Rust
+        Rate: 800
+      - Item: Choosers_Feather
+        Rate: 300
+      - Item: Sandsworn_Archer_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31581
+    AegisName: A4_DEAF_DROWNED
+    Name: Deaf Drowned
+    Level: 148
+    Hp: 250000
+    BaseExp: 47450
+    JobExp: 61210
+    Attack: 3055
+    Attack2: 220
+    Defense: 196
+    MagicDefense: 74
+    Str: 190
+    Agi: 110
+    Vit: 122
+    Int: 50
+    Dex: 164
+    Luk: 64
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Undead
+    Element: Undead
+    ElementLevel: 2
+    WalkSpeed: 200
+    AttackDelay: 1500
+    AttackMotion: 576
+    ClientAttackMotion: 336
+    DamageMotion: 420
+    Ai: 13
+    Drops:
+      - Item: Oath_Rust
+        Rate: 3000
+      - Item: Listening_Shell
+        Rate: 800
+      - Item: Choosers_Feather
+        Rate: 300
+      - Item: Deaf_Drowned_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31582
+    AegisName: A4_BONE_ANGLER
+    Name: Bone Angler
+    Level: 150
+    Hp: 236000
+    BaseExp: 49950
+    JobExp: 64440
+    Attack: 3150
+    Attack2: 280
+    Defense: 182
+    MagicDefense: 78
+    Str: 188
+    Agi: 190
+    Vit: 106
+    Int: 60
+    Dex: 182
+    Luk: 96
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Fish
+    Element: Water
+    ElementLevel: 3
+    WalkSpeed: 130
+    AttackDelay: 1000
+    AttackMotion: 500
+    ClientAttackMotion: 480
+    DamageMotion: 300
+    Ai: 13
+    Drops:
+      - Item: Oath_Rust
+        Rate: 3000
+      - Item: Listening_Shell
+        Rate: 800
+      - Item: Choosers_Feather
+        Rate: 300
+      - Item: Bone_Angler_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31583
+    AegisName: A4_BREAKER_BRUTE
+    Name: Breaker Brute
+    Level: 151
+    Hp: 430000
+    BaseExp: 77420
+    JobExp: 99870
+    Attack: 3465
+    Attack2: 240
+    Defense: 244
+    MagicDefense: 88
+    Str: 220
+    Agi: 76
+    Vit: 160
+    Int: 60
+    Dex: 164
+    Luk: 60
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Undead
+    Element: Water
+    ElementLevel: 2
+    WalkSpeed: 240
+    AttackDelay: 1900
+    AttackMotion: 1200
+    ClientAttackMotion: 900
+    DamageMotion: 480
+    Ai: 13
+    Drops:
+      - Item: Oath_Rust
+        Rate: 3000
+      - Item: Listening_Shell
+        Rate: 800
+      - Item: Choosers_Feather
+        Rate: 300
+      - Item: Breaker_Brute_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31584
+    AegisName: A4_CAPTAIN_HARK
+    Name: Captain Hark
+    Level: 152
+    Hp: 1700000
+    BaseExp: 150000
+    JobExp: 193500
+    Attack: 3700
+    Attack2: 1000
+    Defense: 236
+    MagicDefense: 126
+    Str: 216
+    Agi: 186
+    Vit: 150
+    Int: 120
+    Dex: 204
+    Luk: 110
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Dark
+    ElementLevel: 4
+    WalkSpeed: 130
+    AttackDelay: 800
+    AttackMotion: 500
+    ClientAttackMotion: 480
+    DamageMotion: 300
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Oath_Rust
+        Rate: 5000
+      - Item: Listening_Shell
+        Rate: 5000
+      - Item: Choosers_Feather
+        Rate: 3000
+      - Item: Gold_Chest_Key
+        Rate: 3000
+      - Item: Elunium
+        Rate: 1500
+      - Item: Oridecon
+        Rate: 1000
+      - Item: Halo_of_the_Ninth_Choir
+        Rate: 150
+      - Item: Hellgate_Sandals
+        Rate: 150
+      - Item: Harks_Marching_Boots
+        Rate: 150
+      - Item: Captain_Hark_Card
+        Rate: 1
+        StealProtected: true
   # Spore Hollow (npc/custom/act1.txt): its own monsters for levels 12 to 18, with looks that fit a damp,
   # fungal forest (mob_avail.yml), with behaviors (mob_skill_db.txt, mob_chat_db.yml) and their own cards.
   # The official monsters they replace live on in Act 1's Memory Rift.

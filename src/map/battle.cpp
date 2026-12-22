@@ -385,6 +385,7 @@ struct delay_damage {
 	bool isspdamage;
 	bool is_norm_attacked;
 	bool autocast; // dealt by an item's or a unique's proc (state.autocast)
+	uint8 element; // Custom: what the attack hits a monster with (mob_data::hit_ele)
 };
 
 TIMER_FUNC(battle_delay_damage_sub){
@@ -405,6 +406,9 @@ TIMER_FUNC(battle_delay_damage_sub){
 				uint32 autocast = ssd != nullptr ? ssd->state.autocast : 0;
 				if (ssd != nullptr && dat->autocast)
 					ssd->state.autocast = 1;
+				// Another attack on the monster may have been calculated since
+				if (mob_data* tmd = BL_CAST(BL_MOB, target); tmd != nullptr)
+					tmd->hit_ele = dat->element;
 				//Deal damage
 				battle_damage(src, target, dat->damage, dat->div_, dat->skill_lv, dat->skill_id, dat->dmg_lv, dat->attack_type, dat->additional_effects, tick, dat->isspdamage, dat->is_norm_attacked);
 				if (ssd != nullptr)
@@ -497,6 +501,8 @@ int32 battle_delay_damage(t_tick tick, int32 amotion, block_list *src, block_lis
 	dat->isspdamage = isspdamage;
 	dat->is_norm_attacked = is_norm_attacked;
 	dat->autocast = src->type == BL_PC && ((TBL_PC*)src)->state.autocast;
+	if (mob_data* tmd = BL_CAST(BL_MOB, target); tmd != nullptr)
+		dat->element = tmd->hit_ele;
 
 	if( src->type == BL_PC )
 		((TBL_PC*)src)->delayed_damage++;
@@ -1365,6 +1371,19 @@ static void battle_absorb_damage(block_list *bl, struct Damage *d) {
 	}
 }
 
+/// The element an attack hits with, by the kind of attack in flag (BF_WEAPON, BF_MAGIC or BF_MISC).
+static int32 battle_get_attack_element(const Damage& dmg, const block_list& src, const block_list& target, uint16 skill_id, uint16 skill_lv, int32 flag) {
+	if (flag & BF_WEAPON) {
+		const status_data* sstatus = status_get_status_data(src);
+		const bool left = sstatus->rhw.ele == ELE_NEUTRAL && sstatus->lhw.ele > sstatus->rhw.ele;
+
+		return battle_get_weapon_element(dmg, src, target, skill_id, skill_lv, left ? EQI_HAND_L : EQI_HAND_R, false);
+	}
+	if (flag & BF_MAGIC)
+		return battle_get_magic_element(dmg, src, target, skill_id, skill_lv);
+	return battle_get_misc_element(dmg, src, target, skill_id, skill_lv);
+}
+
 /**
  * Check for active statuses that block damage
  * @param src: Attacker
@@ -1398,17 +1417,7 @@ bool battle_status_block_damage(block_list *src, block_list *target, status_chan
 			status_change_end(target, SC_KYRIE);
 	}
 
-	int32 element;
-	if (flag & BF_WEAPON) {
-		status_data* sstatus = status_get_status_data(*src);
-		if(sstatus->rhw.ele == ELE_NEUTRAL && sstatus->lhw.ele > sstatus->rhw.ele)
-			element = battle_get_weapon_element(*d, *src, *target, skill_id, skill_lv, EQI_HAND_L, false);
-		else
-			element = battle_get_weapon_element(*d, *src, *target, skill_id, skill_lv, EQI_HAND_R, false);
-	} else if(flag & BF_MAGIC)
-		element = battle_get_magic_element(*d, *src, *target, skill_id, skill_lv);
-	else
-		element = battle_get_misc_element(*d, *src, *target, skill_id, skill_lv);
+	int32 element = battle_get_attack_element(*d, *src, *target, skill_id, skill_lv, flag);
 	
 	switch( element ){
 		case ELE_NEUTRAL:
@@ -6913,6 +6922,13 @@ struct Damage battle_calc_attack(int32 attack_type,block_list *bl,block_list *ta
 	if (sd && d.damage + d.damage2 > 1)
 		battle_vanish_damage(sd, target, d.flag);
 
+	// Custom: scripts read the element of the last hit on a monster (UMOB_HITELEMENT). battle_delay_damage keeps it for
+	// a hit that lands later.
+	mob_data* tmd = BL_CAST(BL_MOB, target);
+
+	if (tmd != nullptr && d.damage + d.damage2 > 0)
+		tmd->hit_ele = static_cast<uint8>(battle_get_attack_element(d, *bl, *target, skill_id, skill_lv, attack_type));
+
 	return d;
 }
 
@@ -7521,6 +7537,8 @@ enum damage_lv battle_weapon_attack(block_list* src, block_list* target, t_tick 
 		battle_consume_ammo(sd, 0, 0);
 
 	damage = wd.damage + wd.damage2;
+	// Custom: the swing's own element, for the attacks it sets off below to leave alone (UMOB_HITELEMENT)
+	const uint8 element = target->type == BL_MOB ? reinterpret_cast<mob_data*>(target)->hit_ele : ELE_NEUTRAL;
 	if( damage > 0 && src != target )
 	{
 		if (sc && sc->getSCE(SC_DUPLELIGHT) && (wd.flag & BF_SHORT)) { // Activates only from regular melee damage. Success chance is separate for both duple light attacks.
@@ -7562,6 +7580,7 @@ enum damage_lv battle_weapon_attack(block_list* src, block_list* target, t_tick 
 		if (md.state.skillstate == MSS_BERSERK && md.target_id != src->id) {
 			is_norm_attacked = ((battle_config.mob_ai&0x4) || check_distance_bl(src, target, md.status.rhw.range + 1));
 		}
+		md.hit_ele = element;
 	}
 
 	FreeBlockLock freeLock;

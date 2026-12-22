@@ -171,7 +171,7 @@ function	script	F_RefineStones	{
 // F_RefineStoneName(<tier>, <count>): that many Tempering Stones of the tier as text.
 function	script	F_RefineStoneName	{
 	if (getarg(0) >= getvariableofnpc(.BandTier, "Refiner#camp"))
-		return getarg(1) + " Emberfall, Glassfall or Tidefall Tempering Stones";
+		return getarg(1) + " Emberfall, Glassfall, Tidefall or Soulfall Tempering Stones";
 	.@name$ = getitemname(getelementofarray(getvariableofnpc(.Stones, "Refiner#camp"), getarg(0)));
 	return getarg(1) == 1 ? "one " + .@name$ : getarg(1) + " " + .@name$ + "s";
 }
@@ -545,7 +545,7 @@ L_Help:
 			if (.StoneTier[.@l] == .@t)
 				.@lvs$ += (.@lvs$ == "" ? "" : ", ") + .StoneCount[.@l] + " for +" + .@l;
 		}
-		mes "- " + (.@t == .BandTier ? "Emberfall, Glassfall or Tidefall Tempering Stone, in any mix"
+		mes "- " + (.@t == .BandTier ? "Emberfall, Glassfall, Tidefall or Soulfall Tempering Stone, in any mix"
 			: getitemname(.Stones[.@t])) + ": " + .@lvs$;
 	}
 	next;
@@ -650,12 +650,12 @@ OnInit:
 	setarray .StoneCount, 0, 1, 2, 3, 4, 2, 3, 3, 4, 4, 5, 2, 2, 2, 2, 2, 4, 4, 4, 5, 5;
 	// Rough, plain, Fine, Flawless and Divine Tempering Stones, one tier for each act, then from .BandTier on the
 	// third-class bands' stones, any of which do for the levels past +10; and what each costs in Shard Dust.
-	setarray .Stones, 60051, 60052, 60053, 60054, 60055, 60420, 60421, 60422;
-	setarray .DustPrice, 8, 15, 25, 40, 60, 120, 120, 120;
+	setarray .Stones, 60051, 60052, 60053, 60054, 60055, 60420, 60421, 60422, 60538;
+	setarray .DustPrice, 8, 15, 25, 40, 60, 120, 120, 120, 120;
 	.BandTier = 5;
 	// Each of those bands' stones also costs .StoneMarks Marks from the level after its monsters' highest on
 	// (portal/src/calc/bands.json), so a stone for a band already cleared doesn't take going back there.
-	setarray .StoneLevel, 110, 124, 139;
+	setarray .StoneLevel, 110, 124, 139, 152;
 	.StoneMarks = 12;
 	.Seal = 60056;
 	.SealDust = 150;

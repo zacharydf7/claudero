@@ -46,11 +46,12 @@ PLACED = re.compile(r'^([\w@-]+),(\d+),(\d+)(?:,\d+)?\t(?:script|warp|warp2|dupl
 EVENT_MAPS = [('xm_fild01', 'Lutie Snowfield', (80, 248)), ('xm_toy01', 'Toy Factory F1', (205, 16)),
               ('xm_toy02', 'Toy Factory F2', (131, 130))]
 # The regions of the third-class act areas (from level THIRD_CLASS) that a quest unlocks ($@A<act>Unlock), by act:
-# Emberfall's, the Glassfall's and the Tidefall's after Act 5, so that mastering an act doesn't wait on them. They're
+# Emberfall's, the Glassfall's, the Tidefall's and Soulfall's after Act 5, so that mastering an act doesn't wait on them. They're
 # stars.txt's last region names. An earlier area behind a story quest, such as the Lady's court, stays in its act.
 THIRD_CLASS = 100
-UNLOCKED_REGIONS = {1: 7, 2: 8, 3: 9}
-FIELDS = ('fild', 'shore', 'isle', 'ember', 'glass', 'tide')  # every other area is a dungeon floor, with two chests
+UNLOCKED_REGIONS = {1: 7, 2: 8, 3: 9, 4: 10}
+# Every other area is a dungeon floor, with two chests.
+FIELDS = ('fild', 'shore', 'isle', 'ember', 'glass', 'tide', 'soul')
 SPOTS = (4, 3)            # hiding spots for a map's first and second chest
 MIN_SPOTS = 3
 GAP = 12                  # the fewest cells between two hiding spots, where the map has room

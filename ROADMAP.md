@@ -19,12 +19,14 @@ item on the board.
 - The second parts of Acts 2 to 5 for third classes (#191), one act at a time in level order, each the size of
   Emberfall. First the Glassfall (levels 112 to 125): Glassrain Flats and the Glasstorm Wastes, glassed copies of
   Sunscorch Flats and the Windswept Wastes, with new monsters and cards, then their rare monsters, bosses, uniques and
-  two side quests, then the Sealed Tomb under the Wastes with the Sealed King, opened by a quest for its seals, and
-  the album sets, two dishes and a hat. Then the Tidefall (levels 125 to 140): the Rotmire Mangrove and the
-  Stormtide Coast, the Deep Jungle and the Wreckers' Coast under the returning sea, with new monsters and cards, then
-  their rare monsters and bosses, who carry its uniques, two side quests and the Coral Sanctum under the mangrove
-  with the Gorgon Matriarch, opened by a quest for its bells, two dishes, a hat, the album sets and Buwaya Cave and the
-  Malangdo Culvert as Memory Instances; next shadow gear.
+  two side quests, then the Sealed Tomb under the Wastes with the Sealed King, opened by a quest for its seals, and the
+  album sets, two dishes and a hat. Then the Tidefall (levels 125 to 140): the Rotmire Mangrove and the Stormtide Coast,
+  the Deep Jungle and the Wreckers' Coast under the returning sea, with new monsters and cards, then their rare monsters
+  and bosses, who carry its uniques, two side quests and the Coral Sanctum under the mangrove with the Gorgon Matriarch,
+  opened by a quest for its bells, two dishes, a hat, the album sets and Buwaya Cave and the Malangdo Culvert as Memory
+  Instances, then shadow gear. Then Soulfall (levels 140 to 160): the Wakeful Heath, the Burdened Fields and the
+  Listening Shore, Gallows Heath, the Weeping Fields and the Nameless Shore with the dead piling up on them, with new
+  monsters, cards and bosses; next the Pale Crypt below the shore, the area's quests, two dishes and a hat.
 
 ## Next
 

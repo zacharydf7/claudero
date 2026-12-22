@@ -4082,6 +4082,7 @@
 	export_constant(UMOB_EXPRATE);
 	export_constant(UMOB_RESISTELE);
 	export_constant(UMOB_RESISTRATE);
+	export_constant(UMOB_HITELEMENT);
 
 	/* unit control - homunculus */
 	export_constant(UHOM_SIZE);

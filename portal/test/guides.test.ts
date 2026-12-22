@@ -36,7 +36,7 @@ test("parseGuide_ShouldThrow_WhenGivenNoTitle", () => {
 
 test("loadGuides_ShouldLoadEveryGuide_WhenCalled", () => {
   assert.deepEqual(loadGuides().map((guide) => guide.slug),
-    ["getting-started", "greenwood", "farm", "hollow", "moss", "den", "hills", "gulch", "fen", "woods", "grove", "hollows", "ember", "glass", "tide", "commands", "camp", "loot", "shadow-gear", "masterworks",
+    ["getting-started", "greenwood", "farm", "hollow", "moss", "den", "hills", "gulch", "fen", "woods", "grove", "hollows", "ember", "glass", "tide", "soul", "commands", "camp", "loot", "shadow-gear", "masterworks",
       "stars", "crafting", "hatter", "marks", "album", "legacy", "mastery", "lasting", "armory", "ascendancy", "guild-hall",
       "expeditions", "ventures", "waystones", "rifts", "relics", "christmas"]);
 });
@@ -345,10 +345,10 @@ test("armoryGuide_ShouldMatchTheGamesArmory_WhenGivenItsRanksAndStock", () => {
 });
 
 test("craftingGuide_ShouldMatchTheRefinersPrices_WhenStonesSellForMarks", () => {
-  const { stoneMarks, stoneLevel: [first, second, third] } = loadCrafting().refine;
+  const { stoneMarks, stoneLevel: [first, second, third, fourth] } = loadCrafting().refine;
   const text = readFileSync(new URL("../src/guides/crafting.md", import.meta.url), "utf8").replace(/\s+/g, " ");
-  assert.ok(text.includes(`for ${stoneMarks} Marks each: Emberfall's from level ${first}, Glassfall's from ${second} and `
-    + `Tidefall's from ${third}.`));
+  assert.ok(text.includes(`for ${stoneMarks} Marks each: Emberfall's from level ${first}, Glassfall's from ${second}, `
+    + `Tidefall's from ${third} and Soulfall's from ${fourth}.`));
 });
 
 test("ascendancyGuide_ShouldMatchTheGamesBoard_WhenGivenItsParagonData", () => {

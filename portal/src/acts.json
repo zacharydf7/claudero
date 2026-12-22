@@ -7003,6 +7003,36 @@
       5,
       7
      ]
+    },
+    {
+     "map": "a4_soul01",
+     "place": "Wakeful Heath",
+     "mob": 31572,
+     "amount": 1,
+     "minutes": [
+      20,
+      25
+     ]
+    },
+    {
+     "map": "a4_soul02",
+     "place": "Burdened Fields",
+     "mob": 31578,
+     "amount": 1,
+     "minutes": [
+      20,
+      25
+     ]
+    },
+    {
+     "map": "a4_soul03",
+     "place": "Listening Shore",
+     "mob": 31584,
+     "amount": 1,
+     "minutes": [
+      20,
+      25
+     ]
     }
    ]
   },

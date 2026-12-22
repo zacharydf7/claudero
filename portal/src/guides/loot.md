@@ -20,8 +20,8 @@ Morocc do.
   from level 33 up also drop the plain one, from level 57 the Fine, from level 73 the Flawless and from level 87 the
   Divine, so an act's monsters drop its own stone and every earlier one. An hour of fighting gives a few of each. Once
   you've beaten the Valkyrie Queen at the end of Act 5, any monster can drop all five. The Refiners trade Shard Dust for
-  any of them too. Emberfall, Glassfall and Tidefall monsters also drop their area's own stone, for re-forging gear and
-  refining past +10: about one kill in 140, but 10% from mini-bosses and 40% from MVPs. The [Crafting
+  any of them too. Emberfall, Glassfall, Tidefall and Soulfall monsters also drop their area's own stone, for re-forging
+  gear and refining past +10: about one kill in 140, but 10% from mini-bosses and 40% from MVPs. The [Crafting
   page](/crafting?tab=refining) shows how many to expect in each act and area.
 - **Warding Seals:** about one kill in 1,600 in Acts 1 to 3, one in 800 in Act 4 and one in 450 in Act 5, rising to one
   in 280 in the third-class areas, but 2% from elites, 10% from mini-bosses and 40% from MVPs.
@@ -35,14 +35,14 @@ Monsters that give no experience, such as plants and eggs, drop nothing extra. E
 and the event's own loot instead.
 
 The rarer finds come less often once you're well above a monster's level, even from elites and MVPs: every shard from
-the Ascension Shard up, Warding Seals, Emberfall, Glassfall and Tidefall Tempering Stones, catalysts, and Silver and
-Gold Keys. They drop 90% as often from 4 levels above the monster, 80% from 7, 70% from 10, 60% from 13, 50% from 16,
-25% from 25 and 10% from 40. In a party, the highest level among the members sharing the kill counts. Everything else
-drops as usual, including coins, supplies, Rough to Divine Tempering Stones, gear, uniques, set items, Awakening and
-Growth Shards and Bronze Keys. Instance and Venture chests follow the same steps, counted from the top of the act's
-level range or, for a Venture, its own: their rarer shards, Warding Seals, Gold Keys and gear come up less often, and
-Awakening Shards fill the gap. Waystone runs and Empowered Ventures keep their full chances. These chests hold no
-Corruption Shards before Act 3.
+the Ascension Shard up, Warding Seals, Emberfall, Glassfall, Tidefall and Soulfall Tempering Stones, catalysts, and
+Silver and Gold Keys. They drop 90% as often from 4 levels above the monster, 80% from 7, 70% from 10, 60% from 13, 50%
+from 16, 25% from 25 and 10% from 40. In a party, the highest level among the members sharing the kill counts.
+Everything else drops as usual, including coins, supplies, Rough to Divine Tempering Stones, gear, uniques, set items,
+Awakening and Growth Shards and Bronze Keys. Instance and Venture chests follow the same steps, counted from the top of
+the act's level range or, for a Venture, its own: their rarer shards, Warding Seals, Gold Keys and gear come up less
+often, and Awakening Shards fill the gap. Waystone runs and Empowered Ventures keep their full chances. These chests
+hold no Corruption Shards before Act 3.
 
 Act instances, Ventures and Memory Instances also pay less once you're past their levels, counted from the act's highest
 level, a Venture's own highest level or a Memory Instance's last boss's level. That covers everything in the chest, a
@@ -128,8 +128,8 @@ its skill plays: Arm Cannon leaves burning ground, say, or every 4th Judex calls
 - **Where to find them:** the Tier 5 roll, or a rare monster that carries it. Each one's page in the
   [Database](/database) names the monster. You can also buy them for 525 Marks, about 40 hours of hunting, in the Cash
   Shop or on the Uniques page.
-- **Fixed bonuses:** they have no rolled bonuses, so every copy starts out the same. Instead, the Artisan can
-  [fuse a bonus](/guide/crafting) from another piece of gear into them, and re-forge them into Glassfall and Tidefall.
+- **Fixed bonuses:** they have no rolled bonuses, so every copy starts out the same. Instead, the Artisan can [fuse a
+  bonus](/guide/crafting) from another piece of gear into them, and re-forge them into Glassfall, Tidefall and Soulfall.
 - **+15 and +20:** refining one to +15 makes its effect stronger, as its description says. At +20 it can hold a second
   fused bonus.
 

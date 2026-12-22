@@ -37,7 +37,7 @@ OnInit:
 		setd "$@StarAt_" + $@StarMaps$[.@i], .@i + 1;
 	setarray $@StarStar$, "Hunter", "Elite Slayer", "Explorer", "Bestiary", "Conqueror";
 	setarray $@StarRegionName$[1], "Act 1", "Act 2", "Act 3", "Act 4", "Act 5", "Lutie", "Emberfall", "Glassfall",
-		"Tidefall";
+		"Tidefall", "Soulfall";
 	$@StarElites = 10;		// elite kills for the Elite Slayer star
 	$@StarBestiary = 50;	// bestiary kills of each monster for the Bestiary star
 	$@StarPaid = 1 << 5;	// in #StarGot_<map>, past the stars' bits: the map's mastery has paid out
@@ -518,7 +518,7 @@ function	script	F_StarLoot	{
 		getitem $@AlbBook[1], 1;	// Worn Album
 	.@area = getd("$@AlbMap_" + $@StarMaps$[.@i]);	// the map's album set (album_sets.txt), 0 off the album's areas
 	if (.@tier == 3 && .@area && rand(100) < 5)
-		getitem $@AlbBook[3] + .@area - 1, 1;	// the area's Regional Album
+		getitem callfunc("F_RegionalAlbum", .@area), 1;	// the area's Regional Album
 	setarray .@odds, 30000, 0, 0, 0, 50000, 30000, 0, 0, 0, 50000, 20000, 2000;	// out of 1000000, Tiers 1-4 by chest
 	for (.@m = 0; .@m < getarraysize(.@mobs); .@m++)
 		.@top = max(.@top, getmonsterinfo(.@mobs[.@m], MOB_LV));

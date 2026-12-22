@@ -63,7 +63,8 @@ AREAS = [
     (7, 'Glassrain Flats', 'Glasswalker', ['a2_glass01'], ('maxhp', None, 3)),
     (7, 'Glasstorm Wastes', 'Stormrider', ['a2_glass02'], ('aspd', None, 3)),
     (7, 'The Sealed Tomb', 'Sealbreaker', ['a2_sealed'], ('race', 'Undead', 6)),
-    # Later areas go last, whatever their act: a set's place here numbers its Regional Album (60280 on).
+    # Later areas go last, whatever their act: a set's place here numbers its Regional Album (books.py's
+    # regional).
     (1, 'Fallowfield Farms', 'Fieldhand', ['a1_fild05'], ('subrace', 'Brute', 4)),
     (1, 'Mossgate Gardens', 'Gardener', ['a1_fild06'], ('subrace', 'Plant', 4)),
     (1, 'Adderstone Gulch', 'Gulchrunner', ['a1_fild07'], ('ele', 'Water', 4)),
@@ -72,6 +73,9 @@ AREAS = [
     (8, 'Stormtide Coast', 'Stormbreaker', ['a3_tide02'], ('atk', None, 4)),
     (8, 'The Coral Sanctum', 'Gorgonbane', ['a3_shrine'], ('race', 'Fish', 8)),
     (1, "Hangman's Grove", 'Gallowsbreaker', ['a1_fild09'], ('subrace', 'Demon', 4)),
+    (9, 'Wakeful Heath', 'Laid to Rest', ['a4_soul01'], ('maxhp', None, 4)),
+    (9, 'Burdened Fields', 'Soulbearer', ['a4_soul02'], ('race', 'Demon', 8)),
+    (9, 'Listening Shore', 'Light Sleeper', ['a4_soul03'], ('aspd', None, 4)),
 ]
 
 # Each act's set, done when every area set of the act is full: its name, title and bonuses.
@@ -84,9 +88,9 @@ ACTS = [
 ]
 
 # The headings after the acts, for area sets that belong to no act (numbered on from the last act in AREAS), so their
-# sets don't hold back an act's title and bonus: Emberfall (#164), the Glassfall (#191) and the Tidefall (#205) open
-# only after Act 5.
-GROUPS = ['Emberfall', 'Glassfall', 'Tidefall']
+# sets don't hold back an act's title and bonus: Emberfall (#164), the Glassfall (#191), the Tidefall (#205) and
+# Soulfall (#205) open only after Act 5.
+GROUPS = ['Emberfall', 'Glassfall', 'Tidefall', 'Soulfall']
 
 RACES = {'Insect': 'Insects', 'Plant': 'Plants', 'Brute': 'Brutes', 'Fish': 'Fish', 'DemiHuman': 'Demi-Humans',
          'Undead': 'the Undead', 'Demon': 'Demons', 'Formless': 'Formless', 'Dragon': 'Dragons', 'Angel': 'Angels'}
@@ -218,6 +222,7 @@ def write(mobs, cards):
              '//============================================================', '',
              '// Called by the Album NPC\'s OnInit after the Christmas set, so the area sets come after it.',
              'function\tscript\tF_AlbAreaSets\t{',
+             '\tfreeloop(1);\t// numbering every set\'s cards takes more loop jumps than one script run allows',
              '\t.@first = $@AlbSets;']
     for (act, name, title, maps, _), (regular, bosses) in zip(AREAS, sets):
         if not regular:
@@ -237,8 +242,7 @@ def write(mobs, cards):
     pairs = [str(n) for _, mob_id, card in area_drops(spawns, mobs, cards) if not bestiary.is_boss(mobs[mob_id])
              for n in (card, mob_id)]
     lines += wrap('setarray .@mob, ', pairs)
-    lines += ['\tfreeloop(1);\t// with the Album NPC\'s other OnInit work, more loop jumps than one script run allows',
-              '\tfor (.@i = 0; .@i < getarraysize(.@mob); .@i += 2)', '\t\t$@AlbMobOf[.@mob[.@i]] = .@mob[.@i + 1];',
+    lines += ['\tfor (.@i = 0; .@i < getarraysize(.@mob); .@i += 2)', '\t\t$@AlbMobOf[.@mob[.@i]] = .@mob[.@i + 1];',
               '\tfreeloop(0);']
     lines.append("\t// Each act's set, from 1: its name, title, bonus text and bonuses.")
     lines += wrap('setarray $@AlbActName$[1], ', [quote(a[0]) for a in ACTS])

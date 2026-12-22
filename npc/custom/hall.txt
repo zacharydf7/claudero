@@ -84,8 +84,8 @@ OnInit:
 	// The trophy room: a statue for each of these bosses once the account has killed it (#BestKill in bestiary.txt).
 	// The main quests' bosses come first, by act, then the side quests', then the field bosses', then the Christmas
 	// event's (christmas.txt), then the Act 2 to 5 instances' (instances.txt), then the Ventures' (ventures.txt), then
-	// Emberfall's field bosses (act1.txt), then the Glassfall's (act2.txt), then the Tidefall's (act3.txt), each group
-	// added at the end so the earlier statues keep their #ht numbers.
+	// Emberfall's field bosses (act1.txt), then the Glassfall's (act2.txt), then the Tidefall's (act3.txt), then Soulfall's
+	// (act4.txt), each group added at the end so the earlier statues keep their #ht numbers.
 	// A Venture's boss stands here once the account has all five of its Venture's stars instead of on the kill:
 	// .TrophyVen holds its Venture's number, by its place in .Trophy (F_TrophyHave).
 	// .TrophyWhere$ says where each is found.
@@ -94,7 +94,7 @@ OnInit:
 		31032, 31033, 31052, 31053, 31054, 31055, 31081, 31082, 31083, 31084, 31085, 31086, 31087, 31088, 31089,
 		31090, 31091, 31113, 31114, 31130, 31142, 31152, 31172, 31183, 31200, 31220, 31241, 31064, 31065,
 		31395, 31396, 31397, 31398, 31430, 31438, 31440, 31444, 31462, 31468, 31477, 31485, 31499, 31502, 31503,
-		31517, 31520, 31525, 31540, 31543, 31548;
+		31517, 31520, 31525, 31540, 31543, 31548, 31572, 31578, 31584;
 	setarray .TrophyWhere$, "in Wolfrun Hills", "in the Moonlit Hollows F1", "in the Moonlit Hollows F4",
 		"in the Embalmer's Crypt", "in the Burrow F2", "in the Mirage Oasis", "in the Sun King's Sanctum",
 		"in the Rootdeep F2", "in the Deep Jungle", "in Smugglers' Cove", "in the Tyrant's Throne",
@@ -115,7 +115,8 @@ OnInit:
 		"for all five stars in the Tournament of Champions", "for all five stars in the Last Caravan",
 		"for all five stars in the Sunken Temple", "for all five stars in the Fallen Monastery", "on Emberfall Road",
 		"in Emberfall Hollow", "in Forgefall Crater", "on Glassrain Flats", "in the Glasstorm Wastes",
-		"in the Sealed Tomb", "in the Rotmire Mangrove", "on the Stormtide Coast", "in the Coral Sanctum";
+		"in the Sealed Tomb", "in the Rotmire Mangrove", "on the Stormtide Coast", "in the Coral Sanctum",
+		"on the Wakeful Heath", "in the Burdened Fields", "on the Listening Shore";
 	bindatcmd "hall", strnpcinfo(3) + "::OnHallCommand";
 	bindatcmd "sethall", strnpcinfo(3) + "::OnSetHall", 99, 99;
 	// Last, since a boss missing from .Trophy would make inarray -1, which ends the script.
@@ -894,6 +895,9 @@ guild_hall,282,84,4	duplicate(HallTrophy)	The Sealed King#ht59	2476
 guild_hall,278,84,4	duplicate(HallTrophy)	Drowned Banyan#ht60	2019
 guild_hall,270,84,4	duplicate(HallTrophy)	Keelbreaker#ht61	2202
 guild_hall,266,84,4	duplicate(HallTrophy)	The Gorgon Matriarch#ht62	1029
+guild_hall,274,92,4	duplicate(HallTrophy)	Thrice-Hanged Jack#ht63	3490
+guild_hall,279,92,4	duplicate(HallTrophy)	The Toll-Taker#ht64	3029
+guild_hall,284,91,4	duplicate(HallTrophy)	Captain Hark#ht65	20420
 
 // The Ventures' bosses, along the hall's south wall below the east room
 guild_hall,268,76,0	duplicate(HallTrophy)	Poring King#ht46	1090

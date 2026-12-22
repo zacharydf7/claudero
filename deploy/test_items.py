@@ -3,6 +3,7 @@ import importlib.util
 import json
 import re
 import unittest
+from collections import Counter
 from pathlib import Path
 
 _spec = importlib.util.spec_from_file_location('items_build', Path(__file__).resolve().parent / 'items' / 'build.py')
@@ -65,14 +66,14 @@ class ItemUseTests(unittest.TestCase):
 
     def test_written_file_should_list_every_band_stone_for_each_level_past_ten_when_given_the_refiner(self):
         levels = [f'refining to +{level}' for level in range(11, 21)]
-        for stone in (60420, 60421, 60422):
+        for stone in (60420, 60421, 60422, 60538):
             self.assertEqual([r['name'] for r in self.rows('uses', stone) if r['how'] == 'Refiner'], levels)
         self.assertIn({'how': 'Artisan', 'where': 'Every camp', 'name': 're-forging gear into Glassfall', 'amount': 6},
                       self.rows('uses', 60421))
         self.assertIn('refining to +10', [r['name'] for r in self.rows('uses', 60055)])
         self.assertNotIn('refining to +11', [r['name'] for r in self.rows('uses', 60055)])
-        self.assertEqual([r['note'] for r in self.rows('sources', 60422) if r['how'] == 'Monsters'],
-                         ['0.73% from monsters level 125 and up; far more from mini-bosses and MVPs'])
+        self.assertEqual([r['note'] for r in self.rows('sources', 60538) if r['how'] == 'Monsters'],
+                         ['0.73% from monsters level 140 and up; far more from mini-bosses and MVPs'])
 
     def test_written_file_should_leave_out_shops_a_script_fills_when_given_the_armorys_arrow(self):
         self.assertEqual([r['name'] for r in self.rows('sources', 1750) if r['how'] == 'Shop'], ['Tool Dealer'])
@@ -123,6 +124,12 @@ class ItemDbTests(unittest.TestCase):
             elif parent in read and parent not in ('Jobs', 'Classes') and key not in read[parent]:
                 unread.add('%s.%s' % (parent, key))
         self.assertEqual(unread, set())
+
+    def test_import_item_db_should_define_each_id_once_when_given_the_import_item_db(self):
+        # A second entry with the same ID replaces the first one.
+        text = (self.ROOT / 'db/import/item_db.yml').read_text(encoding='utf-8')
+        ids = re.findall(r'^  - Id: (\d+)$', text, re.M)
+        self.assertEqual([item for item, count in Counter(ids).items() if count > 1], [])
 
     def test_import_item_db_should_give_each_aegis_name_one_id_when_given_every_item_db(self):
         # The server skips an item whose AegisName another id already has, and its drops then give that other item.

@@ -2755,6 +2755,85 @@ Body:
       getitem 502,5;
       getitem 1011,1;
       if (rand(100) < 30) getitem 1011,1;
+  # Soulfall's materials, the pennies its dead pay with, and its Tempering Stone (npc/custom/soulfall.txt, #205)
+  - Id: 60531
+    AegisName: Burial_Linen
+    Name: Burial Linen
+    Type: Etc
+    Buy: 1000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60532
+    AegisName: Restless_Marrow
+    Name: Restless Marrow
+    Type: Etc
+    Buy: 1000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60533
+    AegisName: Unshed_Tear
+    Name: Unshed Tear
+    Type: Etc
+    Buy: 1000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60534
+    AegisName: Ferry_Penny
+    Name: Ferry Penny
+    Type: Etc
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+  - Id: 60535
+    AegisName: Grief_Knot
+    Name: Grief Knot
+    Type: Etc
+    Buy: 1000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60536
+    AegisName: Listening_Shell
+    Name: Listening Shell
+    Type: Etc
+    Buy: 1000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60537
+    AegisName: Choosers_Feather
+    Name: "Chooser's Feather"
+    Type: Etc
+    Buy: 1000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60538
+    AegisName: Soulfall_Tempering_Stone
+    Name: Soulfall Tempering Stone
+    Type: Etc
+    Buy: 1500
+    Weight: 10
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Trade:
+      NoSell: true
+  - Id: 60539
+    AegisName: Oath_Rust
+    Name: Oath-Rust
+    Type: Etc
+    Buy: 1000
+    Weight: 10
+    Flags:
+      BuyingStore: true
   # The official Character Slot Expansion Card, sold in the Cash Shop. F_CharSlotCard (npc/custom/marks.txt) takes it.
   - Id: 103307
     Flags:
@@ -7660,6 +7739,258 @@ Body:
       bonus bStr,2;
       bonus2 bAddRace,RC_DemiHuman,10;
       bonus2 bAddEff,Eff_Bleeding,500;
+  - Id: 63249
+    AegisName: Restless_Bones_Card
+    Name: Restless Bones Card
+    Type: Card
+    Buy: 28000
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubEle,Ele_Undead,15;
+      bonus bMaxHPrate,4;
+      bonus bFlee,10;
+  - Id: 63250
+    AegisName: Gallows_Warden_Card
+    Name: Gallows Warden Card
+    Type: Card
+    Buy: 28400
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,9;
+      bonus bVit,3;
+      bonus2 bResEff,Eff_Curse,5000;
+  - Id: 63251
+    AegisName: Cairn_Hound_Card
+    Name: Cairn Hound Card
+    Type: Card
+    Buy: 28800
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bBaseAtk,30;
+      bonus2 bAddRace,RC_Undead,10;
+  - Id: 63252
+    AegisName: Cutdown_Hulk_Card
+    Name: Cutdown Hulk Card
+    Type: Card
+    Buy: 29200
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bDef,8;
+      bonus2 bSubEle,Ele_Undead,12;
+      bonus bMaxHPrate,6;
+  - Id: 63253
+    AegisName: Heath_Hexer_Card
+    Name: Heath Hexer Card
+    Type: Card
+    Buy: 29600
+    Weight: 10
+    Locations:
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bInt,4;
+      bonus2 bMagicAtkEle,Ele_Fire,15;
+      bonus bCastrate,-6;
+  - Id: 63254
+    AegisName: Thrice_Hanged_Jack_Card
+    Name: Thrice-Hanged Jack Card
+    Type: Card
+    Buy: 30000
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,12;
+      bonus bVit,4;
+      bonus2 bSubEle,Ele_Dark,12;
+      bonus2 bResEff,Eff_Curse,10000;
+  - Id: 63255
+    AegisName: Clinging_Shade_Card
+    Name: Clinging Shade Card
+    Type: Card
+    Buy: 30400
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubEle,Ele_Ghost,20;
+      bonus bMaxHPrate,4;
+      bonus bFlee,12;
+  - Id: 63256
+    AegisName: Mourning_Imp_Card
+    Name: Mourning Imp Card
+    Type: Card
+    Buy: 30800
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAgi,5;
+      bonus bMaxHPrate,6;
+      bonus bAspdRate,3;
+  - Id: 63257
+    AegisName: Grief_Eater_Card
+    Name: Grief-Eater Card
+    Type: Card
+    Buy: 31200
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,10;
+      bonus bAddItemHealRate,15;
+  - Id: 63258
+    AegisName: Driverless_Courser_Card
+    Name: Driverless Courser Card
+    Type: Card
+    Buy: 31600
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bBaseAtk,25;
+      bonus bCritAtkRate,12;
+  - Id: 63259
+    AegisName: Pale_Keener_Card
+    Name: Pale Keener Card
+    Type: Card
+    Buy: 32000
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bInt,4;
+      bonus bMatkRate,5;
+      bonus2 bResEff,Eff_Silence,5000;
+  - Id: 63260
+    AegisName: The_Toll_Taker_Card
+    Name: The Toll-Taker Card
+    Type: Card
+    Buy: 32400
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubEle,Ele_Dark,15;
+      bonus2 bSubEle,Ele_Undead,15;
+      bonus bMaxHPrate,6;
+      bonus bAtkRate,4;
+      bonus bMatkRate,4;
+  - Id: 63261
+    AegisName: Sandsworn_Blade_Card
+    Name: Sandsworn Blade Card
+    Type: Card
+    Buy: 32800
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bBaseAtk,30;
+      bonus2 bAddRace,RC_DemiHuman,10;
+  - Id: 63262
+    AegisName: Sandsworn_Archer_Card
+    Name: Sandsworn Archer Card
+    Type: Card
+    Buy: 33200
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bDex,4;
+      bonus bLongAtkRate,11;
+      bonus bAspdRate,5;
+  - Id: 63263
+    AegisName: Deaf_Drowned_Card
+    Name: Deaf Drowned Card
+    Type: Card
+    Buy: 33600
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,8;
+      bonus bVit,3;
+      bonus2 bResEff,Eff_Stun,5000;
+  - Id: 63264
+    AegisName: Bone_Angler_Card
+    Name: Bone Angler Card
+    Type: Card
+    Buy: 34000
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bDef,6;
+      bonus2 bSubEle,Ele_Water,15;
+      bonus bMaxHPrate,5;
+  - Id: 63265
+    AegisName: Breaker_Brute_Card
+    Name: Breaker Brute Card
+    Type: Card
+    Buy: 34400
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,8;
+      bonus bDef,18;
+      bonus bNearAtkDef,5;
+  - Id: 63266
+    AegisName: Captain_Hark_Card
+    Name: Captain Hark Card
+    Type: Card
+    Buy: 34800
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAtkRate,6;
+      bonus bMatkRate,6;
+      bonus bDelayrate,-5;
+      bonus2 bAddRace,RC_Undead,10;
   - Id: 63843
     AegisName: Cairn_Golem_Card
     Name: Cairn Golem Card
@@ -28589,6 +28920,60 @@ Body:
       bonus bAllStats,8; bonus bAtkRate,8; bonus bMatkRate,8;
       bonus bMaxHPrate,10; bonus bSpeedRate,10;
       bonus3 bAutoSpellWhenHit,"WZ_STORMGUST",5,80 + 80 * (getrefine() >= 15);
+  - Id: 61578
+    AegisName: The_Third_Rope
+    Name: The Third Rope
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 105
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,8; bonus bAtkRate,8; bonus bMatkRate,8;
+      bonus bMaxHPrate,10; bonus2 bSubEle,Ele_Undead,15;
+      bonus bAllStats,2; // Tier bonus
+  - Id: 61579
+    AegisName: Toll_Takers_Shroud
+    Name: Toll-Taker's Shroud
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 28
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,8; bonus bAtkRate,8; bonus bMatkRate,8;
+      bonus bAtkRate,@charge61579; bonus bMatkRate,@charge61579;
+      bonus bMaxHPrate,8;
+  - Id: 61580
+    AegisName: Harks_Marching_Boots
+    Name: Hark's Marching Boots
+    Type: Armor
+    Buy: 400
+    Weight: 200
+    Defense: 27
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,8; bonus bAtkRate,8; bonus bMatkRate,8;
+      bonus bAspdRate,@charge61580; bonus bDelayrate,-@charge61580;
+      bonus bSpeedRate,10;
+      bonus bMaxHPrate,5; // Tier bonus
   - Id: 61192
     AegisName: Second_Wind_Sash
     Name: Second Wind Sash
@@ -69403,6 +69788,126 @@ Body:
       bonus bAllStats,8; bonus bAtkRate,8; bonus bMatkRate,8;
       bonus bMaxHPrate,10; bonus bSpeedRate,10;
       bonus3 bAutoSpellWhenHit,"WZ_STORMGUST",5,80 + 80 * (getrefine() >= 15);
+  - Id: 685781
+    AegisName: The_Third_Rope_S1
+    Original: The_Third_Rope
+    Name: The Third Rope
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 105
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,8; bonus bAtkRate,8; bonus bMatkRate,8;
+      bonus bMaxHPrate,10; bonus2 bSubEle,Ele_Undead,15;
+      bonus bAllStats,2; // Tier bonus
+  - Id: 685782
+    AegisName: The_Third_Rope_S2
+    Original: The_Third_Rope
+    Name: The Third Rope
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 105
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,8; bonus bAtkRate,8; bonus bMatkRate,8;
+      bonus bMaxHPrate,10; bonus2 bSubEle,Ele_Undead,15;
+      bonus bAllStats,2; // Tier bonus
+  - Id: 685791
+    AegisName: Toll_Takers_Shroud_S1
+    Original: Toll_Takers_Shroud
+    Name: Toll-Taker's Shroud
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 28
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,8; bonus bAtkRate,8; bonus bMatkRate,8;
+      bonus bAtkRate,@charge61579; bonus bMatkRate,@charge61579;
+      bonus bMaxHPrate,8;
+  - Id: 685792
+    AegisName: Toll_Takers_Shroud_S2
+    Original: Toll_Takers_Shroud
+    Name: Toll-Taker's Shroud
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 28
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,8; bonus bAtkRate,8; bonus bMatkRate,8;
+      bonus bAtkRate,@charge61579; bonus bMatkRate,@charge61579;
+      bonus bMaxHPrate,8;
+  - Id: 685801
+    AegisName: Harks_Marching_Boots_S1
+    Original: Harks_Marching_Boots
+    Name: Hark's Marching Boots
+    Type: Armor
+    Buy: 400
+    Weight: 200
+    Defense: 27
+    Slots: 1
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,8; bonus bAtkRate,8; bonus bMatkRate,8;
+      bonus bAspdRate,@charge61580; bonus bDelayrate,-@charge61580;
+      bonus bSpeedRate,10;
+      bonus bMaxHPrate,5; // Tier bonus
+  - Id: 685802
+    AegisName: Harks_Marching_Boots_S2
+    Original: Harks_Marching_Boots
+    Name: Hark's Marching Boots
+    Type: Armor
+    Buy: 400
+    Weight: 200
+    Defense: 27
+    Slots: 2
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,8; bonus bAtkRate,8; bonus bMatkRate,8;
+      bonus bAspdRate,@charge61580; bonus bDelayrate,-@charge61580;
+      bonus bSpeedRate,10;
+      bonus bMaxHPrate,5; // Tier bonus
   - Id: 681921
     AegisName: Second_Wind_Sash_S1
     Original: Second_Wind_Sash
@@ -91894,6 +92399,294 @@ Body:
       bonus bStr,3;
       bonus2 bAddRace,RC_DemiHuman,12;
       bonus2 bAddEff,Eff_Bleeding,600;
+  - Id: 73249
+    AegisName: Foil_Restless_Bones_Card
+    Name: Foil Restless Bones Card
+    Original: Restless_Bones_Card
+    Type: Card
+    Buy: 28000
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Undead,18;
+      bonus bMaxHPrate,5;
+      bonus bFlee,12;
+  - Id: 73250
+    AegisName: Foil_Gallows_Warden_Card
+    Name: Foil Gallows Warden Card
+    Original: Gallows_Warden_Card
+    Type: Card
+    Buy: 28400
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHPrate,10;
+      bonus bVit,4;
+      bonus2 bResEff,Eff_Curse,6000;
+  - Id: 73251
+    AegisName: Foil_Cairn_Hound_Card
+    Name: Foil Cairn Hound Card
+    Original: Cairn_Hound_Card
+    Type: Card
+    Buy: 28800
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bBaseAtk,36;
+      bonus2 bAddRace,RC_Undead,12;
+  - Id: 73252
+    AegisName: Foil_Cutdown_Hulk_Card
+    Name: Foil Cutdown Hulk Card
+    Original: Cutdown_Hulk_Card
+    Type: Card
+    Buy: 29200
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bDef,9;
+      bonus2 bSubEle,Ele_Undead,14;
+      bonus bMaxHPrate,7;
+  - Id: 73253
+    AegisName: Foil_Heath_Hexer_Card
+    Name: Foil Heath Hexer Card
+    Original: Heath_Hexer_Card
+    Type: Card
+    Buy: 29600
+    Weight: 10
+    Locations:
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bInt,5;
+      bonus2 bMagicAtkEle,Ele_Fire,18;
+      bonus bCastrate,-7;
+  - Id: 73254
+    AegisName: Foil_Thrice_Hanged_Jack_Card
+    Name: Foil Thrice-Hanged Jack Card
+    Original: Thrice_Hanged_Jack_Card
+    Type: Card
+    Buy: 30000
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHPrate,14;
+      bonus bVit,5;
+      bonus2 bSubEle,Ele_Dark,14;
+      bonus2 bResEff,Eff_Curse,10000;
+  - Id: 73255
+    AegisName: Foil_Clinging_Shade_Card
+    Name: Foil Clinging Shade Card
+    Original: Clinging_Shade_Card
+    Type: Card
+    Buy: 30400
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Ghost,24;
+      bonus bMaxHPrate,5;
+      bonus bFlee,14;
+  - Id: 73256
+    AegisName: Foil_Mourning_Imp_Card
+    Name: Foil Mourning Imp Card
+    Original: Mourning_Imp_Card
+    Type: Card
+    Buy: 30800
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAgi,6;
+      bonus bMaxHPrate,7;
+      bonus bAspdRate,4;
+  - Id: 73257
+    AegisName: Foil_Grief_Eater_Card
+    Name: Foil Grief-Eater Card
+    Original: Grief_Eater_Card
+    Type: Card
+    Buy: 31200
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHPrate,12;
+      bonus bAddItemHealRate,18;
+  - Id: 73258
+    AegisName: Foil_Driverless_Courser_Card
+    Name: Foil Driverless Courser Card
+    Original: Driverless_Courser_Card
+    Type: Card
+    Buy: 31600
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bBaseAtk,30;
+      bonus bCritAtkRate,14;
+  - Id: 73259
+    AegisName: Foil_Pale_Keener_Card
+    Name: Foil Pale Keener Card
+    Original: Pale_Keener_Card
+    Type: Card
+    Buy: 32000
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bInt,5;
+      bonus bMatkRate,6;
+      bonus2 bResEff,Eff_Silence,6000;
+  - Id: 73260
+    AegisName: Foil_The_Toll_Taker_Card
+    Name: Foil The Toll-Taker Card
+    Original: The_Toll_Taker_Card
+    Type: Card
+    Buy: 32400
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Dark,18;
+      bonus2 bSubEle,Ele_Undead,18;
+      bonus bMaxHPrate,7;
+      bonus bAtkRate,5;
+      bonus bMatkRate,5;
+  - Id: 73261
+    AegisName: Foil_Sandsworn_Blade_Card
+    Name: Foil Sandsworn Blade Card
+    Original: Sandsworn_Blade_Card
+    Type: Card
+    Buy: 32800
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bBaseAtk,36;
+      bonus2 bAddRace,RC_DemiHuman,12;
+  - Id: 73262
+    AegisName: Foil_Sandsworn_Archer_Card
+    Name: Foil Sandsworn Archer Card
+    Original: Sandsworn_Archer_Card
+    Type: Card
+    Buy: 33200
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bDex,5;
+      bonus bLongAtkRate,13;
+      bonus bAspdRate,6;
+  - Id: 73263
+    AegisName: Foil_Deaf_Drowned_Card
+    Name: Foil Deaf Drowned Card
+    Original: Deaf_Drowned_Card
+    Type: Card
+    Buy: 33600
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHPrate,9;
+      bonus bVit,4;
+      bonus2 bResEff,Eff_Stun,6000;
+  - Id: 73264
+    AegisName: Foil_Bone_Angler_Card
+    Name: Foil Bone Angler Card
+    Original: Bone_Angler_Card
+    Type: Card
+    Buy: 34000
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bDef,7;
+      bonus2 bSubEle,Ele_Water,18;
+      bonus bMaxHPrate,6;
+  - Id: 73265
+    AegisName: Foil_Breaker_Brute_Card
+    Name: Foil Breaker Brute Card
+    Original: Breaker_Brute_Card
+    Type: Card
+    Buy: 34400
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHPrate,9;
+      bonus bDef,21;
+      bonus bNearAtkDef,6;
+  - Id: 73266
+    AegisName: Foil_Captain_Hark_Card
+    Name: Foil Captain Hark Card
+    Original: Captain_Hark_Card
+    Type: Card
+    Buy: 34800
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAtkRate,7;
+      bonus bMatkRate,7;
+      bonus bDelayrate,-6;
+      bonus2 bAddRace,RC_Undead,12;
   - Id: 73786
     AegisName: Foil_Withered_Willow_Card
     Name: Foil Withered Willow Card
@@ -106255,6 +107048,242 @@ Body:
     Script: |
       bonus bFlee,11;
       bonus2 bSubEle,Ele_Wind,14;
+  - Id: 83249
+    AegisName: Elite_Restless_Bones_Card
+    Name: Elite Restless Bones Card
+    Original: Restless_Bones_Card
+    Type: Card
+    Buy: 28000
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Undead,21;
+      bonus bMaxHPrate,6;
+      bonus bFlee,14;
+  - Id: 83250
+    AegisName: Elite_Gallows_Warden_Card
+    Name: Elite Gallows Warden Card
+    Original: Gallows_Warden_Card
+    Type: Card
+    Buy: 28400
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,12;
+      bonus bVit,5;
+      bonus2 bResEff,Eff_Curse,7000;
+  - Id: 83251
+    AegisName: Elite_Cairn_Hound_Card
+    Name: Elite Cairn Hound Card
+    Original: Cairn_Hound_Card
+    Type: Card
+    Buy: 28800
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bBaseAtk,42;
+      bonus2 bAddRace,RC_Undead,14;
+  - Id: 83252
+    AegisName: Elite_Cutdown_Hulk_Card
+    Name: Elite Cutdown Hulk Card
+    Original: Cutdown_Hulk_Card
+    Type: Card
+    Buy: 29200
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDef,11;
+      bonus2 bSubEle,Ele_Undead,16;
+      bonus bMaxHPrate,8;
+  - Id: 83253
+    AegisName: Elite_Heath_Hexer_Card
+    Name: Elite Heath Hexer Card
+    Original: Heath_Hexer_Card
+    Type: Card
+    Buy: 29600
+    Weight: 10
+    Locations:
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,6;
+      bonus2 bMagicAtkEle,Ele_Fire,21;
+      bonus bCastrate,-8;
+  - Id: 83255
+    AegisName: Elite_Clinging_Shade_Card
+    Name: Elite Clinging Shade Card
+    Original: Clinging_Shade_Card
+    Type: Card
+    Buy: 30400
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Ghost,28;
+      bonus bMaxHPrate,6;
+      bonus bFlee,16;
+  - Id: 83256
+    AegisName: Elite_Mourning_Imp_Card
+    Name: Elite Mourning Imp Card
+    Original: Mourning_Imp_Card
+    Type: Card
+    Buy: 30800
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,7;
+      bonus bMaxHPrate,8;
+      bonus bAspdRate,5;
+  - Id: 83257
+    AegisName: Elite_Grief_Eater_Card
+    Name: Elite Grief-Eater Card
+    Original: Grief_Eater_Card
+    Type: Card
+    Buy: 31200
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,14;
+      bonus bAddItemHealRate,21;
+  - Id: 83258
+    AegisName: Elite_Driverless_Courser_Card
+    Name: Elite Driverless Courser Card
+    Original: Driverless_Courser_Card
+    Type: Card
+    Buy: 31600
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bBaseAtk,35;
+      bonus bCritAtkRate,16;
+  - Id: 83259
+    AegisName: Elite_Pale_Keener_Card
+    Name: Elite Pale Keener Card
+    Original: Pale_Keener_Card
+    Type: Card
+    Buy: 32000
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,6;
+      bonus bMatkRate,7;
+      bonus2 bResEff,Eff_Silence,7000;
+  - Id: 83261
+    AegisName: Elite_Sandsworn_Blade_Card
+    Name: Elite Sandsworn Blade Card
+    Original: Sandsworn_Blade_Card
+    Type: Card
+    Buy: 32800
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bBaseAtk,42;
+      bonus2 bAddRace,RC_DemiHuman,14;
+  - Id: 83262
+    AegisName: Elite_Sandsworn_Archer_Card
+    Name: Elite Sandsworn Archer Card
+    Original: Sandsworn_Archer_Card
+    Type: Card
+    Buy: 33200
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,6;
+      bonus bLongAtkRate,15;
+      bonus bAspdRate,7;
+  - Id: 83263
+    AegisName: Elite_Deaf_Drowned_Card
+    Name: Elite Deaf Drowned Card
+    Original: Deaf_Drowned_Card
+    Type: Card
+    Buy: 33600
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,11;
+      bonus bVit,5;
+      bonus2 bResEff,Eff_Stun,7000;
+  - Id: 83264
+    AegisName: Elite_Bone_Angler_Card
+    Name: Elite Bone Angler Card
+    Original: Bone_Angler_Card
+    Type: Card
+    Buy: 34000
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDef,8;
+      bonus2 bSubEle,Ele_Water,21;
+      bonus bMaxHPrate,7;
+  - Id: 83265
+    AegisName: Elite_Breaker_Brute_Card
+    Name: Elite Breaker Brute Card
+    Original: Breaker_Brute_Card
+    Type: Card
+    Buy: 34400
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,11;
+      bonus bDef,25;
+      bonus bNearAtkDef,7;
   - Id: 83786
     AegisName: Elite_Withered_Willow_Card
     Name: Elite Withered Willow Card
@@ -109961,6 +110990,36 @@ Body:
       BuyingStore: true
     Script: |
       callfunc "F_AlbBook", 2, 50;
+  - Id: 62101
+    AegisName: Album_WakefulHeath
+    Name: Wakeful Heath Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 51;
+  - Id: 62102
+    AegisName: Album_BurdenedFields
+    Name: Burdened Fields Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 52;
+  - Id: 62103
+    AegisName: Album_ListeningShore
+    Name: Listening Shore Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 53;
   # End of card albums.
 
 

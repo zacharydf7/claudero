@@ -232,6 +232,35 @@
     "ranged": 40,
     "magicReduction": 40
    }
+  },
+  {
+   "band": "soulfall",
+   "name": "Soulfall",
+   "minLevel": 140,
+   "maxLevel": 151,
+   "caps": {
+    "race": 210,
+    "size": 225,
+    "element": 205,
+    "boss": 30,
+    "skill": 375,
+    "atkRate": 40,
+    "range": 110,
+    "critDamage": 60,
+    "magicRace": 165,
+    "magicSize": 225,
+    "magicElement": 215,
+    "magicBoss": 30,
+    "magicSkillElement": 225,
+    "matkRate": 40,
+    "subRace": 40,
+    "subElement": 45,
+    "subSize": 40,
+    "subBoss": 40,
+    "melee": 40,
+    "ranged": 40,
+    "magicReduction": 40
+   }
   }
  ]
 }

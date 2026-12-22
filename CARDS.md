@@ -962,6 +962,29 @@ The Tidefall, Act 3's areas for third classes (#191), has cards a step above the
 | Coral Colossus | The Coral Sanctum | Shield | DEF +10; Damage taken from Earth attacks -15%; Max HP +6%; Resistance to Stun +50% |
 | The Gorgon Matriarch (chase) | The Coral Sanctum | Garment | Damage taken from Water and Earth attacks -20%; Max HP +10%; ATK +4%; MATK +4% |
 
+Soulfall, Act 4's areas for third classes (#205), has cards a step above the Tidefall's:
+
+| Card | Map | Slot | Bonuses |
+|---|---|---|---|
+| Restless Bones | Wakeful Heath | Garment | Damage taken from Undead attacks -15%; Max HP +4%; FLEE +10 |
+| Gallows Warden | Wakeful Heath | Armor | Max HP +9%; VIT +3; Resistance to Curse +50% |
+| Cairn Hound | Wakeful Heath | Weapon | ATK +30; Damage against Undead monsters +10% |
+| Cutdown Hulk | Wakeful Heath | Shield | DEF +8; Damage taken from Undead attacks -12%; Max HP +6% |
+| Heath Hexer | Wakeful Heath | Headgear | INT +4; Fire magic damage +15%; Cast time -6% |
+| Thrice-Hanged Jack | Wakeful Heath | Armor | Max HP +12%; VIT +4; Damage taken from Dark attacks -12%; Resistance to Curse +100% |
+| Clinging Shade | Burdened Fields | Garment | Damage taken from Ghost attacks -20%; Max HP +4%; FLEE +12 |
+| Mourning Imp | Burdened Fields | Footgear | AGI +5; Max HP +6%; ASPD +3% |
+| Grief-Eater | Burdened Fields | Armor | Max HP +10%; HP recovered from healing items +15% |
+| Driverless Courser | Burdened Fields | Weapon | ATK +25; Critical damage +12% |
+| Pale Keener | Burdened Fields | Accessory | INT +4; MATK +5%; Resistance to Silence +50% |
+| The Toll-Taker | Burdened Fields | Garment | Damage taken from Dark attacks -15%; Damage taken from Undead attacks -15%; Max HP +6%; ATK +4%; MATK +4% |
+| Sandsworn Blade | Listening Shore | Weapon | ATK +30; Damage against Demihuman monsters +10% |
+| Sandsworn Archer | Listening Shore | Accessory | DEX +4; Ranged physical damage +11%; ASPD +5% |
+| Deaf Drowned | Listening Shore | Footgear | Max HP +8%; VIT +3; Resistance to Stun +50% |
+| Bone Angler | Listening Shore | Shield | DEF +6; Damage taken from Water attacks -15%; Max HP +5% |
+| Breaker Brute | Listening Shore | Armor | Max HP +8%; DEF +18; Damage taken from melee attacks -5% |
+| Captain Hark | Listening Shore | Weapon | ATK +6%; MATK +6%; After-cast delay -5%; Damage against Undead monsters +10% |
+
 The endgame's guardians (ENDGAME.md) drop cards of their own, a step above the act bosses' cards:
 
 | Card | Source | Slot | Bonuses |
@@ -1022,6 +1045,9 @@ cards and the bonus.
 | Sunken | The Coral Sanctum | Drowned Templar, Shrine Gorgon, Coral Colossus | Max HP +6%, resistance to Curse +50%, resistance to Stone +50% |
 | Rotmire | Rotmire Mangrove | Mire Nepenthes, Bogback Toad, Rotscale Naga | Max HP +6%, damage taken from Poison attacks -10%, damage against Brute monsters +10% |
 | Stormtide | Stormtide Coast | Tideborn Kapha, Brine Siren, Reef Swordfish | Max HP +5%, damage taken from Water attacks -10%, damage against Fish monsters +10% |
+| Unburied | Wakeful Heath | Restless Bones, Gallows Warden, Cairn Hound | Max HP +6%, damage taken from Undead attacks -10%, damage against Undead monsters +12% |
+| Burdened | Burdened Fields | Clinging Shade, Mourning Imp, Driverless Courser | Max HP +6%, damage taken from Ghost attacks -10%, damage against Demon monsters +12% |
+| Listening | Listening Shore | Sandsworn Blade, Sandsworn Archer, Deaf Drowned | Max HP +6%, damage taken from Dark attacks -10%, damage against Demihuman monsters +12% |
 
 ## Next
 

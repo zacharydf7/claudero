@@ -9072,6 +9072,7 @@ Parameters (indexes) for monsters are:
 	UMOB_RESISTELE (the element, an Ele_* constant, the monster resists by UMOB_RESISTRATE)
 	UMOB_RESISTRATE (the percent less damage, 0 to 50, the monster takes from UMOB_RESISTELE, after any statuses that
 		raise it)
+	UMOB_HITELEMENT (read only: the element, an Ele_* constant, of the last attack that hurt the monster)
 
 -----
 

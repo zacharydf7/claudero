@@ -441,6 +441,7 @@ struct mob_data : public block_list {
 	uint16 exprate; // Custom: the percent of its base and job EXP it gives (UMOB_EXPRATE), 100 unless a script sets it
 	uint8 resist_ele; // Custom: the element it resists (UMOB_RESISTELE), with resist_rate
 	uint8 resist_rate; // Custom: the percent less damage it takes from resist_ele (UMOB_RESISTRATE), 0 to 50
+	uint8 hit_ele; // Custom: the element of the last attack that hurt it (UMOB_HITELEMENT)
 
 	e_mob_bosstype get_bosstype() const;
 	map_session_data* get_mvp_player(map_session_data* first_sd);

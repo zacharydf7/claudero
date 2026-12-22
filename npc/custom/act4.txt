@@ -8,6 +8,11 @@
 //= City F1 to F3 > Pale Throne, with side ways: the Burning Deep below the city's first and second floors, the roots
 //= from the Weeping Fields up to the Rootdeep, and the throne's back door to the camp's east gate, which opens once the
 //= account has reached the throne.
+//=
+//= Soulfall, for third classes who have beaten Act 5 (the Valkyrie Queen, quest 90404, #205): she chose which of the dead
+//= went up and which went down, and now nobody does. The Wakeful Heath, the Burdened Fields and the Listening Shore are
+//= Gallows Heath, the Weeping Fields and the Nameless Shore with the dead piling up on them. A portal north of the
+//= camp's end of Gallows Heath leads in, and soulfall.txt has what happens there.
 //============================================================
 
 a4_camp	mapflag	town
@@ -25,6 +30,9 @@ a4_fire02	mapflag	loadevent
 a4_dun02	mapflag	loadevent
 a4_dun03	mapflag	loadevent
 a4_dun04	mapflag	loadevent
+a4_soul01	mapflag	loadevent
+a4_soul02	mapflag	loadevent
+a4_soul03	mapflag	loadevent
 
 //===== Warps ================================================
 // As in the other acts, each warp sits where the original map's own warp was, and exits whose original neighbors
@@ -121,6 +129,23 @@ a4_camp,300,85,4	script	To the Pale Throne#a4	2_BOARD1,{
 }
 a4_fild02,184,53,4	duplicate(Ferryman of the Dead)	Ferryman of the Dead#a4fild	4_M_NFDEADMAN2
 a4_shore,259,213,4	duplicate(Ferryman of the Dead)	Ferryman of the Dead#a4shore	4_M_NFDEADMAN2
+
+// Soulfall: the portal on Gallows Heath and the way back stand on the same spot of the two copies of the map, as the
+// Tidefall's do. Only characters who have beaten the Valkyrie Queen get through (F_ActLocked in acts.txt). The heath's
+// west road leads to the fields as the original's does, and the ferry (soulfall.txt) crosses to the shore.
+a4_fild01,362,262,0	script	Soulfall Portal	WARPNPC,1,1,{
+OnTouch:
+	if (callfunc("F_ActLocked", 4, inarray($@A4Maps$, "a4_soul01"))) {
+		dispbottom "A great many people are talking quietly on the other side of this, all at once. Only those who have " +
+			"stood at the top of the world would be heard over them.";
+		end;
+	}
+	warp "a4_soul01", 359, 266;
+	end;
+}
+a4_soul01,362,262,0	warp	a4_soul01_fild01	1,1,a4_fild01,359,266
+a4_soul01,21,312,0	warp	a4_soul01_soul02	1,1,a4_soul02,343,322
+a4_soul02,345,323,0	warp	a4_soul02_soul01	1,1,a4_soul01,24,312
 
 //===== Spawns ===============================================
 // The act's own monsters and bosses are in db/import/mob_db.yml. The Headless Rider also comes out for a player on
@@ -255,6 +280,54 @@ a4_dun04,0,0	monster	Despair	31381,3
 a4_dun04,0,0	boss_monster	Pale Chamberlain	31412,1,900000
 a4_dun04,110,165,10,5	boss_monster	Pale King	31033,1,300000,150000
 
+// Soulfall. Everything in it attacks on sight, and its maps are crowded.
+
+// The Wakeful Heath (140-143), where the dead get up again (soulfall.txt). Restless Bones and Gallows Wardens are
+// everywhere. Cairn Hounds run in packs at the east end, on the bridge and in the northwest; the Cutdown Hulks keep to
+// the southwest hollow and the west; and Heath Hexers, who cast Fire Bolt and curse from range, to the west and
+// southeast. Thrice-Hanged Jack comes out in the hollow every 20 to 25 minutes.
+a4_soul01,0,0	monster	Restless Bones	31567,40
+a4_soul01,0,0	monster	Gallows Warden	31568,40
+a4_soul01,225,220,75,25	monster	Cairn Hound	31569,8,10000,5000
+a4_soul01,110,275,35,20	monster	Cairn Hound	31569,8,10000,5000
+a4_soul01,345,190,25,70	monster	Cairn Hound	31569,8,10000,5000
+a4_soul01,118,150,25,45	monster	Cutdown Hulk	31570,10,20000,10000
+a4_soul01,58,265,30,25	monster	Cutdown Hulk	31570,6,25000,5000
+a4_soul01,60,130,30,50	monster	Heath Hexer	31571,10,15000,15000
+a4_soul01,55,80,25,20	monster	Heath Hexer	31571,4,15000,15000
+a4_soul01,345,150,20,30	monster	Heath Hexer	31571,4,15000,15000
+a4_soul01,118,130,15,15	boss_monster	Thrice-Hanged Jack	31572,1,1200000,300000
+
+// The Burdened Fields (144-147), where the souls of the killed cling to their killer (soulfall.txt). Clinging Shades
+// and Mourning Imps, who come to each other's aid, are everywhere. Grief-Eaters keep to the middle of the east and the
+// west; Driverless Coursers run the open north, the west and the southern road; and Pale Keeners, who cast Cold Bolt
+// and Soul Strike and silence from range, haunt the northeast and the west bank. The Toll-Taker waits out of sight.
+a4_soul02,0,0	monster	Clinging Shade	31573,50
+a4_soul02,0,0	monster	Mourning Imp	31574,45
+a4_soul02,285,145,50,25	monster	Grief-Eater	31575,10,20000,10000
+a4_soul02,120,170,30,45	monster	Grief-Eater	31575,8,20000,10000
+a4_soul02,220,315,90,20	monster	Driverless Courser	31576,12,10000,5000
+a4_soul02,145,320,25,20	monster	Driverless Courser	31576,6,10000,5000
+a4_soul02,200,105,50,12	monster	Driverless Courser	31576,6,15000,10000
+a4_soul02,225,250,35,22	monster	Pale Keener	31577,14,15000,15000
+a4_soul02,140,250,20,35	monster	Pale Keener	31577,6,15000,15000
+a4_soul02,0,0	boss_monster	The Toll-Taker	31578,1,1200000,300000
+
+// The Listening Shore (148-151), where a long fight wakes the sleepers in the sand (soulfall.txt). Sandsworn Blades and
+// Deaf Drowned are everywhere. Sandsworn Archers shoot Double Strafe in the northwest and the south;
+// Bone Anglers keep to the west and southeast water; and Breaker Brutes to three stretches of open sand. Captain Hark
+// waits under it.
+a4_soul03,0,0	monster	Sandsworn Blade	31579,45
+a4_soul03,0,0	monster	Deaf Drowned	31581,40
+a4_soul03,110,235,40,25	monster	Sandsworn Archer	31580,10,15000,15000
+a4_soul03,170,105,60,25	monster	Sandsworn Archer	31580,8,15000,15000
+a4_soul03,90,180,20,40	monster	Bone Angler	31582,10,12000,8000
+a4_soul03,245,75,25,30	monster	Bone Angler	31582,8,12000,8000
+a4_soul03,172,182,20,18	monster	Breaker Brute	31583,6,20000,10000
+a4_soul03,95,95,25,20	monster	Breaker Brute	31583,6,20000,10000
+a4_soul03,240,110,20,20	monster	Breaker Brute	31583,4,25000,10000
+a4_soul03,0,0	boss_monster	Captain Hark	31584,1,1200000,300000
+
 //===== Areas ================================================
 // Act 4's areas and waypoints, for the area banners and waypoints in acts.txt.
 
@@ -263,16 +336,20 @@ a4_dun04,110,165,10,5	boss_monster	Pale King	31033,1,300000,150000
 
 OnInit:
 	setarray $@A4Maps$, "a4_camp", "a4_fild01", "a4_fild02", "a4_shore", "a4_abbey01", "a4_abbey02", "a4_dun01",
-		"a4_fire01", "a4_fire02", "a4_dun02", "a4_dun03", "a4_dun04";
+		"a4_fire01", "a4_fire02", "a4_dun02", "a4_dun03", "a4_dun04", "a4_soul01", "a4_soul02", "a4_soul03";
 	setarray $@A4Names$, "Lanternhold", "Gallows Heath", "Weeping Fields", "Nameless Shore", "Ashen Cathedral F1",
 		"Ashen Cathedral F2", "Damned City F1", "Burning Deep F1", "Burning Deep F2", "Damned City F2",
-		"Damned City F3", "Pale Throne";
-	setarray $@A4MinLevel, 0, 73, 75, 77, 78, 79, 80, 79, 81, 81, 82, 84;
-	setarray $@A4MaxLevel, 0, 76, 78, 80, 81, 82, 83, 82, 84, 84, 85, 86;
+		"Damned City F3", "Pale Throne", "Wakeful Heath", "Burdened Fields", "Listening Shore";
+	setarray $@A4MinLevel, 0, 73, 75, 77, 78, 79, 80, 79, 81, 81, 82, 84, 140, 144, 148;
+	setarray $@A4MaxLevel, 0, 76, 78, 80, 81, 82, 83, 82, 84, 84, 85, 86, 143, 147, 151;
+	// The quest a character must have finished to travel to an area, 0 for none (F_ActLocked in acts.txt): Soulfall opens
+	// with the Valkyrie Queen's.
+	setarray $@A4Unlock[12], 90404, 90404, 90404;
 	setarray $@A4WaypointMaps$, "a4_camp", "a4_fild01", "a4_fild02", "a4_shore", "a4_abbey01", "a4_abbey02",
-		"a4_dun01", "a4_fire01", "a4_fire02", "a4_dun02", "a4_dun03", "a4_dun04";
-	setarray $@A4WaypointX, 192, 376, 343, 255, 51, 149, 40, 126, 47, 203, 266, 33;
-	setarray $@A4WaypointY, 183, 235, 322, 215, 12, 11, 103, 68, 30, 34, 168, 270;
+		"a4_dun01", "a4_fire01", "a4_fire02", "a4_dun02", "a4_dun03", "a4_dun04", "a4_soul01", "a4_soul02",
+		"a4_soul03";
+	setarray $@A4WaypointX, 192, 376, 343, 255, 51, 149, 40, 126, 47, 203, 266, 33, 359, 343, 255;
+	setarray $@A4WaypointY, 183, 235, 322, 215, 12, 11, 103, 68, 30, 34, 168, 270, 266, 322, 215;
 	end;
 }
 
@@ -290,6 +367,9 @@ a4_fire02,49,40,4	duplicate(Waypoint)	Waypoint#308	1_JOURNEY_STONE_D,3,3
 a4_dun02,206,34,4	duplicate(Waypoint)	Waypoint#309	1_JOURNEY_STONE_D,3,3
 a4_dun03,266,171,4	duplicate(Waypoint)	Waypoint#310	1_JOURNEY_STONE_D,3,3
 a4_dun04,36,270,4	duplicate(Waypoint)	Waypoint#311	1_JOURNEY_STONE_D,3,3
+a4_soul01,354,270,4	duplicate(Waypoint)	Waypoint#312	1_JOURNEY_STONE_F,3,3
+a4_soul02,340,322,4	duplicate(Waypoint)	Waypoint#313	1_JOURNEY_STONE_F,3,3
+a4_soul03,250,216,4	duplicate(Waypoint)	Waypoint#314	1_JOURNEY_STONE_F,3,3
 
 //===== Lanternhold ==========================================
 // Every service Hunter's Rest has (starter_camp.txt and the files it names), in small groups around the waypoint: the

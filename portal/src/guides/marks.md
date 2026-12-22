@@ -113,6 +113,6 @@ The Star Atlas in the Guild Hall sells plain Waystones for 10 Marks per tier; se
 [Waystones guide](/guide/waystones).
 
 The Album Keeper sells card albums (see the [Album guide](/guide/album)), and a storage locker costs 250 Marks on the
-[Storage page](/storage?tab=new) or with `@locker`. After a character's first five Ascendancy resets, each one costs Marks
-(see the [Ascendancy guide](/guide/ascendancy)). The Refiners also sell Emberfall, Glassfall and Tidefall Tempering
-Stones once you've outgrown those areas (see the [Crafting guide](/guide/crafting)).
+[Storage page](/storage?tab=new) or with `@locker`. After a character's first five Ascendancy resets, each one costs
+Marks (see the [Ascendancy guide](/guide/ascendancy)). The Refiners also sell Emberfall, Glassfall, Tidefall and
+Soulfall Tempering Stones once you've outgrown those areas (see the [Crafting guide](/guide/crafting)).

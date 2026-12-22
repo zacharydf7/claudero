@@ -246,9 +246,9 @@ Refining is a second way to improve gear, and a sink for zeny and materials late
 
 Gear grows with the player instead of being replaced in each third-class band (PROGRESSION.md, Gear growth).
 
-- The Artisan, and the portal, take a worn item into Emberfall, Glassfall and Tidefall, one step at a time. A step raises
-  its base ATK, MATK and DEF and its affix ranges, and an Act or Celestial unique's own bonuses. db/gear_steps.yml holds
-  every number: the engine, the scripts, the portal and the calculator all read it.
+- The Artisan, and the portal, take a worn item into Emberfall, Glassfall, Tidefall and Soulfall, one step at a time. A
+  step raises its base ATK, MATK and DEF and its affix ranges, and an Act or Celestial unique's own bonuses.
+  db/gear_steps.yml holds every number: the engine, the scripts, the portal and the calculator all read it.
 - The item keeps its step in its enchant grade, whose official bonuses are switched off. Every item table already stores
   the grade, trades and storage keep it, and the client draws a badge for it, redrawn to show the band.
 - Refine, cards and bonuses stay, because the item is changed where it's worn and never made anew. A rolled value keeps
@@ -812,6 +812,25 @@ to the next, so a new player always knows where to go and never has to look up a
   give the Tidefall a region of its own after the Glassfall's. Vinehaven's instance guide opens Buwaya Cave and the
   Malangdo Culvert's hard service as Memory Instances for the same characters (INSTANCES.md), and their relics buy the
   Riverbed Jaw and the Wrathtide Treads.
+- Soulfall (#205) is Act 4's second part, for third classes at levels 140 to 160. The Valkyrie Queen chose which of the
+  dead went up and which went down, and since she fell nobody does. The Wakeful Heath (levels 140 to 143), the Burdened
+  Fields (144 to 147) and the Listening Shore (148 to 151) are Gallows Heath, the Weeping Fields and the Nameless Shore
+  with the dead piling up on them, under teal, mauve and amber light. A portal on Gallows Heath, north of the road from
+  Lanternhold, leads in for characters who have beaten the Valkyrie Queen (F_ActLocked, from $@A4Unlock). The spawns are
+  in act4.txt and everything the maps do is in npc/custom/soulfall.txt.
+- On the heath whatever is killed gets up again after 2.5 seconds, up to three times, hitting harder and worth more each time,
+  unless the last blow was Fire or Holy (UMOB_HITELEMENT) or it fell by one of six pyres (HeathRise). Elites stay down.
+  In the fields each kill hangs a soul on the killer and their party (SoulBurden): every ten are 6% more EXP and drops
+  and 5% more damage taken, they pay at three crossing stones, more for each the more there are, and they stay where
+  their carrier dies for 8 minutes. On the shore kills within 12 seconds of each other make a chain (ShoreEcho), and
+  every ten wake sleepers near the kill and are 4% more EXP and drops. All three pay Ferry Pennies, which the Ferryman of
+  the Dead trades for Gold Keys, Warding Seals and Soulfall Tempering Stones.
+- Their bosses answer to the same rules. Thrice-Hanged Jack gets up four times. The Toll-Taker waits out of sight until
+  somebody carries 40 souls, takes them two at a time and gives them back double when he dies. Captain Hark comes up at
+  100 kills in a row and can hardly be hurt by anybody without a chain. Each drops a Celestial unique of his own, whose
+  power comes from kills, and two of the third classes' uniques.
+- Soulfall's monsters each have a card and each map a three-card set (CARDS.md), a Tempering Stone of its own, and the
+  fourth re-forging step (db/gear_steps.yml), which is the last the enchant grade has room for.
 - Every act map is a clone of an official map with its own name, monsters and NPCs, so official content stays where
   it was and can be replaced piece by piece. deploy/maps.py builds the clones on the server and in the client.
 - Each area shows its name and recommended power when a player walks in.
@@ -1732,22 +1751,21 @@ in depth; a few starting points:
 - Card album (npc/custom/album.txt): where the Collector logs the cards found, the album takes them for good. The Album
   Keeper in each camp registers each card once per account and keeps it. Each field and named area of the five acts has
   a set of the cards its monsters drop, a dungeon's floors sharing one (37 sets, #97; npc/custom/album_sets.txt, written
-  by deploy/album/sets.py). Emberfall has two more and the Glassfall and the Tidefall three each, each under a heading of
-  its own and in no act (#164, #191, #205). A monster found
-  in several areas belongs to the first one players meet, and bosses' cards are a set's boss cards. All of a set's
-  regular cards give a small bonus and a title, and its boss cards raise the bonus by half.
-  Every set of an act full gives the act's title, a bigger bonus (EXP +5% and one or two more) and 100
-  Marks, and every act's the title Master Archivist and the Costume Spare Card at the Hatter. Cards found only in rifts
-  and Waystones are in no set. The Christmas set, made of the event's own cards, gives a bonus at half its regular
-  cards, a bigger one and a title at all of them, and a third with its boss cards; half of the first comes at a quarter
-  and half of the second at three quarters (#53), and it doubles its bonuses in December. Each card pays 2 Marks (5 for
-  a set's boss card or an MVP's card), each quarter and three-quarter stage 5, and the tiers 10, 40 and 20. Albums
-  started before #53 are paid their cards' and stages' Marks once, the next time their account visits an Album Keeper.
-  The album had 15 themed sets before #97: each account's first login after pays the new sets' stages, keeps the old
-  sets' titles it had earned, and pays any Legacy XP the new tiers add. Three spares of one set trade for any regular
-  card of that set the player picks, shown as missing or at its rank (#60, #97). Every card also counts toward +3%
-  damage against each element the album has a card of, +5% against a size at 10 of its cards, All stats +1 for every 5
-  MVP cards, and EXP and Item Find +1% for every 100 cards. Each card also gives a small bonus of its own
+  by deploy/album/sets.py). Emberfall has two more and the Glassfall, the Tidefall and Soulfall three each, each under a
+  heading of its own and in no act (#164, #191, #205). A monster found in several areas belongs to the first one players
+  meet, and bosses' cards are a set's boss cards. All of a set's regular cards give a small bonus and a title, and its
+  boss cards raise the bonus by half. Every set of an act full gives the act's title, a bigger bonus (EXP +5% and one or
+  two more) and 100 Marks, and every act's the title Master Archivist and the Costume Spare Card at the Hatter. Cards
+  found only in rifts and Waystones are in no set. The Christmas set, made of the event's own cards, gives a bonus at
+  half its regular cards, a bigger one and a title at all of them, and a third with its boss cards; half of the first
+  comes at a quarter and half of the second at three quarters (#53), and it doubles its bonuses in December. Each card
+  pays 2 Marks (5 for a set's boss card or an MVP's card), each quarter and three-quarter stage 5, and the tiers 10, 40
+  and 20. Albums started before #53 are paid their cards' and stages' Marks once, the next time their account visits an
+  Album Keeper. The album had 15 themed sets before #97: each account's first login after pays the new sets' stages,
+  keeps the old sets' titles it had earned, and pays any Legacy XP the new tiers add. Three spares of one set trade for
+  any regular card of that set the player picks, shown as missing or at its rank (#60, #97). Every card also counts
+  toward +3% damage against each element the album has a card of, +5% against a size at 10 of its cards, All stats +1
+  for every 5 MVP cards, and EXP and Item Find +1% for every 100 cards. Each card also gives a small bonus of its own
   (npc/custom/album_bonuses.txt, written by deploy/album/build.py): a tenth of what it does in a socket, rounded up so
   no card gives nothing, or a close match for what can't shrink, such as an auto-cast's element as magic damage.
   Drawbacks don't carry over. These add up by kind, and EXP and Item Find from them stop at +25% each. The Album

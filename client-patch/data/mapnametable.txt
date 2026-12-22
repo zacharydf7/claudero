@@ -1755,4 +1755,7 @@ a3_rift2_06.rsw#Memory Rift: Bifrost Bridge#
 a3_rift2_07.rsw#Memory Rift: Rockridge Mine#
 a3_rift2_08.rsw#Memory Rift: Varmundt's Mansion Garden#
 a3_rift2_09.rsw#Memory Rift: Varmundt's Great Bath#
+a4_soul01.rsw#Wakeful Heath#
+a4_soul02.rsw#Burdened Fields#
+a4_soul03.rsw#Listening Shore#
 // --- End of custom maps ---

@@ -1,0 +1,648 @@
+//===== Soulfall =============================================
+//= What happens in Soulfall (act4.txt), the underworld since the Valkyrie Queen fell (#205). She chose who goes up and
+//= who goes down; now nobody does, and the dead pile up. On the Wakeful Heath (a4_soul01) whatever is killed gets up
+//= again unless fire or holy light ends it (HeathRise). In the Burdened Fields (a4_soul02) the souls of the killed
+//= cling to their killer, who takes them to the river (SoulBurden). On the Listening Shore (a4_soul03) a fight that
+//= doesn't stop wakes the sleepers in the sand (ShoreEcho). Fire, the river and a long fight all pay in Ferry Pennies,
+//= which the Ferryman trades.
+//============================================================
+
+//===== Wakeful Heath ========================================
+// A monster killed on the heath is back on its feet .RiseIn milliseconds later, up to .Lives times, hitting harder and
+// worth more each time, unless the last blow was Fire or Holy or it fell within $@PyreRange cells of a burning pyre. One that
+// had already risen pays pennies when it's laid to rest that way. $@Risen<unit> is how many times a unit has risen, and
+// $@Rise... is the queue of the ones about to. Thrice-Hanged Jack gets up just the same.
+-	script	HeathRise	-1,{
+OnInit:
+	.Map$ = "a4_soul01";
+	setarray .Kinds, 31567, 31568, 31569, 31570, 31571;
+	$@HeathJack = 31572;
+	.Lives = 3;
+	.JackLives = 4;
+	.RiseIn = 2500;
+	.MostRisen = 30;	// on the map at once
+	$@PyreRange = 6;
+	// By how many times it has risen: its name, and the percent of its Max HP, of its ATK, and of its EXP and drops
+	setarray .Name$[1], "Risen ", "Gaunt ", "Undying ";
+	setarray .Hp[1], 70, 85, 100;
+	setarray .Atk[1], 105, 115, 130;
+	setarray .Exp[1], 105, 120, 140;
+	// The same for Jack, who drops less after his first life
+	.JackName$ = "Jack Again";
+	setarray .JackHp[1], 40, 45, 50, 55;
+	.JackExp = 40;
+	.JackDrops = 25;
+	initnpctimer;
+	end;
+
+OnTimer500:
+	initnpctimer;
+	if (!getarraysize($@RiseMob))
+		end;
+	.@now = gettimetick(0);
+	while (getarraysize($@RiseMob) && $@RiseAt[0] <= .@now) {
+		callsub S_Rise, $@RiseMob[0], $@RiseX[0], $@RiseY[0], $@RiseTime[0];
+		deletearray $@RiseMob[0], 1;
+		deletearray $@RiseX[0], 1;
+		deletearray $@RiseY[0], 1;
+		deletearray $@RiseTime[0], 1;
+		deletearray $@RiseAt[0], 1;
+	}
+	end;
+
+// OnKilled: $@HeathMob, which had risen $@HeathTime times, was killed at $@HeathX, $@HeathY without being laid to rest.
+OnKilled:
+	.@jack = $@HeathMob == $@HeathJack;
+	if (!.@jack && inarray(.Kinds, $@HeathMob) < 0)
+		end;
+	if ($@HeathTime >= (.@jack ? .JackLives : .Lives))
+		end;
+	if (!.@jack && callsub(S_Risen) + getarraysize($@RiseMob) >= .MostRisen)
+		end;
+	.@n = getarraysize($@RiseMob);
+	$@RiseMob[.@n] = $@HeathMob;
+	$@RiseX[.@n] = $@HeathX;
+	$@RiseY[.@n] = $@HeathY;
+	$@RiseTime[.@n] = $@HeathTime + 1;
+	$@RiseAt[.@n] = gettimetick(0) + .RiseIn;
+	end;
+
+// S_Risen: how many risen ones are up, forgetting those that aren't.
+S_Risen:
+	for (.@i = getarraysize(.Up) - 1; .@i >= 0; .@i--)
+		if (!unitexists(.Up[.@i]))
+			deletearray .Up[.@i], 1;
+	return getarraysize(.Up);
+
+// S_Rise <monster>, <x>, <y>, <times>: it gets up again.
+S_Rise:
+	.@id = getarg(0);
+	.@time = getarg(3);
+	.@jack = .@id == $@HeathJack;
+	monster .Map$, getarg(1), getarg(2), .@jack ? .JackName$ : .Name$[.@time] + getmonsterinfo(.@id, MOB_NAME), .@id, 1;
+	.@gid = $@mobid[0];
+	if (!.@gid)
+		return;
+	setd "$@Risen" + .@gid, .@time;
+	.Up[getarraysize(.Up)] = .@gid;
+	.@hp = getmonsterinfo(.@id, MOB_MAXHP) / 100 * (.@jack ? .JackHp[.@time] : .Hp[.@time]);
+	setunitdata .@gid, UMOB_MAXHP, .@hp;
+	setunitdata .@gid, UMOB_HP, .@hp;
+	.@atk = .Atk[.@jack ? 1 : .@time];
+	setunitdata .@gid, UMOB_ATKMIN, getmonsterinfo(.@id, MOB_ATKMIN) * .@atk / 100;
+	setunitdata .@gid, UMOB_ATKMAX, getmonsterinfo(.@id, MOB_ATKMAX) * .@atk / 100;
+	setunitdata .@gid, UMOB_EXPRATE, .@jack ? .JackExp : .Exp[.@time];
+	setunitdata .@gid, UMOB_DROPRATE, .@jack ? .JackDrops : .Exp[.@time];
+	movenpc "#heathrise", getarg(1), getarg(2);
+	specialeffect EF_DARKCASTING, AREA, "#heathrise";
+	if (.@jack)
+		mapannounce .Map$, "Thrice-Hanged Jack straightens his neck and gets up again. Fire or holy light would hold him.",
+			bc_map, 0xFFCC66;
+	return;
+}
+a4_soul01,1,1,0	script	#heathrise	HIDDEN_NPC,{
+	end;
+}
+
+// The pyres, where whatever falls is burned. $@PyreX and $@PyreY are where they are.
+-	script	HeathPyre	-1,{
+	dispbottom "Somebody keeps these lit. Whatever falls within six steps of the fire stays down.", 0xFFCC66;
+	end;
+
+OnInit:
+	if (strnpcinfo(2) != "") {
+		.@k = atoi(replacestr(strnpcinfo(2), "py", ""));
+		getmapxy .@m$, $@PyreX[.@k], $@PyreY[.@k], BL_NPC, strnpcinfo(3);
+	}
+	end;
+}
+a4_soul01,335,235,0	duplicate(HeathPyre)	Pyre#py0	4_BONFIRE
+a4_soul01,250,205,0	duplicate(HeathPyre)	Pyre#py1	4_BONFIRE
+a4_soul01,140,235,0	duplicate(HeathPyre)	Pyre#py2	4_BONFIRE
+a4_soul01,63,254,0	duplicate(HeathPyre)	Pyre#py3	4_BONFIRE
+a4_soul01,118,125,0	duplicate(HeathPyre)	Pyre#py4	4_BONFIRE
+a4_soul01,50,165,0	duplicate(HeathPyre)	Pyre#py5	4_BONFIRE
+
+// F_HeathKill <monster>, <x>, <y>, <elite>, <account ids>, <count>: a kill on the heath. Elites stay down.
+function	script	F_HeathKill	{
+	.@risen$ = "$@Risen" + killedgid;
+	.@time = getd(.@risen$);
+	setd .@risen$, 0;
+	if (getarg(3) || !getarg(1))
+		return;
+	getunitdata killedgid, .@unit;
+	.@rest = .@unit[UMOB_HITELEMENT] == Ele_Fire || .@unit[UMOB_HITELEMENT] == Ele_Holy;
+	for (.@k = 0; .@k < getarraysize($@PyreX) && !.@rest; .@k++)
+		.@rest = distance(getarg(1), getarg(2), $@PyreX[.@k], $@PyreY[.@k]) <= $@PyreRange;
+	if (!.@rest) {
+		$@HeathMob = getarg(0);
+		$@HeathX = getarg(1);
+		$@HeathY = getarg(2);
+		$@HeathTime = .@time;
+		donpcevent "HeathRise::OnKilled";
+		return;
+	}
+	if (!.@time)
+		return;
+	// 1 for the first life 4 times out of 10, then 1 and 2; Jack pays 4 for each
+	if (getarg(0) == $@HeathJack)
+		.@pennies = 4 * .@time;
+	else
+		.@pennies = .@time == 1 ? rand(10) < 4 : .@time - 1;
+	if (!.@pennies)
+		return;
+	copyarray .@aids, getarg(4), getarg(5);
+	for (.@i = 0; .@i < getarg(5); .@i++) {
+		attachrid .@aids[.@i];
+		getitem 60534, .@pennies;
+	}
+	return;
+}
+
+//===== Burdened Fields ======================================
+// Each kill hangs a soul on the killer and their party (@Souls, an elite three), up to $@SoulMost. Every ten are 6% more EXP
+// and drops, and 5% more damage taken (OnPCStatCalcEvent below). Laid down at one of the crossing stones they pay EXP
+// and pennies, more for each the more there are. Dying drops them where it happened for .WaitFor seconds, and leaving
+// the fields loses them. The Toll-Taker comes for whoever carries .TollAt or more, and takes them back a few at a time;
+// what he took makes him drop more, and comes back double with his death. The same script keeps the shore's chains,
+// since both are something a player carries only as long as they stay.
+-	script	SoulBurden	-1,{
+OnInit:
+	.Map$ = "a4_soul02";
+	$@SoulMost = 50;
+	.TollAt = 40;
+	.WaitFor = 480;
+	.TollDrops = 2;	// percent more drops for each soul he took
+	.TollQuits = 90;	// seconds without anybody to hunt before he goes back under
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	.Now = gettimetick(2);
+	for (.@i = getarraysize($@Laden) - 1; .@i >= 0; .@i--)
+		if (callsub(S_Look, $@Laden[.@i]))
+			deletearray $@Laden[.@i], 1;
+	if (getmapusers(.Map$))
+		callsub S_Toll;
+	end;
+
+// S_Look <account>: whether the player isn't carrying anything any more. Loses what doesn't come along to another map,
+// and gives back the souls of one who has found where they fell.
+S_Look:
+	if (!attachrid(getarg(0))) {
+		// Logged out: a chain's sleepers lie down again
+		$@EchoWho = getarg(0);
+		donpcevent "ShoreEcho::OnBroken";
+		return true;
+	}
+	.@map$ = strcharinfo(3);
+	if (@Souls && .@map$ != .Map$) {
+		@Souls = 0;
+		recalculatestat;
+		dispbottom "The souls let go of you, and drift back to the fields.", 0xAACCEE;
+	}
+	if (@SoulsLost && .Now > @SoulsUntil) {
+		@SoulsLost = 0;
+		viewpoint 2, 0, 0, 40, 0xAACCEE;
+		dispbottom "The souls you dropped have wandered off.", 0xAACCEE;
+	}
+	if (@SoulsLost && .@map$ == .Map$ && !isdead()) {
+		getmapxy .@m$, .@x, .@y, BL_PC;
+		viewpoint 1, @SoulsX, @SoulsY, 40, 0xAACCEE;
+		if (distance(.@x, .@y, @SoulsX, @SoulsY) <= 4) {
+			@Souls = min(@Souls + @SoulsLost, 99);
+			@SoulsLost = 0;
+			viewpoint 2, 0, 0, 40, 0xAACCEE;
+			recalculatestat;
+			specialeffect2 EF_SOULLIGHT;
+			dispbottom "Your souls were waiting for you. You're carrying " + @Souls + ".", 0xAACCEE;
+		}
+	}
+	if (@Chain && (.@map$ != "a4_soul03" || gettimetick(0) > @ChainEnds))
+		callfunc "F_ChainEnd";
+	.@done = !@Souls && !@SoulsLost && !@Chain;
+	detachrid;
+	return .@done;
+
+// S_Toll: the Toll-Taker waits out of sight until somebody carries enough, then hunts whoever carries the most.
+S_Toll:
+	.@boss = callfunc("F_Boss", .Map$, 31578);
+	if (.@boss) {
+		if (.@boss == $@TombSummon[31578])
+			return;
+		getunitdata .@boss, .@mob;
+	}
+	if (.@mob[UMOB_HP] <= 0) {
+		.Up = .Under = 0;
+		return;
+	}
+	copyarray .@aids, $@Laden, getarraysize($@Laden);
+	for (.@i = 0; .@i < getarraysize(.@aids); .@i++) {
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		if (strcharinfo(3) == .Map$ && !isdead() && @Souls > .@most) {
+			.@most = @Souls;
+			.@who = .@aids[.@i];
+			.@name$ = strcharinfo(0);
+			getmapxy .@m$, .@x, .@y, BL_PC;
+		}
+		detachrid;
+	}
+	if (.Up != .@boss) {
+		if (.@most < .TollAt) {
+			if (.Under != .@boss) {
+				callfunc "F_BossHide", .@boss, .Map$, 155, 104;
+				.Under = .@boss;
+			}
+			return;
+		}
+		callfunc "F_BossRise", .@boss, .Map$, .@x, .@y, "#tollboss";
+		unitattack .@boss, .@who;
+		.Up = .@boss;
+		.Under = 0;
+		$@TollTaken = 0;
+		.Idle = 0;
+		mapannounce .Map$, "That's a heavy load, " + .@name$ + ". The Toll-Taker has come to weigh it.", bc_map, 0xAACCEE;
+		return;
+	}
+	if (!.@mob[UMOB_TARGETID]) {
+		if (.@who && .@most >= 10)
+			unitattack .@boss, .@who;
+		if (++.Idle < .TollQuits)
+			return;
+		.Up = $@TollTaken = 0;
+		setunitdata .@boss, UMOB_HP, .@mob[UMOB_MAXHP];
+		setunitdata .@boss, UMOB_DROPRATE, 100;
+		mapannounce .Map$, "With nobody left to weigh, the Toll-Taker folds up his scales and goes.", bc_map, 0xAACCEE;
+		return;
+	}
+	.Idle = 0;
+	if (!attachrid(.@mob[UMOB_TARGETID]))
+		return;
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	if (@Souls && distance(.@x, .@y, .@mob[UMOB_X], .@mob[UMOB_Y]) <= 3) {
+		.@tens = @Souls / 10;
+		.@took = min(@Souls, 2);
+		@Souls -= .@took;
+		$@TollTaken += .@took;
+		if (@Souls / 10 != .@tens) {
+			recalculatestat;
+			dispbottom "The Toll-Taker has had " + $@TollTaken + " of your souls. You're down to " + @Souls + ".", 0xAACCEE;
+		}
+		setunitdata .@boss, UMOB_DROPRATE, 100 + .TollDrops * $@TollTaken;
+	}
+	detachrid;
+	return;
+
+OnPCDieEvent:
+	if (strcharinfo(3) != "a4_soul02" || !@Souls)
+		end;
+	getmapxy .@m$, @SoulsX, @SoulsY, BL_PC;
+	@SoulsLost = @Souls;
+	@SoulsUntil = gettimetick(2) + .WaitFor;
+	@Souls = 0;
+	recalculatestat;
+	dispbottom "Your " + @SoulsLost + " souls stay where you fell. They'll wait " + (.WaitFor / 60) +
+		" minutes for you to come back; your mini-map marks the spot.", 0xAACCEE;
+	end;
+
+// Runs without an NPC, so it can't read this one's variables. The fields' souls and the shore's chain.
+OnPCStatCalcEvent:
+	if (@Souls >= 10) {
+		.@tens = min(@Souls, $@SoulMost) / 10;
+		bonus2 bExpAddRace, RC_All, 6 * .@tens;
+		bonus2 bDropAddRace, RC_All, 6 * .@tens;
+		bonus2 bSubRace, RC_All, -5 * .@tens;
+	}
+	if (@Chain >= 10) {
+		.@tens = min(@Chain, 100) / 10;
+		bonus2 bExpAddRace, RC_All, 4 * .@tens;
+		bonus2 bDropAddRace, RC_All, 4 * .@tens;
+	}
+	end;
+}
+a4_soul02,1,1,0	script	#tollboss	HIDDEN_NPC,{
+	end;
+}
+
+// F_Laden: the attached player is carrying something SoulBurden has to look after.
+function	script	F_Laden	{
+	.@aid = getcharid(3);
+	if (inarray($@Laden, .@aid) < 0)
+		$@Laden[getarraysize($@Laden)] = .@aid;
+	return;
+}
+
+// F_FieldsKill <monster>, <x>, <y>, <elite>, <account ids>, <count>: a kill in the fields.
+function	script	F_FieldsKill	{
+	.@souls = getarg(3) == 1 ? 3 : 1;
+	if (getarg(0) == 31578) {
+		.@souls = 2 * $@TollTaken;
+		$@TollTaken = 0;
+		if (.@souls)
+			mapannounce "a4_soul02", "The Toll-Taker's scales tip over, and " + .@souls + " souls come loose!", bc_map,
+				0xAACCEE;
+	}
+	copyarray .@aids, getarg(4), getarg(5);
+	for (.@i = 0; .@i < getarg(5); .@i++) {
+		attachrid .@aids[.@i];
+		.@had = @Souls;
+		@Souls = max(@Souls, min(@Souls + .@souls, getarg(0) == 31578 ? 99 : $@SoulMost));
+		if (@Souls == .@had)
+			continue;
+		callfunc "F_Laden";
+		if (@Souls / 10 == .@had / 10)
+			continue;
+		recalculatestat;
+		dispbottom "You're carrying " + @Souls + " souls" + (@Souls >= $@SoulMost ? ", and can't take any more" : "") +
+			". Crossing stones by the water will take them off you.", 0xAACCEE;
+	}
+	return;
+}
+
+// The crossing stones, where souls are laid down.
+-	script	CrossingStone	-1,{
+	mes "[Crossing Stone]";
+	mes "^777777The stone's worn into a seat. This is where they wait for the boat.^000000";
+	if (!@Souls) {
+		mes "^777777Every kill in these fields leaves a soul hanging on you. Bring them here: the more you lay down at " +
+			"once, the more each one is worth.^000000";
+		close;
+	}
+	.@each = 100 + 2 * min(@Souls, $@SoulMost);
+	mes "You're carrying ^0000FF" + @Souls + " souls^000000. Laid down now, each pays ^0000FF" + .@each +
+		"%^000000 of the usual EXP and pennies.";
+	next;
+	if (select("Lay them down:Keep carrying them") == 2)
+		close;
+	if (!@Souls)
+		close;
+	if (!checkweight(60534, 1)) {
+		mes "[Crossing Stone]";
+		mes "^777777You couldn't carry what they'd leave you.^000000";
+		close;
+	}
+	.@n = @Souls;
+	.@each = 100 + 2 * min(.@n, $@SoulMost);
+	@Souls = 0;
+	recalculatestat;
+	close2;
+	getexp .@n * 5200 * .@each / 100, .@n * 6700 * .@each / 100;
+	.@pennies = .@n * .@each / 500;
+	if (.@pennies)
+		getitem 60534, .@pennies;
+	specialeffect2 EF_SOULLIGHT;
+	soundeffect "se_prtchbell_02.wav", 0;
+	dispbottom .@n + " souls step off you, one by one, and sit down to wait for the boat.", 0xAACCEE;
+	end;
+}
+a4_soul02,313,259,4	duplicate(CrossingStone)	Crossing Stone#0	4_RUNESTONE
+a4_soul02,100,190,4	duplicate(CrossingStone)	Crossing Stone#1	4_RUNESTONE
+a4_soul02,192,50,4	duplicate(CrossingStone)	Crossing Stone#2	4_RUNESTONE
+
+//===== Listening Shore ======================================
+// A kill within .Beat milliseconds of the last keeps a player's chain going (@Chain, until @ChainEnds; party members
+// share each other's kills). Every ten in a row wake sleepers under the sand near the kill, and are 4% more EXP and
+// drops. When it breaks, its sleepers lie back down and it pays pennies. A hundred in a row bring up Captain Hark, who
+// can hardly be hurt by anybody without a chain, and whose crew keeps one going.
+-	script	ShoreEcho	-1,{
+OnInit:
+	.Map$ = "a4_soul03";
+	$@ChainBeat = 12000;
+	setarray .Sleepers, 31579, 31581, 31581, 31582;
+	.SleeperGives = 60;	// percent of a sleeper's EXP and drops
+	.HarkAt = 100;
+	.HarkLeast = 25;	// percent of the damage Hark takes with no chain, and what one of 100 or more adds
+	.HarkChain = 100;
+	.CrewEvery = 10;
+	.HarkQuits = 90;
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	if (getmapusers(.Map$))
+		callsub S_Hark;
+	end;
+
+// OnTen: $@EchoWho has $@EchoChain in a row, the last at $@EchoX, $@EchoY.
+OnTen:
+	.@n = min(3 + $@EchoChain / 20, 8);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		areamonster .Map$, $@EchoX - 5, $@EchoY - 5, $@EchoX + 5, $@EchoY + 5, "--ja--",
+			.Sleepers[rand(getarraysize(.Sleepers))], 1;
+		.@gid = $@mobid[0];
+		if (!.@gid)
+			continue;
+		setunitdata .@gid, UMOB_EXPRATE, .SleeperGives;
+		setunitdata .@gid, UMOB_DROPRATE, .SleeperGives;
+		unitattack .@gid, $@EchoWho;
+		.@k = getarraysize(.Awake);
+		.Awake[.@k] = .@gid;
+		.For[.@k] = $@EchoWho;
+	}
+	movenpc "#shoreecho", $@EchoX, $@EchoY;
+	specialeffect EF_HEAVENSDRIVE, AREA, "#shoreecho";
+	if ($@EchoChain >= .HarkAt && !.Up)
+		.Called = $@EchoWho;
+	end;
+
+// OnBroken: $@EchoWho's chain is over, and its sleepers lie down again.
+OnBroken:
+	for (.@i = getarraysize(.Awake) - 1; .@i >= 0; .@i--) {
+		if (unitexists(.Awake[.@i])) {
+			if (.For[.@i] != $@EchoWho)
+				continue;
+			removemonster .Awake[.@i];
+		}
+		deletearray .Awake[.@i], 1;
+		deletearray .For[.@i], 1;
+	}
+	end;
+
+// S_Hark: Captain Hark lies under the sand until somebody's chain calls him.
+S_Hark:
+	.@boss = callfunc("F_Boss", .Map$, 31584);
+	if (.@boss) {
+		if (.@boss == $@TombSummon[31584])
+			return;
+		getunitdata .@boss, .@mob;
+	}
+	if (.@mob[UMOB_HP] <= 0) {
+		if (.Up)
+			callfunc "F_BroodLeft", .Up, true;
+		.Up = .Under = .Called = 0;
+		return;
+	}
+	if (.Up != .@boss) {
+		if (.Under != .@boss) {
+			callfunc "F_BossHide", .@boss, .Map$, 172, 170;
+			.Under = .@boss;
+		}
+		if (!.Called)
+			return;
+		.@who = .Called;
+		.Called = 0;
+		if (!attachrid(.@who))
+			return;
+		.@here = strcharinfo(3) == .Map$;
+		getmapxy .@m$, .@x, .@y, BL_PC;
+		detachrid;
+		if (!.@here)
+			return;
+		callfunc "F_BossRise", .@boss, .Map$, .@x, .@y, "#shoreecho";
+		unitattack .@boss, .@who;
+		.Up = .@boss;
+		.Under = .Idle = .Crew = 0;
+		mapannounce .Map$, "Something under the shore has been listening to all that. Captain Hark is on his feet!", bc_map,
+			0xEECC88;
+		return;
+	}
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		attachrid .@aids[.@i];
+		.@best = max(.@best, @Chain);
+		detachrid;
+	}
+	.@takes = .HarkLeast + min(.@best, 100) * .HarkChain / 100;
+	if (.@mob[UMOB_DAMAGETAKEN] != .@takes)
+		setunitdata .@boss, UMOB_DAMAGETAKEN, .@takes;
+	if (!.@mob[UMOB_TARGETID]) {
+		if (++.Idle < .HarkQuits)
+			return;
+		callfunc "F_BroodLeft", .@boss, true;
+		setunitdata .@boss, UMOB_HP, .@mob[UMOB_MAXHP];
+		.Up = 0;
+		mapannounce .Map$, "It's gone quiet, and Captain Hark lies down again.", bc_map, 0xEECC88;
+		return;
+	}
+	.Idle = 0;
+	if (++.Crew % .CrewEvery == 1 && callfunc("F_BroodLeft", .@boss) < 6)
+		callfunc "F_BroodCall", .@boss, .Map$, 31581, 3;
+	return;
+}
+a4_soul03,1,1,0	script	#shoreecho	HIDDEN_NPC,{
+	end;
+}
+
+// F_ShoreKill <monster>, <x>, <y>, <elite>, <account ids>, <count>: a kill on the shore.
+function	script	F_ShoreKill	{
+	copyarray .@aids, getarg(4), getarg(5);
+	.@now = gettimetick(0);
+	for (.@i = 0; .@i < getarg(5); .@i++) {
+		attachrid .@aids[.@i];
+		if (@Chain && .@now > @ChainEnds)
+			callfunc "F_ChainEnd";
+		@Chain++;
+		@ChainEnds = .@now + $@ChainBeat;
+		callfunc "F_Laden";
+		if (@Chain % 10)
+			continue;
+		showscript @Chain + " in a row!", getcharid(3), SELF;
+		if (@Chain <= 100)
+			recalculatestat;
+		if (@Chain > .@most) {
+			.@most = @Chain;
+			.@who = .@aids[.@i];
+		}
+	}
+	if (!.@who)
+		return;
+	// One wave a kill, for the longest chain it brought to a ten
+	$@EchoWho = .@who;
+	$@EchoChain = .@most;
+	$@EchoX = getarg(1);
+	$@EchoY = getarg(2);
+	donpcevent "ShoreEcho::OnTen";
+	return;
+}
+
+// F_ChainEnd: the attached player's chain is over: its sleepers lie down, and a long one pays.
+function	script	F_ChainEnd	{
+	.@chain = @Chain;
+	@Chain = 0;
+	if (.@chain < 10)
+		return;
+	recalculatestat;
+	$@EchoWho = getcharid(3);
+	donpcevent "ShoreEcho::OnBroken";
+	.@pennies = strcharinfo(3) == "a4_soul03" ? .@chain / 4 : 0;
+	if (.@pennies && !isdead())
+		getitem 60534, .@pennies;
+	dispbottom "It's quiet, and the shore goes back to sleep. That was " + .@chain + " in a row.", 0xEECC88;
+	return;
+}
+
+//===== All three ============================================
+// F_SoulKill (a kill hook, killhook.txt): what a kill does on each of the three.
+function	script	F_SoulKill	{
+	.@map$ = strcharinfo(3);
+	if (compare(.@map$, "a4_soul") == false)
+		return;
+	switch (atoi(charat(.@map$, 8))) {
+	case 1:
+		return callfunc("F_HeathKill", getarg(0), getarg(1), getarg(2), getarg(3), getarg(4), getarg(5));
+	case 2:
+		return callfunc("F_FieldsKill", getarg(0), getarg(1), getarg(2), getarg(3), getarg(4), getarg(5));
+	case 3:
+		return callfunc("F_ShoreKill", getarg(0), getarg(1), getarg(2), getarg(3), getarg(4), getarg(5));
+	}
+	return;
+}
+
+// The Ferryman, who crosses between the fields and the shore, and trades for the pennies the dead pay with.
+-	script	Soulfall Ferryman	-1,{
+	.@fields = strcharinfo(3) == "a4_soul02";
+	mes "[Ferryman of the Dead]";
+	mes .@fields ? "I used to take ten a night, all of them chosen. Now there's a line to the horizon, and nobody to " +
+		"tell me who's next." : "They came over with me, and nobody met them. So they lay down in the sand to wait. Mind the " +
+		"noise you make here.";
+	next;
+	switch (select((.@fields ? "Cross to the Listening Shore" : "Cross back to the Burdened Fields") +
+		":Trade Ferry Pennies:Not now")) {
+	case 1:
+		close2;
+		if (.@fields)
+			warp "a4_soul03", 255, 215;
+		else
+			warp "a4_soul02", 182, 57;
+		end;
+	case 2:
+		callsub S_Trade;
+		end;
+	}
+	close;
+
+S_Trade:
+	mes "[Ferryman of the Dead]";
+	mes "The dead pay in pennies, and I've nowhere to spend them. You might. You have ^0000FF" + F_Have(60534) +
+		"^000000, counting your storage.";
+	next;
+	for (.@i = 0; .@i < getarraysize(.Sells); .@i++)
+		.@menu$ += getitemname(.Sells[.@i]) + " - " + .Costs[.@i] + " pennies:";
+	.@k = select(.@menu$ + "Never mind") - 1;
+	if (.@k == getarraysize(.Sells))
+		close;
+	mes "[Ferryman of the Dead]";
+	if (F_Have(60534) < .Costs[.@k]) {
+		mes "You haven't got " + .Costs[.@k] + ". Put a few more of them to rest.";
+		close;
+	}
+	if (!checkweight(.Sells[.@k], 1)) {
+		mes "You're carrying too much already. The boat won't take it either.";
+		close;
+	}
+	F_Take(60534, .Costs[.@k]);
+	getitem .Sells[.@k], 1;
+	mes "Done. Don't lose it in the water.";
+	close;
+
+OnInit:
+	// What he sells, and for how many pennies
+	setarray .Sells, 60024, 60056, 60538;	// Gold Key, Warding Seal, Soulfall Tempering Stone
+	setarray .Costs, 60, 100, 120;
+	end;
+}
+a4_soul02,184,53,4	duplicate(Soulfall Ferryman)	Ferryman of the Dead#soul2	4_M_NFDEADMAN2
+a4_soul03,259,213,4	duplicate(Soulfall Ferryman)	Ferryman of the Dead#soul3	4_M_NFDEADMAN2

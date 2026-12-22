@@ -29,6 +29,7 @@ ITEMS = {
     60023: 'Treasure Chest', 60024: 'Treasure Chest',  # Silver and Gold Keys
     60036: 'Woods Hermit',  # Witching Hour Tokens
     60270: 'Card Album',  # Album Pages
+    60534: 'Ferryman of the Dead',  # Ferry Pennies
     **{catalyst: 'Artificer' for catalyst in [*range(60186, 60206), 60406, 60407]},
     **{shard: 'Artificer' for shard in numbers(script('marks.txt'), '.Shards')},
     **{stone: 'Refiner' for stone in numbers(script('refiner.txt'), '.Stones')},

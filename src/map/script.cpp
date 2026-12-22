@@ -6447,7 +6447,8 @@ BUILDIN_FUNC(copyarray)
 	count = script_getnum(st, 4);
 	if( count > SCRIPT_MAX_ARRAYSIZE - idx1 )
 		count = SCRIPT_MAX_ARRAYSIZE - idx1;
-	if( count <= 0 || (id1 == id2 && idx1 == idx2) )
+	// Custom: arrays of the same name in different scopes aren't the same array
+	if( count <= 0 || (id1 == id2 && idx1 == idx2 && reference_getref(data1) == reference_getref(data2)) )
 		return SCRIPT_CMD_SUCCESS;// nothing to copy
 
 	if( id1 == id2 && idx1 > idx2 ){
@@ -19419,6 +19420,7 @@ BUILDIN_FUNC(getunitdata)
 			getunitdata_sub(UMOB_EXPRATE, md->exprate);
 			getunitdata_sub(UMOB_RESISTELE, md->resist_ele);
 			getunitdata_sub(UMOB_RESISTRATE, md->resist_rate);
+			getunitdata_sub(UMOB_HITELEMENT, md->hit_ele);
 			} break;
 
 		case BL_HOM: {

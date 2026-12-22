@@ -96,11 +96,13 @@ function	script	F_ClueNotes	{
 }
 
 // F_WhereNext: characters who have beaten the Valkyrie Queen (90404) get a quest log entry that says where the Glassfall
-// (97007) and the Tidefall (97008) are once they're the level for them, until the account has found their waypoints.
+// (97007), the Tidefall (97008) and Soulfall (97009) are once they're the level for them, until the account has found
+// their waypoints.
 function	script	F_WhereNext	{
 	.@beaten = checkquest(90404) == 2;
 	callfunc "F_ClueNotes", 97007, .@beaten && BaseLevel >= 112 && !(#A2Waypoints & 1 << 13);
 	callfunc "F_ClueNotes", 97008, .@beaten && BaseLevel >= 125 && !(#A3Waypoints & 1 << 14);
+	callfunc "F_ClueNotes", 97009, .@beaten && BaseLevel >= 140 && !(#A4Waypoints & 1 << 12);
 	return;
 }
 

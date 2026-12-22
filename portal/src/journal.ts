@@ -35,7 +35,7 @@ export interface Bestiary {
 export interface StarMap {
   map: string;
   name: string;
-  /** 1 to 5 for the acts, 6 for Lutie, 7 for Emberfall, 8 for the Glassfall and 9 for the Tidefall (the act areas a
+  /** 1 to 5 for the acts, 6 for Lutie, 7 for Emberfall, 8 for the Glassfall, 9 for the Tidefall and 10 for Soulfall (the act areas a
    * quest unlocks). */
   region: number;
   /** Kills for the Hunter star. */

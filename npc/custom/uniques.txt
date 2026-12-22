@@ -786,6 +786,23 @@ OnNPCKillEvent:
 	if (isequipped(61567)) {
 		callfunc "F_UniqueAreaCast", "MG_FROSTDIVER", 10, .@x, .@y, 3, 3 + 3 * callfunc("F_UniqueStep", 61567), killedgid;
 	}
+	// The Third Rope
+	if (isequipped(61578)) {
+		if (++@rope >= 60 - 20 * callfunc("F_UniqueStep", 61578)) {
+			@rope = 0;
+			sc_start SC_KAIZEL, 300000, 7;
+			specialeffect2 EF_KAIZEL;
+			dispbottom "The rope tightens. If you die in the next 5 minutes, you'll get up again.", 0xFFCC66;
+		}
+	}
+	// Toll-Taker's Shroud
+	if (isequipped(61579)) {
+		callfunc "F_UniqueCharge", 61579, 10 + 5 * callfunc("F_UniqueStep", 61579), 20, "Souls";
+	}
+	// Hark's Marching Boots
+	if (isequipped(61580)) {
+		callfunc "F_UniqueCharge", 61580, 10, 10 + 5 * callfunc("F_UniqueStep", 61580), "March";
+	}
 	// Tinderbox Pouch
 	if (isequipped(61193)) {
 		if (rand(100) < 25)

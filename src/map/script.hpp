@@ -514,6 +514,7 @@ enum unitdata_mobtypes {
 	UMOB_EXPRATE,
 	UMOB_RESISTELE,
 	UMOB_RESISTRATE,
+	UMOB_HITELEMENT,
 };
 
 enum unitdata_homuntypes {

@@ -4066,4 +4066,13 @@ a3_rift2_09.rsw#ba_bath.rsw#
 a3_rift2_09.gat#ba_bath.gat#
 a3_rift2_09.gnd#ba_bath.gnd#
 유저인터페이스\map\a3_rift2_09.bmp#유저인터페이스\map\ba_bath.bmp#
+a4_soul01.gat#nif_fild02.gat#
+a4_soul01.gnd#nif_fild02.gnd#
+유저인터페이스\map\a4_soul01.bmp#유저인터페이스\map\nif_fild02.bmp#
+a4_soul02.gat#nif_fild01.gat#
+a4_soul02.gnd#nif_fild01.gnd#
+유저인터페이스\map\a4_soul02.bmp#유저인터페이스\map\nif_fild01.bmp#
+a4_soul03.gat#nameless_n.gat#
+a4_soul03.gnd#nameless_n.gnd#
+유저인터페이스\map\a4_soul03.bmp#유저인터페이스\map\nameless_n.bmp#
 // --- End of custom maps ---

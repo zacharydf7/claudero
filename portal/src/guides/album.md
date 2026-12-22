@@ -14,8 +14,8 @@ Each card pays 2 Marks, or 5 for a boss or MVP card.
 
 ## Sets
 
-Every place you hunt in the five acts, Emberfall, the Glassfall and the Tidefall has a set of the cards its monsters
-drop: 50 sets in all. A set pays Marks as you fill in its regular cards:
+Every place you hunt in the five acts, Emberfall, the Glassfall, the Tidefall and Soulfall has a set of the cards its
+monsters drop: 53 sets in all. A set pays Marks as you fill in its regular cards:
 
 - **A quarter:** 5 Marks.
 - **Half:** 10 Marks.
@@ -38,10 +38,11 @@ Fill every set of an act, and the album adds the act's title, a bonus and 100 Ma
 - **Act 4, Lightbringer:** EXP +5%, and 5% less damage from Demons and the Undead.
 - **Act 5, Skybreaker:** EXP +5%, and ATK and MATK +2%.
 
-Emberfall's two sets (Emberfall Road and Emberfall Hollow), the Glassfall's three (Glassrain Flats, the Glasstorm
-Wastes and the Sealed Tomb) and the Tidefall's three (the Rotmire Mangrove, the Stormtide Coast and the Coral Sanctum)
-each have a heading of their own after Act 5. They belong to no act: each gives its own title and bonus when
-full, but they don't count toward any act's title and bonus.
+Emberfall's two sets (Emberfall Road and Emberfall Hollow), the Glassfall's three (Glassrain Flats, the Glasstorm Wastes
+and the Sealed Tomb), the Tidefall's three (the Rotmire Mangrove, the Stormtide Coast and the Coral Sanctum) and
+Soulfall's three (the Wakeful Heath, the Burdened Fields and the Listening Shore) each have a heading of their own after
+Act 5. They belong to no act: each gives its own title and bonus when full, but they don't count toward any act's title
+and bonus.
 
 Fill every set in all five acts for the title Master Archivist, and the Hatter will sew you the Costume Spare Card for
 free.

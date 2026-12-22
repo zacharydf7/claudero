@@ -120,8 +120,9 @@ class BookTests(unittest.TestCase):
 
     def test_settings_should_match_the_album_script_and_the_guide_when_given_album_txt(self):
         album = (books.ROOT / 'npc/custom/album.txt').read_text(encoding='utf-8')
-        self.assertIn('setarray $@AlbBook, %d, %d, %d, %d;' % (books.PAGE, books.WORN, books.COLLECTOR, books.REGIONAL),
-                      album)
+        self.assertIn('setarray $@AlbBook, %d, %d, %d, %d, %d;' % (books.PAGE, books.WORN, books.COLLECTOR, books.REGIONAL,
+                                                                  books.REGIONAL_MORE), album)
+        self.assertIn('$@AlbBookRoom = %d;' % books.REGIONAL_ROOM, album)
         self.assertIn('$@AlbPages = %d;' % books.PAGES, album)
         prices = re.search(r'setarray \$@AlbBookMarks, (\d+), (\d+), (\d+);', album).groups()
         guide = ' '.join((books.ROOT / 'portal/src/guides/album.md').read_text(encoding='utf-8').split())

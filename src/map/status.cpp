@@ -2879,6 +2879,7 @@ int32 status_calc_mob_(mob_data* md, uint8 opt)
 		md->exprate = 100;
 		md->resist_ele = ELE_NEUTRAL;
 		md->resist_rate = 0;
+		md->hit_ele = ELE_NEUTRAL;
 		md->ud.group_id = md->db->group_id;
 	}
 

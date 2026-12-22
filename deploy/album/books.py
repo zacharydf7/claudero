@@ -28,7 +28,10 @@ _spec.loader.exec_module(sockets_build)
 ITEM_DB = ROOT / 'db/import/item_db.yml'
 ITEM_INFO = ROOT / 'client-patch/SystemEN/itemInfo_C.lua'
 OUT = ROOT / 'npc/custom/album_books.txt'
-PAGE, WORN, COLLECTOR, REGIONAL = 60270, 60271, 60272, 60280	# REGIONAL: the first area set's, then one per set
+PAGE, WORN, COLLECTOR = 60270, 60271, 60272
+# The first area set's Regional Album, then one per set. Other items have the IDs after the first REGIONAL_ROOM, so the
+# rest are numbered from REGIONAL_MORE on.
+REGIONAL, REGIONAL_ROOM, REGIONAL_MORE = 60280, 50, 62101
 WORN_LEVEL = 50
 PAGES = 10	# the pages a Worn Album takes (album.txt's $@AlbPages)
 DB_START = '\n  # Card albums: '
@@ -38,6 +41,11 @@ INFO_END = '\t-- End of card albums.\r\n'
 # The official items whose looks they borrow: the Worn Out Page, the Old Card Album and the Mystical Card Album.
 LOOKS = {PAGE: 1097, WORN: 616, COLLECTOR: 12246}
 PICK = 'If your album already holds the card, a second one is rolled and you keep the one you pick.'
+
+
+def regional(i):
+    """The ID of the Regional Album of the area set at place i, from 0."""
+    return REGIONAL + i if i < REGIONAL_ROOM else REGIONAL_MORE + i - REGIONAL_ROOM
 
 
 def items(names):
@@ -54,7 +62,7 @@ def items(names):
              'Opens into a random regular card your album is missing, from a set it has started, or as a Worn Album '
              'if there is none.'], LOOKS[COLLECTOR])]
     for i, name in enumerate(names):
-        out.append((REGIONAL + i, 'Album_' + re.sub(r'\W', '', name.title()), name + ' Album', 20,
+        out.append((regional(i), 'Album_' + re.sub(r'\W', '', name.title()), name + ' Album', 20,
                     'callfunc "F_AlbBook", 2, %d;' % (i + 1),
                     ['A card album from %s with one card still tucked inside.' % name,
                      'Opens into a random regular card from the %s set. %s' % (re.sub('^The ', '', name), PICK)],

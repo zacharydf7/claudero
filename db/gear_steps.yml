@@ -41,3 +41,11 @@ Body:
     Stats: 30
     Range: 50
     Bonus: 20
+  - Step: 4
+    Name: Soulfall
+    Level: 140
+    Stone: 60538
+    Stones: 6
+    Stats: 40
+    Range: 75
+    Bonus: 25

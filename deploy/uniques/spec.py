@@ -4620,6 +4620,34 @@ OnHour:
         ("When hit, an 8% chance to cast Storm Gust Lv 5 at the attacker, raising the sea god's wrath around it",
          'bonus3 bAutoSpellWhenHit,"WZ_STORMGUST",5,80 + 80 * (getrefine() >= 15);'),
     ], step='a 16% chance', exclusive=True),
+    # Soulfall's bosses, on the Wakeful Heath, in the Burdened Fields and on the Listening Shore (npc/custom/act4.txt)
+    Unique(61578, 'The Third Rope', 2611, 105, [], 'The first two broke. He was fond of this one.', [
+        ('All stats +8, ATK +8%, MATK +8%', 'bonus bAllStats,8; bonus bAtkRate,8; bonus bMatkRate,8;'),
+        ('Max HP +10%, 15% less damage from Undead attacks', 'bonus bMaxHPrate,10; bonus2 bSubEle,Ele_Undead,15;'),
+        ('Every 60 kills, the rope is around you for 5 minutes: if you die, you get up again with 70% of your HP '
+         '(Kaizel Lv 7)', None),
+    ], step='every 40 kills',
+        kill='''if (++@rope >= 60 - 20 * callfunc("F_UniqueStep", 61578)) {
+	@rope = 0;
+	sc_start SC_KAIZEL, 300000, 7;
+	specialeffect2 EF_KAIZEL;
+	dispbottom "The rope tightens. If you die in the next 5 minutes, you'll get up again.", 0xFFCC66;
+}''',
+        exclusive=True),
+    Unique(61579, "Toll-Taker's Shroud", 2501, 105, [], 'The hem is heavy with everybody he never let go of.', [
+        ('All stats +8, ATK +8%, MATK +8%', 'bonus bAllStats,8; bonus bAtkRate,8; bonus bMatkRate,8;'),
+        ('Each kill hangs a soul on the shroud for 20 seconds, stacking up to 10 times: ATK and MATK +1% each',
+         'bonus bAtkRate,@charge61579; bonus bMatkRate,@charge61579;'),
+        ('Max HP +8%', 'bonus bMaxHPrate,8;'),
+    ], step='stacks up to 15 times',
+        kill='callfunc "F_UniqueCharge", 61579, 10 + 5 * callfunc("F_UniqueStep", 61579), 20, "Souls";', exclusive=True),
+    Unique(61580, "Hark's Marching Boots", 2401, 105, [], 'They keep time by themselves. Try not to stop.', [
+        ('All stats +8, ATK +8%, MATK +8%', 'bonus bAllStats,8; bonus bAtkRate,8; bonus bMatkRate,8;'),
+        ('Each kill quickens the march for 10 seconds, stacking up to 10 times: ASPD +1% and after-cast delay -1% each',
+         'bonus bAspdRate,@charge61580; bonus bDelayrate,-@charge61580;'),
+        ('Movement speed +10%', 'bonus bSpeedRate,10;'),
+    ], step='lasts 15 seconds',
+        kill='callfunc "F_UniqueCharge", 61580, 10, 10 + 5 * callfunc("F_UniqueStep", 61580), "March";', exclusive=True),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),

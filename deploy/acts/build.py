@@ -76,7 +76,8 @@ AREA_SCRIPTS = {1: ('greenwood.txt', 'fallowfield.txt', 'mossgate.txt', 'spore_h
                     'wolfrun_hills.txt', 'adderstone.txt', 'mirefen.txt', 'hangmans_grove.txt', 'rotwood_den.txt', 'moonlit_hollows.txt',
                     'emberfall.txt'),
                 2: ('glassfall.txt',),
-                3: ('tidefall.txt',)}
+                3: ('tidefall.txt',),
+                4: ('soulfall.txt',)}
 
 
 def npcs(act):

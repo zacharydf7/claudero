@@ -1374,3 +1374,30 @@ Body:
           - Ambered_Delvers_Cloak
     Script: |
       bonus2 bAddRace,RC_Insect,10;
+  - Combos:
+      - Combo:
+          - Restless_Bones_Card
+          - Gallows_Warden_Card
+          - Cairn_Hound_Card
+    Script: |
+      bonus bMaxHPrate,6;
+      bonus2 bSubEle,Ele_Undead,10;
+      bonus2 bAddRace,RC_Undead,12;
+  - Combos:
+      - Combo:
+          - Clinging_Shade_Card
+          - Mourning_Imp_Card
+          - Driverless_Courser_Card
+    Script: |
+      bonus bMaxHPrate,6;
+      bonus2 bSubEle,Ele_Ghost,10;
+      bonus2 bAddRace,RC_Demon,12;
+  - Combos:
+      - Combo:
+          - Sandsworn_Blade_Card
+          - Sandsworn_Archer_Card
+          - Deaf_Drowned_Card
+    Script: |
+      bonus bMaxHPrate,6;
+      bonus2 bSubEle,Ele_Dark,10;
+      bonus2 bAddRace,RC_DemiHuman,12;
