@@ -28,7 +28,7 @@ sys.path.insert(0, str(ROOT / 'deploy'))
 from translation import translation_files  # noqa: E402
 
 from client import Client  # noqa: E402
-from maps import CLASSIC, RIFTS, rift_name  # noqa: E402
+from maps import BAND_RIFTS, CLASSIC, RIFTS, rift_name  # noqa: E402
 
 
 def _module(name, path):
@@ -82,18 +82,29 @@ def random_options(client):
             for option in yaml.safe_load(OPTION_DB.read_text(encoding='utf-8'))['Body']}
 
 
-def acts():
-    """Each act's areas ([map, name], in the order of their bits in #A<act>Reached) and waypoint maps (in the order of
-    their bits in #A<act>Waypoints), from the $@A<act> arrays its script (npc/custom/act<act>.txt) sets, and its Memory
-    Rift's maps in the order the weekly rotation works through them ($@RiftStart, $@RiftCount and $@RiftMaps$ in
-    npc/custom/rift_maps.txt), and which of those keep pre-renewal's monsters (deploy/maps.py's CLASSIC)."""
+def rift_pools():
+    """Each Memory Rift's maps in the order the weekly rotation works through them, by its key in deploy/maps.py's RIFTS
+    ($@RiftStart, $@RiftCount and $@RiftMaps$ in npc/custom/rift_maps.txt)."""
     rift_text = (ROOT / 'npc/custom/rift_maps.txt').read_text(encoding='utf-8')
     rift_maps = {int(i): m for i, m in re.findall(r'\$@RiftMaps\$\[(\d+)\] = "([^"]+)"', rift_text)}
 
     def rift_array(name):
         return [int(n) for n in re.search(r'setarray \$@%s\[1\],([\d,\s]+);' % name, rift_text)[1].split(',')]
-    rifts = {act: [rift_maps[i] for i in range(start, start + count)]
-             for act, (start, count) in enumerate(zip(rift_array('RiftStart'), rift_array('RiftCount'), strict=True), 1)}
+    return {pool: [rift_maps[i] for i in range(start, start + count)]
+            for pool, (start, count) in enumerate(zip(rift_array('RiftStart'), rift_array('RiftCount'), strict=True), 1)}
+
+
+def band_rifts():
+    """The third-class bands' Memory Rifts: each band's name and its rift's maps."""
+    pools = rift_pools()
+    return [{'name': name, 'rifts': pools[pool]} for pool, (_, name) in BAND_RIFTS.items()]
+
+
+def acts():
+    """Each act's areas ([map, name], in the order of their bits in #A<act>Reached) and waypoint maps (in the order of
+    their bits in #A<act>Waypoints), from the $@A<act> arrays its script (npc/custom/act<act>.txt) sets, and its Memory
+    Rift's maps, and which of those keep pre-renewal's monsters (deploy/maps.py's CLASSIC)."""
+    rifts = rift_pools()
     classic = {rift_name(act, i) for act, sources in RIFTS.items() for i, source in enumerate(sources)
                if source in CLASSIC}
     entries = []
@@ -284,7 +295,7 @@ def main():
         save(icon, 'class', class_id, written)
 
     database = {'items': entries, 'monsters': monsters, 'maps': places, 'options': random_options(client),
-                'mapNames': map_names, 'acts': acts(), 'riftWeekly': rift_weekly()}
+                'mapNames': map_names, 'acts': acts(), 'bandRifts': band_rifts(), 'riftWeekly': rift_weekly()}
     JSON_OUT.write_text(json.dumps(database, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8',
                         newline='\n')
     print('%d items, %d monsters, %d maps, %d pictures' % (len(entries), len(monsters), len(places),

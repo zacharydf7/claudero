@@ -6,7 +6,7 @@ import { indexDatabase } from "../src/database.ts";
 import { currentLootKeep, lootKeepArg, lootKeepChange, lootKeepList, MAX_LOOT_KEEP } from "../src/lootKeep.ts";
 import type { WebRequest } from "../src/store.ts";
 
-const DATABASE = indexDatabase({ items: [], monsters: [], maps: [], mapNames: {}, acts: [], riftWeekly: 10,
+const DATABASE = indexDatabase({ items: [], monsters: [], maps: [], mapNames: {}, acts: [], bandRifts: [], riftWeekly: 10,
   options: { 3: "STR +%d", 55: "ATK +%d%% against Undead monster", 98: "ATK +%d%% against Undead monster",
     466: "Cart Cannon damage +%d%%" } });
 const family = (name: string, options: number[]): AffixFamily =>

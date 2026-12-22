@@ -82,6 +82,7 @@ const DATABASE = indexDatabase({
   mapNames: { a1_camp: "Hunter's Rest" },
   acts: [{ act: 1, areas: [["a1_camp", "Hunter's Rest"], ["a1_fild01", "Greenwood Road"], ["a1_den", "Rotwood Den"]],
     waypoints: ["a1_camp", "a1_den"], rifts: ["a1_rift3"], classic: [] }],
+  bandRifts: [],
   riftWeekly: 10,
 });
 

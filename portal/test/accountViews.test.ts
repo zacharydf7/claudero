@@ -40,7 +40,7 @@ test("slotName_ShouldNameTheShadowSlot_WhenGivenShadowGear", () => {
 
 test("optionText_ShouldFillInTheValue_WhenGivenAPercentOption", () => {
   const database = indexDatabase({ items: [], monsters: [], maps: [], options: { 9: "MaxHP +%d%%" },
-    mapNames: {}, acts: [], riftWeekly: 10 });
+    mapNames: {}, acts: [], bandRifts: [], riftWeekly: 10 });
   assert.equal(optionText(database, 9, 12), "MaxHP +12%");
   assert.equal(optionText(database, 77, 3), "Bonus 77: 3");
 });

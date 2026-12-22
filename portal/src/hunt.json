@@ -959,9 +959,15 @@
        "name": "Memory Rift: Hunting Ground",
        "act": 2,
        "power": 3930
+      },
+      {
+       "map": "a3_rift2_07",
+       "name": "Memory Rift: Rockridge Mine",
+       "act": 3,
+       "power": 4111
       }
      ],
-     "total": 7
+     "total": 8
     }
    ]
   },
@@ -18368,9 +18374,21 @@
        "name": "Memory Rift: Manuk Field 3",
        "act": 5,
        "power": 5027
+      },
+      {
+       "map": "a3_rift2_03",
+       "name": "Memory Rift: Outskirts of Kamidal Mountain F1",
+       "act": 3,
+       "power": 5582
+      },
+      {
+       "map": "a3_rift2_04",
+       "name": "Memory Rift: Outskirts of Kamidal Mountain F2",
+       "act": 3,
+       "power": 5582
       }
      ],
-     "total": 2
+     "total": 4
     }
    ]
   },
@@ -18466,13 +18484,25 @@
        "power": 3142
       },
       {
+       "map": "a3_rift2_05",
+       "name": "Memory Rift: Bifrost Bridge",
+       "act": 3,
+       "power": 4090
+      },
+      {
+       "map": "a3_rift2_06",
+       "name": "Memory Rift: Bifrost Bridge",
+       "act": 3,
+       "power": 4090
+      },
+      {
        "map": "a5_rift006",
        "name": "Memory Rift: Splendide Field 3",
        "act": 5,
        "power": 4388
       }
      ],
-     "total": 2
+     "total": 4
     }
    ]
   },
@@ -18481,6 +18511,21 @@
    "name": "Centipede Card",
    "kind": "card",
    "monsters": [
+    {
+     "name": "Swift Centipede",
+     "level": 125,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_rift2_03",
+       "name": "Memory Rift: Outskirts of Kamidal Mountain F1",
+       "act": 3,
+       "power": 5582
+      }
+     ],
+     "total": 1
+    },
     {
      "name": "Centipede",
      "level": 125,
@@ -18504,9 +18549,21 @@
        "name": "Memory Rift: Manuk Field 3",
        "act": 5,
        "power": 5027
+      },
+      {
+       "map": "a3_rift2_03",
+       "name": "Memory Rift: Outskirts of Kamidal Mountain F1",
+       "act": 3,
+       "power": 5582
+      },
+      {
+       "map": "a3_rift2_04",
+       "name": "Memory Rift: Outskirts of Kamidal Mountain F2",
+       "act": 3,
+       "power": 5582
       }
      ],
-     "total": 3
+     "total": 5
     }
    ]
   },
@@ -18522,6 +18579,18 @@
      "boss": false,
      "places": [
       {
+       "map": "a3_rift2_05",
+       "name": "Memory Rift: Bifrost Bridge",
+       "act": 3,
+       "power": 4090
+      },
+      {
+       "map": "a3_rift2_06",
+       "name": "Memory Rift: Bifrost Bridge",
+       "act": 3,
+       "power": 4090
+      },
+      {
        "map": "a5_rift002",
        "name": "Memory Rift: Splendide Field 1",
        "act": 5,
@@ -18534,7 +18603,7 @@
        "power": 4388
       }
      ],
-     "total": 2
+     "total": 4
     }
    ]
   },
@@ -18591,9 +18660,21 @@
        "name": "Memory Rift: Manuk Field 1",
        "act": 4,
        "power": 3585
+      },
+      {
+       "map": "a3_rift2_03",
+       "name": "Memory Rift: Outskirts of Kamidal Mountain F1",
+       "act": 3,
+       "power": 5582
+      },
+      {
+       "map": "a3_rift2_04",
+       "name": "Memory Rift: Outskirts of Kamidal Mountain F2",
+       "act": 3,
+       "power": 5582
       }
      ],
-     "total": 1
+     "total": 3
     }
    ]
   },
@@ -18962,9 +19043,15 @@
        "name": "Memory Rift: Manuk Field 2",
        "act": 5,
        "power": 3299
+      },
+      {
+       "map": "a3_rift2_04",
+       "name": "Memory Rift: Outskirts of Kamidal Mountain F2",
+       "act": 3,
+       "power": 5582
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -19083,6 +19170,414 @@
       }
      ],
      "total": 1
+    }
+   ]
+  },
+  {
+   "id": 4505,
+   "name": "Scaraba Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Furious Rake Scaraba",
+     "level": 139,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_rift2_02",
+       "name": "Memory Rift: Scaraba Hole - Nightmare Mode",
+       "act": 3,
+       "power": 5768
+      }
+     ],
+     "total": 1
+    },
+    {
+     "name": "Swift Uni-horn Scaraba",
+     "level": 130,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_rift2_00",
+       "name": "Memory Rift: Kamidal Tunnel",
+       "act": 3,
+       "power": 5721
+      }
+     ],
+     "total": 1
+    },
+    {
+     "name": "Elusive Antler Scaraba",
+     "level": 136,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_rift2_01",
+       "name": "Memory Rift: Scaraba Hall",
+       "act": 3,
+       "power": 5225
+      }
+     ],
+     "total": 1
+    },
+    {
+     "name": "One-Horned Scaraba",
+     "level": 130,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_rift2_00",
+       "name": "Memory Rift: Kamidal Tunnel",
+       "act": 3,
+       "power": 5721
+      }
+     ],
+     "total": 1
+    },
+    {
+     "name": "Two-Horned Scaraba",
+     "level": 134,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_rift2_00",
+       "name": "Memory Rift: Kamidal Tunnel",
+       "act": 3,
+       "power": 5721
+      }
+     ],
+     "total": 1
+    },
+    {
+     "name": "Antler Scaraba",
+     "level": 136,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_rift2_01",
+       "name": "Memory Rift: Scaraba Hall",
+       "act": 3,
+       "power": 5225
+      }
+     ],
+     "total": 1
+    },
+    {
+     "name": "Rake Scaraba",
+     "level": 139,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_rift2_01",
+       "name": "Memory Rift: Scaraba Hall",
+       "act": 3,
+       "power": 5225
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 4506,
+   "name": "Dolomedes Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Dolomedes Ringleader",
+     "level": 132,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_rift2_04",
+       "name": "Memory Rift: Outskirts of Kamidal Mountain F2",
+       "act": 3,
+       "power": 5582
+      }
+     ],
+     "total": 1
+    },
+    {
+     "name": "Dolomedes",
+     "level": 132,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_rift2_03",
+       "name": "Memory Rift: Outskirts of Kamidal Mountain F1",
+       "act": 3,
+       "power": 5582
+      },
+      {
+       "map": "a3_rift2_04",
+       "name": "Memory Rift: Outskirts of Kamidal Mountain F2",
+       "act": 3,
+       "power": 5582
+      }
+     ],
+     "total": 2
+    }
+   ]
+  },
+  {
+   "id": 4507,
+   "name": "Queen Scaraba Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Scaraba Queen",
+     "level": 140,
+     "chance": 1.0,
+     "boss": true,
+     "places": [
+      {
+       "map": "a3_rift2_01",
+       "name": "Memory Rift: Scaraba Hall",
+       "act": 3,
+       "power": 5225
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 4508,
+   "name": "Gold Scaraba Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Gold One-Horn Scaraba",
+     "level": 130,
+     "chance": 0.1,
+     "boss": true,
+     "places": [
+      {
+       "map": "a3_rift2_02",
+       "name": "Memory Rift: Scaraba Hole - Nightmare Mode",
+       "act": 3,
+       "power": 5768
+      }
+     ],
+     "total": 1
+    },
+    {
+     "name": "Gold Two-Horn Scaraba",
+     "level": 134,
+     "chance": 0.1,
+     "boss": true,
+     "places": [
+      {
+       "map": "a3_rift2_02",
+       "name": "Memory Rift: Scaraba Hole - Nightmare Mode",
+       "act": 3,
+       "power": 5768
+      }
+     ],
+     "total": 1
+    },
+    {
+     "name": "Gold Antler Scaraba",
+     "level": 136,
+     "chance": 0.1,
+     "boss": true,
+     "places": [
+      {
+       "map": "a3_rift2_02",
+       "name": "Memory Rift: Scaraba Hole - Nightmare Mode",
+       "act": 3,
+       "power": 5768
+      }
+     ],
+     "total": 1
+    },
+    {
+     "name": "Gold Rake Scaraba",
+     "level": 139,
+     "chance": 0.1,
+     "boss": true,
+     "places": [
+      {
+       "map": "a3_rift2_02",
+       "name": "Memory Rift: Scaraba Hole - Nightmare Mode",
+       "act": 3,
+       "power": 5768
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 4509,
+   "name": "Gold Queen Scaraba Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Gold Queen Scaraba",
+     "level": 140,
+     "chance": 1.0,
+     "boss": true,
+     "places": [
+      {
+       "map": "a3_rift2_02",
+       "name": "Memory Rift: Scaraba Hole - Nightmare Mode",
+       "act": 3,
+       "power": 5768
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 4510,
+   "name": "Miming Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Miming Ringleader",
+     "level": 140,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_rift2_05",
+       "name": "Memory Rift: Bifrost Bridge",
+       "act": 3,
+       "power": 4090
+      }
+     ],
+     "total": 1
+    },
+    {
+     "name": "Miming",
+     "level": 140,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_rift2_05",
+       "name": "Memory Rift: Bifrost Bridge",
+       "act": 3,
+       "power": 4090
+      },
+      {
+       "map": "a3_rift2_06",
+       "name": "Memory Rift: Bifrost Bridge",
+       "act": 3,
+       "power": 4090
+      }
+     ],
+     "total": 2
+    }
+   ]
+  },
+  {
+   "id": 4511,
+   "name": "Little Fatum Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Furious Little Fatum",
+     "level": 142,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_rift2_06",
+       "name": "Memory Rift: Bifrost Bridge",
+       "act": 3,
+       "power": 4090
+      }
+     ],
+     "total": 1
+    },
+    {
+     "name": "Little Fatum",
+     "level": 142,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_rift2_05",
+       "name": "Memory Rift: Bifrost Bridge",
+       "act": 3,
+       "power": 4090
+      },
+      {
+       "map": "a3_rift2_06",
+       "name": "Memory Rift: Bifrost Bridge",
+       "act": 3,
+       "power": 4090
+      }
+     ],
+     "total": 2
+    }
+   ]
+  },
+  {
+   "id": 4513,
+   "name": "Angra Mantis Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Angra Mantis",
+     "level": 144,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_rift2_05",
+       "name": "Memory Rift: Bifrost Bridge",
+       "act": 3,
+       "power": 4090
+      },
+      {
+       "map": "a3_rift2_06",
+       "name": "Memory Rift: Bifrost Bridge",
+       "act": 3,
+       "power": 4090
+      }
+     ],
+     "total": 2
+    }
+   ]
+  },
+  {
+   "id": 4514,
+   "name": "Pom Spider Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Pom Spider",
+     "level": 145,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_rift2_05",
+       "name": "Memory Rift: Bifrost Bridge",
+       "act": 3,
+       "power": 4090
+      },
+      {
+       "map": "a3_rift2_06",
+       "name": "Memory Rift: Bifrost Bridge",
+       "act": 3,
+       "power": 4090
+      }
+     ],
+     "total": 2
     }
    ]
   },
@@ -19303,6 +19798,116 @@
        "name": "Memory Rift: Dremuci Forest",
        "act": 2,
        "power": 2380
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 27173,
+   "name": "Elite Shotgun Buffalo Bandit Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Elite Buffalo Bandit",
+     "level": 148,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_rift2_07",
+       "name": "Memory Rift: Rockridge Mine",
+       "act": 3,
+       "power": 4111
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 27174,
+   "name": "Elite Revolver Buffalo Bandit Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Elite Buffalo Bandit",
+     "level": 151,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_rift2_07",
+       "name": "Memory Rift: Rockridge Mine",
+       "act": 3,
+       "power": 4111
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 27175,
+   "name": "Elite Scimitar Buffalo Bandit Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Elite Buffalo Bandit",
+     "level": 152,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_rift2_07",
+       "name": "Memory Rift: Rockridge Mine",
+       "act": 3,
+       "power": 4111
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 27178,
+   "name": "Gaster Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Gaster",
+     "level": 141,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_rift2_07",
+       "name": "Memory Rift: Rockridge Mine",
+       "act": 3,
+       "power": 4111
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 27180,
+   "name": "Mechaspider Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Spider Chariot",
+     "level": 158,
+     "chance": 1.0,
+     "boss": true,
+     "places": [
+      {
+       "map": "a3_rift2_07",
+       "name": "Memory Rift: Rockridge Mine",
+       "act": 3,
+       "power": 4111
       }
      ],
      "total": 1
@@ -19801,7 +20406,7 @@
       "power": 949
      }
     ],
-    "total": 236
+    "total": 246
    },
    "marks": 350
   },
@@ -22033,7 +22638,7 @@
       "power": 949
      }
     ],
-    "total": 236
+    "total": 246
    },
    "marks": 350
   },
@@ -22095,7 +22700,7 @@
       "power": 1050
      }
     ],
-    "total": 220
+    "total": 230
    },
    "marks": 375
   },
@@ -22157,7 +22762,7 @@
       "power": 949
      }
     ],
-    "total": 236
+    "total": 246
    },
    "marks": 350
   },
@@ -22219,7 +22824,7 @@
       "power": 949
      }
     ],
-    "total": 236
+    "total": 246
    },
    "marks": 350
   },
@@ -22281,7 +22886,7 @@
       "power": 949
      }
     ],
-    "total": 236
+    "total": 246
    },
    "marks": 350
   },
@@ -22343,7 +22948,7 @@
       "power": 949
      }
     ],
-    "total": 236
+    "total": 246
    },
    "marks": 350
   },
@@ -22405,7 +23010,7 @@
       "power": 1125
      }
     ],
-    "total": 210
+    "total": 220
    },
    "marks": 400
   },
@@ -22467,7 +23072,7 @@
       "power": 949
      }
     ],
-    "total": 236
+    "total": 246
    },
    "marks": 350
   },
@@ -22529,7 +23134,7 @@
       "power": 1125
      }
     ],
-    "total": 210
+    "total": 220
    },
    "marks": 400
   },
@@ -22591,7 +23196,7 @@
       "power": 949
      }
     ],
-    "total": 236
+    "total": 246
    },
    "marks": 350
   },
@@ -22653,7 +23258,7 @@
       "power": 949
      }
     ],
-    "total": 236
+    "total": 246
    },
    "marks": 350
   },
@@ -22715,7 +23320,7 @@
       "power": 949
      }
     ],
-    "total": 236
+    "total": 246
    },
    "marks": 350
   },
@@ -22777,7 +23382,7 @@
       "power": 949
      }
     ],
-    "total": 236
+    "total": 246
    },
    "marks": 350
   },
@@ -22839,7 +23444,7 @@
       "power": 1050
      }
     ],
-    "total": 220
+    "total": 230
    },
    "marks": 375
   },
@@ -22901,7 +23506,7 @@
       "power": 1125
      }
     ],
-    "total": 210
+    "total": 220
    },
    "marks": 400
   },
@@ -22963,7 +23568,7 @@
       "power": 1125
      }
     ],
-    "total": 210
+    "total": 220
    },
    "marks": 400
   },
@@ -23025,7 +23630,7 @@
       "power": 1125
      }
     ],
-    "total": 210
+    "total": 220
    },
    "marks": 400
   },
@@ -23087,7 +23692,7 @@
       "power": 1377
      }
     ],
-    "total": 182
+    "total": 192
    },
    "marks": 450
   },
@@ -23149,7 +23754,7 @@
       "power": 949
      }
     ],
-    "total": 236
+    "total": 246
    },
    "marks": 350
   },
@@ -25009,7 +25614,7 @@
       "power": 949
      }
     ],
-    "total": 236
+    "total": 246
    },
    "marks": 350
   },
@@ -25071,7 +25676,7 @@
       "power": 949
      }
     ],
-    "total": 236
+    "total": 246
    },
    "marks": 350
   },
@@ -25133,7 +25738,7 @@
       "power": 949
      }
     ],
-    "total": 236
+    "total": 246
    },
    "marks": 350
   },
@@ -25195,7 +25800,7 @@
       "power": 1125
      }
     ],
-    "total": 210
+    "total": 220
    },
    "marks": 400
   },
@@ -27551,7 +28156,7 @@
       "power": 949
      }
     ],
-    "total": 236
+    "total": 246
    },
    "marks": 350
   },
@@ -27613,7 +28218,7 @@
       "power": 949
      }
     ],
-    "total": 236
+    "total": 246
    },
    "marks": 350
   },
@@ -28295,7 +28900,7 @@
       "power": 1225
      }
     ],
-    "total": 195
+    "total": 205
    },
    "marks": 425
   },
@@ -28357,7 +28962,7 @@
       "power": 1225
      }
     ],
-    "total": 195
+    "total": 205
    },
    "marks": 425
   },
@@ -28419,7 +29024,7 @@
       "power": 1225
      }
     ],
-    "total": 195
+    "total": 205
    },
    "marks": 425
   },
@@ -28481,7 +29086,7 @@
       "power": 1225
      }
     ],
-    "total": 195
+    "total": 205
    },
    "marks": 425
   },
@@ -28543,7 +29148,7 @@
       "power": 1225
      }
     ],
-    "total": 195
+    "total": 205
    },
    "marks": 425
   },
@@ -28605,7 +29210,7 @@
       "power": 1225
      }
     ],
-    "total": 195
+    "total": 205
    },
    "marks": 425
   },
@@ -28667,7 +29272,7 @@
       "power": 1225
      }
     ],
-    "total": 195
+    "total": 205
    },
    "marks": 425
   },
@@ -28729,7 +29334,7 @@
       "power": 1225
      }
     ],
-    "total": 195
+    "total": 205
    },
    "marks": 425
   },
@@ -28791,7 +29396,7 @@
       "power": 1225
      }
     ],
-    "total": 195
+    "total": 205
    },
    "marks": 425
   },
@@ -28853,7 +29458,7 @@
       "power": 1225
      }
     ],
-    "total": 195
+    "total": 205
    },
    "marks": 425
   },
@@ -28915,7 +29520,7 @@
       "power": 1225
      }
     ],
-    "total": 195
+    "total": 205
    },
    "marks": 425
   },
@@ -28977,7 +29582,7 @@
       "power": 1225
      }
     ],
-    "total": 195
+    "total": 205
    },
    "marks": 425
   },
@@ -29039,7 +29644,7 @@
       "power": 1225
      }
     ],
-    "total": 195
+    "total": 205
    },
    "marks": 425
   },
@@ -29101,7 +29706,7 @@
       "power": 1225
      }
     ],
-    "total": 195
+    "total": 205
    },
    "marks": 425
   },
@@ -29163,7 +29768,7 @@
       "power": 1225
      }
     ],
-    "total": 195
+    "total": 205
    },
    "marks": 425
   },
@@ -29225,7 +29830,7 @@
       "power": 1225
      }
     ],
-    "total": 195
+    "total": 205
    },
    "marks": 425
   },
@@ -30964,7 +31569,7 @@
       "power": 949
      }
     ],
-    "total": 236
+    "total": 246
    },
    "marks": 350
   },
@@ -31026,7 +31631,7 @@
       "power": 1050
      }
     ],
-    "total": 220
+    "total": 230
    },
    "marks": 375
   },
@@ -31088,7 +31693,7 @@
       "power": 1050
      }
     ],
-    "total": 214
+    "total": 224
    },
    "marks": 390
   },
@@ -31150,7 +31755,7 @@
       "power": 1159
      }
     ],
-    "total": 204
+    "total": 214
    },
    "marks": 410
   },
@@ -31212,7 +31817,7 @@
       "power": 1310
      }
     ],
-    "total": 191
+    "total": 201
    },
    "marks": 430
   },
@@ -31274,7 +31879,7 @@
       "power": 1377
      }
     ],
-    "total": 182
+    "total": 192
    },
    "marks": 450
   },
@@ -31336,7 +31941,7 @@
       "power": 1515
      }
     ],
-    "total": 152
+    "total": 162
    },
    "marks": 475
   },
@@ -31398,7 +32003,7 @@
       "power": 1726
      }
     ],
-    "total": 132
+    "total": 142
    },
    "marks": 500
   },
@@ -31460,7 +32065,7 @@
       "power": 1876
      }
     ],
-    "total": 112
+    "total": 122
    },
    "marks": 525
   },
@@ -38773,7 +39378,7 @@
       "power": 2162
      }
     ],
-    "total": 81
+    "total": 91
    },
    "marks": 525,
    "monsters": [
@@ -38852,7 +39457,7 @@
       "power": 2162
      }
     ],
-    "total": 81
+    "total": 91
    },
    "marks": 525,
    "monsters": [
@@ -38931,7 +39536,7 @@
       "power": 2162
      }
     ],
-    "total": 81
+    "total": 91
    },
    "marks": 525,
    "monsters": [
@@ -39010,7 +39615,7 @@
       "power": 2162
      }
     ],
-    "total": 81
+    "total": 91
    },
    "marks": 525,
    "monsters": [
@@ -39089,7 +39694,7 @@
       "power": 2162
      }
     ],
-    "total": 81
+    "total": 91
    },
    "marks": 525,
    "monsters": [
@@ -39168,7 +39773,7 @@
       "power": 2162
      }
     ],
-    "total": 81
+    "total": 91
    },
    "marks": 525,
    "monsters": [
@@ -39247,7 +39852,7 @@
       "power": 2162
      }
     ],
-    "total": 81
+    "total": 91
    },
    "marks": 525,
    "monsters": [
@@ -39326,7 +39931,7 @@
       "power": 2162
      }
     ],
-    "total": 81
+    "total": 91
    },
    "marks": 525,
    "monsters": [
@@ -39405,7 +40010,7 @@
       "power": 2162
      }
     ],
-    "total": 81
+    "total": 91
    },
    "marks": 525,
    "monsters": [
@@ -39484,7 +40089,7 @@
       "power": 2162
      }
     ],
-    "total": 81
+    "total": 91
    },
    "marks": 525,
    "monsters": [
@@ -39563,7 +40168,7 @@
       "power": 2162
      }
     ],
-    "total": 81
+    "total": 91
    },
    "marks": 525,
    "monsters": [
@@ -39642,7 +40247,7 @@
       "power": 2162
      }
     ],
-    "total": 81
+    "total": 91
    },
    "marks": 525,
    "monsters": [
@@ -39721,7 +40326,7 @@
       "power": 2162
      }
     ],
-    "total": 81
+    "total": 91
    },
    "marks": 525,
    "monsters": [
@@ -39800,7 +40405,7 @@
       "power": 2162
      }
     ],
-    "total": 81
+    "total": 91
    },
    "marks": 525,
    "monsters": [
@@ -39902,7 +40507,7 @@
       "power": 2162
      }
     ],
-    "total": 81
+    "total": 91
    },
    "marks": 525,
    "monsters": [
@@ -39981,7 +40586,7 @@
       "power": 2162
      }
     ],
-    "total": 81
+    "total": 91
    },
    "marks": 525,
    "monsters": [
@@ -40060,7 +40665,7 @@
       "power": 2162
      }
     ],
-    "total": 81
+    "total": 91
    },
    "marks": 525,
    "monsters": [
@@ -40139,7 +40744,7 @@
       "power": 2162
      }
     ],
-    "total": 81
+    "total": 91
    },
    "marks": 525,
    "monsters": [
@@ -40218,7 +40823,7 @@
       "power": 2162
      }
     ],
-    "total": 81
+    "total": 91
    },
    "marks": 525,
    "monsters": [
@@ -40297,7 +40902,7 @@
       "power": 2162
      }
     ],
-    "total": 81
+    "total": 91
    },
    "marks": 525,
    "monsters": [
@@ -40376,7 +40981,7 @@
       "power": 2162
      }
     ],
-    "total": 81
+    "total": 91
    },
    "marks": 525,
    "monsters": [
@@ -40455,7 +41060,7 @@
       "power": 2162
      }
     ],
-    "total": 81
+    "total": 91
    },
    "marks": 525,
    "monsters": [
@@ -40534,7 +41139,7 @@
       "power": 2162
      }
     ],
-    "total": 81
+    "total": 91
    },
    "marks": 525,
    "monsters": [
@@ -40613,7 +41218,7 @@
       "power": 2162
      }
     ],
-    "total": 81
+    "total": 91
    },
    "marks": 525,
    "monsters": [
@@ -40692,7 +41297,7 @@
       "power": 2162
      }
     ],
-    "total": 81
+    "total": 91
    },
    "marks": 525,
    "monsters": [
@@ -40771,7 +41376,7 @@
       "power": 2162
      }
     ],
-    "total": 81
+    "total": 91
    },
    "marks": 525,
    "monsters": [
@@ -40850,7 +41455,7 @@
       "power": 2162
      }
     ],
-    "total": 81
+    "total": 91
    },
    "marks": 525,
    "monsters": [
@@ -40929,7 +41534,7 @@
       "power": 2162
      }
     ],
-    "total": 81
+    "total": 91
    },
    "marks": 525,
    "monsters": [
@@ -41008,7 +41613,7 @@
       "power": 2162
      }
     ],
-    "total": 81
+    "total": 91
    },
    "marks": 525,
    "monsters": [
@@ -41087,7 +41692,7 @@
       "power": 2162
      }
     ],
-    "total": 81
+    "total": 91
    },
    "marks": 525,
    "monsters": [
@@ -41166,7 +41771,7 @@
       "power": 2162
      }
     ],
-    "total": 81
+    "total": 91
    },
    "marks": 525,
    "monsters": [
@@ -41245,7 +41850,7 @@
       "power": 2162
      }
     ],
-    "total": 81
+    "total": 91
    },
    "marks": 525,
    "monsters": [
@@ -41324,7 +41929,7 @@
       "power": 2162
      }
     ],
-    "total": 81
+    "total": 91
    },
    "marks": 525,
    "monsters": [
@@ -41403,7 +42008,7 @@
       "power": 2162
      }
     ],
-    "total": 81
+    "total": 91
    },
    "marks": 525,
    "monsters": [
@@ -41482,7 +42087,7 @@
       "power": 2162
      }
     ],
-    "total": 81
+    "total": 91
    },
    "marks": 525,
    "monsters": [
@@ -41561,7 +42166,7 @@
       "power": 2162
      }
     ],
-    "total": 81
+    "total": 91
    },
    "marks": 525,
    "monsters": [
@@ -41640,7 +42245,7 @@
       "power": 2162
      }
     ],
-    "total": 81
+    "total": 91
    },
    "marks": 525,
    "monsters": [
@@ -41719,7 +42324,7 @@
       "power": 2162
      }
     ],
-    "total": 81
+    "total": 91
    },
    "marks": 525,
    "monsters": [
@@ -41798,7 +42403,7 @@
       "power": 2162
      }
     ],
-    "total": 81
+    "total": 91
    },
    "marks": 525,
    "monsters": [
@@ -41992,7 +42597,7 @@
       "power": 2162
      }
     ],
-    "total": 81
+    "total": 91
    },
    "marks": 525,
    "monsters": [
@@ -42071,7 +42676,7 @@
       "power": 2162
      }
     ],
-    "total": 81
+    "total": 91
    },
    "marks": 525,
    "monsters": [
@@ -42150,7 +42755,7 @@
       "power": 2162
      }
     ],
-    "total": 81
+    "total": 91
    },
    "marks": 525,
    "monsters": [
@@ -42229,7 +42834,7 @@
       "power": 2162
      }
     ],
-    "total": 81
+    "total": 91
    },
    "marks": 525,
    "monsters": [
@@ -42308,7 +42913,7 @@
       "power": 2162
      }
     ],
-    "total": 81
+    "total": 91
    },
    "marks": 525,
    "monsters": [
@@ -42387,7 +42992,7 @@
       "power": 2162
      }
     ],
-    "total": 81
+    "total": 91
    },
    "marks": 525,
    "monsters": [
@@ -42466,7 +43071,7 @@
       "power": 2162
      }
     ],
-    "total": 81
+    "total": 91
    },
    "marks": 525,
    "monsters": [
@@ -42545,7 +43150,7 @@
       "power": 2162
      }
     ],
-    "total": 81
+    "total": 91
    },
    "marks": 525,
    "monsters": [
@@ -42624,7 +43229,7 @@
       "power": 2162
      }
     ],
-    "total": 81
+    "total": 91
    },
    "marks": 525,
    "monsters": [
@@ -42703,7 +43308,7 @@
       "power": 2162
      }
     ],
-    "total": 81
+    "total": 91
    },
    "marks": 525,
    "monsters": [
@@ -42782,7 +43387,7 @@
       "power": 2162
      }
     ],
-    "total": 81
+    "total": 91
    },
    "marks": 525,
    "monsters": [
@@ -42861,7 +43466,7 @@
       "power": 2162
      }
     ],
-    "total": 81
+    "total": 91
    },
    "marks": 525,
    "monsters": [
@@ -42940,7 +43545,7 @@
       "power": 2162
      }
     ],
-    "total": 81
+    "total": 91
    },
    "marks": 525,
    "monsters": [
@@ -43019,7 +43624,7 @@
       "power": 2162
      }
     ],
-    "total": 81
+    "total": 91
    },
    "marks": 525,
    "monsters": [
@@ -43098,7 +43703,7 @@
       "power": 2162
      }
     ],
-    "total": 81
+    "total": 91
    },
    "marks": 525,
    "monsters": [
@@ -43177,7 +43782,7 @@
       "power": 2162
      }
     ],
-    "total": 81
+    "total": 91
    },
    "marks": 525,
    "monsters": [
@@ -43256,7 +43861,7 @@
       "power": 2162
      }
     ],
-    "total": 81
+    "total": 91
    },
    "marks": 525,
    "monsters": [
@@ -43335,7 +43940,7 @@
       "power": 2162
      }
     ],
-    "total": 81
+    "total": 91
    },
    "marks": 525,
    "monsters": [
@@ -44015,7 +44620,7 @@
       "power": 949
      }
     ],
-    "total": 236
+    "total": 246
    },
    "marks": 350
   },
@@ -44077,7 +44682,7 @@
       "power": 949
      }
     ],
-    "total": 236
+    "total": 246
    },
    "marks": 350
   },
@@ -44139,7 +44744,7 @@
       "power": 949
      }
     ],
-    "total": 236
+    "total": 246
    },
    "marks": 350
   },
@@ -46061,7 +46666,7 @@
       "power": 1225
      }
     ],
-    "total": 195
+    "total": 205
    },
    "marks": 425
   },
@@ -46123,7 +46728,7 @@
       "power": 1225
      }
     ],
-    "total": 195
+    "total": 205
    },
    "marks": 425
   },
@@ -46185,7 +46790,7 @@
       "power": 1225
      }
     ],
-    "total": 195
+    "total": 205
    },
    "marks": 425
   },
@@ -46247,7 +46852,7 @@
       "power": 1225
      }
     ],
-    "total": 195
+    "total": 205
    },
    "marks": 425
   },
@@ -46309,7 +46914,7 @@
       "power": 1225
      }
     ],
-    "total": 195
+    "total": 205
    },
    "marks": 425
   },
@@ -46371,7 +46976,7 @@
       "power": 1225
      }
     ],
-    "total": 195
+    "total": 205
    },
    "marks": 425
   },
@@ -46433,7 +47038,7 @@
       "power": 1225
      }
     ],
-    "total": 195
+    "total": 205
    },
    "marks": 425
   },
@@ -46495,7 +47100,7 @@
       "power": 1225
      }
     ],
-    "total": 195
+    "total": 205
    },
    "marks": 425
   },
@@ -46545,19 +47150,19 @@
       "power": 3813
      },
      {
+      "map": "a3_rift2_08",
+      "name": "Memory Rift: Varmundt's Mansion Garden",
+      "act": 3,
+      "power": 3815
+     },
+     {
       "map": "a3_shrine",
       "name": "The Coral Sanctum",
       "act": 3,
       "power": 3973
-     },
-     {
-      "map": "a4_rift015",
-      "name": "Memory Rift: Cursed Abbey Dungeon F3",
-      "act": 4,
-      "power": 3993
      }
     ],
-    "total": 23,
+    "total": 33,
     "elite": true
    },
    "marks": 200
@@ -46608,19 +47213,19 @@
       "power": 3813
      },
      {
+      "map": "a3_rift2_08",
+      "name": "Memory Rift: Varmundt's Mansion Garden",
+      "act": 3,
+      "power": 3815
+     },
+     {
       "map": "a3_shrine",
       "name": "The Coral Sanctum",
       "act": 3,
       "power": 3973
-     },
-     {
-      "map": "a4_rift015",
-      "name": "Memory Rift: Cursed Abbey Dungeon F3",
-      "act": 4,
-      "power": 3993
      }
     ],
-    "total": 23,
+    "total": 33,
     "elite": true
    },
    "marks": 200
@@ -46671,19 +47276,19 @@
       "power": 3813
      },
      {
+      "map": "a3_rift2_08",
+      "name": "Memory Rift: Varmundt's Mansion Garden",
+      "act": 3,
+      "power": 3815
+     },
+     {
       "map": "a3_shrine",
       "name": "The Coral Sanctum",
       "act": 3,
       "power": 3973
-     },
-     {
-      "map": "a4_rift015",
-      "name": "Memory Rift: Cursed Abbey Dungeon F3",
-      "act": 4,
-      "power": 3993
      }
     ],
-    "total": 23,
+    "total": 33,
     "elite": true
    },
    "marks": 200
@@ -46734,19 +47339,19 @@
       "power": 3813
      },
      {
+      "map": "a3_rift2_08",
+      "name": "Memory Rift: Varmundt's Mansion Garden",
+      "act": 3,
+      "power": 3815
+     },
+     {
       "map": "a3_shrine",
       "name": "The Coral Sanctum",
       "act": 3,
       "power": 3973
-     },
-     {
-      "map": "a4_rift015",
-      "name": "Memory Rift: Cursed Abbey Dungeon F3",
-      "act": 4,
-      "power": 3993
      }
     ],
-    "total": 23,
+    "total": 33,
     "elite": true
    },
    "marks": 200
@@ -46797,19 +47402,19 @@
       "power": 3813
      },
      {
+      "map": "a3_rift2_08",
+      "name": "Memory Rift: Varmundt's Mansion Garden",
+      "act": 3,
+      "power": 3815
+     },
+     {
       "map": "a3_shrine",
       "name": "The Coral Sanctum",
       "act": 3,
       "power": 3973
-     },
-     {
-      "map": "a4_rift015",
-      "name": "Memory Rift: Cursed Abbey Dungeon F3",
-      "act": 4,
-      "power": 3993
      }
     ],
-    "total": 23,
+    "total": 33,
     "elite": true
    },
    "marks": 200
@@ -46860,19 +47465,19 @@
       "power": 3813
      },
      {
+      "map": "a3_rift2_08",
+      "name": "Memory Rift: Varmundt's Mansion Garden",
+      "act": 3,
+      "power": 3815
+     },
+     {
       "map": "a3_shrine",
       "name": "The Coral Sanctum",
       "act": 3,
       "power": 3973
-     },
-     {
-      "map": "a4_rift015",
-      "name": "Memory Rift: Cursed Abbey Dungeon F3",
-      "act": 4,
-      "power": 3993
      }
     ],
-    "total": 23,
+    "total": 33,
     "elite": true
    },
    "marks": 200
@@ -46923,19 +47528,19 @@
       "power": 3813
      },
      {
+      "map": "a3_rift2_08",
+      "name": "Memory Rift: Varmundt's Mansion Garden",
+      "act": 3,
+      "power": 3815
+     },
+     {
       "map": "a3_shrine",
       "name": "The Coral Sanctum",
       "act": 3,
       "power": 3973
-     },
-     {
-      "map": "a4_rift015",
-      "name": "Memory Rift: Cursed Abbey Dungeon F3",
-      "act": 4,
-      "power": 3993
      }
     ],
-    "total": 23,
+    "total": 33,
     "elite": true
    },
    "marks": 200
@@ -46986,19 +47591,19 @@
       "power": 3813
      },
      {
+      "map": "a3_rift2_08",
+      "name": "Memory Rift: Varmundt's Mansion Garden",
+      "act": 3,
+      "power": 3815
+     },
+     {
       "map": "a3_shrine",
       "name": "The Coral Sanctum",
       "act": 3,
       "power": 3973
-     },
-     {
-      "map": "a4_rift015",
-      "name": "Memory Rift: Cursed Abbey Dungeon F3",
-      "act": 4,
-      "power": 3993
      }
     ],
-    "total": 23,
+    "total": 33,
     "elite": true
    },
    "marks": 200
@@ -47049,19 +47654,19 @@
       "power": 3813
      },
      {
+      "map": "a3_rift2_08",
+      "name": "Memory Rift: Varmundt's Mansion Garden",
+      "act": 3,
+      "power": 3815
+     },
+     {
       "map": "a3_shrine",
       "name": "The Coral Sanctum",
       "act": 3,
       "power": 3973
-     },
-     {
-      "map": "a4_rift015",
-      "name": "Memory Rift: Cursed Abbey Dungeon F3",
-      "act": 4,
-      "power": 3993
      }
     ],
-    "total": 23,
+    "total": 33,
     "elite": true
    },
    "marks": 200
@@ -47112,19 +47717,19 @@
       "power": 3813
      },
      {
+      "map": "a3_rift2_08",
+      "name": "Memory Rift: Varmundt's Mansion Garden",
+      "act": 3,
+      "power": 3815
+     },
+     {
       "map": "a3_shrine",
       "name": "The Coral Sanctum",
       "act": 3,
       "power": 3973
-     },
-     {
-      "map": "a4_rift015",
-      "name": "Memory Rift: Cursed Abbey Dungeon F3",
-      "act": 4,
-      "power": 3993
      }
     ],
-    "total": 23,
+    "total": 33,
     "elite": true
    },
    "marks": 200
@@ -47175,19 +47780,19 @@
       "power": 3813
      },
      {
+      "map": "a3_rift2_08",
+      "name": "Memory Rift: Varmundt's Mansion Garden",
+      "act": 3,
+      "power": 3815
+     },
+     {
       "map": "a3_shrine",
       "name": "The Coral Sanctum",
       "act": 3,
       "power": 3973
-     },
-     {
-      "map": "a4_rift015",
-      "name": "Memory Rift: Cursed Abbey Dungeon F3",
-      "act": 4,
-      "power": 3993
      }
     ],
-    "total": 23,
+    "total": 33,
     "elite": true
    },
    "marks": 200
@@ -47238,19 +47843,19 @@
       "power": 3813
      },
      {
+      "map": "a3_rift2_08",
+      "name": "Memory Rift: Varmundt's Mansion Garden",
+      "act": 3,
+      "power": 3815
+     },
+     {
       "map": "a3_shrine",
       "name": "The Coral Sanctum",
       "act": 3,
       "power": 3973
-     },
-     {
-      "map": "a4_rift015",
-      "name": "Memory Rift: Cursed Abbey Dungeon F3",
-      "act": 4,
-      "power": 3993
      }
     ],
-    "total": 23,
+    "total": 33,
     "elite": true
    },
    "marks": 200
@@ -57663,6 +58268,175 @@
        "name": "Webwood",
        "act": 3,
        "power": 1018
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 300101,
+   "name": "Broken Cleaner Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Broken Cleaner",
+     "level": 143,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_rift2_09",
+       "name": "Memory Rift: Varmundt's Great Bath",
+       "act": 3,
+       "power": 4695
+      }
+     ],
+     "total": 1
+    },
+    {
+     "name": "Broken Cleaner",
+     "level": 144,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_rift2_09",
+       "name": "Memory Rift: Varmundt's Great Bath",
+       "act": 3,
+       "power": 4695
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 300104,
+   "name": "Bookworm Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Bookworm",
+     "level": 141,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_rift2_08",
+       "name": "Memory Rift: Varmundt's Mansion Garden",
+       "act": 3,
+       "power": 3815
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 300105,
+   "name": "Roaming Spellbook Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Roaming Spellbook",
+     "level": 144,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_rift2_08",
+       "name": "Memory Rift: Varmundt's Mansion Garden",
+       "act": 3,
+       "power": 3815
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 300118,
+   "name": "Boiling Phen Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Boiled Water Phen",
+     "level": 139,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_rift2_09",
+       "name": "Memory Rift: Varmundt's Great Bath",
+       "act": 3,
+       "power": 4695
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 300119,
+   "name": "Boiling Swordfish Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Boiled Water Swordfish",
+     "level": 138,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_rift2_09",
+       "name": "Memory Rift: Varmundt's Great Bath",
+       "act": 3,
+       "power": 4695
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 300120,
+   "name": "Boiling Piranha Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Boiled Water Piranha",
+     "level": 138,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_rift2_09",
+       "name": "Memory Rift: Varmundt's Great Bath",
+       "act": 3,
+       "power": 4695
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 300121,
+   "name": "Boiling Marc Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Boiled Water Marc",
+     "level": 137,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_rift2_09",
+       "name": "Memory Rift: Varmundt's Great Bath",
+       "act": 3,
+       "power": 4695
       }
      ],
      "total": 1

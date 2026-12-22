@@ -19,7 +19,7 @@ const DB = indexDatabase({ items: [{ id: 4001, name: "Poring Card", type: "Card"
   { id: 909, name: "Jellopy", type: "Etc", weight: 1, description: [] },
   { id: 61000, name: "Poring Crown", type: "Armor", weight: 1, description: [] },
   { id: 607, name: "Yggdrasil Berry", type: "Healing", weight: 1, description: [] }],
-monsters: [MONSTER], maps: [], options: {}, mapNames: {}, acts: [], riftWeekly: 10 });
+monsters: [MONSTER], maps: [], options: {}, mapNames: {}, acts: [], bandRifts: [], riftWeekly: 10 });
 const NONE: DropBonuses = { itemFind: 0, lootFind: 0, bestiary: 0, stars: 0, streak: null, shrine: null };
 
 test("rollChance_ShouldAddTheBonusesThenMultiplyByCardLuck_WhenGivenBoth", () => {

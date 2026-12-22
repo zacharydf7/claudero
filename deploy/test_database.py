@@ -195,6 +195,7 @@ class RiftTests(unittest.TestCase):
         self.assertEqual([(act['rifts'], act['classic']) for act in written['acts']],
                          [(act['rifts'], act['classic']) for act in build.acts()],
                          'rerun python deploy/database/build.py')
+        self.assertEqual(written['bandRifts'], build.band_rifts(), 'rerun python deploy/database/build.py')
         self.assertEqual(written['riftWeekly'], build.rift_weekly())
 
 

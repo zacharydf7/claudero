@@ -1501,19 +1501,24 @@ OnInstanceInit:
 }
 
 // F_GuideMenu <act>, "<guide>", "<offer>", "<option>": a camp guide's first menu, between its act's instance, the
-// act's Memory Rift and its Memory Instances (memory_instances.txt). It returns when the player picks the instance;
-// the others and "Not now" end the conversation.
+// act's Memory Rift, the Tidefall's for those who can enter it (in Act 3), and its Memory Instances
+// (memory_instances.txt). It returns when the player picks the instance; the others and "Not now" end the conversation.
 function	script	F_GuideMenu	{
 	mes "[" + getarg(1) + "]";
 	mes getarg(2);
 	next;
-	switch (select(getarg(3) + ":Step into the Memory Rift:Memory Instances:Not now")) {
+	.@tide = getarg(0) == 3 && !callfunc("F_ActLocked", 3, inarray($@A3Maps$, "a3_tide01"));
+	switch (select(getarg(3) + ":Step into the Memory Rift:" + (.@tide ? "Step into the Tidefall's Memory Rift" : "")
+		+ ":Memory Instances:Not now")) {
 	case 1:
 		return;
 	case 2:
 		clear;
 		callfunc "F_MemoryRift", getarg(0);
 	case 3:
+		clear;
+		callfunc "F_MemoryRift", 6;
+	case 4:
 		clear;
 		callfunc "F_MemInst", getarg(0), getarg(1);
 	}

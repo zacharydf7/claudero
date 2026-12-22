@@ -7,29 +7,31 @@ const weekOf = (ms: number) => Math.floor((ms / 1000 + SHIFT) / WEEK);
 const weekStart = (week: number) => new Date((week * WEEK - SHIFT) * 1000);
 
 /**
- * Whether a Memory Rift map is open: always (an act with no more rift maps than open each week), until a Monday, or
- * from one.
+ * Whose Memory Rift leads to a map ("Act 1" or "The Tidefall"), and whether it's open: always (a rift with no more maps
+ * than open each week), until a Monday, or from one.
  */
-export type RiftState = { act: number }
+export type RiftState = { owner: string }
   & ({ open: "always" } | { open: "now"; until: Date } | { open: "later"; from: Date });
 
-/** The rift state of a map at `now`, or null if no act's Memory Rift leads there. */
+/** The rift state of a map at `now`, or null if no Memory Rift leads there. */
 export function riftState(db: Database, map: string, now = Date.now()): RiftState | null {
-  for (const { act, rifts } of db.acts) {
+  const pools = [...db.acts.map(({ act, rifts }) => ({ owner: `Act ${act}`, rifts })),
+    ...db.bandRifts.map(({ name, rifts }) => ({ owner: `The ${name}`, rifts }))];
+  for (const { owner, rifts } of pools) {
     const place = rifts.indexOf(map);
     if (place < 0) continue;
     const shown = Math.min(db.riftWeekly, rifts.length);
-    if (shown === rifts.length) return { act, open: "always" };
-    // As rifts.txt opens them: week w opens the `shown` maps from (w * riftWeekly) on, wrapping around the act's list.
+    if (shown === rifts.length) return { owner, open: "always" };
+    // As rifts.txt opens them: week w opens the `shown` maps from (w * riftWeekly) on, wrapping around the rift's list.
     const isOpen = (week: number) => (((place - week * db.riftWeekly) % rifts.length) + rifts.length) % rifts.length
       < shown;
     let week = weekOf(now);
     if (isOpen(week)) {
       while (isOpen(week + 1)) week++;
-      return { act, open: "now", until: weekStart(week + 1) };
+      return { owner, open: "now", until: weekStart(week + 1) };
     }
     while (!isOpen(week)) week++;
-    return { act, open: "later", from: weekStart(week) };
+    return { owner, open: "later", from: weekStart(week) };
   }
   return null;
 }

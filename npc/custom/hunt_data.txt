@@ -40,7 +40,8 @@ OnInit:
 		4426, 4427, 4428, 4429, 4430, 4431, 4432, 4433, 4434, 4435, 4436, 4437, 4438, 4439,
 		4440, 4441, 4442, 4443, 4444, 4445, 4447, 4448, 4450, 4452, 4453, 4458, 4459, 4462,
 		4463, 4464, 4465, 4466, 4467, 4468, 4469, 4470, 4471, 4472, 4474, 4475, 4476, 4477,
-		4545, 27157, 27158, 27159, 27160, 27161, 27162, 61001, 61002, 61003, 61004, 61005, 61006, 61007,
+		4505, 4506, 4507, 4508, 4509, 4510, 4511, 4513, 4514, 4545, 27157, 27158, 27159, 27160,
+		27161, 27162, 27173, 27174, 27175, 27178, 27180, 61001, 61002, 61003, 61004, 61005, 61006, 61007,
 		61008, 61009, 61010, 61011, 61012, 61013, 61014, 61015, 61016, 61017, 61018, 61019, 61020, 61021,
 		61022, 61023, 61024, 61025, 61026, 61027, 61028, 61029, 61030, 61031, 61032, 61033, 61034, 61035,
 		61036, 61037, 61038, 61039, 61040, 61041, 61042, 61043, 61044, 61045, 61046, 61047, 61048, 61049,
@@ -118,7 +119,8 @@ OnInit:
 		63948, 63949, 63950, 63951, 63952, 63953, 63954, 63955, 63956, 63957, 63958, 63959, 63960, 63961,
 		63962, 63963, 63964, 63965, 63966, 63967, 63968, 63969, 63970, 63971, 63972, 63973, 63974, 63975,
 		63976, 63977, 63978, 63979, 63980, 63981, 63982, 63983, 63984, 63985, 63986, 63987, 63988, 63989,
-		63990, 63991, 63992, 63993, 63994, 63995, 63996, 63997, 63998, 63999;
+		63990, 63991, 63992, 63993, 63994, 63995, 63996, 63997, 63998, 63999, 300101, 300104, 300105, 300118,
+		300119, 300120, 300121;
 	setarray $@HuntName$,
 		"Poring Card",
 		"Fabre Card",
@@ -568,6 +570,15 @@ OnInit:
 		"Cobalt Mineral Card",
 		"Pinguicula Card",
 		"Hell Apocalypse Card",
+		"Scaraba Card",
+		"Dolomedes Card",
+		"Queen Scaraba Card",
+		"Gold Scaraba Card",
+		"Gold Queen Scaraba Card",
+		"Miming Card",
+		"Little Fatum Card",
+		"Angra Mantis Card",
+		"Pom Spider Card",
 		"Novice Poring Card",
 		"Wood Goblin Card",
 		"Les Card",
@@ -575,6 +586,11 @@ OnInit:
 		"Vavayaga Card",
 		"Mavka Card",
 		"Gopinich Card",
+		"Elite Shotgun Buffalo Bandit Card",
+		"Elite Revolver Buffalo Bandit Card",
+		"Elite Scimitar Buffalo Bandit Card",
+		"Gaster Card",
+		"Mechaspider Card",
 		"Stepless Sandals",
 		"Prospector's Hood",
 		"Jellyheart Ribbon",
@@ -1669,7 +1685,14 @@ OnInit:
 		"War Totem Card",
 		"Chief Ironhide Card",
 		"Silk Moth Card",
-		"Blood Gnat Card";
+		"Blood Gnat Card",
+		"Broken Cleaner Card",
+		"Bookworm Card",
+		"Roaming Spellbook Card",
+		"Boiling Phen Card",
+		"Boiling Swordfish Card",
+		"Boiling Piranha Card",
+		"Boiling Marc Card";
 	setarray $@Hunt_4001$,
 		"Card",
 		"Poring Ringleader, 10%, in Memory Rift: Prontera Field 8 (Act 1, power 174), Memory Rift: Lighthalzen Field 1 (Act 1, power 2091).",
@@ -3189,7 +3212,7 @@ OnInit:
 	setarray $@Hunt_4442$,
 		"Card",
 		"Solid Tatacho, 0.5%, in Memory Rift: Manuk Field 3 (Act 5, power 5027).",
-		"Tatacho, 0.1%, in Memory Rift: Manuk Field 2 (Act 5, power 3299), Memory Rift: Manuk Field 3 (Act 5, power 5027).";
+		"Tatacho, 0.1%, in Memory Rift: Manuk Field 2 (Act 5, power 3299), Memory Rift: Manuk Field 3 (Act 5, power 5027), Memory Rift: Outskirts of Kamidal Mountain F1 (Act 3, power 5582).";
 	setarray $@Hunt_4443$,
 		"Card",
 		"Aqua Elemental, 0.1%, in Memory Rift: Yggdrasil Root F1 (Act 4, power 4174).";
@@ -3200,20 +3223,21 @@ OnInit:
 	setarray $@Hunt_4445$,
 		"Card",
 		"Elusive Luciola Vespa, 0.5%, in Memory Rift: Splendide Field 3 (Act 5, power 4388).",
-		"Luciola Vespa, 0.1%, in Memory Rift: Splendide Field 2 (Act 4, power 3142), Memory Rift: Splendide Field 3 (Act 5, power 4388).";
+		"Luciola Vespa, 0.1%, in Memory Rift: Splendide Field 2 (Act 4, power 3142), Memory Rift: Bifrost Bridge (Act 3, power 4090), Memory Rift: Bifrost Bridge (Act 3, power 4090).";
 	setarray $@Hunt_4447$,
 		"Card",
+		"Swift Centipede, 0.5%, in Memory Rift: Outskirts of Kamidal Mountain F1 (Act 3, power 5582).",
 		"Centipede, 0.1%, in Memory Rift: Manuk Field 2 (Act 5, power 3299), Memory Rift: Manuk Field 1 (Act 4, power 3585), Memory Rift: Manuk Field 3 (Act 5, power 5027).";
 	setarray $@Hunt_4448$,
 		"Card",
-		"Cornus, 0.1%, in Memory Rift: Splendide Field 1 (Act 5, power 4388), Memory Rift: Splendide Field 3 (Act 5, power 4388).";
+		"Cornus, 0.1%, in Memory Rift: Bifrost Bridge (Act 3, power 4090), Memory Rift: Bifrost Bridge (Act 3, power 4090), Memory Rift: Splendide Field 1 (Act 5, power 4388).";
 	setarray $@Hunt_4450$,
 		"Card",
 		"Elusive Banshee Master, 0.5%, in Memory Rift: Arunafeltz Guild Dungeon (Act 4, power 3723).",
 		"Banshee Master, 0.1%, in Memory Rift: Arunafeltz Guild Dungeon (Act 4, power 3723).";
 	setarray $@Hunt_4452$,
 		"Card",
-		"Centipede Larva, 0.1%, in Memory Rift: Manuk Field 1 (Act 4, power 3585).";
+		"Centipede Larva, 0.1%, in Memory Rift: Manuk Field 1 (Act 4, power 3585), Memory Rift: Outskirts of Kamidal Mountain F1 (Act 3, power 5582), Memory Rift: Outskirts of Kamidal Mountain F2 (Act 3, power 5582).";
 	setarray $@Hunt_4453$,
 		"Card",
 		"Hillthrion, 0.1%, in Memory Rift: Manuk Field 1 (Act 4, power 3585), Memory Rift: Manuk Field 3 (Act 5, power 5027).";
@@ -3258,7 +3282,7 @@ OnInit:
 	setarray $@Hunt_4472$,
 		"Card",
 		"Elusive Bradium Golem, 0.5%, in Memory Rift: Manuk Field 2 (Act 5, power 3299).",
-		"Bradium Golem, 0.1%, in Memory Rift: Manuk Field 2 (Act 5, power 3299).";
+		"Bradium Golem, 0.1%, in Memory Rift: Manuk Field 2 (Act 5, power 3299), Memory Rift: Outskirts of Kamidal Mountain F2 (Act 3, power 5582).";
 	setarray $@Hunt_4474$,
 		"Card",
 		"Elusive Zakudam, 0.5%, in Memory Rift: Schwartzvald Guild Dungeon (Act 4, power 3242).",
@@ -3273,6 +3297,40 @@ OnInit:
 	setarray $@Hunt_4477$,
 		"Card",
 		"Hell Vesper, 0.1%, in Memory Rift: Schwartzvald Guild Dungeon (Act 4, power 3242).";
+	setarray $@Hunt_4505$,
+		"Card",
+		"Furious Rake Scaraba, 0.5%, in Memory Rift: Scaraba Hole - Nightmare Mode (Act 3, power 5768).",
+		"Swift Uni-horn Scaraba, 0.5%, in Memory Rift: Kamidal Tunnel (Act 3, power 5721).",
+		"Elusive Antler Scaraba, 0.5%, in Memory Rift: Scaraba Hall (Act 3, power 5225).";
+	setarray $@Hunt_4506$,
+		"Card",
+		"Dolomedes Ringleader, 0.5%, in Memory Rift: Outskirts of Kamidal Mountain F2 (Act 3, power 5582).",
+		"Dolomedes, 0.1%, in Memory Rift: Outskirts of Kamidal Mountain F1 (Act 3, power 5582), Memory Rift: Outskirts of Kamidal Mountain F2 (Act 3, power 5582).";
+	setarray $@Hunt_4507$,
+		"Card",
+		"Scaraba Queen, 1%, in Memory Rift: Scaraba Hall (Act 3, power 5225).";
+	setarray $@Hunt_4508$,
+		"Card",
+		"Gold One-Horn Scaraba, 0.1%, in Memory Rift: Scaraba Hole - Nightmare Mode (Act 3, power 5768).",
+		"Gold Two-Horn Scaraba, 0.1%, in Memory Rift: Scaraba Hole - Nightmare Mode (Act 3, power 5768).",
+		"Gold Antler Scaraba, 0.1%, in Memory Rift: Scaraba Hole - Nightmare Mode (Act 3, power 5768).";
+	setarray $@Hunt_4509$,
+		"Card",
+		"Gold Queen Scaraba, 1%, in Memory Rift: Scaraba Hole - Nightmare Mode (Act 3, power 5768).";
+	setarray $@Hunt_4510$,
+		"Card",
+		"Miming Ringleader, 0.5%, in Memory Rift: Bifrost Bridge (Act 3, power 4090).",
+		"Miming, 0.1%, in Memory Rift: Bifrost Bridge (Act 3, power 4090), Memory Rift: Bifrost Bridge (Act 3, power 4090).";
+	setarray $@Hunt_4511$,
+		"Card",
+		"Furious Little Fatum, 0.5%, in Memory Rift: Bifrost Bridge (Act 3, power 4090).",
+		"Little Fatum, 0.1%, in Memory Rift: Bifrost Bridge (Act 3, power 4090), Memory Rift: Bifrost Bridge (Act 3, power 4090).";
+	setarray $@Hunt_4513$,
+		"Card",
+		"Angra Mantis, 0.1%, in Memory Rift: Bifrost Bridge (Act 3, power 4090), Memory Rift: Bifrost Bridge (Act 3, power 4090).";
+	setarray $@Hunt_4514$,
+		"Card",
+		"Pom Spider, 0.1%, in Memory Rift: Bifrost Bridge (Act 3, power 4090), Memory Rift: Bifrost Bridge (Act 3, power 4090).";
 	setarray $@Hunt_4545$,
 		"Card",
 		"Little Poring, 10%, in Memory Rift: Prontera Field 8 (Act 1, power 174).";
@@ -3297,6 +3355,21 @@ OnInit:
 	setarray $@Hunt_27162$,
 		"Card",
 		"Gopinich, 1%, in Memory Rift: Dremuci Forest (Act 2, power 2380).";
+	setarray $@Hunt_27173$,
+		"Card",
+		"Elite Buffalo Bandit, 0.1%, in Memory Rift: Rockridge Mine (Act 3, power 4111).";
+	setarray $@Hunt_27174$,
+		"Card",
+		"Elite Buffalo Bandit, 0.1%, in Memory Rift: Rockridge Mine (Act 3, power 4111).";
+	setarray $@Hunt_27175$,
+		"Card",
+		"Elite Buffalo Bandit, 0.1%, in Memory Rift: Rockridge Mine (Act 3, power 4111).";
+	setarray $@Hunt_27178$,
+		"Card",
+		"Gaster, 0.1%, in Memory Rift: Rockridge Mine (Act 3, power 4111).";
+	setarray $@Hunt_27180$,
+		"Card",
+		"Spider Chariot, 1%, in Memory Rift: Rockridge Mine (Act 3, power 4111).";
 	setarray $@Hunt_61001$,
 		"Tier 1 Wayfarer unique",
 		"Any monster of level 1 to 40.",
@@ -7270,5 +7343,27 @@ OnInit:
 	setarray $@Hunt_63999$,
 		"Card",
 		"Blood Gnat, 0.1%, in Webwood (Act 3, power 1018).";
+	setarray $@Hunt_300101$,
+		"Card",
+		"Broken Cleaner, 0.1%, in Memory Rift: Varmundt's Great Bath (Act 3, power 4695).",
+		"Broken Cleaner, 0.1%, in Memory Rift: Varmundt's Great Bath (Act 3, power 4695).";
+	setarray $@Hunt_300104$,
+		"Card",
+		"Bookworm, 0.1%, in Memory Rift: Varmundt's Mansion Garden (Act 3, power 3815).";
+	setarray $@Hunt_300105$,
+		"Card",
+		"Roaming Spellbook, 0.1%, in Memory Rift: Varmundt's Mansion Garden (Act 3, power 3815).";
+	setarray $@Hunt_300118$,
+		"Card",
+		"Boiled Water Phen, 0.1%, in Memory Rift: Varmundt's Great Bath (Act 3, power 4695).";
+	setarray $@Hunt_300119$,
+		"Card",
+		"Boiled Water Swordfish, 0.1%, in Memory Rift: Varmundt's Great Bath (Act 3, power 4695).";
+	setarray $@Hunt_300120$,
+		"Card",
+		"Boiled Water Piranha, 0.1%, in Memory Rift: Varmundt's Great Bath (Act 3, power 4695).";
+	setarray $@Hunt_300121$,
+		"Card",
+		"Boiled Water Marc, 0.1%, in Memory Rift: Varmundt's Great Bath (Act 3, power 4695).";
 	end;
 }

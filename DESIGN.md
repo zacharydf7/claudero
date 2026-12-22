@@ -536,12 +536,14 @@ to the next, so a new player always knows where to go and never has to look up a
   The side quests are Gil's lost tools (gather), Ivo's stiff adders (a hunt with a condition) and a lost rope team's
   tokens (a search with clues). Whiteface's Mantle drops only from Whiteface and Rimecoil's Fang from Rimecoil.
 - Memory Rifts (npc/custom/rifts.txt): as the act maps get monsters of their own, the classic ones live on in the rifts.
-  Each camp has one, opened by the camp's instance guide, leading onto copies of the official maps, a set for
-  each act, kept apart from the rest of the world: 140 in Act 1, 81 in Act 2, 44 in Act 3, 19 in Act 4 and 7 in Act
-  5. Each copy has its official spawns exactly, MVPs included, so the album's sets and the twelve common cards
-  stay collectible. A rift opens onto ten of its act's maps a week, a new ten every Monday, and works through them all
-  (Act 5 has only seven, so its rift opens onto every one); its menu gives each map's recommended power (from its
-  monsters' stats, see Power) and whether an MVP lives there.
+  Each camp has one, opened by the camp's instance guide, leading onto copies of the official maps, a set for each act,
+  kept apart from the rest of the world: 140 in Act 1, 81 in Act 2, 44 in Act 3, 19 in Act 4 and 7 in Act 5. Each copy
+  has its official spawns exactly, MVPs included, so the album's sets and the twelve common cards stay collectible. A
+  rift opens onto ten of its act's maps a week, a new ten every Monday, and works through them all (Act 5 has only
+  seven, so its rift opens onto every one); its menu gives each map's recommended power (from its monsters' stats, see
+  Power) and whether an MVP lives there. The Tidefall has a rift of its own (#205): ten maps that only renewal fills,
+  all of them open, which Vinehaven's guide opens for anyone who can enter the Tidefall. A later band's goes in
+  BAND_RIFTS (deploy/maps.py), and also needs an option in its camp's guide (F_GuideMenu) and a name in F_BestArea.
 - The Haunted Woods is the act's darkest field: dim, blue-green light, fog and a haunting track of its own, with about
   230 spawns of ten regular monsters (#201), cloned from official ones and given new names, elements and behaviors. Lost
   Woodsmen, who beg for help, and Wisps, which slip away, are everywhere. The rest keep to places of their own: Ghost

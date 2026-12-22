@@ -9,7 +9,8 @@ one comes back next to the camp's instance guide, who opens the rift (nosave), s
 rotation.
 
 It also lists each act's maps for the rift, in the order the weekly rotation works through them: shuffled, seeded by
-the act, so a week's maps come from all over the act's levels.
+the act, so a week's maps come from all over the act's levels. The third-class bands' rifts (BAND_RIFTS) come after the
+acts', each with its exits in the camp that opens it.
 
 Rerun it after changing RIFTS or official spawns, then rerun deploy/bestiary/build.py and deploy/hall/build.py,
 from anywhere:
@@ -24,7 +25,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'deploy'))
-from maps import CLASSIC, RIFTS, read_cache, read_table, rift_name  # noqa: E402
+from maps import BAND_RIFTS, CLASSIC, RIFTS, read_cache, read_table, rift_name, rift_title  # noqa: E402
 
 _spec = importlib.util.spec_from_file_location('bestiary_build', ROOT / 'deploy/bestiary/build.py')
 bestiary = importlib.util.module_from_spec(_spec)
@@ -33,6 +34,8 @@ _spec.loader.exec_module(bestiary)
 OUT = ROOT / 'npc/custom/rift_maps.txt'
 # Where each act's exits land: beside the camp's instance guide (instances.txt), who opens its Memory Rift.
 CAMPS = {1: (49, 127), 2: (347, 207), 3: (172, 94), 4: (214, 188), 5: (115, 154)}
+# Maps an official NPC sends players into: where they land, and the exit beside it with its reach.
+NPC_DOORS = {'dic_dun02': ((101, 142), (102, 148, 1, 1)), 'dic_dun03': ((101, 142), (101, 148, 1, 1))}
 WARP = re.compile(r'^([\w@-]+),(\d+),(\d+),\d+\twarp2?\t[^\t]+\t(\d+),(\d+),([\w@-]+),(\d+),(\d+)')
 SPAWN_MAP = re.compile(r'^([\w@-]+)(,.*)$')
 # The rift's menu cuts off entries longer than this ("<name>, level <n>, MVP"), so these long official names are
@@ -45,6 +48,7 @@ SHORT = [("Thanatos Tower Upper Level - ", "Thanatos "), ("Thanatos Tower Lower 
          ("Lighthalzen Field 2 (Grim Reaper's Valley)", "Grim Reaper's Valley"),
          ("Skellington, a Solitary Village in Niflheim", "Skellington"),
          ("Battle Field in the Underground Forest", "Underground Battlefield"),
+         ("Scaraba Hole - Nightmare Mode", "Scaraba Hole (Nightmare)"),
          ("Abyss Lakes Underground Cave", "Abyss Lakes Cave"), ("El Mes Gorge (Valley of Abyss)", "El Mes Gorge")]
 
 
@@ -92,8 +96,10 @@ def main():
             spawns, warps = found['pre-re' if source in CLASSIC else 're']
             xs, ys, packed = cache[source]
             cells = zlib.decompress(packed)
+            if 0 not in cells:  # all of its ground is under shallow water (ba_maison)
+                cells = cells.replace(b'\3', b'\0')
             # An official warp onto the map, and the one beside where it lands that leads back.
-            arrive = leave = None
+            arrive, leave = NPC_DOORS.get(source, (None, None))
             for other, *_, to, tx, ty in warps:
                 if to != source or other == source or not walkable(cells, xs, ys, tx, ty):
                     continue
@@ -114,11 +120,12 @@ def main():
             boss = any(mob in mobs and mobs[mob].get('MvpExp', 0) > 0 for _, mob, _ in here)
             rifts.append((act, name, source, arrive, level, boss))
             lines += ['', f'// {name}: {source}']
-            camp_x, camp_y = CAMPS[act]
+            home = BAND_RIFTS[act][0] if act in BAND_RIFTS else act
+            camp_x, camp_y = CAMPS[home]
             lines.append(f'{name}\tmapflag\tnomemo')
-            lines.append(f'{name}\tmapflag\tnosave\ta{act}_camp,{camp_x},{camp_y}')
+            lines.append(f'{name}\tmapflag\tnosave\ta{home}_camp,{camp_x},{camp_y}')
             lines.append(f'{name},{leave[0]},{leave[1]},0\twarp\t{name}_camp\t{leave[2]},{leave[3]},'
-                         f'a{act}_camp,{camp_x},{camp_y}')
+                         f'a{home}_camp,{camp_x},{camp_y}')
             inside = [w for w in warps if w[0] == source and w[5] == source]
             lines += [f'{name},{x},{y},0\twarp\t{name}_w{n}\t{sx},{sy},{name},{dx},{dy}'
                       for n, (_, x, y, sx, sy, _, dx, dy) in enumerate(inside)]
@@ -130,7 +137,7 @@ def main():
     shown = read_table('mapnametable.txt')
     names = {}
     for act, _, source, *_ in rifts:
-        names[source] = shown[f'{source}.rsw']
+        names[source] = rift_title(source, shown)
         for long, short in SHORT:
             names[source] = names[source].replace(long, short)
     shared = [source for act, _, source, *_ in rifts
@@ -155,9 +162,12 @@ def main():
             "//= spawns and their exits. Don't edit it; rerun the script after changing RIFTS in deploy/maps.py.",
             '//============================================================', '',
             '-\tscript\tRift Maps\t-1,{', '\tend;', '', 'OnInit:',
-            '\t// Each act\'s maps start at $@RiftStart[<act>], in the order the weekly rotation works through them.',
+            '\t// Each act\'s maps start at $@RiftStart[<act>], in the order the weekly rotation works through them, and',
+            '\t// a third-class band\'s after the acts\'. $@RiftPool$: whose rift it is.',
             '\t// $@RiftNames$: its name in the menu. $@RiftLevel: its monsters\' average level. $@RiftBoss: 1 if an',
             '\t// MVP spawns there.',
+            '\tsetarray $@RiftPool$[1], %s;' % ', '.join(f'"{BAND_RIFTS[a][1] if a in BAND_RIFTS else f"Act {a}"}"'
+                                                         for a in RIFTS),
             '\tsetarray $@RiftStart[1], %s;' % ', '.join(str(start[a]) for a in RIFTS),
             '\tsetarray $@RiftCount[1], %s;' % ', '.join(str(len(RIFTS[a])) for a in RIFTS)]
     for i, (act, name, source, (x, y), level, boss) in enumerate(order):

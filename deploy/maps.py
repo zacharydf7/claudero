@@ -23,7 +23,8 @@ FIRST_INDEX = 1500  # map IDs of the copies, past the official ones in db/map_in
 # fill with at least 20 monsters, leaving out the novice, job change, quest and prison maps. Each is in the act that
 # suited its monsters' average level before renewal raised many of them. Each act's copies are named a<act>_rift<number> by their place
 # here, except that Prontera's south field keeps the name a1_rift it had first. Characters save the map they're on, so
-# add new maps at the end of an act's list.
+# add new maps at the end of an act's list. The keys past the acts are the third-class bands' rifts (BAND_RIFTS), which
+# copy maps that only renewal fills.
 RIFTS = {
     1: """prt_fild08 gef_fild00 gef_fild07 pay_fild03 prt_fild05 prt_fild06 yuno_fild04 gef_fild04 moc_fild07
         moc_fild12 prt_fild01 moc_fild01 prt_fild00 prt_sewb1 prt_fild02 prt_fild09 gef_fild01 pay_fild04 pay_fild08
@@ -60,7 +61,13 @@ RIFTS = {
         """.split(),
     5: """lhz_dun03 thor_v03 spl_fild01 moc_fild22 man_fild02 man_fild03 spl_fild03
         """.split(),
+    6: """dic_dun01 dic_dun02 dic_dun03 dic_fild01 dic_fild02 bif_fild01 bif_fild02 rockmi1 ba_maison ba_bath
+        """.split(),
 }
+# Each band's rift: the act whose camp guide opens it, and the band's name.
+BAND_RIFTS = {6: (3, "Tidefall")}
+# The names of rift maps that the client's own table leaves out.
+RIFT_TITLES = {"ba_maison": "Varmundt's Mansion Garden", "ba_bath": "Varmundt's Great Bath"}
 # Rift maps that renewal leaves without spawns, which keep their pre-renewal monsters and warps (deploy/rifts.py).
 CLASSIC = ['cmd_fild05', 'ein_fild01', 'ein_fild10', 'gef_fild12', 'gef_fild13', 'gef_fild14', 'hu_fild03', 'hu_fild07',
            'pay_fild05', 'pay_fild11', 'ra_fild02', 'ra_fild07', 'ra_fild09', 'ra_fild10', 'ra_fild11', 'ra_fild13',
@@ -68,7 +75,14 @@ CLASSIC = ['cmd_fild05', 'ein_fild01', 'ein_fild10', 'gef_fild12', 'gef_fild13',
 
 
 def rift_name(act, i):
+    if act in BAND_RIFTS:
+        return f"a{BAND_RIFTS[act][0]}_rift2_{i:02d}"
     return "a1_rift" if (act, i) == (1, 0) else f"a{act}_rift{i:03d}"
+
+
+def rift_title(source, shown):
+    """A rift map's name in the client, whose own names are shown (mapnametable.txt)."""
+    return RIFT_TITLES.get(source) or shown[f"{source}.rsw"]
 
 
 # (map, copy of, name shown in the client, or None for "Memory Rift: " plus the original's name, music: a track in
@@ -166,7 +180,8 @@ CLONES = [
     ("a3_deep", "mal_dun01", "Coral Depths", None),
     ("a4_deep", "gl_in01", "Gallows Jail", None),
     ("a5_deep", "lasa_dun01", "Hoard Hollow", None),
-] + [(rift_name(act, i), source, None, None) for act, sources in RIFTS.items() for i, source in enumerate(sources)]
+] + [(rift_name(act, i), source, None, None) for act, sources in RIFTS.items() if act not in BAND_RIFTS
+     for i, source in enumerate(sources)]
 
 # The Star Atlas's Waystone maps (npc/custom/waystones.txt, deploy/waystones.py): instance copies of six Act 4 and 5
 # areas, whose monsters they take, and six classic dungeon floors, with their official monsters. They come after the
@@ -280,6 +295,8 @@ CLONES += [
 CLONES += [
     ("a1_fild09", "nif_fild03", "Hangman's Grove", None),
 ]
+# The bands' Memory Rifts, last for the same reason.
+CLONES += [(rift_name(pool, i), source, None, None) for pool in BAND_RIFTS for i, source in enumerate(RIFTS[pool])]
 
 BEGIN = "// --- Custom maps, written by deploy/maps.py ---"
 END = "// --- End of custom maps ---"
@@ -342,13 +359,16 @@ def main():
     tables = REPO / "client-patch/data"
     music = read_table("mp3nametable.txt")
     shown = read_table("mapnametable.txt")  # the client's names for the official maps
+    files = read_table("resnametable.txt")
     resources, names, songs = [], [], []
     for name, source, title, track in CLONES:
-        title = title or "Memory Rift: " + shown[f"{source}.rsw"]
+        title = title or "Memory Rift: " + rift_title(source, shown)
+        # The client keeps some official maps' files under another map's name already, and follows only one step.
         for ext in ("rsw", "gat", "gnd"):
             if not (ext == "rsw" and (tables / f"{name}.rsw").exists()):
-                resources.append(f"{name}.{ext}#{source}.{ext}#")
-        resources.append(f"{MINIMAP.format(name)}#{MINIMAP.format(source)}#")
+                resources.append(f"{name}.{ext}#{files.get(f'{source}.{ext}', f'{source}.{ext}')}#")
+        minimap = MINIMAP.format(source)
+        resources.append(f"{MINIMAP.format(name)}#{files.get(minimap, minimap)}#")
         names.append(f"{name}.rsw#{title}#")
         if track is not None:
             songs.append(f"{name}.rsw#bgm\\\\{track}.mp3#")

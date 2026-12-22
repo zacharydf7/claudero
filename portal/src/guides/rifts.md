@@ -19,14 +19,27 @@ Each act's rift holds its own set of classic maps. Their monsters' average level
 - **Act 3:** 44 maps, from level 70 to 133.
 - **Act 4:** 19 maps, from level 104 to 133.
 - **Act 5:** 7 maps, from level 115 to 141.
+- **The Tidefall:** 10 maps, from level 125 to 139 (below).
 
 Each rift opens 10 of its maps at a time and moves on to the next 10 every Monday at 00:00 UTC, working through all
-of them in turn. Act 5's rift has only 7, so they're always open.
+of them in turn. Act 5's rift has only 7 and the Tidefall's only 10, so they're always open.
 
 Each map has its official renewal spawns: the same monsters, counts, respawn times and MVPs as on an official renewal
 server. Renewal leaves 21 of these maps empty, so they keep their pre-renewal monsters instead; the site's
 [Database](/database) says so on their pages. Kills there count for the bestiary, and monsters drop loot as they do
 anywhere.
+
+### The Tidefall's rift
+
+Once you've beaten the Valkyrie Queen, the Pearl Diver in Vinehaven can also open **the Tidefall's Memory Rift**. Its
+maps are newer than the acts', and most take more power than the Tidefall itself:
+
+- **Around El Dicastes:** the Outskirts of Kamidal Mountain (two maps), the Kamidal Tunnel, the Scaraba Hall and the
+  Scaraba Hole (Nightmare). The Hall and the Hole each have a Scaraba queen, who's an MVP.
+- **Bifrost Bridge:** two maps of Mimings, Little Fatums and Luciola Vespas.
+- **Rockridge Mine:** Elite Buffalo Bandits, Gasters and the Spider Chariot, an MVP.
+- **Varmundt's Mansion Garden:** broken machines, and a few stray books.
+- **Varmundt's Great Bath:** broken cleaning machines, and fish that don't mind the boiling water.
 
 ## Why go
 
@@ -35,7 +48,7 @@ anywhere.
   [Card album guide](/guide/album)).
 - **Common cards:** the Poring, Fabre and other common cards that fit any equipment come from classic monsters, so
   they're found here too.
-- **MVPs:** 46 rift maps have one, and the first kill of each MVP pays 1,000 Legacy XP (see the
+- **MVPs:** 49 rift maps have one, and the first kill of each MVP pays 1,000 Legacy XP (see the
   [Legacy guide](/guide/legacy)).
 - **Waystones:** elites and MVPs in Act 4's and Act 5's rifts sometimes drop a Waystone when their killer has reached
   Ascendancy (see the [Waystones guide](/guide/waystones)).

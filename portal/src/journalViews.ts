@@ -11,6 +11,7 @@ import {
 } from "./journal.ts";
 import type { BestiaryEvent, Streak, WebRequest } from "./store.ts";
 import { CALENDAR } from "./events.ts";
+import { riftState } from "./rifts.ts";
 import { count, requestLog, switchInput, switchRules, time } from "./views.ts";
 
 /** The Journal's styles, which the Guild Hall page shares. */
@@ -197,7 +198,7 @@ export function elsewhereGroups(bestiary: Bestiary, database: Database) {
 
 /** Whether a monster is in an elsewhereGroups group. */
 function inGroup(monster: BestiaryMonster, database: Database, key: string) {
-  return key === "rifts" ? database.acts.some((act) => act.rifts.some((map) => monster.maps.includes(map)))
+  return key === "rifts" ? monster.maps.some((map) => riftState(database, map))
     : inAct(monster, database, 0) && (monster.group ?? "other") === key;
 }
 

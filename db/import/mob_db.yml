@@ -27220,6 +27220,22 @@ Body:
   - Id: 1921  # Incarnation of Morocc
     Modes:
       Crowd: true
+  - Id: 2161  # Gold One-Horn Scaraba
+    Modes:
+      Crowd: true
+  - Id: 2162  # Gold Two-Horn Scaraba
+    Modes:
+      Crowd: true
+  - Id: 2163  # Gold Antler Scaraba
+    Modes:
+      Crowd: true
+  - Id: 2164  # Gold Rake Scaraba
+    Modes:
+      Crowd: true
+  # An official MVP whose MVP EXP rAthena doesn't know, so it wouldn't count as one. Half its base EXP, as the Scaraba
+  # Queen's is.
+  - Id: 3741  # Spider Chariot, in the Tidefall's rift
+    MvpExp: 1575447
   # The last boss of each Memory Instance: the instance's unique, which its relics also buy (npc/custom/relics.txt,
   # #193). Bangungot Hospital's is the Pillar of Spirit (npc/re/instances/BangungotHospital.txt).
   - Id: 1984  # Orc's Memory, whose boss isn't boss-class, so the server doubles her rate

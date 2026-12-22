@@ -7,11 +7,13 @@
 	end;
 
 OnInit:
-	// Each act's maps start at $@RiftStart[<act>], in the order the weekly rotation works through them.
+	// Each act's maps start at $@RiftStart[<act>], in the order the weekly rotation works through them, and
+	// a third-class band's after the acts'. $@RiftPool$: whose rift it is.
 	// $@RiftNames$: its name in the menu. $@RiftLevel: its monsters' average level. $@RiftBoss: 1 if an
 	// MVP spawns there.
-	setarray $@RiftStart[1], 0, 140, 221, 265, 284;
-	setarray $@RiftCount[1], 140, 81, 44, 19, 7;
+	setarray $@RiftPool$[1], "Act 1", "Act 2", "Act 3", "Act 4", "Act 5", "Tidefall";
+	setarray $@RiftStart[1], 0, 140, 221, 265, 284, 291;
+	setarray $@RiftCount[1], 140, 81, 44, 19, 7, 10;
 	$@RiftMaps$[0] = "a1_rift133"; $@RiftNames$[0] = "Oz Gorge (ra_fild07)"; $@RiftX[0] = 215; $@RiftY[0] = 32; $@RiftLevel[0] = 96;
 	$@RiftMaps$[1] = "a1_rift076"; $@RiftNames$[1] = "Mjolnir North (mjolnir_02)"; $@RiftX[1] = 79; $@RiftY[1] = 363; $@RiftLevel[1] = 29;
 	$@RiftMaps$[2] = "a1_rift068"; $@RiftNames$[2] = "Payon Forest F9"; $@RiftX[2] = 19; $@RiftY[2] = 91; $@RiftLevel[2] = 32;
@@ -303,6 +305,16 @@ OnInit:
 	$@RiftMaps$[288] = "a5_rift005"; $@RiftNames$[288] = "Manuk Field 3"; $@RiftX[288] = 84; $@RiftY[288] = 366; $@RiftLevel[288] = 125;
 	$@RiftMaps$[289] = "a5_rift002"; $@RiftNames$[289] = "Splendide Field 1"; $@RiftX[289] = 289; $@RiftY[289] = 30; $@RiftLevel[289] = 116;
 	$@RiftMaps$[290] = "a5_rift004"; $@RiftNames$[290] = "Manuk Field 2"; $@RiftX[290] = 34; $@RiftY[290] = 261; $@RiftLevel[290] = 129;
+	$@RiftMaps$[291] = "a3_rift2_05"; $@RiftNames$[291] = "Bifrost Bridge (bif_fild01)"; $@RiftX[291] = 316; $@RiftY[291] = 50; $@RiftLevel[291] = 132;
+	$@RiftMaps$[292] = "a3_rift2_08"; $@RiftNames$[292] = "Varmundt's Mansion Garden"; $@RiftX[292] = 305; $@RiftY[292] = 319; $@RiftLevel[292] = 137;
+	$@RiftMaps$[293] = "a3_rift2_03"; $@RiftNames$[293] = "Outskirts of Kamidal Mountain F1"; $@RiftX[293] = 28; $@RiftY[293] = 79; $@RiftLevel[293] = 125;
+	$@RiftMaps$[294] = "a3_rift2_04"; $@RiftNames$[294] = "Outskirts of Kamidal Mountain F2"; $@RiftX[294] = 70; $@RiftY[294] = 373; $@RiftLevel[294] = 129;
+	$@RiftMaps$[295] = "a3_rift2_00"; $@RiftNames$[295] = "Kamidal Tunnel"; $@RiftX[295] = 366; $@RiftY[295] = 45; $@RiftLevel[295] = 130;
+	$@RiftMaps$[296] = "a3_rift2_02"; $@RiftNames$[296] = "Scaraba Hole (Nightmare)"; $@RiftX[296] = 101; $@RiftY[296] = 142; $@RiftLevel[296] = 133; $@RiftBoss[296] = 1;
+	$@RiftMaps$[297] = "a3_rift2_06"; $@RiftNames$[297] = "Bifrost Bridge (bif_fild02)"; $@RiftX[297] = 294; $@RiftY[297] = 350; $@RiftLevel[297] = 133;
+	$@RiftMaps$[298] = "a3_rift2_07"; $@RiftNames$[298] = "Rockridge Mine"; $@RiftX[298] = 247; $@RiftY[298] = 19; $@RiftLevel[298] = 136; $@RiftBoss[298] = 1;
+	$@RiftMaps$[299] = "a3_rift2_01"; $@RiftNames$[299] = "Scaraba Hall"; $@RiftX[299] = 101; $@RiftY[299] = 142; $@RiftLevel[299] = 135; $@RiftBoss[299] = 1;
+	$@RiftMaps$[300] = "a3_rift2_09"; $@RiftNames$[300] = "Varmundt's Great Bath"; $@RiftX[300] = 159; $@RiftY[300] = 26; $@RiftLevel[300] = 139;
 	end;
 }
 
@@ -4606,3 +4618,124 @@ a5_rift006,0,0	monster	Luciola Vespa	1994,74,5000
 a5_rift006,0,0	monster	Cornus	1992,52,5000
 a5_rift006,0,0	monster	Naga	1993,42,5000
 a5_rift006,0,0	monster	Tendrilion	1991,2,3600000
+
+// a3_rift2_00: dic_dun01
+a3_rift2_00	mapflag	nomemo
+a3_rift2_00	mapflag	nosave	a3_camp,172,94
+a3_rift2_00,371,44,0	warp	a3_rift2_00_camp	1,1,a3_camp,172,94
+a3_rift2_00,87,212,0	warp	a3_rift2_00_w0	1,1,a3_rift2_00,169,227
+a3_rift2_00,165,227,0	warp	a3_rift2_00_w1	1,1,a3_rift2_00,83,212
+a3_rift2_00,371,228,0	warp	a3_rift2_00_w2	1,1,a3_rift2_00,32,156
+a3_rift2_00,28,156,0	warp	a3_rift2_00_w3	1,1,a3_rift2_00,367,228
+a3_rift2_00,371,172,0	warp	a3_rift2_00_w4	1,1,a3_rift2_00,32,100
+a3_rift2_00,28,100,0	warp	a3_rift2_00_w5	1,1,a3_rift2_00,367,172
+a3_rift2_00,371,100,0	warp	a3_rift2_00_w6	1,1,a3_rift2_00,33,43
+a3_rift2_00,29,43,0	warp	a3_rift2_00_w7	1,1,a3_rift2_00,367,100
+a3_rift2_00,0,0	monster	Swift Uni-horn Scaraba	2799,2,180000
+a3_rift2_00,0,0	monster	One-Horned Scaraba	2083,50,5000
+a3_rift2_00,0,0	monster	Two-Horned Scaraba	2084,45,5000
+a3_rift2_00,0,0	monster	Scaraba Egg	2088,15,5000
+a3_rift2_00,0,0	monster	Scaraba Egg	2089,15,5000
+
+// a3_rift2_01: dic_dun02
+a3_rift2_01	mapflag	nomemo
+a3_rift2_01	mapflag	nosave	a3_camp,172,94
+a3_rift2_01,102,148,0	warp	a3_rift2_01_camp	1,1,a3_camp,172,94
+a3_rift2_01,0,0	monster	Elusive Antler Scaraba	2896,2,180000
+a3_rift2_01,0,0	monster	Antler Scaraba	2085,50,5000
+a3_rift2_01,0,0	monster	Rake Scaraba	2086,45,5000
+a3_rift2_01,0,0	monster	Antler Scaraba Egg	2090,15,5000
+a3_rift2_01,0,0	monster	Rake Scaraba Egg	2091,15,5000
+a3_rift2_01,0,0,0,0	boss_monster	Scaraba Queen	2087,1,7200000,0,1
+
+// a3_rift2_02: dic_dun03
+a3_rift2_02	mapflag	nomemo
+a3_rift2_02	mapflag	nosave	a3_camp,172,94
+a3_rift2_02,101,148,0	warp	a3_rift2_02_camp	1,1,a3_camp,172,94
+a3_rift2_02,0,0	monster	Furious Rake Scaraba	2693,2,180000
+a3_rift2_02,0,0	monster	Gold One-Horn Scaraba Egg	2166,10,5000
+a3_rift2_02,0,0	monster	Gold Two-Horn Scaraba Egg	2167,10,5000
+a3_rift2_02,0,0	monster	Gold Antler Scaraba Egg	2168,10,5000
+a3_rift2_02,0,0	monster	Gold Rake Scaraba Egg	2169,10,5000
+a3_rift2_02,0,0	monster	Gold One-Horn Scaraba	2161,30,5000
+a3_rift2_02,0,0	monster	Gold Two-Horn Scaraba	2162,30,5000
+a3_rift2_02,0,0	monster	Gold Antler Scaraba	2163,40,5000
+a3_rift2_02,0,0	monster	Gold Rake Scaraba	2164,40,5000
+a3_rift2_02,0,0,0,0	boss_monster	Gold Queen Scaraba	2165,1,7200000,0,1
+
+// a3_rift2_03: dic_fild01
+a3_rift2_03	mapflag	nomemo
+a3_rift2_03	mapflag	nosave	a3_camp,172,94
+a3_rift2_03,24,79,0	warp	a3_rift2_03_camp	1,1,a3_camp,172,94
+a3_rift2_03,0,0	monster	Swift Centipede	2873,2,180000
+a3_rift2_03,0,0	monster	Centipede	1987,60,5000
+a3_rift2_03,0,0	monster	Centipede Larva	1999,30,5000
+a3_rift2_03,0,0	monster	Tatacho	1986,25,5000
+a3_rift2_03,0,0	monster	Dolomedes	2092,20,5000
+
+// a3_rift2_04: dic_fild02
+a3_rift2_04	mapflag	nomemo
+a3_rift2_04	mapflag	nosave	a3_camp,172,94
+a3_rift2_04,71,375,0	warp	a3_rift2_04_camp	1,1,a3_camp,172,94
+a3_rift2_04,0,0	monster	Dolomedes Ringleader	2850,2,180000
+a3_rift2_04,0,0	monster	Bradium Golem	2024,3,5000
+a3_rift2_04,0,0	monster	Centipede	1987,38,5000
+a3_rift2_04,0,0	monster	Centipede Larva	1999,10,5000
+a3_rift2_04,0,0	monster	Tatacho	1986,27,5000
+a3_rift2_04,0,0	monster	Dolomedes	2092,87,5000
+
+// a3_rift2_05: bif_fild01
+a3_rift2_05	mapflag	nomemo
+a3_rift2_05	mapflag	nosave	a3_camp,172,94
+a3_rift2_05,318,48,0	warp	a3_rift2_05_camp	1,1,a3_camp,172,94
+a3_rift2_05,0,0	monster	Miming Ringleader	2751,2,180000
+a3_rift2_05,0,0	monster	Luciola Vespa	1994,29,5000
+a3_rift2_05,0,0	monster	Cornus	1992,17,5000
+a3_rift2_05,0,0	monster	Miming	2137,58,5000
+a3_rift2_05,0,0	monster	Little Fatum	2136,34,5000
+a3_rift2_05,0,0	monster	Angra Mantis	2133,5,5000
+a3_rift2_05,0,0	monster	Pom Spider	2132,5,5000
+
+// a3_rift2_06: bif_fild02
+a3_rift2_06	mapflag	nomemo
+a3_rift2_06	mapflag	nosave	a3_camp,172,94
+a3_rift2_06,292,351,0	warp	a3_rift2_06_camp	1,1,a3_camp,172,94
+a3_rift2_06,0,0	monster	Furious Little Fatum	2777,2,180000
+a3_rift2_06,0,0	monster	Luciola Vespa	1994,27,5000
+a3_rift2_06,0,0	monster	Cornus	1992,16,5000
+a3_rift2_06,0,0	monster	Miming	2137,33,5000
+a3_rift2_06,0,0	monster	Little Fatum	2136,55,5000
+a3_rift2_06,0,0	monster	Angra Mantis	2133,5,5000
+a3_rift2_06,0,0	monster	Pom Spider	2132,5,5000
+
+// a3_rift2_07: rockmi1
+a3_rift2_07	mapflag	nomemo
+a3_rift2_07	mapflag	nosave	a3_camp,172,94
+a3_rift2_07,247,16,0	warp	a3_rift2_07_camp	1,1,a3_camp,172,94
+a3_rift2_07,0,0	monster	Thief Bug	1051,10
+a3_rift2_07,0,0	monster	Gaster	3740,40
+a3_rift2_07,0,0	monster	Elite Buffalo Bandit	3747,10
+a3_rift2_07,0,0	monster	Elite Buffalo Bandit	3748,20
+a3_rift2_07,0,0	monster	Elite Buffalo Bandit	3749,30
+a3_rift2_07,0,0	boss_monster	Spider Chariot	3741,1,7200000,600000,1
+
+// a3_rift2_08: ba_maison
+a3_rift2_08	mapflag	nomemo
+a3_rift2_08	mapflag	nosave	a3_camp,172,94
+a3_rift2_08,305,322,0	warp	a3_rift2_08_camp	1,1,a3_camp,172,94
+a3_rift2_08,0,0	monster	Broken Beta	20630,15,5000
+a3_rift2_08,0,0	monster	Omega Cleaner	20640,5,5000
+a3_rift2_08,0,0	monster	Guardian Parts	20679,15,5000
+a3_rift2_08,0,0	monster	Bookworm	20683,2,5000
+a3_rift2_08,0,0	monster	Roaming Spellbook	20684,1,5000
+
+// a3_rift2_09: ba_bath
+a3_rift2_09	mapflag	nomemo
+a3_rift2_09	mapflag	nosave	a3_camp,172,94
+a3_rift2_09,159,22,0	warp	a3_rift2_09_camp	1,1,a3_camp,172,94
+a3_rift2_09,0,0	monster	Broken Cleaner	20633,30,5000
+a3_rift2_09,0,0	monster	Broken Cleaner	20634,30,5000
+a3_rift2_09,0,0	monster	Boiling Water Phen	20643,70,5000
+a3_rift2_09,0,0	monster	Boiling Water Marc	20644,50,5000
+a3_rift2_09,0,0	monster	Boiling Water Swordfish	20645,50,5000
+a3_rift2_09,0,0	monster	Boiling Water Piranha	20646,70,5000

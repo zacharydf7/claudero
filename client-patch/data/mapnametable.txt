@@ -1745,4 +1745,14 @@ a1_fild07.rsw#Adderstone Gulch#
 a1_fild08.rsw#Mirefen#
 a3_shrine.rsw#The Coral Sanctum#
 a1_fild09.rsw#Hangman's Grove#
+a3_rift2_00.rsw#Memory Rift: Kamidal Tunnel#
+a3_rift2_01.rsw#Memory Rift: Scaraba Hall#
+a3_rift2_02.rsw#Memory Rift: Scaraba Hole - Nightmare Mode#
+a3_rift2_03.rsw#Memory Rift: Outskirts of Kamidal Mountain F1#
+a3_rift2_04.rsw#Memory Rift: Outskirts of Kamidal Mountain F2#
+a3_rift2_05.rsw#Memory Rift: Bifrost Bridge#
+a3_rift2_06.rsw#Memory Rift: Bifrost Bridge#
+a3_rift2_07.rsw#Memory Rift: Rockridge Mine#
+a3_rift2_08.rsw#Memory Rift: Varmundt's Mansion Garden#
+a3_rift2_09.rsw#Memory Rift: Varmundt's Great Bath#
 // --- End of custom maps ---

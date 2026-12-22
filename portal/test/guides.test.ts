@@ -148,15 +148,18 @@ test("legacyGuide_ShouldMatchTheGamesLegacy_WhenGivenItsLegacyData", () => {
 
 test("riftsGuide_ShouldMatchTheGamesRifts_WhenGivenItsDatabase", () => {
   const db = loadDatabase();
-  const { acts, riftWeekly } = db;
+  const { acts, bandRifts, riftWeekly } = db;
   const text = readFileSync(new URL("../src/guides/rifts.md", import.meta.url), "utf8").replace(/\s+/g, " ");
   for (const { act, rifts } of acts) assert.ok(text.includes(`**Act ${act}:** ${rifts.length} maps,`), `Act ${act}`);
+  for (const { name, rifts } of bandRifts) assert.ok(text.includes(`**The ${name}:** ${rifts.length} maps,`), name);
   assert.ok(text.includes(`Each rift opens ${riftWeekly} of its maps at a time and moves on to the next ${riftWeekly} `
     + "every Monday"));
-  const always = acts.filter(({ rifts }) => rifts.length <= riftWeekly);
-  assert.deepEqual(always.map(({ act, rifts }) => `Act ${act}'s rift has only ${rifts.length}`),
-    [...text.matchAll(/Act \d's rift has only \d+/g)].map(([match]) => match));
-  const mvpMaps = acts.flatMap(({ rifts }) => rifts).filter((map) => db.place.get(map)?.monsters
+  const always = [...acts.map(({ act, rifts }) => ({ owner: `Act ${act}`, rifts })),
+    ...bandRifts.map(({ name, rifts }) => ({ owner: `the ${name}`, rifts }))]
+    .filter(({ rifts }) => rifts.length <= riftWeekly);
+  assert.ok(text.includes(always.map(({ owner, rifts }, i) =>
+    `${owner}'s${i ? "" : " rift has"} only ${rifts.length}`).join(" and ") + ", so they're always open"));
+  const mvpMaps = [...acts, ...bandRifts].flatMap(({ rifts }) => rifts).filter((map) => db.place.get(map)?.monsters
     .some(([id]) => db.monster.get(id)?.kind === "mvp")).length;
   assert.ok(text.includes(`${mvpMaps} rift maps have one`));
   assert.ok(text.includes(`Renewal leaves ${acts.flatMap(({ classic }) => classic).length} of these maps empty`));

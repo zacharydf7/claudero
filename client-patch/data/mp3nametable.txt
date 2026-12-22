@@ -1892,4 +1892,14 @@ a1_fild07.rsw#bgm\\138.mp3#
 a1_fild08.rsw#bgm\\134.mp3#
 a3_shrine.rsw#bgm\\49.mp3#
 a1_fild09.rsw#bgm\\85.mp3#
+a3_rift2_00.rsw#bgm\\136.mp3#
+a3_rift2_01.rsw#bgm\\136.mp3#
+a3_rift2_02.rsw#bgm\\136.mp3#
+a3_rift2_03.rsw#bgm\\138.mp3#
+a3_rift2_04.rsw#bgm\\138.mp3#
+a3_rift2_05.rsw#bgm\\140.mp3#
+a3_rift2_06.rsw#bgm\\140.mp3#
+a3_rift2_07.rsw#bgm\\172.mp3#
+a3_rift2_08.rsw#bgm\\177.mp3#
+a3_rift2_09.rsw#bgm\\179.mp3#
 // --- End of custom maps ---

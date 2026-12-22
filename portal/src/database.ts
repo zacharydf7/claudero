@@ -96,7 +96,9 @@ export type Database = {
   /** The name the client shows for each map, by map. */
   mapNames: Record<string, string>;
   acts: DbAct[];
-  /** How many of an act's rift maps open each week. */
+  /** The third-class bands' Memory Rifts: each band's name and its rift's maps, in the rotation's order. */
+  bandRifts: { name: string; rifts: string[] }[];
+  /** How many of a rift's maps open each week. */
   riftWeekly: number;
   item: Map<number, DbItem>;
   monster: Map<number, DbMonster>;

@@ -22,7 +22,7 @@ const DB = indexDatabase({ items: [
   { id: 15000, name: "Veteran's Mail", type: "Armor", buy: 400, level: 120, weight: 1, description: [] },
   { id: 61001, name: "Stepless Sandals", type: "Armor", buy: 400, weight: 1, description: [] },
   { id: 680012, name: "Stepless Sandals", type: "Armor", buy: 400, slots: 2, weight: 1, description: [] },
-], monsters: [], maps: [], options: {}, mapNames: {}, acts: [], riftWeekly: 0 });
+], monsters: [], maps: [], options: {}, mapNames: {}, acts: [], bandRifts: [], riftWeekly: 0 });
 const STACK = { itemId: 2201, amount: 1, equip: 0x200, identified: true, refine: 0, step: 0, broken: false,
   cards: [0, 0, 0, 0], options: [] as [number, number][], uniqueId: "0", favorite: false, rental: false, locks: 0 };
 
@@ -268,7 +268,7 @@ test("refineGain_ShouldGiveTheLevelsAtkOrDefAndAUniquesShare_WhenGivenARefinedIt
     { ...item, id: 2201, name: "Sunglasses", type: "Armor" }, { ...item, id: 680012, name: "Sandals", type: "Armor" },
     { ...item, id: 62047, name: "Shadow Armor", type: "ShadowGear" },
     { id: 2202, name: "Glasses", type: "Armor", buy: 10, weight: 1, description: [] }],
-  monsters: [], maps: [], options: {}, mapNames: {}, acts: [], riftWeekly: 0 });
+  monsters: [], maps: [], options: {}, mapNames: {}, acts: [], bandRifts: [], riftWeekly: 0 });
   assert.equal(refineGain(DATA, db, 1201, 4), "+8 ATK");
   assert.equal(refineGain(DATA, db, 1999, 5), "+35 ATK (up to 14 more a hit)");
   assert.equal(refineGain(DATA, db, 2201, 4), "+4 DEF");
@@ -292,7 +292,7 @@ const PULL_DB = indexDatabase({ items: [
   { id: 1201, name: "Knife", type: "Weapon", sub: "Dagger", slots: 3, weight: 1, description: [] },
   { id: 4001, name: "Poring Card", type: "Card", weight: 1, description: [] },
   { id: 4004, name: "Drops Card", type: "Card", weight: 1, description: [] },
-], monsters: [], maps: [], options: {}, mapNames: {}, acts: [], riftWeekly: 0 });
+], monsters: [], maps: [], options: {}, mapNames: {}, acts: [], bandRifts: [], riftWeekly: 0 });
 const KNIFE = { ...STACK, itemId: 1201, equip: 0, cards: [4001, 4004, 4006, 0] };
 
 test("pullCost_ShouldChargePerCardByTheBaseLevelSquared_WhenGivenWornGearWithCards", () => {
@@ -309,7 +309,7 @@ const SALVAGE_DB = indexDatabase({ items: [
   { id: 2201, name: "Sunglasses", type: "Armor", buy: 400, weight: 1, description: [] },
   { id: 67000, name: "Ironstride Boots", type: "Armor", buy: 30000, weight: 1, description: [] },
   { id: 909, name: "Jellopy", type: "Etc", buy: 6, weight: 1, description: [] },
-], monsters: [], maps: [], options: {}, mapNames: {}, acts: [], riftWeekly: 0 });
+], monsters: [], maps: [], options: {}, mapNames: {}, acts: [], bandRifts: [], riftWeekly: 0 });
 const CARRIED = { ...STACK, equip: 0, options: [[1, 5], [2, 3]] as [number, number][] };
 
 test("salvageYield_ShouldGiveTheTierTimesOnePlusTheBonuses_WhenGivenCarriedLootGear", () => {
@@ -348,7 +348,7 @@ const POOL_DB = indexDatabase({ items: [
   { id: 64101, name: "Faint Fang Charm", type: "ShadowGear", locations: ["Shadow_Weapon"], weight: 0, description: [] },
   { id: 64136, name: "Blazing Star Charm", type: "ShadowGear", locations: ["Shadow_Left_Accessory"], weight: 0,
     description: [] },
-], monsters: [], maps: [], options: {}, mapNames: {}, acts: [], riftWeekly: 0 });
+], monsters: [], maps: [], options: {}, mapNames: {}, acts: [], bandRifts: [], riftWeekly: 0 });
 
 test("affixPool_ShouldPickThePoolByWeaponTypeSlotOrCharmSlot_WhenGivenGear", () => {
   assert.deepEqual([1201, 1701, 1694, 1601, 2301, 2601, 64101, 64136].map((id) => affixPool(POOL_DB, id)),
@@ -411,7 +411,7 @@ const FUSE_DB = indexDatabase({ items: [
   { id: 61503, name: "Shade's Mantle", type: "Armor", level: 105, weight: 1, locations: ["Garment"], description: [] },
   { id: 2503, name: "Muffler", type: "Armor", level: 120, weight: 1, locations: ["Garment"], description: [] },
   { id: 2403, name: "Shoes", type: "Armor", level: 120, weight: 1, locations: ["Shoes"], description: [] },
-], monsters: [], maps: [], options: {}, mapNames: {}, acts: [], riftWeekly: 0 });
+], monsters: [], maps: [], options: {}, mapNames: {}, acts: [], bandRifts: [], riftWeekly: 0 });
 const MANTLE = { ...STACK, itemId: 61503, equip: 0x4 };
 const MUFFLER = { ...STACK, itemId: 2503, equip: 0, options: [[3, 95], [999, 1]] as [number, number][] };
 

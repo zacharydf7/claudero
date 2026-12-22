@@ -357,7 +357,9 @@ function	script	F_BestArea	{
 		if (.@i >= 0)
 			return getd("$@A" + .@act + "Names$[" + .@i + "]");
 	}
-	// A Memory Rift (rifts.txt), named a<act>_rift
+	// A Memory Rift (rifts.txt), named a<act>_rift, or a3_rift2 for the Tidefall's
+	if (compare(getarg(0), "a3_rift2_"))
+		return "Memory Rift (Tidefall)";
 	if (compare(getarg(0), "_rift"))
 		return "Memory Rift (Act " + charat(getarg(0), 1) + ")";
 	return getarg(0);
@@ -427,17 +429,17 @@ function	script	F_Bestiary	{
 			.@title$ = callfunc("F_BestArea", .@map$);
 			break;
 		case 4:
-			// The acts whose rifts the account has entered (rifts.txt sets #RiftSeen_<map>), then the rifts entered in
-			// that act, by level, 15 to a page.
+			// The acts, and the Tidefall, whose rifts the account has entered (rifts.txt sets #RiftSeen_<map>), then the
+			// rifts entered in that act, by level, 15 to a page.
 			deletearray .@acts;
 			deletearray .@menu$;
-			for (.@act = 1; .@act <= $@Acts; .@act++) {
+			for (.@act = 1; .@act < getarraysize($@RiftPool$); .@act++) {
 				.@seen = 0;
 				for (.@r = $@RiftStart[.@act]; .@r < $@RiftStart[.@act] + $@RiftCount[.@act]; .@r++)
 					.@seen += getd("#RiftSeen_" + $@RiftMaps$[.@r]);
 				if (.@seen) {
 					.@acts[getarraysize(.@acts)] = .@act;
-					.@menu$[getarraysize(.@menu$)] = "Act " + .@act + " (" + .@seen + " of " + $@RiftCount[.@act]
+					.@menu$[getarraysize(.@menu$)] = $@RiftPool$[.@act] + " (" + .@seen + " of " + $@RiftCount[.@act]
 						+ " maps)";
 				}
 			}

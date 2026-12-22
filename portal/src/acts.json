@@ -6311,6 +6311,36 @@
      ]
     },
     {
+     "map": "a3_rift2_01",
+     "place": "Memory Rift: Scaraba Hall",
+     "mob": 2087,
+     "amount": 1,
+     "minutes": [
+      120,
+      120
+     ]
+    },
+    {
+     "map": "a3_rift2_02",
+     "place": "Memory Rift: Scaraba Hole - Nightmare Mode",
+     "mob": 2165,
+     "amount": 1,
+     "minutes": [
+      120,
+      120
+     ]
+    },
+    {
+     "map": "a3_rift2_07",
+     "place": "Memory Rift: Rockridge Mine",
+     "mob": 3741,
+     "amount": 1,
+     "minutes": [
+      120,
+      130
+     ]
+    },
+    {
      "map": "a3_root01",
      "place": "The Rootdeep F1",
      "mob": 31270,
