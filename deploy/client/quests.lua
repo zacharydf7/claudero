@@ -548,7 +548,7 @@ QuestInfoList[91073] = {
 QuestInfoList[91074] = {
 	Title = "Lost Ducklings",
 	Description = {
-		"Posy's five ducklings are hiding around Fallowfield Farms, off Greenwood Road's west side. Find each one and shoo it home, then return to Posy by the farm's gate. She marks the ones still missing on your minimap."
+		"Posy's five ducklings are hiding around Fallowfield Farms, off Greenwood Road's west side. Find each one and shoo it home, then return to Posy at the foot of the pier. She marks the ones still missing on your minimap."
 	},
 	Summary = "Fallowfield Farms"
 }
@@ -593,6 +593,55 @@ QuestInfoList[91080] = {
 		"Beat 15 Brood Nurses in the Rotwood Den's hatchery before they start healing anyone, then return to the Salve-Maker by the den's back way out."
 	},
 	Summary = "Rotwood Den"
+}
+QuestInfoList[91081] = {
+	Title = "A Bad Season: Late Lunch",
+	Description = {
+		"Take Farmer Hale's lunches to the farmhand at Fallowfield Farms' gate, Mabel at the edge of the orchard in the west and Tobb on the island, past the pier. Then return to Farmer Hale in the farmyard."
+	},
+	Summary = "Fallowfield Farms"
+}
+QuestInfoList[91082] = {
+	Title = "A Bad Season: The Trail of Grain",
+	Description = {
+		"Follow the spilled grain from the orchard road south across the farm, one spill to the next, and tell Farmer Hale where it ends."
+	},
+	Summary = "Fallowfield Farms"
+}
+QuestInfoList[91083] = {
+	Title = "A Bad Season: In and Out",
+	Description = {
+		"Take the ledger from Rook's Strongbox at the back of his camp, in the south of the farm, without being seen. Stay three cells away from the cutpurses: the third time they notice you, you have to leave the camp and start over."
+	},
+	Summary = "Fallowfield Farms"
+}
+QuestInfoList[91084] = {
+	Title = "A Bad Season: Cooked Books",
+	Description = {
+		"One of the farm's four feed troughs has been used to feed something. Rook's ledger says where: not in sight of the water, no roof near it, where the ground's already turned. Find it, then return to Farmer Hale."
+	},
+	Summary = "Fallowfield Farms"
+}
+QuestInfoList[91085] = {
+	Title = "A Bad Season: Furrow",
+	Description = {
+		"Defeat Furrow, the giant mole under the big field in the south of Fallowfield Farms, then return to Farmer Hale."
+	},
+	Summary = "Fallowfield Farms"
+}
+QuestInfoList[91086] = {
+	Title = "Straw Men",
+	Description = {
+		"Bring Mabel 10 Shells from the orchard's Thornback Beetles and 10 Clovers from the Clover Grubs. Then stand her three scarecrows on their posts in the orchard and return to her."
+	},
+	Summary = "Fallowfield Farms"
+}
+QuestInfoList[91087] = {
+	Title = "Whack-a-Mole",
+	Description = {
+		"Beat 10 Burrow Moles, each within 5 seconds of popping up under you. They only come up while you're walking. Then return to the farmhand at the gate."
+	},
+	Summary = "Fallowfield Farms"
 }
 QuestInfoList[91009] = {
 	Title = "The Stolen Stash",

@@ -412,12 +412,24 @@ to the next, so a new player always knows where to go and never has to look up a
   gets a friendly moment instead: travelers, a signpost's tip, or rarely a rainbow with 5% more drops. The Wishing
   Flower, out in the quiet east, gives 2% more EXP for 5 minutes for 10 zeny, once an hour. The first card, chest, star and Guild Hall gift on an account each
   explain themselves once.
-- Fallowfield Farms (levels 2 to 9), off the road's west side, took in the five monsters that used to share the road:
-  Clover Grubs by the gate, Brook Toads at the lake, Thornback Beetles and Burrow Moles in the fields and Roadside
-  Cutpurses in the barns to the south, 200 in all. Beetles and cutpurses come to the aid of their own kind, cutpurses
-  pick up loot and moles hide when hurt. The Thornback Shell drops only from its beetles and the Cutpurse's Knife only
-  from its cutpurses. Its west and south roads are closed. By the gate, Posy's Lost Ducklings sends players to find
-  her five ducklings hiding around the farm, marked on the minimap, for the Costume Duckling Hat.
+- Fallowfield Farms (levels 2 to 9), off the road's west side, is a lakeside farm having a bad season, with moles coming
+  up underfoot and thieves carrying off the harvest (#209, npc/custom/fallowfield.txt). Clover Grubs and Burrow Moles
+  roam all of it, and the rest keep to their own part: Thornback Beetles, which roll into a ball before they stun, in
+  the orchard in the west; Brook Toads on the lakeshore; and Roadside Cutpurses at their camp in the southern woods.
+  Beetles and cutpurses come to the aid of their own kind, and cutpurses pick up loot. A mole from nearby pops up under
+  whoever is walking every 12 to 25 seconds. Every elite is Fattened: half again the HP, slow, and spilling potions as
+  it loses HP. Rook, the cutpurses' boss, comes back to the camp every 10 minutes, calls more of them and throws pepper
+  that blinds, with a second to step aside. Furrow, a giant mole, comes to the big southern field every 15 to 20
+  minutes. He digs under and comes up under someone two seconds later, out of reach in between, until half HP, when he
+  tires, stays up, swipes faster and calls moles.
+  At half past every hour the cutpurses raid the farmyard's four carts for 10 minutes, take a sack each and run. Whoever
+  beats five gets a Harvest Basket for each cart that still has a sack, and a Bronze Key if none was lost. Farmer Hale's
+  A Bad Season is five tasks: deliver three lunches, follow a trail of spilled grain, steal Rook's ledger without being
+  seen, work out from it which trough he feeds something from, and beat Furrow. The side quests are Posy's Lost
+  Ducklings, for the Costume Duckling Hat, scarecrows to build and stand up for Mabel, and moles to beat within 5
+  seconds of coming up. The farm has no craftsman and no token shop: everything it gives, it gives outright. Four
+  uniques drop only there: the Thornback Shell from its beetles, the Cutpurse's Knife from its cutpurses, Rook's Pepper
+  Pouch from Rook and Furrow's Claw from Furrow. Its west and south roads are closed.
 - Spore Hollow, the next field (levels 12 to 18), is a damp, glowing forest of fungus, reworked for #200 around status
   effects and elements. About 230 monsters of six kinds spawn, weaker by the road and harder to the west: Capspores,
   which puff Sleep at anyone up close; Rot Roaches around the rotting logs, which attack on sight, poison and scatter

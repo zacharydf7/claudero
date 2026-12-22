@@ -196,17 +196,18 @@ a1_fild01,140,145,46,60	monster	Lucky Hare	31128,5
 a1_fild01,200,78,30,20	boss_monster	Old Tusker	31129,1,600000
 a1_fild01,183,285,15,15	boss_monster	Briar Matron	31130,1,1350000,450000
 
-// Fallowfield Farms (2-9), off the road's west side: the farm's pests and the cutpurses camping in its empty barns
-// (db/import/mob_db.yml). Clover Grubs feed by the gate, Brook Toads keep to the lake shore and its island, Thornback
-// Beetles and Burrow Moles have the fields, and the Roadside Cutpurses hold the south. Beetles and cutpurses come to the
-// aid of their own kind, and cutpurses pick up loot. They used to live on Greenwood Road.
-a1_fild05,302,295,42,48	monster	Clover Grub	31118,25
-a1_fild05,226,290,36,45	monster	Clover Grub	31118,15
-a1_fild05,247,225,33,25	monster	Brook Toad	31121,27
-a1_fild05,236,163,32,13	monster	Brook Toad	31121,8
-a1_fild05,180,280,70,65	monster	Thornback Beetle	31122,40
-a1_fild05,120,240,70,90	monster	Burrow Mole	31125,40
-a1_fild05,100,135,75,90	monster	Roadside Cutpurse	31124,45
+// Fallowfield Farms (2-9), off the road's west side: the farm's pests and the cutpurses camping in its woods
+// (db/import/mob_db.yml). Clover Grubs and Burrow Moles are everywhere, Thornback Beetles keep to the orchard in the
+// west, Brook Toads to the lakeshore and Roadside Cutpurses to their camp in the southern woods, where Rook runs the
+// gang. Furrow comes to the big field in the south. Beetles and cutpurses come to the aid of their own kind, and
+// cutpurses pick up loot. fallowfield.txt has the rest.
+a1_fild05,0,0	monster	Clover Grub	31118,50
+a1_fild05,0,0	monster	Burrow Mole	31125,45
+a1_fild05,85,250,28,38	monster	Thornback Beetle	31122,25,8000
+a1_fild05,266,228,22,24	monster	Brook Toad	31121,20,8000
+a1_fild05,62,55,28,32	monster	Roadside Cutpurse	31124,25,12000
+a1_fild05,55,50,8,8	boss_monster	Rook	31552,1,600000,0,0,2
+a1_fild05,115,140,20,20	boss_monster	Furrow	31553,1,900000,300000,0,2
 
 // Spore Hollow (12-18): its own monsters (db/import/mob_db.yml), in bands that get harder the farther they are from the
 // road's end of the hollow (#200): Capspores in the mushroom rings by the entrance and the camp's side, Rot Roaches among

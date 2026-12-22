@@ -1392,6 +1392,21 @@ for (.@i = 0; .@i < .@n; .@i++)
          'autobonus2 "{ bonus bSpeedRate,25; bonus bFlee2,10; }",100,3000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 '
          'EF_INCAGILITY; }";'),
     ], [(8, 5, 10), (23, 3, 5), (24, 4, 8)], exclusive=True),
+    # Fallowfield Farms' Rook and Furrow (npc/custom/act1.txt)
+    Unique(61569, "Rook's Pepper Pouch", 2611, 11, [], 'Half empty. The other half is in somebody else\'s eyes.', [
+        ('DEX +2, LUK +2', 'bonus bDex,2; bonus bLuk,2;'),
+        ('Resistance to Blind +50%', 'bonus2 bResEff,Eff_Blind,5000;'),
+        ('Attacks have a 10% chance to Blind the target', 'bonus2 bAddEff,Eff_Blind,1000;'),
+        ('When hit, 10% chance to throw a pinch and slip away for 5 seconds: FLEE +20',
+         'autobonus2 "{ bonus bFlee,20; }",100,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_SMOKE; }";'),
+    ], [(7, 5, 10), (24, 4, 8), (17, 15, 30)], exclusive=True),
+    Unique(61570, "Furrow's Claw", 1207, 12, [], 'He had nine more, and used them all.', [
+        ('STR +2, VIT +1', 'bonus bStr,2; bonus bVit,1;'),
+        ('Damage against Brute and Insect monsters +10%', 'bonus2 bAddRace,RC_Brute,10; bonus2 bAddRace,RC_Insect,10;'),
+        ('Attacks have a 10% chance to cast Earth Spike Lv 5 on the target', 'bonus3 bAutoSpell,"WZ_EARTHSPIKE",5,100;'),
+        ('Kills have a 10% chance to dig up an Iron Ore', None),
+    ], [(3, 5, 10), (17, 15, 30), (13, 4, 8)],
+        kill='if (rand(10000) < 10 * .@drop)\n\tmakeitem 1002, 1, .@map$, .@x, .@y, false, getcharid(0);', exclusive=True),
     Unique(61224, 'Tuskhide Guard', 2101, 14, [], 'The old boar wore it for twenty winters first.', [
         ('VIT +2', 'bonus bVit,2;'),
         ('Damage taken from Brute and Demi-Human monsters -10%',

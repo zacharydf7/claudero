@@ -7765,6 +7765,104 @@ Body:
         StealProtected: true
       - Item: Matrons_Silk_Shawl
         Rate: 150
+  # Fallowfield Farms' mini-boss and boss (npc/custom/act1.txt). Rook calls his cutpurses and throws pepper, and Furrow
+  # digs from player to player until he tires (fallowfield.txt).
+  - Id: 31552
+    AegisName: A1_ROOK
+    Name: Rook
+    Level: 11
+    Hp: 1150
+    BaseExp: 260
+    JobExp: 160
+    Attack: 8
+    Attack2: 5
+    Defense: 24
+    MagicDefense: 3
+    Str: 20
+    Agi: 14
+    Vit: 12
+    Int: 3
+    Dex: 18
+    Luk: 12
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Neutral
+    ElementLevel: 1
+    WalkSpeed: 150
+    AttackDelay: 1028
+    AttackMotion: 528
+    ClientAttackMotion: 240
+    DamageMotion: 360
+    Ai: 04
+    Drops:
+      - Item: Rooks_Purse
+        Rate: 10000
+      - Item: Red_Herb
+        Rate: 5000
+      - Item: Bronze_Chest_Key
+        Rate: 1000
+      - Item: Elunium_Stone
+        Rate: 200
+      - Item: Oridecon_Stone
+        Rate: 100
+      - Item: Old_Blue_Box
+        Rate: 150
+      - Item: Rook_Card
+        Rate: 1
+        StealProtected: true
+      - Item: Rooks_Pepper_Pouch
+        Rate: 70
+  - Id: 31553
+    AegisName: A1_FURROW
+    Name: Furrow
+    Level: 12
+    Hp: 2600
+    BaseExp: 430
+    JobExp: 280
+    Attack: 9
+    Attack2: 10
+    Defense: 32
+    MagicDefense: 5
+    Str: 30
+    Agi: 6
+    Vit: 22
+    Int: 5
+    Dex: 14
+    Luk: 5
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Brute
+    Element: Earth
+    ElementLevel: 2
+    WalkSpeed: 250
+    AttackDelay: 1480
+    AttackMotion: 480
+    ClientAttackMotion: 192
+    DamageMotion: 480
+    Ai: 04
+    Drops:
+      - Item: Furrows_Hoard
+        Rate: 10000
+      - Item: Earthworm_Peeling
+        Rate: 6000
+      - Item: Bronze_Chest_Key
+        Rate: 2000
+      - Item: Elunium_Stone
+        Rate: 800
+      - Item: Oridecon_Stone
+        Rate: 500
+      - Item: Old_Blue_Box
+        Rate: 500
+      - Item: Furrow_Card
+        Rate: 1
+        StealProtected: true
+      - Item: Furrows_Claw
+        Rate: 120
   # Spore Hollow (npc/custom/act1.txt): its own monsters for levels 12 to 18, with looks that fit a damp,
   # fungal forest (mob_avail.yml), with behaviors (mob_skill_db.txt, mob_chat_db.yml) and their own cards.
   # The official monsters they replace live on in Act 1's Memory Rift.

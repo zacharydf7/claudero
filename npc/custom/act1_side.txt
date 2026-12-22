@@ -347,8 +347,8 @@ a1_fild01,50,114,6	script	Peddler	1_M_MERCHANT,{
 	case -1:
 		mes "Third time this month! I'd barely left Hunter's Rest when a pack of cutpurses jumped out of the " +
 			"hedges and helped themselves.";
-		mes "They've holed up in the old barns at Fallowfield Farms, down the track off the road's west side. Teach 10 " +
-			"of those Roadside Cutpurses a lesson, would you? I'll make it worth your while.";
+		mes "They've holed up in the southern woods at Fallowfield Farms, down the track off the road's west side. " +
+			"Teach 10 of those Roadside Cutpurses a lesson, would you? I'll make it worth your while.";
 		mes "^777777(" + callfunc("F_PowerLine", 6, 10) + ")^000000";
 		next;
 		if (select("I'll deal with them:Not now") == 2)

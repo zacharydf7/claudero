@@ -66,9 +66,9 @@ function	script	F_StarData	{
 	setarray $@StarSpotX[68], 30, 37, 50; setarray $@StarSpotY[68], 250, 204, 230; $@StarSpots[17] = 3;
 	$@StarMaps$[9] = "a1_fild05"; $@StarNames$[9] = "Fallowfield Farms";
 	$@StarRegion[9] = 1; $@StarHunt[9] = 500; $@StarTier[9] = 1;
-	$@StarMobs$[9] = " 31118 31121 31122 31125 31124 ";
+	$@StarMobs$[9] = " 31118 31125 31122 31121 31124 ";
 	$@StarChests[9] = 1;
-	setarray $@StarSpotX[72], 82, 234, 29, 155; setarray $@StarSpotY[72], 54, 308, 201, 142; $@StarSpots[18] = 4;
+	setarray $@StarSpotX[72], 77, 235, 161, 73; setarray $@StarSpotY[72], 34, 321, 198, 282; $@StarSpots[18] = 4;
 	$@StarMaps$[10] = "a1_fild06"; $@StarNames$[10] = "Mossgate Gardens";
 	$@StarRegion[10] = 1; $@StarHunt[10] = 500; $@StarTier[10] = 1;
 	$@StarMobs$[10] = " 31133 31134 31136 31138 31148 ";
@@ -468,7 +468,7 @@ a1_dun03,12,280,0	duplicate(StarChest)	Treasure Chest#a1_dun03_0	1324,8,8
 a1_dun03,16,67,0	duplicate(StarChest)	Treasure Chest#a1_dun03_1	1324,8,8
 a1_dun04,83,206,0	duplicate(StarChest)	Treasure Chest#a1_dun04_0	1324,8,8
 a1_dun04,30,250,0	duplicate(StarChest)	Treasure Chest#a1_dun04_1	1324,8,8
-a1_fild05,82,54,0	duplicate(StarChest)	Treasure Chest#a1_fild05_0	1324,8,8
+a1_fild05,77,34,0	duplicate(StarChest)	Treasure Chest#a1_fild05_0	1324,8,8
 a1_fild06,188,59,0	duplicate(StarChest)	Treasure Chest#a1_fild06_0	1324,8,8
 a1_fild07,51,219,0	duplicate(StarChest)	Treasure Chest#a1_fild07_0	1324,8,8
 a1_fild08,182,297,0	duplicate(StarChest)	Treasure Chest#a1_fild08_0	1324,8,8

@@ -99,3 +99,6 @@ Body:
   - Id: 1021
     Color: 0xFFFFFF
     Dialog: "Hold still, you!"
+  - Id: 1022
+    Color: 0xFFFFFF
+    Dialog: "*rolls into a ball*"

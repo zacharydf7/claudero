@@ -13,7 +13,7 @@ _spec.loader.exec_module(bestiary)
 ROOT = Path(__file__).resolve().parent.parent
 GUIDED_ATTACK = '172'
 # Levels 1 to 12, where a new character learns to play.
-STARTER_MAPS = ('a1_fild01', 'a1_fild05')
+STARTER_MAPS = ('a1_fild01',)
 # A spawn that takes this long to come back is a rare.
 RARE_DELAY = 60000
 SPAWN = re.compile(r'^(a\d_\w+),\d+,\d+\S*\tmonster\t[^\t]+\t(\d+),(\d+)(?:,(\d+))?', re.M)

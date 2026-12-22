@@ -1,0 +1,1043 @@
+//===== Fallowfield Farms =====================================
+//= What happens on Fallowfield Farms (a1_fild05, act1.txt), the lakeside farm having a bad season (#209): moles that
+//= pop up underfoot, the Fattened elites, Rook and Furrow, and the Harvest Raid (FallowFarm below); Farmer Hale's A
+//= Bad Season (five tasks); and the farm's side quests, Posy's Lost Ducklings among them.
+//= The quests' text is in deploy/client/quests.lua and their kill counts in db/import/quest_db.yml.
+//= deploy/acts/build.py reads the questinfo lines for the portal's Acts page.
+//============================================================
+
+// F_FarmKill (a kill hook, killhook.txt): a Fattened elite bursts with food; a raider beaten with a sack gives it back
+// to its cart (FallowFarm's .Sack), and any raider counts toward the raid's reward; and a mole beaten within
+// $@FarmWhack seconds of surfacing counts for Whack-a-Mole.
+function	script	F_FarmKill	{
+	if (strcharinfo(3) != "a1_fild05")
+		return;
+	.@mob = getarg(0);
+	.@x = getarg(1);
+	.@y = getarg(2);
+	if (getarg(3) == 1 && .@x)
+		makeitem 60010, 3, "this", .@x, .@y, false, getcharid(0);	// Health Potion
+	if (.@mob == 31124) {
+		.@i = inarray($@FarmRaider, killedgid);
+		if (.@i < 0)
+			return;
+		.@cart = $@FarmLoot[.@i] - 1;
+		$@FarmLoot[.@i] = 0;
+		if (.@cart >= 0) {
+			$@FarmSacks[.@cart]++;
+			mapannounce "a1_fild05", "A sack of the harvest is back on its cart!", bc_map, 0x99DD77;
+		}
+	} else if (.@mob != 31125) {
+		return;
+	} else if (gettimetick(2) - getd("$@FarmMole" + killedgid) > $@FarmWhack) {
+		return;
+	}
+	for (.@i = 0; .@i < getarg(5); .@i++) {
+		attachrid getelementofarray(getarg(4), .@i);
+		if (.@mob == 31124) {
+			if (@farmraid != $@FarmRaid) {
+				@farmraid = $@FarmRaid;
+				@farmbeat = 0;
+			}
+			if (++@farmbeat == $@FarmHelp)
+				dispbottom "That's " + $@FarmHelp + " raiders. Farmer Hale has seen you fight. Stay until the raid's " +
+					"over, and you'll get your share of whatever's still on the carts.", 0x99DD77;
+		} else if (checkquest(91087) == 1 && A1Moles < 10) {
+			A1Moles++;
+			questinfo_refresh;
+			dispbottom "Whack-a-Mole: " + A1Moles + " of 10.", 0x99DD77;
+		}
+	}
+	return;
+}
+
+// F_FarmSide: whether the attached player sees the farm's side quests yet.
+function	script	F_FarmSide	{
+	return checkquest(91081) == 2 || BaseLevel >= 8;
+}
+
+//===== The farm =============================================
+// One timer, every second, runs the moles, both bosses, the Harvest Raid and the watch on Rook's camp. Each player gets
+// a moment every 4 to 7 minutes.
+-	script	FallowFarm	-1,{
+OnInit:
+	.Map$ = "a1_fild05";
+	$@FarmWhack = 5;	// seconds after surfacing in which a beaten mole counts for Whack-a-Mole
+	$@FarmHelp = 5;	// raiders to beat for a share of the harvest
+	.MoleReach = 10;	// how far a mole tunnels to come up under someone
+	.PepperEvery = 12;	// seconds between Rook's pepper pouches
+	.LadsEvery = 15;	// and between his calls
+	.DigEvery = 9;	// seconds Furrow stays up before he digs again
+	.DigHurt = 12;	// the percent of Max HP he takes when he comes up under someone
+	.MolesEvery = 20;	// seconds between the moles that come to him below half HP
+
+	.RaidLasts = 600;
+	.RaidEvery = 25;	// seconds between groups of raiders
+	.CartSacks = 4;
+	.SackSpeed = 300;	// a raider's walking speed with a sack on its back, half as fast as without one
+	// The carts (Harvest Cart#ff0 to #ff3 below), around the yard
+	setarray .CartX, 198, 226, 207, 236;
+	setarray .CartY, 257, 252, 236, 240;
+	// Where the raiders come from and run back to, the two carts each way in leads to, and the stop between them:
+	// unitwalk refuses more than 14 steps around obstacles.
+	setarray .WayX, 185, 222, 250;
+	setarray .WayY, 240, 276, 250;
+	setarray .WayCart, 0, 2, 0, 1, 1, 3;
+	setarray .StopX, 196, 212, 239;
+	setarray .StopY, 246, 264, 250;
+
+	// Rook's camp, for In and Out
+	.CampX1 = 34;
+	.CampY1 = 23;
+	.CampX2 = 90;
+	.CampY2 = 87;
+	setarray .Sounds$, "se_field_wind_01.wav", "se_prtbird_01.wav", "se_field_wind_02.wav", "se_prtbird_01.wav";
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	.@now = gettimetick(2);
+	if (getmapusers(.Map$)) {
+		callsub S_Rook;
+		callsub S_Furrow;
+		callsub S_Moles;
+		callsub S_Camp;
+		if (.@now % 2 == 0)
+			callsub S_Fattened;
+		if (.@now >= .NextSound) {
+			.NextSound = .@now + rand(20, 45);
+			soundeffectall .Sounds$[rand(getarraysize(.Sounds$))], 0, .Map$;
+		}
+	}
+	if (.RaidEnd)
+		callsub S_Raid;
+	end;
+
+// S_Moles: whoever walks across the farm wakes the moles. Every 12 to 25 seconds the ground shivers where a walking
+// player stands, and a second later an idle Burrow Mole from nearby pops up there and attacks. Nobody standing still is
+// bothered. $@FarmMole<GID> keeps when it surfaced.
+S_Moles:
+	freeloop(1);
+	.@now = gettimetick(2);
+	for (.@i = getarraysize(.DigMole) - 1; .@i >= 0; .@i--) {
+		.@gid = .DigMole[.@i];
+		if (unitexists(.@gid)) {
+			getunitdata .@gid, .@mole;
+			if (.@mole[UMOB_HP] > 0 && !.@mole[UMOB_TARGETID]) {
+				unitwarp .@gid, .Map$, .DigX[.@i], .DigY[.@i];
+				setd "$@FarmMole" + .@gid, .@now;
+				unittalk .@gid, "Burrow Mole : *pops up*";
+				unitattack .@gid, .DigAid[.@i];
+			}
+		}
+	}
+	deletearray .DigMole;
+	deletearray .DigAid;
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@aid = .@aids[.@i];
+		if (getmapxy(.@m$, .@x, .@y, BL_PC, .@aid) < 0)
+			continue;
+		.@cell = .@x * 1000 + .@y;
+		.@moved = getd(".Cell" + .@aid) != .@cell;
+		setd ".Cell" + .@aid, .@cell;
+		if (!.@moved || .@now < getd(".MoleAt" + .@aid))
+			continue;
+		.@k = getareaunits(BL_MOB, .Map$, .@x - .MoleReach, .@y - .MoleReach, .@x + .MoleReach, .@y + .MoleReach,
+			.@near);
+		for (.@j = 0; .@j < .@k; .@j++) {
+			getunitdata .@near[.@j], .@mole;
+			if (.@mole[UMOB_MOBID] != 31125 || .@mole[UMOB_HP] <= 0 || .@mole[UMOB_TARGETID] || .@mole[UMOB_ELITE] == 1)
+				continue;
+			setd ".MoleAt" + .@aid, .@now + rand(12, 25);
+			.@d = getarraysize(.DigMole);
+			.DigMole[.@d] = .@near[.@j];
+			.DigAid[.@d] = .@aid;
+			.DigX[.@d] = .@x;
+			.DigY[.@d] = .@y;
+			movenpc "#ffdig" + .@d % 4, .@x, .@y;
+			specialeffect EF_DUST, AREA, "#ffdig" + .@d % 4;
+			break;
+		}
+	}
+	return;
+
+// S_Fattened: every elite on the farm is Fattened: half again the HP and slow on its feet, and it spills a potion for
+// anyone to grab at every quarter of its HP.
+S_Fattened:
+	.@n = getmapunits(BL_MOB, .Map$, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@gid = .@gids[.@i];
+		getunitdata .@gid, .@mob;
+		if (.@mob[UMOB_ELITE] != 1 || .@mob[UMOB_HP] <= 0)
+			continue;
+		.@name$ = getunitname(.@gid);
+		// A spawned monster keeps its GID when it respawns, and an elite's respawn resets its name: then it's a new
+		// one.
+		if (strpos(.@name$, "Fattened ") != 0) {
+			// Names stop at 23 characters, so a long one drops its modifiers, or its kind's first word.
+			.@name$ = "Fattened " + getmonsterinfo(.@mob[UMOB_MOBID], MOB_NAME);
+			if (getstrlen(.@name$) > 23) {
+				explode(.@word$, .@name$, " ");
+				.@name$ = "Fattened " + .@word$[getarraysize(.@word$) - 1];
+			}
+			setunitname .@gid, .@name$;
+			setunitdata .@gid, UMOB_MAXHP, .@mob[UMOB_MAXHP] * 3 / 2;
+			setunitdata .@gid, UMOB_HP, .@mob[UMOB_MAXHP] * 3 / 2;
+			setunitdata .@gid, UMOB_SPEED, getmonsterinfo(.@mob[UMOB_MOBID], MOB_SPEED) * 5 / 4;
+			setd ".Quarter" + .@gid, 3;
+			continue;
+		}
+		.@left = .@mob[UMOB_HP] * 4 / .@mob[UMOB_MAXHP];
+		if (.@left >= getd(".Quarter" + .@gid))
+			continue;
+		setd ".Quarter" + .@gid, .@left;
+		makeitem 60010, 2, .Map$, .@mob[UMOB_X], .@mob[UMOB_Y];	// Health Potion
+		unittalk .@gid, .@name$ + " : *burp*";
+	}
+	return;
+
+// S_Rook: every .LadsEvery seconds of a fight Rook calls two Roadside Cutpurses unless four of his still stand, and
+// every .PepperEvery seconds he throws a pouch of pepper at his target's spot, which bursts a second later and blinds
+// everyone within a cell for 3 seconds.
+S_Rook:
+	.@last = .Rook;
+	.Rook = callfunc("F_Boss", .Map$, 31552);
+	if (!.Rook)
+		return;
+	getunitdata .Rook, .@rook;
+	if (.Rook != .@last || .@rook[UMOB_HP] <= 0) {
+		callfunc "F_BroodLeft", .@last, true;
+		.Pepper = 0;
+		.PepperAt = 0;
+		.Lads = 0;
+	}
+	if (.@rook[UMOB_HP] <= 0)
+		return;
+	if (.PepperAt && gettimetick(2) >= .PepperAt) {
+		.PepperAt = 0;
+		specialeffect EF_SMOKE, AREA, "#ffpepper";
+		.@n = getareaunits(BL_PC, .Map$, .PepperX - 1, .PepperY - 1, .PepperX + 1, .PepperY + 1, .@aids);
+		for (.@i = 0; .@i < .@n; .@i++) {
+			attachrid .@aids[.@i];
+			if (Hp) {
+				sc_start SC_BLIND, 3000, 0, 10000, SCSTART_NOTICKDEF;
+				dispbottom "Pepper! Step aside when Rook reaches for a pouch.", 0xFFAA66;
+			}
+			detachrid;
+		}
+	}
+	if (!.@rook[UMOB_TARGETID])
+		return;
+	if (++.Lads >= .LadsEvery && callfunc("F_BroodLeft", .Rook) < 4) {
+		.Lads = 0;
+		unittalk .Rook, "Rook : Get 'em, lads!";
+		callfunc "F_BroodCall", .Rook, .Map$, 31124, 2;
+	}
+	if (++.Pepper < .PepperEvery || getunittype(.@rook[UMOB_TARGETID]) != BL_PC)
+		return;
+	.Pepper = 0;
+	getmapxy(.@m$, .PepperX, .PepperY, BL_PC, .@rook[UMOB_TARGETID]);
+	.PepperAt = gettimetick(2) + 1;
+	movenpc "#ffpepper", .PepperX, .PepperY;
+	specialeffect EF_LOCKON, AREA, "#ffpepper";
+	unittalk .Rook, "Rook : *reaches for a pouch*";
+	return;
+
+// S_Furrow: down to half HP, Furrow never stays put. Every .DigEvery seconds he digs under, out of reach, the ground
+// shakes under one of the players near him for two seconds, and he comes up there. Below half HP he's too tired to
+// dig: he stays up and swipes faster, and two Burrow Moles come to him every .MolesEvery seconds.
+S_Furrow:
+	.@last = .Furrow;
+	.Furrow = callfunc("F_Boss", .Map$, 31553);
+	if (!.Furrow)
+		return;
+	getunitdata .Furrow, .@furrow;
+	if (.Furrow != .@last || .@furrow[UMOB_HP] <= 0) {
+		callfunc "F_BroodLeft", .@last, true;
+		if (.UnderAt && .@last && unitexists(.@last)) {
+			setunitdata .@last, UMOB_DMGIMMUNE, 0;
+			setunitdata .@last, UMOB_MODE, .Mode;
+		}
+		.Dig = 0;
+		.UnderAt = 0;
+		.Tired = false;
+		.MolesAt = 0;
+	}
+	if (.@furrow[UMOB_HP] <= 0)
+		return;
+	.@now = gettimetick(2);
+	if (.UnderAt) {
+		if (.@now < .UnderAt)
+			return;
+		.UnderAt = 0;
+		setunitdata .Furrow, UMOB_DMGIMMUNE, 0;
+		setunitdata .Furrow, UMOB_MODE, .Mode;
+		unitwarp .Furrow, .Map$, .UnderX, .UnderY;
+		specialeffect EF_CRASHEARTH, AREA, "#ffurrow";
+		callfunc "F_Burst", .Map$, .UnderX, .UnderY, 1, .DigHurt,
+			"Furrow comes up right under you! Move when the ground shakes.";
+		return;
+	}
+	if (!.@furrow[UMOB_TARGETID])
+		return;
+	if (.@furrow[UMOB_HP] * 2 < .@furrow[UMOB_MAXHP]) {
+		if (!.Tired) {
+			.Tired = true;
+			setunitdata .Furrow, UMOB_ADELAY, .@furrow[UMOB_ADELAY] * 7 / 10;
+			unittalk .Furrow, "Furrow : *wheezes, and stops digging*";
+		}
+		if (.@now >= .MolesAt) {
+			.MolesAt = .@now + .MolesEvery;
+			callfunc "F_BroodCall", .Furrow, .Map$, 31125, 2;
+		}
+		return;
+	}
+	if (++.Dig < .DigEvery)
+		return;
+	.@n = getareaunits(BL_PC, .Map$, .@furrow[UMOB_X] - 12, .@furrow[UMOB_Y] - 12, .@furrow[UMOB_X] + 12,
+		.@furrow[UMOB_Y] + 12, .@aids);
+	if (!.@n)
+		return;
+	.Dig = 0;
+	getmapxy(.@m$, .UnderX, .UnderY, BL_PC, .@aids[rand(.@n)]);
+	.UnderAt = .@now + 2;
+	.Mode = .@furrow[UMOB_MODE];
+	unitstopattack .Furrow;
+	setunitdata .Furrow, UMOB_MODE, .Mode & ~(MD_CANMOVE | MD_CANATTACK);
+	setunitdata .Furrow, UMOB_DMGIMMUNE, 1;
+	movenpc "#ffurrow", .UnderX, .UnderY;
+	specialeffect EF_DUST, AREA, "#ffurrow";
+	specialeffect EF_LOCKON, AREA, "#ffurrow";
+	unittalk .Furrow, "Furrow : *digs under*";
+	return;
+
+//===== The Harvest Raid
+// Every hour, at half past, the gang comes for the harvest for 10 minutes. Small groups of raiders walk up to the four
+// carts around the yard, take a sack each and run back the way they came. Beating one with a sack puts it back. Whoever
+// beat $@FarmHelp raiders gets a Harvest Basket for every cart that still has a sack, and a Bronze Key if no sack was
+// lost at all. Until it ends, the farm gives 20% more base EXP and drops.
+OnMinute30:
+	if (.RaidEnd || !getmapusers(.Map$))
+		end;
+OnRaid:
+	$@FarmRaid = gettimetick(2);
+	.RaidEnd = $@FarmRaid + .RaidLasts;
+	.RaidAt = $@FarmRaid + 10;
+	deletearray $@FarmRaider;
+	deletearray $@FarmLoot;
+	for (.@i = 0; .@i < 4; .@i++) {
+		$@FarmSacks[.@i] = .CartSacks;
+		enablenpc "Harvest Cart#ff" + .@i;
+	}
+	setmapflag .Map$, MF_BEXP, 120;
+	setmapflag .Map$, MF_DROPBONUS, 20;
+	mapannounce .Map$, "The gang's after the harvest! Guard the carts in the farmyard!", bc_map, 0x99DD77;
+	end;
+
+// S_Raid: a second of the raid. $@FarmRaider keeps the raiders' GIDs, $@FarmLoot the cart each took a sack from (plus
+// one, 0 for none), .RaiderCart the cart it's after, .RaiderWay the way it came and .RaiderCell where it last was.
+S_Raid:
+	.@now = gettimetick(2);
+	if (.@now >= .RaidEnd) {
+		callsub S_RaidEnd;
+		return;
+	}
+	for (.@i = getarraysize($@FarmRaider) - 1; .@i >= 0; .@i--) {
+		.@gid = $@FarmRaider[.@i];
+		.@alive = unitexists(.@gid);
+		if (.@alive) {
+			getunitdata .@gid, .@thief;
+			.@alive = .@thief[UMOB_HP] > 0;
+		}
+		.@way = .RaiderWay[.@i];
+		.@cart = .RaiderCart[.@i];
+		.@x = .@thief[UMOB_X];
+		.@y = .@thief[UMOB_Y];
+		.@home = distance(.@thief[UMOB_X], .@thief[UMOB_Y], .WayX[.@way], .WayY[.@way]) <= 2;
+		.@gone = .@alive && $@FarmLoot[.@i] && .@home;
+		if (!.@alive || .@gone) {
+			if (.@gone) {
+				removemonster .@gid;
+				.Lost++;
+				mapannounce .Map$, "A raider gets away with a sack of the harvest.", bc_map, 0xFFAA66;
+			}
+			deletearray $@FarmRaider[.@i], 1;
+			deletearray $@FarmLoot[.@i], 1;
+			deletearray .RaiderWay[.@i], 1;
+			deletearray .RaiderCart[.@i], 1;
+			deletearray .RaiderCell[.@i], 1;
+			continue;
+		}
+		.@still = .RaiderCell[.@i] == .@x * 1000 + .@y;
+		.RaiderCell[.@i] = .@x * 1000 + .@y;
+		if ($@FarmLoot[.@i]) {
+			if (.@still)
+				callsub S_RaiderWalk, .@gid, .@way, .@x, .@y, .WayX[.@way], .WayY[.@way];
+			continue;
+		}
+		// An empty cart sends it to its way's other one.
+		if (!$@FarmSacks[.@cart]) {
+			.@cart = .WayCart[.@way * 2] == .@cart ? .WayCart[.@way * 2 + 1] : .WayCart[.@way * 2];
+			.RaiderCart[.@i] = .@cart;
+		}
+		if (distance(.@x, .@y, .CartX[.@cart], .CartY[.@cart]) > 2) {
+			if (.@still && !.@thief[UMOB_TARGETID])
+				callsub S_RaiderWalk, .@gid, .@way, .@x, .@y, .CartX[.@cart], .CartY[.@cart];
+			continue;
+		}
+		if ($@FarmSacks[.@cart]) {
+			$@FarmSacks[.@cart]--;
+			$@FarmLoot[.@i] = .@cart + 1;
+			unitstopattack .@gid;
+			setunitdata .@gid, UMOB_SPEED, .SackSpeed;
+			unittalk .@gid, "Roadside Cutpurse : Got one! Run!";
+			callsub S_RaiderWalk, .@gid, .@way, .@x, .@y, .WayX[.@way], .WayY[.@way];
+		}
+	}
+	if (.@now < .RaidAt || .@now > .RaidEnd - 40)
+		return;
+	.RaidAt = .@now + .RaidEvery;
+	.@way = rand(3);
+	.@count = min(2 + getareausers(.Map$, 160, 215, 290, 300) / 2, 5);
+	areamonster .Map$, .WayX[.@way] - 1, .WayY[.@way] - 1, .WayX[.@way] + 1, .WayY[.@way] + 1, "--ja--", 31124, .@count;
+	copyarray .@gids[0], $@mobid[0], .@count;
+	for (.@i = 0; .@i < .@count; .@i++) {
+		.@k = getarraysize($@FarmRaider);
+		$@FarmRaider[.@k] = .@gids[.@i];
+		$@FarmLoot[.@k] = 0;
+		.RaiderWay[.@k] = .@way;
+		.RaiderCart[.@k] = .WayCart[.@way * 2 + rand(2)];
+	}
+	return;
+
+// S_RaiderWalk <GID>, <way>, <x>, <y>, <to x>, <to y>: sends a raider that has stopped at <x>, <y> on, by way of its
+// way's stop when that's still ahead. A freeze or a stun can leave its last walk unfinished, so that one ends first.
+S_RaiderWalk:
+	// A fight can leave it where the straight way is blocked, so now and then it takes the stop from anywhere.
+	.@far = distance(getarg(2), getarg(3), getarg(4), getarg(5)) > 14 || !rand(4);
+	unitstopwalk getarg(0), USW_FORCE_STOP;
+	unitwalk getarg(0), .@far ? .StopX[getarg(1)] : getarg(4), .@far ? .StopY[getarg(1)] : getarg(5);
+	return;
+
+// S_RaidEnd: pays whoever helped and is still on the farm, and clears the raid away.
+S_RaidEnd:
+	.RaidEnd = 0;
+	for (.@i = 0; .@i < getarraysize($@FarmRaider); .@i++) {
+		if (unitexists($@FarmRaider[.@i])) {
+			if ($@FarmLoot[.@i])
+				.Lost++;
+			removemonster $@FarmRaider[.@i];
+		}
+	}
+	deletearray $@FarmRaider;
+	deletearray $@FarmLoot;
+	deletearray .RaiderWay;
+	deletearray .RaiderCart;
+	deletearray .RaiderCell;
+	for (.@i = 0; .@i < 4; .@i++) {
+		.@carts += $@FarmSacks[.@i] > 0;
+		disablenpc "Harvest Cart#ff" + .@i;
+	}
+	// Every map's bexp is 100 unless set, and 0 would mean no base EXP at all.
+	setmapflag .Map$, MF_BEXP, 100;
+	removemapflag .Map$, MF_DROPBONUS;
+	mapannounce .Map$, "The raid's over. " + (.Lost ? "The gang got away with " + .Lost + " of " + 4 * .CartSacks +
+		" sacks." : "They didn't get a single sack!"), bc_map, 0x99DD77;
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		attachrid .@aids[.@i];
+		if (@farmraid == $@FarmRaid && @farmbeat >= $@FarmHelp && .@carts) {
+			getmapxy(.@m$, .@x, .@y, BL_PC);
+			if (checkweight(60500, .@carts))
+				getitem 60500, .@carts;	// Harvest Basket
+			else
+				makeitem 60500, .@carts, "this", .@x, .@y, false, getcharid(0);
+			if (!.Lost) {
+				if (checkweight(60022, 1))
+					getitem 60022, 1;	// Bronze Key
+				else
+					makeitem 60022, 1, "this", .@x, .@y, false, getcharid(0);
+			}
+			dispbottom "Farmer Hale: \"" + (.Lost ? "Here's your share of what's left." :
+				"Every last sack! Here's your share, and something extra.") + "\"", 0x99DD77;
+		}
+		detachrid;
+	}
+	.Lost = 0;
+	return;
+
+//===== Rook's camp
+// S_Camp: for In and Out (91083). A player on the quest who comes within two cells of a cutpurse or Rook in the camp
+// is spotted. The third time, the ledger is locked away until they've left the camp.
+S_Camp:
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		attachrid .@aids[.@i];
+		.@sneaks = checkquest(91083) == 1 && !A1Accounts && Hp;
+		getmapxy(.@m$, .@x, .@y, BL_PC);
+		if (.@x < .CampX1 || .@x > .CampX2 || .@y < .CampY1 || .@y > .CampY2) {
+			if (.@sneaks && @farmseen >= 3)
+				dispbottom "The camp settles down again. You could give it another try.", 0x99DD77;
+			@farmseen = 0;
+			.@sneaks = false;
+		}
+		// Once seen, there's time to back off.
+		if (@farmseen >= 3 || gettimetick(2) < @farmseenat + 6)
+			.@sneaks = false;
+		detachrid;
+		if (!.@sneaks)
+			continue;
+		.@k = getareaunits(BL_MOB, .Map$, .@x - 2, .@y - 2, .@x + 2, .@y + 2, .@near);
+		for (.@j = 0; .@j < .@k; .@j++) {
+			getunitdata .@near[.@j], .@thief;
+			if ((.@thief[UMOB_MOBID] != 31124 && .@thief[UMOB_MOBID] != 31552) || .@thief[UMOB_HP] <= 0)
+				continue;
+			unittalk .@near[.@j], getunitname(.@near[.@j]) + " : Who's that?";
+			attachrid .@aids[.@i];
+			@farmseenat = gettimetick(2);
+			if (++@farmseen < 3)
+				dispbottom "They've noticed you (" + @farmseen + " of 3). The third time, they'll hide the ledger. " +
+					"Stay three cells away from them.", 0xFFAA66;
+			else
+				dispbottom "They've seen you, and the ledger's locked away. Leave the camp and let them settle down.",
+					0xFFAA66;
+			detachrid;
+			break;
+		}
+	}
+	return;
+
+//===== Moments
+OnPCLoadMapEvent:
+	if (strcharinfo(3) != .Map$)
+		end;
+	// Ducklings already sent home, and scarecrows not yet stood up
+	for (.@i = 1; .@i <= 5; .@i++) {
+		if (checkquest(91074) == 2 || A1Ducklings & 1 << .@i)
+			cloakonnpcself "Duckling#" + .@i;
+	}
+	for (.@i = 0; .@i < 3; .@i++) {
+		if (!(A1Straw & 1 << .@i))
+			cloakonnpcself "Scarecrow#ff" + .@i;
+	}
+	if (!@fallow) {
+		@fallow = true;
+		addtimer rand(240, 420) * 1000, strnpcinfo(3) + "::OnMoment";
+	}
+	end;
+
+// OnMoment: a sound and a line for the attached player.
+OnMoment:
+	if (strcharinfo(3) != .Map$) {
+		@fallow = false;
+		end;
+	}
+	addtimer rand(240, 420) * 1000, strnpcinfo(3) + "::OnMoment";
+	if (!Hp)
+		end;
+	switch (rand(5)) {
+	case 0:
+		soundeffect "se_prtbird_01.wav", 0;
+		dispbottom "A rooster crows from the farmhouse. It's nowhere near morning.", 0x99DD77;
+		break;
+	case 1:
+		soundeffect "se_field_wind_01.wav", 0;
+		dispbottom "The wind runs through what's left of the wheat.", 0x99DD77;
+		break;
+	case 2:
+		soundeffect "toad_stand.wav", 0;
+		dispbottom "Something jumps in the lake. By the time you look, there's only the ripple.", 0x99DD77;
+		break;
+	case 3:
+		specialeffect2 EF_DUST;
+		dispbottom "A molehill shivers, then goes still.", 0x99DD77;
+		break;
+	case 4:
+		dispbottom "Someone whistles from the south. Someone else whistles back.", 0x99DD77;
+		break;
+	}
+	end;
+}
+
+// Where moles, Furrow and Rook's pepper are about to land
+a1_fild05,1,1,0	script	#ffpepper	HIDDEN_NPC,{
+	end;
+}
+a1_fild05,1,1,0	duplicate(#ffpepper)	#ffurrow	HIDDEN_NPC
+a1_fild05,1,1,0	duplicate(#ffpepper)	#ffdig0	HIDDEN_NPC
+a1_fild05,1,1,0	duplicate(#ffpepper)	#ffdig1	HIDDEN_NPC
+a1_fild05,1,1,0	duplicate(#ffpepper)	#ffdig2	HIDDEN_NPC
+a1_fild05,1,1,0	duplicate(#ffpepper)	#ffdig3	HIDDEN_NPC
+
+// The raid's carts, in the yard only while it lasts
+-	script	HarvestCart	-1,{
+	.@sacks = $@FarmSacks[atoi(charat(strnpcinfo(2), 2))];
+	dispbottom .@sacks ? "Sacks of the harvest, " + .@sacks + " of 4 still here." : "An empty cart.", 0x99DD77;
+	end;
+
+OnInit:
+	if (strnpcinfo(2) != "")
+		disablenpc strnpcinfo(0);
+	end;
+}
+a1_fild05,198,257,4	duplicate(HarvestCart)	Harvest Cart#ff0	4_WOODBOX
+a1_fild05,226,252,4	duplicate(HarvestCart)	Harvest Cart#ff1	4_WOODBOX
+a1_fild05,207,236,4	duplicate(HarvestCart)	Harvest Cart#ff2	4_WOODBOX
+a1_fild05,236,240,4	duplicate(HarvestCart)	Harvest Cart#ff3	4_WOODBOX
+
+a1_fild05,357,313,4	script	Farmhand	4_M_MIDDLE1,{
+	mes "[Farmhand]";
+	if (checkquest(91081) == 1 && !(A1Lunch & 1)) {
+		callfunc "F_FarmLunch", 0;
+		mes "Is that Hale's rye? Bless her. I've stood here since dawn, telling people not to come in.";
+		mes "Did you notice the moles yet? You will. They come up where you're walking.";
+		close;
+	}
+	switch (checkquest(91087)) {
+	case -1:
+		if (callfunc("F_FarmSide")) {
+			mes "I had a system. See a molehill, hit it. Now they come up behind me, and by the time I've turned " +
+				"around they've dug in and settled down.";
+			mes "You've got to get them while they're still blinking. 10 moles, each inside 5 seconds of coming up. " +
+				"Do that, and I'll give you my good gloves.";
+			mes "^777777(" + callfunc("F_PowerLine", 8, 11) + ")^000000";
+			next;
+			if (select("Easy:Not now") == 2)
+				close;
+			setquest 91087;
+			mes "[Farmhand]";
+			mes "Keep walking. They only come up under feet.";
+			close;
+		}
+		break;
+	case 1:
+		if (A1Moles < 10) {
+			mes A1Moles + " of 10. Inside 5 seconds, remember, and keep walking.";
+			close;
+		}
+		if (!checkweight(60502, 1)) {
+			mes "You're carrying too much for the gloves. Make some room and come back.";
+			close;
+		}
+		callfunc "F_SideDone", 91087, "#FarmLegacy", 2, 100, "Whack-a-Mole";
+		mes "Ten! I heard every one of them from here. The gloves are yours. Moleskin, so mind who you wave at.";
+		getexp 900, 500;
+		getitem 60502, 1;	// Molehide Gloves
+		close;
+	}
+	mes "Welcome to Fallowfield, what's left of it. Farmer Hale's in the yard in the middle, if you're looking for " +
+		"work.";
+	mes "The west and south roads are shut until somebody deals with the gang. The only way out is the way you came " +
+		"in.";
+	close;
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(91087) == -1 && F_FarmSide()";
+	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(91087) == 1 && A1Moles >= 10";
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91081) == 1 && !(A1Lunch & 1)";
+	end;
+}
+
+//===== A Bad Season =========================================
+// Farmer Hale's five tasks: Late Lunch (91081, A1Lunch has a bit for each lunch delivered), The Trail of Grain (91082,
+// A1Grain counts the spills followed), In and Out (91083, A1Accounts once the ledger is in hand), Cooked Books
+// (91084, A1Trough once the right trough is found) and Furrow (91085).
+a1_fild05,213,266,4	script	Farmer Hale	4_F_HUGRANMA,{
+	while (.@step < 5 && checkquest(.Quest[.@step]) == 2)
+		.@step++;
+	mes "[Farmer Hale]";
+	if (.@step == 5) {
+		mes "First quiet week in a year. The gang still comes by every hour, at half past, but that's just " +
+			"exercise.";
+		mes "Beat 5 of them while a raid's on, and you'll get a basket for every cart that comes through it.";
+		close;
+	}
+	.@quest = .Quest[.@step];
+	if (checkquest(.@quest) == -1) {
+		mes .Offer$[.@step];
+		mes "^777777(" + callfunc("F_PowerLine", .Low[.@step], .High[.@step]) + ")^000000";
+		next;
+		if (select("I'll do it:Not now") == 2)
+			close;
+		setquest .@quest;
+		mes "[Farmer Hale]";
+		mes .Hint$[.@step];
+		close;
+	}
+	switch (.@step) {
+	case 0:
+		.@done = A1Lunch == 7;
+		break;
+	case 1:
+		.@done = A1Grain == 5;
+		break;
+	case 2:
+		.@done = A1Accounts;
+		break;
+	case 3:
+		.@done = A1Trough;
+		break;
+	default:
+		.@done = checkquest(.@quest, HUNTING) == 2;
+	}
+	if (!.@done) {
+		mes .Hint$[.@step];
+		if (!.@step)
+			mes "You've handed out " + callfunc("F_BitCount", A1Lunch) + " of 3.";
+		close;
+	}
+	if (!callfunc("F_QuestRoom")) {
+		mes "You're carrying too much to take your reward. Make some room and come back.";
+		close;
+	}
+	completequest .@quest;
+	mes .Done$[.@step];
+	getexp .Exp[.@step], .Job[.@step];
+	switch (.@step) {
+	case 0:
+	case 3:
+		getitem 60500, 1;	// Harvest Basket
+		break;
+	case 1:
+		getitem 60500, 2;
+		break;
+	case 2:
+		callfunc "F_SideGear", 1;
+		getitem 611, 1;	// Magnifier
+		mes "^777777(The gear is unidentified: a Magnifier shows its bonuses.)^000000";
+		break;
+	case 4:
+		getitem 60022, 2;	// Bronze Key
+		getitem $@AlbBook[0], 1;	// Album Page
+		callfunc "F_AreaLegacy", "#FarmLegacy", 1, 300, "A Bad Season";
+		break;
+	}
+	close;
+
+OnInit:
+	setarray .Quest, 91081, 91082, 91083, 91084, 91085;
+	setarray .Offer$, "You'll want the story, I suppose. Short version: everything's gone wrong at once, and " +
+			"nobody's had lunch. Take these three pails around for me. One for the hand at the gate, one for Mabel " +
+			"in the orchard out west, one for Tobb on the island.",
+		"Fed people talk. Mabel says there's grain spilled by the old orchard road, a little every few yards. That's " +
+			"my grain, and sacks don't walk. Follow it for me and see where it goes.",
+		"So they're down in the south woods. I know Rook. He writes everything down, and he keeps it in the " +
+			"strongbox by his tent. Get in there and bring me that ledger. Don't fight your way in. If they see you " +
+			"coming they'll hide it.",
+		"\"One sack, twice a week, to the trough for F.\" That's my grain, and he's feeding something with it! He's " +
+			"careful, he doesn't say which trough. \"Not in sight of the water. No roof near it. Where the ground's " +
+			"already turned.\" There are four troughs on this farm. Find the one that's been used.",
+		"F for Furrow. My grandfather used to scare us with him, a mole the size of a cart. Rook's been fattening " +
+			"him up so he'd ruin me and I'd sell cheap. He's under the big south field. Get him out from under my " +
+			"farm.";
+	setarray .Hint$, "Three lunches: the farmhand at the northeast gate, Mabel at the edge of the orchard in the " +
+			"west, and Tobb, at the far end of the island. The pier's south of the yard.",
+		"The first spill is on the orchard road, west of here. Follow it, one spill to the next.",
+		"Rook's strongbox is at the back of the camp, in the woods to the south. Keep three cells between you and " +
+		"any of them.",
+		"\"Not in sight of the water. No roof near it. Where the ground's already turned.\" One of the four troughs.",
+		"Furrow's under the big field in the south. When the ground shakes, don't be standing there.";
+	setarray .Done$, "All three? And Tobb ate his? Then you've earned the fourth pail. It's got pie in it.",
+		"The south woods, where the old road's shut. So that's where they sleep. Thank you. Take these, before " +
+			"somebody else does.",
+		"Look at that handwriting. My mother would've wept. Here, this was in the barn, and you've got more use for " +
+			"it than I do.",
+		"Licked clean, was it? In the turned field. Oh, I know what lives under there.",
+		"You did it. You can hear it, can't you? Nothing. Not a thing digging. Take these keys, I've no idea what " +
+			"they open, but they were in his hole.";
+	setarray .Exp, 300, 450, 700, 700, 1500;
+	setarray .Job, 150, 250, 400, 400, 900;
+	setarray .Low, 2, 4, 6, 6, 9;
+	setarray .High, 5, 7, 9, 9, 13;
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91081) == -1";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91081) == 2 && checkquest(91082) == -1";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91082) == 2 && checkquest(91083) == -1";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91083) == 2 && checkquest(91084) == -1";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91084) == 2 && checkquest(91085) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91081) == 1 && A1Lunch == 7";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91082) == 1 && A1Grain >= 5";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91083) == 1 && A1Accounts >= 1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91084) == 1 && A1Trough >= 1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91085) == 1 && checkquest(91085, HUNTING) == 2";
+	end;
+}
+
+// F_FarmLunch <bit>: hands over one of Late Lunch's pails.
+function	script	F_FarmLunch	{
+	A1Lunch |= 1 << getarg(0);
+	questinfo_refresh;
+	dispbottom "Late Lunch: " + callfunc("F_BitCount", A1Lunch) + " of 3 lunches delivered.", 0x99DD77;
+	return;
+}
+
+a1_fild05,256,163,4	script	Tobb	4_M_SEAMAN,{
+	mes "[Tobb]";
+	if (checkquest(91081) == 1 && !(A1Lunch & 4)) {
+		callfunc "F_FarmLunch", 2;
+		mes "Lunch? What time is... Never mind. Set it down there, away from the bait. No, the other bait.";
+		mes "Quiet out here, isn't it? That's why I stay. The toads keep to the shore, and thieves can't swim.";
+		close;
+	}
+	mes "Something big was digging under the lake last night. The whole island hummed. The fish didn't like it either.";
+	close;
+
+OnInit:
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91081) == 1 && !(A1Lunch & 4)";
+	end;
+}
+
+// The Trail of Grain. Each spill shows only once the one before it has been found.
+-	script	GrainSpill	-1,{
+	.@i = atoi(charat(strnpcinfo(2), 2));
+	if (checkquest(91082) != 1 || A1Grain != .@i) {
+		dispbottom "A few grains of wheat, trodden into the dirt.", 0x99DD77;
+		end;
+	}
+	A1Grain++;
+	questinfo_refresh;
+	dispbottom .Found$[.@i], 0x99DD77;
+	end;
+
+OnInit:
+	setarray .Found$, "Grain, and a boot print next to it. The next spill is south, along the west side of the farm.",
+		"More grain. Whoever it was stopped here to change shoulders. It goes on south.",
+		"A torn corner of a sack, with Hale's mark on it. The trail goes on south.",
+		"The spills get bigger. The sack's nearly empty, or they stopped caring. On toward the woods.",
+		"The last spill, and past it, smoke between the trees. That's a camp. Hale should hear about this.";
+	if (strnpcinfo(2) != "")
+		questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91082) == 1 && A1Grain == " + charat(strnpcinfo(2), 2);
+	end;
+}
+a1_fild05,95,235,4	duplicate(GrainSpill)	Spilled Grain#ff0	CLEAR_NPC
+a1_fild05,82,192,4	duplicate(GrainSpill)	Spilled Grain#ff1	CLEAR_NPC
+a1_fild05,88,150,4	duplicate(GrainSpill)	Spilled Grain#ff2	CLEAR_NPC
+a1_fild05,80,118,4	duplicate(GrainSpill)	Spilled Grain#ff3	CLEAR_NPC
+a1_fild05,72,93,4	duplicate(GrainSpill)	Spilled Grain#ff4	CLEAR_NPC
+
+a1_fild05,50,60,4	script	Rook's Strongbox	4_WOODBOX,{
+	if (checkquest(91083) != 1 || A1Accounts) {
+		dispbottom "Rook's strongbox, beside his tent. It smells of pepper and wet socks.", 0x99DD77;
+		end;
+	}
+	if (@farmseen >= 3) {
+		dispbottom "The strongbox is locked, and they're watching it now. Leave the camp and try again.", 0xFFAA66;
+		end;
+	}
+	progressbar "99DD77", 3;
+	if (@farmseen >= 3) {
+		dispbottom "Somebody's coming! Leave the camp and try again.", 0xFFAA66;
+		end;
+	}
+	A1Accounts = 1;
+	questinfo_refresh;
+	dispbottom "Under a spare pair of boots, a ledger. Every sack, every coin, in very neat handwriting. Take it to " +
+		"Farmer Hale.", 0x99DD77;
+	end;
+
+OnInit:
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91083) == 1 && !A1Accounts";
+	end;
+}
+
+// Cooked Books. Furrow's trough is the one in the turned field, away from the water and the roofs: Feed Trough#ff2.
+-	script	FeedTrough	-1,{
+	.@i = atoi(charat(strnpcinfo(2), 2));
+	if (checkquest(91084) != 1 || A1Trough) {
+		dispbottom "A feed trough.", 0x99DD77;
+		end;
+	}
+	progressbar "99DD77", 2;
+	if (.@i == 2) {
+		A1Trough = 1;
+		questinfo_refresh;
+		specialeffect2 EF_SCREEN_QUAKE;
+	}
+	dispbottom .Found$[.@i], .@i == 2 ? 0x99DD77 : 0xFFAA66;
+	end;
+
+OnInit:
+	setarray .Found$, "Rainwater and a drowned beetle. You can see the lake from here.",
+		"Dust. It stands right against the barn wall.",
+		"Licked clean, with claw marks as long as your hand. Then the ground shakes. Farmer Hale should hear about " +
+		"this.",
+		"Dry leaves. The grass around it has never been dug.";
+	if (strnpcinfo(2) != "")
+		questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91084) == 1 && !A1Trough";
+	end;
+}
+a1_fild05,250,222,4	duplicate(FeedTrough)	Feed Trough#ff0	4_WOODBOX
+a1_fild05,136,126,4	duplicate(FeedTrough)	Feed Trough#ff1	4_WOODBOX
+a1_fild05,108,150,4	duplicate(FeedTrough)	Feed Trough#ff2	4_WOODBOX
+a1_fild05,127,322,4	duplicate(FeedTrough)	Feed Trough#ff3	4_WOODBOX
+
+//===== Side quests ==========================================
+// Lost Ducklings (#199). Posy waits at the foot of the pier, and her five ducklings hide around the farm, Duckling#1 to
+// #5. Clicking one on the quest shoos it home, which sets its bit in A1Ducklings and hides it from that player. A mark
+// shows over each one still out.
+a1_fild05,229,223,4	script	Posy	4_F_KID2,{
+	mes "[Posy]";
+	if (checkquest(91074) == -1 && !callfunc("F_GreenSide")) {
+		mes "Hi! Papa says I can only talk to people the Trail Warden knows.";
+		close;
+	}
+	switch (checkquest(91074)) {
+	case -1:
+		mes "My ducklings ran off into the farm and now they're hiding! There's five of them and I can't find ANY.";
+		mes "If you find one, give it a little push and it'll run straight home to me. They're scared of the " +
+			"cutpurses.";
+		next;
+		if (select("I'll find them:Not now") == 2)
+			close;
+		setquest 91074;
+		mes "[Posy]";
+		mes "I put on your map where I heard them peeping. Thank you!";
+		close;
+	case 1:
+		.@n = callfunc("F_BitCount", A1Ducklings);
+		if (.@n < 5) {
+			mes "Only " + .@n + " came home so far. There's five, remember? I marked the others on your map.";
+			close;
+		}
+		callfunc "F_SideDone", 91074, "#GreenLegacy", 8, 100, "Lost Ducklings";
+		mes "All five! I made you this. It's a duckling, so you can ALWAYS have one with you.";
+		getexp 800, 500;
+		getitem 60338, 1;	// Costume Duckling Hat
+		close;
+	default:
+		mes "They still run off. But now they come back!";
+		close;
+	}
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(91074) == -1 && F_GreenSide()";
+	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(91074) == 1 && A1Ducklings == 62";
+	end;
+}
+
+a1_fild05,309,271,4	script	Duckling#1	4_LOCKE,{
+	.@i = atoi(strnpcinfo(2));
+	if (checkquest(91074) != 1 || A1Ducklings & 1 << .@i) {
+		npctalk "Duckling : Peep?", strnpcinfo(0), bc_self;
+		end;
+	}
+	A1Ducklings |= 1 << .@i;
+	questinfo_refresh;
+	npctalk "Duckling : Peep! Peep!", strnpcinfo(0), bc_self;
+	cloakonnpcself strnpcinfo(0);
+	dispbottom "Lost Ducklings: the duckling runs off home to Posy. " + callfunc("F_BitCount", A1Ducklings) + " of 5 " +
+		"found.", 0x99DD77;
+	end;
+
+OnInit:
+	questinfo QTYPE_CLICKME, QMARK_PURPLE,
+		"checkquest(91074) == 1 && !(A1Ducklings & " + (1 << atoi(strnpcinfo(2))) + ")";
+	end;
+}
+a1_fild05,262,248,4	duplicate(Duckling#1)	Duckling#2	4_LOCKE
+a1_fild05,197,297,4	duplicate(Duckling#1)	Duckling#3	4_LOCKE
+a1_fild05,138,273,4	duplicate(Duckling#1)	Duckling#4	4_LOCKE
+a1_fild05,222,178,4	duplicate(Duckling#1)	Duckling#5	4_LOCKE
+
+// Straw Men. Mabel's three scarecrows, stood in the orchard. A1Straw keeps a bit for each, and 8 once she's stuffed
+// them.
+a1_fild05,46,208,6	script	Mabel	4_F_01,{
+	mes "[Mabel]";
+	if (checkquest(91081) == 1 && !(A1Lunch & 2)) {
+		callfunc "F_FarmLunch", 1;
+		mes "Oh, you're a love. Put it by the straw. Not on the straw, he's not finished.";
+		mes "Tell Hale there's grain all over the orchard road again. I'd sweep it up, but it isn't mine.";
+		close;
+	}
+	if (checkquest(91086) == -1 && !callfunc("F_FarmSide")) {
+		mes "Don't mind him. Or him. They're only straw. Has Hale met you yet?";
+		close;
+	}
+	switch (checkquest(91086)) {
+	case -1:
+		mes "The beetles have eaten my last three scarecrows, and they weren't even good ones. I need something they " +
+			"can't get their teeth into.";
+		mes "Bring me 10 " + getitemname(935) + " and 10 " + getitemname(705) + ". Shell for the ribs and clover for " +
+			"the smell. Beetles can't stand their own shells.";
+		mes "^777777(" + callfunc("F_PowerLine", 6, 9) + ")^000000";
+		next;
+		if (select("I'll find them:Not now") == 2)
+			close;
+		setquest 91086;
+		mes "[Mabel]";
+		mes "Shells off the beetles in the orchard, clover off the grubs. The grubs are everywhere, bless them.";
+		close;
+	case 1:
+		if (!A1Straw) {
+			if (F_Have(935) < 10 || F_Have(705) < 10) {
+				mes "10 " + getitemname(935) + ", you have " + F_Have(935) + ". 10 " + getitemname(705) + ", you " +
+					"have " + F_Have(705) + ".";
+				close;
+			}
+			F_Take(935, 10);	// Shell
+			F_Take(705, 10);	// Clover
+			A1Straw = 8;
+			questinfo_refresh;
+			mes "Lovely. In goes the shell, round goes the twine... There. That's Bertram, that's Big Bertram, and " +
+				"she's Susan.";
+			mes "Stand them up in the orchard for me, would you? I've marked the three spots.";
+			close;
+		}
+		if (A1Straw != 15) {
+			mes callfunc("F_BitCount", A1Straw & 7) + " of 3 are up. They get lonely if they're in the sack too long.";
+			close;
+		}
+		if (!checkweight(60501, 1)) {
+			mes "You don't have room for your present. Make some and come back.";
+			close;
+		}
+		callfunc "F_SideDone", 91086, "#FarmLegacy", 4, 100, "Straw Men";
+		mes "I can see Susan from here! She's got such good posture. I had some cloth left over, so I made you this.";
+		getexp 800, 450;
+		getitem 60501, 1;	// Costume Patchwork Hat
+		close;
+	default:
+		mes "Not a leaf eaten since. Big Bertram's very proud.";
+		close;
+	}
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(91086) == -1 && F_FarmSide()";
+	questinfo QTYPE_QUEST2, QMARK_GREEN,
+		"checkquest(91086) == 1 && ((!A1Straw && F_Have(935, 1) >= 10 && F_Have(705, 1) >= 10) || A1Straw == 15)";
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91081) == 1 && !(A1Lunch & 2)";
+	end;
+}
+
+-	script	StrawSpot	-1,{
+	.@bit = 1 << atoi(charat(strnpcinfo(2), 2));
+	if (checkquest(91086) != 1 || A1Straw < 8 || A1Straw & .@bit) {
+		dispbottom "A stack of fence posts.", 0x99DD77;
+		end;
+	}
+	progressbar "99DD77", 3;
+	A1Straw |= .@bit;
+	questinfo_refresh;
+	specialeffect2 EF_DUST;
+	cloakoffnpcself "Scarecrow#" + strnpcinfo(2);
+	dispbottom "Straw Men: " + callfunc("F_BitCount", A1Straw & 7) + " of 3 scarecrows standing.", 0x99DD77;
+	end;
+
+OnInit:
+	if (strnpcinfo(2) != "")
+		questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91086) == 1 && A1Straw >= 8 && !(A1Straw & " +
+			(1 << atoi(charat(strnpcinfo(2), 2))) + ")";
+	end;
+}
+a1_fild05,78,222,4	duplicate(StrawSpot)	Scarecrow Post#ff0	4_WOODPILE
+a1_fild05,72,262,4	duplicate(StrawSpot)	Scarecrow Post#ff1	4_WOODPILE
+a1_fild05,96,288,4	duplicate(StrawSpot)	Scarecrow Post#ff2	4_WOODPILE
+
+// The scarecrows, each shown only to whoever stood it up. 21079 is a training dummy's sprite.
+a1_fild05,79,224,4	script	Scarecrow#ff0	21079,{
+	dispbottom "One of Mabel's scarecrows. It has shells for ribs and a very fixed smile.", 0x99DD77;
+	end;
+}
+a1_fild05,73,264,4	duplicate(Scarecrow#ff0)	Scarecrow#ff1	21079
+a1_fild05,97,290,4	duplicate(Scarecrow#ff0)	Scarecrow#ff2	21079

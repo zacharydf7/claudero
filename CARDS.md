@@ -530,6 +530,8 @@ Haunted Woods' cards were already at this level and didn't change. The other act
 | Briar Matron | Greenwood Road | Garment | Damage taken from Insect monsters -30%; FLEE +15; Max HP +8%; When hit, 10% chance to cast Decrease AGI level 5 on the attacker |
 | Capspore | Spore Hollow | Headgear | Resistance to Poison +60%; DEF +3; Max HP +300 |
 | Rot Roach | Spore Hollow | Garment | Damage taken from Poison attacks -40%; FLEE +15 |
+| Rook | Fallowfield Farms | Headgear | DEX +3; LUK +3; Resistance to Blind +50% |
+| Furrow | Fallowfield Farms | Armor | VIT +3; Max HP +8%; Damage taken from Earth attacks -15% |
 | Mosshopper | Mossgate Gardens | Shield | Max HP +10%; Damage taken from Earth attacks -20%; DEF +2 |
 | Nutthief | Mossgate Gardens | Accessory | DEX +5; AGI +2; HIT +5 |
 | Glowfly | Spore Hollow | Weapon | ATK +15; INT +2; 15% chance to put the target to Sleep on attack |

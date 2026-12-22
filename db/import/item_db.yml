@@ -2378,6 +2378,53 @@ Body:
     ArmorLevel: 1
     Script: |
       bonus2 bAddRace,RC_Undead,3;
+  # Fallowfield Farms' baskets, bundles and quest rewards (npc/custom/fallowfield.txt, #209)
+  - Id: 60500
+    AegisName: Harvest_Basket
+    Name: Harvest Basket
+    Type: Usable
+    Weight: 120
+    Script: |
+      getitem 60010,8;
+      getitem 60013,4;
+  - Id: 60501
+    AegisName: C_Patchwork_Hat
+    Name: Costume Patchwork Hat
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+    ArmorLevel: 1
+    View: 146
+  - Id: 60502
+    AegisName: Molehide_Gloves
+    Name: Molehide Gloves
+    Type: Armor
+    Buy: 4000
+    Sell: 50
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    Script: |
+      bonus bDex,1;
+      bonus2 bAddRace,RC_Brute,3;
+  - Id: 60503
+    AegisName: Rooks_Purse
+    Name: "Rook's Purse"
+    Type: Usable
+    Weight: 10
+    Script: |
+      Zeny += rand(400,700);
+  - Id: 60504
+    AegisName: Furrows_Hoard
+    Name: "Furrow's Hoard"
+    Type: Usable
+    Weight: 900
+    Script: |
+      getitem 1002,2;
+      getitem 1010,2;
+      if (rand(100) < 20) getitem 1011,1;
   # The official Character Slot Expansion Card, sold in the Cash Shop. F_CharSlotCard (npc/custom/marks.txt) takes it.
   - Id: 103307
     Flags:
@@ -7095,6 +7142,34 @@ Body:
       bonus bStr,3;
       bonus bShortAtkRate,10;
       bonus3 bAddEff,Eff_Stun,500,ATF_SHORT;
+  - Id: 63235
+    AegisName: Rook_Card
+    Name: Rook Card
+    Type: Card
+    Buy: 2200
+    Weight: 10
+    Locations:
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bDex,3;
+      bonus bLuk,3;
+      bonus2 bResEff,Eff_Blind,5000;
+  - Id: 63236
+    AegisName: Furrow_Card
+    Name: Furrow Card
+    Type: Card
+    Buy: 2400
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bVit,3;
+      bonus bMaxHPrate,8;
+      bonus2 bSubEle,Ele_Earth,15;
   - Id: 63843
     AegisName: Cairn_Golem_Card
     Name: Cairn Golem Card
@@ -17944,6 +18019,72 @@ Body:
       bonus bLuk,2; bonus bFlee2,2;
       bonus bSpeedAddRate,5;
       autobonus2 "{ bonus bSpeedRate,25; bonus bFlee2,10; }",100,3000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_INCAGILITY; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61569
+    AegisName: Rooks_Pepper_Pouch
+    Name: Rook's Pepper Pouch
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 11
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,2; bonus bLuk,2;
+      bonus2 bResEff,Eff_Blind,5000;
+      bonus2 bAddEff,Eff_Blind,1000;
+      autobonus2 "{ bonus bFlee,20; }",100,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_SMOKE; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61570
+    AegisName: Furrows_Claw
+    Name: Furrow's Claw
+    Type: Weapon
+    SubType: Dagger
+    Buy: 2400
+    Weight: 600
+    Attack: 43
+    Range: 1
+    Slots: 3
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Hunter: true
+      KagerouOboro: true
+      Knight: true
+      Mage: true
+      Merchant: true
+      Ninja: true
+      Novice: true
+      Rogue: true
+      Sage: true
+      SoulLinker: true
+      SuperNovice: true
+      Swordman: true
+      Thief: true
+      Wizard: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 1
+    Refineable: true
+    EquipLevelMin: 12
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2; bonus bVit,1;
+      bonus2 bAddRace,RC_Brute,10; bonus2 bAddRace,RC_Insect,10;
+      bonus3 bAutoSpell,"WZ_EARTHSPIKE",5,100;
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -46994,6 +47135,98 @@ Body:
       bonus bLuk,2; bonus bFlee2,2;
       bonus bSpeedAddRate,5;
       autobonus2 "{ bonus bSpeedRate,25; bonus bFlee2,10; }",100,3000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_INCAGILITY; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 685691
+    AegisName: Rooks_Pepper_Pouch_S1
+    Original: Rooks_Pepper_Pouch
+    Name: Rook's Pepper Pouch
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 11
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,2; bonus bLuk,2;
+      bonus2 bResEff,Eff_Blind,5000;
+      bonus2 bAddEff,Eff_Blind,1000;
+      autobonus2 "{ bonus bFlee,20; }",100,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_SMOKE; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 685692
+    AegisName: Rooks_Pepper_Pouch_S2
+    Original: Rooks_Pepper_Pouch
+    Name: Rook's Pepper Pouch
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 11
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,2; bonus bLuk,2;
+      bonus2 bResEff,Eff_Blind,5000;
+      bonus2 bAddEff,Eff_Blind,1000;
+      autobonus2 "{ bonus bFlee,20; }",100,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_SMOKE; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 685704
+    AegisName: Furrows_Claw_S4
+    Original: Furrows_Claw
+    Name: Furrow's Claw
+    Type: Weapon
+    SubType: Dagger
+    Buy: 2400
+    Weight: 600
+    Attack: 43
+    Range: 1
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Hunter: true
+      KagerouOboro: true
+      Knight: true
+      Mage: true
+      Merchant: true
+      Ninja: true
+      Novice: true
+      Rogue: true
+      Sage: true
+      SoulLinker: true
+      SuperNovice: true
+      Swordman: true
+      Thief: true
+      Wizard: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 1
+    Refineable: true
+    EquipLevelMin: 12
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2; bonus bVit,1;
+      bonus2 bAddRace,RC_Brute,10; bonus2 bAddRace,RC_Insect,10;
+      bonus3 bAutoSpell,"WZ_EARTHSPIKE",5,100;
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -90431,6 +90664,38 @@ Body:
       bonus bStr,4;
       bonus bShortAtkRate,12;
       bonus3 bAddEff,Eff_Stun,600,ATF_SHORT;
+  - Id: 73235
+    AegisName: Foil_Rook_Card
+    Name: Foil Rook Card
+    Original: Rook_Card
+    Type: Card
+    Buy: 2200
+    Weight: 10
+    Locations:
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bDex,4;
+      bonus bLuk,4;
+      bonus2 bResEff,Eff_Blind,6000;
+  - Id: 73236
+    AegisName: Foil_Furrow_Card
+    Name: Foil Furrow Card
+    Original: Furrow_Card
+    Type: Card
+    Buy: 2400
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bVit,4;
+      bonus bMaxHPrate,9;
+      bonus2 bSubEle,Ele_Earth,18;
   - Id: 73786
     AegisName: Foil_Withered_Willow_Card
     Name: Foil Withered Willow Card
@@ -104656,6 +104921,38 @@ Body:
       bonus bStr,5;
       bonus bShortAtkRate,14;
       bonus3 bAddEff,Eff_Stun,700,ATF_SHORT;
+  - Id: 83235
+    AegisName: Elite_Rook_Card
+    Name: Elite Rook Card
+    Original: Rook_Card
+    Type: Card
+    Buy: 2200
+    Weight: 10
+    Locations:
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,5;
+      bonus bLuk,5;
+      bonus2 bResEff,Eff_Blind,7000;
+  - Id: 83236
+    AegisName: Elite_Furrow_Card
+    Name: Elite Furrow Card
+    Original: Furrow_Card
+    Type: Card
+    Buy: 2400
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,5;
+      bonus bMaxHPrate,11;
+      bonus2 bSubEle,Ele_Earth,21;
   - Id: 83786
     AegisName: Elite_Withered_Willow_Card
     Name: Elite Withered Willow Card

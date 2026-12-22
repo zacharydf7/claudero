@@ -26,8 +26,8 @@ Lucky Hares in the meadows never fight. They just run. Elites here are always Ov
 twice the usual elite chance of a unique.
 
 The track on the west side leads to Fallowfield Farms, for levels 2 to 9: Clover Grubs, Brook Toads, Thornback Beetles,
-Burrow Moles and the Roadside Cutpurses. Posy, by the farm gate, has lost her five ducklings somewhere on the farm. Find
-them all for her Lost Ducklings quest and she sews you a Costume Duckling Hat.
+Burrow Moles and the Roadside Cutpurses. Posy, at the foot of the farm's pier, has lost her five ducklings somewhere on
+the farm. Find them all for her Lost Ducklings quest and she sews you a Costume Duckling Hat.
 
 ## The Roadside Tinker
 

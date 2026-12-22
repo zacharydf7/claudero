@@ -435,6 +435,24 @@ Body:
     Title: The Thieving Worker
   - Id: 91080
     Title: Triage
+  # Fallowfield Farms' (npc/custom/fallowfield.txt, #209): Farmer Hale's A Bad Season, and the farm's side quests
+  - Id: 91081
+    Title: "A Bad Season: Late Lunch"
+  - Id: 91082
+    Title: "A Bad Season: The Trail of Grain"
+  - Id: 91083
+    Title: "A Bad Season: In and Out"
+  - Id: 91084
+    Title: "A Bad Season: Cooked Books"
+  - Id: 91085
+    Title: "A Bad Season: Furrow"
+    Targets:
+      - Mob: A1_FURROW
+        Count: 1
+  - Id: 91086
+    Title: Straw Men
+  - Id: 91087
+    Title: Whack-a-Mole
   # Greenwood's Duckling Days, which was 91031, is gone (#199), and Gourd Gathering took its number so the Act 1 side
   # quests stay numbered without a gap (npc/custom/acts.txt).
   - Id: 91031

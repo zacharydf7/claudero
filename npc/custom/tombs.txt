@@ -17,6 +17,9 @@ OnInit:
 	// Greenwood Road (a1_fild01): Nettle Stinger, Briar Silk
 	setarray .Cost31129, 60039, 10;	// Old Tusker
 	setarray .Cost31130, 60040, 20;	// Briar Matron
+	// Fallowfield Farms (a1_fild05): Worm Peeling, Earthworm Peeling
+	setarray .Cost31552, 955, 20;	// Rook
+	setarray .Cost31553, 1055, 25;	// Furrow
 	// Spore Hollow (a1_fild02): Shriekroot Fiber, Glowdust
 	setarray .Cost31141, 60042, 10;	// Bloodwing
 	setarray .Cost31142, 60041, 20;	// Glowfly Queen

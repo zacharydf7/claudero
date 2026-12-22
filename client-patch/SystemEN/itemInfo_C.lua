@@ -2879,6 +2879,28 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[61569] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "링",
+		unidentifiedDescriptionName = { "An unidentified ^1E9E1ETier 1 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Rook's Pepper Pouch",
+		identifiedResourceName = "은반지",
+		identifiedDescriptionName = { "^1E9E1ETier 1 Wayfarer Unique^000000", "Half empty. The other half is in somebody else's eyes.", "^C47A00DEX +2, LUK +2^000000", "^C47A00Resistance to Blind +50%^000000", "^C47A00Attacks have a 10% chance to Blind the target^000000", "^C47A00When hit, 10% chance to throw a pinch and slip away for 5 seconds: FLEE +20^000000", "^C47A00DEX +5~10^000000", "^C47A00Critical +4~8^000000", "^C47A00ATK +15~30^000000", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 11^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61570] = {
+		unidentifiedDisplayName = "Unique Dagger",
+		unidentifiedResourceName = "나이프",
+		unidentifiedDescriptionName = { "An unidentified ^1E9E1ETier 1 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Furrow's Claw",
+		identifiedResourceName = "망고슈",
+		identifiedDescriptionName = { "^1E9E1ETier 1 Wayfarer Unique^000000", "He had nine more, and used them all.", "^C47A00STR +2, VIT +1^000000", "^C47A00Damage against Brute and Insect monsters +10%^000000", "^C47A00Attacks have a 10% chance to cast Earth Spike Lv 5 on the target^000000", "^C47A00Kills have a 10% chance to dig up an Iron Ore^000000", "^C47A00STR +5~10^000000", "^C47A00ATK +15~30^000000", "^C47A00ATK +4~8%^000000", "Class:^6666CC Dagger^000000", "Attack:^CC0000 43^000000", "Weight:^009900 60^000000", "Weapon Level:^009900 1^000000", "Level Requirement:^009900 12^000000", "Jobs:^6666CC Swordman, Magician, Archer, Merchant, Thief, Soul Linker and Ninja classes^000000" },
+		slotCount = 3,
+		ClassNum = 31,
+		costume = false
+	},
 	[61224] = {
 		unidentifiedDisplayName = "Unique Shield",
 		unidentifiedResourceName = "가드",
@@ -11587,6 +11609,61 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[60500] = {
+		unidentifiedDisplayName = "Harvest Basket",
+		unidentifiedResourceName = "과일바구니",
+		unidentifiedDescriptionName = { "Farmer Hale's thanks, packed tight.", "Holds 8 Health Potions and 4 Mana Potions.", "Weight:^009900 12^000000" },
+		identifiedDisplayName = "Harvest Basket",
+		identifiedResourceName = "과일바구니",
+		identifiedDescriptionName = { "Farmer Hale's thanks, packed tight.", "Holds 8 Health Potions and 4 Mana Potions.", "Weight:^009900 12^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60501] = {
+		unidentifiedDisplayName = "Costume Patchwork Hat",
+		unidentifiedResourceName = "밀짚모자",
+		unidentifiedDescriptionName = { "Mabel made it from what the scarecrows didn't need.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
+		identifiedDisplayName = "Costume Patchwork Hat",
+		identifiedResourceName = "밀짚모자",
+		identifiedDescriptionName = { "Mabel made it from what the scarecrows didn't need.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
+		slotCount = 0,
+		ClassNum = 146,
+		costume = true
+	},
+	[60502] = {
+		unidentifiedDisplayName = "Molehide Gloves",
+		unidentifiedResourceName = "글러브",
+		unidentifiedDescriptionName = { "The farmhand's good gloves. Moleskin, and the moles know it.", "^008800DEX +1^000000", "^008800Damage against Brute monsters +3%^000000", "Class:^6666CC Accessory^000000", "Weight:^009900 10^000000", "Jobs:^6666CC All Jobs^000000" },
+		identifiedDisplayName = "Molehide Gloves",
+		identifiedResourceName = "글러브",
+		identifiedDescriptionName = { "The farmhand's good gloves. Moleskin, and the moles know it.", "^008800DEX +1^000000", "^008800Damage against Brute monsters +3%^000000", "Class:^6666CC Accessory^000000", "Weight:^009900 10^000000", "Jobs:^6666CC All Jobs^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60503] = {
+		unidentifiedDisplayName = "Rook's Purse",
+		unidentifiedResourceName = "허름한주머니",
+		unidentifiedDescriptionName = { "Heavy. It used to be somebody else's.", "Holds 400 to 700 zeny.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Rook's Purse",
+		identifiedResourceName = "허름한주머니",
+		identifiedDescriptionName = { "Heavy. It used to be somebody else's.", "Holds 400 to 700 zeny.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60504] = {
+		unidentifiedDisplayName = "Furrow's Hoard",
+		unidentifiedResourceName = "음식보자기",
+		unidentifiedDescriptionName = { "A muddy bundle of things he dug up and couldn't eat.", "Holds 2 Iron Ore and 2 Phracon, and sometimes an Emveretarcon.", "Weight:^009900 90^000000" },
+		identifiedDisplayName = "Furrow's Hoard",
+		identifiedResourceName = "음식보자기",
+		identifiedDescriptionName = { "A muddy bundle of things he dug up and couldn't eat.", "Holds 2 Iron Ore and 2 Phracon, and sometimes an Emveretarcon.", "Weight:^009900 90^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[60499] = {
 		unidentifiedDisplayName = "Prospector's Band",
 		unidentifiedResourceName = "클립",
@@ -19683,6 +19760,39 @@ tbl_custom = {
 		identifiedDescriptionName = { "^1E9E1ETier 1 Wayfarer Unique^000000", "The hare had three more, and is doing fine.", "^C47A00LUK +2, Perfect Dodge +2^000000", "^C47A00Movement speed +5%^000000", "^C47A00When hit, 10% chance to bolt for 3 seconds: movement speed +25% and Perfect Dodge +10^000000", "^C47A00LUK +5~10^000000", "^C47A00Perfect Dodge +3~5^000000", "^C47A00Critical +4~8^000000", "MDEF +5", "LUK +2", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 10^000000", "Jobs:^6666CC All except Novice^000000" },
 		slotCount = 2,
 		ClassNum = 0,
+		costume = false
+	},
+	[685691] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "링",
+		unidentifiedDescriptionName = { "An unidentified ^1E9E1ETier 1 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Rook's Pepper Pouch",
+		identifiedResourceName = "은반지",
+		identifiedDescriptionName = { "^1E9E1ETier 1 Wayfarer Unique^000000", "Half empty. The other half is in somebody else's eyes.", "^C47A00DEX +2, LUK +2^000000", "^C47A00Resistance to Blind +50%^000000", "^C47A00Attacks have a 10% chance to Blind the target^000000", "^C47A00When hit, 10% chance to throw a pinch and slip away for 5 seconds: FLEE +20^000000", "^C47A00DEX +5~10^000000", "^C47A00Critical +4~8^000000", "^C47A00ATK +15~30^000000", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 11^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[685692] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "링",
+		unidentifiedDescriptionName = { "An unidentified ^1E9E1ETier 1 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Rook's Pepper Pouch",
+		identifiedResourceName = "은반지",
+		identifiedDescriptionName = { "^1E9E1ETier 1 Wayfarer Unique^000000", "Half empty. The other half is in somebody else's eyes.", "^C47A00DEX +2, LUK +2^000000", "^C47A00Resistance to Blind +50%^000000", "^C47A00Attacks have a 10% chance to Blind the target^000000", "^C47A00When hit, 10% chance to throw a pinch and slip away for 5 seconds: FLEE +20^000000", "^C47A00DEX +5~10^000000", "^C47A00Critical +4~8^000000", "^C47A00ATK +15~30^000000", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 11^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 2,
+		ClassNum = 0,
+		costume = false
+	},
+	[685704] = {
+		unidentifiedDisplayName = "Unique Dagger",
+		unidentifiedResourceName = "나이프",
+		unidentifiedDescriptionName = { "An unidentified ^1E9E1ETier 1 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Furrow's Claw",
+		identifiedResourceName = "망고슈",
+		identifiedDescriptionName = { "^1E9E1ETier 1 Wayfarer Unique^000000", "He had nine more, and used them all.", "^C47A00STR +2, VIT +1^000000", "^C47A00Damage against Brute and Insect monsters +10%^000000", "^C47A00Attacks have a 10% chance to cast Earth Spike Lv 5 on the target^000000", "^C47A00Kills have a 10% chance to dig up an Iron Ore^000000", "^C47A00STR +5~10^000000", "^C47A00ATK +15~30^000000", "^C47A00ATK +4~8%^000000", "Class:^6666CC Dagger^000000", "Attack:^CC0000 43^000000", "Weight:^009900 60^000000", "Weapon Level:^009900 1^000000", "Level Requirement:^009900 12^000000", "Jobs:^6666CC Swordman, Magician, Archer, Merchant, Thief, Soul Linker and Ninja classes^000000" },
+		slotCount = 4,
+		ClassNum = 31,
 		costume = false
 	},
 	[682241] = {
@@ -45502,6 +45612,28 @@ tbl_custom = {
 		costume = false,
 		EffectID = 1186
 	},
+	[73235] = {
+		unidentifiedDisplayName = "Foil Rook Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "DEX +4", "LUK +4", "Resistance to Blind +60%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Rook Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "DEX +4", "LUK +4", "Resistance to Blind +60%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73236] = {
+		unidentifiedDisplayName = "Foil Furrow Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "VIT +4", "Max HP +9%", "Damage taken from Earth attacks -18%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Furrow Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "VIT +4", "Max HP +9%", "Damage taken from Earth attacks -18%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[73786] = {
 		unidentifiedDisplayName = "Foil Withered Willow Card",
 		unidentifiedResourceName = "이름없는카드",
@@ -59004,6 +59136,28 @@ tbl_custom = {
 		costume = false,
 		EffectID = 1186
 	},
+	[83235] = {
+		unidentifiedDisplayName = "Elite Rook Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "DEX +5", "LUK +5", "Resistance to Blind +70%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Rook Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "DEX +5", "LUK +5", "Resistance to Blind +70%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[83236] = {
+		unidentifiedDisplayName = "Elite Furrow Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "VIT +5", "Max HP +11%", "Damage taken from Earth attacks -21%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Furrow Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "VIT +5", "Max HP +11%", "Damage taken from Earth attacks -21%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[83786] = {
 		unidentifiedDisplayName = "Elite Withered Willow Card",
 		unidentifiedResourceName = "이름없는카드",
@@ -64406,6 +64560,28 @@ tbl_override = {
 		ClassNum = 0,
 		costume = false,
 		EffectID = 1186
+	},
+	[63235] = {
+		unidentifiedDisplayName = "Rook Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "DEX +3", "LUK +3", "Resistance to Blind +50%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Rook Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "DEX +3", "LUK +3", "Resistance to Blind +50%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63236] = {
+		unidentifiedDisplayName = "Furrow Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "VIT +3", "Max HP +8%", "Damage taken from Earth attacks -15%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Furrow Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "VIT +3", "Max HP +8%", "Damage taken from Earth attacks -15%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
 	},
 	[63234] = {
 		unidentifiedDisplayName = "Poacher Trapper Card",

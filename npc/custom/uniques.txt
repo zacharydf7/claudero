@@ -429,6 +429,11 @@ OnNPCKillEvent:
 		if (rand(100) < 15)
 			bonus_script "{ bonus bLongAtkRate,15; }", 6, 1|8|1024, 1;
 	}
+	// Furrow's Claw
+	if (isequipped(61570)) {
+		if (rand(10000) < 10 * .@drop)
+			makeitem 1002, 1, .@map$, .@x, .@y, false, getcharid(0);
+	}
 	// Sporecap Hat
 	if (isequipped(61226)) {
 		if (rand(100) < 15)
@@ -1450,6 +1455,8 @@ OnInit:
 	.Rolls$[61221] = "7 5 10 24 4 8 17 15 30";
 	.Rolls$[61222] = "7 5 10 18 10 20 17 15 30";
 	.Rolls$[61223] = "8 5 10 23 3 5 24 4 8";
+	.Rolls$[61569] = "7 5 10 24 4 8 17 15 30";
+	.Rolls$[61570] = "3 5 10 17 15 30 13 4 8";
 	.Rolls$[61224] = "5 5 10 1 150 300 20 20 35";
 	.Rolls$[61225] = "22 10 20 21 4 7 9 5 10";
 	.Rolls$[61226] = "2 35 70 6 5 10 21 4 7";

@@ -1668,7 +1668,7 @@
      "giver": "Posy",
      "place": "Fallowfield Farms",
      "area": "Fallowfield Farms",
-     "description": "Posy's five ducklings are hiding around Fallowfield Farms, off Greenwood Road's west side. Find each one and shoo it home, then return to Posy by the farm's gate. She marks the ones still missing on your minimap.",
+     "description": "Posy's five ducklings are hiding around Fallowfield Farms, off Greenwood Road's west side. Find each one and shoo it home, then return to Posy at the foot of the pier. She marks the ones still missing on your minimap.",
      "targets": [],
      "items": [],
      "counters": [
@@ -1788,6 +1788,137 @@
        "bits": false
       }
      ]
+    },
+    {
+     "id": 91081,
+     "title": "A Bad Season: Late Lunch",
+     "kind": "side",
+     "daily": false,
+     "giver": "Farmer Hale",
+     "place": "Fallowfield Farms",
+     "area": "Fallowfield Farms",
+     "description": "Take Farmer Hale's lunches to the farmhand at Fallowfield Farms' gate, Mabel at the edge of the orchard in the west and Tobb on the island, past the pier. Then return to Farmer Hale in the farmyard.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A1Lunch",
+       "count": 3,
+       "label": "lunch",
+       "bits": true
+      }
+     ]
+    },
+    {
+     "id": 91082,
+     "title": "A Bad Season: The Trail of Grain",
+     "kind": "side",
+     "daily": false,
+     "giver": "Farmer Hale",
+     "place": "Fallowfield Farms",
+     "area": "Fallowfield Farms",
+     "description": "Follow the spilled grain from the orchard road south across the farm, one spill to the next, and tell Farmer Hale where it ends.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A1Grain",
+       "count": 5,
+       "label": "grain",
+       "bits": false
+      }
+     ]
+    },
+    {
+     "id": 91083,
+     "title": "A Bad Season: In and Out",
+     "kind": "side",
+     "daily": false,
+     "giver": "Farmer Hale",
+     "place": "Fallowfield Farms",
+     "area": "Fallowfield Farms",
+     "description": "Take the ledger from Rook's Strongbox at the back of his camp, in the south of the farm, without being seen. Stay three cells away from the cutpurses: the third time they notice you, you have to leave the camp and start over.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A1Accounts",
+       "count": 1,
+       "label": "accounts",
+       "bits": false
+      }
+     ]
+    },
+    {
+     "id": 91084,
+     "title": "A Bad Season: Cooked Books",
+     "kind": "side",
+     "daily": false,
+     "giver": "Farmer Hale",
+     "place": "Fallowfield Farms",
+     "area": "Fallowfield Farms",
+     "description": "One of the farm's four feed troughs has been used to feed something. Rook's ledger says where: not in sight of the water, no roof near it, where the ground's already turned. Find it, then return to Farmer Hale.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A1Trough",
+       "count": 1,
+       "label": "trough",
+       "bits": false
+      }
+     ]
+    },
+    {
+     "id": 91085,
+     "title": "A Bad Season: Furrow",
+     "kind": "side",
+     "daily": false,
+     "giver": "Farmer Hale",
+     "place": "Fallowfield Farms",
+     "area": "Fallowfield Farms",
+     "description": "Defeat Furrow, the giant mole under the big field in the south of Fallowfield Farms, then return to Farmer Hale.",
+     "targets": [
+      {
+       "count": 1,
+       "mob": 31553
+      }
+     ],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 91086,
+     "title": "Straw Men",
+     "kind": "side",
+     "daily": false,
+     "giver": "Mabel",
+     "place": "Fallowfield Farms",
+     "area": "Fallowfield Farms",
+     "description": "Bring Mabel 10 Shells from the orchard's Thornback Beetles and 10 Clovers from the Clover Grubs. Then stand her three scarecrows on their posts in the orchard and return to her.",
+     "targets": [],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 91087,
+     "title": "Whack-a-Mole",
+     "kind": "side",
+     "daily": false,
+     "giver": "Farmhand",
+     "place": "Fallowfield Farms",
+     "area": "Fallowfield Farms",
+     "description": "Beat 10 Burrow Moles, each within 5 seconds of popping up under you. They only come up while you're walking. Then return to the farmhand at the gate.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A1Moles",
+       "count": 10,
+       "label": "moles",
+       "bits": false
+      }
+     ]
     }
    ],
    "respawns": [
@@ -1809,6 +1940,26 @@
      "minutes": [
       22,
       30
+     ]
+    },
+    {
+     "map": "a1_fild05",
+     "place": "Fallowfield Farms",
+     "mob": 31552,
+     "amount": 1,
+     "minutes": [
+      10,
+      10
+     ]
+    },
+    {
+     "map": "a1_fild05",
+     "place": "Fallowfield Farms",
+     "mob": 31553,
+     "amount": 1,
+     "minutes": [
+      15,
+      20
      ]
     },
     {

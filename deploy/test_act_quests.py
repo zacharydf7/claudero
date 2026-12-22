@@ -22,6 +22,17 @@ class ActQuestTests(unittest.TestCase):
             first = 90000 + (act - 1) * 100
             self.assertEqual({i for i in self.ids if first < i < first + 100}, set(range(first + 1, first + count + 1)))
 
+    def test_quest_variables_should_belong_to_one_script_when_given_custom_scripts(self):
+        # A1Pilgrim and A4Open carry a character from one script's part of a quest to the other's.
+        shared = {'A1Pilgrim', 'A4Open'}
+        scripts = {}
+        for path in (ROOT / 'npc/custom').glob('*.txt'):
+            code = re.sub(r'//.*', '', path.read_text(encoding='utf-8'))
+            for name in re.findall(r'(?<![.@$#\w\'"])(A\d[A-Z]\w*)\s*(?:[|+&-]=|=(?!=)|\+\+)', code):
+                scripts.setdefault(name, set()).add(path.name)
+        self.assertGreater(len(scripts), 40)
+        self.assertEqual({name for name, files in scripts.items() if len(files) > 1}, shared)
+
     def test_act_progress_should_count_every_side_quest_when_given_quest_db(self):
         for act, count in enumerate(table('Side'), 1):
             first = (90 + act) * 1000

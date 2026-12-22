@@ -475,6 +475,10 @@ Body:
     Sprite: SMOKIE
   - Mob: A1_CRAG_CONDOR
     Sprite: CONDOR
+  - Mob: A1_ROOK
+    Sprite: A1_ROADSIDE_CUTPURSE
+  - Mob: A1_FURROW
+    Sprite: A1_BURROW_MOLE
   - Mob: A1_POACHER
     Sprite: GOBLIN_ARCHER
   - Mob: A1_CAIRN_GOLEM

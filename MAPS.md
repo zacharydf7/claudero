@@ -220,8 +220,8 @@ No two maps in a row should share the same pace.
 
 ### 5. Vary names and characters
 
-- No more than one "Old" mini-boss per act. Act 1 already has Old Tusker, Old Greyback, Old Furrow, Old Shellback and
-  Old Whiteface.
+- No more than one "Old" mini-boss per act. Act 1 already has Old Tusker, Old Greyback, Old Shellback and Old
+  Whiteface.
 - No more than one "Mother" or "Queen" boss per act.
 - Vary NPC roles. Act 1 leans on hermits, groundskeepers and fishers. Try a rival adventurer, a merchant with an agenda,
   a child, a monster that talks, or a ghost who lies.
@@ -273,22 +273,22 @@ new area).
 Check this table before designing a map, and add a row when one is done. A new map shouldn't repeat a signature
 mechanic, event type or elite trait already listed here.
 
-| Map               | Signature mechanic                                    | Event                                          | Elite trait             | Bosses                                                      |
-|-------------------|-------------------------------------------------------|------------------------------------------------|-------------------------|-------------------------------------------------------------|
-| Greenwood Roads   | Overgrown monsters, caravan and Highwayman encounters | Caravan, Highwayman                            | Overgrown               | Old Tusker, Briar Matron                                    |
-| Haunted Woods     | Lantern ghosts and the midnight ride (see #201)       | See #201                                       | See #201                | See #201                                                    |
-| Spore Hollow      | Glowing spores and the Mycologist's Survey            | Glow Bloom                                     | Sporebound              | Bloodwing, Glowfly Queen                                    |
-| Wolfrun Hills     | Alpha packs, and the Mercy or Bounty choice           | Moonrise Hunt (free pups, cut snares)          | Alpha                   | Poacher Chief, Old Greyback, Pack Leader                    |
-| Moonlit Hollows   | Mire Kappa bow, the Sworn shielding the Lady          | Lady's Procession (intercept an escort)        | Moon-touched            | Giant Dragonfly, Deadeye Warden, Crypt Warden, Moonlit Lady |
-| Rotwood Den       | Egg sacs that hatch if ignored                        | The Shift Bell (hold it against five waves)    | Broodcaller (lays eggs) | Delver Foreman, Brood Queen                                 |
-| Fallowfield Farms | Mole ambushes, Cutpurses stealing zeny                | Harvest Raid (defend carts), half past         | Fattened                | Rook, Old Furrow                                            |
-| Mossgate Gardens  | A stationary boss, Nutthieves stealing items          | Pollen Drift (harvest and plant), quarter past | Thornclad               | The Hoarder, the Thornmother                                |
-| Adderstone Gulch  | Adders slowing away from warm springs                 | Whiteout (Chill and rescue), quarter to        | Rimebound               | Old Whiteface, Rimecoil                                     |
-| Mirefen           | Eels leaping onto boardwalks                          | Mirelights (follow lights to caches), 10 past  | Bogsoaked               | Old Shellback, Chieftain Vashk                              |
+| Map               | Signature mechanic                                    | Event                                                          | Elite trait               | Bosses                                                      |
+|-------------------|-------------------------------------------------------|----------------------------------------------------------------|---------------------------|-------------------------------------------------------------|
+| Greenwood Roads   | Overgrown monsters, caravan and Highwayman encounters | Caravan, Highwayman                                            | Overgrown                 | Old Tusker, Briar Matron                                    |
+| Haunted Woods     | Lantern ghosts and the midnight ride (see #201)       | See #201                                                       | See #201                  | See #201                                                    |
+| Spore Hollow      | Glowing spores and the Mycologist's Survey            | Glow Bloom                                                     | Sporebound                | Bloodwing, Glowfly Queen                                    |
+| Wolfrun Hills     | Alpha packs, and the Mercy or Bounty choice           | Moonrise Hunt (free pups, cut snares)                          | Alpha                     | Poacher Chief, Old Greyback, Pack Leader                    |
+| Moonlit Hollows   | Mire Kappa bow, the Sworn shielding the Lady          | Lady's Procession (intercept an escort)                        | Moon-touched              | Giant Dragonfly, Deadeye Warden, Crypt Warden, Moonlit Lady |
+| Rotwood Den       | Egg sacs that hatch if ignored                        | The Shift Bell (hold it against five waves)                    | Broodcaller (lays eggs)   | Delver Foreman, Brood Queen                                 |
+| Fallowfield Farms | Moles that pop up under whoever walks                 | Harvest Raid (catch thieves running off with sacks), half past | Fattened (spills potions) | Rook, Furrow                                                |
+| Mossgate Gardens  | A stationary boss, Nutthieves stealing items          | Pollen Drift (harvest and plant), quarter past                 | Thornclad                 | The Hoarder, the Thornmother                                |
+| Adderstone Gulch  | Adders slowing away from warm springs                 | Whiteout (Chill and rescue), quarter to                        | Rimebound                 | Old Whiteface, Rimecoil                                     |
+| Mirefen           | Eels leaping onto boardwalks                          | Mirelights (follow lights to caches), 10 past                  | Bogsoaked                 | Old Shellback, Chieftain Vashk                              |
 
 **Already overused in Act 1**
 
-- "Old" mini-bosses (5) and "Queen" or "Mother" bosses (3).
+- "Old" mini-bosses (4) and "Queen" or "Mother" bosses (3).
 - Collect-for-tokens events with the same shop (Bronze Key 8, Silver Key 20, costume 50).
 - 6-step kill-count story quests ending at the boss.
 - A unique elite trait on every map.
@@ -301,9 +301,10 @@ choosing (Vary what the player does). Act 1 shares one row, from its overhaul sk
 
 | Map                          | Event (trigger, shape)                                                                                                                           | Story quest                                                                                      | Side quests                                                                                                 | Rewards                                                                                | Boss format                                                                            |
 |------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------|
-| Act 1 (the other eight maps) | Hourly, 15 minutes; mostly collect or defend, except intercept (Lady's Procession), follow a trail (Mirelights) and hazard and rescue (Whiteout) | 6 kill-count steps ending at the boss                                                            | Four per map                                                                                                | Map tokens and the same shop                                                           | A mini-boss and a three-phase boss on timers, except Mossgate's stationary Thornmother |
+| Act 1 (the other seven maps) | Hourly, 15 minutes; mostly collect or defend, except intercept (Lady's Procession), follow a trail (Mirelights) and hazard and rescue (Whiteout) | 6 kill-count steps ending at the boss                                                            | Four per map                                                                                                | Map tokens and the same shop                                                           | A mini-boss and a three-phase boss on timers, except Mossgate's stationary Thornmother |
 | Wolfrun Hills                | Hourly, 20 minutes; rescue and gather (free caged pups, cut snare lines)                                                                         | 7 steps: hunts and a gather, three places to search, and the Mercy or Bounty choice              | Six: gather, rescue, repair, deliver and two hunts                                                          | Moon Tokens and the Quartermaster's shop                                               | Two mini-bosses and a three-phase boss on timers                                       |
 | Rotwood Den                  | Rung by a player, at most once an hour; survive five waves around a bell                                                                         | 5 steps: find five tags, put them in order, a hunt, a timed run with three charges, and the boss | Four: catch a thief, gather, a hunt with a condition, and a stolen ring with a choice of whom to give it to | Swarm Amber, only from the event, upgrades worn pieces of a crafted set; no token shop | A mini-boss and a three-phase boss on timers                                           |
+| Fallowfield Farms            | Hourly, 10 minutes; intercept (thieves taking sacks from four carts)                                                                             | 5 steps: deliver, follow a trail, slip in unseen, a riddle about four places, and the boss       | Three: search, craft and place, and a timed hunt                                                            | Direct items (Harvest Baskets for what was saved); no shop and no crafting             | A mini-boss, and a two-phase boss that is out of reach while it digs                   |
 
 ## Checklist for every new map
 
