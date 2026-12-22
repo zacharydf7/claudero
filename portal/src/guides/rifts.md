@@ -71,6 +71,8 @@ opens its own:
   level 113 and up; Old Glast Heim, for third classes from base level 130; Buwaya Cave, a crocodile's lair whose
   monsters are level 135 to 151, from base level 130 once you've beaten the Valkyrie Queen; and the Malangdo Culvert,
   whose deep-sea monsters are level 145 to 155, from base level 140 once you've beaten her too.
+- **Lanternhold (Act 4):** the Horror Toy Factory, whose monsters are level 140 to 160, from base level 140; and the Isle of
+  Bios, whose monsters are level 158 and 159, from base level 160. Both open once you've beaten the Valkyrie Queen.
 - **Skyreach (Act 5):** Endless Tower, from base level 50.
 
 They only open for a party, so if you're on your own, the NPC offers to make you a party of one. The party leader

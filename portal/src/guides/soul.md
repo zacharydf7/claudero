@@ -120,3 +120,12 @@ decide what happens to the list:
 
 There are three side quests too: Six Fires on the Wakeful Heath, Roll Call on the Listening Shore and Paid in Full on the
 crypt's first floor.
+
+## Back in Lanternhold
+
+Once you've beaten the Valkyrie Queen:
+
+- **The Camp Cook** makes a [soup and pretzels](/guide/camp) from Soulfall's drops.
+- **The Hatter** makes the [Valkyrie Feather Band](/guide/hatter).
+- **The Turnkey** opens the Horror Toy Factory and the Isle of Bios, two [Memory Instances](/guide/rifts) with uniques
+  of their own.

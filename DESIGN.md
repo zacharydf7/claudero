@@ -846,7 +846,10 @@ to the next, so a new player always knows where to go and never has to look up a
   and each step brings back a piece of it from a different map. It ends with a choice of who keeps the list, and each
   answer pays in Ferry Pennies its own way (A4List).
 - Soulfall's monsters each have a card and each map a three-card set (CARDS.md), a Tempering Stone of its own, and the
-  fourth re-forging step (db/gear_steps.yml), which is the last the enchant grade has room for.
+  fourth re-forging step (db/gear_steps.yml), which is the last the enchant grade has room for. Lanternhold's cook makes
+  a soup against Undead and Demon monsters and pretzels that give HP and SP for each kill from their drops, and Act 4's
+  Hatter the Valkyrie Feather Band. Its instance guide opens the Horror Toy Factory and the Isle of Bios as Memory
+  Instances (INSTANCES.md), whose relics buy the Packer's Smock and the Hood of the Last Hour.
 - Every act map is a clone of an official map with its own name, monsters and NPCs, so official content stays where
   it was and can be replaced piece by piece. deploy/maps.py builds the clones on the server and in the client.
 - Each area shows its name and recommended power when a player walks in.
@@ -1064,23 +1067,23 @@ to the next, so a new player always knows where to go and never has to look up a
   materials from one act: the Baseball Cap, Bunny Band, Kitty Band and Renown Detective's Cap from Act 1, the Cowboy
   Hat, Panda Hat, Wandering Minstrel Hat and Romantic Leaf from Act 2, the Sakkat, Pirate Bandana and Romantic Flower
   from Act 3, the Evil Wing Ears from Act 4 and the Angel Wing Ears from Act 5; each act's Hatter sews only its own
-  act's hats (#66), and for characters who have beaten the Valkyrie Queen, Act 1's sews the Camp Fire Hat from
-  Emberfall drops (#164), Act 2's the Desert Prince from the Glassfall's (#191) and Act 3's the Octopus Hat from the
-  Tidefall's (#205; AGI, Max HP, ATK and MATK, water resistance and a Frost Diver when hit). The Romantic Leaf and
-  Flower sit in the lower slot and the Wing Ears in the middle, so any of them can be worn with an upper hat. The
-  Baseball Cap, for example, takes 30 Animal Skin, 50 Fluff, 20 Cobweb and 20,000 zeny, and gives DEX +1, LUK +1, 5%
-  less damage from ranged attacks and spells, and a 2% chance on each weapon attack of a "Home run!": Critical +30 for 5
-  seconds. Tracking a hat puts its recipe in the quest log, and @hats lists the tracked hats' materials against what the
-  player has, since the quest log can't count items. The Hatter also turns any of these
-  hats into its costume, which shows over the wearer's real headgear but has none of the hat's bonuses; it takes only a
-  plain hat (no refine, cards or crafted bonuses), so nothing put into one is lost. An account with all five of a
-  Venture's stars gets that Venture's costume from any Hatter for free (the Feast's Poring Hat and the Mines' Safety
-  Helmet), again whenever the character has none with them or in storage; it can go in storage but not be traded. It
-  also changes a character's hairstyle, hair color and outfit color for free, showing each choice on the player before
-  they keep it (#62). Every job has twelve outfit colors (0 to 11): the client's own, two to nine depending on the job,
-  and then generated ones that recolor the same parts of the outfit the client's colors change. Generated colors match
-  across jobs: wherever the client has no color of its own, 2 is rust, 3 slate, 4 crimson, 5 navy, 6 forest, 7 violet, 8
-  charcoal, 9 ivory, 10 gold and 11 teal (deploy/palettes/build.py, #67).
+  act's hats (#66), and for characters who have beaten the Valkyrie Queen, Act 1's sews the Camp Fire Hat from Emberfall
+  drops (#164), Act 2's the Desert Prince from the Glassfall's (#191), Act 3's the Octopus Hat from the Tidefall's
+  (#205; AGI, Max HP, ATK and MATK, water resistance and a Frost Diver when hit) and Act 4's the Valkyrie Feather Band
+  from Soulfall's. The Romantic Leaf and Flower sit in the lower slot and the Wing Ears in the middle, so any of them
+  can be worn with an upper hat. The Baseball Cap, for example, takes 30 Animal Skin, 50 Fluff, 20 Cobweb and 20,000
+  zeny, and gives DEX +1, LUK +1, 5% less damage from ranged attacks and spells, and a 2% chance on each weapon attack
+  of a "Home run!": Critical +30 for 5 seconds. Tracking a hat puts its recipe in the quest log, and @hats lists the
+  tracked hats' materials against what the player has, since the quest log can't count items. The Hatter also turns any
+  of these hats into its costume, which shows over the wearer's real headgear but has none of the hat's bonuses; it
+  takes only a plain hat (no refine, cards or crafted bonuses), so nothing put into one is lost. An account with all
+  five of a Venture's stars gets that Venture's costume from any Hatter for free (the Feast's Poring Hat and the Mines'
+  Safety Helmet), again whenever the character has none with them or in storage; it can go in storage but not be traded.
+  It also changes a character's hairstyle, hair color and outfit color for free, showing each choice on the player
+  before they keep it (#62). Every job has twelve outfit colors (0 to 11): the client's own, two to nine depending on
+  the job, and then generated ones that recolor the same parts of the outfit the client's colors change. Generated
+  colors match across jobs: wherever the client has no color of its own, 2 is rust, 3 slate, 4 crimson, 5 navy, 6
+  forest, 7 violet, 8 charcoal, 9 ivory, 10 gold and 11 teal (deploy/palettes/build.py, #67).
 - Every camp has a Shrine of Plenty (npc/custom/shrine.txt), and they share one offering bowl, a zeny sink for the
   whole server. The player whose offering fills it (1,000,000 zeny) picks +10% experience or +10% drops for everyone
   for an hour, announced with thanks to the top three donors; picking a blessing that's still running adds an hour to

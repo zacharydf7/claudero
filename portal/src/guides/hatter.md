@@ -87,6 +87,8 @@ Every hat also carries bonuses of its own; the site's Database shows them.
 - **Zealotus Mask:** 60 Hexed Soulstone, 50 Red Muffler, 50 Fabric and 2 Skirt of Virgin, plus 260,000 zeny.
 - **Close Helmet:** 60 Helm of Dullahan, 50 Armor Piece of Dullahan, 50 Sellsword Rivet and 2 2carat Diamond, plus
   280,000 zeny.
+- **Valkyrie Feather Band:** 40 Oath-Rust, 40 Restless Marrow and 30 Chooser's Feather, plus 300,000 zeny. Its materials
+  drop in Soulfall, and the Hatter offers it once you've beaten the Valkyrie Queen.
 
 ### Act 5 camp
 

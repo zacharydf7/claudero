@@ -244,6 +244,30 @@ Body:
       NoDispell: true
     Script: |
       bonus2 bSubEle,Ele_Water, getstatus(SC_CAMP_PEARL, 1);
+  # Soulfall's dishes (#205): the soup's guard against Undead and Demon monsters, and the pretzels' HP and SP for each
+  # monster killed, with a weapon or a spell.
+  - Status: Camp_Marrow
+    Icon: EFST_RESIST_PROPERTY_UNDEAD
+    Flags:
+      NoRemoveOnDead: true
+      NoDispell: true
+    Script: |
+      bonus2 bSubRace,RC_Undead, getstatus(SC_CAMP_MARROW, 1);
+      bonus2 bSubRace,RC_Demon, getstatus(SC_CAMP_MARROW, 1);
+  - Status: Camp_Light
+    Icon: EFST_POPECOOKIE
+    Flags:
+      NoRemoveOnDead: true
+      NoDispell: true
+    Script: |
+      .@hp = getstatus(SC_CAMP_LIGHT, 1);
+      .@sp = getstatus(SC_CAMP_LIGHT, 2);
+      bonus bHPGainValue, .@hp;
+      bonus bSPGainValue, .@sp;
+      bonus bLongHPGainValue, .@hp;
+      bonus bLongSPGainValue, .@sp;
+      bonus bMagicHPGainValue, .@hp;
+      bonus bMagicSPGainValue, .@sp;
   # Each Light only works in its own stance or Universe Stance, so it must not end them. db/re/status.yml marks its own
   # lists as incorrect: with them, Light of Moon ends the Lunar Stance that the moon kicks it strengthens need.
   - Status: Lightofmoon

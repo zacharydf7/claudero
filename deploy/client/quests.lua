@@ -1936,6 +1936,13 @@ QuestInfoList[96064] = {
 	},
 	Summary = "Act 3"
 }
+QuestInfoList[96065] = {
+	Title = "Hat: Valkyrie Feather Band",
+	Description = {
+		"The Hatter in the Act 4 camp will make you a Valkyrie Feather Band for 40 Oath-Rust, 40 Restless Marrow, 30 Chooser's Feather and 300,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "Act 4"
+}
 QuestInfoList[97001] = {
 	Title = "Notes: The Gardener's Journal",
 	Description = {

@@ -6696,6 +6696,28 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[61583] = {
+		unidentifiedDisplayName = "Unique Armor",
+		unidentifiedResourceName = "ÄÚÆ°¼ÅÃ÷",
+		unidentifiedDescriptionName = { "An unidentified ^178C8CTier 5 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Packer's Smock",
+		identifiedResourceName = "¾îµå¹êÃÄ½´Ã÷",
+		identifiedDescriptionName = { "^178C8CTier 5 Celestial Unique^000000", "The pockets are sewn shut. Something in them still rattles.", "^C47A00All stats +8, ATK +8%, MATK +8%^000000", "^C47A00Every 20 kills, a random present drops out of a pocket: 30% of your HP and SP back, or 15 seconds of either ATK and MATK +20%, ASPD +15% and after-cast delay -15%, or 20% less damage taken^000000", "^C47A00Max HP +10%^000000", "^2E8B57At +15: every 13 kills^000000", "^C47A00Tier bonus: Max HP +5%^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "Class:^6666CC Armor^000000", "Defense:^0000FF 86^000000", "Weight:^009900 30^000000", "Level Requirement:^009900 105^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61584] = {
+		unidentifiedDisplayName = "Unique Helmet",
+		unidentifiedResourceName = "Çï¸§",
+		unidentifiedDescriptionName = { "An unidentified ^178C8CTier 5 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Hood of the Last Hour",
+		identifiedResourceName = "Å©¶ó¿î",
+		identifiedDescriptionName = { "^178C8CTier 5 Celestial Unique^000000", "Something inside it is always about to laugh.", "^C47A00All stats +8, ATK +8%, MATK +8%^000000", "^C47A00Every 8 kills, the hood laughs: ATK and MATK +20% for 6 seconds, and monsters within 5 cells are cursed for 10 seconds, so they crawl and hit softer (not bosses)^000000", "^C47A00Critical damage +15%^000000", "^2E8B57At +15: ATK and MATK for 9 seconds^000000", "^C47A00Tier bonus: Max HP +5%^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "INT +2", "Class:^6666CC Headgear^000000", "Defense:^0000FF 14^000000", "Position:^6666CC Upper^000000", "Weight:^009900 40^000000", "Level Requirement:^009900 105^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 0,
+		ClassNum = 45,
+		costume = false
+	},
 	[61578] = {
 		unidentifiedDisplayName = "Unique Accessory",
 		unidentifiedResourceName = "¸µ",
@@ -12159,6 +12181,17 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[60544] = {
+		unidentifiedDisplayName = "Kimi's Button",
+		unidentifiedResourceName = "Ä¿´Ù¶õ´ÜÃß",
+		unidentifiedDescriptionName = { "A button off Celine Kimi's dress, sewn back on more than once. A relic of the Horror Toy Factory. The camps' instance guides take it in trade.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Kimi's Button",
+		identifiedResourceName = "Ä¿´Ù¶õ´ÜÃß",
+		identifiedDescriptionName = { "A button off Celine Kimi's dress, sewn back on more than once. A relic of the Horror Toy Factory. The camps' instance guides take it in trade.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[60543] = {
 		unidentifiedDisplayName = "Leaden Heart",
 		unidentifiedResourceName = "µ¹½ÉÀå",
@@ -15237,6 +15270,17 @@ tbl_custom = {
 		identifiedDescriptionName = { "A costume the Hatter made from a Nurse Cap.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
 		slotCount = 0,
 		ClassNum = 64,
+		costume = true
+	},
+	[60545] = {
+		unidentifiedDisplayName = "Costume Valkyrie Feather Band",
+		unidentifiedResourceName = "¹ßÅ°¸®±êÅÐ¸ðÀÚ",
+		unidentifiedDescriptionName = { "A costume the Hatter made from a Valkyrie Feather Band.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
+		identifiedDisplayName = "Costume Valkyrie Feather Band",
+		identifiedResourceName = "¹ßÅ°¸®±êÅÐ¸ðÀÚ",
+		identifiedDescriptionName = { "A costume the Hatter made from a Valkyrie Feather Band.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
+		slotCount = 0,
+		ClassNum = 300,
 		costume = true
 	},
 	[60473] = {
@@ -28087,6 +28131,61 @@ tbl_custom = {
 		identifiedDescriptionName = { "^178C8CTier 5 Celestial Unique^000000", "They walked out of the culverts. The sea came with them.", "^C47A00All stats +8, ATK +8%, MATK +8%^000000", "^C47A00Max HP +10%, movement speed +10%^000000", "^C47A00When hit, an 8% chance to cast Storm Gust Lv 5 at the attacker, raising the sea god's wrath around it^000000", "^2E8B57At +15: a 16% chance^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "Class:^6666CC Footgear^000000", "Defense:^0000FF 27^000000", "Weight:^009900 40^000000", "Level Requirement:^009900 105^000000", "Jobs:^6666CC All except Novice^000000" },
 		slotCount = 2,
 		ClassNum = 0,
+		costume = false
+	},
+	[685831] = {
+		unidentifiedDisplayName = "Unique Armor",
+		unidentifiedResourceName = "ÄÚÆ°¼ÅÃ÷",
+		unidentifiedDescriptionName = { "An unidentified ^178C8CTier 5 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Packer's Smock",
+		identifiedResourceName = "¾îµå¹êÃÄ½´Ã÷",
+		identifiedDescriptionName = { "^178C8CTier 5 Celestial Unique^000000", "The pockets are sewn shut. Something in them still rattles.", "^C47A00All stats +8, ATK +8%, MATK +8%^000000", "^C47A00Every 20 kills, a random present drops out of a pocket: 30% of your HP and SP back, or 15 seconds of either ATK and MATK +20%, ASPD +15% and after-cast delay -15%, or 20% less damage taken^000000", "^C47A00Max HP +10%^000000", "^2E8B57At +15: every 13 kills^000000", "^C47A00Tier bonus: Max HP +5%^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "Class:^6666CC Armor^000000", "Defense:^0000FF 86^000000", "Weight:^009900 30^000000", "Level Requirement:^009900 105^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[685832] = {
+		unidentifiedDisplayName = "Unique Armor",
+		unidentifiedResourceName = "ÄÚÆ°¼ÅÃ÷",
+		unidentifiedDescriptionName = { "An unidentified ^178C8CTier 5 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Packer's Smock",
+		identifiedResourceName = "¾îµå¹êÃÄ½´Ã÷",
+		identifiedDescriptionName = { "^178C8CTier 5 Celestial Unique^000000", "The pockets are sewn shut. Something in them still rattles.", "^C47A00All stats +8, ATK +8%, MATK +8%^000000", "^C47A00Every 20 kills, a random present drops out of a pocket: 30% of your HP and SP back, or 15 seconds of either ATK and MATK +20%, ASPD +15% and after-cast delay -15%, or 20% less damage taken^000000", "^C47A00Max HP +10%^000000", "^2E8B57At +15: every 13 kills^000000", "^C47A00Tier bonus: Max HP +5%^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "Class:^6666CC Armor^000000", "Defense:^0000FF 86^000000", "Weight:^009900 30^000000", "Level Requirement:^009900 105^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 2,
+		ClassNum = 0,
+		costume = false
+	},
+	[685833] = {
+		unidentifiedDisplayName = "Unique Armor",
+		unidentifiedResourceName = "ÄÚÆ°¼ÅÃ÷",
+		unidentifiedDescriptionName = { "An unidentified ^178C8CTier 5 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Packer's Smock",
+		identifiedResourceName = "¾îµå¹êÃÄ½´Ã÷",
+		identifiedDescriptionName = { "^178C8CTier 5 Celestial Unique^000000", "The pockets are sewn shut. Something in them still rattles.", "^C47A00All stats +8, ATK +8%, MATK +8%^000000", "^C47A00Every 20 kills, a random present drops out of a pocket: 30% of your HP and SP back, or 15 seconds of either ATK and MATK +20%, ASPD +15% and after-cast delay -15%, or 20% less damage taken^000000", "^C47A00Max HP +10%^000000", "^2E8B57At +15: every 13 kills^000000", "^C47A00Tier bonus: Max HP +5%^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "Class:^6666CC Armor^000000", "Defense:^0000FF 86^000000", "Weight:^009900 30^000000", "Level Requirement:^009900 105^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 3,
+		ClassNum = 0,
+		costume = false
+	},
+	[685841] = {
+		unidentifiedDisplayName = "Unique Helmet",
+		unidentifiedResourceName = "Çï¸§",
+		unidentifiedDescriptionName = { "An unidentified ^178C8CTier 5 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Hood of the Last Hour",
+		identifiedResourceName = "Å©¶ó¿î",
+		identifiedDescriptionName = { "^178C8CTier 5 Celestial Unique^000000", "Something inside it is always about to laugh.", "^C47A00All stats +8, ATK +8%, MATK +8%^000000", "^C47A00Every 8 kills, the hood laughs: ATK and MATK +20% for 6 seconds, and monsters within 5 cells are cursed for 10 seconds, so they crawl and hit softer (not bosses)^000000", "^C47A00Critical damage +15%^000000", "^2E8B57At +15: ATK and MATK for 9 seconds^000000", "^C47A00Tier bonus: Max HP +5%^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "INT +2", "Class:^6666CC Headgear^000000", "Defense:^0000FF 14^000000", "Position:^6666CC Upper^000000", "Weight:^009900 40^000000", "Level Requirement:^009900 105^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 1,
+		ClassNum = 45,
+		costume = false
+	},
+	[685842] = {
+		unidentifiedDisplayName = "Unique Helmet",
+		unidentifiedResourceName = "Çï¸§",
+		unidentifiedDescriptionName = { "An unidentified ^178C8CTier 5 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Hood of the Last Hour",
+		identifiedResourceName = "Å©¶ó¿î",
+		identifiedDescriptionName = { "^178C8CTier 5 Celestial Unique^000000", "Something inside it is always about to laugh.", "^C47A00All stats +8, ATK +8%, MATK +8%^000000", "^C47A00Every 8 kills, the hood laughs: ATK and MATK +20% for 6 seconds, and monsters within 5 cells are cursed for 10 seconds, so they crawl and hit softer (not bosses)^000000", "^C47A00Critical damage +15%^000000", "^2E8B57At +15: ATK and MATK for 9 seconds^000000", "^C47A00Tier bonus: Max HP +5%^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "INT +2", "Class:^6666CC Headgear^000000", "Defense:^0000FF 14^000000", "Position:^6666CC Upper^000000", "Weight:^009900 40^000000", "Level Requirement:^009900 105^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 2,
+		ClassNum = 45,
 		costume = false
 	},
 	[685781] = {
@@ -64957,6 +65056,17 @@ tbl_override = {
 		identifiedDescriptionName = { "The cap of the last nurse to leave Bangungot Hospital, or the first to come back. The Act 1 camp's Hatter can sew one.", "INT +2", "Max SP +5%", "ATK +3%, MATK +3%", "Damage taken from Dark attacks -15%", "When hit, 10% chance to cast Heal Lv 5 on yourself", "Class:^6666CC Headgear^000000", "Defense:^0000FF 4^000000", "Position:^6666CC Upper^000000", "Weight:^009900 10^000000", "Jobs:^6666CC All^000000" },
 		slotCount = 1,
 		ClassNum = 64,
+		costume = false
+	},
+	[5256] = {
+		unidentifiedDisplayName = "Hat",
+		unidentifiedResourceName = "¹ßÅ°¸®±êÅÐ¸ðÀÚ",
+		unidentifiedDescriptionName = { "" },
+		identifiedDisplayName = "Valkyrie Feather Band",
+		identifiedResourceName = "¹ßÅ°¸®±êÅÐ¸ðÀÚ",
+		identifiedDescriptionName = { "Feathers the Choosers shed over Soulfall, bound to a band of old iron. The Act 4 camp's Hatter can sew one.", "LUK +2", "Max HP +5%", "ATK +3%, MATK +3%", "Damage taken from Undead attacks -15%", "When hit, 5% chance to cast Kyrie Eleison Lv 3 on yourself", "Class:^6666CC Headgear^000000", "Defense:^0000FF 2^000000", "Position:^6666CC Upper^000000", "Weight:^009900 10^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 1,
+		ClassNum = 300,
 		costume = false
 	},
 	[5554] = {

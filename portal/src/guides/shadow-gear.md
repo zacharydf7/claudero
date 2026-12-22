@@ -85,8 +85,9 @@ These were measured on Tidefall monsters in well-refined gear, so other areas ca
   harder Memory Rift maps and in Waystones of Tier 7 and up, where each map's boss is an MVP. An elite drops a piece 8%
   of the time, a mini-boss 15% and an MVP 30%, and it can be any of the twelve pieces. The command `@hunt` lists the
   easiest maps.
-- **Memory Instances:** the last boss of Old Glast Heim or the Malangdo Culvert drops a piece 15% of the time, and
-  Buwaya, at the end of Buwaya Cave, 30%. The other bosses inside don't drop any.
+- **Memory Instances:** the last boss of Old Glast Heim, the Malangdo Culvert or the Isle of Bios drops a piece 15% of
+  the time. Buwaya, at the end of Buwaya Cave, and Celine Kimi, at the end of the Horror Toy Factory, drop one 30% of
+  the time. The other bosses inside don't drop any.
 - **Marks:** 200 for each piece, in the Cash Shop's Set Items tab or on the Uniques page. Marks are best saved for
   the last piece, when it just won't drop.
 - **Refining:** Refiners and the portal refine shadow gear like any other gear, and nothing ever breaks. See the

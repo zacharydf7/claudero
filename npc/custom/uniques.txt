@@ -786,6 +786,44 @@ OnNPCKillEvent:
 	if (isequipped(61567)) {
 		callfunc "F_UniqueAreaCast", "MG_FROSTDIVER", 10, .@x, .@y, 3, 3 + 3 * callfunc("F_UniqueStep", 61567), killedgid;
 	}
+	// Packer's Smock
+	if (isequipped(61583)) {
+		if (++@presents >= 20 - 7 * callfunc("F_UniqueStep", 61583)) {
+			@presents = 0;
+			specialeffect2 EF_MVP;
+			switch (rand(4)) {
+			case 0:
+				percentheal 30, 30;
+				showscript "A cookie!", getcharid(3), SELF;
+				break;
+			case 1:
+				bonus_script "{ bonus bAtkRate,20; bonus bMatkRate,20; }", 15, 1|8|1024, 1;
+				showscript "A tin soldier!", getcharid(3), SELF;
+				break;
+			case 2:
+				bonus_script "{ bonus bAspdRate,15; bonus bDelayrate,-15; }", 15, 1|8|1024, 1;
+				showscript "A spinning top!", getcharid(3), SELF;
+				break;
+			case 3:
+				bonus_script "{ bonus2 bSubRace,RC_All,20; }", 15, 1|8|1024, 1;
+				showscript "A stuffed bear!", getcharid(3), SELF;
+				break;
+			}
+		}
+	}
+	// Hood of the Last Hour
+	if (isequipped(61584)) {
+		if (++@laughs >= 8) {
+			@laughs = 0;
+			getmapxy(.@map$, .@hx, .@hy);
+			.@n = callfunc("F_UniqueFoes", .@hx, .@hy, 5, 30, 0, .@gid);
+			for (.@i = 0; .@i < .@n; .@i++)
+				sc_start SC_CURSE, 10000, 1, 10000, SCSTART_NORATEDEF | SCSTART_NOTICKDEF, .@gid[.@i];
+			specialeffect2 EF_CURSEATTACK;
+			bonus_script "{ bonus bMatkRate,20; bonus bAtkRate,20; }", 6 + 3 * callfunc("F_UniqueStep", 61584), 1|8|1024, 1;
+			showscript "Heh heh heh...", getcharid(3), SELF;
+		}
+	}
 	// The Third Rope
 	if (isequipped(61578)) {
 		if (++@rope >= 60 - 20 * callfunc("F_UniqueStep", 61578)) {

@@ -48,6 +48,12 @@ Once you've beaten her, Vinehaven's cook also makes two dishes from the Tidefall
 - **Stormkelp salad:** poison and silence resistance +30%. Takes 5 Stormkelp and 5 Bog Venom.
 - **Pearl chowder:** 15% less damage from Water attacks. Takes 5 Stormtide Pearl and 5 Rotmire Peat.
 
+Once you've beaten her, Lanternhold's cook also makes two dishes from Soulfall's drops, at 300,000 zeny each:
+
+- **Marrow soup:** 10% less damage from Undead and Demon monsters. Takes 5 Restless Marrow and 5 Oath-Rust.
+- **Light-heart pretzels:** 800 HP and 60 SP for each monster you kill. Takes 5 Light Heart, from the Pale Crypt, and 5
+  Grief Knot.
+
 Meals stack with the Cash Shop's stat foods, resist potions, Battle Manuals and Bubble Gum. Every meal but the
 warding broth lasts through death. Eating a meal again while it's working starts its hour over, but the cook won't
 serve a dish while something stronger is already giving you the same boost.

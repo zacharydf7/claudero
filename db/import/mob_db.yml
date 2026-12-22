@@ -28543,6 +28543,14 @@ Body:
     Drops:
       - Item: Wrathtide_Treads
         Rate: 200
+  - Id: 2996  # Horror Toy Factory
+    Drops:
+      - Item: Packers_Smock
+        Rate: 200
+  - Id: 3029  # Isle of Bios
+    Drops:
+      - Item: Hood_of_the_Last_Hour
+        Rate: 200
   # Two newer official monsters that only lend their looks (mob_avail.yml): db/re/mob_db.yml has them commented out.
   - Id: 21969
     AegisName: EP20_RABBIT_ICESLUG

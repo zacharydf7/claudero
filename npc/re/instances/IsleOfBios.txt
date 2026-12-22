@@ -356,7 +356,11 @@ OnMyMobDead:
 		mes "[Vrid]";
 		mes "Let's get out of this creepy place!";
 		close2;
-		getitem 6684,1;// Token Of Hero
+		// Custom: one each a run, since there's no wait to come back in (memory_instances.txt)
+		if (!'Token[getcharid(0)]) {
+			'Token[getcharid(0)] = 1;
+			getitem 6684,1;// Token Of Hero
+		}
 		if (ep14_3_isle == 0)
 			ep14_3_isle = 1;
 		if (checkquest(15007,PLAYTIME) == 0 || checkquest(15007,PLAYTIME) == 1)
@@ -612,6 +616,7 @@ OnTimer8000:
 OnStart:
 	enablenpc instance_npcname("boss#bios3");
 	monster 'map_dth3$,70,67,"Grim Reaper Ankou",3029,1, instance_npcname("boss#bios3") + "::OnMyBossDead";
+	setunitdata $@mobid[0], UMOB_KILLEVENT, 1;	// Custom: the kill hooks count it (memory_instances.txt)
 	'boss_id = $@mobid[0];
 	donpcevent instance_npcname("talk_friends#bios3") + "::OnStart";
 	donpcevent instance_npcname("talk_boss#bios3") + "::OnStart";

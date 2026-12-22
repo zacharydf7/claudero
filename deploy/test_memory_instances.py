@@ -131,7 +131,8 @@ class RelicTests(unittest.TestCase):
         exits = set()
         for path in ('instances/OrcsMemory', 'instances/EndlessTower', 'instances/SealedShrine',
                      'instances/NydhoggsNest', 're/instances/BangungotHospital', 're/instances/OldGlastHeim',
-                     're/instances/BuwayaCave', 're/instances/MalangdoCulvert'):
+                     're/instances/BuwayaCave', 're/instances/MalangdoCulvert', 're/instances/HorrorToyFactory',
+                     're/instances/IsleOfBios'):
             text = (ROOT / f'npc/{path}.txt').read_text(encoding='utf-8')
             exits.update(re.findall(r'\b(?:instance_warpall|warp)\s*\(?\s*"([a-z]\w*)"|\twarp2?\t[^\t\n]*\t\d+,\d+,([a-z]\w*),', text))
         exits = {a or b for a, b in exits}
@@ -212,6 +213,32 @@ class RelicTests(unittest.TestCase):
         # The other one clears the run and gives the boss's loot too.
         self.assertIn('.@i = inarray($@MemBossAlt, getarg(0));', SCRIPT.read_text(encoding='utf-8'))
         self.assertIn('.@mob == $@MemBossAlt[.@mem]', (ROOT / 'npc/custom/loot.txt').read_text(encoding='utf-8'))
+
+    def test_kimis_pair_should_end_the_factory_together_when_both_have_fallen(self):
+        script = (ROOT / 'npc/re/instances/HorrorToyFactory.txt').read_text(encoding='utf-8')
+        factory = tables()['MemName$'].index('Horror Toy Factory')
+
+        self.assertEqual((tables()['MemBoss'][factory], tables()['MemBossAlt'][factory]), ('2996', '2997'))
+        for boss in ("'celene_id", "'phantom_id"):
+            self.assertIn(f'setunitdata {boss}, UMOB_KILLEVENT, 1;', script)
+        self.assertIn("setunitdata 'phantom_id, UMOB_DROPRATE, 0;", script)
+        self.assertIn('if (.@mob[UMOB_HP] > 0 && (.@mob[UMOB_MOBID] == $@MemBoss[.@i] || .@mob[UMOB_MOBID] == '
+                      '$@MemBossAlt[.@i]))\n\t\t\treturn;', SCRIPT.read_text(encoding='utf-8'))
+        # They share HP by meeting halfway, not above the healthier one.
+        self.assertIn('.@MOB_HP3 = .@mob_hp[1] + .@set_bs_hp;', script)
+
+    def test_ankou_should_run_the_kill_hooks_when_he_spawns(self):
+        script = (ROOT / 'npc/re/instances/IsleOfBios.txt').read_text(encoding='utf-8')
+
+        self.assertRegex(script, r'"Grim Reaper Ankou",3029,1,[^\n]*\n\tsetunitdata \$@mobid\[0\], UMOB_KILLEVENT, 1;')
+        self.assertEqual(tables()['MemBoss'][tables()['MemName$'].index('Isle of Bios')], '3029')
+
+    def test_vrid_should_hand_one_token_a_run_when_asked_again(self):
+        script = (ROOT / 'npc/re/instances/IsleOfBios.txt').read_text(encoding='utf-8')
+
+        self.assertRegex(script, r"if \(!'Token\[getcharid\(0\)\]\) \{\n\t+'Token\[getcharid\(0\)\] = 1;\n"
+                                 r'\t+getitem 6684,1;')
+        self.assertEqual(script.count('getitem 6684'), 1)
 
     def test_gates_should_each_be_a_real_quest_when_an_instance_waits_for_one(self):
         quests = {entry['Id'] for entry in yaml.safe_load((ROOT / 'db/import/quest_db.yml').read_text(

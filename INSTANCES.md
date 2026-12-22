@@ -101,17 +101,20 @@ included, and the server's map cache has them too, so any of them can be copied 
 What translates best: story in short scenes, stages that change what you do, bosses that summon or split, things to
 destroy or defend, and choices. What doesn't: mechanics that need four specific classes, and long walking puzzles.
 
-**Memory Instances (#173).** Eight official instances are open as they are, from the camps' instance guides
+**Memory Instances (#173).** Ten official instances are open as they are, from the camps' instance guides
 (npc/custom/memory_instances.txt). Each has a lowest base level and the party size it was built for:
 
 - **Hunter's Rest:** Bangungot Hospital (level 100, party of 3)
 - **Dunewatch:** the Sealed Shrine (75, 4)
 - **Vinehaven:** Orc's Memory (30, 3), Nidhogg's Nest (70, 6), Old Glast Heim (130, 5) and, once the Valkyrie Queen
   has fallen, Buwaya Cave (130, 4) and the Malangdo Culvert's hard service (140, 4), the Tidefall's (#205)
+- **Lanternhold:** once the Valkyrie Queen has fallen, the Horror Toy Factory (140, 4) and the Isle of Bios (160, 4),
+  Soulfall's (#205)
 - **Skyreach:** the Endless Tower (50, 4)
 
 They need a party, even a party of one, but skip the official prerequisite quests. They keep the official monsters,
-drops and time limits, but have no cooldowns, and the guide shows each one's recommended power. Each opens at the camp
+drops and time limits (except in the Horror Toy Factory, where Kimi and her phantom meet halfway when they share HP, only
+Kimi drops loot, and the presents hold a fifth of the official card albums), but have no cooldowns, and the guide shows each one's recommended power. Each opens at the camp
 of the act or third-class area that matches its monsters' levels. Since runs are unlimited, only the last boss pays boss
 loot (F_LootDrop in npc/custom/loot.txt), and the Endless Tower's other MVPs and mini-bosses keep a fifth of their drop
 chances. An account's first clear of each pays 1,000 Legacy XP, like an MVP's first kill, and Bangungot Hospital's also
@@ -137,6 +140,8 @@ trade relics (npc/custom/relics.txt, F_WebRelicBuy), and so does the portal's Re
 | Temporal Boots, plain (Old Glast Heim) | 60 Temporal Crystal | 10 |
 | Riverbed Jaw (Buwaya Cave) | 190 Buwaya Doll | 60 |
 | Wrathtide Treads (Malangdo Culvert) | 215 Sea God's Wrath | 60 |
+| Packer's Smock (Horror Toy Factory) | 180 Kimi's Button | 60 |
+| Hood of the Last Hour (Isle of Bios) | 240 Token Of Hero | 60 |
 | Night Nurse's Lamp | 300 Ancient Grudge | 52 |
 | Bayani Bangungot Boots of Nightmare | 60 Ancient Grudge, 2 Piece of Bangungot's Spirit, the plain boots | 11 |
 | Bangungot Agimat Tattoo | 60 Ancient Grudge, 3 Bangungot Doll | 11 |

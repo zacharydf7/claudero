@@ -2,8 +2,8 @@
 //= rAthena's official instances (npc/instances, npc/re/instances), opened from the camps (#173). Their entrance NPCs
 //= stand in the classic towns, which players never reach, so each camp's instance guide (F_GuideMenu in
 //= instances.txt) lists the ones for its act and lets a party straight in, without the official prerequisite quests.
-//= Official monsters and drops stay as they are, but there are no cooldowns, and every clear pays relics, which the
-//= guide trades (relics.txt, #193). Each opens from the camp of the act or third-class area whose levels match most of
+//= Official monsters and drops stay as they are, except in the Horror Toy Factory (marked Custom there), but there are no
+//= cooldowns, and every clear pays relics, which the guide trades (relics.txt, #193). Each opens from the camp of the act or third-class area whose levels match most of
 //= its monsters (PROGRESSION.md, Instances and currencies). The official exits lead to classic maps; a player who
 //= arrives on one of them from here goes back beside the guide (OnPCLoadMapEvent below). The first time any of an
 //= account's characters is there when an instance's last boss falls, it gets a one-time Legacy XP reward, as for an
@@ -27,33 +27,36 @@ OnInit:
 	// clear, with how many, how many more the boss's chest holds (relics.txt), and the monsters whose cards the
 	// chest's cache can hold. The Endless Tower pays four times the others, with four times their floors and monsters.
 	setarray $@MemName$, "Orc's Memory", "Endless Tower", "Sealed Catacomb", "Nidhoggur's Nest",
-		"Bangungot Hospital 2F", "Old Glast Heim", "Buwaya Cave", "Culvert";
+		"Bangungot Hospital 2F", "Old Glast Heim", "Buwaya Cave", "Culvert", "Horror Toy Factory", "Isle of Bios";
 	setarray $@MemLabel$, "Orc's Memory", "Endless Tower", "Sealed Shrine", "Nidhogg's Nest", "Bangungot Hospital",
-		"Old Glast Heim", "Buwaya Cave", "Malangdo Culvert";
-	setarray $@MemAct, 3, 5, 2, 3, 1, 3, 3, 3;
-	setarray $@MemMinLv, 30, 50, 75, 70, 100, 130, 130, 140;
-	setarray $@MemPowerLv, 35, 50, 75, 90, 100, 130, 135, 145;
-	setarray $@MemBossLv, 80, 99, 98, 117, 115, 150, 151, 155;
-	setarray $@MemParty, 3, 4, 4, 6, 3, 5, 4, 4;
-	// Buwaya Cave and the Culvert are the Tidefall's (#205), so they wait for the Valkyrie Queen like the Tidefall itself.
-	setarray $@MemQuest, 0, 0, 0, 0, 0, 0, 90404, 90404;
+		"Old Glast Heim", "Buwaya Cave", "Malangdo Culvert", "Horror Toy Factory", "Isle of Bios";
+	setarray $@MemAct, 3, 5, 2, 3, 1, 3, 3, 3, 4, 4;
+	setarray $@MemMinLv, 30, 50, 75, 70, 100, 130, 130, 140, 140, 160;
+	setarray $@MemPowerLv, 35, 50, 75, 90, 100, 130, 135, 145, 145, 158;
+	setarray $@MemBossLv, 80, 99, 98, 117, 115, 150, 151, 155, 160, 159;
+	setarray $@MemParty, 3, 4, 4, 6, 3, 5, 4, 4, 4, 4;
+	// Buwaya Cave and the Culvert are the Tidefall's (#205), and the last two Soulfall's, so they wait for the Valkyrie
+	// Queen like those areas do.
+	setarray $@MemQuest, 0, 0, 0, 0, 0, 0, 90404, 90404, 90404, 90404;
 	setarray $@MemErase$, "12059", "60200,60201", "3040,3041", "3135,3136", "9222,9223,9224", "12317,12318,12319,12322",
-		"4229", "12254,12271,12272,12273,12274";
-	setarray $@MemPre$, "", "", "", "", "", "12318", "", "";
-	setarray $@MemBoss, 1984, 1956, 1929, 2022, 2327, 2476, 2319, 2189;
-	// The Culvert's last boss is a coin flip between two Coelacanths: the other one, which counts the same.
-	setarray $@MemBossAlt, 0, 0, 0, 0, 0, 0, 0, 2190;
-	setarray $@MemLootBoss, 1984, 1956, 1929, 2022, 2317, 2476, 2319, 2189;
-	setarray $@MemBossMap$, "2@orcs", "6@tower", "2@cata", "2@nyd", "1@ma_h", "2@gl_k", "1@ma_c", "2@pump";
-	setarray $@MemReward, 0, 0, 0, 0, 6499, 0, 0, 0;	// Ancient Grudge
-	setarray $@MemRewardN, 0, 0, 0, 0, 7, 0, 0, 0;
-	setarray $@MemRelic, 968, 6000, 6004, 6091, 6499, 6607, 6518, 6423;
-	setarray $@MemRelicN, 3, 12, 3, 3, 3, 3, 3, 3;
-	setarray $@MemChestN, 5, 20, 5, 5, 5, 5, 5, 5;
+		"4229", "12254,12271,12272,12273,12274", "12330,12331", "15005,15006,15007,15008";
+	setarray $@MemPre$, "", "", "", "", "", "12318", "", "", "", "";
+	setarray $@MemBoss, 1984, 1956, 1929, 2022, 2327, 2476, 2319, 2189, 2996, 3029;
+	// A last boss that comes in two: the Culvert's is a coin flip between two Coelacanths, and the toy factory's Celine
+	// Kimi and her phantom fight together. Whichever falls last ends the run.
+	setarray $@MemBossAlt, 0, 0, 0, 0, 0, 0, 0, 2190, 2997, 0;
+	setarray $@MemLootBoss, 1984, 1956, 1929, 2022, 2317, 2476, 2319, 2189, 2996, 3029;
+	setarray $@MemBossMap$, "2@orcs", "6@tower", "2@cata", "2@nyd", "1@ma_h", "2@gl_k", "1@ma_c", "2@pump", "1@xm_d", "1@dth3";
+	setarray $@MemReward, 0, 0, 0, 0, 6499, 0, 0, 0, 0, 0;	// Ancient Grudge
+	setarray $@MemRewardN, 0, 0, 0, 0, 7, 0, 0, 0, 0, 0;
+	setarray $@MemRelic, 968, 6000, 6004, 6091, 6499, 6607, 6518, 6423, 60544, 6684;
+	setarray $@MemRelicN, 3, 12, 3, 3, 3, 3, 3, 3, 3, 3;
+	setarray $@MemChestN, 5, 20, 5, 5, 5, 5, 5, 5, 5, 5;
 	// None of Buwaya Cave's monsters but Buwaya drops a card, and none of the Culvert's but its Coelacanths and its
 	// level 34 Hydras, so their caches hold shards (F_FortuneCache).
 	setarray $@MemCards$, "1023,1152,1153,1189,1213", "1163,1219,1294,1303,1305", "1117,1132,1290,1291,1298,1869",
-		"2015,2016,2019,2020,2021,2023", "2311,2312", "1132,1163,1219,1268", "", "";
+		"2015,2016,2019,2020,2021,2023", "2311,2312", "1132,1163,1219,1268", "", "", "2987,2989,2991,2992,2993,2994,2995",
+		"3010,3011,3012,3013,3014,3015,3016,3017,3018";
 	// Where each act's guide stands, as the instance guides' own exits (instances.txt).
 	setarray $@MemBackX, 0, 48, 346, 170, 214, 115;
 	setarray $@MemBackY, 0, 126, 206, 95, 188, 154;
@@ -61,7 +64,7 @@ OnInit:
 	$@MemBoot = gettimetick(2);
 	// The classic maps the official exits lead to.
 	setarray .Exits$, "alberta", "e_tower", "monk_test", "gef_fild10", "man_in01", "mid_camp", "nyd_dun02", "spl_in01",
-		"glast_01", "ma_dun01", "ma_fild02", "mal_in01";
+		"glast_01", "ma_dun01", "ma_fild02", "mal_in01", "xmas", "moro_cav";
 	for (.@i = 0; .@i < getarraysize(.Exits$); .@i++)
 		setmapflag .Exits$[.@i], MF_LOADEVENT;
 	end;
@@ -94,7 +97,7 @@ function	script	F_MemInst	{
 	}
 	mes "[" + getarg(1) + "]";
 	if (!.@n) {
-		mes "None of the old world's places open from this camp. The camps of Acts 1, 2, 3 and 5 have them.";
+		mes "None of the old world's places open to you from this camp yet. The other camps have some.";
 		close;
 	}
 	mes "Some places from the old world are kept whole in memory, as they were. I can open them for a party.";
@@ -211,6 +214,13 @@ function	script	F_MemKill	{
 	.@run = instance_id(IM_PARTY);
 	if (strcharinfo(3) != instance_mapname($@MemBossMap$[.@i], .@run))
 		return;
+	// Of two that fight together, the first to fall doesn't end it ($@MemBossAlt).
+	.@n = getmapunits(BL_MOB, strcharinfo(3), .@gids);
+	for (.@k = 0; .@k < .@n; .@k++) {
+		getunitdata .@gids[.@k], .@mob;
+		if (.@mob[UMOB_HP] > 0 && (.@mob[UMOB_MOBID] == $@MemBoss[.@i] || .@mob[UMOB_MOBID] == $@MemBossAlt[.@i]))
+			return;
+	}
 	callfunc "F_MemClear", .@i, .@run;
 	return;
 }
@@ -284,3 +294,5 @@ OnInstanceInit:
 2@gl_k,163,241,4	duplicate(Locked Chest#Mem0)	Locked Chest#Mem5	4_TREASURE_BOX
 1@ma_c,97,77,4	duplicate(Locked Chest#Mem0)	Locked Chest#Mem6	4_TREASURE_BOX
 2@pump,41,86,4	duplicate(Locked Chest#Mem0)	Locked Chest#Mem7	4_TREASURE_BOX
+1@xm_d,226,176,4	duplicate(Locked Chest#Mem0)	Locked Chest#Mem8	4_TREASURE_BOX
+1@dth3,60,68,4	duplicate(Locked Chest#Mem0)	Locked Chest#Mem9	4_TREASURE_BOX

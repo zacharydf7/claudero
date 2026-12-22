@@ -927,6 +927,8 @@ Body:
     Title: "Hat: Nurse Cap"
   - Id: 96064
     Title: "Hat: Octopus Hat"
+  - Id: 96065
+    Title: "Hat: Valkyrie Feather Band"
   # Notes: what a quest's clues say, in the quest log from the last clue until the quest is done (F_ClueNotes).
   - Id: 97001
     Title: "Notes: The Gardener's Journal"

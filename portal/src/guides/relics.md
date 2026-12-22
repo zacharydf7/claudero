@@ -4,7 +4,7 @@ What each Memory Instance pays at every clear, and what its relics buy.
 
 ## Earning relics
 
-The eight Memory Instances open from the camps' instance guides, with no cooldowns (see the
+The ten Memory Instances open from the camps' instance guides, with no cooldowns (see the
 [Rifts guide](/guide/rifts)). Every clear pays each player on the last boss's map, even if they've fallen, at any
 level:
 
@@ -22,6 +22,9 @@ level:
   beaten the Valkyrie Queen.
 - **Malangdo Culvert:** 3 Sea God's Wrath. The Coelacanth at its end often drops one more. Vinehaven's guide opens the
   Culvert once you've beaten the Valkyrie Queen.
+- **Horror Toy Factory:** 3 Kimi's Button. Celine Kimi and her phantom both have to fall, but only Kimi drops anything.
+  Lanternhold's guide opens the factory and the Isle of Bios once you've beaten the Valkyrie Queen.
+- **Isle of Bios:** 3 Token Of Hero. Vrid hands you another once the reaper is beaten.
 
 Bosses drop fewer relics the further your level is from theirs, down to half from 16 levels away.
 
@@ -75,6 +78,10 @@ Spirit) drops it 2% of the time, less often from 6 levels past the boss and neve
   one you kill, dragging them under the cold water.
 - **Wrathtide Treads**, from the Malangdo Culvert: 215 Sea God's Wrath. Shoes that sometimes raise a Storm Gust around
   whoever hits you.
+- **Packer's Smock**, from the Horror Toy Factory: 180 Kimi's Button. Armor that hands you a random present every 20
+  kills: some HP and SP back, or 15 seconds of more damage, more speed or less damage taken.
+- **Hood of the Last Hour**, from the Isle of Bios: 240 Token Of Hero. Headgear that laughs every 8 kills. It raises your
+  ATK and MATK for a few seconds and curses the monsters around you, so they crawl and hit softer.
 
 The hospital's relics also buy official gear:
 

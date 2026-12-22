@@ -1485,6 +1485,15 @@ Body:
       bonus bMatkRate,3;
       bonus2 bSubEle,Ele_Water,15;
       bonus4 bAutoSpellWhenHit,"MG_FROSTDIVER",5,100,1;
+  - Id: 5256
+    EquipLevelMin: 1
+    Script: |
+      bonus bLuk,2;
+      bonus bMaxHPrate,5;
+      bonus bAtkRate,3;
+      bonus bMatkRate,3;
+      bonus2 bSubEle,Ele_Undead,15;
+      bonus5 bAutoSpellWhenHit,"PR_KYRIE",3,50,BF_WEAPON|BF_MAGIC,0;
   # Bangungot Hospital's official rewards, which its relics buy (npc/custom/relics.txt, #193), scaled to its level. The
   # boots officially quicken at +12; here at +9, which a player of their level reaches.
   - Id: 2492
@@ -2864,6 +2873,15 @@ Body:
     Name: Leaden Heart
     Type: Etc
     Buy: 1000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  # The Horror Toy Factory's relic (npc/custom/memory_instances.txt)
+  - Id: 60544
+    AegisName: Kimis_Button
+    Name: Kimi's Button
+    Type: Etc
+    Buy: 10
     Weight: 10
     Flags:
       BuyingStore: true
@@ -6390,6 +6408,15 @@ Body:
       Costume_Head_Top: true
     ArmorLevel: 1
     View: 538
+  - Id: 60545
+    AegisName: C_Feather_Band_Sewn
+    Name: Costume Valkyrie Feather Band
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+    ArmorLevel: 1
+    View: 300
   # The Ventures' mastery costumes (npc/custom/hatter.txt): the Hatter sews one free for an account with all five of a
   # Venture's stars. They can go in Kafra storage, so the account's characters can share them, but can't be traded.
   - Id: 60214
@@ -29120,6 +29147,48 @@ Body:
       bonus bAllStats,8; bonus bAtkRate,8; bonus bMatkRate,8;
       bonus bMaxHPrate,10; bonus bSpeedRate,10;
       bonus3 bAutoSpellWhenHit,"WZ_STORMGUST",5,80 + 80 * (getrefine() >= 15);
+  - Id: 61583
+    AegisName: Packers_Smock
+    Name: Packer's Smock
+    Type: Armor
+    Buy: 1000
+    Weight: 300
+    Defense: 86
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,8; bonus bAtkRate,8; bonus bMatkRate,8;
+      bonus bMaxHPrate,10;
+      bonus bMaxHPrate,5; // Tier bonus
+  - Id: 61584
+    AegisName: Hood_of_the_Last_Hour
+    Name: Hood of the Last Hour
+    Type: Armor
+    Buy: 20
+    Weight: 400
+    Defense: 14
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 45
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      bonus bAllStats,8; bonus bAtkRate,8; bonus bMatkRate,8;
+      bonus bCritAtkRate,15;
+      bonus bMaxHPrate,5; // Tier bonus
   - Id: 61578
     AegisName: The_Third_Rope
     Name: The Third Rope
@@ -70035,6 +70104,118 @@ Body:
       bonus bAllStats,8; bonus bAtkRate,8; bonus bMatkRate,8;
       bonus bMaxHPrate,10; bonus bSpeedRate,10;
       bonus3 bAutoSpellWhenHit,"WZ_STORMGUST",5,80 + 80 * (getrefine() >= 15);
+  - Id: 685831
+    AegisName: Packers_Smock_S1
+    Original: Packers_Smock
+    Name: Packer's Smock
+    Type: Armor
+    Buy: 1000
+    Weight: 300
+    Defense: 86
+    Slots: 1
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,8; bonus bAtkRate,8; bonus bMatkRate,8;
+      bonus bMaxHPrate,10;
+      bonus bMaxHPrate,5; // Tier bonus
+  - Id: 685832
+    AegisName: Packers_Smock_S2
+    Original: Packers_Smock
+    Name: Packer's Smock
+    Type: Armor
+    Buy: 1000
+    Weight: 300
+    Defense: 86
+    Slots: 2
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,8; bonus bAtkRate,8; bonus bMatkRate,8;
+      bonus bMaxHPrate,10;
+      bonus bMaxHPrate,5; // Tier bonus
+  - Id: 685833
+    AegisName: Packers_Smock_S3
+    Original: Packers_Smock
+    Name: Packer's Smock
+    Type: Armor
+    Buy: 1000
+    Weight: 300
+    Defense: 86
+    Slots: 3
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,8; bonus bAtkRate,8; bonus bMatkRate,8;
+      bonus bMaxHPrate,10;
+      bonus bMaxHPrate,5; // Tier bonus
+  - Id: 685841
+    AegisName: Hood_of_the_Last_Hour_S1
+    Original: Hood_of_the_Last_Hour
+    Name: Hood of the Last Hour
+    Type: Armor
+    Buy: 20
+    Weight: 400
+    Defense: 14
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 45
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      bonus bAllStats,8; bonus bAtkRate,8; bonus bMatkRate,8;
+      bonus bCritAtkRate,15;
+      bonus bMaxHPrate,5; // Tier bonus
+  - Id: 685842
+    AegisName: Hood_of_the_Last_Hour_S2
+    Original: Hood_of_the_Last_Hour
+    Name: Hood of the Last Hour
+    Type: Armor
+    Buy: 20
+    Weight: 400
+    Defense: 14
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 45
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      bonus bAllStats,8; bonus bAtkRate,8; bonus bMatkRate,8;
+      bonus bCritAtkRate,15;
+      bonus bMaxHPrate,5; // Tier bonus
   - Id: 685781
     AegisName: The_Third_Rope_S1
     Original: The_Third_Rope

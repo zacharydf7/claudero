@@ -420,5 +420,67 @@
    }
   ],
   "hats": []
+ },
+ {
+  "instance": "Horror Toy Factory",
+  "guide": "Turnkey in Lanternhold",
+  "boss": 2996,
+  "bossLevel": 160,
+  "run": "Mem8",
+  "pays": [
+   60544,
+   3
+  ],
+  "chest": 5,
+  "relics": [
+   {
+    "id": 60544,
+    "dust": 5,
+    "perClear": 3
+   }
+  ],
+  "rewards": [
+   {
+    "id": 61583,
+    "price": [
+     [
+      60544,
+      180
+     ]
+    ]
+   }
+  ],
+  "hats": []
+ },
+ {
+  "instance": "Isle of Bios",
+  "guide": "Turnkey in Lanternhold",
+  "boss": 3029,
+  "bossLevel": 159,
+  "run": "Mem9",
+  "pays": [
+   6684,
+   3
+  ],
+  "chest": 5,
+  "relics": [
+   {
+    "id": 6684,
+    "dust": 4,
+    "perClear": 4
+   }
+  ],
+  "rewards": [
+   {
+    "id": 61584,
+    "price": [
+     [
+      6684,
+      240
+     ]
+    ]
+   }
+  ],
+  "hats": []
  }
 ]

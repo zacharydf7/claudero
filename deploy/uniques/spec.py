@@ -4494,7 +4494,8 @@ OnPillar:
 	end;''', exclusive=True),
     # The other Memory Instances' uniques (npc/custom/relics.txt), each on its instance's own trick: Orc's Memory's
     # crowds, the Endless Tower's climb, the Sealed Shrine's seals, Nidhogg's shadow, Old Glast Heim's turned-back
-    # time, Buwaya Cave's crocodile, who drags its prey under, and the Malangdo Culvert's angry sea god (#205).
+    # time, Buwaya Cave's crocodile, who drags its prey under, the Malangdo Culvert's angry sea god, the Horror Toy
+    # Factory's presents and the Isle of Bios's laughing reaper (#205).
     Unique(61543, 'Warband Drape', 2501, 50, [], 'Cut from a banner that never once stood alone.', [
         ('For each monster within 5 cells, up to 8: ATK and MATK +2%, and damage taken from monsters -1%',
          'bonus bAtkRate,2*@horde; bonus bMatkRate,2*@horde; bonus2 bSubRace,RC_All,@horde;'),
@@ -4620,6 +4621,54 @@ OnHour:
         ("When hit, an 8% chance to cast Storm Gust Lv 5 at the attacker, raising the sea god's wrath around it",
          'bonus3 bAutoSpellWhenHit,"WZ_STORMGUST",5,80 + 80 * (getrefine() >= 15);'),
     ], step='a 16% chance', exclusive=True),
+    Unique(61583, "Packer's Smock", 2305, 105, [], 'The pockets are sewn shut. Something in them still rattles.', [
+        ('All stats +8, ATK +8%, MATK +8%', 'bonus bAllStats,8; bonus bAtkRate,8; bonus bMatkRate,8;'),
+        ('Every 20 kills, a random present drops out of a pocket: 30% of your HP and SP back, or 15 seconds of either '
+         'ATK and MATK +20%, ASPD +15% and after-cast delay -15%, or 20% less damage taken', None),
+        ('Max HP +10%', 'bonus bMaxHPrate,10;'),
+    ], step='every 13 kills',
+        kill='''if (++@presents >= 20 - 7 * callfunc("F_UniqueStep", 61583)) {
+	@presents = 0;
+	specialeffect2 EF_MVP;
+	switch (rand(4)) {
+	case 0:
+		percentheal 30, 30;
+		showscript "A cookie!", getcharid(3), SELF;
+		break;
+	case 1:
+		bonus_script "{ bonus bAtkRate,20; bonus bMatkRate,20; }", 15, 1|8|1024, 1;
+		showscript "A tin soldier!", getcharid(3), SELF;
+		break;
+	case 2:
+		bonus_script "{ bonus bAspdRate,15; bonus bDelayrate,-15; }", 15, 1|8|1024, 1;
+		showscript "A spinning top!", getcharid(3), SELF;
+		break;
+	case 3:
+		bonus_script "{ bonus2 bSubRace,RC_All,20; }", 15, 1|8|1024, 1;
+		showscript "A stuffed bear!", getcharid(3), SELF;
+		break;
+	}
+}''',
+        exclusive=True),
+    Unique(61584, 'Hood of the Last Hour', 2235, 105, [], 'Something inside it is always about to laugh.', [
+        ('All stats +8, ATK +8%, MATK +8%', 'bonus bAllStats,8; bonus bAtkRate,8; bonus bMatkRate,8;'),
+        ('Every 8 kills, the hood laughs: ATK and MATK +20% for 6 seconds, and monsters within 5 cells are cursed for 10 '
+         'seconds, so they crawl and hit softer (not bosses)', None),
+        ('Critical damage +15%', 'bonus bCritAtkRate,15;'),
+    ], step='ATK and MATK for 9 seconds',
+        # The curse ignores LUK, which would shrug most of it off. The buff names MATK first because the engine takes two
+        # equal scripts for one buff, and the Packer's Smock's would swallow it.
+        kill='''if (++@laughs >= 8) {
+	@laughs = 0;
+	getmapxy(.@map$, .@hx, .@hy);
+	.@n = callfunc("F_UniqueFoes", .@hx, .@hy, 5, 30, 0, .@gid);
+	for (.@i = 0; .@i < .@n; .@i++)
+		sc_start SC_CURSE, 10000, 1, 10000, SCSTART_NORATEDEF | SCSTART_NOTICKDEF, .@gid[.@i];
+	specialeffect2 EF_CURSEATTACK;
+	bonus_script "{ bonus bMatkRate,20; bonus bAtkRate,20; }", 6 + 3 * callfunc("F_UniqueStep", 61584), 1|8|1024, 1;
+	showscript "Heh heh heh...", getcharid(3), SELF;
+}''',
+        exclusive=True),
     # Soulfall's bosses, on the Wakeful Heath, in the Burdened Fields, on the Listening Shore and on the Pale Crypt's two
     # floors (npc/custom/act4.txt)
     Unique(61578, 'The Third Rope', 2611, 105, [], 'The first two broke. He was fond of this one.', [

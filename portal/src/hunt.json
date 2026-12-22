@@ -44518,6 +44518,52 @@
    ]
   },
   {
+   "id": 61583,
+   "name": "Packer's Smock",
+   "kind": "unique",
+   "tier": 5,
+   "monsters": [
+    {
+     "name": "Celine Kimi",
+     "level": 160,
+     "chance": 2.0,
+     "boss": true,
+     "places": [
+      {
+       "map": "1@xm_d",
+       "name": "the Horror Toy Factory",
+       "act": null,
+       "power": null
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61584,
+   "name": "Hood of the Last Hour",
+   "kind": "unique",
+   "tier": 5,
+   "monsters": [
+    {
+     "name": "Reaper Yanku",
+     "level": 159,
+     "chance": 2.0,
+     "boss": true,
+     "places": [
+      {
+       "map": "1@dth3",
+       "name": "the Isle of Bios",
+       "act": null,
+       "power": null
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
    "id": 62001,
    "name": "Wanderer's Hat",
    "kind": "set",
