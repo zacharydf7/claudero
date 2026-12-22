@@ -1,0 +1,278 @@
+# Map design
+
+The rules and habits for designing or overhauling any map, from the owners' guidelines of 2026-12-21. They come from
+the Act 1 overhauls and the feedback on them. The server is built for one player, sometimes two, so every rule assumes
+a solo player who farms gear and cards.
+
+They apply to every map from now on: overhauls of Acts 2 to 5 and of the third-class areas (Emberfall first, then the
+Glassfall and the Tidefall, each queued as a board item), and every new map or area in a later band from its first
+version, so it never needs an overhaul. Where this file and PROGRESSION.md disagree on drops, rewards or power,
+PROGRESSION.md wins.
+
+The guidelines have two halves:
+
+- **Rules (Spawns through Audits):** the baseline every map must meet, such as farmable cards, fair fights and tidy NPC
+  placement.
+- **Variety (Keeping maps from feeling samey, and the Variety registry):** how to break the pattern so maps don't feel
+  like copies. The Act 1 overhauls drifted toward one template (every map with a story quest, a 4-token-per-hour event,
+  an identical shop and an "Old" mini-boss). The variety half exists to stop that.
+
+The rules are a floor, not a template. A map that meets every rule but feels like the last one has failed the second
+half.
+
+## Spawns
+
+Every map balances two kinds of spawn. Map-wide monsters keep the map lively and grindable. Zoned monsters tell the
+map's story and give quests a place to happen.
+
+**Map-wide spawns**
+
+- 1-2 types per map, at 40 or more each.
+- Usually the simplest or most passive monsters: the filler that's always around.
+- Instant respawn is fine.
+
+**Zoned spawns**
+
+- The rest of the roster, each type in a part of the map that fits it (a camp, a nest, a shore, a ridge).
+- Never instant respawn. Every zone gets a delay.
+- Tune each zone to its monster and space. Don't default every zone to the same count and delay.
+
+| Monster type                     | Count          | Respawn delay   | Example                                                  |
+|----------------------------------|----------------|-----------------|----------------------------------------------------------|
+| Passive or fragile, in big space | High (30-45)   | Short (5-10 s)  | Frost Wisps in the crevasses                             |
+| Normal aggressive monster        | Medium (20-30) | 10-15 s         | Reedcutters in the stilt village                         |
+| Tough or dangerous monster       | Low (10-20)    | Long (20-30 s)  | Frostback Apes on the ridge                              |
+| Stationary or "planted" monster  | High (30-40)   | Long (30 s+)    | Bloomtraps in the Bloom Beds: clearing a bed is progress |
+
+**Map size and roster**
+
+- About 5 monster types per map. 4 is fine for a small map or a boss floor, and 6 is fine for a large one.
+- Scale total spawns to the map's walkable size. Act 1 fields landed between 140 and 200, and dungeon floors between
+  150 and 200.
+- A map should never feel empty. If a zone is crowded, cut its count before raising its delay. If the map feels empty,
+  add to the map-wide spawns first.
+- Keep spawn boxes at least 5 cells from NPCs, chests and paths that quests send players along.
+
+**Third-class bands (Emberfall and later)** are denser and harder, as the owners decided on 2026-12-18: about half again
+the spawns of a comparable earlier map, and every monster aggressive (looters, assisters and immobile monsters keep
+those traits). There the "passive" row above means fragile monsters that still attack.
+
+## Fair fights for solo players
+
+A solo player has no healer and no tank, so pressure must be readable and escapable.
+
+- **Ranged monsters:** at most one ranged type per map, and never most of a group. Mix melee monsters in with ranged
+  ones, the way Wolfrun's Poachers got melee trappers. Nothing should hit from off-screen.
+- **Summons and event monsters:** melee or stationary by default. Ranged adds are what made Wolfrun's Poachers
+  overwhelming.
+- **Warnings:** every big attack has a 1-2 second tell, such as an emote, a ground marker, a sound or a wind-up.
+  Players should lose to their own mistakes, not to surprise.
+- **Status effects:** keep stuns and roots to 1-3 seconds. Avoid long Freeze or Stone Curse on regular monsters.
+- **Flee:** each map has two monsters whose main attack can't be fully dodged (Guided Attack), so Flee builds stay
+  strong but not immune.
+- **Elements:** give each map a main element lesson and at least one off-element monster, so one weapon never covers a
+  whole map. Maps where everything shares one element are allowed, but only as a deliberate theme, like an all-Wind
+  map.
+- **Safe spots:** big or dangerous maps have places to breathe, such as a spring, a camp or a spawn-free nook.
+
+## Cards, rare spawns and loot
+
+**Cards**
+
+- Every monster's card stays farmable, on its map or another one.
+- A monster that leaves a map needs a new home first, with enough spawns to farm: a map-wide spawn of 40 or more, or a
+  zone sized as in Spawns.
+- Delete a moved monster's old spawn lines only after its new map spawns it.
+- New monsters and bosses get new cards on free card IDs.
+
+**Rare spawns**
+
+- Avoid single monsters on long timers outside bosses. The game is about farming, and a lone rare spawn is a wait, not a
+  hunt.
+- Convert a rare spawn into a regular or zoned monster (like the Lucky Hare, Pearl Snail, Moon Hermit and Amber Egg
+  Sac), or promote it to a real mini-boss with a fight.
+- When converting, divide its rare drops by about how much more often it will die, lower its card to the regular rate,
+  and remove key or chest drops.
+
+**Loot value**
+
+- Count loot value as NPC sell value per kill and per hour, with cards left out, the way the Wolfrun notes did.
+- An overhauled map stays within about 10% of its old loot per hour from regular monsters. Bosses and events are new
+  rewards on top.
+- A map with a mostly new roster matches a nearby map of similar level instead.
+- Passive filler gets low-value drops. The toughest regular monster on a map gets the best regular drops.
+
+## Bosses and elites
+
+**Bosses**
+
+- A map needs a boss to reach 5 stars in map mastery. Most maps get one, often with a mini-boss too, but not every map
+  needs both (see Keeping maps from feeling samey).
+- Respawns: mini-bosses about 10 minutes, bosses 15-30 minutes, story finales longer. Very short boss timers (5
+  minutes) undercut a boss's drops, so raise them unless the boss is meant as a farm target.
+- Boss drops: one guaranteed material per kill, a 0.01% card, and a small chance at a unique of the map's tier.
+- Give each boss phases or a gimmick that uses the map, like Vashk's boardwalk spokes or the Thornmother staying rooted.
+
+**Elites**
+
+- Build elite traits in script, like Wolfrun's Alpha elites, not as new elite modifiers.
+- If a prefixed name would pass 23 characters, use the prefix plus the monster's plain name.
+- Elite kills count toward map mastery's 10-elite goal.
+- A trait should change how the fight plays (a summon, a debuff, a trail, a reflect), not only add stats.
+
+## Events and rewards
+
+- **Frequency:** a player should see a map's event at least once in a normal session. About hourly is the default for
+  timed events, but see Keeping maps from feeling samey for other triggers.
+- **Length:** 10-20 minutes, and the event cleans up everything it spawned when it ends.
+- **Rewards:** events pay several tokens or rewards per run, not one. The Act 1 baseline is up to about 4 tokens per
+  run, with a bonus for a clean run.
+- **Shops:** price event shops against the real earn rate. If an event runs more often or pays more, raise shop prices
+  to match.
+- **No ranged pressure:** extra monsters from an event follow the same ranged limits as the map.
+- **Bonus:** a small EXP and drop boost (about 20%) during the event is fine, but it shouldn't be the main reason to
+  show up.
+
+## NPC, quest and chest placement
+
+Place NPCs from the map's minimap so they spread out and pull players around the map.
+
+- No more than 2 NPCs within one screen of each other.
+- Each warp gets at most one main NPC. Many warps should get none.
+- The main quest giver stands at the map's hub (a junction, a camp, a central building), not at the entrance.
+- Quest givers stand near the zone their quest uses.
+- Put chests and lore in dead ends and remote corners, so exploring pays off. A boss's lair is a good place for the
+  map's best chest.
+- Keep NPCs and chests at least 5 cells outside spawn boxes.
+- On a dead-end map with one warp, make the route itself the journey: put NPCs along the way, not all near the warp.
+
+## Audits
+
+**Drops**
+
+1. Every drop has at least one use: crafting, a quest, a shop, a Guild Hall building or selling well.
+2. No item is named after an official RO monster. Common words like fang, tail or shell are fine, but official proper
+   names are not.
+3. Bosses and new monsters use custom drop tables only.
+4. Each monster has one signature material with at least two uses.
+
+**Names**
+
+- Custom monsters, bosses, items and NPCs never borrow official RO names, even when they use official sprites.
+- Check that a new name isn't already used on another map or for one of your existing items.
+
+**Quests**
+
+1. Search all NPC scripts for the IDs of every monster and item the change touches.
+2. Point quests for moved monsters to their new maps, and update item names in dialogue after renames.
+3. Update quests that relied on a converted rare spawn: raise counts, lower rewards.
+4. Update the portal guides.
+5. Test every new or changed quest from start to finish on a fresh character.
+
+## Keeping maps from feeling samey
+
+The Act 1 overhauls share one skeleton: map-wide filler plus zones, an "Old" mini-boss and a three-phase boss, a unique
+elite trait, an hourly 15-minute event paying 4 tokens to an identical shop, a 6-step kill-count story quest and four
+side quests. Each piece is fine. Repeated on every map, they make the world predictable. Use these rules to break the
+pattern.
+
+### 1. Start from one sentence
+
+Before picking monsters, write the map's pitch in one sentence: what makes it unlike any other map. Examples: "snakes
+live in the snow because of the hot springs" or "the gang is feeding the giant mole to ruin the farm." Every system on
+the map should serve that sentence. If a feature doesn't, cut it.
+
+### 2. Give each map one signature mechanic
+
+One mechanic players remember the map by, never reused elsewhere. Act 1 examples: the Mire Kappa's bow, Amber Egg Sacs
+that hatch if ignored, Rock Adders that slow away from the springs, Gloom Eels leaping onto boardwalks, the Whiteout's
+Chill. Check the registry before choosing.
+
+### 3. Rotate the formats, don't fill every slot
+
+Not every map needs every feature. Each map should skip or change at least two of these:
+
+| Slot          | The default                                  | Ways to vary it                                                                                                                                  |
+|---------------|----------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------|
+| Event trigger | Hourly, 15 minutes                           | Day or night only, triggered by players (kill a totem, ring a bell), weather, a rare event every 3 hours that's bigger, or no event at all       |
+| Event type    | Collect or defend for tokens                 | Escort, hunt one target, survive, solve a puzzle, a procession to intercept, a race, an environmental hazard                                     |
+| Rewards       | Map tokens and an identical shop             | A shared regional currency, direct item rewards, a crafting material only the event gives, a cosmetic set built over several maps                |
+| Bosses        | Mini-boss plus a three-phase boss on a timer | A boss summoned by ritual, a roaming boss, a pair fought together, an ambush, a stationary boss, a boss with a choice at the end, no mini-boss   |
+| Elite trait   | A new trait per map                          | A shared regional trait, or none, with a unique trait saved for the maps where it matters                                                        |
+| Story quest   | 6 steps of kill counts ending at the boss    | An investigation, an escort, a choice with consequences (like Wolfrun's Mercy or Bounty), exploration, a puzzle, a quest that spans several maps |
+| Side quests   | Four per map                                 | Two strong ones, a repeatable bounty, a hidden quest found by exploring, or a chain that continues on another map                                |
+
+### 4. Vary the pace
+
+Mix the feel of maps across an act:
+
+- A calm map with fewer monsters and more exploration (like the farm).
+- A dense grinding map with high map-wide counts.
+- A short, intense map built around one hard zone.
+- A puzzle or route map where finding the way is the challenge.
+- A hub-like map with a camp, traders and a safe area.
+
+No two maps in a row should share the same pace.
+
+### 5. Vary names and characters
+
+- No more than one "Old" mini-boss per act. Act 1 already has Old Tusker, Old Greyback, Old Furrow, Old Shellback and
+  Old Whiteface.
+- No more than one "Mother" or "Queen" boss per act.
+- Vary NPC roles. Act 1 leans on hermits, groundskeepers and fishers. Try a rival adventurer, a merchant with an agenda,
+  a child, a monster that talks, or a ghost who lies.
+- Vary boss lairs and chest spots. Not every Silver chest should sit in the boss's hut.
+
+### 6. Use the act's shape
+
+Plan an act's maps together, not one by one. Spread mechanics, events and paces across the act, and let a few threads
+run through several maps, such as a villain glimpsed early, a currency earned everywhere, or a set collected piece by
+piece. A third-class area (Emberfall, the Glassfall, the Tidefall and later ones) counts as an act here.
+
+## Variety registry
+
+Check this table before designing a map, and add a row when one is done. A new map shouldn't repeat a signature
+mechanic, event type or elite trait already listed here.
+
+| Map               | Signature mechanic                                    | Event                                          | Elite trait  | Bosses                                                      |
+|-------------------|-------------------------------------------------------|------------------------------------------------|--------------|-------------------------------------------------------------|
+| Greenwood Roads   | Overgrown monsters, caravan and Highwayman encounters | Caravan, Highwayman                            | Overgrown    | Old Tusker, Briar Matron                                    |
+| Haunted Woods     | Lantern ghosts and the midnight ride (see #201)       | See #201                                       | See #201     | See #201                                                    |
+| Spore Hollow      | Glowing spores and the Mycologist's Survey            | Glow Bloom                                     | Sporebound   | Bloodwing, Glowfly Queen                                    |
+| Wolfrun Hills     | Alpha packs, and the Mercy or Bounty choice           | Moonrise Hunt (free pups, cut snares)          | Alpha        | Poacher Chief, Old Greyback, Pack Leader                    |
+| Moonlit Hollows   | Mire Kappa bow, the Sworn shielding the Lady          | Lady's Procession (intercept an escort)        | Moon-touched | Giant Dragonfly, Deadeye Warden, Crypt Warden, Moonlit Lady |
+| Rotwood Den       | Egg sacs that hatch if ignored                        | Swarm Hour, on the hour                        | Broodcaller  | Delver Foreman, Brood Queen                                 |
+| Fallowfield Farms | Mole ambushes, Cutpurses stealing zeny                | Harvest Raid (defend carts), half past         | Fattened     | Rook, Old Furrow                                            |
+| Mossgate Gardens  | A stationary boss, Nutthieves stealing items          | Pollen Drift (harvest and plant), quarter past | Thornclad    | The Hoarder, the Thornmother                                |
+| Adderstone Gulch  | Adders slowing away from warm springs                 | Whiteout (Chill and rescue), quarter to        | Rimebound    | Old Whiteface, Rimecoil                                     |
+| Mirefen           | Eels leaping onto boardwalks                          | Mirelights (follow lights to caches), 10 past  | Bogsoaked    | Old Shellback, Chieftain Vashk                              |
+
+**Already overused in Act 1**
+
+- "Old" mini-bosses (5) and "Queen" or "Mother" bosses (3).
+- Collect-for-tokens events with the same shop (Bronze Key 8, Silver Key 20, costume 50).
+- 6-step kill-count story quests ending at the boss.
+- A unique elite trait on every map.
+
+## Checklist for every new map
+
+**Identity**
+
+- [ ] The map has a one-sentence pitch that no other map shares.
+- [ ] It has one signature mechanic not in the registry.
+- [ ] It skips or changes at least two default slots (event, rewards, bosses, elite, story, side quests).
+- [ ] Its pace differs from the maps on either side of it.
+- [ ] No name pattern is reused that the act has already spent.
+
+**Rules**
+
+- [ ] 1-2 map-wide types at 40+, and zoned types tuned to their monster and space, with no instant zoned respawns.
+- [ ] Total spawns fit the map's size (half again more in a third-class band), and the map never feels empty.
+- [ ] At most one ranged type, and no ranged summons or event monsters.
+- [ ] Every big attack has a warning, and two monsters use Guided Attack.
+- [ ] Every card is farmable on this map or another one.
+- [ ] No low-count rare spawns outside bosses.
+- [ ] Loot per hour is within about 10% of the old map or a similar-level neighbor.
+- [ ] NPCs follow the placement rules, placed from the minimap.
+- [ ] Drops, names and quests pass the audits.
+- [ ] The registry has a new row for this map.
