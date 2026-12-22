@@ -59,9 +59,10 @@ def lua_quests():
     text = (ROOT / 'deploy/client/quests.lua').read_text(encoding='utf-8')
     found = {}
     for qid, body in re.findall(r'QuestInfoList\[(\d+)\] = \{(.*?)\n\}', text, re.S):
-        description = re.search(r'Description = \{\s*"(.*?)"\s*\}', body, re.S)
+        description = re.search(r'Description = \{(.*?)\n\t\}', body, re.S)
         summary = re.search(r'Summary = "(.*?)"', body)
-        found[int(qid)] = (description[1].replace('\\"', '"') if description else '', summary[1] if summary else '')
+        lines = re.findall(r'"((?:\\"|[^"])*)"', description[1]) if description else []
+        found[int(qid)] = (' '.join(lines).replace('\\"', '"'), summary[1] if summary else '')
     return found
 
 

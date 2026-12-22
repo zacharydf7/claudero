@@ -264,6 +264,9 @@ new area).
 - A map's quests, story and side together, use at least three shapes, and its side quests don't share a shape.
 - Within an act, an event shape, a story-quest structure or a reward loop appears on at most two maps, and never on two
   neighboring maps.
+- A quest that has players work something out from what they read or hear keeps those clues, word for word, in its quest
+  log entry, so nobody has to walk back or take notes. If the clues are gathered during the quest, finding the last one
+  gives a second entry that lists them, and finishing the quest removes it.
 - Before reusing a shape, check the Format registry for the act and the one before it, and prefer the shapes they used
   least.
 - New names, art or story on a repeated shape don't count as variety.

@@ -562,7 +562,12 @@ QuestInfoList[91075] = {
 QuestInfoList[91076] = {
 	Title = "The Last Shift: The Ledger",
 	Description = {
-		"Tell the Mine Clerk the order the five miners were lost in. The words on their tags say who was still there. You can read the tags again in the Rotwood Den."
+		"Tell the Mine Clerk the order the five miners were lost in. The words on their tags say who was still there.",
+		"Bram: I saw what took Odda. It carried her like a crumb. My lamp's going out.",
+		"Odda: First bell. We broke through, and it's hollow behind. Something's humming. I'm going in with the lamp.",
+		"Pell: Tove's gone. I told the boy to run for the light. It's only the foreman and me now, and he keeps ringing.",
+		"Tove: Three of us left, and the foreman. He says dig on. I can hear them in the wall, right beside me.",
+		"Wick: Pell stopped shouting behind me. I can see daylight. I should have gone when he told me to."
 	},
 	Summary = "Rotwood Den"
 }
