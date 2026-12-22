@@ -1033,7 +1033,7 @@ QuestInfoList[92011] = {
 QuestInfoList[92012] = {
 	Title = "The Glass Apprentice: Read by Light",
 	Description = {
-		"Glasswright Nadim's apprentice left three glass panes on Glassrain Flats that can only be read with light behind them. Turn the mirrors until the light ends on each one, read it, then look for her by the Sealed Door in the Glasstorm Wastes."
+		"Glasswright Nadim's apprentice left three glass panes on Glassrain Flats that can only be read with light behind them. Turn the mirrors until the light ends on each one, and read it. Then take the exit in the east to the Glasstorm Wastes, and look for her by the Sealed Door in the middle."
 	},
 	Summary = "Glassrain Flats"
 }
@@ -1952,4 +1952,14 @@ QuestInfoList[97008] = {
 		"The Drowned Tyrant's sea has come back. In Act 3, a tidal portal has opened in the Deep Jungle, about 20 cells east of the waypoint. It leads to the Tidefall, for levels 125 to 140."
 	},
 	Summary = "Deep Jungle"
+}
+QuestInfoList[97010] = {
+	Title = "Notes: The Glass Panes",
+	Description = {
+		"What Nadim's apprentice wrote on her three panes. Each one ends with an arrow to the Glasstorm Wastes, through the exit in the east of Glassrain Flats. Look for her beside the Sealed Door, in the middle of the wastes.",
+		"Master, if you're reading this, you've worked out the mirrors, and I'm very proud of you. The glass won't cool because somebody's talking in it. Put your ear to a bead. I'm not joking.",
+		"It's a man. He asks the same thing over and over: what do I look like? I said, I can't see you, sir. He was quiet for an hour. I felt terrible.",
+		"He's under the storm. He's been there so long he's forgotten his own face. I make mirrors, Master. I'm going to go and help. Don't be cross. Feed the kiln cat."
+	},
+	Summary = "Glasstorm Wastes"
 }

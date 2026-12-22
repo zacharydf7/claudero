@@ -745,22 +745,28 @@ a2_sealed,192,24,4	duplicate(GlassSlab)	Black Glass Slab#sl2	4_RUNESTONE
 			"fine to make out.^000000";
 		close;
 	}
-	if ($@GlassLit != .Place[.@k]) {
+	.@read = A2Panes & 1 << .@k;
+	if ($@GlassLit != .Place[.@k] && !.@read) {
 		mes "^777777There's writing on it, small and in a hurry. You could read it if there were any light behind " +
 			"it.^000000";
 		mes "^777777(Turn the mirrors until the light ends on " + $@GlassPlace$[.Place[.@k]] + ".)^000000";
 		close;
 	}
-	mes "^777777The sun comes through the pane, and the scratches stand up in gold:^000000";
+	mes "^777777" + ($@GlassLit == .Place[.@k] ? "The sun comes through the pane, and the scratches stand up in gold:" :
+		"The light has moved on, but you've read this one. You know which scratches to look for:") + "^000000";
 	mes .Text$[.@k];
-	if (checkquest(92012) == 1 && !(A2Panes & 1 << .@k)) {
+	if (checkquest(92012) != 1)
+		close;
+	if (!.@read) {
 		A2Panes |= 1 << .@k;
 		questinfo_refresh;
 		mes "^777777(" + callfunc("F_BitCount", A2Panes) + " of 3 panes read)^000000";
-		if (A2Panes == 7)
-			mes "^777777The last line on every one of them is an arrow, and they all point to the Glasstorm Wastes. " +
-				"That's where the Sealed Door is.^000000";
 	}
+	callfunc "F_ClueNotes", 97010, A2Panes == 7;
+	if (A2Panes == 7)
+		mes "^777777The last line on every one of them is an arrow, and they all point to the Glasstorm Wastes, " +
+			"through the exit in the east. That's where the Sealed Door is, and the apprentice should be beside " +
+			"it.^000000";
 	close;
 
 OnInit:
@@ -847,6 +853,7 @@ a2_glass02,222,182,4	script	Ruya	4_F_ALCHE_A,{
 	mes .Done$[.@step];
 	switch (.@step) {
 	case 0:
+		callfunc "F_ClueNotes", 97010, false;
 		getitem 60006, 8;	// Shard Dust
 		break;
 	case 1:

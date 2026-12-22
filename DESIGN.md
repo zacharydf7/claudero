@@ -782,10 +782,10 @@ to the next, so a new player always knows where to go and never has to look up a
   (.Open has the maze's 256 rooms), after the nearest player outside the first room. He takes 10% of all damage, then
   40%, 70% and 100% as he steps on the three slabs. The Sunfire Scarab and the Squall Wisp, rare spawns until #215, are
   regular monsters in a corner of their maps with their rare drops cut to match. The Glass Apprentice (quests 92012 to
-  92015) goes through all three maps: three panes that can only be read while the light ends on them (A2Panes), three
-  strikes caught with Ruya's rod (A2Bolts), 30 seconds within two rooms of the walking king (A2Heard), and leading him
-  over the last slab (A2Mirror), which needs no kill. It ends with A2Ruya, a menu at every mirror that sends the light
-  straight to a place.
+  92015) goes through all three maps: three panes that can only be read the first time while the light ends on them
+  (A2Panes), three strikes caught with Ruya's rod (A2Bolts), 30 seconds within two rooms of the walking king (A2Heard),
+  and leading him over the last slab (A2Mirror), which needs no kill. It ends with A2Ruya, a menu at every mirror that
+  sends the light straight to a place.
 - The Tidefall (#191, reworked in #216) is Act 3's second part, for third classes at levels 125 to 140. When the
   Valkyrie Queen fell, the Drowned Tyrant's sea came back: the Rotmire Mangrove (levels 125 to 129) is the Deep Jungle
   rotted into a mangrove, with murky green-brown light, and the Stormtide Coast (130 to 134) is the Wreckers' Coast
