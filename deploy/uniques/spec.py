@@ -4914,7 +4914,8 @@ WARCRY = [('Max HP +100 for each refine level', 'bonus bMaxHP,100*getrefine();')
 SPELLWEAVE = [('Max HP +100 for each refine level', 'bonus bMaxHP,100*getrefine();'),
               ('Cast time -2% for each refine level', 'bonus bVariableCastrate,-2*getrefine();'),
               ('After-cast delay -1% for each refine level', 'bonus bDelayrate,-getrefine();'),
-              ('MATK +1% and INT +2 for each refine level', 'bonus bMatkRate,getrefine(); bonus bInt,2*getrefine();')]
+              ('MATK +1% and INT +2 for each refine level', 'bonus bMatkRate,getrefine(); bonus bInt,2*getrefine();'),
+              ('MATK +4 for each refine level', 'bonus bMatk,4*getrefine();')]
 BASTION = [('Max HP +200 for each refine level', 'bonus bMaxHP,200*getrefine();'),
            ('Max HP +1% for each refine level', 'bonus bMaxHPrate,getrefine();')]
 MENDING = [('Max HP +200 for each refine level', 'bonus bMaxHP,200*getrefine();'),
@@ -5055,7 +5056,8 @@ OnWraithBlink:
         Piece(62047, 'Warcry Shadow Armor', 24679, 'It hums when the fighting starts.', WARCRY),
         Piece(62048, 'Warcry Shadow Shoes', 24680, 'They never step back.', WARCRY),
         Piece(62049, 'Warcry Shadow Earring', 24681, 'It rings with every blow.', WARCRY),
-    ], {3: [('ATK +10%', 'bonus bAtkRate,10;')]}),
+    ], {3: [('ATK +10%, ASPD +15%, After-cast delay -5%',
+             'bonus bAtkRate,10; bonus bAspdRate,15; bonus bDelayrate,-5;')]}),
     Set('Spellweave Shadows', 125, [
         Piece(62050, 'Spellweave Shadow Armor', 24747, 'Threads of old spells are sewn into the lining.', SPELLWEAVE),
         Piece(62051, 'Spellweave Shadow Shoes', 24748, 'Each step traces a rune.', SPELLWEAVE),

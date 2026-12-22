@@ -30538,7 +30538,7 @@ Body:
       bonus bAtkRate,getrefine();
       bonus bShortAtkRate,getrefine(); bonus bLongAtkRate,getrefine();
       .@n = isequipped(62047) + isequipped(62048) + isequipped(62049);
-      if (.@n >= 3) { bonus bAtkRate,10; }
+      if (.@n >= 3) { bonus bAtkRate,10; bonus bAspdRate,15; bonus bDelayrate,-5; }
   - Id: 62048
     AegisName: Warcry_Shadow_Shoes
     Name: Warcry Shadow Shoes
@@ -30554,7 +30554,7 @@ Body:
       bonus bAtkRate,getrefine();
       bonus bShortAtkRate,getrefine(); bonus bLongAtkRate,getrefine();
       .@n = isequipped(62047) + isequipped(62048) + isequipped(62049);
-      if (!isequipped(62047)) { if (.@n >= 3) { bonus bAtkRate,10; } }
+      if (!isequipped(62047)) { if (.@n >= 3) { bonus bAtkRate,10; bonus bAspdRate,15; bonus bDelayrate,-5; } }
   - Id: 62049
     AegisName: Warcry_Shadow_Earring
     Name: Warcry Shadow Earring
@@ -30570,7 +30570,7 @@ Body:
       bonus bAtkRate,getrefine();
       bonus bShortAtkRate,getrefine(); bonus bLongAtkRate,getrefine();
       .@n = isequipped(62047) + isequipped(62048) + isequipped(62049);
-      if (!isequipped(62047) && !isequipped(62048)) { if (.@n >= 3) { bonus bAtkRate,10; } }
+      if (!isequipped(62047) && !isequipped(62048)) { if (.@n >= 3) { bonus bAtkRate,10; bonus bAspdRate,15; bonus bDelayrate,-5; } }
   - Id: 62050
     AegisName: Spellweave_Shadow_Armor
     Name: Spellweave Shadow Armor
@@ -30586,6 +30586,7 @@ Body:
       bonus bVariableCastrate,-2*getrefine();
       bonus bDelayrate,-getrefine();
       bonus bMatkRate,getrefine(); bonus bInt,2*getrefine();
+      bonus bMatk,4*getrefine();
       .@n = isequipped(62050) + isequipped(62051) + isequipped(62052);
       if (.@n >= 3) { bonus bMatkRate,10; bonus bAllStats,10; }
   - Id: 62051
@@ -30603,6 +30604,7 @@ Body:
       bonus bVariableCastrate,-2*getrefine();
       bonus bDelayrate,-getrefine();
       bonus bMatkRate,getrefine(); bonus bInt,2*getrefine();
+      bonus bMatk,4*getrefine();
       .@n = isequipped(62050) + isequipped(62051) + isequipped(62052);
       if (!isequipped(62050)) { if (.@n >= 3) { bonus bMatkRate,10; bonus bAllStats,10; } }
   - Id: 62052
@@ -30620,6 +30622,7 @@ Body:
       bonus bVariableCastrate,-2*getrefine();
       bonus bDelayrate,-getrefine();
       bonus bMatkRate,getrefine(); bonus bInt,2*getrefine();
+      bonus bMatk,4*getrefine();
       .@n = isequipped(62050) + isequipped(62051) + isequipped(62052);
       if (!isequipped(62050) && !isequipped(62051)) { if (.@n >= 3) { bonus bMatkRate,10; bonus bAllStats,10; } }
   - Id: 62053

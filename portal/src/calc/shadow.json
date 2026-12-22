@@ -1,0 +1,223 @@
+{
+ "powers": [
+  {
+   "set": "Warcry Shadows",
+   "job": "Rune_Knight",
+   "ratio": 0.96
+  },
+  {
+   "set": "Warcry Shadows",
+   "job": "Ranger",
+   "ratio": 0.73
+  },
+  {
+   "set": "Warcry Shadows",
+   "job": "Guillotine_Cross",
+   "ratio": 1.1
+  },
+  {
+   "set": "Warcry Shadows",
+   "job": "Sura",
+   "ratio": 1.15
+  },
+  {
+   "set": "Warcry Shadows",
+   "job": "Mechanic",
+   "ratio": 1.01
+  },
+  {
+   "set": "Warcry Shadows",
+   "job": "Shadow_Chaser",
+   "ratio": 0.94
+  },
+  {
+   "set": "Warcry Shadows",
+   "job": "Rebellion",
+   "ratio": 0.98
+  },
+  {
+   "set": "Warcry Shadows",
+   "job": "Genetic",
+   "ratio": 1.22
+  },
+  {
+   "set": "Spellweave Shadows",
+   "job": "Warlock",
+   "ratio": 1.01
+  },
+  {
+   "set": "Spellweave Shadows",
+   "job": "Sorcerer",
+   "ratio": 0.82
+  },
+  {
+   "set": "Spellweave Shadows",
+   "job": "Soul_Reaper",
+   "ratio": 0.98
+  },
+  {
+   "set": "Bastion Shadows",
+   "job": "Royal_Guard",
+   "ratio": 0.95
+  },
+  {
+   "set": "Bastion Shadows",
+   "job": "Rune_Knight",
+   "ratio": 0.88
+  },
+  {
+   "set": "Bastion Shadows",
+   "job": "Sura",
+   "ratio": 0.95
+  },
+  {
+   "set": "Mending Shadows",
+   "job": "Arch_Bishop",
+   "ratio": 0.94
+  },
+  {
+   "set": "Mending Shadows",
+   "job": "Minstrel",
+   "ratio": 0.91
+  },
+  {
+   "set": "Mending Shadows",
+   "job": "Wanderer",
+   "ratio": 0.91
+  }
+ ],
+ "items": {
+  "62047": {
+   "id": 62047,
+   "aegis": "Warcry_Shadow_Armor",
+   "name": "Warcry Shadow Armor",
+   "type": "Shadowgear",
+   "equipLevel": 100,
+   "script": "bonus bMaxHP,100*getrefine();\nbonus bAtkRate,getrefine();\nbonus bShortAtkRate,getrefine(); bonus bLongAtkRate,getrefine();\n.@n = isequipped(62047) + isequipped(62048) + isequipped(62049);\nif (.@n >= 3) { bonus bAtkRate,10; bonus bAspdRate,15; bonus bDelayrate,-5; }",
+   "locations": [
+    "Shadow_Armor"
+   ]
+  },
+  "62048": {
+   "id": 62048,
+   "aegis": "Warcry_Shadow_Shoes",
+   "name": "Warcry Shadow Shoes",
+   "type": "Shadowgear",
+   "equipLevel": 100,
+   "script": "bonus bMaxHP,100*getrefine();\nbonus bAtkRate,getrefine();\nbonus bShortAtkRate,getrefine(); bonus bLongAtkRate,getrefine();\n.@n = isequipped(62047) + isequipped(62048) + isequipped(62049);\nif (!isequipped(62047)) { if (.@n >= 3) { bonus bAtkRate,10; bonus bAspdRate,15; bonus bDelayrate,-5; } }",
+   "locations": [
+    "Shadow_Shoes"
+   ]
+  },
+  "62049": {
+   "id": 62049,
+   "aegis": "Warcry_Shadow_Earring",
+   "name": "Warcry Shadow Earring",
+   "type": "Shadowgear",
+   "equipLevel": 100,
+   "script": "bonus bMaxHP,100*getrefine();\nbonus bAtkRate,getrefine();\nbonus bShortAtkRate,getrefine(); bonus bLongAtkRate,getrefine();\n.@n = isequipped(62047) + isequipped(62048) + isequipped(62049);\nif (!isequipped(62047) && !isequipped(62048)) { if (.@n >= 3) { bonus bAtkRate,10; bonus bAspdRate,15; bonus bDelayrate,-5; } }",
+   "locations": [
+    "Shadow_Right_Accessory"
+   ]
+  },
+  "62050": {
+   "id": 62050,
+   "aegis": "Spellweave_Shadow_Armor",
+   "name": "Spellweave Shadow Armor",
+   "type": "Shadowgear",
+   "equipLevel": 100,
+   "script": "bonus bMaxHP,100*getrefine();\nbonus bVariableCastrate,-2*getrefine();\nbonus bDelayrate,-getrefine();\nbonus bMatkRate,getrefine(); bonus bInt,2*getrefine();\nbonus bMatk,4*getrefine();\n.@n = isequipped(62050) + isequipped(62051) + isequipped(62052);\nif (.@n >= 3) { bonus bMatkRate,10; bonus bAllStats,10; }",
+   "locations": [
+    "Shadow_Armor"
+   ]
+  },
+  "62051": {
+   "id": 62051,
+   "aegis": "Spellweave_Shadow_Shoes",
+   "name": "Spellweave Shadow Shoes",
+   "type": "Shadowgear",
+   "equipLevel": 100,
+   "script": "bonus bMaxHP,100*getrefine();\nbonus bVariableCastrate,-2*getrefine();\nbonus bDelayrate,-getrefine();\nbonus bMatkRate,getrefine(); bonus bInt,2*getrefine();\nbonus bMatk,4*getrefine();\n.@n = isequipped(62050) + isequipped(62051) + isequipped(62052);\nif (!isequipped(62050)) { if (.@n >= 3) { bonus bMatkRate,10; bonus bAllStats,10; } }",
+   "locations": [
+    "Shadow_Shoes"
+   ]
+  },
+  "62052": {
+   "id": 62052,
+   "aegis": "Spellweave_Shadow_Earring",
+   "name": "Spellweave Shadow Earring",
+   "type": "Shadowgear",
+   "equipLevel": 100,
+   "script": "bonus bMaxHP,100*getrefine();\nbonus bVariableCastrate,-2*getrefine();\nbonus bDelayrate,-getrefine();\nbonus bMatkRate,getrefine(); bonus bInt,2*getrefine();\nbonus bMatk,4*getrefine();\n.@n = isequipped(62050) + isequipped(62051) + isequipped(62052);\nif (!isequipped(62050) && !isequipped(62051)) { if (.@n >= 3) { bonus bMatkRate,10; bonus bAllStats,10; } }",
+   "locations": [
+    "Shadow_Right_Accessory"
+   ]
+  },
+  "62053": {
+   "id": 62053,
+   "aegis": "Bastion_Shadow_Pendant",
+   "name": "Bastion Shadow Pendant",
+   "type": "Shadowgear",
+   "equipLevel": 100,
+   "script": "bonus bMaxHP,200*getrefine();\nbonus bMaxHPrate,getrefine();\n.@n = isequipped(62053) + isequipped(62054) + isequipped(62055);\nif (.@n >= 3) { bonus bMaxHPrate,10; }",
+   "locations": [
+    "Shadow_Left_Accessory"
+   ]
+  },
+  "62054": {
+   "id": 62054,
+   "aegis": "Bastion_Shadow_Armor",
+   "name": "Bastion Shadow Armor",
+   "type": "Shadowgear",
+   "equipLevel": 100,
+   "script": "bonus bMaxHP,200*getrefine();\nbonus bMaxHPrate,getrefine();\nbonus bDef,5*getrefine();\n.@n = isequipped(62053) + isequipped(62054) + isequipped(62055);\nif (!isequipped(62053)) { if (.@n >= 3) { bonus bMaxHPrate,10; } }",
+   "locations": [
+    "Shadow_Armor"
+   ]
+  },
+  "62055": {
+   "id": 62055,
+   "aegis": "Bastion_Shadow_Shoes",
+   "name": "Bastion Shadow Shoes",
+   "type": "Shadowgear",
+   "equipLevel": 100,
+   "script": "bonus bMaxHP,200*getrefine();\nbonus bMaxHPrate,getrefine();\nbonus bMdef,2*getrefine();\n.@n = isequipped(62053) + isequipped(62054) + isequipped(62055);\nif (!isequipped(62053) && !isequipped(62054)) { if (.@n >= 3) { bonus bMaxHPrate,10; } }",
+   "locations": [
+    "Shadow_Shoes"
+   ]
+  },
+  "62056": {
+   "id": 62056,
+   "aegis": "Mending_Shadow_Weapon",
+   "name": "Mending Shadow Weapon",
+   "type": "Shadowgear",
+   "equipLevel": 100,
+   "script": "bonus bMatk,10*getrefine();\nbonus bHealPower,2*getrefine();\nbonus bMaxHPrate,getrefine();\nbonus2 bSubEle,Ele_All,2*getrefine();\n.@n = isequipped(62056) + isequipped(62057) + isequipped(62058);\nif (.@n >= 3) { bonus bHealPower,10; bonus bMaxHPrate,5; bonus2 bSubRace,RC_All,10; }",
+   "locations": [
+    "Shadow_Weapon"
+   ]
+  },
+  "62057": {
+   "id": 62057,
+   "aegis": "Mending_Shadow_Shield",
+   "name": "Mending Shadow Shield",
+   "type": "Shadowgear",
+   "equipLevel": 100,
+   "script": "bonus bMaxHP,200*getrefine();\nbonus bMaxHPrate,getrefine();\nbonus bHealPower,getrefine();\nbonus bNearAtkDef,2*getrefine();\n.@n = isequipped(62056) + isequipped(62057) + isequipped(62058);\nif (!isequipped(62056)) { if (.@n >= 3) { bonus bHealPower,10; bonus bMaxHPrate,5; bonus2 bSubRace,RC_All,10; } }",
+   "locations": [
+    "Shadow_Shield"
+   ]
+  },
+  "62058": {
+   "id": 62058,
+   "aegis": "Mending_Shadow_Shoes",
+   "name": "Mending Shadow Shoes",
+   "type": "Shadowgear",
+   "equipLevel": 100,
+   "script": "bonus bMaxHP,200*getrefine();\nbonus bMaxHPrate,getrefine();\nbonus bHealPower,getrefine();\nbonus bLongAtkDef,2*getrefine();\n.@n = isequipped(62056) + isequipped(62057) + isequipped(62058);\nif (!isequipped(62056) && !isequipped(62057)) { if (.@n >= 3) { bonus bHealPower,10; bonus bMaxHPrate,5; bonus2 bSubRace,RC_All,10; } }",
+   "locations": [
+    "Shadow_Shoes"
+   ]
+  }
+ }
+}

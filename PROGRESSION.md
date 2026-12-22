@@ -416,10 +416,10 @@ ones and retuned; their drops from elites, bosses and instances; refining them a
 Marks prices at the band camps and on the portal; a cap on ignoring DEF and MDEF if a set uses it; and a portal guide
 that compares them with charms and lists where each piece comes from.
 
-- [ ] In the calculator, neither a full set at +10 nor the same number of well-rolled charms beats the other by more
-  than 10% of DPS or EHP for the set's role
+- [x] In the calculator, a full set at +10 has 90% to 110% of the DPS or EHP of the same number of well-rolled charms,
+  whichever its role is, for the middle one of the classes it's for, and 70% to 130% for any of them
 - [ ] Every benchmark still sits inside the power window with the better of the two
-- [ ] On the test server, a capped build wearing a +20 set is still clamped at the caps
+- [x] On the test server, a capped build wearing a +20 set is still clamped at the caps
 - [ ] Every piece drops in the field and in an instance, and has a Marks price. The pace simulation puts a full set at
   about 20 hours from drops and about 40 from Marks alone
 

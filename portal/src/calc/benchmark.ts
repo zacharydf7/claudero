@@ -469,27 +469,30 @@ export function withPiece(build: Build, slot: Slot, change: (piece: Equipped) =>
 type Affix = { id: number; value: number; family: number };
 
 /**
- * Each affix family's options that the pool can roll, at the median of the tier's range at the gear step, leaving out
- * those aimed at a race, size or element none of the mix's monsters has, or at another skill than the build's main one.
+ * Each affix family's options that the pool can roll, at the median of the tier's range at the gear step (or `share` of
+ * the way up it), leaving out those aimed at a race, size or element none of the mix's monsters has, or at another skill
+ * than the build's main one.
  */
-function affixCandidates(game: Game, pool: number, tier: number, step: number | undefined, mix: Mix,
-  main: string | undefined): Affix[] {
+export function affixCandidates(game: Game, pool: number, tier: number, step: number | undefined, mix: Mix,
+  main: string | undefined, share = 0.5): Affix[] {
   const targets = mix.map(({ monster }) => targetOf(monster));
   const out: Affix[] = [];
   crafting.families.forEach((family, index) => {
     if (!family.weights[pool] || family.exclusive) return;
     const [low, high] = dropRange(family, tier, game.gearStep(step)?.range);
-    const value = Math.trunc((low + high) / 2);
+    const value = Math.trunc(low + (high - low) * share);
     if (value <= 0) return;
     for (const id of family.options) {
       const script = game.data.options[String(id)] ?? "";
       const race = script.match(/RC_(\w+)/)?.[1];
       const size = script.match(/Size_(\w+)/)?.[1];
+      // A monster's plain swing is Neutral (monsterHit), whatever its own element, so Neutral resistance always counts.
       const element = script.match(/b(?:Add|MagicAdd|Sub)Ele\w*,\s*Ele_(\w+)/)?.[1];
+      const resisted = /bSubEle\w*,\s*Ele_Neutral/.test(script);
       const skill = script.match(/"([A-Z]+_\w+)"/)?.[1] ?? script.match(/\b([A-Z]{2,3}_[A-Z_]+)\b/)?.[1];
       if (race && race !== "All" && !targets.some((t) => t.race === race)) continue;
       if (size && size !== "All" && !targets.some((t) => t.size === size)) continue;
-      if (element && element !== "All" && !targets.some((t) => t.element === element)) continue;
+      if (element && element !== "All" && !resisted && !targets.some((t) => t.element === element)) continue;
       if (skill && game.skillsByName.has(skill) && skill !== main) continue;
       out.push({ id, value, family: index });
     }
@@ -536,6 +539,21 @@ export function bareBuild(game: Game, kit: Kit, level: number, refine: number, s
   return { ...build, mastery: ownMastery(game, build) };
 }
 
+/** The build with the best affix for each objective in turn on the slot's piece, at most one of each family. */
+export function addAffixes(build: Build, slot: Slot, candidates: Affix[], objectives: Objective[]): Build {
+  let out = build;
+  const families = new Set<number>();
+  for (const objective of objectives) {
+    const before = out;
+    out = bestAddition(out, candidates.filter((affix) => !families.has(affix.family)), (current, affix) =>
+      withPiece(current, slot, (p) => ({ ...p, options: [...(p.options ?? []), { id: affix.id, value: affix.value }] })),
+      objective);
+    const added = out.equipment.find((p) => p.slot === slot)?.options?.at(-1);
+    if (out !== before && added) families.add(candidates.find((affix) => affix.id === added.id)!.family);
+  }
+  return out;
+}
+
 /**
  * Gear for the build, for the action that kills soonest once geared. Gear helps some skills far more than others, so it
  * gears the build for its three quickest skills and its three with the most DPS, and for plain attacks if they lead.
@@ -566,17 +584,9 @@ export function outfitFor(game: Game, build: Build, kit: Kit, band: Band, mix: M
     const pool = poolOf(piece.slot, kit);
     // Re-forged gear is tier 5. Nothing drops above tier 4.
     const tier = piece.step ? 5 : Math.min(4, rollTier(build.baseLevel));
-    const candidates = affixCandidates(game, pool, tier, piece.step, mix, main);
-    const families = new Set<number>();
-    for (let i = 0; i < ASSUMPTIONS.affixesPerPiece; i++) {
-      const objective = pool === 3 && i > 0 ? defense : damage;
-      const before = out;
-      out = bestAddition(out, candidates.filter((affix) => !families.has(affix.family)), (current, affix) =>
-        withPiece(current, piece.slot, (p) => ({ ...p, options: [...(p.options ?? []), { id: affix.id, value: affix.value }] })),
-        objective);
-      const added = out.equipment.find((p) => p.slot === piece.slot)?.options?.at(-1);
-      if (out !== before && added) families.add(candidates.find((affix) => affix.id === added.id)!.family);
-    }
+    const objectives = Array.from({ length: ASSUMPTIONS.affixesPerPiece }, (_, i) =>
+      pool === 3 && i > 0 ? defense : damage);
+    out = addAffixes(out, piece.slot, affixCandidates(game, pool, tier, piece.step, mix, main), objectives);
   }
   const cards = bandCards(game, band);
   for (const piece of out.equipment) {

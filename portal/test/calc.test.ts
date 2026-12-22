@@ -3,9 +3,9 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { critChance, expectedDamage, magicDamage, type SkillModel, targetOf, weaponDamage } from "../src/calc/battle.ts";
 import {
-  ASSUMPTIONS, ATTACKS, attackSkills, bandCaps, BANDS, bandRefine, bandStep, type Benchmark, canWear, capBuild, capFor,
-  capsFor, castCycle, fieldMix, MAX_TOGETHER, median, middleSeconds, type Mix, monsterHit, power, type Power,
-  RARE_DELAY_MS, readJson, secondsToDie, UNCAPPED, usableSkills, WINDOW, windowMisses,
+  affixCandidates, ASSUMPTIONS, ATTACKS, attackSkills, bandCaps, BANDS, bandRefine, bandStep, type Benchmark, canWear,
+  capBuild, capFor, capsFor, castCycle, fieldMix, MAX_TOGETHER, median, middleSeconds, type Mix, monsterHit, power,
+  type Power, RARE_DELAY_MS, readJson, secondsToDie, UNCAPPED, usableSkills, WINDOW, windowMisses,
 } from "../src/calc/benchmark.ts";
 import { type mythicPowers, MYTHICS } from "../src/calc/mythics.ts";
 import { selfBuffs, withSelfBuffs } from "../src/calc/buffs.ts";
@@ -18,7 +18,7 @@ import { SKILLS } from "../src/calc/skills.ts";
 import { LAYERS, layerValues } from "../src/calc/layers.ts";
 import { runScript, type BonusCall, type ScriptContext } from "../src/calc/script.ts";
 import { geometricTimes, materialRows, refineNeed, refineTimes, relicTimes, shadowSetTimes } from "../src/calc/pace.ts";
-import { SHADOW_SETS } from "../src/calc/shadow.ts";
+import { SHADOW_SETS, type shadowPowers } from "../src/calc/shadow.ts";
 import { loadCrafting, stepValue } from "../src/crafting.ts";
 import { loadItemUses } from "../src/items.ts";
 import { loadRelics } from "../src/relics.ts";
@@ -742,6 +742,30 @@ test("shadowSetTimes_ShouldTakeAbout20HoursFromDropsAnd40FromMarks_WhenGivenEach
     const { drop, sure } = shadowSetTimes(game, benchmarks, band, items, chase.price / chase.hours);
     assert.ok(drop.median >= 15 && drop.median <= 25, `${name}: ${drop.median} h from drops`);
     assert.ok(sure >= 35 && sure <= 45, `${name}: ${sure} h from Marks`);
+  }
+});
+
+test("affixCandidates_ShouldKeepNeutralResistance_WhenGivenMonstersOfAnotherElement", () => {
+  // The Tidefall's field monsters are Water and Undead, and their plain swings are Neutral.
+  const mix = fieldMix(game, game.monster(BANDS.find((band) => band.key === "tidefall")!.reference));
+  const resisted = affixCandidates(game, 3, 5, undefined, mix, undefined)
+    .map(({ id }) => game.data.options[String(id)]?.match(/bSubEle,Ele_(\w+)/)?.[1]).filter(Boolean);
+  assert.ok(resisted.includes("Neutral") && resisted.includes("Water"), `${resisted}`);
+  assert.ok(!resisted.includes("Fire"), `${resisted}`);
+});
+
+test("shadowPowers_ShouldMatchCharmsForTheMiddleClass_WhenSavedForTheCurrentSets", () => {
+  // PROGRESSION.md, phase 3b: a set has 90% to 110% of its charms' power for the middle class it's for, and 70% to 130%
+  // for any of them.
+  const { powers, items }: { powers: ReturnType<typeof shadowPowers>; items: Record<string, unknown> } =
+    readJson("./shadow.json");
+  for (const { name, items: ids, jobs } of SHADOW_SETS) {
+    for (const item of ids) assert.deepEqual(items[item], game.item(item), `${item} changed: run src/calc/shadowReport.ts`);
+    const rows = powers.filter((row) => row.set === name);
+    assert.deepEqual(rows.map((row) => row.job), jobs, name);
+    const ratios = rows.map((row) => row.ratio);
+    assert.ok(median(ratios) >= 0.9 && median(ratios) <= 1.1, `${name}: ${ratios}`);
+    assert.ok(Math.min(...ratios) >= 0.7 && Math.max(...ratios) <= 1.3, `${name}: ${ratios}`);
   }
 });
 
