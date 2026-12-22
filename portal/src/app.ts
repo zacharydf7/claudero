@@ -149,7 +149,8 @@ const PARAGON_KINDS: WebRequest["kind"][] = ["ParagonSpend", "ParagonReset"];
 /** The requests the Storage page sends, shows and takes back. */
 const LOCKER_REQUESTS: WebRequest["kind"][] = ["LockerBuy", "LockerGrow", "LockerName", "LockerKinds"];
 /** The requests the character page sends, shows and takes back. */
-const TRAINING_KINDS: WebRequest["kind"][] = ["Reset", "StatUp", "SkillUp", "SkillPlan", "RestockBuy", "LootKeep"];
+const TRAINING_KINDS: WebRequest["kind"][] = ["Reset", "StatUp", "SkillUp", "SkillPlan", "RestockBuy", "LootKeep",
+  "Repair"];
 /** The requests the Journal's Album tab sends, shows and takes back. */
 const ALBUM_KINDS: WebRequest["kind"][] = ["AlbumRegister", "AlbumRank", "AlbumTrade", "AlbumSalvage"];
 /** The game saves a character just after it marks a request done, so the page reloads this long after. */
@@ -776,6 +777,12 @@ export function createApp(options: AppOptions): Hono<Env> {
       return showCharacter(c, `That reset costs ${count(price)} zeny now. Check the price and try again.`);
     }
     return sendTraining(c, character, "Reset", `${pick},${price}`);
+  });
+
+  // The Repair button, which repairs what the Artisan would: all the broken gear the character carries.
+  app.post("/characters/:char/repair", async (c) => {
+    const character = await pathCharacter(c);
+    return character ? sendTraining(c, character, "Repair", "") : notFound(c);
   });
 
   // The Restock card's forms (restockChange), with a page that asks before a copy replaces the list. The game reads

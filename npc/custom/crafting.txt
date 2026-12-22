@@ -13,7 +13,8 @@
 //============================================================
 
 // The Artisan in each camp does every gear job from one menu: shard crafting, Essences, salvaging and the shard
-// exchange (below), refining (refiner.txt), pulling cards (pull_cards.txt) and selling shards for Marks (marks.txt).
+// exchange and repairs (below), refining (refiner.txt), pulling cards (pull_cards.txt) and selling shards for Marks
+// (marks.txt).
 // The Hatter beside it (hatter.txt) handles hats and costumes.
 // Each job is a floating NPC that the Artisan hands the player to at its OnTalk label.
 -	script	Artisan	-1,{
@@ -33,10 +34,12 @@
 
 OnInit:
 	setarray .Npc$, "Artificer#camp", "Essences#camp", "Attuner#camp", "Refiner#camp", "Reforger#camp", "Fuser#camp",
-		"Salvager#camp", "Shard Exchange#camp", "Card Remover#camp", "Shard Broker#camp";
+		"Salvager#camp", "Shard Exchange#camp", "Card Remover#camp", "Shard Broker#camp",
+		"Repairer#camp";
 	setarray .Job$, "Craft with shards", "Make or set Essences", "Attune a Masterwork", "Refine gear",
 		"Re-forge gear into a new area", "Fuse a bonus into a Celestial unique", "Salvage gear for Shard Dust",
-		"Trade shards up", "Pull cards out of gear", "Sell shards for Marks";
+		"Trade shards up", "Pull cards out of gear", "Sell shards for Marks",
+		"Repair broken gear";
 	end;
 }
 a1_camp,80,136,2	duplicate(Artisan)	Artisan#a1	4_M_JOB_BLACKSMITH
@@ -44,6 +47,25 @@ a2_camp,343,199,1	duplicate(Artisan)	Artisan#a2	4_M_JOB_BLACKSMITH
 a3_camp,153,92,3	duplicate(Artisan)	Artisan#a3	4_M_JOB_BLACKSMITH
 a4_camp,201,196,3	duplicate(Artisan)	Artisan#a4	4_M_JOB_BLACKSMITH
 a5_camp,105,133,2	duplicate(Artisan)	Artisan#a5	4_M_JOB_BLACKSMITH
+
+-	script	Repairer#camp	-1,{
+OnTalk:
+	mes "[Artisan]";
+	mes callfunc("F_WebRepair");
+	close;
+}
+
+// F_WebRepair: repairs all the broken gear the attached player carries, for the Artisan and the website's Repair button
+// (webrequests.txt), and returns what to tell them. It's free.
+function	script	F_WebRepair	{
+	while (getbrokenid(.@n + 1))
+		.@n++;
+	if (!.@n)
+		return "Nothing you're carrying is broken.";
+	repairall;
+	@web_ok = 1;
+	return .@n == 1 ? "Good as new. You can wear it again." : .@n + " pieces, good as new. You can wear them again.";
+}
 
 -	script	Artificer#camp	-1,{
 OnTalk:

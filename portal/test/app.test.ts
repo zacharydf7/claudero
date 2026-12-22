@@ -2315,6 +2315,21 @@ test("character_ShouldShowAndSendTheShopBuyingSetting_WhenGivenTheRestockCard", 
     /Turn off buying from the shops<\/span>\s*<span class="muted">Waiting for Suyin/);
 });
 
+test("character_ShouldOfferToRepairAllOfIt_WhenGivenBrokenGear", async () => {
+  const { get, post, signIn, store } = setup();
+  const cookie = await signIn();
+  store.characters = [{ ...CHARACTER, online: false, accountId: 2000000 }];
+  store.inventories.set(150000, [{ ...STACK, itemId: 1201 }]);
+  assert.doesNotMatch(await (await get("/characters/150000", cookie)).text(), /id="repair"/);
+  store.inventories.set(150000, [{ ...STACK, itemId: 1201, broken: true }]);
+  assert.match(await (await get("/characters/150000", cookie)).text(), /id="repair">[^]*Knife[^]*Repair all of it/);
+  const sent = await post("/characters/150000/repair", {}, cookie);
+  assert.equal(sent.headers.get("location"), "/characters/150000#requests");
+  assert.deepEqual(store.requests.map((r) => [r.charId, r.kind, r.arg]), [[150000, "Repair", ""]]);
+  assert.match(await (await get("/characters/150000", cookie)).text(),
+    /Repair broken gear<\/span>\s*<span class="muted">Waiting for/);
+});
+
 test("character_ShouldCountTheLockersRestockTakesFrom_WhenTheAccountHasLockers", async () => {
   const { get, signIn, store } = setup();
   store.characters = [{ ...CHARACTER, accountId: 2000000 }];

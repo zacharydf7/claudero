@@ -383,7 +383,20 @@ function requestText(data: SkillData, request: WebRequest) {
     : request.kind === "RestockBuy"
       ? (first ? "Turn on buying from the shops" : "Turn off buying from the shops")
     : request.kind === "LootKeep" ? lootKeepRequestText(request.arg)
+    : request.kind === "Repair" ? "Repair broken gear"
     : `Reset ${RESETS[first]} for ${count(second)} zeny`;
+}
+
+/** The character's broken gear with a button that repairs all of it, or nothing while none is broken. */
+function repairCard(character: AccountCharacter, database: Database, broken: ItemStack[]) {
+  return broken.length ? html`<div class="card" id="repair">
+    <h2>Broken gear</h2>
+    <p>${character.name} can't wear broken gear until it's repaired. The Artisan in every camp repairs it for free, or
+      you can do it here.</p>
+    ${stackTable(database, broken)}
+    <form method="post" action="/characters/${character.charId}/repair" class="actions">
+      <button type="submit">Repair all of it</button></form>
+  </div>` : "";
 }
 
 /** The character's Restock list, with forms to change it, how many of each item `storage` holds (the stacks Restock
@@ -529,6 +542,7 @@ export function characterPage(character: AccountCharacter, inventory: ItemStack[
   ${statsCard(character, skills)}
   ${skillsCard(character, skills, learned, skillView)}
   ${resetCard(character, skills)}
+  ${repairCard(character, database, shown(inventory).filter((stack) => stack.broken))}
   <div class="card">
     <h2>Equipment</h2>
     ${equipped.length ? html`<table class="data"><thead><tr><th>Slot</th><th></th><th>Item</th></tr></thead><tbody>

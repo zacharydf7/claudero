@@ -9,6 +9,9 @@ put the piece on first. Salvaging works on gear in your bag instead. The Artisan
 Shard Dust, stones and seals it uses in your Kafra storage and bought lockers as well as your bag, and takes them from
 the bag first.
 
+The Artisan also repairs all the broken gear you're carrying, for free. You can do the same from your character's page on
+this site, which shows a repair button whenever something is broken.
+
 Crafting shards, catalysts, Tempering Stones and Warding Seals drop from monsters; see the [Loot guide](/guide/loot).
 Hats and costumes are the Hatter's job; see the [Hatter guide](/guide/hatter).
 

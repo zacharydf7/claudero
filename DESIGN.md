@@ -214,8 +214,8 @@ random, so gear keeps improving between drops and there's a reason to keep every
   gear with 1 bonus), green for rarer ones and red for the rarest. Tempering Stones show the same colors by rarity:
   blue for Rough and plain, green for Fine and Flawless, and red for Divine.
 - One Artisan in each camp does every gear job from one menu: crafting with shards, refining, salvaging, trading four
-  of a shard for one of the next kind up, pulling cards and trading shards for Marks. Shard crafting works on equipped
-  items for now; a proper item window can come later.
+  of a shard for one of the next kind up, pulling cards, trading shards for Marks and repairing broken gear, which is free
+  (#225). Shard crafting works on equipped items for now; a proper item window can come later.
 - The Artisan also breaks unwanted loot gear into Shard Dust, more for higher tiers and more bonuses, and trades the
   dust for shards. It gives every drop some worth, and it never takes anything worn, favorited, refined, re-forged or
   carded.
