@@ -2335,6 +2335,24 @@ void script_stop_sleeptimers(int32 id);
 struct linkdb_node *script_erase_sleepdb(struct linkdb_node *n);
 void script_attach_state(struct script_state* st);
 void script_detach_rid(struct script_state* st);
+
+/// Takes the scripts attached to a player off them while it exists, so another script can run on the player and be freed
+/// on its own. Detaching only the running script isn't enough: that puts back the one it interrupted, such as an open
+/// dialog, and the other script would free it.
+class ScriptPause {
+public:
+	explicit ScriptPause(map_session_data& sd);
+	~ScriptPause();
+	ScriptPause(const ScriptPause&) = delete;
+	ScriptPause& operator=(const ScriptPause&) = delete;
+
+private:
+	map_session_data& sd;
+	struct script_state* running;
+	struct script_state* interrupted = nullptr;
+	int32 interrupted_npcid = 0;
+};
+
 void run_script_main(struct script_state *st);
 
 void script_stop_scriptinstances(struct script_code *code);

@@ -873,14 +873,7 @@ int32 *achievement_level(map_session_data *sd, bool flag)
 }
 
 bool achievement_check_condition( struct script_code* condition, map_session_data* sd ){
-	// Save the old script the player was attached to
-	struct script_state* previous_st = sd->st;
-
-	// Only if there was an old script
-	if( previous_st != nullptr ){
-		// Detach the player from the current script
-		script_detach_rid(previous_st);
-	}
+	ScriptPause pause( *sd );
 
 	run_script( condition, 0, sd->id, fake_nd->id );
 
@@ -892,15 +885,6 @@ bool achievement_check_condition( struct script_code* condition, map_session_dat
 		value = script_getnum( st, 2 );
 
 		script_free_state(st);
-	}
-
-	// If an old script is present
-	if( previous_st != nullptr ){
-		// Because of detach the RID will be removed, so we need to restore it
-		previous_st->rid = sd->id;
-
-		// Reattach the player to it, so that the limitations of that script kick back in
-		script_attach_state( previous_st );
 	}
 
 	return value != 0;

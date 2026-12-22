@@ -13492,6 +13492,28 @@ void script_detach_rid(struct script_state* st)
 	}
 }
 
+ScriptPause::ScriptPause(map_session_data& sd) : sd(sd), running(sd.st) {
+	if (running == nullptr)
+		return;
+
+	script_detach_rid(running);
+	interrupted = sd.st;
+	interrupted_npcid = sd.npc_id;
+	sd.st = nullptr;
+	sd.npc_id = 0;
+}
+
+ScriptPause::~ScriptPause() {
+	if (running == nullptr)
+		return;
+
+	sd.st = interrupted;
+	sd.npc_id = interrupted_npcid;
+	// Detaching removed the rid.
+	running->rid = sd.id;
+	script_attach_state(running);
+}
+
 /*=========================================================================
  * Attaches a set of RIDs to the current script. [digitalhamster]
  * addrid(<type>{,<flag>{,<parameters>}});
@@ -23736,33 +23758,20 @@ BUILDIN_FUNC(consumeitem)
 		}
 	}
 
-	// Save the old script the player was attached to
-	struct script_state* previous_st = sd->st;
 	// Save the old item id, if this command was called inside another item
 	t_itemid previous_itemid = sd->itemid;
 
-	// Only if there was an old script
-	if( previous_st != nullptr ){
-		// Detach the player from the current script
-		script_detach_rid( previous_st );
-	}
+	{
+		ScriptPause pause( *sd );
 
-	// Set the item id to the item id of the script that will be executed (needed for announcement of group containers for example)
-	sd->itemid = item_data->nameid;
-	run_script( item_data->script, 0, sd->id, 0 );
+		// Set the item id to the item id of the script that will be executed (needed for announcement of group containers for example)
+		sd->itemid = item_data->nameid;
+		run_script( item_data->script, 0, sd->id, 0 );
 
-	if( sd->st != nullptr ){
-		script_free_state( sd->st );
-		sd->st = nullptr;
-	}
-
-	// If an old script is present
-	if( previous_st != nullptr ){
-		// Because of detach the RID will be removed, so we need to restore it
-		previous_st->rid = sd->id;
-
-		// Reattach the player to it, so that the limitations of that script kick back in
-		script_attach_state( previous_st );
+		if( sd->st != nullptr ){
+			script_free_state( sd->st );
+			sd->st = nullptr;
+		}
 	}
 
 	// Restore the old item id
