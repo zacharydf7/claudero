@@ -10,6 +10,7 @@ from client import Client, table_entries  # noqa: E402
 
 CLIENT = Path('c:/Games/ClaudeRO')
 IDENTITY = ROOT / 'client-patch/data/luafiles514/lua files/datainfo/npcidentity.lub'
+NAMES = IDENTITY.with_name('jobname.lub')
 
 
 def server_looks():
@@ -55,3 +56,21 @@ class NpcLookTests(unittest.TestCase):
                 missing[look] = where
 
         self.assertEqual(missing, {})
+
+    def test_monster_pictures_should_be_ones_the_client_knows_when_given_every_custom_monster(self):
+        ids = {look.removeprefix('JT_'): number for look, number in server_looks().items()}
+        for path in ('db/re/mob_db.yml', 'db/import/mob_db.yml'):
+            text = (ROOT / path).read_text(encoding='utf-8')
+            mobs = {aegis: int(number) for number, aegis in
+                    re.findall(r'^  - Id: (\d+)\n    AegisName: (\S+)$', text, re.M)}
+            ids.update(mobs)
+        self.assertGreater(len(mobs), 500)
+        pictures = {key for key, _ in table_entries(NAMES.read_bytes())}
+        known = {number for key, number in table_entries(IDENTITY.read_bytes()) if key in pictures}
+        text = (ROOT / 'db/import/mob_avail.yml').read_text(encoding='utf-8')
+        borrowed = dict(re.findall(r'^  - Mob: (\S+)\n    Sprite: (\S+)', text, re.M))
+
+        # The server sends the borrowed monster's own ID, even if that one borrows too. JOB_ looks are player classes.
+        looks = {mob: borrowed.get(mob, mob) for mob in {**mobs, **borrowed}}
+        self.assertEqual([mob for mob, look in looks.items()
+                          if not look.startswith('JOB_') and ids.get(look) not in known], [])

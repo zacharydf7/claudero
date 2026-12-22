@@ -480,7 +480,7 @@ Body:
   - Mob: A1_FURROW
     Sprite: A1_BURROW_MOLE
   - Mob: A1_HOARDER
-    Sprite: A1_NUTTHIEF
+    Sprite: COCO
   - Mob: A1_THORNMOTHER
     Sprite: MUSCIPULAR
   - Mob: A1_ACORN_STASH
