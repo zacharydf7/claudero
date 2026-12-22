@@ -21,7 +21,7 @@
 // how many. An item that fills several slots, like a two-handed weapon or a full helm, is listed under the first one
 // only. The check goes by the slots it covers, as F_EquippedBonus does (bonuses.txt), not by unique ID, since starting
 // items all share unique ID 0. With <shadow> 1, the shadow slots' items that can be refined (shadow sets, not charms)
-// come after them.
+// come after them, and with 2 the charms do too.
 function	script	F_WornParts	{
 	setarray .@slots, EQI_HEAD_TOP, EQI_HEAD_MID, EQI_HEAD_LOW, EQI_ARMOR, EQI_HAND_R, EQI_HAND_L, EQI_GARMENT,
 		EQI_SHOES, EQI_ACC_L, EQI_ACC_R;
@@ -33,7 +33,7 @@ function	script	F_WornParts	{
 		.@s = .@slots[.@i];
 		if (!getequipisequiped(.@s))
 			continue;
-		if (.@i >= 10 && !getequipisenableref(.@s))
+		if (.@i >= 10 && getarg(1, 0) == 1 && !getequipisenableref(.@s))
 			continue;
 		.@locations = getiteminfo(getequipid(.@s), ITEMINFO_LOCATIONS);
 		if (.@s == EQI_HEAD_MID && .@locations & EQP_HEAD_TOP

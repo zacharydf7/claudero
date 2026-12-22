@@ -1,16 +1,17 @@
 """Writes portal/src/crafting.json for the portal's Crafting page (#117): the materials the Artisan, the Refiner and
 their helpers use, the bonus families shards roll and their weights in each gear pool, the catalysts' groups, the
-offering of zeny, the bonus lock's price, the refining table, the items whose power is set, the corruptions, the top of
-each unique's rolled bonuses, the items a Socket Shard takes, the original of each copied item, the shards the Artisan
-trades for dust or trades up, with the most one portal trade asks for, the Card Remover's fee and chances, and the items
-the Salvager takes.
+offering of zeny, the bonus lock's price, what moving a bonus costs, the refining table, the items whose power is set,
+the corruptions, the top of each unique's rolled bonuses, the items a Socket Shard takes, the original of each copied
+item, the shards the Artisan trades for dust or trades up, with the most one portal trade asks for, the Card Remover's
+fee and chances, and the items the Salvager takes.
 It reads:
 - npc/custom/bonuses.txt: the Affixes NPC's S_Family, S_Skill and S_Charm calls (the families, their weights in the
   eleven pools of F_AffixPool and their value range at each tier), F_ItemTier's shop prices and equip levels, and
   F_RollTier's levels;
-- npc/custom/crafting.txt: the Artificer's shards and offering, F_LockPrice's prices, the Salvager's Shard Dust and dust
-  prices, the Shard Exchange's line, F_WebTradeMost, the Essences, the item ranges of F_FixedPower, the option range of
-  F_IsCorrupted and the uniques' range, which F_Corrupt rerolls with F_RollUnique;
+- npc/custom/crafting.txt: the Artificer's shards and offering, F_LockPrice's prices, what F_FusePrice and F_FuseDust
+  make of them for moving a bonus, the Salvager's Shard Dust and dust prices, the Shard Exchange's line,
+  F_WebTradeMost, the Essences, the item ranges of F_FixedPower, the option range of F_IsCorrupted and the uniques'
+  range, which F_Corrupt rerolls with F_RollUnique;
 - npc/custom/refiner.txt: the chances, stone tiers, stones, fee and Warding Seal;
 - db/re/refine.yml: the ATK or DEF each refine level adds (#137);
 - npc/custom/bonuses.txt's F_RefineScales: the items whose bonuses refining raises too;
@@ -339,6 +340,10 @@ def render():
                      'prices': array(artificer, 'OfferPrice')[1:]},
         'lockPrices': array(re.search(r'function\tscript\tF_LockPrice\t\{(.*?)\n\}', script, re.S)[1],
                             '@lockprice')[1:],
+        # Moving a bonus costs this many first locks, and this much Shard Dust per item tier.
+        'move': {'locks': int(re.search(r'"F_IsEndgame", getarg\(0\)\) \? \.@price : \.@price \* (\d+);', script)[1]),
+                 'dust': int(re.search(r'\? 0 : callfunc\("F_ItemTier", getarg\(0\), getarg\(1\)\) \* (\d+);',
+                                       script)[1])},
         'refine': {'chance': array(refiner, 'Chance'), 'stoneTier': array(refiner, 'StoneTier'),
                    'stoneCount': array(refiner, 'StoneCount'), 'bonus': refine_bonuses(),
                    'scales': scales, 'options': scaled_options, 'amounts': scaled_amounts,

@@ -201,8 +201,10 @@ export interface ItemStack {
   favorite: boolean;
   /** A rental, which expires. */
   rental: boolean;
-  /** How many bonus locks the Artificer has put on it, kept in its first bonus's param. */
+  /** How many bonus locks the Artificer has put on it. */
   locks: number;
+  /** Which of its bonuses the Artisan moved in from another item, 0 for the first; -1 for none. */
+  moved: number;
 }
 
 /** An item on sale at the Market Square's Consignment Clerk (npc/custom/consign.txt). Its stack's amount is how many

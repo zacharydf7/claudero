@@ -128,7 +128,7 @@ its skill plays: Arm Cannon leaves burning ground, say, or every 4th Judex calls
 - **Where to find them:** the Tier 5 roll, or a rare monster that carries it. Each one's page in the
   [Database](/database) names the monster. You can also buy them for 525 Marks, about 40 hours of hunting, in the Cash
   Shop or on the Uniques page.
-- **Fixed bonuses:** they have no rolled bonuses, so every copy starts out the same. Instead, the Artisan can [fuse a
+- **Fixed bonuses:** they have no rolled bonuses, so every copy starts out the same. Instead, the Artisan can [move a
   bonus](/guide/crafting) from another piece of gear into them, and re-forge them into Glassfall, Tidefall and Soulfall.
 - **+15 and +20:** refining one to +15 makes its effect stronger, as its description says. At +20 it can hold a second
   fused bonus.

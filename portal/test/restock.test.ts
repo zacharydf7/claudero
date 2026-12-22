@@ -9,7 +9,7 @@ const DATABASE = indexDatabase({ items: [item(501, "Red Potion", "Healing"), ite
   monsters: [], maps: [], options: {}, mapNames: {}, acts: [], bandRifts: [], riftWeekly: 10 });
 const STACK = { itemId: 501, amount: 1, equip: 0, identified: true, refine: 0, step: 0, broken: false,
   cards: [0, 0, 0, 0],
-  options: [] as [number, number][], uniqueId: "0", favorite: false, rental: false, locks: 0 };
+  options: [] as [number, number][], uniqueId: "0", favorite: false, rental: false, locks: 0, moved: -1 };
 const LIST = [{ itemId: 501, amount: 50 }, { itemId: 601, amount: 10 }];
 
 test("restockChange_ShouldSetEachAmountAndDropZeros_WhenGivenSave", () => {

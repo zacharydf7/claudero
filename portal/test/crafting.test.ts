@@ -24,7 +24,8 @@ const DB = indexDatabase({ items: [
   { id: 680012, name: "Stepless Sandals", type: "Armor", buy: 400, slots: 2, weight: 1, description: [] },
 ], monsters: [], maps: [], options: {}, mapNames: {}, acts: [], bandRifts: [], riftWeekly: 0 });
 const STACK = { itemId: 2201, amount: 1, equip: 0x200, identified: true, refine: 0, step: 0, broken: false,
-  cards: [0, 0, 0, 0], options: [] as [number, number][], uniqueId: "0", favorite: false, rental: false, locks: 0 };
+  cards: [0, 0, 0, 0], options: [] as [number, number][], uniqueId: "0", favorite: false, rental: false, locks: 0,
+  moved: -1 };
 
 const near = (actual: number, expected: number) => assert.ok(Math.abs(actual - expected) < 1e-9, `${actual}`);
 
@@ -418,7 +419,8 @@ const MUFFLER = { ...STACK, itemId: 2503, equip: 0, options: [[3, 95], [999, 1]]
 test("fuseChoices_ShouldCapTheBonusAtTheTiersBestDrop_WhenGivenAPieceForTheSameSlot", () => {
   // Shards can craft B up to 100 at tier 5, but drops stop at 80. Option 999 is in no family.
   assert.deepEqual(fuseChoices(FUSE_DATA, FUSE_DB, MANTLE, [MUFFLER]),
-    { price: FUSE_DATA.lockPrices[4], slots: [undefined], sources: [{ stack: MUFFLER, bonuses: [[3, 80]] }] });
+    { endgame: true, price: FUSE_DATA.lockPrices[4], dust: 0, places: [{ place: 0, held: undefined }],
+      sources: [{ stack: MUFFLER, bonuses: [[3, 80]] }] });
 });
 
 test("fuseChoices_ShouldLeaveABonusOut_WhenDropsNeverHoldIt", () => {
@@ -434,15 +436,49 @@ test("fuseChoices_ShouldLeaveItemsOut_WhenTheyDontFitOrTheSalvagerWouldntTakeThe
 
 test("fuseChoices_ShouldOpenASecondSlot_WhenTheUniqueIsAt20AndTheFirstIsFilled", () => {
   const slots = (refine: number, options: [number, number][]) =>
-    fuseChoices(FUSE_DATA, FUSE_DB, { ...MANTLE, refine, options }, [])?.slots;
+    fuseChoices(FUSE_DATA, FUSE_DB, { ...MANTLE, refine, options }, [])?.places.map(({ held }) => held);
   assert.deepEqual(slots(19, [[3, 80]]), [[3, 80]]);
   assert.deepEqual(slots(20, []), [undefined]);
   assert.deepEqual(slots(20, [[3, 80]]), [[3, 80], undefined]);
 });
 
-test("fuseChoices_ShouldGiveNothing_WhenGivenACorruptedUniqueOrOtherGear", () => {
-  assert.equal(fuseChoices(FUSE_DATA, FUSE_DB, { ...MANTLE, options: [[245, 1]] }, [MUFFLER]), null);
-  assert.equal(fuseChoices(FUSE_DATA, FUSE_DB, { ...MUFFLER, equip: 0x4 }, [MUFFLER]), null);
+test("fuseChoices_ShouldGiveNothing_WhenTheGearIsCorruptedOrHasNoBonusOrSetPower", () => {
+  const set = { ...FUSE_DB, item: new Map(FUSE_DB.item).set(62001, { ...FUSE_DB.item.get(2503)!, id: 62001 }) };
+  const worn = { ...MUFFLER, equip: 0x4 };
+  for (const stack of [{ ...MANTLE, options: [[245, 1]] as [number, number][] }, { ...worn, options: [] },
+    { ...worn, options: [[3, 80], [245, 1]] as [number, number][] }, { ...worn, itemId: 62001 }]) {
+    assert.equal(fuseChoices(FUSE_DATA, set, stack, [MUFFLER]), null);
+  }
+});
+
+test("fuseChoices_ShouldOfferEachBonusOrOnlyTheMovedOne_WhenGivenOrdinaryGear", () => {
+  const worn = { ...MUFFLER, equip: 0x4, options: [[3, 60], [999, 1]] as [number, number][] };
+  const choices = fuseChoices(FUSE_DATA, FUSE_DB, worn, [MUFFLER])!;
+  assert.deepEqual([choices.endgame, choices.price, choices.dust],
+    [false, FUSE_DATA.lockPrices[4] * FUSE_DATA.move.locks, 5 * FUSE_DATA.move.dust]);
+  assert.deepEqual(choices.places, [{ place: 0, held: [3, 60] }, { place: 1, held: [999, 1] }]);
+  assert.deepEqual(choices.sources, [{ stack: MUFFLER, bonuses: [[3, 80]] }]);
+  assert.deepEqual(fuseChoices(FUSE_DATA, FUSE_DB, { ...worn, moved: 1 }, [])!.places, [{ place: 1, held: [999, 1] }]);
+});
+
+test("fuseChoices_ShouldTakeTheStepsTierForTheCapAndTheCost_WhenOrdinaryGearIsReforged", () => {
+  // A tier 1 garment, which a re-forge takes to tier 5.
+  const cheap = { ...FUSE_DB, item: new Map(FUSE_DB.item).set(2503, { ...FUSE_DB.item.get(2503)!, level: 1, buy: 10 }) };
+  const choices = (step: number) => fuseChoices(FUSE_DATA, cheap, { ...MUFFLER, equip: 0x4, step }, [MUFFLER])!;
+  assert.deepEqual([choices(0).sources[0].bonuses, choices(0).dust], [[[3, 20]], FUSE_DATA.move.dust]);
+  assert.deepEqual([choices(1).sources[0].bonuses, choices(1).dust], [[[3, 80]], 5 * FUSE_DATA.move.dust]);
+});
+
+test("fuseChoices_ShouldOfferAnEssencesBonusOnlyToAUnique_WhenNoPoolRollsIt", () => {
+  const families = FUSE_DATA.families.map((f) => ({ ...f, weights: f.weights.map(() => 0) }));
+  const offered = (worn: typeof MANTLE) => fuseChoices({ ...FUSE_DATA, families }, FUSE_DB, worn, [MUFFLER])!.sources.length;
+  assert.deepEqual([offered(MANTLE), offered({ ...MUFFLER, equip: 0x4 })], [1, 0]);
+});
+
+test("fuseChoices_ShouldTakeACorruptedPieceOnlyForAUnique_WhenGivenOne", () => {
+  const corrupted = { ...MUFFLER, options: [[3, 60], [245, 1]] as [number, number][] };
+  assert.equal(fuseChoices(FUSE_DATA, FUSE_DB, MANTLE, [corrupted])!.sources.length, 1);
+  assert.equal(fuseChoices(FUSE_DATA, FUSE_DB, { ...MUFFLER, equip: 0x4 }, [corrupted])!.sources.length, 0);
 });
 
 test("entryBonuses_ShouldListEachBonusWithATrailingSpace_WhenCalled", () => {

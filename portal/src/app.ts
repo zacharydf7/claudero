@@ -1177,13 +1177,12 @@ export function createApp(options: AppOptions): Hono<Env> {
       `${stack.equip},${stack.itemId},${stack.uniqueId},${step},${stones}`, back);
   });
 
-  // A Fuse button on a worn endgame unique: the game moves the bonus picked over from a carried item, which is gone for
-  // good, so it first shows a page that asks.
+  // A Move it button on a worn item: the game moves the bonus picked over from a carried item, which is gone for good, so
+  // it first shows a page that asks.
   app.post("/crafting/fuse", async (c) => {
     const { accountId } = me(c);
     const form = await c.req.parseBody();
     const [charId, slots, item] = [form.char, form.slots, form.item].map(wholeNumber);
-    const to = form.to === undefined ? 0 : wholeNumber(form.to);
     const character = (await store.accountCharacters(accountId)).find((ch) => ch.charId === charId);
     const inventory = character ? await store.characterItems(accountId, character.charId, "inventory") : [];
     const stack = inventory.find((s) => s.equip !== 0 && s.equip === slots && s.itemId === item
@@ -1191,18 +1190,23 @@ export function createApp(options: AppOptions): Hono<Env> {
     const choices = stack ? fuseChoices(crafting, database, stack, inventory) : null;
     const picked = choices?.sources.flatMap((source) => source.bonuses.map((bonus) => ({ source, bonus })))
       .find(({ source, bonus }) => fuseValue(source, bonus[0]) === form.bonus);
+    const to = choices?.places.find(({ place }) => String(place) === form.to);
     const back = { gear: slots, job: "fuse" };
-    if (!character || !stack || !choices || !picked || to === null || to >= choices.slots.length) {
-      return showCrafting(c, charId, "That fusion isn't valid. Reload the page and try again.", back);
+    if (!character || !stack || !choices || !picked || !to) {
+      return showCrafting(c, charId, "That move isn't valid. Reload the page and try again.", back);
     }
-    if (choices.slots.some((held, i) => i !== to && held?.[0] === picked.bonus[0])) {
-      return showCrafting(c, charId, "The unique already holds that bonus in its other fusion slot.", back);
+    if (stack.options.flat().join(",") !== form.options) {
+      return showCrafting(c, charId, `${character.name}'s gear changed since the page was shown. Check it and try `
+        + "again.", back);
+    }
+    if (stack.options.some(([option], i) => i !== to.place && option === picked.bonus[0])) {
+      return showCrafting(c, charId, "The item already has that bonus, so pick a different one.", back);
     }
     if (form.confirm !== "1") {
-      return page(c, "Crafting", fuseConfirmPage(database, character, { stack, to, ...picked }, choices.price));
+      return page(c, "Crafting", fuseConfirmPage(database, character, { stack, to, ...picked }, choices));
     }
     return sendCrafting(c, accountId, character.charId, "Fuse",
-      `${stack.equip},${stack.itemId},${stack.uniqueId},${to},${choices.price},${form.bonus}`, back);
+      [stack.equip, stack.itemId, stack.uniqueId, to.place, ...to.held ?? [0, 0], choices.price, form.bonus].join(), back);
   });
 
   // A card pull button on a worn item. A quick pull, which can crumble the cards, first shows a page

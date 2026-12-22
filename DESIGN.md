@@ -205,6 +205,12 @@ random, so gear keeps improving between drops and there's a reason to keep every
   Results are random, but for zeny the Artisan can lock one bonus so a Turmoil or Radiant Shard leaves it alone (not
   on uniques). A lock costs 5,000 to 150,000 zeny by the item's tier, doubling with each earlier lock on the same item,
   so the more a player chases one perfect piece, the more zeny it drains.
+- One bonus per item can be picked by hand (#229): the Artisan moves it from a piece in the bag for the same slot, over
+  one of the item's own bonuses, and destroys the piece. That gives gear for other classes a use. The other three still
+  come from drops and shards, so no one can hand-pick a whole item. The value is capped at the best drop of the
+  receiving item's tier, and it costs twice a first lock plus 50 Shard Dust per tier, more than one Turmoil Shard try.
+  Corrupted pieces, set items, mythics and Act uniques can't take one. The item's first bonus keeps the mark, next to its
+  lock count (F_MovedBonus in crafting.txt).
 - Shards are also the currency between players, so NPC shops don't buy them or Shard Dust.
 - The Corruption Shard, like Path of Exile's Vaal Orb, is a last gamble on any item, uniques and set items
   included: nothing else (25%), an extra bonus no other shard gives (35%), every bonus half again past its

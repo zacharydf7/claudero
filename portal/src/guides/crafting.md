@@ -111,20 +111,38 @@ catalyst is used up whatever the bonus turns out to be.
 
 **Uniques, set items and mythics** have set power, so most shards won't take to them. A Radiant Shard
 rerolls a unique's rolled bonuses within their ranges, and none comes out lower. Celestial uniques have no rolled
-bonuses, so they take fused ones instead. The Socket and Corruption Shards work on them all as below.
+bonuses, so they take [moved ones](#moving-a-bonus) instead. The Socket and Corruption Shards work on them all as below.
 
-## Fusing a bonus into a Celestial unique
+## Moving a bonus
 
-Choose **Fuse a bonus into a Celestial unique** to move one bonus from a carried piece of gear into the unique you're
-wearing, for 300,000 zeny. The Crafting page does it too. The piece is gone for good, whatever else it had.
+Choose **Move a bonus into your gear** to take one bonus from a carried piece and put it into gear you're wearing. The
+Crafting page does it too. The piece it comes from is gone for good, whatever else it had, and it can be gear your class
+can't wear.
 
-- **What fits:** an identified piece for the same slot that has at least 1 bonus and that the Salvager would take. Any
-  weapon fits a weapon.
-- **How strong:** the bonus keeps its value, up to the best a Tier 5 drop can have. Re-forging the unique raises that
-  limit, and the bonuses it already holds with it.
-- **How many:** one, and a second once the unique is at +20. Fusing into a filled slot replaces the bonus there, and a
-  unique can't hold the same bonus twice.
-- **Refining** doesn't raise fused bonuses, and a corrupted unique can't take any more.
+- **What it can come from:** an identified piece for the same slot that has at least 1 bonus and that the Salvager would
+  take. Any weapon fits a weapon.
+- **What it can go into:** gear and charms with at least 1 random bonus. You choose which bonus it replaces, so the
+  item never ends up with more bonuses than before.
+- **One moved bonus per item:** moving another one in later replaces it. If a Turmoil Shard rolls it away, you can choose
+  any bonus again. Shards, locks and re-forging treat it like the item's other bonuses.
+- **How strong:** it keeps its value, up to the best a drop of your item's tier can have. Re-forging your item raises that
+  limit, and a Radiant Shard can still take the bonus past it.
+- **What doesn't work:** corrupted pieces, set items, mythics and uniques from the acts. A weapon's element can't be
+  moved, an Essence's bonus only goes into a Celestial unique, and an item can't have the same bonus twice.
+- **Cost by the item's tier:**
+
+| Tier | Zeny | Shard Dust |
+|---|---|---|
+| 1 | 10,000 | 50 |
+| 2 | 40,000 | 100 |
+| 3 | 120,000 | 150 |
+| 4 | 300,000 | 200 |
+| 5 | 600,000 | 250 |
+| 6 | 1,000,000 | 300 |
+
+**Celestial uniques** take a moved bonus into a fusion slot instead, so nothing has to make room. They have one slot,
+and a second at +20. It costs 300,000 zeny and no dust, and corrupted pieces can give one too. Moving into a filled slot
+replaces the bonus there. Refining doesn't raise these fused bonuses, and a corrupted unique can't take any more.
 
 ## The Corruption Shard
 
@@ -248,7 +266,8 @@ Each step replaces the one before, and wearing the piece then takes that level.
   5% there, 10% in Tidefall and 15% in Soulfall, on top of refining, and fused bonuses move up like random ones.
 - **Forest Hunter's Recurve, Vesper's Shroud and Agathe's Rosary** are the only uniques from the acts that re-forge,
   because their skills are still among a third class's best. Their bonuses go up by 10%, 15%, 20% and 25%.
-- **What doesn't:** charms, set items, mythics and every other unique. Re-forged gear can't be salvaged or fused away.
+- **What doesn't:** charms, set items, mythics and every other unique. Re-forged gear can't be salvaged, or melted down
+  to move one of its bonuses.
 
 ## Pulling cards
 

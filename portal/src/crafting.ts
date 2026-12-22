@@ -58,6 +58,9 @@ export interface CraftingData {
     options: number[];
     amounts: Record<string, number[]>;
   };
+  /** What moving a bonus into gear that rolls its own costs: this many first locks' zeny, and this much Shard Dust for
+   * each of its tiers (F_FusePrice, F_FuseDust). */
+  move: { locks: number; dust: number };
   /** The [first, last] item IDs whose power is set (uniques, set items, mythics and Waystones). */
   fixedPower: [number, number][];
   /** The [first, last] option IDs of the corruptions, which a Corruption Shard writes. */
@@ -338,12 +341,15 @@ export function salvageYield(data: CraftingData, db: Database, stack: ItemStack,
   return itemTier(data, db, id, 0) * base * (1 + stack.options.length);
 }
 
-/** A carried item whose bonuses can be fused, each with the value it would have (F_FuseValue). */
+/** A carried item with a bonus to give, each with the value it would have (F_FuseValue). */
 export interface FuseSource { stack: ItemStack; bonuses: [number, number][] }
 
-/** What fusing into a worn endgame unique takes: its price, the slots open to it with the bonus each holds (undefined
- * when empty), and the carried items that fit. */
-export interface FuseChoices { price: number; slots: ([number, number] | undefined)[]; sources: FuseSource[] }
+/** A place a moved bonus can go in a worn item, 0 for its first bonus or fusion slot, and the bonus it replaces there. */
+export interface FusePlace { place: number; held?: [number, number] }
+
+/** What moving a bonus into a worn item takes: the zeny and Shard Dust, the places it can go, and the carried items that
+ * fit. `endgame` is an endgame unique, which takes it into a fusion slot. */
+export interface FuseChoices { endgame: boolean; price: number; dust: number; places: FusePlace[]; sources: FuseSource[] }
 
 /** Whether an item is an endgame unique, which has fusion slots instead of rolled bonuses (F_IsEndgame). */
 export const isEndgame = (data: CraftingData, db: Database, id: number) =>
@@ -354,30 +360,37 @@ const places = (item: DbItem) => item.locations?.flatMap((place) => place === "B
   ? ["Right_Accessory", "Left_Accessory"] : place === "Both_Hand" ? ["Right_Hand", "Left_Hand"] : [place]) ?? [];
 
 /**
- * What the Artisan can fuse into a worn item (F_Fuse): null unless it's an endgame unique that isn't corrupted. A
- * second slot opens at +20 once the first is filled. Each source is an identified item with bonuses that the Salvager
- * would take, of the unique's type and slot (F_FuseFits).
+ * What the Artisan can move into a worn item (F_Fuse): null for a corrupted item (F_FuseRefusal), gear with no bonus to
+ * replace, and anything else whose power is set but an endgame unique. An endgame unique's second fusion slot opens at
+ * +20 once the first is filled; other gear with a moved bonus can only replace that one (F_FusePlaces). Each source is an
+ * identified item with bonuses that the Salvager would take, of the item's type and slot (F_FuseFits).
  */
 export function fuseChoices(data: CraftingData, db: Database, stack: ItemStack, inventory: ItemStack[]):
   FuseChoices | null {
-  const unique = db.item.get(stack.itemId);
-  if (!unique || !isEndgame(data, db, stack.itemId)
-    || stack.options.some(([option]) => within(option, data.corruptions))) return null;
+  const worn = db.item.get(stack.itemId);
+  const endgame = isEndgame(data, db, stack.itemId);
+  const corrupted = ({ options }: ItemStack) => options.some(([option]) => within(option, data.corruptions));
+  if (!worn || corrupted(stack)
+    || (!endgame && (isFixed(data, originalOf(data, stack.itemId)) || !stack.options.length))) return null;
   const tier = itemTier(data, db, stack.itemId, stack.step);
   const share = stepRange(data, stack.step);
   const sources = inventory.flatMap((source) => {
     const item = db.item.get(source.itemId);
-    if (!item || !source.identified || !salvageYield(data, db, source) || item.type !== unique.type
-      || !places(item).some((place) => places(unique).includes(place))) return [];
+    if (!item || !source.identified || !salvageYield(data, db, source) || item.type !== worn.type
+      || (!endgame && corrupted(source)) || !places(item).some((place) => places(worn).includes(place))) return [];
     const bonuses = source.options.flatMap(([option, value]): [number, number][] => {
       const family = data.families.find((f) => f.options.includes(option));
-      const most = family ? Math.min(value, dropRange(family, tier, share)[1]) : 0;
+      // Only an endgame unique takes an Essence's bonus, which no pool rolls (F_FuseValue).
+      const most = family && (endgame || family.weights.some(Boolean)) ? Math.min(value, dropRange(family, tier, share)[1]) : 0;
       return most ? [[option, most]] : [];
     });
     return bonuses.length ? [{ stack: source, bonuses }] : [];
   });
-  const slots = stack.refine >= 20 && stack.options.length ? [stack.options[0], stack.options[1]] : [stack.options[0]];
-  return { price: data.lockPrices[tier - 1], slots, sources };
+  const open = endgame ? (stack.refine >= 20 && stack.options.length ? [0, 1] : [0])
+    : stack.moved >= 0 ? [stack.moved] : stack.options.slice(0, 4).map((_, i) => i);
+  return { endgame, price: data.lockPrices[tier - 1] * (endgame ? 1 : data.move.locks),
+    dust: endgame ? 0 : tier * data.move.dust, places: open.map((place) => ({ place, held: stack.options[place] })),
+    sources };
 }
 
 /** How far a gear step's affix ranges lie from tier 5's to tier 6's, in % (db/gear_steps.yml). */

@@ -147,7 +147,9 @@ const toItemStack = (row: RowDataPacket): ItemStack => ({
   // Only the inventory table has a favorite column.
   favorite: Boolean(row.favorite),
   rental: row.expire_time !== 0,
-  locks: row.option_parm0,
+  // The two marks its first bonus's param keeps (F_ItemLocks and F_MovedBonus in crafting.txt).
+  locks: row.option_parm0 & 15,
+  moved: (row.option_parm0 >> 4) - 1,
 });
 
 // A listing with its seller's name and stall sign, in the columns toItemStack reads; consign has no equip, attribute,

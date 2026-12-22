@@ -1333,7 +1333,7 @@ test("crafting_ShouldSayWhatBlocksTheReforge_WhenTheCharacterIsntReady", async (
   assert.doesNotMatch(await card(105), /disabled>Re-forge to Emberfall/);
 });
 
-test("crafting_ShouldAskBeforeFusingAndSendIt_WhenGivenAFittingPiece", async () => {
+test("crafting_ShouldAskBeforeMovingABonusIntoAUniqueAndSendIt_WhenGivenAFittingPiece", async () => {
   const { get, post, signIn, store } = setup();
   const cookie = await signIn();
   store.characters = [{ ...CHARACTER, accountId: 2000000 }];
@@ -1344,16 +1344,43 @@ test("crafting_ShouldAskBeforeFusingAndSendIt_WhenGivenAFittingPiece", async () 
   assert.match(card, /action="\/crafting\/fuse"/);
   const bonus = `2503,${option},${option}:1 `;
   assert.ok(card.includes(`value="${bonus}"`), card.match(/<option value="2503[^>]*>/)?.[0]);
-  const fields = { char: "150000", slots: "4", item: "61503", uid: "78", bonus };
+  const fields = { char: "150000", slots: "4", item: "61503", uid: "78", options: "", to: "0", bonus };
   assert.match(await (await post("/crafting/fuse", fields, cookie)).text(), /The piece it comes from is gone for good/);
   assert.match(await (await post("/crafting/fuse", { ...fields, bonus: `2503,${option},${option}:9 `, confirm: "1" },
-    cookie)).text(), /That fusion isn&#39;t valid/);
+    cookie)).text(), /That move isn&#39;t valid/);
   // A second slot needs +20.
   assert.equal((await post("/crafting/fuse", { ...fields, to: "1", confirm: "1" }, cookie)).status, 400);
   assert.equal(store.requests.length, 0);
-  await post("/crafting/fuse", { ...fields, to: "0", confirm: "1" }, cookie);
+  await post("/crafting/fuse", { ...fields, confirm: "1" }, cookie);
   assert.deepEqual(store.requests.map((r) => [r.kind, r.arg]),
-    [["Fuse", `4,61503,78,0,${CRAFTING.lockPrices[4]},${bonus}`]]);
+    [["Fuse", `4,61503,78,0,0,0,${CRAFTING.lockPrices[4]},${bonus}`]]);
+});
+
+test("crafting_ShouldMoveABonusOverTheOnePicked_WhenGivenOrdinaryGear", async () => {
+  const { get, post, signIn, store } = setup();
+  const cookie = await signIn();
+  store.characters = [{ ...CHARACTER, accountId: 2000000 }];
+  const [first, second, third] = CRAFTING.families[0].options;
+  store.inventories.set(150000, [{ ...STACK, itemId: 2503, equip: 4, uniqueId: "78", options: [[first, 1], [second, 1]] },
+    { ...STACK, itemId: 2503, options: [[second, 1], [third, 1]] }]);
+  const card = await (await get("/crafting?gear=4&job=fuse", cookie)).text();
+  assert.match(card, /Bonus to replace/);
+  // Without the Shard Dust it takes, the button is off.
+  assert.match(card, /<button type="submit" disabled>Move it/);
+  const pick = (option: number) => `2503,${option},${second}:1 ${third}:1 `;
+  const fields = { char: "150000", slots: "4", item: "2503", uid: "78", options: `${first},1,${second},1`, to: "0",
+    bonus: pick(third), confirm: "1" };
+  assert.match(await (await post("/crafting/fuse", { ...fields, bonus: pick(second) }, cookie)).text(),
+    /The item already has that bonus/);
+  assert.match(await (await post("/crafting/fuse", { ...fields, options: `${first},2,${second},1` }, cookie)).text(),
+    /gear changed since the page was shown/);
+  assert.equal(store.requests.length, 0);
+  await post("/crafting/fuse", fields, cookie);
+  assert.deepEqual(store.requests.map((r) => [r.kind, r.arg]),
+    [["Fuse", `4,2503,78,0,${first},1,${CRAFTING.lockPrices[4] * CRAFTING.move.locks},${pick(third)}`]]);
+  // One sent before #229 had no bonus to replace, and still reads right.
+  store.requests[0].arg = `4,2503,78,0,300000,${pick(third)}`;
+  assert.match(await (await get("/crafting", cookie)).text(), /Move (?!Bonus undefined)[^<]* from the (?!item)/);
 });
 
 test("uniques_ShouldListCelestialOnesFirstAndNarrowBySearchTierAndClass_WhenSignedOut", async () => {
@@ -2057,7 +2084,7 @@ const CHARACTER = { charId: 150000, name: "Suyin", classId: 4010, baseLevel: 99,
   look: { sex: "F" as const, hair: 2, hairColor: 3, clothesColor: 1, riding: false, top: 1, middle: 0, bottom: 0 } };
 const STACK = { itemId: 909, amount: 1, equip: 0, identified: true, refine: 0, step: 0, broken: false,
   cards: [0, 0, 0, 0],
-  options: [] as [number, number][], uniqueId: "0", favorite: false, rental: false, locks: 0 };
+  options: [] as [number, number][], uniqueId: "0", favorite: false, rental: false, locks: 0, moved: -1 };
 
 test("characters_ShouldListOnlyTheAccountsCharacters_WhenSignedIn", async () => {
   const { get, signIn, store } = setup();

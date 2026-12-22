@@ -6,7 +6,7 @@ import {
 
 const STACK = { itemId: 909, amount: 1, equip: 0, identified: true, refine: 0, step: 0, broken: false,
   cards: [0, 0, 0, 0],
-  options: [] as [number, number][], uniqueId: "0", favorite: false, rental: false, locks: 0 };
+  options: [] as [number, number][], uniqueId: "0", favorite: false, rental: false, locks: 0, moved: -1 };
 const HALL: HallData = { ...loadHall(), bonuses: ["+# STR", "+#% ATK"],
   levels: [0, 1, 2, 3, 4].map(() => [[[0, 1]], [[1, 2], [0, 1]], [[1, 3]]]),
   materials: [[1002, 0, 5], [909, 4, 1], [938, 2, 25]], weekly: [909, 938],

@@ -5,7 +5,7 @@ import {
   materialIds, POOLS, poolShares, craftTrade, ownEffects, pullCost, refinedOption, refineGain, refinerGoods, refineTry,
   reviewGear, salvageAll, salvageYield, tierStones,
   type TradeKind,
-  type AffixFamily, type CraftChoices, type CraftingData, type EffectPart, type FuseChoices, type FuseSource,
+  type AffixFamily, type CraftChoices, type CraftingData, type EffectPart, type FuseChoices, type FusePlace, type FuseSource,
   type GearReview, reforgeReview, type ReforgeReview,
 } from "./crafting.ts";
 import { BANDS } from "./calc/benchmark.ts";
@@ -336,7 +336,8 @@ function itemPane(data: CraftingData, db: Database, stack: ItemStack, review: Ge
     <div class="row"><h4>Current bonuses</h4>${quality ? html`<span class="tag">Bonus quality: ${quality}</span>` : ""}
     </div>
     ${review.bonuses.length || review.corruption ? html`<ul class="bonus-list">${review.bonuses.map(({ option, value,
-      best }) => html`<li><span>${optionLine(data, db, review, option, value, source)}</span>${best === null ? ""
+      best }, i) => html`<li><span>${optionLine(data, db, review, option, value, source)}${i === stack.moved
+        ? html` <span class="muted">(moved in)</span>` : ""}</span>${best === null ? ""
         : html`<span class="muted">${count(value)} of up to ${count(best)}</span>${meter(value, best,
         `${count(value)} of the ${count(best)} a shard can roll`)}`}</li>`)}
       ${review.corruption ? html`<li class="down">${optionLine(data, db, review, ...review.corruption,
@@ -446,55 +447,65 @@ function reforgeJob(db: Database, stack: ItemStack, character: AccountCharacter,
     </form>`;
 }
 
-/** A fusion to send: which fusion slot of the worn `stack` takes which bonus of a carried item. */
-export interface FusePick { stack: ItemStack; to: number; source: FuseSource; bonus: [number, number] }
+/** A moved bonus to send: which place in the worn `stack` takes which bonus of a carried item. */
+export interface FusePick { stack: ItemStack; to: FusePlace; source: FuseSource; bonus: [number, number] }
 
-/** A bonus to fuse, as the fuse form's choices name it: the carried item, the bonus and all the item's bonuses. */
+/** A bonus to move, as the form's choices name it: the carried item, the bonus and all the item's bonuses. */
 export const fuseValue = (source: FuseSource, option: number) =>
   `${source.stack.itemId},${option},${entryBonuses(source.stack)}`;
 
-/** The hidden fields that name a worn unique for a fusion: its character, slots, item and unique ID. */
+/** The hidden fields that name the worn item a bonus goes into: its character, slots, item, unique ID and bonuses. */
 const fuseFields = (charId: number, stack: ItemStack) => html`<input type="hidden" name="char" value="${charId}">
   <input type="hidden" name="slots" value="${stack.equip}"><input type="hidden" name="item" value="${stack.itemId}">
-  <input type="hidden" name="uid" value="${stack.uniqueId}">`;
+  <input type="hidden" name="uid" value="${stack.uniqueId}"><input type="hidden" name="options"
+  value="${stack.options.flat().join(",")}">`;
 
-/** The fusion job: the bonuses carried gear could give an endgame unique, and the fusion slot once there are two. */
-function fuseJob(db: Database, stack: ItemStack, character: AccountCharacter, { price, slots, sources }: FuseChoices) {
+/** The job that moves a bonus in: the bonuses carried gear could give the item, and where one goes when there's a
+ * choice. */
+function fuseJob(data: CraftingData, db: Database, stack: ItemStack, character: AccountCharacter,
+  have: (id: number) => number, { endgame, price, dust, places, sources }: FuseChoices) {
   const id = `fuse-${stack.equip}`;
+  const about = endgame ? "It has room for a bonus of your choosing, and for a second at +20."
+    : "It can trade one of its bonuses for one of your choosing, and holds one moved bonus at a time.";
   if (!sources.length) {
-    return html`<p>It has room for a bonus of your choosing, and for a second at +20. The Artisan takes it from a
+    return html`<p>${about} The Artisan takes it from a
       rolled piece in ${character.name}'s bag that goes in the same slot.</p><p class="muted">Nothing
       ${character.name} carries fits: it takes an identified monster drop that has at least 1 bonus and isn't
-      refined, re-forged, carded or marked as a favorite.</p>`;
+      refined, re-forged, carded${endgame ? "" : ", corrupted"} or marked as a favorite.</p>`;
   }
   return html`<form method="post" action="/crafting/fuse" class="job">${fuseFields(character.charId, stack)}
-    <label for="${id}">Bonus to fuse</label><select id="${id}" name="bonus">${sources.map((source) =>
+    <p>${about}</p>
+    <label for="${id}">Bonus to move in</label><select id="${id}" name="bonus">${sources.map((source) =>
       html`<optgroup label="${itemName(db, source.stack.itemId)}">${source.bonuses.map(([option, value]) =>
         html`<option value="${fuseValue(source, option)}">${optionText(db, option, value)}</option>`)}</optgroup>`)}
     </select>
-    ${slots.length > 1 ? html`<label for="${id}-to">Fusion slot</label><select id="${id}-to" name="to">${slots.map(
-      (held, i) => html`<option value="${i}"${held ? "" : raw(" selected")}>${held
-        ? `Replace ${optionText(db, ...held)}` : "The empty one"}</option>`)}</select>` : ""}
-    ${reviewTable([["Target", wornName(db, stack)], ["Takes", "The piece the bonus comes from"],
+    ${places.length > 1 ? html`<label for="${id}-to">${endgame ? "Fusion slot" : "Bonus to replace"}</label>
+      <select id="${id}-to" name="to">${places.map(({ place, held }) => html`<option value="${place}"${held ? ""
+        : raw(" selected")}>${held ? `Replace ${optionText(db, ...held)}` : "The empty one"}</option>`)}</select>`
+      : html`<input type="hidden" name="to" value="${places[0].place}">`}
+    ${reviewTable([["Target", wornName(db, stack)], ["Takes", html`The piece the bonus comes from${dust
+      ? html`<ul class="spend">${spend(db, data.materials.dust, dust, have(data.materials.dust))}</ul>` : ""}`],
       ["Zeny", `${count(price)} zeny`], ["Chance", "Always works"],
-      ["Outcome", slots.length === 1 && slots[0] ? `The bonus replaces ${optionText(db, ...slots[0])}.`
-        : "The bonus goes into the unique. Refining doesn't raise it."]])}
-    <button type="submit">Fuse it</button></form>`;
+      ["Outcome", places.length === 1 && places[0].held ? `The bonus replaces ${optionText(db, ...places[0].held)}.`
+        : endgame ? "The bonus goes into the unique. Refining doesn't raise it."
+          : "The bonus replaces the one you pick."]])}
+    <button type="submit"${have(data.materials.dust) < dust ? raw(" disabled") : ""}>Move it</button></form>`;
 }
 
-/** The page that asks before a fusion, which destroys the carried item `pick` takes the bonus from. */
-export function fuseConfirmPage(db: Database, character: AccountCharacter, pick: FusePick, price: number) {
-  const { stack, to, source, bonus } = pick;
-  const held = stack.options[to];
-  return html`<div class="card"><h2>Fuse it into the ${itemName(db, stack.itemId)}?</h2>
+/** The page that asks before a bonus moves, which destroys the carried item `pick` takes it from. */
+export function fuseConfirmPage(db: Database, character: AccountCharacter, pick: FusePick,
+  { price, dust }: FuseChoices) {
+  const { stack, to: { place, held }, source, bonus } = pick;
+  return html`<div class="card"><h2>Move it into the ${itemName(db, stack.itemId)}?</h2>
     <p>${optionText(db, ...bonus)} goes into ${character.name}'s ${itemName(db, stack.itemId)} for ${count(price)}
-      zeny${held ? `, replacing ${optionText(db, ...held)}` : ""}. The piece it comes from is gone for good:</p>
+      zeny${dust ? ` and ${count(dust)} Shard Dust` : ""}${held
+        ? `, replacing ${optionText(db, ...held)}` : ""}. The piece it comes from is gone for good:</p>
     <ul><li>${itemName(db, source.stack.itemId)} (${source.stack.options.map(([option, value]) =>
       optionText(db, option, value)).join(", ")})</li></ul>
     <form method="post" action="/crafting/fuse" class="actions">${fuseFields(character.charId, stack)}
       <input type="hidden" name="bonus" value="${fuseValue(source, bonus[0])}"><input type="hidden" name="to"
-      value="${to}"><input type="hidden" name="confirm" value="1">
-      <button type="submit">Fuse it</button>
+      value="${place}"><input type="hidden" name="confirm" value="1">
+      <button type="submit">Move it</button>
       <a href="${benchLink(character.charId, stack, "fuse")}">Never mind</a></form></div>`;
 }
 
@@ -589,7 +600,7 @@ interface Job {
 }
 
 /** Every job the Artisan can do for a worn item now, with what's in the character's bag (`inventory`): each shard that
- * takes to it, a fusion, a refine, a re-forge and a card pull. */
+ * takes to it, a bonus moved in, a refine, a re-forge and a card pull. */
 function jobs(data: CraftingData, db: Database, stack: ItemStack, character: AccountCharacter, inventory: ItemStack[],
   have: (id: number) => number, review: GearReview, hallBonus: number, fails: number, forge: ForgeState): Job[] {
   const choices = craftChoices(data, db, stack, have);
@@ -597,8 +608,9 @@ function jobs(data: CraftingData, db: Database, stack: ItemStack, character: Acc
     icon: shard, pane: shardJob(data, db, stack, character, have, choices!, review, shard) }));
   const fuse = fuseChoices(data, db, stack, inventory);
   if (fuse) {
-    list.unshift({ key: "fuse", label: "Fuse a bonus into it", icon: data.materials.dust,
-      pane: fuseJob(db, stack, character, fuse) });
+    // An endgame unique's first job, since it takes bonuses no other way.
+    list.splice(fuse.endgame ? 0 : list.length, 0, { key: "fuse", label: "Move a bonus into it",
+      icon: data.materials.dust, pane: fuseJob(data, db, stack, character, have, fuse) });
   }
   const one = db.item.get(stack.itemId)?.refineable ? refineTry(data, stack.refine, false, hallBonus, fails) : null;
   if (one) {
@@ -721,7 +733,7 @@ function tabsCard(tabs: [string, string, unknown][], tab: string | null) {
  * What a crafting request asked for, as text: a trade (arg "<item>,<amount>", as craftTrade takes them), a unique
  * bought with Marks (arg "<item>,<price>"), a refine
  * (arg "<slots>,<item>,<level>,<seal>,<go>,<unique ID>", as F_WebRefine takes them), a re-forge (F_WebReforge), a
- * fusion (F_WebFuse), a card pull (F_WebPullCards), a salvage (F_WebSalvage, F_WebSalvageOne) or a shard spent on gear
+ * moved bonus (F_WebFuse), a card pull (F_WebPullCards), a salvage (F_WebSalvage, F_WebSalvageOne) or a shard spent on gear
  * (F_WebCraft).
  */
 function requestText(data: CraftingData, db: Database, request: WebRequest) {
@@ -734,9 +746,11 @@ function requestText(data: CraftingData, db: Database, request: WebRequest) {
       + `${lock >= 0 ? `, locking its ${ORDINALS[lock]} bonus` : ""}${added ? `, with ${added}` : ""}`;
   }
   if (request.kind === "Fuse") {
-    const [, unique, , , , item, option] = request.arg.split(",").map(Number);
+    const parts = request.arg.split(",").map(Number);
+    // Counted from the end, since requests from before #229 have no bonus to replace.
+    const [worn, item, option] = [parts[1], ...parts.slice(-3)];
     const value = Number(request.arg.match(new RegExp(`[, ]${option}:(\\d+) `))?.[1] ?? 0);
-    return `Fuse ${optionText(db, option, value)} from the ${itemName(db, item)} into the ${itemName(db, unique)}`;
+    return `Move ${optionText(db, option, value)} from the ${itemName(db, item)} into the ${itemName(db, worn)}`;
   }
   if (request.kind === "Salvage") {
     const [most, items, dust] = request.arg.split(",").map(Number);

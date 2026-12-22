@@ -46,6 +46,7 @@ class CraftingTests(unittest.TestCase):
         self.assertEqual(self.DATA['tradeUp'], {'line': [60001, 60002, 60003, 60005], 'cost': 4})
         self.assertEqual(self.DATA['tradeMost'], 30000)
         self.assertEqual(self.DATA['lockPrices'], [5000, 20000, 60000, 150000, 300000, 500000])
+        self.assertEqual(self.DATA['move'], {'locks': 2, 'dust': 50})
 
     def test_render_should_split_skill_options_between_skill_catalysts_when_given_the_crafting_scripts(self):
         families = {family['name']: family for family in self.DATA['families']}
@@ -136,6 +137,22 @@ class CraftingTests(unittest.TestCase):
             self.assertEqual(items[step['stone']], f"{step['name']} Tempering Stone")
             # Half the price is a whole number of stones.
             self.assertEqual(step['stones'] % 2, 0)
+
+    def test_item_marks_should_be_written_with_both_halves_when_the_first_bonus_is_rewritten(self):
+        # The first bonus's param holds the lock count and which bonus was moved in, so writing one has to keep the other.
+        text = (crafting.CUSTOM / 'crafting.txt').read_text(encoding='utf-8')
+        for name in ('F_CraftApply', 'F_Fuse'):
+            body = text[text.index(f'function\tscript\t{name}\t{{'):]
+            self.assertRegex(body[:body.index('\n}')], r'\.@locks \+ 16 \* \(')
+        store = (crafting.ROOT / 'portal/src/mariadb.ts').read_text(encoding='utf-8')
+        self.assertIn('locks: row.option_parm0 & 15,', store)
+        self.assertIn('moved: (row.option_parm0 >> 4) - 1,', store)
+
+    def test_fuse_value_should_take_the_tier_at_the_gear_step_when_called(self):
+        # Without the step, re-forged gear from the acts would be capped at the tier it had before.
+        text = (crafting.CUSTOM / 'crafting.txt').read_text(encoding='utf-8')
+        body = text[text.index('function\tscript\tF_FuseValue\t{'):]
+        self.assertIn('callfunc("F_ItemTier", getarg(0), getarg(3))', body[:body.index('\n}')])
 
     def test_reforge_should_change_the_item_where_its_worn_when_called(self):
         # An item that's never taken or made anew keeps its refine, cards, bonuses and unique ID.

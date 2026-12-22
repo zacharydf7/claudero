@@ -155,6 +155,8 @@ contradicts it, and then the decision rules pick the change.
   an effect that changes how a skill plays, and fusion slots instead of rolls.
 - **Fusion:** an endgame unique has one fusion slot, and a second at +20. Fusing consumes a rolled item of the same slot
   and copies one of its affixes, capped by the unique's tier budget. Fused affixes don't scale with refining.
+- **Moving a bonus (#229):** gear that rolls its own bonuses can trade one of them for a rolled item's in the same way,
+  one moved bonus per item, for zeny and Shard Dust.
 - **Existing copies** of uniques that change are converted by the simplest script that works, or replaced (rule 6).
 - **The 25 skill uniques that drop at level 99 stay** as Act 5 capstones for second-class skills.
 - **The 14 that drop at level 100 or above are rebuilt** as wave 1 uniques for third-class skills, keeping their names
