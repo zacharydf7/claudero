@@ -661,7 +661,7 @@ guild_hall,281,47,4	duplicate(HallDecor)	Forge Fire#hd011	4_BONFIRE
 guild_hall,284,43,4	duplicate(HallDecor)	Journeyman Smith#hd020	1_M_SMITH
 guild_hall,283,39,4	duplicate(HallDecor)	Weapon Chest#hd021	4_STEELBOX
 guild_hall,284,36,4	duplicate(HallDecor)	Master Smith#hd030	2_M_OLDBLSMITH
-guild_hall,284,32,4	duplicate(HallDecor)	Great Furnace#hd031	4_FIRERING
+guild_hall,284,32,4	duplicate(HallDecor)	Great Furnace#hd031	4_BONFIRE
 guild_hall,265,34,4	duplicate(HallDecor)	Masterwork Blade#hd040	4_ENERGY_YELLOW
 
 // The Alchemy Lab, in the east wing's south half
