@@ -397,7 +397,8 @@ function yourHunting(db: Database, monster: DbMonster, you: MonsterYou) {
   return html`<div class="card">
     <h2>Your hunting</h2>
     <p>${you.slain ? html`You've defeated <strong>${count(you.slain)}</strong>.` : "You haven't defeated one yet."}
-      Bestiary: ${you.tier}.</p>
+      Bestiary: ${you.tier}.${you.vows === null ? "" : html` Best in the
+      <a href="/guide/reckoning">Reckoning Ring</a>: ${you.vows} ${you.vows === 1 ? "vow" : "vows"} kept.`}</p>
     ${you.characters.length > 1 ? html`<nav class="journal-filters" aria-label="Character">${you.characters.map((ch) =>
       html`<a href="${monsterHref(monster.id, ch.charId, you.map)}"${ch.charId === charId
         ? raw(' class="here" aria-current="page"') : ""}>${ch.name}</a>`)}</nav>` : ""}

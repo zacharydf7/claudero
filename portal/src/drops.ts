@@ -128,6 +128,8 @@ export interface MonsterYou {
   /** Every kill counted, or the bestiary's count before the first one, and the account's bestiary tier of it. */
   slain: number;
   tier: string;
+  /** The most vows kept while beating it in the Reckoning Ring, or null when it hasn't fallen there. */
+  vows: number | null;
   characters: AccountCharacter[];
   character: AccountCharacter | null;
   /** The map the chances are for: one the monster spawns on, or null when it spawns on none. */
@@ -175,7 +177,8 @@ export function monsterYou(db: Database, monster: DbMonster, input: MonsterYouIn
     stars: map ? starBonus(journal, account, map) : 0, streak: map ? streakOn(map) : null,
     shrine: shrineLeft > 0 ? { percent: journal.stars.shrineDrop, left: shrineLeft } : null };
   return { record: input.record, slain: input.record.slain || (account.kills.get(monster.id) ?? 0),
-    tier: bestiary.tier, characters: input.characters, character, map, bonuses,
+    tier: bestiary.tier, vows: account.vows.get(monster.id) ?? null, characters: input.characters, character, map,
+    bonuses,
     rows: dropRows(db, monster, input.record, bonuses, journal.stars.cardLuckMax, journal.stars.dropCap),
     dropCap: journal.stars.dropCap, cardLuckMax: journal.stars.cardLuckMax };
 }

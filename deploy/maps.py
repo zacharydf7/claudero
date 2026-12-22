@@ -310,6 +310,9 @@ CLONES += [
     ("a4_crypt01", "nif_dun01", "Pale Crypt F1", None),
     ("a4_crypt02", "nif_dun02", "Pale Crypt F2", None),
 ]
+# The Reckoning Ring (npc/custom/reckoning.txt, #205): the round ruin an official instance fights its last boss in, for
+# fights with the bosses called back there, with the original's music. Last so that the maps before it keep their IDs.
+CLONES += [("a4_ring", "1@pop3", "The Reckoning Ring", None)]
 
 BEGIN = "// --- Custom maps, written by deploy/maps.py ---"
 END = "// --- End of custom maps ---"

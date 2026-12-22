@@ -1564,7 +1564,9 @@ test("databaseMonster_ShouldShowTheAccountsKillsChancesAndDrops_WhenSignedIn", a
     { key: "#Drop_1002", index: 909, value: 40 }, { key: "#DropX_1002", index: 909, value: 380000 },
     { key: "#CardLuck", index: 4001, value: 1000 }, { key: "#Loot_1002", index: 1201, value: 2 }]);
   store.characterArrayVars.set(150000, new Map([["DropFind", [0, 0, 0, 10]]]));
+  store.journals.set(2000000, { ...journalRecord([]), vows: new Map([[1002, 1]]) });
   const body = await (await get("/database/monsters/1002", await signIn())).text();
+  assert.match(body, /Best in the\s*<a href="\/guide\/reckoning">Reckoning Ring<\/a>: 1 vow kept\./);
   assert.match(body, /<h2>Your hunting<\/h2>\s*<p>You've defeated <strong>1,234<\/strong>\./);
   assert.match(body, /<a href="\/database\/monsters\/1002\?char=150001&amp;map=a1_rift3">Kestrel<\/a>/);
   assert.match(body, /Item Find from Suyin's gear: <strong>\+10%<\/strong>/);

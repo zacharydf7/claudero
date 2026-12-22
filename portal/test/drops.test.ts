@@ -90,7 +90,8 @@ const STREAK: Streak = { name: "Suyin", map: "a1_rift3", kills: 100, last: new D
 
 function youFor(askedMap: string | null) {
   return monsterYou(DB, MONSTER, { journal: JOURNAL, journalRecord: journalRecord([
-    { key: "#StarGot_a1_fild01", index: 0, value: 1 }, { key: "#BestKill", index: 1002, value: 30 }]),
+    { key: "#StarGot_a1_fild01", index: 0, value: 1 }, { key: "#BestKill", index: 1002, value: 30 },
+    { key: "#ReckonBest", index: 1002, value: 1 }]),
   record: monsterRecord(1002, []), streaks: [STREAK], characters: [SUYIN], character: SUYIN, dropFind: [],
   lootFind: 0, askedMap, shrineEnd: NOW + 600, nowSeconds: NOW });
 }
@@ -102,6 +103,7 @@ test("monsterYou_ShouldPickTheMapWhereDropsRiseMost_WhenNoMapIsAsked", () => {
     streak: null, shrine: { percent: 10, left: 600 } });
   assert.equal(you.slain, 30);
   assert.equal(you.tier, "Studied");
+  assert.equal(you.vows, 0);
 });
 
 test("monsterYou_ShouldCountTheCharactersStreak_WhenGivenItsMap", () => {

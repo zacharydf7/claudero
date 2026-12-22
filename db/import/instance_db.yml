@@ -253,3 +253,11 @@ Body:
       Map: a5_abbey
       X: 240
       Y: 90
+  - Id: 138
+    Name: The Reckoning Ring
+    TimeLimit: 0
+    IdleTimeOut: 300
+    Enter:
+      Map: a4_ring
+      X: 55
+      Y: 41

@@ -304,6 +304,7 @@ mechanic, event type or elite trait already listed here.
 | Listening Shore   | A chain of kills that wakes the sleepers in the sand                                                   | None                                                                         | None                                     | Captain Hark                                                |
 | Pale Crypt F1     | Six ledgers, each a gift with a price, three held at once                                              | None                                                                         | None                                     | The Black Broker                                            |
 | Pale Crypt F2     | Two pans the killed drop into: even pays, and the side that falls behind gets angry and sends for help | None                                                                         | None                                     | The False Chooser                                           |
+| Reckoning Ring    | The ground bursts where each player stood, and up to three vows the player swears before a boss fight  | None                                                                         | None                                     | Any third-class boss, called back one at a time             |
 
 **Already overused in Act 1**
 

@@ -374,7 +374,7 @@ export class MariaDbStore implements Store {
   async accountJournal(accountId: number): Promise<JournalRecord> {
     const [rows] = await this.pool.query<RowDataPacket[]>(
       "SELECT `key`, `index`, value FROM acc_reg_num WHERE account_id = ? AND (`key` IN ('#BestKill', '#BestFound', "
-      + "'#BestMastered') OR `key` LIKE '#BestDevoted\\_%' OR `key` LIKE '#Star%')", [accountId]);
+      + "'#BestMastered', '#ReckonBest') OR `key` LIKE '#BestDevoted\\_%' OR `key` LIKE '#Star%')", [accountId]);
     return journalRecord(rows.map((row) => ({ key: row.key, index: Number(row.index), value: Number(row.value) })));
   }
 

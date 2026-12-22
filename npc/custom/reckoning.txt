@@ -1,0 +1,449 @@
+//===== The Reckoning Ring ===================================
+//= Bosses on demand (#205, ENDGAME.md's Sanctum): a ruined ring in Lanternhold where a third class who has beaten the
+//= Valkyrie Queen calls back any third-class rare or field boss their account has killed, for twice what its gravestone
+//= asks (tombs.txt). Its home map's tricks stay at home (F_Boss, area_tools.txt), so every fight here has the ring's
+//= own: it remembers where each player stands, and a moment later the ground bursts there.
+//= Before a fight the player who calls it swears up to 3 of 6 vows, each a rule for everyone inside. The boss's own
+//= uniques drop more often for every vow still kept when it falls (.Odds). A broken vow only stops counting.
+//= With no vows a fight pays half as much for its materials as a gravestone, and with three, half again as much, so the
+//= gravestones and their maps stay worth hunting. $@ReckonOdds[<unit>] is the percent for a boss that's out, and
+//= loot.txt rolls with it.
+//= It's a run of its own beside the act instances (instances.txt), with their entrance (F_DeepOpen reads 'Map$ and
+//= 'State), but any number of fights: 'State is 1 during one and 0 between.
+//============================================================
+-	script	Reckoning	-1,{
+	end;
+
+OnInit:
+	// The bosses, by band.
+	setarray .Band$, "Emberfall", "The Glassfall", "The Tidefall", "Soulfall";
+	setarray .Mob, 31501, 31498, 31499, 31502, 31503,	// Ashwing, Slag Tusker, Emberweaver, Kindled Queen, Heartfire
+		31516, 31517, 31519, 31520, 31525,	// Glasshide Mammoth, Glassmaw, Old Stormfang, Glasstorm Serpent, the king
+		31539, 31540, 31542, 31543, 31548,	// Old Mudjaw, Drowned Banyan, Ironclaw, Keelbreaker, Gorgon Matriarch
+		31572, 31578, 31584, 31590, 31596;	// Thrice-Hanged Jack, Toll-Taker, Captain Hark, Broker, Chooser
+	.PerBand = 5;
+	.CostMult = 2;	// times the gravestone's cost
+	setarray .Vow$, "Thirst", "Frailty", "One Breath", "Haste", "Light", "Motion";
+	setarray .Rule$, "nobody uses an item", "it hits half again as hard", "nobody falls", "%d seconds to finish it",
+		"nobody leaves the lantern's light for 5 seconds", "nobody stands still for 5 seconds";
+	.MaxVows = 3;
+	setarray .Odds, 100, 150, 200, 300;	// percent of the uniques' chance, by vows kept
+	end;
+}
+
+// F_ReckonPrice <boss>, <item>, <amount>: sets the item and amount calling the boss back takes.
+function	script	F_ReckonPrice	{
+	set getarg(1), getelementofarray(getvariableofnpc(getd(".Cost" + getarg(0)), "TombSummon"), 0);
+	set getarg(2), getelementofarray(getvariableofnpc(getd(".Cost" + getarg(0)), "TombSummon"), 1)
+		* getvariableofnpc(.CostMult, "Reckoning");
+	return;
+}
+
+// F_ReckonHaste <boss>: the seconds the vow of Haste gives, by the boss's HP.
+function	script	F_ReckonHaste	{
+	return 30 + getmonsterinfo(getarg(0), MOB_MAXHP) / 15000;
+}
+
+// F_ReckonRule <vow>, <boss>: a vow's rule, as "Haste - 60 seconds to finish it".
+function	script	F_ReckonRule	{
+	return getelementofarray(getvariableofnpc(.Vow$, "Reckoning"), getarg(0)) + " - "
+		+ replacestr(getelementofarray(getvariableofnpc(.Rule$, "Reckoning"), getarg(0)), "%d",
+		callfunc("F_ReckonHaste", getarg(1)) + "");
+}
+
+// F_ReckonBreak <vow>: a vow of the fight going on is broken: it stops counting. Call it from an NPC in the ring.
+function	script	F_ReckonBreak	{
+	if (!('Vows & (1 << getarg(0))))
+		return;
+	'Vows -= 1 << getarg(0);
+	$@ReckonOdds['Boss] = getelementofarray(getvariableofnpc(.Odds, "Reckoning"), callfunc("F_BitCount", 'Vows));
+	instance_announce 0, "The vow of " + getelementofarray(getvariableofnpc(.Vow$, "Reckoning"), getarg(0))
+		+ " is broken. The fight goes on without it.", bc_map, 0xFF9966;
+	return;
+}
+
+// The Reckoner in Lanternhold, near the Turnkey.
+a4_camp,212,196,4	script	Reckoner	4_F_VALKYRIE,{
+	mes "[Reckoner]";
+	if (checkquest(90404) != 2 || !(eaclass() & EAJL_THIRD)) {
+		mes "I used to choose the dead. Now I only settle their accounts.";
+		mes "Come back as a third class who has beaten the Valkyrie Queen, and I'll have one for you.";
+		close;
+	}
+	mes "I used to choose the dead. Now I only settle their accounts.";
+	mes "Behind me is a ring. Name something dangerous you've already killed, pay for its passage, and I'll call it " +
+		"back to face you again.";
+	next;
+	switch (select("Enter the Reckoning Ring:How does it work?:Leave")) {
+	case 1:
+		callfunc "F_DeepEnter", "a4_ring", "The Reckoning Ring", "Reckoner";
+		end;
+	case 2:
+		callfunc "F_ReckonHelp", "Reckoner";
+	}
+	close;
+}
+
+// F_ReckonHelp "<speaker>": how the ring works.
+function	script	F_ReckonHelp	{
+	mes "[" + getarg(0) + "]";
+	mes "I can call back any rare monster or field boss of Emberfall, the Glassfall, the Tidefall and Soulfall that " +
+		"someone on your account has killed. It takes twice the materials its gravestone would.";
+	mes "It leaves its own tricks at home. The ring has one: it remembers where you stand. When the ground lights up " +
+		"under you, move.";
+	next;
+	mes "[" + getarg(0) + "]";
+	mes "Before you start, you can swear up to 3 vows. Each is a rule for everyone inside.";
+	mes "Keep one vow to the end, and the boss's own uniques drop half again as often. Keep two for twice as often, " +
+		"or three for three times as often. If you break one, it just stops counting. If anyone leaves during the " +
+		"fight, every vow breaks.";
+	return;
+}
+
+// The Reckoner in the ring: calls the bosses back, and sends players home.
+a4_ring,55,37,4	script	Reckoner#ring	4_F_VALKYRIE,{
+	mes "[Reckoner]";
+	if ('State) {
+		mes getmonsterinfo('Mob, MOB_NAME) + " is still standing."
+			+ ('Vows ? " These vows still hold:" : " No vows hold.");
+		for (.@v = 0; .@v < 6; .@v++)
+			if ('Vows & (1 << .@v))
+				mes "- " + callfunc("F_ReckonRule", .@v, 'Mob);
+		switch (select("Keep fighting:Go back to Lanternhold:Send it away")) {
+		case 2:
+			if ('Vows) {
+				clear;
+				mes "[Reckoner]";
+				mes "Leave now, and every vow is broken.";
+				if (select("Keep fighting:Go back to Lanternhold") == 1)
+					close;
+			}
+			callsub S_Leave;
+		case 3:
+			clear;
+			mes "[Reckoner]";
+			mes "Send it away for everyone inside? You won't get your materials back.";
+			if (select("Keep fighting:Send it away") == 2 && 'State)
+				donpcevent instance_npcname("Reckoning Lantern") + "::OnSentAway";
+		}
+		close;
+	}
+	mes "Who shall I call back?";
+	next;
+	switch (select("Call one back:How does it work?:Go back to Lanternhold:Not yet")) {
+	case 1:
+		callsub S_Call;
+		end;
+	case 2:
+		callfunc "F_ReckonHelp", "Reckoner";
+		close;
+	case 3:
+		callsub S_Leave;
+	}
+	close;
+
+S_Leave:
+	close2;
+	warp "a4_camp", 212, 193;
+	end;
+
+// S_Call: the boss, its vows and its price, then the fight.
+S_Call:
+	.@per = getvariableofnpc(.PerBand, "Reckoning");
+	for (.@i = 0; .@i < 20; .@i++) {
+		.@mobs[.@i] = getelementofarray(getvariableofnpc(.Mob, "Reckoning"), .@i);
+		if (#BestKill[.@mobs[.@i]])
+			.@known[.@i / .@per]++;
+	}
+	for (.@b = 0; .@b < 4; .@b++) {
+		if (.@known[.@b])
+			.@bandmenu$ += getelementofarray(getvariableofnpc(.Band$, "Reckoning"), .@b) + " (" + .@known[.@b] + " of "
+				+ .@per + ")";
+		.@bandmenu$ += ":";
+		.@any += .@known[.@b];
+	}
+	if (!.@any) {
+		mes "[Reckoner]";
+		mes "I can only call back what your account has already killed, and you haven't killed any of the ones I " +
+			"keep. Start with Emberfall's.";
+		close;
+	}
+	.@b = select(.@bandmenu$ + "Not yet") - 1;
+	if (.@b == 4)
+		close;
+	for (.@i = 0; .@i < .@per; .@i++) {
+		.@mob = .@mobs[.@b * .@per + .@i];
+		if (#BestKill[.@mob])
+			.@mobmenu$ += getmonsterinfo(.@mob, MOB_NAME) + " (level " + getmonsterinfo(.@mob, MOB_LV)
+				+ (#ReckonBest[.@mob] ? ", best " + (#ReckonBest[.@mob] - 1)
+				+ (#ReckonBest[.@mob] == 2 ? " vow" : " vows") : "") + ")";
+		.@mobmenu$ += ":";
+	}
+	.@i = select(.@mobmenu$ + "Not yet") - 1;
+	if (.@i == .@per)
+		close;
+	.@mob = .@mobs[.@b * .@per + .@i];
+	callfunc "F_ReckonPrice", .@mob, .@item, .@amount;
+	.@max = getvariableofnpc(.MaxVows, "Reckoning");
+	while (true) {
+		.@n = callfunc("F_BitCount", .@vows);
+		mes "[Reckoner]";
+		mes getmonsterinfo(.@mob, MOB_NAME) + ". It takes ^0000FF" + .@amount + " " + getitemname(.@item)
+			+ "^000000 (you have " + callfunc("F_Have", .@item) + ").";
+		mes "Vows: " + .@n + " of " + .@max + ". If you keep them to the end, the boss's own uniques drop at ^0000FF"
+			+ getelementofarray(getvariableofnpc(.Odds, "Reckoning"), .@n) + "%^000000 of their usual chance.";
+		.@vowmenu$ = "";
+		for (.@v = 0; .@v < 6; .@v++)
+			.@vowmenu$ += (.@vows & (1 << .@v) ? "^008800[Sworn]^000000 " : "") + callfunc("F_ReckonRule", .@v, .@mob)
+				+ ":";
+		.@v = select("Call it back:" + .@vowmenu$ + "Not yet") - 2;
+		if (.@v == 6)
+			close;
+		if (.@v < 0)
+			break;
+		clear;
+		if (.@n < .@max || .@vows & (1 << .@v))
+			.@vows ^= 1 << .@v;
+		else {
+			mes "[Reckoner]";
+			mes "Three vows are all I'll hold you to. Take one back first.";
+			next;
+		}
+	}
+	clear;
+	mes "[Reckoner]";
+	if ('State) {
+		mes "Someone was quicker. Fight!";
+		close;
+	}
+	if (callfunc("F_Have", .@item) < .@amount) {
+		mes "You don't have the " + .@amount + " " + getitemname(.@item) + " it takes, even counting your Kafra " +
+			"storage and lockers.";
+		close;
+	}
+	mes "So be it. Watch your feet.";
+	close2;
+	if ('State || callfunc("F_Have", .@item) < .@amount)
+		end;	// someone was quicker, or the materials went elsewhere meanwhile
+	callfunc "F_Take", .@item, .@amount;
+	'Mob = .@mob;
+	'Vows = .@vows;
+	'State = 1;
+	donpcevent instance_npcname("Reckoning Lantern") + "::OnBegin";
+	end;
+
+OnInstanceInit:
+	'Map$ = "a4_ring";
+	'State = 0;
+	end;
+}
+
+// The lantern in the middle of the ring, which runs the fight.
+a4_ring,55,60,4	script	Reckoning Lantern	4_NFWISP,{
+	dispbottom "It burns without oil. The ground around it is scorched with footprints.", 0xFFCC66;
+	end;
+
+OnInit:
+	.LanternX = 55;
+	.LanternY = 60;
+	.LanternRange = 9;
+	.Patience = 5;	// seconds outside the light, or in one spot, that break that vow
+	.StepEvery = 9;	// seconds between the ring's bursts
+	.StepWait = 2;	// seconds from the mark to the burst
+	.StepHurt = 20;	// percent of Max HP
+	.Marks = 6;	// the burst's markers, one for each player up to this many
+	end;
+
+OnBegin:
+	.@map$ = instance_mapname("a4_ring");
+	// The last boss's entry for loot.txt has done its work by now.
+	$@ReckonOdds['Boss] = 0;
+	monster .@map$, 55, 66, "--ja--", 'Mob, 1, instance_npcname("Reckoning Lantern") + "::OnFallen";
+	'Boss = $@mobid[0];
+	setunitdata 'Boss, UMOB_KILLEVENT, 1;	// the usual kill rewards, though it has an event of its own
+	$@ReckonOdds['Boss] = getelementofarray(getvariableofnpc(.Odds, "Reckoning"), callfunc("F_BitCount", 'Vows));
+	if ('Vows & 2) {
+		// A monster also deals its STR plus its level, which its ATK has to make up for (F_WayScale, waystones.txt).
+		getunitdata 'Boss, .@u;
+		.@base = .@u[UMOB_STR] + .@u[UMOB_LEVEL];
+		setunitdata 'Boss, UMOB_ATKMIN, min(65535, (.@base + .@u[UMOB_ATKMIN]) * 3 / 2 - .@base);
+		setunitdata 'Boss, UMOB_ATKMAX, min(65535, (.@base + .@u[UMOB_ATKMAX]) * 3 / 2 - .@base);
+		setunitdata 'Boss, UMOB_MATKMIN, min(65535, .@u[UMOB_MATKMIN] * 3 / 2);
+		setunitdata 'Boss, UMOB_MATKMAX, min(65535, .@u[UMOB_MATKMAX] * 3 / 2);
+	}
+	'Tick = 0;
+	'Fell = false;
+	'Start = gettimetick(2);
+	'Haste = callfunc("F_ReckonHaste", 'Mob);
+	'Inside = getmapunits(BL_PC, .@map$, .@aids);
+	for (.@i = 0; .@i < 'Inside; .@i++) {
+		attachrid .@aids[.@i];
+		@reckonout = 0;
+		@reckonstill = 0;
+		detachrid;
+	}
+	soundeffectall "earth_quake.wav", 0, .@map$;
+	specialeffect EF_DARKCASTING, AREA, strnpcinfo(0);
+	instance_announce 0, getmonsterinfo('Mob, MOB_NAME) + " is called back to the ring!", bc_map, 0xFFCC66;
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	if (!'State)
+		end;
+	'Tick++;
+	.@map$ = instance_mapname("a4_ring");
+	if (!unitexists('Boss))
+		goto OnFallen;	// its killer has a dialog open, which holds the event back
+	if ('Vows & 8 && gettimetick(2) - 'Start > 'Haste)
+		callfunc "F_ReckonBreak", 3;
+	callsub S_Watch;
+	.@phase = 'Tick % .StepEvery;
+	if (.@phase == .StepWait && 'Tick > .@phase) {
+		for (.@k = 0; .@k < 'Marked; .@k++) {
+			specialeffect EF_FIREPILLARBOMB, AREA, instance_npcname("#ringmark" + .@k);
+			callfunc "F_Burst", .@map$, 'MarkX[.@k], 'MarkY[.@k], 1, .StepHurt, "The ring remembered where you stood.";
+		}
+		'Marked = 0;
+	}
+	getmapunits BL_PC, .@map$, .@aids;
+	for (.@i = 0; .@i < getarraysize(.@aids); .@i++) {
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		getmapxy .@m$, .@x, .@y, BL_PC;
+		if (!Hp) {
+			detachrid;
+			continue;
+		}
+		if ('Vows & 1) {
+			// Renewed each second. It lifts by itself when the fight ends or the player leaves (OnFree).
+			setpcblock PCBLOCK_USEITEM, true;
+			deltimer "Reckoning Timers::OnFree";
+			addtimer 2500, "Reckoning Timers::OnFree";
+		}
+		if ('Vows & 16) {
+			@reckonout = distance(.@x, .@y, .LanternX, .LanternY) > .LanternRange ? @reckonout + 1 : 0;
+			if (@reckonout == 1)
+				dispbottom "You're out of the lantern's light. Get back!", 0xFF9966;
+			if (@reckonout > .Patience)	// it's 1 as soon as they step out
+				callfunc "F_ReckonBreak", 4;
+		}
+		if ('Vows & 32) {
+			@reckonstill = .@x == @reckonx && .@y == @reckony ? @reckonstill + 1 : 0;
+			if (@reckonstill == 2)
+				dispbottom "Keep moving!", 0xFF9966;
+			if (@reckonstill >= .Patience)
+				callfunc "F_ReckonBreak", 5;
+		}
+		@reckonx = .@x;
+		@reckony = .@y;
+		if (.@phase == 0 && 'Marked < .Marks) {
+			'MarkX['Marked] = .@x;
+			'MarkY['Marked] = .@y;
+			movenpc instance_npcname("#ringmark" + 'Marked), .@x, .@y;
+			specialeffect EF_LOCKON, AREA, instance_npcname("#ringmark" + 'Marked);
+			'Marked++;
+		}
+		detachrid;
+	}
+	initnpctimer;
+	end;
+
+// OnFallen: the boss is dead. An event held back by its killer's dialog may come after OnTimer1000 has dealt with it,
+// or even during the next fight.
+OnFallen:
+	if (!'State)
+		end;
+	if (unitexists('Boss)) {
+		getunitdata 'Boss, .@u;
+		if (.@u[UMOB_HP] > 0)
+			end;
+	}
+	callsub S_End;
+	callsub S_Watch;	// since the last tick
+	.@kept = callfunc("F_BitCount", 'Vows);
+	.@time = gettimetick(2) - 'Start;
+	instance_announce 0, getmonsterinfo('Mob, MOB_NAME) + " is settled in " + .@time + " seconds, with " + .@kept
+		+ (.@kept == 1 ? " vow" : " vows") + " kept.", bc_map, 0x99FF99;
+	logmes "Reckoning: " + 'Mob + ", " + .@kept + " vows kept (" + 'Vows + "), " + .@time + " s, "
+		+ getmapusers(instance_mapname("a4_ring")) + " inside";
+	getmapunits BL_PC, instance_mapname("a4_ring"), .@aids;
+	for (.@i = 0; .@i < getarraysize(.@aids); .@i++) {
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		if (#ReckonBest['Mob] <= .@kept)
+			#ReckonBest['Mob] = .@kept + 1;
+		if (.@kept == 3)
+			callfunc "F_AreaLegacy", "#ReckonLegacy", 1 << inarray(getvariableofnpc(.Mob, "Reckoning"), 'Mob), 100,
+				getmonsterinfo('Mob, MOB_NAME) + ", with three vows kept";
+		detachrid;
+	}
+	end;
+
+OnSentAway:
+	if (!'State)
+		end;
+	callsub S_End;
+	$@ReckonOdds['Boss] = 0;
+	instance_announce 0, "The ring falls quiet.", bc_map, 0xCCCCCC;
+	end;
+
+// S_Watch: breaks One Breath once somebody has fallen, and every vow once somebody has left, since they could rest and
+// come back.
+S_Watch:
+	if ('Fell)
+		callfunc "F_ReckonBreak", 2;
+	// getmapusers leaves out a player who is still loading the map.
+	.@inside = getmapunits(BL_PC, instance_mapname("a4_ring"));
+	if (.@inside < 'Inside && 'Vows) {
+		'Vows = 0;
+		$@ReckonOdds['Boss] = 100;
+		instance_announce 0, "Somebody left the ring, and every vow is broken.", bc_map, 0xFF9966;
+	}
+	'Inside = .@inside;
+	return;
+
+// S_End: the fight is over. Whatever the boss called goes with it.
+S_End:
+	'State = 0;
+	'Marked = 0;
+	stopnpctimer;
+	killmonster instance_mapname("a4_ring"), "All";
+	return;
+}
+
+// OnFree: the vow of Thirst no longer holds the attached player (OnTimer1000 above).
+-	script	Reckoning Timers	-1,{
+	end;
+
+OnFree:
+	setpcblock PCBLOCK_USEITEM, false;
+	end;
+
+OnPCDieEvent:
+	// Marked now, for the vow of One Breath: the boss may fall, or the player leave, before the next tick.
+	// A player who came in alone may have joined a party since.
+	.@id = instance_id(IM_CHAR);
+	if (instance_mapname("a4_ring", .@id) != strcharinfo(3))
+		.@id = instance_id(IM_PARTY);
+	if (instance_mapname("a4_ring", .@id) == strcharinfo(3))
+		setinstancevar 'Fell, true, .@id;
+	end;
+}
+
+// The ring's burst markers.
+a4_ring,55,60,0	script	#ringmark0	HIDDEN_NPC,{
+	end;
+}
+a4_ring,55,60,0	duplicate(#ringmark0)	#ringmark1	HIDDEN_NPC
+a4_ring,55,60,0	duplicate(#ringmark0)	#ringmark2	HIDDEN_NPC
+a4_ring,55,60,0	duplicate(#ringmark0)	#ringmark3	HIDDEN_NPC
+a4_ring,55,60,0	duplicate(#ringmark0)	#ringmark4	HIDDEN_NPC
+a4_ring,55,60,0	duplicate(#ringmark0)	#ringmark5	HIDDEN_NPC
+
+a4_ring	mapflag	noteleport
+a4_ring	mapflag	monster_noteleport
+a4_ring	mapflag	noreturn
+a4_ring	mapflag	nomemo
+a4_ring	mapflag	nosave	SavePoint
+a4_ring	mapflag	nobranch

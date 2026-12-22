@@ -415,3 +415,4 @@ a4_soul02
 a4_soul03
 a4_crypt01
 a4_crypt02
+a4_ring

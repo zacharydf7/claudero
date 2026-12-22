@@ -189,6 +189,8 @@ OnNPCKillEvent:
 		end;
 	.@mob = killedrid;	// the killer's, so read it before attaching anyone else
 	.@level = getmonsterinfo(.@mob, MOB_LV);
+	// The Reckoning Ring's vows change how often its bosses drop their own uniques (reckoning.txt).
+	.@vows = $@ReckonOdds[killedgid] ? $@ReckonOdds[killedgid] : 100;
 	// getunitdata returns nothing when it finds the monster, so check the cell it filled in instead.
 	getunitdata killedgid, .@unit;
 	.@x = .@unit[UMOB_X];
@@ -227,16 +229,17 @@ OnNPCKillEvent:
 		// pages (#119).
 		@DropMob = .@mob;
 		callsub S_Roll, .@mob, .@level, .@x, .@y, .@unit[UMOB_ELITE], .@unit[UMOB_ELITEMODS],
-			.@unit[UMOB_EXORCISED], .@unit[UMOB_DROPRATE], .@rare;
+			.@unit[UMOB_EXORCISED], .@unit[UMOB_DROPRATE], .@rare, .@vows;
 		@DropMob = 0;
 	}
 	attachrid .@aids[0];
 	end;
 
-// S_Roll <monster>, <level>, <x>, <y>, <elite>, <modifiers>, <exorcised>, <drop rate>, <rare>: rolls the kill's loot
-// for the attached player. <drop rate> is the percent of its chances the monster keeps (UMOB_DROPRATE: an Echo's 50,
-// #99), and <rare> the percent its rare loot keeps for an over-leveled party (F_OverLevel): every shard from the
+// S_Roll <monster>, <level>, <x>, <y>, <elite>, <modifiers>, <exorcised>, <drop rate>, <rare>, <vows>: rolls the kill's
+// loot for the attached player. <drop rate> is the percent of its chances the monster keeps (UMOB_DROPRATE: an Echo's
+// 50, #99), and <rare> the percent its rare loot keeps for an over-leveled party (F_OverLevel): every shard from the
 // Ascension Shard up, Warding Seals, the third-class areas' Tempering Stones, catalysts and Silver and Gold Keys.
+// <vows> is the percent of their chances it drops its own uniques at.
 S_Roll:
 	.@mob = getarg(0);
 	.@level = getarg(1);
@@ -246,6 +249,7 @@ S_Roll:
 	.@mods = getarg(5);
 	.@exorcised = getarg(6);
 	.@rare = getarg(8);
+	.@vows = getarg(9);
 	.@owner = getcharid(0);
 
 	// @setdroprate (npc/custom/commands.txt) and an elite's or minion's drop rate (percent) multiply every chance below,
@@ -298,7 +302,7 @@ S_Roll:
 	for (.@d = 0; .@d < $@MobDrop_count; .@d++) {
 		.@unique = $@MobDrop_item[.@d];
 		.@chance = $@MobDrop_rate[.@d] * .@boost / 100 * (100 + .@itemfind + .@bestdrop + .@dropbonus) / 100
-			* .@waymult;
+			* .@waymult * .@vows / 100;
 		if (!$@ScriptDrop[.@unique])
 			continue;
 		// The portal's monster pages (#119) count it on its drop list's row, as mob.cpp counts the list's other items:

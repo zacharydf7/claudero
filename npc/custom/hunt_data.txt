@@ -5325,13 +5325,13 @@ OnInit:
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1652), Memory Rift: Valkyrie Guild Dungeon (Act 3, power 1830), Memory Rift: Nogg Road Dungeon F2 (Act 3, power 1846).",
-		"Slag Tusker, 1.5%, in Emberfall Road (Act 1, power 2365).",
+		"Slag Tusker, 1.5%, in Emberfall Road (Act 1, power 2365), The Reckoning Ring (Act 4).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61505$,
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1652), Memory Rift: Valkyrie Guild Dungeon (Act 3, power 1830), Memory Rift: Nogg Road Dungeon F2 (Act 3, power 1846).",
-		"Emberweaver, 1.5%, in Emberfall Road (Act 1, power 2365).",
+		"Emberweaver, 1.5%, in Emberfall Road (Act 1, power 2365), The Reckoning Ring (Act 4).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61506$,
 		"Tier 5 Celestial unique",
@@ -5343,19 +5343,19 @@ OnInit:
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1652), Memory Rift: Valkyrie Guild Dungeon (Act 3, power 1830), Memory Rift: Nogg Road Dungeon F2 (Act 3, power 1846).",
-		"Ashwing, 1.4%, in Forgefall Crater (Act 1, power 2526).",
+		"Ashwing, 1.4%, in Forgefall Crater (Act 1, power 2526), The Reckoning Ring (Act 4).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61508$,
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1652), Memory Rift: Valkyrie Guild Dungeon (Act 3, power 1830), Memory Rift: Nogg Road Dungeon F2 (Act 3, power 1846).",
-		"Kindled Queen, 1.5%, in Emberfall Hollow (Act 1, power 2573).",
+		"Kindled Queen, 1.5%, in Emberfall Hollow (Act 1, power 2573), The Reckoning Ring (Act 4).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61509$,
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1652), Memory Rift: Valkyrie Guild Dungeon (Act 3, power 1830), Memory Rift: Nogg Road Dungeon F2 (Act 3, power 1846).",
-		"Heartfire, 1.5%, in Forgefall Crater (Act 1, power 2526).",
+		"Heartfire, 1.5%, in Forgefall Crater (Act 1, power 2526), The Reckoning Ring (Act 4).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61510$,
 		"Tier 5 Celestial unique",
@@ -5367,13 +5367,13 @@ OnInit:
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1652), Memory Rift: Valkyrie Guild Dungeon (Act 3, power 1830), Memory Rift: Nogg Road Dungeon F2 (Act 3, power 1846).",
-		"Glasshide Mammoth, 1.4%, in Glassrain Flats (Act 2, power 2680).",
+		"Glasshide Mammoth, 1.4%, in Glassrain Flats (Act 2, power 2680), The Reckoning Ring (Act 4).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61512$,
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1652), Memory Rift: Valkyrie Guild Dungeon (Act 3, power 1830), Memory Rift: Nogg Road Dungeon F2 (Act 3, power 1846).",
-		"Glassmaw, 1.5%, in Glassrain Flats (Act 2, power 2680).",
+		"Glassmaw, 1.5%, in Glassrain Flats (Act 2, power 2680), The Reckoning Ring (Act 4).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61513$,
 		"Tier 5 Celestial unique",
@@ -5385,41 +5385,41 @@ OnInit:
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1652), Memory Rift: Valkyrie Guild Dungeon (Act 3, power 1830), Memory Rift: Nogg Road Dungeon F2 (Act 3, power 1846).",
-		"Old Stormfang, 1.4%, in Glasstorm Wastes (Act 2, power 3516).",
+		"Old Stormfang, 1.4%, in Glasstorm Wastes (Act 2, power 3516), The Reckoning Ring (Act 4).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61515$,
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1652), Memory Rift: Valkyrie Guild Dungeon (Act 3, power 1830), Memory Rift: Nogg Road Dungeon F2 (Act 3, power 1846).",
-		"Glasstorm Serpent, 1.5%, in Glasstorm Wastes (Act 2, power 3516).",
+		"Glasstorm Serpent, 1.5%, in Glasstorm Wastes (Act 2, power 3516), The Reckoning Ring (Act 4).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61516$,
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1652), Memory Rift: Valkyrie Guild Dungeon (Act 3, power 1830), Memory Rift: Nogg Road Dungeon F2 (Act 3, power 1846).",
-		"The Sealed King, 1.5%, in The Sealed Tomb (Act 2, power 3204).",
+		"The Sealed King, 1.5%, in The Sealed Tomb (Act 2, power 3204), The Reckoning Ring (Act 4).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61517$,
 		"Tier 5 Celestial unique",
 		"Bangungot, 2%, in Bangungot Hospital.",
-		"The Toll-Taker, 1.5%, in Burdened Fields (Act 4, power 4007).";
+		"The Toll-Taker, 1.5%, in Burdened Fields (Act 4, power 4007), The Reckoning Ring (Act 4).";
 	setarray $@Hunt_61518$,
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1652), Memory Rift: Valkyrie Guild Dungeon (Act 3, power 1830), Memory Rift: Nogg Road Dungeon F2 (Act 3, power 1846).",
-		"Heartfire, 1.5%, in Forgefall Crater (Act 1, power 2526).",
+		"Heartfire, 1.5%, in Forgefall Crater (Act 1, power 2526), The Reckoning Ring (Act 4).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61519$,
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1652), Memory Rift: Valkyrie Guild Dungeon (Act 3, power 1830), Memory Rift: Nogg Road Dungeon F2 (Act 3, power 1846).",
-		"Heartfire, 1.5%, in Forgefall Crater (Act 1, power 2526).",
+		"Heartfire, 1.5%, in Forgefall Crater (Act 1, power 2526), The Reckoning Ring (Act 4).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61520$,
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1652), Memory Rift: Valkyrie Guild Dungeon (Act 3, power 1830), Memory Rift: Nogg Road Dungeon F2 (Act 3, power 1846).",
-		"Old Stormfang, 1.4%, in Glasstorm Wastes (Act 2, power 3516).",
+		"Old Stormfang, 1.4%, in Glasstorm Wastes (Act 2, power 3516), The Reckoning Ring (Act 4).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61521$,
 		"Tier 5 Celestial unique",
@@ -5443,8 +5443,8 @@ OnInit:
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1652), Memory Rift: Valkyrie Guild Dungeon (Act 3, power 1830), Memory Rift: Nogg Road Dungeon F2 (Act 3, power 1846).",
-		"Kindled Queen, 1.5%, in Emberfall Hollow (Act 1, power 2573).",
-		"The False Chooser, 1.5%, in Pale Crypt F2 (Act 4, power 4181).",
+		"Kindled Queen, 1.5%, in Emberfall Hollow (Act 1, power 2573), The Reckoning Ring (Act 4).",
+		"The False Chooser, 1.5%, in Pale Crypt F2 (Act 4, power 4181), The Reckoning Ring (Act 4).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61525$,
 		"Tier 5 Celestial unique",
@@ -5456,26 +5456,26 @@ OnInit:
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1652), Memory Rift: Valkyrie Guild Dungeon (Act 3, power 1830), Memory Rift: Nogg Road Dungeon F2 (Act 3, power 1846).",
-		"Glasstorm Serpent, 1.5%, in Glasstorm Wastes (Act 2, power 3516).",
+		"Glasstorm Serpent, 1.5%, in Glasstorm Wastes (Act 2, power 3516), The Reckoning Ring (Act 4).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61527$,
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1652), Memory Rift: Valkyrie Guild Dungeon (Act 3, power 1830), Memory Rift: Nogg Road Dungeon F2 (Act 3, power 1846).",
-		"Ashwing, 1.4%, in Forgefall Crater (Act 1, power 2526).",
+		"Ashwing, 1.4%, in Forgefall Crater (Act 1, power 2526), The Reckoning Ring (Act 4).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61528$,
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1652), Memory Rift: Valkyrie Guild Dungeon (Act 3, power 1830), Memory Rift: Nogg Road Dungeon F2 (Act 3, power 1846).",
-		"Glasshide Mammoth, 1.4%, in Glassrain Flats (Act 2, power 2680).",
+		"Glasshide Mammoth, 1.4%, in Glassrain Flats (Act 2, power 2680), The Reckoning Ring (Act 4).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61529$,
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1652), Memory Rift: Valkyrie Guild Dungeon (Act 3, power 1830), Memory Rift: Nogg Road Dungeon F2 (Act 3, power 1846).",
-		"Captain Hark, 1.5%, in Listening Shore (Act 4, power 3984).",
-		"Ashwing, 1.4%, in Forgefall Crater (Act 1, power 2526).",
+		"Captain Hark, 1.5%, in Listening Shore (Act 4, power 3984), The Reckoning Ring (Act 4).",
+		"Ashwing, 1.4%, in Forgefall Crater (Act 1, power 2526), The Reckoning Ring (Act 4).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61530$,
 		"Tier 5 Celestial unique",
@@ -5487,7 +5487,7 @@ OnInit:
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1652), Memory Rift: Valkyrie Guild Dungeon (Act 3, power 1830), Memory Rift: Nogg Road Dungeon F2 (Act 3, power 1846).",
-		"Heartfire, 1.5%, in Forgefall Crater (Act 1, power 2526).",
+		"Heartfire, 1.5%, in Forgefall Crater (Act 1, power 2526), The Reckoning Ring (Act 4).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61532$,
 		"Tier 5 Celestial unique",
@@ -5499,20 +5499,20 @@ OnInit:
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1652), Memory Rift: Valkyrie Guild Dungeon (Act 3, power 1830), Memory Rift: Nogg Road Dungeon F2 (Act 3, power 1846).",
-		"Captain Hark, 1.5%, in Listening Shore (Act 4, power 3984).",
+		"Captain Hark, 1.5%, in Listening Shore (Act 4, power 3984), The Reckoning Ring (Act 4).",
 		"Molten Hare, 0.1%, in Emberfall Road (Act 1, power 2365).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61534$,
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1652), Memory Rift: Valkyrie Guild Dungeon (Act 3, power 1830), Memory Rift: Nogg Road Dungeon F2 (Act 3, power 1846).",
-		"Slag Tusker, 1.5%, in Emberfall Road (Act 1, power 2365).",
+		"Slag Tusker, 1.5%, in Emberfall Road (Act 1, power 2365), The Reckoning Ring (Act 4).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61535$,
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1652), Memory Rift: Valkyrie Guild Dungeon (Act 3, power 1830), Memory Rift: Nogg Road Dungeon F2 (Act 3, power 1846).",
-		"Slag Tusker, 1.5%, in Emberfall Road (Act 1, power 2365).",
+		"Slag Tusker, 1.5%, in Emberfall Road (Act 1, power 2365), The Reckoning Ring (Act 4).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61536$,
 		"Tier 5 Celestial unique",
@@ -5530,7 +5530,7 @@ OnInit:
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1652), Memory Rift: Valkyrie Guild Dungeon (Act 3, power 1830), Memory Rift: Nogg Road Dungeon F2 (Act 3, power 1846).",
-		"Emberweaver, 1.5%, in Emberfall Road (Act 1, power 2365).",
+		"Emberweaver, 1.5%, in Emberfall Road (Act 1, power 2365), The Reckoning Ring (Act 4).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61539$,
 		"Tier 5 Celestial unique",
@@ -5542,20 +5542,20 @@ OnInit:
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1652), Memory Rift: Valkyrie Guild Dungeon (Act 3, power 1830), Memory Rift: Nogg Road Dungeon F2 (Act 3, power 1846).",
-		"Glassmaw, 1.5%, in Glassrain Flats (Act 2, power 2680).",
+		"Glassmaw, 1.5%, in Glassrain Flats (Act 2, power 2680), The Reckoning Ring (Act 4).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61541$,
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1652), Memory Rift: Valkyrie Guild Dungeon (Act 3, power 1830), Memory Rift: Nogg Road Dungeon F2 (Act 3, power 1846).",
-		"Old Stormfang, 1.4%, in Glasstorm Wastes (Act 2, power 3516).",
+		"Old Stormfang, 1.4%, in Glasstorm Wastes (Act 2, power 3516), The Reckoning Ring (Act 4).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61542$,
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1652), Memory Rift: Valkyrie Guild Dungeon (Act 3, power 1830), Memory Rift: Nogg Road Dungeon F2 (Act 3, power 1846).",
-		"Thrice-Hanged Jack, 1.5%, in Wakeful Heath (Act 4, power 3753).",
-		"Glasshide Mammoth, 1.4%, in Glassrain Flats (Act 2, power 2680).",
+		"Thrice-Hanged Jack, 1.5%, in Wakeful Heath (Act 4, power 3753), The Reckoning Ring (Act 4).",
+		"Glasshide Mammoth, 1.4%, in Glassrain Flats (Act 2, power 2680), The Reckoning Ring (Act 4).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61543$,
 		"Tier 3 Heroic unique",
@@ -5572,12 +5572,12 @@ OnInit:
 	setarray $@Hunt_61547$,
 		"Tier 5 Celestial unique",
 		"Amdarais, 2%, in Old Glast Heim.",
-		"The False Chooser, 1.5%, in Pale Crypt F2 (Act 4, power 4181).";
+		"The False Chooser, 1.5%, in Pale Crypt F2 (Act 4, power 4181), The Reckoning Ring (Act 4).";
 	setarray $@Hunt_61548$,
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1652), Memory Rift: Valkyrie Guild Dungeon (Act 3, power 1830), Memory Rift: Nogg Road Dungeon F2 (Act 3, power 1846).",
-		"Old Mudjaw, 1.4%, in Rotmire Mangrove (Act 3, power 3113).",
+		"Old Mudjaw, 1.4%, in Rotmire Mangrove (Act 3, power 3113), The Reckoning Ring (Act 4).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61549$,
 		"Tier 5 Celestial unique",
@@ -5589,26 +5589,26 @@ OnInit:
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1652), Memory Rift: Valkyrie Guild Dungeon (Act 3, power 1830), Memory Rift: Nogg Road Dungeon F2 (Act 3, power 1846).",
-		"The Toll-Taker, 1.5%, in Burdened Fields (Act 4, power 4007).",
+		"The Toll-Taker, 1.5%, in Burdened Fields (Act 4, power 4007), The Reckoning Ring (Act 4).",
 		"Mangrove Dryad, 0.1%, in Rotmire Mangrove (Act 3, power 3113).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61551$,
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1652), Memory Rift: Valkyrie Guild Dungeon (Act 3, power 1830), Memory Rift: Nogg Road Dungeon F2 (Act 3, power 1846).",
-		"Keelbreaker, 1.5%, in Stormtide Coast (Act 3, power 3118).",
+		"Keelbreaker, 1.5%, in Stormtide Coast (Act 3, power 3118), The Reckoning Ring (Act 4).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61552$,
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1652), Memory Rift: Valkyrie Guild Dungeon (Act 3, power 1830), Memory Rift: Nogg Road Dungeon F2 (Act 3, power 1846).",
-		"Keelbreaker, 1.5%, in Stormtide Coast (Act 3, power 3118).",
+		"Keelbreaker, 1.5%, in Stormtide Coast (Act 3, power 3118), The Reckoning Ring (Act 4).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61553$,
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1652), Memory Rift: Valkyrie Guild Dungeon (Act 3, power 1830), Memory Rift: Nogg Road Dungeon F2 (Act 3, power 1846).",
-		"Old Mudjaw, 1.4%, in Rotmire Mangrove (Act 3, power 3113).",
+		"Old Mudjaw, 1.4%, in Rotmire Mangrove (Act 3, power 3113), The Reckoning Ring (Act 4).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61554$,
 		"Tier 5 Celestial unique",
@@ -5626,26 +5626,26 @@ OnInit:
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1652), Memory Rift: Valkyrie Guild Dungeon (Act 3, power 1830), Memory Rift: Nogg Road Dungeon F2 (Act 3, power 1846).",
-		"Ironclaw, 1.4%, in Stormtide Coast (Act 3, power 3118).",
+		"Ironclaw, 1.4%, in Stormtide Coast (Act 3, power 3118), The Reckoning Ring (Act 4).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61557$,
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1652), Memory Rift: Valkyrie Guild Dungeon (Act 3, power 1830), Memory Rift: Nogg Road Dungeon F2 (Act 3, power 1846).",
-		"Drowned Banyan, 1.5%, in Rotmire Mangrove (Act 3, power 3113).",
+		"Drowned Banyan, 1.5%, in Rotmire Mangrove (Act 3, power 3113), The Reckoning Ring (Act 4).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61558$,
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1652), Memory Rift: Valkyrie Guild Dungeon (Act 3, power 1830), Memory Rift: Nogg Road Dungeon F2 (Act 3, power 1846).",
-		"Drowned Banyan, 1.5%, in Rotmire Mangrove (Act 3, power 3113).",
-		"The Black Broker, 1.5%, in Pale Crypt F1 (Act 4, power 4048).",
+		"Drowned Banyan, 1.5%, in Rotmire Mangrove (Act 3, power 3113), The Reckoning Ring (Act 4).",
+		"The Black Broker, 1.5%, in Pale Crypt F1 (Act 4, power 4048), The Reckoning Ring (Act 4).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61559$,
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1652), Memory Rift: Valkyrie Guild Dungeon (Act 3, power 1830), Memory Rift: Nogg Road Dungeon F2 (Act 3, power 1846).",
-		"Thrice-Hanged Jack, 1.5%, in Wakeful Heath (Act 4, power 3753).",
+		"Thrice-Hanged Jack, 1.5%, in Wakeful Heath (Act 4, power 3753), The Reckoning Ring (Act 4).",
 		"Stormcaller Squid, 0.1%, in Stormtide Coast (Act 3, power 3118).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61560$,
@@ -5658,14 +5658,14 @@ OnInit:
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1652), Memory Rift: Valkyrie Guild Dungeon (Act 3, power 1830), Memory Rift: Nogg Road Dungeon F2 (Act 3, power 1846).",
-		"The Black Broker, 1.5%, in Pale Crypt F1 (Act 4, power 4048).",
-		"Ironclaw, 1.4%, in Stormtide Coast (Act 3, power 3118).",
+		"The Black Broker, 1.5%, in Pale Crypt F1 (Act 4, power 4048), The Reckoning Ring (Act 4).",
+		"Ironclaw, 1.4%, in Stormtide Coast (Act 3, power 3118), The Reckoning Ring (Act 4).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61562$,
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1652), Memory Rift: Valkyrie Guild Dungeon (Act 3, power 1830), Memory Rift: Nogg Road Dungeon F2 (Act 3, power 1846).",
-		"Old Mudjaw, 1.4%, in Rotmire Mangrove (Act 3, power 3113).",
+		"Old Mudjaw, 1.4%, in Rotmire Mangrove (Act 3, power 3113), The Reckoning Ring (Act 4).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61563$,
 		"Tier 5 Celestial unique",
@@ -5683,11 +5683,11 @@ OnInit:
 		"Tier 5 Celestial unique",
 		"Any monster of level 105 and up.",
 		"Easiest: Memory Rift: Fortu Luna (Act 2, power 1652), Memory Rift: Valkyrie Guild Dungeon (Act 3, power 1830), Memory Rift: Nogg Road Dungeon F2 (Act 3, power 1846).",
-		"Ironclaw, 1.4%, in Stormtide Coast (Act 3, power 3118).",
+		"Ironclaw, 1.4%, in Stormtide Coast (Act 3, power 3118), The Reckoning Ring (Act 4).",
 		"Also in the Cash Shop for 525 Marks.";
 	setarray $@Hunt_61566$,
 		"Tier 5 Celestial unique",
-		"The Gorgon Matriarch, 1.5%, in The Coral Sanctum (Act 3, power 3668).";
+		"The Gorgon Matriarch, 1.5%, in The Coral Sanctum (Act 3, power 3668), The Reckoning Ring (Act 4).";
 	setarray $@Hunt_61567$,
 		"Tier 5 Celestial unique",
 		"Buwaya, 2%, in Buwaya Cave.";
@@ -5724,19 +5724,19 @@ OnInit:
 		"The Hangman, 1.5%, in Hangman's Grove (Act 1, power 581).";
 	setarray $@Hunt_61578$,
 		"Tier 5 Celestial unique",
-		"Thrice-Hanged Jack, 1.5%, in Wakeful Heath (Act 4, power 3753).";
+		"Thrice-Hanged Jack, 1.5%, in Wakeful Heath (Act 4, power 3753), The Reckoning Ring (Act 4).";
 	setarray $@Hunt_61579$,
 		"Tier 5 Celestial unique",
-		"The Toll-Taker, 1.5%, in Burdened Fields (Act 4, power 4007).";
+		"The Toll-Taker, 1.5%, in Burdened Fields (Act 4, power 4007), The Reckoning Ring (Act 4).";
 	setarray $@Hunt_61580$,
 		"Tier 5 Celestial unique",
-		"Captain Hark, 1.5%, in Listening Shore (Act 4, power 3984).";
+		"Captain Hark, 1.5%, in Listening Shore (Act 4, power 3984), The Reckoning Ring (Act 4).";
 	setarray $@Hunt_61581$,
 		"Tier 5 Celestial unique",
-		"The Black Broker, 1.5%, in Pale Crypt F1 (Act 4, power 4048).";
+		"The Black Broker, 1.5%, in Pale Crypt F1 (Act 4, power 4048), The Reckoning Ring (Act 4).";
 	setarray $@Hunt_61582$,
 		"Tier 5 Celestial unique",
-		"The False Chooser, 1.5%, in Pale Crypt F2 (Act 4, power 4181).";
+		"The False Chooser, 1.5%, in Pale Crypt F2 (Act 4, power 4181), The Reckoning Ring (Act 4).";
 	setarray $@Hunt_61583$,
 		"Tier 5 Celestial unique",
 		"Celine Kimi, 2%, in the Horror Toy Factory.";
@@ -6575,22 +6575,22 @@ OnInit:
 		"Molten Hare, 0.1%, in Emberfall Road (Act 1, power 2365).";
 	setarray $@Hunt_63182$,
 		"Card",
-		"Slag Tusker, 0.5%, in Emberfall Road (Act 1, power 2365).";
+		"Slag Tusker, 0.5%, in Emberfall Road (Act 1, power 2365), The Reckoning Ring (Act 4).";
 	setarray $@Hunt_63183$,
 		"Card",
-		"Emberweaver, 0.5%, in Emberfall Road (Act 1, power 2365).";
+		"Emberweaver, 0.5%, in Emberfall Road (Act 1, power 2365), The Reckoning Ring (Act 4).";
 	setarray $@Hunt_63184$,
 		"Card",
 		"Cinderdrop, 0.1%, in Emberfall Hollow (Act 1, power 2573).";
 	setarray $@Hunt_63185$,
 		"Card",
-		"Ashwing, 0.1%, in Forgefall Crater (Act 1, power 2526).";
+		"Ashwing, 0.1%, in Forgefall Crater (Act 1, power 2526), The Reckoning Ring (Act 4).";
 	setarray $@Hunt_63186$,
 		"Card",
-		"Kindled Queen, 0.5%, in Emberfall Hollow (Act 1, power 2573).";
+		"Kindled Queen, 0.5%, in Emberfall Hollow (Act 1, power 2573), The Reckoning Ring (Act 4).";
 	setarray $@Hunt_63187$,
 		"Card",
-		"Heartfire, 0.5%, in Forgefall Crater (Act 1, power 2526).";
+		"Heartfire, 0.5%, in Forgefall Crater (Act 1, power 2526), The Reckoning Ring (Act 4).";
 	setarray $@Hunt_63188$,
 		"Card",
 		"Glassback Crawler, 0.1%, in Glassrain Flats (Act 2, power 2680).";
@@ -6626,19 +6626,19 @@ OnInit:
 		"Sunfire Scarab, 0.1%, in Glassrain Flats (Act 2, power 2680).";
 	setarray $@Hunt_63199$,
 		"Card",
-		"Glasshide Mammoth, 0.1%, in Glassrain Flats (Act 2, power 2680).";
+		"Glasshide Mammoth, 0.1%, in Glassrain Flats (Act 2, power 2680), The Reckoning Ring (Act 4).";
 	setarray $@Hunt_63200$,
 		"Card",
-		"Glassmaw, 0.5%, in Glassrain Flats (Act 2, power 2680).";
+		"Glassmaw, 0.5%, in Glassrain Flats (Act 2, power 2680), The Reckoning Ring (Act 4).";
 	setarray $@Hunt_63201$,
 		"Card",
 		"Squall Wisp, 0.1%, in Glasstorm Wastes (Act 2, power 3516).";
 	setarray $@Hunt_63202$,
 		"Card",
-		"Old Stormfang, 0.1%, in Glasstorm Wastes (Act 2, power 3516).";
+		"Old Stormfang, 0.1%, in Glasstorm Wastes (Act 2, power 3516), The Reckoning Ring (Act 4).";
 	setarray $@Hunt_63203$,
 		"Card",
-		"Glasstorm Serpent, 0.5%, in Glasstorm Wastes (Act 2, power 3516).";
+		"Glasstorm Serpent, 0.5%, in Glasstorm Wastes (Act 2, power 3516), The Reckoning Ring (Act 4).";
 	setarray $@Hunt_63204$,
 		"Card",
 		"Woken Legionnaire, 0.1%, in The Sealed Tomb (Act 2, power 3204).";
@@ -6653,7 +6653,7 @@ OnInit:
 		"Obsidian Sentinel, 0.1%, in The Sealed Tomb (Act 2, power 3204).";
 	setarray $@Hunt_63208$,
 		"Card",
-		"The Sealed King, 0.5%, in The Sealed Tomb (Act 2, power 3204).";
+		"The Sealed King, 0.5%, in The Sealed Tomb (Act 2, power 3204), The Reckoning Ring (Act 4).";
 	setarray $@Hunt_63209$,
 		"Card",
 		"Mire Nepenthes, 0.1%, in Rotmire Mangrove (Act 3, power 3113).";
@@ -6698,19 +6698,19 @@ OnInit:
 		"Mangrove Dryad, 0.1%, in Rotmire Mangrove (Act 3, power 3113).";
 	setarray $@Hunt_63223$,
 		"Card",
-		"Old Mudjaw, 0.1%, in Rotmire Mangrove (Act 3, power 3113).";
+		"Old Mudjaw, 0.1%, in Rotmire Mangrove (Act 3, power 3113), The Reckoning Ring (Act 4).";
 	setarray $@Hunt_63224$,
 		"Card",
-		"Drowned Banyan, 0.5%, in Rotmire Mangrove (Act 3, power 3113).";
+		"Drowned Banyan, 0.5%, in Rotmire Mangrove (Act 3, power 3113), The Reckoning Ring (Act 4).";
 	setarray $@Hunt_63225$,
 		"Card",
 		"Stormcaller Squid, 0.1%, in Stormtide Coast (Act 3, power 3118).";
 	setarray $@Hunt_63226$,
 		"Card",
-		"Ironclaw, 0.1%, in Stormtide Coast (Act 3, power 3118).";
+		"Ironclaw, 0.1%, in Stormtide Coast (Act 3, power 3118), The Reckoning Ring (Act 4).";
 	setarray $@Hunt_63227$,
 		"Card",
-		"Keelbreaker, 0.5%, in Stormtide Coast (Act 3, power 3118).";
+		"Keelbreaker, 0.5%, in Stormtide Coast (Act 3, power 3118), The Reckoning Ring (Act 4).";
 	setarray $@Hunt_63228$,
 		"Card",
 		"Drowned Templar, 0.1%, in The Coral Sanctum (Act 3, power 3668).";
@@ -6725,7 +6725,7 @@ OnInit:
 		"Coral Colossus, 0.1%, in The Coral Sanctum (Act 3, power 3668).";
 	setarray $@Hunt_63232$,
 		"Card",
-		"The Gorgon Matriarch, 0.5%, in The Coral Sanctum (Act 3, power 3668).";
+		"The Gorgon Matriarch, 0.5%, in The Coral Sanctum (Act 3, power 3668), The Reckoning Ring (Act 4).";
 	setarray $@Hunt_63234$,
 		"Card",
 		"Poacher Trapper, 0.1%, in Wolfrun Hills (Act 1, power 417).";
@@ -6788,7 +6788,7 @@ OnInit:
 		"Heath Hexer, 0.1%, in Wakeful Heath (Act 4, power 3753).";
 	setarray $@Hunt_63254$,
 		"Card",
-		"Thrice-Hanged Jack, 0.5%, in Wakeful Heath (Act 4, power 3753).";
+		"Thrice-Hanged Jack, 0.5%, in Wakeful Heath (Act 4, power 3753), The Reckoning Ring (Act 4).";
 	setarray $@Hunt_63255$,
 		"Card",
 		"Clinging Shade, 0.1%, in Burdened Fields (Act 4, power 4007).";
@@ -6806,7 +6806,7 @@ OnInit:
 		"Pale Keener, 0.1%, in Burdened Fields (Act 4, power 4007).";
 	setarray $@Hunt_63260$,
 		"Card",
-		"The Toll-Taker, 0.5%, in Burdened Fields (Act 4, power 4007).";
+		"The Toll-Taker, 0.5%, in Burdened Fields (Act 4, power 4007), The Reckoning Ring (Act 4).";
 	setarray $@Hunt_63261$,
 		"Card",
 		"Sandsworn Blade, 0.1%, in Listening Shore (Act 4, power 3984).";
@@ -6824,7 +6824,7 @@ OnInit:
 		"Breaker Brute, 0.1%, in Listening Shore (Act 4, power 3984).";
 	setarray $@Hunt_63266$,
 		"Card",
-		"Captain Hark, 0.5%, in Listening Shore (Act 4, power 3984).";
+		"Captain Hark, 0.5%, in Listening Shore (Act 4, power 3984), The Reckoning Ring (Act 4).";
 	setarray $@Hunt_63267$,
 		"Card",
 		"Burning Debt, 0.1%, in Pale Crypt F1 (Act 4, power 4048).";
@@ -6842,7 +6842,7 @@ OnInit:
 		"Headless Usher, 0.1%, in Pale Crypt F1 (Act 4, power 4048).";
 	setarray $@Hunt_63272$,
 		"Card",
-		"The Black Broker, 0.5%, in Pale Crypt F1 (Act 4, power 4048).";
+		"The Black Broker, 0.5%, in Pale Crypt F1 (Act 4, power 4048), The Reckoning Ring (Act 4).";
 	setarray $@Hunt_63273$,
 		"Card",
 		"Pardoned Pilgrim, 0.1%, in Pale Crypt F2 (Act 4, power 4181).";
@@ -6860,7 +6860,7 @@ OnInit:
 		"Condemned Butcher, 0.1%, in Pale Crypt F2 (Act 4, power 4181).";
 	setarray $@Hunt_63278$,
 		"Card",
-		"The False Chooser, 0.5%, in Pale Crypt F2 (Act 4, power 4181).";
+		"The False Chooser, 0.5%, in Pale Crypt F2 (Act 4, power 4181), The Reckoning Ring (Act 4).";
 	setarray $@Hunt_63786$,
 		"Card",
 		"Withered Willow, 0.1%, in Haunted Woods (Act 1, power 565), Hangman's Grove (Act 1, power 581).";

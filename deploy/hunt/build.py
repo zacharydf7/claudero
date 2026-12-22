@@ -169,6 +169,12 @@ def place_finder():
     return place
 
 
+def ring_bosses():
+    """The bosses the Reckoning Ring calls back, from npc/custom/reckoning.txt."""
+    script = (ROOT / 'npc/custom/reckoning.txt').read_text(encoding='utf-8')
+    return [int(n) for n in re.findall(r'\b31\d{3}\b', re.search(r'setarray \.Mob, (.*?);', script, re.S)[1])]
+
+
 def roll_maps(regulars, low, high):
     """The maps in regulars ({map: [(monster level, amount)]}) where at least MAP_SHARE of the monsters are of a level
     from low to high."""
@@ -202,6 +208,8 @@ def main():
                 mob_maps[mob_id].append(map_name)
     for mob_id, (map_name, _) in INSTANCE_MOBS.items():
         mob_maps[mob_id].append(map_name)
+    for mob_id in ring_bosses():
+        mob_maps[mob_id].append('a4_ring')
     place = place_finder()
 
     def easiest(map_names):

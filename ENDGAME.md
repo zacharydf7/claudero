@@ -416,6 +416,10 @@ without being expensive.
 
 ### The Sanctum (bosses on demand)
 
+Its first version is the Reckoning Ring (npc/custom/reckoning.txt, #205): any third-class boss the account has killed,
+for twice its gravestone's materials, with up to three vows that raise its uniques' chance. It has no Sigils, no phases
+and no gauntlets, and it doesn't call back the official MVPs. The rest of this section is still only a plan.
+
 A boss arena instance (a few arena maps from the rifts or WoE castles), opened with a **Sigil**.
 
 - **Sigils.** A Sigil of a given MVP is crafted from five Sigil Fragments plus one official item that monsters on

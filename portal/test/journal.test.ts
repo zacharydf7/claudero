@@ -38,9 +38,11 @@ test("journalRecord_ShouldFileEachVariable_WhenGivenEveryKind", () => {
     { key: "#BestMastered", index: 0, value: 1002 }, { key: "#BestMastered", index: 4, value: 1031 },
     { key: "#BestDevoted_a1_fild01", index: 0, value: 2 }, { key: "#StarKill_a1_fild01", index: 0, value: 500 },
     { key: "#StarElite_a1_fild01", index: 0, value: 3 }, { key: "#StarChest_a1_fild01", index: 0, value: 1 },
-    { key: "#StarGot_a1_fild01", index: 0, value: 0b101 }, { key: "#StarRegions", index: 0, value: 0b10 }]);
+    { key: "#StarGot_a1_fild01", index: 0, value: 0b101 }, { key: "#StarRegions", index: 0, value: 0b10 },
+    { key: "#ReckonBest", index: 31596, value: 3 }]);
   assert.deepEqual(record, { kills: new Map([[1002, 30]]), found: 7, mastered: 5, devoted: new Map([["a1_fild01", 2]]),
-    stars: new Map([["a1_fild01", { kills: 500, elites: 3, chests: 1, got: 0b101 }]]), regions: 0b10 });
+    stars: new Map([["a1_fild01", { kills: 500, elites: 3, chests: 1, got: 0b101 }]]), regions: 0b10,
+    vows: new Map([[31596, 2]]) });
 });
 
 test("mapStars_ShouldCountProgressTowardEachStar_WhenGivenTheAccountsRecords", () => {

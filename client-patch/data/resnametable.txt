@@ -4081,4 +4081,8 @@ a4_crypt01.gnd#nif_dun01.gnd#
 a4_crypt02.gat#nif_dun02.gat#
 a4_crypt02.gnd#nif_dun02.gnd#
 유저인터페이스\map\a4_crypt02.bmp#유저인터페이스\map\nif_dun02.bmp#
+a4_ring.rsw#1@pop3.rsw#
+a4_ring.gat#1@pop3.gat#
+a4_ring.gnd#1@pop3.gnd#
+유저인터페이스\map\a4_ring.bmp#유저인터페이스\map\1@pop3.bmp#
 // --- End of custom maps ---

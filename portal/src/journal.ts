@@ -121,6 +121,8 @@ export interface JournalRecord {
   stars: Map<string, StarProgress>;
   /** A bit per region mastered (#StarRegions). */
   regions: number;
+  /** The most vows kept while beating each boss in the Reckoning Ring, by monster id (#ReckonBest, which counts from 1). */
+  vows: Map<number, number>;
 }
 
 /** An account variable's row in acc_reg_num. */
@@ -135,10 +137,11 @@ const STAR_FIELDS = { Kill: "kills", Elite: "elites", Chest: "chests", Got: "got
 /** The record the account's bestiary and Map Stars variables make up. */
 export function journalRecord(variables: AccountVariable[]): JournalRecord {
   const record: JournalRecord = { kills: new Map(), found: 0, mastered: 0, devoted: new Map(), stars: new Map(),
-    regions: 0 };
+    regions: 0, vows: new Map() };
   for (const { key, index, value } of variables) {
     const star = /^#Star(Kill|Elite|Chest|Got)_(.+)$/.exec(key);
     if (key === "#BestKill") record.kills.set(index, value);
+    else if (key === "#ReckonBest") record.vows.set(index, value - 1);
     else if (key === "#BestFound") record.found = value;
     // The game counts #BestMastered's size: its last index plus one.
     else if (key === "#BestMastered") record.mastered = Math.max(record.mastered, index + 1);

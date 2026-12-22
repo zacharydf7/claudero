@@ -39472,9 +39472,15 @@
        "name": "Emberfall Road",
        "act": 1,
        "power": 2365
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -39551,9 +39557,15 @@
        "name": "Emberfall Road",
        "act": 1,
        "power": 2365
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -39709,9 +39721,15 @@
        "name": "Forgefall Crater",
        "act": 1,
        "power": 2526
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -39788,9 +39806,15 @@
        "name": "Emberfall Hollow",
        "act": 1,
        "power": 2573
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -39867,9 +39891,15 @@
        "name": "Forgefall Crater",
        "act": 1,
        "power": 2526
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -40025,9 +40055,15 @@
        "name": "Glassrain Flats",
        "act": 2,
        "power": 2680
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -40104,9 +40140,15 @@
        "name": "Glassrain Flats",
        "act": 2,
        "power": 2680
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -40262,9 +40304,15 @@
        "name": "Glasstorm Wastes",
        "act": 2,
        "power": 3516
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -40341,9 +40389,15 @@
        "name": "Glasstorm Wastes",
        "act": 2,
        "power": 3516
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -40420,9 +40474,15 @@
        "name": "The Sealed Tomb",
        "act": 2,
        "power": 3204
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -40458,9 +40518,15 @@
        "name": "Burdened Fields",
        "act": 4,
        "power": 4007
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -40537,9 +40603,15 @@
        "name": "Forgefall Crater",
        "act": 1,
        "power": 2526
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -40616,9 +40688,15 @@
        "name": "Forgefall Crater",
        "act": 1,
        "power": 2526
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -40695,9 +40773,15 @@
        "name": "Glasstorm Wastes",
        "act": 2,
        "power": 3516
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -41011,9 +41095,15 @@
        "name": "Emberfall Hollow",
        "act": 1,
        "power": 2573
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     },
     {
      "name": "The False Chooser",
@@ -41026,9 +41116,15 @@
        "name": "Pale Crypt F2",
        "act": 4,
        "power": 4181
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -41184,9 +41280,15 @@
        "name": "Glasstorm Wastes",
        "act": 2,
        "power": 3516
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -41263,9 +41365,15 @@
        "name": "Forgefall Crater",
        "act": 1,
        "power": 2526
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -41342,9 +41450,15 @@
        "name": "Glassrain Flats",
        "act": 2,
        "power": 2680
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -41421,9 +41535,15 @@
        "name": "Listening Shore",
        "act": 4,
        "power": 3984
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     },
     {
      "name": "Ashwing",
@@ -41436,9 +41556,15 @@
        "name": "Forgefall Crater",
        "act": 1,
        "power": 2526
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -41594,9 +41720,15 @@
        "name": "Forgefall Crater",
        "act": 1,
        "power": 2526
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -41752,9 +41884,15 @@
        "name": "Listening Shore",
        "act": 4,
        "power": 3984
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     },
     {
      "name": "Molten Hare",
@@ -41846,9 +41984,15 @@
        "name": "Emberfall Road",
        "act": 1,
        "power": 2365
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -41925,9 +42069,15 @@
        "name": "Emberfall Road",
        "act": 1,
        "power": 2365
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -42162,9 +42312,15 @@
        "name": "Emberfall Road",
        "act": 1,
        "power": 2365
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -42320,9 +42476,15 @@
        "name": "Glassrain Flats",
        "act": 2,
        "power": 2680
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -42399,9 +42561,15 @@
        "name": "Glasstorm Wastes",
        "act": 2,
        "power": 3516
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -42478,9 +42646,15 @@
        "name": "Wakeful Heath",
        "act": 4,
        "power": 3753
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     },
     {
      "name": "Glasshide Mammoth",
@@ -42493,9 +42667,15 @@
        "name": "Glassrain Flats",
        "act": 2,
        "power": 2680
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -42623,9 +42803,15 @@
        "name": "Pale Crypt F2",
        "act": 4,
        "power": 4181
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -42702,9 +42888,15 @@
        "name": "Rotmire Mangrove",
        "act": 3,
        "power": 3113
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -42860,9 +43052,15 @@
        "name": "Burdened Fields",
        "act": 4,
        "power": 4007
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     },
     {
      "name": "Mangrove Dryad",
@@ -42954,9 +43152,15 @@
        "name": "Stormtide Coast",
        "act": 3,
        "power": 3118
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -43033,9 +43237,15 @@
        "name": "Stormtide Coast",
        "act": 3,
        "power": 3118
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -43112,9 +43322,15 @@
        "name": "Rotmire Mangrove",
        "act": 3,
        "power": 3113
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -43349,9 +43565,15 @@
        "name": "Stormtide Coast",
        "act": 3,
        "power": 3118
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -43428,9 +43650,15 @@
        "name": "Rotmire Mangrove",
        "act": 3,
        "power": 3113
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -43507,9 +43735,15 @@
        "name": "Rotmire Mangrove",
        "act": 3,
        "power": 3113
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     },
     {
      "name": "The Black Broker",
@@ -43522,9 +43756,15 @@
        "name": "Pale Crypt F1",
        "act": 4,
        "power": 4048
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -43601,9 +43841,15 @@
        "name": "Wakeful Heath",
        "act": 4,
        "power": 3753
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     },
     {
      "name": "Stormcaller Squid",
@@ -43774,9 +44020,15 @@
        "name": "Pale Crypt F1",
        "act": 4,
        "power": 4048
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     },
     {
      "name": "Ironclaw",
@@ -43789,9 +44041,15 @@
        "name": "Stormtide Coast",
        "act": 3,
        "power": 3118
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -43868,9 +44126,15 @@
        "name": "Rotmire Mangrove",
        "act": 3,
        "power": 3113
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -44105,9 +44369,15 @@
        "name": "Stormtide Coast",
        "act": 3,
        "power": 3118
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -44128,9 +44398,15 @@
        "name": "The Coral Sanctum",
        "act": 3,
        "power": 3668
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -44419,9 +44695,15 @@
        "name": "Wakeful Heath",
        "act": 4,
        "power": 3753
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -44442,9 +44724,15 @@
        "name": "Burdened Fields",
        "act": 4,
        "power": 4007
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -44465,9 +44753,15 @@
        "name": "Listening Shore",
        "act": 4,
        "power": 3984
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -44488,9 +44782,15 @@
        "name": "Pale Crypt F1",
        "act": 4,
        "power": 4048
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -44511,9 +44811,15 @@
        "name": "Pale Crypt F2",
        "act": 4,
        "power": 4181
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -52375,9 +52681,15 @@
        "name": "Emberfall Road",
        "act": 1,
        "power": 2365
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -52397,9 +52709,15 @@
        "name": "Emberfall Road",
        "act": 1,
        "power": 2365
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -52441,9 +52759,15 @@
        "name": "Forgefall Crater",
        "act": 1,
        "power": 2526
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -52463,9 +52787,15 @@
        "name": "Emberfall Hollow",
        "act": 1,
        "power": 2573
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -52485,9 +52815,15 @@
        "name": "Forgefall Crater",
        "act": 1,
        "power": 2526
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -52749,9 +53085,15 @@
        "name": "Glassrain Flats",
        "act": 2,
        "power": 2680
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -52771,9 +53113,15 @@
        "name": "Glassrain Flats",
        "act": 2,
        "power": 2680
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -52815,9 +53163,15 @@
        "name": "Glasstorm Wastes",
        "act": 2,
        "power": 3516
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -52837,9 +53191,15 @@
        "name": "Glasstorm Wastes",
        "act": 2,
        "power": 3516
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -52947,9 +53307,15 @@
        "name": "The Sealed Tomb",
        "act": 2,
        "power": 3204
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -53277,9 +53643,15 @@
        "name": "Rotmire Mangrove",
        "act": 3,
        "power": 3113
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -53299,9 +53671,15 @@
        "name": "Rotmire Mangrove",
        "act": 3,
        "power": 3113
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -53343,9 +53721,15 @@
        "name": "Stormtide Coast",
        "act": 3,
        "power": 3118
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -53365,9 +53749,15 @@
        "name": "Stormtide Coast",
        "act": 3,
        "power": 3118
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -53475,9 +53865,15 @@
        "name": "The Coral Sanctum",
        "act": 3,
        "power": 3668
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -53937,9 +54333,15 @@
        "name": "Wakeful Heath",
        "act": 4,
        "power": 3753
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -54069,9 +54471,15 @@
        "name": "Burdened Fields",
        "act": 4,
        "power": 4007
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -54201,9 +54609,15 @@
        "name": "Listening Shore",
        "act": 4,
        "power": 3984
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -54333,9 +54747,15 @@
        "name": "Pale Crypt F1",
        "act": 4,
        "power": 4048
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -54465,9 +54885,15 @@
        "name": "Pale Crypt F2",
        "act": 4,
        "power": 4181
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
