@@ -741,6 +741,62 @@ QuestInfoList[91101] = {
 	},
 	Summary = "Adderstone Gulch"
 }
+QuestInfoList[91102] = {
+	Title = "The Drowned Village: Somebody's Home",
+	Description = {
+		"Listen at the three doors still standing in the drowned village of Mirefen: one on the west walk, one in the middle of the village and one on the long walk to the east. Then return to Fenwarden Mira. The Reedcutters won't mind you if you don't mind them."
+	},
+	Summary = "Mirefen"
+}
+QuestInfoList[91103] = {
+	Title = "The Drowned Village: The Man in the Cage",
+	Description = {
+		"Open Old Toll's cage by the village's east steps in Mirefen, and walk him home to Mira's landing along the west walk. He stops if you get too far ahead, and Reedcutters come after him on the way."
+	},
+	Summary = "Mirefen"
+}
+QuestInfoList[91104] = {
+	Title = "The Drowned Village: Shrineback",
+	Description = {
+		"Defeat Shrineback on the southeast shore of Mirefen. Hit him while he's reared up and his belly's bare, then step away before he comes down. Then return to Fenwarden Mira."
+	},
+	Summary = "Mirefen"
+}
+QuestInfoList[91105] = {
+	Title = "The Drowned Village: The Chieftain's Drums",
+	Description = {
+		"Defeat Chieftain Vashk in the middle of the drowned village in Mirefen. When he plants his feet, get in close, under the reach of his spear. Then return to Fenwarden Mira."
+	},
+	Summary = "Mirefen"
+}
+QuestInfoList[91106] = {
+	Title = "The Drowned Village: Whose Village?",
+	Description = {
+		"Talk to Sedge, a young Reedcutter by the north steps of the village in Mirefen, and decide who the village belongs to. Then return to Fenwarden Mira."
+	},
+	Summary = "Mirefen"
+}
+QuestInfoList[91107] = {
+	Title = "Slippery Customers",
+	Description = {
+		"Catch three Gloom Eels alive for Nell. Wear one down to 40% HP or less, then use her Eel Net near it. Then return to Nell on the Eel Walk in Mirefen."
+	},
+	Summary = "Mirefen"
+}
+QuestInfoList[91108] = {
+	Title = "Forwarding Address",
+	Description = {
+		"Deliver Old Toll's three letters to the mailboxes at the farmhouse in Fallowfield Farms, the gatehouse in Mossgate Gardens and the top of the Rotwood Den. Then return to Old Toll in Mirefen."
+	},
+	Summary = "Mirefen"
+}
+QuestInfoList[91109] = {
+	Title = "The Shell Shrine",
+	Description = {
+		"Bring 6 Turtle Shells, 15 Stems, 6 Sharp Scales and 8 Fish Tails to the broken shrine on the southeast shore of Mirefen, and build another. Items in your Kafra storage count too."
+	},
+	Summary = "Mirefen"
+}
 QuestInfoList[91009] = {
 	Title = "The Stolen Stash",
 	Description = {

@@ -2600,7 +2600,7 @@ Body:
     Ai: 03
     Drops:
       - Item: Claw_Of_Rat
-        Rate: 4500
+        Rate: 2500
       - Item: Monster's_Feed
         Rate: 1000
       - Item: Garlet
@@ -8213,6 +8213,155 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Rimecoils_Fang
+        Rate: 150
+  # Mirefen's Reedcutters and its bosses (npc/custom/act1.txt and mirefen.txt, #212). Reedcutters leave players alone
+  # until a drum wakes the village. Shrineback's shell takes most of what hits him, and Vashk sweeps the ground around
+  # him.
+  - Id: 31562
+    AegisName: A1_REEDCUTTER
+    Name: Reedcutter
+    Level: 22
+    Hp: 1380
+    BaseExp: 138
+    JobExp: 112
+    Attack: 16
+    Attack2: 8
+    Defense: 30
+    MagicDefense: 10
+    Str: 30
+    Agi: 18
+    Vit: 20
+    Int: 8
+    Dex: 22
+    Luk: 8
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Water
+    ElementLevel: 1
+    WalkSpeed: 190
+    AttackDelay: 1500
+    AttackMotion: 900
+    ClientAttackMotion: 480
+    DamageMotion: 480
+    Ai: 03
+    Drops:
+      - Item: Shining_Scales
+        Rate: 5000
+      - Item: Stem
+        Rate: 6000
+      - Item: Fish_Tail
+        Rate: 3500
+      - Item: Tough_Vines
+        Rate: 1000
+      - Item: Crystal_Blue
+        Rate: 100
+      - Item: Oridecon_Stone
+        Rate: 10
+      - Item: Reedcutter_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31563
+    AegisName: A1_SHRINEBACK
+    Name: Shrineback
+    Level: 24
+    Hp: 3000
+    BaseExp: 330
+    JobExp: 260
+    Attack: 18
+    Attack2: 8
+    Defense: 48
+    MagicDefense: 12
+    Str: 42
+    Agi: 8
+    Vit: 34
+    Int: 8
+    Dex: 20
+    Luk: 8
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Brute
+    Element: Earth
+    ElementLevel: 2
+    WalkSpeed: 380
+    AttackDelay: 1650
+    AttackMotion: 900
+    ClientAttackMotion: 504
+    DamageMotion: 480
+    Ai: 04
+    Drops:
+      - Item: Shrinebacks_Offerings
+        Rate: 10000
+      - Item: Turtle_Shell
+        Rate: 10000
+      - Item: Bronze_Chest_Key
+        Rate: 1500
+      - Item: Elunium_Stone
+        Rate: 300
+      - Item: Oridecon_Stone
+        Rate: 200
+      - Item: Old_Blue_Box
+        Rate: 200
+      - Item: Shrineback_Card
+        Rate: 1
+        StealProtected: true
+      - Item: Shrine_Roof
+        Rate: 70
+  - Id: 31564
+    AegisName: A1_VASHK
+    Name: Vashk
+    Level: 25
+    Hp: 9200
+    BaseExp: 720
+    JobExp: 580
+    Attack: 20
+    Attack2: 12
+    Defense: 34
+    MagicDefense: 16
+    Str: 46
+    Agi: 22
+    Vit: 28
+    Int: 12
+    Dex: 30
+    Luk: 14
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Demihuman
+    Element: Water
+    ElementLevel: 2
+    WalkSpeed: 190
+    AttackDelay: 1400
+    AttackMotion: 860
+    ClientAttackMotion: 504
+    DamageMotion: 480
+    Ai: 21
+    Class: Boss
+    Modes:
+      Aggressive: false
+      CastSensorIdle: false
+    Drops:
+      - Item: Vashks_War_Chest
+        Rate: 10000
+      - Item: Shining_Scales
+        Rate: 10000
+      - Item: Bronze_Chest_Key
+        Rate: 3000
+      - Item: Elunium_Stone
+        Rate: 1500
+      - Item: Oridecon_Stone
+        Rate: 1000
+      - Item: Old_Blue_Box
+        Rate: 1000
+      - Item: Vashk_Card
+        Rate: 1
+        StealProtected: true
+      - Item: Vashks_Reach
         Rate: 150
   # Spore Hollow (npc/custom/act1.txt): its own monsters for levels 12 to 18, with looks that fit a damp,
   # fungal forest (mob_avail.yml), with behaviors (mob_skill_db.txt, mob_chat_db.yml) and their own cards.

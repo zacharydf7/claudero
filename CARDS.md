@@ -563,6 +563,9 @@ Haunted Woods' cards were already at this level and didn't change. The other act
 | Ridge Ape | Adderstone Gulch | Armor | STR +2; VIT +2; Damage taken from Water attacks -10% |
 | Whiteface | Adderstone Gulch | Garment | VIT +3; Damage taken from Water attacks -20% |
 | Rimecoil | Adderstone Gulch | Weapon | Damage against Water monsters +20%; 5% chance to Freeze the target on attack |
+| Reedcutter | Mirefen | Weapon | ATK +10; Damage against Fish monsters +15% |
+| Shrineback | Mirefen | Shield | DEF +4; Damage taken from Earth attacks -20% |
+| Vashk | Mirefen | Weapon | STR +2; Damage against Demihuman monsters +15%; 8% chance to cast Spear Stab level 3 on attack |
 | Crag Condor | Wolfrun Hills | Headgear | HIT +10; Damage taken from Wind attacks -20%; DEX +2 |
 | Poacher (chase) | Wolfrun Hills | Accessory | DEX +3; Ranged physical damage +12%; Double Strafe damage +25% |
 | Poacher Trapper | Wolfrun Hills | Accessory | STR +3; Melee physical damage +10%; 5% chance to Stun the target on melee attack |

@@ -265,8 +265,8 @@ CLONES += [
 CLONES += [
     ("a1_fild07", "dic_fild01", "Adderstone Gulch", None),
 ]
-# Mirefen (npc/custom/act1.txt, #203): a marsh off Spore Hollow, home to the four kinds the Moonlit Hollows' first
-# floor gave up, Act 1's, last for the same reason. It keeps the jungle's own music for now.
+# Mirefen (npc/custom/act1.txt, #212): a drowned village in a marsh off Spore Hollow, Act 1's, last for the same reason.
+# It keeps the jungle's own music for now.
 CLONES += [
     ("a1_fild08", "bra_fild01", "Mirefen", None),
 ]

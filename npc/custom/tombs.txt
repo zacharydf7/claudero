@@ -25,6 +25,9 @@ OnInit:
 	// Adderstone Gulch (a1_fild07): Bear's Footskin, Scale of Snakes
 	setarray .Cost31560, 948, 15;	// Whiteface
 	setarray .Cost31561, 926, 25;	// Rimecoil
+	// Mirefen (a1_fild08): Turtle Shell, Shining Scale
+	setarray .Cost31563, 967, 10;	// Shrineback
+	setarray .Cost31564, 954, 20;	// Vashk
 	// Spore Hollow (a1_fild02): Shriekroot Fiber, Glowdust
 	setarray .Cost31141, 60042, 10;	// Bloodwing
 	setarray .Cost31142, 60041, 20;	// Glowfly Queen

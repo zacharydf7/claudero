@@ -495,6 +495,29 @@ Body:
     Title: Snake Study
   - Id: 91101
     Title: The Lost Rope Team
+  # Mirefen's (npc/custom/mirefen.txt, #212): Mira's The Drowned Village, and the fen's side quests
+  - Id: 91102
+    Title: "The Drowned Village: Somebody's Home"
+  - Id: 91103
+    Title: "The Drowned Village: The Man in the Cage"
+  - Id: 91104
+    Title: "The Drowned Village: Shrineback"
+    Targets:
+      - Mob: A1_SHRINEBACK
+        Count: 1
+  - Id: 91105
+    Title: "The Drowned Village: The Chieftain's Drums"
+    Targets:
+      - Mob: A1_VASHK
+        Count: 1
+  - Id: 91106
+    Title: "The Drowned Village: Whose Village?"
+  - Id: 91107
+    Title: Slippery Customers
+  - Id: 91108
+    Title: Forwarding Address
+  - Id: 91109
+    Title: The Shell Shrine
   # Greenwood's Duckling Days, which was 91031, is gone (#199), and Gourd Gathering took its number so the Act 1 side
   # quests stay numbered without a gap (npc/custom/acts.txt).
   - Id: 91031

@@ -2191,6 +2191,141 @@
        "bits": true
       }
      ]
+    },
+    {
+     "id": 91102,
+     "title": "The Drowned Village: Somebody's Home",
+     "kind": "side",
+     "daily": false,
+     "giver": "Fenwarden Mira",
+     "place": "Mirefen",
+     "area": "Mirefen",
+     "description": "Listen at the three doors still standing in the drowned village of Mirefen: one on the west walk, one in the middle of the village and one on the long walk to the east. Then return to Fenwarden Mira. The Reedcutters won't mind you if you don't mind them.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A1Doors",
+       "count": 3,
+       "label": "doors",
+       "bits": true
+      }
+     ]
+    },
+    {
+     "id": 91103,
+     "title": "The Drowned Village: The Man in the Cage",
+     "kind": "side",
+     "daily": false,
+     "giver": "Fenwarden Mira",
+     "place": "Mirefen",
+     "area": "Mirefen",
+     "description": "Open Old Toll's cage by the village's east steps in Mirefen, and walk him home to Mira's landing along the west walk. He stops if you get too far ahead, and Reedcutters come after him on the way.",
+     "targets": [],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 91104,
+     "title": "The Drowned Village: Shrineback",
+     "kind": "side",
+     "daily": false,
+     "giver": "Fenwarden Mira",
+     "place": "Mirefen",
+     "area": "Mirefen",
+     "description": "Defeat Shrineback on the southeast shore of Mirefen. Hit him while he's reared up and his belly's bare, then step away before he comes down. Then return to Fenwarden Mira.",
+     "targets": [
+      {
+       "count": 1,
+       "mob": 31563
+      }
+     ],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 91105,
+     "title": "The Drowned Village: The Chieftain's Drums",
+     "kind": "side",
+     "daily": false,
+     "giver": "Fenwarden Mira",
+     "place": "Mirefen",
+     "area": "Mirefen",
+     "description": "Defeat Chieftain Vashk in the middle of the drowned village in Mirefen. When he plants his feet, get in close, under the reach of his spear. Then return to Fenwarden Mira.",
+     "targets": [
+      {
+       "count": 1,
+       "mob": 31564
+      }
+     ],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 91106,
+     "title": "The Drowned Village: Whose Village?",
+     "kind": "side",
+     "daily": false,
+     "giver": "Fenwarden Mira",
+     "place": "Mirefen",
+     "area": "Mirefen",
+     "description": "Talk to Sedge, a young Reedcutter by the north steps of the village in Mirefen, and decide who the village belongs to. Then return to Fenwarden Mira.",
+     "targets": [],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 91107,
+     "title": "Slippery Customers",
+     "kind": "side",
+     "daily": false,
+     "giver": "Nell",
+     "place": "Mirefen",
+     "area": "Mirefen",
+     "description": "Catch three Gloom Eels alive for Nell. Wear one down to 40% HP or less, then use her Eel Net near it. Then return to Nell on the Eel Walk in Mirefen.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A1Eels",
+       "count": 3,
+       "label": "eels",
+       "bits": false
+      }
+     ]
+    },
+    {
+     "id": 91108,
+     "title": "Forwarding Address",
+     "kind": "side",
+     "daily": false,
+     "giver": "Old Toll",
+     "place": "Mirefen",
+     "area": "Mirefen",
+     "description": "Deliver Old Toll's three letters to the mailboxes at the farmhouse in Fallowfield Farms, the gatehouse in Mossgate Gardens and the top of the Rotwood Den. Then return to Old Toll in Mirefen.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A1Letters",
+       "count": 3,
+       "label": "letters",
+       "bits": true
+      }
+     ]
+    },
+    {
+     "id": 91109,
+     "title": "The Shell Shrine",
+     "kind": "side",
+     "daily": false,
+     "giver": "Broken Shrine",
+     "place": "Mirefen",
+     "area": "Mirefen",
+     "description": "Bring 6 Turtle Shells, 15 Stems, 6 Sharp Scales and 8 Fish Tails to the broken shrine on the southeast shore of Mirefen, and build another. Items in your Kafra storage count too.",
+     "targets": [],
+     "items": [],
+     "counters": []
     }
    ],
    "respawns": [
@@ -2392,6 +2527,26 @@
      "minutes": [
       20,
       25
+     ]
+    },
+    {
+     "map": "a1_fild08",
+     "place": "Mirefen",
+     "mob": 31563,
+     "amount": 1,
+     "minutes": [
+      10,
+      10
+     ]
+    },
+    {
+     "map": "a1_fild08",
+     "place": "Mirefen",
+     "mob": 31564,
+     "amount": 1,
+     "minutes": [
+      15,
+      20
      ]
     },
     {

@@ -2565,6 +2565,120 @@ Body:
       getitem 60511,5;
       getitem 1011,1;
       if (rand(100) < 30) getitem 1011,1;
+  # Mirefen's caches, bundles and quest rewards (npc/custom/mirefen.txt, #212)
+  - Id: 60517
+    AegisName: Waterlogged_Chest
+    Name: Waterlogged Chest
+    Type: Usable
+    Weight: 100
+    Script: |
+      getitem 501,3;
+      Zeny += rand(300,600);
+      if (rand(100) < 8) getitem 60022,1;
+  - Id: 60518
+    AegisName: Eel_Net
+    Name: Eel Net
+    Type: DelayConsume
+    Weight: 50
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      callfunc "F_EelNet";
+  - Id: 60519
+    AegisName: Nells_Gutting_Knife
+    Name: "Nell's Gutting Knife"
+    Type: Weapon
+    SubType: Dagger
+    Buy: 4000
+    Sell: 50
+    Weight: 600
+    Attack: 70
+    Range: 1
+    Slots: 1
+    Jobs:
+      Novice: true
+      Swordman: true
+      Mage: true
+      Archer: true
+      Merchant: true
+      Thief: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 2
+    EquipLevelMin: 20
+    Refineable: true
+    Script: |
+      bonus bAgi,1;
+      bonus bDex,1;
+      bonus2 bAddRace,RC_Fish,10;
+  - Id: 60520
+    AegisName: Tolls_Reed_Whistle
+    Name: "Toll's Reed Whistle"
+    Type: Armor
+    Buy: 4000
+    Sell: 50
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    Script: |
+      bonus bAgi,1;
+      bonus bDex,1;
+      bonus2 bResEff,Eff_Stun,2000;
+  - Id: 60521
+    AegisName: Miras_Fen_Lantern
+    Name: "Mira's Fen Lantern"
+    Type: Armor
+    Buy: 4000
+    Sell: 50
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    Script: |
+      bonus bVit,1;
+      bonus bInt,1;
+      bonus2 bResEff,Eff_Blind,2000;
+  - Id: 60522
+    AegisName: Shrinebacks_Offerings
+    Name: "Shrineback's Offerings"
+    Type: Usable
+    Weight: 150
+    Script: |
+      getitem 502,3;
+      getitem 1010,2;
+      if (rand(100) < 25) getitem 1011,1;
+  - Id: 60523
+    AegisName: Vashks_War_Chest
+    Name: "Vashk's War Chest"
+    Type: Usable
+    Weight: 300
+    Script: |
+      getitem 502,5;
+      getitem 1011,1;
+      if (rand(100) < 30) getitem 1011,1;
+  - Id: 60524
+    AegisName: Shrinekeepers_Mantle
+    Name: "Shrinekeeper's Mantle"
+    Type: Armor
+    Buy: 4000
+    Sell: 50
+    Weight: 400
+    Defense: 6
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    Script: |
+      bonus bVit,1;
+      bonus bMdef,2;
+      bonus2 bSubEle,Ele_Water,10;
   # The official Character Slot Expansion Card, sold in the Cash Shop. F_CharSlotCard (npc/custom/marks.txt) takes it.
   - Id: 103307
     Flags:
@@ -7403,6 +7517,46 @@ Body:
     Script: |
       bonus2 bAddEff,Eff_Freeze,500;
       bonus2 bAddEle,Ele_Water,20;
+  - Id: 63244
+    AegisName: Reedcutter_Card
+    Name: Reedcutter Card
+    Type: Card
+    Buy: 2400
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bBaseAtk,10;
+      bonus2 bAddRace,RC_Fish,15;
+  - Id: 63245
+    AegisName: Shrineback_Card
+    Name: Shrineback Card
+    Type: Card
+    Buy: 2800
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bDef,4;
+      bonus2 bSubEle,Ele_Earth,20;
+  - Id: 63246
+    AegisName: Vashk_Card
+    Name: Vashk Card
+    Type: Card
+    Buy: 3200
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bStr,2;
+      bonus2 bAddRace,RC_DemiHuman,15;
+      bonus3 bAutoSpell,"KN_SPEARSTAB",3,80;
   - Id: 63843
     AegisName: Cairn_Golem_Card
     Name: Cairn Golem Card
@@ -18450,6 +18604,56 @@ Body:
       bonus bAgi,2; bonus bStr,1;
       bonus2 bAddEle,Ele_Water,15;
       bonus3 bAutoSpell,"MG_FROSTDIVER",5,100;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61575
+    AegisName: Shrine_Roof
+    Name: Shrine Roof
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 4
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 16
+    EquipLevelMin: 24
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bDef,2;
+      bonus2 bSubEle,Ele_Earth,10;
+      bonus3 bAutoSpellWhenHit,"AL_HEAL",5,100;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61576
+    AegisName: Vashks_Reach
+    Name: Vashk's Reach
+    Type: Weapon
+    SubType: 1hSpear
+    Buy: 3450
+    Weight: 1000
+    Attack: 60
+    Range: 3
+    Slots: 3
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 1
+    Refineable: true
+    EquipLevelMin: 25
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bBaseAtk,10;
+      bonus2 bAddRace,RC_DemiHuman,10; bonus2 bAddRace,RC_Fish,10;
+      bonus3 bAutoSpell,"KN_SPEARSTAB",5,100;
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -47787,6 +47991,83 @@ Body:
       bonus bAgi,2; bonus bStr,1;
       bonus2 bAddEle,Ele_Water,15;
       bonus3 bAutoSpell,"MG_FROSTDIVER",5,100;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 685751
+    AegisName: Shrine_Roof_S1
+    Original: Shrine_Roof
+    Name: Shrine Roof
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 4
+    Slots: 1
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 16
+    EquipLevelMin: 24
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bDef,2;
+      bonus2 bSubEle,Ele_Earth,10;
+      bonus3 bAutoSpellWhenHit,"AL_HEAL",5,100;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 685752
+    AegisName: Shrine_Roof_S2
+    Original: Shrine_Roof
+    Name: Shrine Roof
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 4
+    Slots: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 16
+    EquipLevelMin: 24
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bDef,2;
+      bonus2 bSubEle,Ele_Earth,10;
+      bonus3 bAutoSpellWhenHit,"AL_HEAL",5,100;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 685764
+    AegisName: Vashks_Reach_S4
+    Original: Vashks_Reach
+    Name: Vashk's Reach
+    Type: Weapon
+    SubType: 1hSpear
+    Buy: 3450
+    Weight: 1000
+    Attack: 60
+    Range: 3
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 1
+    Refineable: true
+    EquipLevelMin: 25
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bBaseAtk,10;
+      bonus2 bAddRace,RC_DemiHuman,10; bonus2 bAddRace,RC_Fish,10;
+      bonus3 bAutoSpell,"KN_SPEARSTAB",5,100;
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -91363,6 +91644,52 @@ Body:
     Script: |
       bonus2 bAddEff,Eff_Freeze,600;
       bonus2 bAddEle,Ele_Water,24;
+  - Id: 73244
+    AegisName: Foil_Reedcutter_Card
+    Name: Foil Reedcutter Card
+    Original: Reedcutter_Card
+    Type: Card
+    Buy: 2400
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bBaseAtk,12;
+      bonus2 bAddRace,RC_Fish,18;
+  - Id: 73245
+    AegisName: Foil_Shrineback_Card
+    Name: Foil Shrineback Card
+    Original: Shrineback_Card
+    Type: Card
+    Buy: 2800
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bDef,5;
+      bonus2 bSubEle,Ele_Earth,24;
+  - Id: 73246
+    AegisName: Foil_Vashk_Card
+    Name: Foil Vashk Card
+    Original: Vashk_Card
+    Type: Card
+    Buy: 3200
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bStr,3;
+      bonus2 bAddRace,RC_DemiHuman,18;
+      bonus3 bAutoSpell,"KN_SPEARSTAB",3,96;
   - Id: 73786
     AegisName: Foil_Withered_Willow_Card
     Name: Foil Withered Willow Card
@@ -105696,6 +106023,36 @@ Body:
     Script: |
       bonus bVit,5;
       bonus2 bSubEle,Ele_Water,28;
+  - Id: 83244
+    AegisName: Elite_Reedcutter_Card
+    Name: Elite Reedcutter Card
+    Original: Reedcutter_Card
+    Type: Card
+    Buy: 2400
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bBaseAtk,14;
+      bonus2 bAddRace,RC_Fish,21;
+  - Id: 83245
+    AegisName: Elite_Shrineback_Card
+    Name: Elite Shrineback Card
+    Original: Shrineback_Card
+    Type: Card
+    Buy: 2800
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDef,6;
+      bonus2 bSubEle,Ele_Earth,28;
   - Id: 83786
     AegisName: Elite_Withered_Willow_Card
     Name: Elite Withered Willow Card

@@ -1434,6 +1434,20 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Kills have a 15% chance to shed your skin: FLEE +20 for 5 seconds', None),
     ], [(4, 5, 10), (17, 15, 30), (24, 4, 8)],
         kill='if (rand(100) < 15)\n\tbonus_script "{ bonus bFlee,20; }", 5, 1|8|1024, 1;', exclusive=True),
+    # Mirefen's Shrineback and Vashk (npc/custom/act1.txt and mirefen.txt)
+    Unique(61575, 'Shrine Roof', 2220, 24, [], 'It kept the rain off something small and important. Now it does again.', [
+        ('VIT +2, DEF +2', 'bonus bVit,2; bonus bDef,2;'),
+        ('Damage taken from Earth attacks -10%', 'bonus2 bSubEle,Ele_Earth,10;'),
+        ('When hit, 10% chance to cast Heal Lv 5 on yourself', 'bonus3 bAutoSpellWhenHit,"AL_HEAL",5,100;'),
+    ], [(5, 5, 10), (1, 150, 300), (20, 20, 35)], exclusive=True),
+    Unique(61576, "Vashk's Reach", 1407, 25, [], 'Everyone in the village knew exactly how long it was.', [
+        ('STR +3, ATK +10', 'bonus bStr,3; bonus bBaseAtk,10;'),
+        ('Damage against Demihuman and Fish monsters +10%',
+         'bonus2 bAddRace,RC_DemiHuman,10; bonus2 bAddRace,RC_Fish,10;'),
+        ('Attacks have a 10% chance to cast Spear Stab Lv 5 on the target', 'bonus3 bAutoSpell,"KN_SPEARSTAB",5,100;'),
+        ('Kills have a 15% chance to beat the drum: ATK +30 for 5 seconds', None),
+    ], [(3, 5, 10), (17, 15, 30), (18, 10, 20)],
+        kill='if (rand(100) < 15)\n\tbonus_script "{ bonus bBaseAtk,30; }", 5, 1|8|1024, 1;', exclusive=True),
     Unique(61224, 'Tuskhide Guard', 2101, 14, [], 'The old boar wore it for twenty winters first.', [
         ('VIT +2', 'bonus bVit,2;'),
         ('Damage taken from Brute and Demi-Human monsters -10%',

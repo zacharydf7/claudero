@@ -199,7 +199,7 @@ function	script	F_AlbAreaSets	{
 	callfunc "F_AlbSet", 1, "Adderstone Gulch", "Gulchrunner", 6, 0, 0, 63239, 63840, 63839, 63240, 63241, 63242, 63243;
 	setd "$@AlbMap_a1_fild07", $@AlbSets - 1;
 	// Mirefen: a1_fild08
-	callfunc "F_AlbSet", 1, "Mirefen", "Fenstalker", 5, 0, 0, 63846, 63847, 63833, 63851, 63853;
+	callfunc "F_AlbSet", 1, "Mirefen", "Fenstalker", 7, 0, 0, 63846, 63847, 63833, 63851, 63244, 63853, 63245, 63246;
 	setd "$@AlbMap_a1_fild08", $@AlbSets - 1;
 	// Rotmire Mangrove: a3_tide01
 	callfunc "F_AlbSet", 8, "Rotmire Mangrove", "Mirewalker", 7, 0, 0, 63210, 63209, 63212, 63211, 63222, 63213, 63223,
@@ -284,6 +284,7 @@ function	script	F_AlbAreaSets	{
 	$@AlbFull$[.@first + 44] = "+4% damage against the Water element.";
 	$@AlbComplete$[.@first + 44] = "+6% damage against the Water element instead.";
 	$@AlbFull$[.@first + 45] = "+20% resistance to Stun.";
+	$@AlbComplete$[.@first + 45] = "+30% resistance to Stun instead.";
 	$@AlbFull$[.@first + 46] = "MATK +4%.";
 	$@AlbComplete$[.@first + 46] = "MATK +6% instead.";
 	$@AlbFull$[.@first + 47] = "ATK +4%.";
@@ -362,9 +363,10 @@ function	script	F_AlbAreaSets	{
 		63201, 31518, 63202, 31519, 63204, 31521, 63205, 31522, 63206, 31523, 63207, 31524, 63802, 31118, 63809, 31125,
 		63806, 31122, 63805, 31121, 63808, 31124, 63235, 31552, 63236, 31553, 63817, 31133, 63820, 31136, 63818, 31134,
 		63822, 31138, 63832, 31148, 63237, 31554, 63239, 31557, 63840, 31156, 63839, 31155, 63240, 31558, 63241, 31559,
-		63242, 31560, 63846, 31008, 63847, 31162, 63851, 31164, 63853, 31165, 63833, 31149, 63209, 31526, 63210, 31527,
-		63211, 31528, 63212, 31529, 63213, 31530, 63222, 31538, 63223, 31539, 63214, 31531, 63215, 31532, 63216, 31533,
-		63217, 31534, 63218, 31535, 63225, 31541, 63226, 31542, 63228, 31544, 63229, 31545, 63230, 31546, 63231, 31547;
+		63242, 31560, 63847, 31162, 63846, 31008, 63851, 31164, 63853, 31165, 63244, 31562, 63833, 31149, 63245, 31563,
+		63209, 31526, 63210, 31527, 63211, 31528, 63212, 31529, 63213, 31530, 63222, 31538, 63223, 31539, 63214, 31531,
+		63215, 31532, 63216, 31533, 63217, 31534, 63218, 31535, 63225, 31541, 63226, 31542, 63228, 31544, 63229, 31545,
+		63230, 31546, 63231, 31547;
 	freeloop(1);	// with the Album NPC's other OnInit work, more loop jumps than one script run allows
 	for (.@i = 0; .@i < getarraysize(.@mob); .@i += 2)
 		$@AlbMobOf[.@mob[.@i]] = .@mob[.@i + 1];

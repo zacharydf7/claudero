@@ -32,8 +32,7 @@ Elites here are always Sporebound. They drop 3 extra Glowcaps and 5 Spore Caps, 
 die. Two seconds in it puts you to Sleep.
 
 The southeast exit leads to [Mossgate Gardens](/guide/moss), for levels 13 to 17, on the way to Wolfrun Hills. A path in
-the southwest corner leads to Mirefen, for levels 16 to 23: a marsh of Pale Newts, Bog Rats, Gloom Eels, Mossback
-Turtles and Carrion Flies.
+the southwest corner leads to [Mirefen](/guide/fen), a drowned village for levels 16 to 25.
 
 ## The Glow Bloom
 

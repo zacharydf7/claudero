@@ -581,11 +581,25 @@ to the next, so a new player always knows where to go and never has to look up a
   seconds of a fight it steps to within 5 cells of its target and hits 30% harder for 3 seconds, and where it dies
   moonlight pools for 8 seconds, healing 2% HP and SP a second to whoever stands in it. Each floor has its moments, a
   line and a sound every 4 to 7 minutes (npc/custom/moonlit_hollows.txt).
-- Mirefen (levels 16 to 23, #203), a marsh off Spore Hollow's south-west corner, is where the Pale Newts, Bog Rats,
-  Gloom Eels and Mossback Turtles moved from the Hollows' first floor, 35 of each, and the Carrion Flies from the
-  Rotwood Den, which attack on sight and blind; they drop the Carrion Treads. Bog Rats come to the aid of their own
-  kind; Pale Newts poison; Gloom Eels close in unseen to strike with a shock; and the slow Mossback Turtles are hard as
-  rock and stun. It has the Fenstalker album set (Stun resistance) and keeps the official jungle music.
+- Mirefen (levels 16 to 25), a marsh off Spore Hollow's south-west corner, is a drowned village on stilts that the
+  Reedcutters have taken over (#212, npc/custom/mirefen.txt). It holds the Pale Newts, Bog Rats, Gloom Eels and Mossback
+  Turtles that moved from the Hollows' first floor and the Carrion Flies from the Rotwood Den. Bog Rats and Pale Newts
+  are everywhere; Gloom Eels keep to the long eastern boardwalk, turtles to the southeast shore and the isle, flies to
+  the northern marsh, and Reedcutters to the village. The fen's own mechanic is the war drums: a Reedcutter in a fight
+  near one of the village's three drums runs for it, and if it gets there, every Reedcutter attacks on sight for a
+  minute and three come running. Players stop the runner, or cut the drum's skin beforehand, which keeps it quiet for 5
+  minutes. There's no elite trait of its own. The Mirelights have no schedule: every monster beaten thickens the mist,
+  and at 150 it closes for 10 minutes, with base EXP and drops up 20%, and then rests for 20. Six lights come up in it.
+  Four wait for whoever follows them and end over a sunken cache, with a Waterlogged Chest for everyone nearby; two
+  never wait, and end in three eels. Shrineback, on the southeast shore every 10 minutes, takes a fifth of the damage
+  except for three seconds in every ten, when he rears up before a stomp that stuns. Vashk, in the village's hub every
+  15 to 20 minutes, only fights whoever starts it. He sweeps everything 3 to 6 cells from him, so the way out is in;
+  below 40% HP he then stabs at his feet, and he sends Reedcutters to the drums himself. Fenwarden Mira's The Drowned
+  Village is five tasks: listen at three doors, walk Old Toll home from his cage, beat Shrineback and Vashk, and decide
+  whether the Reedcutters stay (Toll's Reed Whistle) or go (Mira's Fen Lantern). The side quests are Nell's live eels (a
+  capture with a net), Toll's undelivered letters (a delivery over three maps) and the Shell Shrine (a build). Shrine
+  Roof drops only from Shrineback and Vashk's Reach from Vashk. It has the Fenstalker album set (Stun resistance) and
+  keeps the official jungle music.
 - Below it, the Moonlit Hollows' drowned crypt (F2 and F3, levels 28 to 32) holds the dead of an old moon-worshipping
   court and their keepers: Tomb Hoppers that curse; Chained Mourners that curse and knock their prey back with Spear
   Stab; Drowned Prisoners that help their own kind, slow their prey and cast Quagmire; Funeral Puppets that cast Soul

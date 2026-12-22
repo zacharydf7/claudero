@@ -8,67 +8,67 @@
 	end;
 
 OnInit:
-	// The raw strength of a typical area of each level from 1 to 250 (curve: 1.3094 * level ^ 2.039). Power
+	// The raw strength of a typical area of each level from 1 to 250 (curve: 1.3056 * level ^ 2.039). Power
 	// shows 20 times the level whose strength a character or map matches.
-	setarray $@PowerCurve[1], 1, 5, 12, 22, 35, 51, 69, 91, 115, 143, 174, 207, 244, 284, 327, 373, 422, 474, 529, 588,
-		649, 714, 782, 852, 926, 1003, 1084, 1167, 1254, 1343, 1436, 1532, 1631, 1734, 1839, 1948, 2060, 2175, 2293,
-		2415, 2539, 2667, 2798, 2933, 3070, 3211, 3355, 3502, 3652, 3806, 3962, 4122, 4286, 4452, 4622, 4795, 4971,
-		5150, 5333, 5519, 5708, 5900, 6096, 6295, 6497, 6702, 6911, 7123, 7338, 7556, 7778, 8003, 8231, 8463, 8698,
-		8936, 9177, 9422, 9669, 9921, 10175, 10433, 10694, 10958, 11226, 11496, 11771, 12048, 12329, 12613, 12900,
-		13191, 13485, 13782, 14082, 14386, 14693, 15004, 15318, 15635, 15955, 16279, 16606, 16936, 17270, 17607, 17947,
-		18290, 18637, 18987, 19341, 19698, 20058, 20422, 20788, 21159, 21532, 21909, 22289, 22672, 23059, 23449, 23843,
-		24240, 24640, 25043, 25450, 25860, 26274, 26691, 27111, 27535, 27961, 28392, 28825, 29262, 29703, 30146, 30593,
-		31044, 31497, 31954, 32415, 32878, 33346, 33816, 34290, 34767, 35248, 35731, 36219, 36709, 37203, 37701, 38202,
-		38706, 39213, 39724, 40238, 40756, 41277, 41801, 42329, 42860, 43394, 43932, 44473, 45018, 45566, 46117, 46672,
-		47230, 47791, 48356, 48924, 49496, 50071, 50649, 51231, 51816, 52404, 52996, 53592, 54190, 54792, 55398, 56007,
-		56619, 57234, 57853, 58476, 59102, 59731, 60363, 60999, 61639, 62282, 62928, 63577, 64230, 64887, 65546, 66210,
-		66876, 67546, 68220, 68896, 69577, 70260, 70947, 71638, 72331, 73029, 73729, 74433, 75141, 75851, 76566, 77283,
-		78005, 78729, 79457, 80188, 80923, 81661, 82403, 83148, 83896, 84648, 85403, 86162, 86924, 87689, 88458, 89230,
-		90006, 90785, 91568, 92354, 93143, 93936, 94733, 95532, 96335, 97142, 97952, 98765, 99582, 100402, 101226;
+	setarray $@PowerCurve[1], 1, 5, 12, 22, 35, 50, 69, 91, 115, 143, 174, 207, 244, 284, 327, 373, 422, 474, 529, 587,
+		649, 713, 781, 852, 926, 1003, 1083, 1166, 1253, 1342, 1435, 1531, 1630, 1733, 1838, 1947, 2059, 2174, 2292,
+		2414, 2538, 2666, 2797, 2931, 3069, 3210, 3353, 3501, 3651, 3804, 3961, 4121, 4284, 4451, 4621, 4794, 4970,
+		5149, 5332, 5518, 5707, 5899, 6095, 6294, 6496, 6701, 6910, 7122, 7337, 7556, 7777, 8002, 8231, 8462, 8697,
+		8935, 9176, 9421, 9669, 9920, 10175, 10433, 10694, 10958, 11226, 11497, 11771, 12048, 12329, 12613, 12901,
+		13192, 13486, 13783, 14084, 14388, 14695, 15005, 15319, 15636, 15957, 16281, 16608, 16938, 17272, 17609, 17950,
+		18293, 18641, 18991, 19345, 19702, 20062, 20426, 20793, 21163, 21537, 21914, 22294, 22678, 23065, 23455, 23849,
+		24246, 24646, 25050, 25457, 25868, 26281, 26699, 27119, 27543, 27970, 28401, 28834, 29272, 29712, 30156, 30603,
+		31054, 31508, 31965, 32426, 32890, 33358, 33828, 34303, 34780, 35261, 35745, 36233, 36724, 37218, 37716, 38217,
+		38721, 39229, 39741, 40255, 40773, 41294, 41819, 42347, 42879, 43414, 43952, 44493, 45038, 45587, 46138, 46694,
+		47252, 47814, 48379, 48948, 49520, 50095, 50674, 51256, 51842, 52431, 53023, 53619, 54218, 54821, 55427, 56036,
+		56649, 57265, 57885, 58508, 59134, 59764, 60397, 61033, 61673, 62317, 62963, 63614, 64267, 64924, 65584, 66248,
+		66915, 67586, 68260, 68937, 69618, 70302, 70990, 71681, 72376, 73073, 73775, 74479, 75187, 75899, 76614, 77332,
+		78054, 78779, 79508, 80240, 80975, 81714, 82456, 83202, 83951, 84704, 85460, 86219, 86982, 87748, 88518, 89291,
+		90068, 90847, 91631, 92418, 93208, 94002, 94799, 95599, 96403, 97210, 98021, 98836, 99653, 100474, 101299;
 	// A typical act-map monster of each level from 1 to 150: its HIT, FLEE, DEF, MDEF and middle ATK, and
 	// the square root of the damage to take to outlast it over the damage a second to kill it, in
 	// hundredths.
-	setarray $@RefHit[1], 137, 139, 141, 144, 146, 148, 151, 153, 155, 158, 160, 162, 165, 167, 170, 172, 174, 177, 179,
-		181, 184, 186, 188, 191, 193, 195, 198, 200, 202, 205, 207, 209, 212, 214, 217, 219, 221, 224, 226, 228, 231,
-		233, 235, 238, 240, 242, 245, 247, 249, 252, 254, 256, 259, 261, 264, 266, 268, 271, 273, 275, 278, 280, 282,
-		285, 287, 289, 292, 294, 296, 299, 301, 303, 306, 308, 310, 313, 315, 318, 320, 322, 325, 327, 329, 332, 334,
+	setarray $@RefHit[1], 137, 139, 141, 144, 146, 149, 151, 153, 156, 158, 160, 163, 165, 167, 170, 172, 174, 177, 179,
+		181, 184, 186, 188, 191, 193, 195, 198, 200, 203, 205, 207, 210, 212, 214, 217, 219, 221, 224, 226, 228, 231,
+		233, 235, 238, 240, 242, 245, 247, 249, 252, 254, 257, 259, 261, 264, 266, 268, 271, 273, 275, 278, 280, 282,
+		285, 287, 289, 292, 294, 296, 299, 301, 303, 306, 308, 311, 313, 315, 318, 320, 322, 325, 327, 329, 332, 334,
 		336, 339, 341, 343, 346, 348, 350, 353, 355, 357, 360, 362, 365, 367, 369, 372, 374, 376, 379, 381, 383, 386,
-		388, 390, 393, 395, 397, 400, 402, 404, 407, 409, 412, 414, 416, 419, 421, 423, 426, 428, 430, 433, 435, 437,
-		440, 442, 444, 447, 449, 451, 454, 456, 459, 461, 463, 466, 468, 470, 473, 475, 477, 480, 482, 484, 487;
-	setarray $@RefFlee[1], 83, 85, 87, 89, 91, 94, 96, 98, 100, 102, 104, 106, 108, 111, 113, 115, 117, 119, 121, 123,
-		125, 127, 130, 132, 134, 136, 138, 140, 142, 144, 146, 149, 151, 153, 155, 157, 159, 161, 163, 166, 168, 170,
-		172, 174, 176, 178, 180, 182, 185, 187, 189, 191, 193, 195, 197, 199, 202, 204, 206, 208, 210, 212, 214, 216,
-		218, 221, 223, 225, 227, 229, 231, 233, 235, 237, 240, 242, 244, 246, 248, 250, 252, 254, 257, 259, 261, 263,
+		388, 390, 393, 395, 397, 400, 402, 404, 407, 409, 411, 414, 416, 419, 421, 423, 426, 428, 430, 433, 435, 437,
+		440, 442, 444, 447, 449, 451, 454, 456, 458, 461, 463, 466, 468, 470, 473, 475, 477, 480, 482, 484, 487;
+	setarray $@RefFlee[1], 83, 85, 87, 90, 92, 94, 96, 98, 100, 102, 104, 107, 109, 111, 113, 115, 117, 119, 121, 123,
+		126, 128, 130, 132, 134, 136, 138, 140, 142, 145, 147, 149, 151, 153, 155, 157, 159, 161, 164, 166, 168, 170,
+		172, 174, 176, 178, 180, 183, 185, 187, 189, 191, 193, 195, 197, 200, 202, 204, 206, 208, 210, 212, 214, 216,
+		219, 221, 223, 225, 227, 229, 231, 233, 235, 238, 240, 242, 244, 246, 248, 250, 252, 254, 257, 259, 261, 263,
 		265, 267, 269, 271, 273, 276, 278, 280, 282, 284, 286, 288, 290, 293, 295, 297, 299, 301, 303, 305, 307, 309,
-		312, 314, 316, 318, 320, 322, 324, 326, 328, 331, 333, 335, 337, 339, 341, 343, 345, 348, 350, 352, 354, 356,
-		358, 360, 362, 364, 367, 369, 371, 373, 375, 377, 379, 381, 384, 386, 388, 390, 392, 394, 396, 398;
-	setarray $@RefDef[1], 6, 8, 9, 10, 11, 12, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 27, 28, 29, 30, 31, 33, 34,
-		35, 36, 37, 38, 40, 41, 42, 43, 44, 46, 47, 48, 49, 50, 51, 53, 54, 55, 56, 57, 59, 60, 61, 62, 63, 64, 66, 67,
-		68, 69, 70, 72, 73, 74, 75, 76, 77, 79, 80, 81, 82, 83, 85, 86, 87, 88, 89, 90, 92, 93, 94, 95, 96, 98, 99, 100,
+		312, 314, 316, 318, 320, 322, 324, 326, 328, 331, 333, 335, 337, 339, 341, 343, 345, 347, 350, 352, 354, 356,
+		358, 360, 362, 364, 366, 369, 371, 373, 375, 377, 379, 381, 383, 385, 388, 390, 392, 394, 396, 398;
+	setarray $@RefDef[1], 6, 8, 9, 10, 11, 12, 13, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 28, 29, 30, 31, 32, 34,
+		35, 36, 37, 38, 40, 41, 42, 43, 44, 45, 47, 48, 49, 50, 51, 53, 54, 55, 56, 57, 58, 60, 61, 62, 63, 64, 66, 67,
+		68, 69, 70, 71, 73, 74, 75, 76, 77, 79, 80, 81, 82, 83, 84, 86, 87, 88, 89, 90, 92, 93, 94, 95, 96, 97, 99, 100,
 		101, 102, 103, 105, 106, 107, 108, 109, 111, 112, 113, 114, 115, 116, 118, 119, 120, 121, 122, 124, 125, 126,
 		127, 128, 129, 131, 132, 133, 134, 135, 137, 138, 139, 140, 141, 142, 144, 145, 146, 147, 148, 150, 151, 152,
 		153, 154, 155, 157, 158, 159, 160, 161, 163, 164, 165, 166, 167, 168, 170, 171, 172, 173, 174, 176, 177, 178,
-		179, 180, 181, 183;
-	setarray $@RefMdef[1], 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 8, 8, 9, 9, 10, 10, 11, 11,
+		179, 180, 182, 183;
+	setarray $@RefMdef[1], 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11,
 		12, 12, 13, 13, 14, 14, 15, 15, 16, 17, 17, 18, 18, 19, 19, 20, 20, 21, 21, 22, 22, 23, 23, 24, 24, 25, 25, 26,
 		27, 27, 28, 28, 29, 29, 30, 30, 31, 31, 32, 32, 33, 33, 34, 34, 35, 35, 36, 37, 37, 38, 38, 39, 39, 40, 40, 41,
 		41, 42, 42, 43, 43, 44, 44, 45, 46, 46, 47, 47, 48, 48, 49, 49, 50, 50, 51, 51, 52, 52, 53, 53, 54, 54, 55, 56,
 		56, 57, 57, 58, 58, 59, 59, 60, 60, 61, 61, 62, 62, 63, 63, 64, 64, 65, 66, 66, 67, 67, 68, 68, 69, 69, 70, 70,
 		71, 71, 72, 72, 73, 73, 74, 75;
-	setarray $@RefAtk[1], 0, 1, 3, 5, 6, 9, 11, 14, 17, 20, 23, 26, 30, 33, 37, 41, 46, 50, 55, 59, 64, 69, 74, 79, 85,
-		90, 96, 101, 107, 113, 119, 126, 132, 138, 145, 152, 158, 165, 172, 179, 187, 194, 201, 209, 217, 224, 232, 240,
-		248, 256, 265, 273, 281, 290, 299, 307, 316, 325, 334, 343, 352, 362, 371, 380, 390, 400, 409, 419, 429, 439,
-		449, 459, 469, 480, 490, 501, 511, 522, 533, 543, 554, 565, 576, 588, 599, 610, 622, 633, 645, 656, 668, 680,
+	setarray $@RefAtk[1], 0, 1, 3, 5, 6, 9, 11, 14, 16, 20, 23, 26, 30, 33, 37, 41, 46, 50, 54, 59, 64, 69, 74, 79, 85,
+		90, 96, 101, 107, 113, 119, 125, 132, 138, 145, 151, 158, 165, 172, 179, 187, 194, 201, 209, 216, 224, 232, 240,
+		248, 256, 264, 273, 281, 290, 298, 307, 316, 325, 334, 343, 352, 361, 371, 380, 390, 399, 409, 419, 429, 439,
+		449, 459, 469, 480, 490, 501, 511, 522, 533, 543, 554, 565, 576, 588, 599, 610, 621, 633, 644, 656, 668, 680,
 		691, 703, 715, 727, 740, 752, 764, 777, 789, 802, 814, 827, 840, 852, 865, 878, 891, 904, 918, 931, 944, 958,
-		971, 985, 998, 1012, 1026, 1039, 1053, 1067, 1081, 1095, 1110, 1124, 1138, 1152, 1167, 1181, 1196, 1211, 1225,
-		1240, 1255, 1270, 1285, 1300, 1315, 1330, 1345, 1361, 1376, 1391, 1407, 1422, 1438, 1454, 1469, 1485;
-	setarray $@RefSplit[1], 569, 481, 436, 407, 386, 369, 355, 344, 335, 326, 319, 312, 306, 301, 296, 291, 287, 283,
-		279, 276, 273, 270, 267, 264, 261, 259, 256, 254, 252, 250, 248, 246, 244, 243, 241, 239, 238, 236, 235, 233,
-		232, 231, 229, 228, 227, 225, 224, 223, 222, 221, 220, 219, 218, 217, 216, 215, 214, 213, 212, 211, 211, 210,
+		971, 985, 998, 1012, 1026, 1040, 1053, 1067, 1081, 1096, 1110, 1124, 1138, 1153, 1167, 1182, 1196, 1211, 1225,
+		1240, 1255, 1270, 1285, 1300, 1315, 1330, 1345, 1361, 1376, 1392, 1407, 1423, 1438, 1454, 1470, 1485;
+	setarray $@RefSplit[1], 571, 483, 438, 408, 387, 370, 356, 345, 335, 327, 319, 313, 307, 301, 296, 292, 287, 283,
+		280, 276, 273, 270, 267, 264, 262, 259, 257, 254, 252, 250, 248, 246, 245, 243, 241, 239, 238, 236, 235, 233,
+		232, 231, 229, 228, 227, 226, 224, 223, 222, 221, 220, 219, 218, 217, 216, 215, 214, 213, 212, 212, 211, 210,
 		209, 208, 207, 207, 206, 205, 204, 204, 203, 202, 202, 201, 200, 200, 199, 198, 198, 197, 197, 196, 196, 195,
 		194, 194, 193, 193, 192, 192, 191, 191, 190, 190, 189, 189, 188, 188, 187, 187, 186, 186, 186, 185, 185, 184,
 		184, 183, 183, 183, 182, 182, 181, 181, 181, 180, 180, 180, 179, 179, 178, 178, 178, 177, 177, 177, 176, 176,
-		176, 175, 175, 175, 174, 174, 174, 174, 173, 173, 173, 172, 172, 172, 171, 171, 171, 171, 170, 170, 170, 169;
+		176, 175, 175, 175, 174, 174, 174, 173, 173, 173, 173, 172, 172, 172, 171, 171, 171, 170, 170, 170, 170, 169;
 	// Each hunting map's recommended power (F_MapPower in acts.txt), the higher of the attack and
 	// defense it takes; those two, for F_AreaPower's hint; and its biggest hit (F_HitWarning).
 	$@MapPower_a1_den = 293;
@@ -76,7 +76,7 @@ OnInit:
 	$@MapDefense_a1_den = 293;
 	$@MapHit_a1_den = 87;
 	$@MapPower_a1_dun01 = 518;
-	$@MapAttack_a1_dun01 = 443;
+	$@MapAttack_a1_dun01 = 444;
 	$@MapDefense_a1_dun01 = 518;
 	$@MapHit_a1_dun01 = 92;
 	$@MapPower_a1_dun02 = 531;
@@ -88,19 +88,19 @@ OnInit:
 	$@MapDefense_a1_dun03 = 531;
 	$@MapHit_a1_dun03 = 153;
 	$@MapPower_a1_dun04 = 729;
-	$@MapAttack_a1_dun04 = 623;
+	$@MapAttack_a1_dun04 = 624;
 	$@MapDefense_a1_dun04 = 729;
 	$@MapHit_a1_dun04 = 132;
 	$@MapPower_a1_ember01 = 2488;
 	$@MapAttack_a1_ember01 = 2488;
 	$@MapDefense_a1_ember01 = 2423;
 	$@MapHit_a1_ember01 = 1651;
-	$@MapPower_a1_ember02 = 2715;
-	$@MapAttack_a1_ember02 = 2715;
+	$@MapPower_a1_ember02 = 2714;
+	$@MapAttack_a1_ember02 = 2714;
 	$@MapDefense_a1_ember02 = 2461;
 	$@MapHit_a1_ember02 = 1603;
-	$@MapPower_a1_ember03 = 2715;
-	$@MapAttack_a1_ember03 = 2715;
+	$@MapPower_a1_ember03 = 2714;
+	$@MapAttack_a1_ember03 = 2714;
 	$@MapDefense_a1_ember03 = 2461;
 	$@MapHit_a1_ember03 = 2110;
 	$@MapPower_a1_fild01 = 226;
@@ -120,7 +120,7 @@ OnInit:
 	$@MapDefense_a1_fild04 = 470;
 	$@MapHit_a1_fild04 = 138;
 	$@MapPower_a1_fild05 = 187;
-	$@MapAttack_a1_fild05 = 123;
+	$@MapAttack_a1_fild05 = 124;
 	$@MapDefense_a1_fild05 = 187;
 	$@MapHit_a1_fild05 = 53;
 	$@MapPower_a1_fild06 = 271;
@@ -128,13 +128,13 @@ OnInit:
 	$@MapDefense_a1_fild06 = 271;
 	$@MapHit_a1_fild06 = 58;
 	$@MapPower_a1_fild07 = 299;
-	$@MapAttack_a1_fild07 = 259;
+	$@MapAttack_a1_fild07 = 260;
 	$@MapDefense_a1_fild07 = 299;
 	$@MapHit_a1_fild07 = 85;
 	$@MapPower_a1_fild08 = 405;
 	$@MapAttack_a1_fild08 = 405;
 	$@MapDefense_a1_fild08 = 357;
-	$@MapHit_a1_fild08 = 78;
+	$@MapHit_a1_fild08 = 95;
 	$@MapPower_a1_rift = 176;
 	$@MapAttack_a1_rift = 95;
 	$@MapDefense_a1_rift = 176;
@@ -147,12 +147,12 @@ OnInit:
 	$@MapAttack_a1_rift002 = 95;
 	$@MapDefense_a1_rift002 = 176;
 	$@MapHit_a1_rift002 = 19;
-	$@MapPower_a1_rift003 = 217;
+	$@MapPower_a1_rift003 = 216;
 	$@MapAttack_a1_rift003 = 95;
-	$@MapDefense_a1_rift003 = 217;
+	$@MapDefense_a1_rift003 = 216;
 	$@MapHit_a1_rift003 = 22;
 	$@MapPower_a1_rift004 = 286;
-	$@MapAttack_a1_rift004 = 150;
+	$@MapAttack_a1_rift004 = 151;
 	$@MapDefense_a1_rift004 = 286;
 	$@MapHit_a1_rift004 = 54;
 	$@MapPower_a1_rift005 = 176;
@@ -180,7 +180,7 @@ OnInit:
 	$@MapDefense_a1_rift010 = 176;
 	$@MapHit_a1_rift010 = 19;
 	$@MapPower_a1_rift011 = 428;
-	$@MapAttack_a1_rift011 = 161;
+	$@MapAttack_a1_rift011 = 162;
 	$@MapDefense_a1_rift011 = 428;
 	$@MapHit_a1_rift011 = 74;
 	$@MapPower_a1_rift012 = 277;
@@ -196,7 +196,7 @@ OnInit:
 	$@MapDefense_a1_rift014 = 450;
 	$@MapHit_a1_rift014 = 123;
 	$@MapPower_a1_rift015 = 919;
-	$@MapAttack_a1_rift015 = 304;
+	$@MapAttack_a1_rift015 = 305;
 	$@MapDefense_a1_rift015 = 919;
 	$@MapHit_a1_rift015 = 258;
 	$@MapPower_a1_rift016 = 277;
@@ -224,7 +224,7 @@ OnInit:
 	$@MapDefense_a1_rift021 = 2081;
 	$@MapHit_a1_rift021 = 576;
 	$@MapPower_a1_rift022 = 428;
-	$@MapAttack_a1_rift022 = 161;
+	$@MapAttack_a1_rift022 = 162;
 	$@MapDefense_a1_rift022 = 428;
 	$@MapHit_a1_rift022 = 78;
 	$@MapPower_a1_rift023 = 277;
@@ -236,7 +236,7 @@ OnInit:
 	$@MapDefense_a1_rift024 = 376;
 	$@MapHit_a1_rift024 = 115;
 	$@MapPower_a1_rift025 = 900;
-	$@MapAttack_a1_rift025 = 284;
+	$@MapAttack_a1_rift025 = 285;
 	$@MapDefense_a1_rift025 = 900;
 	$@MapHit_a1_rift025 = 212;
 	$@MapPower_a1_rift026 = 450;
@@ -248,7 +248,7 @@ OnInit:
 	$@MapDefense_a1_rift027 = 450;
 	$@MapHit_a1_rift027 = 84;
 	$@MapPower_a1_rift028 = 267;
-	$@MapAttack_a1_rift028 = 114;
+	$@MapAttack_a1_rift028 = 115;
 	$@MapDefense_a1_rift028 = 267;
 	$@MapHit_a1_rift028 = 180;
 	$@MapPower_a1_rift029 = 1373;
@@ -271,9 +271,9 @@ OnInit:
 	$@MapAttack_a1_rift033 = 214;
 	$@MapDefense_a1_rift033 = 603;
 	$@MapHit_a1_rift033 = 139;
-	$@MapPower_a1_rift034 = 217;
+	$@MapPower_a1_rift034 = 216;
 	$@MapAttack_a1_rift034 = 95;
-	$@MapDefense_a1_rift034 = 217;
+	$@MapDefense_a1_rift034 = 216;
 	$@MapHit_a1_rift034 = 22;
 	$@MapPower_a1_rift035 = 302;
 	$@MapAttack_a1_rift035 = 134;
@@ -288,12 +288,12 @@ OnInit:
 	$@MapDefense_a1_rift037 = 629;
 	$@MapHit_a1_rift037 = 148;
 	$@MapPower_a1_rift038 = 291;
-	$@MapAttack_a1_rift038 = 106;
+	$@MapAttack_a1_rift038 = 107;
 	$@MapDefense_a1_rift038 = 291;
 	$@MapHit_a1_rift038 = 206;
-	$@MapPower_a1_rift039 = 7569;
-	$@MapAttack_a1_rift039 = 3734;
-	$@MapDefense_a1_rift039 = 7569;
+	$@MapPower_a1_rift039 = 7567;
+	$@MapAttack_a1_rift039 = 3733;
+	$@MapDefense_a1_rift039 = 7567;
 	$@MapHit_a1_rift039 = 2995;
 	$@MapPower_a1_rift040 = 1724;
 	$@MapAttack_a1_rift040 = 493;
@@ -320,11 +320,11 @@ OnInit:
 	$@MapDefense_a1_rift045 = 480;
 	$@MapHit_a1_rift045 = 152;
 	$@MapPower_a1_rift046 = 857;
-	$@MapAttack_a1_rift046 = 297;
+	$@MapAttack_a1_rift046 = 298;
 	$@MapDefense_a1_rift046 = 857;
 	$@MapHit_a1_rift046 = 288;
 	$@MapPower_a1_rift047 = 444;
-	$@MapAttack_a1_rift047 = 171;
+	$@MapAttack_a1_rift047 = 172;
 	$@MapDefense_a1_rift047 = 444;
 	$@MapHit_a1_rift047 = 80;
 	$@MapPower_a1_rift048 = 497;
@@ -344,7 +344,7 @@ OnInit:
 	$@MapDefense_a1_rift051 = 1551;
 	$@MapHit_a1_rift051 = 828;
 	$@MapPower_a1_rift052 = 444;
-	$@MapAttack_a1_rift052 = 153;
+	$@MapAttack_a1_rift052 = 154;
 	$@MapDefense_a1_rift052 = 444;
 	$@MapHit_a1_rift052 = 87;
 	$@MapPower_a1_rift053 = 1125;
@@ -371,9 +371,9 @@ OnInit:
 	$@MapAttack_a1_rift058 = 493;
 	$@MapDefense_a1_rift058 = 2081;
 	$@MapHit_a1_rift058 = 660;
-	$@MapPower_a1_rift059 = 904;
-	$@MapAttack_a1_rift059 = 297;
-	$@MapDefense_a1_rift059 = 904;
+	$@MapPower_a1_rift059 = 903;
+	$@MapAttack_a1_rift059 = 298;
+	$@MapDefense_a1_rift059 = 903;
 	$@MapHit_a1_rift059 = 258;
 	$@MapPower_a1_rift060 = 521;
 	$@MapAttack_a1_rift060 = 189;
@@ -392,7 +392,7 @@ OnInit:
 	$@MapDefense_a1_rift063 = 603;
 	$@MapHit_a1_rift063 = 139;
 	$@MapPower_a1_rift064 = 988;
-	$@MapAttack_a1_rift064 = 440;
+	$@MapAttack_a1_rift064 = 441;
 	$@MapDefense_a1_rift064 = 988;
 	$@MapHit_a1_rift064 = 524;
 	$@MapPower_a1_rift065 = 795;
@@ -412,20 +412,20 @@ OnInit:
 	$@MapDefense_a1_rift068 = 603;
 	$@MapHit_a1_rift068 = 126;
 	$@MapPower_a1_rift069 = 692;
-	$@MapAttack_a1_rift069 = 288;
+	$@MapAttack_a1_rift069 = 289;
 	$@MapDefense_a1_rift069 = 692;
 	$@MapHit_a1_rift069 = 195;
 	$@MapPower_a1_rift070 = 684;
 	$@MapAttack_a1_rift070 = 268;
 	$@MapDefense_a1_rift070 = 684;
 	$@MapHit_a1_rift070 = 214;
-	$@MapPower_a1_rift071 = 4277;
+	$@MapPower_a1_rift071 = 4276;
 	$@MapAttack_a1_rift071 = 601;
-	$@MapDefense_a1_rift071 = 4277;
+	$@MapDefense_a1_rift071 = 4276;
 	$@MapHit_a1_rift071 = 622;
-	$@MapPower_a1_rift072 = 904;
+	$@MapPower_a1_rift072 = 903;
 	$@MapAttack_a1_rift072 = 284;
-	$@MapDefense_a1_rift072 = 904;
+	$@MapDefense_a1_rift072 = 903;
 	$@MapHit_a1_rift072 = 201;
 	$@MapPower_a1_rift073 = 716;
 	$@MapAttack_a1_rift073 = 236;
@@ -444,11 +444,11 @@ OnInit:
 	$@MapDefense_a1_rift076 = 485;
 	$@MapHit_a1_rift076 = 124;
 	$@MapPower_a1_rift077 = 291;
-	$@MapAttack_a1_rift077 = 106;
+	$@MapAttack_a1_rift077 = 107;
 	$@MapDefense_a1_rift077 = 291;
 	$@MapHit_a1_rift077 = 36;
 	$@MapPower_a1_rift078 = 974;
-	$@MapAttack_a1_rift078 = 440;
+	$@MapAttack_a1_rift078 = 441;
 	$@MapDefense_a1_rift078 = 974;
 	$@MapHit_a1_rift078 = 488;
 	$@MapPower_a1_rift079 = 3070;
@@ -464,11 +464,11 @@ OnInit:
 	$@MapDefense_a1_rift081 = 1415;
 	$@MapHit_a1_rift081 = 315;
 	$@MapPower_a1_rift082 = 444;
-	$@MapAttack_a1_rift082 = 171;
+	$@MapAttack_a1_rift082 = 172;
 	$@MapDefense_a1_rift082 = 444;
 	$@MapHit_a1_rift082 = 80;
 	$@MapPower_a1_rift083 = 900;
-	$@MapAttack_a1_rift083 = 284;
+	$@MapAttack_a1_rift083 = 285;
 	$@MapDefense_a1_rift083 = 900;
 	$@MapHit_a1_rift083 = 212;
 	$@MapPower_a1_rift084 = 981;
@@ -483,16 +483,16 @@ OnInit:
 	$@MapAttack_a1_rift086 = 366;
 	$@MapDefense_a1_rift086 = 857;
 	$@MapHit_a1_rift086 = 378;
-	$@MapPower_a1_rift087 = 647;
+	$@MapPower_a1_rift087 = 648;
 	$@MapAttack_a1_rift087 = 326;
-	$@MapDefense_a1_rift087 = 647;
+	$@MapDefense_a1_rift087 = 648;
 	$@MapHit_a1_rift087 = 250;
 	$@MapPower_a1_rift088 = 2081;
 	$@MapAttack_a1_rift088 = 508;
 	$@MapDefense_a1_rift088 = 2081;
 	$@MapHit_a1_rift088 = 606;
 	$@MapPower_a1_rift089 = 988;
-	$@MapAttack_a1_rift089 = 346;
+	$@MapAttack_a1_rift089 = 347;
 	$@MapDefense_a1_rift089 = 988;
 	$@MapHit_a1_rift089 = 317;
 	$@MapPower_a1_rift090 = 1415;
@@ -504,7 +504,7 @@ OnInit:
 	$@MapDefense_a1_rift091 = 936;
 	$@MapHit_a1_rift091 = 402;
 	$@MapPower_a1_rift092 = 728;
-	$@MapAttack_a1_rift092 = 346;
+	$@MapAttack_a1_rift092 = 347;
 	$@MapDefense_a1_rift092 = 728;
 	$@MapHit_a1_rift092 = 403;
 	$@MapPower_a1_rift093 = 2696;
@@ -540,11 +540,11 @@ OnInit:
 	$@MapDefense_a1_rift100 = 988;
 	$@MapHit_a1_rift100 = 661;
 	$@MapPower_a1_rift101 = 845;
-	$@MapAttack_a1_rift101 = 323;
+	$@MapAttack_a1_rift101 = 324;
 	$@MapDefense_a1_rift101 = 845;
 	$@MapHit_a1_rift101 = 485;
 	$@MapPower_a1_rift102 = 988;
-	$@MapAttack_a1_rift102 = 346;
+	$@MapAttack_a1_rift102 = 347;
 	$@MapDefense_a1_rift102 = 988;
 	$@MapHit_a1_rift102 = 319;
 	$@MapPower_a1_rift103 = 2018;
@@ -555,17 +555,17 @@ OnInit:
 	$@MapAttack_a1_rift104 = 318;
 	$@MapDefense_a1_rift104 = 1669;
 	$@MapHit_a1_rift104 = 375;
-	$@MapPower_a1_rift105 = 1616;
-	$@MapAttack_a1_rift105 = 423;
-	$@MapDefense_a1_rift105 = 1616;
+	$@MapPower_a1_rift105 = 1615;
+	$@MapAttack_a1_rift105 = 424;
+	$@MapDefense_a1_rift105 = 1615;
 	$@MapHit_a1_rift105 = 380;
 	$@MapPower_a1_rift106 = 796;
 	$@MapAttack_a1_rift106 = 359;
 	$@MapDefense_a1_rift106 = 796;
 	$@MapHit_a1_rift106 = 253;
-	$@MapPower_a1_rift107 = 4277;
+	$@MapPower_a1_rift107 = 4276;
 	$@MapAttack_a1_rift107 = 601;
-	$@MapDefense_a1_rift107 = 4277;
+	$@MapDefense_a1_rift107 = 4276;
 	$@MapHit_a1_rift107 = 712;
 	$@MapPower_a1_rift108 = 936;
 	$@MapAttack_a1_rift108 = 366;
@@ -580,7 +580,7 @@ OnInit:
 	$@MapDefense_a1_rift110 = 879;
 	$@MapHit_a1_rift110 = 515;
 	$@MapPower_a1_rift111 = 1961;
-	$@MapAttack_a1_rift111 = 678;
+	$@MapAttack_a1_rift111 = 679;
 	$@MapDefense_a1_rift111 = 1961;
 	$@MapHit_a1_rift111 = 1358;
 	$@MapPower_a1_rift112 = 3530;
@@ -588,7 +588,7 @@ OnInit:
 	$@MapDefense_a1_rift112 = 3530;
 	$@MapHit_a1_rift112 = 677;
 	$@MapPower_a1_rift113 = 1125;
-	$@MapAttack_a1_rift113 = 440;
+	$@MapAttack_a1_rift113 = 441;
 	$@MapDefense_a1_rift113 = 1125;
 	$@MapHit_a1_rift113 = 524;
 	$@MapPower_a1_rift114 = 1270;
@@ -603,9 +603,9 @@ OnInit:
 	$@MapAttack_a1_rift116 = 301;
 	$@MapDefense_a1_rift116 = 884;
 	$@MapHit_a1_rift116 = 212;
-	$@MapPower_a1_rift117 = 1616;
-	$@MapAttack_a1_rift117 = 423;
-	$@MapDefense_a1_rift117 = 1616;
+	$@MapPower_a1_rift117 = 1615;
+	$@MapAttack_a1_rift117 = 424;
+	$@MapDefense_a1_rift117 = 1615;
 	$@MapHit_a1_rift117 = 412;
 	$@MapPower_a1_rift118 = 807;
 	$@MapAttack_a1_rift118 = 335;
@@ -632,11 +632,11 @@ OnInit:
 	$@MapDefense_a1_rift123 = 1125;
 	$@MapHit_a1_rift123 = 486;
 	$@MapPower_a1_rift124 = 900;
-	$@MapAttack_a1_rift124 = 284;
+	$@MapAttack_a1_rift124 = 285;
 	$@MapDefense_a1_rift124 = 900;
 	$@MapHit_a1_rift124 = 299;
 	$@MapPower_a1_rift125 = 1711;
-	$@MapAttack_a1_rift125 = 487;
+	$@MapAttack_a1_rift125 = 488;
 	$@MapDefense_a1_rift125 = 1711;
 	$@MapHit_a1_rift125 = 546;
 	$@MapPower_a1_rift126 = 803;
@@ -647,9 +647,9 @@ OnInit:
 	$@MapAttack_a1_rift127 = 744;
 	$@MapDefense_a1_rift127 = 3070;
 	$@MapHit_a1_rift127 = 884;
-	$@MapPower_a1_rift128 = 2231;
+	$@MapPower_a1_rift128 = 2230;
 	$@MapAttack_a1_rift128 = 662;
-	$@MapDefense_a1_rift128 = 2231;
+	$@MapDefense_a1_rift128 = 2230;
 	$@MapHit_a1_rift128 = 747;
 	$@MapPower_a1_rift129 = 425;
 	$@MapAttack_a1_rift129 = 192;
@@ -667,12 +667,12 @@ OnInit:
 	$@MapAttack_a1_rift132 = 432;
 	$@MapDefense_a1_rift132 = 1016;
 	$@MapHit_a1_rift132 = 554;
-	$@MapPower_a1_rift133 = 2231;
+	$@MapPower_a1_rift133 = 2230;
 	$@MapAttack_a1_rift133 = 662;
-	$@MapDefense_a1_rift133 = 2231;
+	$@MapDefense_a1_rift133 = 2230;
 	$@MapHit_a1_rift133 = 747;
 	$@MapPower_a1_rift134 = 1068;
-	$@MapAttack_a1_rift134 = 383;
+	$@MapAttack_a1_rift134 = 384;
 	$@MapDefense_a1_rift134 = 1068;
 	$@MapHit_a1_rift134 = 407;
 	$@MapPower_a1_rift135 = 1373;
@@ -692,7 +692,7 @@ OnInit:
 	$@MapDefense_a1_rift138 = 1149;
 	$@MapHit_a1_rift138 = 1897;
 	$@MapPower_a1_rift139 = 716;
-	$@MapAttack_a1_rift139 = 243;
+	$@MapAttack_a1_rift139 = 244;
 	$@MapDefense_a1_rift139 = 716;
 	$@MapHit_a1_rift139 = 148;
 	$@MapPower_a2_crypt = 815;
@@ -719,8 +719,8 @@ OnInit:
 	$@MapAttack_a2_fild01 = 587;
 	$@MapDefense_a2_fild01 = 553;
 	$@MapHit_a2_fild01 = 209;
-	$@MapPower_a2_fild02 = 651;
-	$@MapAttack_a2_fild02 = 651;
+	$@MapPower_a2_fild02 = 652;
+	$@MapAttack_a2_fild02 = 652;
 	$@MapDefense_a2_fild02 = 626;
 	$@MapHit_a2_fild02 = 206;
 	$@MapPower_a2_fild03 = 745;
@@ -735,36 +735,36 @@ OnInit:
 	$@MapAttack_a2_fild05 = 781;
 	$@MapDefense_a2_fild05 = 734;
 	$@MapHit_a2_fild05 = 244;
-	$@MapPower_a2_glass01 = 2832;
-	$@MapAttack_a2_glass01 = 2832;
+	$@MapPower_a2_glass01 = 2831;
+	$@MapAttack_a2_glass01 = 2831;
 	$@MapDefense_a2_glass01 = 2612;
 	$@MapHit_a2_glass01 = 2042;
-	$@MapPower_a2_glass02 = 3751;
-	$@MapAttack_a2_glass02 = 3751;
+	$@MapPower_a2_glass02 = 3749;
+	$@MapAttack_a2_glass02 = 3749;
 	$@MapDefense_a2_glass02 = 3047;
 	$@MapHit_a2_glass02 = 2177;
-	$@MapPower_a2_hive01 = 734;
-	$@MapAttack_a2_hive01 = 734;
-	$@MapDefense_a2_hive01 = 691;
+	$@MapPower_a2_hive01 = 735;
+	$@MapAttack_a2_hive01 = 735;
+	$@MapDefense_a2_hive01 = 690;
 	$@MapHit_a2_hive01 = 178;
 	$@MapPower_a2_hive02 = 722;
 	$@MapAttack_a2_hive02 = 722;
-	$@MapDefense_a2_hive02 = 691;
+	$@MapDefense_a2_hive02 = 690;
 	$@MapHit_a2_hive02 = 232;
 	$@MapPower_a2_rift000 = 692;
-	$@MapAttack_a2_rift000 = 288;
+	$@MapAttack_a2_rift000 = 289;
 	$@MapDefense_a2_rift000 = 692;
 	$@MapHit_a2_rift000 = 623;
 	$@MapPower_a2_rift001 = 1853;
 	$@MapAttack_a2_rift001 = 568;
 	$@MapDefense_a2_rift001 = 1853;
 	$@MapHit_a2_rift001 = 709;
-	$@MapPower_a2_rift002 = 3894;
+	$@MapPower_a2_rift002 = 3893;
 	$@MapAttack_a2_rift002 = 521;
-	$@MapDefense_a2_rift002 = 3894;
+	$@MapDefense_a2_rift002 = 3893;
 	$@MapHit_a2_rift002 = 554;
 	$@MapPower_a2_rift003 = 1515;
-	$@MapAttack_a2_rift003 = 504;
+	$@MapAttack_a2_rift003 = 505;
 	$@MapDefense_a2_rift003 = 1515;
 	$@MapHit_a2_rift003 = 652;
 	$@MapPower_a2_rift004 = 1241;
@@ -780,24 +780,24 @@ OnInit:
 	$@MapDefense_a2_rift006 = 1734;
 	$@MapHit_a2_rift006 = 1720;
 	$@MapPower_a2_rift007 = 1068;
-	$@MapAttack_a2_rift007 = 383;
+	$@MapAttack_a2_rift007 = 384;
 	$@MapDefense_a2_rift007 = 1068;
 	$@MapHit_a2_rift007 = 364;
 	$@MapPower_a2_rift008 = 1224;
-	$@MapAttack_a2_rift008 = 580;
+	$@MapAttack_a2_rift008 = 581;
 	$@MapDefense_a2_rift008 = 1224;
 	$@MapHit_a2_rift008 = 605;
 	$@MapPower_a2_rift009 = 868;
 	$@MapAttack_a2_rift009 = 374;
 	$@MapDefense_a2_rift009 = 868;
 	$@MapHit_a2_rift009 = 377;
-	$@MapPower_a2_rift010 = 1895;
+	$@MapPower_a2_rift010 = 1894;
 	$@MapAttack_a2_rift010 = 604;
-	$@MapDefense_a2_rift010 = 1895;
+	$@MapDefense_a2_rift010 = 1894;
 	$@MapHit_a2_rift010 = 603;
-	$@MapPower_a2_rift011 = 1616;
+	$@MapPower_a2_rift011 = 1615;
 	$@MapAttack_a2_rift011 = 412;
-	$@MapDefense_a2_rift011 = 1616;
+	$@MapDefense_a2_rift011 = 1615;
 	$@MapHit_a2_rift011 = 506;
 	$@MapPower_a2_rift012 = 3070;
 	$@MapAttack_a2_rift012 = 744;
@@ -807,33 +807,33 @@ OnInit:
 	$@MapAttack_a2_rift013 = 812;
 	$@MapDefense_a2_rift013 = 1721;
 	$@MapHit_a2_rift013 = 1441;
-	$@MapPower_a2_rift014 = 2757;
+	$@MapPower_a2_rift014 = 2756;
 	$@MapAttack_a2_rift014 = 616;
-	$@MapDefense_a2_rift014 = 2757;
+	$@MapDefense_a2_rift014 = 2756;
 	$@MapHit_a2_rift014 = 735;
-	$@MapPower_a2_rift015 = 3894;
+	$@MapPower_a2_rift015 = 3893;
 	$@MapAttack_a2_rift015 = 1142;
-	$@MapDefense_a2_rift015 = 3894;
+	$@MapDefense_a2_rift015 = 3893;
 	$@MapHit_a2_rift015 = 632;
-	$@MapPower_a2_rift016 = 3894;
+	$@MapPower_a2_rift016 = 3893;
 	$@MapAttack_a2_rift016 = 1142;
-	$@MapDefense_a2_rift016 = 3894;
+	$@MapDefense_a2_rift016 = 3893;
 	$@MapHit_a2_rift016 = 632;
 	$@MapPower_a2_rift017 = 2102;
 	$@MapAttack_a2_rift017 = 852;
 	$@MapDefense_a2_rift017 = 2102;
 	$@MapHit_a2_rift017 = 984;
-	$@MapPower_a2_rift018 = 3894;
+	$@MapPower_a2_rift018 = 3893;
 	$@MapAttack_a2_rift018 = 1142;
-	$@MapDefense_a2_rift018 = 3894;
+	$@MapDefense_a2_rift018 = 3893;
 	$@MapHit_a2_rift018 = 1924;
-	$@MapPower_a2_rift019 = 2629;
+	$@MapPower_a2_rift019 = 2628;
 	$@MapAttack_a2_rift019 = 601;
-	$@MapDefense_a2_rift019 = 2629;
+	$@MapDefense_a2_rift019 = 2628;
 	$@MapHit_a2_rift019 = 871;
-	$@MapPower_a2_rift020 = 4556;
+	$@MapPower_a2_rift020 = 4554;
 	$@MapAttack_a2_rift020 = 1361;
-	$@MapDefense_a2_rift020 = 4556;
+	$@MapDefense_a2_rift020 = 4554;
 	$@MapHit_a2_rift020 = 1405;
 	$@MapPower_a2_rift021 = 3070;
 	$@MapAttack_a2_rift021 = 744;
@@ -863,12 +863,12 @@ OnInit:
 	$@MapAttack_a2_rift027 = 1394;
 	$@MapDefense_a2_rift027 = 4612;
 	$@MapHit_a2_rift027 = 2864;
-	$@MapPower_a2_rift028 = 1616;
-	$@MapAttack_a2_rift028 = 361;
-	$@MapDefense_a2_rift028 = 1616;
+	$@MapPower_a2_rift028 = 1615;
+	$@MapAttack_a2_rift028 = 362;
+	$@MapDefense_a2_rift028 = 1615;
 	$@MapHit_a2_rift028 = 1133;
 	$@MapPower_a2_rift029 = 1515;
-	$@MapAttack_a2_rift029 = 564;
+	$@MapAttack_a2_rift029 = 565;
 	$@MapDefense_a2_rift029 = 1515;
 	$@MapHit_a2_rift029 = 657;
 	$@MapPower_a2_rift030 = 2081;
@@ -880,7 +880,7 @@ OnInit:
 	$@MapDefense_a2_rift031 = 1241;
 	$@MapHit_a2_rift031 = 491;
 	$@MapPower_a2_rift032 = 1511;
-	$@MapAttack_a2_rift032 = 580;
+	$@MapAttack_a2_rift032 = 581;
 	$@MapDefense_a2_rift032 = 1511;
 	$@MapHit_a2_rift032 = 683;
 	$@MapPower_a2_rift033 = 2018;
@@ -896,7 +896,7 @@ OnInit:
 	$@MapDefense_a2_rift035 = 900;
 	$@MapHit_a2_rift035 = 346;
 	$@MapPower_a2_rift036 = 2366;
-	$@MapAttack_a2_rift036 = 564;
+	$@MapAttack_a2_rift036 = 565;
 	$@MapDefense_a2_rift036 = 2366;
 	$@MapHit_a2_rift036 = 599;
 	$@MapPower_a2_rift037 = 2339;
@@ -911,13 +911,13 @@ OnInit:
 	$@MapAttack_a2_rift039 = 575;
 	$@MapDefense_a2_rift039 = 1710;
 	$@MapHit_a2_rift039 = 650;
-	$@MapPower_a2_rift040 = 1084;
+	$@MapPower_a2_rift040 = 1085;
 	$@MapAttack_a2_rift040 = 466;
-	$@MapDefense_a2_rift040 = 1084;
+	$@MapDefense_a2_rift040 = 1085;
 	$@MapHit_a2_rift040 = 536;
-	$@MapPower_a2_rift041 = 3199;
-	$@MapAttack_a2_rift041 = 699;
-	$@MapDefense_a2_rift041 = 3199;
+	$@MapPower_a2_rift041 = 3198;
+	$@MapAttack_a2_rift041 = 700;
+	$@MapDefense_a2_rift041 = 3198;
 	$@MapHit_a2_rift041 = 794;
 	$@MapPower_a2_rift042 = 1628;
 	$@MapAttack_a2_rift042 = 812;
@@ -943,9 +943,9 @@ OnInit:
 	$@MapAttack_a2_rift047 = 397;
 	$@MapDefense_a2_rift047 = 950;
 	$@MapHit_a2_rift047 = 715;
-	$@MapPower_a2_rift048 = 2231;
+	$@MapPower_a2_rift048 = 2230;
 	$@MapAttack_a2_rift048 = 662;
-	$@MapDefense_a2_rift048 = 2231;
+	$@MapDefense_a2_rift048 = 2230;
 	$@MapHit_a2_rift048 = 802;
 	$@MapPower_a2_rift049 = 1808;
 	$@MapAttack_a2_rift049 = 451;
@@ -964,7 +964,7 @@ OnInit:
 	$@MapDefense_a2_rift052 = 1253;
 	$@MapHit_a2_rift052 = 586;
 	$@MapPower_a2_rift053 = 1961;
-	$@MapAttack_a2_rift053 = 678;
+	$@MapAttack_a2_rift053 = 679;
 	$@MapDefense_a2_rift053 = 1961;
 	$@MapHit_a2_rift053 = 849;
 	$@MapPower_a2_rift054 = 1535;
@@ -972,11 +972,11 @@ OnInit:
 	$@MapDefense_a2_rift054 = 1535;
 	$@MapHit_a2_rift054 = 542;
 	$@MapPower_a2_rift055 = 1308;
-	$@MapAttack_a2_rift055 = 431;
+	$@MapAttack_a2_rift055 = 432;
 	$@MapDefense_a2_rift055 = 1308;
 	$@MapHit_a2_rift055 = 646;
 	$@MapPower_a2_rift056 = 988;
-	$@MapAttack_a2_rift056 = 346;
+	$@MapAttack_a2_rift056 = 347;
 	$@MapDefense_a2_rift056 = 988;
 	$@MapHit_a2_rift056 = 1551;
 	$@MapPower_a2_rift057 = 2040;
@@ -996,7 +996,7 @@ OnInit:
 	$@MapDefense_a2_rift060 = 2615;
 	$@MapHit_a2_rift060 = 1077;
 	$@MapPower_a2_rift061 = 4096;
-	$@MapAttack_a2_rift061 = 1553;
+	$@MapAttack_a2_rift061 = 1552;
 	$@MapDefense_a2_rift061 = 4096;
 	$@MapHit_a2_rift061 = 7949;
 	$@MapPower_a2_rift062 = 1931;
@@ -1007,37 +1007,37 @@ OnInit:
 	$@MapAttack_a2_rift063 = 489;
 	$@MapDefense_a2_rift063 = 1364;
 	$@MapHit_a2_rift063 = 658;
-	$@MapPower_a2_rift064 = 3199;
+	$@MapPower_a2_rift064 = 3198;
 	$@MapAttack_a2_rift064 = 702;
-	$@MapDefense_a2_rift064 = 3199;
+	$@MapDefense_a2_rift064 = 3198;
 	$@MapHit_a2_rift064 = 731;
-	$@MapPower_a2_rift065 = 3085;
+	$@MapPower_a2_rift065 = 3084;
 	$@MapAttack_a2_rift065 = 870;
-	$@MapDefense_a2_rift065 = 3085;
+	$@MapDefense_a2_rift065 = 3084;
 	$@MapHit_a2_rift065 = 1625;
 	$@MapPower_a2_rift066 = 2696;
 	$@MapAttack_a2_rift066 = 754;
 	$@MapDefense_a2_rift066 = 2696;
 	$@MapHit_a2_rift066 = 932;
-	$@MapPower_a2_rift067 = 4846;
+	$@MapPower_a2_rift067 = 4845;
 	$@MapAttack_a2_rift067 = 2551;
-	$@MapDefense_a2_rift067 = 4846;
+	$@MapDefense_a2_rift067 = 4845;
 	$@MapHit_a2_rift067 = 2031;
-	$@MapPower_a2_rift068 = 3894;
+	$@MapPower_a2_rift068 = 3893;
 	$@MapAttack_a2_rift068 = 521;
-	$@MapDefense_a2_rift068 = 3894;
+	$@MapDefense_a2_rift068 = 3893;
 	$@MapHit_a2_rift068 = 632;
-	$@MapPower_a2_rift069 = 3085;
+	$@MapPower_a2_rift069 = 3084;
 	$@MapAttack_a2_rift069 = 954;
-	$@MapDefense_a2_rift069 = 3085;
+	$@MapDefense_a2_rift069 = 3084;
 	$@MapHit_a2_rift069 = 1093;
 	$@MapPower_a2_rift070 = 3042;
 	$@MapAttack_a2_rift070 = 1035;
 	$@MapDefense_a2_rift070 = 3042;
 	$@MapHit_a2_rift070 = 1487;
-	$@MapPower_a2_rift071 = 3508;
+	$@MapPower_a2_rift071 = 3507;
 	$@MapAttack_a2_rift071 = 1234;
-	$@MapDefense_a2_rift071 = 3508;
+	$@MapDefense_a2_rift071 = 3507;
 	$@MapHit_a2_rift071 = 3086;
 	$@MapPower_a2_rift072 = 1158;
 	$@MapAttack_a2_rift072 = 489;
@@ -1048,11 +1048,11 @@ OnInit:
 	$@MapDefense_a2_rift073 = 1945;
 	$@MapHit_a2_rift073 = 765;
 	$@MapPower_a2_rift074 = 1945;
-	$@MapAttack_a2_rift074 = 782;
+	$@MapAttack_a2_rift074 = 783;
 	$@MapDefense_a2_rift074 = 1945;
 	$@MapHit_a2_rift074 = 1385;
 	$@MapPower_a2_rift075 = 1868;
-	$@MapAttack_a2_rift075 = 711;
+	$@MapAttack_a2_rift075 = 712;
 	$@MapDefense_a2_rift075 = 1868;
 	$@MapHit_a2_rift075 = 809;
 	$@MapPower_a2_rift076 = 1915;
@@ -1067,16 +1067,16 @@ OnInit:
 	$@MapAttack_a2_rift078 = 896;
 	$@MapDefense_a2_rift078 = 2151;
 	$@MapHit_a2_rift078 = 970;
-	$@MapPower_a2_rift079 = 1616;
+	$@MapPower_a2_rift079 = 1615;
 	$@MapAttack_a2_rift079 = 403;
-	$@MapDefense_a2_rift079 = 1616;
+	$@MapDefense_a2_rift079 = 1615;
 	$@MapHit_a2_rift079 = 1374;
 	$@MapPower_a2_rift080 = 2102;
 	$@MapAttack_a2_rift080 = 998;
 	$@MapDefense_a2_rift080 = 2102;
 	$@MapHit_a2_rift080 = 1133;
-	$@MapPower_a2_sealed = 3406;
-	$@MapAttack_a2_sealed = 3406;
+	$@MapPower_a2_sealed = 3405;
+	$@MapAttack_a2_sealed = 3405;
 	$@MapDefense_a2_sealed = 3336;
 	$@MapHit_a2_sealed = 3155;
 	$@MapPower_a3_cove = 1078;
@@ -1092,24 +1092,24 @@ OnInit:
 	$@MapDefense_a3_dun02 = 1229;
 	$@MapHit_a3_dun02 = 452;
 	$@MapPower_a3_dun03 = 1197;
-	$@MapAttack_a3_dun03 = 1174;
+	$@MapAttack_a3_dun03 = 1175;
 	$@MapDefense_a3_dun03 = 1197;
 	$@MapHit_a3_dun03 = 444;
 	$@MapPower_a3_fild01 = 998;
 	$@MapAttack_a3_fild01 = 872;
 	$@MapDefense_a3_fild01 = 998;
 	$@MapHit_a3_fild01 = 318;
-	$@MapPower_a3_fild02 = 932;
+	$@MapPower_a3_fild02 = 933;
 	$@MapAttack_a3_fild02 = 899;
-	$@MapDefense_a3_fild02 = 932;
+	$@MapDefense_a3_fild02 = 933;
 	$@MapHit_a3_fild02 = 417;
 	$@MapPower_a3_fild03 = 1018;
-	$@MapAttack_a3_fild03 = 942;
+	$@MapAttack_a3_fild03 = 943;
 	$@MapDefense_a3_fild03 = 1018;
 	$@MapHit_a3_fild03 = 374;
-	$@MapPower_a3_fild04 = 1564;
-	$@MapAttack_a3_fild04 = 1060;
-	$@MapDefense_a3_fild04 = 1564;
+	$@MapPower_a3_fild04 = 1563;
+	$@MapAttack_a3_fild04 = 1061;
+	$@MapDefense_a3_fild04 = 1563;
 	$@MapHit_a3_fild04 = 415;
 	$@MapPower_a3_fild05 = 1011;
 	$@MapAttack_a3_fild05 = 911;
@@ -1128,7 +1128,7 @@ OnInit:
 	$@MapDefense_a3_rift000 = 1442;
 	$@MapHit_a3_rift000 = 580;
 	$@MapPower_a3_rift001 = 1467;
-	$@MapAttack_a3_rift001 = 711;
+	$@MapAttack_a3_rift001 = 712;
 	$@MapDefense_a3_rift001 = 1467;
 	$@MapHit_a3_rift001 = 903;
 	$@MapPower_a3_rift002 = 1702;
@@ -1139,13 +1139,13 @@ OnInit:
 	$@MapAttack_a3_rift003 = 1135;
 	$@MapDefense_a3_rift003 = 4123;
 	$@MapHit_a3_rift003 = 1831;
-	$@MapPower_a3_rift004 = 2780;
+	$@MapPower_a3_rift004 = 2779;
 	$@MapAttack_a3_rift004 = 1365;
-	$@MapDefense_a3_rift004 = 2780;
+	$@MapDefense_a3_rift004 = 2779;
 	$@MapHit_a3_rift004 = 1374;
-	$@MapPower_a3_rift005 = 4422;
+	$@MapPower_a3_rift005 = 4421;
 	$@MapAttack_a3_rift005 = 979;
-	$@MapDefense_a3_rift005 = 4422;
+	$@MapDefense_a3_rift005 = 4421;
 	$@MapHit_a3_rift005 = 1342;
 	$@MapPower_a3_rift006 = 2046;
 	$@MapAttack_a3_rift006 = 1214;
@@ -1163,21 +1163,21 @@ OnInit:
 	$@MapAttack_a3_rift009 = 852;
 	$@MapDefense_a3_rift009 = 2810;
 	$@MapHit_a3_rift009 = 1147;
-	$@MapPower_a3_rift010 = 2392;
+	$@MapPower_a3_rift010 = 2391;
 	$@MapAttack_a3_rift010 = 917;
-	$@MapDefense_a3_rift010 = 2392;
+	$@MapDefense_a3_rift010 = 2391;
 	$@MapHit_a3_rift010 = 1134;
 	$@MapPower_a3_rift011 = 3621;
 	$@MapAttack_a3_rift011 = 1162;
 	$@MapDefense_a3_rift011 = 3621;
 	$@MapHit_a3_rift011 = 1620;
-	$@MapPower_a3_rift012 = 5415;
+	$@MapPower_a3_rift012 = 5414;
 	$@MapAttack_a3_rift012 = 1091;
-	$@MapDefense_a3_rift012 = 5415;
+	$@MapDefense_a3_rift012 = 5414;
 	$@MapHit_a3_rift012 = 1487;
-	$@MapPower_a3_rift013 = 8711;
+	$@MapPower_a3_rift013 = 8708;
 	$@MapAttack_a3_rift013 = 1391;
-	$@MapDefense_a3_rift013 = 8711;
+	$@MapDefense_a3_rift013 = 8708;
 	$@MapHit_a3_rift013 = 2061;
 	$@MapPower_a3_rift014 = 1712;
 	$@MapAttack_a3_rift014 = 630;
@@ -1187,21 +1187,21 @@ OnInit:
 	$@MapAttack_a3_rift015 = 1135;
 	$@MapDefense_a3_rift015 = 3208;
 	$@MapHit_a3_rift015 = 1527;
-	$@MapPower_a3_rift016 = 5779;
+	$@MapPower_a3_rift016 = 5778;
 	$@MapAttack_a3_rift016 = 1454;
-	$@MapDefense_a3_rift016 = 5779;
+	$@MapDefense_a3_rift016 = 5778;
 	$@MapHit_a3_rift016 = 3951;
-	$@MapPower_a3_rift017 = 3956;
+	$@MapPower_a3_rift017 = 3955;
 	$@MapAttack_a3_rift017 = 1366;
-	$@MapDefense_a3_rift017 = 3956;
+	$@MapDefense_a3_rift017 = 3955;
 	$@MapHit_a3_rift017 = 1444;
-	$@MapPower_a3_rift018 = 4615;
-	$@MapAttack_a3_rift018 = 1364;
-	$@MapDefense_a3_rift018 = 4615;
+	$@MapPower_a3_rift018 = 4614;
+	$@MapAttack_a3_rift018 = 1363;
+	$@MapDefense_a3_rift018 = 4614;
 	$@MapHit_a3_rift018 = 1603;
-	$@MapPower_a3_rift019 = 5415;
+	$@MapPower_a3_rift019 = 5414;
 	$@MapAttack_a3_rift019 = 1037;
-	$@MapDefense_a3_rift019 = 5415;
+	$@MapDefense_a3_rift019 = 5414;
 	$@MapHit_a3_rift019 = 1545;
 	$@MapPower_a3_rift020 = 1676;
 	$@MapAttack_a3_rift020 = 721;
@@ -1227,21 +1227,21 @@ OnInit:
 	$@MapAttack_a3_rift025 = 1115;
 	$@MapDefense_a3_rift025 = 2314;
 	$@MapHit_a3_rift025 = 1631;
-	$@MapPower_a3_rift026 = 5415;
+	$@MapPower_a3_rift026 = 5414;
 	$@MapAttack_a3_rift026 = 1091;
-	$@MapDefense_a3_rift026 = 5415;
+	$@MapDefense_a3_rift026 = 5414;
 	$@MapHit_a3_rift026 = 1547;
 	$@MapPower_a3_rift027 = 1931;
-	$@MapAttack_a3_rift027 = 650;
+	$@MapAttack_a3_rift027 = 651;
 	$@MapDefense_a3_rift027 = 1931;
 	$@MapHit_a3_rift027 = 783;
 	$@MapPower_a3_rift028 = 2739;
 	$@MapAttack_a3_rift028 = 928;
 	$@MapDefense_a3_rift028 = 2739;
 	$@MapHit_a3_rift028 = 1235;
-	$@MapPower_a3_rift029 = 5415;
+	$@MapPower_a3_rift029 = 5414;
 	$@MapAttack_a3_rift029 = 1037;
-	$@MapDefense_a3_rift029 = 5415;
+	$@MapDefense_a3_rift029 = 5414;
 	$@MapHit_a3_rift029 = 1409;
 	$@MapPower_a3_rift030 = 1930;
 	$@MapAttack_a3_rift030 = 910;
@@ -1251,25 +1251,25 @@ OnInit:
 	$@MapAttack_a3_rift031 = 934;
 	$@MapDefense_a3_rift031 = 2277;
 	$@MapHit_a3_rift031 = 1155;
-	$@MapPower_a3_rift032 = 3956;
+	$@MapPower_a3_rift032 = 3955;
 	$@MapAttack_a3_rift032 = 1366;
-	$@MapDefense_a3_rift032 = 3956;
+	$@MapDefense_a3_rift032 = 3955;
 	$@MapHit_a3_rift032 = 1686;
-	$@MapPower_a3_rift033 = 8521;
+	$@MapPower_a3_rift033 = 8518;
 	$@MapAttack_a3_rift033 = 1335;
-	$@MapDefense_a3_rift033 = 8521;
+	$@MapDefense_a3_rift033 = 8518;
 	$@MapHit_a3_rift033 = 2018;
 	$@MapPower_a3_rift034 = 2464;
 	$@MapAttack_a3_rift034 = 1318;
 	$@MapDefense_a3_rift034 = 2464;
 	$@MapHit_a3_rift034 = 1409;
-	$@MapPower_a3_rift035 = 3779;
+	$@MapPower_a3_rift035 = 3778;
 	$@MapAttack_a3_rift035 = 1301;
-	$@MapDefense_a3_rift035 = 3779;
+	$@MapDefense_a3_rift035 = 3778;
 	$@MapHit_a3_rift035 = 1714;
-	$@MapPower_a3_rift036 = 3779;
+	$@MapPower_a3_rift036 = 3778;
 	$@MapAttack_a3_rift036 = 1301;
-	$@MapDefense_a3_rift036 = 3779;
+	$@MapDefense_a3_rift036 = 3778;
 	$@MapHit_a3_rift036 = 1762;
 	$@MapPower_a3_rift037 = 2277;
 	$@MapAttack_a3_rift037 = 934;
@@ -1283,9 +1283,9 @@ OnInit:
 	$@MapAttack_a3_rift039 = 662;
 	$@MapDefense_a3_rift039 = 2203;
 	$@MapHit_a3_rift039 = 849;
-	$@MapPower_a3_rift040 = 8704;
+	$@MapPower_a3_rift040 = 8700;
 	$@MapAttack_a3_rift040 = 1386;
-	$@MapDefense_a3_rift040 = 8704;
+	$@MapDefense_a3_rift040 = 8700;
 	$@MapHit_a3_rift040 = 2018;
 	$@MapPower_a3_rift041 = 2464;
 	$@MapAttack_a3_rift041 = 1268;
@@ -1307,17 +1307,17 @@ OnInit:
 	$@MapAttack_a3_root02 = 925;
 	$@MapDefense_a3_root02 = 966;
 	$@MapHit_a3_root02 = 371;
-	$@MapPower_a3_shrine = 3937;
-	$@MapAttack_a3_shrine = 3288;
-	$@MapDefense_a3_shrine = 3937;
+	$@MapPower_a3_shrine = 3936;
+	$@MapAttack_a3_shrine = 3287;
+	$@MapDefense_a3_shrine = 3936;
 	$@MapHit_a3_shrine = 4913;
 	$@MapPower_a3_tide01 = 3320;
-	$@MapAttack_a3_tide01 = 2990;
+	$@MapAttack_a3_tide01 = 2989;
 	$@MapDefense_a3_tide01 = 3320;
 	$@MapHit_a3_tide01 = 3089;
-	$@MapPower_a3_tide02 = 3309;
-	$@MapAttack_a3_tide02 = 3309;
-	$@MapDefense_a3_tide02 = 3237;
+	$@MapPower_a3_tide02 = 3308;
+	$@MapAttack_a3_tide02 = 3308;
+	$@MapDefense_a3_tide02 = 3236;
 	$@MapHit_a3_tide02 = 3421;
 	$@MapPower_a4_abbey01 = 1420;
 	$@MapAttack_a4_abbey01 = 1242;
@@ -1363,65 +1363,65 @@ OnInit:
 	$@MapAttack_a4_rift000 = 1268;
 	$@MapDefense_a4_rift000 = 2464;
 	$@MapHit_a4_rift000 = 1831;
-	$@MapPower_a4_rift001 = 3690;
+	$@MapPower_a4_rift001 = 3689;
 	$@MapAttack_a4_rift001 = 2018;
-	$@MapDefense_a4_rift001 = 3690;
+	$@MapDefense_a4_rift001 = 3689;
 	$@MapHit_a4_rift001 = 1872;
-	$@MapPower_a4_rift002 = 3036;
+	$@MapPower_a4_rift002 = 3035;
 	$@MapAttack_a4_rift002 = 1214;
-	$@MapDefense_a4_rift002 = 3036;
+	$@MapDefense_a4_rift002 = 3035;
 	$@MapHit_a4_rift002 = 1684;
-	$@MapPower_a4_rift003 = 5415;
+	$@MapPower_a4_rift003 = 5414;
 	$@MapAttack_a4_rift003 = 1300;
-	$@MapDefense_a4_rift003 = 5415;
+	$@MapDefense_a4_rift003 = 5414;
 	$@MapHit_a4_rift003 = 1693;
-	$@MapPower_a4_rift004 = 5415;
+	$@MapPower_a4_rift004 = 5414;
 	$@MapAttack_a4_rift004 = 1300;
-	$@MapDefense_a4_rift004 = 5415;
+	$@MapDefense_a4_rift004 = 5414;
 	$@MapHit_a4_rift004 = 1688;
-	$@MapPower_a4_rift005 = 7569;
-	$@MapAttack_a4_rift005 = 2056;
-	$@MapDefense_a4_rift005 = 7569;
+	$@MapPower_a4_rift005 = 7567;
+	$@MapAttack_a4_rift005 = 2055;
+	$@MapDefense_a4_rift005 = 7567;
 	$@MapHit_a4_rift005 = 2995;
-	$@MapPower_a4_rift006 = 4818;
+	$@MapPower_a4_rift006 = 4817;
 	$@MapAttack_a4_rift006 = 1300;
-	$@MapDefense_a4_rift006 = 4818;
+	$@MapDefense_a4_rift006 = 4817;
 	$@MapHit_a4_rift006 = 1737;
 	$@MapPower_a4_rift007 = 3195;
 	$@MapAttack_a4_rift007 = 1271;
 	$@MapDefense_a4_rift007 = 3195;
 	$@MapHit_a4_rift007 = 1872;
-	$@MapPower_a4_rift008 = 4818;
+	$@MapPower_a4_rift008 = 4817;
 	$@MapAttack_a4_rift008 = 1300;
-	$@MapDefense_a4_rift008 = 4818;
+	$@MapDefense_a4_rift008 = 4817;
 	$@MapHit_a4_rift008 = 1547;
-	$@MapPower_a4_rift009 = 3036;
+	$@MapPower_a4_rift009 = 3035;
 	$@MapAttack_a4_rift009 = 996;
-	$@MapDefense_a4_rift009 = 3036;
+	$@MapDefense_a4_rift009 = 3035;
 	$@MapHit_a4_rift009 = 1319;
-	$@MapPower_a4_rift010 = 5091;
+	$@MapPower_a4_rift010 = 5090;
 	$@MapAttack_a4_rift010 = 1300;
-	$@MapDefense_a4_rift010 = 5091;
+	$@MapDefense_a4_rift010 = 5090;
 	$@MapHit_a4_rift010 = 1809;
-	$@MapPower_a4_rift011 = 7906;
+	$@MapPower_a4_rift011 = 7903;
 	$@MapAttack_a4_rift011 = 1300;
-	$@MapDefense_a4_rift011 = 7906;
+	$@MapDefense_a4_rift011 = 7903;
 	$@MapHit_a4_rift011 = 1739;
-	$@MapPower_a4_rift012 = 12240;
-	$@MapAttack_a4_rift012 = 1772;
-	$@MapDefense_a4_rift012 = 12240;
+	$@MapPower_a4_rift012 = 12234;
+	$@MapAttack_a4_rift012 = 1771;
+	$@MapDefense_a4_rift012 = 12234;
 	$@MapHit_a4_rift012 = 3086;
-	$@MapPower_a4_rift013 = 3554;
+	$@MapPower_a4_rift013 = 3553;
 	$@MapAttack_a4_rift013 = 986;
-	$@MapDefense_a4_rift013 = 3554;
+	$@MapDefense_a4_rift013 = 3553;
 	$@MapHit_a4_rift013 = 1459;
 	$@MapPower_a4_rift014 = 3216;
 	$@MapAttack_a4_rift014 = 1214;
 	$@MapDefense_a4_rift014 = 3216;
 	$@MapHit_a4_rift014 = 1450;
-	$@MapPower_a4_rift015 = 3956;
+	$@MapPower_a4_rift015 = 3955;
 	$@MapAttack_a4_rift015 = 2018;
-	$@MapDefense_a4_rift015 = 3956;
+	$@MapDefense_a4_rift015 = 3955;
 	$@MapHit_a4_rift015 = 6602;
 	$@MapPower_a4_rift016 = 3374;
 	$@MapAttack_a4_rift016 = 1109;
@@ -1456,44 +1456,44 @@ OnInit:
 	$@MapDefense_a5_forge = 2150;
 	$@MapHit_a5_forge = 1130;
 	$@MapPower_a5_ice01 = 1800;
-	$@MapAttack_a5_ice01 = 1515;
+	$@MapAttack_a5_ice01 = 1516;
 	$@MapDefense_a5_ice01 = 1800;
 	$@MapHit_a5_ice01 = 809;
-	$@MapPower_a5_ice02 = 1968;
+	$@MapPower_a5_ice02 = 1967;
 	$@MapAttack_a5_ice02 = 1596;
-	$@MapDefense_a5_ice02 = 1968;
+	$@MapDefense_a5_ice02 = 1967;
 	$@MapHit_a5_ice02 = 889;
-	$@MapPower_a5_ice03 = 1968;
+	$@MapPower_a5_ice03 = 1967;
 	$@MapAttack_a5_ice03 = 1596;
-	$@MapDefense_a5_ice03 = 1968;
+	$@MapDefense_a5_ice03 = 1967;
 	$@MapHit_a5_ice03 = 1005;
-	$@MapPower_a5_rift000 = 20716;
-	$@MapAttack_a5_rift000 = 4021;
-	$@MapDefense_a5_rift000 = 20716;
+	$@MapPower_a5_rift000 = 20703;
+	$@MapAttack_a5_rift000 = 4019;
+	$@MapDefense_a5_rift000 = 20703;
 	$@MapHit_a5_rift000 = 8185;
-	$@MapPower_a5_rift001 = 12458;
-	$@MapAttack_a5_rift001 = 1888;
-	$@MapDefense_a5_rift001 = 12458;
+	$@MapPower_a5_rift001 = 12452;
+	$@MapAttack_a5_rift001 = 1887;
+	$@MapDefense_a5_rift001 = 12452;
 	$@MapHit_a5_rift001 = 3637;
-	$@MapPower_a5_rift002 = 4344;
+	$@MapPower_a5_rift002 = 4343;
 	$@MapAttack_a5_rift002 = 1110;
-	$@MapDefense_a5_rift002 = 4344;
+	$@MapDefense_a5_rift002 = 4343;
 	$@MapHit_a5_rift002 = 1446;
-	$@MapPower_a5_rift003 = 7569;
-	$@MapAttack_a5_rift003 = 2056;
-	$@MapDefense_a5_rift003 = 7569;
+	$@MapPower_a5_rift003 = 7567;
+	$@MapAttack_a5_rift003 = 2055;
+	$@MapDefense_a5_rift003 = 7567;
 	$@MapHit_a5_rift003 = 2994;
 	$@MapPower_a5_rift004 = 3272;
 	$@MapAttack_a5_rift004 = 1438;
 	$@MapDefense_a5_rift004 = 3272;
 	$@MapHit_a5_rift004 = 2204;
-	$@MapPower_a5_rift005 = 4972;
+	$@MapPower_a5_rift005 = 4971;
 	$@MapAttack_a5_rift005 = 1301;
-	$@MapDefense_a5_rift005 = 4972;
+	$@MapDefense_a5_rift005 = 4971;
 	$@MapHit_a5_rift005 = 3122;
-	$@MapPower_a5_rift006 = 4344;
+	$@MapPower_a5_rift006 = 4343;
 	$@MapAttack_a5_rift006 = 1110;
-	$@MapDefense_a5_rift006 = 4344;
+	$@MapDefense_a5_rift006 = 4343;
 	$@MapHit_a5_rift006 = 1954;
 	$@MapPower_a5_tem01 = 2239;
 	$@MapAttack_a5_tem01 = 1546;
@@ -1515,12 +1515,12 @@ OnInit:
 	$@MapAttack_a5_wyrm02 = 1569;
 	$@MapDefense_a5_wyrm02 = 1867;
 	$@MapHit_a5_wyrm02 = 1091;
-	$@MapPower_prt_fild08 = 131;
+	$@MapPower_prt_fild08 = 130;
 	$@MapAttack_prt_fild08 = 95;
-	$@MapDefense_prt_fild08 = 131;
+	$@MapDefense_prt_fild08 = 130;
 	$@MapHit_prt_fild08 = 14;
 	$@MapPower_xm_fild01 = 640;
-	$@MapAttack_xm_fild01 = 506;
+	$@MapAttack_xm_fild01 = 507;
 	$@MapDefense_xm_fild01 = 640;
 	$@MapHit_xm_fild01 = 288;
 	$@MapPower_xm_toy01 = 632;

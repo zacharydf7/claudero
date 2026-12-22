@@ -578,7 +578,6 @@
 31007,Fen Drake@MG_COLDBOLT,follow,14,2,500,1000,8000,yes,target,always,0,,,,,,,
 31007,Fen Drake@NPC_SPLASHATTACK,attack,174,1,1000,0,8000,yes,target,always,0,,,,,,,
 31008,Pale Newt@NPC_POISON,attack,176,1,1000,0,5000,no,target,always,0,,,,,,,
-31008,Pale Newt@NPC_GUIDEDATTACK,attack,172,1,5000,0,5000,no,target,always,0,,,,,,,
 31009,Ink Squid@NPC_BLINDATTACK,attack,177,1,500,0,5000,yes,target,always,0,,,,,,,
 31009,Ink Squid@NPC_BLINDATTACK,angry,177,1,500,0,5000,yes,target,always,0,,,,,,,
 31010,Mire Kappa@NPC_CURSEATTACK,attack,181,1,500,0,5000,yes,target,always,0,,,,,,,
@@ -589,6 +588,8 @@
 31164,Gloom Eel@AS_CLOAKING,chase,135,1,2000,200,5000,yes,self,always,0,,,,,,,
 31164,Gloom Eel@NPC_WINDATTACK,attack,187,1,1000,0,5000,yes,target,always,0,,,,,,,
 31165,Mossback Turtle@NPC_STUNATTACK,attack,179,1,500,0,5000,yes,target,always,0,,,,,,,
+31165,Mossback Turtle@NPC_GUIDEDATTACK,attack,172,1,5000,0,5000,no,target,always,0,,,,,,,
+31562,Reedcutter@NPC_GUIDEDATTACK,attack,172,1,5000,0,5000,no,target,always,0,,,,,,,
 // Sunscorch Flats' monsters (npc/custom/act2.txt).
 31173,Dune Crawler@NPC_GROUNDATTACK,attack,185,2,500,0,5000,yes,target,always,0,,,,,,,
 31173,Dune Crawler@NPC_GROUNDATTACK,angry,185,2,500,0,5000,yes,target,always,0,,,,,,,
@@ -2018,7 +2019,6 @@
 31154,Cave Bear@NPC_GUIDEDATTACK,attack,172,1,5000,0,5000,no,target,always,0,,,,,,,
 31154,Cave Bear@NPC_GUIDEDATTACK,angry,172,1,5000,0,5000,no,target,always,0,,,,,,,
 31155,Rock Adder@NPC_GUIDEDATTACK,attack,172,1,5000,0,5000,no,target,always,0,,,,,,,
-31162,Bog Rat@NPC_GUIDEDATTACK,attack,172,1,5000,0,5000,no,target,always,0,,,,,,,
 
 // Emberfall (npc/custom/act1.txt)
 31487,Ember Boar@NPC_FIREATTACK,attack,186,2,1000,0,5000,yes,target,always,0,,,,,,,

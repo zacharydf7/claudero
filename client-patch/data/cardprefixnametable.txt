@@ -1685,6 +1685,9 @@
 63241#Shaggy#
 63242#Snowblind#
 63243#Rimecoiled#
+63244#Reedcut#
+63245#Enshrined#
+63246#Chieftain#
 63843#Stony#
 63844#Lulling#
 63845#Grizzled#
@@ -2942,6 +2945,9 @@
 73241#Shaggy#
 73242#Snowblind#
 73243#Rimecoiled#
+73244#Reedcut#
+73245#Enshrined#
+73246#Chieftain#
 73786#Barkskin#
 73787#Lost#
 73788#Graveborn#
@@ -3832,6 +3838,8 @@
 83240#Frostbitten#
 83241#Shaggy#
 83242#Snowblind#
+83244#Reedcut#
+83245#Enshrined#
 83786#Barkskin#
 83787#Lost#
 83788#Graveborn#

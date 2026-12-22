@@ -495,6 +495,12 @@ Body:
     Sprite: SNOWIER
   - Mob: A1_RIMECOIL
     Sprite: EP21_NPC_SERPENT
+  - Mob: A1_REEDCUTTER
+    Sprite: ANOLIAN
+  - Mob: A1_SHRINEBACK
+    Sprite: SOLIDER
+  - Mob: A1_VASHK
+    Sprite: NAGA
   - Mob: A1_POACHER
     Sprite: GOBLIN_ARCHER
   - Mob: A1_CAIRN_GOLEM

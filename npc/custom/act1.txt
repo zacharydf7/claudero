@@ -397,14 +397,27 @@ a1_dun04,55,140,20,22	monster	Lady's Sworn	31169,5
 a1_dun04,115,240,15,15	monster	Lady's Sworn	31169,5
 a1_dun04,55,247,15,7	boss_monster	Moonlit Lady	31001,1,1200000,300000
 
-// Mirefen (#203, 16-23), a marsh off Spore Hollow's south-west, holds the four kinds the Moonlit Hollows' first floor
-// gave up: Pale Newts in the shallows by the way in, Bog Rats on the western bank, Gloom Eels in the open water and
-// Mossback Turtles on the far eastern mud.
-a1_fild08,100,65,45,35	monster	Pale Newt	31008,35
-a1_fild08,80,170,45,55	monster	Bog Rat	31162,35
-a1_fild08,185,80,60,40	monster	Gloom Eel	31164,35
-a1_fild08,270,65,50,30	monster	Mossback Turtle	31165,35
-a1_fild08,200,125,30,25	monster	Carrion Fly	31149,15,12000
+// Mirefen (16-25, #212), a drowned village in a marsh off Spore Hollow's southwest. Bog Rats, which stand up for each
+// other, and Pale Newts are everywhere. Gloom Eels keep to the Eel Walk, the long eastern boardwalk; Mossback Turtles to
+// the southeast shore and the isle, where Shrineback lives; and Reedcutters to the village, whose hub is Chieftain
+// Vashk's. Carrion Flies have the northern marsh. mirefen.txt has the rest.
+a1_fild08,0,0	monster	Bog Rat	31162,45
+a1_fild08,0,0	monster	Pale Newt	31008,40
+a1_fild08,270,109,5,5	monster	Gloom Eel	31164,6,10000
+a1_fild08,307,128,5,5	monster	Gloom Eel	31164,6,10000
+a1_fild08,292,172,5,5	monster	Gloom Eel	31164,6,10000
+a1_fild08,250,205,5,5	monster	Gloom Eel	31164,6,10000
+a1_fild08,250,228,5,5	monster	Gloom Eel	31164,6,10000
+a1_fild08,233,220,5,5	monster	Gloom Eel	31164,5,10000
+a1_fild08,270,45,40,16	monster	Mossback Turtle	31165,16,25000
+a1_fild08,185,80,24,16	monster	Mossback Turtle	31165,9,25000
+a1_fild08,158,234,9,12	monster	Reedcutter	31562,10,15000
+a1_fild08,186,243,9,6	monster	Reedcutter	31562,7,15000
+a1_fild08,160,270,6,16	monster	Reedcutter	31562,7,15000
+a1_fild08,102,265,8,8	monster	Reedcutter	31562,6,15000
+a1_fild08,175,160,30,20	monster	Carrion Fly	31149,15,12000
+a1_fild08,290,48,6,6	boss_monster	Shrineback	31563,1,600000
+a1_fild08,160,234,4,4	boss_monster	Vashk	31564,1,900000,300000
 
 // Emberfall Road (105-107): Greenwood Road's beasts, forged by the fallen fire, and the unfinished Einherjar who fell
 // with it (db/import/mob_db.yml). Everything in Emberfall attacks on sight, and its maps are crowded. Ember Boars and
@@ -463,7 +476,7 @@ OnInit:
 		"Adderstone Gulch", "Mirefen";
 	// 0 for the camp, which has no monsters.
 	setarray $@A1MinLevel, 0, 1, 12, 15, 20, 18, 22, 28, 29, 33, 105, 106, 107, 2, 13, 18, 16;
-	setarray $@A1MaxLevel, 0, 12, 19, 20, 26, 28, 27, 31, 35, 36, 107, 109, 109, 9, 17, 19, 23;
+	setarray $@A1MaxLevel, 0, 12, 19, 20, 26, 28, 27, 31, 35, 36, 107, 109, 109, 9, 17, 19, 25;
 	// The quest a character must have finished to travel to an area, 0 for none (F_ActLocked in acts.txt): the Lady's
 	// court opens with The Shrine Seal, Emberfall with the Valkyrie Queen's quest, and Forgefall Crater with Where the
 	// Fire Fell.
