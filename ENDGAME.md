@@ -522,6 +522,14 @@ and always gives a Tier 5 Waystone, and each share records the kill for the acco
 that made it in #WayGuardianJob$ for the class Honors) and earns the first Honor. It drops its own card. Mythic
 chances and opening Hell come with phase 2.
 
+**Built (phase 2): the Hell guardian.** Hellmaw (on Beelzebub's sprite) is faced the same way with a Tier 10
+Waystone once the account has cleared Tier 10. It shares the Dread guardian's timeline with a different fight: its
+meteors take 3 seconds to cast, so the cast circle is the ground telegraph; it turns from Fire to Ghost at 75% and to
+Wind at 25% (the element phases above, none of them immune to anything); and at 50% it lights four Hellfire Braziers that cut the damage it takes to
+a tenth while any burns (the destructible totems above). Its kills are counted in #WayHellGuardian (classes in
+#WayHellGuardianJob$) and earn the second Honor, Hell's Ward. It drops its own card. Opening the next band waits for
+the Inferno tiers.
+
 **What to avoid,** as the brief says: unavoidable instant kills, long invulnerable phases, permanent crowd control,
 and anything only a party can do. A fight should be doable solo with the right build and the recommended power.
 

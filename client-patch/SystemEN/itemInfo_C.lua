@@ -43938,6 +43938,18 @@ tbl_custom = {
 		costume = false,
 		EffectID = 1186
 	},
+	[73233] = {
+		unidentifiedDisplayName = "Foil Hellmaw Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Immune to Burning", "Damage taken from Fire attacks -18%", "Max HP +9%", "12% chance to set the attacker Burning when hit", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Hellmaw Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Immune to Burning", "Damage taken from Fire attacks -18%", "Max HP +9%", "12% chance to set the attacker Burning when hit", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
 	[73786] = {
 		unidentifiedDisplayName = "Foil Withered Willow Card",
 		unidentifiedResourceName = "이름없는카드",
@@ -66750,6 +66762,18 @@ tbl_override = {
 		identifiedDisplayName = "Dreadmare Card",
 		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = { "Immune to Sleep", "Damage taken from Boss monsters -10%", "Max HP +8%", "10% chance to put the attacker to Sleep when hit", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[63233] = {
+		unidentifiedDisplayName = "Hellmaw Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Immune to Burning", "Damage taken from Fire attacks -15%", "Max HP +8%", "10% chance to set the attacker Burning when hit", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Hellmaw Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Immune to Burning", "Damage taken from Fire attacks -15%", "Max HP +8%", "10% chance to set the attacker Burning when hit", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false,

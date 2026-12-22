@@ -114,4 +114,14 @@ Empowered Ventures and the Labyrinth run at the Hell tiers too, with elites and 
 Hoard also have the resistance. In the Labyrinth, the element stays the same for the whole run, but each floor picks
 its own monsters to resist it.
 
+## The Hell guardian
+
+Once your account has cleared Tier 10, you can use a Tier 10 Waystone to face Hellmaw, the Hell guardian, the same way:
+choose **Face the Hell guardian with it** when the Atlas opens it. The run's Hell traits apply. Hellmaw rains meteors
+that take 3 seconds to cast, so step out of their circles on the ground before they fall. At 75% of its HP it calls the
+run's monsters and turns from Fire to Ghost. At 50% it lights four Hellfire Braziers, and while any of them burns,
+Hellmaw takes only a tenth of the damage dealt to it, so put them out. At 25% it calls more monsters, gets faster and
+turns to Wind. Its chest's EXP is doubled, it always gives a Tier 10 Waystone back, and beating it earns your account an
+Honor.
+
 Once you're signed in, the [Ranking](/records) page lists the best Waystone clears.

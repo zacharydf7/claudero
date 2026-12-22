@@ -13,7 +13,8 @@
 //=   catalyst brings monsters of its race or element that drop cards ($@WayCatMob<catalyst>) into the run.
 //= - Once the account has cleared Tier 5, a Tier 5 Waystone can call the Dread guardian in place of the run's
 //=   objective (F_WayGuardian). Its kill earns the first Honor (honors.txt) and opens the Hell band, Tiers 6 to 10
-//=   (F_WayMax). In a Hell run an MVP rules the map (F_WayHell).
+//=   (F_WayMax). In a Hell run an MVP rules the map (F_WayHell). Once the account has cleared Tier 10, a Tier 10
+//=   Waystone can call the Hell guardian the same way, and its kill earns the second Honor.
 //= - The Atlas uses up a Waystone for each run. It always opens a plain Tier 1 for free, and sells a plain Waystone
 //=   of any tier up to one past the account's best clear (#WayBest) for Marks.
 //= - A run's monsters are raised to level 98 + 4 per tier, with the HIT and FLEE of a typical monster of that level
@@ -41,8 +42,22 @@ OnInit:
 	setarray $@WayModLow,  20, 20, 15, 10, 15, 20, 15, 10;
 	setarray $@WayModHigh, 50, 60, 40, 25, 40, 50, 40, 15;
 	$@WayPrice = 10;	// Marks per tier for a plain Waystone
-	$@WayGuardian = 31424;	// Dreadmare, the Dread guardian (F_WayGuardian)
-	$@WayShard = 31425;	// its Dread Shards
+	// The band guardians (F_WayGuardian), from band 1: each band's name, its guardian, what the guardian raises, and the
+	// account variable that counts its kills (its classes go in the same name with "Job$" added) for the Honors, then
+	// its brief's advice, what it shouts at 75%, 50% and 25% of its HP, and the announcement when it raises its objects
+	// (%s is its name).
+	setarray $@WayGuardBand$[1], "Dread", "Hell";
+	setarray $@WayGuardian[1], 31424, 31549;	// Dreadmare, Hellmaw
+	setarray $@WayShard[1], 31425, 31550;	// Dread Shards, Hellfire Braziers
+	setarray $@WayGuardVar$[1], "#WayGuardian", "#WayHellGuardian";
+	setarray $@WayGuardBrief$[1], "At half health it raises Dread Shards that mend it, so break them.",
+		"It changes its element as it weakens, and at half health it lights Hellfire Braziers that shield it, so put " +
+		"them out. When its meteors mark the ground, step out of the circle before they fall.";
+	setarray $@WayGuardShout75$[1], "Sleep, and dream of me.", "My flesh burns away. I remain!";
+	setarray $@WayGuardShout50$[1], "The dread holds me together!", "Burn for me, braziers!";
+	setarray $@WayGuardShout25$[1], "Wake up, then. Wake up screaming!", "Feel the firestorm!";
+	setarray $@WayGuardRaise$[1], "Dread Shards are mending %s! Break them!",
+		"Hellfire Braziers are shielding %s! Put them out!";
 	// The Hell band (Tiers 6 to 10): the percent of its monsters that come as elites with three modifiers, the percent
 	// chance each player is cast at every 2 seconds (F_WayCast), and the elements a third of a run's kinds of monster
 	// resist by half (F_WayResist).
@@ -182,8 +197,8 @@ function	script	F_WayBossText	{
 
 // F_WayHell: in a Hell run (Tiers 6 to 10) from the Star Atlas, an MVP rules the map ('HellBossId, F_WayMap): the
 // map's own when it has one, else an official MVP of about the same strength (ENDGAME.md, section 7). The guide calls
-// it before its brief, since the Atlas sets the run's tier after F_WaySetup. The Dread guardian sets its own boss when
-// its run starts, and an Empowered Venture keeps its own.
+// it before its brief, since the Atlas sets the run's tier after F_WaySetup. A band guardian sets its own boss when its
+// run starts, and an Empowered Venture keeps its own.
 function	script	F_WayHell	{
 	if ('WayTier > 5 && !'Venture && 'BossId != 'HellBossId) {
 		'BossId = 'HellBossId;
@@ -563,21 +578,26 @@ S_Pack:
 	return;
 }
 
-// The Dread guardian (ENDGAME.md, section 8), faced with a Tier 5 Waystone once the account has cleared Tier 5:
-// Dreadmare ($@WayGuardian) comes as the run's boss (F_DeepBoss), raised like the run's monsters and with the boss's
-// party scaling, and the chest's EXP is doubled. At 75% of its HP it calls the run's monsters. At 50% it raises four
-// Dread Shards around it ('Shard), and each mends it by 1% of its HP every 2 seconds until broken. At 25% it
-// calls more monsters and moves and attacks faster. Only Dreadmare carries the run's label, so any "dead" is its.
+// The band guardians (ENDGAME.md, section 8), each faced with its band's last Waystone (Tier 5 or Tier 10) once the
+// account has cleared that tier. The guardian of band 'Guard ($@WayGuardian) comes as the run's boss (F_DeepBoss),
+// raised like the run's monsters and with the boss's party scaling, and the chest's EXP is doubled. Only it carries
+// the run's label, so any "dead" is its. At 75% of its HP it calls the run's monsters, and at 25% it calls more and
+// moves and attacks faster. At 50% it raises four of its band's objects around it ('Shard, $@WayShard):
+// - Dreadmare, the Dread guardian: Dread Shards, each mending it by 1% of its HP every 2 seconds until broken.
+// - Hellmaw, the Hell guardian: Hellfire Braziers, and while any burns it takes a tenth of the damage dealt to it. It
+//   turns from Fire to Ghost 2 at 75% and to Wind at 25%, so its foes change elements too; none of the three is
+//   immune to anything (F_WayScale).
 function	script	F_WayGuardian	{
 	.@do$ = getarg(0);
-	.@name$ = getmonsterinfo($@WayGuardian, MOB_NAME);
+	.@g = 'Guard;
+	.@name$ = getmonsterinfo($@WayGuardian[.@g], MOB_NAME);
+	.@title$ = .@name$ + ", the " + $@WayGuardBand$[.@g] + " guardian";
 	if (.@do$ == "brief")
-		mes .@name$ + ", the Dread guardian, has followed you into this memory. Kill it. At half health it " +
-			"raises Dread Shards that mend it, so break them.";
+		mes .@title$ + ", has followed you into this memory. Kill it. " + $@WayGuardBrief$[.@g];
 	else if (.@do$ == "goal")
-		return "Kill " + .@name$ + ", the Dread guardian!";
+		return "Kill " + .@title$ + "!";
 	else if (.@do$ == "start") {
-		'BossId = $@WayGuardian;
+		'BossId = $@WayGuardian[.@g];
 		callfunc "F_DeepBoss", "start";
 		'RewardExp *= 2;
 		'RewardJobExp *= 2;
@@ -594,12 +614,17 @@ function	script	F_WayGuardian	{
 		.@pct = .@b[UMOB_HP] * 100 / .@max;
 		if ('Phase == 0 && .@pct <= 75) {
 			'Phase = 1;
-			unittalk 'Boss, .@name$ + " : Sleep, and dream of me.";
+			unittalk 'Boss, .@name$ + " : " + $@WayGuardShout75$[.@g];
 			callfunc "F_DeepSpawn", .@b[UMOB_X], .@b[UMOB_Y], 4;
+			if (.@g == 2) {
+				setunitdata 'Boss, UMOB_ELETYPE, Ele_Ghost;
+				setunitdata 'Boss, UMOB_ELELEVEL, 2;
+				instance_announce 0, .@name$ + " is now Ghost element!", bc_map, "0xFF6600";
+			}
 		}
 		if ('Phase == 1 && .@pct <= 50) {
 			'Phase = 2;
-			unittalk 'Boss, .@name$ + " : The dread holds me together!";
+			unittalk 'Boss, .@name$ + " : " + $@WayGuardShout50$[.@g];
 			setarray .@dx, 6, -6, 0, 0;
 			setarray .@dy, 0, 0, 6, -6;
 			for (.@i = 0; .@i < 4; .@i++) {
@@ -609,26 +634,33 @@ function	script	F_WayGuardian	{
 					.@x = .@b[UMOB_X];
 					.@y = .@b[UMOB_Y];
 				}
-				monster instance_mapname('Map$), .@x, .@y, "--ja--", $@WayShard, 1;
+				monster instance_mapname('Map$), .@x, .@y, "--ja--", $@WayShard[.@g], 1;
 				'Shard[.@i] = $@mobid[0];
 				callfunc "F_WayScale", 1;
 			}
-			instance_announce 0, "Dread Shards are mending " + .@name$ + "! Break them!", bc_map, "0xAA44FF";
+			instance_announce 0, sprintf($@WayGuardRaise$[.@g], .@name$), bc_map, "0xAA44FF";
 		}
 		if ('Phase >= 2) {
-			.@mend = 0;
+			.@lit = 0;
 			for (.@i = 0; .@i < 4; .@i++)
 				if (unitexists('Shard[.@i]))
-					.@mend += .@max / 100;
-			if (.@mend)
-				setunitdata 'Boss, UMOB_HP, min(.@max, .@b[UMOB_HP] + .@mend);
+					.@lit++;
+			if (.@g == 1 && .@lit)
+				setunitdata 'Boss, UMOB_HP, min(.@max, .@b[UMOB_HP] + .@lit * .@max / 100);
+			if (.@g == 2)
+				setunitdata 'Boss, UMOB_DAMAGETAKEN, .@lit ? 10 : 100;
 		}
 		if ('Phase == 2 && .@pct <= 25) {
 			'Phase = 3;
-			unittalk 'Boss, .@name$ + " : Wake up, then. Wake up screaming!";
+			unittalk 'Boss, .@name$ + " : " + $@WayGuardShout25$[.@g];
 			callfunc "F_DeepSpawn", .@b[UMOB_X], .@b[UMOB_Y], 4;
 			setunitdata 'Boss, UMOB_ADELAY, .@b[UMOB_ADELAY] * 2 / 3;
 			setunitdata 'Boss, UMOB_SPEED, .@b[UMOB_SPEED] * 2 / 3;
+			if (.@g == 2) {
+				setunitdata 'Boss, UMOB_ELETYPE, Ele_Wind;
+				setunitdata 'Boss, UMOB_ELELEVEL, 1;
+				instance_announce 0, .@name$ + " is now Wind element!", bc_map, "0xFF6600";
+			}
 		}
 	}
 	return 0;
@@ -649,8 +681,8 @@ function	script	F_WayRoom	{
 // except Timed, three more for clearing within Timed's minutes, two more for a corrupted Waystone (all doubled, and the
 // Fortune cache picked, when <cache> isn't 0 because the share used a charge), a Waystone back 70% of the time after a
 // full run ('Partial: a Venture left early), another a tier higher a third of the time after the boss or the Rift's
-// guardian (a Tier 5 every time after the Dread guardian, whose kill is also recorded for the account), and the
-// account's best clear (#WayBest), which an Empowered Venture leaves alone.
+// guardian (one of the run's tier every time after a band guardian, whose kill is also recorded for the account), and
+// the account's best clear (#WayBest), which an Empowered Venture leaves alone.
 function	script	F_WayChest	{
 	.@finds = 'WayMods;
 	if ('WayTimed) {
@@ -681,16 +713,18 @@ function	script	F_WayChest	{
 	if (!'Partial && rand(100) < 70)
 		callfunc "F_WayGive", 'WayTier, 0, rand(3);
 	if ('ObjFunc$ == "F_WayGuardian")
-		callfunc "F_WayGive", 5, 0, rand(3);
+		callfunc "F_WayGive", 'WayTier, 0, rand(3);
 	else if (('ObjFunc$ == "F_DeepBoss" || 'ObjFunc$ == "F_DeepRift") && rand(3) == 0)
 		callfunc "F_WayGive", min('WayTier + 1, callfunc("F_WayMax")), 0, rand(3);
 	if ('ObjFunc$ == "F_WayGuardian") {
 		// The kill is the account's, with the classes that have made it, for the Honors (honors.txt).
-		if (!#WayGuardian)
-			mes "^0000FFFirst kill:^000000 your account has beaten the Dread guardian.";
-		#WayGuardian++;
-		if (!compare(" " + #WayGuardianJob$ + " ", " " + Class + " "))
-			#WayGuardianJob$ = #WayGuardianJob$ + (#WayGuardianJob$ == "" ? "" : " ") + Class;
+		.@var$ = $@WayGuardVar$['Guard];
+		if (!getd(.@var$))
+			mes "^0000FFFirst kill:^000000 your account has beaten the " + $@WayGuardBand$['Guard] + " guardian.";
+		setd .@var$, getd(.@var$) + 1;
+		.@jobs$ = getd(.@var$ + "Job$");
+		if (!compare(" " + .@jobs$ + " ", " " + Class + " "))
+			setd .@var$ + "Job$", .@jobs$ + (.@jobs$ == "" ? "" : " ") + Class;
 		callfunc "F_HonorCheck";
 	}
 	if (!'Venture && 'WayTier > #WayBest) {
@@ -758,6 +792,8 @@ function	script	F_WayTier	{
 // callfunc("F_WayPick", "<speaker>"): the attached player's pick of the Waystones in their bag, as its entry in the
 // getinventorylist it runs, in a dialog headed by <speaker>. The Star Atlas and the Ventures' entrances use it.
 function	script	F_WayPick	{
+	// Checking every item in a full bag takes more loop steps than the script engine's runaway-loop guard allows.
+	freeloop(1);
 	getinventorylist;
 	.@n = 0;
 	for (.@i = 0; .@i < @inventorylist_count; .@i++) {
@@ -896,12 +932,12 @@ function	script	F_WayAtlas	{
 		.@way = @inventorylist_option_id1[.@entry] - $@WayMapOpt + 1;
 		next;
 		callfunc "F_WayLocked", .@tier, "Star Atlas";
-		// A Tier 5 Waystone can also call the Dread guardian, once the account has cleared Tier 5.
-		.@c = select("Open it:" + (.@tier == 5 && #WayBest >= 5 ? "Face the Dread guardian with it" : "") +
-			":Not now");
+		// A band's last Waystone (Tier 5 or 10) can also call the band's guardian, once the account has cleared it.
+		.@g = .@tier % 5 || .@tier / 5 >= getarraysize($@WayGuardian) || #WayBest < .@tier ? 0 : .@tier / 5;
+		.@c = select("Open it:" + (.@g ? "Face the " + $@WayGuardBand$[.@g] + " guardian with it" : "") + ":Not now");
 		if (.@c == 3)
 			close;
-		.@guardian = .@c == 2;
+		.@guardian = .@c == 2 ? .@g : 0;
 		.@idx = @inventorylist_idx[callfunc("F_WayStill", .@sig$, "Star Atlas")];
 		break;
 	case 2:
@@ -953,8 +989,10 @@ function	script	F_WayAtlas	{
 	if (.@entry >= 0)
 		delitemidx .@idx, 1;
 	setinstancevar 'WayTier, .@tier, .@id;
-	if (.@guardian)
+	if (.@guardian) {
 		setinstancevar 'ObjFunc$, "F_WayGuardian", .@id;
+		setinstancevar 'Guard, .@guardian, .@id;
+	}
 	setinstancevar 'WayCat, .@extra[0], .@id;
 	setinstancevar 'WayCorrupt, .@extra[1], .@id;
 	setinstancevar 'WayMods, .@mods, .@id;

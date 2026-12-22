@@ -668,9 +668,10 @@ export class MariaDbStore implements Store {
   async accountWaystones(accountId: number): Promise<WaystoneProgress> {
     const [rows] = await this.pool.query<RowDataPacket[]>(
       "SELECT `key`, value FROM acc_reg_num WHERE account_id = ? AND `index` = 0 "
-      + "AND `key` IN ('#WayBest', '#WayGuardian', '#Fortune', '#FortuneDay', '#FortuneSave')", [accountId]);
+      + "AND `key` IN ('#WayBest', '#WayGuardian', '#WayHellGuardian', '#Fortune', '#FortuneDay', '#FortuneSave')",
+      [accountId]);
     const value = (key: string) => Number(rows.find((row) => row.key === key)?.value ?? 0);
-    return { bestTier: value("#WayBest"), guardianKills: value("#WayGuardian"),
+    return { bestTier: value("#WayBest"), guardianKills: value("#WayGuardian"), hellKills: value("#WayHellGuardian"),
       fortune: { charges: value("#Fortune"), day: value("#FortuneDay"), saved: value("#FortuneSave") > 0 } };
   }
 
@@ -697,11 +698,12 @@ export class MariaDbStore implements Store {
 
   async waystoneRecords(limit: number): Promise<WaystoneRecord[]> {
     const [records] = await this.pool.query<RowDataPacket[]>(
-      "SELECT b.account_id, b.value AS best, COALESCE(g.value, 0) AS kills FROM acc_reg_num b "
-      + "JOIN login l ON l.account_id = b.account_id "
+      "SELECT b.account_id, b.value AS best, COALESCE(g.value, 0) AS kills, COALESCE(h.value, 0) AS hell "
+      + "FROM acc_reg_num b JOIN login l ON l.account_id = b.account_id "
       + "LEFT JOIN acc_reg_num g ON g.account_id = b.account_id AND g.`key` = '#WayGuardian' AND g.`index` = 0 "
+      + "LEFT JOIN acc_reg_num h ON h.account_id = b.account_id AND h.`key` = '#WayHellGuardian' AND h.`index` = 0 "
       + "WHERE b.`key` = '#WayBest' AND b.`index` = 0 AND b.value > 0 AND l.sex <> 'S' AND l.group_id < ? "
-      + "ORDER BY best DESC, kills DESC, b.account_id LIMIT ?", [GM_GROUP, limit]);
+      + "ORDER BY best DESC, hell DESC, kills DESC, b.account_id LIMIT ?", [GM_GROUP, limit]);
     if (!records.length) return [];
     // Each account goes by its character with the most Paragon levels, then the highest base level.
     const [characters] = await this.pool.query<RowDataPacket[]>(
@@ -713,7 +715,7 @@ export class MariaDbStore implements Store {
       const character = characters.find((c) => c.account_id === record.account_id);
       return character
         ? [{ name: character.name, classId: character.class, bestTier: Number(record.best),
-          guardianKills: Number(record.kills) }]
+          guardianKills: Number(record.kills), hellKills: Number(record.hell) }]
         : [];
     });
   }

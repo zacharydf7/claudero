@@ -21160,6 +21160,82 @@ Body:
     AttackMotion: 288
     DamageMotion: 288
     Ai: 06
+  # The Hell guardian (npc/custom/waystones.txt, F_WayGuardian): the boss at the end of the Waystones' Hell band,
+  # faced at the Star Atlas with a Tier 10 Waystone. The run raises it to the tier's level (F_WayScale). It rains
+  # meteors with a long cast, so their circle warns where they'll land, and breathes fire (mob_skill_db.txt); the
+  # run's script calls its servants, lights the Hellfire Braziers that shield it, changes its element and enrages it.
+  - Id: 31549
+    AegisName: WAY_HELLMAW
+    Name: Hellmaw
+    Level: 99
+    Hp: 1300000
+    BaseExp: 900000
+    JobExp: 630000
+    MvpExp: 400000
+    Attack: 2400
+    Attack2: 975
+    Defense: 140
+    MagicDefense: 90
+    Str: 150
+    Agi: 110
+    Vit: 140
+    Int: 150
+    Dex: 170
+    Luk: 100
+    AttackRange: 2
+    SkillRange: 12
+    ChaseRange: 14
+    Size: Large
+    Race: Demon
+    Element: Fire
+    ElementLevel: 1
+    WalkSpeed: 130
+    AttackDelay: 1216
+    AttackMotion: 816
+    ClientAttackMotion: 720
+    DamageMotion: 432
+    Ai: 21
+    Class: Boss
+    Modes:
+      Mvp: true
+    MvpDrops:
+      - Item: Old_Violet_Box
+        Rate: 6000
+      - Item: Yggdrasilberry
+        Rate: 5000
+    Drops:
+      - Item: Elunium
+        Rate: 5000
+      - Item: Oridecon
+        Rate: 5000
+      - Item: Old_Blue_Box
+        Rate: 4000
+      - Item: Old_Card_Album
+        Rate: 200
+      - Item: Hellmaw_Card
+        Rate: 1
+        StealProtected: true
+  # The Hellfire Braziers that Hellmaw lights at half its HP: they don't move or fight, and while any burns it takes
+  # a tenth of the damage dealt to it.
+  - Id: 31550
+    AegisName: WAY_HELL_BRAZIER
+    Name: Hellfire Brazier
+    Level: 99
+    Hp: 21300
+    Attack: 1
+    Attack2: 38
+    Defense: 99
+    MagicDefense: 50
+    Vit: 46
+    Size: Medium
+    Race: Formless
+    Element: Fire
+    ElementLevel: 2
+    WalkSpeed: 1000
+    AttackDelay: 1288
+    AttackMotion: 288
+    DamageMotion: 288
+    Ai: 06
   # The Poring King's Feast (npc/custom/ventures.txt): the Poring families gorging on Mossbrook's harvest, the
   # clutches that hatch more of them, and the Poring King, who splits into kinglets and eats the ones that reach him.
   - Id: 31426

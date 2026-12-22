@@ -2002,6 +2002,7 @@
 63168#Watchful#
 63169#Warbound#
 63170#Dreadful#
+63233#Hellbound#
 63171#Forged#
 63172#Slagforged#
 63173#Cinder#
@@ -2920,6 +2921,7 @@
 73230#Oracle#
 73231#Colossal#
 73232#Matriarchal#
+73233#Hellbound#
 73786#Barkskin#
 73787#Lost#
 73788#Graveborn#

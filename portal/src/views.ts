@@ -972,10 +972,11 @@ export function earnedStars(record: VentureRecord | undefined) {
   return (record?.stars ?? 0) | (record?.clears ? 1 : 0);
 }
 
-/** "best clear Tier 5, Dread guardian slain 3 times": an account's Waystone records. */
-export function waystoneText(bestTier: number, guardianKills: number) {
-  return `best clear Tier ${bestTier}${guardianKills === 0 ? ""
-    : `, Dread guardian slain ${guardianKills === 1 ? "once" : `${count(guardianKills)} times`}`}`;
+/** "best clear Tier 10, Dread guardian slain 3 times, Hell guardian slain once": an account's Waystone records. */
+export function waystoneText(bestTier: number, guardianKills: number, hellKills: number) {
+  const slain = (band: string, kills: number) =>
+    kills === 0 ? "" : `, ${band} guardian slain ${kills === 1 ? "once" : `${count(kills)} times`}`;
+  return `best clear Tier ${bestTier}${slain("Dread", guardianKills)}${slain("Hell", hellKills)}`;
 }
 
 /** A Venture's card, with the account's stars and records when `signedIn`, and its boss's `picture` from the game. */
@@ -1073,7 +1074,7 @@ export function waystoneList(waystones: WaystoneRecord[]) {
   return waystones.length
     ? html`<ul class="issues">${waystones.map((r, i) => html`<li class="row">
         <span>${i + 1}. ${classIcon(r.classId)}<strong>${r.name}</strong></span>
-        <span class="muted">${jobName(r.classId)}, ${waystoneText(r.bestTier, r.guardianKills)}</span>
+        <span class="muted">${jobName(r.classId)}, ${waystoneText(r.bestTier, r.guardianKills, r.hellKills)}</span>
       </li>`)}</ul>`
     : html`<p class="muted">No one has cleared a Waystone yet. The Star Atlas in the Guild Hall opens them for
         characters at Ascendancy who have beaten Act 5.</p>`;

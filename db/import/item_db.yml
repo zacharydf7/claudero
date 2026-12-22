@@ -11601,6 +11601,22 @@ Body:
       bonus2 bSubClass,Class_Boss,10;
       bonus bMaxHPrate,8;
       bonus2 bAddEffWhenHit,Eff_Sleep,1000;
+  # The Hell guardian's card (mob_db.yml, waystones.txt).
+  - Id: 63233
+    AegisName: Hellmaw_Card
+    Name: Hellmaw Card
+    Type: Card
+    Buy: 50000
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bResEff,Eff_Burning,10000;
+      bonus2 bSubEle,Ele_Fire,15;
+      bonus bMaxHPrate,8;
+      bonus2 bAddEffWhenHit,Eff_Burning,1000;
   # Emberfall's cards (npc/custom/act1.txt).
   - Id: 63171
     AegisName: Ember_Boar_Card
@@ -86898,6 +86914,23 @@ Body:
       bonus bMaxHPrate,12;
       bonus bAtkRate,5;
       bonus bMatkRate,5;
+  - Id: 73233
+    AegisName: Foil_Hellmaw_Card
+    Name: Foil Hellmaw Card
+    Original: Hellmaw_Card
+    Type: Card
+    Buy: 50000
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bResEff,Eff_Burning,10000;
+      bonus2 bSubEle,Ele_Fire,18;
+      bonus bMaxHPrate,9;
+      bonus2 bAddEffWhenHit,Eff_Burning,1200;
   - Id: 73786
     AegisName: Foil_Withered_Willow_Card
     Name: Foil Withered Willow Card

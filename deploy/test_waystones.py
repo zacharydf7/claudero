@@ -104,7 +104,7 @@ class WaystoneMapsTest(unittest.TestCase):
                     skills.setdefault(fields[0], []).append(fields)
         labyrinth = (ROOT / 'npc/custom/labyrinth_maps.txt').read_text(encoding='utf-8')
         pools = re.findall(r"(?:'Mobs|'WaveMob|\$@WayCatMob\d+), ([\d, ]+);|'(?:Hell)?BossId = (\d+);"
-                           r"|\$@WayGuardian = (\d+);",
+                           r"|setarray \$@WayGuardian\[1\], ([\d, ]+);",
                            SCRIPT + labyrinth + (ROOT / 'npc/custom/waystones.txt').read_text(encoding='utf-8'))
         for mob in {n for found in pools for n in ', '.join(filter(None, found)).split(', ')}:
             with self.subTest(mob=mob):
@@ -140,6 +140,18 @@ class WaystoneTiersTest(unittest.TestCase):
                     self.assertIn('callfunc "F_WayLocked"', script[pick.end():end.start()])
                 checked += 1
             self.assertEqual(checked, 1, name)  # one bag path opens a run in each file
+
+    def test_guardians_should_have_every_band_field_and_an_honor_when_called(self):
+        stones = (ROOT / 'npc/custom/waystones.txt').read_text(encoding='utf-8')
+        honors = (ROOT / 'deploy/honors/spec.py').read_text(encoding='utf-8')
+        fields = {}
+        for name, values in re.findall(r'setarray \$@(WayGuard\w*\$?|WayShard)\[1\], (.*?);', stones, re.S):
+            fields[name] = re.findall(r'"[^"]*"|\d+', re.sub(r'"\s*\+\s*"', '', values))
+        self.assertEqual(len(fields), 9)
+        self.assertEqual({len(values) for values in fields.values()}, {len(fields['WayGuardian'])})
+        for var in fields['WayGuardVar$']:
+            with self.subTest(var=var):
+                self.assertIn("'%s > 0'" % var.strip('"'), honors)
 
 
 if __name__ == '__main__':

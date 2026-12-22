@@ -1583,7 +1583,10 @@ in depth; a few starting points:
 - The Dread guardian and Honors (npc/custom/waystones.txt and honors.txt, ENDGAME.md sections 5 and 8): once an
   account has cleared Tier 5, a Tier 5 Waystone can call Dreadmare, a guardian that calls monsters, raises Dread
   Shards that mend it and enrages. Killing it is recorded for the account and earns the first Honor, Dread's Bane,
-  an account-wide bonus for characters at Paragon; @honors lists the Honors. It also opens the Hell band.
+  an account-wide bonus for characters at Paragon; @honors lists the Honors. It also opens the Hell band. Once an
+  account has cleared Tier 10, a Tier 10 Waystone can call Hellmaw, the Hell guardian, whose meteors warn with a long
+  cast, whose element turns at 75% and 25%, and whose Hellfire Braziers cut its damage taken while they burn. Killing
+  it earns the second Honor, Hell's Ward. The guardians are data by band in waystones.txt ($@WayGuardian).
 - The Hell band (npc/custom/waystones.txt, ENDGAME.md section 7): Waystone Tiers 6 to 10 (items 60474-60478, monsters
   at level 122 to 138), sold and opened once the account has killed the Dread guardian (F_WayMax). One monster in ten
   is an elite with three modifiers (setunitdata UMOB_ELITE, a custom setter); a third of the run's kinds of monster

@@ -40,7 +40,8 @@ def numbers(script, name):
 def honors(script):
     """Each Honor's name, bonus and how to earn it, by ID from 1 (setarray $@Honor...$[<id>], ...)."""
     def column(name):
-        return {int(i): text for i, text in re.findall(r'setarray \$@%s\$\[(\d+)\], "([^"]*)";' % name, script)}
+        first, texts = re.search(r'setarray \$@%s\$\[(\d+)\], (.*);' % name, script).groups()
+        return {int(first) + k: text for k, text in enumerate(re.findall(r'"([^"]*)"', texts))}
     names, bonus, how = column('HonorName'), column('HonorText'), column('HonorHow')
     return [{'id': i, 'name': names[i], 'bonus': bonus[i], 'how': how[i]} for i in sorted(names) if names[i]]
 

@@ -1035,6 +1035,11 @@ Body:
     Sprite: NIGHTMARE_TERROR
   - Mob: WAY_NIGHTMARE_SHARD
     Sprite: CRYSTAL_4
+  # The Hell guardian and its braziers (mob_db.yml).
+  - Mob: WAY_HELLMAW
+    Sprite: BEELZEBUB
+  - Mob: WAY_HELL_BRAZIER
+    Sprite: FIREPIT
   # The Poring King's Feast (mob_db.yml).
   - Mob: VEN_GORGING_PORING
     Sprite: PORING
