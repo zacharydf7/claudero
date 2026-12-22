@@ -4594,7 +4594,7 @@ OnHour:
          None),
         ('Max HP +10%', 'bonus bMaxHPrate,10;'),
     ], [(6, 7, 14), (2, 60, 120), (22, 15, 30)],
-        kill='''if (rand(100) < 25 && !(getmonsterinfo(killedrid, MOB_MODE) & MD_STATUSIMMUNE))
+        kill='''if (rand(100) < 25 && (getmonsterinfo(killedrid, MOB_MODE) & $@BossModes) != $@BossModes)
 	callfunc "F_UniqueSummon", "@soulbound", 3, killedrid, 30000;''', stats={'Defense': 2}),
     Unique(61198, "Bounty Hunter's Hat", 2220, 48, [], 'The brim has a notch for every one that ran.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),
@@ -4603,7 +4603,7 @@ OnHour:
          'MATK +15% and movement speed +10%', None),
         ('Max HP +21%', 'bonus bMaxHPrate,21;'),
     ], [(13, 8, 16), (14, 8, 16), (243, 80, 160)],
-        kill='''if (.@unit[UMOB_ELITE] == 1 || (getmonsterinfo(killedrid, MOB_MODE) & MD_STATUSIMMUNE)) {
+        kill='''if (.@unit[UMOB_ELITE] == 1 || ((getmonsterinfo(killedrid, MOB_MODE) & $@BossModes) == $@BossModes)) {
 	percentheal 20, 10;
 	bonus_script "{ bonus bAtkRate,15; bonus bMatkRate,15; bonus bSpeedRate,10; }", 30, 1|8|1024, 1;
 	showscript "Bounty!", getcharid(3);
@@ -4689,7 +4689,7 @@ if (.@race != @trophyrace || .@n != @trophy) {
         ('Killing a boss restores all HP and SP and gives Conquest for 30 seconds: ATK +10%, MATK +10% and movement '
          'speed +10%', None),
     ], [(13, 11, 22), (14, 11, 22), (9, 12, 24)],
-        kill='''if (getmonsterinfo(killedrid, MOB_MODE) & MD_STATUSIMMUNE) {
+        kill='''if ((getmonsterinfo(killedrid, MOB_MODE) & $@BossModes) == $@BossModes) {
 	percentheal 100, 100;
 	bonus_script "{ bonus bAtkRate,10; bonus bMatkRate,10; bonus bSpeedRate,10; }", 30, 1|8|1024, 1;
 	specialeffect2 EF_ANGELUS;

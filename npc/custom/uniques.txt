@@ -768,12 +768,12 @@ OnNPCKillEvent:
 	}
 	// Soulbinder's Shroud
 	if (isequipped(61197)) {
-		if (rand(100) < 25 && !(getmonsterinfo(killedrid, MOB_MODE) & MD_STATUSIMMUNE))
+		if (rand(100) < 25 && (getmonsterinfo(killedrid, MOB_MODE) & $@BossModes) != $@BossModes)
 			callfunc "F_UniqueSummon", "@soulbound", 3, killedrid, 30000;
 	}
 	// Bounty Hunter's Hat
 	if (isequipped(61198)) {
-		if (.@unit[UMOB_ELITE] == 1 || (getmonsterinfo(killedrid, MOB_MODE) & MD_STATUSIMMUNE)) {
+		if (.@unit[UMOB_ELITE] == 1 || ((getmonsterinfo(killedrid, MOB_MODE) & $@BossModes) == $@BossModes)) {
 			percentheal 20, 10;
 			bonus_script "{ bonus bAtkRate,15; bonus bMatkRate,15; bonus bSpeedRate,10; }", 30, 1|8|1024, 1;
 			showscript "Bounty!", getcharid(3);
@@ -796,7 +796,7 @@ OnNPCKillEvent:
 	}
 	// Conqueror's Standard
 	if (isequipped(61204)) {
-		if (getmonsterinfo(killedrid, MOB_MODE) & MD_STATUSIMMUNE) {
+		if ((getmonsterinfo(killedrid, MOB_MODE) & $@BossModes) == $@BossModes) {
 			percentheal 100, 100;
 			bonus_script "{ bonus bAtkRate,10; bonus bMatkRate,10; bonus bSpeedRate,10; }", 30, 1|8|1024, 1;
 			specialeffect2 EF_ANGELUS;
