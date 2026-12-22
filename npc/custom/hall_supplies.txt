@@ -66,7 +66,7 @@ OnInit:
 	$@HallBuilding[703] = 1;	$@HallValue[703] = 25;
 	$@HallBuilding[704] = 4;	$@HallValue[704] = 25;
 	$@HallBuilding[705] = 1;	$@HallValue[705] = 1;
-	$@HallBuilding[706] = 1;	$@HallValue[706] = 5;
+	$@HallBuilding[706] = 1;	$@HallValue[706] = 25;
 	$@HallBuilding[707] = 1;	$@HallValue[707] = 5;
 	$@HallBuilding[708] = 4;	$@HallValue[708] = 25;
 	$@HallBuilding[710] = 1;	$@HallValue[710] = 25;

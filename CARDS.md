@@ -897,7 +897,7 @@ rules above:
 | Unfinished Einherjar (chase) | Emberfall Road | Weapon | ATK +25; Damage against Demon monsters +20%; Attacks have a 5% chance to turn 5% of the damage dealt into HP |
 | Molten Hare | Emberfall Road | Footgear | LUK +6; Perfect Dodge +6; Critical +5; When hit, 5% chance to gain movement speed +25% and FLEE +30 for 5 seconds |
 | Slag Tusker | Emberfall Road | Armor | Max HP +15%; VIT +4; Cannot be knocked back; Damage taken from Fire attacks -10% |
-| Ember Matron | Emberfall Road | Garment | Damage taken from Fire attacks -25%; FLEE +15; Max HP +8%; When hit, 10% chance to cast Fire Bolt level 5 on the attacker |
+| Emberweaver | Emberfall Road | Garment | Damage taken from Fire attacks -25%; FLEE +15; Max HP +8%; When hit, 10% chance to cast Fire Bolt level 5 on the attacker |
 | Soulcap | Emberfall Hollow | Headgear | Resistance to Sleep and Stun +40%; Max SP +6%; INT +2 |
 | Kindlefly | Emberfall Hollow | Footgear | Max HP +6%; AGI +3; Damage taken from Fire attacks -10% |
 | Coal Roach | Emberfall Hollow | Garment | Damage taken from Fire attacks -20%; FLEE +10; Max HP +3% |

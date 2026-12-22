@@ -24837,8 +24837,8 @@ Body:
     Name: Molten Hare
     Level: 106
     Hp: 69100
-    BaseExp: 4820
-    JobExp: 6210
+    BaseExp: 2640
+    JobExp: 3400
     Attack: 740
     Attack2: 152
     Defense: 109
@@ -24864,21 +24864,23 @@ Body:
     Ai: 05
     Drops:
       - Item: Smoldering_Hide
-        Rate: 5000
-      - Item: Four_Leaf_Clover
-        Rate: 500
-      - Item: Gold_Chest_Key
-        Rate: 1500
-      - Item: Old_Violet_Box
+        Rate: 3000
+      - Item: Slag_Chitin
+        Rate: 800
+      - Item: Forge_Heartcoal
         Rate: 300
+      - Item: Four_Leaf_Clover
+        Rate: 25
+      - Item: Old_Violet_Box
+        Rate: 15
       - Item: Elunium
-        Rate: 500
+        Rate: 25
       - Item: Molten_Hares_Foot
-        Rate: 100
+        Rate: 5
       - Item: Hellgate_Sandals
-        Rate: 100
+        Rate: 5
       - Item: Powderkeg_Satchel
-        Rate: 100
+        Rate: 5
       - Item: Molten_Hare_Card
         Rate: 1
         StealProtected: true
@@ -24886,9 +24888,9 @@ Body:
     AegisName: A1_SLAG_TUSKER
     Name: Slag Tusker
     Level: 108
-    Hp: 184200
-    BaseExp: 6910
-    JobExp: 8880
+    Hp: 440000
+    BaseExp: 11200
+    JobExp: 14400
     Attack: 1105
     Attack2: 75
     Defense: 153
@@ -24911,32 +24913,33 @@ Body:
     AttackMotion: 960
     ClientAttackMotion: 1728
     DamageMotion: 780
-    Ai: 13
+    Ai: 21
+    Class: Boss
     Drops:
       - Item: Slag_Chitin
-        Rate: 5000
+        Rate: 10000
       - Item: Smoldering_Hide
-        Rate: 3000
+        Rate: 5000
       - Item: Forge_Heartcoal
-        Rate: 2000
+        Rate: 3000
+      - Item: Gold_Chest_Key
+        Rate: 1500
       - Item: Oridecon
-        Rate: 300
+        Rate: 750
       - Item: Elunium
-        Rate: 300
-      - Item: Old_Violet_Box
-        Rate: 200
+        Rate: 750
       - Item: Slagtusk_Guard
-        Rate: 70
+        Rate: 150
       - Item: Foundrys_Verdict
-        Rate: 70
+        Rate: 150
       - Item: Piston_Harness
-        Rate: 70
+        Rate: 150
       - Item: Slag_Tusker_Card
         Rate: 1
         StealProtected: true
   - Id: 31499
     AegisName: A1_EMBER_MATRON
-    Name: Ember Matron
+    Name: Emberweaver
     Level: 109
     Hp: 483400
     BaseExp: 12050
@@ -24967,7 +24970,7 @@ Body:
     Class: Boss
     Drops:
       - Item: Smoldering_Hide
-        Rate: 5000
+        Rate: 10000
       - Item: Slag_Chitin
         Rate: 5000
       - Item: Forge_Heartcoal
@@ -24992,8 +24995,8 @@ Body:
     Name: Cinderdrop
     Level: 106
     Hp: 63300
-    BaseExp: 4550
-    JobExp: 5860
+    BaseExp: 2420
+    JobExp: 3115
     Attack: 705
     Attack2: 340
     Defense: 120
@@ -25019,23 +25022,23 @@ Body:
     Ai: 05
     Drops:
       - Item: Soulfire_Spore
-        Rate: 5000
+        Rate: 3000
       - Item: Blazeroot_Fiber
-        Rate: 2000
-      - Item: Gold_Chest_Key
-        Rate: 1500
-      - Item: Old_Violet_Box
+        Rate: 800
+      - Item: Forge_Heartcoal
         Rate: 300
+      - Item: Old_Violet_Box
+        Rate: 15
       - Item: Oridecon
-        Rate: 500
+        Rate: 25
       - Item: Cinderdrop_Wand
-        Rate: 100
+        Rate: 5
       - Item: Bombardiers_Cowl
-        Rate: 100
+        Rate: 5
       - Item: Miasma_Censer
-        Rate: 100
+        Rate: 5
       - Item: Tremolo_Locket
-        Rate: 100
+        Rate: 5
       - Item: Cinderdrop_Card
         Rate: 1
         StealProtected: true
@@ -25071,7 +25074,7 @@ Body:
     Ai: 04
     Drops:
       - Item: Kindled_Wing
-        Rate: 5000
+        Rate: 10000
       - Item: Soulfire_Spore
         Rate: 3000
       - Item: Forge_Heartcoal
@@ -25124,7 +25127,7 @@ Body:
     Class: Boss
     Drops:
       - Item: Kindled_Wing
-        Rate: 5000
+        Rate: 10000
       - Item: Soulfire_Spore
         Rate: 5000
       - Item: Blazeroot_Fiber
@@ -25178,7 +25181,7 @@ Body:
     Class: Boss
     Drops:
       - Item: Forge_Heartcoal
-        Rate: 8000
+        Rate: 10000
       - Item: Gold_Chest_Key
         Rate: 5000
       - Item: Oridecon

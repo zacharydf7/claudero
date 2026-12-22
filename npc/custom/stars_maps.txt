@@ -400,22 +400,22 @@ function	script	F_StarData	{
 	setarray $@StarSpotX[508], 131, 7, 14; setarray $@StarSpotY[508], 250, 20, 102; $@StarSpots[127] = 3;
 	$@StarMaps$[64] = "a1_ember01"; $@StarNames$[64] = "Emberfall Road";
 	$@StarRegion[64] = 7; $@StarHunt[64] = 500; $@StarTier[64] = 3;
-	$@StarMobs$[64] = " 31487 31488 31489 31490 31491 ";
-	$@StarBosses$[64] = " 31499 ";
+	$@StarMobs$[64] = " 31487 31489 31488 31490 31491 31497 ";
+	$@StarBosses$[64] = " 31498 31499 ";
 	$@StarChests[64] = 1;
 	setarray $@StarSpotX[512], 219, 109, 75, 184; setarray $@StarSpotY[512], 63, 303, 145, 217; $@StarSpots[128] = 4;
 	$@StarMaps$[65] = "a1_ember02"; $@StarNames$[65] = "Emberfall Hollow";
 	$@StarRegion[65] = 7; $@StarHunt[65] = 500; $@StarTier[65] = 3;
-	$@StarMobs$[65] = " 31492 31493 31494 31495 31496 ";
+	$@StarMobs$[65] = " 31492 31493 31494 31495 31500 ";
 	$@StarBosses$[65] = " 31502 ";
 	$@StarChests[65] = 1;
 	setarray $@StarSpotX[520], 41, 351, 207, 50; setarray $@StarSpotY[520], 141, 15, 288, 341; $@StarSpots[130] = 4;
 	$@StarMaps$[66] = "a1_ember03"; $@StarNames$[66] = "Forgefall Crater";
 	$@StarRegion[66] = 7; $@StarHunt[66] = 500; $@StarTier[66] = 3;
-	$@StarMobs$[66] = " 31491 31496 31489 31495 ";
+	$@StarMobs$[66] = " 31491 31496 31489 31494 ";
 	$@StarBosses$[66] = " 31503 ";
 	$@StarChests[66] = 1;
-	setarray $@StarSpotX[528], 196, 141, 67, 212; setarray $@StarSpotY[528], 209, 65, 171, 32; $@StarSpots[132] = 4;
+	setarray $@StarSpotX[528], 199, 141, 63, 217; setarray $@StarSpotY[528], 219, 66, 185, 30; $@StarSpots[132] = 4;
 	$@StarMaps$[67] = "a2_glass01"; $@StarNames$[67] = "Glassrain Flats";
 	$@StarRegion[67] = 8; $@StarHunt[67] = 500; $@StarTier[67] = 3;
 	$@StarMobs$[67] = " 31505 31506 31507 31508 31509 ";
@@ -562,7 +562,7 @@ xm_toy02,41,46,0	duplicate(StarChest)	Treasure Chest#xm_toy02_0	1324,8,8
 xm_toy02,131,250,0	duplicate(StarChest)	Treasure Chest#xm_toy02_1	1324,8,8
 a1_ember01,219,63,0	duplicate(StarChest)	Treasure Chest#a1_ember01_0	1324,8,8
 a1_ember02,41,141,0	duplicate(StarChest)	Treasure Chest#a1_ember02_0	1324,8,8
-a1_ember03,196,209,0	duplicate(StarChest)	Treasure Chest#a1_ember03_0	1324,8,8
+a1_ember03,199,219,0	duplicate(StarChest)	Treasure Chest#a1_ember03_0	1324,8,8
 a2_glass01,342,238,0	duplicate(StarChest)	Treasure Chest#a2_glass01_0	1324,8,8
 a2_glass02,265,343,0	duplicate(StarChest)	Treasure Chest#a2_glass02_0	1324,8,8
 a2_sealed,138,108,0	duplicate(StarChest)	Treasure Chest#a2_sealed_0	1324,8,8

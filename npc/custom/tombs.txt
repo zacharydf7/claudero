@@ -49,10 +49,8 @@ OnInit:
 	setarray .Cost31001, 60074, 20;	// Moonlit Lady
 	// Emberfall (a1_ember01 to 03): Smoldering Hide, Slag Chitin, Soulfire Spore, Kindled Wing, Blazeroot Fiber,
 	// Forge Heartcoal
-	setarray .Cost31497, 60401, 15;	// Molten Hare
-	setarray .Cost31498, 60402, 10;	// Slag Tusker
-	setarray .Cost31499, 60402, 20;	// Ember Matron
-	setarray .Cost31500, 60403, 15;	// Cinderdrop
+	setarray .Cost31498, 60402, 20;	// Slag Tusker
+	setarray .Cost31499, 60401, 20;	// Emberweaver
 	setarray .Cost31501, 60404, 10;	// Ashwing
 	setarray .Cost31502, 60405, 20;	// Kindled Queen
 	setarray .Cost31503, 60178, 25;	// Heartfire

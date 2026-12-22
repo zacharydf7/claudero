@@ -12515,7 +12515,7 @@ Body:
       bonus2 bSubEle,Ele_Fire,10;
   - Id: 63183
     AegisName: Ember_Matron_Card
-    Name: Ember Matron Card
+    Name: Emberweaver Card
     Type: Card
     Buy: 19800
     Weight: 10
@@ -90648,7 +90648,7 @@ Body:
       bonus2 bSubEle,Ele_Fire,12;
   - Id: 73183
     AegisName: Foil_Ember_Matron_Card
-    Name: Foil Ember Matron Card
+    Name: Foil Emberweaver Card
     Original: Ember_Matron_Card
     Type: Card
     Buy: 19800
@@ -105261,23 +105261,6 @@ Body:
       bonus bCritical,7;
       autobonus2 "{ bonus bSpeedRate,35; bonus bFlee,42; }",70,5000,BF_WEAPON|BF_MAGIC,
         "{ specialeffect2 EF_INCAGILITY; }";
-  - Id: 83182
-    AegisName: Elite_Slag_Tusker_Card
-    Name: Elite Slag Tusker Card
-    Original: Slag_Tusker_Card
-    Type: Card
-    Buy: 19600
-    Weight: 10
-    Locations:
-      Armor: true
-    Flags:
-      BuyingStore: true
-      DropEffect: RED_PILLAR
-    Script: |
-      bonus bMaxHPrate,21;
-      bonus bVit,6;
-      bonus bNoKnockback;
-      bonus2 bSubEle,Ele_Fire,14;
   - Id: 83184
     AegisName: Elite_Cinderdrop_Card
     Name: Elite Cinderdrop Card

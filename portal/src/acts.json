@@ -644,19 +644,17 @@
      "giver": "Scout Eir",
      "place": "Emberfall Hollow",
      "area": "Emberfall Hollow",
-     "description": "The fire is spreading through Emberfall Hollow. Defeat 15 Blazeroots and 20 Kindleflies, then return to Scout Eir by the hollow's waypoint.",
-     "targets": [
-      {
-       "count": 15,
-       "mob": 31495
-      },
-      {
-       "count": 20,
-       "mob": 31493
-      }
-     ],
+     "description": "A fire walks around Emberfall Hollow, and whatever it passes is Charred for a minute. Follow it through the southwest, beat 8 Charred Blazeroots, then return to Scout Eir by the hollow's waypoint.",
+     "targets": [],
      "items": [],
-     "counters": []
+     "counters": [
+      {
+       "var": "A1Roots",
+       "count": 8,
+       "label": "roots",
+       "bits": false
+      }
+     ]
     },
     {
      "id": 91021,
@@ -2326,6 +2324,70 @@
      "targets": [],
      "items": [],
      "counters": []
+    },
+    {
+     "id": 91110,
+     "title": "Finishing Brandr: Two Things at Once",
+     "kind": "side",
+     "daily": false,
+     "giver": "Brandr the Unfinished",
+     "place": "Emberfall Road",
+     "area": "Emberfall Road",
+     "description": "On Emberfall Road, two monsters of the same kind that stay close together in a fight melt into one. Let three or more become one, beat it, and bring Brandr the plate inside.",
+     "targets": [],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 91111,
+     "title": "Finishing Brandr: Tempered",
+     "kind": "side",
+     "daily": false,
+     "giver": "Brandr the Unfinished",
+     "place": "Emberfall Road",
+     "area": "Emberfall Hollow",
+     "description": "Carry Brandr's plate to Emberfall Hollow and keep up with the walking fire for 40 seconds, near it but not in it. Then take it back to him on Emberfall Road.",
+     "targets": [],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 91112,
+     "title": "Finishing Brandr: The Fourth on the Rack",
+     "kind": "side",
+     "daily": false,
+     "giver": "Brandr the Unfinished",
+     "place": "Emberfall Road",
+     "area": "Forgefall Crater",
+     "description": "The forge's smiths kept a record of the Einherjar they made. Read the four maker's marks in Forgefall Crater's cold vents, work out Brandr's name, and tell him on Emberfall Road.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A1Marks",
+       "count": 4,
+       "label": "marks",
+       "bits": true
+      }
+     ]
+    },
+    {
+     "id": 91113,
+     "title": "Finishing Brandr: What the Fire Was For",
+     "kind": "side",
+     "daily": false,
+     "giver": "Brandr the Unfinished",
+     "place": "Emberfall Road",
+     "area": "Forgefall Crater",
+     "description": "Feed the three furnace mouths in Forgefall Crater 10 Forge Heartcoal each to wake the Heartfire, and beat it. Brandr is waiting in the last chamber.",
+     "targets": [
+      {
+       "count": 1,
+       "mob": 31503
+      }
+     ],
+     "items": [],
+     "counters": []
     }
    ],
    "respawns": [
@@ -2552,21 +2614,11 @@
     {
      "map": "a1_ember01",
      "place": "Emberfall Road",
-     "mob": 31497,
-     "amount": 1,
-     "minutes": [
-      15,
-      15
-     ]
-    },
-    {
-     "map": "a1_ember01",
-     "place": "Emberfall Road",
      "mob": 31498,
      "amount": 1,
      "minutes": [
-      10,
-      10
+      25,
+      25
      ]
     },
     {
@@ -2575,28 +2627,8 @@
      "mob": 31499,
      "amount": 1,
      "minutes": [
-      22,
-      30
-     ]
-    },
-    {
-     "map": "a1_ember02",
-     "place": "Emberfall Hollow",
-     "mob": 31500,
-     "amount": 1,
-     "minutes": [
-      15,
-      15
-     ]
-    },
-    {
-     "map": "a1_ember02",
-     "place": "Emberfall Hollow",
-     "mob": 31501,
-     "amount": 1,
-     "minutes": [
-      10,
-      10
+      25,
+      25
      ]
     },
     {
@@ -2612,11 +2644,21 @@
     {
      "map": "a1_ember03",
      "place": "Forgefall Crater",
+     "mob": 31501,
+     "amount": 1,
+     "minutes": [
+      10,
+      10
+     ]
+    },
+    {
+     "map": "a1_ember03",
+     "place": "Forgefall Crater",
      "mob": 31503,
      "amount": 1,
      "minutes": [
       30,
-      45
+      30
      ]
     },
     {

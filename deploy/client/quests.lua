@@ -167,7 +167,7 @@ QuestInfoList[91019] = {
 QuestInfoList[91020] = {
 	Title = "Roots of Fire",
 	Description = {
-		"The fire is spreading through Emberfall Hollow. Defeat 15 Blazeroots and 20 Kindleflies, then return to Scout Eir by the hollow's waypoint."
+		"A fire walks around Emberfall Hollow, and whatever it passes is Charred for a minute. Follow it through the southwest, beat 8 Charred Blazeroots, then return to Scout Eir by the hollow's waypoint."
 	},
 	Summary = "Emberfall Hollow"
 }
@@ -796,6 +796,34 @@ QuestInfoList[91109] = {
 		"Bring 6 Turtle Shells, 15 Stems, 6 Sharp Scales and 8 Fish Tails to the broken shrine on the southeast shore of Mirefen, and build another. Items in your Kafra storage count too."
 	},
 	Summary = "Mirefen"
+}
+QuestInfoList[91110] = {
+	Title = "Finishing Brandr: Two Things at Once",
+	Description = {
+		"On Emberfall Road, two monsters of the same kind that stay close together in a fight melt into one. Let three or more become one, beat it, and bring Brandr the plate inside."
+	},
+	Summary = "Emberfall Road"
+}
+QuestInfoList[91111] = {
+	Title = "Finishing Brandr: Tempered",
+	Description = {
+		"Carry Brandr's plate to Emberfall Hollow and keep up with the walking fire for 40 seconds, near it but not in it. Then take it back to him on Emberfall Road."
+	},
+	Summary = "Emberfall Hollow"
+}
+QuestInfoList[91112] = {
+	Title = "Finishing Brandr: The Fourth on the Rack",
+	Description = {
+		"The forge's smiths kept a record of the Einherjar they made. Read the four maker's marks in Forgefall Crater's cold vents, work out Brandr's name, and tell him on Emberfall Road."
+	},
+	Summary = "Forgefall Crater"
+}
+QuestInfoList[91113] = {
+	Title = "Finishing Brandr: What the Fire Was For",
+	Description = {
+		"Feed the three furnace mouths in Forgefall Crater 10 Forge Heartcoal each to wake the Heartfire, and beat it. Brandr is waiting in the last chamber."
+	},
+	Summary = "Forgefall Crater"
 }
 QuestInfoList[91009] = {
 	Title = "The Stolen Stash",

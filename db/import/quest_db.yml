@@ -206,11 +206,6 @@ Body:
     Title: Unfinished Business
   - Id: 91020
     Title: Roots of Fire
-    Targets:
-      - Mob: A1_BLAZEROOT
-        Count: 15
-      - Mob: A1_KINDLEFLY
-        Count: 20
   - Id: 91021
     Title: Where the Fire Fell
   # Greenwood Road's (npc/custom/greenwood.txt): the Trail Warden's First Steps, 91022 to 91028, and its side quests
@@ -518,6 +513,18 @@ Body:
     Title: Forwarding Address
   - Id: 91109
     Title: The Shell Shrine
+  # Emberfall's Finishing Brandr (npc/custom/emberfall.txt, #214), which starts with Unfinished Business (91019)
+  - Id: 91110
+    Title: "Finishing Brandr: Two Things at Once"
+  - Id: 91111
+    Title: "Finishing Brandr: Tempered"
+  - Id: 91112
+    Title: "Finishing Brandr: The Fourth on the Rack"
+  - Id: 91113
+    Title: "Finishing Brandr: What the Fire Was For"
+    Targets:
+      - Mob: A1_HEARTFIRE
+        Count: 1
   # Greenwood's Duckling Days, which was 91031, is gone (#199), and Gourd Gathering took its number so the Act 1 side
   # quests stay numbered without a gap (npc/custom/acts.txt).
   - Id: 91031

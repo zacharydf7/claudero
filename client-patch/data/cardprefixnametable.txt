@@ -2079,6 +2079,7 @@
 63221#Foxmoon#
 74174#Deviant#
 74198#of True Sight#
+83182#Slagtusk#
 74001#Lucky#
 74002#Vital#
 74003#Hard#
@@ -3791,7 +3792,6 @@
 83179#Blazing#
 83180#Fletched#
 83181#Molten#
-83182#Slagtusk#
 83184#Molten-Core#
 83185#Ashen#
 83188#Glassback#

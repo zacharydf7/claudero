@@ -45377,10 +45377,10 @@ tbl_custom = {
 		EffectID = 1186
 	},
 	[73183] = {
-		unidentifiedDisplayName = "Foil Ember Matron Card",
+		unidentifiedDisplayName = "Foil Emberweaver Card",
 		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "Damage taken from Fire attacks -30%", "FLEE +18, Max HP +9%", "When hit, 12% chance to cast Fire Bolt level 5 on the attacker", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
-		identifiedDisplayName = "Foil Ember Matron Card",
+		identifiedDisplayName = "Foil Emberweaver Card",
 		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = { "Damage taken from Fire attacks -30%", "FLEE +18, Max HP +9%", "When hit, 12% chance to cast Fire Bolt level 5 on the attacker", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
 		slotCount = 0,
@@ -59151,18 +59151,6 @@ tbl_custom = {
 		costume = false,
 		EffectID = 1186
 	},
-	[83182] = {
-		unidentifiedDisplayName = "Elite Slag Tusker Card",
-		unidentifiedResourceName = "이름없는카드",
-		unidentifiedDescriptionName = { "Max HP +21%, VIT +6", "You can't be knocked back", "Damage taken from Fire attacks -14%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
-		identifiedDisplayName = "Elite Slag Tusker Card",
-		identifiedResourceName = "이름없는카드",
-		identifiedDescriptionName = { "Max HP +21%, VIT +6", "You can't be knocked back", "Damage taken from Fire attacks -14%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
-		slotCount = 0,
-		ClassNum = 0,
-		costume = false,
-		EffectID = 1186
-	},
 	[83184] = {
 		unidentifiedDisplayName = "Elite Cinderdrop Card",
 		unidentifiedResourceName = "이름없는카드",
@@ -69358,10 +69346,10 @@ tbl_override = {
 		EffectID = 1186
 	},
 	[63183] = {
-		unidentifiedDisplayName = "Ember Matron Card",
+		unidentifiedDisplayName = "Emberweaver Card",
 		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "Damage taken from Fire attacks -25%", "FLEE +15, Max HP +8%", "When hit, 10% chance to cast Fire Bolt level 5 on the attacker", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
-		identifiedDisplayName = "Ember Matron Card",
+		identifiedDisplayName = "Emberweaver Card",
 		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = { "Damage taken from Fire attacks -25%", "FLEE +15, Max HP +8%", "When hit, 10% chance to cast Fire Bolt level 5 on the attacker", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
 		slotCount = 0,

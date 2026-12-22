@@ -72,7 +72,8 @@ EVENTS = {'christmas': {'script': 'christmas.txt', 'quests': range(90501, 90600)
 
 # The areas with a script of their own that gives quests, by act
 AREA_SCRIPTS = {1: ('greenwood.txt', 'fallowfield.txt', 'mossgate.txt', 'spore_hollow.txt', 'haunted_woods.txt',
-                    'wolfrun_hills.txt', 'adderstone.txt', 'mirefen.txt', 'rotwood_den.txt', 'moonlit_hollows.txt')}
+                    'wolfrun_hills.txt', 'adderstone.txt', 'mirefen.txt', 'rotwood_den.txt', 'moonlit_hollows.txt',
+                    'emberfall.txt')}
 
 
 def npcs(act):

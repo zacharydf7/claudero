@@ -885,7 +885,7 @@ guild_hall,274,82,4	duplicate(HallTrophy)	Dune Wyrm#ht36	1305
 guild_hall,278,80,4	duplicate(HallTrophy)	Canyon Chimera#ht37	1283
 guild_hall,270,80,4	duplicate(HallTrophy)	Gale Serpent#ht38	1418
 guild_hall,266,80,4	duplicate(HallTrophy)	Pharaoh's Shade#ht39	1157
-guild_hall,278,88,4	duplicate(HallTrophy)	Ember Matron#ht54	1100
+guild_hall,278,88,4	duplicate(HallTrophy)	Emberweaver#ht54	1100
 guild_hall,282,88,4	duplicate(HallTrophy)	Kindled Queen#ht55	1147
 guild_hall,274,88,4	duplicate(HallTrophy)	Heartfire#ht56	1832
 guild_hall,266,88,4	duplicate(HallTrophy)	Glassmaw#ht57	2532
