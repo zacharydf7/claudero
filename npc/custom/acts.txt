@@ -84,6 +84,17 @@ function	script	F_PowerLine	{
 	return "Recommended power " + .@rec + ". Yours: " + .@power + ", " + callfunc("F_PowerWord", .@power, .@rec) + ".";
 }
 
+// F_ClueNotes <notes>, <on>: adds or removes the second quest log entry (97001 on in db/import/quest_db.yml) that keeps
+// the clues of a quest once the attached player has found them all. Its text is in deploy/client/quests.lua.
+function	script	F_ClueNotes	{
+	.@held = checkquest(getarg(0)) != -1;
+	if (getarg(1) && !.@held)
+		setquest getarg(0);
+	else if (!getarg(1) && .@held)
+		erasequest getarg(0);
+	return;
+}
+
 // F_PiecesLeft <quest id>: where a collection side quest's unfound pieces are, as "A", "A and B" or "A, B and C".
 // Both the quest-giver and the pieces call it. Each quest lists its places in bit order (the number after each
 // piece's #).

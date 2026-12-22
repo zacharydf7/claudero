@@ -421,10 +421,6 @@ OnInit:
 		mes "A stone carved with lines of verse, crusted with salt.";
 		close;
 	}
-	if (A3Hymns & 1 << .@bit) {
-		mes "You've already read this hymn.";
-		close;
-	}
 	A3Hymns |= 1 << .@bit;
 	questinfo_refresh;
 	mes "A stone carved with lines of verse, crusted with salt. You scrape it clean and read:";
@@ -443,6 +439,7 @@ OnInit:
 		break;
 	}
 	dispbottom "Hymn stones read: " + callfunc("F_BitCount", A3Hymns) + " of 3.";
+	callfunc "F_ClueNotes", 97003, A3Hymns == 7;
 	if (A3Hymns != 7)
 		dispbottom "Still to read: " + callfunc("F_PiecesLeft", 93008) + ".";
 	close;
@@ -480,6 +477,7 @@ a3_dun03,170,30,4	script	Reliquary	4_TREASURE_BOX,{
 		close;
 	}
 	completequest 93008;
+	callfunc "F_ClueNotes", 97003, false;
 	mes "The seal gives with a sound like a breaking wave. Inside lies the order's last treasure.";
 	mes "^0000FF(The hymns stay with you: you gain 5 stat points.)^000000";
 	callfunc "F_QuestPoints";

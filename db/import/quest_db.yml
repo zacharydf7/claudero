@@ -885,3 +885,14 @@ Body:
     Title: "Hat: Nurse Cap"
   - Id: 96064
     Title: "Hat: Octopus Hat"
+  # Notes: what a quest's clues say, in the quest log from the last clue until the quest is done (F_ClueNotes).
+  - Id: 97001
+    Title: "Notes: The Gardener's Journal"
+  - Id: 97002
+    Title: "Notes: The Maker's Marks"
+  - Id: 97003
+    Title: "Notes: The Hymn Stones"
+  - Id: 97004
+    Title: "Notes: The Epitaphs"
+  - Id: 97005
+    Title: "Notes: The Rune Tablets"

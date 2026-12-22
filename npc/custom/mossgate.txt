@@ -539,6 +539,7 @@ a1_fild06,112,286,4	script	Groundskeeper Bryony	4_F_GON,{
 		break;
 	case 3:
 		if (A1Journal) {
+			callfunc "F_ClueNotes", 97001, true;	// for anyone who read it before the notes were kept
 			mes "You read it? Then you know what he fed it, and what he let it drink. What did he start from? Which " +
 				"seed?";
 			next;
@@ -576,6 +577,8 @@ a1_fild06,112,286,4	script	Groundskeeper Bryony	4_F_GON,{
 		close;
 	}
 	completequest .@quest;
+	if (.@step == 3)
+		callfunc "F_ClueNotes", 97001, false;
 	mes .Done$[.@step];
 	getexp .Exp[.@step], .Job[.@step];
 	switch (.@step) {
@@ -602,7 +605,7 @@ a1_fild06,112,286,4	script	Groundskeeper Bryony	4_F_GON,{
 // S_Almanac: what each seed likes, and who carries it.
 S_Almanac:
 	mes "[Groundskeeper Bryony]";
-	mes "From the almanac, then. You'll want to write it down.";
+	mes "From the almanac, then.";
 	for (.@i = 0; .@i < 5; .@i++) {
 		.@likes = $@MossLikes[.@i];
 		mes "^2E8B57" + $@MossSeed$[.@i] + "^000000 (" + getmonsterinfo($@MossFrom[.@i], MOB_NAME) + "): " +
@@ -746,6 +749,7 @@ OnTouch:
 		mes "[The Gardener's Journal]";
 		mes "^777777That's the last page.^000000";
 		A1Journal = 1;
+		callfunc "F_ClueNotes", 97001, true;
 		questinfo_refresh;
 		close;
 	}

@@ -669,6 +669,7 @@ a1_ember03,212,122,4	duplicate(FurnaceMouth)	Furnace Mouth#ef2	4_ENERGY_BLACK
 		questinfo_refresh;
 		mes "(" + callfunc("F_BitCount", A1Marks) + " of 4 marks read)";
 	}
+	callfunc "F_ClueNotes", 97002, A1Marks == 15;
 	close;
 
 OnInit:
@@ -818,6 +819,8 @@ a1_ember01,57,345,6	script	Brandr the Unfinished	4_M_KNIGHT_SILVER,{
 		F_Take(60401, 15);	// Smoldering Hide
 	}
 	completequest .@quest;
+	if (.@step == 3)
+		callfunc "F_ClueNotes", 97002, false;
 	mes .Done$[.@step];
 	Zeny += 50000;
 	switch (.@step) {

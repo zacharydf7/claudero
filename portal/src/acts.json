@@ -1946,7 +1946,7 @@
      "giver": "Groundskeeper Bryony",
      "place": "Mossgate Gardens",
      "area": "Mossgate Gardens",
-     "description": "Bryony's window box is in the shade, and its soil is dry. Get a seed that likes that from one of the garden's monsters and plant it, then return to Groundskeeper Bryony. She can tell you what each seed likes.",
+     "description": "Bryony's window box is in the shade, and its soil is dry. Get a seed that likes that from one of the garden's monsters and plant it, then return to Groundskeeper Bryony. Her almanac says what each seed likes, and which monster carries it. Sunbell (Mosshopper): sun, dry, soft. Nutcup (Nutthief): shade, dry, soft. Deepbulb (Rootworm): shade, damp, soft. Snapvine (Bloomtrap): sun, damp, stony. Lurkfern (Root Lurker): shade, damp, stony.",
      "targets": [],
      "items": [],
      "counters": [
@@ -1984,7 +1984,7 @@
      "giver": "Groundskeeper Bryony",
      "place": "Mossgate Gardens",
      "area": "Mossgate Gardens",
-     "description": "Read the old gardener's journal at the greenhouse in the southeast of Mossgate Gardens. Work out which seed he grew his monster from, and tell Groundskeeper Bryony.",
+     "description": "Read the old gardener's journal at the greenhouse in the southeast of Mossgate Gardens. Work out which seed he grew his monster from, and tell Groundskeeper Bryony. Her almanac says what each seed likes, and which monster carries it. Sunbell (Mosshopper): sun, dry, soft. Nutcup (Nutthief): shade, dry, soft. Deepbulb (Rootworm): shade, damp, soft. Snapvine (Bloomtrap): sun, damp, stony. Lurkfern (Root Lurker): shade, damp, stony.",
      "targets": [],
      "items": [],
      "counters": [
@@ -2004,7 +2004,7 @@
      "giver": "Groundskeeper Bryony",
      "place": "Mossgate Gardens",
      "area": "Mossgate Gardens",
-     "description": "Plant the right seed in each of Mossgate Gardens' five beds. When they bloom, defeat the Thornmother in the southeast, then return to Groundskeeper Bryony.",
+     "description": "Plant the right seed in each of Mossgate Gardens' five beds. When they bloom, defeat the Thornmother in the southeast, then return to Groundskeeper Bryony. Each bed shows only two of the three things its seed likes, so where more than one seed would do, look at the other beds first. Bryony's almanac says what each seed likes, and which monster carries it. Sunbell (Mosshopper): sun, dry, soft. Nutcup (Nutthief): shade, dry, soft. Deepbulb (Rootworm): shade, damp, soft. Snapvine (Bloomtrap): sun, damp, stony. Lurkfern (Root Lurker): shade, damp, stony.",
      "targets": [
       {
        "count": 1,

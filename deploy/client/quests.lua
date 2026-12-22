@@ -658,7 +658,12 @@ QuestInfoList[91088] = {
 QuestInfoList[91089] = {
 	Title = "The Gardener's Folly: Green Thumb",
 	Description = {
-		"Bryony's window box is in the shade, and its soil is dry. Get a seed that likes that from one of the garden's monsters and plant it, then return to Groundskeeper Bryony. She can tell you what each seed likes."
+		"Bryony's window box is in the shade, and its soil is dry. Get a seed that likes that from one of the garden's monsters and plant it, then return to Groundskeeper Bryony. Her almanac says what each seed likes, and which monster carries it.",
+		"Sunbell (Mosshopper): sun, dry, soft.",
+		"Nutcup (Nutthief): shade, dry, soft.",
+		"Deepbulb (Rootworm): shade, damp, soft.",
+		"Snapvine (Bloomtrap): sun, damp, stony.",
+		"Lurkfern (Root Lurker): shade, damp, stony."
 	},
 	Summary = "Mossgate Gardens"
 }
@@ -672,14 +677,24 @@ QuestInfoList[91090] = {
 QuestInfoList[91091] = {
 	Title = "The Gardener's Folly: The Journal",
 	Description = {
-		"Read the old gardener's journal at the greenhouse in the southeast of Mossgate Gardens. Work out which seed he grew his monster from, and tell Groundskeeper Bryony."
+		"Read the old gardener's journal at the greenhouse in the southeast of Mossgate Gardens. Work out which seed he grew his monster from, and tell Groundskeeper Bryony. Her almanac says what each seed likes, and which monster carries it.",
+		"Sunbell (Mosshopper): sun, dry, soft.",
+		"Nutcup (Nutthief): shade, dry, soft.",
+		"Deepbulb (Rootworm): shade, damp, soft.",
+		"Snapvine (Bloomtrap): sun, damp, stony.",
+		"Lurkfern (Root Lurker): shade, damp, stony."
 	},
 	Summary = "Mossgate Gardens"
 }
 QuestInfoList[91092] = {
 	Title = "The Gardener's Folly: Full Bloom",
 	Description = {
-		"Plant the right seed in each of Mossgate Gardens' five beds. When they bloom, defeat the Thornmother in the southeast, then return to Groundskeeper Bryony."
+		"Plant the right seed in each of Mossgate Gardens' five beds. When they bloom, defeat the Thornmother in the southeast, then return to Groundskeeper Bryony. Each bed shows only two of the three things its seed likes, so where more than one seed would do, look at the other beds first. Bryony's almanac says what each seed likes, and which monster carries it.",
+		"Sunbell (Mosshopper): sun, dry, soft.",
+		"Nutcup (Nutthief): shade, dry, soft.",
+		"Deepbulb (Rootworm): shade, damp, soft.",
+		"Snapvine (Bloomtrap): sun, damp, stony.",
+		"Lurkfern (Root Lurker): shade, damp, stony."
 	},
 	Summary = "Mossgate Gardens"
 }
@@ -1783,4 +1798,55 @@ QuestInfoList[96064] = {
 		"The Hatter in the Act 3 camp will make you an Octopus Hat for 40 Rotmire Peat, 30 Stormtide Pearl, 30 Tidestone and 300,000 zeny. Type @hats to see how much of each you have."
 	},
 	Summary = "Act 3"
+}
+QuestInfoList[97001] = {
+	Title = "Notes: The Gardener's Journal",
+	Description = {
+		"What the old gardener wrote about his monster.",
+		"First year. I've put it by the pond, in the sun, where it can keep its feet wet. Nothing else would grow there. There's an old wall under that bed, and you can't get a spade in for the stones. It likes it. It likes it very much.",
+		"Fourth year. As tall as the wall now. I give it what I'm having.",
+		"Eleventh year. It only wakes when all the others are in flower. I think it's jealous. I think I'll stop planting the others."
+	},
+	Summary = "Mossgate Gardens"
+}
+QuestInfoList[97002] = {
+	Title = "Notes: The Maker's Marks",
+	Description = {
+		"What the smiths cut into the walls of Forgefall Crater's cold vents.",
+		"On the rack, in order: Sten, Egil, Ragnar, Halvard.",
+		"First on the rack. Finished. Sent up. Broke his sword on the first day.",
+		"Second on the rack. Finished. Sent up, came back, finished again. Third one cracked in the water. Melted down.",
+		"Last on the rack. Chest, head and one arm. She says hurry. I say you can't hurry an arm."
+	},
+	Summary = "Forgefall Crater"
+}
+QuestInfoList[97003] = {
+	Title = "Notes: The Hymn Stones",
+	Description = {
+		"What the three hymn stones say. The reliquary is in the Tyrant's Throne.",
+		"Before all things the Tide, that carried the faithful to the isle and will carry them home.",
+		"After the Tide the Salt, that keeps what the sea gives, as the shore comes after the wave.",
+		"Last of all the Silence, when the singing ends. Speak the three below the throne, each in its place."
+	},
+	Summary = "Drowned Temple"
+}
+QuestInfoList[97004] = {
+	Title = "Notes: The Epitaphs",
+	Description = {
+		"What the three epitaphs say. The nameless tomb is in the Pale Throne.",
+		"Here lies the queen of the first king, who wore the sun on his brow. His name began as the dawn begins: AU.",
+		"Here lies his son, who died before him. His father's name went on as the river runs back to the sea: RE.",
+		"Here lies his last servant. The king's name ended, as everything here ends, in a long sigh: LIAN."
+	},
+	Summary = "Damned City"
+}
+QuestInfoList[97005] = {
+	Title = "Notes: The Rune Tablets",
+	Description = {
+		"What the three rune tablets say. The hoard is in the Hall of the Slain.",
+		"The Allfather wanted wisdom more than sight, so he gave an eye for a drink from the well of knowing.",
+		"He hung nine nights on the windswept tree, wounded by his own spear, and came down knowing the runes.",
+		"At the end of all things he will ride out against the great wolf, and the wolf will swallow him."
+	},
+	Summary = "Hall of the Slain"
 }
