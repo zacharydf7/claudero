@@ -12618,7 +12618,7 @@ void clif_parse_StopAttack(int32 fd,map_session_data *sd)
 /// Request to move an item from inventory to cart.
 /// 0126 <index>.W <amount>.L (CZ_MOVE_ITEM_FROM_BODY_TO_CART)
 void clif_parse_PutItemToCart( int32 fd, map_session_data *sd ){
-	if (pc_istrading(sd) || !pc_iscarton(sd) || pc_cant_act2(sd))
+	if (pc_istrading(sd) || !pc_iscarton(sd) || pc_cant_use_cart(sd))
 		return;
 	if (map_getmapflag(sd->m, MF_NOUSECART))
 		return;
@@ -12637,7 +12637,7 @@ void clif_parse_GetItemFromCart(int32 fd,map_session_data *sd)
 		return;
 	}
 
-	if (!pc_iscarton(sd) || pc_cant_act2(sd))
+	if (!pc_iscarton(sd) || pc_cant_use_cart(sd))
 		return;
 	if (map_getmapflag(sd->m, MF_NOUSECART))
 		return;

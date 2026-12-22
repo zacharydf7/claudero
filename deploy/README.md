@@ -100,7 +100,8 @@ the client's Cash Shop banners (Korean event ads) with our own, which are BMPs (
 [client-patch/data/texture/유저인터페이스/cashshop/](../client-patch/data/texture/유저인터페이스/cashshop/); each links to the portal.
 `resnametable.txt` and `mp3nametable.txt` (from `data.grf`) and `mapnametable.txt` (from `new.grf`) carry the
 server's own maps, copies of official ones under new names, between markers that [maps.py](maps.py) rewrites. To add
-a map, add it to `CLONES` there, run `python deploy/maps.py` and release.
+a map, add it to `CLONES` there, run `python deploy/maps.py` and release. `viewpointtable.txt` (from `data.grf`) lets
+players zoom out further on every map without a camera of its own: run `python deploy/camera.py` after adding a map.
 
 After changing the launcher itself ([launcher/](../launcher/)), run `deploy/publish-launcher.sh`; players replace
 their `Launcher.exe` with the one on the Download page.
