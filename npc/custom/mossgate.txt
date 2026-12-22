@@ -1,0 +1,931 @@
+//===== Mossgate Gardens =====================================
+//= What happens in Mossgate Gardens (a1_fild06, act1.txt), a noble's garden gone wild (#210): the five garden beds,
+//= which bloom together once each has the seed that suits it, and the Thornmother that wakes when they do (MossGarden
+//= below); the Hoarder and his stash; the Nutthieves' thieving and the Thornclad elites; Groundskeeper Bryony's The
+//= Gardener's Folly (five tasks); the way through the greenhouse; and the side quests, Once Around and Flowers for the
+//= Lady. The Forager's Stolen Stash is in act1_side.txt.
+//= The quests' text is in deploy/client/quests.lua and their kill counts in db/import/quest_db.yml.
+//= deploy/acts/build.py reads the questinfo lines for the portal's Acts page.
+//============================================================
+
+// F_MossKill (a kill hook, killhook.txt): each of the garden's monsters can shed a seed of its own, a Nutthief drops
+// what it stole, and the Hoarder's stash spills.
+function	script	F_MossKill	{
+	if (strcharinfo(3) != "a1_fild06")
+		return;
+	.@mob = getarg(0);
+	.@x = getarg(1);
+	.@y = getarg(2);
+	if (getarg(3) == 1 && .@x)
+		makeitem 60505, 2, "this", .@x, .@y, false, getcharid(0);	// Herbal Tea
+	if (.@mob == 31134 && getd("$@MossStolen" + killedgid)) {
+		setd "$@MossStolen" + killedgid, 0;
+		if (.@x)
+			makeitem 60010, 1, "this", .@x, .@y, false, getcharid(0);	// Health Potion
+	}
+	if (.@mob == 31556 && .@x) {
+		makeitem 1026, 5, "this", .@x, .@y, false, getcharid(0);	// Acorn
+		makeitem 60010, 3, "this", .@x, .@y, false, getcharid(0);
+	}
+	.@seed = inarray($@MossFrom, .@mob);
+	if (.@seed < 0)
+		return;
+	for (.@i = 0; .@i < getarg(5); .@i++) {
+		if (rand(100) >= 25)
+			continue;
+		attachrid getelementofarray(getarg(4), .@i);
+		if (A1Seeds & 1 << .@seed)
+			continue;
+		A1Seeds |= 1 << .@seed;
+		dispbottom "It drops a " + $@MossSeed$[.@seed] + " seed. You put it in your pocket.", 0x99DD77;
+	}
+	return;
+}
+
+// F_MossSide: whether the attached player sees the garden's side quests yet.
+function	script	F_MossSide	{
+	return checkquest(91088) == 2 || BaseLevel >= 14;
+}
+
+// F_MossClues <seed>, <hidden trait>: what a bed made for that seed looks like, leaving one trait out.
+function	script	F_MossClues	{
+	.@likes = $@MossLikes[getarg(0)];
+	setarray .@is$, .@likes & 1 ? "It lies in full sun." : "It lies in deep shade.",
+		.@likes & 2 ? "The soil's damp." : "The soil's dry.",
+		.@likes & 4 ? "It's full of stones." : "It's soft right down, not a stone in it.";
+	deletearray .@is$[getarg(1)], 1;
+	return .@is$[0] + " " + .@is$[1];
+}
+
+// F_MossPick: asks the attached player which of their seeds to plant. Returns the seed, or -1.
+function	script	F_MossPick	{
+	for (.@i = 0; .@i < 5; .@i++) {
+		if (A1Seeds & 1 << .@i) {
+			.@menu$ += "Plant a " + $@MossSeed$[.@i] + ":";
+			.@seeds[.@n] = .@i;
+			.@n++;
+		}
+	}
+	if (!.@n) {
+		mes "^777777You have no seeds to try. The garden's monsters shed them.^000000";
+		return -1;
+	}
+	.@pick = select(.@menu$ + "Leave it") - 1;
+	if (.@pick == .@n)
+		return -1;
+	return .@seeds[.@pick];
+}
+
+//===== The garden ===========================================
+// One timer, every second, runs the bosses, the Thornclad elites, the Nutthieves and the beds. Each player gets a
+// moment every 4 to 7 minutes.
+-	script	MossGarden	-1,{
+OnInit:
+	.Map$ = "a1_fild06";
+	// The seeds, the monster that sheds each, and what each likes: 1 sun, 2 damp, 4 stones
+	setarray $@MossSeed$, "Sunbell", "Nutcup", "Deepbulb", "Snapvine", "Lurkfern";
+	setarray $@MossFrom, 31133, 31134, 31136, 31138, 31148;
+	setarray $@MossLikes, 1, 0, 2, 7, 6;
+	setarray $@MossFlower, 4_YELL_FLOWER, 4_RED_FLOWER, 4_BLUE_FLOWER, 4_RED_FLOWER, 4_BLUE_FLOWER;
+	// Which trait of each seed's bed stays hidden, one digit a seed. With each of these, four beds could take two seeds
+	// or more on their own, and only one way fills them all.
+	setarray .Hide$, "01002", "01201", "01210", "01220", "02102", "10102", "20102";
+
+	.BloomLasts = 900;
+	.BedRest = 1200;	// from the end of a bloom until the beds can be planted again
+
+	.NutsEvery = 12;	// seconds between the Hoarder's showers of nuts
+	.NutHurt = 7;	// the percent of Max HP one takes
+	.StashHeals = 2;	// the percent of his Max HP the Hoarder eats back every two seconds beside his stash
+
+	.HeartX = 262;	// where the Thornmother comes up
+	.HeartY = 90;
+	.VinesEvery = 12;	// seconds between her vines
+	.PollenEvery = 10;	// and between her pollen, below 30% HP
+	.VineHurt = 8;	// the percent of Max HP each takes
+	.PollenHurt = 12;
+
+	setarray .Sounds$, "se_field_wind_01.wav", "se_prtbird_01.wav", "se_field_wind_02.wav", "se_prtbird_01.wav";
+	callsub S_NewBeds;
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	.@now = gettimetick(2);
+	if (getmapusers(.Map$)) {
+		callsub S_Hoarder;
+		if (.@now % 2 == 0)
+			callsub S_Monsters;
+		if (.@now >= .NextSound) {
+			.NextSound = .@now + rand(20, 45);
+			soundeffectall .Sounds$[rand(getarraysize(.Sounds$))], 0, .Map$;
+		}
+	}
+	if ($@MossBloom) {
+		callsub S_Mother;
+		if (.@now >= $@MossBloom)
+			callsub S_Wilt;
+	} else if ($@MossRest && .@now >= $@MossRest) {
+		callsub S_NewBeds;
+		mapannounce .Map$, "The garden beds have been turned over. They're ready for planting.", bc_map, 0x99DD77;
+	}
+	end;
+
+// S_Monsters: every elite in the garden is Thornclad: every 10 seconds it bristles, and two seconds later, for three,
+// it throws a third of the melee damage it takes back at whoever deals it. A Nutthief at a player's heels helps itself
+// to a Health Potion, once, and carries it until it's beaten ($@MossStolen<GID>).
+S_Monsters:
+	freeloop(1);
+	.@now = gettimetick(2);
+	.@n = getmapunits(BL_MOB, .Map$, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@gid = .@gids[.@i];
+		getunitdata .@gid, .@mob;
+		if (.@mob[UMOB_HP] <= 0)
+			continue;
+		if (.@mob[UMOB_ELITE] == 1) {
+			// A respawn resets an elite's name.
+			if (strpos(getunitname(.@gid), "Thornclad ") != 0)
+				setunitname .@gid, "Thornclad " + getmonsterinfo(.@mob[UMOB_MOBID], MOB_NAME);
+			.@since = .@now - getd(".Bristled" + .@gid);
+			if (.@since == 2) {
+				sc_start SC_REFLECTSHIELD, 3000, 8, 10000, SCSTART_NOAVOID, .@gid;
+			} else if (.@mob[UMOB_TARGETID] && .@since >= 10) {
+				setd ".Bristled" + .@gid, .@now;
+				unittalk .@gid, getunitname(.@gid) + " : *bristles*";
+			}
+		}
+		.@aid = .@mob[UMOB_TARGETID];
+		if (.@mob[UMOB_MOBID] != 31134 || !.@aid || getd("$@MossStolen" + .@gid) || rand(3))
+			continue;
+		if (getunittype(.@aid) != BL_PC)
+			continue;
+		getmapxy .@m$, .@x, .@y, BL_PC, .@aid;
+		if (distance(.@x, .@y, .@mob[UMOB_X], .@mob[UMOB_Y]) > 1)
+			continue;
+		if (!attachrid(.@aid))
+			continue;
+		if (countitem(60010)) {
+			delitem 60010, 1;	// Health Potion
+			setd "$@MossStolen" + .@gid, 1;
+			dispbottom "The Nutthief has one of your Health Potions! Beat it to get it back.", 0xFFAA66;
+		}
+		detachrid;
+	}
+	return;
+
+//===== The beds
+// Five beds around the garden (Garden Bed#mg0 to #mg4 below). Each is made for one of the five seeds ($@MossNeed), and
+// shows two of the three things that seed likes. The right seed blooms; a wrong one comes up as a Bloomtrap. With all
+// five in bloom ($@MossBed), the garden blooms until $@MossBloom: 20% more base EXP and drops, and the Thornmother.
+// Afterward the beds rest until $@MossRest, and then each wants something new.
+S_NewBeds:
+	$@MossRest = 0;
+	deletearray $@MossHands;
+	.@hide$ = .Hide$[rand(getarraysize(.Hide$))];
+	for (.@i = 0; .@i < 5; .@i++)
+		.@left[.@i] = .@i;
+	for (.@i = 0; .@i < 5; .@i++) {
+		.@k = rand(5 - .@i);
+		$@MossNeed[.@i] = .@left[.@k];
+		$@MossHide[.@i] = atoi(charat(.@hide$, .@left[.@k]));
+		$@MossBed[.@i] = 0;
+		deletearray .@left[.@k], 1;
+	}
+	return;
+
+// OnPlanted: a bed has just bloomed.
+OnPlanted:
+	for (.@i = 0; .@i < 5; .@i++) {
+		.@up += $@MossBed[.@i];
+		if ($@MossBed[.@i])
+			setnpcdisplay "Garden Bed#mg" + .@i, $@MossFlower[$@MossNeed[.@i]];
+	}
+	if (.@up < 5) {
+		mapannounce .Map$, "A garden bed bursts into bloom. " + .@up + " of 5.", bc_map, 0x99DD77;
+		end;
+	}
+	$@MossBloom = gettimetick(2) + .BloomLasts;
+	setmapflag .Map$, MF_BEXP, 120;
+	setmapflag .Map$, MF_DROPBONUS, 20;
+	mapannounce .Map$, "All five beds are in bloom, and golden pollen fills the air. In the southeast, something " +
+		"huge wakes up.", bc_map, 0xFFDD55;
+	monster .Map$, .HeartX, .HeartY, "Thornmother", 31555, 1, "", 2;
+	.Mother = $@mobid[0];
+	.Vines = 0;
+	.VineAt = 0;
+	.Pollen = 0;
+	.PollenAt = 0;
+	.Seeded = false;
+	.@n = getarraysize($@MossHands);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (attachrid($@MossHands[.@i])) {
+			callfunc "F_MossBloomed";
+			detachrid;
+		}
+	}
+	end;
+
+S_Wilt:
+	$@MossBloom = 0;
+	$@MossRest = gettimetick(2) + .BedRest;
+	// Every map's bexp is 100 unless set, and 0 would mean no base EXP at all.
+	setmapflag .Map$, MF_BEXP, 100;
+	removemapflag .Map$, MF_DROPBONUS;
+	callfunc "F_BroodLeft", .Mother, true;
+	if (.Mother && unitexists(.Mother))
+		removemonster .Mother;
+	.Mother = 0;
+	for (.@i = 0; .@i < 5; .@i++)
+		setnpcdisplay "Garden Bed#mg" + .@i, 4_EP18_HALFFLOWER;
+	mapannounce .Map$, "The flowers wilt, and the garden goes quiet again.", bc_map, 0x99DD77;
+	return;
+
+// S_Mother: the Thornmother never leaves her bed, and loses sight of anyone out of her reach, so once she's hurt she
+// fights whoever is near. Every .VinesEvery seconds vines come up under a player near her, two seconds after the ground
+// is marked, and hold them. At 60% HP she seeds four Bloomtraps around her. Below 30%, every .PollenEvery seconds,
+// pollen bursts four cells around her, two seconds after she swells.
+S_Mother:
+	if (!.Mother)
+		return;
+	if (unitexists(.Mother))
+		getunitdata .Mother, .@mother;
+	if (.@mother[UMOB_HP] <= 0) {
+		callfunc "F_BroodLeft", .Mother, true;
+		.Mother = 0;
+		return;
+	}
+	.@now = gettimetick(2);
+	if (.VineAt && .@now >= .VineAt) {
+		.VineAt = 0;
+		callfunc "F_Burst", .Map$, .VineX, .VineY, 1, .VineHurt, "Vines! Step off the mark before they come up.";
+		.@n = getareaunits(BL_PC, .Map$, .VineX - 1, .VineY - 1, .VineX + 1, .VineY + 1, .@aids);
+		for (.@i = 0; .@i < .@n; .@i++)
+			sc_start SC_ANKLE, 2000, 0, 10000, SCSTART_NOTICKDEF, .@aids[.@i];
+	}
+	if (.PollenAt && .@now >= .PollenAt) {
+		.PollenAt = 0;
+		specialeffect EF_VENOMDUST, AREA, "#mgheart";
+		callfunc "F_Burst", .Map$, .HeartX, .HeartY, 4, .PollenHurt, "Her pollen burns! Back away when she swells.";
+		.@n = getareaunits(BL_PC, .Map$, .HeartX - 4, .HeartY - 4, .HeartX + 4, .HeartY + 4, .@aids);
+		for (.@i = 0; .@i < .@n; .@i++)
+			sc_start SC_POISON, 8000, 0, 10000, SCSTART_NONE, .@aids[.@i];
+	}
+	if (!.@mother[UMOB_TARGETID] && .@mother[UMOB_HP] == .@mother[UMOB_MAXHP])
+		return;
+	.@n = getareaunits(BL_PC, .Map$, .HeartX - 14, .HeartY - 14, .HeartX + 14, .HeartY + 14, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!isdead(.@aids[.@i]))
+			.@alive[.@living++] = .@aids[.@i];
+	}
+	if (!.@living)
+		return;
+	.@aid = .@alive[rand(.@living)];
+	if (!.Seeded && .@mother[UMOB_HP] * 5 <= .@mother[UMOB_MAXHP] * 3) {
+		.Seeded = true;
+		unittalk .Mother, "Thornmother : *scatters seeds, and the seeds have teeth*";
+		callfunc "F_BroodCall", .Mother, .Map$, 31138, 4, .@aid;
+	}
+	if (.@mother[UMOB_HP] * 10 < .@mother[UMOB_MAXHP] * 3) {
+		if (++.Pollen >= .PollenEvery) {
+			.Pollen = 0;
+			.PollenAt = .@now + 2;
+			unittalk .Mother, "Thornmother : *swells*";
+			specialeffect EF_LOCKON, AREA, "#mgheart";
+		}
+	}
+	if (++.Vines < .VinesEvery)
+		return;
+	.Vines = 0;
+	getmapxy(.@m$, .VineX, .VineY, BL_PC, .@aid);
+	.VineAt = .@now + 2;
+	movenpc "#mgvine", .VineX, .VineY;
+	specialeffect EF_LOCKON, AREA, "#mgvine";
+	return;
+
+//===== The Hoarder
+// S_Hoarder: every .NutsEvery seconds he shakes a shower of nuts out of the trees: five spots around his target, marked
+// for a second. At half HP he brings out his stash and eats from it for as long as it stands.
+S_Hoarder:
+	.@last = .Hoarder;
+	.Hoarder = callfunc("F_Boss", .Map$, 31554);
+	if (!.Hoarder)
+		return;
+	getunitdata .Hoarder, .@hoarder;
+	if (.Hoarder != .@last || .@hoarder[UMOB_HP] <= 0) {
+		if (.Stash && unitexists(.Stash))
+			removemonster .Stash;
+		.Stash = 0;
+		.Stashed = false;
+		.Nuts = 0;
+		.NutsAt = 0;
+	}
+	if (.@hoarder[UMOB_HP] <= 0)
+		return;
+	.@now = gettimetick(2);
+	if (.NutsAt && .@now >= .NutsAt) {
+		.NutsAt = 0;
+		for (.@i = 0; .@i < 5; .@i++) {
+			specialeffect EF_BASH, AREA, "#mgnut" + .@i;
+			callfunc "F_Burst", .Map$, .NutX[.@i], .NutY[.@i], 1, .NutHurt, "A shower of nuts! Watch for the marks.";
+		}
+	}
+	if (.Stash && unitexists(.Stash)) {
+		if (.@now % 2 == 0) {
+			.@max = .@hoarder[UMOB_MAXHP];
+			.@hp = .@hoarder[UMOB_HP] + .@max * .StashHeals / 100;
+			setunitdata .Hoarder, UMOB_HP, min(.@max, .@hp);
+			unittalk .Hoarder, "The Hoarder : *munch, munch*";
+		}
+	} else if (!.Stashed && .@hoarder[UMOB_HP] * 2 <= .@hoarder[UMOB_MAXHP]) {
+		.Stashed = true;
+		areamonster .Map$, .@hoarder[UMOB_X] - 2, .@hoarder[UMOB_Y] - 2, .@hoarder[UMOB_X] + 2,
+			.@hoarder[UMOB_Y] + 2, "--ja--", 31556, 1;
+		.Stash = $@mobid[0];
+		mapannounce .Map$, "The Hoarder digs up his stash and starts eating. Break it!", bc_map, 0xFFAA66;
+	}
+	.@aid = .@hoarder[UMOB_TARGETID];
+	if (!.@aid)
+		return;
+	if (getunittype(.@aid) != BL_PC)
+		return;
+	if (++.Nuts < .NutsEvery)
+		return;
+	.Nuts = 0;
+	getmapxy(.@m$, .@x, .@y, BL_PC, .@aid);
+	for (.@i = 0; .@i < 5; .@i++) {
+		.NutX[.@i] = .@x + (.@i ? rand(-4, 4) : 0);
+		.NutY[.@i] = .@y + (.@i ? rand(-4, 4) : 0);
+		movenpc "#mgnut" + .@i, .NutX[.@i], .NutY[.@i];
+		specialeffect EF_LOCKON, AREA, "#mgnut" + .@i;
+	}
+	.NutsAt = .@now + 1;
+	unittalk .Hoarder, "The Hoarder : *shakes the tree*";
+	return;
+
+//===== Moments
+OnPCLoadMapEvent:
+	if (strcharinfo(3) != .Map$)
+		end;
+	if (!@mossgate) {
+		@mossgate = true;
+		addtimer rand(240, 420) * 1000, strnpcinfo(3) + "::OnMoment";
+	}
+	end;
+
+// OnMoment: a sound and a line for the attached player.
+OnMoment:
+	if (strcharinfo(3) != .Map$) {
+		@mossgate = false;
+		end;
+	}
+	addtimer rand(240, 420) * 1000, strnpcinfo(3) + "::OnMoment";
+	if (!Hp)
+		end;
+	switch (rand(5)) {
+	case 0:
+		soundeffect "se_field_wind_01.wav", 0;
+		dispbottom "Petals drift past on the wind, from nowhere you can see.", 0x99DD77;
+		break;
+	case 1:
+		dispbottom "Somewhere close by, a Bloomtrap snaps shut on a butterfly.", 0x99DD77;
+		break;
+	case 2:
+		soundeffect "se_prtbird_01.wav", 0;
+		dispbottom "A bell rings once from the gatehouse. There's no bell in the gatehouse.", 0x99DD77;
+		break;
+	case 3:
+		dispbottom "Across the stream, behind the garden wall, someone's humming.", 0x99DD77;
+		break;
+	case 4:
+		dispbottom "A hedge you passed a minute ago has moved. You're almost sure of it.", 0x99DD77;
+		break;
+	}
+	end;
+}
+
+// F_MossBloomed: thanks the attached player, who planted a bed, for a bloom. The first opens the way through the
+// greenhouse, and the third and the fifth give something more (A1GardenGifts has a bit for each).
+function	script	F_MossBloomed	{
+	A1Gardens++;
+	getmapxy(.@m$, .@x, .@y, BL_PC);
+	if (checkweight(60505, 3))
+		getitem 60505, 3;	// Herbal Tea
+	else
+		makeitem 60505, 3, .@m$, .@x, .@y, false, getcharid(0);
+	dispbottom "The garden's in bloom, and part of that is your work. Blooms so far: " + A1Gardens + ".", 0xFFDD55;
+	if (A1Gardens == 1)
+		dispbottom "The greenhouse vines have drawn back. The way between the greenhouse and the gatehouse is open " +
+			"to you from now on.", 0xFFDD55;
+	if (A1Gardens >= 3 && !(A1GardenGifts & 1) && checkweight(60506, 1)) {
+		A1GardenGifts |= 1;
+		getitem 60506, 1;	// Costume Mossgate Crown
+		dispbottom "Three blooms. Someone has left a crown of flowers in your bag.", 0xFFDD55;
+	}
+	if (A1Gardens >= 5 && !(A1GardenGifts & 2) && checkweight(60023, 1, $@AlbBook[0], 1)) {
+		A1GardenGifts |= 2;
+		getitem 60023, 1;	// Silver Key
+		getitem $@AlbBook[0], 1;	// Album Page
+		dispbottom "Five blooms. There's a silver key in your bag, with a ribbon on it.", 0xFFDD55;
+	}
+	return;
+}
+
+// Where the vines, the pollen and the nuts are about to land
+a1_fild06,262,90,0	script	#mgheart	HIDDEN_NPC,{
+	end;
+}
+a1_fild06,1,1,0	duplicate(#mgheart)	#mgvine	HIDDEN_NPC
+a1_fild06,1,1,0	duplicate(#mgheart)	#mgnut0	HIDDEN_NPC
+a1_fild06,1,1,0	duplicate(#mgheart)	#mgnut1	HIDDEN_NPC
+a1_fild06,1,1,0	duplicate(#mgheart)	#mgnut2	HIDDEN_NPC
+a1_fild06,1,1,0	duplicate(#mgheart)	#mgnut3	HIDDEN_NPC
+a1_fild06,1,1,0	duplicate(#mgheart)	#mgnut4	HIDDEN_NPC
+
+-	script	GardenBed	-1,{
+	.@b = atoi(charat(strnpcinfo(2), 2));
+	.@seed = $@MossNeed[.@b];
+	mes "[Garden Bed]";
+	if ($@MossRest) {
+		.@left = max(1, ($@MossRest - gettimetick(2) + 59) / 60);
+		mes "Bare soil, freshly turned. It needs to rest for " + .@left +
+			(.@left == 1 ? " more minute." : " more minutes.");
+		close;
+	}
+	if ($@MossBed[.@b]) {
+		mes "A " + $@MossSeed$[.@seed] + " as tall as you are, in full flower.";
+		if ($@MossBloom && checkquest(91094) == 1 && !(A1Flowers & 1 << .@seed)) {
+			next;
+			if (select("Cut one for the Lady:Leave it") == 1) {
+				A1Flowers |= 1 << .@seed;
+				questinfo_refresh;
+				dispbottom "Flowers for the Lady: " + callfunc("F_BitCount", A1Flowers) + " of 5 cut.", 0x99DD77;
+			}
+			close2;
+			end;
+		}
+		close;
+	}
+	mes "A tired sapling in a patch of earth. " + callfunc("F_MossClues", .@seed, $@MossHide[.@b]);
+	next;
+	mes "[Garden Bed]";
+	.@pick = callfunc("F_MossPick");
+	if (.@pick < 0)
+		close;
+	close2;
+	progressbar "99DD77", 2;
+	// Someone else may have planted it meanwhile.
+	if ($@MossBed[.@b] || $@MossRest || $@MossNeed[.@b] != .@seed)
+		end;
+	A1Seeds &= ~(1 << .@pick);
+	if (.@pick != .@seed) {
+		specialeffect2 EF_SCREEN_QUAKE;
+		dispbottom "The " + $@MossSeed$[.@pick] + " doesn't like it here. It comes up all wrong, and with " +
+			"teeth.", 0xFFAA66;
+		getmapxy(.@m$, .@x, .@y, BL_PC);
+		areamonster .@m$, .@x - 2, .@y - 2, .@x + 2, .@y + 2, "--ja--", 31138, 1;
+		unitattack $@mobid[0], getcharid(3);
+		end;
+	}
+	$@MossBed[.@b] = 1;
+	if (inarray($@MossHands, getcharid(3)) < 0)
+		$@MossHands[getarraysize($@MossHands)] = getcharid(3);
+	dispbottom "The " + $@MossSeed$[.@seed] + " takes. It's up to your knee before you've stood back.", 0x99DD77;
+	donpcevent "MossGarden::OnPlanted";
+	end;
+}
+a1_fild06,130,272,4	duplicate(GardenBed)	Garden Bed#mg0	4_EP18_HALFFLOWER
+a1_fild06,236,314,4	duplicate(GardenBed)	Garden Bed#mg1	4_EP18_HALFFLOWER
+a1_fild06,322,282,4	duplicate(GardenBed)	Garden Bed#mg2	4_EP18_HALFFLOWER
+a1_fild06,312,190,4	duplicate(GardenBed)	Garden Bed#mg3	4_EP18_HALFFLOWER
+a1_fild06,108,146,4	duplicate(GardenBed)	Garden Bed#mg4	4_EP18_HALFFLOWER
+
+//===== The Gardener's Folly =================================
+// Groundskeeper Bryony's five tasks: The Long Way Around (91088, A1Sights has a bit for each place seen), Green Thumb
+// (91089, A1Box once the window box is in flower), The Hoarder (91090), The Journal (91091, A1Journal once it's read)
+// and Full Bloom (91092).
+a1_fild06,112,286,4	script	Groundskeeper Bryony	4_F_GON,{
+	while (.@step < 5 && checkquest(.Quest[.@step]) == 2)
+		.@step++;
+	mes "[Groundskeeper Bryony]";
+	if (.@step == 5) {
+		mes "She'll be back, you know. Cut her down to the root and she only sulks. But the beds are blooming, and " +
+			"I haven't said that in thirty years.";
+		next;
+		callsub S_Almanac;
+	}
+	.@quest = .Quest[.@step];
+	if (checkquest(.@quest) == -1) {
+		mes .Offer$[.@step];
+		mes "^777777(" + callfunc("F_PowerLine", .Low[.@step], .High[.@step]) + ")^000000";
+		next;
+		.@menu = select("I'll do it:" + (.@step > 1 ? "What do the seeds like?" : "") + ":Not now");
+		if (.@menu == 3)
+			close;
+		if (.@menu == 2)
+			callsub S_Almanac;
+		mes "[Groundskeeper Bryony]";
+		setquest .@quest;
+		mes .Hint$[.@step];
+		close;
+	}
+	switch (.@step) {
+	case 0:
+		.@done = A1Sights == 15;
+		break;
+	case 1:
+		.@done = A1Box;
+		break;
+	case 3:
+		if (A1Journal) {
+			mes "You read it? Then you know what he fed it, and what he let it drink. What did he start from? Which " +
+				"seed?";
+			next;
+			.@menu$ = implode($@MossSeed$, ":");
+			.@pick = select(.@menu$ + ":Let me think") - 1;
+			mes "[Groundskeeper Bryony]";
+			if (.@pick == 5) {
+				mes "Take your time. It's been thirty years already.";
+				close;
+			}
+			if (.@pick != 3) {
+				mes "A " + $@MossSeed$[.@pick] + "? It'd never have lived where he put it. Think about what the " +
+					"journal said: the light, the water, the ground.";
+				next;
+				callsub S_Almanac;
+			}
+			.@done = true;
+		}
+		break;
+	default:
+		.@done = checkquest(.@quest, HUNTING) == 2;
+	}
+	if (!.@done) {
+		mes .Hint$[.@step];
+		if (!.@step)
+			mes "You've seen " + callfunc("F_BitCount", A1Sights) + " of 4.";
+		if (.@step == 1 || .@step == 4) {
+			next;
+			callsub S_Almanac;
+		}
+		close;
+	}
+	if (!callfunc("F_QuestRoom")) {
+		mes "You're carrying too much to take your reward. Make some room and come back.";
+		close;
+	}
+	completequest .@quest;
+	mes .Done$[.@step];
+	getexp .Exp[.@step], .Job[.@step];
+	switch (.@step) {
+	case 0:
+		getitem 60505, 5;	// Herbal Tea
+		break;
+	case 1:
+		callfunc "F_SideGear", 1;
+		getitem 611, 1;	// Magnifier
+		mes "^777777(The gear is unidentified: a Magnifier shows its bonuses.)^000000";
+		break;
+	case 2:
+	case 3:
+		getitem 60022, 1;	// Bronze Key
+		break;
+	case 4:
+		getitem 60023, 1;	// Silver Key
+		getitem $@AlbBook[0], 1;	// Album Page
+		callfunc "F_AreaLegacy", "#MossLegacy", 1, 300, "The Gardener's Folly";
+		break;
+	}
+	close;
+
+// S_Almanac: what each seed likes, and who carries it.
+S_Almanac:
+	mes "[Groundskeeper Bryony]";
+	mes "From the almanac, then. You'll want to write it down.";
+	for (.@i = 0; .@i < 5; .@i++) {
+		.@likes = $@MossLikes[.@i];
+		mes "^2E8B57" + $@MossSeed$[.@i] + "^000000 (" + getmonsterinfo($@MossFrom[.@i], MOB_NAME) + "): " +
+			(.@likes & 1 ? "sun" : "shade") + ", " + (.@likes & 2 ? "damp" : "dry") + ", " +
+			(.@likes & 4 ? "stony" : "soft") + ".";
+	}
+	mes "Each bed only shows you two of the three. Where more than one seed would do, look at the other beds first.";
+	close;
+
+OnInit:
+	setarray .Quest, 91088, 91089, 91090, 91091, 91092;
+	setarray .Offer$, "Visitors! Forgive the state of it. The family left thirty years ago and I've been one pair of " +
+			"hands ever since. If you want to help, you'd better see it first. All of it. It goes in a ring, so you " +
+			"can't get lost.",
+		"So. You've seen what's left. It isn't dead, it's badly planted. Every seed in this garden wants its own " +
+			"kind of bed, and nobody's asked them in years. Try one for me. There's a window box beside me that's " +
+			"been empty since spring.",
+		"The old gardener's greenhouse is in the southeast, and I haven't been inside since he left. The key was on " +
+			"a hook by the door. Then one morning there was an acorn on the hook. The biggest Nutthief you've ever " +
+			"seen has the key. We call him the Hoarder.",
+		"There's the key, nut crumbs and all. Go and see what he left in there. He kept a journal. If it says what " +
+			"he was growing, I want to know what he grew it from.",
+		"A Snapvine! In the sun, by the water, on top of the rubble. And then he fed it for eleven years. That's " +
+			"what's under the big bed, and it wakes when the garden does. I can't have the one without the other. " +
+			"So let's have both.";
+	setarray .Hint$, "Four things to see: the bridge, the Lady's statue in the south, the greenhouse in the " +
+			"southeast, and the sundial out in the northeast.",
+		"The window box is in the gatehouse's shade, and the soil's bone dry. Find the seed that likes that. The " +
+			"garden's monsters pick them up in their fur.",
+		"The Hoarder keeps to the trees in the north meadow. If he starts eating, break his stash, or you'll be " +
+			"there all day.",
+		"The greenhouse is in the southeast. The journal should be just inside the door.",
+		"Bring all five beds into bloom, and she'll come up in the southeast meadow. Then cut her down. She can't " +
+			"follow you, so move when the ground does.";
+	setarray .Done$, "And you came back! Most people say they'll come back. Here, tea. I grow it in the only bed " +
+			"that does what it's told.",
+		"A Nutcup, in flower, in my window. I'd forgotten they were red. That's all there is to it: look at the bed, " +
+			"think of the seed. Take this, it was the under-gardener's.",
+		"That's it. That's the key. You have no idea how long I've been looking at that acorn.",
+		"Sun, water and stones. A Snapvine. A little weed you'd pull up without looking. Oh, the old fool.",
+		"I watched it from the gatehouse steps. All five. The whole ring was gold. The Lady would've had the band " +
+			"playing. Take these, they were hers.";
+	setarray .Exp, 900, 1100, 1700, 1300, 3200;
+	setarray .Job, 600, 750, 1150, 900, 2200;
+	setarray .Low, 12, 13, 16, 14, 17;
+	setarray .High, 16, 17, 20, 18, 22;
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91088) == -1 && BaseLevel >= 11";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91088) == 2 && checkquest(91089) == -1";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91089) == 2 && checkquest(91090) == -1";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91090) == 2 && checkquest(91091) == -1";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91091) == 2 && checkquest(91092) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91088) == 1 && A1Sights == 15";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91089) == 1 && A1Box >= 1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91090) == 1 && checkquest(91090, HUNTING) == 2";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91091) == 1 && A1Journal >= 1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91092) == 1 && checkquest(91092, HUNTING) == 2";
+	end;
+}
+
+// F_MossSeen <bit>, <text>: one of The Long Way Around's four places.
+function	script	F_MossSeen	{
+	if (checkquest(91088) == 1 && !(A1Sights & 1 << getarg(0))) {
+		A1Sights |= 1 << getarg(0);
+		questinfo_refresh;
+		dispbottom getarg(1) + " (" + callfunc("F_BitCount", A1Sights) + " of 4)", 0x99DD77;
+	}
+	return;
+}
+
+a1_fild06,206,140,4	script	Bridge Plaque	CLEAR_NPC,{
+	dispbottom "\"Built by order of Lady Mossgate, so that she might walk all the way around and arrive where she " +
+		"started, improved.\"", 0x99DD77;
+	callfunc "F_MossSeen", 0, "You've seen the bridge.";
+	end;
+
+OnInit:
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91088) == 1 && !(A1Sights & 1)";
+	end;
+}
+
+a1_fild06,332,265,4	script	Sundial	1_JOURNEY_STONE_D,{
+	dispbottom "A sundial with a crack through noon. It's a little fast.", 0x99DD77;
+	callfunc "F_MossSeen", 3, "You've seen the sundial.";
+	end;
+
+OnInit:
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91088) == 1 && !(A1Sights & 8)";
+	end;
+}
+
+// Green Thumb's window box, always in the shade and dry: only a Nutcup likes that.
+a1_fild06,116,288,4	script	Window Box	4_WOODBOX,{
+	if (checkquest(91089) != 1 || A1Box) {
+		dispbottom checkquest(91089) == 2 || A1Box ? "A window box with a red Nutcup in flower." :
+			"An empty window box.", 0x99DD77;
+		end;
+	}
+	mes "[Window Box]";
+	mes "It's in the gatehouse's shade, and the soil's bone dry.";
+	next;
+	mes "[Window Box]";
+	.@pick = callfunc("F_MossPick");
+	if (.@pick < 0)
+		close;
+	close2;
+	A1Seeds &= ~(1 << .@pick);
+	if (.@pick != 1) {
+		dispbottom "The " + $@MossSeed$[.@pick] + " puts up one leaf, thinks better of it, and dies. Wrong " +
+			"seed.", 0xFFAA66;
+		end;
+	}
+	A1Box = 1;
+	questinfo_refresh;
+	dispbottom "The Nutcup opens at once, as if it had only been waiting to be asked. Groundskeeper Bryony will want " +
+		"to see this.", 0x99DD77;
+	end;
+
+OnInit:
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91089) == 1 && !A1Box";
+	end;
+}
+
+// The greenhouse. Its door reads the journal out on The Journal, and leads through to the gatehouse and back for anyone
+// who has seen the garden bloom (A1Gardens).
+-	script	Greenhouse	-1,{
+OnTouch:
+	.@south = strnpcinfo(2) == "mg0";
+	if (.@south)
+		callfunc "F_MossSeen", 2, "You've seen the greenhouse.";
+	if (.@south && checkquest(91091) == 1 && !A1Journal) {
+		mes "[The Gardener's Journal]";
+		mes "\"First year. I've put it by the pond, in the sun, where it can keep its feet wet. Nothing else would " +
+			"grow there. There's an old wall under that bed, and you can't get a spade in for the stones.\"";
+		mes "\"It likes it. It likes it very much.\"";
+		next;
+		mes "[The Gardener's Journal]";
+		mes "\"Fourth year. As tall as the wall now. I give it what I'm having.\"";
+		mes "\"Eleventh year. It only wakes when all the others are in flower. I think it's jealous. I think I'll " +
+			"stop planting the others.\"";
+		next;
+		mes "[The Gardener's Journal]";
+		mes "^777777That's the last page.^000000";
+		A1Journal = 1;
+		questinfo_refresh;
+		close;
+	}
+	if (!A1Gardens) {
+		dispbottom .@south ? "A greenhouse built into the garden wall. Vines as thick as your arm block the way " +
+			"through." :
+			"The way into the walled garden. Vines as thick as your arm block it.", 0x99DD77;
+		end;
+	}
+	if (.@south)
+		warp "a1_fild06", 120, 291;
+	else
+		warp "a1_fild06", 293, 95;
+	end;
+
+OnInit:
+	if (strnpcinfo(2) == "mg0") {
+		questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91088) == 1 && !(A1Sights & 4)";
+		questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91091) == 1 && !A1Journal";
+	}
+	end;
+}
+a1_fild06,297,99,0	duplicate(Greenhouse)	Greenhouse#mg0	WARPNPC,1,1
+a1_fild06,122,298,0	duplicate(Greenhouse)	Garden Gate#mg1	WARPNPC,1,1
+
+//===== Side quests ==========================================
+// Once Around (91093). Pip's lap of the garden: nine flags in order, then back to Pip, within $@MossPar seconds. @lap
+// is the next flag, @lapat when the lap began. $MossLap and $MossLapName$ keep the record.
+a1_fild06,133,137,4	script	Pip	4_M_KID1,{
+	mes "[Pip]";
+	if (checkquest(91093) == -1 && !callfunc("F_MossSide")) {
+		mes "Can't stop! Well, I can. But I'm not going to.";
+		close;
+	}
+	if (@lap) {
+		mes "You're supposed to be running! The next flag's " + .Where$[@lap - 1] + ".";
+		next;
+		if (select("Right!:I give up") == 2) {
+			@lap = 0;
+			questinfo_refresh;
+			mes "[Pip]";
+			mes "Aww.";
+		}
+		close;
+	}
+	if (checkquest(91093) == 1 && A1Lap && A1Lap <= $@MossPar) {
+		if (!checkweight(60508, 1)) {
+			mes "You don't have room for the boots. Make some and come back.";
+			close;
+		}
+		callfunc "F_SideDone", 91093, "#MossLegacy", 2, 100, "Once Around";
+		mes A1Lap + " seconds! You're nearly as fast as me. These were my brother's. They're lucky. He's not " +
+			"allowed to run anymore, but that wasn't the boots.";
+		getexp 1500, 1000;
+		getitem 60508, 1;	// Pip's Lap Boots
+		close;
+	}
+	if ($MossLap)
+		mes "The record's " + $MossLap + " seconds. That's " + $MossLapName$ + "'s.";
+	if (A1Lap)
+		mes "Your best is " + A1Lap + ".";
+	if (checkquest(91093) == -1) {
+		mes "Bryony says the garden's a ring, so I'm going to find out how fast you can go around it. I've put up " +
+			"nine flags. You have to touch them in order, and then get back to me, in " + $@MossPar + " seconds.";
+		mes "Don't stop to fight anything. That's how I lost to my brother.";
+		mes "^777777(" + callfunc("F_PowerLine", 13, 18) + ")^000000";
+	} else {
+		mes "Nine flags in order, north first, then back here. " + $@MossPar + " seconds or it doesn't count.";
+	}
+	next;
+	if (select("Go!:Not now") == 2)
+		close;
+	if (checkquest(91093) == -1)
+		setquest 91093;
+	@lap = 1;
+	@lapat = gettimetick(2);
+	questinfo_refresh;
+	mes "[Pip]";
+	mes "Go go go go go!";
+	close;
+
+OnInit:
+	$@MossPar = 160;
+	setarray .Where$, "up the path to the north, past the first bend", "south of the gatehouse", "east of the " +
+		"gatehouse",
+		"in the north meadow", "where the meadow narrows", "in the northeast corner", "on the east path",
+		"at the bottom of the east path", "on the far side of the bridge", "me! I'm the last one. Touch the flag " +
+		"beside me";
+	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(91093) == -1 && F_MossSide()";
+	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(91093) == 1 && A1Lap >= 1 && A1Lap <= " + $@MossPar;
+	end;
+}
+
+-	script	LapFlag	-1,{
+	dispbottom "One of Pip's flags.", 0x99DD77;
+	end;
+
+OnTouch:
+	.@flag = atoi(substr(strnpcinfo(2), 2, getstrlen(strnpcinfo(2)) - 1));
+	if (@lap != .@flag)
+		end;
+	soundeffect "ice_close.wav", 0;
+	if (.@flag < 10) {
+		@lap++;
+		questinfo_refresh;
+		dispbottom "Flag " + .@flag + " of 9, " + (gettimetick(2) - @lapat) + " seconds.", 0x99DD77;
+		end;
+	}
+	.@time = gettimetick(2) - @lapat;
+	@lap = 0;
+	if (!A1Lap || .@time < A1Lap)
+		A1Lap = .@time;
+	questinfo_refresh;
+	dispbottom "Once around in " + .@time + " seconds." + (.@time <= $@MossPar ? "" : " Pip shakes his head. " +
+		$@MossPar + " or it doesn't count."), .@time <= $@MossPar ? 0x99DD77 : 0xFFAA66;
+	if (!$MossLap || .@time < $MossLap) {
+		$MossLap = .@time;
+		$MossLapName$ = strcharinfo(0);
+		mapannounce "a1_fild06", strcharinfo(0) + " has set a new record for the garden: " + .@time +
+			" seconds!", bc_map, 0xFFDD55;
+	}
+	end;
+
+OnInit:
+	if (strnpcinfo(2) != "")
+		questinfo QTYPE_CLICKME, QMARK_PURPLE, "@lap == " + substr(strnpcinfo(2), 2, getstrlen(strnpcinfo(2)) - 1);
+	end;
+}
+a1_fild06,100,200,4	duplicate(LapFlag)	Pip's Flag#mg1	1_FLAG_LION,9,9
+a1_fild06,110,260,4	duplicate(LapFlag)	Pip's Flag#mg2	1_FLAG_LION,9,9
+a1_fild06,142,302,4	duplicate(LapFlag)	Pip's Flag#mg3	1_FLAG_LION,9,9
+a1_fild06,214,316,4	duplicate(LapFlag)	Pip's Flag#mg4	1_FLAG_LION,9,9
+a1_fild06,262,286,4	duplicate(LapFlag)	Pip's Flag#mg5	1_FLAG_LION,9,9
+a1_fild06,306,282,4	duplicate(LapFlag)	Pip's Flag#mg6	1_FLAG_LION,9,9
+a1_fild06,316,198,4	duplicate(LapFlag)	Pip's Flag#mg7	1_FLAG_LION,9,9
+a1_fild06,272,146,4	duplicate(LapFlag)	Pip's Flag#mg8	1_FLAG_LION,9,9
+a1_fild06,208,136,4	duplicate(LapFlag)	Pip's Flag#mg9	1_FLAG_LION,9,9
+a1_fild06,137,135,4	duplicate(LapFlag)	Pip's Flag#mg10	1_FLAG_LION,5,5
+
+// Flowers for the Lady (91094). Nothing marks the statue until a character's first bloom (A1Gardens). A1Flowers has a
+// bit for each flower cut from the beds while the garden's in bloom.
+a1_fild06,230,108,4	script	Lady's Statue	4_F_08_STATUE,{
+	callfunc "F_MossSeen", 1, "You've seen the Lady's statue.";
+	mes "[Lady's Statue]";
+	switch (checkquest(91094)) {
+	case -1:
+		mes "\"Lady Mossgate, who asked every spring for one of each, and got whatever was up.\"";
+		mes "^777777Her stone hands are cupped, and empty.^000000";
+		next;
+		if (select("Promise her one of each:Leave her be") == 2)
+			close;
+		setquest 91094;
+		mes "[Lady's Statue]";
+		mes "^777777One flower from each of the five beds. They'll only be worth cutting when the whole garden's in " +
+			"bloom.^000000";
+		close;
+	case 1:
+		if (A1Flowers != 31) {
+			mes "^777777Her hands are still empty. You have " + callfunc("F_BitCount", A1Flowers) + " of 5 " +
+				"flowers.^000000";
+			close;
+		}
+		if (!checkweight(60507, 1)) {
+			mes "^777777There's something in her hands, but you don't have room to carry it.^000000";
+			close;
+		}
+		callfunc "F_SideDone", 91094, "#MossLegacy", 4, 100, "Flowers for the Lady";
+		mes "^777777You lay the flowers in her hands. They fit exactly. Underneath, where the stone has worn " +
+			"through, there's a locket. It's warm.^000000";
+		getexp 1500, 1000;
+		getitem 60507, 1;	// Lady's Locket
+		close;
+	default:
+		mes "^777777The flowers in her hands haven't wilted.^000000";
+		close;
+	}
+
+OnInit:
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91088) == 1 && !(A1Sights & 2)";
+	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(91094) == -1 && A1Gardens >= 1";
+	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(91094) == 1 && A1Flowers == 31";
+	end;
+}

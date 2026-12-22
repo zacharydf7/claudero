@@ -453,6 +453,27 @@ Body:
     Title: Straw Men
   - Id: 91087
     Title: Whack-a-Mole
+  # Mossgate Gardens' (npc/custom/mossgate.txt, #210): Bryony's The Gardener's Folly, and the garden's side quests
+  - Id: 91088
+    Title: "The Gardener's Folly: The Long Way Around"
+  - Id: 91089
+    Title: "The Gardener's Folly: Green Thumb"
+  - Id: 91090
+    Title: "The Gardener's Folly: The Hoarder"
+    Targets:
+      - Mob: A1_HOARDER
+        Count: 1
+  - Id: 91091
+    Title: "The Gardener's Folly: The Journal"
+  - Id: 91092
+    Title: "The Gardener's Folly: Full Bloom"
+    Targets:
+      - Mob: A1_THORNMOTHER
+        Count: 1
+  - Id: 91093
+    Title: Once Around
+  - Id: 91094
+    Title: Flowers for the Lady
   # Greenwood's Duckling Days, which was 91031, is gone (#199), and Gourd Gathering took its number so the Act 1 side
   # quests stay numbered without a gap (npc/custom/acts.txt).
   - Id: 91031

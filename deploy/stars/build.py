@@ -51,8 +51,6 @@ EVENT_MAPS = [('xm_fild01', 'Lutie Snowfield', (80, 248)), ('xm_toy01', 'Toy Fac
 THIRD_CLASS = 100
 UNLOCKED_REGIONS = {1: 7, 2: 8, 3: 9}
 FIELDS = ('fild', 'shore', 'isle', 'ember', 'glass', 'tide')  # every other area is a dungeon floor, with two chests
-# Bosses that a quest script spawns rather than a spawn line, by map.
-SCRIPT_BOSSES = {'a2_fild04': [31005]}                 # Old Sawtooth (act2_quests.txt)
 SPOTS = (4, 3)            # hiding spots for a map's first and second chest
 MIN_SPOTS = 3
 GAP = 12                  # the fewest cells between two hiding spots, where the map has room
@@ -148,7 +146,7 @@ def main():
         here = [(i, n) for i, n, _ in spawns.get(name, []) if i in mobs and mobs[i].get('BaseExp', 0) > 0]
         rare = {i for i, _, t in spawns.get(name, []) if t} - {i for i, _, t in spawns.get(name, []) if not t}
         normal = list(dict.fromkeys(i for i, _ in here if not is_boss(i) and i not in rare))
-        bosses = list(dict.fromkeys([i for i, _ in here if is_boss(i)] + SCRIPT_BOSSES.get(name, [])))
+        bosses = list(dict.fromkeys([i for i, _ in here if is_boss(i)] + bestiary.SCRIPT_BOSSES.get(name, [])))
         hunt = min(500, 10 * sum(n for _, n in here))
         weights = [(mobs[i].get('Level', 1), n) for i, n in here if not is_boss(i)]
         level = sum(lv * n for lv, n in weights) / max(1, sum(n for _, n in weights))

@@ -27,6 +27,8 @@ SPAWN = re.compile(r'^([\w@-]+),\d+,\d+(?:,\d+,\d+)?\t(?:boss_|miniboss_)?monste
 RARE_DELAY = 600000
 # Rare spawns that come back sooner: the Christmas event's Wicked Snowman and Patchwork Bear (christmas.txt).
 RARE_ANYWAY = {31166, 31167}
+# Bosses that a script brings up, with no spawn line, by map.
+SCRIPT_BOSSES = {'a1_fild06': [31555]}                 # The Thornmother (mossgate.txt)
 # Copies the bestiary leaves out: the Spirit of the Abbey's first life in an Empowered run (ventures.txt, F_AbbRise),
 # which gives no kill events, so it could never be discovered.
 UNLISTED = {31486}
@@ -105,6 +107,9 @@ def main():
                 maps.setdefault(int(m[2]), []).append(m[1])
                 rare.setdefault(int(m[2]), set()).add(is_rare(m))
                 spawned_by.setdefault(int(m[2]), set()).add(Path(path).stem)
+    for map_name, bosses in SCRIPT_BOSSES.items():
+        for mob_id in bosses:
+            maps.setdefault(mob_id, []).append(map_name)
     listed = [i for i in (set(maps) | ours) - UNLISTED if mobs[i].get('BaseExp', 0) > 0]
     listed.sort(key=lambda i: (mobs[i].get('Level', 1), i))
     lines = ['//===== Bestiary spawns ======================================',

@@ -643,6 +643,55 @@ QuestInfoList[91087] = {
 	},
 	Summary = "Fallowfield Farms"
 }
+QuestInfoList[91088] = {
+	Title = "The Gardener's Folly: The Long Way Around",
+	Description = {
+		"See the four sights of Mossgate Gardens: the bridge, the Lady's statue in the south, the greenhouse in the southeast and the sundial in the northeast. Then return to Groundskeeper Bryony at the gatehouse in the northwest."
+	},
+	Summary = "Mossgate Gardens"
+}
+QuestInfoList[91089] = {
+	Title = "The Gardener's Folly: Green Thumb",
+	Description = {
+		"Bryony's window box is in the shade, and its soil is dry. Get a seed that likes that from one of the garden's monsters and plant it, then return to Groundskeeper Bryony. She can tell you what each seed likes."
+	},
+	Summary = "Mossgate Gardens"
+}
+QuestInfoList[91090] = {
+	Title = "The Gardener's Folly: The Hoarder",
+	Description = {
+		"Defeat the Hoarder in the north meadow of Mossgate Gardens. When he starts eating from his stash, break it. Then return to Groundskeeper Bryony."
+	},
+	Summary = "Mossgate Gardens"
+}
+QuestInfoList[91091] = {
+	Title = "The Gardener's Folly: The Journal",
+	Description = {
+		"Read the old gardener's journal at the greenhouse in the southeast of Mossgate Gardens. Work out which seed he grew his monster from, and tell Groundskeeper Bryony."
+	},
+	Summary = "Mossgate Gardens"
+}
+QuestInfoList[91092] = {
+	Title = "The Gardener's Folly: Full Bloom",
+	Description = {
+		"Plant the right seed in each of Mossgate Gardens' five beds. When they bloom, defeat the Thornmother in the southeast, then return to Groundskeeper Bryony."
+	},
+	Summary = "Mossgate Gardens"
+}
+QuestInfoList[91093] = {
+	Title = "Once Around",
+	Description = {
+		"Run once around Mossgate Gardens for Pip: touch his nine flags in order, starting to the north, and get back to him by the bridge within 160 seconds. Talk to him to start a run."
+	},
+	Summary = "Mossgate Gardens"
+}
+QuestInfoList[91094] = {
+	Title = "Flowers for the Lady",
+	Description = {
+		"The Lady's statue in the south of Mossgate Gardens was promised one flower from each of the five garden beds. Cut them while the whole garden's in bloom and lay them in her hands."
+	},
+	Summary = "Mossgate Gardens"
+}
 QuestInfoList[91009] = {
 	Title = "The Stolen Stash",
 	Description = {

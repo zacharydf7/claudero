@@ -20,6 +20,8 @@ OnInit:
 	// Fallowfield Farms (a1_fild05): Worm Peeling, Earthworm Peeling
 	setarray .Cost31552, 955, 20;	// Rook
 	setarray .Cost31553, 1055, 25;	// Furrow
+	// Mossgate Gardens (a1_fild06): Acorn
+	setarray .Cost31554, 1026, 25;	// The Hoarder
 	// Spore Hollow (a1_fild02): Shriekroot Fiber, Glowdust
 	setarray .Cost31141, 60042, 10;	// Bloodwing
 	setarray .Cost31142, 60041, 20;	// Glowfly Queen

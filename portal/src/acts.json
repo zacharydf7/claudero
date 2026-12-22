@@ -1919,6 +1919,142 @@
        "bits": false
       }
      ]
+    },
+    {
+     "id": 91088,
+     "title": "The Gardener's Folly: The Long Way Around",
+     "kind": "side",
+     "daily": false,
+     "giver": "Groundskeeper Bryony",
+     "place": "Mossgate Gardens",
+     "area": "Mossgate Gardens",
+     "description": "See the four sights of Mossgate Gardens: the bridge, the Lady's statue in the south, the greenhouse in the southeast and the sundial in the northeast. Then return to Groundskeeper Bryony at the gatehouse in the northwest.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A1Sights",
+       "count": 4,
+       "label": "sights",
+       "bits": true
+      }
+     ]
+    },
+    {
+     "id": 91089,
+     "title": "The Gardener's Folly: Green Thumb",
+     "kind": "side",
+     "daily": false,
+     "giver": "Groundskeeper Bryony",
+     "place": "Mossgate Gardens",
+     "area": "Mossgate Gardens",
+     "description": "Bryony's window box is in the shade, and its soil is dry. Get a seed that likes that from one of the garden's monsters and plant it, then return to Groundskeeper Bryony. She can tell you what each seed likes.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A1Box",
+       "count": 1,
+       "label": "box",
+       "bits": false
+      }
+     ]
+    },
+    {
+     "id": 91090,
+     "title": "The Gardener's Folly: The Hoarder",
+     "kind": "side",
+     "daily": false,
+     "giver": "Groundskeeper Bryony",
+     "place": "Mossgate Gardens",
+     "area": "Mossgate Gardens",
+     "description": "Defeat the Hoarder in the north meadow of Mossgate Gardens. When he starts eating from his stash, break it. Then return to Groundskeeper Bryony.",
+     "targets": [
+      {
+       "count": 1,
+       "mob": 31554
+      }
+     ],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 91091,
+     "title": "The Gardener's Folly: The Journal",
+     "kind": "side",
+     "daily": false,
+     "giver": "Groundskeeper Bryony",
+     "place": "Mossgate Gardens",
+     "area": "Mossgate Gardens",
+     "description": "Read the old gardener's journal at the greenhouse in the southeast of Mossgate Gardens. Work out which seed he grew his monster from, and tell Groundskeeper Bryony.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A1Journal",
+       "count": 1,
+       "label": "journal",
+       "bits": false
+      }
+     ]
+    },
+    {
+     "id": 91092,
+     "title": "The Gardener's Folly: Full Bloom",
+     "kind": "side",
+     "daily": false,
+     "giver": "Groundskeeper Bryony",
+     "place": "Mossgate Gardens",
+     "area": "Mossgate Gardens",
+     "description": "Plant the right seed in each of Mossgate Gardens' five beds. When they bloom, defeat the Thornmother in the southeast, then return to Groundskeeper Bryony.",
+     "targets": [
+      {
+       "count": 1,
+       "mob": 31555
+      }
+     ],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 91093,
+     "title": "Once Around",
+     "kind": "side",
+     "daily": false,
+     "giver": "Pip",
+     "place": "Mossgate Gardens",
+     "area": "Mossgate Gardens",
+     "description": "Run once around Mossgate Gardens for Pip: touch his nine flags in order, starting to the north, and get back to him by the bridge within 160 seconds. Talk to him to start a run.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A1Lap",
+       "count": 1,
+       "label": "lap",
+       "bits": false
+      }
+     ]
+    },
+    {
+     "id": 91094,
+     "title": "Flowers for the Lady",
+     "kind": "side",
+     "daily": false,
+     "giver": "Lady's Statue",
+     "place": "Mossgate Gardens",
+     "area": "Mossgate Gardens",
+     "description": "The Lady's statue in the south of Mossgate Gardens was promised one flower from each of the five garden beds. Cut them while the whole garden's in bloom and lay them in her hands.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A1Flowers",
+       "count": 5,
+       "label": "flowers",
+       "bits": true
+      }
+     ]
     }
    ],
    "respawns": [
@@ -1980,6 +2116,16 @@
      "minutes": [
       22,
       30
+     ]
+    },
+    {
+     "map": "a1_fild06",
+     "place": "Mossgate Gardens",
+     "mob": 31554,
+     "amount": 1,
+     "minutes": [
+      10,
+      10
      ]
     },
     {

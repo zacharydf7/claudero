@@ -169,6 +169,8 @@ def spawns_by_map(mobs):
             m = bestiary.SPAWN.match(line)
             if m and int(m[2]) in mobs:
                 spawns.setdefault(m[1], []).append(int(m[2]))
+    for map_name, bosses in bestiary.SCRIPT_BOSSES.items():
+        spawns.setdefault(map_name, []).extend(bosses)
     return spawns
 
 

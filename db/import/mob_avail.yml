@@ -479,6 +479,12 @@ Body:
     Sprite: A1_ROADSIDE_CUTPURSE
   - Mob: A1_FURROW
     Sprite: A1_BURROW_MOLE
+  - Mob: A1_HOARDER
+    Sprite: A1_NUTTHIEF
+  - Mob: A1_THORNMOTHER
+    Sprite: MUSCIPULAR
+  - Mob: A1_ACORN_STASH
+    Sprite: TREASURE_BOX1
   - Mob: A1_POACHER
     Sprite: GOBLIN_ARCHER
   - Mob: A1_CAIRN_GOLEM

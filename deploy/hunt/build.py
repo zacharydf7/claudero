@@ -148,6 +148,8 @@ def spawn_table(mobs):
             m = bestiary.SPAWN.match(line)
             if m and int(m[2]) in mobs:
                 spawns[m[1]].append((int(m[2]), int(m[3])))
+    for map_name, bosses in bestiary.SCRIPT_BOSSES.items():
+        spawns[map_name] += [(mob_id, 1) for mob_id in bosses]
     return spawns
 
 

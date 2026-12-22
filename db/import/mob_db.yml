@@ -7863,6 +7863,133 @@ Body:
         StealProtected: true
       - Item: Furrows_Claw
         Rate: 120
+  # Mossgate Gardens' mini-boss, his stash and the boss (npc/custom/act1.txt and mossgate.txt). The Hoarder shakes nuts out
+  # of the trees and eats from his stash, and the Thornmother never leaves her bed.
+  - Id: 31554
+    AegisName: A1_HOARDER
+    Name: The Hoarder
+    Level: 17
+    Hp: 2400
+    BaseExp: 270
+    JobExp: 195
+    Attack: 12
+    Attack2: 8
+    Defense: 31
+    MagicDefense: 6
+    Str: 27
+    Agi: 14
+    Vit: 18
+    Int: 7
+    Dex: 19
+    Luk: 14
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Brute
+    Element: Earth
+    ElementLevel: 1
+    WalkSpeed: 160
+    AttackDelay: 1364
+    AttackMotion: 864
+    ClientAttackMotion: 504
+    DamageMotion: 480
+    Ai: 04
+    Drops:
+      - Item: Hoarders_Stash_Bag
+        Rate: 10000
+      - Item: Fluff
+        Rate: 5000
+      - Item: Bronze_Chest_Key
+        Rate: 1500
+      - Item: Elunium_Stone
+        Rate: 300
+      - Item: Oridecon_Stone
+        Rate: 150
+      - Item: Old_Blue_Box
+        Rate: 200
+      - Item: Hoarder_Card
+        Rate: 1
+        StealProtected: true
+      - Item: Hoarders_Cheek_Pouch
+        Rate: 70
+  - Id: 31555
+    AegisName: A1_THORNMOTHER
+    Name: Thornmother
+    Level: 18
+    Hp: 6000
+    BaseExp: 620
+    JobExp: 430
+    Attack: 13
+    Attack2: 28
+    Defense: 37
+    MagicDefense: 24
+    Str: 36
+    Agi: 8
+    Vit: 22
+    Int: 18
+    Dex: 24
+    Luk: 8
+    AttackRange: 3
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Plant
+    Element: Earth
+    ElementLevel: 2
+    WalkSpeed: 1000
+    AttackDelay: 1432
+    AttackMotion: 432
+    ClientAttackMotion: 180
+    DamageMotion: 576
+    Ai: 10
+    Class: Boss
+    Drops:
+      - Item: Thornmothers_Seedpod
+        Rate: 10000
+      - Item: Blossom_Of_Maneater
+        Rate: 6000
+      - Item: Bronze_Chest_Key
+        Rate: 3000
+      - Item: Elunium_Stone
+        Rate: 1500
+      - Item: Oridecon_Stone
+        Rate: 1000
+      - Item: Old_Blue_Box
+        Rate: 1000
+      - Item: Thornmother_Card
+        Rate: 1
+        StealProtected: true
+      - Item: Thornmothers_Vine
+        Rate: 150
+  - Id: 31556
+    AegisName: A1_ACORN_STASH
+    Name: Acorn Stash
+    Level: 15
+    Hp: 600
+    Attack: 1
+    Attack2: 1
+    Defense: 20
+    MagicDefense: 10
+    Str: 1
+    Agi: 1
+    Vit: 10
+    Int: 1
+    Dex: 1
+    Luk: 1
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Formless
+    Element: Neutral
+    ElementLevel: 1
+    WalkSpeed: 1000
+    AttackDelay: 4000
+    AttackMotion: 0
+    ClientAttackMotion: 0
+    DamageMotion: 0
+    Ai: 06
   # Spore Hollow (npc/custom/act1.txt): its own monsters for levels 12 to 18, with looks that fit a damp,
   # fungal forest (mob_avail.yml), with behaviors (mob_skill_db.txt, mob_chat_db.yml) and their own cards.
   # The official monsters they replace live on in Act 1's Memory Rift.
@@ -7980,7 +8107,7 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Insect
-    Element: Earth
+    Element: Wind
     ElementLevel: 1
     WalkSpeed: 200
     AttackDelay: 1864
@@ -8210,7 +8337,7 @@ Body:
     ChaseRange: 12
     Size: Large
     Race: Plant
-    Element: Earth
+    Element: Poison
     ElementLevel: 1
     WalkSpeed: 1000
     AttackDelay: 1432

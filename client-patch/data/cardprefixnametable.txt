@@ -1678,6 +1678,8 @@
 63234#Cutthroat#
 63235#Peppered#
 63236#Furrowed#
+63237#Hoarded#
+63238#Thorned#
 63843#Stony#
 63844#Lulling#
 63845#Grizzled#
@@ -2928,6 +2930,8 @@
 73234#Cutthroat#
 73235#Peppered#
 73236#Furrowed#
+73237#Hoarded#
+73238#Thorned#
 73786#Barkskin#
 73787#Lost#
 73788#Graveborn#
@@ -3813,6 +3817,7 @@
 83234#Cutthroat#
 83235#Peppered#
 83236#Furrowed#
+83237#Hoarded#
 83786#Barkskin#
 83787#Lost#
 83788#Graveborn#

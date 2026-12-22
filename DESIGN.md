@@ -450,10 +450,25 @@ to the next, so a new player always knows where to go and never has to look up a
   EXP and drops, half as many Glowflies again and no Sleep, with 1 to 3 Bloom Tokens for every 5 patches picked and
   one for 50 monsters beaten. Every 4 to 7
   minutes a player gets a quiet moment, none of which starts a fight.
-- Mossgate Gardens (levels 13 to 17), off the hollow's southeast, took in the four monsters that no longer fit it:
-  Mosshoppers, Nutthieves, Rootworms and Bloomtraps, 140 in all, and later the Rotwood Den's Root Lurkers, which vanish
-  into the roots as they give chase. Rootworms come to the aid of their own kind, Nutthieves pick up loot, and the traps
-  hold whoever comes close. The Nutcracker drops only from its Nutthieves. Its south road leads on to Wolfrun Hills.
+- Mossgate Gardens (levels 13 to 17), off the hollow's southeast, is a noble's garden laid out in a ring, gone wild,
+  that blooms for whoever works out what its beds want (#210, npc/custom/mossgate.txt). Mosshoppers, which leap away at
+  half HP, and Rootworms, which come to the aid of their own kind, roam all of it. Nutthieves keep to the north meadow,
+  pick up loot and help themselves to a Health Potion each, which they drop when beaten. Bloomtraps, rooted in the east
+  and south, hold whoever comes close, and Root Lurkers vanish into the roots of the southwest as they give chase. Every
+  elite is Thornclad: every 10 seconds it bristles, and for 3 seconds throws back a third of the melee damage it takes.
+  Five beds each suit one of five seeds, which the five kinds of monsters shed. A bed shows two of the three things its
+  seed likes (sun, water, stones), and only one way of filling all five works. A wrong seed comes up as a Bloomtrap.
+  With all five planted the garden blooms for 15 minutes, with 20% more base EXP and drops, and the Thornmother comes up
+  in the southeast; then the beds rest for 20 minutes and change. She never moves: vines come up under players and hold
+  them, she grows Bloomtraps at 60% HP, and below 30% her pollen burns everyone within 4 cells. The Hoarder, who comes
+  back to the north meadow every 10 minutes, showers nuts and heals from a stash at half HP until someone breaks it.
+  There's no token shop. Whoever planted a bed gets tea for the bloom, and counts blooms: the first opens a way between
+  the greenhouse and the gatehouse, the third gives a costume, and the fifth a Silver Key and an Album Page.
+  Groundskeeper Bryony's The Gardener's Folly is five tasks: see the garden's four sights, plant a window box, beat the
+  Hoarder, answer a riddle from the old gardener's journal, and beat the Thornmother. The side quests are Pip's timed
+  run around the ring, with a record for the whole server, flowers for the Lady's statue, and the Forager's stolen
+  stash. The Nutcracker drops only from Nutthieves, the Hoarder's Cheek Pouch from the Hoarder and the Thornmother's
+  Vine from the Thornmother. Its south road leads on to Wolfrun Hills.
 - Rotwood Den (levels 15 to 20), between Spore Hollow and Wolfrun Hills, is an ant nest that swallowed an old mine, and
   ringing the miners' shift bell still wakes it (#208, npc/custom/rotwood_den.txt). Brood Workers carry food along every
   tunnel, and six at a time are laden and drop it. The rest keep to their own part of the den: Brood Soldiers, which

@@ -2425,6 +2425,69 @@ Body:
       getitem 1002,2;
       getitem 1010,2;
       if (rand(100) < 20) getitem 1011,1;
+  # Mossgate Gardens' tea, bundles and quest rewards (npc/custom/mossgate.txt, #210)
+  - Id: 60505
+    AegisName: Herbal_Tea
+    Name: Herbal Tea
+    Type: Healing
+    Weight: 20
+    Script: |
+      itemheal rand(95,125),rand(10,15);
+  - Id: 60506
+    AegisName: C_Mossgate_Crown
+    Name: Costume Mossgate Crown
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+    ArmorLevel: 1
+    View: 325
+  - Id: 60507
+    AegisName: Ladys_Locket
+    Name: "Lady's Locket"
+    Type: Armor
+    Buy: 4000
+    Sell: 50
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    Script: |
+      bonus bInt,1;
+      bonus bMaxSPrate,3;
+  - Id: 60508
+    AegisName: Pips_Lap_Boots
+    Name: "Pip's Lap Boots"
+    Type: Armor
+    Buy: 4000
+    Sell: 50
+    Weight: 300
+    Defense: 7
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    Script: |
+      bonus bAgi,1;
+      bonus bFlee,3;
+  - Id: 60509
+    AegisName: Hoarders_Stash_Bag
+    Name: "Hoarder's Stash Bag"
+    Type: Usable
+    Weight: 150
+    Script: |
+      getitem 60010,5;
+      getitem 1010,2;
+      if (rand(100) < 25) getitem 1011,1;
+  - Id: 60510
+    AegisName: Thornmothers_Seedpod
+    Name: "Thornmother's Seedpod"
+    Type: Usable
+    Weight: 300
+    Script: |
+      getitem 60505,4;
+      getitem 1011,1;
+      if (rand(100) < 30) getitem 1011,1;
   # The official Character Slot Expansion Card, sold in the Cash Shop. F_CharSlotCard (npc/custom/marks.txt) takes it.
   - Id: 103307
     Flags:
@@ -7170,6 +7233,33 @@ Body:
       bonus bVit,3;
       bonus bMaxHPrate,8;
       bonus2 bSubEle,Ele_Earth,15;
+  - Id: 63237
+    AegisName: Hoarder_Card
+    Name: Hoarder Card
+    Type: Card
+    Buy: 2600
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bLuk,3;
+      bonus bAddItemHealRate,15;
+  - Id: 63238
+    AegisName: Thornmother_Card
+    Name: Thornmother Card
+    Type: Card
+    Buy: 2800
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bDef,3;
+      bonus bShortWeaponDamageReturn,8;
+      bonus2 bSubRace,RC_Plant,15;
   - Id: 63843
     AegisName: Cairn_Golem_Card
     Name: Cairn Golem Card
@@ -18085,6 +18175,59 @@ Body:
       bonus bStr,2; bonus bVit,1;
       bonus2 bAddRace,RC_Brute,10; bonus2 bAddRace,RC_Insect,10;
       bonus3 bAutoSpell,"WZ_EARTHSPIKE",5,100;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61571
+    AegisName: Hoarders_Cheek_Pouch
+    Name: Hoarder's Cheek Pouch
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 17
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bLuk,2;
+      bonus bAddItemHealRate,20;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61572
+    AegisName: Thornmothers_Vine
+    Name: Thornmother's Vine
+    Type: Weapon
+    SubType: Staff
+    Buy: 50
+    Weight: 400
+    Attack: 15
+    MagicAttack: 50
+    Range: 1
+    Slots: 3
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Novice: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      SuperNovice: true
+      Wizard: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 1
+    Refineable: true
+    EquipLevelMin: 18
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2; bonus bVit,1;
+      bonus bMatkRate,5;
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -47227,6 +47370,83 @@ Body:
       bonus bStr,2; bonus bVit,1;
       bonus2 bAddRace,RC_Brute,10; bonus2 bAddRace,RC_Insect,10;
       bonus3 bAutoSpell,"WZ_EARTHSPIKE",5,100;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 685711
+    AegisName: Hoarders_Cheek_Pouch_S1
+    Original: Hoarders_Cheek_Pouch
+    Name: Hoarder's Cheek Pouch
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 17
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bLuk,2;
+      bonus bAddItemHealRate,20;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 685712
+    AegisName: Hoarders_Cheek_Pouch_S2
+    Original: Hoarders_Cheek_Pouch
+    Name: Hoarder's Cheek Pouch
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 17
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bLuk,2;
+      bonus bAddItemHealRate,20;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 685724
+    AegisName: Thornmothers_Vine_S4
+    Original: Thornmothers_Vine
+    Name: Thornmother's Vine
+    Type: Weapon
+    SubType: Staff
+    Buy: 50
+    Weight: 400
+    Attack: 15
+    MagicAttack: 50
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Novice: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      SuperNovice: true
+      Wizard: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 1
+    Refineable: true
+    EquipLevelMin: 18
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2; bonus bVit,1;
+      bonus bMatkRate,5;
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -90696,6 +90916,37 @@ Body:
       bonus bVit,4;
       bonus bMaxHPrate,9;
       bonus2 bSubEle,Ele_Earth,18;
+  - Id: 73237
+    AegisName: Foil_Hoarder_Card
+    Name: Foil Hoarder Card
+    Original: Hoarder_Card
+    Type: Card
+    Buy: 2600
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bLuk,4;
+      bonus bAddItemHealRate,18;
+  - Id: 73238
+    AegisName: Foil_Thornmother_Card
+    Name: Foil Thornmother Card
+    Original: Thornmother_Card
+    Type: Card
+    Buy: 2800
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bDef,4;
+      bonus bShortWeaponDamageReturn,9;
+      bonus2 bSubRace,RC_Plant,18;
   - Id: 73786
     AegisName: Foil_Withered_Willow_Card
     Name: Foil Withered Willow Card
@@ -104953,6 +105204,21 @@ Body:
       bonus bVit,5;
       bonus bMaxHPrate,11;
       bonus2 bSubEle,Ele_Earth,21;
+  - Id: 83237
+    AegisName: Elite_Hoarder_Card
+    Name: Elite Hoarder Card
+    Original: Hoarder_Card
+    Type: Card
+    Buy: 2600
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bLuk,5;
+      bonus bAddItemHealRate,21;
   - Id: 83786
     AegisName: Elite_Withered_Willow_Card
     Name: Elite Withered Willow Card

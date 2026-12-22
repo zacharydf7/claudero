@@ -23,7 +23,8 @@ function	script	F_Boss	{
 	return .@gid;	// returning .Spawned itself would have the caller read its own .Spawned
 }
 
-// F_BroodCall <boss>, <map>, <monster>, <count>: the boss calls <count> monsters to its side, after its target.
+// F_BroodCall <boss>, <map>, <monster>, <count>{, <target>}: the boss calls <count> monsters to its side, after its
+// target or the one given.
 function	script	F_BroodCall	{
 	getunitdata getarg(0), .@boss;
 	.@x = .@boss[UMOB_X];
@@ -33,7 +34,7 @@ function	script	F_BroodCall	{
 	for (.@i = 0; .@i < getarg(3); .@i++) {
 		$@BroodGid[.@n + .@i] = $@mobid[.@i];
 		$@BroodBoss[.@n + .@i] = getarg(0);
-		unitattack $@mobid[.@i], .@boss[UMOB_TARGETID];
+		unitattack $@mobid[.@i], getarg(4, .@boss[UMOB_TARGETID]);
 	}
 	return;
 }

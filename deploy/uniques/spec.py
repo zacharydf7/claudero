@@ -1407,6 +1407,19 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Kills have a 10% chance to dig up an Iron Ore', None),
     ], [(3, 5, 10), (17, 15, 30), (13, 4, 8)],
         kill='if (rand(10000) < 10 * .@drop)\n\tmakeitem 1002, 1, .@map$, .@x, .@y, false, getcharid(0);', exclusive=True),
+    # Mossgate Gardens' Hoarder and Thornmother (npc/custom/act1.txt and mossgate.txt)
+    Unique(61571, "Hoarder's Cheek Pouch", 2611, 17, [], 'There is always room for one more.', [
+        ('VIT +2, LUK +2', 'bonus bVit,2; bonus bLuk,2;'),
+        ('HP recovered from healing items +20%', 'bonus bAddItemHealRate,20;'),
+        ('Kills have an 8% chance to turn up a Health Potion', None),
+    ], [(1, 150, 300), (5, 5, 10), (244, 20, 30)],
+        kill='if (rand(10000) < 8 * .@drop)\n\tmakeitem 60010, 1, .@map$, .@x, .@y, false, getcharid(0);', exclusive=True),
+    Unique(61572, "Thornmother's Vine", 1601, 18, [], 'It still leans toward the light.', [
+        ('INT +2, VIT +1', 'bonus bInt,2; bonus bVit,1;'),
+        ('MATK +5%', 'bonus bMatkRate,5;'),
+        ('Kills have a 15% chance to grow a Bloomtrap that fights for you for 30 seconds (up to 2)', None),
+    ], [(6, 5, 10), (2, 35, 70), (19, 15, 30)],
+        kill='if (rand(100) < 15)\n\tcallfunc "F_UniqueSummon", "@bloomtraps", 2, 31138, 30000;', exclusive=True),
     Unique(61224, 'Tuskhide Guard', 2101, 14, [], 'The old boar wore it for twenty winters first.', [
         ('VIT +2', 'bonus bVit,2;'),
         ('Damage taken from Brute and Demi-Human monsters -10%',

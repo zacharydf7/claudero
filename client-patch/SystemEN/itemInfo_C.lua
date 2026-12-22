@@ -2901,6 +2901,28 @@ tbl_custom = {
 		ClassNum = 31,
 		costume = false
 	},
+	[61571] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "링",
+		unidentifiedDescriptionName = { "An unidentified ^1E9E1ETier 1 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Hoarder's Cheek Pouch",
+		identifiedResourceName = "은반지",
+		identifiedDescriptionName = { "^1E9E1ETier 1 Wayfarer Unique^000000", "There is always room for one more.", "^C47A00VIT +2, LUK +2^000000", "^C47A00HP recovered from healing items +20%^000000", "^C47A00Kills have an 8% chance to turn up a Health Potion^000000", "^C47A00Max HP +150~300^000000", "^C47A00VIT +5~10^000000", "^C47A00Item Find +20~30%^000000", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 17^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61572] = {
+		unidentifiedDisplayName = "Unique Staff",
+		unidentifiedResourceName = "롯드",
+		unidentifiedDescriptionName = { "An unidentified ^1E9E1ETier 1 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Thornmother's Vine",
+		identifiedResourceName = "롯드",
+		identifiedDescriptionName = { "^1E9E1ETier 1 Wayfarer Unique^000000", "It still leans toward the light.", "^C47A00INT +2, VIT +1^000000", "^C47A00MATK +5%^000000", "^C47A00Kills have a 15% chance to grow a Bloomtrap that fights for you for 30 seconds (up to 2)^000000", "^C47A00INT +5~10^000000", "^C47A00Max SP +35~70^000000", "^C47A00MATK +15~30^000000", "Class:^6666CC One-Handed Staff^000000", "Attack:^CC0000 15^000000", "MATK:^CC0000 50^000000", "Weight:^009900 40^000000", "Weapon Level:^009900 1^000000", "Level Requirement:^009900 18^000000", "Jobs:^6666CC Novice, Magician, Acolyte and Soul Linker^000000" },
+		slotCount = 3,
+		ClassNum = 10,
+		costume = false
+	},
 	[61224] = {
 		unidentifiedDisplayName = "Unique Shield",
 		unidentifiedResourceName = "가드",
@@ -11653,6 +11675,72 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[60505] = {
+		unidentifiedDisplayName = "Herbal Tea",
+		unidentifiedResourceName = "초콜렛드링크",
+		unidentifiedDescriptionName = { "Bryony's own, from the only bed in Mossgate Gardens that behaves.", "Restores 95 to 125 HP and 10 to 15 SP.", "Weight:^009900 2^000000" },
+		identifiedDisplayName = "Herbal Tea",
+		identifiedResourceName = "초콜렛드링크",
+		identifiedDescriptionName = { "Bryony's own, from the only bed in Mossgate Gardens that behaves.", "Restores 95 to 125 HP and 10 to 15 SP.", "Weight:^009900 2^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60506] = {
+		unidentifiedDisplayName = "Costume Mossgate Crown",
+		unidentifiedResourceName = "화관",
+		unidentifiedDescriptionName = { "Flowers from the garden's beds. They don't wilt.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
+		identifiedDisplayName = "Costume Mossgate Crown",
+		identifiedResourceName = "화관",
+		identifiedDescriptionName = { "Flowers from the garden's beds. They don't wilt.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
+		slotCount = 0,
+		ClassNum = 325,
+		costume = true
+	},
+	[60507] = {
+		unidentifiedDisplayName = "Lady's Locket",
+		unidentifiedResourceName = "네클리스",
+		unidentifiedDescriptionName = { "It was under the flowers in her hands, and it's still warm.", "^008800INT +1^000000", "^008800Max SP +3%^000000", "Class:^6666CC Accessory^000000", "Weight:^009900 10^000000", "Jobs:^6666CC All Jobs^000000" },
+		identifiedDisplayName = "Lady's Locket",
+		identifiedResourceName = "네클리스",
+		identifiedDescriptionName = { "It was under the flowers in her hands, and it's still warm.", "^008800INT +1^000000", "^008800Max SP +3%^000000", "Class:^6666CC Accessory^000000", "Weight:^009900 10^000000", "Jobs:^6666CC All Jobs^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60508] = {
+		unidentifiedDisplayName = "Pip's Lap Boots",
+		unidentifiedResourceName = "부츠",
+		unidentifiedDescriptionName = { "Handed down once already. They've been around the garden more often than Bryony has.", "^008800AGI +1^000000", "^008800FLEE +3^000000", "Class:^6666CC Footgear^000000", "Defense:^009900 7^000000", "Weight:^009900 30^000000", "Jobs:^6666CC All Jobs^000000" },
+		identifiedDisplayName = "Pip's Lap Boots",
+		identifiedResourceName = "부츠",
+		identifiedDescriptionName = { "Handed down once already. They've been around the garden more often than Bryony has.", "^008800AGI +1^000000", "^008800FLEE +3^000000", "Class:^6666CC Footgear^000000", "Defense:^009900 7^000000", "Weight:^009900 30^000000", "Jobs:^6666CC All Jobs^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60509] = {
+		unidentifiedDisplayName = "Hoarder's Stash Bag",
+		unidentifiedResourceName = "주머니",
+		unidentifiedDescriptionName = { "Everything he thought nobody would miss.", "Holds 5 Health Potions and 2 Phracon, and sometimes an Emveretarcon.", "Weight:^009900 15^000000" },
+		identifiedDisplayName = "Hoarder's Stash Bag",
+		identifiedResourceName = "주머니",
+		identifiedDescriptionName = { "Everything he thought nobody would miss.", "Holds 5 Health Potions and 2 Phracon, and sometimes an Emveretarcon.", "Weight:^009900 15^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60510] = {
+		unidentifiedDisplayName = "Thornmother's Seedpod",
+		unidentifiedResourceName = "음식보자기",
+		unidentifiedDescriptionName = { "It rattles. Something in there wants out.", "Holds 4 Herbal Teas and an Emveretarcon, and sometimes a second one.", "Weight:^009900 30^000000" },
+		identifiedDisplayName = "Thornmother's Seedpod",
+		identifiedResourceName = "음식보자기",
+		identifiedDescriptionName = { "It rattles. Something in there wants out.", "Holds 4 Herbal Teas and an Emveretarcon, and sometimes a second one.", "Weight:^009900 30^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[60504] = {
 		unidentifiedDisplayName = "Furrow's Hoard",
 		unidentifiedResourceName = "음식보자기",
@@ -19793,6 +19881,39 @@ tbl_custom = {
 		identifiedDescriptionName = { "^1E9E1ETier 1 Wayfarer Unique^000000", "He had nine more, and used them all.", "^C47A00STR +2, VIT +1^000000", "^C47A00Damage against Brute and Insect monsters +10%^000000", "^C47A00Attacks have a 10% chance to cast Earth Spike Lv 5 on the target^000000", "^C47A00Kills have a 10% chance to dig up an Iron Ore^000000", "^C47A00STR +5~10^000000", "^C47A00ATK +15~30^000000", "^C47A00ATK +4~8%^000000", "Class:^6666CC Dagger^000000", "Attack:^CC0000 43^000000", "Weight:^009900 60^000000", "Weapon Level:^009900 1^000000", "Level Requirement:^009900 12^000000", "Jobs:^6666CC Swordman, Magician, Archer, Merchant, Thief, Soul Linker and Ninja classes^000000" },
 		slotCount = 4,
 		ClassNum = 31,
+		costume = false
+	},
+	[685711] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "링",
+		unidentifiedDescriptionName = { "An unidentified ^1E9E1ETier 1 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Hoarder's Cheek Pouch",
+		identifiedResourceName = "은반지",
+		identifiedDescriptionName = { "^1E9E1ETier 1 Wayfarer Unique^000000", "There is always room for one more.", "^C47A00VIT +2, LUK +2^000000", "^C47A00HP recovered from healing items +20%^000000", "^C47A00Kills have an 8% chance to turn up a Health Potion^000000", "^C47A00Max HP +150~300^000000", "^C47A00VIT +5~10^000000", "^C47A00Item Find +20~30%^000000", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 17^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[685712] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "링",
+		unidentifiedDescriptionName = { "An unidentified ^1E9E1ETier 1 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Hoarder's Cheek Pouch",
+		identifiedResourceName = "은반지",
+		identifiedDescriptionName = { "^1E9E1ETier 1 Wayfarer Unique^000000", "There is always room for one more.", "^C47A00VIT +2, LUK +2^000000", "^C47A00HP recovered from healing items +20%^000000", "^C47A00Kills have an 8% chance to turn up a Health Potion^000000", "^C47A00Max HP +150~300^000000", "^C47A00VIT +5~10^000000", "^C47A00Item Find +20~30%^000000", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 17^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 2,
+		ClassNum = 0,
+		costume = false
+	},
+	[685724] = {
+		unidentifiedDisplayName = "Unique Staff",
+		unidentifiedResourceName = "롯드",
+		unidentifiedDescriptionName = { "An unidentified ^1E9E1ETier 1 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Thornmother's Vine",
+		identifiedResourceName = "롯드",
+		identifiedDescriptionName = { "^1E9E1ETier 1 Wayfarer Unique^000000", "It still leans toward the light.", "^C47A00INT +2, VIT +1^000000", "^C47A00MATK +5%^000000", "^C47A00Kills have a 15% chance to grow a Bloomtrap that fights for you for 30 seconds (up to 2)^000000", "^C47A00INT +5~10^000000", "^C47A00Max SP +35~70^000000", "^C47A00MATK +15~30^000000", "Class:^6666CC One-Handed Staff^000000", "Attack:^CC0000 15^000000", "MATK:^CC0000 50^000000", "Weight:^009900 40^000000", "Weapon Level:^009900 1^000000", "Level Requirement:^009900 18^000000", "Jobs:^6666CC Novice, Magician, Acolyte and Soul Linker^000000" },
+		slotCount = 4,
+		ClassNum = 10,
 		costume = false
 	},
 	[682241] = {
@@ -45634,6 +45755,28 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[73237] = {
+		unidentifiedDisplayName = "Foil Hoarder Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "LUK +4", "HP recovered from healing items +18%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Hoarder Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "LUK +4", "HP recovered from healing items +18%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73238] = {
+		unidentifiedDisplayName = "Foil Thornmother Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "DEF +4", "Reflects 9% of melee damage taken", "Damage taken from Plant monsters -18%", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Thornmother Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "DEF +4", "Reflects 9% of melee damage taken", "Damage taken from Plant monsters -18%", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[73786] = {
 		unidentifiedDisplayName = "Foil Withered Willow Card",
 		unidentifiedResourceName = "이름없는카드",
@@ -59158,6 +59301,17 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[83237] = {
+		unidentifiedDisplayName = "Elite Hoarder Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "LUK +5", "HP recovered from healing items +21%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Hoarder Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "LUK +5", "HP recovered from healing items +21%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[83786] = {
 		unidentifiedDisplayName = "Elite Withered Willow Card",
 		unidentifiedResourceName = "이름없는카드",
@@ -64560,6 +64714,28 @@ tbl_override = {
 		ClassNum = 0,
 		costume = false,
 		EffectID = 1186
+	},
+	[63237] = {
+		unidentifiedDisplayName = "Hoarder Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "LUK +3", "HP recovered from healing items +15%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Hoarder Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "LUK +3", "HP recovered from healing items +15%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63238] = {
+		unidentifiedDisplayName = "Thornmother Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "DEF +3", "Reflects 8% of melee damage taken", "Damage taken from Plant monsters -15%", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Thornmother Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "DEF +3", "Reflects 8% of melee damage taken", "Damage taken from Plant monsters -15%", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
 	},
 	[63235] = {
 		unidentifiedDisplayName = "Rook Card",

@@ -247,17 +247,18 @@ a1_fild02,100,70,50,30	monster	Hollow Bat	31139,8
 a1_fild02,115,165,30,25	boss_monster	Bloodwing	31141,1,600000
 a1_fild02,165,260,15,15	boss_monster	Glowfly Queen	31142,1,1350000,450000
 
-// Mossgate Gardens (13-17), between Spore Hollow and Wolfrun Hills: what grew over an old garden's ruin
-// (db/import/mob_db.yml). Mosshoppers feed in the garden on the west side, Nutthieves have the woods in the north,
-// Rootworms the fallow fields in the southwest, and Bloomtraps the jungle in the east, where they hold whoever comes
-// close. Rootworms come to the aid of their own kind, and Nutthieves pick up loot. They used to live in Spore Hollow.
-// Root Lurkers, from the Rotwood Den (#208), hide in the tangle between the west and the south.
-a1_fild06,95,240,40,80	monster	Mosshopper	31133,35
-a1_fild06,215,310,55,28	monster	Nutthief	31134,35
-a1_fild06,90,115,55,35	monster	Rootworm	31136,35
-a1_fild06,310,215,30,85	monster	Bloomtrap	31138,15
-a1_fild06,255,80,45,45	monster	Bloomtrap	31138,20
-a1_fild06,175,132,30,14	monster	Root Lurker	31148,14,15000
+// Mossgate Gardens (13-17), southeast of the hollow: a noble's garden in a ring, gone wild. Mosshoppers and Rootworms are
+// everywhere, Nutthieves keep to the north meadow, where the Hoarder has his trees, Bloomtraps grow in the sunny east and
+// south, and Root Lurkers hide in the southwest. Rootworms come to the aid of their own kind and Nutthieves pick up loot.
+// mossgate.txt brings up the Thornmother when all five garden beds are in bloom, and has the rest.
+a1_fild06,0,0	monster	Mosshopper	31133,50
+a1_fild06,0,0	monster	Rootworm	31136,45
+a1_fild06,175,308,24,16	monster	Nutthief	31134,25,10000
+a1_fild06,318,228,16,22	monster	Bloomtrap	31138,10,30000
+a1_fild06,306,160,20,14	monster	Bloomtrap	31138,8,30000
+a1_fild06,252,58,22,14	monster	Bloomtrap	31138,12,30000
+a1_fild06,75,112,22,20	monster	Root Lurker	31148,18,15000
+a1_fild06,185,310,8,8	boss_monster	The Hoarder	31554,1,600000,0,0,2
 
 // Rotwood Den (15-20): an ant nest that swallowed an old mine (#208). Brood Workers carry food along every tunnel, and
 // the rest keep to their own part of the den: Brood Soldiers guard the north gallery and the way out to the hills, and

@@ -548,6 +548,8 @@ Haunted Woods' cards were already at this level and didn't change. The other act
 | Brood Nurse | Rotwood Den | Accessory | Potions and food heal 25% more; VIT +3; Natural HP recovery +25% |
 | Dead Delver (chase) | Rotwood Den | Weapon | Critical +12; Critical damage +20% |
 | Root Lurker | Mossgate Gardens | Garment | FLEE +15; Damage taken from Brute monsters -20%; Enables Hiding |
+| Hoarder | Mossgate Gardens | Accessory | LUK +3; HP recovered from healing items +15% |
+| Thornmother | Mossgate Gardens | Shield | DEF +3; Reflects 8% of melee damage taken; Damage taken from Plant monsters -15% |
 | Carrion Fly | Mirefen | Headgear | Resistance to Blind +60%; DEX +3; DEF +3 |
 | Amber Egg Sac | Rotwood Den | Armor | MDEF +5; Damage taken from Earth attacks -30%; Max HP +12%; VIT +3 |
 | Delver Foreman | Rotwood Den | Weapon | Damage against medium monsters +25%; ATK +15 |
