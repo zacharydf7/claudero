@@ -79,8 +79,8 @@ lines.push("", "## Relics", "", "| Instance | Minutes a run | Reward | Clears | 
 lines.push("", "## Refining one item past +10", "", "| Band | Levels | Median | 90th percentile |",
   "| --- | --- | --- | --- |", ...refines.map((r) =>
     `| ${bandName(r.band)} | +${r.from} to +${r.to} | ${hours(r.median)} | ${hours(r.p90)} |`));
-lines.push("", `## Upgrade materials (need: ${PACE.refinedPieces} pieces to +10 in ${PACE.bandHours} hours, and one past ` +
-  "+10 in the third-class bands)", "",
+lines.push("", `## Upgrade materials (need: ${PACE.refinedPieces} pieces to the band's refine level in ` +
+  `${PACE.bandHours} hours, and one past +10 in the third-class bands)`, "",
   "| Band | Material | Drop a kill | Income an hour | Need an hour | Ratio | Sources |",
   "| --- | --- | --- | --- | --- | --- | --- |");
 for (const m of materials) {

@@ -3,9 +3,9 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { critChance, expectedDamage, magicDamage, type SkillModel, targetOf, weaponDamage } from "../src/calc/battle.ts";
 import {
-  ASSUMPTIONS, ATTACKS, attackSkills, bandCaps, BANDS, bandStep, type Benchmark, canWear, capBuild, capFor, capsFor,
-  castCycle, fieldMix, MAX_TOGETHER, median, middleSeconds, type Mix, monsterHit, power, type Power, RARE_DELAY_MS,
-  readJson, secondsToDie, UNCAPPED, usableSkills, WINDOW, windowMisses,
+  ASSUMPTIONS, ATTACKS, attackSkills, bandCaps, BANDS, bandRefine, bandStep, type Benchmark, canWear, capBuild, capFor,
+  capsFor, castCycle, fieldMix, MAX_TOGETHER, median, middleSeconds, type Mix, monsterHit, power, type Power,
+  RARE_DELAY_MS, readJson, secondsToDie, UNCAPPED, usableSkills, WINDOW, windowMisses,
 } from "../src/calc/benchmark.ts";
 import { type mythicPowers, MYTHICS } from "../src/calc/mythics.ts";
 import { selfBuffs, withSelfBuffs } from "../src/calc/buffs.ts";
@@ -978,11 +978,17 @@ test("relicTimes_ShouldTakeTenClearsAndFifteenHoursAtMost_WhenGivenTheLoggedClea
   }
 });
 
+test("bandRefine_ShouldReachTheLevelOfEachBandsOwnStones_WhenGivenEachBand", () => {
+  // Act 1's last monsters are past the plain stone's level, so Acts 1 and 2 both reach +6 (loot.txt, #205).
+  assert.deepEqual(BANDS.map((band) => bandRefine(game, band)), [6, 6, 8, 9, ...BANDS.slice(4).map(() => 10)]);
+});
+
 test("materialRows_ShouldKeepEachSupplyWithinTheRule_WhenGivenTheSavedBenchmarks", () => {
   const rows = materialRows(game, readJson("./benchmarks.json"));
   const ruled = rows.filter((row) => row.needPerHour > 0);
-  // Five acts' stones and the seal in every band, and the third-class bands' own stones.
-  assert.equal(ruled.length, BANDS.length * 6 + 3);
+  // Each act's stones up to the one its last monsters drop (Rough and plain in Acts 1 and 2, up to Fine, Flawless and
+  // Divine in Acts 3 to 5), seals from Act 3 on, and in each third-class band all five stones, the seal and its own.
+  assert.equal(ruled.length, 2 + 2 + 4 + 5 + 6 + (BANDS.length - 5) * 7);
   for (const row of ruled) assert.ok(row.ratio >= 1 && row.ratio <= 1.5, `${row.band} ${row.name}: ${row.ratio}`);
 });
 

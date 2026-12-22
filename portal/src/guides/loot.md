@@ -16,12 +16,15 @@ Morocc do.
   Magnifiers.
 - **Crafting shards:** from the Awakening Shard, about one kill in 100, to the Corruption Shard, about one in 3,300 from
   monsters of level 20 and up. See the [Crafting guide](/guide/crafting) for what they do.
-- **Tempering Stones:** for refining. Any monster can drop any of the five from Rough to Divine, and an hour of fighting
-  gives a few of each. Emberfall, Glassfall and Tidefall monsters also drop their area's own stone, for re-forging gear
-  and refining past +10: about one kill in 140, but 10% from mini-bosses and 40% from MVPs. The [Crafting
+- **Tempering Stones:** for refining, one for each act. Every monster can drop the Rough Tempering Stone, and monsters
+  from level 33 up also drop the plain one, from level 57 the Fine, from level 73 the Flawless and from level 87 the
+  Divine, so an act's monsters drop its own stone and every earlier one. An hour of fighting gives a few of each. Once
+  you've beaten the Valkyrie Queen at the end of Act 5, any monster can drop all five. The Refiners trade Shard Dust for
+  any of them too. Emberfall, Glassfall and Tidefall monsters also drop their area's own stone, for re-forging gear and
+  refining past +10: about one kill in 140, but 10% from mini-bosses and 40% from MVPs. The [Crafting
   page](/crafting?tab=refining) shows how many to expect in each act and area.
-- **Warding Seals:** about one kill in 600 in Act 1, rising to one in 280 in the third-class areas, but 2% from elites,
-  10% from mini-bosses and 40% from MVPs.
+- **Warding Seals:** about one kill in 1,600 in Acts 1 to 3, one in 800 in Act 4 and one in 450 in Act 5, rising to one
+  in 280 in the third-class areas, but 2% from elites, 10% from mini-bosses and 40% from MVPs.
 - **Catalysts:** one for the monster's race and one for its element, each about one kill in 330. Elites drop each one 4%
   of the time, mini-bosses 15%, and MVPs drop both. Elites, mini-bosses and MVPs also drop a Skill Catalyst, Force or
   Flow, as often as their race catalyst.

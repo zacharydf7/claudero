@@ -28,10 +28,10 @@
    "kind": "skill unique",
    "band": "act1",
    "job": "Taekwon",
-   "source": "Tier 1 roll (drop alone: median 297 h, 90th percentile 1035 h), or the Cash Shop",
-   "sure": 6.79,
-   "median": 6.79,
-   "p90": 6.79
+   "source": "Tier 1 roll (drop alone: median 302 h, 90th percentile 1054 h), or the Cash Shop",
+   "sure": 6.88,
+   "median": 6.88,
+   "p90": 6.88
   },
   {
    "item": 61118,
@@ -39,10 +39,10 @@
    "kind": "skill unique",
    "band": "act2",
    "job": "Knight",
-   "source": "Tier 2 roll (drop alone: median 258 h, 90th percentile 842 h), or the Cash Shop",
-   "sure": 13.84,
-   "median": 13.84,
-   "p90": 13.84
+   "source": "Tier 2 roll (drop alone: median 260 h, 90th percentile 849 h), or the Cash Shop",
+   "sure": 13.9,
+   "median": 13.9,
+   "p90": 13.9
   },
   {
    "item": 61136,
@@ -50,10 +50,10 @@
    "kind": "skill unique",
    "band": "act2",
    "job": "Monk",
-   "source": "Tier 2 roll (drop alone: median 195 h, 90th percentile 611 h), or the Cash Shop",
-   "sure": 13.84,
-   "median": 13.84,
-   "p90": 13.84
+   "source": "Tier 2 roll (drop alone: median 197 h, 90th percentile 616 h), or the Cash Shop",
+   "sure": 13.9,
+   "median": 13.9,
+   "p90": 13.9
   },
   {
    "item": 61161,
@@ -62,9 +62,9 @@
    "band": "act2",
    "job": "Star_Gladiator",
    "source": "Tier 1 roll (drop alone: median never, 90th percentile never), or the Cash Shop",
-   "sure": 6.92,
-   "median": 6.92,
-   "p90": 6.92
+   "sure": 6.95,
+   "median": 6.95,
+   "p90": 6.95
   },
   {
    "item": 61164,
@@ -72,10 +72,10 @@
    "kind": "skill unique",
    "band": "act2",
    "job": "Soul_Linker",
-   "source": "Tier 3 roll (drop alone: median 138 h, 90th percentile 460 h), or the Cash Shop",
-   "sure": 15.23,
-   "median": 15.23,
-   "p90": 15.23
+   "source": "Tier 3 roll (drop alone: median 139 h, 90th percentile 463 h), or the Cash Shop",
+   "sure": 15.29,
+   "median": 15.29,
+   "p90": 15.29
   },
   {
    "item": 61167,
@@ -83,10 +83,10 @@
    "kind": "skill unique",
    "band": "act2",
    "job": "Gunslinger",
-   "source": "Tier 2 roll (drop alone: median 179 h, 90th percentile 564 h), or the Cash Shop",
-   "sure": 13.84,
-   "median": 13.84,
-   "p90": 13.84
+   "source": "Tier 2 roll (drop alone: median 180 h, 90th percentile 568 h), or the Cash Shop",
+   "sure": 13.9,
+   "median": 13.9,
+   "p90": 13.9
   },
   {
    "item": 61118,
@@ -150,9 +150,9 @@
    "band": "act4",
    "job": "Star_Gladiator",
    "source": "Tier 1 roll (drop alone: median never, 90th percentile never), or the Cash Shop",
-   "sure": 6.75,
-   "median": 6.75,
-   "p90": 6.75
+   "sure": 6.76,
+   "median": 6.76,
+   "p90": 6.76
   },
   {
    "item": 61164,
@@ -161,9 +161,9 @@
    "band": "act4",
    "job": "Soul_Linker",
    "source": "Tier 3 roll (drop alone: median never, 90th percentile never), or the Cash Shop",
-   "sure": 14.86,
-   "median": 14.86,
-   "p90": 14.86
+   "sure": 14.87,
+   "median": 14.87,
+   "p90": 14.87
   },
   {
    "item": 61167,
@@ -172,9 +172,9 @@
    "band": "act4",
    "job": "Gunslinger",
    "source": "Tier 2 roll (drop alone: median never, 90th percentile never), or the Cash Shop",
-   "sure": 13.51,
-   "median": 13.51,
-   "p90": 13.51
+   "sure": 13.52,
+   "median": 13.52,
+   "p90": 13.52
   },
   {
    "item": 61161,
@@ -1108,24 +1108,24 @@
    "name": "Gravedigger's Spade",
    "kind": "exclusive",
    "source": "Lost Woodsman (L19), 0.10% a kill, farming a1_fild04",
-   "median": 3.25,
-   "p90": 10.81
+   "median": 3.31,
+   "p90": 11.01
   },
   {
    "item": 61212,
    "name": "Weeping Veil",
    "kind": "exclusive",
    "source": "Weeping Maiden (L25), 0.10% a kill, farming a1_fild04",
-   "median": 16.26,
-   "p90": 54.03
+   "median": 16.57,
+   "p90": 55.03
   },
   {
    "item": 61213,
    "name": "Jack's Grin",
    "kind": "exclusive",
    "source": "Jack-o'-Lurker (L26), 0.10% a kill, farming a1_fild04",
-   "median": 19.52,
-   "p90": 64.83
+   "median": 19.88,
+   "p90": 66.04
   },
   {
    "item": 61214,
@@ -1140,8 +1140,8 @@
    "name": "Night Mare's Horseshoe",
    "kind": "exclusive",
    "source": "Night Mare (L27), 0.10% a kill, farming a1_fild04",
-   "median": 9.76,
-   "p90": 32.42
+   "median": 9.94,
+   "p90": 33.02
   },
   {
    "item": 61216,
@@ -1180,32 +1180,32 @@
    "name": "Thornback Shell",
    "kind": "exclusive",
    "source": "Thornback Beetle (L6), 0.10% a kill, farming a1_fild05",
-   "median": 3.61,
-   "p90": 12.01
+   "median": 3.68,
+   "p90": 12.23
   },
   {
    "item": 61221,
    "name": "Cutpurse's Knife",
    "kind": "exclusive",
    "source": "Roadside Cutpurse (L8), 0.10% a kill, farming a1_fild05",
-   "median": 3.21,
-   "p90": 10.67
+   "median": 3.27,
+   "p90": 10.87
   },
   {
    "item": 61222,
    "name": "Greenwood Bow",
    "kind": "exclusive",
    "source": "Grove Monkey (L10), 0.10% a kill, farming a1_fild01",
-   "median": 4.63,
-   "p90": 15.37
+   "median": 4.71,
+   "p90": 15.65
   },
   {
    "item": 61223,
    "name": "Lucky Hare's Foot",
    "kind": "exclusive",
    "source": "Lucky Hare (L10), 0.10% a kill, farming a1_fild01",
-   "median": 11.57,
-   "p90": 38.42
+   "median": 11.78,
+   "p90": 39.13
   },
   {
    "item": 61224,
@@ -1228,32 +1228,32 @@
    "name": "Sporecap Hat",
    "kind": "exclusive",
    "source": "Capspore (L12), 0.10% a kill, farming a1_fild02",
-   "median": 2.77,
-   "p90": 9.2
+   "median": 2.82,
+   "p90": 9.38
   },
   {
    "item": 61227,
    "name": "Nutcracker",
    "kind": "exclusive",
    "source": "Nutthief (L13), 0.10% a kill, farming a1_fild06",
-   "median": 2.89,
-   "p90": 9.6
+   "median": 2.95,
+   "p90": 9.78
   },
   {
    "item": 61228,
    "name": "Shriekroot Staff",
    "kind": "exclusive",
    "source": "Shriekroot (L15), 0.10% a kill, farming a1_fild02",
-   "median": 5.54,
-   "p90": 18.41
+   "median": 5.65,
+   "p90": 18.75
   },
   {
    "item": 61229,
    "name": "Hollow Pearl",
    "kind": "exclusive",
    "source": "Pearl Snail (L16), 0.10% a kill, farming a1_fild02",
-   "median": 11.08,
-   "p90": 36.82
+   "median": 11.29,
+   "p90": 37.5
   },
   {
    "item": 61230,
@@ -1276,24 +1276,24 @@
    "name": "Soldier's Mandible",
    "kind": "exclusive",
    "source": "Brood Soldier (L17), 0.10% a kill, farming a1_den",
-   "median": 4.76,
-   "p90": 15.81
+   "median": 4.85,
+   "p90": 16.1
   },
   {
    "item": 61233,
    "name": "Delver's Helm",
    "kind": "exclusive",
    "source": "Dead Delver (L18), 0.10% a kill, farming a1_den",
-   "median": 5.71,
-   "p90": 18.97
+   "median": 5.82,
+   "p90": 19.32
   },
   {
    "item": 61234,
    "name": "Carrion Treads",
    "kind": "exclusive",
    "source": "Carrion Fly (L20), 0.10% a kill, farming a1_den",
-   "median": 7.14,
-   "p90": 23.71
+   "median": 7.27,
+   "p90": 24.15
   },
   {
    "item": 61235,
@@ -1324,16 +1324,16 @@
    "name": "Waymarker Buckler",
    "kind": "exclusive",
    "source": "Cairn Golem (L24), 0.02% a kill, farming a1_fild03",
-   "median": 25.91,
-   "p90": 86.05
+   "median": 26.39,
+   "p90": 87.66
   },
   {
    "item": 61239,
    "name": "Updraft Mantle",
    "kind": "exclusive",
    "source": "Crag Condor (L21), 0.04% a kill, farming a1_fild03",
-   "median": 9.72,
-   "p90": 32.27
+   "median": 9.9,
+   "p90": 32.87
   },
   {
    "item": 61240,
@@ -1372,16 +1372,16 @@
    "name": "Fireside Shawl",
    "kind": "exclusive",
    "source": "Snowdrop Jelly (L40), 0.20% a kill, farming xm_fild01",
-   "median": 0.95,
-   "p90": 3.16
+   "median": 0.96,
+   "p90": 3.19
   },
   {
    "item": 61245,
    "name": "Sleighrunner Boots",
    "kind": "exclusive",
    "source": "Toy Soldier (L48), 0.20% a kill, farming xm_toy02",
-   "median": 0.93,
-   "p90": 3.1
+   "median": 0.94,
+   "p90": 3.12
   },
   {
    "item": 61246,
@@ -1404,24 +1404,24 @@
    "name": "Tomb Seal",
    "kind": "exclusive",
    "source": "Tomb Hopper (L29), 0.10% a kill, farming a1_dun02",
-   "median": 2.72,
-   "p90": 9.05
+   "median": 2.78,
+   "p90": 9.22
   },
   {
    "item": 61249,
    "name": "Puppeteer's Strings",
    "kind": "exclusive",
    "source": "Funeral Puppet (L30), 0.10% a kill, farming a1_dun03",
-   "median": 2.89,
-   "p90": 9.6
+   "median": 2.95,
+   "p90": 9.78
   },
   {
    "item": 61250,
    "name": "Foxfur Wrap",
    "kind": "exclusive",
    "source": "Moon Fox (L33), 0.10% a kill, farming a1_dun04",
-   "median": 2.41,
-   "p90": 8
+   "median": 2.45,
+   "p90": 8.15
   },
   {
    "item": 61251,
@@ -1436,8 +1436,8 @@
    "name": "Moon Hermit's Staff",
    "kind": "exclusive",
    "source": "Moon Hermit (L32), 0.14% a kill, farming a1_dun03",
-   "median": 3.92,
-   "p90": 13.03
+   "median": 4,
+   "p90": 13.28
   },
   {
    "item": 61253,
@@ -1452,24 +1452,24 @@
    "name": "Dunewalker Wraps",
    "kind": "exclusive",
    "source": "Dune Crawler (L33), 0.10% a kill, farming a2_fild01",
-   "median": 3.59,
-   "p90": 11.91
+   "median": 3.65,
+   "p90": 12.13
   },
   {
    "item": 61255,
    "name": "Sunscale Guard",
    "kind": "exclusive",
    "source": "Sunscale Lizard (L34), 0.10% a kill, farming a2_fild01",
-   "median": 4.48,
-   "p90": 14.89
+   "median": 4.57,
+   "p90": 15.16
   },
   {
    "item": 61256,
    "name": "Glass Stinger",
    "kind": "exclusive",
    "source": "Glass Scorpion (L36), 0.10% a kill, farming a2_fild01",
-   "median": 7.47,
-   "p90": 24.81
+   "median": 7.61,
+   "p90": 25.27
   },
   {
    "item": 61257,
@@ -1500,32 +1500,32 @@
    "name": "Myrrh-Soaked Biretta",
    "kind": "exclusive",
    "source": "Embalmer's Acolyte (L35), 0.10% a kill, farming a2_crypt",
-   "median": 4.05,
-   "p90": 13.45
+   "median": 4.12,
+   "p90": 13.7
   },
   {
    "item": 61261,
    "name": "Jackal-Hide Boots",
    "kind": "exclusive",
    "source": "Jackal Warden (L36), 0.10% a kill, farming a2_crypt",
-   "median": 5.06,
-   "p90": 16.81
+   "median": 5.15,
+   "p90": 17.12
   },
   {
    "item": 61262,
    "name": "Coiled Asp Necklace",
    "kind": "exclusive",
    "source": "Asp Matron (L38), 0.10% a kill, farming a2_crypt",
-   "median": 6.09,
-   "p90": 20.22
+   "median": 6.14,
+   "p90": 20.38
   },
   {
    "item": 61263,
    "name": "Sun Priest's Wand",
    "kind": "exclusive",
    "source": "Sun Priest (L39), 0.10% a kill, farming a2_crypt",
-   "median": 6.09,
-   "p90": 20.22
+   "median": 6.14,
+   "p90": 20.38
   },
   {
    "item": 61264,
@@ -1548,40 +1548,40 @@
    "name": "Gravecloth Coat",
    "kind": "exclusive",
    "source": "Crypt Ghoul (L40), 0.10% a kill, farming a2_crypt",
-   "median": 6.09,
-   "p90": 20.22
+   "median": 6.14,
+   "p90": 20.38
   },
   {
    "item": 61267,
    "name": "Shellback Buckler",
    "kind": "exclusive",
    "source": "Shellback Beetle (L39), 0.10% a kill, farming a2_fild02",
-   "median": 5.44,
-   "p90": 18.06
+   "median": 5.48,
+   "p90": 18.2
   },
   {
    "item": 61268,
    "name": "Hornet-Wing Muffler",
    "kind": "exclusive",
    "source": "Cliff Hornet (L39), 0.10% a kill, farming a2_fild02",
-   "median": 5.44,
-   "p90": 18.06
+   "median": 5.48,
+   "p90": 18.2
   },
   {
    "item": 61269,
    "name": "Strider's Shoes",
    "kind": "exclusive",
    "source": "Canyon Strider (L41), 0.10% a kill, farming a2_fild02",
-   "median": 5.44,
-   "p90": 18.06
+   "median": 5.48,
+   "p90": 18.2
   },
   {
    "item": 61270,
    "name": "Mantis Claw",
    "kind": "exclusive",
    "source": "Ridge Mantis (L42), 0.10% a kill, farming a2_fild02",
-   "median": 6.52,
-   "p90": 21.67
+   "median": 6.57,
+   "p90": 21.84
   },
   {
    "item": 61271,
@@ -1612,40 +1612,40 @@
    "name": "Rolled-Shell Guard",
    "kind": "exclusive",
    "source": "Burrow Roller (L43), 0.10% a kill, farming a2_hive01",
-   "median": 2.05,
-   "p90": 6.82
+   "median": 2.07,
+   "p90": 6.88
   },
   {
    "item": 61275,
    "name": "Drone-Wing Hood",
    "kind": "exclusive",
    "source": "Hive Drone (L43), 0.10% a kill, farming a2_hive01",
-   "median": 2.46,
-   "p90": 8.19
+   "median": 2.48,
+   "p90": 8.25
   },
   {
    "item": 61276,
    "name": "Glowback Goggles",
    "kind": "exclusive",
    "source": "Glowback Beetle (L45), 0.10% a kill, farming a2_hive01",
-   "median": 3.08,
-   "p90": 10.23
+   "median": 3.1,
+   "p90": 10.31
   },
   {
    "item": 61277,
    "name": "Thief's Chitin Damascus",
    "kind": "exclusive",
    "source": "Chitin Thief (L45), 0.10% a kill, farming a2_hive02",
-   "median": 3.08,
-   "p90": 10.23
+   "median": 3.1,
+   "p90": 10.31
   },
   {
    "item": 61278,
    "name": "Hive Soldier's Pike",
    "kind": "exclusive",
    "source": "Hive Soldier (L46), 0.10% a kill, farming a2_hive02",
-   "median": 3.08,
-   "p90": 10.23
+   "median": 3.1,
+   "p90": 10.31
   },
   {
    "item": 61279,
@@ -1668,32 +1668,32 @@
    "name": "Viperskin Boots",
    "kind": "exclusive",
    "source": "Gravel Viper (L41), 0.10% a kill, farming a2_fild03",
-   "median": 4.59,
-   "p90": 15.25
+   "median": 4.63,
+   "p90": 15.37
   },
   {
    "item": 61282,
    "name": "Gale Hound Collar",
    "kind": "exclusive",
    "source": "Gale Hound (L42), 0.10% a kill, farming a2_fild03",
-   "median": 4.59,
-   "p90": 15.25
+   "median": 4.63,
+   "p90": 15.37
   },
   {
    "item": 61283,
    "name": "Thornwood Bow",
    "kind": "exclusive",
    "source": "Thornwhip Vine (L44), 0.10% a kill, farming a2_fild03",
-   "median": 6.89,
-   "p90": 22.87
+   "median": 6.94,
+   "p90": 23.05
   },
   {
    "item": 61284,
    "name": "Skyscale Muffler",
    "kind": "exclusive",
    "source": "Sky Drake (L45), 0.10% a kill, farming a2_fild03",
-   "median": 5.74,
-   "p90": 19.06
+   "median": 5.78,
+   "p90": 19.21
   },
   {
    "item": 61285,
@@ -1724,40 +1724,40 @@
    "name": "Toadskin Sandals",
    "kind": "exclusive",
    "source": "Mire Toad (L45), 0.10% a kill, farming a2_fild04",
-   "median": 4.49,
-   "p90": 14.93
+   "median": 4.53,
+   "p90": 15.05
   },
   {
    "item": 61289,
    "name": "Crabshell Buckler",
    "kind": "exclusive",
    "source": "Shore Crab (L46), 0.10% a kill, farming a2_fild04",
-   "median": 4.49,
-   "p90": 14.93
+   "median": 4.53,
+   "p90": 15.05
   },
   {
    "item": 61290,
    "name": "Mirage Earring",
    "kind": "exclusive",
    "source": "Mirage Mote (L46), 0.10% a kill, farming a2_fild04",
-   "median": 6.74,
-   "p90": 22.39
+   "median": 6.79,
+   "p90": 22.57
   },
   {
    "item": 61291,
    "name": "Date Thief's Hood",
    "kind": "exclusive",
    "source": "Date Thief (L47), 0.10% a kill, farming a2_fild04",
-   "median": 4.49,
-   "p90": 14.93
+   "median": 4.53,
+   "p90": 15.05
   },
   {
    "item": 61292,
    "name": "Miasma Mask",
    "kind": "exclusive",
    "source": "Miasma Cloud (L48), 0.10% a kill, farming a2_fild04",
-   "median": 6.74,
-   "p90": 22.39
+   "median": 6.79,
+   "p90": 22.57
   },
   {
    "item": 61293,
@@ -1780,32 +1780,32 @@
    "name": "Gravebone Gloves",
    "kind": "exclusive",
    "source": "Tomb Legionnaire (L47), 0.10% a kill, farming a2_fild05",
-   "median": 4.3,
-   "p90": 14.28
+   "median": 4.33,
+   "p90": 14.4
   },
   {
    "item": 61296,
    "name": "Bonestring Bow",
    "kind": "exclusive",
    "source": "Bone Archer (L48), 0.10% a kill, farming a2_fild05",
-   "median": 5.38,
-   "p90": 17.86
+   "median": 5.42,
+   "p90": 18
   },
   {
    "item": 61297,
    "name": "Obelisk Brooch",
    "kind": "exclusive",
    "source": "Obelisk Golem (L49), 0.10% a kill, farming a2_fild05",
-   "median": 6.45,
-   "p90": 21.43
+   "median": 6.5,
+   "p90": 21.6
   },
   {
    "item": 61298,
    "name": "Charger's Horseshoes",
    "kind": "exclusive",
    "source": "Tomb Charger (L50), 0.10% a kill, farming a2_fild05",
-   "median": 5.38,
-   "p90": 17.86
+   "median": 5.42,
+   "p90": 18
   },
   {
    "item": 61299,
@@ -1836,32 +1836,32 @@
    "name": "Cinder Stinger",
    "kind": "exclusive",
    "source": "Cinder Scorpion (L50), 0.10% a kill, farming a2_dun01",
-   "median": 2.03,
-   "p90": 6.74
+   "median": 2.05,
+   "p90": 6.79
   },
   {
    "item": 61303,
    "name": "Hound-Hide Boots",
    "kind": "exclusive",
    "source": "Furnace Hound (L50), 0.10% a kill, farming a2_dun01",
-   "median": 2.54,
-   "p90": 8.43
+   "median": 2.56,
+   "p90": 8.49
   },
   {
    "item": 61304,
    "name": "Djinn's Earring",
    "kind": "exclusive",
    "source": "Sun Djinn (L51), 0.10% a kill, farming a2_dun03",
-   "median": 2.5,
-   "p90": 8.31
+   "median": 2.52,
+   "p90": 8.37
   },
   {
    "item": 61305,
    "name": "Ashscale Guard",
    "kind": "exclusive",
    "source": "Ash Drake (L52), 0.10% a kill, farming a2_dun03",
-   "median": 2.5,
-   "p90": 8.31
+   "median": 2.52,
+   "p90": 8.37
   },
   {
    "item": 61306,
@@ -1884,32 +1884,32 @@
    "name": "Courtier's Ribbon",
    "kind": "exclusive",
    "source": "Sun Courtier (L54), 0.10% a kill, farming a2_dun04",
-   "median": 2.36,
-   "p90": 7.82
+   "median": 2.37,
+   "p90": 7.89
   },
   {
    "item": 61309,
    "name": "Sentinel's Gilded Mail",
    "kind": "exclusive",
    "source": "Gilded Sentinel (L55), 0.10% a kill, farming a2_dun04",
-   "median": 2.36,
-   "p90": 7.82
+   "median": 2.37,
+   "p90": 7.89
   },
   {
    "item": 61310,
    "name": "Royal Funeral Beads",
    "kind": "exclusive",
    "source": "Royal Mummy (L56), 0.10% a kill, farming a2_dun04",
-   "median": 4.71,
-   "p90": 15.65
+   "median": 4.75,
+   "p90": 15.77
   },
   {
    "item": 61311,
    "name": "Snapjaw Knuckles",
    "kind": "exclusive",
    "source": "Gilded Mimic (L54), 0.10% a kill, farming a2_dun04",
-   "median": 3.14,
-   "p90": 10.43
+   "median": 3.17,
+   "p90": 10.52
   },
   {
    "item": 61312,
@@ -2509,7 +2509,7 @@
    "kind": "exclusive",
    "source": "Heath Butcher (L75), 0.10% a kill, farming a4_fild01",
    "median": 5.08,
-   "p90": 16.86
+   "p90": 16.88
   },
   {
    "item": 61388,
@@ -2517,7 +2517,7 @@
    "kind": "exclusive",
    "source": "Grave Robber (L73), 0.10% a kill, farming a4_fild01",
    "median": 5.08,
-   "p90": 16.86
+   "p90": 16.88
   },
   {
    "item": 61389,
@@ -2525,7 +2525,7 @@
    "kind": "exclusive",
    "source": "Hanged Man (L74), 0.10% a kill, farming a4_fild01",
    "median": 6.35,
-   "p90": 21.08
+   "p90": 21.1
   },
   {
    "item": 61390,
@@ -2533,7 +2533,7 @@
    "kind": "exclusive",
    "source": "Lantern Lad (L73), 0.10% a kill, farming a4_fild01",
    "median": 6.35,
-   "p90": 21.08
+   "p90": 21.1
   },
   {
    "item": 61391,
@@ -2541,7 +2541,7 @@
    "kind": "exclusive",
    "source": "Gallows Tree (L74), 0.10% a kill, farming a4_fild01",
    "median": 3.81,
-   "p90": 12.65
+   "p90": 12.66
   },
   {
    "item": 61392,
@@ -2565,23 +2565,23 @@
    "kind": "exclusive",
    "source": "Weeping Widow (L76), 0.10% a kill, farming a4_fild02",
    "median": 5.41,
-   "p90": 17.96
+   "p90": 17.99
   },
   {
    "item": 61395,
    "name": "Riverbed Pendant",
    "kind": "exclusive",
    "source": "River Wraith (L77), 0.10% a kill, farming a4_fild02",
-   "median": 5.79,
-   "p90": 19.25
+   "median": 5.8,
+   "p90": 19.27
   },
   {
    "item": 61396,
    "name": "Willow-Bark Mail",
    "kind": "exclusive",
    "source": "Grief Willow (L75), 0.10% a kill, farming a4_fild02",
-   "median": 5.79,
-   "p90": 19.25
+   "median": 5.8,
+   "p90": 19.27
   },
   {
    "item": 61397,
@@ -2589,15 +2589,15 @@
    "kind": "exclusive",
    "source": "Mire Pilgrim (L76), 0.10% a kill, farming a4_fild02",
    "median": 5.41,
-   "p90": 17.96
+   "p90": 17.99
   },
   {
    "item": 61398,
    "name": "Sorrowing Stiletto",
    "kind": "exclusive",
    "source": "Lady of Sorrows (L78), 0.10% a kill, farming a4_fild02",
-   "median": 27.04,
-   "p90": 89.82
+   "median": 27.07,
+   "p90": 89.93
   },
   {
    "item": 61399,
@@ -2620,40 +2620,40 @@
    "name": "Drowned Man's Boots",
    "kind": "exclusive",
    "source": "Drowned Dead (L78), 0.10% a kill, farming a4_shore",
-   "median": 4.23,
-   "p90": 14.05
+   "median": 4.24,
+   "p90": 14.07
   },
   {
    "item": 61402,
    "name": "Ghoul's Talons",
    "kind": "exclusive",
    "source": "Shore Ghoul (L77), 0.10% a kill, farming a4_shore",
-   "median": 4.76,
-   "p90": 15.81
+   "median": 4.77,
+   "p90": 15.83
   },
   {
    "item": 61403,
    "name": "Keening Rod",
    "kind": "exclusive",
    "source": "Wailing Wife (L78), 0.10% a kill, farming a4_shore",
-   "median": 5.44,
-   "p90": 18.07
+   "median": 5.45,
+   "p90": 18.09
   },
   {
    "item": 61404,
    "name": "Crawler's Carapace",
    "kind": "exclusive",
    "source": "Shellback Crawler (L77), 0.10% a kill, farming a4_shore",
-   "median": 5.44,
-   "p90": 18.07
+   "median": 5.45,
+   "p90": 18.09
   },
   {
    "item": 61405,
    "name": "Salt-Crusted Cloak",
    "kind": "exclusive",
    "source": "Salt Wight (L79), 0.10% a kill, farming a4_shore",
-   "median": 5.44,
-   "p90": 18.07
+   "median": 5.45,
+   "p90": 18.09
   },
   {
    "item": 61406,
@@ -2677,15 +2677,15 @@
    "kind": "exclusive",
    "source": "Charred Monk (L79), 0.10% a kill, farming a4_abbey01",
    "median": 2.98,
-   "p90": 9.9
+   "p90": 9.91
   },
   {
    "item": 61409,
    "name": "Ashen Psalter",
    "kind": "exclusive",
    "source": "Cinder Nun (L78), 0.10% a kill, farming a4_abbey01",
-   "median": 3.72,
-   "p90": 12.37
+   "median": 3.73,
+   "p90": 12.39
   },
   {
    "item": 61410,
@@ -2693,7 +2693,7 @@
    "kind": "exclusive",
    "source": "Flagellant (L80), 0.10% a kill, farming a4_abbey01",
    "median": 3.39,
-   "p90": 11.25
+   "p90": 11.26
   },
   {
    "item": 61411,
@@ -2701,15 +2701,15 @@
    "kind": "exclusive",
    "source": "Soot Gargoyle (L80), 0.10% a kill, farming a4_abbey02",
    "median": 3,
-   "p90": 9.97
+   "p90": 9.98
   },
   {
    "item": 61412,
    "name": "Reliquary Shield",
    "kind": "exclusive",
    "source": "Relic Keeper (L81), 0.10% a kill, farming a4_abbey02",
-   "median": 3.27,
-   "p90": 10.87
+   "median": 3.28,
+   "p90": 10.89
   },
   {
    "item": 61413,
@@ -2732,16 +2732,16 @@
    "name": "Sellsword's Greatblade",
    "kind": "exclusive",
    "source": "Damned Sellsword (L81), 0.10% a kill, farming a4_dun01",
-   "median": 3.27,
-   "p90": 10.87
+   "median": 3.28,
+   "p90": 10.89
   },
   {
    "item": 61416,
    "name": "Gatechain Collar",
    "kind": "exclusive",
    "source": "Gate Hound (L80), 0.10% a kill, farming a4_dun03",
-   "median": 3.72,
-   "p90": 12.37
+   "median": 3.73,
+   "p90": 12.39
   },
   {
    "item": 61417,
@@ -2749,15 +2749,15 @@
    "kind": "exclusive",
    "source": "Hell's Jester (L82), 0.10% a kill, farming a4_dun02",
    "median": 3.31,
-   "p90": 11
+   "p90": 11.01
   },
   {
    "item": 61418,
    "name": "Ash Duelist's Dirk",
    "kind": "exclusive",
    "source": "Ash Duelist (L84), 0.10% a kill, farming a4_dun03",
-   "median": 2.68,
-   "p90": 8.91
+   "median": 2.69,
+   "p90": 8.92
   },
   {
    "item": 61419,
@@ -2788,16 +2788,16 @@
    "name": "Hellfire Horseshoes",
    "kind": "exclusive",
    "source": "Hellfire Mule (L80), 0.10% a kill, farming a4_fire01",
-   "median": 3.27,
-   "p90": 10.87
+   "median": 3.28,
+   "p90": 10.89
   },
   {
    "item": 61423,
    "name": "Bullhorn Lance",
    "kind": "exclusive",
    "source": "Forge Bull (L81), 0.10% a kill, farming a4_fire01",
-   "median": 3.27,
-   "p90": 10.87
+   "median": 3.28,
+   "p90": 10.89
   },
   {
    "item": 61424,
@@ -2805,7 +2805,7 @@
    "kind": "exclusive",
    "source": "Slag Construct (L82), 0.10% a kill, farming a4_fire02",
    "median": 3.2,
-   "p90": 10.62
+   "p90": 10.64
   },
   {
    "item": 61425,
@@ -2813,7 +2813,7 @@
    "kind": "exclusive",
    "source": "Magma Sprite (L81), 0.10% a kill, farming a4_fire02",
    "median": 3.52,
-   "p90": 11.69
+   "p90": 11.7
   },
   {
    "item": 61426,
@@ -2836,24 +2836,24 @@
    "name": "Matron's Jet Brooch",
    "kind": "exclusive",
    "source": "Wailing Matron (L85), 0.10% a kill, farming a4_dun04",
-   "median": 2.92,
-   "p90": 9.72
+   "median": 2.93,
+   "p90": 9.73
   },
   {
    "item": 61429,
    "name": "Throne Guard's Saber",
    "kind": "exclusive",
    "source": "Throne Guard (L85), 0.10% a kill, farming a4_dun04",
-   "median": 2.92,
-   "p90": 9.72
+   "median": 2.93,
+   "p90": 9.73
   },
   {
    "item": 61430,
    "name": "Griefwoven Mantle",
    "kind": "exclusive",
    "source": "Grief Shade (L84), 0.10% a kill, farming a4_dun04",
-   "median": 2.92,
-   "p90": 9.72
+   "median": 2.93,
+   "p90": 9.73
   },
   {
    "item": 61431,
@@ -3675,31 +3675,31 @@
  "marks": [
   {
    "band": "act1",
-   "perHour": 18.41,
+   "perHour": 18.16,
    "chase": {
     "price": 225,
-    "hours": 16.78
+    "hours": 17.1
    },
    "sources": {
-    "shards": 5.91,
-    "bestiary": 6.12,
-    "album": 3.29,
-    "collection": 1.75,
+    "shards": 5.8,
+    "bestiary": 6.05,
+    "album": 3.26,
+    "collection": 1.72,
     "bounties": 1.33
    }
   },
   {
    "band": "act2",
-   "perHour": 18.06,
+   "perHour": 17.98,
    "chase": {
     "price": 325,
-    "hours": 24.89
+    "hours": 25.03
    },
    "sources": {
-    "shards": 6.53,
+    "shards": 6.48,
     "bestiary": 5.4,
-    "album": 2.29,
-    "collection": 1.43,
+    "album": 2.27,
+    "collection": 1.42,
     "bounties": 2.41
    }
   },
@@ -3720,10 +3720,10 @@
   },
   {
    "band": "act4",
-   "perHour": 18.51,
+   "perHour": 18.5,
    "chase": {
     "price": 475,
-    "hours": 35.17
+    "hours": 35.19
    },
    "sources": {
     "shards": 6.28,
@@ -3801,9 +3801,9 @@
    "name": "Rough Tempering Stone",
    "dropChance": 0.32,
    "sources": "monsters, act instance chests, the Refiner for 8 Shard Dust",
-   "incomePerHour": 3.067909454061252,
+   "incomePerHour": 3.011764705882353,
    "needPerHour": 2.5,
-   "ratio": 1.23,
+   "ratio": 1.2,
    "dust": 8
   },
   {
@@ -3812,53 +3812,20 @@
    "name": "Tempering Stone",
    "dropChance": 0.27999999999999997,
    "sources": "monsters, act instance chests, the Refiner for 15 Shard Dust",
-   "incomePerHour": 2.684420772303595,
-   "needPerHour": 2.16375,
-   "ratio": 1.24,
+   "incomePerHour": 2.635294117647059,
+   "needPerHour": 2.16075,
+   "ratio": 1.22,
    "dust": 15
-  },
-  {
-   "band": "act1",
-   "item": 60053,
-   "name": "Fine Tempering Stone",
-   "dropChance": 0.44,
-   "sources": "monsters, act instance chests, the Refiner for 25 Shard Dust",
-   "incomePerHour": 4.218375499334221,
-   "needPerHour": 3.284375,
-   "ratio": 1.28,
-   "dust": 25
-  },
-  {
-   "band": "act1",
-   "item": 60054,
-   "name": "Flawless Tempering Stone",
-   "dropChance": 0.32,
-   "sources": "monsters, act instance chests, the Refiner for 40 Shard Dust",
-   "incomePerHour": 3.067909454061252,
-   "needPerHour": 2.399,
-   "ratio": 1.28,
-   "dust": 40
-  },
-  {
-   "band": "act1",
-   "item": 60055,
-   "name": "Divine Tempering Stone",
-   "dropChance": 0.5,
-   "sources": "monsters, act instance chests, the Refiner for 60 Shard Dust",
-   "incomePerHour": 4.793608521970706,
-   "needPerHour": 3.790625,
-   "ratio": 1.26,
-   "dust": 60
   },
   {
    "band": "act1",
    "item": 60056,
    "name": "Warding Seal",
-   "dropChance": 0.18,
+   "dropChance": 0.06,
    "sources": "monsters (far more from elites, mini-bosses and MVPs), act instance chests, the Refiner for 150 Shard Dust",
-   "incomePerHour": 1.7256990679094542,
-   "needPerHour": 1.287,
-   "ratio": 1.34,
+   "incomePerHour": 0.5647058823529411,
+   "needPerHour": 0,
+   "ratio": null,
    "dust": 150
   },
   {
@@ -3867,7 +3834,7 @@
    "name": "Shard Dust",
    "dropChance": 0,
    "sources": "salvaging gear drops, instance and Map Star chests, Venture payouts",
-   "incomePerHour": 128.85219707057257,
+   "incomePerHour": 126.49411764705884,
    "needPerHour": 0,
    "ratio": null
   },
@@ -3877,9 +3844,9 @@
    "name": "Rough Tempering Stone",
    "dropChance": 0.32,
    "sources": "monsters, act instance chests, the Refiner for 8 Shard Dust",
-   "incomePerHour": 3.0597609561752988,
+   "incomePerHour": 3.0355731225296445,
    "needPerHour": 2.5,
-   "ratio": 1.22,
+   "ratio": 1.21,
    "dust": 8
   },
   {
@@ -3888,53 +3855,20 @@
    "name": "Tempering Stone",
    "dropChance": 0.27999999999999997,
    "sources": "monsters, act instance chests, the Refiner for 15 Shard Dust",
-   "incomePerHour": 2.6772908366533863,
-   "needPerHour": 2.16375,
-   "ratio": 1.24,
+   "incomePerHour": 2.656126482213439,
+   "needPerHour": 2.16075,
+   "ratio": 1.23,
    "dust": 15
-  },
-  {
-   "band": "act2",
-   "item": 60053,
-   "name": "Fine Tempering Stone",
-   "dropChance": 0.44,
-   "sources": "monsters, act instance chests, the Refiner for 25 Shard Dust",
-   "incomePerHour": 4.207171314741036,
-   "needPerHour": 3.284375,
-   "ratio": 1.28,
-   "dust": 25
-  },
-  {
-   "band": "act2",
-   "item": 60054,
-   "name": "Flawless Tempering Stone",
-   "dropChance": 0.32,
-   "sources": "monsters, act instance chests, the Refiner for 40 Shard Dust",
-   "incomePerHour": 3.0597609561752988,
-   "needPerHour": 2.399,
-   "ratio": 1.28,
-   "dust": 40
-  },
-  {
-   "band": "act2",
-   "item": 60055,
-   "name": "Divine Tempering Stone",
-   "dropChance": 0.5,
-   "sources": "monsters, act instance chests, the Refiner for 60 Shard Dust",
-   "incomePerHour": 4.780876494023905,
-   "needPerHour": 3.790625,
-   "ratio": 1.26,
-   "dust": 60
   },
   {
    "band": "act2",
    "item": 60056,
    "name": "Warding Seal",
-   "dropChance": 0.18,
+   "dropChance": 0.06,
    "sources": "monsters (far more from elites, mini-bosses and MVPs), act instance chests, the Refiner for 150 Shard Dust",
-   "incomePerHour": 1.7211155378486054,
-   "needPerHour": 1.287,
-   "ratio": 1.34,
+   "incomePerHour": 0.5691699604743082,
+   "needPerHour": 0,
+   "ratio": null,
    "dust": 150
   },
   {
@@ -3943,7 +3877,7 @@
    "name": "Shard Dust",
    "dropChance": 0,
    "sources": "salvaging gear drops, instance and Map Star chests, Venture payouts",
-   "incomePerHour": 192.76494023904385,
+   "incomePerHour": 191.2411067193676,
    "needPerHour": 0,
    "ratio": null
   },
@@ -3965,8 +3899,8 @@
    "dropChance": 0.3,
    "sources": "monsters, act instance chests, the Refiner for 15 Shard Dust",
    "incomePerHour": 2.7,
-   "needPerHour": 2.16375,
-   "ratio": 1.25,
+   "needPerHour": 2.147625,
+   "ratio": 1.26,
    "dust": 15
   },
   {
@@ -3976,41 +3910,19 @@
    "dropChance": 0.47000000000000003,
    "sources": "monsters, act instance chests, the Refiner for 25 Shard Dust",
    "incomePerHour": 4.23,
-   "needPerHour": 3.284375,
-   "ratio": 1.29,
-   "dust": 25
-  },
-  {
-   "band": "act3",
-   "item": 60054,
-   "name": "Flawless Tempering Stone",
-   "dropChance": 0.35000000000000003,
-   "sources": "monsters, act instance chests, the Refiner for 40 Shard Dust",
-   "incomePerHour": 3.15,
-   "needPerHour": 2.399,
-   "ratio": 1.31,
-   "dust": 40
-  },
-  {
-   "band": "act3",
-   "item": 60055,
-   "name": "Divine Tempering Stone",
-   "dropChance": 0.54,
-   "sources": "monsters, act instance chests, the Refiner for 60 Shard Dust",
-   "incomePerHour": 4.86,
-   "needPerHour": 3.790625,
+   "needPerHour": 3.315125,
    "ratio": 1.28,
-   "dust": 60
+   "dust": 25
   },
   {
    "band": "act3",
    "item": 60056,
    "name": "Warding Seal",
-   "dropChance": 0.19,
+   "dropChance": 0.06,
    "sources": "monsters (far more from elites, mini-bosses and MVPs), act instance chests, the Refiner for 150 Shard Dust",
-   "incomePerHour": 1.71,
-   "needPerHour": 1.287,
-   "ratio": 1.33,
+   "incomePerHour": 0.5399999999999999,
+   "needPerHour": 0.434625,
+   "ratio": 1.24,
    "dust": 150
   },
   {
@@ -4029,7 +3941,7 @@
    "name": "Rough Tempering Stone",
    "dropChance": 0.38,
    "sources": "monsters, act instance chests, the Refiner for 8 Shard Dust",
-   "incomePerHour": 3.1813953488372095,
+   "incomePerHour": 3.1777003484320563,
    "needPerHour": 2.5,
    "ratio": 1.27,
    "dust": 8
@@ -4040,9 +3952,9 @@
    "name": "Tempering Stone",
    "dropChance": 0.33,
    "sources": "monsters, act instance chests, the Refiner for 15 Shard Dust",
-   "incomePerHour": 2.762790697674419,
-   "needPerHour": 2.16375,
-   "ratio": 1.28,
+   "incomePerHour": 2.7595818815331015,
+   "needPerHour": 2.129,
+   "ratio": 1.3,
    "dust": 15
   },
   {
@@ -4051,9 +3963,9 @@
    "name": "Fine Tempering Stone",
    "dropChance": 0.52,
    "sources": "monsters, act instance chests, the Refiner for 25 Shard Dust",
-   "incomePerHour": 4.3534883720930235,
-   "needPerHour": 3.284375,
-   "ratio": 1.33,
+   "incomePerHour": 4.34843205574913,
+   "needPerHour": 3.348125,
+   "ratio": 1.3,
    "dust": 25
   },
   {
@@ -4062,31 +3974,20 @@
    "name": "Flawless Tempering Stone",
    "dropChance": 0.38,
    "sources": "monsters, act instance chests, the Refiner for 40 Shard Dust",
-   "incomePerHour": 3.1813953488372095,
-   "needPerHour": 2.399,
-   "ratio": 1.33,
+   "incomePerHour": 3.1777003484320563,
+   "needPerHour": 2.4745,
+   "ratio": 1.28,
    "dust": 40
-  },
-  {
-   "band": "act4",
-   "item": 60055,
-   "name": "Divine Tempering Stone",
-   "dropChance": 0.6,
-   "sources": "monsters, act instance chests, the Refiner for 60 Shard Dust",
-   "incomePerHour": 5.023255813953489,
-   "needPerHour": 3.790625,
-   "ratio": 1.33,
-   "dust": 60
   },
   {
    "band": "act4",
    "item": 60056,
    "name": "Warding Seal",
-   "dropChance": 0.21,
+   "dropChance": 0.12,
    "sources": "monsters (far more from elites, mini-bosses and MVPs), act instance chests, the Refiner for 150 Shard Dust",
-   "incomePerHour": 1.758139534883721,
-   "needPerHour": 1.287,
-   "ratio": 1.37,
+   "incomePerHour": 1.0034843205574913,
+   "needPerHour": 0.814,
+   "ratio": 1.23,
    "dust": 150
   },
   {
@@ -4095,7 +3996,7 @@
    "name": "Shard Dust",
    "dropChance": 0,
    "sources": "salvaging gear drops, instance and Map Star chests, Venture payouts",
-   "incomePerHour": 225.04186046511632,
+   "incomePerHour": 224.78048780487808,
    "needPerHour": 0,
    "ratio": null
   },

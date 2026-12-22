@@ -52,7 +52,7 @@ const crafting = loadCrafting();
 /**
  * Assumptions the benchmark builds rest on, each a decision under PROGRESSION.md's rules (the release note lists
  * them): affixes per gear piece at the median of their tier's range, the account layer's share as a % of DPS and EHP,
- * and the refine level of every piece.
+ * and the highest refine level of any piece (bandRefine gives each band's).
  */
 export const ASSUMPTIONS = { affixesPerPiece: 2, accountLayer: { fresh: 10, invested: 10, capped: ACCOUNT_CAP },
   refine: 10 };
@@ -672,6 +672,21 @@ export function capBuild(game: Game, build: Build, skill: string | undefined, ca
   return { ...build, caps, extra: [...(build.extra ?? []), ...raised] };
 }
 
+/** The index into loot.txt's MaterialLevel arrays for a band: 0 to 4 for the acts, then one for each later band. */
+export const materialBand = (game: Game, band: Band): number => (game.data.loot.settings.MaterialLevel as number[])
+  .findLastIndex((from) => (game.monster(band.reference).level ?? 1) >= from);
+
+/**
+ * The refine level a band's gear reaches on the Tempering Stones its reference monster drops: loot.txt drops each stone
+ * from its level in MaterialLevel on (#205), so +6 in Acts 1 and 2 (Act 1's last monsters are past the plain stone's
+ * level), +8 in Act 3, +9 in Act 4 and ASSUMPTIONS.refine from Act 5.
+ */
+export function bandRefine(game: Game, band: Band): number {
+  const at = materialBand(game, band);
+  return (game.data.loot.refiner.StoneTier as number[])
+    .findLastIndex((tier, level) => level <= ASSUMPTIONS.refine && tier <= at);
+}
+
 /** The gear step a band's invested build has re-forged its gear to: one for each third-class band, in order. */
 export const bandStep = (band: Band): number | undefined =>
   band.classes === "third" ? 1 + BANDS.filter((b) => b.classes === "third").indexOf(band) : undefined;
@@ -693,11 +708,11 @@ export function bandBenchmarks(game: Game, band: Band): Benchmark[] {
   const out: Benchmark[] = [];
   for (const kit of KITS[band.classes]) {
     if (!game.jobIds[kit.job.toUpperCase()]) continue;
-    const invested = outfit(game, bareBuild(game, kit, band.maxLevel, ASSUMPTIONS.refine, bandStep(band)), kit, band,
-      mix);
+    const invested = outfit(game, bareBuild(game, kit, band.maxLevel, bandRefine(game, band), bandStep(band)), kit,
+      band, mix);
     const freshGear = previous
-      ? outfit(game, bareBuild(game, kit, previous.maxLevel, ASSUMPTIONS.refine, bandStep(previous)), kit, previous,
-        fieldMix(game, game.monster(previous.reference))).equipment
+      ? outfit(game, bareBuild(game, kit, previous.maxLevel, bandRefine(game, previous), bandStep(previous)), kit,
+        previous, fieldMix(game, game.monster(previous.reference))).equipment
       : bareBuild(game, kit, freshLevel, 0).equipment;
     const fresh = { ...bareBuild(game, kit, freshLevel, 0), equipment: freshGear };
     out.push({ band: band.key, job: kit.job, kind: "invested", build: invested,

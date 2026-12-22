@@ -70,9 +70,10 @@ Goals 2, 3 and 6 are measured against three benchmark builds, one set for each c
   area: Emberfall, the Glassfall, the Tidefall and every later one.
 - **Fresh build:** a character entering the band, wearing the previous band's invested gear and nothing from this band.
 - **Invested build:** what the pace simulation gives a median player after about 20 hours in the band, using every
-  system. That means median rolls; the best unique that exists for its main skill (none if there isn't one yet);
-  weapon and armor at +10, or the level carried over by re-forging if higher; the band's farmable card sets; and the
-  expected Paragon and account layer.
+  system. That means median rolls; the best unique that exists for its main skill (none if there isn't one yet); weapon
+  and armor at the highest level the band's own Tempering Stones reach (+6 in Acts 1 and 2, as Act 1's last monsters
+  drop the plain stone, +8 in Act 3, +9 in Act 4 and +10 from Act 5 on), or the level carried over by re-forging if
+  higher; the band's farmable card sets; and the expected Paragon and account layer.
 - **Capped build:** every layer at the band's cap. This is the ceiling, not a target.
 - **Chase item:** an item the invested build counts on (the unique for a class's main skill), an instance exclusive, or
   a mythic. Random field drops aren't chase items.

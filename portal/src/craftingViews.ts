@@ -139,8 +139,9 @@ function supplyCard(db: Database) {
   const items = [...new Set(rows.map((row) => row.item))];
   const bands = BANDS.filter((band) => rows.some((row) => row.band === band.key));
   return html`<div class="card"><h2>Where refining materials come from</h2>
-    <p>Any monster that gives experience can drop any Tempering Stone from Rough to Divine, or a Warding Seal, and the
-      monsters of Emberfall, Glassfall and Tidefall drop their own area's stone too. The table estimates how many an hour of
+    <p>Monsters that give experience drop Warding Seals and the Tempering Stones up to the one for their level, or all
+      five once you've beaten the Valkyrie Queen. The monsters of Emberfall, Glassfall and Tidefall drop their own
+      area's stone too. The table estimates how many an hour of
       fighting each area's ordinary monsters gives a character with typical gear for it, without any Item Find. Act
       instance chests can also hold Warding Seals, the act's own stone and the one below it. Mini-bosses and MVPs drop
       Warding Seals and the Emberfall, Glassfall and Tidefall stones far more often, and elites drop more Warding Seals.</p>

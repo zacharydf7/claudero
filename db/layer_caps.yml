@@ -20,7 +20,7 @@ Body:
     Class: 30
     Skill: 235
     AtkRate: 40
-    Range: 75
+    Range: 85
     CritDamage: 60
     MagicRace: 60
     MagicSize: 40
@@ -45,11 +45,11 @@ Body:
     Class: 30
     Skill: 235
     AtkRate: 40
-    Range: 75
+    Range: 85
     CritDamage: 60
-    MagicRace: 65
-    MagicSize: 125
-    MagicElement: 65
+    MagicRace: 60
+    MagicSize: 95
+    MagicElement: 40
     MagicClass: 30
     MagicSkillElement: 125
     MatkRate: 40
@@ -70,11 +70,11 @@ Body:
     Class: 30
     Skill: 235
     AtkRate: 40
-    Range: 75
+    Range: 85
     CritDamage: 60
-    MagicRace: 65
-    MagicSize: 125
-    MagicElement: 65
+    MagicRace: 60
+    MagicSize: 120
+    MagicElement: 40
     MagicClass: 30
     MagicSkillElement: 125
     MatkRate: 40
@@ -97,8 +97,8 @@ Body:
     AtkRate: 40
     Range: 90
     CritDamage: 60
-    MagicRace: 65
-    MagicSize: 125
+    MagicRace: 60
+    MagicSize: 120
     MagicElement: 80
     MagicClass: 30
     MagicSkillElement: 160
@@ -123,7 +123,7 @@ Body:
     Range: 110
     CritDamage: 60
     MagicRace: 165
-    MagicSize: 125
+    MagicSize: 120
     MagicElement: 80
     MagicClass: 30
     MagicSkillElement: 165

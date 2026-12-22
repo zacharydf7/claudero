@@ -528,13 +528,15 @@ def loot(tables):
             odds = chance(scalar('BandStoneChance') * rates[band] // 100)
             tables.sources[stone].append(row('Monsters', 'Any map', note=f'{odds} from {levels(from_levels[band], high)}; far '
                                              'more from mini-bosses and MVPs'))
-    for item, odds, rates in [*((stone, odds, rates) for stone, odds in zip(array(body, 'RefineStones'),
-                                                                            array(body, 'RefineStoneChance'))),
-                              (scalar('SealItem'), scalar('SealChance'), seal_rates)]:
-        more = '; far more from elites and bosses' if item == scalar('SealItem') else ''
-        tables.sources[item].append(row('Monsters', 'Any map', note=f'{chance(odds * min(rates) // 100)} to '
-                                        f'{chance(odds * max(rates) // 100)} from any monster, depending on its '
-                                        f'level{more}'))
+    for i, (stone, odds) in enumerate(zip(array(body, 'RefineStones'), array(body, 'RefineStoneChance'))):
+        after = '; from any monster once you have beaten the Valkyrie Queen' if i else ''
+        tables.sources[stone].append(row('Monsters', 'Any map', note=f'{chance(odds * min(rates[i:]) // 100)} to '
+                                         f'{chance(odds * max(rates) // 100)} from {levels(from_levels[i], 999)}, '
+                                         f"depending on the monster's level{after}"))
+    odds = scalar('SealChance')
+    low, high = chance(odds * min(seal_rates) // 100), chance(odds * max(seal_rates) // 100)
+    tables.sources[scalar('SealItem')].append(row('Monsters', 'Any map', note=f'{low} to {high} from any monster, '
+                                                  'depending on its level; far more from elites and bosses'))
     shown = [name for *_, name in waystones.CATALYSTS]
     for name, item in zip(shown, sum(catalysts(), [])):
         tables.sources[item].append(row('Monsters', 'Any map', note=f'{chance(scalar("CatalystChance"))} from any '

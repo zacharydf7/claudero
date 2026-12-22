@@ -417,12 +417,15 @@ S_Roll:
 		}
 	}
 
-	// Refine materials (refiner.txt): every act's Tempering Stones, the level's band's own past Act 5, and Warding
-	// Seals, the last two far more often from mini-bosses and MVPs. Item Find and elites' drop rates raise them all.
+	// Refine materials (refiner.txt): the acts' Tempering Stones, each from its level in .MaterialLevel up (or from every
+	// monster once the character has beaten the Valkyrie Queen, quest 90404), the level's band's own past Act 5, and
+	// Warding Seals, the last two far more often from mini-bosses and MVPs. Item Find and elites' drop rates raise them
+	// all.
 	.@band = getarraysize(.MaterialLevel) - 1;
 	while (.@band > 0 && .@level < .MaterialLevel[.@band])
 		.@band--;
-	for (.@i = 0; .@i < getarraysize(.RefineStones); .@i++) {
+	.@stones = checkquest(90404) == 2 ? getarraysize(.RefineStones) : .@band + 1;
+	for (.@i = 0; .@i < getarraysize(.RefineStones) && .@i < .@stones; .@i++) {
 		.@chance = .RefineStoneChance[.@i] * .MaterialRate[.@band] / 100;
 		if (rand(10000) < .@chance * .@findboost / 100)
 			makeitem .RefineStones[.@i], 1, "this", .@x, .@y, true, .@owner, .@chance;
@@ -525,20 +528,22 @@ OnInit:
 	setarray .SupplyMaxLevel,    40,    70,   999,    40,    70,   999, 999, 999, 999,   999,   999,   999,   999,   999,   999,   999;
 	setarray .SupplyChance,    2500,  2000,  1600,  1200,  1000,   800, 300, 100, 600,   100,    40,    15,    30,     5,     3,    25;	// out of 10000
 
-	// Rough, plain, Fine, Flawless and Divine Tempering Stones (refiner.txt) and Warding Seals, with chances out of
-	// 10000 from any ordinary monster. They're set by the supply rule (PROGRESSION.md, Upgrade materials): an hour of
-	// kills gives 1 to 1.5 times what taking five pieces to +10 in 20 hours uses and, in the third-class bands, what
-	// taking one to +15 in 10 hours and on to +20 in 30 more uses, in the band's own stone (.BandStones), which
-	// re-forging seven pieces (crafting.txt) also takes, and more seals (.SealRate). Kills take longer in later bands, so
-	// from each monster level in .MaterialLevel the chances are .MaterialRate percent. portal/test/calc.test.ts checks
-	// the rule.
+	// Rough, plain, Fine, Flawless and Divine Tempering Stones (refiner.txt), one for each act from Act 1 to Act 5,
+	// each from the monsters of its level in .MaterialLevel and up, and Warding Seals from any, with chances out of 10000.
+	// They're set by the supply rule (PROGRESSION.md, Upgrade materials): an hour of kills gives 1 to 1.5 times what
+	// taking five pieces to the act's refine level (+6, +6, +8, +9, then +10 from Act 5) in 20 hours uses and, in the
+	// third-class bands, what taking one to +15 in 10 hours and on to +20 in 30 more uses, in the band's own stone
+	// (.BandStones), which re-forging seven pieces (crafting.txt) also takes, and more seals. Kills take longer in later
+	// bands, so from each monster level in .MaterialLevel the chances are .MaterialRate percent, and the seals'
+	// .SealRate percent: few before Act 5, whose refine levels use few seals.
+	// portal/test/calc.test.ts checks the rule.
 	setarray .RefineStones,      60051, 60052, 60053, 60054, 60055;
 	setarray .RefineStoneChance,    31,    27,    42,    31,    48;
 	.SealItem = 60056;
 	.SealChance = 17;
 	setarray .MaterialLevel,   1,  33,  57,  73,  87,   105,   112,   125;
 	setarray .MaterialRate,  100, 106, 114, 125, 133,   118,   122,   122;
-	setarray .SealRate,      100, 106, 114, 125, 133,   211,   217,   217;
+	setarray .SealRate,       36,  36,  36,  72, 133,   211,   217,   217;
 	setarray .BandStones,      0,   0,   0,   0,   0, 60420, 60421, 60422;
 	.BandStoneChance = 60;
 	.BandStoneBossChance = 1000;

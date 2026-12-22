@@ -2,7 +2,8 @@
 // each upgrade material's income compares with what the pace targets consume. Kill speed comes from the benchmark
 // builds; drop chances, spawns, prices and refine costs come from game.json. PACE lists the assumptions it adds.
 
-import { BANDS, type Band, bandStep, type Benchmark, canWear, RARE_DELAY_MS, readJson } from "./benchmark.ts";
+import { BANDS, type Band, bandRefine, bandStep, type Benchmark, canWear, materialBand, RARE_DELAY_MS, readJson }
+  from "./benchmark.ts";
 import type { Game, MonsterData } from "./game.ts";
 import { relicClears, relicHours, type RelicInstance } from "../relics.ts";
 import { runMinutes, type Runs } from "./runs.ts";
@@ -14,9 +15,12 @@ export const PACE = {
   rareSearchSeconds: 60,
   /** Monte Carlo trials for each drop with bad-luck protection. */
   trials: 2000,
-  /** Hours in a band that the invested build stands for, in which it takes its gear to +10. */
+  /** Hours in a band that the invested build stands for, in which it takes its gear to the band's refine level. */
   bandHours: 20,
-  /** Gear the invested build refines to +10 in each band: weapon, body armor, garment, shoes and headgear. */
+  /**
+   * Gear the invested build refines to the band's refine level (bandRefine): weapon, body armor, garment, shoes and
+   * headgear.
+   */
   refinedPieces: 5,
   /** Gear the invested build re-forges in each third-class band: the refined pieces and two accessories. */
   reforgedPieces: 7,
@@ -406,10 +410,6 @@ export function refineTimes(game: Game, materials: MaterialRow[]): (Times & { ba
   });
 }
 
-/** The index into loot.txt's MaterialLevel arrays for a band. */
-const materialBand = (game: Game, band: Band) => setting(game, "MaterialLevel")
-  .findLastIndex((from) => (game.monster(band.reference).level ?? 1) >= from);
-
 /** The band's own Tempering Stone, or 0 in the acts. */
 const bandStone = (game: Game, band: Band) => setting(game, "BandStones")[materialBand(game, band)];
 
@@ -426,17 +426,17 @@ function expectedBonuses(game: Game): number {
 }
 
 /**
- * Each upgrade material's income in a band against what the pace targets consume: the invested build's gear to +10 in
- * PACE.bandHours and, in the third-class bands, its gear re-forged (PACE.reforgedPieces) and one item through
- * PACE.refineStretches at the same time. Income counts
- * ordinary monsters only; the other sources are listed, not counted.
+ * Each upgrade material's income in a band against what the pace targets consume: the invested build's gear to the
+ * band's refine level (bandRefine) in PACE.bandHours and, in the third-class bands, its gear re-forged
+ * (PACE.reforgedPieces) and one item through PACE.refineStretches at the same time. Each monster drops only the
+ * Tempering Stones up to the one for its level (loot.txt's MaterialLevel). Income counts ordinary monsters only; the
+ * other sources are listed, not counted.
  * Shard Dust has no need of its own: it's what spare materials turn into and what buys the ones that don't drop.
  */
 export function materialRows(game: Game, benchmarks: Benchmark[]): MaterialRow[] {
   const refiner = game.data.loot.refiner;
   const stoneIds = refiner.Stones as number[];
   const dustPrice = [...refiner.DustPrice as number[], refiner.SealDust as number];
-  const need = refineNeed(game, 0, 10);
   const stretches = PACE.refineStretches.map(({ from, to, hours }) => ({ ...refineNeed(game, from, to), hours }));
   const names = game.data.loot.names;
   const rows: MaterialRow[] = [];
@@ -453,8 +453,9 @@ export function materialRows(game: Game, benchmarks: Benchmark[]): MaterialRow[]
         sources: `${sources}, the Refiner for ${dust} Shard Dust`,
         incomePerHour: chance * kills, needPerHour: want, ratio: chance * kills / want, dust });
     };
+    const need = refineNeed(game, 0, bandRefine(game, band));
     const share = PACE.refinedPieces / PACE.bandHours;
-    setting(game, "RefineStones").forEach((item, tier) =>
+    setting(game, "RefineStones").slice(0, at + 1).forEach((item, tier) =>
       add(item, setting(game, "RefineStoneChance")[tier], rate, need.stones[tier] * share, "monsters, act instance chests"));
     const own = bandStone(game, band);
     const past = (of: (cost: RefineCost) => number) => own ? Math.max(...stretches.map((s) => of(s) / s.hours)) : 0;
