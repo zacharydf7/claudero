@@ -17,7 +17,7 @@ function	script	F_StarData	{
 	$@StarMobs$[1] = " 31131 31132 31135 31140 31137 31139 ";
 	$@StarBosses$[1] = " 31142 ";
 	$@StarChests[1] = 1;
-	setarray $@StarSpotX[8], 59, 362, 174, 221; setarray $@StarSpotY[8], 147, 27, 325, 97; $@StarSpots[2] = 4;
+	setarray $@StarSpotX[8], 52, 362, 174, 260; setarray $@StarSpotY[8], 139, 27, 325, 149; $@StarSpots[2] = 4;
 	$@StarMaps$[2] = "a1_den"; $@StarNames$[2] = "Rotwood Den";
 	$@StarRegion[2] = 1; $@StarHunt[2] = 500; $@StarTier[2] = 1;
 	$@StarMobs$[2] = " 31143 31144 31145 31146 31147 31148 31149 ";
@@ -27,7 +27,7 @@ function	script	F_StarData	{
 	setarray $@StarSpotX[20], 145, 169, 185; setarray $@StarSpotY[20], 42, 52, 32; $@StarSpots[5] = 3;
 	$@StarMaps$[3] = "a1_fild03"; $@StarNames$[3] = "Wolfrun Hills";
 	$@StarRegion[3] = 1; $@StarHunt[3] = 500; $@StarTier[3] = 1;
-	$@StarMobs$[3] = " 31153 31157 31158 31154 31159 ";
+	$@StarMobs$[3] = " 31153 31157 31551 31158 31154 31159 ";
 	$@StarBosses$[3] = " 31002 ";
 	$@StarChests[3] = 1;
 	setarray $@StarSpotX[24], 246, 166, 62, 126; setarray $@StarSpotY[24], 116, 357, 198, 75; $@StarSpots[6] = 4;
@@ -455,7 +455,7 @@ function	script	F_StarData	{
 }
 
 a1_fild01,214,306,0	duplicate(StarChest)	Treasure Chest#a1_fild01_0	1324,8,8
-a1_fild02,59,147,0	duplicate(StarChest)	Treasure Chest#a1_fild02_0	1324,8,8
+a1_fild02,52,139,0	duplicate(StarChest)	Treasure Chest#a1_fild02_0	1324,8,8
 a1_den,167,16,0	duplicate(StarChest)	Treasure Chest#a1_den_0	1324,8,8
 a1_den,145,42,0	duplicate(StarChest)	Treasure Chest#a1_den_1	1324,8,8
 a1_fild03,246,116,0	duplicate(StarChest)	Treasure Chest#a1_fild03_0	1324,8,8

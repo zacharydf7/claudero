@@ -456,30 +456,30 @@ to the next, so a new player always knows where to go and never has to look up a
   from the Carrion Flies, the Amber Charm from the Amber Egg Sac, the Foreman's Axe from the Delver Foreman and the
   Brood Queen's Carapace from the Brood Queen.
 - Wolfrun Hills (levels 20 to 26), the rocky hills past the Rotwood Den, is the hills of wolves and poachers (#202,
-  npc/custom/wolfrun_hills.txt). Each kind keeps to its own part of the hills, about 215 in all: Hill Wolves on the
-  western slopes and in the middle, coming to the aid of their own kind; Crag Condors on the northern crags and the
-  eastern ridge, leaping back after they strike; Poachers at their camp in the south-east and along the trails,
-  setting snares and running for camp when they're losing; Cave Bears in the southern bowl, stunning; and the slow
-  Cairn Golems, old waymarkers that woke, among the western cairns, shrugging off every status. Every elite is an
-  Alpha: it calls two of its kind when it first fights, lifts the attack of the monsters around it by 10% while it
-  lives, and drops three Hill Wolf Fangs. Two rare monsters respawn slowly: the Poacher Chief, who drugs his prey to
-  sleep, blows his horn for three Poachers and throws nets that pin whoever stands where they land, and Old
-  Greyback, a grizzly that rears up before a roar that stuns everyone near it and calls two Cave Bears at half HP.
-  The hills' boss, the Pack Leader, is the old matriarch driven mad by a poacher's arrowhead. She comes to the
-  Howling Crown, a ring of standing stones in the north-east, every 15 to 20 minutes, pounces a second after she
-  crouches and howls for wolves; at 65% HP she leaps to a ledge out of reach and sends three waves of stronger
-  wolves, and below 30% she fights faster and her bites bleed. Each character beats her once to decide her fate:
-  Mercy gives the Moonfang Pendant, Bounty the Pack Leader's Mantle. Every three hours, at half past one, four, seven
-  and ten, a Moonrise Hunt brings 20 more Poachers, two running packs of eight wolves, pup cages and snare lines for
-  Moon Tokens, and 20% more base EXP and drops for 20 minutes. Each player gets a moment every 4 to 7 minutes: a
-  howl, a trapped pup, a hidden snare, a warm cairn stone or a passing shepherd. The ranger captain's Wolfrun Hunt
-  (seven tasks) ends with the Pack Leader, the Quartermaster makes eight pieces of gear from the hills' materials and
-  trades Moon Tokens, and there are six side quests. The regular and rare monsters each have a card of their own,
-  and the Pack Leader has hers. The hills' monsters drop Cairn Shards, Bear Sinew, Crag Plumes, Hill Wolf Fangs and
-  Snare Wire; Arrow Crafting turns the first three into Steel, Stun and Sharp Arrows. Six uniques drop only there:
-  the Forest Hunter's Recurve from the Hill Wolves, the Waymarker Buckler from the Cairn Golems, the Updraft Mantle
-  from the Crag Condors, the Poacher's Skinner from the Poacher Chief, the Greyback Hide from Old Greyback and Ulle's
-  Cap from the Pack Leader.
+  npc/custom/wolfrun_hills.txt). Hill Wolves, which come to the aid of their own kind, roam everywhere but the outpost,
+  thickest on the western slopes. The rest keep to their own part of the hills and take 10 to 25 seconds to come back:
+  Crag Condors on the northern crags and the eastern ridge, leaping back after they strike; Poachers, the hills' only
+  archers, at their camp in the south-east, running when they're losing, among twice as many Poacher Trappers, who take
+  a second to slash and lose the slash if they're hit; Cave Bears in the southern bowl, stunning; and the slow Cairn
+  Golems, old waymarkers that woke, among the western cairns, shrugging off every status. Every elite is an Alpha: it
+  calls two of its kind (an Alpha Poacher calls Trappers) when it first fights, lifts the attack of the monsters around
+  it by 10% while it lives, and drops three Hill Wolf Fangs. Two rare monsters respawn slowly: the Poacher Chief, who
+  drugs his prey to sleep, blows his horn for two Poacher Trappers and a Poacher and throws nets that pin whoever stands
+  where they land, and Old Greyback, a grizzly that rears up before a roar that stuns everyone near it and calls two
+  Cave Bears at half HP. The hills' boss, the Pack Leader, is the old matriarch driven mad by a poacher's arrowhead. She
+  comes to the Howling Crown, a ring of standing stones in the north-east, every 15 to 20 minutes, pounces a second
+  after she crouches and howls for wolves; at 65% HP she leaps to a ledge out of reach and sends three waves of stronger
+  wolves, and below 30% she fights faster and her bites bleed. Each character beats her once to decide her fate: Mercy
+  gives the Moonfang Pendant, Bounty the Pack Leader's Mantle. At half past every hour, a Moonrise Hunt brings 6 more
+  Trappers and 2 more Poachers, two running packs of eight wolves, pup cages and snare lines for up to 4 Moon Tokens,
+  and 20% more base EXP and drops for 20 minutes. Each player gets a moment every 4 to 7 minutes: a howl, a trapped pup,
+  a hidden snare, a warm cairn stone or a passing shepherd. The ranger captain's Wolfrun Hunt (seven tasks) ends with
+  the Pack Leader, the Quartermaster makes eight pieces of gear from the hills' materials and trades Moon Tokens, and
+  there are six side quests. The regular and rare monsters each have a card of their own, and the Pack Leader has hers.
+  The hills' monsters drop Cairn Shards, Bear Sinew, Crag Plumes, Hill Wolf Fangs and Snare Wire; Arrow Crafting turns
+  the first three into Steel, Stun and Sharp Arrows. Six uniques drop only there: the Forest Hunter's Recurve from the
+  Hill Wolves, the Waymarker Buckler from the Cairn Golems, the Updraft Mantle from the Crag Condors, the Poacher's
+  Skinner from the Poacher Chief, the Greyback Hide from Old Greyback and Ulle's Cap from the Pack Leader.
 - Adderstone Gulch (levels 18 to 19, #202), a rocky canyon off a trail in the hills' west, is where the Scrub
   Raccoons, which throw stones, and the Rock Adders, which poison, moved from the hills, 35 of each.
 - Memory Rifts (npc/custom/rifts.txt): as the act maps get monsters of their own, the classic ones live on in the rifts.

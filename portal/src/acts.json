@@ -538,15 +538,19 @@
      "giver": "Game Warden",
      "place": "Wolfrun Hills",
      "area": "Wolfrun Hills",
-     "description": "Poachers have moved into Wolfrun Hills. Defeat 10 Poachers and the Poacher Chief, who keeps to their camp in the south-east of the hills, then return to the Game Warden by the hills' waypoint.",
+     "description": "Poachers have moved into Wolfrun Hills. Defeat 4 Poachers, 6 Poacher Trappers and the Poacher Chief, who keeps to their camp in the south-east of the hills, then return to the Game Warden by the hills' waypoint.",
      "targets": [
       {
-       "count": 10,
+       "count": 4,
        "mob": 31158
       },
       {
        "count": 1,
        "mob": 31160
+      },
+      {
+       "count": 6,
+       "mob": 31551
       }
      ],
      "items": [],
@@ -1294,7 +1298,7 @@
      "giver": "Ranger Captain",
      "place": "Wolfrun Hills",
      "area": "Wolfrun Hills",
-     "description": "Someone has been trapping the hills. Bring the ranger captain 10 Snare Wires from the Poachers.",
+     "description": "Someone has been trapping the hills. Bring the ranger captain 10 Snare Wires from the Poachers and Poacher Trappers.",
      "targets": [],
      "items": [
       [

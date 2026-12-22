@@ -408,7 +408,7 @@ QuestInfoList[91053] = {
 QuestInfoList[91054] = {
 	Title = "The Wolfrun Hunt: Snares",
 	Description = {
-		"Someone has been trapping the hills. Bring the ranger captain 10 Snare Wires from the Poachers."
+		"Someone has been trapping the hills. Bring the ranger captain 10 Snare Wires from the Poachers and Poacher Trappers."
 	},
 	Summary = "Wolfrun Hills"
 }
@@ -597,7 +597,7 @@ QuestInfoList[91014] = {
 QuestInfoList[91015] = {
 	Title = "Poachers in the Hills",
 	Description = {
-		"Poachers have moved into Wolfrun Hills. Defeat 10 Poachers and the Poacher Chief, who keeps to their camp in the south-east of the hills, then return to the Game Warden by the hills' waypoint."
+		"Poachers have moved into Wolfrun Hills. Defeat 4 Poachers, 6 Poacher Trappers and the Poacher Chief, who keeps to their camp in the south-east of the hills, then return to the Game Warden by the hills' waypoint."
 	},
 	Summary = "Wolfrun Hills"
 }

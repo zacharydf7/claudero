@@ -96,3 +96,6 @@ Body:
   - Id: 1020
     Color: 0xFFFFFF
     Dialog: "GRRRAAH!"
+  - Id: 1021
+    Color: 0xFFFFFF
+    Dialog: "Hold still, you!"

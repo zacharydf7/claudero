@@ -274,23 +274,26 @@ a1_den,60,65,12,12	boss_monster	Delver Foreman	31151,1,600000
 a1_den,0,0	boss_monster	Brood Queen	31152,1,1350000,450000
 
 // Wolfrun Hills (20-26): its own monsters (db/import/mob_db.yml), the beasts of the rocky hills and the poachers who
-// hunt them, each kind in its own part of the hills (#202). Hill Wolves run the western slopes and the middle, and
-// come to the aid of their own kind; Crag Condors nest on the northern crags and the eastern ridge, and leap back
-// after they strike; Poachers camp in the south-east and set snares along the trails; Cave Bears den in the southern
-// bowl and stun; and Cairn Golems stand slow and hard as rock among the western cairns, shrugging off every status.
+// hunt them (#202). Hill Wolves roam everywhere but the ranger outpost, thickest on the western slopes, and come to the
+// aid of their own kind. The rest keep to their own part of the hills and take a while to come back: Crag Condors nest
+// on the northern crags and the eastern ridge, and leap back after they strike; the Poachers' archers keep to their camp
+// in the south-east, behind the knives of their Poacher Trappers, a few of whom work the trail; Cave Bears den in the
+// southern bowl and stun; and Cairn Golems stand slow and hard as rock among the western cairns, shrugging off every
+// status.
 // Two rare ones respawn slowly: the Poacher Chief, at his camp, every 10 minutes and Old Greyback, in the bears'
 // bowl, every 15. The hills' boss, the Pack Leader, comes to the Howling Crown in the north-east every 15 to 20
 // minutes. Their tricks are in wolfrun_hills.txt.
-a1_fild03,82,285,18,50	monster	Hill Wolf	31153,25
-a1_fild03,150,225,45,15	monster	Hill Wolf	31153,30
-a1_fild03,40,195,18,15	monster	Hill Wolf	31153,15
-a1_fild03,190,340,22,45	monster	Crag Condor	31157,25
-a1_fild03,245,150,20,15	monster	Crag Condor	31157,15
-a1_fild03,220,122,18,12	monster	Poacher	31158,25
-a1_fild03,165,182,22,12	monster	Poacher	31158,15
-a1_fild03,125,65,35,30	monster	Cave Bear	31154,35
-a1_fild03,75,125,25,22	monster	Cairn Golem	31159,20
-a1_fild03,140,150,25,15	monster	Cairn Golem	31159,10
+a1_fild03,150,180,150,165	monster	Hill Wolf	31153,50
+a1_fild03,82,285,18,50	monster	Hill Wolf	31153,14,12000
+a1_fild03,42,197,15,13	monster	Hill Wolf	31153,6,12000
+a1_fild03,190,340,22,45	monster	Crag Condor	31157,14,10000
+a1_fild03,245,157,20,12	monster	Crag Condor	31157,8,10000
+a1_fild03,220,122,21,12	monster	Poacher Trapper	31551,16,15000
+a1_fild03,220,122,21,12	monster	Poacher	31158,10,15000
+a1_fild03,165,182,22,12	monster	Poacher Trapper	31551,4,15000
+a1_fild03,125,62,35,25	monster	Cave Bear	31154,18,20000
+a1_fild03,82,125,22,22	monster	Cairn Golem	31159,12,25000
+a1_fild03,140,150,25,15	monster	Cairn Golem	31159,5,25000
 a1_fild03,220,122,8,6	boss_monster	Poacher Chief	31160,1,600000
 a1_fild03,130,50,8,8	boss_monster	Old Greyback	31161,1,900000
 a1_fild03,230,258,10,10	boss_monster	Pack Leader	31002,1,900000,300000

@@ -1,7 +1,7 @@
 # Wolfrun Hills
 
 The rocky hills past the Rotwood Den, for levels 20 to 26: wolf packs, poachers and the Pack Leader, with a hunt to join
-and an event every three hours.
+and an event every hour.
 
 ## The Wolfrun Hunt
 
@@ -12,22 +12,23 @@ gives a Silver Chest Key, an Album Page and, once for your account, 1,000 Legacy
 
 ## Monsters
 
-Each kind keeps to its own part of the hills:
+Hill Wolves roam everywhere but the outpost, and the western slopes have the most of them. Pull one and the rest of the
+pack comes running. Every other kind keeps to its own part of the hills, and takes 10 to 25 seconds to come back:
 
-- **The western slopes and the middle:** Hill Wolves. Pull one and the rest of the pack comes running.
 - **The northern crags and the eastern ridge:** Crag Condors. They strike with the wind, then leap back out of reach.
-- **The south-east camp and the trails:** Poachers. They shoot from range, set snares that hold you in place, and run
-  back to camp when they're losing.
+- **The south-east camp:** Poachers and Poacher Trappers. The Poachers shoot from range and run when they're losing.
+  The Trappers fight up close: when one tells you to hold still, hit it before it slashes, and it loses its chance. A
+  few Trappers also work the trail north-west of the camp, but the archers never leave it.
 - **The bowl in the south:** Cave Bears, which stun.
 - **The cairn fields in the south-west:** Cairn Golems. They're slow, hit hard and shrug off every status effect.
 
-Elites here are always Alphas. An Alpha calls two of its kind the first time it fights, makes the monsters around it
-hit 10% harder while it lives, and drops 3 extra Hill Wolf Fangs.
+Elites here are always Alphas. An Alpha calls two of its kind the first time it fights (an Alpha Poacher calls two
+Trappers), makes the monsters around it hit 10% harder while it lives, and drops 3 extra Hill Wolf Fangs.
 
-The Poacher Chief keeps the camp in the south-east. He blows his horn for three Poachers, and every 15 seconds throws a
-net at your spot: step aside when he takes aim, or it holds you for 3 seconds. Old Greyback, a grizzly, dens in the
-bowl in the south. When it rears up on its hind legs, get away from it: two seconds later its roar stuns everyone
-nearby. At half HP it calls two Cave Bears.
+The Poacher Chief keeps the camp in the south-east. He blows his horn for two Trappers and a Poacher, and every 15
+seconds throws a net at your spot: step aside when he takes aim, or it holds you for 3 seconds. Old Greyback, a grizzly,
+dens in the bowl in the south. When it rears up on its hind legs, get away from it: two seconds later its roar stuns
+everyone nearby. At half HP it calls two Cave Bears.
 
 A trail in the west of the hills leads to Adderstone Gulch, for levels 18 and 19: a rocky canyon of Scrub Raccoons,
 which throw stones, and Rock Adders, which poison.
@@ -49,14 +50,16 @@ Each character decides once.
 
 ## The Moonrise Hunt
 
-Every three hours, at half past one, four, seven and ten, the poachers come out in force for 20 minutes:
+Every hour, on the half hour, the poachers come out in force for 20 minutes:
 
-- 20 more Poachers at the camp and on the trails, and two packs of eight wolves running across the hills.
+- 8 more poachers at the camp and on the trail, most of them Trappers, and two packs of eight wolves running across the
+  hills.
 - Five pup cages and ten snare lines to clear.
 - Monsters give 20% more base EXP and drop their items 20% more often.
 
-Free 2 pups or cut 5 snare lines in a hunt for a Moon Token. You can earn one token per hunt. The Quartermaster
-trades 5 of them for a Silver Chest Key, or 20 for a Costume Wolf Pup Hat.
+Free 2 pups or cut 5 snare lines in a hunt for 3 Moon Tokens, and free all 5 pups or cut all 10 lines for 1
+more. You can earn up to 4 tokens per hunt. The Quartermaster trades 5 of them for a Silver Chest Key, or 20 for a
+Costume Wolf Pup Hat.
 
 ## The Quartermaster's gear
 

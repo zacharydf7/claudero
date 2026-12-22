@@ -6835,6 +6835,20 @@ Body:
       bonus bDex,3;
       bonus bLongAtkRate,12;
       bonus2 bSkillAtk,"AC_DOUBLE",25;
+  - Id: 63234
+    AegisName: Poacher_Trapper_Card
+    Name: Poacher Trapper Card
+    Type: Card
+    Buy: 4400
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bStr,3;
+      bonus bShortAtkRate,10;
+      bonus3 bAddEff,Eff_Stun,500,ATF_SHORT;
   - Id: 63843
     AegisName: Cairn_Golem_Card
     Name: Cairn Golem Card
@@ -90155,6 +90169,22 @@ Body:
       bonus2 bSubEle,Ele_Fire,18;
       bonus bMaxHPrate,9;
       bonus2 bAddEffWhenHit,Eff_Burning,1200;
+  - Id: 73234
+    AegisName: Foil_Poacher_Trapper_Card
+    Name: Foil Poacher Trapper Card
+    Original: Poacher_Trapper_Card
+    Type: Card
+    Buy: 4400
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bStr,4;
+      bonus bShortAtkRate,12;
+      bonus3 bAddEff,Eff_Stun,600,ATF_SHORT;
   - Id: 73786
     AegisName: Foil_Withered_Willow_Card
     Name: Foil Withered Willow Card
@@ -104364,6 +104394,22 @@ Body:
       bonus2 bSubEle,Ele_Earth,21;
       bonus bMaxHPrate,8;
       bonus2 bResEff,Eff_Stun,7000;
+  - Id: 83234
+    AegisName: Elite_Poacher_Trapper_Card
+    Name: Elite Poacher Trapper Card
+    Original: Poacher_Trapper_Card
+    Type: Card
+    Buy: 4400
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,5;
+      bonus bShortAtkRate,14;
+      bonus3 bAddEff,Eff_Stun,700,ATF_SHORT;
   - Id: 83786
     AegisName: Elite_Withered_Willow_Card
     Name: Elite Withered Willow Card

@@ -183,9 +183,11 @@ Body:
     Title: Poachers in the Hills
     Targets:
       - Mob: A1_POACHER
-        Count: 10
+        Count: 4
       - Mob: A1_POACHER_CHIEF
         Count: 1
+      - Mob: A1_POACHER_TRAPPER
+        Count: 6
   - Id: 91016
     Title: Mending the Cairns
   - Id: 91017

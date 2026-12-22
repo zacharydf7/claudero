@@ -68,26 +68,35 @@ function	script	F_WolfPup	{
 }
 
 // F_MoonCount <pup bit>, <snare bit>: adds the cage or snare line the attached player has cleared to what they've done
-// in this Moonrise Hunt, which earns one Moon Token for 2 pups or 5 snares.
+// in this Moonrise Hunt, which earns 3 Moon Tokens for 2 pups or 5 snare lines, and 1 more for all 5 pups or all 10
+// lines. WolfMoonToken is how many of them this hunt has paid.
 function	script	F_MoonCount	{
 	.@moon = getvariableofnpc(.MoonEnd, "WolfrunHills");
 	// Its end tells this hunt from the last one. What's been done and paid is saved, so relogging can't repeat it.
 	if (WolfMoon != .@moon) {
 		WolfMoon = .@moon;
 		WolfMoonDone = 0;
-		WolfMoonToken = false;
+		WolfMoonToken = 0;
 	}
 	WolfMoonDone |= getarg(0) | getarg(1);
-	if (WolfMoonToken || (callfunc("F_BitCount", WolfMoonDone & 31) < 2 && callfunc("F_BitCount", WolfMoonDone >> 5) < 5))
+	.@pups = callfunc("F_BitCount", WolfMoonDone & 31);
+	.@lines = callfunc("F_BitCount", WolfMoonDone >> 5);
+	.@due = (.@pups == 5 || .@lines == 10) ? 4 : (.@pups >= 2 || .@lines >= 5) ? 3 : 0;
+	.@due -= WolfMoonToken;
+	if (.@due <= 0)
 		return;
-	if (!checkweight(60381, 1)) {
-		dispbottom "You've earned a Moon Token, but you can't carry it. Make some room, and you'll get it with the " +
+	if (!checkweight(60381, .@due)) {
+		dispbottom "You've earned Moon Tokens, but you can't carry them. Make some room, and you'll get them with the " +
 			"next cage or snare line you clear in this hunt.", 0xFFAA66;
 		return;
 	}
-	WolfMoonToken = true;
-	getitem 60381, 1;
-	dispbottom "A ranger tosses you a Moon Token. The Quartermaster at the outpost takes them in trade.", 0xDDCC88;
+	WolfMoonToken += .@due;
+	getitem 60381, .@due;
+	if (WolfMoonToken == 4)
+		dispbottom "Not one missed. A ranger tosses you " +
+			(.@due == 1 ? "an extra Moon Token" : .@due + " Moon Tokens") + ".", 0xDDCC88;
+	else
+		dispbottom "A ranger tosses you 3 Moon Tokens. The Quartermaster at the outpost takes them in trade.", 0xDDCC88;
 	return;
 }
 
@@ -111,7 +120,6 @@ OnInit:
 	.MoonLasts = 1200;
 	.MoonCages = 5;	// Moon Cage#wh0 to #wh4 below
 	.MoonSnares = 10;	// Snare Line#wh0 to #wh9 below
-	.MoonPoachers = 20;
 	// The hunt's music, and the hills' own (deploy/maps.py) to bring back at its end
 	.MoonBGM$ = "42";
 	.MapBGM$ = "evermore_a1_territory_of_the_wolf";
@@ -136,6 +144,7 @@ OnInit:
 	setarray .Rumors$, "Wolves never hunt alone in these hills. Pull one and the rest come running.",
 		"The condors hit and hop back. Don't chase them off a ledge.",
 		"Poachers set snares along the trails. Watch your feet between the camp and the middle of the hills.",
+		"The poachers' archers don't leave their camp. It's the ones with knives you'll meet on the trail.",
 		"Old Greyback rears up before it roars. Get clear when it stands.",
 		"The Pack Leader wasn't always like this. Something's hurting her.";
 	setarray .Sounds$, "grey_wolf_stand.wav", "se_field_wind_01.wav", "se_field_wind_02.wav", "se_prtbird_01.wav";
@@ -164,8 +173,9 @@ OnTimer1000:
 	initnpctimer;
 	end;
 
-// S_Chief: the Poacher Chief blows his horn for three Poachers the first time he's in a fight, and every .NetEvery
-// seconds throws a net at his target's spot, which lands a second later and holds everyone within a cell for 3.
+// S_Chief: the Poacher Chief blows his horn for two Poacher Trappers and a Poacher the first time he's in a fight, and
+// every .NetEvery seconds throws a net at his target's spot, which lands a second later and holds everyone within a
+// cell for 3.
 S_Chief:
 	.@last = .Chief;
 	.Chief = callfunc("F_Boss", .Map$, 31160);
@@ -197,7 +207,8 @@ S_Chief:
 	if (!.Whistled) {
 		.Whistled = true;
 		unittalk .Chief, "Poacher Chief : *blows his horn* To me, lads!";
-		callfunc "F_BroodCall", .Chief, .Map$, 31158, 3;
+		callfunc "F_BroodCall", .Chief, .Map$, 31551, 2;
+		callfunc "F_BroodCall", .Chief, .Map$, 31158, 1;
 	}
 	if (++.Net < .NetEvery || getunittype(.@chief[UMOB_TARGETID]) != BL_PC)
 		return;
@@ -378,8 +389,9 @@ S_Ledge:
 	}
 	return;
 
-// S_Alphas: every elite in the hills is an Alpha. It takes the name, calls two of its kind the first time it's in a
-// fight, and lifts the attack of the monsters within 7 cells by 10% while it lives (refreshed every 5 seconds).
+// S_Alphas: every elite in the hills is an Alpha. It takes the name, calls two of its kind (a Poacher calls Trappers,
+// so nobody faces three archers) the first time it's in a fight, and lifts the attack of the monsters within 7 cells by
+// 10% while it lives (refreshed every 5 seconds).
 S_Alphas:
 	.@n = getmapunits(BL_MOB, .Map$, .@gids);
 	for (.@i = 0; .@i < .@n; .@i++) {
@@ -405,7 +417,7 @@ S_Alphas:
 		if (.@mob[UMOB_TARGETID] && !.AlphaCalled[.@k]) {
 			.AlphaCalled[.@k] = true;
 			unittalk .@gids[.@i], .@name$ + " : *calls its pack*";
-			callfunc "F_BroodCall", .@gids[.@i], .Map$, .@mob[UMOB_MOBID], 2;
+			callfunc "F_BroodCall", .@gids[.@i], .Map$, .@mob[UMOB_MOBID] == 31158 ? 31551 : .@mob[UMOB_MOBID], 2;
 		}
 		.@m = getareaunits(BL_MOB, .Map$, .@mob[UMOB_X] - 7, .@mob[UMOB_Y] - 7, .@mob[UMOB_X] + 7, .@mob[UMOB_Y] + 7,
 			.@near);
@@ -424,11 +436,11 @@ S_Alphas:
 	return;
 
 //===== The Moonrise Hunt
-// Every three hours, at half past one, four, seven and ten, the rangers and the poachers race for the hills by moonlight
-// for 20 minutes: 20 more Poachers, two packs of eight running wolves, five pup cages and ten snare lines to clear, and
-// 20% more base EXP and drops.
+// Every hour, at half past, the rangers and the poachers race for the hills by moonlight for 20 minutes: 6 more Poacher
+// Trappers and 2 more Poachers, two packs of eight running wolves, five pup cages and ten snare lines to clear, and 20%
+// more base EXP and drops.
 OnMinute30:
-	if (gettime(DT_HOUR) % 3 != 1 || .MoonEnd)
+	if (.MoonEnd)
 		end;
 OnMoonrise:
 	.MoonEnd = gettimetick(2) + .MoonLasts;
@@ -441,10 +453,12 @@ OnMoonrise:
 		enablenpc "Moon Cage#wh" + .@i;
 	for (.@i = 0; .@i < .MoonSnares; .@i++)
 		enablenpc "Snare Line#wh" + .@i;
-	areamonster .Map$, 202, 110, 238, 134, "--ja--", 31158, .MoonPoachers / 2;
-	copyarray .Poacher[0], $@mobid[0], .MoonPoachers / 2;
-	areamonster .Map$, 143, 170, 187, 194, "--ja--", 31158, .MoonPoachers / 2;
-	copyarray .Poacher[.MoonPoachers / 2], $@mobid[0], .MoonPoachers / 2;
+	areamonster .Map$, 199, 110, 241, 134, "--ja--", 31551, 2;
+	copyarray .Poacher[0], $@mobid[0], 2;
+	areamonster .Map$, 199, 110, 241, 134, "--ja--", 31158, 2;
+	copyarray .Poacher[2], $@mobid[0], 2;
+	areamonster .Map$, 143, 170, 187, 194, "--ja--", 31551, 4;
+	copyarray .Poacher[4], $@mobid[0], 4;
 	deletearray .PackStop;
 	areamonster .Map$, .RouteAX[0] - 3, .RouteAY[0] - 3, .RouteAX[0] + 3, .RouteAY[0] + 3, "--ja--", 31153, 8;
 	copyarray .Pack[0], $@mobid[0], 8;
@@ -505,7 +519,7 @@ S_MoonEnd:
 		disablenpc "Moon Cage#wh" + .@i;
 	for (.@i = 0; .@i < .MoonSnares; .@i++)
 		disablenpc "Snare Line#wh" + .@i;
-	for (.@i = 0; .@i < .MoonPoachers; .@i++) {
+	for (.@i = 0; .@i < getarraysize(.Poacher); .@i++) {
 		if (.Poacher[.@i] && unitexists(.Poacher[.@i]))
 			removemonster .Poacher[.@i];
 	}
@@ -607,7 +621,7 @@ S_Pup:
 	}
 	return;
 
-// S_Snare: a hidden snare holds the attached player for 2 seconds, and now and then its poacher comes to check it. It
+// S_Snare: a hidden snare holds the attached player for 2 seconds, and now and then its trapper comes to check it. It
 // counts as a broken snare for Snares and Snarls.
 S_Snare:
 	specialeffect2 EF_BIND_TRAP1;
@@ -617,9 +631,9 @@ S_Snare:
 	if (rand(3))
 		return;
 	getmapxy(.@m$, .@x, .@y, BL_PC);
-	areamonster .Map$, .@x - 4, .@y - 4, .@x + 4, .@y + 4, "--ja--", 31158, 1;
+	areamonster .Map$, .@x - 4, .@y - 4, .@x + 4, .@y + 4, "--ja--", 31551, 1;
 	unitattack $@mobid[0], getcharid(3);
-	unittalk $@mobid[0], "Poacher : Oi! That's my snare!";
+	unittalk $@mobid[0], "Poacher Trapper : Oi! That's my snare!";
 	return;
 
 // S_Cairn: an old cairn stone, warm in the sun. Touching it within a minute gives VIT +2 for 5 minutes, once an hour.
@@ -958,7 +972,7 @@ OnInit:
 	setarray .Offer$, "Start with the wolves themselves. Thin 15 of them out on the western slopes and tell me what " +
 			"you see.",
 		"They're thin because something's taking their prey. Snares, all over the hills. Bring me 10 Snare Wires off " +
-			"the Poachers, so I can show the warden.",
+			"the Poachers and their Trappers, so I can show the warden.",
 		"The old cairns in the south-west were the hunters' markers. Now the stone's walking around on its own. " +
 			"Beat 10 Cairn Golems, and read the inscription on the old cairn among them. I want to know what it says.",
 		"Old Greyback dens in the bowl to the south. It's been dragging something back to its cave. Beat it, and search " +
@@ -969,7 +983,7 @@ OnInit:
 		"The Pack Leader. She comes to the standing stones in the north-east, the Howling Crown, every quarter of an " +
 			"hour or so. Beat her, then decide what to do with her. I'll back you either way.";
 	setarray .Hint$, "15 Hill Wolves, on the western slopes and in the middle of the hills.",
-		"10 Snare Wires, from the Poachers at their camp in the south-east and on the trails.",
+		"10 Snare Wires, from the Poachers and Poacher Trappers at their camp in the south-east.",
 		"10 Cairn Golems, in the cairn fields in the south-west, and the old cairn's inscription among them.",
 		"Old Greyback, in the bears' bowl in the south, and its den by the pines.",
 		"The Poacher Chief, at his camp in the south-east, and the strongbox in his tent.",
@@ -1090,8 +1104,7 @@ a1_fild03,97,365,4	script	Quartermaster#wh	4_M_HUMERCHANT,{
 		setarray .@costs, 5, 20;
 		mes "[Quartermaster]";
 		if (F_Have(60381) < .@costs[.@pick]) {
-			mes "That takes " + .@costs[.@pick] + " tokens. The moon rises every three hours, at half past one, four, " +
-				"seven and ten.";
+			mes "That takes " + .@costs[.@pick] + " tokens. The moon rises every hour, on the half hour.";
 			break;
 		}
 		if (!checkweight(.@items[.@pick], 1)) {

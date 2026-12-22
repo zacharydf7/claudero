@@ -9169,6 +9169,52 @@ Body:
       - Item: Cairn_Golem_Card
         Rate: 1
         StealProtected: true
+  - Id: 31551
+    AegisName: A1_POACHER_TRAPPER
+    Name: Poacher Trapper
+    Level: 22
+    Hp: 1310
+    BaseExp: 104
+    JobExp: 101
+    Attack: 13
+    Attack2: 7
+    Defense: 28
+    MagicDefense: 4
+    Str: 26
+    Agi: 14
+    Vit: 15
+    Int: 3
+    Dex: 17
+    Luk: 8
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Neutral
+    ElementLevel: 1
+    WalkSpeed: 180
+    AttackDelay: 1120
+    AttackMotion: 620
+    ClientAttackMotion: 384
+    DamageMotion: 240
+    Ai: 04
+    Drops:
+      - Item: Snare_Wire
+        Rate: 2500
+      - Item: Animal's_Skin
+        Rate: 3000
+      - Item: Hill_Wolf_Fang
+        Rate: 800
+      - Item: Red_Herb
+        Rate: 600
+      - Item: Iron
+        Rate: 100
+      - Item: Main_Gauche_
+        Rate: 4
+      - Item: Poacher_Trapper_Card
+        Rate: 1
+        StealProtected: true
   # Wolfrun Hills' mini-bosses (npc/custom/act1.txt); the Pack Leader is the hills' boss. The Poacher Chief drugs
   # his prey to sleep, and Old Greyback, a grizzly, stuns and lashes out in a short fury once badly hurt
   # (mob_skill_db.txt). Their whistles, nets and roars are in npc/custom/wolfrun_hills.txt.

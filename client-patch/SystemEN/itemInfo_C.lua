@@ -45270,6 +45270,18 @@ tbl_custom = {
 		costume = false,
 		EffectID = 1186
 	},
+	[73234] = {
+		unidentifiedDisplayName = "Foil Poacher Trapper Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "STR +4", "Melee physical damage +12%", "6% chance to Stun the target on melee attack", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Poacher Trapper Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "STR +4", "Melee physical damage +12%", "6% chance to Stun the target on melee attack", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
 	[73786] = {
 		unidentifiedDisplayName = "Foil Withered Willow Card",
 		unidentifiedResourceName = "이름없는카드",
@@ -58760,6 +58772,18 @@ tbl_custom = {
 		costume = false,
 		EffectID = 1186
 	},
+	[83234] = {
+		unidentifiedDisplayName = "Elite Poacher Trapper Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "STR +5", "Melee physical damage +14%", "7% chance to Stun the target on melee attack", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Poacher Trapper Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "STR +5", "Melee physical damage +14%", "7% chance to Stun the target on melee attack", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
 	[83786] = {
 		unidentifiedDisplayName = "Elite Withered Willow Card",
 		unidentifiedResourceName = "이름없는카드",
@@ -64158,6 +64182,18 @@ tbl_override = {
 		identifiedDisplayName = "Poacher Card",
 		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = { "DEX +3", "Ranged physical damage +12%", "Double Strafe damage +25%", "^2E8B57Hillstalker set, with the Hill Wolf and Crag Condor Cards: DEX +3, ranged physical damage +8%, HIT +10^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[63234] = {
+		unidentifiedDisplayName = "Poacher Trapper Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "STR +3", "Melee physical damage +10%", "5% chance to Stun the target on melee attack", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Poacher Trapper Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "STR +3", "Melee physical damage +10%", "5% chance to Stun the target on melee attack", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false,

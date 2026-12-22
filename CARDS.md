@@ -556,6 +556,7 @@ Haunted Woods' cards were already at this level and didn't change. The other act
 | Scrub Raccoon | Adderstone Gulch | Footgear | AGI +3; LUK +5; Enables Stone Fling |
 | Crag Condor | Wolfrun Hills | Headgear | HIT +10; Damage taken from Wind attacks -20%; DEX +2 |
 | Poacher (chase) | Wolfrun Hills | Accessory | DEX +3; Ranged physical damage +12%; Double Strafe damage +25% |
+| Poacher Trapper | Wolfrun Hills | Accessory | STR +3; Melee physical damage +10%; 5% chance to Stun the target on melee attack |
 | Cairn Golem | Wolfrun Hills | Shield | DEF +6; Max HP +8% |
 | Poacher Chief | Wolfrun Hills | Weapon | ATK +25; DEX +4; 15% chance to put the target to Sleep on attack |
 | Old Greyback | Wolfrun Hills | Armor | Max HP +12%; Damage taken from Brute monsters -20%; When hit, 5% chance to gain ATK +20% for 10 seconds |

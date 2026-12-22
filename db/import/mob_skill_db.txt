@@ -543,7 +543,8 @@
 31152,Brood Queen@NPC_STUNATTACK,attack,179,2,1000,0,5000,yes,target,always,0,,,,,,,
 31152,Brood Queen@NPC_SUMMONSLAVE,attack,196,3,10000,0,30000,no,self,slavele,1,31145,31145,31146,,,,
 // Wolfrun Hills' and Adderstone Gulch's monsters (npc/custom/act1.txt). Hill Wolves howl as they give chase, Crag
-// Condors leap back out of reach after a strike, Poachers set snares and run for camp below 30% HP, and Cave Bears roar.
+// Condors leap back out of reach after a strike, Poachers run for camp below 30% HP, Poacher Trappers draw back their
+// knives for a second before a slash, and Cave Bears roar.
 31153,Hill Wolf@NPC_EMOTION,chase,197,1,300,0,30000,yes,self,always,0,27,,,,,,1017
 31154,Cave Bear@NPC_STUNATTACK,attack,179,1,500,0,5000,yes,target,always,0,,,,,,,
 31154,Cave Bear@NPC_STUNATTACK,angry,179,1,500,0,5000,yes,target,always,0,,,,,,,
@@ -556,9 +557,10 @@
 31157,Crag Condor@TF_BACKSLIDING,attack,150,1,3000,0,3000,yes,self,always,0,,,,,,,
 31158,Poacher@AC_DOUBLE,attack,46,3,1000,0,5000,yes,target,always,0,,,,,,,
 31158,Poacher@AC_DOUBLE,angry,46,3,1000,0,5000,yes,target,always,0,,,,,,,
-31158,Poacher@HT_ANKLESNARE,attack,117,1,300,0,15000,yes,target,always,0,,,,,,,
 31158,Poacher@NPC_EMOTION,attack,197,1,500,0,30000,yes,self,always,0,1,,,,,,1018
 31158,Poacher@NPC_RUN,attack,354,1,10000,0,30000,yes,self,myhpltmaxrate,30,,,,,,,1019
+31551,Poacher Trapper@NPC_CRITICALSLASH,attack,170,1,1000,1000,8000,yes,target,always,0,,,,,,,1021
+31551,Poacher Trapper@NPC_CRITICALSLASH,angry,170,1,1000,1000,8000,yes,target,always,0,,,,,,,1021
 // Wolfrun Hills' mini-bosses (npc/custom/act1.txt). The Poacher Chief's whistle and net and Old Greyback's roar and
 // call for Cave Bears are in npc/custom/wolfrun_hills.txt.
 31160,Poacher Chief@NPC_SLEEPATTACK,attack,182,2,500,0,5000,yes,target,always,0,,,,,,,

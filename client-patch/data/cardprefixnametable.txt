@@ -1675,6 +1675,7 @@
 63840#Scrounging#
 63841#Soaring#
 63842#Trapping#
+63234#Cutthroat#
 63843#Stony#
 63844#Lulling#
 63845#Grizzled#
@@ -2922,6 +2923,7 @@
 73231#Colossal#
 73232#Matriarchal#
 73233#Hellbound#
+73234#Cutthroat#
 73786#Barkskin#
 73787#Lost#
 73788#Graveborn#
@@ -3804,6 +3806,7 @@
 83229#Gorgon#
 83230#Oracle#
 83231#Colossal#
+83234#Cutthroat#
 83786#Barkskin#
 83787#Lost#
 83788#Graveborn#

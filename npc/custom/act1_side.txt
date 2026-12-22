@@ -1032,8 +1032,8 @@ a1_fild03,94,378,4	script	Game Warden	4_M_JOB_HUNTER,{
 	case -1:
 		mes "Poachers have moved into the hills. They snare whatever walks by, and what they leave behind, the " +
 			"wolves finish off.";
-		mes "Run off 10 of them, and their chief too. He drugs his blade, and he's the one who keeps them here. " +
-			"Their camp is in the south-east of the hills.";
+		mes "Run off 4 of their archers, 6 of their trappers and their chief. He drugs his blade, and he's the one who " +
+			"keeps them here. Their camp is in the south-east of the hills.";
 		mes "^777777(" + callfunc("F_PowerLine", 20, 24) + ")^000000";
 		next;
 		if (select("I'll run them off:Not now") == 2)
@@ -1044,7 +1044,8 @@ a1_fild03,94,378,4	script	Game Warden	4_M_JOB_HUNTER,{
 		close;
 	case 1:
 		if (checkquest(91015, HUNTING) != 2) {
-			mes "I can still hear their snares snapping. 10 of them, and the chief at their camp in the south-east.";
+			mes "I can still hear their snares snapping. 4 Poachers, 6 Poacher Trappers and the chief, all at their " +
+				"camp in the south-east.";
 			close;
 		}
 		completequest 91015;
