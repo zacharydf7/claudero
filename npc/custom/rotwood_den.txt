@@ -105,9 +105,13 @@ OnInit:
 	.BellRest = 3600;	// seconds until the bell can ring again once it's been held
 	.BellRetry = 600;	// and once it's been lost
 	.BellBoost = 900;	// seconds that a bell's extra EXP, drops and egg sacs last
-	// Where the waves come in: the way from the entrance, the Old Dig and the east tunnel
-	setarray .MouthX, 60, 50, 84;
-	setarray .MouthY, 128, 104, 118;
+	// Where the waves come in, within 4 cells: the way from the entrance, the Old Dig and the east tunnel
+	setarray .MouthX, 60, 55, 75;
+	setarray .MouthY, 125, 110, 118;
+	// Where S_March has monsters in the Old Dig stop on their way to the bell. A monster refuses a walk of more than 14
+	// cells around a corner (OFFICIAL_WALKPATH), so deploy/test_rotwood.py measures these.
+	.DigX = 58;
+	.DigY = 112;
 
 	// The brood, which nurses heal
 	setarray .Ants, 31143, 31145, 31146, 31152;
@@ -491,6 +495,7 @@ S_Bell:
 		if (!unitexists(.WaveGid[.@i]))
 			deletearray .WaveGid[.@i], 1;
 	}
+	callsub S_March;
 	.@left = getarraysize(.WaveGid);
 	for (.@i = 0; .@i < getarraysize(.EggGid); .@i++) {
 		if (!.EggBoss[.@i])
@@ -558,19 +563,54 @@ S_Bell:
 	}
 	return;
 
-// S_Send <monster>, <count>: sends that many of a wave's monsters at the bell, from one of the ways in.
+// S_March: walks the wave's idle monsters to the bell, and sets each on a living player once one is within 7 cells. Most
+// of a wave starts farther from the players than a monster chases (ChaseRange), so an order to attack from there is
+// dropped at once. A monster's AI is off for as long as its walk is unfinished, even when a hit stops it on the way, so
+// the walk of one that has found a target is ended. One led away past .BellReach comes in again by a way in.
+S_March:
+	for (.@i = 0; .@i < getarraysize(.WaveGid); .@i++) {
+		.@gid = .WaveGid[.@i];
+		getunitdata .@gid, .@ant;
+		if (.@ant[UMOB_HP] <= 0)
+			continue;
+		.@x = .@ant[UMOB_X];
+		.@y = .@ant[UMOB_Y];
+		.@prey = 0;
+		.@n = getareaunits(BL_PC, .Map$, .@x - 7, .@y - 7, .@x + 7, .@y + 7, .@aids);
+		for (.@j = 0; .@j < .@n && !.@prey; .@j++) {
+			attachrid .@aids[.@j];
+			if (Hp > 0)
+				.@prey = .@aids[.@j];
+			detachrid;
+		}
+		.@far = distance(.@x, .@y, .BellX, .BellY);
+		if (.@ant[UMOB_TARGETID] || .@prey || .@far > .BellReach) {
+			if ($@HWWalking[.@gid]) {
+				unitstopwalk .@gid, USW_FORCE_STOP;
+				$@HWWalking[.@gid] = 0;
+			}
+			if (.@ant[UMOB_TARGETID])
+				continue;
+			if (.@prey) {
+				unitattack .@gid, .@prey;
+				continue;
+			}
+			.@m = rand(getarraysize(.MouthX));
+			unitwarp .@gid, .Map$, .MouthX[.@m], .MouthY[.@m];
+		} else if (.@x < 57 || .@y < 110) {
+			callfunc "F_HWWalk", .@gid, .DigX, .DigY;
+		} else if (.@far > 3 || $@HWWalking[.@gid]) {
+			callfunc "F_HWWalk", .@gid, .BellX + rand(-1, 1), .BellY + rand(-1, 1);
+		}
+	}
+	return;
+
+// S_Send <monster>, <count>: brings that many of a wave's monsters in by one of the ways in. S_March does the rest.
 S_Send:
 	.@m = rand(getarraysize(.MouthX));
 	areamonster .Map$, .MouthX[.@m] - 4, .MouthY[.@m] - 4, .MouthX[.@m] + 4, .MouthY[.@m] + 4, "--ja--", getarg(0),
 		getarg(1);
-	copyarray .@gids[0], $@mobid[0], getarg(1);
-	.@n = getareaunits(BL_PC, .Map$, .BellX - .BellReach, .BellY - .BellReach, .BellX + .BellReach, .BellY + .BellReach,
-		.@aids);
-	for (.@i = 0; .@i < getarg(1); .@i++) {
-		.WaveGid[getarraysize(.WaveGid)] = .@gids[.@i];
-		if (.@n)
-			unitattack .@gids[.@i], .@aids[rand(.@n)];
-	}
+	copyarray .WaveGid[getarraysize(.WaveGid)], $@mobid[0], getarg(1);
 	return;
 
 // S_BellPay <account>, <count>: Swarm Amber for one of the bell's holders, wherever they are: someone who fell may be
@@ -890,11 +930,11 @@ OnInit:
 			(1 << atoi(charat(strnpcinfo(2), 2))) + ")";
 	end;
 }
-a1_den,36,153,4	duplicate(CrewTag)	Crew Tag#rd0	4_ROPEPILE
-a1_den,36,88,4	duplicate(CrewTag)	Crew Tag#rd1	4_ROPEPILE
-a1_den,112,169,4	duplicate(CrewTag)	Crew Tag#rd2	4_ROPEPILE
-a1_den,115,54,4	duplicate(CrewTag)	Crew Tag#rd3	4_ROPEPILE
-a1_den,144,44,4	duplicate(CrewTag)	Crew Tag#rd4	4_ROPEPILE
+a1_den,36,153,4	duplicate(CrewTag)	Crew Tag#rd0	4_SKULL_MUD
+a1_den,36,88,4	duplicate(CrewTag)	Crew Tag#rd1	4_SKULL_MUD
+a1_den,112,169,4	duplicate(CrewTag)	Crew Tag#rd2	4_SKULL_MUD
+a1_den,115,54,4	duplicate(CrewTag)	Crew Tag#rd3	4_SKULL_MUD
+a1_den,144,44,4	duplicate(CrewTag)	Crew Tag#rd4	4_SKULL_MUD
 
 // Fire in the Hole's charges
 -	script	BlastCharge	-1,{
