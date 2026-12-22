@@ -1688,6 +1688,8 @@
 63244#Reedcut#
 63245#Enshrined#
 63246#Chieftain#
+63247#Shrouded#
+63248#Hangman's#
 63843#Stony#
 63844#Lulling#
 63845#Grizzled#
@@ -2949,6 +2951,8 @@
 73244#Reedcut#
 73245#Enshrined#
 73246#Chieftain#
+73247#Shrouded#
+73248#Hangman's#
 73786#Barkskin#
 73787#Lost#
 73788#Graveborn#
@@ -3840,6 +3844,7 @@
 83242#Snowblind#
 83244#Reedcut#
 83245#Enshrined#
+83247#Shrouded#
 83786#Barkskin#
 83787#Lost#
 83788#Graveborn#

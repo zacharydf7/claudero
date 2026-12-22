@@ -501,6 +501,10 @@ Body:
     Sprite: SOLIDER
   - Mob: A1_VASHK
     Sprite: NAGA
+  - Mob: A1_SHROUD_MOTH
+    Sprite: BLOOD_BUTTERFLY
+  - Mob: A1_HANGMAN
+    Sprite: BLOODY_MURDERER
   - Mob: A1_POACHER
     Sprite: GOBLIN_ARCHER
   - Mob: A1_CAIRN_GOLEM

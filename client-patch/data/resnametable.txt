@@ -4022,4 +4022,8 @@ a3_shrine.rsw#iz_dun04.rsw#
 a3_shrine.gat#iz_dun04.gat#
 a3_shrine.gnd#iz_dun04.gnd#
 유저인터페이스\map\a3_shrine.bmp#유저인터페이스\map\iz_dun04.bmp#
+a1_fild09.rsw#nif_fild03.rsw#
+a1_fild09.gat#nif_fild03.gat#
+a1_fild09.gnd#nif_fild03.gnd#
+유저인터페이스\map\a1_fild09.bmp#유저인터페이스\map\nif_fild03.bmp#
 // --- End of custom maps ---

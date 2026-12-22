@@ -23,6 +23,28 @@ function	script	F_Boss	{
 	return .@gid;	// returning .Spawned itself would have the caller read its own .Spawned
 }
 
+// F_BossHide <boss>, <map>, <x>, <y>: the boss is gone from sight, and waits at the point: it can't be seen or hurt.
+function	script	F_BossHide	{
+	unitstopattack getarg(0);
+	unitstopwalk getarg(0), USW_FORCE_STOP;
+	setunitdata getarg(0), UMOB_DMGIMMUNE, 1;
+	setunitdata getarg(0), UMOB_MODE, 0;
+	// SC_CLOAKING would end after 10 seconds on a monster. The warp shows the change to players nearby.
+	setunitdata getarg(0), UMOB_SCOPTION, OPTION_CLOAK;
+	unitwarp getarg(0), getarg(1), getarg(2), getarg(3);
+	return;
+}
+
+// F_BossShow <boss>, <map>, <x>, <y>: a hidden boss is back, at the point.
+function	script	F_BossShow	{
+	getunitdata getarg(0), .@mob;
+	setunitdata getarg(0), UMOB_SCOPTION, 0;
+	unitwarp getarg(0), getarg(1), getarg(2), getarg(3);
+	setunitdata getarg(0), UMOB_MODE, getmonsterinfo(.@mob[UMOB_MOBID], MOB_MODE);
+	setunitdata getarg(0), UMOB_DMGIMMUNE, 0;
+	return;
+}
+
 // F_BroodCall <boss>, <map>, <monster>, <count>{, <target>}: the boss calls <count> monsters to its side, after its
 // target or the one given.
 function	script	F_BroodCall	{

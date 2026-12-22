@@ -2967,6 +2967,17 @@ tbl_custom = {
 		ClassNum = 4,
 		costume = false
 	},
+	[61577] = {
+		unidentifiedDisplayName = "Unique Garment",
+		unidentifiedResourceName = "후드",
+		unidentifiedDescriptionName = { "An unidentified ^1E9E1ETier 1 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Black Hood",
+		identifiedResourceName = "후드",
+		identifiedDescriptionName = { "^1E9E1ETier 1 Wayfarer Unique^000000", "There's a different face in it every time you look.", "^C47A00AGI +2, FLEE +8^000000", "^C47A00Damage taken from Demihuman and Demon monsters -8%^000000", "^C47A00When hit, 8% chance to cast Increase AGI Lv 5 on yourself^000000", "^C47A00AGI +5~10^000000", "^C47A00Max HP +150~300^000000", "^C47A00DEF +20~35^000000", "Class:^6666CC Garment^000000", "Defense:^0000FF 10^000000", "Weight:^009900 20^000000", "Level Requirement:^009900 28^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[61224] = {
 		unidentifiedDisplayName = "Unique Shield",
 		unidentifiedResourceName = "가드",
@@ -11917,6 +11928,72 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[60525] = {
+		unidentifiedDisplayName = "Shroud Scrap",
+		unidentifiedResourceName = "검은천조각",
+		unidentifiedDescriptionName = { "A bit of a burial cloth, chewed around the edges.", "The Hangman makes his hoods out of it.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Shroud Scrap",
+		identifiedResourceName = "검은천조각",
+		identifiedDescriptionName = { "A bit of a burial cloth, chewed around the edges.", "The Hangman makes his hoods out of it.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60526] = {
+		unidentifiedDisplayName = "Thale's Chain of Office",
+		unidentifiedResourceName = "낡은펜던트",
+		unidentifiedDescriptionName = { "It's very heavy, for something he never felt the weight of.", "^008800STR +1^000000", "^008800VIT +1^000000", "^008800Damage against Demihuman monsters +5%^000000", "Class:^6666CC Accessory^000000", "Weight:^009900 10^000000", "Jobs:^6666CC All Jobs^000000" },
+		identifiedDisplayName = "Thale's Chain of Office",
+		identifiedResourceName = "낡은펜던트",
+		identifiedDescriptionName = { "It's very heavy, for something he never felt the weight of.", "^008800STR +1^000000", "^008800VIT +1^000000", "^008800Damage against Demihuman monsters +5%^000000", "Class:^6666CC Accessory^000000", "Weight:^009900 10^000000", "Jobs:^6666CC All Jobs^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60527] = {
+		unidentifiedDisplayName = "The Names, Read Out",
+		unidentifiedResourceName = "섬뜩한종이칼날",
+		unidentifiedDescriptionName = { "The last page of the ledger. Somebody has crossed out every charge.", "^008800INT +1^000000", "^008800DEX +1^000000", "^008800Resistance to Curse +20%^000000", "Class:^6666CC Accessory^000000", "Weight:^009900 10^000000", "Jobs:^6666CC All Jobs^000000" },
+		identifiedDisplayName = "The Names, Read Out",
+		identifiedResourceName = "섬뜩한종이칼날",
+		identifiedDescriptionName = { "The last page of the ledger. Somebody has crossed out every charge.", "^008800INT +1^000000", "^008800DEX +1^000000", "^008800Resistance to Curse +20%^000000", "Class:^6666CC Accessory^000000", "Weight:^009900 10^000000", "Jobs:^6666CC All Jobs^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60528] = {
+		unidentifiedDisplayName = "Tansy's Good Knot",
+		unidentifiedResourceName = "썩은밧줄",
+		unidentifiedDescriptionName = { "It doesn't come undone.", "^008800AGI +1^000000", "^008800VIT +1^000000", "^008800Damage taken from Shadow attacks -5%^000000", "Class:^6666CC Accessory^000000", "Weight:^009900 10^000000", "Jobs:^6666CC All Jobs^000000" },
+		identifiedDisplayName = "Tansy's Good Knot",
+		identifiedResourceName = "썩은밧줄",
+		identifiedDescriptionName = { "It doesn't come undone.", "^008800AGI +1^000000", "^008800VIT +1^000000", "^008800Damage taken from Shadow attacks -5%^000000", "Class:^6666CC Accessory^000000", "Weight:^009900 10^000000", "Jobs:^6666CC All Jobs^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60529] = {
+		unidentifiedDisplayName = "Counsel's Eyeglass",
+		unidentifiedResourceName = "글래스",
+		unidentifiedDescriptionName = { "It has no glass in it. Nobody ever asked.", "^008800INT +1^000000", "^008800DEX +1^000000", "^008800Damage against Demon monsters +5%^000000", "Class:^6666CC Headgear^000000", "Defense:^009900 1^000000", "Weight:^009900 10^000000", "Jobs:^6666CC All Jobs^000000" },
+		identifiedDisplayName = "Counsel's Eyeglass",
+		identifiedResourceName = "글래스",
+		identifiedDescriptionName = { "It has no glass in it. Nobody ever asked.", "^008800INT +1^000000", "^008800DEX +1^000000", "^008800Damage against Demon monsters +5%^000000", "Class:^6666CC Headgear^000000", "Defense:^009900 1^000000", "Weight:^009900 10^000000", "Jobs:^6666CC All Jobs^000000" },
+		slotCount = 0,
+		ClassNum = 3,
+		costume = false
+	},
+	[60530] = {
+		unidentifiedDisplayName = "Hangman's Purse",
+		unidentifiedResourceName = "주머니",
+		unidentifiedDescriptionName = { "He was paid by the head.", "Holds 5 Orange Potions and an Emveretarcon, and sometimes a second one.", "Weight:^009900 20^000000" },
+		identifiedDisplayName = "Hangman's Purse",
+		identifiedResourceName = "주머니",
+		identifiedDescriptionName = { "He was paid by the head.", "Holds 5 Orange Potions and an Emveretarcon, and sometimes a second one.", "Weight:^009900 20^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[60516] = {
 		unidentifiedDisplayName = "Rimecoil's Shed Skin",
 		unidentifiedResourceName = "음식보자기",
@@ -20178,6 +20255,28 @@ tbl_custom = {
 		identifiedDescriptionName = { "^1E9E1ETier 1 Wayfarer Unique^000000", "Everyone in the village knew exactly how long it was.", "^C47A00STR +3, ATK +10^000000", "^C47A00Damage against Demihuman and Fish monsters +10%^000000", "^C47A00Attacks have a 10% chance to cast Spear Stab Lv 5 on the target^000000", "^C47A00Kills have a 15% chance to beat the drum: ATK +30 for 5 seconds^000000", "^C47A00STR +5~10^000000", "^C47A00ATK +15~30^000000", "^C47A00HIT +10~20^000000", "Class:^6666CC One-Handed Spear^000000", "Attack:^CC0000 60^000000", "Weight:^009900 100^000000", "Weapon Level:^009900 1^000000", "Level Requirement:^009900 25^000000", "Jobs:^6666CC Swordman classes^000000" },
 		slotCount = 4,
 		ClassNum = 4,
+		costume = false
+	},
+	[685771] = {
+		unidentifiedDisplayName = "Unique Garment",
+		unidentifiedResourceName = "후드",
+		unidentifiedDescriptionName = { "An unidentified ^1E9E1ETier 1 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Black Hood",
+		identifiedResourceName = "후드",
+		identifiedDescriptionName = { "^1E9E1ETier 1 Wayfarer Unique^000000", "There's a different face in it every time you look.", "^C47A00AGI +2, FLEE +8^000000", "^C47A00Damage taken from Demihuman and Demon monsters -8%^000000", "^C47A00When hit, 8% chance to cast Increase AGI Lv 5 on yourself^000000", "^C47A00AGI +5~10^000000", "^C47A00Max HP +150~300^000000", "^C47A00DEF +20~35^000000", "Class:^6666CC Garment^000000", "Defense:^0000FF 10^000000", "Weight:^009900 20^000000", "Level Requirement:^009900 28^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[685772] = {
+		unidentifiedDisplayName = "Unique Garment",
+		unidentifiedResourceName = "후드",
+		unidentifiedDescriptionName = { "An unidentified ^1E9E1ETier 1 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Black Hood",
+		identifiedResourceName = "후드",
+		identifiedDescriptionName = { "^1E9E1ETier 1 Wayfarer Unique^000000", "There's a different face in it every time you look.", "^C47A00AGI +2, FLEE +8^000000", "^C47A00Damage taken from Demihuman and Demon monsters -8%^000000", "^C47A00When hit, 8% chance to cast Increase AGI Lv 5 on yourself^000000", "^C47A00AGI +5~10^000000", "^C47A00Max HP +150~300^000000", "^C47A00DEF +20~35^000000", "Class:^6666CC Garment^000000", "Defense:^0000FF 10^000000", "Weight:^009900 20^000000", "Level Requirement:^009900 28^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 2,
+		ClassNum = 0,
 		costume = false
 	},
 	[682241] = {
@@ -46129,6 +46228,28 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[73247] = {
+		unidentifiedDisplayName = "Foil Shroud Moth Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "FLEE +9", "Damage taken from Wind attacks -12%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Shroud Moth Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "FLEE +9", "Damage taken from Wind attacks -12%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73248] = {
+		unidentifiedDisplayName = "Foil Hangman Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "STR +3", "Damage against Demihuman monsters +12%", "6% chance to make the target bleed on attack", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Hangman Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "STR +3", "Damage against Demihuman monsters +12%", "6% chance to make the target bleed on attack", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[73786] = {
 		unidentifiedDisplayName = "Foil Withered Willow Card",
 		unidentifiedResourceName = "이름없는카드",
@@ -59718,6 +59839,17 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[83247] = {
+		unidentifiedDisplayName = "Elite Shroud Moth Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "FLEE +11", "Damage taken from Wind attacks -14%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Shroud Moth Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "FLEE +11", "Damage taken from Wind attacks -14%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[83786] = {
 		unidentifiedDisplayName = "Elite Withered Willow Card",
 		unidentifiedResourceName = "이름없는카드",
@@ -62657,6 +62789,17 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[60329] = {
+		unidentifiedDisplayName = "Hangman's Grove Album",
+		unidentifiedResourceName = "낡은카드첩",
+		unidentifiedDescriptionName = { "A card album from Hangman's Grove with one card still tucked inside.", "Opens into a random regular card from the Hangman's Grove set. If your album already holds the card, a second one is rolled and you keep the one you pick.", "Weight:^009900 2^000000" },
+		identifiedDisplayName = "Hangman's Grove Album",
+		identifiedResourceName = "낡은카드첩",
+		identifiedDescriptionName = { "A card album from Hangman's Grove with one card still tucked inside.", "Opens into a random regular card from the Hangman's Grove set. If your album already holds the card, a second one is rolled and you keep the one you pick.", "Weight:^009900 2^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	-- End of card albums.
 }
 
@@ -65205,6 +65348,28 @@ tbl_override = {
 		identifiedDisplayName = "Vashk Card",
 		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = { "STR +2", "Damage against Demihuman monsters +15%", "8% chance to cast Spear Stab level 3 on attack", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63247] = {
+		unidentifiedDisplayName = "Shroud Moth Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "FLEE +8", "Damage taken from Wind attacks -10%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Shroud Moth Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "FLEE +8", "Damage taken from Wind attacks -10%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63248] = {
+		unidentifiedDisplayName = "Hangman Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "STR +2", "Damage against Demihuman monsters +10%", "5% chance to make the target bleed on attack", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Hangman Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "STR +2", "Damage against Demihuman monsters +10%", "5% chance to make the target bleed on attack", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false

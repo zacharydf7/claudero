@@ -1017,6 +1017,8 @@ OnInit:
 	callsub S_Card, 63244, 13, 1, 2, 3, 4, 5, 53, 2, 3, 5, 6, 8;	// Reedcutter Card
 	callsub S_Card, 63245, 28, 1, 2, 3, 4, 4, 101, 2, 4, 6, 8, 10;	// Shrineback Card
 	callsub S_Card, 63246, 0, 1, 2, 2, 2, 2, 50, 2, 3, 5, 6, 8, 172, 1, 2, 3, 4, 5;	// Vashk Card
+	callsub S_Card, 63247, 30, 1, 2, 3, 4, 5, 109, 1, 2, 3, 4, 5;	// Shroud Moth Card
+	callsub S_Card, 63248, 0, 1, 2, 2, 2, 2, 50, 1, 2, 3, 4, 5, 137, 50, 100, 150, 200, 250;	// Hangman Card
 	callsub S_Card, 63786, 8, 2, 3, 4, 5, 6, 2, 1, 2, 2, 2, 2;	// Withered Willow Card
 	callsub S_Card, 63787, 83, 4, 7, 11, 14, 18, 7, 30, 60, 90, 120, 150;	// Lost Woodsman Card
 	callsub S_Card, 63788, 13, 2, 4, 6, 8, 10, 143, 150, 300, 450, 600, 750;	// Grave Spore Card

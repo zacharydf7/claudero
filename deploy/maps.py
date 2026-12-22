@@ -275,6 +275,11 @@ CLONES += [
 CLONES += [
     ("a3_shrine", "iz_dun04", "The Coral Sanctum", None),
 ]
+# The Hangman's Grove (npc/custom/act1.txt, #201): a dead wood off the Haunted Woods, Act 1's, last for the same reason. It
+# keeps the misty forest's own music for now.
+CLONES += [
+    ("a1_fild09", "nif_fild03", "Hangman's Grove", None),
+]
 
 BEGIN = "// --- Custom maps, written by deploy/maps.py ---"
 END = "// --- End of custom maps ---"

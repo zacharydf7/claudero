@@ -71,6 +71,7 @@ AREAS = [
     (8, 'Rotmire Mangrove', 'Mirewalker', ['a3_tide01'], ('matk', None, 4)),
     (8, 'Stormtide Coast', 'Stormbreaker', ['a3_tide02'], ('atk', None, 4)),
     (8, 'The Coral Sanctum', 'Gorgonbane', ['a3_shrine'], ('race', 'Fish', 8)),
+    (1, "Hangman's Grove", 'Gallowsbreaker', ['a1_fild09'], ('subrace', 'Demon', 4)),
 ]
 
 # Each act's set, done when every area set of the act is full: its name, title and bonuses.

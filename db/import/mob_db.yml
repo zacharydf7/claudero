@@ -8363,6 +8363,101 @@ Body:
         StealProtected: true
       - Item: Vashks_Reach
         Rate: 150
+  # The Hangman's Grove's Shroud Moth and its boss (npc/custom/act1.txt and hangmans_grove.txt, #201). The moths leave
+  # players alone. The Hangman comes when his gallows are dressed, and hides in a line-up of three hoods.
+  - Id: 31565
+    AegisName: A1_SHROUD_MOTH
+    Name: Shroud Moth
+    Level: 22
+    Hp: 1250
+    BaseExp: 140
+    JobExp: 112
+    Attack: 15
+    Attack2: 8
+    Defense: 22
+    MagicDefense: 14
+    Str: 18
+    Agi: 22
+    Vit: 10
+    Int: 16
+    Dex: 22
+    Luk: 8
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Insect
+    Element: Wind
+    ElementLevel: 1
+    WalkSpeed: 190
+    AttackDelay: 1500
+    AttackMotion: 600
+    ClientAttackMotion: 288
+    DamageMotion: 300
+    Ai: 01
+    Drops:
+      - Item: Shroud_Scrap
+        Rate: 2000
+      - Item: Fluff
+        Rate: 5000
+      - Item: Wing_Of_Butterfly
+        Rate: 300
+      - Item: Transparent_Cloth
+        Rate: 500
+      - Item: Elunium_Stone
+        Rate: 12
+      - Item: Shroud_Moth_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31566
+    AegisName: A1_HANGMAN
+    Name: The Hangman
+    Level: 29
+    Hp: 13500
+    BaseExp: 900
+    JobExp: 720
+    Attack: 26
+    Attack2: 14
+    Defense: 38
+    MagicDefense: 22
+    Str: 54
+    Agi: 20
+    Vit: 34
+    Int: 14
+    Dex: 34
+    Luk: 14
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Demihuman
+    Element: Dark
+    ElementLevel: 2
+    WalkSpeed: 220
+    AttackDelay: 1500
+    AttackMotion: 900
+    ClientAttackMotion: 504
+    DamageMotion: 480
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Hangmans_Purse
+        Rate: 10000
+      - Item: Rotten_Rope
+        Rate: 10000
+      - Item: Bronze_Chest_Key
+        Rate: 3500
+      - Item: Elunium_Stone
+        Rate: 1600
+      - Item: Oridecon_Stone
+        Rate: 1100
+      - Item: Old_Blue_Box
+        Rate: 1000
+      - Item: Hangman_Card
+        Rate: 1
+        StealProtected: true
+      - Item: Black_Hood
+        Rate: 150
   # Spore Hollow (npc/custom/act1.txt): its own monsters for levels 12 to 18, with looks that fit a damp,
   # fungal forest (mob_avail.yml), with behaviors (mob_skill_db.txt, mob_chat_db.yml) and their own cards.
   # The official monsters they replace live on in Act 1's Memory Rift.

@@ -542,35 +542,35 @@ to the next, so a new player always knows where to go and never has to look up a
   stay collectible. A rift opens onto ten of its act's maps a week, a new ten every Monday, and works through them all
   (Act 5 has only seven, so its rift opens onto every one); its menu gives each map's recommended power (from its
   monsters' stats, see Power) and whether an MVP lives there.
-- The Haunted Woods is the act's darkest field: dim, blue-green light, fog and a haunting track of its own, with ten regular
-  monsters cloned from official ones and given new names, elements and behaviors. Withered Willows stand still until
-  someone comes close, Lost Woodsmen beg for help, Ghost Wolves hunt in packs of three, Wisps slip away and Hanging
-  Trees call them. Earth trees, Ghost spirits and Undead or Shadow corpses are mixed so that no one weapon element
-  answers everything. The deep woods, the middle and east farthest from every way in, hold ten each of four
-  more (#201): Lantern Ghosts, which teleport away when hit, Night Mares, Forest Wraiths and Wailing Banshees. They
-  were rare spawns with treasure drops until #201 made them regular, with drops cut to a normal monster's. The woods'
-  trees drop Cursed Bark for the Guild Hall's Arcanum and its spirits Ectoplasm for the Alchemy Lab, and each of its
-  14 monsters has a card of its own. Two bosses haunt it (npc/custom/haunted_woods.txt), the Headless Horseman every
+- The Haunted Woods is the act's darkest field: dim, blue-green light, fog and a haunting track of its own, with about
+  230 spawns of ten regular monsters (#201), cloned from official ones and given new names, elements and behaviors. Lost
+  Woodsmen, who beg for help, and Wisps, which slip away, are everywhere. The rest keep to places of their own: Ghost
+  Wolves hunt in packs of five on the ring of paths around the deep woods, Pumpkin Wraiths and Jack-o'-Lurkers have the
+  patch by the east entrance, Weeping Maidens the pond's shore, Wailing Banshees the graveyard in the southeast, and
+  Lantern Ghosts, which teleport away when hit, and Night Mares the deep woods in the middle. A few Withered Willows
+  stand around the woodcutter's cabin for his quest. The other dead trees, the Grave Spores and the Forest Wraiths moved
+  to the Hangman's Grove, and come back for the Witching Hour. Its spirits drop Ectoplasm for the Alchemy Lab, and each
+  of its monsters has a card of its own. Two bosses haunt it (npc/custom/haunted_woods.txt), the Headless Horseman every
   30 to 45 minutes and the Hollow King, an MVP, every 2 to 2.25 hours. The Horseman rides a loop through the woods, and
-  the King holds the clearing at its heart. At 60% HP the King blinds those near him and raises a Hanging Tree; under
-  25% he flickers around the clearing and calls the Horseman to his side. The Horseman drops the Horseman's Lantern,
-  and the King the Hollow King's Crown, a card and Hollow Crown Shards. The woods' monsters also drop five materials,
-  five uniques found only there and consumables: Witchlight Candles against Blind, Hollow Tonics against Curse, Spirit
-  Wards against Shadow and Ghost damage, Grave Dust that reveals hidden monsters, and Pumpkin Pies. The Woods Hermit by
-  the west entrance makes four more uniques from the materials and the King's shards, and sells the candles, tonics and
-  wards. Arrow Crafting turns Cursed Bark and the five materials into arrows. Every few minutes the woods scares whoever
-  is in it: whispers, a ghost that's gone in a blink, a lost girl who turns into a Weeping Maiden, footsteps, a chest
-  that bites, or a candle path that sometimes ends at a cache. At midnight and at a random time every 3 to 4 hours, the
-  20-minute Witching Hour darkens the woods and changes its music, doubles its Ghost and Undead monsters and sends a
-  procession of Mourning Spirits along the Horseman's loop; the last spirit to fall leaves a Spirit Chest. During it,
-  monsters give 25% more base EXP and drop items 25% more often, and every 50 kills earn a token that the hermit trades
-  for a Silver Chest Key or a costume Witch's Hat. Graves, a broken wagon and the old chapel's ruins in the King's
-  clearing dress the map. Six side quests (#201) end some of the woods' ghost stories: the Weeping Mother by the chapel
-  wants her child's keepsakes from the Weeping Maidens (and the lost girl stops appearing to that account), a
-  woodcutter's ghost wants his axe back and the willows cleared from his cabin, the hermit asks players to follow five
-  candle paths to their end (the Lantern of the Lost then costs half), a ghost-hunter at the south entrance wants five
-  Lantern Ghosts and a Possessed elite beaten after all its Wisps, a stablehand at the north entrance wants the
-  Horseman beaten during a Witching Hour (the Rider's Spur is faster in the woods only), and a farmer at the east
+  the King holds the clearing at its heart. At 60% HP the King blinds those near him and raises a Hanging Tree and three
+  Wisps; under 25% he flickers around the clearing and calls the Horseman to his side. The Horseman drops the Horseman's
+  Lantern, and the King the Hollow King's Crown, a card and Hollow Crown Shards. The woods' monsters also drop five
+  materials, five uniques found only there and consumables: Witchlight Candles against Blind, Hollow Tonics against
+  Curse, Spirit Wards against Shadow and Ghost damage, Grave Dust that reveals hidden monsters, and Pumpkin Pies. The
+  Woods Hermit by the west entrance makes four more uniques from the materials and the King's shards, and sells the
+  candles, tonics and wards. Arrow Crafting turns Cursed Bark and the five materials into arrows. Every few minutes the
+  woods scares whoever is in it: whispers, a ghost that's gone in a blink, a lost girl who turns into a Weeping Maiden,
+  footsteps, a chest that bites, or a candle path that sometimes ends at a cache. At midnight and at a random time every
+  3 to 4 hours, the 20-minute Witching Hour darkens the woods and changes its music, doubles its Ghost and Undead
+  monsters and sends a procession of Mourning Spirits along the Horseman's loop; the last spirit to fall leaves a Spirit
+  Chest. During it, monsters give 25% more base EXP and drop items 25% more often, and every 50 kills earn a token that
+  the hermit trades for a Silver Chest Key or a costume Witch's Hat. Graves, a broken wagon and the old chapel's ruins
+  in the King's clearing dress the map. Six side quests (#201) end some of the woods' ghost stories: the Weeping Mother
+  by the chapel wants her child's keepsakes from the Weeping Maidens (and the lost girl stops appearing to that
+  account), a woodcutter's ghost wants his axe back and the willows cleared from his cabin, the hermit asks players to
+  follow five candle paths to their end (the Lantern of the Lost then costs half), a ghost-hunter at the south entrance
+  wants five Lantern Ghosts and a Possessed elite beaten after all its Wisps, a stablehand at the north entrance wants
+  the Horseman beaten during a Witching Hour (the Rider's Spur is faster in the woods only), and a farmer at the east
   entrance wants 15 gourds back from the Pumpkin Wraiths and Jack-o'-Lurkers.
 - The Moonlit Hollows' first floor (levels 22 to 26, #203), a flooded cave past the Haunted Woods, has five monsters of
   its own: Moon Jellies, which slow their prey; Silt Crabs, which hide in the silt until a Moon Jelly dies within 5
@@ -601,6 +601,26 @@ to the next, so a new player always knows where to go and never has to look up a
   capture with a net), Toll's undelivered letters (a delivery over three maps) and the Shell Shrine (a build). Shrine
   Roof drops only from Shrineback and Vashk's Reach from Vashk. It has the Fenstalker album set (Stun resistance) and
   keeps the official jungle music.
+- The Hangman's Grove (levels 18 to 29, #201, npc/custom/hangmans_grove.txt), off the Haunted Woods' north by the pond,
+  is a village that hanged people until the trees got used to it. Withered Willows and Shroud Moths are everywhere,
+  Grave Spores have the burial ground in the southeast, Hollow Elders the old orchards in the west and south, Forest
+  Wraiths the eastern woods, and Hanging Trees the Gallows Walk in the northwest. Its trees drop Cursed Bark for the
+  Guild Hall's Arcanum. The grove's own mechanic is the Hanging Trees: they stand still while anybody nearby is looking
+  their way (the way a character's body faces, playerdir), and jump two cells closer a second when nobody is. One that
+  reaches somebody from behind takes 12% of their Max HP, at most every 5 seconds. Its roots are out of the ground for 3
+  seconds after it moves, and it takes half as much damage again, so players lure one with their back and then turn on
+  it. There's no event and no elite trait. The Hangman has no timer: players dress his gallows with rope from the trees
+  and cloth from the moths, and he rests 15 minutes after he falls. He throws a noose at somebody every 11 seconds,
+  which holds and hurts whoever stays on its mark. At two thirds and one third of his HP he hides in a line-up of three
+  hoods that each say something. Exactly one of them tells the truth, and that always settles which one he is (the
+  script draws until it does). Pointing him out leaves him helpless for 8 seconds, taking half as much damage again; a
+  wrong guess hurts everyone nearby and shuffles them. Wat Tolley's and Magistrate Thale's Dead to Rights is five
+  tasks: hear three of the hanged, find what's wrong with the court's ledger, walk the condemned's last walk without a
+  tree getting hold of you, beat the Hangman, and give a verdict on the magistrate, who hanged them all on his own word:
+  the rope (Thale's Chain of Office) or reading out every name (The Names, Read Out). The side quests are Tansy's swing,
+  on the one tree of three that nobody was hanged from, and the five exhibits of Barnaby Strix, an owl and counsel for
+  the defense. The Black Hood drops only from the Hangman. It has the Gallowsbreaker album set and keeps the misty
+  forest's official music.
 - Below it, the Moonlit Hollows' drowned crypt (F2 and F3, levels 28 to 32) holds the dead of an old moon-worshipping
   court and their keepers: Tomb Hoppers that curse; Chained Mourners that curse and knock their prey back with Spear
   Stab; Drowned Prisoners that help their own kind, slow their prey and cast Quagmire; Funeral Puppets that cast Soul

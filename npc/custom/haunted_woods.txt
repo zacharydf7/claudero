@@ -158,6 +158,7 @@ S_King:
 		for (.@i = 0; .@i < .@n; .@i++)
 			sc_start SC_BLIND, 10000, 0, 10000, SCSTART_NOTICKDEF, .@aids[.@i];
 		monster .Map$, .@x, .@y, "Hanging Tree", 31108, 1;
+		monster .Map$, .@x, .@y, "Wisp", 31102, 3;
 	}
 	if (.KingPhase == 2 && .@hp < 25) {
 		.KingPhase = 3;
@@ -292,11 +293,11 @@ OnInit:
 
 //===== Witching Hour ========================================
 // Twenty minutes when the woods turns against everyone in it, at midnight and at a random time every 3 to 4 hours.
-// The woods goes dark and its music changes. Its spawns' Ghost and Undead monsters rise a second time, with Pumpkin
-// Wraiths in packs of five, and a procession of eight Mourning Spirits walks the Horseman's loop: laying them all to
-// rest raises a Spirit Chest. Monsters give 25% more base EXP and drop their items
-// 25% more often, every 50 kills earn a Witching Hour Token, and the scares come every minute. At dawn the event's
-// monsters still standing fade away.
+// The woods goes dark and its music changes. More of its Ghost and Undead monsters rise, Grave Spores and Forest
+// Wraiths come over from the Hangman's Grove, Pumpkin Wraiths walk in packs of five, and a procession of eight Mourning
+// Spirits walks the Horseman's loop: laying them all to rest raises a Spirit Chest. Monsters give 25% more base EXP and
+// drop their items 25% more often, every 50 kills earn a Witching Hour Token, and the scares come every minute. At dawn
+// the event's monsters still standing fade away.
 -	script	WitchingHour	-1,{
 OnInit:
 	.Map$ = "a1_fild04";
@@ -305,11 +306,11 @@ OnInit:
 	// The event's music, and the woods' own (deploy/maps.py) to bring back at dawn.
 	.EventBGM$ = "evermore_a1_witching_hour";
 	.MapBGM$ = "evermore_a1_haunted_woods";
-	// The extra monsters, as <monster> <count> pairs: the Ghost and Undead monsters of the map's spawns (act1.txt) once
-	// more, the Lost Woodsmen, Grave Spores, Wisps and Ghost Wolves anywhere in the woods, and (.Deep) ten each of the
-	// Lantern Ghosts, Night Mares and Forest Wraiths in their own spawn areas, so they stay in the deep woods.
+	// The extra monsters: Lost Woodsmen, Grave Spores, Wisps and Ghost Wolves anywhere in the woods, as <monster>
+	// <count> pairs, and (.Deep) ten each of the Lantern Ghosts and Night Mares where they usually spawn (act1.txt) and
+	// of the Forest Wraiths east of them, so they stay in the deep woods.
 	setarray .Extra, 31100, 30, 31101, 15, 31102, 14, 31103, 12;
-	setarray .Deep, 31109, 262, 272, 18, 25, 31110, 220, 225, 28, 25, 31111, 285, 140, 20, 20;
+	setarray .Deep, 31109, 200, 222, 74, 20, 31110, 202, 134, 76, 20, 31111, 285, 140, 20, 20;
 	.WraithPacks = 4;
 	.Spirits = 8;
 	.Next = gettimetick(2) + rand(10800, 14400);
@@ -760,7 +761,7 @@ OnInit:
 // The quests' text is in deploy/client/quests.lua, and their kill counts and quest drops in db/import/quest_db.yml.
 
 // F_WoodsKill (a kill hook, killhook.txt): what the side quests ask of a kill, for each party member on the map who
-// has the quest. A Weeping Maiden has a 10% chance to give back one of the child's keepsakes still missing (The
+// has the quest. A Weeping Maiden has a 5% chance to give back one of the child's keepsakes still missing (The
 // Weeping Mother). A quest drop can't do it: quest_db.yml keeps one drop for each monster. A1WoodsHunt keeps the
 // other two, a bit each: 1 for a Possessed elite beaten after every Wisp it shed (Lantern Hunt), and 2 for the
 // Headless Horseman beaten during a Witching Hour (Ride at Midnight).
@@ -788,7 +789,7 @@ function	script	F_WoodsKill	{
 			questinfo_refresh;
 			dispbottom .@text$[.@bit], 0xB0A0FF;
 		}
-		if (.@mob == 31106 && checkquest(91048) == 1 && !A1Keepsakes && rand(100) < 10) {
+		if (.@mob == 31106 && checkquest(91048) == 1 && !A1Keepsakes && rand(100) < 5) {
 			.@next = 0;
 			for (.@k = 2; .@k >= 0; .@k--) {
 				if (!F_Have(.@kept[.@k]))
@@ -889,8 +890,8 @@ a1_fild04,95,150,4	script	Woodcutter's Ghost	4_M_DIEMAN,{
 			"know what it's for.";
 		next;
 		mes "[Woodcutter's Ghost]";
-		mes "Get my axe back from the Lost Woodsmen, and clear 20 of those Withered Willows from around my cabin. They " +
-			"stand still like any tree. Until you're close.";
+		mes "Get my axe back from the Lost Woodsmen, and clear 20 of those Withered Willows, here or up north where " +
+			"they come from. They stand still like any tree. Until you're close.";
 		mes "^777777(" + callfunc("F_PowerLine", 18, 22) + ")^000000";
 		next;
 		if (select("I'll do it:Not now") == 2)
@@ -1053,9 +1054,9 @@ OnInit:
 }
 
 //===== Props ================================================
-// Graves by the Grave Spores, the caravan's broken wagon by its Lost Crate, a lantern hanging from a dead branch, the
-// woodcutter's woodpile, and the ruins of the old chapel in the Hollow King's clearing. The letter after # picks what a
-// click shows.
+// The graveyard in the south-east and the graves in the north-west, the caravan's broken wagon by its Lost Crate, a
+// lantern hanging from a dead branch, the woodcutter's woodpile, and the ruins of the old chapel in the Hollow King's
+// clearing. The letter after # picks what a click shows.
 -	script	WoodsProp	-1,{
 	.@kind$ = charat(strnpcinfo(2), 0);
 	if (.@kind$ == "g")
@@ -1080,15 +1081,15 @@ a1_fild04,113,291,4	duplicate(WoodsProp)	Old Grave#g2	MOB_TOMB
 a1_fild04,116,290,4	duplicate(WoodsProp)	Old Grave#g3	MOB_TOMB
 a1_fild04,119,291,4	duplicate(WoodsProp)	Old Grave#g4	MOB_TOMB
 a1_fild04,108,286,4	duplicate(WoodsProp)	Coffin#c1	4_NFCOFFIN
-a1_fild04,252,240,4	duplicate(WoodsProp)	Old Grave#g5	MOB_TOMB
-a1_fild04,255,241,4	duplicate(WoodsProp)	Old Grave#g6	MOB_TOMB
-a1_fild04,258,240,4	duplicate(WoodsProp)	Old Grave#g7	MOB_TOMB
-a1_fild04,261,241,4	duplicate(WoodsProp)	Coffin#c2	4_NFCOFFIN
-a1_fild04,179,279,4	duplicate(WoodsProp)	Old Grave#g8	MOB_TOMB
-a1_fild04,181,279,4	duplicate(WoodsProp)	Old Grave#g9	MOB_TOMB
-a1_fild04,185,279,4	duplicate(WoodsProp)	Old Grave#g10	MOB_TOMB
-a1_fild04,187,279,4	duplicate(WoodsProp)	Old Grave#g11	MOB_TOMB
-a1_fild04,191,278,4	duplicate(WoodsProp)	Coffin#c3	4_NFCOFFIN
+a1_fild04,308,82,4	duplicate(WoodsProp)	Old Grave#g5	MOB_TOMB
+a1_fild04,312,83,4	duplicate(WoodsProp)	Old Grave#g6	MOB_TOMB
+a1_fild04,316,82,4	duplicate(WoodsProp)	Old Grave#g7	MOB_TOMB
+a1_fild04,324,81,4	duplicate(WoodsProp)	Coffin#c2	4_NFCOFFIN
+a1_fild04,320,83,4	duplicate(WoodsProp)	Old Grave#g8	MOB_TOMB
+a1_fild04,312,62,4	duplicate(WoodsProp)	Old Grave#g9	MOB_TOMB
+a1_fild04,316,61,4	duplicate(WoodsProp)	Old Grave#g10	MOB_TOMB
+a1_fild04,320,62,4	duplicate(WoodsProp)	Old Grave#g11	MOB_TOMB
+a1_fild04,324,62,4	duplicate(WoodsProp)	Coffin#c3	4_NFCOFFIN
 a1_fild04,294,316,4	duplicate(WoodsProp)	Broken Wagon#w	4_EP18_WAGON
 a1_fild04,98,152,4	duplicate(WoodsProp)	Woodpile#p	4_WOODPILE
 a1_fild04,128,250,4	duplicate(WoodsProp)	Hanged Lantern#l	4_NFWISP

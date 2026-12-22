@@ -1,0 +1,916 @@
+//===== Hangman's Grove ======================================
+//= What happens in Hangman's Grove (a1_fild09, act1.txt), a village that hanged people until the trees got used to it
+//= (#201): the Hanging Trees on the Gallows Walk, which move while nobody's looking at them, and the Hangman, who comes
+//= when the gallows are dressed for him (both GroveWatch); Magistrate Thale's Dead to Rights, five tasks with a choice
+//= at the end; and the side quests, A Tree With Nobody In It and Exhibits. The quests' text is in
+//= deploy/client/quests.lua and their kill counts in db/import/quest_db.yml. deploy/acts/build.py reads the questinfo
+//= lines for the portal's Acts page.
+//============================================================
+
+// One timer, every second, runs the trees and the Hangman.
+-	script	GroveWatch	-1,{
+OnInit:
+	.Map$ = "a1_fild09";
+	// The Gallows Walk, which the trees don't leave, and what one does to somebody it catches from behind: a percent of
+	// Max HP, at most every .GripEvery seconds
+	setarray .Walk, 100, 226, 200, 312;
+	.GripHurts = 12;
+	.GripEvery = 5;
+	// How many seconds a tree's roots stay out of the ground after it moves, and the percent of damage it takes
+	.LooseFor = 3;
+	.LooseTakes = 150;
+	// Which way each of the eight directions (playerdir) looks
+	setarray .DirX, 0, -1, -1, -1, 0, 1, 1, 1;
+	setarray .DirY, 1, 1, 0, -1, -1, -1, 0, 1;
+
+	.StandX = 172;	// where the Hangman comes up, and the three hoods of his line-up
+	.StandY = 327;
+	setarray .HoodX, 164, 171, 176;
+	.HoodY = 326;
+	setarray .Hood$, "left", "middle", "right";
+	.LineLasts = 30;	// seconds to point him out
+	.WrongHurts = 15;	// percent of Max HP
+	.CaughtFor = 8;	// seconds he stands there once he's been picked out, and the percent of damage he takes
+	.CaughtTakes = 150;
+	.NooseEvery = 11;	// seconds between two nooses, and the percent of Max HP one takes
+	.NooseHurts = 14;
+	$@GroveRests = 900;	// seconds until he can be called again
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	callsub S_Hangman;
+	if (getmapusers(.Map$))
+		callsub S_Trees;
+	end;
+
+//===== The Hanging Trees
+// S_Trees: a Hanging Tree behind everybody near it, so that nobody looks its way, moves two cells closer each second.
+// Its roots are out of the ground then, and it takes more damage. Beside somebody who still hasn't turned around, it
+// takes hold of them.
+S_Trees:
+	.@now = gettimetick(2);
+	.@n = getareaunits(BL_PC, .Map$, .Walk[0], .Walk[1], .Walk[2], .Walk[3], .@aids);
+	if (!.@n)
+		return;
+	for (.@p = 0; .@p < .@n; .@p++) {
+		.@dead[.@p] = isdead(.@aids[.@p]);
+		getmapxy .@m$, .@px[.@p], .@py[.@p], BL_PC, .@aids[.@p];
+		.@dir[.@p] = playerdir(.@aids[.@p]);
+	}
+	.@trees = getareaunits(BL_MOB, .Map$, .Walk[0], .Walk[1], .Walk[2], .Walk[3], .@gids);
+	freeloop(1);
+	for (.@i = 0; .@i < .@trees; .@i++) {
+		.@tree = .@gids[.@i];
+		getunitdata .@tree, .@mob;
+		if (.@mob[UMOB_MOBID] != 31108 || .@mob[UMOB_HP] <= 0)
+			continue;
+		.@x = .@mob[UMOB_X];
+		.@y = .@mob[UMOB_Y];
+		.@seen = false;
+		.@near = 11;
+		for (.@p = 0; .@p < .@n; .@p++) {
+			.@away = distance(.@x, .@y, .@px[.@p], .@py[.@p]);
+			if (.@dead[.@p] || .@away > 12)
+				continue;
+			if ((.@x - .@px[.@p]) * .DirX[.@dir[.@p]] + (.@y - .@py[.@p]) * .DirY[.@dir[.@p]] > 0)
+				.@seen = true;
+			if (.@away < .@near) {
+				.@near = .@away;
+				.@who = .@p;
+			}
+		}
+		if (!.@seen && .@near > 1 && .@near < 11)
+			callsub S_Creep, .@tree, .@x, .@y, .@px[.@who], .@py[.@who], .@aids[.@who];
+		else if (!.@seen && .@near <= 1)
+			callsub S_Grip, .@tree, .@aids[.@who];
+		.@takes = $@GroveLoose[.@tree] > .@now ? .LooseTakes : 100;
+		if (.@mob[UMOB_DAMAGETAKEN] != .@takes)
+			setunitdata .@tree, UMOB_DAMAGETAKEN, .@takes;
+	}
+	return;
+
+// S_Creep <tree>, <x>, <y>, <to x>, <to y>, <player>: the tree is suddenly up to two cells closer.
+S_Creep:
+	for (.@step = min(distance(getarg(1), getarg(2), getarg(3), getarg(4)) - 1, 2); .@step > 0; .@step--) {
+		.@x = getarg(1) + cap_value(getarg(3) - getarg(1), -.@step, .@step);
+		.@y = getarg(2) + cap_value(getarg(4) - getarg(2), -.@step, .@step);
+		if (.@x < .Walk[0] || .@y < .Walk[1] || .@x > .Walk[2] || .@y > .Walk[3])
+			continue;
+		// Not into a wall, or on top of another tree
+		if (!checkcell(.Map$, .@x, .@y, cell_chkpass) || getareaunits(BL_MOB, .Map$, .@x, .@y, .@x, .@y))
+			continue;
+		unitwarp getarg(0), .Map$, .@x, .@y;
+		$@GroveLoose[getarg(0)] = gettimetick(2) + .LooseFor;
+		if (attachrid(getarg(5))) {
+			if (gettimetick(2) >= @grovecreak) {
+				@grovecreak = gettimetick(2) + 15;
+				soundeffect "wander_man_move.wav", 0;
+				dispbottom "Something creaks behind you.", 0xBBAACC;
+			}
+			detachrid;
+		}
+		return;
+	}
+	return;
+
+// S_Grip <tree>, <player>
+S_Grip:
+	if (!attachrid(getarg(1)))
+		return;
+	if (gettimetick(2) >= @grovegrip) {
+		@grovegrip = gettimetick(2) + .GripEvery;
+		$@GroveLoose[getarg(0)] = gettimetick(2) + .LooseFor;
+		specialeffect2 EF_BASH;
+		percentheal -.GripHurts, 0;
+		dispbottom "A rope drops over your head from behind, and pulls. Turn around!", 0xFFAA66;
+		if (@grovewalk) {
+			@grovewalk = 0;
+			dispbottom "One of them caught you. Go back to Wat and walk it again.", 0xFFAA66;
+		}
+	}
+	detachrid;
+	return;
+
+//===== The Hangman
+// S_Hangman: every .NooseEvery seconds he throws a noose, which holds whoever's still on its mark two seconds later. At
+// two thirds and one third of his HP he steps into a line-up. Left alone for three minutes, long enough for somebody
+// who died to come back, he goes home.
+S_Hangman:
+	if (!.Hangman)
+		return;
+	if (unitexists(.Hangman))
+		getunitdata .Hangman, .@man;
+	if (.@man[UMOB_HP] <= 0) {
+		.Hangman = 0;
+		$@GroveUntil = gettimetick(2) + $@GroveRests;
+		mapannounce .Map$, "The Hangman drops, and the ropes on the gallows swing the other way for once.", bc_map,
+			0xBBAACC;
+		return;
+	}
+	.@now = gettimetick(2);
+	if (.Line) {
+		if (.@now >= .Line) {
+			.Line = 0;
+			callsub S_Disperse;
+			callfunc "F_BossShow", .Hangman, .Map$, .StandX, .HoodY;
+			setunitdata .Hangman, UMOB_HP, .@man[UMOB_HP] + .@man[UMOB_MAXHP] / 20;
+			unittalk .Hangman, "The Hangman : No? Then it's you.";
+		} else if ((.Line - .@now) % 6 == 0) {
+			callsub S_Plead;
+		}
+		return;
+	}
+	if (.Caught) {
+		if (.@now < .Caught)
+			return;
+		.Caught = 0;
+		setunitdata .Hangman, UMOB_DAMAGETAKEN, 100;
+		setunitdata .Hangman, UMOB_MODE, .Mode;
+	}
+	.@hp = .@man[UMOB_HP] * 100 / .@man[UMOB_MAXHP];
+	if (.@hp <= 66 - 33 * .Lines && .Lines < 2) {
+		.Lines++;
+		callsub S_LineUp;
+		return;
+	}
+	if (.NooseAt && .@now >= .NooseAt) {
+		.NooseAt = 0;
+		.@n = getareaunits(BL_PC, .Map$, .NooseX - 1, .NooseY - 1, .NooseX + 1, .NooseY + 1, .@aids);
+		for (.@i = 0; .@i < .@n; .@i++)
+			sc_start SC_ANKLE, 2000, 0, 10000, SCSTART_NOTICKDEF, .@aids[.@i];
+		callfunc "F_Burst", .Map$, .NooseX, .NooseY, 1, .NooseHurts, "The noose closes on you! Next time, " +
+			"step off the mark before it does.";
+	}
+	.@n = getareaunits(BL_PC, .Map$, .@man[UMOB_X] - 14, .@man[UMOB_Y] - 14, .@man[UMOB_X] + 14, .@man[UMOB_Y] + 14,
+		.@aids);
+	.Alone = .@n || .@man[UMOB_TARGETID] ? 0 : .Alone + 1;
+	if (.Alone >= 180) {
+		removemonster .Hangman;
+		.Hangman = 0;
+		mapannounce .Map$, "The Hangman coils his rope and goes home. Nobody came.", bc_map, 0xBBAACC;
+		return;
+	}
+	if (.@man[UMOB_TARGETID] && .@now >= .NextNoose) {
+		.NextNoose = .@now + .NooseEvery;
+		.@aid = .@n ? .@aids[rand(max(.@n, 1))] : 0;
+		if (.@aid && !isdead(.@aid)) {
+			getmapxy .@m$, .NooseX, .NooseY, BL_PC, .@aid;
+			.NooseAt = .@now + 2;
+			movenpc "#gnoose", .NooseX, .NooseY;
+			specialeffect EF_LOCKON, AREA, "#gnoose";
+		}
+	}
+	return;
+
+// OnDressed: somebody has dressed the gallows ("The Gallows" below).
+OnDressed:
+	if (.Hangman)
+		end;
+	monster .Map$, .StandX, .StandY, "The Hangman", 31566, 1;
+	.Hangman = $@mobid[0];
+	.Mode = getmonsterinfo(31566, MOB_MODE);
+	.Lines = 0;
+	.Line = 0;
+	.Caught = 0;
+	.Alone = 0;
+	.NooseAt = 0;
+	.NextNoose = gettimetick(2) + .NooseEvery;
+	mapannounce .Map$, "The gallows creak in the north of the grove. The Hangman has come to see who wants " +
+		"him.", bc_map, 0xFFAA66;
+	end;
+
+// S_LineUp: he disappears, and three hooded men stand in a row. One of them is him, and exactly one of the three tells
+// the truth.
+S_LineUp:
+	.NooseAt = 0;
+	.Line = gettimetick(2) + .LineLasts;
+	callfunc "F_BossHide", .Hangman, .Map$, .StandX, .StandY;
+	callsub S_Testimony;
+	for (.@i = 0; .@i < 3; .@i++)
+		enablenpc "Hooded Man#gh" + .@i;
+	mapannounce .Map$, "Three hoods, and the Hangman's under one of them. Only one of the three is telling the " +
+		"truth. Point out the Hangman!", bc_map, 0xFFAA66;
+	callsub S_Plead;
+	return;
+
+// S_Testimony: what each of the three says (.Says: 0 "it isn't me", 1 to 3 "it's" and 4 to 6 "it isn't" the left,
+// middle or right one), drawn until only one of them can be the Hangman (.Real) with a single one telling the truth.
+S_Testimony:
+	freeloop(1);
+	do {
+		for (.@i = 0; .@i < 3; .@i++) {
+			.@other = (.@i + rand(1, 2)) % 3;
+			.Says[.@i] = rand(3) * 3;
+			if (.Says[.@i])
+				.Says[.@i] += .@other - 2;
+		}
+		.@fits = 0;
+		for (.@who = 0; .@who < 3; .@who++) {
+			.@true = 0;
+			for (.@i = 0; .@i < 3; .@i++) {
+				if (!.Says[.@i])
+					.@true += .@i != .@who;
+				else if (.Says[.@i] <= 3)
+					.@true += .Says[.@i] - 1 == .@who;
+				else
+					.@true += .Says[.@i] - 4 != .@who;
+			}
+			if (.@true == 1) {
+				.@fits++;
+				.Real = .@who;
+			}
+		}
+	} while (.@fits != 1);
+	return;
+
+S_Plead:
+	for (.@i = 0; .@i < 3; .@i++) {
+		.@line$ = "It isn't me.";
+		if (.Says[.@i]) {
+			.@at = (.Says[.@i] - 1) % 3;
+			.@line$ = (.Says[.@i] > 3 ? "It isn't" : "It's") + " the one " + (.@at == 1 ? "in" : "on") + " the " +
+				.Hood$[.@at] + ".";
+		}
+		npctalk .@line$, "Hooded Man#gh" + .@i;
+	}
+	return;
+
+S_Disperse:
+	for (.@i = 0; .@i < 3; .@i++)
+		disablenpc "Hooded Man#gh" + .@i;
+	return;
+
+// OnAccused: somebody has pointed at one of the three ($@GroveHood).
+OnAccused:
+	if (!.Line)
+		end;
+	if ($@GroveHood == .Real) {
+		.Line = 0;
+		.Caught = gettimetick(2) + .CaughtFor;
+		callsub S_Disperse;
+		callfunc "F_BossShow", .Hangman, .Map$, .HoodX[.Real], .HoodY;
+		setunitdata .Hangman, UMOB_MODE, 0;
+		setunitdata .Hangman, UMOB_DAMAGETAKEN, .CaughtTakes;
+		unittalk .Hangman, "The Hangman : ...How did you know?";
+		areaannounce .Map$, .StandX - 20, .StandY - 20, .StandX + 20, .StandY + 20, "That's him, and he's forgotten " +
+			"to run. Hit him now!", bc_area, 0xFFDD55;
+		end;
+	}
+	callsub S_Testimony;
+	specialeffect EF_HITBODY, AREA, "Hooded Man#gh" + $@GroveHood;
+	callsub S_Plead;
+	callfunc "F_Burst", .Map$, .HoodX[$@GroveHood], .HoodY, 14, .WrongHurts,
+		"Nothing under the hood but straw and a rope. They change places and start again.";
+	end;
+}
+a1_fild09,1,1,0	script	#gnoose	HIDDEN_NPC,{
+	end;
+}
+
+-	script	HoodedMan	-1,{
+	$@GroveHood = atoi(charat(strnpcinfo(2), 2));
+	donpcevent "GroveWatch::OnAccused";
+	end;
+
+OnInit:
+	disablenpc strnpcinfo(0);
+	end;
+}
+a1_fild09,164,326,4	duplicate(HoodedMan)	Hooded Man#gh0	1507
+a1_fild09,171,326,4	duplicate(HoodedMan)	Hooded Man#gh1	1507
+a1_fild09,176,326,4	duplicate(HoodedMan)	Hooded Man#gh2	1507
+
+a1_fild09,172,332,4	script	The Gallows	1503,{
+	mes "[The Gallows]";
+	if (gettimetick(2) < $@GroveUntil) {
+		.@left = $@GroveUntil - gettimetick(2);
+		mes "^777777The crossbeam is still rocking. He won't be back for another " + (.@left / 60 + 1) + " minute" +
+			(.@left < 60 ? "" : "s") + ".^000000";
+		close;
+	}
+	if (getvariableofnpc(.Hangman, "GroveWatch")) {
+		mes "^777777He's here already.^000000";
+		close;
+	}
+	mes "^777777The first tree they used, squared off and planed smooth. The hooks on it are empty.^000000";
+	mes "^777777Dress it with " + .Ropes + " " + getitemname(7218) + "s and " + .Hoods + " " + getitemname(60525) +
+		"s, and the man whose job it is will come and see who wants him.^000000";
+	mes "^777777(" + callfunc("F_PowerLine", 28, 30) + ")^000000";
+	next;
+	mes "[The Gallows]";
+	if (select("Dress the gallows:Leave it alone") == 2) {
+		mes "^777777Something in the crowd of trees sighs.^000000";
+		close;
+	}
+	if (F_Have(7218) < .Ropes || F_Have(60525) < .Hoods) {
+		mes "^777777You have " + F_Have(7218) + " of the ropes and " + F_Have(60525) + " of the scraps. The Hanging " +
+			"Trees have the rope, and the Shroud Moths have the cloth.^000000";
+		close;
+	}
+	// Somebody else may have done it while the menu was open.
+	if (getvariableofnpc(.Hangman, "GroveWatch") || gettimetick(2) < $@GroveUntil) {
+		mes "^777777Somebody beat you to it.^000000";
+		close;
+	}
+	F_Take(7218, .Ropes);
+	F_Take(60525, .Hoods);
+	donpcevent "GroveWatch::OnDressed";
+	mes "^777777You tie the last knot. Behind you, somebody admires it.^000000";
+	close;
+
+OnInit:
+	.Ropes = 5;
+	.Hoods = 3;
+	end;
+}
+
+//===== Dead to Rights =======================================
+// Five tasks. Magistrate Thale sends players to hear the three loudest of the hanged (91114, A1Hanged has a bit for
+// each) and to read his ledger (91115, A1Witness once they've seen what's wrong with it). Then Wat Tolley, one of the
+// three, has them walk the condemned's last walk without a tree catching them (91116, A1Walked) and beat the Hangman
+// (91117), and leaves the magistrate to them (91118). A1Verdict keeps what they did with him: 1 for the rope, 2 for
+// reading out the names.
+a1_fild09,222,188,4	script	Magistrate Thale	4_M_NFDEADMAN2,{
+	mes "[Magistrate Thale]";
+	if (checkquest(91118) == 2) {
+		mes "Forty-one. Agnes Moll. Forty-two. Peter Moll, her son. Forty-three...";
+		mes "^777777He doesn't look up. He's been told to start again if he loses his place.^000000";
+		close;
+	}
+	if (checkquest(91118) == 1) {
+		mes "You have the look of somebody who's been talking to the trees. I must warn you that they're all " +
+			"convicted liars.";
+		next;
+		switch (select("Put the rope over his head:Hand him the ledger, and make him read it out:Not yet")) {
+		case 1:
+			.@verdict = 1;
+			break;
+		case 2:
+			.@verdict = 2;
+			break;
+		default:
+			close;
+		}
+		setarray .@id, 60022, 60526;	// Bronze Chest Key, Thale's Chain of Office
+		setarray .@amount, 2, 1;
+		if (.@verdict == 2)
+			.@id[1] = 60527;	// The Names, Read Out
+		mes "[Magistrate Thale]";
+		if (!checkweight2(.@id, .@amount)) {
+			mes "You can't sentence anybody with your arms that full. Put something down first.";
+			close;
+		}
+		completequest 91118;
+		A1Verdict = .@verdict;
+		for (.@i = 0; .@i < 2; .@i++)
+			getitem .@id[.@i], .@amount[.@i];
+		getexp 6800, 4400;
+		callfunc "F_AreaLegacy", "#GroveLegacy", 1, 300, "Dead to Rights";
+		if (.@verdict == 1) {
+			mes "You can't. There's a procedure. There have to be witnesses, there has to be a...";
+			mes "^777777He looks at the trees. They're all facing this way.^000000";
+			mes "^777777It doesn't take long. The chain comes off over his head, and it's yours.^000000";
+			close2;
+			callsub S_Gone;
+			end;
+		}
+		mes "All of them? Out loud? There are... I don't recall how many there are.";
+		mes "^777777That's the first true thing he's said. He opens the book at the beginning, and clears his " +
+			"throat. The last page comes loose, and he holds it out to you without looking.^000000";
+		close;
+	}
+	if (checkquest(91114) == -1) {
+		mes "Horace Thale, magistrate of Nettlecross. A model village. Not one crime went unpunished in thirty " +
+			"years, and some were punished well in advance.";
+		mes "The condemned have started talking, however. It's bad for morale. Mine.";
+		next;
+		mes "[Magistrate Thale]";
+		mes "Three of them won't be quiet: Finch, Arkwright and Tolley. Go and hear their complaints, so that it can " +
+			"be said they were heard. Then come and tell me they have none.";
+		mes "^777777(" + callfunc("F_PowerLine", 20, 25) + ")^000000";
+		next;
+		if (select("I'll hear them:Not now") == 2)
+			close;
+		setquest 91114;
+		mes "[Magistrate Thale]";
+		mes "Finch is out west, where the pasture was. Arkwright's in the east. Tolley's by the start of the Gallows " +
+			"Walk, northwest of here. A word of advice about the Walk: don't turn your back on the trees.";
+		close;
+	}
+	if (checkquest(91114) == 1) {
+		if (A1Hanged != 7) {
+			mes "You haven't heard them all. It wouldn't be fair to dismiss a complaint nobody's listened to. I'll " +
+				"do it properly.";
+			mes "^777777(Still to hear: " + callfunc("F_PiecesLeft", 91114) + ")^000000";
+			close;
+		}
+		if (!callfunc("F_QuestRoom")) {
+			mes "You're carrying too much to be paid. Put something down and come back.";
+			close;
+		}
+		completequest 91114;
+		getexp 3400, 2200;
+		getitem 502, 5;	// Orange Potion
+		mes "They all say they didn't do it? They would. Every one of them was seen at it, by a man of excellent " +
+			"character.";
+		next;
+		mes "[Magistrate Thale]";
+	}
+	switch (checkquest(91115)) {
+	case -1:
+		mes "It's all in the ledger. It's in what's left of the courthouse, up the hill to the northeast. Read it, " +
+			"and you'll see everything's in good order.";
+		next;
+		if (select("I'll read it:Not now") == 2)
+			close;
+		setquest 91115;
+		mes "[Magistrate Thale]";
+		mes "You may take as long as you like. You'll find nothing.";
+		close;
+	case 1:
+		if (!A1Witness) {
+			mes "Up the hill to the northeast. The big book. I kept it myself.";
+			close;
+		}
+		mes "Well? In good order? You're very quiet. If you've any questions, put them in writing.";
+		mes "^777777(Tolley will want to hear what you found.)^000000";
+		close;
+	}
+	mes "Tolley? You don't want to listen to Tolley. Tolley's dead.";
+	close;
+
+// S_Gone: for a player who has hanged him, only the rope's left.
+S_Gone:
+	cloakonnpcself "Magistrate Thale";
+	cloakoffnpcself "Swinging Rope";
+	return;
+
+OnPCLoadMapEvent:
+	if (strcharinfo(3) == "a1_fild09" && A1Verdict == 1)
+		callsub S_Gone;
+	end;
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91114) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91114) == 1 && A1Hanged == 7";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91114) == 2 && checkquest(91115) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91118) == 1";
+	end;
+}
+a1_fild09,222,189,4	script	Swinging Rope	4_ROPEPILE,{
+	dispbottom "It's stopped swinging. The trees around it look as if they're asleep.", 0xBBAACC;
+	end;
+
+OnInit:
+	cloakonnpc strnpcinfo(0);
+	end;
+}
+
+// F_Hanged <bit>: the attached player has heard one of the three.
+function	script	F_Hanged	{
+	if (checkquest(91114) != 1 || A1Hanged & getarg(0))
+		return;
+	A1Hanged |= getarg(0);
+	questinfo_refresh;
+	mes "^777777(" + callfunc("F_BitCount", A1Hanged) + " of 3 complaints heard)^000000";
+	return;
+}
+
+a1_fild09,86,168,4	script	Edda Finch	4_F_NFDEADMGCIAN,{
+	mes "[Edda Finch]";
+	if (checkquest(91118) == 2) {
+		mes "It's quiet. Do you hear that? No, that's what I mean.";
+		close;
+	}
+	mes "Poisoning the well. That's what I'm up here for. The well went bad in June. They hanged me in May.";
+	mes "I did point that out. He said it showed planning.";
+	callfunc "F_Hanged", 1;
+	close;
+
+OnInit:
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91114) == 1 && !(A1Hanged & 1)";
+	end;
+}
+
+a1_fild09,350,218,4	script	Joss Arkwright	4_M_NFDEADMAN,{
+	mes "[Joss Arkwright]";
+	if (checkquest(91118) == 2) {
+		mes "I'd like to be a real tree now, I think. A plum. Nobody ever got hanged from a plum.";
+		close;
+	}
+	mes "I burned down the granary. Everybody knows that. I was the one with the bucket.";
+	mes "He asked who'd seen me do it, and nobody had, so he wrote something down and said that would do.";
+	callfunc "F_Hanged", 2;
+	close;
+
+OnInit:
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91114) == 1 && !(A1Hanged & 2)";
+	end;
+}
+
+a1_fild09,156,212,4	script	Wat Tolley	4_M_DIEMAN,{
+	mes "[Wat Tolley]";
+	if (checkquest(91118) == 2) {
+		mes A1Verdict == 1 ? "So that's how he looks from up here. Smaller. I thought I'd enjoy it more. Thank you, " +
+			"though." : "I can hear him from here. He's gotten as far as my brother. He's saying it wrong, but he's " +
+			"saying it.";
+		close;
+	}
+	if (checkquest(91115) < 1) {
+		mes "I rang the church bell for forty years, and then I was hanged for stealing it. It's still in the church. " +
+			"It fell in the cellar, is all. You can't steal a bell. Where would you put it?";
+		callfunc "F_Hanged", 4;
+		close;
+	}
+	if (checkquest(91115) == 1) {
+		if (!A1Witness) {
+			mes "Read his ledger, did you? No? He'll have told you it's in good order. Read it anyway. Read who saw " +
+				"us.";
+			close;
+		}
+		callsub S_Done, 0;
+		mes "H. T. The same man saw all of us, every time. And then he went and put his robe on and asked if there " +
+			"were any witnesses. How'd we never notice? We noticed. That's how there got to be so many of us.";
+		next;
+		mes "[Wat Tolley]";
+	}
+	for (.@k = 1; .@k < 4; .@k++) {
+		if (checkquest(.Quest[.@k]) == 2)
+			continue;
+		if (checkquest(.Quest[.@k]) == -1) {
+			mes .Offer$[.@k];
+			mes "^777777(" + callfunc("F_PowerLine", .Low[.@k], .High[.@k]) + ")^000000";
+			next;
+			if (select("I'll do it:Not now") == 2)
+				close;
+			setquest .Quest[.@k];
+			questinfo_refresh;
+			mes "[Wat Tolley]";
+			mes .Hint$[.@k];
+			close;
+		}
+		if (.@k == 1 && !A1Walked) {
+			mes .Hint$[1];
+			next;
+			if (select("I'm ready to walk:Not yet") == 2)
+				close;
+			mes "[Wat Tolley]";
+			mes "Go on, then. I'll keep count. You've got three minutes. We only ever got the one.";
+			close2;
+			callfunc "F_LastWalk", 0;
+			end;
+		}
+		if (.@k == 2 && checkquest(91117, HUNTING) != 2 || .@k == 3) {
+			mes .Hint$[.@k];
+			close;
+		}
+		callsub S_Done, .@k;
+		mes .Done$[.@k];
+		next;
+		mes "[Wat Tolley]";
+	}
+	close;
+
+// S_Done <step>: finishes the step and pays for it.
+S_Done:
+	if (!callfunc("F_QuestRoom")) {
+		mes "You're carrying more than I ever did, and I had a bell. Put something down and come back.";
+		close;
+	}
+	completequest .Quest[getarg(0)];
+	getexp 3400, 2200;
+	getitem getarg(0) == 2 ? 60022 : 502, getarg(0) == 2 ? 1 : 5;	// Bronze Chest Key or Orange Potion
+	return;
+
+OnInit:
+	setarray .Quest, 91115, 91116, 91117, 91118;
+	setarray .Low, 0, 27, 28, 0;
+	setarray .High, 0, 28, 30, 28;
+	setarray .Offer$[1], "The trees used to be the crowd, you know. They came to watch, and they never went home. " +
+			"They won't listen to you until you've done the walk yourself. From me to the gallows, straight up the " +
+			"middle. All of us did it. I'll grant you, we had help.",
+		"They saw you do it. They're whispering. They say there's one man who could've stopped any time he liked. " +
+			"Thirty years of hoods, and never once asked who was under one. Go and call the Hangman to his own " +
+			"gallows.",
+		"That leaves the one who wrote it all down. He's standing in the middle of the village like he always did, " +
+			"waiting to be told he's right. I won't tell you what to do with him. Nobody asked me what I'd do with me.";
+	setarray .Hint$[1], "They only move when you're not looking. If you hear one behind you, turn around. If one " +
+			"gets hold of you, come back here and we'll start again. No wings and no shortcuts, they don't count " +
+			"those.",
+		"He won't come for nothing. The gallows want dressing, rope and cloth, like it's a proper day out. He'll " +
+			"hide in a row of hoods when it's going badly for him. Only one of the three ever tells the truth. Use " +
+			"your head. It's still on.",
+		"Magistrate Thale. Rope or book. It's your verdict.";
+	setarray .Done$[1], "You made it. All the way up, and you came back down again. That part's new.",
+		"He asked how you knew? He never asked us anything. We'd have told him.";
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91114) == 1 && !(A1Hanged & 4)";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91115) == 1 && A1Witness";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91115) == 2 && checkquest(91116) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91116) == 1 && A1Walked";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91116) == 2 && checkquest(91117) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91117) == 1 && checkquest(91117, HUNTING) == 2";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91117) == 2 && checkquest(91118) == -1";
+	end;
+}
+
+// F_LastWalk <point>: the attached player is at a point of the last walk, 0 where it starts and 4 at the gallows. They
+// count in order, so nobody can fly over it. @grovewalk is the next point plus 10 times when the walk has to be over,
+// and 0 once a tree has caught them (GroveWatch).
+function	script	F_LastWalk	{
+	if (!getarg(0)) {
+		@grovewalk = (gettimetick(2) + 180) * 10 + 1;
+		dispbottom "Walk to the gallows in the north. Don't let the trees catch you from behind.", 0xBBAACC;
+		return;
+	}
+	if (@grovewalk % 10 != getarg(0)) {
+		if (getarg(0) == 4 && @grovewalk)
+			dispbottom "You came around the side. It only counts up the middle, past the trees.", 0xFFAA66;
+		return;
+	}
+	if (gettimetick(2) >= @grovewalk / 10) {
+		@grovewalk = 0;
+		dispbottom "You've taken too long. Wat has lost count.", 0xFFAA66;
+		return;
+	}
+	@grovewalk++;
+	if (getarg(0) < 4) {
+		dispbottom "The trees on both sides lean in to look at you.", 0xBBAACC;
+		return;
+	}
+	@grovewalk = 0;
+	A1Walked = true;
+	questinfo_refresh;
+	specialeffect2 EF_BLESSING;
+	dispbottom "You stand where they all stood. Behind you, every tree on the Walk is looking at its roots.", 0xBBAACC;
+	return;
+}
+
+-	script	LastWalk	-1,{
+	end;
+
+OnTouch:
+	callfunc "F_LastWalk", atoi(charat(strnpcinfo(2), 2));
+	end;
+}
+a1_fild09,165,234,0	duplicate(LastWalk)	#gw1	HIDDEN_WARP_NPC,45,2
+a1_fild09,145,266,0	duplicate(LastWalk)	#gw2	HIDDEN_WARP_NPC,50,2
+a1_fild09,166,298,0	duplicate(LastWalk)	#gw3	HIDDEN_WARP_NPC,45,2
+a1_fild09,172,320,0	duplicate(LastWalk)	#gw4	HIDDEN_WARP_NPC,28,2
+
+a1_fild09,262,213,4	script	Court Ledger	4_EP18_PAPERS,{
+	mes "[Court Ledger]";
+	if (checkquest(91115) != 1) {
+		mes "^777777The hangings of Nettlecross, in a beautiful hand. The columns are perfectly straight.^000000";
+		close;
+	}
+	mes "^777777\"E. Finch. Poisoning the well. Seen at it by H. T. Hanged.\"^000000";
+	mes "^777777\"J. Arkwright. Burning the granary. Seen at it by H. T. Hanged.\"^000000";
+	mes "^777777\"W. Tolley. Stealing the church bell. Seen at it by H. T. Hanged.\"^000000";
+	mes "^777777It goes on like that for forty pages.^000000";
+	if (A1Witness)
+		close;
+	next;
+	mes "[Court Ledger]";
+	mes "^777777What's wrong with it?^000000";
+	if (select("They were all hanged on the same day", "It's the same crime every time", "One person saw everything",
+		"Nothing. It's in good order") != 3) {
+		mes "^777777You read it again, from the top. No, that isn't it.^000000";
+		close;
+	}
+	next;
+	mes "[Court Ledger]";
+	mes "^777777One pair of eyes, for forty pages of crimes. Who's H. T.?^000000";
+	if (select("Hettie Thorne, who kept the inn", "Hob Turnbull, the butcher", "Horace Thale, the magistrate",
+		"The Hangman. It's short for Hangman, Tall") != 3) {
+		mes "^777777You try the name against the handwriting. It doesn't fit.^000000";
+		close;
+	}
+	A1Witness = true;
+	questinfo_refresh;
+	mes "^777777He accused them, he saw them do it, and he sentenced them. He even dotted the i's.^000000";
+	mes "^777777(Wat Tolley ought to hear about this.)^000000";
+	close;
+
+OnInit:
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91115) == 1 && !A1Witness";
+	end;
+}
+
+//===== Side quests ==========================================
+// A Tree With Nobody In It (91119): Tansy wants a swing, on a tree that nobody was ever hanged from. A1SwingTrees has a
+// bit for each of the three trees looked at.
+a1_fild09,128,104,4	script	Tansy	4_NFWISP,{
+	mes "[Tansy]";
+	switch (checkquest(91119)) {
+	case -1:
+		mes "You're not a tree. Good. Everybody here is a tree.";
+		mes "I want a swing. There's lots of rope and lots of branches, you'd think it'd be easy. But every time I " +
+			"sit under one, somebody in it starts crying.";
+		next;
+		mes "[Tansy]";
+		mes "There must be one with nobody in it. Find that one, and put a swing on it. 4 " +
+			getitemname(7218) + "s, and 5 " + getitemname(60525) + "s for the seat.";
+		mes "^777777(" + callfunc("F_PowerLine", 20, 27) + ")^000000";
+		next;
+		if (select("I'll find it:Not now") == 2)
+			close;
+		setquest 91119;
+		mes "[Tansy]";
+		mes "I've looked at three of them down here. There's one southwest of here, one down south by the water, and " +
+			"one just east. I can't tell. I'm only little, and I'm a light.";
+		close;
+	case 1:
+		if (!A1Swing) {
+			mes "4 " + getitemname(7218) + "s and 5 " + getitemname(60525) + "s. You've got " + F_Have(7218) + " and " +
+				F_Have(60525) + ". And look at the tree properly first. Look at what's on it.";
+			close;
+		}
+		callfunc "F_SideDone", 91119, "#GroveLegacy", 2, 100, "A Tree With Nobody In It";
+		mes "It goes up! It goes UP! And nobody minds!";
+		mes "This was in my pocket when I had pockets. It's the knot my dad taught me. It doesn't come undone.";
+		getexp 3400, 2200;
+		getitem 60528, 1;	// Tansy's Good Knot
+		close;
+	default:
+		mes "Higher!";
+		close;
+	}
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(91119) == -1";
+	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(91119) == 1 && A1Swing";
+	end;
+}
+
+-	script	GroveTree	-1,{
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	mes "[Dead Tree]";
+	if (.@k == 2 && A1Swing) {
+		mes "^777777The swing goes back and forth on its own. The birds have gotten used to it.^000000";
+		close;
+	}
+	mes "^777777" + .Looks$[.@k] + "^000000";
+	if (checkquest(91119) != 1 || A1Swing)
+		close;
+	A1SwingTrees |= 1 << .@k;
+	callfunc "F_ClueNotes", 97006, A1SwingTrees == 7;
+	next;
+	if (select("Hang the swing here:Leave it") == 2)
+		close;
+	mes "[Dead Tree]";
+	if (F_Have(7218) < 4 || F_Have(60525) < 5) {
+		mes "^777777A swing takes 4 " + getitemname(7218) + "s and 5 " + getitemname(60525) + "s.^000000";
+		close;
+	}
+	if (.@k != 2) {
+		percentheal -10, 0;
+		mes "^777777You throw the rope over, and the branch pulls it tight by itself. It takes you a while to get " +
+			"your hand back out. There's somebody in this one.^000000";
+		close;
+	}
+	F_Take(7218, 4);
+	F_Take(60525, 5);
+	A1Swing = true;
+	callfunc "F_ClueNotes", 97006, false;
+	questinfo_refresh;
+	specialeffect2 EF_BLESSING;
+	mes "^777777The rope goes over, and the branch just holds it, the way a branch should. Not far to the west, a " +
+		"small light is already on its way.^000000";
+	close;
+
+OnInit:
+	setarray .Looks$, "Good straight branches, all bare. Around the thickest one the bark's been worn away in a " +
+			"ring, as smooth as a banister.",
+		"An iron number is nailed to the trunk: 17. Ivy has grown over the nail, but not over the number.",
+		"The branches are crooked, and there's a nest in every fork. Some of them must be older than you are. " +
+			"Nobody's ever disturbed them.";
+	if (strnpcinfo(2) != "")
+		questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91119) == 1 && !A1Swing && F_Have(7218, 1) >= 4 && " +
+			"F_Have(60525, 1) >= 5";
+	end;
+}
+a1_fild09,104,84,4	duplicate(GroveTree)	Dead Tree#gt0	1010
+a1_fild09,172,58,4	duplicate(GroveTree)	Dead Tree#gt1	1010
+a1_fild09,150,92,4	duplicate(GroveTree)	Dead Tree#gt2	1010
+
+// Exhibits (91120), hidden away in the east: Barnaby Strix, counsel for the defense, has lost his evidence. A1Exhibits
+// has a bit for each of the five pieces.
+a1_fild09,378,203,4	script	Barnaby Strix, Esq.	1320,{
+	mes "[Barnaby Strix, Esq.]";
+	switch (checkquest(91120)) {
+	case -1:
+		mes "Hoo. A visitor. Do sit down. Barnaby Strix, counsel for the defense. I represented most of this wood.";
+		mes "I never won. One gets used to it. One is an owl, after all, and the court had views about owls.";
+		next;
+		mes "[Barnaby Strix, Esq.]";
+		mes "I did have evidence. I had five splendid exhibits, and the night before the appeal somebody scattered " +
+			"them all over the grove. I've very good eyes, but only for mice.";
+		mes "^777777(" + callfunc("F_PowerLine", 20, 28) + ")^000000";
+		next;
+		if (select("I'll look for them:Not now") == 2)
+			close;
+		setquest 91120;
+		mes "[Barnaby Strix, Esq.]";
+		mes "They'll be in corners. People who hide things have no imagination.";
+		mes "^777777(" + callfunc("F_PiecesLeft", 91120) + ")^000000";
+		close;
+	case 1:
+		if (A1Exhibits != 31) {
+			mes "That's " + callfunc("F_BitCount", A1Exhibits) + " of my 5. I've waited sixty years, but do hurry.";
+			mes "^777777(Still missing: " + callfunc("F_PiecesLeft", 91120) + ")^000000";
+			close;
+		}
+		callfunc "F_SideDone", 91120, "#GroveLegacy", 4, 100, "Exhibits";
+		mes "All five! Oh, this is a very strong case. We'd have lost, naturally. But they'd have had to stay past " +
+			"lunch.";
+		mes "Take my eyeglass. I only wore it so that they'd take me seriously. It didn't work, but you've got the " +
+			"face for it.";
+		getexp 3400, 2200;
+		getitem 60529, 1;	// Counsel's Eyeglass
+		close;
+	default:
+		mes checkquest(91118) == 2 ? "A verdict against the bench! Unheard of! I shall be dining out on this. Mice, " +
+			"mostly." : "I'm preparing the appeal. It'll be ready in ten years or so. Nobody's going anywhere.";
+		close;
+	}
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(91120) == -1";
+	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(91120) == 1 && A1Exhibits == 31";
+	end;
+}
+
+-	script	GroveExhibit	-1,{
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	if (checkquest(91120) != 1) {
+		dispbottom "Something's half buried here, with a label tied to it: EXHIBIT.", 0xBBAACC;
+		end;
+	}
+	if (A1Exhibits & 1 << .@k) {
+		dispbottom "There's only the hole it was in.", 0xBBAACC;
+		end;
+	}
+	A1Exhibits |= 1 << .@k;
+	questinfo_refresh;
+	specialeffect2 EF_COIN;
+	dispbottom .What$[.@k] + " " + callfunc("F_BitCount", A1Exhibits) + " of 5.", 0xBBAACC;
+	end;
+
+OnInit:
+	setarray .What$, "Exhibit A: a witness statement, signed by a man who'd been dead a week.",
+		"Exhibit B: a church bell's clapper. It weighs more than Wat Tolley did.",
+		"Exhibit C: a bucket, singed, with J. ARKWRIGHT on it.", "Exhibit D: a jar of well water. It's gone bad.",
+		"Exhibit E: a mouse. This may have been lunch.";
+	if (strnpcinfo(2) != "") {
+		.@k = atoi(charat(strnpcinfo(2), 2));
+		questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91120) == 1 && !(A1Exhibits & " + (1 << .@k) + ")";
+	}
+	end;
+}
+a1_fild09,97,265,4	duplicate(GroveExhibit)	Exhibit#ge0	4_WOODBOX
+a1_fild09,312,44,4	duplicate(GroveExhibit)	Exhibit#ge1	4_WOODBOX
+a1_fild09,152,46,4	duplicate(GroveExhibit)	Exhibit#ge2	4_WOODBOX
+a1_fild09,252,317,4	duplicate(GroveExhibit)	Exhibit#ge3	4_WOODBOX
+a1_fild09,281,157,4	duplicate(GroveExhibit)	Exhibit#ge4	4_WOODBOX

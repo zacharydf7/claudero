@@ -1449,6 +1449,14 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Kills have a 15% chance to beat the drum: ATK +30 for 5 seconds', None),
     ], [(3, 5, 10), (17, 15, 30), (18, 10, 20)],
         kill='if (rand(100) < 15)\n\tbonus_script "{ bonus bBaseAtk,30; }", 5, 1|8|1024, 1;', exclusive=True),
+    # The Hangman (npc/custom/hangmans_grove.txt)
+    Unique(61577, 'Black Hood', 2501, 28, [], "There's a different face in it every time you look.", [
+        ('AGI +2, FLEE +8', 'bonus bAgi,2; bonus bFlee,8;'),
+        ('Damage taken from Demihuman and Demon monsters -8%',
+         'bonus2 bSubRace,RC_DemiHuman,8; bonus2 bSubRace,RC_Demon,8;'),
+        ('When hit, 8% chance to cast Increase AGI Lv 5 on yourself',
+         'bonus3 bAutoSpellWhenHit,"AL_INCAGI",5,80;'),
+    ], [(4, 5, 10), (1, 150, 300), (20, 20, 35)], exclusive=True),
     Unique(61224, 'Tuskhide Guard', 2101, 14, [], 'The old boar wore it for twenty winters first.', [
         ('VIT +2', 'bonus bVit,2;'),
         ('Damage taken from Brute and Demi-Human monsters -10%',

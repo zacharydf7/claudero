@@ -2679,6 +2679,82 @@ Body:
       bonus bVit,1;
       bonus bMdef,2;
       bonus2 bSubEle,Ele_Water,10;
+  # The Hangman's Grove's cloth, purse and quest rewards (npc/custom/hangmans_grove.txt, #201)
+  - Id: 60525
+    AegisName: Shroud_Scrap
+    Name: Shroud Scrap
+    Type: Etc
+    Sell: 20
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60526
+    AegisName: Thales_Chain_Of_Office
+    Name: "Thale's Chain of Office"
+    Type: Armor
+    Buy: 4000
+    Sell: 50
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    Script: |
+      bonus bStr,1;
+      bonus bVit,1;
+      bonus2 bAddRace,RC_DemiHuman,5;
+  - Id: 60527
+    AegisName: The_Names_Read_Out
+    Name: The Names, Read Out
+    Type: Armor
+    Buy: 4000
+    Sell: 50
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    Script: |
+      bonus bInt,1;
+      bonus bDex,1;
+      bonus2 bResEff,Eff_Curse,2000;
+  - Id: 60528
+    AegisName: Tansys_Good_Knot
+    Name: "Tansy's Good Knot"
+    Type: Armor
+    Buy: 4000
+    Sell: 50
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    Script: |
+      bonus bAgi,1;
+      bonus bVit,1;
+      bonus2 bSubEle,Ele_Dark,5;
+  - Id: 60529
+    AegisName: Counsels_Eyeglass
+    Name: "Counsel's Eyeglass"
+    Type: Armor
+    Buy: 4000
+    Sell: 50
+    Weight: 100
+    Defense: 1
+    Locations:
+      Head_Mid: true
+    ArmorLevel: 1
+    View: 3
+    Script: |
+      bonus bInt,1;
+      bonus bDex,1;
+      bonus2 bAddRace,RC_Demon,5;
+  - Id: 60530
+    AegisName: Hangmans_Purse
+    Name: "Hangman's Purse"
+    Type: Usable
+    Weight: 200
+    Script: |
+      getitem 502,5;
+      getitem 1011,1;
+      if (rand(100) < 30) getitem 1011,1;
   # The official Character Slot Expansion Card, sold in the Cash Shop. F_CharSlotCard (npc/custom/marks.txt) takes it.
   - Id: 103307
     Flags:
@@ -7557,6 +7633,33 @@ Body:
       bonus bStr,2;
       bonus2 bAddRace,RC_DemiHuman,15;
       bonus3 bAutoSpell,"KN_SPEARSTAB",3,80;
+  - Id: 63247
+    AegisName: Shroud_Moth_Card
+    Name: Shroud Moth Card
+    Type: Card
+    Buy: 2400
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bFlee,8;
+      bonus2 bSubEle,Ele_Wind,10;
+  - Id: 63248
+    AegisName: Hangman_Card
+    Name: Hangman Card
+    Type: Card
+    Buy: 3400
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bStr,2;
+      bonus2 bAddRace,RC_DemiHuman,10;
+      bonus2 bAddEff,Eff_Bleeding,500;
   - Id: 63843
     AegisName: Cairn_Golem_Card
     Name: Cairn Golem Card
@@ -18654,6 +18757,27 @@ Body:
       bonus bStr,3; bonus bBaseAtk,10;
       bonus2 bAddRace,RC_DemiHuman,10; bonus2 bAddRace,RC_Fish,10;
       bonus3 bAutoSpell,"KN_SPEARSTAB",5,100;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61577
+    AegisName: Black_Hood
+    Name: Black Hood
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 10
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 28
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2; bonus bFlee,8;
+      bonus2 bSubRace,RC_DemiHuman,8; bonus2 bSubRace,RC_Demon,8;
+      bonus3 bAutoSpellWhenHit,"AL_INCAGI",5,80;
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -48071,6 +48195,52 @@ Body:
       bonus bStr,3; bonus bBaseAtk,10;
       bonus2 bAddRace,RC_DemiHuman,10; bonus2 bAddRace,RC_Fish,10;
       bonus3 bAutoSpell,"KN_SPEARSTAB",5,100;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 685771
+    AegisName: Black_Hood_S1
+    Original: Black_Hood
+    Name: Black Hood
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 10
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 28
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2; bonus bFlee,8;
+      bonus2 bSubRace,RC_DemiHuman,8; bonus2 bSubRace,RC_Demon,8;
+      bonus3 bAutoSpellWhenHit,"AL_INCAGI",5,80;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 685772
+    AegisName: Black_Hood_S2
+    Original: Black_Hood
+    Name: Black Hood
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 10
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 28
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2; bonus bFlee,8;
+      bonus2 bSubRace,RC_DemiHuman,8; bonus2 bSubRace,RC_Demon,8;
+      bonus3 bAutoSpellWhenHit,"AL_INCAGI",5,80;
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -91693,6 +91863,37 @@ Body:
       bonus bStr,3;
       bonus2 bAddRace,RC_DemiHuman,18;
       bonus3 bAutoSpell,"KN_SPEARSTAB",3,96;
+  - Id: 73247
+    AegisName: Foil_Shroud_Moth_Card
+    Name: Foil Shroud Moth Card
+    Original: Shroud_Moth_Card
+    Type: Card
+    Buy: 2400
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bFlee,9;
+      bonus2 bSubEle,Ele_Wind,12;
+  - Id: 73248
+    AegisName: Foil_Hangman_Card
+    Name: Foil Hangman Card
+    Original: Hangman_Card
+    Type: Card
+    Buy: 3400
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bStr,3;
+      bonus2 bAddRace,RC_DemiHuman,12;
+      bonus2 bAddEff,Eff_Bleeding,600;
   - Id: 73786
     AegisName: Foil_Withered_Willow_Card
     Name: Foil Withered Willow Card
@@ -106039,6 +106240,21 @@ Body:
     Script: |
       bonus bDef,6;
       bonus2 bSubEle,Ele_Earth,28;
+  - Id: 83247
+    AegisName: Elite_Shroud_Moth_Card
+    Name: Elite Shroud Moth Card
+    Original: Shroud_Moth_Card
+    Type: Card
+    Buy: 2400
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bFlee,11;
+      bonus2 bSubEle,Ele_Wind,14;
   - Id: 83786
     AegisName: Elite_Withered_Willow_Card
     Name: Elite Withered Willow Card
@@ -109735,6 +109951,16 @@ Body:
       BuyingStore: true
     Script: |
       callfunc "F_AlbBook", 2, 49;
+  - Id: 60329
+    AegisName: Album_HangmanSGrove
+    Name: Hangman's Grove Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 50;
   # End of card albums.
 
 

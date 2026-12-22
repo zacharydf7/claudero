@@ -525,6 +525,24 @@ Body:
     Targets:
       - Mob: A1_HEARTFIRE
         Count: 1
+  # The Hangman's Grove's (npc/custom/hangmans_grove.txt, #201): Dead to Rights, and the grove's side quests
+  - Id: 91114
+    Title: "Dead to Rights: Three Complaints"
+  - Id: 91115
+    Title: "Dead to Rights: In Good Order"
+  - Id: 91116
+    Title: "Dead to Rights: The Last Walk"
+  - Id: 91117
+    Title: "Dead to Rights: The Hangman"
+    Targets:
+      - Mob: A1_HANGMAN
+        Count: 1
+  - Id: 91118
+    Title: "Dead to Rights: The Verdict"
+  - Id: 91119
+    Title: A Tree With Nobody In It
+  - Id: 91120
+    Title: Exhibits
   # Greenwood's Duckling Days, which was 91031, is gone (#199), and Gourd Gathering took its number so the Act 1 side
   # quests stay numbered without a gap (npc/custom/acts.txt).
   - Id: 91031
@@ -896,3 +914,5 @@ Body:
     Title: "Notes: The Epitaphs"
   - Id: 97005
     Title: "Notes: The Rune Tablets"
+  - Id: 97006
+    Title: "Notes: The Dead Trees"

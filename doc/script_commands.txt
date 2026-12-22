@@ -11862,6 +11862,13 @@ Returns true if the player is dead else false.
 
 ---------------------------------------
 
+*playerdir({<account id>})
+
+Returns the direction the player's body faces, a DIR_* constant: 0 is north, and the rest go counterclockwise in steps
+of 45 degrees (2 is west, 4 south and 6 east).
+
+---------------------------------------
+
 *has_autoloot({<char_id>});
 
 This command checks whether a player configured autoloot.

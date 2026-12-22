@@ -566,6 +566,8 @@ Haunted Woods' cards were already at this level and didn't change. The other act
 | Reedcutter | Mirefen | Weapon | ATK +10; Damage against Fish monsters +15% |
 | Shrineback | Mirefen | Shield | DEF +4; Damage taken from Earth attacks -20% |
 | Vashk | Mirefen | Weapon | STR +2; Damage against Demihuman monsters +15%; 8% chance to cast Spear Stab level 3 on attack |
+| Shroud Moth | Hangman's Grove | Garment | FLEE +8; Damage taken from Wind attacks -10% |
+| Hangman | Hangman's Grove | Weapon | STR +2; Damage against Demihuman monsters +10%; 5% chance to make the target bleed on attack |
 | Crag Condor | Wolfrun Hills | Headgear | HIT +10; Damage taken from Wind attacks -20%; DEX +2 |
 | Poacher (chase) | Wolfrun Hills | Accessory | DEX +3; Ranged physical damage +12%; Double Strafe damage +25% |
 | Poacher Trapper | Wolfrun Hills | Accessory | STR +3; Melee physical damage +10%; 5% chance to Stun the target on melee attack |

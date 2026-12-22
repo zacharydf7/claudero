@@ -47,6 +47,7 @@ a1_fild06	mapflag	loadevent
 a1_fild07	mapflag	loadevent
 a1_fild07	mapflag	snow
 a1_fild08	mapflag	loadevent
+a1_fild09	mapflag	loadevent
 
 //===== Warps ================================================
 // Each warp sits where the original map's own warp was, with the same size, so every exit the minimaps mark leads
@@ -88,6 +89,8 @@ a1_fild07,69,23,0	warp	a1_fild07_fild03	1,1,a1_fild03,54,124
 // shallows.
 a1_fild02,55,28,0	warp	a1_fild02_fild08	1,1,a1_fild08,80,34
 a1_fild08,72,33,0	warp	a1_fild08_fild02	1,1,a1_fild02,57,33
+a1_fild04,113,380,0	warp	a1_fild04_fild09	1,1,a1_fild09,262,50
+a1_fild09,254,43,0	warp	a1_fild09_fild04	1,1,a1_fild04,113,374
 a1_fild01,160,16,0	warp	a1_fild01_fild04	4,2,a1_fild04,280,379
 a1_fild04,280,382,0	warp	a1_fild04_fild01	4,2,a1_fild01,160,19
 a1_fild04,382,290,0	warp	a1_fild04_dun01	2,5,a1_dun01,40,20
@@ -319,31 +322,30 @@ a1_fild07,248,240,22,14	monster	Ridge Ape	31559,15,30000
 a1_fild07,250,242,8,8	boss_monster	Whiteface	31560,1,600000
 a1_fild07,222,72,8,8	boss_monster	Rimecoil	31561,1,900000,300000
 
-// Haunted Woods (18-28): official monsters retuned to the woods, with new names, elements and behaviors
-// (db/import/mob_db.yml). Ghost Wolves hunt in packs of three and Grave Spores grow in clusters, each kept to a
-// small area and slow to come back (1 to 1.5 minutes), so no spot refills as fast as it's cleared. The four before
-// the bosses (#201) keep to the deep woods, the middle and east of the map, farthest from every way in.
+// Haunted Woods (18-28, #201): official monsters retuned to the woods, with new names, elements and behaviors
+// (db/import/mob_db.yml). Lost Woodsmen and Wisps are everywhere. Ghost Wolves hunt in packs of five on the ring of
+// paths around the deep woods, Pumpkin Wraiths and Jack-o'-Lurkers have the patch by the east entrance, Weeping
+// Maidens the pond's shore in the north-west and Wailing Banshees the graveyard in the south-east. Lantern Ghosts and
+// Night Mares keep to the deep woods in the middle.
 // The bosses (haunted_woods.txt) come last: the Headless Horseman every 30 to 45 minutes, and the Hollow King, in the
 // clearing at the woods' heart, every 2 to 2.25 hours.
-a1_fild04,0,0	monster	Withered Willow	31099,20
-a1_fild04,0,0	monster	Lost Woodsman	31100,30
-a1_fild04,115,284,5,5	monster	Grave Spore	31101,5,60000,30000
-a1_fild04,258,234,5,5	monster	Grave Spore	31101,5,60000,30000
-a1_fild04,186,274,5,5	monster	Grave Spore	31101,5,60000,30000
-a1_fild04,0,0	monster	Wisp	31102,14
-a1_fild04,151,99,6,6	monster	Ghost Wolf	31103,3,60000,30000
-a1_fild04,281,186,6,6	monster	Ghost Wolf	31103,3,60000,30000
-a1_fild04,347,347,6,6	monster	Ghost Wolf	31103,3,60000,30000
-a1_fild04,133,171,6,6	monster	Ghost Wolf	31103,3,60000,30000
-a1_fild04,0,0	monster	Pumpkin Wraith	31104,8
-a1_fild04,0,0	monster	Hollow Elder	31105,8
-a1_fild04,0,0	monster	Weeping Maiden	31106,6
-a1_fild04,0,0	monster	Jack-o'-Lurker	31107,5
-a1_fild04,0,0	monster	Hanging Tree	31108,4
-a1_fild04,262,272,18,25	monster	Lantern Ghost	31109,10
-a1_fild04,220,225,28,25	monster	Night Mare	31110,10
-a1_fild04,285,140,20,20	monster	Forest Wraith	31111,10
-a1_fild04,158,240,20,18	monster	Wailing Banshee	31112,10
+a1_fild04,0,0	monster	Lost Woodsman	31100,50
+a1_fild04,0,0	monster	Wisp	31102,45
+a1_fild04,96,206,8,8	monster	Ghost Wolf	31103,5,10000
+a1_fild04,118,82,9,8	monster	Ghost Wolf	31103,5,10000
+a1_fild04,236,78,9,8	monster	Ghost Wolf	31103,5,10000
+a1_fild04,318,196,8,9	monster	Ghost Wolf	31103,5,10000
+a1_fild04,158,306,9,8	monster	Ghost Wolf	31103,5,10000
+a1_fild04,323,326,16,14	monster	Pumpkin Wraith	31104,25,10000
+a1_fild04,323,326,16,14	monster	Jack-o'-Lurker	31107,10,20000
+a1_fild04,150,222,24,20	monster	Lantern Ghost	31109,10,15000
+a1_fild04,252,222,22,20	monster	Lantern Ghost	31109,10,15000
+a1_fild04,152,132,26,20	monster	Night Mare	31110,8,20000
+a1_fild04,258,136,20,20	monster	Night Mare	31110,7,20000
+a1_fild04,316,72,15,20	monster	Wailing Banshee	31112,15,20000
+a1_fild04,72,336,26,14	monster	Weeping Maiden	31106,15,20000
+// A few Withered Willows have followed the woodcutter home. The rest of the dead trees are in the Hangman's Grove.
+a1_fild04,95,130,16,9	monster	Withered Willow	31099,8,10000
 a1_fild04,0,0	boss_monster	Headless Horseman	31113,1,1800000,900000
 a1_fild04,204,152,10,10	boss_monster	Hollow King	31114,1,7200000,900000
 
@@ -418,6 +420,24 @@ a1_fild08,102,265,8,8	monster	Reedcutter	31562,6,15000
 a1_fild08,175,160,30,20	monster	Carrion Fly	31149,15,12000
 a1_fild08,290,48,6,6	boss_monster	Shrineback	31563,1,600000
 a1_fild08,160,234,4,4	boss_monster	Vashk	31564,1,900000,300000
+
+// Hangman's Grove (18-29, #201), a village's worth of dead and hanging trees off the woods' north. Withered Willows and
+// Shroud Moths are everywhere. Hanging Trees keep to the Gallows Walk in the north-west, and move when nobody's looking
+// at them; Grave Spores to the burial ground in the south-east; Hollow Elders to the old orchards in the west and
+// south; and Forest Wraiths to the eastern woods. The Hangman comes when he's called. hangmans_grove.txt has the rest.
+a1_fild09,0,0	monster	Withered Willow	31099,45
+a1_fild09,0,0	monster	Shroud Moth	31565,40
+a1_fild09,150,248,24,12	monster	Hanging Tree	31108,7,30000
+a1_fild09,146,276,28,12	monster	Hanging Tree	31108,7,30000
+a1_fild09,170,300,22,9	monster	Hanging Tree	31108,6,30000
+a1_fild09,322,104,16,14	monster	Grave Spore	31101,12,30000
+a1_fild09,326,70,16,12	monster	Grave Spore	31101,10,30000
+a1_fild09,270,110,16,14	monster	Grave Spore	31101,8,30000
+a1_fild09,90,146,24,10	monster	Hollow Elder	31105,8,15000
+a1_fild09,182,134,12,18	monster	Hollow Elder	31105,7,15000
+a1_fild09,228,150,9,18	monster	Hollow Elder	31105,7,15000
+a1_fild09,304,254,14,16	monster	Forest Wraith	31111,8,20000
+a1_fild09,312,176,8,24	monster	Forest Wraith	31111,8,20000
 
 // Emberfall Road (105-107): Greenwood Road's beasts, forged by the fallen fire, and the unfinished Einherjar who fell
 // with it (db/import/mob_db.yml). Everything in Emberfall attacks on sight, and its maps are crowded. Ember Boars and
@@ -494,14 +514,14 @@ a1_ember03,212,30,6,6	boss_monster	Heartfire	31503,1,1800000
 OnInit:
 	setarray $@A1Maps$, "a1_camp", "a1_fild01", "a1_fild02", "a1_den", "a1_fild03", "a1_fild04", "a1_dun01", "a1_dun02",
 		"a1_dun03", "a1_dun04", "a1_ember01", "a1_ember02", "a1_ember03", "a1_fild05", "a1_fild06", "a1_fild07",
-		"a1_fild08";
+		"a1_fild08", "a1_fild09";
 	setarray $@A1Names$, "Hunter's Rest", "Greenwood Road", "Spore Hollow", "Rotwood Den", "Wolfrun Hills",
 		"Haunted Woods", "Moonlit Hollows F1", "Moonlit Hollows F2", "Moonlit Hollows F3", "Moonlit Hollows F4",
 		"Emberfall Road", "Emberfall Hollow", "Forgefall Crater", "Fallowfield Farms", "Mossgate Gardens",
-		"Adderstone Gulch", "Mirefen";
+		"Adderstone Gulch", "Mirefen", "Hangman's Grove";
 	// 0 for the camp, which has no monsters.
-	setarray $@A1MinLevel, 0, 1, 12, 15, 20, 18, 22, 28, 29, 33, 105, 106, 107, 2, 13, 18, 16;
-	setarray $@A1MaxLevel, 0, 12, 19, 20, 26, 28, 27, 31, 35, 36, 107, 109, 109, 9, 17, 19, 25;
+	setarray $@A1MinLevel, 0, 1, 12, 15, 20, 18, 22, 28, 29, 33, 105, 106, 107, 2, 13, 18, 16, 18;
+	setarray $@A1MaxLevel, 0, 12, 19, 20, 26, 28, 27, 31, 35, 36, 107, 109, 109, 9, 17, 19, 25, 29;
 	// The quest a character must have finished to travel to an area, 0 for none (F_ActLocked in acts.txt): the Lady's
 	// court opens with The Shrine Seal, Emberfall with the Valkyrie Queen's quest, and Forgefall Crater with Where the
 	// Fire Fell.
@@ -510,9 +530,9 @@ OnInit:
 	// keep the ones they found): the map and where travel lands, next to its stone.
 	setarray $@A1WaypointMaps$, "a1_camp", "a1_fild02", "a1_fild03", "a1_fild04", "a1_dun02", "a1_fild01", "a1_den",
 		"a1_dun01", "a1_dun03", "a1_dun04", "a1_ember01", "a1_ember02", "a1_ember03", "a1_fild05",
-		"a1_fild06", "a1_fild07", "a1_fild08";
-	setarray $@A1WaypointX, 66, 375, 90, 22, 214, 28, 36, 44, 281, 160, 53, 375, 48, 354, 42, 72, 84;
-	setarray $@A1WaypointY, 129, 201, 371, 202, 195, 70, 162, 19, 19, 38, 347, 201, 47, 309, 236, 33, 35;
+		"a1_fild06", "a1_fild07", "a1_fild08", "a1_fild09";
+	setarray $@A1WaypointX, 66, 375, 90, 22, 214, 28, 36, 44, 281, 160, 53, 375, 48, 354, 42, 72, 84, 268;
+	setarray $@A1WaypointY, 129, 201, 371, 202, 195, 70, 162, 19, 19, 38, 347, 201, 47, 309, 236, 33, 35, 53;
 	end;
 
 // The camp's cave opens once the account has been in the Moonlit Hollows.
@@ -563,6 +583,7 @@ a1_fild05,354,313,4	duplicate(Waypoint)	Waypoint#13	1_JOURNEY_STONE_F,3,3
 a1_fild06,42,240,4	duplicate(Waypoint)	Waypoint#14	1_JOURNEY_STONE_F,3,3
 a1_fild07,72,36,4	duplicate(Waypoint)	Waypoint#15	1_JOURNEY_STONE_F,3,3
 a1_fild08,84,38,4	duplicate(Waypoint)	Waypoint#16	1_JOURNEY_STONE_F,3,3
+a1_fild09,268,56,4	duplicate(Waypoint)	Waypoint#17	1_JOURNEY_STONE_F,3,3
 
 //===== Prontera =============================================
 

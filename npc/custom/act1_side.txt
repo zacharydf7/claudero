@@ -16,7 +16,7 @@
 //= (Forager, Mossgate Gardens), Lights Out (Woodcutter, Spore Hollow), The Lost Caravan (Caravan Hand, four field maps),
 //= Cutpurses on the Road (Peddler, Fallowfield Farms), Silk for the Weaver (Weaver, Greenwood Road), Thief in the Den
 //= (Salvager's Apprentice, Rotwood Den), Wanted: Elites (Bounty Board, daily), Hold the Ward Fire (Haunted Woods), The
-//= Fletcher's Order (Fletcher, Wolfrun Hills and the Haunted Woods), Poachers in the Hills (Game Warden, Wolfrun
+//= Fletcher's Order (Fletcher, Wolfrun Hills and the Hangman's Grove), Poachers in the Hills (Game Warden, Wolfrun
 //= Hills), Mending the Cairns (Stonecutter, Wolfrun Hills), The Lost Expedition (Scholar, Moonlit Hollows), The
 //= Crypt Warden (Scholar, Moonlit Hollows F3), The Falling Star (Scout Ylva, Emberfall Road), Unfinished Business
 //= (Brandr, Emberfall Road), Roots of Fire (Scout Eir, Emberfall Hollow) and Where the Fire Fell (Scout Ylva,
@@ -866,7 +866,8 @@ a1_fild03,83,377,5	script	Fletcher	4_F_JOB_HUNTER,{
 		mes "Every hunter in Hunter's Rest wants a new bow, and I'm out of everything. Claws for the nocks, hide for " +
 			"the grips, resin for the glue.";
 		mes "20 " + getitemname(920) + "s and 10 " + getitemname(948) + "s from these hills, and 15 " +
-			getitemname(907) + " from the Withered Willows and Hollow Elders in the Haunted Woods. I pay well.";
+			getitemname(907) + " from the Withered Willows and Hollow Elders in the Hangman's Grove, north of the " +
+			"Haunted Woods. I pay well.";
 		mes "^777777(" + callfunc("F_PowerLine", 20, 26) + ")^000000";
 		next;
 		if (select("I'll bring them:Not now") == 2)

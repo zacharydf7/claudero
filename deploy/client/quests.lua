@@ -132,7 +132,7 @@ QuestInfoList[91006] = {
 QuestInfoList[91007] = {
 	Title = "The Fletcher's Order",
 	Description = {
-		"The Fletcher needs bow materials. Bring her 20 Wolf Claws, 10 Bear's Footskins and 15 Resin from Wolfrun Hills and the Haunted Woods."
+		"The Fletcher needs bow materials. Bring her 20 Wolf Claws, 10 Bear's Footskins and 15 Resin from Wolfrun Hills and the Hangman's Grove, north of the Haunted Woods."
 	},
 	Summary = "Wolfrun Hills"
 }
@@ -366,7 +366,7 @@ QuestInfoList[91048] = {
 QuestInfoList[91049] = {
 	Title = "The Woodsman's Axe",
 	Description = {
-		"Take the woodcutter's axe back from the Lost Woodsmen of the Haunted Woods and cut down 20 Withered Willows, then return to the woodcutter's ghost at his cabin in the west."
+		"Take the woodcutter's axe back from the Lost Woodsmen of the Haunted Woods and cut down 20 Withered Willows, around his cabin or in the Hangman's Grove. Then return to the woodcutter's ghost at his cabin in the west."
 	},
 	Summary = "Haunted Woods"
 }
@@ -844,6 +844,55 @@ QuestInfoList[91113] = {
 		"Feed the three furnace mouths in Forgefall Crater 10 Forge Heartcoal each to wake the Heartfire, and beat it. Brandr is waiting in the last chamber."
 	},
 	Summary = "Forgefall Crater"
+}
+QuestInfoList[91114] = {
+	Title = "Dead to Rights: Three Complaints",
+	Description = {
+		"Hear the three loudest of the hanged in the Hangman's Grove: Edda Finch in the old pasture in the west, Joss Arkwright in the east and Wat Tolley by the start of the Gallows Walk in the northwest. Then return to Magistrate Thale in the middle of the village."
+	},
+	Summary = "Hangman's Grove"
+}
+QuestInfoList[91115] = {
+	Title = "Dead to Rights: In Good Order",
+	Description = {
+		"Read the court ledger, up the hill northeast of Magistrate Thale in the Hangman's Grove, and find out what's wrong with it. Then talk to Wat Tolley by the start of the Gallows Walk."
+	},
+	Summary = "Hangman's Grove"
+}
+QuestInfoList[91116] = {
+	Title = "Dead to Rights: The Last Walk",
+	Description = {
+		"Talk to Wat Tolley in the Hangman's Grove, and walk from him to the gallows in the north within three minutes, without a Hanging Tree catching you from behind. They only move while you aren't looking at them. Then return to Wat."
+	},
+	Summary = "Hangman's Grove"
+}
+QuestInfoList[91117] = {
+	Title = "Dead to Rights: The Hangman",
+	Description = {
+		"Dress the gallows in the north of the Hangman's Grove with 5 Decomposed Ropes and 3 Shroud Scraps, and defeat the Hangman. When he hides in a row of three hoods, only one of the three tells the truth: work out which one is the Hangman, and point him out. Then return to Wat Tolley."
+	},
+	Summary = "Hangman's Grove"
+}
+QuestInfoList[91118] = {
+	Title = "Dead to Rights: The Verdict",
+	Description = {
+		"Go back to Magistrate Thale in the middle of the Hangman's Grove, and decide what happens to him."
+	},
+	Summary = "Hangman's Grove"
+}
+QuestInfoList[91119] = {
+	Title = "A Tree With Nobody In It",
+	Description = {
+		"Find a tree in the southwest of the Hangman's Grove that nobody was ever hanged from. Tansy knows of three: one southwest of her, one down south by the water, and one just east. Look at what's on each, then hang a swing on the right one with 4 Decomposed Ropes and 5 Shroud Scraps. Items in your Kafra storage count too. Then return to Tansy."
+	},
+	Summary = "Hangman's Grove"
+}
+QuestInfoList[91120] = {
+	Title = "Exhibits",
+	Description = {
+		"Find the five exhibits scattered around the edges of the Hangman's Grove: in the far west beside the Gallows Walk, at the southern tip, in the southwest by the water, at the northern edge east of the gallows, and in a hollow east of the village. Then bring them to Barnaby Strix, Esq., in the far east."
+	},
+	Summary = "Hangman's Grove"
 }
 QuestInfoList[91009] = {
 	Title = "The Stolen Stash",
@@ -1849,4 +1898,14 @@ QuestInfoList[97005] = {
 		"At the end of all things he will ride out against the great wolf, and the wolf will swallow him."
 	},
 	Summary = "Hall of the Slain"
+}
+QuestInfoList[97006] = {
+	Title = "Notes: The Dead Trees",
+	Description = {
+		"What the three trees near Tansy in the Hangman's Grove look like: first the one southwest of her, then the one by the water in the south, then the one just east.",
+		"Good straight branches, all bare. Around the thickest one the bark's been worn away in a ring, as smooth as a banister.",
+		"An iron number is nailed to the trunk: 17. Ivy has grown over the nail, but not over the number.",
+		"The branches are crooked, and there's a nest in every fork. Some of them must be older than you are. Nobody's ever disturbed them."
+	},
+	Summary = "Hangman's Grove"
 }

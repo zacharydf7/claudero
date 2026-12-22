@@ -376,7 +376,7 @@
      "giver": "Fletcher",
      "place": "Wolfrun Hills",
      "area": "Wolfrun Hills",
-     "description": "The Fletcher needs bow materials. Bring her 20 Wolf Claws, 10 Bear's Footskins and 15 Resin from Wolfrun Hills and the Haunted Woods.",
+     "description": "The Fletcher needs bow materials. Bring her 20 Wolf Claws, 10 Bear's Footskins and 15 Resin from Wolfrun Hills and the Hangman's Grove, north of the Haunted Woods.",
      "targets": [],
      "items": [
       [
@@ -1204,7 +1204,7 @@
      "giver": "Woodcutter's Ghost",
      "place": "Haunted Woods",
      "area": "Haunted Woods",
-     "description": "Take the woodcutter's axe back from the Lost Woodsmen of the Haunted Woods and cut down 20 Withered Willows, then return to the woodcutter's ghost at his cabin in the west.",
+     "description": "Take the woodcutter's axe back from the Lost Woodsmen of the Haunted Woods and cut down 20 Withered Willows, around his cabin or in the Hangman's Grove. Then return to the woodcutter's ghost at his cabin in the west.",
      "targets": [
       {
        "count": 20,
@@ -2388,6 +2388,116 @@
      ],
      "items": [],
      "counters": []
+    },
+    {
+     "id": 91114,
+     "title": "Dead to Rights: Three Complaints",
+     "kind": "side",
+     "daily": false,
+     "giver": "Magistrate Thale",
+     "place": "Hangman's Grove",
+     "area": "Hangman's Grove",
+     "description": "Hear the three loudest of the hanged in the Hangman's Grove: Edda Finch in the old pasture in the west, Joss Arkwright in the east and Wat Tolley by the start of the Gallows Walk in the northwest. Then return to Magistrate Thale in the middle of the village.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A1Hanged",
+       "count": 3,
+       "label": "hanged",
+       "bits": true
+      }
+     ]
+    },
+    {
+     "id": 91115,
+     "title": "Dead to Rights: In Good Order",
+     "kind": "side",
+     "daily": false,
+     "giver": "Magistrate Thale",
+     "place": "Hangman's Grove",
+     "area": "Hangman's Grove",
+     "description": "Read the court ledger, up the hill northeast of Magistrate Thale in the Hangman's Grove, and find out what's wrong with it. Then talk to Wat Tolley by the start of the Gallows Walk.",
+     "targets": [],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 91116,
+     "title": "Dead to Rights: The Last Walk",
+     "kind": "side",
+     "daily": false,
+     "giver": "Wat Tolley",
+     "place": "Hangman's Grove",
+     "area": "Hangman's Grove",
+     "description": "Talk to Wat Tolley in the Hangman's Grove, and walk from him to the gallows in the north within three minutes, without a Hanging Tree catching you from behind. They only move while you aren't looking at them. Then return to Wat.",
+     "targets": [],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 91117,
+     "title": "Dead to Rights: The Hangman",
+     "kind": "side",
+     "daily": false,
+     "giver": "Wat Tolley",
+     "place": "Hangman's Grove",
+     "area": "Hangman's Grove",
+     "description": "Dress the gallows in the north of the Hangman's Grove with 5 Decomposed Ropes and 3 Shroud Scraps, and defeat the Hangman. When he hides in a row of three hoods, only one of the three tells the truth: work out which one is the Hangman, and point him out. Then return to Wat Tolley.",
+     "targets": [
+      {
+       "count": 1,
+       "mob": 31566
+      }
+     ],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 91118,
+     "title": "Dead to Rights: The Verdict",
+     "kind": "side",
+     "daily": false,
+     "giver": "Wat Tolley",
+     "place": "Hangman's Grove",
+     "area": "Hangman's Grove",
+     "description": "Go back to Magistrate Thale in the middle of the Hangman's Grove, and decide what happens to him.",
+     "targets": [],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 91119,
+     "title": "A Tree With Nobody In It",
+     "kind": "side",
+     "daily": false,
+     "giver": "Tansy",
+     "place": "Hangman's Grove",
+     "area": "Hangman's Grove",
+     "description": "Find a tree in the southwest of the Hangman's Grove that nobody was ever hanged from. Tansy knows of three: one southwest of her, one down south by the water, and one just east. Look at what's on each, then hang a swing on the right one with 4 Decomposed Ropes and 5 Shroud Scraps. Items in your Kafra storage count too. Then return to Tansy.",
+     "targets": [],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 91120,
+     "title": "Exhibits",
+     "kind": "side",
+     "daily": false,
+     "giver": "Barnaby Strix, Esq.",
+     "place": "Hangman's Grove",
+     "area": "Hangman's Grove",
+     "description": "Find the five exhibits scattered around the edges of the Hangman's Grove: in the far west beside the Gallows Walk, at the southern tip, in the southwest by the water, at the northern edge east of the gallows, and in a hollow east of the village. Then bring them to Barnaby Strix, Esq., in the far east.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A1Exhibits",
+       "count": 5,
+       "label": "exhibits",
+       "bits": true
+      }
+     ]
     }
    ],
    "respawns": [

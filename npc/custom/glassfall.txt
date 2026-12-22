@@ -9,26 +9,10 @@
 //= db/import/quest_db.yml. deploy/acts/build.py reads the questinfo lines for the portal's Acts page.
 //============================================================
 
-// F_GlassSink <boss>, <map>, <x>, <y>: the boss goes under the sand at the point: it can't be seen or hurt.
-function	script	F_GlassSink	{
-	unitstopattack getarg(0);
-	unitstopwalk getarg(0), USW_FORCE_STOP;
-	setunitdata getarg(0), UMOB_DMGIMMUNE, 1;
-	setunitdata getarg(0), UMOB_MODE, 0;
-	// SC_CLOAKING would end after 10 seconds on a monster. The warp shows the change to players nearby.
-	setunitdata getarg(0), UMOB_SCOPTION, OPTION_CLOAK;
-	unitwarp getarg(0), getarg(1), getarg(2), getarg(3);
-	return;
-}
-
 // F_GlassRise <boss>, <map>, <x>, <y>, <marker>: the boss comes up at the point, where the hidden NPC <marker> shows
 // it.
 function	script	F_GlassRise	{
-	getunitdata getarg(0), .@mob;
-	setunitdata getarg(0), UMOB_SCOPTION, 0;
-	unitwarp getarg(0), getarg(1), getarg(2), getarg(3);
-	setunitdata getarg(0), UMOB_MODE, getmonsterinfo(.@mob[UMOB_MOBID], MOB_MODE);
-	setunitdata getarg(0), UMOB_DMGIMMUNE, 0;
+	callfunc "F_BossShow", getarg(0), getarg(1), getarg(2), getarg(3);
 	movenpc getarg(4), getarg(2), getarg(3);
 	specialeffect EF_HEAVENSDRIVE, AREA, getarg(4);
 	soundeffectall "earth_quake.wav", 0, getarg(1);
@@ -229,7 +213,7 @@ S_Maw:
 		return;
 	.Dark = 0;
 	.Under = .@maw;
-	callfunc "F_GlassSink", .@maw, .Map$, .X[6], .Y[6];
+	callfunc "F_BossHide", .@maw, .Map$, .X[6], .Y[6];
 	if (.@mob[UMOB_TARGETID])
 		mapannounce .Map$, "Glassmaw digs itself back under. It'll be up again when its lair is lit.", bc_map, 0xFFCC44;
 	return;
@@ -440,7 +424,7 @@ S_Serpent:
 	}
 	$@GlassSerpent = 0;
 	.Under = .@boss;
-	callfunc "F_GlassSink", .@boss, .Map$, .Serpent_X, .Serpent_Y;
+	callfunc "F_BossHide", .@boss, .Map$, .Serpent_X, .Serpent_Y;
 	return;
 
 // OnShatter: another spire has been shattered, by $@GlassBreaker.

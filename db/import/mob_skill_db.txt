@@ -471,7 +471,6 @@
 31106,Weeping Maiden@NPC_ENERGYDRAIN,attack,200,1,1000,0,5000,no,target,always,0,,,,,,,
 31107,Jack-o'-Lurker@MG_FIREWALL,chase,18,3,500,1000,10000,yes,target,always,0,,,,,,,
 31107,Jack-o'-Lurker@MG_FIREWALL,attack,18,3,500,1000,10000,yes,target,always,0,,,,,,,
-31108,Hanging Tree@NPC_SUMMONSLAVE,any,196,3,10000,700,30000,no,self,slavele,0,31102,,,,,,
 31109,Lantern Ghost@AL_TELEPORT,attack,26,1,3000,0,5000,no,self,myhpltmaxrate,99,,,,,,,
 31109,Lantern Ghost@AL_TELEPORT,chase,26,1,3000,0,5000,yes,self,myhpltmaxrate,99,,,,,,,
 31112,Wailing Banshee@NPC_WIDESILENCE,attack,663,1,500,800,15000,no,self,always,0,,,,,,,1007
@@ -590,6 +589,7 @@
 31165,Mossback Turtle@NPC_STUNATTACK,attack,179,1,500,0,5000,yes,target,always,0,,,,,,,
 31165,Mossback Turtle@NPC_GUIDEDATTACK,attack,172,1,5000,0,5000,no,target,always,0,,,,,,,
 31562,Reedcutter@NPC_GUIDEDATTACK,attack,172,1,5000,0,5000,no,target,always,0,,,,,,,
+31565,Shroud Moth@NPC_SILENCEATTACK,attack,178,1,500,0,5000,yes,target,always,0,,,,,,,
 // Sunscorch Flats' monsters (npc/custom/act2.txt).
 31173,Dune Crawler@NPC_GROUNDATTACK,attack,185,2,500,0,5000,yes,target,always,0,,,,,,,
 31173,Dune Crawler@NPC_GROUNDATTACK,angry,185,2,500,0,5000,yes,target,always,0,,,,,,,
@@ -2009,6 +2009,8 @@
 31017,Reef Merman@NPC_GUIDEDATTACK,attack,172,1,5000,0,5000,no,target,always,0,,,,,,,
 31099,Withered Willow@NPC_GUIDEDATTACK,attack,172,1,5000,0,5000,no,target,always,0,,,,,,,
 31099,Withered Willow@NPC_GUIDEDATTACK,angry,172,1,5000,0,5000,no,target,always,0,,,,,,,
+31105,Hollow Elder@NPC_GUIDEDATTACK,attack,172,1,5000,0,5000,no,target,always,0,,,,,,,
+31105,Hollow Elder@NPC_GUIDEDATTACK,angry,172,1,5000,0,5000,no,target,always,0,,,,,,,
 31131,Capspore@NPC_GUIDEDATTACK,attack,172,1,5000,0,5000,no,target,always,0,,,,,,,
 31132,Rot Roach@NPC_GUIDEDATTACK,attack,172,1,5000,0,5000,no,target,always,0,,,,,,,
 31136,Rootworm@NPC_GUIDEDATTACK,attack,172,1,5000,0,5000,no,target,always,0,,,,,,,

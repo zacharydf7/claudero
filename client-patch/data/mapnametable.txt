@@ -1744,4 +1744,5 @@ a1_fild06.rsw#Mossgate Gardens#
 a1_fild07.rsw#Adderstone Gulch#
 a1_fild08.rsw#Mirefen#
 a3_shrine.rsw#The Coral Sanctum#
+a1_fild09.rsw#Hangman's Grove#
 // --- End of custom maps ---
