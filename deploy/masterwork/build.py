@@ -9,10 +9,12 @@
 - portal/src/guides/masterworks.md: the lists of pieces, from the heading after GUIDE_HEAD_LAST to the end.
 A headgear or shield takes its look item's sprite: its View in item_db and its ClassNum in the client.
 
-Run deploy/power/build.py after it. Run it from anywhere after changing the spec: python deploy/masterwork/build.py
+Then it runs deploy/sockets/build.py, which gives every Masterwork and focused form its socketed copies. Run
+deploy/power/build.py after it. Run it from anywhere after changing the spec: python deploy/masterwork/build.py
 """
 import importlib.util
 import re
+import runpy
 import sys
 import textwrap
 from pathlib import Path
@@ -253,6 +255,7 @@ def main():
     head = guide[:guide.index('\n## ', guide.index(GUIDE_HEAD_LAST) + len(GUIDE_HEAD_LAST))]
     GUIDE.write_text(head + guide_block(), encoding='utf-8', newline='')
     print('%d Masterwork bases and %d focused forms written' % (len(MASTERWORKS), len(FORMS)))
+    runpy.run_path(str(ROOT / 'deploy/sockets/build.py'), run_name='__main__')
 
 
 if __name__ == '__main__':

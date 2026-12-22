@@ -140,8 +140,8 @@ tiers.
 
 ## The Socket Shard
 
-A Socket Shard opens another card slot in armor that monsters drop, or in any unique or set item: up to 4 in a weapon, 3
-in body armor and shields, and 2 in anything else. The item keeps its refine, cards and bonuses.
+A Socket Shard opens another card slot in armor that monsters drop, in any Masterwork, or in any unique or set item: up
+to 4 in a weapon, 3 in body armor and shields, and 2 in anything else. The item keeps its refine, cards and bonuses.
 
 ## Essences
 
@@ -162,7 +162,8 @@ gear.
 Choose **Attune a Masterwork** while you wear one. Each Masterwork can carry one of two foci, named in its description,
 and attuning turns it into the focused form: Ironstride Boots become Ironstride Boots of Might (ATK +3%) or Ironstride
 Boots of Endurance (Max HP +5%). It costs 1 Ascension Shard and 100 Shard Dust, and changing the focus later costs the
-same. The item keeps its refine and bonuses, and pair bonuses still work whichever focus either piece carries.
+same. The item keeps its refine, card slots, cards and bonuses, and pair bonuses still work whichever focus either piece
+carries.
 
 ## Salvaging
 

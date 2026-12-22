@@ -331,10 +331,11 @@ export function craftChoices(data: CraftingData, db: Database, stack: ItemStack,
  * `bulk`, 0 for a Masterwork too, since the Salvager takes those one at a time.
  */
 export function salvageYield(data: CraftingData, db: Database, stack: ItemStack, bulk = false) {
-  const base = data.salvage.masterworks.includes(stack.itemId) ? 2 : data.salvage.bases.includes(stack.itemId) ? 1 : 0;
+  const id = originalOf(data, stack.itemId); // a socketed Masterwork as its piece
+  const base = data.salvage.masterworks.includes(id) ? 2 : data.salvage.bases.includes(id) ? 1 : 0;
   if (!base || (bulk && base === 2) || stack.equip || stack.favorite || stack.refine || stack.cards.some(Boolean)
     || stack.rental || stack.step) return 0;
-  return itemTier(data, db, stack.itemId, 0) * base * (1 + stack.options.length);
+  return itemTier(data, db, id, 0) * base * (1 + stack.options.length);
 }
 
 /** A carried item whose bonuses can be fused, each with the value it would have (F_FuseValue). */

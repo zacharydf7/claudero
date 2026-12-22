@@ -1,5 +1,6 @@
-"""Writes socketed versions of the loot's armor and of uniques and set items. The Artificer's Socket Shard turns a piece
-into the next one, a slot at a time, and uniques and set items can also drop as one (F_RandomSlots in uniques.txt).
+"""Writes socketed versions of the loot's armor and of uniques, set items and Masterworks. The Artificer's Socket Shard
+turns a piece into the next one, a slot at a time, and uniques and set items can also drop as one (F_RandomSlots in
+uniques.txt).
 
 An item's slot count comes from its entry in the item database, so each extra slot needs an item of its own. For
 every armor base in loot.txt's .Bases, this keeps the official one-slot version where there is one (Cotton Shirt [1]
@@ -8,13 +9,14 @@ is 2302) and otherwise writes a copy of the base with the slots changed, numbere
 - client-patch/SystemEN/itemInfo_C.lua: their client entries in tbl_custom, copied from the translation's;
 - npc/custom/sockets.txt: each piece's next step, which crafting.txt reads through F_NextSocket.
 
-A unique's or set item's copies are numbered from UNIQUE_COPY_FIRST by unique and slot count (61001 with 2 slots is
-680012), so they keep their IDs as items are added. Each names the item it was copied from as its Original, so the
-engine counts it as the original for sets and isequipped, and scripts look the original up through originalitem. Their
-item database entries and client entries are copied from the original's, between UNIQUE_DB_START and UNIQUE_DB_END and
-in tbl_custom.
+A unique's, set item's or Masterwork's copies are numbered from UNIQUE_COPY_FIRST by item and slot count (61001 with 2
+slots is 680012, Masterwork 67000 with 1 is 740001), so they keep their IDs as items are added. Each names the item it
+was copied from as its Original, so the engine counts it as the original for sets and isequipped, and scripts look the
+original up through originalitem. Their item database entries and client entries are copied from the original's,
+between UNIQUE_DB_START and UNIQUE_DB_END and in tbl_custom.
 
-deploy/uniques/build.py runs it, so a new or changed unique or set item gets its copies. Run it from anywhere after
+deploy/uniques/build.py and deploy/masterwork/build.py run it, so a new or changed unique, set item or Masterwork gets
+its copies. Run it from anywhere after
 changing the bases or MAX_SLOTS: python deploy/sockets/build.py
 """
 import re
@@ -38,8 +40,8 @@ DB_END = '\n  # End of socketed armor.\n'
 INFO_START = '\t-- Socketed armor, written by deploy/sockets/build.py.\r\n'
 INFO_END = '\t-- End of socketed armor.\r\n'
 UNIQUES = range(61000, 63000)
-# A socketed unique's ID is UNIQUE_COPY_FIRST + 10 * (unique - 61000) + slots, in a range the official client leaves
-# free.
+MASTERWORKS = range(67000, 68000)  # the bases and their focused forms (deploy/masterwork/build.py checks them)
+# A socketed copy's ID is UNIQUE_COPY_FIRST + 10 * (item - 61000) + slots, in a range the official client leaves free.
 UNIQUE_COPY_FIRST = 680000
 UNIQUE_DB_START = '\n  # Socketed uniques: '
 UNIQUE_DB_END = '\n  # End of socketed uniques.\n'
@@ -78,10 +80,11 @@ def chains(equip):
 
 
 def unique_chains(custom):
-    """[(unique, [(slots, id, False)...])] for each unique and set item, its steps from one more slot than it has."""
+    """[(item, [(slots, id, False)...])] for each unique, set item and Masterwork, its steps from one more slot than it
+    has."""
     out = []
     for item_id, item in custom.items():
-        if item_id not in UNIQUES or item['Type'] not in ('Weapon', 'Armor'):
+        if (item_id not in UNIQUES and item_id not in MASTERWORKS) or item['Type'] not in ('Weapon', 'Armor'):
             continue
         most = MAX_WEAPON_SLOTS if item['Type'] == 'Weapon' else max(MAX_SLOTS[l] for l in item['Locations'])
         steps = [(slots, UNIQUE_COPY_FIRST + 10 * (item_id - UNIQUES.start) + slots, False)
@@ -129,9 +132,9 @@ def item_db_block(equip, built):
 
 
 def unique_db_block(custom, chains):
-    out = ['', '  # Socketed uniques: uniques and set items with more slots, from the Socket Shard',
-           '  # (npc/custom/sockets.txt) or a drop (F_RandomSlots in npc/custom/uniques.txt). Written by',
-           '  # deploy/sockets/build.py; their client entries are in tbl_custom in itemInfo_C.lua.']
+    out = ['', '  # Socketed uniques: uniques, set items and Masterworks with more slots, from the Socket Shard',
+           '  # (npc/custom/sockets.txt) or, for uniques and set items, a drop (F_RandomSlots in npc/custom/uniques.txt).',
+           '  # Written by deploy/sockets/build.py; their client entries are in tbl_custom in itemInfo_C.lua.']
     return '\n'.join(out + copies(custom, chains, True)) + UNIQUE_DB_END
 
 
@@ -181,7 +184,8 @@ def sockets_script(built):
             previous = item_id
     lines = ['//===== Sockets ==============================================',
              '//= Written by deploy/sockets/build.py; change that, not this file. The Socket Shard (crafting.txt) turns a',
-             '//= piece of the loot\'s armor (loot.txt), or a unique or set item, into the version with one more slot:',
+             '//= piece of the loot\'s armor (loot.txt), a Masterwork, or a unique or set item, into the version with one',
+             '//= more slot:',
              '//= .From[i] into .To[i].',
              '//============================================================',
              '',
@@ -196,7 +200,7 @@ def sockets_script(built):
               '\tend;', '}',
               '',
               '// callfunc("F_NextSocket", <item>): the version of <item> with one more slot, or 0 if it has no room for',
-              '// another or isn\'t the loot\'s armor or a unique or set item.',
+              '// another or isn\'t the loot\'s armor, a Masterwork, or a unique or set item.',
               'function\tscript\tF_NextSocket\t{',
               '\treturn getelementofarray(getvariableofnpc(.Next, "Sockets"), getarg(0));',
               '}', '']
@@ -237,8 +241,8 @@ def main():
 
     SOCKETS.write_text(sockets_script(built + uniques), encoding='utf-8', newline='\n')
     new = sum(1 for _, steps in built for step in steps if not step[2])
-    print('%d armor bases, %d socketed versions written (%d official ones used); %d uniques and set items, %d '
-          'socketed versions' % (len(built), new, sum(len(steps) for _, steps in built) - new, len(uniques),
+    print('%d armor bases, %d socketed versions written (%d official ones used); %d uniques, set items and '
+          'Masterworks, %d socketed versions' % (len(built), new, sum(len(steps) for _, steps in built) - new, len(uniques),
                                  sum(len(steps) for _, steps in uniques)))
 
 

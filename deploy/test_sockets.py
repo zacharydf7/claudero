@@ -34,6 +34,13 @@ class UniqueChainsTests(unittest.TestCase):
 
         self.assertEqual(chains, [(61002, [(2, 680022, False)])])
 
+    def test_unique_chains_should_number_copies_by_slot_count_when_given_masterwork_and_focused_form(self):
+        custom = {67000: item(67000, 'Armor', 0, 'Shoes'), 67100: item(67100, 'Armor', 0, 'Armor')}
+        chains = sockets.unique_chains(custom)
+
+        self.assertEqual(chains, [(67000, [(1, 740001, False), (2, 740002, False)]),
+                                  (67100, [(1, 741001, False), (2, 741002, False), (3, 741003, False)])])
+
     def test_unique_chains_should_skip_item_when_given_shadow_gear_full_weapon_or_other_item(self):
         custom = {61003: item(61003, 'ShadowGear', 0, 'Shadow_Armor'), 61004: item(61004, 'Weapon', 4),
                   60001: item(60001, 'Weapon')}

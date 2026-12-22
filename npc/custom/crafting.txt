@@ -233,8 +233,8 @@ OnTalk:
 	mes "Done. It has " + .@count + (.@count == 1 ? " bonus" : " bonuses") + " now. Take a look.";
 	close;
 
-// The Socket Shard: the loot's armor, or a unique or set item, gets one more slot (sockets.txt), keeping its refine,
-// cards and bonuses.
+// The Socket Shard: the loot's armor, a Masterwork, or a unique or set item gets one more slot (sockets.txt), keeping
+// its refine, cards and bonuses.
 L_Socket:
 	.@next = callfunc("F_NextSocket", .@item);
 	if (!.@next) {
@@ -1350,7 +1350,7 @@ function	script	F_SalvageYield	{
 		.BasesRead = .@bases > 0;
 	}
 	.@e = getarg(0);
-	.@id = @inventorylist_id[.@e];
+	.@id = originalitem(@inventorylist_id[.@e]);	// a socketed Masterwork as its piece (sockets.txt)
 	if (!.Base[.@id] || (getarg(1, 0) && .Base[.@id] == 2) || @inventorylist_equip[.@e] || @inventorylist_favorite[.@e]
 		|| @inventorylist_refine[.@e] || @inventorylist_card1[.@e] || @inventorylist_card2[.@e]
 		|| @inventorylist_card3[.@e] || @inventorylist_card4[.@e] || @inventorylist_expire[.@e]
@@ -1699,13 +1699,13 @@ OnInit:
 // Attuning (#96 phase 3): the Artisan turns a worn Masterwork into one of its two focused forms (Loot's .MwForms, two
 // to a Masterwork in .Masterworks order, with their focus lines in .MwFocus$), or a focused form into the other, for
 // .Cost: an Ascension Shard and 100 Shard Dust, from Kafra storage too (F_Have, F_Take). F_SwapWorn keeps the
-// piece's refine and bonuses.
+// piece's refine, cards and bonuses, and a socketed piece becomes the form's version with as many slots (F_WithSlots).
 -	script	Attuner#camp	-1,{
 OnTalk:
 	mes "[Artisan]";
 	mes "Every Masterwork can carry one of two foci. Attuning it costs " + .Cost[1] + " " + getitemname(.Cost[0])
 		+ " and " + .Cost[3] + " " + getitemname(.Cost[2]) + ", and changing the focus later costs the same. Its "
-		+ "refine and bonuses stay as they are.";
+		+ "refine, card slots, cards and bonuses stay as they are.";
 	next;
 	setarray .@slots, EQI_SHOES, EQI_GARMENT, EQI_ACC_L, EQI_ACC_R, EQI_ARMOR, EQI_HEAD_TOP, EQI_HAND_L;
 	for (.@i = 0; .@i < getarraysize(.@slots); .@i++) {
@@ -1729,7 +1729,7 @@ OnTalk:
 	for (.@f = 0; .@f < 2; .@f++) {
 		.@form[.@f] = getelementofarray(getvariableofnpc(.MwForms, "Loot"), .@k * 2 + .@f);
 		// The form it already is stays off the menu: select hides an empty choice.
-		if (.@form[.@f] != .@item)
+		if (.@form[.@f] != originalitem(.@item))
 			.@focusmenu$ += getelementofarray(getvariableofnpc(.MwFocus$, "Loot"), .@k * 2 + .@f);
 		.@focusmenu$ += ":";
 	}
@@ -1752,7 +1752,7 @@ OnTalk:
 	}
 	F_Take(.Cost[0], .Cost[1]);
 	F_Take(.Cost[2], .Cost[3]);
-	.@alone = callfunc("F_SwapWorn", .@slot, .@form[.@pick]);
+	.@alone = callfunc("F_SwapWorn", .@slot, callfunc("F_WithSlots", .@form[.@pick], getitemslots(.@item)));
 	specialeffect2 EF_REFINEOK;
 	mes "[Artisan]";
 	mes "Done. It's " + getitemname(.@form[.@pick]) + " now" + (.@alone ? "." : ". Put it back on when you're ready.");
@@ -1764,13 +1764,23 @@ OnInit:
 }
 
 // callfunc("F_MwIndex", <item>): the index in Loot's .Masterworks of the Masterwork <item> is, or is a focused form
-// of, or -1 when it's neither.
+// of, or -1 when it's neither. A socketed piece counts as the one it was copied from (sockets.txt).
 function	script	F_MwIndex	{
-	.@i = inarray(getvariableofnpc(.Masterworks, "Loot"), getarg(0));
+	.@id = originalitem(getarg(0));
+	.@i = inarray(getvariableofnpc(.Masterworks, "Loot"), .@id);
 	if (.@i >= 0)
 		return .@i;
-	.@i = inarray(getvariableofnpc(.MwForms, "Loot"), getarg(0));
+	.@i = inarray(getvariableofnpc(.MwForms, "Loot"), .@id);
 	return .@i < 0 ? -1 : .@i / 2;
+}
+
+// callfunc("F_WithSlots", <item>, <slots>): <item>'s version with <slots> card slots, following the Socket Shard's
+// steps (F_NextSocket), or <item> itself when it already has that many or can't take more.
+function	script	F_WithSlots	{
+	.@id = getarg(0);
+	while (getitemslots(.@id) < getarg(1) && callfunc("F_NextSocket", .@id))
+		.@id = callfunc("F_NextSocket", .@id);
+	return .@id;
 }
 
 // Essences (#73) add a bonus that no drop or shard rolls (bonuses.txt): movement speed on shoes, a bolt cast on

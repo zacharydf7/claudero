@@ -317,6 +317,8 @@ test("salvageYield_ShouldGiveTheTierTimesOnePlusTheBonuses_WhenGivenCarriedLootG
   // A Masterwork gives twice that, but never in bulk.
   assert.equal(salvageYield(loadCrafting(), SALVAGE_DB, { ...CARRIED, itemId: 67000 }), 3 * 2 * 3);
   assert.equal(salvageYield(loadCrafting(), SALVAGE_DB, { ...CARRIED, itemId: 67000 }, true), 0);
+  // So does its socketed copy with the slot empty (deploy/sockets/build.py).
+  assert.equal(salvageYield(loadCrafting(), SALVAGE_DB, { ...CARRIED, itemId: 740001 }), 3 * 2 * 3);
 });
 
 test("salvageYield_ShouldGiveNothing_WhenGivenWornFavoriteRefinedCardedRentedOrOtherItems", () => {
