@@ -50,7 +50,7 @@ function caseBuild(game: Game, bench: BenchCase): Build {
   if (!bench.bonus) return build;
   const result = runScript(bench.bonus, {
     refine: 0, baseLevel: build.baseLevel, jobLevel: build.jobLevel, jobId: build.job, params: {},
-    skills: build.skills, equipRefines: {}, equipIds: {}, jobIds: game.jobIds,
+    skills: build.skills, equipRefines: {}, equipIds: {}, wornIds: [], jobIds: game.jobIds,
   });
   return { ...build, extra: [...(build.extra ?? []), ...result.bonuses] };
 }

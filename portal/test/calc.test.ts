@@ -144,7 +144,7 @@ test("magicDamage_ShouldApplyMdefThenElement_WhenGivenAFireSpellOnAWaterMonster"
 });
 
 const CONTEXT: ScriptContext = {
-  refine: 7, baseLevel: 99, jobLevel: 50, jobId: 0, params: {}, skills: {}, equipRefines: {}, equipIds: {},
+  refine: 7, baseLevel: 99, jobLevel: 50, jobId: 0, params: {}, skills: {}, equipRefines: {}, equipIds: {}, wornIds: [],
   jobIds: game.jobIds,
 };
 
@@ -1071,9 +1071,9 @@ test("characterBand_ShouldPickABandThatBenchmarksTheClass_WhenTheLevelFitsTwo", 
 
 test("characterBuild_ShouldRaiseAUniquesOwnBonuses_WhenTheAccountHasRankedItUp", () => {
   // The Toadskin Sandals give Max HP +200.
-  const maxHp = (uniqueRanks: number[]) => {
+  const maxHp = (uniqueRanks: number[], itemId = 61288, refine = 0) => {
     const build = characterBuild(game, { classId: 7, baseLevel: 60, jobLevel: 50, stats: [30, 30, 30, 30, 30, 30],
-      items: [{ itemId: 61288, equip: 0x40, refine: 0, step: 0, broken: false, cards: [0, 0, 0, 0], options: [] }],
+      items: [{ itemId, equip: 0x40, refine, step: 0, broken: false, cards: [0, 0, 0, 0], options: [] }],
       skills: new Map(), jobTrained: 1, mastery: [], uniqueRanks });
     return collectBonuses(game, build, {}).sums.get("bMaxHP");
   };
@@ -1081,6 +1081,44 @@ test("characterBuild_ShouldRaiseAUniquesOwnBonuses_WhenTheAccountHasRankedItUp",
   assert.equal(maxHp(ranks), 200);
   ranks[288] = 5;
   assert.equal(maxHp(ranks), 220);
+  // Its copy with a card slot added refines and ranks up as it does.
+  const socketed = game.data.items.find((item) => item.original === game.item(61288).aegis)!.id;
+  assert.equal(maxHp(ranks, socketed), 220);
+  assert.equal(maxHp(ranks, socketed, 4), maxHp(ranks, 61288, 4));
+});
+
+test("collectBonuses_ShouldCompleteASet_WhenAPieceIsASocketedCopy", () => {
+  const critical = (dagger: number) => {
+    const build = characterBuild(game, { classId: 12, baseLevel: 60, jobLevel: 50, stats: [30, 30, 30, 30, 30, 30],
+      items: [[dagger, 2], [62005, 32]].map(([itemId, equip]) =>
+        ({ itemId, equip, refine: 0, step: 0, broken: false, cards: [0, 0, 0, 0], options: [] })),
+      skills: new Map(), jobTrained: 1, mastery: [], uniqueRanks: [] });
+    return collectBonuses(game, build, {}).sums.get("bCritical");
+  };
+  // Fang of Dusk gives more critical with Fang of Dawn in the other hand.
+  const socketed = game.data.items.find((item) => item.original === game.item(62004).aegis)!.id;
+  assert.equal(critical(62004), 15);
+  assert.equal(critical(socketed), 15);
+});
+
+test("collectBonuses_ShouldCompleteACardSet_WhenAFoilStandsInForACard", () => {
+  const foilOf = (card: string) => game.data.items.find(({ aegis }) => aegis === `Foil_${card}`)?.id;
+  const set = game.data.combos.find(({ items }) => items.length <= 4 && foilOf(items[0]) &&
+    items.every((aegis) => aegis.endsWith("_Card")))!;
+  const cards = set.items.map((aegis) => game.data.items.find((item) => item.aegis === aegis)!.id);
+  const foil = foilOf(set.items[0])!;
+  const total = (...worn: number[]) => {
+    const build = characterBuild(game, { classId: 7, baseLevel: 60, jobLevel: 50, stats: [30, 30, 30, 30, 30, 30],
+      items: [{ itemId: 1108, equip: 2, refine: 0, step: 0, broken: false, options: [],
+        cards: [0, 1, 2, 3].map((slot) => worn[slot] ?? 0) }],
+      skills: new Map(), jobTrained: 1, mastery: [], uniqueRanks: [] });
+    return [...collectBonuses(game, build, {}).sums.values()].reduce((sum, value) => sum + value, 0);
+  };
+  // What wearing them together adds beyond wearing them apart
+  const together = (first: number) =>
+    total(first, ...cards.slice(1)) - total(first) - cards.slice(1).reduce((sum, card) => sum + total(card), 0);
+  assert.notEqual(together(cards[0]), 0);
+  assert.equal(together(foil), together(cards[0]));
 });
 
 test("buildCheck_ShouldMeasureTheCharacterAndItsBenchmarks_WhenGivenEveryPlayableClass", () => {

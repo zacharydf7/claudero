@@ -112,7 +112,8 @@ def items():
         for source, target in (('SubType', 'subType'), ('Attack', 'atk'), ('MagicAttack', 'matk'),
                                ('Defense', 'def'), ('WeaponLevel', 'weaponLevel'), ('ArmorLevel', 'armorLevel'),
                                ('Slots', 'slots'), ('EquipLevelMin', 'equipLevel'), ('Weight', 'weight'),
-                               ('Range', 'range'), ('Script', 'script')):
+                               ('Range', 'range'), ('Script', 'script'),
+                               ('Original', 'original')):
             if item.get(source) not in (None, '', 0):
                 entry[target] = item[source].strip() if isinstance(item[source], str) else item[source]
         if item.get('Locations'):

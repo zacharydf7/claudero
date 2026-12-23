@@ -346,11 +346,12 @@ export function collectBonuses(game: Game, build: Build, params: Record<string, 
     equipRefines[piece.slot] = piece.refine ?? 0;
     equipIds[piece.slot] = piece.item;
   }
+  const wornIds = build.equipment.map((piece) => game.originalOf(game.item(piece.item)).id);
   const weapon = build.equipment.find((piece) => piece.slot === "EQI_HAND_R");
   const { eaclass, baseJob, baseClass } = game.job(build.job);
   const base: ScriptContext = {
     refine: 0, baseLevel: build.baseLevel, jobLevel: build.jobLevel, jobId: build.job, params,
-    skills: build.skills, equipRefines, equipIds, jobIds: game.jobIds, eaclass, baseJob, baseClass,
+    skills: build.skills, equipRefines, equipIds, wornIds, jobIds: game.jobIds, eaclass, baseJob, baseClass,
     constants: game.data.scriptConstants,
     weaponLevel: weapon ? game.item(weapon.item).weaponLevel : 0,
   };
@@ -363,18 +364,20 @@ export function collectBonuses(game: Game, build: Build, params: Record<string, 
   const worn = new Set<string>();
   for (const piece of build.equipment) {
     const item = game.item(piece.item);
-    worn.add(item.aegis);
+    // A copy with more card slots refines, ranks up and completes sets as the item it was made from.
+    const own = game.originalOf(item);
+    worn.add(own.aegis);
     const ctx = { ...base, refine: piece.refine ?? 0 };
-    const stepped = stepScale(game.data.gearSteps, item.id, item.equipLevel ?? 0, piece.step,
-      build.uniqueRanks?.[item.id - 61000]);
-    const scale = refineScales(item.id) ? Math.trunc(refineScale(piece.refine ?? 0) * stepped / 100) : 0;
-    const rolledMax = rolledScaleMax(item.id, item.equipLevel ?? 0);
+    const stepped = stepScale(game.data.gearSteps, own.id, own.equipLevel ?? 0, piece.step,
+      build.uniqueRanks?.[own.id - 61000]);
+    const scale = refineScales(own.id) ? Math.trunc(refineScale(piece.refine ?? 0) * stepped / 100) : 0;
+    const rolledMax = rolledScaleMax(own.id, own.equipLevel ?? 0);
     const arrow = piece.slot === "EQI_AMMO";
     run(item.script, ctx, scale, arrow);
     for (const card of piece.cards ?? []) {
       const cardItem = game.items.get(card);
       if (cardItem) {
-        worn.add(cardItem.aegis);
+        worn.add(game.originalOf(cardItem).aegis);
         run(cardItem.script, ctx, 0, arrow);
       }
     }

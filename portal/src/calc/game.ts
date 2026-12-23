@@ -19,6 +19,8 @@ export type ItemData = {
   weight?: number;
   range?: number;
   script?: string;
+  /** The Aegis name of the item it was copied from, such as a unique with more card slots or a foil's card. */
+  original?: string;
   locations?: string[];
   jobs?: string[];
 };
@@ -215,6 +217,11 @@ export class Game {
     const item = this.items.get(id);
     if (item === undefined) throw new Error(`No item ${id}`);
     return item;
+  }
+
+  /** The item a copy was made from (Original in the item database), or the item itself. */
+  originalOf(item: ItemData): ItemData {
+    return item.original ? this.itemsByAegis.get(item.original)! : item;
   }
 
   monster(id: number): MonsterData {

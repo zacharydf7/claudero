@@ -16,8 +16,10 @@ export type ScriptContext = {
   skills: Record<string, number>;
   /** Refine level of the item in each EQI_ slot, for getequiprefinerycnt. */
   equipRefines: Record<string, number>;
-  /** Item ID in each EQI_ slot, for getequipid and isequipped. */
+  /** Item ID in each EQI_ slot, for getequipid. */
   equipIds: Record<string, number>;
+  /** The worn items' IDs, each copy as the item it was made from, for isequipped. */
+  wornIds: number[];
   /** The random option's value, for getrandomoptinfo(ROA_OPTVAL). */
   optionValue?: number;
   /** The weapon level of the right hand weapon, for getequipweaponlv. */
@@ -313,7 +315,7 @@ class Interpreter {
       case "getequipweaponlv":
         return ctx.weaponLevel ?? 0;
       case "isequipped":
-        return args.every((id) => Object.values(ctx.equipIds).includes(Number(id))) ? 1 : 0;
+        return args.every((id) => ctx.wornIds.includes(Number(id))) ? 1 : 0;
       case "readparam":
         return ctx.params[String(args[0])] ?? UNKNOWN;
       case "getskilllv":
