@@ -51,7 +51,7 @@ void SkillRemoveTrap::castendNoDamageId(block_list* src, block_list* target, uin
 			{ // get back 1 trap
 				struct item item_tmp;
 				memset(&item_tmp,0,sizeof(item_tmp));
-				item_tmp.nameid = su->group->item_id?su->group->item_id:ITEMID_TRAP;
+				item_tmp.nameid = su->group->item_id;
 				item_tmp.identify = 1;
 				if( item_tmp.nameid && (flag=pc_additem(sd,&item_tmp,1,LOG_TYPE_OTHER)) )
 				{

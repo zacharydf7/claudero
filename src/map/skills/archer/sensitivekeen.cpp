@@ -34,7 +34,7 @@ void SkillSensitiveKeen::castendDamageId(block_list *src, block_list *target, ui
 			{
 				struct item item_tmp;
 				memset(&item_tmp,0,sizeof(item_tmp));
-				item_tmp.nameid = sg->item_id?sg->item_id:ITEMID_TRAP;
+				item_tmp.nameid = sg->item_id;
 				item_tmp.identify = 1;
 				if( item_tmp.nameid )
 					map_addflooritem(&item_tmp,1,target->m,target->x,target->y,0,0,0,4,0);

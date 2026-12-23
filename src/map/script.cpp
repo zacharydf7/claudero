@@ -20754,7 +20754,9 @@ BUILDIN_FUNC(uniquecast)
 	e_cast_type type = skill_get_casttype(skill_id);
 	if (target == nullptr && type != CAST_GROUND)
 		target = sd;
-	if (type == CAST_GROUND && !skill_pos_maxcount_check(sd, x, y, skill_id, skill_lv, BL_PC, false))
+	// A player can't set a trap under a monster's feet (skill_nofootset), but a free one falls where the monsters are, as
+	// a homunculus's would. The limit on how many can be active (land_skill_limit) still applies.
+	if (type == CAST_GROUND && !skill_pos_maxcount_check(sd, x, y, skill_id, skill_lv, BL_HOM, false))
 		return SCRIPT_CMD_SUCCESS;
 
 	t_tick tick = gettick();
