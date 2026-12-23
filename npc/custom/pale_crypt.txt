@@ -66,7 +66,7 @@ OnInit:
 a4_crypt01,84,212,4	duplicate(PaleAltar)	Ledger of Breath#pa0	4_VR_BOOK_WHITE
 a4_crypt01,88,148,4	duplicate(PaleAltar)	Ledger of Haste#pa1	4_VR_BOOK_GREEN
 a4_crypt01,82,78,4	duplicate(PaleAltar)	Ledger of Coin#pa2	4_VR_BOOK_YELLOW
-a4_crypt01,210,213,4	duplicate(PaleAltar)	Ledger of Eyes#pa3	4_VR_BOOK_FAIRY
+a4_crypt01,210,213,4	duplicate(PaleAltar)	Ledger of Eyes#pa3	4_VR_BOOK_BLUE
 a4_crypt01,200,145,4	duplicate(PaleAltar)	Ledger of Blood#pa4	4_VR_BOOK_RED
 a4_crypt01,205,78,4	duplicate(PaleAltar)	Ledger of Silence#pa5	4_VR_BOOK_BLUE
 

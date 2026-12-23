@@ -52,6 +52,23 @@ def lost_rewards(text):
             and not any('UMOB_DMGIMMUNE, 1;' in near for near in lines[max(i - 2, 0):i + 3])]
 
 
+def lost_zeros(text):
+    """Loop variables that start at 0 and are added at an array's getarraysize: 0 doesn't count towards its size, so
+    the next one overwrites it."""
+    lines = text.split('\n')
+    found = []
+    for i, line in enumerate(lines):
+        added = re.search(r'(\S+)\[getarraysize\(\1\)\] = ([.$@#\']*\w+);', line)
+        if not added:
+            continue
+        for near in reversed(lines[max(i - 12, 0):i]):
+            loop = re.search(rf'for \({re.escape(added[2])} = (\S+);', near)
+            if loop:
+                found += [line.strip()] if loop[1] == '0' else []
+                break
+    return found
+
+
 class ScriptTrapTests(unittest.TestCase):
     def test_scanned_elements_should_find_only_bare_elements_when_given_calls(self):
         self.assertEqual(scanned_elements('min(.@mob[UMOB_MAXHP], 5); max(1, .@a[.@i] + 1); min(.@n, f(.@a[2]));'
@@ -66,6 +83,15 @@ class ScriptTrapTests(unittest.TestCase):
         hold = '\tsetunitdata .Boss, UMOB_MODE, 0;\n'
         self.assertEqual(lost_rewards(hold + '\tsetunitdata .Boss, UMOB_DAMAGETAKEN, 200;\n'), [hold.strip()])
         self.assertEqual(lost_rewards('\tsetunitdata .Boss, UMOB_DMGIMMUNE, 1;\n' + hold), [])
+
+    def test_lost_zeros_should_find_only_loops_from_0_when_given_scripts(self):
+        add = '.@left[getarraysize(.@left)] = .@k;'
+        self.assertEqual(lost_zeros('for (.@k = 0; .@k < 5; .@k++)\n\t' + add), [add])
+        self.assertEqual(lost_zeros('for (.@k = 1; .@k < 5; .@k++)\n\t' + add), [])
+
+    def test_scripts_should_not_lose_a_0_when_they_add_a_loops_variable_to_an_array(self):
+        for path in SCRIPTS:
+            self.assertEqual(lost_zeros(path.read_text(encoding='utf-8')), [], path.name)
 
     def test_scripts_should_not_take_an_mvps_reward_when_it_stands_still(self):
         for path in SCRIPTS:

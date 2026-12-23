@@ -1938,9 +1938,9 @@ function	script	F_TourReward	{
 function	script	F_TourOffer	{
 	for (.@c = 0; .@c < 8; .@c++)
 		if (!('Faced & 1 << .@c))
-			.@left[getarraysize(.@left)] = .@c;
-	.@a = rand(getarraysize(.@left));
-	.@b = rand(getarraysize(.@left) - 1);
+			.@left[.@n++] = .@c;
+	.@a = rand(.@n);
+	.@b = rand(.@n - 1);
 	if (.@b >= .@a)
 		.@b++;
 	setarray 'Offer, .@left[.@a], .@left[.@b];

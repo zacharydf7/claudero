@@ -259,18 +259,18 @@ OnInit:
 		questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(95018) == 1 && !(A5Fakes & " + (1 << .@k) + ")";
 	end;
 }
-a5_vault01,124,102,6	duplicate(VaultRelic)	The Spear#av1	4_EP17_TABLET
-a5_vault01,124,70,6	duplicate(VaultRelic)	The Hammer#av2	4_EP17_TABLET
-a5_vault01,124,41,6	duplicate(VaultRelic)	The Cup#av3	4_EP17_TABLET
-a5_vault01,103,124,4	duplicate(VaultRelic)	The Ring#av4	4_EP17_TABLET
-a5_vault01,71,124,4	duplicate(VaultRelic)	The Horn#av5	4_EP17_TABLET
-a5_vault01,39,124,4	duplicate(VaultRelic)	The Cloak#av6	4_EP17_TABLET
-a5_vault01,176,124,4	duplicate(VaultRelic)	The Hammer#av7	4_EP17_TABLET
-a5_vault01,208,124,4	duplicate(VaultRelic)	The Ring#av8	4_EP17_TABLET
-a5_vault01,240,124,4	duplicate(VaultRelic)	The Cup#av9	4_EP17_TABLET
-a5_vault01,124,176,6	duplicate(VaultRelic)	The Cloak#av10	4_EP17_TABLET
-a5_vault01,124,208,6	duplicate(VaultRelic)	The Spear#av11	4_EP17_TABLET
-a5_vault01,124,240,6	duplicate(VaultRelic)	The Horn#av12	4_EP17_TABLET
+a5_vault01,124,102,6	duplicate(VaultRelic)	The Spear#av1	4_SYSTEM_BOX
+a5_vault01,124,70,6	duplicate(VaultRelic)	The Hammer#av2	4_SYSTEM_BOX
+a5_vault01,124,41,6	duplicate(VaultRelic)	The Cup#av3	4_SYSTEM_BOX
+a5_vault01,103,124,4	duplicate(VaultRelic)	The Ring#av4	4_SYSTEM_BOX
+a5_vault01,71,124,4	duplicate(VaultRelic)	The Horn#av5	4_SYSTEM_BOX
+a5_vault01,39,124,4	duplicate(VaultRelic)	The Cloak#av6	4_SYSTEM_BOX
+a5_vault01,176,124,4	duplicate(VaultRelic)	The Hammer#av7	4_SYSTEM_BOX
+a5_vault01,208,124,4	duplicate(VaultRelic)	The Ring#av8	4_SYSTEM_BOX
+a5_vault01,240,124,4	duplicate(VaultRelic)	The Cup#av9	4_SYSTEM_BOX
+a5_vault01,124,176,6	duplicate(VaultRelic)	The Cloak#av10	4_SYSTEM_BOX
+a5_vault01,124,208,6	duplicate(VaultRelic)	The Spear#av11	4_SYSTEM_BOX
+a5_vault01,124,240,6	duplicate(VaultRelic)	The Horn#av12	4_SYSTEM_BOX
 
 a5_vault01,134,30,4	script	Notice#av	4_BOARD3,{
 	mes "[Notice]";

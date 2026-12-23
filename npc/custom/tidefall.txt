@@ -76,9 +76,8 @@ S_Creep:
 		if ($@RotRings & 1 << .@k || $@RotSalt[.@k] > .Now)
 			continue;
 		if (!$@RotRings || .Next[.@k] & $@RotRings)
-			.@can[getarraysize(.@can)] = .@k;
+			.@can[.@n++] = .@k;
 	}
-	.@n = getarraysize(.@can);
 	if (!.@n)
 		return;
 	.@ring = .@can[rand(.@n)];
@@ -931,11 +930,11 @@ OnInit:
 	for (.@i = 0; .@i < getarraysize(.Name$); .@i++) {
 		if (.@i == .@at)
 			continue;
-		.@to[getarraysize(.@to)] = .@i;
-		.@menu$[getarraysize(.@menu$)] = .Name$[.@i];
+		.@to[.@n] = .@i;
+		.@menu$[.@n++] = .Name$[.@i];
 	}
-	.@to[getarraysize(.@to)] = -1;
-	.@menu$[getarraysize(.@menu$)] = "Nowhere";
+	.@to[.@n] = -1;
+	.@menu$[.@n] = "Nowhere";
 	.@i = .@to[select(implode(.@menu$, ":")) - 1];
 	if (.@i < 0)
 		close;
