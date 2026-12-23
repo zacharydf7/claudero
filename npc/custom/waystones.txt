@@ -27,8 +27,8 @@
 //=   Waystone back most of the time: the same tier, plus one a tier higher a third of the time after a boss
 //=   (F_WayChest). The daily bonus rolls (key "Way") are shared by all the Waystone maps.
 //= - Kills in a run top up the party's EXP to a floor that grows with the tier (F_WayKill), and the map's exclusive
-//=   uniques drop three times as often (loot.txt). Elites and MVPs on Act 5's maps and on Act 4's and Act 5's Memory
-//=   Rifts sometimes drop a Tier 1 to 3 Waystone for a party member who has reached Paragon.
+//=   uniques drop three times as often (loot.txt). Monsters on Act 5's maps, on Act 4's and Act 5's Memory
+//=   Rifts, and of level 105 or higher anywhere sometimes drop a Waystone for a party member who has reached Paragon.
 //============================================================
 
 -	script	Waystones	-1,{
@@ -965,13 +965,15 @@ function	script	F_WayChest	{
 	return;
 }
 
-// F_WayKill <monster>, <x>, <y>, <elite>, <account ids>, <count>, <level>, <exp rate>: the kill hook (killhook.txt). In
-// a Waystone run, a kill whose EXP falls short of the tier's floor (an Inferno tier's is about a Soulfall monster's)
-// tops up the party's EXP, shared out as the party's members on the map, at the monster's <exp rate> (half for a run's
-// packs, F_RunHalf in instances.txt). Elsewhere, an elite on Act 5's maps or Act 4's and Act 5's Memory Rifts drops a
-// Waystone 1 time in 40 and an MVP 1 time in 4, for a killer who has reached Paragon (and each such party member there
-// while personal loot is on, F_LootRollers in loot.txt): Tier 1, 2 or 3 (60%, 30% and 10%), on a random map with up to
-// one modifier.
+// F_WayKill <monster>, <x>, <y>, <elite>, <account ids>, <count>, <level>, <exp rate>, <drop rate>: the kill hook
+// (killhook.txt). In a Waystone run, a kill whose EXP falls short of the tier's floor (an Inferno tier's is about a
+// Soulfall monster's) tops up the party's EXP, shared out as the party's members on the map, at the monster's <exp
+// rate> (half for a run's packs, F_RunHalf in instances.txt). Outside the instances a monster of level 105 or higher
+// anywhere, or any on Act 5's maps or Act 4's and Act 5's Memory Rifts, drops a Waystone 1 time in 1000, an elite 1 in
+// 40, a boss 1 in 10 and an MVP 1 in 4, times its <drop rate>, for a killer who has reached Paragon (and each such
+// party member there while personal loot is on, F_LootRollers in loot.txt). Its map is random, with up to one modifier.
+// From level 105 up it's the tier nearest the monster's level (F_WayLevel), give or take one, up to the highest the
+// account can open, and below that it's Tier 1, 2 or 3 (60%, 30% and 10%).
 function	script	F_WayKill	{
 	.@mob = getarg(0);
 	.@n = getarg(5);
@@ -992,20 +994,30 @@ function	script	F_WayKill	{
 		return;
 	}
 	.@mvp = getmonsterinfo(.@mob, MOB_MVPEXP) > 0;
-	if ((getarg(3) != 1 && !.@mvp) || !getarg(1))
+	if (!getarg(1) || getmonsterinfo(.@mob, MOB_BASEEXP) <= 0)
 		return;
+	.@boss = (getmonsterinfo(.@mob, MOB_MODE) & ($@BossModes | MD_CROWD)) == $@BossModes;	// as in loot.txt
+	.@chance = .@mvp ? 250 : (.@boss ? 100 : (getarg(3) == 1 ? 25 : 1));	// out of 1000
+	.@rate = getarg(8) > 0 ? getarg(8) : 100;
 	.@map$ = strcharinfo(3);
-	if (strpos(.@map$, "a5_") != 0 && strpos(.@map$, "a4_rift") != 0)
+	if (strpos(.@map$, "#") >= 0)	// an instance
+		return;
+	if (getarg(6) < 105 && strpos(.@map$, "a5_") != 0 && strpos(.@map$, "a4_rift") != 0)
 		return;
 	for (.@i = 0; .@i < callfunc("F_LootRollers", .@n); .@i++) {
 		attachrid getelementofarray(getarg(4), .@i);
-		if (!callfunc("F_ParagonReady") || rand(1000) >= (.@mvp ? 250 : 25))
+		if (!callfunc("F_ParagonReady") || rand(100000) >= .@chance * .@rate)
 			continue;
 		.@r = rand(10);
 		.@tier = .@r < 6 ? 1 : (.@r < 9 ? 2 : 3);
+		if (getarg(6) >= 105)
+			.@tier = min(callfunc("F_WayMax"), (getarg(6) - 96) / 4 + rand(-1, 1));
+		deletearray .@wid;
+		deletearray .@wval;
+		deletearray .@wpar;
 		callfunc "F_WayRoll", 0, rand(2), .@wid, .@wval, .@wpar;
 		makeitem3 $@WayItem[.@tier], 1, "this", getarg(1), getarg(2), 1, 0, 0, 0, 0, 0, 0, .@wid, .@wval, .@wpar, true,
-			getcharid(0), 250;
+			getcharid(0), .@chance * 10;
 		dispbottom "A Waystone fell from the " + getmonsterinfo(.@mob, MOB_NAME) + ".";
 	}
 	return;
@@ -1039,8 +1051,9 @@ function	script	F_WayPick	{
 	}
 	mes "[" + getarg(0) + "]";
 	if (!.@n) {
-		mes "You aren't carrying any Waystones. Elites and bosses on Act 5's maps and in Act 4's and Act 5's " +
-			"Memory Rifts drop them, and a Waystone run usually gives one back.";
+		mes "You aren't carrying any Waystones. Monsters of level 105 and up can drop them, and so can any on Act " +
+			"5's maps and in Act 4's and Act 5's Memory Rifts, elites and bosses far more often than the rest. A " +
+			"Waystone run usually gives one back, too.";
 		close;
 	}
 	.@c = select(.@menu$ + "Never mind") - 1;

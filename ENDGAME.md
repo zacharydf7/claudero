@@ -363,8 +363,9 @@ without being expensive.
   has custom names. So 15 item IDs cover every map, tier and modifier.
 - **Consumable.** The Atlas uses up a Waystone for each run.
 - **Where they come from,** each source with its own role:
-  - **The world is the entry source.** Elites and MVPs on Act 5's maps and in Act 4's and 5's rifts sometimes drop tiers
-    1 to 3, about one per 30 to 50 elites. Vault Waystones are a rare world drop.
+  - **The world is the entry source.** Monsters on Act 5's maps and in Act 4's and 5's rifts sometimes drop tiers 1 to
+    3, and those of level 105 and up anywhere one of about their own level, elites and bosses far more often than the
+    rest. Vault Waystones are a rare world drop.
   - **Runs are the main source.** A run pays back about one Waystone on average, and its boss drops one a tier
     higher about one time in three. The Ledger and Fortune caches add more.
   - **The shop is a safety net** (next item), priced so buying is a fallback after a bad streak, not the usual way.
@@ -393,8 +394,9 @@ without being expensive.
   has one). Monsters are raised to level 98 + 4 per tier with HIT and FLEE raised in proportion, and HP and attack that
   follow the power curve. The eight modifiers are Swarming, Hardened, Savage, Hasty, Evasive, Armored, Accurate and
   Timed: an Elite modifier would need the engine, which rolls elites only for a map's own spawns, so Accurate (more HIT)
-  took its place. Timed works with any objective, and its record waits for the portal's records. World drops are 1 in 40
-  elites and 1 in 4 MVPs. The Map Star drop bonus doesn't reach the runs yet.
+  took its place. Timed works with any objective, and its record waits for the portal's records. World drops are 1 in
+  1,000 for ordinary monsters, 1 in 40 for elites, 1 in 10 for bosses and 1 in 4 for MVPs. The Map Star drop bonus
+  doesn't reach the runs yet.
 - **Built (phase 2): the Hell band, tiers 6 to 10.** Opened by killing the Dread guardian (F_WayMax), at level 98 + 4
   per tier as below. One monster in ten is an elite with three modifiers: a custom UMOB_ELITE setter runs the engine's
   own elite roll on a script spawn. A third of the run's kinds of monster, picked when it starts, resist one of Fire,
@@ -621,7 +623,7 @@ Every activity has a reward identity. No important reward comes only from one pl
 
 | Activity | Known for | Also gives |
 |---|---|---|
-| World and rift farming, the Hot Zone | General gear, cards, act materials, EXP | Waystones from elites and MVPs |
+| World and rift farming, the Hot Zone | General gear, cards, act materials, EXP | Waystones, mostly from elites and bosses |
 | Waystones | High-tier random gear, a map's own uniques, steered cards | Fragments, EXP, more Waystones |
 | Sanctum | A chosen MVP's card and uniques | Ancient uniques, Uber trophies |
 | Uber pairs and pinnacles | Chase uniques, mythics, legendary charms | Honors, cosmetics |

@@ -50,8 +50,8 @@ maps are newer than the acts', and most take more power than the Tidefall itself
   they're found here too.
 - **MVPs:** 49 rift maps have one, and the first kill of each MVP pays 1,000 Legacy XP (see the
   [Legacy guide](/guide/legacy)).
-- **Waystones:** elites and MVPs in Act 4's and Act 5's rifts sometimes drop a Waystone when their killer has reached
-  Ascendancy (see the [Waystones guide](/guide/waystones)).
+- **Waystones:** any monster in Act 4's and Act 5's rifts, and those of level 105 and up in every rift, can drop a
+  Waystone when its killer has reached Ascendancy (see the [Waystones guide](/guide/waystones)).
 
 ## Finding a map
 

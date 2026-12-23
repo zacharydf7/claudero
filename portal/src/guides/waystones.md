@@ -14,9 +14,16 @@ tier past your account's best clear. Tiers 6 to 10, the Hell band, open once you
 and Tiers 11 to 15, the Inferno band, once it has beaten the Hell guardian. A Waystone is used up when its run opens.
 The run belongs to your party: the others go in by talking to the Atlas and choosing **Go back in**.
 
-Elites and MVPs on Act 5's maps and in Act 4's and Act 5's Memory Rifts sometimes drop a Waystone when the player who
-kills them has reached Ascendancy: an elite 1 time in 40 and an MVP 1 time in 4. It's Tier 1, 2 or 3, on a random map,
-with up to one modifier.
+Monsters sometimes drop a Waystone when the player who kills them has reached Ascendancy: an ordinary monster 1 time in
+1,000, an elite 1 time in 40, a mini-boss 1 time in 10 and an MVP 1 time in 4. It's for a random map, with up to one
+modifier (the [Loot guide](/guide/loot) says which monsters count as mini-bosses). These monsters drop them:
+
+- **Level 105 and up, anywhere outside an instance:** the tier follows the monster's level, up to the highest your
+  account can open. That's Tier 1 to 5 in Emberfall, 3 to 8 in the Glassfall, 6 to 12 in the Tidefall and 10 to 15 in
+  Soulfall. High-level monsters in the Memory Rifts count too.
+- **Below level 105, on Act 5's maps and in Act 4's and Act 5's Memory Rifts:** Tier 1, 2 or 3.
+
+The Reckoning Ring is an instance, so bosses you call back there don't drop Waystones.
 
 ## Tiers and maps
 

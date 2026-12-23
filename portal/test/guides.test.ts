@@ -364,6 +364,27 @@ test("lootGuide_ShouldGiveTheGamesOverLevelSteps_WhenMaterialsDropLess", () => {
     over.map((level, i) => [level, keep[i]]));
 });
 
+test("waystonesGuide_ShouldGiveTheGamesDropsAndTiers_WhenGivenTheKillHookAndEachAreasMonsters", () => {
+  const script = readFileSync(new URL("../../npc/custom/waystones.txt", import.meta.url), "utf8")
+    .split("function\tscript\tF_WayKill")[1];
+  const guide = readFileSync(new URL("../src/guides/waystones.md", import.meta.url), "utf8").replace(/\s+/g, " ");
+  const chances = script.match(/\.@chance = \.@mvp \? (\d+) : \(\.@boss \? (\d+) : \(.*? \? (\d+) : (\d+)\)\);/)!;
+  const [mvp, boss, elite, ordinary] = chances.slice(1).map((n) => (1000 / Number(n)).toLocaleString("en-US"));
+  assert.ok(guide.includes(`an ordinary monster 1 time in ${ordinary}, an elite 1 time in ${elite}, a mini-boss 1 time `
+    + `in ${boss} and an MVP 1 time in ${mvp}.`));
+  const [, base, step, spread] = script.match(/\(getarg\(6\) - (\d+)\) \/ (\d+) \+ rand\(-(\d+), \3\)/)!.map(Number);
+  const nearest = (level: number) => Math.trunc((level - base) / step);
+  const { monsters } = loadDatabase();
+  const areas = [/^a1_ember/, /^a2_(glass|sealed)/, /^a3_(tide|shrine)/, /^a4_(soul|crypt)/].map((maps) => {
+    const found = monsters.filter((mob) => mob.maps.some(([map]) => maps.test(map)));
+    assert.ok(found.some((mob) => mob.kind === "boss"), `a boss on ${maps}`);
+    const levels = found.map((mob) => mob.level);
+    return `${nearest(Math.min(...levels)) - spread} to ${Math.min(15, nearest(Math.max(...levels)) + spread)}`;
+  });
+  assert.ok(guide.includes(`That's Tier ${areas[0]} in Emberfall, ${areas[1]} in the Glassfall, ${areas[2]} in the `
+    + `Tidefall and ${areas[3]} in Soulfall.`), areas.join("; "));
+});
+
 test("ascendancyGuide_ShouldMatchTheGamesBoard_WhenGivenItsParagonData", () => {
   const data = loadParagon();
   const text = readFileSync(new URL("../src/guides/ascendancy.md", import.meta.url), "utf8").replaceAll("\r\n", "\n");
