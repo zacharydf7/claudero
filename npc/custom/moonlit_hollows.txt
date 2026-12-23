@@ -317,7 +317,7 @@ S_Dragonfly:
 	if (.DashAt && .@now >= .DashAt) {
 		.DashAt = 0;
 		unitwarp .Fly, .@map$, .DashX2, .DashY2;
-		callsub S_Line, .@map$, .DashX1, .DashY1, .DashX2, .DashY2, .DashHurt,
+		callfunc "F_Line", .@map$, .DashX1, .DashY1, .DashX2, .DashY2, .DashHurt,
 			"The Giant Dragonfly tears through you! Step aside when its wings buzz.";
 	}
 	.@target = .@d[UMOB_TARGETID];
@@ -352,32 +352,6 @@ S_Dragonfly:
 	.DashAt = .@now + 2;
 	emotion ET_FRET, .Fly;
 	unittalk .Fly, "Giant Dragonfly : *its wings buzz louder and louder*";
-	return;
-
-// S_Line <map>, <x1>, <y1>, <x2>, <y2>, <percent>, <text>: an attack along a line that hits every living player within
-// a cell of it for <percent> of their Max HP, and tells them why.
-S_Line:
-	.@x1 = getarg(1);
-	.@y1 = getarg(2);
-	.@dx = getarg(3) - .@x1;
-	.@dy = getarg(4) - .@y1;
-	.@len = max(.@dx, -.@dx, .@dy, -.@dy, 1);
-	.@n = getareaunits(BL_PC, getarg(0), min(.@x1, getarg(3) + 0) - 1, min(.@y1, getarg(4) + 0) - 1,
-		max(.@x1, getarg(3) + 0) + 1, max(.@y1, getarg(4) + 0) + 1, .@aids);
-	for (.@i = 0; .@i < .@n; .@i++) {
-		attachrid .@aids[.@i];
-		getmapxy(.@m$, .@px, .@py, BL_PC);
-		for (.@s = 0; .@s <= .@len; .@s++) {
-			if (distance(.@px, .@py, .@x1 + .@dx * .@s / .@len, .@y1 + .@dy * .@s / .@len) <= 1)
-				break;
-		}
-		if (Hp && .@s <= .@len) {
-			specialeffect2 EF_BASH;
-			percentheal -getarg(5), 0;
-			dispbottom getarg(6), 0xFFAA66;
-		}
-		detachrid;
-	}
 	return;
 
 // S_Deadeye: every .ShotEvery seconds of a fight the Deadeye Warden takes aim at its target, and two seconds later

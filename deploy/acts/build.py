@@ -43,6 +43,7 @@ SHARED = {5: 'BountyBoard', 6: 'WaveEvent'}
 DAILY = 5
 # The Mirage Oasis's three bounties (npc/custom/mirage_oasis.txt), also taken anew each day.
 OASIS_BOARD = 92016
+WYRM_BOUNTY = 92024
 # The bounty's counter, A<act>Elites, and the elites it asks for (BountyBoard in npc/custom/act1_side.txt).
 BOUNTY = ('Elites', 5)
 # Spawns that wait at least this long to come back get a respawn_timer row while dead (RESPAWN_LISTED_DELAY, mob.hpp).
@@ -78,7 +79,7 @@ EVENTS = {'christmas': {'script': 'christmas.txt', 'quests': range(90501, 90600)
 AREA_SCRIPTS = {1: ('greenwood.txt', 'fallowfield.txt', 'mossgate.txt', 'spore_hollow.txt', 'haunted_woods.txt',
                     'wolfrun_hills.txt', 'adderstone.txt', 'mirefen.txt', 'hangmans_grove.txt', 'rotwood_den.txt', 'moonlit_hollows.txt',
                     'emberfall.txt'),
-                2: ('mirage_oasis.txt', 'glassfall.txt'),
+                2: ('mirage_oasis.txt', 'glassfall.txt', 'sunscorch.txt'),
                 3: ('tidefall.txt',),
                 4: ('soulfall.txt', 'pale_crypt.txt'),
                 5: ('windscar_adrift.txt', 'cloudbreak_coil.txt', 'rimeholt_asunder.txt', 'allfathers_vault.txt',
@@ -148,8 +149,10 @@ def counters(scripts, act, qid):
         found = [(var, op, int(count)) for _place, _name, _copied, body in scripts
                  for text in statements(body, 'QTYPE_QUEST2')
                  for var, op, count in re.findall(rf'checkquest\({qid}\) == 1 && (A{act}[A-Za-z]+) ([=>])= (\d+)', text)]
-    return [{'var': var, 'count': count.bit_count() if op == '=' else count,
-             'label': var.removeprefix(f'A{act}').lower(), 'bits': op == '='} for var, op, count in found]
+    # Two NPCs can check the same counter, when either of them can end the quest
+    return [{'var': var, 'count': count, 'label': var.removeprefix(f'A{act}').lower(), 'bits': bits}
+            for var, count, bits in dict.fromkeys(
+                (var, count.bit_count() if op == '=' else count, op == '=') for var, op, count in found)]
 
 
 def respawns(prefix, names):
@@ -209,6 +212,8 @@ def day_variable(act, qid):
     """The character variable with the day a daily quest was last taken or paid; None for the rest."""
     if qid == OASIS_BOARD:
         return 'A2OasisDay'
+    if qid == WYRM_BOUNTY:
+        return 'A2WyrmDay'
     return f'A{act}BountyDay' if act and qid == (90 + act) * 1000 + DAILY else None
 
 

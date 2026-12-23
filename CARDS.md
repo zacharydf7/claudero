@@ -605,7 +605,7 @@ Haunted Woods' cards were already at this level and didn't change. The other act
 | Heat Shimmer | Sunscorch Flats | Headgear | FLEE +15; Perfect Dodge +4 |
 | Dust Devil | Sunscorch Flats | Shield | Cannot be knocked back; DEF +4; Max HP +500 |
 | Carrion Bat (chase) | Sunscorch Flats | Accessory | AGI +4; 15% chance to drain 6% of damage dealt as HP |
-| Old Sunback | Sunscorch Flats | Armor | Max HP +15%; Damage taken from Fire attacks -30%; When hit, 5% chance to cast Fire Bolt level 5 on the attacker |
+| Sunback Packleader | Sunscorch Flats | Armor | Max HP +15%; Damage taken from Fire attacks -30%; When hit, 5% chance to cast Fire Bolt level 5 on the attacker |
 | Gilded Scarab | Sunscorch Flats | Accessory | LUK +5; Critical +5; 10% chance to gain up to 500 zeny for each monster you kill |
 | Dune Wyrm | Sunscorch Flats | Weapon | ATK +25; Damage against Earth monsters +25%; 10% chance to cast Heaven's Drive level 3 on attack |
 | Embalmer's Acolyte | Embalmer's Crypt | Headgear | INT +3; Max SP +10%; Cast time -5% |

@@ -1066,6 +1066,64 @@ QuestInfoList[92016] = {
 	Summary = "Act 2"
 }
 
+-- Sunscorch Flats (npc/custom/sunscorch.txt)
+QuestInfoList[92017] = {
+	Title = "The Sun Road: The Archivist",
+	Description = {
+		"Archivist Nasrin at the gatehouse on Sunscorch Flats wants to know what the Sun Road was for. Read the three broken mirror towers along the wall, two north of her and one to the east. The minimap marks them. Then go back to her."
+	},
+	Summary = "Sunscorch Flats"
+}
+QuestInfoList[92018] = {
+	Title = "The Sun Road: Stolen Plates",
+	Description = {
+		"The kobolds have taken the brass plates off the mirror towers. Search the four scrap heaps in the Scrapyard, east along the wall. The minimap marks the ones you haven't searched, and kobolds guard each of them. Then take the plates to Archivist Nasrin."
+	},
+	Summary = "Sunscorch Flats"
+}
+QuestInfoList[92019] = {
+	Title = "The Sun Road: The Plate in the Haze",
+	Description = {
+		"Five plates stand in the Haze, south of the wall, and only one is really there. Find it and copy it down. The Sunglass Lens in your bag marks the false ones red on the minimap and the real one gold. Touch a false one and they all change places. Then go back to Archivist Nasrin."
+	},
+	Summary = "Sunscorch Flats"
+}
+QuestInfoList[92020] = {
+	Title = "The Sun Road: Swallowed Whole",
+	Description = {
+		"The Sunback Packleader ate the last plate. He basks on a rock in the west of the flats, at 88, 178, and comes back 10 minutes after he dies. While it's hot the rock heals him, so pull him away from it, and step to his side when his throat glows. Then go back to Archivist Nasrin."
+	},
+	Summary = "Sunscorch Flats"
+}
+QuestInfoList[92021] = {
+	Title = "The Sun Road: The Legend",
+	Description = {
+		"You have all six plates. Work out the order they were cut in, and read them to Archivist Nasrin at the gatehouse. Together they make one message. Your log has them under Six Plates."
+	},
+	Summary = "Sunscorch Flats"
+}
+QuestInfoList[92022] = {
+	Title = "The Deserter",
+	Description = {
+		"Brakk, a kobold who has left the Scrapyard, wants his toolbox back. It's under a red cloth at the east end of the Scrapyard, and the minimap marks it. Take it to him by the lake in the southeast. Or tell his old crew boss, Rivet, where he's hiding, and be paid for it."
+	},
+	Summary = "Sunscorch Flats"
+}
+QuestInfoList[92023] = {
+	Title = "Mirror, Mirror",
+	Description = {
+		"Help Archivist Nasrin mend the mirror tower in the northwest corner of the flats. The frame takes 15 Mirror Brass, from the kobolds. The glass takes 10 Shimmer Dust, from the Heat Shimmers in the Haze. Then carry the glass from her to the tower at 34, 304, on foot and without taking a hit. If it breaks, she'll make another."
+	},
+	Summary = "Sunscorch Flats"
+}
+QuestInfoList[92024] = {
+	Title = "Wyrm Bounty",
+	Description = {
+		"Caravan Master Odile, by the eastern way out of the flats, pays 3 Sun Coins once a day for the Dune Wyrm. It comes up anywhere, 22 to 30 minutes after the last one died, and she knows where it was last. When it's underground, move as soon as the ripple stops."
+	},
+	Summary = "Sunscorch Flats"
+}
+
 -- Act 3's side quests (npc/custom/act3_side.txt)
 QuestInfoList[93001] = {
 	Title = "The Antivenom",
@@ -1524,7 +1582,7 @@ QuestInfoList[90103] = {
 QuestInfoList[90104] = {
 	Title = "The Sun King",
 	Description = {
-		"The Sun King has risen in his sanctum beneath the Valley of Kings, through the three floors of the Sun King's Descent. Defeat him, then return to the Sheriff of Dunewatch."
+		"The Sun King is stirring in his sanctum beneath the Valley of Kings, through the three floors of the Sun King's Descent. Defeat him, then return to the Sheriff of Dunewatch."
 	},
 	Summary = "Sun King's Sanctum"
 }
@@ -2356,4 +2414,17 @@ QuestInfoList[97025] = {
 		"A Sunscorched elite dropped a coin with the Sun King's face on it. Trademistress Ayla trades for coins like it at her stall on the Mirage Oasis, at the south end of the road from the Windswept Wastes."
 	},
 	Summary = "Mirage Oasis"
+}
+QuestInfoList[97026] = {
+	Title = "The Sun Road: Six Plates",
+	Description = {
+		"The writing on the six plates, in the order they turned up:",
+		"- \"there, where the dead kings point,\"",
+		"- \"Traveler, the Sun King was never buried,\"",
+		"- \"and not one of us has slept since.\"",
+		"- \"So we sealed him under his own tomb,\"",
+		"- \"with seven locks, and a key for each of us,\"",
+		"- \"for he would not die when he was told to.\""
+	},
+	Summary = "Sunscorch Flats"
 }

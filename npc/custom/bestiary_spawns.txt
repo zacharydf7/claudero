@@ -396,7 +396,6 @@ OnInit:
 	$@BestBoss[31114] = 1;
 	$@BestMaps$[31180] = " a2_fild01 ";
 	$@BestMaps$[31182] = " a2_fild01 ";
-	$@BestRare[31182] = 1;
 	$@BestMaps$[31186] = " a2_crypt ";
 	$@BestMaps$[31190] = " a2_fild02 ";
 	$@BestMaps$[31191] = " a2_fild02 ";

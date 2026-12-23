@@ -37,6 +37,9 @@ class ActQuestTests(unittest.TestCase):
         self.assertEqual(acts.counters(self.SCRIPTS, 1, 91003), [{'var': 'A1Crates', 'count': 4, 'label': 'crates',
                                                                      'bits': True}])
 
+    def test_counters_should_list_a_counter_once_when_two_npcs_can_end_the_quest(self):
+        self.assertEqual([c['var'] for c in acts.counters(acts.npcs(2), 2, 92022)], ['A2Brakk'])
+
     def test_counters_should_match_the_bounty_boards_marker_when_given_an_acts_bounty(self):
         script = (acts.ROOT / 'npc/custom/act1_side.txt').read_text(encoding='utf-8')
         self.assertIn('"%s >= %d"' % acts.BOUNTY, script)

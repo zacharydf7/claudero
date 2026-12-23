@@ -4575,7 +4575,7 @@
      "giver": "Sheriff",
      "place": "Dunewatch",
      "area": "Sun King's Sanctum",
-     "description": "The Sun King has risen in his sanctum beneath the Valley of Kings, through the three floors of the Sun King's Descent. Defeat him, then return to the Sheriff of Dunewatch.",
+     "description": "The Sun King is stirring in his sanctum beneath the Valley of Kings, through the three floors of the Sun King's Descent. Defeat him, then return to the Sheriff of Dunewatch.",
      "targets": [
       {
        "count": 1,
@@ -4931,7 +4931,7 @@
       ],
       [
        1,
-       "Old Sunback in Sunscorch Flats"
+       "the Sunback Packleader in Sunscorch Flats"
       ],
       [
        30,
@@ -4998,6 +4998,141 @@
        "the Molten Salamander in Sun King's Descent F2"
       ]
      ]
+    },
+    {
+     "id": 92017,
+     "title": "The Sun Road: The Archivist",
+     "kind": "side",
+     "daily": null,
+     "giver": "Archivist Nasrin",
+     "place": "Sunscorch Flats",
+     "area": "Sunscorch Flats",
+     "description": "Archivist Nasrin at the gatehouse on Sunscorch Flats wants to know what the Sun Road was for. Read the three broken mirror towers along the wall, two north of her and one to the east. The minimap marks them. Then go back to her.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A2Towers",
+       "count": 3,
+       "label": "towers",
+       "bits": true
+      }
+     ]
+    },
+    {
+     "id": 92018,
+     "title": "The Sun Road: Stolen Plates",
+     "kind": "side",
+     "daily": null,
+     "giver": "Archivist Nasrin",
+     "place": "Sunscorch Flats",
+     "area": "Sunscorch Flats",
+     "description": "The kobolds have taken the brass plates off the mirror towers. Search the four scrap heaps in the Scrapyard, east along the wall. The minimap marks the ones you haven't searched, and kobolds guard each of them. Then take the plates to Archivist Nasrin.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A2Heaps",
+       "count": 4,
+       "label": "heaps",
+       "bits": true
+      }
+     ]
+    },
+    {
+     "id": 92019,
+     "title": "The Sun Road: The Plate in the Haze",
+     "kind": "side",
+     "daily": null,
+     "giver": "Archivist Nasrin",
+     "place": "Sunscorch Flats",
+     "area": "Sunscorch Flats",
+     "description": "Five plates stand in the Haze, south of the wall, and only one is really there. Find it and copy it down. The Sunglass Lens in your bag marks the false ones red on the minimap and the real one gold. Touch a false one and they all change places. Then go back to Archivist Nasrin.",
+     "targets": [],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 92020,
+     "title": "The Sun Road: Swallowed Whole",
+     "kind": "side",
+     "daily": null,
+     "giver": "Archivist Nasrin",
+     "place": "Sunscorch Flats",
+     "area": "Sunscorch Flats",
+     "description": "The Sunback Packleader ate the last plate. He basks on a rock in the west of the flats, at 88, 178, and comes back 10 minutes after he dies. While it's hot the rock heals him, so pull him away from it, and step to his side when his throat glows. Then go back to Archivist Nasrin.",
+     "targets": [
+      {
+       "count": 1,
+       "mob": 31181
+      }
+     ],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 92021,
+     "title": "The Sun Road: The Legend",
+     "kind": "side",
+     "daily": null,
+     "giver": "Archivist Nasrin",
+     "place": "Sunscorch Flats",
+     "area": "Sunscorch Flats",
+     "description": "You have all six plates. Work out the order they were cut in, and read them to Archivist Nasrin at the gatehouse. Together they make one message. Your log has them under Six Plates.",
+     "targets": [],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 92022,
+     "title": "The Deserter",
+     "kind": "side",
+     "daily": null,
+     "giver": "Brakk",
+     "place": "Sunscorch Flats",
+     "area": "Sunscorch Flats",
+     "description": "Brakk, a kobold who has left the Scrapyard, wants his toolbox back. It's under a red cloth at the east end of the Scrapyard, and the minimap marks it. Take it to him by the lake in the southeast. Or tell his old crew boss, Rivet, where he's hiding, and be paid for it.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A2Brakk",
+       "count": 1,
+       "label": "brakk",
+       "bits": true
+      }
+     ]
+    },
+    {
+     "id": 92023,
+     "title": "Mirror, Mirror",
+     "kind": "side",
+     "daily": null,
+     "giver": "Archivist Nasrin",
+     "place": "Sunscorch Flats",
+     "area": "Sunscorch Flats",
+     "description": "Help Archivist Nasrin mend the mirror tower in the northwest corner of the flats. The frame takes 15 Mirror Brass, from the kobolds. The glass takes 10 Shimmer Dust, from the Heat Shimmers in the Haze. Then carry the glass from her to the tower at 34, 304, on foot and without taking a hit. If it breaks, she'll make another.",
+     "targets": [],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 92024,
+     "title": "Wyrm Bounty",
+     "kind": "side",
+     "daily": "A2WyrmDay",
+     "giver": "Caravan Master Odile",
+     "place": "Sunscorch Flats",
+     "area": "Sunscorch Flats",
+     "description": "Caravan Master Odile, by the eastern way out of the flats, pays 3 Sun Coins once a day for the Dune Wyrm. It comes up anywhere, 22 to 30 minutes after the last one died, and she knows where it was last. When it's underground, move as soon as the ripple stops.",
+     "targets": [
+      {
+       "count": 1,
+       "mob": 31183
+      }
+     ],
+     "items": [],
+     "counters": []
     }
    ],
    "respawns": [
@@ -5459,16 +5594,6 @@
      "minutes": [
       10,
       10
-     ]
-    },
-    {
-     "map": "a2_fild01",
-     "place": "Sunscorch Flats",
-     "mob": 31182,
-     "amount": 1,
-     "minutes": [
-      15,
-      15
      ]
     },
     {
@@ -7597,12 +7722,6 @@
      "targets": [],
      "items": [],
      "counters": [
-      {
-       "var": "A5March",
-       "count": 1,
-       "label": "march",
-       "bits": true
-      },
       {
        "var": "A5March",
        "count": 1,

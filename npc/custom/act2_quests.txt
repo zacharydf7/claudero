@@ -97,7 +97,7 @@ S_Task:
 		break;
 	case 3:
 		mes "All of it comes back to the Valley of Kings. Under it, down through the three floors of the Sun King's " +
-			"Descent, the Sun King has risen in his sanctum, and every dead thing in this desert answers to him. " +
+			"Descent, the Sun King is stirring in his sanctum, and every dead thing in this desert answers to him. " +
 			"End him.";
 		mes "^777777(" + callfunc("F_PowerLine", 53, 56) + " Bring friends.)^000000";
 		break;

@@ -595,6 +595,29 @@ Body:
     Title: "The Glass Apprentice: A King's Reflection"
   - Id: 92016
     Title: Three Bounties
+  # Sunscorch Flats (npc/custom/sunscorch.txt).
+  - Id: 92017
+    Title: "The Sun Road: The Archivist"
+  - Id: 92018
+    Title: "The Sun Road: Stolen Plates"
+  - Id: 92019
+    Title: "The Sun Road: The Plate in the Haze"
+  - Id: 92020
+    Title: "The Sun Road: Swallowed Whole"
+    Targets:
+      - Mob: A2_OLD_SUNBACK
+        Count: 1
+  - Id: 92021
+    Title: "The Sun Road: The Legend"
+  - Id: 92022
+    Title: The Deserter
+  - Id: 92023
+    Title: Mirror, Mirror
+  - Id: 92024
+    Title: Wyrm Bounty
+    Targets:
+      - Mob: A2_DUNE_WYRM
+        Count: 1
   # Act 3's side quests (npc/custom/act3_side.txt).
   - Id: 93001
     Title: The Antivenom
@@ -1035,3 +1058,5 @@ Body:
     Title: "Cold Footprints: Patch 5"
   - Id: 97025
     Title: "A Warm Coin"
+  - Id: 97026
+    Title: "The Sun Road: Six Plates"

@@ -144,23 +144,22 @@ a2_sealed,6,7,0	warp	a2_sealed_glass02	1,1,a2_glass02,215,184
 // The act's bosses are in db/import/mob_db.yml. Old Sawtooth also comes out for a player on its quest
 // (act2_quests.txt).
 
-// Sunscorch Flats (33-38): its own monsters (db/import/mob_db.yml), the creatures of the open desert and the
-// Kobolds who scavenge it. Dune Crawlers strike the ground and throw sand, Sunscale Lizards bite twice and
-// breathe fire, Scrapper Kobolds come to the aid of their own kind and Kobold Slingers shoot twice; Glass
-// Scorpions poison, Heat Shimmers snap to whoever they chase, Dust Devils blind with whirling sand, and
-// Carrion Bats drain blood.
-a2_fild01,0,0	monster	Dune Crawler	31173,25
-a2_fild01,0,0	monster	Sunscale Lizard	31174,20
-a2_fild01,0,0	monster	Scrapper Kobold	31175,18
-a2_fild01,0,0	monster	Kobold Slinger	31176,15
+// Sunscorch Flats (33-38, #217): its own monsters (db/import/mob_db.yml), and what happens here is in sunscorch.txt.
+// Dune Crawlers and Sunscale Lizards are everywhere. The kobolds keep to the Scrapyard along the wall, the Heat
+// Shimmers to the Haze in the middle and the Gilded Scarabs to the Gilded Sands in the south-east.
+a2_fild01,0,0	monster	Dune Crawler	31173,50
+a2_fild01,0,0	monster	Sunscale Lizard	31174,45
+a2_fild01,245,281,50,11	monster	Scrapper Kobold	31175,24,10000
+a2_fild01,245,281,50,11	monster	Kobold Slinger	31176,8,15000
+a2_fild01,165,172,50,38	monster	Heat Shimmer	31178,25,10000
+a2_fild01,312,105,38,32	monster	Gilded Scarab	31182,16,25000
+// These three move to the Whistling Spires once that map is open.
 a2_fild01,0,0	monster	Glass Scorpion	31177,12
-a2_fild01,0,0	monster	Heat Shimmer	31178,12
 a2_fild01,0,0	monster	Dust Devil	31179,12
 a2_fild01,0,0	monster	Carrion Bat	31180,10
-// Two rare ones respawn slowly: the Old Sunback every 10 minutes and the Gilded Scarab every 15.
-// The flats' boss, the Dune Wyrm, comes every 22 to 30 minutes.
-a2_fild01,0,0	boss_monster	Old Sunback	31181,1,600000
-a2_fild01,0,0	boss_monster	Gilded Scarab	31182,1,900000
+// The Sunback Packleader is on his rock in the west 10 minutes after he dies, and the Dune Wyrm comes up anywhere
+// every 22 to 30.
+a2_fild01,88,178	boss_monster	Sunback Packleader	31181,1,600000
 a2_fild01,0,0	boss_monster	Dune Wyrm	31183,1,1350000,450000
 
 // The Embalmer's Crypt (35-40): its own monsters (db/import/mob_db.yml), the Embalmer's servants and the beasts that

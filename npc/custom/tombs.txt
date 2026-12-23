@@ -55,10 +55,9 @@ OnInit:
 	setarray .Cost31501, 60404, 10;	// Ashwing
 	setarray .Cost31502, 60405, 20;	// Kindled Queen
 	setarray .Cost31503, 60178, 25;	// Heartfire
-	// a2_fild01: Whirlwind Grit, Sunscale Plate, Glass Barb
-	setarray .Cost31181, 60077, 10;	// Old Sunback
-	setarray .Cost31182, 60075, 15;	// Gilded Scarab
-	setarray .Cost31183, 60076, 20;	// Dune Wyrm
+	// a2_fild01: Sunscale Plate, Mirror Brass
+	setarray .Cost31181, 60075, 15;	// Sunback Packleader
+	setarray .Cost31183, 60595, 20;	// Dune Wyrm
 	// a2_crypt: Embalming Resin, Binding Cord, Sunstone Chip
 	setarray .Cost31188, 60079, 10;	// Jackal Lord
 	setarray .Cost31189, 60080, 15;	// Tomb Guardian

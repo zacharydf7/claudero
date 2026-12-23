@@ -1189,20 +1189,31 @@ to the next, so a new player always knows where to go and never has to look up a
   on the ground it walks off, never where it stands, so holding your ground is safe and chasing isn't. The first coin puts
   a log entry up that leads to Ayla, and talking to her opens the site's guide (GUIDE_OPENS in portal/src/guides.ts),
   which stays hidden until then.
-- Sunscorch Flats (levels 33 to 38), Act 2's first field, has eight monsters of its own, each with a card: Dune Crawlers
-  that strike the ground and throw sand, Sunscale Lizards that bite twice and breathe fire, Scrapper Kobolds that come
-  to each other's aid, Kobold Slingers that shoot twice, Glass Scorpions that poison, Heat Shimmers that snap to whoever
-  they chase, Dust Devils that blind with whirling sand, and Carrion Bats that drain blood. They keep the drops of the
-  official monsters they look like, so the Well Digger's Grit and Blue Hair still drop here, and Glass Scorpions and
-  Heat Shimmers now also drop the Hatter's Scorpion Tails and Fabric. The Glass Scorpion and Carrion Bat cards are the
-  map's chase cards, and the Dune Crawler, Sunscale Lizard and Dust Devil cards make the Desert Walker set. The flats'
-  monsters also drop Sunscale Plates, Glass Barbs and Whirlwind Grit, which Arrow Crafting turns into Fire and Poison
-  Arrows and Arrows of Wind. Two rare monsters respawn slowly: the Old Sunback, a scarred old desert wolf, every 10
-  minutes, and the Gilded Scarab, which skitters away when hit, every 15. The flats' boss, the Dune Wyrm, comes every 22
-  to 30 minutes, stuns its prey and calls Dune Crawlers at half HP. Each of the three has a card of its own. Six uniques
-  drop only on the flats: the Dunewalker Wraps from the Dune Crawlers, the Sunscale Guard from the Sunscale Lizards, the
-  Glass Stinger from the Glass Scorpions, Sunback's Mane from the Old Sunback, the Gilded Carapace from the Gilded
-  Scarab and the Wyrmscale Mail from the Dune Wyrm.
+- Sunscorch Flats (levels 33 to 38), Act 2's first field, is where the heat lies (#217, npc/custom/sunscorch.txt). Dune
+  Crawlers and Sunscale Lizards are everywhere, 50 and 45 of them. Scrapper Kobolds, which come to each other's aid, and
+  Kobold Slingers hold the Scrapyard along the old wall, Heat Shimmers the Haze in the middle and Gilded Scarabs, which
+  skitter away when hit, the Gilded Sands in the southeast. The Glass Scorpions, Dust Devils and Carrion Bats stay until
+  the Whistling Spires open. They keep the drops of the official monsters they look like, so the Well Digger's Grit and
+  Blue Hair still drop here. A desert day lasts 80 minutes by the server's clock, and the Noon Stone at the gatehouse
+  tells it: the lizards attack on sight only in the hot half. Twelve mirages stand in the Haze, Crawlers, Lizards and
+  Scarabs with 1 HP that give nothing and never move, and one in four is a Heat Shimmer underneath. Six false glints lie
+  among them. Once a desert day, for 15 minutes, the Noon Glare spreads the mirages over the whole map with 25 more
+  Shimmers, 20% more base EXP and drops, and ten glints of which three are real Sun Caches. A cache stays for everyone
+  and pays each character once: a Sun Coin and two materials, and a coin more for all three. The Sunglass Lens, a reward
+  of the story that works from the bag, marks what's false and what's real on the minimap. The Sunback Packleader basks
+  on a rock in the west every 10 minutes: while it's hot he heals 1% a second near it, he breathes fire in a cone, and he
+  calls two lizards at half HP. The Dune Wyrm comes every 22 to 30 minutes and fights in three stages that nobody skips
+  (UMOB_HPMARK): it hunts from under the sand, then blasts sand in lines and calls Dune Crawlers, then drags everyone
+  into its sink. Archivist Nasrin's The Sun Road is five tasks: read three broken mirror towers, dig four brass plates
+  out of the Scrapyard, find the real plate among five in the Haze, beat the Packleader who ate the last one, and put
+  the six lines in order. They say that the Sun King was never buried. The side quests are Brakk's The Deserter (his
+  toolbox goes back to him, and he buys Mirror Brass at the Oasis for Sun Coins, or to his old boss for zeny), Nasrin's
+  Mirror, Mirror (a tower mended in three stages, the last of them a pane of glass carried across the map unbroken) and
+  Caravan Master Odile's daily Wyrm Bounty. Its new materials are Mirror Brass, Shimmer Dust, Gold Dust, the Packleader's
+  Throat Gland and the Wyrm's Teeth, from which Odile has a Wyrmtooth Spear made. Seven uniques drop only here: the
+  Dunewalker Wraps, the Sunscale Guard, the Glass Stinger, Sunback's Mane, the Gilded Carapace, the Wyrmscale Mail and
+  the Wyrmtooth Spear. The Glass Scorpion and Carrion Bat cards are the map's chase cards, and the Dune Crawler,
+  Sunscale Lizard and Dust Devil cards make the Desert Walker set.
 - The Embalmer's Crypt (levels 35 to 40) has seven monsters of its own, each with a card: Embalmer's Acolytes and
   Bound Servants that curse, Jackal Wardens that come to each other's aid, Crypt Mummies that strike twice, Asp
   Matrons and Crypt Ghouls that poison, and Sun Priests that cast Fire Bolt. The Jackal Warden and Asp Matron cards

@@ -3187,6 +3187,125 @@ Body:
       NoGuildStorage: true
       NoMail: true
       NoAuction: true
+  # Sunscorch Flats (#217, npc/custom/sunscorch.txt): what its monsters leave, the lens, and what's made of them.
+  - Id: 60595
+    AegisName: Mirror_Brass
+    Name: Mirror Brass
+    Type: Etc
+    Buy: 100
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60596
+    AegisName: Shimmer_Dust
+    Name: Shimmer Dust
+    Type: Etc
+    Buy: 100
+    Weight: 5
+    Flags:
+      BuyingStore: true
+  - Id: 60597
+    AegisName: Gold_Dust
+    Name: Gold Dust
+    Type: Etc
+    Buy: 120
+    Weight: 5
+    Flags:
+      BuyingStore: true
+  - Id: 60598
+    AegisName: Sunback_Throat_Gland
+    Name: Sunback Throat Gland
+    Type: Etc
+    Buy: 3000
+    Weight: 30
+    Flags:
+      BuyingStore: true
+  - Id: 60599
+    AegisName: Wyrm_Tooth
+    Name: Wyrm Tooth
+    Type: Etc
+    Buy: 6000
+    Weight: 50
+    Flags:
+      BuyingStore: true
+  - Id: 60600
+    AegisName: Sunglass_Lens
+    Name: Sunglass Lens
+    Type: Etc
+    Weight: 10
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+  - Id: 60601
+    AegisName: Shimmer_Draught
+    Name: Shimmer Draught
+    Type: Usable
+    Buy: 400
+    Weight: 30
+    Script: |
+      specialeffect2 EF_INCAGILITY;
+      bonus_script "{ bonus bFlee,25; bonus bFlee2,5; }", 180, 1|8|1024, 1;
+  - Id: 60602
+    AegisName: Fire_Breath_Scroll
+    Name: Fire Breath Scroll
+    Type: Usable
+    Buy: 1000
+    Weight: 10
+    Script: |
+      itemskill "NJ_BAKUENRYU",5;
+  - Id: 60605
+    AegisName: Tinker_Goggles
+    Name: Tinker Goggles
+    Type: Armor
+    Buy: 4000
+    Sell: 50
+    Weight: 200
+    Defense: 5
+    Slots: 1
+    Locations:
+      Head_Mid: true
+      Head_Top: true
+    ArmorLevel: 1
+    EquipLevelMin: 30
+    Refineable: true
+    View: 1
+    Script: |
+      bonus bDex,1;
+      bonus bLuk,1;
+      bonus2 bAddRace,RC_DemiHuman,5;
+  - Id: 60606
+    AegisName: Sun_Road_Mirror
+    Name: Sun Road Mirror
+    Type: Armor
+    Buy: 4000
+    Sell: 50
+    Weight: 800
+    Defense: 35
+    Slots: 1
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    EquipLevelMin: 30
+    Refineable: true
+    View: 4
+    Script: |
+      bonus bMdef,3;
+      bonus2 bSubEle,Ele_Fire,5;
+      bonus bMagicDamageReturn,3;
+  - Id: 60607
+    AegisName: C_Kobold_Ears
+    Name: Costume Kobold Ears
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+    ArmorLevel: 1
+    View: 199
   - Id: 60535
     AegisName: Grief_Knot
     Name: Grief Knot
@@ -9294,7 +9413,7 @@ Body:
       bonus2 bHPDrainRate,150,6;
   - Id: 63888
     AegisName: Old_Sunback_Card
-    Name: Old Sunback Card
+    Name: Sunback Packleader Card
     Type: Card
     Buy: 10000
     Weight: 10
@@ -21495,6 +21614,35 @@ Body:
       bonus2 bSubEle,Ele_Earth,10; bonus2 bSubEle,Ele_Wind,10;
       autobonus2 "{ bonus bDef,20; }",100,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_STEELBODY; }";
       bonus bMaxHPrate,1;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61612
+    AegisName: Wyrmtooth_Spear
+    Name: Wyrmtooth Spear
+    Type: Weapon
+    SubType: 1hSpear
+    Buy: 3450
+    Weight: 1000
+    Attack: 102
+    Range: 3
+    Slots: 3
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 2
+    Refineable: true
+    EquipLevelMin: 38
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2; bonus bBaseAtk,15;
+      bonus2 bAddRace,RC_Insect,10; bonus2 bAddSize,Size_Large,10;
+      bonus3 bAutoSpell,"WZ_HEAVENDRIVE",5,100;
+      bonus bAtkRate,12;
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -52855,6 +53003,36 @@ Body:
       bonus2 bSubEle,Ele_Earth,10; bonus2 bSubEle,Ele_Wind,10;
       autobonus2 "{ bonus bDef,20; }",100,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_STEELBODY; }";
       bonus bMaxHPrate,1;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 686124
+    AegisName: Wyrmtooth_Spear_S4
+    Original: Wyrmtooth_Spear
+    Name: Wyrmtooth Spear
+    Type: Weapon
+    SubType: 1hSpear
+    Buy: 3450
+    Weight: 1000
+    Attack: 102
+    Range: 3
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 2
+    Refineable: true
+    EquipLevelMin: 38
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2; bonus bBaseAtk,15;
+      bonus2 bAddRace,RC_Insect,10; bonus2 bAddSize,Size_Large,10;
+      bonus3 bAutoSpell,"WZ_HEAVENDRIVE",5,100;
+      bonus bAtkRate,12;
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -99057,7 +99235,7 @@ Body:
       bonus2 bHPDrainRate,180,7;
   - Id: 73888
     AegisName: Foil_Old_Sunback_Card
-    Name: Foil Old Sunback Card
+    Name: Foil Sunback Packleader Card
     Original: Old_Sunback_Card
     Type: Card
     Buy: 10000
@@ -114386,7 +114564,7 @@ Body:
       bonus2 bHPDrainRate,210,8;
   - Id: 83888
     AegisName: Elite_Old_Sunback_Card
-    Name: Elite Old Sunback Card
+    Name: Elite Sunback Packleader Card
     Original: Old_Sunback_Card
     Type: Card
     Buy: 10000

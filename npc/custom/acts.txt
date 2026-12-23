@@ -162,6 +162,15 @@ function	script	F_PiecesLeft	{
 		setarray .@at$, "the middle of Emberfall Road", "the north-east of Emberfall Hollow",
 			"the middle of Emberfall Hollow";
 		break;
+	case 92017:	// The Sun Road's towers
+		.@bits = A2Towers;
+		setarray .@at$, "northwest of the gatehouse", "just north of the gatehouse", "east of the gatehouse";
+		break;
+	case 92018:	// The Sun Road's scrap heaps
+		.@bits = A2Heaps;
+		setarray .@at$, "the west end of the Scrapyard", "the middle of the Scrapyard",
+			"the northeast of the Scrapyard", "the southeast of the Scrapyard";
+		break;
 	case 92011:	// The Sealed Door
 		.@bits = A2Seals;
 		setarray .@at$, "the north-west of Glassrain Flats", "the south-east of the Glasstorm Wastes",
@@ -508,7 +517,7 @@ OnInit:
 	// Act 2). The counts below say how many of each there are, and deploy/test_act_quests.py checks them against
 	// db/import/quest_db.yml.
 	setarray .Main[1], 12, 4, 4, 4, 4;
-	setarray .Side[1], 120, 16, 15, 16, 29;
+	setarray .Side[1], 120, 24, 15, 16, 29;
 	end;
 
 OnCommand:
@@ -568,10 +577,11 @@ OnCommand:
 	for (.@q = 1; .@q <= .Main[.@act]; .@q++)
 		.@main += checkquest(90000 + (.@act - 1) * 100 + .@q) == 2;
 	// Side quest 5 is the daily bounty, which the Bounty Board erases and sets again for each new bounty; it counts as
-	// done once the first one is handed in. So does Act 2's 16, the Oasis board's three (mirage_oasis.txt).
+	// done once the first one is handed in. So do Act 2's 16, the Oasis board's three (mirage_oasis.txt), and 24, the
+	// Wyrm Bounty (sunscorch.txt).
 	for (.@q = 1; .@q <= .Side[.@act]; .@q++)
 		.@side += checkquest((90 + .@act) * 1000 + .@q) == 2 || .@q == 5 && getd("A" + .@act + "BountyDay") ||
-			.@act == 2 && .@q == 16 && A2OasisDone;
+			.@act == 2 && (.@q == 16 && A2OasisDone || .@q == 24 && A2WyrmDay);
 	.@done = .@wp + .@got + .@seen + .@main + .@side;
 	.@all = .@wps + .@stars + .@mobs + .Main[.@act] + .Side[.@act];
 	mes "[Act " + .@act + "]";

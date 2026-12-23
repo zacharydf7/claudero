@@ -21,7 +21,7 @@ class OasisBoardTests(unittest.TestCase):
         for _slot, mob, count, where, text in JOBS:
             with self.subTest(text):
                 if mob:
-                    # Date Thieves and Ridge Mantises, but the Grand Toad and Old Sunback
+                    # Date Thieves and Ridge Mantises, but the Grand Toad
                     name = spawns[where][mob]
                     said = {f'{count} {name}s', f'{count} {name}es', f'{count} {re.sub("f$", "ves", name)}'}
                     self.assertIn(text, said if count > 1 else {name, f'the {name}'})

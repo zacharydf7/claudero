@@ -1686,8 +1686,8 @@ for (.@i = 0; .@i < .@n; .@i++)
     ], [(5, 7, 14), (1, 300, 600), (20, 30, 45)],
         event='callfunc "F_UniqueSummon", "@wardenmourner", 1, 31071, 20000;', exclusive=True),
     # Sunscorch Flats (npc/custom/act2.txt): the Dune Crawlers drop the wraps, the Sunscale Lizards the guard, the
-    # Glass Scorpions the katar, the Old Sunback the mane, the Gilded Scarab the carapace, and the flats' boss, the
-    # Dune Wyrm, drops the mail.
+    # Glass Scorpions the katar, the Sunback Packleader the mane, the Gilded Scarabs the carapace, and the flats' boss,
+    # the Dune Wyrm, drops the mail and the spear, which Caravan Master Odile has made too (sunscorch.txt).
     Unique(61254, 'Dunewalker Wraps', 2403, 33, [], 'Bound the way the desert folk bind theirs, and just as cool.', [
         ('AGI +1, Max HP +200', 'bonus bAgi,1; bonus bMaxHP,200;'),
         ('Damage taken from Earth attacks -10%', 'bonus2 bSubEle,Ele_Earth,10;'),
@@ -1731,6 +1731,14 @@ for (.@i = 0; .@i < .@n; .@i++)
          'autobonus2 "{ bonus bDef,20; }",100,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_STEELBODY; }";'),
         ('Max HP +1%', 'bonus bMaxHPrate,1;'),
     ], [(5, 7, 14), (1, 300, 600), (20, 30, 45)], exclusive=True),
+    Unique(61612, 'Wyrmtooth Spear', 1407, 38, [], 'Plant it in the sand, and the sand gets out of the way.', [
+        ('STR +2, ATK +15', 'bonus bStr,2; bonus bBaseAtk,15;'),
+        ('Damage against Insect monsters and Large monsters +10%',
+         'bonus2 bAddRace,RC_Insect,10; bonus2 bAddSize,Size_Large,10;'),
+        ("Attacks have a 10% chance to cast Heaven's Drive Lv 5 on the target",
+         'bonus3 bAutoSpell,"WZ_HEAVENDRIVE",5,100;'),
+        ('ATK +12%', 'bonus bAtkRate,12;'),
+    ], [(3, 7, 14), (18, 15, 30), (24, 6, 12)], exclusive=True),
     # The Embalmer's Crypt (npc/custom/act2.txt): the Embalmer's Acolytes drop the biretta, the Jackal Wardens the
     # boots, the Asp Matrons the necklace, the Sun Priests the wand, the Jackal Lord the morning star, the Tomb
     # Guardian the falchion and the Crypt Ghouls the coat. The Embalmer keeps his own, the Embalmer's Wrappings.

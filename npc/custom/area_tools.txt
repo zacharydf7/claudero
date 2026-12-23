@@ -169,6 +169,33 @@ function	script	F_MarkPlayers	{
 	return .@marks;
 }
 
+// F_Line <map>, <x1>, <y1>, <x2>, <y2>, <percent>, <text>: an attack along a line that hits every living player within
+// a cell of it for <percent> of their Max HP, and tells them why.
+function	script	F_Line	{
+	.@x1 = getarg(1);
+	.@y1 = getarg(2);
+	.@dx = getarg(3) - .@x1;
+	.@dy = getarg(4) - .@y1;
+	.@len = max(.@dx, -.@dx, .@dy, -.@dy, 1);
+	.@n = getareaunits(BL_PC, getarg(0), min(.@x1, getarg(3) + 0) - 1, min(.@y1, getarg(4) + 0) - 1,
+		max(.@x1, getarg(3) + 0) + 1, max(.@y1, getarg(4) + 0) + 1, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		attachrid .@aids[.@i];
+		getmapxy(.@m$, .@px, .@py, BL_PC);
+		for (.@s = 0; .@s <= .@len; .@s++) {
+			if (distance(.@px, .@py, .@x1 + .@dx * .@s / .@len, .@y1 + .@dy * .@s / .@len) <= 1)
+				break;
+		}
+		if (Hp && .@s <= .@len) {
+			specialeffect2 EF_BASH;
+			percentheal -getarg(5), 0;
+			dispbottom getarg(6), 0xFFAA66;
+		}
+		detachrid;
+	}
+	return;
+}
+
 // F_Burst <map>, <x>, <y>, <range>, <percent>, <text>: an attack that hits every living player within <range> cells of
 // the point for <percent> of their Max HP, and tells them why.
 function	script	F_Burst	{

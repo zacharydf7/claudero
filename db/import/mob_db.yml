@@ -11322,6 +11322,8 @@ Body:
     DamageMotion: 360
     Ai: 13
     Drops:
+      - Item: Mirror_Brass
+        Rate: 3000
       - Item: Steel
         Rate: 100
       - Item: Cobold_Hair
@@ -11354,7 +11356,7 @@ Body:
     Int: 38
     Dex: 54
     Luk: 14
-    AttackRange: 9
+    AttackRange: 7
     SkillRange: 10
     ChaseRange: 12
     Size: Small
@@ -11368,6 +11370,8 @@ Body:
     DamageMotion: 384
     Ai: 05
     Drops:
+      - Item: Mirror_Brass
+        Rate: 3000
       - Item: Zargon
         Rate: 250
       - Item: Steel
@@ -11468,6 +11472,8 @@ Body:
     DamageMotion: 504
     Ai: 09
     Drops:
+      - Item: Shimmer_Dust
+        Rate: 3000
       - Item: Sparkling_Dust
         Rate: 150
       - Item: Transparent_Cloth
@@ -11573,16 +11579,16 @@ Body:
       - Item: Carrion_Bat_Card
         Rate: 1
         StealProtected: true
-  # Sunscorch Flats' rare monsters and boss (npc/custom/act2.txt). The Old Sunback, a scarred old desert
-  # wolf, bites twice and breathes fire; the Gilded Scarab skitters away when hit; and the Dune Wyrm, the
-  # flats' boss, strikes the ground, stuns and calls Dune Crawlers at half HP (mob_skill_db.txt).
+  # Sunscorch Flats' mini-boss, its Gilded Scarabs and its boss (npc/custom/act2.txt). The Sunback Packleader, a scarred
+  # old desert wolf, bites twice; the Gilded Scarab skitters away when hit; and the Dune Wyrm strikes the ground and
+  # stuns. What else the two bosses do is in npc/custom/sunscorch.txt.
   - Id: 31181
     AegisName: A2_OLD_SUNBACK
-    Name: Old Sunback
+    Name: Sunback Packleader
     Level: 39
-    Hp: 12100
-    BaseExp: 605
-    JobExp: 895
+    Hp: 100000
+    BaseExp: 1815
+    JobExp: 2685
     Attack: 61
     Attack2: 25
     Defense: 58
@@ -11607,12 +11613,16 @@ Body:
     DamageMotion: 288
     Ai: 04
     Drops:
+      - Item: Sunback_Throat_Gland
+        Rate: 10000
       - Item: Claw_Of_Desert_Wolf
         Rate: 9000
       - Item: Oridecon_Stone
         Rate: 300
-      - Item: Old_Blue_Box
-        Rate: 100
+      - Item: Bronze_Chest_Key
+        Rate: 2500
+      - Item: Sun_Coin
+        Rate: 3000
       - Item: Meat
         Rate: 3000
       - Item: Old_Sunback_Card
@@ -11625,8 +11635,8 @@ Body:
     Name: Gilded Scarab
     Level: 38
     Hp: 6800
-    BaseExp: 585
-    JobExp: 535
+    BaseExp: 300
+    JobExp: 275
     Attack: 29
     Attack2: 31
     Defense: 77
@@ -11651,24 +11661,26 @@ Body:
     DamageMotion: 480
     Ai: 01
     Drops:
+      - Item: Gold_Dust
+        Rate: 4000
       - Item: Elunium_Stone
-        Rate: 1000
+        Rate: 80
       - Item: Old_Blue_Box
-        Rate: 300
+        Rate: 25
       - Item: Solid_Shell
-        Rate: 5000
+        Rate: 3500
       - Item: Gilded_Scarab_Card
         Rate: 1
         StealProtected: true
       - Item: Gilded_Carapace
-        Rate: 100
+        Rate: 8
   - Id: 31183
     AegisName: A2_DUNE_WYRM
     Name: Dune Wyrm
     Level: 40
-    Hp: 39800
-    BaseExp: 1280
-    JobExp: 2790
+    Hp: 400000
+    BaseExp: 7680
+    JobExp: 16740
     Attack: 80
     Attack2: 36
     Defense: 68
@@ -11694,18 +11706,24 @@ Body:
     Ai: 21
     Class: Boss
     Drops:
+      - Item: Wyrm_Tooth
+        Rate: 10000
       - Item: Elunium
         Rate: 1500
-      - Item: Old_Violet_Box
-        Rate: 500
-      - Item: Old_Blue_Box
-        Rate: 3000
+      - Item: Silver_Chest_Key
+        Rate: 1000
+      - Item: Bronze_Chest_Key
+        Rate: 5000
+      - Item: Sun_Coin
+        Rate: 10000
       - Item: Great_Nature
         Rate: 2000
       - Item: Dune_Wyrm_Card
         Rate: 1
         StealProtected: true
       - Item: Wyrmscale_Mail
+        Rate: 150
+      - Item: Wyrmtooth_Spear
         Rate: 150
   # The Embalmer's Crypt (npc/custom/act2.txt): its own monsters for levels 35 to 39, the Embalmer's acolytes
   # and priests and the beasts that guard the tombs (mob_avail.yml, mob_skill_db.txt), each with its own card.

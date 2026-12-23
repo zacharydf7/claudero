@@ -1,0 +1,1457 @@
+//===== Sunscorch Flats ======================================
+//= What happens on Sunscorch Flats (a2_fild01, act2.txt, #217), where the heat lies:
+//= - A sun clock: a desert day lasts 80 minutes, cool for half of it and hot for the other. The Sunscale Lizards only
+//=   attack on sight while it's hot, and the Noon Stone tells the time.
+//= - Mirages in the Haze: monsters with 1 HP that never move, and glints that are Heat Shimmers. The Sunglass Lens
+//=   (60600) marks them on the minimap of whoever carries it.
+//= - The Noon Glare, once a desert day: mirages everywhere, and ten glints of which three are real Sun Caches.
+//= - Its bosses, the Sunback Packleader and the Dune Wyrm.
+//= - The Sun Road (92017 to 92021), Archivist Nasrin's story, and her Mirror, Mirror (92023).
+//= - Brakk's The Deserter (92022) and Caravan Master Odile's Wyrm Bounty (92024).
+//============================================================
+
+//===== The lens =============================================
+// F_LensMarks <map>, <spots>, <slots>: marks what the Sunglass Lens shows on the minimap of each player on the map who
+// has one, up to 30 cells away: false things in red and real ones in gold. <spots> is an array with a cell for each of
+// the <slots> marks as <x> * 1000 + <y>, negative for a real one and 0 for none. Only what has changed is sent (@Lens).
+function	script	F_LensMarks	{
+	.@slots = getarg(2);
+	copyarray .@spot, getarg(1), .@slots;
+	.@n = getmapunits(BL_PC, getarg(0), .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		if (countitem(60600)) {
+			getmapxy .@map$, .@x, .@y, BL_PC;
+			for (.@s = 0; .@s < .@slots; .@s++) {
+				.@cell = .@spot[.@s];
+				.@real = .@cell < 0;
+				.@at = .@real ? -.@cell : .@cell;
+				if (.@at && distance(.@x, .@y, .@at / 1000, .@at % 1000) > 30)
+					.@cell = 0;
+				if (@Lens[.@s] == .@cell)
+					continue;
+				@Lens[.@s] = .@cell;
+				viewpoint .@cell ? 1 : 2, .@at / 1000, .@at % 1000, 300 + .@s, .@real ? 0xFFD24A : 0xFF5544;
+			}
+		}
+		detachrid;
+	}
+	return;
+}
+
+// The minimap forgets its marks on every map change.
+-	script	SunglassLens	-1,{
+OnPCLoadMapEvent:
+	deletearray @Lens;
+	end;
+}
+
+// F_FlatsJump <x>, <y>, <monster>, <count>, <account ID>: monsters come out of nowhere at the cell, after a player.
+// They're gone again when nobody's left on the map, or when twelve newer ones have come.
+function	script	F_FlatsJump	{
+	areamonster "a2_fild01", getarg(0) - 1, getarg(1) - 1, getarg(0) + 1, getarg(1) + 1, "--ja--", getarg(2), getarg(3);
+	for (.@i = 0; .@i < getarg(3); .@i++) {
+		$@FlatsLoose[getarraysize($@FlatsLoose)] = $@mobid[.@i];
+		unitattack $@mobid[.@i], getarg(4);
+	}
+	while (getarraysize($@FlatsLoose) > 12) {
+		if (unitexists($@FlatsLoose[0]))
+			removemonster $@FlatsLoose[0];
+		deletearray $@FlatsLoose[0], 1;
+	}
+	return;
+}
+
+// F_FlatsSun: the minute of the desert day.
+function	script	F_FlatsSun	{
+	return (gettime(DT_HOUR) * 60 + gettime(DT_MINUTE)) % getvariableofnpc(.Day, "Flats");
+}
+
+//===== The map ==============================================
+-	script	Flats	-1,{
+OnInit:
+	.Map$ = "a2_fild01";
+	.Day = 80;	// minutes
+	.HotAt = 40;	// cool before it
+	.GlareAt = 52;
+	.GlareFor = 15;
+	// The Haze, and what a mirage can look like: Dune Crawler, Sunscale Lizard, Gilded Scarab
+	setarray .Haze, 115, 134, 215, 210;
+	setarray .Look, 31173, 31174, 31182;
+	.Mirages = 12;	// in the Haze, and as many more anywhere during the Glare
+	.HazeGlints = 6;
+	// Where the Glare's glints can be, .Glints of them each time, of which .Caches are real
+	setarray .GlintX, 32, 44, 53, 60, 61, 80, 109, 111, 130, 131, 132, 159, 180, 212, 216, 219, 229, 282, 290, 292, 299,
+		341, 349, 351;
+	setarray .GlintY, 237, 102, 54, 285, 166, 232, 42, 139, 259, 91, 189, 141, 80, 193, 284, 134, 60, 78, 143, 199, 276,
+		118, 183, 241;
+	.Glints = 10;
+	.Caches = 3;
+	// The Packleader basks within .Bask cells of its rock.
+	.RockX = 88;
+	.RockY = 178;
+	.Bask = 5;
+	.BreathEvery = 15;	// seconds
+	.BreathHurt = 12;	// percent of Max HP, like the others below
+	// The Dune Wyrm: the HP percent each stage ends at and how long one lasts at least
+	setarray .Mark, 60, 30, 0;
+	.StageFor = 12;
+	.UpFor = 15;
+	.IdleFor = 90;
+	.EruptHurt = 15;
+	.SandHurt = 12;
+	.SinkHurt = 10;
+	donpcevent "HazePlate::OnShuffle";
+	for (.@i = .HazeGlints; .@i < .HazeGlints + .Glints; .@i++)
+		disablenpc "Glint#sg" + .@i;
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	freeloop(1);
+	.Tick++;
+	.@sun = callfunc("F_FlatsSun");
+	.@users = getmapusers(.Map$);
+	if (.Glare && (.@sun < .GlareAt || .@sun >= .GlareAt + .GlareFor))
+		callsub S_GlareOff;
+	if (!.@users) {
+		callsub S_Empty;
+		end;
+	}
+	if (!.Glare && .@sun >= .GlareAt && .@sun < .GlareAt + .GlareFor)
+		callsub S_GlareOn;
+	if (.Tick % 5 == 0)
+		callsub S_Sun, .@sun >= .HotAt;
+	if (.Tick % 10 == 0)
+		callsub S_Mirages;
+	if (.Tick % 3 == 0)
+		callfunc "F_LensMarks", .Map$, .Spot, .Mirages * 2 + .HazeGlints + .Glints + 5;
+	callsub S_Pack;
+	callsub S_Wyrm;
+	end;
+
+// S_Empty: the last player has left. What was called up goes with them.
+S_Empty:
+	.@n = getarraysize($@FlatsLoose);
+	for (.@i = 0; .@i < .@n; .@i++)
+		if (unitexists($@FlatsLoose[.@i]))
+			removemonster $@FlatsLoose[.@i];
+	deletearray $@FlatsLoose;
+	return;
+
+//===== The sun
+// S_Sun <hot>: the lizards wake with the heat and settle down with the cool. A lizard that respawns is back to its
+// database's mode, so each of them is looked at again every time.
+S_Sun:
+	.@hot = getarg(0);
+	if (.@hot != .Hot || !.Told) {
+		.Hot = .@hot;
+		if (.Told)
+			mapannounce .Map$, .@hot ? "The sand starts to burn. All over the flats, lizards lift their heads." :
+				"The heat lets go. The lizards flatten themselves on the sand and shut their eyes.", bc_map, 0xFFD27F;
+		.Told = true;
+	}
+	.@n = getmapunits(BL_MOB, .Map$, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_MOBID] != 31174 || .@mob[UMOB_HP] <= 0 ||
+			!(.@mob[UMOB_MODE] & MD_AGGRESSIVE) == !.@hot)
+			continue;
+		setunitdata .@gids[.@i], UMOB_MODE,
+			.@mob[UMOB_MODE] & ~MD_AGGRESSIVE | (.@hot ? MD_AGGRESSIVE : 0);
+	}
+	return;
+
+//===== Mirages
+// .Mirage[] has the GIDs of the mirages: .Mirages in the Haze, and after them as many for the Glare. .Spot[] is what
+// the lens shows (F_LensMarks): the mirages, then the glints of the Haze and of the Glare, then the five plates of The
+// Sun Road.
+S_Mirages:
+	.@n = .Glare ? .Mirages * 2 : .Mirages;
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (.Mirage[.@i] && unitexists(.Mirage[.@i]))
+			continue;
+		.@mob = .Look[rand(3)];
+		if (.@i < .Mirages)
+			areamonster .Map$, .Haze[0], .Haze[1], .Haze[2], .Haze[3], "--ja--", .@mob, 1, "Flats::OnMirage";
+		else
+			monster .Map$, 0, 0, "--ja--", .@mob, 1, "Flats::OnMirage";
+		.@gid = $@mobid[0];
+		.Mirage[.@i] = .@gid;
+		getunitdata .@gid, .@unit;
+		.Spot[.@i] = .@unit[UMOB_X] * 1000 + .@unit[UMOB_Y];
+		setunitdata .@gid, UMOB_MAXHP, 1;
+		setunitdata .@gid, UMOB_MODE, .@unit[UMOB_MODE] & ~MD_CANMOVE;
+		setunitdata .@gid, UMOB_ATKMIN, .@unit[UMOB_ATKMIN] / 2;
+		setunitdata .@gid, UMOB_ATKMAX, .@unit[UMOB_ATKMAX] / 2;
+		setunitdata .@gid, UMOB_EXPRATE, 0;
+		setunitdata .@gid, UMOB_DROPRATE, 0;
+	}
+	for (.@i = 0; .@i < .HazeGlints; .@i++)
+		if (!.Spot[.Mirages * 2 + .@i])
+			callsub S_HazeGlint, .@i;
+	return;
+
+// OnPlates: which of The Sun Road's five plates is real has changed ($@SunTrue).
+OnPlates:
+	for (.@i = 0; .@i < 5; .@i++) {
+		getmapxy .@m$, .@x, .@y, BL_NPC, "Mirror Plate#sp" + .@i;
+		.@spot = .@x * 1000 + .@y;
+		.Spot[.Mirages * 2 + .HazeGlints + .Glints + .@i] = .@i == $@SunTrue ? -.@spot : .@spot;
+	}
+	end;
+
+// OnMirage: the attached player has popped one. The label is also what keeps it from counting as a kill anywhere (the
+// kill hook only hears of monsters without one).
+OnMirage:
+	for (.@i = 0; .@i < .Mirages * 2; .@i++)
+		if (.Mirage[.@i] == killedgid)
+			break;
+	if (.@i == .Mirages * 2)
+		end;
+	.@x = .Spot[.@i] / 1000;
+	.@y = .Spot[.@i] % 1000;
+	.Mirage[.@i] = .Spot[.@i] = 0;
+	if (!@FlatsMirage) {
+		@FlatsMirage = true;
+		dispbottom "It folds up like a sheet and it's gone. There was never anything there. It never moved, now that " +
+			"you think of it.", 0xFFD27F;
+	}
+	if (!rand(4))
+		callfunc "F_FlatsJump", .@x, .@y, 31178, 1, getcharid(3);
+	end;
+
+//===== Glints
+// S_HazeGlint <glint>: puts one of the Haze's glints somewhere new. These are always false.
+S_HazeGlint:
+	do {
+		.@x = rand(.Haze[0], .Haze[2]);
+		.@y = rand(.Haze[1], .Haze[3]);
+	} while (!checkcell(.Map$, .@x, .@y, cell_chkpass));
+	movenpc "Glint#sg" + getarg(0), .@x, .@y;
+	enablenpc "Glint#sg" + getarg(0);
+	.Spot[.Mirages * 2 + getarg(0)] = .@x * 1000 + .@y;
+	return;
+
+// OnGlint: the attached player has touched glint @glint.
+OnGlint:
+	.@g = @glint;
+	.@s = .Mirages * 2 + .@g;
+	.@spot = .Spot[.@s];
+	if (!.@spot)
+		end;
+	if (.@spot < 0) {
+		callsub S_Cache, .@g - .HazeGlints;
+		end;
+	}
+	.Spot[.@s] = 0;
+	disablenpc "Glint#sg" + .@g;
+	callfunc "F_FlatsJump", .@spot / 1000, .@spot % 1000, 31178, 1, getcharid(3);
+	dispbottom "You reach for it, and it reaches back.", 0xFFD27F;
+	end;
+
+// S_Cache <glint>: a real one. It stays until the Glare ends, and pays each character once (FlatsCaches, a bit for each
+// glint, for the Glare FlatsGlare).
+S_Cache:
+	if (FlatsGlare != .Glare) {
+		FlatsGlare = .Glare;
+		FlatsCaches = 0;
+	}
+	if (FlatsCaches & 1 << getarg(0)) {
+		dispbottom "You've been through this one already.", 0xFFD27F;
+		return;
+	}
+	setarray .@goods, 60075, 60595, 60596;	// Sunscale Plate, Mirror Brass, Shimmer Dust
+	.@item = .@goods[rand(3)];
+	.@all = callfunc("F_BitCount", FlatsCaches) == .Caches - 1;
+	if (!checkweight(60594, 1 + .@all, .@item, 2)) {
+		dispbottom "It's full, and so are your bags. Make some room first.", 0xFFD27F;
+		return;
+	}
+	FlatsCaches |= 1 << getarg(0);
+	getitem 60594, 1 + .@all;	// Sun Coin
+	getitem .@item, 2;
+	specialeffect2 EF_POTION_CON;
+	dispbottom .@all ? "That's all " + .Caches + " of this Glare's Sun Caches, and the last one had another coin in " +
+		"it." : "A Sun Cache, and it's real. This Glare has " + (.Caches - callfunc("F_BitCount", FlatsCaches)) + " " +
+		"more.", 0xFFD27F;
+	return;
+
+//===== The Noon Glare
+// Once a desert day, for .GlareFor minutes: more Heat Shimmers, mirages beyond the Haze, 20% more base EXP and drops,
+// and the glints. Nothing about it is marked on the minimap without the lens: telling real from false is the game.
+S_GlareOn:
+	.Glare = gettimetick(2);
+	setmapflag .Map$, MF_BEXP, 120;
+	setmapflag .Map$, MF_DROPBONUS, 20;
+	areamonster .Map$, .Haze[0], .Haze[1], .Haze[2], .Haze[3], "--ja--", 31178, 25;
+	copyarray .Extra, $@mobid, 25;
+	for (.@i = 0; .@i < getarraysize(.GlintX); .@i++)
+		.@left[.@i] = .@i;
+	for (.@g = 0; .@g < .Glints; .@g++) {
+		.@k = rand(getarraysize(.GlintX) - .@g);
+		.@at = .@left[.@k];
+		deletearray .@left[.@k], 1;
+		.@spot = .GlintX[.@at] * 1000 + .GlintY[.@at];
+		.Spot[.Mirages * 2 + .HazeGlints + .@g] = .@g < .Caches ? -.@spot : .@spot;
+		movenpc "Glint#sg" + (.HazeGlints + .@g), .GlintX[.@at], .GlintY[.@at];
+		enablenpc "Glint#sg" + (.HazeGlints + .@g);
+	}
+	mapannounce .Map$, "The sun stands overhead. Nothing here is what it seems.", bc_map, 0xFFE9A0;
+	return;
+
+S_GlareOff:
+	.Glare = 0;
+	setmapflag .Map$, MF_BEXP, 100;
+	removemapflag .Map$, MF_DROPBONUS;
+	for (.@i = 0; .@i < getarraysize(.Extra); .@i++)
+		if (unitexists(.Extra[.@i]))
+			removemonster .Extra[.@i];
+	deletearray .Extra;
+	for (.@i = .Mirages; .@i < .Mirages * 2; .@i++) {
+		if (.Mirage[.@i] && unitexists(.Mirage[.@i]))
+			removemonster .Mirage[.@i];
+		.Mirage[.@i] = .Spot[.@i] = 0;
+	}
+	for (.@g = .HazeGlints; .@g < .HazeGlints + .Glints; .@g++) {
+		.Spot[.Mirages * 2 + .@g] = 0;
+		disablenpc "Glint#sg" + .@g;
+	}
+	mapannounce .Map$, "The sun moves on, and the flats are only flat again.", bc_map, 0xFFE9A0;
+	return;
+
+//===== The Sunback Packleader
+// S_Pack: he basks on his rock while it's hot, and heals 1% of his HP a second as long as he's near it, so he has to be
+// pulled off it. Every .BreathEvery seconds of a fight he stops and breathes in, and two seconds later his fire hits
+// everyone in front of him. At half HP two Sunscale Lizards come to him, once.
+S_Pack:
+	.@last = .Pack;
+	.Pack = callfunc("F_Boss", .Map$, 31181, .@last);
+	if (!.Pack)
+		return;
+	getunitdata .Pack, .@pack;
+	if (.Pack != .@last || .@pack[UMOB_HP] <= 0) {
+		callfunc "F_BroodLeft", .@last, true;
+		.Breath = .BreathAt = .Called = .Basking = 0;
+	}
+	.@hp = .@pack[UMOB_HP];
+	if (.@hp <= 0)
+		return;
+	.@max = .@pack[UMOB_MAXHP];
+	.@x = .@pack[UMOB_X];
+	.@y = .@pack[UMOB_Y];
+	.@now = gettimetick(2);
+	.@bask = .Hot && .@hp < .@max && distance(.@x, .@y, .RockX, .RockY) <= .Bask;
+	if (.@bask) {
+		.@more = .@hp + .@max / 100;
+		setunitdata .Pack, UMOB_HP, min(.@more, .@max);
+	}
+	if (.@bask != .Basking) {
+		.Basking = .@bask;
+		unittalk .Pack, "Sunback Packleader : " + (.@bask ? "*soaks up the heat of the rock, and his wounds close*" :
+			"*the heat goes out of his fur*");
+	}
+	if (.BreathAt) {
+		if (.@now < .BreathAt)
+			return;
+		.BreathAt = 0;
+		setunitdata .Pack, UMOB_MODE, getmonsterinfo(31181, MOB_MODE);
+		callsub S_Fire, .@x, .@y;
+		return;
+	}
+	.@aid = .@pack[UMOB_TARGETID];
+	if (!.@aid)
+		return;
+	if (.@hp * 2 < .@max && !.Called) {
+		.Called = true;
+		unittalk .Pack, "Sunback Packleader : *howls*";
+		callfunc "F_BroodCall", .Pack, .Map$, 31174, 2;
+	}
+	if (++.Breath < .BreathEvery || getunittype(.@aid) != BL_PC)
+		return;
+	.Breath = 0;
+	.BreathAt = .@now + 2;
+	getmapxy .@m$, .AimX, .AimY, BL_PC, .@aid;
+	.AimX -= .@x;
+	.AimY -= .@y;
+	if (!.AimX && !.AimY)
+		.AimY = -1;
+	callfunc "F_BossHold", .Pack;
+	unittalk .Pack, "Sunback Packleader : *breathes in, and his throat glows*";
+	callsub S_FireMarks, .@x, .@y, EF_LOCKON;
+	return;
+
+// S_FireMarks <x>, <y>, <effect>: shows an effect at three spots along the way he's facing (.AimX, .AimY).
+S_FireMarks:
+	.@far = distance(0, 0, .AimX, .AimY);
+	for (.@i = 0; .@i < 3; .@i++) {
+		movenpc "#ssfire" + .@i, getarg(0) + .AimX * (2 + 3 * .@i) / .@far, getarg(1) + .AimY * (2 + 3 * .@i) / .@far;
+		specialeffect getarg(2), AREA, "#ssfire" + .@i;
+	}
+	return;
+
+// S_Fire <x>, <y>: his fire hits everyone within 9 cells who's closer to the line he's facing along than to his side.
+S_Fire:
+	callsub S_FireMarks, getarg(0), getarg(1), EF_FIREPILLARBOMB;
+	.@n = getareaunits(BL_PC, .Map$, getarg(0) - 9, getarg(1) - 9, getarg(0) + 9, getarg(1) + 9, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		getmapxy .@m$, .@px, .@py, BL_PC;
+		.@px -= getarg(0);
+		.@py -= getarg(1);
+		.@ahead = .@px * .AimX + .@py * .AimY;
+		.@aside = .@px * .AimY - .@py * .AimX;
+		.@aside = max(.@aside, -.@aside);
+		if (Hp && .@ahead > 0 && .@aside * 2 <= .@ahead) {
+			specialeffect2 EF_FIREHIT;
+			percentheal -.BreathHurt, 0;
+			dispbottom "The Packleader's fire catches you! Step to his side when his throat glows.", 0xFFAA66;
+		}
+		detachrid;
+	}
+	return;
+
+//===== The Dune Wyrm
+// It belongs nowhere and comes up anywhere. No hit takes it below .Mark percent of its HP until a stage has lasted
+// .StageFor seconds (UMOB_HPMARK).
+// - The hunt: it fights for .UpFor seconds, then goes under. A ripple follows a player for 3 seconds, stops for 2, and
+//   the Wyrm comes up there.
+// - Surfaced: every 12 seconds it rears back, and two seconds later blasts sand in a line. Three Dune Crawlers come to
+//   it every 20 seconds, while no more than three are left.
+// - The sink: every 10 seconds the sand drags everyone within 6 cells 2 cells closer, and 2 seconds later closes over
+//   those within 2.
+// After .IdleFor seconds with nobody to fight it's whole again.
+S_Wyrm:
+	.@last = .Wyrm;
+	.Wyrm = callfunc("F_Boss", .Map$, 31183, .@last);
+	if (.Wyrm)
+		getunitdata .Wyrm, .@wyrm;
+	.@hp = .@wyrm[UMOB_HP];
+	if (.@hp <= 0)
+		.Wyrm = 0;
+	if (.Wyrm != .@last) {
+		callfunc "F_BroodLeft", .@last, true;
+		.Stage = .Under = .UpTill = 0;
+		callsub S_WyrmRested;
+		if (.Wyrm) {
+			callsub S_WyrmAt;
+			mapannounce .Map$, "The sand trembles. Something very long has turned over in its sleep.", bc_map, 0xE8B060;
+		}
+	}
+	if (!.Wyrm) {
+		$@WyrmX = 0;
+		return;
+	}
+	.@now = gettimetick(2);
+	if (.Under) {
+		callsub S_Under;
+		return;
+	}
+	// A blast or a sink on its way comes even if whoever it was after is gone.
+	if (.LineAt) {
+		if (.@now >= .LineAt)
+			callsub S_Blast;
+		return;
+	}
+	if (.SinkAt && .@now >= .SinkAt)
+		callsub S_SinkShut;
+	.@aid = .@wyrm[UMOB_TARGETID];
+	if (!.@aid) {
+		if (.@hp < .@wyrm[UMOB_MAXHP] && ++.Idle >= .IdleFor) {
+			setunitdata .Wyrm, UMOB_HP, .@wyrm[UMOB_MAXHP];
+			.Stage = 0;
+			callsub S_WyrmRested;
+		}
+		return;
+	}
+	.Idle = 0;
+	if (!.StageAt) {
+		.StageAt = .@now;
+		.UpTill = .@now + .UpFor;
+	}
+	if (.@now >= .StageAt + .StageFor && .@hp <= callsub(S_WyrmMark, .@wyrm[UMOB_MAXHP])) {
+		if (.Stage == 2) {
+			setunitdata .Wyrm, UMOB_HPMARK, 0;
+			return;
+		}
+		.Stage++;
+		.StageAt = .@now;
+		.Beat = .LineAt = .SinkAt = 0;
+		setunitdata .Wyrm, UMOB_HPMARK, callsub(S_WyrmMark, .@wyrm[UMOB_MAXHP]);
+		mapannounce .Map$, .Stage == 1 ? "The Dune Wyrm has had enough of digging. It rears up out of the sand!" :
+			"The sand around the Dune Wyrm starts to sink!", bc_map, 0xE8B060;
+		return;
+	}
+	switch (.Stage) {
+	case 0:
+		if (.@now >= .UpTill)
+			callsub S_Dive;
+		break;
+	case 1:
+		callsub S_Sand;
+		break;
+	case 2:
+		callsub S_Sink;
+		break;
+	}
+	return;
+
+// S_WyrmMark <max HP>: the HP that this stage's hits stop at. The last one's is 1, so it can't die before its time.
+S_WyrmMark:
+	return max(1, getarg(0) / 100 * .Mark[.Stage]);
+
+// S_WyrmRested: a new fight, from the first stage.
+S_WyrmRested:
+	.StageAt = .Idle = .Beat = .LineAt = .SinkAt = 0;
+	if (.Wyrm) {
+		getunitdata .Wyrm, .@wyrm;
+		setunitdata .Wyrm, UMOB_HPMARK, callsub(S_WyrmMark, .@wyrm[UMOB_MAXHP]);
+	}
+	return;
+
+// S_WyrmAt: remembers where it is, for Odile.
+S_WyrmAt:
+	getunitdata .Wyrm, .@wyrm;
+	$@WyrmX = .@wyrm[UMOB_X];
+	$@WyrmY = .@wyrm[UMOB_Y];
+	return;
+
+// S_Dive: it goes under, after a player nearby.
+S_Dive:
+	getunitdata .Wyrm, .@wyrm;
+	.Prey = callfunc("F_Living", .Map$, .@wyrm[UMOB_X], .@wyrm[UMOB_Y], 14);
+	if (!.Prey)
+		return;
+	.RippleX = .@wyrm[UMOB_X];
+	.RippleY = .@wyrm[UMOB_Y];
+	unittalk .Wyrm, "Dune Wyrm : *goes under*";
+	callfunc "F_BossHide", .Wyrm, .Map$, .RippleX, .RippleY;
+	.Under = 1;
+	return;
+
+// S_Under: a second of it under the sand.
+S_Under:
+	if (.Under <= 3) {
+		if (isloggedin(.Prey)) {
+			getmapxy .@m$, .@x, .@y, BL_PC, .Prey;
+			if (.@m$ == .Map$) {
+				.RippleX = .@x;
+				.RippleY = .@y;
+			}
+		}
+		movenpc "#ssripple", .RippleX, .RippleY;
+		specialeffect .Under == 3 ? EF_LOCKON : EF_DUST, AREA, "#ssripple";
+	}
+	if (.Under++ < 5)
+		return;
+	.Under = 0;
+	.UpTill = gettimetick(2) + .UpFor;
+	callfunc "F_BossRise", .Wyrm, .Map$, .RippleX, .RippleY, "#ssripple";
+	callsub S_WyrmAt;
+	callfunc "F_Burst", .Map$, .RippleX, .RippleY, 1, .EruptHurt,
+		"The Dune Wyrm comes up right under you! Move when the ripple stops.";
+	if (isloggedin(.Prey))
+		unitattack .Wyrm, .Prey;
+	return;
+
+// S_Sand: the second stage.
+S_Sand:
+	getunitdata .Wyrm, .@wyrm;
+	.Beat++;
+	if (.Beat % 20 == 5 && callfunc("F_BroodLeft", .Wyrm) <= 3)
+		callfunc "F_BroodCall", .Wyrm, .Map$, 31173, 3;
+	if (.Beat % 12 != 6 || getunittype(.@wyrm[UMOB_TARGETID]) != BL_PC)
+		return;
+	getmapxy .@m$, .@x, .@y, BL_PC, .@wyrm[UMOB_TARGETID];
+	if (.@x == .@wyrm[UMOB_X] && .@y == .@wyrm[UMOB_Y])
+		.@y--;
+	.@far = distance(.@wyrm[UMOB_X], .@wyrm[UMOB_Y], .@x, .@y);
+	.LineX = .@wyrm[UMOB_X] + (.@x - .@wyrm[UMOB_X]) * 10 / .@far;
+	.LineY = .@wyrm[UMOB_Y] + (.@y - .@wyrm[UMOB_Y]) * 10 / .@far;
+	.LineAt = gettimetick(2) + 2;
+	callfunc "F_BossHold", .Wyrm;
+	unittalk .Wyrm, "Dune Wyrm : *rears back, and its throat swells*";
+	for (.@i = 0; .@i < 3; .@i++) {
+		movenpc "#sssand" + .@i, .@wyrm[UMOB_X] + (.LineX - .@wyrm[UMOB_X]) * (.@i + 1) / 3,
+			.@wyrm[UMOB_Y] + (.LineY - .@wyrm[UMOB_Y]) * (.@i + 1) / 3;
+		specialeffect EF_LOCKON, AREA, "#sssand" + .@i;
+	}
+	return;
+
+// S_Blast: the line of sand it has reared back for.
+S_Blast:
+	.LineAt = 0;
+	getunitdata .Wyrm, .@wyrm;
+	setunitdata .Wyrm, UMOB_MODE, getmonsterinfo(31183, MOB_MODE);
+	for (.@i = 0; .@i < 3; .@i++)
+		specialeffect EF_CRASHEARTH, AREA, "#sssand" + .@i;
+	callfunc "F_Line", .Map$, .@wyrm[UMOB_X], .@wyrm[UMOB_Y], .LineX, .LineY, .SandHurt,
+		"The Dune Wyrm's sand scours you! Get out of its line when it rears back.";
+	return;
+
+// S_SinkShut: the sink closes over whoever's still in the middle of it.
+S_SinkShut:
+	.SinkAt = 0;
+	getunitdata .Wyrm, .@wyrm;
+	movenpc "#ssripple", .@wyrm[UMOB_X], .@wyrm[UMOB_Y];
+	specialeffect EF_CRASHEARTH, AREA, "#ssripple";
+	callfunc "F_Burst", .Map$, .@wyrm[UMOB_X], .@wyrm[UMOB_Y], 2, .SinkHurt,
+		"The sink closes over you! Fight from its edge.";
+	return;
+
+// S_Sink: the last stage.
+S_Sink:
+	getunitdata .Wyrm, .@wyrm;
+	.@x = .@wyrm[UMOB_X];
+	.@y = .@wyrm[UMOB_Y];
+	if (++.Beat % 10 != 5)
+		return;
+	.SinkAt = gettimetick(2) + 2;
+	unittalk .Wyrm, "Dune Wyrm : *turns, and the sand turns with it*";
+	.@n = getareaunits(BL_PC, .Map$, .@x - 6, .@y - 6, .@x + 6, .@y + 6, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		getmapxy .@m$, .@px, .@py, BL_PC;
+		if (Hp && distance(.@px, .@py, .@x, .@y) > 1) {
+			pushpc callfunc("F_Dir", .@x - .@px, .@y - .@py), 2;
+			dispbottom "The sand slides toward the Dune Wyrm and takes you with it.", 0xFFAA66;
+		}
+		detachrid;
+	}
+	return;
+
+//===== Moments
+OnPCLoadMapEvent:
+	if (strcharinfo(3) != .Map$)
+		end;
+	if (A2Brakk > 1)
+		cloakonnpcself "Brakk#ss";
+	if (checkquest(92023) != 2)
+		cloakonnpcself "#sslight";
+	if (checkquest(92020) == 1 && checkquest(92020, HUNTING) != 2)
+		callfunc "F_PackRock";
+	if (!@flats) {
+		@flats = true;
+		addtimer rand(240, 420) * 1000, "Flats::OnMoment";
+	}
+	end;
+
+// OnMoment: a line for the attached player.
+OnMoment:
+	if (strcharinfo(3) != .Map$) {
+		@flats = false;
+		end;
+	}
+	addtimer rand(240, 420) * 1000, "Flats::OnMoment";
+	if (!Hp)
+		end;
+	switch (rand(6)) {
+	case 0:
+		specialeffect2 EF_FLASHER;
+		dispbottom "One of the old mirror towers catches the sun, and for a moment there's nothing but white.",
+			0xFFD27F;
+		break;
+	case 1:
+		dispbottom "A kobold work song drifts over from the Scrapyard. It has one verse, and it's about brass.",
+			0xFFD27F;
+		break;
+	case 2:
+		dispbottom "There's a lake on the horizon. Then there isn't.", 0xFFD27F;
+		break;
+	case 3:
+		dispbottom "A ripple passes under your feet and keeps going. Whatever it's following, it isn't you.", 0xFFD27F;
+		break;
+	case 4:
+		dispbottom "Somewhere along the wall, a brass plate comes loose and rings all the way down.", 0xFFD27F;
+		break;
+	case 5:
+		dispbottom "You wave at a figure in the distance. It waves back a moment later, with the same hand.", 0xFFD27F;
+		break;
+	}
+	end;
+}
+
+// F_PackRock: marks the Packleader's rock on the attached player's minimap, for Swallowed Whole.
+function	script	F_PackRock	{
+	viewpoint 1, getvariableofnpc(.RockX, "Flats"), getvariableofnpc(.RockY, "Flats"), 298, 0xE8B060;
+	return;
+}
+
+// The marks of the Packleader's fire, the Wyrm's ripple and its line of sand
+a2_fild01,1,1,0	script	#ssfire0	HIDDEN_NPC,{
+	end;
+}
+a2_fild01,1,1,0	duplicate(#ssfire0)	#ssfire1	HIDDEN_NPC
+a2_fild01,1,1,0	duplicate(#ssfire0)	#ssfire2	HIDDEN_NPC
+a2_fild01,1,1,0	duplicate(#ssfire0)	#ssripple	HIDDEN_NPC
+a2_fild01,1,1,0	duplicate(#ssfire0)	#sssand0	HIDDEN_NPC
+a2_fild01,1,1,0	duplicate(#ssfire0)	#sssand1	HIDDEN_NPC
+a2_fild01,1,1,0	duplicate(#ssfire0)	#sssand2	HIDDEN_NPC
+
+// The glints: #sg0 to #sg5 in the Haze, and #sg6 to #sg15 for the Glare
+-	script	FlatsGlint	-1,1,1,{
+OnTouch:
+	@glint = atoi(replacestr(strnpcinfo(2), "sg", ""));
+	doevent "Flats::OnGlint";
+	end;
+}
+a2_fild01,1,1,0	duplicate(FlatsGlint)	Glint#sg0	4_ENERGY_YELLOW,1,1
+a2_fild01,1,1,0	duplicate(FlatsGlint)	Glint#sg1	4_ENERGY_YELLOW,1,1
+a2_fild01,1,1,0	duplicate(FlatsGlint)	Glint#sg2	4_ENERGY_YELLOW,1,1
+a2_fild01,1,1,0	duplicate(FlatsGlint)	Glint#sg3	4_ENERGY_YELLOW,1,1
+a2_fild01,1,1,0	duplicate(FlatsGlint)	Glint#sg4	4_ENERGY_YELLOW,1,1
+a2_fild01,1,1,0	duplicate(FlatsGlint)	Glint#sg5	4_ENERGY_YELLOW,1,1
+a2_fild01,1,1,0	duplicate(FlatsGlint)	Glint#sg6	4_ENERGY_YELLOW,1,1
+a2_fild01,1,1,0	duplicate(FlatsGlint)	Glint#sg7	4_ENERGY_YELLOW,1,1
+a2_fild01,1,1,0	duplicate(FlatsGlint)	Glint#sg8	4_ENERGY_YELLOW,1,1
+a2_fild01,1,1,0	duplicate(FlatsGlint)	Glint#sg9	4_ENERGY_YELLOW,1,1
+a2_fild01,1,1,0	duplicate(FlatsGlint)	Glint#sg10	4_ENERGY_YELLOW,1,1
+a2_fild01,1,1,0	duplicate(FlatsGlint)	Glint#sg11	4_ENERGY_YELLOW,1,1
+a2_fild01,1,1,0	duplicate(FlatsGlint)	Glint#sg12	4_ENERGY_YELLOW,1,1
+a2_fild01,1,1,0	duplicate(FlatsGlint)	Glint#sg13	4_ENERGY_YELLOW,1,1
+a2_fild01,1,1,0	duplicate(FlatsGlint)	Glint#sg14	4_ENERGY_YELLOW,1,1
+a2_fild01,1,1,0	duplicate(FlatsGlint)	Glint#sg15	4_ENERGY_YELLOW,1,1
+
+//===== The Noon Stone =======================================
+a2_fild01,176,250,4	script	Noon Stone	4_RUNESTONE,{
+	.@sun = callfunc("F_FlatsSun");
+	.@day = getvariableofnpc(.Day, "Flats");
+	.@hot = getvariableofnpc(.HotAt, "Flats");
+	.@glare = getvariableofnpc(.GlareAt, "Flats");
+	.@for = getvariableofnpc(.GlareFor, "Flats");
+	mes "[Noon Stone]";
+	mes "A sundial as tall as you are. The hours on it are the wrong length, and there are only two of them: " +
+		"^0000FFcool^000000 and ^CC0000hot^000000.";
+	if (.@sun < .@hot)
+		mes "The shadow is on ^0000FFcool^000000. The lizards are asleep, and leave you alone if you do the same. " +
+			"It turns ^CC0000hot^000000 in ^0000FF" + (.@hot - .@sun) + "^000000 minutes.";
+	else
+		mes "The shadow is on ^CC0000hot^000000. The lizards are awake, and hungry. It turns ^0000FFcool^000000 in " +
+			"^0000FF" + (.@day - .@sun) + "^000000 minutes.";
+	if (.@sun >= .@glare && .@sun < .@glare + .@for)
+		mes "But the sun's straight overhead, and there's hardly any shadow left. ^CC0000It's the Noon Glare^000000, " +
+			"for another " + (.@glare + .@for - .@sun) + " minutes.";
+	else
+		mes "The Noon Glare is in ^0000FF" + (.@glare - .@sun + (.@sun > .@glare ? .@day : 0)) + "^000000 minutes.";
+	close;
+}
+
+//===== The Sun Road =========================================
+// Archivist Nasrin's story, in five parts:
+// - The Archivist (92017): read the three broken towers along the wall (A2Towers has a bit for each).
+// - Stolen Plates (92018): four plates from the scrap heaps, each guarded by three kobolds (A2Heaps).
+// - The Plate in the Haze (92019): of five plates in the Haze one is real, and which one changes with every wrong
+//   guess. A2HazePlate is set once its text is copied.
+// - Swallowed Whole (92020): the Sunback Packleader ate the last one.
+// - The Legend (92021): put the six plates' lines in order. Quest 97026 keeps them, word for word, in the log.
+// $@SunPlate$ has the lines in the right order, and .Found how the plates were found: four heaps, the Haze, the wolf.
+a2_fild01,165,262,4	script	Archivist Nasrin	4_F_SCIENCE,{
+	while (.@step < 5 && checkquest(.Quest[.@step]) == 2)
+		.@step++;
+	mes "[Archivist Nasrin]";
+	if (.@step == 5) {
+		mes "I've sent my report to Dunewatch. They've filed it under Folklore. I've asked them to come and stand " +
+			"here at noon and file that.";
+		callsub S_More;
+	}
+	.@quest = .Quest[.@step];
+	if (checkquest(.@quest) == -1) {
+		mes .Offer$[.@step];
+		mes "^777777(" + callfunc("F_PowerLine", 33, 38 + (.@step == 3)) + ")^000000";
+		next;
+		if (select("I'll do it:Not now") == 2)
+			callsub S_Menu;
+		setquest .@quest;
+		if (.@step == 3)
+			callfunc "F_PackRock";
+		if (.@step == 4)
+			callfunc "F_ClueNotes", 97026, true;
+		mes "[Archivist Nasrin]";
+		mes .Hint$[.@step];
+		questinfo_refresh;
+		close;
+	}
+	switch (.@step) {
+	case 0:
+		.@done = A2Towers == 7;
+		break;
+	case 1:
+		.@done = A2Heaps == 15;
+		break;
+	case 2:
+		.@done = A2HazePlate;
+		break;
+	case 3:
+		.@done = checkquest(92020, HUNTING) == 2;
+		break;
+	case 4:
+		callsub S_Legend;
+	}
+	if (!.@done) {
+		if (.@step == 3)
+			callfunc "F_PackRock";
+		mes .Hint$[.@step];
+		callsub S_More;
+	}
+	if (!checkweight(60600, 1, 60022, 1)) {
+		mes "You're carrying too much. Put something down, and then we'll talk.";
+		close;
+	}
+	completequest .@quest;
+	mes .Done$[.@step];
+	getexp .Exp[.@step], .Job[.@step];
+	switch (.@step) {
+	case 1:
+		getitem 60600, 1;	// Sunglass Lens
+		next;
+		mes "[Archivist Nasrin]";
+		mes "Keep it ^0000FFin your bag^000000 and it does the rest. Anything false near you shows up ^FF5544red on " +
+			"your minimap^000000, and anything that only looks false, gold.";
+		break;
+	case 3:
+		viewpoint 2, 0, 0, 298, 0;
+		getitem 60022, 1;	// Bronze Key
+		break;
+	}
+	questinfo_refresh;
+	close;
+
+// S_More: the menu, on a new page.
+S_More:
+	next;
+S_Menu:
+	.@mirror = checkquest(92023);
+	switch (select("The heat and the mirages", "Use her workbench", .@mirror == 2 ? "" : "The tower in the northwest",
+		"Nothing, thanks")) {
+	case 1:
+		mes "[Archivist Nasrin]";
+		mes "The desert's day is ^0000FF80 minutes^000000 long, half of it cool and half hot. The stone next to me " +
+			"tells you which. In the cool, the lizards don't care about you.";
+		mes "The Haze is south of the wall. A lot of what stands in it isn't there. ^0000FFWhat's real moves^000000. " +
+			"That's the only rule I've found, and it's a good one.";
+		next;
+		mes "[Archivist Nasrin]";
+		mes "And once a day comes the ^CC0000Noon Glare^000000. For fifteen minutes the whole map's like that, and " +
+			"there's something shining on every dune. ^0000FFThree of them are real^000000. The king's road crews " +
+			"buried their pay out there.";
+		close;
+	case 2:
+		// Three Shimmer Draughts or three Fire Breath Scrolls
+		setarray .@make, 60601, 60602;
+		setarray .@cost$, "60596 5", "60598 1";
+		.@g = callfunc("F_TradeFor", "Archivist Nasrin", .@make, .@cost$, 3);
+		if (.@g < 0)
+			close;
+		getitem .@make[.@g], 3;
+		mes "[Archivist Nasrin]";
+		mes "There. Careful, it's still warm. Everything here is.";
+		close;
+	case 3:
+		callsub S_Mirror, .@mirror;
+	}
+	close;
+
+// S_Legend: The Legend. Its lines are picked one by one, and she says how many stand where they should.
+S_Legend:
+	mes "Have you worked it out? Six lines, one message. Read them to me in the order they were cut.";
+	next;
+	if (select("Read them out:Not yet") == 2)
+		callsub S_Menu;
+	for (.@i = 0; .@i < 6; .@i++) {
+		.@menu$ = "";
+		for (.@j = 0; .@j < 6; .@j++)
+			.@menu$ += (.@used & 1 << .Found[.@j] ? "" : $@SunPlate$[.Found[.@j]]) + ":";
+		.@pick = .Found[select(.@menu$) - 1];
+		.@used |= 1 << .@pick;
+		.@right += .@pick == .@i;
+		mes "[Archivist Nasrin]";
+		mes "^0000FF" + $@SunPlate$[.@pick] + "^000000";
+	}
+	next;
+	mes "[Archivist Nasrin]";
+	if (.@right < 6) {
+		mes "No. That's not a message, that's an accident. " + (.@right ? "^0000FF" + .@right + " of the six^000000 " +
+			(.@right == 1 ? "is" : "are") + " in the right place, though." : "Not one of them's in the right place.");
+		close;
+	}
+	if (!callfunc("F_QuestRoom")) {
+		mes "That's it. That's exactly... no, wait. I've got something for you, and you're carrying too much to take " +
+			"it. Make some room and come straight back.";
+		close;
+	}
+	mes "...with seven locks. Oh. Oh, I don't like that at all.";
+	mes "The whole desert thinks he's buried out there. Nobody ever wrote down that he ^0000FFwasn't^000000. They " +
+		"wrote it on the back of the mirrors, where only the people who cleaned them would see.";
+	next;
+	mes "[Archivist Nasrin]";
+	mes "^0000FFWhere the dead kings point^000000. That's the Valley of Kings, and I'm not going there. I'm an " +
+		"archivist. You go. And take this, it was in the wall behind the last plate. I think it was meant for " +
+		"whoever got this far.";
+	completequest 92021;
+	callfunc "F_ClueNotes", 97026, false;
+	callfunc "F_QuestReward", 92021, 33, 44;
+	getexp 30000, 22000;
+	callfunc "F_AreaLegacy", "#FlatsLegacy", 1, 300, "The Sun Road";
+	questinfo_refresh;
+	close;
+
+//===== Mirror, Mirror
+// S_Mirror <state of 92023>: mending the north-west tower (92023). A2NorthTower counts the stages: 1 the frame (15
+// Mirror Brass), 2 the glass (10 Shimmer Dust), 3 the glass carried to it unbroken (F_GlassCarry).
+S_Mirror:
+	mes "[Archivist Nasrin]";
+	if (getarg(0) == -1) {
+		mes "There's one tower left that could still work, right up in the northwest corner. All it needs is a new " +
+			"frame, a new glass and somebody with steady hands.";
+		mes "I'm told the old glasswrights made one in a week. I'm not a glasswright. I've got a book.";
+		mes "^777777(" + callfunc("F_PowerLine", 33, 38) + ")^000000";
+		next;
+		if (select("I'll help mend it:Not now") == 2)
+			close;
+		setquest 92023;
+		mes "[Archivist Nasrin]";
+		mes "The frame first. ^0000FF15 Mirror Brass^000000. The kobolds up at the Scrapyard have been taking it off " +
+			"the wall for years, so think of it as giving it back.";
+		close;
+	}
+	switch (A2NorthTower) {
+	case 0:
+		if (F_Have(60595) < 15) {
+			mes "The frame needs ^0000FF15 Mirror Brass^000000 from the kobolds. You have " + F_Have(60595) + ".";
+			close;
+		}
+		F_Take(60595, 15);
+		A2NorthTower = 1;
+		mes "Good, good. Hold that end. No, the other... there. It's nearly square!";
+		mes "Now the glass. Heat Shimmers leave a dust behind, and it melts clearer than any sand. ^0000FF10 Shimmer " +
+			"Dust^000000, please.";
+		close;
+	case 1:
+		if (F_Have(60596) < 10) {
+			mes "The glass takes ^0000FF10 Shimmer Dust^000000, from the Heat Shimmers in the Haze. You have " +
+				F_Have(60596) + ".";
+			close;
+		}
+		F_Take(60596, 10);
+		A2NorthTower = 2;
+		mes "Don't breathe on it. ...You can breathe now.";
+		mes "It has to go in while it's still warm, and it'll break if anything so much as ^CC0000touches you^000000 " +
+			"on the way. The lizards sleep while it's cool, if that helps.";
+		next;
+		mes "[Archivist Nasrin]";
+		break;
+	}
+	if (@glass) {
+		mes "What are you doing here? ^0000FFNorthwest!^000000 Along the wall, all the way to the corner!";
+		close;
+	}
+	mes "The glass is ready. Walk it to the tower in the northwest corner, ^0000FF34, 304^000000. No wings, no " +
+		"teleporting, and don't get hit. If it breaks I'll pour another. I've been doing nothing else.";
+	next;
+	if (select("Take the glass:Not now") == 2)
+		close;
+	callfunc "F_GlassCarry";
+	viewpoint 1, 34, 304, 297, 0xE8B060;
+	mes "[Archivist Nasrin]";
+	mes "Both hands. Both hands!";
+	close;
+
+OnInit:
+	setarray .Quest, 92017, 92018, 92019, 92020, 92021;
+	setarray .Found, 3, 0, 5, 2, 4, 1;
+	setarray $@SunPlate$, "Traveler, the Sun King was never buried,", "for he would not die when he was told to.",
+		"So we sealed him under his own tomb,", "there, where the dead kings point,",
+		"with seven locks, and a key for each of us,", "and not one of us has slept since.";
+	setarray .Exp, 9000, 13000, 16000, 20000;
+	setarray .Job, 7000, 10000, 12000, 15000;
+	setarray .Offer$, "Watch the papers! They're in order. They weren't, and now they are, and it took me nine days. " +
+			"Nasrin, Dunewatch Archive. This wall's the Sun Road. It had a mirror tower every hundred paces, and " +
+			"together they carried the sunlight all the way across the desert. What I can't find in any book is " +
+			"^0000FFwhat for^000000.",
+		"Every one of those towers had a brass plate on the back of its mirror. I've got the screws. I haven't got " +
+			"the plates, because the kobolds have been selling them for scrap, and there was ^0000FFwriting^000000 " +
+			"on them.",
+		"There's a fifth plate, and I've seen it. I've seen it in five places at once. It's out in the Haze, and " +
+			"four of them are the heat playing a joke on me.",
+		"One more, and I know where it is. You won't like it. The biggest wolf on the flats sleeps on a flat rock " +
+			"out west, and he eats things that shine. I watched him swallow it.",
+		"That's all six. Six plates, six lines, and all that's left is to put them in order. I've tried it four " +
+			"ways, and every one of them's worse than the last.";
+	setarray .Hint$, "Three of the towers still have something left to read. They're along the wall, two of them " +
+			"^0000FFnorth of here^000000 and one ^0000FFto the east^000000. You'll see them marked on your map.",
+		"There are ^0000FFfour scrap heaps^000000 up in the Scrapyard, east along the wall. Look under all of them. " +
+			"The kobolds won't be pleased, but it isn't theirs.",
+		"Find the real plate in the Haze and copy what it says. The lens will show you which ones aren't there. Pick " +
+			"a wrong one and they all swap places. I've been out there since Tuesday.",
+		"The ^0000FFSunback Packleader^000000, on his rock ^0000FFout west^000000. While the sun's hot that rock " +
+			"heals him faster than you can hurt him, so get him off it. And don't stand in front of him when his " +
+			"throat glows.",
+		"I've put all six in your log. Come and find me when you've had a look at them.";
+	setarray .Done$, "Day and night, for years, and pointing at the ^0000FFtombs^000000. Not at the palace, not at " +
+			"the city. You don't light a dead man's grave day and night. You light something you're ^0000FFkeeping " +
+			"an eye on^000000.",
+		"All four! And the writing's still there! Each one's a piece of a message, and they don't all join up. So " +
+			"there are more. Here, you'll need this. I ground it from what was left of a mirror.",
+		"\"" + $@SunPlate$[4] + "\" Locks on what? No, don't answer that. I want to find it out properly.",
+		"Is that... did you wash it? You didn't wash it. It's fine. It's history. \"" + $@SunPlate$[1] + "\" Well. " +
+			"That's not a thing you usually read on a monument.";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 30 && (checkquest(92017) == -1 || checkquest(92017) == 2 && " +
+		"checkquest(92018) == -1 || checkquest(92018) == 2 && checkquest(92019) == -1 || checkquest(92019) == 2 && " +
+		"checkquest(92020) == -1 || checkquest(92020) == 2 && checkquest(92021) == -1)";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(92017) == 1 && A2Towers == 7 || checkquest(92018) == 1 && " +
+		"A2Heaps == 15 || checkquest(92019) == 1 && A2HazePlate || checkquest(92020, HUNTING) == 2 || " +
+		"checkquest(92021) == 1";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 30 && checkquest(92023) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(92023) == 1 && (A2NorthTower == 0 && F_Have(60595, 1) >= 15 || " +
+		"A2NorthTower == 1 && F_Have(60596, 1) >= 10 || A2NorthTower == 2 && !@glass)";
+	end;
+}
+
+// The towers, for The Archivist. The number after #st is the bit in A2Towers.
+-	script	SunTower	-1,{
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	mes "[Broken Tower]";
+	mes .Say$[.@k];
+	if (checkquest(92017) == 1 && !(A2Towers & 1 << .@k)) {
+		A2Towers |= 1 << .@k;
+		.@left$ = callfunc("F_PiecesLeft", 92017);
+		mes "^777777(" + (.@left$ != "" ? "Still to read: " + .@left$ + "." : "That's all three. Nasrin's at the " +
+			"gatehouse, in the middle of the wall.") + ")^000000";
+		questinfo_refresh;
+	}
+	close;
+
+OnInit:
+	setarray .Say$, "The mirror's gone, but the glasswright scratched a line into the frame, where it wouldn't show: " +
+			"^0000FFFor the king's light, from dawn to dusk. Do not let it slip.^000000",
+		"There's a black streak all the way up the inside. Somebody burned lamps in here, night after night, for " +
+			"years. ^0000FFThis mirror worked after dark, too.^000000",
+		"The frame still turns on its pin, and stops where it was set. You look along it. It isn't aimed at the " +
+			"palace, or at the city. ^0000FFIt's aimed at the tombs.^000000";
+	if (strnpcinfo(2) != "")
+		questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(92017) == 1 && !(A2Towers & " +
+			(1 << atoi(charat(strnpcinfo(2), 2))) + ")";
+	end;
+}
+a2_fild01,150,300,4	duplicate(SunTower)	Broken Tower#st0	1_JOURNEY_STONE_D
+a2_fild01,180,300,4	duplicate(SunTower)	Broken Tower#st1	1_JOURNEY_STONE_D
+a2_fild01,215,268,4	duplicate(SunTower)	Broken Tower#st2	1_JOURNEY_STONE_D
+
+// The scrap heaps, for Stolen Plates. The number after #sh is the bit in A2Heaps.
+-	script	ScrapHeap	-1,{
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	if (checkquest(92018) != 1 || A2Heaps & 1 << .@k) {
+		dispbottom "Brass, mostly bent. Somebody's sorted it by how loud it is when you kick it.", 0xFFD27F;
+		end;
+	}
+	progressbar "FFD27F", 3;
+	A2Heaps |= 1 << .@k;
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	callfunc "F_FlatsJump", .@x, .@y, 31175, 2, getcharid(3);
+	callfunc "F_FlatsJump", .@x, .@y, 31176, 1, getcharid(3);
+	mes "[Mirror Plate]";
+	mes "A brass plate, right at the bottom. The letters are cut deep, and there's still sand in them:";
+	mes "^0000FF" + $@SunPlate$[getvariableofnpc(.Found[.@k], "Archivist Nasrin")] + "^000000";
+	.@left$ = callfunc("F_PiecesLeft", 92018);
+	mes "^777777(" + (.@left$ != "" ? "Still to search: " + .@left$ + "." : "That's all four. Nasrin's at the " +
+		"gatehouse.") + " And you've got company.)^000000";
+	questinfo_refresh;
+	close;
+
+OnInit:
+	if (strnpcinfo(2) != "")
+		questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(92018) == 1 && !(A2Heaps & " +
+			(1 << atoi(charat(strnpcinfo(2), 2))) + ")";
+	end;
+}
+a2_fild01,222,272,4	duplicate(ScrapHeap)	Scrap Heap#sh0	4_BRICKPILE
+a2_fild01,270,285,4	duplicate(ScrapHeap)	Scrap Heap#sh1	4_BRICKPILE
+a2_fild01,300,285,4	duplicate(ScrapHeap)	Scrap Heap#sh2	4_BRICKPILE
+a2_fild01,330,270,4	duplicate(ScrapHeap)	Scrap Heap#sh3	4_BRICKPILE
+
+// The plate in the Haze: one of the five is real ($@SunTrue), and a wrong pick shuffles them.
+-	script	HazePlate	-1,{
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	if (checkquest(92019) != 1 || A2HazePlate) {
+		dispbottom "A brass plate, standing up in the sand. The letters swim when you look straight at them.", 0xFFD27F;
+		end;
+	}
+	if (.@k != $@SunTrue) {
+		getmapxy .@m$, .@x, .@y, BL_PC;
+		callfunc "F_FlatsJump", .@x, .@y, 31178, 1, getcharid(3);
+		donpcevent "HazePlate::OnShuffle";
+		dispbottom "Your hand goes straight through it. All around you, the plates change places.", 0xFFD27F;
+		end;
+	}
+	A2HazePlate = true;
+	mes "[Mirror Plate]";
+	mes "It's too hot to hold, but it's there. You copy it down:";
+	mes "^0000FF" + $@SunPlate$[4] + "^000000";
+	mes "^777777(Take it to Nasrin at the gatehouse.)^000000";
+	questinfo_refresh;
+	close;
+
+OnInit:
+	if (strnpcinfo(2) != "")
+		questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(92019) == 1 && !A2HazePlate";
+	end;
+
+OnShuffle:
+	$@SunTrue = ($@SunTrue + rand(1, 4)) % 5;
+	donpcevent "Flats::OnPlates";
+	end;
+}
+a2_fild01,120,140,4	duplicate(HazePlate)	Mirror Plate#sp0	4_BOARD3
+a2_fild01,139,199,4	duplicate(HazePlate)	Mirror Plate#sp1	4_BOARD3
+a2_fild01,163,165,4	duplicate(HazePlate)	Mirror Plate#sp2	4_BOARD3
+a2_fild01,189,142,4	duplicate(HazePlate)	Mirror Plate#sp3	4_BOARD3
+a2_fild01,211,177,4	duplicate(HazePlate)	Mirror Plate#sp4	4_BOARD3
+
+//===== Carrying the glass ===================================
+// F_GlassCarry: the attached player sets off with the north-west tower's glass (@glass). It breaks when anything takes
+// HP off them, and when they travel any way but on foot.
+function	script	F_GlassCarry	{
+	@glass = true;
+	@glassHp = Hp;
+	getmapxy .@map$, @glassX, @glassY, BL_PC;
+	addtimer 1000, "SunGlass::OnStep";
+	dispbottom "The glass is warm and very thin. Don't let anything hurt you on the way to the northwest tower.",
+		0xFFD27F;
+	return;
+}
+
+-	script	SunGlass	-1,{
+	end;
+
+OnStep:
+	if (!@glass)
+		end;
+	getmapxy .@map$, .@x, .@y, BL_PC;
+	if (.@map$ != "a2_fild01" || distance(.@x, .@y, @glassX, @glassY) > 25)
+		.@why$ = "It was never going to survive that. Walk it, next time.";
+	else if (Hp < @glassHp)
+		.@why$ = "The blow goes straight through it. Nasrin will pour another.";
+	if (.@why$ != "") {
+		@glass = false;
+		soundeffect "ice_crack.wav", 0;
+		dispbottom "The glass breaks! " + .@why$, 0xFFAA66;
+		questinfo_refresh;
+		end;
+	}
+	@glassHp = Hp;
+	@glassX = .@x;
+	@glassY = .@y;
+	addtimer 1000, "SunGlass::OnStep";
+	end;
+}
+
+a2_fild01,34,304,4	script	Mirror Tower#ss	1_JOURNEY_STONE_D,{
+	mes "[Mirror Tower]";
+	if (checkquest(92023) == 2) {
+		mes "It throws a band of light along the wall as straight as a ruler. Somewhere at the far end, a kobold's " +
+			"complaining about it.";
+		close;
+	}
+	if (!@glass) {
+		mes "The last tower that's still standing. The mirror's frame is empty, and the pin it turns on is as good " +
+			"as new.";
+		if (checkquest(92023) == 1)
+			mes "^777777(It needs the glass from Nasrin, at the gatehouse.)^000000";
+		close;
+	}
+	callfunc "F_SideDone", 92023, "#FlatsLegacy", 2, 100, "Mirror, Mirror";
+	@glass = false;
+	A2NorthTower = 3;
+	getitem 60606, 1;	// Sun Road Mirror
+	getexp 16000, 12000;
+	cloakoffnpcself "#sslight";
+	specialeffect2 EF_FLASHER;
+	mes "It drops into the frame with a click. The tower turns on its pin, all by itself, and stops. The light goes " +
+		"out along the wall like it's been waiting.";
+	mes "The old glass in the frame was only cracked. You could still ^0000FFhide behind it^000000.";
+	questinfo_refresh;
+	close;
+
+OnInit:
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(92023) == 1 && @glass";
+	end;
+}
+a2_fild01,34,304,0	script	#sslight	4_ENERGY_WHITE,{
+	end;
+}
+
+// Two caches for the map's corners, once per account (#FlatsCache has a bit for each). They're for whoever looks, so
+// nothing marks them. The north-west one only opens by the light of the tower next to it.
+a2_fild01,38,302,4	script	Mirrored Chest#sc0	4_TREASURE_BOX,{
+	if (#FlatsCache & 1) {
+		dispbottom "It's empty, and you can see your face in the bottom.", 0xFFD27F;
+		end;
+	}
+	if (checkquest(92023) != 2) {
+		dispbottom "There's no lock on it, only a round mirror in the lid. It seems to be waiting for some light.",
+			0xFFD27F;
+		end;
+	}
+	if (!checkweight(60023, 1)) {
+		dispbottom "You don't have room for what's in it.", 0xFFD27F;
+		end;
+	}
+	#FlatsCache |= 1;
+	getitem 60023, 1;	// Silver Key
+	dispbottom "The tower's light touches the lid, and it opens.", 0xFFD27F;
+	end;
+}
+a2_fild01,336,284,4	script	Dented Strongbox#sc1	4_TREASURE_BOX,{
+	if (#FlatsCache & 2) {
+		dispbottom "Somebody's been through it already. You remember them well.", 0xFFD27F;
+		end;
+	}
+	if (!checkweight(60022, 1, 60595, 5)) {
+		dispbottom "You don't have room for what's in it.", 0xFFD27F;
+		end;
+	}
+	#FlatsCache |= 2;
+	getitem 60022, 1;	// Bronze Key
+	getitem 60595, 5;	// Mirror Brass
+	dispbottom "The kobolds' savings. They've hidden it where the wall ends, and forgotten it.", 0xFFD27F;
+	end;
+}
+
+//===== The Deserter =========================================
+// Brakk's quest (92022): fetch his toolbox from the Scrapyard (A2Brakk 1), then give it back to him (2), or tell his
+// old crew where he is (3). It changes only Brakk: he leaves the lake, and trades at the Oasis or is gone.
+a2_fild01,292,46,4	script	Brakk#ss	1134,{
+	mes "[Brakk]";
+	switch (checkquest(92022)) {
+	case -1:
+		mes "Don't shout! Don't stab, either! Brakk's not with them anymore. Brakk ^0000FFresigned^000000. In the " +
+			"night. Very quietly.";
+		mes "Brakk wants to make things that work, and all they want is brass in a heap. But the toolbox is still up " +
+			"there, and they'll know Brakk's face. They won't know yours.";
+		mes "^777777(" + callfunc("F_PowerLine", 33, 38) + ")^000000";
+		next;
+		if (select("I'll get your toolbox:Not now") == 2)
+			close;
+		setquest 92022;
+		mes "[Brakk]";
+		mes "It's at the ^0000FFeast end of the Scrapyard^000000, under a red cloth. If anybody asks, you never met " +
+			"a kobold in your life.";
+		questinfo_refresh;
+		close;
+	case 1:
+		if (A2Brakk != 1) {
+			mes "East end of the Scrapyard. Red cloth. Brakk will be here, being a bush.";
+			close;
+		}
+		mes "Is that it? Is that the ^0000FFgood screwdriver^000000 rattling?";
+		next;
+		if (select("Give him the toolbox:Hold on to it") == 2)
+			close;
+		mes "[Brakk]";
+		callfunc "F_SideDone", 92022, "#FlatsLegacy", 4, 100, "The Deserter";
+		getitem 60605, 1;	// Tinker Goggles
+		A2Brakk = 2;
+		getexp 14000, 10000;
+		mes "It's all here! Even the little hammer! Take these. Brakk made them to look at small things with, and " +
+			"you're the biggest thing that's ever been nice to him.";
+		mes "Brakk's going to the ^0000FFMirage Oasis^000000, to open a stall. An honest one. Bring brass!";
+		break;
+	default:
+		mes "Brakk's packing.";
+	}
+	questinfo_refresh;
+	close2;
+	cloakonnpcself "Brakk#ss";
+	end;
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 30 && checkquest(92022) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(92022) == 1 && A2Brakk == 1";
+	end;
+}
+
+a2_fild01,330,284,4	script	Toolbox#ss	4_WOODBOX,{
+	if (checkquest(92022) != 1 || A2Brakk) {
+		dispbottom "A box under a red cloth. Whoever packed it wrapped every tool separately.", 0xFFD27F;
+		end;
+	}
+	progressbar "FFD27F", 3;
+	A2Brakk = 1;
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	callfunc "F_FlatsJump", .@x, .@y, 31175, 3, getcharid(3);
+	dispbottom "You've got Brakk's toolbox. The Scrappers have noticed. Take it back to him, or ask their boss what " +
+		"it's worth.", 0xFFD27F;
+	questinfo_refresh;
+	end;
+
+OnInit:
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(92022) == 1 && !A2Brakk";
+	end;
+}
+
+a2_fild01,306,279,4	script	Crew Boss Rivet#ss	1133,{
+	mes "[Crew Boss Rivet]";
+	switch (A2Brakk) {
+	case 1:
+		mes "That's Brakk's box. Brakk's box doesn't walk. You walked it. So you know where Brakk is, and Rivet pays " +
+			"for knowing.";
+		next;
+		if (select("He's by the lake in the southeast:I found it like this") == 2) {
+			mes "[Crew Boss Rivet]";
+			mes "Hm. Hmmm. Rivet's going to stand here and look at you until you've left.";
+			close;
+		}
+		mes "[Crew Boss Rivet]";
+		callfunc "F_SideDone", 92022, "#FlatsLegacy", 4, 100, "The Deserter";
+		getitem 60607, 1;	// Costume Kobold Ears
+		A2Brakk = 3;
+		Zeny += 40000;
+		getexp 14000, 10000;
+		mes "By the ^0000FFlake^000000! In the ^0000FFwater^000000! Ha! Nobody looks in the water!";
+		mes "Here. That's his share, he won't be needing it. And wear these when you come by. The new ones hit " +
+			"anything without ears.";
+		mes "^777777(They'll still hit you. But you'll look the part.)^000000";
+		questinfo_refresh;
+		close;
+	case 2:
+		mes "Brakk's gone. Took his box, left his brass. Who leaves ^0000FFbrass^000000? Rivet thinks about it at " +
+			"night.";
+		close;
+	case 3:
+		mes "Brakk's back! He's on the night shift now. And the day shift. He says hello. He didn't say it nicely.";
+		close;
+	default:
+		mes "You're not crew. You're not scrap, either. Rivet doesn't have a heap for you. Move along.";
+		close;
+	}
+
+OnInit:
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(92022) == 1 && A2Brakk == 1";
+	end;
+}
+
+// Brakk's stall at the Oasis, for those who gave him his toolbox: a Sun Coin for 10 Mirror Brass, .Most times a day
+// (A2BrakkSold on A2BrakkDay).
+a2_fild04,156,316,3	script	Brakk#oasis	1134,{
+	.@today = gettime(DT_YYYYMMDD);
+	.@left = A2BrakkDay == .@today ? .Most - A2BrakkSold : .Most;
+	mes "[Brakk]";
+	mes "Customer! Sit! There's no chair, but Brakk's drawn one!";
+	if (.@left <= 0) {
+		mes "Brakk's bought all the brass he can use today. Look at it. ^0000FFLook^000000 at it. Come back tomorrow.";
+		close;
+	}
+	mes "Brakk needs Mirror Brass. ^0000FF10 of it for a Sun Coin^000000, up to ^0000FF" + .@left + "^000000 more " +
+		"today. You have " + F_Have(60595) + ".";
+	next;
+	.@most = F_Have(60595) / 10;
+	.@most = min(.@most, .@left);
+	if (!.@most) {
+		mes "[Brakk]";
+		mes "The kobolds on the Flats have plenty. Don't say Brakk sent you.";
+		close;
+	}
+	for (.@i = 1; .@i <= .@most; .@i++)
+		.@menu$ += .@i * 10 + " Mirror Brass for " + .@i + " Sun Coin" + (.@i > 1 ? "s" : "") + ":";
+	.@n = select(.@menu$ + "Not now");
+	if (.@n > .@most)
+		close;
+	mes "[Brakk]";
+	if (!checkweight(60594, .@n)) {
+		mes "You're too full. Brakk knows about full. Put something down.";
+		close;
+	}
+	F_Take(60595, .@n * 10);
+	A2BrakkSold = .Most - .@left + .@n;
+	A2BrakkDay = .@today;
+	getitem 60594, .@n;	// Sun Coin
+	mes "Oh, that's good brass. That's going to be a ^0000FFkettle^000000.";
+	close;
+
+OnInit:
+	.Most = 3;
+	end;
+
+OnPCLoadMapEvent:
+	if (strcharinfo(3) == strnpcinfo(4) && A2Brakk != 2)
+		cloakonnpcself;
+	end;
+}
+
+//===== Caravan Master Odile =================================
+// She has the Wyrm Bounty (92024, once a day: A2WyrmDay is the last day it paid), knows where the Dune Wyrm last came
+// up ($@WyrmX, 0 while it's dead), and has a Wyrmtooth Spear made for whoever brings the teeth.
+a2_fild01,352,214,4	script	Caravan Master Odile#ss	4_F_DESERT,{
+	.@today = gettime(DT_YYYYMMDD);
+	mes "[Caravan Master Odile]";
+	if (checkquest(92024, HUNTING) == 2 && checkquest(92024) == 1) {
+		if (!checkweight(60594, 3)) {
+			mes "I've got your pay here, and you've got no hands free. Make some room.";
+			close;
+		}
+		completequest 92024;
+		A2WyrmDay = .@today;
+		getitem 60594, 3;	// Sun Coin
+		getexp 12000, 9000;
+		callfunc "F_AreaLegacy", "#FlatsLegacy", 8, 100, "Wyrm Bounty";
+		mes "I felt it go down from here. The camels felt it too, and they've started walking properly again. " +
+			"^0000FF3 Sun Coins^000000, as agreed.";
+		mes "There'll be another one. There always is. Come back tomorrow.";
+		questinfo_refresh;
+		close;
+	}
+	mes A2Brakk == 2 ? "There's a kobold at the Oasis selling kettles. I bought one. It whistles." : A2Brakk == 3 ?
+		"Somebody told the Scrapyard where that little deserter was hiding. I hear it paid well." : "This is as far " +
+		"as my caravans get without an argument. The sand's got something in it, and it likes the taste of camel.";
+	next;
+	.@open = checkquest(92024) == -1 || checkquest(92024) == 2 && A2WyrmDay != .@today;
+	switch (select(.@open ? "The Wyrm bounty" : "", "Where's the Dune Wyrm?", "Have a Wyrmtooth Spear made",
+		"Not now")) {
+	case 1:
+		mes "[Caravan Master Odile]";
+		mes "Kill the ^0000FFDune Wyrm^000000 and I'll pay ^0000FF3 Sun Coins^000000, once a day. When it's gone " +
+			"under, look at the ripple. It stops for a moment before it comes up, and that's your moment, too.";
+		mes "^777777(" + callfunc("F_PowerLine", 38, 42) + ")^000000";
+		next;
+		if (select("I'll do it:Not now") == 2)
+			close;
+		if (checkquest(92024) != -1)
+			erasequest 92024;
+		setquest 92024;
+		mes "[Caravan Master Odile]";
+		mes "Good. If you can't find it, ask me. I keep an ear to the ground. I mean that. It's how you do it.";
+		questinfo_refresh;
+		close;
+	case 2:
+		mes "[Caravan Master Odile]";
+		if (!$@WyrmX) {
+			mes "Nothing's moved down there since the last one died. Give it half an hour at the outside.";
+			close;
+		}
+		viewpoint 1, $@WyrmX, $@WyrmY, 299, 0xE8B060;
+		mes "It last came up around ^0000FF" + $@WyrmX + ", " + $@WyrmY + "^000000. I've marked it on your map. " +
+			"It'll have moved. It's a wyrm.";
+		close;
+	case 3:
+		setarray .@make, 61612;
+		setarray .@cost$, "60599 5 60595 20 60597 30";
+		if (callfunc("F_TradeFor", "Caravan Master Odile", .@make, .@cost$) < 0)
+			close;
+		callfunc "F_GetUnique", 61612;
+		mes "[Caravan Master Odile]";
+		mes "My wheelwright does the shafts. He says he's never made two of these that were the same. ^777777(It's " +
+			"unidentified: a Magnifier shows its bonuses.)^000000";
+		close;
+	}
+	close;
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 33 && (checkquest(92024) == -1 || checkquest(92024) == 2 && " +
+		"A2WyrmDay != gettime(DT_YYYYMMDD))";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(92024) == 1 && checkquest(92024, HUNTING) == 2";
+	end;
+}
