@@ -86,7 +86,8 @@ class CraftingTests(unittest.TestCase):
         self.assertEqual(salvage['masterworks'], list(range(67000, 67019)) + list(range(67100, 67138)))
 
     def test_render_should_read_the_artisans_item_rules_when_given_the_crafting_and_socket_scripts(self):
-        self.assertEqual(self.DATA['fixedPower'], [[61000, 62999], [66000, 66999], [60209, 60213], [60474, 60478]])
+        self.assertEqual(self.DATA['fixedPower'], [[61000, 62999], [66000, 66999], [60209, 60213], [60474, 60478],
+                                                   [60546, 60550]])
         self.assertEqual(self.DATA['corruptions'], [245, 256])
         self.assertEqual(self.DATA['uniques'], [61000, 61999])
         self.assertEqual(self.DATA['uniqueRolls']['61001'], [[4, 10], [22, 20], [1, 300]])

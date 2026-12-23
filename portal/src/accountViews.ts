@@ -60,8 +60,7 @@ function progressCard(progress: AccountProgress, database: Database, now: number
   const parts = [...acts,
     stars ? html`<li><strong><a href="/adventures">Ventures</a>:</strong> ${stars} of ${progress.starCount}
       stars, ${cleared} of ${progress.ventureCount} cleared.</li>` : "",
-    progress.waystones.bestTier ? html`<li><strong>Waystones:</strong> ${waystoneText(progress.waystones.bestTier,
-      progress.waystones.guardianKills, progress.waystones.hellKills)}.</li>
+    progress.waystones.bestTier ? html`<li><strong>Waystones:</strong> ${waystoneText(progress.waystones)}.</li>
       <li><strong>Fortune charges:</strong> ${fortuneCharges(progress.waystones.fortune, now)} of
       ${FORTUNE_MOST}${progress.waystones.fortune.saved ? ", saved for later" : ""}. <span class="muted">You gain
       ${FORTUNE_DAILY} a day. Each one doubles a Waystone chest's finds and adds a cache you choose: a weapon, armor, an

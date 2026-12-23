@@ -1718,19 +1718,19 @@ in depth; a few starting points:
 - The portal's character page (#123) draws the character as the select screen does and shows its stats and skill
   trees. Through web_request too, it raises stats and skills as the status and skill windows do (the custom skillup
   script command spends a skill point only where the skill tree allows) and resets them at the Job Master's price.
-- Waystones (npc/custom/waystones.txt, ENDGAME.md section 7): the Star Atlas in the Guild Hall opens a Waystone as a
-  run of the act instances' kind on one of twelve maps (Act 4's and Act 5's fields and dungeons, and six classic
-  dungeons from the Memory Rifts), for a character with Paragon who has beaten Act 5. A Waystone is one item per tier
-  (1 to 10, 6 to 10 once the account has killed the Dread guardian) whose random options hold its map and up to four
-  modifiers (more monsters, or monsters with more HP, attack, speed, FLEE, DEF or HIT, or a clock that pays for a fast
-  clear). Monsters are raised to level 98 + 4 per tier. A fifth objective, the Rift, fills a kill bar that calls the map's boss. The chest is Act 5's with EXP and finds
-  that grow with the tier and the modifiers, and usually a Waystone back; the map's own uniques drop three times as
-  often. The Atlas opens a plain Tier 1 for free and sells plain Waystones up to one tier past the account's best clear
-  for Marks. Elites and MVPs on Act 5's maps and the later Memory Rifts drop Tier 1 to 3 Waystones. The Atlas also
-  works Waystones with the shards, and with catalysts that bring monsters of a race or element with cards; a
-  Corruption Shard is final and may change the tier. The Atlas and the run's brief show each Waystone's recommended
-  attack and defense power (F_WayRec), from its tier and its Hardened, Armored, Savage and Hasty modifiers; advice
-  only.
+- Waystones (npc/custom/waystones.txt, ENDGAME.md section 7): the Star Atlas in the Guild Hall opens a Waystone as a run
+  of the act instances' kind on one of twelve maps (Act 4's and Act 5's fields and dungeons, and six classic dungeons
+  from the Memory Rifts), for a character with Paragon who has beaten Act 5. A Waystone is one item per tier (1 to 15, 6
+  to 10 once the account has killed the Dread guardian and 11 to 15 once it has killed the Hell guardian) whose random
+  options hold its map and up to four modifiers (more monsters, or monsters with more HP, attack, speed, FLEE, DEF or
+  HIT, or a clock that pays for a fast clear). Monsters are raised to level 98 + 4 per tier. A fifth objective, the
+  Rift, fills a kill bar that calls the map's boss. The chest is Act 5's with EXP and finds that grow with the tier and
+  the modifiers, and usually a Waystone back; the map's own uniques drop three times as often. The Atlas opens a plain
+  Tier 1 for free and sells plain Waystones up to one tier past the account's best clear for Marks. Elites and MVPs on
+  Act 5's maps and the later Memory Rifts drop Tier 1 to 3 Waystones. The Atlas also works Waystones with the shards,
+  and with catalysts that bring monsters of a race or element with cards; a Corruption Shard is final and may change the
+  tier. The Atlas and the run's brief show each Waystone's recommended attack and defense power (F_WayRec), from its
+  tier and its Hardened, Armored, Savage and Hasty modifiers; advice only.
 - Fortune (npc/custom/fortune.txt, ENDGAME.md section 9): the account gains six charges a day and banks up to 42.
   Each share of a Waystone chest uses one while any are left: twice the draws and finds, plus a cache the player picks
   (a top-tier weapon, armor piece or accessory with 3 or 4 bonuses, a charm, a card of the run's monsters, or rare
@@ -1749,6 +1749,12 @@ in depth; a few starting points:
   battle_attr_fix); and monsters near a player cast a bolt of their element (F_WayCast). The resistance counts as one
   more modifier in the chest's EXP. Empowered Ventures and the Labyrinth reach these tiers too; the resistance needs a
   run's list of monsters, so only the Labyrinth (picked again on each floor) and the Dragon's Hoard have it.
+- The Inferno band (npc/custom/waystones.txt, ENDGAME.md section 7): Waystone Tiers 11 to 15 (items 60546-60550,
+  monsters at level 142 to 158), opened by killing the Hell guardian. A run keeps the Hell traits and picks an
+  affliction (Withering, Cursed ground or Darkness, F_WayAfflict) and an MVP's skill for its elites to cast (F_WayCast).
+  Its kills' EXP floor and its chest's EXP follow Soulfall's levels, a full run gives Soulfall Tempering Stones, and
+  the map's own uniques drop five times as often. Its guardian, Pyrehowl, heats up until it explodes or is led over a
+  Frost Well (F_WayHeat), and earns the third Honor, Inferno's Heart.
 - Collections (npc/custom/collections.txt): an account-wide log of the uniques, set items and monster cards found,
   each logged the first time a character carries or wears it. Each new entry pays Marks (3 for a unique or set item,
   1 for a card, 15 more for a set's last piece), and the log gives every character on the account All stats +1 for

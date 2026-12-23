@@ -10,25 +10,25 @@ OnInit:
 	setarray $@WayMap$[1], "ws_heath", "ws_abbey", "ws_damned", "ws_cloud", "ws_rime", "ws_temple", "ws_church", "ws_payon", "ws_clock", "ws_pyramid", "ws_ship", "ws_geffen";
 	setarray $@WayName$[1], "Gallows Heath", "Ashen Cathedral", "Damned City", "Cloudbreak Ridge", "Rimeholt", "Allfather's Temple", "Glast Heim Churchyard", "Payon Cave", "Clock Tower", "Pyramid", "Sunken Ship", "Geffen Dungeon";
 	setarray $@WayCatOpt[1], 147, 151, 153, 154, 155, 156, 175, 239, 240, 241, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85;
-	setarray $@WayCatMob1, 1309, 31547, 2024, 1774, 31524, 1365, 1978, 2016, 1633, 1693;
+	setarray $@WayCatMob1, 31547, 2024, 1774, 31524, 1365, 1978, 2016, 1633, 1693, 1694;
 	setarray $@WayCatMob2, 1290, 31534, 31530, 1864, 1865, 1291, 1682, 31522, 31521, 1298;
 	setarray $@WayCatMob3, 1986, 31528, 31527, 1989, 1311, 1992, 1306, 1993, 31510, 1310;
-	setarray $@WayCatMob4, 31526, 1988, 2015, 31495, 31492, 1780, 1995, 1781, 1410, 1162;
-	setarray $@WayCatMob5, 1294, 31529, 1987, 1300, 1305, 1303, 1999, 1293, 1304, 31508;
-	setarray $@WayCatMob6, 31546, 31544, 31532, 31533, 31535, 31531, 1206, 1216, 1406, 31355;
-	setarray $@WayCatMob7, 1634, 1301, 1635, 31545, 1867, 1837, 1753, 1752, 1838, 1773;
-	setarray $@WayCatMob8, 1636, 1638, 1639, 1637, 1652, 1656, 1654, 1655, 1657, 1653;
+	setarray $@WayCatMob4, 31538, 31526, 1988, 2015, 31495, 31492, 1780, 1995, 1781, 1410;
+	setarray $@WayCatMob5, 31529, 1987, 1300, 1305, 1303, 1999, 1293, 1304, 31508, 31515;
+	setarray $@WayCatMob6, 31546, 31544, 31532, 31541, 31533, 31535, 31531, 1206, 1216, 1406;
+	setarray $@WayCatMob7, 31545, 1867, 1837, 1753, 1752, 1838, 1773, 31523, 1869, 1208;
+	setarray $@WayCatMob8, 1652, 1656, 1654, 1655, 1657, 1653, 1769, 1770, 1772, 1771;
 	setarray $@WayCatMob9, 1371, 31045, 31044, 31393, 31026;
 	setarray $@WayCatMob10, 1716, 1714, 1717, 2013, 1384, 1385, 2014, 31041, 31390, 31040;
 	setarray $@WayCatMob11, 1769, 1770, 1772, 1771, 1365, 1978, 1797, 1668, 1390, 1735;
-	setarray $@WayCatMob12, 1636, 31546, 31545, 31544, 31532, 31533, 31535, 31531, 31527, 2016;
-	setarray $@WayCatMob13, 1294, 31547, 1654, 2024, 1986, 1717, 1838, 31529, 1989, 31524;
-	setarray $@WayCatMob14, 1634, 1309, 1652, 1837, 1714, 1694, 1673, 31509, 31506, 1836;
-	setarray $@WayCatMob15, 1638, 1656, 1716, 1774, 1208, 1303, 1633, 31513, 1293, 31511;
-	setarray $@WayCatMob16, 1635, 1653, 31528, 31526, 1987, 1305, 1999, 1304, 1988, 2015;
-	setarray $@WayCatMob17, 1637, 1655, 1992, 1371, 31049, 31045, 31393, 31390, 31026, 1246;
-	setarray $@WayCatMob18, 1301, 1867, 1753, 1752, 1219, 1773, 1374, 1370, 1632, 1974;
-	setarray $@WayCatMob19, 1639, 1657, 1869, 1693, 31496, 31491, 31051, 1143, 1620, 31380;
+	setarray $@WayCatMob12, 31546, 31545, 31544, 31532, 31541, 31533, 31535, 31531, 31527, 2016;
+	setarray $@WayCatMob13, 31547, 1654, 2024, 1986, 1717, 1838, 31529, 1989, 31524, 1300;
+	setarray $@WayCatMob14, 1652, 1837, 1714, 1694, 1673, 31509, 31506, 31515, 1836, 1282;
+	setarray $@WayCatMob15, 1656, 1716, 1774, 1208, 1303, 1633, 31513, 1293, 31511, 31518;
+	setarray $@WayCatMob16, 1653, 31528, 31538, 31526, 1987, 1305, 1999, 1304, 1988, 2015;
+	setarray $@WayCatMob17, 1655, 1992, 1371, 31049, 31045, 31393, 31390, 31026, 1246;
+	setarray $@WayCatMob18, 1867, 1753, 1752, 1219, 1773, 1374, 1370, 1632, 1974, 1292;
+	setarray $@WayCatMob19, 1657, 1869, 1693, 31496, 31491, 31051, 1143, 1620, 31380, 31025;
 	setarray $@WayCatMob20, 1290, 31534, 31530, 1864, 1865, 31523, 1291, 1682, 31522, 31521;
 	end;
 }
@@ -44,6 +44,8 @@ function	script	F_WayMap	{
 		'HellBossId = 1373;	// Lord of the Dead
 		'BossX = 140;
 		'BossY = 220;
+		setarray 'WellX, 153, 130, 145, 142;
+		setarray 'WellY, 233, 233, 207, 231;
 		setarray 'Roam, 140, 203, 280, 248;
 		break;
 	case 2:	// Waystone: Ashen Cathedral
@@ -54,6 +56,8 @@ function	script	F_WayMap	{
 		'HellBossId = 1039;	// Baphomet
 		'BossX = 80;
 		'BossY = 141;
+		setarray 'WellX, 67, 93, 69, 91;
+		setarray 'WellY, 151, 151, 140, 140;
 		setarray 'Roam, 80, 80, 220, 174;
 		break;
 	case 3:	// Waystone: Damned City
@@ -64,6 +68,8 @@ function	script	F_WayMap	{
 		'HellBossId = 1630;	// White Lady
 		'BossX = 181;
 		'BossY = 218;
+		setarray 'WellX, 184, 184, 180, 180;
+		setarray 'WellY, 205, 231, 211, 225;
 		setarray 'Roam, 181, 148, 247, 218;
 		break;
 	case 4:	// Waystone: Cloudbreak Ridge
@@ -74,6 +80,8 @@ function	script	F_WayMap	{
 		'HellBossId = 1059;	// Mistress
 		'BossX = 153;
 		'BossY = 51;
+		setarray 'WellX, 140, 165, 140, 166;
+		setarray 'WellY, 64, 64, 44, 51;
 		setarray 'Roam, 153, 46, 291, 147;
 		break;
 	case 5:	// Waystone: Rimeholt
@@ -84,6 +92,8 @@ function	script	F_WayMap	{
 		'HellBossId = 1252;	// Hatii
 		'BossX = 147;
 		'BossY = 80;
+		setarray 'WellX, 160, 153, 146, 157;
+		setarray 'WellY, 89, 67, 93, 80;
 		setarray 'Roam, 131, 80, 168, 160;
 		break;
 	case 6:	// Waystone: Allfather's Temple
@@ -94,6 +104,8 @@ function	script	F_WayMap	{
 		'HellBossId = 1251;	// Stormy Knight
 		'BossX = 203;
 		'BossY = 132;
+		setarray 'WellX, 190, 216, 216, 197;
+		setarray 'WellY, 119, 145, 120, 145;
 		setarray 'Roam, 179, 132, 236, 272;
 		break;
 	case 7:	// Waystone: Glast Heim Churchyard
@@ -104,6 +116,8 @@ function	script	F_WayMap	{
 		'HellBossId = 1272;	// Dark Lord
 		'BossX = 110;
 		'BossY = 151;
+		setarray 'WellX, 97, 123, 123, 97;
+		setarray 'WellY, 138, 138, 164, 161;
 		setarray 'Roam, 110, 109, 221, 222;
 		break;
 	case 8:	// Waystone: Payon Cave
@@ -114,6 +128,8 @@ function	script	F_WayMap	{
 		'HellBossId = 1150;	// Moonlight Flower
 		'BossX = 71;
 		'BossY = 75;
+		setarray 'WellX, 58, 84, 84, 58;
+		setarray 'WellY, 88, 62, 88, 63;
 		setarray 'Roam, 71, 64, 161, 177;
 		break;
 	case 9:	// Waystone: Clock Tower
@@ -124,6 +140,8 @@ function	script	F_WayMap	{
 		'HellBossId = 1046;	// Doppelganger
 		'BossX = 125;
 		'BossY = 101;
+		setarray 'WellX, 120, 130, 130, 121;
+		setarray 'WellY, 88, 114, 91, 110;
 		setarray 'Roam, 83, 81, 129, 135;
 		break;
 	case 10:	// Waystone: Pyramid
@@ -134,6 +152,8 @@ function	script	F_WayMap	{
 		'HellBossId = 1038;	// Osiris
 		'BossX = 30;
 		'BossY = 63;
+		setarray 'WellX, 17, 17, 43, 43;
+		setarray 'WellY, 50, 76, 50, 76;
 		setarray 'Roam, 30, 61, 170, 187;
 		break;
 	case 11:	// Waystone: Sunken Ship
@@ -144,6 +164,8 @@ function	script	F_WayMap	{
 		'HellBossId = 1112;	// Drake
 		'BossX = 95;
 		'BossY = 25;
+		setarray 'WellX, 105, 108, 98, 106;
+		setarray 'WellY, 38, 24, 33, 31;
 		setarray 'Roam, 95, 25, 112, 56;
 		break;
 	case 12:	// Waystone: Geffen Dungeon
@@ -154,6 +176,8 @@ function	script	F_WayMap	{
 		'HellBossId = 1389;	// Dracula
 		'BossX = 83;
 		'BossY = 105;
+		setarray 'WellX, 70, 96, 70, 83;
+		setarray 'WellY, 92, 118, 117, 118;
 		setarray 'Roam, 83, 96, 223, 190;
 		break;
 	}

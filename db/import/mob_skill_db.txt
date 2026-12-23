@@ -1760,6 +1760,10 @@
 31549,Hellmaw@NPC_FIREBREATH,attack,654,5,700,1000,10000,no,target,always,0,,,,,,,
 31549,Hellmaw@NPC_HELLBURNING,attack,719,1,500,1500,15000,no,target,always,0,,,,,,,
 31549,Hellmaw@NPC_BLOODDRAIN,attack,199,3,500,0,10000,yes,target,always,0,,,,,,,
+// The Inferno guardian (npc/custom/waystones.txt). Its flame cross takes 1.5 seconds to cast, in time to step off it.
+31597,Pyrehowl@NPC_FLAMECROSS,attack,711,5,1500,1500,9000,no,self,always,0,,,,,,,
+31597,Pyrehowl@NPC_FIREATTACK,attack,186,5,1000,500,5000,no,target,always,0,,,,,,6,
+31597,Pyrehowl@NPC_BLEEDING,attack,660,3,800,0,8000,yes,target,always,0,,,,,,,
 // The Poring King's Feast (npc/custom/ventures.txt).
 31427,Gorging Drops@NPC_FIREATTACK,attack,186,1,500,0,5000,yes,target,always,0,,,,,,,
 31428,Gorging Poporing@NPC_POISONATTACK,attack,188,1,500,0,5000,yes,target,always,0,,,,,,,

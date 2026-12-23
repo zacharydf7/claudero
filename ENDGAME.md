@@ -404,6 +404,13 @@ without being expensive.
   (F_WayHell): the map's own, or for a map without one an official MVP of about the same level and HP
   (deploy/waystones.py, HELL_BOSSES). Bosses can't be elites, so they have no modifiers of their own. The Hell
   guardian comes next.
+- **Built (phase 3, #205): the Inferno band, tiers 11 to 15.** Opened by killing the Hell guardian, at level 142 to 158,
+  which is Soulfall's range. It keeps the Hell traits. F_WayInferno picks one of three afflictions for the run and one
+  of four MVP skills, which any elite near a player casts at the ground (F_WayCast), so a champion pack is an elite with
+  an MVP's skill and the pack it came in. Its ordinary monsters get 2.5 times the curve's HP and 1.9 times its ATK,
+  since third-class gear outgrows a curve drawn from the acts: the middle class kills one in about 1.4 seconds fresh and
+  1.1 invested at Tier 11, and 1.7 and 1.2 at Tier 15. Bosses stay on the curve. Ancient uniques aren't built, so the
+  band pays in Tempering Stones and the maps' own uniques instead. Its guardian is in section 8.
 - **Built (phase 1): Waystone crafting.** The Star Atlas works a Waystone from the bag, since no one can wear one and
   the Artisan works only worn gear. Awakening Shards (two for each tier), a Growth Shard and an Ascension Shard add
   the first, second, and third or fourth modifier; Turmoil rerolls the modifiers and Radiant their values. A catalyst
@@ -526,13 +533,20 @@ and always gives a Tier 5 Waystone, and each share records the kill for the acco
 that made it in #WayGuardianJob$ for the class Honors) and earns the first Honor. It drops its own card. Mythic
 chances and opening Hell come with phase 2.
 
-**Built (phase 2): the Hell guardian.** Hellmaw (on Beelzebub's sprite) is faced the same way with a Tier 10
-Waystone once the account has cleared Tier 10. It shares the Dread guardian's timeline with a different fight: its
-meteors take 3 seconds to cast, so the cast circle is the ground telegraph; it turns from Fire to Ghost at 75% and to
-Wind at 25% (the element phases above, none of them immune to anything); and at 50% it lights four Hellfire Braziers that cut the damage it takes to
-a tenth while any burns (the destructible totems above). Its kills are counted in #WayHellGuardian (classes in
-#WayHellGuardianJob$) and earn the second Honor, Hell's Ward. It drops its own card. Opening the next band waits for
-the Inferno tiers.
+**Built (phase 2): the Hell guardian.** Hellmaw (on Beelzebub's sprite) is faced the same way with a Tier 10 Waystone
+once the account has cleared Tier 10. It shares the Dread guardian's timeline with a different fight: its meteors take 3
+seconds to cast, so the cast circle is the ground telegraph; it turns from Fire to Ghost at 75% and to Wind at 25% (the
+element phases above, none of them immune to anything); and at 50% it lights four Hellfire Braziers that cut the damage
+it takes to a tenth while any burns (the destructible totems above). Its kills are counted in #WayHellGuardian (classes
+in
+#WayHellGuardianJob$) and earn the second Honor, Hell's Ward. It drops its own card, and its death opens the
+Inferno band.
+
+**Built (phase 3, #205): the Inferno guardian.** Pyrehowl (on Muspellskoll's sprite) answers a Tier 15 Waystone. The
+fight is about where it stands: its heat explodes every 20 seconds, then every 10, unless a player leads it over one of
+four Frost Wells, which also opens it to double damage for 6 seconds (F_WayHeat). At half its HP two of the wells dry
+up. The explosion takes 40% of a player's HP and warns first, so missing a well hurts but never kills on its own. Kills
+are counted in #WayInfernoGuardian and earn the third Honor, Inferno's Heart. It drops its own card.
 
 **What to avoid,** as the brief says: unavoidable instant kills, long invulnerable phases, permanent crowd control,
 and anything only a party can do. A fight should be doable solo with the right build and the recommended power.

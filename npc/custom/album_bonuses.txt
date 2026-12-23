@@ -1049,6 +1049,7 @@ OnInit:
 	callsub S_Card, 63276, 100, 2, 4, 6, 8, 10, 8, 1, 2, 3, 4, 5, 30, 1, 2, 3, 4, 5;	// Condemned Pair Card
 	callsub S_Card, 63277, 13, 3, 6, 9, 12, 15, 48, 2, 3, 4, 5, 6;	// Condemned Butcher Card
 	callsub S_Card, 63278, 8, 2, 3, 4, 5, 6, 6, 1, 2, 3, 3, 3, 104, 2, 3, 4, 5, 6, 100, 2, 3, 4, 5, 6;	// The False Chooser Card
+	callsub S_Card, 63279, 14, 1, 2, 3, 4, 5, 16, 1, 2, 3, 4, 5, 102, 2, 4, 6, 8, 10;	// Pyrehowl Card
 	callsub S_Card, 63786, 8, 2, 3, 4, 5, 6, 2, 1, 2, 2, 2, 2;	// Withered Willow Card
 	callsub S_Card, 63787, 83, 4, 7, 11, 14, 18, 7, 30, 60, 90, 120, 150;	// Lost Woodsman Card
 	callsub S_Card, 63788, 13, 2, 4, 6, 8, 10, 143, 150, 300, 450, 600, 750;	// Grave Spore Card

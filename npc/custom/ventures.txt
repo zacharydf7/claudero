@@ -11,8 +11,8 @@
 //= - Records: each account's clears ("#Ven<venture>Clears"), best Normal time ("#Ven<venture>Best", in seconds) and
 //=   best Empowered tier ("#Ven<venture>Emp"), a gift and one of the Venture's uniques on its first clear, and another
 //=   unique on its first full Empowered clear.
-//= - Empowered: a character who could open Waystones can run a Venture at a Waystone tier of the Dread band
-//=   ('WayTier, 1 to 5, up to one past the account's best Waystone clear). Its monsters are raised to the tier
+//= - Empowered: a character who could open Waystones can run a Venture at a Waystone tier
+//=   ('WayTier, 1 to 15, up to one past the account's best Waystone clear). Its monsters are raised to the tier
 //=   (F_WayScale in waystones.txt), its chest is Act 5's with a Waystone's extras, and each Venture adds a twist of its
 //=   own.
 //= - Stars ("#Ven<venture>Stars", a bit each): five per Venture, each earned once for 300 Legacy XP. The first is the

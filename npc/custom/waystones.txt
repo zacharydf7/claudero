@@ -4,7 +4,7 @@
 //= Paragon (paragon.txt) and has beaten Act 5, or whose account has opened the Atlas's Waystones before (#WayOpen).
 //= The runs use the act instances' framework (instances.txt). The Rift objective (F_DeepRift) is here, and the act
 //= runs use it too.
-//= - A Waystone ($@WayItem, one item for each tier from 1 to 10) holds its map and up to four modifiers in its random
+//= - A Waystone ($@WayItem, one item for each tier from 1 to 15) holds its map and up to four modifiers in its random
 //=   options: option $@WayMapOpt - 1 + <map> for the map (value 1), then $@WayModOpt + <modifier> with its value. They
 //=   are armor that no job can wear, so the client shows the options, whose text is in the client's
 //=   addrandomoptionnametable.lub. A catalyst takes a modifier's slot: option $@WayCatOpt[<catalyst>] (value 1). A
@@ -14,7 +14,9 @@
 //= - Once the account has cleared Tier 5, a Tier 5 Waystone can call the Dread guardian in place of the run's
 //=   objective (F_WayGuardian). Its kill earns the first Honor (honors.txt) and opens the Hell band, Tiers 6 to 10
 //=   (F_WayMax). In a Hell run an MVP rules the map (F_WayHell). Once the account has cleared Tier 10, a Tier 10
-//=   Waystone can call the Hell guardian the same way, and its kill earns the second Honor.
+//=   Waystone can call the Hell guardian the same way, and its kill earns the second Honor and opens the Inferno band,
+//=   Tiers 11 to 15, whose runs add an affliction and elites that cast an MVP's skill (F_WayInferno). Its own guardian
+//=   answers a Tier 15 Waystone, for the third Honor.
 //= - The Atlas uses up a Waystone for each run. It always opens a plain Tier 1 for free, and sells a plain Waystone
 //=   of any tier up to one past the account's best clear (#WayBest) for Marks.
 //= - A run's monsters are raised to level 98 + 4 per tier, with the HIT and FLEE of a typical monster of that level
@@ -33,7 +35,8 @@
 	end;
 
 OnInit:
-	setarray $@WayItem[1], 60209, 60210, 60211, 60212, 60213, 60474, 60475, 60476, 60477, 60478;
+	setarray $@WayItem[1], 60209, 60210, 60211, 60212, 60213, 60474, 60475, 60476, 60477, 60478, 60546, 60547,
+		60548, 60549, 60550;
 	$@WayMapOpt = 127;
 	$@WayModOpt = 139;
 	// The modifiers, in option order: Swarming, Hardened, Savage, Hasty, Evasive, Armored, Accurate and Timed, with the
@@ -42,28 +45,52 @@ OnInit:
 	setarray $@WayModLow,  20, 20, 15, 10, 15, 20, 15, 10;
 	setarray $@WayModHigh, 50, 60, 40, 25, 40, 50, 40, 15;
 	$@WayPrice = 10;	// Marks per tier for a plain Waystone
-	// The band guardians (F_WayGuardian), from band 1: each band's name, its guardian, what the guardian raises, and the
-	// account variable that counts its kills (its classes go in the same name with "Job$" added) for the Honors, then
+	// The band guardians (F_WayGuardian), from band 1: each band's name, its guardian, what the guardian raises (0 for
+	// Pyrehowl, which has Frost Wells around it from the start and boils two of them dry instead), and the account
+	// variable that counts its kills (its classes go in the same name with "Job$" added) for the Honors, then
 	// its brief's advice, what it shouts at 75%, 50% and 25% of its HP, and the announcement when it raises its objects
 	// (%s is its name).
-	setarray $@WayGuardBand$[1], "Dread", "Hell";
-	setarray $@WayGuardian[1], 31424, 31549;	// Dreadmare, Hellmaw
-	setarray $@WayShard[1], 31425, 31550;	// Dread Shards, Hellfire Braziers
-	setarray $@WayGuardVar$[1], "#WayGuardian", "#WayHellGuardian";
+	setarray $@WayGuardBand$[1], "Dread", "Hell", "Inferno";
+	setarray $@WayGuardian[1], 31424, 31549, 31597;	// Dreadmare, Hellmaw, Pyrehowl
+	setarray $@WayShard[1], 31425, 31550, 0;	// Dread Shards, Hellfire Braziers
+	setarray $@WayGuardVar$[1], "#WayGuardian", "#WayHellGuardian", "#WayInfernoGuardian";
 	setarray $@WayGuardBrief$[1], "At half health it raises Dread Shards that mend it, so break them.",
 		"It changes its element as it weakens, and at half health it lights Hellfire Braziers that shield it, so put " +
-		"them out. When its meteors mark the ground, step out of the circle before they fall.";
-	setarray $@WayGuardShout75$[1], "Sleep, and dream of me.", "My flesh burns away. I remain!";
-	setarray $@WayGuardShout50$[1], "The dread holds me together!", "Burn for me, braziers!";
-	setarray $@WayGuardShout25$[1], "Wake up, then. Wake up screaming!", "Feel the firestorm!";
+		"them out. When its meteors mark the ground, step out of the circle before they fall.",
+		"It gets hotter as it fights, and explodes when it can't hold the heat in. Lead it over a Frost Well to put " +
+		"it out, and it takes twice the damage for 6 seconds. A used well needs 30 seconds to fill again.";
+	setarray $@WayGuardShout75$[1], "Sleep, and dream of me.", "My flesh burns away. I remain!", "Hotter. HOTTER!";
+	setarray $@WayGuardShout50$[1], "The dread holds me together!", "Burn for me, braziers!",
+		"Your water is steam to me!";
+	setarray $@WayGuardShout25$[1], "Wake up, then. Wake up screaming!", "Feel the firestorm!",
+		"Then we all burn together!";
 	setarray $@WayGuardRaise$[1], "Dread Shards are mending %s! Break them!",
-		"Hellfire Braziers are shielding %s! Put them out!";
+		"Hellfire Braziers are shielding %s! Put them out!", "%s has boiled two of the Frost Wells dry!";
 	// The Hell band (Tiers 6 to 10): the percent of its monsters that come as elites with three modifiers, the percent
 	// chance each player is cast at every 2 seconds (F_WayCast), and the elements a third of a run's kinds of monster
 	// resist by half (F_WayResist).
 	$@WayHellElite = 10;
 	$@WayHellCast = 25;
 	setarray $@WayHellEle, Ele_Fire, Ele_Water, Ele_Wind, Ele_Earth;
+	// The Inferno band (Tiers 11 to 15): what each affliction does (F_WayAfflict), from 1; the skill its elites cast,
+	// and the MVP known for it (F_WayInferno); the chest's EXP at each tier, about a third of a level at the run's; and
+	// the Soulfall Tempering Stones in the chest, by tier.
+	setarray $@WayAfflict$[1], "Withering: HP and SP don't recover on their own, and healing does 40% less, except " +
+		"from items that heal a percentage.",
+		"Cursed ground: every 8 seconds the ground under each player turns foul and takes 6% of their HP every 2 " +
+		"seconds, until they step off it.",
+		"Darkness: the memory is dark, and every 14 seconds it blinds everyone for 5. Being immune to Blind helps.";
+	setarray $@WayChampSkill$, "WZ_STORMGUST", "WZ_METEOR", "WZ_VERMILION", "WZ_HEAVENDRIVE";
+	setarray $@WayChampCast, -3, -4, -3, 1;	// seconds that take each skill's cast to 2 or 3
+	setarray $@WayChampText$, "Storm Gust, like Stormy Knight", "Meteor Storm, like Dark Lord",
+		"Lord of Vermilion, like Baphomet", "Heaven's Drive, like Maya";
+	setarray $@WayInfernoExp[11], 9000000, 12000000, 16000000, 22000000, 30000000;
+	setarray $@WayInfernoStones[11], 3, 4, 5, 6, 7;
+	// Third-class gear outgrows the power curve, which comes from the acts' monsters, so an Inferno run's monsters get
+	// this percent of its HP and ATK (F_WayScale). Bosses stay on it, since theirs start far higher, and so does MATK,
+	// since elites cast MVP skills with theirs.
+	$@WayInfernoHp = 250;
+	$@WayInfernoAtk = 190;
 	end;
 }
 
@@ -195,10 +222,10 @@ function	script	F_WayBossText	{
 	return;
 }
 
-// F_WayHell: in a Hell run (Tiers 6 to 10) from the Star Atlas, an MVP rules the map ('HellBossId, F_WayMap): the
-// map's own when it has one, else an official MVP of about the same strength (ENDGAME.md, section 7). The guide calls
-// it before its brief, since the Atlas sets the run's tier after F_WaySetup. A band guardian sets its own boss when its
-// run starts, and an Empowered Venture keeps its own.
+// F_WayHell: in a Hell or Inferno run (Tiers 6 to 15) from the Star Atlas, an MVP rules the map ('HellBossId,
+// F_WayMap): the map's own when it has one, else an official MVP of about the same strength (ENDGAME.md, section 7).
+// The guide calls it before its brief, since the Atlas sets the run's tier after F_WaySetup. A band guardian sets its
+// own boss when its run starts, and an Empowered Venture keeps its own.
 function	script	F_WayHell	{
 	if ('WayTier > 5 && !'Venture && 'BossId != 'HellBossId) {
 		'BossId = 'HellBossId;
@@ -212,10 +239,18 @@ function	script	F_WayLevel	{
 	return 98 + 4 * getarg(0);
 }
 
-// callfunc("F_WayMax"): the highest tier the attached player's account can open: the Dread band's Tier 5, or the Hell
-// band's Tier 10 once it has beaten the Dread guardian (#WayGuardian).
+// callfunc("F_WayPower", <tier>): the power the Atlas's menus show for a tier, the higher of the two F_WayRec
+// recommends for a Waystone without modifiers.
+function	script	F_WayPower	{
+	.@raw = $@PowerCurve[callfunc("F_WayLevel", getarg(0))];
+	return callfunc("F_PowerOnCurve", getarg(0) > 10 ? .@raw * $@WayInfernoHp / 100 : .@raw);
+}
+
+// callfunc("F_WayMax"): the highest tier the attached player's account can open: the Dread band's Tier 5, the Hell
+// band's Tier 10 once it has beaten the Dread guardian (#WayGuardian), or the Inferno band's Tier 15 once it has beaten
+// the Hell guardian (#WayHellGuardian).
 function	script	F_WayMax	{
-	return #WayGuardian ? 10 : 5;
+	return #WayHellGuardian ? 15 : (#WayGuardian ? 10 : 5);
 }
 
 // callfunc("F_WayTierMenu"): a menu of the tiers the account can take, up to one past its best Waystone (#WayBest),
@@ -224,7 +259,7 @@ function	script	F_WayTierMenu	{
 	.@top = min(#WayBest + 1, callfunc("F_WayMax"));
 	for (.@t = 1; .@t <= .@top; .@t++)
 		.@menu$ += "Tier " + .@t + " - monsters at level " + callfunc("F_WayLevel", .@t) + ", power " +
-			callfunc("F_RecPower", callfunc("F_WayLevel", .@t), callfunc("F_WayLevel", .@t)) + ":";
+			callfunc("F_WayPower", .@t) + ":";
 	.@tier = select(.@menu$ + "Never mind");
 	return .@tier > .@top ? 0 : .@tier;
 }
@@ -269,8 +304,11 @@ function	script	F_WayStart	{
 	}
 	if ('WayTier > 5)
 		callfunc "F_WayResist";
+	if ('WayTier > 10)
+		callfunc "F_WayInferno";
 	// Hell's resistance pays as one more modifier would (ENDGAME.md's immunity rule).
-	'RewardExp = 500000 * ('WayTier + 1) * (10 + 'WayMods + ('WayResist > 0)) / 10;
+	'RewardExp = 'WayTier > 10 ? $@WayInfernoExp['WayTier] : 500000 * ('WayTier + 1);
+	'RewardExp = 'RewardExp * (10 + 'WayMods + ('WayResist > 0)) / 10;
 	'RewardJobExp = 'RewardExp * 7 / 10;
 	'RewardZeny = 60000 + 20000 * 'WayTier;
 	if ('Venture) {
@@ -308,7 +346,7 @@ function	script	F_WayScale	{
 			setunitdata .@gid, UMOB_RESISTELE, 'WayResist;
 			setunitdata .@gid, UMOB_RESISTRATE, 50;
 		}
-		.@lv = cap_value(.@u[UMOB_LEVEL], 1, 150);
+		.@lv = cap_value(.@u[UMOB_LEVEL], 1, .@to);
 		.@ele = .@u[UMOB_ELETYPE];
 		.@cap = 1;
 		if (.@ele == Ele_Poison)
@@ -332,13 +370,18 @@ function	script	F_WayScale	{
 		}
 		.@atk = .@atk * (100 + 'WayAtk) / 100 * getarg(1, 100) / 100;
 		.@hp = max(1, .@hp * (100 + 'WayHp) / 100);
+		.@swing = .@atk;
+		if ('WayTier > 10 && (.@u[UMOB_MODE] & $@BossModes) != $@BossModes) {
+			.@hp = .@hp * $@WayInfernoHp / 100;
+			.@swing = .@atk * $@WayInfernoAtk / 100;
+		}
 		setunitdata .@gid, UMOB_MAXHP, .@hp;
 		setunitdata .@gid, UMOB_HP, .@hp;
 		// A monster also deals its STR plus its level at spawn, a part that never changes afterward, so its weapon ATK
 		// takes that part's share of the raise too.
 		.@base = .@u[UMOB_STR] + .@u[UMOB_LEVEL];
-		setunitdata .@gid, UMOB_ATKMIN, cap_value((.@base + .@u[UMOB_ATKMIN]) * .@atk / 100 - .@base, 0, 65535);
-		setunitdata .@gid, UMOB_ATKMAX, cap_value((.@base + .@u[UMOB_ATKMAX]) * .@atk / 100 - .@base, 0, 65535);
+		setunitdata .@gid, UMOB_ATKMIN, cap_value((.@base + .@u[UMOB_ATKMIN]) * .@swing / 100 - .@base, 0, 65535);
+		setunitdata .@gid, UMOB_ATKMAX, cap_value((.@base + .@u[UMOB_ATKMAX]) * .@swing / 100 - .@base, 0, 65535);
 		setunitdata .@gid, UMOB_MATKMIN, min(65535, .@u[UMOB_MATKMIN] * .@atk / 100);
 		setunitdata .@gid, UMOB_MATKMAX, min(65535, .@u[UMOB_MATKMAX] * .@atk / 100);
 		setunitdata .@gid, UMOB_HIT, .@hit * (100 + 'WayHit) / 100;
@@ -378,43 +421,136 @@ function	script	F_WayResist	{
 	return;
 }
 
-// F_WayLocked <tier>, "<speaker>": refuses a Hell Waystone, in a dialog headed by <speaker>, to an account that hasn't
-// beaten the Dread guardian (F_WayMax). The Star Atlas and the Ventures' entrances use it.
+// F_WayInferno: picks an Inferno run's affliction ('WayAfflict, F_WayAfflict) and the skill its elites cast ('WayChamp,
+// F_WayCast) as it starts, and announces both.
+function	script	F_WayInferno	{
+	'WayAfflict = rand(1, 3);
+	'WayChamp = rand(getarraysize($@WayChampSkill$));
+	instance_announce 0, "Inferno. " + $@WayAfflict$['WayAfflict], bc_map, "0xFF6666";
+	instance_announce 0, "Inferno. The elites here cast " + $@WayChampText$['WayChamp] + ". Watch the ground.", bc_map,
+		"0xFF6666";
+	return;
+}
+
+// F_WayAfflict: an Inferno run's affliction, every 2 seconds (F_WayCast):
+// - 1, Withering: Critical Wound's cut to healing and no natural recovery, renewed before they run out.
+// - 2, Cursed ground: every 8 seconds a patch ('CurseX, 'CurseY) moves under each player, and from the next tick on it
+//   takes 6% of the HP of anyone within 2 cells. The patches are drawn by copies of WayGround ('CurseNpc$).
+// - 3, Darkness: the dark mapflag, and Blind for 5 seconds of every 14.
+// The Labyrinth changes maps with its floors, so the flag and the copies are made again on a new one.
+function	script	F_WayAfflict	{
+	.@map$ = instance_mapname('Map$);
+	.@n = getmapunits(BL_PC, .@map$, .@aid);
+	'AfflictTick++;
+	switch ('WayAfflict) {
+	case 1:
+		for (.@i = 0; .@i < .@n; .@i++) {
+			if (isdead(.@aid[.@i]))
+				continue;
+			sc_start SC_CRITICALWOUND, 5000, 2, 10000, SCSTART_NOAVOID | SCSTART_NOTICKDEF | SCSTART_NORATEDEF,
+				.@aid[.@i];
+			bonus_script "{ bonus bNoRegen,1; bonus bNoRegen,2; }", 5, BSF_REM_ON_DEAD | BSF_REM_ON_LOGOUT |
+				BSF_FORCE_REPLACE, 0, -1, convertpcinfo(.@aid[.@i], CPC_CHAR);
+		}
+		break;
+	case 2:
+		if ('CurseMap$ != .@map$) {
+			'CurseMap$ = .@map$;
+			deletearray 'CurseNpc$;
+			'Curses = 0;
+		}
+		if ('AfflictTick % 4 == 1) {
+			'Curses = 0;
+			for (.@i = 0; .@i < .@n; .@i++) {
+				if (isdead(.@aid[.@i]))
+					continue;
+				getmapxy(.@m$, .@x, .@y, BL_PC, .@aid[.@i]);
+				if ('CurseNpc$['Curses] == "")
+					'CurseNpc$['Curses] = duplicate("WayGround", .@map$, .@x, .@y, "#wg" + .@map$ + 'Curses);
+				else
+					movenpc 'CurseNpc$['Curses], .@x, .@y;
+				specialeffect EF_EL_CURSED_SOIL, AREA, 'CurseNpc$['Curses];
+				'CurseX['Curses] = .@x;
+				'CurseY['Curses] = .@y;
+				'Curses++;
+			}
+			break;
+		}
+		for (.@k = 0; .@k < 'Curses; .@k++)
+			specialeffect EF_EL_CURSED_SOIL, AREA, 'CurseNpc$[.@k];
+		for (.@i = 0; .@i < .@n; .@i++) {
+			getmapxy(.@m$, .@x, .@y, BL_PC, .@aid[.@i]);
+			for (.@k = 0; .@k < 'Curses; .@k++) {
+				if (distance(.@x, .@y, 'CurseX[.@k], 'CurseY[.@k]) > 2 || isdead(.@aid[.@i]))
+					continue;
+				attachrid .@aid[.@i];
+				percentheal -6, 0;
+				detachrid;
+				break;
+			}
+		}
+		break;
+	case 3:
+		if (!getmapflag(.@map$, mf_dark))
+			setmapflag .@map$, mf_dark;
+		if ('AfflictTick % 7 == 0)
+			for (.@i = 0; .@i < .@n; .@i++)
+				if (!isdead(.@aid[.@i]))
+					sc_start SC_BLIND, 5000, 0, 10000, SCSTART_NOTICKDEF | SCSTART_NORATEDEF, .@aid[.@i];
+		break;
+	}
+	return;
+}
+
+// F_WayLocked <tier>, "<speaker>": refuses a Waystone of a band the account hasn't opened (F_WayMax), in a dialog
+// headed by <speaker>. The Star Atlas and the Ventures' entrances use it.
 function	script	F_WayLocked	{
 	if (getarg(0) <= callfunc("F_WayMax"))
 		return;
 	mes "[" + getarg(1) + "]";
-	mes "A Hell Waystone won't open for your account yet. Beat the Dread guardian first: a Tier 5 Waystone calls it " +
-		"once you've cleared Tier 5.";
+	.@g = getarg(0) > 10 ? 2 : 1;
+	mes (.@g == 2 ? "An Inferno" : "A Hell") + " Waystone won't open for your account yet. Beat the " +
+		$@WayGuardBand$[.@g] + " guardian first: a Tier " + 5 * .@g + " Waystone calls it once you've cleared Tier " +
+		5 * .@g + ".";
 	close;
 }
 
-// F_WayCast: Hell's monsters cast (ENDGAME.md, section 7). Every 2 seconds (the guide's tick), for each player in
-// the run, one time in four ($@WayHellCast) a monster within 9 cells casts a bolt of its element at them, Soul Strike
-// for the elements without one, at a level that grows with the tier. Players' summons and monsters that can't attack
-// (an objective's totems) don't cast.
+// F_WayCast: Hell's monsters cast (ENDGAME.md, section 7). Every 2 seconds (the guide's tick), for each player in the
+// run, one time in four ($@WayHellCast) a monster within 9 cells casts a bolt of its element at them, Soul Strike for
+// the elements without one, at a level that grows with the tier. In an Inferno run, an elite among them casts the run's
+// MVP skill ('WayChamp) where the player stands, just as often: a cast of 2 to 3 seconds, which hits don't interrupt.
+// Players' summons and monsters that can't attack (an objective's totems) don't cast.
 function	script	F_WayCast	{
 	.@map$ = instance_mapname('Map$);
-	.@lv = 'WayTier - 3;
+	if ('WayAfflict)
+		callfunc "F_WayAfflict";
+	.@lv = min(10, 'WayTier - 3);
 	.@n = getmapunits(BL_PC, .@map$, .@pcs);
 	for (.@p = 0; .@p < .@n; .@p++) {
-		if (rand(100) >= $@WayHellCast)
+		.@bolt = rand(100) < $@WayHellCast;
+		.@champ = 'WayTier > 10 && rand(100) < $@WayHellCast;
+		if (!.@bolt && !.@champ)
 			continue;
 		if (getmapxy(.@m$, .@x, .@y, BL_PC, rid2name(.@pcs[.@p])) != 0)
 			continue;
 		.@a = getareaunits(BL_MOB, .@map$, .@x - 9, .@y - 9, .@x + 9, .@y + 9, .@mobs);
-		.@k = 0;
+		.@k = .@e = 0;
 		for (.@i = 0; .@i < .@a; .@i++) {
 			getunitdata .@mobs[.@i], .@u;
 			.@master = .@u[UMOB_MASTERAID];
 			if (.@u[UMOB_HP] > 0 && .@u[UMOB_MODE] & MD_CANATTACK) {
+				if (.@u[UMOB_ELITE] == 1)
+					.@elite[.@e++] = .@mobs[.@i];
 				if (!.@master)
 					.@can[.@k++] = .@mobs[.@i];
 				else if (getunittype(.@master) != BL_PC)
 					.@can[.@k++] = .@mobs[.@i];
 			}
 		}
-		if (!.@k)
+		if (.@champ && .@e)
+			unitskillusepos .@elite[rand(.@e)], $@WayChampSkill$['WayChamp], 5, .@x, .@y,
+				$@WayChampCast['WayChamp], false;
+		if (!.@bolt || !.@k)
 			continue;
 		.@gid = .@can[rand(.@k)];
 		getunitdata .@gid, .@u;
@@ -446,6 +582,11 @@ function	script	F_WayBrief	{
 		if ('WayResist)
 			mes "A third of the monster kinds take half damage from " + $@BestElement$['WayResist] + ".";
 	}
+	if ('WayAfflict)
+		mes "^CC3333Inferno:^000000 " + $@WayAfflict$['WayAfflict] + " Elites cast " + $@WayChampText$['WayChamp] + ".";
+	else if ('WayTier > 10)
+		mes "^CC3333Inferno:^000000 an affliction on the whole run, and elites that cast an MVP's skill. " +
+			"You'll see which ones when it begins.";
 	if ('WayTimed && 'State == 1) {
 		.@left = 'WayTimed * 60 - (gettimetick(2) - 'StartTick);
 		if (.@left > 0)
@@ -458,17 +599,19 @@ function	script	F_WayBrief	{
 }
 
 // F_WayRec <tier>, <modifiers>, <values>, <count>: the recommended attack and defense power for a Waystone and how the
-// attached character's compare, with a warning when either is well below, as a line for the Atlas and the guide.
-// Advice only: nothing checks it. A run's monsters are raised to a typical area of its level (F_WayScale), so each side
-// starts at that level's power. Along the power curve, Hardened raises the attack it takes by the HP it adds, and
-// Armored by how much less of the character's damage a typical monster of that level takes through its raised DEF
-// (as F_Power counts DEF); Savage and Hasty raise the defense it takes. Swarming, Evasive and
-// Accurate aren't counted: they don't scale one monster's HP or hits in a way the power model can follow.
+// attached character's compare, with a warning when either is well below, as a line for the Atlas and the guide. Advice
+// only: nothing checks it. A run's monsters are raised to a typical area of its level (F_WayScale), so each side starts
+// at that level's power, raised by an Inferno run's extra HP and ATK ($@WayInfernoHp, $@WayInfernoAtk). Along the power
+// curve, Hardened raises the attack it takes by the HP it adds, and Armored by how much less of the character's damage
+// a typical monster of that level takes through its raised DEF (as F_Power counts DEF); Savage and Hasty raise the
+// defense it takes. Swarming, Evasive and Accurate aren't counted: they don't scale one monster's HP or hits in a way
+// the power model can follow.
 function	script	F_WayRec	{
 	.@lv = callfunc("F_WayLevel", getarg(0));
 	.@raw = $@PowerCurve[.@lv];
 	callfunc "F_Power", 0;
-	.@hp = .@hits = 100;
+	.@hp = getarg(0) > 10 ? $@WayInfernoHp : 100;
+	.@hits = getarg(0) > 10 ? $@WayInfernoAtk : 100;
 	for (.@k = 0; .@k < getarg(3); .@k++) {
 		.@v = getelementofarray(getarg(2), .@k);
 		switch (getelementofarray(getarg(1), .@k)) {
@@ -578,15 +721,16 @@ S_Pack:
 	return;
 }
 
-// The band guardians (ENDGAME.md, section 8), each faced with its band's last Waystone (Tier 5 or Tier 10) once the
+// The band guardians (ENDGAME.md, section 8), each faced with its band's last Waystone (Tier 5, 10 or 15) once the
 // account has cleared that tier. The guardian of band 'Guard ($@WayGuardian) comes as the run's boss (F_DeepBoss),
 // raised like the run's monsters and with the boss's party scaling, and the chest's EXP is doubled. Only it carries
 // the run's label, so any "dead" is its. At 75% of its HP it calls the run's monsters, and at 25% it calls more and
-// moves and attacks faster. At 50% it raises four of its band's objects around it ('Shard, $@WayShard):
+// moves and attacks faster. At 50% the first two raise four of their band's objects around them ('Shard, $@WayShard):
 // - Dreadmare, the Dread guardian: Dread Shards, each mending it by 1% of its HP every 2 seconds until broken.
 // - Hellmaw, the Hell guardian: Hellfire Braziers, and while any burns it takes a tenth of the damage dealt to it. It
 //   turns from Fire to Ghost 2 at 75% and to Wind at 25%, so its foes change elements too; none of the three is
 //   immune to anything (F_WayScale).
+// Pyrehowl, the Inferno guardian, has Frost Wells around it instead (F_WayHeat).
 function	script	F_WayGuardian	{
 	.@do$ = getarg(0);
 	.@g = 'Guard;
@@ -602,11 +746,15 @@ function	script	F_WayGuardian	{
 		'RewardExp *= 2;
 		'RewardJobExp *= 2;
 		'Phase = 0;
+		if (.@g == 3)
+			callfunc "F_WayHeat", "start";
 	} else if (.@do$ == "mark")
 		callfunc "F_DeepBoss", "mark";
-	else if (.@do$ == "dead")
+	else if (.@do$ == "dead") {
+		if (.@g == 3)
+			callfunc "F_WayHeat", "dead";
 		callfunc "F_DeepBoss", "dead";
-	else if (.@do$ == "tick") {
+	} else if (.@do$ == "tick") {
 		if (!unitexists('Boss))
 			return 0;
 		getunitdata 'Boss, .@b;
@@ -627,7 +775,7 @@ function	script	F_WayGuardian	{
 			unittalk 'Boss, .@name$ + " : " + $@WayGuardShout50$[.@g];
 			setarray .@dx, 6, -6, 0, 0;
 			setarray .@dy, 0, 0, 6, -6;
-			for (.@i = 0; .@i < 4; .@i++) {
+			for (.@i = 0; .@i < 4 && $@WayShard[.@g]; .@i++) {
 				.@x = .@b[UMOB_X] + .@dx[.@i];
 				.@y = .@b[UMOB_Y] + .@dy[.@i];
 				if (!checkcell(instance_mapname('Map$), .@x, .@y, cell_chkpass)) {
@@ -650,6 +798,8 @@ function	script	F_WayGuardian	{
 			if (.@g == 2)
 				setunitdata 'Boss, UMOB_DAMAGETAKEN, .@lit ? 10 : 100;
 		}
+		if (.@g == 3)
+			callfunc "F_WayHeat", "tick", .@b[UMOB_X], .@b[UMOB_Y];
 		if ('Phase == 2 && .@pct <= 25) {
 			'Phase = 3;
 			unittalk 'Boss, .@name$ + " : " + $@WayGuardShout25$[.@g];
@@ -666,23 +816,99 @@ function	script	F_WayGuardian	{
 	return 0;
 }
 
+// F_WayHeat "start"|"tick"{, <x>, <y>}|"dead": Pyrehowl's fight. Its heat ('Heat) rises by 1 every 2 seconds, and by 2
+// once it's at 75% of its HP. At 10 it explodes for 40% of the HP of everyone within 9 cells, and starts over. Within 3
+// cells of a full Frost Well (copies of WayGround, 'Well$, at 'WellX, 'WellY from F_WayMap) it's put out: its heat goes
+// back to 0 and it takes twice the damage for 6 seconds ('Doused, in ticks). The well fills again after 30 seconds
+// ('WellAt). At half its HP two of the wells dry up for good ('Wells).
+function	script	F_WayHeat	{
+	.@map$ = instance_mapname('Map$);
+	if (getarg(0) == "start") {
+		'Wells = 4;
+		for (.@k = 0; .@k < 4; .@k++)
+			'Well$[.@k] = duplicate("WayGround", .@map$, 'WellX[.@k], 'WellY[.@k], "Frost Well#" + .@map$ + .@k,
+				4_ENERGY_BLUE);
+		'HeatNpc$ = duplicate("WayGround", .@map$, 'BossX, 'BossY, "#wh" + .@map$);
+		return;
+	}
+	if (getarg(0) == "dead") {
+		for (.@k = 0; .@k < 'Wells; .@k++)
+			disablenpc 'Well$[.@k];
+		return;
+	}
+	.@name$ = getmonsterinfo($@WayGuardian[3], MOB_NAME);
+	.@now = gettimetick(2);
+	if ('Phase >= 2 && 'Wells == 4) {
+		'Wells = 2;
+		disablenpc 'Well$[2];
+		disablenpc 'Well$[3];
+	}
+	if ('Doused) {
+		'Doused--;
+		if (!'Doused)
+			setunitdata 'Boss, UMOB_DAMAGETAKEN, 100;
+	}
+	for (.@k = 0; .@k < 'Wells; .@k++) {
+		if ('WellAt[.@k] > .@now)
+			continue;
+		if ('WellAt[.@k]) {
+			'WellAt[.@k] = 0;
+			enablenpc 'Well$[.@k];
+		}
+		// It has to be warm for a well to be worth using up.
+		if ('Heat < 3 || distance(getarg(1), getarg(2), 'WellX[.@k], 'WellY[.@k]) > 3)
+			continue;
+		specialeffect EF_FROSTMISTY, AREA, 'Well$[.@k];
+		disablenpc 'Well$[.@k];
+		'WellAt[.@k] = .@now + 30;
+		'Heat = 0;
+		'Doused = 3;
+		setunitdata 'Boss, UMOB_DAMAGETAKEN, 200;
+		instance_announce 0, "The Frost Well puts " + .@name$ + " out! It takes twice the damage for 6 seconds.",
+			bc_map, "0x66CCFF";
+		return;
+	}
+	if ('Doused)
+		return;
+	.@was = 'Heat;
+	'Heat += 'Phase ? 2 : 1;
+	if ('Heat >= 10) {
+		'Heat = 0;
+		movenpc 'HeatNpc$, getarg(1), getarg(2);
+		specialeffect EF_GROUND_EXPLOSION, AREA, 'HeatNpc$;
+		callfunc "F_Burst", .@map$, getarg(1), getarg(2), 9, 40, .@name$ + "'s heat bursts over you!";
+	} else if (.@was < 6 && 'Heat >= 6)
+		instance_announce 0, .@name$ + " is white-hot! Lead it over a Frost Well, or get 10 cells away!", bc_map,
+			"0xFF6600";
+	return;
+}
+
+// What an Inferno run draws on the ground is copied from this: its cursed ground and Pyrehowl's explosions, unseen, and
+// the Frost Wells, which a click describes.
+-	script	WayGround	HIDDEN_NPC,{
+	mes "[" + strnpcinfo(1) + "]";
+	mes "Cold light wells up out of the ground. A fire that crossed it wouldn't burn for long.";
+	close;
+}
+
 // callfunc("F_WayRoom", <multiplier>): whether the attached player has room for the most a Waystone run's chest adds
-// (F_WayChest): two Waystones and eight extra finds, the finds times <multiplier> (more for a Fortune charge). Any
-// other run needs no room for it.
+// (F_WayChest): two Waystones and eight extra finds, the finds times <multiplier> (more for a Fortune charge), and an
+// Inferno run's Tempering Stones. Any other run needs no room for it.
 function	script	F_WayRoom	{
 	if (!'WayTier)
 		return true;
 	.@m = getarg(0);
 	return checkweight($@WayItem[5], 2, 60001, 40 * .@m, 60002, 8 * .@m, 60003, 8 * .@m, 60004, 8 * .@m,
-		60005, 8 * .@m, 60186, 8 * .@m);
+		60005, 8 * .@m, 60186, 8 * .@m, 60538, 'WayTier > 10 ? $@WayInfernoStones['WayTier] : 1);
 }
 
 // F_WayChest <cache>: a Waystone run's extras in each player's share of the chest (DeepChest): a find for each modifier
 // except Timed, three more for clearing within Timed's minutes, two more for a corrupted Waystone (all doubled, and the
 // Fortune cache picked, when <cache> isn't 0 because the share used a charge), a Waystone back 70% of the time after a
-// full run ('Partial: a Venture left early), another a tier higher a third of the time after the boss or the Rift's
-// guardian (one of the run's tier every time after a band guardian, whose kill is also recorded for the account), and
-// the account's best clear (#WayBest), which an Empowered Venture leaves alone.
+// full run ('Partial: a Venture left early), Soulfall Tempering Stones after a full Inferno run, another a tier higher
+// a third of the time after the boss or the Rift's guardian (one of the run's tier every time after a band guardian,
+// whose kill is also recorded for the account), and the account's best clear (#WayBest), which an Empowered Venture
+// leaves alone.
 function	script	F_WayChest	{
 	.@finds = 'WayMods;
 	if ('WayTimed) {
@@ -710,6 +936,8 @@ function	script	F_WayChest	{
 		else
 			getitem 60186 + rand(20), 1;	// a race's or an element's catalyst
 	}
+	if (!'Partial && 'WayTier > 10)
+		getitem 60538, $@WayInfernoStones['WayTier];	// Soulfall Tempering Stones
 	if (!'Partial && rand(100) < 70)
 		callfunc "F_WayGive", 'WayTier, 0, rand(3);
 	if ('ObjFunc$ == "F_WayGuardian")
@@ -738,18 +966,20 @@ function	script	F_WayChest	{
 }
 
 // F_WayKill <monster>, <x>, <y>, <elite>, <account ids>, <count>, <level>, <exp rate>: the kill hook (killhook.txt). In
-// a Waystone run, a kill whose EXP falls short of the tier's floor tops up the party's EXP, shared out as the party's
-// members on the map, at the monster's <exp rate> (half for a run's packs, F_RunHalf in instances.txt). Elsewhere, an
-// elite on Act 5's maps or Act 4's and Act 5's Memory Rifts drops a Waystone 1 time in 40 and an MVP 1 time in 4, for
-// a killer who has reached Paragon (and each such party member there while personal loot is on, F_LootRollers in
-// loot.txt): Tier 1, 2 or 3 (60%, 30% and 10%), on a random map with up to one modifier.
+// a Waystone run, a kill whose EXP falls short of the tier's floor (an Inferno tier's is about a Soulfall monster's)
+// tops up the party's EXP, shared out as the party's members on the map, at the monster's <exp rate> (half for a run's
+// packs, F_RunHalf in instances.txt). Elsewhere, an elite on Act 5's maps or Act 4's and Act 5's Memory Rifts drops a
+// Waystone 1 time in 40 and an MVP 1 time in 4, for a killer who has reached Paragon (and each such party member there
+// while personal loot is on, F_LootRollers in loot.txt): Tier 1, 2 or 3 (60%, 30% and 10%), on a random map with up to
+// one modifier.
 function	script	F_WayKill	{
 	.@mob = getarg(0);
 	.@n = getarg(5);
 	.@id = callfunc("F_WayHere");
 	if (.@id) {
 		.@got = getmonsterinfo(.@mob, MOB_BASEEXP) * getbattleflag("base_exp_rate") / 100;
-		.@want = 14000 + 3500 * getinstancevar('WayTier, .@id);
+		.@tier = getinstancevar('WayTier, .@id);
+		.@want = .@tier > 10 ? 330000 + 85000 * (.@tier - 11) : 14000 + 3500 * .@tier;
 		if (.@got >= .@want)
 			return;
 		.@each = (.@want - .@got) / .@n;
@@ -932,7 +1162,7 @@ function	script	F_WayAtlas	{
 		.@way = @inventorylist_option_id1[.@entry] - $@WayMapOpt + 1;
 		next;
 		callfunc "F_WayLocked", .@tier, "Star Atlas";
-		// A band's last Waystone (Tier 5 or 10) can also call the band's guardian, once the account has cleared it.
+		// A band's last Waystone (Tier 5, 10 or 15) can also call the band's guardian, once the account has cleared it.
 		.@g = .@tier % 5 || .@tier / 5 >= getarraysize($@WayGuardian) || #WayBest < .@tier ? 0 : .@tier / 5;
 		.@c = select("Open it:" + (.@g ? "Face the " + $@WayGuardBand$[.@g] + " guardian with it" : "") + ":Not now");
 		if (.@c == 3)
@@ -959,7 +1189,7 @@ function	script	F_WayAtlas	{
 		.@menu$ = "";
 		for (.@t = 1; .@t <= .@top; .@t++)
 			.@menu$ += "Tier " + .@t + " - " + (.@t * $@WayPrice) + " Marks, power " +
-				callfunc("F_RecPower", callfunc("F_WayLevel", .@t), callfunc("F_WayLevel", .@t)) + ":";
+				callfunc("F_WayPower", .@t) + ":";
 		.@t = select(.@menu$ + "Never mind");
 		if (.@t > .@top)
 			close;

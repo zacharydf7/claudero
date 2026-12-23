@@ -2008,7 +2008,8 @@ Body:
         bonus bLongAtkRate,3;
       }
       bonus bAddMaxWeight,3000;
-  # Waystones (npc/custom/waystones.txt), one for each tier (Tier 6 to 10, the Hell band, from 60474): the Star Atlas
+  # Waystones (npc/custom/waystones.txt), one for each tier (Tier 6 to 10, the Hell band, from 60474, and
+  # Tier 11 to 15, the Inferno band, from 60546): the Star Atlas
   # opens a run from one, on the map and with the modifiers its random options hold. They're armor only so the client shows those options: no job can wear them.
   - Id: 60209
     AegisName: Waystone_1
@@ -2130,6 +2131,71 @@ Body:
   - Id: 60478
     AegisName: Waystone_10
     Name: Waystone (Tier 10)
+    Type: Armor
+    Buy: 2
+    Weight: 10
+    Jobs:
+      All: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    Flags:
+      DropEffect: PURPLE_PILLAR
+  - Id: 60546
+    AegisName: Waystone_11
+    Name: Waystone (Tier 11)
+    Type: Armor
+    Buy: 2
+    Weight: 10
+    Jobs:
+      All: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    Flags:
+      DropEffect: PURPLE_PILLAR
+  - Id: 60547
+    AegisName: Waystone_12
+    Name: Waystone (Tier 12)
+    Type: Armor
+    Buy: 2
+    Weight: 10
+    Jobs:
+      All: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    Flags:
+      DropEffect: PURPLE_PILLAR
+  - Id: 60548
+    AegisName: Waystone_13
+    Name: Waystone (Tier 13)
+    Type: Armor
+    Buy: 2
+    Weight: 10
+    Jobs:
+      All: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    Flags:
+      DropEffect: PURPLE_PILLAR
+  - Id: 60549
+    AegisName: Waystone_14
+    Name: Waystone (Tier 14)
+    Type: Armor
+    Buy: 2
+    Weight: 10
+    Jobs:
+      All: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    Flags:
+      DropEffect: PURPLE_PILLAR
+  - Id: 60550
+    AegisName: Waystone_15
+    Name: Waystone (Tier 15)
     Type: Armor
     Buy: 2
     Weight: 10
@@ -13000,6 +13066,23 @@ Body:
       bonus2 bSubEle,Ele_Fire,15;
       bonus bMaxHPrate,8;
       bonus2 bAddEffWhenHit,Eff_Burning,1000;
+  # The Inferno guardian's card (mob_db.yml, waystones.txt).
+  - Id: 63279
+    AegisName: Pyrehowl_Card
+    Name: Pyrehowl Card
+    Type: Card
+    Buy: 50000
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubEle,Ele_Fire,20;
+      bonus bAtkRate,5;
+      bonus bMatkRate,5;
+      autobonus2 "{ bonus bAtkRate,8; bonus bMatkRate,8; }",50,8000,BF_WEAPON|BF_MAGIC,
+        "{ specialeffect2 EF_FIREHIT; }";
   # Emberfall's cards (npc/custom/act1.txt).
   - Id: 63171
     AegisName: Ember_Boar_Card
@@ -93433,6 +93516,24 @@ Body:
       bonus bAllStats,4;
       bonus2 bSubEle,Ele_Holy,14;
       bonus2 bSubEle,Ele_Dark,14;
+  - Id: 73279
+    AegisName: Foil_Pyrehowl_Card
+    Name: Foil Pyrehowl Card
+    Original: Pyrehowl_Card
+    Type: Card
+    Buy: 50000
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Fire,24;
+      bonus bAtkRate,6;
+      bonus bMatkRate,6;
+      autobonus2 "{ bonus bAtkRate,9; bonus bMatkRate,9; }",60,8000,BF_WEAPON|BF_MAGIC,
+        "{ specialeffect2 EF_FIREHIT; }";
   - Id: 73786
     AegisName: Foil_Withered_Willow_Card
     Name: Foil Withered Willow Card

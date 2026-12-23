@@ -2,8 +2,8 @@
 framework in npc/custom/instances.txt. For each map it picks the entrance and spreads the objectives over the ground
 players can walk to from it, and it takes the monsters: an Act 4 or 5 area's own spawns, or a classic floor's
 official ones. It writes:
-- F_WayMap <map>, which sets the map's run variables (its map, monsters, waves, boss and Hell boss, roaming box and
-  entrance), and $@WayMap$ and $@WayName$, the maps and their names, in the Atlas's order
+- F_WayMap <map>, which sets the map's run variables (its map, monsters, waves, boss and Hell boss, Frost Wells
+  and roaming box), and $@WayMap$ and $@WayName$, the maps and their names, in the Atlas's order
 - each map's duplicates of DeepGuide, DeepWard, DeepRelic, DeepBrazier and DeepChest, named <name>#<100 + map> so the
   framework's number after # still ends in the relic's or brazier's digit
 - db/import/instance_db.yml's Waystone entries, between their markers
@@ -38,6 +38,9 @@ INSTANCE_DB = ROOT / 'db/import/instance_db.yml'
 FIRST_INSTANCE = 110
 # Objectives stay within this many steps of the entrance, so a run's walking stays short on big fields.
 REACH = 70
+# How far the four Frost Wells are from the boss's cell, in cells and in steps to walk: Pyrehowl is put out within 3
+# cells of one (F_WayHeat), so none may be near where it stands.
+WELL_NEAR, WELL_FAR = 7, 13
 # A monster with at least this many on the map, in lines of two or more, is a regular one; fewer is a rare.
 REGULAR = 5
 OPTION_DB = ROOT / 'db/import/item_randomopt_db.yml'
@@ -60,6 +63,9 @@ CATALYSTS += [('BODY_ATTR_' + option, 'Element', element, shown) for option, ele
     ('DARKNESS', 'Dark', 'Shadow'), ('TELEKINESIS', 'Ghost', 'Ghost'), ('UNDEAD', 'Undead', 'Undead'))]
 # The most monsters a catalyst can bring, and the fewest it may have
 CATALYST_POOL = 10
+# The highest level a catalyst brings. A run raises monsters to its level but never lowers them, so without this the
+# third-class areas' monsters would turn up in Tier 1.
+CATALYST_LEVEL = 139
 CATALYST_LEAST = 4
 # The Hell band's boss for each map whose own boss isn't an MVP (ENDGAME.md, section 7): an official MVP of about the
 # level and HP of the maps' own MVPs (68 to 98, up to about 1.3 million), which F_WayScale raises alike.
@@ -165,7 +171,7 @@ def spawns(mobs):
 
 def catalyst_pools(mobs):
     """Each catalyst's monsters (CATALYSTS' order), strongest first: those of its race or element that spawn regularly
-    in the world or an act, drop a card and aren't bosses."""
+    in the world or an act, drop a card, aren't bosses and aren't above CATALYST_LEVEL."""
     cards = {item['AegisName'] for db in ('db/re/item_db_etc.yml', 'db/import/item_db.yml')
              for item in yaml.safe_load((ROOT / db).read_text(encoding='utf-8'))['Body'] if item.get('Type') == 'Card'}
     total = {}
@@ -173,7 +179,8 @@ def catalyst_pools(mobs):
         if int(m[3]) > 1 and not bestiary.is_rare(m):
             total[int(m[2])] = total.get(int(m[2]), 0) + int(m[3])
     fit = [mob for mob, count in total.items() if count >= REGULAR and not bestiary.is_boss(mobs[mob])
-           and mobs[mob].get('BaseExp', 0) > 0 and any(d['Item'] in cards for d in mobs[mob].get('Drops', []))]
+           and mobs[mob].get('Level', 1) <= CATALYST_LEVEL and mobs[mob].get('BaseExp', 0) > 0
+           and any(d['Item'] in cards for d in mobs[mob].get('Drops', []))]
     defaults = {'Race': 'Formless', 'Element': 'Neutral'}
     pools = []
     for _option, field, value, shown in CATALYSTS:
@@ -208,6 +215,8 @@ def main():
         ward, *braziers = spread(near, [door, boss_at], 5)
         relics = spread(near, [door, boss_at, ward, *braziers], 10)
         spots = [boss_at, ward, *braziers, *relics]
+        wells = spread([c for c, s in steps_from(cells, xs, ys, boss_at).items() if s <= WELL_FAR
+                        and max(abs(c[0] - boss_at[0]), abs(c[1] - boss_at[1])) >= WELL_NEAR], [boss_at], 4)
         roam = (min(x for x, _ in spots), min(y for _, y in spots), max(x for x, _ in spots),
                 max(y for _, y in spots))
         guide = next(c for c in sorted(reach, key=lambda c: (abs(c[0] - door[0] - 2) + abs(c[1] - door[1])))
@@ -228,6 +237,8 @@ def main():
                   f'\t\t\'HellBossId = {hell};\t// {mobs[hell]["Name"]}',
                   f'\t\t\'BossX = {boss_at[0]};',
                   f'\t\t\'BossY = {boss_at[1]};',
+                  f'\t\tsetarray \'WellX, {", ".join(str(x) for x, _ in wells)};',
+                  f'\t\tsetarray \'WellY, {", ".join(str(y) for _, y in wells)};',
                   f'\t\tsetarray \'Roam, {roam[0]}, {roam[1]}, {roam[2]}, {roam[3]};',
                   '\t\tbreak;']
         places += ['', f'// {title} ({source})',

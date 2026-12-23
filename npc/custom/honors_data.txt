@@ -5,9 +5,9 @@
 //============================================================
 -	script	Honor Data	-1,{
 OnInit:
-	setarray $@HonorName$[1], "Dread's Bane", "Hell's Ward";
-	setarray $@HonorText$[1], "Damage and magic damage against Boss monsters +5%", "Damage taken from Boss monsters -5%";
-	setarray $@HonorHow$[1], "Kill the Dread guardian, Dreadmare, in a Tier 5 Waystone run (the Star Atlas offers the fight once you've cleared Tier 5)", "Kill the Hell guardian, Hellmaw, in a Tier 10 Waystone run (the Star Atlas offers the fight once you've cleared Tier 10)";
+	setarray $@HonorName$[1], "Dread's Bane", "Hell's Ward", "Inferno's Heart";
+	setarray $@HonorText$[1], "Damage and magic damage against Boss monsters +5%", "Damage taken from Boss monsters -5%", "Max HP and Max SP +5%";
+	setarray $@HonorHow$[1], "Kill the Dread guardian, Dreadmare, in a Tier 5 Waystone run (the Star Atlas offers the fight once you've cleared Tier 5)", "Kill the Hell guardian, Hellmaw, in a Tier 10 Waystone run (the Star Atlas offers the fight once you've cleared Tier 10)", "Kill the Inferno guardian, Pyrehowl, in a Tier 15 Waystone run (the Star Atlas offers the fight once you've cleared Tier 15)";
 	end;
 }
 
@@ -21,6 +21,10 @@ function	script	F_HonorBonus	{
 	case 2:	// Hell's Ward
 		bonus2 bSubClass,Class_Boss,5;
 		break;
+	case 3:	// Inferno's Heart
+		bonus bMaxHPrate,5;
+		bonus bMaxSPrate,5;
+		break;
 	}
 	return;
 }
@@ -30,6 +34,7 @@ function	script	F_HonorFeat	{
 	switch (getarg(0)) {
 	case 1: return #WayGuardian > 0;
 	case 2: return #WayHellGuardian > 0;
+	case 3: return #WayInfernoGuardian > 0;
 	}
 	return false;
 }

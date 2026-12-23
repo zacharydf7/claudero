@@ -103,7 +103,9 @@ only once it reaches Ascendancy (see the [Ascendancy guide](/guide/ascendancy)).
   Tier 5 Waystone run (the Star Atlas offers the fight once you've cleared Tier 5). Killing it also opens Waystone
   Tiers 6 to 10.
 - **Hell's Ward:** Damage taken from Boss monsters -5%. Kill the Hell guardian, Hellmaw, in a Tier 10 Waystone run
-  (the Star Atlas offers the fight once you've cleared Tier 10).
+  (the Star Atlas offers the fight once you've cleared Tier 10). Killing it also opens Waystone Tiers 11 to 15.
+- **Inferno's Heart:** Max HP and Max SP +5%. Kill the Inferno guardian, Pyrehowl, in a Tier 15 Waystone run (the Star
+  Atlas offers the fight once you've cleared Tier 15).
 
 Once you're signed in, the site's [Bonuses](/bonuses) page shows the full training, quest rewards and Honors your
 characters have, along with everything else that adds to them.

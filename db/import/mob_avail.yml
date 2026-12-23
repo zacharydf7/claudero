@@ -1072,6 +1072,9 @@ Body:
     Sprite: BEELZEBUB
   - Mob: WAY_HELL_BRAZIER
     Sprite: FIREPIT
+  # The Inferno guardian (mob_db.yml).
+  - Mob: WAY_PYREHOWL
+    Sprite: MM_MUSPELLSKOLL
   # The Poring King's Feast (mob_db.yml).
   - Mob: VEN_GORGING_PORING
     Sprite: PORING

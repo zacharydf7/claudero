@@ -1,6 +1,6 @@
 # Waystones
 
-The first endgame mode: runs through memories of twelve maps at ten tiers, all stronger than anything in the acts,
+The first endgame mode: runs through memories of twelve maps at fifteen tiers, all stronger than anything in the acts,
 with modifiers that make a run harder and pay more.
 
 ## Opening Waystones
@@ -9,10 +9,10 @@ Waystones open at the Star Atlas in the Guild Hall, for a character who has reac
 Queen at the top of Act 5. Once one of your characters has opened them, your account's other Ascendancy characters can
 use them without beating Act 5.
 
-The Atlas always opens a plain Tier 1 Waystone for free. It also sells plain Waystones for 10 Marks per tier, up to
-one tier past your account's best clear. Tiers 6 to 10, the Hell band, open once your account has beaten the Dread
-guardian. A Waystone is used up when its run opens. The run belongs to your party: the
-others go in by talking to the Atlas and choosing **Go back in**.
+The Atlas always opens a plain Tier 1 Waystone for free. It also sells plain Waystones for 10 Marks per tier, up to one
+tier past your account's best clear. Tiers 6 to 10, the Hell band, open once your account has beaten the Dread guardian,
+and Tiers 11 to 15, the Inferno band, once it has beaten the Hell guardian. A Waystone is used up when its run opens.
+The run belongs to your party: the others go in by talking to the Atlas and choosing **Go back in**.
 
 Elites and MVPs on Act 5's maps and in Act 4's and Act 5's Memory Rifts sometimes drop a Waystone when the player who
 kills them has reached Ascendancy: an elite 1 time in 40 and an MVP 1 time in 4. It's Tier 1, 2 or 3, on a random map,
@@ -20,10 +20,11 @@ with up to one modifier.
 
 ## Tiers and maps
 
-A run's monsters are raised to level 102 at Tier 1, and 4 levels more for each tier after it, up to 118 at Tier 5 and
-138 at Tier 10. Their attack, HIT, FLEE and HP rise in proportion, toward a typical monster of that level. The Atlas
-shows each tier's power, and with a Waystone in hand it shows the attack and defense power it recommends next to yours.
-That's advice only: nothing stops you from going in under it.
+A run's monsters are raised to level 102 at Tier 1, and 4 levels more for each tier after it, up to 118 at Tier 5, 138
+at Tier 10 and 158 at Tier 15. Their attack, HIT, FLEE and HP rise in proportion, toward a typical monster of that
+level. From Tier 11 up, ordinary monsters get even more HP and attack, to keep up with third-class gear. The Atlas shows
+each tier's power, and with a Waystone in hand it shows the attack and defense power it recommends next to yours. That's
+advice only: nothing stops you from going in under it.
 
 The twelve maps are Gallows Heath, Ashen Cathedral, Damned City, Cloudbreak Ridge, Rimeholt, Allfather's Temple, Glast
 Heim Churchyard, Payon Cave, Clock Tower, Pyramid, Sunken Ship and Geffen Dungeon. Each run picks one of five
@@ -71,7 +72,7 @@ Choose **Work a Waystone from my bag** at the Atlas. It takes the same shards as
 
 Clearing a run earns Act 5's chest, plus:
 
-- **EXP and zeny** that grow with the tier, and 10% more EXP for each modifier. At Tiers 6 to 10, the Hell band's
+- **EXP and zeny** that grow with the tier, and 10% more EXP for each modifier. From Tier 6 up, the Hell band's
   resistance counts as one more modifier for EXP.
 - **One more find** for each modifier other than Timed, three for beating Timed's clock, and two for a corrupted
   Waystone.
@@ -122,6 +123,41 @@ that take 3 seconds to cast, so step out of their circles on the ground before t
 run's monsters and turns from Fire to Ghost. At 50% it lights four Hellfire Braziers, and while any of them burns,
 Hellmaw takes only a tenth of the damage dealt to it, so put them out. At 25% it calls more monsters, gets faster and
 turns to Wind. Its chest's EXP is doubled, it always gives a Tier 10 Waystone back, and beating it earns your account an
+Honor and opens the Inferno band.
+
+## The Inferno band
+
+Tiers 11 to 15 are for third classes from about level 140. A run keeps every Hell trait and adds two more, each picked
+when it begins. The run announces both, and the Waykeeper repeats them.
+
+The first is an MVP's skill for the elites: Storm Gust, Meteor Storm, Lord of Vermilion or Heaven's Drive, aimed at the
+ground where you stand. The cast takes 2 to 3 seconds, and hitting the elite doesn't stop it. Watch for the circle and
+step out of it.
+
+The second is an affliction on the whole run:
+
+- **Withering:** HP and SP don't recover on their own, and healing does 40% less, except from items that heal
+  a percentage.
+- **Cursed ground:** every 8 seconds the ground under each player turns foul, and it takes 6% of their HP every
+  2 seconds until they step off it. Keep moving.
+- **Darkness:** the run is dark, and every 14 seconds everyone is blinded for 5. Being immune to Blind helps.
+
+Inferno runs pay to match. EXP from kills is topped up to about what a Soulfall monster gives, and the chest's EXP is
+about a third of a level at the run's own level. A full run also gives 3 Soulfall Tempering Stones at Tier 11, up to 7
+at Tier 15, and the map's own uniques drop five times as often, not three. Empowered Ventures and the Labyrinth run at
+these tiers too.
+
+## The Inferno guardian
+
+Once your account has cleared Tier 15, you can use a Tier 15 Waystone to face Pyrehowl, the Inferno guardian: choose
+**Face the Inferno guardian with it** when the Atlas opens it. Pyrehowl gets hotter as it fights. If nothing cools it,
+it explodes every 20 seconds for 40% of the HP of everyone within 9 cells, and every 10 seconds once it's below 75% of
+its HP. The run warns you when it turns white-hot.
+
+Four Frost Wells stand around the place where it waits. Once it has heated up for a few seconds, lead it within 3 cells
+of one and the well puts it out: its heat starts over, and it takes twice the damage for 6 seconds. A used well needs 30
+seconds to fill again. At 50% of its HP it boils two of them dry for good, and at 75% and 25% it calls the run's
+monsters. Its chest's EXP is doubled, it always gives a Tier 15 Waystone back, and beating it earns your account an
 Honor.
 
 Once you're signed in, the [Ranking](/records) page lists the best Waystone clears.

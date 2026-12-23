@@ -30,6 +30,8 @@ FEATS = {
                            "(the Star Atlas offers the fight once you've cleared Tier 5)"),
     'hell_guardian': ('#WayHellGuardian > 0', 'Kill the Hell guardian, Hellmaw, in a Tier 10 Waystone run '
                       "(the Star Atlas offers the fight once you've cleared Tier 10)"),
+    'inferno_guardian': ('#WayInfernoGuardian > 0', 'Kill the Inferno guardian, Pyrehowl, in a Tier 15 Waystone run '
+                         "(the Star Atlas offers the fight once you've cleared Tier 15)"),
 }
 
 
@@ -47,4 +49,5 @@ HONORS = [
     Honor(1, "Dread's Bane", 'Damage and magic damage against Boss monsters +5%', 'dread_guardian',
           'bonus2 bAddClass,Class_Boss,5; bonus2 bMagicAddClass,Class_Boss,5;'),
     Honor(2, "Hell's Ward", 'Damage taken from Boss monsters -5%', 'hell_guardian', 'bonus2 bSubClass,Class_Boss,5;'),
+    Honor(3, "Inferno's Heart", 'Max HP and Max SP +5%', 'inferno_guardian', 'bonus bMaxHPrate,5; bonus bMaxSPrate,5;'),
 ]

@@ -8,7 +8,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'deploy'))
 from maps import WAYSTONES, read_cache  # noqa: E402
-from waystones import CATALYST_LEAST, CATALYSTS, NAME_TABLE, OPTION_DB, REACH, bestiary, steps_from  # noqa: E402
+from waystones import (  # noqa: E402
+    CATALYST_LEAST, CATALYSTS, NAME_TABLE, OPTION_DB, REACH, WELL_FAR, WELL_NEAR, bestiary, steps_from)
 
 SCRIPT = (ROOT / 'npc/custom/waystone_maps.txt').read_text(encoding='utf-8')
 INSTANCES = (ROOT / 'db/import/instance_db.yml').read_text(encoding='utf-8')
@@ -40,6 +41,22 @@ class WaystoneMapsTest(unittest.TestCase):
                 self.assertEqual(len(found), 17)
                 for spot in spots:
                     self.assertLessEqual(reach.get(spot, REACH + 1), REACH, spot)
+
+    def test_maps_should_put_four_wells_a_short_walk_from_the_boss_when_called(self):
+        for index, (name, *_rest) in enumerate(WAYSTONES, 1):
+            with self.subTest(name=name):
+                body = case(index)
+                boss = tuple(int(re.search(r"'Boss%s = (\d+);" % axis, body)[1]) for axis in 'XY')
+                wells = list(zip(*(map(int, re.search(r"setarray 'Well%s, ([\d, ]+);" % axis, body)[1].split(', '))
+                                   for axis in 'XY')))
+                xs, ys, packed = CACHE[name]
+                steps = steps_from(zlib.decompress(packed), xs, ys, boss)
+                self.assertEqual(len(wells), 4)
+                for number, well in enumerate(wells):
+                    self.assertLessEqual(steps.get(well, WELL_FAR + 1), WELL_FAR, well)
+                    self.assertGreaterEqual(max(abs(well[0] - boss[0]), abs(well[1] - boss[1])), WELL_NEAR, well)
+                    for other in wells[:number]:
+                        self.assertGreater(max(abs(well[0] - other[0]), abs(well[1] - other[1])), 3)
 
     def test_maps_should_give_every_map_four_regular_monsters_and_a_boss_apart_when_called(self):
         for index, (name, *_rest) in enumerate(WAYSTONES, 1):
@@ -118,8 +135,8 @@ class WaystoneTiersTest(unittest.TestCase):
         stones = (ROOT / 'npc/custom/waystones.txt').read_text(encoding='utf-8')
         items = (ROOT / 'db/import/item_db.yml').read_text(encoding='utf-8')
         info = (ROOT / 'client-patch/SystemEN/itemInfo_C.lua').read_bytes().decode('latin-1')
-        ids = [int(i) for i in re.search(r'setarray \$@WayItem\[1\], ([\d, ]+);', stones).group(1).split(', ')]
-        self.assertEqual(len(ids), 10)
+        ids = [int(i) for i in re.search(r'setarray \$@WayItem\[1\], ([\d,\s]+);', stones).group(1).split(',')]
+        self.assertEqual(len(ids), 15)
         for tier, item in enumerate(ids, 1):
             with self.subTest(tier=tier):
                 self.assertRegex(items, r'- Id: %d\s+AegisName: Waystone_%d\s+Name: Waystone \(Tier %d\)'
@@ -127,7 +144,9 @@ class WaystoneTiersTest(unittest.TestCase):
                 entry = re.search(r'\[%d\] = \{.*?\n\t\},' % item, info, re.S).group(0)
                 self.assertIn('"Waystone (Tier %d)"' % tier, entry)
                 self.assertIn('level %d.' % (98 + 4 * tier), entry)
-                self.assertEqual('Hell Waystone' in entry, tier > 5)
+                self.assertEqual('Hell Waystone' in entry, 5 < tier <= 10)
+                self.assertEqual('Inferno Waystone' in entry, tier > 10)
+
     def test_bag_waystones_should_check_the_hell_gate_when_they_open_a_run(self):
         for name in ('waystones.txt', 'ventures.txt'):
             script = (ROOT / 'npc/custom' / name).read_text(encoding='utf-8')
@@ -140,6 +159,20 @@ class WaystoneTiersTest(unittest.TestCase):
                     self.assertIn('callfunc "F_WayLocked"', script[pick.end():end.start()])
                 checked += 1
             self.assertEqual(checked, 1, name)  # one bag path opens a run in each file
+
+    def test_scale_should_have_a_typical_monster_for_every_tier_when_called(self):
+        stones = (ROOT / 'npc/custom/waystones.txt').read_text(encoding='utf-8')
+        tiers = len(re.search(r'setarray \$@WayItem\[1\], ([\d,\s]+);', stones)[1].split(','))
+        level = 98 + 4 * tiers  # F_WayLevel
+        power = (ROOT / 'npc/custom/area_power.txt').read_text(encoding='utf-8')
+        for name in ('PowerCurve', 'RefSplit', 'RefHit', 'RefFlee'):  # F_WayScale reads 0 past the end of one
+            values = re.search(r'setarray \$@%s\[1\], ([\d,\s]+);' % name, power)[1].split(',')
+            self.assertGreaterEqual(len(values), level, name)
+
+    def test_afflictions_should_leave_healing_and_script_damage_working_when_called(self):
+        stones = (ROOT / 'npc/custom/waystones.txt').read_text(encoding='utf-8')
+        # It blocks every heal and percentheal, the runs' own hazards (F_Burst) included, not just natural recovery.
+        self.assertNotIn('SC_NORECOVER_STATE', stones)
 
     def test_guardians_should_have_every_band_field_and_an_honor_when_called(self):
         stones = (ROOT / 'npc/custom/waystones.txt').read_text(encoding='utf-8')

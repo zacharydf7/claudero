@@ -23254,6 +23254,61 @@ Body:
     AttackMotion: 288
     DamageMotion: 288
     Ai: 06
+  # The Inferno guardian (npc/custom/waystones.txt, F_WayGuardian and F_WayHeat): the boss at the end of the Waystones'
+  # Inferno band, faced at the Star Atlas with a Tier 15 Waystone. The run raises it to the tier's level (F_WayScale).
+  # Its flame cross is a cast to step out of (mob_skill_db.txt); the run's script heats it up until it explodes or a
+  # Frost Well puts it out, calls its servants and enrages it.
+  - Id: 31597
+    AegisName: WAY_PYREHOWL
+    Name: Pyrehowl
+    Level: 99
+    Hp: 3000000
+    BaseExp: 1500000
+    JobExp: 1050000
+    MvpExp: 700000
+    Attack: 2500
+    Attack2: 1000
+    Defense: 160
+    MagicDefense: 110
+    Str: 150
+    Agi: 120
+    Vit: 140
+    Int: 150
+    Dex: 170
+    Luk: 100
+    AttackRange: 2
+    SkillRange: 12
+    ChaseRange: 14
+    Size: Large
+    Race: Demon
+    Element: Fire
+    ElementLevel: 1
+    WalkSpeed: 130
+    AttackDelay: 1108
+    AttackMotion: 708
+    ClientAttackMotion: 540
+    DamageMotion: 336
+    Ai: 21
+    Class: Boss
+    Modes:
+      Mvp: true
+    MvpDrops:
+      - Item: Soulfall_Tempering_Stone
+        Rate: 6000
+      - Item: Yggdrasilberry
+        Rate: 5000
+    Drops:
+      - Item: Elunium
+        Rate: 5000
+      - Item: Oridecon
+        Rate: 5000
+      - Item: Soulfall_Tempering_Stone
+        Rate: 5000
+      - Item: Old_Card_Album
+        Rate: 300
+      - Item: Pyrehowl_Card
+        Rate: 1
+        StealProtected: true
   # The Poring King's Feast (npc/custom/ventures.txt): the Poring families gorging on Mossbrook's harvest, the
   # clutches that hatch more of them, and the Poring King, who splits into kinglets and eats the ones that reach him.
   - Id: 31426

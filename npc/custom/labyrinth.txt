@@ -1,7 +1,7 @@
 //===== The Labyrinth ========================================
 //= The roguelike Venture (#93, INSTANCES.md phase B), Venture 3 for the Venture code that tells runs apart. The
 //= Labyrinth Warden beside the Star Atlas opens a run for a character who could open Waystones, at a Waystone tier
-//= of the Dread band up to one past the account's best. A run has three floors (labyrinth_maps.txt, written by
+//= up to one past the account's best. A run has three floors (labyrinth_maps.txt, written by
 //= deploy/labyrinth.py), each a copy of an act area with that area's monsters, raised to the tier (F_WayScale).
 //= - A floor has a start, four rooms and its boss's room. In each place, doors (LabDoor) say what's behind them, and
 //=   the party's leader picks one: everyone inside goes there together. Fight and Elite rooms end at an altar where
