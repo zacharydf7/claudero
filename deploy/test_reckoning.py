@@ -26,7 +26,15 @@ class ReckoningTests(unittest.TestCase):
         bands = re.search(r'setarray \.Band\$, (.*?);', SCRIPT)[1].count('"') // 2
         self.assertEqual(len(set(bosses)), bands * number('PerBand'))
         for boss in bosses:
-            self.assertRegex(TOMBS, r'setarray \.Cost%d, \d+, \d+;' % boss)
+            self.assertRegex(TOMBS + SCRIPT, r'setarray \.Cost%d, \d+, \d+;' % boss)
+
+    def test_haste_should_give_40_seconds_to_four_and_a_half_minutes_when_given_a_bosss_hp(self):
+        mobs = {m['Id']: m for m in yaml.safe_load((ROOT / 'db/import/mob_db.yml').read_text(encoding='utf-8'))['Body']}
+        rates = [int(n) for n in re.search(r'setarray \.HasteHp, ([\d, ]+);', SCRIPT)[1].split(',')]
+        times = [30 + mobs[boss]['Hp'] // rates[i // number('PerBand')] for i, boss in enumerate(hunt.ring_bosses())]
+
+        self.assertEqual((min(times), max(times)), (40, 270))
+        self.assertIn("40 seconds to 4 and a half minutes, by the boss's HP", GUIDE)
 
     def test_bosses_should_each_drop_a_unique_when_vows_raise_its_chance(self):
         items, by_aegis = hunt.item_table()

@@ -136,7 +136,7 @@ class WaystoneTiersTest(unittest.TestCase):
         items = (ROOT / 'db/import/item_db.yml').read_text(encoding='utf-8')
         info = (ROOT / 'client-patch/SystemEN/itemInfo_C.lua').read_bytes().decode('latin-1')
         ids = [int(i) for i in re.search(r'setarray \$@WayItem\[1\], ([\d,\s]+);', stones).group(1).split(',')]
-        self.assertEqual(len(ids), 15)
+        self.assertEqual(len(ids), 20)
         for tier, item in enumerate(ids, 1):
             with self.subTest(tier=tier):
                 self.assertRegex(items, r'- Id: %d\s+AegisName: Waystone_%d\s+Name: Waystone \(Tier %d\)'
@@ -145,7 +145,8 @@ class WaystoneTiersTest(unittest.TestCase):
                 self.assertIn('"Waystone (Tier %d)"' % tier, entry)
                 self.assertIn('level %d.' % (98 + 4 * tier), entry)
                 self.assertEqual('Hell Waystone' in entry, 5 < tier <= 10)
-                self.assertEqual('Inferno Waystone' in entry, tier > 10)
+                self.assertEqual('Inferno Waystone' in entry, 10 < tier <= 15)
+                self.assertEqual('Havoc Waystone' in entry, tier > 15)
 
     def test_bag_waystones_should_check_the_hell_gate_when_they_open_a_run(self):
         for name in ('waystones.txt', 'ventures.txt'):
@@ -169,28 +170,47 @@ class WaystoneTiersTest(unittest.TestCase):
             values = re.search(r'setarray \$@%s\[1\], ([\d,\s]+);' % name, power)[1].split(',')
             self.assertGreaterEqual(len(values), level, name)
 
+    def test_band_tables_should_cover_every_band_and_tier_when_called(self):
+        stones = (ROOT / 'npc/custom/waystones.txt').read_text(encoding='utf-8')
+        tiers = len(re.search(r'setarray \$@WayItem\[1\], ([\d,\s]+);', stones)[1].split(','))
+        first = {'WayBandHp': 0, 'WayBandAtk': 0, 'WayBandLeast': 1, 'WayBandDrop': 1, 'WayBandFloor': 1,
+                 'WayBandFloorUp': 1,
+                 'WayBandStone': 1}
+        for name, start in first.items():
+            with self.subTest(table=name):
+                values = re.search(r'setarray \$@%s(?:\[(\d)\])?, ([\d, ]+);' % name, stones)
+                self.assertEqual(int(values[1] or 0), start)
+                self.assertEqual(start + len(values[2].split(',')) - 1, tiers // 5)
+        exp = [int(n) for n in re.search(r'setarray \$@WayExp\[1\], ([\d,\s]+);', stones)[1].split(',')]
+        self.assertEqual(len(exp), tiers)
+        self.assertEqual(exp, sorted(exp))
+        paid = re.search(r'setarray \$@WayStones\[11\], ([\d, ]+);', stones)[1].split(',')
+        self.assertEqual(10 + len(paid), tiers)
+
     def test_guardians_should_outlast_every_map_boss_of_their_band_when_called(self):
         instances = (ROOT / 'npc/custom/instances.txt').read_text(encoding='utf-8')
         self.assertRegex(instances, r"callfunc \"F_WayScale\", 1;\n\t\tif \('Way && !'Guard\)\n\t\t\tcallfunc \"F_WayBoss\";")
         stones = (ROOT / 'npc/custom/waystones.txt').read_text(encoding='utf-8')
         most = int(re.search(r'\$@WayBossHigh = (\d+);', stones)[1])
-        inferno = int(re.search(r'\$@WayInfernoHp = (\d+);', stones)[1])
+        raised = [int(n) for n in re.search(r'setarray \$@WayBandHp, ([\d, ]+);', stones)[1].split(', ')]
         guardians = re.search(r'setarray \$@WayGuardian\[1\], ([\d, ]+);', stones)[1].split(', ')
         mobs = (ROOT / 'db/import/mob_db.yml').read_text(encoding='utf-8')
         for band, mob in enumerate(guardians, 1):
             with self.subTest(guardian=mob):
                 level, hp = re.search(r'- Id: %s\n.*?Level: (\d+)\n\s+Hp: (\d+)' % mob, mobs, re.S).groups()
                 self.assertEqual(int(level), 99)  # the level F_WayBoss raises $@WayBossHigh from
-                self.assertGreaterEqual(int(hp), most * (inferno if band == 3 else 100) // 100)
+                self.assertGreaterEqual(int(hp), most * raised[band] // 100)
 
     def test_afflictions_should_leave_healing_and_script_damage_working_when_called(self):
         stones = (ROOT / 'npc/custom/waystones.txt').read_text(encoding='utf-8')
         # It blocks every heal and percentheal, the runs' own hazards (F_Burst) included, not just natural recovery.
         self.assertNotIn('SC_NORECOVER_STATE', stones)
 
-    def test_guardians_should_have_every_band_field_and_an_honor_when_called(self):
+    def test_guardians_should_have_every_band_field_an_honor_and_a_count_on_the_portal_when_called(self):
         stones = (ROOT / 'npc/custom/waystones.txt').read_text(encoding='utf-8')
         honors = (ROOT / 'deploy/honors/spec.py').read_text(encoding='utf-8')
+        store = (ROOT / 'portal/src/mariadb.ts').read_text(encoding='utf-8')
+        progress = store[store.index('async accountWaystones('):store.index('async accountHall(')]
         fields = {}
         for name, values in re.findall(r'setarray \$@(WayGuard\w*\$?|WayShard)\[1\], (.*?);', stones, re.S):
             fields[name] = re.findall(r'"[^"]*"|\d+', re.sub(r'"\s*\+\s*"', '', values))
@@ -199,6 +219,7 @@ class WaystoneTiersTest(unittest.TestCase):
         for var in fields['WayGuardVar$']:
             with self.subTest(var=var):
                 self.assertIn("'%s > 0'" % var.strip('"'), honors)
+                self.assertIn("'%s'" % var.strip('"'), progress)
 
 
 if __name__ == '__main__':

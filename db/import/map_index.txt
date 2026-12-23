@@ -422,3 +422,11 @@ a5_coil
 a5_rime
 a5_vault01
 a5_vault02
+a5_rift2_00
+a5_rift2_01
+a5_rift2_02
+a5_rift2_03
+a5_rift2_04
+a5_rift2_05
+a5_rift2_06
+a5_rift2_07

@@ -20,9 +20,10 @@ Each act's rift holds its own set of classic maps. Their monsters' average level
 - **Act 4:** 19 maps, from level 104 to 133.
 - **Act 5:** 7 maps, from level 115 to 141.
 - **The Tidefall:** 10 maps, from level 125 to 139 (below).
+- **Skyfall:** 8 maps, from level 161 to 184 (below).
 
 Each rift opens 10 of its maps at a time and moves on to the next 10 every Monday at 00:00 UTC, working through all
-of them in turn. Act 5's rift has only 7 and the Tidefall's only 10, so they're always open.
+of them in turn. Act 5's rift has only 7, the Tidefall's only 10 and Skyfall's only 8, so they're always open.
 
 Each map has its official renewal spawns: the same monsters, counts, respawn times and MVPs as on an official renewal
 server. Renewal leaves 21 of these maps empty, so they keep their pre-renewal monsters instead; the site's
@@ -41,6 +42,17 @@ maps are newer than the acts', and most take more power than the Tidefall itself
 - **Varmundt's Mansion Garden:** broken machines, and a few stray books.
 - **Varmundt's Great Bath:** broken cleaning machines, and fish that don't mind the boiling water.
 
+### Skyfall's rift
+
+Once Windscar Adrift is open to you, the Wyrm Hunter in Skyreach can also open **Skyfall's Memory Rift**. Its monsters
+are at Skyfall's levels, and most of them have more HP than Skyfall's own:
+
+- **The Twisted Clock Tower:** its third floor, with the Time Holder, an MVP.
+- **Verus:** Research Building-WISH and the Eastern Ruins of Juperos, where old robots still work.
+- **The Lost Farm:** Pitayas of every color, and Boss Meow, an MVP.
+- **Rudus:** floors 2 and 3 of the Experiment Waste Disposal. R48-85-Bestia, an MVP, is on F2.
+- **The Second Warehouse:** two floors of broken warehouse machines, the toughest maps in any rift.
+
 ## Why go
 
 - **Cards:** most classic monsters live only in the rifts, so this is where their cards drop. Cards found only in
@@ -48,7 +60,7 @@ maps are newer than the acts', and most take more power than the Tidefall itself
   [Card album guide](/guide/album)).
 - **Common cards:** the Poring, Fabre and other common cards that fit any equipment come from classic monsters, so
   they're found here too.
-- **MVPs:** 49 rift maps have one, and the first kill of each MVP pays 1,000 Legacy XP (see the
+- **MVPs:** 52 rift maps have one, and the first kill of each MVP pays 1,000 Legacy XP (see the
   [Legacy guide](/guide/legacy)).
 - **Waystones:** any monster in Act 4's and Act 5's rifts, and those of level 105 and up in every rift, can drop a
   Waystone when its killer has reached Ascendancy (see the [Waystones guide](/guide/waystones)).

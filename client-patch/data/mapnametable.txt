@@ -1767,4 +1767,12 @@ a5_coil.rsw#Cloudbreak Coil#
 a5_rime.rsw#Rimeholt Asunder#
 a5_vault01.rsw#Allfather's Vault F1#
 a5_vault02.rsw#Allfather's Vault F2#
+a5_rift2_00.rsw#Memory Rift: Twisted Clock Tower F3#
+a5_rift2_01.rsw#Memory Rift: Research Building-WISH#
+a5_rift2_02.rsw#Memory Rift: Lost Farm#
+a5_rift2_03.rsw#Memory Rift: Eastern Ruins of Juperos#
+a5_rift2_04.rsw#Memory Rift: Rudus, Experiment Waste Disposal F2#
+a5_rift2_05.rsw#Memory Rift: Rudus, Experiment Waste Disposal F3#
+a5_rift2_06.rsw#Memory Rift: Second Warehouse F1#
+a5_rift2_07.rsw#Memory Rift: Second Warehouse F2#
 // --- End of custom maps ---

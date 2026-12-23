@@ -1510,15 +1510,19 @@ OnInstanceInit:
 }
 
 // F_GuideMenu <act>, "<guide>", "<offer>", "<option>": a camp guide's first menu, between its act's instance, the
-// act's Memory Rift, the Tidefall's for those who can enter it (in Act 3), and its Memory Instances
+// act's Memory Rift, the Tidefall's or Skyfall's for those who can enter it (in Acts 3 and 5), and its Memory Instances
 // (memory_instances.txt), and the character's materials crate (trades.txt). It returns when the player picks the
 // instance; the others and "Not now" end the conversation.
 function	script	F_GuideMenu	{
 	mes "[" + getarg(1) + "]";
 	mes getarg(2);
 	next;
-	.@tide = getarg(0) == 3 && !callfunc("F_ActLocked", 3, inarray($@A3Maps$, "a3_tide01"));
-	switch (select(getarg(3) + ":Step into the Memory Rift:" + (.@tide ? "Step into the Tidefall's Memory Rift" : "")
+	if (getarg(0) == 3 && !callfunc("F_ActLocked", 3, inarray($@A3Maps$, "a3_tide01")))
+		.@band = 6;
+	else if (getarg(0) == 5 && !callfunc("F_ActLocked", 5, inarray($@A5Maps$, "a5_isles")))
+		.@band = 7;
+	switch (select(getarg(3) + ":Step into the Memory Rift:" + (.@band ? "Step into " + (.@band == 6 ? "the Tidefall" :
+		"Skyfall") + "'s Memory Rift" : "")
 		+ ":Memory Instances:Choose a materials crate:Not now")) {
 	case 1:
 		return;
@@ -1527,7 +1531,7 @@ function	script	F_GuideMenu	{
 		callfunc "F_MemoryRift", getarg(0);
 	case 3:
 		clear;
-		callfunc "F_MemoryRift", 6;
+		callfunc "F_MemoryRift", .@band;
 	case 4:
 		clear;
 		callfunc "F_MemInst", getarg(0), getarg(1);

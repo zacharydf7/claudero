@@ -2016,9 +2016,10 @@ Body:
         bonus bLongAtkRate,3;
       }
       bonus bAddMaxWeight,3000;
-  # Waystones (npc/custom/waystones.txt), one for each tier (Tier 6 to 10, the Hell band, from 60474, and
-  # Tier 11 to 15, the Inferno band, from 60546): the Star Atlas
-  # opens a run from one, on the map and with the modifiers its random options hold. They're armor only so the client shows those options: no job can wear them.
+  # Waystones (npc/custom/waystones.txt), one for each tier (Tier 6 to 10, the Hell band, from 60474, Tier 11 to 15,
+  # the Inferno band, from 60546, and Tier 16 to 20, the Havoc band, from 60551): the Star Atlas opens a run from one, on
+  # the map and with the modifiers its random options hold. They're armor only so the client shows those options: no job
+  # can wear them.
   - Id: 60209
     AegisName: Waystone_1
     Name: Waystone (Tier 1)
@@ -2204,6 +2205,71 @@ Body:
   - Id: 60550
     AegisName: Waystone_15
     Name: Waystone (Tier 15)
+    Type: Armor
+    Buy: 2
+    Weight: 10
+    Jobs:
+      All: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    Flags:
+      DropEffect: PURPLE_PILLAR
+  - Id: 60551
+    AegisName: Waystone_16
+    Name: Waystone (Tier 16)
+    Type: Armor
+    Buy: 2
+    Weight: 10
+    Jobs:
+      All: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    Flags:
+      DropEffect: PURPLE_PILLAR
+  - Id: 60552
+    AegisName: Waystone_17
+    Name: Waystone (Tier 17)
+    Type: Armor
+    Buy: 2
+    Weight: 10
+    Jobs:
+      All: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    Flags:
+      DropEffect: PURPLE_PILLAR
+  - Id: 60553
+    AegisName: Waystone_18
+    Name: Waystone (Tier 18)
+    Type: Armor
+    Buy: 2
+    Weight: 10
+    Jobs:
+      All: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    Flags:
+      DropEffect: PURPLE_PILLAR
+  - Id: 60554
+    AegisName: Waystone_19
+    Name: Waystone (Tier 19)
+    Type: Armor
+    Buy: 2
+    Weight: 10
+    Jobs:
+      All: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    Flags:
+      DropEffect: PURPLE_PILLAR
+  - Id: 60555
+    AegisName: Waystone_20
+    Name: Waystone (Tier 20)
     Type: Armor
     Buy: 2
     Weight: 10
@@ -13258,6 +13324,21 @@ Body:
       bonus bMatkRate,5;
       autobonus2 "{ bonus bAtkRate,8; bonus bMatkRate,8; }",50,8000,BF_WEAPON|BF_MAGIC,
         "{ specialeffect2 EF_FIREHIT; }";
+  # The Havoc guardian's card (mob_db.yml, waystones.txt).
+  - Id: 63311
+    AegisName: Skyrender_Card
+    Name: Skyrender Card
+    Type: Card
+    Buy: 50000
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubEle,Ele_Wind,20;
+      bonus bLongAtkDef,10;
+      bonus bSpeedAddRate,10;
   - Id: 63280
     AegisName: Cloudmane_Cub_Card
     Name: Cloudmane Cub Card
@@ -96473,6 +96554,22 @@ Body:
       bonus bAtkRate,6;
       bonus bMatkRate,6;
       bonus bMaxHPrate,9;
+  - Id: 73311
+    AegisName: Foil_Skyrender_Card
+    Name: Foil Skyrender Card
+    Original: Skyrender_Card
+    Type: Card
+    Buy: 50000
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Wind,24;
+      bonus bLongAtkDef,12;
+      bonus bSpeedAddRate,12;
   - Id: 73786
     AegisName: Foil_Withered_Willow_Card
     Name: Foil Withered Willow Card

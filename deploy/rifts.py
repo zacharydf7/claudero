@@ -48,6 +48,7 @@ SHORT = [("Thanatos Tower Upper Level - ", "Thanatos "), ("Thanatos Tower Lower 
          ("Lighthalzen Field 2 (Grim Reaper's Valley)", "Grim Reaper's Valley"),
          ("Skellington, a Solitary Village in Niflheim", "Skellington"),
          ("Battle Field in the Underground Forest", "Underground Battlefield"),
+         ("Rudus, Experiment Waste Disposal", "Rudus Waste Disposal"),
          ("Scaraba Hole - Nightmare Mode", "Scaraba Hole (Nightmare)"),
          ("Abyss Lakes Underground Cave", "Abyss Lakes Cave"), ("El Mes Gorge (Valley of Abyss)", "El Mes Gorge")]
 

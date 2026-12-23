@@ -2080,6 +2080,7 @@
 63308#Unread#
 63309#Oathbound#
 63310#Unbidden#
+63311#Skytorn#
 63171#Forged#
 63172#Slagforged#
 63173#Cinder#
@@ -3077,6 +3078,7 @@
 73308#Unread#
 73309#Oathbound#
 73310#Unbidden#
+73311#Skytorn#
 73786#Barkskin#
 73787#Lost#
 73788#Graveborn#

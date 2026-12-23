@@ -73,11 +73,14 @@ RIFTS = {
         """.split(),
     6: """dic_dun01 dic_dun02 dic_dun03 dic_fild01 dic_fild02 bif_fild01 bif_fild02 rockmi1 ba_maison ba_bath
         """.split(),
+    7: """c_tower3_ verus02 ba_lost ver_eju sp_rudus2 sp_rudus3 ba_2whs01 ba_2whs02
+        """.split(),
 }
 # Each band's rift: the act whose camp guide opens it, and the band's name.
-BAND_RIFTS = {6: (3, "Tidefall")}
+BAND_RIFTS = {6: (3, "The Tidefall"), 7: (5, "Skyfall")}
 # The names of rift maps that the client's own table leaves out.
-RIFT_TITLES = {"ba_maison": "Varmundt's Mansion Garden", "ba_bath": "Varmundt's Great Bath"}
+RIFT_TITLES = {"ba_maison": "Varmundt's Mansion Garden", "ba_bath": "Varmundt's Great Bath",
+               "ba_lost": "Lost Farm", "ba_2whs01": "Second Warehouse F1", "ba_2whs02": "Second Warehouse F2"}
 # Rift maps that renewal leaves without spawns, which keep their pre-renewal monsters and warps (deploy/rifts.py).
 CLASSIC = ['cmd_fild05', 'ein_fild01', 'ein_fild10', 'gef_fild12', 'gef_fild13', 'gef_fild14', 'hu_fild03', 'hu_fild07',
            'pay_fild05', 'pay_fild11', 'ra_fild02', 'ra_fild07', 'ra_fild09', 'ra_fild10', 'ra_fild11', 'ra_fild13',
@@ -88,6 +91,10 @@ def rift_name(act, i):
     if act in BAND_RIFTS:
         return f"a{BAND_RIFTS[act][0]}_rift2_{i:02d}"
     return "a1_rift" if (act, i) == (1, 0) else f"a{act}_rift{i:03d}"
+
+
+def rift_clones(pool):
+    return [(rift_name(pool, i), source, None, None) for i, source in enumerate(RIFTS[pool])]
 
 
 def rift_title(source, shown):
@@ -305,8 +312,8 @@ CLONES += [
 CLONES += [
     ("a1_fild09", "nif_fild03", "Hangman's Grove", None),
 ]
-# The bands' Memory Rifts, last for the same reason.
-CLONES += [(rift_name(pool, i), source, None, None) for pool in BAND_RIFTS for i, source in enumerate(RIFTS[pool])]
+# The Tidefall's Memory Rift, last for the same reason.
+CLONES += rift_clones(6)
 # Soulfall (npc/custom/act4.txt, #205): Gallows Heath, the Weeping Fields and the Nameless Shore since the Valkyrie
 # Queen fell and the dead have nowhere to go, and the crypt under the shore, for third classes, with the originals' music, last so that the maps before
 # them keep their IDs.
@@ -333,6 +340,8 @@ CLONES += [
     ("a5_vault01", "hero_ent1", "Allfather's Vault F1", 123),
     ("a5_vault02", "herosria", "Allfather's Vault F2", 182),
 ]
+# Skyfall's Memory Rift, last for the same reason.
+CLONES += rift_clones(7)
 
 BEGIN = "// --- Custom maps, written by deploy/maps.py ---"
 END = "// --- End of custom maps ---"

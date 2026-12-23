@@ -1075,6 +1075,9 @@ Body:
   # The Inferno guardian (mob_db.yml).
   - Mob: WAY_PYREHOWL
     Sprite: MM_MUSPELLSKOLL
+  # The Havoc guardian (mob_db.yml).
+  - Mob: WAY_SKYRENDER
+    Sprite: LOST_DRAGON
   # The Poring King's Feast (mob_db.yml).
   - Mob: VEN_GORGING_PORING
     Sprite: PORING

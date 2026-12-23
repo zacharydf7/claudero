@@ -23309,6 +23309,61 @@ Body:
       - Item: Pyrehowl_Card
         Rate: 1
         StealProtected: true
+  # The Havoc guardian (npc/custom/waystones.txt, F_WayGuardian and F_WayDive): the boss at the end of the Waystones'
+  # Havoc band, faced at the Star Atlas with a Tier 20 Waystone. The run raises it to the tier's level (F_WayScale).
+  # Its breath is a cast to step out of (mob_skill_db.txt); the run's script makes it dive, calls its servants and
+  # enrages it.
+  - Id: 31636
+    AegisName: WAY_SKYRENDER
+    Name: Skyrender
+    Level: 99
+    Hp: 3000000
+    BaseExp: 1500000
+    JobExp: 1050000
+    MvpExp: 700000
+    Attack: 2500
+    Attack2: 1000
+    Defense: 150
+    MagicDefense: 120
+    Str: 150
+    Agi: 140
+    Vit: 130
+    Int: 150
+    Dex: 170
+    Luk: 100
+    AttackRange: 3
+    SkillRange: 12
+    ChaseRange: 14
+    Size: Large
+    Race: Dragon
+    Element: Wind
+    ElementLevel: 1
+    WalkSpeed: 130
+    AttackDelay: 1108
+    AttackMotion: 648
+    ClientAttackMotion: 432
+    DamageMotion: 576
+    Ai: 21
+    Class: Boss
+    Modes:
+      Mvp: true
+    MvpDrops:
+      - Item: Skyfall_Tempering_Stone
+        Rate: 6000
+      - Item: Yggdrasilberry
+        Rate: 5000
+    Drops:
+      - Item: Elunium
+        Rate: 5000
+      - Item: Oridecon
+        Rate: 5000
+      - Item: Skyfall_Tempering_Stone
+        Rate: 5000
+      - Item: Old_Card_Album
+        Rate: 300
+      - Item: Skyrender_Card
+        Rate: 1
+        StealProtected: true
   # The Gathering Garden's pests, and the plants that get up when they're overfed (npc/custom/garden.txt, #231). The
   # garden raises them from level 15 to the players' level. They give no EXP and drop nothing: what they're for is
   # feeding the beds.
@@ -29989,6 +30044,12 @@ Body:
     Modes:
       Crowd: true
   - Id: 2164  # Gold Rake Scaraba
+    Modes:
+      Crowd: true
+  - Id: 2921  # Owl Viscount
+    Modes:
+      Crowd: true
+  - Id: 2923  # Owl Marquis
     Modes:
       Crowd: true
   # An official MVP whose MVP EXP rAthena doesn't know, so it wouldn't count as one. Half its base EXP, as the Scaraba

@@ -977,13 +977,15 @@ export function earnedStars(record: VentureRecord | undefined) {
 }
 
 /** "best clear Tier 10, Dread guardian slain 3 times, Hell guardian slain once": an account's Waystone records. */
-export function waystoneText({ bestTier, guardianKills, hellKills, infernoKills }:
-  Pick<WaystoneRecord, "bestTier" | "guardianKills" | "hellKills" | "infernoKills">) {
+export function waystoneText({ bestTier, guardianKills, hellKills, infernoKills, havocKills }:
+  Pick<WaystoneRecord, "bestTier" | "guardianKills" | "hellKills" | "infernoKills" | "havocKills">) {
   const slain = (band: string, kills: number) =>
     kills === 0 ? "" : `, ${band} guardian slain ${kills === 1 ? "once" : `${count(kills)} times`}`;
   return `best clear Tier ${bestTier}${slain("Dread", guardianKills)}${slain("Hell", hellKills)}${
-    slain("Inferno", infernoKills)}`;
+    slain("Inferno", infernoKills)}${slain("Havoc", havocKills)}`;
 }
+
+const WAYSTONE_TIERS = "Waystone tiers 1 to 20, as far as your account has opened them";
 
 /** A Venture's card, with the account's stars and records when `signedIn`, and its boss's `picture` from the game. */
 function ventureCard(venture: Venture, record: VentureRecord | undefined, signedIn: boolean,
@@ -999,10 +1001,8 @@ function ventureCard(venture: Venture, record: VentureRecord | undefined, signed
       ${venture.waypoint ? `${venture.npc} offers it once you've found ${venture.waypoint.name}.` : ""}
       ${venture.levels
         ? `Levels ${venture.levels[0]} to ${venture.levels[1]}, recommended power ${venture.power}. At Ascendancy, once
-          you can open Waystones, you can also run it Empowered at Waystone tiers 1 to 15 (6 to 10 once your account
-          beats the Dread guardian, and 11 to 15 once it beats the Hell guardian).`
-        : `Ascendancy only: once you can open Waystones, you can run it at Waystone tiers 1 to 15 (6 to 10 once your
-          account beats the Dread guardian, and 11 to 15 once it beats the Hell guardian). Each tier is as hard as a Waystone of the same tier.`}</p>
+          you can open Waystones, you can also run it Empowered at ${WAYSTONE_TIERS}.`
+        : `Ascendancy only: once you can open Waystones, you can run it at ${WAYSTONE_TIERS}. Each tier is as hard as a Waystone of the same tier.`}</p>
     <ul class="files">
       <li>Length: ${venture.length.toLowerCase()}</li>
       <li>Known for: ${venture.knownFor}</li>

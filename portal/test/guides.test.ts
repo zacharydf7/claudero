@@ -151,14 +151,14 @@ test("riftsGuide_ShouldMatchTheGamesRifts_WhenGivenItsDatabase", () => {
   const { acts, bandRifts, riftWeekly } = db;
   const text = readFileSync(new URL("../src/guides/rifts.md", import.meta.url), "utf8").replace(/\s+/g, " ");
   for (const { act, rifts } of acts) assert.ok(text.includes(`**Act ${act}:** ${rifts.length} maps,`), `Act ${act}`);
-  for (const { name, rifts } of bandRifts) assert.ok(text.includes(`**The ${name}:** ${rifts.length} maps,`), name);
+  for (const { name, rifts } of bandRifts) assert.ok(text.includes(`**${name}:** ${rifts.length} maps,`), name);
   assert.ok(text.includes(`Each rift opens ${riftWeekly} of its maps at a time and moves on to the next ${riftWeekly} `
     + "every Monday"));
   const always = [...acts.map(({ act, rifts }) => ({ owner: `Act ${act}`, rifts })),
-    ...bandRifts.map(({ name, rifts }) => ({ owner: `the ${name}`, rifts }))]
+    ...bandRifts.map(({ name, rifts }) => ({ owner: name.replace(/^The /, "the "), rifts }))]
     .filter(({ rifts }) => rifts.length <= riftWeekly);
-  assert.ok(text.includes(always.map(({ owner, rifts }, i) =>
-    `${owner}'s${i ? "" : " rift has"} only ${rifts.length}`).join(" and ") + ", so they're always open"));
+  const few = always.map(({ owner, rifts }, i) => `${owner}'s${i ? "" : " rift has"} only ${rifts.length}`);
+  assert.ok(text.includes(`${few.slice(0, -1).join(", ")} and ${few.at(-1)}, so they're always open`));
   const mvpMaps = [...acts, ...bandRifts].flatMap(({ rifts }) => rifts).filter((map) => db.place.get(map)?.monsters
     .some(([id]) => db.monster.get(id)?.kind === "mvp")).length;
   assert.ok(text.includes(`${mvpMaps} rift maps have one`));
@@ -378,17 +378,20 @@ test("waystonesGuide_ShouldGiveTheGamesDropsAndTiers_WhenGivenTheKillHookAndEach
     .split("function\tscript\tF_WayKill")[1];
   const guide = readFileSync(new URL("../src/guides/waystones.md", import.meta.url), "utf8").replace(/\s+/g, " ");
   const chances = script.match(/\.@chance = \.@mvp \? (\d+) : \(\.@boss \? (\d+) : \(.*? \? (\d+) : (\d+)\)\);/)!;
+  const TIERS = 20;
   const [mvp, boss, elite, ordinary] = chances.slice(1).map((n) => (1000 / Number(n)).toLocaleString("en-US"));
   assert.ok(guide.includes(`an ordinary monster 1 time in ${ordinary}, an elite 1 time in ${elite}, a mini-boss 1 time `
     + `in ${boss} and an MVP 1 time in ${mvp}.`));
   const [, base, step, spread] = script.match(/\(getarg\(6\) - (\d+)\) \/ (\d+) \+ rand\(-(\d+), \3\)/)!.map(Number);
   const nearest = (level: number) => Math.trunc((level - base) / step);
   const { monsters } = loadDatabase();
-  const areas = [/^a1_ember/, /^a2_(glass|sealed)/, /^a3_(tide|shrine)/, /^a4_(soul|crypt)/, /^a5_(isles|coil)/].map((maps) => {
+  const areas = [
+    /^a1_ember/, /^a2_(glass|sealed)/, /^a3_(tide|shrine)/, /^a4_(soul|crypt)/, /^a5_(isles|coil|rime|vault)/,
+  ].map((maps) => {
     const found = monsters.filter((mob) => mob.maps.some(([map]) => maps.test(map)));
     assert.ok(found.some((mob) => mob.kind === "boss"), `a boss on ${maps}`);
     const levels = found.map((mob) => mob.level);
-    const [low, high] = [nearest(Math.min(...levels)) - spread, Math.min(15, nearest(Math.max(...levels)) + spread)];
+    const [low, high] = [nearest(Math.min(...levels)) - spread, Math.min(TIERS, nearest(Math.max(...levels)) + spread)];
     return low === high ? `${low}` : `${low} to ${high}`;
   });
   assert.ok(guide.includes(`That's Tier ${areas[0]} in Emberfall, ${areas[1]} in the Glassfall, ${areas[2]} in the `

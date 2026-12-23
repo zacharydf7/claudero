@@ -1764,6 +1764,9 @@
 31597,Pyrehowl@NPC_FLAMECROSS,attack,711,5,1500,1500,9000,no,self,always,0,,,,,,,
 31597,Pyrehowl@NPC_FIREATTACK,attack,186,5,1000,500,5000,no,target,always,0,,,,,,6,
 31597,Pyrehowl@NPC_BLEEDING,attack,660,3,800,0,8000,yes,target,always,0,,,,,,,
+// The Havoc guardian (npc/custom/waystones.txt). Its breath takes a second to cast.
+31636,Skyrender@NPC_WINDATTACK,attack,187,5,1000,500,5000,no,target,always,0,,,,,,6,
+31636,Skyrender@NPC_THUNDERBREATH,attack,656,5,1200,1000,9000,no,target,always,0,,,,,,,
 // The Poring King's Feast (npc/custom/ventures.txt).
 31427,Gorging Drops@NPC_FIREATTACK,attack,186,1,500,0,5000,yes,target,always,0,,,,,,,
 31428,Gorging Poporing@NPC_POISONATTACK,attack,188,1,500,0,5000,yes,target,always,0,,,,,,,

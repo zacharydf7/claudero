@@ -3,9 +3,9 @@
 Fight a third-class boss again whenever you like. The Reckoner stands near the Turnkey in Lanternhold, and lets in third
 classes who have beaten the Valkyrie Queen. Go alone or with your party.
 
-She can call back any rare monster or field boss of Emberfall, the Glassfall, the Tidefall and Soulfall that your
-account has already killed. It takes **twice the materials its gravestone would**, and she counts your Kafra storage and
-lockers too. There's no limit on fights. The boss gives its usual EXP and drops.
+She can call back any rare monster or field boss of Emberfall, the Glassfall, the Tidefall, Soulfall and Skyfall that
+your account has already killed. It takes **twice the materials its gravestone would**, and she counts your Kafra
+storage and lockers too. There's no limit on fights. The boss gives its usual EXP and drops.
 
 ## What the ring does
 
@@ -23,7 +23,7 @@ boss chooses them.
 | Thirst | Nobody uses items. They're locked until the fight ends. |
 | Frailty | The boss hits half again as hard. |
 | One Breath | Nobody falls. Being revived on the spot by Kaizel doesn't break it. |
-| Haste | Finish it in time: 40 seconds to about 4 minutes, by the boss's HP. |
+| Haste | Finish it in time: 40 seconds to 4 and a half minutes, by the boss's HP. |
 | Light | Nobody spends 5 seconds more than 9 cells from the lantern in the middle. |
 | Motion | Nobody stands on one spot for 5 seconds. |
 
@@ -41,5 +41,6 @@ If you break a vow, the fight goes on and that vow stops counting. If anyone lea
 The first time your account beats each boss with three vows kept, you get 100 Legacy XP. Each boss's page in the
 [database](/database) shows your best.
 
-For the same materials, the gravestone a boss leaves on its own map gives you twice as many fights. For its uniques, two
-vows here break even with that, and three come out ahead.
+For the same materials, the gravestone a boss leaves on its own map gives you twice as many fights. For the
+boss's uniques, two vows here break even with that, and three come out ahead. The Seat-Taker leaves no gravestone, so
+calling it back takes 40 Torn Orders.

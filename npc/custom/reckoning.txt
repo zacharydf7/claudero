@@ -16,32 +16,39 @@
 
 OnInit:
 	// The bosses, by band.
-	setarray .Band$, "Emberfall", "The Glassfall", "The Tidefall", "Soulfall";
+	setarray .Band$, "Emberfall", "The Glassfall", "The Tidefall", "Soulfall", "Skyfall";
 	setarray .Mob, 31501, 31498, 31499, 31502, 31503,	// Ashwing, Slag Tusker, Emberweaver, Kindled Queen, Heartfire
 		31516, 31517, 31519, 31520, 31525,	// Glasshide Mammoth, Glassmaw, Old Stormfang, Glasstorm Serpent, the king
 		31539, 31540, 31542, 31543, 31548,	// Old Mudjaw, Drowned Banyan, Ironclaw, Keelbreaker, Gorgon Matriarch
-		31572, 31578, 31584, 31590, 31596;	// Thrice-Hanged Jack, Toll-Taker, Captain Hark, Broker, Chooser
+		31572, 31578, 31584, 31590, 31596,	// Thrice-Hanged Jack, Toll-Taker, Captain Hark, Broker, Chooser
+		31609, 31616, 31622, 31628, 31634;	// The Unmoored, Hollowhorn, Coldest Guest, Armsbearer, Seat-Taker
 	.PerBand = 5;
 	.CostMult = 2;	// times the gravestone's cost
+	setarray .Cost31634, 60566, 20;	// The Seat-Taker has no gravestone (tombs.txt), so it costs Torn Orders here.
 	setarray .Vow$, "Thirst", "Frailty", "One Breath", "Haste", "Light", "Motion";
 	setarray .Rule$, "nobody uses an item", "it hits half again as hard", "nobody falls", "%d seconds to finish it",
 		"nobody leaves the lantern's light for 5 seconds", "nobody stands still for 5 seconds";
 	.MaxVows = 3;
+	// The HP each second of the vow of Haste is for, by band. Skyfall's bosses have several times as much.
+	setarray .HasteHp, 15000, 15000, 15000, 15000, 75000;
 	setarray .Odds, 100, 150, 200, 300;	// percent of the uniques' chance, by vows kept
 	end;
 }
 
 // F_ReckonPrice <boss>, <item>, <amount>: sets the item and amount calling the boss back takes.
 function	script	F_ReckonPrice	{
-	set getarg(1), getelementofarray(getvariableofnpc(getd(".Cost" + getarg(0)), "TombSummon"), 0);
-	set getarg(2), getelementofarray(getvariableofnpc(getd(".Cost" + getarg(0)), "TombSummon"), 1)
+	.@npc$ = getvariableofnpc(getd(".Cost" + getarg(0)), "TombSummon") ? "TombSummon" : "Reckoning";
+	set getarg(1), getelementofarray(getvariableofnpc(getd(".Cost" + getarg(0)), .@npc$), 0);
+	set getarg(2), getelementofarray(getvariableofnpc(getd(".Cost" + getarg(0)), .@npc$), 1)
 		* getvariableofnpc(.CostMult, "Reckoning");
 	return;
 }
 
 // F_ReckonHaste <boss>: the seconds the vow of Haste gives, by the boss's HP.
 function	script	F_ReckonHaste	{
-	return 30 + getmonsterinfo(getarg(0), MOB_MAXHP) / 15000;
+	.@band = inarray(getvariableofnpc(.Mob, "Reckoning"), getarg(0)) / getvariableofnpc(.PerBand, "Reckoning");
+	.@rate = getelementofarray(getvariableofnpc(.HasteHp, "Reckoning"), .@band);
+	return 30 + getmonsterinfo(getarg(0), MOB_MAXHP) / .@rate;
 }
 
 // F_ReckonRule <vow>, <boss>: a vow's rule, as "Haste - 60 seconds to finish it".
@@ -87,8 +94,8 @@ a4_camp,212,196,4	script	Reckoner	4_F_VALKYRIE,{
 // F_ReckonHelp "<speaker>": how the ring works.
 function	script	F_ReckonHelp	{
 	mes "[" + getarg(0) + "]";
-	mes "I can call back any rare monster or field boss of Emberfall, the Glassfall, the Tidefall and Soulfall that " +
-		"someone on your account has killed. It takes twice the materials its gravestone would.";
+	mes "I can call back any rare monster or field boss of Emberfall, the Glassfall, the Tidefall, Soulfall and " +
+		"Skyfall that someone on your account has killed. It takes twice the materials its gravestone would.";
 	mes "It leaves its own tricks at home. The ring has one: it remembers where you stand. When the ground lights up " +
 		"under you, move.";
 	next;
@@ -150,12 +157,13 @@ S_Leave:
 // S_Call: the boss, its vows and its price, then the fight.
 S_Call:
 	.@per = getvariableofnpc(.PerBand, "Reckoning");
-	for (.@i = 0; .@i < 20; .@i++) {
+	.@bands = getarraysize(getvariableofnpc(.Band$, "Reckoning"));
+	for (.@i = 0; .@i < .@bands * .@per; .@i++) {
 		.@mobs[.@i] = getelementofarray(getvariableofnpc(.Mob, "Reckoning"), .@i);
 		if (#BestKill[.@mobs[.@i]])
 			.@known[.@i / .@per]++;
 	}
-	for (.@b = 0; .@b < 4; .@b++) {
+	for (.@b = 0; .@b < .@bands; .@b++) {
 		if (.@known[.@b])
 			.@bandmenu$ += getelementofarray(getvariableofnpc(.Band$, "Reckoning"), .@b) + " (" + .@known[.@b] + " of "
 				+ .@per + ")";
@@ -169,7 +177,7 @@ S_Call:
 		close;
 	}
 	.@b = select(.@bandmenu$ + "Not yet") - 1;
-	if (.@b == 4)
+	if (.@b == .@bands)
 		close;
 	for (.@i = 0; .@i < .@per; .@i++) {
 		.@mob = .@mobs[.@b * .@per + .@i];

@@ -13,7 +13,7 @@ const DB = indexDatabase({ items: [], monsters: [], maps: [], options: {}, mapNa
   acts: [{ act: 1, areas: [], waypoints: [], rifts: maps(1, 25), classic: ["a1_rift5"] },
     { act: 3, areas: [], waypoints: [], rifts: maps(3, 15), classic: [] },
     { act: 5, areas: [], waypoints: [], rifts: maps(5, 7), classic: [] }],
-  bandRifts: [{ name: "Tidefall", rifts: ["a3_rift2_00"] }] });
+  bandRifts: [{ name: "The Tidefall", rifts: ["a3_rift2_00"] }] });
 // Tuesday, December 15, 2026: the week from Monday the 14th opens Act 1's maps 0 to 4 and 20 to 24, and Act 3's 5 to
 // 14.
 const NOW = Date.UTC(2026, 11, 15, 12);

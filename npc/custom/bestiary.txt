@@ -357,9 +357,11 @@ function	script	F_BestArea	{
 		if (.@i >= 0)
 			return getd("$@A" + .@act + "Names$[" + .@i + "]");
 	}
-	// A Memory Rift (rifts.txt), named a<act>_rift, or a3_rift2 for the Tidefall's
+	// A Memory Rift (rifts.txt), named a<act>_rift, or a3_rift2 for the Tidefall's and a5_rift2 for Skyfall's
 	if (compare(getarg(0), "a3_rift2_"))
 		return "Memory Rift (Tidefall)";
+	if (compare(getarg(0), "a5_rift2_"))
+		return "Memory Rift (Skyfall)";
 	if (compare(getarg(0), "_rift"))
 		return "Memory Rift (Act " + charat(getarg(0), 1) + ")";
 	return getarg(0);

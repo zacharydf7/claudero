@@ -289,13 +289,13 @@ S_Roll:
 	// (SC_PERIOD_RECEIVEITEM_2ND) and the Witching Hour (MF_DROPBONUS). @setdroprate uses SC_ITEMBOOST too, and .@boost
 	// already counts its rate, so the status is ignored while @setdroprate is on. Monsters spawned with a kill event of
 	// their own, such as quest waves, still drop them unrolled through the map server, unless they set UMOB_KILLEVENT.
-	// A Waystone run drops them three times as often (waystones.txt), and an Inferno one five times, but not an
+	// A Waystone run drops them its band's number of times as often ($@WayBandDrop in waystones.txt), but not an
 	// Empowered Venture.
 	.@waymult = 1;
 	.@wayid = callfunc("F_WayHere");
 	if (.@wayid) {
 		if (!getinstancevar('Venture, .@wayid))
-			.@waymult = getinstancevar('WayTier, .@wayid) > 10 ? 5 : 3;
+			.@waymult = $@WayBandDrop[callfunc("F_WayBand", getinstancevar('WayTier, .@wayid))];
 	}
 	getmobdrops(.@mob);
 	.@bestdrop = $@BestDrop[callfunc("F_BestTier", .@mob, #BestKill[.@mob])];

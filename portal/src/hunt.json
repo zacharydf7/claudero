@@ -19605,6 +19605,182 @@
    ]
   },
   {
+   "id": 4625,
+   "name": "Time Holder Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Time Holder",
+     "level": 170,
+     "chance": 1.0,
+     "boss": true,
+     "places": [
+      {
+       "map": "a5_rift2_00",
+       "name": "Memory Rift: Twisted Clock Tower F3",
+       "act": 5,
+       "power": 5774
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 4627,
+   "name": "Big Bell Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Big Bell",
+     "level": 163,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_rift2_00",
+       "name": "Memory Rift: Twisted Clock Tower F3",
+       "act": 5,
+       "power": 5774
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 4630,
+   "name": "Nightmare Timer Keeper Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Time Keeper",
+     "level": 165,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_rift2_00",
+       "name": "Memory Rift: Twisted Clock Tower F3",
+       "act": 5,
+       "power": 5774
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 4631,
+   "name": "Owl Viscount Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Owl Viscount",
+     "level": 168,
+     "chance": 0.1,
+     "boss": true,
+     "places": [
+      {
+       "map": "a5_rift2_00",
+       "name": "Memory Rift: Twisted Clock Tower F3",
+       "act": 5,
+       "power": 5774
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 4632,
+   "name": "Owl Marquees Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Owl Marquis",
+     "level": 170,
+     "chance": 0.1,
+     "boss": true,
+     "places": [
+      {
+       "map": "a5_rift2_00",
+       "name": "Memory Rift: Twisted Clock Tower F3",
+       "act": 5,
+       "power": 5774
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 27015,
+   "name": "Repair Robot Turbo Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Repair Robot Turbo",
+     "level": 158,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_rift2_01",
+       "name": "Memory Rift: Research Building-WISH",
+       "act": 5,
+       "power": 3249
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 27016,
+   "name": "Exploration Rover Turbo Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Explorer Robot Turbo",
+     "level": 171,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_rift2_01",
+       "name": "Memory Rift: Research Building-WISH",
+       "act": 5,
+       "power": 3249
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 27149,
+   "name": "Heart Hunter Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Heart Hunter Skirmisher",
+     "level": 176,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_rift2_06",
+       "name": "Memory Rift: Second Warehouse F1",
+       "act": 5,
+       "power": 7364
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
    "id": 27157,
    "name": "Wood Goblin Card",
    "kind": "card",
@@ -19909,6 +20085,188 @@
        "name": "Memory Rift: Rockridge Mine",
        "act": 3,
        "power": 3659
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 27307,
+   "name": "Greater Bellare Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "High Hunter Bellare",
+     "level": 165,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_rift2_04",
+       "name": "Memory Rift: Rudus, Experiment Waste Disposal F2",
+       "act": 5,
+       "power": 6301
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 27309,
+   "name": "Greater Sanare Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "High Hunter Sanare",
+     "level": 168,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_rift2_04",
+       "name": "Memory Rift: Rudus, Experiment Waste Disposal F2",
+       "act": 5,
+       "power": 6301
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 27310,
+   "name": "Plaga Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Plaga",
+     "level": 164,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_rift2_04",
+       "name": "Memory Rift: Rudus, Experiment Waste Disposal F2",
+       "act": 5,
+       "power": 6301
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 27311,
+   "name": "Mutant Plaga Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Mutant Plaga",
+     "level": 178,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_rift2_05",
+       "name": "Memory Rift: Rudus, Experiment Waste Disposal F3",
+       "act": 5,
+       "power": 4840
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 27313,
+   "name": "Mutant Dolor Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Mutant Dolor",
+     "level": 173,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_rift2_05",
+       "name": "Memory Rift: Rudus, Experiment Waste Disposal F3",
+       "act": 5,
+       "power": 4840
+      },
+      {
+       "map": "a5_rift2_04",
+       "name": "Memory Rift: Rudus, Experiment Waste Disposal F2",
+       "act": 5,
+       "power": 6301
+      }
+     ],
+     "total": 2
+    }
+   ]
+  },
+  {
+   "id": 27315,
+   "name": "Mutant Venenum Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Mutant Venenum",
+     "level": 176,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_rift2_05",
+       "name": "Memory Rift: Rudus, Experiment Waste Disposal F3",
+       "act": 5,
+       "power": 4840
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 27317,
+   "name": "Mutant Twin Caput Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Mutant Twin Caput",
+     "level": 175,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_rift2_05",
+       "name": "Memory Rift: Rudus, Experiment Waste Disposal F3",
+       "act": 5,
+       "power": 4840
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 27319,
+   "name": "R48-85-BESTIA Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "R48-85-Bestia",
+     "level": 174,
+     "chance": 1.0,
+     "boss": true,
+     "places": [
+      {
+       "map": "a5_rift2_04",
+       "name": "Memory Rift: Rudus, Experiment Waste Disposal F2",
+       "act": 5,
+       "power": 6301
       }
      ],
      "total": 1
@@ -20407,7 +20765,7 @@
       "power": 931
      }
     ],
-    "total": 256
+    "total": 264
    },
    "marks": 350
   },
@@ -22639,7 +22997,7 @@
       "power": 931
      }
     ],
-    "total": 256
+    "total": 264
    },
    "marks": 350
   },
@@ -22701,7 +23059,7 @@
       "power": 1023
      }
     ],
-    "total": 240
+    "total": 248
    },
    "marks": 375
   },
@@ -22763,7 +23121,7 @@
       "power": 931
      }
     ],
-    "total": 256
+    "total": 264
    },
    "marks": 350
   },
@@ -22825,7 +23183,7 @@
       "power": 931
      }
     ],
-    "total": 256
+    "total": 264
    },
    "marks": 350
   },
@@ -22887,7 +23245,7 @@
       "power": 931
      }
     ],
-    "total": 256
+    "total": 264
    },
    "marks": 350
   },
@@ -22949,7 +23307,7 @@
       "power": 931
      }
     ],
-    "total": 256
+    "total": 264
    },
    "marks": 350
   },
@@ -23011,7 +23369,7 @@
       "power": 1091
      }
     ],
-    "total": 230
+    "total": 238
    },
    "marks": 400
   },
@@ -23073,7 +23431,7 @@
       "power": 931
      }
     ],
-    "total": 256
+    "total": 264
    },
    "marks": 350
   },
@@ -23135,7 +23493,7 @@
       "power": 1091
      }
     ],
-    "total": 230
+    "total": 238
    },
    "marks": 400
   },
@@ -23197,7 +23555,7 @@
       "power": 931
      }
     ],
-    "total": 256
+    "total": 264
    },
    "marks": 350
   },
@@ -23259,7 +23617,7 @@
       "power": 931
      }
     ],
-    "total": 256
+    "total": 264
    },
    "marks": 350
   },
@@ -23321,7 +23679,7 @@
       "power": 931
      }
     ],
-    "total": 256
+    "total": 264
    },
    "marks": 350
   },
@@ -23383,7 +23741,7 @@
       "power": 931
      }
     ],
-    "total": 256
+    "total": 264
    },
    "marks": 350
   },
@@ -23445,7 +23803,7 @@
       "power": 1023
      }
     ],
-    "total": 240
+    "total": 248
    },
    "marks": 375
   },
@@ -23507,7 +23865,7 @@
       "power": 1091
      }
     ],
-    "total": 230
+    "total": 238
    },
    "marks": 400
   },
@@ -23569,7 +23927,7 @@
       "power": 1091
      }
     ],
-    "total": 230
+    "total": 238
    },
    "marks": 400
   },
@@ -23631,7 +23989,7 @@
       "power": 1091
      }
     ],
-    "total": 230
+    "total": 238
    },
    "marks": 400
   },
@@ -23693,7 +24051,7 @@
       "power": 1317
      }
     ],
-    "total": 202
+    "total": 210
    },
    "marks": 450
   },
@@ -23755,7 +24113,7 @@
       "power": 931
      }
     ],
-    "total": 256
+    "total": 264
    },
    "marks": 350
   },
@@ -25615,7 +25973,7 @@
       "power": 931
      }
     ],
-    "total": 256
+    "total": 264
    },
    "marks": 350
   },
@@ -25677,7 +26035,7 @@
       "power": 931
      }
     ],
-    "total": 256
+    "total": 264
    },
    "marks": 350
   },
@@ -25739,7 +26097,7 @@
       "power": 931
      }
     ],
-    "total": 256
+    "total": 264
    },
    "marks": 350
   },
@@ -25801,7 +26159,7 @@
       "power": 1091
      }
     ],
-    "total": 230
+    "total": 238
    },
    "marks": 400
   },
@@ -28157,7 +28515,7 @@
       "power": 931
      }
     ],
-    "total": 256
+    "total": 264
    },
    "marks": 350
   },
@@ -28219,7 +28577,7 @@
       "power": 931
      }
     ],
-    "total": 256
+    "total": 264
    },
    "marks": 350
   },
@@ -28901,7 +29259,7 @@
       "power": 1181
      }
     ],
-    "total": 215
+    "total": 223
    },
    "marks": 425
   },
@@ -28963,7 +29321,7 @@
       "power": 1181
      }
     ],
-    "total": 215
+    "total": 223
    },
    "marks": 425
   },
@@ -29025,7 +29383,7 @@
       "power": 1181
      }
     ],
-    "total": 215
+    "total": 223
    },
    "marks": 425
   },
@@ -29087,7 +29445,7 @@
       "power": 1181
      }
     ],
-    "total": 215
+    "total": 223
    },
    "marks": 425
   },
@@ -29149,7 +29507,7 @@
       "power": 1181
      }
     ],
-    "total": 215
+    "total": 223
    },
    "marks": 425
   },
@@ -29211,7 +29569,7 @@
       "power": 1181
      }
     ],
-    "total": 215
+    "total": 223
    },
    "marks": 425
   },
@@ -29273,7 +29631,7 @@
       "power": 1181
      }
     ],
-    "total": 215
+    "total": 223
    },
    "marks": 425
   },
@@ -29335,7 +29693,7 @@
       "power": 1181
      }
     ],
-    "total": 215
+    "total": 223
    },
    "marks": 425
   },
@@ -29397,7 +29755,7 @@
       "power": 1181
      }
     ],
-    "total": 215
+    "total": 223
    },
    "marks": 425
   },
@@ -29459,7 +29817,7 @@
       "power": 1181
      }
     ],
-    "total": 215
+    "total": 223
    },
    "marks": 425
   },
@@ -29521,7 +29879,7 @@
       "power": 1181
      }
     ],
-    "total": 215
+    "total": 223
    },
    "marks": 425
   },
@@ -29583,7 +29941,7 @@
       "power": 1181
      }
     ],
-    "total": 215
+    "total": 223
    },
    "marks": 425
   },
@@ -29645,7 +30003,7 @@
       "power": 1181
      }
     ],
-    "total": 215
+    "total": 223
    },
    "marks": 425
   },
@@ -29707,7 +30065,7 @@
       "power": 1181
      }
     ],
-    "total": 215
+    "total": 223
    },
    "marks": 425
   },
@@ -29769,7 +30127,7 @@
       "power": 1181
      }
     ],
-    "total": 215
+    "total": 223
    },
    "marks": 425
   },
@@ -29831,7 +30189,7 @@
       "power": 1181
      }
     ],
-    "total": 215
+    "total": 223
    },
    "marks": 425
   },
@@ -31570,7 +31928,7 @@
       "power": 931
      }
     ],
-    "total": 256
+    "total": 264
    },
    "marks": 350
   },
@@ -31632,7 +31990,7 @@
       "power": 1023
      }
     ],
-    "total": 240
+    "total": 248
    },
    "marks": 375
   },
@@ -31694,7 +32052,7 @@
       "power": 1023
      }
     ],
-    "total": 234
+    "total": 242
    },
    "marks": 390
   },
@@ -31756,7 +32114,7 @@
       "power": 1122
      }
     ],
-    "total": 224
+    "total": 232
    },
    "marks": 410
   },
@@ -31818,7 +32176,7 @@
       "power": 1257
      }
     ],
-    "total": 211
+    "total": 219
    },
    "marks": 430
   },
@@ -31880,7 +32238,7 @@
       "power": 1317
      }
     ],
-    "total": 202
+    "total": 210
    },
    "marks": 450
   },
@@ -31942,7 +32300,7 @@
       "power": 1441
      }
     ],
-    "total": 172
+    "total": 180
    },
    "marks": 475
   },
@@ -32004,7 +32362,7 @@
       "power": 1627
      }
     ],
-    "total": 152
+    "total": 160
    },
    "marks": 500
   },
@@ -32066,7 +32424,7 @@
       "power": 1758
      }
     ],
-    "total": 132
+    "total": 140
    },
    "marks": 525
   },
@@ -39379,7 +39737,7 @@
       "power": 2008
      }
     ],
-    "total": 101
+    "total": 109
    },
    "marks": 525,
    "monsters": [
@@ -39458,7 +39816,7 @@
       "power": 2008
      }
     ],
-    "total": 101
+    "total": 109
    },
    "marks": 525,
    "monsters": [
@@ -39543,7 +39901,7 @@
       "power": 2008
      }
     ],
-    "total": 101
+    "total": 109
    },
    "marks": 525,
    "monsters": [
@@ -39628,7 +39986,7 @@
       "power": 2008
      }
     ],
-    "total": 101
+    "total": 109
    },
    "marks": 525,
    "monsters": [
@@ -39707,7 +40065,7 @@
       "power": 2008
      }
     ],
-    "total": 101
+    "total": 109
    },
    "marks": 525,
    "monsters": [
@@ -39792,7 +40150,7 @@
       "power": 2008
      }
     ],
-    "total": 101
+    "total": 109
    },
    "marks": 525,
    "monsters": [
@@ -39877,7 +40235,7 @@
       "power": 2008
      }
     ],
-    "total": 101
+    "total": 109
    },
    "marks": 525,
    "monsters": [
@@ -39962,7 +40320,7 @@
       "power": 2008
      }
     ],
-    "total": 101
+    "total": 109
    },
    "marks": 525,
    "monsters": [
@@ -40041,7 +40399,7 @@
       "power": 2008
      }
     ],
-    "total": 101
+    "total": 109
    },
    "marks": 525,
    "monsters": [
@@ -40126,7 +40484,7 @@
       "power": 2008
      }
     ],
-    "total": 101
+    "total": 109
    },
    "marks": 525,
    "monsters": [
@@ -40211,7 +40569,7 @@
       "power": 2008
      }
     ],
-    "total": 101
+    "total": 109
    },
    "marks": 525,
    "monsters": [
@@ -40290,7 +40648,7 @@
       "power": 2008
      }
     ],
-    "total": 101
+    "total": 109
    },
    "marks": 525,
    "monsters": [
@@ -40375,7 +40733,7 @@
       "power": 2008
      }
     ],
-    "total": 101
+    "total": 109
    },
    "marks": 525,
    "monsters": [
@@ -40460,7 +40818,7 @@
       "power": 2008
      }
     ],
-    "total": 101
+    "total": 109
    },
    "marks": 525,
    "monsters": [
@@ -40589,7 +40947,7 @@
       "power": 2008
      }
     ],
-    "total": 101
+    "total": 109
    },
    "marks": 525,
    "monsters": [
@@ -40674,7 +41032,7 @@
       "power": 2008
      }
     ],
-    "total": 101
+    "total": 109
    },
    "marks": 525,
    "monsters": [
@@ -40759,7 +41117,7 @@
       "power": 2008
      }
     ],
-    "total": 101
+    "total": 109
    },
    "marks": 525,
    "monsters": [
@@ -40844,7 +41202,7 @@
       "power": 2008
      }
     ],
-    "total": 101
+    "total": 109
    },
    "marks": 525,
    "monsters": [
@@ -40923,7 +41281,7 @@
       "power": 2008
      }
     ],
-    "total": 101
+    "total": 109
    },
    "marks": 525,
    "monsters": [
@@ -41002,7 +41360,7 @@
       "power": 2008
      }
     ],
-    "total": 101
+    "total": 109
    },
    "marks": 525,
    "monsters": [
@@ -41081,7 +41439,7 @@
       "power": 2008
      }
     ],
-    "total": 101
+    "total": 109
    },
    "marks": 525,
    "monsters": [
@@ -41187,7 +41545,7 @@
       "power": 2008
      }
     ],
-    "total": 101
+    "total": 109
    },
    "marks": 525,
    "monsters": [
@@ -41266,7 +41624,7 @@
       "power": 2008
      }
     ],
-    "total": 101
+    "total": 109
    },
    "marks": 525,
    "monsters": [
@@ -41351,7 +41709,7 @@
       "power": 2008
      }
     ],
-    "total": 101
+    "total": 109
    },
    "marks": 525,
    "monsters": [
@@ -41436,7 +41794,7 @@
       "power": 2008
      }
     ],
-    "total": 101
+    "total": 109
    },
    "marks": 525,
    "monsters": [
@@ -41521,7 +41879,7 @@
       "power": 2008
      }
     ],
-    "total": 101
+    "total": 109
    },
    "marks": 525,
    "monsters": [
@@ -41627,7 +41985,7 @@
       "power": 2008
      }
     ],
-    "total": 101
+    "total": 109
    },
    "marks": 525,
    "monsters": [
@@ -41706,7 +42064,7 @@
       "power": 2008
      }
     ],
-    "total": 101
+    "total": 109
    },
    "marks": 525,
    "monsters": [
@@ -41791,7 +42149,7 @@
       "power": 2008
      }
     ],
-    "total": 101
+    "total": 109
    },
    "marks": 525,
    "monsters": [
@@ -41870,7 +42228,7 @@
       "power": 2008
      }
     ],
-    "total": 101
+    "total": 109
    },
    "marks": 525,
    "monsters": [
@@ -41970,7 +42328,7 @@
       "power": 2008
      }
     ],
-    "total": 101
+    "total": 109
    },
    "marks": 525,
    "monsters": [
@@ -42055,7 +42413,7 @@
       "power": 2008
      }
     ],
-    "total": 101
+    "total": 109
    },
    "marks": 525,
    "monsters": [
@@ -42140,7 +42498,7 @@
       "power": 2008
      }
     ],
-    "total": 101
+    "total": 109
    },
    "marks": 525,
    "monsters": [
@@ -42219,7 +42577,7 @@
       "power": 2008
      }
     ],
-    "total": 101
+    "total": 109
    },
    "marks": 525,
    "monsters": [
@@ -42298,7 +42656,7 @@
       "power": 2008
      }
     ],
-    "total": 101
+    "total": 109
    },
    "marks": 525,
    "monsters": [
@@ -42383,7 +42741,7 @@
       "power": 2008
      }
     ],
-    "total": 101
+    "total": 109
    },
    "marks": 525,
    "monsters": [
@@ -42462,7 +42820,7 @@
       "power": 2008
      }
     ],
-    "total": 101
+    "total": 109
    },
    "marks": 525,
    "monsters": [
@@ -42547,7 +42905,7 @@
       "power": 2008
      }
     ],
-    "total": 101
+    "total": 109
    },
    "marks": 525,
    "monsters": [
@@ -42632,7 +42990,7 @@
       "power": 2008
      }
     ],
-    "total": 101
+    "total": 109
    },
    "marks": 525,
    "monsters": [
@@ -42874,7 +43232,7 @@
       "power": 2008
      }
     ],
-    "total": 101
+    "total": 109
    },
    "marks": 525,
    "monsters": [
@@ -42959,7 +43317,7 @@
       "power": 2008
      }
     ],
-    "total": 101
+    "total": 109
    },
    "marks": 525,
    "monsters": [
@@ -43038,7 +43396,7 @@
       "power": 2008
      }
     ],
-    "total": 101
+    "total": 109
    },
    "marks": 525,
    "monsters": [
@@ -43138,7 +43496,7 @@
       "power": 2008
      }
     ],
-    "total": 101
+    "total": 109
    },
    "marks": 525,
    "monsters": [
@@ -43223,7 +43581,7 @@
       "power": 2008
      }
     ],
-    "total": 101
+    "total": 109
    },
    "marks": 525,
    "monsters": [
@@ -43308,7 +43666,7 @@
       "power": 2008
      }
     ],
-    "total": 101
+    "total": 109
    },
    "marks": 525,
    "monsters": [
@@ -43393,7 +43751,7 @@
       "power": 2008
      }
     ],
-    "total": 101
+    "total": 109
    },
    "marks": 525,
    "monsters": [
@@ -43472,7 +43830,7 @@
       "power": 2008
      }
     ],
-    "total": 101
+    "total": 109
    },
    "marks": 525,
    "monsters": [
@@ -43551,7 +43909,7 @@
       "power": 2008
      }
     ],
-    "total": 101
+    "total": 109
    },
    "marks": 525,
    "monsters": [
@@ -43636,7 +43994,7 @@
       "power": 2008
      }
     ],
-    "total": 101
+    "total": 109
    },
    "marks": 525,
    "monsters": [
@@ -43721,7 +44079,7 @@
       "power": 2008
      }
     ],
-    "total": 101
+    "total": 109
    },
    "marks": 525,
    "monsters": [
@@ -43827,7 +44185,7 @@
       "power": 2008
      }
     ],
-    "total": 101
+    "total": 109
    },
    "marks": 525,
    "monsters": [
@@ -43927,7 +44285,7 @@
       "power": 2008
      }
     ],
-    "total": 101
+    "total": 109
    },
    "marks": 525,
    "monsters": [
@@ -44006,7 +44364,7 @@
       "power": 2008
      }
     ],
-    "total": 101
+    "total": 109
    },
    "marks": 525,
    "monsters": [
@@ -44112,7 +44470,7 @@
       "power": 2008
      }
     ],
-    "total": 101
+    "total": 109
    },
    "marks": 525,
    "monsters": [
@@ -44197,7 +44555,7 @@
       "power": 2008
      }
     ],
-    "total": 101
+    "total": 109
    },
    "marks": 525,
    "monsters": [
@@ -44276,7 +44634,7 @@
       "power": 2008
      }
     ],
-    "total": 101
+    "total": 109
    },
    "marks": 525,
    "monsters": [
@@ -44355,7 +44713,7 @@
       "power": 2008
      }
     ],
-    "total": 101
+    "total": 109
    },
    "marks": 525,
    "monsters": [
@@ -44887,9 +45245,15 @@
        "name": "Windscar Adrift",
        "act": 5,
        "power": 4096
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -44910,9 +45274,15 @@
        "name": "Cloudbreak Coil",
        "act": 5,
        "power": 4107
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -44925,6 +45295,12 @@
     "low": 170,
     "high": 999,
     "places": [
+     {
+      "map": "a5_rift2_01",
+      "name": "Memory Rift: Research Building-WISH",
+      "act": 5,
+      "power": 3249
+     },
      {
       "map": "a5_vault02",
       "name": "Allfather's Vault F2",
@@ -44942,9 +45318,27 @@
       "name": "Rimeholt Asunder",
       "act": 5,
       "power": 4235
+     },
+     {
+      "map": "a5_rift2_05",
+      "name": "Memory Rift: Rudus, Experiment Waste Disposal F3",
+      "act": 5,
+      "power": 4840
+     },
+     {
+      "map": "a5_rift2_06",
+      "name": "Memory Rift: Second Warehouse F1",
+      "act": 5,
+      "power": 7364
+     },
+     {
+      "map": "a5_rift2_07",
+      "name": "Memory Rift: Second Warehouse F2",
+      "act": 5,
+      "power": 7364
      }
     ],
-    "total": 3
+    "total": 7
    },
    "marks": 600,
    "monsters": [
@@ -44975,6 +45369,12 @@
     "high": 999,
     "places": [
      {
+      "map": "a5_rift2_01",
+      "name": "Memory Rift: Research Building-WISH",
+      "act": 5,
+      "power": 3249
+     },
+     {
       "map": "a5_vault02",
       "name": "Allfather's Vault F2",
       "act": 5,
@@ -44991,9 +45391,27 @@
       "name": "Rimeholt Asunder",
       "act": 5,
       "power": 4235
+     },
+     {
+      "map": "a5_rift2_05",
+      "name": "Memory Rift: Rudus, Experiment Waste Disposal F3",
+      "act": 5,
+      "power": 4840
+     },
+     {
+      "map": "a5_rift2_06",
+      "name": "Memory Rift: Second Warehouse F1",
+      "act": 5,
+      "power": 7364
+     },
+     {
+      "map": "a5_rift2_07",
+      "name": "Memory Rift: Second Warehouse F2",
+      "act": 5,
+      "power": 7364
      }
     ],
-    "total": 3
+    "total": 7
    },
    "marks": 600,
    "monsters": [
@@ -45024,6 +45442,12 @@
     "high": 999,
     "places": [
      {
+      "map": "a5_rift2_01",
+      "name": "Memory Rift: Research Building-WISH",
+      "act": 5,
+      "power": 3249
+     },
+     {
       "map": "a5_vault02",
       "name": "Allfather's Vault F2",
       "act": 5,
@@ -45040,9 +45464,27 @@
       "name": "Rimeholt Asunder",
       "act": 5,
       "power": 4235
+     },
+     {
+      "map": "a5_rift2_05",
+      "name": "Memory Rift: Rudus, Experiment Waste Disposal F3",
+      "act": 5,
+      "power": 4840
+     },
+     {
+      "map": "a5_rift2_06",
+      "name": "Memory Rift: Second Warehouse F1",
+      "act": 5,
+      "power": 7364
+     },
+     {
+      "map": "a5_rift2_07",
+      "name": "Memory Rift: Second Warehouse F2",
+      "act": 5,
+      "power": 7364
      }
     ],
-    "total": 3
+    "total": 7
    },
    "marks": 600,
    "monsters": [
@@ -45073,6 +45515,12 @@
     "high": 999,
     "places": [
      {
+      "map": "a5_rift2_01",
+      "name": "Memory Rift: Research Building-WISH",
+      "act": 5,
+      "power": 3249
+     },
+     {
       "map": "a5_vault02",
       "name": "Allfather's Vault F2",
       "act": 5,
@@ -45089,9 +45537,27 @@
       "name": "Rimeholt Asunder",
       "act": 5,
       "power": 4235
+     },
+     {
+      "map": "a5_rift2_05",
+      "name": "Memory Rift: Rudus, Experiment Waste Disposal F3",
+      "act": 5,
+      "power": 4840
+     },
+     {
+      "map": "a5_rift2_06",
+      "name": "Memory Rift: Second Warehouse F1",
+      "act": 5,
+      "power": 7364
+     },
+     {
+      "map": "a5_rift2_07",
+      "name": "Memory Rift: Second Warehouse F2",
+      "act": 5,
+      "power": 7364
      }
     ],
-    "total": 3
+    "total": 7
    },
    "marks": 600,
    "monsters": [
@@ -45122,6 +45588,12 @@
     "high": 999,
     "places": [
      {
+      "map": "a5_rift2_01",
+      "name": "Memory Rift: Research Building-WISH",
+      "act": 5,
+      "power": 3249
+     },
+     {
       "map": "a5_vault02",
       "name": "Allfather's Vault F2",
       "act": 5,
@@ -45138,9 +45610,27 @@
       "name": "Rimeholt Asunder",
       "act": 5,
       "power": 4235
+     },
+     {
+      "map": "a5_rift2_05",
+      "name": "Memory Rift: Rudus, Experiment Waste Disposal F3",
+      "act": 5,
+      "power": 4840
+     },
+     {
+      "map": "a5_rift2_06",
+      "name": "Memory Rift: Second Warehouse F1",
+      "act": 5,
+      "power": 7364
+     },
+     {
+      "map": "a5_rift2_07",
+      "name": "Memory Rift: Second Warehouse F2",
+      "act": 5,
+      "power": 7364
      }
     ],
-    "total": 3
+    "total": 7
    },
    "marks": 600,
    "monsters": [
@@ -45171,6 +45661,12 @@
     "high": 999,
     "places": [
      {
+      "map": "a5_rift2_01",
+      "name": "Memory Rift: Research Building-WISH",
+      "act": 5,
+      "power": 3249
+     },
+     {
       "map": "a5_vault02",
       "name": "Allfather's Vault F2",
       "act": 5,
@@ -45187,9 +45683,27 @@
       "name": "Rimeholt Asunder",
       "act": 5,
       "power": 4235
+     },
+     {
+      "map": "a5_rift2_05",
+      "name": "Memory Rift: Rudus, Experiment Waste Disposal F3",
+      "act": 5,
+      "power": 4840
+     },
+     {
+      "map": "a5_rift2_06",
+      "name": "Memory Rift: Second Warehouse F1",
+      "act": 5,
+      "power": 7364
+     },
+     {
+      "map": "a5_rift2_07",
+      "name": "Memory Rift: Second Warehouse F2",
+      "act": 5,
+      "power": 7364
      }
     ],
-    "total": 3
+    "total": 7
    },
    "marks": 600,
    "monsters": [
@@ -45220,6 +45734,12 @@
     "high": 999,
     "places": [
      {
+      "map": "a5_rift2_01",
+      "name": "Memory Rift: Research Building-WISH",
+      "act": 5,
+      "power": 3249
+     },
+     {
       "map": "a5_vault02",
       "name": "Allfather's Vault F2",
       "act": 5,
@@ -45236,9 +45756,27 @@
       "name": "Rimeholt Asunder",
       "act": 5,
       "power": 4235
+     },
+     {
+      "map": "a5_rift2_05",
+      "name": "Memory Rift: Rudus, Experiment Waste Disposal F3",
+      "act": 5,
+      "power": 4840
+     },
+     {
+      "map": "a5_rift2_06",
+      "name": "Memory Rift: Second Warehouse F1",
+      "act": 5,
+      "power": 7364
+     },
+     {
+      "map": "a5_rift2_07",
+      "name": "Memory Rift: Second Warehouse F2",
+      "act": 5,
+      "power": 7364
      }
     ],
-    "total": 3
+    "total": 7
    },
    "marks": 600,
    "monsters": [
@@ -45269,6 +45807,12 @@
     "high": 999,
     "places": [
      {
+      "map": "a5_rift2_01",
+      "name": "Memory Rift: Research Building-WISH",
+      "act": 5,
+      "power": 3249
+     },
+     {
       "map": "a5_vault02",
       "name": "Allfather's Vault F2",
       "act": 5,
@@ -45285,9 +45829,27 @@
       "name": "Rimeholt Asunder",
       "act": 5,
       "power": 4235
+     },
+     {
+      "map": "a5_rift2_05",
+      "name": "Memory Rift: Rudus, Experiment Waste Disposal F3",
+      "act": 5,
+      "power": 4840
+     },
+     {
+      "map": "a5_rift2_06",
+      "name": "Memory Rift: Second Warehouse F1",
+      "act": 5,
+      "power": 7364
+     },
+     {
+      "map": "a5_rift2_07",
+      "name": "Memory Rift: Second Warehouse F2",
+      "act": 5,
+      "power": 7364
      }
     ],
-    "total": 3
+    "total": 7
    },
    "marks": 600,
    "monsters": [
@@ -45318,6 +45880,12 @@
     "high": 999,
     "places": [
      {
+      "map": "a5_rift2_01",
+      "name": "Memory Rift: Research Building-WISH",
+      "act": 5,
+      "power": 3249
+     },
+     {
       "map": "a5_vault02",
       "name": "Allfather's Vault F2",
       "act": 5,
@@ -45334,9 +45902,27 @@
       "name": "Rimeholt Asunder",
       "act": 5,
       "power": 4235
+     },
+     {
+      "map": "a5_rift2_05",
+      "name": "Memory Rift: Rudus, Experiment Waste Disposal F3",
+      "act": 5,
+      "power": 4840
+     },
+     {
+      "map": "a5_rift2_06",
+      "name": "Memory Rift: Second Warehouse F1",
+      "act": 5,
+      "power": 7364
+     },
+     {
+      "map": "a5_rift2_07",
+      "name": "Memory Rift: Second Warehouse F2",
+      "act": 5,
+      "power": 7364
      }
     ],
-    "total": 3
+    "total": 7
    },
    "marks": 600,
    "monsters": [
@@ -45367,6 +45953,12 @@
     "high": 999,
     "places": [
      {
+      "map": "a5_rift2_01",
+      "name": "Memory Rift: Research Building-WISH",
+      "act": 5,
+      "power": 3249
+     },
+     {
       "map": "a5_vault02",
       "name": "Allfather's Vault F2",
       "act": 5,
@@ -45383,9 +45975,27 @@
       "name": "Rimeholt Asunder",
       "act": 5,
       "power": 4235
+     },
+     {
+      "map": "a5_rift2_05",
+      "name": "Memory Rift: Rudus, Experiment Waste Disposal F3",
+      "act": 5,
+      "power": 4840
+     },
+     {
+      "map": "a5_rift2_06",
+      "name": "Memory Rift: Second Warehouse F1",
+      "act": 5,
+      "power": 7364
+     },
+     {
+      "map": "a5_rift2_07",
+      "name": "Memory Rift: Second Warehouse F2",
+      "act": 5,
+      "power": 7364
      }
     ],
-    "total": 3
+    "total": 7
    },
    "marks": 600,
    "monsters": [
@@ -45416,6 +46026,12 @@
     "high": 999,
     "places": [
      {
+      "map": "a5_rift2_01",
+      "name": "Memory Rift: Research Building-WISH",
+      "act": 5,
+      "power": 3249
+     },
+     {
       "map": "a5_vault02",
       "name": "Allfather's Vault F2",
       "act": 5,
@@ -45432,9 +46048,27 @@
       "name": "Rimeholt Asunder",
       "act": 5,
       "power": 4235
+     },
+     {
+      "map": "a5_rift2_05",
+      "name": "Memory Rift: Rudus, Experiment Waste Disposal F3",
+      "act": 5,
+      "power": 4840
+     },
+     {
+      "map": "a5_rift2_06",
+      "name": "Memory Rift: Second Warehouse F1",
+      "act": 5,
+      "power": 7364
+     },
+     {
+      "map": "a5_rift2_07",
+      "name": "Memory Rift: Second Warehouse F2",
+      "act": 5,
+      "power": 7364
      }
     ],
-    "total": 3
+    "total": 7
    },
    "marks": 600,
    "monsters": [
@@ -45465,6 +46099,12 @@
     "high": 999,
     "places": [
      {
+      "map": "a5_rift2_01",
+      "name": "Memory Rift: Research Building-WISH",
+      "act": 5,
+      "power": 3249
+     },
+     {
       "map": "a5_vault02",
       "name": "Allfather's Vault F2",
       "act": 5,
@@ -45481,9 +46121,27 @@
       "name": "Rimeholt Asunder",
       "act": 5,
       "power": 4235
+     },
+     {
+      "map": "a5_rift2_05",
+      "name": "Memory Rift: Rudus, Experiment Waste Disposal F3",
+      "act": 5,
+      "power": 4840
+     },
+     {
+      "map": "a5_rift2_06",
+      "name": "Memory Rift: Second Warehouse F1",
+      "act": 5,
+      "power": 7364
+     },
+     {
+      "map": "a5_rift2_07",
+      "name": "Memory Rift: Second Warehouse F2",
+      "act": 5,
+      "power": 7364
      }
     ],
-    "total": 3
+    "total": 7
    },
    "marks": 600,
    "monsters": [
@@ -45514,6 +46172,12 @@
     "high": 999,
     "places": [
      {
+      "map": "a5_rift2_01",
+      "name": "Memory Rift: Research Building-WISH",
+      "act": 5,
+      "power": 3249
+     },
+     {
       "map": "a5_vault02",
       "name": "Allfather's Vault F2",
       "act": 5,
@@ -45530,9 +46194,27 @@
       "name": "Rimeholt Asunder",
       "act": 5,
       "power": 4235
+     },
+     {
+      "map": "a5_rift2_05",
+      "name": "Memory Rift: Rudus, Experiment Waste Disposal F3",
+      "act": 5,
+      "power": 4840
+     },
+     {
+      "map": "a5_rift2_06",
+      "name": "Memory Rift: Second Warehouse F1",
+      "act": 5,
+      "power": 7364
+     },
+     {
+      "map": "a5_rift2_07",
+      "name": "Memory Rift: Second Warehouse F2",
+      "act": 5,
+      "power": 7364
      }
     ],
-    "total": 3
+    "total": 7
    },
    "marks": 600,
    "monsters": [
@@ -45563,6 +46245,12 @@
     "high": 999,
     "places": [
      {
+      "map": "a5_rift2_01",
+      "name": "Memory Rift: Research Building-WISH",
+      "act": 5,
+      "power": 3249
+     },
+     {
       "map": "a5_vault02",
       "name": "Allfather's Vault F2",
       "act": 5,
@@ -45579,9 +46267,27 @@
       "name": "Rimeholt Asunder",
       "act": 5,
       "power": 4235
+     },
+     {
+      "map": "a5_rift2_05",
+      "name": "Memory Rift: Rudus, Experiment Waste Disposal F3",
+      "act": 5,
+      "power": 4840
+     },
+     {
+      "map": "a5_rift2_06",
+      "name": "Memory Rift: Second Warehouse F1",
+      "act": 5,
+      "power": 7364
+     },
+     {
+      "map": "a5_rift2_07",
+      "name": "Memory Rift: Second Warehouse F2",
+      "act": 5,
+      "power": 7364
      }
     ],
-    "total": 3
+    "total": 7
    },
    "marks": 600,
    "monsters": [
@@ -45612,6 +46318,12 @@
     "high": 999,
     "places": [
      {
+      "map": "a5_rift2_01",
+      "name": "Memory Rift: Research Building-WISH",
+      "act": 5,
+      "power": 3249
+     },
+     {
       "map": "a5_vault02",
       "name": "Allfather's Vault F2",
       "act": 5,
@@ -45628,9 +46340,27 @@
       "name": "Rimeholt Asunder",
       "act": 5,
       "power": 4235
+     },
+     {
+      "map": "a5_rift2_05",
+      "name": "Memory Rift: Rudus, Experiment Waste Disposal F3",
+      "act": 5,
+      "power": 4840
+     },
+     {
+      "map": "a5_rift2_06",
+      "name": "Memory Rift: Second Warehouse F1",
+      "act": 5,
+      "power": 7364
+     },
+     {
+      "map": "a5_rift2_07",
+      "name": "Memory Rift: Second Warehouse F2",
+      "act": 5,
+      "power": 7364
      }
     ],
-    "total": 3
+    "total": 7
    },
    "marks": 600,
    "monsters": [
@@ -45661,6 +46391,12 @@
     "high": 999,
     "places": [
      {
+      "map": "a5_rift2_01",
+      "name": "Memory Rift: Research Building-WISH",
+      "act": 5,
+      "power": 3249
+     },
+     {
       "map": "a5_vault02",
       "name": "Allfather's Vault F2",
       "act": 5,
@@ -45677,9 +46413,27 @@
       "name": "Rimeholt Asunder",
       "act": 5,
       "power": 4235
+     },
+     {
+      "map": "a5_rift2_05",
+      "name": "Memory Rift: Rudus, Experiment Waste Disposal F3",
+      "act": 5,
+      "power": 4840
+     },
+     {
+      "map": "a5_rift2_06",
+      "name": "Memory Rift: Second Warehouse F1",
+      "act": 5,
+      "power": 7364
+     },
+     {
+      "map": "a5_rift2_07",
+      "name": "Memory Rift: Second Warehouse F2",
+      "act": 5,
+      "power": 7364
      }
     ],
-    "total": 3
+    "total": 7
    },
    "marks": 600,
    "monsters": [
@@ -45710,6 +46464,12 @@
     "high": 999,
     "places": [
      {
+      "map": "a5_rift2_01",
+      "name": "Memory Rift: Research Building-WISH",
+      "act": 5,
+      "power": 3249
+     },
+     {
       "map": "a5_vault02",
       "name": "Allfather's Vault F2",
       "act": 5,
@@ -45726,9 +46486,27 @@
       "name": "Rimeholt Asunder",
       "act": 5,
       "power": 4235
+     },
+     {
+      "map": "a5_rift2_05",
+      "name": "Memory Rift: Rudus, Experiment Waste Disposal F3",
+      "act": 5,
+      "power": 4840
+     },
+     {
+      "map": "a5_rift2_06",
+      "name": "Memory Rift: Second Warehouse F1",
+      "act": 5,
+      "power": 7364
+     },
+     {
+      "map": "a5_rift2_07",
+      "name": "Memory Rift: Second Warehouse F2",
+      "act": 5,
+      "power": 7364
      }
     ],
-    "total": 3
+    "total": 7
    },
    "marks": 600,
    "monsters": [
@@ -45759,6 +46537,12 @@
     "high": 999,
     "places": [
      {
+      "map": "a5_rift2_01",
+      "name": "Memory Rift: Research Building-WISH",
+      "act": 5,
+      "power": 3249
+     },
+     {
       "map": "a5_vault02",
       "name": "Allfather's Vault F2",
       "act": 5,
@@ -45775,9 +46559,27 @@
       "name": "Rimeholt Asunder",
       "act": 5,
       "power": 4235
+     },
+     {
+      "map": "a5_rift2_05",
+      "name": "Memory Rift: Rudus, Experiment Waste Disposal F3",
+      "act": 5,
+      "power": 4840
+     },
+     {
+      "map": "a5_rift2_06",
+      "name": "Memory Rift: Second Warehouse F1",
+      "act": 5,
+      "power": 7364
+     },
+     {
+      "map": "a5_rift2_07",
+      "name": "Memory Rift: Second Warehouse F2",
+      "act": 5,
+      "power": 7364
      }
     ],
-    "total": 3
+    "total": 7
    },
    "marks": 600,
    "monsters": [
@@ -45808,6 +46610,12 @@
     "high": 999,
     "places": [
      {
+      "map": "a5_rift2_01",
+      "name": "Memory Rift: Research Building-WISH",
+      "act": 5,
+      "power": 3249
+     },
+     {
       "map": "a5_vault02",
       "name": "Allfather's Vault F2",
       "act": 5,
@@ -45824,9 +46632,27 @@
       "name": "Rimeholt Asunder",
       "act": 5,
       "power": 4235
+     },
+     {
+      "map": "a5_rift2_05",
+      "name": "Memory Rift: Rudus, Experiment Waste Disposal F3",
+      "act": 5,
+      "power": 4840
+     },
+     {
+      "map": "a5_rift2_06",
+      "name": "Memory Rift: Second Warehouse F1",
+      "act": 5,
+      "power": 7364
+     },
+     {
+      "map": "a5_rift2_07",
+      "name": "Memory Rift: Second Warehouse F2",
+      "act": 5,
+      "power": 7364
      }
     ],
-    "total": 3
+    "total": 7
    },
    "marks": 600,
    "monsters": [
@@ -45857,6 +46683,12 @@
     "high": 999,
     "places": [
      {
+      "map": "a5_rift2_01",
+      "name": "Memory Rift: Research Building-WISH",
+      "act": 5,
+      "power": 3249
+     },
+     {
       "map": "a5_vault02",
       "name": "Allfather's Vault F2",
       "act": 5,
@@ -45873,9 +46705,27 @@
       "name": "Rimeholt Asunder",
       "act": 5,
       "power": 4235
+     },
+     {
+      "map": "a5_rift2_05",
+      "name": "Memory Rift: Rudus, Experiment Waste Disposal F3",
+      "act": 5,
+      "power": 4840
+     },
+     {
+      "map": "a5_rift2_06",
+      "name": "Memory Rift: Second Warehouse F1",
+      "act": 5,
+      "power": 7364
+     },
+     {
+      "map": "a5_rift2_07",
+      "name": "Memory Rift: Second Warehouse F2",
+      "act": 5,
+      "power": 7364
      }
     ],
-    "total": 3
+    "total": 7
    },
    "marks": 600,
    "monsters": [
@@ -45913,9 +46763,15 @@
        "name": "Rimeholt Asunder",
        "act": 5,
        "power": 4235
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -45936,9 +46792,15 @@
        "name": "Allfather's Vault F1",
        "act": 5,
        "power": 3909
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -45946,7 +46808,24 @@
    "id": 61609,
    "name": "The Empty Crown",
    "kind": "unique",
-   "tier": 6
+   "tier": 6,
+   "monsters": [
+    {
+     "name": "The Seat-Taker",
+     "level": 185,
+     "chance": 1.5,
+     "boss": true,
+     "places": [
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
+      }
+     ],
+     "total": 1
+    }
+   ]
   },
   {
    "id": 62001,
@@ -46316,7 +47195,7 @@
       "power": 931
      }
     ],
-    "total": 256
+    "total": 264
    },
    "marks": 350
   },
@@ -46378,7 +47257,7 @@
       "power": 931
      }
     ],
-    "total": 256
+    "total": 264
    },
    "marks": 350
   },
@@ -46440,7 +47319,7 @@
       "power": 931
      }
     ],
-    "total": 256
+    "total": 264
    },
    "marks": 350
   },
@@ -48362,7 +49241,7 @@
       "power": 1181
      }
     ],
-    "total": 215
+    "total": 223
    },
    "marks": 425
   },
@@ -48424,7 +49303,7 @@
       "power": 1181
      }
     ],
-    "total": 215
+    "total": 223
    },
    "marks": 425
   },
@@ -48486,7 +49365,7 @@
       "power": 1181
      }
     ],
-    "total": 215
+    "total": 223
    },
    "marks": 425
   },
@@ -48548,7 +49427,7 @@
       "power": 1181
      }
     ],
-    "total": 215
+    "total": 223
    },
    "marks": 425
   },
@@ -48610,7 +49489,7 @@
       "power": 1181
      }
     ],
-    "total": 215
+    "total": 223
    },
    "marks": 425
   },
@@ -48672,7 +49551,7 @@
       "power": 1181
      }
     ],
-    "total": 215
+    "total": 223
    },
    "marks": 425
   },
@@ -48734,7 +49613,7 @@
       "power": 1181
      }
     ],
-    "total": 215
+    "total": 223
    },
    "marks": 425
   },
@@ -48796,7 +49675,7 @@
       "power": 1181
      }
     ],
-    "total": 215
+    "total": 223
    },
    "marks": 425
   },
@@ -48834,6 +49713,12 @@
       "power": 3180
      },
      {
+      "map": "a5_rift2_01",
+      "name": "Memory Rift: Research Building-WISH",
+      "act": 5,
+      "power": 3249
+     },
+     {
       "map": "a3_rift035",
       "name": "Memory Rift: Freya's Sacred Precinct F4",
       "act": 3,
@@ -48850,15 +49735,9 @@
       "name": "Memory Rift: Varmundt's Mansion Garden",
       "act": 3,
       "power": 3412
-     },
-     {
-      "map": "a3_shrine",
-      "name": "The Coral Sanctum",
-      "act": 3,
-      "power": 3545
      }
     ],
-    "total": 43,
+    "total": 51,
     "elite": true
    },
    "marks": 200
@@ -48897,6 +49776,12 @@
       "power": 3180
      },
      {
+      "map": "a5_rift2_01",
+      "name": "Memory Rift: Research Building-WISH",
+      "act": 5,
+      "power": 3249
+     },
+     {
       "map": "a3_rift035",
       "name": "Memory Rift: Freya's Sacred Precinct F4",
       "act": 3,
@@ -48913,15 +49798,9 @@
       "name": "Memory Rift: Varmundt's Mansion Garden",
       "act": 3,
       "power": 3412
-     },
-     {
-      "map": "a3_shrine",
-      "name": "The Coral Sanctum",
-      "act": 3,
-      "power": 3545
      }
     ],
-    "total": 43,
+    "total": 51,
     "elite": true
    },
    "marks": 200
@@ -48960,6 +49839,12 @@
       "power": 3180
      },
      {
+      "map": "a5_rift2_01",
+      "name": "Memory Rift: Research Building-WISH",
+      "act": 5,
+      "power": 3249
+     },
+     {
       "map": "a3_rift035",
       "name": "Memory Rift: Freya's Sacred Precinct F4",
       "act": 3,
@@ -48976,15 +49861,9 @@
       "name": "Memory Rift: Varmundt's Mansion Garden",
       "act": 3,
       "power": 3412
-     },
-     {
-      "map": "a3_shrine",
-      "name": "The Coral Sanctum",
-      "act": 3,
-      "power": 3545
      }
     ],
-    "total": 43,
+    "total": 51,
     "elite": true
    },
    "marks": 200
@@ -49023,6 +49902,12 @@
       "power": 3180
      },
      {
+      "map": "a5_rift2_01",
+      "name": "Memory Rift: Research Building-WISH",
+      "act": 5,
+      "power": 3249
+     },
+     {
       "map": "a3_rift035",
       "name": "Memory Rift: Freya's Sacred Precinct F4",
       "act": 3,
@@ -49039,15 +49924,9 @@
       "name": "Memory Rift: Varmundt's Mansion Garden",
       "act": 3,
       "power": 3412
-     },
-     {
-      "map": "a3_shrine",
-      "name": "The Coral Sanctum",
-      "act": 3,
-      "power": 3545
      }
     ],
-    "total": 43,
+    "total": 51,
     "elite": true
    },
    "marks": 200
@@ -49086,6 +49965,12 @@
       "power": 3180
      },
      {
+      "map": "a5_rift2_01",
+      "name": "Memory Rift: Research Building-WISH",
+      "act": 5,
+      "power": 3249
+     },
+     {
       "map": "a3_rift035",
       "name": "Memory Rift: Freya's Sacred Precinct F4",
       "act": 3,
@@ -49102,15 +49987,9 @@
       "name": "Memory Rift: Varmundt's Mansion Garden",
       "act": 3,
       "power": 3412
-     },
-     {
-      "map": "a3_shrine",
-      "name": "The Coral Sanctum",
-      "act": 3,
-      "power": 3545
      }
     ],
-    "total": 43,
+    "total": 51,
     "elite": true
    },
    "marks": 200
@@ -49149,6 +50028,12 @@
       "power": 3180
      },
      {
+      "map": "a5_rift2_01",
+      "name": "Memory Rift: Research Building-WISH",
+      "act": 5,
+      "power": 3249
+     },
+     {
       "map": "a3_rift035",
       "name": "Memory Rift: Freya's Sacred Precinct F4",
       "act": 3,
@@ -49165,15 +50050,9 @@
       "name": "Memory Rift: Varmundt's Mansion Garden",
       "act": 3,
       "power": 3412
-     },
-     {
-      "map": "a3_shrine",
-      "name": "The Coral Sanctum",
-      "act": 3,
-      "power": 3545
      }
     ],
-    "total": 43,
+    "total": 51,
     "elite": true
    },
    "marks": 200
@@ -49212,6 +50091,12 @@
       "power": 3180
      },
      {
+      "map": "a5_rift2_01",
+      "name": "Memory Rift: Research Building-WISH",
+      "act": 5,
+      "power": 3249
+     },
+     {
       "map": "a3_rift035",
       "name": "Memory Rift: Freya's Sacred Precinct F4",
       "act": 3,
@@ -49228,15 +50113,9 @@
       "name": "Memory Rift: Varmundt's Mansion Garden",
       "act": 3,
       "power": 3412
-     },
-     {
-      "map": "a3_shrine",
-      "name": "The Coral Sanctum",
-      "act": 3,
-      "power": 3545
      }
     ],
-    "total": 43,
+    "total": 51,
     "elite": true
    },
    "marks": 200
@@ -49275,6 +50154,12 @@
       "power": 3180
      },
      {
+      "map": "a5_rift2_01",
+      "name": "Memory Rift: Research Building-WISH",
+      "act": 5,
+      "power": 3249
+     },
+     {
       "map": "a3_rift035",
       "name": "Memory Rift: Freya's Sacred Precinct F4",
       "act": 3,
@@ -49291,15 +50176,9 @@
       "name": "Memory Rift: Varmundt's Mansion Garden",
       "act": 3,
       "power": 3412
-     },
-     {
-      "map": "a3_shrine",
-      "name": "The Coral Sanctum",
-      "act": 3,
-      "power": 3545
      }
     ],
-    "total": 43,
+    "total": 51,
     "elite": true
    },
    "marks": 200
@@ -49338,6 +50217,12 @@
       "power": 3180
      },
      {
+      "map": "a5_rift2_01",
+      "name": "Memory Rift: Research Building-WISH",
+      "act": 5,
+      "power": 3249
+     },
+     {
       "map": "a3_rift035",
       "name": "Memory Rift: Freya's Sacred Precinct F4",
       "act": 3,
@@ -49354,15 +50239,9 @@
       "name": "Memory Rift: Varmundt's Mansion Garden",
       "act": 3,
       "power": 3412
-     },
-     {
-      "map": "a3_shrine",
-      "name": "The Coral Sanctum",
-      "act": 3,
-      "power": 3545
      }
     ],
-    "total": 43,
+    "total": 51,
     "elite": true
    },
    "marks": 200
@@ -49401,6 +50280,12 @@
       "power": 3180
      },
      {
+      "map": "a5_rift2_01",
+      "name": "Memory Rift: Research Building-WISH",
+      "act": 5,
+      "power": 3249
+     },
+     {
       "map": "a3_rift035",
       "name": "Memory Rift: Freya's Sacred Precinct F4",
       "act": 3,
@@ -49417,15 +50302,9 @@
       "name": "Memory Rift: Varmundt's Mansion Garden",
       "act": 3,
       "power": 3412
-     },
-     {
-      "map": "a3_shrine",
-      "name": "The Coral Sanctum",
-      "act": 3,
-      "power": 3545
      }
     ],
-    "total": 43,
+    "total": 51,
     "elite": true
    },
    "marks": 200
@@ -49464,6 +50343,12 @@
       "power": 3180
      },
      {
+      "map": "a5_rift2_01",
+      "name": "Memory Rift: Research Building-WISH",
+      "act": 5,
+      "power": 3249
+     },
+     {
       "map": "a3_rift035",
       "name": "Memory Rift: Freya's Sacred Precinct F4",
       "act": 3,
@@ -49480,15 +50365,9 @@
       "name": "Memory Rift: Varmundt's Mansion Garden",
       "act": 3,
       "power": 3412
-     },
-     {
-      "map": "a3_shrine",
-      "name": "The Coral Sanctum",
-      "act": 3,
-      "power": 3545
      }
     ],
-    "total": 43,
+    "total": 51,
     "elite": true
    },
    "marks": 200
@@ -49527,6 +50406,12 @@
       "power": 3180
      },
      {
+      "map": "a5_rift2_01",
+      "name": "Memory Rift: Research Building-WISH",
+      "act": 5,
+      "power": 3249
+     },
+     {
       "map": "a3_rift035",
       "name": "Memory Rift: Freya's Sacred Precinct F4",
       "act": 3,
@@ -49543,15 +50428,9 @@
       "name": "Memory Rift: Varmundt's Mansion Garden",
       "act": 3,
       "power": 3412
-     },
-     {
-      "map": "a3_shrine",
-      "name": "The Coral Sanctum",
-      "act": 3,
-      "power": 3545
      }
     ],
-    "total": 43,
+    "total": 51,
     "elite": true
    },
    "marks": 200
@@ -56102,9 +56981,15 @@
        "name": "Windscar Adrift",
        "act": 5,
        "power": 4096
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -56256,9 +57141,15 @@
        "name": "Cloudbreak Coil",
        "act": 5,
        "power": 4107
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -56388,9 +57279,15 @@
        "name": "Rimeholt Asunder",
        "act": 5,
        "power": 4235
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -56520,9 +57417,15 @@
        "name": "Allfather's Vault F1",
        "act": 5,
        "power": 3909
+      },
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -56630,6 +57533,28 @@
        "name": "Allfather's Vault F2",
        "act": 5,
        "power": 3897
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 63310,
+   "name": "The Seat-Taker Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "The Seat-Taker",
+     "level": 185,
+     "chance": 0.5,
+     "boss": true,
+     "places": [
+      {
+       "map": "a4_ring",
+       "name": "The Reckoning Ring",
+       "act": 4,
+       "power": null
       }
      ],
      "total": 1
@@ -61411,6 +62336,62 @@
    ]
   },
   {
+   "id": 300076,
+   "name": "Broken Beta Guards Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Broken Beta Guards",
+     "level": 186,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_rift2_06",
+       "name": "Memory Rift: Second Warehouse F1",
+       "act": 5,
+       "power": 7364
+      },
+      {
+       "map": "a5_rift2_07",
+       "name": "Memory Rift: Second Warehouse F2",
+       "act": 5,
+       "power": 7364
+      }
+     ],
+     "total": 2
+    }
+   ]
+  },
+  {
+   "id": 300077,
+   "name": "Broken Omega Cleaner Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Broken Cleaning Robot Ω",
+     "level": 175,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_rift2_06",
+       "name": "Memory Rift: Second Warehouse F1",
+       "act": 5,
+       "power": 7364
+      },
+      {
+       "map": "a5_rift2_07",
+       "name": "Memory Rift: Second Warehouse F2",
+       "act": 5,
+       "power": 7364
+      }
+     ],
+     "total": 2
+    }
+   ]
+  },
+  {
    "id": 300101,
    "name": "Broken Cleaner Card",
    "kind": "card",
@@ -61485,6 +62466,50 @@
        "name": "Memory Rift: Varmundt's Mansion Garden",
        "act": 3,
        "power": 3412
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 300106,
+   "name": "Red Pitaya Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Red Pitaya",
+     "level": 162,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_rift2_02",
+       "name": "Memory Rift: Lost Farm",
+       "act": 5,
+       "power": 4593
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 300107,
+   "name": "Boss Pitaya Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Boss Meow",
+     "level": 168,
+     "chance": 1.0,
+     "boss": true,
+     "places": [
+      {
+       "map": "a5_rift2_02",
+       "name": "Memory Rift: Lost Farm",
+       "act": 5,
+       "power": 4593
       }
      ],
      "total": 1
@@ -61573,6 +62598,94 @@
        "name": "Memory Rift: Varmundt's Great Bath",
        "act": 3,
        "power": 4143
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 300122,
+   "name": "Yellow Pitaya Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Yellow Pitaya",
+     "level": 164,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_rift2_02",
+       "name": "Memory Rift: Lost Farm",
+       "act": 5,
+       "power": 4593
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 300123,
+   "name": "Purple Pitaya Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Violet Pitaya",
+     "level": 165,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_rift2_02",
+       "name": "Memory Rift: Lost Farm",
+       "act": 5,
+       "power": 4593
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 300124,
+   "name": "Blue Pitaya Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Blue Pitaya",
+     "level": 165,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_rift2_02",
+       "name": "Memory Rift: Lost Farm",
+       "act": 5,
+       "power": 4593
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 300125,
+   "name": "Green Pitaya Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Green Pitaya",
+     "level": 166,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_rift2_02",
+       "name": "Memory Rift: Lost Farm",
+       "act": 5,
+       "power": 4593
       }
      ],
      "total": 1

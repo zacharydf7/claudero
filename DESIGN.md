@@ -569,7 +569,8 @@ to the next, so a new player always knows where to go and never has to look up a
   rift opens onto ten of its act's maps a week, a new ten every Monday, and works through them all (Act 5 has only
   seven, so its rift opens onto every one); its menu gives each map's recommended power (from its monsters' stats, see
   Power) and whether an MVP lives there. The Tidefall has a rift of its own (#205): ten maps that only renewal fills,
-  all of them open, which Vinehaven's guide opens for anyone who can enter the Tidefall. A later band's goes in
+  all of them open, which Vinehaven's guide opens for anyone who can enter the Tidefall. Skyfall has one too (#236):
+  eight maps at levels 161 to 184, opened by Skyreach's guide once Windscar Adrift is open. A later band's goes in
   BAND_RIFTS (deploy/maps.py), and also needs an option in its camp's guide (F_GuideMenu) and a name in F_BestArea.
 - The Haunted Woods is the act's darkest field: dim, blue-green light, fog and a haunting track of its own, with about
   230 spawns of ten regular monsters (#201), cloned from official ones and given new names, elements and behaviors. Lost
@@ -1771,8 +1772,8 @@ in depth; a few starting points:
   script command spends a skill point only where the skill tree allows) and resets them at the Job Master's price.
 - Waystones (npc/custom/waystones.txt, ENDGAME.md section 7): the Star Atlas in the Guild Hall opens a Waystone as a run
   of the act instances' kind on one of twelve maps (Act 4's and Act 5's fields and dungeons, and six classic dungeons
-  from the Memory Rifts), for a character with Paragon who has beaten Act 5. A Waystone is one item per tier (1 to 15, 6
-  to 10 once the account has killed the Dread guardian and 11 to 15 once it has killed the Hell guardian) whose random
+  from the Memory Rifts), for a character with Paragon who has beaten Act 5. A Waystone is one item per tier (1 to 20,
+  each band of five opened by the guardian of the one before) whose random
   options hold its map and up to four modifiers (more monsters, or monsters with more HP, attack, speed, FLEE, DEF or
   HIT, or a clock that pays for a fast clear). Monsters are raised to level 98 + 4 per tier. A fifth objective, the
   Rift, fills a kill bar that calls the map's boss. The chest is Act 5's with EXP and finds that grow with the tier and
@@ -1807,6 +1808,12 @@ in depth; a few starting points:
   Its kills' EXP floor and its chest's EXP follow Soulfall's levels, a full run gives Soulfall Tempering Stones, and
   the map's own uniques drop five times as often. Its guardian, Pyrehowl, heats up until it explodes or is led over a
   Frost Well (F_WayHeat), and earns the third Honor, Inferno's Heart.
+- The Havoc band (npc/custom/waystones.txt, #236): Waystone Tiers 16 to 20 (items 60551-60555, monsters at level 162 to
+  178), opened by killing the Inferno guardian. It keeps the Hell traits and Inferno's raise to HP and ATK, but not
+  Inferno's afflictions or MVP skills, so each band plays its own way: a gust pushes everyone every 14 seconds
+  (F_WayGust), and an elite's death pulls the monsters around it together (F_WayWhirl). Its guardian, Skyrender, dives
+  along marked lines and gets stuck in walls (F_WayDive), and earns the fourth Honor, Havoc's Stride. What differs
+  between bands is in one table per band ($@WayBand..., by F_WayBand), so a new one adds a column.
 - Collections (npc/custom/collections.txt): an account-wide log of the uniques, set items and monster cards found,
   each logged the first time a character carries or wears it. Each new entry pays Marks (3 for a unique or set item,
   1 for a card, 15 more for a set's last piece), and the log gives every character on the account All stats +1 for

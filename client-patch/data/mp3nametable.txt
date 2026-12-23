@@ -1914,4 +1914,12 @@ a5_coil.rsw#bgm\\99.mp3#
 a5_rime.rsw#bgm\\187.mp3#
 a5_vault01.rsw#bgm\\123.mp3#
 a5_vault02.rsw#bgm\\182.mp3#
+a5_rift2_00.rsw#bgm\\60.mp3#
+a5_rift2_01.rsw#bgm\\161.mp3#
+a5_rift2_02.rsw#bgm\\179.mp3#
+a5_rift2_03.rsw#bgm\\89.mp3#
+a5_rift2_04.rsw#bgm\\176.mp3#
+a5_rift2_05.rsw#bgm\\176.mp3#
+a5_rift2_06.rsw#bgm\\181.mp3#
+a5_rift2_07.rsw#bgm\\181.mp3#
 // --- End of custom maps ---

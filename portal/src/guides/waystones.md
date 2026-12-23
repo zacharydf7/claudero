@@ -1,6 +1,6 @@
 # Waystones
 
-The first endgame mode: runs through memories of twelve maps at fifteen tiers, all stronger than anything in the acts,
+The first endgame mode: runs through memories of twelve maps at twenty tiers, all stronger than anything in the acts,
 with modifiers that make a run harder and pay more.
 
 ## Opening Waystones
@@ -10,17 +10,18 @@ Queen at the top of Act 5. Once one of your characters has opened them, your acc
 use them without beating Act 5.
 
 The Atlas always opens a plain Tier 1 Waystone for free. It also sells plain Waystones for 10 Marks per tier, up to one
-tier past your account's best clear. Tiers 6 to 10, the Hell band, open once your account has beaten the Dread guardian,
-and Tiers 11 to 15, the Inferno band, once it has beaten the Hell guardian. A Waystone is used up when its run opens.
-The run belongs to your party: the others go in by talking to the Atlas and choosing **Go back in**.
+tier past your account's best clear. Beating each band's guardian opens the next band for your account: the Dread guardian
+opens Tiers 6 to 10 (Hell), the Hell guardian Tiers 11 to 15 (Inferno), and the Inferno guardian Tiers 16 to 20 (Havoc).
+A Waystone is used up when its run opens. The run belongs to your party: the others go in
+by talking to the Atlas and choosing **Go back in**.
 
 Monsters sometimes drop a Waystone when the player who kills them has reached Ascendancy: an ordinary monster 1 time in
 1,000, an elite 1 time in 40, a mini-boss 1 time in 10 and an MVP 1 time in 4. It's for a random map, with up to one
 modifier (the [Loot guide](/guide/loot) says which monsters count as mini-bosses). These monsters drop them:
 
 - **Level 105 and up, anywhere outside an instance:** the tier follows the monster's level, up to the highest your
-  account can open. That's Tier 1 to 5 in Emberfall, 3 to 8 in the Glassfall, 6 to 12 in the Tidefall, 10 to 15 in
-  Soulfall and 15 in Skyfall. High-level monsters in the Memory Rifts count too.
+  account can open. That's Tier 1 to 5 in Emberfall, 3 to 8 in the Glassfall, 6 to 12 in the Tidefall, 10 to 17 in
+  Soulfall and 15 to 20 in Skyfall. High-level monsters in the Memory Rifts count too.
 - **Below level 105, on Act 5's maps and in Act 4's and Act 5's Memory Rifts:** Tier 1, 2 or 3.
 
 The Reckoning Ring is an instance, so bosses you call back there don't drop Waystones.
@@ -28,10 +29,10 @@ The Reckoning Ring is an instance, so bosses you call back there don't drop Ways
 ## Tiers and maps
 
 A run's monsters are raised to level 102 at Tier 1, and 4 levels more for each tier after it, up to 118 at Tier 5, 138
-at Tier 10 and 158 at Tier 15. Their attack, HIT, FLEE and HP rise in proportion, toward a typical monster of that
-level. From Tier 11 up, ordinary monsters get even more HP and attack, to keep up with third-class gear. The Atlas shows
-each tier's power, and with a Waystone in hand it shows the attack and defense power it recommends next to yours. That's
-advice only: nothing stops you from going in under it.
+at Tier 10, 158 at Tier 15 and 178 at Tier 20. Their attack, HIT, FLEE and HP rise in proportion, toward a typical
+monster of that level. From Tier 11 up, ordinary monsters get even more HP and attack, to keep up with third-class gear.
+The Atlas shows each tier's power, and with a Waystone in hand it shows the attack and defense power it recommends next
+to yours. That's advice only: nothing stops you from going in under it.
 
 The twelve maps are Gallows Heath, Ashen Cathedral, Damned City, Cloudbreak Ridge, Rimeholt, Allfather's Temple, Glast
 Heim Churchyard, Payon Cave, Clock Tower, Pyramid, Sunken Ship and Geffen Dungeon. Each run picks one of five
@@ -165,6 +166,38 @@ Four Frost Wells stand around the place where it waits. Once it has heated up fo
 of one and the well puts it out: its heat starts over, and it takes twice the damage for 6 seconds. A used well needs 30
 seconds to fill again. At 50% of its HP it boils two of them dry for good, and at 75% and 25% it calls the run's
 monsters. The first time your account beats it each day, its chest gives twice the EXP. The chest always gives a Tier 15
-Waystone back, and beating Pyrehowl earns your account an Honor.
+Waystone back, and beating Pyrehowl earns your account an Honor and opens the Havoc band.
+
+## The Havoc band
+
+Tiers 16 to 20 are for third classes from about level 160. A run keeps every Hell trait, but Inferno's afflictions and
+MVP skills are gone. Havoc is about the wind:
+
+- **Gusts:** every 14 seconds a gust crosses the map. The run announces which way it'll blow, and arrows show it over
+  your head, 2 seconds before it does. It pushes everyone up to 6 cells that way, monsters too, until something is in
+  the way. It does no damage: stand with a wall behind you to stay put, or let it carry you. Bosses don't move.
+- **Tougher dungeons:** monsters in Glast Heim Churchyard, Payon Cave, the Clock Tower, the Pyramid, the Sunken Ship and
+  Geffen Dungeon have nearly as much HP as those on the other six maps. In the lower bands they have far less.
+- **Whirls:** an elite leaves a whirl where it dies, which pulls every monster within 7 cells to that spot. Only bosses
+  resist it.
+
+EXP from kills is topped up to about what a Skyfall monster gives, and the chest's EXP is worth about ten minutes of
+hunting there. A full run also gives 3 Skyfall Tempering Stones at Tier 16, up to 7 at Tier 20, and the map's own
+uniques drop five times as often. Empowered Ventures and the Labyrinth run at these tiers too.
+
+## The Havoc guardian
+
+Once your account has cleared Tier 20, you can use a Tier 20 Waystone to face Skyrender, the Havoc guardian: choose
+**Face the Havoc guardian with it** when the Atlas opens it. Skyrender never lands. Every 16 seconds it marks a straight
+line through one of you, and 2 seconds later it dives along it. A dive takes 35% of the HP of everyone on the line or
+right beside it.
+
+A dive that ends at a wall leaves it stuck there for 6 seconds. It can't move or attack, and it takes twice the damage.
+So fight it with a wall not far behind you, and step off the line once it's marked. Below 50% of its HP it marks two
+lines that cross where you stand and dives along one, then the other. Only the second one can leave it stuck. Below 25%
+it dives every 12 seconds. The gusts still blow, but never while a line is marked.
+
+At 75% and 25% of its HP it calls the run's monsters. The first time your account beats it each day, its chest gives
+twice the EXP. The chest always gives a Tier 20 Waystone back, and beating Skyrender earns your account an Honor.
 
 Once you're signed in, the [Ranking](/records) page lists the best Waystone clears.

@@ -273,17 +273,18 @@ The act maps, rifts and fields stay at their own levels forever. Coming back to 
 it at a run is a reward in itself, and the brief asks to keep it. Difficulty is something a player chooses to enter.
 It's never a setting that follows them around.
 
-### Three bands, numbered tiers
+### Four bands, numbered tiers
 
-Five named difficulties (Normal, Dread, Hell, Inferno, Ascendant) would mean five versions of everything to
-balance. Instead, difficulty is a Waystone tier from 1 to 15, grouped in three named bands, with the World Root's
-depths and the pinnacle bosses' Torment levels as open-ended difficulty above them:
+Five named difficulties (Normal, Dread, Hell, Inferno, Ascendant) would mean five versions of everything to balance.
+Instead, difficulty is a Waystone tier from 1 to 20, grouped in four named bands, with the World Root's depths and the
+pinnacle bosses' Torment levels as open-ended difficulty above them:
 
 | Band | Tiers | Unlocked by | What changes beyond bigger numbers |
 |---|---|---|---|
 | Dread | 1-5 | Beating Act 5 with a character that has Paragon | More elites; monsters from several families mixed; corrupted monster variants (a Dread Poring) that reuse existing sprites |
 | Hell | 6-10 | Killing the Dread guardian | Elites with three or more modifiers; packs whose element resists one damage type (never fully immune; see below); MVPs as map bosses; monsters that cast |
 | Inferno | 11-15 | Killing the Hell guardian | Afflictions on the whole map (no natural regen, cursed ground, darkness that cuts sight); champion packs with an MVP's skills; Ancient uniques drop more |
+| Havoc | 16-20 | Killing the Inferno guardian | Gusts that push everyone; elites whose death pulls the pack together (#236) |
 
 The unlocks are account-wide, so an alt with Paragon can start at the account's highest band. Each band raises
 monster level, HP, attack and defense by fixed steps per tier (written to each spawned monster with setunitdata, as
@@ -499,7 +500,7 @@ Valhalla's training hall, where the Einherjar fight forever. It's a wave arena o
 ### How much variety this gives
 
 There are about 60 act maps and 291 rift maps, ten objectives so far, a dozen modifier families, catalyst and Lure
-steering, three bands and fifteen tiers. That's thousands of different runs from one framework, and no new map file or
+steering, four bands and twenty tiers. That's thousands of different runs from one framework, and no new map file or
 sprite. Variety comes from mixing parts, not from building each mode by hand.
 
 ## 8. Bosses: the pinnacle ladder
@@ -551,6 +552,12 @@ fight is about where it stands: its heat explodes every 20 seconds, then every 1
 four Frost Wells, which also opens it to double damage for 6 seconds (F_WayHeat). At half its HP two of the wells dry
 up. The explosion takes 40% of a player's HP and warns first, so missing a well hurts but never kills on its own. Kills
 are counted in #WayInfernoGuardian and earn the third Honor, Inferno's Heart. It drops its own card.
+
+**Built (#236): the Havoc guardian.** Skyrender (on the Lost Dragon's sprite) answers a Tier 20 Waystone. It raises
+nothing, and there's nothing to break: it dives along a line marked 2 seconds ahead for 35% of a player's HP, and a dive
+that ends at a wall leaves it stuck for 6 seconds at double damage (F_WayDive). So the fight is about where the player
+stands before the mark. From half its HP it dives twice, crosswise. Kills are counted in #WayHavocGuardian and earn the
+fourth Honor, Havoc's Stride. It drops its own card.
 
 **What to avoid,** as the brief says: unavoidable instant kills, long invulnerable phases, permanent crowd control,
 and anything only a party can do. A fight should be doable solo with the right build and the recommended power.
@@ -828,7 +835,7 @@ depth, records, more classes and rare drops.
 | Idea in the brief | Verdict | Why |
 |---|---|---|
 | A raised level cap | Done with Renewal (#171) | Third classes reach 200 and fourth 275; Paragon runs beside them (section 4) |
-| Five named difficulty tiers | Merge into three bands plus tiers | Fewer versions to balance; Torment and depth cover the top end |
+| Five named difficulty tiers | Merge into named bands plus tiers | Fewer versions to balance; Torment and depth cover the top end |
 | Permanent Dread and Hell copies of maps | Replace with instances and the Hot Zone | Client files for every copy; it splits a small population |
 | Timed Rifts as a mode | Merge into Waystones | A Timed Rift objective is enough; a separate mode would push everyone toward speed builds |
 | Treasure Vaults as a system | Merge into Waystones | Vault Waystones |
