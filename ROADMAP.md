@@ -27,11 +27,13 @@ item on the board.
   Instances, then shadow gear. Then Soulfall (levels 140 to 160): the Wakeful Heath, the Burdened Fields and the
   Listening Shore, Gallows Heath, the Weeping Fields and the Nameless Shore with the dead piling up on them, with new
   monsters, cards and bosses, then the Pale Crypt below the shore and the area's quests, then two dishes, a hat and the
-  Horror Toy Factory and the Isle of Bios as Memory Instances. Then Skyfall (levels 160 to 185):
-  Windscar Adrift and Cloudbreak Coil, islands to fly between and a pass two armies fight over, with new monsters, cards
-  and bosses, two dishes and the fifth re-forging step, then Rimeholt Asunder and the Allfather's Vault, where monsters
-  slide, halls have rules and a voice gives orders, with the rest of its story, five side quests in all and a hat, then
-  the Sky Fortress and the Temple of the Demon God as Memory Instances, and the Atlas tree for Waystone runs.
+  Horror Toy Factory and the Isle of Bios as Memory Instances. Then Skyfall (levels 160 to 185): Windscar Adrift and
+  Cloudbreak Coil, islands to fly between and a pass two armies fight over, with new monsters, cards and bosses, two
+  dishes and the fifth re-forging step, then Rimeholt Asunder and the Allfather's Vault, where monsters slide, halls
+  have rules and a voice gives orders, with the rest of its story, five side quests in all and a hat, then the Sky
+  Fortress and the Temple of the Demon God as Memory Instances, and the Atlas tree for Waystone runs. Then the Forge's
+  Heart (levels 185 to 200), so far with the Unlit Forge, a line of machines players break piece by piece, its boss, the
+  first two parts of its story, a side quest and the sixth re-forging step.
 
 ## Next
 

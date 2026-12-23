@@ -1713,13 +1713,14 @@ static int32 mob_ai_sub_hard_activesearch(block_list *bl,va_list ap)
 		!status_has_mode(&md->status,MD_STATUSIMMUNE))
 		return 0; //Gangster paradise protection.
 
-	// Custom: under the Cloak of No One (SC_RELIC_RULE's 32, npc/custom/allfathers_vault.txt), nothing notices a player
+	// Custom: under the Cloak of No One (SC_RELIC_RULE's 32, npc/custom/allfathers_vault.txt) or with a blank tag on (64,
+	// npc/custom/unlit_forge.txt), nothing notices a player
 	const block_list* seen = bl->type == BL_PC ? bl : battle_get_master(bl);
 
 	if (seen != nullptr && seen->type == BL_PC) {
 		const status_change_entry* rule = static_cast<const map_session_data*>(seen)->sc.getSCE(SC_RELIC_RULE);
 
-		if (rule != nullptr && rule->val1 & 32)
+		if (rule != nullptr && rule->val1 & (32 | 64))
 			return 0;
 	}
 
@@ -4948,6 +4949,10 @@ bool mobskill_use(mob_data *md, t_tick tick, int32 event, int64 damage)
 
 	if (!battle_config.mob_skill_rate || md->ud.skilltimer != INVALID_TIMER || ms.empty() || status_has_mode(&md->status,MD_NOCAST))
 		return 0;
+
+	// Custom: the forge's Rune Bench is broken (SC_FORGE_BREAK, npc/custom/unlit_forge.txt)
+	if (md->sc.hasSCE(SC_FORGE_BREAK) && md->sc.getSCE(SC_FORGE_BREAK)->val1 & 8)
+		return false;
 
 	// Monsters check their non-attack-state skills once per second, but we ignore this for events for now
 	if (event == -1)

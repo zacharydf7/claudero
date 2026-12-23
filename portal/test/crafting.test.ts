@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { BANDS } from "../src/calc/benchmark.ts";
 import {
-  affixPool, catalystGroup, craftChoices, craftedRange, craftOffer, entryBonuses, fuseChoices, loadCrafting, openOptions,
-  ownEffects, poolShares, pullCost, rankSpares,
+  affixPool, catalystGroup, craftChoices, craftedRange, craftOffer, dropRange, entryBonuses, fuseChoices, loadCrafting,
+  openOptions, ownEffects, poolShares, pullCost, rankSpares,
   refinedOption, reforgeReview, refineGain, refineScale, refineTry, reviewGear, rollTier, stepValue,
   salvageAll, salvageYield, scaleAmount, craftTrade, tierStones, uniqueRank,
   type AffixFamily, type CraftingData,
@@ -156,7 +156,7 @@ test("reforgeReview_ShouldGiveNothing_WhenTheItemCantBeReforged", () => {
     reforgeReview(STEPPED, { ...DB, item: new Map(DB.item).set(itemId, { ...DB.item.get(2201)!, id: itemId, type }) },
       { ...STACK, itemId, step, options }, []);
   assert.ok(review(2201));
-  assert.equal(review(2201, 5), null, "the last step");
+  assert.equal(review(2201, 6), null, "the last step");
   assert.equal(review(2201, 0, []), null, "no bonus");
   assert.equal(review(2201, 0, [[STEPPED.corruptions[0], 4]]), null, "only a corruption");
   assert.equal(review(2201, 0, [[3, 12]], "Shadowgear"), null, "a charm");
@@ -181,6 +181,20 @@ test("reforgeReview_ShouldStartAfterSkyfall_WhenGivenAnEmpyreanUnique", () => {
   const steps = [...Array(6).keys()].map((i) => ({ ...STEPPED.steps[0], step: i + 1 }));
   assert.equal(reforgeReview({ ...STEPPED, steps: steps.slice(0, 5) }, empyrean, worn, []), null);
   assert.equal(reforgeReview({ ...STEPPED, steps }, empyrean, worn, [])!.to.step, 6);
+});
+
+test("reforgeReview_ShouldAddOnlyWhatsPastSkyfall_WhenGivenAnEmpyreanUnique", () => {
+  const { steps } = loadCrafting();
+  const empyrean = { ...DB, item: new Map(DB.item).set(61001, { ...DB.item.get(2201)!, id: 61001, level: 170 }) };
+  const { to, stats, own } = reforgeReview({ ...STEPPED, steps }, empyrean, { ...STACK, itemId: 61001 }, [])!;
+  assert.deepEqual([to.name, stats, own], ["Forgeheart", [0, 10], [100, 105]]);
+});
+
+test("dropRange_ShouldGrowBothTopTiersAlike_WhenTheStepIsPastTierSixsRange", () => {
+  const family = { ranges: [1, 2, 3, 4, 5, 6, 7, 8, 40, 80, 60, 120] } as AffixFamily;
+  assert.deepEqual([dropRange(family, 5, 100), dropRange(family, 6, 100)], [[60, 120], [60, 120]]);
+  assert.deepEqual([dropRange(family, 5, 125), dropRange(family, 6, 125)], [[65, 130], [65, 130]]);
+  assert.deepEqual(dropRange(family, 4, 125), [7, 8]);
 });
 
 test("reforgeReview_ShouldScaleTheRollsInsteadOfRewritingThem_WhenGivenAnActUniqueForAnOlderSkill", () => {
@@ -296,7 +310,8 @@ test("craftTrade_ShouldRefuse_WhenGivenAnUnknownShardTheLastInTheLineOrABadAmoun
 });
 
 test("stoneLevel_ShouldFollowEachThirdClassBand_WhenGivenItsHighestMonsterLevel", () => {
-  assert.deepEqual(DATA.refine.stoneLevel, BANDS.slice(5).map((band) => band.maxLevel + 1));
+  // The Forge's Heart goes to 200, though its monsters stop at 189 until the Restless Hall opens (#237).
+  assert.deepEqual(DATA.refine.stoneLevel, BANDS.slice(5).map((band) => band.key === "forge" ? 201 : band.maxLevel + 1));
 });
 
 test("refineTry_ShouldCountEveryLevelsStonesAndFees_WhenGivenEachKindOfTry", () => {

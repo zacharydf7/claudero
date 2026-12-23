@@ -1032,6 +1032,13 @@ Skyfall, Act 5's areas for third classes (#236), has cards a step above Soulfall
 | Unread Fate | Allfather's Vault F2 | Headgear | INT +5; Neutral magic damage +15%; Resistance to Silence +50% |
 | Oathfang | Allfather's Vault F2 | Weapon | ATK +35; Damage against Brute monsters +12% |
 | The Seat-Taker | Allfather's Vault F2 | Headgear | ATK +5%; MATK +5%; Max HP +8% |
+| Nameless Blade | The Unlit Forge | Weapon | ATK +35; Damage against Demi-Human monsters +12% |
+| Nameless Hammer | The Unlit Forge | Shield | DEF +10; Damage taken from Fire attacks -15%; Max HP +5% |
+| Nameless Bow | The Unlit Forge | Accessory | DEX +4; Ranged damage +7%; Max HP +4% |
+| Nameless Flask | The Unlit Forge | Garment | Damage taken from Earth attacks -20%; Max HP +5%; Resistance to Poison +50% |
+| Nameless Shield | The Unlit Forge | Armor | Max HP +10%; Damage taken from Fire attacks -12%; VIT +3 |
+| Forge Hand | The Unlit Forge | Headgear | DEX +5; Max HP +5%; Resistance to Stun +50% |
+| Piecework | The Unlit Forge | Footgear | ATK +5%; MATK +5%; Max HP +8% |
 
 The endgame's guardians (ENDGAME.md) drop cards of their own, a step above the act bosses' cards:
 
@@ -1103,6 +1110,7 @@ cards and the bonus.
 | Surefooted | Rimeholt Asunder | Frostfoal, Snowbell Angler, Hoarhorn | Max HP +5%, resistance to Freeze +50% |
 | Catalogued | Allfather's Vault F1 | Vault Pilferer, Gnashing Heirloom, Halberd Reeve | Max HP +5%, damage taken from Neutral attacks -8% |
 | Sworn | Allfather's Vault F2 | Hearsay Raven, Oathfang, Runewheel | Max HP +5%, damage against Dragon monsters +10% |
+| Assembled | The Unlit Forge | Nameless Blade, Nameless Hammer, Nameless Shield | Max HP +5%, damage against Demi-Human monsters +8%, 3% chance to stun with physical attacks |
 
 ## Next
 

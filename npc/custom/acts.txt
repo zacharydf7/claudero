@@ -96,14 +96,15 @@ function	script	F_ClueNotes	{
 }
 
 // F_WhereNext: characters who have beaten the Valkyrie Queen (90404) get a quest log entry that says where the
-// Glassfall (97007), the Tidefall (97008), Soulfall (97009) and Skyfall (97012) are once they're the level for them,
-// until the account has found their waypoints.
+// Glassfall (97007), the Tidefall (97008), Soulfall (97009), Skyfall (97012) and the Forge's Heart (97018) are once
+// they're the level for them, until the account has found their waypoints.
 function	script	F_WhereNext	{
 	.@beaten = checkquest(90404) == 2;
 	callfunc "F_ClueNotes", 97007, .@beaten && BaseLevel >= 112 && !(#A2Waypoints & 1 << 13);
 	callfunc "F_ClueNotes", 97008, .@beaten && BaseLevel >= 125 && !(#A3Waypoints & 1 << 14);
 	callfunc "F_ClueNotes", 97009, .@beaten && BaseLevel >= 140 && !(#A4Waypoints & 1 << 12);
 	callfunc "F_ClueNotes", 97012, .@beaten && BaseLevel >= 160 && !(#A5Waypoints & 1 << 13);
+	callfunc "F_ClueNotes", 97018, .@beaten && BaseLevel >= 185 && !(#A5Waypoints & 1 << 18);
 	return;
 }
 
@@ -312,8 +313,11 @@ function	script	F_ActGate	{
 }
 
 // F_ActLocked <act>, <area>: whether the attached character can't travel to the area yet, because it hasn't finished
-// the quest $@A<act>Unlock names for it. Waypoints are the account's, but this is the character's own.
+// the quest $@A<act>Unlock names for it, or is below the level $@A<act>EnterLevel gives it. Waypoints are the
+// account's, but this is the character's own.
 function	script	F_ActLocked	{
+	if (BaseLevel < getd("$@A" + getarg(0) + "EnterLevel[" + getarg(1) + "]"))
+		return true;
 	.@quest = getd("$@A" + getarg(0) + "Unlock[" + getarg(1) + "]");
 	if (!.@quest)
 		return false;
@@ -503,7 +507,7 @@ OnInit:
 	// Act 2). The counts below say how many of each there are, and deploy/test_act_quests.py checks them against
 	// db/import/quest_db.yml.
 	setarray .Main[1], 12, 4, 4, 4, 4;
-	setarray .Side[1], 120, 15, 15, 16, 19;
+	setarray .Side[1], 120, 15, 15, 16, 22;
 	end;
 
 OnCommand:

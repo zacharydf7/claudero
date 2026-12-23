@@ -662,14 +662,19 @@ function	script	F_RollTier	{
 }
 
 // callfunc("F_RangeEnd", <family>, <tier>, <step>, <end>): the low (<end> 0) or high (1) end of the affix family's drop
-// range on an item of tier <tier>. The third-class bands' gear steps all lie in tier 5, each some way from its range to
-// tier 6's (db/gear_steps.yml).
+// range on an item of tier <tier>. The third-class bands' gear steps lie some way from tier 5's range to tier 6's
+// (db/gear_steps.yml). A step past 100% goes on by as much beyond tier 6's, which gear of tier 6 grows by too.
 function	script	F_RangeEnd	{
 	.@i = getarg(0) * 12 + getarg(1) * 2 - 2 + getarg(3);
 	.@value = getelementofarray(getvariableofnpc(.Range, "Affixes"), .@i);
-	if (getarg(1) == 5)
-		.@value += (getelementofarray(getvariableofnpc(.Range, "Affixes"), .@i + 2) - .@value)
-			* getgearstep(getarg(2), "Range") / 100;
+	if (getarg(1) >= 5) {
+		.@five = getarg(0) * 12 + 8 + getarg(3);
+		.@share = getgearstep(getarg(2), "Range");
+		if (getarg(1) == 6)
+			.@share = max(.@share - 100, 0);
+		.@value += (getelementofarray(getvariableofnpc(.Range, "Affixes"), .@five + 2)
+			- getelementofarray(getvariableofnpc(.Range, "Affixes"), .@five)) * .@share / 100;
+	}
 	return .@value;
 }
 
@@ -711,16 +716,31 @@ function	script	F_RefineScale	{
 
 // callfunc("F_StepScale", <item ID>, <step>): the percentage of its own bonuses a unique gives at a gear step and the
 // attached player's rank for it (F_UniqueRank), which multiplies what refining gives (F_RefineScale). It's what
-// pc_refine_scale in src/map/pc.cpp works out. An endgame unique starts at step 1, so it gets what a later step gives
-// beyond that.
+// pc_refine_scale in src/map/pc.cpp works out. An endgame unique gets what a later step gives beyond the one it starts
+// at (F_FirstStep).
 function	script	F_StepScale	{
 	if (!callfunc("F_RefineScales", getarg(0)))
 		return 100;
 	.@scale = 100 + 2 * callfunc("F_UniqueRank", getarg(0));
 	if (getarg(1))
-		.@scale += getgearstep(getarg(1), "Bonus")
-			- (callfunc("F_IsEndgame", getarg(0)) ? getgearstep(1, "Bonus") : 0);
+		.@scale += getgearstep(getarg(1), "Bonus") - getgearstep(callfunc("F_FirstStep", getarg(0)), "Bonus");
 	return .@scale;
+}
+
+// callfunc("F_FirstStep", <item ID>): the gear step an endgame unique starts at, Emberfall's for Tier 5 and Skyfall's for
+// Tier 6, or 0 for any other item, as status_first_step in src/map/status.cpp works it out.
+function	script	F_FirstStep	{
+	if (!callfunc("F_IsEndgame", getarg(0)))
+		return 0;
+	return callfunc("F_ItemTier", originalitem(getarg(0))) == 6 ? 5 : 1;
+}
+
+// callfunc("F_StepStats", <item ID>, <step>): the percentage a gear step adds to the item's base ATK, MATK and DEF
+// (status_step_stat in src/map/status.cpp). A Tier 6 unique gets only what it adds past the step it starts at.
+function	script	F_StepStats	{
+	.@first = callfunc("F_FirstStep", getarg(0));
+	.@stats = getgearstep(getarg(1), "Stats") - (.@first > 1 ? getgearstep(.@first, "Stats") : 0);
+	return max(.@stats, 0);
 }
 
 // callfunc("F_IsEndgame", <item ID>): whether the item is an endgame unique, one that needs level 100 or more. Those

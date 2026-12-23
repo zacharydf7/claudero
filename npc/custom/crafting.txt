@@ -1334,7 +1334,7 @@ function	script	F_NextStep	{
 		return 0;
 	.@next = getarg(1) + 1;
 	if (callfunc("F_IsEndgame", .@id))
-		.@next = max(.@next, callfunc("F_ItemTier", .@id) == 6 ? 6 : 2);
+		.@next = max(.@next, callfunc("F_FirstStep", .@id) + 1);
 	else if (callfunc("F_FixedPower", .@id)) {
 		.@uniques = getarraysize(getvariableofnpc(.Reforge, "Uniques"));
 		copyarray .@unique, getvariableofnpc(.Reforge, "Uniques"), .@uniques;
@@ -1502,8 +1502,8 @@ OnTalk:
 		+ getitemname(.@stone) + "s" + (.@stones == getgearstep(.@next, "Stones") / 2 ? ", half price because your "
 		+ "account has already taken gear for this slot that far" : (.@stones < getgearstep(.@next, "Stones") ? ", one "
 		+ "fewer because Bergthora's giants have put in a word for you" : "")) + ". You have " + F_Have(.@stone) + ".";
-	mes "Its base ATK, MATK and DEF go from +" + getgearstep(.@step, "Stats") + "% to +" + getgearstep(.@next, "Stats")
-		+ "%.";
+	mes "Its base ATK, MATK and DEF go from +" + callfunc("F_StepStats", .@item, .@step) + "% to +"
+		+ callfunc("F_StepStats", .@item, .@next) + "%.";
 	.@fixed = callfunc("F_FixedPower", originalitem(.@item));
 	if (.@fixed)
 		mes "Its own bonuses go from " + callfunc("F_StepScale", .@item, .@step) + "% to "

@@ -1421,6 +1421,27 @@ QuestInfoList[95019] = {
 	},
 	Summary = "Allfather's Vault F2"
 }
+QuestInfoList[95020] = {
+	Title = "Nobody's Hammer: A Name on the Board",
+	Description = {
+		"The Seer in Skyreach hears a hammer under the ruined Einherjar Forge every night, and can't see who's holding it. A stair at the forge's south end leads down to the Unlit Forge. Read its three order boards, which your mini-map marks, then talk to Brokka the smith, near the entrance."
+	},
+	Summary = "The Unlit Forge"
+}
+QuestInfoList[95021] = {
+	Title = "Nobody's Hammer: Down the Line",
+	Description = {
+		"Wear Nib's blank tag and walk the line in its order: Plate Press, Grindstone, Bellows, Rune Bench, Quench Tank, then the hatch in the southeast. Your mini-map marks the next one. Nothing notices you while you wear the tag. It comes off if you hit something, teleport, or move while a Forge Hand is looking at you. If you lose it, Nib has more. Once the hatch has stamped it, show it to Nib."
+	},
+	Summary = "The Unlit Forge"
+}
+QuestInfoList[95022] = {
+	Title = "Brokka's Hoist",
+	Description = {
+		"Brokka's hoist goes from the entrance of the Unlit Forge to the hatch on its far side, but it's missing three parts: a chain from any treasure chest there, a wheel from anything you finish at the crucible, and a hook from Piecework in the middle room. Find all three, then talk to Brokka. Your mini-map marks where to look."
+	},
+	Summary = "The Unlit Forge"
+}
 
 -- Act 2 (npc/custom/act2_quests.txt)
 QuestInfoList[90101] = {
@@ -2178,4 +2199,39 @@ QuestInfoList[97015] = {
 		"\"anything.\""
 	},
 	Summary = "Allfather's Vault F2"
+}
+QuestInfoList[97016] = {
+	Title = "Nobody's Hammer: The Boards",
+	Description = {
+		"What the three order boards in the Unlit Forge say:",
+		"- \"Four hundred blades, four hundred hammers. Filled.\"",
+		"- \"One Queen. Struck out. Not made here.\"",
+		"- \"One, to whoever put her down. Not started.\"",
+		"Under the last one, still wet, is your own name."
+	},
+	Summary = "The Unlit Forge"
+}
+QuestInfoList[97017] = {
+	Title = "The Commission: Scratched Orders",
+	Description = {
+		"What's scratched on the Unlit Forge's stations:",
+		"Plate Press:",
+		"- \"Stamp it, write on it, drown it. That's how you seal a thing.\"",
+		"Grindstone:",
+		"- \"Blow, press, grind. A smith's whole day in three words.\"",
+		"Bellows:",
+		"- \"Breath first, edge second, cold last. It comes out harder than it went in.\"",
+		"Rune Bench:",
+		"- \"Wet it before you write on it, and stamp it after, or the runes run.\"",
+		"Quench Tank:",
+		"- \"Flatten it, dunk it, fan the coals. Dinner.\""
+	},
+	Summary = "The Unlit Forge"
+}
+QuestInfoList[97018] = {
+	Title = "Where Next: The Forge's Heart",
+	Description = {
+		"Somebody is hammering under the ruined Einherjar Forge. A stair at the forge's south end leads down to the Unlit Forge, for levels 185 to 189. If you've finished An Empty Chair, talk to the Skyward Seer in Skyreach first."
+	},
+	Summary = "Act 5"
 }

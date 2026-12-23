@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { slotCards } from "./accountViews.ts";
 import type { GearStep } from "./calc/game.ts";
-import { refineScale as scaleAt, rolledScaleMax, stepScale, UNIQUE_RANKS } from "./calc/status.ts";
+import { firstStep, refineScale as scaleAt, rolledScaleMax, stepScale, stepStats, UNIQUE_RANKS } from "./calc/status.ts";
 import type { Database, DbItem } from "./database.ts";
 import { GEAR_LOCKER } from "./lockers.ts";
 import type { AccountCharacter, ItemHolding, ItemStack } from "./store.ts";
@@ -496,7 +496,7 @@ function nextStep(data: CraftingData, db: Database, stack: ItemStack): GearStep 
   if (type !== "Weapon" && type !== "Armor") return undefined;
   const original = originalOf(data, stack.itemId);
   if (isEndgame(data, db, original)) {
-    return data.steps[Math.max(stack.step, itemTier(data, db, original, 0) === 6 ? 5 : 1)];
+    return data.steps[Math.max(stack.step, firstStep(original, db.item.get(original)?.level ?? 0))];
   }
   if (isFixed(data, original) && !data.reforged.includes(original)) return undefined;
   return data.steps[stack.step];
@@ -551,8 +551,9 @@ export function reforgeReview(data: CraftingData, db: Database, stack: ItemStack
   const full = to.stones - (to.step === GIANTS.step && best[GIANTS.favor] ? 1 : 0);
   const tier = itemTier(data, db, original, stack.step);
   const own = (step: number) => stepScale(data.steps, original, item.level ?? 0, step, rank);
+  const stats = (step: number) => stepStats(data.steps, original, item.level ?? 0, step);
   return { to, half, level: Math.max(item.level ?? 0, to.level), stones: half ? Math.trunc(to.stones / 2) : full,
-    stats: [data.steps[stack.step - 1]?.stats ?? 0, to.stats], own: fixed ? [own(stack.step), own(to.step)] : null,
+    stats: [stats(stack.step), stats(to.step)], own: fixed ? [own(stack.step), own(to.step)] : null,
     bonuses: fixed && !isEndgame(data, db, original) ? [] : stack.options.map(([option, value]) =>
       [option, value, stepValue(data, tier, stack.step, to.step, option, value)]) };
 }
@@ -647,11 +648,12 @@ export const materialGroups = ({ materials: { shards, dust, essences, stones, se
 /** Every material the crafting hub counts. */
 export const materialIds = (data: CraftingData) => materialGroups(data).flatMap(([, ids]) => ids);
 
-/** A family's range at a tier when a monster drops it. A gear step's lies `share` % of the way from tier 5's to tier 6's
- * (F_RangeEnd). */
+/** A family's range at a tier when a monster drops it. A gear step's lies `share` % of the way from tier 5's to tier 6's,
+ * and past 100% it goes on beyond tier 6's, which gear of tier 6 grows by too (F_RangeEnd). */
 export function dropRange({ ranges }: AffixFamily, tier: number, share = 0): [number, number] {
+  const past = tier === 5 ? share : tier === 6 ? Math.max(share - 100, 0) : 0;
   const end = (at: number) => ranges[at]
-    + (tier === 5 ? Math.trunc((ranges[at + 2] - ranges[at]) * share / 100) : 0);
+    + (past ? Math.trunc((ranges[10 + at % 2] - ranges[8 + at % 2]) * past / 100) : 0);
   return [end((tier - 1) * 2), end((tier - 1) * 2 + 1)];
 }
 

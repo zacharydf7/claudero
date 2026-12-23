@@ -23364,6 +23364,324 @@ Body:
       - Item: Skyrender_Card
         Rate: 1
         StealProtected: true
+  # The Unlit Forge's (unlit_forge.txt), level 185 to 189: six castings and hands, Piecework, and the porter and the
+  # stations, which only their script brings out.
+  - Id: 31640
+    AegisName: A5_NAMELESS_BLADE
+    Name: Nameless Blade
+    Level: 185
+    Hp: 438000
+    BaseExp: 97000
+    JobExp: 125100
+    Attack: 4022
+    Attack2: 371
+    Defense: 225
+    MagicDefense: 113
+    Str: 192
+    Agi: 195
+    Vit: 122
+    Int: 90
+    Dex: 225
+    Luk: 90
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Fire
+    ElementLevel: 2
+    WalkSpeed: 150
+    AttackDelay: 1150
+    AttackMotion: 700
+    ClientAttackMotion: 480
+    DamageMotion: 360
+    Ai: 13
+    Drops:
+      - Item: Casting_Sand
+        Rate: 3000
+      - Item: Nameless_Blade_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31641
+    AegisName: A5_NAMELESS_HAMMER
+    Name: Nameless Hammer
+    Level: 186
+    Hp: 461000
+    BaseExp: 102200
+    JobExp: 131800
+    Attack: 4050
+    Attack2: 374
+    Defense: 225
+    MagicDefense: 114
+    Str: 192
+    Agi: 195
+    Vit: 122
+    Int: 90
+    Dex: 226
+    Luk: 90
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Fire
+    ElementLevel: 2
+    WalkSpeed: 160
+    AttackDelay: 1150
+    AttackMotion: 700
+    ClientAttackMotion: 480
+    DamageMotion: 360
+    Ai: 13
+    Drops:
+      - Item: Cold_Rivet
+        Rate: 3000
+      - Item: Nameless_Hammer_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31642
+    AegisName: A5_NAMELESS_BOW
+    Name: Nameless Bow
+    Level: 187
+    Hp: 359000
+    BaseExp: 86800
+    JobExp: 112000
+    Attack: 3765
+    Attack2: 1619
+    Defense: 193
+    MagicDefense: 159
+    Str: 156
+    Agi: 149
+    Vit: 110
+    Int: 198
+    Dex: 250
+    Luk: 92
+    AttackRange: 9
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Fire
+    ElementLevel: 2
+    WalkSpeed: 170
+    AttackDelay: 1200
+    AttackMotion: 900
+    ClientAttackMotion: 480
+    DamageMotion: 420
+    Ai: 05
+    Drops:
+      - Item: Casting_Sand
+        Rate: 3000
+      - Item: Nameless_Bow_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31643
+    AegisName: A5_NAMELESS_FLASK
+    Name: Nameless Flask
+    Level: 188
+    Hp: 484000
+    BaseExp: 107300
+    JobExp: 138400
+    Attack: 4346
+    Attack2: 442
+    Defense: 241
+    MagicDefense: 126
+    Str: 192
+    Agi: 216
+    Vit: 122
+    Int: 90
+    Dex: 239
+    Luk: 90
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Earth
+    ElementLevel: 2
+    WalkSpeed: 160
+    AttackDelay: 1150
+    AttackMotion: 700
+    ClientAttackMotion: 480
+    DamageMotion: 360
+    Ai: 13
+    Drops:
+      - Item: Casting_Sand
+        Rate: 3000
+      - Item: Nameless_Flask_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31644
+    AegisName: A5_NAMELESS_SHIELD
+    Name: Nameless Shield
+    Level: 189
+    Hp: 622000
+    BaseExp: 137900
+    JobExp: 177900
+    Attack: 4430
+    Attack2: 331
+    Defense: 287
+    MagicDefense: 124
+    Str: 236
+    Agi: 106
+    Vit: 174
+    Int: 64
+    Dex: 218
+    Luk: 68
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Demihuman
+    Element: Fire
+    ElementLevel: 2
+    WalkSpeed: 200
+    AttackDelay: 1900
+    AttackMotion: 1200
+    ClientAttackMotion: 900
+    DamageMotion: 480
+    Ai: 13
+    Drops:
+      - Item: Cold_Rivet
+        Rate: 3000
+      - Item: Nameless_Shield_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31645
+    AegisName: A5_FORGE_HAND
+    Name: Forge Hand
+    Level: 187
+    Hp: 415000
+    BaseExp: 91900
+    JobExp: 118600
+    Attack: 4077
+    Attack2: 376
+    Defense: 226
+    MagicDefense: 114
+    Str: 192
+    Agi: 195
+    Vit: 122
+    Int: 90
+    Dex: 228
+    Luk: 90
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Neutral
+    ElementLevel: 2
+    WalkSpeed: 170
+    AttackDelay: 1150
+    AttackMotion: 700
+    ClientAttackMotion: 480
+    DamageMotion: 360
+    Ai: 13
+    Drops:
+      - Item: Cold_Rivet
+        Rate: 3000
+      - Item: Forge_Hand_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31646
+    AegisName: A5_PIECEWORK
+    Name: Piecework
+    Level: 189
+    Hp: 14000000
+    BaseExp: 500000
+    JobExp: 645000
+    Attack: 4950
+    Attack2: 1850
+    Defense: 285
+    MagicDefense: 167
+    Str: 252
+    Agi: 170
+    Vit: 186
+    Int: 170
+    Dex: 238
+    Luk: 110
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Fire
+    ElementLevel: 4
+    WalkSpeed: 200
+    AttackDelay: 1000
+    AttackMotion: 864
+    ClientAttackMotion: 800
+    DamageMotion: 480
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Spare_Part
+        Rate: 10000
+      - Item: Gold_Chest_Key
+        Rate: 3000
+      - Item: Elunium
+        Rate: 1500
+      - Item: Oridecon
+        Rate: 1000
+      - Item: Piecework_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31647
+    AegisName: A5_PORTER
+    Name: Porter
+    Level: 187
+    Hp: 600000
+    Defense: 226
+    MagicDefense: 114
+    Str: 1
+    Agi: 1
+    Vit: 100
+    Int: 1
+    Dex: 1
+    Luk: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Neutral
+    ElementLevel: 1
+    WalkSpeed: 400
+    AttackDelay: 1000
+    AttackMotion: 500
+    DamageMotion: 480
+    Modes:
+      CanMove: true
+      NoRandomWalk: true
+      KnockBackImmune: true
+  - Id: 31648
+    AegisName: A5_STATION
+    Name: Station
+    Level: 187
+    Hp: 12
+    Defense: 226
+    MagicDefense: 114
+    Str: 1
+    Agi: 1
+    Vit: 100
+    Int: 1
+    Dex: 1
+    Luk: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Formless
+    Element: Neutral
+    ElementLevel: 1
+    WalkSpeed: 200
+    AttackDelay: 1000
+    AttackMotion: 500
+    DamageMotion: 480
+    Modes:
+      IgnoreMelee: true
+      IgnoreMagic: true
+      IgnoreRanged: true
+      IgnoreMisc: true
+      StatusImmune: true
+      KnockBackImmune: true
   # The Gathering Garden's pests, and the plants that get up when they're overfed (npc/custom/garden.txt, #231). The
   # garden raises them from level 15 to the players' level. They give no EXP and drop nothing: what they're for is
   # feeding the beds.

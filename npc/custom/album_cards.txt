@@ -863,6 +863,13 @@ OnInit:
 	$@AlbCard[63309] = 21;
 	$@AlbCard[63310] = 11;
 	$@AlbCard[63311] = 55;
+	$@AlbCard[63312] = 14;
+	$@AlbCard[63313] = 14;
+	$@AlbCard[63314] = 14;
+	$@AlbCard[63315] = 13;
+	$@AlbCard[63316] = 24;
+	$@AlbCard[63317] = 11;
+	$@AlbCard[63318] = 14;
 	$@AlbCard[63786] = 13;
 	$@AlbCard[63787] = 20;
 	$@AlbCard[63788] = 20;

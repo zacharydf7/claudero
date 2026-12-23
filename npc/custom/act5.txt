@@ -5,7 +5,8 @@
 //=
 //= After the Valkyrie Queen, Windscar Heights also has the portal to Skyfall, for levels 160 to 185 (#236): Windscar
 //= Adrift (windscar_adrift.txt) and Cloudbreak Coil (cloudbreak_coil.txt), the heights and the ridge broken loose, then
-//= Rimeholt Asunder (rimeholt_asunder.txt) and the Allfather's Vault (allfathers_vault.txt and vault_orders.txt).
+//= Rimeholt Asunder (rimeholt_asunder.txt) and the Allfather's Vault (allfathers_vault.txt and vault_orders.txt). Under
+//= the old forge, the Forge's Heart (#237) starts with the Unlit Forge (unlit_forge.txt).
 //=
 //= Skyreach > Windscar Heights > Cloudbreak Ridge > Rimeholt F1 to F3 > Allfather's Temple F1 to F3 > Einherjar Forge
 //= > Hall of the Slain, with side ways: the Wyrm's Roost below Cloudbreak Ridge, and the hall's back door to the
@@ -31,6 +32,7 @@ a5_dun04	mapflag	loadevent
 a5_isles	mapflag	loadevent
 a5_coil	mapflag	loadevent
 a5_rime	mapflag	loadevent
+a5_works	mapflag	loadevent
 
 //===== Warps ================================================
 // As in the other acts, each warp sits where the original map's own warp was, and exits whose original neighbors
@@ -112,6 +114,26 @@ a5_rime,286,95,0	warp	a5_rime_vault01	1,1,a5_vault01,140,27
 a5_vault01,140,24,0	warp	a5_vault01_rime	1,1,a5_rime,282,91
 a5_vault01,140,254,0	warp	a5_vault01_vault02	1,1,a5_vault02,36,183
 a5_vault02,31,184,0	warp	a5_vault02_vault01	1,1,a5_vault01,140,246
+
+// The Forge's Heart: a stair at the south end of the old forge leads down to the Unlit Forge. Only characters who have
+// beaten the Valkyrie Queen and have the level get through (F_ActLocked in acts.txt).
+a5_forge,139,30,0	script	Fallen Stair	WARPNPC,1,1,{
+OnTouch:
+	.@area = inarray($@A5Maps$, "a5_works");
+	if (callfunc("F_ActLocked", 5, .@area)) {
+		dispbottom "The floor has fallen in here, and there's a stair under it. A hammer falls, far down, and the heat " +
+			"pushes you back. Only somebody who has reached level " + $@A5EnterLevel[.@area] + " and beaten the " +
+			"Valkyrie Queen could stand it.";
+		end;
+	}
+	warp "a5_works", 23, 272;
+	end;
+
+OnInit:
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(97018) == 1";	// F_WhereNext, acts.txt
+	end;
+}
+a5_works,23,264,0	warp	a5_works_forge	1,1,a5_forge,139,35
 
 // Signs at both ends, so the gate's portals read as the way to and from camp.
 a5_dun04,44,87,4	script	To Skyreach#a5	2_BOARD1,{
@@ -484,6 +506,92 @@ a5_vault02,235,46,28,4	monster	Runewheel	31631,1,30000,10000
 a5_vault02,62,104,12,12	monster	Runewheel	31631,2,30000,10000
 a5_vault02,62,65,28,7	monster	Runewheel	31631,1,30000,10000
 
+// The Unlit Forge (185-189): rings of machines inside an outer road, and four round rooms on long arms where nothing
+// spawns (unlit_forge.txt). Nameless Blades and Hammers are everywhere, Flasks work the floor's west and south sides
+// and Shields its east, one Bow stands at a time along the road and in the north room, and two Forge Hands keep near
+// each station. Piecework waits in the middle.
+a5_works,65,225,18,14	monster	Nameless Blade	31640,4
+a5_works,110,250,36,8	monster	Nameless Blade	31640,4
+a5_works,182,240,28,16	monster	Nameless Blade	31640,4
+a5_works,150,232,45,8	monster	Nameless Blade	31640,5
+a5_works,112,212,8,10	monster	Nameless Blade	31640,2
+a5_works,162,210,10,10	monster	Nameless Blade	31640,3
+a5_works,235,150,5,30	monster	Nameless Blade	31640,4
+a5_works,225,100,12,22	monster	Nameless Blade	31640,3
+a5_works,190,65,25,12	monster	Nameless Blade	31640,3
+a5_works,28,180,8,18	monster	Nameless Blade	31640,3
+a5_works,27,140,5,22	monster	Nameless Blade	31640,3
+a5_works,38,100,12,16	monster	Nameless Blade	31640,3
+a5_works,82,58,16,9	monster	Nameless Blade	31640,3
+a5_works,180,29,40,3	monster	Nameless Blade	31640,4
+a5_works,130,190,30,6	monster	Nameless Blade	31640,4
+a5_works,85,165,8,28	monster	Nameless Blade	31640,3
+a5_works,130,88,22,6	monster	Nameless Blade	31640,4
+a5_works,215,150,6,28	monster	Nameless Blade	31640,3
+a5_works,65,225,18,14	monster	Nameless Hammer	31641,3
+a5_works,110,250,36,8	monster	Nameless Hammer	31641,4
+a5_works,182,240,28,16	monster	Nameless Hammer	31641,4
+a5_works,150,232,45,8	monster	Nameless Hammer	31641,4
+a5_works,112,212,8,10	monster	Nameless Hammer	31641,2
+a5_works,162,210,10,10	monster	Nameless Hammer	31641,2
+a5_works,235,150,5,30	monster	Nameless Hammer	31641,3
+a5_works,225,100,12,22	monster	Nameless Hammer	31641,3
+a5_works,190,65,25,12	monster	Nameless Hammer	31641,3
+a5_works,255,189,12,7	monster	Nameless Hammer	31641,2
+a5_works,28,180,8,18	monster	Nameless Hammer	31641,2
+a5_works,27,140,5,22	monster	Nameless Hammer	31641,2
+a5_works,38,100,12,16	monster	Nameless Hammer	31641,2
+a5_works,82,58,16,9	monster	Nameless Hammer	31641,2
+a5_works,112,38,12,7	monster	Nameless Hammer	31641,2
+a5_works,180,29,40,3	monster	Nameless Hammer	31641,3
+a5_works,130,190,30,6	monster	Nameless Hammer	31641,3
+a5_works,100,150,8,24	monster	Nameless Hammer	31641,3
+a5_works,130,67,22,5	monster	Nameless Hammer	31641,3
+a5_works,170,150,6,24	monster	Nameless Hammer	31641,4
+a5_works,60,228,3,3	monster	Nameless Bow	31642,1,25000,10000
+a5_works,85,243,3,3	monster	Nameless Bow	31642,1,25000,10000
+a5_works,115,252,3,3	monster	Nameless Bow	31642,1,25000,10000
+a5_works,140,252,3,3	monster	Nameless Bow	31642,1,25000,10000
+a5_works,165,250,3,3	monster	Nameless Bow	31642,1,25000,10000
+a5_works,190,240,3,3	monster	Nameless Bow	31642,1,25000,10000
+a5_works,208,215,3,3	monster	Nameless Bow	31642,1,25000,10000
+a5_works,125,232,3,3	monster	Nameless Bow	31642,1,25000,10000
+a5_works,172,224,3,3	monster	Nameless Bow	31642,1,25000,10000
+a5_works,112,205,3,3	monster	Nameless Bow	31642,1,25000,10000
+a5_works,165,205,3,3	monster	Nameless Bow	31642,1,25000,10000
+a5_works,245,192,3,3	monster	Nameless Bow	31642,1,25000,10000
+a5_works,236,165,3,3	monster	Nameless Bow	31642,1,25000,10000
+a5_works,236,130,3,3	monster	Nameless Bow	31642,1,25000,10000
+a5_works,222,95,3,3	monster	Nameless Bow	31642,1,25000,10000
+a5_works,185,62,3,3	monster	Nameless Bow	31642,1,25000,10000
+a5_works,145,50,3,3	monster	Nameless Bow	31642,1,25000,10000
+a5_works,27,165,3,3	monster	Nameless Bow	31642,1,25000,10000
+a5_works,30,120,3,3	monster	Nameless Bow	31642,1,25000,10000
+a5_works,90,52,3,3	monster	Nameless Bow	31642,1,25000,10000
+a5_works,66,183,9,14	monster	Nameless Flask	31643,4,20000,8000
+a5_works,66,137,9,14	monster	Nameless Flask	31643,4,20000,8000
+a5_works,65,205,14,10	monster	Nameless Flask	31643,4,20000,8000
+a5_works,85,165,8,28	monster	Nameless Flask	31643,3,20000,8000
+a5_works,100,150,8,24	monster	Nameless Flask	31643,3,20000,8000
+a5_works,82,84,14,7	monster	Nameless Flask	31643,5,20000,8000
+a5_works,130,88,22,6	monster	Nameless Flask	31643,4,20000,8000
+a5_works,130,67,22,5	monster	Nameless Flask	31643,5,20000,8000
+a5_works,92,122,10,8	monster	Nameless Flask	31643,4,20000,8000
+a5_works,155,212,8,8	monster	Forge Hand	31645,2,20000,8000
+a5_works,192,182,8,5	monster	Forge Hand	31645,2,20000,8000
+a5_works,172,118,8,6	monster	Forge Hand	31645,2,20000,8000
+a5_works,84,88,10,4	monster	Forge Hand	31645,2,20000,8000
+a5_works,66,144,8,6	monster	Forge Hand	31645,2,20000,8000
+// The Shields came out twice the size.
+a5_works,193,146,8,14	monster	Nameless Shield	31644,4,20000,8000,0,2
+a5_works,190,190,18,7	monster	Nameless Shield	31644,4,20000,8000,0,2
+a5_works,215,150,6,28	monster	Nameless Shield	31644,4,20000,8000,0,2
+a5_works,170,150,6,24	monster	Nameless Shield	31644,3,20000,8000,0,2
+a5_works,183,122,10,9	monster	Nameless Shield	31644,4,20000,8000,0,2
+a5_works,207,112,8,12	monster	Nameless Shield	31644,4,20000,8000,0,2
+a5_works,175,80,12,8	monster	Nameless Shield	31644,3,20000,8000,0,2
+a5_works,129,145,0,0	boss_monster	Piecework	31646,1,1200000,300000
+
 //===== Areas ================================================
 // Act 5's areas and waypoints, for the area banners and waypoints in acts.txt.
 
@@ -493,21 +601,25 @@ a5_vault02,62,65,28,7	monster	Runewheel	31631,1,30000,10000
 OnInit:
 	setarray $@A5Maps$, "a5_camp", "a5_fild01", "a5_fild02", "a5_wyrm01", "a5_wyrm02", "a5_ice01", "a5_ice02",
 		"a5_ice03", "a5_tem01", "a5_tem02", "a5_tem03", "a5_forge", "a5_dun04",
-		"a5_isles", "a5_coil", "a5_rime", "a5_vault01", "a5_vault02";
+		"a5_isles", "a5_coil", "a5_rime", "a5_vault01", "a5_vault02",
+		"a5_works";
 	setarray $@A5Names$, "Skyreach", "Windscar Heights", "Cloudbreak Ridge", "Wyrm's Roost F1", "Wyrm's Roost F2",
 		"Rimeholt F1", "Rimeholt F2", "Rimeholt F3", "Allfather's Temple F1", "Allfather's Temple F2",
 		"Allfather's Temple F3", "Einherjar Forge", "Hall of the Slain",
-		"Windscar Adrift", "Cloudbreak Coil", "Rimeholt Asunder", "Allfather's Vault F1", "Allfather's Vault F2";
-	setarray $@A5MinLevel, 0, 87, 88, 91, 93, 89, 90, 91, 92, 93, 94, 96, 98, 160, 165, 170, 175, 180;
-	setarray $@A5MaxLevel, 0, 89, 90, 93, 95, 91, 92, 93, 94, 95, 96, 98, 99, 164, 169, 174, 179, 185;
+		"Windscar Adrift", "Cloudbreak Coil", "Rimeholt Asunder", "Allfather's Vault F1", "Allfather's Vault F2",
+		"The Unlit Forge";
+	setarray $@A5MinLevel, 0, 87, 88, 91, 93, 89, 90, 91, 92, 93, 94, 96, 98, 160, 165, 170, 175, 180, 185;
+	setarray $@A5MaxLevel, 0, 89, 90, 93, 95, 91, 92, 93, 94, 95, 96, 98, 99, 164, 169, 174, 179, 185, 189;
 	// The quest a character must have finished to travel to an area, 0 for none (F_ActLocked in acts.txt): Skyfall
-	// opens with the Valkyrie Queen's.
-	setarray $@A5Unlock[13], 90404, 90404, 90404, 90404, 90404;
+	// and the Forge's Heart open with the Valkyrie Queen's. The Forge's Heart's maps ask for a level too, since each
+	// pays more EXP than a character below it should get.
+	setarray $@A5Unlock[13], 90404, 90404, 90404, 90404, 90404, 90404;
+	setarray $@A5EnterLevel[18], 185;
 	setarray $@A5WaypointMaps$, "a5_camp", "a5_fild01", "a5_fild02", "a5_wyrm01", "a5_wyrm02", "a5_ice01",
 		"a5_ice02", "a5_ice03", "a5_tem01", "a5_tem02", "a5_tem03", "a5_forge", "a5_dun04", "a5_isles",
-		"a5_coil", "a5_rime", "a5_vault01", "a5_vault02";
-	setarray $@A5WaypointX, 100, 200, 347, 271, 115, 157, 151, 149, 100, 28, 120, 140, 48, 197, 66, 218, 143, 151;
-	setarray $@A5WaypointY, 160, 367, 130, 270, 30, 15, 139, 24, 146, 180, 54, 133, 11, 148, 323, 288, 30, 130;
+		"a5_coil", "a5_rime", "a5_vault01", "a5_vault02", "a5_works";
+	setarray $@A5WaypointX, 100, 200, 347, 271, 115, 157, 151, 149, 100, 28, 120, 140, 48, 197, 66, 218, 143, 151, 27;
+	setarray $@A5WaypointY, 160, 367, 130, 270, 30, 15, 139, 24, 146, 180, 54, 133, 11, 148, 323, 288, 30, 130, 268;
 	end;
 }
 
@@ -531,6 +643,7 @@ a5_coil,63,323,4	duplicate(Waypoint)	Waypoint#414	1_JOURNEY_STONE_F,3,3
 a5_rime,215,288,4	duplicate(Waypoint)	Waypoint#415	1_JOURNEY_STONE_F,3,3
 a5_vault01,146,30,4	duplicate(Waypoint)	Waypoint#416	1_JOURNEY_STONE_D,3,3
 a5_vault02,148,130,4	duplicate(Waypoint)	Waypoint#417	1_JOURNEY_STONE_D,3,3
+a5_works,30,268,4	duplicate(Waypoint)	Waypoint#418	1_JOURNEY_STONE_D,3,3
 
 //===== Skyreach =============================================
 // Every service Hunter's Rest has (starter_camp.txt and the files it names), in small groups: the Kafra, Healer and

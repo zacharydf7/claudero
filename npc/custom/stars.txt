@@ -37,7 +37,7 @@ OnInit:
 		setd "$@StarAt_" + $@StarMaps$[.@i], .@i + 1;
 	setarray $@StarStar$, "Hunter", "Elite Slayer", "Explorer", "Bestiary", "Conqueror";
 	setarray $@StarRegionName$[1], "Act 1", "Act 2", "Act 3", "Act 4", "Act 5", "Lutie", "Emberfall", "Glassfall",
-		"Tidefall", "Soulfall", "Skyfall";
+		"Tidefall", "Soulfall", "Skyfall", "The Forge's Heart";
 	$@StarElites = 10;		// elite kills for the Elite Slayer star
 	$@StarBestiary = 50;	// bestiary kills of each monster for the Bestiary star
 	$@StarPaid = 1 << 5;	// in #StarGot_<map>, past the stars' bits: the map's mastery has paid out
@@ -566,6 +566,8 @@ function	script	F_StarLoot	{
 	specialeffect EF_COIN;
 	callfunc "F_StarLoot", .@i, $@StarTier[.@i];
 	callfunc "F_FirstTime", 2;
+	if (.@map$ == "a5_works")
+		callfunc "F_HoistPart", 1;	// unlit_forge.txt
 	if (!(getd("#StarChest_" + .@map$) & .@bit)) {
 		setd "#StarChest_" + .@map$, getd("#StarChest_" + .@map$) | .@bit;
 		callfunc "F_StarCheck", .@i;
@@ -574,6 +576,11 @@ function	script	F_StarLoot	{
 
 OnTouch:
 	specialeffect EF_FORESTLIGHT, SELF;
+	end;
+
+OnInit:
+	if (strnpcinfo(4) == "a5_works")
+		questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(95022) == 1 && !(A5Hoist & 1)";
 	end;
 }
 

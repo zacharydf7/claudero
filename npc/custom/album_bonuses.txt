@@ -1083,6 +1083,13 @@ OnInit:
 	callsub S_Card, 63309, 13, 4, 7, 11, 14, 18, 49, 2, 3, 4, 5, 6;	// Oathfang Card
 	callsub S_Card, 63310, 14, 1, 2, 3, 4, 5, 16, 1, 2, 3, 4, 5, 8, 1, 2, 3, 4, 5;	// The Seat-Taker Card
 	callsub S_Card, 63311, 110, 2, 4, 6, 8, 10, 33, 1, 2, 3, 4, 5, 37, 1, 2, 3, 4, 5;	// Skyrender Card
+	callsub S_Card, 63312, 13, 4, 7, 11, 14, 18, 50, 2, 3, 4, 5, 6;	// Nameless Blade Card
+	callsub S_Card, 63313, 28, 1, 2, 3, 4, 5, 103, 2, 3, 5, 6, 8, 8, 1, 2, 3, 4, 5;	// Nameless Hammer Card
+	callsub S_Card, 63314, 4, 1, 2, 3, 4, 4, 24, 1, 2, 3, 4, 5, 8, 1, 2, 3, 4, 4;	// Nameless Bow Card
+	callsub S_Card, 63315, 102, 2, 4, 6, 8, 10, 8, 1, 2, 3, 4, 5, 133, 500, 1000, 1500, 2000, 2500;	// Nameless Flask Card
+	callsub S_Card, 63316, 8, 1, 2, 3, 4, 5, 103, 2, 3, 4, 5, 6, 2, 1, 2, 3, 3, 3;	// Nameless Shield Card
+	callsub S_Card, 63317, 4, 1, 2, 3, 4, 5, 8, 1, 2, 3, 4, 5, 137, 500, 1000, 1500, 2000, 2500;	// Forge Hand Card
+	callsub S_Card, 63318, 14, 1, 2, 3, 4, 5, 16, 1, 2, 3, 4, 5, 8, 1, 2, 3, 4, 5;	// Piecework Card
 	callsub S_Card, 63786, 8, 2, 3, 4, 5, 6, 2, 1, 2, 2, 2, 2;	// Withered Willow Card
 	callsub S_Card, 63787, 83, 4, 7, 11, 14, 18, 7, 30, 60, 90, 120, 150;	// Lost Woodsman Card
 	callsub S_Card, 63788, 13, 2, 4, 6, 8, 10, 144, 150, 300, 450, 600, 750;	// Grave Spore Card

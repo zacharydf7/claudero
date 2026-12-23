@@ -66,7 +66,7 @@ class ItemUseTests(unittest.TestCase):
 
     def test_written_file_should_list_every_band_stone_for_each_level_past_ten_when_given_the_refiner(self):
         levels = [f'refining to +{level}' for level in range(11, 21)]
-        for stone in (60420, 60421, 60422, 60538, 60556):
+        for stone in (60420, 60421, 60422, 60538, 60556, 60578):
             self.assertEqual([r['name'] for r in self.rows('uses', stone) if r['how'] == 'Refiner'], levels)
         self.assertIn({'how': 'Artisan', 'where': 'Every camp', 'name': 're-forging gear into Glassfall', 'amount': 6},
                       self.rows('uses', 60421))

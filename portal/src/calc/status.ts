@@ -113,11 +113,23 @@ export const rolledScaleMax = (itemId: number, equipLevel: number): number =>
 /** The highest rank a unique can have, and the percentage each adds to the unique's own bonuses (collections.txt). */
 export const UNIQUE_RANKS = { most: 5, bonus: 2 };
 
-/** The percentage of its own bonuses a unique gives at a gear step and a rank, on top of refining (F_StepScale): an
- * endgame unique starts at step 1, so it gets what a later step gives beyond that. */
+/** The gear step an endgame unique starts at, Emberfall's for Tier 5 and Skyfall's for Tier 6, or 0 for any other item
+ * (F_FirstStep). */
+export const firstStep = (itemId: number, equipLevel: number): number =>
+  itemId < 61000 || itemId >= 62000 || equipLevel < 100 ? 0 : equipLevel >= 170 ? 5 : 1;
+
+/** The percentage a gear step adds to an item's base ATK, MATK and DEF (F_StepStats). A Tier 6 unique gets only what it
+ * adds past the step it starts at. */
+export function stepStats(steps: GearStep[], itemId: number, equipLevel: number, step = 0): number {
+  const first = firstStep(itemId, equipLevel);
+  return Math.max((steps[step - 1]?.stats ?? 0) - (first > 1 ? steps[first - 1].stats : 0), 0);
+}
+
+/** The percentage of its own bonuses a unique gives at a gear step and a rank, on top of refining (F_StepScale). An
+ * endgame unique gets what a later step gives beyond the one it starts at. */
 export const stepScale = (steps: GearStep[], itemId: number, equipLevel: number, step = 0, rank = 0): number =>
   refineScales(itemId) ? 100 + UNIQUE_RANKS.bonus * rank + (step ? steps[step - 1].bonus
-    - (itemId < 62000 && equipLevel >= 100 ? steps[0].bonus : 0) : 0) : 100;
+    - (steps[firstStep(itemId, equipLevel) - 1]?.bonus ?? 0) : 0) : 100;
 
 /** Bonus totals by bonus name and target, as "bAddRace|RC_Demon" or "bStr", the way the game adds them up. */
 export class Bonuses {
@@ -483,8 +495,11 @@ export function computeStatus(game: Game, build: Build): Status {
   const weaponRefine = weaponPiece?.refine ?? 0;
   const refine = weaponItem ? game.refineInfo(SLOT_REFINE_GROUP(weaponItem), weaponRefine) : { bonus: 0, random: 0 };
   const weaponLevel = Math.min(weaponItem?.weaponLevel ?? 0, 5);
-  const stepStat = (value: number | undefined, piece: Equipped | undefined) =>
-    (value ?? 0) + Math.trunc((value ?? 0) * (game.gearStep(piece?.step)?.stats ?? 0) / 100);
+  const stepStat = (value = 0, piece?: Equipped) => {
+    if (!piece) return value;
+    const own = game.originalOf(game.item(piece.item));
+    return value + Math.trunc(value * stepStats(game.data.gearSteps, own.id, own.equipLevel ?? 0, piece.step) / 100);
+  };
   let weaponAtk = weaponItem?.type === "Weapon" ? stepStat(weaponItem.atk, weaponPiece) : 0;
   weaponAtk += Math.trunc(weaponAtk * bonuses.get("bWeaponAtkRate") / 100);
   weaponAtk += bonuses.get("bAtk");

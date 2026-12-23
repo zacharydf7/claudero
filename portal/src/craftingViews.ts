@@ -143,11 +143,11 @@ function supplyCard(db: Database) {
   const bands = BANDS.filter((band) => rows.some((row) => row.band === band.key));
   return html`<div class="card"><h2>Where refining materials come from</h2>
     <p>Monsters that give experience drop Warding Seals and the Tempering Stones up to the one for their level, or all
-      five once you've beaten the Valkyrie Queen. The monsters of Emberfall, Glassfall, Tidefall, Soulfall and Skyfall
-      drop their own area's stone too. The table estimates how many an hour of
-      fighting each area's ordinary monsters gives a character with typical gear for it, without any Item Find. Act
-      instance chests can also hold Warding Seals, the act's own stone and the one below it. Mini-bosses and MVPs drop
-      Warding Seals and those five areas' stones far more often, and elites drop more Warding Seals.</p>
+      five once you've beaten the Valkyrie Queen. The monsters of Emberfall and every area after it drop their own
+      area's stone too. The table estimates how many an hour of fighting each area's ordinary monsters gives a character
+      with typical gear for it, without any Item Find. Act instance chests can also hold Warding Seals, the act's own
+      stone and the one below it. Mini-bosses and MVPs drop Warding Seals and those areas' stones far more often, and
+      elites drop more Warding Seals.</p>
     <p>The Refiners, the Artisan and this page's Trade tab sell any of them for Shard Dust, and buy your spares for half
       the price, rounded down.</p>
     <table class="data"><thead><tr><th></th><th>Material</th>${bands.map((band) => html`<th>${band.name}</th>`)}

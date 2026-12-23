@@ -48,8 +48,10 @@ EVENT_MAPS = [('xm_fild01', 'Lutie Snowfield', (80, 248)), ('xm_toy01', 'Toy Fac
 # The regions of the third-class act areas (from level THIRD_CLASS) that a quest unlocks ($@A<act>Unlock), by act:
 # Emberfall's, the Glassfall's, the Tidefall's, Soulfall's and Skyfall's after Act 5, so that mastering an act doesn't wait
 # on them. They're stars.txt's last region names. An earlier area behind a story quest, such as the Lady's court, stays in its act.
+# From level FORGE on, Act 5's are the Forge's Heart's (region 12).
 THIRD_CLASS = 100
 UNLOCKED_REGIONS = {1: 7, 2: 8, 3: 9, 4: 10, 5: 11}
+FORGE = 185
 # Every other area is a dungeon floor, with two chests.
 FIELDS = ('fild', 'shore', 'isle', 'ember', 'glass', 'tide', 'soul', 'coil')
 SPOTS = (4, 3)            # hiding spots for a map's first and second chest
@@ -108,23 +110,27 @@ def act_areas():
         levels = list(map(int, array('MinLevel')))
         for i, (m, n) in enumerate(zip(array('Maps$'), array('Names$'))):
             if i:
-                (unlocked if i in locked and levels[i] >= THIRD_CLASS else areas).append((m, n, act, waypoints[m]))
-    return (areas + [(m, n, 6, at) for m, n, at in EVENT_MAPS]
-            + [(m, n, UNLOCKED_REGIONS[act], at) for m, n, act, at in unlocked])
+                if i in locked and levels[i] >= THIRD_CLASS:
+                    unlocked.append((m, n, 12 if levels[i] >= FORGE else UNLOCKED_REGIONS[act], waypoints[m]))
+                else:
+                    areas.append((m, n, act, waypoints[m]))
+    return areas + [(m, n, 6, at) for m, n, at in EVENT_MAPS] + unlocked
 
 
 def flights(name):
-    """{cell: landing} for the cells around each of the map's flights, which cross gaps nobody can walk over
-    (npc/custom/windscar_adrift.txt and cloudbreak_coil.txt)."""
+    """{cell: landing} for the cells around each of the map's flights and gates, which cross what nobody can walk over
+    (npc/custom/windscar_adrift.txt, cloudbreak_coil.txt and unlit_forge.txt)."""
     found = {}
+    around = [(i, j) for i in (-1, 0, 1) for j in (-1, 0, 1)]
     for script, copied, xs, ys in (('windscar_adrift.txt', 'IsleFlight', r'\$@FlyX', r'\$@FlyY'),
                                    ('cloudbreak_coil.txt', 'CoilWind', r'\.ToX', r'\.ToY')):
         text = (ROOT / 'npc/custom' / script).read_text(encoding='utf-8')
         to = [[int(n) for n in re.search(r'setarray %s, ([\d, ]+);' % array, text)[1].split(', ')] for array in (xs, ys)]
         for x, y, k in re.findall(r'^%s,(\d+),(\d+),\d\tduplicate\(%s\)\t[^#]+#\D+(\d+)\t' % (name, copied), text, re.M):
-            for i in (-1, 0, 1):
-                for j in (-1, 0, 1):
-                    found[int(x) + i, int(y) + j] = to[0][int(k)], to[1][int(k)]
+            found |= {(int(x) + i, int(y) + j): (to[0][int(k)], to[1][int(k)]) for i, j in around}
+    text = (ROOT / 'npc/custom/unlit_forge.txt').read_text(encoding='utf-8')
+    for x, y, to_x, to_y in re.findall(r'^%s,(\d+),(\d+),0\twarp\t\w+\t1,1,%s,(\d+),(\d+)' % (name, name), text, re.M):
+        found |= {(int(x) + i, int(y) + j): (int(to_x), int(to_y)) for i, j in around}
     return found
 
 

@@ -4135,4 +4135,8 @@ a5_rift2_07.rsw#ba_2whs02.rsw#
 a5_rift2_07.gat#ba_2whs02.gat#
 a5_rift2_07.gnd#ba_2whs02.gnd#
 유저인터페이스\map\a5_rift2_07.bmp#유저인터페이스\map\ba_2whs02.bmp#
+a5_works.rsw#1@mcd.rsw#
+a5_works.gat#1@mcd.gat#
+a5_works.gnd#1@mcd.gnd#
+유저인터페이스\map\a5_works.bmp#유저인터페이스\map\1@mcd.bmp#
 // --- End of custom maps ---

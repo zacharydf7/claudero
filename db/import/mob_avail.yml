@@ -1559,3 +1559,21 @@ Body:
     Sprite: EP20_DEMIGOD_LASGAND
   - Mob: A5_OATHCUTTER
     Sprite: HOLY_FRUS
+  - Mob: A5_NAMELESS_BLADE
+    Sprite: V_SEYREN
+  - Mob: A5_NAMELESS_HAMMER
+    Sprite: V_HARWORD
+  - Mob: A5_NAMELESS_BOW
+    Sprite: V_SHECIL
+  - Mob: A5_NAMELESS_FLASK
+    Sprite: V_FLAMEL
+  - Mob: A5_NAMELESS_SHIELD
+    Sprite: V_RANDEL
+  - Mob: A5_FORGE_HAND
+    Sprite: EP18_MD_GUARD_A
+  - Mob: A5_PIECEWORK
+    Sprite: EP17_2_GUARDIAN_PARTS
+  - Mob: A5_PORTER
+    Sprite: EP18_MD_GUARD_A
+  - Mob: A5_STATION
+    Sprite: BARRICADE

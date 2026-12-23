@@ -131,6 +131,8 @@ OnInit:
 	setarray .Cost31616, 60560, 20;	// Hollowhorn
 	setarray .Cost31622, 60562, 20;	// The Coldest Guest
 	setarray .Cost31628, 60564, 20;	// The Armsbearer
+	// The Forge's Heart (a5_works): Cold Rivet
+	setarray .Cost31646, 60580, 20;	// Piecework
 	// a4_fild01: Cleaver Shard, Hallowed Earth, Lantern Wick
 	setarray .Cost31030, 60136, 15;	// Headless Rider
 	setarray .Cost31399, 60134, 10;	// Gallows Shroud

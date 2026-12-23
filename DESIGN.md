@@ -272,9 +272,9 @@ Refining is a second way to improve gear, and a sink for zeny and materials late
 
 Gear grows with the player instead of being replaced in each third-class band (PROGRESSION.md, Gear growth).
 
-- The Artisan, and the portal, take a worn item into Emberfall, Glassfall, Tidefall, Soulfall and Skyfall, one step at a
-  time. A step raises its base ATK, MATK and DEF and its affix ranges, and an Act or Celestial unique's own bonuses.
-  db/gear_steps.yml holds every number: the engine, the scripts, the portal and the calculator all read it.
+- The Artisan, and the portal, take a worn item into Emberfall and each area after it, one step at a time. A step raises
+  its base ATK, MATK and DEF and its affix ranges, and an Act or Celestial unique's own bonuses. db/gear_steps.yml holds
+  every number: the engine, the scripts, the portal and the calculator all read it.
 - The item keeps its step in its enchant grade, whose official bonuses are switched off. Every item table already stores
   the grade, trades and storage keep it, and the client draws a badge for it, redrawn to show the band. The client has
   four grades, so an item past Soulfall's step shows that step's badge, and the Artisan, @refined and the portal name
@@ -284,8 +284,9 @@ Gear grows with the player instead of being replaced in each third-class band (P
 - It costs the band's own Tempering Stones, the ones refining past +10 uses, and half once the account has taken gear
   for the same kind of slot that far. There's no zeny cost and no chance to fail.
 - Any act's gear goes straight to the first step, so nothing has to be re-forged for bands the player has passed.
-  Celestial uniques start at the first step, and Empyrean ones at Skyfall's. Act uniques re-forge only where their skill
-  is among a third class's top three, which is three of them (deploy/uniques/spec.py).
+  Celestial uniques start at the first step, and Empyrean ones at Skyfall's, so a step past it gives them only what it
+  adds to Skyfall's. Act uniques re-forge only where their skill is among a third class's top three, which is three of
+  them (deploy/uniques/spec.py).
 
 ## Cards
 
@@ -903,6 +904,16 @@ to the next, so a new player always knows where to go and never has to look up a
   voice gives the orders in the Allfather's Vault. Its second part is a choice of sides, kept in A5Side, and that side
   comes to the last fight. Afterward the giants take a stone off re-forging into Skyfall for the account, and the wardens
   save that character from one death an hour (WardensWatch).
+- The Forge's Heart (#237) is Act 5's third part, for third classes at levels 185 to 200. The Unlit Forge (levels 185 to
+  189, npc/custom/unlit_forge.txt) is its first map, a round factory reached from the south end of the Einherjar Forge.
+  Players break five stations (ForgeLine), two at a time, and each takes one thing from every monster on the map until
+  Forge Hands have repaired it: SC_FORGE_BREAK, whose bits are read in battle.cpp, status.cpp and mob.cpp, and the
+  bursting in F_WorksKill. BossResist keeps bosses out of it.
+- Its Commission carries a blank through three stations, whose order decides what comes out: 12 of the 60 orders make
+  something, each once a day for the account. Its boss, Piecework, puts on parts that porters bring during the fight,
+  and a broken station sends none.
+- Nobody's Hammer (95020 on) is its story quest: who is hammering under a forge that nobody lit. In its second part a
+  blank tag hides the player with its own bit of SC_RELIC_RULE (F_TagWorn).
 - Every act map is a clone of an official map with its own name, monsters and NPCs, so official content stays where
   it was and can be replaced piece by piece. deploy/maps.py builds the clones on the server and in the client.
 - Each area shows its name and recommended power when a player walks in.

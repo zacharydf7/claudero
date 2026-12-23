@@ -643,16 +643,17 @@ a5_isles,40,122,4	duplicate(MooringRing)	Mooring Ring#sr1	4_ROPEPILE
 a5_isles,103,254,4	duplicate(MooringRing)	Mooring Ring#sr2	4_ROPEPILE
 a5_isles,265,114,4	duplicate(MooringRing)	Mooring Ring#sr3	4_ROPEPILE
 
-// F_ChairReward "<name>": the attached player's reward for one of An Empty Chair's first five parts: 5% of the level,
-// 10 Shard Dust and one of three things they pick. Returns whether they had room for it. The caller finishes the quest
+// F_ChairReward "<name>"{, <stone>}: the attached player's reward for one of An Empty Chair's first five parts, or of
+// Nobody's Hammer's (unlit_forge.txt) with that band's <stone>: 5% of the level, 10 Shard Dust and one of three things
+// they pick. Returns whether they had room for it. The caller finishes the quest
 // at once, before the next pause, so that nobody can be paid twice.
 function	script	F_ChairReward	{
 	mes "[" + getarg(0) + "]";
 	mes "Take something for your trouble. One of these, and some dust.";
 	next;
-	setarray .@item, 60556, 60024, 60056;	// Skyfall Tempering Stone, Gold Key, Warding Seal
+	setarray .@item, getarg(1, 60556), 60024, 60056;	// Skyfall Tempering Stone, Gold Key, Warding Seal
 	setarray .@count, 2, 1, 1;
-	.@pick = select("2 Skyfall Tempering Stones:A Gold Key:A Warding Seal") - 1;
+	.@pick = select("2 " + getitemname(.@item[0]) + "s:A Gold Key:A Warding Seal") - 1;
 	if (!checkweight(60006, 10, .@item[.@pick], .@count[.@pick])) {
 		mes "[" + getarg(0) + "]";
 		mes "You've no room for it. Put something down and come back.";
@@ -664,11 +665,12 @@ function	script	F_ChairReward	{
 	return true;
 }
 
-// F_SkySidePay: what each of Skyfall's side quests pays, after F_SideDone: 4% of the level, zeny and three stones.
+// F_SkySidePay {<stone>}: what each of Skyfall's side quests pays, and the Forge's Heart's with its own <stone>, after
+// F_SideDone: 4% of the level, zeny and three stones.
 function	script	F_SkySidePay	{
 	getexp NextBaseExp / 25, NextJobExp / 25;
 	Zeny += 200000;
-	getitem 60556, 3;	// Skyfall Tempering Stone
+	getitem getarg(0, 60556), 3;	// Skyfall Tempering Stone
 	return;
 }
 

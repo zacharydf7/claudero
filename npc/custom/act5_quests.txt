@@ -44,6 +44,29 @@ a5_camp,97,168,4	script	Skyward Seer#a5	4_F_HUGRANMA,{
 		mes "It isn't going anywhere. Well. It is. But slowly.";
 		next;
 	}
+	// Nobody's Hammer (unlit_forge.txt), the Forge's Heart's story, starts here.
+	if (checkquest(95014) == 2 && checkquest(95020) == -1 && BaseLevel >= 185) {
+		mes "Every night, once the camp's asleep, somebody hits something under the old forge. ^0000FFA hammer.^000000 " +
+			"One stroke, and then you could say a prayer, and then another one.";
+		next;
+		mes "[Skyward Seer]";
+		mes "I can see the anvil. I can see the sparks. Fifty years I've been looking at things that aren't there, and I " +
+			"^0000FFcan't see who's holding it^000000.";
+		mes "There's a stair at the ^0000FFsouth end of the Einherjar Forge^000000, where the floor fell in. Whoever " +
+			"runs that place writes everything down. ^0000FFThree boards.^000000 Read them, and ask the smith what he " +
+			"hears.";
+		mes "^777777(" + callfunc("F_PowerLine", 185, 189) + ")^000000";
+		next;
+		if (select("I'll find out who it is:Not now") == 1) {
+			setquest 95020;
+			mes "[Skyward Seer]";
+			mes "If your own name's on one of them, don't come back and tell me I should have warned you.";
+			close;
+		}
+		mes "[Skyward Seer]";
+		mes "It'll still be there tonight. It's always there.";
+		next;
+	}
 	// The first quest this character hasn't finished. The script engine evaluates both sides of &&, so the index is
 	// checked on its own.
 	for (.@next = 0; .@next < getarraysize(.@quests); .@next++)
@@ -188,7 +211,8 @@ OnInit:
 	questinfo QTYPE_QUEST, QMARK_YELLOW,
 		"checkquest(90401) == -1 || (checkquest(90401) == 2 && checkquest(90402) == -1) || " +
 		"(checkquest(90402) == 2 && checkquest(90403) == -1) || (checkquest(90403) == 2 && checkquest(90404) == -1) || " +
-		"(checkquest(90404) == 2 && checkquest(95009) == -1 && BaseLevel >= 160)";
+		"(checkquest(90404) == 2 && checkquest(95009) == -1 && BaseLevel >= 160) || " +
+		"(checkquest(95014) == 2 && checkquest(95020) == -1 && BaseLevel >= 185)";
 	end;
 }
 

@@ -2421,6 +2421,42 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
+  # The Forge's Heart: its Tempering Stone and materials (#237)
+  - Id: 60578
+    AegisName: Forgeheart_Tempering_Stone
+    Name: Forgeheart Tempering Stone
+    Type: Etc
+    Buy: 1500
+    Weight: 10
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Trade:
+      NoSell: true
+  - Id: 60579
+    AegisName: Casting_Sand
+    Name: Casting Sand
+    Type: Etc
+    Buy: 1000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60580
+    AegisName: Cold_Rivet
+    Name: Cold Rivet
+    Type: Etc
+    Buy: 1000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60585
+    AegisName: Spare_Part
+    Name: Spare Part
+    Type: Etc
+    Buy: 1000
+    Weight: 10
+    Flags:
+      BuyingStore: true
   # The Rotwood Den's materials, Swarm Amber, quest item, salve and gear (npc/custom/rotwood_den.txt, #208)
   - Id: 60480
     AegisName: Brood_Morsel
@@ -6706,6 +6742,16 @@ Body:
       Costume_Head_Mid: true
     ArmorLevel: 1
     View: 1035
+  - Id: 60574
+    AegisName: C_Smiths_Mask
+    Name: Costume Smith's Mask
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Mid: true
+      Costume_Head_Low: true
+    ArmorLevel: 1
+    View: 79
   # The Ventures' mastery costumes (npc/custom/hatter.txt): the Hatter sews one free for an account with all five of a
   # Venture's stars. They can go in Kafra storage, so the account's characters can share them, but can't be traded.
   - Id: 60214
@@ -13339,6 +13385,103 @@ Body:
       bonus2 bSubEle,Ele_Wind,20;
       bonus bLongAtkDef,10;
       bonus bSpeedAddRate,10;
+  - Id: 63312
+    AegisName: Nameless_Blade_Card
+    Name: Nameless Blade Card
+    Type: Card
+    Buy: 53200
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bBaseAtk,35;
+      bonus2 bAddRace,RC_DemiHuman,12;
+  - Id: 63313
+    AegisName: Nameless_Hammer_Card
+    Name: Nameless Hammer Card
+    Type: Card
+    Buy: 53600
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bDef,10;
+      bonus2 bSubEle,Ele_Fire,15;
+      bonus bMaxHPrate,5;
+  - Id: 63314
+    AegisName: Nameless_Bow_Card
+    Name: Nameless Bow Card
+    Type: Card
+    Buy: 54000
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bDex,4;
+      bonus bLongAtkRate,7;
+      bonus bMaxHPrate,4;
+  - Id: 63315
+    AegisName: Nameless_Flask_Card
+    Name: Nameless Flask Card
+    Type: Card
+    Buy: 54400
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubEle,Ele_Earth,20;
+      bonus bMaxHPrate,5;
+      bonus2 bResEff,Eff_Poison,5000;
+  - Id: 63316
+    AegisName: Nameless_Shield_Card
+    Name: Nameless Shield Card
+    Type: Card
+    Buy: 54800
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,10;
+      bonus2 bSubEle,Ele_Fire,12;
+      bonus bVit,3;
+  - Id: 63317
+    AegisName: Forge_Hand_Card
+    Name: Forge Hand Card
+    Type: Card
+    Buy: 55200
+    Weight: 10
+    Locations:
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bDex,5;
+      bonus bMaxHPrate,5;
+      bonus2 bResEff,Eff_Stun,5000;
+  - Id: 63318
+    AegisName: Piecework_Card
+    Name: Piecework Card
+    Type: Card
+    Buy: 55600
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAtkRate,5;
+      bonus bMatkRate,5;
+      bonus bMaxHPrate,8;
   - Id: 63280
     AegisName: Cloudmane_Cub_Card
     Name: Cloudmane Cub Card
@@ -96683,6 +96826,117 @@ Body:
       bonus2 bSubEle,Ele_Wind,24;
       bonus bLongAtkDef,12;
       bonus bSpeedAddRate,12;
+  - Id: 73312
+    AegisName: Foil_Nameless_Blade_Card
+    Name: Foil Nameless Blade Card
+    Original: Nameless_Blade_Card
+    Type: Card
+    Buy: 53200
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bBaseAtk,42;
+      bonus2 bAddRace,RC_DemiHuman,14;
+  - Id: 73313
+    AegisName: Foil_Nameless_Hammer_Card
+    Name: Foil Nameless Hammer Card
+    Original: Nameless_Hammer_Card
+    Type: Card
+    Buy: 53600
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bDef,12;
+      bonus2 bSubEle,Ele_Fire,18;
+      bonus bMaxHPrate,6;
+  - Id: 73314
+    AegisName: Foil_Nameless_Bow_Card
+    Name: Foil Nameless Bow Card
+    Original: Nameless_Bow_Card
+    Type: Card
+    Buy: 54000
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bDex,5;
+      bonus bLongAtkRate,8;
+      bonus bMaxHPrate,5;
+  - Id: 73315
+    AegisName: Foil_Nameless_Flask_Card
+    Name: Foil Nameless Flask Card
+    Original: Nameless_Flask_Card
+    Type: Card
+    Buy: 54400
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Earth,24;
+      bonus bMaxHPrate,6;
+      bonus2 bResEff,Eff_Poison,6000;
+  - Id: 73316
+    AegisName: Foil_Nameless_Shield_Card
+    Name: Foil Nameless Shield Card
+    Original: Nameless_Shield_Card
+    Type: Card
+    Buy: 54800
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHPrate,12;
+      bonus2 bSubEle,Ele_Fire,14;
+      bonus bVit,4;
+  - Id: 73317
+    AegisName: Foil_Forge_Hand_Card
+    Name: Foil Forge Hand Card
+    Original: Forge_Hand_Card
+    Type: Card
+    Buy: 55200
+    Weight: 10
+    Locations:
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bDex,6;
+      bonus bMaxHPrate,6;
+      bonus2 bResEff,Eff_Stun,6000;
+  - Id: 73318
+    AegisName: Foil_Piecework_Card
+    Name: Foil Piecework Card
+    Original: Piecework_Card
+    Type: Card
+    Buy: 55600
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAtkRate,6;
+      bonus bMatkRate,6;
+      bonus bMaxHPrate,9;
   - Id: 73786
     AegisName: Foil_Withered_Willow_Card
     Name: Foil Withered Willow Card
@@ -111848,6 +112102,101 @@ Body:
     Script: |
       bonus bBaseAtk,49;
       bonus2 bAddRace,RC_Brute,16;
+  - Id: 83312
+    AegisName: Elite_Nameless_Blade_Card
+    Name: Elite Nameless Blade Card
+    Original: Nameless_Blade_Card
+    Type: Card
+    Buy: 53200
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bBaseAtk,49;
+      bonus2 bAddRace,RC_DemiHuman,16;
+  - Id: 83313
+    AegisName: Elite_Nameless_Hammer_Card
+    Name: Elite Nameless Hammer Card
+    Original: Nameless_Hammer_Card
+    Type: Card
+    Buy: 53600
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDef,14;
+      bonus2 bSubEle,Ele_Fire,21;
+      bonus bMaxHPrate,7;
+  - Id: 83314
+    AegisName: Elite_Nameless_Bow_Card
+    Name: Elite Nameless Bow Card
+    Original: Nameless_Bow_Card
+    Type: Card
+    Buy: 54000
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,6;
+      bonus bLongAtkRate,9;
+      bonus bMaxHPrate,6;
+  - Id: 83315
+    AegisName: Elite_Nameless_Flask_Card
+    Name: Elite Nameless Flask Card
+    Original: Nameless_Flask_Card
+    Type: Card
+    Buy: 54400
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Earth,28;
+      bonus bMaxHPrate,7;
+      bonus2 bResEff,Eff_Poison,7000;
+  - Id: 83316
+    AegisName: Elite_Nameless_Shield_Card
+    Name: Elite Nameless Shield Card
+    Original: Nameless_Shield_Card
+    Type: Card
+    Buy: 54800
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,14;
+      bonus2 bSubEle,Ele_Fire,16;
+      bonus bVit,5;
+  - Id: 83317
+    AegisName: Elite_Forge_Hand_Card
+    Name: Elite Forge Hand Card
+    Original: Forge_Hand_Card
+    Type: Card
+    Buy: 55200
+    Weight: 10
+    Locations:
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,7;
+      bonus bMaxHPrate,7;
+      bonus2 bResEff,Eff_Stun,7000;
   - Id: 83786
     AegisName: Elite_Withered_Willow_Card
     Name: Elite Withered Willow Card
@@ -115654,6 +116003,16 @@ Body:
       BuyingStore: true
     Script: |
       callfunc "F_AlbBook", 2, 60;
+  - Id: 62111
+    AegisName: Album_TheUnlitForge
+    Name: The Unlit Forge Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 61;
   # End of card albums.
 
 

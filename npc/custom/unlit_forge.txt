@@ -1,0 +1,1084 @@
+//===== The Unlit Forge ======================================
+//= The Forge's Heart's first map (a5_works, act5.txt, #237): a forge that builds soldiers with nobody giving orders.
+//= Five stations each add one thing to everything it makes, and a broken station's is missing until two Forge Hands
+//= have repaired it (ForgeLine). The Commission carries a hot blank through three stations, and their order decides
+//= what comes out (Crucible). Piecework is put together during its fight, by porters who come from the stations that
+//= still run (Piecework). The first two parts of Nobody's Hammer (95020, 95021) and Brokka's Hoist (95022) are here.
+//============================================================
+
+//===== The line =============================================
+// $@StationDown has a bit for each broken station, in $@Station$'s order. Breaking one starts .Repair seconds, after
+// which two Forge Hands walk out to it and need .Fixing seconds beside it. When both are dead, the wait starts again.
+// At most .MostDown can be broken: one more, and the one that has been down the longest runs again.
+// SC_FORGE_BREAK (db/import/status.yml) takes the first four stations' work from every monster on the map, and is given
+// again every 3 seconds, so that what has just come back has it too. The Quench Tank's is in F_WorksKill.
+-	script	ForgeLine	-1,{
+OnInit:
+	$@WorksMap$ = "a5_works";
+	setarray $@Station$, "Plate Press", "Grindstone", "Bellows", "Rune Bench", "Quench Tank";
+	setarray $@StationX, 136, 192, 175, 84, 65;
+	setarray $@StationY, 212, 169, 100, 100, 160;
+	setarray $@StationOff$, "Nothing it makes has armor: they take 15% more damage.",
+		"Every blade comes out dull: they hit 25% softer.",
+		"They're out of breath: they walk and attack 25% slower.",
+		"Nobody writes their runes: they use no skills.",
+		"They come out brittle: when one dies, it bursts, and the others within 2 cells lose 15% of its Max HP.";
+	.Repair = 60;
+	.Fixing = 15;
+	.MostDown = 2;
+	.Stuck = 45;	// seconds after which hands that can't get there have it repaired anyway
+	$@StationDown = 0;
+	for (.@i = 0; .@i < 5; .@i++)
+		callsub S_Raise, .@i;
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	freeloop(1);
+	for (.@i = 0; .@i < 5; .@i++)
+		if ($@StationDown & 1 << .@i)
+			callsub S_Hands, .@i;
+	.@n = getmapunits(BL_PC, $@WorksMap$, .@aids);
+	if (!.@n)
+		end;
+	if ($@StationDown && ++.Beat % 3 == 0)
+		callsub S_Take;
+	for (.@i = 0; .@i < .@n; .@i++) {
+		attachrid .@aids[.@i];
+		if (@BlankEnd)
+			callfunc "F_BlankCarried";
+		if (@ForgeTag)
+			callfunc "F_TagWorn";
+		detachrid;
+	}
+	end;
+
+OnDown0:
+	callsub S_Down, 0;
+	end;
+OnDown1:
+	callsub S_Down, 1;
+	end;
+OnDown2:
+	callsub S_Down, 2;
+	end;
+OnDown3:
+	callsub S_Down, 3;
+	end;
+OnDown4:
+	callsub S_Down, 4;
+	end;
+
+// S_Raise <station>: it runs, and what players hit to break it stands in front of it.
+S_Raise:
+	monster $@WorksMap$, $@StationX[getarg(0)], $@StationY[getarg(0)] - 2, $@Station$[getarg(0)], 31648, 1,
+		strnpcinfo(3) + "::OnDown" + getarg(0);
+	return;
+
+// S_Down <station>: a player broke it.
+S_Down:
+	freeloop(1);
+	.@s = getarg(0);
+	.DownAt[.@s] = gettimetick(2);
+	.HandsAt[.@s] = .DownAt[.@s] + .Repair;
+	.@first = .@s;
+	for (.@i = 0; .@i < 5; .@i++) {
+		if (!($@StationDown & 1 << .@i))
+			continue;
+		.@down++;
+		if (.DownAt[.@i] < .DownAt[.@first])
+			.@first = .@i;
+	}
+	$@StationDown |= 1 << .@s;
+	mapannounce $@WorksMap$, "The " + $@Station$[.@s] + " stops. " + $@StationOff$[.@s], bc_map, 0xFFB366;
+	if (.@down >= .MostDown)
+		callsub S_Fixed, .@first;
+	else
+		callsub S_Take;
+	return;
+
+// S_Fixed <station>: it runs again.
+S_Fixed:
+	.@s = getarg(0);
+	$@StationDown &= ~(1 << .@s);
+	for (.@j = 0; .@j < 2; .@j++) {
+		if (.Out[.@s] && unitexists(.Hand[.@s * 2 + .@j]))
+			removemonster .Hand[.@s * 2 + .@j];
+		viewpointmap $@WorksMap$, 2, 0, 0, 1 + .@s * 2 + .@j, 0;
+	}
+	.Out[.@s] = 0;
+	callsub S_Raise, .@s;
+	mapannounce $@WorksMap$, "The " + $@Station$[.@s] + " is running again.", bc_map, 0xFFB366;
+	callsub S_Take;
+	return;
+
+// S_Take: every monster of the forge goes without what the broken stations add. Bosses don't (BossResist).
+S_Take:
+	.@bits = $@StationDown & 15;
+	.@n = getmapunits(BL_MOB, $@WorksMap$, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (.@bits != .Given)
+			sc_end SC_FORGE_BREAK, .@gids[.@i];
+		if (.@bits)
+			sc_start SC_FORGE_BREAK, 8000, .@bits, 10000, SCSTART_NOTICKDEF | SCSTART_NORATEDEF, .@gids[.@i];
+	}
+	.Given = .@bits;
+	return;
+
+// S_Hands <broken station>: sends its two hands when it's time, and walks them there.
+S_Hands:
+	.@s = getarg(0);
+	.@now = gettimetick(2);
+	.@x = $@StationX[.@s];
+	.@y = $@StationY[.@s];
+	if (!.Out[.@s]) {
+		if (.@now < .HandsAt[.@s])
+			return;
+		areamonster $@WorksMap$, .@x - 9, .@y - 9, .@x + 9, .@y + 9, "Forge Hand", 31645, 2;
+		for (.@j = 0; .@j < 2; .@j++) {
+			.Hand[.@s * 2 + .@j] = $@mobid[.@j];
+			setunitdata $@mobid[.@j], UMOB_MODE, MD_CANMOVE | MD_NORANDOMWALK;
+			setunitdata $@mobid[.@j], UMOB_SPEED, 500;
+		}
+		.Out[.@s] = .@now;
+		.FixAt[.@s] = 0;
+		mapannounce $@WorksMap$, "Two Forge Hands have set out to repair the " + $@Station$[.@s] + ". Your map shows " +
+			"them. Stop both, and it stays broken for another minute.", bc_map, 0xFFB366;
+	}
+	for (.@j = 0; .@j < 2; .@j++) {
+		.@gid = .Hand[.@s * 2 + .@j];
+		.@mark = 1 + .@s * 2 + .@j;
+		deletearray .@hand;
+		if (unitexists(.@gid))
+			getunitdata .@gid, .@hand;
+		if (.@hand[UMOB_HP] <= 0) {
+			viewpointmap $@WorksMap$, 2, 0, 0, .@mark, 0;
+			continue;
+		}
+		.@alive++;
+		viewpointmap $@WorksMap$, 1, .@hand[UMOB_X], .@hand[UMOB_Y], .@mark, 0xFFB366;
+		if (distance(.@hand[UMOB_X], .@hand[UMOB_Y], .@x, .@y) <= 2)
+			.@there = true;
+		else
+			.HandWas[.@mark] = callfunc("F_WalkOn", .@gid, .@hand[UMOB_X], .@hand[UMOB_Y], .@x - 1 + 2 * .@j,
+				.@y - 1, .HandWas[.@mark]);
+	}
+	if (!.@alive) {
+		.Out[.@s] = 0;
+		.HandsAt[.@s] = .@now + .Repair;
+		mapannounce $@WorksMap$, "Nobody's left to repair the " + $@Station$[.@s] + ". It stays broken for another " +
+			"minute.", bc_map, 0xFFB366;
+	} else if (.FixAt[.@s] ? .@now >= .FixAt[.@s] : .@now >= .Out[.@s] + .Stuck)
+		callsub S_Fixed, .@s;
+	else if (.@there && !.FixAt[.@s])
+		.FixAt[.@s] = .@now + .Fixing;
+	return;
+}
+
+// F_WalkOn <GID>, <x>, <y>, <to x>, <to y>, <where it was>: called every second for a monster at x, y, with what it
+// returned the last time, it sends it on once it has stopped: unitwalk refuses one that's still on its way. The monster
+// needs to take less than a second for a step, and stays where it is when it's more than 14 around obstacles.
+function	script	F_WalkOn	{
+	.@at = getarg(1) * 1000 + getarg(2);
+	if (getarg(5) == .@at) {
+		unitstopwalk getarg(0), USW_FORCE_STOP;
+		unitwalk getarg(0), getarg(3), getarg(4);
+	}
+	return .@at;
+}
+
+// F_WorksKill (a kill hook, killhook.txt): without the Quench Tank, what dies bursts, and hurts its own kind as if the
+// killer had. What a burst kills doesn't burst. Piecework's hook is for Brokka's Hoist.
+function	script	F_WorksKill	{
+	if (strcharinfo(3) != "a5_works" || !getarg(1))
+		return;
+	if (getarg(0) == 31646) {
+		copyarray .@aids, getarg(4), getarg(5);
+		for (.@i = 0; .@i < getarg(5); .@i++) {
+			attachrid .@aids[.@i];
+			callfunc "F_HoistPart", 4;
+		}
+		return;
+	}
+	if (!($@StationDown & 16) || $@Bursting || getarg(0) < 31640 || getarg(0) > 31645)
+		return;
+	$@Bursting = true;
+	.@hurt = getmonsterinfo(getarg(0), MOB_MAXHP) / 100 * 15;
+	.@n = getareaunits(BL_MOB, "a5_works", getarg(1) - 2, getarg(2) - 2, getarg(1) + 2, getarg(2) + 2, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_HP] > 0 && .@mob[UMOB_MOBID] >= 31640 && .@mob[UMOB_MOBID] <= 31645)
+			unitdamage .@gids[.@i], .@hurt;
+	}
+	$@Bursting = false;
+	return;
+}
+
+// The stations themselves, by the number after #wk: what each adds, the order somebody scratched on it, and a place to
+// work the blank.
+-	script	ForgeStation	-1,{
+	.@s = atoi(replacestr(strnpcinfo(2), "wk", ""));
+	.@down = $@StationDown & 1 << .@s;
+	mes "[" + $@Station$[.@s] + "]";
+	mes "^777777" + .Look$[.@s] + "^000000";
+	mes .@down ? "It's ^0000FFbroken^000000. " + $@StationOff$[.@s] : "It's running. Knock down the barrier in front " +
+		"of it and it stops, and then: ^0000FF" + $@StationOff$[.@s] + "^000000";
+	next;
+	if (select(@BlankEnd && @BlankDone < 100 ? "Work the blank here" : "", "Read what's scratched on it", "Leave it") != 1) {
+		if (@menu == 3)
+			close;
+		mes "[" + $@Station$[.@s] + "]";
+		mes "^777777Somebody has scratched an order into the metal, where the foreman wouldn't look:^000000";
+		mes "^0000FF\"" + .Order$[.@s] + "\"^000000";
+		if (!(#WorksRead & 1 << .@s)) {
+			#WorksRead |= 1 << .@s;
+			if (#WorksRead == 31) {
+				callfunc "F_ClueNotes", 97017, true;
+				mes "^777777That's all five stations. Your quest log has their orders now, word for word.^000000";
+			}
+		}
+		close;
+	}
+	if (.@down) {
+		mes "[" + $@Station$[.@s] + "]";
+		mes "It's broken. You can't work anything on it until the Forge Hands have fixed it.";
+		close;
+	}
+	if (compare("" + @BlankDone, "" + (.@s + 1))) {
+		mes "[" + $@Station$[.@s] + "]";
+		mes "You've worked it here already. It takes three different stations.";
+		close;
+	}
+	close2;
+	.@done = @BlankDone;
+	specialeffect EF_FIREHIT;
+	progressbar "0xFF8800", 4;
+	if (!@BlankEnd || @BlankDone != .@done)
+		end;
+	@BlankDone = @BlankDone * 10 + .@s + 1;
+	specialeffect2 EF_REFINEOK;
+	dispbottom $@Station$[.@s] + ": done. " + (@BlankDone < 100 ? "That's " + getstrlen("" + @BlankDone) + " of 3. "
+		: "That's all three. Take it to the crucible! ") + (@BlankEnd - gettimetick(2)) + " seconds left.", 0xFFB366;
+	questinfo_refresh;
+	end;
+
+OnInit:
+	setarray .Look$, "It comes down once every two seconds. Somebody used to stand here and put something under it.",
+		"A wheel as tall as you are. It has been sharpening the same air for a year.",
+		"It breathes in, and all the fires on this side go dim.",
+		"A stylus on an arm, writing the same line over and over. It never looks at what it's writing on.",
+		"Black water, warm as a bath. Things have been left in it.";
+	setarray .Order$, "Stamp it, write on it, drown it. That's how you seal a thing.",
+		"Blow, press, grind. A smith's whole day in three words.",
+		"Breath first, edge second, cold last. It comes out harder than it went in.",
+		"Wet it before you write on it, and stamp it after, or the runes run.",
+		"Flatten it, dunk it, fan the coals. Dinner.";
+	if (strnpcinfo(2) == "")
+		end;
+	.@s = atoi(replacestr(strnpcinfo(2), "wk", ""));
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "@ForgeTag == " + (.@s + 1);
+	end;
+}
+a5_works,136,212,4	duplicate(ForgeStation)	Plate Press#wk0	4_EP20_DEVICE_RED
+a5_works,192,169,4	duplicate(ForgeStation)	Grindstone#wk1	4_EP20_DEVICE_RED
+a5_works,175,100,4	duplicate(ForgeStation)	Bellows#wk2	4_EP20_DEVICE_RED
+a5_works,84,100,4	duplicate(ForgeStation)	Rune Bench#wk3	4_EP20_DEVICE_RED
+a5_works,65,160,4	duplicate(ForgeStation)	Quench Tank#wk4	4_EP20_DEVICE_RED
+
+//===== The Commission =======================================
+// A hot blank from the crucible, worked at three stations and brought back before it's cold. @BlankEnd is when it goes
+// cold, @BlankDone the stations so far, a digit each (1 to 5), and BlankPiece what the crucible holds for the
+// character until they have room for it. $@OrderCode's twelve orders make something ($@OrderMakes$), once a day each
+// for the account (#OrdersMade of #OrdersDay). #OrdersFound has a bit for each one it has found.
+a5_works,130,108,4	script	Crucible#wk	4_ED_ORB,{
+	mes "[Crucible]";
+	if (BlankPiece)
+		callsub S_Collect;
+	if (@BlankEnd) {
+		if (@BlankDone < 100) {
+			mes "Your blank's been worked at " + (@BlankDone ? getstrlen("" + @BlankDone) : 0) + " of 3 stations. " +
+				"It'll be cold in ^0000FF" + (@BlankEnd - gettimetick(2)) + " seconds^000000.";
+			close;
+		}
+		BlankPiece = @BlankDone;
+		@BlankEnd = @BlankDone = 0;
+		callfunc "F_HoistPart", 2;
+		callsub S_Collect;
+	}
+	mes "^777777It's full, and it's hot, and nobody lit it. A pair of tongs hangs from the rim.^000000";
+	next;
+	switch (select("Take a hot blank (10 Casting Sand):What can it make?:The orders you've found:Leave it")) {
+	case 1:
+		mes "[Crucible]";
+		if (BlankNext > gettimetick(2)) {
+			mes "It's still melting the last batch. You can take your next blank in ^0000FF" +
+				callfunc("F_WaitText", BlankNext - gettimetick(2)) + "^000000.";
+			close;
+		}
+		if (F_Have(60579) < 10) {
+			mes "It takes 10 Casting Sand to fill the mold. You have " + F_Have(60579) + ".";
+			close;
+		}
+		mes "Work it at ^0000FFthree stations, in any order you like^000000, and bring it back here within ^0000FF" +
+			(.Seconds / 60) + " minutes and " + (.Seconds % 60) + " seconds^000000. The order decides what you've " +
+			"made.";
+		mes "While you carry it, everything within 14 cells comes for you first. If you teleport or fall, you drop " +
+			"it. A broken station can't work it.";
+		next;
+		if (select("Take it:Not now") == 2)
+			close;
+		if (BlankNext > gettimetick(2) || F_Have(60579) < 10)
+			close;
+		F_Take(60579, 10);	// Casting Sand
+		BlankNext = gettimetick(2) + 60 * .Rest;
+		@BlankEnd = gettimetick(2) + .Seconds;
+		@BlankDone = 0;
+		getmapxy .@map$, @BlankX, @BlankY, BL_PC;
+		specialeffect2 EF_FIREHIT;
+		dispbottom "You have a hot blank. Three stations, then back to the crucible, in " + .Seconds + " seconds.",
+			0xFFB366;
+		close;
+	case 2:
+		mes "[Crucible]";
+		mes "There are 60 ways to go through three stations, and ^0000FF12 of them make something^000000. Each of " +
+			"those pays your account once a day. Anything else you bring back is melted down for ^0000FF" + .Scrap +
+			" Shard Dust^000000.";
+		mes "Each station has one order scratched on it. The other seven are for you to find.";
+		close;
+	case 3:
+		mes "[Crucible]";
+		if (!#OrdersFound)
+			mes "You haven't found any yet.";
+		.@today = gettime(DT_YYYYMMDD);
+		for (.@i = 0; .@i < 12; .@i++)
+			if (#OrdersFound & 1 << .@i)
+				mes "^0000FF" + callfunc("F_OrderText", $@OrderCode[.@i]) + "^000000 - " + $@OrderMakes$[.@i] +
+					(#OrdersDay == .@today && #OrdersMade & 1 << .@i ? " ^777777(done today)^000000" : "");
+		mes "Found: " + callfunc("F_BitCount", #OrdersFound) + " of 12.";
+		close;
+	}
+	close;
+
+// S_Collect: what the finished blank turned out to be, if there's room for it.
+S_Collect:
+	.@k = inarray($@OrderCode, BlankPiece);
+	.@today = gettime(DT_YYYYMMDD);
+	if (#OrdersDay != .@today) {
+		#OrdersDay = .@today;
+		#OrdersMade = 0;
+	}
+	.@paid = .@k >= 0;
+	if (.@paid)
+		.@paid = !(#OrdersMade & 1 << .@k);
+	mes callfunc("F_OrderText", BlankPiece) + ".";
+	if (.@k >= 0)
+		.@made$ = $@OrderMakes$[.@k];
+	.@item[0] = 60006;	// Shard Dust
+	.@many[0] = .Scrap;
+	switch (.@paid ? .@k : -1) {
+	case -1:
+		break;
+	case 0:
+		.@item[0] = 60578;	// Forgeheart Tempering Stone
+		.@many[0] = 3;
+		break;
+	case 1:
+		.@item[0] = 60056;	// Warding Seal
+		.@many[0] = 2;
+		break;
+	case 2:
+	case 3:
+	case 4:
+	case 5:
+	case 7:
+		// The crate stays as it was rolled while the character makes room for it.
+		if (@ForgeCrate != BlankPiece) {
+			@ForgeCrate = BlankPiece;
+			callfunc "F_CrateRoll", .Trade[.@k], $@CrateSize + 5 * $@CratePerAct, @ForgeItem, @ForgeMany;
+		}
+		copyarray .@item, @ForgeItem, getarraysize(@ForgeItem);
+		copyarray .@many, @ForgeMany, getarraysize(@ForgeItem);
+		break;
+	case 6:
+		.@tier = max(1, min(0 + #WayBest, callfunc("F_WayMax")));
+		.@item[0] = $@WayItem[.@tier];
+		.@many[0] = 1;
+		break;
+	case 8:
+		.@item[0] = 0;
+		for (.@t = getarraysize(getvariableofnpc(.ChaseTierLevel, "Loot")) - 1; .@t && !.@item[0]; .@t--)
+			.@item[0] = callfunc("F_ChaseItem", .@t, BaseLevel, 2);	// the highest tier with any
+		.@many[0] = 1;
+		break;
+	case 9:
+		next;
+		mes "[Crucible]";
+		mes "Sand or iron?";
+		next;
+		.@item[0] = select("5 Casting Sand:5 Cold Rivets") == 1 ? 60579 : 60580;
+		.@many[0] = 5;
+		.@made$ = .@item[0] == 60579 ? "5 Casting Sand" : "5 Cold Rivets";
+		mes "[Crucible]";
+		break;
+	default:
+		.@many[0] = 100;
+		if (.@k == 11 && !#SmithMask) {
+			.@item[0] = 60574;	// Costume Smith's Mask
+			.@many[0] = 1;
+			.@made$ = "a Smith's Mask to wear";
+		} else
+			.@made$ = "100 Shard Dust";
+	}
+	if (!checkweight2(.@item, .@many)) {
+		mes "It's done, and it's too heavy for you. Make some room and come back for it.";
+		close;
+	}
+	BlankPiece = @ForgeCrate = 0;
+	if (!.@paid) {
+		getitem 60006, .Scrap;
+		mes .@k < 0 ? "It comes out as nothing at all. The crucible takes it back, and leaves you ^0000FF" + .Scrap +
+			" Shard Dust^000000." : "You've made that one today. It goes back in the pot, and leaves you ^0000FF" +
+			.Scrap + " Shard Dust^000000.";
+		close;
+	}
+	#OrdersMade |= 1 << .@k;
+	specialeffect2 EF_REFINEOK;
+	mes "It comes out as ^0000FF" + .@made$ + "^000000!";
+	if (!(#OrdersFound & 1 << .@k)) {
+		#OrdersFound |= 1 << .@k;
+		mes "^008800That's a new order: " + callfunc("F_BitCount", #OrdersFound) + " of 12 found.^000000";
+	}
+	switch (.@k) {
+	case 6:
+		callfunc "F_WayGive", .@tier, 0, rand(3);
+		break;
+	case 8:
+		getitem2 .@item[0], 1, 0, 0, 0, 0, 0, 0, 0;
+		break;
+	case 11:
+		#SmithMask |= .@item[0] == 60574;
+	default:
+		for (.@i = 0; .@i < getarraysize(.@item); .@i++)
+			getitem .@item[.@i], .@many[.@i];
+	}
+	close;
+
+OnInit:
+	.Seconds = 150;
+	.Rest = 20;	// minutes between two blanks
+	.Scrap = 30;
+	// The stations by their digits: 1 Plate Press, 2 Grindstone, 3 Bellows, 4 Rune Bench, 5 Quench Tank
+	setarray $@OrderCode, 325, 145, 312, 435, 541, 534, 243, 153, 524, 421, 124, 215;
+	setarray $@OrderMakes$, "3 Forgeheart Tempering Stones", "2 Warding Seals", "a crate for Forging",
+		"a crate for Elements", "a crate for Runes", "a crate for Brewing", "a Waystone of your best tier",
+		"a crate for Cooking", "a piece of shadow gear", "5 of either of this map's materials", "100 Shard Dust",
+		"a Smith's Mask to wear (after the first, 100 Shard Dust)";
+	setarray .Trade[2], 6, 4, 3, 1;
+	.Trade[7] = 5;
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "@BlankDone > 99 || BlankPiece";
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(95022) == 1 && !(A5Hoist & 2)";
+	end;
+}
+
+// F_OrderText <order>: the three stations an order goes through, by its digits.
+function	script	F_OrderText	{
+	return $@Station$[getarg(0) / 100 - 1] + ", " + $@Station$[getarg(0) / 10 % 10 - 1] + ", " +
+		$@Station$[getarg(0) % 10 - 1];
+}
+
+// F_WaitText <seconds>: "3 minutes" or "20 seconds".
+function	script	F_WaitText	{
+	if (getarg(0) < 60)
+		return getarg(0) + " second" + (getarg(0) == 1 ? "" : "s");
+	.@n = (getarg(0) + 59) / 60;
+	return .@n + " minute" + (.@n == 1 ? "" : "s");
+}
+
+// F_Jumped "<variable>": whether the attached player is farther from where they were a second ago (<variable>X and Y)
+// than anybody walks, or than the forge's own gates take them: they teleported.
+function	script	F_Jumped	{
+	getmapxy .@map$, .@x, .@y, BL_PC;
+	.@far = distance(.@x, .@y, getd(getarg(0) + "X"), getd(getarg(0) + "Y"));
+	setd getarg(0) + "X", .@x;
+	setd getarg(0) + "Y", .@y;
+	return .@far > 30;
+}
+
+// F_BlankCarried: every second for a player with a hot blank: it's gone when they die, teleport or run out of time, and
+// what's near them comes for them.
+function	script	F_BlankCarried	{
+	.@left = @BlankEnd - gettimetick(2);
+	.@jumped = callfunc("F_Jumped", "@Blank");
+	if (isdead() || .@jumped || .@left <= 0) {
+		@BlankEnd = @BlankDone = 0;
+		dispbottom .@left <= 0 ? "The blank has gone cold. It's just a lump now." : "You've dropped the blank.",
+			0xFF8888;
+		questinfo_refresh;
+		return;
+	}
+	if (.@left % 30 == 0 || .@left == 10)
+		dispbottom "The blank is cooling: " + .@left + " seconds left.", 0xFFB366;
+	.@me = getcharid(3);
+	.@n = getareaunits(BL_MOB, "a5_works", @BlankX - 14, @BlankY - 14, @BlankX + 14, @BlankY + 14, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_HP] > 0 && .@mob[UMOB_MODE] & MD_CANATTACK && .@mob[UMOB_TARGETID] != .@me)
+			unitattack .@gids[.@i], .@me;
+	}
+	return;
+}
+
+//===== Piecework ============================================
+// It isn't finished when its fight starts. Every .Every seconds a porter comes in with one of the five parts, each
+// always by the same door (.DoorX), and Piecework puts it on when the porter gets there. A station that's broken has no
+// part to send. Three stages, each at least .StageFor seconds: until then, hits stop at the stage's HP mark.
+-	script	Piecework	-1,{
+OnInit:
+	.Map$ = "a5_works";
+	.Mob = 31646;
+	.X = 129;
+	.Y = 145;
+	setarray .Mark, 66, 33, 0;
+	.StageFor = 22;
+	.Every = 15;
+	.Beside = 2;	// a porter this near has brought its part
+	.IdleFor = 60;
+	setarray .DoorX, 129, 144, 141, 118, 114;
+	setarray .DoorY, 165, 157, 137, 137, 157;
+	setarray .ByX, 119, 136, 135, 124, 120;	// where each goes first, so that Piecework is within unitwalk's 14 steps
+	setarray .ByY, 154, 149, 140, 140, 148;
+	setarray .Door$, "the north door", "the northeast door", "the southeast door", "the southwest door",
+		"the northwest door";
+	setarray .Part$, "a breastplate", "a blade", "a pair of lungs", "a rune", "a tempered coat";
+	setarray .Worn$, "It takes 20% less damage.", "It hits 25% harder.", "It attacks 25% faster.",
+		"It marks where you stand. Move before the rune goes off.", "It's red-hot. Don't stay within 2 cells of it.";
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	callsub S_Fight;
+	end;
+
+S_Fight:
+	.@last = .Boss;
+	.Boss = callfunc("F_Boss", .Map$, .Mob, .@last);
+	if (.Boss)
+		getunitdata .Boss, .@mob;
+	if (.@mob[UMOB_HP] <= 0)
+		.Boss = 0;
+	if (.Boss != .@last)
+		callsub S_Rested;
+	if (!.Boss)
+		return;
+	.@now = gettimetick(2);
+	if (distance(.@mob[UMOB_X], .@mob[UMOB_Y], .X, .Y) > 22)
+		unitslide .Boss, .X, .Y;
+	if (!.@mob[UMOB_TARGETID]) {
+		if (.At && ++.Idle >= .IdleFor) {
+			setunitdata .Boss, UMOB_HP, .@mob[UMOB_MAXHP];
+			unitslide .Boss, .X, .Y;
+			callsub S_Rested;
+		}
+		return;
+	}
+	.Idle = 0;
+	if (!.At) {
+		.At = .StageAt = .@now;
+		.PorterAt = .@now + 5;
+		mapannounce .Map$, "Piecework gets up. It isn't finished yet, and it knows. Somewhere, a door opens.", bc_map,
+			0xFFB366;
+	}
+	if (.@now >= .StageAt + .StageFor && .@mob[UMOB_HP] <= callsub(S_Mark, .@mob[UMOB_MAXHP])) {
+		.Stage++;
+		.StageAt = .@now;
+		setunitdata .Boss, UMOB_HPMARK, .Stage < 3 ? callsub(S_Mark, .@mob[UMOB_MAXHP]) : 0;
+	}
+	if (.@now >= .PorterAt) {
+		.PorterAt = .@now + .Every;
+		callsub S_Porter;
+	}
+	for (.@k = 0; .@k < 5; .@k++)
+		if (.Porter[.@k])
+			callsub S_Walk, .@k, .@mob[UMOB_X], .@mob[UMOB_Y];
+	.Beat++;
+	if (.Has & 16 && .Beat % 3 == 0)
+		callfunc "F_Burst", .Map$, .@mob[UMOB_X], .@mob[UMOB_Y], .Beside, 8, "It's red-hot. Step away from it!";
+	if (.Has & 8 && .Beat % 10 == 4)
+		.Marks = callfunc("F_MarkPlayers", .Map$, .X, .Y, 22, "#wkrune", .RuneX, .RuneY);
+	else if (.Has & 8 && .Beat % 10 == 6) {
+		for (.@i = 0; .@i < .Marks; .@i++) {
+			specialeffect EF_FIREPILLARBOMB, AREA, "#wkrune" + .@i;
+			callfunc "F_Burst", .Map$, .RuneX[.@i], .RuneY[.@i], 2, 30, "The rune goes off under you. Move when it " +
+				"marks you!";
+		}
+	}
+	return;
+
+// S_Mark <max HP>: the HP that this stage's hits stop at.
+S_Mark:
+	return max(1, getarg(0) / 100 * .Mark[.Stage]);
+
+// S_Porter: one comes in with a part that Piecework doesn't have, from a station that runs.
+S_Porter:
+	for (.@k = 0; .@k < 5; .@k++)
+		if (!((.Has | $@StationDown) & 1 << .@k) && !.Porter[.@k])
+			.@left[.@n++] = .@k;
+	if (!.@n)
+		return;
+	.@k = .@left[rand(.@n)];
+	monster .Map$, .DoorX[.@k], .DoorY[.@k], "Porter", 31647, 1;
+	.Porter[.@k] = $@mobid[0];
+	.Inside &= ~(1 << .@k);
+	mapannounce .Map$, "A porter comes in by " + .Door$[.@k] + " with " + .Part$[.@k] + ". Stop it before it gets to " +
+		"Piecework!", bc_map, 0xFFB366;
+	return;
+
+// S_Walk <part>, <x>, <y>: its porter goes on to Piecework, which puts the part on.
+S_Walk:
+	.@k = getarg(0);
+	if (unitexists(.Porter[.@k]))
+		getunitdata .Porter[.@k], .@porter;
+	if (.@porter[UMOB_HP] <= 0) {
+		.Porter[.@k] = 0;
+		return;
+	}
+	if (distance(.@porter[UMOB_X], .@porter[UMOB_Y], getarg(1), getarg(2)) > .Beside) {
+		if (distance(.@porter[UMOB_X], .@porter[UMOB_Y], .ByX[.@k], .ByY[.@k]) <= 1)
+			.Inside |= 1 << .@k;
+		.PorterWas[.@k] = callfunc("F_WalkOn", .Porter[.@k], .@porter[UMOB_X], .@porter[UMOB_Y],
+			.Inside & 1 << .@k ? getarg(1) : .ByX[.@k], .Inside & 1 << .@k ? getarg(2) : .ByY[.@k], .PorterWas[.@k]);
+		return;
+	}
+	removemonster .Porter[.@k];
+	.Porter[.@k] = 0;
+	.Has |= 1 << .@k;
+	switch (.@k) {
+	case 0:
+		setunitdata .Boss, UMOB_DAMAGETAKEN, 80;
+		break;
+	case 1:
+		setunitdata .Boss, UMOB_ATKMIN, .AtkMin * 5 / 4;
+		setunitdata .Boss, UMOB_ATKMAX, .AtkMax * 5 / 4;
+		break;
+	case 2:
+		setunitdata .Boss, UMOB_AMOTION, .Motion * 3 / 4;	// the delay can't be shorter than the motion
+		setunitdata .Boss, UMOB_ADELAY, .Delay * 3 / 4;
+	}
+	mapannounce .Map$, "Piecework puts on " + .Part$[.@k] + ". " + .Worn$[.@k], bc_map, 0xFF8866;
+	return;
+
+// S_Rested: the fight is over, or a new one is still to come: it has none of its parts.
+S_Rested:
+	for (.@k = 0; .@k < 5; .@k++) {
+		if (.Porter[.@k] && unitexists(.Porter[.@k]))
+			removemonster .Porter[.@k];
+		.Porter[.@k] = 0;
+	}
+	.At = .Idle = .Beat = .Stage = .Has = .Marks = 0;
+	if (!.Boss)
+		return;
+	getunitdata .Boss, .@mob;
+	if (!.AtkMin) {
+		.AtkMin = .@mob[UMOB_ATKMIN];
+		.AtkMax = .@mob[UMOB_ATKMAX];
+		.Motion = .@mob[UMOB_AMOTION];
+		.Delay = .@mob[UMOB_ADELAY];
+	}
+	setunitdata .Boss, UMOB_ATKMIN, .AtkMin;
+	setunitdata .Boss, UMOB_ATKMAX, .AtkMax;
+	setunitdata .Boss, UMOB_AMOTION, .Motion;
+	setunitdata .Boss, UMOB_ADELAY, .Delay;
+	setunitdata .Boss, UMOB_DAMAGETAKEN, 100;
+	setunitdata .Boss, UMOB_HPMARK, callsub(S_Mark, .@mob[UMOB_MAXHP]);
+	return;
+}
+a5_works,1,1,0	script	#wkrune0	HIDDEN_NPC,{
+	end;
+}
+a5_works,1,1,0	duplicate(#wkrune0)	#wkrune1	HIDDEN_NPC
+a5_works,1,1,0	duplicate(#wkrune0)	#wkrune2	HIDDEN_NPC
+
+a5_works,134,118,4	script	Work Order#wk	4_BOARD3,{
+	mes "[Work Order]";
+	mes "MIDDLE ROOM. ONE PIECEWORK, TO FINISH. PARTS TO BE BROUGHT AS READY, EACH BY ITS OWN DOOR.";
+	mes "^777777Under it, in chalk:^000000 Stop whoever's carrying. And ^0000FFif a station's down, it doesn't send " +
+		"anything^000000.";
+	close;
+
+OnInit:
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(95022) == 1 && !(A5Hoist & 4)";
+	end;
+}
+
+//===== Nobody's Hammer, parts 1 and 2 =======================
+// A Name on the Board (95020): the Seer (act5_quests.txt) sends you to read the three order boards (A5Boards, a bit
+// each), and Brokka asks where the hammering comes from. Quest 97016 keeps the three lines word for word.
+-	script	OrderBoard	-1,{
+	.@k = atoi(replacestr(strnpcinfo(2), "wb", ""));
+	mes "[Order Board]";
+	mes "^777777" + .Rest$[.@k] + "^000000";
+	mes "^0000FF\"" + .Line$[.@k] + "\"^000000";
+	if (.@k == 2 && checkquest(95020) != -1)
+		mes "^777777There's a name under that one, and the paint's still wet:^000000 ^0000FF" + strcharinfo(0) +
+			"^000000.";
+	if (checkquest(95020) == 1 && !(A5Boards & 1 << .@k)) {
+		A5Boards |= 1 << .@k;
+		questinfo_refresh;
+		if (A5Boards == 7) {
+			callfunc "F_ClueNotes", 97016, true;
+			mes "^777777That's all three boards. Your quest log has the lines that matter, word for word. Brokka is " +
+				"where you came in.^000000";
+		}
+	}
+	close;
+
+OnInit:
+	setarray .Rest$, "Most of it has been painted over so many times that it's just gray. One line hasn't:",
+		"Somebody has gone down this list with a ruler. One line stands out:",
+		"This board is nearly empty. There's one line at the top:";
+	setarray .Line$, "Four hundred blades, four hundred hammers. Filled.", "One Queen. Struck out. Not made here.",
+		"One, to whoever put her down. Not started.";
+	if (strnpcinfo(2) == "")
+		end;
+	.@k = atoi(replacestr(strnpcinfo(2), "wb", ""));
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(95020) == 1 && !(A5Boards & " + (1 << .@k) + ")";
+	end;
+}
+a5_works,128,281,4	duplicate(OrderBoard)	Order Board#wb0	4_BOARD3
+a5_works,281,181,4	duplicate(OrderBoard)	Order Board#wb1	4_BOARD3
+a5_works,35,61,4	duplicate(OrderBoard)	Order Board#wb2	4_BOARD3
+
+// Brokka's Hoist (95022): three parts, each from another kind of play on this map (A5Hoist): a chain from one of its
+// treasure chests (1, stars.txt), a wheel from anything finished at the crucible (2) and a hook from Piecework (4). The
+// hoist then takes the whole account (#ForgeHoist) between the entrance and the far side.
+a5_works,18,280,5	script	Brokka#wk	4_M_DWARF,{
+	mes "[Brokka]";
+	if (checkquest(95020) == 1 && A5Boards == 7)
+		callsub S_Hammer;
+	if (checkquest(95022) == 1 && A5Hoist == 7)
+		callsub S_Hoist;
+	mes "Mind the line. It doesn't stop for people. It makes them, that's all.";
+	next;
+	switch (select("How do I fight these?:" + (checkquest(95022) == 1 ? "About the hoist" : (checkquest(95022) == -1 ?
+		"What's that crane?" : "")) + ":Who are you?:Leave")) {
+	case 1:
+		mes "[Brokka]";
+		mes "You don't, if you've got any sense. You ^0000FFbreak the line^000000. Five stations, and every one puts " +
+			"something into them. Knock down the barrier in front of one, and what comes out goes without.";
+		mes "^0000FFTwo at a time^000000. Break a third and the oldest one starts up again. After a minute they send " +
+			"hands out to fix it. Stop the hands, and it stays broken.";
+		next;
+		mes "[Brokka]";
+		mes "And if you want something for yourself, the crucible's in the middle, south of the big room. Take a " +
+			"blank out of it and carry it through three stations. The order matters. I know a few. I'm not telling. " +
+			"Read the machines.";
+		close;
+	case 2:
+		if (checkquest(95022) == 1)
+			callsub S_Parts;
+		mes "[Brokka]";
+		mes "That's my hoist. It used to go right over the works, from here to the other side, by the hatch. It's " +
+			"in the best shape of its life, apart from the chain, the wheel and the hook.";
+		if (BaseLevel < 185)
+			close;
+		next;
+		mes "[Brokka]";
+		mes "There's chain in ^0000FFany treasure chest^000000 in here, they tie them shut with it. A wheel comes " +
+			"out of ^0000FFthe crucible^000000 with anything you finish on it. And the hook, well. " +
+			"^0000FFPiecework^000000 is wearing it.";
+		mes "^777777(" + callfunc("F_PowerLine", 185, 189) + ")^000000";
+		next;
+		if (select("I'll find them:Not now") == 2)
+			close;
+		setquest 95022;
+		A5Hoist = 0;
+		mes "[Brokka]";
+		mes "Every part you find, I'll put on. It'll go a little farther each time. Don't stand on it till it's done.";
+		close;
+	case 3:
+		mes "[Brokka]";
+		mes "I built the bellows. Then she died, and everybody went home, and I went home. And a year later I'm " +
+			"lying in bed and I hear my own bellows. So I came back.";
+		mes checkquest(95020) == 2 ? "They're making somebody down there. It's on the board. I'm glad it's not me." :
+			"Nobody lit it. That's what gets me. You can't run a forge nobody lit.";
+	}
+	close;
+
+// S_Parts: how far the hoist goes with what the player has found.
+S_Parts:
+	mes "[Brokka]";
+	mes (A5Hoist & 1 ? "^008800The chain^000000 is on." : "It needs ^0000FFa chain^000000, from any treasure chest " +
+		"in here.") + " " + (A5Hoist & 2 ? "^008800The wheel^000000 turns." : "It needs ^0000FFa wheel^000000. " +
+		"Finish something at the crucible.") + " " + (A5Hoist & 4 ? "^008800The hook^000000 fits." : "It needs " +
+		"^0000FFa hook^000000. Piecework has it.");
+	.@n = callfunc("F_BitCount", A5Hoist);
+	if (.@n)
+		mes .@n == 1 ? "It gets as far as the wall now. I tried it with a bucket." : "It gets halfway. The bucket's " +
+			"still out there.";
+	close;
+
+S_Hoist:
+	mes "Chain, wheel, hook. ^777777He hangs the last one on, and pulls, and the whole thing goes out over the works " +
+		"and doesn't stop.^000000 Look at that. Look at it go.";
+	next;
+	callfunc "F_SideDone", 95022, "#ForgeLegacy", 1, 200, "Brokka's Hoist";
+	#ForgeHoist = 1;
+	questinfo_refresh;
+	mes "[Brokka]";
+	mes "It's yours whenever you want it, yours and every other character's on your account. ^0000FFFrom here to the hatch, and " +
+		"back.^000000 And it brought my bucket home.";
+	callfunc "F_SkySidePay", 60578;
+	close;
+
+S_Hammer:
+	mes "You've read them all? Then you know it's got one job left on the books, and whose name is on it. I'm sorry. " +
+		"I'd have painted it over, but it comes back.";
+	next;
+	mes "[Brokka]";
+	mes "Now listen. No, not to me. ^0000FFListen.^000000 ^777777Under everything else there's a hammer: one stroke, " +
+		"and then a long wait, and then another one. Nothing on this floor moves when it falls.^000000 Where's that " +
+		"coming from?";
+	next;
+	.@said = select("The plate press:The bellows:Under the floor");
+	mes "[Brokka]";
+	if (.@said != 3) {
+		mes "I built half of this. The " + (.@said == 1 ? "press comes down every two seconds" : "bellows only " +
+			"breathe") + ". That one waits, like somebody who's looking at what they're doing. Listen again.";
+		close;
+	}
+	mes "Under the floor. That's what I think too. There's a hall down there, where these go when they're finished. " +
+		"^0000FFSomebody's standing in it with a hammer, and they're not making anything.^000000 You can hear it. " +
+		"It's the sound of taking something off.";
+	next;
+	if (!callfunc("F_ChairReward", "Brokka", 60578))
+		close;
+	completequest 95020;
+	callfunc "F_ClueNotes", 97016, false;
+	mes "[Brokka]";
+	mes "The only way down there is the way they go. Talk to the little clerk. ^0000FFNib^000000, by the wall. She's " +
+		"got an idea, and I don't like it.";
+	close;
+
+OnInit:
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "(checkquest(95020) == 1 && A5Boards == 7) || (checkquest(95022) == 1 && " +
+		"A5Hoist == 7)";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(95022) == -1 && BaseLevel >= 185";
+	end;
+}
+
+// F_HoistPart <bit>: the attached player finds a part of Brokka's hoist, if they're after it.
+function	script	F_HoistPart	{
+	if (checkquest(95022) != 1 || A5Hoist & getarg(0))
+		return;
+	A5Hoist |= getarg(0);
+	dispbottom "You've found " + (getarg(0) == 1 ? "a chain" : (getarg(0) == 2 ? "a wheel" : "a hook")) +
+		" for Brokka's hoist (" + callfunc("F_BitCount", A5Hoist) + " of 3)." + (A5Hoist == 7 ? " Take them to " +
+		"him." : ""), 0xFFE070;
+	questinfo_refresh;
+	return;
+}
+
+-	script	ForgeHoist	-1,{
+	mes "[Hoist]";
+	if (!#ForgeHoist) {
+		mes "^777777A hoist on a rail that goes out over the works. It has no chain, no wheel and no hook. Brokka " +
+			"says it's nearly finished.^000000";
+		close;
+	}
+	mes "It goes to " + (strnpcinfo(2) == "wh0" ? "the far side of the works, by the hatch" : "the way in, by " +
+		"Brokka") + ".";
+	next;
+	if (select("Ride it:Leave it") == 1) {
+		if (strnpcinfo(2) == "wh0")
+			warp "a5_works", 232, 27;
+		else
+			warp "a5_works", 23, 275;
+		end;
+	}
+	close;
+}
+a5_works,14,270,4	duplicate(ForgeHoist)	Hoist#wh0	4_ROPEPILE
+a5_works,232,34,4	duplicate(ForgeHoist)	Hoist#wh1	4_ROPEPILE
+
+// Down the Line (95021): with a blank tag on, nothing notices you (the tag's bit of SC_RELIC_RULE), and you walk the
+// line in its order: @ForgeTag is the next station plus 1, and 6 means the hatch. Any blow you strike, a teleport or
+// moving while a Forge Hand looks at you takes the tag off. A5Stamped: the hatch has stamped it.
+a5_works,28,282,3	script	Nib#wk	20939,{
+	mes "[Nib]";
+	if (checkquest(95020) != 2) {
+		mes "Oh. It's you. I got a letter that said I was needed here, and it was in my handwriting.";
+		mes "Read ^0000FFthe boards^000000, if you haven't. I can't look at the third one.";
+		close;
+	}
+	switch (checkquest(95021)) {
+	case -1:
+		mes "You want to go down there. Everybody who goes down there goes ^0000FFthe way the soldiers go^000000. " +
+			"They get made, they get stamped, they get a bed. Nobody looks at them. Nobody looks at anybody with a tag.";
+		next;
+		mes "[Nib]";
+		mes "So I'd hang one on you. A blank one. You ^0000FFwalk the line in its order: press, grindstone, bellows, " +
+			"bench, tank^000000. Then the hatch, in the southeast, and it'll stamp you. Then we'll know where they " +
+			"think you belong.";
+		mes "^777777(" + callfunc("F_PowerLine", 185, 189) + ")^000000";
+		next;
+		if (select("Hang one on me:Not now") == 2)
+			close;
+		setquest 95021;
+		A5Stamped = 0;
+		callsub S_Tag;
+	case 1:
+		if (!A5Stamped) {
+			mes @ForgeTag ? "It's still on. Go. Don't talk to me, soldiers don't." : "It fell off? They do that. " +
+				"I've got more. I've got so many.";
+			if (@ForgeTag)
+				close;
+			next;
+			if (select("Hang another one on me:Not now") == 2)
+				close;
+			callsub S_Tag;
+		}
+		mes "Let me see. ^777777She turns the tag over, and reads the stamp, and reads it again.^000000 ^0000FF\"Bed " +
+			"31.\"^000000 That's a room. That's a real room. They've had a bed ready for you down there.";
+		next;
+		if (!callfunc("F_ChairReward", "Nib", 60578))
+			close;
+		completequest 95021;
+		mes "[Nib]";
+		mes "Keep it. It'll open the hatch for you, once they've finished with the stairs. ^777777(The story goes on " +
+			"in a later update.)^000000";
+		close;
+	}
+	mes "Bed 31. I looked it up. There are 48 beds, and I wrote down who's in every one of them, once. That one was " +
+		"always empty.";
+	close;
+
+S_Tag:
+	if (@BlankEnd) {
+		mes "[Nib]";
+		mes "Put that blank down first. It's glowing. They'll look.";
+		close;
+	}
+	@ForgeTag = 1;
+	@TagBlow = 0;
+	@Stare = 0;
+	getmapxy .@map$, @ForgeTagX, @ForgeTagY, BL_PC;
+	sc_start SC_RELIC_RULE, INFINITE_TICK, 64;
+	questinfo_refresh;
+	mes "[Nib]";
+	mes "There. Now you're nobody. ^0000FFDon't hit anything, and don't teleport^000000, or it comes off. And if a " +
+		"Forge Hand looks at you, ^0000FFstand still^000000 till it's had enough.";
+	mes "^777777Your map shows the next station.^000000";
+	close;
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(95020) == 2 && checkquest(95021) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(95021) == 1 && (A5Stamped || !@ForgeTag)";
+	end;
+}
+
+// F_TagWorn: every second for a player with a blank tag on.
+function	script	F_TagWorn	{
+	.@jumped = callfunc("F_Jumped", "@ForgeTag");
+	.@x = @ForgeTagX;
+	.@y = @ForgeTagY;
+	if (isdead() || .@jumped || @TagBlow || !getstatus(SC_RELIC_RULE))
+		.@off$ = "The tag has come off.";
+	.@n = getareaunits(BL_MOB, "a5_works", .@x - 3, .@y - 3, .@x + 3, .@y + 3, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_MOBID] == 31645 && .@mob[UMOB_HP] > 0)
+			.@seen = true;
+	}
+	// @Stare counts down: 3 as the Hand looks, then a second to stop, then 2 of standing still. Below 0, it has seen
+	// enough for a while.
+	if (@Stare > 0) {
+		if (@Stare == 3) {
+			@StareX = .@x;
+			@StareY = .@y;
+		} else if (.@x != @StareX || .@y != @StareY)
+			.@off$ = "The Forge Hand reaches out and takes your tag. It wasn't fooled.";
+		if (--@Stare == 0) {
+			@Stare = -6;
+			dispbottom "The Forge Hand looks away.", 0xCCCCCC;
+		}
+	} else if (@Stare < 0)
+		@Stare++;
+	else if (.@seen) {
+		@Stare = 3;
+		specialeffect2 EF_LOCKON;
+		dispbottom "A Forge Hand is looking at you. Stand still!", 0xFF8866;
+	}
+	if (.@off$ != "") {
+		callfunc "F_TagOff";
+		dispbottom .@off$ + " Nib has more.", 0xFF8888;
+		return;
+	}
+	if (@ForgeTag > 5)
+		return;
+	.@s = @ForgeTag - 1;
+	if (distance(.@x, .@y, $@StationX[.@s], $@StationY[.@s]) > 4)
+		return;
+	@ForgeTag++;
+	specialeffect2 EF_BASH;
+	dispbottom "The " + $@Station$[.@s] + " does what it does to everybody, and stops when it finds you're done " +
+		"already. " + (@ForgeTag > 5 ? "Now the hatch, in the southeast." : "Next: the " + $@Station$[@ForgeTag - 1] +
+		"."), 0xFFE070;
+	questinfo_refresh;
+	return;
+}
+
+// F_TagOff: the attached player's blank tag is gone, and things notice them again.
+function	script	F_TagOff	{
+	@ForgeTag = 0;
+	sc_end SC_RELIC_RULE;
+	questinfo_refresh;
+	return;
+}
+
+a5_works,246,27,4	script	Hatch#wk	4_STEELBOX,{
+	mes "[Hatch]";
+	if (@ForgeTag < 6) {
+		mes "^777777It's as wide as a cart, and it opens every few seconds and lets something down. It doesn't open " +
+			"for you.^000000";
+		close;
+	}
+	callfunc "F_TagOff";
+	A5Stamped = 1;
+	questinfo_refresh;
+	specialeffect2 EF_BASH;
+	mes "^777777An arm comes down out of the ceiling, takes hold of your tag, and stamps it. The hatch starts to " +
+		"open, and thinks better of it, and shuts.^000000";
+	mes "The tag says ^0000FFBed 31^000000. Show it to Nib.";
+	close;
+
+OnInit:
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "@ForgeTag == 6";
+	end;
+}
+
+//===== Getting around =======================================
+// The works are in nine pieces with walls and pipes between them, joined by gates that always lead to the same place.
+a5_works,44,211,0	warp	wkgate1a	1,1,a5_works,39,198
+a5_works,41,203,0	warp	wkgate1b	1,1,a5_works,45,217
+a5_works,58,73,0	warp	wkgate2a	1,1,a5_works,69,62
+a5_works,65,66,0	warp	wkgate2b	1,1,a5_works,53,73
+a5_works,103,49,0	warp	wkgate3a	1,1,a5_works,120,50
+a5_works,114,50,0	warp	wkgate3b	1,1,a5_works,98,46
+a5_works,218,211,0	warp	wkgate4a	1,1,a5_works,207,219
+a5_works,211,216,0	warp	wkgate4b	1,1,a5_works,222,206
+a5_works,146,252,0	warp	wkgate5a	1,1,a5_works,157,252
+a5_works,151,252,0	warp	wkgate5b	1,1,a5_works,141,252
+a5_works,211,195,0	warp	wkgate6a	1,1,a5_works,211,183
+a5_works,211,188,0	warp	wkgate6b	1,1,a5_works,207,199
+a5_works,31,150,0	warp	wkgate7a	1,1,a5_works,45,150
+a5_works,40,150,0	warp	wkgate7b	1,1,a5_works,26,150
+a5_works,98,51,0	warp	wkgate8a	1,1,a5_works,101,69
+a5_works,100,64,0	warp	wkgate8b	1,1,a5_works,95,47
+a5_works,228,118,0	warp	wkgate9a	1,1,a5_works,216,121
+a5_works,221,120,0	warp	wkgate9b	1,1,a5_works,233,118
+a5_works,141,198,0	warp	wkgate10a	1,1,a5_works,141,210
+a5_works,141,205,0	warp	wkgate10b	1,1,a5_works,141,193
+a5_works,130,121,0	warp	wkgate11a	1,1,a5_works,129,138
+a5_works,130,134,0	warp	wkgate11b	1,1,a5_works,130,117

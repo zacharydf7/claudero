@@ -83,6 +83,7 @@ AREAS = [
     (10, 'Rimeholt Asunder', 'Surefooted', ['a5_rime'], ('race', 'Formless', 8)),
     (10, "Allfather's Vault F1", 'Cataloguer', ['a5_vault01'], ('critdmg', None, 5)),
     (10, "Allfather's Vault F2", 'Unbidden', ['a5_vault02'], ('cast', None, 4)),
+    (11, 'The Unlit Forge', 'Blank', ['a5_works'], ('subele', 'Fire', 5)),
 ]
 
 # Each act's set, done when every area set of the act is full: its name, title and bonuses.
@@ -96,8 +97,8 @@ ACTS = [
 
 # The headings after the acts, for area sets that belong to no act (numbered on from the last act in AREAS), so their
 # sets don't hold back an act's title and bonus: Emberfall (#164), the Glassfall (#191), the Tidefall (#205),
-# Soulfall (#205) and Skyfall (#236) open only after Act 5.
-GROUPS = ['Emberfall', 'Glassfall', 'Tidefall', 'Soulfall', 'Skyfall']
+# Soulfall (#205), Skyfall (#236) and the Forge's Heart (#237) open only after Act 5.
+GROUPS = ['Emberfall', 'Glassfall', 'Tidefall', 'Soulfall', 'Skyfall', "The Forge's Heart"]
 
 RACES = {'Insect': 'Insects', 'Plant': 'Plants', 'Brute': 'Brutes', 'Fish': 'Fish', 'DemiHuman': 'Demi-Humans',
          'Undead': 'the Undead', 'Demon': 'Demons', 'Formless': 'Formless', 'Dragon': 'Dragons', 'Angel': 'Angels'}

@@ -376,8 +376,8 @@ function	script	F_StarData	{
 	$@StarRegion[60] = 5; $@StarHunt[60] = 500; $@StarTier[60] = 3;
 	$@StarMobs$[60] = " 31046 31047 31048 31050 31049 31051 ";
 	$@StarChests[60] = 2;
-	setarray $@StarSpotX[480], 113, 206, 33, 243; setarray $@StarSpotY[480], 251, 77, 60, 209; $@StarSpots[120] = 4;
-	setarray $@StarSpotX[484], 42, 254, 21; setarray $@StarSpotY[484], 201, 134, 138; $@StarSpots[121] = 3;
+	setarray $@StarSpotX[480], 164, 48, 254, 26; setarray $@StarSpotY[480], 257, 63, 139, 208; $@StarSpots[120] = 4;
+	setarray $@StarSpotX[484], 101, 237, 36; setarray $@StarSpotY[484], 199, 206, 134; $@StarSpots[121] = 3;
 	$@StarMaps$[61] = "a5_dun04"; $@StarNames$[61] = "Hall of the Slain";
 	$@StarRegion[61] = 5; $@StarHunt[61] = 150; $@StarTier[61] = 3;
 	$@StarMobs$[61] = " 31045 31046 ";
@@ -524,6 +524,13 @@ function	script	F_StarData	{
 	$@StarChests[83] = 2;
 	setarray $@StarSpotX[664], 36, 240, 260, 142; setarray $@StarSpotY[664], 258, 63, 254, 252; $@StarSpots[166] = 4;
 	setarray $@StarSpotX[668], 85, 35, 90; setarray $@StarSpotY[668], 209, 192, 275; $@StarSpots[167] = 3;
+	$@StarMaps$[84] = "a5_works"; $@StarNames$[84] = "The Unlit Forge";
+	$@StarRegion[84] = 12; $@StarHunt[84] = 500; $@StarTier[84] = 3;
+	$@StarMobs$[84] = " 31640 31641 31642 31643 31645 31644 ";
+	$@StarBosses$[84] = " 31646 ";
+	$@StarChests[84] = 2;
+	setarray $@StarSpotX[672], 114, 289, 238, 151; setarray $@StarSpotY[672], 82, 180, 28, 243; $@StarSpots[168] = 4;
+	setarray $@StarSpotX[676], 185, 152, 148; setarray $@StarSpotY[676], 107, 68, 100; $@StarSpots[169] = 3;
 	return;
 }
 
@@ -622,8 +629,8 @@ a5_tem02,280,347,0	duplicate(StarChest)	Treasure Chest#a5_tem02_0	1324,8,8
 a5_tem02,326,276,0	duplicate(StarChest)	Treasure Chest#a5_tem02_1	1324,8,8
 a5_tem03,239,45,0	duplicate(StarChest)	Treasure Chest#a5_tem03_0	1324,8,8
 a5_tem03,188,151,0	duplicate(StarChest)	Treasure Chest#a5_tem03_1	1324,8,8
-a5_forge,113,251,0	duplicate(StarChest)	Treasure Chest#a5_forge_0	1324,8,8
-a5_forge,42,201,0	duplicate(StarChest)	Treasure Chest#a5_forge_1	1324,8,8
+a5_forge,164,257,0	duplicate(StarChest)	Treasure Chest#a5_forge_0	1324,8,8
+a5_forge,101,199,0	duplicate(StarChest)	Treasure Chest#a5_forge_1	1324,8,8
 a5_dun04,49,60,0	duplicate(StarChest)	Treasure Chest#a5_dun04_0	1324,8,8
 a5_dun04,47,19,0	duplicate(StarChest)	Treasure Chest#a5_dun04_1	1324,8,8
 xm_fild01,80,49,0	duplicate(StarChest)	Treasure Chest#xm_fild01_0	1324,8,8
@@ -657,3 +664,5 @@ a5_vault01,134,234,0	duplicate(StarChest)	Treasure Chest#a5_vault01_0	1324,8,8
 a5_vault01,50,156,0	duplicate(StarChest)	Treasure Chest#a5_vault01_1	1324,8,8
 a5_vault02,36,258,0	duplicate(StarChest)	Treasure Chest#a5_vault02_0	1324,8,8
 a5_vault02,85,209,0	duplicate(StarChest)	Treasure Chest#a5_vault02_1	1324,8,8
+a5_works,114,82,0	duplicate(StarChest)	Treasure Chest#a5_works_0	1324,8,8
+a5_works,185,107,0	duplicate(StarChest)	Treasure Chest#a5_works_1	1324,8,8

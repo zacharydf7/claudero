@@ -171,7 +171,8 @@ function Is_Baby	{
 function	Can_Change_Fourth	{
 	// To change to fourth class you need to be:
 	// * Transcendent Third Class
-	if( !.FourthClass )
+	// * On an account that has finished Reforged (#Reforged)
+	if( !.FourthClass || !#Reforged )
 		return false; // Fourth job change disabled
 	if( (eaclass()&(EAJL_THIRD|EAJL_UPPER)) != (EAJL_THIRD|EAJL_UPPER) )
 		return false; // Not Transcendent Third Class
@@ -275,6 +276,7 @@ function	Job_Options	{
 	// initialisation
 	.@eac = eaclass();
 	.@fourth_possible = Can_Change_Fourth();
+	.@fourth_expanded = .FourthExpanded && #Reforged;	// The account has finished Reforged (Can_Change_Fourth)
 	.@third_possible = Can_Change_Third();
 	.@rebirth_possible = Can_Rebirth();
 	.@first_eac = .@eac&EAJ_BASEMASK;
@@ -317,27 +319,27 @@ function	Job_Options	{
 	}
 
 	// babies don't get to become 4th jobs
-	if (.FourthExpanded && .@eac == EAJ_REBELLION) {
+	if (.@fourth_expanded && .@eac == EAJ_REBELLION) {
 		Require_Level(.Req_Fourth[0], .Req_Fourth[1]);
 		Job_Options(.@job_opt, roclass(EAJ_NIGHT_WATCH));
 	}
 
-	if (.FourthExpanded && .@eac == EAJ_KAGEROUOBORO) {
+	if (.@fourth_expanded && .@eac == EAJ_KAGEROUOBORO) {
 		Require_Level(.Req_Fourth[0], .Req_Fourth[1]);
 		Job_Options(.@job_opt, roclass(EAJ_SHINKIROSHIRANUI));
 	}
 
-	if (.FourthExpanded && .@eac == EAJ_SUPER_NOVICE_E) {
+	if (.@fourth_expanded && .@eac == EAJ_SUPER_NOVICE_E) {
 		Require_Level(.Req_Fourth[0], .Req_Fourth[1]);
 		Job_Options(.@job_opt, roclass(EAJ_HYPER_NOVICE));
 	}
 
-	if (.FourthExpanded && (.@eac == EAJ_STAR_EMPEROR || .@eac == EAJ_SOUL_REAPER)) {
+	if (.@fourth_expanded && (.@eac == EAJ_STAR_EMPEROR || .@eac == EAJ_SOUL_REAPER)) {
 		Require_Level(.Req_Fourth[0], .Req_Fourth[1]);
 		Job_Options(.@job_opt, roclass(.@eac|EAJL_FOURTH));
 	}
 	
-	if (.FourthExpanded && .@eac == EAJ_SUMMONER) {
+	if (.@fourth_expanded && .@eac == EAJ_SUMMONER) {
 		Require_Level(.Req_SHandler[0], .Req_SHandler[1]);
 		Job_Options(.@job_opt, roclass(EAJ_SPIRIT_HANDLER));
 	}
@@ -422,6 +424,13 @@ function	Job_Options	{
 	
 	// Displaying the Job Menu defined by .@job_opt.
 	// .@job_opt should not be changed below this line.
+	if (!#Reforged && !getarraysize(.@job_opt) && !(.@eac & EAJL_FOURTH) && ((.@eac & (EAJL_THIRD | EAJL_UPPER))
+		== (EAJL_THIRD | EAJL_UPPER) || .@eac == EAJ_REBELLION || .@eac == EAJ_KAGEROUOBORO
+		|| .@eac == EAJ_SUPER_NOVICE_E || .@eac == EAJ_STAR_EMPEROR || .@eac == EAJ_SOUL_REAPER || .@eac == EAJ_SUMMONER)) {
+		mes "There's one more change ahead of you, to a fourth class, but it isn't mine to give. It happens at level " +
+			.Req_Fourth[0] + " in the Forge's Heart, far below the Einherjar Forge. That part of it isn't open yet.";
+		close;
+	}
 	function Job_Menu;
 	Job_Menu(.@job_opt);
 	close;

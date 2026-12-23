@@ -262,3 +262,28 @@ Body:
     MagicReduction: 40
     AccountDamage: 20
     AccountToughness: 20
+  # The Forge's Heart
+  - Level: 185
+    Race: 215
+    Size: 235
+    Element: 205
+    Class: 30
+    Skill: 390
+    AtkRate: 40
+    Range: 110
+    CritDamage: 60
+    MagicRace: 165
+    MagicSize: 225
+    MagicElement: 215
+    MagicClass: 30
+    MagicSkillElement: 235
+    MatkRate: 40
+    SubRace: 40
+    SubElement: 45
+    SubSize: 40
+    SubClass: 40
+    Melee: 40
+    Ranged: 40
+    MagicReduction: 40
+    AccountDamage: 20
+    AccountToughness: 20

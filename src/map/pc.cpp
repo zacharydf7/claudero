@@ -15845,7 +15845,7 @@ int32 current_refine_scale = 0;
  * more, F_IsEndgame in npc/custom/bonuses.txt) don't grow at all. Only uniques (61000-61999) and mythics (66000-66999)
  * scale, socketed copies included; other gear gets just refining's usual ATK or DEF. F_RefineScale and F_RolledScale
  * (npc/custom/bonuses.txt) follow it. The item's gear step (gear_steps.yml) and the account's rank for a unique
- * (pc_unique_rank) multiply both, together (F_StepScale): an endgame unique starts at step 1, and its fused bonuses
+ * (pc_unique_rank) multiply both, together (F_StepScale), from the step an endgame unique starts at, and its fused bonuses
  * were rescaled as the item was re-forged.
  * @param pos Equip positions of the item
  * @param rolled Whether the bonus is one of the item's random options
@@ -15870,11 +15870,11 @@ int32 pc_refine_scale( const map_session_data* sd, uint32 pos, bool rolled ){
 
 			int32 scale = 100 + 10 * min( refine, 10 ) + ( rolled ? 0 : 5 * max( refine - 10, 0 ) );
 			std::shared_ptr<s_gear_step> step = gear_step_db.find( sd->inventory.u.items_inventory[index].enchantgrade );
-			std::shared_ptr<s_gear_step> first = gear_step_db.find( ENCHANTGRADE_D );
+			std::shared_ptr<s_gear_step> first = gear_step_db.find( status_first_step( *sd->inventory_data[index] ) );
 			int32 steps = 100 + UNIQUE_RANK_BONUS * pc_unique_rank( *sd, nameid );
 
 			if( step != nullptr )
-				steps += step->bonus - ( endgame && first != nullptr ? first->bonus : 0 );
+				steps += step->bonus - ( first != nullptr ? first->bonus : 0 );
 			return scale * steps / 100;
 		}
 	}

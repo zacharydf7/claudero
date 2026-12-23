@@ -720,6 +720,12 @@ Body:
     Title: Six Fakes
   - Id: 95019
     Title: Where the Ravens Sit
+  - Id: 95020
+    Title: "Nobody's Hammer: A Name on the Board"
+  - Id: 95021
+    Title: "Nobody's Hammer: Down the Line"
+  - Id: 95022
+    Title: Brokka's Hoist
   - Id: 90101
     Title: The Embalmer
     Targets:
@@ -985,3 +991,9 @@ Body:
     Title: "Six Fakes: Plaques and Nails"
   - Id: 97015
     Title: "The Ravens: What They Remember"
+  - Id: 97016
+    Title: "Nobody's Hammer: The Boards"
+  - Id: 97017
+    Title: "The Commission: Scratched Orders"
+  - Id: 97018
+    Title: "Where Next: The Forge's Heart"

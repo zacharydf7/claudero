@@ -56,7 +56,7 @@ class SkyfallTests(unittest.TestCase):
             self.assertEqual([at for at in places if at not in found], [], name)
 
     def test_spawn_boxes_should_hold_open_ground_when_given_every_spawn(self):
-        for name in ENTRY:
+        for name in (*ENTRY, 'a5_works'):
             width, _, cells = map_cells(name)
             for x, y, w, h, mob, count in re.findall(
                     r'^%s,(\d+),(\d+),(\d+),(\d+)\tmonster\t[^\t]+\t(\d+),(\d+)' % name, ACT, re.M):

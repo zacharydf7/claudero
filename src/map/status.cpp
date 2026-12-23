@@ -656,11 +656,28 @@ uint64 GearStepDatabase::parseBodyNode(const ryml::NodeRef& node) {
 
 GearStepDatabase gear_step_db;
 
-/// Custom: an item's base ATK, MATK or DEF with what its gear step adds (gear_steps.yml).
-static int32 status_step_stat(const struct item& item, int32 base) {
+/// Custom: the gear step an endgame unique starts at (Emberfall's for Tier 5, Skyfall's for Tier 6), or 0 for any other
+/// item. F_FirstStep (npc/custom/bonuses.txt) follows it.
+uint16 status_first_step(const item_data& data) {
+	t_itemid nameid = itemdb_original(&data);
+
+	if (nameid < 61000 || nameid >= 62000 || data.elv < 100)
+		return 0;
+	return data.elv >= 170 ? 5 : 1;
+}
+
+/// Custom: an item's base ATK, MATK or DEF with what its gear step adds (gear_steps.yml). A Tier 6 unique gets only what
+/// the step adds past the one it starts at (F_StepStats, npc/custom/bonuses.txt).
+static int32 status_step_stat(const struct item& item, const item_data& data, int32 base) {
 	std::shared_ptr<s_gear_step> step = gear_step_db.find(item.enchantgrade);
 
-	return step == nullptr ? base : base + base * step->stats / 100;
+	if (step == nullptr)
+		return base;
+
+	uint16 first = status_first_step(data);
+	std::shared_ptr<s_gear_step> start = first > 1 ? gear_step_db.find(first) : nullptr;
+
+	return base + base * (step->stats - (start == nullptr ? 0 : start->stats)) / 100;
 }
 
 const std::string EnchantgradeDatabase::getDefaultLocation(){
@@ -4213,7 +4230,7 @@ int32 status_calc_pc_sub(map_session_data* sd, uint8 opt)
 		if (!sd->inventory_data[index])
 			continue;
 
-		base_status->def += status_step_stat( sd->inventory.u.items_inventory[index], sd->inventory_data[index]->def );
+		base_status->def += status_step_stat( sd->inventory.u.items_inventory[index], *sd->inventory_data[index], sd->inventory_data[index]->def );
 
 		// Items may be equipped, their effects however are nullified.
 		if (opt&SCO_FIRST && sd->inventory_data[index]->equip_script && (pc_has_permission(sd,PC_PERM_USE_ALL_EQUIPMENT)
@@ -4251,7 +4268,7 @@ int32 status_calc_pc_sub(map_session_data* sd, uint8 opt)
 				wd = &sd->right_weapon;
 				wa = &base_status->rhw;
 			}
-			wa->atk += status_step_stat( sd->inventory.u.items_inventory[index], sd->inventory_data[index]->atk );
+			wa->atk += status_step_stat( sd->inventory.u.items_inventory[index], *sd->inventory_data[index], sd->inventory_data[index]->atk );
 			if( info != nullptr ){
 				wa->atk2 += info->bonus / 100;
 
@@ -4269,7 +4286,7 @@ int32 status_calc_pc_sub(map_session_data* sd, uint8 opt)
 #ifdef RENEWAL
 			if (sd->bonus.weapon_atk_rate)
 				wa->atk += wa->atk * sd->bonus.weapon_atk_rate / 100;
-			wa->matk += status_step_stat( sd->inventory.u.items_inventory[index], sd->inventory_data[index]->matk );
+			wa->matk += status_step_stat( sd->inventory.u.items_inventory[index], *sd->inventory_data[index], sd->inventory_data[index]->matk );
 			wa->wlv = wlv;
 			// Renewal magic attack refine bonus
 			if( info != nullptr && sd->weapontype1 != W_BOW ){
@@ -6936,6 +6953,8 @@ void status_calc_bl_main(block_list& bl, std::bitset<SCB_MAX> flag)
 			// The only way to make monsters slower is to increase their amotion above their adelay
 			// For now we solve it by making sure we never increase adelay through aspd_rate and then cap it to amotion
 			temp = b_status->adelay * min(status->aspd_rate, 1000) / 1000;
+			if (const status_change_entry* stations = sc->getSCE(SC_FORGE_BREAK); stations != nullptr && stations->val1 & 4)
+				temp += temp / 4;	// Custom: the forge's Bellows are broken
 			status->adelay = cap_value(temp, AMOTION_DIVIDER_NOPC * status->amotion, MIN_ASPD);
 		}
 	}
@@ -8609,6 +8628,8 @@ static uint16 status_calc_speed(block_list *bl, status_change *sc, int32 speed)
 				val = max( val, 75 );
 			if( sc->getSCE(SC_SLOWDOWN) ) // Slow Potion
 				val = max( val, sc->getSCE(SC_SLOWDOWN)->val1 );
+			if (const status_change_entry* stations = sc->getSCE(SC_FORGE_BREAK); stations != nullptr && stations->val1 & 4)
+				val = max(val, 25);	// Custom: the forge's Bellows are broken
 			if( sc->getSCE(SC_GATLINGFEVER) )
 				val = max( val, 100 );
 			if( sc->getSCE(SC_SUITON) )

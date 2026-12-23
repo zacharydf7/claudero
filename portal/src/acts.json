@@ -7647,6 +7647,59 @@
        "bits": true
       }
      ]
+    },
+    {
+     "id": 95020,
+     "title": "Nobody's Hammer: A Name on the Board",
+     "kind": "side",
+     "daily": false,
+     "giver": "Skyward Seer",
+     "place": "Skyreach",
+     "area": "The Unlit Forge",
+     "description": "The Seer in Skyreach hears a hammer under the ruined Einherjar Forge every night, and can't see who's holding it. A stair at the forge's south end leads down to the Unlit Forge. Read its three order boards, which your mini-map marks, then talk to Brokka the smith, near the entrance.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A5Boards",
+       "count": 3,
+       "label": "boards",
+       "bits": true
+      }
+     ]
+    },
+    {
+     "id": 95021,
+     "title": "Nobody's Hammer: Down the Line",
+     "kind": "side",
+     "daily": false,
+     "giver": "Nib",
+     "place": "The Unlit Forge",
+     "area": "The Unlit Forge",
+     "description": "Wear Nib's blank tag and walk the line in its order: Plate Press, Grindstone, Bellows, Rune Bench, Quench Tank, then the hatch in the southeast. Your mini-map marks the next one. Nothing notices you while you wear the tag. It comes off if you hit something, teleport, or move while a Forge Hand is looking at you. If you lose it, Nib has more. Once the hatch has stamped it, show it to Nib.",
+     "targets": [],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 95022,
+     "title": "Brokka's Hoist",
+     "kind": "side",
+     "daily": false,
+     "giver": "Brokka",
+     "place": "The Unlit Forge",
+     "area": "The Unlit Forge",
+     "description": "Brokka's hoist goes from the entrance of the Unlit Forge to the hatch on its far side, but it's missing three parts: a chain from any treasure chest there, a wheel from anything you finish at the crucible, and a hook from Piecework in the middle room. Find all three, then talk to Brokka. Your mini-map marks where to look.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A5Hoist",
+       "count": 3,
+       "label": "hoist",
+       "bits": true
+      }
+     ]
     }
    ],
    "respawns": [
@@ -7988,6 +8041,16 @@
      "minutes": [
       25,
       30
+     ]
+    },
+    {
+     "map": "a5_works",
+     "place": "The Unlit Forge",
+     "mob": 31646,
+     "amount": 1,
+     "minutes": [
+      20,
+      25
      ]
     }
    ]

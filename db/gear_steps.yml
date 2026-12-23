@@ -57,3 +57,11 @@ Body:
     Stats: 50
     Range: 100
     Bonus: 30
+  - Step: 6
+    Name: Forgeheart
+    Level: 185
+    Stone: 60578
+    Stones: 6
+    Stats: 60
+    Range: 125
+    Bonus: 35

@@ -1796,6 +1796,22 @@ static int64 battle_relic_damage(block_list& src, block_list& bl, int64 damage)
 }
 
 /**
+ * Custom: what the Unlit Forge makes goes without what its broken stations add (SC_FORGE_BREAK, npc/custom/
+ * unlit_forge.txt): armor without the Plate Press (1), and an edge without the Grindstone (2).
+ */
+static int64 battle_forge_damage(block_list& src, block_list& bl, int64 damage)
+{
+	status_change* taker = status_get_sc(&bl);
+	status_change* dealer = status_get_sc(&src);
+
+	if (taker != nullptr && taker->hasSCE(SC_FORGE_BREAK) && taker->getSCE(SC_FORGE_BREAK)->val1 & 1)
+		damage += damage * 15 / 100;
+	if (dealer != nullptr && dealer->hasSCE(SC_FORGE_BREAK) && dealer->getSCE(SC_FORGE_BREAK)->val1 & 2)
+		damage -= damage / 4;
+	return damage;
+}
+
+/**
  * Check damage through status.
  * ATK may be MISS, BLOCKED FAIL, reduc, increase, end status.
  * After this we apply bg/gvg reduction
@@ -2198,6 +2214,7 @@ int64 battle_calc_damage(block_list *src,block_list *bl,struct Damage *d,int64 d
 			damage = i64max(damage * ed->db->damagetaken / 100, 1);
 	}
 	damage = battle_relic_damage(*src, *bl, damage);
+	damage = battle_forge_damage(*src, *bl, damage);
 
 	if (tsc != nullptr && !tsc->empty()) {
 		if (!battle_status_block_damage(src, bl, tsc, d, damage, skill_id, skill_lv)) // Statuses that reduce damage to 0.
@@ -6966,6 +6983,18 @@ struct Damage battle_calc_attack(int32 attack_type,block_list *bl,block_list *ta
 
 	if (tmd != nullptr && d.damage + d.damage2 > 0)
 		tmd->hit_ele = static_cast<uint8>(battle_get_attack_element(d, *bl, *target, skill_id, skill_lv, attack_type));
+
+	// Custom: a blank tag (SC_RELIC_RULE's 64, npc/custom/unlit_forge.txt) comes off with any blow its wearer lands, so
+	// @TagBlow tells its script of one
+	block_list* master = battle_get_master(bl);
+	map_session_data* wearer = BL_CAST(BL_PC, master != nullptr ? master : bl);
+
+	if (wearer != nullptr && d.damage + d.damage2 > 0) {
+		const status_change_entry* tag = wearer->sc.getSCE(SC_RELIC_RULE);
+
+		if (tag != nullptr && tag->val1 & 64)
+			pc_setreg(wearer, add_str("@TagBlow"), 1);
+	}
 
 	return d;
 }

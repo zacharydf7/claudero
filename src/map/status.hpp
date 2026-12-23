@@ -229,6 +229,8 @@ public:
 
 extern GearStepDatabase gear_step_db;
 
+uint16 status_first_step(const item_data& data);
+
 class AttributeDatabase : public YamlDatabase {
 private:
 	int16 attr_fix_table[MAX_ELE_LEVEL][ELE_MAX][ELE_MAX];
@@ -1535,6 +1537,7 @@ enum sc_type : int16 {
 	SC_CAMP_GALE,
 	SC_CAMP_CLOUD,
 	SC_RELIC_RULE,
+	SC_FORGE_BREAK,
 
 	SC_MAX, //Automatically updated max, used in for's to check we are within bounds.
 };

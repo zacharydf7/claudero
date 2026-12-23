@@ -12503,6 +12503,13 @@ OnInit:
 	.Card[63309] = 53;
 	.Card[63310] = 82;
 	.Card[63311] = 64;
+	.Card[63312] = 53;
+	.Card[63313] = 54;
+	.Card[63314] = 64;
+	.Card[63315] = 69;
+	.Card[63316] = 69;
+	.Card[63317] = 70;
+	.Card[63318] = 82;
 	.Card[63786] = 58;
 	.Card[63787] = 57;
 	.Card[63788] = 35;
@@ -13028,6 +13035,13 @@ OnInit:
 	.Card[73309] = 63;
 	.Card[73310] = 96;
 	.Card[73311] = 77;
+	.Card[73312] = 63;
+	.Card[73313] = 65;
+	.Card[73314] = 77;
+	.Card[73315] = 83;
+	.Card[73316] = 85;
+	.Card[73317] = 84;
+	.Card[73318] = 96;
 	.Card[73786] = 71;
 	.Card[73787] = 68;
 	.Card[73788] = 42;
@@ -14142,6 +14156,12 @@ OnInit:
 	.Card[83307] = 86;
 	.Card[83308] = 102;
 	.Card[83309] = 73;
+	.Card[83312] = 73;
+	.Card[83313] = 76;
+	.Card[83314] = 90;
+	.Card[83315] = 97;
+	.Card[83316] = 100;
+	.Card[83317] = 98;
 	.Card[83786] = 84;
 	.Card[83787] = 80;
 	.Card[83788] = 49;
@@ -19291,7 +19311,7 @@ function	script	F_GearScores	{
 			// A gear step raises its base ATK and MATK, or DEF, which .Item counts at 1 and 1.6 power a point.
 			.@p += (getequipweaponlv(.@slot)
 				? getiteminfo(.@id, ITEMINFO_ATTACK) + getiteminfo(.@id, ITEMINFO_MAGICATTACK)
-				: getiteminfo(.@id, ITEMINFO_DEFENSE) * 8 / 5) * getgearstep(.@step, "Stats") / 100;
+				: getiteminfo(.@id, ITEMINFO_DEFENSE) * 8 / 5) * callfunc("F_StepStats", .@id, .@step) / 100;
 		if (.@refine && getiteminfo(.@id, ITEMINFO_TYPE) != IT_SHADOWGEAR) {
 			// Each level adds its ATK or DEF step; shadow gear gets neither.
 			.@wlv = getequipweaponlv(.@slot);

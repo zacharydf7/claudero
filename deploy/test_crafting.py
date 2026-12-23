@@ -131,7 +131,7 @@ class CraftingTests(unittest.TestCase):
         self.assertIn('endgame = nameid < 62000 && sd->inventory_data[index]->elv >= 100;', engine)
         self.assertIn('if( rolled && endgame )\n\t\t\t\treturn 100;', engine)
         self.assertIn('int32 steps = 100 + UNIQUE_RANK_BONUS * pc_unique_rank( *sd, nameid );', engine)
-        self.assertIn('steps += step->bonus - ( endgame && first != nullptr ? first->bonus : 0 );', engine)
+        self.assertIn('steps += step->bonus - ( first != nullptr ? first->bonus : 0 );', engine)
         self.assertIn('return scale * steps / 100;', engine)
         scripts = (crafting.CUSTOM / 'bonuses.txt').read_text(encoding='utf-8')
         self.assertIn('return 100 + 10 * min(.@refine, 10) + 5 * max(.@refine - 10, 0);', scripts)

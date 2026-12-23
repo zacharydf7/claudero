@@ -1461,3 +1461,13 @@ Body:
       bonus bMaxHPrate,5;
       bonus2 bAddRace,RC_Dragon,10;
       bonus2 bMagicAddRace,RC_Dragon,10;
+  - Combos:
+      - Combo:
+          - Nameless_Blade_Card
+          - Nameless_Hammer_Card
+          - Nameless_Shield_Card
+    Script: |
+      bonus bMaxHPrate,5;
+      bonus2 bAddRace,RC_DemiHuman,8;
+      bonus2 bMagicAddRace,RC_DemiHuman,8;
+      bonus2 bAddEff,Eff_Stun,300;

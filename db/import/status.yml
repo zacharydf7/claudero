@@ -307,6 +307,19 @@ Body:
         bonus2 bIgnoreDefRaceRate, RC_All, 20;
         bonus2 bIgnoreMdefRaceRate, RC_All, 20;
       }
+  # What the Unlit Forge's monsters go without while its stations are broken (npc/custom/unlit_forge.txt), a bit for each:
+  # armor (1) and an edge (2) in battle_forge_damage, breath (4) in status.cpp and runes (8) in mobskill_use.
+  - Status: Forge_Break
+    CalcFlags:
+      Speed: true
+      Aspd: true
+    Flags:
+      BossResist: true
+      NoSave: true
+      NoDispell: true
+      NoClearance: true
+      NoBanishingBuster: true
+      RemoveOnMapWarp: true
   # Each Light only works in its own stance or Universe Stance, so it must not end them. db/re/status.yml marks its own
   # lists as incorrect: with them, Light of Moon ends the Lunar Stance that the moon kicks it strengthens need.
   - Status: Lightofmoon

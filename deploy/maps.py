@@ -343,6 +343,11 @@ CLONES += [
 # Skyfall's Memory Rift, last for the same reason.
 CLONES += rift_clones(7)
 
+# The Forge's Heart (levels 185 to 200, #237), from Act 5's end: the works under the old Einherjar Forge.
+CLONES += [
+    ("a5_works", "1@mcd", "The Unlit Forge", 160),
+]
+
 BEGIN = "// --- Custom maps, written by deploy/maps.py ---"
 END = "// --- End of custom maps ---"
 MINIMAP = "유저인터페이스\\map\\{}.bmp"
