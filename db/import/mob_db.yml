@@ -23488,6 +23488,500 @@ Body:
     ClientAttackMotion: 480
     DamageMotion: 384
     Ai: 04
+  # Skyfall's monsters (npc/custom/act5.txt, windscar_adrift.txt and cloudbreak_coil.txt, #236), level 160 to 169:
+  # Windscar Adrift's, five and a boss, and the two armies' on Cloudbreak Coil, three each and the boss both threw out.
+  - Id: 31604
+    AegisName: A5_CLOUDMANE_CUB
+    Name: Cloudmane Cub
+    Level: 160
+    Hp: 380000
+    BaseExp: 73800
+    JobExp: 95200
+    Attack: 3170
+    Attack2: 290
+    Defense: 204
+    MagicDefense: 91
+    Str: 192
+    Agi: 166
+    Vit: 122
+    Int: 90
+    Dex: 190
+    Luk: 90
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Brute
+    Element: Wind
+    ElementLevel: 2
+    WalkSpeed: 160
+    AttackDelay: 1150
+    AttackMotion: 700
+    ClientAttackMotion: 480
+    DamageMotion: 360
+    Ai: 13
+    Drops:
+      - Item: Skerry_Wool
+        Rate: 3000
+      - Item: Cloudmane_Cub_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31605
+    AegisName: A5_DRIFTPETAL_MOTH
+    Name: Driftpetal Moth
+    Level: 161
+    Hp: 360000
+    BaseExp: 69900
+    JobExp: 90200
+    Attack: 3190
+    Attack2: 290
+    Defense: 205
+    MagicDefense: 92
+    Str: 192
+    Agi: 167
+    Vit: 122
+    Int: 90
+    Dex: 192
+    Luk: 90
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Insect
+    Element: Wind
+    ElementLevel: 2
+    WalkSpeed: 150
+    AttackDelay: 1150
+    AttackMotion: 700
+    ClientAttackMotion: 480
+    DamageMotion: 360
+    Ai: 13
+    Drops:
+      - Item: Updraft_Feather
+        Rate: 3000
+      - Item: Driftpetal_Moth_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31606
+    AegisName: A5_UPDRAFT_HERON
+    Name: Updraft Heron
+    Level: 162
+    Hp: 312000
+    BaseExp: 66000
+    JobExp: 85100
+    Attack: 2970
+    Attack2: 1280
+    Defense: 175
+    MagicDefense: 128
+    Str: 156
+    Agi: 129
+    Vit: 110
+    Int: 198
+    Dex: 212
+    Luk: 92
+    AttackRange: 9
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Brute
+    Element: Wind
+    ElementLevel: 3
+    WalkSpeed: 170
+    AttackDelay: 1200
+    AttackMotion: 900
+    ClientAttackMotion: 480
+    DamageMotion: 420
+    Ai: 05
+    Drops:
+      - Item: Updraft_Feather
+        Rate: 3000
+      - Item: Updraft_Heron_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31607
+    AegisName: A5_SKYMARE
+    Name: Skymare
+    Level: 163
+    Hp: 420000
+    BaseExp: 81500
+    JobExp: 105100
+    Attack: 3430
+    Attack2: 350
+    Defense: 219
+    MagicDefense: 102
+    Str: 206
+    Agi: 188
+    Vit: 126
+    Int: 80
+    Dex: 203
+    Luk: 96
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Brute
+    Element: Wind
+    ElementLevel: 2
+    WalkSpeed: 120
+    AttackDelay: 1000
+    AttackMotion: 600
+    ClientAttackMotion: 480
+    DamageMotion: 300
+    Ai: 13
+    Drops:
+      - Item: Updraft_Feather
+        Rate: 3000
+      - Item: Skymare_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31608
+    AegisName: A5_BRINKHORN_RAM
+    Name: Brinkhorn Ram
+    Level: 164
+    Hp: 520000
+    BaseExp: 100900
+    JobExp: 130200
+    Attack: 3610
+    Attack2: 260
+    Defense: 261
+    MagicDefense: 101
+    Str: 236
+    Agi: 93
+    Vit: 174
+    Int: 64
+    Dex: 185
+    Luk: 68
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Brute
+    Element: Earth
+    ElementLevel: 2
+    WalkSpeed: 240
+    AttackDelay: 1900
+    AttackMotion: 1200
+    ClientAttackMotion: 900
+    DamageMotion: 480
+    Ai: 13
+    Drops:
+      - Item: Skerry_Wool
+        Rate: 3000
+      - Item: Brinkhorn_Ram_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31609
+    AegisName: A5_THE_UNMOORED
+    Name: The Unmoored
+    Level: 164
+    Hp: 8000000
+    BaseExp: 300000
+    JobExp: 387000
+    Attack: 4300
+    Attack2: 1800
+    Defense: 262
+    MagicDefense: 152
+    Str: 216
+    Agi: 170
+    Vit: 162
+    Int: 190
+    Dex: 216
+    Luk: 110
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Dragon
+    Element: Wind
+    ElementLevel: 4
+    WalkSpeed: 130
+    AttackDelay: 1000
+    AttackMotion: 864
+    ClientAttackMotion: 800
+    DamageMotion: 480
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Restless_Petal
+        Rate: 10000
+      - Item: Gold_Chest_Key
+        Rate: 3000
+      - Item: Elunium
+        Rate: 1500
+      - Item: Oridecon
+        Rate: 1000
+      - Item: Slipwind_Greaves
+        Rate: 150
+      - Item: The_Unmoored_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31610
+    AegisName: A5_BOLTFEATHER
+    Name: Boltfeather
+    Level: 165
+    Hp: 359000
+    BaseExp: 74400
+    JobExp: 96000
+    Attack: 3300
+    Attack2: 300
+    Defense: 208
+    MagicDefense: 95
+    Str: 192
+    Agi: 172
+    Vit: 122
+    Int: 90
+    Dex: 197
+    Luk: 90
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Wind
+    ElementLevel: 2
+    WalkSpeed: 150
+    AttackDelay: 1150
+    AttackMotion: 700
+    ClientAttackMotion: 480
+    DamageMotion: 360
+    Ai: 13
+    Side: 2
+    Drops:
+      - Item: Storm_Barley
+        Rate: 3000
+      - Item: Boltfeather_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31611
+    AegisName: A5_SKERRY_OGRE
+    Name: Skerry Ogre
+    Level: 166
+    Hp: 378000
+    BaseExp: 78400
+    JobExp: 101100
+    Attack: 3320
+    Attack2: 310
+    Defense: 209
+    MagicDefense: 96
+    Str: 192
+    Agi: 173
+    Vit: 122
+    Int: 90
+    Dex: 199
+    Luk: 90
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Earth
+    ElementLevel: 2
+    WalkSpeed: 180
+    AttackDelay: 1150
+    AttackMotion: 700
+    ClientAttackMotion: 480
+    DamageMotion: 360
+    Ai: 13
+    Side: 1
+    Drops:
+      - Item: Ogre_Salt
+        Rate: 3000
+      - Item: Skerry_Ogre_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31612
+    AegisName: A5_STORM_SCRIVENER
+    Name: Storm Scrivener
+    Level: 167
+    Hp: 295000
+    BaseExp: 66600
+    JobExp: 85900
+    Attack: 3090
+    Attack2: 1330
+    Defense: 179
+    MagicDefense: 134
+    Str: 156
+    Agi: 133
+    Vit: 110
+    Int: 198
+    Dex: 219
+    Luk: 92
+    AttackRange: 9
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Wind
+    ElementLevel: 3
+    WalkSpeed: 180
+    AttackDelay: 1200
+    AttackMotion: 900
+    ClientAttackMotion: 480
+    DamageMotion: 420
+    Ai: 05
+    Side: 2
+    Drops:
+      - Item: Storm_Barley
+        Rate: 3000
+      - Item: Storm_Scrivener_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31613
+    AegisName: A5_SCREEBORER
+    Name: Screeborer
+    Level: 167
+    Hp: 397000
+    BaseExp: 82300
+    JobExp: 106200
+    Attack: 3550
+    Attack2: 360
+    Defense: 223
+    MagicDefense: 106
+    Str: 206
+    Agi: 194
+    Vit: 126
+    Int: 80
+    Dex: 209
+    Luk: 96
+    AttackRange: 1
+    SkillRange: 3
+    ChaseRange: 12
+    Size: Medium
+    Race: Insect
+    Element: Earth
+    ElementLevel: 2
+    WalkSpeed: 140
+    AttackDelay: 1000
+    AttackMotion: 600
+    ClientAttackMotion: 480
+    DamageMotion: 300
+    Ai: 13
+    Side: 1
+    Drops:
+      - Item: Ogre_Salt
+        Rate: 3000
+      - Item: Screeborer_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31614
+    AegisName: A5_BOLTSTONE_BRUTE
+    Name: Boltstone Brute
+    Level: 168
+    Hp: 510000
+    BaseExp: 105800
+    JobExp: 136500
+    Attack: 3730
+    Attack2: 270
+    Defense: 265
+    MagicDefense: 104
+    Str: 236
+    Agi: 95
+    Vit: 174
+    Int: 64
+    Dex: 191
+    Luk: 68
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Formless
+    Element: Wind
+    ElementLevel: 2
+    WalkSpeed: 260
+    AttackDelay: 1900
+    AttackMotion: 1200
+    ClientAttackMotion: 900
+    DamageMotion: 480
+    Ai: 13
+    Side: 2
+    Drops:
+      - Item: Storm_Barley
+        Rate: 3000
+      - Item: Boltstone_Brute_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31615
+    AegisName: A5_RIVEN_JOTUN
+    Name: Riven Jotun
+    Level: 169
+    Hp: 548000
+    BaseExp: 113600
+    JobExp: 146500
+    Attack: 3760
+    Attack2: 270
+    Defense: 266
+    MagicDefense: 105
+    Str: 236
+    Agi: 96
+    Vit: 174
+    Int: 64
+    Dex: 192
+    Luk: 68
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Demihuman
+    Element: Water
+    ElementLevel: 2
+    WalkSpeed: 230
+    AttackDelay: 1900
+    AttackMotion: 1200
+    ClientAttackMotion: 900
+    DamageMotion: 480
+    Ai: 13
+    Side: 1
+    Drops:
+      - Item: Ogre_Salt
+        Rate: 3000
+      - Item: Riven_Jotun_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31616
+    AegisName: A5_HOLLOWHORN
+    Name: Hollowhorn
+    Level: 169
+    Hp: 9000000
+    BaseExp: 330000
+    JobExp: 425700
+    Attack: 4450
+    Attack2: 1800
+    Defense: 266
+    MagicDefense: 154
+    Str: 224
+    Agi: 170
+    Vit: 166
+    Int: 170
+    Dex: 220
+    Luk: 110
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Neutral
+    ElementLevel: 4
+    WalkSpeed: 140
+    AttackDelay: 1000
+    AttackMotion: 864
+    ClientAttackMotion: 800
+    DamageMotion: 480
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Hollow_Antler
+        Rate: 10000
+      - Item: Gold_Chest_Key
+        Rate: 3000
+      - Item: Elunium
+        Rate: 1500
+      - Item: Oridecon
+        Rate: 1000
+      - Item: Hollowhorns_Answer
+        Rate: 150
+      - Item: Hollowhorn_Card
+        Rate: 1
+        StealProtected: true
   # The Poring King's Feast (npc/custom/ventures.txt): the Poring families gorging on Mossbrook's harvest, the
   # clutches that hatch more of them, and the Poring King, who splits into kinglets and eats the ones that reach him.
   - Id: 31426
@@ -28786,13 +29280,29 @@ Body:
     Drops:
       - Item: Hood_of_the_Last_Hour
         Rate: 200
-  # Two newer official monsters that only lend their looks (mob_avail.yml): db/re/mob_db.yml has them commented out.
+  # Newer official monsters that only lend their looks (mob_avail.yml): db/re/mob_db.yml has them commented out or leaves
+  # them out.
   - Id: 21969
     AegisName: EP20_RABBIT_ICESLUG
     Name: Rabbit Iceslug
   - Id: 22300
     AegisName: EP21_NPC_SERPENT
     Name: Serpent
+  - Id: 21967
+    AegisName: EP20_ICEWIND2
+    Name: Rgan Ice Wind
+  - Id: 3259
+    AegisName: FANTASTIC_B_UNICORN
+    Name: Fantastic Unicorn
+  - Id: 22679
+    AegisName: VEDR
+    Name: Vedr
+  - Id: 20782
+    AegisName: CROW_DUKE
+    Name: Crow Duke
+  - Id: 22317
+    AegisName: EP21_ROCKSTRIKER
+    Name: Rock Striker
   # Renewal has its official MVPs take a tenth of all damage, for its parties and its later gear. Here one player should
   # be able to kill each of them (DESIGN.md), as they can our own MVPs, so they take all of it.
   - Id: 1038  # Osiris

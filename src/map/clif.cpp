@@ -2876,7 +2876,7 @@ void clif_additem( const map_session_data* sd, int32 n, int32 amount, unsigned c
 		p.favorite = ( sd->inventory.u.items_inventory[n].favorite != 0 ) ? 1 : 0;
 		p.look = sd->inventory_data[n]->look;
 #if PACKETVER_MAIN_NUM >= 20200916 || PACKETVER_RE_NUM >= 20200724
-		p.grade = sd->inventory.u.items_inventory[n].enchantgrade;
+		p.grade = client_grade( sd->inventory.u.items_inventory[n].enchantgrade );
 #endif
 #endif
 #endif
@@ -2983,7 +2983,7 @@ static void clif_item_equip( int16 idx, EQUIPITEM_INFO *p, const item *it, const
 #endif
 
 #if PACKETVER_MAIN_NUM >= 20200916 || PACKETVER_RE_NUM >= 20200724
-	p->grade = it->enchantgrade;
+	p->grade = client_grade( it->enchantgrade );
 #endif
 }
 
@@ -4789,7 +4789,7 @@ void clif_tradeadditem( map_session_data* sd, map_session_data* tsd, int32 index
 #if PACKETVER_MAIN_NUM >= 20200916 || PACKETVER_RE_NUM >= 20200724
 		p.location = pc_equippoint_sub( sd, sd->inventory_data[index] );
 		p.look = sd->inventory_data[index]->look;
-		p.grade = sd->inventory.u.items_inventory[index].enchantgrade;
+		p.grade = client_grade( sd->inventory.u.items_inventory[index].enchantgrade );
 #endif
 #endif
 	}else{
@@ -4923,7 +4923,7 @@ void clif_storageitemadded( const map_session_data* sd, const item* i, int32 ind
 #if PACKETVER_MAIN_NUM >= 20140813 || PACKETVER_RE_NUM >= 20140402 || defined(PACKETVER_ZERO)
 	clif_add_random_options( p.option_data, *i );
 #if PACKETVER_MAIN_NUM >= 20200916 || PACKETVER_RE_NUM >= 20200723 || PACKETVER_ZERO_NUM >= 20221024
-	p.grade = i->enchantgrade;
+	p.grade = client_grade( i->enchantgrade );
 #endif
 #endif
 
@@ -7358,7 +7358,7 @@ void clif_cart_additem( const map_session_data* sd, int32 n, int32 amount ){
 #if PACKETVER >= 20150226
 	clif_add_random_options( p.option_data, sd->cart.u.items_cart[n] );
 #if PACKETVER_MAIN_NUM >= 20200916 || PACKETVER_RE_NUM >= 20200724
-	p.grade = sd->cart.u.items_cart[n].enchantgrade;
+	p.grade = client_grade( sd->cart.u.items_cart[n].enchantgrade );
 #endif
 #endif
 
@@ -7681,7 +7681,7 @@ void clif_vendinglist( map_session_data& sd, map_session_data& vsd ){
 		entry.location = pc_equippoint_sub( &sd, data );
 		entry.viewSprite = data->look;
 #if PACKETVER_MAIN_NUM >= 20200916 || PACKETVER_RE_NUM >= 20200724
-		entry.grade = vsd.cart.u.items_cart[index].enchantgrade;
+		entry.grade = client_grade( vsd.cart.u.items_cart[index].enchantgrade );
 #endif
 #endif
 #endif
@@ -7754,7 +7754,7 @@ void clif_openvending( const map_session_data& sd ){
 #if PACKETVER >= 20150226
 		clif_add_random_options( entry.option_data, sd.cart.u.items_cart[index] );
 #if PACKETVER_MAIN_NUM >= 20200916 || PACKETVER_RE_NUM >= 20200724
-		entry.grade = sd.cart.u.items_cart[index].enchantgrade;
+		entry.grade = client_grade( sd.cart.u.items_cart[index].enchantgrade );
 #endif
 #endif
 
@@ -15944,7 +15944,7 @@ void clif_Mail_setattachment( map_session_data* sd, int32 index, int32 amount, u
 		p.favorite = ( item->favorite != 0 ) ? 1 : 0;
 		p.location = pc_equippoint( sd, server_index( index ) );
 #if PACKETVER_MAIN_NUM >= 20200916 || PACKETVER_RE_NUM >= 20200724
-		p.grade = item->enchantgrade;
+		p.grade = client_grade( item->enchantgrade );
 #endif
 	}
 
@@ -16456,7 +16456,7 @@ void clif_Mail_read( map_session_data *sd, int32 mail_id ){
 				clif_addcards( &mailitem->slot, item );
 				clif_add_random_options( mailitem->option_data, *item );
 #if PACKETVER_MAIN_NUM >= 20200916 || PACKETVER_RE_NUM >= 20200724
-				mailitem->grade = item->enchantgrade;
+				mailitem->grade = client_grade( item->enchantgrade );
 #endif
 
 				p->PacketLength += static_cast<decltype(p->PacketLength)>( sizeof( *mailitem ) );
@@ -18984,7 +18984,7 @@ void clif_party_show_picker( const map_session_data* sd, const item* item_data )
 	p.location = id->equip; // equip location
 	p.itemType = itemtype( id->nameid ); // item type
 #if PACKETVER_MAIN_NUM >= 20200916 || PACKETVER_RE_NUM >= 20200724
-	p.grade = item_data->enchantgrade;
+	p.grade = client_grade( item_data->enchantgrade );
 #endif
 
 	clif_send( &p, sizeof( p ), sd, PARTY_SAMEMAP_WOS );
@@ -19578,7 +19578,7 @@ void clif_search_store_info_ack( const map_session_data& sd ){
 #if PACKETVER >= 20150226
 		clif_add_random_options( entry.option_data, it );
 #if PACKETVER_MAIN_NUM >= 20200916 || PACKETVER_RE_NUM >= 20200724
-		entry.grade = ssitem->enchantgrade;
+		entry.grade = client_grade( ssitem->enchantgrade );
 #endif
 #endif
 
@@ -23790,7 +23790,7 @@ static void clif_item_preview( map_session_data *sd, int16 index ){
 #endif
 	p.refiningLevel = item->refine;
 #if PACKETVER_MAIN_NUM >= 20200916 || PACKETVER_RE_NUM >= 20200723
-	p.grade = item->enchantgrade;
+	p.grade = client_grade( item->enchantgrade );
 #endif
 	clif_addcards( &p.slot, item );
 	clif_add_random_options( p.option_data, *item );
@@ -24066,7 +24066,7 @@ void clif_enchantgrade_result( map_session_data& sd, uint16 index, e_enchantgrad
 
 	p.PacketType = HEADER_ZC_GRADE_ENCHANT_ACK;
 	p.index = client_index( index );
-	p.grade = sd.inventory.u.items_inventory[index].enchantgrade;
+	p.grade = client_grade( sd.inventory.u.items_inventory[index].enchantgrade );
 	p.result = result;
 
 	clif_send( &p, sizeof( p ), &sd, SELF );
@@ -24080,7 +24080,7 @@ void clif_enchantgrade_announce( map_session_data& sd, struct item& item, bool s
 	p.packetType = HEADER_ZC_GRADE_ENCHANT_BROADCAST_RESULT;
 	safestrncpy( p.name, sd.status.name, sizeof( p.name ) );
 	p.itemId = client_nameid( item.nameid );
-	p.grade = item.enchantgrade;
+	p.grade = client_grade( item.enchantgrade );
 	p.status = success;
 
 	clif_send( &p, sizeof( p ), nullptr, ALL_CLIENT );

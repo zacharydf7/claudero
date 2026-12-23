@@ -1909,4 +1909,6 @@ a4_crypt01.rsw#bgm\\84.mp3#
 a4_crypt02.rsw#bgm\\85.mp3#
 a4_ring.rsw#bgm\\138.mp3#
 garden.rsw#bgm\\90.mp3#
+a5_isles.rsw#bgm\\44.mp3#
+a5_coil.rsw#bgm\\99.mp3#
 // --- End of custom maps ---

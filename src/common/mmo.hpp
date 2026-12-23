@@ -139,6 +139,14 @@ enum e_enchantgrade : uint16{
 	#define MAX_ENCHANTGRADE ENCHANTGRADE_NONE
 #endif
 
+/// Custom: the most gear steps an item can hold in its enchant grade (db/gear_steps.yml). The client knows no grade past
+/// ENCHANTGRADE_A, so it's told that one from there on (client_grade).
+#define MAX_GEAR_STEP 12
+
+inline uint8 client_grade( uint8 step ){
+	return step > ENCHANTGRADE_A ? static_cast<uint8>( ENCHANTGRADE_A ) : step;
+}
+
 // for produce
 #define MIN_ATTRIBUTE 0
 #define MAX_ATTRIBUTE 4

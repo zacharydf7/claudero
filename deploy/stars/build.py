@@ -46,12 +46,12 @@ PLACED = re.compile(r'^([\w@-]+),(\d+),(\d+)(?:,\d+)?\t(?:script|warp|warp2|dupl
 EVENT_MAPS = [('xm_fild01', 'Lutie Snowfield', (80, 248)), ('xm_toy01', 'Toy Factory F1', (205, 16)),
               ('xm_toy02', 'Toy Factory F2', (131, 130))]
 # The regions of the third-class act areas (from level THIRD_CLASS) that a quest unlocks ($@A<act>Unlock), by act:
-# Emberfall's, the Glassfall's, the Tidefall's and Soulfall's after Act 5, so that mastering an act doesn't wait on them. They're
-# stars.txt's last region names. An earlier area behind a story quest, such as the Lady's court, stays in its act.
+# Emberfall's, the Glassfall's, the Tidefall's, Soulfall's and Skyfall's after Act 5, so that mastering an act doesn't wait
+# on them. They're stars.txt's last region names. An earlier area behind a story quest, such as the Lady's court, stays in its act.
 THIRD_CLASS = 100
-UNLOCKED_REGIONS = {1: 7, 2: 8, 3: 9, 4: 10}
+UNLOCKED_REGIONS = {1: 7, 2: 8, 3: 9, 4: 10, 5: 11}
 # Every other area is a dungeon floor, with two chests.
-FIELDS = ('fild', 'shore', 'isle', 'ember', 'glass', 'tide', 'soul')
+FIELDS = ('fild', 'shore', 'isle', 'ember', 'glass', 'tide', 'soul', 'coil')
 SPOTS = (4, 3)            # hiding spots for a map's first and second chest
 MIN_SPOTS = 3
 GAP = 12                  # the fewest cells between two hiding spots, where the map has room
@@ -113,8 +113,24 @@ def act_areas():
             + [(m, n, UNLOCKED_REGIONS[act], at) for m, n, act, at in unlocked])
 
 
-def pick_spots(grid, start, avoid, count, far, gap, rng, taken):
-    """<count> open cells, at least <gap> apart, in the part of the map at least <far> of the way out from <start>."""
+def flights(name):
+    """{cell: landing} for the cells around each of the map's flights, which cross gaps nobody can walk over
+    (npc/custom/windscar_adrift.txt and cloudbreak_coil.txt)."""
+    found = {}
+    for script, copied, xs, ys in (('windscar_adrift.txt', 'IsleFlight', r'\$@FlyX', r'\$@FlyY'),
+                                   ('cloudbreak_coil.txt', 'CoilWind', r'\.ToX', r'\.ToY')):
+        text = (ROOT / 'npc/custom' / script).read_text(encoding='utf-8')
+        to = [[int(n) for n in re.search(r'setarray %s, ([\d, ]+);' % array, text)[1].split(', ')] for array in (xs, ys)]
+        for x, y, k in re.findall(r'^%s,(\d+),(\d+),\d\tduplicate\(%s\)\t[^#]+#\D+(\d+)\t' % (name, copied), text, re.M):
+            for i in (-1, 0, 1):
+                for j in (-1, 0, 1):
+                    found[int(x) + i, int(y) + j] = to[0][int(k)], to[1][int(k)]
+    return found
+
+
+def pick_spots(grid, start, avoid, count, far, gap, rng, taken, over={}):
+    """<count> open cells, at least <gap> apart, in the part of the map at least <far> of the way out from <start>.
+    <over> has the map's flights()."""
     xs, ys, cells = grid
     inside = lambda x, y: 0 <= x < xs and 0 <= y < ys
     walk_at = lambda x, y: inside(x, y) and cells[x + y * xs] not in (1, 5)    # 1 is a wall, 5 a cliff's edge
@@ -123,12 +139,10 @@ def pick_spots(grid, start, avoid, count, far, gap, rng, taken):
     queue = deque([start])
     while queue:
         x, y = queue.popleft()
-        for dx in (-1, 0, 1):
-            for dy in (-1, 0, 1):
-                n = (x + dx, y + dy)
-                if n not in dist and walk_at(*n):
-                    dist[n] = dist[(x, y)] + 1
-                    queue.append(n)
+        for n in [(x + dx, y + dy) for dx in (-1, 0, 1) for dy in (-1, 0, 1)] + [over.get((x, y), (x, y))]:
+            if n not in dist and walk_at(*n):
+                dist[n] = dist[(x, y)] + 1
+                queue.append(n)
     reach = max(dist.values())
     candidates = [p for p, d in dist.items() if d >= far * reach
                   and all(open_at(p[0] + dx, p[1] + dy) for dx in (-1, 0, 1) for dy in (-1, 0, 1))
@@ -177,7 +191,8 @@ def main():
             # On a small or narrow floor, move in, then closer together, until enough spots fit.
             far, gap = FAR[c], GAP
             taken = sum(spot_sets, [])
-            while len(spots := pick_spots(grid, waypoint, avoid, SPOTS[c], far, gap, rng, taken)) < MIN_SPOTS:
+            while len(spots := pick_spots(grid, waypoint, avoid, SPOTS[c], far, gap, rng, taken,
+                                               flights(name))) < MIN_SPOTS:
                 if far > 0:
                     far = round(far - 0.1, 1)
                 elif gap > 4:

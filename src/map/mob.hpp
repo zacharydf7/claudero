@@ -50,6 +50,9 @@ const uint32 RESPAWN_LISTED_DELAY = 300000;
 //Used to determine default enemy type of mobs (for use in eachinrange calls)
 #define DEFAULT_ENEMY_TYPE(md) (md->special_state.ai?BL_CHAR:BL_MOB|BL_PC|BL_HOM|BL_MER)
 
+/// Custom: how many cells a monster that lost its footing slides (mob_slide)
+const int32 MOB_SLIDE = 8;
+
 /**
  * Mob constants
  * Added definitions for WoE:SE objects and other [L0ne_W0lf], [aleos]
@@ -311,6 +314,8 @@ struct s_mob_db {
 	uint32 option;
 	std::vector<std::shared_ptr<s_mob_skill>> skill;
 	uint16 damagetaken;
+	uint8 side; // Custom: the army it fights for, 0 for none (battle_side)
+	bool footing; // Custom: it loses its footing at half HP (mob_footing)
 	int32 group_id;
 	std::string title;
 
@@ -442,6 +447,9 @@ struct mob_data : public block_list {
 	uint8 resist_ele; // Custom: the element it resists (UMOB_RESISTELE), with resist_rate
 	uint8 resist_rate; // Custom: the percent less damage it takes from resist_ele (UMOB_RESISTRATE), 0 to 50
 	uint8 hit_ele; // Custom: the element of the last attack that hurt it (UMOB_HITELEMENT)
+	uint32 hp_mark; // Custom: the HP no hit takes it below until a script lifts it (UMOB_HPMARK), 0 for none
+	uint32 duelist; // Custom: the account of the only player it fights and can be hurt by (UMOB_DUELIST), 0 for all
+	uint8 footing; // Custom: 0 while it stands, 1 once it slips and 2 once it has slid (mob_footing)
 
 	e_mob_bosstype get_bosstype() const;
 	map_session_data* get_mvp_player(map_session_data* first_sd);

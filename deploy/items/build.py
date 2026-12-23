@@ -391,6 +391,11 @@ def meals(tables):
         dish = ('the marrow soup', 'the light-heart pretzels')[i // 2]
         tables.uses[item].append(row('Camp Cook', 'Act 4 camp', name=dish, amount=5,
                                      note='after beating the Valkyrie Queen'))
+    # Skyfall's two, the same way from Act 5's cook.
+    for i, item in enumerate(array(body, '@sky')):
+        dish = ('the windproof stew', 'the cloudberry tart')[i // 2]
+        tables.uses[item].append(row('Camp Cook', 'Act 5 camp', name=dish, amount=5,
+                                     note='after beating the Valkyrie Queen'))
 
 
 def album(tables):

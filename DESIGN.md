@@ -270,11 +270,13 @@ Refining is a second way to improve gear, and a sink for zeny and materials late
 
 Gear grows with the player instead of being replaced in each third-class band (PROGRESSION.md, Gear growth).
 
-- The Artisan, and the portal, take a worn item into Emberfall, Glassfall, Tidefall and Soulfall, one step at a time. A
-  step raises its base ATK, MATK and DEF and its affix ranges, and an Act or Celestial unique's own bonuses.
+- The Artisan, and the portal, take a worn item into Emberfall, Glassfall, Tidefall, Soulfall and Skyfall, one step at a
+  time. A step raises its base ATK, MATK and DEF and its affix ranges, and an Act or Celestial unique's own bonuses.
   db/gear_steps.yml holds every number: the engine, the scripts, the portal and the calculator all read it.
 - The item keeps its step in its enchant grade, whose official bonuses are switched off. Every item table already stores
-  the grade, trades and storage keep it, and the client draws a badge for it, redrawn to show the band.
+  the grade, trades and storage keep it, and the client draws a badge for it, redrawn to show the band. The client has
+  four grades, so an item past Soulfall's step shows that step's badge, and the Artisan, @refined and the portal name
+  the real one.
 - Refine, cards and bonuses stay, because the item is changed where it's worn and never made anew. A rolled value keeps
   its place in the range, up to the best a shard can make, and never falls.
 - It costs the band's own Tempering Stones, the ones refining past +10 uses, and half once the account has taken gear
@@ -863,10 +865,27 @@ to the next, so a new player always knows where to go and never has to look up a
   and each step brings back a piece of it from a different map. It ends with a choice of who keeps the list, and each
   answer pays in Ferry Pennies its own way (A4List).
 - Soulfall's monsters each have a card and each map a three-card set (CARDS.md), a Tempering Stone of its own, and the
-  fourth re-forging step (db/gear_steps.yml), which is the last the enchant grade has room for. Lanternhold's cook makes
+  fourth re-forging step (db/gear_steps.yml), the last with a badge of its own in the client. Lanternhold's cook makes
   a soup against Undead and Demon monsters and pretzels that give HP and SP for each kill from their drops, and Act 4's
   Hatter the Valkyrie Feather Band. Its instance guide opens the Horror Toy Factory and the Isle of Bios as Memory
   Instances (INSTANCES.md), whose relics buy the Packer's Smock and the Hood of the Last Hour.
+- Skyfall (#236) is Act 5's second part, for third classes at levels 160 to 185. Skyreach has broken loose, and Windscar
+  Adrift (levels 160 to 164) and Cloudbreak Coil (165 to 169) are its first two maps, Aldebaran's Guild Dungeon without
+  its bridges and the coil of an endless tower's quest map, both hanging in open sky. A portal on Windscar Heights leads
+  in for characters who have beaten the Valkyrie Queen ($@A5Unlock). The spawns are in act5.txt, and what the maps do in
+  npc/custom/windscar_adrift.txt and npc/custom/cloudbreak_coil.txt.
+- On Windscar Adrift players fly from island to island (unitslide), and each landing stuns what's within 7 cells and
+  exposes it to 50% more damage (F_Landing), once every 20 seconds. The Ring Run races over the same flights against
+  medal times. On Cloudbreak Coil the monsters belong to two armies (Side in mob_db.yml), which attack each other but stop
+  at half HP, so a kill stays a player's. A banner from the parley stone puts a player on one side (ArmyBanner): that army
+  can't be hurt or hurt them, and the other drops crafting materials. The Long March walks a column of either army through
+  the other.
+- Their bosses fight in stages: hits can't take one below the next mark until the stage has lasted its shortest time
+  (UMOB_HPMARK), so a strong build can't skip the fight. The Unmoored flies on to another island at each mark and is winded
+  if somebody lands beside it. Hollowhorn fights one challenger at a time (UMOB_DUELIST), over three rounds with three
+  stances to read.
+- An Empty Chair (95009 on) is Skyfall's story quest: who cut Skyreach loose, and whose voice gives the orders in the
+  Allfather's Vault. Its second part is a choice of sides, kept in A5Side, that the ending will look at.
 - Every act map is a clone of an official map with its own name, monsters and NPCs, so official content stays where
   it was and can be replaced piece by piece. deploy/maps.py builds the clones on the server and in the client.
 - Each area shows its name and recommended power when a player walks in.

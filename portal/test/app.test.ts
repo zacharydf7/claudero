@@ -1155,7 +1155,7 @@ test("crafting_ShouldCountFailuresAndAnyThirdClassAreasStones_WhenRefiningPastPl
   // +11 works 25% of the time, and each of the two failures adds 5%.
   assert.match(card, /<td>35%, including 10% for failing its last 2 tries<\/td>/);
   assert.match(card, /the seal is used up\. Its next try&#39;s chance goes up by 5%\.<\/td>/);
-  assert.match(card, /item 60420, item 60421, item 60422 or item 60538 ×2 <span class="muted">\(3 → 1\)<\/span>/);
+  assert.match(card, /item 60420, item 60421, item 60422, item 60538 or item 60556 ×2 <span class="muted">\(3 → 1\)<\/span>/);
   assert.match(card, /<input type="checkbox" name="seal" value="1" checked> Use a/);
 });
 
@@ -3198,7 +3198,7 @@ test("journal_ShouldShowTheAlbumsSetsAndWhatItsStoredCardsCanDo_WhenGivenTheAlbu
     { ...STACK, itemId: 63804 }, { ...STACK, itemId: 4001, amount: 2 }, { ...STACK, amount: 7 }]);
   const body = await (await get("/journal?tab=album&act=1", await signIn())).text();
   assert.match(body, /<a href="\/journal\?tab=album" class="here" aria-current="page">Album<\/a>/);
-  assert.match(body, /<strong>2 of 1,037<\/strong> cards in your album/);
+  assert.match(body, /<strong>2 of 1,050<\/strong> cards in your album/);
   assert.match(body,
     /Register:<\/strong> 2 cards in your\s+Kafra storage are new to your album: Card 63804, Poring Card\./);
   assert.match(body,
@@ -3288,7 +3288,7 @@ test("journal_ShouldShowTheBinderAndThePickedCardsPanel_WhenGivenACard", async (
   assert.match(body, /<h3>Other cards: [^<]+ to [^<]+<\/h3>/);
   assert.match(body,
     /<a class="sleeve boss"[^]*?<span class="visually-hidden">, missing<\/span><span\s+class="visually-hidden">, boss/);
-  assert.equal(body.match(/<a class="sleeve/g)?.length, 1037);
+  assert.equal(body.match(/<a class="sleeve/g)?.length, 1050);
   // The panel: its rank's bonus marked, and the button that ranks it up with the foil.
   assert.match(body, /<li class="here"><strong>Rank 3:<\/strong>/);
   assert.match(body, /<strong>Rank 4 \(foil\):<\/strong>[^]*?<strong>Rank 5 \(elite card\):<\/strong>/);

@@ -162,6 +162,7 @@ struct Script_Config {
 	const char *die_event_name;
 	const char *kill_pc_event_name;
 	const char *kill_mob_event_name;
+	const char *slide_mob_event_name;
 	const char *login_event_name;
 	const char *logout_event_name;
 	const char *loadmap_event_name;
@@ -515,6 +516,8 @@ enum unitdata_mobtypes {
 	UMOB_RESISTELE,
 	UMOB_RESISTRATE,
 	UMOB_HITELEMENT,
+	UMOB_HPMARK,
+	UMOB_DUELIST,
 };
 
 enum unitdata_homuntypes {

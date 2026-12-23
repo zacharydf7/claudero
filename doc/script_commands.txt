@@ -1010,6 +1010,12 @@ This special label triggers when a player kills a monster without label.
 The variable 'killedrid' is set to the Class (mob ID) of the monster killed.
 The variable 'killedgid' is set to the ID (unique mob game ID) of the monster killed.
 
+OnNPCSlideEvent:
+
+This special label triggers for the player who sent a monster with Footing (doc/mob_db.txt) sliding. '@SlideGid' is
+the monster's GID, '@SlideCells' how many cells it slid, and '@SlideInto' what stopped it: 0 for nothing, -1 for a wall,
+or another monster's GID. It runs even while the player has a dialog open, so it must not pause.
+
 OnPCLoadMapEvent:
 
 This special label triggers when a player steps in a map marked with the
@@ -8870,6 +8876,20 @@ OnTouch:
 
 ---------------------------------------
 
+*unitslide(<GID>,<x>,<y>)
+
+This command glides a unit straight to a cell of the map it's on, over gaps and obstacles, without reloading the map.
+OnTouch areas at the cell run as if a player had walked there. Returns true, or false if the cell can't be stood on.
+
+---------------------------------------
+
+*unitdamage <GID>,<damage>;
+
+This command deals the damage to a unit in the attached player's name, so the kill, its EXP and its loot are theirs.
+Defense, element and damage bonuses don't count.
+
+---------------------------------------
+
 *unitstopattack <GID>;
 
 This command will make a <GID> stop attacking.
@@ -9073,6 +9093,10 @@ Parameters (indexes) for monsters are:
 	UMOB_RESISTRATE (the percent less damage, 0 to 50, the monster takes from UMOB_RESISTELE, after any statuses that
 		raise it)
 	UMOB_HITELEMENT (read only: the element, an Ele_* constant, of the last attack that hurt the monster)
+	UMOB_HPMARK (the HP no hit takes the monster below until a script lifts it with 0, such as for a boss's stage to
+		last a while)
+	UMOB_DUELIST (the account ID of the only player who can fight the monster, or 0 for everybody. Neither the others
+		nor their summons can hurt it, and it can't hurt them)
 
 -----
 

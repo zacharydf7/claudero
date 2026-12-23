@@ -54,6 +54,12 @@ Once you've beaten her, Lanternhold's cook also makes two dishes from Soulfall's
 - **Light-heart pretzels:** 800 HP and 60 SP for each monster you kill. Takes 5 Light Heart, from the Pale Crypt, and 5
   Grief Knot.
 
+Once you've beaten her, Skyreach's cook also makes two dishes from Skyfall's drops, at 350,000 zeny each:
+
+- **Windproof stew:** nothing knocks you back, and 10% less damage from Wind attacks. Takes 5 Skerry Wool and 5 Updraft
+  Feather.
+- **Cloudberry tart:** skills cost 15% less SP, and freezing resistance +20%. Takes 5 Storm Barley and 5 Ogre Salt.
+
 Meals stack with the Cash Shop's stat foods, resist potions, Battle Manuals and Bubble Gum. Every meal but the
 warding broth lasts through death. Eating a meal again while it's working starts its hour over, but the cook won't
 serve a dish while something stronger is already giving you the same boost.

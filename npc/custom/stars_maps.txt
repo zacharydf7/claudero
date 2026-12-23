@@ -492,6 +492,18 @@ function	script	F_StarData	{
 	$@StarChests[78] = 2;
 	setarray $@StarSpotX[624], 122, 267, 51, 222; setarray $@StarSpotY[624], 188, 96, 51, 169; $@StarSpots[156] = 4;
 	setarray $@StarSpotX[628], 181, 139, 161; setarray $@StarSpotY[628], 212, 212, 196; $@StarSpots[157] = 3;
+	$@StarMaps$[79] = "a5_isles"; $@StarNames$[79] = "Windscar Adrift";
+	$@StarRegion[79] = 11; $@StarHunt[79] = 500; $@StarTier[79] = 3;
+	$@StarMobs$[79] = " 31604 31605 31607 31608 31606 ";
+	$@StarBosses$[79] = " 31609 ";
+	$@StarChests[79] = 1;
+	setarray $@StarSpotX[632], 38, 162, 94, 49; setarray $@StarSpotY[632], 242, 55, 131, 78; $@StarSpots[158] = 4;
+	$@StarMaps$[80] = "a5_coil"; $@StarNames$[80] = "Cloudbreak Coil";
+	$@StarRegion[80] = 11; $@StarHunt[80] = 500; $@StarTier[80] = 3;
+	$@StarMobs$[80] = " 31611 31613 31615 31610 31612 31614 ";
+	$@StarBosses$[80] = " 31616 ";
+	$@StarChests[80] = 1;
+	setarray $@StarSpotX[640], 245, 116, 203, 256; setarray $@StarSpotY[640], 343, 74, 181, 234; $@StarSpots[160] = 4;
 	return;
 }
 
@@ -617,3 +629,5 @@ a4_crypt01,124,276,0	duplicate(StarChest)	Treasure Chest#a4_crypt01_0	1324,8,8
 a4_crypt01,75,217,0	duplicate(StarChest)	Treasure Chest#a4_crypt01_1	1324,8,8
 a4_crypt02,122,188,0	duplicate(StarChest)	Treasure Chest#a4_crypt02_0	1324,8,8
 a4_crypt02,181,212,0	duplicate(StarChest)	Treasure Chest#a4_crypt02_1	1324,8,8
+a5_isles,38,242,0	duplicate(StarChest)	Treasure Chest#a5_isles_0	1324,8,8
+a5_coil,245,343,0	duplicate(StarChest)	Treasure Chest#a5_coil_0	1324,8,8

@@ -1608,6 +1608,7 @@ enum npce_event : uint8 {
 	NPCE_DIE,
 	NPCE_KILLPC,
 	NPCE_KILLNPC,
+	NPCE_SLIDE,
 	NPCE_IDENTIFY,
 	NPCE_STATCALC,
 	NPCE_RUNCALC,
@@ -1681,7 +1682,7 @@ int32 npc_reload(void);
 void npc_read_event_script(void);
 size_t npc_script_event( map_session_data& sd, enum npce_event type );
 void npc_script_statcalc( map_session_data& sd, enum npce_event type );
-void npc_script_killevent( map_session_data& sd );
+void npc_script_event_now( map_session_data& sd, enum npce_event type );
 
 int32 npc_duplicate4instance(npc_data *snd, int16 m);
 int32 npc_instanceinit(npc_data* nd);

@@ -645,8 +645,8 @@ uint64 GearStepDatabase::parseBodyNode(const ryml::NodeRef& node) {
 		|| !this->asUInt16(node, "Stats", entry->stats) || !this->asUInt16(node, "Range", entry->range)
 		|| !this->asUInt16(node, "Bonus", entry->bonus))
 		return 0;
-	if (entry->step == ENCHANTGRADE_NONE || entry->step > MAX_ENCHANTGRADE) {
-		this->invalidWarning(node["Step"], "Step %hu isn't an enchant grade an item can hold.\n", entry->step);
+	if (entry->step == ENCHANTGRADE_NONE || entry->step > MAX_GEAR_STEP) {
+		this->invalidWarning(node["Step"], "Step %hu isn't one an item can hold (1 to %d).\n", entry->step, MAX_GEAR_STEP);
 		return 0;
 	}
 	this->put(entry->step, entry);
@@ -1609,6 +1609,17 @@ int32 status_damage(block_list *src,block_list *target,int64 dhp, int64 dsp, int
 
 	if( status == &dummy_status )
 		return 0;
+
+	if (target->type == BL_MOB && hp > 0) {
+		// Custom: hits can't take a monster's HP below its mark, and two armies' monsters stop at half of each other's.
+		mob_data* md = reinterpret_cast<mob_data*>(target);
+		uint32 mark = md->hp_mark;
+
+		if (md->db->side != 0 && src != nullptr && src->type == BL_MOB && reinterpret_cast<mob_data*>(src)->db->side != 0)
+			mark = max(mark, status->max_hp / 2);
+		if (mark > 0)
+			hp = min(static_cast<uint32>(hp), status->hp > mark ? status->hp - mark : 0);
+	}
 
 	if ((uint32)hp >= status->hp) {
 		if (flag&2) return 0;
@@ -2880,6 +2891,9 @@ int32 status_calc_mob_(mob_data* md, uint8 opt)
 		md->resist_ele = ELE_NEUTRAL;
 		md->resist_rate = 0;
 		md->hit_ele = ELE_NEUTRAL;
+		md->hp_mark = 0;
+		md->duelist = 0;
+		md->footing = 0;
 		md->ud.group_id = md->db->group_id;
 	}
 

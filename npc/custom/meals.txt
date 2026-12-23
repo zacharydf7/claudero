@@ -11,17 +11,18 @@
 //= two Emberfall dishes from Emberfall drops, for characters who have beaten the Valkyrie Queen (#164): a roast for ATK
 //= and MATK and a broth against bosses' blows. Dunewatch's cook makes two from the Glassfall's drops for them too
 //= (#191): a stew against ranged attacks and a tea for quicker casting; Vinehaven's two from the Tidefall's (#205): a
-//= salad against poison and silence, and a chowder against Water attacks; and Act 4's two from Soulfall's: a soup against
-//= Undead and Demon monsters, and pretzels that give HP and SP back for each kill.
-//= Act 1's cook is the one with the Spoiled Rations quest (act1_side.txt); the others are below.
-//= Meals use their own statuses or ones the Cash Shop's items don't (#54), so they stack with the +10 stat foods,
-//= resist potions, Battle Manuals and Bubble Gum. A stew is ordinary stat food, which stacks with the Cash Shop's;
-//= experience, drops and the broth's resist use SC_CAMP_EXP, SC_CAMP_DROP and SC_CAMP_WARD, Emberfall's dishes
-//= SC_CAMP_FORGE and SC_CAMP_ASH, the Glassfall's SC_CAMP_GLASS and SC_CAMP_STORM, the Tidefall's SC_CAMP_KELP and
-//= SC_CAMP_PEARL, and Soulfall's SC_CAMP_MARROW and SC_CAMP_LIGHT. All but the resist
-//= survive death (some through db/import/status.yml). A meal can be eaten again while its statuses are active, which
-//= starts its hour over (#75), but not while one of them is stronger than the meal's, whatever gave it: the meal would
-//= be wasted, or for ATK and MATK (which ignore levels) would replace the stronger effect with a weaker one.
+//= salad against poison and silence, and a chowder against Water attacks; and Act 4's two from Soulfall's: a soup
+//= against Undead and Demon monsters, and pretzels that give HP and SP back for each kill. Act 5's makes two from
+//= Skyfall's (#236): a stew that keeps its eater from being knocked back, and a tart for cheaper skills. Act 1's cook
+//= is the one with the Spoiled Rations quest (act1_side.txt); the others are below. Meals use their own statuses or
+//= ones the Cash Shop's items don't (#54), so they stack with the +10 stat foods, resist potions, Battle Manuals and
+//= Bubble Gum. A stew is ordinary stat food, which stacks with the Cash Shop's; experience, drops and the broth's
+//= resist use SC_CAMP_EXP, SC_CAMP_DROP and SC_CAMP_WARD, Emberfall's dishes SC_CAMP_FORGE and SC_CAMP_ASH, the
+//= Glassfall's SC_CAMP_GLASS and SC_CAMP_STORM, the Tidefall's SC_CAMP_KELP and SC_CAMP_PEARL, Soulfall's
+//= SC_CAMP_MARROW and SC_CAMP_LIGHT, and Skyfall's SC_CAMP_GALE and SC_CAMP_CLOUD. All but the resist survive death
+//= (some through db/import/status.yml). A meal can be eaten again while its statuses are active, which starts its hour
+//= over (#75), but not while one of them is stronger than the meal's, whatever gave it: the meal would be wasted, or
+//= for ATK and MATK (which ignore levels) would replace the stronger effect with a weaker one.
 //============================================================
 
 // callfunc "F_CampMeal", <act>: the menu of that act's Camp Cook. A player's usual is a bit for each dish in
@@ -84,14 +85,22 @@ function	script	F_CampMeal	{
 	.@undead = 10;
 	.@killhp = 800;
 	.@killsp = 60;
+	// Skyfall's dishes (#236), from Skyreach's cook for the same characters: Skerry Wool and Updraft Feathers for the
+	// stew, Storm Barley and Ogre Salt for the tart, five of each.
+	setarray .@sky, 60558, 60557, 60560, 60559;
+	.@skyOpen = .@camp == 5 && checkquest(90404) == 2;
+	.@skyZeny = 350000;
+	.@gale = 10;
+	.@cloud = 15;
+	.@thaw = 20;
 	// Every dish and the menu's options after them.
-	.@dishes = 15;
+	.@dishes = 17;
 
 	// Each dish d: its name, its effect short enough for a menu option (they don't wrap) and in full, the act it first
 	// appears in, what it takes (.@na of the first common drop, .@nb of the second, .@nr of the rare one and .@zeny),
 	// and its statuses: .@count of them in .@sc, .@val and .@val2 from .@first. Most take five of each common drop and
-	// the act's price; Emberfall's, the Glassfall's, the Tidefall's and Soulfall's take their own two drops (.@ia and .@ib)
-	// instead. .@here marks the dishes this cook makes for this character.
+	// the act's price; Emberfall's, the Glassfall's, the Tidefall's, Soulfall's and Skyfall's take their own two drops
+	// (.@ia and .@ib) instead. .@here marks the dishes this cook makes for this character.
 	for (.@d = 0; .@d < .@dishes; .@d++) {
 		.@from[.@d] = 1;
 		.@ia[.@d] = .@a;
@@ -255,9 +264,34 @@ function	script	F_CampMeal	{
 			setarray .@val[.@s], .@killhp;
 			setarray .@val2[.@s], .@killsp;
 			break;
+		case 15:
+			.@name$[.@d] = "Windproof stew";
+			.@short$[.@d] = "No knockback, " + .@gale + "% less Wind damage";
+			.@effect$[.@d] = "sure footing, so nothing knocks you back, and " + .@gale + "% less damage from Wind " +
+				"attacks";
+			.@skyDish[.@d] = 1;
+			.@ia[.@d] = .@sky[0];
+			.@ib[.@d] = .@sky[1];
+			.@zeny[.@d] = .@skyZeny;
+			setarray .@sc[.@s], SC_CAMP_GALE;
+			setarray .@val[.@s], .@gale;
+			break;
+		case 16:
+			.@name$[.@d] = "Cloudberry tart";
+			.@short$[.@d] = "Skills cost " + .@cloud + "% less SP";
+			.@effect$[.@d] = .@cloud + "% off every skill's SP cost and " + .@thaw + "% resistance to freezing";
+			.@skyDish[.@d] = 1;
+			.@ia[.@d] = .@sky[2];
+			.@ib[.@d] = .@sky[3];
+			.@zeny[.@d] = .@skyZeny;
+			setarray .@sc[.@s], SC_CAMP_CLOUD;
+			setarray .@val[.@s], .@cloud;
+			setarray .@val2[.@s], .@thaw;
+			break;
 		}
 		.@here[.@d] = .@act >= .@from[.@d] && (!.@emberDish[.@d] || .@emberOpen) && (!.@glassDish[.@d] || .@glassOpen)
-			&& (!.@tideDish[.@d] || .@tideOpen) && (!.@soulDish[.@d] || .@soulOpen);
+			&& (!.@tideDish[.@d] || .@tideOpen) && (!.@soulDish[.@d] || .@soulOpen)
+			&& (!.@skyDish[.@d] || .@skyOpen);
 		.@count[.@d] = getarraysize(.@sc) - .@s;
 		.@s += .@count[.@d];
 		if (.@from[.@d] < getarraysize(.@price))

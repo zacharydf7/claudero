@@ -2029,6 +2029,8 @@
 	export_constant(SC_CAMP_PEARL);
 	export_constant(SC_CAMP_MARROW);
 	export_constant(SC_CAMP_LIGHT);
+	export_constant(SC_CAMP_GALE);
+	export_constant(SC_CAMP_CLOUD);
 
 /// Do not modify code below this, until the end of the API hook, since it will be automatically generated again
 /// @APIHOOK_START(EFST_CONST)
@@ -4085,6 +4087,8 @@
 	export_constant(UMOB_RESISTELE);
 	export_constant(UMOB_RESISTRATE);
 	export_constant(UMOB_HITELEMENT);
+	export_constant(UMOB_HPMARK);
+	export_constant(UMOB_DUELIST);
 
 	/* unit control - homunculus */
 	export_constant(UHOM_SIZE);

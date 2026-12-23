@@ -3198,6 +3198,73 @@ void mob_log_damage(mob_data* md, block_list* src, int64 damage, int64 damage_ta
 
 	md->dmglog.push_back( dmg );
 }
+
+/// The first living monster of a cell but the one that asks, for mob_slide.
+static int32 mob_slide_sub(block_list* bl, va_list ap)
+{
+	mob_data* md = va_arg(ap, mob_data*);
+	int32* found = va_arg(ap, int32*);
+
+	if (*found == 0 && bl != md && !status_isdead(*bl))
+		*found = bl->id;
+	return 0;
+}
+
+/// Sends a monster that lost its footing sliding straight away from the player who hit it: up to MOB_SLIDE cells, or to a
+/// wall or another monster. Then the OnNPCSlideEvent labels run for the player with @SlideGid (the monster), @SlideCells
+/// (how far it got) and @SlideInto (0 for nothing, -1 for a wall, or the other monster's GID).
+static TIMER_FUNC(mob_slide)
+{
+	mob_data* md = map_id2md(id);
+	map_session_data* sd = map_id2sd(static_cast<int32>(data));
+
+	if (md == nullptr || sd == nullptr || md->prev == nullptr || md->m != sd->m || status_isdead(*md))
+		return 0;
+
+	const uint8 dir = map_calc_dir(sd, md->x, md->y);
+	const int16 dx = dirx[dir], dy = diry[dir];
+	const int32 end = path_blownpos(md->m, md->x, md->y, dx, dy, MOB_SLIDE);
+	const int32 open = distance((end >> 16) - md->x, (end & 0xffff) - md->y);
+	int32 cells = 0, into = 0;
+
+	while (cells < open && into == 0) {
+		map_foreachincell(mob_slide_sub, md->m, md->x + dx * (cells + 1), md->y + dy * (cells + 1), BL_MOB, md, &into);
+		if (into == 0)
+			cells++;
+	}
+	if (into == 0 && open < MOB_SLIDE)
+		into = -1;
+	unit_blown(md, dx, dy, cells, BLOWN_NONE);
+	pc_setreg(sd, add_str("@SlideGid"), md->id);
+	pc_setreg(sd, add_str("@SlideCells"), cells);
+	pc_setreg(sd, add_str("@SlideInto"), into);
+	npc_script_event_now(*sd, NPCE_SLIDE);
+	return 0;
+}
+
+/// A monster with Footing (mob_db.yml) took damage: at half HP it slips, and the next hit by a player or something of
+/// theirs sends it sliding (mob_slide), once in its life. That waits for a timer, as the hit may still use the monster.
+static void mob_footing(mob_data& md, block_list* src)
+{
+	if (!md.db->footing || md.footing == 2 || src == nullptr || md.status.hp == 0)
+		return;
+
+	block_list* master = battle_get_master(src);
+
+	if (master == nullptr || master->type != BL_PC)
+		return;
+	if (md.footing == 0) {
+		if (md.status.hp > md.status.max_hp / 2)
+			return;
+		md.footing = 1;
+		clif_emotion(md, ET_SWEAT);
+		clif_specialeffect(&md, EF_FROSTDIVER2, AREA);
+		return;
+	}
+	md.footing = 2;
+	add_timer(gettick() + 1, mob_slide, md.id, master->id);
+}
+
 //Call when a mob has received damage.
 void mob_damage(mob_data *md, block_list *src, int32 damage)
 {
@@ -3207,6 +3274,7 @@ void mob_damage(mob_data *md, block_list *src, int32 damage)
 	}
 
 	mob_elite_damaged(*md);
+	mob_footing(*md, src);
 
 	if (battle_config.show_mob_info&3)
 		clif_name_area(md);
@@ -4171,20 +4239,20 @@ int32 mob_dead(mob_data *md, block_list *src, int32 type)
 				pc_setparam(sd, SP_KILLERRID, sd->id);
 				npc_event(sd,md->npc_event,0);
 				if( md->state.killevent )
-					npc_script_killevent( *sd ); // Custom
+					npc_script_event_now( *sd, NPCE_KILLNPC ); // Custom
 			} else if( first_sd != nullptr ) {
 				pc_setparam(first_sd, SP_KILLEDGID, md->id);
 				pc_setparam(first_sd, SP_KILLEDRID, md->mob_id);
 				pc_setparam(first_sd, SP_KILLERRID, sd?sd->id:0);
 				npc_event(first_sd,md->npc_event,0);
 				if( md->state.killevent )
-					npc_script_killevent( *first_sd ); // Custom
+					npc_script_event_now( *first_sd, NPCE_KILLNPC ); // Custom
 			} else
 				npc_event_do(md->npc_event);
 		} else if( first_sd != nullptr && !md->state.npc_killmonster ) {
 			pc_setparam(first_sd, SP_KILLEDGID, md->id);
 			pc_setparam(first_sd, SP_KILLEDRID, md->mob_id);
-			npc_script_killevent( *first_sd ); // Custom: at once, not queued
+			npc_script_event_now( *first_sd, NPCE_KILLNPC ); // Custom: at once, not queued
 		}
 	}
 
@@ -5544,6 +5612,8 @@ s_mob_db::s_mob_db()
 	this->option = {};
 	this->skill = {};
 	this->damagetaken = 100;
+	this->side = 0;
+	this->footing = false;
 	this->group_id = {};
 	this->title = {};
 }
@@ -5998,6 +6068,24 @@ uint64 MobDatabase::parseBodyNode(const ryml::NodeRef& node) {
 			return 0;
 
 		mob->damagetaken = damage;
+	}
+
+	if (this->nodeExists(node, "Side")) {
+		uint16 side;
+
+		if (!this->asUInt16(node, "Side", side))
+			return 0;
+
+		mob->side = static_cast<uint8>(side);
+	}
+
+	if (this->nodeExists(node, "Footing")) {
+		bool footing;
+
+		if (!this->asBool(node, "Footing", footing))
+			return 0;
+
+		mob->footing = footing;
 	}
 
 	if (this->nodeExists(node, "GroupId")) {
@@ -7962,6 +8050,7 @@ void do_init_mob(void){
 	add_timer_func_list(mob_respawn,"mob_respawn");
 	add_timer_func_list(mvptomb_delayspawn,"mvptomb_delayspawn");
 	add_timer_func_list(mob_attacked, "mob_attacked");
+	add_timer_func_list(mob_slide, "mob_slide");
 	add_timer_func_list(mob_norm_attacked, "mob_norm_attacked");
 	add_timer_interval(gettick()+MIN_MOBTHINKTIME,mob_ai_hard,0,0,MIN_MOBTHINKTIME);
 	add_timer_interval(gettick()+MIN_MOBTHINKTIME*10,mob_ai_lazy,0,0,MIN_MOBTHINKTIME*10);

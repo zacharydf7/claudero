@@ -44,7 +44,13 @@ come back after rebirth, and the other rewards last through job changes and rebi
 A second class at base level 99 and job level 50 can go straight on to its third class, or be reborn first. The Job
 Master starts a reborn character again as a High Novice at level 1, and it levels back to 99 through the transcendent
 classes. Classes with no transcendent class can't be reborn: Star Gladiators, Soul Linkers, Super Novices, Kagerous,
-Oboros, Rebellions and baby classes. A reborn character keeps these for good, including in its transcendent third class:
+Oboros, Rebellions and baby classes.
+
+**Decide before you take your third class.** Once you're a third class you can't be reborn anymore, and only a reborn
+character can take a fourth class at level 200. The Job Master warns you before you choose. Classes that can't be
+reborn, except baby classes, have their own way to a fourth class.
+
+A reborn character keeps these for good, including in its transcendent third class:
 
 - **100 more stat points** than a character that wasn't reborn. They come back after every stat reset.
 - **Max HP and SP +25%.**

@@ -125,6 +125,9 @@ OnInit:
 	setarray .Cost31584, 60536, 20;	// Captain Hark
 	setarray .Cost31590, 60541, 20;	// The Black Broker
 	setarray .Cost31596, 60543, 20;	// The False Chooser
+	// Skyfall (a5_isles and a5_coil): Skerry Wool, Storm Barley
+	setarray .Cost31609, 60558, 20;	// The Unmoored
+	setarray .Cost31616, 60560, 20;	// Hollowhorn
 	// a4_fild01: Cleaver Shard, Hallowed Earth, Lantern Wick
 	setarray .Cost31030, 60136, 15;	// Headless Rider
 	setarray .Cost31399, 60134, 10;	// Gallows Shroud

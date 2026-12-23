@@ -8008,6 +8008,21 @@ static bool battle_get_exception_ai( const block_list &src) {
 	return false;
 }
 
+/**
+ * Custom: the army a unit fights for, 0 for none: a monster's Side (mob_db.yml), or the one whose banner a player carries
+ * (the character variable ArmyBanner, npc/custom/cloudbreak_coil.txt).
+ */
+static int32 battle_side(const block_list& bl)
+{
+	static const int32 banner = add_str("ArmyBanner");
+
+	if (bl.type == BL_MOB)
+		return static_cast<const mob_data&>(bl).db->side;
+	if (bl.type == BL_PC)
+		return static_cast<int32>(pc_readglobalreg(static_cast<const map_session_data*>(&bl), banner));
+	return 0;
+}
+
 /*==========================================
  * Checks the state between two targets
  * (enemy, friend, party, guild, etc)
@@ -8023,6 +8038,9 @@ static bool battle_get_exception_ai( const block_list &src) {
  * Credits:
  *	Original coder unknown
  *	Rewritten by Skotlex
+ *
+ * Custom: the armies (battle_side) come first. Its own side neither fights a unit nor can be hit by it, and monsters of
+ * different sides are enemies. So do duels: a monster with a duelist and the other players leave each other alone.
 */
 int32 battle_check_target( const block_list* src, const block_list* target, int32 flag )
 {
@@ -8049,6 +8067,25 @@ int32 battle_check_target( const block_list* src, const block_list* target, int3
 	// Can't hit self and master, but can hit other slaves
 	if (flag&BCT_WOS && (src == target || s_bl == target))
 		return -1;
+
+	if (flag&BCT_ENEMY && s_bl != t_bl && target->type&BL_CHAR && (s_bl->type == BL_MOB || t_bl->type == BL_MOB)) {
+		const int32 side = battle_side(s_bl->type == BL_MOB ? *s_bl : *t_bl);
+
+		if (side != 0) {
+			const int32 other = battle_side(s_bl->type == BL_MOB ? *t_bl : *s_bl);
+
+			if (side == other)
+				return -1;
+			if (other != 0 && s_bl->type == t_bl->type)
+				return 1;
+		}
+		if (s_bl->type == BL_PC || t_bl->type == BL_PC) {
+			const uint32 duelist = reinterpret_cast<const mob_data*>(s_bl->type == BL_MOB ? s_bl : t_bl)->duelist;
+
+			if (duelist != 0 && duelist != static_cast<uint32>(s_bl->type == BL_PC ? s_bl->id : t_bl->id))
+				return -1;
+		}
+	}
 
 	if ( s_bl->type == BL_PC ) {
 		switch( t_bl->type ) {

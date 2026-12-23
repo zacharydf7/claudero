@@ -235,7 +235,7 @@ test("capsFor_ShouldUseTheHighestBandReached_WhenTheLevelIsBetweenBands", () => 
   assert.deepEqual(capsFor(1), of("act1"));
   assert.deepEqual(capsFor(BANDS[1].minLevel - 1), of("act1"));
   assert.deepEqual(capsFor(BANDS[1].minLevel), of("act2"));
-  assert.deepEqual(capsFor(200), of("soulfall"));
+  assert.deepEqual(capsFor(200), of("skyfall"));
 });
 
 test("capsYaml_ShouldMatchTheGamesFile_WhenGivenTheSavedCaps", () => {
@@ -1040,7 +1040,7 @@ test("materialRows_ShouldKeepEachSupplyWithinTheRule_WhenGivenTheSavedBenchmarks
 
 test("refineTimes_ShouldReachPlus15InAboutTenHoursAndPlus20InAboutThirtyMore_WhenGivenTheSavedBenchmarks", () => {
   const times = refineTimes(game, materialRows(game, readJson("./benchmarks.json")));
-  assert.equal(times.length, 8);
+  assert.equal(times.length, 10);
   for (const { band, to, median } of times) {
     const goal = to === 15 ? 10 : 30;
     assert.ok(median >= goal * 0.8 && median <= goal * 1.2, `${band} to +${to}: ${median} hours`);

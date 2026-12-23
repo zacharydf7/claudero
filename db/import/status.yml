@@ -268,6 +268,24 @@ Body:
       bonus bLongSPGainValue, .@sp;
       bonus bMagicHPGainValue, .@hp;
       bonus bMagicSPGainValue, .@sp;
+  # Skyfall's dishes (#236): the stew's footing and guard against Wind attacks, and the tart's cheaper skills and
+  # resistance to freezing.
+  - Status: Camp_Gale
+    Icon: EFST_RESIST_PROPERTY_WIND
+    Flags:
+      NoRemoveOnDead: true
+      NoDispell: true
+    Script: |
+      bonus bNoKnockback;
+      bonus2 bSubEle,Ele_Wind, getstatus(SC_CAMP_GALE, 1);
+  - Status: Camp_Cloud
+    Icon: EFST_SIROMA_ICE_TEA
+    Flags:
+      NoRemoveOnDead: true
+      NoDispell: true
+    Script: |
+      bonus bUseSPrate, -getstatus(SC_CAMP_CLOUD, 1);
+      bonus2 bResEff,Eff_Freeze, getstatus(SC_CAMP_CLOUD, 2) * 100;
   # Each Light only works in its own stance or Universe Stance, so it must not end them. db/re/status.yml marks its own
   # lists as incorrect: with them, Light of Moon ends the Lunar Stance that the moon kicks it strengthens need.
   - Status: Lightofmoon

@@ -20,9 +20,9 @@ Morocc do.
   from level 33 up also drop the plain one, from level 57 the Fine, from level 73 the Flawless and from level 87 the
   Divine, so an act's monsters drop its own stone and every earlier one. An hour of fighting gives a few of each. Once
   you've beaten the Valkyrie Queen at the end of Act 5, any monster can drop all five. The Refiners trade Shard Dust for
-  any of them too. Emberfall, Glassfall, Tidefall and Soulfall monsters also drop their area's own stone, for re-forging
-  gear and refining past +10: about one kill in 140, but 10% from mini-bosses and 40% from MVPs. The [Crafting
-  page](/crafting?tab=refining) shows how many to expect in each act and area.
+  any of them too. Emberfall, Glassfall, Tidefall, Soulfall and Skyfall monsters also drop their area's own stone, for
+  re-forging gear and refining past +10: about one kill in 140, but 10% from mini-bosses and 40% from MVPs. The
+  [Crafting page](/crafting?tab=refining) shows how many to expect in each act and area.
 - **Warding Seals:** about one kill in 1,600 in Acts 1 to 3, one in 800 in Act 4 and one in 450 in Act 5, rising to one
   in 280 in the third-class areas, but 2% from elites, 10% from mini-bosses and 40% from MVPs.
 - **Catalysts:** one for the monster's race and one for its element, each about one kill in 330. Elites drop each one 4%
@@ -73,7 +73,7 @@ Materials for class crafting, such as poison herbs, Elder Branches for runes and
 Brewing, Poisons, Runes, Elements, Cooking and Forging. There are three good ways to stock up:
 
 - **Rich spots:** on some maps, every monster can also drop a material from one particular trade. The chance runs from
-  8% in the Rotwood Den to 20% in Soulfall, and falls off as it does for other crafting materials when you're well above
+  8% in the Rotwood Den to 22% in Skyfall, and falls off as it does for other crafting materials when you're well above
   the monster's level. To find a spot, look up the material in the [item database](/database): its page names the maps.
 - **The materials crate:** tell the guide who takes you into your act's instance what you craft, or pick it on your
   character's page on this site. From then on, the chest of every act instance, Venture and Waystone run you clear also
@@ -148,7 +148,8 @@ its skill plays: Arm Cannon leaves burning ground, say, or every 4th Judex calls
   [Database](/database) names the monster. You can also buy them for 525 Marks, about 40 hours of hunting, in the Cash
   Shop or on the Uniques page.
 - **Fixed bonuses:** they have no rolled bonuses, so every copy starts out the same. Instead, the Artisan can [move a
-  bonus](/guide/crafting) from another piece of gear into them, and re-forge them into Glassfall, Tidefall and Soulfall.
+  bonus](/guide/crafting) from another piece of gear into them, and re-forge them into Glassfall, Tidefall, Soulfall and
+  Skyfall.
 - **+15 and +20:** refining one to +15 makes its effect stronger, as its description says. At +20 it can hold a second
   fused bonus.
 

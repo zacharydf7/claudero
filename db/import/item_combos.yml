@@ -1419,3 +1419,20 @@ Body:
       bonus bMaxHPrate,6;
       bonus2 bSubEle,Ele_Holy,10;
       bonus2 bAddRace,RC_Angel,12;
+  - Combos:
+      - Combo:
+          - Cloudmane_Cub_Card
+          - Skymare_Card
+          - Driftpetal_Moth_Card
+    Script: |
+      bonus bMaxHPrate,5;
+      bonus bNoKnockback;
+  - Combos:
+      - Combo:
+          - Skerry_Ogre_Card
+          - Boltfeather_Card
+          - Storm_Scrivener_Card
+    Script: |
+      bonus bMaxHPrate,5;
+      bonus2 bAddSize,Size_Large,10;
+      bonus2 bMagicAddSize,Size_Large,10;

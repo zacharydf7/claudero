@@ -4724,6 +4724,23 @@ OnHour:
 	recalculatestat;
 }''',
         exclusive=True),
+    # Skyfall's bosses, on Windscar Adrift and Cloudbreak Coil (npc/custom/act5.txt)
+    Unique(61585, 'Slipwind Greaves', 2403, 105, [], 'It never once touched the ground. You will, but later.', [
+        ('All stats +8, ATK +8%, MATK +8%', 'bonus bAllStats,8; bonus bAtkRate,8; bonus bMatkRate,8;'),
+        ('Nothing knocks you back', 'bonus bNoKnockback;'),
+        ('When you\'re hit, a 10% chance of movement speed +25% and FLEE +40 for 5 seconds',
+         'autobonus2 "{}",100,1,BF_WEAPON|BF_MAGIC|BF_MISC,EVENT;'),
+    ], step='for 8 seconds',
+        event='''bonus_script "{ bonus bSpeedRate,25; bonus bFlee,40; }", 5 + 3 * callfunc("F_UniqueStep", 61585), 1|8|1024, 1;
+specialeffect2 EF_INCAGILITY;''', exclusive=True),
+    Unique(61586, "Hollowhorn's Answer", 2503, 105, [], 'Everybody asked him the same question. He gave them all this.', [
+        ('All stats +8, ATK +8%, MATK +8%', 'bonus bAllStats,8; bonus bAtkRate,8; bonus bMatkRate,8;'),
+        ('When you\'re hit, a 10% chance to take 30% less damage from bosses for 5 seconds',
+         'autobonus2 "{}",100,1,BF_WEAPON|BF_MAGIC|BF_MISC,EVENT;'),
+        ('Max HP +10%', 'bonus bMaxHPrate,10;'),
+    ], step='for 8 seconds',
+        event='''bonus_script "{ bonus2 bSubClass,Class_Boss,30; }", 5 + 3 * callfunc("F_UniqueStep", 61586), 1|8|1024, 1;
+specialeffect2 EF_GUARD;''', exclusive=True),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),

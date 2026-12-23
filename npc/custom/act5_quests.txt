@@ -22,6 +22,28 @@ a5_camp,97,168,4	script	Skyward Seer#a5	4_F_HUGRANMA,{
 			close;
 		}
 	}
+	// An Empty Chair (windscar_adrift.txt), Skyfall's story, starts here.
+	if (checkquest(90404) == 2 && checkquest(95009) == -1 && BaseLevel >= 160) {
+		mes "I didn't see this coming. I want you to know how strange that is. Fifty years, and I've never once had to " +
+			"say it.";
+		next;
+		mes "[Skyward Seer]";
+		mes "Skyreach is coming apart. The heights and the ridge went up in the night, the way a boat goes when " +
+			"somebody lets go of the rope. And there's a raven up there in a hat, asking for whoever beat the Queen.";
+		mes "The way up is ^0000FFon Windscar Heights, southwest of the waypoint^000000. He sits by the waypoint, on the " +
+			"middle island.";
+		mes "^777777(" + callfunc("F_PowerLine", 160, 164) + ")^000000";
+		next;
+		if (select("I'll go and talk to him:Not now") == 1) {
+			setquest 95009;
+			mes "[Skyward Seer]";
+			mes "Ask him who did it. And watch his face when he answers.";
+			close;
+		}
+		mes "[Skyward Seer]";
+		mes "It isn't going anywhere. Well. It is. But slowly.";
+		next;
+	}
 	// The first quest this character hasn't finished. The script engine evaluates both sides of &&, so the index is
 	// checked on its own.
 	for (.@next = 0; .@next < getarraysize(.@quests); .@next++)
@@ -162,7 +184,8 @@ OnInit:
 		"(checkquest(90404) == 1 && checkquest(90404, HUNTING) == 2)";
 	questinfo QTYPE_QUEST, QMARK_YELLOW,
 		"checkquest(90401) == -1 || (checkquest(90401) == 2 && checkquest(90402) == -1) || " +
-		"(checkquest(90402) == 2 && checkquest(90403) == -1) || (checkquest(90403) == 2 && checkquest(90404) == -1)";
+		"(checkquest(90402) == 2 && checkquest(90403) == -1) || (checkquest(90403) == 2 && checkquest(90404) == -1) || " +
+		"(checkquest(90404) == 2 && checkquest(95009) == -1 && BaseLevel >= 160)";
 	end;
 }
 

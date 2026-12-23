@@ -1492,3 +1492,29 @@ Body:
     Sprite: DRYAD
   - Mob: GDN_OVERFED_CRYSTAL
     Sprite: GOLEM
+  - Mob: A5_CLOUDMANE_CUB
+    Sprite: HILLSRION
+  - Mob: A5_DRIFTPETAL_MOTH
+    Sprite: MD_PAPILA
+  - Mob: A5_UPDRAFT_HERON
+    Sprite: EP20_ICEWIND2
+  - Mob: A5_SKYMARE
+    Sprite: FANTASTIC_B_UNICORN
+  - Mob: A5_BRINKHORN_RAM
+    Sprite: EP18_GREY_GOAT
+  - Mob: A5_THE_UNMOORED
+    Sprite: MD_PRI_DRAGON_1
+  - Mob: A5_BOLTFEATHER
+    Sprite: VEDR
+  - Mob: A5_SKERRY_OGRE
+    Sprite: BUNGISNGIS
+  - Mob: A5_STORM_SCRIVENER
+    Sprite: EP18_MD_SCHULANG
+  - Mob: A5_SCREEBORER
+    Sprite: EP21_ROCKSTRIKER
+  - Mob: A5_BOLTSTONE_BRUTE
+    Sprite: SPIRIT_G_LAND_L
+  - Mob: A5_RIVEN_JOTUN
+    Sprite: MM_M_GIGAN1
+  - Mob: A5_HOLLOWHORN
+    Sprite: DUNEYRR

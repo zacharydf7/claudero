@@ -7449,6 +7449,85 @@
        "bits": true
       }
      ]
+    },
+    {
+     "id": 95009,
+     "title": "An Empty Chair: Cut From Above",
+     "kind": "side",
+     "daily": false,
+     "giver": "Skyward Seer",
+     "place": "Skyreach",
+     "area": "Windscar Adrift",
+     "description": "Something cut Skyreach's islands loose. Thought, a raven in a hat, waits by the waypoint on Windscar Adrift's middle island. Look at the four mooring rings on the outer islands: the southwest, far west and northwest rounds and the eastern crescent. Then tell Thought who did it. Your mini-map marks the rings you haven't seen, and once you've seen all four, your quest log keeps what you found.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A5Rings",
+       "count": 4,
+       "label": "rings",
+       "bits": true
+      }
+     ]
+    },
+    {
+     "id": 95010,
+     "title": "An Empty Chair: Whose Side of the Door",
+     "kind": "side",
+     "daily": false,
+     "giver": "Thought",
+     "place": "Windscar Adrift",
+     "area": "Cloudbreak Coil",
+     "description": "Two captains are fighting over the door to the Allfather's Vault. Bergthora of the giants wants it sealed for good, and Captain Sunniva of the wardens wants it guarded until its owner comes back. Both are by the parley stone on Cloudbreak Coil. Take one side's banner from the stone, have its captain blow the horn, and walk beside its standard until it gets through. The side you choose will remember it.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A5March",
+       "count": 1,
+       "label": "march",
+       "bits": true
+      },
+      {
+       "var": "A5March",
+       "count": 1,
+       "label": "march",
+       "bits": true
+      }
+     ]
+    },
+    {
+     "id": 95011,
+     "title": "Letters to the Cut-Off",
+     "kind": "side",
+     "daily": false,
+     "giver": "Sigga",
+     "place": "Windscar Adrift",
+     "area": "Windscar Adrift",
+     "description": "Sigga, the scout on Windscar Adrift's rest island, has letters for five people who were cut off when the islands broke loose: Haldor, Signe, Solvi, Ketil and Runa. Each of them gives you a reply for one of the others. When all five have had a letter and a reply, go back to Sigga. Your mini-map marks everybody you have something for.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A5Letters",
+       "count": 10,
+       "label": "letters",
+       "bits": true
+      }
+     ]
+    },
+    {
+     "id": 95012,
+     "title": "Truce Supper",
+     "kind": "side",
+     "daily": false,
+     "giver": "Gudny's Pot",
+     "place": "Cloudbreak Coil",
+     "area": "Cloudbreak Coil",
+     "description": "Gudny cooks for both armies on Cloudbreak Coil, at the pot on the round island. Bring her 8 Ogre Salt from the giants' side and 8 Storm Barley from the wardens'. You can't take anything from the army whose banner you carry. Then take a bowl each to Bergthora and Captain Sunniva by the parley stone. What's in your storage counts too.",
+     "targets": [],
+     "items": [],
+     "counters": []
     }
    ],
    "respawns": [
@@ -7720,6 +7799,26 @@
      "minutes": [
       5,
       7
+     ]
+    },
+    {
+     "map": "a5_isles",
+     "place": "Windscar Adrift",
+     "mob": 31609,
+     "amount": 1,
+     "minutes": [
+      20,
+      25
+     ]
+    },
+    {
+     "map": "a5_coil",
+     "place": "Cloudbreak Coil",
+     "mob": 31616,
+     "amount": 1,
+     "minutes": [
+      20,
+      25
      ]
     }
    ]

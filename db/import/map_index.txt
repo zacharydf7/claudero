@@ -417,3 +417,5 @@ a4_crypt01
 a4_crypt02
 a4_ring
 garden
+a5_isles
+a5_coil

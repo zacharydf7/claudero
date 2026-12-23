@@ -697,6 +697,15 @@ Body:
     Title: The Valkyrie's Feathers
   - Id: 95008
     Title: The Allfather's Questions
+  # An Empty Chair and Skyfall's side quests (npc/custom/windscar_adrift.txt and cloudbreak_coil.txt)
+  - Id: 95009
+    Title: "An Empty Chair: Cut From Above"
+  - Id: 95010
+    Title: "An Empty Chair: Whose Side of the Door"
+  - Id: 95011
+    Title: Letters to the Cut-Off
+  - Id: 95012
+    Title: Truce Supper
   - Id: 90101
     Title: The Embalmer
     Targets:
@@ -952,3 +961,7 @@ Body:
     Title: "Notes: The Glass Panes"
   - Id: 97011
     Title: "Roll Call: The Stones"
+  - Id: 97012
+    Title: "Where Next: Skyfall"
+  - Id: 97013
+    Title: "Cut From Above: The Rings"

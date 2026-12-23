@@ -1,0 +1,706 @@
+//===== Cloudbreak Coil ======================================
+//= Skyfall's second map (a5_coil, act5.txt, #236): the pass below the Allfather's Vault, where the giants and the
+//= Valkyrie Queen's old wardens fight over the door. Monsters of the two armies (Side in db/import/mob_db.yml, 1 the
+//= giants and 2 the wardens) attack each other and stop at half HP. The parley stone hands out banners (ArmyBanner, the
+//= same numbers), and the engine keeps an army and whoever carries its banner from hurting each other. Each army's
+//= column can be marched along the pass (LongMarch), and Hollowhorn takes on one challenger at a time (DuelStone).
+//============================================================
+
+//===== The winds ============================================
+// They carry players over the gaps between the pass's three pieces. Landing does nothing here: that's Windscar
+// Adrift's.
+-	script	CoilWind	-1,{
+	dispbottom "The wind crosses the gap here. Step in to go.", 0x99DDFF;
+	end;
+
+OnTouch:
+	.@k = atoi(replacestr(strnpcinfo(2), "cw", ""));
+	unitslide getcharid(3), .ToX[.@k], .ToY[.@k];
+	end;
+
+OnInit:
+	setarray .ToX, 114, 128, 143, 141;
+	setarray .ToY, 158, 103, 120, 172;
+	end;
+}
+a5_coil,132,172,4	duplicate(CoilWind)	Crosswind#cw0	4_ENERGY_WHITE,1,1
+a5_coil,149,108,4	duplicate(CoilWind)	Crosswind#cw1	4_ENERGY_WHITE,1,1
+a5_coil,120,103,4	duplicate(CoilWind)	Crosswind#cw2	4_ENERGY_WHITE,1,1
+a5_coil,123,160,4	duplicate(CoilWind)	Crosswind#cw3	4_ENERGY_WHITE,1,1
+
+//===== Banners ==============================================
+-	script	CoilArmies	-1,{
+OnInit:
+	setarray $@Army$[1], "giants", "wardens";
+	setarray $@ArmyMobs_1, 31611, 31613, 31615;	// Skerry Ogre, Screeborer, Riven Jotun
+	setarray $@ArmyMobs_2, 31610, 31612, 31614;	// Boltfeather, Storm Scrivener, Boltstone Brute
+	setarray $@ArmyGoods[1], 6, 3;	// the crafting trade (trades.txt) each army's goods are: Forging and Runes
+	$@ArmyGoodsRate = 25;	// percent of kills
+	end;
+}
+
+// F_CoilKill (a kill hook, killhook.txt): the army whose banner you don't carry drops its war goods for you.
+function	script	F_CoilKill	{
+	if (strcharinfo(3) != "a5_coil" || !getarg(1))
+		return;
+	.@army = 1 + (inarray($@ArmyMobs_2, getarg(0)) >= 0);
+	if (inarray(getd("$@ArmyMobs_" + .@army), getarg(0)) < 0)
+		return;
+	copyarray .@aids, getarg(4), getarg(5);
+	for (.@i = 0; .@i < callfunc("F_LootRollers", getarg(5)); .@i++) {
+		attachrid .@aids[.@i];
+		if (ArmyBanner && ArmyBanner != .@army && rand(100) < $@ArmyGoodsRate)
+			makeitem callfunc("F_TradePick", $@ArmyGoods[.@army]), 1, "this", getarg(1), getarg(2), true, getcharid(0),
+				$@ArmyGoodsRate * 100;
+	}
+	return;
+}
+
+a5_coil,121,299,4	script	Parley Stone#cc	4_4JOB_SEALSTONE,{
+	mes "[Parley Stone]";
+	mes "Two banners lean on it, one for each side. Nobody fights within sight of the stone.";
+	mes ArmyBanner ? "You're carrying the ^0000FF" + $@Army$[ArmyBanner] + "'^000000 banner."
+		: "You aren't carrying either of them.";
+	next;
+	mes "[Parley Stone]";
+	mes "The army whose banner you carry leaves you alone and fights beside you, and you can't hurt it. The other " +
+		"one drops its war goods for you: ^0000FFthe giants' are metal and stone for forging, and the wardens' are " +
+		"what runes are made of^000000. Without a banner you can fight both, for what they'd drop anywhere.";
+	next;
+	.@pick = select("Take the giants' banner:Take the wardens' banner:Carry no banner:Leave");
+	if (.@pick == 4)
+		close;
+	ArmyBanner = .@pick % 3;
+	mes "[Parley Stone]";
+	mes ArmyBanner ? "You take the " + $@Army$[ArmyBanner] + "' banner. You can only change it here."
+		: "You leave both banners where they are.";
+	questinfo_refresh;
+	close;
+
+OnInit:
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "(checkquest(95010) == 1 && !A5March && !ArmyBanner)";
+	end;
+}
+
+//===== The Long March =======================================
+// Either army's column, blown up by a player who carries its banner (F_MarchCall), walks the pass from one end to the
+// other along $@MarchX and $@MarchY: the giants' from the maze, the wardens' from the far end. The bearer walks a point
+// at a time, and stops while an enemy is within 8 cells or nobody with its banner is within .Near. The other army
+// springs an ambush at each point in .Ambush. A bearer at half its HP has fallen, since that's as far as the other army
+// can bring it down.
+-	script	LongMarch	-1,{
+OnInit:
+	.Map$ = "a5_coil";
+	setarray $@MarchX, 58, 66, 77, 86, 94, 106, 114, 117, 119, 119, 119, 119, 119, 115, 104, 92, 85, 83, 78, 75, 72, 72,
+		72, 72, 72, 80, 92, 104, 113, 125, 137, 149, 158, 169, 176, 177, 178, 177, 177, 171, 159, 147, 132;
+	setarray $@MarchY, 312, 322, 325, 326, 327, 324, 312, 300, 293, 281, 269, 257, 248, 236, 224, 212, 205, 193, 181,
+		169, 160, 148, 136, 124, 115, 104, 92, 87, 83, 83, 83, 81, 82, 94, 106, 118, 125, 137, 149, 161, 169, 172, 172;
+	setarray .Ambush, 8, 16, 24, 32;
+	setarray .Bearer$[1], "Giants' Standard", "Wardens' Standard";
+	setarray .Front[1], 31611, 31610;	// who carries the standard, marches with it and springs the other's ambushes
+	setarray .Heavy[1], 31615, 31614;	// one with every ambush
+	setarray .Color[1], 0xFFB366, 0x99CCFF;
+	.Soldiers = 6;
+	.Raiders = 4;
+	.BearerHp = 1600000;
+	.Near = 14;
+	.Minutes = 15;
+	.Every = 40;
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	if (.Side)
+		callsub S_March;
+	end;
+
+// OnCalled: $@MarchCalled's column sets out.
+OnCalled:
+	.Side = $@MarchCalled;
+	.At = .Side == 1 ? 0 : getarraysize($@MarchX) - 1;
+	.Until = gettimetick(2) + .Minutes * 60;
+	$@MarchNext = gettimetick(2) + .Every * 60;
+	.Sprung = -1;
+	deletearray .Troop;
+	monster .Map$, $@MarchX[.At], $@MarchY[.At], .Bearer$[.Side], .Front[.Side], 1;
+	.Bearer = $@mobid[0];
+	setunitdata .Bearer, UMOB_MAXHP, .BearerHp;
+	setunitdata .Bearer, UMOB_HP, .BearerHp;
+	setunitdata .Bearer, UMOB_MODE, MD_CANMOVE | MD_NORANDOMWALK;
+	callsub S_Join, .Bearer, 0;
+	areamonster .Map$, $@MarchX[.At] - 3, $@MarchY[.At] - 3, $@MarchX[.At] + 3, $@MarchY[.At] + 3, "--ja--",
+		.Front[.Side], .Soldiers;
+	for (.@i = 0; .@i < .Soldiers; .@i++) {
+		callsub S_Join, $@mobid[.@i], 0;
+		setunitdata $@mobid[.@i], UMOB_MASTERAID, .Bearer;
+	}
+	mapannounce .Map$, "A horn! The " + $@Army$[.Side] + "' column is forming up at the " + (.Side == 1 ? "maze" :
+		"far end of the pass") + ". It moves when somebody with their banner walks beside it.", bc_map, .Color[.Side];
+	end;
+
+// S_Join <monster>, <exp rate>: it belongs to the march, and goes when the march is over.
+S_Join:
+	.Troop[getarraysize(.Troop)] = getarg(0);
+	setunitdata getarg(0), UMOB_EXPRATE, getarg(1);
+	setunitdata getarg(0), UMOB_DROPRATE, getarg(1);
+	return;
+
+S_March:
+	if (!unitexists(.Bearer) || gettimetick(2) >= .Until) {
+		callsub S_End, false;
+		return;
+	}
+	getunitdata .Bearer, .@bearer;
+	.@x = .@bearer[UMOB_X];
+	.@y = .@bearer[UMOB_Y];
+	if (.@bearer[UMOB_HP] * 2 <= .@bearer[UMOB_MAXHP]) {
+		callsub S_End, false;
+		return;
+	}
+	viewpointmap .Map$, 1, .@x, .@y, 43, .Color[.Side];
+	if (distance(.@x, .@y, $@MarchX[.At], $@MarchY[.At]) <= 2) {
+		if (.At == (.Side == 1 ? getarraysize($@MarchX) - 1 : 0)) {
+			callsub S_End, true;
+			return;
+		}
+		if (.At != .Sprung && inarray(.Ambush, .At) >= 0) {
+			.Sprung = .At;
+			callsub S_Ambush, .@x, .@y;
+			return;
+		}
+		.At += .Side == 1 ? 1 : -1;
+		.@turns = true;
+	}
+	if (callsub(S_Blocked, .@x, .@y)) {
+		unitstopwalk .Bearer, USW_FORCE_STOP;
+		return;
+	}
+	// An order that couldn't be followed still counts as one, and the next is refused, so it's taken back first.
+	.@stood = .@x == .X && .@y == .Y;
+	.X = .@x;
+	.Y = .@y;
+	if (!.@turns && !.@stood)
+		return;
+	unitstopwalk .Bearer, USW_FORCE_STOP;
+	unitwalk .Bearer, $@MarchX[.At], $@MarchY[.At];
+	return;
+
+// S_Blocked <x>, <y>: whether the bearer waits there, for an enemy near it or for company.
+S_Blocked:
+	.@n = getareaunits(BL_MOB, .Map$, getarg(0) - 8, getarg(1) - 8, getarg(0) + 8, getarg(1) + 8, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_HP] > 0 && inarray(getd("$@ArmyMobs_" + (3 - .Side)), .@mob[UMOB_MOBID]) >= 0)
+			return true;
+	}
+	.@n = getareaunits(BL_PC, .Map$, getarg(0) - .Near, getarg(1) - .Near, getarg(0) + .Near, getarg(1) + .Near,
+		.@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		attachrid .@aids[.@i];
+		.@with = ArmyBanner == .Side && !isdead();
+		detachrid;
+		if (.@with)
+			return false;
+	}
+	return true;
+
+// S_Ambush <x>, <y>: the other army's soldiers come out around the column, and go for the bearer.
+S_Ambush:
+	.@foe = 3 - .Side;
+	mapannounce .Map$, "Ambush! The " + $@Army$[.@foe] + " are on the column. Keep them off the standard!", bc_map,
+		.Color[.Side];
+	areamonster .Map$, getarg(0) - 6, getarg(1) - 6, getarg(0) + 6, getarg(1) + 6, "--ja--", .Front[.@foe], .Raiders;
+	copyarray .@gids, $@mobid, .Raiders;
+	areamonster .Map$, getarg(0) - 6, getarg(1) - 6, getarg(0) + 6, getarg(1) + 6, "--ja--", .Heavy[.@foe], 1;
+	.@gids[.Raiders] = $@mobid[0];
+	for (.@i = 0; .@i <= .Raiders; .@i++) {
+		callsub S_Join, .@gids[.@i], 50;
+		unitattack .@gids[.@i], .Bearer;
+	}
+	return;
+
+// S_End <arrived>: everybody there with the column's banner has pay coming (F_MarchPay), half if the standard fell.
+S_End:
+	.@side = .Side;
+	.Side = 0;
+	viewpointmap .Map$, 2, 0, 0, 43, 0;
+	for (.@i = 0; .@i < getarraysize(.Troop); .@i++)
+		if (unitexists(.Troop[.@i]))
+			removemonster .Troop[.@i];
+	mapannounce .Map$, getarg(0) ? "The " + $@Army$[.@side] + "' standard is through! Their captain, by the parley " +
+		"stone, has your pay." : "The " + $@Army$[.@side] + "' standard is down. The march is over, but their " +
+		"captain still pays for the try.", bc_map, .Color[.@side];
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		attachrid .@aids[.@i];
+		if (ArmyBanner == .@side) {
+			MarchPay = max(1 + getarg(0), 0 + MarchPay);
+			MarchFor = .@side;
+			if (getarg(0) && checkquest(95010) == 1)
+				A5March = .@side;
+			questinfo_refresh;
+		}
+		detachrid;
+	}
+	return;
+}
+
+// F_MarchCall <army>: its captain has the attached player blow the horn.
+function	script	F_MarchCall	{
+	if (ArmyBanner != getarg(0)) {
+		mes "Not without our banner. Take it from the stone, and then we'll talk about horns.";
+		return;
+	}
+	if (getvariableofnpc(.Side, "LongMarch")) {
+		mes "There's a column out there already. Your mini-map has it.";
+		return;
+	}
+	.@wait = $@MarchNext - gettimetick(2);
+	if (.@wait > 0) {
+		mes "They only just got their boots off. Give it " + (.@wait / 60 + 1) + " more minute" + (.@wait < 60 ? "" :
+			"s") + ".";
+		return;
+	}
+	mes "Walk beside the standard and it moves. It stops when there's fighting near it, or when you wander off. " +
+		"The other side will be waiting for you in ^0000FFfour places^000000. If the standard goes down, it's over.";
+	next;
+	if (select("Blow the horn:Not yet") == 2)
+		return;
+	if (getvariableofnpc(.Side, "LongMarch"))
+		return;
+	$@MarchCalled = getarg(0);
+	donpcevent "LongMarch::OnCalled";
+	soundeffectall "horn.wav", 0, "a5_coil";
+	return;
+}
+
+// F_MarchPay "<captain>": the attached player's pay for a march: a pick of three if the standard got through, or half a
+// crate of the army's goods. The crate is rolled once (@MarchItem), so coming back with more room finds the same one.
+function	script	F_MarchPay	{
+	mes "[" + getarg(0) + "]";
+	if (MarchPay == 2) {
+		mes "Straight through the lot of them! Take your pick.";
+		next;
+		.@pick = select("A Skyfall Tempering Stone:A crate of our goods:Two Warding Seals:Later");
+		if (.@pick == 4)
+			return;
+		mes "[" + getarg(0) + "]";
+	} else {
+		mes "It didn't get there. But you tried, and that's worth half a crate.";
+		.@pick = 2;
+	}
+	if (.@pick != 2) {
+		.@item = .@pick == 1 ? 60556 : 60056;	// Skyfall Tempering Stone, Warding Seal
+		.@count = .@pick == 1 ? 1 : 2;
+		if (!checkweight(.@item, .@count)) {
+			mes "You can't carry it. Come back when you can.";
+			return;
+		}
+		MarchPay = 0;
+		getitem .@item, .@count;
+		return;
+	}
+	.@crate = MarchPay * 10 + MarchFor;
+	if (@MarchRolled != .@crate) {
+		@MarchRolled = .@crate;
+		callfunc "F_CrateRoll", $@ArmyGoods[MarchFor], 15 * MarchPay, @MarchItem, @MarchMany;
+	}
+	if (!checkweight2(@MarchItem, @MarchMany)) {
+		mes "You can't carry it. Come back when you can.";
+		return;
+	}
+	MarchPay = @MarchRolled = 0;
+	for (.@i = 0; .@i < getarraysize(@MarchItem); .@i++)
+		getitem @MarchItem[.@i], @MarchMany[.@i];
+	return;
+}
+
+//===== The captains =========================================
+// Bergthora and Sunniva, one on either side of the parley stone. Whose Side of the Door (95010) is the second part of
+// An Empty Chair (windscar_adrift.txt): bring one of their marches through (A5March), and A5Side keeps whose. Truce
+// Supper (95012) ends with both of them (A5Stew: 1 there's stew, 2 and 4 for each captain who has had a bowl).
+a5_coil,119,296,6	script	Bergthora#cc	4_GIGANTES_SMALL,{
+	callfunc "F_Captain", 1;
+	end;
+
+OnInit:
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(95010) == 1 && A5March == 1";
+	questinfo QTYPE_CLICKME, QMARK_PURPLE,
+		"(checkquest(95010) == 1 && !A5March && ArmyBanner != 2) || (checkquest(95012) == 1 && A5Stew & 1 && " +
+		"!(A5Stew & 2)) || (MarchPay && MarchFor == 1)";
+	end;
+}
+a5_coil,121,302,4	script	Captain Sunniva#cc	4_F_VALKYRIE2,{
+	callfunc "F_Captain", 2;
+	end;
+
+OnInit:
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(95010) == 1 && A5March == 2";
+	questinfo QTYPE_CLICKME, QMARK_PURPLE,
+		"(checkquest(95010) == 1 && !A5March && ArmyBanner != 1) || (checkquest(95012) == 1 && A5Stew & 1 && " +
+		"!(A5Stew & 4)) || (MarchPay && MarchFor == 2)";
+	end;
+}
+
+// F_Captain <army>: talking to its captain.
+function	script	F_Captain	{
+	.@army = getarg(0);
+	.@name$ = .@army == 1 ? "Bergthora" : "Captain Sunniva";
+	if (MarchPay && MarchFor == .@army) {
+		callfunc "F_MarchPay", .@name$;
+		close;
+	}
+	mes "[" + .@name$ + "]";
+	if (checkquest(95012) == 1 && A5Stew & 1 && !(A5Stew & 1 << .@army)) {
+		callfunc "F_Supper", .@army, .@name$;
+		close;
+	}
+	if (checkquest(95010) == 1 && A5March == .@army) {
+		mes .@army == 1 ? "All the way through, and nobody sat down once. My mother would have liked you."
+			: "In step, the whole way. I haven't seen that since She fell.";
+		next;
+		mes "[" + .@name$ + "]";
+		mes .@army == 1 ? "So. You're with the ones who want the door shut. When you get to the top, and something's " +
+			"sitting where nothing should, blow the horn. ^0000FFWe'll come and hold the walls.^000000" : "Then you " +
+			"stand with the ones who guard the door. When you get to the top, and something is sitting in His chair, " +
+			"blow the horn. ^0000FFWe'll come and pin it down.^000000";
+		next;
+		if (!callfunc("F_ChairReward", .@name$))
+			close;
+		A5Side = .@army;
+		completequest 95010;
+		mes "[" + .@name$ + "]";
+		mes "The road up to Rimeholt is behind the duelist's ring. It's iced over so hard that not even we can shift " +
+			"it yet.";
+		close;
+	}
+	if (checkquest(95010) == 1 && !A5March) {
+		mes .@army == 1 ? "There's a door up there that ought to be shut. We shut it once. Seals and all. Then you " +
+			"lot came up the mountain and somebody opened it, and now there's a voice coming out." : "There is a " +
+			"door up there, and He is behind it. Or He will be, when He comes back. Somebody has to be standing at " +
+			"it when He does.";
+		next;
+		mes "[" + .@name$ + "]";
+		mes .@army == 1 ? "I want it closed for good. Nobody in, nobody out. ^0000FFSide with us and we'll hold the " +
+			"walls for you at the end, and I'll see to it that your gear's re-forged for less.^000000" : "I want it " +
+			"guarded until He returns. ^0000FFSide with us and we'll pin down whatever's in there for you at the " +
+			"end, and somebody will be watching over you up here from then on.^000000";
+		mes "Take our banner from the stone, blow the horn, and bring one march through. That's how you say it out " +
+			"loud. ^777777(You can only side with one of them. What they promise you comes with the rest of the " +
+			"story, in a later update.)^000000";
+		next;
+	} else {
+		mes .@army == 1 ? "Mind your head. No, wait, you're fine." : "State your business. Briefly, there's a war on.";
+		next;
+	}
+	.@pick = select("I want to blow the horn:What are you fighting over?:Leave");
+	if (.@pick == 3)
+		close;
+	mes "[" + .@name$ + "]";
+	if (.@pick == 1) {
+		callfunc "F_MarchCall", .@army;
+		close;
+	}
+	mes .@army == 1 ? "The door. It's always been the door. They think somebody's coming home. I say if he wanted to " +
+		"come home, he knew the way." : "They want to brick Him out of His own hall. We had orders to guard it, and " +
+		"nobody has told us to stop.";
+	mes .@army == 1 ? "And there's Hollowhorn, in the ring at the back. Best sword either of us ever had. Fought for " +
+		"both. Got thrown out by both. He only fights one at a time, mind." : "Hollowhorn? In the ring at the back. " +
+		"He taught half of us, and half of them. He takes ^0000FFone challenger at a time^000000, and he'll salute " +
+		"you between rounds. Salute back.";
+	close;
+}
+
+// F_Supper <army>, "<captain>": a bowl of Truce Supper for the captain. The second one ends the quest.
+function	script	F_Supper	{
+	.@bit = 1 << getarg(0);
+	.@last = A5Stew + .@bit == 7;
+	mes getarg(0) == 1 ? "Is that salt? Real salt? Who made this? ...No. They never. ^777777She eats all of it.^000000"
+		: "Barley, from my own stores. I'd report it stolen if it weren't so good. Whose salt is this? ...I see.";
+	next;
+	if (.@last)
+		callfunc "F_SideDone", 95012, "#SkyLegacy", 2, 200, "Truce Supper";
+	A5Stew |= .@bit;
+	mes "[" + getarg(1) + "]";
+	if (!.@last) {
+		mes "Has the other one had any? Take " + (getarg(0) == 1 ? "her" : "Bergthora") + " some before it's cold. " +
+			"I'm not saying it's from me.";
+		questinfo_refresh;
+		return;
+	}
+	mes "Well. That's the first thing we've agreed on in a hundred years. We'll be back to it in the morning, of " +
+		"course.";
+	callfunc "F_SkySidePay";
+	return;
+}
+
+//===== Truce Supper =========================================
+a5_coil,134,124,4	script	Gudny's Pot#cc	4_COOK,{
+	mes "[Gudny]";
+	switch (checkquest(95012)) {
+	case -1:
+		mes "I cook for the giants. I also cook for the wardens. They don't know, so keep it down.";
+		mes "A hundred years I've sent up two dinners. Tonight they're getting the same one. I want ^0000FF8 Ogre " +
+			"Salt^000000 from the giants' side and ^0000FF8 Storm Barley^000000 from the wardens'.";
+		mes "^777777(" + callfunc("F_PowerLine", 165, 169) + " You can't take anything from the army whose banner " +
+			"you carry.)^000000";
+		next;
+		if (select("I'll get them:Not now") == 2)
+			close;
+		setquest 95012;
+		A5Stew = 0;
+		mes "[Gudny]";
+		mes "Good. Salt doesn't keep a grudge. That's why I like it.";
+		close;
+	case 2:
+		mes "They both sent the bowls back clean. Neither of them said a word about it. That's how you know.";
+		close;
+	}
+	if (A5Stew) {
+		mes "Go on, while it's hot! ^0000FFOne bowl each^000000, by the parley stone. Bergthora will say it's too " +
+			"salty. She's lying.";
+		close;
+	}
+	if (callfunc("F_Have", 60559) < 8 || callfunc("F_Have", 60560) < 8) {
+		mes "Salt from the giants, barley from the wardens, 8 of each. You've got " + callfunc("F_Have", 60559) + " " +
+			"and " + callfunc("F_Have", 60560) + ".";
+		close;
+	}
+	callfunc "F_Take", 60559, 8;	// Ogre Salt
+	callfunc "F_Take", 60560, 8;	// Storm Barley
+	A5Stew = 1;
+	questinfo_refresh;
+	mes "In it goes. Stir. No, the other way. There.";
+	mes "Two bowls. ^0000FFOne for Bergthora and one for Captain Sunniva^000000. They're ten steps apart, and " +
+		"they've never once eaten together.";
+	close;
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90404) == 2 && checkquest(95012) == -1 && BaseLevel >= 160";
+	questinfo QTYPE_CLICKME, QMARK_PURPLE,
+		"checkquest(95012) == 1 && !A5Stew && countitem(60559) >= 8 && countitem(60560) >= 8";
+	end;
+}
+
+//===== Hollowhorn ===========================================
+// He waits in his ring, out of reach, until somebody strikes the stone. Then only they can fight him (UMOB_DUELIST), in
+// three rounds that end at .Mark percent of his HP but not before .RoundFor milliseconds (UMOB_HPMARK), with a salute
+// of .SaluteFor between them. Every .StanceEvery he takes a stance, shown before he strikes:
+//   1 high: he steps up and knocks the player back, unless they're right beside him, and then he stumbles
+//   2 low: he sweeps everything within 3 cells
+//   3 guard: for 3 seconds he gives back 30% of what he takes from the front
+// Leaving the ring for .OutFor, or dying, ends it, and the stone works again .Again seconds later.
+a5_coil,252,272,4	script	Duel Stone#cc	2_BULLETIN_BOARD,{
+	mes "[Duel Stone]";
+	mes "One at a time. Three rounds. If you leave the ring, you've left. - H.";
+	if (!.Boss) {
+		mes "^777777The ring is empty. He'll be back.^000000";
+		close;
+	}
+	if (.Duel) {
+		mes "^777777Somebody's in there with him already.^000000";
+		close;
+	}
+	.@wait = .NextAt - gettimetick(2);
+	if (.@wait > 0) {
+		mes "^777777Hollowhorn is cleaning his sword. He'll take another challenger in " + (.@wait / 60 + 1) +
+			" minute" + (.@wait < 60 ? "" : "s") + ".^000000";
+		close;
+	}
+	next;
+	mes "[Duel Stone]";
+	mes "^0000FFSword high:^000000 he'll step up and knock you back. Stand right beside him and he stumbles.";
+	mes "^0000FFSword low:^000000 he sweeps everything within 3 steps. Get out.";
+	mes "^0000FFOn guard:^000000 he gives back a third of what he takes. Wait, or get behind him.";
+	mes "^777777(Only whoever strikes the stone can fight him, and their party shares what he drops.)^000000";
+	next;
+	if (select("Strike the stone:Not now") == 2)
+		close;
+	close2;
+	if (!.Boss || .Duel || .NextAt > gettimetick(2))	// somebody else struck it, or he's gone, in the meantime
+		end;
+	.Duel = getcharid(3);
+	.Name$ = strcharinfo(0);
+	.Round = .Out = .Stance = .LastStance = 0;
+	setunitdata .Boss, UMOB_DUELIST, .Duel;
+	mapannounce .Map$, .Name$ + " has struck the stone. Hollowhorn steps into the ring.", bc_map, 0xE0C080;
+	callsub S_Round;
+	end;
+
+OnInit:
+	.Map$ = "a5_coil";
+	.Mob = 31616;
+	.X = 252;
+	.Y = 284;
+	.Radius = 15;
+	setarray .Mark, 66, 33, 0;
+	setarray .RoundSay$, "Hollowhorn : Show me.", "Hollowhorn : Better. Again.", "Hollowhorn : Now properly.";
+	.RoundFor = 17000;
+	.SaluteFor = 5000;
+	.StanceEvery = 6000;
+	.OutFor = 5000;
+	.Again = 300;
+	initnpctimer;
+	end;
+
+OnTimer500:
+	initnpctimer;
+	callsub S_Duel;
+	end;
+
+S_Duel:
+	.@last = .Boss;
+	.Boss = callfunc("F_Boss", .Map$, .Mob, .@last);
+	if (.Boss)
+		getunitdata .Boss, .@mob;
+	if (.@mob[UMOB_HP] <= 0)
+		.Boss = 0;
+	if (.Boss != .@last) {
+		.Duel = 0;
+		if (.Boss)
+			callsub S_Wait;
+	}
+	if (!.Boss || !.Duel)
+		return;
+	.@now = gettimetick(0);
+	if (!attachrid(.Duel)) {
+		callsub S_Off, .Name$ + " is gone. Hollowhorn sheathes his sword.";
+		return;
+	}
+	getmapxy .@map$, .@x, .@y, BL_PC;
+	.@dead = isdead();
+	.@most = MaxHp;
+	detachrid;
+	if (.@dead) {
+		callsub S_Off, "Hollowhorn salutes " + .Name$ + ", who can't salute back.";
+		return;
+	}
+	if (.@map$ != .Map$ || distance(.@x, .@y, .X, .Y) > .Radius) {
+		if (!.Out) {
+			.Out = .@now;
+			unittalk .Boss, "Hollowhorn : The ring is here.";
+		}
+		if (.@now >= .Out + .OutFor)
+			callsub S_Off, .Name$ + " has left the ring. Hollowhorn calls it off.";
+		return;
+	}
+	.Out = 0;
+	if (.SaluteTill) {
+		if (.@now >= .SaluteTill)
+			callsub S_Round;
+		return;
+	}
+	if (.@now >= .RoundAt + .RoundFor && .@mob[UMOB_HP] <= max(1, .@mob[UMOB_MAXHP] / 100 * .Mark[.Round])) {
+		if (.Round == 2) {
+			setunitdata .Boss, UMOB_HPMARK, 0;
+			return;
+		}
+		.Round++;
+		callsub S_Hold;
+		setunitdata .Boss, UMOB_DMGIMMUNE, 1;
+		.Stance = 0;
+		.SaluteTill = .@now + .SaluteFor;
+		unittalk .Boss, "Hollowhorn : *steps back and salutes*";
+		return;
+	}
+	if (!.Stance) {
+		if (.@now < .StanceAt)
+			return;
+		.Stance = (.LastStance + rand(2)) % 3 + 1;	// never the same one twice in a row
+		.LastStance = .Stance;
+		.StanceAt = .@now;
+		.GuardHp = .@mob[UMOB_HP];
+		unittalk .Boss, "Hollowhorn : " + (.Stance == 1 ? "*raises his sword high*" : (.Stance == 2 ? "*drops low, " +
+			"sword trailing*" : "*sets his blade on guard*"));
+		movenpc "#ccduel", .@mob[UMOB_X], .@mob[UMOB_Y];
+		specialeffect .Stance == 1 ? EF_LOCKON : (.Stance == 2 ? EF_ENDURE : EF_GUARD), AREA, "#ccduel";
+		if (.Stance == 3)
+			callsub S_Hold;
+		return;
+	}
+	.@for = .@now - .StanceAt;
+	.@away = distance(.@x, .@y, .@mob[UMOB_X], .@mob[UMOB_Y]);
+	if (.Stance == 3) {
+		.@lost = .GuardHp - .@mob[UMOB_HP];
+		.GuardHp = .@mob[UMOB_HP];
+		.@turn = (callfunc("F_Dir", .@x - .@mob[UMOB_X], .@y - .@mob[UMOB_Y]) - .@mob[UMOB_LOOKDIR] + 8) % 8;
+		if (.@lost > 0 && (.@turn < 2 || .@turn > 6))
+			callsub S_Hurt, min(15, .@lost * 30 / .@most + 1), "He's on guard! Wait, or get behind him.";
+		if (.@for >= 3000)
+			callsub S_Ready;
+		return;
+	}
+	if (.@for < (.Stance == 1 ? 1500 : 2000))
+		return;
+	if (.Stance == 2) {
+		if (.@away <= 3)
+			callsub S_Hurt, 30, "His sword comes round at your knees. Step out of reach when it drops!";
+	} else if (.@away <= 1) {
+		callfunc "F_Exposed", .Boss, 4;
+		unittalk .Boss, "Hollowhorn : *there's no room to swing, and he stumbles*";
+	} else {
+		attachrid .Duel;
+		pushpc callfunc("F_Dir", .@x - .@mob[UMOB_X], .@y - .@mob[UMOB_Y]), 5;
+		detachrid;
+		callsub S_Hurt, 20, "He steps up and sends you flying. Right beside him, there's no room to swing.";
+	}
+	callsub S_Ready;
+	return;
+
+// S_Hurt <percent>, <text>: the duelist loses that much of their Max HP.
+S_Hurt:
+	attachrid .Duel;
+	specialeffect2 EF_BASH;
+	percentheal -getarg(0), 0;
+	dispbottom getarg(1), 0xFFAA66;
+	detachrid;
+	return;
+
+// S_Hold: he stands still, facing where he faces.
+S_Hold:
+	unitstopattack .Boss;
+	unitstopwalk .Boss, USW_FORCE_STOP;
+	setunitdata .Boss, UMOB_MODE, 0;
+	return;
+
+// S_Ready: his stance is over, and he goes on fighting.
+S_Ready:
+	.Stance = 0;
+	.StanceAt = gettimetick(0) + .StanceEvery;
+	setunitdata .Boss, UMOB_MODE, getmonsterinfo(.Mob, MOB_MODE);
+	unitattack .Boss, .Duel;
+	return;
+
+// S_Round: the next round begins.
+S_Round:
+	getunitdata .Boss, .@mob;
+	.SaluteTill = 0;
+	.RoundAt = gettimetick(0);
+	setunitdata .Boss, UMOB_DMGIMMUNE, 0;
+	setunitdata .Boss, UMOB_HPMARK, max(1, .@mob[UMOB_MAXHP] / 100 * .Mark[.Round]);
+	unittalk .Boss, .RoundSay$[.Round];
+	callsub S_Ready;
+	return;
+
+// S_Wait: he waits for a challenger, out of reach.
+S_Wait:
+	callsub S_Hold;
+	setunitdata .Boss, UMOB_DMGIMMUNE, 1;
+	setunitdata .Boss, UMOB_DUELIST, 0;
+	return;
+
+// S_Off <text>: the duel ends without a winner.
+S_Off:
+	mapannounce .Map$, getarg(0), bc_map, 0xE0C080;
+	.Duel = .SaluteTill = 0;
+	.NextAt = gettimetick(2) + .Again;
+	callsub S_Wait;
+	getunitdata .Boss, .@mob;
+	setunitdata .Boss, UMOB_HP, .@mob[UMOB_MAXHP];
+	unitslide .Boss, .X, .Y;
+	return;
+}
+a5_coil,1,1,0	script	#ccduel	HIDDEN_NPC,{
+	end;
+}

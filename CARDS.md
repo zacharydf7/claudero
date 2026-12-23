@@ -997,6 +997,24 @@ Soulfall, Act 4's areas for third classes (#205), has cards a step above the Tid
 | Condemned Butcher | Pale Crypt F2 | Weapon | ATK +30; Damage against Angel monsters +12% |
 | The False Chooser | Pale Crypt F2 | Armor | Max HP +12%; All stats +3; Damage taken from Holy attacks -12%; Damage taken from Dark attacks -12% |
 
+Skyfall, Act 5's areas for third classes (#236), has cards a step above Soulfall's:
+
+| Card | Map | Slot | Bonuses |
+|---|---|---|---|
+| Cloudmane Cub | Windscar Adrift | Armor | Max HP +10%; Damage taken from Wind attacks -12%; AGI +3 |
+| Driftpetal Moth | Windscar Adrift | Garment | Damage taken from Wind attacks -20%; Max HP +5%; FLEE +12 |
+| Updraft Heron | Windscar Adrift | Accessory | INT +4; Wind magic damage +15%; SP costs -5% |
+| Skymare | Windscar Adrift | Footgear | Max HP +8%; AGI +5; ASPD +4% |
+| Brinkhorn Ram | Windscar Adrift | Shield | DEF +10; Damage taken from Earth attacks -15%; Max HP +5% |
+| The Unmoored | Windscar Adrift | Garment | Damage taken from Wind attacks -20%; Damage taken from Neutral attacks -5%; Max HP +6%; ATK +5%; MATK +5% |
+| Boltfeather | Cloudbreak Coil | Weapon | ATK +35; Damage against Earth monsters +12% |
+| Skerry Ogre | Cloudbreak Coil | Armor | Max HP +11%; VIT +4; Resistance to Stun +50% |
+| Storm Scrivener | Cloudbreak Coil | Headgear | INT +5; Wind magic damage +18%; Cast time -6% |
+| Screeborer | Cloudbreak Coil | Footgear | Max HP +9%; Damage taken from Earth attacks -10%; LUK +4 |
+| Boltstone Brute | Cloudbreak Coil | Shield | DEF +10; Damage taken from Wind attacks -15%; Max HP +6% |
+| Riven Jotun | Cloudbreak Coil | Weapon | ATK +30; Critical damage +14% |
+| Hollowhorn | Cloudbreak Coil | Accessory | ATK +5%; MATK +5%; Damage taken from bosses -5% |
+
 The endgame's guardians (ENDGAME.md) drop cards of their own, a step above the act bosses' cards:
 
 | Card | Source | Slot | Bonuses |
@@ -1062,6 +1080,8 @@ cards and the bonus.
 | Listening | Listening Shore | Sandsworn Blade, Sandsworn Archer, Deaf Drowned | Max HP +6%, damage taken from Dark attacks -10%, damage against Demihuman monsters +12% |
 | Indentured | Pale Crypt F1 | Burning Debt, Candle Reader, Crypt Bailiff | Max HP +6%, damage taken from Fire attacks -10%, damage against Undead monsters +12% |
 | Weighed | Pale Crypt F2 | Pardoned Pilgrim, Condemned Pair, Condemned Butcher | Max HP +6%, damage taken from Holy attacks -10%, damage against Angel monsters +12% |
+| Adrift | Windscar Adrift | Cloudmane Cub, Skymare, Driftpetal Moth | Max HP +5%, can't be knocked back |
+| Embattled | Cloudbreak Coil | Skerry Ogre, Boltfeather, Storm Scrivener | Max HP +5%, damage against Large monsters +10% |
 
 ## Next
 

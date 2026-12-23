@@ -1343,6 +1343,36 @@ QuestInfoList[95008] = {
 	Summary = "Hall of the Slain"
 }
 
+-- An Empty Chair and Skyfall's side quests (npc/custom/windscar_adrift.txt and cloudbreak_coil.txt)
+QuestInfoList[95009] = {
+	Title = "An Empty Chair: Cut From Above",
+	Description = {
+		"Something cut Skyreach's islands loose. Thought, a raven in a hat, waits by the waypoint on Windscar Adrift's middle island. Look at the four mooring rings on the outer islands: the southwest, far west and northwest rounds and the eastern crescent. Then tell Thought who did it. Your mini-map marks the rings you haven't seen, and once you've seen all four, your quest log keeps what you found."
+	},
+	Summary = "Windscar Adrift"
+}
+QuestInfoList[95010] = {
+	Title = "An Empty Chair: Whose Side of the Door",
+	Description = {
+		"Two captains are fighting over the door to the Allfather's Vault. Bergthora of the giants wants it sealed for good, and Captain Sunniva of the wardens wants it guarded until its owner comes back. Both are by the parley stone on Cloudbreak Coil. Take one side's banner from the stone, have its captain blow the horn, and walk beside its standard until it gets through. The side you choose will remember it."
+	},
+	Summary = "Cloudbreak Coil"
+}
+QuestInfoList[95011] = {
+	Title = "Letters to the Cut-Off",
+	Description = {
+		"Sigga, the scout on Windscar Adrift's rest island, has letters for five people who were cut off when the islands broke loose: Haldor, Signe, Solvi, Ketil and Runa. Each of them gives you a reply for one of the others. When all five have had a letter and a reply, go back to Sigga. Your mini-map marks everybody you have something for."
+	},
+	Summary = "Windscar Adrift"
+}
+QuestInfoList[95012] = {
+	Title = "Truce Supper",
+	Description = {
+		"Gudny cooks for both armies on Cloudbreak Coil, at the pot on the round island. Bring her 8 Ogre Salt from the giants' side and 8 Storm Barley from the wardens'. You can't take anything from the army whose banner you carry. Then take a bowl each to Bergthora and Captain Sunniva by the parley stone. What's in your storage counts too."
+	},
+	Summary = "Cloudbreak Coil"
+}
+
 -- Act 2 (npc/custom/act2_quests.txt)
 QuestInfoList[90101] = {
 	Title = "The Embalmer",
@@ -2044,4 +2074,21 @@ QuestInfoList[97011] = {
 		"Corrin wasn't first, whatever he tells you."
 	},
 	Summary = "Listening Shore"
+}
+QuestInfoList[97012] = {
+	Title = "Where Next: Skyfall",
+	Description = {
+		"Part of Skyreach has broken loose. In Act 5, a portal has opened on Windscar Heights, southwest of the waypoint. It leads to Skyfall, for levels 160 to 185."
+	},
+	Summary = "Windscar Heights"
+}
+QuestInfoList[97013] = {
+	Title = "Cut From Above: The Rings",
+	Description = {
+		"The link is filed, not snapped. The filings lie on the island's side.",
+		"The cut is too narrow for a finger.",
+		"A black feather is stuck in the oil.",
+		"Scratched next to the ring, very small: sorry."
+	},
+	Summary = "Windscar Adrift"
 }

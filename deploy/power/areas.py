@@ -40,7 +40,7 @@ SKILL_BOOST = 4
 SKILL_MOST = 2
 TOP_SHARE = 0.1
 CURVE_LEVELS = 250
-REF_LEVELS = 160  # past the top Waystone tier's level, 158 (F_WayScale)
+REF_LEVELS = CURVE_LEVELS  # past every Waystone's and garden's level (F_WayScale): one not in the table reads 0
 ACT_MAP = re.compile(r'^a\d_(?!rift)')
 SPAWN = re.compile(r'^([\w@-]+),\d+,\d+(?:,\d+,\d+)?\t(?:boss_)?monster\t[^\t]*\t(\d+),(\d+)', re.M)
 

@@ -8,6 +8,7 @@
     { "key": "emberfall", "name": "Emberfall", "minLevel": 105, "maxLevel": 109, "classes": "third", "entry": 31487, "reference": 31492, "boss": 31503 },
     { "key": "glassfall", "name": "Glassfall", "minLevel": 112, "maxLevel": 123, "classes": "third", "entry": 31505, "reference": 31510, "boss": 31525 },
     { "key": "tidefall", "name": "Tidefall", "minLevel": 125, "maxLevel": 138, "classes": "third", "entry": 31527, "reference": 31531, "boss": 31548 },
-    { "key": "soulfall", "name": "Soulfall", "minLevel": 140, "maxLevel": 160, "classes": "third", "entry": 31567, "reference": 31579, "boss": 31596 }
+    { "key": "soulfall", "name": "Soulfall", "minLevel": 140, "maxLevel": 160, "classes": "third", "entry": 31567, "reference": 31579, "boss": 31596 },
+    { "key": "skyfall", "name": "Skyfall", "minLevel": 160, "maxLevel": 185, "classes": "third", "entry": 31604, "reference": 31611, "boss": 31616 }
   ]
 }

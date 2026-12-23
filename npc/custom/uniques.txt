@@ -3176,6 +3176,18 @@ function	script	F_UniqueEvent	{
 			showscript "Not yet!", getcharid(3);
 		}
 		break;
+	case 61585:	// Slipwind Greaves
+		if (@uniquecast)
+			break;
+		bonus_script "{ bonus bSpeedRate,25; bonus bFlee,40; }", 5 + 3 * callfunc("F_UniqueStep", 61585), 1|8|1024, 1;
+		specialeffect2 EF_INCAGILITY;
+		break;
+	case 61586:	// Hollowhorn's Answer
+		if (@uniquecast)
+			break;
+		bonus_script "{ bonus2 bSubClass,Class_Boss,30; }", 5 + 3 * callfunc("F_UniqueStep", 61586), 1|8|1024, 1;
+		specialeffect2 EF_GUARD;
+		break;
 	case 61192:	// Second Wind Sash
 		if (@uniquecast)
 			break;

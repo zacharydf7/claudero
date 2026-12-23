@@ -78,6 +78,8 @@ AREAS = [
     (9, 'Listening Shore', 'Light Sleeper', ['a4_soul03'], ('aspd', None, 4)),
     (9, 'Pale Crypt F1', 'Never Signed', ['a4_crypt01'], ('subrace', 'Undead', 4)),
     (9, 'Pale Crypt F2', 'Weighed Fairly', ['a4_crypt02'], ('race', 'Angel', 8)),
+    (10, 'Windscar Adrift', 'Islander', ['a5_isles'], ('race', 'Brute', 8)),
+    (10, 'Cloudbreak Coil', 'Truce-Bearer', ['a5_coil'], ('size', 'Large', 6)),
 ]
 
 # Each act's set, done when every area set of the act is full: its name, title and bonuses.
@@ -90,9 +92,9 @@ ACTS = [
 ]
 
 # The headings after the acts, for area sets that belong to no act (numbered on from the last act in AREAS), so their
-# sets don't hold back an act's title and bonus: Emberfall (#164), the Glassfall (#191), the Tidefall (#205) and
-# Soulfall (#205) open only after Act 5.
-GROUPS = ['Emberfall', 'Glassfall', 'Tidefall', 'Soulfall']
+# sets don't hold back an act's title and bonus: Emberfall (#164), the Glassfall (#191), the Tidefall (#205),
+# Soulfall (#205) and Skyfall (#236) open only after Act 5.
+GROUPS = ['Emberfall', 'Glassfall', 'Tidefall', 'Soulfall', 'Skyfall']
 
 RACES = {'Insect': 'Insects', 'Plant': 'Plants', 'Brute': 'Brutes', 'Fish': 'Fish', 'DemiHuman': 'Demi-Humans',
          'Undead': 'the Undead', 'Demon': 'Demons', 'Formless': 'Formless', 'Dragon': 'Dragons', 'Angel': 'Angels'}
@@ -102,6 +104,7 @@ RACES = {'Insect': 'Insects', 'Plant': 'Plants', 'Brute': 'Brutes', 'Fish': 'Fis
 # weight in tenths, a cast time as a reduction).
 BONUSES = {
     'race': ('+{v}% damage against {name}', [(2, 'bAddRace', 'RC_{}'), (2, 'bMagicAddRace', 'RC_{}')], 1),
+    'size': ('+{v}% damage against {name} monsters', [(2, 'bAddSize', 'Size_{}'), (2, 'bMagicAddSize', 'Size_{}')], 1),
     'subrace': ('-{v}% damage from {name}', [(2, 'bSubRace', 'RC_{}')], 1),
     'ele': ('+{v}% damage against the {name} element', [(2, 'bAddEle', 'Ele_{}'), (2, 'bMagicAddEle', 'Ele_{}')], 1),
     'subele': ('-{v}% damage from the {name} element', [(2, 'bSubEle', 'Ele_{}')], 1),

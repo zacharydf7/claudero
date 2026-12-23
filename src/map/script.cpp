@@ -264,6 +264,7 @@ struct Script_Config script_config = {
 	"OnPCDieEvent", //die_event_name
 	"OnPCKillEvent", //kill_pc_event_name
 	"OnNPCKillEvent", //kill_mob_event_name
+	"OnNPCSlideEvent", //slide_mob_event_name (Custom)
 	"OnPCLoginEvent", //login_event_name
 	"OnPCLogoutEvent", //logout_event_name
 	"OnPCLoadMapEvent", //loadmap_event_name
@@ -7892,7 +7893,7 @@ BUILDIN_FUNC(getitem2)
 
 			if (grade_offset > 0) {
 				int32 grade = script_getnum(st, grade_offset);
-				if (grade < ENCHANTGRADE_NONE || grade > MAX_ENCHANTGRADE) {
+				if (grade < ENCHANTGRADE_NONE || grade > MAX_GEAR_STEP) {
 					ShowError("buildin_getitem2: Not a correct grade! Grade=%d\n", grade);
 					return SCRIPT_CMD_FAILURE;
 				}
@@ -8071,7 +8072,7 @@ BUILDIN_FUNC(rentitem2) {
 			return SCRIPT_CMD_FAILURE;
 
 		int32 grade = script_getnum(st, 11);
-		if (grade < ENCHANTGRADE_NONE || grade > MAX_ENCHANTGRADE) {
+		if (grade < ENCHANTGRADE_NONE || grade > MAX_GEAR_STEP) {
 			ShowError("buildin_rentitem2: Not a correct grade! Grade=%d\n", grade);
 			return SCRIPT_CMD_FAILURE;
 		}
@@ -8348,7 +8349,7 @@ BUILDIN_FUNC(makeitem2) {
 				offset = 15;
 
 				int32 grade = script_getnum(st, 14);
-				if (grade < ENCHANTGRADE_NONE || grade > MAX_ENCHANTGRADE) {
+				if (grade < ENCHANTGRADE_NONE || grade > MAX_GEAR_STEP) {
 					ShowError( "buildin_%s: Not a correct grade! Grade=%d\n", funcname, grade );
 					return SCRIPT_CMD_FAILURE;
 				}
@@ -8793,7 +8794,7 @@ BUILDIN_FUNC(delitem2)
 			offset = 12;
 
 			int32 grade = script_getnum(st, 11);
-			if (grade < ENCHANTGRADE_NONE || grade > MAX_ENCHANTGRADE) {
+			if (grade < ENCHANTGRADE_NONE || grade > MAX_GEAR_STEP) {
 				ShowError( "buildin_%s: Not a correct grade! Grade=%d\n", command, grade );
 				return SCRIPT_CMD_FAILURE;
 			}
@@ -10654,7 +10655,7 @@ BUILDIN_FUNC(end)
 	if (sd){
 		if (sd->state.callshop == 0){
 			// If a menu/select/prompt is active, close it. Custom: not when this script runs nested over another,
-			// such as a kill event during a dialog (npc_script_killevent); the dialog is the other script's to close.
+			// such as a kill event during a dialog (npc_script_event_now); the dialog is the other script's to close.
 			if (st->bk_st == nullptr)
 				clif_scriptclose( *sd, st->oid );
 		}else
@@ -19432,6 +19433,8 @@ BUILDIN_FUNC(getunitdata)
 			getunitdata_sub(UMOB_RESISTELE, md->resist_ele);
 			getunitdata_sub(UMOB_RESISTRATE, md->resist_rate);
 			getunitdata_sub(UMOB_HITELEMENT, md->hit_ele);
+			getunitdata_sub(UMOB_HPMARK, md->hp_mark);
+			getunitdata_sub(UMOB_DUELIST, md->duelist);
 			} break;
 
 		case BL_HOM: {
@@ -19814,6 +19817,8 @@ BUILDIN_FUNC(setunitdata)
 			case UMOB_ELITE: mob_make_elite(*md, value); break;
 			case UMOB_RESISTELE: md->resist_ele = (uint8)cap_value(value, ELE_NEUTRAL, ELE_MAX - 1); break;
 			case UMOB_RESISTRATE: md->resist_rate = (uint8)cap_value(value, 0, 50); break;
+			case UMOB_HPMARK: md->hp_mark = value > 0 ? static_cast<uint32>(value) : 0; break;
+			case UMOB_DUELIST: md->duelist = value > 0 ? static_cast<uint32>(value) : 0; break;
 			default:
 				ShowError("buildin_setunitdata: Unknown data identifier %d for BL_MOB.\n", type);
 				return SCRIPT_CMD_FAILURE;
@@ -20413,6 +20418,44 @@ BUILDIN_FUNC(unitwarp)
 	else
 		script_pushint(st, 0);
 
+	return SCRIPT_CMD_SUCCESS;
+}
+
+/// Custom: glides the unit straight to a cell of its map, over gaps and obstacles, as High Jump does.
+/// Returns if the request was successful.
+///
+/// unitslide(<unit_id>,<x>,<y>) -> <bool>
+BUILDIN_FUNC(unitslide)
+{
+	block_list* bl;
+	int16 x = static_cast<int16>(script_getnum(st, 3)), y = static_cast<int16>(script_getnum(st, 4));
+
+	if (!script_rid2bl(2, bl) || map_getcell(bl->m, x, y, CELL_CHKNOPASS) || !unit_movepos(bl, x, y, 0, false)) {
+		script_pushint(st, false);
+		return SCRIPT_CMD_SUCCESS;
+	}
+	clif_slide(*bl, x, y);
+	script_pushint(st, true);
+	return SCRIPT_CMD_SUCCESS;
+}
+
+/// Custom: deals the damage to the unit in the attached player's name, so the kill, EXP and loot are theirs.
+///
+/// unitdamage <unit_id>,<damage>;
+BUILDIN_FUNC(unitdamage)
+{
+	map_session_data* sd;
+	block_list* bl;
+
+	if (!script_rid2sd(sd))
+		return SCRIPT_CMD_FAILURE;
+	if (!script_rid2bl(2, bl) || status_isdead(*bl))
+		return SCRIPT_CMD_SUCCESS;
+
+	const int64 damage = script_getnum64(st, 3);
+
+	clif_damage(*sd, *bl, gettick(), 0, 0, damage, 1, DMG_NORMAL, 0, false);
+	status_fix_damage(sd, bl, damage, 0, 0);
 	return SCRIPT_CMD_SUCCESS;
 }
 
@@ -27320,7 +27363,7 @@ BUILDIN_FUNC(setenchantgrade){
 		ShowError("buildin_setenchantgrade: No item equipped at pos %d.\n", position);
 		return SCRIPT_CMD_FAILURE;
 	}
-	if (grade < ENCHANTGRADE_NONE || grade > MAX_ENCHANTGRADE) {
+	if (grade < ENCHANTGRADE_NONE || grade > MAX_GEAR_STEP) {
 		ShowError("buildin_setenchantgrade: Invalid grade %d.\n", grade);
 		return SCRIPT_CMD_FAILURE;
 	}
@@ -28939,6 +28982,8 @@ struct script_function buildin_func[] = {
 	BUILDIN_DEF(unitkill,"i"),
 	BUILDIN_DEF(removemonster,"i"),
 	BUILDIN_DEF(unitwarp,"isii"),
+	BUILDIN_DEF(unitslide,"iii"),
+	BUILDIN_DEF(unitdamage,"ii"),
 	BUILDIN_DEF(unitattack,"iv?"),
 	BUILDIN_DEF(unitstopattack,"i"),
 	BUILDIN_DEF(unitstopwalk,"i?"),

@@ -2602,7 +2602,7 @@ ACMD_FUNC(grade)
 		return -1;
 	}
 
-	grade = cap_value(grade, -MAX_ENCHANTGRADE, MAX_ENCHANTGRADE);
+	grade = cap_value(grade, -MAX_GEAR_STEP, MAX_GEAR_STEP);
 
 	count = 0;
 	for (j = 0; j < EQI_MAX; j++) {
@@ -2617,7 +2617,7 @@ ACMD_FUNC(grade)
 		if(position && !(sd->inventory.u.items_inventory[i].equip & position))
 			continue;
 
-		final_grade = cap_value(sd->inventory.u.items_inventory[i].enchantgrade + grade, 0, MAX_ENCHANTGRADE);
+		final_grade = cap_value(sd->inventory.u.items_inventory[i].enchantgrade + grade, 0, MAX_GEAR_STEP);
 		if (sd->inventory.u.items_inventory[i].enchantgrade != final_grade) {
 			sd->inventory.u.items_inventory[i].enchantgrade = final_grade;
 			current_position = sd->inventory.u.items_inventory[i].equip;

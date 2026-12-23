@@ -6,7 +6,10 @@ CLONES; it rewrites, from db/map_cache.dat and the client tables in client-patch
 - conf/maps_custom.conf, the list of maps the map server loads (imported by conf/map_athena.conf)
 - the block between the markers in client-patch/data/resnametable.txt, which points the client at the original
   map's files (ground, cells, minimap), mapnametable.txt (the name shown) and mp3nametable.txt (the music)
-A copy that has its own client-patch/data/<map>.rsw uses that file instead of pointing at the original's.
+- client-patch/data/luafiles514/lua files/mapskydata/mapskydata.lub: the official one (deploy/client/mapskydata.lub) with
+  each copy given its original's sky, which would be black otherwise
+A copy that has its own client-patch/data/<map>.rsw, .gat, .gnd or minimap uses that file instead of pointing at the
+original's, and the server's cells come from its .gat.
 a1_fild01.rsw is pay_fild08.rsw with warm morning light, and a1_fild02.rsw is pay_fild01.rsw with dim blue-green
 light. a1_fild04.rsw is pay_fild07.rsw with darker, blue-green diffuse and ambient light, and a1_ember01.rsw and
 a1_ember02.rsw are pay_fild08.rsw and pay_fild01.rsw with ember-red light. a2_glass01.rsw is rockrdg1.rsw with
@@ -15,8 +18,12 @@ murky green-brown light, and a3_tide02.rsw is cmd_fild01.rsw with gray-teal stor
 a4_soul01.rsw is nif_fild02.rsw with cold teal moonlight, a4_soul02.rsw is nif_fild01.rsw with dull mauve dusk, 
 a4_soul03.rsw is nameless_n.rsw with low amber light, a4_crypt01.rsw is nif_dun01.rsw by candlelight and
 a4_crypt02.rsw is nif_dun02.rsw in cold gray light.
+a5_isles.rsw is gld2_ald.rsw without its 73 bridge models, a5_isles.gnd is gld2_ald.gnd without the nine ground tiles that
+joined islands beside two bridges, and a5_isles.gat is gld2_ald.gat with every cell that has no ground under it closed.
+The minimaps of a5_isles and a5_coil are drawn from their ground's textures.
 """
 import struct
+import zlib
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
@@ -316,6 +323,12 @@ CLONES += [("a4_ring", "1@pop3", "The Reckoning Ring", None)]
 # The Gathering Garden (npc/custom/garden.txt, #231): the Geneticists' greenhouse, for growing crafting materials, with
 # the original's music. Last for the same reason.
 CLONES += [("garden", "job3_gen01", "The Gathering Garden", None)]
+# Skyfall (npc/custom/act5.txt, #236): the islands torn off Windscar, and the winding pass two armies fight over, for third
+# classes. The pass plays Cloudbreak Ridge's music. Last so that the maps before them keep their IDs.
+CLONES += [
+    ("a5_isles", "gld2_ald", "Windscar Adrift", None),
+    ("a5_coil", "que_qsch01", "Cloudbreak Coil", 99),
+]
 
 BEGIN = "// --- Custom maps, written by deploy/maps.py ---"
 END = "// --- End of custom maps ---"
@@ -348,6 +361,13 @@ def read_table(name):
     return table
 
 
+def gat_cells(path):
+    """A client .gat file as (width, height, compressed cells), like read_cache's. It doesn't tell water from ground."""
+    data = path.read_bytes()
+    xs, ys = struct.unpack_from("<II", data, 6)
+    return xs, ys, zlib.compress(data[30:14 + 20 * xs * ys:20])
+
+
 def set_block(path, lines):
     """Replaces the block between the markers in a CP949 client table, or appends it."""
     text = path.read_bytes().decode("cp949")
@@ -362,12 +382,60 @@ def set_block(path, lines):
     path.write_bytes(text.encode("cp949"))
 
 
+def with_skies(chunk, copies):
+    """The client's compiled sky table with each (map, original) of copies given the original's sky, where it has one.
+
+    The chunk is Lua 5.1 bytecode: its main function fills a table in register 0, then stores it as MapSkyData. Before
+    that, this adds "table[copy] = table[original]" for each copy, with the names as new constants.
+    """
+    word = struct.Struct("<I")
+    at = 12  # past the header
+    at += 4 + word.unpack_from(chunk, at)[0] + 8 + 4  # the source's name, two line numbers, four byte-sized counts
+    code_at, count = at + 4, word.unpack_from(chunk, at)[0]
+    code = list(struct.unpack_from(f"<{count}I", chunk, code_at))
+    constants_at = at = code_at + 4 * count
+    constants, at = [], at + 4
+    for _ in range(word.unpack_from(chunk, constants_at)[0]):
+        kind, at, start = chunk[at], at + 1, at
+        length = {0: 0, 1: 1, 3: 8}.get(kind)
+        if length is None:  # a string, with its length first
+            length = 4 + word.unpack_from(chunk, at)[0]
+        at += length
+        constants.append(chunk[start:at])
+    lines_at = at
+    # The functions inside it follow. The chunk ends with one line number for each instruction, after their count, and
+    # two zeros: it has no local or upvalue names.
+    line_count_at = len(chunk) - 8 - 4 * count - 4
+    assert word.unpack_from(chunk, line_count_at)[0] == count and chunk[-8:] == bytes(8)
+    text = lambda name: b"\x04" + word.pack(len(name) + 1) + name.encode() + b"\0"  # noqa: E731
+    store = next(i for i, op in enumerate(code) if op & 63 == 7 and constants[op >> 14] == text("MapSkyData"))
+    added = []
+    for name, source in copies:
+        if text(f"{source}.rsw") not in constants:
+            continue
+        constants.append(text(f"{name}.rsw"))
+        original, copy = 256 + constants.index(text(f"{source}.rsw")), 256 + len(constants) - 1
+        assert copy < 512, "more than 256 constants"
+        added += [6 | 1 << 6 | original << 14,  # GETTABLE R1 = R0[original]
+                  9 | copy << 23 | 1 << 14]  # SETTABLE R0[copy] = R1
+    code[store:store] = added
+    lines = list(struct.unpack_from(f"<{count}I", chunk, line_count_at + 4))
+    lines[store:store] = [lines[store]] * len(added)
+    words = lambda values: word.pack(len(values)) + struct.pack(f"<{len(values)}I", *values)  # noqa: E731
+    return (chunk[:code_at - 4] + words(code) + word.pack(len(constants)) + b"".join(constants)
+            + chunk[lines_at:line_count_at] + words(lines) + chunk[-8:])
+
+
 def main():
     official = read_cache(REPO / "db/map_cache.dat") | read_cache(REPO / "db/re/map_cache.dat")
     for name, source, _, _ in CLONES:
         assert len(name) <= 11, f"{name}: map names have 11 characters at most"
         assert source in official, f"{source} isn't in the map cache"
-    write_cache(REPO / "db/import/map_cache.dat", [(name, *official[source]) for name, source, _, _ in CLONES])
+    tables = REPO / "client-patch/data"
+    own = {name: tables / f"{name}.gat" for name, *_ in CLONES}
+    write_cache(REPO / "db/import/map_cache.dat",
+                [(name, *(gat_cells(own[name]) if own[name].exists() else official[source]))
+                 for name, source, _, _ in CLONES])
 
     index = ["// Custom maps, written by deploy/maps.py.", f"{CLONES[0][0]}\t{FIRST_INDEX}"]
     index += [name for name, *_ in CLONES[1:]]
@@ -375,7 +443,6 @@ def main():
     conf = ["// Custom maps, written by deploy/maps.py."] + [f"map: {name}" for name, *_ in CLONES]
     (REPO / "conf/maps_custom.conf").write_text("\n".join(conf) + "\n", encoding="utf-8", newline="\n")
 
-    tables = REPO / "client-patch/data"
     music = read_table("mp3nametable.txt")
     shown = read_table("mapnametable.txt")  # the client's names for the official maps
     files = read_table("resnametable.txt")
@@ -384,10 +451,11 @@ def main():
         title = title or "Memory Rift: " + rift_title(source, shown)
         # The client keeps some official maps' files under another map's name already, and follows only one step.
         for ext in ("rsw", "gat", "gnd"):
-            if not (ext == "rsw" and (tables / f"{name}.rsw").exists()):
+            if not (tables / f"{name}.{ext}").exists():
                 resources.append(f"{name}.{ext}#{files.get(f'{source}.{ext}', f'{source}.{ext}')}#")
         minimap = MINIMAP.format(source)
-        resources.append(f"{MINIMAP.format(name)}#{files.get(minimap, minimap)}#")
+        if not (tables / "texture" / MINIMAP.format(name).replace("\\", "/")).exists():
+            resources.append(f"{MINIMAP.format(name)}#{files.get(minimap, minimap)}#")
         names.append(f"{name}.rsw#{title}#")
         if track is not None:
             songs.append(f"{name}.rsw#bgm\\\\{track}.mp3#")
@@ -396,6 +464,10 @@ def main():
     set_block(tables / "resnametable.txt", resources)
     set_block(tables / "mapnametable.txt", names)
     set_block(tables / "mp3nametable.txt", songs)
+    sky = tables / "luafiles514/lua files/mapskydata/mapskydata.lub"
+    sky.parent.mkdir(parents=True, exist_ok=True)
+    sky.write_bytes(with_skies((REPO / "deploy/client/mapskydata.lub").read_bytes(),
+                               [(name, source) for name, source, *_ in CLONES]))
     print(f"{len(CLONES)} maps")
 
 

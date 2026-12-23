@@ -2207,6 +2207,66 @@ Body:
     Flags:
       DropEffect: PURPLE_PILLAR
 
+  # Skyfall's Tempering Stone and materials (#236)
+  - Id: 60556
+    AegisName: Skyfall_Tempering_Stone
+    Name: Skyfall Tempering Stone
+    Type: Etc
+    Buy: 1500
+    Weight: 10
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Trade:
+      NoSell: true
+  - Id: 60557
+    AegisName: Updraft_Feather
+    Name: Updraft Feather
+    Type: Etc
+    Buy: 1000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60558
+    AegisName: Skerry_Wool
+    Name: Skerry Wool
+    Type: Etc
+    Buy: 1000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60559
+    AegisName: Ogre_Salt
+    Name: Ogre Salt
+    Type: Etc
+    Buy: 1000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60560
+    AegisName: Storm_Barley
+    Name: Storm Barley
+    Type: Etc
+    Buy: 1000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60568
+    AegisName: Restless_Petal
+    Name: Restless Petal
+    Type: Etc
+    Buy: 1000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60569
+    AegisName: Hollow_Antler
+    Name: Hollow Antler
+    Type: Etc
+    Buy: 1000
+    Weight: 10
+    Flags:
+      BuyingStore: true
   # The Rotwood Den's materials, Swarm Amber, quest item, salve and gear (npc/custom/rotwood_den.txt, #208)
   - Id: 60480
     AegisName: Brood_Morsel
@@ -13101,6 +13161,188 @@ Body:
       bonus bMatkRate,5;
       autobonus2 "{ bonus bAtkRate,8; bonus bMatkRate,8; }",50,8000,BF_WEAPON|BF_MAGIC,
         "{ specialeffect2 EF_FIREHIT; }";
+  - Id: 63280
+    AegisName: Cloudmane_Cub_Card
+    Name: Cloudmane Cub Card
+    Type: Card
+    Buy: 40400
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,10;
+      bonus2 bSubEle,Ele_Wind,12;
+      bonus bAgi,3;
+  - Id: 63281
+    AegisName: Driftpetal_Moth_Card
+    Name: Driftpetal Moth Card
+    Type: Card
+    Buy: 40800
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubEle,Ele_Wind,20;
+      bonus bMaxHPrate,5;
+      bonus bFlee,12;
+  - Id: 63282
+    AegisName: Updraft_Heron_Card
+    Name: Updraft Heron Card
+    Type: Card
+    Buy: 41200
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bInt,4;
+      bonus2 bMagicAtkEle,Ele_Wind,15;
+      bonus bUseSPrate,-5;
+  - Id: 63283
+    AegisName: Skymare_Card
+    Name: Skymare Card
+    Type: Card
+    Buy: 41600
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,8;
+      bonus bAgi,5;
+      bonus bAspdRate,4;
+  - Id: 63284
+    AegisName: Brinkhorn_Ram_Card
+    Name: Brinkhorn Ram Card
+    Type: Card
+    Buy: 42000
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bDef,10;
+      bonus2 bSubEle,Ele_Earth,15;
+      bonus bMaxHPrate,5;
+  - Id: 63285
+    AegisName: The_Unmoored_Card
+    Name: The Unmoored Card
+    Type: Card
+    Buy: 42400
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubEle,Ele_Wind,20;
+      bonus2 bSubEle,Ele_Neutral,5;
+      bonus bMaxHPrate,6;
+      bonus bAtkRate,5;
+      bonus bMatkRate,5;
+  - Id: 63286
+    AegisName: Boltfeather_Card
+    Name: Boltfeather Card
+    Type: Card
+    Buy: 42800
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bBaseAtk,35;
+      bonus2 bAddEle,Ele_Earth,12;
+  - Id: 63287
+    AegisName: Skerry_Ogre_Card
+    Name: Skerry Ogre Card
+    Type: Card
+    Buy: 43200
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,11;
+      bonus bVit,4;
+      bonus2 bResEff,Eff_Stun,5000;
+  - Id: 63288
+    AegisName: Storm_Scrivener_Card
+    Name: Storm Scrivener Card
+    Type: Card
+    Buy: 43600
+    Weight: 10
+    Locations:
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bInt,5;
+      bonus2 bMagicAtkEle,Ele_Wind,18;
+      bonus bCastrate,-6;
+  - Id: 63289
+    AegisName: Screeborer_Card
+    Name: Screeborer Card
+    Type: Card
+    Buy: 44000
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,9;
+      bonus2 bSubEle,Ele_Earth,10;
+      bonus bLuk,4;
+  - Id: 63290
+    AegisName: Boltstone_Brute_Card
+    Name: Boltstone Brute Card
+    Type: Card
+    Buy: 44400
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bDef,10;
+      bonus2 bSubEle,Ele_Wind,15;
+      bonus bMaxHPrate,6;
+  - Id: 63291
+    AegisName: Riven_Jotun_Card
+    Name: Riven Jotun Card
+    Type: Card
+    Buy: 44800
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bBaseAtk,30;
+      bonus bCritAtkRate,14;
+  - Id: 63292
+    AegisName: Hollowhorn_Card
+    Name: Hollowhorn Card
+    Type: Card
+    Buy: 45200
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAtkRate,5;
+      bonus bMatkRate,5;
+      bonus2 bSubClass,Class_Boss,5;
   # Emberfall's cards (npc/custom/act1.txt).
   - Id: 63171
     AegisName: Ember_Boar_Card
@@ -29392,6 +29634,51 @@ Body:
       bonus bAllStats,8; bonus bAtkRate,8; bonus bMatkRate,8;
       bonus bAtkRate,@tiltby*(@tilt==1); bonus bMatkRate,@tiltby*(@tilt==1); bonus2 bSubRace,RC_All,@tiltby*(@tilt==2);
       bonus bMaxSPrate,15;
+  - Id: 61585
+    AegisName: Slipwind_Greaves
+    Name: Slipwind Greaves
+    Type: Armor
+    Buy: 3500
+    Weight: 400
+    Defense: 27
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,8; bonus bAtkRate,8; bonus bMatkRate,8;
+      bonus bNoKnockback;
+      autobonus2 "{}",100,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",61585; }";
+      bonus bMaxHPrate,13; // Tier bonus
+  - Id: 61586
+    AegisName: Hollowhorns_Answer
+    Name: Hollowhorn's Answer
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 28
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,8; bonus bAtkRate,8; bonus bMatkRate,8;
+      autobonus2 "{}",100,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",61586; }";
+      bonus bMaxHPrate,10;
   - Id: 61192
     AegisName: Second_Wind_Sash
     Name: Second Wind Sash
@@ -70567,6 +70854,104 @@ Body:
       bonus bAllStats,8; bonus bAtkRate,8; bonus bMatkRate,8;
       bonus bAtkRate,@tiltby*(@tilt==1); bonus bMatkRate,@tiltby*(@tilt==1); bonus2 bSubRace,RC_All,@tiltby*(@tilt==2);
       bonus bMaxSPrate,15;
+  - Id: 685851
+    AegisName: Slipwind_Greaves_S1
+    Original: Slipwind_Greaves
+    Name: Slipwind Greaves
+    Type: Armor
+    Buy: 3500
+    Weight: 400
+    Defense: 27
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,8; bonus bAtkRate,8; bonus bMatkRate,8;
+      bonus bNoKnockback;
+      autobonus2 "{}",100,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",61585; }";
+      bonus bMaxHPrate,13; // Tier bonus
+  - Id: 685852
+    AegisName: Slipwind_Greaves_S2
+    Original: Slipwind_Greaves
+    Name: Slipwind Greaves
+    Type: Armor
+    Buy: 3500
+    Weight: 400
+    Defense: 27
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,8; bonus bAtkRate,8; bonus bMatkRate,8;
+      bonus bNoKnockback;
+      autobonus2 "{}",100,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",61585; }";
+      bonus bMaxHPrate,13; // Tier bonus
+  - Id: 685861
+    AegisName: Hollowhorns_Answer_S1
+    Original: Hollowhorns_Answer
+    Name: Hollowhorn's Answer
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 28
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,8; bonus bAtkRate,8; bonus bMatkRate,8;
+      autobonus2 "{}",100,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",61586; }";
+      bonus bMaxHPrate,10;
+  - Id: 685862
+    AegisName: Hollowhorns_Answer_S2
+    Original: Hollowhorns_Answer
+    Name: Hollowhorn's Answer
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 28
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,8; bonus bAtkRate,8; bonus bMatkRate,8;
+      autobonus2 "{}",100,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",61586; }";
+      bonus bMaxHPrate,10;
   - Id: 681921
     AegisName: Second_Wind_Sash_S1
     Original: Second_Wind_Sash
@@ -93555,6 +93940,214 @@ Body:
       bonus bMatkRate,6;
       autobonus2 "{ bonus bAtkRate,9; bonus bMatkRate,9; }",60,8000,BF_WEAPON|BF_MAGIC,
         "{ specialeffect2 EF_FIREHIT; }";
+  - Id: 73280
+    AegisName: Foil_Cloudmane_Cub_Card
+    Name: Foil Cloudmane Cub Card
+    Original: Cloudmane_Cub_Card
+    Type: Card
+    Buy: 40400
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHPrate,12;
+      bonus2 bSubEle,Ele_Wind,14;
+      bonus bAgi,4;
+  - Id: 73281
+    AegisName: Foil_Driftpetal_Moth_Card
+    Name: Foil Driftpetal Moth Card
+    Original: Driftpetal_Moth_Card
+    Type: Card
+    Buy: 40800
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Wind,24;
+      bonus bMaxHPrate,6;
+      bonus bFlee,14;
+  - Id: 73282
+    AegisName: Foil_Updraft_Heron_Card
+    Name: Foil Updraft Heron Card
+    Original: Updraft_Heron_Card
+    Type: Card
+    Buy: 41200
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bInt,5;
+      bonus2 bMagicAtkEle,Ele_Wind,18;
+      bonus bUseSPrate,-6;
+  - Id: 73283
+    AegisName: Foil_Skymare_Card
+    Name: Foil Skymare Card
+    Original: Skymare_Card
+    Type: Card
+    Buy: 41600
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHPrate,9;
+      bonus bAgi,6;
+      bonus bAspdRate,5;
+  - Id: 73284
+    AegisName: Foil_Brinkhorn_Ram_Card
+    Name: Foil Brinkhorn Ram Card
+    Original: Brinkhorn_Ram_Card
+    Type: Card
+    Buy: 42000
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bDef,12;
+      bonus2 bSubEle,Ele_Earth,18;
+      bonus bMaxHPrate,6;
+  - Id: 73285
+    AegisName: Foil_The_Unmoored_Card
+    Name: Foil The Unmoored Card
+    Original: The_Unmoored_Card
+    Type: Card
+    Buy: 42400
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Wind,24;
+      bonus2 bSubEle,Ele_Neutral,6;
+      bonus bMaxHPrate,7;
+      bonus bAtkRate,6;
+      bonus bMatkRate,6;
+  - Id: 73286
+    AegisName: Foil_Boltfeather_Card
+    Name: Foil Boltfeather Card
+    Original: Boltfeather_Card
+    Type: Card
+    Buy: 42800
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bBaseAtk,42;
+      bonus2 bAddEle,Ele_Earth,14;
+  - Id: 73287
+    AegisName: Foil_Skerry_Ogre_Card
+    Name: Foil Skerry Ogre Card
+    Original: Skerry_Ogre_Card
+    Type: Card
+    Buy: 43200
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHPrate,13;
+      bonus bVit,5;
+      bonus2 bResEff,Eff_Stun,6000;
+  - Id: 73288
+    AegisName: Foil_Storm_Scrivener_Card
+    Name: Foil Storm Scrivener Card
+    Original: Storm_Scrivener_Card
+    Type: Card
+    Buy: 43600
+    Weight: 10
+    Locations:
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bInt,6;
+      bonus2 bMagicAtkEle,Ele_Wind,21;
+      bonus bCastrate,-7;
+  - Id: 73289
+    AegisName: Foil_Screeborer_Card
+    Name: Foil Screeborer Card
+    Original: Screeborer_Card
+    Type: Card
+    Buy: 44000
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHPrate,10;
+      bonus2 bSubEle,Ele_Earth,12;
+      bonus bLuk,5;
+  - Id: 73290
+    AegisName: Foil_Boltstone_Brute_Card
+    Name: Foil Boltstone Brute Card
+    Original: Boltstone_Brute_Card
+    Type: Card
+    Buy: 44400
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bDef,12;
+      bonus2 bSubEle,Ele_Wind,18;
+      bonus bMaxHPrate,7;
+  - Id: 73291
+    AegisName: Foil_Riven_Jotun_Card
+    Name: Foil Riven Jotun Card
+    Original: Riven_Jotun_Card
+    Type: Card
+    Buy: 44800
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bBaseAtk,36;
+      bonus bCritAtkRate,16;
+  - Id: 73292
+    AegisName: Foil_Hollowhorn_Card
+    Name: Foil Hollowhorn Card
+    Original: Hollowhorn_Card
+    Type: Card
+    Buy: 45200
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAtkRate,6;
+      bonus bMatkRate,6;
+      bonus2 bSubClass,Class_Boss,6;
   - Id: 73786
     AegisName: Foil_Withered_Willow_Card
     Name: Foil Withered Willow Card
@@ -108309,6 +108902,180 @@ Body:
     Script: |
       bonus bBaseAtk,42;
       bonus2 bAddRace,RC_Angel,16;
+  - Id: 83280
+    AegisName: Elite_Cloudmane_Cub_Card
+    Name: Elite Cloudmane Cub Card
+    Original: Cloudmane_Cub_Card
+    Type: Card
+    Buy: 40400
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,14;
+      bonus2 bSubEle,Ele_Wind,16;
+      bonus bAgi,5;
+  - Id: 83281
+    AegisName: Elite_Driftpetal_Moth_Card
+    Name: Elite Driftpetal Moth Card
+    Original: Driftpetal_Moth_Card
+    Type: Card
+    Buy: 40800
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Wind,28;
+      bonus bMaxHPrate,7;
+      bonus bFlee,16;
+  - Id: 83282
+    AegisName: Elite_Updraft_Heron_Card
+    Name: Elite Updraft Heron Card
+    Original: Updraft_Heron_Card
+    Type: Card
+    Buy: 41200
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,6;
+      bonus2 bMagicAtkEle,Ele_Wind,21;
+      bonus bUseSPrate,-7;
+  - Id: 83283
+    AegisName: Elite_Skymare_Card
+    Name: Elite Skymare Card
+    Original: Skymare_Card
+    Type: Card
+    Buy: 41600
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,11;
+      bonus bAgi,7;
+      bonus bAspdRate,6;
+  - Id: 83284
+    AegisName: Elite_Brinkhorn_Ram_Card
+    Name: Elite Brinkhorn Ram Card
+    Original: Brinkhorn_Ram_Card
+    Type: Card
+    Buy: 42000
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDef,14;
+      bonus2 bSubEle,Ele_Earth,21;
+      bonus bMaxHPrate,7;
+  - Id: 83286
+    AegisName: Elite_Boltfeather_Card
+    Name: Elite Boltfeather Card
+    Original: Boltfeather_Card
+    Type: Card
+    Buy: 42800
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bBaseAtk,49;
+      bonus2 bAddEle,Ele_Earth,16;
+  - Id: 83287
+    AegisName: Elite_Skerry_Ogre_Card
+    Name: Elite Skerry Ogre Card
+    Original: Skerry_Ogre_Card
+    Type: Card
+    Buy: 43200
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,15;
+      bonus bVit,6;
+      bonus2 bResEff,Eff_Stun,7000;
+  - Id: 83288
+    AegisName: Elite_Storm_Scrivener_Card
+    Name: Elite Storm Scrivener Card
+    Original: Storm_Scrivener_Card
+    Type: Card
+    Buy: 43600
+    Weight: 10
+    Locations:
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,7;
+      bonus2 bMagicAtkEle,Ele_Wind,25;
+      bonus bCastrate,-8;
+  - Id: 83289
+    AegisName: Elite_Screeborer_Card
+    Name: Elite Screeborer Card
+    Original: Screeborer_Card
+    Type: Card
+    Buy: 44000
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,12;
+      bonus2 bSubEle,Ele_Earth,14;
+      bonus bLuk,6;
+  - Id: 83290
+    AegisName: Elite_Boltstone_Brute_Card
+    Name: Elite Boltstone Brute Card
+    Original: Boltstone_Brute_Card
+    Type: Card
+    Buy: 44400
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDef,14;
+      bonus2 bSubEle,Ele_Wind,21;
+      bonus bMaxHPrate,8;
+  - Id: 83291
+    AegisName: Elite_Riven_Jotun_Card
+    Name: Elite Riven Jotun Card
+    Original: Riven_Jotun_Card
+    Type: Card
+    Buy: 44800
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bBaseAtk,42;
+      bonus bCritAtkRate,19;
   - Id: 83786
     AegisName: Elite_Withered_Willow_Card
     Name: Elite Withered Willow Card
@@ -112065,6 +112832,26 @@ Body:
       BuyingStore: true
     Script: |
       callfunc "F_AlbBook", 2, 55;
+  - Id: 62106
+    AegisName: Album_WindscarAdrift
+    Name: Windscar Adrift Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 56;
+  - Id: 62107
+    AegisName: Album_CloudbreakCoil
+    Name: Cloudbreak Coil Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 57;
   # End of card albums.
 
 

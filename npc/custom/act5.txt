@@ -3,6 +3,9 @@
 //= camp, once the character has beaten the Pale King. As in the other acts, every map is a clone of an official one
 //= (deploy/maps.py), and the camp has every service Hunter's Rest has.
 //=
+//= After the Valkyrie Queen, Windscar Heights also has the portal to Skyfall, for levels 160 to 185 (#236): Windscar
+//= Adrift (windscar_adrift.txt) and Cloudbreak Coil (cloudbreak_coil.txt), the heights and the ridge broken loose.
+//=
 //= Skyreach > Windscar Heights > Cloudbreak Ridge > Rimeholt F1 to F3 > Allfather's Temple F1 to F3 > Einherjar Forge
 //= > Hall of the Slain, with side ways: the Wyrm's Roost below Cloudbreak Ridge, and the hall's back door to the
 //= camp's north gate, which opens once the account has reached the hall.
@@ -24,6 +27,8 @@ a5_tem02	mapflag	loadevent
 a5_tem03	mapflag	loadevent
 a5_forge	mapflag	loadevent
 a5_dun04	mapflag	loadevent
+a5_isles	mapflag	loadevent
+a5_coil	mapflag	loadevent
 
 //===== Warps ================================================
 // As in the other acts, each warp sits where the original map's own warp was, and exits whose original neighbors
@@ -80,6 +85,26 @@ OnTouch:
 	callfunc "F_ActGate", 5, "a5_dun04", 48, 83;
 	end;
 }
+// Skyfall: the portal is on Windscar Heights, southwest of the waypoint. Only characters who have beaten the Valkyrie
+// Queen get through (F_ActLocked in acts.txt).
+a5_fild01,180,350,0	script	Skyfall Portal	WARPNPC,1,1,{
+OnTouch:
+	if (callfunc("F_ActLocked", 5, inarray($@A5Maps$, "a5_isles"))) {
+		dispbottom "There's nothing on the other side of this but sky, a long way down. Only somebody who has beaten " +
+			"the Valkyrie Queen would dare.";
+		end;
+	}
+	warp "a5_isles", 142, 28;
+	end;
+
+OnInit:
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(97012) == 1";	// F_WhereNext, acts.txt
+	end;
+}
+a5_isles,142,23,0	warp	a5_isles_fild01	1,1,a5_fild01,183,345
+a5_isles,228,240,0	warp	a5_isles_coil	1,1,a5_coil,58,312
+a5_coil,53,312,0	warp	a5_coil_isles	1,1,a5_isles,222,234
+
 // Signs at both ends, so the gate's portals read as the way to and from camp.
 a5_dun04,44,87,4	script	To Skyreach#a5	2_BOARD1,{
 	mes "^777777Through the back door: Skyreach, the camp.^000000";
@@ -200,6 +225,89 @@ a5_dun04,0,0	monster	Valkyrie Sentinel	31045,8
 a5_dun04,0,0	monster	Einherjar Knight	31046,6
 a5_dun04,48,52,4,8	boss_monster	Valkyrie Queen	31055,1,300000,150000
 
+// Windscar Adrift (160-164): eleven islands with no way across but the flights (windscar_adrift.txt). Cloudmane Cubs
+// come in packs, Skymares hold the open grass and Brinkhorn Rams the rims, and Updraft Herons shoot from the high
+// ground. Driftpetal Moths hang around where the flights land. Everything attacks on sight, except on the rest island,
+// which has nothing on it.
+a5_isles,155,95,28,27	monster	Cloudmane Cub	31604,12
+a5_isles,222,52,18,12	monster	Cloudmane Cub	31604,4
+a5_isles,88,115,18,30	monster	Cloudmane Cub	31604,8
+a5_isles,138,160,20,18	monster	Cloudmane Cub	31604,3
+a5_isles,95,187,14,12	monster	Cloudmane Cub	31604,4
+a5_isles,65,232,25,8	monster	Cloudmane Cub	31604,3
+a5_isles,190,215,35,20	monster	Cloudmane Cub	31604,8
+a5_isles,212,108,12,14	monster	Cloudmane Cub	31604,3
+a5_isles,119,57,3,3	monster	Driftpetal Moth	31605,5,45000,15000
+a5_isles,56,124,3,3	monster	Driftpetal Moth	31605,5,45000,15000
+a5_isles,58,154,3,3	monster	Driftpetal Moth	31605,5,45000,15000
+a5_isles,101,241,3,3	monster	Driftpetal Moth	31605,5,45000,15000
+a5_isles,133,229,3,3	monster	Driftpetal Moth	31605,5,45000,15000
+a5_isles,202,190,3,3	monster	Driftpetal Moth	31605,5,45000,15000
+a5_isles,244,167,3,3	monster	Driftpetal Moth	31605,5,45000,15000
+a5_isles,178,141,3,3	monster	Driftpetal Moth	31605,5,45000,15000
+a5_isles,252,104,3,3	monster	Driftpetal Moth	31605,5,45000,15000
+a5_isles,218,60,3,3	monster	Driftpetal Moth	31605,5,45000,15000
+a5_isles,178,235,20,14	monster	Skymare	31607,9,20000,10000
+a5_isles,180,90,15,15	monster	Skymare	31607,8,20000,10000
+a5_isles,205,112,14,12	monster	Skymare	31607,8,20000,10000
+a5_isles,232,212,10,16	monster	Brinkhorn Ram	31608,10,20000,10000
+a5_isles,50,80,14,10	monster	Brinkhorn Ram	31608,5,20000,10000
+a5_isles,145,165,12,12	monster	Brinkhorn Ram	31608,6,20000,10000
+a5_isles,101,212,11,14	monster	Brinkhorn Ram	31608,9,20000,10000
+a5_isles,88,115,18,30	monster	Updraft Heron	31606,5,25000,10000
+a5_isles,198,163,18,6	monster	Updraft Heron	31606,4,25000,10000
+a5_isles,250,104,7,8	monster	Updraft Heron	31606,6,25000,10000
+a5_isles,194,227,0,0	boss_monster	The Unmoored	31609,1,1200000,300000
+
+// Cloudbreak Coil (165-169): the giants and the wardens (cloudbreak_coil.txt). The giants hold the maze in the west,
+// the stairs and the pass's middle, and the wardens its southern road and its east. They meet in the west gallery, on
+// the round island and along the long terrace. Hollowhorn waits in his ring in the northeast.
+a5_coil,95,325,22,8	monster	Skerry Ogre	31611,8
+a5_coil,120,262,8,24	monster	Skerry Ogre	31611,8
+a5_coil,88,210,18,18	monster	Skerry Ogre	31611,6
+a5_coil,73,145,9,40	monster	Skerry Ogre	31611,6
+a5_coil,135,148,28,10	monster	Skerry Ogre	31611,4
+a5_coil,92,150,8,32	monster	Skerry Ogre	31611,3
+a5_coil,150,192,45,8	monster	Skerry Ogre	31611,3
+a5_coil,250,215,14,12	monster	Skerry Ogre	31611,2
+a5_coil,73,290,29,8	monster	Screeborer	31613,5,20000,10000
+a5_coil,73,250,29,8	monster	Screeborer	31613,5,20000,10000
+a5_coil,120,262,8,24	monster	Screeborer	31613,3,20000,10000
+a5_coil,73,145,9,40	monster	Screeborer	31613,3,20000,10000
+a5_coil,135,148,28,10	monster	Screeborer	31613,2,20000,10000
+a5_coil,225,305,12,12	monster	Screeborer	31613,2,20000,10000
+a5_coil,278,305,12,12	monster	Screeborer	31613,2,20000,10000
+a5_coil,120,262,8,24	monster	Riven Jotun	31615,3,25000,10000
+a5_coil,88,210,18,18	monster	Riven Jotun	31615,3,25000,10000
+a5_coil,135,148,28,10	monster	Riven Jotun	31615,1,25000,10000
+a5_coil,150,192,45,8	monster	Riven Jotun	31615,2,25000,10000
+a5_coil,250,215,14,12	monster	Riven Jotun	31615,2,25000,10000
+a5_coil,252,342,20,12	monster	Riven Jotun	31615,2,25000,10000
+a5_coil,73,145,9,40	monster	Boltfeather	31610,8
+a5_coil,130,82,30,10	monster	Boltfeather	31610,10
+a5_coil,185,130,14,38	monster	Boltfeather	31610,8
+a5_coil,135,148,28,10	monster	Boltfeather	31610,5
+a5_coil,92,150,8,32	monster	Boltfeather	31610,4
+a5_coil,150,192,45,8	monster	Boltfeather	31610,4
+a5_coil,252,342,20,12	monster	Boltfeather	31610,3
+a5_coil,130,82,30,10	monster	Storm Scrivener	31612,3,20000,10000
+a5_coil,185,130,14,38	monster	Storm Scrivener	31612,3,20000,10000
+a5_coil,135,148,28,10	monster	Storm Scrivener	31612,2,20000,10000
+a5_coil,92,150,8,32	monster	Storm Scrivener	31612,2,20000,10000
+a5_coil,150,192,45,8	monster	Storm Scrivener	31612,2,20000,10000
+a5_coil,250,215,14,12	monster	Storm Scrivener	31612,1,20000,10000
+a5_coil,252,342,20,12	monster	Storm Scrivener	31612,2,20000,10000
+a5_coil,73,145,9,40	monster	Boltstone Brute	31614,3,25000,10000
+a5_coil,130,82,30,10	monster	Boltstone Brute	31614,4,25000,10000
+a5_coil,185,130,14,38	monster	Boltstone Brute	31614,3,25000,10000
+a5_coil,135,148,28,10	monster	Boltstone Brute	31614,2,25000,10000
+a5_coil,92,150,8,32	monster	Boltstone Brute	31614,1,25000,10000
+a5_coil,150,192,45,8	monster	Boltstone Brute	31614,2,25000,10000
+a5_coil,250,215,14,12	monster	Boltstone Brute	31614,1,25000,10000
+a5_coil,225,305,12,12	monster	Boltstone Brute	31614,1,25000,10000
+a5_coil,278,305,12,12	monster	Boltstone Brute	31614,1,25000,10000
+a5_coil,252,284,0,0	boss_monster	Hollowhorn	31616,1,1200000,300000
+
 //===== Areas ================================================
 // Act 5's areas and waypoints, for the area banners and waypoints in acts.txt.
 
@@ -208,16 +316,22 @@ a5_dun04,48,52,4,8	boss_monster	Valkyrie Queen	31055,1,300000,150000
 
 OnInit:
 	setarray $@A5Maps$, "a5_camp", "a5_fild01", "a5_fild02", "a5_wyrm01", "a5_wyrm02", "a5_ice01", "a5_ice02",
-		"a5_ice03", "a5_tem01", "a5_tem02", "a5_tem03", "a5_forge", "a5_dun04";
+		"a5_ice03", "a5_tem01", "a5_tem02", "a5_tem03", "a5_forge", "a5_dun04",
+		"a5_isles", "a5_coil";
 	setarray $@A5Names$, "Skyreach", "Windscar Heights", "Cloudbreak Ridge", "Wyrm's Roost F1", "Wyrm's Roost F2",
 		"Rimeholt F1", "Rimeholt F2", "Rimeholt F3", "Allfather's Temple F1", "Allfather's Temple F2",
-		"Allfather's Temple F3", "Einherjar Forge", "Hall of the Slain";
-	setarray $@A5MinLevel, 0, 87, 88, 91, 93, 89, 90, 91, 92, 93, 94, 96, 98;
-	setarray $@A5MaxLevel, 0, 89, 90, 93, 95, 91, 92, 93, 94, 95, 96, 98, 99;
+		"Allfather's Temple F3", "Einherjar Forge", "Hall of the Slain",
+		"Windscar Adrift", "Cloudbreak Coil";
+	setarray $@A5MinLevel, 0, 87, 88, 91, 93, 89, 90, 91, 92, 93, 94, 96, 98, 160, 165;
+	setarray $@A5MaxLevel, 0, 89, 90, 93, 95, 91, 92, 93, 94, 95, 96, 98, 99, 164, 169;
+	// The quest a character must have finished to travel to an area, 0 for none (F_ActLocked in acts.txt): Skyfall
+	// opens with the Valkyrie Queen's.
+	setarray $@A5Unlock[13], 90404, 90404;
 	setarray $@A5WaypointMaps$, "a5_camp", "a5_fild01", "a5_fild02", "a5_wyrm01", "a5_wyrm02", "a5_ice01",
-		"a5_ice02", "a5_ice03", "a5_tem01", "a5_tem02", "a5_tem03", "a5_forge", "a5_dun04";
-	setarray $@A5WaypointX, 100, 200, 347, 271, 115, 157, 151, 149, 100, 28, 120, 140, 48;
-	setarray $@A5WaypointY, 160, 367, 130, 270, 30, 15, 139, 24, 146, 180, 54, 133, 11;
+		"a5_ice02", "a5_ice03", "a5_tem01", "a5_tem02", "a5_tem03", "a5_forge", "a5_dun04", "a5_isles",
+		"a5_coil";
+	setarray $@A5WaypointX, 100, 200, 347, 271, 115, 157, 151, 149, 100, 28, 120, 140, 48, 197, 66;
+	setarray $@A5WaypointY, 160, 367, 130, 270, 30, 15, 139, 24, 146, 180, 54, 133, 11, 148, 323;
 	end;
 }
 
@@ -236,6 +350,8 @@ a5_tem02,31,180,4	duplicate(Waypoint)	Waypoint#409	1_JOURNEY_STONE_D,3,3
 a5_tem03,123,53,4	duplicate(Waypoint)	Waypoint#410	1_JOURNEY_STONE_D,3,3
 a5_forge,141,129,4	duplicate(Waypoint)	Waypoint#411	1_JOURNEY_STONE_D,3,3
 a5_dun04,50,13,4	duplicate(Waypoint)	Waypoint#412	1_JOURNEY_STONE_D,3,3
+a5_isles,194,148,4	duplicate(Waypoint)	Waypoint#413	1_JOURNEY_STONE_F,3,3
+a5_coil,63,323,4	duplicate(Waypoint)	Waypoint#414	1_JOURNEY_STONE_F,3,3
 
 //===== Skyreach =============================================
 // Every service Hunter's Rest has (starter_camp.txt and the files it names), in small groups: the Kafra, Healer and

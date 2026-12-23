@@ -1532,6 +1532,8 @@ enum sc_type : int16 {
 	SC_CAMP_PEARL,
 	SC_CAMP_MARROW,
 	SC_CAMP_LIGHT,
+	SC_CAMP_GALE,
+	SC_CAMP_CLOUD,
 
 	SC_MAX, //Automatically updated max, used in for's to check we are within bounds.
 };

@@ -947,6 +947,501 @@
    "p90": 24.26
   },
   {
+   "item": 61515,
+   "name": "Glasstorm Pike",
+   "kind": "skill unique",
+   "band": "soulfall",
+   "job": "Rune_Knight",
+   "source": "Glasstorm Serpent (L119), 1.50% a kill, 1 on a respawn timer (drop alone: median 21 h, 90th percentile 69 h), or the Cash Shop",
+   "sure": 23.16,
+   "median": 20.89,
+   "p90": 23.16
+  },
+  {
+   "item": 61504,
+   "name": "Slagtusk Guard",
+   "kind": "skill unique",
+   "band": "soulfall",
+   "job": "Royal_Guard",
+   "source": "Slag Tusker (L108), 1.50% a kill, 1 on a respawn timer (drop alone: median 20 h, 90th percentile 66 h), or the Cash Shop",
+   "sure": 23.16,
+   "median": 19.93,
+   "p90": 23.16
+  },
+  {
+   "item": 61508,
+   "name": "Kindled Crown",
+   "kind": "skill unique",
+   "band": "soulfall",
+   "job": "Warlock",
+   "source": "Kindled Queen (L109), 1.50% a kill, 1 on a respawn timer (drop alone: median 21 h, 90th percentile 69 h), or the Cash Shop",
+   "sure": 23.16,
+   "median": 20.89,
+   "p90": 23.16
+  },
+  {
+   "item": 61521,
+   "name": "Miasma Censer",
+   "kind": "skill unique",
+   "band": "soulfall",
+   "job": "Sorcerer",
+   "source": "Cinderdrop (L106), 0.10% a kill, farming a1_ember02 (drop alone: median 9.7 h, 90th percentile 32 h), or the Cash Shop",
+   "sure": 23.16,
+   "median": 9.73,
+   "p90": 23.16
+  },
+  {
+   "item": 61514,
+   "name": "Stormfang Greaves",
+   "kind": "skill unique",
+   "band": "soulfall",
+   "job": "Ranger",
+   "source": "Old Stormfang (L118), 1.40% a kill, 1 on a respawn timer (drop alone: median 9.2 h, 90th percentile 30 h), or the Cash Shop",
+   "sure": 23.16,
+   "median": 9.17,
+   "p90": 23.16
+  },
+  {
+   "item": 61523,
+   "name": "Wayfarer's Refrain",
+   "kind": "skill unique",
+   "band": "soulfall",
+   "job": "Minstrel",
+   "source": "Squall Wisp (L117), 0.10% a kill, farming a2_glass02 (drop alone: median 13 h, 90th percentile 42 h), or the Cash Shop",
+   "sure": 23.16,
+   "median": 12.6,
+   "p90": 23.16
+  },
+  {
+   "item": 61526,
+   "name": "Serpent's Cadence",
+   "kind": "skill unique",
+   "band": "soulfall",
+   "job": "Wanderer",
+   "source": "Glasstorm Serpent (L119), 1.50% a kill, 1 on a respawn timer (drop alone: median 21 h, 90th percentile 69 h), or the Cash Shop",
+   "sure": 23.16,
+   "median": 20.89,
+   "p90": 23.16
+  },
+  {
+   "item": 61510,
+   "name": "Sunfire Scarab Brooch",
+   "kind": "skill unique",
+   "band": "soulfall",
+   "job": "Arch_Bishop",
+   "source": "Sunfire Scarab (L113), 0.10% a kill, farming a2_glass01 (drop alone: median 13 h, 90th percentile 43 h), or the Cash Shop",
+   "sure": 23.16,
+   "median": 12.88,
+   "p90": 23.16
+  },
+  {
+   "item": 61530,
+   "name": "Twinlight Gavel",
+   "kind": "skill unique",
+   "band": "soulfall",
+   "job": "Arch_Bishop",
+   "source": "Sunfire Scarab (L113), 0.10% a kill, farming a2_glass01 (drop alone: median 13 h, 90th percentile 43 h), or the Cash Shop",
+   "sure": 23.16,
+   "median": 12.88,
+   "p90": 23.16
+  },
+  {
+   "item": 61531,
+   "name": "Dragonspine Fists",
+   "kind": "skill unique",
+   "band": "soulfall",
+   "job": "Sura",
+   "source": "Heartfire (L112), 1.50% a kill, 1 on a respawn timer (drop alone: median 24 h, 90th percentile 79 h), or the Cash Shop",
+   "sure": 23.16,
+   "median": 23.16,
+   "p90": 23.16
+  },
+  {
+   "item": 61534,
+   "name": "Foundry's Verdict",
+   "kind": "skill unique",
+   "band": "soulfall",
+   "job": "Mechanic",
+   "source": "Slag Tusker (L108), 1.50% a kill, 1 on a respawn timer (drop alone: median 20 h, 90th percentile 66 h), or the Cash Shop",
+   "sure": 23.16,
+   "median": 19.93,
+   "p90": 23.16
+  },
+  {
+   "item": 61511,
+   "name": "Glasshide Bulwark",
+   "kind": "skill unique",
+   "band": "soulfall",
+   "job": "Genetic",
+   "source": "Glasshide Mammoth (L115), 1.40% a kill, 1 on a respawn timer (drop alone: median 9.2 h, 90th percentile 30 h), or the Cash Shop",
+   "sure": 23.16,
+   "median": 9.17,
+   "p90": 23.16
+  },
+  {
+   "item": 61539,
+   "name": "Nightglass Talons",
+   "kind": "skill unique",
+   "band": "soulfall",
+   "job": "Guillotine_Cross",
+   "source": "Sunfire Scarab (L113), 0.10% a kill, farming a2_glass01 (drop alone: median 13 h, 90th percentile 43 h), or the Cash Shop",
+   "sure": 23.16,
+   "median": 12.88,
+   "p90": 23.16
+  },
+  {
+   "item": 61541,
+   "name": "Trickster's Recurve",
+   "kind": "skill unique",
+   "band": "soulfall",
+   "job": "Shadow_Chaser",
+   "source": "Old Stormfang (L118), 1.40% a kill, 1 on a respawn timer (drop alone: median 9.2 h, 90th percentile 30 h), or the Cash Shop",
+   "sure": 23.16,
+   "median": 9.17,
+   "p90": 23.16
+  },
+  {
+   "item": 61548,
+   "name": "Hundred-Petal Tanto",
+   "kind": "skill unique",
+   "band": "soulfall",
+   "job": "Kagerou",
+   "source": "Old Mudjaw (L128), 1.40% a kill, 1 on a respawn timer (drop alone: median 9.2 h, 90th percentile 30 h), or the Cash Shop",
+   "sure": 23.16,
+   "median": 9.17,
+   "p90": 23.16
+  },
+  {
+   "item": 61548,
+   "name": "Hundred-Petal Tanto",
+   "kind": "skill unique",
+   "band": "soulfall",
+   "job": "Oboro",
+   "source": "Old Mudjaw (L128), 1.40% a kill, 1 on a respawn timer (drop alone: median 9.2 h, 90th percentile 30 h), or the Cash Shop",
+   "sure": 23.16,
+   "median": 9.17,
+   "p90": 23.16
+  },
+  {
+   "item": 61551,
+   "name": "Sundance Repeater",
+   "kind": "skill unique",
+   "band": "soulfall",
+   "job": "Rebellion",
+   "source": "Keelbreaker (L134), 1.50% a kill, 1 on a respawn timer (drop alone: median 21 h, 90th percentile 69 h), or the Cash Shop",
+   "sure": 23.16,
+   "median": 20.89,
+   "p90": 23.16
+  },
+  {
+   "item": 61554,
+   "name": "Daybreak Codex",
+   "kind": "skill unique",
+   "band": "soulfall",
+   "job": "Star_Emperor",
+   "source": "Stormcaller Squid (L132), 0.10% a kill, farming a3_tide02 (drop alone: median 18 h, 90th percentile 58 h), or the Cash Shop",
+   "sure": 23.16,
+   "median": 17.54,
+   "p90": 23.16
+  },
+  {
+   "item": 61557,
+   "name": "Ferryman's Lantern",
+   "kind": "skill unique",
+   "band": "soulfall",
+   "job": "Soul_Reaper",
+   "source": "Drowned Banyan (L129), 1.50% a kill, 1 on a respawn timer (drop alone: median 4.6 h, 90th percentile 15 h), or the Cash Shop",
+   "sure": 23.16,
+   "median": 4.6,
+   "p90": 15.3
+  },
+  {
+   "item": 61558,
+   "name": "Cowl of Restless Souls",
+   "kind": "skill unique",
+   "band": "soulfall",
+   "job": "Soul_Reaper",
+   "source": "Drowned Banyan (L129), 1.50% a kill, 1 on a respawn timer (drop alone: median 4.6 h, 90th percentile 15 h), or the Cash Shop",
+   "sure": 23.16,
+   "median": 4.6,
+   "p90": 15.3
+  },
+  {
+   "item": 61560,
+   "name": "Understudy's Knife",
+   "kind": "skill unique",
+   "band": "soulfall",
+   "job": "Super_Novice_E",
+   "source": "Mangrove Dryad (L127), 0.10% a kill, farming a3_tide01 (drop alone: median 13 h, 90th percentile 44 h), or the Cash Shop",
+   "sure": 23.16,
+   "median": 13.29,
+   "p90": 23.16
+  },
+  {
+   "item": 61563,
+   "name": "Crowcall Foxtail",
+   "kind": "skill unique",
+   "band": "soulfall",
+   "job": "Summoner",
+   "source": "Mangrove Dryad (L127), 0.10% a kill, farming a3_tide01 (drop alone: median 13 h, 90th percentile 44 h), or the Cash Shop",
+   "sure": 23.16,
+   "median": 13.29,
+   "p90": 23.16
+  },
+  {
+   "item": 61515,
+   "name": "Glasstorm Pike",
+   "kind": "skill unique",
+   "band": "skyfall",
+   "job": "Rune_Knight",
+   "source": "Glasstorm Serpent (L119), 1.50% a kill, 1 on a respawn timer (drop alone: median 21 h, 90th percentile 69 h), or the Cash Shop",
+   "sure": 26.2,
+   "median": 20.89,
+   "p90": 26.2
+  },
+  {
+   "item": 61518,
+   "name": "Dawnbreaker's Vow",
+   "kind": "skill unique",
+   "band": "skyfall",
+   "job": "Royal_Guard",
+   "source": "Heartfire (L112), 1.50% a kill, 1 on a respawn timer (drop alone: median 24 h, 90th percentile 79 h), or the Cash Shop",
+   "sure": 26.2,
+   "median": 23.77,
+   "p90": 26.2
+  },
+  {
+   "item": 61508,
+   "name": "Kindled Crown",
+   "kind": "skill unique",
+   "band": "skyfall",
+   "job": "Warlock",
+   "source": "Kindled Queen (L109), 1.50% a kill, 1 on a respawn timer (drop alone: median 21 h, 90th percentile 69 h), or the Cash Shop",
+   "sure": 26.2,
+   "median": 20.89,
+   "p90": 26.2
+  },
+  {
+   "item": 61512,
+   "name": "Glassmaw Shroud",
+   "kind": "skill unique",
+   "band": "skyfall",
+   "job": "Sorcerer",
+   "source": "Glassmaw (L116), 1.50% a kill, 1 on a respawn timer (drop alone: median 21 h, 90th percentile 69 h), or the Cash Shop",
+   "sure": 26.2,
+   "median": 20.89,
+   "p90": 26.2
+  },
+  {
+   "item": 61514,
+   "name": "Stormfang Greaves",
+   "kind": "skill unique",
+   "band": "skyfall",
+   "job": "Ranger",
+   "source": "Old Stormfang (L118), 1.40% a kill, 1 on a respawn timer (drop alone: median 9.2 h, 90th percentile 30 h), or the Cash Shop",
+   "sure": 26.2,
+   "median": 9.17,
+   "p90": 26.2
+  },
+  {
+   "item": 61523,
+   "name": "Wayfarer's Refrain",
+   "kind": "skill unique",
+   "band": "skyfall",
+   "job": "Minstrel",
+   "source": "Squall Wisp (L117), 0.10% a kill, farming a2_glass02 (drop alone: median 13 h, 90th percentile 42 h), or the Cash Shop",
+   "sure": 26.2,
+   "median": 12.6,
+   "p90": 26.2
+  },
+  {
+   "item": 61525,
+   "name": "Tremolo Locket",
+   "kind": "skill unique",
+   "band": "skyfall",
+   "job": "Wanderer",
+   "source": "Cinderdrop (L106), 0.10% a kill, farming a1_ember02 (drop alone: median 9.7 h, 90th percentile 32 h), or the Cash Shop",
+   "sure": 26.2,
+   "median": 9.73,
+   "p90": 26.2
+  },
+  {
+   "item": 61528,
+   "name": "Quakestep Slippers",
+   "kind": "skill unique",
+   "band": "skyfall",
+   "job": "Wanderer",
+   "source": "Glasshide Mammoth (L115), 1.40% a kill, 1 on a respawn timer (drop alone: median 9.2 h, 90th percentile 30 h), or the Cash Shop",
+   "sure": 26.2,
+   "median": 9.17,
+   "p90": 26.2
+  },
+  {
+   "item": 61510,
+   "name": "Sunfire Scarab Brooch",
+   "kind": "skill unique",
+   "band": "skyfall",
+   "job": "Arch_Bishop",
+   "source": "Sunfire Scarab (L113), 0.10% a kill, farming a2_glass01 (drop alone: median 13 h, 90th percentile 43 h), or the Cash Shop",
+   "sure": 26.2,
+   "median": 12.88,
+   "p90": 26.2
+  },
+  {
+   "item": 61530,
+   "name": "Twinlight Gavel",
+   "kind": "skill unique",
+   "band": "skyfall",
+   "job": "Arch_Bishop",
+   "source": "Sunfire Scarab (L113), 0.10% a kill, farming a2_glass01 (drop alone: median 13 h, 90th percentile 43 h), or the Cash Shop",
+   "sure": 26.2,
+   "median": 12.88,
+   "p90": 26.2
+  },
+  {
+   "item": 61531,
+   "name": "Dragonspine Fists",
+   "kind": "skill unique",
+   "band": "skyfall",
+   "job": "Sura",
+   "source": "Heartfire (L112), 1.50% a kill, 1 on a respawn timer (drop alone: median 24 h, 90th percentile 79 h), or the Cash Shop",
+   "sure": 26.2,
+   "median": 23.77,
+   "p90": 26.2
+  },
+  {
+   "item": 61534,
+   "name": "Foundry's Verdict",
+   "kind": "skill unique",
+   "band": "skyfall",
+   "job": "Mechanic",
+   "source": "Slag Tusker (L108), 1.50% a kill, 1 on a respawn timer (drop alone: median 20 h, 90th percentile 66 h), or the Cash Shop",
+   "sure": 26.2,
+   "median": 19.93,
+   "p90": 26.2
+  },
+  {
+   "item": 61511,
+   "name": "Glasshide Bulwark",
+   "kind": "skill unique",
+   "band": "skyfall",
+   "job": "Genetic",
+   "source": "Glasshide Mammoth (L115), 1.40% a kill, 1 on a respawn timer (drop alone: median 9.2 h, 90th percentile 30 h), or the Cash Shop",
+   "sure": 26.2,
+   "median": 9.17,
+   "p90": 26.2
+  },
+  {
+   "item": 61539,
+   "name": "Nightglass Talons",
+   "kind": "skill unique",
+   "band": "skyfall",
+   "job": "Guillotine_Cross",
+   "source": "Sunfire Scarab (L113), 0.10% a kill, farming a2_glass01 (drop alone: median 13 h, 90th percentile 43 h), or the Cash Shop",
+   "sure": 26.2,
+   "median": 12.88,
+   "p90": 26.2
+  },
+  {
+   "item": 61541,
+   "name": "Trickster's Recurve",
+   "kind": "skill unique",
+   "band": "skyfall",
+   "job": "Shadow_Chaser",
+   "source": "Old Stormfang (L118), 1.40% a kill, 1 on a respawn timer (drop alone: median 9.2 h, 90th percentile 30 h), or the Cash Shop",
+   "sure": 26.2,
+   "median": 9.17,
+   "p90": 26.2
+  },
+  {
+   "item": 61548,
+   "name": "Hundred-Petal Tanto",
+   "kind": "skill unique",
+   "band": "skyfall",
+   "job": "Kagerou",
+   "source": "Old Mudjaw (L128), 1.40% a kill, 1 on a respawn timer (drop alone: median 9.2 h, 90th percentile 30 h), or the Cash Shop",
+   "sure": 26.2,
+   "median": 9.17,
+   "p90": 26.2
+  },
+  {
+   "item": 61548,
+   "name": "Hundred-Petal Tanto",
+   "kind": "skill unique",
+   "band": "skyfall",
+   "job": "Oboro",
+   "source": "Old Mudjaw (L128), 1.40% a kill, 1 on a respawn timer (drop alone: median 9.2 h, 90th percentile 30 h), or the Cash Shop",
+   "sure": 26.2,
+   "median": 9.17,
+   "p90": 26.2
+  },
+  {
+   "item": 61551,
+   "name": "Sundance Repeater",
+   "kind": "skill unique",
+   "band": "skyfall",
+   "job": "Rebellion",
+   "source": "Keelbreaker (L134), 1.50% a kill, 1 on a respawn timer (drop alone: median 21 h, 90th percentile 69 h), or the Cash Shop",
+   "sure": 26.2,
+   "median": 20.89,
+   "p90": 26.2
+  },
+  {
+   "item": 61555,
+   "name": "Moonrise Sandals",
+   "kind": "skill unique",
+   "band": "skyfall",
+   "job": "Star_Emperor",
+   "source": "Stormcaller Squid (L132), 0.10% a kill, farming a3_tide02 (drop alone: median 18 h, 90th percentile 58 h), or the Cash Shop",
+   "sure": 26.2,
+   "median": 17.54,
+   "p90": 26.2
+  },
+  {
+   "item": 61557,
+   "name": "Ferryman's Lantern",
+   "kind": "skill unique",
+   "band": "skyfall",
+   "job": "Soul_Reaper",
+   "source": "Drowned Banyan (L129), 1.50% a kill, 1 on a respawn timer (drop alone: median 4.6 h, 90th percentile 15 h), or the Cash Shop",
+   "sure": 26.2,
+   "median": 4.6,
+   "p90": 15.3
+  },
+  {
+   "item": 61558,
+   "name": "Cowl of Restless Souls",
+   "kind": "skill unique",
+   "band": "skyfall",
+   "job": "Soul_Reaper",
+   "source": "Drowned Banyan (L129), 1.50% a kill, 1 on a respawn timer (drop alone: median 4.6 h, 90th percentile 15 h), or the Cash Shop",
+   "sure": 26.2,
+   "median": 4.6,
+   "p90": 15.3
+  },
+  {
+   "item": 61560,
+   "name": "Understudy's Knife",
+   "kind": "skill unique",
+   "band": "skyfall",
+   "job": "Super_Novice_E",
+   "source": "Mangrove Dryad (L127), 0.10% a kill, farming a3_tide01 (drop alone: median 13 h, 90th percentile 44 h), or the Cash Shop",
+   "sure": 26.2,
+   "median": 13.29,
+   "p90": 26.2
+  },
+  {
+   "item": 61563,
+   "name": "Crowcall Foxtail",
+   "kind": "skill unique",
+   "band": "skyfall",
+   "job": "Summoner",
+   "source": "Mangrove Dryad (L127), 0.10% a kill, farming a3_tide01 (drop alone: median 13 h, 90th percentile 44 h), or the Cash Shop",
+   "sure": 26.2,
+   "median": 13.29,
+   "p90": 26.2
+  },
+  {
    "item": 61173,
    "name": "Embalmer's Wrappings",
    "kind": "exclusive",
@@ -3579,6 +4074,80 @@
    "p90": 11.26
   },
   {
+   "item": 61578,
+   "name": "The Third Rope",
+   "kind": "exclusive",
+   "source": "Thrice-Hanged Jack (L144), 1.50% a kill, 1 on a respawn timer",
+   "median": 18.02,
+   "p90": 59.93
+  },
+  {
+   "item": 61579,
+   "name": "Toll-Taker's Shroud",
+   "kind": "exclusive",
+   "source": "The Toll-Taker (L148), 1.50% a kill, 1 on a respawn timer",
+   "median": 18.02,
+   "p90": 59.93
+  },
+  {
+   "item": 61580,
+   "name": "Hark's Marching Boots",
+   "kind": "exclusive",
+   "source": "Captain Hark (L152), 1.50% a kill, 1 on a respawn timer",
+   "median": 18.02,
+   "p90": 59.93
+  },
+  {
+   "item": 61581,
+   "name": "The Fine Print",
+   "kind": "exclusive",
+   "source": "The Black Broker (L155), 1.50% a kill, 1 on a respawn timer",
+   "median": 18.02,
+   "p90": 59.93
+  },
+  {
+   "item": 61582,
+   "name": "Tilted Circlet",
+   "kind": "exclusive",
+   "source": "The False Chooser (L160), 1.50% a kill, 1 on a respawn timer",
+   "median": 18.02,
+   "p90": 59.93
+  },
+  {
+   "item": 61583,
+   "name": "Packer's Smock",
+   "kind": "exclusive",
+   "source": "Celine Kimi (L160), 2.00% a kill, once a run",
+   "median": 8.46,
+   "p90": 27.55,
+   "sure": 14.5
+  },
+  {
+   "item": 61584,
+   "name": "Hood of the Last Hour",
+   "kind": "exclusive",
+   "source": "Reaper Yanku (L159), 2.00% a kill, once a run",
+   "median": 8.46,
+   "p90": 27.55,
+   "sure": 14.5
+  },
+  {
+   "item": 61585,
+   "name": "Slipwind Greaves",
+   "kind": "exclusive",
+   "source": "The Unmoored (L164), 1.50% a kill, 1 on a respawn timer",
+   "median": 18.02,
+   "p90": 59.93
+  },
+  {
+   "item": 61586,
+   "name": "Hollowhorn's Answer",
+   "kind": "exclusive",
+   "source": "Hollowhorn (L169), 1.50% a kill, 1 on a respawn timer",
+   "median": 18.02,
+   "p90": 59.93
+  },
+  {
    "item": 66001,
    "name": "Last Rite",
    "kind": "mythic",
@@ -3679,6 +4248,20 @@
    "instance": "Malangdo Culvert",
    "clears": 60,
    "hours": 14.5
+  },
+  {
+   "item": 61583,
+   "name": "Packer's Smock",
+   "instance": "Horror Toy Factory",
+   "clears": 60,
+   "hours": 14.5
+  },
+  {
+   "item": 61584,
+   "name": "Hood of the Last Hour",
+   "instance": "Isle of Bios",
+   "clears": 60,
+   "hours": 14.5
   }
  ],
  "refines": [
@@ -3723,6 +4306,34 @@
    "to": 20,
    "median": 24.01,
    "p90": 32.1
+  },
+  {
+   "band": "soulfall",
+   "from": 10,
+   "to": 15,
+   "median": 9.18,
+   "p90": 12.62
+  },
+  {
+   "band": "soulfall",
+   "from": 15,
+   "to": 20,
+   "median": 26.39,
+   "p90": 35.29
+  },
+  {
+   "band": "skyfall",
+   "from": 10,
+   "to": 15,
+   "median": 7.41,
+   "p90": 10.18
+  },
+  {
+   "band": "skyfall",
+   "from": 15,
+   "to": 20,
+   "median": 21.29,
+   "p90": 28.47
   }
  ],
  "shadows": [
@@ -3874,6 +4485,36 @@
     "album": 2.88,
     "collection": 0.47,
     "bounties": 9.13
+   }
+  },
+  {
+   "band": "soulfall",
+   "perHour": 22.67,
+   "chase": {
+    "price": 525,
+    "hours": 29.71
+   },
+   "sources": {
+    "shards": 5.74,
+    "bestiary": 3.7,
+    "album": 3.41,
+    "collection": 0.55,
+    "bounties": 9.27
+   }
+  },
+  {
+   "band": "skyfall",
+   "perHour": 20.04,
+   "chase": {
+    "price": 525,
+    "hours": 34.91
+   },
+   "sources": {
+    "shards": 5.74,
+    "bestiary": 2.24,
+    "album": 2.47,
+    "collection": 0.38,
+    "bounties": 9.2
    }
   }
  ],
@@ -4417,6 +5058,180 @@
    "dropChance": 0,
    "sources": "salvaging gear drops, instance and Map Star chests, Venture payouts",
    "incomePerHour": 218.4379232505644,
+   "needPerHour": 0,
+   "ratio": null
+  },
+  {
+   "band": "soulfall",
+   "item": 60051,
+   "name": "Rough Tempering Stone",
+   "dropChance": 0.37,
+   "sources": "monsters, act instance chests, the Refiner for 8 Shard Dust",
+   "incomePerHour": 2.8310308182784274,
+   "needPerHour": 2.5,
+   "ratio": 1.13,
+   "dust": 8
+  },
+  {
+   "band": "soulfall",
+   "item": 60052,
+   "name": "Tempering Stone",
+   "dropChance": 0.32,
+   "sources": "monsters, act instance chests, the Refiner for 15 Shard Dust",
+   "incomePerHour": 2.44845908607864,
+   "needPerHour": 2.16375,
+   "ratio": 1.13,
+   "dust": 15
+  },
+  {
+   "band": "soulfall",
+   "item": 60053,
+   "name": "Fine Tempering Stone",
+   "dropChance": 0.51,
+   "sources": "monsters, act instance chests, the Refiner for 25 Shard Dust",
+   "incomePerHour": 3.902231668437832,
+   "needPerHour": 3.284375,
+   "ratio": 1.19,
+   "dust": 25
+  },
+  {
+   "band": "soulfall",
+   "item": 60054,
+   "name": "Flawless Tempering Stone",
+   "dropChance": 0.37,
+   "sources": "monsters, act instance chests, the Refiner for 40 Shard Dust",
+   "incomePerHour": 2.8310308182784274,
+   "needPerHour": 2.399,
+   "ratio": 1.18,
+   "dust": 40
+  },
+  {
+   "band": "soulfall",
+   "item": 60055,
+   "name": "Divine Tempering Stone",
+   "dropChance": 0.58,
+   "sources": "monsters, act instance chests, the Refiner for 60 Shard Dust",
+   "incomePerHour": 4.437832093517534,
+   "needPerHour": 3.790625,
+   "ratio": 1.17,
+   "dust": 60
+  },
+  {
+   "band": "soulfall",
+   "item": 60538,
+   "name": "Soulfall Tempering Stone",
+   "dropChance": 0.73,
+   "sources": "monsters (far more from mini-bosses and MVPs), the Refiner for 120 Shard Dust",
+   "incomePerHour": 5.585547290116897,
+   "needPerHour": 5.3469,
+   "ratio": 1.04,
+   "dust": 120
+  },
+  {
+   "band": "soulfall",
+   "item": 60056,
+   "name": "Warding Seal",
+   "dropChance": 0.36,
+   "sources": "monsters (far more from elites, mini-bosses and MVPs), act instance chests, the Refiner for 150 Shard Dust",
+   "incomePerHour": 2.7545164718384694,
+   "needPerHour": 2.41045,
+   "ratio": 1.14,
+   "dust": 150
+  },
+  {
+   "band": "soulfall",
+   "item": 60006,
+   "name": "Shard Dust",
+   "dropChance": 0,
+   "sources": "salvaging gear drops, instance and Map Star chests, Venture payouts",
+   "incomePerHour": 205.67056323060575,
+   "needPerHour": 0,
+   "ratio": null
+  },
+  {
+   "band": "skyfall",
+   "item": 60051,
+   "name": "Rough Tempering Stone",
+   "dropChance": 0.43,
+   "sources": "monsters, act instance chests, the Refiner for 8 Shard Dust",
+   "incomePerHour": 3.286624203821656,
+   "needPerHour": 2.5,
+   "ratio": 1.31,
+   "dust": 8
+  },
+  {
+   "band": "skyfall",
+   "item": 60052,
+   "name": "Tempering Stone",
+   "dropChance": 0.37,
+   "sources": "monsters, act instance chests, the Refiner for 15 Shard Dust",
+   "incomePerHour": 2.8280254777070066,
+   "needPerHour": 2.16375,
+   "ratio": 1.31,
+   "dust": 15
+  },
+  {
+   "band": "skyfall",
+   "item": 60053,
+   "name": "Fine Tempering Stone",
+   "dropChance": 0.58,
+   "sources": "monsters, act instance chests, the Refiner for 25 Shard Dust",
+   "incomePerHour": 4.43312101910828,
+   "needPerHour": 3.284375,
+   "ratio": 1.35,
+   "dust": 25
+  },
+  {
+   "band": "skyfall",
+   "item": 60054,
+   "name": "Flawless Tempering Stone",
+   "dropChance": 0.43,
+   "sources": "monsters, act instance chests, the Refiner for 40 Shard Dust",
+   "incomePerHour": 3.286624203821656,
+   "needPerHour": 2.399,
+   "ratio": 1.37,
+   "dust": 40
+  },
+  {
+   "band": "skyfall",
+   "item": 60055,
+   "name": "Divine Tempering Stone",
+   "dropChance": 0.67,
+   "sources": "monsters, act instance chests, the Refiner for 60 Shard Dust",
+   "incomePerHour": 5.121019108280255,
+   "needPerHour": 3.790625,
+   "ratio": 1.35,
+   "dust": 60
+  },
+  {
+   "band": "skyfall",
+   "item": 60556,
+   "name": "Skyfall Tempering Stone",
+   "dropChance": 0.84,
+   "sources": "monsters (far more from mini-bosses and MVPs), the Refiner for 120 Shard Dust",
+   "incomePerHour": 6.420382165605096,
+   "needPerHour": 5.3469,
+   "ratio": 1.2,
+   "dust": 120
+  },
+  {
+   "band": "skyfall",
+   "item": 60056,
+   "name": "Warding Seal",
+   "dropChance": 0.38999999999999996,
+   "sources": "monsters (far more from elites, mini-bosses and MVPs), act instance chests, the Refiner for 150 Shard Dust",
+   "incomePerHour": 2.980891719745223,
+   "needPerHour": 2.41045,
+   "ratio": 1.24,
+   "dust": 150
+  },
+  {
+   "band": "skyfall",
+   "item": 60006,
+   "name": "Shard Dust",
+   "dropChance": 0,
+   "sources": "salvaging gear drops, instance and Map Star chests, Venture payouts",
+   "incomePerHour": 205.4522292993631,
    "needPerHour": 0,
    "ratio": null
   }

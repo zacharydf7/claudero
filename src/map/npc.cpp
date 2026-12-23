@@ -5878,16 +5878,16 @@ void npc_script_statcalc( map_session_data& sd, enum npce_event type ){
 }
 
 /**
- * Runs the OnNPCKillEvent labels at once for the kill in sd's KILLEDRID and KILLEDGID, even while sd has a script
- * open. Queued like other events, kills past the queue's slots would be dropped, and the queued ones would read
- * the last kill's KILLEDRID and KILLEDGID when they ran. Custom. The labels must not pause.
+ * Runs the event's labels at once, even while sd has a script open. It's for OnNPCKillEvent, with the kill in sd's
+ * KILLEDRID and KILLEDGID, and OnNPCSlideEvent (mob_slide). Queued like other events, those past the queue's slots would
+ * be dropped, and the queued ones would read the last one's variables when they ran. Custom. The labels must not pause.
  */
-void npc_script_killevent( map_session_data& sd ){
+void npc_script_event_now( map_session_data& sd, enum npce_event type ){
 	// Running a label resets these for sd's open dialog, so they're put back after.
 	int32 item_flag = sd.npc_item_flag;
 	bool no_commands = sd.state.disable_atcommand_on_npc;
 
-	for( struct script_event_s& evt : script_event[NPCE_KILLNPC] ){
+	for( struct script_event_s& evt : script_event[type] ){
 		if( !evt.event->nd->is_invisible )
 			run_script( evt.event->nd->u.scr.script, evt.event->pos, sd.id, evt.event->nd->id );
 	}
@@ -6054,6 +6054,8 @@ const char *npc_get_script_event_name(int32 npce_index)
 		return script_config.kill_pc_event_name;
 	case NPCE_KILLNPC:
 		return script_config.kill_mob_event_name;
+	case NPCE_SLIDE:
+		return script_config.slide_mob_event_name;
 	case NPCE_IDENTIFY:
 		return script_config.identify_event_name;
 	case NPCE_STATCALC:

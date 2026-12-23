@@ -261,6 +261,35 @@
     "ranged": 40,
     "magicReduction": 40
    }
+  },
+  {
+   "band": "skyfall",
+   "name": "Skyfall",
+   "minLevel": 160,
+   "maxLevel": 185,
+   "caps": {
+    "race": 210,
+    "size": 235,
+    "element": 205,
+    "boss": 30,
+    "skill": 390,
+    "atkRate": 50,
+    "range": 110,
+    "critDamage": 60,
+    "magicRace": 165,
+    "magicSize": 225,
+    "magicElement": 215,
+    "magicBoss": 30,
+    "magicSkillElement": 235,
+    "matkRate": 40,
+    "subRace": 40,
+    "subElement": 45,
+    "subSize": 40,
+    "subBoss": 40,
+    "melee": 40,
+    "ranged": 40,
+    "magicReduction": 40
+   }
   }
  ]
 }

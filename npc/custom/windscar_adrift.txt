@@ -1,0 +1,818 @@
+//===== Windscar Adrift ======================================
+//= Skyfall's first map (a5_isles, act5.txt, #236): eleven islands torn off Windscar Heights. Updrafts carry players up
+//= from one to the next and ledges drop them down (IsleFlight), and every landing knocks the monsters around it flat
+//= (F_Landing). The Ring Run is a race over those flights (RacePost), and The Unmoored a boss that flies from island to
+//= island (Unmoored). An Empty Chair (95009 on) starts here, and so does Letters to the Cut-Off (95011).
+//============================================================
+
+//===== Flights ==============================================
+// The flights, by the number after each one's #sf: where it lands ($@FlyX, $@FlyY) and what's there ($@FlyTo$). The
+// first ten are updrafts and the others ledges.
+-	script	IsleFlight	-1,{
+	.@f = atoi(replacestr(strnpcinfo(2), "sf", ""));
+	dispbottom (.@f < 10 ? "The wind goes straight up here, to " : "It's a long way down from here, to ") +
+		$@FlyTo$[.@f] + ". Step in to go.", 0x99DDFF;
+	end;
+
+OnTouch:
+	callfunc "F_Fly", atoi(replacestr(strnpcinfo(2), "sf", ""));
+	end;
+
+OnInit:
+	if (strnpcinfo(2) != "")
+		end;
+	setarray $@FlyX, 119, 165, 178, 56, 71, 101, 133, 252, 202, 244, 58, 134, 219, 218, 142, 77, 126, 202, 196;
+	setarray $@FlyY, 57, 40, 141, 124, 60, 241, 225, 104, 190, 167, 154, 233, 158, 60, 32, 87, 101, 160, 77;
+	setarray .@isle$, "the western crescent", "the rest island", "the middle island", "the far west round",
+		"the southwest round", "the northwest round", "the north island", "the eastern crescent", "the east round",
+		"the northwest island", "the southern bowl";
+	setarray .@to, 0, 1, 2, 3, 4, 5, 6, 7, 6, 8, 9, 6, 2, 10, 10, 0, 10, 2, 10;
+	for (.@i = 0; .@i < getarraysize(.@to); .@i++)
+		$@FlyTo$[.@i] = .@isle$[.@to[.@i]];
+	end;
+}
+a5_isles,130,52,4	duplicate(IsleFlight)	Updraft#sf0	4_ENERGY_WHITE,1,1
+a5_isles,153,36,4	duplicate(IsleFlight)	Updraft#sf1	4_ENERGY_WHITE,1,1
+a5_isles,167,130,4	duplicate(IsleFlight)	Updraft#sf2	4_ENERGY_WHITE,1,1
+a5_isles,72,125,4	duplicate(IsleFlight)	Updraft#sf3	4_ENERGY_WHITE,1,1
+a5_isles,55,75,4	duplicate(IsleFlight)	Updraft#sf4	4_ENERGY_WHITE,1,1
+a5_isles,95,228,4	duplicate(IsleFlight)	Updraft#sf5	4_ENERGY_WHITE,1,1
+a5_isles,111,213,4	duplicate(IsleFlight)	Updraft#sf6	4_ENERGY_WHITE,1,1
+a5_isles,229,109,4	duplicate(IsleFlight)	Updraft#sf7	4_ENERGY_WHITE,1,1
+a5_isles,200,169,4	duplicate(IsleFlight)	Updraft#sf8	4_ENERGY_WHITE,1,1
+a5_isles,237,182,4	duplicate(IsleFlight)	Updraft#sf9	4_ENERGY_WHITE,1,1
+a5_isles,52,136,4	duplicate(IsleFlight)	Ledge#sf10	4_ENERGY_BLUE,1,1
+a5_isles,119,245,4	duplicate(IsleFlight)	Ledge#sf11	4_ENERGY_BLUE,1,1
+a5_isles,230,152,4	duplicate(IsleFlight)	Ledge#sf12	4_ENERGY_BLUE,1,1
+a5_isles,244,74,4	duplicate(IsleFlight)	Ledge#sf13	4_ENERGY_BLUE,1,1
+a5_isles,160,40,4	duplicate(IsleFlight)	Ledge#sf14	4_ENERGY_BLUE,1,1
+a5_isles,77,72,4	duplicate(IsleFlight)	Ledge#sf15	4_ENERGY_BLUE,1,1
+a5_isles,107,93,4	duplicate(IsleFlight)	Ledge#sf16	4_ENERGY_BLUE,1,1
+a5_isles,202,180,4	duplicate(IsleFlight)	Ledge#sf17	4_ENERGY_BLUE,1,1
+a5_isles,208,91,4	duplicate(IsleFlight)	Ledge#sf18	4_ENERGY_BLUE,1,1
+
+// F_Fly <flight>: the attached player takes a flight, whether they stepped into it or were knocked into it.
+function	script	F_Fly	{
+	.@f = getarg(0);
+	if (!unitslide(getcharid(3), $@FlyX[.@f], $@FlyY[.@f]))
+		return;
+	callfunc "F_Landing";
+	callfunc "F_RaceFlight", .@f;
+	return;
+}
+
+// F_Landing: the attached player has landed. Every monster within 7 cells is stunned for 3 seconds and takes 50% more
+// damage for 4; bosses only take the damage. The next landing that counts is 20 seconds later. Landing beside The
+// Unmoored while it waits always counts (Unmoored, OnLanded).
+function	script	F_Landing	{
+	getmapxy .@map$, .@x, .@y, BL_PC;
+	.@counts = gettimetick(2) >= @LandAt;
+	.@n = getareaunits(BL_MOB, .@map$, .@x - 7, .@y - 7, .@x + 7, .@y + 7, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_HP] <= 0)
+			continue;
+		if (.@gids[.@i] == $@UnmooredWaits) {
+			$@UnmooredBy = getcharid(3);
+			donpcevent "Unmoored::OnLanded";
+			continue;
+		}
+		if (!.@counts)
+			continue;
+		callfunc "F_Exposed", .@gids[.@i], 4;
+		if ((.@mob[UMOB_MODE] & $@BossModes) != $@BossModes)
+			sc_start SC_STUN, 3000, 0, 10000, SCSTART_NOAVOID | SCSTART_NOTICKDEF | SCSTART_NORATEDEF, .@gids[.@i];
+		.@hit++;
+	}
+	if (!.@hit)
+		return;
+	@LandAt = gettimetick(2) + 20;
+	specialeffect2 EF_LANDBODY;
+	dispbottom "You come down hard" + (.@hit > 1 ? ", and " + .@hit + " monsters go flat" : " on a monster") + ".",
+		0x99DDFF;
+	return;
+}
+
+// F_Exposed <monster>, <seconds>: it takes 50% more damage for that long. ExposedList puts it right again.
+function	script	F_Exposed	{
+	.@until = gettimetick(2) + getarg(1);
+	.@i = inarray($@ExposedGid, getarg(0));
+	if (.@i < 0) {
+		.@i = getarraysize($@ExposedGid);
+		$@ExposedGid[.@i] = getarg(0);
+		setunitdata getarg(0), UMOB_DAMAGETAKEN, 150;
+	}
+	$@ExposedUntil[.@i] = max(.@until, 0 + $@ExposedUntil[.@i]);
+	return;
+}
+-	script	ExposedList	-1,{
+OnInit:
+	initnpctimer;
+	end;
+
+OnTimer500:
+	initnpctimer;
+	.@now = gettimetick(2);
+	for (.@i = getarraysize($@ExposedGid) - 1; .@i >= 0; .@i--) {
+		if ($@ExposedUntil[.@i] > .@now)
+			continue;
+		if (unitexists($@ExposedGid[.@i]))
+			setunitdata $@ExposedGid[.@i], UMOB_DAMAGETAKEN, 100;
+		deletearray $@ExposedGid[.@i], 1;
+		deletearray $@ExposedUntil[.@i], 1;
+	}
+	end;
+}
+
+// F_Dir <x>, <y>: the DIR_ constant closest to a direction. A side counts once it's at least half the other.
+function	script	F_Dir	{
+	.@x = max(getarg(0), -getarg(0));
+	.@y = max(getarg(1), -getarg(1));
+	.@h = .@x * 2 >= .@y ? (getarg(0) > 0) - (getarg(0) < 0) : 0;
+	.@v = .@y * 2 >= .@x ? (getarg(1) > 0) - (getarg(1) < 0) : 0;
+	setarray .@dir, DIR_SOUTHWEST, DIR_SOUTH, DIR_SOUTHEAST, DIR_WEST, DIR_NORTH, DIR_EAST, DIR_NORTHWEST, DIR_NORTH,
+		DIR_NORTHEAST;
+	return .@dir[(.@v + 1) * 3 + .@h + 1];
+}
+
+//===== Ring Run =============================================
+// A race over the flights, started at the post any time. $@Race<course>_ holds a course's flights in order, and it ends
+// back at the post. @Race is the course being run plus one, @RaceLeg the flights taken and @RaceFrom when it began.
+// #RaceBest is an account's best time on each course in milliseconds, $RaceBest and $RaceBy$ the server's. A time earns
+// its medal and the lower ones, so there are nine, with gifts at three, six and nine (#RaceGifts), and the day's first
+// run worth a medal pays a stone (#RaceDay).
+a5_isles,149,45,4	script	Race Post#sf	1_FLAG_EAGLE,2,2,{
+	mes "[Race Post]";
+	mes "Somebody has nailed a board to the last mooring post on Windscar. ^0000FFThe Ring Run. Every flight in " +
+		"order, then back here. Falling is allowed.^000000";
+	if (@Race)
+		mes "You're on " + .Name$[@Race - 1] + ".";
+	next;
+	.@medals = callsub(S_Medals);
+	.@due = callsub(S_Due, .@medals);
+	switch (select((@Race ? "Give up this run" : "Race") + ":Times and medals:" + (.@due ? "Take my prizes" : "") +
+		":Leave")) {
+	case 1:
+		if (@Race) {
+			callfunc "F_RaceOver", "You drop out of the race.";
+			close;
+		}
+		.@c = select(implode(.Name$, ":") + ":Not now") - 1;
+		if (.@c == getarraysize(.Name$))
+			close;
+		mes "[Race Post]";
+		mes .Name$[.@c] + ": " + .About$[.@c] + ".";
+		mes "Gold is " + .Gold[.@c] + " seconds, silver " + .Silver[.@c] + " and bronze " + .Bronze[.@c] + ". Your " +
+			"mini-map marks each flight in turn. Teleporting or dying ends the run.";
+		next;
+		if (select("Go!:Not now") == 2)
+			close;
+		close2;
+		@Race = .@c + 1;
+		@RaceLeg = 0;
+		@RaceFrom = gettimetick(0);
+		callfunc "F_RaceMark";
+		playBGM .BGM$;
+		dispbottom "Go! " + .Name$[.@c] + ".", 0xFFDD66;
+		end;
+	case 2:
+		mes "[Race Post]";
+		for (.@c = 0; .@c < getarraysize(.Name$); .@c++) {
+			mes "^0000FF" + .Name$[.@c] + "^000000 (gold " + .Gold[.@c] + ", silver " + .Silver[.@c] + ", bronze " +
+				.Bronze[.@c] + ")";
+			mes "Yours: " + (#RaceBest[.@c] ? callsub(S_Time, #RaceBest[.@c]) + " (" +
+				.Medal$[callsub(S_Medal, .@c, #RaceBest[.@c])] + ")" : "none yet") + ". Best: " +
+				($RaceBest[.@c] ? callsub(S_Time, $RaceBest[.@c]) + ", " + $RaceBy$[.@c] : "none yet") + ".";
+		}
+		mes "Your account has " + .@medals + " of 9 medals. There are prizes at three, six and nine, and a Skyfall " +
+			"Tempering Stone for the first run worth a medal each day.";
+		close;
+	case 3:
+		mes "[Race Post]";
+		if (!checkweight(60024, 1, 60556, 12, 60056, 1, .Costume, 1)) {
+			mes "Your bags are too full for prizes. Make some room first.";
+			close;
+		}
+		if (.@due & 1) {
+			getitem 60024, 1;	// Gold Key
+			getitem 60556, 2;	// Skyfall Tempering Stone
+		}
+		if (.@due & 2) {
+			getitem 60556, 4;
+			getitem 60056, 1;	// Warding Seal
+		}
+		if (.@due & 4) {
+			getitem 60556, 6;
+			getitem .Costume, 1;
+		}
+		#RaceGifts |= .@due;
+		mes "The box under the board is yours. There's a note in it: \"Now do it without the wings.\"";
+		close;
+	}
+	close;
+
+// Back at the post: the race is over once every flight is behind.
+OnTouch:
+	if (!@Race)
+		end;
+	.@c = @Race - 1;
+	if (@RaceLeg < getarraysize(getd("$@Race" + .@c + "_")))
+		end;
+	.@time = gettimetick(0) - @RaceFrom;
+	.@medal = callsub(S_Medal, .@c, .@time);
+	.@better = !#RaceBest[.@c] || .@time < #RaceBest[.@c];
+	if (.@better)
+		#RaceBest[.@c] = .@time;
+	callfunc "F_RaceOver", .Name$[.@c] + ": " + callsub(S_Time, .@time) + ". " +
+		(.@medal ? .Medal$[.@medal] + "!" : "No medal this time. Bronze is " + .Bronze[.@c] + " seconds.") +
+		(.@better ? " That's your best yet." : "");
+	specialeffect2 .@medal ? EF_ANGEL : EF_SMOKE;
+	if (!$RaceBest[.@c] || .@time < $RaceBest[.@c]) {
+		$RaceBest[.@c] = .@time;
+		$RaceBy$[.@c] = strcharinfo(0);
+		mapannounce "a5_isles", strcharinfo(0) + " has the best time on " + .Name$[.@c] + ": " + callsub(S_Time,
+			.@time) + ".", bc_map, 0xFFDD66;
+	}
+	if (.@medal && #RaceDay != gettime(DT_YYYYMMDD) && checkweight(60556, 1)) {
+		#RaceDay = gettime(DT_YYYYMMDD);
+		getitem 60556, 1;
+	}
+	if (callsub(S_Due, callsub(S_Medals)))
+		dispbottom "There are prizes waiting for you at the post.", 0xFFDD66;
+	end;
+
+OnPCLoadMapEvent:
+	if (@Race)
+		callfunc "F_RaceOver", "No teleporting on the Ring Run. That's this one over.";
+	end;
+
+OnPCDieEvent:
+	if (@Race)
+		callfunc "F_RaceOver", "The race goes on without you.";
+	end;
+
+// S_Time <milliseconds>: a time as text.
+S_Time:
+	return getarg(0) / 1000 + "." + getarg(0) / 100 % 10 + " seconds";
+
+// S_Medal <course>, <milliseconds>: 3 for gold, 2 for silver, 1 for bronze, or 0.
+S_Medal:
+	.@c = getarg(0);
+	return (getarg(1) <= .Gold[.@c] * 1000) + (getarg(1) <= .Silver[.@c] * 1000) + (getarg(1) <= .Bronze[.@c] * 1000);
+
+// S_Medals: how many medals the account has.
+S_Medals:
+	for (.@c = 0; .@c < getarraysize(.Name$); .@c++)
+		if (#RaceBest[.@c])
+			.@n += callsub(S_Medal, .@c, #RaceBest[.@c]);
+	return .@n;
+
+// S_Due <medals>: which gifts the account can take, as #RaceGifts' bits.
+S_Due:
+	return ((getarg(0) >= 3) | (getarg(0) >= 6) << 1 | (getarg(0) >= 9) << 2) & ~#RaceGifts;
+
+OnInit:
+	setarray .Name$, "The Short Run", "The High Run", "The Round";
+	setarray .About$, "three flights, east and back down", "six flights, up over the north island and down the east " +
+		"side",
+		"nine flights, all the way around";
+	setarray $@Race0_, 2, 7, 13;
+	setarray $@Race1_, 2, 8, 9, 12, 7, 13;
+	setarray $@Race2_, 0, 3, 10, 5, 11, 9, 12, 7, 13;
+	setarray .Gold, 60, 85, 125;
+	setarray .Silver, 80, 110, 160;
+	setarray .Bronze, 110, 150, 220;
+	setarray .Medal$, "no medal", "Bronze", "Silver", "Gold";
+	.Costume = 20270;	// Costume Gryphon Wing Ears
+	.BGM$ = "02";	// the monster race's
+	$@IsleBGM$ = "44";
+	end;
+}
+
+// F_RaceMark: marks where the race goes next on the attached player's mini-map.
+function	script	F_RaceMark	{
+	.@f = getd("$@Race" + (@Race - 1) + "_[" + @RaceLeg + "]");
+	if (@RaceLeg == getarraysize(getd("$@Race" + (@Race - 1) + "_"))) {
+		viewpoint 1, 149, 45, 41, 0xFFDD66;
+		dispbottom "That's the last flight. Back to the post!", 0xFFDD66;
+		return;
+	}
+	getmapxy .@map$, .@x, .@y, BL_NPC, (.@f < 10 ? "Updraft" : "Ledge") + "#sf" + .@f;
+	viewpoint 1, .@x, .@y, 41, 0xFFDD66;
+	return;
+}
+
+// F_RaceFlight <flight>: the attached player has taken a flight. In a race, the right one is a leg done.
+function	script	F_RaceFlight	{
+	if (!@Race)
+		return;
+	if (getd("$@Race" + (@Race - 1) + "_[" + @RaceLeg + "]") != getarg(0) ||
+		@RaceLeg == getarraysize(getd("$@Race" + (@Race - 1) + "_"))) {
+		dispbottom "That's not on the course. Your mini-map marks the next flight.", 0xFFDD66;
+		return;
+	}
+	@RaceLeg++;
+	callfunc "F_RaceMark";
+	return;
+}
+
+// F_RaceOver <text>: the attached player's race ends.
+function	script	F_RaceOver	{
+	@Race = @RaceLeg = 0;
+	viewpoint 2, 0, 0, 41, 0xFFDD66;
+	if (strcharinfo(3) == "a5_isles")
+		playBGM $@IsleBGM$;
+	dispbottom getarg(0), 0xFFDD66;
+	return;
+}
+
+//===== The Unmoored =========================================
+// It has never landed. No hit takes it below .Mark percent of its HP until a stage has lasted .StageFor seconds
+// (UMOB_HPMARK); then it flies to the next island and hovers where the flight there lands, out of reach, for .WaitFor
+// seconds. Whoever lands beside it knocks the wind out of it (OnLanded), and otherwise it gets .Rest percent of its HP
+// back. Every .Cycle seconds it drops petals on up to three marked spots and beats its wings at everybody in front of
+// it, both shown 2 seconds ahead. After .IdleFor seconds with nobody to fight it goes home.
+-	script	Unmoored	-1,{
+OnInit:
+	.Map$ = "a5_isles";
+	.Mob = 31609;
+	setarray .StopX, 194, 244, 252, 218;
+	setarray .StopY, 227, 167, 104, 60;
+	setarray .StopName$, "north island", "east round", "eastern crescent", "southern bowl";
+	setarray .Mark, 75, 50, 25, 0;
+	.StageFor = 15;
+	.WaitFor = 20;
+	.Winded = 8;
+	.Rest = 3;
+	.IdleFor = 90;
+	.Cycle = 12;
+	.PetalHurt = 25;
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	callsub S_Fight;
+	end;
+
+// OnLanded: $@UnmooredBy landed beside it while it was waiting.
+OnLanded:
+	if (!.WaitTill)
+		end;
+	callsub S_Down;
+	callfunc "F_Exposed", .Boss, .Winded;
+	unittalk .Boss, "The Unmoored : *all the air goes out of it*";
+	mapannounce .Map$, "The Unmoored is winded! It takes 50% more damage for " + .Winded + " seconds.",
+		bc_map, 0xFFB3D9;
+	unitattack .Boss, $@UnmooredBy;
+	end;
+
+S_Fight:
+	.@last = .Boss;
+	.Boss = callfunc("F_Boss", .Map$, .Mob, .@last);
+	if (.Boss)
+		getunitdata .Boss, .@mob;
+	if (.@mob[UMOB_HP] <= 0)
+		.Boss = 0;
+	if (.Boss != .@last) {
+		if (.WaitTill)
+			viewpointmap .Map$, 2, 0, 0, 42, 0xFFB3D9;
+		.Stage = .WaitTill = $@UnmooredWaits = 0;
+		callsub S_Rested;
+	}
+	if (!.Boss)
+		return;
+	.@now = gettimetick(2);
+	if (.WaitTill) {
+		if (.@now < .WaitTill) {
+			// again, for players who have only now arrived
+			viewpointmap .Map$, 1, .StopX[.Stage], .StopY[.Stage], 42, 0xFFB3D9;
+			return;
+		}
+		setunitdata .Boss, UMOB_HP, .@mob[UMOB_HP] + .@mob[UMOB_MAXHP] / 100 * .Rest;
+		callsub S_Down;
+		mapannounce .Map$, "Nobody came. The Unmoored has its breath back.", bc_map, 0xFFB3D9;
+		return;
+	}
+	.@aid = .@mob[UMOB_TARGETID];
+	if (!.@aid) {
+		if (.@mob[UMOB_HP] < .@mob[UMOB_MAXHP] && ++.Idle >= .IdleFor) {
+			unitslide .Boss, .StopX[0], .StopY[0];
+			setunitdata .Boss, UMOB_HP, .@mob[UMOB_MAXHP];
+			.Stage = 0;
+			callsub S_Rested;
+		}
+		return;
+	}
+	.Idle = 0;
+	if (!.StageAt)
+		.StageAt = .@now;
+	if (.@now >= .StageAt + .StageFor && .@mob[UMOB_HP] <= callsub(S_Mark, .@mob[UMOB_MAXHP])) {
+		if (.Stage < 3)
+			callsub S_Leave, .@mob[UMOB_MAXHP];
+		else
+			setunitdata .Boss, UMOB_HPMARK, 0;
+		return;
+	}
+	.@beat = ++.Beat % .Cycle;
+	if (.@beat == 3)
+		callsub S_Petals, .@mob[UMOB_X], .@mob[UMOB_Y];
+	else if (.@beat == 5) {
+		for (.@i = 0; .@i < .Petals; .@i++) {
+			specialeffect EF_SAKURA, AREA, "#sfpetal" + .@i;
+			callfunc "F_Burst", .Map$, .PetalX[.@i], .PetalY[.@i], 1, .PetalHurt,
+				"The petals come down like slates. Step off the marks!";
+		}
+	} else if (.@beat == 9) {
+		.AimX = .AimY = 0;	// no wing beat without this warning
+		if (getunittype(.@aid) != BL_PC)
+			return;
+		getmapxy .@map$, .AimX, .AimY, BL_PC, .@aid;
+		.AimX -= .@mob[UMOB_X];
+		.AimY -= .@mob[UMOB_Y];
+		unittalk .Boss, "The Unmoored : *leans back and opens its wings*";
+		callsub S_Effect, EF_LOCKON;
+	} else if (.@beat == 11 && (.AimX || .AimY))
+		callsub S_Beat, .@mob[UMOB_X], .@mob[UMOB_Y];
+	return;
+
+// S_Mark <max HP>: the HP that this stage's hits stop at. The last one's is 1, so the boss can't die before its time.
+S_Mark:
+	return max(1, getarg(0) / 100 * .Mark[.Stage]);
+
+// S_Rested: a new fight, from the first stage.
+S_Rested:
+	.StageAt = .Idle = .Beat = .Petals = 0;
+	if (.Boss) {
+		getunitdata .Boss, .@mob;
+		setunitdata .Boss, UMOB_HPMARK, callsub(S_Mark, .@mob[UMOB_MAXHP]);
+	}
+	return;
+
+// S_Leave <max HP>: it flies to the next island and waits there.
+S_Leave:
+	.Stage++;
+	unitstopattack .Boss;
+	unitstopwalk .Boss, USW_FORCE_STOP;
+	setunitdata .Boss, UMOB_DMGIMMUNE, 1;
+	setunitdata .Boss, UMOB_MODE, 0;
+	setunitdata .Boss, UMOB_HPMARK, callsub(S_Mark, getarg(0));
+	callsub S_Effect, EF_SAKURA;
+	unitslide .Boss, .StopX[.Stage], .StopY[.Stage];
+	callsub S_Effect, EF_SAKURA;
+	.WaitTill = gettimetick(2) + .WaitFor;
+	$@UnmooredWaits = .Boss;
+	viewpointmap .Map$, 1, .StopX[.Stage], .StopY[.Stage], 42, 0xFFB3D9;
+	mapannounce .Map$, "The Unmoored drifts off to the " + .StopName$[.Stage] + ". Land beside it within " + .WaitFor +
+		" seconds and you'll knock the wind out of it!", bc_map, 0xFFB3D9;
+	return;
+
+// S_Down: it stops waiting and fights where it is.
+S_Down:
+	.WaitTill = $@UnmooredWaits = 0;
+	.StageAt = gettimetick(2);
+	.Idle = .Beat = .Petals = 0;
+	viewpointmap .Map$, 2, 0, 0, 42, 0xFFB3D9;
+	setunitdata .Boss, UMOB_DMGIMMUNE, 0;
+	setunitdata .Boss, UMOB_MODE, getmonsterinfo(.Mob, MOB_MODE);
+	return;
+
+// S_Petals <x>, <y>: marks where up to three of the players near it stand.
+S_Petals:
+	.@n = getareaunits(BL_PC, .Map$, getarg(0) - 12, getarg(1) - 12, getarg(0) + 12, getarg(1) + 12, .@aids);
+	.Petals = 0;
+	while (.@n && .Petals < 3) {
+		.@k = rand(.@n);
+		getmapxy .@map$, .PetalX[.Petals], .PetalY[.Petals], BL_PC, .@aids[.@k];
+		deletearray .@aids[.@k], 1;
+		.@n--;
+		movenpc "#sfpetal" + .Petals, .PetalX[.Petals], .PetalY[.Petals];
+		specialeffect EF_LOCKON, AREA, "#sfpetal" + .Petals;
+		.Petals++;
+	}
+	return;
+
+// S_Beat <x>, <y>: its wings push everybody within 7 cells on the side it was facing (.AimX, .AimY) 6 cells away. Off a
+// ledge, that's a flight and a landing like any other.
+S_Beat:
+	callsub S_Effect, EF_STORMKICK;
+	.@n = getareaunits(BL_PC, .Map$, getarg(0) - 7, getarg(1) - 7, getarg(0) + 7, getarg(1) + 7, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		getmapxy .@map$, .@x, .@y, BL_PC;
+		.@dx = .@x - getarg(0);
+		.@dy = .@y - getarg(1);
+		if (!.@dx && !.@dy) {
+			.@dx = .AimX;
+			.@dy = .AimY;
+		}
+		if (Hp && .@dx * .AimX + .@dy * .AimY > 0)
+			pushpc callfunc("F_Dir", .@dx, .@dy), 6;
+		detachrid;
+	}
+	return;
+
+// S_Effect <effect>: shows an effect where the boss is.
+S_Effect:
+	getunitdata .Boss, .@at;
+	movenpc "#sfboss", .@at[UMOB_X], .@at[UMOB_Y];
+	specialeffect getarg(0), AREA, "#sfboss";
+	return;
+}
+a5_isles,1,1,0	script	#sfpetal0	HIDDEN_NPC,{
+	end;
+}
+a5_isles,1,1,0	duplicate(#sfpetal0)	#sfpetal1	HIDDEN_NPC
+a5_isles,1,1,0	duplicate(#sfpetal0)	#sfpetal2	HIDDEN_NPC
+a5_isles,1,1,0	duplicate(#sfpetal0)	#sfboss	HIDDEN_NPC
+
+//===== An Empty Chair =======================================
+// Skyfall's story, six parts over its maps (95009 on), started by the Skyward Seer (act5_quests.txt) or here. Part 1,
+// Cut From Above: look at the four mooring rings (A5Rings, a bit each), which quest 97013 keeps word for word in the
+// log once all four are known, and tell Thought who cut them. Part 2 is the captains' (cloudbreak_coil.txt).
+a5_isles,202,133,4	script	Thought#sf	20782,{
+	mes "[Thought]";
+	if (checkquest(90404) != 2) {
+		mes "^777777A raven in a very good hat looks you over and goes back to looking at the horizon.^000000";
+		close;
+	}
+	switch (checkquest(95009)) {
+	case -1:
+		mes "You're the one who beat the Queen. I'd hoped you would be taller. No, that's rude. I'd hoped I would " +
+			"be taller.";
+		break;
+	case 1:
+		if (A5Rings == 15)
+			callsub S_Answer;
+		mes "Four rings, and you've seen " + callfunc("F_BitCount", A5Rings) + ". They're out on the edges, where " +
+			"nobody goes. I'd go myself, but I'd rather not say why.";
+		close;
+	default:
+		if (checkquest(95010) == 2) {
+			mes "I heard the horn. You've picked, then. I won't say which I'd have picked. Nobody ever asks the raven.";
+			mes "The way on is through Rimeholt, and it's frozen shut. ^777777(The story goes on in a later " +
+				"update.)^000000";
+		} else {
+			mes "There's a voice in the Vault. I know whose it isn't. Go through the pass, to ^0000FFCloudbreak " +
+				"Coil^000000, and talk to the two captains ^0000FFby the parley stone^000000.";
+			mes "They've been fighting over that door for a hundred years, and neither of them has knocked.";
+		}
+		close;
+	}
+	next;
+	mes "[Thought]";
+	mes "Here's what I'd like to know. These islands were moored. Big iron rings, chains as thick as you are. They " +
+		"held through a thousand winters, and then one night they didn't.";
+	mes "Go and look at ^0000FFthe four mooring rings^000000 that are left, then come and tell me what you think " +
+		"happened. ^777777(" + callfunc("F_PowerLine", 160, 164) + ")^000000";
+	next;
+	if (select("I'll look at the rings:Not now") == 2)
+		close;
+	setquest 95009;
+	mes "[Thought]";
+	mes "The updrafts go up and the ledges go down. If you land on something, land hard. It helps.";
+	close;
+
+S_Answer:
+	mes "You've seen all four. I can tell by how you're not looking at me.";
+	next;
+	mes "[Thought]";
+	mes "Well? Who cut them?";
+	next;
+	switch (select("The giants:The voice in the Vault:You")) {
+	case 1:
+		mes "[Thought]";
+		mes "A giant's file is as long as your leg. ^0000FFWhat did you see, on the cut?^000000 It's all in your " +
+			"quest log.";
+		close;
+	case 2:
+		mes "[Thought]";
+		mes "It has no hands. That's rather the trouble with it. ^0000FFWhat was stuck in the oil?^000000 It's all " +
+			"in your quest log.";
+		close;
+	}
+	mes "[Thought]";
+	mes "...Yes. It took me two winters, with a file I had to hold in my beak. I did write sorry.";
+	next;
+	mes "[Thought]";
+	mes "There are two of us, you know. Thought and Memory. He'd send us out every morning, and we'd come back and " +
+		"tell him what we'd seen. Then one morning he wasn't there. And Memory went on giving his orders. In his " +
+		"voice.";
+	next;
+	mes "[Thought]";
+	mes "The last ones went to the Queen: take the living, arm the dead. You saw how that went. And when you'd " +
+		"beaten her, I thought, somebody new will climb up here now, and he'll have orders for them too.";
+	mes "So I let the whole place go. I thought if nobody could reach the door, nobody would have to listen at it.";
+	next;
+	if (!callfunc("F_ChairReward", "Thought"))
+		close;
+	completequest 95009;
+	setquest 95010;
+	callfunc "F_ClueNotes", 97013, false;
+	mes "[Thought]";
+	mes "And then you came up anyway. So. The door's past ^0000FFCloudbreak Coil^000000, and there are two captains " +
+		"fighting over it ^0000FFby the parley stone^000000. You'll have to stand with one of them to get by.";
+	mes "I'd choose carefully. They'll remember it at the end. That one's not a riddle.";
+	close;
+
+OnInit:
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(95009) == 1 && A5Rings == 15";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90404) == 2 && checkquest(95009) == -1";
+	// The "?" above hides this one: it tells deploy/acts/build.py who gives 95010.
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(95009) == 1 && A5Rings == 15 && checkquest(95010) == -1";
+	end;
+}
+
+-	script	MooringRing	-1,{
+	.@k = atoi(replacestr(strnpcinfo(2), "sr", ""));
+	mes "^777777A mooring ring, and what's left of the chain. The rest of it is a long way down.^000000";
+	if (checkquest(95009) != 1)
+		close;
+	mes "^0000FF" + .Clue$[.@k] + "^000000";
+	if (A5Rings & 1 << .@k)
+		close;
+	A5Rings |= 1 << .@k;
+	questinfo_refresh;
+	if (A5Rings == 15) {
+		callfunc "F_ClueNotes", 97013, true;
+		mes "^777777That's all four. Your quest log has what you saw at each one. Thought is waiting on the middle " +
+			"island.^000000";
+	} else
+		mes "^777777Rings seen: " + callfunc("F_BitCount", A5Rings) + " of 4.^000000";
+	close;
+
+OnInit:
+	if (strnpcinfo(2) == "") {
+		setarray .Clue$, "The link is filed, not snapped. The filings lie on the island's side.",
+			"The cut is too narrow for a finger.", "A black feather is stuck in the oil.",
+			"Scratched next to the ring, very small: sorry.";
+		end;
+	}
+	questinfo QTYPE_CLICKME, QMARK_PURPLE,
+		"checkquest(95009) == 1 && !(A5Rings & " + (1 << atoi(replacestr(strnpcinfo(2), "sr", ""))) + ")";
+	end;
+}
+a5_isles,76,50,4	duplicate(MooringRing)	Mooring Ring#sr0	4_ROPEPILE
+a5_isles,40,122,4	duplicate(MooringRing)	Mooring Ring#sr1	4_ROPEPILE
+a5_isles,103,254,4	duplicate(MooringRing)	Mooring Ring#sr2	4_ROPEPILE
+a5_isles,265,114,4	duplicate(MooringRing)	Mooring Ring#sr3	4_ROPEPILE
+
+// F_ChairReward "<name>": the attached player's reward for one of An Empty Chair's first five parts: 5% of the level,
+// 10 Shard Dust and one of three things they pick. Returns whether they had room for it. The caller finishes the quest
+// at once, before the next pause, so that nobody can be paid twice.
+function	script	F_ChairReward	{
+	mes "[" + getarg(0) + "]";
+	mes "Take something for your trouble. One of these, and some dust.";
+	next;
+	setarray .@item, 60556, 60024, 60056;	// Skyfall Tempering Stone, Gold Key, Warding Seal
+	setarray .@count, 2, 1, 1;
+	.@pick = select("2 Skyfall Tempering Stones:A Gold Key:A Warding Seal") - 1;
+	if (!checkweight(60006, 10, .@item[.@pick], .@count[.@pick])) {
+		mes "[" + getarg(0) + "]";
+		mes "You've no room for it. Put something down and come back.";
+		return false;
+	}
+	getitem 60006, 10;	// Shard Dust
+	getitem .@item[.@pick], .@count[.@pick];
+	getexp NextBaseExp / 20, NextJobExp / 20;
+	return true;
+}
+
+// F_SkySidePay: what each of Skyfall's side quests pays, after F_SideDone: 4% of the level, zeny and three stones.
+function	script	F_SkySidePay	{
+	getexp NextBaseExp / 25, NextJobExp / 25;
+	Zeny += 200000;
+	getitem 60556, 3;	// Skyfall Tempering Stone
+	return;
+}
+
+//===== Letters to the Cut-Off ===============================
+// Sigga's five letters go to the people the break stranded (95011), and each of them hands over a reply for another
+// (.For). A5Letters has a bit for each letter delivered (0 to 4) and each reply (5 to 9), by the number after #sl.
+a5_isles,174,46,4	script	Sigga#sf	4_F_JOB_HUNTER,{
+	mes "[Sigga]";
+	switch (checkquest(95011)) {
+	case -1:
+		if (checkquest(90404) != 2 || BaseLevel < 160) {
+			mes "Mind the edge. There's more of it than there used to be.";
+			close;
+		}
+		mes "Five people were on the wrong side of the rope when it went. I've counted fires, so I know they're " +
+			"alive. They don't know about each other.";
+		mes "I've written to all of them. I scout, I don't fly. ^0000FFYou take the updrafts, don't you?^000000 " +
+			"^777777(" + callfunc("F_PowerLine", 160, 164) + ")^000000";
+		next;
+		if (select("Give me the letters:Not now") == 2)
+			close;
+		setquest 95011;
+		A5Letters = 0;
+		mes "[Sigga]";
+		mes "They'll want to write back, and not to me. ^0000FFEverybody who gets a letter should get a reply from " +
+			"somebody too.^000000 Your mini-map has whoever's next. The flights only go one way, so think before you " +
+			"jump.";
+		close;
+	case 2:
+		mes "I can see five fires, and somebody's put a sixth one up in the middle for company.";
+		close;
+	}
+	if (A5Letters != 1023) {
+		mes "Letters handed over: " + callfunc("F_BitCount", A5Letters & 31) + " of 5. Replies: " +
+			callfunc("F_BitCount", A5Letters >> 5) + " of 5.";
+		close;
+	}
+	mes "All five? And they wrote back? To each other?";
+	next;
+	callfunc "F_SideDone", 95011, "#SkyLegacy", 1, 200, "Letters to the Cut-Off";
+	mes "[Sigga]";
+	mes "I've been staring at five little fires for a week, thinking somebody ought to do something. It turns out " +
+		"that was you. Here.";
+	callfunc "F_SkySidePay";
+	close;
+
+OnInit:
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(95011) == 1 && A5Letters == 1023";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90404) == 2 && checkquest(95011) == -1 && BaseLevel >= 160";
+	end;
+}
+
+-	script	Stranded	-1,{
+	.@k = atoi(replacestr(strnpcinfo(2), "sl", ""));
+	.@name$ = "[" + strnpcinfo(1) + "]";
+	.@from = .From[.@k];
+	mes .@name$;
+	if (checkquest(95011) != 1) {
+		mes checkquest(95011) == 2 ? .After$[.@k] : .Idle$[.@k];
+		close;
+	}
+	if (!(A5Letters & 1 << .@k)) {
+		A5Letters |= 1 << .@k;
+		questinfo_refresh;
+		mes .Letter$[.@k];
+		next;
+		mes .@name$;
+		mes .Reply$[.@k];
+		if (A5Letters & 1 << .@from && !(A5Letters & 32 << .@k)) {
+			next;
+			mes .@name$;
+		}
+	}
+	if (A5Letters & 1 << .@from && !(A5Letters & 32 << .@k)) {
+		A5Letters |= 32 << .@k;
+		questinfo_refresh;
+		mes .Gets$[.@k];
+		if (A5Letters == 1023)
+			mes "^777777That's the last of them. Sigga is waiting on the rest island.^000000";
+	} else if (A5Letters & 32 << .@k)
+		mes .After$[.@k];
+	else
+		mes "Is there one for me from anybody else? No? I'll be here. Obviously.";
+	close;
+
+OnInit:
+	setarray .From, 3, 2, 4, 1, 0;	// whose reply each of them gets
+	if (strnpcinfo(2) != "") {
+		.@k = atoi(replacestr(strnpcinfo(2), "sl", ""));
+		questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(95011) == 1 && (!(A5Letters & " + (1 << .@k) + ") || " +
+			"(A5Letters & " + (1 << .From[.@k]) + " && !(A5Letters & " + (32 << .@k) + ")))";
+		end;
+	}
+	setarray .Idle$, "I was mending the fence. Then there wasn't anything on the other side of it.",
+		"I had a sister over there yesterday. I still do. She's only farther away.",
+		"I'm not waiting for anybody. I like this edge.",
+		"I came up here for the silence. I've been given a great deal of it.",
+		"Do you think I could jump it? If I ran?";
+	setarray .Letter$, "^777777He holds it a long way off to read.^000000 She's asking after my fence. ...It's a " +
+			"good fence. It's half a fence now.",
+		"^777777She reads it standing up.^000000 Solvi's alive. She'd want me to ask first. Well, I'm not going to.",
+		"^777777She reads it twice and folds it very small.^000000 Fine. I can tell when I'm being managed.",
+		"^777777He reads it, and then he reads it again out loud, slowly, to hear somebody talk.^000000",
+		"A letter! For me? With my name on it and everything?";
+	setarray .Reply$, "Take this to ^0000FFRuna^000000, on the east round. She's my granddaughter. It says don't " +
+		"jump. It says it four times.",
+		"Here, for ^0000FFKetil^000000, on the northwest round. He used to do our bread. Tell him the starter's still " +
+			"alive.",
+		"This is for ^0000FFSigne^000000, on the northwest island. We aren't speaking. That's why it's a letter.",
+		"Would you give this to ^0000FFHaldor^000000, on the western crescent? He hums when he works. I used " +
+			"to complain about it. I'd like to withdraw that.",
+		"I drew one back! It's for ^0000FFSolvi^000000, on the eastern crescent. She looks sad, so I put a dog in " +
+			"it.";
+	setarray .Gets$, "From Ketil? ^777777He reads it, and hums a bit, and stops, and then goes on humming.^000000",
+		"^777777She turns it over. It's one line long, and she reads it for some time.^000000 She says I was right " +
+			"about the goat. She's never said that. Not in eleven years.",
+		"There's a dog in this. ^777777She keeps looking at it.^000000 It's a terrible dog. I'm going to need " +
+			"something to put it up with.",
+		"The starter! I'd given it up for dead. Oh, that's very good. That's very good news.",
+		"Grandpa says don't jump. ^777777She looks at the edge, and sits down.^000000 He says he'll build a bridge. " +
+			"He'll need a lot of fence.";
+	setarray .After$, "I've measured it. It's four hundred posts to Runa. I've got eleven.",
+		"I've written back. Two lines. I don't want to rush things.", "The dog's name is Duke. I asked her.",
+		"I shout good morning to all of them now. It's gone very well.",
+		"I wave at Grandpa every morning. He can't see me, but he waves anyway.";
+	end;
+}
+a5_isles,108,166,4	duplicate(Stranded)	Haldor#sl0	4_M_HUGRANFA
+a5_isles,84,205,6	duplicate(Stranded)	Signe#sl1	4_F_HUWOMAN
+a5_isles,259,88,4	duplicate(Stranded)	Solvi#sl2	4_F_RUSWOMAN1
+a5_isles,99,259,4	duplicate(Stranded)	Ketil#sl3	4_M_MONK
+a5_isles,250,152,4	duplicate(Stranded)	Runa#sl4	4_F_HUGIRL

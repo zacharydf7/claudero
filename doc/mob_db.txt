@@ -224,6 +224,17 @@ DamageTaken: Rate at which the monster will receive damage from players.
 
 ---------------------------------------
 
+Side: The army the monster fights for, from 1 (custom). Monsters of different sides attack each other on sight and bring
+each other down to half HP at most; monsters of the same side never fight. A player whose character variable ArmyBanner
+is the side's number can't attack its monsters or be attacked by them.
+
+---------------------------------------
+
+Footing: Whether the monster slips at half HP (custom). The next hit by a player then sends it sliding up to 8 cells
+away, once in its life, and runs the OnNPCSlideEvent labels.
+
+---------------------------------------
+
 GroupId: Group ID applied on the monster. It will only work on mobs if battle_config.show_mob_info is not enabled.
 
 ---------------------------------------

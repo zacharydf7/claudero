@@ -66,14 +66,14 @@ class ItemUseTests(unittest.TestCase):
 
     def test_written_file_should_list_every_band_stone_for_each_level_past_ten_when_given_the_refiner(self):
         levels = [f'refining to +{level}' for level in range(11, 21)]
-        for stone in (60420, 60421, 60422, 60538):
+        for stone in (60420, 60421, 60422, 60538, 60556):
             self.assertEqual([r['name'] for r in self.rows('uses', stone) if r['how'] == 'Refiner'], levels)
         self.assertIn({'how': 'Artisan', 'where': 'Every camp', 'name': 're-forging gear into Glassfall', 'amount': 6},
                       self.rows('uses', 60421))
         self.assertIn('refining to +10', [r['name'] for r in self.rows('uses', 60055)])
         self.assertNotIn('refining to +11', [r['name'] for r in self.rows('uses', 60055)])
         self.assertEqual([r['note'] for r in self.rows('sources', 60538) if r['how'] == 'Monsters'],
-                         ['0.73% from monsters level 140 and up; far more from mini-bosses and MVPs'])
+                         ['0.73% from monsters level 140 to 159; far more from mini-bosses and MVPs'])
 
     def test_written_file_should_leave_out_shops_a_script_fills_when_given_the_armorys_arrow(self):
         self.assertEqual([r['name'] for r in self.rows('sources', 1750) if r['how'] == 'Shop'], ['Tool Dealer'])

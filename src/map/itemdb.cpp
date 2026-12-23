@@ -1337,7 +1337,7 @@ std::string ItemDatabase::create_item_link(struct item& item, std::shared_ptr<it
 #endif
 
 #if PACKETVER >= 20200724
-		itemstr += "'" + util::string_left_pad(util::base62_encode(item.enchantgrade), '0', 2);
+		itemstr += "'" + util::string_left_pad(util::base62_encode(client_grade(item.enchantgrade)), '0', 2);
 #endif
 
 #if PACKETVER >= 20200724

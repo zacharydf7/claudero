@@ -36,7 +36,7 @@ test("parseGuide_ShouldThrow_WhenGivenNoTitle", () => {
 
 test("loadGuides_ShouldLoadEveryGuide_WhenCalled", () => {
   assert.deepEqual(loadGuides().map((guide) => guide.slug),
-    ["getting-started", "greenwood", "farm", "hollow", "moss", "den", "hills", "gulch", "fen", "woods", "grove", "hollows", "ember", "glass", "tide", "soul", "reckoning", "commands", "camp", "loot", "garden", "shadow-gear", "masterworks",
+    ["getting-started", "greenwood", "farm", "hollow", "moss", "den", "hills", "gulch", "fen", "woods", "grove", "hollows", "ember", "glass", "tide", "soul", "sky", "reckoning", "commands", "camp", "loot", "garden", "shadow-gear", "masterworks",
       "stars", "crafting", "hatter", "marks", "album", "legacy", "mastery", "lasting", "armory", "ascendancy", "guild-hall",
       "expeditions", "ventures", "waystones", "rifts", "relics", "christmas"]);
 });
@@ -345,10 +345,10 @@ test("armoryGuide_ShouldMatchTheGamesArmory_WhenGivenItsRanksAndStock", () => {
 });
 
 test("craftingGuide_ShouldMatchTheRefinersPrices_WhenStonesSellForMarks", () => {
-  const { stoneMarks, stoneLevel: [first, second, third, fourth] } = loadCrafting().refine;
+  const { stoneMarks, stoneLevel: [first, second, third, fourth, fifth] } = loadCrafting().refine;
   const text = readFileSync(new URL("../src/guides/crafting.md", import.meta.url), "utf8").replace(/\s+/g, " ");
   assert.ok(text.includes(`for ${stoneMarks} Marks each: Emberfall's from level ${first}, Glassfall's from ${second}, `
-    + `Tidefall's from ${third} and Soulfall's from ${fourth}.`));
+    + `Tidefall's from ${third}, Soulfall's from ${fourth} and Skyfall's from ${fifth}.`));
 });
 
 test("lootGuide_ShouldGiveTheGamesOverLevelSteps_WhenMaterialsDropLess", () => {
@@ -364,6 +364,15 @@ test("lootGuide_ShouldGiveTheGamesOverLevelSteps_WhenMaterialsDropLess", () => {
     over.map((level, i) => [level, keep[i]]));
 });
 
+test("lootGuide_ShouldGiveTheAreaStonesDropRate_WhenGivenEveryThirdClassArea", () => {
+  const script = readFileSync(new URL("../../npc/custom/loot.txt", import.meta.url), "utf8");
+  const loot = readFileSync(new URL("../src/guides/loot.md", import.meta.url), "utf8").replace(/\s+/g, " ");
+  const kills = Number(loot.match(/their area's own stone, .*?: about one kill in (\d+), but/)![1]);
+  const chance = Number(script.match(/\.BandStoneChance = (\d+);/)![1]);  // out of 10,000
+  for (const rate of script.match(/setarray \.MaterialRate,(.*);/)![1].split(",").map(Number).slice(5))
+    assert.ok(Math.abs(10000 / (chance * rate / 100) / kills - 1) < 0.06, `one in ${kills} at ${rate}%`);
+});
+
 test("waystonesGuide_ShouldGiveTheGamesDropsAndTiers_WhenGivenTheKillHookAndEachAreasMonsters", () => {
   const script = readFileSync(new URL("../../npc/custom/waystones.txt", import.meta.url), "utf8")
     .split("function\tscript\tF_WayKill")[1];
@@ -375,14 +384,15 @@ test("waystonesGuide_ShouldGiveTheGamesDropsAndTiers_WhenGivenTheKillHookAndEach
   const [, base, step, spread] = script.match(/\(getarg\(6\) - (\d+)\) \/ (\d+) \+ rand\(-(\d+), \3\)/)!.map(Number);
   const nearest = (level: number) => Math.trunc((level - base) / step);
   const { monsters } = loadDatabase();
-  const areas = [/^a1_ember/, /^a2_(glass|sealed)/, /^a3_(tide|shrine)/, /^a4_(soul|crypt)/].map((maps) => {
+  const areas = [/^a1_ember/, /^a2_(glass|sealed)/, /^a3_(tide|shrine)/, /^a4_(soul|crypt)/, /^a5_(isles|coil)/].map((maps) => {
     const found = monsters.filter((mob) => mob.maps.some(([map]) => maps.test(map)));
     assert.ok(found.some((mob) => mob.kind === "boss"), `a boss on ${maps}`);
     const levels = found.map((mob) => mob.level);
-    return `${nearest(Math.min(...levels)) - spread} to ${Math.min(15, nearest(Math.max(...levels)) + spread)}`;
+    const [low, high] = [nearest(Math.min(...levels)) - spread, Math.min(15, nearest(Math.max(...levels)) + spread)];
+    return low === high ? `${low}` : `${low} to ${high}`;
   });
   assert.ok(guide.includes(`That's Tier ${areas[0]} in Emberfall, ${areas[1]} in the Glassfall, ${areas[2]} in the `
-    + `Tidefall and ${areas[3]} in Soulfall.`), areas.join("; "));
+    + `Tidefall, ${areas[3]} in Soulfall and ${areas[4]} in Skyfall.`), areas.join("; "));
 });
 
 test("ascendancyGuide_ShouldMatchTheGamesBoard_WhenGivenItsParagonData", () => {

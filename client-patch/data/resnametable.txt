@@ -4089,4 +4089,7 @@ garden.rsw#job3_gen01.rsw#
 garden.gat#job3_gen01.gat#
 garden.gnd#job3_gen01.gnd#
 유저인터페이스\map\garden.bmp#유저인터페이스\map\job3_gen01.bmp#
+a5_coil.rsw#que_qsch01.rsw#
+a5_coil.gat#que_qsch01.gat#
+a5_coil.gnd#que_qsch01.gnd#
 // --- End of custom maps ---

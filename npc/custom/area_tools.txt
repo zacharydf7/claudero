@@ -3,9 +3,11 @@
 //= broods, what its big attacks hit, and the end of a side quest.
 //============================================================
 
-// F_Boss <map>, <monster>: the GID of the map's boss of that kind to drive, or 0: the latest one summoned at a
+// F_Boss <map>, <monster>{, <boss>}: the GID of the map's boss of that kind to drive, or 0: the latest one summoned at a
 // gravestone (tombs.txt) while it fights or the spawned one is dead, and otherwise the spawned one. Any other summon of
-// the same kind fights without its tricks.
+// the same kind fights without its tricks. A script whose boss waits at times, without a target, gives the boss it has
+// driven so far, and gets that one for as long as it lives. The spawned one, if that's not it, then waits its turn where
+// it is: it doesn't fight, and can't be hurt.
 function	script	F_Boss	{
 	.@map$ = getarg(0);
 	.@mob = getarg(1);
@@ -13,14 +15,33 @@ function	script	F_Boss	{
 	.Spawned[.@mob] = .@gid;
 	if (!.@gid)
 		return 0;
+	.@boss = .@gid;	// returning .Spawned itself would have the caller read its own .Spawned
+	getunitdata .@gid, .@spawned;
 	.@summon = $@TombSummon[.@mob];
 	if (.@summon && unitexists(.@summon)) {
 		getunitdata .@summon, .@unit;
-		getunitdata .@gid, .@spawned;
 		if (.@unit[UMOB_MOBID] == .@mob && (.@unit[UMOB_TARGETID] || .@spawned[UMOB_HP] <= 0))
-			return .@summon;
+			.@boss = .@summon;
 	}
-	return .@gid;	// returning .Spawned itself would have the caller read its own .Spawned
+	if (getargcount() < 3)
+		return .@boss;
+	if (getarg(2) == .@gid)
+		return .@spawned[UMOB_HP] > 0 ? .@gid : .@boss;
+	if (unitexists(getarg(2))) {
+		getunitdata getarg(2), .@unit;
+		if (.@unit[UMOB_MOBID] == .@mob && .@unit[UMOB_HP] > 0)
+			.@boss = getarg(2);
+	}
+	if (.@boss == .@gid && .@spawned[UMOB_DMGIMMUNE]) {	// its turn has come
+		setunitdata .@gid, UMOB_MODE, getmonsterinfo(.@mob, MOB_MODE);
+		setunitdata .@gid, UMOB_DMGIMMUNE, 0;
+	} else if (.@boss != .@gid && .@spawned[UMOB_HP] > 0 && !.@spawned[UMOB_DMGIMMUNE]) {
+		unitstopattack .@gid;
+		unitstopwalk .@gid, USW_FORCE_STOP;
+		setunitdata .@gid, UMOB_MODE, 0;
+		setunitdata .@gid, UMOB_DMGIMMUNE, 1;
+	}
+	return .@boss;
 }
 
 // F_BossHide <boss>, <map>, <x>, <y>: the boss is gone from sight, and waits at the point: it can't be seen or hurt.

@@ -146,7 +146,7 @@ test("reforgeReview_ShouldGiveNothing_WhenTheItemCantBeReforged", () => {
     reforgeReview(STEPPED, { ...DB, item: new Map(DB.item).set(itemId, { ...DB.item.get(2201)!, id: itemId, type }) },
       { ...STACK, itemId, step, options }, []);
   assert.ok(review(2201));
-  assert.equal(review(2201, 4), null, "the last step");
+  assert.equal(review(2201, 5), null, "the last step");
   assert.equal(review(2201, 0, []), null, "no bonus");
   assert.equal(review(2201, 0, [[STEPPED.corruptions[0], 4]]), null, "only a corruption");
   assert.equal(review(2201, 0, [[3, 12]], "Shadowgear"), null, "a charm");
