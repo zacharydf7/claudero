@@ -28,8 +28,6 @@ characters.
 - **Venture stars:** 300 for each, once per account (see the [Ventures guide](/guide/ventures)).
 - **Ascendancy levels:** 1,000 for each (see the [Ascendancy guide](/guide/ascendancy)).
 - **Marksman ranks:** 500 for each new rank at the Armory (see the [Armory guide](/guide/armory)).
-- **Expeditions:** 25 for each one that succeeds, and 500 each time an adventurer in your crew advances to a new
-  class (see the [Expeditions guide](/guide/expeditions)).
 
 Up to level 100, each level takes more XP than the one before: 500 for level 1, 15,800 for level 10, 176,750 for level
 50 and 500,000 for level 100 and every level after it.

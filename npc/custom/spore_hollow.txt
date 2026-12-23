@@ -1217,8 +1217,8 @@ OnInit:
 	end;
 }
 
-// Bloom Chaser. The patches count the blooms in A1Blooms (GlowcapPatch), and the painting hangs in the Guild Hall's
-// trophy room once the quest's bit of #HollowLegacy is set (F_HallDecor in hall.txt).
+// Bloom Chaser. The patches count the blooms in A1Blooms (GlowcapPatch), and the painting hangs in the Market
+// Square (market.txt) once the quest's bit of #HollowLegacy is set.
 a1_fild02,222,310,4	script	Painter	4_F_02,{
 	mes "[Painter]";
 	if (checkquest(91047) == -1 && !callfunc("F_HollowSide")) {
@@ -1246,8 +1246,8 @@ a1_fild02,222,310,4	script	Painter	4_F_02,{
 		mes "Green at the edges and gold in the middle, and it breathes. Of COURSE it breathes! Hold on...";
 		next;
 		mes "[Painter]";
-		mes "There. Twelve. That's the one. Hang it somewhere people will see it. I've had it sent to your Guild " +
-			"Hall's trophy room.";
+		mes "There. Twelve. That's the one, and it's yours. I've had it hung in the Market Square. Look for it " +
+			"next time you're there.";
 		getexp 2400, 1600;
 		close;
 	default:

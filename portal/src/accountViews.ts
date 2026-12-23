@@ -615,14 +615,12 @@ export function restockCopyPage(character: AccountCharacter, database: Database,
 
 /** What the Storage page shows. */
 export interface StorageView {
-  /** The tab: a storage id (0 for Kafra storage, 1 to 3 for the Storehouse tabs, 4 for the Gear Locker and 5 to 9 for
-   * the bought lockers), or null for buying a locker. */
+  /** The tab: a storage id (0 for Kafra storage, 4 for the Gear Locker and 5 to 9 for the bought lockers), or null for
+   * buying a locker. */
   tab: number | null;
   /** The tab's items, and the search that filters them. */
   stored: ItemStack[];
   search: string;
-  /** How many storage tabs the Storehouse has opened. */
-  hallTabs: number;
   lockers: Locker[];
   marks: number;
   characters: AccountCharacter[];
@@ -679,8 +677,7 @@ function lockerCard(view: StorageView, locker: Locker) {
       <p class="muted">Supplies are potions, wings, ammo and other usable items. Quick Stash keeps as many as your
         Restock list asks for and puts away the rest.</p>
       <p class="muted">Quests, recipes and trades count the items in your bought lockers too, apart from refined,
-        carded, broken or random-option copies. Album card registration and Guild Hall donations still need them taken
-        out.</p>
+        carded, broken or random-option copies. Album card registration still needs them taken out.</p>
       <button type="submit">Save</button>
     </form>
     <h3>Slots</h3>
@@ -717,7 +714,7 @@ function buyCard(view: StorageView) {
   </div>`;
 }
 
-/** The account's storages, each a tab: Kafra storage, the Storehouse tabs, the Gear Locker and the bought lockers,
+/** The account's storages, each a tab: Kafra storage, the Gear Locker and the bought lockers,
  * showing what in the tab matches `view.search`, plus a tab that buys another locker. */
 export function storagePage(view: StorageView, database: Database) {
   const { tab, search, lockers } = view;
@@ -740,9 +737,9 @@ export function storagePage(view: StorageView, database: Database) {
   return html`<div class="card">
     <h1>Storage</h1>
     ${accountTabs("storage")}
-    <nav class="tabs" aria-label="Storage">${tabLink(0, "Kafra storage")}${Array.from({ length: view.hallTabs },
-      (_, i) => tabLink(i + 1, `Storehouse tab ${i + 1}`))}${tabLink(GEAR_LOCKER, "Gear Locker")}${lockers.map((one) =>
-      tabLink(one.id, one.name))}${nextLocker(lockers) === null ? "" : tabLink(null, "Buy a locker")}</nav>
+    <nav class="tabs" aria-label="Storage">${tabLink(0, "Kafra storage")}${tabLink(GEAR_LOCKER,
+      "Gear Locker")}${lockers.map((one) => tabLink(one.id, one.name))}${nextLocker(lockers) === null ? ""
+      : tabLink(null, "Buy a locker")}</nav>
     ${tab === null ? "" : html`<form method="get" action="/storage" class="row">
       ${tab ? html`<input type="hidden" name="tab" value="${tab}">` : ""}
       <input name="q" value="${search}" placeholder="Part of a name" aria-label="Name" style="flex: 1; width: auto;">

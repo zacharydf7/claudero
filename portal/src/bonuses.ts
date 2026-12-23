@@ -1,6 +1,5 @@
 import { readFileSync } from "node:fs";
 import type { AlbumData } from "./album.ts";
-import { bonusesAt, type HallData } from "./hall.ts";
 import { MASTERED_STEP } from "./journal.ts";
 import { nodeText, type ParagonData } from "./paragon.ts";
 
@@ -38,7 +37,7 @@ export interface Bonus {
   amount: number;
 }
 
-// Most systems word a bonus "STR +3" or "Cast time -3%"; the Guild Hall and the album's sets word it "+3 STR" or
+// Most systems word a bonus "STR +3" or "Cast time -3%"; the album's sets word it "+3 STR" or
 // "-3% cast time". The album's card bonuses can be in tenths or hundredths.
 const TRAILING = /^(.+?) ([+-])(\d+(?:\.\d+)?)(%?)$/;
 const LEADING = /^([+-])(\d+(?:\.\d+)?)(%?) (.+)$/;
@@ -59,11 +58,10 @@ const SAME_AS: Record<string, string> = {
   "damage from the undead": "Damage from Undead",
 };
 const STATS = ["STR", "AGI", "VIT", "INT", "DEX", "LUK"];
-// Bonuses that raise several others, by the name the totals give them: "All stats +n" (bAllStats) each stat, the
-// Guild Hall's potion healing both HP and SP from healing items (hall.txt), and HP and SP regen each regen.
+// Bonuses that raise several others, by the name the totals give them: "All stats +n" (bAllStats) each stat, and HP and
+// SP regen each regen.
 const SPREAD: Record<string, string[]> = {
   "All stats": STATS,
-  "Potion healing": ["HP from healing items", "SP from healing items"],
   "HP and SP regen": ["HP regen", "SP regen"],
 };
 
@@ -225,32 +223,6 @@ export const masteryBonuses = (data: BonusData, ranks: number[]) => masteryLines
 /** The Paragon board's bonuses at a character's points on each node (`ranks`). */
 export const paragonBonuses = (data: ParagonData, ranks: number[]) =>
   data.nodes.flatMap((node, i) => (ranks[i] ? [nodeText(node, ranks[i])] : []));
-
-/** The trophy room's damage against bosses at `trophies` trophies: +1% a step (hall.txt). */
-export const trophyBonus = (data: HallData, trophies: number) => Math.floor(trophies / data.trophyStep);
-
-// The races as the totals name them, by the monster database's names (hall.json's trophies).
-const RACE_NAMES: Record<string, string> = { Angel: "Angels", Brute: "Brutes", Demihuman: "Demi-Humans",
-  Demon: "Demons", Dragon: "Dragons", Fish: "Fish", Formless: "Formless", Insect: "Insects", Plant: "Plants",
-  Undead: "Undead" };
-
-/** The damage against each race that the trophies the account has (`have`, by trophy) give, summed by race in the
- * order the trophy room first lists them (hall.txt's OnPCStatCalcEvent). */
-export function trophyRaces(data: HallData, have: boolean[]) {
-  const sums = new Map<string, number>();
-  data.trophies.forEach((trophy, i) => {
-    const race = RACE_NAMES[trophy.race] ?? trophy.race;
-    if (have[i]) sums.set(race, (sums.get(race) ?? 0) + trophy.pct);
-  });
-  return [...sums].map(([race, pct]) => ({ race, pct }));
-}
-
-/** Every Guild Hall building's bonuses so far at the account's `levels`, and the trophy room's for the trophies it
- * has (`have`, by trophy): against bosses, and against each trophy's boss's race. */
-export const hallBonuses = (data: HallData, levels: number[], have: boolean[]) =>
-  [...levels.flatMap((level, building) => bonusesAt(data, building, level)),
-    `Damage against bosses +${trophyBonus(data, have.filter(Boolean).length)}%`,
-    ...trophyRaces(data, have).map(({ race, pct }) => `Damage against ${race} +${pct}%`)];
 
 /** The bestiary's damage against all monsters: +1% for every MASTERED_STEP monsters mastered (bestiary.txt). */
 export const bestiaryBonus = (mastered: number) => `Damage against all monsters +${Math.floor(mastered

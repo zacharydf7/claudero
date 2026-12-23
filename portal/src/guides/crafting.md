@@ -239,8 +239,8 @@ Up to +4 it always works, and the Artisan can take an item there in one go. Afte
 - **+11 to +15:** 25%, 25%, 20%, 20% and 20%.
 - **+16 to +20:** 15%, 15%, 12%, 12% and 10%.
 
-Your Guild Hall's refine bonus adds to each. So does every failure in a row on the same item, 5% at a time, until a try
-works. The [Crafting page](/crafting) shows how many times each item you wear has failed and its chance now.
+Every failure in a row on the same item adds 5% to its next try, until one works. The [Crafting page](/crafting) shows
+how many times each item you wear has failed and its chance now.
 
 A failure takes one level off, but never below +4. Use a **Warding Seal** on the try, and a failure uses up the seal
 instead. A lost level is expensive to win back past +10, so keep a seal ready for every try there.

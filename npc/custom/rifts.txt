@@ -18,7 +18,7 @@ function	script	F_MemoryRift	{
 	.@start = $@RiftStart[.@act];
 	.@count = $@RiftCount[.@act];
 	.@shown = min(.@weekly, .@count);
-	.@week = (gettimetick(2) + 3 * 86400) / 604800;	// as in F_HallWeekly: 1 January 1970 was a Thursday
+	.@week = (gettimetick(2) + 3 * 86400) / 604800;	// as in F_CardBountyWeek: 1 January 1970 was a Thursday
 	// This week's maps, sorted by level.
 	for (.@k = 0; .@k < .@shown; .@k++) {
 		.@r = .@start + (.@week * .@weekly + .@k) % .@count;

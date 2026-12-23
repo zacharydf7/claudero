@@ -1085,8 +1085,8 @@ static int32 mob_map_devotion(int16 m)
 /// 100 plus its account's boosts, added up: its Devoted or Exalted mark for the area (devoted_elite_rate or
 /// exalted_elite_rate, less 100), the monster's bestiary tier ($@BestElite), the map's mastery in Map Stars
 /// ($@StarEliteBoost, once the mastery has paid out: the $@StarPaid bit, which stays if a rebuilt stars_maps.txt gives
-/// the map another star), an open weekly elite card bounty on the monster ($@CBEliteBoost), the Guild Hall's Barracks
-/// (HALL_ELITE_VAR) and an Elite Lure in use (ELITE_LURE_VAR, $@EliteLureBoost). The best character's total counts.
+/// the map another star), an open weekly elite card bounty on the monster ($@CBEliteBoost) and an Elite Lure in use
+/// (ELITE_LURE_VAR, $@EliteLureBoost). The best character's total counts.
 static int32 mob_elite_rate(const mob_data& md)
 {
 	const struct map_data* mapdata = map_getmapdata(md.m);
@@ -1124,7 +1124,6 @@ static int32 mob_elite_rate(const mob_data& md)
 			&& pc_readaccountreg(sd, reference_uid(add_str("#CBKills"), bounty))
 				< pc_readaccountreg(sd, reference_uid(add_str("#CBNeed"), bounty)))
 			boost += bounty_boost;
-		boost += pc_readreg2(sd, HALL_ELITE_VAR);
 		if (pc_readglobalreg(sd, add_str(ELITE_LURE_VAR)) > now)
 			boost += lure_boost;
 		rate = std::max<int64>(rate, 100 + boost);

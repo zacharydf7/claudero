@@ -85,7 +85,7 @@ class ItemUseTests(unittest.TestCase):
                        'note': 'the first bounty only'}, self.rows('sources', 60004))
 
     def test_written_file_should_list_the_star_keys_both_ways_when_given_the_gold_key(self):
-        self.assertIn({'how': 'Star Atlas', 'where': 'Star Atlas, Guild Hall', 'cost': [[60023, 3]]},
+        self.assertIn({'how': 'Star Atlas', 'where': 'Star Atlas, Market Square', 'cost': [[60023, 3]]},
                       self.rows('sources', 60024))
         self.assertIn('Treasure Chest', [r['how'] for r in self.rows('uses', 60024)])
 

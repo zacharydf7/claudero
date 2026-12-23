@@ -740,8 +740,7 @@ function	script	F_DeepBraziers	{
 }
 
 // The boss ('BossId at 'BossX, 'BossY): its HP grows with the party ('BossMult), it calls monsters at 70% and 40% of
-// its HP and speeds up below 25%. Only the boss carries OnRunMobDead in its run, and its kill counts for the bestiary
-// and the Guild Hall's trophy room.
+// its HP and speeds up below 25%. Only the boss carries OnRunMobDead in its run, and its kill counts for the bestiary.
 function	script	F_DeepBoss	{
 	.@do$ = getarg(0);
 	if (.@do$ == "brief")

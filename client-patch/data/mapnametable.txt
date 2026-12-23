@@ -1411,7 +1411,6 @@ xm_town.rsw#Lutie#
 xm_fild01.rsw#Lutie Snowfield#
 xm_toy01.rsw#Toy Factory F1#
 xm_toy02.rsw#Toy Factory F2#
-guild_hall.rsw#Guild Hall#
 market.rsw#Market Square#
 a1_deep.rsw#Rotwood Depths#
 a2_deep.rsw#Sphinx Vaults#

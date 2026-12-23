@@ -32,8 +32,9 @@ from 16, 8% from 21, 4% from 26 and 2% from 31. In a party, each member's share 
 ## Waypoints
 
 Walk up to a waypoint stone to discover it for your whole account. Click any stone to travel to a waypoint you've found
-in the same act. The Caravan Masters ride between the acts' camps, and the Guild Hall's waypoint takes you to any camp
-that's open to you.
+in the same act. The Caravan Masters ride between the acts' camps. You can also go through the Market Square: a Market
+Porter in every camp takes you there, or type `@market`, and its waypoint stone takes you to any camp that's open to
+you.
 
 ## Power
 

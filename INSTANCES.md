@@ -48,7 +48,7 @@ The act instances (instances.txt) and Waystones (waystones.txt) already provide 
   the eight Waystone modifiers apply on top. The kill rewards (loot, uniques, the kill hooks) reach every run monster
   through UMOB_KILLEVENT.
 - **Around the runs:** the power score and recommended power per area, the hunt planner (portal and @hunt), Map Stars,
-  the Bestiary, Legacy, Paragon, the mercenaries and the Guild Hall.
+  the Bestiary, Legacy, Paragon and the mercenaries.
 - **Memory Instances:** twelve official instances, opened from the camps' instance guides (section 4).
 
 What was missing has since been built (section 17): runs with more than one stage, scripted scenes, escorts, choices
@@ -66,7 +66,7 @@ The two halves split the work rather than compete:
 | Story | None | First clear per account (the act Ventures) |
 | Rewards | High-tier random gear, the map's own uniques | Its own uniques and a steerable reward identity |
 | Replay value | Endless variety, tiers, crafting the item | Mastery stars, Empowered tiers, its chase drop |
-| Entry | A Waystone, at the Star Atlas | An NPC in the act's camp, or in the Guild Hall for the endgame ones, free |
+| Entry | A Waystone, at the Star Atlas | An NPC in the act's camp, or in the Market Square for the endgame ones, free |
 
 They feed each other: Empowered Ventures use Waystone tiers and modifiers, a Venture's chest can drop Waystones,
 and both pay EXP and fill the Ledger when it exists. A player who wants a session with a shape picks a
@@ -193,7 +193,7 @@ and Speed of Light's ASPD and FLEE are cut too, by eye.
 - **Effects.** Every client effect (specialeffect, misceffect and skill animations cast by a hidden unit) is
   available for telegraphs and set pieces.
 - **Our own systems.** Elite modifiers, the Waystone modifiers, the act materials and shards, uniques with their
-  tiers, the Hatter's cosmetics and the Guild Hall's trophies.
+  tiers and the Hatter's cosmetics.
 
 ## 6. Encounter formats that work in RO (questions 8 and 17)
 
@@ -289,7 +289,7 @@ Corruption Shards, experimental uniques with strong upsides and a real cost.
 **The Siege of Prontera** (about 25 minutes). A War of Emperium castle copy. Break the invaders' siege engines
 (Nests), hold the gates (Defend), rescue soldiers who then fight beside you (Rescue, with summon), and defeat the
 invading commanders before they reach the Emperium. This moves ENDGAME's Sieges (phase 5) into the catalog, as a
-Venture with a story. Rewards: defensive gear, Guild Hall trophies and soldier-themed uniques.
+Venture with a story. Rewards: defensive gear and soldier-themed uniques.
 
 **The Shattered Timeline** (a family of short Ventures, about 10 minutes each). Familiar places gone wrong, on the
 official alternate maps: Old Glast Heim for a Glast Heim that fell differently, the Payon and Geffen memorial
@@ -330,8 +330,8 @@ the most replayable Venture, so it belongs at 99, where people replay.
 | 99 | Paragon | The endgame Ventures (so far the Labyrinth, the Dragon's Hoard and the Tournament) | A Paragon character who has beaten Act 5, or whose account has opened Waystones before |
 
 - **Entrances** stand near each act's camp hub, in the small themed groups NPC placement asks for, not beside the
-  instance guide (Act 4's Prospector Wyn is the exception). The 99 catalog's entrances are in the Guild Hall, beside the
-  Star Atlas.
+  instance guide (Act 4's Prospector Wyn is the exception). The 99 catalog's entrances are in the Market Square, beside
+  the Star Atlas.
 - **One per act at first.** A second Venture per act (the Carnival, the Airship) comes only after the first round
   has been played and tuned.
 - **Staying relevant at 99:** every leveling Venture has an Empowered version (section 9). Its own uniques keep
@@ -385,7 +385,7 @@ the most replayable Venture, so it belongs at 99, where people replay.
 | The Dragon's Hoard | Rare treasure (and Vault Waystones once they exist) |
 | The Tournament of Champions | Class-specific uniques |
 | The Living Laboratory | Corruption Shards, experimental uniques |
-| The Siege of Prontera | Defensive gear, Guild Hall trophies |
+| The Siege of Prontera | Defensive gear, soldier-themed uniques |
 | The Shattered Timeline | The reworked MVPs' gear and cards |
 | The Cursed Carnival | Charms, autocast gear, costumes |
 
@@ -434,7 +434,7 @@ An extension of Map Stars, not a new system. Each Venture has five stars:
    half HP).
 
 Stars are kept apart from the maps' stars for now. They join the account's totals when the Atlas tree counts them. Full
-stars on a Venture give a title (once titles have their client patch), a Guild Hall trophy and a cosmetic at the Hatter.
+stars on a Venture give a title (once titles have their client patch) and a cosmetic at the Hatter.
 Mastery rewards doing something once, never grinding the same thing a hundred times.
 
 ## 14. The Adventure Board
@@ -446,7 +446,7 @@ answer in three places:
   its own uniques, this week's featured one, and the account's stars and records. It reads the same data as the item
   pages' "Where to find it" section.
 - **@adventure:** the same list in short, filtered to what fits the character.
-- **A Board NPC** in each camp and the Guild Hall, with the same list as a menu and the way to each entrance.
+- **A Board NPC** in each camp and the Market Square, with the same list as a menu and the way to each entrance.
 
 ## 15. Framework additions (questions 9 and 10)
 
@@ -500,8 +500,8 @@ differs from section 10 for now: whoever begins can skip the story, there's no r
 the first clear gives the Venture's gift (the Feast's Poring Egg) and one of its uniques, picked at random. All five
 stars are in: the Feast's secret is the Apple Thief in a crate on the west road, its optional objective is smashing
 every clutch within three minutes, and its challenge is beating the King before he eats a kinglet. Each star gives 300
-Legacy XP once. All five give the Venture's title (Feastbreaker, Deepdelver), announced to the server, its boss's
-statue in the Guild Hall with the usual trophy bonus, and a free costume from any Hatter (a Poring Hat, a Safety
+Legacy XP once. All five give the Venture's title (Feastbreaker, Deepdelver), announced to the server,
+and a free costume from any Hatter (a Poring Hat, a Safety
 Helmet) that can go in storage but not be traded. Venture stars are kept apart from the maps' stars for
 now; they join the account's totals when the Atlas tree counts them.
 
@@ -550,7 +550,7 @@ adding the next Venture is mostly data.
   the last boss, and a run currency that unlocks new Favors and bargains into the pool for the account. The Proving Hall
   (ENDGAME, section 11) reuses its Favors later. The owners' Favor and bargain ideas go in a list like AFFIXES.md as
   they come in.
-  - **How it plays.** The Labyrinth Warden stands in the Guild Hall beside the Star Atlas and opens a run for a
+  - **How it plays.** The Labyrinth Warden stands in the Market Square beside the Star Atlas and opens a run for a
     Paragon character who could open Waystones, at a Waystone tier up to one past the account's best, like an
     Empowered Venture. Each floor is a copy of an act map: the Rootdeep's first floor, then the Valley of Kings,
     then the Pale Throne. A floor has four rooms and its boss. After each room, a door for each of two or three rooms
@@ -571,17 +571,17 @@ adding the next Venture is mostly data.
     Memory Eater's Veil (stacking damage reduction on kills), in any run: 1% of the time at Tier 1, up to 3% at Tier 5.
   - **Stars**, like the other Ventures': the clear, the secret (someone still in holds a Favor of all five families
     when the Memory Eater falls), an Elite room won on every floor, a clear at Tier 5, and a clear with no one
-    falling out or leaving. All five give the title Threadwalker, the Memory Eater's statue in the Guild Hall and the Costume
+    falling out or leaving. All five give the title Threadwalker and the Costume
     Evil Wings at the Hatter. The Warden lists them.
   - **Threads** are kept for the account. The Warden trades them for Favors and bargains that join the pool for every
     run after, and the Shop spends the same Threads, so spending power now competes with unlocks later.
-  - **Favors** are listed in FAVORS.md. They apply only inside the run, through the same stat recalculation the Guild
-    Hall's trophies use, and the kill hooks give the ones that act on kills.
+  - **Favors** are listed in FAVORS.md. They apply only inside the run, through a stat recalculation,
+    and the kill hooks give the ones that act on kills.
   - **Builds.** The first (live 2026-12-14) has the Warden, the three floors and their bosses, Fight, Elite, Treasure
     and Rest rooms, Resolve, the bank and the starting Favors. The second (live 2026-12-14) adds Threads unlocks,
     Shops and Bargains. The third (live 2026-12-14) adds the Memory Eater, its uniques, the stars and mastery.
 - **The Dragon's Hoard** next, the treasure extraction.
-  - **How it plays.** The Hoard Seeker stands in the Guild Hall beside the Labyrinth Warden and opens a run the same
+  - **How it plays.** The Hoard Seeker stands in the Market Square beside the Labyrinth Warden and opens a run the same
     way, at a Waystone tier up to one past the account's best. The map is a copy of Nidhoggur's Nest's second floor:
     a maze of tunnels, and above it the nest where Nidhoggur's Shadow sleeps. The run starts at the tunnels' south
     end, where the guide waits.
@@ -608,13 +608,13 @@ adding the next Venture is mostly data.
   - **Stars**, listed at the Hoard Seeker: the clear; the secret (a Dragon Egg in a dead end of the far west
     tunnels hatches a Hoard Hatchling, and beating it lines the take with a quarter more zeny); all sixteen pieces
     taken; the Shadow beaten at Tier 5; and the Shadow beaten within 3 minutes of waking. All five give the title
-    Hoardbreaker, the Shadow's statue in the Guild Hall and the Costume Gold Dragon Helm at the Hatter.
+    Hoardbreaker and the Costume Gold Dragon Helm at the Hatter.
   - **Builds.** The first (live 2026-12-14): the map, the run, Wrath, the take, the Shadow, the chest and the
     uniques, which come first so no account's first-clear unique is missed. The second (live 2026-12-14): the
     stars, the secret and mastery. Vault Waystones, the rare find the catalog promises, come with the Vault
     Waystones themselves (ENDGAME, section 7), and the gilded hoards will hold them then.
 - **The Tournament of Champions** next, the duel ladder.
-  - **How it plays.** The Tournament Herald stands in the Guild Hall beside the Hoard Seeker and opens a run the same
+  - **How it plays.** The Tournament Herald stands in the Market Square beside the Hoard Seeker and opens a run the same
     way, at a Waystone tier up to one past the account's best. The map is a copy of the Geffen Magic Tournament's
     stadium (1@ge_st): one ring, with the guide waiting at ringside.
   - **The bracket.** Eight champions, one per class: a Lord Knight, a Paladin, a High Wizard, a Sniper, an Assassin
@@ -641,7 +641,7 @@ adding the next Venture is mostly data.
     down from the north stands for a 3-minute bout of its own that isn't one of the five; it fights with each class's
     signature in turn, beating it adds a quarter to the purse's zeny, and running out of time only sends it away);
     every one of the eight beaten in a final, across runs; the final won at Tier 5; and all five bouts won with a
-    minute to spare in each. All five give the title Grand Champion, the Masked Challenger's statue in the Guild Hall
+    minute to spare in each. All five give the title Grand Champion
     and the Costume Emperor's Laurel Crown at the Hatter.
   - **Signatures.** At Tier 4 and 5 the final champion uses its class's signature every 6 seconds, at once and from
     anywhere in the ring, after our mythics and uniques: Spiral Pierce, Grand Cross and Meteor Storm with no cast
@@ -663,8 +663,8 @@ adding the next Venture is mostly data.
   - **@adventure**: the Ventures the character can run now (a Normal one from its lowest level, the Empowered ones
     once it can open Waystones), each with where to go and the account's stars, and the rest in one line each with
     what opens them.
-  - **The Adventure Board**, a notice board beside the Hall Porter in each camp and beside the Venture entrances in
-    the Guild Hall, with the same list as a menu. Picking one shows its details and, when its entrance is on the same
+  - **The Adventure Board**, a notice board beside the Market Porter in each camp and beside the Venture entrances in
+    the Market Square, with the same list as a menu. Picking one shows its details and, when its entrance is on the same
     map, marks it on the minimap.
   - **The featured Venture** waits for the Omens (section 12), so the page and the board leave it out until then.
   - **Builds.** One (live 2026-12-14): the list, the page, @adventure and the boards.
@@ -703,7 +703,7 @@ adding the next Venture is mostly data.
   - **Empowered.** The camel has two-thirds of its HP, and every ambush brings a Raider Captain.
   - **Stars:** the clear; the secret (the wreck of the caravan before this one lies off the road to the east, and its
     strongbox adds a sixth crate to the cargo); every crate delivered; a full Empowered clear; and the challenge, the
-    camel never below half HP. All five give the title Dunewarden, Ashur's statue in the Guild Hall and a desert
+    camel never below half HP. All five give the title Dunewarden and a desert
     costume at the Hatter.
   - **Builds.** One (live 2026-12-14): the map, the run (Escort, the sandstorm, the camp and Ashur), the chest, the
     uniques, the stars, the secret and mastery.
@@ -739,8 +739,8 @@ adding the next Venture is mostly data.
   - **Empowered.** Broken crystals grow back 30 seconds after the first of a set breaks unless the rest are broken
     by then, so a set has to go down together, and the acolytes carry an element each.
   - **Stars:** the clear; the secret (the treasury); every wheel turned without a jam; a full Empowered clear; and
-    the challenge, Bakonawa beaten before its third dive. All five give the title Moonkeeper, Bakonawa's statue in
-    the Guild Hall and the Costume Shark Hat at the Hatter.
+    the challenge, Bakonawa beaten before its third dive. All five give the title Moonkeeper
+    and the Costume Shark Hat at the Hatter.
   - **Builds.** One (live 2026-12-14): the map, the run, the chest, the uniques, the stars, the secret and mastery.
 - **The Fallen Monastery** next, the class-themed Venture (Act 5, levels 90 to 99, about 20 minutes).
   - **How it plays.** Brother Anselm, a monk who escaped, stands beside the Caravan Master in Skyreach and sends
@@ -778,8 +778,8 @@ adding the next Venture is mostly data.
   - **Empowered.** The masters fight together, and the Spirit rises once more at a third of its HP after its first
     death.
   - **Stars:** the clear; the secret (the reliquary); no Asura Strike landed by any monk; a full Empowered clear; and
-    the challenge, the Spirit beaten within five minutes of the first bell. All five give the title Abbot, the
-    Spirit's statue in the Guild Hall and the Costume Monk Hat at the Hatter.
+    the challenge, the Spirit beaten within five minutes of the first bell. All five give the title Abbot
+    and the Costume Monk Hat at the Hatter.
   - **Builds.** One (live 2026-12-14): the map, the run, the chest, the uniques, the stars, the secret and mastery.
 - **The Living Laboratory.**
 

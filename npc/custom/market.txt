@@ -1,7 +1,8 @@
 //===== Market Square ========================================
 //= A small village (market, a copy of mora in deploy/maps.py) with shops for what no camp sells, the Consignment
-//= Clerk (consign.txt) and the Gathering Garden's gate (garden.txt). The Hall Porter in each camp (hall.txt) and
-//= @market lead here, and the square's waypoint stone rides to any open camp.
+//= Clerk (consign.txt), the Gathering Garden's gate (garden.txt) and the ways into the endgame's runs: the Star Atlas
+//= (stars.txt), the Labyrinth Warden (labyrinth.txt), the Hoard Seeker and the Tournament Herald (ventures.txt). The
+//= Market Porter in each camp and @market lead here, and the square's waypoint stone rides to any open camp.
 //============================================================
 
 market	mapflag	town
@@ -9,6 +10,7 @@ market	mapflag	nobranch
 market	mapflag	nomemo
 market	mapflag	noteleport
 market	mapflag	nosave	SavePoint
+market	mapflag	loadevent
 
 market,138,95,4	duplicate(Waypoint)	Waypoint#-2	1_JOURNEY_STONE_F
 
@@ -30,6 +32,43 @@ OnMarketCommand:
 		end;
 	}
 	warp "market", 135, 95;
+	end;
+}
+
+// The way in: a porter in each camp, clicked rather than walked into, so nobody crossing the camp ends up here by
+// accident.
+-	script	MarketPorter	-1,{
+	mes "[Market Porter]";
+	mes "The Market Square is just through here: shops, players' stalls, the Star Atlas and the way into the " +
+		"hardest Ventures.";
+	if (select("Go to the Market Square:Not now") == 2)
+		close;
+	close2;
+	warp "market", 135, 95;
+	end;
+}
+
+a1_camp,84,132,2	duplicate(MarketPorter)	Market Porter#1	4_M_KNIGHT_GOLD
+a2_camp,335,213,4	duplicate(MarketPorter)	Market Porter#2	4_M_KNIGHT_GOLD
+a3_camp,133,82,4	duplicate(MarketPorter)	Market Porter#3	4_M_KNIGHT_GOLD
+a4_camp,197,182,1	duplicate(MarketPorter)	Market Porter#4	4_M_KNIGHT_GOLD
+a5_camp,105,158,1	duplicate(MarketPorter)	Market Porter#5	4_M_KNIGHT_GOLD
+
+// The Painter's reward for Bloom Chaser (spore_hollow.txt), which only the accounts that earned it see.
+market,131,104,4	script	The Hollow in Bloom#mk	2_BOARD2,{
+	mes "[The Hollow in Bloom]";
+	mes "Green at the edges and gold in the middle. If you look long enough, it seems to breathe.";
+	mes "A small plate on the frame reads: \"Number twelve. For the one who watched.\"";
+	close;
+
+OnInit:
+	cloakonnpc;
+	end;
+
+// Leaving the map undoes the uncloak, so every visit needs it again.
+OnPCLoadMapEvent:
+	if (strcharinfo(3) == strnpcinfo(4) && #HollowLegacy & 64)
+		cloakoffnpcself strnpcinfo(0);
 	end;
 }
 

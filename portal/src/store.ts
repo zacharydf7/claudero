@@ -47,12 +47,12 @@ export interface OwnParagonCharacter extends ParagonCharacter {
 
 /**
  * A change asked for on the portal, which the game applies within seconds (npc/custom/webrequests.txt). A request for
- * the whole account, such as a Guild Hall donation, has `charId` 0, and any of its characters applies it.
+ * the whole account, such as buying a storage locker, has `charId` 0, and any of its characters applies it.
  */
 export interface WebRequest {
   id: number;
   charId: number;
-  kind: "ParagonSpend" | "ParagonReset" | "HallDonate" | "ShardBuy" | "ShardUp" | "StoneSell" | "StoneMarks"
+  kind: "ParagonSpend" | "ParagonReset" | "ShardBuy" | "ShardUp" | "StoneSell" | "StoneMarks"
     | "UniqueBuy" | "Refine" | "Reforge" | "Fuse" | "PullCards" | "Salvage" | "SalvageOne" | "Craft" | "CraftKeep" | "Reset"
     | "StatUp"
     | "SkillUp" | "SkillPlan" | "AlbumRegister" | "AlbumRank" | "AlbumTrade" | "AlbumSalvage"
@@ -241,9 +241,8 @@ export interface Sale {
 /** Some of an item that an account owns, and where it is. */
 export interface ItemHolding {
   itemId: number;
-  place: "storage" | "tab" | "locker" | "inventory" | "cart";
-  /** The Storehouse storage tab (1 to 3) when `place` is "tab", the locker's storage id (4 for the Gear Locker, 5 to
-   * 9 for a bought locker) when it's "locker", else 0. */
+  place: "storage" | "locker" | "inventory" | "cart";
+  /** The locker's storage id (4 for the Gear Locker, 5 to 9 for a bought locker) when `place` is "locker", else 0. */
   tab: number;
   /** A bought locker's name, when `place` is "locker". */
   locker?: string;
@@ -284,12 +283,6 @@ export interface ActProgress {
   reached: number;
   /** A bit for each waypoint found, by its index in the act's waypoints. */
   waypoints: number;
-}
-
-/** An account's Guild Hall (npc/custom/hall.txt): each building's level and its Supplies toward the next. */
-export interface HallRecord {
-  levels: number[];
-  supplies: number[];
 }
 
 /** An account's own Waystone records (npc/custom/waystones.txt). */
@@ -363,8 +356,8 @@ export interface Store {
   refineFails(uniqueIds: string[]): Promise<Map<string, number>>;
   /** The highest gear step the account has re-forged to, by kind of slot (#ReforgeBest, as gearKind numbers them). */
   accountReforged(accountId: number): Promise<number[]>;
-  /** The items in one of the account's storages, by the game's storage id: 0 (the default) for Kafra storage, 1 to 3
-   * for the Storehouse storage tabs, 4 for the Gear Locker and 5 to 9 for the bought lockers. */
+  /** The items in one of the account's storages, by the game's storage id: 0 (the default) for Kafra storage, 4 for
+   * the Gear Locker and 5 to 9 for the bought lockers. */
   storageItems(accountId: number, storage?: number): Promise<ItemStack[]>;
   /** The lockers the account bought, by storage id. */
   accountLockers(accountId: number): Promise<Locker[]>;
@@ -396,13 +389,12 @@ export interface Store {
   monsterRecord(accountId: number, monsterId: number, cards: number[]): Promise<MonsterRecord>;
   /** A permanent global number variable's value ($<name>, in mapreg), as the map server last saved it, or 0. */
   serverNumber(name: string): Promise<number>;
-  /** Where the account has any of `itemIds`: storage, then the Storehouse tabs, then its lockers, then its characters
-   * in select-screen order. */
+  /** Where the account has any of `itemIds`: storage, then its lockers, then its characters in
+   * select-screen order. */
   itemHoldings(accountId: number, itemIds: number[]): Promise<ItemHolding[]>;
   /** The dead monsters from slow spawns on `maps`, the soonest back first. */
   respawnTimers(maps: string[]): Promise<RespawnTimer[]>;
   /** The account's progress in each act it has found any area of, by act. */
   accountActs(accountId: number): Promise<ActProgress[]>;
   accountWaystones(accountId: number): Promise<WaystoneProgress>;
-  accountHall(accountId: number): Promise<HallRecord>;
 }

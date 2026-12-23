@@ -45,8 +45,6 @@ import { isImage, MAX_FILE_BYTES, MAX_FILE_MB, MAX_FILES, parseFiles } from "./f
 import type { HuntData } from "./hunt.ts";
 import type { Guide } from "./guides.ts";
 import { parseNewComment, parseNewIssue } from "./issues.ts";
-import { hallBonus, STOREHOUSE, storageTabs, trophiesHave, type HallData } from "./hall.ts";
-import { hallPage } from "./hallViews.ts";
 import type { JournalData } from "./journal.ts";
 import {
   bestiaryAreas, binderPanel, CODEX_KINDS, CODEX_SORTS, CODEX_STATES, elsewhereGroups, JOURNAL_SHOWS, JOURNAL_TABS,
@@ -93,8 +91,6 @@ export interface AppOptions {
   paragon: ParagonData;
   /** The bestiary's monsters and the maps with stars, from bestiary.json and stars.json. */
   journal: JournalData;
-  /** The Guild Hall's buildings, materials and trophies, from hall.json. */
-  hall: HallData;
   /** Each act's quests, from acts.json. */
   acts: ActsData;
   /** The calendar events' quests, slow spawns and album sets, from events.json. */
@@ -163,7 +159,7 @@ const SAVING_SECONDS = 5;
 
 export function createApp(options: AppOptions): Hono<Env> {
   const {
-    store, probe, listDownloads, readUpdates, hunt, database, itemUses, adventures, paragon, journal, hall, acts, events,
+    store, probe, listDownloads, readUpdates, hunt, database, itemUses, adventures, paragon, journal, acts, events,
     obtainable, crafting, bonuses, skills, looks, relics, atlas, uniques, runs, guides, serverName, secret,
   } = options;
   const now = options.now ?? (() => Math.floor(Date.now() / 1000));
@@ -349,9 +345,9 @@ export function createApp(options: AppOptions): Hono<Env> {
 
   // The crafting page, after a refused request with its `error`. The bonus table's gear, tier and catalyst come from
   // the query, each falling back to the first, and so do the workbench's item, job and tab unless `back` gives them.
-  // Signed in, the page also counts the account's materials and its Guild Hall's refine bonus, and shows a
-  // character's gear and crafting requests (`charId`, else ?char=). While that character is online and a request is
-  // settling, the page reloads until the game has saved it.
+  // Signed in, the page also counts the account's materials and shows a character's gear and crafting requests
+  // (`charId`, else ?char=). While that character is online and a request is settling, the page reloads until the game
+  // has saved it.
   const showCrafting = async (c: Context<Env>, charId: number | null = null, error: string | null = null,
     back: Partial<BenchView> = {}) => {
     const account = c.get("account");
@@ -366,11 +362,10 @@ export function createApp(options: AppOptions): Hono<Env> {
     const second = secondAsked === "same" && catalyst !== "offering" ? catalyst
       : crafting.catalysts.find(([id]) => String(id) === secondAsked)?.[0] ?? null;
     const pick = { pool: pool < POOLS.length ? pool : 0, tier: tier >= 1 && tier <= 6 ? tier : 1, catalyst, second };
-    if (!account) return page(c, "Crafting", craftingPage(crafting, database, pick, null, null, null, view));
-    const [holdings, record, characters, requests, marks] = await Promise.all([
-      store.itemHoldings(account.accountId, materialIds(crafting)), store.accountHall(account.accountId),
-      store.accountCharacters(account.accountId), store.webRequests(account.accountId, REQUESTS_READ),
-      store.accountMarks(account.accountId)]);
+    if (!account) return page(c, "Crafting", craftingPage(crafting, database, pick, null, null, view));
+    const [holdings, characters, requests, marks] = await Promise.all([
+      store.itemHoldings(account.accountId, materialIds(crafting)), store.accountCharacters(account.accountId),
+      store.webRequests(account.accountId, REQUESTS_READ), store.accountMarks(account.accountId)]);
     const character = characters.find((ch) => ch.charId === charId) ?? chosenCharacter(c, characters);
     const inventory = character ? await store.characterItems(account.accountId, character.charId, "inventory") : [];
     const [fails, quests, best, offer, ranks] = await Promise.all([
@@ -384,7 +379,6 @@ export function createApp(options: AppOptions): Hono<Env> {
     const reload = !error && character?.online && mine.some(settling) ? PENDING_REFRESH_SECONDS : 0;
     return page(c, "Crafting", craftingPage(crafting, database, pick, holdings,
       { characters, character, inventory, requests: mine, fails, forge, marks, ranks, looks, offer },
-      hallBonus(hall, record.levels, hall.refineBonus),
       view, reload, error),
     error ? 400 : 200, reload);
   };
@@ -509,22 +503,21 @@ export function createApp(options: AppOptions): Hono<Env> {
   // The Bonuses page for the character ?char= asks for, else one in the game, else the first.
   app.get("/bonuses", async (c) => {
     const { accountId } = me(c);
-    const [characters, atParagon, record, numbers, bestiary, ventures, streaks] = await Promise.all([
-      store.accountCharacters(accountId), store.accountParagon(accountId), store.accountHall(accountId),
+    const [characters, atParagon, numbers, bestiary, streaks] = await Promise.all([
+      store.accountCharacters(accountId), store.accountParagon(accountId),
       store.accountNumbers(accountId, ["#LegacyLv", "#LegacyXP", "#Mastery", "#Honor", "#CollUN", "#CollSN",
         "#CollCN", "#CollSets", "#MarkXP", "#AlbC", "#AlbSpare"]),
-      store.accountJournal(accountId), store.accountVentures(accountId), store.accountStreaks(accountId)]);
+      store.accountJournal(accountId), store.accountStreaks(accountId)]);
     const character = chosenCharacter(c, characters);
     const [quests, own] = await Promise.all([
       character ? store.characterQuests(accountId, character.charId) : [],
       character ? store.characterNumbers(accountId, character.charId, ["JobTrained", "JobTrainedCls"])
         : new Map<string, number>()]);
     const first = (key: string) => numbers.get(key)?.[0] ?? 0;
-    return page(c, "Bonuses", bonusesPage(bonuses, paragon, hall, journal, { characters, character,
+    return page(c, "Bonuses", bonusesPage(bonuses, paragon, journal, { characters, character,
       paragon: atParagon.find((ch) => ch.charId === character?.charId) ?? null,
       legacy: { level: first("#LegacyLv"), xp: first("#LegacyXP") }, mastery: numbers.get("#Mastery") ?? [],
-      honors: numbers.get("#Honor") ?? [], hall: record,
-      trophies: trophiesHave(hall, bestiary.kills, ventures), journal: bestiary, streaks, now: now(),
+      honors: numbers.get("#Honor") ?? [], journal: bestiary, streaks, now: now(),
       collections: { uniques: first("#CollUN"), setItems: first("#CollSN"), cards: first("#CollCN"),
         sets: first("#CollSets") },
       marksmanXp: first("#MarkXP"), quests: new Set(quests.filter((q) => q.state === 2).map((q) => q.questId)),
@@ -951,15 +944,15 @@ export function createApp(options: AppOptions): Hono<Env> {
     const { accountId } = me(c);
     const characters = await store.accountCharacters(accountId);
     const character = chosenCharacter(c, characters);
-    const [log, carried, stored, record, accountNumbers, respawns, holdings] = await Promise.all([
+    const [log, carried, stored, accountNumbers, respawns, holdings] = await Promise.all([
       character ? store.characterQuests(accountId, character.charId) : [],
       character ? store.characterItems(accountId, character.charId, "inventory") : [],
-      store.storageItems(accountId), store.accountJournal(accountId), store.accountNumbers(accountId, ["#XmasPresent",
-        "#AlbC"]), store.respawnTimers(events.events.flatMap((event) => event.respawns.map((r) => r.map))),
+      store.storageItems(accountId), store.accountNumbers(accountId, ["#XmasPresent", "#AlbC"]),
+      store.respawnTimers(events.events.flatMap((event) => event.respawns.map((r) => r.map))),
       store.itemHoldings(accountId, Object.values(CALENDAR).flatMap((event) => event.ends))]);
     const kept = holdings.filter((holding) => !holding.character).map((holding) => holding.itemId);
     return page(c, "Events", eventsPage(events, database, { characters, character, log, numbers: new Map(), carried,
-      stored, kills: record.kills, accountNumbers, respawns, kept }, now()));
+      stored, accountNumbers, respawns, kept }, now()));
   });
 
   // Whether the game is applying a request now: one of the account's characters is online, or the request's own
@@ -967,24 +960,23 @@ export function createApp(options: AppOptions): Hono<Env> {
   const applyingFor = (characters: AccountCharacter[]) => (r: WebRequest) =>
     characters.some((ch) => ch.online && (!r.charId || ch.charId === r.charId));
 
-  // The Storage page's tab `tab`: Kafra storage when it's undefined, else a storage id the account has (a Storehouse
-  // tab, the Gear Locker or a bought locker), or "new" to buy a locker. After a refused locker change it shows the
+  // The Storage page's tab `tab`: Kafra storage when it's undefined, else a storage id the account has (the
+  // Gear Locker or a bought locker), or "new" to buy a locker. After a refused locker change it shows the
   // game's `error`; while a change is settling, the page reloads until the game has saved it.
   const showStorage = async (c: Context<Env>, tab: string | undefined, search = "", error: string | null = null) => {
     const { accountId } = me(c);
-    const [record, lockers, all, characters, marks] = await Promise.all([store.accountHall(accountId),
+    const [lockers, all, characters, marks] = await Promise.all([
       store.accountLockers(accountId), store.webRequests(accountId, REQUESTS_READ), store.accountCharacters(accountId),
       store.accountMarks(accountId)]);
-    const hallTabs = storageTabs(hall, record.levels[STOREHOUSE]);
     const id = tab === undefined ? 0 : tab === "new" ? null : wholeNumber(tab) ?? -1;
-    if (id !== null && (id < 0 || (id > hallTabs && id !== GEAR_LOCKER && !lockers.some((one) => one.id === id)))) {
+    if (id !== null && id !== 0 && id !== GEAR_LOCKER && !lockers.some((one) => one.id === id)) {
       return notFound(c);
     }
     const requests = all.filter((r) => LOCKER_REQUESTS.includes(r.kind));
     const applying = applyingFor(characters);
     const reload = !error && requests.some((r) => applying(r) && settling(r)) ? PENDING_REFRESH_SECONDS : 0;
     return page(c, "Storage", storagePage({ tab: id, stored: id === null ? [] : await store.storageItems(accountId, id),
-      search, hallTabs, lockers, marks, characters, requests, applying, error }, database), error ? 400 : 200, reload);
+      search, lockers, marks, characters, requests, applying, error }, database), error ? 400 : 200, reload);
   };
 
   app.get("/storage", (c) => showStorage(c, c.req.query("tab"), c.req.query("q") ?? ""));
@@ -1100,61 +1092,8 @@ export function createApp(options: AppOptions): Hono<Env> {
     return paragonDone(c, charId);
   });
 
-  // The Guild Hall, its Donate card showing `building`'s materials, after a refused donation with its `error`. While a
-  // character is online and a donation is settling, the page reloads until the game has saved it.
-  const showHall = async (c: Context<Env>, building: number, error: string | null = null) => {
-    const { accountId } = me(c);
-    const [record, bestiary, ventures, storage, requests, characters] = await Promise.all([store.accountHall(accountId),
-      store.accountJournal(accountId), store.accountVentures(accountId), store.storageItems(accountId),
-      store.webRequests(accountId, REQUESTS_READ), store.accountCharacters(accountId)]);
-    const donations = requests.filter((r) => r.kind === "HallDonate");
-    const online = characters.some((ch) => ch.online);
-    // A refused post's page stays put, since reloading it would post again.
-    const reload = !error && online && donations.some(settling) ? PENDING_REFRESH_SECONDS : 0;
-    return page(c, "Guild Hall", hallPage(hall, database, record, trophiesHave(hall, bestiary.kills, ventures), storage,
-      donations, online, building, now(), reload, error), error ? 400 : 200, reload);
-  };
-
-  app.get("/hall", (c) => {
-    const building = wholeNumber(c.req.query("building"));
-    return showHall(c, building !== null && building < hall.names.length ? building : 0);
-  });
-
-  // A Donate button: the game takes the material (item 0 for all the building takes) from the account's storage.
-  app.post("/hall/donate", async (c) => {
-    const { accountId } = me(c);
-    const form = await c.req.parseBody();
-    const building = wholeNumber(form.building);
-    const item = wholeNumber(form.item);
-    if (building === null || building >= hall.names.length || item === null
-      || (item !== 0 && !hall.materials.some(([material]) => material === item))) {
-      return showHall(c, 0, "That donation isn't valid. Reload the page and try again.");
-    }
-    const pending = (await store.webRequests(accountId, REQUESTS_READ))
-      .filter((r) => r.kind === "HallDonate" && r.state === "pending").length;
-    if (pending >= MAX_PENDING) {
-      return showHall(c, building, `You have ${pending} donations waiting for the game. Take some back, or try `
-        + "again once they're applied.");
-    }
-    await store.addWebRequest(accountId, 0, "HallDonate", `${building},${item}`);
-    return c.redirect(`/hall?building=${building}#donate`);
-  });
-
-  // Takes back a waiting donation. While a character is online, the game applies donations within seconds.
-  app.post("/hall/cancel", async (c) => {
-    const { accountId } = me(c);
-    const id = wholeNumber((await c.req.parseBody()).request);
-    if ((await store.accountCharacters(accountId)).some((ch) => ch.online)) {
-      return showHall(c, 0, "One of your characters is online, so the game is already applying your donations and "
-        + "they can't be taken back.");
-    }
-    if (id === null || !await store.cancelWebRequests(accountId, 0, id, ["HallDonate"])) {
-      return showHall(c, 0, "That donation isn't waiting anymore. Reload the page to see where it stands.");
-    }
-    return c.redirect("/hall#donate");
-  });
-
-  // The Atlas tree, after a refused change with its `error`. It reloads as the Guild Hall's page does.
+  // The Atlas tree, after a refused change with its `error`. While a character is online and a change is
+  // settling, the page reloads until the game has saved it.
   const loadAtlasView = async (accountId: number) => {
     const [numbers, record, marks, all, characters] = await Promise.all([
       store.accountNumbers(accountId, atlasKeys(atlas)), store.accountJournal(accountId), store.accountMarks(accountId),
@@ -1289,7 +1228,7 @@ export function createApp(options: AppOptions): Hono<Env> {
     const character = (await store.accountCharacters(accountId)).find((ch) => ch.charId === charId);
     const stack = character && (await store.characterItems(accountId, character.charId, "inventory")).find((s) =>
       s.equip !== 0 && s.equip === slots && s.itemId === item && s.refine === level && s.uniqueId === form.uid);
-    const refine = stack && database.item.get(stack.itemId)?.refineable ? refineTry(crafting, stack.refine, go, 0)
+    const refine = stack && database.item.get(stack.itemId)?.refineable ? refineTry(crafting, stack.refine, go)
       : null;
     const back = { gear: slots, job: "refine" };
     if (!character || !stack || !refine) {

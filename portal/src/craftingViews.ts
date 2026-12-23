@@ -288,9 +288,9 @@ const pickQuery = (pick: CraftingPick) =>
   `pool=${pick.pool}&tier=${pick.tier}${pick.catalyst === null ? "" : `&catalyst=${pick.catalyst}`}${
     pick.second === null ? "" : `&second=${pick.second === pick.catalyst ? "same" : pick.second}`}`;
 
-/** The refine level's chance as the Refiner rolls a first try, with the Guild Hall's bonus. */
-const refineOdds = (data: CraftingData, level: number, hallBonus: number) =>
-  level <= data.refine.safe ? "Always" : `${Math.min(100, data.refine.chance[level] + hallBonus)}%`;
+/** The refine level's chance as the Refiner rolls a first try. */
+const refineOdds = (data: CraftingData, level: number) =>
+  level <= data.refine.safe ? "Always" : `${data.refine.chance[level]}%`;
 
 /** Which worn item the workbench opens on (its equip slot bits), which of its jobs, and which tab under it shows:
  * the page's gear, job and tab query, each falling back to the first. */
@@ -420,8 +420,8 @@ function stoneNames(data: CraftingData, db: Database, tier: number) {
  * the safe level in one go when it's two or more short of it. `one` is the one-level try, after `fails` failures in a
  * row. `have` counts the account's stones and seals. */
 function refineJob(data: CraftingData, db: Database, stack: ItemStack, charId: number, have: (id: number) => number,
-  one: NonNullable<ReturnType<typeof refineTry>>, hallBonus: number, fails: number) {
-  const go = refineTry(data, stack.refine, true, hallBonus);
+  one: NonNullable<ReturnType<typeof refineTry>>, fails: number) {
+  const go = refineTry(data, stack.refine, true);
   const seal = itemName(db, data.materials.seal);
   const gain = `Its refine bonus becomes ${refineGain(data, db, stack.itemId, one.to)}.`;
   const seals = have(data.materials.seal);
@@ -661,7 +661,7 @@ interface Job {
 /** Every job the Artisan can do for a worn item now, with what's in the character's bag (`inventory`): each shard that
  * takes to it, a bonus moved in, a refine, a re-forge and a card pull. */
 function jobs(data: CraftingData, db: Database, stack: ItemStack, character: AccountCharacter, inventory: ItemStack[],
-  have: (id: number) => number, review: GearReview, hallBonus: number, fails: number, forge: ForgeState): Job[] {
+  have: (id: number) => number, review: GearReview, fails: number, forge: ForgeState): Job[] {
   const choices = craftChoices(data, db, stack, character.classId, have);
   const list: Job[] = (choices?.shards ?? []).map((shard) => ({ key: String(shard), label: `Use ${itemName(db, shard)}`,
     icon: shard, pane: shardJob(data, db, stack, character, have, choices!, review, shard) }));
@@ -671,11 +671,11 @@ function jobs(data: CraftingData, db: Database, stack: ItemStack, character: Acc
     list.splice(fuse.endgame ? 0 : list.length, 0, { key: "fuse", label: "Move a bonus into it",
       icon: data.materials.dust, pane: fuseJob(data, db, stack, character, have, fuse) });
   }
-  const one = db.item.get(stack.itemId)?.refineable ? refineTry(data, stack.refine, false, hallBonus, fails) : null;
+  const one = db.item.get(stack.itemId)?.refineable ? refineTry(data, stack.refine, false, fails) : null;
   if (one) {
     list.push({ key: "refine", label: `Refine to +${one.to}`,
       icon: data.materials.stones[data.refine.stoneTier[one.to]],
-      pane: refineJob(data, db, stack, character.charId, have, one, hallBonus, fails) });
+      pane: refineJob(data, db, stack, character.charId, have, one, fails) });
   }
   const reforge = reforgeReview(data, db, stack, forge.best, review.rank);
   if (reforge) {
@@ -693,10 +693,10 @@ function jobs(data: CraftingData, db: Database, stack: ItemStack, character: Acc
 /** A worn item's pane on the workbench: the item, and its jobs as tiles with the one picked (`job`, else the first)
  * showing. Gives the pane and its jobs' radio IDs. */
 function benchPane(data: CraftingData, db: Database, stack: ItemStack, character: AccountCharacter,
-  inventory: ItemStack[], have: (id: number) => number, hallBonus: number, fails: number, forge: ForgeState,
+  inventory: ItemStack[], have: (id: number) => number, fails: number, forge: ForgeState,
   rank: number, job: string | null) {
   const review = reviewGear(data, db, stack, character.baseLevel, rank);
-  const list = jobs(data, db, stack, character, inventory, have, review, hallBonus, fails, forge);
+  const list = jobs(data, db, stack, character, inventory, have, review, fails, forge);
   const group = `job-${stack.equip}`;
   const on = list.find(({ key }) => key === job) ?? list[0];
   const icon = (id: number) => {
@@ -726,7 +726,7 @@ function benchPane(data: CraftingData, db: Database, stack: ItemStack, character
  * visitor.
  */
 function arsenalCard(data: CraftingData, db: Database, pick: CraftingPick, arsenal: ArsenalView | null,
-  holdings: ItemHolding[], hallBonus: number, view: BenchView) {
+  holdings: ItemHolding[], view: BenchView) {
   if (!arsenal) {
     return html`<div class="card" id="arsenal"><h2>Workbench</h2><p class="muted"><a href="/login">Sign in</a> to see
       each of your characters' gear and what the Artisan can do for it next.</p></div>`;
@@ -736,7 +736,7 @@ function arsenalCard(data: CraftingData, db: Database, pick: CraftingPick, arsen
     .sort((a, b) => slotOrder(a.equip) - slotOrder(b.equip));
   const on = worn.find((stack) => stack.equip === view.gear) ?? worn[0];
   const have = character ? haveIn(holdings, character) : () => 0;
-  const panes = character ? worn.map((stack) => benchPane(data, db, stack, character, inventory, have, hallBonus,
+  const panes = character ? worn.map((stack) => benchPane(data, db, stack, character, inventory, have,
     arsenal.fails.get(stack.uniqueId) ?? 0, arsenal.forge, uniqueRank(data, arsenal.ranks, stack.itemId),
     stack === on ? view.job : null)) : [];
   const ids = ["equip-list", "equip-doll", ...worn.map((stack) => `gear-${stack.equip}`),
@@ -1024,23 +1024,20 @@ export function corruptConfirmPage(data: CraftingData, db: Database, character: 
       <a href="${benchLink(character.charId, stack, String(data.materials.shards[5]))}">Never mind</a></form></div>`;
 }
 
-/** Each refine level's chance, with the account's Guild Hall bonus added (0 for a visitor), stones and fee. */
-function refiningCard(data: CraftingData, db: Database, hallBonus: number | null) {
+/** Each refine level's chance, stones and fee. */
+function refiningCard(data: CraftingData, db: Database) {
   const { chance, stoneTier, stoneCount, fee, safe, pity } = data.refine;
   return html`<section id="refining"><h2 class="visually-hidden">Refining</h2>
     <p>Up to +${safe} always works, and the Artisan can take an item there in one go. Past that, a failure takes one
       level off, never below +${safe}, unless you use a Warding Seal: then the seal is used up and the item keeps its
       level. Nothing ever breaks. Each failure in a row adds ${pity}% to the item's next try, until one works.
-      ${hallBonus === null
-        ? "Your Guild Hall's refine bonus adds to each chance."
-        : hallBonus ? `Your Guild Hall adds ${hallBonus}% to each chance, as shown.` : ""} On a unique or mythic,
-      each level up to +10 also raises all its bonuses by 10%. Each level past +10 raises its own bonuses by 5%, but not
-      its rolled ones.</p>
+      On a unique or mythic, each level up to +10 also raises all its bonuses by 10%. Each level past +10 raises its
+      own bonuses by 5%, but not its rolled ones.</p>
     <table class="data"><thead><tr><th>Level</th><th>Chance</th><th>Tempering Stones</th><th>Fee</th></tr></thead>
       <tbody>${chance.slice(1).map((_, i) => {
         const level = i + 1;
         const stones = tierStones(data, stoneTier[level]).flatMap((id) => db.item.get(id) ?? []);
-        const odds = refineOdds(data, level, hallBonus ?? 0);
+        const odds = refineOdds(data, level);
         return html`<tr><td>+${level}</td><td>${odds}</td>
           <td>${stoneCount[level]} × ${stones.map((stone, n) => html`${n ? " or " : ""}${itemLink(stone)}`)}</td>
           <td>${count(fee * level * level)} zeny</td></tr>`;
@@ -1049,27 +1046,26 @@ function refiningCard(data: CraftingData, db: Database, hallBonus: number | null
 
 /**
  * The crafting hub: the workbench with a character's gear, its crafting requests (`arsenal`), the account's material
- * pouch (`holdings`), and tabs for shard trades, salvage, the bonuses the picked gear rolls, the refining
- * odds with the account's Guild Hall refine bonus (`hallBonus`) and Marks; the account's parts are null for a visitor. `view`
- * picks the workbench's item and job and the open tab. `error` says why a request was refused. With `reloadSeconds`,
- * the page reloads itself after that long, to show a request once the game has applied and saved it.
+ * pouch (`holdings`), and tabs for shard trades, salvage, the bonuses the picked gear rolls, the refining odds and
+ * Marks; the account's parts are null for a visitor. `view` picks the workbench's item and job and the open tab.
+ * `error` says why a request was refused. With `reloadSeconds`, the page reloads itself after that long, to show a
+ * request once the game has applied and saved it.
  */
 export function craftingPage(data: CraftingData, db: Database, pick: CraftingPick, holdings: ItemHolding[] | null,
-  arsenal: ArsenalView | null, hallBonus: number | null, view: BenchView, reloadSeconds = 0,
-  error: string | null = null) {
+  arsenal: ArsenalView | null, view: BenchView, reloadSeconds = 0, error: string | null = null) {
   const character = arsenal?.character;
   const tabs: [string, string, unknown][] = [
     ...character ? [["trade", "Trade", tradeCard(data, db, character)] as [string, string, unknown],
       ["salvage", "Salvage", salvageCard(data, db, character, arsenal!.inventory)] as [string, string, unknown]] : [],
     ["bonuses", "Bonuses by gear", bonusesCard(data, db, pick, character ?? null)],
-    ["refining", "Refining", html`${refiningCard(data, db, hallBonus)}${supplyCard(db)}`],
+    ["refining", "Refining", html`${refiningCard(data, db)}${supplyCard(db)}`],
     ["marks", "Marks", marksCard(data, db, character ?? null, arsenal?.marks ?? 0)]];
   return html`<style>${raw(JOURNAL_STYLE)}${raw(STYLE)}</style>
     ${error ? html`<p class="error">${error}</p>` : ""}
     <p>The Artisan in every camp does this work; the <a href="/guide/crafting">Crafting guide</a> explains each
       step.</p>
     ${character && arsenal.offer ? offerCard(db, character, arsenal.offer) : ""}
-    ${arsenalCard(data, db, pick, arsenal, holdings ?? [], hallBonus ?? 0, view)}
+    ${arsenalCard(data, db, pick, arsenal, holdings ?? [], view)}
     ${character && arsenal.requests.length ? html`<div class="card" id="requests">${requestLog(
       "Crafting activity", arsenal.requests, (request) => requestText(data, db, request), character.online,
       `Waiting for ${character.name} to log in.`, "/crafting/cancel")}</div>` : ""}

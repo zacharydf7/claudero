@@ -14,7 +14,7 @@ import { CALENDAR } from "./events.ts";
 import { riftState } from "./rifts.ts";
 import { count, requestLog, switchInput, switchRules, time } from "./views.ts";
 
-/** The Journal's styles, which the Guild Hall page shares. */
+/** The Journal's styles, which other pages share. */
 export const JOURNAL_STYLE = `
   .journal-filters { display: flex; flex-wrap: wrap; gap: .25rem; margin: 0 0 1rem; }
   .journal-filters a { padding: .15rem .65rem; border: 1px solid var(--line); border-radius: 999px; font-size: .85rem;

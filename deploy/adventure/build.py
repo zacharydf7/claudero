@@ -55,7 +55,7 @@ WAYPOINTS = {1: 'Wolfrun Hills', 2: 'the Burning Deep', 6: 'the Mirage Oasis', 7
 # setup ('BossId, or the Tournament's masked champion).
 BOSSES = {3: 31440}
 # Places whose mapnametable name reads wrong after "in".
-PLACE_NAMES = {'guild_hall': 'the Guild Hall'}
+PLACE_NAMES = {'market': 'the Market Square'}
 
 STRING = r'"(?:[^"\\]|\\.)*"'
 

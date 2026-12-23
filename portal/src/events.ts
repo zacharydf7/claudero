@@ -30,8 +30,7 @@ export const CALENDAR: Record<string, { name: string; month: number; levels: [nu
   rewards: string; ends: number[] }> = {
   christmas: { name: "Christmas", month: 11, levels: [40, 50],
     where: "Lutie, whose maps stay open all year; the Event Courier in every camp rides there",
-    rewards: "Six uniques and Krampus's Bell, four costume headgears, crafted gear and treats, a card album set and "
-      + "two Guild Hall trophies",
+    rewards: "Six uniques and Krampus's Bell, four costume headgears, crafted gear and treats, and a card album set",
     // Santa Claus's Costume Santa Hat for his last quest and the three costume hats in his candy cane shop, and the
     // Workshop Elf's three pieces of gear (npc/custom/christmas.txt).
     ends: [60017, 60018, 60019, 60020, 60066, 60067, 60068] },

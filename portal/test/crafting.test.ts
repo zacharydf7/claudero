@@ -317,13 +317,12 @@ test("stoneLevel_ShouldFollowEachThirdClassBand_WhenGivenItsHighestMonsterLevel"
 test("refineTry_ShouldCountEveryLevelsStonesAndFees_WhenGivenEachKindOfTry", () => {
   // The real table: up to +4 can't fail with 2, 3 and 4 tier 0 stones, +5 takes 2 tier 1 stones at 75%, and +20 is
   // the top.
-  assert.deepEqual(refineTry(DATA, 1, true, 0), { to: 4, stones: [9], zeny: 1000 * (4 + 9 + 16), chance: 100,
+  assert.deepEqual(refineTry(DATA, 1, true), { to: 4, stones: [9], zeny: 1000 * (4 + 9 + 16), chance: 100,
     failsTo: 1 });
-  assert.deepEqual(refineTry(DATA, 4, false, 10), { to: 5, stones: [, 2], zeny: 1000 * 25, chance: 85,
-    failsTo: 4 });
-  assert.equal(refineTry(DATA, 9, false, 90)?.chance, 100);
+  assert.deepEqual(refineTry(DATA, 4, false), { to: 5, stones: [, 2], zeny: 1000 * 25, chance: 75, failsTo: 4 });
+  assert.equal(refineTry(DATA, 9, false, 20)?.chance, 100);
   // Two failures in a row add 5% each, and one more would take the item from +5 to +4.
-  assert.deepEqual([refineTry(DATA, 5, false, 0, 2)?.chance, refineTry(DATA, 5, false, 0, 2)?.failsTo], [75, 4]);
+  assert.deepEqual([refineTry(DATA, 5, false, 2)?.chance, refineTry(DATA, 5, false, 2)?.failsTo], [75, 4]);
 });
 
 test("tierStones_ShouldTakeAnyThirdClassAreasStone_WhenGivenTheTierPastPlusTen", () => {
@@ -355,8 +354,8 @@ test("refineGain_ShouldGiveTheLevelsAtkOrDefAndAUniquesShare_WhenGivenARefinedIt
 });
 
 test("refineTry_ShouldRefuse_WhenGivenTheTopLevelOrAOneGoTryTooCloseToTheSafeLevel", () => {
-  assert.equal(refineTry(DATA, 20, false, 0), null);
-  assert.equal(refineTry(DATA, 3, true, 0), null);
+  assert.equal(refineTry(DATA, 20, false), null);
+  assert.equal(refineTry(DATA, 3, true), null);
 });
 
 // A Knife and two cards the database knows.

@@ -25,7 +25,7 @@ export function marketPage(database: Database, listings: Listing[], search: stri
   return html`<div class="card">
     <h1>Market</h1>
     <p class="muted">What players have on sale in the Market Square. To buy, visit the seller's stall there, or browse
-      every seller at the Consignment Clerk. Get there from any camp's Hall Porter, or type @market. To sell, hand
+      every seller at the Consignment Clerk. Get there from any camp's Market Porter, or type @market. To sell, hand
       your items to the Consignment Clerk.</p>
     <form method="get" action="/market" class="row">
       <input name="q" value="${search}" placeholder="Part of a name" aria-label="Item name"

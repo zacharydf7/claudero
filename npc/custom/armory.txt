@@ -1,5 +1,5 @@
 //===== Armory ===============================================
-//= The Armory, beside the Tool Dealer in each act's camp and in the Guild Hall, sells the ammo an account has
+//= The Armory, beside the Tool Dealer in each act's camp and in the Market Square, sells the ammo an account has
 //= licensed (#86). An account-wide Marksman rank, 1 to 5, opens groups of arrows, bullets, spheres, shuriken and kunai,
 //= and most special ammo also needs its trial: a kill task, some with a hand-in, that counts kills of the right
 //= monsters while a ranged weapon is equipped. Every unfinished trial the rank has opened counts at once. Marksman XP
@@ -557,7 +557,7 @@ OnInit:
 	end;
 }
 
-// The Armory in each camp and in the Guild Hall: each hands the player to Armory's OnTalk.
+// The Armory in each camp and in the Market Square: each hands the player to Armory's OnTalk.
 -	script	ArmoryDoor	-1,{
 	doevent "Armory::OnTalk";
 	end;
@@ -567,4 +567,4 @@ a2_camp,326,206,6	duplicate(ArmoryDoor)	Armory#a2	4_M_JOB_HUNTER
 a3_camp,128,86,6	duplicate(ArmoryDoor)	Armory#a3	4_M_JOB_HUNTER
 a4_camp,180,188,6	duplicate(ArmoryDoor)	Armory#a4	4_M_JOB_HUNTER
 a5_camp,87,129,6	duplicate(ArmoryDoor)	Armory#a5	4_M_JOB_HUNTER
-guild_hall,243,51,4	duplicate(ArmoryDoor)	Armory#hall	4_M_JOB_HUNTER
+market,158,95,2	duplicate(ArmoryDoor)	Armory#mk	4_M_JOB_HUNTER

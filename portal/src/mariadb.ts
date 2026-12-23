@@ -4,7 +4,7 @@ import type { Attachment, NewFile } from "./files.ts";
 import type { Comment, Issue, Kind, Status } from "./issues.ts";
 import { GM_GROUP } from "./auth.ts";
 import type {
-  Account, AccountCharacter, ActProgress, Author, BestiaryEvent, CharacterQuest, HallRecord, ItemHolding, ItemStack,
+  Account, AccountCharacter, ActProgress, Author, BestiaryEvent, CharacterQuest, ItemHolding, ItemStack,
   Listing, Locker, OnlineCharacter, MonsterRecord, OwnParagonCharacter, ParagonCharacter, RespawnTimer, RestockEntry,
   Sale, ServerCounts, Store, Streak, VentureRecord, WaystoneProgress, WaystoneRecord, WebRequest,
 } from "./store.ts";
@@ -89,10 +89,10 @@ const OPTION_WUGRIDER = 0x00200000;
 const OPTION_MADOGEAR = 0x00400000;
 const MOUNTED_OPTIONS = OPTION_RIDING | OPTION_DRAGON | OPTION_WUGRIDER | OPTION_MADOGEAR;
 
-// By the game's storage id: Kafra storage, the Storehouse's storage tabs 1 to 3 (npc/custom/hall.txt makes them), then
-// the Gear Locker and the bought lockers (npc/custom/lockers.txt makes them).
-const STORAGE_TABLES = ["storage", "hall_storage1", "hall_storage2", "hall_storage3", "gear_locker", "locker1",
-  "locker2", "locker3", "locker4", "locker5"];
+// By the game's storage id: Kafra storage, then the Gear Locker and the bought lockers (npc/custom/lockers.txt makes
+// them).
+const STORAGE_TABLES: Record<number, string> = { 0: "storage", 4: "gear_locker", 5: "locker1", 6: "locker2",
+  7: "locker3", 8: "locker4", 9: "locker5" };
 
 const toAccount = (row: RowDataPacket): Account => ({
   accountId: row.account_id,
@@ -625,17 +625,18 @@ export class MariaDbStore implements Store {
 
   async itemHoldings(accountId: number, itemIds: number[]): Promise<ItemHolding[]> {
     if (!itemIds.length) return [];
-    const kept = (table: string, id: number) =>
-      `SELECT nameid, '${!id ? "storage" : id < GEAR_LOCKER ? "tab" : "locker"}' AS place, ${id} AS tab, NULL AS name, `
+    const kept = ([id, table]: [string, string]) =>
+      `SELECT nameid, '${id === "0" ? "storage" : "locker"}' AS place, ${id} AS tab, NULL AS name, `
       + `NULL AS slot, SUM(amount) AS amount, 0 AS equipped FROM ${table} WHERE account_id = ? AND nameid IN (?) `
       + "GROUP BY nameid";
     const carried = (place: string, table: string) =>
       `SELECT i.nameid, '${place}' AS place, 0 AS tab, c.name, c.char_num AS slot, SUM(i.amount) AS amount, `
       + `SUM(IF(i.equip <> 0, i.amount, 0)) AS equipped FROM ${table} i JOIN \`char\` c ON c.char_id = i.char_id `
       + "WHERE c.account_id = ? AND i.nameid IN (?) GROUP BY c.char_id, i.nameid";
-    const queries = [...STORAGE_TABLES.map(kept), carried("inventory", "inventory"), carried("cart", "cart_inventory")];
+    const queries = [...Object.entries(STORAGE_TABLES).map(kept), carried("inventory", "inventory"),
+      carried("cart", "cart_inventory")];
     const [[rows], lockers] = await Promise.all([this.pool.query<RowDataPacket[]>(
-      `${queries.join(" UNION ALL ")} ORDER BY slot, FIELD(place, 'storage', 'tab', 'locker', 'inventory', 'cart'), tab`,
+      `${queries.join(" UNION ALL ")} ORDER BY slot, FIELD(place, 'storage', 'locker', 'inventory', 'cart'), tab`,
       queries.flatMap(() => [accountId, itemIds])), this.accountLockers(accountId)]);
     return rows.filter((row) => Number(row.amount) > 0).map((row) => {
       const tab = Number(row.tab);
@@ -677,17 +678,6 @@ export class MariaDbStore implements Store {
     return { bestTier: value("#WayBest"), guardianKills: value("#WayGuardian"), hellKills: value("#WayHellGuardian"),
       infernoKills: value("#WayInfernoGuardian"), havocKills: value("#WayHavocGuardian"),
       fortune: { charges: value("#Fortune"), day: value("#FortuneDay"), saved: value("#FortuneSave") > 0 } };
-  }
-
-  async accountHall(accountId: number): Promise<HallRecord> {
-    const [rows] = await this.pool.query<RowDataPacket[]>(
-      "SELECT `key`, `index`, value FROM acc_reg_num WHERE account_id = ? AND `key` IN ('#HallLv', '#HallSup')",
-      [accountId]);
-    const record: HallRecord = { levels: [0, 0, 0, 0, 0], supplies: [0, 0, 0, 0, 0] };
-    for (const row of rows) {
-      (row.key === "#HallLv" ? record.levels : record.supplies)[Number(row.index)] = Number(row.value);
-    }
-    return record;
   }
 
   async serverCounts(): Promise<ServerCounts> {

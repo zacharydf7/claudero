@@ -20,8 +20,7 @@
 //=   (#LabThreads, the account's Labyrinth currency). After the third floor's chest, the run is won.
 //= - The third floor's boss is the Labyrinth's own, the Memory Eater, which drops its uniques and sometimes leaves its
 //=   chase unique (F_VenChase). Its chest keeps the Venture's records (F_VenRecord): the first clear's gift and unique,
-//=   and the five stars (F_LabStars), which give the title Threadwalker, the Memory Eater's statue in the Guild Hall
-//=   and a costume at the Hatter.
+//=   and the five stars (F_LabStars), which give the title Threadwalker and a costume at the Hatter.
 //= The floor's guide, the Thread Keeper, starts the run on the first floor and lets anyone leave. The first floor's
 //= keeps the run's timer, which drains Resolve (F_LabResolve) and moves rooms on (F_LabCheck) each second.
 //============================================================
@@ -207,7 +206,7 @@ function	script	F_LabFall	{
 		recovery 0, getcharid(0);
 	dispbottom getarg(0) + " What the floors' chests gave you is yours to keep.", 0xFF9999;
 	instance_announce .@id, strcharinfo(0) + " is out of the Labyrinth.", bc_map, "0xFF9999";
-	warp "guild_hall", 251, 46;
+	warp "market", 138, 101;
 	recalculatestat;
 	if (getinstancevar('State, .@id) == 1)
 		setinstancevar 'Fell, 1, .@id;	// no challenge star for this run (F_LabStars)
@@ -982,7 +981,7 @@ S_Bargain:
 
 // S_Chest: the floor's share: EXP like a Waystone of the tier (F_WayStart's), zeny, gear, shards and Threads. The
 // last floor's adds a better find, keeps the Venture's records (F_VenRecord: on the account's first clear, its gift
-// and a unique), gives the player's materials crate (trades.txt) and sends the player back to the Guild Hall.
+// and a unique), gives the player's materials crate (trades.txt) and sends the player back to the Market Square.
 S_Chest:
 	.@last = 'Floor == 3;
 	.@first = .@last && !#Ven3Clears;
@@ -1019,12 +1018,12 @@ S_Chest:
 		return;
 	callfunc "F_VenRecord", .@first, false;
 	callfunc "F_CrateGive";
-	mes "^0000FFYou've beaten the Labyrinth. You'll be back in the Guild Hall in a moment.^000000";
+	mes "^0000FFYou've beaten the Labyrinth. You'll be back in the Market Square in a moment.^000000";
 	close2;
 	sleep2 3000;
 	if (callfunc("F_LabIn")) {
 		LabOut = 1;
-		warp "guild_hall", 251, 46;
+		warp "market", 138, 101;
 		recalculatestat;
 	}
 	end;
@@ -1035,7 +1034,7 @@ OnInstanceInit:
 }
 
 // The Labyrinth's entrance.
-guild_hall,251,48,4	script	Labyrinth Warden	4_M_SAGE_C,{
+market,138,104,4	script	Labyrinth Warden	4_M_SAGE_C,{
 	mes "[Labyrinth Warden]";
 	if (!callfunc("F_VenEmpReady")) {
 		mes "The Labyrinth is a maze of memories, and what waits inside is far stronger than anything in the five "

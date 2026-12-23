@@ -473,9 +473,6 @@ const NAV: { href: string; label: string; signedIn: boolean; icon: string; headi
     about: "How far you've come in each act, the areas and waypoints you've found, and when monsters with long "
       + "respawns are back.",
     icon: "M5 21V4m0 1h11l-2 4 2 4H5" },
-  { href: "/hall", label: "Hall", signedIn: true, squeeze: true, heading: "Guild Hall",
-    about: "Your account's hall: its buildings and their bonuses, donations from Kafra storage, and the trophy room.",
-    icon: "M4 21V9l2-1V5h2v2h2V5h4v2h2V5h2v3l2 1v12H4Zm6 0v-5a2 2 0 0 1 4 0v5" },
   { href: "/records", label: "Ranking", signedIn: true, squeeze: true,
     about: "The highest Ascendancy levels and the best Waystone clears on the server.",
     icon: "M7 4h10v5a5 5 0 0 1-10 0V4Zm0 2H3c0 3 2 5 4 5m10-5h4c0 3-2 5-4 5M12 14v4m-4 3h8l-1-3H9l-1 3Z" },
@@ -1040,9 +1037,9 @@ export function guidePage(guide: Guide) {
 /** The Ventures; `records` is null for a visitor who isn't signed in. */
 export function adventuresPage(data: AdventureData, records: VentureRecord[] | null, database: Database) {
   return html`<div class="card">
-    <p class="muted" style="margin: 0;">All five stars give a title, a statue in the Guild Hall and a costume at
-      the Hatter. In the game, @adventure lists the ones your character can run now, and the Adventure Boards in every
-      camp and in the Guild Hall list them all with your stars.</p>
+    <p class="muted" style="margin: 0;">All five stars give a title and a costume at the Hatter. In the game,
+      @adventure lists the ones your character can run now, and the Adventure Boards in every camp and in the Market
+      Square list them all with your stars.</p>
   </div>
   ${data.ventures.map((venture) =>
     ventureCard(venture, records?.find((r) => r.venture === venture.id), records !== null,
@@ -1086,7 +1083,7 @@ export function waystoneList(waystones: WaystoneRecord[]) {
         <span>${i + 1}. ${classIcon(r.classId)}<strong>${r.name}</strong></span>
         <span class="muted">${jobName(r.classId)}, ${waystoneText(r)}</span>
       </li>`)}</ul>`
-    : html`<p class="muted">No one has cleared a Waystone yet. The Star Atlas in the Guild Hall opens them for
+    : html`<p class="muted">No one has cleared a Waystone yet. The Star Atlas in the Market Square opens them for
         characters at Ascendancy who have beaten Act 5.</p>`;
 }
 

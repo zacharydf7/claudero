@@ -745,7 +745,7 @@ S_Fail:
 
 OnWaveDead:
 	.@act = atoi(charat(strnpcinfo(2), 1));
-	// The boss's kill, for the bestiary and the Guild Hall's trophy room. Nested, because rAthena evaluates both sides
+	// The boss's kill, for the bestiary. Nested, because rAthena evaluates both sides
 	// of &&, and killedrid needs an attached player.
 	if (playerattached()) {
 		if (killedrid == .Boss[.@act])

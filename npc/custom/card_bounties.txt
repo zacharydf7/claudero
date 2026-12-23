@@ -33,7 +33,7 @@ OnInit:
 	end;
 }
 
-// F_CardBountyWeek(): the number of the week, as in F_HallWeekly (hall.txt): weeks start on Monday at 00:00 UTC.
+// F_CardBountyWeek(): the number of the week: weeks start on Monday at 00:00 UTC.
 function	script	F_CardBountyWeek	{
 	return (gettimetick(2) + 3 * 86400) / 604800;	// 1 January 1970 was a Thursday
 }

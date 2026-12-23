@@ -2,8 +2,8 @@
 //= Adventure Board (#93, INSTANCES.md section 14)
 //===== Description: =========================================
 //= The way to find a Venture. @adventure lists the ones the character can run now, with where to go and the
-//= account's stars, and the rest with what opens them. The Adventure Boards, beside each camp's Hall Porter and the
-//= Guild Hall's Venture entrances, list them all: picking one shows what it's like and the account's stars, and marks
+//= account's stars, and the rest with what opens them. The Adventure Boards, beside each camp's Market Porter and the
+//= Market Square's Venture entrances, list them all: picking one shows what it's like and the account's stars, and marks
 //= its entrance on the minimap when it's on the same map. The list is adventure_data.txt (deploy/adventure/build.py),
 //= and the portal's Adventures page shows the same in full.
 //============================================================
@@ -85,12 +85,12 @@ OnCommand:
 		mes "No Venture is open to you yet.";
 	for (.@i = 0; .@i < getarraysize(.@later$); .@i++)
 		mes .@later$[.@i];
-	mes "The Adventure Boards in every camp and the Guild Hall say more about each, and so does the portal's " +
+	mes "The Adventure Boards in every camp and the Market Square say more about each, and so does the portal's " +
 		"Adventures page.";
 	close;
 }
 
-// The boards: one in each camp (its act after the #) and one in the Guild Hall (#0).
+// The boards: one in each camp (its act after the #) and one in the Market Square (#0).
 -	script	AdventureBoard	-1,{
 	mes "[Adventure Board]";
 	mes "Ventures: runs with a story, a boss of their own and five stars to earn. Pick one to read more.";
@@ -115,4 +115,4 @@ a2_camp,332,213,4	duplicate(AdventureBoard)	Adventure Board#2	4_BULLETIN_BOARD2
 a3_camp,130,82,4	duplicate(AdventureBoard)	Adventure Board#3	4_BULLETIN_BOARD2
 a4_camp,200,182,4	duplicate(AdventureBoard)	Adventure Board#4	4_BULLETIN_BOARD2
 a5_camp,108,158,4	duplicate(AdventureBoard)	Adventure Board#5	4_BULLETIN_BOARD2
-guild_hall,253,49,4	duplicate(AdventureBoard)	Adventure Board#0	4_BULLETIN_BOARD2
+market,144,98,3	duplicate(AdventureBoard)	Adventure Board#0	4_BULLETIN_BOARD2

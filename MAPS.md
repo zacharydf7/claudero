@@ -151,7 +151,7 @@ Place NPCs from the map's minimap so they spread out and pull players around the
 
 **Drops**
 
-1. Every drop has at least one use: crafting, a quest, a shop, a Guild Hall building or selling well.
+1. Every drop has at least one use: crafting, a quest, a shop or selling well.
 2. No item is named after an official RO monster. Common words like fang, tail or shell are fine, but official proper
    names are not.
 3. Bosses and new monsters use custom drop tables only.

@@ -13,8 +13,7 @@ It also lists each act's maps for the rift, in the order the weekly rotation wor
 the act, so a week's maps come from all over the act's levels. The third-class bands' rifts (BAND_RIFTS) come after the
 acts', each with its exits in the camp that opens it.
 
-Rerun it after changing RIFTS or official spawns, then rerun deploy/bestiary/build.py and deploy/hall/build.py,
-from anywhere:
+Rerun it after changing RIFTS or official spawns, then rerun deploy/bestiary/build.py, from anywhere:
 python deploy/rifts.py
 """
 import importlib.util

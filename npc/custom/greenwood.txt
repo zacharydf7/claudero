@@ -45,8 +45,8 @@ function	script	F_GreenKill	{
 	return;
 }
 
-// F_FirstTime <bit>: the first time an account has a Greenwood card (1), opens a map's chest (2), earns a star (4) or
-// gives to the Guild Hall (8), explains what that's for. #FirstTimes keeps the bits.
+// F_FirstTime <bit>: the first time an account has a Greenwood card (1), opens a map's chest (2) or earns a star
+// (4), explains what that's for. #FirstTimes keeps the bits.
 function	script	F_FirstTime	{
 	if (#FirstTimes & getarg(0))
 		return;
@@ -66,11 +66,6 @@ function	script	F_FirstTime	{
 		.@title$ = "Your first map star!";
 		setarray .@text$, "Hunting, elites, chests and bosses earn stars on every map, and each one raises drops there.",
 			"Type @stars to see what's left on the map you're on.";
-		break;
-	case 8:
-		.@title$ = "Your first gift to the Guild Hall!";
-		setarray .@text$, "Spare materials become Supplies, and Supplies level the hall's buildings.",
-			"Each level is a lasting bonus for every character on your account.";
 		break;
 	}
 	announce .@title$ + " " + .@text$[0], bc_self, 0x99DD77;

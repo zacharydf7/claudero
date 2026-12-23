@@ -208,7 +208,6 @@ there:
 - **A mastered map**, with every one of its stars: +50% elites there.
 - **Your weekly elite card bounty:** +100% elites of its monster while the bounty is open (see the
   [Album guide](/guide/album)).
-- **The Guild Hall's Barracks:** +5% at every even level, up to +50% at level 20.
 - **An Elite Lure** from the Cash Shop: +100% elites on whatever map you're on, for 30 minutes.
 
 For example, on a Devoted map you've mastered, hunting a monster at Mastery IV, elites come 1.5% × (1 + 1 + 0.5 +
@@ -218,7 +217,7 @@ chance.
 ## Raising your chances
 
 - **Item Find:** raises everything above except coins and supplies. It comes from gear bonuses, Rogue mastery, the
-  collection, the card album, Legacy, the Guild Hall's Storehouse, and the map's stars and your hunting streak there.
+  collection, the card album, Legacy, and the map's stars and your hunting streak there.
 - **Shard Find:** raises shards and catalysts on top of Item Find. **Zeny Find** makes coins worth more.
 - **Map stars and hunting streak:** each star raises every drop on its map by 4%, and the Conqueror star by 8%.
   Earning every star on a map adds 10% more, and earning every star in its region adds another 2%. Every 50 kills

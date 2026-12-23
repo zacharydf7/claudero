@@ -20,7 +20,7 @@ sql() { dc exec -T db mariadb -uragnarok -pragnarok ragnarok "$@"; }
 # behind entirely (main.sql creates them).
 data_tables=(char inventory cart_inventory storage skill acc_reg_num acc_reg_str char_reg_num char_reg_str
     global_acc_reg_num global_acc_reg_str quest achievement bestiary_log gear_locker locker1 locker2 locker3 locker4
-    locker5 hall_storage1 hall_storage2 hall_storage3 homunculus skill_homunculus mercenary mercenary_owner pet mapreg
+    locker5 homunculus skill_homunculus mercenary mercenary_owner pet mapreg
     market restock sc_data bonus_script picklog mvplog npclog)
 private_tables=(login loginlog ipbanlist)
 

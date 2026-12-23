@@ -10,7 +10,6 @@ import { LEGACY_LAST, legacyNeed, loadBonuses, trainingBonuses } from "../src/bo
 import { loadCrafting } from "../src/crafting.ts";
 import { loadDatabase } from "../src/database.ts";
 import { loadGuides, parseGuide, renderMarkdown } from "../src/guides.ts";
-import { loadHall, MAX_LEVEL, STOREHOUSE } from "../src/hall.ts";
 import { loadItemUses } from "../src/items.ts";
 import { jobName } from "../src/jobs.ts";
 import { loadJournal } from "../src/journal.ts";
@@ -37,8 +36,8 @@ test("parseGuide_ShouldThrow_WhenGivenNoTitle", () => {
 test("loadGuides_ShouldLoadEveryGuide_WhenCalled", () => {
   assert.deepEqual(loadGuides().map((guide) => guide.slug),
     ["getting-started", "greenwood", "farm", "hollow", "moss", "den", "hills", "gulch", "fen", "woods", "grove", "hollows", "ember", "glass", "tide", "soul", "sky", "forge", "reckoning", "commands", "camp", "loot", "garden", "shadow-gear", "masterworks",
-      "stars", "crafting", "hatter", "marks", "album", "legacy", "mastery", "lasting", "armory", "ascendancy", "guild-hall",
-      "expeditions", "ventures", "waystones", "rifts", "relics", "christmas"]);
+      "stars", "crafting", "hatter", "marks", "album", "legacy", "mastery", "lasting", "armory", "ascendancy",
+      "ventures", "waystones", "rifts", "relics", "christmas"]);
 });
 
 // The Guide page shows each summary inside its guide's link, so a link in one would nest.
@@ -48,27 +47,6 @@ test("loadGuides_ShouldLeaveLinksOutOfTheSummaries_WhenCalled", () => {
 
 test("loadGuides_ShouldLeaveNoMarkdownInTheHtml_WhenCalled", () => {
   for (const guide of loadGuides()) assert.doesNotMatch(guide.html, />\s*(#|\d+\. )|(>|\s)(- |\* )|\*\*|`/, guide.slug);
-});
-
-test("hallGuide_ShouldMatchTheGamesHall_WhenGivenItsHallData", () => {
-  const data = loadHall();
-  const text = readFileSync(new URL("../src/guides/guild-hall.md", import.meta.url), "utf8").replace(/\s+/g, " ");
-  const supplies = (n: number) => n.toLocaleString("en-US");
-  assert.match(text, new RegExp(`Level 1 takes ${supplies(data.costs[0])} Supplies`));
-  assert.match(text, new RegExp(`up to ${supplies(data.costs[MAX_LEVEL - 1])} for level ${MAX_LEVEL}`));
-  const total = data.costs.reduce((sum, cost) => sum + cost, 0);
-  assert.match(text, new RegExp(`about ${supplies(Math.round(total / 10000) * 10000)} to take one building`));
-  const tabs = data.levels[STOREHOUSE].flatMap((level, i) => (level.some(([bonus]) => bonus === data.tabBonus)
-    ? [i + 1] : []));
-  assert.match(text, new RegExp(`storage tab at levels ${tabs.slice(0, -1).join(", ")} and ${tabs.at(-1)}\\.`));
-  assert.match(text, /Every five trophies/);
-  assert.equal(data.trophyStep, 5);
-  const elite = data.bonuses.findIndex((bonus) => bonus.includes("elite spawns"));
-  const barracks = data.levels[data.names.indexOf("Barracks")].map((level) => level.find(([bonus]) => bonus === elite));
-  const step = barracks[1]![1];
-  assert.ok(barracks.every((found, i) => (i % 2 ? found?.[1] === step : !found)));
-  const loot = readFileSync(new URL("../src/guides/loot.md", import.meta.url), "utf8").replace(/\s+/g, " ");
-  assert.ok(loot.includes(`+${step}% at every even level, up to +${step * MAX_LEVEL / 2}% at level ${MAX_LEVEL}`));
 });
 
 test("shadowGearGuide_ShouldGiveEveryClassItsMeasuredPower_WhenGivenTheSavedReport", () => {

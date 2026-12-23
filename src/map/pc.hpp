@@ -64,12 +64,6 @@ class MapGuild;
 #define ATTENDANCE_DATE_VAR "#AttendanceDate"
 #define ATTENDANCE_COUNT_VAR "#AttendanceCounter"
 #define ACHIEVEMENTLEVEL "AchievementLevel"
-// The Guild Hall's refine, forging and Prepare Potion success bonuses in whole percent, and the Barracks' elite spawn
-// boost (#162, mob_elite_rate in mob.cpp), set by npc/custom/hall.txt on each stat recalculation
-#define HALL_REFINE_VAR "@HallRefine"
-#define HALL_FORGE_VAR "@HallForge"
-#define HALL_BREW_VAR "@HallBrew"
-#define HALL_ELITE_VAR "@HallElite"
 // The Unix time a character's Elite Lure (#162, item 60009) runs out
 #define ELITE_LURE_VAR "EliteLure"
 

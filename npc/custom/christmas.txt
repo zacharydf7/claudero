@@ -9,11 +9,10 @@
 //= for the whole party, and the Christmas album set (album.txt), made of the event's own cards, counts double in
 //= December and gives two of the event's uniques. The event monsters drop materials of the event's own, which the
 //= Workshop Elf by Santa makes into treats and gear, also in December only. There are three of each rare monster: the
-//= Wicked Snowman on the snowfield and the Patchwork Bear on the Toy Factory's first floor. Killing the Blizzard Knight
-//= or Krampus earns a trophy in the Guild Hall (hall.txt). Besides the zeny coins and Map Stars keys every map drops,
-//= everything the event's monsters, quests and chests give is its own: the Christmas Present (F_XmasPresent) holds only
-//= the event's things, and on its hunting maps the extra loot on kills (loot.txt) and the Map Stars chests (stars.txt)
-//= come from F_XmasLoot and F_XmasChest below.
+//= Wicked Snowman on the snowfield and the Patchwork Bear on the Toy Factory's first floor. Besides the zeny
+//= coins and Map Stars keys every map drops, everything the event's monsters, quests and chests give is its own: the
+//= Christmas Present (F_XmasPresent) holds only the event's things, and on its hunting maps the extra loot on kills
+//= (loot.txt) and the Map Stars chests (stars.txt) come from F_XmasLoot and F_XmasChest below.
 //=
 //= Lutie > Lutie Snowfield, and Lutie > Toy Factory F1 > F2. Every map is a clone of an official one (deploy/maps.py),
 //= the monsters are clones in db/import/mob_db.yml, each with a card of its own (db/import/item_db.yml), and the

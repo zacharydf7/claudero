@@ -60,6 +60,6 @@ Mycologist trades 5 tokens for a Silver Chest Key, or 20 for a Costume Glowcap H
 Every few minutes something happens just for you: drifting spores, a mote of light to follow, a visit from the
 Mycologist, a puffball going off, or a fairy ring. Step into the ring for a small blessing, once an hour.
 
-Six side quests open up once you've finished the first two tasks of the survey or reached level 16. The
-[Quests page](/quests) tracks them all. They pay in gear, half-price recipes, a costume and a painting for your Guild Hall,
-and in Legacy XP once for your account.
+Six side quests open up once you've finished the first two tasks of the survey or reached level 16. The [Quests
+page](/quests) tracks them all. They pay in gear, half-price recipes, a costume and a painting in the Market Square that
+only accounts that earned it can see, and in Legacy XP once for your account.

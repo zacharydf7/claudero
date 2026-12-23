@@ -47,6 +47,7 @@ Every command the server adds for players, in one place. Type them in the chat b
 - `@rareloot`: turns on or off a chat line for each item you get that drops less than 1% of the time.
 - `@magnify`: identifies everything you carry, using a Magnifier for each item and paying zeny for any you're short
   of.
+- `@market`: takes you to the Market Square, though not while you're dead or from maps you can't teleport out of.
 
 ## Items and storage
 
@@ -55,7 +56,7 @@ Every command the server adds for players, in one place. Type them in the chat b
   for 250 Marks each. A bought locker starts with 100 slots and can grow to 600 for zeny. You can name each one and
   choose what Quick Stash puts in it. Quests, recipes and trades count what's in your bought lockers as well as your
   Kafra storage, but not refined, carded, broken or random-option copies in a locker. The Gear Locker doesn't count,
-  and no locker counts for registering cards in the Album or for Guild Hall donations. Lockers won't open during the
+  and no locker counts for registering cards in the Album. Lockers won't open during the
   War of Emperium, on PvP and GvG maps, or while your storage or a shop is open.
 - `@stash`: in a town or camp, puts away everything you carry, including potions, wings, ammo and chest keys, except
   equipped gear, favorites and the amounts on your Restock list. Each item goes to the first locker you've set to take
@@ -69,15 +70,8 @@ Every command the server adds for players, in one place. Type them in the chat b
   applies to the whole account.
 - `@refined`: your worn gear's bonuses at their refined values, which the item descriptions don't show.
 - `@autotrade`: with your shop open, logs you out and leaves the shop open until it sells out or you log back in on
-  any of the account's characters. It works in the camps and the Guild Hall, and the shop stays open through server
+  any of the account's characters. It works in the camps, and the shop stays open through server
   restarts.
-
-## The Guild Hall
-
-- `@hall`: takes you to your Guild Hall, though not while you're dead or from maps you can't teleport out of.
-  See the [Guild Hall guide](/guide/guild-hall).
-- `@crew`: your Expedition crew, the missions under way and any recruits waiting for you. See the
-  [Expeditions guide](/guide/expeditions).
 
 ## The server
 

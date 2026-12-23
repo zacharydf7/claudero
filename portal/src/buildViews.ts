@@ -74,7 +74,7 @@ export function buildCheckPage(game: Game, character: AccountCharacter, check: B
         <td>${invested === undefined ? "" : `${invested}%`}</td><td>${cap === undefined ? "None" : `${cap}%`}</td></tr>`)}
     </tbody></table>
     <h3>Account bonuses</h3>
-    <p>Progress that isn't gear, such as class mastery, Ascendancy, the Guild Hall and albums, adds up to one bonus of at
+    <p>Progress that isn't gear, such as class mastery, Ascendancy and albums, adds up to one bonus of at
       most ${ACCOUNT_CAP}% damage and ${ACCOUNT_CAP}% survival, which is Max HP and damage taken together.
       ${account ? html`${character.name} has ${counts(account.melee)}% melee, ${counts(account.ranged)}% ranged and
       ${counts(account.magic)}% magic damage and ${counts(account.hp + account.reduction)}% survival against any monster.

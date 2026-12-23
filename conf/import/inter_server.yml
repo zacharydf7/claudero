@@ -42,20 +42,7 @@ Header:
 #     Table: vip_storage
 #     Max: 300
 
-# The Guild Hall's extra storage tabs (npc/custom/hall.txt, which creates their tables).
 Body:
-  - ID: 1
-    Name: "Hall Storage 1"
-    Table: hall_storage1
-    Max: 300
-  - ID: 2
-    Name: "Hall Storage 2"
-    Table: hall_storage2
-    Max: 300
-  - ID: 3
-    Name: "Hall Storage 3"
-    Table: hall_storage3
-    Max: 300
   # The Gear Locker (npc/custom/commands.txt): 600 more slots for the account, beside Kafra storage.
   - ID: 4
     Name: "Gear Locker"

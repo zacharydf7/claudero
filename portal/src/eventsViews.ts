@@ -10,12 +10,11 @@ import { riftDate } from "./rifts.ts";
 import type { AccountCharacter, RespawnTimer } from "./store.ts";
 import { count } from "./views.ts";
 
-// The Christmas items and bosses Santa Claus counts (npc/custom/christmas.txt): candy canes pay for his shop, five
-// Krampus Horns buy Krampus's Bell, and the two bosses each earn a Guild Hall trophy (hall.txt).
+// The Christmas items Santa Claus counts (npc/custom/christmas.txt): candy canes pay for his shop, and five
+// Krampus Horns buy Krampus's Bell.
 const CANDY_CANE = 60016;
 const KRAMPUS_HORN = 60021;
 const HORNS_FOR_BELL = 5;
-const XMAS_TROPHIES = [31064, 31065];
 
 const EVENTS_STYLE = `
   .album { columns: 2; margin: .2rem 0 .4rem; }
@@ -25,13 +24,11 @@ const EVENTS_STYLE = `
 /** What the Events page shows: the character whose progress it shows, its data and the account's. */
 export interface EventsView extends QuestView {
   characters: AccountCharacter[];
-  /** The account's kills of each monster (its bestiary). */
-  kills: Map<number, number>;
   /** The account's variables the events keep (#XmasPresent, the album's #AlbC), by name. */
   accountNumbers: Map<string, number[]>;
   /** The dead monsters from the events' slow spawns, the soonest back first. */
   respawns: RespawnTimer[];
-  /** The items that end with an event and that the account keeps in Kafra storage, a Storehouse tab or a locker. */
+  /** The items that end with an event and that the account keeps in Kafra storage or a locker. */
   kept: number[];
 }
 
@@ -48,18 +45,15 @@ const inAlbum = (data: EventsData, view: EventsView) => (card: number) =>
 
 const albumCards = (event: EventData) => [...event.album.regular, ...event.album.boss];
 
-/** Whether the account has killed a Christmas boss, which earns its Guild Hall trophy. */
-const trophyEarned = (view: EventsView, mob: number) => Boolean(view.kills.get(mob));
-
-/** How much of Christmas the character has finished: Santa's quests, the album set's cards and the trophies. */
+/** How much of Christmas the character has finished: Santa's quests and the album set's cards. */
 function christmasCompletion(event: EventData, data: EventsData, view: EventsView, name: string) {
   const cards = albumCards(event);
   const done = event.quests.filter((quest) => statusOf(quest, view).state === "done").length
-    + cards.filter(inAlbum(data, view)).length + XMAS_TROPHIES.filter((mob) => trophyEarned(view, mob)).length;
-  const total = event.quests.length + cards.length + XMAS_TROPHIES.length;
+    + cards.filter(inAlbum(data, view)).length;
+  const total = event.quests.length + cards.length;
   const label = `${percent(done, total)}% done`;
   return html`<p><strong>${name}: ${label}</strong> <span class="muted">${done} of ${total} in all, counting Santa's
-    quests plus the account's album set cards and trophies</span></p>${meter(done, total, label)}`;
+    quests plus the account's album set cards</span></p>${meter(done, total, label)}`;
 }
 
 /** The Christmas album set, card by card, with the ones the account's album holds marked. */
@@ -75,15 +69,6 @@ function albumLine(event: EventData, data: EventsData, view: EventsView, databas
       return html`<li${held(card) ? raw(' class="up"') : ""}>${item ? itemLink(item) : `Card ${card}`}${held(card)
         ? " (in your album)" : ""}</li>`;
     })}</ul></li>`;
-}
-
-function trophyLine(view: EventsView, database: Database) {
-  return html`<li><strong>Guild Hall trophies:</strong> ${XMAS_TROPHIES.map((mob, i) => {
-    const monster = database.monster.get(mob);
-    const earned = trophyEarned(view, mob);
-    return html`${i ? ", " : ""}${monster ? monsterLink(monster) : `Monster ${mob}`}
-      <span class="${earned ? "up" : "muted"}">${earned ? "earned" : "not yet"}</span>`;
-  })}.</li>`;
 }
 
 /**
@@ -109,7 +94,7 @@ function endsWithEvent(event: EventData, view: EventsView, database: Database, r
     <p class="muted">${running ? "Santa's quests and shop and the Elf's crafting stop when December ends and come back next December."
       : html`Santa's quests and shop and the Elf's crafting come back next December. Until then, Santa and the <a href="/relics">Relics page</a> trade
         leftover candy canes for Shard Dust.`} Everything else, from Lutie's monsters and their drops to
-      the album and the trophies, stays all year.</p>
+      the album, stays all year.</p>
   </section>`;
 }
 
@@ -139,9 +124,9 @@ function christmas(event: EventData, data: EventsData, view: EventsView, databas
     ${running ? html`<section class="card"><h2>Santa's quests</h2>${questList(event.quests, view, database)}</section>`
       : ""}
     <section class="card"><h2>Your account</h2>
-      <ul class="progress">${account}${albumLine(event, data, view, database)}${trophyLine(view, database)}</ul>
-      <p class="muted">${running ? "The present, the album and the trophies count for the whole account. "
-        : "Santa's quests and the daily present come back with the event; the album and the trophies stay. "}Everything
+      <ul class="progress">${account}${albumLine(event, data, view, database)}</ul>
+      <p class="muted">${running ? "The present and the album count for the whole account. "
+        : "Santa's quests and the daily present come back with the event; the album stays. "}Everything
         here is as the game last saved it.</p>
     </section>
     ${endsWithEvent(event, view, database, running)}

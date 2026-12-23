@@ -1,10 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
-  bonusTotals, boonRewards, collectionBonuses, hallBonuses, legacyBonuses, legacyNeed, legacyNext, legacyReward,
+  bonusTotals, boonRewards, collectionBonuses, legacyBonuses, legacyNeed, legacyNext, legacyReward,
   loadBonuses, marksmanBonuses, marksmanRank, masteryBonuses, masteryLines, parseBonus, trainingBonuses,
 } from "../src/bonuses.ts";
-import { loadHall } from "../src/hall.ts";
 
 const DATA = loadBonuses();
 
@@ -40,11 +39,11 @@ test("bonusTotals_ShouldSumEachBonusAndCreditEachSource_WhenGivenSources", () =>
 test("bonusTotals_ShouldMergeTheSameBonusAndSpreadAllStats_WhenGivenDifferentWordings", () => {
   const totals = bonusTotals([{ name: "A", texts: ["All stats +1", "STR +1", "Ranged physical damage +3%",
     "Damage taken -3%", "experience from monsters +10%", "Physical damage against bosses +6%"] },
-  { name: "B", texts: ["Ranged damage +2%", "-1% damage taken from monsters", "EXP +2%", "+2% potion healing",
+  { name: "B", texts: ["Ranged damage +2%", "-1% damage taken from monsters", "EXP +2%",
     "HP from healing items +5%", "Damage against bosses +1%", "+2% HP and SP regen", "SP regen +3%"] }]);
   assert.deepEqual(totals.map((total) => [total.label, total.amount]), [["STR", 2], ["AGI", 1], ["VIT", 1],
     ["INT", 1], ["DEX", 1], ["LUK", 1], ["Ranged damage", 5], ["Damage taken from monsters", -4], ["EXP", 12],
-    ["Physical damage against bosses", 6], ["HP from healing items", 7], ["SP from healing items", 2],
+    ["Physical damage against bosses", 6], ["HP from healing items", 5],
     ["Damage against bosses", 1], ["HP regen", 2], ["SP regen", 5]]);
 });
 
@@ -56,16 +55,6 @@ test("masteryBonuses_ShouldAddOnlyThePlainPerks_WhenGivenFourthRanks", () => {
   ranks[7] = 4;
   ranks[16] = 3;
   assert.deepEqual(masteryBonuses(DATA, ranks), ["Max HP +9%", "movement speed +10%", "ASPD +9%", "All stats +15"]);
-});
-
-test("hallBonuses_ShouldAddTheTrophyRoomsBossAndRaceBonuses_WhenGivenTrophies", () => {
-  // Every two trophies give damage against bosses +1%, and each its boss's race; the Forge's first level gives STR +1.
-  const hall = { ...loadHall(), trophyStep: 2, trophies: [
-    { mob: 1, venture: 0, where: "", race: "Brute", pct: 1 }, { mob: 2, venture: 0, where: "", race: "Demon", pct: 2 },
-    { mob: 3, venture: 0, where: "", race: "Brute", pct: 1 },
-    { mob: 4, venture: 0, where: "", race: "Fish", pct: 1 }] };
-  assert.deepEqual(hallBonuses(hall, [1, 0, 0, 0, 0], [true, true, true, false]),
-    ["+1 STR", "Damage against bosses +1%", "Damage against Brutes +2%", "Damage against Demons +2%"]);
 });
 
 test("legacyNeed_ShouldGrowWithTheLevelUntil100_WhenGivenALevel", () => {

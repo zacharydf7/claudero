@@ -45,10 +45,10 @@ OnInit:
 	// The Labyrinth
 	$@AdvName$[3] = "The Labyrinth";
 	$@AdvNpc$[3] = "Labyrinth Warden";
-	$@AdvMap$[3] = "guild_hall";
-	$@AdvX[3] = 251;
-	$@AdvY[3] = 48;
-	$@AdvPlace$[3] = "the Guild Hall";
+	$@AdvMap$[3] = "market";
+	$@AdvX[3] = 138;
+	$@AdvY[3] = 104;
+	$@AdvPlace$[3] = "the Market Square";
 	$@AdvLow[3] = 0;
 	$@AdvHigh[3] = 0;
 	$@AdvWayVar$[3] = "";
@@ -62,10 +62,10 @@ OnInit:
 	// The Dragon's Hoard
 	$@AdvName$[4] = "The Dragon's Hoard";
 	$@AdvNpc$[4] = "Hoard Seeker";
-	$@AdvMap$[4] = "guild_hall";
-	$@AdvX[4] = 250;
-	$@AdvY[4] = 51;
-	$@AdvPlace$[4] = "the Guild Hall";
+	$@AdvMap$[4] = "market";
+	$@AdvX[4] = 141;
+	$@AdvY[4] = 104;
+	$@AdvPlace$[4] = "the Market Square";
 	$@AdvLow[4] = 0;
 	$@AdvHigh[4] = 0;
 	$@AdvWayVar$[4] = "";
@@ -79,10 +79,10 @@ OnInit:
 	// The Tournament of Champions
 	$@AdvName$[5] = "The Tournament of Champions";
 	$@AdvNpc$[5] = "Tournament Herald";
-	$@AdvMap$[5] = "guild_hall";
-	$@AdvX[5] = 247;
-	$@AdvY[5] = 51;
-	$@AdvPlace$[5] = "the Guild Hall";
+	$@AdvMap$[5] = "market";
+	$@AdvX[5] = 142;
+	$@AdvY[5] = 101;
+	$@AdvPlace$[5] = "the Market Square";
 	$@AdvLow[5] = 0;
 	$@AdvHigh[5] = 0;
 	$@AdvWayVar$[5] = "";

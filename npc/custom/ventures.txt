@@ -20,8 +20,7 @@
 //=   'StarTier or above, for a Venture whose runs all have a tier, such as the Labyrinth in labyrinth.txt and the
 //=   Dragon's Hoard) and the fifth its challenge. A run marks the ones it earned in 'StarSecret, 'StarBonus and
 //=   'StarChallenge, and the chest awards them to everyone who takes a share. All five give the Venture's title
-//=   (F_VenTitle), announced to the server, its boss's statue in the Guild Hall (hall.txt) and its costume at the
-//=   Hatter (hatter.txt).
+//=   (F_VenTitle), announced to the server, and its costume at the Hatter (hatter.txt).
 //= Each Venture's guide is named <name>#<200 + venture>, and F_VenSetup defines its run. Monsters that carry the
 //= run's event label get the usual kill rewards (F_VenSpawned).
 //============================================================
@@ -158,10 +157,10 @@ function	script	F_VenSetup	{
 		'Name$ = "the Dragon's Hoard";
 		'Tier = 5;
 		'Daily$ = "V4Hoard";
-		'ExitMap$ = "guild_hall";
-		'ExitX = 250;
-		'ExitY = 49;
-		'Home$ = "the Guild Hall";
+		'ExitMap$ = "market";
+		'ExitX = 140;
+		'ExitY = 101;
+		'Home$ = "the Market Square";
 		'GuideShort$ = "Ragna";
 		'Chest$ = "Hoard Chest#204";
 		setarray 'Stages$, "F_HoardRun";
@@ -177,7 +176,7 @@ function	script	F_VenSetup	{
 		'HatchId = 31445;	// Hoard Hatchling, the secret
 		'BossX = 201;
 		'BossY = 322;
-		'Done$ = "We made it! Take your share from the chest. It'll send you back to the Guild Hall.";
+		'Done$ = "We made it! Take your share from the chest. It'll send you back to the Market Square.";
 		'ChestText$ = "Coins, shard dust and a few finds, with your share of the take.";
 		'RewardPotion = 60012;	// Large Health Potion
 		'FirstGift = 616;	// Old Card Album
@@ -193,10 +192,10 @@ function	script	F_VenSetup	{
 		'Name$ = "the Tournament of Champions";
 		'Tier = 5;
 		'Daily$ = "V5Tourney";
-		'ExitMap$ = "guild_hall";
-		'ExitX = 248;
-		'ExitY = 49;
-		'Home$ = "the Guild Hall";
+		'ExitMap$ = "market";
+		'ExitX = 140;
+		'ExitY = 98;
+		'Home$ = "the Market Square";
 		'GuideShort$ = "Liesl";
 		'Chest$ = "Purse Chest#205";
 		setarray 'Stages$, "F_TourRun";
@@ -235,8 +234,7 @@ function	script	F_VenSetup	{
 		// The secret: the Masked Challenger in the north stands ('MaskedId), who fights with every class's
 		// signature in turn.
 		'MaskedId = 31462;
-		'BossId = 'MaskedId;	// for the Guild Hall's statue (F_VenRecord)
-		'Done$ = "And that's the tournament! Take your purse from the chest. It'll send you back to the Guild Hall.";
+		'Done$ = "And that's the tournament! Take your purse from the chest. It'll send you back to the Market Square.";
 		'ChestText$ = "Coins, shard dust and a few finds, with the purse you won.";
 		'RewardPotion = 60012;	// Large Health Potion
 		'FirstGift = 616;	// Old Card Album
@@ -577,14 +575,12 @@ function	script	F_VenRecord	{
 	callfunc "F_LegacyAddXP", 300 * .@new, "Venture stars";
 	if (.@got < 31)
 		return;
-	// The statue (F_TrophyHave) and the costume (the Hatter's L_Venture) go by the stars themselves.
+	// The costume (the Hatter's L_Venture) goes by the stars themselves.
 	.@title$ = callfunc("F_VenTitle", 'Venture);
 	announce strcharinfo(0) + " has earned all five stars in " + 'Name$ + " and the title " + .@title$ + "!", bc_all,
 		0x66CCFF;
-	mes "^0000FFMastered:^000000 the title " + .@title$ + ", the " + getmonsterinfo('BossId, MOB_NAME) + "'s statue in "
-		+ "the Guild Hall (" + callfunc("F_TrophyText", 'BossId) + ") and a "
+	mes "^0000FFMastered:^000000 the title " + .@title$ + " and a "
 		+ getitemname(getelementofarray(getvariableofnpc(.VenCostume, "Hatter#camp"), 'Venture)) + " from any Hatter.";
-	recalculatestat;
 	return;
 }
 
@@ -662,8 +658,8 @@ function	script	F_VenStars	{
 	if (.@got == 31)
 		mes "^0000FFMastered:^000000 you hold the title " + callfunc("F_VenTitle", getarg(0)) + ".";
 	else
-		mes "^777777All five give the title " + callfunc("F_VenTitle", getarg(0)) + ", the boss's statue in the Guild "
-			+ "Hall and a costume from the Hatter.^000000";
+		mes "^777777All five give the title " + callfunc("F_VenTitle", getarg(0)) + " and a costume "
+			+ "from the Hatter.^000000";
 	return;
 }
 
@@ -1836,7 +1832,7 @@ OnInstanceInit:
 
 // The Hoard Seeker, beside the Labyrinth Warden, sends a character who could open Waystones into the Dragon's Hoard, at
 // a Waystone tier up to one past the account's best, or back into the party's run while it's going.
-guild_hall,250,51,4	script	Hoard Seeker	4_M_SAGE_A,{
+market,141,104,4	script	Hoard Seeker	4_M_SAGE_A,{
 	mes "[Hoard Seeker]";
 	if (!callfunc("F_VenEmpReady")) {
 		mes "Under Nidhoggur's nest lies the richest hoard in the world, and the dragon that sleeps on it is far " +
@@ -2253,7 +2249,7 @@ tou_ring	mapflag	nobranch
 
 // The Tournament Herald, beside the Hoard Seeker, sends a character who could open Waystones into the Tournament of
 // Champions, at a Waystone tier up to one past the account's best, or back into the party's run while it's going.
-guild_hall,247,51,4	script	Tournament Herald	4_M_KNIGHT_SILVER,{
+market,142,101,3	script	Tournament Herald	4_M_KNIGHT_SILVER,{
 	mes "[Tournament Herald]";
 	if (!callfunc("F_VenEmpReady")) {
 		mes "The Tournament of Champions is for the best fighters alive, and its champions are stronger than " +

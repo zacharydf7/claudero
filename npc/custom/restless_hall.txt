@@ -945,7 +945,7 @@ OnInit:
 
 //===== The Third Bench ======================================
 // Five who fight like the party they were. The map's boss (31655) waits hidden while they do, and dies when the last of
-// them falls, by the hands of everybody who brought one down: its tomb, trophy, EXP and drops are the fight's.
+// them falls, by the hands of everybody who brought one down: its tomb, EXP and drops are the fight's.
 // Only one can fall in any .FallsEvery seconds: until then their hits stop at 1 HP, and after that the weakest one's
 // don't. .Gid, .Hp and .Fell are in the order of .Mob: Torsten, Hallbera, Ulfar, Solveig and Skorri.
 -	script	ThirdBench	-1,{

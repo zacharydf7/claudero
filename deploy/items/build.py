@@ -1,7 +1,6 @@
 """Writes portal/src/items.json for the item pages of the portal's database: for each item, what in the game asks for
 it ("Used for") and where it comes from besides the monsters' drop lists ("Obtained from"). It reads:
 - portal/src/acts.json and events.json (deploy/acts/build.py): the items fetch quests take;
-- portal/src/hall.json (deploy/hall/build.py): the Guild Hall's materials and their Supplies;
 - portal/src/relics.json (deploy/relics/build.py): the relic exchange;
 - portal/src/adventures.json and database.json: the Ventures' names, map names and shop prices;
 - the scripts npc/scripts_custom.conf loads: quest rewards (the bounties and wave events too), the Hatter, the Artisan's
@@ -9,7 +8,7 @@ it ("Used for") and where it comes from besides the monsters' drop lists ("Obtai
   Soulfall's Ferryman, Map Stars' keys and chests, the Star Atlas's Waystone work, @magnify, the NPC shops and
   loot.txt's extra monster loot;
 - db/import/item_cash.yml: the Cash Shop.
-Random rewards (what chests, Ventures, delves, expeditions and boxes hold, and quests' random uniques and gear) aren't
+Random rewards (what chests, Ventures, delves and boxes hold, and quests' random uniques and gear) aren't
 lists of items, so they're left out.
 
 Each entry is a row: `how` (the NPC or system), `where`, and as it applies `name` (a quest, set or job), `item` (the
@@ -255,16 +254,6 @@ def christmas(tables):
         tables.trade('Workshop Elf', LUTIE, pairs(mats), item, amount=amount, zeny=zeny)
 
 
-def hall(tables, data):
-    storehouse = len(data['names']) - 1
-    for item, building, worth in data['materials']:
-        note = f'worth {worth} {"Supply" if worth == 1 else "Supplies"} each'
-        if building != storehouse:
-            note += ', or half that at the Storehouse'
-        tables.uses[item].append(row('Guild Hall', 'Quartermaster, Guild Hall', name=data['names'][building],
-                                     note=note))
-
-
 def catalysts():
     """The catalysts' items, by race and then by element (the Artificer's OnInit in crafting.txt)."""
     artificer = bodies('crafting.txt')['Artificer#camp']
@@ -335,7 +324,7 @@ def artisan(tables):
 def armory(tables):
     body = bodies('armory.txt')
     armory_npc = next(text for text in body.values() if 'callsub S_Trial' in text)
-    where = 'Every camp and the Guild Hall'
+    where = 'Every camp and the Market Square'
     trials = re.findall(r'callsub S_Trial, "([^"]+)", \d+, \d+, \d+, [^,]+, [^,]+, (\d+), (\d+),', armory_npc)
     for name, item, amount in trials:
         if int(item):
@@ -471,7 +460,7 @@ def stars(tables):
     text = (CUSTOM / 'stars.txt').read_text(encoding='utf-8')
     keys, levels, odds = (array(text, name)[1:] for name in ('$@StarKey', '$@StarKeyLevel', '$@StarKeyChance'))
     elite = int(re.search(r'\$@StarEliteKey = (\d+);', text)[1])
-    atlas = 'Star Atlas, Guild Hall'
+    atlas = 'Star Atlas, Market Square'
     for tier, (key, level, chance) in enumerate(zip(keys, levels, odds)):
         tables.uses[key].append(row('Treasure Chest', 'Maps with Map Stars', name="opening a chest that takes it",
                                     amount=1))
@@ -625,7 +614,6 @@ def render():
     hatter(tables, ventures)
     christmas(tables)
     relics(tables, load('relics.json'))
-    hall(tables, load('hall.json'))
     artisan(tables)
     armory(tables)
     meals(tables)

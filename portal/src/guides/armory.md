@@ -6,7 +6,7 @@ stronger.
 
 ## Where it is
 
-The Armory stands beside the Tool Dealer in every act's camp, and there's one in the Guild Hall. All of them sell the
+The Armory stands beside the Tool Dealer in every act's camp, and there's one in the Market Square. All of them sell the
 same stock. Your Marksman rank, Marksman XP and finished trials are shared by every character on your account.
 
 ## Marksman ranks

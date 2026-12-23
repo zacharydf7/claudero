@@ -218,7 +218,6 @@ export function holdingPlaces(holdings: ItemHolding[]) {
   const places = holdings.map((h) => {
     const amount = count(h.amount);
     if (h.place === "storage") return html`${amount} in Kafra storage`;
-    if (h.place === "tab") return html`${amount} in Storehouse tab ${h.tab}`;
     if (h.place === "locker") {
       return h.locker ? html`${amount} in your locker "${h.locker}"` : html`${amount} in the Gear Locker`;
     }
@@ -411,7 +410,7 @@ function yourHunting(db: Database, monster: DbMonster, you: MonsterYou) {
       <p class="muted">Item Find and streaks are as of ${name}'s last save. Not counted: Bubble Gum,
         the Haunted Woods' Witching Hour and an elite's higher drop rates. Bonuses can't raise a chance past
         ${you.dropCap / 100}%, unless the drop's listed chance is already higher. Item Find from Legacy, the card album,
-        the Storehouse, mastery and collections isn't in the list above: it raises only the uniques this monster
+        mastery and collections isn't in the list above: it raises only the uniques this monster
         drops (their chances on this page include it) and the extra loot every kill rolls.</p>`
       : html`<p class="muted">Make a character in the game to see your chances here.</p>`}
   </div>`;

@@ -8,7 +8,7 @@
 //= every level at once. Past that a failure takes one level off, never below +4, unless the player chose to use a
 //= Warding Seal: then the seal is used up and the item keeps its level (PROGRESSION.md, Refining). Nothing breaks.
 //= Each failure raises the chance of the item's next try by .Pity until one works; `refine_fail` counts them by the
-//= item's unique ID, for the website too. The Guild Hall's refine bonus (@HallRefine, hall.txt) adds to the chance.
+//= item's unique ID, for the website too.
 //= Stones and seals drop from monsters (loot.txt), and the Refiner trades Shard Dust for both and buys them back for
 //= half their price in dust. It also counts and takes them from Kafra storage, after the inventory (F_Have and F_Take,
 //= fetch.txt).
@@ -144,7 +144,7 @@ function	script	F_SetRefineFails	{
 // F_RefineOdds(<level aimed at>, "<unique ID>"{, <bonus>}): the try's chance in percent for the attached player.
 function	script	F_RefineOdds	{
 	// A scalar for min(), which would read the rest of an array given an element.
-	.@odds = getelementofarray(getvariableofnpc(.Chance, "Refiner#camp"), getarg(0)) + @HallRefine + getarg(2, 0)
+	.@odds = getelementofarray(getvariableofnpc(.Chance, "Refiner#camp"), getarg(0)) + getarg(2, 0)
 		+ getvariableofnpc(.Pity, "Refiner#camp") * callfunc("F_RefineFails", getarg(1));
 	return min(100, .@odds);
 }
@@ -555,8 +555,7 @@ L_Help:
 	for (.@l = .Safe + 1; .@l <= .Max; .@l++)
 		.@chances$ += (.@l > .Safe + 1 ? ", " : "") + "+" + .@l + " " + .Chance[.@l] + "%";
 	mes .@chances$ + ".";
-	mes "Your Guild Hall's refine bonus adds to every one, and so does each failure in a row, " + .Pity + "% at a time,";
-	mes "until a try works.";
+	mes "Each failure in a row adds " + .Pity + "% to the item's next try, until one works.";
 	next;
 	mes .@npc$;
 	mes "Nothing ever breaks. A failure takes one level off, but never below +" + .Safe + ". With a Warding Seal the item";

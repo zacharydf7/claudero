@@ -13,7 +13,6 @@ import { loadEvents } from "./events.ts";
 import { loadObtainable } from "./obtainable.ts";
 import { loadBonuses } from "./bonuses.ts";
 import { loadCrafting } from "./crafting.ts";
-import { loadHall } from "./hall.ts";
 import { loadJournal } from "./journal.ts";
 import { loadLooks } from "./looks.ts";
 import { loadAtlas } from "./atlas.ts";
@@ -53,7 +52,6 @@ const app = createApp({
   adventures: loadAdventures(),
   paragon: loadParagon(),
   journal: loadJournal(),
-  hall: loadHall(),
   acts: loadActs(),
   events: loadEvents(),
   obtainable: loadObtainable(),

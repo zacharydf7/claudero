@@ -359,7 +359,7 @@ export type RefineCost = { stones: number[]; seals: number };
 /**
  * What PACE.trials items cost to take from one refine level to another, each tried as F_RefineTry (refiner.txt) does:
  * a failure takes a level off unless a seal holds it (from PACE.sealFrom on), and each one in a row raises the next
- * try's chance. No Guild Hall bonus.
+ * try's chance.
  */
 export function refineCosts(game: Game, from: number, to: number): RefineCost[] {
   const refiner = game.data.loot.refiner as Record<string, number> & Record<string, number[]>;

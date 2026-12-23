@@ -16,12 +16,12 @@ There are eight Ventures. Five belong to the acts, and their entrances stand in 
 You can run an act's Venture once you reach the lowest level in its range and your account has found a waypoint
 further into the act. The entrance tells you which waypoint.
 
-The other three are endgame Ventures, entered from the Guild Hall: the Labyrinth, the Dragon's Hoard and the
+The other three are endgame Ventures, entered from the Market Square: the Labyrinth, the Dragon's Hoard and the
 Tournament of Champions. They're for characters at Ascendancy who can open Waystones (see the
 [Waystones guide](/guide/waystones)).
 
-The Adventure Boards beside each camp's Hall Porter and in the Guild Hall list every Venture, what it's like and what
-opens it, and can mark its entrance on your minimap. `@adventure` lists the ones you can run now, and the site's
+The Adventure Boards beside each camp's Market Porter and in the Market Square list every Venture, what it's like and
+what opens it, and can mark its entrance on your minimap. `@adventure` lists the ones you can run now, and the site's
 [Adventures](/adventures) page shows them all in full.
 
 ## A run
@@ -64,5 +64,5 @@ Each Venture has five stars, earned once per account, each worth 300 Legacy XP:
 - Completing its challenge.
 
 Everyone who takes a share of the chest gets the stars that run earned. Earning all five makes you the Venture's
-master, and the whole server hears about it. You get its title, its boss's statue in the Guild Hall's trophy room, and
+master, and the whole server hears about it. You get its title and
 its costume at the Hatter.

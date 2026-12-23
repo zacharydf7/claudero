@@ -110,7 +110,7 @@ mostly plain gear; see the [Loot guide](/guide/loot).
 
 ## Other things Marks buy
 
-The Star Atlas in the Guild Hall sells plain Waystones for 10 Marks per tier; see the
+The Star Atlas in the Market Square sells plain Waystones for 10 Marks per tier; see the
 [Waystones guide](/guide/waystones).
 
 The Album Keeper sells card albums (see the [Album guide](/guide/album)), and a storage locker costs 250 Marks on the

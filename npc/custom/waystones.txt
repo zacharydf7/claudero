@@ -1,5 +1,5 @@
 //===== Waystones ============================================
-//= The endgame's first mode (ENDGAME.md, section 7): the Star Atlas in the Guild Hall (stars.txt) opens a run from a
+//= The endgame's first mode (ENDGAME.md, section 7): the Star Atlas in the Market Square (stars.txt) opens a run from a
 //= Waystone on one of twelve maps (waystone_maps.txt, written by deploy/waystones.py), for a character who has reached
 //= Paragon (paragon.txt) and has beaten Act 5, or whose account has opened the Atlas's Waystones before (#WayOpen).
 //= The runs use the act instances' framework (instances.txt). The Rift objective (F_DeepRift) is here, and the act
@@ -212,10 +212,10 @@ function	script	F_WaySetup	{
 	'Way = getarg(0);
 	'Tier = 5;	// Act 5's chest; F_WayChest adds the tier's rewards
 	'Daily$ = "Way";
-	'ExitMap$ = "guild_hall";
-	'ExitX = 247;
-	'ExitY = 46;
-	'Home$ = "the Guild Hall";
+	'ExitMap$ = "market";
+	'ExitX = 135;
+	'ExitY = 101;
+	'Home$ = "the Market Square";
 	setarray 'ObjPool$, "F_DeepHold", "F_DeepRelics", "F_DeepBraziers", "F_DeepBoss", "F_DeepRift";
 	'RelicCount = 5;
 	'GuideShort$ = "the Waykeeper";
@@ -232,7 +232,7 @@ function	script	F_WaySetup	{
 		"Four beacons hold this memory in place.", "", "This memory is tearing open.";
 	callfunc "F_WayBossText";
 	'Wrong$ = "stirs the memory";
-	'Done$ = "Well done. Take your share from the chest where you won, and it'll send you back to the Guild Hall.";
+	'Done$ = "Well done. Take your share from the chest where you won, and it'll send you back to the Market Square.";
 	'WardText$ = "Starlight pulses in the ward. Keep the monsters off it.";
 	'RelicNoun$ = "star shard";
 	'RelicText$ = "A shard of starlight, caught in the ground.";

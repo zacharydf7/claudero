@@ -1,17 +1,16 @@
 import { html, raw } from "hono/html";
 import { albumBonuses, SIZES } from "./album.ts";
 import {
-  bestiaryBonus, bonusText, bonusTotals, boonRewards, collectionBonuses, hallBonuses, LEGACY_LAST, legacyBonuses,
-  legacyNeed, legacyNext, marksmanBonuses, marksmanRank, masteryBonuses, masteryLines, paragonBonuses, signed,
-  trainingBonuses, trophyBonus, trophyRaces, type BonusData, type BonusSource, type CollectionCounts,
+  bestiaryBonus, bonusText, bonusTotals, boonRewards, collectionBonuses, LEGACY_LAST, legacyBonuses, legacyNeed,
+  legacyNext, marksmanBonuses, marksmanRank, masteryBonuses, masteryLines, paragonBonuses, signed,
+  trainingBonuses, type BonusData, type BonusSource, type CollectionCounts,
 } from "./bonuses.ts";
-import { bonusesAt, levelText, MAX_LEVEL, type HallData } from "./hall.ts";
 import {
   bestiaryTier, devotedCounts, mapStars, streakBonus, streakLeft, type JournalData, type JournalRecord,
 } from "./journal.ts";
 import { JOURNAL_STYLE, meter, REGION_NAMES } from "./journalViews.ts";
 import { type ParagonData, topLevel } from "./paragon.ts";
-import type { AccountCharacter, HallRecord, OwnParagonCharacter, Streak } from "./store.ts";
+import type { AccountCharacter, OwnParagonCharacter, Streak } from "./store.ts";
 import { count, REACHING_PARAGON } from "./views.ts";
 
 const STYLE = `
@@ -34,9 +33,6 @@ export interface BonusesView {
   mastery: number[];
   /** #Honor: each Honor earned, by ID. */
   honors: number[];
-  hall: HallRecord;
-  /** Whether the account has each of the Guild Hall's trophies. */
-  trophies: boolean[];
   /** The account's bestiary and Map Stars, and its characters' hunting streaks as of their last saves. */
   journal: JournalRecord;
   streaks: Streak[];
@@ -57,11 +53,10 @@ export interface BonusesView {
 }
 
 /** The sources the totals add up: the account's systems, then the character's own, named for the character. */
-function sources(data: BonusData, paragon: ParagonData, hall: HallData, view: BonusesView): BonusSource[] {
+function sources(data: BonusData, paragon: ParagonData, view: BonusesView): BonusSource[] {
   const found: BonusSource[] = [
     { name: "Legacy", texts: legacyBonuses(data, view.legacy.level) },
     { name: "Class Mastery", texts: masteryBonuses(data, view.mastery) },
-    { name: "Guild Hall", texts: hallBonuses(hall, view.hall.levels, view.trophies) },
     { name: "Bestiary", texts: [bestiaryBonus(view.journal.mastered)] },
     { name: "Collections", texts: collectionBonuses(view.collections) },
     { name: "Marksman (ranged weapons)", texts: marksmanBonuses(marksmanRank(data, view.marksmanXp)) },
@@ -81,8 +76,8 @@ function sources(data: BonusData, paragon: ParagonData, hall: HallData, view: Bo
 }
 
 /** Each bonus summed over every source, with where it comes from. */
-function totalsCard(data: BonusData, paragon: ParagonData, hall: HallData, view: BonusesView) {
-  const totals = bonusTotals(sources(data, paragon, hall, view));
+function totalsCard(data: BonusData, paragon: ParagonData, view: BonusesView) {
+  const totals = bonusTotals(sources(data, paragon, view));
   return html`<section class="card" id="totals"><h2>Totals</h2>
     <p class="muted">What your progress adds on top of gear and cards, as the game last saved it.
       ${view.character ? `Sources named for ${view.character.name} count only for `
@@ -159,27 +154,6 @@ function paragonCard(paragon: ParagonData, view: BonusesView) {
     <div class="muted">${spent} of ${most} points spent, ${Math.max(0, level - spent)} to spend.</div>
     ${bonuses.length ? html`<ul>${bonuses.map((text) => html`<li>${text}</li>`)}</ul>` : ""}
     <p><a href="/ascendancy">Spend points on the Ascendancy page</a></p>
-  </section>`;
-}
-
-/** The Guild Hall: each building's level, bonuses so far and next level, and the trophy room. */
-function hallCard(hall: HallData, record: HallRecord, have: boolean[]) {
-  const trophies = have.filter(Boolean).length;
-  const nextStep = (trophyBonus(hall, trophies) + 1) * hall.trophyStep;
-  const races = trophyRaces(hall, have);
-  return html`<section class="card"><h3>Guild Hall</h3>
-    <ul>${hall.names.map((name, b) => {
-      const level = record.levels[b];
-      const sofar = bonusesAt(hall, b, level);
-      return html`<li${level ? "" : raw(' class="left"')}><strong>${name}</strong>, level ${level} of
-        ${MAX_LEVEL}${sofar.length ? `: ${sofar.join(", ")}` : ""}${level < MAX_LEVEL
-          ? `. Next: ${levelText(hall, b, level + 1)}` : ""}</li>`;
-    })}
-      <li><strong>Trophies</strong>, ${trophies} of ${hall.trophies.length}: damage against bosses
-        +${trophyBonus(hall, trophies)}%${nextStep <= hall.trophies.length ? `, +1% more at ${nextStep}` : ""}. Each
-        trophy also adds damage against its boss's race, +2% for an MVP and +1% for any other boss${races.length
-          ? `: ${races.map(({ race, pct }) => `${race} +${pct}%`).join(", ")}` : ""}</li></ul>
-    <p><a href="/hall">Donate on the Guild Hall page</a></p>
   </section>`;
 }
 
@@ -369,8 +343,7 @@ function placesSection(journal: JournalData, view: BonusesView) {
 }
 
 /** The Bonuses page: a character picker, the totals and a card for each system. */
-export function bonusesPage(data: BonusData, paragon: ParagonData, hall: HallData, journal: JournalData,
-  view: BonusesView) {
+export function bonusesPage(data: BonusData, paragon: ParagonData, journal: JournalData, view: BonusesView) {
   return html`<style>${raw(JOURNAL_STYLE)}${raw(STYLE)}</style>
     <section class="card">
       <p>Most of these bonuses are for the whole account. Quest rewards, full training and the Ascendancy board are
@@ -380,10 +353,10 @@ export function bonusesPage(data: BonusData, paragon: ParagonData, hall: HallDat
         html`<a href="/bonuses?char=${ch.charId}"${ch.charId === view.character?.charId
           ? raw(' class="here" aria-current="page"') : ""}>${ch.name}</a>`)}</nav>` : ""}
     </section>
-    ${totalsCard(data, paragon, hall, view)}
+    ${totalsCard(data, paragon, view)}
     <div class="bonus-grid">${legacyCard(data, view.legacy)}${masteryCard(data, view.mastery)}
-      ${honorsCard(data, view)}${paragonCard(paragon, view)}${hallCard(hall, view.hall, view.trophies)}
-      ${collectionsCard(data, view.collections)}${marksmanCard(data, view.marksmanXp)}${questsCard(data, view)}
-      ${trainingCard(data, view)}${albumCard(data, view)}</div>
+      ${honorsCard(data, view)}${paragonCard(paragon, view)}${collectionsCard(data, view.collections)}
+      ${marksmanCard(data, view.marksmanXp)}${questsCard(data, view)}${trainingCard(data, view)}
+      ${albumCard(data, view)}</div>
     ${placesSection(journal, view)}`;
 }

@@ -264,8 +264,8 @@ Refining is a second way to improve gear, and a sink for zeny and materials late
   one level off, never below +4; nothing ever breaks. A Warding Seal, mostly from elites and bosses, keeps the level.
   Each failure in a row on an item adds 5% to its next try. The pace simulation sets the numbers past +10: one item
   takes about 10 hours in a third-class band from +10 to +15, and 30 more to +20.
-- The Guild Hall's refine bonus adds to the chance. Stones drop from monsters, and the Artisan and the Refiners trade
-  Shard Dust for them. Once a character has outgrown a third-class area, its stones also cost 12 Marks each.
+- Stones drop from monsters, and the Artisan and the Refiners trade Shard Dust for them. Once a character has outgrown
+  a third-class area, its stones also cost 12 Marks each.
 - The item tooltip always shows base values, so the Artisan, the Refiners and @refined list the gear's refined bonuses.
 
 ## Re-forging
@@ -315,13 +315,13 @@ cards keep their official 10 zeny.
 
 Power (npc/custom/power.txt, #45, reworked for #69) is one number for how ready a character is, on the same scale as the
 areas. It comes from the damage a second a character deals to a typical monster of their level and the damage they can
-take from it, from their permanent stats: gear, cards, passive skills and lasting bonuses (the album, legacy, the Guild
-Hall), but no buffs or meals. Hit and dodge chances, DEF, VIT DEF, crits and perfect dodge all count, and a caster's
-damage goes through the monster's MDEF. However high FLEE is, at least 30% of monsters' swings count as landing, since
-they crowd in. Three rough factors, to be tuned against players' reports, stand in for what stats can't show: how much
-skills raise damage, a caster's damage per MATK, and how far potions and healing stretch a character's HP. Attack and
-defense each get a power of their own: 20 times the level of the typical act area the character could match if their
-other side were just as strong. Power is the average of the two.
+take from it, from their permanent stats: gear, cards, passive skills and lasting bonuses (the album and legacy), but no
+buffs or meals. Hit and dodge chances, DEF, VIT DEF, crits and perfect dodge all count, and a caster's damage goes
+through the monster's MDEF. However high FLEE is, at least 30% of monsters' swings count as landing, since they crowd
+in. Three rough factors, to be tuned against players' reports, stand in for what stats can't show: how much skills raise
+damage, a caster's damage per MATK, and how far potions and healing stretch a character's HP. Attack and defense each
+get a power of their own: 20 times the level of the typical act area the character could match if their other side were
+just as strong. Power is the average of the two.
 
 - An area's recommended power (deploy/power/areas.py writes npc/custom/area_power.txt) comes from its monsters. It
   takes an attack, the damage a second needed to kill one in 10 seconds, and a defense, the damage a character must be
@@ -372,8 +372,8 @@ to the next, so a new player always knows where to go and never has to look up a
   Baby change take them with the rest, and they come back with the second class (or an expanded Baby class such as
   Baby Taekwon).
 - Fetch quests, recipe NPCs and a few trades count the items in Kafra storage and bought lockers too, so players don't
-  have to carry materials around: the side quests, the Hatter, the Camp Cook, the Woods Hermit, the expedition recruits
-  and Santa's Workshop Elf, the maps' treasure chests (#186), the trades of the Woods Hermit, Santa and the Star Atlas,
+  have to carry materials around: the side quests, the Hatter, the Camp Cook, the Woods Hermit and
+  Santa's Workshop Elf, the maps' treasure chests (#186), the trades of the Woods Hermit, Santa and the Star Atlas,
   the Shard Dust trades at the Artisan and the Refiners, the Artisan's Shard Exchange and trade of shards for Marks, and
   the Tempering Stones and Warding Seals that refining uses. What the inventory and storage can't cover comes from the
   lockers (plain copies only: not refined, carded, broken or with random options), then the rest from the inventory and
@@ -393,27 +393,29 @@ to the next, so a new player always knows where to go and never has to look up a
   then Kafra storage, and with the character's opt-in setting buys what's still short from the server's own shops
   ($@RestockShop$ in stash.txt) and, for the ammo the account has unlocked, the Armory (#239). Players set the list in
   game from what they carry, or item by item on their character's portal page (npc/custom/stash.txt).
-- The Market Square (#153; `market`, a clone of Mora, reached from each camp's Hall Porter or @market) holds the shops
-  no camp has (npc/custom/market.txt). Its eight NPC stalls, which looked like players' shops and sold a changing stock
-  of monster drops, are gone (#240). Its Alchemy Supplier sells what alchemists and homunculus owners need, apart from
-  the camps' Tool Dealers: the herbs, priced so a brewed Yellow, White or Blue Potion costs about a third of the
-  server's own potion it outheals, the bottles, Medicine Bowls and creation guides Prepare Potion takes, Stems and
-  Poison Spores for Alcohol, the Geneticist's books and supplies, the Embryo, Stones of Sage and the food of every
-  homunculus. Red, Yellow, White and Blue Potions sell to NPCs for less than their ingredients cost there, so brewing
-  them to sell makes no zeny. Its Herb Pouch (1,500 zeny) gives each kill by its user's party an 8% chance of an herb
-  for the monster's level, for an hour. Its Catalyst Supplier sells what the classes' skills use up or need on hand that
-  the official towns' shops sell (cannonballs, Magic Gear Fuel and Mado Gear parts, Special Alloy Traps, paints, the
-  ninja and Rebellion catalysts and more), plus the elemental points, the Warlock's spell books, the fourth classes'
-  catalysts and the others nothing on our maps drops. Its Homunculus Researcher grows a Geneticist's evolved homunculus
-  at level 99 into the Homunculus S they pick for 50,000 zeny, or a random one for free, as the official quest does.
-  Players sell their own items there through the Consignment Clerk (npc/custom/consign.txt): any class, up to 10
-  listings per character, each on sale for 7 days for a fee of 2% of its price, whether the seller is online or not.
-  Twelve stalls go to the sellers with something on sale, first come first served, each taking on its seller's name,
-  looks and chosen sign; the clerk and the portal's Market page show every seller. A sale's zeny goes straight to the
-  selling character if it's online and otherwise waits at the clerk, as do listings that run out or are taken back.
-  Prices can be lowered and listings taken back at the clerk or on the character's portal page, but raising a price
-  costs 2% of the raise and happens only at the clerk. Equipped, favorite, broken, bound, rental and untradable items
-  and pet eggs can't be listed.
+- The Market Square (#153; `market`, a clone of Mora, reached from each camp's Market Porter or @market) holds the shops
+  no camp has (npc/custom/market.txt). The endgame's NPCs stand on its north side: the Star Atlas, the Labyrinth Warden,
+  the Hoard Seeker and the Tournament Herald, whose runs all lead back out to it. They stood in the Guild Hall until it
+  and its Expeditions were removed (#241); accounts keep the variables both used. Its eight NPC stalls, which looked
+  like players' shops and sold a changing stock of monster drops, are gone (#240). Its Alchemy Supplier sells what
+  alchemists and homunculus owners need, apart from the camps' Tool Dealers: the herbs, priced so a brewed Yellow, White
+  or Blue Potion costs about a third of the server's own potion it outheals, the bottles, Medicine Bowls and creation
+  guides Prepare Potion takes, Stems and Poison Spores for Alcohol, the Geneticist's books and supplies, the Embryo,
+  Stones of Sage and the food of every homunculus. Red, Yellow, White and Blue Potions sell to NPCs for less than their
+  ingredients cost there, so brewing them to sell makes no zeny. Its Herb Pouch (1,500 zeny) gives each kill by its
+  user's party an 8% chance of an herb for the monster's level, for an hour. Its Catalyst Supplier sells what the
+  classes' skills use up or need on hand that the official towns' shops sell (cannonballs, Magic Gear Fuel and Mado Gear
+  parts, Special Alloy Traps, paints, the ninja and Rebellion catalysts and more), plus the elemental points, the
+  Warlock's spell books, the fourth classes' catalysts and the others nothing on our maps drops. Its Homunculus
+  Researcher grows a Geneticist's evolved homunculus at level 99 into the Homunculus S they pick for 50,000 zeny, or a
+  random one for free, as the official quest does. Players sell their own items there through the Consignment Clerk
+  (npc/custom/consign.txt): any class, up to 10 listings per character, each on sale for 7 days for a fee of 2% of its
+  price, whether the seller is online or not. Twelve stalls go to the sellers with something on sale, first come first
+  served, each taking on its seller's name, looks and chosen sign; the clerk and the portal's Market page show every
+  seller. A sale's zeny goes straight to the selling character if it's online and otherwise waits at the clerk, as do
+  listings that run out or are taken back. Prices can be lowered and listings taken back at the clerk or on the
+  character's portal page, but raising a price costs 2% of the raise and happens only at the clerk. Equipped, favorite,
+  broken, bound, rental and untradable items and pet eggs can't be listed.
 - Act 1 takes a character from level 1 to about 30 in two or three hours. It starts in Hunter's Rest, a camp with
   the Kafra, Healer, Job Master, shops and the Artisan, who does every gear job, in small groups around its fire, and
   leads out through Greenwood Road, Spore Hollow, Wolfrun Hills and the Haunted Woods into the Moonlit Hollows.
@@ -439,8 +441,8 @@ to the next, so a new player always knows where to go and never has to look up a
   second First Step, or at level 12, and signposts give tips. Three Highwaymen (Roadside Cutpurses) ambush each player
   every 20 to 30 minutes, and steal a few zeny that beating them gives back with a bonus. Every 4 to 7 minutes a player
   gets a friendly moment instead: travelers, a signpost's tip, or rarely a rainbow with 5% more drops. The Wishing
-  Flower, out in the quiet east, gives 2% more EXP for 5 minutes for 10 zeny, once an hour. The first card, chest, star and Guild Hall gift on an account each
-  explain themselves once.
+  Flower, out in the quiet east, gives 2% more EXP for 5 minutes for 10 zeny, once an hour. The first card, chest and
+  star on an account each explain themselves once.
 - Fallowfield Farms (levels 2 to 9), off the road's west side, is a lakeside farm having a bad season, with moles coming
   up underfoot and thieves carrying off the harvest (#209, npc/custom/fallowfield.txt). Clover Grubs and Burrow Moles
   roam all of it, and the rest keep to their own part: Thornback Beetles, which roll into a ball before they stun, in
@@ -582,29 +584,29 @@ to the next, so a new player always knows where to go and never has to look up a
   patch by the east entrance, Weeping Maidens the pond's shore, Wailing Banshees the graveyard in the southeast, and
   Lantern Ghosts, which teleport away when hit, and Night Mares the deep woods in the middle. A few Withered Willows
   stand around the woodcutter's cabin for his quest. The other dead trees, the Grave Spores and the Forest Wraiths moved
-  to the Hangman's Grove, and come back for the Witching Hour. Its spirits drop Ectoplasm for the Alchemy Lab, and each
-  of its monsters has a card of its own. Two bosses haunt it (npc/custom/haunted_woods.txt), the Headless Horseman every
-  30 to 45 minutes and the Hollow King, an MVP, every 30 to 45 too. The Horseman rides a loop through the woods, and
-  the King holds the clearing at its heart. At 60% HP the King blinds those near him and raises a Hanging Tree and three
-  Wisps; under 25% he flickers around the clearing and calls the Horseman to his side. The Horseman drops the Horseman's
-  Lantern, and the King the Hollow King's Crown, a card and Hollow Crown Shards. The woods' monsters also drop five
-  materials, five uniques found only there and consumables: Witchlight Candles against Blind, Hollow Tonics against
-  Curse, Spirit Wards against Shadow and Ghost damage, Grave Dust that reveals hidden monsters, and Pumpkin Pies. The
-  Woods Hermit by the west entrance makes four more uniques from the materials and the King's shards, and sells the
-  candles, tonics and wards. Arrow Crafting turns Cursed Bark and the five materials into arrows. Every few minutes the
-  woods scares whoever is in it: whispers, a ghost that's gone in a blink, a lost girl who turns into a Weeping Maiden,
-  footsteps, a chest that bites, or a candle path that sometimes ends at a cache. At midnight and at a random time every
-  3 to 4 hours, the 20-minute Witching Hour darkens the woods and changes its music, doubles its Ghost and Undead
-  monsters and sends a procession of Mourning Spirits along the Horseman's loop; the last spirit to fall leaves a Spirit
-  Chest. During it, monsters give 25% more base EXP and drop items 25% more often, and every 50 kills earn a token that
-  the hermit trades for a Silver Chest Key or a costume Witch's Hat. Graves, a broken wagon and the old chapel's ruins
-  in the King's clearing dress the map. Six side quests (#201) end some of the woods' ghost stories: the Weeping Mother
-  by the chapel wants her child's keepsakes from the Weeping Maidens (and the lost girl stops appearing to that
-  account), a woodcutter's ghost wants his axe back and the willows cleared from his cabin, the hermit asks players to
-  follow five candle paths to their end (the Lantern of the Lost then costs half), a ghost-hunter at the south entrance
-  wants five Lantern Ghosts and a Possessed elite beaten after all its Wisps, a stablehand at the north entrance wants
-  the Horseman beaten during a Witching Hour (the Rider's Spur is faster in the woods only), and a farmer at the east
-  entrance wants 15 gourds back from the Pumpkin Wraiths and Jack-o'-Lurkers.
+  to the Hangman's Grove, and come back for the Witching Hour. Its spirits drop Ectoplasm, and each of its monsters has
+  a card of its own. Two bosses haunt it (npc/custom/haunted_woods.txt), the Headless Horseman every 30 to 45 minutes
+  and the Hollow King, an MVP, every 30 to 45 too. The Horseman rides a loop through the woods, and the King holds the
+  clearing at its heart. At 60% HP the King blinds those near him and raises a Hanging Tree and three Wisps; under 25%
+  he flickers around the clearing and calls the Horseman to his side. The Horseman drops the Horseman's Lantern, and the
+  King the Hollow King's Crown, a card and Hollow Crown Shards. The woods' monsters also drop five materials, five
+  uniques found only there and consumables: Witchlight Candles against Blind, Hollow Tonics against Curse, Spirit Wards
+  against Shadow and Ghost damage, Grave Dust that reveals hidden monsters, and Pumpkin Pies. The Woods Hermit by the
+  west entrance makes four more uniques from the materials and the King's shards, and sells the candles, tonics and
+  wards. Arrow Crafting turns Cursed Bark and the five materials into arrows. Every few minutes the woods scares whoever
+  is in it: whispers, a ghost that's gone in a blink, a lost girl who turns into a Weeping Maiden, footsteps, a chest
+  that bites, or a candle path that sometimes ends at a cache. At midnight and at a random time every 3 to 4 hours, the
+  20-minute Witching Hour darkens the woods and changes its music, doubles its Ghost and Undead monsters and sends a
+  procession of Mourning Spirits along the Horseman's loop; the last spirit to fall leaves a Spirit Chest. During it,
+  monsters give 25% more base EXP and drop items 25% more often, and every 50 kills earn a token that the hermit trades
+  for a Silver Chest Key or a costume Witch's Hat. Graves, a broken wagon and the old chapel's ruins in the King's
+  clearing dress the map. Six side quests (#201) end some of the woods' ghost stories: the Weeping Mother by the chapel
+  wants her child's keepsakes from the Weeping Maidens (and the lost girl stops appearing to that account), a
+  woodcutter's ghost wants his axe back and the willows cleared from his cabin, the hermit asks players to follow five
+  candle paths to their end (the Lantern of the Lost then costs half), a ghost-hunter at the south entrance wants five
+  Lantern Ghosts and a Possessed elite beaten after all its Wisps, a stablehand at the north entrance wants the Horseman
+  beaten during a Witching Hour (the Rider's Spur is faster in the woods only), and a farmer at the east entrance wants
+  15 gourds back from the Pumpkin Wraiths and Jack-o'-Lurkers.
 - The Moonlit Hollows' first floor (levels 22 to 26, #203), a flooded cave past the Haunted Woods, has five monsters of
   its own: Moon Jellies, which slow their prey; Silt Crabs, which hide in the silt until a Moon Jelly dies within 5
   cells of them; Ink Squids, which blind; Mire Kappas, which curse and every 15 seconds of a fight stop to bow for 3
@@ -637,23 +639,22 @@ to the next, so a new player always knows where to go and never has to look up a
 - The Hangman's Grove (levels 18 to 29, #201, npc/custom/hangmans_grove.txt), off the Haunted Woods' north by the pond,
   is a village that hanged people until the trees got used to it. Withered Willows and Shroud Moths are everywhere,
   Grave Spores have the burial ground in the southeast, Hollow Elders the old orchards in the west and south, Forest
-  Wraiths the eastern woods, and Hanging Trees the Gallows Walk in the northwest. Its trees drop Cursed Bark for the
-  Guild Hall's Arcanum. The grove's own mechanic is the Hanging Trees: they stand still while anybody nearby is looking
-  their way (the way a character's body faces, playerdir), and jump two cells closer a second when nobody is. One that
-  reaches somebody from behind takes 12% of their Max HP, at most every 5 seconds. Its roots are out of the ground for 3
-  seconds after it moves, and it takes half as much damage again, so players lure one with their back and then turn on
-  it. There's no event and no elite trait. The Hangman has no timer: players dress his gallows with rope from the trees
-  and cloth from the moths, and he rests 15 minutes after he falls. He throws a noose at somebody every 11 seconds,
-  which holds and hurts whoever stays on its mark. At two thirds and one third of his HP he hides in a line-up of three
-  hoods that each say something. Exactly one of them tells the truth, and that always settles which one he is (the
-  script draws until it does). Pointing him out leaves him helpless for 8 seconds, taking half as much damage again; a
-  wrong guess hurts everyone nearby and shuffles them. Wat Tolley's and Magistrate Thale's Dead to Rights is five
-  tasks: hear three of the hanged, find what's wrong with the court's ledger, walk the condemned's last walk without a
-  tree getting hold of you, beat the Hangman, and give a verdict on the magistrate, who hanged them all on his own word:
-  the rope (Thale's Chain of Office) or reading out every name (The Names, Read Out). The side quests are Tansy's swing,
-  on the one tree of three that nobody was hanged from, and the five exhibits of Barnaby Strix, an owl and counsel for
-  the defense. The Black Hood drops only from the Hangman. It has the Gallowsbreaker album set and keeps the misty
-  forest's official music.
+  Wraiths the eastern woods, and Hanging Trees the Gallows Walk in the northwest. The grove's own mechanic is the
+  Hanging Trees: they stand still while anybody nearby is looking their way (the way a character's body faces,
+  playerdir), and jump two cells closer a second when nobody is. One that reaches somebody from behind takes 12% of
+  their Max HP, at most every 5 seconds. Its roots are out of the ground for 3 seconds after it moves, and it takes half
+  as much damage again, so players lure one with their back and then turn on it. There's no event and no elite trait.
+  The Hangman has no timer: players dress his gallows with rope from the trees and cloth from the moths, and he rests 15
+  minutes after he falls. He throws a noose at somebody every 11 seconds, which holds and hurts whoever stays on its
+  mark. At two thirds and one third of his HP he hides in a line-up of three hoods that each say something. Exactly one
+  of them tells the truth, and that always settles which one he is (the script draws until it does). Pointing him out
+  leaves him helpless for 8 seconds, taking half as much damage again; a wrong guess hurts everyone nearby and shuffles
+  them. Wat Tolley's and Magistrate Thale's Dead to Rights is five tasks: hear three of the hanged, find what's wrong
+  with the court's ledger, walk the condemned's last walk without a tree getting hold of you, beat the Hangman, and give
+  a verdict on the magistrate, who hanged them all on his own word: the rope (Thale's Chain of Office) or reading out
+  every name (The Names, Read Out). The side quests are Tansy's swing, on the one tree of three that nobody was hanged
+  from, and the five exhibits of Barnaby Strix, an owl and counsel for the defense. The Black Hood drops only from the
+  Hangman. It has the Gallowsbreaker album set and keeps the misty forest's official music.
 - Below it, the Moonlit Hollows' drowned crypt (F2 and F3, levels 28 to 32) holds the dead of an old moon-worshipping
   court and their keepers: Tomb Hoppers that curse; Chained Mourners that curse and knock their prey back with Spear
   Stab; Drowned Prisoners that help their own kind, slow their prey and cast Quagmire; Funeral Puppets that cast Soul
@@ -787,8 +788,8 @@ to the next, so a new player always knows where to go and never has to look up a
   Glass-Studded Pelts, and all of them Glassheart Embers. Map Stars gives the Glassfall a region of its own after
   Emberfall. The Sunfire Scarab, the Glasshide Mammoth and Glassmaw on the flats, and the Squall Wisp, Old Stormfang and
   the Glasstorm Serpent in the wastes, are glassed versions of their fields' own rares and bosses, each with a card and
-  an exclusive unique. The bosses cast area spells after a warning and stand in the Guild Hall's trophy room.
-  Glasswright Nadim on the flats wants its glass and embers, and Stormwatcher Samira in the wastes wants spires
+  an exclusive unique. The bosses cast area spells after a warning. Glasswright Nadim on the
+  flats wants its glass and embers, and Stormwatcher Samira in the wastes wants spires
   shattered (act2_side.txt). The fire also cracked open the Sealed Tomb (120 to 125), a maze older than the Sun King's
   under the Wastes (the Nightmare Pyramid's maze). Samira then sends players after its three glass seals, one on the
   flats and two in the wastes (The Sealed Door), and the door in the middle of the wastes opens for those who found
@@ -837,12 +838,11 @@ to the next, so a new player always knows where to go and never has to look up a
 - The Tidefall's monsters each have a card (CARDS.md) and each map a three-card set. They drop Rotmire Peat, Bog Venom,
   Stormtide Pearls, Stormkelp, Shrine Coral and Drowned Prayer Beads, and all of them Tidestones. The mini-bosses and
   bosses, with the Mangrove Dryads and Stormcaller Squids, carry the Tidefall's eighteen Celestial uniques
-  (deploy/uniques/spec.py), and the Matriarch Gorgon's Gaze, an exclusive Royal Guard shield. The bosses stand in the
-  Guild Hall's trophy room. Vinehaven's cook makes two dishes from the Sanctum's drops, a salad against poison and silence
-  and a chowder against Water attacks, and Act 3's Hatter sews the Octopus Hat from them. Map Stars and the card album
-  give the Tidefall a region of its own after the Glassfall's. Vinehaven's instance guide opens Buwaya Cave and the
-  Malangdo Culvert's hard service as Memory Instances for the same characters (INSTANCES.md), and their relics buy the
-  Riverbed Jaw and the Wrathtide Treads.
+  (deploy/uniques/spec.py), and the Matriarch Gorgon's Gaze, an exclusive Royal Guard shield. Vinehaven's cook makes two
+  dishes from the Sanctum's drops, a salad against poison and silence and a chowder against Water attacks, and Act 3's
+  Hatter sews the Octopus Hat from them. Map Stars and the card album give the Tidefall a region of its own after the
+  Glassfall's. Vinehaven's instance guide opens Buwaya Cave and the Malangdo Culvert's hard service as Memory Instances
+  for the same characters (INSTANCES.md), and their relics buy the Riverbed Jaw and the Wrathtide Treads.
 - Soulfall (#205) is Act 4's second part, for third classes at levels 140 to 160. The Valkyrie Queen chose which of the
   dead went up and which went down, and since she fell nobody does. The Wakeful Heath (levels 140 to 143), the Burdened
   Fields (144 to 147) and the Listening Shore (148 to 151) are Gallows Heath, the Weeping Fields and the Nameless Shore
@@ -1018,7 +1018,7 @@ to the next, so a new player always knows where to go and never has to look up a
   Empowered clear and its challenge. The Feast's secret is an apple crate at the end of Mossbrook's west road that hides
   the Apple Thief; its objective is smashing every clutch within three minutes; its challenge is beating the King before
   he eats a kinglet. Hetty lists the stars and which are earned. All five give the Venture's title, announced to the
-  server (Feastbreaker for the Feast, Deepdelver for the Mines), its boss's statue in the Guild Hall's trophy room and
+  server (Feastbreaker for the Feast, Deepdelver for the Mines) and
   a free costume from any Hatter.
   The second is the Forgotten Mines (Act 4, levels 76 to 84): Prospector Wyn in Lanternhold sends players down once
   the account has found the Burning Deep. Five levels, each a chamber: keep a drill running for a minute, then the
@@ -1046,7 +1046,7 @@ to the next, so a new player always knows where to go and never has to look up a
   account's currency: the Warden trades them for five more Favors and two more pacts for every run after. The third
   floor's boss is the Labyrinth's own, the Memory Eater, which drops the Coat of Many Doors, Wayfinder's Boots and the
   Spindle of Memories and sometimes leaves its chase unique, the Memory Eater's Veil. Its five stars (the Warden lists
-  them) give the title Threadwalker, its statue in the Guild Hall and the Costume Evil Wings at the Hatter.
+  them) give the title Threadwalker and the Costume Evil Wings at the Hatter.
   The fourth is the Dragon's Hoard (npc/custom/ventures.txt), opened by the Hoard Seeker beside the Warden at a
   Waystone tier from 1 to 10, on a copy of Nidhoggur's Nest's second floor. Twelve treasure piles and four gilded
   hoards, each guarded by dragonkin, go into the party's take, which every share of the chest pays in full: zeny,
@@ -1058,7 +1058,7 @@ to the next, so a new player always knows where to go and never has to look up a
   flood the tunnels: the party flees with the take, or beats the Shadow for the full clear and twice the take. The
   Shadow drops Hoardscale Mail, the Wyrmfire Ring and the Shadowwing Mantle and sometimes leaves Nidhoggur's
   Hoardheart. Its secret is a Dragon Egg in the far west tunnels, whose hatchling's nest adds a quarter to the take's
-  zeny, and its five stars give the title Hoardbreaker, the Shadow's statue and the Costume Gold Dragon Helm.
+  zeny, and its five stars give the title Hoardbreaker and the Costume Gold Dragon Helm.
   The fifth is the Tournament of Champions (npc/custom/ventures.txt), opened by the Tournament Herald beside the
   Hoard Seeker at a Waystone tier from 1 to 10, in a copy of the Geffen Magic Tournament's ring. Eight champions, one
   per class (Lord Knight, Paladin, High Wizard, Sniper, Assassin Cross, High Priest, Champion and Creator), each with
@@ -1070,7 +1070,7 @@ to the next, so a new player always knows where to go and never has to look up a
   which an account's first clear also gives (one of the eight if time runs out first), and sometimes leaves the
   Champion's Laurel. At Tier 4 and 5 the final champion uses its class's signature every few seconds. Its secret is
   the Masked Challenger in the north stands, who fights with every class's signature in turn and adds a quarter to
-  the purse's zeny, and its five stars give the title Grand Champion, the Masked Challenger's statue and the Costume
+  the purse's zeny, and its five stars give the title Grand Champion and the Costume
   Emperor's Laurel Crown.
   The sixth is the Last Caravan (npc/custom/ventures.txt), opened by Merchant Zafir in the Act 2 camp once the
   account has reached the Mirage Oasis, on a copy of a Sograt Desert field for levels 45 to 52. The party
@@ -1082,8 +1082,8 @@ to the next, so a new player always knows where to go and never has to look up a
   away a fifth of its HP if it reaches it. The chest adds Act 2 materials, Shard Dust and gear for each crate
   delivered. Ashur drops the Caravaneer's Boots, the Sunbrand Mantle and the Camel-Bell Charm, and Empowered (the
   camel with two-thirds of its HP, a Raider Captain in every ambush) sometimes leaves Ashur's Sunbrand. Its secret is
-  the wreck east of the road, whose strongbox adds a sixth crate, and its five stars give the title Dunewarden,
-  Ashur's statue and the Costume Hat of the Sun God.
+  the wreck east of the road, whose strongbox adds a sixth crate, and its five stars give the title Dunewarden
+  and the Costume Hat of the Sun God.
   The seventh is the Sunken Temple (npc/custom/ventures.txt), opened by Sister Maren in Vinehaven once the account
   has reached the Rootdeep, on a copy of Bakonawa Lake for levels 62 to 70. Three tide wheels on the shore drain the
   flooded temple: each turns for 20 seconds while a player stays beside it, and every drowned acolyte that climbs out
@@ -1093,8 +1093,8 @@ to the next, so a new player always knows where to go and never has to look up a
   temple's monsters drop aquatic cards. Bakonawa drops Moon-Eater's Scales, the Tidewall Shield and the Pearl of the
   Drowned Moon, and Empowered (crystals that grow back unless a set is broken within 30 seconds, and acolytes with
   elements) sometimes leaves Bakonawa's Fang. Its secret is a cracked stone on the east shore that opens the
-  treasury, whose pearls add a second piece of armor to every share, and its five stars give the title Moonkeeper,
-  Bakonawa's statue and the Costume Shark Hat.
+  treasury, whose pearls add a second piece of armor to every share, and its five stars give the title Moonkeeper
+  and the Costume Shark Hat.
   The eighth is the Fallen Monastery (npc/custom/ventures.txt), opened by Brother Anselm in Skyreach once the account
   has reached Rimeholt, on a copy of St. Capitolina Abbey for levels 90 to 99. Fallen Monks and Acolytes hold the
   cloister's courts. Each monk near a player gathers a spirit sphere every six seconds, shown as a Spirit Orb beside
@@ -1107,12 +1107,12 @@ to the next, so a new player always knows where to go and never has to look up a
   Knuckles, the Litany Vestment and the Abbot's Rosary, and Empowered (the masters together, and a Spirit that rises
   once more at a third of its HP) sometimes leaves the Tolling Bell. Its secret is three spirit bells around the
   courts, rung in the order the scripture in the hall names, which unseal a reliquary whose relic gives every share a
-  one in ten chance at one of the Spirit's uniques. Its five stars give the title Abbot, the Spirit's statue and the
+  one in ten chance at one of the Spirit's uniques. Its five stars give the title Abbot and the
   Costume Monk Hat.
   The Adventure Board (npc/custom/adventure.txt) lists every Venture in one place: deploy/adventure/build.py reads
   each one's entrance, levels, uniques and stars from its scripts, for the portal's Adventures page (with the
   account's stars, clears and best times), @adventure (the Ventures the character can run now) and a board beside
-  the Hall Porter in each camp and beside the Venture entrances in the Guild Hall.
+  the Market Porter in each camp and beside the Venture entrances in the Market Square.
 - The portal's Database pages (#104) list every item and monster in the databases and every map with monsters:
   deploy/database/build.py writes them to portal/src/database.json, with drop chances scaled as the map server scales
   them and each item's description from the client. It also cuts the pictures out of the game client (item icons and
@@ -1191,11 +1191,11 @@ to the next, so a new player always knows where to go and never has to look up a
   map's chase cards, and the Dune Crawler, Sunscale Lizard and Dust Devil cards make the Desert Walker set. The flats'
   monsters also drop Sunscale Plates, Glass Barbs and Whirlwind Grit, which Arrow Crafting turns into Fire and Poison
   Arrows and Arrows of Wind. Two rare monsters respawn slowly: the Old Sunback, a scarred old desert wolf, every 10
-  minutes, and the Gilded Scarab, which skitters away when hit, every 15. The flats' boss, the Dune Wyrm, comes
-  every 22 to 30 minutes, stuns its prey and calls Dune Crawlers at half HP. Each of the three has a card of its own,
-  and the Dune Wyrm has a trophy in the Guild Hall. Six uniques drop only on the flats: the Dunewalker Wraps from the
-  Dune Crawlers, the Sunscale Guard from the Sunscale Lizards, the Glass Stinger from the Glass Scorpions, Sunback's
-  Mane from the Old Sunback, the Gilded Carapace from the Gilded Scarab and the Wyrmscale Mail from the Dune Wyrm.
+  minutes, and the Gilded Scarab, which skitters away when hit, every 15. The flats' boss, the Dune Wyrm, comes every 22
+  to 30 minutes, stuns its prey and calls Dune Crawlers at half HP. Each of the three has a card of its own. Six uniques
+  drop only on the flats: the Dunewalker Wraps from the Dune Crawlers, the Sunscale Guard from the Sunscale Lizards, the
+  Glass Stinger from the Glass Scorpions, Sunback's Mane from the Old Sunback, the Gilded Carapace from the Gilded
+  Scarab and the Wyrmscale Mail from the Dune Wyrm.
 - The Embalmer's Crypt (levels 35 to 40) has seven monsters of its own, each with a card: Embalmer's Acolytes and
   Bound Servants that curse, Jackal Wardens that come to each other's aid, Crypt Mummies that strike twice, Asp
   Matrons and Crypt Ghouls that poison, and Sun Priests that cast Fire Bolt. The Jackal Warden and Asp Matron cards
@@ -1220,7 +1220,7 @@ to the next, so a new player always knows where to go and never has to look up a
   Scythe Matriarch strikes twice and calls Ridge Mantises at half HP, and the Chirring Elder puts its prey to sleep,
   heals itself and calls Canyon Chitterers at half HP. The canyon's boss, the Canyon Chimera, comes every 22 to 30
   minutes, breathes fire, casts Fire Ball, stuns and calls Canyon Brutes at half HP. Each of the three has a card of
-  its own, and the Canyon Chimera has a trophy in the Guild Hall. Seven uniques drop only in the canyon: the Shellback
+  its own. Seven uniques drop only in the canyon: the Shellback
   Buckler from the Shellback Beetles, the Hornet-Wing Muffler from the Cliff Hornets, Strider's Shoes from the Canyon
   Striders, the Mantis Claw from the Ridge Mantises, the Matriarch's Carapace Ring from the Scythe Matriarch, the
   Cricket-Song Circlet from the Chirring Elder and the Chimera-Mane Manteau from the Canyon Chimera.
@@ -1250,7 +1250,7 @@ to the next, so a new player always knows where to go and never has to look up a
   Galefang strikes with wind, strikes twice and calls Gale Hounds at half HP, and the Tempest Drake
   strikes with wind, casts Lightning Bolt and calls Sky Drakes at half HP. The Wastes' boss, the Gale Serpent, comes
   every 22 to 30 minutes, strikes with wind, casts Lightning Bolt, poisons, stuns and calls Gravel Vipers at half HP.
-  Each of the three has a card of its own, and the Gale Serpent has a trophy in the Guild Hall. Seven uniques drop
+  Each of the three has a card of its own. Seven uniques drop
   only in the Wastes: Viperskin Boots from the Gravel Vipers, the Gale Hound Collar from the Gale Hounds, the
   Thornwood Bow from the Thornwhip Vines, the Skyscale Muffler from the Sky Drakes, the Galefang Ring from the Old
   Galefang, the Tempest Scale Coat from the Tempest Drake and the Gale Serpent's Crown from the Gale Serpent.
@@ -1279,7 +1279,7 @@ to the next, so a new player always knows where to go and never has to look up a
   Tomb Champion stuns, strikes hard and calls Tomb Legionnaires at half HP, and the Tomb Hierophant casts Soul
   Strike, curses and calls Tomb Wraiths at half HP. The Valley's boss, Pharaoh's Shade, comes every 22 to 30 minutes,
   strikes with darkness, casts Soul Strike, curses, turns its foes to stone and calls Royal Guards at half HP. Each of
-  the three has a card of its own, and Pharaoh's Shade has a trophy in the Guild Hall. Seven uniques drop only in the
+  the three has a card of its own. Seven uniques drop only in the
   Valley: Gravebone Gloves from the Tomb Legionnaires, the Bonestring Bow from the Bone Archers, the Obelisk Brooch from
   the Obelisk Golems, Charger's Horseshoes from the Tomb Chargers, the Champion's Flamberge from the Tomb Champion, the
   Hierophant's Rod from the Tomb Hierophant and the Pharaoh's Diadem from Pharaoh's Shade.
@@ -1670,46 +1670,44 @@ to the next, so a new player always knows where to go and never has to look up a
 
 ## Events
 
-- Christmas runs through December for levels 40 to 50, made for a pair. An Event Courier in every camp rides to Lutie
-  in any month, where Santa Claus gives four quests in December: the Present Thieves in the snowfield, the
-  Jacks-in-the-Box of the Toy Factory, the Blizzard Knight and Krampus. Lutie, the snowfield and both Toy Factory
-  floors have waypoint stones like the acts':
-  once found, each one can be reached from the others. Every event monster drops candy canes, which Santa trades for
-  costume hats, Christmas Presents and the event's uniques, and he hands out a daily present. Krampus drops his Bell,
-  a unique, and always two
-  of his Horns; five Horns buy the Bell, so bad luck never costs more than a few kills. Santa's hat is the reward for
-  beating Krampus. Two rare monsters, tougher than the regulars but not bosses, roam three of each at a time, and every
-  one comes back 2.5 minutes after it dies: the Wicked Snowmen on the snowfield, which freeze their prey and call
-  Snowdrop Jellies at half HP, and the Patchwork Bears on the Toy Factory's first floor, which stun, call
-  Jacks-in-the-Box at half HP and lash out once badly hurt. Each event
-  monster also drops a card of its own instead of an official one, 0.2% of the time from the regular monsters and 10%
-  from the rare monsters and the two bosses, the Blizzard Knight and Krampus, so all twelve can be collected within the
-  month. The Blizzard Knight comes back every 5 to 7.5 minutes and Krampus every 7.5 to 10, and killing each earns a
-  trophy in the Guild Hall. None of their drops are official items anymore. Besides candy canes and their cards, each
-  drops one or two of six materials of the event's own (Frost Gel, Stolen Ribbons, Gingerbread Crumbs, Yeti Fur,
-  Clockwork Cogs and Sugar Frosting), 30% to 75% of the time for each player, and now and then a treat; the rare
-  monsters and the two bosses drop several materials and at least two candy canes. For a little zeny, the Workshop Elf
-  by Santa makes the materials into Hot Cocoa, Gingerbread Cookies and Frost Tonics, and for 20 candy canes and 5,000
-  zeny more, into an Elfspun Scarf, Nutcracker Boots or a Candied Holly Ring, each with two random bonuses. A piece of
-  gear takes about an evening's drops. Besides Krampus's Bell, the event has six uniques of its own for levels 40 to 46,
-  each with a winter or holiday twist: the Icicle Shiv, a dagger that freezes; the Yetiwool Coat, which bristles when
-  hit; the Fireside Shawl, which shares its warmth with the party; the Sleighrunner Boots, whose bells cast Increase AGI
-  on the party; the Mistletoe Ring, stronger in a party; and the Gingersnap Cap, which bakes Gingerbread Cookies. Each
-  regular monster drops one or two of them, each 0.2% of the time for each player; the rare monsters drop two, each 1.6%
-  of the time, and the Blizzard Knight and Krampus one each, 10% of the time. Santa gives one for his second and third
-  quests (once per account) and for 40 candy canes, and the Christmas album set gives the cap when full and the ring
-  when complete. The Christmas Present, the event's own gift box, holds only the event's things: mostly materials,
-  treats or candy canes, 1% of the time one of its uniques and 1% a card. Some event monsters drop it now and then,
-  elites on the event's maps always do, Santa sells it for 5 candy canes and puts one in each daily present, and the
-  Christmas album set's full tier adds it to every monster's drops. On the event's maps, the extra loot every kill rolls
-  is the event's own too: treats and materials in place of potions, shards and gear, and one of its uniques in
-  place of the act uniques, 0.02% of the time (1% from elites, 5% from the Blizzard Knight and 30% from Krampus). The
-  Map Stars chests there hold materials, treats, candy canes and a Christmas Present, and sometimes a unique (2%) or a
-  card (1%); only the keys that open them are the server's usual ones. Zeny coins drop there as on every other map,
-  and every future event's monsters will drop them too (#55). The maps stay open all year (#179): only Santa's quests,
-  present and trades and the Workshop Elf wait for December. The Events page lists, for each character, his quests and
-  the seven items only he and the Elf give (the four costume hats and the Elf's three pieces of gear), marking the ones
-  the character or its storage has. Candy canes, materials and Krampus's Horns drop all year and keep until December.
+- Christmas runs through December for levels 40 to 50, made for a pair. An Event Courier in every camp rides to Lutie in
+  any month, where Santa Claus gives four quests in December: the Present Thieves in the snowfield, the Jacks-in-the-Box
+  of the Toy Factory, the Blizzard Knight and Krampus. Lutie, the snowfield and both Toy Factory floors have waypoint
+  stones like the acts': once found, each one can be reached from the others. Every event monster drops candy canes,
+  which Santa trades for costume hats, Christmas Presents and the event's uniques, and he hands out a daily present.
+  Krampus drops his Bell, a unique, and always two of his Horns; five Horns buy the Bell, so bad luck never costs more
+  than a few kills. Santa's hat is the reward for beating Krampus. Two rare monsters, tougher than the regulars but not
+  bosses, roam three of each at a time, and every one comes back 2.5 minutes after it dies: the Wicked Snowmen on the
+  snowfield, which freeze their prey and call Snowdrop Jellies at half HP, and the Patchwork Bears on the Toy Factory's
+  first floor, which stun, call Jacks-in-the-Box at half HP and lash out once badly hurt. Each event monster also drops
+  a card of its own instead of an official one, 0.2% of the time from the regular monsters and 10% from the rare
+  monsters and the two bosses, the Blizzard Knight and Krampus, so all twelve can be collected within the month. The
+  Blizzard Knight comes back every 5 to 7.5 minutes and Krampus every 7.5 to 10. None of their drops are official items
+  anymore. Besides candy canes and their cards, each drops one or two of six materials of the event's own (Frost Gel,
+  Stolen Ribbons, Gingerbread Crumbs, Yeti Fur, Clockwork Cogs and Sugar Frosting), 30% to 75% of the time for each
+  player, and now and then a treat; the rare monsters and the two bosses drop several materials and at least two candy
+  canes. For a little zeny, the Workshop Elf by Santa makes the materials into Hot Cocoa, Gingerbread Cookies and Frost
+  Tonics, and for 20 candy canes and 5,000 zeny more, into an Elfspun Scarf, Nutcracker Boots or a Candied Holly Ring,
+  each with two random bonuses. A piece of gear takes about an evening's drops. Besides Krampus's Bell, the event has
+  six uniques of its own for levels 40 to 46, each with a winter or holiday twist: the Icicle Shiv, a dagger that
+  freezes; the Yetiwool Coat, which bristles when hit; the Fireside Shawl, which shares its warmth with the party; the
+  Sleighrunner Boots, whose bells cast Increase AGI on the party; the Mistletoe Ring, stronger in a party; and the
+  Gingersnap Cap, which bakes Gingerbread Cookies. Each regular monster drops one or two of them, each 0.2% of the time
+  for each player; the rare monsters drop two, each 1.6% of the time, and the Blizzard Knight and Krampus one each, 10%
+  of the time. Santa gives one for his second and third quests (once per account) and for 40 candy canes, and the
+  Christmas album set gives the cap when full and the ring when complete. The Christmas Present, the event's own gift
+  box, holds only the event's things: mostly materials, treats or candy canes, 1% of the time one of its uniques and 1%
+  a card. Some event monsters drop it now and then, elites on the event's maps always do, Santa sells it for 5 candy
+  canes and puts one in each daily present, and the Christmas album set's full tier adds it to every monster's drops. On
+  the event's maps, the extra loot every kill rolls is the event's own too: treats and materials in place of potions,
+  shards and gear, and one of its uniques in place of the act uniques, 0.02% of the time (1% from elites, 5% from the
+  Blizzard Knight and 30% from Krampus). The Map Stars chests there hold materials, treats, candy canes and a Christmas
+  Present, and sometimes a unique (2%) or a card (1%); only the keys that open them are the server's usual ones. Zeny
+  coins drop there as on every other map, and every future event's monsters will drop them too (#55). The maps stay open
+  all year (#179): only Santa's quests, present and trades and the Workshop Elf wait for December. The Events page
+  lists, for each character, his quests and the seven items only he and the Elf give (the four costume hats and the
+  Elf's three pieces of gear), marking the ones the character or its storage has. Candy canes, materials and Krampus's
+  Horns drop all year and keep until December.
 
 ## Direction
 
@@ -1798,20 +1796,20 @@ in depth; a few starting points:
 - The portal's character page (#123) draws the character as the select screen does and shows its stats and skill
   trees. Through web_request too, it raises stats and skills as the status and skill windows do (the custom skillup
   script command spends a skill point only where the skill tree allows) and resets them at the Job Master's price.
-- Waystones (npc/custom/waystones.txt, ENDGAME.md section 7): the Star Atlas in the Guild Hall opens a Waystone as a run
-  of the act instances' kind on one of twelve maps (Act 4's and Act 5's fields and dungeons, and six classic dungeons
-  from the Memory Rifts), for a character with Paragon who has beaten Act 5. A Waystone is one item per tier (1 to 20,
-  each band of five opened by the guardian of the one before) whose random
-  options hold its map and up to four modifiers (more monsters, or monsters with more HP, attack, speed, FLEE, DEF or
-  HIT, or a clock that pays for a fast clear). Monsters are raised to level 98 + 4 per tier. A fifth objective, the
-  Rift, fills a kill bar that calls the map's boss. The chest is Act 5's with EXP and finds that grow with the tier and
-  the modifiers, and usually a Waystone back; the map's own uniques drop three times as often. The Atlas opens a plain
-  Tier 1 for free and sells plain Waystones up to one tier past the account's best clear for Marks. Monsters on Act 5's
-  maps and in the later Memory Rifts drop Tier 1 to 3 Waystones, and those of level 105 and up anywhere ones of about
-  their own level, elites and bosses far more often than the rest. The Atlas also works Waystones with the shards, and
-  with catalysts that bring monsters of a race or element with cards; a Corruption Shard is final and may change the
-  tier. The Atlas and the run's brief show each Waystone's recommended attack and defense power (F_WayRec), from its
-  tier and its Hardened, Armored, Savage and Hasty modifiers; advice only.
+- Waystones (npc/custom/waystones.txt, ENDGAME.md section 7): the Star Atlas in the Market Square opens a Waystone as a
+  run of the act instances' kind on one of twelve maps (Act 4's and Act 5's fields and dungeons, and six classic
+  dungeons from the Memory Rifts), for a character with Paragon who has beaten Act 5. A Waystone is one item per tier (1
+  to 20, each band of five opened by the guardian of the one before) whose random options hold its map and up to four
+  modifiers (more monsters, or monsters with more HP, attack, speed, FLEE, DEF or HIT, or a clock that pays for a fast
+  clear). Monsters are raised to level 98 + 4 per tier. A fifth objective, the Rift, fills a kill bar that calls the
+  map's boss. The chest is Act 5's with EXP and finds that grow with the tier and the modifiers, and usually a Waystone
+  back; the map's own uniques drop three times as often. The Atlas opens a plain Tier 1 for free and sells plain
+  Waystones up to one tier past the account's best clear for Marks. Monsters on Act 5's maps and in the later Memory
+  Rifts drop Tier 1 to 3 Waystones, and those of level 105 and up anywhere ones of about their own level, elites and
+  bosses far more often than the rest. The Atlas also works Waystones with the shards, and with catalysts that bring
+  monsters of a race or element with cards; a Corruption Shard is final and may change the tier. The Atlas and the run's
+  brief show each Waystone's recommended attack and defense power (F_WayRec), from its tier and its Hardened, Armored,
+  Savage and Hasty modifiers; advice only.
 - Fortune (npc/custom/fortune.txt, ENDGAME.md section 9): the account gains six charges a day and banks up to 42.
   Each share of a Waystone chest uses one while any are left: twice the draws and finds, plus a cache the player picks
   (a top-tier weapon, armor piece or accessory with 3 or 4 bonuses, a charm, a card of the run's monsters, or rare
@@ -1891,29 +1889,6 @@ in depth; a few starting points:
   Drawbacks don't carry over. These add up by kind, and EXP and Item Find from them stop at +25% each. The Album
   Keeper's Card bonuses page lists them (#53). The titles show only in the album and its announcements for now: showing
   them over characters needs a client patch.
-- Guild Hall (npc/custom/hall.txt): an account's hall of five buildings that turns spare monster materials into
-  bonuses for every character on the account. Legacy rewards playing anything, and the hall rewards farming particular
-  materials. The Quartermaster takes etc drops as Supplies for one building: metal and stone feed the Forge (STR, DEX,
-  ATK, critical damage, HIT, refine and forging success, an unbreakable weapon); plants and bottles the Alchemy Lab
-  (potion healing, regen, VIT, INT, Prepare Potion success, poison, bleeding and curse resistance); hides, bones and
-  scales the Barracks (Max HP, VIT, AGI, Perfect Dodge, damage taken, stun, freeze and stone curse resistance,
-  unbreakable armor); gems and magic the Arcanum (INT, DEX, MATK, SP cost, cast time, heal power, silence and sleep
-  resistance, an extra chance at cards); and the rest the Storehouse (weight, LUK, Item Find, Steal success, three
-  storage tabs). A material is worth 1 to 100 Supplies by its best drop rate on our maps, and materials that NPC shops
-  sell don't count. Anything can go to the Storehouse at half its worth, and each week one material common on the act
-  maps counts double; the Quartermaster names up to three regular monsters there that drop it most often, and where
-  they live.
-  Each building has 20 levels, about 150,000 Supplies in all, and each level adds a bonus. A building's Supplies past
-  level 20 go to the Storehouse, and once the Storehouse is also at level 20, every 1,000 more pay out a shard. The hall
-  is a copy of a War of Emperium castle, reached through the Hall Porter in each camp or with @hall, and left by its
-  waypoint stone. Each account keeps its own hall, and each building's wing fills with workers and furnishings at levels
-  1, 5, 10, 15 and 20. Each player sees only the stages their own account has reached. The trophy room shows a statue of
-  every act boss, side-quest boss, field boss (those of the Haunted Woods, Greenwood Road, Spore Hollow, the Rotwood Den
-  and the Moonlit Hollows' crypt), instance boss (the Rootmother, Tomb Lord, Reef Horror, Head Jailer and Hoardmother)
-  and Christmas boss (the Blizzard Knight and Krampus) the account has killed, and each Venture's boss (the Poring King
-  and Mine Tyrant, in the hall south of the room) once the account has all five of its Venture's stars, each adding +1%
-  damage against its race (+2% for an MVP), with +1% against all bosses for every 5. The refine, forging and
-  Prepare Potion bonuses come from engine edits that read variables the hall sets (HALL_*_VAR in src/map/pc.hpp).
 - Map Stars (npc/custom/stars.txt): every act area, and Lutie's maps while Christmas runs, has four stars to earn for
   the account, five where a boss spawns: Hunter (500 kills there, fewer on maps with few monsters), Elite Slayer (10
   elites), Explorer (open each of its chests once), Bestiary (50 bestiary kills of each of its monsters) and Conqueror
@@ -1927,31 +1902,17 @@ in depth; a few starting points:
   again at midnight. A chest needs a Bronze, Silver or Gold Key, depending on its monsters' levels, from the bag,
   storage or a locker (#186), and gives potions, the map's materials (but not the official refine ores), its act's
   Tempering Stone, Shard Dust (#73) and sometimes gear, boxes or a card, and refills once a day per account. Keys drop
-  from any monster, more from elites, and always a Gold Key from an MVP. The Star Atlas in the Guild Hall shows every
+  from any monster, more from elites, and always a Gold Key from an MVP. The Star Atlas in the Market Square shows every
   map's stars and trades three keys for one of the next tier; @stars shows the map you're on, and @drops everything that
   raises your drops there. Card luck: each kill that misses a card raises its chance for the account, doubling it after
   as many misses as the card takes on average and tripling it, the most it goes, after twice that; the card dropping
   resets it (#CardLuck, in mob.cpp).
-- Expeditions (npc/custom/expeditions.txt): an account keeps a crew of up to 12 NPC adventurers at the Expedition
-  Table in the Guild Hall, starting with one Novice, and sends crews of 1 to 3 on 2, 6, 12 or 24-hour missions to the
-  act regions it has reached. Success depends on the crew's levels against the region's, how many suit the region by
-  class, and crew size. The region's materials a crew brings back go straight into the Guild Hall's Supplies, and
-  crews sometimes find keys, gear, boxes or a card; they also earn crew XP (levels 1 to 50; a Novice picks a class at
-  10, and at 50 a first class can advance to a second class, back at level 1 with a second trait). Each class and
-  trait has a perk; a Merchant sells the materials the hall can't use, and an Alchemist brews them into potions.
-  Events add caches, elites, ambushes, scouted chests, training, a lost traveler or a region boss sighted, and a
-  failure injures the crew for a while. Successes give Legacy XP and open more mission slots (2 to 6). @crew shows the
-  crew. Recruits (expedition_recruits.txt): each day, up to 2 adventurers wait 4 hours on the maps of regions the
-  account has reached, seen only by that account, and join after a Rescue, Fetch, Riddle, Guard or Duel. Each
-  adventurer tells a three-chapter story on missions, after levels 10, 25 and 40 (expedition_stories.txt), then takes
-  the story's title and stands in the Guild Hall, where only their account sees them. Mastering an act's maps brings
-  its legend, who joins at level 1 after a duel, with two traits and a story of their own.
 - Armory (npc/custom/armory.txt, #86): an account-wide Marksman rank for ranged characters. Kills with a bow,
   instrument, whip or gun equipped (any weapon for Ninjas) earn Marksman XP: 1 for every 4 kills, 20 for an elite, 100
   for a mini-boss and 300 for an MVP. Act materials donated at the Armory give 3 each, Awakening and Growth Shards 5
   and 10. Ranks 2 to 5, at 2,000, 8,000, 25,000 and 60,000 XP, each give 500 Legacy XP and 1% ranged damage while a
   ranged weapon is equipped (Rank 4 also 5 HIT), and open more ammo at the Armory beside the Tool Dealer in each camp
-  and in the Guild Hall. Most special ammo also needs one of 17 trials: kill tasks, some with a hand-in of act
+  and in the Market Square. Most special ammo also needs one of 17 trials: kill tasks, some with a hand-in of act
   materials, which all count at once from the rank that opens them. Ammo costs 1 to 25 zeny, 5% less for each rank
   above its own, with quivers of 500 from Rank 2. Rank 5 opens two custom arrows (Master's and Wyrmbane) and gives
   each character a Master's Quiver accessory.

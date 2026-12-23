@@ -2,7 +2,7 @@ import { md5Hex } from "../src/auth.ts";
 import type { Attachment, NewFile } from "../src/files.ts";
 import type { Comment, Issue, Kind, Status } from "../src/issues.ts";
 import type {
-  Account, AccountCharacter, ActProgress, Author, BestiaryEvent, CharacterQuest, HallRecord, ItemHolding, ItemStack,
+  Account, AccountCharacter, ActProgress, Author, BestiaryEvent, CharacterQuest, ItemHolding, ItemStack,
   Listing, Locker, OnlineCharacter, OwnParagonCharacter, RespawnTimer, RestockEntry, Sale, ServerCounts, Store,
   Streak, VentureRecord, WaystoneProgress, WaystoneRecord, WebRequest,
 } from "../src/store.ts";
@@ -58,16 +58,14 @@ export class MemoryStore implements Store {
    * its seller. */
   listings: Listing[] = [];
   sales: (Sale & { charId: number })[] = [];
-  /** Items in accounts' other storages, by account id, then storage id less one: 1 to 3 for the Storehouse storage
-   * tabs, 4 for the Gear Locker and 5 to 9 for the bought lockers. */
+  /** Items in accounts' other storages, by account id, then storage id less one: 4 for the Gear Locker and 5 to 9
+   * for the bought lockers. */
   storageTabs = new Map<number, ItemStack[][]>();
   /** Accounts' bought lockers, by account id. */
   lockers = new Map<number, Locker[]>();
   /** Accounts' act progress and own Waystone records, by account id. */
   acts = new Map<number, ActProgress[]>();
   ownWaystones = new Map<number, WaystoneProgress>();
-  /** Accounts' Guild Halls, by account id. */
-  halls = new Map<number, HallRecord>();
   /** Accounts' bestiary and Map Stars records, and their characters' hunting streaks, by account id. */
   journals = new Map<number, JournalRecord>();
   streaks = new Map<number, Streak[]>();
@@ -336,9 +334,9 @@ export class MemoryStore implements Store {
         .reduce((sum, stack) => sum + stack.amount, 0);
       return [
         { itemId, place: "storage", tab: 0, character: null, amount: total(this.storages.get(accountId)), equipped: 0 },
-        ...Array.from({ length: LAST_LOCKER }, (_, i) => i + 1).map((tab): ItemHolding => {
+        ...Array.from({ length: LAST_LOCKER - GEAR_LOCKER + 1 }, (_, i) => GEAR_LOCKER + i).map((tab): ItemHolding => {
           const locker = this.lockers.get(accountId)?.find((l) => l.id === tab)?.name;
-          return { itemId, place: tab < GEAR_LOCKER ? "tab" : "locker", tab, character: null,
+          return { itemId, place: "locker", tab, character: null,
             amount: total(this.storageTabs.get(accountId)?.[tab - 1]), equipped: 0, ...locker ? { locker } : {} };
         }),
         ...this.characters.filter((c) => c.accountId === accountId).flatMap((c) => [
@@ -362,10 +360,6 @@ export class MemoryStore implements Store {
   async accountWaystones(accountId: number) {
     return this.ownWaystones.get(accountId) ?? { bestTier: 0, guardianKills: 0, hellKills: 0, infernoKills: 0, havocKills: 0,
       fortune: { charges: 0, day: 0, saved: false } };
-  }
-
-  async accountHall(accountId: number) {
-    return this.halls.get(accountId) ?? { levels: [0, 0, 0, 0, 0], supplies: [0, 0, 0, 0, 0] };
   }
 
   async serverCounts(): Promise<ServerCounts> {

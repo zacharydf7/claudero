@@ -1,8 +1,8 @@
 //===== Web requests =========================================
 //= Applies changes players ask for on the portal (#104), such as spending Paragon points. The portal can't change a
 //= character the map server holds in memory, so it adds a row to web_request instead, and this NPC applies each row
-//= within a few seconds if the character is online, or when it next logs in. A row for the whole account, such as a
-//= Guild Hall donation, has char_id 0, and any of the account's characters applies it. Each kind has a function
+//= within a few seconds if the character is online, or when it next logs in. A row for the whole account, such as
+//= buying a storage locker, has char_id 0, and any of the account's characters applies it. Each kind has a function
 //= F_Web<kind> that runs attached to the character, checks everything the matching NPC would, and returns the message
 //= the portal shows; it sets @web_ok to 1 when it made the change. Then the character is saved, so the portal sees it
 //= at once.
@@ -51,7 +51,7 @@ function	script	F_WebApply	{
 	if (!.@n || .@aid != getcharid(3) || (.@cid && .@cid != getcharid(0)))
 		return;
 	// The kinds a row may name, each with its function F_Web<kind>.
-	setarray .@kinds$, "ParagonSpend", "ParagonReset", "HallDonate", "ShardBuy", "ShardUp", "StoneSell", "StoneMarks",
+	setarray .@kinds$, "ParagonSpend", "ParagonReset", "ShardBuy", "ShardUp", "StoneSell", "StoneMarks",
 		"Refine", "Reforge", "Fuse", "PullCards", "Salvage", "SalvageOne", "Craft", "CraftKeep", "Reset", "StatUp", "SkillUp",
 		"SkillPlan", "AlbumRegister", "AlbumRank", "AlbumTrade", "AlbumSalvage", "LockerBuy", "LockerGrow", "LockerName",
 		"LockerKinds", "RestockBuy", "LootKeep", "RelicBuy", "RelicDust", "RelicBoots",

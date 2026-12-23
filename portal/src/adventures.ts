@@ -5,13 +5,13 @@ export type AdventureItem = { id: number; name: string };
 export type Venture = {
   id: number;
   name: string;
-  /** The NPC that opens it, where it stands, and its place's name ("the Guild Hall"). */
+  /** The NPC that opens it, where it stands, and its place's name ("the Market Square"). */
   npc: string;
   map: string;
   x: number;
   y: number;
   place: string;
-  /** The act whose camp the entrance is in, or null for the Guild Hall. */
+  /** The act whose camp the entrance is in, or null for the Market Square. */
   act: number | null;
   /** A Normal run's levels and recommended power, or null for a Venture that's only run at a Waystone tier. */
   levels: [number, number] | null;

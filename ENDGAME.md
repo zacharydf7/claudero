@@ -15,7 +15,7 @@ that answers it, and section 22 lists the decisions the owners still need to mak
 - **One engine, many modes.** Most of the brief's instance ideas are objectives and modifiers on one instance
   framework, grown out of the act instances (instances.txt). Building a separate system for each mode would cost
   more than two owners can keep up, and the modes would compete with each other.
-- **One device.** The Star Atlas in the Guild Hall already shows every map's stars. It becomes the map device that
+- **One device.** The Star Atlas in the Market Square already shows every map's stars. It becomes the map device that
   opens Waystone runs on copies of the act maps and the Memory Rift maps.
 - **Paragon** gives each character its own levels past 99 (points on a five-path board): 50 for a third class and 88 for
   a fourth. It's capped so gear stays the largest source of power.
@@ -46,9 +46,9 @@ character did. Phase 1 began tying them together.
 | Mythics (MYTHICS.md) | Two built, no drop source yet | The rarest drop, with pinnacle bosses as their source |
 | Crafting: shards, Essences, Catalysts | Add, reroll, corrupt and steer bonuses | Also craft Waystones; catalysts steer which monsters fill a run |
 | Legacy (legacy.txt) | Account level fed by every character, small bonuses to 100 and larger ones to 300 | Takes Paragon levels as Legacy XP, so it stays the one account level |
-| Class mastery, Collections, Bestiary, Album, Guild Hall, Armory | Account bonuses at every level | Stay as they are; endgame feeds them new trophies, entries and records |
+| Class mastery, Collections, Bestiary, Album, Armory | Account bonuses at every level | Stay as they are; endgame feeds them new entries and records |
 | Card luck (mob.cpp) | Each missed card raises its chance up to three times | Already the safeguard against bad luck on cards, so card fragments aren't needed |
-| Expeditions and mercenaries (#61) | NPC crew on timed missions; three hireable mercenaries | Combat companions later, built from the crew |
+| Mercenaries (#61) | Three hireable mercenaries | Combat companions later, built from them |
 | Marks, Shard Dust, keys | Existing currencies | The endgame's currencies; no new currency is needed |
 | Portal | Board, updates, accounts, characters, the item and monster database, the hunt planner, Ascendancy, records, the build check | The interface the game client can't give us: item sources, records, history |
 
@@ -182,10 +182,10 @@ for each area and @power. The plan is to extend it rather than replace it:
 
 - **Keep two numbers.** The later acts' rifts already need far more defense than attack. A single number would hide
   why a character dies, while two numbers tell the player what to fix.
-- **Count everything.** Paragon, Honors, the Codex and the account bonuses (mastery, album, hall) count in the power
+- **Count everything.** Paragon, Honors, the Codex and the account bonuses (mastery, album) count in the power
   score, so the recommendations stay right as those grow. Built for today's bonuses (phase 0): power already read
   every lasting bonus to stats, and now it also counts damage dealt and melee damage taken bonuses that hold against
-  any monster, such as the Bestiary's mastery bonus and the Guild Hall's building bonuses. Bonuses against one race,
+  any monster, such as the Bestiary's mastery bonus. Bonuses against one race,
   element, size or monster, or only against bosses, still don't count.
 - **Recommend; never gate.** Every Waystone tier, Sanctum boss, guardian and World Root depth shows a recommended
   attack and defense power, and the entrance NPC says plainly if the character is far below it ("Your defense is
@@ -204,7 +204,7 @@ for each area and @power. The plan is to extend it rather than replace it:
 
 ### What stays as it is
 
-Legacy, class mastery, Collections, the Bestiary, the album, the Guild Hall, Map Stars and the Armory already give
+Legacy, class mastery, Collections, the Bestiary, the album, Map Stars and the Armory already give
 every character on the account bonuses at every level, as DESIGN.md intends ("the rewards add to play rather than
 gate it"). Moving those behind level 99 now would take power away from characters players already have, so they
 stay as they are. New account combat power, though, should all go to the gated layer below.
@@ -229,7 +229,7 @@ An Honor is a named account-wide bonus earned by an endgame feat. It works only 
   Paragon: +1% damage and Max HP for every 10 Honors, up to +5%. An Honor the character hasn't slotted still adds
   a little, so every feat pays something.
 - **Conveniences** apply to every character at any level, because they don't make leveling trivial: storage tabs, a
-  cheaper Kafra teleport, a bigger Fortune bank, faster Expedition missions, a free daily Waystone of the highest
+  cheaper Kafra teleport, a bigger Fortune bank, a free daily Waystone of the highest
   tier cleared. Each pinnacle boss gives a convenience Honor alongside its combat Honor.
 
 ### Built to be retuned
@@ -370,7 +370,7 @@ without being expensive.
   - **Runs are the main source.** A run pays back about one Waystone on average, and its boss drops one a tier
     higher about one time in three. The Ledger and Fortune caches add more.
   - **The shop is a safety net** (next item), priced so buying is a fallback after a bad streak, not the usual way.
-- **The device.** The Star Atlas in the Guild Hall takes a Waystone and opens the run for the player or their party.
+- **The device.** The Star Atlas in the Market Square takes a Waystone and opens the run for the player or their party.
 - **Never locked out.** The Atlas always opens a plain tier 1 for free. It sells a plain Waystone of any unlocked
   tier for Marks. With no trading, a player who runs out of Waystones must still be able to play.
 - **Maps.** At first, the Act 4 and Act 5 maps plus six iconic rift maps (Glast Heim, Payon Dungeon, the Clock Tower,
@@ -487,7 +487,7 @@ Valhalla's training hall, where the Einherjar fight forever. It's a wave arena o
   built there first, and the Proving Hall reuses them. It's built (npc/custom/labyrinth.txt). It keeps this sketch's
   door choices, cursed bargains and Resolve, a meter that drains when the player is hit (borrowed from Path of Exile's
   Sanctum) instead of lives.
-- **Sieges.** Copies of War of Emperium castles, which the Guild Hall already uses. Attack a castle held by a monster
+- **Sieges.** Copies of War of Emperium castles. Attack a castle held by a monster
   army, breaking barricades and guardian stones (WoE objects the engine already has) to reach its lord, or hold the
   Emperium against waves. This is very RO and almost free in maps.
 - **The Mirror.** rAthena's clone command copies a character into a monster with its skills. A Sanctum special where
@@ -747,10 +747,10 @@ Hell's immunity rule and the optional immune packs mean no element build is lock
   not a requirement.
 - **No trading needed.** Target farming (section 10), shared storage, the Codex's account-wide ranks, and items that
   stay tradeable between the account's own characters (mythics are tradeable already).
-- **Companions (later).** An Expedition crew member at level 50 can be called into combat as a mercenary of its
-  class family (the Hire Master's Guardian, Hunter and Cleric types, #61), with stats from its crew level and a perk
-  from its traits. One at a time. It doesn't count toward party scaling. It gives weaker solo classes (support
-  Priests, Bards and Dancers) a partner without anyone having to log in.
+- **Companions (later).** A lasting companion fights beside the character as a mercenary (the Hire Master's Guardian,
+  Hunter and Cleric types, #61) that gains levels and perks of its own. One at a time. It
+  doesn't count toward party scaling. It gives weaker solo classes (support Priests, Bards and Dancers) a partner
+  without anyone having to log in.
 - **Small-group touches.** Records split by party size. Shared Sigils (one player's Sigil opens the fight for the
   party, with a chest for each). Mentor protection (a character far below the run's recommended defense takes less
   damage there). Fortune is per account, so friends don't use up each other's.
@@ -768,8 +768,7 @@ Hell's immunity rule and the optional immune packs mean no element build is lock
   corruption sources, then the event's boss. Progress on each event's front is kept for the account, so five closed
   Blood Moon breaches unlock its boss Sigil. Breaches are announced so friends can join, but they never need anyone
   else or a schedule.
-- **Collections and records.** The Guild Hall's trophy room grows: pinnacle statues, a World Root depth plaque, the
-  Codex gallery and Honor banners. The portal keeps records and power history. Collections stay noncombat apart
+- **Collections and records.** The portal keeps records and power history. Collections stay noncombat apart
   from what they already give.
 - **Challenge characters (later).** Oaths taken at creation: Hardcore (death ends the oath, but not the character),
   Self-found (no storage or trading) and Traditional (official gear only). Rewards are cosmetic: titles, statues,
@@ -820,7 +819,7 @@ depth, records, more classes and rare drops.
 - **Kill hooks.** Legacy, the Bestiary, Map Stars, the Armory and loot already run on every kill. Paragon, the Ledger
   and Lures shouldn't each add another script hook. They should share one, or run in the engine. The shared hook is
   built (phase 0, npc/custom/killhook.txt): it reads the kill and the party on the map once and calls each system's
-  function. Map Stars, the Bestiary (and Legacy with it), the Guild Hall's cards, bounties, the act bosses, Act 1's bow,
+  function. Map Stars, the Bestiary (and Legacy with it), bounties, the act bosses, Act 1's bow,
   mastery perks and the Memory Instances' first clears run through it, among others. Loot, the uniques, the Armory and
   the Haunted Woods keep their own OnNPCKillEvent, since their kill code reads tables and state kept in their own NPCs.
 - **Stat recalculation.** OnPCStatCalcEvent runs on every recalculation. Paragon, Honors, the Reliquary and runes
@@ -877,8 +876,6 @@ depth, records, more classes and rare drops.
   - The Biolab's clones, and the clone command, for the Mirror.
   - Official instance maps for Sanctum arenas.
   - The client's quest window for the Ledger.
-- **Expeditions into Waystones:** a crew can scout a Waystone before it's run, revealing its boss and reward focus or
-  adding a modifier. That gives the idle system a link to active play without it playing for the player.
 
 ## 19. Roadmap
 
@@ -942,7 +939,7 @@ Every run should pay EXP, materials and Waystones, and nothing should need a sec
 - Class keystones.
 - A use for EXP past the last Paragon level, if it's still wanted.
 - The first runes.
-- Companions from the Expedition crew.
+- Companions.
 
 ### Phase 5: the aspirational top
 

@@ -38,9 +38,9 @@ flooritem_lifetime: 300000
 max_cloth_color: 11
 // Shops and chat rooms can open 2 cells from an NPC instead of 4, so there's room for them in the camps (board #136).
 min_npc_vendchat_distance: 1
-// A shop can stay open after logging out (@autotrade) only on maps with the autotrade flag: the camps and the Guild
-// Hall. The game can't move an autotrader, so when an instance closed, one inside it would be left on a freed map and
-// could crash the server.
+// A shop can stay open after logging out (@autotrade) only on maps with the autotrade flag: the camps. The game can't
+// move an autotrader, so when an instance closed, one inside it would be left on a freed map and could crash the
+// server.
 at_mapflag: yes
 // Max characters that drop is calculated against; leave defaults otherwise.
 // Tweak any of the above and restart the map-server to apply.

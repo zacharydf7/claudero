@@ -583,10 +583,10 @@ export function pullCost(data: CraftingData, db: Database, stack: ItemStack, bas
 /**
  * Refining an item at +`level` as F_WebRefine does: one level, or with `go` every level up to the safe level in one
  * go. Gives the level it reaches, how many stones of each tier (an index into materials.stones) and how much zeny it
- * takes, its chance with the Guild Hall's `hallBonus` after `fails` failures in a row (100 for a try that can't fail),
+ * takes, its chance after `fails` failures in a row (100 for a try that can't fail),
  * and the level a failure with no Warding Seal leaves it at, or null when the Refiner can't.
  */
-export function refineTry(data: CraftingData, level: number, go: boolean, hallBonus: number, fails = 0) {
+export function refineTry(data: CraftingData, level: number, go: boolean, fails = 0) {
   const { chance, stoneTier, stoneCount, fee, safe, pity } = data.refine;
   if (level >= chance.length - 1 || (go && level + 1 >= safe)) return null;
   const to = go ? safe : level + 1;
@@ -596,7 +596,7 @@ export function refineTry(data: CraftingData, level: number, go: boolean, hallBo
     stones[stoneTier[l]] = (stones[stoneTier[l]] ?? 0) + stoneCount[l];
     zeny += fee * l * l;
   }
-  return { to, stones, zeny, chance: Math.min(100, chance[to] + hallBonus + pity * fails),
+  return { to, stones, zeny, chance: Math.min(100, chance[to] + pity * fails),
     failsTo: Math.max(level - 1, Math.min(level, safe)) };
 }
 

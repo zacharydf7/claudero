@@ -18,7 +18,7 @@ for 10% more drops there, 50% more elite spawns and 1,000 Legacy XP (2,000 on a 
 every map of an act adds 2% on all of them and 5,000 Legacy XP. Lutie's maps have stars too while Christmas runs, and
 count as a region of their own.
 
-`@stars` shows the stars of the map you're on, and the Star Atlas in the Guild Hall shows every map's. `@drops` lists
+`@stars` shows the stars of the map you're on, and the Star Atlas in the Market Square shows every map's. `@drops` lists
 everything that raises your drops where you stand.
 
 ## Hunting streaks

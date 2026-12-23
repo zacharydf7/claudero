@@ -211,7 +211,7 @@ class WaystoneTiersTest(unittest.TestCase):
         stones = (ROOT / 'npc/custom/waystones.txt').read_text(encoding='utf-8')
         honors = (ROOT / 'deploy/honors/spec.py').read_text(encoding='utf-8')
         store = (ROOT / 'portal/src/mariadb.ts').read_text(encoding='utf-8')
-        progress = store[store.index('async accountWaystones('):store.index('async accountHall(')]
+        progress = store[store.index('async accountWaystones('):store.index('async serverCounts(')]
         fields = {}
         for name, values in re.findall(r'setarray \$@(WayGuard\w*\$?|WayShard)\[1\], (.*?);', stones, re.S):
             fields[name] = re.findall(r'"[^"]*"|\d+', re.sub(r'"\s*\+\s*"', '', values))

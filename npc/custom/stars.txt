@@ -20,7 +20,7 @@
 //= Chests: one on each field and two on each dungeon floor, hidden at one of a few spots, chosen again at midnight.
 //= A chest takes a key of its tier (Bronze, Silver or Gold, by its monsters' levels), from the bag, storage or a locker,
 //= and each refills once a day per account. Keys drop from any monster (F_StarKeys, from loot.txt), and the Star Atlas
-//= in the Guild Hall trades three for one of the next tier.
+//= in the Market Square trades three for one of the next tier.
 //= The maps, what their stars need and the chests' spots are in stars_maps.txt, written by deploy/stars/build.py.
 //= Account variables, by map: #StarKill_<map>, #StarElite_<map>, #StarChest_<map> (the chests ever opened, a bit
 //= each), #StarLoot_<map> (the day * 4 plus the chests opened that day, a bit each) and #StarGot_<map> (the stars
@@ -121,7 +121,7 @@ OnPCLoginEvent:
 OnCommand:
 	.@i = callfunc("F_StarAt", strcharinfo(3));
 	if (.@i < 0) {
-		dispbottom "This map has no stars. The Star Atlas in the Guild Hall lists the maps that do.";
+		dispbottom "This map has no stars. The Star Atlas in the Market Square lists the maps that do.";
 		end;
 	}
 	callfunc "F_StarCheck", .@i;
@@ -584,8 +584,9 @@ OnInit:
 	end;
 }
 
-// The Star Atlas, in the Guild Hall: every map's stars, by region, the key exchange and the Waystones (waystones.txt).
-guild_hall,247,48,4	script	Star Atlas	4_M_SAGE_C,{
+// The Star Atlas, in the Market Square: every map's stars, by region, the key exchange and the Waystones
+// (waystones.txt).
+market,135,104,4	script	Star Atlas	4_M_SAGE_C,{
 	mes "[Star Atlas]";
 	mes "Every map our explorers know, and the stars your account has earned on each. @stars shows the map you're on.";
 	next;

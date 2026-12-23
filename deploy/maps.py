@@ -185,8 +185,6 @@ CLONES = [
     ("xm_fild01", "xmas_fild01", "Lutie Snowfield", None),
     ("xm_toy01", "xmas_dun01", "Toy Factory F1", None),
     ("xm_toy02", "xmas_dun02", "Toy Factory F2", None),
-    # The Guild Hall (npc/custom/hall.txt): a War of Emperium castle, never used for sieges under this name.
-    ("guild_hall", "prtg_cas05", "Guild Hall", None),
     # The Market Square (npc/custom/market.txt): a small village of shops and players' stalls (#153).
     ("market", "mora", "Market Square", None),
     # The acts' repeatable instances (npc/custom/instances.txt): flooded caverns under the Rotwood Den, vaults under a

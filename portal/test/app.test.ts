@@ -12,7 +12,6 @@ import { loadBonuses } from "../src/bonuses.ts";
 import { indexDatabase } from "../src/database.ts";
 import { parseGuide } from "../src/guides.ts";
 import type { ItemUses } from "../src/items.ts";
-import { loadHall, type HallData } from "../src/hall.ts";
 import { loadCrafting, type CraftingData } from "../src/crafting.ts";
 import type { HuntData } from "../src/hunt.ts";
 import { journalRecord, loadJournal, type JournalData } from "../src/journal.ts";
@@ -91,7 +90,7 @@ const DATABASE = indexDatabase({
 
 const ITEM_USES: ItemUses = {
   uses: { 909: [{ how: "Hatter", where: "Act 1 camp", item: 1201, amount: 30, cost: [[4001, 2]], zeny: 20000 },
-    { how: "Guild Hall", where: "Quartermaster, Guild Hall", name: "Alchemy Lab", note: "worth 1 Supply each" }] },
+    { how: "Trade", where: "Quinn, Hunter's Rest", name: "Quinn's trade", note: "one a day" }] },
   sources: { 1201: [{ how: "Hatter", where: "Act 1 camp", cost: [[909, 30], [4001, 2]], zeny: 20000 },
     { how: "Quest", where: "Camp Elder, Hunter's Rest", name: "The Road Out", amount: 2 }] },
   trades: [{ name: "Brewing", for: "Prepare Potion" }, { name: "Runes", for: "Rune Mastery" }],
@@ -142,8 +141,8 @@ const ADVENTURES: AdventureData = {
       uniques: [{ id: 61465, name: "Poring King's Signet" }, { id: 61466, name: "Clutch-Shell Brooch" }],
       chase: { id: 61470, name: "Poring King's Crown" },
       stars: ["Clear it.", "Find Mossbrook's secret.", "Save the harvest.", "Clear it Empowered.", "Beat the King."], boss: 1002 },
-    { id: 5, name: "The Tournament of Champions", npc: "Tournament Herald", map: "guild_hall", x: 247, y: 51,
-      place: "the Guild Hall", act: null, levels: null, power: null, waypoint: null, length: "About 20 minutes",
+    { id: 5, name: "The Tournament of Champions", npc: "Tournament Herald", map: "market", x: 142, y: 101,
+      place: "the Market Square", act: null, levels: null, power: null, waypoint: null, length: "About 20 minutes",
       knownFor: "Class uniques", style: "Single targets", uniques: [{ id: 61480, name: "Caddoc's Pennant" }],
       chase: { id: 61488, name: "Champion's Laurel" },
       stars: ["Clear it.", "Find the secret.", "Beat all eight.", "Win at Tier 5.", "Win with time left."], boss: 1063 },
@@ -167,14 +166,6 @@ const JOURNAL: JournalData = {
     monsters: [], bosses: [] }, { map: "a4_soul01", name: "Wakeful Heath", region: 10, hunt: 500, chests: 0,
     monsters: [], bosses: [] }] },
 };
-
-// Each building's odd levels give +1 STR and its even ones +1% ATK, which also stands in for the refine bonus. Poring
-// Cards feed the Forge, Jellopies the Storehouse, and Jellopy is the weekly material every week.
-const HALL: HallData = { ...loadHall(), bonuses: ["+# STR", "+#% ATK"], tabBonus: 1, refineBonus: 1,
-  levels: [0, 1, 2, 3, 4].map(() => Array.from({ length: 20 }, (_, i) => [[i % 2, 1]] as [number, number][])),
-  trophyStep: 2, materials: [[4001, 0, 5], [909, 4, 1]], weekly: [909],
-  trophies: [{ mob: 1002, venture: 0, where: "on Greenwood Road", race: "Plant", pct: 1 },
-    { mob: 1063, venture: 1, where: "for all five stars in the Poring King's Feast", race: "Brute", pct: 2 }] };
 
 // The real bonus families and refining table, with Jellopy as the only shard, Poring Cards as dust and Knives as the
 // only catalyst (Formless).
@@ -237,7 +228,6 @@ function setup(updatesDirectory = join(tmpdir(), "no-such-updates-folder"), para
     adventures: ADVENTURES,
     paragon,
     journal: JOURNAL,
-    hall: HALL,
     acts: ACTS,
     events: EVENTS,
     obtainable: OBTAINABLE,
@@ -348,9 +338,9 @@ test("layout_ShouldListTheRestUnderMore_WhenSignedIn", async () => {
   const body = await (await get("/updates", cookie)).text();
   const more = body.match(/<details class="drop more">[^]*?<\/details>/)?.[0] ?? "";
   assert.match(more, /<summary class="here">More<\/summary>/);
-  // Quests, Hall and Ranking are there too, shown only when the bar is too narrow for them.
+  // Quests and Ranking are there too, shown only when the bar is too narrow for them.
   assert.deepEqual([...more.matchAll(/<a href="([^"]+)"( class="squeeze")?/g)].map((link) => link[1] + (link[2] ?? "")),
-    ['/quests class="squeeze"', '/hall class="squeeze"', '/records class="squeeze"', "/acts", "/community", "/bonuses",
+    ['/quests class="squeeze"', '/records class="squeeze"', "/acts", "/community", "/bonuses",
       "/market", "/uniques", "/atlas", "/relics", "/download"]);
   // Board, Events and Updates are reached from the Community page, which is marked while you're on one of them.
   assert.match(more, /<a href="\/community" aria-current="page">Community<\/a>/);
@@ -766,7 +756,7 @@ test("databaseItem_ShouldListWhatAsksForIt_WhenGivenAnItemThatHasUses", async ()
   assert.match(body, /<h2>Used for<\/h2>[^]*?Hatter: <a href="\/database\/items\/1201">Knife<\/a><\/td><td>30, with 2/);
   assert.match(body, /Poring Card<\/a> and 20,000 zeny<\/td><td>Act 1 camp<\/td>/);
   assert.match(body,
-    /Guild Hall: Alchemy Lab<\/td><td>—<\/td><td>Quartermaster, Guild Hall<br><span class="muted">worth 1 Supply/);
+    /Trade: Quinn&#39;s trade<\/td><td>—<\/td><td>Quinn, Hunter&#39;s Rest<br><span class="muted">one a day/);
   assert.doesNotMatch(body, /Obtained from/);
 });
 
@@ -783,14 +773,14 @@ test("databaseItem_ShouldSayWhereTheAccountKeepsIt_WhenSignedIn", async () => {
   const { get, signIn, store } = setup();
   store.characters = [{ ...CHARACTER, accountId: 2000000 }, { ...CHARACTER, charId: 150001, name: "Kestrel",
     accountId: 2000000 }, { ...CHARACTER, charId: 150002, name: "Stranger", accountId: 2000001 }];
-  store.storages.set(2000000, [{ ...STACK, amount: 5 }, { ...STACK, itemId: 4001, amount: 9 }]);
-  store.storageTabs.set(2000000, [[{ ...STACK, amount: 2 }], [], [], [{ ...STACK, amount: 4 }], [{ ...STACK, amount: 6 }]]);
+  store.storages.set(2000000, [{ ...STACK, amount: 7 }, { ...STACK, itemId: 4001, amount: 9 }]);
+  store.storageTabs.set(2000000, [[], [], [], [{ ...STACK, amount: 4 }], [{ ...STACK, amount: 6 }]]);
   store.lockers.set(2000000, [{ id: 5, name: "Loot", slots: 100, kinds: 0 }]);
   store.inventories.set(150000, [{ ...STACK, amount: 2 }, { ...STACK, equip: 16 }]);
   store.carts.set(150001, [{ ...STACK, amount: 1200 }]);
   store.inventories.set(150002, [{ ...STACK, amount: 7 }]);
   const body = await (await get("/database/items/909", await signIn())).text();
-  assert.match(body, /<strong>You have 1,220:<\/strong> 5 in Kafra storage, 2 in Storehouse tab 1, 4 in the Gear Locker, /);
+  assert.match(body, /<strong>You have 1,220:<\/strong> 7 in Kafra storage, 4 in the Gear Locker, /);
   assert.match(body, /4 in the Gear Locker, 6 in your locker "Loot", 3 on Suyin \(1 equipped\), 1,200 in Kestrel's cart\./);
   assert.doesNotMatch(body, /Stranger/);
 });
@@ -814,7 +804,6 @@ test("crafting_ShouldAskToSignInAndShowTheTables_WhenSignedOut", async () => {
     /<td>STR, AGI, VIT, INT, DEX, LUK<\/td>\s*<td>[\d.]+%<\/td>\s*<td>5 to 10<\/td>\s*<td>8 to 12<\/td>/);
   assert.match(body,
     /Weapon element <span class="muted">\(one per item\)<\/span><\/td>\s*<td>[\d.]+%<\/td>\s*<td>—<\/td>\s*<td>—</);
-  assert.match(body, /Your Guild Hall&#39;s refine bonus adds to each chance\./);
   assert.match(body, /<td>\+4<\/td><td>Always<\/td>/);
   assert.match(body, /<td>\+5<\/td><td>75%<\/td>\s*<td>2 × <a href="\/database\/items\/60052">Tempering Stone<\/a><\/td>\s*<td>25,000 zeny<\/td>/);
   assert.doesNotMatch(body, /<th>With /);
@@ -1532,16 +1521,6 @@ test("crafting_ShouldAskBeforeSalvagingAndSendIt_WhenGivenCarriedLootGear", asyn
   assert.match(log, /Salvage the Knife \(2 bonuses\)/);
 });
 
-test("crafting_ShouldAddTheHallsRefineBonusUpToAHundred_WhenSignedInWithAHallBonus", async () => {
-  const { get, signIn, store } = setup();
-  // Every building at level 20: ten +1% levels each, so +50%.
-  store.halls.set(2000000, { levels: [20, 20, 20, 20, 20], supplies: [0, 0, 0, 0, 0] });
-  const body = await (await get("/crafting", await signIn())).text();
-  assert.match(body, /Your Guild Hall adds 50% to each chance, as shown\./);
-  assert.match(body, /<td>\+5<\/td><td>100%<\/td>/);
-  assert.match(body, /<td>\+10<\/td><td>75%<\/td>/);
-});
-
 test("crafting_ShouldShowTheCatalystsOptionsAndRaisedChances_WhenGivenACatalyst", async () => {
   const { get } = setup();
   const body = await (await get("/crafting?pool=0&tier=4&catalyst=1201")).text();
@@ -1668,7 +1647,7 @@ test("adventures_ShouldListEveryVentureWithTheAccountsRecords_WhenSignedIn", asy
   assert.match(body, /<h3>Stars: 2 of 5<\/h3>/);
   assert.match(body, /<li><strong>Find Mossbrook&#39;s secret\.<\/strong> \(earned\)<\/li>/);
   assert.match(body, /cleared it 3 times, best time 4:07, best Empowered clear at Tier 2\./);
-  assert.match(body, /Opened by <strong>Tournament Herald<\/strong> in the Guild Hall\./);
+  assert.match(body, /Opened by <strong>Tournament Herald<\/strong> in the Market Square\./);
   assert.match(body, /<h3>Stars: 0 of 5<\/h3>/);
   assert.match(body, /Your account hasn&#39;t cleared it yet\./);
 });
@@ -2678,45 +2657,22 @@ test("storage_ShouldListOnlyMatchingItems_WhenGivenASearch", async () => {
   assert.doesNotMatch(body, /Jellopy/);
 });
 
-test("storage_ShouldListATabsItems_WhenGivenATabTheStorehouseHasOpened", async () => {
-  const { get, signIn, store } = setup();
-  // Every second level of the test hall adds a tab, so level 4 opens two.
-  store.halls.set(2000000, { levels: [0, 0, 0, 0, 4], supplies: [0, 0, 0, 0, 0] });
-  store.storages.set(2000000, [STACK]);
-  store.storageTabs.set(2000000, [[], [{ ...STACK, itemId: 4001 }]]);
-  const body = await (await get("/storage?tab=2", await signIn())).text();
-  assert.match(body, /Poring Card/);
-  assert.doesNotMatch(body, /Jellopy/);
-  assert.match(body, /href="\/storage\?tab=2" class="here" aria-current="page">Storehouse tab 2</);
-  assert.doesNotMatch(body, /Storehouse tab 3/);
-});
-
 test("storage_ShouldSearchWithinTheTab_WhenGivenATabAndASearch", async () => {
   const { get, signIn, store } = setup();
-  store.halls.set(2000000, { levels: [0, 0, 0, 0, 4], supplies: [0, 0, 0, 0, 0] });
   store.storages.set(2000000, [{ ...STACK, itemId: 4001, amount: 7 }]);
-  store.storageTabs.set(2000000, [[], [STACK, { ...STACK, itemId: 4001 }]]);
-  const body = await (await get("/storage?tab=2&q=poring", await signIn())).text();
+  store.storageTabs.set(2000000, [[], [], [], [STACK, { ...STACK, itemId: 4001 }]]);
+  const body = await (await get("/storage?tab=4&q=poring", await signIn())).text();
   assert.match(body, /1 of 2 stacks matches\./);
   assert.doesNotMatch(body, /Jellopy/);
-  assert.match(body, /name="tab" value="2"/);
+  assert.match(body, /name="tab" value="4"/);
   assert.match(body, /href="\/storage\?q=poring">Kafra storage</);
 });
 
-test("storage_ShouldReturnNotFound_WhenGivenATabTheStorehouseHasNotOpened", async () => {
-  const { get, signIn, store } = setup();
-  const cookie = await signIn();
-  assert.equal((await get("/storage?tab=1", cookie)).status, 404);
-  store.halls.set(2000000, { levels: [0, 0, 0, 0, 4], supplies: [0, 0, 0, 0, 0] });
-  assert.equal((await get("/storage?tab=3", cookie)).status, 404);
-});
-
-test("storage_ShouldShowKafraStorageAndTheLockers_WhenTheStorehouseHasNoTabs", async () => {
+test("storage_ShouldShowKafraStorageAndTheLockers_WhenGivenABoughtLocker", async () => {
   const { get, signIn, store } = setup();
   store.lockers.set(2000000, [{ id: 5, name: "Potions", slots: 100, kinds: 0 }]);
   const body = await (await get("/storage", await signIn())).text();
   assert.match(body, /aria-current="page">Kafra storage<\/a><a href="\/storage\?tab=4">Gear Locker<\/a><a href="\/storage\?tab=5">Potions<\/a><a href="\/storage\?tab=new">Buy a locker<\/a><\/nav>/);
-  assert.doesNotMatch(body, /Storehouse tab/);
 });
 
 test("storage_ShouldReturnNotFound_WhenGivenALockerTheAccountHasNotBought", async () => {
@@ -2815,7 +2771,7 @@ test("storage_ShouldTakeBackAWaitingLockerChange_WhenItsCharacterIsOffline", asy
 
 test("accountPages_ShouldRedirectToLogin_WhenNotSignedIn", async () => {
   const { get } = setup();
-  for (const path of ["/characters", "/characters/150000", "/storage", "/journal", "/hall"]) {
+  for (const path of ["/characters", "/characters/150000", "/storage", "/journal"]) {
     assert.equal((await get(path)).headers.get("location"), "/login");
   }
 });
@@ -3393,98 +3349,6 @@ test("journal_ShouldReloadUntilTheAlbumRequestIsSaved_WhenACharacterIsOnline", a
     /Register every new card<\/span>\s*<span class="notice">2 cards bound into your album: \+10 Marks\./);
 });
 
-test("hall_ShouldShowEachBuildingsLevelProgressAndBonuses_WhenGivenAHall", async () => {
-  const { get, signIn, store } = setup();
-  store.halls.set(2000000, { levels: [2, 0, 0, 0, 20], supplies: [100, 0, 0, 0, 0] });
-  const body = await (await get("/hall", await signIn())).text();
-  assert.match(body, /<h3>Forge<\/h3>\s*<div><strong>Level 2<\/strong> of 20<\/div>[^]*?100 \/ 450 Supplies/);
-  assert.match(body, /100 \/ 450 Supplies to level 3[^]*?Next: \+1 STR\.[^]*?<li>\+1 STR<\/li><li>\+1% ATK<\/li>/);
-  assert.match(body, /<h3>Storehouse<\/h3>[^]*?The highest level\.[^]*?<li>\+10 STR<\/li><li>\+10% ATK<\/li>/);
-  assert.match(body, /<a href="\/database\/items\/909">Jellopy<\/a> counts double/);
-});
-
-test("hall_ShouldOfferOnlyTheBuildingsOwnMaterials_WhenGivenAnotherBuilding", async () => {
-  const { get, signIn, store } = setup();
-  store.storages.set(2000000, [{ ...STACK, amount: 5 }, { ...STACK, itemId: 4001, amount: 3 }]);
-  const body = await (await get("/hall", await signIn())).text();
-  assert.match(body, /Poring Card<\/a><\/td>\s*<td>3<\/td><td>15<\/td>/);
-  assert.doesNotMatch(body, /Jellopy<\/a> <span class="badge">/);
-  assert.doesNotMatch(body, /Donate everything/);
-});
-
-// The Storehouse takes the Forge's Poring Cards at half, 15 rounded up to 8, and the weekly Jellopies at double.
-test("hall_ShouldOfferEveryMaterialAtTheStorehouse_WhenGivenTheStorehouse", async () => {
-  const { get, signIn, store } = setup();
-  store.storages.set(2000000, [{ ...STACK, amount: 5 }, { ...STACK, itemId: 4001, amount: 3 }]);
-  const body = await (await get("/hall?building=4", await signIn())).text();
-  assert.match(body, /Jellopy<\/a> <span class="badge">Double this week<\/span><\/td>\s*<td>5<\/td><td>10<\/td>/);
-  assert.match(body, /Poring Card<\/a> <span class="muted">\(half\)<\/span><\/td>\s*<td>3<\/td><td>8<\/td>/);
-  assert.match(body, /Donate everything \(18 Supplies\)/);
-});
-
-test("hall_ShouldQueueADonationForTheWholeAccount_WhenGivenADonation", async () => {
-  const { post, signIn, store } = setup();
-  const response = await post("/hall/donate", { building: "4", item: "0" }, await signIn());
-  assert.equal(response.status, 302);
-  assert.equal(response.headers.get("location"), "/hall?building=4#donate");
-  assert.deepEqual(store.requests.map((r) => [r.accountId, r.charId, r.kind, r.arg]),
-    [[2000000, 0, "HallDonate", "4,0"]]);
-});
-
-test("hall_ShouldRefuseTheDonation_WhenGivenAnItemThatIsntAMaterial", async () => {
-  const { post, signIn, store } = setup();
-  const response = await post("/hall/donate", { building: "0", item: "1201" }, await signIn());
-  assert.equal(response.status, 400);
-  assert.match(await response.text(), /That donation isn&#39;t valid/);
-  assert.equal(store.requests.length, 0);
-});
-
-test("hall_ShouldTakeBackAWaitingDonation_WhenNoCharacterIsOnline", async () => {
-  const { get, post, signIn, store } = setup();
-  const cookie = await signIn();
-  store.characters = [{ ...CHARACTER, online: false, accountId: 2000000 }];
-  await post("/hall/donate", { building: "0", item: "4001" }, cookie);
-  assert.match(await (await get("/hall", cookie)).text(), /Forge: Poring Card<\/span>\s*<span class="muted">Waiting/);
-  const response = await post("/hall/cancel", { request: String(store.requests[0].id) }, cookie);
-  assert.equal(response.status, 302);
-  assert.equal(store.requests.length, 0);
-});
-
-test("hall_ShouldReloadUntilTheDonationIsSaved_WhenACharacterIsOnline", async () => {
-  const { get, post, signIn, store } = setup();
-  const cookie = await signIn();
-  store.characters = [{ ...CHARACTER, accountId: 2000000 }];
-  await post("/hall/donate", { building: "0", item: "4001" }, cookie);
-  assert.match(await (await get("/hall", cookie)).text(), /setTimeout\(\(\) => location\.reload\(\), 3000\)/);
-  const refused = await post("/hall/donate", { building: "0", item: "1201" }, cookie);
-  assert.equal(refused.status, 400);
-  assert.doesNotMatch(await refused.text(), /location\.reload|http-equiv="refresh"/);
-  Object.assign(store.requests[0], { state: "done", message: "15 Supplies for the Forge.", doneAt: new Date(0) });
-  assert.doesNotMatch(await (await get("/hall", cookie)).text(), /location\.reload/);
-});
-
-test("hall_ShouldKeepTheDonation_WhenACharacterIsOnline", async () => {
-  const { post, signIn, store } = setup();
-  const cookie = await signIn();
-  store.characters = [{ ...CHARACTER, accountId: 2000000 }];
-  await post("/hall/donate", { building: "0", item: "4001" }, cookie);
-  const response = await post("/hall/cancel", { request: String(store.requests[0].id) }, cookie);
-  assert.equal(response.status, 400);
-  assert.equal(store.requests.length, 1);
-});
-
-test("hall_ShouldShowEarnedTrophiesAndTheirBonus_WhenGivenAKillAndAVentureWithAllStars", async () => {
-  const { get, signIn, store } = setup();
-  store.journals.set(2000000, { ...journalRecord([]), kills: new Map([[1002, 1]]) });
-  store.ventures = [{ accountId: 2000000, venture: 1, stars: 31, clears: 1, bestTime: 0, bestTier: 0 }];
-  const body = await (await get("/hall", await signIn())).text();
-  assert.match(body, /<strong>2 of 2<\/strong> trophies[^]*?<strong>\+1%<\/strong> so far/);
-  assert.doesNotMatch(body, /class="unseen"|Not yet/);
-  store.ventures[0].stars = 30;
-  assert.match(await (await get("/hall", await signIn())).text(),
-    /<a href="\/database\/monsters\/1063" class="unseen">[^]*?Lunatic<\/span>\s*<span class="tier">Not yet/);
-});
-
 test("events_ShouldRedirectToLogin_WhenNotSignedIn", async () => {
   const { get } = setup();
   assert.equal((await get("/events")).headers.get("location"), "/login");
@@ -3496,22 +3360,20 @@ test("events_ShouldShowSantasQuestsAndTheAccountsProgress_WhenTheEventIsRunning"
     name: "Bram" }];
   store.inventories.set(150009, [{ ...STACK, itemId: 60019, amount: 1 }]);
   store.quests.set(150000, [{ questId: 90501, state: 1, counts: [12, 0, 0] }]);
-  store.storages.set(2000000, [{ ...STACK, itemId: 60021, amount: 2 }, { ...STACK, itemId: 60018, amount: 1 }]);
-  store.storageTabs.set(2000000, [[{ ...STACK, itemId: 60066, amount: 1 }], [], [],
-    [{ ...STACK, itemId: 60067, amount: 1 }]]);
+  store.storages.set(2000000, [{ ...STACK, itemId: 60021, amount: 2 }, { ...STACK, itemId: 60018, amount: 1 },
+    { ...STACK, itemId: 60066, amount: 1 }]);
+  store.storageTabs.set(2000000, [[], [], [], [{ ...STACK, itemId: 60067, amount: 1 }]]);
   store.accountNumberVars.set(2000000, new Map([["#XmasPresent", [20261215]], ["#AlbC", [1]]]));
-  store.journals.set(2000000, { ...journalRecord([]), kills: new Map([[31064, 1]]) });
   store.respawns = [{ map: "xm_fild01", mobId: 1002, respawnAt: new Date(Date.now() + 90_000) }];
   const body = await (await get("/events", await signIn())).text();
   assert.match(body, /Christmas <span class="pill up">On until Dec 31<\/span>/);
   assert.match(body, /The\s+<a href="\/guide\/christmas">Christmas guide<\/a> explains how it works\./);
-  assert.match(body, /<strong>Suyin: 40% done<\/strong> <span class="muted">2 of 5 in all,[^]*?aria-label="40% done"/);
+  assert.match(body, /<strong>Suyin: 33% done<\/strong> <span class="muted">1 of 3 in all,[^]*?aria-label="33% done"/);
   assert.match(body, /<h2>Santa's quests<\/h2>[\s\S]*?12 \/ 30 <a href="\/database\/monsters\/1002">Poring<\/a>/);
   assert.match(body, /Today's present:<\/strong> <span class="up">taken<\/span>/);
   assert.match(body, /2 of 5 on Suyin and in Kafra storage,\s+to trade with Santa/);
   assert.match(body, /1 of 1 cards, 0 of\s+1 boss cards\./);
   assert.match(body, /Poring Card<\/a> \(in your album\)/);
-  assert.match(body, /Monster 31064\s+<span class="up">earned<\/span>, Monster 31065\s+<span class="muted">not yet/);
   assert.match(body, /Lutie Snowfield<\/a><\/td>[\s\S]*?2 of 3 alive, next back/);
   assert.match(body, /<h2>Ends with the event<\/h2>[\s\S]*?0 of 1 done by Suyin\./);
   assert.match(body, /<li class="up"><a href="\/database\/items\/60018">Costume Antlers<\/a> \(Suyin or storage has/);
@@ -3564,10 +3426,8 @@ test("bonuses_ShouldTotalEachSourceAndAddThePickedCharactersOwn_WhenSignedIn", a
   // Suyin finished The Silted Well and left Swordman at job level 50.
   store.quests.set(150000, [{ questId: 92001, state: 2, counts: [] }]);
   store.numbers.set(150000, new Map([["JobTrained", 1], ["JobTrainedCls", 1]]));
-  // The Forge's first level gives STR +1.
-  store.halls.set(you, { levels: [1, 0, 0, 0, 0], supplies: [0, 0, 0, 0, 0] });
   const mine = await (await get("/bonuses", cookie)).text();
-  assert.match(mine, new RegExp("STR \\+11</strong></td>\\s*<td>Legacy \\+1, Guild Hall \\+1, Collections \\+1, "
+  assert.match(mine, new RegExp("STR \\+10</strong></td>\\s*<td>Legacy \\+1, Collections \\+1, "
     + "Suyin&#39;s full training \\+7, Suyin&#39;s Ascendancy board \\+1<"));
   assert.match(mine, /Damage against bosses \+6%<\/strong><\/td>\s*<td>Legacy \+1%, Suyin&#39;s Honors \+5%</);
   assert.match(mine, new RegExp("Max HP \\+14%</strong></td>\\s*<td>Legacy \\+1%, Class Mastery \\+6%, "
@@ -3584,12 +3444,12 @@ test("bonuses_ShouldTotalEachSourceAndAddThePickedCharactersOwn_WhenSignedIn", a
   assert.match(bo, /Bo hasn&#39;t left a first class fully trained/);
 });
 
-test("bonuses_ShouldListPlaceBoundBonusesApartAndTotalTrophyRaces_WhenSignedIn", async () => {
+test("bonuses_ShouldListPlaceBoundBonusesApart_WhenSignedIn", async () => {
   const { get, signIn, store } = setup();
   const cookie = await signIn();
   const you = store.accounts[0].accountId;
   store.characters = [{ ...CHARACTER, accountId: you }];
-  // 1002 is at Mastery IV and gives the Plant trophy; 100 monsters mastered; Greenwood Road is Devoted, with its
+  // 1002 is at Mastery IV; 100 monsters mastered; Greenwood Road is Devoted, with its
   // Hunter star; Suyin killed 300 there and logged out 10 minutes later, 50 minutes of streak left. Her Spore Hollow
   // streak has lapsed, and Kestrel's is another character's.
   store.journals.set(you, { ...journalRecord([]), kills: new Map([[1002, 1000]]), mastered: 100,
@@ -3601,7 +3461,6 @@ test("bonuses_ShouldListPlaceBoundBonusesApartAndTotalTrophyRaces_WhenSignedIn",
   { name: "Kestrel", map: "a1_fild02", kills: 50, last: ago(60), loggedOut: null, online: true }]);
   const body = await (await get("/bonuses", cookie)).text();
   assert.match(body, /Damage against all monsters \+2%<\/strong><\/td>\s*<td>Bestiary \+2%</);
-  assert.match(body, /Damage against Plants \+1%<\/strong><\/td>\s*<td>Guild Hall \+1%</);
   assert.match(body, /<strong>Mastery IV<\/strong>, 1 monster: its drops \+50%, damage to it \+5%/);
   assert.match(body, /<strong>Act 1<\/strong>,\s*1 of \d+ stars, 0 of 2 maps mastered: drops up to \+4% on its/);
   assert.match(body,

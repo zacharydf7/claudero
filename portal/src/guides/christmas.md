@@ -88,16 +88,12 @@ count double in December:
 Half of the first bonus comes early, at a quarter of the regular cards, and half of the second at three quarters. The
 set's cards come only from the event, so the Album Keeper's spare-card trade doesn't offer them.
 
-## Trophies
-
-Killing the Blizzard Knight or Krampus earns its trophy in your account's Guild Hall, for good.
-
 ## After December
 
 Only Santa's quests, daily present and shop and the Workshop Elf's crafting stop until next December. Until then, Santa
 trades leftover candy canes for Shard Dust, 1 for 1, and so does the [Relics page](/relics). The four costume hats and the Elf's three pieces of gear come only from Santa and the Elf,
-so the [Events](/events) page lists them and marks the ones each character carries or you keep in Kafra storage, a
-Storehouse tab or a locker.
+so the [Events](/events) page lists them and marks the ones each character carries or you keep in Kafra storage or
+a locker.
 Everything else stays all year: Lutie, the Snowfield and the Toy Factory, their monsters and everything they drop
-(candy canes and Krampus's Horns included, for next December), the Map Stars chests, the album set and the trophies.
+(candy canes and Krampus's Horns included, for next December), the Map Stars chests and the album set.
 Your uniques and costumes stay too.

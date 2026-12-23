@@ -569,8 +569,8 @@ Body:
       NoAuction: false
   # Official quest items that monsters on the custom maps drop (#72): Dragon's Mane (Roost Wyrmlings, Greenscale
   # Broodmothers and Dracos), Crystalized Teardrop (Aqua and Tide Elementals) and Unripe Acorn (Ratas). Official
-  # data keeps them out of storage, carts, trades, mail and auctions. Here they're ordinary loot (the Guild Hall
-  # takes the first two as Supplies), so they can be stored and traded like any other drop.
+  # data keeps them out of storage, carts, trades, mail and auctions. Here they're ordinary loot, so they can
+  # be stored and traded like any other drop.
   - Id: 6073
     Name: Dragon's Mane
     Trade:

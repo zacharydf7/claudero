@@ -274,7 +274,7 @@ function	script	F_ParagonSpent	{
 function	script	F_ParagonRespecCost	{
 	if (!$@ParagonFees)
 		return 0;
-	.@week = (gettimetick(2) + 3 * 86400) / 604800;	// as in F_HallWeekly: 1 January 1970 was a Thursday
+	.@week = (gettimetick(2) + 3 * 86400) / 604800;	// as in F_CardBountyWeek: 1 January 1970 was a Thursday
 	if (ParagonWeek != .@week) {
 		ParagonWeek = .@week;
 		ParagonPaid = 0;

@@ -5,9 +5,9 @@ with modifiers that make a run harder and pay more.
 
 ## Opening Waystones
 
-Waystones open at the Star Atlas in the Guild Hall, for a character who has reached Ascendancy and beaten the Valkyrie
-Queen at the top of Act 5. Once one of your characters has opened them, your account's other Ascendancy characters can
-use them without beating Act 5.
+Waystones open at the Star Atlas in the Market Square, for a character who has reached Ascendancy and beaten the
+Valkyrie Queen at the top of Act 5. Once one of your characters has opened them, your account's other Ascendancy
+characters can use them without beating Act 5.
 
 The Atlas always opens a plain Tier 1 Waystone for free. It also sells plain Waystones for 10 Marks per tier, up to one
 tier past your account's best clear. Beating each band's guardian opens the next band for your account: the Dread guardian
@@ -44,8 +44,8 @@ objectives:
 - **Kill the map's boss.** Its HP follows the tier. Before modifiers, it never has more than the band's guardian.
 - **Fill the rift:** kill monsters until it's full, then kill the guardian that comes through.
 
-The Waykeeper inside can send you back to the Guild Hall, or give up the run for everyone in it. A run given up has no
-chest.
+The Waykeeper inside can send you back to the Market Square, or give up the run for everyone in it. A run given up has
+no chest.
 
 ## Modifiers
 

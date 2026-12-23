@@ -19134,9 +19134,8 @@ S_Skill:
 
 // F_Power <breakdown>: the attached character's power, also saved in Power, from their permanent stats
 // (getpermanentstats): gear, cards, skills and lasting bonuses, no buffs or meals. Damage % bonuses count when they're
-// the plain kind for every race, element, size or class, such as the Bestiary's mastery bonus and the Guild Hall's
-// building bonuses, or melee attack defense; those for one race, element, size or monster, only against bosses, or only
-// for some attacks, don't.
+// the plain kind for every race, element, size or class, such as the Bestiary's mastery bonus, or melee attack
+// defense; those for one race, element, size or monster, only against bosses, or only for some attacks, don't.
 // The damage a second they deal to a typical monster of their level and the damage they can take from it each go on
 // the curve (F_PowerOnCurve) as if the other matched it, as @power_attack and @power_defense, and power is their
 // average. @power_hit gets the smallest single hit that kills them (F_HitWarning). With <breakdown> 1, @power_dps and

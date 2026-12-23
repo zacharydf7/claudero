@@ -161,7 +161,6 @@ function	script	F_BestReach	{
 				callfunc "F_LegacyAddXP", $@LegacyMvp, "first kill of " + .@name$;
 			#BestFound++;
 			dispbottom "Bestiary: " + .@name$ + " discovered. (@bestiary)";
-			callfunc "F_HallTrophy", .@mob;	// the Guild Hall's trophy, if it's a trophy boss (hall.txt)
 			for (.@i = 0; .@i < getarraysize($@BestFoundAt); .@i++) {
 				if (#BestFound == $@BestFoundAt[.@i]) {
 					#CASHPOINTS += $@BestFoundMarks[.@i];
