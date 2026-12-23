@@ -620,9 +620,7 @@ S_Ask:
 	.IsFalse = .Half && rand(2);
 	.@said$ = (.Half ? (.IsFalse ? .False$[rand(getarraysize(.False$))] : "The Allfather says") + ": " : "") +
 		.Order$[.Asked];
-	unitstopattack .Boss;
-	unitstopwalk .Boss, USW_FORCE_STOP;
-	setunitdata .Boss, UMOB_MODE, 0;
+	callfunc "F_BossHold", .Boss;
 	unittalk .Boss, "The Seat-Taker : " + .@said$;
 	mapannounce .Map$, .@said$, bc_map, 0xFFE070;
 	return;

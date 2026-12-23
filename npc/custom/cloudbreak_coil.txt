@@ -658,9 +658,7 @@ S_Hurt:
 
 // S_Hold: he stands still, facing where he faces.
 S_Hold:
-	unitstopattack .Boss;
-	unitstopwalk .Boss, USW_FORCE_STOP;
-	setunitdata .Boss, UMOB_MODE, 0;
+	callfunc "F_BossHold", .Boss;
 	return;
 
 // S_Ready: his stance is over, and he goes on fighting.

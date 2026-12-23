@@ -291,7 +291,7 @@ OnAccused:
 		.Caught = gettimetick(2) + .CaughtFor;
 		callsub S_Disperse;
 		callfunc "F_BossShow", .Hangman, .Map$, .HoodX[.Real], .HoodY;
-		setunitdata .Hangman, UMOB_MODE, 0;
+		callfunc "F_BossHold", .Hangman;
 		setunitdata .Hangman, UMOB_DAMAGETAKEN, .CaughtTakes;
 		unittalk .Hangman, "The Hangman : ...How did you know?";
 		areaannounce .Map$, .StandX - 20, .StandY - 20, .StandX + 20, .StandY + 20, "That's him, and he's forgotten " +

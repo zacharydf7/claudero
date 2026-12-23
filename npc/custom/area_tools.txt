@@ -44,6 +44,17 @@ function	script	F_Boss	{
 	return .@boss;
 }
 
+// F_BossHold <boss>: the boss stands still: it can't move, attack or look for anyone until UMOB_MODE is set back. Only
+// those modes go: without the rest it would be no boss and no MVP, and whoever killed it now would get no MVP reward.
+function	script	F_BossHold	{
+	getunitdata getarg(0), .@mob;
+	unitstopattack getarg(0);
+	unitstopwalk getarg(0), USW_FORCE_STOP;
+	setunitdata getarg(0), UMOB_MODE, getmonsterinfo(.@mob[UMOB_MOBID], MOB_MODE) & ~(MD_CANMOVE | MD_CANATTACK |
+		MD_AGGRESSIVE | MD_ASSIST | MD_CASTSENSORIDLE | MD_CASTSENSORCHASE);
+	return;
+}
+
 // F_BossHide <boss>, <map>, <x>, <y>: the boss is gone from sight, and waits at the point: it can't be seen or hurt.
 function	script	F_BossHide	{
 	unitstopattack getarg(0);

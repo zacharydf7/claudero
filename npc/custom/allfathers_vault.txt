@@ -608,9 +608,7 @@ S_Fight:
 	.@beat = ++.Beat % (2 * .Cycle);
 	if (.@beat % .Cycle == 3) {
 		.Sweeping = true;
-		unitstopattack .Boss;
-		unitstopwalk .Boss, USW_FORCE_STOP;
-		setunitdata .Boss, UMOB_MODE, 0;
+		callfunc "F_BossHold", .Boss;
 		.SweepX = .@mob[UMOB_X];
 		.SweepY = .@mob[UMOB_Y];
 		movenpc "#avarms", .SweepX, .SweepY;
@@ -644,7 +642,7 @@ S_Fade:
 		if (.Prey)
 			getmapxy .@map$, .SweepX, .SweepY, BL_PC, .Prey;
 		callfunc "F_BossShow", .Boss, .Map$, .SweepX, .SweepY;
-		setunitdata .Boss, UMOB_MODE, 0;
+		callfunc "F_BossHold", .Boss;
 		setunitdata .Boss, UMOB_DAMAGETAKEN, 200;
 		movenpc "#avarms", .SweepX, .SweepY;
 		specialeffect EF_LOCKON, AREA, "#avarms";

@@ -44,6 +44,14 @@ def late_arrays(text):
     return found
 
 
+def lost_rewards(text):
+    """The bosses given a mode of 0 while they can still be hurt, which takes their immunities and an MVP's reward
+    too (F_BossHold)."""
+    lines = text.split('\n')
+    return [line.strip() for i, line in enumerate(lines) if 'UMOB_MODE, 0;' in line
+            and not any('UMOB_DMGIMMUNE, 1;' in near for near in lines[max(i - 2, 0):i + 3])]
+
+
 class ScriptTrapTests(unittest.TestCase):
     def test_scanned_elements_should_find_only_bare_elements_when_given_calls(self):
         self.assertEqual(scanned_elements('min(.@mob[UMOB_MAXHP], 5); max(1, .@a[.@i] + 1); min(.@n, f(.@a[2]));'
@@ -53,6 +61,15 @@ class ScriptTrapTests(unittest.TestCase):
     def test_scripts_should_not_give_min_or_max_an_element_when_loaded(self):
         for path in SCRIPTS:
             self.assertEqual(scanned_elements(path.read_text(encoding='utf-8')), [], path.name)
+
+    def test_lost_rewards_should_find_only_what_can_be_hurt_when_given_scripts(self):
+        hold = '\tsetunitdata .Boss, UMOB_MODE, 0;\n'
+        self.assertEqual(lost_rewards(hold + '\tsetunitdata .Boss, UMOB_DAMAGETAKEN, 200;\n'), [hold.strip()])
+        self.assertEqual(lost_rewards('\tsetunitdata .Boss, UMOB_DMGIMMUNE, 1;\n' + hold), [])
+
+    def test_scripts_should_not_take_an_mvps_reward_when_it_stands_still(self):
+        for path in SCRIPTS:
+            self.assertEqual(lost_rewards(path.read_text(encoding='utf-8')), [], path.name)
 
     def test_late_arrays_should_find_what_a_duplicate_reads_when_only_the_source_fills_it(self):
         start = 'OnInit:\n\tif (strnpcinfo(2) == "") {\n\t\tsetarray $@A, 1;\n\t\tend;\n\t}\n'
