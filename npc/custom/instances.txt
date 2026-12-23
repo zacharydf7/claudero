@@ -55,9 +55,9 @@
 
 // F_DeepBonusLeft "<daily key>"{, <rolls>}: how many of today's bonus rolls the character has left in a kind of run,
 // whose character variables are <key>Day and <key>Clears. The acts' keys are A<act>Deep. A kind of run has three
-// rolls a day unless <rolls> says otherwise.
+// rolls a day, four with the Atlas tree's Fourth Roll (atlas.txt), unless <rolls> says otherwise.
 function	script	F_DeepBonusLeft	{
-	.@daily = getarg(1, 3);
+	.@daily = getarg(1, 3 + callfunc("F_AtlasHas", #AtlasTree, "Fourth Roll"));
 	if (getd(getarg(0) + "Day") != gettime(DT_YYYYMMDD))
 		return .@daily;
 	return max(.@daily - getd(getarg(0) + "Clears"), 0);
@@ -143,7 +143,7 @@ function	script	F_DeepSpawn	{
 	.@map$ = instance_mapname('Map$);
 	for (.@i = 0; .@i < .@count; .@i++) {
 		areamonster .@map$, getarg(0) - 4, getarg(1) - 4, getarg(0) + 4, getarg(1) + 4, "--ja--",
-			'Mobs[rand(getarraysize('Mobs))], 1;
+			callfunc("F_AtlasMob", 'Mobs[rand(getarraysize('Mobs))]), 1;
 		if ('WayTier)
 			callfunc "F_WayScale", 1;
 		callfunc "F_RunHalf", 1;
@@ -518,15 +518,21 @@ function	script	F_DeepClear	{
 		callfunc "F_VenNext";
 		return;
 	}
+	if ('Atlas)
+		if (callfunc("F_AtlasHold", getarg(0), getarg(1)))
+			return;
 	stopnpctimer;
 	'State = 2;
-	'ClearTick = gettimetick(2);
+	if (!'OverEnd)	// Overtime doesn't count (atlas.txt)
+		'ClearTick = gettimetick(2);
 	// Each clear's length, by kind of run, objective and party size, to tune the chest's pay for length (#176)
 	logmes "Run cleared: " + 'Daily$ + " " + 'ObjFunc$ + ", " + 'StartUsers + " inside at the start, top level " +
 		callfunc("F_TopLevelOn", instance_mapname('Map$)) + ", " + ('ClearTick - 'StartTick) + " s";
 	callfunc "F_DeepUnmark";
 	.@map$ = instance_mapname('Map$);
 	killmonster .@map$, "All";
+	if ('Atlas)
+		callfunc "F_AtlasMarks";
 	.@chest$ = instance_npcname('Chest$);
 	setarray .@dx, 2, -2, 0, 0, 2, -2, 2, -2, 0;
 	setarray .@dy, 0, 0, 2, -2, 2, 2, -2, -2, 0;
@@ -622,8 +628,8 @@ S_Pack:
 	.@y += .@dy[.@s];
 	.@size = 3 * 'PackMult / 10;
 	for (.@i = 0; .@i < .@size && 'QueueAt < 'QueueLen; .@i++) {
-		areamonster instance_mapname('Map$), .@x - 2, .@y - 2, .@x + 2, .@y + 2, "--ja--", 'Queue['QueueAt], 1,
-			'Guide$ + "::OnRunMobDead";
+		areamonster instance_mapname('Map$), .@x - 2, .@y - 2, .@x + 2, .@y + 2, "--ja--",
+			callfunc("F_AtlasMob", 'Queue['QueueAt]), 1, 'Guide$ + "::OnRunMobDead";
 		if ('WayTier)
 			callfunc "F_WayScale", 1;
 		callfunc "F_RunHalf", 1;
@@ -745,20 +751,19 @@ function	script	F_DeepBoss	{
 	else if (.@do$ == "length")
 		return 10;
 	else if (.@do$ == "start") {
-		monster instance_mapname('Map$), 'BossX, 'BossY, "--ja--", 'BossId, 1, 'Guide$ + "::OnRunMobDead", Size_Large;
-		'Boss = $@mobid[0];
-		if ('WayTier)
-			callfunc "F_WayScale", 1;
-		if ('Way && !'Guard)
-			callfunc "F_WayBoss";
-		getunitdata 'Boss, .@b;
-		.@hp = .@b[UMOB_MAXHP] * 'BossMult / 10;
-		setunitdata 'Boss, UMOB_MAXHP, .@hp;
-		setunitdata 'Boss, UMOB_HP, .@hp;
+		'Boss = callfunc("F_DeepBossUp", 'BossId, 'BossX, 'BossY, "OnRunMobDead");
 		'Calls = 0;
+		if ('Atlas)
+			callfunc "F_AtlasBoss";
 	} else if (.@do$ == "mark")
 		viewpointmap instance_mapname('Map$), 1, 'BossX, 'BossY, 1, 0xFF0000;
 	else if (.@do$ == "dead") {
+		// A wave's last deaths can still be reported once Unfinished Business has brought the boss (F_AtlasHold).
+		if (unitexists('Boss)) {
+			getunitdata 'Boss, .@b;
+			if (.@b[UMOB_HP] > 0)
+				return 0;
+		}
 		.@x = 'BossX;
 		.@y = 'BossY;
 		if (playerattached()) {
@@ -767,6 +772,9 @@ function	script	F_DeepBoss	{
 				callfunc "F_BestKill", killedrid;
 			getmapxy(.@m$, .@x, .@y, BL_PC);
 		}
+		if ('Atlas)
+			if (callfunc("F_AtlasBossDead", .@x, .@y))
+				return 0;
 		callfunc "F_DeepClear", .@x, .@y;
 	} else if (.@do$ == "tick") {
 		if (!unitexists('Boss))
@@ -787,6 +795,23 @@ function	script	F_DeepBoss	{
 		}
 	}
 	return 0;
+}
+
+// callfunc("F_DeepBossUp", <monster>, <x>, <y>, "<label>"): spawns a run's boss there, with its HP grown with the party
+// ('BossMult), and its death told to the guide's <label>. Returns its unit.
+function	script	F_DeepBossUp	{
+	monster instance_mapname('Map$), getarg(1), getarg(2), "--ja--", getarg(0), 1, 'Guide$ + "::" + getarg(3),
+		Size_Large;
+	.@boss = $@mobid[0];
+	if ('WayTier)
+		callfunc "F_WayScale", 1;
+	if ('Way && !'Guard)
+		callfunc "F_WayBoss", .@boss;
+	getunitdata .@boss, .@b;
+	.@hp = .@b[UMOB_MAXHP] * 'BossMult / 10;
+	setunitdata .@boss, UMOB_MAXHP, .@hp;
+	setunitdata .@boss, UMOB_HP, .@hp;
+	return .@boss;
 }
 
 // The key monsters of the Totems and Champions objectives (#176): three ('Key), raised at three different relic
@@ -1087,12 +1112,16 @@ function	script	F_DeepEscort	{
 		case 3:
 			callsub S_Leave;
 		}
+		if ('Atlas)
+			callfunc "F_AtlasLure";
 		if ('State) {
 			mes "[" + strnpcinfo(1) + "]";
 			mes "Someone already started. Go!";
 			close;
 		}
 		'Story = .@story && .@pick == 1;
+		if ('Atlas)
+			copyarray 'Lure, @atlas_lure, getarraysize(@atlas_lure);
 		close2;
 		callsub S_Start;
 		end;
@@ -1161,6 +1190,8 @@ S_Start:
 		callfunc "F_WayStart";
 	'PackMult = 'Mult * 2;	// twice the monsters in each pack, each at half (F_RunHalf)
 	callfunc 'ObjFunc$, "start";
+	if ('Atlas)
+		callfunc "F_AtlasStart";
 	instance_announce 0, strnpcinfo(1) + ": Go! " + callfunc('ObjFunc$, "goal"), bc_map, "0xFFFF00";
 	callfunc 'ObjFunc$, "mark";
 	initnpctimer;
@@ -1169,6 +1200,22 @@ S_Start:
 OnRunMobDead:
 	if ('State == 1)
 		callfunc 'ObjFunc$, "dead";
+	end;
+
+// The Atlas tree's (atlas.txt): a kill in the run, the second boss's death and the Card Thief's.
+OnAtlasKill:
+	if ('State == 1)
+		callfunc "F_AtlasKill";
+	end;
+
+OnTwinDead:
+	if ('State == 1)
+		callfunc "F_AtlasTwinDead";
+	end;
+
+OnCardThief:
+	if ('State == 1)
+		callfunc "F_AtlasCaught";
 	end;
 
 // A monster spawned with this label and UMOB_KILLEVENT off gives no kill rewards: its kill runs this, and nothing else.
@@ -1184,6 +1231,8 @@ OnTimer2000:
 	if ('State != 1)
 		end;
 	callfunc 'ObjFunc$, "tick";
+	if ('Atlas)
+		callfunc "F_AtlasTick";
 	if ('WayTier > 5)
 		callfunc "F_WayCast";
 	initnpctimer;
@@ -1329,7 +1378,10 @@ OnInstanceInit:
 	.@len = 10;
 	if (.@act)
 		.@len = callfunc('ObjFunc$, "length");
-	.@bonus = callfunc("F_DeepBonusLeft", 'Daily$, 'Venture ? 1 : 3);	// one a day for a Venture
+	if ('Venture)
+		.@bonus = callfunc("F_DeepBonusLeft", 'Daily$, 1);	// one a day
+	else
+		.@bonus = 'Gilded ? 1 : callfunc("F_DeepBonusLeft", 'Daily$);	// a gilded run (atlas.txt) uses none
 	.@spent = !.@bonus && (.@act || 'Venture);
 	.@draws = (.@act ? .@len * 4 / 15 : 3) + (.@bonus > 0);
 	if (.@spent)
@@ -1412,19 +1464,22 @@ OnInstanceInit:
 	if ('Payout$ != "" && !.@spent)
 		callfunc 'Payout$, .@id, .@amount;
 	callfunc "F_CrateRoom", .@pay, .@id, .@amount;
+	callfunc "F_AtlasRoom", .@id, .@amount;
 	if (!checkweight2(.@id, .@amount) || !callfunc("F_WayRoom", .@m)) {
 		mes "You're carrying too much to take your share. Make some room and come back.";
 		close;
 	}
 	if (.@fortune)
 		.@cache = callfunc("F_FortunePick");
+	if ('Atlas)
+		callfunc "F_AtlasAsk";
 	'Got[getcharid(0)] = 1;
 	.@today = gettime(DT_YYYYMMDD);
 	if (getd('Daily$ + "Day") != .@today) {
 		setd 'Daily$ + "Day", .@today;
 		setd 'Daily$ + "Clears", 0;
 	}
-	setd 'Daily$ + "Clears", getd('Daily$ + "Clears") + 1;
+	setd 'Daily$ + "Clears", getd('Daily$ + "Clears") + !'Gilded;
 	mes 'ChestText$;
 	if (.@fortune) {
 		#Fortune--;

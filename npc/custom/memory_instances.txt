@@ -247,19 +247,20 @@ function	script	F_MemClear	{
 	for (.@k = 0; .@k < .@n; .@k++) {
 		if (!attachrid(.@aids[.@k]))
 			continue;
-		callsub S_Give, $@MemRelic[.@i], callfunc("F_MemPays", .@run, $@MemRelicN[.@i]);
+		callfunc "F_GiveOrDrop", $@MemRelic[.@i], callfunc("F_MemPays", .@run, $@MemRelicN[.@i]);
 		if (#MemCleared & (1 << .@i))
 			continue;
 		#MemCleared |= 1 << .@i;
 		callfunc "F_LegacyAddXP", $@LegacyMvp, "first clear of " + $@MemLabel$[.@i];
 		if ($@MemReward[.@i])
-			callsub S_Give, $@MemReward[.@i], $@MemRewardN[.@i];
+			callfunc "F_GiveOrDrop", $@MemReward[.@i], $@MemRewardN[.@i];
 	}
 	enablenpc instance_npcname("Locked Chest#Mem" + .@i, .@run);
 	return;
+}
 
-// S_Give <item>, <amount>: puts it in the bag, or at the player's feet when it doesn't fit.
-S_Give:
+// F_GiveOrDrop <item>, <amount>: puts it in the attached player's bag, or at their feet when it doesn't fit.
+function	script	F_GiveOrDrop	{
 	if (checkweight(getarg(0), getarg(1))) {
 		getitem getarg(0), getarg(1);
 		return;

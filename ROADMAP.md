@@ -31,7 +31,7 @@ item on the board.
   Windscar Adrift and Cloudbreak Coil, islands to fly between and a pass two armies fight over, with new monsters, cards
   and bosses, two dishes and the fifth re-forging step, then Rimeholt Asunder and the Allfather's Vault, where monsters
   slide, halls have rules and a voice gives orders, with the rest of its story, five side quests in all and a hat, then
-  the Sky Fortress and the Temple of the Demon God as Memory Instances.
+  the Sky Fortress and the Temple of the Demon God as Memory Instances, and the Atlas tree for Waystone runs.
 
 ## Next
 

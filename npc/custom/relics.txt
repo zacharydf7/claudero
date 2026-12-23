@@ -180,7 +180,7 @@ function	script	F_RelicMenu	{
 
 // F_MemChest <instance>: the boss's chest in a Memory Instance: one share for each player and run, for
 // a Fortune charge: more relics and a targeted cache (F_FortuneCache in fortune.txt). It asks first, so it doesn't
-// follow the Star Atlas's setting for Waystone chests.
+// follow the Star Atlas's setting for Waystone chests. The Atlas tree's Kept Door pays for the day's first (atlas.txt).
 function	script	F_MemChest	{
 	.@relic = $@MemRelic[getarg(0)];
 	.@n = callfunc("F_MemPays", instance_id(), $@MemChestN[getarg(0)]);
@@ -190,13 +190,17 @@ function	script	F_MemChest	{
 		close;
 	}
 	.@charges = callfunc("F_Fortune");
+	.@free = callfunc("F_AtlasHas", #AtlasTree, "Kept Door") && #AtlasDoorDay != gettime(DT_YYYYMMDD);
 	mes "It's locked tight, but a little fortune would open it. Inside are " + .@n + " " + getitemname(.@relic)
 		+ " and a cache of your choice.";
-	mes "^777777(It takes 1 Fortune charge. You have " + .@charges + ", and gain 6 each day.)^000000";
-	if (!.@charges)
+	if (.@free)
+		mes "^777777(Your Atlas tree's Kept Door opens it without a Fortune charge today.)^000000";
+	else
+		mes "^777777(It takes 1 Fortune charge. You have " + .@charges + ", and gain 6 each day.)^000000";
+	if (!.@charges && !.@free)
 		close;
 	next;
-	if (select("Open it for 1 Fortune charge:Leave it") == 2)
+	if (select((.@free ? "Open it" : "Open it for 1 Fortune charge") + ":Leave it") == 2)
 		close;
 	mes "[" + strnpcinfo(1) + "]";
 	// Room for the heaviest cache there is, four shards and the relics.
@@ -210,15 +214,18 @@ function	script	F_MemChest	{
 	next;
 	.@cache = callfunc("F_FortunePick", false);
 	// Checked again: the menu leaves time to open the chest from another window or spend the charge elsewhere.
-	if ('ChestGot[getcharid(0)] || callfunc("F_Fortune") < 1 || !checkweight2(.@id, .@amount)) {
+	if ('ChestGot[getcharid(0)] || (callfunc("F_Fortune") < 1 && !.@free) || !checkweight2(.@id, .@amount)) {
 		mes "The lock won't turn now. Try again.";
 		close;
 	}
 	'ChestGot[getcharid(0)] = 1;
-	#Fortune--;
+	if (.@free)
+		#AtlasDoorDay = gettime(DT_YYYYMMDD);
+	else
+		#Fortune--;
 	getitem .@relic, .@n;
 	callfunc "F_FortuneCache", .@cache;
-	logmes "Relic chest: opened for a Fortune charge";
+	logmes "Relic chest: opened for " + (.@free ? "Kept Door" : "a Fortune charge");
 	mes "The lock gives. Fortune charges left: " + #Fortune + ".";
 	close;
 }

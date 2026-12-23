@@ -56,6 +56,8 @@ import { GEAR_LOCKER, LOCKER_MARKS, lockerRequest, nextLocker } from "./lockers.
 import type { LooksData } from "./looks.ts";
 import { EQUIP_BITS } from "./calc/character.ts";
 import type { Runs } from "./calc/runs.ts";
+import { ATLAS_KINDS, type AtlasData, atlasKeys, atlasOffer, atlasProgress, treeAfter } from "./atlas.ts";
+import { atlasPage } from "./atlasViews.ts";
 import { bootsUpgrades, CANDY_CANE, isBoots, isRelicTrade, MAX_RELIC_TRADE, type RelicInstance } from "./relics.ts";
 import { relicsPage } from "./relicsViews.ts";
 import { currentLootKeep, LOOT_KEEP_KEYS, lootKeepArg, lootKeepChange, lootKeepList } from "./lootKeep.ts";
@@ -109,6 +111,8 @@ export interface AppOptions {
   looks: LooksData;
   /** Each Memory Instance's relic exchange, from relics.json. */
   relics: RelicInstance[];
+  /** The Atlas tree, from atlas.json. */
+  atlas: AtlasData;
   /** Every unique's tier, skills and price, from uniques.json. */
   uniques: UniqueData;
   /** How long runs take, from calc/runs.json. */
@@ -160,7 +164,7 @@ const SAVING_SECONDS = 5;
 export function createApp(options: AppOptions): Hono<Env> {
   const {
     store, probe, listDownloads, readUpdates, hunt, database, itemUses, adventures, paragon, journal, hall, acts, events,
-    obtainable, crafting, bonuses, skills, looks, relics, uniques, runs, guides, serverName, secret,
+    obtainable, crafting, bonuses, skills, looks, relics, atlas, uniques, runs, guides, serverName, secret,
   } = options;
   const now = options.now ?? (() => Math.floor(Date.now() / 1000));
   const copies = albumCopies(bonuses.album, crafting.originals);
@@ -1148,6 +1152,56 @@ export function createApp(options: AppOptions): Hono<Env> {
       return showHall(c, 0, "That donation isn't waiting anymore. Reload the page to see where it stands.");
     }
     return c.redirect("/hall#donate");
+  });
+
+  // The Atlas tree, after a refused change with its `error`. It reloads as the Guild Hall's page does.
+  const loadAtlasView = async (accountId: number) => {
+    const [numbers, record, marks, all, characters] = await Promise.all([
+      store.accountNumbers(accountId, atlasKeys(atlas)), store.accountJournal(accountId), store.accountMarks(accountId),
+      store.webRequests(accountId, REQUESTS_READ), store.accountCharacters(accountId)]);
+    const requests = all.filter((r) => ATLAS_KINDS.includes(r.kind));
+    return { progress: atlasProgress(atlas, journal.stars, numbers, record), marks, requests,
+      settling: requests.filter(settling), online: characters.some((ch) => ch.online) };
+  };
+  const showAtlas = async (c: Context<Env>, error: string | null = null) => {
+    const view = await loadAtlasView(me(c).accountId);
+    const reload = !error && view.online && view.settling.length ? PENDING_REFRESH_SECONDS : 0;
+    return page(c, "Atlas tree", atlasPage(atlas, view, reload, error), error ? 400 : 200, reload);
+  };
+
+  app.get("/atlas", (c) => showAtlas(c));
+
+  // A Take or Give back button: the change goes to the game, which checks it again and applies it.
+  app.post("/atlas/change", async (c) => {
+    const { accountId } = me(c);
+    const form = await c.req.parseBody();
+    const node = wholeNumber(form.node);
+    const { progress, requests, settling: changing, marks } = await loadAtlasView(accountId);
+    if (node === null || node >= atlas.nodes.length
+      || atlasOffer(atlas, progress, treeAfter(progress.tree, changing), marks, node) !== form.kind) {
+      return showAtlas(c, "The tree has changed since you opened the page. Check it and try again.");
+    }
+    const pending = requests.filter((r) => r.state === "pending").length;
+    if (pending >= MAX_PENDING) {
+      return showAtlas(c, `You have ${pending} changes waiting for the game. Take some back, or try again once they're `
+        + "applied.");
+    }
+    await store.addWebRequest(accountId, 0, form.kind as WebRequest["kind"], String(node));
+    return c.redirect("/atlas");
+  });
+
+  // Takes back a waiting change. While a character is online, the game applies them within seconds.
+  app.post("/atlas/cancel", async (c) => {
+    const { accountId } = me(c);
+    const id = wholeNumber((await c.req.parseBody()).request);
+    if ((await store.accountCharacters(accountId)).some((ch) => ch.online)) {
+      return showAtlas(c, "One of your characters is online, so the game is already applying your changes and they "
+        + "can't be taken back.");
+    }
+    if (id === null || !await store.cancelWebRequests(accountId, 0, id, ATLAS_KINDS)) {
+      return showAtlas(c, "That change isn't waiting anymore. Reload the page to see where it stands.");
+    }
+    return c.redirect("/atlas");
   });
 
   // Sends a crafting request for the character, unless the account already has MAX_PENDING waiting, and goes back to

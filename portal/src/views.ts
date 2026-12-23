@@ -503,6 +503,10 @@ const NAV: { href: string; label: string; signedIn: boolean; icon: string; headi
   { href: "/uniques", label: "Uniques", signedIn: true, more: true,
     about: "Every unique with its effect, the skills it supports and its price in Marks.",
     icon: "M6 3h12l4 6-10 12L2 9l4-6Zm-4 6h20M9 9l3 12 3-12" },
+  { href: "/atlas", label: "Atlas tree", signedIn: true, more: true,
+    about: "Nodes that change what your Waystone runs hold, and the points you have for them.",
+    icon: "M12 21V10M12 16l-5-4M12 13l5-4M12 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM5 9a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm14-3a2 2 "
+      + "0 1 0 0 4 2 2 0 0 0 0-4Z" },
   { href: "/relics", label: "Relics", signedIn: true, more: true,
     about: "Your relics from Memory Instances, and what they trade for.",
     icon: "M12 3c3 0 5 2 5 5 0 2-1 3-1 5H8c0-2-1-3-1-5 0-3 2-5 5-5Zm-4 13h8m-7 3h6" },

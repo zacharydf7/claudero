@@ -16,6 +16,7 @@ import { loadCrafting } from "./crafting.ts";
 import { loadHall } from "./hall.ts";
 import { loadJournal } from "./journal.ts";
 import { loadLooks } from "./looks.ts";
+import { loadAtlas } from "./atlas.ts";
 import { loadRelics } from "./relics.ts";
 import { loadUniques } from "./uniques.ts";
 import { loadRuns } from "./calc/runs.ts";
@@ -61,6 +62,7 @@ const app = createApp({
   skills: loadSkills(),
   looks: loadLooks(),
   relics: loadRelics(),
+  atlas: loadAtlas(),
   uniques: loadUniques(),
   runs: loadRuns(),
   guides: loadGuides(),

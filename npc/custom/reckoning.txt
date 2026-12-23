@@ -192,12 +192,17 @@ S_Call:
 		close;
 	.@mob = .@mobs[.@b * .@per + .@i];
 	callfunc "F_ReckonPrice", .@mob, .@item, .@amount;
+	if (callfunc("F_AtlasHas", #AtlasTree, "Old Debts") && #AtlasDebtDay != gettime(DT_YYYYMMDD))
+		.@amount = 0;	// the day's first (atlas.txt)
 	.@max = getvariableofnpc(.MaxVows, "Reckoning");
 	while (true) {
 		.@n = callfunc("F_BitCount", .@vows);
 		mes "[Reckoner]";
-		mes getmonsterinfo(.@mob, MOB_NAME) + ". It takes ^0000FF" + .@amount + " " + getitemname(.@item)
-			+ "^000000 (you have " + callfunc("F_Have", .@item) + ").";
+		if (!.@amount)
+			mes getmonsterinfo(.@mob, MOB_NAME) + ". Your Atlas tree's Old Debts pay for this one.";
+		else
+			mes getmonsterinfo(.@mob, MOB_NAME) + ". It takes ^0000FF" + .@amount + " " + getitemname(.@item)
+				+ "^000000 (you have " + callfunc("F_Have", .@item) + ").";
 		mes "Vows: " + .@n + " of " + .@max + ". If you keep them to the end, the boss's own uniques drop at ^0000FF"
 			+ getelementofarray(getvariableofnpc(.Odds, "Reckoning"), .@n) + "%^000000 of their usual chance.";
 		.@vowmenu$ = "";
@@ -233,7 +238,10 @@ S_Call:
 	close2;
 	if ('State || callfunc("F_Have", .@item) < .@amount)
 		end;	// someone was quicker, or the materials went elsewhere meanwhile
-	callfunc "F_Take", .@item, .@amount;
+	if (.@amount)
+		callfunc "F_Take", .@item, .@amount;
+	else
+		#AtlasDebtDay = gettime(DT_YYYYMMDD);
 	'Mob = .@mob;
 	'Vows = .@vows;
 	'State = 1;

@@ -3418,9 +3418,13 @@ int32 mob_getdroprate(block_list *src, std::shared_ptr<s_mob_db> mob, int32 base
 	drop_rate = apply_rate( drop_rate, drop_modifier );
 #endif
 
-	// The share of its drop chances a script leaves the monster (UMOB_DROPRATE: an Echo keeps half, #99)
-	if (md != nullptr)
+	// The share of its drop chances a script leaves the monster (UMOB_DROPRATE: an Echo keeps half, #99). None is none,
+	// without the floor below.
+	if (md != nullptr) {
+		if (md->droprate == 0)
+			return 0;
 		drop_rate = apply_rate( drop_rate, md->droprate );
+	}
 
 	// Cap it to 100%
 	drop_rate = min( drop_rate, 10000 * factor );
@@ -4090,7 +4094,8 @@ int32 mob_dead(mob_data *md, block_list *src, int32 type)
 		clif_mvp_effect( *mvp_sd );
 
 		//mapflag: noexp check [Lorky]
-		if( md->db->mexp > 0 && !( map_getmapflag( m, MF_NOBASEEXP ) || type&2 ) ){
+		// Custom: nor for a monster a script leaves without EXP (UMOB_EXPRATE)
+		if( md->db->mexp > 0 && md->exprate > 0 && !( map_getmapflag( m, MF_NOBASEEXP ) || type&2 ) ){
 			log_mvp_exp = md->db->mexp;
 
 #if defined(RENEWAL_EXP)
@@ -4113,7 +4118,8 @@ int32 mob_dead(mob_data *md, block_list *src, int32 type)
 			pc_gainexp( mvp_sd, md, log_mvp_exp, 0, 0 );
 		}
 
-		if( !(map_getmapflag(m, MF_NOMVPLOOT) || type&1) ) {
+		// Custom: nor from a monster a script leaves without drops (UMOB_DROPRATE)
+		if( md->droprate > 0 && !(map_getmapflag(m, MF_NOMVPLOOT) || type&1) ) {
 			// Create a copy of the MVP drops vector
 			std::vector<std::shared_ptr<s_mob_drop>> mdrop = md->db->mvpitem;
 

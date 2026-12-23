@@ -1,0 +1,830 @@
+//===== The Atlas tree =======================================
+//= The endgame's farming specialization (ENDGAME.md, "The Atlas tree"): six branches of five nodes that change what a
+//= Waystone run holds, for the whole account. The Star Atlas's menu (F_AtlasTree) and the portal's Atlas tree page
+//= (F_WebAtlasTake and F_WebAtlasDrop) take nodes and give them back.
+//= - Points come from Map Stars, Waystone tiers and band guardians (F_AtlasPoints), and never go away. A branch's nodes
+//=   are taken in order and given back in the reverse one, for $@AtlasDrop Marks each.
+//= - #AtlasTree holds the nodes taken, a bit each in $@AtlasNode$'s order. The scripts ask for a node by its name
+//=   (F_AtlasHas).
+//= - A run follows the tree of whoever opened its Waystone, copied into 'Atlas as it opens (F_WayAtlas in
+//=   waystones.txt), and only within $@AtlasReach tiers of that account's best clear, so nobody farms Tier 1 with a
+//=   full tree. A free Tier 1 run follows no tree either, since its chests and veins could be emptied and the run given
+//=   up, over and over. Nor does a band guardian's: its fight stays as it was measured.
+//= - Whatever a node earns goes in the run's chest, for everyone inside (F_AtlasChest), so nothing has to be picked up
+//=   or shared. The two chests a node adds (AtlasChest) and the veins (AtlasVein) give each player their own share too.
+//= The Instances branch also changes three things outside the runs, for the account itself: the day's bonus rolls
+//= (F_DeepBonusLeft in instances.txt), a Memory Instance's chest (F_MemChest in relics.txt) and the Reckoning Ring's
+//= price (reckoning.txt).
+//= deploy/waystones.py places each Waystone map's chests and veins, and deploy/atlas/build.py writes the tree for the
+//= portal.
+//============================================================
+
+-	script	Atlas Tree	-1,{
+	end;
+
+OnInit:
+	setarray $@AtlasBranch$, "Monsters", "Cards", "Bosses", "Treasure", "Crafting", "Instances";
+	// Five for each branch, in the order they're taken, and what each does.
+	setarray $@AtlasNode$,
+		"Roaming Packs", "Pack Leaders", "Possession", "Reinforcements", "The Alpha",
+		"Stray Catalyst", "Lure", "Second Lure", "Card Thief", "Last Page",
+		"Bodyguards", "Unfinished Business", "Back on Its Feet", "Two Thrones", "Boss's Hoard",
+		"Buried Chest", "Strongbox", "Couriers", "Overtime", "Gilded Memory",
+		"Trade Crates", "Starmetal Veins", "Essence Bearers", "Steady Hands", "Pick of Shards",
+		"Relic Echo", "Loose Threads", "Fourth Roll", "Kept Door", "Old Debts";
+	setarray $@AtlasText$,
+		"Six packs of monsters roam the memory from the start.",
+		"An elite leads each roaming pack.",
+		"Every elite is Possessed. It sheds Wisps as it weakens, and if you kill all of its Wisps before it, it " +
+			"drops one more piece of gear.",
+		"When an elite dies, another pack comes, up to six times in a run.",
+		"The Alpha roams the memory, an elite with three modifiers and ten times the HP. Killing it adds a piece of " +
+			"the best gear and a Waystone to the chest.",
+		"A Waystone without a catalyst borrows a random one.",
+		"As the run begins, pick one kind of monster that drops a card. Half of every pack is that kind.",
+		"Pick two kinds, and three quarters of every pack are those two.",
+		"One run in three has a Card Thief. It runs once it sees you, and gets away after 90 seconds. Kill it first, " +
+			"and the card it stole is in the chest.",
+		"One chest in ten also holds a card of the first kind you lured.",
+		"Two elites with three modifiers guard the boss. Each one you kill adds two finds to the chest.",
+		"A run without a boss gets one: it comes once the goal is met.",
+		"The boss gets up again with 40% of its HP. The chest always holds a Waystone one tier higher, up to the " +
+			"highest you can open.",
+		"One boss in four brings another memory's boss along. Both have to fall, and the chest holds four more finds.",
+		"One boss in five leaves a cache like a Fortune charge's, without using one.",
+		"A second chest is buried in the memory. The Waykeeper tells you which way to look.",
+		"The buried chest has a locked half with gear and Tempering Stones. An elite in the memory has the key, and " +
+			"your map shows where.",
+		"Three elite couriers carry a second chest through the memory. Your map shows them. Kill all three, and it's " +
+			"yours.",
+		"Once the goal is met, the memory holds for another minute. Every 8 kills in it add a find to the chest, up " +
+			"to six.",
+		"One run in eight is gilded: its chest pays a day's bonus reward without using one of yours.",
+		"A run with a boss holds two crates of your trade instead of one.",
+		"Three veins of starmetal lie in the memory, marked on your map. Each gives you Shard Dust and a Tempering " +
+			"Stone.",
+		"Two elites in the memory each carry an Essence, and your map shows them. Kill one, and its Essence is in " +
+			"the chest.",
+		"A Corruption Shard never lowers a Waystone's tier. When it would have, it pushes two modifiers past their " +
+			"highest roll instead.",
+		"Pick an Ascension, Turmoil or Socket Shard from every chest.",
+		"The chest holds a relic from a Memory Instance your account has cleared.",
+		"The chest holds Threads for the Labyrinth Warden, more at higher tiers.",
+		"You get four bonus rewards a day instead of three from Waystones, and from each act's own instance.",
+		"The first Memory Instance chest you open each day doesn't take a Fortune charge.",
+		"The first boss you call back in the Reckoning Ring each day doesn't take any materials.";
+	$@AtlasStars = 25;	// Map Stars for a point
+	$@AtlasTiers = 2;	// Waystone tiers cleared for a point
+	$@AtlasMost = 20;	// points an account can have, so that nobody holds the whole tree
+	$@AtlasDrop = 20;	// Marks to give a node back
+	$@AtlasReach = 5;	// a run follows the tree within this many tiers of the account's best clear
+	// The mini-map marks (F_AtlasMarks): the Alpha, the three couriers, the Card Thief, the two chests, the veins, and
+	// the elites with the strongbox's key and the Essences.
+	$@AtlasMark = 30;
+	end;
+}
+
+// callfunc("F_AtlasHas", <nodes>, "<node>"): whether the tree <nodes> holds the node: 'Atlas for the run's, or
+// #AtlasTree for the attached account's own.
+function	script	F_AtlasHas	{
+	return getarg(0) >> inarray($@AtlasNode$, getarg(1)) & 1;
+}
+
+// callfunc("F_AtlasPoints"{, <from>}): the points the attached player's account has earned: one for every $@AtlasStars
+// Map Stars, one for every $@AtlasTiers Waystone tiers cleared, and one for each band guardian beaten, $@AtlasMost at
+// most. Fills <from> with the account's stars, best tier and guardians.
+function	script	F_AtlasPoints	{
+	freeloop(1);
+	for (.@i = 0; .@i < getarraysize($@StarMaps$); .@i++)
+		.@from[0] += callfunc("F_BitCount", callfunc("F_StarGot", .@i));
+	.@from[1] = #WayBest;
+	for (.@b = 1; .@b < getarraysize($@WayGuardVar$); .@b++)
+		.@from[2] += getd($@WayGuardVar$[.@b]) > 0;
+	if (getargcount())
+		copyarray getarg(0), .@from, 3;
+	.@points = .@from[0] / $@AtlasStars + .@from[1] / $@AtlasTiers + .@from[2];
+	return min(.@points, $@AtlasMost);
+}
+
+// callfunc("F_AtlasRefusal", <node>, <give back>): why the attached account can't take the node, or give it back, or ""
+// when it can.
+function	script	F_AtlasRefusal	{
+	.@n = getarg(0);
+	if (.@n < 0 || .@n >= getarraysize($@AtlasNode$))
+		return "That isn't a node of the tree.";
+	if (!#WayOpen)
+		return "The tree is for accounts that have opened the Star Atlas's Waystones.";
+	.@name$ = $@AtlasNode$[.@n];
+	.@has = #AtlasTree >> .@n & 1;
+	if (getarg(1)) {
+		if (!.@has)
+			return "You haven't taken " + .@name$ + ".";
+		if (.@n % 5 < 4 && #AtlasTree >> (.@n + 1) & 1)
+			return "Give back " + $@AtlasNode$[.@n + 1] + " first.";
+		if (#CASHPOINTS < $@AtlasDrop)
+			return "That takes " + $@AtlasDrop + " Marks, and you have " + #CASHPOINTS + ".";
+		return "";
+	}
+	if (.@has)
+		return "You've already taken " + .@name$ + ".";
+	if (.@n % 5) {
+		if (!(#AtlasTree >> (.@n - 1) & 1))
+			return "Take " + $@AtlasNode$[.@n - 1] + " first.";
+	}
+	if (callfunc("F_BitCount", #AtlasTree) >= callfunc("F_AtlasPoints"))
+		return "You have no points left.";
+	return "";
+}
+
+// callfunc("F_AtlasChange", <node>, <give back>): takes the node, or gives it back for its Marks. Returns what
+// happened, and sets @web_ok when it changed the tree, as the portal's requests do (webrequests.txt).
+function	script	F_AtlasChange	{
+	.@why$ = callfunc("F_AtlasRefusal", getarg(0), getarg(1));
+	@web_ok = .@why$ == "";
+	if (!@web_ok)
+		return .@why$;
+	#AtlasTree ^= 1 << getarg(0);
+	if (!getarg(1))
+		return "You took " + $@AtlasNode$[getarg(0)] + ".";
+	#CASHPOINTS -= $@AtlasDrop;
+	return "You gave back " + $@AtlasNode$[getarg(0)] + ". It cost " + $@AtlasDrop + " Marks.";
+}
+
+// F_WebAtlasTake "<node>" and F_WebAtlasDrop "<node>": the portal's Atlas tree page (webrequests.txt).
+function	script	F_WebAtlasTake	{
+	return callfunc("F_AtlasChange", atoi(getarg(0)), false);
+}
+
+function	script	F_WebAtlasDrop	{
+	return callfunc("F_AtlasChange", atoi(getarg(0)), true);
+}
+
+// F_AtlasTree: the Star Atlas's menu for the tree: its branches, then a branch's nodes. Only one node of a branch can
+// be taken next, and only its last one given back. The tree is read again before each change, since the portal can
+// change it while the menu is open.
+function	script	F_AtlasTree	{
+	while (true) {
+		.@points = callfunc("F_AtlasPoints", .@from);
+		.@spent = callfunc("F_BitCount", #AtlasTree);
+		mes "[Star Atlas]";
+		mes "Each node of the tree changes what's in the memories you open. A run follows the tree of whoever opens " +
+			"its Waystone, if it's less than " + $@AtlasReach + " tiers below their account's best clear. Free Tier 1 " +
+			"runs and band guardian fights don't follow any tree.";
+		mes "Points left: ^0000FF" + (.@points - .@spent) + "^000000 of " + .@points + ".";
+		mes "^777777(You get 1 for every " + $@AtlasStars + " Map Stars (you have " + .@from[0] + "), 1 for every " +
+			$@AtlasTiers + " Waystone tiers cleared (your best is " + .@from[1] + ") and 1 for each band guardian " +
+			"beaten (" + .@from[2] + "), up to " + $@AtlasMost + ".)^000000";
+		.@menu$ = "";
+		for (.@b = 0; .@b < getarraysize($@AtlasBranch$); .@b++)
+			.@menu$ += $@AtlasBranch$[.@b] + " (" + callfunc("F_BitCount", #AtlasTree >> .@b * 5 & 31) + " of 5):";
+		.@b = select(.@menu$ + "Leave") - 1;
+		if (.@b == getarraysize($@AtlasBranch$))
+			close;
+		clear;
+		callsub S_Branch, .@b;
+		clear;
+	}
+
+S_Branch:
+	while (true) {
+		.@first = getarg(0) * 5;
+		.@n = callfunc("F_BitCount", #AtlasTree >> .@first & 31);
+		mes "[Star Atlas]";
+		mes "^0000FF" + $@AtlasBranch$[getarg(0)] + "^000000";
+		for (.@i = .@first; .@i < .@first + 5; .@i++)
+			mes (.@i < .@first + .@n ? "^008800[Taken] " : "^000000") + $@AtlasNode$[.@i] + "^000000 - " +
+				$@AtlasText$[.@i];
+		.@menu$ = (.@n < 5 ? "Take " + $@AtlasNode$[.@first + .@n] : "") + ":";
+		if (.@n)	// not in a ?:, which would read node -1 of the first branch
+			.@menu$ += "Give back " + $@AtlasNode$[.@first + .@n - 1] + " (costs " + $@AtlasDrop + " Marks)";
+		.@c = select(.@menu$ + ":Back");
+		clear;
+		if (.@c == 3)
+			return;
+		.@told$ = callfunc("F_AtlasChange", .@first + .@n - (.@c == 2), .@c == 2);
+		if (!@web_ok) {
+			mes "[Star Atlas]";
+			mes .@told$;
+			next;
+		}
+	}
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// A run's side of the tree. The guide (DeepGuide in instances.txt) calls these, in the instance.
+
+// F_AtlasBrief: the Waykeeper's line on whose tree the run follows, with its nodes.
+function	script	F_AtlasBrief	{
+	if (!'Atlas)
+		return;
+	for (.@i = 0; .@i < 25; .@i++)	// the Instances branch's, too few to tell apart, stay out of it
+		if ('Atlas >> .@i & 1)
+			.@nodes$ += (.@nodes$ == "" ? "" : ", ") + $@AtlasNode$[.@i];
+	mes "^0000FFThe Atlas tree of " + 'AtlasOf$ + ":^000000 " + (.@nodes$ == "" ? "Instances nodes only" : .@nodes$) + ".";
+	return;
+}
+
+// F_AtlasLure: asks whoever begins the run which kinds of its monsters to lure, among those that drop a card, before
+// it begins. The answers wait in @atlas_lure, since someone else may begin the run meanwhile.
+function	script	F_AtlasLure	{
+	deletearray @atlas_lure;
+	if (!callfunc("F_AtlasHas", 'Atlas, "Lure"))
+		return;
+	copyarray .@mobs, 'Mobs, getarraysize('Mobs);
+	if ('WayCat) {
+		.@pool$ = "$@WayCatMob" + 'WayCat;
+		copyarray .@mobs[getarraysize(.@mobs)], getd(.@pool$), getarraysize(getd(.@pool$));
+	}
+	.@count = 1 + callfunc("F_AtlasHas", 'Atlas, "Second Lure");
+	for (.@k = 0; .@k < .@count; .@k++) {
+		deletearray .@kind;
+		.@menu$ = "";
+		for (.@i = 0; .@i < getarraysize(.@mobs); .@i++) {
+			if (inarray(.@kind, .@mobs[.@i]) >= 0 || inarray(@atlas_lure, .@mobs[.@i]) >= 0
+				|| !callfunc("F_MobCards", .@mobs[.@i], .@cards))
+				continue;
+			.@kind[getarraysize(.@kind)] = .@mobs[.@i];
+			.@menu$ += getmonsterinfo(.@mobs[.@i], MOB_NAME) + ":";
+		}
+		if (!getarraysize(.@kind))
+			return;
+		mes "[" + strnpcinfo(1) + "]";
+		mes .@k ? "And the second kind?" : "Which kind of monster should the lure call?";
+		.@c = select(.@menu$ + "None") - 1;
+		clear;
+		if (.@c == getarraysize(.@kind))
+			return;
+		@atlas_lure[.@k] = .@kind[.@c];
+	}
+	return;
+}
+
+// callfunc("F_MobCards", <monster>, <cards>): adds the cards the monster drops to <cards>, and returns how many it
+// drops.
+function	script	F_MobCards	{
+	if (!getmobdrops(getarg(0)))
+		return 0;
+	for (.@d = 0; .@d < $@MobDrop_count; .@d++) {
+		if (getiteminfo($@MobDrop_item[.@d], ITEMINFO_TYPE) != IT_CARD)
+			continue;
+		set getelementofarray(getarg(1), getarraysize(getarg(1))), $@MobDrop_item[.@d];
+		.@n++;
+	}
+	return .@n;
+}
+
+// callfunc("F_AtlasMob", <monster>): the monster a pack gets in place of <monster>: one of the lured kinds ('Lure) half
+// of the time, or three times in four with two kinds.
+function	script	F_AtlasMob	{
+	.@kinds = getarraysize('Lure);
+	if (!.@kinds || rand(4) > .@kinds)
+		return getarg(0);
+	return 'Lure[rand(.@kinds)];
+}
+
+// F_AtlasReady: what a run needs before its first monster comes (F_WayStart).
+function	script	F_AtlasReady	{
+	if (!'WayCat && callfunc("F_AtlasHas", 'Atlas, "Stray Catalyst"))
+		'WayCat = 1 + rand(getarraysize($@WayCatOpt) - 1);
+	if (callfunc("F_AtlasHas", 'Atlas, "Possession"))
+		setmapflag instance_mapname('Map$), mf_possessed;
+	'Gilded = callfunc("F_AtlasHas", 'Atlas, "Gilded Memory") && rand(8) == 0;
+	return;
+}
+
+// callfunc("F_AtlasRoamer", <elite>): one of the run's monsters somewhere in the memory, raised to its tier, as an
+// elite with at least <elite> modifiers (0 for an ordinary one). Returns its unit.
+function	script	F_AtlasRoamer	{
+	areamonster instance_mapname('Map$), 'Roam[0], 'Roam[1], 'Roam[2], 'Roam[3], "--ja--",
+		callfunc("F_AtlasMob", 'Mobs[rand(getarraysize('Mobs))]), 1;
+	.@gid = $@mobid[0];
+	if (getarg(0))
+		setunitdata .@gid, UMOB_ELITE, getarg(0);
+	callfunc "F_WayScale", 1;
+	return .@gid;
+}
+
+// F_AtlasStart: what the tree puts in the memory once the objective has set up its own (S_Start in DeepGuide). The
+// chests and veins go to star shards' places the objective doesn't use.
+function	script	F_AtlasStart	{
+	freeloop(1);
+	.@map$ = instance_mapname('Map$);
+	for (.@i = 0; .@i < 10; .@i++)
+		if (!'Picked[.@i])
+			.@free[getarraysize(.@free)] = .@i;
+	for (.@i = getarraysize(.@free) - 1; .@i > 0; .@i--) {
+		.@j = rand(.@i + 1);
+		.@k = .@free[.@i];
+		.@free[.@i] = .@free[.@j];
+		.@free[.@j] = .@k;
+	}
+	if (callfunc("F_AtlasHas", 'Atlas, "Roaming Packs")) {
+		.@lead = callfunc("F_AtlasHas", 'Atlas, "Pack Leaders");
+		for (.@i = 0; .@i < 6; .@i++) {
+			getunitdata callfunc("F_AtlasRoamer", .@lead), .@u;
+			callfunc "F_DeepSpawn", .@u[UMOB_X], .@u[UMOB_Y], 2;
+		}
+	}
+	if (callfunc("F_AtlasHas", 'Atlas, "The Alpha")) {
+		'Hunted[0] = callfunc("F_AtlasRoamer", 3);
+		getunitdata 'Hunted[0], .@u;
+		setunitdata 'Hunted[0], UMOB_MAXHP, .@u[UMOB_MAXHP] * 'BossMult;	// tenths, so ten times
+		setunitdata 'Hunted[0], UMOB_HP, .@u[UMOB_MAXHP] * 'BossMult;
+		.@say$ = " The Alpha is hunting in here.";
+	}
+	if (callfunc("F_AtlasHas", 'Atlas, "Couriers")) {
+		for (.@i = 1; .@i <= 3; .@i++)
+			'Hunted[.@i] = callfunc("F_AtlasRoamer", 2);
+		.@say$ += " Three couriers are carrying a chest through here.";
+	}
+	if (callfunc("F_AtlasHas", 'Atlas, "Card Thief") && rand(3) == 0) {
+		areamonster .@map$, 'Roam[0], 'Roam[1], 'Roam[2], 'Roam[3], "Card Thief", 1056, 1, 'Guide$ + "::OnCardThief";
+		'Hunted[4] = $@mobid[0];
+		callfunc "F_WayScale", 1;
+		// 100,000 HP at level 99, raised to the run's level, band and party
+		.@hp = 100000 * $@PowerCurve['WayLevel] / $@PowerCurve[99] * $@WayBandHp[callfunc("F_WayBand", 'WayTier)] / 100
+			* 'BossMult / 10;
+		setunitdata 'Hunted[4], UMOB_MAXHP, .@hp;
+		setunitdata 'Hunted[4], UMOB_HP, .@hp;
+		setunitdata 'Hunted[4], UMOB_MODE, MD_CANMOVE;
+		setunitdata 'Hunted[4], UMOB_KILLEVENT, 0;
+		.@say$ += " A Card Thief is hiding in here.";
+	}
+	if (callfunc("F_AtlasHas", 'Atlas, "Buried Chest")) {
+		getmapxy(.@m$, .@x, .@y, BL_NPC, instance_npcname('Relic$ + .@free[0]));
+		getmapxy(.@m$, .@gx, .@gy, BL_NPC, 'Guide$);
+		callsub S_Place, "Buried Chest", 0, .@x, .@y;
+		// The way there: a direction counts when it's over half of the distance (the longer of the two sides).
+		.@dx = .@x - .@gx;
+		.@dy = .@y - .@gy;
+		.@far = distance(.@x, .@y, .@gx, .@gy);
+		.@way$ = (.@dy * 2 > .@far ? "north" : (.@dy * -2 > .@far ? "south" : "")) +
+			(.@dx * 2 > .@far ? "east" : (.@dx * -2 > .@far ? "west" : ""));
+		.@say$ += " A chest is buried to the " + .@way$ + " of me, " + .@far + " steps away.";
+		if (callfunc("F_AtlasHas", 'Atlas, "Strongbox"))
+			'Hunted[5] = callfunc("F_AtlasRoamer", 1);
+	}
+	if (callfunc("F_AtlasHas", 'Atlas, "Essence Bearers"))
+		for (.@i = 6; .@i <= 7; .@i++)
+			'Hunted[.@i] = callfunc("F_AtlasRoamer", 1);
+	if (callfunc("F_AtlasHas", 'Atlas, "Starmetal Veins"))
+		for (.@i = 0; .@i < 3; .@i++) {
+			getmapxy(.@m$, .@x, .@y, BL_NPC, instance_npcname('Relic$ + .@free[1 + .@i]));
+			'VeinX[.@i] = .@x;
+			'VeinY[.@i] = .@y;
+			callsub S_Place, "Starmetal Vein", .@i, .@x, .@y;
+		}
+	if (.@say$ != "")
+		instance_announce 0, strnpcinfo(1) + ":" + .@say$, bc_map, "0x66CCFF";
+	if ('Gilded)
+		instance_announce 0, strnpcinfo(1) + ": This memory is gilded. Its chest pays a day's bonus reward without using " +
+			"one of yours.", bc_map, "0x66CCFF";
+	callfunc "F_AtlasMarks";
+	return;
+
+// S_Place "<name>", <digit>, <x>, <y>: moves one of the map's tree NPCs there and shows it.
+S_Place:
+	.@npc$ = instance_npcname(getarg(0) + "#" + (100 + 'Way) + getarg(1));
+	movenpc .@npc$, getarg(2), getarg(3);
+	enablenpc .@npc$;
+	return;
+}
+
+// F_AtlasMarks: marks what the tree put in the memory on everyone's mini-map: the Alpha, the couriers, the elite with the
+// strongbox's key and the Essence bearers where they are now, the Card Thief while it runs, the couriers' chest and the
+// veins. The buried chest is only marked once someone has opened it.
+function	script	F_AtlasMarks	{
+	.@map$ = instance_mapname('Map$);
+	setarray .@color, 0xFF3333, 0xFF8800, 0xFF8800, 0xFF8800, 0xFF66FF, 0xFFFF00, 0x00FFFF, 0x00FFFF;
+	for (.@i = 0; .@i < 8; .@i++) {
+		.@mark = $@AtlasMark + .@i + (.@i > 4 ? 5 : 0);	// the chests and veins have the five between
+		if (!'Hunted[.@i] || (.@i == 4 && !'ThiefEnd))
+			continue;
+		.@up = 0;
+		if (unitexists('Hunted[.@i])) {
+			getunitdata 'Hunted[.@i], .@u;
+			.@up = .@u[UMOB_HP] > 0;
+		}
+		if (.@up)
+			viewpointmap .@map$, 1, .@u[UMOB_X], .@u[UMOB_Y], .@mark, .@color[.@i];
+		else {
+			viewpointmap .@map$, 2, 0, 0, .@mark, 0;
+			'Hunted[.@i] = 0;
+		}
+	}
+	for (.@i = 0; .@i < 2; .@i++)
+		if ('TreeChestX[.@i])
+			viewpointmap .@map$, 1, 'TreeChestX[.@i], 'TreeChestY[.@i], $@AtlasMark + 5 + .@i, 0x00FF00;
+	for (.@i = 0; .@i < getarraysize('VeinX); .@i++)
+		viewpointmap .@map$, 1, 'VeinX[.@i], 'VeinY[.@i], $@AtlasMark + 7 + .@i, 0x66CCFF;
+	return;
+}
+
+// F_AtlasTick: every 2 seconds of a run. The Card Thief starts running once a player is within 12 cells, always away
+// from the nearest one, and is gone 90 seconds later.
+function	script	F_AtlasTick	{
+	callfunc "F_AtlasMarks";
+	if (!'Hunted[4])
+		return;
+	if (!unitexists('Hunted[4]))
+		return;
+	getunitdata 'Hunted[4], .@u;
+	.@near = 13;
+	.@n = getareaunits(BL_PC, instance_mapname('Map$), .@u[UMOB_X] - 12, .@u[UMOB_Y] - 12, .@u[UMOB_X] + 12,
+		.@u[UMOB_Y] + 12, .@aid);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getmapxy(.@m$, .@px, .@py, BL_PC, .@aid[.@i]);
+		.@d = distance(.@px, .@py, .@u[UMOB_X], .@u[UMOB_Y]);
+		if (.@d < .@near) {
+			.@near = .@d;
+			.@x = .@px;
+			.@y = .@py;
+		}
+	}
+	if (!'ThiefEnd) {
+		if (.@near > 12)
+			return;
+		'ThiefEnd = gettimetick(2) + 90;
+		instance_announce 0, "The Card Thief has seen you! It gets away in 90 seconds.", bc_map, "0xFF66FF";
+	} else if (gettimetick(2) >= 'ThiefEnd) {
+		removemonster 'Hunted[4];
+		instance_announce 0, "The Card Thief got away.", bc_map, "0xFF66FF";
+		return;
+	}
+	if (.@near > 12)
+		return;
+	// The farthest of the eight ways from the nearest player that it can walk to
+	setarray .@dx, 0, 7, 9, 7, 0, -7, -9, -7;
+	setarray .@dy, 9, 7, 0, -7, -9, -7, 0, 7;
+	.@from = rand(8);
+	for (.@i = 0; .@i < 8; .@i++) {
+		.@k = (.@from + .@i) % 8;
+		.@tx = .@u[UMOB_X] + .@dx[.@k];
+		.@ty = .@u[UMOB_Y] + .@dy[.@k];
+		.@d = distance(.@tx, .@ty, .@x, .@y);
+		if (.@d > .@best && checkcell(instance_mapname('Map$), .@tx, .@ty, cell_chkpass)) {
+			.@best = .@d;
+			.@gox = .@tx;
+			.@goy = .@ty;
+		}
+	}
+	if (.@best)
+		unitwalk 'Hunted[4], .@gox, .@goy;
+	return;
+}
+
+// F_AtlasCaught: the Card Thief died. The card it stole is one of the run's monsters', and each player's share of the
+// chest gets one (F_AtlasChest).
+function	script	F_AtlasCaught	{
+	for (.@i = 0; .@i < getarraysize('Mobs); .@i++)
+		callfunc "F_MobCards", 'Mobs[.@i], .@cards;
+	if (!getarraysize(.@cards))
+		return;
+	'StolenCard = .@cards[rand(getarraysize(.@cards))];
+	instance_announce 0, "The Card Thief dropped what it stole: " + getitemname('StolenCard) + ". It'll be in the chest.", bc_map,
+		"0xFF66FF";
+	return;
+}
+
+// F_AtlasKill: a monster of the run died ('AtUnit at 'AtX, 'AtY; 'AtElite is its UMOB_ELITE), told by the kill hook
+// (F_WayKill) through the guide's OnAtlasKill.
+function	script	F_AtlasKill	{
+	if ('AtUnit == 'Hunted[0] && 'Hunted[0]) {
+		'AlphaDown = 1;
+		instance_announce 0, "The Alpha is dead. What it guarded is in the chest.", bc_map, "0x66CCFF";
+	}
+	.@at = inarray('Hunted, 'AtUnit);
+	if (.@at >= 1 && .@at <= 3) {
+		'CouriersDown++;
+		if ('CouriersDown < 3)
+			instance_announce 0, "A courier is down. " + (3 - 'CouriersDown) + " to go.", bc_map, "0xFF8800";
+		else {
+			instance_announce 0, "The last courier dropped its chest. It's marked on your map.", bc_map, "0xFF8800";
+			.@npc$ = instance_npcname("Couriers' Chest#" + (100 + 'Way) + "1");
+			movenpc .@npc$, 'AtX, 'AtY;
+			enablenpc .@npc$;
+			'TreeChestX[1] = 'AtX;
+			'TreeChestY[1] = 'AtY;
+			callfunc "F_AtlasMarks";
+		}
+	}
+	if (.@at == 5) {
+		'StrongKey = 1;
+		instance_announce 0, "The elite with the strongbox's key is dead. The buried chest's locked half will open now.",
+			bc_map, "0x66CCFF";
+	}
+	if (.@at == 6 || .@at == 7) {
+		'Essences++;
+		instance_announce 0, "An elite dropped the Essence it carried. You'll find it in the chest.", bc_map, "0x66CCFF";
+	}
+	if (inarray('Bodyguard, 'AtUnit) >= 0) {
+		'AtlasFinds += 2;
+		instance_announce 0, "A bodyguard is down. The chest holds two more finds.", bc_map, "0x66CCFF";
+	}
+	if ('OverEnd) {
+		'OverKills++;
+		if ('OverKills % 8 == 0 && 'OverKills <= 48) {
+			'AtlasFinds++;
+			instance_announce 0, "Overtime: " + ('OverKills / 8) + ('OverKills == 8 ? " find" : " finds") + " added so far.", bc_map, "0xFFFF00";
+		}
+	}
+	if ('AtElite == 1 && 'Reinforced < 6 && callfunc("F_AtlasHas", 'Atlas, "Reinforcements")) {
+		'Reinforced++;
+		callfunc "F_DeepSpawn", 'AtX, 'AtY, 3;
+	}
+	return;
+}
+
+// F_AtlasBoss: the run's boss just came ('Boss, F_DeepBoss): its bodyguards, and the second boss of Two Thrones, which
+// reports its death through the guide's OnTwinDead.
+function	script	F_AtlasBoss	{
+	getunitdata 'Boss, .@b;
+	.@map$ = instance_mapname('Map$);
+	if (callfunc("F_AtlasHas", 'Atlas, "Bodyguards"))
+		for (.@i = 0; .@i < 2; .@i++) {
+			areamonster .@map$, .@b[UMOB_X] - 3, .@b[UMOB_Y] - 3, .@b[UMOB_X] + 3, .@b[UMOB_Y] + 3, "--ja--",
+				'Mobs[rand(getarraysize('Mobs))], 1;
+			'Bodyguard[.@i] = $@mobid[0];
+			setunitdata $@mobid[0], UMOB_ELITE, 3;
+			callfunc "F_WayScale", 1;
+		}
+	if (!callfunc("F_AtlasHas", 'Atlas, "Two Thrones") || rand(4))
+		return;
+	.@way = 1 + rand(getarraysize($@WayBoss) - 1);
+	if (.@way == 'Way)
+		.@way = .@way % (getarraysize($@WayBoss) - 1) + 1;
+	.@mob = 'WayTier > 5 ? $@WayHellBoss[.@way] : $@WayBoss[.@way];
+	'Twin = callfunc("F_DeepBossUp", .@mob, .@b[UMOB_X], .@b[UMOB_Y], "OnTwinDead");
+	instance_announce 0, getmonsterinfo(.@mob, MOB_NAME) + " has come from another memory. Both of them have to fall!",
+		bc_map, "0xFF6666";
+	return;
+}
+
+// callfunc("F_AtlasBossDead", <x>, <y>): the run's boss fell there. Returns whether the run goes on: the boss gets up
+// once (Back on Its Feet), for no rewards of its own, or the second boss still stands.
+function	script	F_AtlasBossDead	{
+	if (callfunc("F_AtlasHas", 'Atlas, "Back on Its Feet") && !'Risen) {
+		'Risen = 1;
+		'Boss = callfunc("F_DeepBossUp", 'BossId, getarg(0), getarg(1), "OnRunMobDead");
+		getunitdata 'Boss, .@b;
+		setunitdata 'Boss, UMOB_HP, .@b[UMOB_MAXHP] * 2 / 5;
+		setunitdata 'Boss, UMOB_ADELAY, .@b[UMOB_ADELAY] * 2 / 3;
+		setunitdata 'Boss, UMOB_SPEED, .@b[UMOB_SPEED] * 2 / 3;
+		setunitdata 'Boss, UMOB_KILLEVENT, 0;
+		setunitdata 'Boss, UMOB_EXPRATE, 0;
+		setunitdata 'Boss, UMOB_DROPRATE, 0;
+		instance_announce 0, getmonsterinfo('BossId, MOB_NAME) + " gets back on its feet!", bc_map, "0xFF6666";
+		return true;
+	}
+	if ('Twin && !'TwinDown) {
+		if (!'BossDown)
+			instance_announce 0, "One is down. The other still stands!", bc_map, "0xFF6666";
+		'BossDown = 1;
+		return true;
+	}
+	'Hoard = callfunc("F_AtlasHas", 'Atlas, "Boss's Hoard") && rand(5) == 0;
+	return false;
+}
+
+// F_AtlasTwinDead: the second boss fell. If the run's own already has, the run is won.
+function	script	F_AtlasTwinDead	{
+	'TwinDown = 1;
+	'AtlasFinds += 4;
+	if (!'BossDown) {
+		instance_announce 0, "One is down. The other still stands!", bc_map, "0xFF6666";
+		return;
+	}
+	.@x = 'BossX;
+	.@y = 'BossY;
+	if (playerattached())
+		getmapxy(.@m$, .@x, .@y, BL_PC);
+	if (!callfunc("F_AtlasBossDead", .@x, .@y))
+		callfunc "F_DeepClear", .@x, .@y;
+	return;
+}
+
+// callfunc("F_AtlasHold", <x>, <y>): the run's goal was met there. Returns whether the tree has more first: a boss for
+// a run without one (Unfinished Business), then a minute of monsters (Overtime). Either takes the objective's place.
+function	script	F_AtlasHold	{
+	if (callfunc("F_AtlasHas", 'Atlas, "Unfinished Business") && 'ObjFunc$ != "F_DeepBoss" && 'ObjFunc$ != "F_DeepRift"
+		&& !'OverEnd) {
+		callfunc "F_DeepUnmark";
+		'ObjFunc$ = "F_DeepBoss";
+		'BossX = getarg(0);
+		'BossY = getarg(1);
+		callfunc "F_DeepBoss", "start";
+		callfunc "F_DeepBoss", "mark";
+		instance_announce 0, getmonsterinfo('BossId, MOB_NAME) + " has unfinished business with you!", bc_map,
+			"0xFF6666";
+		return true;
+	}
+	if (callfunc("F_AtlasHas", 'Atlas, "Overtime") && !'OverEnd) {
+		'OverEnd = gettimetick(2) + 60;
+		'ClearTick = gettimetick(2);
+		'ObjWas$ = 'ObjFunc$;
+		'ObjFunc$ = "F_AtlasOvertime";
+		'BossX = getarg(0);
+		'BossY = getarg(1);
+		callfunc "F_DeepUnmark";
+		callfunc 'ObjFunc$, "mark";
+		instance_announce 0, strnpcinfo(1) + ": Done! The memory holds for another minute. Every 8 kills add a find!",
+			bc_map, "0xFFFF00";
+		callfunc 'ObjFunc$, "tick";
+		return true;
+	}
+	return false;
+}
+
+// Overtime, as an objective of the framework (instances.txt): a pack comes at each player every 2 seconds while fewer
+// than nine monsters are near them. When the minute is up, the run is won where its goal was met.
+function	script	F_AtlasOvertime	{
+	.@do$ = getarg(0);
+	if (.@do$ == "brief")
+		mes "The memory holds for " + max(0, 'OverEnd - gettimetick(2)) + " more seconds. Every 8 kills add a find to "
+			+ "the chest.";
+	else if (.@do$ == "mark")
+		viewpointmap instance_mapname('Map$), 1, 'BossX, 'BossY, 1, 0x00FF00;
+	else if (.@do$ == "tick") {
+		if (gettimetick(2) >= 'OverEnd) {
+			'ObjFunc$ = 'ObjWas$;
+			callfunc "F_DeepClear", 'BossX, 'BossY;
+			return 0;
+		}
+		.@n = getmapunits(BL_PC, instance_mapname('Map$), .@aid);
+		for (.@i = 0; .@i < .@n; .@i++) {
+			if (isdead(.@aid[.@i]))
+				continue;
+			getmapxy(.@m$, .@x, .@y, BL_PC, .@aid[.@i]);
+			if (callfunc("F_DeepFoes", .@x, .@y, 12) < 9)
+				callfunc "F_DeepSpawn", .@x, .@y, 3;
+		}
+	}
+	return 0;
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// What the tree pays
+
+// F_AtlasRoom <item array>, <amount array>: adds the most the tree can put in the attached player's share of the run's
+// chest to its room check.
+function	script	F_AtlasRoom	{
+	if (!'Atlas)
+		return;
+	.@n = getarraysize(getarg(0));
+	setarray .@id, 60001, 60002, 60003, 60004, 60005, 60007, 60008, 60186;
+	setarray .@many, 'WayTier * 'AtlasFinds, 'AtlasFinds, 'AtlasFinds + 2, 'AtlasFinds + 1, 'AtlasFinds + 1, 1, 2,
+		'AtlasFinds;
+	if ('AlphaDown || 'Hoard) {
+		.@id[8] = callfunc("F_SideGear", 0, true, 0, true);
+		.@many[8] = 'AlphaDown + 'Hoard;
+	}
+	if ('AlphaDown || 'Risen) {
+		.@id[getarraysize(.@id)] = $@WayItem[5];
+		.@many[getarraysize(.@many)] = 'AlphaDown + 'Risen;
+	}
+	for (.@i = 0; .@i < getarraysize(.@id); .@i++) {
+		if (!.@many[.@i])
+			continue;
+		set getelementofarray(getarg(0), .@n), .@id[.@i];
+		set getelementofarray(getarg(1), .@n), .@many[.@i];
+		.@n++;
+	}
+	return;
+}
+
+// F_AtlasAsk: the picks a share of the chest needs from its player, before anything is given: the shard (@atlas_shard)
+// and what the hoard's cache holds (@atlas_hoard).
+function	script	F_AtlasAsk	{
+	@atlas_shard = @atlas_hoard = 0;
+	if (callfunc("F_AtlasHas", 'Atlas, "Pick of Shards")) {
+		mes "^0000FFPick of Shards:^000000 which one do you want?";
+		next;
+		setarray .@shard, 60003, 60004, 60008;
+		@atlas_shard = .@shard[select(getitemname(60003) + ":" + getitemname(60004) + ":" + getitemname(60008)) - 1];
+		mes "[" + strnpcinfo(1) + "]";
+	}
+	if ('Hoard) {
+		mes "^0000FFBoss's Hoard:^000000 the boss left a cache. Pick what it holds.";
+		next;
+		@atlas_hoard = callfunc("F_FortunePick", false);
+	}
+	return;
+}
+
+// F_AtlasChest: gives what the tree adds to the attached player's share of the run's chest (F_WayChest).
+function	script	F_AtlasChest	{
+	if (!'Atlas)
+		return;
+	callfunc "F_WayFinds", 'AtlasFinds;
+	if ('AlphaDown) {
+		callfunc "F_SideGear", 4, false, 0, true;
+		callfunc "F_WayGive", 'WayTier, 0, rand(3);
+	}
+	if (@atlas_shard)
+		getitem @atlas_shard, 1;
+	if (@atlas_hoard)
+		callfunc "F_FortuneCache", @atlas_hoard;
+	.@essences = getarraysize(getvariableofnpc(.Essence, "Essences#camp"));
+	for (.@i = 0; .@i < 'Essences; .@i++)
+		callfunc "F_GiveOrDrop", getelementofarray(getvariableofnpc(.Essence, "Essences#camp"), rand(.@essences)), 1;
+	if ('StolenCard)
+		callfunc "F_GiveOrDrop", foilcard('StolenCard), 1;
+	if ('Lure[0] && rand(10) == 0 && callfunc("F_AtlasHas", 'Atlas, "Last Page")) {
+		if (callfunc("F_MobCards", 'Lure[0], .@cards)) {
+			mes "^0000FFLast Page:^000000 a card slipped between the coins.";
+			callfunc "F_GiveOrDrop", foilcard(.@cards[rand(getarraysize(.@cards))]), 1;
+		}
+	}
+	if (callfunc("F_AtlasHas", 'Atlas, "Relic Echo")) {
+		for (.@i = 0; .@i < getarraysize($@MemRelic); .@i++)
+			if (#MemCleared >> .@i & 1)
+				.@relic[getarraysize(.@relic)] = $@MemRelic[.@i];
+		if (getarraysize(.@relic))
+			callfunc "F_GiveOrDrop", .@relic[rand(getarraysize(.@relic))], 1;
+	}
+	if (callfunc("F_AtlasHas", 'Atlas, "Loose Threads")) {
+		#LabThreads += 5 + 'WayTier;
+		mes "^0000FFLoose Threads:^000000 " + (5 + 'WayTier) + " Threads (" + #LabThreads + " now).";
+	}
+	return;
+}
+
+// callfunc("F_AtlasStone"): the Tempering Stone a run's tree gives: its band's, or Act 5's below Inferno.
+function	script	F_AtlasStone	{
+	.@stone = $@WayBandStone[callfunc("F_WayBand", 'WayTier)];
+	return .@stone ? .@stone : getelementofarray(getvariableofnpc(.RefineStones, "Loot"), 4);
+}
+
+// The tree's own chests, one share for each player ('TreeGot): the buried one (0), with a locked half (Strongbox) that
+// opens once the elite with its key is dead, and the couriers' (1), where the last of them fell.
+-	script	AtlasChest	-1,{
+	.@i = atoi(strnpcinfo(2)) % 10;
+	mes "[" + strnpcinfo(1) + "]";
+	.@locked = !.@i && callfunc("F_AtlasHas", 'Atlas, "Strongbox");
+	.@take = !getd("'TreeGot" + .@i + "[" + getcharid(0) + "]");
+	.@open = .@locked && 'StrongKey && !'StrongGot[getcharid(0)];
+	// The run's end takes the elite with it.
+	.@key$ = 'Hunted[5] ? "Your map shows the elite that has its key." : "The elite that had its key is gone.";
+	if (!.@take && !.@open) {
+		mes "You've had your share." + (.@locked && !'StrongKey ? " Half of it is still locked. " + .@key$ : "");
+		close;
+	}
+	setarray .@id, 60001, 60002, 60003, 60004, 60005, 60186, 60006, callfunc("F_SideGear", 0, true, 0, true),
+		callfunc("F_AtlasStone");
+	setarray .@many, 4 * 'WayTier, 4, 4, 4, 4, 4, 40, 1 + .@open, 3;
+	if (!checkweight2(.@id, .@many)) {
+		mes "You're carrying too much for what's inside. Make some room and come back.";
+		close;
+	}
+	if (.@take) {
+		setd "'TreeGot" + .@i + "[" + getcharid(0) + "]", 1;
+		getitem 60006, rand(20, 40);	// Shard Dust
+		callfunc "F_WayFinds", 3 + .@i;
+		if (.@i)
+			callfunc "F_SideGear", 3;
+		mes .@i ? "Letters nobody will read now, and under them the memory's real mail." :
+			"Whoever buried it meant to come back.";
+	}
+	if (.@open) {
+		'StrongGot[getcharid(0)] = 1;
+		callfunc "F_SideGear", 3 + rand(2), false, 0, true;
+		getitem callfunc("F_AtlasStone"), 3;
+		mes "The key turns, and the locked half opens.";
+	} else if (.@locked)
+		mes "^777777(Half of it is locked. " + .@key$ + ")^000000";
+	if (!.@i && !'TreeChestX[0]) {
+		getmapxy(.@m$, .@x, .@y, BL_NPC);
+		'TreeChestX[0] = .@x;
+		'TreeChestY[0] = .@y;
+		callfunc "F_AtlasMarks";
+	}
+	close;
+
+OnInstanceInit:
+	disablenpc instance_npcname(strnpcinfo(0));
+	end;
+}
+
+// The three veins of starmetal, each good for one dig by each player ('Mined, a bit for each vein).
+-	script	AtlasVein	-1,{
+	.@bit = 1 << (atoi(strnpcinfo(2)) % 10);
+	if ('Mined[getcharid(0)] & .@bit) {
+		dispbottom "You've dug out all the starmetal you can reach here.";
+		end;
+	}
+	if (!checkweight(60006, 15, callfunc("F_AtlasStone"), 1)) {
+		dispbottom "You're carrying too much to take any starmetal.";
+		end;
+	}
+	progressbar "66ccff", 3;
+	if ('Mined[getcharid(0)] & .@bit)
+		end;
+	'Mined[getcharid(0)] |= .@bit;
+	getitem 60006, rand(8, 15);	// Shard Dust
+	getitem callfunc("F_AtlasStone"), 1;
+	end;
+
+OnInstanceInit:
+	disablenpc instance_npcname(strnpcinfo(0));
+	end;
+}

@@ -62,14 +62,14 @@ class MemoryInstanceTests(unittest.TestCase):
     def test_kill_hook_should_pay_the_reward_once_when_the_account_is_marked_cleared(self):
         clear = SCRIPT.read_text(encoding='utf-8').split('script	F_MemClear')[1]
         steps = ['if (#MemCleared & (1 << .@i))\n\t\t\tcontinue;', '#MemCleared |= 1 << .@i;',
-                 'callsub S_Give, $@MemReward[.@i]']
+                 'callfunc "F_GiveOrDrop", $@MemReward[.@i]']
 
         self.assertEqual(sorted(steps, key=clear.index), steps)
 
     def test_clear_should_count_once_a_run_when_it_pays_relics(self):
         clear = SCRIPT.read_text(encoding='utf-8').split('script	F_MemClear')[1]
-        steps = ["if (getinstancevar('MemDone, .@run))", "setinstancevar 'MemDone, 1", 'callsub S_Give, $@MemRelic[.@i]',
-                 'enablenpc']
+        steps = ["if (getinstancevar('MemDone, .@run))", "setinstancevar 'MemDone, 1",
+                 'callfunc "F_GiveOrDrop", $@MemRelic[.@i]', 'enablenpc']
 
         self.assertEqual(sorted(steps, key=clear.index), steps)
 

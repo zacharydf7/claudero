@@ -152,6 +152,8 @@ function	script	F_CrateRoom	{
 		@CrateRun = 'StartTick;
 		// The Labyrinth pays like a Waystone run, and a Waystone run like Act 5.
 		.@n = $@CrateSize + $@CratePerAct * ('WayTier ? 5 : 'Tier) + $@CratePerTier * 'WayTier;
+		if (callfunc("F_AtlasHas", 'Atlas, "Trade Crates") && ('ObjFunc$ == "F_DeepBoss" || 'ObjFunc$ == "F_DeepRift"))
+			.@n *= 2;	// a second crate (atlas.txt)
 		.@n = RunCrate ? .@n * getarg(0) / 100 : 0;
 		callfunc "F_CrateRoll", RunCrate, .@n, @CrateItem, @CrateMany;
 	}

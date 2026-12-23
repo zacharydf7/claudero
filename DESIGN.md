@@ -1815,6 +1815,13 @@ in depth; a few starting points:
   (F_WayGust), and an elite's death pulls the monsters around it together (F_WayWhirl). Its guardian, Skyrender, dives
   along marked lines and gets stuck in walls (F_WayDive), and earns the fourth Honor, Havoc's Stride. What differs
   between bands is in one table per band ($@WayBand..., by F_WayBand), so a new one adds a column.
+- The Atlas tree (npc/custom/atlas.txt, #236): 30 nodes in six branches that change what an account's Waystone runs
+  hold, taken at the Star Atlas or on the portal's Atlas tree page with up to 20 points from Map Stars, Waystone tiers
+  and guardians. #AtlasTree holds a bit per node, and the scripts ask for one by name (F_AtlasHas). A run copies its
+  opener's tree as it opens ('Atlas), within 5 tiers of that account's best clear and never for a free Tier 1 or a
+  guardian. The guide's start, tick, kill hook, boss and chest each call one F_Atlas function, and what the nodes earn
+  goes in the run's chest for everyone inside. deploy/waystones.py places each map's extra chests and veins, and
+  deploy/atlas/build.py writes the tree for the portal.
 - Collections (npc/custom/collections.txt): an account-wide log of the uniques, set items and monster cards found,
   each logged the first time a character carries or wears it. Each new entry pays Marks (3 for a unique or set item,
   1 for a card, 15 more for a set's last piece), and the log gives every character on the account All stats +1 for

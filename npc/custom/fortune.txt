@@ -48,13 +48,8 @@ function	script	F_FortunePick	{
 function	script	F_FortuneCache	{
 	.@c = getarg(0);
 	if (.@c == 5) {
-		for (.@m = 0; .@m < getarraysize('Mobs); .@m++) {
-			if (!getmobdrops('Mobs[.@m]))
-				continue;
-			for (.@d = 0; .@d < $@MobDrop_count; .@d++)
-				if (getiteminfo($@MobDrop_item[.@d], ITEMINFO_TYPE) == IT_CARD)
-					.@cards[getarraysize(.@cards)] = $@MobDrop_item[.@d];
-		}
+		for (.@m = 0; .@m < getarraysize('Mobs); .@m++)
+			callfunc "F_MobCards", 'Mobs[.@m], .@cards;	// atlas.txt
 		if (getarraysize(.@cards)) {
 			getitem foilcard(.@cards[rand(getarraysize(.@cards))]), 1;
 			return;

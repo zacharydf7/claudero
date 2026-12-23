@@ -19,6 +19,7 @@
 //=   answers a Tier 15 Waystone, for the third Honor, and opens the Havoc band, Tiers 16 to 20, whose runs have wind
 //=   (F_WayGust) and whirls where elites die (F_WayWhirl) in place of Inferno's traits. Its guardian answers a Tier 20
 //=   Waystone, for the fourth.
+//= - A run holds what the Atlas tree of whoever opened its Waystone adds to it (atlas.txt).
 //= - The Atlas uses up a Waystone for each run. It always opens a plain Tier 1 for free, and sells a plain Waystone
 //=   of any tier up to one past the account's best clear (#WayBest) for Marks.
 //= - A run's monsters are raised to level 98 + 4 per tier, with the HIT and FLEE of a typical monster of that level
@@ -310,6 +311,8 @@ function	script	F_WayTierMenu	{
 // EXP by a tenth for each modifier. An Empowered Venture (ventures.txt) pays Act 5's chest, as a Waystone does.
 function	script	F_WayStart	{
 	'WayLevel = callfunc("F_WayLevel", 'WayTier);
+	if ('Atlas)
+		callfunc "F_AtlasReady";
 	if ('WayCat) {
 		.@pool$ = "$@WayCatMob" + 'WayCat;
 		.@size = getarraysize(getd(.@pool$));
@@ -442,17 +445,17 @@ function	script	F_WayScale	{
 	return;
 }
 
-// F_WayBoss: keeps the HP of a map's boss ('Boss), just raised by F_WayScale, between $@WayBossLow and $@WayBossHigh.
+// F_WayBoss <boss>: keeps the HP of a map's boss, just raised by F_WayScale, between $@WayBossLow and $@WayBossHigh.
 // The maps' own bosses go from 40,000 HP to an MVP's 1.2 million at level 68, so some would fall before they could
 // call for help, and others would outlast the band's guardian.
 function	script	F_WayBoss	{
-	getunitdata 'Boss, .@b;
+	getunitdata getarg(0), .@b;
 	.@raise = $@PowerCurve['WayLevel] * (100 + 'WayHp);
 	.@hp = cap_value(.@b[UMOB_MAXHP], $@WayBossLow * .@raise / $@PowerCurve[99] / 100,
 		$@WayBossHigh * .@raise / $@PowerCurve[99] / 100);
 	.@hp = .@hp * $@WayBandHp[callfunc("F_WayBand", 'WayTier)] / 100;
-	setunitdata 'Boss, UMOB_MAXHP, .@hp;
-	setunitdata 'Boss, UMOB_HP, .@hp;
+	setunitdata getarg(0), UMOB_MAXHP, .@hp;
+	setunitdata getarg(0), UMOB_HP, .@hp;
 	return;
 }
 
@@ -743,6 +746,7 @@ function	script	F_WayBrief	{
 		else
 			mes "Time's up for the Timed bonus.";
 	}
+	callfunc "F_AtlasBrief";
 	return;
 }
 
@@ -861,7 +865,7 @@ S_Pack:
 	.@n = 3 * 'PackMult / 10;
 	for (.@i = 0; .@i < .@n; .@i++) {
 		areamonster instance_mapname('Map$), getarg(0) - 6, getarg(1) - 6, getarg(0) + 6, getarg(1) + 6, "--ja--",
-			'Mobs[rand(getarraysize('Mobs))], 1, 'Guide$ + "::OnRunMobDead";
+			callfunc("F_AtlasMob", 'Mobs[rand(getarraysize('Mobs))]), 1, 'Guide$ + "::OnRunMobDead";
 		if ('WayTier)
 			callfunc "F_WayScale", 1;
 		callfunc "F_RunHalf", 1;
@@ -1219,22 +1223,7 @@ function	script	F_WayChest	{
 	}
 	if ('WayCorrupt)
 		.@finds += 2;
-	.@finds *= 1 + (getarg(0) > 0);
-	for (.@d = 0; .@d < .@finds; .@d++) {
-		.@r = rand(100);
-		if (.@r < 40)
-			getitem 60001, 'WayTier;	// Awakening Shards
-		else if (.@r < 60)
-			getitem 60002, 1;	// Growth Shard
-		else if (.@r < 75)
-			getitem 60004, 1;	// Turmoil Shard
-		else if (.@r < 85)
-			getitem 60003, 1;	// Ascension Shard
-		else if (.@r < 88)
-			getitem 60005, 1;	// Radiant Shard
-		else
-			getitem 60186 + rand(20), 1;	// a race's or an element's catalyst
-	}
+	callfunc "F_WayFinds", .@finds * (1 + (getarg(0) > 0));
 	.@stone = $@WayBandStone[callfunc("F_WayBand", 'WayTier)];
 	if (.@stone && !'Partial)
 		getitem .@stone, $@WayStones['WayTier];
@@ -1242,7 +1231,7 @@ function	script	F_WayChest	{
 		callfunc "F_WayGive", 'WayTier, 0, rand(3);
 	if ('ObjFunc$ == "F_WayGuardian")
 		callfunc "F_WayGive", 'WayTier, 0, rand(3);
-	else if (('ObjFunc$ == "F_DeepBoss" || 'ObjFunc$ == "F_DeepRift") && rand(3) == 0)
+	else if (('ObjFunc$ == "F_DeepBoss" || 'ObjFunc$ == "F_DeepRift") && ('Risen || rand(3) == 0))
 		callfunc "F_WayGive", min('WayTier + 1, callfunc("F_WayMax")), 0, rand(3);
 	if ('ObjFunc$ == "F_WayGuardian") {
 		// The kill is the account's, with the classes that have made it, for the Honors (honors.txt).
@@ -1262,6 +1251,27 @@ function	script	F_WayChest	{
 	}
 	if (getarg(0))
 		callfunc "F_FortuneCache", getarg(0);
+	callfunc "F_AtlasChest";
+	return;
+}
+
+// F_WayFinds <count>: gives the attached player that many of a Waystone run's finds: a random shard or catalyst each.
+function	script	F_WayFinds	{
+	for (.@d = 0; .@d < getarg(0); .@d++) {
+		.@r = rand(100);
+		if (.@r < 40)
+			getitem 60001, 'WayTier;	// Awakening Shards
+		else if (.@r < 60)
+			getitem 60002, 1;	// Growth Shard
+		else if (.@r < 75)
+			getitem 60004, 1;	// Turmoil Shard
+		else if (.@r < 85)
+			getitem 60003, 1;	// Ascension Shard
+		else if (.@r < 88)
+			getitem 60005, 1;	// Radiant Shard
+		else
+			getitem 60186 + rand(20), 1;	// a race's or an element's catalyst
+	}
 	return;
 }
 
@@ -1284,6 +1294,13 @@ function	script	F_WayKill	{
 		.@band = callfunc("F_WayBand", .@tier);
 		if (.@band == 4 && getarg(3) == 1 && getarg(1))
 			callfunc "F_WayWhirl", .@id, getarg(1), getarg(2);
+		if (getinstancevar('Atlas, .@id)) {	// what the kill means to the tree (atlas.txt)
+			setinstancevar 'AtUnit, killedgid, .@id;
+			setinstancevar 'AtElite, getarg(3), .@id;
+			setinstancevar 'AtX, getarg(1), .@id;
+			setinstancevar 'AtY, getarg(2), .@id;
+			donpcevent getinstancevar('Guide$, .@id) + "::OnAtlasKill";
+		}
 		.@want = $@WayBandFloor[.@band] + $@WayBandFloorUp[.@band] * (.@tier - 5 * .@band + 4);
 		if (.@got >= .@want)
 			return;
@@ -1469,7 +1486,7 @@ function	script	F_WayAtlas	{
 	.@entry = -1;
 	.@mods = 0;
 	switch (select("Use a Waystone from my bag:Work a Waystone from my bag:Open a plain Tier 1 Waystone (free):" +
-		"Buy a Waystone:" + callsub(S_Toggle) + ":Never mind")) {
+		"Buy a Waystone:The Atlas tree:" + callsub(S_Toggle) + ":Never mind")) {
 	case 1:
 		.@entry = callfunc("F_WayPick", "Star Atlas");
 		.@mods = callfunc("F_WayShow", .@entry, .@mod, .@val, .@extra);
@@ -1528,6 +1545,10 @@ function	script	F_WayAtlas	{
 		mes "Here's your Tier " + .@t + " Waystone to " + $@WayName$[.@way] + ". Bring it back when you're ready.";
 		close;
 	case 5:
+		clear;
+		callfunc "F_AtlasTree";
+		end;
+	case 6:
 		callsub S_Save;
 	default:
 		close;
@@ -1539,6 +1560,9 @@ function	script	F_WayAtlas	{
 	if (.@guardian) {
 		setinstancevar 'ObjFunc$, "F_WayGuardian", .@id;
 		setinstancevar 'Guard, .@guardian, .@id;
+	} else if (.@entry >= 0 && .@tier > #WayBest - $@AtlasReach) {
+		setinstancevar 'Atlas, #AtlasTree, .@id;
+		setinstancevar 'AtlasOf$, strcharinfo(0), .@id;
 	}
 	setinstancevar 'WayCat, .@extra[0], .@id;
 	setinstancevar 'WayCorrupt, .@extra[1], .@id;
@@ -1555,8 +1579,8 @@ function	script	F_WayAtlas	{
 // Shard rerolls its modifiers and a Radiant Shard their values. A catalyst takes a slot of its own, or replaces the
 // one there. A Corruption Shard is final: the Waystone is marked corrupted, with two more finds in its chest, and
 // either rises a tier (30%), falls one (15%), gets two modifiers other than Timed at half again their highest roll
-// (35%, adding modifiers if it has fewer and there's room; also when the tier can't change), or nothing more. Shards
-// and catalysts come from the bag or Kafra storage (F_Have, F_Take).
+// (35%, adding modifiers if it has fewer and there's room; also when the tier can't change, or would fall on an account
+// with Steady Hands), or nothing more. Shards and catalysts come from the bag or Kafra storage (F_Have, F_Take).
 S_Work:
 	.@entry = callfunc("F_WayPick", "Star Atlas");
 	.@mods = callfunc("F_WayShow", .@entry, .@mod, .@val, .@extra);
@@ -1652,7 +1676,8 @@ S_Work:
 	}
 	if (.@c == 5) {
 		mes "Corruption is final: no shard works a corrupted Waystone. Its chest holds two more finds, and the " +
-			"corruption may also raise it a tier, lower it one, or push two modifiers past their highest roll.";
+			"corruption may also raise it a tier, " + (callfunc("F_AtlasHas", #AtlasTree, "Steady Hands") ? ""
+			: "lower it one, ") + "or push two modifiers past their highest roll.";
 		next;
 		if (select("Corrupt it:Not now") == 2)
 			close;
@@ -1688,7 +1713,7 @@ S_Work:
 		if (.@r < 30 && .@tier < callfunc("F_WayMax")) {
 			.@tier++;
 			.@done$ = "The corruption raised it to Tier " + .@tier + ".";
-		} else if (.@r >= 30 && .@r < 45 && .@tier > 1) {
+		} else if (.@r >= 30 && .@r < 45 && .@tier > 1 && !callfunc("F_AtlasHas", #AtlasTree, "Steady Hands")) {
 			.@tier--;
 			.@done$ = "The corruption lowered it to Tier " + .@tier + ".";
 		} else if (.@r < 80) {

@@ -1,0 +1,143 @@
+{
+ "stars": 25,
+ "tiers": 2,
+ "most": 20,
+ "drop": 20,
+ "reach": 5,
+ "guardians": [
+  "#WayGuardian",
+  "#WayHellGuardian",
+  "#WayInfernoGuardian",
+  "#WayHavocGuardian"
+ ],
+ "branches": [
+  "Monsters",
+  "Cards",
+  "Bosses",
+  "Treasure",
+  "Crafting",
+  "Instances"
+ ],
+ "nodes": [
+  {
+   "name": "Roaming Packs",
+   "text": "Six packs of monsters roam the memory from the start."
+  },
+  {
+   "name": "Pack Leaders",
+   "text": "An elite leads each roaming pack."
+  },
+  {
+   "name": "Possession",
+   "text": "Every elite is Possessed. It sheds Wisps as it weakens, and if you kill all of its Wisps before it, it drops one more piece of gear."
+  },
+  {
+   "name": "Reinforcements",
+   "text": "When an elite dies, another pack comes, up to six times in a run."
+  },
+  {
+   "name": "The Alpha",
+   "text": "The Alpha roams the memory, an elite with three modifiers and ten times the HP. Killing it adds a piece of the best gear and a Waystone to the chest."
+  },
+  {
+   "name": "Stray Catalyst",
+   "text": "A Waystone without a catalyst borrows a random one."
+  },
+  {
+   "name": "Lure",
+   "text": "As the run begins, pick one kind of monster that drops a card. Half of every pack is that kind."
+  },
+  {
+   "name": "Second Lure",
+   "text": "Pick two kinds, and three quarters of every pack are those two."
+  },
+  {
+   "name": "Card Thief",
+   "text": "One run in three has a Card Thief. It runs once it sees you, and gets away after 90 seconds. Kill it first, and the card it stole is in the chest."
+  },
+  {
+   "name": "Last Page",
+   "text": "One chest in ten also holds a card of the first kind you lured."
+  },
+  {
+   "name": "Bodyguards",
+   "text": "Two elites with three modifiers guard the boss. Each one you kill adds two finds to the chest."
+  },
+  {
+   "name": "Unfinished Business",
+   "text": "A run without a boss gets one: it comes once the goal is met."
+  },
+  {
+   "name": "Back on Its Feet",
+   "text": "The boss gets up again with 40% of its HP. The chest always holds a Waystone one tier higher, up to the highest you can open."
+  },
+  {
+   "name": "Two Thrones",
+   "text": "One boss in four brings another memory's boss along. Both have to fall, and the chest holds four more finds."
+  },
+  {
+   "name": "Boss's Hoard",
+   "text": "One boss in five leaves a cache like a Fortune charge's, without using one."
+  },
+  {
+   "name": "Buried Chest",
+   "text": "A second chest is buried in the memory. The Waykeeper tells you which way to look."
+  },
+  {
+   "name": "Strongbox",
+   "text": "The buried chest has a locked half with gear and Tempering Stones. An elite in the memory has the key, and your map shows where."
+  },
+  {
+   "name": "Couriers",
+   "text": "Three elite couriers carry a second chest through the memory. Your map shows them. Kill all three, and it's yours."
+  },
+  {
+   "name": "Overtime",
+   "text": "Once the goal is met, the memory holds for another minute. Every 8 kills in it add a find to the chest, up to six."
+  },
+  {
+   "name": "Gilded Memory",
+   "text": "One run in eight is gilded: its chest pays a day's bonus reward without using one of yours."
+  },
+  {
+   "name": "Trade Crates",
+   "text": "A run with a boss holds two crates of your trade instead of one."
+  },
+  {
+   "name": "Starmetal Veins",
+   "text": "Three veins of starmetal lie in the memory, marked on your map. Each gives you Shard Dust and a Tempering Stone."
+  },
+  {
+   "name": "Essence Bearers",
+   "text": "Two elites in the memory each carry an Essence, and your map shows them. Kill one, and its Essence is in the chest."
+  },
+  {
+   "name": "Steady Hands",
+   "text": "A Corruption Shard never lowers a Waystone's tier. When it would have, it pushes two modifiers past their highest roll instead."
+  },
+  {
+   "name": "Pick of Shards",
+   "text": "Pick an Ascension, Turmoil or Socket Shard from every chest."
+  },
+  {
+   "name": "Relic Echo",
+   "text": "The chest holds a relic from a Memory Instance your account has cleared."
+  },
+  {
+   "name": "Loose Threads",
+   "text": "The chest holds Threads for the Labyrinth Warden, more at higher tiers."
+  },
+  {
+   "name": "Fourth Roll",
+   "text": "You get four bonus rewards a day instead of three from Waystones, and from each act's own instance."
+  },
+  {
+   "name": "Kept Door",
+   "text": "The first Memory Instance chest you open each day doesn't take a Fortune charge."
+  },
+  {
+   "name": "Old Debts",
+   "text": "The first boss you call back in the Reckoning Ring each day doesn't take any materials."
+  }
+ ]
+}

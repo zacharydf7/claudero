@@ -37,8 +37,8 @@ class WaystoneMapsTest(unittest.TestCase):
                 found = places(name)
                 boss = re.search(r"'BossX = (\d+);\s+'BossY = (\d+);", case(index))
                 spots = list(found.values()) + [(int(boss[1]), int(boss[2]))]
-                # A guide, a ward, ten relics, four braziers and a chest
-                self.assertEqual(len(found), 17)
+                # A guide, a ward, ten relics, four braziers and a chest, and the Atlas tree's two chests and three veins
+                self.assertEqual(len(found), 22)
                 for spot in spots:
                     self.assertLessEqual(reach.get(spot, REACH + 1), REACH, spot)
 
@@ -189,7 +189,8 @@ class WaystoneTiersTest(unittest.TestCase):
 
     def test_guardians_should_outlast_every_map_boss_of_their_band_when_called(self):
         instances = (ROOT / 'npc/custom/instances.txt').read_text(encoding='utf-8')
-        self.assertRegex(instances, r"callfunc \"F_WayScale\", 1;\n\t\tif \('Way && !'Guard\)\n\t\t\tcallfunc \"F_WayBoss\";")
+        self.assertRegex(instances,
+                         r"callfunc \"F_WayScale\", 1;\n\tif \('Way && !'Guard\)\n\t\tcallfunc \"F_WayBoss\", \.@boss;")
         stones = (ROOT / 'npc/custom/waystones.txt').read_text(encoding='utf-8')
         most = int(re.search(r'\$@WayBossHigh = (\d+);', stones)[1])
         raised = [int(n) for n in re.search(r'setarray \$@WayBandHp, ([\d, ]+);', stones)[1].split(', ')]

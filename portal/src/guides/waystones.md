@@ -96,6 +96,32 @@ often.
 any: it gives twice as many finds and adds a cache of the kind you pick, such as a weapon, a card or shards. To keep
 them for later, choose **Save my Fortune charges for later** at the Atlas.
 
+## The Atlas tree
+
+The Atlas tree changes what your account's runs hold. It has six branches of five nodes, and you take each branch's
+nodes in order: choose **The Atlas tree** at the Star Atlas, or use the [Atlas tree](/atlas) page once you're signed in,
+which lists every node.
+
+- **Monsters** adds roaming packs with elites leading them, Possessed elites, reinforcements and the Alpha.
+- **Cards** borrows a catalyst for Waystones without one, lets you pick the kinds of monster that fill the packs, and
+  adds a thief with a stolen card.
+- **Bosses** puts two guards beside the boss, brings a boss to every run, and makes bosses get up again. Some also bring
+  a partner or leave a cache.
+- **Treasure** adds a buried chest with a locked half, couriers with a chest of their own, an extra minute of hunting
+  for more finds, and gilded runs.
+- **Crafting** doubles your trade's crate in runs with a boss, and adds Essences and veins of starmetal. It also makes
+  Corruption Shards safer, and gives you an Ascension, Turmoil or Socket Shard from every chest.
+- **Instances** puts relics and Labyrinth Threads in the chest. Its last three nodes always follow your own account's
+  tree, whoever opened the run: a fourth bonus reward a day from Waystones and from each act's own instance, and a free
+  Memory Instance chest and a free Reckoning Ring boss each day.
+
+You get a point for every 25 Map Stars, for every two Waystone tiers your account has cleared, and for each band
+guardian it has beaten, up to 20. The tree has 30 nodes, so choose what you like to hunt. Giving a node back costs 20
+Marks.
+
+A run follows the tree of whoever opened its Waystone, and everyone inside shares what it adds. It only counts in runs
+less than five tiers below that account's best clear, and never in a free Tier 1 run or against a band guardian.
+
 ## The Dread guardian
 
 Once your account has cleared Tier 5, you can use a Tier 5 Waystone to face Dreadmare, the Dread guardian, instead of

@@ -17,6 +17,7 @@ import { loadCrafting, type CraftingData } from "../src/crafting.ts";
 import type { HuntData } from "../src/hunt.ts";
 import { journalRecord, loadJournal, type JournalData } from "../src/journal.ts";
 import { loadLooks } from "../src/looks.ts";
+import { loadAtlas } from "../src/atlas.ts";
 import type { RelicInstance } from "../src/relics.ts";
 import type { UniqueData } from "../src/uniques.ts";
 import { Obtainable } from "../src/obtainable.ts";
@@ -245,6 +246,7 @@ function setup(updatesDirectory = join(tmpdir(), "no-such-updates-folder"), para
     skills: loadSkills(),
     looks: loadLooks(),
     relics: RELICS,
+    atlas: loadAtlas(),
     uniques: UNIQUES,
     runs: { logged: { Mem4: [600, 600, 600], Mem1: [600] }, before: {} },
     guides: [parseGuide("first-steps", "# First steps\n\nWhere it all **begins**.\n\n## Camp\n\n- The fire.")],
@@ -349,7 +351,7 @@ test("layout_ShouldListTheRestUnderMore_WhenSignedIn", async () => {
   // Quests, Hall and Ranking are there too, shown only when the bar is too narrow for them.
   assert.deepEqual([...more.matchAll(/<a href="([^"]+)"( class="squeeze")?/g)].map((link) => link[1] + (link[2] ?? "")),
     ['/quests class="squeeze"', '/hall class="squeeze"', '/records class="squeeze"', "/acts", "/community", "/bonuses",
-      "/market", "/uniques", "/relics", "/download"]);
+      "/market", "/uniques", "/atlas", "/relics", "/download"]);
   // Board, Events and Updates are reached from the Community page, which is marked while you're on one of them.
   assert.match(more, /<a href="\/community" aria-current="page">Community<\/a>/);
   assert.doesNotMatch(body, /<a href="\/(board|events|updates)"[^>]*><svg/);
@@ -3648,4 +3650,31 @@ test("character_ShouldShowAndSendTheLootKeepList_WhenGivenEachForm", async () =>
   assert.match(await refused.text(), /Pick a bonus from the list the search box shows\./);
   assert.equal((await post("/characters/150001/lootkeep", { do: "remove", option: "9" }, cookie)).status, 404);
   assert.equal(store.requests.length, 1);
+});
+
+test("atlas_ShouldQueueSeveralNodesOfABranch_WhenThePointsAllowThem", async () => {
+  const { get, post, signIn, store } = setup();
+  const cookie = await signIn();
+  store.characters = [{ ...CHARACTER, accountId: 2000000, online: false }];
+  store.accountNumberVars.set(2000000, new Map([["#WayOpen", [1]], ["#WayBest", [4]]]));
+  assert.match(await (await get("/atlas", cookie)).text(), /<strong>2 of 2<\/strong> left to spend/);
+  for (const node of ["0", "1"]) {
+    assert.equal((await post("/atlas/change", { node, kind: "AtlasTake" }, cookie)).headers.get("location"), "/atlas");
+  }
+  // Both points are spent, there are no Marks to give a node back, and the tree has 30 nodes.
+  for (const [node, kind] of [["2", "AtlasTake"], ["1", "AtlasDrop"], ["30", "AtlasTake"]]) {
+    assert.equal((await post("/atlas/change", { node, kind }, cookie)).status, 400);
+  }
+  assert.deepEqual(store.requests.map((r) => [r.accountId, r.charId, r.kind, r.arg]),
+    [[2000000, 0, "AtlasTake", "0"], [2000000, 0, "AtlasTake", "1"]]);
+  assert.match(await (await get("/atlas", cookie)).text(), /<strong>0 of 2<\/strong> left to spend/);
+  assert.equal((await post("/atlas/cancel", { request: String(store.requests[1].id) }, cookie)).status, 302);
+  assert.deepEqual(store.requests.map((r) => r.arg), ["0"]);
+});
+
+test("atlas_ShouldOfferNoNodes_WhenTheAccountHasNoWaystonesYet", async () => {
+  const { get, signIn } = setup();
+  const body = await (await get("/atlas", await signIn())).text();
+  assert.match(body, /The tree opens with your first Waystones/);
+  assert.doesNotMatch(body, /action="\/atlas\/change"/);
 });

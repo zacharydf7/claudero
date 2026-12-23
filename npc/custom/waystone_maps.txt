@@ -9,6 +9,8 @@
 OnInit:
 	setarray $@WayMap$[1], "ws_heath", "ws_abbey", "ws_damned", "ws_cloud", "ws_rime", "ws_temple", "ws_church", "ws_payon", "ws_clock", "ws_pyramid", "ws_ship", "ws_geffen";
 	setarray $@WayName$[1], "Gallows Heath", "Ashen Cathedral", "Damned City", "Cloudbreak Ridge", "Rimeholt", "Allfather's Temple", "Glast Heim Churchyard", "Payon Cave", "Clock Tower", "Pyramid", "Sunken Ship", "Geffen Dungeon";
+	setarray $@WayBoss[1], 31030, 31031, 31408, 31052, 31416, 31421, 1272, 1150, 1205, 1038, 1112, 1389;
+	setarray $@WayHellBoss[1], 1373, 1039, 1630, 1059, 1252, 1251, 1272, 1150, 1046, 1038, 1112, 1389;
 	setarray $@WayCatOpt[1], 147, 151, 153, 154, 155, 156, 175, 239, 240, 241, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85;
 	setarray $@WayCatMob1, 31547, 2024, 1774, 31524, 1365, 1978, 2016, 1633, 1693, 1694;
 	setarray $@WayCatMob2, 1290, 31534, 31530, 1864, 1865, 1291, 1682, 31522, 31521, 1298;
@@ -202,6 +204,11 @@ ws_heath,173,236,4	duplicate(DeepBrazier)	Beacon#1011	4_ENERGY_WHITE
 ws_heath,146,248,4	duplicate(DeepBrazier)	Beacon#1012	4_ENERGY_WHITE
 ws_heath,193,241,4	duplicate(DeepBrazier)	Beacon#1013	4_ENERGY_WHITE
 ws_heath,210,231,4	duplicate(DeepChest)	Waystone Chest#101	4_TREASURE_BOX
+ws_heath,210,231,4	duplicate(AtlasChest)	Buried Chest#1010	4_TREASURE_BOX
+ws_heath,210,231,4	duplicate(AtlasChest)	Couriers' Chest#1011	4_TREASURE_BOX
+ws_heath,210,231,4	duplicate(AtlasVein)	Starmetal Vein#1010	4_RUNESTONE
+ws_heath,210,231,4	duplicate(AtlasVein)	Starmetal Vein#1011	4_RUNESTONE
+ws_heath,210,231,4	duplicate(AtlasVein)	Starmetal Vein#1012	4_RUNESTONE
 
 // Waystone: Ashen Cathedral (abbey02)
 ws_abbey,152,150,4	duplicate(DeepGuide)	Waykeeper#102	4_M_SAGE_A
@@ -221,6 +228,11 @@ ws_abbey,118,88,4	duplicate(DeepBrazier)	Beacon#1021	4_ENERGY_WHITE
 ws_abbey,111,174,4	duplicate(DeepBrazier)	Beacon#1022	4_ENERGY_WHITE
 ws_abbey,187,174,4	duplicate(DeepBrazier)	Beacon#1023	4_ENERGY_WHITE
 ws_abbey,150,150,4	duplicate(DeepChest)	Waystone Chest#102	4_TREASURE_BOX
+ws_abbey,150,150,4	duplicate(AtlasChest)	Buried Chest#1020	4_TREASURE_BOX
+ws_abbey,150,150,4	duplicate(AtlasChest)	Couriers' Chest#1021	4_TREASURE_BOX
+ws_abbey,150,150,4	duplicate(AtlasVein)	Starmetal Vein#1020	4_RUNESTONE
+ws_abbey,150,150,4	duplicate(AtlasVein)	Starmetal Vein#1021	4_RUNESTONE
+ws_abbey,150,150,4	duplicate(AtlasVein)	Starmetal Vein#1022	4_RUNESTONE
 
 // Waystone: Damned City (gefenia02)
 ws_damned,179,148,4	duplicate(DeepGuide)	Waykeeper#103	4_M_SAGE_A
@@ -240,6 +252,11 @@ ws_damned,181,186,4	duplicate(DeepBrazier)	Beacon#1031	4_ENERGY_WHITE
 ws_damned,222,194,4	duplicate(DeepBrazier)	Beacon#1032	4_ENERGY_WHITE
 ws_damned,196,156,4	duplicate(DeepBrazier)	Beacon#1033	4_ENERGY_WHITE
 ws_damned,177,148,4	duplicate(DeepChest)	Waystone Chest#103	4_TREASURE_BOX
+ws_damned,177,148,4	duplicate(AtlasChest)	Buried Chest#1030	4_TREASURE_BOX
+ws_damned,177,148,4	duplicate(AtlasChest)	Couriers' Chest#1031	4_TREASURE_BOX
+ws_damned,177,148,4	duplicate(AtlasVein)	Starmetal Vein#1030	4_RUNESTONE
+ws_damned,177,148,4	duplicate(AtlasVein)	Starmetal Vein#1031	4_RUNESTONE
+ws_damned,177,148,4	duplicate(AtlasVein)	Starmetal Vein#1032	4_RUNESTONE
 
 // Waystone: Cloudbreak Ridge (hu_fild05)
 ws_cloud,223,116,4	duplicate(DeepGuide)	Waykeeper#104	4_M_SAGE_A
@@ -259,6 +276,11 @@ ws_cloud,154,118,4	duplicate(DeepBrazier)	Beacon#1041	4_ENERGY_WHITE
 ws_cloud,226,51,4	duplicate(DeepBrazier)	Beacon#1042	4_ENERGY_WHITE
 ws_cloud,268,105,4	duplicate(DeepBrazier)	Beacon#1043	4_ENERGY_WHITE
 ws_cloud,221,116,4	duplicate(DeepChest)	Waystone Chest#104	4_TREASURE_BOX
+ws_cloud,221,116,4	duplicate(AtlasChest)	Buried Chest#1040	4_TREASURE_BOX
+ws_cloud,221,116,4	duplicate(AtlasChest)	Couriers' Chest#1041	4_TREASURE_BOX
+ws_cloud,221,116,4	duplicate(AtlasVein)	Starmetal Vein#1040	4_RUNESTONE
+ws_cloud,221,116,4	duplicate(AtlasVein)	Starmetal Vein#1041	4_RUNESTONE
+ws_cloud,221,116,4	duplicate(AtlasVein)	Starmetal Vein#1042	4_RUNESTONE
 
 // Waystone: Rimeholt (ice_dun02)
 ws_rime,152,150,4	duplicate(DeepGuide)	Waykeeper#105	4_M_SAGE_A
@@ -278,6 +300,11 @@ ws_rime,131,142,4	duplicate(DeepBrazier)	Beacon#1051	4_ENERGY_WHITE
 ws_rime,165,88,4	duplicate(DeepBrazier)	Beacon#1052	4_ENERGY_WHITE
 ws_rime,146,132,4	duplicate(DeepBrazier)	Beacon#1053	4_ENERGY_WHITE
 ws_rime,150,150,4	duplicate(DeepChest)	Waystone Chest#105	4_TREASURE_BOX
+ws_rime,150,150,4	duplicate(AtlasChest)	Buried Chest#1050	4_TREASURE_BOX
+ws_rime,150,150,4	duplicate(AtlasChest)	Couriers' Chest#1051	4_TREASURE_BOX
+ws_rime,150,150,4	duplicate(AtlasVein)	Starmetal Vein#1050	4_RUNESTONE
+ws_rime,150,150,4	duplicate(AtlasVein)	Starmetal Vein#1051	4_RUNESTONE
+ws_rime,150,150,4	duplicate(AtlasVein)	Starmetal Vein#1052	4_RUNESTONE
 
 // Waystone: Allfather's Temple (odin_tem02)
 ws_temple,207,202,4	duplicate(DeepGuide)	Waykeeper#106	4_M_SAGE_A
@@ -297,6 +324,11 @@ ws_temple,194,238,4	duplicate(DeepBrazier)	Beacon#1061	4_ENERGY_WHITE
 ws_temple,215,174,4	duplicate(DeepBrazier)	Beacon#1062	4_ENERGY_WHITE
 ws_temple,222,138,4	duplicate(DeepBrazier)	Beacon#1063	4_ENERGY_WHITE
 ws_temple,205,202,4	duplicate(DeepChest)	Waystone Chest#106	4_TREASURE_BOX
+ws_temple,205,202,4	duplicate(AtlasChest)	Buried Chest#1060	4_TREASURE_BOX
+ws_temple,205,202,4	duplicate(AtlasChest)	Couriers' Chest#1061	4_TREASURE_BOX
+ws_temple,205,202,4	duplicate(AtlasVein)	Starmetal Vein#1060	4_RUNESTONE
+ws_temple,205,202,4	duplicate(AtlasVein)	Starmetal Vein#1061	4_RUNESTONE
+ws_temple,205,202,4	duplicate(AtlasVein)	Starmetal Vein#1062	4_RUNESTONE
 
 // Waystone: Glast Heim Churchyard (gl_chyard)
 ws_church,153,152,4	duplicate(DeepGuide)	Waykeeper#107	4_M_SAGE_A
@@ -316,6 +348,11 @@ ws_church,190,194,4	duplicate(DeepBrazier)	Beacon#1071	4_ENERGY_WHITE
 ws_church,180,109,4	duplicate(DeepBrazier)	Beacon#1072	4_ENERGY_WHITE
 ws_church,112,190,4	duplicate(DeepBrazier)	Beacon#1073	4_ENERGY_WHITE
 ws_church,151,152,4	duplicate(DeepChest)	Waystone Chest#107	4_TREASURE_BOX
+ws_church,151,152,4	duplicate(AtlasChest)	Buried Chest#1070	4_TREASURE_BOX
+ws_church,151,152,4	duplicate(AtlasChest)	Couriers' Chest#1071	4_TREASURE_BOX
+ws_church,151,152,4	duplicate(AtlasVein)	Starmetal Vein#1070	4_RUNESTONE
+ws_church,151,152,4	duplicate(AtlasVein)	Starmetal Vein#1071	4_RUNESTONE
+ws_church,151,152,4	duplicate(AtlasVein)	Starmetal Vein#1072	4_RUNESTONE
 
 // Waystone: Payon Cave (pay_dun04)
 ws_payon,117,122,4	duplicate(DeepGuide)	Waykeeper#108	4_M_SAGE_A
@@ -335,6 +372,11 @@ ws_payon,75,173,4	duplicate(DeepBrazier)	Beacon#1081	4_ENERGY_WHITE
 ws_payon,117,76,4	duplicate(DeepBrazier)	Beacon#1082	4_ENERGY_WHITE
 ws_payon,156,107,4	duplicate(DeepBrazier)	Beacon#1083	4_ENERGY_WHITE
 ws_payon,116,122,4	duplicate(DeepChest)	Waystone Chest#108	4_TREASURE_BOX
+ws_payon,116,122,4	duplicate(AtlasChest)	Buried Chest#1080	4_TREASURE_BOX
+ws_payon,116,122,4	duplicate(AtlasChest)	Couriers' Chest#1081	4_TREASURE_BOX
+ws_payon,116,122,4	duplicate(AtlasVein)	Starmetal Vein#1080	4_RUNESTONE
+ws_payon,116,122,4	duplicate(AtlasVein)	Starmetal Vein#1081	4_RUNESTONE
+ws_payon,116,122,4	duplicate(AtlasVein)	Starmetal Vein#1082	4_RUNESTONE
 
 // Waystone: Clock Tower (c_tower4)
 ws_clock,101,109,4	duplicate(DeepGuide)	Waykeeper#109	4_M_SAGE_A
@@ -354,6 +396,11 @@ ws_clock,91,135,4	duplicate(DeepBrazier)	Beacon#1091	4_ENERGY_WHITE
 ws_clock,107,84,4	duplicate(DeepBrazier)	Beacon#1092	4_ENERGY_WHITE
 ws_clock,126,118,4	duplicate(DeepBrazier)	Beacon#1093	4_ENERGY_WHITE
 ws_clock,100,109,4	duplicate(DeepChest)	Waystone Chest#109	4_TREASURE_BOX
+ws_clock,100,109,4	duplicate(AtlasChest)	Buried Chest#1090	4_TREASURE_BOX
+ws_clock,100,109,4	duplicate(AtlasChest)	Couriers' Chest#1091	4_TREASURE_BOX
+ws_clock,100,109,4	duplicate(AtlasVein)	Starmetal Vein#1090	4_RUNESTONE
+ws_clock,100,109,4	duplicate(AtlasVein)	Starmetal Vein#1091	4_RUNESTONE
+ws_clock,100,109,4	duplicate(AtlasVein)	Starmetal Vein#1092	4_RUNESTONE
 
 // Waystone: Pyramid (moc_pryd04)
 ws_pyramid,102,117,4	duplicate(DeepGuide)	Waykeeper#110	4_M_SAGE_A
@@ -373,6 +420,11 @@ ws_pyramid,170,62,4	duplicate(DeepBrazier)	Beacon#1101	4_ENERGY_WHITE
 ws_pyramid,102,187,4	duplicate(DeepBrazier)	Beacon#1102	4_ENERGY_WHITE
 ws_pyramid,38,125,4	duplicate(DeepBrazier)	Beacon#1103	4_ENERGY_WHITE
 ws_pyramid,100,117,4	duplicate(DeepChest)	Waystone Chest#110	4_TREASURE_BOX
+ws_pyramid,100,117,4	duplicate(AtlasChest)	Buried Chest#1100	4_TREASURE_BOX
+ws_pyramid,100,117,4	duplicate(AtlasChest)	Couriers' Chest#1101	4_TREASURE_BOX
+ws_pyramid,100,117,4	duplicate(AtlasVein)	Starmetal Vein#1100	4_RUNESTONE
+ws_pyramid,100,117,4	duplicate(AtlasVein)	Starmetal Vein#1101	4_RUNESTONE
+ws_pyramid,100,117,4	duplicate(AtlasVein)	Starmetal Vein#1102	4_RUNESTONE
 
 // Waystone: Sunken Ship (treasure02)
 ws_ship,97,56,4	duplicate(DeepGuide)	Waykeeper#111	4_M_SAGE_A
@@ -392,6 +444,11 @@ ws_ship,99,38,4	duplicate(DeepBrazier)	Beacon#1111	4_ENERGY_WHITE
 ws_ship,108,56,4	duplicate(DeepBrazier)	Beacon#1112	4_ENERGY_WHITE
 ws_ship,101,31,4	duplicate(DeepBrazier)	Beacon#1113	4_ENERGY_WHITE
 ws_ship,95,56,4	duplicate(DeepChest)	Waystone Chest#111	4_TREASURE_BOX
+ws_ship,95,56,4	duplicate(AtlasChest)	Buried Chest#1110	4_TREASURE_BOX
+ws_ship,95,56,4	duplicate(AtlasChest)	Couriers' Chest#1111	4_TREASURE_BOX
+ws_ship,95,56,4	duplicate(AtlasVein)	Starmetal Vein#1110	4_RUNESTONE
+ws_ship,95,56,4	duplicate(AtlasVein)	Starmetal Vein#1111	4_RUNESTONE
+ws_ship,95,56,4	duplicate(AtlasVein)	Starmetal Vein#1112	4_RUNESTONE
 
 // Waystone: Geffen Dungeon (gef_dun01)
 ws_geffen,155,151,4	duplicate(DeepGuide)	Waykeeper#112	4_M_SAGE_A
@@ -411,3 +468,8 @@ ws_geffen,219,170,4	duplicate(DeepBrazier)	Beacon#1121	4_ENERGY_WHITE
 ws_geffen,111,139,4	duplicate(DeepBrazier)	Beacon#1122	4_ENERGY_WHITE
 ws_geffen,121,96,4	duplicate(DeepBrazier)	Beacon#1123	4_ENERGY_WHITE
 ws_geffen,153,151,4	duplicate(DeepChest)	Waystone Chest#112	4_TREASURE_BOX
+ws_geffen,153,151,4	duplicate(AtlasChest)	Buried Chest#1120	4_TREASURE_BOX
+ws_geffen,153,151,4	duplicate(AtlasChest)	Couriers' Chest#1121	4_TREASURE_BOX
+ws_geffen,153,151,4	duplicate(AtlasVein)	Starmetal Vein#1120	4_RUNESTONE
+ws_geffen,153,151,4	duplicate(AtlasVein)	Starmetal Vein#1121	4_RUNESTONE
+ws_geffen,153,151,4	duplicate(AtlasVein)	Starmetal Vein#1122	4_RUNESTONE

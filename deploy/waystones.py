@@ -4,8 +4,10 @@ players can walk to from it, and it takes the monsters: an Act 4 or 5 area's own
 official ones. It writes:
 - F_WayMap <map>, which sets the map's run variables (its map, monsters, waves, boss and Hell boss, Frost Wells
   and roaming box), and $@WayMap$ and $@WayName$, the maps and their names, in the Atlas's order
-- each map's duplicates of DeepGuide, DeepWard, DeepRelic, DeepBrazier and DeepChest, named <name>#<100 + map> so the
-  framework's number after # still ends in the relic's or brazier's digit
+- $@WayBoss and $@WayHellBoss, each map's boss and Hell boss, for the Atlas tree's Two Thrones (atlas.txt)
+- each map's duplicates of DeepGuide, DeepWard, DeepRelic, DeepBrazier and DeepChest, and of the Atlas tree's
+  AtlasChest and AtlasVein, which it moves into place, named <name>#<100 + map> so the framework's number after # still
+  ends in the relic's or brazier's digit
 - db/import/instance_db.yml's Waystone entries, between their markers
 - the client's text for the map options (127 to 138, in addrandomoptionnametable.lub), "Map: <name>"
 - $@WayCatOpt, the catalysts' options in the catalyst items' order (60186 to 60205), and $@WayCatMob1 to
@@ -201,7 +203,7 @@ def main():
     cache = read_cache(ROOT / 'db/map_cache.dat') | read_cache(ROOT / 'db/re/map_cache.dat')
     found = spawns(mobs)
     setup, places, instances = [], [], []
-    names, shown = [], []
+    names, shown, bosses, hells = [], [], [], []
     for index, (name, source, title, area) in enumerate(WAYSTONES, 1):
         pool, boss = area_monsters(mobs, found[area or source], False)
         assert len(pool) >= 4, f'{name}: fewer than four regular monsters on {area or source}'
@@ -229,6 +231,8 @@ def main():
         tag = 100 + index
         names.append(name)
         shown.append(title.split(': ', 1)[1])
+        bosses.append(boss)
+        hells.append(hell)
         setup += [f'\tcase {index}:\t// {title}',
                   f'\t\t\'Map$ = "{name}";',
                   f'\t\tsetarray \'Mobs, {", ".join(map(str, pool))};',
@@ -249,6 +253,10 @@ def main():
         places += [f'{name},{x},{y},4\tduplicate(DeepBrazier)\tBeacon#{tag}{i}\t4_ENERGY_WHITE'
                    for i, (x, y) in enumerate(braziers)]
         places.append(f'{name},{door[0]},{door[1]},4\tduplicate(DeepChest)\tWaystone Chest#{tag}\t4_TREASURE_BOX')
+        places += [f'{name},{door[0]},{door[1]},4\tduplicate(AtlasChest)\t{chest}#{tag}{i}\t4_TREASURE_BOX'
+                   for i, chest in enumerate(('Buried Chest', "Couriers' Chest"))]
+        places += [f'{name},{door[0]},{door[1]},4\tduplicate(AtlasVein)\tStarmetal Vein#{tag}{i}\t4_RUNESTONE'
+                   for i in range(3)]
         instances += [f'  - Id: {FIRST_INSTANCE + index - 1}',
                       f'    Name: "{title}"',
                       '    TimeLimit: 0',
@@ -274,6 +282,8 @@ def main():
         'OnInit:',
         f'\tsetarray $@WayMap$[1], {", ".join(f"{chr(34)}{n}{chr(34)}" for n in names)};',
         f'\tsetarray $@WayName$[1], {", ".join(f"{chr(34)}{n}{chr(34)}" for n in shown)};',
+        f'\tsetarray $@WayBoss[1], {", ".join(map(str, bosses))};',
+        f'\tsetarray $@WayHellBoss[1], {", ".join(map(str, hells))};',
         f'\tsetarray $@WayCatOpt[1], {", ".join(str(catalyst_ids[option]) for option, *_ in CATALYSTS)};',
         *(f'\tsetarray $@WayCatMob{k}, {", ".join(map(str, pool))};' for k, pool in enumerate(pools, 1)),
         '\tend;',

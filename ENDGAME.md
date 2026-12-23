@@ -954,20 +954,21 @@ Every run should pay EXP, materials and Waystones, and nothing should need a sec
 
 ### The Atlas tree (phase 3)
 
-The brief's farming specialization, built on Map Stars:
+The brief's farming specialization, built on Map Stars. **Built (#236)** in npc/custom/atlas.txt, for the whole account:
 
-- **Points** come from mastering maps' stars, Waystone tier clears, guardians and depth milestones.
-- **Six branches:** Monster Hunting, Card Hunting, Boss Hunting, Treasure, Crafting and Instances.
-- **Nodes change what runs contain, not just percentages.** For example:
-  - Waystone elites can be Possessed.
-  - Waystones accept a second Lure.
-  - Waystone bosses can be an Empowered MVP that drops fragments.
-  - Waystones hide a Map Star chest.
-  - Elites drop Essences.
-  - Waystones roll a second objective for a second chest.
-- **Points stop well short of the whole tree,** so a player chooses a farming style, and respecs cost Marks.
-
-It comes in phase 3 because it changes Waystones, so Waystones must be settled first.
+- **Points:** one for every 25 Map Stars, one for every two Waystone tiers cleared and one for each band guardian
+  beaten, 20 at most for a tree of 30 nodes. So a player chooses a farming style, and giving a node back costs 20 Marks.
+- **Six branches of five nodes,** taken in order: Monsters, Cards, Bosses, Treasure, Crafting and Instances. A node
+  changes what a run holds, not a percentage: roaming packs and the Alpha, lured kinds and a card thief, a boss in every
+  run, a buried chest and couriers, starmetal veins and Essences, relics and Threads. The last three Instances nodes
+  work outside the runs.
+- **A run follows the tree of whoever opened its Waystone,** and what the tree adds goes in the chest for everyone
+  inside. It counts only within five tiers of that account's best clear, so nobody farms Tier 1 with a full tree, and
+  never in a free Tier 1 run, whose chests could be emptied over and over, or a guardian's, whose fight stays as it was
+  measured.
+- **Lures are picked as the run begins,** not items to collect: a node that only opens a new item sink wouldn't change
+  what a run holds.
+- The nodes are taken at the Star Atlas or on the portal's Atlas tree page.
 
 ## 20. The first milestone in more detail
 
