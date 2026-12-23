@@ -12808,6 +12808,17 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[60594] = {
+		unidentifiedDisplayName = "Sun Coin",
+		unidentifiedResourceName = "태양신의상징",
+		unidentifiedDescriptionName = { "The Sun King's face on one side, his sun on the other. It stays warm in your hand.", "Trademistress Ayla at the Mirage Oasis trades for them. Sunscorched elites carry them, and her bounty board pays in them.", "^FF0000Can't be traded or sold.^000000", "Weight:^009900 0^000000" },
+		identifiedDisplayName = "Sun Coin",
+		identifiedResourceName = "태양신의상징",
+		identifiedDescriptionName = { "The Sun King's face on one side, his sun on the other. It stays warm in your hand.", "Trademistress Ayla at the Mirage Oasis trades for them. Sunscorched elites carry them, and her bounty board pays in them.", "^FF0000Can't be traded or sold.^000000", "Weight:^009900 0^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[60535] = {
 		unidentifiedDisplayName = "Grief Knot",
 		unidentifiedResourceName = "태고의노끈",

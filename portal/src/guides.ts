@@ -4,9 +4,14 @@ import { readFileSync } from "node:fs";
 export type Guide = { slug: string; title: string; summary: string; html: string };
 
 /** The guides in the order the Guide page lists them, by file name without .md. */
-export const GUIDE_ORDER = ["getting-started", "greenwood", "farm", "hollow", "moss", "den", "hills", "gulch", "fen", "woods", "grove", "hollows", "ember", "glass", "tide", "soul", "sky", "forge", "reckoning", "commands", "camp",
+export const GUIDE_ORDER = ["getting-started", "greenwood", "farm", "hollow", "moss", "den", "hills", "gulch", "fen", "woods", "grove", "hollows", "sun-coins", "ember", "glass", "tide", "soul", "sky", "forge", "reckoning", "commands", "camp",
   "loot", "garden", "shadow-gear", "masterworks", "stars", "crafting", "hatter", "marks", "album", "legacy", "mastery", "lasting", "armory",
   "ascendancy", "ventures", "waystones", "rifts", "relics", "christmas"];
+
+/** The guides hidden until the account has met their feature in the game: the account variable that says so, and from what. */
+export const GUIDE_OPENS: Record<string, { key: string; from: number }> = {
+  "sun-coins": { key: "#A2SunCoin", from: 2 },  // Ayla, npc/custom/mirage_oasis.txt
+};
 
 export function loadGuides(): Guide[] {
   return GUIDE_ORDER.map((slug) =>

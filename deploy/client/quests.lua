@@ -1058,6 +1058,13 @@ QuestInfoList[92015] = {
 	},
 	Summary = "The Sealed Tomb"
 }
+QuestInfoList[92016] = {
+	Title = "Three Bounties",
+	Description = {
+		"You copied three jobs from the bounty board at the Mirage Oasis. The board shows the list and your progress on each job. It pays 2 Sun Coins for each job, 3 if it's a boss, and 2 more once all three are done. New jobs go up every day, and finished ones still pay."
+	},
+	Summary = "Act 2"
+}
 
 -- Act 3's side quests (npc/custom/act3_side.txt)
 QuestInfoList[93001] = {
@@ -2342,4 +2349,11 @@ QuestInfoList[97024] = {
 		"He sat down here for a bit. The last ones go east, along the top wall, for as long as there's cave."
 	},
 	Summary = "The Forge's Heart"
+}
+QuestInfoList[97025] = {
+	Title = "A Warm Coin",
+	Description = {
+		"A Sunscorched elite dropped a coin with the Sun King's face on it. Trademistress Ayla trades for coins like it at her stall on the Mirage Oasis, at the south end of the road from the Windswept Wastes."
+	},
+	Summary = "Mirage Oasis"
 }

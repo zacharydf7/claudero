@@ -96,7 +96,7 @@ const ITEM_USES: ItemUses = {
   trades: [{ name: "Brewing", for: "Prepare Potion" }, { name: "Runes", for: "Rune Mastery" }],
 };
 
-const QUEST: ActQuest = { id: 90001, title: "The Road Out", kind: "main", daily: false, giver: "Camp Elder",
+const QUEST: ActQuest = { id: 90001, title: "The Road Out", kind: "main", daily: null, giver: "Camp Elder",
   place: "Hunter's Rest", area: "Greenwood Road", description: "Defeat 20 monsters on Greenwood Road.",
   targets: [{ count: 20, map: "Greenwood Road" }], items: [], counters: [] };
 const ACTS: ActsData = { acts: [
@@ -105,7 +105,7 @@ const ACTS: ActsData = { acts: [
       targets: [{ count: 1, mob: 1002 }] },
     { ...QUEST, id: 91001, kind: "side", title: "Spoiled Rations", giver: "Camp Cook",
       description: "Bring 10 Jellopies.", targets: [], items: [[909, 10]] },
-    { ...QUEST, id: 91005, kind: "side", title: "Wanted: Elites", daily: true, giver: "Bounty Board", area: "Act 1",
+    { ...QUEST, id: 91005, kind: "side", title: "Wanted: Elites", daily: "A1BountyDay", giver: "Bounty Board", area: "Act 1",
       targets: [], counters: [{ var: "A1Elites", count: 5, label: "elites", bits: false }] },
     { ...QUEST, id: 91003, kind: "side", title: "Lost Supplies", giver: "Quartermaster", targets: [],
       counters: [{ var: "A1Crates", count: 4, label: "crates", bits: true }] },
@@ -115,7 +115,11 @@ const ACTS: ActsData = { acts: [
       place: "Rotwood Den", targets: [] }],
     respawns: [{ map: "a1_fild01", place: "Greenwood Road", mob: 1002, amount: 1, minutes: [30, 50] },
       { map: "a1_fild02", place: "Wolfrun Hills", mob: 1063, amount: 2, minutes: [20, 20] }] },
-  { act: 2, quests: [{ ...QUEST, id: 90101, title: "The Embalmer", giver: "Sheriff", place: "Dunewatch" }],
+  { act: 2, quests: [{ ...QUEST, id: 90101, title: "The Embalmer", giver: "Sheriff", place: "Dunewatch" },
+    { ...QUEST, id: 92016, kind: "side", title: "Three Bounties", daily: "A2OasisDay", giver: "Bounty Board",
+      place: "Mirage Oasis", area: "Act 2", targets: [],
+      jobs: [[0, ""], [30, "Scrapper Kobolds in Sunscorch Flats"], [3, "elites in Sunscorch Flats"],
+        [1, "the Jackal Lord in Embalmer's Crypt"]] }],
     respawns: [{ map: "a2_fild01", place: "Sunscorch Flats", mob: 1002, amount: 1, minutes: [240, 270] }] }] };
 
 const EVENTS: EventsData = { events: [{ key: "christmas",
@@ -239,7 +243,8 @@ function setup(updatesDirectory = join(tmpdir(), "no-such-updates-folder"), para
     atlas: loadAtlas(),
     uniques: UNIQUES,
     runs: { logged: { Mem4: [600, 600, 600], Mem1: [600] }, before: {} },
-    guides: [parseGuide("first-steps", "# First steps\n\nWhere it all **begins**.\n\n## Camp\n\n- The fire.")],
+    guides: [parseGuide("first-steps", "# First steps\n\nWhere it all **begins**.\n\n## Camp\n\n- The fire."),
+      parseGuide("sun-coins", "# Sun Coins\n\nOld money.")],
     serverName: "TestRO",
     secret: "x".repeat(32),
     publicOrigin: ORIGIN,
@@ -353,6 +358,18 @@ test("layout_ShouldMarkMoreForANarrowBar_WhenGivenASqueezedSectionsPage", async 
   const body = await (await get("/quests", cookie)).text();
   assert.match(body, /<summary class="squeeze-here">More<\/summary>/);
   assert.match(body, /<a href="\/quests" class="squeeze" aria-current="page">Quests<\/a>/);
+});
+
+test("guide_ShouldHideAFeaturesGuide_WhenTheAccountHasNotMetTheFeature", async () => {
+  const { get, signIn, store } = setup();
+  assert.equal((await get("/guide/sun-coins")).status, 404);
+  const cookie = await signIn();
+  store.accountNumberVars.set(2000000, new Map([["#A2SunCoin", [1]]]));
+  assert.equal((await get("/guide/sun-coins", cookie)).status, 404);
+  assert.doesNotMatch(await (await get("/guide", cookie)).text(), /Sun Coins/);
+  store.accountNumberVars.set(2000000, new Map([["#A2SunCoin", [2]]]));
+  assert.equal((await get("/guide/sun-coins", cookie)).status, 200);
+  assert.match(await (await get("/guide", cookie)).text(), /Sun Coins/);
 });
 
 test("layout_ShouldLeaveOutTheMoreMenu_WhenSignedOut", async () => {
@@ -2128,6 +2145,16 @@ test("quests_ShouldCountWhatTheQuestCountsInCharacterVariables_WhenGivenAQuestWi
   const body = await (await get("/quests", await signIn())).text();
   assert.match(body, /Wanted: Elites<\/strong>[^]*?Under way<\/strong>\s*<ul><li>3 \/ 5 elites<\/li><\/ul>/);
   assert.match(body, /Lost Supplies<\/strong>[^]*?Under way<\/strong>\s*<ul><li>2 \/ 4 crates<\/li><\/ul>/);
+});
+
+test("quests_ShouldCountTheCharactersJobs_WhenGivenABountyBoard", async () => {
+  const { get, signIn, store } = setup();
+  store.characters = [{ ...CHARACTER, accountId: 2000000 }];
+  store.quests.set(150000, [{ questId: 92016, state: 1, counts: [0, 0, 0] }]);
+  store.characterArrayVars.set(150000, new Map([["A2BountyPick", [1, 3, 2]], ["A2Bounty", [12, -1]]]));
+  const body = await (await get("/quests?act=2", await signIn())).text();
+  assert.match(body, new RegExp("Three Bounties</strong>[^]*?<ul><li>12 / 30 Scrapper Kobolds in Sunscorch Flats</li>"
+    + '<li class="up">1 / 1 the Jackal Lord in Embalmer.+s Crypt</li><li>0 / 3 elites in Sunscorch Flats</li></ul>'));
 });
 
 test("quests_ShouldShowTheActAndCharacterAskedFor_WhenGivenThem", async () => {

@@ -14,8 +14,8 @@ export interface ActQuest {
   id: number;
   title: string;
   kind: "main" | "side";
-  /** The act's bounty, which can be taken again once a day. */
-  daily: boolean;
+  /** For a bounty that can be taken again once a day, the character variable with the day it was last taken or paid. */
+  daily: string | null;
   /** Who gives it, and where they stand. */
   giver: string;
   place: string;
@@ -30,6 +30,8 @@ export interface ActQuest {
    * per thing found (A1Crates is 15 once all 4 crates are found), so its count is the number of bits.
    */
   counters: { var: string; count: number; label: string; bits: boolean }[];
+  /** The jobs its bounty board can give, [how many, of what], by number. The character's are in BOARD_KEYS. */
+  jobs?: [number, string][];
 }
 
 /** A slow spawn on one of the act's maps: one the map server keeps respawn times for. */
@@ -49,6 +51,9 @@ export interface ActsData {
 export function loadActs(): ActsData {
   return JSON.parse(readFileSync(new URL("./acts.json", import.meta.url), "utf8"));
 }
+
+/** The character variables with the numbers of its bounty jobs, and the kills for each (-1 once it's paid). */
+export const BOARD_KEYS = ["A2BountyPick", "A2Bounty"];
 
 /** The zone a quest is listed under: its area without a floor, or "Anywhere" for one that spans the act. */
 export const questZone = (area: string) => /^Act \d/.test(area) ? "Anywhere" : area.replace(/ F\d$/, "");
@@ -73,14 +78,18 @@ export type QuestStatus =
  * npc/custom/fetch.txt).
  */
 export function questStatus(quest: ActQuest, log: CharacterQuest | undefined, carried: ItemStack[],
-  stored: ItemStack[], numbers: Map<string, number>): QuestStatus {
+  stored: ItemStack[], numbers: Map<string, number>, board = new Map<string, number[]>()): QuestStatus {
   if (!log) return { state: "new" };
   if (log.state === 2) return { state: "done" };
   return { state: "active", kills: quest.targets.map((target, i) => ({ target, done: Math.min(log.counts[i] ?? 0,
     target.count) })),
     items: quest.items.map(([itemId, need]) => ({ itemId, have: heldAmount(carried, stored, itemId), need })),
-    counted: quest.counters.map(({ var: name, count, label, bits }) => {
+    counted: [...quest.counters.map(({ var: name, count, label, bits }) => {
       const value = numbers.get(name) ?? 0;
       return { label, count, done: Math.min(bits ? bitCount(value) : value, count) };
-    }) };
+    }), ...(quest.jobs ? board.get(BOARD_KEYS[0]) ?? [] : []).map((job, i) => {
+      const [count, label] = quest.jobs![job];
+      const kills = board.get(BOARD_KEYS[1])?.[i] ?? 0;
+      return { label, count, done: kills < 0 ? count : kills };
+    })] };
 }

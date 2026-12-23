@@ -5,8 +5,8 @@ it ("Used for") and where it comes from besides the monsters' drop lists ("Obtai
 - portal/src/adventures.json and database.json: the Ventures' names, map names and shop prices;
 - the scripts npc/scripts_custom.conf loads: quest rewards (the bounties and wave events too), the Hatter, the Artisan's
   jobs (crafting.txt, refiner.txt, marks.txt), the Armory, the Camp Cooks, the card album, Christmas, the Woods Hermit,
-  Soulfall's Ferryman, Map Stars' keys and chests, the Star Atlas's Waystone work, @magnify, the NPC shops and
-  loot.txt's extra monster loot;
+  Soulfall's Ferryman, the Mirage Oasis's Ayla, Map Stars' keys and chests, the Star Atlas's Waystone work, @magnify,
+  the NPC shops and loot.txt's extra monster loot;
 - db/import/item_cash.yml: the Cash Shop.
 Random rewards (what chests, Ventures, delves and boxes hold, and quests' random uniques and gear) aren't
 lists of items, so they're left out.
@@ -454,6 +454,19 @@ def soulfall_ferryman(tables, names):
         tables.trade('Ferryman of the Dead', where, [[penny, cost]], item)
 
 
+def ayla(tables, names):
+    """Trademistress Ayla's trades for Sun Coins (mirage_oasis.txt)."""
+    trader = bodies('mirage_oasis.txt')['Trademistress Ayla']
+    where = place_name(names, 'a2_fild04')
+    coin = int(re.search(r'F_Have\((\d+)\)', trader)[1])
+    tables.sources[coin].append(row('Monsters', 'Act 2', note='from Sunscorched elites'))
+    tables.sources[coin].append(row('Bounty Board', where, name='Three Bounties'))
+    for item, amount, cost in zip(array(trader, 'Items'), array(trader, 'Amounts'), array(trader, 'Costs')):
+        # Her converters are 12114 on, one for each element, and item 0 is any one of .Goods.
+        for given in range(item, item + 4) if item == 12114 else [item] if item else array(trader, 'Goods'):
+            tables.trade('Trademistress Ayla', where, [[coin, cost]], given, amount=amount)
+
+
 def stars(tables):
     """Map Stars' keys: the chests they open, the Star Atlas's trade of three for one of the next tier, the
     monsters that drop them (F_StarKeys), and the Star Atlas's work on Waystones with shards and catalysts."""
@@ -621,6 +634,7 @@ def render():
     crafters(tables, names)
     woods_hermit(tables, names)
     soulfall_ferryman(tables, names)
+    ayla(tables, names)
     stars(tables)
     magnifier(tables)
     shops(tables, names, buy)

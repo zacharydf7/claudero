@@ -25,6 +25,8 @@ export interface QuestView {
   log: CharacterQuest[];
   /** The character's quest counters (character variables), by name. */
   numbers: Map<string, number>;
+  /** The character's bounty jobs (BOARD_KEYS). */
+  board?: Map<string, number[]>;
   carried: ItemStack[];
   stored: ItemStack[];
 }
@@ -69,7 +71,7 @@ function statusCell(quest: ActQuest, status: QuestStatus, database: Database) {
 }
 
 export const statusOf = (quest: ActQuest, view: QuestView) => questStatus(quest,
-  view.log.find((entry) => entry.questId === quest.id), view.carried, view.stored, view.numbers);
+  view.log.find((entry) => entry.questId === quest.id), view.carried, view.stored, view.numbers, view.board);
 
 /** Quests with where the character stands on each. `kinds` marks the main quests, for a list with both kinds. */
 export function questList(quests: ActQuest[], view: QuestView, database: Database, kinds = false) {

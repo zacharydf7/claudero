@@ -593,6 +593,8 @@ Body:
     Title: "The Glass Apprentice: He Talks to Himself"
   - Id: 92015
     Title: "The Glass Apprentice: A King's Reflection"
+  - Id: 92016
+    Title: Three Bounties
   # Act 3's side quests (npc/custom/act3_side.txt).
   - Id: 93001
     Title: The Antivenom
@@ -1031,3 +1033,5 @@ Body:
     Title: "Cold Footprints: Patch 4"
   - Id: 97024
     Title: "Cold Footprints: Patch 5"
+  - Id: 97025
+    Title: "A Warm Coin"

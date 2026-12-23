@@ -11785,7 +11785,7 @@ Body:
     Element: Dark
     ElementLevel: 1
     WalkSpeed: 150
-    AttackDelay: 432
+    AttackDelay: 1200
     AttackMotion: 432
     ClientAttackMotion: 144
     DamageMotion: 360
@@ -12629,7 +12629,7 @@ Body:
     AegisName: A2_BROOD_PUPA
     Name: Brood Pupa
     Level: 44
-    Hp: 8900
+    Hp: 6500
     BaseExp: 485
     JobExp: 615
     Attack: 1

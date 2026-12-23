@@ -97,7 +97,8 @@ function	script	F_ClueNotes	{
 
 // F_WhereNext: characters who have beaten the Valkyrie Queen (90404) get a quest log entry that says where the
 // Glassfall (97007), the Tidefall (97008), Soulfall (97009), Skyfall (97012) and the Forge's Heart (97018) are once
-// they're the level for them, until the account has found their waypoints.
+// they're the level for them, until the account has found their waypoints. An account that has found its first Sun Coin
+// (#A2SunCoin is 1, sunscorched.txt) gets one that points to Ayla (97025), until it has met her (2, mirage_oasis.txt).
 function	script	F_WhereNext	{
 	.@beaten = checkquest(90404) == 2;
 	callfunc "F_ClueNotes", 97007, .@beaten && BaseLevel >= 112 && !(#A2Waypoints & 1 << 13);
@@ -105,6 +106,7 @@ function	script	F_WhereNext	{
 	callfunc "F_ClueNotes", 97009, .@beaten && BaseLevel >= 140 && !(#A4Waypoints & 1 << 12);
 	callfunc "F_ClueNotes", 97012, .@beaten && BaseLevel >= 160 && !(#A5Waypoints & 1 << 13);
 	callfunc "F_ClueNotes", 97018, .@beaten && BaseLevel >= 185 && !(#A5Waypoints & 1 << 18);
+	callfunc "F_ClueNotes", 97025, A2Open && #A2SunCoin == 1;
 	return;
 }
 
@@ -506,7 +508,7 @@ OnInit:
 	// Act 2). The counts below say how many of each there are, and deploy/test_act_quests.py checks them against
 	// db/import/quest_db.yml.
 	setarray .Main[1], 12, 4, 4, 4, 4;
-	setarray .Side[1], 120, 15, 15, 16, 29;
+	setarray .Side[1], 120, 16, 15, 16, 29;
 	end;
 
 OnCommand:
@@ -566,9 +568,10 @@ OnCommand:
 	for (.@q = 1; .@q <= .Main[.@act]; .@q++)
 		.@main += checkquest(90000 + (.@act - 1) * 100 + .@q) == 2;
 	// Side quest 5 is the daily bounty, which the Bounty Board erases and sets again for each new bounty; it counts as
-	// done once the first one is handed in.
+	// done once the first one is handed in. So does Act 2's 16, the Oasis board's three (mirage_oasis.txt).
 	for (.@q = 1; .@q <= .Side[.@act]; .@q++)
-		.@side += checkquest((90 + .@act) * 1000 + .@q) == 2 || .@q == 5 && getd("A" + .@act + "BountyDay");
+		.@side += checkquest((90 + .@act) * 1000 + .@q) == 2 || .@q == 5 && getd("A" + .@act + "BountyDay") ||
+			.@act == 2 && .@q == 16 && A2OasisDone;
 	.@done = .@wp + .@got + .@seen + .@main + .@side;
 	.@all = .@wps + .@stars + .@mobs + .Main[.@act] + .Side[.@act];
 	mes "[Act " + .@act + "]";

@@ -1,0 +1,174 @@
+//===== Sunscorched elites ===================================
+//= Act 2's elite trait (#217), shared by the maps the Sun King's fire still reaches ($@SunMaps$): every elite there is
+//= Sunscorched. It leaves fire on the ground it walks off, which burns players for a few seconds, and it has a Sun Coin
+//= (60594, mirage_oasis.txt) for everyone who helped.
+//============================================================
+
+-	script	Sunscorched	-1,{
+OnInit:
+	setarray $@SunMaps$, "a2_fild01", "a2_fild03", "a2_fild05", "a2_dun01", "a2_dun02", "a2_dun03";
+	.Flames = 6;	// on each map, enough for two elites at a time
+	.FireFor = 3;	// seconds
+	.BurnHurt = 3;	// percent of Max HP a second
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	freeloop(1);
+	.Tick++;
+	for (.@m = 0; .@m < getarraysize($@SunMaps$); .@m++)
+		if (getmapusers($@SunMaps$[.@m]))
+			callsub S_Map, .@m, $@SunMaps$[.@m];
+	end;
+
+// S_Map <n>, <map>: names the map's new elites, moves the fire behind those near a player, and burns whoever's in it.
+// Flame <k> of map <n> is <n> * .Flames + <k>, and is lit while .Until is ahead of .Tick.
+S_Map:
+	.@m = getarg(0);
+	.@map$ = getarg(1);
+	.@from = .@m * .Flames;
+	if (.Tick % 2 == 0)
+		callsub S_Find, .@m, .@map$;
+	for (.@k = .@from; .@k < .@from + .Flames; .@k++) {
+		if (.Until[.@k] > .Tick)
+			.@lit++;
+		else if (.Until[.@k]) {
+			.Until[.@k] = 0;
+			cloakonnpc "Scorched Ground#" + .@k;
+		}
+	}
+	for (.@i = 0; .@i < getd(".Elites" + .@m); .@i++) {
+		.@gid = getd(".Elite" + .@m + "[" + .@i + "]");
+		if (!unitexists(.@gid))
+			continue;
+		getunitdata .@gid, .@mob;
+		.@cell = .@mob[UMOB_X] * 1000 + .@mob[UMOB_Y];
+		.@was = getd(".Cell" + .@gid);
+		setd ".Cell" + .@gid, .@cell;
+		if (.@mob[UMOB_HP] <= 0 || !.@was || .@was == .@cell)
+			continue;
+		.@x = .@was / 1000;
+		.@y = .@was % 1000;
+		if (!getareaunits(BL_PC, .@map$, .@x - 14, .@y - 14, .@x + 14, .@y + 14))
+			continue;
+		.@k = .@from + .Next[.@m];
+		.Next[.@m] = (.Next[.@m] + 1) % .Flames;
+		.At[.@k] = .@was;
+		.Until[.@k] = .Tick + .FireFor;
+		movenpc "Scorched Ground#" + .@k, .@x, .@y;
+		cloakoffnpc "Scorched Ground#" + .@k;
+		.@lit++;
+	}
+	if (!.@lit)
+		return;
+	.@n = getmapunits(BL_PC, .@map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getmapxy .@m$, .@x, .@y, BL_PC, .@aids[.@i];
+		for (.@k = .@from; .@k < .@from + .Flames; .@k++) {
+			if (.Until[.@k] <= .Tick || distance(.@x, .@y, .At[.@k] / 1000, .At[.@k] % 1000) > 1)
+				continue;
+			attachrid .@aids[.@i];
+			if (Hp) {
+				specialeffect2 EF_FIREHIT;
+				percentheal -.BurnHurt, 0;
+			}
+			detachrid;
+			break;
+		}
+	}
+	return;
+
+// S_Find <n>, <map>: lists the map's elites, and gives new ones their name.
+S_Find:
+	.@m = getarg(0);
+	.@n = getmapunits(BL_MOB, getarg(1), .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_ELITE] != 1 || .@mob[UMOB_HP] <= 0)
+			continue;
+		setd ".Elite" + .@m + "[" + .@found + "]", .@gids[.@i];
+		.@found++;
+		// A monster keeps its GID when it respawns, but not this name, so one without it is new.
+		if (strpos(getunitname(.@gids[.@i]), "Sunscorched ") == 0)
+			continue;
+		setd ".Cell" + .@gids[.@i], 0;
+		// Names stop at 23 characters, so a long one keeps only its last word.
+		.@name$ = getmonsterinfo(.@mob[UMOB_MOBID], MOB_NAME);
+		if (getstrlen(.@name$) > 11) {
+			deletearray .@word$;
+			explode(.@word$, .@name$, " ");
+			.@name$ = .@word$[getarraysize(.@word$) - 1];
+		}
+		setunitname .@gids[.@i], "Sunscorched " + .@name$;
+	}
+	setd ".Elites" + .@m, .@found;
+	return;
+}
+
+// F_SunKill (a kill hook, killhook.txt): a Sunscorched elite's coin, for the killer and each party member on the map.
+// Characters well above its level find one less often, as with other rare loot (F_OverLevel in loot.txt).
+function	script	F_SunKill	{
+	if (getarg(3) != 1 || inarray($@SunMaps$, strcharinfo(3)) < 0)
+		return;
+	for (.@i = 0; .@i < getarg(5); .@i++) {
+		attachrid getelementofarray(getarg(4), .@i);
+		if (rand(100) >= callfunc("F_OverLevel", BaseLevel - getarg(6)))
+			continue;
+		if (!checkweight(60594, 1)) {
+			dispbottom "It had a Sun Coin, but you don't have room to carry it.", 0xFFD27F;
+			continue;
+		}
+		getitem 60594, 1;	// Sun Coin
+		if (#A2SunCoin)
+			continue;
+		#A2SunCoin = 1;
+		callfunc "F_WhereNext";
+		dispbottom "A coin with the Sun King's face on it, still warm. Trademistress Ayla at the Mirage Oasis trades " +
+			"for these.", 0xFFD27F;
+	}
+	return;
+}
+
+a2_fild01,1,1,0	script	Scorched Ground#0	4_BONFIRE,{
+	end;
+
+OnInit:
+	cloakonnpc;
+	end;
+}
+a2_fild01,1,1,0	duplicate(Scorched Ground#0)	Scorched Ground#1	4_BONFIRE
+a2_fild01,1,1,0	duplicate(Scorched Ground#0)	Scorched Ground#2	4_BONFIRE
+a2_fild01,1,1,0	duplicate(Scorched Ground#0)	Scorched Ground#3	4_BONFIRE
+a2_fild01,1,1,0	duplicate(Scorched Ground#0)	Scorched Ground#4	4_BONFIRE
+a2_fild01,1,1,0	duplicate(Scorched Ground#0)	Scorched Ground#5	4_BONFIRE
+a2_fild03,1,1,0	duplicate(Scorched Ground#0)	Scorched Ground#6	4_BONFIRE
+a2_fild03,1,1,0	duplicate(Scorched Ground#0)	Scorched Ground#7	4_BONFIRE
+a2_fild03,1,1,0	duplicate(Scorched Ground#0)	Scorched Ground#8	4_BONFIRE
+a2_fild03,1,1,0	duplicate(Scorched Ground#0)	Scorched Ground#9	4_BONFIRE
+a2_fild03,1,1,0	duplicate(Scorched Ground#0)	Scorched Ground#10	4_BONFIRE
+a2_fild03,1,1,0	duplicate(Scorched Ground#0)	Scorched Ground#11	4_BONFIRE
+a2_fild05,1,1,0	duplicate(Scorched Ground#0)	Scorched Ground#12	4_BONFIRE
+a2_fild05,1,1,0	duplicate(Scorched Ground#0)	Scorched Ground#13	4_BONFIRE
+a2_fild05,1,1,0	duplicate(Scorched Ground#0)	Scorched Ground#14	4_BONFIRE
+a2_fild05,1,1,0	duplicate(Scorched Ground#0)	Scorched Ground#15	4_BONFIRE
+a2_fild05,1,1,0	duplicate(Scorched Ground#0)	Scorched Ground#16	4_BONFIRE
+a2_fild05,1,1,0	duplicate(Scorched Ground#0)	Scorched Ground#17	4_BONFIRE
+a2_dun01,1,1,0	duplicate(Scorched Ground#0)	Scorched Ground#18	4_BONFIRE
+a2_dun01,1,1,0	duplicate(Scorched Ground#0)	Scorched Ground#19	4_BONFIRE
+a2_dun01,1,1,0	duplicate(Scorched Ground#0)	Scorched Ground#20	4_BONFIRE
+a2_dun01,1,1,0	duplicate(Scorched Ground#0)	Scorched Ground#21	4_BONFIRE
+a2_dun01,1,1,0	duplicate(Scorched Ground#0)	Scorched Ground#22	4_BONFIRE
+a2_dun01,1,1,0	duplicate(Scorched Ground#0)	Scorched Ground#23	4_BONFIRE
+a2_dun02,1,1,0	duplicate(Scorched Ground#0)	Scorched Ground#24	4_BONFIRE
+a2_dun02,1,1,0	duplicate(Scorched Ground#0)	Scorched Ground#25	4_BONFIRE
+a2_dun02,1,1,0	duplicate(Scorched Ground#0)	Scorched Ground#26	4_BONFIRE
+a2_dun02,1,1,0	duplicate(Scorched Ground#0)	Scorched Ground#27	4_BONFIRE
+a2_dun02,1,1,0	duplicate(Scorched Ground#0)	Scorched Ground#28	4_BONFIRE
+a2_dun02,1,1,0	duplicate(Scorched Ground#0)	Scorched Ground#29	4_BONFIRE
+a2_dun03,1,1,0	duplicate(Scorched Ground#0)	Scorched Ground#30	4_BONFIRE
+a2_dun03,1,1,0	duplicate(Scorched Ground#0)	Scorched Ground#31	4_BONFIRE
+a2_dun03,1,1,0	duplicate(Scorched Ground#0)	Scorched Ground#32	4_BONFIRE
+a2_dun03,1,1,0	duplicate(Scorched Ground#0)	Scorched Ground#33	4_BONFIRE
+a2_dun03,1,1,0	duplicate(Scorched Ground#0)	Scorched Ground#34	4_BONFIRE
+a2_dun03,1,1,0	duplicate(Scorched Ground#0)	Scorched Ground#35	4_BONFIRE

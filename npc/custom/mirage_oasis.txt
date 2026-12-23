@@ -1,0 +1,268 @@
+//===== Mirage Oasis =========================================
+//= The act's hub on the Mirage Oasis (a2_fild04, act2.txt), at the foot of the road from the Wastes (#217, #220):
+//= - Trademistress Ayla, who trades for Sun Coins (60594). Sunscorched elites (sunscorched.txt) and her board pay them.
+//=   The first talk with her says what they are, and opens the site's Sun Coins guide (#A2SunCoin is 2).
+//= - The Bounty Board (92016), three jobs around Act 2 every day, the same three for everyone.
+//============================================================
+
+//===== Ayla's stall =========================================
+a2_fild04,150,312,3	script	Trademistress Ayla	4_F_MADAME,{
+	if (#A2SunCoin != 2) {
+		mes "[Trademistress Ayla]";
+		mes F_Have(60594) ? "Don't hide it. I can hear a Sun Coin through a closed fist." : "New face. You'll want " +
+			"to know what passes for money here.";
+		next;
+		callsub S_Coins;
+		#A2SunCoin = 2;
+		callfunc "F_WhereNext";
+		next;
+	}
+	mes "[Trademistress Ayla]";
+	mes "Shade, water and fair prices. Anywhere else out here you'll find one of the three, and never two.";
+	.@coins = F_Have(60594);
+	mes "You have ^0000FF" + .@coins + " Sun Coin" + (.@coins == 1 ? "" : "s") + "^000000, counting your storage.";
+	next;
+	switch (select("Trade Sun Coins:What's a Sun Coin?:Not now")) {
+	case 1:
+		callsub S_Trade;
+		break;
+	case 2:
+		callsub S_Coins;
+		break;
+	}
+	close;
+
+S_Coins:
+	mes "[Trademistress Ayla]";
+	mes "The king who's buried under all this had Sun Coins struck. Nobody's minted one since, so nobody can " +
+		"cheapen them. That's my kind of money.";
+	mes "His fire's still in some of what lives out here. You'll know a Sunscorched elite by its name, and by the " +
+		"ground burning behind it. Every one of them has swallowed a coin.";
+	next;
+	mes "[Trademistress Ayla]";
+	mes "Or earn them honestly. The board next to me has three jobs on it, and three new ones every day.";
+	return;
+
+S_Trade:
+	mes "[Trademistress Ayla]";
+	mes "Look all you like. What'll it be?";
+	next;
+	for (.@i = 0; .@i < getarraysize(.Sells$); .@i++)
+		.@menu$ += .Sells$[.@i] + " - " + .Costs[.@i] + " coins:";
+	.@k = select(.@menu$ + "Never mind") - 1;
+	if (.@k == getarraysize(.Sells$))
+		return;
+	.@item = .Items[.@k];
+	if (.@item == 12114)
+		.@item += select("Fire:Water:Earth:Wind") - 1;
+	else if (!.@item) {
+		// Only from maps the account has been to
+		.@menu$ = "";
+		for (.@i = 0; .@i < getarraysize(.Lands$); .@i++) {
+			.@area = callfunc("F_ActArea", 2, .Lands$[.@i]);
+			if (!(#A2Reached & 1 << .@area))
+				continue;
+			.@menu$ += getitemname(.Goods[.@i]) + " (" + $@A2Names$[.@area] + "):";
+			.@goods[.@n] = .Goods[.@i];
+			.@n++;
+		}
+		.@g = select(.@menu$ + "Never mind") - 1;
+		if (.@g == .@n)
+			return;
+		.@item = .@goods[.@g];
+	}
+	mes "[Trademistress Ayla]";
+	if (F_Have(60594) < .Costs[.@k]) {
+		mes "That's " + .Costs[.@k] + " coins, and you haven't got them. I don't do credit. The last man I gave " +
+			"credit to is part of a dune now.";
+		return;
+	}
+	if (!checkweight(.@item, .Amounts[.@k])) {
+		mes "You couldn't carry it to the edge of the water. Put something down first.";
+		return;
+	}
+	F_Take(60594, .Costs[.@k]);
+	getitem .@item, .Amounts[.@k];
+	mes "Done. Drink before you go, and not from the pretty pools.";
+	return;
+
+OnInit:
+	// What she sells, how many of which item (the first of the four converters, and none for a map's material), and for
+	// how many coins
+	setarray .Sells$, "Bronze Key", "Silver Key", "Gold Key", "10 Large Health Potions", "3 Elemental Converters",
+		"5 of one map's material";
+	setarray .Items, 60022, 60023, 60024, 60012, 12114, 0;
+	setarray .Amounts, 1, 1, 1, 10, 3, 5;
+	setarray .Costs, 8, 20, 60, 2, 2, 3;
+	// Nine of the act's maps and the material she keeps from each: Sunscale Plate, Embalming Resin, Canyon Spine, Glow
+	// Ichor, Drakescale Flake, Brine Pearl, Obelisk Shard, Ember Mote and Courtly Silk
+	setarray .Lands$, "a2_fild01", "a2_crypt", "a2_fild02", "a2_hive01", "a2_fild03", "a2_fild04", "a2_fild05",
+		"a2_dun01", "a2_dun04";
+	setarray .Goods, 60075, 60079, 60081, 60084, 60088, 60091, 60095, 60096, 60099;
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(97025) == 1";	// F_WhereNext, acts.txt
+	end;
+}
+
+//===== Three Bounties =======================================
+// The board's jobs (92016): one from each of three lists every day, so there's always one for a level 35 character and
+// they lead to three different maps. The date picks them, so a restart doesn't change them. A character keeps the picks
+// (A2BountyPick), the kills (A2Bounty, -1 once paid) and the day it took them (A2OasisDay). An older day's jobs still
+// count and pay until it takes the new ones. A2OasisDone is set once it has cleared a whole board.
+
+// F_A2BountyAdd <list>, <monster>, <count>, <map>, "<the job>": adds a job to list 0, 1 or 2. A monster of 0 is any
+// elite on that map, and a count of 1 is a boss, which pays a coin more. Characters keep their place in the list, so
+// new jobs go at the end. deploy/test_oasis.py checks each job against the spawns.
+function	script	F_A2BountyAdd	{
+	.@k = max(1, getarraysize($@A2BtyNeed));	// from 1, since an array's 0 at index 0 isn't kept
+	$@A2BtyMob[.@k] = getarg(1);
+	$@A2BtyNeed[.@k] = getarg(2);
+	$@A2BtyMap$[.@k] = getarg(3);
+	$@A2BtyJob$[.@k] = getarg(4);
+	.@list$ = "$@A2BtyList" + getarg(0);
+	setd .@list$ + "[" + getarraysize(getd(.@list$)) + "]", .@k;
+	return;
+}
+
+// F_A2BountyReady: whether the attached player has a finished job the board hasn't paid for.
+function	script	F_A2BountyReady	{
+	for (.@i = 0; .@i < 3; .@i++)
+		if (A2Bounty[.@i] >= $@A2BtyNeed[A2BountyPick[.@i]])
+			return true;
+	return false;
+}
+
+// F_A2BountyKill (a kill hook, killhook.txt): counts a kill in Act 2 for each party member on the map who has
+// a job for it.
+function	script	F_A2BountyKill	{
+	.@map$ = strcharinfo(3);
+	if (strpos(.@map$, "a2_") != 0)
+		return;
+	for (.@i = 0; .@i < getarg(5); .@i++) {
+		attachrid getelementofarray(getarg(4), .@i);
+		if (checkquest(92016) != 1)
+			continue;
+		for (.@j = 0; .@j < 3; .@j++) {
+			.@k = A2BountyPick[.@j];
+			.@need = $@A2BtyNeed[.@k];
+			if (A2Bounty[.@j] < 0 || A2Bounty[.@j] >= .@need)
+				continue;
+			if ($@A2BtyMob[.@k] ? $@A2BtyMob[.@k] != getarg(0) : getarg(3) != 1 || $@A2BtyMap$[.@k] != .@map$)
+				continue;
+			A2Bounty[.@j] = A2Bounty[.@j] + 1;
+			if (A2Bounty[.@j] < .@need) {
+				dispbottom "Bounty: " + A2Bounty[.@j] + " of " + $@A2BtyJob$[.@k] + ".", 0xFFD27F;
+				continue;
+			}
+			dispbottom "Bounty done: " + $@A2BtyJob$[.@k] + ". The board at the Mirage Oasis pays for it.", 0xFFD27F;
+			questinfo_refresh;
+		}
+	}
+	return;
+}
+
+a2_fild04,146,318,5	script	Bounty Board#oasis	2_BULLETIN_BOARD,{
+	.@today = gettime(DT_YYYYMMDD);
+	mes "[Bounty Board]";
+	if (checkquest(92016) == 1) {
+		for (.@i = 0; .@i < 3; .@i++) {
+			.@k = A2BountyPick[.@i];
+			.@done[.@i] = A2Bounty[.@i] >= $@A2BtyNeed[.@k];
+			if (.@done[.@i])
+				.@coins += $@A2BtyNeed[.@k] == 1 ? 3 : 2;
+			.@paid += .@done[.@i] || A2Bounty[.@i] < 0;
+		}
+		if (.@coins) {
+			if (.@paid == 3)
+				.@coins += 2;
+			if (!checkweight(60594, .@coins)) {
+				mes "There's a purse nailed up for you, but you don't have room for it. Put something down first.";
+				close;
+			}
+			for (.@i = 0; .@i < 3; .@i++)
+				if (.@done[.@i])
+					A2Bounty[.@i] = -1;
+			getitem 60594, .@coins;	// Sun Coin
+			mes "A purse with your name on it hangs from a nail. There are ^0000FF" + .@coins + " Sun Coins^000000 " +
+				"in it" + (.@paid == 3 ? ", two of them for clearing the whole board" : "") + ".";
+			if (.@paid == 3) {
+				completequest 92016;
+				A2OasisDone = true;
+			}
+			questinfo_refresh;
+			next;
+			mes "[Bounty Board]";
+		}
+		.@left = 3 - .@paid;
+		if (.@left) {
+			mes A2OasisDay == .@today ? "Today's jobs:" : "The jobs you still have:";
+			for (.@i = 0; .@i < 3; .@i++) {
+				.@k = A2BountyPick[.@i];
+				mes "- " + $@A2BtyJob$[.@k] + ", " + $@A2Names$[callfunc("F_ActArea", 2, $@A2BtyMap$[.@k])] + ": " +
+					(A2Bounty[.@i] < 0 ? "^777777paid^000000" : A2Bounty[.@i] + " of " + $@A2BtyNeed[.@k]);
+			}
+			if (A2OasisDay == .@today)
+				close;
+			next;
+			mes "[Bounty Board]";
+		}
+	}
+	if (A2OasisDay == .@today) {
+		mes "That's the board cleared for today. New jobs go up tomorrow.";
+		close;
+	}
+	// The three lists turn at different speeds, and shift against each other each time round
+	.@day = gettime(DT_DAYOFYEAR);
+	setarray .@step, 3, 5, 7;
+	mes "Three jobs for today, all to be paid here:";
+	for (.@i = 0; .@i < 3; .@i++) {
+		.@n = getarraysize(getd("$@A2BtyList" + .@i));
+		.@pick[.@i] = getd("$@A2BtyList" + .@i + "[" + (.@day * .@step[.@i] + .@day / .@n * .@i) % .@n + "]");
+		.@k = .@pick[.@i];
+		mes "- " + $@A2BtyJob$[.@k] + ", " + $@A2Names$[callfunc("F_ActArea", 2, $@A2BtyMap$[.@k])] + ": ^0000FF" +
+			($@A2BtyNeed[.@k] == 1 ? 3 : 2) + " Sun Coins^000000";
+	}
+	mes "Two more for whoever does all three." +
+		(.@left ? " ^CC0000Taking these jobs replaces the ones you still have.^000000" : "");
+	next;
+	if (select("Take the jobs:Leave them") == 2)
+		close;
+	if (checkquest(92016) != -1)
+		erasequest 92016;
+	setquest 92016;
+	copyarray A2BountyPick[0], .@pick[0], 3;
+	cleararray A2Bounty[0], 0, 3;
+	A2OasisDay = .@today;
+	mes "[Bounty Board]";
+	mes "You copy the list down. Anyone in your party who has it gets credit for your kills, too.";
+	close;
+
+OnInit:
+	callfunc "F_A2BountyAdd", 0, 31175, 30, "a2_fild01", "30 Scrapper Kobolds";
+	callfunc "F_A2BountyAdd", 0, 31184, 25, "a2_crypt", "25 Embalmer's Acolytes";
+	callfunc "F_A2BountyAdd", 0, 31173, 35, "a2_fild01", "35 Dune Crawlers";
+	callfunc "F_A2BountyAdd", 0, 31188, 1, "a2_crypt", "the Jackal Lord";
+	callfunc "F_A2BountyAdd", 0, 31177, 20, "a2_fild01", "20 Glass Scorpions";
+	callfunc "F_A2BountyAdd", 0, 31076, 20, "a2_crypt", "20 Crypt Ghouls";
+	callfunc "F_A2BountyAdd", 0, 0, 3, "a2_fild01", "3 elites";
+	callfunc "F_A2BountyAdd", 0, 31181, 1, "a2_fild01", "Old Sunback";
+	callfunc "F_A2BountyAdd", 1, 31190, 30, "a2_fild02", "30 Canyon Chitterers";
+	callfunc "F_A2BountyAdd", 1, 31229, 1, "a2_fild04", "the Grand Toad";
+	callfunc "F_A2BountyAdd", 1, 31204, 20, "a2_hive01", "20 Glowback Beetles";
+	callfunc "F_A2BountyAdd", 1, 31212, 25, "a2_fild03", "25 Gale Hounds";
+	callfunc "F_A2BountyAdd", 1, 31196, 20, "a2_fild02", "20 Ridge Mantises";
+	callfunc "F_A2BountyAdd", 1, 0, 3, "a2_fild03", "3 elites";
+	callfunc "F_A2BountyAdd", 1, 31206, 20, "a2_hive02", "20 Hive Soldiers";
+	callfunc "F_A2BountyAdd", 1, 31225, 25, "a2_fild04", "25 Date Thieves";
+	callfunc "F_A2BountyAdd", 2, 31231, 25, "a2_fild05", "25 Tomb Legionnaires";
+	callfunc "F_A2BountyAdd", 2, 31243, 30, "a2_dun01", "30 Cinder Scorpions";
+	callfunc "F_A2BountyAdd", 2, 31239, 1, "a2_fild05", "the Tomb Champion";
+	callfunc "F_A2BountyAdd", 2, 31246, 20, "a2_dun02", "20 Ash Drakes";
+	callfunc "F_A2BountyAdd", 2, 0, 3, "a2_fild05", "3 elites";
+	callfunc "F_A2BountyAdd", 2, 31252, 20, "a2_dun04", "20 Sun Courtiers";
+	callfunc "F_A2BountyAdd", 2, 31235, 20, "a2_fild05", "20 Tomb Wraiths";
+	callfunc "F_A2BountyAdd", 2, 31250, 1, "a2_dun02", "the Molten Salamander";
+	questinfo QTYPE_QUEST, QMARK_YELLOW,
+		"BaseLevel >= 33 && (checkquest(92016) == -1 || A2OasisDay != gettime(DT_YYYYMMDD))";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(92016) == 1 && callfunc(\"F_A2BountyReady\")";
+	end;
+}

@@ -23,7 +23,7 @@ import {
 import {
   corruptConfirmPage, craftingPage, fuseConfirmPage, fuseValue, pullConfirmPage, salvageConfirmPage, type BenchView,
 } from "./craftingViews.ts";
-import type { ActRespawn, ActsData } from "./acts.ts";
+import { BOARD_KEYS, type ActRespawn, type ActsData } from "./acts.ts";
 import { actsPage, listedRespawns } from "./actsViews.ts";
 import { QUEST_SHOWS, questsPage, questZones } from "./questsViews.ts";
 import { CALENDAR, calendarEvents, eventState, type EventsData } from "./events.ts";
@@ -43,7 +43,7 @@ import {
 import type { ListDownloads } from "./downloads.ts";
 import { isImage, MAX_FILE_BYTES, MAX_FILE_MB, MAX_FILES, parseFiles } from "./files.ts";
 import type { HuntData } from "./hunt.ts";
-import type { Guide } from "./guides.ts";
+import { GUIDE_OPENS, type Guide } from "./guides.ts";
 import { parseNewComment, parseNewIssue } from "./issues.ts";
 import type { JournalData } from "./journal.ts";
 import {
@@ -329,12 +329,20 @@ export function createApp(options: AppOptions): Hono<Env> {
       account ? await store.accountVentures(account.accountId) : null, database));
   });
 
-  app.get("/guide", (c) => page(c, "Guide", guideIndexPage(guides)));
+  /** The guides the visitor sees: all but the ones for features their account hasn't met yet. */
+  const openGuides = async (c: Context<Env>) => {
+    const account = c.get("account");
+    const met = account ? await store.accountNumbers(account.accountId, Object.values(GUIDE_OPENS).map((o) => o.key))
+      : new Map<string, number[]>();
+    return guides.filter(({ slug }) => !GUIDE_OPENS[slug]
+      || (met.get(GUIDE_OPENS[slug].key)?.[0] ?? 0) >= GUIDE_OPENS[slug].from);
+  };
+  app.get("/guide", async (c) => page(c, "Guide", guideIndexPage(await openGuides(c))));
 
   // Paragon is Ascendancy to players since #184; old links still land.
   app.get("/guide/paragon", (c) => c.redirect("/guide/ascendancy", 301));
-  app.get("/guide/:slug", (c) => {
-    const guide = guides.find((g) => g.slug === c.req.param("slug"));
+  app.get("/guide/:slug", async (c) => {
+    const guide = (await openGuides(c)).find((g) => g.slug === c.req.param("slug"));
     if (!guide) return page(c, "Not found", messagePage("Not found", "There's no guide by that name."), 404);
     return page(c, guide.title, guidePage(guide));
   });
@@ -906,22 +914,23 @@ export function createApp(options: AppOptions): Hono<Env> {
     const act = c.req.query("act") === "all" ? null : chosenAct(c, character);
     const listed = acts.acts.filter((a) => act === null || a.act === act);
     const counters = listed.flatMap((a) => a.quests.flatMap((quest) => quest.counters.map((n) => n.var)));
-    const bountyDay = (a: number) => `A${a}BountyDay`;
-    const [entries, numbers, carried, stored] = await Promise.all([
+    const dailies = listed.flatMap((a) => a.quests.flatMap((quest) => quest.daily ? [{ ...quest, day: quest.daily }] : []));
+    const [entries, numbers, board, carried, stored] = await Promise.all([
       character ? store.characterQuests(accountId, character.charId) : [],
-      character ? store.characterNumbers(accountId, character.charId, [...counters, ...listed.map((a) =>
-        bountyDay(a.act))]) : new Map<string, number>(),
+      character ? store.characterNumbers(accountId, character.charId, [...counters,
+        ...dailies.map((quest) => quest.day)]) : new Map<string, number>(),
+      character ? store.characterArrays(accountId, character.charId, BOARD_KEYS) : new Map<string, number[]>(),
       character ? store.characterItems(accountId, character.charId, "inventory") : [],
       store.storageItems(accountId)]);
-    // The bounty board offers a new bounty the day after the last one was paid (act1_side.txt), so the old one is gone.
-    const renewed = new Set(listed.filter((a) => numbers.get(bountyDay(a.act)) !== gameDay(now()))
-      .flatMap((a) => a.quests.filter((quest) => quest.daily).map((quest) => quest.id)));
+    // The bounty boards offer a new bounty on a new day (act1_side.txt, mirage_oasis.txt), so the old one is gone.
+    const renewed = new Set(dailies.filter((quest) => numbers.get(quest.day) !== gameDay(now()))
+      .map((quest) => quest.id));
     const log = entries.filter((entry) => entry.state !== 2 || !renewed.has(entry.questId));
     const zone = act === null ? null
       : questZones(listed[0], database).find((z) => z.zone === c.req.query("zone"))?.zone ?? null;
     const show = QUEST_SHOWS.find((s) => character && s.show === c.req.query("show"))?.show ?? "all";
     return page(c, "Quests", questsPage(acts, database, { act, zone, show, query: (c.req.query("q") ?? "").trim()
-      .slice(0, 60), characters, character, log, numbers, carried, stored }));
+      .slice(0, 60), characters, character, log, numbers, board, carried, stored }));
   });
 
   // How far one of the account's characters (chosenCharacter) has come in an act (chosenAct).

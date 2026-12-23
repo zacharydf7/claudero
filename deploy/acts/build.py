@@ -41,6 +41,8 @@ HEADER = re.compile(r'^(\S+)\t(?:script|duplicate\(([^)]*)\))\t([^\t]+)\t', re.M
 # whose copy for act <N> has a name ending in #a<N>.
 SHARED = {5: 'BountyBoard', 6: 'WaveEvent'}
 DAILY = 5
+# The Mirage Oasis's three bounties (npc/custom/mirage_oasis.txt), also taken anew each day.
+OASIS_BOARD = 92016
 # The bounty's counter, A<act>Elites, and the elites it asks for (BountyBoard in npc/custom/act1_side.txt).
 BOUNTY = ('Elites', 5)
 # Spawns that wait at least this long to come back get a respawn_timer row while dead (RESPAWN_LISTED_DELAY, mob.hpp).
@@ -76,7 +78,7 @@ EVENTS = {'christmas': {'script': 'christmas.txt', 'quests': range(90501, 90600)
 AREA_SCRIPTS = {1: ('greenwood.txt', 'fallowfield.txt', 'mossgate.txt', 'spore_hollow.txt', 'haunted_woods.txt',
                     'wolfrun_hills.txt', 'adderstone.txt', 'mirefen.txt', 'hangmans_grove.txt', 'rotwood_den.txt', 'moonlit_hollows.txt',
                     'emberfall.txt'),
-                2: ('glassfall.txt',),
+                2: ('mirage_oasis.txt', 'glassfall.txt'),
                 3: ('tidefall.txt',),
                 4: ('soulfall.txt', 'pale_crypt.txt'),
                 5: ('windscar_adrift.txt', 'cloudbreak_coil.txt', 'rimeholt_asunder.txt', 'allfathers_vault.txt',
@@ -203,6 +205,23 @@ def quest_data():
     return db, lua_quests(), names, mob_ids
 
 
+def day_variable(act, qid):
+    """The character variable with the day a daily quest was last taken or paid; None for the rest."""
+    if qid == OASIS_BOARD:
+        return 'A2OasisDay'
+    return f'A{act}BountyDay' if act and qid == (90 + act) * 1000 + DAILY else None
+
+
+def board_jobs(names):
+    """
+    Every job the Oasis board can give, [how many, of what], by its number there (F_A2BountyAdd in mirage_oasis.txt,
+    which counts from 1).
+    """
+    text = (ROOT / 'npc/custom/mirage_oasis.txt').read_text(encoding='utf-8')
+    return [[0, '']] + [[int(count), f'{job.removeprefix(count + " ")} in {names[where]}'] for count, where, job in
+                        re.findall(r'callfunc "F_A2BountyAdd", \d, \d+, (\d+), "(\w+)", "([^"]+)";', text)]
+
+
 def quest(data, scripts, act, qid, kind):
     """Quest <qid> as the portal reads it, given by an NPC in <scripts>; <act> is None for an event's."""
     db, text, names, mob_ids = data
@@ -210,10 +229,11 @@ def quest(data, scripts, act, qid, kind):
     who = giver(scripts, act, qid)
     if not who:
         raise SystemExit(f'No NPC gives quest {qid}: give it a "!" marker, or add its script to SHARED.')
-    return {'id': qid, 'title': db[qid]['Title'], 'kind': kind, 'daily': bool(act) and qid == (90 + act) * 1000 + DAILY,
+    return {'id': qid, 'title': db[qid]['Title'], 'kind': kind, 'daily': day_variable(act, qid),
             'giver': who[0], 'place': names.get(who[1], who[1]), 'area': summary, 'description': description,
             'targets': [target(t, names, mob_ids) for t in db[qid].get('Targets', [])],
-            'items': fetch_items(scripts, qid), 'counters': counters(scripts, act, qid) if act else []}
+            'items': fetch_items(scripts, qid), 'counters': counters(scripts, act, qid) if act else [],
+            **({'jobs': board_jobs(names)} if qid == OASIS_BOARD else {})}
 
 
 def render():

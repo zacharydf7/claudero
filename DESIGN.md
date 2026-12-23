@@ -1182,6 +1182,13 @@ to the next, so a new player always knows where to go and never has to look up a
   Shards), four survey cairns across the fields (zeny and a Socket Shard) and the Sun King's chronicle tablets, which
   lead to his sealed vault (a unique, once per account). The Well Digger, Crypt Keeper, Tanner, Cartographer and Tomb
   Warden stand by their maps' waypoints.
+- Act 2's own coin is the Sun Coin (#217, npc/custom/mirage_oasis.txt): Sunscorched elites pay it on the six maps the Sun
+  King's fire still reaches (sunscorched.txt), and so does the Mirage Oasis's bounty board, three jobs a day picked by
+  the date from three lists, so they lead to three different maps and one always suits a new arrival. Trademistress Ayla
+  trades it for keys, potions, converters and materials from maps the account has been to. A Sunscorched elite leaves fire
+  on the ground it walks off, never where it stands, so holding your ground is safe and chasing isn't. The first coin puts
+  a log entry up that leads to Ayla, and talking to her opens the site's guide (GUIDE_OPENS in portal/src/guides.ts),
+  which stays hidden until then.
 - Sunscorch Flats (levels 33 to 38), Act 2's first field, has eight monsters of its own, each with a card: Dune Crawlers
   that strike the ground and throw sand, Sunscale Lizards that bite twice and breathe fire, Scrapper Kobolds that come
   to each other's aid, Kobold Slingers that shoot twice, Glass Scorpions that poison, Heat Shimmers that snap to whoever

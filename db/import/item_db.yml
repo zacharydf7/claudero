@@ -3175,6 +3175,18 @@ Body:
       NoGuildStorage: true
       NoMail: true
       NoAuction: true
+  # Act 2's coin (#217): Sunscorched elites and the Mirage Oasis's board pay it, and Ayla trades for it.
+  - Id: 60594
+    AegisName: Sun_Coin
+    Name: Sun Coin
+    Type: Etc
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
   - Id: 60535
     AegisName: Grief_Knot
     Name: Grief Knot

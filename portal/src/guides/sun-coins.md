@@ -1,0 +1,39 @@
+# Sun Coins
+
+The Sun King's old money, still good in the desert of Act 2. Trademistress Ayla trades for it at her stall on the Mirage
+Oasis, at the south end of the road from the Windswept Wastes. Coins in Kafra storage count, so any character on your
+account can spend the ones you keep there.
+
+## Where they come from
+
+- **Sunscorched elites:** every elite on the Sunscorch Flats, the Windswept Wastes, the Valley of Kings and the three
+  floors of the Sun King's Descent. Each pays 1 coin to you and to everyone in your party on the map. Characters more
+  than 3 levels above it find one less often.
+- **The Bounty Board:** next to Ayla. It pays 8 to 11 coins a day, depending on how many of the
+  jobs are bosses.
+
+Sunscorched elites leave a trail of fire as they walk. It burns for a few seconds and takes 3% of your Max HP a second
+while you stand on it or next to it, so let them come to you instead of chasing them.
+
+## The Bounty Board
+
+Three jobs go up every day, the same three for everyone: one on the Flats or in the Crypt, one in the Canyon, the
+Burrow, the Wastes or the Oasis, and one in the Valley or deeper. Each asks for 20 to 35 of one monster, 3 elites on one
+map, or a boss.
+
+- **A job:** 2 coins, or 3 for a boss.
+- **All three:** 2 more.
+- **Your party:** anyone in it who has taken the jobs gets credit for your kills while they're on the same map.
+
+Yesterday's jobs still count and pay until you take the new list, which replaces them. The [Quests](/quests) page shows
+your three jobs and how far along they are.
+
+## Ayla's stall
+
+- **Bronze Key:** 8 coins.
+- **Silver Key:** 20 coins.
+- **Gold Key:** 60 coins.
+- **10 Large Health Potions:** 2 coins.
+- **3 Elemental Converters** of the element you pick: 2 coins.
+- **5 of one map's material:** 3 coins. She has one material for each area from the Sunscorch Flats to the Sun King's
+  Sanctum, and sells the ones for areas your account has been to.
