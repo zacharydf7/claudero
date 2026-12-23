@@ -81,9 +81,18 @@ FIXED = {
 }
 
 
-def fixed(slot, first, second):
+# A Tier 6 unique's: 10% over what re-forging a Tier 5 one to Skyfall makes of the above.
+FIXED_SKY = {
+    'weapon': (33, 26, ('ATK +160', 'bonus bBaseAtk,160;')),
+    'staff': (33, 26, ('MATK +160', 'bonus bMatk,160;')),
+    'shield': (26, 26, ('Max HP +2600, MDEF +20', 'bonus bMaxHP,2600; bonus bMdef,20;')),
+    'accessory': (33, 26, ('Max HP +2000', 'bonus bMaxHP,2000;')),
+}
+
+
+def fixed(slot, first, second, tier=5):
     """An endgame unique's fixed bonuses, as effects: its two stats, then its slot's."""
-    a, b, rest = FIXED[slot]
+    a, b, rest = (FIXED_SKY if tier == 6 else FIXED)[slot]
     return [('%s +%d, %s +%d' % (first, a, second, b), 'bonus b%s,%d; bonus b%s,%d;'
              % (first.capitalize(), a, second.capitalize(), b)), rest]
 
@@ -128,11 +137,21 @@ def echo(comment, label, item, var, code):
 	end;''' % (comment, label, item, var, code))
 
 
+def chill(center, cells, most):
+    """Event code freezing up to <most> monsters within <cells> of <center>, "<x>, <y>", for 2 seconds."""
+    return ('''.@n = callfunc("F_UniqueFoes", %s, %d, %s, 0, .@gid);
+for (.@i = 0; .@i < .@n; .@i++)
+	sc_start SC_FREEZE, 2000, 0, 10000, SCSTART_NORATEDEF | SCSTART_NOTICKDEF, .@gid[.@i];''' % (center, cells, most))
+
+
 BARD_SONGS = ['BA_WHISTLE', 'BA_ASSASSINCROSS', 'BA_POEMBRAGI', 'BA_APPLEIDUN', 'BA_DISSONANCE']
 DANCER_DANCES = ['DC_HUMMING', 'DC_DONTFORGETME', 'DC_FORTUNEKISS', 'DC_SERVICEFORYOU', 'DC_UGLYDANCE']
 # Ensembles a Bard and a Dancer perform together.
 ENSEMBLES = ['BD_LULLABY', 'BD_RICHMANKIM', 'BD_ETERNALCHAOS', 'BD_DRUMBATTLEFIELD', 'BD_RINGNIBELUNGEN',
              'BD_ROKISWEIL', 'BD_INTOABYSS', 'BD_SIEGFRIED']
+
+# The Super Novice's borrowed attacks that Jack-of-All Charm chains.
+JACK = ['RG_BACKSTAP', 'MC_MAMMONITE', 'CR_HOLYCROSS']
 
 
 def on_skills(skills):
@@ -4741,6 +4760,256 @@ specialeffect2 EF_INCAGILITY;''', exclusive=True),
     ], step='for 8 seconds',
         event='''bonus_script "{ bonus2 bSubClass,Class_Boss,30; }", 5 + 3 * callfunc("F_UniqueStep", 61586), 1|8|1024, 1;
 specialeffect2 EF_GUARD;''', exclusive=True),
+    # Skyfall's first wave (Tier 6): one for each third and expanded class, for a skill without an endgame unique yet.
+    # Nova Explosion was planned for the Star Emperor, but it only works where players fight each other.
+    Unique(61587, 'Hundredfold Lance', 1463, 170, ['RK_HUNDREDSPEAR'],
+           'It only ever had one point. It makes it a hundred times.', fixed('weapon', 'STR', 'DEX', 6) + [
+        ('Hundred Spear damage +40%', 'bonus2 bSkillAtk,"RK_HUNDREDSPEAR",40;'),
+        ('A Hundred Spear thrown from at least 5 cells away takes 1 second off the cooldown of the ones after it, for '
+         '5 seconds', on_skills(['RK_HUNDREDSPEAR'])),
+    ], step='2 seconds off', event='''getmapxy(.@map$, .@x, .@y);
+if (distance(.@x, .@y, @skillx, @skilly) >= 5)
+	bonus_script "{ bonus2 bSkillCooldown,\\"RK_HUNDREDSPEAR\\","
+		+ (-1000 - 1000 * callfunc("F_UniqueStep", 61587)) + "; }", 5, 1|8|1024, 1;'''),
+    Unique(61588, 'Bulwark Cannon', 2105, 170, ['LG_CANNONSPEAR'],
+           'Somebody asked for a bigger shield, and somebody else asked for a bigger gun.',
+           fixed('shield', 'VIT', 'STR', 6) + [
+        ('Cannon Spear damage +1% for every 3 VIT, cooldown -0.5 seconds',
+         'bonus2 bSkillAtk,"LG_CANNONSPEAR",readparam(bVit)/3; bonus2 bSkillCooldown,"LG_CANNONSPEAR",-500;'),
+        ('A Cannon Spear into a crowd, 3 or more monsters within 3 cells of its target, restores 3% of Max HP',
+         on_skills(['LG_CANNONSPEAR'])),
+    ], step='6% of Max HP', event='''if (callfunc("F_UniqueFoes", @skillx, @skilly, 3, 3, 0, .@gid) >= 3)
+	percentheal 3 + 3 * callfunc("F_UniqueStep", 61588), 0;'''),
+    Unique(61589, 'Crimson Orrery', 2611, 170, ['WL_CRIMSONROCK'],
+           'Two little worlds go around it. They used to be bigger.', fixed('accessory', 'INT', 'DEX', 6) + [
+        ('Crimson Rock cooldown -2.5 seconds', 'bonus2 bSkillCooldown,"WL_CRIMSONROCK",-2500;'),
+        ('Crimson Rock sets 2 stones circling you for 10 seconds. When you kill a monster, one stone comes down '
+         'on another monster within 3 cells of it as Crimson Rock Lv 5', on_skills(['WL_CRIMSONROCK'])),
+    ], step='3 stones', event='@orrery = 2 + callfunc("F_UniqueStep", 61589);\n@orreryend = gettimetick(0) + 10000;',
+        kill='''if (@orrery && gettimetick(0) < @orreryend) {
+	if (callfunc("F_UniqueAreaCast", "WL_CRIMSONROCK", 5, .@x, .@y, 3, 1, killedgid))
+		@orrery--;
+}''', look=2602),
+    Unique(61590, 'Skysplitter Codex', 1551, 170, ['SO_VARETYR_SPEAR'],
+           'The last chapter is a scorch mark.', fixed('staff', 'INT', 'DEX', 6) + [
+        ('Varetyr Spear cooldown -2.5 seconds', 'bonus2 bSkillCooldown,"SO_VARETYR_SPEAR",-2500;'),
+        ('Every 2nd Varetyr Spear calls another down on the monster with the most HP left within 7 cells of its target',
+         on_skills(['SO_VARETYR_SPEAR'])),
+    ], step='every Varetyr Spear', event=every(61590, 2, 1, '''.@n = callfunc("F_UniqueFoes", @skillx, @skilly, 7, 20, 0,
+	.@gid, @skilltarget);
+for (.@i = 0; .@i < .@n; .@i++) {
+	getunitdata .@gid[.@i], .@unit;
+	if (.@unit[UMOB_HP] > .@most) {
+		.@most = .@unit[UMOB_HP];
+		.@pick = .@gid[.@i];
+	}
+}
+if (.@pick)
+	uniquecast "SO_VARETYR_SPEAR", %s, .@pick;''' % lv('SO_VARETYR_SPEAR'))),
+    Unique(61591, 'Falling Feather Quiver', 2611, 170, ['RA_CLUSTERBOMB'],
+           'It drifts down so slowly that nobody thinks to move.', fixed('accessory', 'DEX', 'INT', 6) + [
+        ('Cluster Bomb damage +40%', 'bonus2 bSkillAtk,"RA_CLUSTERBOMB",40;'),
+        ('Every 3rd monster you kill drops a Cluster Bomb where it fell', None),
+    ], step='every 2nd', kill='''if (++@feather >= 3 - callfunc("F_UniqueStep", 61591)) {
+	@feather = 0;
+	uniquecastpos "RA_CLUSTERBOMB", %s, .@x, .@y;
+}''' % lv('RA_CLUSTERBOMB'), look=2627),
+    Unique(61592, 'Rainfall Mandolin', 1905, 170, ['WM_SEVERE_RAINSTORM'],
+           'It was left out in the rain, and it learned the tune.', fixed('weapon', 'DEX', 'AGI', 6) + [
+        ('Severe Rainstorm damage +40%', 'bonus2 bSkillAtk,"WM_SEVERE_RAINSTORM",40;'),
+        ('The rain follows you: 3.5 seconds after you call a Severe Rainstorm, Severe Rainstorm Lv 2 falls around you',
+         on_skills(['WM_SEVERE_RAINSTORM'])),
+    ], step='Severe Rainstorm Lv 5', event='deltimer "Uniques::OnRainfall";\naddtimer 3500, "Uniques::OnRainfall";',
+        labels='''// Rainfall Mandolin: the rain falls again, where the wearer is by then.
+OnRainfall:
+	if (!isdead() && isequipped(61592)) {
+		getmapxy(.@map$, .@x, .@y);
+		uniquecastpos "WM_SEVERE_RAINSTORM", 2 + 3 * callfunc("F_UniqueStep", 61592), .@x, .@y;
+	}
+	end;'''),
+    Unique(61593, 'Hailstorm Ribbon', 1955, 170, ['WM_SEVERE_RAINSTORM'],
+           'It cracks, and the weather takes it personally.', fixed('weapon', 'DEX', 'AGI', 6) + [
+        ('Severe Rainstorm damage +60%', 'bonus2 bSkillAtk,"WM_SEVERE_RAINSTORM",60;'),
+        ('Severe Rainstorm ends in hail: as the rain stops, up to 4 monsters within 4 cells of where it fell freeze '
+         'for 2 seconds or until they are hit, once every 6 seconds. Bosses and the Undead are immune',
+         on_skills(['WM_SEVERE_RAINSTORM'])),
+    ], step='up to 8 monsters', event='if (gettimetick(0) >= @hailstorm) {\n\t@hailstorm = gettimetick(0) + 6000;\n\t'
+        + nested(later('hail', 'OnHail', 4000)) + '\n}',
+        labels=echo("Hailstorm Ribbon: the hail comes once the rain's last hit has landed, since a hit breaks the ice.",
+                    'OnHail', 61593, 'hail',
+                    '{\n\t\t' + nested(nested(chill('@hailx, @haily', 4,
+                    '4 + 4 * callfunc("F_UniqueStep", 61593)'))) + '\n\t}')),
+    Unique(61594, 'Ninefold Rosary', 2611, 170, ['PR_MAGNUS'],
+           'Say it nine times. By the seventh, something is listening.', fixed('accessory', 'INT', 'DEX', 6) + [
+        ('Magnus Exorcismus damage +100%, cooldown -3 seconds',
+         'bonus2 bSkillAtk,"PR_MAGNUS",100; bonus2 bSkillCooldown,"PR_MAGNUS",-3000;'),
+        ('For 9 seconds after Magnus Exorcismus, Judex and Adoramus damage +30%', on_skills(['PR_MAGNUS'])),
+    ], step='+45%', event='''.@up = 30 + 15 * callfunc("F_UniqueStep", 61594);
+bonus_script "{ bonus2 bSkillAtk,\\"AB_JUDEX\\"," + .@up + "; bonus2 bSkillAtk,\\"AB_ADORAMUS\\"," + .@up + "; }",
+	9, 1|8|1024, 1;''',
+        look=2608),
+    Unique(61595, 'Hundred-Fist Wraps', 1811, 170, ['SR_RAMPAGEBLASTER'],
+           'Wound a hundred times around. Unwound once.', fixed('weapon', 'STR', 'AGI', 6) + [
+        ('Rampage Blaster cooldown -7 seconds', 'bonus2 bSkillCooldown,"SR_RAMPAGEBLASTER",-7000;'),
+        ('Each Rampage Blaster makes the next ones hit harder: damage +30% for 7 seconds, stacking up to 4 times',
+         on_skills(['SR_RAMPAGEBLASTER']) + '\nbonus2 bSkillAtk,"SR_RAMPAGEBLASTER",30*@charge61595;'),
+        (None, 'if (getrefine() >= 15) bonus bAspdRate,3*@charge61595;'),
+    ], step='each stack also gives ASPD +3%', event='callfunc "F_UniqueCharge", 61595, 4, 7, "Hundred Fists";'),
+    Unique(61596, 'Whirlwind Cleaver', 1355, 170, ['NC_AXETORNADO'],
+           'You can put it down. You just have to wait for it to stop.', fixed('weapon', 'STR', 'DEX', 6) + [
+        ('Axe Tornado damage +40%', 'bonus2 bSkillAtk,"NC_AXETORNADO",40;'),
+        ('Axe Tornado comes around again: 1 second later, Axe Tornado Lv 2 strikes around you, wherever you are by '
+         'then',
+         on_skills(['NC_AXETORNADO'])),
+    ], step='Axe Tornado Lv 5', event='deltimer "Uniques::OnWhirlwind";\naddtimer 1000, "Uniques::OnWhirlwind";',
+        labels='''// Whirlwind Cleaver: Axe Tornado comes around again.
+OnWhirlwind:
+	if (!isdead() && isequipped(61596))
+		uniquecast "NC_AXETORNADO", 2 + 3 * callfunc("F_UniqueStep", 61596), getcharid(3);
+	end;'''),
+    Unique(61597, 'Puffball Satchel', 2611, 170, ['GN_SPORE_EXPLOSION'],
+           'Do not squeeze. It has been waiting for somebody to squeeze.', fixed('accessory', 'STR', 'INT', 6) + [
+        ('Spore Explosion damage +30%, cooldown -2 seconds',
+         'bonus2 bSkillAtk,"GN_SPORE_EXPLOSION",30; bonus2 bSkillCooldown,"GN_SPORE_EXPLOSION",-2000;'),
+        ('Spore Explosion grows Thorn Trap Lv 5 under its target, once every 6 seconds',
+         on_skills(['GN_SPORE_EXPLOSION'])),
+    ], step='once every 3 seconds', event=ground(61597, 'puffball', 6, 3,
+                                                 'uniquecastpos "GN_THORNS_TRAP", 5, @skillx, @skilly;'), look=2627),
+    Unique(61598, 'Riposte Katar', 1250, 170, ['GC_COUNTERSLASH'],
+           'It never goes first. It never has to.', fixed('weapon', 'STR', 'AGI', 6) + [
+        ('Counter Slash damage +40%', 'bonus2 bSkillAtk,"GC_COUNTERSLASH",40;'),
+        ('When you\'re hit, a 20% chance to answer with Counter Slash, without blocking first',
+         'autobonus2 "{}",200,1,BF_WEAPON|BF_MAGIC|BF_MISC,EVENT;'),
+        (None, 'if (getrefine() >= 15) autobonus2 "{}",100,1,BF_WEAPON|BF_MAGIC|BF_MISC,EVENT;'),
+    ], step='30% chance', event='uniquecast "GC_COUNTERSLASH", %s, getcharid(3);' % lv('GC_COUNTERSLASH')),
+    Unique(61599, 'Gossamer Hook', 1219, 170, ['SC_AUTOSHADOWSPELL'],
+           'Too thin to see, and it has caught better than you.', fixed('weapon', 'STR', 'INT', 6) + [
+        ('While Auto Shadow Spell is up, your normal attacks have another 15% chance to cast its spell on the target',
+         'autobonus "{}",150,1,BF_WEAPON|BF_NORMAL,EVENT;'),
+        (None, 'if (getrefine() >= 15) autobonus "{}",100,1,BF_WEAPON|BF_NORMAL,EVENT;'),
+    ], step='25% chance', event='''.@spell = getstatus(SC__AUTOSHADOWSPELL, 1);
+if (.@spell)
+	uniquecast .@spell, getstatus(SC__AUTOSHADOWSPELL, 2);'''),
+    Unique(61600, 'Crossed Moons', 2611, 170, ['KO_JYUMONJIKIRI'],
+           'Two of them, on one chain. They only line up once in a while.', fixed('accessory', 'STR', 'AGI', 6) + [
+        ('Cross Slash damage +60%, cooldown -1.5 seconds',
+         'bonus2 bSkillAtk,"KO_JYUMONJIKIRI",60; bonus2 bSkillCooldown,"KO_JYUMONJIKIRI",-1500;'),
+        ("Cross Slash's mark spreads to up to 2 more monsters within 3 cells of its target. A marked monster takes "
+         'twice the hits from your next Cross Slash', on_skills(['KO_JYUMONJIKIRI'])),
+    ], step='up to 4 more', event='''.@n = callfunc("F_UniqueFoes", @skillx, @skilly, 3,
+	2 + 2 * callfunc("F_UniqueStep", 61600), 0, .@gid, @skilltarget);
+for (.@i = 0; .@i < .@n; .@i++)
+	sc_start SC_JYUMONJIKIRI, 3000, 10, 10000, SCSTART_NOAVOID, .@gid[.@i];'''),
+    Unique(61601, 'Scattered Petals', 13302, 170, ['KO_HUUMARANKA'],
+           'They never land where they were thrown.', fixed('weapon', 'STR', 'DEX', 6) + [
+        ('Swirling Petal damage +20%, cooldown -1 second',
+         'bonus2 bSkillAtk,"KO_HUUMARANKA",20; bonus2 bSkillCooldown,"KO_HUUMARANKA",-1000;'),
+        ('Swirling Petal drifts on: Swirling Petal Lv 3 opens on a monster 4 to 7 cells from its target',
+         on_skills(['KO_HUUMARANKA'])),
+    ], step='Swirling Petal Lv 7', event='''.@n = callfunc("F_UniqueFoes", @skillx, @skilly, 7, 20, 0, .@gid,
+	@skilltarget);
+for (.@i = 0; .@i < .@n; .@i++) {
+	getunitdata .@gid[.@i], .@unit;
+	if (distance(@skillx, @skilly, .@unit[UMOB_X], .@unit[UMOB_Y]) >= 4) {
+		uniquecast "KO_HUUMARANKA", 3 + 4 * callfunc("F_UniqueStep", 61601), .@gid[.@i];
+		break;
+	}
+}'''),
+    Unique(61602, 'Returning Barrels', 13157, 170, ['RL_R_TRIP'],
+           'Everything it sends away comes back angrier.', fixed('weapon', 'DEX', 'AGI', 6) + [
+        ('Round Trip damage +40%', 'bonus2 bSkillAtk,"RL_R_TRIP",40;'),
+        ('Half a second after Round Trip, up to 8 monsters within 7 cells are pulled back to you. Bosses hold their '
+         'ground', on_skills(['RL_R_TRIP'])),
+    ], step='up to 12 monsters', event='deltimer "Uniques::OnBarrels";\naddtimer 500, "Uniques::OnBarrels";',
+        labels='''// Returning Barrels: what Round Trip pushed away comes back.
+OnBarrels:
+	if (!isdead() && isequipped(61602)) {
+		getmapxy(.@map$, .@x, .@y);
+		callfunc "F_UniquePull", .@x, .@y, 7, 8 + 4 * callfunc("F_UniqueStep", 61602), .@x, .@y;
+	}
+	end;'''),
+    Unique(61603, 'Supernova Almanac', 1551, 170, ['SJ_SOLARBURST'],
+           'Every star in it has a date. Some of the dates have passed.', fixed('weapon', 'LUK', 'STR', 6) + [
+        ('Each Solar Burst swells the next: damage +15% for 8 seconds, stacking up to 3 times. The one after that goes '
+         'supernova: it bursts twice, and the count starts over',
+         on_skills(['SJ_SOLARBURST']) + '\nbonus2 bSkillAtk,"SJ_SOLARBURST",15*@charge61603;'),
+    ], step='it bursts three times', event='''if (@charge61603 < 3)
+	callfunc "F_UniqueCharge", 61603, 3, 8, "Supernova";
+else {
+	.@bursts = 1 + callfunc("F_UniqueStep", 61603);
+	for (.@i = 0; .@i < .@bursts; .@i++)
+		uniquecast "SJ_SOLARBURST", %s, getcharid(3);
+	@charge61603 = 0;
+	recalculatestat;
+}''' % lv('SJ_SOLARBURST')),
+    Unique(61604, 'Lantern of the Unsent', 2611, 170, ['SP_SWHOO'],
+           'Letters that were never mailed burn with a very steady light.', fixed('accessory', 'INT', 'DEX', 6) + [
+        ('Eswhoo damage +30%, cooldown -1 second',
+         'bonus2 bSkillAtk,"SP_SWHOO",30; bonus2 bSkillCooldown,"SP_SWHOO",-1000;'),
+        ('Eswhoo readies the next one for 5 seconds, as Espa does', on_skills(['SP_SWHOO'])),
+    ], step='every 3rd also strikes its target again for no souls',
+        event='''if (callfunc("F_UniqueStep", 61604) && ++@unsent >= 3) {
+	@unsent = 0;
+	uniquecast "SP_SWHOO", %s, @skilltarget;
+}
+// after the free one, which uses it up
+sc_start SC_USE_SKILL_SP_SPA, 5000, 1;''' % lv('SP_SWHOO')),
+    # A Super Novice can't learn Bowling Bash, so this lends it.
+    Unique(61605, 'Jack-of-All Charm', 2628, 170, JACK,
+           'Master of none, and none of them saw it coming.', fixed('accessory', 'STR', 'AGI', 6) + [
+        ('Back Stab, Mammonite and Holy Cross each make the other two 20% stronger for 6 seconds',
+         '\n'.join('autobonus3 "{ %s }",1000,6000,"%s",EVENT:%d;' % (' '.join(
+             'bonus2 bSkillAtk,\\"%s\\",20;' % other for other in JACK if other != skill), skill, i)
+             for i, skill in enumerate(JACK))),
+        ('Use all three within 6 seconds and Bowling Bash Lv 10 follows on the last one\'s target', None),
+    ], step='twice', event='''.@now = gettimetick(0);
+@jack[getarg(1)] = .@now + 6000;
+if (@jack[0] > .@now && @jack[1] > .@now && @jack[2] > .@now) {
+	deletearray @jack;
+	.@casts = 1 + callfunc("F_UniqueStep", 61605);
+	for (.@i = 0; .@i < .@casts; .@i++)
+		uniquecast "KN_BOWLINGBASH", 10, @skilltarget;
+}'''),
+    Unique(61606, 'Comet-Tail Collar', 2611, 170, ['SU_CN_METEOR'],
+           'The bell on it rings before you hear it.', fixed('accessory', 'INT', 'DEX', 6) + [
+        ('Catnip Meteor damage +160%, cooldown -3 seconds',
+         'bonus2 bSkillAtk,"SU_CN_METEOR",160; bonus2 bSkillCooldown,"SU_CN_METEOR",-3000;'),
+        ('Catnip Meteor ends with a big one: 3 seconds later, Comet Lv 2 lands where you called it, once every 10 '
+         'seconds', on_skills(['SU_CN_METEOR'])),
+    ], step='Comet Lv 5', event='if (gettimetick(0) >= @comettail) {\n\t@comettail = gettimetick(0) + 10000;\n\t'
+        + nested(later('comet', 'OnComet', 3000)) + '\n}',
+        labels=echo('Comet-Tail Collar: the last one.', 'OnComet', 61606, 'comet',
+                    'uniquecastpos "WL_COMET", 2 + 3 * callfunc("F_UniqueStep", 61606), @cometx, @comety;')),
+    # Skyfall's bosses carry their own (npc/custom/act5.txt).
+    Unique(61607, "The Guest's Shoulder", 2503, 170, [], 'He lent it to be polite. He never asked for it back.', [
+        ('All stats +11, ATK +11%, MATK +11%', 'bonus bAllStats,11; bonus bAtkRate,11; bonus bMatkRate,11;'),
+        ('Immune to Freeze', 'bonus2 bResEff,Eff_Freeze,10000;'),
+        ("When you're hit, a 10% chance to freeze up to 3 monsters within 3 cells for 2 seconds or until they are hit. "
+         'Bosses and the Undead are immune', 'autobonus2 "{}",100,1,BF_WEAPON|BF_MAGIC|BF_MISC,EVENT;'),
+    ], step='up to 6 monsters', event='getmapxy(.@map$, .@x, .@y);\n'
+        + chill('.@x, .@y', 3, '3 + 3 * callfunc("F_UniqueStep", 61607)'), exclusive=True),
+    Unique(61608, 'Borrowed Aegis', 2115, 170, [],
+           'It has held a spear, a ring, a hammer and a cloak. None of them stayed.', [
+        ('All stats +11, ATK +11%, MATK +11%', 'bonus bAllStats,11; bonus bAtkRate,11; bonus bMatkRate,11;'),
+        ('Your attack skills have an 8% chance to lend you one of four arms for 10 seconds: the spear (ATK and MATK '
+         '+12%), the ring (critical and magic damage +12%), the hammer (ASPD +12%, after-cast delay -12%) or the cloak '
+         '(damage taken from monsters -12%)', 'autobonus "{}",80,1,BF_WEAPON|BF_MAGIC|BF_SKILL,EVENT;'),
+    ], step='15 seconds', event='''setarray .@arm$, "bonus bAtkRate,12; bonus bMatkRate,12;",
+	"bonus bCritAtkRate,12; bonus2 bMagicAddRace,RC_All,12;", "bonus bAspdRate,12; bonus bDelayrate,-12;",
+	"bonus2 bSubRace,RC_All,12;";
+setarray .@name$, "The spear!", "The ring!", "The hammer!", "The cloak!";
+.@i = rand(4);
+bonus_script "{ " + .@arm$[.@i] + " }", 10 + 5 * callfunc("F_UniqueStep", 61608), 1|8|1024, 1;
+showscript .@name$[.@i], getcharid(3), SELF;''', exclusive=True),
+    Unique(61609, 'The Empty Crown', 2235, 170, [], 'It fits. That should worry you.', [
+        ('All stats +11, ATK +11%, MATK +11%', 'bonus bAllStats,11; bonus bAtkRate,11; bonus bMatkRate,11;'),
+        ("When you're hit, an 8% chance to bring up to 5 monsters within 3 cells to their knees, stunned for 2 seconds. "
+         'Bosses are immune', 'autobonus2 "{}",80,1,BF_WEAPON|BF_MAGIC|BF_MISC,EVENT;'),
+    ], step='3 seconds', event='''getmapxy(.@map$, .@x, .@y);
+.@ms = 2000 + 1000 * callfunc("F_UniqueStep", 61609);
+.@n = callfunc("F_UniqueFoes", .@x, .@y, 3, 5, 0, .@gid);
+for (.@i = 0; .@i < .@n; .@i++)
+	sc_start SC_STUN, .@ms, 0, 10000, SCSTART_NORATEDEF | SCSTART_NOTICKDEF, .@gid[.@i];''', exclusive=True),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),
@@ -4935,7 +5204,8 @@ HAND_WRITTEN = {'MG_SAFETYWALL': ['Ironwood Staff'], 'PR_SANCTUARY': ['Robe of t
                 'KN_TWOHANDQUICKEN': ['Ruinous Claymore'], 'WZ_METEOR': ['Starlight Pendant'],
                 'AS_SONICBLOW': ['Ninefold Katar'], 'AL_HEAL': ['Rosary of Mercy'], 'SM_MAGNUM': ['Pulseheart Charm']}
 
-# The skills a build can grow around, by class, that UNIQUES.md tracks. The third classes' are those of waves 1 and 2.
+# The skills a build can grow around, by class, that UNIQUES.md tracks. The third classes' are those
+# their endgame uniques support.
 TARGETS = {
     'Swordman': ['SM_BASH', 'SM_PROVOKE', 'SM_MAGNUM', 'SM_ENDURE'],
     'Mage': ['MG_NAPALMBEAT', 'MG_SOULSTRIKE', 'MG_COLDBOLT', 'MG_FIREBOLT', 'MG_LIGHTNINGBOLT', 'MG_FROSTDIVER',
@@ -4989,24 +5259,25 @@ TARGETS = {
                    'GS_PIERCINGSHOT'],
     'Ninja': ['NJ_KASUMIKIRI', 'NJ_KOUENKA', 'NJ_HUUMA', 'NJ_BAKUENRYU', 'NJ_HYOUSYOURAKU', 'NJ_RAIGEKISAI',
               'NJ_ISSEN', 'NJ_UTSUSEMI', 'NJ_BUNSINJYUTSU'],
-    'Rune_Knight': ['RK_SONICWAVE', 'RK_WINDCUTTER', 'RK_IGNITIONBREAK'],
-    'Royal_Guard': ['LG_HESPERUSLIT', 'LG_OVERBRAND', 'LG_BANISHINGPOINT'],
-    'Warlock': ['WL_SOULEXPANSION', 'WL_HELLINFERNO', 'WL_JACKFROST'],
-    'Sorcerer': ['SO_CLOUD_KILL', 'SO_POISON_BUSTER', 'SO_PSYCHIC_WAVE'],
-    'Ranger': ['RA_WUGSTRIKE', 'RA_AIMEDBOLT', 'RA_ARROWSTORM'],
-    'Minstrel_and_Wanderer': ['BA_MUSICALSTRIKE', 'DC_THROWARROW', 'WM_GREAT_ECHO', 'WM_REVERBERATION'],
-    'Archbishop': ['AB_JUDEX', 'AB_ADORAMUS', 'AB_DUPLELIGHT'],
-    'Sura': ['SR_DRAGONCOMBO', 'SR_RIDEINLIGHTNING', 'SR_GATEOFHELL'],
-    'Mechanic': ['NC_POWERSWING', 'NC_BOOSTKNUCKLE', 'NC_ARMSCANNON'],
-    'Genetic': ['GN_CART_TORNADO', 'GN_CARTCANNON', 'GN_CRAZYWEED'],
-    'Guillotine_Cross': ['GC_CROSSIMPACT', 'GC_ROLLINGCUTTER', 'GC_CROSSRIPPERSLASHER'],
-    'Shadow_Chaser': ['SC_TRIANGLESHOT', 'SC_FATALMENACE', 'SC_FEINTBOMB'],
-    'Kagerou_and_Oboro': ['NJ_KUNAI', 'KO_BAKURETSU', 'KO_SETSUDAN'],
-    'Rebellion': ['RL_FIREDANCE', 'GS_DESPERADO', 'GS_RAPIDSHOWER'],
-    'Star_Emperor': ['SJ_PROMINENCEKICK', 'SJ_FULLMOONKICK', 'SJ_FLASHKICK'],
-    'Soul_Reaper': ['SP_SPA', 'SL_SMA', 'SP_CURSEEXPLOSION'],
+    'Rune_Knight': ['RK_SONICWAVE', 'RK_WINDCUTTER', 'RK_IGNITIONBREAK', 'RK_HUNDREDSPEAR'],
+    'Royal_Guard': ['LG_HESPERUSLIT', 'LG_OVERBRAND', 'LG_BANISHINGPOINT', 'LG_CANNONSPEAR'],
+    'Warlock': ['WL_SOULEXPANSION', 'WL_HELLINFERNO', 'WL_JACKFROST', 'WL_CRIMSONROCK'],
+    'Sorcerer': ['SO_CLOUD_KILL', 'SO_POISON_BUSTER', 'SO_PSYCHIC_WAVE', 'SO_VARETYR_SPEAR'],
+    'Ranger': ['RA_WUGSTRIKE', 'RA_AIMEDBOLT', 'RA_ARROWSTORM', 'RA_CLUSTERBOMB'],
+    'Minstrel_and_Wanderer': ['BA_MUSICALSTRIKE', 'DC_THROWARROW', 'WM_GREAT_ECHO', 'WM_REVERBERATION',
+                              'WM_SEVERE_RAINSTORM'],
+    'Archbishop': ['AB_JUDEX', 'AB_ADORAMUS', 'AB_DUPLELIGHT', 'PR_MAGNUS'],
+    'Sura': ['SR_DRAGONCOMBO', 'SR_RIDEINLIGHTNING', 'SR_GATEOFHELL', 'SR_RAMPAGEBLASTER'],
+    'Mechanic': ['NC_POWERSWING', 'NC_BOOSTKNUCKLE', 'NC_ARMSCANNON', 'NC_AXETORNADO'],
+    'Genetic': ['GN_CART_TORNADO', 'GN_CARTCANNON', 'GN_CRAZYWEED', 'GN_SPORE_EXPLOSION'],
+    'Guillotine_Cross': ['GC_CROSSIMPACT', 'GC_ROLLINGCUTTER', 'GC_CROSSRIPPERSLASHER', 'GC_COUNTERSLASH'],
+    'Shadow_Chaser': ['SC_TRIANGLESHOT', 'SC_FATALMENACE', 'SC_FEINTBOMB', 'SC_AUTOSHADOWSPELL'],
+    'Kagerou_and_Oboro': ['NJ_KUNAI', 'KO_BAKURETSU', 'KO_SETSUDAN', 'KO_JYUMONJIKIRI', 'KO_HUUMARANKA'],
+    'Rebellion': ['RL_FIREDANCE', 'GS_DESPERADO', 'GS_RAPIDSHOWER', 'RL_R_TRIP'],
+    'Star_Emperor': ['SJ_PROMINENCEKICK', 'SJ_FULLMOONKICK', 'SJ_FLASHKICK', 'SJ_SOLARBURST'],
+    'Soul_Reaper': ['SP_SPA', 'SL_SMA', 'SP_CURSEEXPLOSION', 'SP_SWHOO'],
     'Super_Novice': ['RG_BACKSTAP', 'MC_MAMMONITE', 'CR_HOLYCROSS'],
-    'Summoner': ['SU_PICKYPECK', 'SU_LUNATICCARROTBEAT', 'SU_SCRATCH'],
+    'Summoner': ['SU_PICKYPECK', 'SU_LUNATICCARROTBEAT', 'SU_SCRATCH', 'SU_CN_METEOR'],
 }
 
 

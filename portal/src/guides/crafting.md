@@ -129,9 +129,9 @@ lose before you choose.
 The bonuses wait for you, at any Artisan or on the Crafting page. Until you've chosen, you can't use another shard, set an
 Essence, move a bonus, attune or re-forge. To add one, wear the piece with its bonuses unchanged.
 
-**Uniques, set items and mythics** have set power, so most shards won't take to them. A Radiant Shard
-rerolls a unique's rolled bonuses within their ranges, and none comes out lower. Celestial uniques have no rolled
-bonuses, so they take [moved ones](#moving-a-bonus) instead. The Socket and Corruption Shards work on them all as below.
+**Uniques, set items and mythics** have set power, so most shards won't take to them. A Radiant Shard rerolls a unique's
+rolled bonuses within their ranges, and none comes out lower. Celestial and Empyrean uniques have no rolled bonuses, so
+they take [moved ones](#moving-a-bonus) instead. The Socket and Corruption Shards work on them all as below.
 
 ## Moving a bonus
 
@@ -148,7 +148,7 @@ can't wear.
 - **How strong:** it keeps its value, up to the best a drop of your item's tier can have. Re-forging your item raises that
   limit, and a Radiant Shard can still take the bonus past it.
 - **What doesn't work:** corrupted pieces, set items, mythics and uniques from the acts. A weapon's element can't be
-  moved, an Essence's bonus only goes into a Celestial unique, and an item can't have the same bonus twice.
+  moved, an Essence's bonus only goes into a Celestial or Empyrean unique, and an item can't have the same bonus twice.
 - **Cost by the item's tier:**
 
 | Tier | Zeny | Shard Dust |
@@ -160,9 +160,10 @@ can't wear.
 | 5 | 600,000 | 250 |
 | 6 | 1,000,000 | 300 |
 
-**Celestial uniques** take a moved bonus into a fusion slot instead, so nothing has to make room. They have one slot,
-and a second at +20. It costs 300,000 zeny and no dust, and corrupted pieces can give one too. Moving into a filled slot
-replaces the bonus there. Refining doesn't raise these fused bonuses, and a corrupted unique can't take any more.
+**Celestial and Empyrean uniques** take a moved bonus into a fusion slot instead, so nothing has to make room. They have
+one slot, and a second at +20. It costs 300,000 zeny (500,000 for an Empyrean one) and no dust, and corrupted pieces can
+give one too. Moving into a filled slot replaces the bonus there. Refining doesn't raise these fused bonuses, and a
+corrupted unique can't take any more.
 
 ## The Corruption Shard
 
@@ -254,9 +255,9 @@ sells them too.
 
 On a unique or mythic, each level up to +10 also raises all the item's bonuses by 10%, so +10 doubles them. Each level
 past +10 raises its own bonuses by another 5%, up to two and a half times at +20, but its rolled bonuses stop growing.
-Fused bonuses don't grow at all. A Celestial unique's effect also gets stronger at +15, and at +20 it can hold a second
-fused bonus.
-Tooltips show base values, so ask the Artisan for your gear's refined bonuses, or type `@refined`.
+Fused bonuses don't grow at all. The effect of a Celestial or Empyrean unique also gets stronger at +15, and at +20 it
+can hold a second fused bonus. Tooltips show base values, so ask the Artisan for your gear's refined bonuses, or type
+`@refined`.
 
 A +20 item gives whoever wears it a golden aura. `@aura` hides it or shows it again.
 
@@ -288,6 +289,8 @@ Each step replaces the one before, and wearing the piece then takes that level.
 - **Celestial uniques** start out as Emberfall gear, so their first re-forge is to Glassfall. Their own bonuses go up by
   5% there, 10% in Tidefall, 15% in Soulfall and 20% in Skyfall, on top of refining, and fused bonuses move up like
   random ones.
+- **Empyrean uniques** already start stronger than a Celestial one taken to Skyfall, so there's no step to re-forge
+  them to yet.
 - **Forest Hunter's Recurve, Vesper's Shroud and Agathe's Rosary** are the only uniques from the acts that re-forge,
   because their skills are still among a third class's best. Their bonuses go up by 10%, 15%, 20%, 25% and 30%.
 - **What doesn't:** charms, set items, mythics and every other unique. Re-forged gear can't be salvaged, or melted down

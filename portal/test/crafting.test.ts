@@ -175,6 +175,14 @@ test("reforgeReview_ShouldStartAtGlassfallAndAddOnlyWhatsNew_WhenGivenACelestial
   assert.deepEqual([review.scale, review.rolledScale], [236, 100]);
 });
 
+test("reforgeReview_ShouldStartAfterSkyfall_WhenGivenAnEmpyreanUnique", () => {
+  const empyrean = { ...DB, item: new Map(DB.item).set(61001, { ...DB.item.get(2201)!, id: 61001, level: 170 }) };
+  const worn = { ...STACK, itemId: 61001 };
+  const steps = [...Array(6).keys()].map((i) => ({ ...STEPPED.steps[0], step: i + 1 }));
+  assert.equal(reforgeReview({ ...STEPPED, steps: steps.slice(0, 5) }, empyrean, worn, []), null);
+  assert.equal(reforgeReview({ ...STEPPED, steps }, empyrean, worn, [])!.to.step, 6);
+});
+
 test("reforgeReview_ShouldScaleTheRollsInsteadOfRewritingThem_WhenGivenAnActUniqueForAnOlderSkill", () => {
   const worn = { ...STACK, itemId: 61001, refine: 10, options: [[3, 15]] as [number, number][] };
   const data = { ...STEPPED, reforged: [61001] };

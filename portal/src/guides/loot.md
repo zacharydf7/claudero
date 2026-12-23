@@ -115,7 +115,7 @@ need the same base level to wear it. Shadow gear sets go in the same slots, and 
 
 ## Uniques and set items
 
-Uniques come in five tiers. Each tier rolls once per kill, but only on monsters in its level range:
+Uniques come in six tiers. Each tier rolls once per kill, but only on monsters in its level range:
 
 - **Tier 1, Wayfarer** (green): monsters of level 1 to 40, about one kill in 10,000.
 - **Tier 2, Veteran** (blue): monsters of level 30 to 60, about one kill in 12,500.
@@ -123,10 +123,13 @@ Uniques come in five tiers. Each tier rolls once per kill, but only on monsters 
 - **Tier 4, Legendary** (orange): monsters of level 60 and up, about one kill in 100,000.
 - **Tier 5, Celestial** (teal): monsters of level 105 and up, about one kill in 50,000. You need base level 105 to
   wear one.
+- **Tier 6, Empyrean** (rose): monsters of level 170 and up, about one kill in 50,000. You need base level 170 to
+  wear one.
 
 Each unique also has a lowest monster level, so a monster drops only uniques it's high enough level for. Elites roll
-0.5% for each of the first three tiers, 0.1% for Tier 4 and 0.2% for Tier 5. Mini-bosses roll 1.5% for Tier 2, 1% for
-Tier 3, 0.25% for Tier 4 and 0.5% for Tier 5, and MVPs 4% for Tier 3, 1.5% for Tier 4 and 2% for Tier 5.
+0.5% for each of the first three tiers, 0.1% for Tier 4 and 0.2% for Tiers 5 and 6. Mini-bosses roll 1.5% for Tier 2, 1%
+for Tier 3, 0.25% for Tier 4 and 0.5% for Tiers 5 and 6, and MVPs 4% for Tier 3, 1.5% for Tier 4 and 2% for Tiers 5 and
+6.
 
 Set items roll separately, at the same chance as their tier's uniques. Shadow gear set pieces are the exception: only
 elites, mini-bosses and MVPs drop them, on a roll of their own of 8% for an elite, 15% for a mini-boss and 30% for an
@@ -138,18 +141,19 @@ The Gambler trades zeny for a random item of the kind you pick: mostly plain gea
 item. For 40 Marks, the item is always a unique or set item. Some quests give a random unique or set item, once per
 account.
 
-### Celestial uniques
+### Celestial and Empyrean uniques
 
-Every third class has three, and so do the Super Novice and the Summoner: one for each main skill. Each changes how
-its skill plays: Arm Cannon leaves burning ground, say, or every 4th Judex calls down Adoramus. The
-[Uniques page](/uniques) lists them all by class and skill.
+Every third class has three Celestial uniques, and so do the Super Novice and the Summoner: one for each main skill.
+Each class also has one Empyrean unique so far, and Kagerou and Oboro have two. Most are for a skill the class's
+Celestial ones don't support. All of them change how a skill plays: Arm Cannon leaves burning ground, say, or every 4th
+Judex calls down Adoramus. The [Uniques page](/uniques) lists them all by class and skill.
 
-- **Where to find them:** the Tier 5 roll, or a rare monster that carries it. Each one's page in the
-  [Database](/database) names the monster. You can also buy them for 525 Marks, about 40 hours of hunting, in the Cash
-  Shop or on the Uniques page.
+- **Where to find them:** their tier's roll, or a rare monster that carries one. Each one's page in the
+  [Database](/database) names the monster. You can also buy them in the Cash Shop or on the Uniques page: a Celestial
+  one for 525 Marks or an Empyrean one for 600, about 40 hours of hunting either way.
 - **Fixed bonuses:** they have no rolled bonuses, so every copy starts out the same. Instead, the Artisan can [move a
-  bonus](/guide/crafting) from another piece of gear into them, and re-forge them into Glassfall, Tidefall, Soulfall and
-  Skyfall.
+  bonus](/guide/crafting) from another piece of gear into them, and re-forge a Celestial one into Glassfall, Tidefall,
+  Soulfall and Skyfall.
 - **+15 and +20:** refining one to +15 makes its effect stronger, as its description says. At +20 it can hold a second
   fused bonus.
 
@@ -168,7 +172,7 @@ any copy that any of your characters wears. At rank 5, that's 10%.
 - **Where:** talk to the Collector in any act's camp, or use the [Uniques page](/uniques), which shows your ranks too.
 - **What it takes:** the spare, which has to be identified and in your bag, and Shard Dust from your bag or Kafra
   storage: 20 times the unique's tier, times the rank you're going to. The first rank of a Tier 1 unique takes 20, and
-  the fifth rank of a Celestial unique takes 500.
+  the fifth rank of an Empyrean one takes 600.
 - **Which copy:** its rolls and card slots don't matter, so give up the worst one. A copy that's worn, marked as a
   favorite, refined, re-forged or carded is never taken.
 - **What grows:** the unique's fixed and rolled bonuses, drawbacks included. Fused bonuses, and the chances of its

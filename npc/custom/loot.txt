@@ -138,7 +138,7 @@ function	script	F_LootGear	{
 	.@odds = getarraysize(getvariableofnpc(.BonusCountOdds, "Loot"));
 	while (.@count < .@odds && .@roll >= getelementofarray(getvariableofnpc(.BonusCountOdds, "Loot"), .@count))
 		.@count++;
-	.@count = max(getarg(2), .@count);
+	.@count = max(getarg(2) + 0, .@count);
 	if (.@count)
 		callfunc "F_AddBonuses", .@item, getarg(3), getarg(4), .@count;
 	return .@item;
@@ -416,9 +416,12 @@ S_Roll:
 	}
 
 	// Shadow gear (PROGRESSION.md, "It's found by playing"): an elite, a mini-boss or an MVP rolls once for a piece of
-	// the tier its level reaches, at .ShadowChance for its kind. Other monsters never drop it. Item Find raises it.
+	// the tier its level reaches, or the highest one below it with any, at .ShadowChance for its kind. Other monsters
+	// never drop it. Item Find raises it.
 	.@kind = .@mvp ? 2 : (.@boss ? 1 : (.@elite == 1 ? 0 : -1));
 	.@t = callsub(S_ChaseTier, .@level);
+	while (.@t > 1 && !.ShadowLow[.@t])
+		.@t--;
 	if (.@kind >= 0 && .ShadowLow[.@t] && .@level >= .ShadowLow[.@t]) {
 		// Its own if: rAthena evaluates every operand, and index -1 would end the script.
 		.@chance = .ShadowChance[.@kind] * .@chaseboost / 100;
@@ -572,19 +575,19 @@ OnInit:
 
 	// Uniques (IDs 61000-61999 in db/import/item_db.yml) and set items (62000-62999), dropped unidentified and
 	// announced to the finder. Each has a tier from its minimum monster level: Tier 1 below 30, Tier 2 from 30, Tier 3
-	// from 45, Tier 4 from 60 and Tier 5 from 100 (#171). deploy/uniques/build.py shows the tier in its description and
-	// raises its level requirement to at least the tier's lowest level. A kill rolls once for each tier (S_Roll), so
-	// more uniques in a tier don't mean more drops.
-	setarray .ChaseTierLevel, 0, 1, 30, 45, 60, 100;	// the lowest minimum monster level of each tier, from Tier 1
-	setarray .ChaseName$, "", "Wayfarer", "Veteran", "Heroic", "Legendary", "Celestial";
-	setarray .ChaseColor, 0, 0x40C040, 0x4A90FF, 0xB070FF, 0xFF9020, 0x40D0D0;	// green, blue, purple, orange, teal
-	setarray .ChaseMax, 0, 40, 60, 80, 999, 999;	// the highest monster level that rolls each tier
+	// from 45, Tier 4 from 60, Tier 5 from 100 (#171) and Tier 6 from 170 (#236). deploy/uniques/build.py shows the
+	// tier in its description and raises its level requirement to at least the tier's lowest level. A kill rolls once
+	// for each tier (S_Roll), so more uniques in a tier don't mean more drops.
+	setarray .ChaseTierLevel, 0, 1, 30, 45, 60, 100, 170;	// the lowest minimum monster level of each tier, from Tier 1
+	setarray .ChaseName$, "", "Wayfarer", "Veteran", "Heroic", "Legendary", "Celestial", "Empyrean";
+	setarray .ChaseColor, 0, 0x40C040, 0x4A90FF, 0xB070FF, 0xFF9020, 0x40D0D0, 0xFF6090;	// green, blue, purple, orange, teal, rose
+	setarray .ChaseMax, 0, 40, 60, 80, 999, 999, 999;	// the highest monster level that rolls each tier
 	// Chances out of 1000000 per kill: about one Tier 1 unique in 10000 kills of the monsters that roll it, one Tier 2
-	// in 12500, one Tier 3 in 20000, one Tier 4 in 100000 and one Tier 5 in 50000.
-	setarray .ChaseChance, 0, 100, 80, 50, 10, 20;
-	setarray .EliteChase, 0, 5000, 5000, 5000, 1000, 2000;
-	setarray .BossChase, 0, 0, 15000, 10000, 2500, 5000;	// mini-bosses: immune to status effects, not MVPs or crowds
-	setarray .MvpChase, 0, 0, 0, 40000, 15000, 20000;
+	// in 12500, one Tier 3 in 20000, one Tier 4 in 100000, and one Tier 5 and one Tier 6 in 50000.
+	setarray .ChaseChance, 0, 100, 80, 50, 10, 20, 20;
+	setarray .EliteChase, 0, 5000, 5000, 5000, 1000, 2000, 2000;
+	setarray .BossChase, 0, 0, 15000, 10000, 2500, 5000, 5000;	// mini-bosses: immune to status effects, not MVPs or crowds
+	setarray .MvpChase, 0, 0, 0, 40000, 15000, 20000, 20000;
 	.SetRate = 100;	// percent of a tier's chance, for its set pieces
 	// Out of 1000000, for an elite, a mini-boss and an MVP (a Memory Instance's loot boss counts as one of the last
 	// two): about 20 hours of a band's field elites to a full shadow set, the median of PROGRESSION.md's pace.
@@ -628,8 +631,9 @@ OnInit:
 		61535, 61536, 61511, 61537, 61538, 61539, 61505, 61540, 61541, 61542, 61503, 61548, 61549, 61550, 61551,
 		61552, 61553, 61554, 61555, 61556, 61557, 61558, 61559, 61560, 61561, 61562, 61563, 61564, 61565, 61517,
 		61543, 61544, 61545, 61546, 61547, 61567, 61568, 61583, 61584, 61578, 61579, 61580, 61581, 61582, 61585,
-		61586, 61192, 61193, 61194, 61195, 61196, 61197, 61198, 61199, 61200, 61201, 61202, 61203, 61204, 61205,
-		61206, 61207, 61208;
+		61586, 61587, 61588, 61589, 61590, 61591, 61592, 61593, 61594, 61595, 61596, 61597, 61598, 61599, 61600,
+		61601, 61602, 61603, 61604, 61605, 61606, 61607, 61608, 61609, 61192, 61193, 61194, 61195, 61196, 61197,
+		61198, 61199, 61200, 61201, 61202, 61203, 61204, 61205, 61206, 61207, 61208;
 	setarray .UniqueMinLevel,     1,     1,     1,     1,     1,     1,     1,    60,     1,     1,     1,     1,     1,
 		    1,     1,     1,     1,    45,     1,     1,     1,    20,     1,    20,    50,    30,     1,     1,
 		   20,     1,     1,    20,    50,    30,    40,    50,    30,    45,    30,    20,    40,    20,     1,
@@ -668,8 +672,9 @@ OnInit:
 		  105,   105,   105,   105,   105,   105,   105,   105,   105,   105,   105,   105,   105,   105,   105,
 		  105,   105,   105,   105,   105,   105,   105,   105,   105,   105,   105,   105,   105,   105,   105,
 		   50,    88,   105,   105,   105,   105,   105,   105,   105,   105,   105,   105,   105,   105,   105,
-		  105,     8,    12,    22,    28,    35,    42,    48,    55,    60,    65,    68,    72,    76,    80,
-		   85,    90,    95;
+		  105,   170,   170,   170,   170,   170,   170,   170,   170,   170,   170,   170,   170,   170,   170,
+		  170,   170,   170,   170,   170,   170,   170,   170,   170,     8,    12,    22,    28,    35,    42,
+		   48,    55,    60,    65,    68,    72,    76,    80,    85,    90,    95;
 
 	// Uniques that drop only from their own monsters, never in the tier rolls, from the Gambler or as quest rewards.
 	// Exclusive uniques, written by deploy/uniques/build.py.
@@ -1010,6 +1015,9 @@ OnInit:
 	.Exclusive[61582] = 1;	// Tilted Circlet
 	.Exclusive[61585] = 1;	// Slipwind Greaves
 	.Exclusive[61586] = 1;	// Hollowhorn's Answer
+	.Exclusive[61607] = 1;	// The Guest's Shoulder
+	.Exclusive[61608] = 1;	// Borrowed Aegis
+	.Exclusive[61609] = 1;	// The Empty Crown
 	// End of exclusive uniques.
 
 	// Set pieces, each with its minimum monster level.

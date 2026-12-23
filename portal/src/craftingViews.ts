@@ -899,7 +899,7 @@ function marksCard(data: CraftingData, db: Database, character: AccountCharacter
       you save up for a unique. The table estimates what an hour pays a character with typical gear, averaged over its
       first ${MARKS.hours} hours in the area. It assumes ${MARKS.weekHours} hours of play a week, with every weekly bounty
       finished and every shard and all your salvage dust sold, so you'll earn less if you craft with them. The
-      <a href="/uniques">Uniques page</a> sells Celestial uniques and shadow gear pieces, and the
+      <a href="/uniques">Uniques page</a> sells Tier 5 and 6 uniques and shadow gear pieces, and the
       <a href="/guide/marks">Marks guide</a> has every price.</p>
     <table class="data"><thead><tr><th>Marks an hour</th>${bands.map((band) => html`<th>${band.name}</th>`)}</tr></thead>
       <tbody>${(Object.entries(MARKS_SOURCES) as [MarksSource, string][]).map(([source, label]) =>

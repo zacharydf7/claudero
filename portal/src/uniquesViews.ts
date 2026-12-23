@@ -8,7 +8,9 @@ import { type RankSpare, spareKey } from "./crafting.ts";
 import { DATABASE_RESULTS, descriptionLine, itemIcon, itemLink } from "./databaseViews.ts";
 import type { Database, DbItem } from "./database.ts";
 import type { AccountCharacter } from "./store.ts";
-import { type ShadowSet, UNIQUE_TIERS, type UniqueData, type UniquePick, type UniqueRow } from "./uniques.ts";
+import {
+  ENDGAME_TIER, type ShadowSet, UNIQUE_TIERS, type UniqueData, type UniquePick, type UniqueRow,
+} from "./uniques.ts";
 import { count } from "./views.ts";
 
 const option = (value: string, label: string, picked: boolean) =>
@@ -18,7 +20,7 @@ const option = (value: string, label: string, picked: boolean) =>
 function price(row: UniqueRow, canBuy: boolean) {
   if (row.exclusive) return html`<span class="muted">Exclusive, not sold</span>`;
   if (!row.price) return html`<span class="muted">Not sold</span>`;
-  return html`${count(row.price)} Marks${canBuy && row.tier === UNIQUE_TIERS.length
+  return html`${count(row.price)} Marks${canBuy && row.tier >= ENDGAME_TIER
     ? html`<br><a href="/uniques/buy?item=${row.id}">Buy</a>` : ""}`;
 }
 

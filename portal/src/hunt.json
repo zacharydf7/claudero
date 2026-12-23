@@ -5,7 +5,8 @@
   "Veteran",
   "Heroic",
   "Legendary",
-  "Celestial"
+  "Celestial",
+  "Empyrean"
  ],
  "items": [
   {
@@ -44914,6 +44915,1038 @@
      "total": 1
     }
    ]
+  },
+  {
+   "id": 61587,
+   "name": "Hundredfold Lance",
+   "kind": "unique",
+   "tier": 6,
+   "roll": {
+    "low": 170,
+    "high": 999,
+    "places": [
+     {
+      "map": "a5_vault02",
+      "name": "Allfather's Vault F2",
+      "act": 5,
+      "power": 3897
+     },
+     {
+      "map": "a5_vault01",
+      "name": "Allfather's Vault F1",
+      "act": 5,
+      "power": 3909
+     },
+     {
+      "map": "a5_rime",
+      "name": "Rimeholt Asunder",
+      "act": 5,
+      "power": 4235
+     }
+    ],
+    "total": 3
+   },
+   "marks": 600,
+   "monsters": [
+    {
+     "name": "Hoarhorn",
+     "level": 172,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_rime",
+       "name": "Rimeholt Asunder",
+       "act": 5,
+       "power": 4235
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61588,
+   "name": "Bulwark Cannon",
+   "kind": "unique",
+   "tier": 6,
+   "roll": {
+    "low": 170,
+    "high": 999,
+    "places": [
+     {
+      "map": "a5_vault02",
+      "name": "Allfather's Vault F2",
+      "act": 5,
+      "power": 3897
+     },
+     {
+      "map": "a5_vault01",
+      "name": "Allfather's Vault F1",
+      "act": 5,
+      "power": 3909
+     },
+     {
+      "map": "a5_rime",
+      "name": "Rimeholt Asunder",
+      "act": 5,
+      "power": 4235
+     }
+    ],
+    "total": 3
+   },
+   "marks": 600,
+   "monsters": [
+    {
+     "name": "Hoarhorn",
+     "level": 172,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_rime",
+       "name": "Rimeholt Asunder",
+       "act": 5,
+       "power": 4235
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61589,
+   "name": "Crimson Orrery",
+   "kind": "unique",
+   "tier": 6,
+   "roll": {
+    "low": 170,
+    "high": 999,
+    "places": [
+     {
+      "map": "a5_vault02",
+      "name": "Allfather's Vault F2",
+      "act": 5,
+      "power": 3897
+     },
+     {
+      "map": "a5_vault01",
+      "name": "Allfather's Vault F1",
+      "act": 5,
+      "power": 3909
+     },
+     {
+      "map": "a5_rime",
+      "name": "Rimeholt Asunder",
+      "act": 5,
+      "power": 4235
+     }
+    ],
+    "total": 3
+   },
+   "marks": 600,
+   "monsters": [
+    {
+     "name": "Hoarhorn",
+     "level": 172,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_rime",
+       "name": "Rimeholt Asunder",
+       "act": 5,
+       "power": 4235
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61590,
+   "name": "Skysplitter Codex",
+   "kind": "unique",
+   "tier": 6,
+   "roll": {
+    "low": 170,
+    "high": 999,
+    "places": [
+     {
+      "map": "a5_vault02",
+      "name": "Allfather's Vault F2",
+      "act": 5,
+      "power": 3897
+     },
+     {
+      "map": "a5_vault01",
+      "name": "Allfather's Vault F1",
+      "act": 5,
+      "power": 3909
+     },
+     {
+      "map": "a5_rime",
+      "name": "Rimeholt Asunder",
+      "act": 5,
+      "power": 4235
+     }
+    ],
+    "total": 3
+   },
+   "marks": 600,
+   "monsters": [
+    {
+     "name": "Runewheel",
+     "level": 182,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_vault02",
+       "name": "Allfather's Vault F2",
+       "act": 5,
+       "power": 3897
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61591,
+   "name": "Falling Feather Quiver",
+   "kind": "unique",
+   "tier": 6,
+   "roll": {
+    "low": 170,
+    "high": 999,
+    "places": [
+     {
+      "map": "a5_vault02",
+      "name": "Allfather's Vault F2",
+      "act": 5,
+      "power": 3897
+     },
+     {
+      "map": "a5_vault01",
+      "name": "Allfather's Vault F1",
+      "act": 5,
+      "power": 3909
+     },
+     {
+      "map": "a5_rime",
+      "name": "Rimeholt Asunder",
+      "act": 5,
+      "power": 4235
+     }
+    ],
+    "total": 3
+   },
+   "marks": 600,
+   "monsters": [
+    {
+     "name": "Runewheel",
+     "level": 182,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_vault02",
+       "name": "Allfather's Vault F2",
+       "act": 5,
+       "power": 3897
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61592,
+   "name": "Rainfall Mandolin",
+   "kind": "unique",
+   "tier": 6,
+   "roll": {
+    "low": 170,
+    "high": 999,
+    "places": [
+     {
+      "map": "a5_vault02",
+      "name": "Allfather's Vault F2",
+      "act": 5,
+      "power": 3897
+     },
+     {
+      "map": "a5_vault01",
+      "name": "Allfather's Vault F1",
+      "act": 5,
+      "power": 3909
+     },
+     {
+      "map": "a5_rime",
+      "name": "Rimeholt Asunder",
+      "act": 5,
+      "power": 4235
+     }
+    ],
+    "total": 3
+   },
+   "marks": 600,
+   "monsters": [
+    {
+     "name": "Halberd Reeve",
+     "level": 179,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_vault01",
+       "name": "Allfather's Vault F1",
+       "act": 5,
+       "power": 3909
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61593,
+   "name": "Hailstorm Ribbon",
+   "kind": "unique",
+   "tier": 6,
+   "roll": {
+    "low": 170,
+    "high": 999,
+    "places": [
+     {
+      "map": "a5_vault02",
+      "name": "Allfather's Vault F2",
+      "act": 5,
+      "power": 3897
+     },
+     {
+      "map": "a5_vault01",
+      "name": "Allfather's Vault F1",
+      "act": 5,
+      "power": 3909
+     },
+     {
+      "map": "a5_rime",
+      "name": "Rimeholt Asunder",
+      "act": 5,
+      "power": 4235
+     }
+    ],
+    "total": 3
+   },
+   "marks": 600,
+   "monsters": [
+    {
+     "name": "Halberd Reeve",
+     "level": 179,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_vault01",
+       "name": "Allfather's Vault F1",
+       "act": 5,
+       "power": 3909
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61594,
+   "name": "Ninefold Rosary",
+   "kind": "unique",
+   "tier": 6,
+   "roll": {
+    "low": 170,
+    "high": 999,
+    "places": [
+     {
+      "map": "a5_vault02",
+      "name": "Allfather's Vault F2",
+      "act": 5,
+      "power": 3897
+     },
+     {
+      "map": "a5_vault01",
+      "name": "Allfather's Vault F1",
+      "act": 5,
+      "power": 3909
+     },
+     {
+      "map": "a5_rime",
+      "name": "Rimeholt Asunder",
+      "act": 5,
+      "power": 4235
+     }
+    ],
+    "total": 3
+   },
+   "marks": 600,
+   "monsters": [
+    {
+     "name": "Runewheel",
+     "level": 182,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_vault02",
+       "name": "Allfather's Vault F2",
+       "act": 5,
+       "power": 3897
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61595,
+   "name": "Hundred-Fist Wraps",
+   "kind": "unique",
+   "tier": 6,
+   "roll": {
+    "low": 170,
+    "high": 999,
+    "places": [
+     {
+      "map": "a5_vault02",
+      "name": "Allfather's Vault F2",
+      "act": 5,
+      "power": 3897
+     },
+     {
+      "map": "a5_vault01",
+      "name": "Allfather's Vault F1",
+      "act": 5,
+      "power": 3909
+     },
+     {
+      "map": "a5_rime",
+      "name": "Rimeholt Asunder",
+      "act": 5,
+      "power": 4235
+     }
+    ],
+    "total": 3
+   },
+   "marks": 600,
+   "monsters": [
+    {
+     "name": "Avalanche Ape",
+     "level": 174,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_rime",
+       "name": "Rimeholt Asunder",
+       "act": 5,
+       "power": 4235
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61596,
+   "name": "Whirlwind Cleaver",
+   "kind": "unique",
+   "tier": 6,
+   "roll": {
+    "low": 170,
+    "high": 999,
+    "places": [
+     {
+      "map": "a5_vault02",
+      "name": "Allfather's Vault F2",
+      "act": 5,
+      "power": 3897
+     },
+     {
+      "map": "a5_vault01",
+      "name": "Allfather's Vault F1",
+      "act": 5,
+      "power": 3909
+     },
+     {
+      "map": "a5_rime",
+      "name": "Rimeholt Asunder",
+      "act": 5,
+      "power": 4235
+     }
+    ],
+    "total": 3
+   },
+   "marks": 600,
+   "monsters": [
+    {
+     "name": "Hoarhorn",
+     "level": 172,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_rime",
+       "name": "Rimeholt Asunder",
+       "act": 5,
+       "power": 4235
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61597,
+   "name": "Puffball Satchel",
+   "kind": "unique",
+   "tier": 6,
+   "roll": {
+    "low": 170,
+    "high": 999,
+    "places": [
+     {
+      "map": "a5_vault02",
+      "name": "Allfather's Vault F2",
+      "act": 5,
+      "power": 3897
+     },
+     {
+      "map": "a5_vault01",
+      "name": "Allfather's Vault F1",
+      "act": 5,
+      "power": 3909
+     },
+     {
+      "map": "a5_rime",
+      "name": "Rimeholt Asunder",
+      "act": 5,
+      "power": 4235
+     }
+    ],
+    "total": 3
+   },
+   "marks": 600,
+   "monsters": [
+    {
+     "name": "Avalanche Ape",
+     "level": 174,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_rime",
+       "name": "Rimeholt Asunder",
+       "act": 5,
+       "power": 4235
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61598,
+   "name": "Riposte Katar",
+   "kind": "unique",
+   "tier": 6,
+   "roll": {
+    "low": 170,
+    "high": 999,
+    "places": [
+     {
+      "map": "a5_vault02",
+      "name": "Allfather's Vault F2",
+      "act": 5,
+      "power": 3897
+     },
+     {
+      "map": "a5_vault01",
+      "name": "Allfather's Vault F1",
+      "act": 5,
+      "power": 3909
+     },
+     {
+      "map": "a5_rime",
+      "name": "Rimeholt Asunder",
+      "act": 5,
+      "power": 4235
+     }
+    ],
+    "total": 3
+   },
+   "marks": 600,
+   "monsters": [
+    {
+     "name": "Keyhole Sentry",
+     "level": 177,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_vault01",
+       "name": "Allfather's Vault F1",
+       "act": 5,
+       "power": 3909
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61599,
+   "name": "Gossamer Hook",
+   "kind": "unique",
+   "tier": 6,
+   "roll": {
+    "low": 170,
+    "high": 999,
+    "places": [
+     {
+      "map": "a5_vault02",
+      "name": "Allfather's Vault F2",
+      "act": 5,
+      "power": 3897
+     },
+     {
+      "map": "a5_vault01",
+      "name": "Allfather's Vault F1",
+      "act": 5,
+      "power": 3909
+     },
+     {
+      "map": "a5_rime",
+      "name": "Rimeholt Asunder",
+      "act": 5,
+      "power": 4235
+     }
+    ],
+    "total": 3
+   },
+   "marks": 600,
+   "monsters": [
+    {
+     "name": "Keyhole Sentry",
+     "level": 177,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_vault01",
+       "name": "Allfather's Vault F1",
+       "act": 5,
+       "power": 3909
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61600,
+   "name": "Crossed Moons",
+   "kind": "unique",
+   "tier": 6,
+   "roll": {
+    "low": 170,
+    "high": 999,
+    "places": [
+     {
+      "map": "a5_vault02",
+      "name": "Allfather's Vault F2",
+      "act": 5,
+      "power": 3897
+     },
+     {
+      "map": "a5_vault01",
+      "name": "Allfather's Vault F1",
+      "act": 5,
+      "power": 3909
+     },
+     {
+      "map": "a5_rime",
+      "name": "Rimeholt Asunder",
+      "act": 5,
+      "power": 4235
+     }
+    ],
+    "total": 3
+   },
+   "marks": 600,
+   "monsters": [
+    {
+     "name": "Halberd Reeve",
+     "level": 179,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_vault01",
+       "name": "Allfather's Vault F1",
+       "act": 5,
+       "power": 3909
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61601,
+   "name": "Scattered Petals",
+   "kind": "unique",
+   "tier": 6,
+   "roll": {
+    "low": 170,
+    "high": 999,
+    "places": [
+     {
+      "map": "a5_vault02",
+      "name": "Allfather's Vault F2",
+      "act": 5,
+      "power": 3897
+     },
+     {
+      "map": "a5_vault01",
+      "name": "Allfather's Vault F1",
+      "act": 5,
+      "power": 3909
+     },
+     {
+      "map": "a5_rime",
+      "name": "Rimeholt Asunder",
+      "act": 5,
+      "power": 4235
+     }
+    ],
+    "total": 3
+   },
+   "marks": 600,
+   "monsters": [
+    {
+     "name": "Halberd Reeve",
+     "level": 179,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_vault01",
+       "name": "Allfather's Vault F1",
+       "act": 5,
+       "power": 3909
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61602,
+   "name": "Returning Barrels",
+   "kind": "unique",
+   "tier": 6,
+   "roll": {
+    "low": 170,
+    "high": 999,
+    "places": [
+     {
+      "map": "a5_vault02",
+      "name": "Allfather's Vault F2",
+      "act": 5,
+      "power": 3897
+     },
+     {
+      "map": "a5_vault01",
+      "name": "Allfather's Vault F1",
+      "act": 5,
+      "power": 3909
+     },
+     {
+      "map": "a5_rime",
+      "name": "Rimeholt Asunder",
+      "act": 5,
+      "power": 4235
+     }
+    ],
+    "total": 3
+   },
+   "marks": 600,
+   "monsters": [
+    {
+     "name": "Avalanche Ape",
+     "level": 174,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_rime",
+       "name": "Rimeholt Asunder",
+       "act": 5,
+       "power": 4235
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61603,
+   "name": "Supernova Almanac",
+   "kind": "unique",
+   "tier": 6,
+   "roll": {
+    "low": 170,
+    "high": 999,
+    "places": [
+     {
+      "map": "a5_vault02",
+      "name": "Allfather's Vault F2",
+      "act": 5,
+      "power": 3897
+     },
+     {
+      "map": "a5_vault01",
+      "name": "Allfather's Vault F1",
+      "act": 5,
+      "power": 3909
+     },
+     {
+      "map": "a5_rime",
+      "name": "Rimeholt Asunder",
+      "act": 5,
+      "power": 4235
+     }
+    ],
+    "total": 3
+   },
+   "marks": 600,
+   "monsters": [
+    {
+     "name": "Oathfang",
+     "level": 184,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_vault02",
+       "name": "Allfather's Vault F2",
+       "act": 5,
+       "power": 3897
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61604,
+   "name": "Lantern of the Unsent",
+   "kind": "unique",
+   "tier": 6,
+   "roll": {
+    "low": 170,
+    "high": 999,
+    "places": [
+     {
+      "map": "a5_vault02",
+      "name": "Allfather's Vault F2",
+      "act": 5,
+      "power": 3897
+     },
+     {
+      "map": "a5_vault01",
+      "name": "Allfather's Vault F1",
+      "act": 5,
+      "power": 3909
+     },
+     {
+      "map": "a5_rime",
+      "name": "Rimeholt Asunder",
+      "act": 5,
+      "power": 4235
+     }
+    ],
+    "total": 3
+   },
+   "marks": 600,
+   "monsters": [
+    {
+     "name": "Oathfang",
+     "level": 184,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_vault02",
+       "name": "Allfather's Vault F2",
+       "act": 5,
+       "power": 3897
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61605,
+   "name": "Jack-of-All Charm",
+   "kind": "unique",
+   "tier": 6,
+   "roll": {
+    "low": 170,
+    "high": 999,
+    "places": [
+     {
+      "map": "a5_vault02",
+      "name": "Allfather's Vault F2",
+      "act": 5,
+      "power": 3897
+     },
+     {
+      "map": "a5_vault01",
+      "name": "Allfather's Vault F1",
+      "act": 5,
+      "power": 3909
+     },
+     {
+      "map": "a5_rime",
+      "name": "Rimeholt Asunder",
+      "act": 5,
+      "power": 4235
+     }
+    ],
+    "total": 3
+   },
+   "marks": 600,
+   "monsters": [
+    {
+     "name": "Keyhole Sentry",
+     "level": 177,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_vault01",
+       "name": "Allfather's Vault F1",
+       "act": 5,
+       "power": 3909
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61606,
+   "name": "Comet-Tail Collar",
+   "kind": "unique",
+   "tier": 6,
+   "roll": {
+    "low": 170,
+    "high": 999,
+    "places": [
+     {
+      "map": "a5_vault02",
+      "name": "Allfather's Vault F2",
+      "act": 5,
+      "power": 3897
+     },
+     {
+      "map": "a5_vault01",
+      "name": "Allfather's Vault F1",
+      "act": 5,
+      "power": 3909
+     },
+     {
+      "map": "a5_rime",
+      "name": "Rimeholt Asunder",
+      "act": 5,
+      "power": 4235
+     }
+    ],
+    "total": 3
+   },
+   "marks": 600,
+   "monsters": [
+    {
+     "name": "Oathfang",
+     "level": 184,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_vault02",
+       "name": "Allfather's Vault F2",
+       "act": 5,
+       "power": 3897
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61607,
+   "name": "The Guest's Shoulder",
+   "kind": "unique",
+   "tier": 6,
+   "monsters": [
+    {
+     "name": "The Coldest Guest",
+     "level": 174,
+     "chance": 1.5,
+     "boss": true,
+     "places": [
+      {
+       "map": "a5_rime",
+       "name": "Rimeholt Asunder",
+       "act": 5,
+       "power": 4235
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61608,
+   "name": "Borrowed Aegis",
+   "kind": "unique",
+   "tier": 6,
+   "monsters": [
+    {
+     "name": "The Armsbearer",
+     "level": 179,
+     "chance": 1.5,
+     "boss": true,
+     "places": [
+      {
+       "map": "a5_vault01",
+       "name": "Allfather's Vault F1",
+       "act": 5,
+       "power": 3909
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61609,
+   "name": "The Empty Crown",
+   "kind": "unique",
+   "tier": 6
   },
   {
    "id": 62001,

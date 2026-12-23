@@ -268,22 +268,37 @@ class ThirdClassUniqueTests(unittest.TestCase):
         sold = dict(re.findall(r'- Item: (\w+)\n        Price: (\d+)', uniques.CASH.read_text(encoding='utf-8')))
         for group, job in self.CLASSES.items():
             with self.subTest(group):
-                own = [u for u in uniques.UNIQUES if u.level >= 99 and set(u.skills) & set(uniques.TARGETS[group])]
+                own = [u for u in uniques.UNIQUES if uniques.tier(u.level) >= 5
+                       and set(u.skills) & set(uniques.TARGETS[group])]
                 wearable = [u for u in own if {'All', job} & {name for name, on in
                                                               db[u.id].get('Jobs', {'All': True}).items() if on}]
                 prices = [sold.get(uniques.aegis(u.name)) for u in wearable]
+                expected = [{5: '525', 6: '600'}[uniques.tier(u.level)] for u in wearable]
 
                 self.assertEqual({skill for u in wearable for skill in u.skills} & set(uniques.TARGETS[group]),
                                  set(uniques.TARGETS[group]))
                 self.assertGreaterEqual(len(prices), 3)
-                self.assertEqual(set(prices), {str(uniques.ENDGAME_PRICE)})
+                self.assertEqual(prices, expected)
 
-    def test_celestial_uniques_should_have_a_step_and_no_rolls_when_built(self):
-        celestial = [u for u in uniques.UNIQUES if uniques.tier(u.level) == 5]
+    def test_endgame_uniques_should_belong_to_a_third_class_when_built_around_a_skill(self):
+        skills = {skill for group in self.CLASSES for skill in uniques.TARGETS[group]}
 
-        self.assertEqual([u.name for u in celestial if u.rolls or not u.step], [])
+        self.assertEqual([u.name for u in uniques.UNIQUES if uniques.tier(u.level) >= 5 and u.skills
+                          and not u.exclusive and not set(u.skills) & skills], [])
 
-    def test_celestial_uniques_should_count_casts_and_name_targets_when_triggered_by_skills(self):
+    def test_endgame_uniques_should_drop_from_a_monster_when_sold_for_marks(self):
+        sold = re.findall(r'- Item: (\w+)', uniques.CASH.read_text(encoding='utf-8'))
+        carried = re.findall(r'- Item: (\w+)', (uniques.ROOT / 'db/import/mob_db.yml').read_text(encoding='utf-8'))
+
+        self.assertEqual([u.name for u in uniques.UNIQUES if uniques.tier(u.level) >= 5
+                          and uniques.aegis(u.name) in set(sold) - set(carried)], [])
+
+    def test_endgame_uniques_should_have_a_step_and_no_rolls_when_built(self):
+        endgame = [u for u in uniques.UNIQUES if uniques.tier(u.level) >= 5]
+
+        self.assertEqual([u.name for u in endgame if u.rolls or not u.step], [])
+
+    def test_endgame_uniques_should_count_casts_and_name_targets_when_triggered_by_skills(self):
         cases = dict(re.findall(r'^\tcase (\d+):(.*?)^\t\tbreak;', uniques.UNIQUES_NPC.read_text(encoding='utf-8'),
                                 re.M | re.S))
         for u in uniques.UNIQUES:
@@ -294,7 +309,7 @@ class ThirdClassUniqueTests(unittest.TestCase):
                     for cast in re.findall(r'uniquecast (".*?);', cases[str(u.id)], re.S):
                         self.assertRegex(cast, r', (@skilltarget|getcharid\(3\)|\.@\w+(\[\.@\w+\])?)$')
 
-    def test_celestial_uniques_should_spare_the_target_only_when_they_strike_more_monsters(self):
+    def test_endgame_uniques_should_spare_the_target_only_when_they_strike_more_monsters(self):
         for u in uniques.UNIQUES:
             if u.step and 'F_UniqueAreaCast' in u.event:
                 with self.subTest(u.name):
@@ -307,7 +322,7 @@ class ThirdClassUniqueTests(unittest.TestCase):
         sold = dict(re.findall(r'- Item: (\w+)\n        Price: (\d+)', uniques.CASH.read_text(encoding='utf-8')))
 
         self.assertEqual(marks, {**{u.id: sold[uniques.aegis(u.name)] for u in uniques.UNIQUES
-                                    if uniques.tier(u.level) == 5 and uniques.aegis(u.name) in sold},
+                                    if uniques.tier(u.level) >= 5 and uniques.aegis(u.name) in sold},
                                  **{p.id: sold[uniques.aegis(p.name)] for p in uniques.shadow_pieces()}})
 
 
@@ -316,7 +331,7 @@ class ProcFloorTests(unittest.TestCase):
     # set, so its Soul Strike stays low.
     EXCEPTIONS = {61011, 62025, 62026, 62027}
     # Procs that come from base items' scripts, which every unique keeps as they are.
-    BASE_PROCS = {'61169: Eff_Bleeding at 100', '61178: AL_INCAGI Lv 1 at 50'}
+    BASE_PROCS = {'61169: Eff_Bleeding at 100', '61178: AL_INCAGI Lv 1 at 50', '61601: Eff_Bleeding at 100'}
     # Autospells on arrow attacks fire at half their rate (src/map/skill.cpp), so these weapons need twice the floor.
     ARROW_WEAPONS = {'Bow', 'Revolver', 'Rifle', 'Gatling', 'Shotgun', 'Grenade'}
 

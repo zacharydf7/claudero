@@ -859,6 +859,20 @@ OnNPCKillEvent:
 			recalculatestat;
 		}
 	}
+	// Crimson Orrery
+	if (isequipped(61589)) {
+		if (@orrery && gettimetick(0) < @orreryend) {
+			if (callfunc("F_UniqueAreaCast", "WL_CRIMSONROCK", 5, .@x, .@y, 3, 1, killedgid))
+				@orrery--;
+		}
+	}
+	// Falling Feather Quiver
+	if (isequipped(61591)) {
+		if (++@feather >= 3 - callfunc("F_UniqueStep", 61591)) {
+			@feather = 0;
+			uniquecastpos "RA_CLUSTERBOMB", max(1, getskilllv("RA_CLUSTERBOMB")), .@x, .@y;
+		}
+	}
 	// Tinderbox Pouch
 	if (isequipped(61193)) {
 		if (rand(100) < 25)
@@ -1282,6 +1296,46 @@ OnHour:
 		@houron = 1;
 		addtimer 1000, "Uniques::OnHour";
 	}
+	end;
+
+// Rainfall Mandolin: the rain falls again, where the wearer is by then.
+OnRainfall:
+	if (!isdead() && isequipped(61592)) {
+		getmapxy(.@map$, .@x, .@y);
+		uniquecastpos "WM_SEVERE_RAINSTORM", 2 + 3 * callfunc("F_UniqueStep", 61592), .@x, .@y;
+	}
+	end;
+
+// Hailstorm Ribbon: the hail comes once the rain's last hit has landed, since a hit breaks the ice.
+OnHail:
+	getmapxy(.@map$, .@x, .@y);
+	if (!isdead() && isequipped(61593) && .@map$ == @hailmap$)
+		{
+		.@n = callfunc("F_UniqueFoes", @hailx, @haily, 4, 4 + 4 * callfunc("F_UniqueStep", 61593), 0, .@gid);
+		for (.@i = 0; .@i < .@n; .@i++)
+			sc_start SC_FREEZE, 2000, 0, 10000, SCSTART_NORATEDEF | SCSTART_NOTICKDEF, .@gid[.@i];
+	}
+	end;
+
+// Whirlwind Cleaver: Axe Tornado comes around again.
+OnWhirlwind:
+	if (!isdead() && isequipped(61596))
+		uniquecast "NC_AXETORNADO", 2 + 3 * callfunc("F_UniqueStep", 61596), getcharid(3);
+	end;
+
+// Returning Barrels: what Round Trip pushed away comes back.
+OnBarrels:
+	if (!isdead() && isequipped(61602)) {
+		getmapxy(.@map$, .@x, .@y);
+		callfunc "F_UniquePull", .@x, .@y, 7, 8 + 4 * callfunc("F_UniqueStep", 61602), .@x, .@y;
+	}
+	end;
+
+// Comet-Tail Collar: the last one.
+OnComet:
+	getmapxy(.@map$, .@x, .@y);
+	if (!isdead() && isequipped(61606) && .@map$ == @cometmap$)
+		uniquecastpos "WL_COMET", 2 + 3 * callfunc("F_UniqueStep", 61606), @cometx, @comety;
 	end;
 
 // Apothecary's Bandolier: drinks the biggest healing potion in the bag.
@@ -1907,6 +1961,26 @@ OnInit:
 	.Marks[61563] = 525;	// Crowcall Foxtail
 	.Marks[61564] = 525;	// Carrotpatch Cloak
 	.Marks[61565] = 525;	// Clawkeeper's Bell
+	.Marks[61587] = 600;	// Hundredfold Lance
+	.Marks[61588] = 600;	// Bulwark Cannon
+	.Marks[61589] = 600;	// Crimson Orrery
+	.Marks[61590] = 600;	// Skysplitter Codex
+	.Marks[61591] = 600;	// Falling Feather Quiver
+	.Marks[61592] = 600;	// Rainfall Mandolin
+	.Marks[61593] = 600;	// Hailstorm Ribbon
+	.Marks[61594] = 600;	// Ninefold Rosary
+	.Marks[61595] = 600;	// Hundred-Fist Wraps
+	.Marks[61596] = 600;	// Whirlwind Cleaver
+	.Marks[61597] = 600;	// Puffball Satchel
+	.Marks[61598] = 600;	// Riposte Katar
+	.Marks[61599] = 600;	// Gossamer Hook
+	.Marks[61600] = 600;	// Crossed Moons
+	.Marks[61601] = 600;	// Scattered Petals
+	.Marks[61602] = 600;	// Returning Barrels
+	.Marks[61603] = 600;	// Supernova Almanac
+	.Marks[61604] = 600;	// Lantern of the Unsent
+	.Marks[61605] = 600;	// Jack-of-All Charm
+	.Marks[61606] = 600;	// Comet-Tail Collar
 	.Marks[62047] = 200;	// Warcry Shadow Armor
 	.Marks[62048] = 200;	// Warcry Shadow Shoes
 	.Marks[62049] = 200;	// Warcry Shadow Earring
@@ -1951,7 +2025,7 @@ function	script	F_GetUnique	{
 	return;
 }
 
-// F_WebUniqueBuy "<item>,<price>": sells the attached player a Celestial unique or a shadow gear set piece for Marks at
+// F_WebUniqueBuy "<item>,<price>": sells the attached player an endgame unique or a shadow gear set piece for Marks at
 // the Cash Shop's price, which must be the one the page showed. For the portal (webrequests.txt).
 function	script	F_WebUniqueBuy	{
 	explode(.@arg$, getarg(0), ",");
@@ -1991,7 +2065,7 @@ function	script	F_UniqueCharge	{
 	.@id = getarg(0);
 	if (inarray(@chargeids, .@id) < 0)
 		@chargeids[getarraysize(@chargeids)] = .@id;
-	.@n = min(getarg(1), getd("@charge" + .@id) + 1);
+	.@n = min(getarg(1) + 0, getd("@charge" + .@id) + 1);
 	setd "@charge" + .@id, .@n;
 	setd "@chargeend" + .@id, gettimetick(0) + getarg(2) * 1000;
 	showscript getarg(3) + " " + .@n, getcharid(3), SELF;
@@ -3187,6 +3261,204 @@ function	script	F_UniqueEvent	{
 			break;
 		bonus_script "{ bonus2 bSubClass,Class_Boss,30; }", 5 + 3 * callfunc("F_UniqueStep", 61586), 1|8|1024, 1;
 		specialeffect2 EF_GUARD;
+		break;
+	case 61587:	// Hundredfold Lance
+		if (@uniquecast || !@skillcast)
+			break;
+		getmapxy(.@map$, .@x, .@y);
+		if (distance(.@x, .@y, @skillx, @skilly) >= 5)
+			bonus_script "{ bonus2 bSkillCooldown,\"RK_HUNDREDSPEAR\","
+				+ (-1000 - 1000 * callfunc("F_UniqueStep", 61587)) + "; }", 5, 1|8|1024, 1;
+		break;
+	case 61588:	// Bulwark Cannon
+		if (@uniquecast || !@skillcast)
+			break;
+		if (callfunc("F_UniqueFoes", @skillx, @skilly, 3, 3, 0, .@gid) >= 3)
+			percentheal 3 + 3 * callfunc("F_UniqueStep", 61588), 0;
+		break;
+	case 61589:	// Crimson Orrery
+		if (@uniquecast || !@skillcast)
+			break;
+		@orrery = 2 + callfunc("F_UniqueStep", 61589);
+		@orreryend = gettimetick(0) + 10000;
+		break;
+	case 61590:	// Skysplitter Codex
+		if (@uniquecast || !@skillcast)
+			break;
+		.@up = callfunc("F_UniqueStep", 61590);
+		if (++@n61590 >= 2 - .@up) {
+			@n61590 = 0;
+			.@n = callfunc("F_UniqueFoes", @skillx, @skilly, 7, 20, 0,
+				.@gid, @skilltarget);
+			for (.@i = 0; .@i < .@n; .@i++) {
+				getunitdata .@gid[.@i], .@unit;
+				if (.@unit[UMOB_HP] > .@most) {
+					.@most = .@unit[UMOB_HP];
+					.@pick = .@gid[.@i];
+				}
+			}
+			if (.@pick)
+				uniquecast "SO_VARETYR_SPEAR", max(1, getskilllv("SO_VARETYR_SPEAR")), .@pick;
+		}
+		break;
+	case 61592:	// Rainfall Mandolin
+		if (@uniquecast || !@skillcast)
+			break;
+		deltimer "Uniques::OnRainfall";
+		addtimer 3500, "Uniques::OnRainfall";
+		break;
+	case 61593:	// Hailstorm Ribbon
+		if (@uniquecast || !@skillcast)
+			break;
+		if (gettimetick(0) >= @hailstorm) {
+			@hailstorm = gettimetick(0) + 6000;
+			getmapxy(@hailmap$, .@x, .@y);
+			@hailx = @skillx;
+			@haily = @skilly;
+			deltimer "Uniques::OnHail";
+			addtimer 4000, "Uniques::OnHail";
+		}
+		break;
+	case 61594:	// Ninefold Rosary
+		if (@uniquecast || !@skillcast)
+			break;
+		.@up = 30 + 15 * callfunc("F_UniqueStep", 61594);
+		bonus_script "{ bonus2 bSkillAtk,\"AB_JUDEX\"," + .@up + "; bonus2 bSkillAtk,\"AB_ADORAMUS\"," + .@up + "; }",
+			9, 1|8|1024, 1;
+		break;
+	case 61595:	// Hundred-Fist Wraps
+		if (@uniquecast || !@skillcast)
+			break;
+		callfunc "F_UniqueCharge", 61595, 4, 7, "Hundred Fists";
+		break;
+	case 61596:	// Whirlwind Cleaver
+		if (@uniquecast || !@skillcast)
+			break;
+		deltimer "Uniques::OnWhirlwind";
+		addtimer 1000, "Uniques::OnWhirlwind";
+		break;
+	case 61597:	// Puffball Satchel
+		if (@uniquecast || !@skillcast)
+			break;
+		.@up = callfunc("F_UniqueStep", 61597);
+		if (gettimetick(0) >= @puffball) {
+			@puffball = gettimetick(0) + 6000 - 3000 * .@up;
+			uniquecastpos "GN_THORNS_TRAP", 5, @skillx, @skilly;
+		}
+		break;
+	case 61598:	// Riposte Katar
+		if (@uniquecast)
+			break;
+		uniquecast "GC_COUNTERSLASH", max(1, getskilllv("GC_COUNTERSLASH")), getcharid(3);
+		break;
+	case 61599:	// Gossamer Hook
+		if (@uniquecast)
+			break;
+		.@spell = getstatus(SC__AUTOSHADOWSPELL, 1);
+		if (.@spell)
+			uniquecast .@spell, getstatus(SC__AUTOSHADOWSPELL, 2);
+		break;
+	case 61600:	// Crossed Moons
+		if (@uniquecast || !@skillcast)
+			break;
+		.@n = callfunc("F_UniqueFoes", @skillx, @skilly, 3,
+			2 + 2 * callfunc("F_UniqueStep", 61600), 0, .@gid, @skilltarget);
+		for (.@i = 0; .@i < .@n; .@i++)
+			sc_start SC_JYUMONJIKIRI, 3000, 10, 10000, SCSTART_NOAVOID, .@gid[.@i];
+		break;
+	case 61601:	// Scattered Petals
+		if (@uniquecast || !@skillcast)
+			break;
+		.@n = callfunc("F_UniqueFoes", @skillx, @skilly, 7, 20, 0, .@gid,
+			@skilltarget);
+		for (.@i = 0; .@i < .@n; .@i++) {
+			getunitdata .@gid[.@i], .@unit;
+			if (distance(@skillx, @skilly, .@unit[UMOB_X], .@unit[UMOB_Y]) >= 4) {
+				uniquecast "KO_HUUMARANKA", 3 + 4 * callfunc("F_UniqueStep", 61601), .@gid[.@i];
+				break;
+			}
+		}
+		break;
+	case 61602:	// Returning Barrels
+		if (@uniquecast || !@skillcast)
+			break;
+		deltimer "Uniques::OnBarrels";
+		addtimer 500, "Uniques::OnBarrels";
+		break;
+	case 61603:	// Supernova Almanac
+		if (@uniquecast || !@skillcast)
+			break;
+		if (@charge61603 < 3)
+			callfunc "F_UniqueCharge", 61603, 3, 8, "Supernova";
+		else {
+			.@bursts = 1 + callfunc("F_UniqueStep", 61603);
+			for (.@i = 0; .@i < .@bursts; .@i++)
+				uniquecast "SJ_SOLARBURST", max(1, getskilllv("SJ_SOLARBURST")), getcharid(3);
+			@charge61603 = 0;
+			recalculatestat;
+		}
+		break;
+	case 61604:	// Lantern of the Unsent
+		if (@uniquecast || !@skillcast)
+			break;
+		if (callfunc("F_UniqueStep", 61604) && ++@unsent >= 3) {
+			@unsent = 0;
+			uniquecast "SP_SWHOO", max(1, getskilllv("SP_SWHOO")), @skilltarget;
+		}
+		// after the free one, which uses it up
+		sc_start SC_USE_SKILL_SP_SPA, 5000, 1;
+		break;
+	case 61605:	// Jack-of-All Charm
+		if (@uniquecast || !@skillcast)
+			break;
+		.@now = gettimetick(0);
+		@jack[getarg(1)] = .@now + 6000;
+		if (@jack[0] > .@now && @jack[1] > .@now && @jack[2] > .@now) {
+			deletearray @jack;
+			.@casts = 1 + callfunc("F_UniqueStep", 61605);
+			for (.@i = 0; .@i < .@casts; .@i++)
+				uniquecast "KN_BOWLINGBASH", 10, @skilltarget;
+		}
+		break;
+	case 61606:	// Comet-Tail Collar
+		if (@uniquecast || !@skillcast)
+			break;
+		if (gettimetick(0) >= @comettail) {
+			@comettail = gettimetick(0) + 10000;
+			getmapxy(@cometmap$, .@x, .@y);
+			@cometx = @skillx;
+			@comety = @skilly;
+			deltimer "Uniques::OnComet";
+			addtimer 3000, "Uniques::OnComet";
+		}
+		break;
+	case 61607:	// The Guest's Shoulder
+		if (@uniquecast)
+			break;
+		getmapxy(.@map$, .@x, .@y);
+		.@n = callfunc("F_UniqueFoes", .@x, .@y, 3, 3 + 3 * callfunc("F_UniqueStep", 61607), 0, .@gid);
+		for (.@i = 0; .@i < .@n; .@i++)
+			sc_start SC_FREEZE, 2000, 0, 10000, SCSTART_NORATEDEF | SCSTART_NOTICKDEF, .@gid[.@i];
+		break;
+	case 61608:	// Borrowed Aegis
+		if (@uniquecast)
+			break;
+		setarray .@arm$, "bonus bAtkRate,12; bonus bMatkRate,12;",
+			"bonus bCritAtkRate,12; bonus2 bMagicAddRace,RC_All,12;", "bonus bAspdRate,12; bonus bDelayrate,-12;",
+			"bonus2 bSubRace,RC_All,12;";
+		setarray .@name$, "The spear!", "The ring!", "The hammer!", "The cloak!";
+		.@i = rand(4);
+		bonus_script "{ " + .@arm$[.@i] + " }", 10 + 5 * callfunc("F_UniqueStep", 61608), 1|8|1024, 1;
+		showscript .@name$[.@i], getcharid(3), SELF;
+		break;
+	case 61609:	// The Empty Crown
+		if (@uniquecast)
+			break;
+		getmapxy(.@map$, .@x, .@y);
+		.@ms = 2000 + 1000 * callfunc("F_UniqueStep", 61609);
+		.@n = callfunc("F_UniqueFoes", .@x, .@y, 3, 5, 0, .@gid);
+		for (.@i = 0; .@i < .@n; .@i++)
+			sc_start SC_STUN, .@ms, 0, 10000, SCSTART_NORATEDEF | SCSTART_NOTICKDEF, .@gid[.@i];
 		break;
 	case 61192:	// Second Wind Sash
 		if (@uniquecast)

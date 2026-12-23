@@ -18,7 +18,10 @@ export const loadUniques = (): UniqueData =>
   JSON.parse(readFileSync(new URL("./uniques.json", import.meta.url), "utf8")) as UniqueData;
 
 /** The tiers' names, from tier 1. */
-export const UNIQUE_TIERS = ["Wayfarer", "Veteran", "Heroic", "Legendary", "Celestial"];
+export const UNIQUE_TIERS = ["Wayfarer", "Veteran", "Heroic", "Legendary", "Celestial", "Empyrean"];
+
+/** The first endgame tier: the portal sells its uniques and those above, and the shadow gear sets are of this one. */
+export const ENDGAME_TIER = 5;
 
 /** What to list: one tier's uniques or, at 0, every tier's, for a class ("" for any), and a search. */
 export interface UniquePick { tier: number; className: string; search: string }
@@ -44,11 +47,11 @@ export function findUniques(data: UniqueData, db: Database, pick: UniquePick): U
   }).sort((a, b) => b.tier - a.tier || a.item.name.localeCompare(b.item.name));
 }
 
-/** The price of an item the portal sells, or undefined: a Celestial unique that isn't exclusive, or a shadow gear set
+/** The price of an item the portal sells, or undefined: an endgame unique that isn't exclusive, or a shadow gear set
  * piece (F_WebUniqueBuy). */
 export const uniquePrice = (data: UniqueData, id: number | null) => {
   const unique = data.uniques.find((entry) => entry.id === id);
-  if (unique) return unique.tier === UNIQUE_TIERS.length ? unique.price : undefined;
+  if (unique) return unique.tier >= ENDGAME_TIER ? unique.price : undefined;
   return data.shadowSets.find((set) => set.items.includes(id ?? 0))?.price;
 };
 

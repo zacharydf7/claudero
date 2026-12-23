@@ -495,7 +495,9 @@ function nextStep(data: CraftingData, db: Database, stack: ItemStack): GearStep 
   const type = db.item.get(stack.itemId)?.type;
   if (type !== "Weapon" && type !== "Armor") return undefined;
   const original = originalOf(data, stack.itemId);
-  if (isEndgame(data, db, original)) return data.steps[Math.max(stack.step, 1)];
+  if (isEndgame(data, db, original)) {
+    return data.steps[Math.max(stack.step, itemTier(data, db, original, 0) === 6 ? 5 : 1)];
+  }
   if (isFixed(data, original) && !data.reforged.includes(original)) return undefined;
   return data.steps[stack.step];
 }

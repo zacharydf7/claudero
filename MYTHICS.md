@@ -20,8 +20,9 @@ two differ.
   it at +10 on a reborn invested character in each third-class band, with the best uniques in the other slots, and
   portal/test/calc.test.ts holds the average between 1.4 and 1.6 and every band between 1.25 and 2. The band's caps
   apply, so skill damage past the cap (340% in Emberfall) adds nothing, and effects that need a kill count on neither
-  side. Measure it again after changing a mythic, the uniques, the caps or the calculator, and when a band opens, since
-  mythics aren't re-forged.
+  side. Measure it again after changing a mythic, the uniques, the caps or the calculator, and when a band opens. Mythics
+  aren't re-forged, so one whose skill doesn't grow with the character's level by itself gains ATK with it instead, as
+  Tenfold Fury does.
 - **What it's made of:**
   - the skill's limit cut by about three-quarters: after-cast delay, cast time, cooldown or SP, whichever holds the
     build back;
@@ -52,7 +53,7 @@ two differ.
 A katar (ID 66001) with Attack 200, weapon level 4, level 90, for Assassin Cross, reborn Guillotine
 Cross and Shadow Cross. No drop source yet.
 
-- Soul Destroyer damage +40%.
+- Soul Destroyer damage +34%.
 - Soul Destroyer after-cast delay -0.75 seconds, 75% of its 1 second (bSkillDelay).
 - STR +20, INT +20.
 - **Reaping** (bSkillReap): a Soul Destroyer kill makes the next Soul Destroyer within 5 seconds cast instantly, with no
@@ -62,8 +63,9 @@ Cross and Shadow Cross. No drop source yet.
 - **Unbroken Will** (bBreakerWill): Soul Destroyer always rolls the weapon's highest Attack, and STR and INT raise its
   damage five times as much.
 
-Against the best unique Guillotine Cross build it deals 1.25 times the damage a second in Emberfall, 1.53 in Glassfall and
-1.64 in Tidefall, Soul Echo included and Enchant Deadly Poison up on both. Reaping adds more while it kills.
+Against the best unique Guillotine Cross build it deals 1.26 times the damage a second in Emberfall, 1.68 in Glassfall,
+1.83 in Tidefall, 1.64 in Soulfall and 1.49 in Skyfall, Soul Echo included and Enchant Deadly Poison up on both. Reaping
+adds more while it kills.
 
 ## Tenfold Fury (Champion, Throw Spirit Sphere)
 
@@ -75,6 +77,7 @@ one sphere a throw however many the Champion holds. Its signatures answer those 
 Champion's own buff, rather than borrowing Last Rite's kill chain and echo.
 
 - Throw Spirit Sphere damage +140%.
+- ATK +6 for each level past 130, since the skill's own damage doesn't grow with the character's level.
 - STR +20, DEX +20.
 - **Unbound Spirit** (bUnboundSpirit): Throw Spirit Sphere has no cast time. This is its limiter cut: only its 1-second
   cooldown is left.
@@ -84,6 +87,7 @@ Champion's own buff, rather than borrowing Last Rite's kill chain and echo.
 - **Fist of Fury** (bFistOfFury): while Fury is active, every Throw Spirit Sphere hit is a critical hit: it never
   misses, rolls the weapon's highest Attack and deals 40% more damage, and the target's LUK can't lower the chance.
 
-Against the best unique Sura build, which uses Dragon Combo, it deals 1.78 times the damage a second in Emberfall, 1.44 in
-Glassfall and 1.30 in Tidefall, with Fury up. A throw of 10 spheres comes every 1.5 seconds: its half-second delay, then
-Zen's 1-second cast, which no DEX shortens. Spheres and SP stay the Champion's to manage.
+Against the best unique Sura build, which uses Dragon Combo, it deals 1.85 times the damage a second in Emberfall, 1.56
+in Glassfall, 1.41 in Tidefall, 1.59 in Soulfall and 1.49 in Skyfall, with Fury up. A throw of 10 spheres comes every
+1.5 seconds: its half-second delay, then Zen's 1-second cast, which no DEX shortens. Spheres and SP stay the Champion's
+to manage.

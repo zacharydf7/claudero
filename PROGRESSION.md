@@ -167,7 +167,9 @@ contradicts it, and then the decision rules pick the change.
   class's top three skills in the phase 1 calculator, so 39 in all (the 14 rebuilt ones among them). They drop where
   each class's endgame starts and re-forge into later bands. Wave 2 covers Kagerou and Oboro (who share three),
   Rebellion, Star Emperor and Soul Reaper, and wave 3 the Super Novice and the Summoner. The fourth classes get theirs
-  with the first band they can enter, since they start at level 200. Every one changes how its skill plays (goal 3).
+  with the first band they can enter, since they start at level 200. Tier 6 (Empyrean, from level 170) starts with one
+  for each third and expanded class, mostly for a skill its Tier 5 ones don't support. Every one changes how its skill
+  plays (goal 3).
 - **A unique tied to particular skills fits only the jobs that have them** (#204): those it strengthens or reacts to when
   the wearer uses them, or if its script names none, the ones it was made for. A job qualifies if the skill tree gives
   it, or a class it advanced from, at least one of those skills; Plagiarism and Reproduce don't count. If only reborn

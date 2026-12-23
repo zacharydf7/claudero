@@ -24092,6 +24092,14 @@ Body:
     Drops:
       - Item: Lily_Ice
         Rate: 3000
+      - Item: Hundredfold_Lance
+        Rate: 5
+      - Item: Bulwark_Cannon
+        Rate: 5
+      - Item: Crimson_Orrery
+        Rate: 5
+      - Item: Whirlwind_Cleaver
+        Rate: 5
       - Item: Hoarhorn_Card
         Rate: 1
         StealProtected: true
@@ -24167,6 +24175,12 @@ Body:
         Rate: 3000
       - Item: Everfrost_Splinter
         Rate: 300
+      - Item: Hundred_Fist_Wraps
+        Rate: 5
+      - Item: Puffball_Satchel
+        Rate: 5
+      - Item: Returning_Barrels
+        Rate: 5
       - Item: Avalanche_Ape_Card
         Rate: 1
         StealProtected: true
@@ -24212,6 +24226,8 @@ Body:
         Rate: 1500
       - Item: Oridecon
         Rate: 1000
+      - Item: The_Guests_Shoulder
+        Rate: 150
       - Item: The_Coldest_Guest_Card
         Rate: 1
         StealProtected: true
@@ -24322,6 +24338,12 @@ Body:
     Drops:
       - Item: Bronze_Nail
         Rate: 3000
+      - Item: Riposte_Katar
+        Rate: 5
+      - Item: Gossamer_Hook
+        Rate: 5
+      - Item: Jack_of_All_Charm
+        Rate: 5
       - Item: Keyhole_Sentry_Card
         Rate: 1
         StealProtected: true
@@ -24394,6 +24416,14 @@ Body:
     Drops:
       - Item: Bronze_Nail
         Rate: 3000
+      - Item: Crossed_Moons
+        Rate: 5
+      - Item: Scattered_Petals
+        Rate: 5
+      - Item: Rainfall_Mandolin
+        Rate: 5
+      - Item: Hailstorm_Ribbon
+        Rate: 5
       - Item: Halberd_Reeve_Card
         Rate: 1
         StealProtected: true
@@ -24439,6 +24469,8 @@ Body:
         Rate: 1500
       - Item: Oridecon
         Rate: 1000
+      - Item: Borrowed_Aegis
+        Rate: 150
       - Item: The_Armsbearer_Card
         Rate: 1
         StealProtected: true
@@ -24547,6 +24579,12 @@ Body:
     Drops:
       - Item: Star_Ash
         Rate: 3000
+      - Item: Skysplitter_Codex
+        Rate: 5
+      - Item: Ninefold_Rosary
+        Rate: 5
+      - Item: Falling_Feather_Quiver
+        Rate: 5
       - Item: Runewheel_Card
         Rate: 1
         StealProtected: true
@@ -24619,6 +24657,12 @@ Body:
     Drops:
       - Item: Torn_Order
         Rate: 3000
+      - Item: Supernova_Almanac
+        Rate: 5
+      - Item: Lantern_of_the_Unsent
+        Rate: 5
+      - Item: Comet_Tail_Collar
+        Rate: 5
       - Item: Oathfang_Card
         Rate: 1
         StealProtected: true
@@ -24662,6 +24706,8 @@ Body:
         Rate: 1500
       - Item: Oridecon
         Rate: 1000
+      - Item: The_Empty_Crown
+        Rate: 150
       - Item: The_Seat_Taker_Card
         Rate: 1
         StealProtected: true

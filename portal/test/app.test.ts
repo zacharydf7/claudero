@@ -67,6 +67,8 @@ const DATABASE = indexDatabase({
     // A Celestial unique and a piece whose bonuses fuse into it.
     { id: 61503, name: "Shade's Mantle", type: "Armor", level: 105, weight: 1, locations: ["Garment"],
       description: ["^178C8CTier 5 Celestial Unique^000000", "Feint Bomb leaves a second image"] },
+    { id: 61587, name: "Hundredfold Lance", type: "Weapon", sub: "2hSpear", level: 170, weight: 1,
+      locations: ["Both_Hand"], description: ["^C2386BTier 6 Empyrean Unique^000000"] },
     { id: 62047, name: "Warcry Shadow Armor", type: "Shadowgear", level: 125, weight: 0, locations: ["Shadow_Armor"],
       description: ["^178C8CTier 5 Celestial Set Item^000000", "ATK +1% for each refine level"] },
     { id: 22000, name: "Temporal Str Boots", type: "Armor", level: 99, weight: 60, locations: ["Shoes"], description: [] },
@@ -202,9 +204,10 @@ const PARAGON: ParagonData = {
     { text: "ATK +%d%", step: 1, max: 2 }],
 };
 
-const UNIQUES: UniqueData = { classes: ["Shadow Chaser", "Genetic"], uniques: [
+const UNIQUES: UniqueData = { classes: ["Rune Knight", "Shadow Chaser", "Genetic"], uniques: [
   { id: 61010, tier: 1, skills: ["Mace Mastery"], classes: [], price: 100 },
   { id: 61503, tier: 5, skills: ["Feint Bomb"], classes: ["Shadow Chaser"], price: 525 },
+  { id: 61587, tier: 6, skills: ["Hundred Spear"], classes: ["Rune Knight"], price: 600 },
 ], shadowSets: [{ name: "Warcry Shadows", items: [62047, 62048], price: 200 }] };
 
 let nextCharId = 150000;
@@ -1434,7 +1437,9 @@ test("uniques_ShouldListCelestialOnesFirstAndNarrowBySearchTierAndClass_WhenSign
     .matchAll(/<a href="\/database\/items\/(\d+)"/g)].map((link) => Number(link[1]));
   // Then the shadow gear, leaving out a piece the item database doesn't have.
   assert.deepEqual(await listed(""), [61503, 62047]);
-  assert.deepEqual(await listed("?tier=0"), [61503, 61010, 62047]);
+  assert.deepEqual(await listed("?tier=0"), [61587, 61503, 61010, 62047]);
+  assert.deepEqual(await listed("?tier=6"), [61587]);
+  assert.deepEqual(await listed("?tier=0&class=Rune+Knight"), [61587]);
   assert.deepEqual(await listed("?tier=1"), [61010]);
   assert.deepEqual(await listed("?tier=0&class=Genetic"), []);
   assert.deepEqual(await listed("?tier=0&q=mace"), [61010]);
@@ -1456,7 +1461,8 @@ test("uniques_ShouldAskWhoGetsItAndSendThePurchase_WhenTheAccountHasTheMarks", a
   assert.match(await (await get("/uniques/buy?item=61503", cookie)).text(), /You need 25 more Marks/);
   store.marks.set(2000000, 525);
   assert.match(await (await get("/uniques/buy?item=61503", cookie)).text(), /name="price" value="525"/);
-  // Only Celestial uniques are sold here, at the price shown.
+  assert.match(await (await get("/uniques?tier=6", cookie)).text(), /<a href="\/uniques\/buy\?item=61587">Buy<\/a>/);
+  // Only Celestial and Empyrean uniques are sold here, at the price shown.
   assert.equal((await get("/uniques/buy?item=61010", cookie)).headers.get("location"), "/uniques");
   const fields = { char: "150000", item: "61503", price: "525" };
   for (const wrong of [{ price: "1" }, { item: "61010", price: "100" }, { char: "150001" }]) {

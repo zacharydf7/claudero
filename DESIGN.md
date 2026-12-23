@@ -71,29 +71,31 @@ and exciting to see.
   lines, and far rarer than a Tier 4 unique. MYTHICS.md has their standards and each mythic. Last Rite and Tenfold
   Fury are in the game but drop nowhere yet: mythics get drop sources together once several are ready.
 - Uniques and set pieces come in tiers by the lowest monster level they drop from: Tier 1 (Wayfarer) below 30, Tier 2
-  (Veteran) from 30, Tier 3 (Heroic) from 45, Tier 4 (Legendary) from 60 and Tier 5 (Celestial) from 100. Each tier's
-  lowest level is also the minimum level requirement of its items. Tier 5 uniques have no rolls: they have fixed
-  lines, an effect with a stronger step at +15, and fusion slots (PROGRESSION.md, phase 4). Each tier also sets floors for base stats (deploy/uniques/build.py): a
-  weapon's level is at least its tier, its attack is at least a set amount for its type, mostly about the median of
-  official weapons of that type at that level, and an armor piece's defense (accessories aside) is at least a set amount
-  for its slot. No floor is below the same floor of the tier under it, and no unique or set piece has less base attack
-  or defense than one of its type in a lower tier: the floors rise to the strongest of them. From Tier 2, a unique's
-  own bonuses (its script less what its base item gives, the midpoints of its rolls and any aura, scored as Power scores
-  them) also have a floor for its slot and tier, 10% over the tier below's median: one under it gets a tier bonus that
-  makes up the rest, ATK% on weapons (MATK% on staves and magic weapons), Max HP% on armor and all stats on accessories.
-  One with more than twice the next tier's floor (its own floor at Tier 5) belongs a tier up, and
-  deploy/test_uniques.py flags it. Set pieces have
-  no bonus floor: their strength is the set. A kill rolls once for each tier its monster's level allows, from about one
-  Tier 1 unique in 10,000 kills to one Tier 4 in 100,000 and one Tier 5 in 50,000. Elites have far better odds at every tier, mini-bosses from
-  Tier 2 (1.5% at Tier 2 down to 0.25% at Tier 4, and 0.5% at Tier 5) and MVPs from Tier 3 (4%, 1.5% and 2%). A field boss drops its own
-  unique 1.5 to 2.5% of the time and an act MVP 4% (#155); Venture bosses 3%, since their runs turned out to take
-  minutes (#195). Map Stars chests can hold uniques and set pieces too. Set pieces get a separate roll at the same
-  chance. More uniques in a tier share its drops rather than adding to them.
-  A tier's chance doubles after twice its expected kills without a unique, and one drops for sure at three times. At
-  least 60% of drops are ones the finder's job can wear, and the tier shows in the description and in the announcement,
-  which only the finder sees. Uniques that drop only from their own monsters also come with their bonuses rolled and are
-  announced the same way, though not when they drop from quest waves. Finding one doesn't reset the bad-luck count. All
-  of a player's Item Find raises their chance, not only what they wear.
+  (Veteran) from 30, Tier 3 (Heroic) from 45, Tier 4 (Legendary) from 60, Tier 5 (Celestial) from 100 and Tier 6
+  (Empyrean) from 170. Each tier's lowest level is also the minimum level requirement of its items. Uniques of Tiers 5
+  and 6 have no rolls: they have fixed lines, an effect with a stronger step at +15, and fusion slots (PROGRESSION.md,
+  phase 4). A Tier 6 one's lines, base stats and floors are 10% over those of a Tier 5 one re-forged to Skyfall, so the
+  next step that re-forges it is the one after. Each tier also sets floors for base stats (deploy/uniques/build.py): a
+  weapon's level is at least its tier, up to 5, its attack is at least a set amount for its type, mostly about the
+  median of official weapons of that type at that level, and an armor piece's defense (accessories aside) is at least a
+  set amount for its slot. No floor is below the same floor of the tier under it, and no unique or set piece has less
+  base attack or defense than one of its type in a lower tier: the floors rise to the strongest of them. From Tier 2, a
+  unique's own bonuses (its script less what its base item gives, the midpoints of its rolls and any aura, scored as
+  Power scores them) also have a floor for its slot and tier, 10% over the tier below's median: one under it gets a tier
+  bonus that makes up the rest, ATK% on weapons (MATK% on staves and magic weapons), Max HP% on armor and all stats on
+  accessories. One with more than twice the next tier's floor (its own floor at Tier 6) belongs a tier up, and
+  deploy/test_uniques.py flags it. Set pieces have no bonus floor: their strength is the set. A kill rolls once for each
+  tier its monster's level allows, from about one Tier 1 unique in 10,000 kills to one Tier 4 in 100,000 and one Tier 5
+  or one Tier 6 in 50,000. Elites have far better odds at every tier, mini-bosses from Tier 2 (1.5% at Tier 2 down to
+  0.25% at Tier 4, and 0.5% at Tiers 5 and 6) and MVPs from Tier 3 (4%, 1.5%, then 2% at Tiers 5 and 6). A field boss
+  drops its own unique 1.5 to 2.5% of the time and an act MVP 4% (#155); Venture bosses 3%, since their runs turned out
+  to take minutes (#195). Map Stars chests can hold uniques and set pieces too. Set pieces get a separate roll at the
+  same chance. More uniques in a tier share its drops rather than adding to them. A tier's chance doubles after twice
+  its expected kills without a unique, and one drops for sure at three times. At least 60% of drops are ones the
+  finder's job can wear, and the tier shows in the description and in the announcement, which only the finder sees.
+  Uniques that drop only from their own monsters also come with their bonuses rolled and are announced the same way,
+  though not when they drop from quest waves. Finding one doesn't reset the bad-luck count. All of a player's Item Find
+  raises their chance, not only what they wear.
 - Rare drops should be noticeable when they happen, through server announcements, effects or colored names.
 - Most loot can drop from almost any monster, at different rates. Beyond its own drop list, each monster rolls on
   shared pools chosen by its level, so higher-tier pools are gated by monster level and the rarest chase items can
@@ -170,7 +172,7 @@ Marks give players agency over rare finds: a lucky shard can be traded toward so
 - Marks are the Cash Shop's currency, shared by an account's characters. The Artisan in each camp pays them for crafting
   shards, one way, by rarity.
 - They're the pity system, so they come as a steady stream: about 17 to 21 an hour in every band, against a dearest
-  unique of 225 to 525. portal/src/calc/marks.ts adds up what hunting pays, paceReport.ts writes the result for the
+  unique of 225 to 600. portal/src/calc/marks.ts adds up what hunting pays, paceReport.ts writes the result for the
   Crafting page's Marks tab, and calc.test.ts checks it against PROGRESSION.md's rule. The weekly kill bounties name
   monsters near the character's level, so they pay a band's players about the same each week.
 - The Cash Shop sells uniques, set items and shards for Marks, and doubles as a catalog of the custom items. It also
@@ -282,8 +284,8 @@ Gear grows with the player instead of being replaced in each third-class band (P
 - It costs the band's own Tempering Stones, the ones refining past +10 uses, and half once the account has taken gear
   for the same kind of slot that far. There's no zeny cost and no chance to fail.
 - Any act's gear goes straight to the first step, so nothing has to be re-forged for bands the player has passed.
-  Celestial uniques start at the first step. Act uniques re-forge only where their skill is among a third class's top
-  three, which is three of them (deploy/uniques/spec.py).
+  Celestial uniques start at the first step, and Empyrean ones at Skyfall's. Act uniques re-forge only where their skill
+  is among a third class's top three, which is three of them (deploy/uniques/spec.py).
 
 ## Cards
 
@@ -893,6 +895,8 @@ to the next, so a new player always knows where to go and never has to look up a
 - Their bosses: The Coldest Guest is a tug of war, a step back for each 6% of its HP and a step forward every 20 seconds.
   The Armsbearer takes on the rules of the halls whose shutters are up. The Seat-Taker comes when somebody sits in the
   empty chair and gives orders of its own, half of them false from half HP on.
+- Hoarhorns, Avalanche Apes, Keyhole Sentries, Halberd Reeves, Runewheels and Oathfangs, the scarcest monsters of the
+  last three maps, carry the twenty Empyrean class uniques (deploy/uniques/spec.py).
 - An Empty Chair (95009 on) is Skyfall's story quest, six parts over its five maps: who cut Skyreach loose, and whose
   voice gives the orders in the Allfather's Vault. Its second part is a choice of sides, kept in A5Side, and that side
   comes to the last fight. Afterward the giants take a stone off re-forging into Skyfall for the account, and the wardens

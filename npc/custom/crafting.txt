@@ -542,7 +542,7 @@ function	script	F_MovedBonus	{
 function	script	F_LockPrice	{
 	setarray .@lockprice, 0, 5000, 20000, 60000, 150000, 300000, 500000;	// by item tier
 	// Doubling stops after 10 locks, which keeps the price (at most about 500 million) within a script integer.
-	return .@lockprice[callfunc("F_ItemTier", getarg(0), getarg(2, 0))] * (1 << min(getarg(1), 10));
+	return .@lockprice[callfunc("F_ItemTier", getarg(0), getarg(2, 0))] * (1 << min(getarg(1) + 0, 10));
 }
 
 // callfunc("F_CatalystGroup", <catalyst>, <second>): the bonus group (F_GroupPick) of the Artificer's catalyst
@@ -1137,8 +1137,8 @@ OnTalk:
 	mes "[Artisan]";
 	mes "I can take one bonus out of a rolled piece in your bag and put it into gear you're wearing that goes in the same "
 		+ "slot. The piece it comes from is melted down.";
-	mes "Your gear gives up one of its own bonuses for it, and holds one moved bonus at a time. A Celestial unique rolls "
-		+ "none, so it has room for one, and for a second at +20.";
+	mes "Your gear gives up one of its own bonuses for it, and holds one moved bonus at a time. A unique of Tier 5 or "
+		+ "higher rolls none, so it has room for one, and for a second at +20.";
 	next;
 	// .@listed counts the entries: EQI_ACC_L is 0, and an element set to 0 isn't stored.
 	.@worn = callfunc("F_WornParts", .@parts, 2);
@@ -1151,8 +1151,8 @@ OnTalk:
 	}
 	if (!.@listed) {
 		mes "[Artisan]";
-		mes "You aren't wearing anything that can take one. It has to be a Celestial unique, or other gear with at least 1 "
-			+ "random bonus. Corrupted gear, set items, mythics and uniques from the acts can't take one.";
+		mes "You aren't wearing anything that can take one. It has to be a unique of Tier 5 or higher, or other gear "
+			+ "with at least 1 random bonus. Corrupted gear, set items, mythics and uniques from the acts can't take one.";
 		close;
 	}
 	.@pick = select(.@menu$ + "Never mind") - 1;
@@ -1326,17 +1326,16 @@ function	script	F_StepName	{
 }
 
 // callfunc("F_NextStep", <item>, <step>): the gear step an item at <step> goes to when it's re-forged, or 0 when it's at
-// the last one or can't be re-forged.
+// the last one or can't be re-forged. A Tier 5 unique starts as Emberfall gear and a Tier 6 one as Skyfall gear.
 function	script	F_NextStep	{
 	.@id = originalitem(getarg(0));
 	.@type = getiteminfo(.@id, ITEMINFO_TYPE);
 	if (.@type != IT_WEAPON && .@type != IT_ARMOR)
 		return 0;
 	.@next = getarg(1) + 1;
-	if (callfunc("F_IsEndgame", .@id)) {
-		if (.@next == 1)
-			.@next = 2;
-	} else if (callfunc("F_FixedPower", .@id)) {
+	if (callfunc("F_IsEndgame", .@id))
+		.@next = max(.@next, callfunc("F_ItemTier", .@id) == 6 ? 6 : 2);
+	else if (callfunc("F_FixedPower", .@id)) {
 		.@uniques = getarraysize(getvariableofnpc(.Reforge, "Uniques"));
 		copyarray .@unique, getvariableofnpc(.Reforge, "Uniques"), .@uniques;
 		if (inarray(.@unique, .@id) < 0)
@@ -1403,7 +1402,7 @@ function	script	F_ReforgeRefusal	{
 	.@step = getenchantgrade(.@slot);
 	.@next = callfunc("F_NextStep", .@item, .@step);
 	if (!.@next) {
-		if (.@step)
+		if (.@step || callfunc("F_IsEndgame", .@item))
 			return "Your " + getitemname(.@item) + " is as far along as I can take it.";
 		return "I can't re-forge your " + getitemname(.@item) + ".";
 	}
@@ -1479,7 +1478,7 @@ OnTalk:
 	if (!.@listed) {
 		mes "[Artisan]";
 		mes "You aren't wearing anything I can take further. I re-forge weapons, armor and accessories with rolled bonuses, "
-			+ "and Celestial uniques.";
+			+ "and Tier 5 uniques.";
 		close;
 	}
 	.@pick = select(.@menu$ + "Never mind") - 1;

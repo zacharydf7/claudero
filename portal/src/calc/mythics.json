@@ -3,32 +3,52 @@
   {
    "item": 66001,
    "band": "emberfall",
-   "ratio": 1.25
+   "ratio": 1.26
   },
   {
    "item": 66002,
    "band": "emberfall",
-   "ratio": 1.78
+   "ratio": 1.85
   },
   {
    "item": 66001,
    "band": "glassfall",
-   "ratio": 1.53
+   "ratio": 1.68
   },
   {
    "item": 66002,
    "band": "glassfall",
-   "ratio": 1.44
+   "ratio": 1.56
   },
   {
    "item": 66001,
    "band": "tidefall",
-   "ratio": 1.65
+   "ratio": 1.83
   },
   {
    "item": 66002,
    "band": "tidefall",
-   "ratio": 1.26
+   "ratio": 1.41
+  },
+  {
+   "item": 66001,
+   "band": "soulfall",
+   "ratio": 1.64
+  },
+  {
+   "item": 66002,
+   "band": "soulfall",
+   "ratio": 1.59
+  },
+  {
+   "item": 66001,
+   "band": "skyfall",
+   "ratio": 1.49
+  },
+  {
+   "item": 66002,
+   "band": "skyfall",
+   "ratio": 1.49
   }
  ],
  "items": {
@@ -43,7 +63,7 @@
    "equipLevel": 90,
    "weight": 1500,
    "range": 1,
-   "script": "bonus2 bSkillAtk,\"ASC_BREAKER\",40;\nbonus2 bSkillDelay,\"ASC_BREAKER\",-750;\nbonus bStr,20;\nbonus bInt,20;\nbonus2 bSkillReap,\"ASC_BREAKER\",5000;\nbonus2 bSkillEcho,\"ASC_BREAKER\",50;\nbonus bBreakerWill,1;",
+   "script": "bonus2 bSkillAtk,\"ASC_BREAKER\",34;\nbonus2 bSkillDelay,\"ASC_BREAKER\",-750;\nbonus bStr,20;\nbonus bInt,20;\nbonus2 bSkillReap,\"ASC_BREAKER\",5000;\nbonus2 bSkillEcho,\"ASC_BREAKER\",50;\nbonus bBreakerWill,1;",
    "locations": [
     "Both_Hand"
    ],
@@ -62,7 +82,7 @@
    "equipLevel": 90,
    "weight": 500,
    "range": 1,
-   "script": "bonus2 bSkillAtk,\"MO_FINGEROFFENSIVE\",140;\nbonus bStr,20;\nbonus bDex,20;\nbonus bUnboundSpirit,1;\nbonus bHundredBeads,1;\nbonus bFistOfFury,1;",
+   "script": "bonus2 bSkillAtk,\"MO_FINGEROFFENSIVE\",140;\nbonus bAtk,6*max(0,BaseLevel-130);\nbonus bStr,20;\nbonus bDex,20;\nbonus bUnboundSpirit,1;\nbonus bHundredBeads,1;\nbonus bFistOfFury,1;",
    "locations": [
     "Right_Hand"
    ],

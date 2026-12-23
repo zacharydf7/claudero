@@ -114,7 +114,7 @@ up.
 
 The sixth step down from where it starts is the water, and that's the end of it, whatever HP it has left. At the top it
 warms itself, 5% of its HP each time. After the third time it stays there, and you have to beat it the plain way. It
-throws ice in a marked line, and breathes on everybody close to it.
+throws ice in a marked line, and breathes on everybody close to it. It can drop The Guest's Shoulder.
 
 ## Allfather's Vault, Floor 1
 
@@ -158,7 +158,8 @@ the Cloak.
 
 The **levers** by the doors let down a shutter, and he can't take a relic from behind one. But if there's nothing left
 to take, he hits 30% harder each time instead. Close the halls you can't live with and leave him the rest. When he takes
-the Cloak he fades, then comes up beside somebody with his sword raised. He takes double damage until it falls.
+the Cloak he fades, then comes up beside somebody with his sword raised. He takes double damage until it falls. He can
+drop the Borrowed Aegis.
 
 ## Allfather's Vault, Floor 2
 
@@ -191,7 +192,7 @@ gives orders too, and looks a moment later:
 Get it wrong and you lose 25% of your Max HP. If anybody gets it right, it takes 20% more damage for 4 seconds. **From
 half HP on, listen to who's talking.** "The Allfather says" is a real order. Anything else isn't, and following it is
 the mistake. At half HP the army you sided with comes up the stairs: the giants take your next mistake for you, and the
-wardens pin it down for 10 seconds, in which it takes 30% more damage.
+wardens pin it down for 10 seconds, in which it takes 30% more damage. It can drop The Empty Crown.
 
 ## Quests
 

@@ -246,6 +246,28 @@ Body:
         Price: 525
       - Item: Crowcall_Foxtail
         Price: 525
+      - Item: Hundredfold_Lance
+        Price: 600
+      - Item: Skysplitter_Codex
+        Price: 600
+      - Item: Rainfall_Mandolin
+        Price: 600
+      - Item: Hailstorm_Ribbon
+        Price: 600
+      - Item: Hundred_Fist_Wraps
+        Price: 600
+      - Item: Whirlwind_Cleaver
+        Price: 600
+      - Item: Riposte_Katar
+        Price: 600
+      - Item: Gossamer_Hook
+        Price: 600
+      - Item: Scattered_Petals
+        Price: 600
+      - Item: Returning_Barrels
+        Price: 600
+      - Item: Supernova_Almanac
+        Price: 600
   # Armor (uniques)
   - Tab: Hot
     Items:
@@ -435,6 +457,8 @@ Body:
         Price: 525
       - Item: Ascendants_Laurel
         Price: 525
+      - Item: Bulwark_Cannon
+        Price: 600
   # Accessories (uniques)
   - Tab: Limited
     Items:
@@ -544,6 +568,22 @@ Body:
         Price: 525
       - Item: Clawkeepers_Bell
         Price: 525
+      - Item: Crimson_Orrery
+        Price: 600
+      - Item: Falling_Feather_Quiver
+        Price: 600
+      - Item: Ninefold_Rosary
+        Price: 600
+      - Item: Puffball_Satchel
+        Price: 600
+      - Item: Crossed_Moons
+        Price: 600
+      - Item: Lantern_of_the_Unsent
+        Price: 600
+      - Item: Jack_of_All_Charm
+        Price: 600
+      - Item: Comet_Tail_Collar
+        Price: 600
   # Set items
   - Tab: Rental
     Items:
