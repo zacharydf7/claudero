@@ -428,7 +428,7 @@ function repairCard(character: AccountCharacter, database: Database, broken: Ite
 }
 
 /** The character's Restock list, with forms to change it, how many of each item `storage` holds (the stacks Restock
- * can take from), and what Restock buys from the Tool Dealer and Alchemy Supplier when storage lacks it
+ * can take from), and what Restock buys from the shops and the Armory when storage lacks it
  * (`purchases`, null while that's off). */
 function restockCard(character: AccountCharacter, database: Database, list: RestockEntry[], inventory: ItemStack[],
   storage: ItemStack[], purchases: RestockPurchase[] | null) {
@@ -470,7 +470,7 @@ function restockCard(character: AccountCharacter, database: Database, list: Rest
     <form method="post" action="${action}" class="checks">
       <input type="hidden" name="do" value="buy">
       <label><input type="checkbox" name="buy" value="1"${purchases ? raw(" checked") : ""}> Buy what storage lacks from
-        the Tool Dealer and Alchemy Supplier</label>
+        the shops</label>
       ${buyingText(purchases)}
       <button type="submit">Save</button>
     </form>
@@ -525,21 +525,25 @@ function lootKeepCard(character: AccountCharacter, database: Database, { list, w
 /** What Restock's buying from the shops does: what it buys (`purchases`), or null while it's off. */
 function buyingText(purchases: RestockPurchase[] | null) {
   if (!purchases) {
-    return html`<p class="muted">With this on, Restock buys what your lockers and storage lack, at the Tool Dealer's
-      and Alchemy Supplier's prices, with the zeny the character carries.</p>`;
+    return html`<p class="muted">With this on, Restock buys what your lockers and storage lack, from any NPC shop
+      that sells it or, for ammo you've unlocked, from the Armory. It spends the zeny the character carries.</p>`;
   }
   if (!purchases.length) {
-    return html`<p class="muted">Neither the Tool Dealer nor the Alchemy Supplier sells anything on this list.</p>`;
+    return html`<p class="muted">No shop sells anything on this list.</p>`;
   }
-  return html`<p class="muted">When your lockers and storage run short, Restock buys these from the Tool Dealer and
-    Alchemy Supplier:
-    ${purchases.map(({ item, price }, i) => html`${i ? ", " : ""}${item.name} (${count(price)} zeny each)`)}.</p>`;
+  const [ammo, supplies] = [purchases.filter((p) => p.armory), purchases.filter((p) => !p.armory)];
+  const names = (sold: RestockPurchase[]) => sold.map(({ item, price }, i) =>
+    html`${i ? ", " : ""}${item.name} (${count(price)} zeny each)`);
+  return html`<p class="muted">When your lockers and storage run short, Restock buys
+    ${supplies.length ? html`these from the shops: ${names(supplies)}.` : ""}
+    ${ammo.length ? html`${supplies.length ? "It also buys these" : "these"} from the Armory, if you've unlocked them
+      there: ${names(ammo)}. The higher your Marksman rank, the lower the price.` : ""}</p>`;
 }
 
 /**
  * A character's facts, the stat and skill changes sent to the game (`requests`), its stats, skills, equipment,
  * inventory, Restock list (`restock`, with the stacks in `storage` it can take from, and `restockBuys`, what it buys
- * from the Tool Dealer and Alchemy Supplier, null while that's off), loot filter keep list (`lootKeep`), materials
+ * from the shops, null while that's off), loot filter keep list (`lootKeep`), materials
  * crate (`crate`), Market stall (`market`, the card from marketCard) and cart, the refusal of a change just sent
  * (`error`), and the skills tab to show (`skillView`).
  */

@@ -1,6 +1,7 @@
 """Writes npc/custom/rift_maps.txt: the Memory Rifts' maps (deploy/maps.py's RIFTS), which the rift in each camp
-opens onto (npc/custom/rifts.txt). Each copy gets its original's official renewal spawns, line for line, and a warp
-back to its act's camp; a map renewal leaves without spawns (maps.py's CLASSIC) keeps pre-renewal's spawns and warps.
+opens onto (npc/custom/rifts.txt). Each copy gets its original's official renewal spawns, with its rare monsters and
+MVPs back as soon as the act maps' (quicken), and a warp back to its act's camp; a map renewal leaves without spawns
+(maps.py's CLASSIC) keeps pre-renewal's spawns and warps.
 Players arrive where an official warp from a neighboring map lands, and the exit stands where the official warp back
 to that map stands. A map with no such pair gets its exit a few cells from where players arrive.
 Official warps from one spot on a map to another, like the Labyrinth Forest's, are copied too, but not the script NPCs
@@ -21,6 +22,7 @@ import random
 import re
 import sys
 import zlib
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -51,6 +53,31 @@ SHORT = [("Thanatos Tower Upper Level - ", "Thanatos "), ("Thanatos Tower Lower 
          ("Rudus, Experiment Waste Disposal", "Rudus Waste Disposal"),
          ("Scaraba Hole - Nightmare Mode", "Scaraba Hole (Nightmare)"),
          ("Abyss Lakes Underground Cave", "Abyss Lakes Cave"), ("El Mes Gorge (Valley of Abyss)", "El Mes Gorge")]
+
+MINUTE = 60000
+RESPAWN = re.compile(r'^([^\t]*\t)(?:boss_)?monster(\t[^\t]*\t(\d+),\d+),(\d+)(?:,(\d+))?(.*)$')
+PLANTS = range(1078, 1086)  # the plants and mushrooms that only stand there, which leave no gravestone
+
+
+FEW = 3  # the most of one rare monster a map can have and still leave gravestones
+
+
+def quicken(line, mobs, few):
+    """The spawn line with its wait cut to what the act maps' bosses take (#238): 30 to 40 minutes for an MVP, and 15 to
+    20 for whatever else took over 15. A rare monster becomes a boss_monster, like the act maps' own, so that it leaves
+    a gravestone, which can summon it (npc/custom/tombs.txt), but only when it's in `few`: the IDs of the monsters the
+    map has no more than FEW of."""
+    match = RESPAWN.match(line)
+    if not match:
+        return line
+    head, tail, mob, delay, more, rest = match.groups()
+    mvp = mobs.get(int(mob), {}).get('MvpExp', 0) > 0
+    most, spread = (30, 10) if mvp else (15, 5)
+    rare = mvp or int(delay) >= bestiary.RARE_DELAY and int(mob) in few and int(mob) not in PLANTS
+    if int(delay) + int(more or 0) > (most + spread) * MINUTE:
+        delay = min(int(delay), most * MINUTE)
+        more = (most + spread) * MINUTE - delay
+    return f"{head}{'boss_' if rare else ''}monster{tail},{delay}{f',{more}' if more else ''}{rest}"
 
 
 def walkable(cells, xs, ys, x, y):
@@ -130,7 +157,11 @@ def main():
             inside = [w for w in warps if w[0] == source and w[5] == source]
             lines += [f'{name},{x},{y},0\twarp\t{name}_w{n}\t{sx},{sy},{name},{dx},{dy}'
                       for n, (_, x, y, sx, sy, _, dx, dy) in enumerate(inside)]
-            lines += [SPAWN_MAP.sub(lambda m: name + m[2], line) for line, _, _ in here]
+            counts = Counter()
+            for _, mob, n in here:
+                counts[mob] += n
+            few = {mob for mob, n in counts.items() if n <= FEW}
+            lines += [SPAWN_MAP.sub(lambda m: name + m[2], quicken(line, mobs, few)) for line, _, _ in here]
 
     # The arrays, one entry per map: each act's maps in rotation order, from $@RiftStart[<act>] on.
     # Each map's name in its rift's menu: the client's name, shortened, and the original's own name when two maps in
@@ -160,7 +191,8 @@ def main():
         order += mine
     head = ['//===== Memory Rift maps =====================================',
             '//= Written by deploy/rifts.py: the maps the Memory Rifts (rifts.txt) open onto, with their official',
-            "//= spawns and their exits. Don't edit it; rerun the script after changing RIFTS in deploy/maps.py.",
+            "//= spawns, rare ones sooner, and their exits. Don't edit it; rerun the script after changing RIFTS in",
+            '//= deploy/maps.py.',
             '//============================================================', '',
             '-\tscript\tRift Maps\t-1,{', '\tend;', '', 'OnInit:',
             '\t// Each act\'s maps start at $@RiftStart[<act>], in the order the weekly rotation works through them, and',

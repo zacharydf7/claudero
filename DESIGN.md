@@ -390,30 +390,30 @@ to the next, so a new player always knows where to go and never has to look up a
   equipped gear, favorites and the items on the character's Restock list, up to their amounts (#226). The Forager's
   Harness's courier, which runs in the field, also leaves chest keys, and supplies and Restock items no locker takes.
   Restock (@restock, or a camp Kafra) tops each Restock item back up to its amount from the lockers that take its kind,
-  then Kafra storage, and with the character's opt-in setting buys what's still short from the Tool Dealer's and the
-  Alchemy Supplier's stock at their prices. Players set the list in game from what they carry, or item by item on their
-  character's portal page (npc/custom/stash.txt).
-- The Market Square (#153; `market`, a clone of Mora, reached from each camp's Hall Porter or @market) has eight NPC
-  stalls whose shared stock of regular-monster gear, cards, materials, potions and ammo rerolls every 3 hours
-  (npc/custom/market.txt). Its Alchemy Supplier sells what alchemists and homunculus owners need, apart from the camps'
-  Tool Dealers: the herbs, priced so a brewed Yellow, White or Blue Potion costs about a third of the server's own
-  potion it outheals, the bottles, Medicine Bowls and creation guides Prepare Potion takes, Stems and Poison Spores for
-  Alcohol, the Geneticist's books and supplies, the Embryo, Stones of Sage and the food of every homunculus. Red,
-  Yellow, White and Blue Potions sell to NPCs for less than their ingredients cost there, so brewing them to sell makes
-  no zeny. Its Herb Pouch (1,500 zeny) gives each kill by its user's party an 8% chance of an herb for the monster's
-  level, for an hour. Its Catalyst Supplier sells what the classes' skills use up or need on hand that the official
-  towns' shops sell (cannonballs, Magic Gear Fuel and Mado Gear parts, Special Alloy Traps, paints, the ninja and
-  Rebellion catalysts and more), plus the elemental points, the Warlock's spell books, the fourth classes' catalysts and
-  the others nothing on our maps drops. Its Homunculus Researcher grows a Geneticist's evolved homunculus at level 99
-  into the Homunculus S they pick for 50,000 zeny, or a random one for free, as the official quest does. Players sell
-  their own items there through the Consignment Clerk (npc/custom/consign.txt): any class, up to 10 listings per
-  character, each on sale for 7 days for a fee of 2% of its price, whether the seller is online or not. Twelve stalls go
-  to the sellers with something on sale, first come first served, each taking on its seller's name, looks and chosen
-  sign; the clerk and the portal's Market page show every seller. A sale's zeny goes straight to the selling character
-  if it's online and otherwise waits at the clerk, as do listings that run out or are taken back. Prices can be lowered
-  and listings taken back at the clerk or on the character's portal page, but raising a price costs 2% of the raise and
-  happens only at the clerk. Equipped, favorite, broken, bound, rental and untradable items and pet eggs can't be
-  listed.
+  then Kafra storage, and with the character's opt-in setting buys what's still short from the server's own shops
+  ($@RestockShop$ in stash.txt) and, for the ammo the account has unlocked, the Armory (#239). Players set the list in
+  game from what they carry, or item by item on their character's portal page (npc/custom/stash.txt).
+- The Market Square (#153; `market`, a clone of Mora, reached from each camp's Hall Porter or @market) holds the shops
+  no camp has (npc/custom/market.txt). Its eight NPC stalls, which looked like players' shops and sold a changing stock
+  of monster drops, are gone (#240). Its Alchemy Supplier sells what alchemists and homunculus owners need, apart from
+  the camps' Tool Dealers: the herbs, priced so a brewed Yellow, White or Blue Potion costs about a third of the
+  server's own potion it outheals, the bottles, Medicine Bowls and creation guides Prepare Potion takes, Stems and
+  Poison Spores for Alcohol, the Geneticist's books and supplies, the Embryo, Stones of Sage and the food of every
+  homunculus. Red, Yellow, White and Blue Potions sell to NPCs for less than their ingredients cost there, so brewing
+  them to sell makes no zeny. Its Herb Pouch (1,500 zeny) gives each kill by its user's party an 8% chance of an herb
+  for the monster's level, for an hour. Its Catalyst Supplier sells what the classes' skills use up or need on hand that
+  the official towns' shops sell (cannonballs, Magic Gear Fuel and Mado Gear parts, Special Alloy Traps, paints, the
+  ninja and Rebellion catalysts and more), plus the elemental points, the Warlock's spell books, the fourth classes'
+  catalysts and the others nothing on our maps drops. Its Homunculus Researcher grows a Geneticist's evolved homunculus
+  at level 99 into the Homunculus S they pick for 50,000 zeny, or a random one for free, as the official quest does.
+  Players sell their own items there through the Consignment Clerk (npc/custom/consign.txt): any class, up to 10
+  listings per character, each on sale for 7 days for a fee of 2% of its price, whether the seller is online or not.
+  Twelve stalls go to the sellers with something on sale, first come first served, each taking on its seller's name,
+  looks and chosen sign; the clerk and the portal's Market page show every seller. A sale's zeny goes straight to the
+  selling character if it's online and otherwise waits at the clerk, as do listings that run out or are taken back.
+  Prices can be lowered and listings taken back at the clerk or on the character's portal page, but raising a price
+  costs 2% of the raise and happens only at the clerk. Equipped, favorite, broken, bound, rental and untradable items
+  and pet eggs can't be listed.
 - Act 1 takes a character from level 1 to about 30 in two or three hours. It starts in Hunter's Rest, a camp with
   the Kafra, Healer, Job Master, shops and the Artisan, who does every gear job, in small groups around its fire, and
   leads out through Greenwood Road, Spore Hollow, Wolfrun Hills and the Haunted Woods into the Moonlit Hollows.
@@ -566,13 +566,15 @@ to the next, so a new player always knows where to go and never has to look up a
 - Memory Rifts (npc/custom/rifts.txt): as the act maps get monsters of their own, the classic ones live on in the rifts.
   Each camp has one, opened by the camp's instance guide, leading onto copies of the official maps, a set for each act,
   kept apart from the rest of the world: 140 in Act 1, 81 in Act 2, 44 in Act 3, 19 in Act 4 and 7 in Act 5. Each copy
-  has its official spawns exactly, MVPs included, so the album's sets and the twelve common cards stay collectible. A
-  rift opens onto ten of its act's maps a week, a new ten every Monday, and works through them all (Act 5 has only
-  seven, so its rift opens onto every one); its menu gives each map's recommended power (from its monsters' stats, see
-  Power) and whether an MVP lives there. The Tidefall has a rift of its own (#205): ten maps that only renewal fills,
-  all of them open, which Vinehaven's guide opens for anyone who can enter the Tidefall. Skyfall has one too (#236):
-  eight maps at levels 161 to 184, opened by Skyreach's guide once Windscar Adrift is open. A later band's goes in
-  BAND_RIFTS (deploy/maps.py), and also needs an option in its camp's guide (F_GuideMenu) and a name in F_BestArea.
+  has its official spawns, MVPs included, so the album's sets and the twelve common cards stay collectible, but its rare
+  monsters come back about as soon as the act maps' (#238, quicken in deploy/rifts.py) and leave gravestones that call
+  them back for Shard Dust. A rift opens onto ten of its act's maps a week, a new ten every Monday, and works through
+  them all (Act 5 has only seven, so its rift opens onto every one); its menu gives each map's recommended power (from
+  its monsters' stats, see Power) and whether an MVP lives there. The Tidefall has a rift of its own (#205): ten maps
+  that only renewal fills, all of them open, which Vinehaven's guide opens for anyone who can enter the Tidefall.
+  Skyfall has one too (#236): eight maps at levels 161 to 184, opened by Skyreach's guide once Windscar Adrift is open.
+  A later band's goes in BAND_RIFTS (deploy/maps.py), and also needs an option in its camp's guide (F_GuideMenu) and a
+  name in F_BestArea.
 - The Haunted Woods is the act's darkest field: dim, blue-green light, fog and a haunting track of its own, with about
   230 spawns of ten regular monsters (#201), cloned from official ones and given new names, elements and behaviors. Lost
   Woodsmen, who beg for help, and Wisps, which slip away, are everywhere. The rest keep to places of their own: Ghost
@@ -582,7 +584,7 @@ to the next, so a new player always knows where to go and never has to look up a
   stand around the woodcutter's cabin for his quest. The other dead trees, the Grave Spores and the Forest Wraiths moved
   to the Hangman's Grove, and come back for the Witching Hour. Its spirits drop Ectoplasm for the Alchemy Lab, and each
   of its monsters has a card of its own. Two bosses haunt it (npc/custom/haunted_woods.txt), the Headless Horseman every
-  30 to 45 minutes and the Hollow King, an MVP, every 2 to 2.25 hours. The Horseman rides a loop through the woods, and
+  30 to 45 minutes and the Hollow King, an MVP, every 30 to 45 too. The Horseman rides a loop through the woods, and
   the King holds the clearing at its heart. At 60% HP the King blinds those near him and raises a Hanging Tree and three
   Wisps; under 25% he flickers around the clearing and calls the Horseman to his side. The Horseman drops the Horseman's
   Lantern, and the King the Hollow King's Crown, a card and Hollow Crown Shards. The woods' monsters also drop five
@@ -922,7 +924,7 @@ to the next, so a new player always knows where to go and never has to look up a
   storage and lockers count), the gravestone summons another one beside it, which drops like the natural one but leaves
   no gravestone; each player has one summon out at a time, or another 10 minutes after the last. The Hollow King, whose
   phases the Haunted Woods' script runs for one King at a time, can't be summoned, and a summoned Headless Horseman
-  doesn't ride the woods' loop. Acts 1 to 5 (but not the rifts), Emberfall and the Christmas maps have them, and their
+  doesn't ride the woods' loop. Acts 1 to 5, Emberfall, the rifts and the Christmas maps have them, and the acts'
   rare and boss respawns take half as long as they used to, except that a boss never comes back in under 5 minutes:
   below that it would drop like a normal monster (the Loot guide explains why), so the Embalmer, the Rotheart, the Ash
   Bishop and Rimefang stay at 5. A gravestone needs a boss_monster spawn line, so the rares there no longer roll as

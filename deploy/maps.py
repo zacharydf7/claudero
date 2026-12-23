@@ -187,7 +187,7 @@ CLONES = [
     ("xm_toy02", "xmas_dun02", "Toy Factory F2", None),
     # The Guild Hall (npc/custom/hall.txt): a War of Emperium castle, never used for sieges under this name.
     ("guild_hall", "prtg_cas05", "Guild Hall", None),
-    # The Market Square (npc/custom/market.txt): a small village whose stalls sell gear, cards and supplies (#153).
+    # The Market Square (npc/custom/market.txt): a small village of shops and players' stalls (#153).
     ("market", "mora", "Market Square", None),
     # The acts' repeatable instances (npc/custom/instances.txt): flooded caverns under the Rotwood Den, vaults under a
     # sphinx, a coral sea cave, the prison under Lanternhold's gallows, and a dragon's hoard cave. In all five, the

@@ -2477,7 +2477,7 @@ test("character_ShouldShowAndSendTheShopBuyingSetting_WhenGivenTheRestockCard", 
     /name="buy" value="1"> Buy what storage lacks[^]*With this on, Restock buys/);
   store.numbers.set(150000, new Map([["RestockBuy", 1]]));
   assert.match(await (await get("/characters/150000", cookie)).text(),
-    /name="buy" value="1" checked>[^]*Neither the Tool Dealer nor the Alchemy Supplier sells anything on this list\./);
+    /name="buy" value="1" checked>[^]*No shop sells anything on this list\./);
   const off = await post("/characters/150000/restock", { do: "buy" }, cookie);
   assert.equal(off.headers.get("location"), "/characters/150000#requests");
   await post("/characters/150000/restock", { do: "buy", buy: "1" }, cookie);

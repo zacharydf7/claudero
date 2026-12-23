@@ -62,9 +62,9 @@ Every command the server adds for players, in one place. Type them in the chat b
   its kind. Other gear goes to the Gear Locker and the rest to your Kafra storage. Mark an item as a favorite to keep it
   in your bag.
 - `@restock`: in a town or camp, refills the items on your Restock list, first from your lockers that take them, then
-  from your Kafra storage. With buying on, it then buys whatever you're still missing from the Tool Dealer's stock or
-  the Alchemy Supplier's in the Market Square, at their prices. Set up the list and turn buying on at a camp Kafra or
-  on your character's page.
+  from your Kafra storage. With buying on, it then buys whatever you're still missing, from any NPC shop that sells it
+  or, for ammo you've unlocked, from the Armory. Set up the list and turn buying on at a camp Kafra or on your
+  character's page.
 - `@storagesort`: picks the order your storage opens in: by kind and then A to Z, A to Z only, or by item number. It
   applies to the whole account.
 - `@refined`: your worn gear's bonuses at their refined values, which the item descriptions don't show.

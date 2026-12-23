@@ -20,6 +20,39 @@ function	script	F_MarkRank	{
 	return .@r;
 }
 
+// F_AmmoLicensed(<ammo index>, <rank>): 1 when the attached account, at that rank, may buy that ammo of the Armory's.
+function	script	F_AmmoLicensed	{
+	if (getarg(1) < getvariableofnpc(.Rank[getarg(0)], "Armory"))
+		return 0;
+	.@trial = getvariableofnpc(.Trial[getarg(0)], "Armory");
+	if (.@trial < 0)
+		return 1;
+	return (#MarkTrials & (1 << .@trial)) != 0;
+}
+
+// F_AmmoPrice(<ammo index>, <rank>): one of that ammo's price, 5% less for each rank above its own.
+function	script	F_AmmoPrice	{
+	return max(1, getvariableofnpc(.Price[getarg(0)], "Armory") * (100 - 5 * (getarg(1) -
+		getvariableofnpc(.Rank[getarg(0)], "Armory"))) / 100);
+}
+
+// F_ArmoryPrice(<item>): what the Armory charges the attached player for that ammo or quiver, or 0 when it doesn't sell
+// it to them.
+function	script	F_ArmoryPrice	{
+	.@rank = F_MarkRank();
+	.@each = 1;
+	.@a = inarray(getvariableofnpc(.Ammo, "Armory"), getarg(0));
+	if (.@a < 0) {
+		.@a = inarray(getvariableofnpc(.Quiver, "Armory"), getarg(0));
+		.@each = .@rank < 2 ? 0 : 500;
+	}
+	if (.@a < 0)
+		return 0;
+	if (!callfunc("F_AmmoLicensed", .@a, .@rank))
+		return 0;
+	return callfunc("F_AmmoPrice", .@a, .@rank) * .@each;
+}
+
 // F_MarkRanged(): 1 when the attached player's kills count as ranged: a bow, instrument, whip or gun in hand, or any
 // weapon for Ninjas, who throw their shuriken and kunai.
 function	script	F_MarkRanged	{
@@ -98,10 +131,10 @@ S_Stock:
 	.@rank = getarg(0);
 	for (.@i = 0; .@i < getarraysize(.Ammo); .@i++) {
 		if (!getarg(1)) {
-			if (!callsub(S_Licensed, .@i, .@rank))
+			if (!callfunc("F_AmmoLicensed", .@i, .@rank))
 				continue;
 		}
-		.@price = callsub(S_Price, .@i, .@rank);
+		.@price = callfunc("F_AmmoPrice", .@i, .@rank);
 		.@ids[.@n] = .Ammo[.@i];
 		.@prices[.@n] = .@price;
 		.@n++;
@@ -117,38 +150,18 @@ S_Stock:
 		npcshopadditem "Armory#shop", .@ids[.@i], .@prices[.@i];
 	return;
 
-// S_Licensed(<ammo index>, <rank>): 1 when the account may buy that ammo.
-S_Licensed:
-	if (getarg(1) < .Rank[getarg(0)])
-		return 0;
-	if (.Trial[getarg(0)] < 0)
-		return 1;
-	return (#MarkTrials & (1 << .Trial[getarg(0)])) != 0;
-
-// S_Price(<ammo index>, <rank>): one of that ammo's price, 5% less for each rank above its own.
-S_Price:
-	return max(1, .Price[getarg(0)] * (100 - 5 * (getarg(1) - .Rank[getarg(0)])) / 100);
-
 // The engine leaves the remaining checks of a script shop's purchase to this label: it takes only the Armory's ammo
 // and quivers the account has licensed, charges each player's own prices and checks the weight.
 OnBuyItem:
-	.@rank = F_MarkRank();
 	.@n = getarraysize(@bought_nameid);
 	for (.@i = 0; .@i < .@n; .@i++) {
-		.@a = inarray(.Ammo, @bought_nameid[.@i]);
-		.@each = 1;
-		if (.@a < 0) {
-			.@a = inarray(.Quiver, @bought_nameid[.@i]);
-			.@each = 500;
-		}
-		if (.@a < 0)
-			end;
-		if (!callsub(S_Licensed, .@a, .@rank) || (.@each == 500 && .@rank < 2)) {
+		.@price = callfunc("F_ArmoryPrice", @bought_nameid[.@i]);
+		if (!.@price) {
 			dispbottom "Your account hasn't licensed " + getitemname(@bought_nameid[.@i]) + " yet.";
 			end;
 		}
 		// Checking as it adds up keeps the total from overflowing.
-		.@cost += @bought_quantity[.@i] * callsub(S_Price, .@a, .@rank) * .@each;
+		.@cost += @bought_quantity[.@i] * .@price;
 		if (.@cost > Zeny) {
 			dispbottom "You don't have enough zeny.";
 			end;
@@ -290,7 +303,7 @@ S_Locked:
 	.@rank = getarg(0);
 	mes "[Armory]";
 	for (.@i = 0; .@i < getarraysize(.Ammo); .@i++) {
-		if (callsub(S_Licensed, .@i, .@rank))
+		if (callfunc("F_AmmoLicensed", .@i, .@rank))
 			continue;
 		.@need$ = "";
 		if (.@rank < .Rank[.@i])

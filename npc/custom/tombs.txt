@@ -2,7 +2,8 @@
 //= A rare monster or field boss on our maps (a boss_monster spawn line) leaves a gravestone where it fell until it
 //= respawns. Clicking it shows who killed it and when, as rAthena's MvP tombs do (run_tomb in src/map/npc.cpp hands the
 //= click to OnTomb), and for the monsters below offers to summon it beside the gravestone for that map's materials,
-//= counted with F_Have and taken with F_Take (fetch.txt), so Kafra storage and lockers count. A player has one summon
+//= counted with F_Have and taken with F_Take (fetch.txt), so Kafra storage and lockers count. In the Memory Rifts, whose
+//= maps have no material of their own, the price is Shard Dust. A player has one summon
 //= out at a time, or a new one 10 minutes after the last, in case it fled or teleported out of reach. A summon drops
 //= as the natural one does but leaves no gravestone, since it has no spawn line.
 //============================================================
@@ -208,11 +209,15 @@ OnTomb:
 		mes "Returns in about ^EE0000" + @tomb_minutes + "^000000 minute" + (@tomb_minutes == 1 ? "" : "s");
 	.@item = getd(".Cost" + .@mob + "[0]");
 	.@need = getd(".Cost" + .@mob + "[1]");
+	if (compare(strcharinfo(3), "_rift")) {
+		.@item = 60006;	// Shard Dust
+		.@need = getmonsterinfo(.@mob, MOB_MVPEXP) ? 60 : 30;
+	}
 	if (!.@item)
 		close;
 	next;
 	mes "[ ^EE0000" + .@name$ + "^000000 ]";
-	mes "The gravestone still stirs. An offering of this land's materials could call the " + .@name$ + " back:";
+	mes "The gravestone still stirs. An offering could call the " + .@name$ + " back:";
 	mes "^0000FF" + .@need + "^000000 " + getitemname(.@item) + " (you have " + callfunc("F_Have", .@item) + ")";
 	if (select("Summon the " + .@name$ + ":Leave it") == 2)
 		close;

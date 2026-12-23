@@ -1,9 +1,7 @@
 //===== Market Square ========================================
-//= A small village (market, a copy of mora in deploy/maps.py) whose eight stalls sell what regular monsters drop:
-//= gear, some of it already slotted with a card, cards, act materials, potions and ammunition (#153). Each stall's
-//= stock comes from the pools in market_data.txt (deploy/market/build.py) and changes every 3 hours, and every buyer
-//= draws from the same stock. The Hall Porter in each camp (hall.txt) and @market lead here, and the square's waypoint
-//= stone rides to any open camp.
+//= A small village (market, a copy of mora in deploy/maps.py) with shops for what no camp sells, the Consignment
+//= Clerk (consign.txt) and the Gathering Garden's gate (garden.txt). The Hall Porter in each camp (hall.txt) and
+//= @market lead here, and the square's waypoint stone rides to any open camp.
 //============================================================
 
 market	mapflag	town
@@ -14,111 +12,11 @@ market	mapflag	nosave	SavePoint
 
 market,138,95,4	duplicate(Waypoint)	Waypoint#-2	1_JOURNEY_STONE_F
 
-// F_MarketRoll: restocks every stall. Each stall's stock is $@MkS<stall>Item, Card (0 for none), Price (each) and
-// Left (how many are for sale).
-function	script	F_MarketRoll	{
-	freeloop(1);
-	for (.@s = 0; .@s < 8; .@s++) {
-		.@p$ = "$@MkS" + .@s;
-		deletearray getd(.@p$ + "Item");
-		deletearray getd(.@p$ + "Card");
-		deletearray getd(.@p$ + "Price");
-		deletearray getd(.@p$ + "Left");
-	}
-	// Weapons; shields, armor, garments and shoes; headgear and accessories (card pools, $@MkGearKind).
-	callfunc "F_MarketGear", 0, 1 << 0, 5;
-	callfunc "F_MarketGear", 1, 1 << 1 | 1 << 2 | 1 << 3 | 1 << 4, 5;
-	callfunc "F_MarketGear", 2, 1 << 5 | 1 << 6, 5;
-	callfunc "F_MarketStacks", 3, "Card", 5, 1, 1;
-	callfunc "F_MarketStacks", 4, "Material", 6, 10, 40;
-	for (.@i = 0; .@i < getarraysize($@MkSupply); .@i++)
-		callfunc "F_MarketAdd", 5, $@MkSupply[.@i], 0, $@MkSupplyPrice[.@i], rand(50, 200);
-	callfunc "F_MarketStacks", 6, "Ammo", 6, 300, 1000;
-	// The curio stall: a little of everything.
-	callfunc "F_MarketGear", 7, 127, 2;
-	callfunc "F_MarketStacks", 7, "Card", 1, 1, 1;
-	callfunc "F_MarketStacks", 7, "Material", 2, 10, 40;
-	freeloop(0);
-	return;
-}
-
-// F_MarketAdd <stall>, <item>, <card>, <price each>, <amount>: puts an item up for sale at the stall.
-function	script	F_MarketAdd	{
-	.@p$ = "$@MkS" + getarg(0);
-	.@i = getarraysize(getd(.@p$ + "Item"));
-	setd .@p$ + "Item[" + .@i + "]", getarg(1);
-	setd .@p$ + "Card[" + .@i + "]", getarg(2);
-	setd .@p$ + "Price[" + .@i + "]", getarg(3);
-	setd .@p$ + "Left[" + .@i + "]", getarg(4);
-	return;
-}
-
-// F_MarketGear <stall>, <kinds>, <count>: puts up <count> different pieces of gear whose card pool is in <kinds> (a
-// bit for each). Slotted gear has a 35% chance of a card in its first slot, which adds the card's price.
-function	script	F_MarketGear	{
-	.@n = getarraysize($@MkGear);
-	for (.@try = 0; .@try < 500 && .@count < getarg(2); .@try++) {
-		.@g = rand(.@n);
-		if (!(getarg(1) & 1 << $@MkGearKind[.@g]) || inarray(.@picked, .@g) >= 0)
-			continue;
-		.@picked[.@count++] = .@g;
-		.@card = 0;
-		.@price = $@MkGearPrice[.@g];
-		if ($@MkGearSlots[.@g] && rand(100) < 35) {
-			.@pool$ = "$@MkCardFor" + $@MkGearKind[.@g];
-			.@c = getd(.@pool$ + "[" + rand(getarraysize(getd(.@pool$))) + "]");
-			.@card = $@MkCard[.@c];
-			.@price += $@MkCardPrice[.@c];
-		}
-		callfunc "F_MarketAdd", getarg(0), $@MkGear[.@g], .@card, .@price, 1;
-	}
-	return;
-}
-
-// F_MarketStacks <stall>, "<pool>", <count>, <least>, <most>: puts up <count> different items from $@Mk<pool> (all of
-// them if it has fewer), each a stack of <least> to <most>.
-function	script	F_MarketStacks	{
-	.@pool$ = "$@Mk" + getarg(1);
-	.@n = getarraysize(getd(.@pool$));
-	.@want = min(getarg(2) + 0, .@n);
-	for (.@try = 0; .@try < 500 && .@count < .@want; .@try++) {
-		.@m = rand(.@n);
-		if (inarray(.@picked, .@m) >= 0)
-			continue;
-		.@picked[.@count++] = .@m;
-		callfunc "F_MarketAdd", getarg(0), getd(.@pool$ + "[" + .@m + "]"),
-			0, getd(.@pool$ + "Price[" + .@m + "]"), rand(getarg(3), getarg(4));
-	}
-	return;
-}
-
-// F_MarketName <item>, <card>: the item's name for a stall's list, with its slots and card. Colons in names become
-// dashes, since a menu splits its options on them.
-function	script	F_MarketName	{
-	.@slots = getiteminfo(getarg(0), ITEMINFO_SLOT);
-	return replacestr(getitemname(getarg(0)), ":", " -") + (.@slots ? " [" + .@slots + "]" : "")
-		+ (getarg(1) ? " with " + replacestr(getitemname(getarg(1)), ":", " -") : "");
-}
-
 -	script	Market	-1,{
 	end;
 
 OnInit:
 	bindatcmd "market", strnpcinfo(3) + "::OnMarketCommand";
-	sleep 1;	// after every other OnInit, since NPCs don't run OnInit in file order and MarketData's fills the pools
-	callfunc "F_MarketRoll";
-	end;
-
-OnClock0000:
-OnClock0300:
-OnClock0600:
-OnClock0900:
-OnClock1200:
-OnClock1500:
-OnClock1800:
-OnClock2100:
-	callfunc "F_MarketRoll";
-	mapannounce "market", "The stalls have new stock.", bc_map, 0xFFE070;
 	end;
 
 OnMarketCommand:
@@ -134,103 +32,6 @@ OnMarketCommand:
 	warp "market", 135, 95;
 	end;
 }
-
-// A stall: its keeper sits by their wares under a sign, like a player's shop. The number after # is the stall.
--	script	MarketStall	-1,{
-	.@s = atoi(strnpcinfo(2));
-	.@p$ = "$@MkS" + .@s;
-	.@n = getarraysize(getd(.@p$ + "Item"));
-	mes "[" + strnpcinfo(1) + "]";
-	mes .Greeting$[.@s];
-	for (.@i = 0; .@i < .@n; .@i++) {
-		.@id = getd(.@p$ + "Item[" + .@i + "]");
-		.@left = getd(.@p$ + "Left[" + .@i + "]");
-		.@menu$[.@i] = callfunc("F_MarketName", .@id, getd(.@p$ + "Card[" + .@i + "]")) + " - "
-			+ (.@left ? callfunc("F_InsertComma", getd(.@p$ + "Price[" + .@i + "]")) + "z" : "sold");
-		if (.@left > 1)
-			.@menu$[.@i] += " each, " + .@left + " left";
-	}
-	.@menu$[.@n] = "Leave";
-	.@pick = select(implode(.@menu$, ":")) - 1;
-	if (.@pick == .@n)
-		close;
-	.@id = getd(.@p$ + "Item[" + .@pick + "]");
-	.@card = getd(.@p$ + "Card[" + .@pick + "]");
-	.@price = getd(.@p$ + "Price[" + .@pick + "]");
-	.@left = getd(.@p$ + "Left[" + .@pick + "]");
-	if (!.@left) {
-		mes "That one's sold, I'm afraid.";
-		close;
-	}
-	.@amount = 1;
-	if (.@left > 1) {
-		mes "How many? I have " + .@left + ".";
-		input .@amount, 0, .@left;
-		if (!.@amount)
-			close;
-	}
-	.@cost = .@price * .@amount;
-	.@level = getiteminfo(.@id, ITEMINFO_EQUIPLEVELMIN);
-	mes .@amount + " x " + callfunc("F_MarketName", .@id, .@card) + (.@level > 1 ? ", needs level " + .@level : "")
-		+ ", for " + callfunc("F_InsertComma", .@cost) + " zeny.";
-	if (select("Buy:Not now") == 2)
-		close;
-	// Another buyer may have taken it while this one read.
-	if (getd(.@p$ + "Left[" + .@pick + "]") < .@amount || getd(.@p$ + "Item[" + .@pick + "]") != .@id) {
-		mes "Sorry, someone beat you to it. Have another look.";
-		close;
-	}
-	if (Zeny < .@cost) {
-		mes "You don't have enough zeny.";
-		close;
-	}
-	if (!checkweight(.@id, .@amount)) {
-		mes "You can't carry that much.";
-		close;
-	}
-	Zeny -= .@cost;
-	setd .@p$ + "Left[" + .@pick + "]", getd(.@p$ + "Left[" + .@pick + "]") - .@amount;
-	if (.@card)
-		getitem2 .@id, 1, 1, 0, 0, .@card, 0, 0, 0;
-	else
-		getitem .@id, .@amount;
-	mes "Pleasure doing business.";
-	close;
-
-OnInit:
-	// The template itself isn't on a map.
-	if (strnpcinfo(2) == "")
-		end;
-	.@s = atoi(strnpcinfo(2));
-	setarray .Title$, "Blades and Bows", "Shields and Armor", "Hats and Trinkets", "Cards, Rare and Common",
-		"Materials by the Stack", "Potions and Cures", "Arrows and Ammo", "Curios";
-	setarray .Greeting$, "Fresh off the field, every one. Have a look.", "Sturdy stuff. Some of it's even clean.",
-		"Something for your head, your neck or your fingers?", "Every card's genuine. I checked them all myself.",
-		"Bought cheap from hunters, sold fair to crafters.", "Hurt? Poisoned? I have just the thing.",
-		"Never run dry in the middle of a fight.", "A little of this, a little of that. Make an offer... no, wait.";
-	// Hair style, hair color, top headgear (a view ID) and sex (0 female, 1 male), by stall.
-	setarray .Hair, 5, 12, 3, 8, 2, 14, 6, 10;
-	setarray .HairColor, 1, 4, 7, 2, 5, 0, 3, 6;
-	setarray .Head, 6, 18, 17, 11, 14, 16, 104, 7;
-	setarray .Sex, 1, 0, 0, 0, 1, 0, 1, 1;
-	.@gid = getnpcid(0);
-	setunitdata .@gid, UNPC_SEX, .Sex[.@s];
-	setunitdata .@gid, UNPC_HAIRSTYLE, .Hair[.@s];
-	setunitdata .@gid, UNPC_HAIRCOLOR, .HairColor[.@s];
-	setunitdata .@gid, UNPC_HEADTOP, .Head[.@s];
-	setunitdata .@gid, UNPC_DEADSIT, 2;
-	waitingroom .Title$[.@s], 0;
-	end;
-}
-
-market,129,101,5	duplicate(MarketStall)	Brannoc#0	JOB_BLACKSMITH
-market,135,102,4	duplicate(MarketStall)	Hilde#1	JOB_CRUSADER
-market,141,101,3	duplicate(MarketStall)	Pim#2	JOB_DANCER
-market,143,96,2	duplicate(MarketStall)	Ottilie#3	JOB_SAGE
-market,141,90,1	duplicate(MarketStall)	Rusk#4	JOB_ALCHEMIST
-market,135,89,0	duplicate(MarketStall)	Vell#5	JOB_PRIEST
-market,129,90,7	duplicate(MarketStall)	Fenwick#6	JOB_HUNTER
-market,128,96,6	duplicate(MarketStall)	Magpie#7	JOB_ROGUE
 
 // The Alchemy Supplier sells what alchemists and homunculus owners need, apart from the camps' Tool Dealers. Since Al
 // de Baran's alchemist shops are out of reach, that's the Embryo, for what its Seed of Life, Morning Dew of Yggdrasil

@@ -69,6 +69,17 @@ def lost_zeros(text):
     return found
 
 
+def early_calls(text):
+    """The functions called by their bare name, which only works once they're defined, before their definition further
+    down: the function or NPC with the call doesn't load. callfunc("<name>") works anywhere."""
+    found = []
+    for made in re.finditer(r'^function\tscript\t(\w+)\t', text, re.M):
+        code = re.sub(r'"(?:[^"\\\n]|\\.)*"|//.*', '', text[:made.start()])
+        if re.search(r'(?<![\w"])%s\(' % made[1], code):
+            found.append(made[1])
+    return found
+
+
 class ScriptTrapTests(unittest.TestCase):
     def test_scanned_elements_should_find_only_bare_elements_when_given_calls(self):
         self.assertEqual(scanned_elements('min(.@mob[UMOB_MAXHP], 5); max(1, .@a[.@i] + 1); min(.@n, f(.@a[2]));'
@@ -78,6 +89,15 @@ class ScriptTrapTests(unittest.TestCase):
     def test_scripts_should_not_give_min_or_max_an_element_when_loaded(self):
         for path in SCRIPTS:
             self.assertEqual(scanned_elements(path.read_text(encoding='utf-8')), [], path.name)
+
+    def test_early_calls_should_find_only_bare_calls_when_given_a_later_function(self):
+        later = '\nfunction\tscript\tF_Late\t{\n\treturn;\n}\n'
+        self.assertEqual(early_calls('\t.@n = F_Late(1);' + later), ['F_Late'])
+        self.assertEqual(early_calls('\t.@n = callfunc("F_Late", 1);\t// F_Late(1)\n\tquestinfo 1, "F_Late()";' + later), [])
+
+    def test_scripts_should_not_call_a_function_by_name_before_it_is_defined_when_loaded(self):
+        self.assertEqual({path.name: early_calls(path.read_text(encoding='utf-8')) for path in SCRIPTS
+                          if early_calls(path.read_text(encoding='utf-8'))}, {})
 
     def test_lost_rewards_should_find_only_what_can_be_hurt_when_given_scripts(self):
         hold = '\tsetunitdata .Boss, UMOB_MODE, 0;\n'

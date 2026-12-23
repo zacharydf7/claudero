@@ -25,8 +25,12 @@ Each act's rift holds its own set of classic maps. Their monsters' average level
 Each rift opens 10 of its maps at a time and moves on to the next 10 every Monday at 00:00 UTC, working through all
 of them in turn. Act 5's rift has only 7, the Tidefall's only 10 and Skyfall's only 8, so they're always open.
 
-Each map has its official renewal spawns: the same monsters, counts, respawn times and MVPs as on an official renewal
-server. Renewal leaves 21 of these maps empty, so they keep their pre-renewal monsters instead; the site's
+Each map has its official renewal spawns: the same monsters, counts and MVPs as on an official renewal server. The rare
+ones come back sooner, though: MVPs in 30 to 40 minutes, and other rare monsters within 20. An MVP leaves a
+**gravestone** where it fell, and so does any other rare monster if its map has three or fewer of them. For **30 Shard
+Dust, or 60 for an MVP**, the gravestone calls it back right away. You can have one summon out at a time.
+
+Renewal leaves 21 of these maps empty, so they keep their pre-renewal monsters instead; the site's
 [Database](/database) says so on their pages. Kills there count for the bestiary, and monsters drop loot as they do
 anywhere.
 

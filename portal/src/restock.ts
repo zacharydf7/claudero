@@ -26,20 +26,19 @@ export function carriedSupplies(database: Database, inventory: ItemStack[]): Res
     .map(([itemId, amount]) => ({ itemId, amount: Math.min(amount, MAX_RESTOCK_AMOUNT) }));
 }
 
-/** The shops Restock buys from, as $@RestockShop in npc/custom/stash.txt lists their stock. */
-const RESTOCK_SHOPS = new Set(["Tool Dealer", "Alchemy Supplier"]);
+/** An item Restock buys and its price: the shop's, or for the Armory's (`armory`) the most it asks, since a higher
+ * Marksman rank pays less. */
+export type RestockPurchase = { item: DbItem; price: number; armory: boolean };
 
-/** An item Restock buys from the Tool Dealer or the Alchemy Supplier, and its price there. */
-export type RestockPurchase = { item: DbItem; price: number };
-
-/** The items on a Restock list that Restock buys from the Tool Dealer or the Alchemy Supplier when storage lacks
- * them, each with that shop's price (its Shop row in items.json). */
+/** The items on a Restock list that Restock buys when storage lacks them, each with its price in items.json: from a
+ * shop, or else from the Armory, once the account has unlocked it there. */
 export function restockPurchases(database: Database, uses: ItemUses, list: RestockEntry[]): RestockPurchase[] {
   return list.flatMap((entry) => {
-    const price = uses.sources[entry.itemId]
-      ?.find((row) => row.how === "Shop" && RESTOCK_SHOPS.has(row.name ?? ""))?.zeny;
+    const rows = uses.sources[entry.itemId] ?? [];
+    const shop = rows.find((row) => row.how === "Shop");
+    const price = (shop ?? rows.find((row) => row.how === "Armory"))?.zeny;
     const item = database.item.get(entry.itemId);
-    return item && price ? [{ item, price }] : [];
+    return item && price ? [{ item, price, armory: !shop }] : [];
   });
 }
 

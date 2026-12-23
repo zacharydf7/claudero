@@ -25633,6 +25633,25 @@ BUILDIN_FUNC(restockitem) {
 	return SCRIPT_CMD_SUCCESS;
 }
 
+// Custom (#239): getshopprice("<shop NPC>", <item id>); the zeny the shop charges for the item, or 0 when it doesn't sell
+// it.
+BUILDIN_FUNC(getshopprice) {
+	const char* name = script_getstr(st, 2);
+	npc_data* nd = npc_name2id(name);
+
+	if (nd == nullptr || nd->subtype != NPCTYPE_SHOP) {
+		ShowError("buildin_getshopprice: No shop named '%s'.\n", name);
+		return SCRIPT_CMD_FAILURE;
+	}
+
+	t_itemid nameid = script_getnum(st, 3);
+	int32 i;
+
+	ARR_FIND(0, nd->u.shop.count, i, nd->u.shop.shop_item[i].nameid == nameid);
+	script_pushint(st, i < nd->u.shop.count ? nd->u.shop.shop_item[i].value : 0);
+	return SCRIPT_CMD_SUCCESS;
+}
+
 // Custom: whether hand-ins may use the player's lockers: not while a storage, trade or shop window is open
 // (storage_canstash), nor while a storage is loading, which could bring back a copy older than its table.
 static bool script_lockerusable(map_session_data* sd) {
@@ -29178,6 +29197,7 @@ struct script_function buildin_func[] = {
 	BUILDIN_DEF(loadstorage,"i"),
 	BUILDIN_DEF(storeitem,"iii"),
 	BUILDIN_DEF(restockitem,"ii?"),
+	BUILDIN_DEF(getshopprice,"si"),
 	BUILDIN_DEF(lockercountitem,"ii"),
 	BUILDIN_DEF(lockerdelitem,"iii"),
 	BUILDIN_DEF(savestorage,""),

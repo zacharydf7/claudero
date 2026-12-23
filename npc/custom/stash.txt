@@ -2,9 +2,9 @@
 //= In towns and camps (maps with the town mapflag), Quick Stash puts the bag's loot away in one go and Restock tops
 //= up the supplies each character keeps on hand from the lockers (lockers.txt) and Kafra storage (#150). The camp
 //= Kafras, @stash and @restock use them, and the portal's character pages edit the Restock list in the `restock`
-//= table. With a character's RestockBuy on, Restock buys what storage lacks from the Tool Dealer and the Alchemy
-//= Supplier. The engine commands they use (loadstorage, storeitem, restockitem and savestorage) are in
-//= src/map/script.cpp.
+//= table. With a character's RestockBuy on, Restock buys what storage lacks from the server's shops and the
+//= Armory. The engine commands they use (loadstorage, storeitem, restockitem, savestorage and
+//= getshopprice) are in src/map/script.cpp.
 //============================================================
 
 -	script	Quick Stash	-1,{
@@ -16,16 +16,9 @@ OnInit:
 	// What each character keeps on hand: Restock tops each item up to its amount.
 	query_sql "CREATE TABLE IF NOT EXISTS `restock` (`char_id` INT UNSIGNED NOT NULL, `nameid` INT UNSIGNED NOT NULL, " +
 		"`amount` SMALLINT UNSIGNED NOT NULL, PRIMARY KEY (`char_id`, `nameid`))";
-	// What Restock buys with RestockBuy on: the stock of the Tool Dealer (Tool Dealer#camp in starter_camp.txt), then
-	// of the Alchemy Supplier (Alchemy Supplier#mk in market.txt), and their prices, -1 for the item's own. Scripts
-	// can't read a shop's stock, so deploy/test_restock.py checks these against the shops.
-	setarray $@RestockShop, 611, 1750, 60010, 60011, 60012, 60013, 60014, 60015, 506, 645, 656, 601, 602, 1065, 2239,
-		507, 508, 509, 510, 511, 60273, 713, 1093, 1092, 7134, 7144, 7127, 7128, 7129, 7130, 7131, 7132, 7133, 7434,
-		7142, 537, 910, 911, 912, 905, 7033, 6284, 6285, 11022, 11023, 11024, 6248, 6250, 6251, 6255, 6261, 6262, 6297,
-		6098, 6104, 6108, 6112, 6115, 12040;
-	setarray $@RestockPrice, -1, -1, 50, 550, 1200, 500, 1500, 3000, -1, -1, -1, -1, -1, -1, -1, -1, 150, 350, 800, -1,
-		-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 85000, -1, -1, -1, -1, -1, -1, 100000, 100000, 100000,
-		100000, 100000, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1;
+	// The shops Restock buys from with RestockBuy on. A new shop joins this list and test_restock.py checks that it did.
+	setarray $@RestockShop$, "Tool Dealer#camp", "Alchemy Supplier#mk", "Catalyst Supplier#mk", "Salve-Maker#shop",
+		"Mycologist#tonic", "Woods Hermit#shop";
 	end;
 
 // @stash: Quick Stash (F_QuickStash).
@@ -218,19 +211,14 @@ function	script	F_Restock	{
 			.@took[.@i] += .@got;
 		}
 	}
-	// With RestockBuy on, the Tool Dealer's and Alchemy Supplier's stock fills what's still short, at their prices, as
-	// far as the zeny, the weight limit and the bag's room allow, unless a locker didn't answer and may hold it. Each
-	// check is its own statement, since script conditions don't stop early and $@RestockPrice[-1] would end the script.
+	// With RestockBuy on, the shops fill what's still short at their prices, as far as the zeny, the weight limit and the
+	// bag's room allow, unless a locker didn't answer and may hold it. Each check is its own statement, since script
+	// conditions don't stop early and a price of 0 would divide by zero.
 	for (.@i = 0; RestockBuy && !getarraysize(.@quiet$) && .@i < getarraysize(.@ids); .@i++) {
 		if (!.@need[.@i])
 			continue;
-		.@s = inarray($@RestockShop, .@ids[.@i]);
-		if (.@s < 0)
-			continue;
-		.@price = $@RestockPrice[.@s];
-		if (.@price < 0)
-			.@price = getiteminfo(.@ids[.@i], ITEMINFO_BUY);
-		if (.@price <= 0)
+		.@price = callfunc("F_ShopPrice", .@ids[.@i]);
+		if (!.@price)
 			continue;
 		// min() given an array element reads the rest of the array too, so copy it to a scalar first.
 		.@n = .@need[.@i];
@@ -266,7 +254,7 @@ function	script	F_Restock	{
 		return "You already carry everything on your Restock list.";
 	if (getarraysize(.@short$))
 		.@msg$ += (.@msg$ == "" ? "" : " ") + "Still short of " + implode(.@short$, ", ") + ": " + .@from$ +
-			(RestockBuy ? " ran out, neither shop sells them, you can't afford them," : " ran out,") +
+			(RestockBuy ? " ran out, no shop sells them to you, you can't afford them," : " ran out,") +
 			" or your bag is full or too heavy.";
 	if (getarraysize(.@quiet$))
 		.@msg$ += " No answer from " + implode(.@quiet$, " or ") +
@@ -282,8 +270,8 @@ function	script	F_StashMenu	{
 	mes "Quick Stash puts away everything but equipped gear, favorites and the amounts on your Restock list. Each item " +
 		"goes to the first locker you've set to take its kind. Other gear goes to your Gear Locker and the rest to " +
 		"storage. Restock then refills the items on your list from your lockers and storage. If you turn buying on, it " +
-		"also buys what's still missing from the Tool Dealer and the Alchemy Supplier in the Market Square, at their " +
-		"prices.";
+		"also buys whatever is still missing, from any NPC shop that sells it or, for ammo you've unlocked, from the " +
+		"Armory.";
 	.@pick = select("Quick Stash:Restock:Both:Set my Restock list to what I carry:Show my Restock list:" +
 		(RestockBuy ? "Turn off buying from the shops" : "Turn on buying from the shops") + ":Never mind");
 	if (.@pick == 7)
@@ -355,12 +343,23 @@ function	script	F_StashMenu	{
 	return 1;
 }
 
+// F_ShopPrice(<item>): what the server's shops ($@RestockShop$), which all charge the same for it, or else the Armory
+// charge the attached player for the item, or 0 when none of them sells it to them.
+function	script	F_ShopPrice	{
+	for (.@s = 0; .@s < getarraysize($@RestockShop$); .@s++) {
+		.@price = getshopprice($@RestockShop$[.@s], getarg(0));
+		if (.@price)
+			return .@price;
+	}
+	return callfunc("F_ArmoryPrice", getarg(0));
+}
+
 // F_RestockBuyText: what the attached character's RestockBuy setting now does.
 function	script	F_RestockBuyText	{
 	if (RestockBuy)
-		return "Restock now buys what your lockers and storage lack from the Tool Dealer and Alchemy Supplier, at " +
-			"their prices.";
-	return "Restock no longer buys from the Tool Dealer or Alchemy Supplier.";
+		return "Restock now buys what your lockers and storage lack, from any NPC shop that sells it or, for ammo " +
+			"you've unlocked, from the Armory.";
+	return "Restock no longer buys from the shops.";
 }
 
 // F_WebRestockBuy <0 or 1>: the website's checkbox on the Restock card (npc/custom/webrequests.txt applies it). Turns

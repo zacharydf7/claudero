@@ -1271,4 +1271,4 @@ OnInit:
 	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(91080) == 1 && A1Triage >= 15";
 	end;
 }
--	shop	Salve-Maker#shop	-1,511:-1,506:-1,60010:-1,60011:-1
+-	shop	Salve-Maker#shop	-1,511:-1,506:-1,60010:50,60011:550

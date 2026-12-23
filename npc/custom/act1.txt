@@ -327,8 +327,8 @@ a1_fild07,222,72,8,8	boss_monster	Rimecoil	31561,1,900000,300000
 // paths around the deep woods, Pumpkin Wraiths and Jack-o'-Lurkers have the patch by the east entrance, Weeping
 // Maidens the pond's shore in the north-west and Wailing Banshees the graveyard in the south-east. Lantern Ghosts and
 // Night Mares keep to the deep woods in the middle.
-// The bosses (haunted_woods.txt) come last: the Headless Horseman every 30 to 45 minutes, and the Hollow King, in the
-// clearing at the woods' heart, every 2 to 2.25 hours.
+// The bosses (haunted_woods.txt) come last, each every 30 to 45 minutes: the Headless Horseman, and the Hollow King in
+// the clearing at the woods' heart.
 a1_fild04,0,0	monster	Lost Woodsman	31100,50
 a1_fild04,0,0	monster	Wisp	31102,45
 a1_fild04,96,206,8,8	monster	Ghost Wolf	31103,5,10000
@@ -347,7 +347,7 @@ a1_fild04,72,336,26,14	monster	Weeping Maiden	31106,15,20000
 // A few Withered Willows have followed the woodcutter home. The rest of the dead trees are in the Hangman's Grove.
 a1_fild04,95,130,16,9	monster	Withered Willow	31099,8,10000
 a1_fild04,0,0	boss_monster	Headless Horseman	31113,1,1800000,900000
-a1_fild04,204,152,10,10	boss_monster	Hollow King	31114,1,7200000,900000
+a1_fild04,204,152,10,10	boss_monster	Hollow King	31114,1,1800000,900000
 
 // Moonlit Hollows (#203). Each floor keeps four or five kinds, each in its own part of the floor; their tricks are
 // in db/import/mob_skill_db.txt and moonlit_hollows.txt. The first floor (22-27), a flooded grotto: Moon Jellies

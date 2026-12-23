@@ -7,21 +7,28 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 class RestockShopTests(unittest.TestCase):
-    """Restock's buying (#150) copies the Tool Dealer's and then the Alchemy Supplier's stock into
-    npc/custom/stash.txt, since scripts can't read a shop's stock, so the copy has to match the shops."""
+    """Restock buys from every shop of the server's own (#239), which npc/custom/stash.txt lists by name."""
 
-    def test_stock_should_match_the_tool_dealer_and_alchemy_supplier_when_given_the_script(self):
-        stock = []
-        for path, name in (('starter_camp.txt', 'Tool Dealer#camp'), ('market.txt', 'Alchemy Supplier#mk')):
-            shop = re.search(r'\tshop\t%s\t[^,]+,(\S+)' % name,
-                             (ROOT / 'npc/custom' / path).read_text(encoding='utf-8'))[1]
-            stock += [tuple(int(n) for n in entry.split(':')) for entry in shop.split(',')]
+    @classmethod
+    def setUpClass(cls):
+        loaded = re.findall(r'(?m)^npc: (npc/custom/[^/\s]+\.txt)',
+                            (ROOT / 'npc/scripts_custom.conf').read_text(encoding='utf-8'))
+        cls.shops = {name: stock for path in loaded for name, stock in re.findall(
+            r'(?m)^(?!//)[^\t\n]+\tshop\t([^\t]+)\t[^,]+,(\S+)', (ROOT / path).read_text(encoding='utf-8'))}
+        # The Armory's stock and prices depend on the account, so Restock asks F_ArmoryPrice instead.
+        del cls.shops['Armory#shop']
+
+    def test_shops_should_agree_on_a_price_when_given_an_item_several_sell(self):
+        prices = {}
+        for name, stock in self.shops.items():
+            for item, price in re.findall(r'(\d+):(-?\d+)', stock):
+                self.assertEqual(prices.setdefault(item, price), price, f'{name} sells {item} at its own price')
+
+    def test_shop_list_should_name_every_shop_when_given_the_loaded_scripts(self):
         script = (ROOT / 'npc/custom/stash.txt').read_text(encoding='utf-8')
+        listed = re.findall(r'"([^"]+)"', re.search(r'setarray \$@RestockShop\$, ([^;]+);', script)[1])
 
-        def script_array(name):
-            return [int(n) for n in re.search(r'setarray \$@%s, ([^;]+);' % name, script)[1].split(',')]
-
-        self.assertEqual(list(zip(script_array('RestockShop'), script_array('RestockPrice'))), stock)
+        self.assertEqual(sorted(listed), sorted(self.shops))
 
     def test_web_request_should_reach_the_script_when_given_the_portals_kind(self):
         allowed = re.search(r'setarray \.@kinds\$, ([^;]+);',
