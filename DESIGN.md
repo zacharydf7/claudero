@@ -916,6 +916,14 @@ to the next, so a new player always knows where to go and never has to look up a
   and a broken station sends none.
 - Nobody's Hammer (95020 on) is its story quest: who is hammering under a forge that nobody lit. In its second part a
   blank tag hides the player with its own bit of SC_RELIC_RULE (F_TagWorn).
+- The Restless Hall (levels 190 to 194, npc/custom/restless_hall.txt) is its second map, below the works' hatch, for a
+  character who has walked the line. The slain look like the third classes they were (mob_avail.yml). One in ten leaves
+  its weapon standing (HallWeapons): whoever walks over it has its kind's bonus for a minute (F_HallKnowing), and one
+  nobody takes makes the nearest of another kind Twice-Armed. The Warlock's echo is noted in battle.cpp (SC_RELIC_RULE's
+  128). The Feast (HallFeast) is a truce of 4 minutes that players call at most once an hour, with twelve guests who
+  trade the area's materials and tell stories, five of them named by each player (95025).
+- Its boss, the Third Bench (ThirdBench), is a party of five. The boss monster itself waits hidden while they fight, and
+  dies in equal parts to everybody who brought one of them down, so its tomb, trophy, EXP and drops work as ever.
 - Every act map is a clone of an official map with its own name, monsters and NPCs, so official content stays where
   it was and can be replaced piece by piece. deploy/maps.py builds the clones on the server and in the client.
 - Each area shows its name and recommended power when a player walks in.

@@ -531,6 +531,13 @@ function	script	F_StarData	{
 	$@StarChests[84] = 2;
 	setarray $@StarSpotX[672], 114, 289, 238, 151; setarray $@StarSpotY[672], 82, 180, 28, 243; $@StarSpots[168] = 4;
 	setarray $@StarSpotX[676], 185, 152, 148; setarray $@StarSpotY[676], 107, 68, 100; $@StarSpots[169] = 3;
+	$@StarMaps$[85] = "a5_beds"; $@StarNames$[85] = "The Restless Hall";
+	$@StarRegion[85] = 12; $@StarHunt[85] = 500; $@StarTier[85] = 3;
+	$@StarMobs$[85] = " 31649 31650 31651 31653 31654 31652 ";
+	$@StarBosses$[85] = " 31655 ";
+	$@StarChests[85] = 2;
+	setarray $@StarSpotX[680], 192, 265, 33, 35; setarray $@StarSpotY[680], 261, 48, 83, 254; $@StarSpots[170] = 4;
+	setarray $@StarSpotX[684], 266, 103, 240; setarray $@StarSpotY[684], 240, 263, 277; $@StarSpots[171] = 3;
 	return;
 }
 
@@ -666,3 +673,5 @@ a5_vault02,36,258,0	duplicate(StarChest)	Treasure Chest#a5_vault02_0	1324,8,8
 a5_vault02,85,209,0	duplicate(StarChest)	Treasure Chest#a5_vault02_1	1324,8,8
 a5_works,114,82,0	duplicate(StarChest)	Treasure Chest#a5_works_0	1324,8,8
 a5_works,185,107,0	duplicate(StarChest)	Treasure Chest#a5_works_1	1324,8,8
+a5_beds,192,261,0	duplicate(StarChest)	Treasure Chest#a5_beds_0	1324,8,8
+a5_beds,266,240,0	duplicate(StarChest)	Treasure Chest#a5_beds_1	1324,8,8

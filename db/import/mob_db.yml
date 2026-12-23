@@ -23682,6 +23682,455 @@ Body:
       IgnoreMisc: true
       StatusImmune: true
       KnockBackImmune: true
+  # The Restless Hall's (restless_hall.txt), level 190 to 194: six kinds of the slain; the Third Bench, which waits out
+  # of sight while the five who sit on it fight; those five; and what the slain leave standing, whose IDs give the
+  # NPCs their looks (deploy/sprites).
+  - Id: 31649
+    AegisName: A5_SLAIN_TEMPLAR
+    Name: Slain Templar
+    Level: 190
+    Hp: 480000
+    BaseExp: 108800
+    JobExp: 140400
+    Attack: 4160
+    Attack2: 384
+    Defense: 229
+    MagicDefense: 117
+    Str: 192
+    Agi: 195
+    Vit: 122
+    Int: 90
+    Dex: 232
+    Luk: 90
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Dark
+    ElementLevel: 2
+    WalkSpeed: 150
+    AttackDelay: 1150
+    AttackMotion: 700
+    ClientAttackMotion: 480
+    DamageMotion: 360
+    Ai: 13
+    Drops:
+      - Item: Mead_Dregs
+        Rate: 3000
+      - Item: Slain_Templar_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31650
+    AegisName: A5_SLAIN_DANCER
+    Name: Slain Dancer
+    Level: 190
+    Hp: 441000
+    BaseExp: 100100
+    JobExp: 129100
+    Attack: 4160
+    Attack2: 384
+    Defense: 229
+    MagicDefense: 117
+    Str: 192
+    Agi: 195
+    Vit: 122
+    Int: 90
+    Dex: 232
+    Luk: 90
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Dark
+    ElementLevel: 2
+    WalkSpeed: 150
+    AttackDelay: 1150
+    AttackMotion: 700
+    ClientAttackMotion: 480
+    DamageMotion: 360
+    Ai: 13
+    Drops:
+      - Item: Frayed_Banner
+        Rate: 3000
+      - Item: Slain_Dancer_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31651
+    AegisName: A5_SLAIN_PIPER
+    Name: Slain Piper
+    Level: 191
+    Hp: 456000
+    BaseExp: 103400
+    JobExp: 133400
+    Attack: 4188
+    Attack2: 387
+    Defense: 229
+    MagicDefense: 118
+    Str: 192
+    Agi: 195
+    Vit: 122
+    Int: 90
+    Dex: 233
+    Luk: 90
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Neutral
+    ElementLevel: 2
+    WalkSpeed: 160
+    AttackDelay: 1150
+    AttackMotion: 700
+    ClientAttackMotion: 480
+    DamageMotion: 360
+    Ai: 13
+    Drops:
+      - Item: Mead_Dregs
+        Rate: 3000
+      - Item: Slain_Piper_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31652
+    AegisName: A5_SLAIN_WARLOCK
+    Name: Slain Warlock
+    Level: 192
+    Hp: 374000
+    BaseExp: 92500
+    JobExp: 119300
+    Attack: 3893
+    Attack2: 1674
+    Defense: 196
+    MagicDefense: 165
+    Str: 156
+    Agi: 149
+    Vit: 110
+    Int: 198
+    Dex: 258
+    Luk: 92
+    AttackRange: 9
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Dark
+    ElementLevel: 2
+    WalkSpeed: 170
+    AttackDelay: 1200
+    AttackMotion: 900
+    ClientAttackMotion: 480
+    DamageMotion: 420
+    Ai: 05
+    Drops:
+      - Item: Frayed_Banner
+        Rate: 3000
+      - Item: Slain_Warlock_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31653
+    AegisName: A5_SLAIN_CUTTHROAT
+    Name: Slain Cutthroat
+    Level: 193
+    Hp: 504000
+    BaseExp: 114300
+    JobExp: 147400
+    Attack: 4493
+    Attack2: 457
+    Defense: 245
+    MagicDefense: 131
+    Str: 206
+    Agi: 216
+    Vit: 126
+    Int: 80
+    Dex: 246
+    Luk: 96
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Dark
+    ElementLevel: 2
+    WalkSpeed: 140
+    AttackDelay: 1000
+    AttackMotion: 600
+    ClientAttackMotion: 480
+    DamageMotion: 300
+    Ai: 13
+    Drops:
+      - Item: Mead_Dregs
+        Rate: 3000
+      - Item: Slain_Cutthroat_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31654
+    AegisName: A5_SLAIN_OUTRIDER
+    Name: Slain Outrider
+    Level: 194
+    Hp: 440000
+    BaseExp: 146900
+    JobExp: 189500
+    Attack: 4480
+    Attack2: 342
+    Defense: 292
+    MagicDefense: 129
+    Str: 236
+    Agi: 106
+    Vit: 174
+    Int: 64
+    Dex: 225
+    Luk: 68
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Demihuman
+    Element: Neutral
+    ElementLevel: 2
+    WalkSpeed: 180
+    AttackDelay: 1900
+    AttackMotion: 1200
+    ClientAttackMotion: 900
+    DamageMotion: 480
+    Ai: 13
+    Drops:
+      - Item: Frayed_Banner
+        Rate: 3000
+      - Item: Slain_Outrider_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31655
+    AegisName: A5_THIRD_BENCH
+    Name: The Third Bench
+    Level: 194
+    Hp: 12000000
+    BaseExp: 620000
+    JobExp: 799800
+    Attack: 5050
+    Attack2: 1900
+    Defense: 290
+    MagicDefense: 170
+    Str: 256
+    Agi: 172
+    Vit: 188
+    Int: 172
+    Dex: 242
+    Luk: 112
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Dark
+    ElementLevel: 4
+    WalkSpeed: 200
+    AttackDelay: 1000
+    AttackMotion: 864
+    ClientAttackMotion: 800
+    DamageMotion: 480
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Shared_Cup
+        Rate: 10000
+      - Item: Gold_Chest_Key
+        Rate: 3000
+      - Item: Elunium
+        Rate: 1500
+      - Item: Oridecon
+        Rate: 1000
+      - Item: The_Third_Bench_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31656
+    AegisName: A5_TORSTEN
+    Name: Torsten
+    Level: 194
+    Hp: 2400000
+    Attack: 5050
+    Attack2: 1900
+    Defense: 290
+    MagicDefense: 170
+    Str: 256
+    Agi: 172
+    Vit: 188
+    Int: 172
+    Dex: 242
+    Luk: 112
+    AttackRange: 2
+    SkillRange: 14
+    ChaseRange: 14
+    Size: Medium
+    Race: Demihuman
+    Element: Dark
+    ElementLevel: 4
+    WalkSpeed: 180
+    AttackDelay: 1000
+    AttackMotion: 864
+    DamageMotion: 480
+    Class: Boss
+    Modes:
+      CanMove: true
+      CanAttack: true
+      Aggressive: true
+      Detector: true
+  - Id: 31657
+    AegisName: A5_HALLBERA
+    Name: Hallbera
+    Level: 194
+    Hp: 2400000
+    Attack: 5050
+    Attack2: 1900
+    Defense: 290
+    MagicDefense: 170
+    Str: 256
+    Agi: 172
+    Vit: 188
+    Int: 172
+    Dex: 242
+    Luk: 112
+    AttackRange: 1
+    SkillRange: 14
+    ChaseRange: 14
+    Size: Medium
+    Race: Demihuman
+    Element: Neutral
+    ElementLevel: 4
+    WalkSpeed: 180
+    AttackDelay: 1000
+    AttackMotion: 864
+    DamageMotion: 480
+    Class: Boss
+    Modes:
+      CanMove: true
+      Detector: true
+  - Id: 31658
+    AegisName: A5_ULFAR
+    Name: Ulfar
+    Level: 194
+    Hp: 2400000
+    Attack: 5050
+    Attack2: 1900
+    Defense: 290
+    MagicDefense: 170
+    Str: 256
+    Agi: 172
+    Vit: 188
+    Int: 172
+    Dex: 242
+    Luk: 112
+    AttackRange: 1
+    SkillRange: 14
+    ChaseRange: 14
+    Size: Medium
+    Race: Demihuman
+    Element: Dark
+    ElementLevel: 4
+    WalkSpeed: 180
+    AttackDelay: 1000
+    AttackMotion: 864
+    DamageMotion: 480
+    Class: Boss
+    Modes:
+      CanMove: true
+      Detector: true
+  - Id: 31659
+    AegisName: A5_SOLVEIG
+    Name: Solveig
+    Level: 194
+    Hp: 2400000
+    Attack: 5050
+    Attack2: 1900
+    Defense: 290
+    MagicDefense: 170
+    Str: 256
+    Agi: 172
+    Vit: 188
+    Int: 172
+    Dex: 242
+    Luk: 112
+    AttackRange: 1
+    SkillRange: 14
+    ChaseRange: 14
+    Size: Medium
+    Race: Demihuman
+    Element: Neutral
+    ElementLevel: 4
+    WalkSpeed: 180
+    AttackDelay: 1000
+    AttackMotion: 864
+    DamageMotion: 480
+    Class: Boss
+    Modes:
+      CanMove: true
+      Detector: true
+  - Id: 31660
+    AegisName: A5_SKORRI
+    Name: Skorri
+    Level: 194
+    Hp: 2400000
+    Attack: 5050
+    Attack2: 1900
+    Defense: 290
+    MagicDefense: 170
+    Str: 256
+    Agi: 172
+    Vit: 188
+    Int: 172
+    Dex: 242
+    Luk: 112
+    AttackRange: 1
+    SkillRange: 14
+    ChaseRange: 14
+    Size: Medium
+    Race: Demihuman
+    Element: Dark
+    ElementLevel: 4
+    WalkSpeed: 180
+    AttackDelay: 1000
+    AttackMotion: 864
+    DamageMotion: 480
+    Class: Boss
+    Modes:
+      CanMove: true
+      CanAttack: true
+      Aggressive: true
+      Detector: true
+  - Id: 31661
+    AegisName: SLAIN_SHIELD
+    Name: Shield
+    Level: 190
+  - Id: 31662
+    AegisName: SLAIN_WHIP
+    Name: Whip
+    Level: 190
+  - Id: 31663
+    AegisName: SLAIN_MANDOLIN
+    Name: Mandolin
+    Level: 190
+  - Id: 31664
+    AegisName: SLAIN_WAND
+    Name: Wand
+    Level: 190
+  - Id: 31665
+    AegisName: SLAIN_KATAR
+    Name: Katar
+    Level: 190
+  - Id: 31666
+    AegisName: SLAIN_LANCE
+    Name: Lance
+    Level: 190
+  - Id: 31667
+    AegisName: HALL_CUP
+    Name: Cup
+    Level: 190
+  # The client's look for the Slain Outrider: the official entry is empty in db/re.
+  - Id: 21652
+    AegisName: GH_WHITEKNIGHT
+    Name: White Knight
+    Level: 194
   # The Gathering Garden's pests, and the plants that get up when they're overfed (npc/custom/garden.txt, #231). The
   # garden raises them from level 15 to the players' level. They give no EXP and drop nothing: what they're for is
   # feeding the beds.

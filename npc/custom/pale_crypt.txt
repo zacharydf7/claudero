@@ -738,11 +738,11 @@ a4_crypt02,150,32,4	script	Nib#crypt	20939,{
 	}
 	mes "So that's all of it. Every name. I could read it out now. I don't know if I should. She's gone, and I never " +
 		"asked her why, about any of them.";
-	mes "^777777What you tell her can't be changed later.^000000";
+	mes "^777777If Nib keeps it, she gives you 25 Ferry Pennies a day. If she burns it, the Ferryman's prices drop " +
+		"by a fifth. If the Ferryman gets it, every Soulfall boss gives you 15 Ferry Pennies. What you tell her can't be " +
+		"changed later.^000000";
 	next;
-	.@choice = select("Keep it, Nib. Read it your way. (25 Ferry Pennies a day from her):" +
-		"Burn it. Let them choose. (the Ferryman's prices drop by a fifth):" +
-		"Give it to the Ferryman. (15 Ferry Pennies for every Soulfall boss)");
+	.@choice = select("Keep it, Nib. Read it your way.:Burn it. Let them choose.:Give it to the Ferryman.");
 	mes "[Nib]";
 	switch (.@choice) {
 	case 1:

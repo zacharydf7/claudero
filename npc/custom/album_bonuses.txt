@@ -1090,6 +1090,13 @@ OnInit:
 	callsub S_Card, 63316, 8, 1, 2, 3, 4, 5, 103, 2, 3, 4, 5, 6, 2, 1, 2, 3, 3, 3;	// Nameless Shield Card
 	callsub S_Card, 63317, 4, 1, 2, 3, 4, 5, 8, 1, 2, 3, 4, 5, 137, 500, 1000, 1500, 2000, 2500;	// Forge Hand Card
 	callsub S_Card, 63318, 14, 1, 2, 3, 4, 5, 16, 1, 2, 3, 4, 5, 8, 1, 2, 3, 4, 5;	// Piecework Card
+	callsub S_Card, 63319, 28, 2, 3, 4, 5, 6, 101, 2, 3, 4, 5, 6, 8, 1, 2, 3, 4, 5;	// Slain Templar Card
+	callsub S_Card, 63320, 37, 1, 2, 3, 4, 5, 10, 1, 2, 3, 4, 5, 135, 500, 1000, 1500, 2000, 2500;	// Slain Dancer Card
+	callsub S_Card, 63321, 3, 1, 2, 3, 4, 4, 25, -1, -2, -3, -4, -5, 8, 1, 2, 3, 4, 4;	// Slain Piper Card
+	callsub S_Card, 63322, 15, 4, 7, 11, 14, 18, 62, 2, 3, 4, 5, 6;	// Slain Warlock Card
+	callsub S_Card, 63323, 101, 2, 3, 5, 6, 8, 30, 2, 3, 4, 5, 6, 128, 500, 1000, 1500, 2000, 2500;	// Slain Cutthroat Card
+	callsub S_Card, 63324, 8, 1, 2, 3, 4, 5, 1, 1, 2, 3, 3, 3, 28, 1, 2, 3, 4, 5;	// Slain Outrider Card
+	callsub S_Card, 63325, 6, 1, 2, 3, 3, 3, 8, 1, 2, 3, 4, 5, 10, 1, 2, 3, 4, 5;	// The Third Bench Card
 	callsub S_Card, 63786, 8, 2, 3, 4, 5, 6, 2, 1, 2, 2, 2, 2;	// Withered Willow Card
 	callsub S_Card, 63787, 83, 4, 7, 11, 14, 18, 7, 30, 60, 90, 120, 150;	// Lost Woodsman Card
 	callsub S_Card, 63788, 13, 2, 4, 6, 8, 10, 144, 150, 300, 450, 600, 750;	// Grave Spore Card

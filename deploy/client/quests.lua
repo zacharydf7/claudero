@@ -1442,6 +1442,34 @@ QuestInfoList[95022] = {
 	},
 	Summary = "The Unlit Forge"
 }
+QuestInfoList[95023] = {
+	Title = "Nobody's Hammer: The Empty Bed",
+	Description = {
+		"On the night the hammering started, somebody in the Restless Hall got up and never lay down again. Look at the four empty beds, in rooms 8, 21, 32 and 44, which your mini-map marks. Then lift the blanket on hers and tell Aslaug, in the south hall, what's under it. The hatch in the southeast of the Unlit Forge leads down to the hall."
+	},
+	Summary = "The Restless Hall"
+}
+QuestInfoList[95024] = {
+	Title = "Nobody's Hammer: Who Vouches for the Living",
+	Description = {
+		"Nobody living goes down the pit unless the slain speak for them. Beat the five on the Third Bench, in the north of the Restless Hall, then talk to Aslaug in the south hall. They're back about 30 minutes after they fall. During the Feast they won't fight."
+	},
+	Summary = "The Restless Hall"
+}
+QuestInfoList[95025] = {
+	Title = "Names for the Nameless",
+	Description = {
+		"Brokka gave you five tags and a list of eight names the Hall has lost. There are five cups turned over at the long table in the east hall of the Restless Hall, which your mini-map marks. Decide who sits at each and hang a tag on it, then tell Egil, in the south hall. There's no wrong choice, and you can take a name back until you've told him."
+	},
+	Summary = "The Restless Hall"
+}
+QuestInfoList[95026] = {
+	Title = "Six Full Cups",
+	Description = {
+		"Carry Egil's six cups from the south hall of the Restless Hall to Vigdis at the high table, in the north, within 75 seconds. Each hit you take spills one, and a teleport spills them all. She takes four or more. If you lose them, Egil has more."
+	},
+	Summary = "The Restless Hall"
+}
 
 -- Act 2 (npc/custom/act2_quests.txt)
 QuestInfoList[90101] = {
@@ -2234,4 +2262,16 @@ QuestInfoList[97018] = {
 		"Somebody is hammering under the ruined Einherjar Forge. A stair at the forge's south end leads down to the Unlit Forge, for levels 185 to 189. If you've finished An Empty Chair, talk to the Skyward Seer in Skyreach first."
 	},
 	Summary = "Act 5"
+}
+QuestInfoList[97019] = {
+	Title = "Nobody's Hammer: Four Beds",
+	Description = {
+		"The four empty beds in the Restless Hall:",
+		"- Room 8: \"Boots under the bed. A glove on the nail. The blanket is folded.\"",
+		"- Room 21: \"No boots. Nothing on the nail. The blanket is pressed flat along one edge, where somebody sat.\"",
+		"- Room 32: \"Boots by the door. Nothing on the nail. The blanket is on the floor.\"",
+		"- Room 44: \"No boots. A horn on the nail. The blanket has never been touched.\"",
+		"- Aslaug: \"She never took her boots off. She brought nothing with her. She didn't sleep.\""
+	},
+	Summary = "The Restless Hall"
 }

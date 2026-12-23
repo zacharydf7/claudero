@@ -23,7 +23,7 @@ OnInit:
 	// The zeny for each step of 100 slots, from 100 to 200 and on up to $@LockerMost.
 	setarray $@LockerGrow, 1000000, 2000000, 4000000, 8000000, 16000000;
 	$@LockerMost = 100 * (getarraysize($@LockerGrow) + 1);
-	setarray $@LockerKind$, "Cards", "Supplies", "Materials and loot", "Gear", "Uniques, set items and mythics",
+	setarray $@LockerKind$, "Cards", "Supplies", "Materials and loot", "Gear", "Uniques, sets and mythics",
 		"Costumes";
 	// The storages' tables, with the same columns as `storage`.
 	query_sql "CREATE TABLE IF NOT EXISTS `gear_locker` LIKE `storage`";
@@ -192,8 +192,9 @@ function	script	F_LockerManage	{
 				if (.@kinds & (1 << .@k))
 					.@takes$[getarraysize(.@takes$)] = $@LockerKind$[.@k];
 			mes "Quick Stash puts here: " + (getarraysize(.@takes$) ? implode(.@takes$, ", ") : "nothing yet") + ".";
-			.@grow$ = .@slots < $@LockerMost ? "Add 100 slots (" +
-				callfunc("F_InsertComma", $@LockerGrow[.@slots / 100 - 1]) + " zeny)" : "";
+			.@grow$ = "";
+			if (.@slots < $@LockerMost)
+				.@grow$ = "Add 100 slots (" + callfunc("F_InsertComma", $@LockerGrow[.@slots / 100 - 1]) + " zeny)";
 			.@do = select("Rename it:Choose what Quick Stash puts here:" + .@grow$ + ":Back");
 			next;
 			if (.@do == 4)
@@ -244,8 +245,10 @@ function	script	F_LockerRules	{
 			for (.@id = $@LockerFirst; .@id < getarg(1) && .@first$ == ""; .@id++)
 				if (getd("#LockerSlots" + .@id) && (getd("#LockerKinds" + .@id) & (1 << .@k)))
 					.@first$ = getd("#LockerName" + .@id + "$");
+			if (.@first$ != "")
+				mes "^0000FF" + $@LockerKind$[.@k] + "^000000: " + .@first$ + " gets them first.";
 			.@menu$ += (getd(.@var$) & (1 << .@k) ? "^0000FF" + $@LockerKind$[.@k] + " - on^000000" :
-				$@LockerKind$[.@k] + " - off") + (.@first$ != "" ? " (" + .@first$ + " gets them first)" : "") + ":";
+				$@LockerKind$[.@k] + " - off") + ":";
 		}
 		.@k = select(.@menu$ + "Done") - 1;
 		if (.@k >= getarraysize($@LockerKind$)) {

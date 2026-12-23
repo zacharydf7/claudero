@@ -947,19 +947,17 @@ S_Bargain:
 			continue;
 		}
 		.@c = LabDealCurse[.@d];
-		.@cursed$ = getelementofarray(getvariableofnpc(.CurseName$, "Labyrinth"), .@c);
-		.@curse$ = .@cursed$ + " (" + getelementofarray(getvariableofnpc(.CurseText$, "Labyrinth"), .@c) + ")";
+		.@curse$ = getelementofarray(getvariableofnpc(.CurseName$, "Labyrinth"), .@c) + " ("
+			+ getelementofarray(getvariableofnpc(.CurseText$, "Labyrinth"), .@c) + ")";
 		if (.@kind == 3) {
 			.@c = LabDealCurse2[.@d];
-			.@cursed$ += ", " + getelementofarray(getvariableofnpc(.CurseName$, "Labyrinth"), .@c);
 			.@curse$ += " and " + getelementofarray(getvariableofnpc(.CurseName$, "Labyrinth"), .@c) + " ("
 				+ getelementofarray(getvariableofnpc(.CurseText$, "Labyrinth"), .@c) + ")";
 		}
 		.@pact$ = getelementofarray(getvariableofnpc(.PactName$, "Labyrinth"), .@kind);
-		mes "^0000FF" + .@pact$ + ":^000000 " + .@gain$ + " ^FF0000Curse: " + .@curse$ + ".^000000";
-		.@menu$ += .@pact$ + " - " + .@what$ + " (" + .@cursed$ + "):";
+		mes "^0000FF" + (.@d + 1) + ". " + .@pact$ + ":^000000 " + .@gain$ + " ^FF0000Curse: " + .@curse$ + ".^000000";
+		.@menu$ += (.@d + 1) + ". " + .@pact$ + " - " + .@what$ + ":";
 	}
-	next;
 	.@d = select(.@menu$ + "Walk away") - 1;
 	if (.@d >= 2 || LabClaim == 'Serial || LabDealAt != 'Serial)
 		return;

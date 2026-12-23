@@ -4139,4 +4139,8 @@ a5_works.rsw#1@mcd.rsw#
 a5_works.gat#1@mcd.gat#
 a5_works.gnd#1@mcd.gnd#
 유저인터페이스\map\a5_works.bmp#유저인터페이스\map\1@mcd.bmp#
+a5_beds.rsw#jor_tmple2.rsw#
+a5_beds.gat#jor_tmple2.gat#
+a5_beds.gnd#jor_tmple2.gnd#
+유저인터페이스\map\a5_beds.bmp#유저인터페이스\map\jor_tmple2.bmp#
 // --- End of custom maps ---

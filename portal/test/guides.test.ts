@@ -390,7 +390,8 @@ test("waystonesGuide_ShouldGiveTheGamesDropsAndTiers_WhenGivenTheKillHookAndEach
   const nearest = (level: number) => Math.trunc((level - base) / step);
   const { monsters } = loadDatabase();
   const areas = [
-    /^a1_ember/, /^a2_(glass|sealed)/, /^a3_(tide|shrine)/, /^a4_(soul|crypt)/, /^a5_(isles|coil|rime|vault)/, /^a5_works/,
+    /^a1_ember/, /^a2_(glass|sealed)/, /^a3_(tide|shrine)/, /^a4_(soul|crypt)/, /^a5_(isles|coil|rime|vault)/,
+    /^a5_(works|beds)/,
   ].map((maps) => {
     const found = monsters.filter((mob) => mob.maps.some(([map]) => maps.test(map)));
     assert.ok(found.some((mob) => mob.kind === "boss"), `a boss on ${maps}`);

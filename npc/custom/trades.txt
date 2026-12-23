@@ -57,17 +57,17 @@ OnInit:
 		"a1_den", "a2_fild04", "a2_fild05", "a3_nest", "a3_fild02", "a4_shore", "a4_abbey01", "a5_forge", "a5_tem01",
 		"a1_ember01", "a1_ember02", "a1_ember03", "a2_glass01", "a2_glass02", "a2_sealed", "a3_tide01", "a3_tide02",
 		"a3_shrine", "a4_soul01", "a4_soul02", "a4_soul03", "a4_crypt01", "a4_crypt02", "a5_isles",
-		"a5_coil", "a5_rime", "a5_vault01", "a5_vault02", "a5_works";
+		"a5_coil", "a5_rime", "a5_vault01", "a5_vault02", "a5_works", "a5_beds";
 	setarray $@RichTrade,
 		6, 1, 4, 2, 5, 1, 4, 6, 3,
 		3, 2, 4, 6, 4, 2, 3, 5,
 		1, 3, 5, 1, 2, 4, 1,
-		5, 4, 6, 3, 6;
+		5, 4, 6, 3, 6, 5;
 	setarray $@RichChance,
 		8, 9, 9, 10, 10, 11, 11, 12, 12,
 		14, 14, 14, 16, 16, 16, 18, 18,
 		18, 20, 20, 20, 20, 20, 22,
-		22, 22, 22, 22, 22;
+		22, 22, 22, 22, 22, 22;
 
 	// A crate holds this many materials, and this many more for each act or each Waystone tier.
 	$@CrateSize = 12;
@@ -98,8 +98,11 @@ function	script	F_CrateChoose	{
 	mes RunCrate ? "Right now you get a crate for ^0000FF" + $@TradeName$[RunCrate] + "^000000."
 		: "You're not getting one right now.";
 	next;
-	for (.@i = 1; .@i < getarraysize($@TradeName$); .@i++)
-		.@menu$ += $@TradeName$[.@i] + " - " + $@TradeFor$[.@i] + ":";
+	mes "[" + getarg(0) + "]";
+	for (.@i = 1; .@i < getarraysize($@TradeName$); .@i++) {
+		mes "^0000FF" + $@TradeName$[.@i] + "^000000: " + $@TradeFor$[.@i] + ".";
+		.@menu$ += $@TradeName$[.@i] + ":";
+	}
 	.@pick = select(.@menu$ + "No crate:Never mind");
 	mes "[" + getarg(0) + "]";
 	if (.@pick > .@i) {

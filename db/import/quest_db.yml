@@ -726,6 +726,17 @@ Body:
     Title: "Nobody's Hammer: Down the Line"
   - Id: 95022
     Title: Brokka's Hoist
+  - Id: 95023
+    Title: "Nobody's Hammer: The Empty Bed"
+  - Id: 95024
+    Title: "Nobody's Hammer: Who Vouches for the Living"
+    Targets:
+      - Mob: A5_THIRD_BENCH
+        Count: 1
+  - Id: 95025
+    Title: Names for the Nameless
+  - Id: 95026
+    Title: Six Full Cups
   - Id: 90101
     Title: The Embalmer
     Targets:
@@ -997,3 +1008,5 @@ Body:
     Title: "The Commission: Scratched Orders"
   - Id: 97018
     Title: "Where Next: The Forge's Heart"
+  - Id: 97019
+    Title: "Nobody's Hammer: Four Beds"

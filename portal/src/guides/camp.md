@@ -60,6 +60,13 @@ Once you've beaten her, Skyreach's cook also makes two dishes from Skyfall's dro
   Feather.
 - **Cloudberry tart:** skills cost 15% less SP, and freezing resistance +20%. Takes 5 Storm Barley and 5 Ogre Salt.
 
+Once you've finished **Down the Line** in [the Forge's Heart](/guide/forge), Skyreach's cook also makes two dishes from
+that place's drops, at 400,000 zeny each:
+
+- **Ashproof broth:** 25% less damage from Fire attacks, and nothing can set you on fire. Takes 5 Cold Rivet and 5
+  Frayed Banner.
+- **Hearth loaf:** natural HP and SP recovery +100%, even while you walk. Takes 5 Casting Sand and 5 Mead Dregs.
+
 Meals stack with the Cash Shop's stat foods, resist potions, Battle Manuals and Bubble Gum. Every meal but the
 warding broth lasts through death. Eating a meal again while it's working starts its hour over, but the cook won't
 serve a dish while something stronger is already giving you the same boost.

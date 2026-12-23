@@ -1790,7 +1790,7 @@ OnTalk:
 	mes "I leave alone anything you're wearing, have marked as a favorite, refined or put cards in.";
 	mes "Masterworks give twice the dust, but I only take them through Salvage one item.";
 	next;
-	switch (select("Salvage all plain gear:Salvage all plain and Magic gear (up to 2 bonuses):"
+	switch (select("Salvage all plain gear:Salvage all gear with up to 2 bonuses:"
 		+ "Salvage all gear, Rare included:Salvage one item:Trade Shard Dust for shards:Never mind")) {
 	case 1:
 		.@max = 0;

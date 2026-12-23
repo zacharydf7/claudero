@@ -168,10 +168,12 @@ function	script	F_ConsignShop	{
 		}
 		mes .@seller$ + " has " + .@n + (.@n == 1 ? " thing" : " things") + " for sale.";
 		for (.@i = 0; .@i < .@n; .@i++) {
-			.@menu$[.@i] = callfunc("F_ConsignName", .@id[.@i], .@refine[.@i], .@identify[.@i], .@c0[.@i], .@c1[.@i],
+			.@what$ = callfunc("F_ConsignName", .@id[.@i], .@refine[.@i], .@identify[.@i], .@c0[.@i], .@c1[.@i],
 				.@c2[.@i], .@c3[.@i], .@step[.@i]) + " - " + callfunc("F_InsertComma", .@price[.@i]) + "z";
 			if (.@left[.@i] > 1)
-				.@menu$[.@i] += " each, " + .@left[.@i] + " left";
+				.@what$ += " each, " + .@left[.@i] + " left";
+			mes (.@i + 1) + ". " + .@what$;
+			.@menu$[.@i] = (.@i + 1) + ". " + replacestr(getitemname(.@id[.@i]), ":", " -");
 		}
 		.@menu$[.@n] = "Leave";
 		.@pick = select(implode(.@menu$, ":")) - 1;
@@ -412,10 +414,11 @@ function	script	F_ConsignMine	{
 		for (.@i = 0; .@i < .@n; .@i++) {
 			.@name$[.@i] = callfunc("F_ConsignName", .@id[.@i], .@refine[.@i], .@identify[.@i], .@c0[.@i], .@c1[.@i],
 				.@c2[.@i], .@c3[.@i], .@step[.@i]);
-			.@menu$[.@i] = .@name$[.@i] + (.@left[.@i] > 1 ? " x " + .@left[.@i] : "") + " - "
+			mes (.@i + 1) + ". " + .@name$[.@i] + (.@left[.@i] > 1 ? " x " + .@left[.@i] : "") + " - "
 				+ callfunc("F_InsertComma", .@price[.@i]) + "z" + (.@left[.@i] > 1 ? " each" : "") + ", "
 				+ (.@hours[.@i] >= 24 ? (.@hours[.@i] / 24) + "d" : (.@hours[.@i] < 1 ? "<1" : .@hours[.@i]) + "h")
 				+ " left";
+			.@menu$[.@i] = (.@i + 1) + ". " + replacestr(getitemname(.@id[.@i]), ":", " -");
 		}
 		.@menu$[.@n] = "Back";
 		.@pick = select(implode(.@menu$, ":")) - 1;

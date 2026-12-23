@@ -186,6 +186,11 @@ function	script	F_Burst	{
 	return;
 }
 
+// F_TheName <monster's name>: "the Wolf", but "The Third Bench" as it is.
+function	script	F_TheName	{
+	return substr(getarg(0) + "    ", 0, 3) == "The " ? getarg(0) : "the " + getarg(0);
+}
+
 // F_AreaLegacy "<variable>", <bit>, <xp>, <name>: Legacy XP for one of an area's quests, once per account. The account
 // variable's bits keep which ones have given it.
 function	script	F_AreaLegacy	{

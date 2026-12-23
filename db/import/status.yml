@@ -286,6 +286,22 @@ Body:
     Script: |
       bonus bUseSPrate, -getstatus(SC_CAMP_CLOUD, 1);
       bonus2 bResEff,Eff_Freeze, getstatus(SC_CAMP_CLOUD, 2) * 100;
+  - Status: Camp_Coal
+    Icon: EFST_RESIST_PROPERTY_FIRE
+    Flags:
+      NoRemoveOnDead: true
+      NoDispell: true
+    Script: |
+      bonus2 bSubEle,Ele_Fire, getstatus(SC_CAMP_COAL, 1);
+      bonus2 bResEff,Eff_Burning, 10000;
+  - Status: Camp_Loaf
+    Icon: EFST_MINOR_BBQ
+    Flags:
+      NoRemoveOnDead: true
+      NoDispell: true
+    Script: |
+      bonus bHPrecovRate, getstatus(SC_CAMP_LOAF, 1);
+      bonus bSPrecovRate, getstatus(SC_CAMP_LOAF, 1);
   # The rules of the Allfather's Vault (npc/custom/allfathers_vault.txt), a bit for each relic. The Spear's (1) are here,
   # and the Hammer's, Ring's and Cloak's in battle_relic_damage: nothing misses, and everyone's armor counts 20% less.
   - Status: Relic_Rule

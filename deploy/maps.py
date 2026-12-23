@@ -346,6 +346,7 @@ CLONES += rift_clones(7)
 # The Forge's Heart (levels 185 to 200, #237), from Act 5's end: the works under the old Einherjar Forge.
 CLONES += [
     ("a5_works", "1@mcd", "The Unlit Forge", 160),
+    ("a5_beds", "jor_tmple2", "The Restless Hall", 202),
 ]
 
 BEGIN = "// --- Custom maps, written by deploy/maps.py ---"

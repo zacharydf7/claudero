@@ -6,23 +6,25 @@
 //= menu (#52, #64): HIT, FLEE and CRIT from Act 2, ATK and MATK from Act 3, Max HP and SP with their recovery from Act
 //= 4, and more healing received in Act 5. Prices and every boost but experience, drops and healing grow with the act.
 //= Every cook makes the menu of the furthest act whose camp the character has opened (#192), so a hunter who comes back
-//= to an earlier camp gets the same dishes as at the last one. A player can order everything the cook makes at once,
-//= or a usual of their own choosing, and the stew costs more for its strength (#91). Hunter's Rest's cook also makes
-//= two Emberfall dishes from Emberfall drops, for characters who have beaten the Valkyrie Queen (#164): a roast for ATK
-//= and MATK and a broth against bosses' blows. Dunewatch's cook makes two from the Glassfall's drops for them too
-//= (#191): a stew against ranged attacks and a tea for quicker casting; Vinehaven's two from the Tidefall's (#205): a
-//= salad against poison and silence, and a chowder against Water attacks; and Act 4's two from Soulfall's: a soup
-//= against Undead and Demon monsters, and pretzels that give HP and SP back for each kill. Act 5's makes two from
-//= Skyfall's (#236): a stew that keeps its eater from being knocked back, and a tart for cheaper skills. Act 1's cook
-//= is the one with the Spoiled Rations quest (act1_side.txt); the others are below. Meals use their own statuses or
-//= ones the Cash Shop's items don't (#54), so they stack with the +10 stat foods, resist potions, Battle Manuals and
-//= Bubble Gum. A stew is ordinary stat food, which stacks with the Cash Shop's; experience, drops and the broth's
-//= resist use SC_CAMP_EXP, SC_CAMP_DROP and SC_CAMP_WARD, Emberfall's dishes SC_CAMP_FORGE and SC_CAMP_ASH, the
-//= Glassfall's SC_CAMP_GLASS and SC_CAMP_STORM, the Tidefall's SC_CAMP_KELP and SC_CAMP_PEARL, Soulfall's
-//= SC_CAMP_MARROW and SC_CAMP_LIGHT, and Skyfall's SC_CAMP_GALE and SC_CAMP_CLOUD. All but the resist survive death
-//= (some through db/import/status.yml). A meal can be eaten again while its statuses are active, which starts its hour
-//= over (#75), but not while one of them is stronger than the meal's, whatever gave it: the meal would be wasted, or
-//= for ATK and MATK (which ignore levels) would replace the stronger effect with a weaker one.
+//= to an earlier camp gets the same dishes as at the last one. A player can order everything the cook makes at once, or
+//= a usual of their own choosing, and the stew costs more for its strength (#91). Hunter's Rest's cook also makes two
+//= Emberfall dishes from Emberfall drops, for characters who have beaten the Valkyrie Queen (#164): a roast for ATK and
+//= MATK and a broth against bosses' blows. Dunewatch's cook makes two from the Glassfall's drops for them too (#191): a
+//= stew against ranged attacks and a tea for quicker casting; Vinehaven's two from the Tidefall's (#205): a salad
+//= against poison and silence, and a chowder against Water attacks; and Act 4's two from Soulfall's: a soup against
+//= Undead and Demon monsters, and pretzels that give HP and SP back for each kill. Act 5's makes two from Skyfall's
+//= (#236): a stew that keeps its eater from being knocked back, and a tart for cheaper skills; and two more from the
+//= Forge's Heart's, once Down the Line is done (#237): a broth against Fire and burning, and a loaf for natural
+//= recovery. Act 1's cook is the one with the Spoiled Rations quest (act1_side.txt); the others are below. Meals use
+//= their own statuses or ones the Cash Shop's items don't (#54), so they stack with the +10 stat foods, resist potions,
+//= Battle Manuals and Bubble Gum. A stew is ordinary stat food, which stacks with the Cash Shop's; experience, drops
+//= and the broth's resist use SC_CAMP_EXP, SC_CAMP_DROP and SC_CAMP_WARD, Emberfall's dishes SC_CAMP_FORGE and
+//= SC_CAMP_ASH, the Glassfall's SC_CAMP_GLASS and SC_CAMP_STORM, the Tidefall's SC_CAMP_KELP and SC_CAMP_PEARL,
+//= Soulfall's SC_CAMP_MARROW and SC_CAMP_LIGHT, Skyfall's SC_CAMP_GALE and SC_CAMP_CLOUD, and the Forge's Heart's
+//= SC_CAMP_COAL and SC_CAMP_LOAF. All but the resist survive death (some through db/import/status.yml). A meal can be
+//= eaten again while its statuses are active, which starts its hour over (#75), but not while one of them is stronger
+//= than the meal's, whatever gave it: the meal would be wasted, or for ATK and MATK (which ignore levels) would replace
+//= the stronger effect with a weaker one.
 //============================================================
 
 // callfunc "F_CampMeal", <act>: the menu of that act's Camp Cook. A player's usual is a bit for each dish in
@@ -93,14 +95,21 @@ function	script	F_CampMeal	{
 	.@gale = 10;
 	.@cloud = 15;
 	.@thaw = 20;
+	// The Forge's Heart's dishes (#237), from Skyreach's cook once Down the Line (95021) is done: Cold Rivets and a
+	// Frayed Banner for the broth, Casting Sand and Mead Dregs for the loaf, five of each.
+	setarray .@works, 60580, 60582, 60579, 60581;
+	.@worksOpen = .@camp == 5 && checkquest(95021) == 2;
+	.@worksZeny = 400000;
+	.@coal = 25;
+	.@loaf = 100;
 	// Every dish and the menu's options after them.
-	.@dishes = 17;
+	.@dishes = 19;
 
 	// Each dish d: its name, its effect short enough for a menu option (they don't wrap) and in full, the act it first
 	// appears in, what it takes (.@na of the first common drop, .@nb of the second, .@nr of the rare one and .@zeny),
 	// and its statuses: .@count of them in .@sc, .@val and .@val2 from .@first. Most take five of each common drop and
-	// the act's price; Emberfall's, the Glassfall's, the Tidefall's, Soulfall's and Skyfall's take their own two drops
-	// (.@ia and .@ib) instead. .@here marks the dishes this cook makes for this character.
+	// the act's price; those of the areas after Act 5 take their own two drops (.@ia and .@ib) instead.
+	// .@here marks the dishes this cook makes for this character.
 	for (.@d = 0; .@d < .@dishes; .@d++) {
 		.@from[.@d] = 1;
 		.@ia[.@d] = .@a;
@@ -288,10 +297,32 @@ function	script	F_CampMeal	{
 			setarray .@val[.@s], .@cloud;
 			setarray .@val2[.@s], .@thaw;
 			break;
+		case 17:
+			.@name$[.@d] = "Ashproof broth";
+			.@short$[.@d] = "No burning, " + .@coal + "% less Fire damage";
+			.@effect$[.@d] = .@coal + "% less damage from Fire attacks and full protection from burning";
+			.@worksDish[.@d] = 1;
+			.@ia[.@d] = .@works[0];
+			.@ib[.@d] = .@works[1];
+			.@zeny[.@d] = .@worksZeny;
+			setarray .@sc[.@s], SC_CAMP_COAL;
+			setarray .@val[.@s], .@coal;
+			break;
+		case 18:
+			.@name$[.@d] = "Hearth loaf";
+			.@short$[.@d] = "+" + .@loaf + "% HP and SP recovery, even while walking";
+			.@effect$[.@d] = "+" + .@loaf + "% natural HP and SP recovery (even while you walk)";
+			.@worksDish[.@d] = 1;
+			.@ia[.@d] = .@works[2];
+			.@ib[.@d] = .@works[3];
+			.@zeny[.@d] = .@worksZeny;
+			setarray .@sc[.@s], SC_CAMP_LOAF;
+			setarray .@val[.@s], .@loaf;
+			break;
 		}
 		.@here[.@d] = .@act >= .@from[.@d] && (!.@emberDish[.@d] || .@emberOpen) && (!.@glassDish[.@d] || .@glassOpen)
 			&& (!.@tideDish[.@d] || .@tideOpen) && (!.@soulDish[.@d] || .@soulOpen)
-			&& (!.@skyDish[.@d] || .@skyOpen);
+			&& (!.@skyDish[.@d] || .@skyOpen) && (!.@worksDish[.@d] || .@worksOpen);
 		.@count[.@d] = getarraysize(.@sc) - .@s;
 		.@s += .@count[.@d];
 		if (.@from[.@d] < getarraysize(.@price))
@@ -303,13 +334,16 @@ function	script	F_CampMeal	{
 	mes "[Camp Cook]";
 	mes "Sit down and eat something. A good meal keeps a hunter going for an hour.";
 	next;
+	mes "[Camp Cook]";
 	// select hides an empty option but still counts it, so the dishes this cook doesn't make are left out without
 	// renumbering the rest.
 	// .@mine marks the dishes this cook makes.
 	for (.@d = 0; .@d < .@dishes; .@d++) {
-		.@menu$[.@d] = .@here[.@d] ? .@name$[.@d] + " (" + .@short$[.@d] + ")" : "";
-		if (.@here[.@d])
+		.@menu$[.@d] = .@here[.@d] ? .@name$[.@d] : "";
+		if (.@here[.@d]) {
 			.@mine = .@mine | (1 << .@d);
+			mes "^0000FF" + .@name$[.@d] + "^000000: " + .@short$[.@d] + ".";
+		}
 	}
 	.@menu$[.@dishes] = "Everything on the menu";
 	.@menu$[.@dishes + 1] = CampUsual ? "My usual" : "";

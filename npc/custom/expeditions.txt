@@ -69,7 +69,8 @@ S_Roster:
 			for (.@c = 1; .@c < getarraysize(.Class$); .@c++) {
 				if (.Base[.@c] == .@c) {
 					.@first[.@n++] = .@c;
-					.@menu$ += .Class$[.@c] + " (" + .Perk$[.@c] + "):";
+					.@menu$ += .Class$[.@c] + ":";
+					mes "^0000FF" + .Class$[.@c] + "^000000: " + .Perk$[.@c] + ".";
 				}
 			}
 			#ExpClass[.@a] = .@first[select(.@menu$) - 1];
@@ -90,7 +91,8 @@ S_Roster:
 		for (.@c = 1; .@c < getarraysize(.Class$); .@c++) {
 			if (.@c != #ExpClass[.@a] && .Base[.@c] == #ExpClass[.@a]) {
 				.@next[.@n++] = .@c;
-				.@menu$ += .Class$[.@c] + " (" + .Perk$[.@c] + "):";
+				.@menu$ += .Class$[.@c] + ":";
+				mes "^0000FF" + .Class$[.@c] + "^000000: " + .Perk$[.@c] + ".";
 			}
 		}
 		.@s = select(.@menu$ + "Not yet");
@@ -105,11 +107,13 @@ S_Roster:
 				if (.@t == #ExpTrait[.@a] || inarray(.@pick, .@t) >= 0)
 					continue;
 				.@pick[.@n++] = .@t;
-				.@menu$ += .Trait$[.@t] + " (" + .TraitText$[.@t] + "):";
+				.@menu$ += .Trait$[.@t] + ":";
 			}
 			next;
 			mes "[Expedition Table]";
 			mes "And which second trait?";
+			for (.@t = 0; .@t < 3; .@t++)
+				mes "^0000FF" + .Trait$[.@pick[.@t]] + "^000000: " + .TraitText$[.@pick[.@t]] + ".";
 			#ExpTrait2[.@a] = .@pick[select(.@menu$) - 1];
 		}
 		#ExpClass[.@a] = .@next[.@s - 1];
@@ -138,7 +142,9 @@ S_Send:
 		if (!callfunc("F_ExpOpen", .@r))
 			continue;
 		.@open[.@opens++] = .@r;
-		.@menu$ += .Region$[.@r] + " (level " + .Level[.@r] + ", " + .TierName$[callfunc("F_ExpTier", .@r)] + "):";
+		.@menu$ += .Region$[.@r] + ":";
+		mes "^0000FF" + .Region$[.@r] + "^000000: level " + .Level[.@r] + ", " + .TierName$[callfunc("F_ExpTier", .@r)] +
+			".";
 	}
 	if (!.@opens) {
 		mes "Your crew needs maps. Reach an act area's waypoint first.";
@@ -148,7 +154,7 @@ S_Send:
 	.@r = .@open[select(.@menu$) - 1];
 	.@menu$ = "";
 	for (.@d = 0; .@d < getarraysize(.Hours); .@d++)
-		.@menu$ += .Hours[.@d] + " hours" + (.Hours[.@d] == 24 ? " (needs a member of level 30 or more)" : "") + ":";
+		.@menu$ += .Hours[.@d] + " hours" + (.Hours[.@d] == 24 ? " (needs a level 30 member)" : "") + ":";
 	mes "For how long?";
 	.@hours = .Hours[select(.@menu$) - 1];
 	// The crew, up to 3. Counters fill the arrays, since roster slot 0 stored as 0 wouldn't count in getarraysize.
@@ -160,12 +166,14 @@ S_Send:
 				|| .@mask & 1 << .@a)
 				continue;
 			.@pick[.@picks++] = .@a;
-			.@menu$ += callfunc("F_ExpLine", .@a) + ":";
+			.@menu$ += callfunc("F_ExpName", .@a) + ", level " + #ExpLv[.@a] + ":";
 		}
 		if (!.@picks)
 			break;
 		next;
 		mes "[Expedition Table]";
+		for (.@i = 0; .@i < .@picks; .@i++)
+			mes callfunc("F_ExpLine", .@pick[.@i]) + ".";
 		mes .@crews ? "Anyone else?" : "Who goes?";
 		.@s = select(.@menu$ + (.@crews ? "That's the crew" : "Never mind"));
 		if (.@s > .@picks && !.@crews)
@@ -228,8 +236,9 @@ S_Missions:
 		}
 		.@any = 1;
 		.@left = #ExpMEnd[.@m] - gettimetick(2);
-		.@menu$ += .Region$[#ExpMRegion[.@m] - 1] + " - "
-			+ (.@left > 0 ? callfunc("Time2Str", #ExpMEnd[.@m]) + " left" : "back, collect") + ":";
+		.@menu$ += (.@m + 1) + ". " + .Region$[#ExpMRegion[.@m] - 1] + ":";
+		mes "^0000FF" + (.@m + 1) + ". " + .Region$[#ExpMRegion[.@m] - 1] + "^000000: " + (.@left > 0 ?
+			callfunc("Time2Str", #ExpMEnd[.@m]) + " left" : "back, with something to collect") + ".";
 	}
 	if (!.@any) {
 		mes "Nobody is away.";

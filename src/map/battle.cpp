@@ -6985,7 +6985,8 @@ struct Damage battle_calc_attack(int32 attack_type,block_list *bl,block_list *ta
 		tmd->hit_ele = static_cast<uint8>(battle_get_attack_element(d, *bl, *target, skill_id, skill_lv, attack_type));
 
 	// Custom: a blank tag (SC_RELIC_RULE's 64, npc/custom/unlit_forge.txt) comes off with any blow its wearer lands, so
-	// @TagBlow tells its script of one
+	// @TagBlow tells its script of one. The slain's Warlock's weapon (128, npc/custom/restless_hall.txt) notes one blow
+	// on a monster for its script to echo: @EchoDamage, until that's 0 again, and where it fell (@EchoX, @EchoY).
 	block_list* master = battle_get_master(bl);
 	map_session_data* wearer = BL_CAST(BL_PC, master != nullptr ? master : bl);
 
@@ -6994,6 +6995,11 @@ struct Damage battle_calc_attack(int32 attack_type,block_list *bl,block_list *ta
 
 		if (tag != nullptr && tag->val1 & 64)
 			pc_setreg(wearer, add_str("@TagBlow"), 1);
+		if (tag != nullptr && tag->val1 & 128 && tmd != nullptr && pc_readreg(wearer, add_str("@EchoDamage")) == 0) {
+			pc_setreg(wearer, add_str("@EchoDamage"), d.damage + d.damage2);
+			pc_setreg(wearer, add_str("@EchoX"), target->x);
+			pc_setreg(wearer, add_str("@EchoY"), target->y);
+		}
 	}
 
 	return d;

@@ -6,7 +6,8 @@
 //= After the Valkyrie Queen, Windscar Heights also has the portal to Skyfall, for levels 160 to 185 (#236): Windscar
 //= Adrift (windscar_adrift.txt) and Cloudbreak Coil (cloudbreak_coil.txt), the heights and the ridge broken loose, then
 //= Rimeholt Asunder (rimeholt_asunder.txt) and the Allfather's Vault (allfathers_vault.txt and vault_orders.txt). Under
-//= the old forge, the Forge's Heart (#237) starts with the Unlit Forge (unlit_forge.txt).
+//= the old forge, the Forge's Heart (#237) starts with the Unlit Forge (unlit_forge.txt) and goes on below it with the
+//= Restless Hall (restless_hall.txt).
 //=
 //= Skyreach > Windscar Heights > Cloudbreak Ridge > Rimeholt F1 to F3 > Allfather's Temple F1 to F3 > Einherjar Forge
 //= > Hall of the Slain, with side ways: the Wyrm's Roost below Cloudbreak Ridge, and the hall's back door to the
@@ -33,6 +34,7 @@ a5_isles	mapflag	loadevent
 a5_coil	mapflag	loadevent
 a5_rime	mapflag	loadevent
 a5_works	mapflag	loadevent
+a5_beds	mapflag	loadevent
 
 //===== Warps ================================================
 // As in the other acts, each warp sits where the original map's own warp was, and exits whose original neighbors
@@ -592,6 +594,91 @@ a5_works,207,112,8,12	monster	Nameless Shield	31644,4,20000,8000,0,2
 a5_works,175,80,12,8	monster	Nameless Shield	31644,3,20000,8000,0,2
 a5_works,129,145,0,0	boss_monster	Piecework	31646,1,1200000,300000
 
+// The Restless Hall (190-194): two feast halls, a ring road, wide lanes between and a round gallery over the pit, with 48
+// small rooms where nothing spawns (restless_hall.txt). Templars and Dancers are everywhere, Pipers mostly in the feast
+// halls, Cutthroats on the ring road, Outriders in the lanes and Warlocks around the gallery, one to a screen. The Third
+// Bench sits in the north. The way back up is the south hall's door.
+a5_beds,60,172,18,9	monster	Slain Templar	31649,3
+a5_beds,239,172,18,9	monster	Slain Templar	31649,3
+a5_beds,95,172,14,9	monster	Slain Templar	31649,3
+a5_beds,204,172,14,9	monster	Slain Templar	31649,3
+a5_beds,60,127,18,8	monster	Slain Templar	31649,3
+a5_beds,239,127,18,8	monster	Slain Templar	31649,3
+a5_beds,95,127,14,8	monster	Slain Templar	31649,3
+a5_beds,204,127,14,8	monster	Slain Templar	31649,3
+a5_beds,98,222,20,5	monster	Slain Templar	31649,3
+a5_beds,201,222,20,5	monster	Slain Templar	31649,3
+a5_beds,98,78,20,5	monster	Slain Templar	31649,3
+a5_beds,201,78,20,5	monster	Slain Templar	31649,3
+a5_beds,150,104,30,6	monster	Slain Templar	31649,4
+a5_beds,104,150,6,26	monster	Slain Templar	31649,2
+a5_beds,195,150,6,26	monster	Slain Templar	31649,2
+a5_beds,76,99,5,12	monster	Slain Templar	31649,1
+a5_beds,223,99,5,12	monster	Slain Templar	31649,1
+a5_beds,76,200,5,12	monster	Slain Templar	31649,1
+a5_beds,223,200,5,12	monster	Slain Templar	31649,1
+a5_beds,120,242,3,12	monster	Slain Templar	31649,1
+a5_beds,179,242,3,12	monster	Slain Templar	31649,1
+a5_beds,60,172,18,9	monster	Slain Dancer	31650,3
+a5_beds,239,172,18,9	monster	Slain Dancer	31650,3
+a5_beds,95,172,14,9	monster	Slain Dancer	31650,3
+a5_beds,204,172,14,9	monster	Slain Dancer	31650,3
+a5_beds,60,127,18,8	monster	Slain Dancer	31650,3
+a5_beds,239,127,18,8	monster	Slain Dancer	31650,3
+a5_beds,95,127,14,8	monster	Slain Dancer	31650,3
+a5_beds,204,127,14,8	monster	Slain Dancer	31650,3
+a5_beds,98,222,20,5	monster	Slain Dancer	31650,2
+a5_beds,201,222,20,5	monster	Slain Dancer	31650,2
+a5_beds,98,78,20,5	monster	Slain Dancer	31650,2
+a5_beds,201,78,20,5	monster	Slain Dancer	31650,2
+a5_beds,150,104,30,6	monster	Slain Dancer	31650,4
+a5_beds,104,150,6,26	monster	Slain Dancer	31650,2
+a5_beds,195,150,6,26	monster	Slain Dancer	31650,2
+a5_beds,118,188,8,6	monster	Slain Dancer	31650,2
+a5_beds,181,188,8,6	monster	Slain Dancer	31650,2
+a5_beds,60,172,18,9	monster	Slain Piper	31651,4,20000,10000
+a5_beds,239,172,18,9	monster	Slain Piper	31651,4,20000,10000
+a5_beds,95,172,14,9	monster	Slain Piper	31651,4,20000,10000
+a5_beds,204,172,14,9	monster	Slain Piper	31651,4,20000,10000
+a5_beds,60,127,18,8	monster	Slain Piper	31651,4,20000,10000
+a5_beds,239,127,18,8	monster	Slain Piper	31651,4,20000,10000
+a5_beds,95,127,14,8	monster	Slain Piper	31651,4,20000,10000
+a5_beds,204,127,14,8	monster	Slain Piper	31651,4,20000,10000
+a5_beds,120,242,3,12	monster	Slain Piper	31651,2,20000,10000
+a5_beds,179,242,3,12	monster	Slain Piper	31651,2,20000,10000
+a5_beds,35,92,3,30	monster	Slain Cutthroat	31653,5,20000,10000
+a5_beds,264,92,3,30	monster	Slain Cutthroat	31653,5,20000,10000
+a5_beds,35,208,3,30	monster	Slain Cutthroat	31653,5,20000,10000
+a5_beds,264,208,3,30	monster	Slain Cutthroat	31653,5,20000,10000
+a5_beds,80,261,24,3	monster	Slain Cutthroat	31653,5,20000,10000
+a5_beds,219,261,24,3	monster	Slain Cutthroat	31653,5,20000,10000
+a5_beds,80,38,20,3	monster	Slain Cutthroat	31653,4,20000,10000
+a5_beds,219,38,20,3	monster	Slain Cutthroat	31653,4,20000,10000
+a5_beds,76,99,5,14	monster	Slain Outrider	31654,6,20000,10000
+a5_beds,223,99,5,14	monster	Slain Outrider	31654,6,20000,10000
+a5_beds,76,200,5,14	monster	Slain Outrider	31654,6,20000,10000
+a5_beds,223,200,5,14	monster	Slain Outrider	31654,6,20000,10000
+a5_beds,101,121,3,3	monster	Slain Warlock	31652,1,25000,10000
+a5_beds,102,222,3,3	monster	Slain Warlock	31652,1,25000,10000
+a5_beds,105,161,3,3	monster	Slain Warlock	31652,1,25000,10000
+a5_beds,109,188,3,3	monster	Slain Warlock	31652,1,25000,10000
+a5_beds,124,76,3,3	monster	Slain Warlock	31652,1,25000,10000
+a5_beds,129,220,3,3	monster	Slain Warlock	31652,1,25000,10000
+a5_beds,133,161,3,3	monster	Slain Warlock	31652,1,25000,10000
+a5_beds,134,132,3,3	monster	Slain Warlock	31652,1,25000,10000
+a5_beds,137,105,3,3	monster	Slain Warlock	31652,1,25000,10000
+a5_beds,154,76,3,3	monster	Slain Warlock	31652,1,25000,10000
+a5_beds,164,132,3,3	monster	Slain Warlock	31652,1,25000,10000
+a5_beds,164,163,3,3	monster	Slain Warlock	31652,1,25000,10000
+a5_beds,177,190,3,3	monster	Slain Warlock	31652,1,25000,10000
+a5_beds,179,105,3,3	monster	Slain Warlock	31652,1,25000,10000
+a5_beds,179,217,3,3	monster	Slain Warlock	31652,1,25000,10000
+a5_beds,193,132,3,3	monster	Slain Warlock	31652,1,25000,10000
+a5_beds,194,76,3,3	monster	Slain Warlock	31652,1,25000,10000
+a5_beds,194,159,3,3	monster	Slain Warlock	31652,1,25000,10000
+a5_beds,150,205,0,0	boss_monster	The Third Bench	31655,1,1800000
+a5_beds,150,19,0	warp	a5_beds_works	1,1,a5_works,243,30
+
 //===== Areas ================================================
 // Act 5's areas and waypoints, for the area banners and waypoints in acts.txt.
 
@@ -602,24 +689,24 @@ OnInit:
 	setarray $@A5Maps$, "a5_camp", "a5_fild01", "a5_fild02", "a5_wyrm01", "a5_wyrm02", "a5_ice01", "a5_ice02",
 		"a5_ice03", "a5_tem01", "a5_tem02", "a5_tem03", "a5_forge", "a5_dun04",
 		"a5_isles", "a5_coil", "a5_rime", "a5_vault01", "a5_vault02",
-		"a5_works";
+		"a5_works", "a5_beds";
 	setarray $@A5Names$, "Skyreach", "Windscar Heights", "Cloudbreak Ridge", "Wyrm's Roost F1", "Wyrm's Roost F2",
 		"Rimeholt F1", "Rimeholt F2", "Rimeholt F3", "Allfather's Temple F1", "Allfather's Temple F2",
 		"Allfather's Temple F3", "Einherjar Forge", "Hall of the Slain",
 		"Windscar Adrift", "Cloudbreak Coil", "Rimeholt Asunder", "Allfather's Vault F1", "Allfather's Vault F2",
-		"The Unlit Forge";
-	setarray $@A5MinLevel, 0, 87, 88, 91, 93, 89, 90, 91, 92, 93, 94, 96, 98, 160, 165, 170, 175, 180, 185;
-	setarray $@A5MaxLevel, 0, 89, 90, 93, 95, 91, 92, 93, 94, 95, 96, 98, 99, 164, 169, 174, 179, 185, 189;
+		"The Unlit Forge", "The Restless Hall";
+	setarray $@A5MinLevel, 0, 87, 88, 91, 93, 89, 90, 91, 92, 93, 94, 96, 98, 160, 165, 170, 175, 180, 185, 190;
+	setarray $@A5MaxLevel, 0, 89, 90, 93, 95, 91, 92, 93, 94, 95, 96, 98, 99, 164, 169, 174, 179, 185, 189, 194;
 	// The quest a character must have finished to travel to an area, 0 for none (F_ActLocked in acts.txt): Skyfall
 	// and the Forge's Heart open with the Valkyrie Queen's. The Forge's Heart's maps ask for a level too, since each
 	// pays more EXP than a character below it should get.
-	setarray $@A5Unlock[13], 90404, 90404, 90404, 90404, 90404, 90404;
-	setarray $@A5EnterLevel[18], 185;
+	setarray $@A5Unlock[13], 90404, 90404, 90404, 90404, 90404, 90404, 95021;
+	setarray $@A5EnterLevel[18], 185, 189;
 	setarray $@A5WaypointMaps$, "a5_camp", "a5_fild01", "a5_fild02", "a5_wyrm01", "a5_wyrm02", "a5_ice01",
 		"a5_ice02", "a5_ice03", "a5_tem01", "a5_tem02", "a5_tem03", "a5_forge", "a5_dun04", "a5_isles",
-		"a5_coil", "a5_rime", "a5_vault01", "a5_vault02", "a5_works";
-	setarray $@A5WaypointX, 100, 200, 347, 271, 115, 157, 151, 149, 100, 28, 120, 140, 48, 197, 66, 218, 143, 151, 27;
-	setarray $@A5WaypointY, 160, 367, 130, 270, 30, 15, 139, 24, 146, 180, 54, 133, 11, 148, 323, 288, 30, 130, 268;
+		"a5_coil", "a5_rime", "a5_vault01", "a5_vault02", "a5_works", "a5_beds";
+	setarray $@A5WaypointX, 100, 200, 347, 271, 115, 157, 151, 149, 100, 28, 120, 140, 48, 197, 66, 218, 143, 151, 27, 135;
+	setarray $@A5WaypointY, 160, 367, 130, 270, 30, 15, 139, 24, 146, 180, 54, 133, 11, 148, 323, 288, 30, 130, 268, 30;
 	end;
 }
 
@@ -644,6 +731,7 @@ a5_rime,215,288,4	duplicate(Waypoint)	Waypoint#415	1_JOURNEY_STONE_F,3,3
 a5_vault01,146,30,4	duplicate(Waypoint)	Waypoint#416	1_JOURNEY_STONE_D,3,3
 a5_vault02,148,130,4	duplicate(Waypoint)	Waypoint#417	1_JOURNEY_STONE_D,3,3
 a5_works,30,268,4	duplicate(Waypoint)	Waypoint#418	1_JOURNEY_STONE_D,3,3
+a5_beds,135,34,4	duplicate(Waypoint)	Waypoint#419	1_JOURNEY_STONE_D,3,3
 
 //===== Skyreach =============================================
 // Every service Hunter's Rest has (starter_camp.txt and the files it names), in small groups: the Kafra, Healer and

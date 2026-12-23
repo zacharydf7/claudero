@@ -98,7 +98,7 @@ function	script	F_MemInst	{
 		.@n++;
 		// Menu options don't wrap, so each stays short: the name, its power and its party.
 		.@menu$ += $@MemLabel$[.@i] + ", power " + callfunc("F_RecPower", $@MemPowerLv[.@i], $@MemBossLv[.@i])
-			+ ", party of " + $@MemParty[.@i] + ":";
+			+ ", party " + $@MemParty[.@i] + ":";
 	}
 	mes "[" + getarg(1) + "]";
 	if (!.@n) {

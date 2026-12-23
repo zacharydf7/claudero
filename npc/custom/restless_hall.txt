@@ -1,0 +1,1305 @@
+//===== The Restless Hall =====================================
+//= The Forge's Heart's second map (a5_beds, act5.txt, #237): where the forge's soldiers and everybody the Hall ever
+//= took get up at night. What the slain leave standing gives you what they knew for a minute, or the next one takes it
+//= (HallWeapons). The Feast is a truce that players start (HallFeast). The Third Bench is a party of five that fights
+//= like one (ThirdBench). Parts 3 and 4 of Nobody's Hammer (95023, 95024), Names for the Nameless (95025) and Six Full
+//= Cups (95026) are here.
+//============================================================
+
+//===== Weapons left standing ================================
+// About one in .OneIn of the slain leaves its weapon where it fell, for .Stands seconds. $@HallKind is the kind of
+// slain it's from plus 1, by its place in $@HallSlain$, and 0 for a weapon that isn't out. Who walks over it knows what
+// they knew for a minute: @HallKnow is that kind plus 1, until @HallUntil. A weapon nobody takes makes the nearest
+// slain of another kind Twice-Armed ($@TwiceGid, $@TwiceKind), but only one within .Alone cells.
+-	script	HallWeapons	-1,{
+OnInit:
+	$@HallMap$ = "a5_beds";
+	$@HallMob = 31649;
+	setarray $@HallSlain$, "Templar", "Dancer", "Piper", "Warlock", "Cutthroat", "Outrider";
+	setarray $@HallKnown$, "the next three physical hits on you do nothing", "your skills cost half the SP and you " +
+		"walk 25% faster", "everything within 5 cells of you walks and attacks 25% slower", "every 5 seconds, a hit of " +
+		"yours echoes: half of it on everything within 3 cells", "each kill makes monsters lose sight of you for 2 seconds",
+		"nothing slows, holds or pushes you, and you walk 40% faster";
+	setarray $@HallSkill$, "CR_SHIELDBOOMERANG", "NPC_SLEEPATTACK", "NPC_TELEKINESISATTACK", "WZ_HEAVENDRIVE",
+		"NPC_POISON", "KN_SPEARSTAB";
+	setarray $@HallCast, 1, 0, 1, 2, 0, 1;	// seconds more than the skill's own
+	$@HallWeapons = 12;
+	.Alone = 14;
+	for (.@i = 0; .@i < $@HallWeapons; .@i++)
+		disablenpc "#hallw" + .@i;
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	freeloop(1);
+	.@now = gettimetick(2);
+	.Beat++;
+	for (.@i = 0; .@i < $@HallWeapons; .@i++) {
+		if (!$@HallKind[.@i])
+			continue;
+		if (.@now >= $@HallEnds[.@i])
+			callsub S_Taken, .@i;
+		else if (.Beat % 3 == 0)
+			specialeffect EF_HOLYHIT, AREA, "#hallw" + .@i;
+	}
+	callsub S_Twice;
+	.@n = getmapunits(BL_PC, $@HallMap$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		attachrid .@aids[.@i];
+		if (@HallKnow)
+			callfunc "F_HallKnowing";
+		if (@Cups)
+			callfunc "F_CupsCarried";
+		detachrid;
+	}
+	end;
+
+// S_Taken <weapon>: nobody took it, so the nearest of another kind does, unless there's a Twice-Armed around already.
+S_Taken:
+	.@w = getarg(0);
+	.@k = $@HallKind[.@w] - 1;
+	.@x = $@HallX[.@w];
+	.@y = $@HallY[.@w];
+	callfunc "F_HallGone", .@w;
+	if ($@FeastStage)
+		return;
+	.@near = .Alone + 1;
+	.@n = getareaunits(BL_MOB, $@HallMap$, .@x - .Alone, .@y - .Alone, .@x + .Alone, .@y + .Alone, .@gids);
+	for (.@j = 0; .@j < .@n; .@j++) {
+		getunitdata .@gids[.@j], .@mob;
+		.@kind = .@mob[UMOB_MOBID] - $@HallMob;
+		if (.@mob[UMOB_HP] <= 0 || .@kind < 0 || .@kind > 5)
+			continue;
+		if (inarray($@TwiceGid, .@gids[.@j]) >= 0)
+			return;
+		.@far = distance(.@x, .@y, .@mob[UMOB_X], .@mob[UMOB_Y]);
+		if (.@kind != .@k && !.@mob[UMOB_ELITE] && .@far < .@near) {
+			.@near = .@far;
+			.@gid = .@gids[.@j];
+			.@is = .@kind;
+			.@max = .@mob[UMOB_MAXHP];
+			.@hp = .@mob[UMOB_HP];
+		}
+	}
+	if (!.@gid)
+		return;
+	.@t = getarraysize($@TwiceGid);
+	$@TwiceGid[.@t] = .@gid;
+	$@TwiceKind[.@t] = .@k + 1;
+	$@TwiceMax[.@t] = .@max * 3;
+	setunitdata .@gid, UMOB_MAXHP, .@max * 3;
+	setunitdata .@gid, UMOB_HP, .@hp * 3;
+	setunitdata .@gid, UMOB_EXPRATE, 300;
+	setunitdata .@gid, UMOB_DROPRATE, 300;
+	setunitname .@gid, "Twice-Armed " + $@HallSlain$[.@is];
+	unittalk .@gid, "Whose was this? Mine now.";
+	return;
+
+// S_Twice: the Twice-Armed use the other one's skill every 6 seconds. One that has died, and maybe come back as itself,
+// is an ordinary one of the slain again.
+S_Twice:
+	for (.@j = getarraysize($@TwiceGid) - 1; .@j >= 0; .@j--) {
+		.@gid = $@TwiceGid[.@j];
+		deletearray .@mob;
+		if (unitexists(.@gid))
+			getunitdata .@gid, .@mob;
+		if (.@mob[UMOB_HP] <= 0 || .@mob[UMOB_MAXHP] != $@TwiceMax[.@j]) {
+			deletearray $@TwiceGid[.@j], 1;
+			deletearray $@TwiceKind[.@j], 1;
+			deletearray $@TwiceMax[.@j], 1;
+			continue;
+		}
+		if ((.Beat + .@j) % 6 || !.@mob[UMOB_TARGETID] || !unitexists(.@mob[UMOB_TARGETID]))
+			continue;
+		.@s = $@TwiceKind[.@j] - 1;
+		if (.@s == 3) {
+			getmapxy .@map$, .@x, .@y, BL_PC, .@mob[UMOB_TARGETID];
+			unitskillusepos .@gid, $@HallSkill$[.@s], 1, .@x, .@y, $@HallCast[.@s];
+		} else
+			unitskilluseid .@gid, $@HallSkill$[.@s], .@s == 1 ? 2 : 1, .@mob[UMOB_TARGETID], $@HallCast[.@s];
+	}
+	return;
+}
+
+// F_HallLeave <kind>, <x>, <y>: one of the slain leaves its weapon standing there, if there's one left to use.
+function	script	F_HallLeave	{
+	.@w = inarray($@HallKind, 0);
+	if (.@w < 0)
+		.@w = getarraysize($@HallKind);
+	if (.@w >= $@HallWeapons)
+		return;
+	$@HallKind[.@w] = getarg(0) + 1;
+	$@HallX[.@w] = getarg(1);
+	$@HallY[.@w] = getarg(2);
+	$@HallEnds[.@w] = gettimetick(2) + 20;
+	.@npc$ = "#hallw" + .@w;
+	setnpcdisplay .@npc$, 31661 + getarg(0);
+	movenpc .@npc$, getarg(1), getarg(2);
+	enablenpc .@npc$;
+	specialeffect EF_HOLYHIT, AREA, .@npc$;
+	return;
+}
+
+// F_HallGone <weapon>: it's no longer standing there.
+function	script	F_HallGone	{
+	$@HallKind[getarg(0)] = 0;
+	disablenpc "#hallw" + getarg(0);
+	return;
+}
+
+// F_HallKnow <kind>: the attached player knows what that kind of the slain knew, for a minute, instead of whatever they
+// knew before. Both speeds are in one bonus script that reads @HallKnow, so a new weapon can end it.
+function	script	F_HallKnow	{
+	if (@HallKnow == 1)
+		sc_end SC_KYRIE;
+	sc_end SC_RELIC_RULE;
+	@HallKnow = getarg(0) + 1;
+	@HallUntil = gettimetick(2) + 60;
+	switch (@HallKnow) {
+	case 1:
+		sc_start4 SC_KYRIE, 60000, 10, 100000000, 3, 0, 10000, SCSTART_LOADED;
+		break;
+	case 2:
+	case 6:
+		bonus_script "{ if (@HallKnow == 2) { bonus bUseSPrate,-50; bonus bSpeedAddRate,25; } if (@HallKnow == 6) { " +
+			"bonus bNoKnockback; bonus bSpeedAddRate,40; } }", 60, 1|8|1024;
+	}
+	recalculatestat;
+	@EchoAt = @EchoDamage = 0;
+	specialeffect2 EF_BLESSING;
+	dispbottom "You pick up what the " + $@HallSlain$[getarg(0)] + " left, and for a minute you know what they knew: " +
+		$@HallKnown$[getarg(0)] + ".", 0xFFE070;
+	return;
+}
+
+// F_HallKnowing: every second for a player who knows what one of the slain knew. The Warlock's echo is the hit that the
+// engine noted (SC_RELIC_RULE's 128, @EchoDamage) while it was ready.
+function	script	F_HallKnowing	{
+	.@now = gettimetick(2);
+	if (isdead() || .@now >= @HallUntil || (@HallKnow == 1 && !getstatus(SC_KYRIE))) {
+		@HallKnow = 0;
+		sc_end SC_RELIC_RULE;
+		recalculatestat;
+		dispbottom "You've forgotten how they did it.", 0xCCCCCC;
+		return;
+	}
+	getmapxy .@map$, .@x, .@y, BL_PC;
+	switch (@HallKnow) {
+	case 3:
+		.@n = getareaunits(BL_MOB, "a5_beds", .@x - 5, .@y - 5, .@x + 5, .@y + 5, .@gids);
+		for (.@i = 0; .@i < .@n; .@i++)
+			sc_start SC_FORGE_BREAK, 2500, 4, 10000, SCSTART_NOTICKDEF | SCSTART_NORATEDEF, .@gids[.@i];
+		break;
+	case 4:
+		if (@EchoDamage) {
+			.@hurt = @EchoDamage / 2;
+			.@n = getareaunits(BL_MOB, "a5_beds", @EchoX - 3, @EchoY - 3, @EchoX + 3, @EchoY + 3, .@gids);
+			@EchoDamage = 0;
+			@EchoAt = .@now + 5;
+			sc_end SC_RELIC_RULE;
+			specialeffect2 EF_LIGHTSPHERE;
+			for (.@i = 0; .@i < .@n; .@i++) {
+				getunitdata .@gids[.@i], .@mob;
+				if (.@mob[UMOB_HP] > 0 && !.@mob[UMOB_DMGIMMUNE])
+					unitdamage .@gids[.@i], .@hurt;
+			}
+		} else if (.@now >= @EchoAt && !getstatus(SC_RELIC_RULE))
+			sc_start SC_RELIC_RULE, 60000, 128;
+		break;
+	case 6:
+		sc_end SC_DECREASEAGI;
+		sc_end SC_QUAGMIRE;
+		sc_end SC_SLOWDOWN;
+		sc_end SC_ANKLE;
+		sc_end SC_SPIDERWEB;
+		sc_end SC_SLEEP;
+	}
+	return;
+}
+
+-	script	HallWeapon	-1,1,1,{
+	end;
+
+OnTouch:
+	.@w = atoi(replacestr(strnpcinfo(2), "hallw", ""));
+	if (!$@HallKind[.@w] || isdead())
+		end;
+	.@k = $@HallKind[.@w] - 1;
+	callfunc "F_HallGone", .@w;
+	callfunc "F_HallKnow", .@k;
+	end;
+}
+a5_beds,1,1,0	duplicate(HallWeapon)	#hallw0	31661,1,1
+a5_beds,1,1,0	duplicate(HallWeapon)	#hallw1	31661,1,1
+a5_beds,1,1,0	duplicate(HallWeapon)	#hallw2	31661,1,1
+a5_beds,1,1,0	duplicate(HallWeapon)	#hallw3	31661,1,1
+a5_beds,1,1,0	duplicate(HallWeapon)	#hallw4	31661,1,1
+a5_beds,1,1,0	duplicate(HallWeapon)	#hallw5	31661,1,1
+a5_beds,1,1,0	duplicate(HallWeapon)	#hallw6	31661,1,1
+a5_beds,1,1,0	duplicate(HallWeapon)	#hallw7	31661,1,1
+a5_beds,1,1,0	duplicate(HallWeapon)	#hallw8	31661,1,1
+a5_beds,1,1,0	duplicate(HallWeapon)	#hallw9	31661,1,1
+a5_beds,1,1,0	duplicate(HallWeapon)	#hallw10	31661,1,1
+a5_beds,1,1,0	duplicate(HallWeapon)	#hallw11	31661,1,1
+
+// F_SlainKill (a kill hook, killhook.txt): the slain leave their weapons, and a Cutthroat's hides whoever carries it
+// after each kill. Whoever brings down one of the Third Bench has a share in it ($@BenchBy).
+function	script	F_SlainKill	{
+	if (strcharinfo(3) != "a5_beds" || !getarg(1))
+		return;
+	.@k = getarg(0) - 31649;
+	if (.@k >= 7 && .@k <= 11) {
+		.@aid = getcharid(3);
+		if (inarray($@BenchBy, .@aid) >= 0)
+			deletearray $@BenchBy[inarray($@BenchBy, .@aid)], 1;
+		$@BenchBy[getarraysize($@BenchBy)] = .@aid;
+		return;
+	}
+	if (.@k < 0 || .@k > 5)
+		return;
+	if (@HallKnow == 5) {
+		.@me = getcharid(3);
+		getmapxy .@map$, .@x, .@y, BL_PC;
+		.@n = getareaunits(BL_MOB, "a5_beds", .@x - 14, .@y - 14, .@x + 14, .@y + 14, .@gids);
+		sc_start SC_RELIC_RULE, 2000, 64;
+		for (.@i = 0; .@i < .@n; .@i++) {
+			getunitdata .@gids[.@i], .@mob;
+			if (.@mob[UMOB_TARGETID] == .@me && .@mob[UMOB_MOBID] < 31655)
+				setunitdata .@gids[.@i], UMOB_TARGETID, 0;
+		}
+	}
+	if (!rand(10))
+		callfunc "F_HallLeave", .@k, getarg(1), getarg(2);
+	return;
+}
+
+//===== The Feast ============================================
+// Whoever pours the first cup calls a truce of .For seconds, at most once every .Every. $@FeastStage: 1 while it's
+// being called, 2 during it, and 3 for the .Stand seconds after it, when the slain are up but haven't found their
+// weapons yet. $@FeastNext, when the next can be, tells them apart: what a player has done at one ends with it.
+-	script	HallFeast	-1,{
+OnInit:
+	.For = 240;
+	.Every = 3600;
+	.Stand = 5;
+	setarray $@FeastGoods, 60579, 60580, 60581, 60582;	// Casting Sand, Cold Rivet, Mead Dregs, Frayed Banner
+	for (.@i = 0; .@i < 7; .@i++)
+		disablenpc "Guest#hg" + .@i;
+	initnpctimer;
+	end;
+
+OnCall:
+	$@FeastStage = 1;
+	.At = gettimetick(2) + 10;
+	$@FeastNext = gettimetick(2) + .Every;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	if (!$@FeastStage)
+		end;
+	freeloop(1);
+	.@left = .At - gettimetick(2);
+	if ($@FeastStage == 1) {
+		if (.@left > 0)
+			end;
+		$@FeastStage = 2;
+		.At = gettimetick(2) + .For;
+		for (.@i = 0; .@i < 12; .@i++) {
+			$@FeastWant[.@i] = $@FeastGoods[rand(4)];
+			do {
+				$@FeastGive[.@i] = $@FeastGoods[rand(4)];
+			} while ($@FeastGive[.@i] == $@FeastWant[.@i]);
+			if (.@i < 7)
+				enablenpc "Guest#hg" + .@i;
+		}
+		mapannounce $@HallMap$, "The Feast! For 4 minutes nobody fights in this hall. Guests are at the tables in " +
+			"the west and east halls, to trade and to talk.", bc_map, 0xFFE070;
+	} else if ($@FeastStage == 2) {
+		if (.@left == 60 || .@left == 30 || .@left == 10)
+			mapannounce $@HallMap$, "The Feast is over in " + .@left + " seconds. They'll get up where they sit.",
+				bc_map, 0xFFB366;
+		if (.@left <= 0) {
+			$@FeastStage = 3;
+			.At = gettimetick(2) + .Stand;
+			for (.@i = 0; .@i < 7; .@i++)
+				disablenpc "Guest#hg" + .@i;
+			mapannounce $@HallMap$, "The Feast is over. They're looking for their weapons!", bc_map, 0xFF8866;
+		}
+	} else if (.@left <= 0)
+		$@FeastStage = 0;
+	.@n = getmapunits(BL_MOB, $@HallMap$, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_MOBID] < $@HallMob || .@mob[UMOB_MOBID] > $@HallMob + 5 || .@mob[UMOB_HP] <= 0)
+			continue;
+		if ($@FeastStage == 2 && !.@mob[UMOB_DMGIMMUNE])
+			callsub S_Sit, .@gids[.@i];
+		else if ($@FeastStage == 3)
+			setunitdata .@gids[.@i], UMOB_DMGIMMUNE, 0;
+		else if (!$@FeastStage && !.@mob[UMOB_MODE])
+			setunitdata .@gids[.@i], UMOB_MODE, getmonsterinfo(.@mob[UMOB_MOBID], MOB_MODE);
+	}
+	end;
+
+// S_Sit <GID>: it puts its weapon down and goes to a table in one of the two halls.
+S_Sit:
+	unitstopattack getarg(0);
+	unitstopwalk getarg(0), USW_FORCE_STOP;
+	setunitdata getarg(0), UMOB_MODE, 0;
+	setunitdata getarg(0), UMOB_DMGIMMUNE, 1;
+	setunitdata getarg(0), UMOB_TARGETID, 0;
+	do {
+		.@x = rand(38, 96);
+		if (rand(2))
+			.@x = 299 - .@x;
+		.@y = rand(122, 178);
+	} while (!checkcell($@HallMap$, .@x, .@y, cell_chkpass));
+	unitwarp getarg(0), $@HallMap$, .@x, .@y;
+	return;
+}
+
+a5_beds,56,149,4	script	First Cup#rh	31667,{
+	mes "[First Cup]";
+	mes "^777777A mug as big as a bucket, at the head of the longest table. Everybody in the room keeps an eye on " +
+		"it.^000000";
+	if ($@FeastStage) {
+		mes "It's poured. ^0000FFNobody fights until it's empty.^000000";
+		close;
+	}
+	mes "Pour it, and ^0000FFnothing in the hall fights for 4 minutes^000000, you included. Everybody sits down. " +
+		"The guests trade the forge's materials and the hall's, and tell you things.";
+	mes "When it's over, they get up wherever they sat, and take 5 seconds to find their weapons.";
+	.@wait = $@FeastNext - gettimetick(2);
+	if (.@wait > 0) {
+		mes "^777777The barrel's still filling: " + callfunc("F_WaitText", .@wait) + ".^000000";
+		close;
+	}
+	if ($@BenchFight) {
+		mes "^777777The Third Bench is fighting. Nobody in here drinks before that's settled.^000000";
+		close;
+	}
+	next;
+	if (select("Pour the first cup:Leave it") == 2)
+		close;
+	if ($@FeastStage || $@BenchFight || $@FeastNext > gettimetick(2)) {
+		mes "[First Cup]";
+		mes "^777777Something changed while you stood there. Look again.^000000";
+		close;
+	}
+	donpcevent "HallFeast::OnCall";
+	mapannounce $@HallMap$, strcharinfo(0) + " has poured the first cup. In 10 seconds everybody puts their weapon " +
+		"down.", bc_map, 0xFFE070;
+	close;
+}
+
+// The guests: #hg0 to #hg6 come for every Feast. The other five places, #hg7 to #hg11, are cups that stay turned over
+// until the player writes a name on them (95025): A5Names has one digit for each, from the right, with the name's
+// number in .Name$ from 1. Only the one who gave them their name hears them. All twelve trade. What they have to tell
+// comes in three parts, one a Feast: A5Heard has two bits for each of the fifteen, first the seven and then the eight
+// names.
+-	script	HallGuest	-1,{
+	.@g = atoi(replacestr(strnpcinfo(2), "hg", ""));
+	if (.@g < 7) {
+		mes "[" + .Who$[.@g] + "]";
+		callsub S_Table, .@g, .@g;
+	}
+	.@ten = 1;
+	for (.@i = 7; .@i < .@g; .@i++)
+		.@ten *= 10;
+	.@who = A5Names / .@ten % 10;
+	if (.@who)
+		mes "[" + .Name$[.@who - 1] + "'s Cup]";
+	else
+		mes "[Cup]";
+	if (checkquest(95025) == 1)
+		callsub S_Name, .@ten, .@who;
+	if (!.@who || checkquest(95025) != 2) {
+		mes "^777777A place at the table with nobody's name on it. The cup's turned over.^000000";
+		close;
+	}
+	if ($@FeastStage != 2) {
+		mes "^777777The name's still on it. The cup has been used.^000000";
+		close;
+	}
+	callsub S_Table, .@g, .@who + 6;
+
+// S_Name <place's digit>, <who sits there>: the player picks a name for the place, or takes it back.
+S_Name:
+	if (getarg(1)) {
+		mes "^777777The tag says ^0000FF" + .Name$[getarg(1) - 1] + "^777777, " + .Was$[getarg(1) - 1] + ".^000000";
+		next;
+		if (select("Leave it there:Take it back") == 2) {
+			A5Names -= getarg(1) * getarg(0);
+			questinfo_refresh;
+		}
+		close;
+	}
+	mes "^777777An empty place. You have a blank tag for it, and Brokka's list.^000000 ^0000FFWho sits here?^000000";
+	for (.@i = 0; .@i < 8; .@i++) {
+		.@taken = false;
+		for (.@n = A5Names; .@n; .@n /= 10)
+			.@taken |= .@n % 10 == .@i + 1;
+		if (!.@taken)
+			mes "^0000FF" + .Name$[.@i] + "^000000, " + .Was$[.@i] + ".";
+		.@menu$ += (.@taken ? "" : .Name$[.@i]) + ":";
+	}
+	next;
+	.@pick = select(.@menu$ + "Nobody yet");
+	if (.@pick == 9)
+		close;
+	A5Names += .@pick * getarg(0);
+	questinfo_refresh;
+	mes "[" + .Name$[.@pick - 1] + "'s Cup]";
+	mes "^777777You write it on the tag, hang it on the cup and turn the cup over. Nothing happens. It's only a " +
+		"name.^000000";
+	if (callfunc("F_NamesHung") == 5)
+		mes "That's all five. ^0000FFEgil^000000, in the south hall, will want to know.";
+	close;
+
+// S_Table <seat>, <who>: trades and talks at a table, during the Feast.
+S_Table:
+	if (getarg(1) < 7)
+		.@who$ = .Who$[getarg(1)];
+	else
+		.@who$ = .Name$[getarg(1) - 7];
+	.@want = $@FeastWant[getarg(0)];
+	.@give = $@FeastGive[getarg(0)];
+	if (FeastSeen != $@FeastNext) {
+		FeastSeen = $@FeastNext;
+		FeastTold = 0;
+		deletearray FeastTraded;
+	}
+	mes "I'd give ^0000FF" + getitemname(.@give) + "^000000 for ^0000FF" + getitemname(.@want) + "^000000, one for " +
+		"one. I don't want to know what you do with it.";
+	.@told = A5Heard >> getarg(1) * 2 & 3;
+	next;
+	switch (select("Trade:" + (.@told < 3 && !(FeastTold & 1 << getarg(1)) ? "Listen" : "") + ":Drink up")) {
+	case 1:
+		.@most = min(30 - FeastTraded[getarg(0)] + 0, countitem(.@want) + 0);
+		mes "[" + .@who$ + "]";
+		if (.@most <= 0) {
+			mes FeastTraded[getarg(0)] >= 30 ? "That's thirty. Any more and it's a business." : "You haven't got " +
+				"any " + getitemname(.@want) + ".";
+			close;
+		}
+		mes "How many? ^777777(1 to " + .@most + ")^000000";
+		input .@n, 0, .@most;
+		if (.@n <= 0)
+			close;
+		if ($@FeastStage != 2) {
+			mes "Sorry. We're done here. ^0000FFRun.^000000";
+			close;
+		}
+		if (countitem(.@want) < .@n || !checkweight(.@give, .@n)) {
+			mes "You can't carry that. I've seen people try.";
+			close;
+		}
+		delitem .@want, .@n;
+		getitem .@give, .@n;
+		FeastTraded[getarg(0)] = FeastTraded[getarg(0)] + .@n;
+		next;
+		mes "[" + .@who$ + "]";
+		mes "Good. We'd have been friends, up there.";
+		close;
+	case 2:
+		FeastTold |= 1 << getarg(1);
+		A5Heard += 1 << getarg(1) * 2;
+		mes "[" + .@who$ + "]";
+		if (getarg(1) < 7)
+			mes .Tale$[getarg(1) * 3 + .@told];
+		else
+			mes .NameTale$[(getarg(1) - 7) * 3 + .@told];
+		if (.@told < 2)
+			mes "^777777They'll tell you more at the next Feast.^000000";
+	}
+	close;
+
+OnInit:
+	setarray .Who$, "Eyvind", "Dalla", "Steinar", "Jorunn", "Old Bersi", "Yrsa", "Leif";
+	setarray .Tale$,
+		"I was a baker. There was a war on, so I went, and there I was holding a sword like a bread paddle.",
+		"I got one of them, I think. He looked as surprised as I was. We both sat down.",
+		"He's here too. Third table. We don't talk about it. He says my bread's good.",
+		"My sister and I had one good pair of boots. We took turns. It was her turn, so she marched and I stayed.",
+		"She didn't come back, so I went out after the boots. That's what I told everybody. The boots.",
+		"I found them. And then somebody found me. She's got the bed across from mine. We still take turns.",
+		"They say you get to fight here forever, and that it's a reward. Have you ever done anything forever?",
+		"The first hundred years I counted. Then I lost count, and I was so relieved that I cried.",
+		"If somebody told me I could stop, I wouldn't ask who's asking. I'd just put it down. Right here. Like this.",
+		"I wasn't even fighting. I was carrying water to the ones who were. I picked a sword up so I wouldn't trip on " +
+			"it.",
+		"And that's all it takes. If it's in your hand when you go, you're one of theirs. They don't look any " +
+			"closer.",
+		"I still carry the water. It's a hall full of warriors, and do you know how thirsty they get?",
+		"Ninety-one. I died in bed. My grandson put the old ax in my hand, because I'd told him to when I was " +
+			"forty.",
+		"When I was forty I wanted this. Nobody asked me again when I was ninety-one.",
+		"He'll do the same, the boy. He'll ask for the ax. If you see him up there, tell him to hold his wife's " +
+			"hand.",
+		"I won, you know. Everybody in here lost their last fight but me. I won mine, and then I slipped.",
+		"There was a lot of blood on the stairs. Some of it was mine by the end. They sang about it. They left out " +
+			"the stairs.",
+		"I've told you the true one now. Don't sing it.",
+		"Do you hear the hammer? It's nice, isn't it? I sleep better when it's going.",
+		"The one across from me got up one night, and I heard her boots go down the hall. Then no boots, only the " +
+			"hammer.",
+		"There was another empty bed in the morning. Not hers. The one next to mine. He'd folded his blanket. Who " +
+			"folds their blanket?";
+	setarray .Name$, "Arnvid", "Gyda", "Tosti", "Ulfrun", "Kol", "Brynja", "Hakon", "Thora";
+	setarray .Was$, "a ferryman, who went down with the rope still in his hands", "who held a door, so that others " +
+		"could get out by the window", "a cook. It was a ladle, but they counted it", "who fought in nine wars and " +
+		"hated all nine", "who ran away. He came back, though", "who never found out what the war was about",
+		"who was too old to go, and went", "who fought for the other side";
+	setarray .NameTale$,
+		"Arnvid. That's it, Arnvid! Say it again. No, I'm all right. Say it again.",
+		"The rope was wet, and I had eleven people on the raft. You don't let go of a rope with eleven people on it.",
+		"Eleven. I've been trying to remember how many got across. It was all of them. Thank you. It was all of them.",
+		"You put my name on a cup. I've drunk out of my hands since I got here, did you know that?",
+		"It was a good door. Oak. I remember thinking that if I had to stand behind something, I was glad it was oak.",
+		"I heard the window, at the end. I heard it open, and I counted feet. So I knew. It isn't a sad story.",
+		"They never let me in the kitchen. A hall like this, and no kitchen! The mead just comes. It's unnatural.",
+		"It was a good ladle. I hit the fellow with it twice. There was soup everywhere. That was the last thing I " +
+			"smelled.",
+		"You gave me my name back, so I'll give you the recipe. More salt than you think. That's all. That's all it " +
+			"ever was.",
+		"Nine wars. People hear that, and they pour me a drink. You're the first who didn't look impressed.",
+		"I kept a list of what each of them was for. By the fifth I was making it up, and nobody noticed.",
+		"The tenth one's down here. It's this. I'd like to sit it out, if it's all the same to you.",
+		"I ran. Go on, you've read the list, you know. I ran until I couldn't hear it anymore.",
+		"And then I could hear that I couldn't hear it. You understand? It was so quiet. So I turned around.",
+		"I was only gone an hour. Nobody up there ever knew I came back. You do, now. That'll do.",
+		"What was it about? The war. Everybody I ask says it was about honor, and then they change the subject.",
+		"I think it was a field. Somebody told me once that it was a field, with a good well on it.",
+		"I hope somebody's farming it. I hope it's got a dog.",
+		"They'd stopped asking for me, you know. I heard them go by the house in the morning, and nobody knocked.",
+		"So I was late. I had to hurry to catch up, at my age, with my knees. I was so proud when I saw their " +
+			"backs.",
+		"I should have stayed and watched them come home. That's the harder job. I know that now.",
+		"You know which side I was on. It's on the list. You wrote me down anyway.",
+		"I've sat here all this time without saying where I'm from. I didn't want to spoil it for the others.",
+		"I told them, tonight. Do you know what they said? \"Which side was that?\" None of them could remember.";
+	.@g = atoi(replacestr(strnpcinfo(2), "hg", ""));
+	if (.@g < 7) {
+		questinfo QTYPE_CLICKME, QMARK_GREEN, "$@FeastStage == 2";
+		end;
+	}
+	.@ten = 1;
+	for (.@i = 7; .@i < .@g; .@i++)
+		.@ten *= 10;
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(95025) == 1 && A5Names / " + .@ten + " % 10 == 0";
+	questinfo QTYPE_CLICKME, QMARK_GREEN, "$@FeastStage == 2 && checkquest(95025) == 2 && A5Names / " + .@ten + " % 10";
+	end;
+}
+a5_beds,45,152,4	duplicate(HallGuest)	Guest#hg0	4_M_NFDEADMAN2
+a5_beds,50,146,0	duplicate(HallGuest)	Guest#hg1	4_F_NFDEADMGCIAN
+a5_beds,62,152,4	duplicate(HallGuest)	Guest#hg2	4_M_NFDEADSWDMAN
+a5_beds,67,146,0	duplicate(HallGuest)	Guest#hg3	4_F_SWORDMAN
+a5_beds,78,152,4	duplicate(HallGuest)	Guest#hg4	4_M_CRU_OLD
+a5_beds,83,146,0	duplicate(HallGuest)	Guest#hg5	4_F_JOB_KNIGHT
+a5_beds,254,152,4	duplicate(HallGuest)	Guest#hg6	4_M_KNIGHT_SILVER
+a5_beds,249,146,4	duplicate(HallGuest)	Cup#hg7	31667
+a5_beds,237,152,4	duplicate(HallGuest)	Cup#hg8	31667
+a5_beds,232,146,4	duplicate(HallGuest)	Cup#hg9	31667
+a5_beds,221,152,4	duplicate(HallGuest)	Cup#hg10	31667
+a5_beds,216,146,4	duplicate(HallGuest)	Cup#hg11	31667
+
+// F_NamesHung(): how many of the five places have a name on them (A5Names).
+function	script	F_NamesHung	{
+	for (.@n = A5Names; .@n; .@n /= 10)
+		.@hung += .@n % 10 != 0;
+	return .@hung;
+}
+
+//===== Six Full Cups ========================================
+// Egil's run (95026): @Cups is how many are still full, @CupsEnd when they're missed at the high table, and @CupsHp the
+// carrier's HP a second ago, as every second in which it fell spills one (F_CupsCarried).
+a5_beds,162,33,4	script	Egil#rh	4_M_JOB_KNIGHT1,{
+	mes "[Egil]";
+	if (checkquest(95025) == 1) {
+		.@hung = callfunc("F_NamesHung");
+		if (.@hung == 5)
+			callsub S_Names;
+		mes "You're the one with the tags? There are ^0000FFfive empty places^000000 in the east hall, at the long " +
+			"table. The cups are turned over. " + (.@hung ? "You've done " + .@hung + "." : "Put a name on each.");
+		next;
+		mes "[Egil]";
+	}
+	if (checkquest(95026) == 2) {
+		mes "They're still talking about that run, up there. One of them bet on you. He's insufferable.";
+		close;
+	}
+	if (@Cups) {
+		mes "Don't stand here! ^0000FFNorth! The high table!^000000";
+		close;
+	}
+	if (checkquest(95026) == -1) {
+		mes "I died with a spear in my hand and four hundred years of glory to look forward to. I carry cups. I'm " +
+			"good at it.";
+		mes "Six to the ^0000FFhigh table, at the north end^000000, and they want them full. I can do it in 75 " +
+			"seconds. I'd like to see somebody alive do it.";
+		mes "^777777(" + callfunc("F_PowerLine", 189, 193) + ")^000000";
+	} else
+		mes "Six more, all the way up to the brim. ^0000FFThe high table, north end, 75 seconds.^000000 They'll take " +
+			"^0000FFfour^000000. They won't be nice about it.";
+	mes "^777777Every hit you take spills one. Teleport, and you've spilled them all.^000000 If you see a " +
+		"^0000FFCutthroat's or an Outrider's weapon^000000 standing about, walk over it.";
+	next;
+	if (select("Give me the cups:Not now") == 2)
+		close;
+	mes "[Egil]";
+	if ($@FeastStage) {
+		mes "Now? They've all got one! Come back when they're thirsty again.";
+		close;
+	}
+	if (checkquest(95026) == -1)
+		setquest 95026;
+	@Cups = 6;
+	@CupsEnd = gettimetick(2) + 75;
+	@CupsHp = Hp;
+	getmapxy .@map$, @CupsX, @CupsY, BL_PC;
+	questinfo_refresh;
+	mes "Go! ^0000FFGo, go, go!^000000";
+	close;
+
+S_Names:
+	mes "All five? Let me see. ^777777He goes down the list with his thumb, and moves his lips.^000000";
+	mes "I know one of these. I've sat next to an empty place for two hundred years, and I knew who it was, and I " +
+		"couldn't have told you.";
+	next;
+	callfunc "F_SideDone", 95025, "#ForgeLegacy", 2, 200, "Names for the Nameless";
+	questinfo_refresh;
+	mes "[Egil]";
+	mes "And the three you've still got on the list? ... No. I wasn't asking you to explain. Somebody had to pick.";
+	mes "^0000FFThey'll be at the next Feast^000000, all five of them, in their own places. Come and hear what they " +
+		"have to say.";
+	callfunc "F_SkySidePay", 60578;
+	close;
+
+OnInit:
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "(checkquest(95025) == 1 && F_NamesHung() == 5) || (checkquest(95026) == 1 " +
+	"&& !@Cups)";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(95026) == -1 && BaseLevel >= 189";
+	end;
+}
+
+a5_beds,150,250,4	script	Vigdis#rh	4_F_GUILLOTINE,{
+	mes "[Vigdis]";
+	if (!@Cups) {
+		mes checkquest(95026) == 2 ? "You. You're the only one down here who's ever on time. Sit, if you like." :
+			"This table's for people who did something remarkable. You could bring us a drink. That'd be remarkable. " +
+			"^0000FFEgil^000000's at the south door, crying over his cups.";
+		close;
+	}
+	.@full = @Cups;
+	if (.@full < 4) {
+		callfunc "F_CupsDown";
+		mes .@full + "? There are six of us. ^0000FFI want four, at the very least^000000, and I'll let the others " +
+			"fight over it. Go and tell Egil.";
+		close;
+	}
+	callfunc "F_SideDone", 95026, "#ForgeLegacy", 4, 200, "Six Full Cups";
+	callfunc "F_CupsDown";
+	callfunc "F_SkySidePay", 60578;
+	mes .@full == 6 ? "Six. ^777777She holds one up to the light. It's full to the brim.^000000 Not a drop. Egil " +
+		"never managed that, you know. Don't tell him. No, tell him." : .@full + " of six, and the rest is on your " +
+		"boots. It'll do. It's more than we usually get.";
+	next;
+	mes "[Vigdis]";
+	mes "To the living! There, I've said it, and nobody laughed. Take this. It's no use to us.";
+	close;
+
+OnInit:
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "@Cups";
+	end;
+}
+
+// F_CupsDown: the attached player isn't carrying cups anymore.
+function	script	F_CupsDown	{
+	@Cups = @CupsEnd = 0;
+	questinfo_refresh;
+	return;
+}
+
+// F_CupsCarried: every second for a player with cups.
+function	script	F_CupsCarried	{
+	.@left = @CupsEnd - gettimetick(2);
+	.@jumped = callfunc("F_Jumped", "@Cups");
+	if (isdead() || .@jumped || .@left <= 0) {
+		callfunc "F_CupsDown";
+		dispbottom (.@left <= 0 ? "Too late: they've stopped waiting." : "You've spilled every one of them.") +
+			" Egil has more.", 0xFF8888;
+		return;
+	}
+	if (Hp < @CupsHp) {
+		@Cups--;
+		specialeffect2 EF_WATERBALL2;
+		if (!@Cups) {
+			callfunc "F_CupsDown";
+			dispbottom "That was the last one. Egil has more.", 0xFF8888;
+			return;
+		}
+		dispbottom "One spills! " + @Cups + " left.", 0xFF8866;
+	}
+	@CupsHp = Hp;
+	if (.@left % 15 == 0 || .@left == 10 || .@left == 5)
+		dispbottom .@left + " seconds to the high table, with " + @Cups + " cup" + (@Cups == 1 ? "" : "s") + ".",
+			0xFFE070;
+	return;
+}
+
+//===== Nobody's Hammer, parts 3 and 4 =======================
+// The Empty Bed (95023): A5Beds has a bit for each of the four beds seen, in .Room's order, and 16 for the feather
+// under the right one's blanket. Quest 97019 keeps what was seen and what Aslaug knows, word for word. Who Vouches for
+// the Living (95024): beat the Third Bench.
+a5_beds,140,28,5	script	Aslaug#rh	4_F_CRU,{
+	mes "[Aslaug]";
+	if (checkquest(95021) != 2) {
+		mes "You're warm. Don't let the others notice. ^777777She doesn't put her sword down.^000000";
+		close;
+	}
+	switch (checkquest(95023)) {
+	case -1:
+		mes "Bed 31? Let me see that. So it's you. They made that bed the night the Valkyrie Queen died, and it's " +
+			"been bothering me ever since. Nobody makes a bed for somebody who's still walking around.";
+		mes "I'll tell you something else that's bothering me. That same night, ^0000FFsomebody got up, and never " +
+			"lay down again^000000. And then the hammering started.";
+		next;
+		mes "[Aslaug]";
+		mes "I saw her come in. I didn't see her face. But I know three things, because I notice things. It's all " +
+			"I've got to do.";
+		mes "^0000FF\"She never took her boots off. She brought nothing with her. She didn't sleep.\"^000000";
+		mes "Four beds are empty: ^0000FFrooms 8, 21, 32 and 44^000000. Find hers, and look under the blanket.";
+		mes "^777777(" + callfunc("F_PowerLine", 189, 193) + ")^000000";
+		next;
+		if (select("I'll find it:Not now") == 2)
+			close;
+		setquest 95023;
+		A5Beds = 0;
+		mes "[Aslaug]";
+		mes "Your map marks all four. ^0000FFLook at every one before you touch anything.^000000 You'd want them to " +
+			"do the same for you.";
+		close;
+	case 1:
+		if (!(A5Beds & 16)) {
+			.@n = callfunc("F_BitCount", A5Beds);
+			mes "\"She never took her boots off. She brought nothing with her. She didn't sleep.\" That's all I " +
+				"know. " + (.@n == 4 ? "You've seen all four. Which one fits?" : "You've seen " + .@n + " of four.");
+			close;
+		}
+		mes "What have you got there? ^777777It's a feather, white, as long as your hand. You've seen a whole helmet " +
+			"of these, once, coming at you.^000000";
+		mes "... No. ^0000FFNo, she built this place.^000000 She picked us, every one of us. And she died with a " +
+			"sword in her hand, didn't she? You'd know. You were there.";
+		next;
+		mes "[Aslaug]";
+		mes "So it took her. Same as anybody. She woke up in room 21, next to a baker and a girl with one boot, and " +
+			"she sat on the edge of that bed, and then she got up. ^0000FFAnd she went and found a hammer.^000000";
+		next;
+		if (!callfunc("F_ChairReward", "Aslaug", 60578))
+			close;
+		completequest 95023;
+		callfunc "F_ClueNotes", 97019, false;
+		questinfo_refresh;
+		mes "[Aslaug]";
+		mes "She's down the pit, in the middle of the hall. Everybody hears it from there. And nobody living goes " +
+			"down the pit. ^0000FFTalk to me when you've stopped staring at that feather.^000000";
+		close;
+	}
+	switch (checkquest(95024)) {
+	case -1:
+		mes "Nobody living goes down there, unless one of us speaks for them. And I'm nobody. I'm the one who " +
+			"notices things.";
+		mes "But there are ^0000FFfive on the Third Bench^000000, in the north. They were a party, when they were " +
+			"alive. They still are. Everybody listens to them, because nobody's ever beaten them.";
+		next;
+		mes "[Aslaug]";
+		mes "They fight like one. The one in front takes the others' hits. The one in the back puts them on their " +
+			"feet again. ^0000FFGet the healer away from the shield^000000, or you'll be there all night.";
+		mes "^777777(" + callfunc("F_PowerLine", 189, 194) + ")^000000";
+		next;
+		if (select("They'll speak for me:Not now") == 2)
+			close;
+		setquest 95024;
+		mes "[Aslaug]";
+		mes "I hope so. I'd like to know how this comes out.";
+		close;
+	case 1:
+		if (checkquest(95024, HUNTING) != 2) {
+			mes "^0000FFThe Third Bench^000000, in the north of the hall. If the bench is empty, sit down and wait. " +
+				"They always come back. We all do.";
+			close;
+		}
+		mes "I heard. Everybody heard. Torsten came past, and he was ^0000FFlaughing^000000. \"It's been a long time " +
+			"since somebody made us work for it.\" He said to tell you that they'll vouch for you. All five.";
+		next;
+		if (!callfunc("F_ChairReward", "Aslaug", 60578))
+			close;
+		completequest 95024;
+		questinfo_refresh;
+		mes "[Aslaug]";
+		mes "So the pit's open to you. As soon as somebody's found the ladder. ^777777(The story goes on in a later " +
+			"update.)^000000";
+		close;
+	}
+	mes "You can hear her now, can't you, now that you know? One stroke, and then she waits. I think she's reading " +
+		"the name first.";
+	close;
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "(checkquest(95021) == 2 && checkquest(95023) == -1) || (checkquest(95023) " +
+	"== 2 && checkquest(95024) == -1)";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "(checkquest(95023) == 1 && A5Beds & 16) || (checkquest(95024) == 1 && " +
+		"checkquest(95024, HUNTING) == 2)";
+	end;
+}
+
+-	script	HallBed	-1,{
+	.@b = atoi(replacestr(strnpcinfo(2), "hb", ""));
+	mes "[Room " + .Room[.@b] + "]";
+	if (.@b == 4) {
+		mes "^777777The bed's made, with the corners folded in. It's the only one in the hall that is. There's a tag " +
+			"on the post:^000000 ^0000FF" + strcharinfo(0) + "^000000.";
+		close;
+	}
+	mes "\"" + .Seen$[.@b] + "\"";
+	if (checkquest(95023) != 1)
+		close;
+	if (A5Beds & 16) {
+		mes "^777777You've found what you came for. Aslaug will want to see it.^000000";
+		close;
+	}
+	if (!(A5Beds & 1 << .@b)) {
+		A5Beds |= 1 << .@b;
+		questinfo_refresh;
+		if (A5Beds == 15) {
+			callfunc "F_ClueNotes", 97019, true;
+			mes "^777777That's all four. Your quest log has what you saw in each of them, and what Aslaug said, word " +
+				"for word. ^0000FFOnly one of them is hers.^000000";
+		}
+	}
+	if (A5Beds != 15)
+		close;
+	next;
+	if (select("Lift the blanket:Leave it alone") == 2)
+		close;
+	mes "[Room " + .Room[.@b] + "]";
+	if (.@b != 1) {
+		mes "^777777Nothing. You put it back the way it was. Whoever slept here, it wasn't her.^000000";
+		close;
+	}
+	A5Beds |= 16;
+	questinfo_refresh;
+	mes "^777777There's a feather under it, white, as long as your hand. It comes off a helmet, and you know which " +
+		"one. ^0000FFShow it to Aslaug.^000000";
+	close;
+
+OnInit:
+	setarray .Room, 8, 21, 32, 44, 31;
+	setarray .Seen$, "Boots under the bed. A glove on the nail. The blanket is folded.",
+		"No boots. Nothing on the nail. The blanket is pressed flat along one edge, where somebody sat.",
+		"Boots by the door. Nothing on the nail. The blanket is on the floor.",
+		"No boots. A horn on the nail. The blanket has never been touched.";
+	if (strnpcinfo(2) == "")
+		end;
+	.@b = atoi(replacestr(strnpcinfo(2), "hb", ""));
+	if (.@b < 4)
+		questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(95023) == 1 && A5Beds < 16 && (A5Beds == 15 || !(A5Beds & " +
+			(1 << .@b) + "))";
+	end;
+}
+a5_beds,45,68,4	duplicate(HallBed)	Bed#hb0	HIDDEN_NPC
+a5_beds,78,271,4	duplicate(HallBed)	Bed#hb1	HIDDEN_NPC
+a5_beds,254,231,4	duplicate(HallBed)	Bed#hb2	HIDDEN_NPC
+a5_beds,236,47,4	duplicate(HallBed)	Bed#hb3	HIDDEN_NPC
+a5_beds,273,231,4	duplicate(HallBed)	Bed#hb4	HIDDEN_NPC
+
+a5_beds,150,134,4	script	Pit#rh	HIDDEN_NPC,{
+	mes "[Pit]";
+	mes "^777777You can't see the bottom. A hammer falls down there: one stroke, and a long wait, and then another " +
+		"one.^000000";
+	mes checkquest(95024) == 2 ? "^777777Five of the slain stand back from the edge for you. There's no ladder yet. " +
+		"(The way down comes in a later update.)^000000" : "^777777Every one of the slain who walks by looks at you, " +
+		"and then at the edge, and shakes their head.^000000";
+	close;
+}
+
+//===== The Third Bench ======================================
+// Five who fight like the party they were. The map's boss (31655) waits hidden while they do, and dies when the last of
+// them falls, by the hands of everybody who brought one down: its tomb, trophy, EXP and drops are the fight's.
+// Only one can fall in any .FallsEvery seconds: until then their hits stop at 1 HP, and after that the weakest one's
+// don't. .Gid, .Hp and .Fell are in the order of .Mob: Torsten, Hallbera, Ulfar, Solveig and Skorri.
+-	script	ThirdBench	-1,{
+OnInit:
+	.Map$ = "a5_beds";
+	.X = 150;
+	.Y = 205;
+	.Range = 20;
+	.FallsEvery = 14;
+	.IdleFor = 60;
+	.Near = 10;	// how far from Torsten he covers the others
+	setarray .Mob, 31656, 31657, 31658, 31659, 31660;
+	setarray .AtX, 150, 150, 145, 155, 147;
+	setarray .AtY, 202, 209, 207, 207, 203;
+	setarray .Chat$, "Same as always. I'm in front.", "Stand still, somebody, so I can heal you.", "Give me ten " +
+		"seconds.",
+		"Watch your feet. Not you. THEM.", "I've got the weak one.";
+	setarray .Falls$, "Hold the line without me. You remember how.", "Who's going to patch you up now?",
+		"I was still casting.", "You stepped in one. Tell me you stepped in one.", "Didn't see that. That's new.";
+	for (.@i = 0; .@i < 6; .@i++)
+		disablenpc "#halltrap" + .@i;
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	callsub S_Fight;
+	end;
+
+S_Fight:
+	freeloop(1);
+	.@last = .Boss;
+	if (.At)
+		.Boss = callfunc("F_Boss", .Map$, 31655, .@last);
+	else
+		.Boss = callfunc("F_Boss", .Map$, 31655);
+	if (.Boss)
+		getunitdata .Boss, .@boss;
+	if (.@boss[UMOB_HP] <= 0)
+		.Boss = 0;
+	if (.Boss != .@last) {
+		callsub S_Leave;
+		if (.Boss) {
+			callfunc "F_BossHide", .Boss, .Map$, .X, .Y;
+			callsub S_Sit;
+		}
+	}
+	if (!.Boss)
+		return;
+	.@now = gettimetick(2);
+	// Nobody fights during the Feast.
+	if ($@FeastStage == 2 && !.Held)
+		callsub S_Hold, true;
+	else if ($@FeastStage != 2 && .Held)
+		callsub S_Hold, false;
+	if (.Held)
+		return;
+	.@weak = -1;
+	for (.@i = 0; .@i < 5; .@i++) {
+		deletearray .@mob;
+		if (.Gid[.@i] && unitexists(.Gid[.@i]))
+			getunitdata .Gid[.@i], .@mob;
+		.@hp[.@i] = .@mob[UMOB_HP];
+		if (.@hp[.@i] <= 0) {
+			if (.Gid[.@i])
+				callsub S_Fell, .@i;
+			continue;
+		}
+		.@up++;
+		.@max = .@mob[UMOB_MAXHP];
+		.@x[.@i] = .@mob[UMOB_X];
+		.@y[.@i] = .@mob[UMOB_Y];
+		.@target[.@i] = .@mob[UMOB_TARGETID];
+		if (.@target[.@i] || .@hp[.@i] < .Hp[.@i])
+			.@busy = true;
+		if (.@weak < 0)
+			.@weak = .@i;
+		else if (.@hp[.@i] < .@hp[.@weak])
+			.@weak = .@i;
+		if (distance(.@x[.@i], .@y[.@i], .X, .Y) > .Range + 2)
+			unitslide .Gid[.@i], .AtX[.@i], .AtY[.@i];
+	}
+	if (!.@up) {
+		callsub S_Won;
+		return;
+	}
+	if (!.At) {
+		copyarray .Hp, .@hp, 5;
+		if (!.@busy)
+			return;
+		.At = .FellAt = .@now;
+		.Beat = .Idle = 0;
+		$@BenchFight = true;
+		deletearray $@BenchBy;
+		mapannounce .Map$, "The five on the Third Bench get up, together. They've done this before.", bc_map, 0xFFB366;
+	}
+	if (!callfunc("F_Living", .Map$, .X, .Y, .Range + 4)) {
+		if (++.Idle >= .IdleFor) {
+			callsub S_Leave;
+			callsub S_Sit;
+		}
+		return;
+	}
+	.Idle = 0;
+	.Beat++;
+	// Torsten covers the others: they take half, and he a quarter of what that spared them.
+	for (.@i = 1; .@i < 5; .@i++) {
+		if (.@hp[.@i] <= 0)
+			continue;
+		.@cover = .@hp[0] > 0 && distance(.@x[0], .@y[0], .@x[.@i], .@y[.@i]) <= .Near;
+		if (.Covered[.@i] && .@hp[.@i] < .Hp[.@i])
+			.@spared += .Hp[.@i] - .@hp[.@i];
+		if (.@cover != .Covered[.@i])
+			setunitdata .Gid[.@i], UMOB_DAMAGETAKEN, .@cover ? 50 : 100;
+		.Covered[.@i] = .@cover;
+	}
+	if (.@spared && .@hp[0] > 0) {
+		.@hp[0] = max(1, .@hp[0] - .@spared / 4);
+		setunitdata .Gid[0], UMOB_HP, .@hp[0] + 0;
+	}
+	for (.@i = 0; .@i < 5; .@i++)
+		if (.@hp[.@i] > 0)
+			setunitdata .Gid[.@i], UMOB_HPMARK, .@i != .@weak || .@now < .FellAt + .FallsEvery;
+	if (.@hp[1] > 0)
+		callsub S_Hallbera, .@hp, .@max, .@x[1], .@y[1];
+	copyarray .Hp, .@hp, 5;
+	if (.@hp[2] > 0)
+		callsub S_Ulfar;
+	if (.@hp[3] > 0 && .Beat % 8 == 3)
+		callsub S_Solveig;
+	.@aid = callfunc("F_Living", .Map$, .X, .Y, .Range);
+	if (.@hp[0] > 0 && !.@target[0] && .@aid)
+		unitattack .Gid[0], .@aid;
+	if (.@hp[4] > 0)
+		callsub S_Skorri, .@target[4], .@x[4], .@y[4];
+	.@i = .Beat / 7 % 5;
+	if (.Beat % 7 == 0 && .@hp[.@i] > 0)
+		unittalk .Gid[.@i], .Chat$[.@i];
+	return;
+
+// S_Sit: all five are on their bench, unhurt.
+S_Sit:
+	for (.@i = 0; .@i < 5; .@i++)
+		callsub S_Place, .@i, 100;
+	return;
+
+// S_Place <which>, <percent>: one of them is there, with that much of their HP.
+S_Place:
+	.@i = getarg(0);
+	monster .Map$, .AtX[.@i], .AtY[.@i], "--ja--", .Mob[.@i], 1;
+	.Gid[.@i] = $@mobid[0];
+	.Hp[.@i] = getmonsterinfo(.Mob[.@i], MOB_MAXHP) / 100 * getarg(1);
+	setunitdata .Gid[.@i], UMOB_HP, .Hp[.@i] + 0;
+	setunitdata .Gid[.@i], UMOB_HPMARK, 1;
+	.Covered[.@i] = false;
+	return;
+
+// S_Leave: the fight is over, or hasn't started: nobody's on the bench.
+S_Leave:
+	for (.@i = 0; .@i < 5; .@i++) {
+		if (.Gid[.@i] && unitexists(.Gid[.@i]))
+			removemonster .Gid[.@i];
+		.Gid[.@i] = 0;
+	}
+	for (.@i = 0; .@i < 6; .@i++)
+		disablenpc "#halltrap" + .@i;
+	.At = .Prays = .Raised = .Marks = .Held = 0;
+	$@BenchFight = false;
+	return;
+
+// S_Hold <hold>: during the Feast they sit, and nothing can hurt them.
+S_Hold:
+	.Held = getarg(0);
+	for (.@i = 0; .@i < 5; .@i++) {
+		if (!.Gid[.@i] || !unitexists(.Gid[.@i]))
+			continue;
+		if (.Held)
+			callfunc "F_BossHold", .Gid[.@i];
+		else
+			setunitdata .Gid[.@i], UMOB_MODE, getmonsterinfo(.Mob[.@i], MOB_MODE);
+		setunitdata .Gid[.@i], UMOB_DMGIMMUNE, .Held;
+	}
+	return;
+
+// S_Fell <which>: one of them is down.
+S_Fell:
+	.@i = getarg(0);
+	.Gid[.@i] = .Hp[.@i] = 0;
+	.FellAt = gettimetick(2);
+	if (.@i == 1)
+		.Prays = 0;
+	mapannounce .Map$, getmonsterinfo(.Mob[.@i], MOB_NAME) + ": \"" + .Falls$[.@i] + "\"", bc_map, 0xCCCCCC;
+	return;
+
+// S_Won: the last one is down, so the bench is: everybody who brought one of them down deals an equal part.
+S_Won:
+	.@boss = .Boss;
+	callsub S_Leave;
+	.@n = getarraysize($@BenchBy);
+	for (.@i = 0; .@i < .@n; .@i++)
+		if (isloggedin($@BenchBy[.@i])) {
+			getmapxy .@map$, .@x, .@y, BL_PC, $@BenchBy[.@i];
+			if (.@map$ == .Map$)
+				.@by[getarraysize(.@by)] = $@BenchBy[.@i];
+		}
+	.@n = getarraysize(.@by);
+	mapannounce .Map$, "The Third Bench is empty. \"It's been a long time since somebody made us work for it.\"",
+		bc_map, 0xFFE070;
+	callfunc "F_BossShow", .@boss, .Map$, .X, .Y;
+	if (!.@n) {
+		unitkill .@boss;
+		return;
+	}
+	.@part = getmonsterinfo(31655, MOB_MAXHP) / .@n;
+	for (.@i = 0; .@i < .@n; .@i++) {
+		attachrid .@by[.@i];
+		unitdamage .@boss, .@i < .@n - 1 ? .@part : getmonsterinfo(31655, MOB_MAXHP);
+		detachrid;
+	}
+	return;
+
+// S_Hallbera <HP array>, <max HP>, <x>, <y>: she heals the weakest, and once she prays a fallen friend back up unless
+// 5 percent of her HP goes while she does.
+S_Hallbera:
+	copyarray .@hp, getarg(0), 5;
+	.@max = getarg(1);
+	if (.Prays) {
+		if (.@hp[1] < .PrayHp - .@max / 20) {
+			.Prays = 0;
+			setunitdata .Gid[1], UMOB_MODE, getmonsterinfo(.Mob[1], MOB_MODE);
+			unittalk .Gid[1], "I had him! I nearly had him!";
+			mapannounce .Map$, "Hallbera's prayer is broken.", bc_map, 0xFFE070;
+		} else if (gettimetick(2) >= .Prays) {
+			.Prays = 0;
+			setunitdata .Gid[1], UMOB_MODE, getmonsterinfo(.Mob[1], MOB_MODE);
+			for (.@i = 0; .@i < 5; .@i++)
+				if (!.Gid[.@i]) {
+					callsub S_Place, .@i, 50;
+					set getelementofarray(getarg(0), .@i), .Hp[.@i];
+					mapannounce .Map$, getmonsterinfo(.Mob[.@i], MOB_NAME) + " gets up again. \"What did I miss?\"",
+						bc_map, 0xFF8866;
+					break;
+				}
+		} else
+			callsub S_Light, getarg(2), getarg(3), EF_HOLYCROSS;
+		return;
+	}
+	.@low = -1;
+	for (.@i = 0; .@i < 5; .@i++) {
+		if (.@hp[.@i] <= 0) {
+			.@down = true;
+			continue;
+		}
+		if (.@hp[.@i] >= .@max)
+			continue;
+		if (.@low < 0)
+			.@low = .@i;
+		else if (.@hp[.@i] < .@hp[.@low])
+			.@low = .@i;
+	}
+	if (.@down && !.Raised) {
+		.Raised = true;
+		.Prays = gettimetick(2) + 6;
+		.PrayHp = .@hp[1];
+		callfunc "F_BossHold", .Gid[1];
+		unittalk .Gid[1], "Get up. You don't get to leave first.";
+		mapannounce .Map$, "Hallbera prays for the fallen. Take 5% of her HP within 6 seconds to stop her!", bc_map,
+			0xFF8866;
+		return;
+	}
+	if (.@low < 0 || .Beat % 6)
+		return;
+	getunitdata .Gid[.@low], .@mob;
+	set getelementofarray(getarg(0), .@low), min(.@max, .@hp[.@low] + .@max / 100 * 3);
+	setunitdata .Gid[.@low], UMOB_HP, min(.@max, .@hp[.@low] + .@max / 100 * 3);
+	callsub S_Light, .@mob[UMOB_X], .@mob[UMOB_Y], EF_HEAL2;
+	return;
+
+// S_Light <x>, <y>, <effect>: shows an effect there.
+S_Light:
+	movenpc "#halllight", getarg(0), getarg(1);
+	specialeffect getarg(2), AREA, "#halllight";
+	return;
+
+// S_Ulfar: he marks a spot every 10 seconds, and it goes up 3 seconds later.
+S_Ulfar:
+	if (.Beat % 10 == 5) {
+		.Marks = callfunc("F_MarkPlayers", .Map$, .X, .Y, .Range, "#hallmark", .MarkX, .MarkY);
+		unittalk .Gid[2], "Hold them there. Three. Two.";
+	} else if (.Beat % 10 == 8) {
+		for (.@i = 0; .@i < .Marks; .@i++) {
+			specialeffect EF_LORD, AREA, "#hallmark" + .@i;
+			callfunc "F_Burst", .Map$, .MarkX[.@i], .MarkY[.@i], 3, 35, "Ulfar's spell lands on you. Move when he " +
+				"marks you!";
+		}
+	}
+	return;
+
+// S_Solveig: a trap beside somebody, for as long as it takes to need its place again.
+S_Solveig:
+	.@aid = callfunc("F_Living", .Map$, .X, .Y, .Range);
+	if (!.@aid)
+		return;
+	getmapxy .@map$, .@x, .@y, BL_PC, .@aid;
+	for (.@i = 0; .@i < 9; .@i++) {
+		.@tx = .@x + rand(-3, 3);
+		.@ty = .@y + rand(-3, 3);
+		if (distance(.@tx, .@ty, .@x, .@y) < 2 || !checkcell(.Map$, .@tx, .@ty, cell_chkpass))
+			continue;
+		.Trap = (.Trap + 1) % 6;
+		movenpc "#halltrap" + .Trap, .@tx, .@ty;
+		enablenpc "#halltrap" + .Trap;
+		return;
+	}
+	return;
+
+// S_Skorri <target>, <x>, <y>: he goes for whoever has the least HP, and every 8 seconds he's suddenly beside them.
+S_Skorri:
+	.@n = getareaunits(BL_PC, .Map$, .X - .Range, .Y - .Range, .X + .Range, .Y + .Range, .@aids);
+	.@least = 101;
+	for (.@i = 0; .@i < .@n; .@i++) {
+		attachrid .@aids[.@i];
+		.@share = isdead() ? 101 : Hp / (MaxHp / 100 + 1);
+		detachrid;
+		if (.@share < .@least) {
+			.@least = .@share;
+			.@prey = .@aids[.@i];
+		}
+	}
+	if (!.@prey)
+		return;
+	getmapxy .@map$, .@x, .@y, BL_PC, .@prey;
+	if (.Beat % 8 == 6 && distance(getarg(1), getarg(2), .@x, .@y) > 2) {
+		unitwarp .Gid[4], .Map$, .@x, .@y;
+		callsub S_Light, .@x, .@y, EF_SUI_EXPLOSION;
+	}
+	if (getarg(0) != .@prey)
+		unitattack .Gid[4], .@prey;
+	return;
+}
+a5_beds,1,1,0	script	#hallmark0	HIDDEN_NPC,{
+	end;
+}
+a5_beds,1,1,0	duplicate(#hallmark0)	#hallmark1	HIDDEN_NPC
+a5_beds,1,1,0	duplicate(#hallmark0)	#hallmark2	HIDDEN_NPC
+a5_beds,1,1,0	duplicate(#hallmark0)	#halllight	HIDDEN_NPC
+
+// The bench's mark for part 4 (95024).
+a5_beds,150,205,0	script	#hallbench	HIDDEN_NPC,{
+	end;
+
+OnInit:
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(95024) == 1 && checkquest(95024, HUNTING) != 2";
+	end;
+}
+
+// Solveig's traps hold whoever steps on one for 2 seconds.
+-	script	HallTrap	-1,0,0,{
+	end;
+
+OnTouch:
+	if (isdead() || @HallKnow == 6)
+		end;
+	disablenpc strnpcinfo(0);
+	specialeffect2 EF_LOCKON;
+	dispbottom "Solveig's trap holds you.", 0xFFAA66;
+	sc_start SC_ANKLE, 2000, 0, 10000, SCSTART_NOTICKDEF;
+	end;
+}
+a5_beds,1,1,0	duplicate(HallTrap)	#halltrap0	4_NPC_TRAP,0,0
+a5_beds,1,1,0	duplicate(HallTrap)	#halltrap1	4_NPC_TRAP,0,0
+a5_beds,1,1,0	duplicate(HallTrap)	#halltrap2	4_NPC_TRAP,0,0
+a5_beds,1,1,0	duplicate(HallTrap)	#halltrap3	4_NPC_TRAP,0,0
+a5_beds,1,1,0	duplicate(HallTrap)	#halltrap4	4_NPC_TRAP,0,0
+a5_beds,1,1,0	duplicate(HallTrap)	#halltrap5	4_NPC_TRAP,0,0

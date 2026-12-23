@@ -761,8 +761,9 @@ a5_works,18,280,5	script	Brokka#wk	4_M_DWARF,{
 		callsub S_Hoist;
 	mes "Mind the line. It doesn't stop for people. It makes them, that's all.";
 	next;
+	.@names$ = checkquest(95021) == 2 && checkquest(95025) == -1 && BaseLevel >= 189 ? "What are those tags for?" : "";
 	switch (select("How do I fight these?:" + (checkquest(95022) == 1 ? "About the hoist" : (checkquest(95022) == -1 ?
-		"What's that crane?" : "")) + ":Who are you?:Leave")) {
+		"What's that crane?" : "")) + ":Who are you?:" + .@names$ + ":Leave")) {
 	case 1:
 		mes "[Brokka]";
 		mes "You don't, if you've got any sense. You ^0000FFbreak the line^000000. Five stations, and every one puts " +
@@ -803,7 +804,31 @@ a5_works,18,280,5	script	Brokka#wk	4_M_DWARF,{
 			"lying in bed and I hear my own bellows. So I came back.";
 		mes checkquest(95020) == 2 ? "They're making somebody down there. It's on the board. I'm glad it's not me." :
 			"Nobody lit it. That's what gets me. You can't run a forge nobody lit.";
+		close;
+	case 4:
+		callsub S_Tags;
 	}
+	close;
+
+// S_Tags: Names for the Nameless (95025), which goes on in the Restless Hall (restless_hall.txt). A5Names is there too.
+S_Tags:
+	mes "[Brokka]";
+	mes "Those? Every one of these castings comes out with a blank tag. Somebody told the forge that soldiers have " +
+		"names, so it made room for one. It's never had a name to put there.";
+	mes "But I had a look at the Hall's old book, when I went down for my bucket. There are ^0000FFeight names in it " +
+		"that nobody down there answers to^000000. They're down there. They just don't know who they were anymore.";
+	next;
+	mes "[Brokka]";
+	mes "I've got five tags that didn't bend. And there are ^0000FFfive empty places at the long table in the east " +
+		"hall^000000. So you'll have to pick. I tried to, and I couldn't.";
+	mes "^777777(" + callfunc("F_PowerLine", 189, 193) + ")^000000";
+	next;
+	if (select("Give me the tags:Not now") == 2)
+		close;
+	setquest 95025;
+	questinfo_refresh;
+	mes "[Brokka]";
+	mes "There's no right five. I looked. When they're all up, tell ^0000FFEgil^000000. He pours for that table.";
 	close;
 
 // S_Parts: how far the hoist goes with what the player has found.
@@ -827,8 +852,8 @@ S_Hoist:
 	#ForgeHoist = 1;
 	questinfo_refresh;
 	mes "[Brokka]";
-	mes "It's yours whenever you want it, yours and every other character's on your account. ^0000FFFrom here to the hatch, and " +
-		"back.^000000 And it brought my bucket home.";
+	mes "It's yours whenever you want it, yours and every other character's on your account. ^0000FFFrom here to the " +
+		"hatch, and back.^000000 And it brought my bucket home.";
 	callfunc "F_SkySidePay", 60578;
 	close;
 
@@ -864,7 +889,8 @@ S_Hammer:
 OnInit:
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "(checkquest(95020) == 1 && A5Boards == 7) || (checkquest(95022) == 1 && " +
 		"A5Hoist == 7)";
-	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(95022) == -1 && BaseLevel >= 185";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "(checkquest(95022) == -1 && BaseLevel >= 185) || (checkquest(95021) == 2 && " +
+		"checkquest(95025) == -1 && BaseLevel >= 189)";
 	end;
 }
 
@@ -915,7 +941,8 @@ a5_works,28,282,3	script	Nib#wk	20939,{
 	switch (checkquest(95021)) {
 	case -1:
 		mes "You want to go down there. Everybody who goes down there goes ^0000FFthe way the soldiers go^000000. " +
-			"They get made, they get stamped, they get a bed. Nobody looks at them. Nobody looks at anybody with a tag.";
+			"They get made, they get stamped, they get a bed. Nobody looks at them. Nobody looks at anybody with a " +
+			"tag.";
 		next;
 		mes "[Nib]";
 		mes "So I'd hang one on you. A blank one. You ^0000FFwalk the line in its order: press, grindstone, bellows, " +
@@ -946,8 +973,8 @@ a5_works,28,282,3	script	Nib#wk	20939,{
 			close;
 		completequest 95021;
 		mes "[Nib]";
-		mes "Keep it. It'll open the hatch for you, once they've finished with the stairs. ^777777(The story goes on " +
-			"in a later update.)^000000";
+		mes "Keep it. It'll open the hatch for you now. ^0000FFGo down and find your bed.^000000 There's somebody in " +
+			"the south hall who notices things. Ask her.";
 		close;
 	}
 	mes "Bed 31. I looked it up. There are 48 beds, and I wrote down who's in every one of them, once. That one was " +
@@ -1023,7 +1050,7 @@ function	script	F_TagWorn	{
 	@ForgeTag++;
 	specialeffect2 EF_BASH;
 	dispbottom "The " + $@Station$[.@s] + " does what it does to everybody, and stops when it finds you're done " +
-		"already. " + (@ForgeTag > 5 ? "Now the hatch, in the southeast." : "Next: the " + $@Station$[@ForgeTag - 1] +
+		"already. " + (@ForgeTag > 5 ? "Now the hatch, in the southeast." : "Next: the " + $@Station$[.@s + 1] +
 		"."), 0xFFE070;
 	questinfo_refresh;
 	return;
@@ -1039,6 +1066,20 @@ function	script	F_TagOff	{
 
 a5_works,246,27,4	script	Hatch#wk	4_STEELBOX,{
 	mes "[Hatch]";
+	.@area = inarray($@A5Maps$, "a5_beds");
+	if (!callfunc("F_ActLocked", 5, .@area)) {
+		mes "^777777It looks at the stamp on your tag, and opens, and there's a stair.^000000";
+		if (select("Go down to the Restless Hall:Stay here") == 1) {
+			warp "a5_beds", 150, 24;
+			end;
+		}
+		close;
+	}
+	if (checkquest(95021) == 2) {
+		mes "^777777It looks at the stamp on your tag for a while. The stair it opens on is so cold that it hurts. " +
+			"You need to be ^0000FFlevel " + $@A5EnterLevel[.@area] + "^777777 to go down there.^000000";
+		close;
+	}
 	if (@ForgeTag < 6) {
 		mes "^777777It's as wide as a cart, and it opens every few seconds and lets something down. It doesn't open " +
 			"for you.^000000";
@@ -1054,7 +1095,8 @@ a5_works,246,27,4	script	Hatch#wk	4_STEELBOX,{
 	close;
 
 OnInit:
-	questinfo QTYPE_CLICKME, QMARK_PURPLE, "@ForgeTag == 6";
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "@ForgeTag == 6 || (checkquest(95021) == 2 && checkquest(95023) == -1 && " +
+		"BaseLevel >= 189)";
 	end;
 }
 

@@ -396,6 +396,10 @@ def meals(tables):
         dish = ('the windproof stew', 'the cloudberry tart')[i // 2]
         tables.uses[item].append(row('Camp Cook', 'Act 5 camp', name=dish, amount=5,
                                      note='after beating the Valkyrie Queen'))
+    # The Forge's Heart's two, from the same cook.
+    for i, item in enumerate(array(body, '@works')):
+        dish = ('the ashproof broth', 'the hearth loaf')[i // 2]
+        tables.uses[item].append(row('Camp Cook', 'Act 5 camp', name=dish, amount=5, note='after Down the Line'))
 
 
 def album(tables):

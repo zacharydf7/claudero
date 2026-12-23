@@ -21,10 +21,11 @@ class ClueTests(unittest.TestCase):
         notes = re.findall(r'^  - Id: (97\d{3})$', (ROOT / 'db/import/quest_db.yml').read_text(encoding='utf-8'), re.M)
         self.assertGreaterEqual(len(notes), 5)
         for quest in notes:
-            # The first line says what the notes are. Notes with other lines of their own give each clue a "- ".
+            # The first line says what the notes are. Notes with other lines of their own give each clue a "- ", and a clue
+            # in quotes can start with where it's from.
             notes_lines = lines(quest)[1:]
             quoted = [line for line in notes_lines if line.startswith('- ')] or notes_lines
-            said = (re.sub(r'^(?:- )?(?:\\")?|\\"$', '', line) for line in quoted)
+            said = (re.sub(r'^(?:- )?(?:[^\\]*: (?=\\"))?(?:\\")?|\\"$', '', line) for line in quoted)
             for sentence in (s for line in said for s in re.split(r'(?<=\.) ', line)):
                 self.assertIn(sentence, scripts, quest)
 

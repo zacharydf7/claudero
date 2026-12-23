@@ -132,8 +132,9 @@ OnInit:
 	setarray .Cost31616, 60560, 20;	// Hollowhorn
 	setarray .Cost31622, 60562, 20;	// The Coldest Guest
 	setarray .Cost31628, 60564, 20;	// The Armsbearer
-	// The Forge's Heart (a5_works): Cold Rivet
+	// The Forge's Heart (a5_works, a5_beds): Cold Rivet, Mead Dregs
 	setarray .Cost31646, 60580, 20;	// Piecework
+	setarray .Cost31655, 60581, 25;	// The Third Bench
 	// a4_fild01: Cleaver Shard, Hallowed Earth, Lantern Wick
 	setarray .Cost31030, 60136, 15;	// Headless Rider
 	setarray .Cost31399, 60134, 10;	// Gallows Shroud
@@ -217,9 +218,10 @@ OnTomb:
 		close;
 	next;
 	mes "[ ^EE0000" + .@name$ + "^000000 ]";
-	mes "The gravestone still stirs. An offering could call the " + .@name$ + " back:";
+	.@the$ = callfunc("F_TheName", .@name$);
+	mes "The gravestone still stirs. An offering could call " + .@the$ + " back:";
 	mes "^0000FF" + .@need + "^000000 " + getitemname(.@item) + " (you have " + callfunc("F_Have", .@item) + ")";
-	if (select("Summon the " + .@name$ + ":Leave it") == 2)
+	if (select("Summon " + .@the$ + ":Leave it") == 2)
 		close;
 	next;
 	mes "[ ^EE0000" + .@name$ + "^000000 ]";
@@ -234,7 +236,7 @@ OnTomb:
 		}
 	}
 	if (!unitexists(@tomb_id)) {
-		mes "The gravestone has crumbled: the " + .@name$ + " has risen on its own.";
+		mes "The gravestone has crumbled: " + .@the$ + " has risen on its own.";
 		close;
 	}
 	if (callfunc("F_Have", .@item) < .@need) {
@@ -247,6 +249,6 @@ OnTomb:
 	$@TombSummon[.@mob] = $@mobid[0];	// for greenwood.txt, which drives its bosses
 	setd ".OutMob" + .@cid, .@mob;
 	setd ".OutTime" + .@cid, gettimetick(2);
-	mes "The ground shakes, and the " + .@name$ + " claws its way out of the grave!";
+	mes "The ground shakes, and " + .@the$ + " claws its way out of the grave!";
 	close;
 }

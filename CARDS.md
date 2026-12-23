@@ -1039,6 +1039,13 @@ Skyfall, Act 5's areas for third classes (#236), has cards a step above Soulfall
 | Nameless Shield | The Unlit Forge | Armor | Max HP +10%; Damage taken from Fire attacks -12%; VIT +3 |
 | Forge Hand | The Unlit Forge | Headgear | DEX +5; Max HP +5%; Resistance to Stun +50% |
 | Piecework | The Unlit Forge | Footgear | ATK +5%; MATK +5%; Max HP +8% |
+| Slain Templar | The Restless Hall | Shield | DEF +12; Damage taken from Dark attacks -12%; Max HP +6% |
+| Slain Dancer | The Restless Hall | Footgear | Movement speed +5%; Max SP +8%; Resistance to Sleep +50% |
+| Slain Piper | The Restless Hall | Accessory | INT +4; Variable cast time -6%; Max HP +4% |
+| Slain Warlock | The Restless Hall | Weapon | MATK +35; Magic damage against Demi-Human monsters +12% |
+| Slain Cutthroat | The Restless Hall | Garment | Damage taken from Dark attacks -15%; FLEE +12; Resistance to Blind +50% |
+| Slain Outrider | The Restless Hall | Armor | Max HP +8%; AGI +3; Can't be knocked back |
+| The Third Bench | The Restless Hall | Headgear | All stats +3; Max HP +7%; Max SP +7% |
 
 The endgame's guardians (ENDGAME.md) drop cards of their own, a step above the act bosses' cards:
 
@@ -1111,6 +1118,7 @@ cards and the bonus.
 | Catalogued | Allfather's Vault F1 | Vault Pilferer, Gnashing Heirloom, Halberd Reeve | Max HP +5%, damage taken from Neutral attacks -8% |
 | Sworn | Allfather's Vault F2 | Hearsay Raven, Oathfang, Runewheel | Max HP +5%, damage against Dragon monsters +10% |
 | Assembled | The Unlit Forge | Nameless Blade, Nameless Hammer, Nameless Shield | Max HP +5%, damage against Demi-Human monsters +8%, 3% chance to stun with physical attacks |
+| Drinking Song | The Restless Hall | Slain Templar, Slain Piper, Slain Warlock | Variable cast time -8%, Max SP +8%, after-cast delay -4% |
 
 ## Next
 

@@ -525,7 +525,7 @@ function	script	F_RecRiddle	{
 		if (getarraysize(.@names$) == 4) {
 			for (.@n = 0; .@n < 4; .@n++)
 				set getelementofarray(getarg(1), .@n), .@names$[.@n];
-			return "Which of these does the " + getmonsterinfo(.@mob, MOB_NAME) + " drop?";
+			return "Which of these does " + callfunc("F_TheName", getmonsterinfo(.@mob, MOB_NAME)) + " drop?";
 		}
 	}
 	// A monster elsewhere can share a name with one here (a retuned copy), so names are compared, not ids.
@@ -558,7 +558,8 @@ function	script	F_RecJoin	{
 			if (callfunc("F_ExpOut", .@a) >= 0)
 				continue;
 			.@pick[.@picks++] = .@a;
-			.@menu$ += callfunc("F_ExpLine", .@a) + ":";
+			mes callfunc("F_ExpLine", .@a) + ".";
+			.@menu$ += callfunc("F_ExpName", .@a) + ", level " + #ExpLv[.@a] + ":";
 		}
 		next;
 		.@s = select(.@menu$ + "Nobody, not now");

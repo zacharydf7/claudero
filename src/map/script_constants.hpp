@@ -2031,6 +2031,8 @@
 	export_constant(SC_CAMP_LIGHT);
 	export_constant(SC_CAMP_GALE);
 	export_constant(SC_CAMP_CLOUD);
+	export_constant(SC_CAMP_COAL);
+	export_constant(SC_CAMP_LOAF);
 	export_constant(SC_RELIC_RULE);
 	export_constant(SC_FORGE_BREAK);
 

@@ -707,9 +707,11 @@ function	script	F_TideKill	{
 			.@part = rand(4);
 		} while (A3SongHeard & 1 << .@part);
 		A3SongHeard |= 1 << .@part;
-		dispbottom "The Tide Oracle hums as it goes under. " + (.@part ? "After the " +
-			$@BellName$[$@SongOrder[.@part - 1]] + " comes the " + $@BellName$[$@SongOrder[.@part]] :
-			"The song begins with the " + $@BellName$[$@SongOrder[0]]) + ".", 0xCC99FF;
+		.@clue$ = "The song begins with the ";
+		if (.@part)
+			.@clue$ = "After the " + $@BellName$[$@SongOrder[.@part - 1]] + " comes the ";
+		dispbottom "The Tide Oracle hums as it goes under. " + .@clue$ + $@BellName$[$@SongOrder[.@part]] + ".",
+			0xCC99FF;
 		if (callfunc("F_BitCount", A3SongHeard) == 3)
 			dispbottom "That's enough to work out the whole song. Any of the bells will remind you.", 0xCC99FF;
 	}
@@ -823,7 +825,7 @@ a3_tide01,235,292,4	script	Hesper	4_F_CAPEGIRL,{
 		mes "Only I've something for you first, and you've no room for it. Go on, I'll wait. I'm good at it.";
 		close;
 	}
-	.@choice = select("They're safe, Hesper. They have been for years.:Go on, then. Safe crossing.");
+	.@choice = select("They're safe, Hesper. They got across.:Go on, then. Safe crossing.");
 	completequest 93012;
 	A3Ferry = true;
 	callfunc "F_SideGear", 4;

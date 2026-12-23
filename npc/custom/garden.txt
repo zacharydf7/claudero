@@ -481,8 +481,7 @@ S_Plant:
 	.@lv = callfunc("F_GardenLevel");
 	if (GardenTrade) {
 		.@last$ = getitemname(getd("$@TradeItem_" + GardenTrade + "[" + GardenAt + "]"));
-		.@pick = select("Plant " + .@last$ + ":Plant " + .@last$ + " in every bed you haven't used:Plant something " +
-			"else:Leave it");
+		.@pick = select("Plant " + .@last$ + ":Plant it in every bed you haven't used:Plant something else:Leave it");
 		if (.@pick == 4)
 			return;
 	} else
@@ -490,8 +489,10 @@ S_Plant:
 	if (.@pick == 3) {
 		.@menu$ = "";
 		.@trades = getarraysize($@TradeName$);
-		for (.@t = 1; .@t < .@trades; .@t++)
-			.@menu$ += $@TradeName$[.@t] + " - " + $@TradeFor$[.@t] + ":";
+		for (.@t = 1; .@t < .@trades; .@t++) {
+			mes "^0000FF" + $@TradeName$[.@t] + "^000000: " + $@TradeFor$[.@t] + ".";
+			.@menu$ += $@TradeName$[.@t] + ":";
+		}
 		.@t = select(.@menu$ + "Leave it");
 		if (.@t == .@trades)
 			return;

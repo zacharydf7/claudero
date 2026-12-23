@@ -196,7 +196,7 @@ S_Branch:
 				$@AtlasText$[.@i];
 		.@menu$ = (.@n < 5 ? "Take " + $@AtlasNode$[.@first + .@n] : "") + ":";
 		if (.@n)	// not in a ?:, which would read node -1 of the first branch
-			.@menu$ += "Give back " + $@AtlasNode$[.@first + .@n - 1] + " (costs " + $@AtlasDrop + " Marks)";
+			.@menu$ += "Give back " + $@AtlasNode$[.@first + .@n - 1] + " (pay " + $@AtlasDrop + " Marks)";
 		.@c = select(.@menu$ + ":Back");
 		clear;
 		if (.@c == 3)

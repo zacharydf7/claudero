@@ -1471,3 +1471,12 @@ Body:
       bonus2 bAddRace,RC_DemiHuman,8;
       bonus2 bMagicAddRace,RC_DemiHuman,8;
       bonus2 bAddEff,Eff_Stun,300;
+  - Combos:
+      - Combo:
+          - Slain_Templar_Card
+          - Slain_Piper_Card
+          - Slain_Warlock_Card
+    Script: |
+      bonus bCastrate,-8;
+      bonus bMaxSPrate,8;
+      bonus bDelayrate,-4;

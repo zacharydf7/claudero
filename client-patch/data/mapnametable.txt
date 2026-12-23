@@ -1776,4 +1776,5 @@ a5_rift2_05.rsw#Memory Rift: Rudus, Experiment Waste Disposal F3#
 a5_rift2_06.rsw#Memory Rift: Second Warehouse F1#
 a5_rift2_07.rsw#Memory Rift: Second Warehouse F2#
 a5_works.rsw#The Unlit Forge#
+a5_beds.rsw#The Restless Hall#
 // --- End of custom maps ---

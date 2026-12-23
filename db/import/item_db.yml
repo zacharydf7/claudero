@@ -2457,6 +2457,31 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
+  # The Restless Hall's materials (#237)
+  - Id: 60581
+    AegisName: Mead_Dregs
+    Name: Mead Dregs
+    Type: Etc
+    Buy: 1000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60582
+    AegisName: Frayed_Banner
+    Name: Frayed Banner
+    Type: Etc
+    Buy: 1000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60586
+    AegisName: Shared_Cup
+    Name: Shared Cup
+    Type: Etc
+    Buy: 1000
+    Weight: 10
+    Flags:
+      BuyingStore: true
   # The Rotwood Den's materials, Swarm Amber, quest item, salve and gear (npc/custom/rotwood_den.txt, #208)
   - Id: 60480
     AegisName: Brood_Morsel
@@ -13482,6 +13507,103 @@ Body:
       bonus bAtkRate,5;
       bonus bMatkRate,5;
       bonus bMaxHPrate,8;
+  - Id: 63319
+    AegisName: Slain_Templar_Card
+    Name: Slain Templar Card
+    Type: Card
+    Buy: 56000
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bDef,12;
+      bonus2 bSubEle,Ele_Dark,12;
+      bonus bMaxHPrate,6;
+  - Id: 63320
+    AegisName: Slain_Dancer_Card
+    Name: Slain Dancer Card
+    Type: Card
+    Buy: 56400
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bSpeedAddRate,5;
+      bonus bMaxSPrate,8;
+      bonus2 bResEff,Eff_Sleep,5000;
+  - Id: 63321
+    AegisName: Slain_Piper_Card
+    Name: Slain Piper Card
+    Type: Card
+    Buy: 56800
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bInt,4;
+      bonus bCastrate,-6;
+      bonus bMaxHPrate,4;
+  - Id: 63322
+    AegisName: Slain_Warlock_Card
+    Name: Slain Warlock Card
+    Type: Card
+    Buy: 57200
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMatk,35;
+      bonus2 bMagicAddRace,RC_DemiHuman,12;
+  - Id: 63323
+    AegisName: Slain_Cutthroat_Card
+    Name: Slain Cutthroat Card
+    Type: Card
+    Buy: 57600
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubEle,Ele_Dark,15;
+      bonus bFlee,12;
+      bonus2 bResEff,Eff_Blind,5000;
+  - Id: 63324
+    AegisName: Slain_Outrider_Card
+    Name: Slain Outrider Card
+    Type: Card
+    Buy: 58000
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,8;
+      bonus bAgi,3;
+      bonus bNoKnockback;
+  - Id: 63325
+    AegisName: The_Third_Bench_Card
+    Name: The Third Bench Card
+    Type: Card
+    Buy: 58400
+    Weight: 10
+    Locations:
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAllStats,3;
+      bonus bMaxHPrate,7;
+      bonus bMaxSPrate,7;
   - Id: 63280
     AegisName: Cloudmane_Cub_Card
     Name: Cloudmane Cub Card
@@ -96937,6 +97059,117 @@ Body:
       bonus bAtkRate,6;
       bonus bMatkRate,6;
       bonus bMaxHPrate,9;
+  - Id: 73319
+    AegisName: Foil_Slain_Templar_Card
+    Name: Foil Slain Templar Card
+    Original: Slain_Templar_Card
+    Type: Card
+    Buy: 56000
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bDef,14;
+      bonus2 bSubEle,Ele_Dark,14;
+      bonus bMaxHPrate,7;
+  - Id: 73320
+    AegisName: Foil_Slain_Dancer_Card
+    Name: Foil Slain Dancer Card
+    Original: Slain_Dancer_Card
+    Type: Card
+    Buy: 56400
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bSpeedAddRate,6;
+      bonus bMaxSPrate,9;
+      bonus2 bResEff,Eff_Sleep,6000;
+  - Id: 73321
+    AegisName: Foil_Slain_Piper_Card
+    Name: Foil Slain Piper Card
+    Original: Slain_Piper_Card
+    Type: Card
+    Buy: 56800
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bInt,5;
+      bonus bCastrate,-7;
+      bonus bMaxHPrate,5;
+  - Id: 73322
+    AegisName: Foil_Slain_Warlock_Card
+    Name: Foil Slain Warlock Card
+    Original: Slain_Warlock_Card
+    Type: Card
+    Buy: 57200
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMatk,42;
+      bonus2 bMagicAddRace,RC_DemiHuman,14;
+  - Id: 73323
+    AegisName: Foil_Slain_Cutthroat_Card
+    Name: Foil Slain Cutthroat Card
+    Original: Slain_Cutthroat_Card
+    Type: Card
+    Buy: 57600
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Dark,18;
+      bonus bFlee,14;
+      bonus2 bResEff,Eff_Blind,6000;
+  - Id: 73324
+    AegisName: Foil_Slain_Outrider_Card
+    Name: Foil Slain Outrider Card
+    Original: Slain_Outrider_Card
+    Type: Card
+    Buy: 58000
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHPrate,9;
+      bonus bAgi,4;
+      bonus bNoKnockback;
+  - Id: 73325
+    AegisName: Foil_The_Third_Bench_Card
+    Name: Foil The Third Bench Card
+    Original: The_Third_Bench_Card
+    Type: Card
+    Buy: 58400
+    Weight: 10
+    Locations:
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAllStats,4;
+      bonus bMaxHPrate,8;
+      bonus bMaxSPrate,8;
   - Id: 73786
     AegisName: Foil_Withered_Willow_Card
     Name: Foil Withered Willow Card
@@ -112197,6 +112430,101 @@ Body:
       bonus bDex,7;
       bonus bMaxHPrate,7;
       bonus2 bResEff,Eff_Stun,7000;
+  - Id: 83319
+    AegisName: Elite_Slain_Templar_Card
+    Name: Elite Slain Templar Card
+    Original: Slain_Templar_Card
+    Type: Card
+    Buy: 56000
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDef,16;
+      bonus2 bSubEle,Ele_Dark,16;
+      bonus bMaxHPrate,8;
+  - Id: 83320
+    AegisName: Elite_Slain_Dancer_Card
+    Name: Elite Slain Dancer Card
+    Original: Slain_Dancer_Card
+    Type: Card
+    Buy: 56400
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bSpeedAddRate,7;
+      bonus bMaxSPrate,11;
+      bonus2 bResEff,Eff_Sleep,7000;
+  - Id: 83321
+    AegisName: Elite_Slain_Piper_Card
+    Name: Elite Slain Piper Card
+    Original: Slain_Piper_Card
+    Type: Card
+    Buy: 56800
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,6;
+      bonus bCastrate,-8;
+      bonus bMaxHPrate,6;
+  - Id: 83322
+    AegisName: Elite_Slain_Warlock_Card
+    Name: Elite Slain Warlock Card
+    Original: Slain_Warlock_Card
+    Type: Card
+    Buy: 57200
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMatk,49;
+      bonus2 bMagicAddRace,RC_DemiHuman,16;
+  - Id: 83323
+    AegisName: Elite_Slain_Cutthroat_Card
+    Name: Elite Slain Cutthroat Card
+    Original: Slain_Cutthroat_Card
+    Type: Card
+    Buy: 57600
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Dark,21;
+      bonus bFlee,16;
+      bonus2 bResEff,Eff_Blind,7000;
+  - Id: 83324
+    AegisName: Elite_Slain_Outrider_Card
+    Name: Elite Slain Outrider Card
+    Original: Slain_Outrider_Card
+    Type: Card
+    Buy: 58000
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,11;
+      bonus bAgi,5;
+      bonus bNoKnockback;
   - Id: 83786
     AegisName: Elite_Withered_Willow_Card
     Name: Elite Withered Willow Card
@@ -116013,6 +116341,16 @@ Body:
       BuyingStore: true
     Script: |
       callfunc "F_AlbBook", 2, 61;
+  - Id: 62112
+    AegisName: Album_TheRestlessHall
+    Name: The Restless Hall Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 62;
   # End of card albums.
 
 

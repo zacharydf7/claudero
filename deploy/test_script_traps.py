@@ -80,7 +80,30 @@ def early_calls(text):
     return found
 
 
+def guarded_indexes(text):
+    """The indexes with something taken off them in a ?: that seems to keep them from going below 0: both sides are
+    always worked out, and an index below 0 ends the script."""
+    code = re.sub(r'"(?:[^"\\\n]|\\.)*"|//.*', '""', text)
+    return [index[1] for choice in re.finditer(r'\?[^;{}]*:[^;{}]*', code)
+            for index in re.finditer(r'[$@.\'\w]\[([^\[\]]* - \d[^\[\]]*)\]', choice[0])]
+
+
 class ScriptTrapTests(unittest.TestCase):
+    def test_guarded_indexes_should_find_only_what_can_go_below_0_when_given_choices(self):
+        self.assertEqual(guarded_indexes('mes .@n ? .Name$[.@n - 1] : "Nobody - 1";'), ['.@n - 1'])
+        self.assertEqual(guarded_indexes('mes .@n < 7 ? .A$[.@n] : .B$[(.@n - 7) * 3];'), ['(.@n - 7) * 3'])
+        self.assertEqual(guarded_indexes('if (.@n)\n\tmes .Name$[.@n - 1];\nmes .@n ? .A$[.@n + 1] : "";'), [])
+
+    def test_scripts_should_not_guard_an_index_with_a_choice_when_loaded(self):
+        for path in SCRIPTS:
+            self.assertEqual(guarded_indexes(path.read_text(encoding='utf-8')), [], path.name)
+
+    def test_functions_should_have_names_of_their_own_when_every_script_is_loaded(self):
+        names = [name for path in SCRIPTS
+                 for name in re.findall(r'^function\tscript\t(\w+)\t', path.read_text(encoding='utf-8'), re.M)]
+        self.assertGreater(len(names), 500)
+        self.assertEqual(sorted({name for name in names if names.count(name) > 1}), [])
+
     def test_scanned_elements_should_find_only_bare_elements_when_given_calls(self):
         self.assertEqual(scanned_elements('min(.@mob[UMOB_MAXHP], 5); max(1, .@a[.@i] + 1); min(.@n, f(.@a[2]));'
                                           'max(getarg(0), 0); max(getarg(0) + 0, 0)'),
@@ -93,7 +116,8 @@ class ScriptTrapTests(unittest.TestCase):
     def test_early_calls_should_find_only_bare_calls_when_given_a_later_function(self):
         later = '\nfunction\tscript\tF_Late\t{\n\treturn;\n}\n'
         self.assertEqual(early_calls('\t.@n = F_Late(1);' + later), ['F_Late'])
-        self.assertEqual(early_calls('\t.@n = callfunc("F_Late", 1);\t// F_Late(1)\n\tquestinfo 1, "F_Late()";' + later), [])
+        self.assertEqual(early_calls('\t.@n = callfunc("F_Late", 1);\t// F_Late(1)\n\tquestinfo 1, "F_Late()";' + later),
+                         [])
 
     def test_scripts_should_not_call_a_function_by_name_before_it_is_defined_when_loaded(self):
         self.assertEqual({path.name: early_calls(path.read_text(encoding='utf-8')) for path in SCRIPTS

@@ -1923,4 +1923,5 @@ a5_rift2_05.rsw#bgm\\176.mp3#
 a5_rift2_06.rsw#bgm\\181.mp3#
 a5_rift2_07.rsw#bgm\\181.mp3#
 a5_works.rsw#bgm\\160.mp3#
+a5_beds.rsw#bgm\\202.mp3#
 // --- End of custom maps ---

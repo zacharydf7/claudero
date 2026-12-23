@@ -1577,3 +1577,85 @@ Body:
     Sprite: EP18_MD_GUARD_A
   - Mob: A5_STATION
     Sprite: BARRICADE
+  - Mob: A5_SLAIN_TEMPLAR
+    Sprite: JOB_ROYAL_GUARD
+    Sex: Male
+    HairStyle: 3
+    HairColor: 2
+    ClothColor: 6
+    Weapon: Lance
+    Shield: Valkyrja's_Shield
+  - Mob: A5_SLAIN_DANCER
+    Sprite: JOB_WANDERER
+    Sex: Female
+    HairStyle: 7
+    HairColor: 4
+    ClothColor: 6
+    Weapon: Rante_
+  - Mob: A5_SLAIN_PIPER
+    Sprite: JOB_MINSTREL
+    Sex: Male
+    HairStyle: 5
+    HairColor: 0
+    ClothColor: 6
+    Weapon: Guitar
+  - Mob: A5_SLAIN_WARLOCK
+    Sprite: JOB_WARLOCK
+    Sex: Male
+    HairStyle: 10
+    HairColor: 8
+    ClothColor: 2
+    Weapon: Blessed_Wand
+  - Mob: A5_SLAIN_CUTTHROAT
+    Sprite: JOB_GUILLOTINE_CROSS
+    Sex: Male
+    HairStyle: 9
+    HairColor: 7
+    ClothColor: 2
+    Weapon: Jamadhar
+  - Mob: A5_SLAIN_OUTRIDER
+    Sprite: GH_WHITEKNIGHT
+  - Mob: A5_THIRD_BENCH
+    Sprite: JOB_ROYAL_GUARD
+    Sex: Male
+    HairStyle: 2
+    HairColor: 8
+    ClothColor: 6
+    Weapon: Lance
+    Shield: Valkyrja's_Shield
+  - Mob: A5_TORSTEN
+    Sprite: JOB_ROYAL_GUARD
+    Sex: Male
+    HairStyle: 2
+    HairColor: 8
+    ClothColor: 6
+    Weapon: Lance
+    Shield: Valkyrja's_Shield
+  - Mob: A5_HALLBERA
+    Sprite: JOB_ARCH_BISHOP
+    Sex: Female
+    HairStyle: 8
+    HairColor: 1
+    ClothColor: 6
+    Weapon: Mjolnir
+  - Mob: A5_ULFAR
+    Sprite: JOB_WARLOCK
+    Sex: Male
+    HairStyle: 6
+    HairColor: 0
+    ClothColor: 2
+    Weapon: Blessed_Wand
+  - Mob: A5_SOLVEIG
+    Sprite: JOB_RANGER
+    Sex: Female
+    HairStyle: 11
+    HairColor: 3
+    ClothColor: 6
+    Weapon: Bow_
+  - Mob: A5_SKORRI
+    Sprite: JOB_GUILLOTINE_CROSS
+    Sex: Male
+    HairStyle: 14
+    HairColor: 5
+    ClothColor: 2
+    Weapon: Jamadhar

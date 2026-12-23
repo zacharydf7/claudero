@@ -124,7 +124,7 @@ OnInit:
 		20362, 31620, 20381, 31621, 31622, 20366, 20641, 31623, 3227, 3231, 3232, 20364, 20682, 31624,
 		3209, 3210, 3212, 31625, 3226, 3228, 3229, 3230, 20360, 31626, 3208, 3211, 3213, 31627,
 		31628, 31629, 31630, 31631, 31632, 31633, 31635, 20637, 31634, 31640, 20639, 31641, 31642, 31645,
-		31643, 31644, 31646, 20691, 20693, 20694, 20692;
+		31643, 31644, 31646, 31649, 31650, 31651, 20691, 31652, 20693, 20694, 31653, 20692, 31654, 31655;
 	$@BestMaps$[1002] = " sec_in02 prt_maze01 xmas_dun01 gef_fild00 gef_fild07 pay_fild01 pay_fild03 pay_fild04 prt_fild01 prt_fild06 prt_fild08 a1_rift a1_rift001 a1_rift002 a1_rift003 a1_rift005 a1_rift010 a1_rift017 a1_rift034 a1_rift044 a1_rift073 ";
 	$@BestMaps$[2398] = " prt_fild08 a1_rift ";
 	$@BestMaps$[2696] = " lhz_fild01 prt_fild08 a1_rift a1_rift088 ";
@@ -1965,9 +1965,17 @@ OnInit:
 	$@BestMaps$[31644] = " a5_works ";
 	$@BestMaps$[31646] = " a5_works ";
 	$@BestBoss[31646] = 1;
+	$@BestMaps$[31649] = " a5_beds ";
+	$@BestMaps$[31650] = " a5_beds ";
+	$@BestMaps$[31651] = " a5_beds ";
 	$@BestMaps$[20691] = " ba_pw03 ";
+	$@BestMaps$[31652] = " a5_beds ";
 	$@BestMaps$[20693] = " ba_pw03 ";
 	$@BestMaps$[20694] = " ba_pw03 ";
+	$@BestMaps$[31653] = " a5_beds ";
 	$@BestMaps$[20692] = " ba_pw03 ";
+	$@BestMaps$[31654] = " a5_beds ";
+	$@BestMaps$[31655] = " a5_beds ";
+	$@BestBoss[31655] = 1;
 	end;
 }

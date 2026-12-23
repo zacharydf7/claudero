@@ -7700,6 +7700,63 @@
        "bits": true
       }
      ]
+    },
+    {
+     "id": 95023,
+     "title": "Nobody's Hammer: The Empty Bed",
+     "kind": "side",
+     "daily": false,
+     "giver": "Aslaug",
+     "place": "The Restless Hall",
+     "area": "The Restless Hall",
+     "description": "On the night the hammering started, somebody in the Restless Hall got up and never lay down again. Look at the four empty beds, in rooms 8, 21, 32 and 44, which your mini-map marks. Then lift the blanket on hers and tell Aslaug, in the south hall, what's under it. The hatch in the southeast of the Unlit Forge leads down to the hall.",
+     "targets": [],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 95024,
+     "title": "Nobody's Hammer: Who Vouches for the Living",
+     "kind": "side",
+     "daily": false,
+     "giver": "Aslaug",
+     "place": "The Restless Hall",
+     "area": "The Restless Hall",
+     "description": "Nobody living goes down the pit unless the slain speak for them. Beat the five on the Third Bench, in the north of the Restless Hall, then talk to Aslaug in the south hall. They're back about 30 minutes after they fall. During the Feast they won't fight.",
+     "targets": [
+      {
+       "count": 1,
+       "mob": 31655
+      }
+     ],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 95025,
+     "title": "Names for the Nameless",
+     "kind": "side",
+     "daily": false,
+     "giver": "Brokka",
+     "place": "The Unlit Forge",
+     "area": "The Restless Hall",
+     "description": "Brokka gave you five tags and a list of eight names the Hall has lost. There are five cups turned over at the long table in the east hall of the Restless Hall, which your mini-map marks. Decide who sits at each and hang a tag on it, then tell Egil, in the south hall. There's no wrong choice, and you can take a name back until you've told him.",
+     "targets": [],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 95026,
+     "title": "Six Full Cups",
+     "kind": "side",
+     "daily": false,
+     "giver": "Egil",
+     "place": "The Restless Hall",
+     "area": "The Restless Hall",
+     "description": "Carry Egil's six cups from the south hall of the Restless Hall to Vigdis at the high table, in the north, within 75 seconds. Each hit you take spills one, and a teleport spills them all. She takes four or more. If you lose them, Egil has more.",
+     "targets": [],
+     "items": [],
+     "counters": []
     }
    ],
    "respawns": [
@@ -8051,6 +8108,16 @@
      "minutes": [
       20,
       25
+     ]
+    },
+    {
+     "map": "a5_beds",
+     "place": "The Restless Hall",
+     "mob": 31655,
+     "amount": 1,
+     "minutes": [
+      30,
+      30
      ]
     }
    ]
