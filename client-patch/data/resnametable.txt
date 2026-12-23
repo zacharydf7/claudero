@@ -4143,4 +4143,8 @@ a5_heart.rsw#bl_lava.rsw#
 a5_heart.gat#bl_lava.gat#
 a5_heart.gnd#bl_lava.gnd#
 유저인터페이스\map\a5_heart.bmp#유저인터페이스\map\bl_lava.bmp#
+a2_fild06.rsw#ve_fild05.rsw#
+a2_fild06.gat#ve_fild05.gat#
+a2_fild06.gnd#ve_fild05.gnd#
+유저인터페이스\map\a2_fild06.bmp#유저인터페이스\map\ve_fild05.bmp#
 // --- End of custom maps ---

@@ -1192,8 +1192,7 @@ to the next, so a new player always knows where to go and never has to look up a
 - Sunscorch Flats (levels 33 to 38), Act 2's first field, is where the heat lies (#217, npc/custom/sunscorch.txt). Dune
   Crawlers and Sunscale Lizards are everywhere, 50 and 45 of them. Scrapper Kobolds, which come to each other's aid, and
   Kobold Slingers hold the Scrapyard along the old wall, Heat Shimmers the Haze in the middle and Gilded Scarabs, which
-  skitter away when hit, the Gilded Sands in the southeast. The Glass Scorpions, Dust Devils and Carrion Bats stay until
-  the Whistling Spires open. They keep the drops of the official monsters they look like, so the Well Digger's Grit and
+  skitter away when hit, the Gilded Sands in the southeast. They keep the drops of the official monsters they look like, so the Well Digger's Grit and
   Blue Hair still drop here. A desert day lasts 80 minutes by the server's clock, and the Noon Stone at the gatehouse
   tells it: the lizards attack on sight only in the hot half. Twelve mirages stand in the Haze, Crawlers, Lizards and
   Scarabs with 1 HP that give nothing and never move, and one in four is a Heat Shimmer underneath. Six false glints lie
@@ -1210,10 +1209,22 @@ to the next, so a new player always knows where to go and never has to look up a
   toolbox goes back to him, and he buys Mirror Brass at the Oasis for Sun Coins, or to his old boss for zeny), Nasrin's
   Mirror, Mirror (a tower mended in three stages, the last of them a pane of glass carried across the map unbroken) and
   Caravan Master Odile's daily Wyrm Bounty. Its new materials are Mirror Brass, Shimmer Dust, Gold Dust, the Packleader's
-  Throat Gland and the Wyrm's Teeth, from which Odile has a Wyrmtooth Spear made. Seven uniques drop only here: the
-  Dunewalker Wraps, the Sunscale Guard, the Glass Stinger, Sunback's Mane, the Gilded Carapace, the Wyrmscale Mail and
-  the Wyrmtooth Spear. The Glass Scorpion and Carrion Bat cards are the map's chase cards, and the Dune Crawler,
-  Sunscale Lizard and Dust Devil cards make the Desert Walker set.
+  Throat Gland and the Wyrm's Teeth, from which Odile has a Wyrmtooth Spear made. Six uniques drop only here: the
+  Dunewalker Wraps, the Sunscale Guard, Sunback's Mane, the Gilded Carapace, the Wyrmscale Mail and the Wyrmtooth Spear.
+- The Whistling Spires (levels 36 to 43, #217, npc/custom/whistling_spires.txt) lie south of the road from Sunscorch
+  Flats to Chittering Canyon, between the two. They took the biggest monsters of the lands around them, which are easier
+  to farm here: 40 Glass Scorpions and 40 Dust Devils everywhere, 26 Dustwings in the eastern rocks, 22 Scrub Drakes in
+  the west and on the southern sands, and 16 Carrion Bats in the ruins. Flee doesn't stop the scorpions or the drakes.
+  Eight spires have a roost, marked on the minimap while it's full. Whoever shakes one has two seconds to step back from
+  the falling glass, and then four Carrion Bats and two Dustwings come down, worth 50% more EXP and drops. The roost is
+  full again after 8 minutes. Nothing happens to anyone who leaves them alone. When all eight are empty at once,
+  Spirewing comes to the last one, at most every 20 minutes. It fights in three stages that nobody skips (UMOB_HPMARK):
+  it dives along a marked line, and in the last stage along a second at right angles to the first. Between stages it
+  flies to another roost and heals 1% a second there until a player shakes it down. The one side quest is Four Old
+  Nests: Tarek, a caravan scout, has a line about each of four hidden nests, and nothing marks them. Spirewing's Roost
+  Feathers go into the Spireleap Boots, which it also drops, and the Glass Scorpions drop the Glass Stinger. The Glass
+  Scorpion and Carrion Bat cards are the map's chase cards. The Desert Walker set takes the Dune Crawler and Sunscale
+  Lizard cards from the flats and the Dust Devil card from here.
 - The Embalmer's Crypt (levels 35 to 40) has seven monsters of its own, each with a card: Embalmer's Acolytes and
   Bound Servants that curse, Jackal Wardens that come to each other's aid, Crypt Mummies that strike twice, Asp
   Matrons and Crypt Ghouls that poison, and Sun Priests that cast Fire Bolt. The Jackal Warden and Asp Matron cards
@@ -1226,9 +1237,9 @@ to the next, so a new player always knows where to go and never has to look up a
   Biretta from the Embalmer's Acolytes, the Jackal-Hide Boots from the Jackal Wardens, the Coiled Asp Necklace from the
   Asp Matrons, the Sun Priest's Wand from the Sun Priests, the Jackal Lord's Morning Star from the Jackal Lord, the
   Guardian's Falchion from the Tomb Guardian and the Gravecloth Coat from the Crypt Ghouls.
-- Chittering Canyon (levels 38 to 43) has eight monsters of its own, each with a card: Canyon Chitterers that come to
+- Chittering Canyon (levels 38 to 43) has seven monsters of its own, each with a card: Canyon Chitterers that come to
   each other's aid, Spine Cacti that never move but shoot needles at whoever comes near, Cliff Hornets that poison,
-  Shellback Beetles that strike the ground, Dustwings that put their prey to sleep, Canyon Striders that breathe fire,
+  Shellback Beetles that strike the ground, Canyon Striders that breathe fire,
   Ridge Mantises that strike twice and Canyon Brutes that stun. The Ridge Mantis and Canyon Brute cards are the
   canyon's chase cards, and the Canyon Chitterer, Cliff Hornet and Shellback Beetle cards make the Canyon Hunter set.
   The canyon's monsters also drop Canyon Spines, Chitin Edges and Brute Horns, which Arrow Crafting turns into Sharp
@@ -1257,12 +1268,12 @@ to the next, so a new player always knows where to go and never has to look up a
   Hive Drones, Glowback Goggles from the Glowback Beetles, the Thief's Chitin Damascus from the Chitin Thieves, the
   Hive Soldier's Pike from the Hive Soldiers, the Crimson Moth's Robe from the Crimson Moth and the Broodmaw Fang Clip
   from the Broodmaw.
-- The Windswept Wastes (levels 41 to 46) have eight monsters of their own, each with a card: Gravel Vipers that
+- The Windswept Wastes (levels 41 to 46) have seven monsters of their own, each with a card: Gravel Vipers that
   poison, Dune Runners that peck with fire, Gale Hounds that come to each other's aid and strike with gusts of wind,
-  Scrub Drakes that stun, Thornwhip Vines that never move but lash whoever comes near, Sky Drakes that strike with
+  Thornwhip Vines that never move but lash whoever comes near, Sky Drakes that strike with
   wind, Howling Shades that curse and Stormmane Wolves that strike twice. Gravel Vipers drop the Hatter's Snake Scales
   and the Camp Cook's Shining Scales. The Howling Shade and Stormmane Wolf cards are the Wastes' chase cards, and the
-  Gravel Viper, Scrub Drake and Sky Drake cards make the Wastes Wanderer set. The Wastes' monsters also drop Viper
+  Gravel Viper and Sky Drake cards make the Wastes Wanderer set with the Scrub Drake card from the Whistling Spires. The Wastes' monsters also drop Viper
   Fangs, Drakescale Flakes and Gale Wisps, which Arrow Crafting turns into Rusty Arrows, Stone Arrows and Arrows of
   Wind. Two rare monsters respawn slowly: the Old Galefang every 10 minutes and the Tempest Drake every 15. The Old
   Galefang strikes with wind, strikes twice and calls Gale Hounds at half HP, and the Tempest Drake

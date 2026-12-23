@@ -2102,6 +2102,7 @@
 63330#Coal-Footed#
 63331#Crucible#
 63332#Final#
+63333#Whistling#
 63171#Forged#
 63172#Slagforged#
 63173#Cinder#
@@ -3121,6 +3122,7 @@
 73330#Coal-Footed#
 73331#Crucible#
 73332#Final#
+73333#Whistling#
 73786#Barkskin#
 73787#Lost#
 73788#Graveborn#

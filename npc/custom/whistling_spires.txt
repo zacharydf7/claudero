@@ -1,0 +1,451 @@
+//===== Whistling Spires =====================================
+//= What happens on the Whistling Spires (a2_fild06, act2.txt, #217), where everything that flies sleeps on the rocks:
+//= - Eight roosts. A player who shakes one brings down a flock that's worth more than usual, and it stays empty for
+//=   .EmptyFor seconds. Nothing happens to anyone who leaves them alone.
+//= - Spirewing, who comes when all eight are empty at once.
+//= - Four Old Nests (92025), Tarek's side quest.
+//============================================================
+
+-	script	Spires	-1,{
+OnInit:
+	.Map$ = "a2_fild06";
+	.Roosts = 8;
+	for (.@r = 0; .@r < .Roosts; .@r++)
+		getmapxy .@m$, .RoostX[.@r], .RoostY[.@r], BL_NPC, "Roost#ws" + .@r;
+	.EmptyFor = 480;	// seconds
+	.CallEvery = 1200;	// Spirewing comes at most this often
+	.LeaveAfter = 120;	// and leaves when nobody has fought it for this long
+	setarray .Flock, 31180, 31194;	// Carrion Bat, Dustwing
+	setarray .FlockOf, 4, 2;
+	.FlockPays = 150;	// percent of their EXP and drops
+	.GlassHurt = 8;	// percent of Max HP, like the others below
+	.DiveHurt = 14;
+	// Spirewing: the HP percent each stage ends at and how long one lasts at least
+	setarray .Mark, 60, 30, 0;
+	.StageFor = 12;
+	.DiveEvery = 12;
+	.DiveLong = 12;	// cells
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	freeloop(1);
+	.@now = gettimetick(2);
+	for (.@r = 0; .@r < .Roosts; .@r++) {
+		if (.FallsAt[.@r] && .@now >= .FallsAt[.@r])
+			callsub S_Fall, .@r;
+		if (.FullAt[.@r] && .@now >= .FullAt[.@r])
+			.FullAt[.@r] = 0;
+	}
+	if (.Boss)
+		callsub S_Spirewing;
+	if (.@now % 10 == 0 && !getmapusers(.Map$))
+		callsub S_Empty;
+	end;
+
+// S_Empty: the last player has left, and what was called up goes.
+S_Empty:
+	.@n = getarraysize(.Loose);
+	for (.@i = 0; .@i < .@n; .@i++)
+		if (unitexists(.Loose[.@i]))
+			removemonster .Loose[.@i];
+	deletearray .Loose;
+	return;
+
+//===== The roosts
+// .FullAt[] is when each empty roost is full again, 0 for a full one, and .FallsAt[] when a shaken one comes down.
+
+// OnShake: the attached player shakes roost @roost.
+OnShake:
+	.@r = @roost;
+	if (.Boss && .Perch == .@r + 1) {
+		callsub S_Unperch, strcharinfo(0);
+		end;
+	}
+	if (.FallsAt[.@r])
+		end;
+	if (.FullAt[.@r]) {
+		.@min = (.FullAt[.@r] - gettimetick(2) + 59) / 60;
+		dispbottom "It's empty. Whatever sleeps here will be back in about " + .@min + " minute" +
+			(.@min > 1 ? "s" : "") + ".", 0xBFD9E8;
+		end;
+	}
+	.FallsAt[.@r] = gettimetick(2) + 2;
+	.By[.@r] = getcharid(3);
+	specialeffect EF_LOCKON, AREA, "Roost#ws" + .@r;
+	dispbottom "You give the spire a good shove. Something up there cracks. Step back!", 0xBFD9E8;
+	end;
+
+// S_Fall <roost>: the glass comes down, and the flock after it.
+S_Fall:
+	.@r = getarg(0);
+	.FallsAt[.@r] = 0;
+	.FullAt[.@r] = gettimetick(2) + .EmptyFor;
+	.@x = .RoostX[.@r];
+	.@y = .RoostY[.@r];
+	specialeffect EF_ICECRASH, AREA, "Roost#ws" + .@r;
+	callfunc "F_Burst", .Map$, .@x, .@y, 2, .GlassHurt, "The spire drops half its glass on you. Shake it, then step " +
+		"back.";
+	for (.@k = 0; .@k < getarraysize(.Flock); .@k++) {
+		areamonster .Map$, .@x - 3, .@y - 3, .@x + 3, .@y + 3, "--ja--", .Flock[.@k], .FlockOf[.@k];
+		for (.@i = 0; .@i < .FlockOf[.@k]; .@i++) {
+			.@gid = $@mobid[.@i];
+			setunitdata .@gid, UMOB_EXPRATE, .FlockPays;
+			setunitdata .@gid, UMOB_DROPRATE, .FlockPays;
+			.Loose[getarraysize(.Loose)] = .@gid;
+			if (isloggedin(.By[.@r]))
+				unitattack .@gid, .By[.@r];
+		}
+	}
+	for (.@i = 0; .@i < .Roosts; .@i++)
+		if (!.FullAt[.@i])
+			return;
+	if (.Boss || gettimetick(2) < .NextBoss) {
+		mapannounce .Map$, "Every roost is empty. The wind whistles, but it's too soon for Spirewing to come again.",
+			bc_map, 0xBFD9E8;
+		return;
+	}
+	callsub S_Call, .@r;
+	return;
+
+//===== Spirewing
+// It comes to the last roost that was shaken. No hit takes it below .Mark percent of its HP until a stage has lasted
+// .StageFor seconds (UMOB_HPMARK).
+// - Every .DiveEvery seconds it climbs, and two seconds later dives along a marked line. In the last stage a second
+//   dive follows, at right angles to the first.
+// - Between stages it flies to another roost (.Perch, 1 more than its number) and heals 1% a second there, until a
+//   player shakes that roost.
+
+// S_Call <roost>
+S_Call:
+	.NextBoss = gettimetick(2) + .CallEvery;
+	monster .Map$, .RoostX[getarg(0)], .RoostY[getarg(0)], "--ja--", 31700, 1, "", Size_Large;
+	.Boss = $@mobid[0];
+	.Stage = .Beat = .DiveAt = .Dives = .Perch = .Idle = 0;
+	.StageAt = gettimetick(2);
+	callsub S_Hold;
+	mapannounce .Map$, "Every roost is empty. The wind drops, and somewhere above you something whistles, long and " +
+		"low. Spirewing is coming down!", bc_map, 0xBFD9E8;
+	return;
+
+// S_Hold: the HP this stage's hits stop at. The last one's is 1, so it can't die before its time.
+S_Hold:
+	getunitdata .Boss, .@bird;
+	setunitdata .Boss, UMOB_HPMARK, max(1, .@bird[UMOB_MAXHP] / 100 * .Mark[.Stage]);
+	return;
+
+S_Spirewing:
+	if (unitexists(.Boss))
+		getunitdata .Boss, .@bird;
+	.@hp = .@bird[UMOB_HP];
+	if (.@hp <= 0) {
+		.Boss = .Perch = 0;
+		return;
+	}
+	.@now = gettimetick(2);
+	.@max = .@bird[UMOB_MAXHP];
+	if (!.@bird[UMOB_TARGETID] && !.DiveAt) {
+		if (++.Idle >= .LeaveAfter) {
+			removemonster .Boss;
+			viewpointmap .Map$, 2, 0, 0, 296, 0;
+			.Boss = .Perch = 0;
+			mapannounce .Map$, "Spirewing has seen enough. It spreads its wings, and the wind takes it.", bc_map,
+				0xBFD9E8;
+			return;
+		}
+	} else
+		.Idle = 0;
+	if (.Perch) {
+		viewpointmap .Map$, 1, .RoostX[.Perch - 1], .RoostY[.Perch - 1], 296, 0xFF5544;
+		.@more = .@hp + .@max / 100;
+		setunitdata .Boss, UMOB_HP, min(.@more, .@max);
+		return;
+	}
+	if (.DiveAt) {
+		if (.@now >= .DiveAt)
+			callsub S_Dive;
+		return;
+	}
+	.@mark = .@max / 100 * .Mark[.Stage];
+	.@mark = max(.@mark, 1);
+	if (.@now >= .StageAt + .StageFor && .@hp <= .@mark) {
+		if (.Stage == 2) {
+			setunitdata .Boss, UMOB_HPMARK, 0;
+			return;
+		}
+		callsub S_FlyOff;
+		return;
+	}
+	.@aid = .@bird[UMOB_TARGETID];
+	if (!.@aid)
+		return;
+	if (++.Beat % .DiveEvery != 6 || getunittype(.@aid) != BL_PC)
+		return;
+	getmapxy .@m$, .@x, .@y, BL_PC, .@aid;
+	.@dx = .@x - .@bird[UMOB_X];
+	.@dy = .@y - .@bird[UMOB_Y];
+	if (!.@dx && !.@dy)
+		.@dy = -1;
+	.Dives = .Stage == 2 ? 2 : 1;
+	unittalk .Boss, "Spirewing : *climbs, and folds its wings*";
+	callsub S_Climb, .@dx, .@dy;
+	return;
+
+// S_Climb <x>, <y>: it holds still and marks the line it's about to dive along, that way from where it is, as far as
+// the ground is open.
+S_Climb:
+	getunitdata .Boss, .@bird;
+	.FromX = .@bird[UMOB_X];
+	.FromY = .@bird[UMOB_Y];
+	.WayX = getarg(0);
+	.WayY = getarg(1);
+	.@far = distance(0, 0, .WayX, .WayY);
+	.ToX = .FromX;
+	.ToY = .FromY;
+	for (.@s = 1; .@s <= .DiveLong; .@s++) {
+		.@x = .FromX + .WayX * .@s / .@far;
+		.@y = .FromY + .WayY * .@s / .@far;
+		if (!checkcell(.Map$, .@x, .@y, cell_chkpass))
+			break;
+		.ToX = .@x;
+		.ToY = .@y;
+	}
+	callfunc "F_BossHold", .Boss;
+	.DiveAt = gettimetick(2) + 2;
+	for (.@i = 0; .@i < 3; .@i++) {
+		movenpc "#wsdive" + .@i, .FromX + (.ToX - .FromX) * (.@i + 1) / 3, .FromY + (.ToY - .FromY) * (.@i + 1) / 3;
+		specialeffect EF_LOCKON, AREA, "#wsdive" + .@i;
+	}
+	return;
+
+// S_Dive: it comes down along the line, and in the last stage turns for another.
+S_Dive:
+	.DiveAt = 0;
+	unitwarp .Boss, .Map$, .ToX, .ToY;
+	for (.@i = 0; .@i < 3; .@i++)
+		specialeffect EF_WINDHIT, AREA, "#wsdive" + .@i;
+	callfunc "F_Line", .Map$, .FromX, .FromY, .ToX, .ToY, .DiveHurt,
+		"Spirewing goes right through you! Get off the line when it folds its wings.";
+	if (--.Dives > 0) {
+		callsub S_Climb, -.WayY, .WayX;
+		return;
+	}
+	setunitdata .Boss, UMOB_MODE, getmonsterinfo(31700, MOB_MODE);
+	return;
+
+// S_FlyOff: a stage is over. It flies to one of the three roosts nearest to it after the nearest.
+S_FlyOff:
+	getunitdata .Boss, .@bird;
+	for (.@r = 0; .@r < .Roosts; .@r++) {
+		.@near = 0;
+		.@away = distance(.@bird[UMOB_X], .@bird[UMOB_Y], .RoostX[.@r], .RoostY[.@r]);
+		for (.@i = 0; .@i < .Roosts; .@i++)
+			.@near += distance(.@bird[UMOB_X], .@bird[UMOB_Y], .RoostX[.@i], .RoostY[.@i]) < .@away;
+		if (.@near && .@near < 4) {
+			.@pick[.@picks] = .@r;
+			.@picks++;
+		}
+	}
+	.@to = .@pick[rand(.@picks)];
+	.Perch = .@to + 1;
+	.Idle = 0;
+	callfunc "F_BossHold", .Boss;
+	unitwarp .Boss, .Map$, .RoostX[.@to], .RoostY[.@to];
+	mapannounce .Map$, "Spirewing flies off to another roost to lick its wounds. Shake it down from there!", bc_map,
+		0xBFD9E8;
+	return;
+
+// S_Unperch <who>: a player has shaken it down, and the next stage begins.
+S_Unperch:
+	.@aid = playerattached();
+	viewpointmap .Map$, 2, 0, 0, 296, 0;
+	.Perch = 0;
+	.Stage++;
+	.StageAt = gettimetick(2);
+	.Beat = 0;
+	setunitdata .Boss, UMOB_MODE, getmonsterinfo(31700, MOB_MODE);
+	callsub S_Hold;
+	unitattack .Boss, .@aid;
+	mapannounce .Map$, getarg(0) + " shakes Spirewing off its roost!", bc_map, 0xBFD9E8;
+	return;
+
+//===== Moments
+OnPCLoadMapEvent:
+	if (strcharinfo(3) != .Map$ || @spires)
+		end;
+	@spires = true;
+	addtimer rand(240, 420) * 1000, "Spires::OnMoment";
+	end;
+
+// OnMoment: a line for the attached player.
+OnMoment:
+	if (strcharinfo(3) != .Map$) {
+		@spires = false;
+		end;
+	}
+	addtimer rand(240, 420) * 1000, "Spires::OnMoment";
+	if (!Hp)
+		end;
+	switch (rand(5)) {
+	case 0:
+		dispbottom "The wind finds a new hole in the rock, and the whole valley goes up half a note.", 0xBFD9E8;
+		break;
+	case 1:
+		dispbottom "A single feather comes down, turning. It takes a long time to land.", 0xBFD9E8;
+		break;
+	case 2:
+		dispbottom "Something high up shifts its weight, and a little glass falls.", 0xBFD9E8;
+		break;
+	case 3:
+		dispbottom "Your footsteps come back to you a moment late, from higher up.", 0xBFD9E8;
+		break;
+	case 4:
+		dispbottom "Two of the spires are whistling at each other. You'd swear one of them stops to listen.", 0xBFD9E8;
+		break;
+	}
+	end;
+}
+
+// F_RoostFull <roost>: whether a roost has anything in it to shake down.
+function	script	F_RoostFull	{
+	.@roost = getarg(0);
+	return !getvariableofnpc(.FullAt[.@roost], "Spires");
+}
+
+// The marks of Spirewing's dive
+a2_fild06,1,1,0	script	#wsdive0	HIDDEN_NPC,{
+	end;
+}
+a2_fild06,1,1,0	duplicate(#wsdive0)	#wsdive1	HIDDEN_NPC
+a2_fild06,1,1,0	duplicate(#wsdive0)	#wsdive2	HIDDEN_NPC
+
+// The roosts, numbered from 0 after #ws.
+-	script	Roost	-1,{
+	@roost = atoi(charat(strnpcinfo(2), 2));
+	doevent "Spires::OnShake";
+	end;
+
+OnInit:
+	if (strnpcinfo(2) != "")
+		questinfo QTYPE_CLICKME, QMARK_PURPLE, "callfunc(\"F_RoostFull\", " + charat(strnpcinfo(2), 2) + ")";
+	end;
+}
+a2_fild06,178,268,4	duplicate(Roost)	Roost#ws0	4_ROPEPILE
+a2_fild06,146,255,4	duplicate(Roost)	Roost#ws1	4_ROPEPILE
+a2_fild06,185,205,4	duplicate(Roost)	Roost#ws2	4_ROPEPILE
+a2_fild06,224,201,4	duplicate(Roost)	Roost#ws3	4_ROPEPILE
+a2_fild06,264,240,4	duplicate(Roost)	Roost#ws4	4_ROPEPILE
+a2_fild06,238,120,4	duplicate(Roost)	Roost#ws5	4_ROPEPILE
+a2_fild06,191,64,4	duplicate(Roost)	Roost#ws6	4_ROPEPILE
+a2_fild06,266,48,4	duplicate(Roost)	Roost#ws7	4_ROPEPILE
+
+//===== Four Old Nests =======================================
+// Tarek's quest (92025): find the four nests nobody uses any more. A2Nests has a bit for each. Where they are is the
+// puzzle, so nothing marks them, and his four lines stay in the quest log.
+a2_fild06,200,250,4	script	Tarek#ws	4_M_ORIENT01,{
+	mes "[Tarek]";
+	switch (checkquest(92025)) {
+	case -1:
+		mes "Tarek, scout, second caravan. I can climb anything in this valley, but nobody lets me say so until " +
+			"I've drawn a map of it.";
+		mes "I've got all the roosts. What I haven't got is the ^0000FFold nests^000000. There are four, and " +
+			"nothing's slept in them for years. The old caravan masters left a line about each one.";
+		mes "^777777(" + callfunc("F_PowerLine", 36, 43) + ")^000000";
+		next;
+		if (select("What are the lines?:Not now") == 2)
+			close;
+		setquest 92025;
+		questinfo_refresh;
+		mes "[Tarek]";
+		callsub S_Lines;
+		mes "I've put them in your log. If you find one, just tell me what's in it. I'll draw it from here.";
+		close;
+	case 1:
+		if (A2Nests != 15) {
+			.@n = callfunc("F_BitCount", A2Nests);
+			mes .@n ? "^0000FF" + .@n + " of the four^000000! Go on, what about the rest?" : "Nothing yet? Here they " +
+				"are again:";
+			callsub S_Lines;
+			close;
+		}
+		callfunc "F_SideDone", 92025, "#SpiresLegacy", 1, 100, "Four Old Nests";
+		getitem 60022, 1;	// Bronze Key
+		getitem 60608, 2;	// Roost Feather
+		getexp 22000, 17000;
+		mes "All four! And you looked ^0000FFinside^000000? An egg in every one, stone cold? ...I'm drawing them " +
+			"with eggs.";
+		mes "Here. The feathers were in the ropes when I climbed the big spire. I know somebody who does clever " +
+			"things with those, if you ever get more.";
+		questinfo_refresh;
+		close;
+	}
+	mes "The map's done! They've hung it in the cook tent. Upside down, but it's ^0000FFup^000000.";
+	next;
+	switch (select("What are all these roosts?", "Trade Roost Feathers", "Not now")) {
+	case 1:
+		mes "[Tarek]";
+		mes "Bats and dustwings, mostly. Shake the spire and they all come down at once, angry and half asleep. " +
+			"They've been picking at the caravans all night, so they're ^0000FFworth more^000000 than the ones " +
+			"flying around.";
+		mes "But I'd leave one full, if I were you. My grandfather emptied ^0000FFall eight^000000 once, and " +
+			"something much bigger came to see why it was so quiet.";
+		close;
+	case 2:
+		setarray .@make, 61613, 60022;	// Spireleap Boots, Bronze Key
+		setarray .@cost$, "60608 5 60077 25 60076 15", "60608 1";	// Roost Feather, Whirlwind Grit, Glass Barb
+		.@g = callfunc("F_TradeFor", "Tarek", .@make, .@cost$);
+		if (.@g < 0)
+			close;
+		mes "[Tarek]";
+		if (.@g == 1) {
+			getitem 60022, 1;
+			mes "I find these on ledges. Somebody up here's been stealing keys, and I think it's a bird.";
+			close;
+		}
+		callfunc "F_GetUnique", 61613;
+		mes "Cobbler in the second wagon. She says walk before you run in them. ^777777(They're unidentified: a " +
+			"Magnifier shows their bonuses.)^000000";
+		close;
+	}
+	close;
+
+S_Lines:
+	mes "\"Where the wind runs west, and turns back.\"";
+	mes "\"At the end of the long road northeast, where there's nothing left but the view.\"";
+	mes "\"In the crook of the eastern rocks, a little south of that road.\"";
+	mes "\"Follow the sunrise from the lowest roost, and climb until the ground runs out.\"";
+	return;
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 33 && checkquest(92025) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(92025) == 1 && A2Nests == 15";
+	end;
+}
+
+-	script	OldNest	-1,{
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	if (checkquest(92025) != 1 || A2Nests & 1 << .@k) {
+		dispbottom "An old nest, with one egg in it, as cold as a stone.", 0xBFD9E8;
+		end;
+	}
+	A2Nests |= 1 << .@k;
+	specialeffect2 EF_POTION_CON;
+	.@left = 4 - callfunc("F_BitCount", A2Nests);
+	dispbottom .Say$[.@k] + (.@left ? " (" + .@left + " to go.)" : " (That's all four. Tarek's near the top of the " +
+		"valley.)"), 0xBFD9E8;
+	questinfo_refresh;
+	end;
+
+OnInit:
+	setarray .Say$, "The wind comes up the valley, hits the rock behind you and goes home again. In the nest there's " +
+			"an egg, stone cold.",
+		"You can see all the way back to the Flats from here. The nest has one egg in it, stone cold.",
+		"It's tucked in so well that you nearly step on it. One egg, stone cold.",
+		"The last nest before nothing. One egg, stone cold, and a ribbon somebody tied around it once.";
+	end;
+}
+a2_fild06,107,277,4	duplicate(OldNest)	Old Nest#wn0	4_DRAGON_EGG
+a2_fild06,345,305,4	duplicate(OldNest)	Old Nest#wn1	4_DRAGON_EGG
+a2_fild06,330,227,4	duplicate(OldNest)	Old Nest#wn2	4_DRAGON_EGG
+a2_fild06,329,122,4	duplicate(OldNest)	Old Nest#wn3	4_DRAGON_EGG

@@ -348,6 +348,12 @@ CLONES += [
     ("a5_heart", "bl_lava", "The Forge's Heart", 106),
 ]
 
+# The Whistling Spires (npc/custom/whistling_spires.txt, #217): the country between Sunscorch Flats and Chittering Canyon,
+# Act 2's, last for the same reason. It keeps the windy fields' own music.
+CLONES += [
+    ("a2_fild06", "ve_fild05", "Whistling Spires", None),
+]
+
 BEGIN = "// --- Custom maps, written by deploy/maps.py ---"
 END = "// --- End of custom maps ---"
 MINIMAP = "유저인터페이스\\map\\{}.bmp"

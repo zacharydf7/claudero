@@ -86,6 +86,7 @@ AREAS = [
     (11, 'The Unlit Forge', 'Blank', ['a5_works'], ('subele', 'Fire', 5)),
     (11, 'The Restless Hall', 'Benchmate', ['a5_beds'], ('subrace', 'DemiHuman', 5)),
     (11, "The Forge's Heart", 'Heartbeat', ['a5_heart'], ('maxsp', None, 5)),
+    (2, 'Whistling Spires', 'Featherfoot', ['a2_fild06'], ('flee', None, 4)),
 ]
 
 # Each act's set, done when every area set of the act is full: its name, title and bonuses.

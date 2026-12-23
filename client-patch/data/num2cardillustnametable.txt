@@ -2107,6 +2107,7 @@
 63330#EP18_Burning_Fang_Card#
 63331#Firm_Lava_G_Card#
 63332#Burning_Knight_Card#
+63333#화염콘도르카드#
 63171#새비지카드#
 63172#호른카드#
 63173#호넷카드#
@@ -3126,6 +3127,7 @@
 73330#EP18_Burning_Fang_Card#
 73331#Firm_Lava_G_Card#
 73332#Burning_Knight_Card#
+73333#화염콘도르카드#
 73786#윌로우카드#
 73787#좀비카드#
 73788#포스포아카드#

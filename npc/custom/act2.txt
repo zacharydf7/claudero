@@ -4,7 +4,8 @@
 //= an official one (deploy/maps.py), and the camp has every service Hunter's Rest has.
 //=
 //= Dunewatch > Sunscorch Flats > Chittering Canyon > Windswept Wastes > Valley of Kings > Sun King's Descent F1 to F3 >
-//= Sun King's Sanctum, with side ways: the Embalmer's Crypt below Sunscorch Flats, the Burrow below Chittering Canyon,
+//= Sun King's Sanctum, with side ways: the Whistling Spires between Sunscorch Flats and Chittering Canyon, south of the
+//= road that joins them, the Embalmer's Crypt below Sunscorch Flats, the Burrow below Chittering Canyon,
 //= the Mirage Oasis between the Windswept Wastes and the Valley of Kings, and the Valley's south road to the camp's
 //= north gate, which opens once the account has reached the Valley.
 //=
@@ -35,6 +36,7 @@ a2_dun04	mapflag	loadevent
 a2_glass01	mapflag	loadevent
 a2_glass02	mapflag	loadevent
 a2_sealed	mapflag	loadevent
+a2_fild06	mapflag	loadevent
 
 //===== Warps ================================================
 // As in Act 1, each warp sits where the original map's own warp was, and exits whose original neighbors aren't part
@@ -47,6 +49,11 @@ a2_fild01,371,206,0	warp	a2_fild01_fild02	1,1,a2_fild02,49,249
 a2_fild02,44,249,0	warp	a2_fild02_fild01	1,1,a2_fild01,367,206
 a2_fild01,196,56,0	warp	a2_fild01_crypt	1,1,a2_crypt,119,8
 a2_crypt,119,5,0	warp	a2_crypt_fild01	1,1,a2_fild01,205,58
+// The Whistling Spires lie between the two, from the flats' southwest corner to a dead end of the canyon.
+a2_fild01,70,34,0	warp	a2_fild01_fild06	1,1,a2_fild06,200,325
+a2_fild06,200,328,0	warp	a2_fild06_fild01	1,1,a2_fild01,74,40
+a2_fild06,355,185,0	warp	a2_fild06_fild02	1,1,a2_fild02,230,56
+a2_fild02,230,50,0	warp	a2_fild02_fild06	1,1,a2_fild06,350,180
 a2_fild02,174,339,0	warp	a2_fild02_fild03	1,1,a2_fild03,183,24
 a2_fild03,184,20,0	warp	a2_fild03_fild02	1,1,a2_fild02,174,334
 a2_fild03,366,267,0	warp	a2_fild03_fild05	1,1,a2_fild05,36,263
@@ -153,14 +160,23 @@ a2_fild01,245,281,50,11	monster	Scrapper Kobold	31175,24,10000
 a2_fild01,245,281,50,11	monster	Kobold Slinger	31176,8,15000
 a2_fild01,165,172,50,38	monster	Heat Shimmer	31178,25,10000
 a2_fild01,312,105,38,32	monster	Gilded Scarab	31182,16,25000
-// These three move to the Whistling Spires once that map is open.
-a2_fild01,0,0	monster	Glass Scorpion	31177,12
-a2_fild01,0,0	monster	Dust Devil	31179,12
-a2_fild01,0,0	monster	Carrion Bat	31180,10
 // The Sunback Packleader is on his rock in the west 10 minutes after he dies, and the Dune Wyrm comes up anywhere
 // every 22 to 30.
 a2_fild01,88,178	boss_monster	Sunback Packleader	31181,1,600000
 a2_fild01,0,0	boss_monster	Dune Wyrm	31183,1,1350000,450000
+
+// The Whistling Spires (36-43, #217), where everything that flies sleeps: the biggest monsters of the lands around
+// them. Glass Scorpions, which poison, and Dust Devils, which blind, are everywhere. Dustwings, which put their prey to
+// sleep, keep to the eastern rocks, Scrub Drakes, which stun, to the west and the southern sands, and Carrion Bats,
+// which drain blood, to the ruins in the southwest. More of the bats and the Dustwings come out of the roosts, and
+// Spirewing when all of them are empty (whistling_spires.txt).
+a2_fild06,0,0	monster	Glass Scorpion	31177,40
+a2_fild06,0,0	monster	Dust Devil	31179,40
+a2_fild06,275,245,35,22	monster	Dustwing	31194,14,12000
+a2_fild06,275,150,50,18	monster	Dustwing	31194,12,12000
+a2_fild06,150,245,30,24	monster	Scrub Drake	31213,10,20000
+a2_fild06,240,70,38,24	monster	Scrub Drake	31213,12,20000
+a2_fild06,180,70,60,16	monster	Carrion Bat	31180,16,10000
 
 // The Embalmer's Crypt (35-40): its own monsters (db/import/mob_db.yml), the Embalmer's servants and the beasts that
 // guard the tombs, with the Embalmer every 5 minutes at the far end. Acolytes and Bound Servants curse, Jackal
@@ -180,13 +196,12 @@ a2_crypt,119,213,40,3	boss_monster	Embalmer	31003,1,300000
 
 // Chittering Canyon (38-43): its own monsters (db/import/mob_db.yml), the insects, cacti and beasts of the
 // canyon. Canyon Chitterers come to each other's aid, Spine Cacti never move but shoot needles at whoever comes
-// near, Cliff Hornets poison, Shellback Beetles strike the ground, Dustwings put their prey to sleep, Canyon
+// near, Cliff Hornets poison, Shellback Beetles strike the ground, Canyon
 // Striders breathe fire, Ridge Mantises strike twice and Canyon Brutes stun.
 a2_fild02,0,0	monster	Canyon Chitterer	31190,14
 a2_fild02,0,0	monster	Spine Cactus	31191,8
 a2_fild02,0,0	monster	Cliff Hornet	31192,12
 a2_fild02,0,0	monster	Shellback Beetle	31193,12
-a2_fild02,0,0	monster	Dustwing	31194,12
 a2_fild02,0,0	monster	Canyon Strider	31195,12
 a2_fild02,0,0	monster	Ridge Mantis	31196,10
 a2_fild02,0,0	monster	Canyon Brute	31197,10
@@ -217,12 +232,11 @@ a2_hive02,219,34,10,6	boss_monster	Hive Mother	31004,1,300000
 
 // Windswept Wastes (41-46): its own monsters (db/import/mob_db.yml), the creatures of the windy hills.
 // Gravel Vipers poison, Dune Runners peck with fire, Gale Hounds come to each other's aid and strike with gusts
-// of wind, Scrub Drakes stun, Thornwhip Vines never move but lash whoever comes near, Sky Drakes strike with
+// of wind, Thornwhip Vines never move but lash whoever comes near, Sky Drakes strike with
 // wind, Howling Shades curse and Stormmane Wolves strike twice.
 a2_fild03,0,0	monster	Gravel Viper	31210,15
 a2_fild03,0,0	monster	Dune Runner	31211,15
 a2_fild03,0,0	monster	Gale Hound	31212,15
-a2_fild03,0,0	monster	Scrub Drake	31213,12
 a2_fild03,0,0	monster	Thornwhip Vine	31214,10
 a2_fild03,0,0	monster	Sky Drake	31215,12
 a2_fild03,0,0	monster	Howling Shade	31216,8
@@ -387,21 +401,21 @@ a2_sealed,220,219,4,4	boss_monster	The Sealed King	31525,1,1800000,900000
 OnInit:
 	setarray $@A2Maps$, "a2_camp", "a2_fild01", "a2_crypt", "a2_fild02", "a2_hive01", "a2_hive02", "a2_fild03",
 		"a2_fild04", "a2_fild05", "a2_dun01", "a2_dun02", "a2_dun03", "a2_dun04", "a2_glass01", "a2_glass02",
-		"a2_sealed";
+		"a2_sealed", "a2_fild06";
 	setarray $@A2Names$, "Dunewatch", "Sunscorch Flats", "Embalmer's Crypt", "Chittering Canyon", "The Burrow F1",
 		"The Burrow F2", "Windswept Wastes", "Mirage Oasis", "Valley of Kings", "Sun King's Descent F1",
 		"Sun King's Descent F2", "Sun King's Descent F3", "Sun King's Sanctum", "Glassrain Flats", "Glasstorm Wastes",
-		"The Sealed Tomb";
-	setarray $@A2MinLevel, 0, 33, 35, 38, 43, 45, 41, 45, 47, 49, 50, 51, 53, 112, 116, 120;
-	setarray $@A2MaxLevel, 0, 38, 40, 43, 46, 48, 46, 50, 52, 52, 53, 54, 56, 115, 118, 125;
+		"The Sealed Tomb", "Whistling Spires";
+	setarray $@A2MinLevel, 0, 33, 35, 38, 43, 45, 41, 45, 47, 49, 50, 51, 53, 112, 116, 120, 36;
+	setarray $@A2MaxLevel, 0, 38, 40, 43, 46, 48, 46, 50, 52, 52, 53, 54, 56, 115, 118, 125, 43;
 	// The quest a character must have finished to travel to an area, 0 for none (F_ActLocked in acts.txt): the
 	// Glassfall opens with the Valkyrie Queen's, and the Sealed Tomb with The Sealed Door.
 	setarray $@A2Unlock[13], 90404, 90404, 92011;
 	setarray $@A2WaypointMaps$, "a2_camp", "a2_fild01", "a2_crypt", "a2_fild02", "a2_hive01", "a2_hive02", "a2_fild03",
 		"a2_fild04", "a2_fild05", "a2_dun01", "a2_dun02", "a2_dun03", "a2_dun04", "a2_glass01", "a2_glass02",
-		"a2_sealed";
-	setarray $@A2WaypointX, 334, 37, 119, 49, 367, 102, 183, 147, 36, 21, 78, 35, 24, 50, 183, 10;
-	setarray $@A2WaypointY, 204, 246, 8, 249, 44, 144, 24, 366, 263, 229, 203, 262, 27, 294, 24, 10;
+		"a2_sealed", "a2_fild06";
+	setarray $@A2WaypointX, 334, 37, 119, 49, 367, 102, 183, 147, 36, 21, 78, 35, 24, 50, 183, 10, 200;
+	setarray $@A2WaypointY, 204, 246, 8, 249, 44, 144, 24, 366, 263, 229, 203, 262, 27, 294, 24, 10, 322;
 	end;
 }
 
@@ -423,6 +437,7 @@ a2_dun04,30,30,4	duplicate(Waypoint)	Waypoint#112	1_JOURNEY_STONE_D,3,3
 a2_glass01,54,294,4	duplicate(Waypoint)	Waypoint#113	1_JOURNEY_STONE_F,3,3
 a2_glass02,187,29,4	duplicate(Waypoint)	Waypoint#114	1_JOURNEY_STONE_F,3,3
 a2_sealed,13,12,4	duplicate(Waypoint)	Waypoint#115	1_JOURNEY_STONE_D,3,3
+a2_fild06,204,322,4	duplicate(Waypoint)	Waypoint#116	1_JOURNEY_STONE_F,3,3
 
 //===== Caravan ==============================================
 // The Caravan Masters travel between the camps the character has opened: Dunewatch once it has beaten the Moonlit Lady

@@ -1777,4 +1777,5 @@ a5_rift2_07.rsw#Memory Rift: Second Warehouse F2#
 a5_works.rsw#The Unlit Forge#
 a5_beds.rsw#The Restless Hall#
 a5_heart.rsw#The Forge's Heart#
+a2_fild06.rsw#Whistling Spires#
 // --- End of custom maps ---

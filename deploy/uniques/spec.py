@@ -1686,8 +1686,9 @@ for (.@i = 0; .@i < .@n; .@i++)
     ], [(5, 7, 14), (1, 300, 600), (20, 30, 45)],
         event='callfunc "F_UniqueSummon", "@wardenmourner", 1, 31071, 20000;', exclusive=True),
     # Sunscorch Flats (npc/custom/act2.txt): the Dune Crawlers drop the wraps, the Sunscale Lizards the guard, the
-    # Glass Scorpions the katar, the Sunback Packleader the mane, the Gilded Scarabs the carapace, and the flats' boss,
-    # the Dune Wyrm, drops the mail and the spear, which Caravan Master Odile has made too (sunscorch.txt).
+    # Sunback Packleader the mane, the Gilded Scarabs the carapace, and the flats' boss, the Dune Wyrm, drops the mail and
+    # the spear, which Caravan Master Odile has made too (sunscorch.txt). The Glass Scorpions, now on the Whistling
+    # Spires, drop the katar.
     Unique(61254, 'Dunewalker Wraps', 2403, 33, [], 'Bound the way the desert folk bind theirs, and just as cool.', [
         ('AGI +1, Max HP +200', 'bonus bAgi,1; bonus bMaxHP,200;'),
         ('Damage taken from Earth attacks -10%', 'bonus2 bSubEle,Ele_Earth,10;'),
@@ -1739,6 +1740,16 @@ for (.@i = 0; .@i < .@n; .@i++)
          'bonus3 bAutoSpell,"WZ_HEAVENDRIVE",5,100;'),
         ('ATK +12%', 'bonus bAtkRate,12;'),
     ], [(3, 7, 14), (18, 15, 30), (24, 6, 12)], exclusive=True),
+    # The Whistling Spires (npc/custom/whistling_spires.txt): Spirewing drops these, and Tarek has them made.
+    Unique(61613, 'Spireleap Boots', 2405, 40, [], "You'll land before you've made up your mind to jump.", [
+        ('AGI +2, FLEE +8', 'bonus bAgi,2; bonus bFlee,8;'),
+        ('Ranged physical damage +8%', 'bonus bLongAtkRate,8;'),
+        ('Max HP +8%', 'bonus bMaxHPrate,8;'),
+        ('Killing a monster 5 or more cells away has a 30% chance to speed you up for 5 seconds: movement speed '
+         '+25% and Perfect Dodge +10', None),
+    ], [(4, 7, 14), (1, 300, 600), (22, 15, 30)],
+        kill='getmapxy(.@at$, .@px, .@py);\nif (rand(100) < 30 && distance(.@x, .@y, .@px, .@py) >= 5)\n'
+             '\tbonus_script "{ bonus bSpeedAddRate,25; bonus bFlee2,10; }", 5, 1|8|1024, 1;', exclusive=True),
     # The Embalmer's Crypt (npc/custom/act2.txt): the Embalmer's Acolytes drop the biretta, the Jackal Wardens the
     # boots, the Asp Matrons the necklace, the Sun Priests the wand, the Jackal Lord the morning star, the Tomb
     # Guardian the falchion and the Crypt Ghouls the coat. The Embalmer keeps his own, the Embalmer's Wrappings.

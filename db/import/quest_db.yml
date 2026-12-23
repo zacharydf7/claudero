@@ -618,6 +618,9 @@ Body:
     Targets:
       - Mob: A2_DUNE_WYRM
         Count: 1
+  # The Whistling Spires (npc/custom/whistling_spires.txt).
+  - Id: 92025
+    Title: Four Old Nests
   # Act 3's side quests (npc/custom/act3_side.txt).
   - Id: 93001
     Title: The Antivenom

@@ -601,13 +601,14 @@ Haunted Woods' cards were already at this level and didn't change. The other act
 | Sunscale Lizard | Sunscorch Flats | Footgear | AGI +5; FLEE +12; ASPD +5% |
 | Scrapper Kobold | Sunscorch Flats | Weapon | ATK +15; Damage against Insect monsters +30% |
 | Kobold Slinger | Sunscorch Flats | Garment | Damage taken from ranged physical attacks -25%; DEX +3; FLEE +8 |
-| Glass Scorpion (chase) | Sunscorch Flats | Weapon | Critical +12; Critical damage +20%; 10% chance to Poison the target on attack |
+| Glass Scorpion (chase) | Whistling Spires | Weapon | Critical +12; Critical damage +20%; 10% chance to Poison the target on attack |
 | Heat Shimmer | Sunscorch Flats | Headgear | FLEE +15; Perfect Dodge +4 |
-| Dust Devil | Sunscorch Flats | Shield | Cannot be knocked back; DEF +4; Max HP +500 |
-| Carrion Bat (chase) | Sunscorch Flats | Accessory | AGI +4; 15% chance to drain 6% of damage dealt as HP |
+| Dust Devil | Whistling Spires | Shield | Cannot be knocked back; DEF +4; Max HP +500 |
+| Carrion Bat (chase) | Whistling Spires | Accessory | AGI +4; 15% chance to drain 6% of damage dealt as HP |
 | Sunback Packleader | Sunscorch Flats | Armor | Max HP +15%; Damage taken from Fire attacks -30%; When hit, 5% chance to cast Fire Bolt level 5 on the attacker |
 | Gilded Scarab | Sunscorch Flats | Accessory | LUK +5; Critical +5; 10% chance to gain up to 500 zeny for each monster you kill |
 | Dune Wyrm | Sunscorch Flats | Weapon | ATK +25; Damage against Earth monsters +25%; 10% chance to cast Heaven's Drive level 3 on attack |
+| Spirewing | Whistling Spires | Garment | AGI +4; FLEE +15; Damage taken from Wind attacks -15% |
 | Embalmer's Acolyte | Embalmer's Crypt | Headgear | INT +3; Max SP +10%; Cast time -5% |
 | Jackal Warden (chase) | Embalmer's Crypt | Weapon | Damage against Undead monsters +30%; HIT +10 |
 | Asp Matron (chase) | Embalmer's Crypt | Garment | Immune to Poison and Curse; FLEE +10 |
@@ -622,7 +623,7 @@ Haunted Woods' cards were already at this level and didn't change. The other act
 | Spine Cactus | Chittering Canyon | Shield | Reflects 5% of melee damage taken; DEF +3; Damage taken from Insect monsters -15% |
 | Cliff Hornet | Chittering Canyon | Garment | AGI +3; FLEE +10; Damage taken from Wind attacks -15% |
 | Shellback Beetle | Chittering Canyon | Footgear | VIT +3; DEF +4; Max HP +300 |
-| Dustwing | Chittering Canyon | Headgear | Immune to Sleep; AGI +2; FLEE +5 |
+| Dustwing | Whistling Spires | Headgear | Immune to Sleep; AGI +2; FLEE +5 |
 | Canyon Strider | Chittering Canyon | Accessory | AGI +3; ASPD +3%; HIT +10 |
 | Ridge Mantis (chase) | Chittering Canyon | Weapon | Damage against Brute monsters +30%; Critical +8 |
 | Canyon Brute (chase) | Chittering Canyon | Garment | STR +4; ATK +5% |
@@ -642,7 +643,7 @@ Haunted Woods' cards were already at this level and didn't change. The other act
 | Gravel Viper | Windswept Wastes | Shield | VIT +2; Damage taken from Poison attacks -20%; Max HP +200 |
 | Dune Runner | Windswept Wastes | Footgear | AGI +3; FLEE +8; Max SP +50 |
 | Gale Hound | Windswept Wastes | Accessory | AGI +2; DEX +2; Damage against Brute monsters +5% |
-| Scrub Drake | Windswept Wastes | Armor | VIT +3; Damage taken from Dragon monsters -15%; Max HP +5% |
+| Scrub Drake | Whistling Spires | Armor | VIT +3; Damage taken from Dragon monsters -15%; Max HP +5% |
 | Thornwhip Vine | Windswept Wastes | Headgear | DEX +3; Ranged physical damage +5% |
 | Sky Drake | Windswept Wastes | Garment | AGI +3; Damage taken from Wind attacks -15%; FLEE +5 |
 | Howling Shade (chase) | Windswept Wastes | Weapon | Damage against Wind monsters +25%; ATK +10 |
@@ -1074,11 +1075,11 @@ cards and the bonus.
 | Tidewalker | Moonlit Hollows | Mossback Turtle, Silt Crab, Bog Rat | DEF +3, MDEF +3, damage taken from Water attacks -15%, Max HP +8% |
 | Gravebound | Moonlit Hollows F2 and F3 | Tomb Hopper, Chained Mourner, Drowned Prisoner | STR +3, Max HP +8%, damage taken from Undead monsters -15% |
 | Moonsworn | Moonlit Hollows F4 | Moon Fox, Foxfire, Lady's Sworn | Damage against Demon monsters +15%, FLEE +10, Max HP +5% |
-| Desert Walker | Sunscorch Flats | Dune Crawler, Sunscale Lizard, Dust Devil | Movement speed +10%, damage taken from Fire and Earth attacks -10% |
+| Desert Walker | Sunscorch Flats, Whistling Spires | Dune Crawler, Sunscale Lizard, Dust Devil | Movement speed +10%, damage taken from Fire and Earth attacks -10% |
 | Rites of the Embalmer | Embalmer's Crypt | Embalmer's Acolyte, Sun Priest, Bound Servant | Cast time -10%, SP cost -10%, INT +2 |
 | Canyon Hunter | Chittering Canyon | Canyon Chitterer, Cliff Hornet, Shellback Beetle | HIT +10, FLEE +10, damage against Insect monsters +10% |
 | Hive Guard | The Burrow | Burrow Roller, Hive Drone, Hive Soldier | DEF +5, ATK +5%, damage taken from Insect monsters -10% |
-| Wastes Wanderer | Windswept Wastes | Gravel Viper, Scrub Drake, Sky Drake | AGI +3, Max HP +8%, damage taken from Wind attacks -10% |
+| Wastes Wanderer | Windswept Wastes, Whistling Spires | Gravel Viper, Scrub Drake, Sky Drake | AGI +3, Max HP +8%, damage taken from Wind attacks -10% |
 | Oasis Dweller | Mirage Oasis | Mire Toad, Shore Crab, Date Thief | Max HP +8%, DEF +3, damage taken from Water attacks -10% |
 | Valley Delver | Valley of Kings | Tomb Legionnaire, Bone Archer, Tomb Wraith | Max HP +8%, damage against Undead monsters +10%, damage taken from Undead monsters -10% |
 | Descent Walker | Sun King's Descent | Ember Wisp, Cinder Scorpion, Furnace Hound | Max HP +8%, damage taken from Fire attacks -10%, damage against Demon monsters +10% |

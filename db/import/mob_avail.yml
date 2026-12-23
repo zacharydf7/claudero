@@ -1635,3 +1635,5 @@ Body:
     Sprite: ECO_LAVA_GOLEM
   - Mob: A5_LAST_ORDER
     Sprite: CH1_MD_HEMEL
+  - Mob: A2_SPIREWING
+    Sprite: FIRE_CONDOR

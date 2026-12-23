@@ -1123,6 +1123,14 @@ QuestInfoList[92024] = {
 	},
 	Summary = "Sunscorch Flats"
 }
+-- The Whistling Spires (npc/custom/whistling_spires.txt)
+QuestInfoList[92025] = {
+	Title = "Four Old Nests",
+	Description = {
+		"Tarek, a caravan scout on the Whistling Spires, is drawing a map of them and is missing four old nests. All he has is a line about each: 'Where the wind runs west, and turns back.' 'At the end of the long road northeast, where there's nothing left but the view.' 'In the crook of the eastern rocks, a little south of that road.' 'Follow the sunrise from the lowest roost, and climb until the ground runs out.' Find all four, then go back to him, south of the way in from the flats."
+	},
+	Summary = "Whistling Spires"
+}
 
 -- Act 3's side quests (npc/custom/act3_side.txt)
 QuestInfoList[93001] = {

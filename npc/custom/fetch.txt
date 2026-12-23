@@ -124,7 +124,7 @@ function	script	F_TradeFor	{
 	.@ready = true;
 	mes "[" + getarg(0) + "]";
 	.@amount = getarg(3, 1);
-	mes (.@amount > 1 ? "For " + .@amount + " " + getitemname(.@make) + ", I need:" : "The " + getitemname(.@make) + " takes:");
+	mes "For " + (.@amount > 1 ? .@amount + " " : "the ") + getitemname(.@make) + ", I need:";
 	for (.@i = 0; .@i < .@parts; .@i++) {
 		.@item[.@i] = atoi(.@part$[.@i * 2]);
 		.@need[.@i] = atoi(.@part$[.@i * 2 + 1]);

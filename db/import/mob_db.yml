@@ -11725,6 +11725,56 @@ Body:
         Rate: 150
       - Item: Wyrmtooth_Spear
         Rate: 150
+  # The Whistling Spires' boss (npc/custom/whistling_spires.txt has what it does).
+  - Id: 31700
+    AegisName: A2_SPIREWING
+    Name: Spirewing
+    Level: 43
+    Hp: 400000
+    BaseExp: 8200
+    JobExp: 17800
+    Attack: 86
+    Attack2: 46
+    Defense: 62
+    MagicDefense: 24
+    Str: 12
+    Agi: 40
+    Vit: 24
+    Int: 26
+    Dex: 38
+    Luk: 25
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 14
+    Size: Large
+    Race: Brute
+    Element: Wind
+    ElementLevel: 3
+    WalkSpeed: 140
+    AttackDelay: 1148
+    AttackMotion: 648
+    ClientAttackMotion: 504
+    DamageMotion: 480
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Roost_Feather
+        Rate: 10000
+      - Item: Elunium
+        Rate: 1500
+      - Item: Silver_Chest_Key
+        Rate: 1000
+      - Item: Bronze_Chest_Key
+        Rate: 5000
+      - Item: Sun_Coin
+        Rate: 10000
+      - Item: Rough_Wind
+        Rate: 2000
+      - Item: Spirewing_Card
+        Rate: 1
+        StealProtected: true
+      - Item: Spireleap_Boots
+        Rate: 150
   # The Embalmer's Crypt (npc/custom/act2.txt): its own monsters for levels 35 to 39, the Embalmer's acolytes
   # and priests and the beasts that guard the tombs (mob_avail.yml, mob_skill_db.txt), each with its own card.
   # They spawn beside the retuned Crypt Mummy, Bound Servant and Crypt Ghoul.

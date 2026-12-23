@@ -3748,6 +3748,17 @@ tbl_custom = {
 		ClassNum = 4,
 		costume = false
 	},
+	[61613] = {
+		unidentifiedDisplayName = "Unique Shoes",
+		unidentifiedResourceName = "»÷µé",
+		unidentifiedDescriptionName = { "An unidentified ^1E64D2Tier 2 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Spireleap Boots",
+		identifiedResourceName = "ºÎÃ÷",
+		identifiedDescriptionName = { "^1E64D2Tier 2 Veteran Unique^000000", "You'll land before you've made up your mind to jump.", "^C47A00AGI +2, FLEE +8^000000", "^C47A00Ranged physical damage +8%^000000", "^C47A00Max HP +8%^000000", "^C47A00Killing a monster 5 or more cells away has a 30% chance to speed you up for 5 seconds: movement speed +25% and Perfect Dodge +10^000000", "^C47A00AGI +7~14^000000", "^C47A00Max HP +300~600^000000", "^C47A00FLEE +15~30^000000", "Class:^6666CC Footgear^000000", "Defense:^0000FF 16^000000", "Weight:^009900 60^000000", "Level Requirement:^009900 40^000000", "Jobs:^6666CC Swordman, Archer, Merchant, Thief, Taekwon, Star Gladiator and Gunslinger^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[61260] = {
 		unidentifiedDisplayName = "Unique Hat",
 		unidentifiedResourceName = "Ä¸",
@@ -12951,6 +12962,17 @@ tbl_custom = {
 		ClassNum = 199,
 		costume = true
 	},
+	[60608] = {
+		unidentifiedDisplayName = "Roost Feather",
+		unidentifiedResourceName = "Çª¸¥±êÅÐ",
+		unidentifiedDescriptionName = { "A tail feather from Spirewing. Hold it up, and it finds the wind before you do.", "Tarek, on the Whistling Spires, knows a cobbler who makes boots with these.", "Weight:^009900 0.5^000000" },
+		identifiedDisplayName = "Roost Feather",
+		identifiedResourceName = "Çª¸¥±êÅÐ",
+		identifiedDescriptionName = { "A tail feather from Spirewing. Hold it up, and it finds the wind before you do.", "Tarek, on the Whistling Spires, knows a cobbler who makes boots with these.", "Weight:^009900 0.5^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[60535] = {
 		unidentifiedDisplayName = "Grief Knot",
 		unidentifiedResourceName = "ÅÂ°íÀÇ³ë²ö",
@@ -22136,6 +22158,28 @@ tbl_custom = {
 		identifiedDescriptionName = { "^1E64D2Tier 2 Veteran Unique^000000", "Plant it in the sand, and the sand gets out of the way.", "^C47A00STR +2, ATK +15^000000", "^C47A00Damage against Insect monsters and Large monsters +10%^000000", "^C47A00Attacks have a 10% chance to cast Heaven's Drive Lv 5 on the target^000000", "^C47A00ATK +12%^000000", "^C47A00STR +7~14^000000", "^C47A00HIT +15~30^000000", "^C47A00Critical +6~12^000000", "Class:^6666CC One-Handed Spear^000000", "Attack:^CC0000 102^000000", "Weight:^009900 100^000000", "Weapon Level:^009900 2^000000", "Level Requirement:^009900 38^000000", "Jobs:^6666CC Swordman classes^000000" },
 		slotCount = 4,
 		ClassNum = 4,
+		costume = false
+	},
+	[686131] = {
+		unidentifiedDisplayName = "Unique Shoes",
+		unidentifiedResourceName = "»÷µé",
+		unidentifiedDescriptionName = { "An unidentified ^1E64D2Tier 2 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Spireleap Boots",
+		identifiedResourceName = "ºÎÃ÷",
+		identifiedDescriptionName = { "^1E64D2Tier 2 Veteran Unique^000000", "You'll land before you've made up your mind to jump.", "^C47A00AGI +2, FLEE +8^000000", "^C47A00Ranged physical damage +8%^000000", "^C47A00Max HP +8%^000000", "^C47A00Killing a monster 5 or more cells away has a 30% chance to speed you up for 5 seconds: movement speed +25% and Perfect Dodge +10^000000", "^C47A00AGI +7~14^000000", "^C47A00Max HP +300~600^000000", "^C47A00FLEE +15~30^000000", "Class:^6666CC Footgear^000000", "Defense:^0000FF 16^000000", "Weight:^009900 60^000000", "Level Requirement:^009900 40^000000", "Jobs:^6666CC Swordman, Archer, Merchant, Thief, Taekwon, Star Gladiator and Gunslinger^000000" },
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[686132] = {
+		unidentifiedDisplayName = "Unique Shoes",
+		unidentifiedResourceName = "»÷µé",
+		unidentifiedDescriptionName = { "An unidentified ^1E64D2Tier 2 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Spireleap Boots",
+		identifiedResourceName = "ºÎÃ÷",
+		identifiedDescriptionName = { "^1E64D2Tier 2 Veteran Unique^000000", "You'll land before you've made up your mind to jump.", "^C47A00AGI +2, FLEE +8^000000", "^C47A00Ranged physical damage +8%^000000", "^C47A00Max HP +8%^000000", "^C47A00Killing a monster 5 or more cells away has a 30% chance to speed you up for 5 seconds: movement speed +25% and Perfect Dodge +10^000000", "^C47A00AGI +7~14^000000", "^C47A00Max HP +300~600^000000", "^C47A00FLEE +15~30^000000", "Class:^6666CC Footgear^000000", "Defense:^0000FF 16^000000", "Weight:^009900 60^000000", "Level Requirement:^009900 40^000000", "Jobs:^6666CC Swordman, Archer, Merchant, Thief, Taekwon, Star Gladiator and Gunslinger^000000" },
+		slotCount = 2,
+		ClassNum = 0,
 		costume = false
 	},
 	[682601] = {
@@ -49068,6 +49112,18 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[73333] = {
+		unidentifiedDisplayName = "Foil Spirewing Card",
+		unidentifiedResourceName = "ÀÌ¸§¾ø´ÂÄ«µå",
+		unidentifiedDescriptionName = { "AGI +5", "FLEE +18", "Damage taken from Wind attacks -18%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Spirewing Card",
+		identifiedResourceName = "ÀÌ¸§¾ø´ÂÄ«µå",
+		identifiedDescriptionName = { "AGI +5", "FLEE +18", "Damage taken from Wind attacks -18%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
 	[73786] = {
 		unidentifiedDisplayName = "Foil Withered Willow Card",
 		unidentifiedResourceName = "ÀÌ¸§¾ø´ÂÄ«µå",
@@ -66520,6 +66576,17 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[62114] = {
+		unidentifiedDisplayName = "Whistling Spires Album",
+		unidentifiedResourceName = "³°ÀºÄ«µåÃ¸",
+		unidentifiedDescriptionName = { "A card album from Whistling Spires with one card still tucked inside.", "Opens into a random regular card from the Whistling Spires set. If your album already holds the card, a second one is rolled and you keep the one you pick.", "Weight:^009900 2^000000" },
+		identifiedDisplayName = "Whistling Spires Album",
+		identifiedResourceName = "³°ÀºÄ«µåÃ¸",
+		identifiedDescriptionName = { "A card album from Whistling Spires with one card still tucked inside.", "Opens into a random regular card from the Whistling Spires set. If your album already holds the card, a second one is rolled and you keep the one you pick.", "Weight:^009900 2^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	-- End of card albums.
 }
 
@@ -70656,6 +70723,18 @@ tbl_override = {
 		identifiedDisplayName = "Dune Wyrm Card",
 		identifiedResourceName = "ÀÌ¸§¾ø´ÂÄ«µå",
 		identifiedDescriptionName = { "ATK +25", "Damage against Earth monsters +25%", "10% chance to cast Heaven's Drive level 3 on attack", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[63333] = {
+		unidentifiedDisplayName = "Spirewing Card",
+		unidentifiedResourceName = "ÀÌ¸§¾ø´ÂÄ«µå",
+		unidentifiedDescriptionName = { "AGI +4", "FLEE +15", "Damage taken from Wind attacks -15%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Spirewing Card",
+		identifiedResourceName = "ÀÌ¸§¾ø´ÂÄ«µå",
+		identifiedDescriptionName = { "AGI +4", "FLEE +15", "Damage taken from Wind attacks -15%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false,

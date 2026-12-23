@@ -28,8 +28,8 @@ RARE_DELAY = 600000
 # Rare spawns that come back sooner: the Christmas event's Wicked Snowman and Patchwork Bear (christmas.txt).
 RARE_ANYWAY = {31166, 31167}
 # Bosses that a script brings up, with no spawn line, by map.
-# The Thornmother (mossgate.txt) and the Hangman (hangmans_grove.txt)
-SCRIPT_BOSSES = {'a1_fild06': [31555], 'a1_fild09': [31566]}
+# The Thornmother (mossgate.txt), the Hangman (hangmans_grove.txt) and Spirewing (whistling_spires.txt)
+SCRIPT_BOSSES = {'a1_fild06': [31555], 'a1_fild09': [31566], 'a2_fild06': [31700]}
 # Copies the bestiary leaves out: the Spirit of the Abbey's first life in an Empowered run (ventures.txt, F_AbbRise),
 # which gives no kill events, so it could never be discovered.
 UNLISTED = {31486}

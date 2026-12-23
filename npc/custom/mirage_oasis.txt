@@ -241,7 +241,7 @@ OnInit:
 	callfunc "F_A2BountyAdd", 0, 31184, 25, "a2_crypt", "25 Embalmer's Acolytes";
 	callfunc "F_A2BountyAdd", 0, 31173, 35, "a2_fild01", "35 Dune Crawlers";
 	callfunc "F_A2BountyAdd", 0, 31188, 1, "a2_crypt", "the Jackal Lord";
-	callfunc "F_A2BountyAdd", 0, 31177, 20, "a2_fild01", "20 Glass Scorpions";
+	callfunc "F_A2BountyAdd", 0, 31177, 20, "a2_fild06", "20 Glass Scorpions";
 	callfunc "F_A2BountyAdd", 0, 31076, 20, "a2_crypt", "20 Crypt Ghouls";
 	callfunc "F_A2BountyAdd", 0, 0, 3, "a2_fild01", "3 elites";
 	callfunc "F_A2BountyAdd", 0, 31181, 1, "a2_fild01", "the Sunback Packleader";
