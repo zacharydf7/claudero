@@ -126,8 +126,8 @@ OnTimer500:
 
 // F_Dir <x>, <y>: the DIR_ constant closest to a direction. A side counts once it's at least half the other.
 function	script	F_Dir	{
-	.@x = max(getarg(0), -getarg(0));
-	.@y = max(getarg(1), -getarg(1));
+	.@x = max(getarg(0) + 0, -getarg(0));
+	.@y = max(getarg(1) + 0, -getarg(1));
 	.@h = .@x * 2 >= .@y ? (getarg(0) > 0) - (getarg(0) < 0) : 0;
 	.@v = .@y * 2 >= .@x ? (getarg(1) > 0) - (getarg(1) < 0) : 0;
 	setarray .@dir, DIR_SOUTHWEST, DIR_SOUTH, DIR_SOUTHEAST, DIR_WEST, DIR_NORTH, DIR_EAST, DIR_NORTHWEST, DIR_NORTH,

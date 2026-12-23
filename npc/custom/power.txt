@@ -19145,8 +19145,9 @@ function	script	F_PowerNext	{
 }
 
 // F_DefLeft <DEF>: the share of a physical hit that's left after renewal's DEF (battle.cpp), in hundredths of a percent.
+// Its callers pass an element of $@RefDef, so the + 0 keeps max() from reading the rest of that array.
 function	script	F_DefLeft	{
-	.@def = max(getarg(0), 0);
+	.@def = max(getarg(0) + 0, 0);
 	return 10000 * (4000 + .@def) / (4000 + 10 * .@def);
 }
 
@@ -19265,7 +19266,7 @@ function	script	F_GearScores	{
 
 // F_PowerWord <power>, <recommended>: how an area of <recommended> power suits a character of <power>.
 function	script	F_PowerWord	{
-	.@r = getarg(0) * 100 / max(getarg(1), 1);
+	.@r = getarg(0) * 100 / max(getarg(1) + 0, 1);
 	if (.@r < 60)
 		return "Extremely Dangerous";
 	if (.@r < getvariableofnpc(.Dangerous, "Power"))

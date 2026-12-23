@@ -253,7 +253,7 @@ function	script	F_Legacy	{
 
 // F_LegacyNeed <level>: the Legacy XP that reaching <level> takes: 500 * level^1.5 up to 100, and 500,000 after.
 function	script	F_LegacyNeed	{
-	.@lv = min(getarg(0), 100);
+	.@lv = min(getarg(0) + 0, 100);
 	return 5 * .@lv * sqrt(.@lv * 10000);
 }
 

@@ -658,7 +658,7 @@ function	script	F_RollTier	{
 	// Wearing a re-forged item takes its step's level, so the steps' ranges in tier 5 are already open.
 	if (getarg(1, 0))
 		.@cap = max(.@cap, 5);
-	return min(getarg(0), .@cap);
+	return min(getarg(0) + 0, .@cap);
 }
 
 // callfunc("F_RangeEnd", <family>, <tier>, <step>, <end>): the low (<end> 0) or high (1) end of the affix family's drop

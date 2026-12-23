@@ -80,7 +80,7 @@ function	script	F_MarketGear	{
 function	script	F_MarketStacks	{
 	.@pool$ = "$@Mk" + getarg(1);
 	.@n = getarraysize(getd(.@pool$));
-	.@want = min(getarg(2), .@n);
+	.@want = min(getarg(2) + 0, .@n);
 	for (.@try = 0; .@try < 500 && .@count < .@want; .@try++) {
 		.@m = rand(.@n);
 		if (inarray(.@picked, .@m) >= 0)

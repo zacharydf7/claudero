@@ -362,8 +362,8 @@ S_Line:
 	.@dx = getarg(3) - .@x1;
 	.@dy = getarg(4) - .@y1;
 	.@len = max(.@dx, -.@dx, .@dy, -.@dy, 1);
-	.@n = getareaunits(BL_PC, getarg(0), min(.@x1, getarg(3)) - 1, min(.@y1, getarg(4)) - 1, max(.@x1, getarg(3)) + 1,
-		max(.@y1, getarg(4)) + 1, .@aids);
+	.@n = getareaunits(BL_PC, getarg(0), min(.@x1, getarg(3) + 0) - 1, min(.@y1, getarg(4) + 0) - 1,
+		max(.@x1, getarg(3) + 0) + 1, max(.@y1, getarg(4) + 0) + 1, .@aids);
 	for (.@i = 0; .@i < .@n; .@i++) {
 		attachrid .@aids[.@i];
 		getmapxy(.@m$, .@px, .@py, BL_PC);

@@ -7,7 +7,8 @@ import unittest
 from pathlib import Path
 
 SCRIPTS = sorted((Path(__file__).resolve().parents[1] / 'npc/custom').glob('*.txt'))
-ELEMENT = re.compile(r"[.$@#']*\w+\$?\[(?:[^\[\]]|\[[^\[\]]*\])*\]")
+# An array's element, or an argument, which can be one the caller passed.
+ELEMENT = re.compile(r"[.$@#']*\w+\$?\[(?:[^\[\]]|\[[^\[\]]*\])*\]|getarg\([^()]*\)")
 
 
 def arguments(text, start):
@@ -26,7 +27,8 @@ def arguments(text, start):
 
 
 def scanned_elements(text):
-    """The min() and max() calls given an array's element as it is: they read the array from there to its end."""
+    """The min() and max() calls given an array's element or an argument as it is: they read the array from
+    there to its end."""
     return [arguments(text, call.end()) for call in re.finditer(r'(?<!\w)(?:min|max)\(', text)
             if any(ELEMENT.fullmatch(argument) for argument in arguments(text, call.end()))]
 
@@ -44,8 +46,9 @@ def late_arrays(text):
 
 class ScriptTrapTests(unittest.TestCase):
     def test_scanned_elements_should_find_only_bare_elements_when_given_calls(self):
-        self.assertEqual(scanned_elements('min(.@mob[UMOB_MAXHP], 5); max(1, .@a[.@i] + 1); min(.@n, f(.@a[2]))'),
-                         [['.@mob[UMOB_MAXHP]', '5']])
+        self.assertEqual(scanned_elements('min(.@mob[UMOB_MAXHP], 5); max(1, .@a[.@i] + 1); min(.@n, f(.@a[2]));'
+                                          'max(getarg(0), 0); max(getarg(0) + 0, 0)'),
+                         [['.@mob[UMOB_MAXHP]', '5'], ['getarg(0)', '0']])
 
     def test_scripts_should_not_give_min_or_max_an_element_when_loaded(self):
         for path in SCRIPTS:
