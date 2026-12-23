@@ -58,10 +58,8 @@ OnInit:
 	// a2_fild01: Sunscale Plate, Mirror Brass
 	setarray .Cost31181, 60075, 15;	// Sunback Packleader
 	setarray .Cost31183, 60595, 20;	// Dune Wyrm
-	// a2_crypt: Embalming Resin, Binding Cord, Sunstone Chip
+	// a2_crypt: Embalming Resin
 	setarray .Cost31188, 60079, 10;	// Jackal Lord
-	setarray .Cost31189, 60080, 15;	// Tomb Guardian
-	setarray .Cost31003, 60078, 5;	// Embalmer
 	// a2_fild02: Chitin Edge, Canyon Spine, Brute Horn
 	setarray .Cost31198, 60082, 10;	// Scythe Matriarch
 	setarray .Cost31199, 60081, 15;	// Chirring Elder

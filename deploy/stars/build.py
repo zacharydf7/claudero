@@ -165,6 +165,10 @@ def pick_spots(grid, start, avoid, count, far, gap, rng, taken, over={}):
     return spots
 
 
+# The last row of the maps with places nobody can walk to: the Embalmer's Crypt's sealed chambers (embalmers_crypt.txt)
+SEALED_ABOVE = {'a2_crypt': 219}
+
+
 def main():
     mobs = bestiary.monsters()
     spawns, placed = {}, {}
@@ -190,7 +194,9 @@ def main():
         level = sum(lv * n for lv, n in weights) / max(1, sum(n for _, n in weights))
         tier = 1 + sum(level >= t for t in TIER_LEVELS)
         rng = random.Random(name)
-        grid = map_cells(name)
+        xs, ys, cells = map_cells(name)
+        top = SEALED_ABOVE.get(name, ys)
+        grid = xs, ys, [1 if i // xs > top else cell for i, cell in enumerate(cells)]
         avoid = placed.get(name, []) + [waypoint]
         spot_sets = []
         for c in range(1 if name.split('_', 1)[1].startswith(FIELDS) else 2):

@@ -2145,9 +2145,9 @@ Body:
     AegisName: A2_EMBALMER
     Name: Embalmer
     Level: 40
-    Hp: 11900
-    BaseExp: 340
-    JobExp: 310
+    Hp: 400000
+    BaseExp: 7700
+    JobExp: 16700
     Attack: 68
     Attack2: 22
     Defense: 54
@@ -2173,16 +2173,22 @@ Body:
     Ai: 21
     Class: Boss
     Drops:
-      - Item: Embalmers_Wrappings
-        Rate: 250
-      - Item: Rotten_Bandage
-        Rate: 5000
-      - Item: Elunium
+      - Item: Bent_Embalming_Hook
+        Rate: 10000
+      - Item: Silver_Chest_Key
         Rate: 1000
+      - Item: Bronze_Chest_Key
+        Rate: 5000
+      - Item: Embalmers_Wrappings
+        Rate: 625
+      - Item: Rotten_Bandage
+        Rate: 10000
+      - Item: Elunium
+        Rate: 2500
       - Item: Oridecon
-        Rate: 500
+        Rate: 1250
       - Item: Old_Blue_Box
-        Rate: 300
+        Rate: 750
       - Item: Embalmer_Card
         Rate: 1
         StealProtected: true
@@ -11976,15 +11982,14 @@ Body:
         StealProtected: true
       - Item: Sun_Priests_Wand
         Rate: 5
-  # The Embalmer's Crypt's rare monsters (npc/custom/act2.txt). The Jackal Lord strikes with darkness and
-  # calls Jackal Wardens at half HP; the Tomb Guardian bashes and swings Magnum Break (mob_skill_db.txt).
+  # The Embalmer's Crypt's rare monsters. What they do is in npc/custom/embalmers_crypt.txt.
   - Id: 31188
     AegisName: A2_JACKAL_LORD
     Name: Jackal Lord
     Level: 40
-    Hp: 12600
-    BaseExp: 595
-    JobExp: 885
+    Hp: 100000
+    BaseExp: 1785
+    JobExp: 2655
     Attack: 66
     Attack2: 47
     Defense: 58
@@ -12009,6 +12014,10 @@ Body:
     DamageMotion: 360
     Ai: 04
     Drops:
+      - Item: Broken_Collar
+        Rate: 10000
+      - Item: Bronze_Chest_Key
+        Rate: 2500
       - Item: Animal's_Skin
         Rate: 5000
       - Item: Oridecon_Stone
@@ -12026,9 +12035,9 @@ Body:
     AegisName: A2_TOMB_GUARDIAN
     Name: Tomb Guardian
     Level: 39
-    Hp: 11400
-    BaseExp: 575
-    JobExp: 845
+    Hp: 95000
+    BaseExp: 1725
+    JobExp: 2535
     Attack: 68
     Attack2: 44
     Defense: 63
@@ -12053,6 +12062,10 @@ Body:
     DamageMotion: 288
     Ai: 04
     Drops:
+      - Item: Khopesh_Shard
+        Rate: 10000
+      - Item: Bronze_Chest_Key
+        Rate: 2500
       - Item: Burning_Heart
         Rate: 3000
       - Item: Elunium_Stone

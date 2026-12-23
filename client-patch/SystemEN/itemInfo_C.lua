@@ -12973,6 +12973,105 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[60609] = {
+		unidentifiedDisplayName = "Jackal Jar",
+		unidentifiedResourceName = "꿀",
+		unidentifiedDescriptionName = { "A canopic jar with a jackal's head for a lid. It's empty. You checked.", "The sealed doors in the Embalmer's Crypt each take one kind, and the altar takes one of each.", "Weight:^009900 2^000000" },
+		identifiedDisplayName = "Jackal Jar",
+		identifiedResourceName = "꿀",
+		identifiedDescriptionName = { "A canopic jar with a jackal's head for a lid. It's empty. You checked.", "The sealed doors in the Embalmer's Crypt each take one kind, and the altar takes one of each.", "Weight:^009900 2^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60610] = {
+		unidentifiedDisplayName = "Falcon Jar",
+		unidentifiedResourceName = "꿀단지",
+		unidentifiedDescriptionName = { "A canopic jar with a falcon's head for a lid. It's empty. You checked.", "The sealed doors in the Embalmer's Crypt each take one kind, and the altar takes one of each.", "Weight:^009900 2^000000" },
+		identifiedDisplayName = "Falcon Jar",
+		identifiedResourceName = "꿀단지",
+		identifiedDescriptionName = { "A canopic jar with a falcon's head for a lid. It's empty. You checked.", "The sealed doors in the Embalmer's Crypt each take one kind, and the altar takes one of each.", "Weight:^009900 2^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60611] = {
+		unidentifiedDisplayName = "Baboon Jar",
+		unidentifiedResourceName = "깨진술동이",
+		unidentifiedDescriptionName = { "A canopic jar with a baboon's head for a lid. It's empty. You checked.", "The sealed doors in the Embalmer's Crypt each take one kind, and the altar takes one of each.", "Weight:^009900 2^000000" },
+		identifiedDisplayName = "Baboon Jar",
+		identifiedResourceName = "깨진술동이",
+		identifiedDescriptionName = { "A canopic jar with a baboon's head for a lid. It's empty. You checked.", "The sealed doors in the Embalmer's Crypt each take one kind, and the altar takes one of each.", "Weight:^009900 2^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60612] = {
+		unidentifiedDisplayName = "Human Jar",
+		unidentifiedResourceName = "식용유",
+		unidentifiedDescriptionName = { "A canopic jar with a man's head for a lid. It's empty. You checked.", "The sealed doors in the Embalmer's Crypt each take one kind, and the altar takes one of each.", "Weight:^009900 2^000000" },
+		identifiedDisplayName = "Human Jar",
+		identifiedResourceName = "식용유",
+		identifiedDescriptionName = { "A canopic jar with a man's head for a lid. It's empty. You checked.", "The sealed doors in the Embalmer's Crypt each take one kind, and the altar takes one of each.", "Weight:^009900 2^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60613] = {
+		unidentifiedDisplayName = "Broken Collar",
+		unidentifiedResourceName = "빨간방울목걸이",
+		unidentifiedDescriptionName = { "It was made for a neck a good deal bigger than yours.", "Brother Halim, in the Embalmer's Crypt, takes it for a jar, or five of them toward a morning star.", "Weight:^009900 3^000000" },
+		identifiedDisplayName = "Broken Collar",
+		identifiedResourceName = "빨간방울목걸이",
+		identifiedDescriptionName = { "It was made for a neck a good deal bigger than yours.", "Brother Halim, in the Embalmer's Crypt, takes it for a jar, or five of them toward a morning star.", "Weight:^009900 3^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60614] = {
+		unidentifiedDisplayName = "Khopesh Shard",
+		unidentifiedResourceName = "깨진검",
+		unidentifiedDescriptionName = { "Still sharp, and still warm.", "Brother Halim, in the Embalmer's Crypt, takes it for a jar, or five of them toward a falchion.", "Weight:^009900 3^000000" },
+		identifiedDisplayName = "Khopesh Shard",
+		identifiedResourceName = "깨진검",
+		identifiedDescriptionName = { "Still sharp, and still warm.", "Brother Halim, in the Embalmer's Crypt, takes it for a jar, or five of them toward a falchion.", "Weight:^009900 3^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60615] = {
+		unidentifiedDisplayName = "Bent Embalming Hook",
+		unidentifiedResourceName = "부러진농기구",
+		unidentifiedDescriptionName = { "It's best not to ask which end he used.", "Brother Halim, in the Embalmer's Crypt, takes it for a jar, or five of them toward a set of wrappings.", "Weight:^009900 2^000000" },
+		identifiedDisplayName = "Bent Embalming Hook",
+		identifiedResourceName = "부러진농기구",
+		identifiedDescriptionName = { "It's best not to ask which end he used.", "Brother Halim, in the Embalmer's Crypt, takes it for a jar, or five of them toward a set of wrappings.", "Weight:^009900 2^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60616] = {
+		unidentifiedDisplayName = "Sefu's Scarab Amulet",
+		unidentifiedResourceName = "브로치",
+		unidentifiedDescriptionName = { "His mother gave it to him to keep him safe.", "^008800VIT +1^000000", "^008800MDEF +2^000000", "^008800Damage taken from Holy and Shadow attacks -5%^000000", "Class:^6666CC Accessory^000000", "Weight:^009900 10^000000", "Jobs:^6666CC All Jobs^000000" },
+		identifiedDisplayName = "Sefu's Scarab Amulet",
+		identifiedResourceName = "브로치",
+		identifiedDescriptionName = { "His mother gave it to him to keep him safe.", "^008800VIT +1^000000", "^008800MDEF +2^000000", "^008800Damage taken from Holy and Shadow attacks -5%^000000", "Class:^6666CC Accessory^000000", "Weight:^009900 10^000000", "Jobs:^6666CC All Jobs^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60617] = {
+		unidentifiedDisplayName = "Sun Priest's Censer",
+		unidentifiedResourceName = "알라딘의램프",
+		unidentifiedDescriptionName = { "Brother Halim's. It smells of cedar, and a little of burning.", "^008800INT +1^000000", "^008800DEX +1^000000", "^008800Physical attacks have a 3% chance to cast Fire Bolt level 3^000000", "Class:^6666CC Accessory^000000", "Weight:^009900 10^000000", "Jobs:^6666CC All Jobs^000000" },
+		identifiedDisplayName = "Sun Priest's Censer",
+		identifiedResourceName = "알라딘의램프",
+		identifiedDescriptionName = { "Brother Halim's. It smells of cedar, and a little of burning.", "^008800INT +1^000000", "^008800DEX +1^000000", "^008800Physical attacks have a 3% chance to cast Fire Bolt level 3^000000", "Class:^6666CC Accessory^000000", "Weight:^009900 10^000000", "Jobs:^6666CC All Jobs^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[60535] = {
 		unidentifiedDisplayName = "Grief Knot",
 		unidentifiedResourceName = "태고의노끈",

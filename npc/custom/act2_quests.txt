@@ -79,8 +79,7 @@ S_Task:
 	switch (.@q) {
 	case 0:
 		mes "There's a crypt under Sunscorch Flats, just south of the road. Somebody down there keeps wrapping the " +
-			"dead and sending them out at us. Find the Embalmer at the far end and finish it, and I'll teach you a " +
-			"thing or two.";
+			"dead and sending them out at us. Find the Embalmer and finish him, and I'll teach you a thing or two.";
 		mes "^777777(" + callfunc("F_PowerLine", 35, 40) + ")^000000";
 		break;
 	case 1:
@@ -104,6 +103,8 @@ S_Task:
 	}
 	if (.@started) {
 		next;
+		if (!.@q)
+			callsub S_Jars;
 		mes "[Sheriff]";
 		mes "Come back to me when it's done. The quest window (Alt+U) shows how far you've got.";
 		return;
@@ -112,8 +113,29 @@ S_Task:
 	if (select("I'll do it:Not yet") == 2)
 		return;
 	setquest .@quest;
+	if (!.@q)
+		callsub S_Jars;
 	mes "[Sheriff]";
 	mes "Good. Come back to me when it's done. The quest window (Alt+U) keeps count for you.";
+	return;
+
+// S_Jars: the first set of jars for the Embalmer's ritual (embalmers_crypt.txt), once per character.
+S_Jars:
+	if (A2Jars)
+		return;
+	mes "[Sheriff]";
+	if (!checkweight(60609, 1, 60610, 1, 60611, 1, 60612, 1)) {
+		mes "I've got something you'll need, and you don't have room for it. Put something down and ask me again.";
+		next;
+		return;
+	}
+	A2Jars = 1;
+	for (.@i = 60609; .@i <= 60612; .@i++)
+		getitem .@i, 1;	// Jackal, Falcon, Baboon and Human Jar
+	mes "You won't find him by looking. Take these. We got them off a grave robber, and he was glad to see them go.";
+	mes "^0000FFFour jars, on the altar north of the great hall^000000, and the Embalmer will come to see who's " +
+		"touching his things.";
+	next;
 	return;
 
 // S_Reward <index>: rewards the player for finishing quest <index>.

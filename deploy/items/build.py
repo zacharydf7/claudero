@@ -467,6 +467,20 @@ def ayla(tables, names):
             tables.trade('Trademistress Ayla', where, [[coin, cost]], given, amount=amount)
 
 
+def crypt(tables, names):
+    """The canopic jars (embalmers_crypt.txt): their drops, and Brother Halim's swaps for them."""
+    text = (ROOT / 'npc/custom/embalmers_crypt.txt').read_text(encoding='utf-8')
+    where = place_name(names, 'a2_crypt')
+    jars = array(text, '$@CryptJar')
+    chance = re.search(r'\.@mob == 31075 .*rand\(100\) < (\d+)\)', text)[1]
+    for jar in jars:
+        tables.sources[jar] += [row('Monsters', where, note=f'{chance}% from a Bound Servant, any of the four'),
+                                row('Monsters', where, note='from an Embalmed elite, any of the four')]
+        for paid in array(text, 'Pay'):
+            if paid != jar:
+                tables.trade('Brother Halim', where, [[paid, 2 if paid in jars else 1]], jar)
+
+
 def stars(tables):
     """Map Stars' keys: the chests they open, the Star Atlas's trade of three for one of the next tier, the
     monsters that drop them (F_StarKeys), and the Star Atlas's work on Waystones with shards and catalysts."""
@@ -635,6 +649,7 @@ def render():
     woods_hermit(tables, names)
     soulfall_ferryman(tables, names)
     ayla(tables, names)
+    crypt(tables, names)
     stars(tables)
     magnifier(tables)
     shops(tables, names, buy)

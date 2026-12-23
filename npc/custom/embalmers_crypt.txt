@@ -1,0 +1,1207 @@
+//===== Embalmer's Crypt =====================================
+//= What happens in the Embalmer's Crypt (a2_crypt, act2.txt, #222), a workshop of the dead that's opened one chamber at
+//= a time:
+//= - Seven sealed chambers. Each opens for good (A2Locks) to the right one of four canopic jars, and has a tablet and a
+//=   chest that takes one more jar a day.
+//= - The ritual: one of each jar on the altar brings the Tomb Guardian and then the Embalmer.
+//= - The Jackal Lord, in the great hall.
+//= - Its elites are Embalmed: their wraps go to a neighbor unless Fire or Holy burns them.
+//= - Brother Halim: The Seven Locks (92026 to 92029), Oil and Fire (92031), Light the Crypt (92002) and his trades.
+//= - Sefu's Lost Memories (92030).
+//============================================================
+
+//===== The map ==============================================
+-	script	Crypt	-1,{
+OnInit:
+	.Map$ = "a2_crypt";
+	// The seven chambers: the west end of each doorway, which is four cells wide
+	setarray $@CryptDoorX, 6, 42, 78, 114, 150, 186, 222;
+	// Walls outlive a script reload.
+	for (.@i = 0; .@i < getarraysize($@CryptDoorX); .@i++)
+		if (!checkwall("cryptdoor" + .@i))
+			setwall .Map$, $@CryptDoorX[.@i], 220, 4, 6, false, "cryptdoor" + .@i;
+	// The jars, and the one each chamber takes, as an index into them
+	setarray $@CryptJar, 60609, 60610, 60611, 60612;	// Jackal, Falcon, Baboon and Human Jar
+	setarray $@CryptLock, 0, 2, 0, 3, 2, 1, 3;
+	setarray $@CryptBoss, 31188, 31189, 31003;	// Jackal Lord, Tomb Guardian, Embalmer
+	setarray $@CryptStuff, 60078, 60079, 60080;	// Sunstone Chip, Embalming Resin, Binding Cord
+
+	.AltarX = 118;
+	.AltarY = 158;
+	.RiteEvery = 1200;	// seconds between two rituals, and until the next when nobody stayed for this one
+	.LeftEvery = 300;
+	.LeaveAfter = 120;	// seconds with nobody near before what the ritual called leaves
+	.TrickEvery = 15;	// seconds between a boss's big attacks
+	// The Embalmer: the HP percent each stage ends at and how long one lasts at least
+	setarray .Mark, 60, 30, 0;
+	.StageFor = 12;
+	.OilEvery = 20;
+	.OilBurns = 5;
+	// Percent of Max HP
+	.LeapHurt = 10;
+	.SweepHurt = 12;
+	.WrapHurt = 5;	// a second, for two
+	.FireHurt = 4;	// a second
+	.FireHurtsHim = 2;
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	.Now = gettimetick(2);
+	freeloop(1);
+	if (.Now % 2 == 0 && getmapusers(.Map$))
+		callsub S_Elites;
+	callsub S_Jackal;
+	if (.Rite)
+		callsub S_Rite;
+	end;
+
+// S_Elites: new elites get their name.
+S_Elites:
+	.@n = getmapunits(BL_MOB, .Map$, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_ELITE] == 1 && .@mob[UMOB_HP] > 0)
+			callfunc "F_EliteName", .@gids[.@i], "Embalmed";
+	}
+	return;
+
+//===== The Jackal Lord
+// Every .TrickEvery seconds he howls, and two seconds later he's on whoever is farthest away. At half HP two Jackal
+// Wardens answer him, once a fight.
+S_Jackal:
+	.@last = .Jackal;
+	.Jackal = callfunc("F_Boss", .Map$, 31188, .@last);
+	if (.Jackal)
+		getunitdata .Jackal, .@mob;
+	if (.Jackal != .@last || .@mob[UMOB_HP] <= 0) {
+		callfunc "F_BroodLeft", .@last, true;
+		.LeapAt = .Howls = .Called = 0;
+	}
+	if (.@mob[UMOB_HP] <= 0)
+		return;
+	if (.LeapAt) {
+		if (.Now < .LeapAt)
+			return;
+		.LeapAt = 0;
+		.@far = -1;
+		.@n = getareaunits(BL_PC, .Map$, .@mob[UMOB_X] - 14, .@mob[UMOB_Y] - 14, .@mob[UMOB_X] + 14,
+			.@mob[UMOB_Y] + 14, .@aids);
+		for (.@i = 0; .@i < .@n; .@i++) {
+			if (isdead(.@aids[.@i]))
+				continue;
+			getmapxy .@m$, .@px, .@py, BL_PC, .@aids[.@i];
+			.@away = distance(.@px, .@py, .@mob[UMOB_X], .@mob[UMOB_Y]);
+			if (.@away <= .@far)
+				continue;
+			.@far = .@away;
+			.@who = .@aids[.@i];
+			.@x = .@px;
+			.@y = .@py;
+		}
+		setunitdata .Jackal, UMOB_MODE, getmonsterinfo(31188, MOB_MODE);
+		if (!.@who)
+			return;
+		unitwarp .Jackal, .Map$, .@x, .@y;
+		callfunc "F_Burst", .Map$, .@x, .@y, 1, .LeapHurt, "The Jackal Lord lands on you! When he howls, he goes for " +
+			"whoever's farthest away.";
+		unitattack .Jackal, .@who;
+		return;
+	}
+	if (!.@mob[UMOB_TARGETID]) {
+		if (.@mob[UMOB_HP] == .@mob[UMOB_MAXHP])
+			.Howls = .Called = 0;
+		return;
+	}
+	if (!.Called && .@mob[UMOB_HP] <= .@mob[UMOB_MAXHP] / 2) {
+		.Called = true;
+		callfunc "F_BroodCall", .Jackal, .Map$, 31185, 2;
+		unittalk .Jackal, "Jackal Lord : *howls, and two more answer*";
+	}
+	if (++.Howls % .TrickEvery != 6)
+		return;
+	.LeapAt = .Now + 2;
+	callfunc "F_BossHold", .Jackal;
+	unittalk .Jackal, "Jackal Lord : *throws back his head and howls*";
+	return;
+
+//===== The ritual
+// .Rite is 1 while the Tomb Guardian fights, 2 in the quiet after him and 3 while the Embalmer does.
+OnRite:
+	.Rite = 1;
+	$@CryptRite = gettimetick(2) + .RiteEvery;
+	.Trick = .StrikeAt = .Alone = 0;
+	monster .Map$, .AltarX, .AltarY - 2, "--ja--", 31189, 1;
+	.Boss = $@mobid[0];
+	callfunc "F_BroodCall", .Boss, .Map$, 31185, 2;
+	mapannounce .Map$, "The four lids lift by themselves. Something in armor steps out from behind the altar.", bc_map,
+		0xE8D9A0;
+	end;
+
+S_Rite:
+	if (.Rite == 2) {
+		if (.Now >= .ComesAt)
+			callsub S_HeComes;
+		return;
+	}
+	if (unitexists(.Boss))
+		getunitdata .Boss, .@mob;
+	if (.@mob[UMOB_HP] <= 0) {
+		callfunc "F_BroodLeft", .Boss, true;
+		if (.Rite == 1) {
+			.Rite = 2;
+			.ComesAt = .Now + 5;
+			mapannounce .Map$, "The Tomb Guardian falls. For a moment, nothing in the crypt moves.", bc_map, 0xE8D9A0;
+			return;
+		}
+		mapannounce .Map$, "The Embalmer, very quietly: \"Not for rest. For return.\"", bc_map, 0xE8D9A0;
+		callsub S_RiteOver;
+		return;
+	}
+	.@near = getareaunits(BL_PC, .Map$, .@mob[UMOB_X] - 20, .@mob[UMOB_Y] - 20, .@mob[UMOB_X] + 20,
+		.@mob[UMOB_Y] + 20);
+	.Alone = .@near ? 0 : .Alone + 1;
+	if (.Alone >= .LeaveAfter) {
+		callfunc "F_BroodLeft", .Boss, true;
+		removemonster .Boss;
+		callsub S_RiteOver;
+		$@CryptRite = min($@CryptRite, .Now + .LeftEvery);
+		mapannounce .Map$, "The lids on the altar close again, one after another. Nobody stayed to see it.", bc_map,
+			0xE8D9A0;
+		return;
+	}
+	if (.Rite == 1)
+		callsub S_Guardian;
+	else
+		callsub S_Embalmer;
+	return;
+
+S_RiteOver:
+	.Rite = .Boss = 0;
+	callsub S_OilGone;
+	return;
+
+// S_Guardian: every .TrickEvery seconds he raises his khopesh, and two seconds later sweeps it all around him.
+S_Guardian:
+	getunitdata .Boss, .@mob;
+	if (.StrikeAt) {
+		if (.Now < .StrikeAt)
+			return;
+		.StrikeAt = 0;
+		callfunc "F_Burst", .Map$, .@mob[UMOB_X], .@mob[UMOB_Y], 3, .SweepHurt, "The khopesh goes all the way " +
+			"around, and you're in the way. Step back when he raises it!";
+		setunitdata .Boss, UMOB_MODE, getmonsterinfo(31189, MOB_MODE);
+		return;
+	}
+	if (!.@mob[UMOB_TARGETID] || ++.Trick % .TrickEvery != 6)
+		return;
+	.StrikeAt = .Now + 2;
+	callfunc "F_BossHold", .Boss;
+	unittalk .Boss, "Tomb Guardian : *raises his khopesh over his head*";
+	return;
+
+//===== The Embalmer
+// No hit takes him below .Mark percent of his HP until a stage has lasted .StageFor seconds (UMOB_HPMARK).
+// - Every .TrickEvery seconds he raises a strip of linen, and two seconds later wraps whoever is within three cells.
+// - In the second stage four Crypt Mummies come to help him.
+// - In the third he spills five puddles of oil every .OilEvery seconds. Oil slows players. Lit, by a Fire hit on him
+//   while he's standing in it or at one of the torches by the altar, it burns them and him alike.
+S_HeComes:
+	.Rite = 3;
+	.Stage = .Trick = .StrikeAt = .Again = 0;
+	.StageAt = .Now;
+	monster .Map$, .AltarX, .AltarY + 2, "--ja--", 31003, 1;
+	.Boss = $@mobid[0];
+	callsub S_Hold;
+	unittalk .Boss, "Embalmer : Who's been at my jars?";
+	mapannounce .Map$, "The Embalmer has come to see who's touching his things!", bc_map, 0xE8D9A0;
+	return;
+
+// S_Hold: the HP this stage's hits stop at. The last one's is 1, so he can't die before its time.
+S_Hold:
+	getunitdata .Boss, .@mob;
+	.@mark = .@mob[UMOB_MAXHP] / 100 * .Mark[.Stage];
+	.HoldAt = max(.@mark, 1);
+	setunitdata .Boss, UMOB_HPMARK, .HoldAt;
+	.WasHp = .@mob[UMOB_HP];
+	return;
+
+S_Embalmer:
+	getunitdata .Boss, .@mob;
+	if (.Stage == 2)
+		callsub S_Oil;
+	if (.StrikeAt) {
+		if (.Now < .StrikeAt)
+			return;
+		if (.Again) {
+			.StrikeAt = .Again = 0;
+			callfunc "F_Burst", .Map$, .@mob[UMOB_X], .@mob[UMOB_Y], 3, .WrapHurt, "The linen pulls tighter.";
+			setunitdata .Boss, UMOB_MODE, getmonsterinfo(31003, MOB_MODE);
+			return;
+		}
+		.Again = true;
+		.StrikeAt = .Now + 1;
+		.@n = getareaunits(BL_PC, .Map$, .@mob[UMOB_X] - 3, .@mob[UMOB_Y] - 3, .@mob[UMOB_X] + 3, .@mob[UMOB_Y] + 3,
+			.@aids);
+		for (.@i = 0; .@i < .@n; .@i++)
+			sc_start SC_ANKLE, 2000, 0, 10000, SCSTART_NOTICKDEF, .@aids[.@i];
+		callfunc "F_Burst", .Map$, .@mob[UMOB_X], .@mob[UMOB_Y], 3, .WrapHurt, "He's got you wrapped to the knees! " +
+			"Step back when he raises the strip.";
+		return;
+	}
+	if (.Now >= .StageAt + .StageFor && .@mob[UMOB_HP] <= .HoldAt) {
+		if (.Stage == 2) {
+			setunitdata .Boss, UMOB_HPMARK, 0;
+			return;
+		}
+		.Stage++;
+		.StageAt = .Now;
+		callsub S_Hold;
+		if (.Stage == 1) {
+			callfunc "F_BroodCall", .Boss, .Map$, 31074, 4;
+			mapannounce .Map$, "\"Hold them still for me.\" Four of the Embalmer's customers get up.", bc_map, 0xE8D9A0;
+		} else {
+			.OilAt = .Now;
+			mapannounce .Map$, "The Embalmer kicks over his oil! Hit him with Fire while he's standing in " +
+				"it, or kick over a torch by the altar to light it all.", bc_map, 0xE8D9A0;
+		}
+		return;
+	}
+	if (!.@mob[UMOB_TARGETID] || ++.Trick % .TrickEvery != 6)
+		return;
+	.StrikeAt = .Now + 2;
+	callfunc "F_BossHold", .Boss;
+	unittalk .Boss, "Embalmer : *raises a strip of linen*";
+	return;
+
+// S_Oil: the puddles, each lit until .Burns. A puddle that has burned out has no place (.OilX is 0).
+S_Oil:
+	getunitdata .Boss, .@mob;
+	if (.Now >= .OilAt) {
+		.OilAt = .Now + .OilEvery;
+		callsub S_Spill, .@mob[UMOB_X], .@mob[UMOB_Y];
+	}
+	.@fire = .@mob[UMOB_HITELEMENT] == Ele_Fire && .@mob[UMOB_HP] < .WasHp;
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	for (.@k = 0; .@k < 5; .@k++) {
+		if (!.OilX[.@k])
+			continue;
+		if (.Burns[.@k] && .Now >= .Burns[.@k]) {
+			.OilX[.@k] = 0;
+			cloakonnpc "Oil#ec" + .@k;
+			continue;
+		}
+		.@in = distance(.@mob[UMOB_X], .@mob[UMOB_Y], .OilX[.@k], .OilY[.@k]) <= 1;
+		if (.@in && .@fire && !.Burns[.@k])
+			callsub S_Light, .@k;
+		if (.@in && .Burns[.@k])
+			.@burning = true;
+		for (.@i = 0; .@i < .@n; .@i++) {
+			getmapxy .@m$, .@x, .@y, BL_PC, .@aids[.@i];
+			if (distance(.@x, .@y, .OilX[.@k], .OilY[.@k]) <= 1)
+				.@feet[.@i] = max(.@feet[.@i] + 0, .Burns[.@k] ? 2 : 1);
+		}
+	}
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!.@feet[.@i] || !attachrid(.@aids[.@i]))
+			continue;
+		if (Hp && .@feet[.@i] == 2) {
+			specialeffect2 EF_FIREHIT;
+			percentheal -.FireHurt, 0;
+		} else if (Hp)
+			sc_start SC_SLOWDOWN, 1500, 150, 10000, SCSTART_NOAVOID;
+		detachrid;
+	}
+	.WasHp = .@mob[UMOB_HP];
+	if (!.@burning)
+		return;
+	.WasHp -= .@mob[UMOB_MAXHP] / 100 * .FireHurtsHim;
+	.WasHp = max(.WasHp, .HoldAt);
+	setunitdata .Boss, UMOB_HP, .WasHp;
+	return;
+
+// S_Spill <x>, <y>: five new puddles around the point.
+S_Spill:
+	callsub S_OilGone;
+	for (.@k = 0; .@k < 5; .@k++) {
+		for (.@try = 0; .@try < 10; .@try++) {
+			.@x = getarg(0) + rand(-5, 5);
+			.@y = getarg(1) + rand(-5, 5);
+			if (checkcell(.Map$, .@x, .@y, cell_chkpass))
+				break;
+		}
+		if (.@try == 10)
+			continue;
+		.OilX[.@k] = .@x;
+		.OilY[.@k] = .@y;
+		.Burns[.@k] = 0;
+		setnpcdisplay "Oil#ec" + .@k, 4_ENERGY_BLACK;
+		movenpc "Oil#ec" + .@k, .@x, .@y;
+		cloakoffnpc "Oil#ec" + .@k;
+	}
+	return;
+
+// S_Light <puddle>
+S_Light:
+	.Burns[getarg(0)] = .Now + .OilBurns;
+	setnpcdisplay "Oil#ec" + getarg(0), 4_BONFIRE;
+	specialeffect EF_FIREHIT, AREA, "Oil#ec" + getarg(0);
+	return;
+
+S_OilGone:
+	for (.@k = 0; .@k < 5; .@k++) {
+		if (.OilX[.@k])
+			cloakonnpc "Oil#ec" + .@k;
+		.OilX[.@k] = 0;
+	}
+	return;
+
+// OnTorch: somebody has kicked over a torch, and all the oil burns.
+OnTorch:
+	for (.@k = 0; .@k < 5; .@k++)
+		if (.OilX[.@k] && !.Burns[.@k])
+			callsub S_Light, .@k;
+	end;
+
+//===== Moments
+OnPCLoadMapEvent:
+	if (strcharinfo(3) != .Map$ || @crypt)
+		end;
+	@crypt = true;
+	addtimer rand(240, 420) * 1000, "Crypt::OnMoment";
+	end;
+
+// OnMoment: a line for the attached player.
+OnMoment:
+	if (strcharinfo(3) != .Map$) {
+		@crypt = false;
+		end;
+	}
+	addtimer rand(240, 420) * 1000, "Crypt::OnMoment";
+	if (!Hp)
+		end;
+	switch (rand(5)) {
+	case 0:
+		dispbottom "Somewhere, a jar lid scrapes shut.", 0xE8D9A0;
+		break;
+	case 1:
+		dispbottom "A strip of linen drifts down the corridor, as if there were a breeze.", 0xE8D9A0;
+		break;
+	case 2:
+		dispbottom "A jackal statue's eyes catch the light. You aren't carrying a light.", 0xE8D9A0;
+		break;
+	case 3:
+		dispbottom "A voice is reading out a list of names. It stops in the middle of one.", 0xE8D9A0;
+		break;
+	case 4:
+		dispbottom "The tools on the table are all laid out in order. One of them is wet.", 0xE8D9A0;
+		break;
+	}
+	end;
+}
+a2_crypt,1,1,0	script	Oil#ec0	4_ENERGY_BLACK,{
+	end;
+
+OnInit:
+	cloakonnpc;
+	end;
+}
+a2_crypt,1,1,0	duplicate(Oil#ec0)	Oil#ec1	4_ENERGY_BLACK
+a2_crypt,1,1,0	duplicate(Oil#ec0)	Oil#ec2	4_ENERGY_BLACK
+a2_crypt,1,1,0	duplicate(Oil#ec0)	Oil#ec3	4_ENERGY_BLACK
+a2_crypt,1,1,0	duplicate(Oil#ec0)	Oil#ec4	4_ENERGY_BLACK
+
+//===== The sealed chambers ==================================
+// The number after each #ed (door), #et (tablet) and #eg (chest) is the chamber's, 0 to 6 from the west, as in
+// $@CryptDoorX. A2Locks, A2CryptRead and A2CryptBox have a bit for each: opened, read, and its chest's first gift
+// taken.
+
+-	script	CryptDoor	-1,{
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	.@inX = $@CryptDoorX[.@k] + 2;
+	if (A2Locks & 1 << .@k) {
+		warp "a2_crypt", .@inX, 224;
+		end;
+	}
+	mes "[Sealed Door]";
+	mes "Stone, and no handle. A stone servant stands in front of it with both hands out, waiting to be given " +
+		"something.";
+	mes "Carved over its head: ^0000FF" + .Says$[.@k] + "^000000";
+	next;
+	for (.@i = 0; .@i < 4; .@i++) {
+		.@have[.@i] = F_Have($@CryptJar[.@i]);
+		.@menu$ += (.@have[.@i] ? "Give it a " + getitemname($@CryptJar[.@i]) + " (you have " +
+			"" + .@have[.@i] + ")" : "") +
+			":";
+		.@any += .@have[.@i];
+	}
+	if (!.@any) {
+		mes "[Sealed Door]";
+		mes "You've got nothing that would fit in those hands. It wants a ^0000FFcanopic jar^000000, and the " +
+			"shackled servants in the east still carry them around.";
+		close;
+	}
+	.@jar = select(.@menu$ + "Leave it waiting") - 1;
+	if (.@jar == 4)
+		close;
+	F_Take($@CryptJar[.@jar], 1);
+	if (.@jar != $@CryptLock[.@k]) {
+		close2;
+		specialeffect EF_STONECURSE, AREA;
+		dispbottom "The stone hands close, and the jar breaks. That's not what this one would have missed. Something " +
+			"slides out of the wall to complain.", 0xE8D9A0;
+		areamonster "a2_crypt", .@inX - 3, 215, .@inX + 1, 217, "--ja--", 31186, 2;	// Asp Matron
+		for (.@i = 0; .@i < 2; .@i++)
+			unitattack $@mobid[.@i], getcharid(3);
+		end;
+	}
+	A2Locks |= 1 << .@k;
+	questinfo_refresh;
+	mes "[Sealed Door]";
+	mes "The stone hands close around the jar, very carefully. The door behind them opens, and it won't close on you " +
+		"again.";
+	close2;
+	warp "a2_crypt", .@inX, 224;
+	end;
+
+OnInit:
+	setarray .Says$, "\"A brewer. He tasted every cask himself.\"",
+		"\"A flute player. She played until nothing was left to play with.\"",
+		"\"A cook. He never sent out a dish he hadn't finished first.\"",
+		"\"A cupbearer. He drank what the king would not.\"",
+		"\"A pearl diver. He stayed under longer than any man.\"",
+		"\"A miser. When the robbers came, he swallowed his rings.\"",
+		"\"A general. They said his courage sat below his ribs.\"";
+	// The doors whose tablet a player on The Brewer or Seven Doors hasn't read
+	if (strnpcinfo(2) != "") {
+		.@k = atoi(charat(strnpcinfo(2), 2));
+		questinfo QTYPE_CLICKME, QMARK_PURPLE, "(checkquest(92028) == 1" + (.@k ? "" : " || checkquest(92026) == 1") +
+			") && !(A2CryptRead & " + (1 << .@k) + ")";
+	}
+	end;
+}
+a2_crypt,7,218,4	duplicate(CryptDoor)	Sealed Door#ed0	4_GARGOYLE_STATUE
+a2_crypt,43,218,4	duplicate(CryptDoor)	Sealed Door#ed1	4_GARGOYLE_STATUE
+a2_crypt,79,218,4	duplicate(CryptDoor)	Sealed Door#ed2	4_GARGOYLE_STATUE
+a2_crypt,115,218,4	duplicate(CryptDoor)	Sealed Door#ed3	4_GARGOYLE_STATUE
+a2_crypt,151,218,4	duplicate(CryptDoor)	Sealed Door#ed4	4_GARGOYLE_STATUE
+a2_crypt,187,218,4	duplicate(CryptDoor)	Sealed Door#ed5	4_GARGOYLE_STATUE
+a2_crypt,223,218,4	duplicate(CryptDoor)	Sealed Door#ed6	4_GARGOYLE_STATUE
+
+// The way out always works, since a Fly Wing can land anybody in a sealed chamber.
+a2_crypt,7,221,0	warp	cryptout0	1,0,a2_crypt,8,216
+a2_crypt,43,221,0	warp	cryptout1	1,0,a2_crypt,44,216
+a2_crypt,79,221,0	warp	cryptout2	1,0,a2_crypt,80,216
+a2_crypt,115,221,0	warp	cryptout3	1,0,a2_crypt,116,216
+a2_crypt,151,221,0	warp	cryptout4	1,0,a2_crypt,152,216
+a2_crypt,187,221,0	warp	cryptout5	1,0,a2_crypt,188,216
+a2_crypt,223,221,0	warp	cryptout6	1,0,a2_crypt,224,216
+
+-	script	CryptTablet	-1,{
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	mes "[Tablet]";
+	mes .Text$[.@k];
+	if (.More$[.@k] != "")
+		mes .More$[.@k];
+	if (!(A2Locks & 1 << .@k)) {
+		mes "^777777You didn't come in by the door, so it doesn't count.^000000";
+		close;
+	}
+	if (!(A2CryptRead & 1 << .@k)) {
+		A2CryptRead |= 1 << .@k;
+		questinfo_refresh;
+		.@read = callfunc("F_BitCount", A2CryptRead);
+		if (checkquest(92028) == 1)
+			dispbottom .@read == 7 ? "That's all seven. Brother Halim will want to hear about the last one." :
+				"Tablets read: " + .@read + " of 7.", 0xE8D9A0;
+		else if (checkquest(92026) == 1)
+			dispbottom "Brother Halim is waiting to hear what it says.", 0xE8D9A0;
+	}
+	close;
+
+OnInit:
+	setarray .Text$, "\"Hapu, brewer to the king. He was asked to taste every cask for poison. He tasted some of " +
+			"them twice.\"",
+		"\"Nebet, who played at the king's table. When he stopped eating, they asked her to keep playing. Nobody " +
+			"told her when to stop.\"",
+		"\"Senu, cook. He asked for an oven. We put in a small one.\"",
+		"\"Khay, cupbearer. The cup was meant for somebody else. Everybody was very sorry.\"",
+		"\"Tiyes, who dived for the king's pearls. He held his breath all through the service, so we waited.\"",
+		"\"Paser, keeper of the purse. Eleven rings. We gave his family nine.\"",
+		"\"The General.\"";
+	setarray .More$[3], "^777777Lower down, scratched with something small: \"This one's taken. S.\"^000000";
+	setarray .More$[6], "^777777Under it there's room for a name, and nobody has ever cut one. The slab's clean. " +
+		"There's no dust on it, and no body, and there never was. No king lies here.^000000";
+	if (strnpcinfo(2) != "") {
+		.@k = atoi(charat(strnpcinfo(2), 2));
+		questinfo QTYPE_CLICKME, QMARK_PURPLE, "(checkquest(92028) == 1" + (.@k ? "" : " || checkquest(92026) == 1") +
+			") && A2Locks & " + (1 << .@k) + " && !(A2CryptRead & " + (1 << .@k) + ")";
+	}
+	end;
+}
+a2_crypt,7,229,4	duplicate(CryptTablet)	Tablet#et0	1_JOURNEY_STONE_D
+a2_crypt,43,229,4	duplicate(CryptTablet)	Tablet#et1	1_JOURNEY_STONE_D
+a2_crypt,79,228,4	duplicate(CryptTablet)	Tablet#et2	1_JOURNEY_STONE_D
+a2_crypt,115,229,4	duplicate(CryptTablet)	Tablet#et3	1_JOURNEY_STONE_D
+a2_crypt,151,229,4	duplicate(CryptTablet)	Tablet#et4	1_JOURNEY_STONE_D
+a2_crypt,187,229,4	duplicate(CryptTablet)	Tablet#et5	1_JOURNEY_STONE_D
+a2_crypt,223,229,4	duplicate(CryptTablet)	Tablet#et6	1_JOURNEY_STONE_D
+
+// The chests: once per character five of the crypt's materials and a jar that isn't this door's, and after that three
+// materials, and sometimes a Bronze Key, for a jar of the door's kind, once a day each (A2CryptDay, A2CryptPaid).
+-	script	CryptChest	-1,{
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	.@bit = 1 << .@k;
+	.@jar = $@CryptJar[$@CryptLock[.@k]];
+	.@stuff = $@CryptStuff[rand(3)];
+	mes "[Grave Goods]";
+	if (!(A2Locks & .@bit)) {
+		mes "Sealed with the same wax as the door outside. It'll open when that does.";
+		close;
+	}
+	if (!(A2CryptBox & .@bit)) {
+		.@other = $@CryptJar[($@CryptLock[.@k] + rand(1, 3)) % 4];
+		if (!checkweight(.@stuff, 5, .@other, 1)) {
+			mes "You couldn't carry what's in it. Make some room first.";
+			close;
+		}
+		A2CryptBox |= .@bit;
+		getitem .@stuff, 5;
+		getitem .@other, 1;
+		mes "What they'd need on the other side, neatly packed. They don't seem to have needed it.";
+		mes "Whoever fills it wants a ^0000FF" + getitemname(.@jar) + "^000000 for the next lot, once a day.";
+		close;
+	}
+	if (A2CryptDay != gettime(DT_YYYYMMDD)) {
+		A2CryptDay = gettime(DT_YYYYMMDD);
+		A2CryptPaid = 0;
+	}
+	if (A2CryptPaid & .@bit) {
+		mes "Empty. It'll be full again tomorrow. You've decided not to wonder who does it.";
+		close;
+	}
+	mes "Full again, and shut. It would open for another ^0000FF" + getitemname(.@jar) + "^000000. You have " +
+		F_Have(.@jar) + ".";
+	if (!F_Have(.@jar))
+		close;
+	next;
+	if (select("Leave a " + getitemname(.@jar) + ":Not today") == 2)
+		close;
+	mes "[Grave Goods]";
+	if (!checkweight(.@stuff, 3, 60022, 1)) {
+		mes "You couldn't carry what's in it. Make some room first.";
+		close;
+	}
+	F_Take(.@jar, 1);
+	A2CryptPaid |= .@bit;
+	getitem .@stuff, 3;
+	if (rand(100) < 5)
+		getitem 60022, 1;	// Bronze Key
+	mes "The lid lifts. A fair trade, as these things go.";
+	close;
+}
+a2_crypt,13,229,4	duplicate(CryptChest)	Grave Goods#eg0	4_STEELBOX
+a2_crypt,49,229,4	duplicate(CryptChest)	Grave Goods#eg1	4_STEELBOX
+a2_crypt,85,229,4	duplicate(CryptChest)	Grave Goods#eg2	4_STEELBOX
+a2_crypt,121,229,4	duplicate(CryptChest)	Grave Goods#eg3	4_STEELBOX
+a2_crypt,157,229,4	duplicate(CryptChest)	Grave Goods#eg4	4_STEELBOX
+a2_crypt,193,229,4	duplicate(CryptChest)	Grave Goods#eg5	4_STEELBOX
+a2_crypt,229,229,4	duplicate(CryptChest)	Grave Goods#eg6	4_STEELBOX
+
+//===== The ritual ===========================================
+a2_crypt,118,158,4	script	Embalmer's Altar#ec	4_4JOB_SEALSTONE,{
+	mes "[Embalmer's Altar]";
+	.@rite = getvariableofnpc(.Rite, "Crypt");
+	if (.@rite) {
+		mes "Four empty places, and nobody's putting the jars back.";
+		close;
+	}
+	.@left = $@CryptRite - gettimetick(2);
+	if (.@left > 0) {
+		.@min = (.@left + 59) / 60;
+		mes "The stone's still warm. It'll be ^0000FF" + .@min + " minute" + (.@min > 1 ? "s" : "") + "^000000 " +
+			"before it can be used again.";
+		close;
+	}
+	mes "Four round hollows in the stone, worn smooth: one with a jackal cut into it, one with a falcon, one with a " +
+		"baboon and one with a man.";
+	mes "^777777One of each jar brings the Tomb Guardian, and then the Embalmer.^000000";
+	mes "^777777(" + callfunc("F_PowerLine", 39, 40) + ")^000000";
+	for (.@i = 0; .@i < 4; .@i++)
+		if (!F_Have($@CryptJar[.@i]))
+			.@need$ += (.@need$ == "" ? "" : ", ") + getitemname($@CryptJar[.@i]);
+	if (.@need$ != "") {
+		mes "You still need: ^CC0000" + .@need$ + "^000000.";
+		close;
+	}
+	next;
+	if (select("Put the four jars down:Not now") == 2)
+		close;
+	// Somebody else may have done it while the menu was open.
+	mes "[Embalmer's Altar]";
+	if (getvariableofnpc(.Rite, "Crypt") || $@CryptRite > gettimetick(2)) {
+		mes "Somebody beat you to it. You keep your jars.";
+		close;
+	}
+	for (.@i = 0; .@i < 4; .@i++)
+		F_Take($@CryptJar[.@i], 1);
+	mes "They fit. The hollows were made for them.";
+	donpcevent "Crypt::OnRite";
+	close;
+
+OnInit:
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(92029) == 1 && checkquest(92029, HUNTING) != 2 || " +
+		"checkquest(90101) == 1 && checkquest(90101, HUNTING) != 2";
+	end;
+}
+
+-	script	CryptTorch	-1,{
+	if (getvariableofnpc(.Rite, "Crypt") == 3 && getvariableofnpc(.Stage, "Crypt") == 2) {
+		specialeffect EF_FIREHIT, AREA;
+		dispbottom "You kick the torch over, and the oil goes up. Mind your feet!", 0xE8D9A0;
+		donpcevent "Crypt::OnTorch";
+		end;
+	}
+	dispbottom "A torch in an iron stand. It wouldn't take much to knock it over.", 0xE8D9A0;
+	end;
+}
+a2_crypt,112,158,4	duplicate(CryptTorch)	Torch#ec0	4_BONFIRE
+a2_crypt,124,158,4	duplicate(CryptTorch)	Torch#ec1	4_BONFIRE
+
+//===== Kills ================================================
+// F_JarKill (a kill hook, killhook.txt): one Bound Servant in eight still has its canopic jar, and an Embalmed elite
+// has a canopic jar for everyone who helped. Its wraps crawl to the nearest ordinary monster within 8 cells, which then
+// takes 40% less damage and drops one more Embalming Resin, unless Fire or Holy did the killing. Also counts Loose
+// Pages (A2Pages) and Oil and Fire (A2Burned, A2Unwrapped).
+function	script	F_JarKill	{
+	if (strcharinfo(3) != "a2_crypt")
+		return;
+	.@mob = getarg(0);
+	.@x = getarg(1);
+	.@y = getarg(2);
+	.@elite = getarg(3) == 1;
+	getunitdata killedgid, .@unit;
+	.@fire = .@unit[UMOB_HITELEMENT] == Ele_Fire;
+	.@burned = .@fire || .@unit[UMOB_HITELEMENT] == Ele_Holy;
+	if (.@x && strpos(getunitname(killedgid), "Wrapped ") == 0)
+		makeitem 60079, 1, "this", .@x, .@y, false, getcharid(0);	// Embalming Resin
+	if (.@mob == 31075 && !.@elite && .@x && rand(100) < 12)
+		makeitem $@CryptJar[rand(4)], 1, "this", .@x, .@y, false, getcharid(0);
+	if (.@elite && .@burned)
+		dispbottom "The wraps burn before they can crawl anywhere.", 0xE8D9A0;
+	else if (.@elite && .@x) {
+		.@n = getareaunits(BL_MOB, "a2_crypt", .@x - 8, .@y - 8, .@x + 8, .@y + 8, .@gids);
+		.@near = 9;
+		for (.@i = 0; .@i < .@n; .@i++) {
+			getunitdata .@gids[.@i], .@next;
+			.@away = distance(.@x, .@y, .@next[UMOB_X], .@next[UMOB_Y]);
+			if (.@next[UMOB_HP] <= 0 || .@next[UMOB_ELITE] || .@next[UMOB_DAMAGETAKEN] != 100 || .@away >= .@near ||
+				inarray($@CryptBoss, .@next[UMOB_MOBID]) >= 0)
+				continue;
+			.@near = .@away;
+			.@heir = .@gids[.@i];
+		}
+		if (.@heir) {
+			setunitdata .@heir, UMOB_DAMAGETAKEN, 60;
+			callfunc "F_EliteName", .@heir, "Wrapped";
+			dispbottom "Its wraps come loose and crawl to somebody else. Fire or Holy would have stopped " +
+				"them.", 0xE8D9A0;
+		}
+	}
+	for (.@i = 0; .@i < getarg(5); .@i++) {
+		attachrid getelementofarray(getarg(4), .@i);
+		if (.@elite) {
+			.@jar = $@CryptJar[rand(4)];
+			if (checkweight(.@jar, 1))
+				getitem .@jar, 1;
+			else
+				dispbottom "It had a canopic jar, but you don't have room to carry it.", 0xE8D9A0;
+		}
+		if (.@mob == 31184 && checkquest(92027) == 1 && A2Pages < 6 && rand(4) == 0) {
+			A2Pages++;
+			dispbottom "Ledger page " + A2Pages + " of 6: " + $@CryptPage$[A2Pages - 1], 0xE8D9A0;
+			if (A2Pages == 6) {
+				callfunc "F_ClueNotes", 97027, true;
+				dispbottom "That's all six. Brother Halim is by the way in.", 0xE8D9A0;
+			}
+			questinfo_refresh;
+		}
+		if (checkquest(92031) != 1)
+			continue;
+		.@was = A2Burned + A2Unwrapped;
+		if (.@mob == 31074 && .@fire && A2Burned < 20)
+			A2Burned++;
+		if (.@elite && .@burned && A2Unwrapped < 3)
+			A2Unwrapped++;
+		if (A2Burned + A2Unwrapped == .@was)
+			continue;
+		dispbottom "Oil and Fire: " + A2Burned + " of 20 Crypt Mummies, " + A2Unwrapped + " of 3 Embalmed.", 0xE8D9A0;
+		questinfo_refresh;
+	}
+	return;
+}
+
+//===== Brother Halim ========================================
+// The Seven Locks, in four parts:
+// - The Brewer (92026): open the first chamber with the jar he gives, and read its tablet.
+// - Loose Pages (92027): six pages of the Embalmer's ledger from his acolytes (A2Pages). They say which jar keeps what,
+//   and quest 97027 keeps them, word for word, in the log until the last door is read.
+// - Seven Doors (92028): the other six tablets. The carvings on the doors are in the quest's own log entry.
+// - For Return (92029): the ritual, and the Embalmer's last words.
+// Oil and Fire (92031): 20 Crypt Mummies killed with Fire (A2Burned) and 3 Embalmed elites with Fire or Holy
+// (A2Unwrapped). Light the Crypt (92002) is further down.
+// He stands by the way in on purpose, as #222's plan has him: he's needed before the first door.
+a2_crypt,112,24,4	script	Brother Halim	1_M_PASTOR,{
+	while (.@step < 4 && checkquest(.Quest[.@step]) == 2)
+		.@step++;
+	mes "[Brother Halim]";
+	if (.@step == 4) {
+		mes "\"Not for rest. For return.\" I've written it on the wall, so I'd stop hoping I'd heard it wrong.";
+		next;
+		callsub S_Menu;
+	}
+	.@quest = .Quest[.@step];
+	if (checkquest(.@quest) == -1) {
+		mes .Offer$[.@step];
+		mes .More$[.@step];
+		mes "^777777(" + callfunc("F_PowerLine", 35, 40) + ")^000000";
+		next;
+		if (select("I'll do it:Not now") == 2)
+			callsub S_Menu;
+		if (!.@step && !checkweight($@CryptJar[0], 1)) {
+			mes "[Brother Halim]";
+			mes "You'll need a hand free for this. Put something down first.";
+			close;
+		}
+		setquest .@quest;
+		if (!.@step)
+			getitem $@CryptJar[0], 1;	// Jackal Jar
+		questinfo_refresh;
+		mes "[Brother Halim]";
+		mes .Hint$[.@step];
+		close;
+	}
+	switch (.@step) {
+	case 0:
+		.@done = A2CryptRead & 1;
+		break;
+	case 1:
+		.@done = A2Pages == 6;
+		break;
+	case 2:
+		.@done = A2CryptRead == 127;
+		break;
+	case 3:
+		.@done = checkquest(92029, HUNTING) == 2;
+		break;
+	}
+	if (!.@done) {
+		mes .Hint$[.@step];
+		if (.@step == 1 && A2Pages)
+			mes "You've found ^0000FF" + A2Pages + " of the 6^000000.";
+		if (.@step == 2)
+			mes "You've read ^0000FF" + callfunc("F_BitCount", A2CryptRead) + " of the 7^000000.";
+		next;
+		callsub S_Menu;
+	}
+	if (.@step == 3) {
+		if (!callfunc("F_QuestRoom")) {
+			mes "I've got something for you, and you're carrying too much to take it. Make some room and come back.";
+			close;
+		}
+		mes "\"Not for rest,\" he said? \"For ^0000FFreturn^000000\"?";
+		mes "...So that's where the body went. They never buried him because they hadn't finished with him. All " +
+			"those years I sang him to sleep, and he was only ever supposed to be napping.";
+		next;
+		mes "[Brother Halim]";
+		mes "The seventh chamber was for him, then, and somebody changed their mind. Whatever's under the Valley of " +
+			"Kings isn't a grave. If I were you I'd find out who's still ^0000FFwaiting for him^000000.";
+		mes "Here. It was in with the vestments. I'm not allowed to wear those anymore, either.";
+		completequest 92029;
+		callfunc "F_QuestReward", 92029, 33, 44;
+		getexp 32000, 24000;
+		callfunc "F_AreaLegacy", "#LocksLegacy", 1, 300, "The Seven Locks";
+		questinfo_refresh;
+		close;
+	}
+	completequest .@quest;
+	if (.@step == 2)
+		callfunc "F_ClueNotes", 97027, false;
+	mes .Done$[.@step];
+	getexp .Exp[.@step], .Job[.@step];
+	questinfo_refresh;
+	close;
+
+S_Menu:
+	.@oil = checkquest(92031);
+	.@lamps = checkquest(92002);
+	switch (select("Which jar is which?", "Swap jars", "Trade what the dead left behind",
+		"Buy a Flame Converter (500 zeny)", .@oil == 2 ? "" : "Oil and Fire", .@lamps == 2 ? "" : "The braziers",
+		"Nothing")) {
+	case 1:
+		mes "[Brother Halim]";
+		mes "There are four of them, and each keeps one thing for its owner. ^0000FFThe jackal keeps the " +
+			"stomach.^000000 Every novice knows that one.";
+		mes checkquest(92027) == 2 ? "And from his own ledger: the ^0000FFbaboon keeps the lungs^000000, the " +
+			"^0000FFhuman the liver^000000 and the ^0000FFfalcon the bowels^000000." :
+			"The other three, nobody ever told me. He'll have written it down somewhere.";
+		mes "The shackled servants in the east still carry them around, and any of the dead that's been " +
+			"^0000FFembalmed^000000 properly has one on it.";
+		close;
+	case 2:
+		callsub S_Swap;
+	case 3:
+		.@g = callfunc("F_TradeFor", "Brother Halim", .Gear, .Recipe$);
+		if (.@g < 0)
+			close;
+		callfunc "F_GetUnique", .Gear[.@g];
+		mes "[Brother Halim]";
+		mes "It's all been blessed. By me, so it doesn't count. ^777777(It's unidentified: a Magnifier shows its " +
+			"bonuses.)^000000";
+		close;
+	case 4:
+		mes "[Brother Halim]";
+		if (Zeny < 500) {
+			mes "Five hundred. I'm not a priest anymore, so I have to eat.";
+			close;
+		}
+		if (!checkweight(12114, 1)) {
+			mes "You don't have room for it. Drop something.";
+			close;
+		}
+		Zeny -= 500;
+		getitem 12114, 1;	// Flame Elemental Converter
+		mes "Rub it on whatever you hit them with. The wraps are soaked in resin, so they go up like a candle.";
+		close;
+	case 5:
+		callsub S_Oil, .@oil;
+	case 6:
+		callsub S_Lamps, .@lamps;
+	}
+	close;
+
+// S_Swap: a jar for two of another kind, or for one of the things the crypt's bosses leave.
+S_Swap:
+	mes "[Brother Halim]";
+	mes "Two of the same for one of another. Or bring me a piece of one of the big ones, and take your pick. Which " +
+		"would you like?";
+	next;
+	for (.@i = 0; .@i < 4; .@i++)
+		.@menu$ += getitemname($@CryptJar[.@i]) + " (you have " + F_Have($@CryptJar[.@i]) + "):";
+	.@want = select(.@menu$ + "Never mind") - 1;
+	if (.@want == 4)
+		close;
+	.@menu$ = "";
+	for (.@i = 0; .@i < 7; .@i++) {
+		.@need = .@i < 4 ? 2 : 1;
+		.@have = F_Have(.Pay[.@i]);
+		if (.@i == .@want || .@have < .@need) {
+			.@menu$ += ":";
+			continue;
+		}
+		.@menu$ += .@need + " " + getitemname(.Pay[.@i]) + (.@need > 1 ? "s" : "") + " (you have " + .@have + "):";
+		.@any = true;
+	}
+	mes "[Brother Halim]";
+	if (!.@any) {
+		mes "And what have you got? You'd need ^0000FFtwo of another jar^000000, a Broken Collar, a Khopesh Shard or " +
+			"a Bent Embalming Hook.";
+		close;
+	}
+	mes "And what do I get for it?";
+	next;
+	.@pay = select(.@menu$ + "Never mind") - 1;
+	if (.@pay == 7)
+		close;
+	mes "[Brother Halim]";
+	if (!checkweight($@CryptJar[.@want], 1)) {
+		mes "You don't have room for it. Drop something. Not a jar.";
+		close;
+	}
+	F_Take(.Pay[.@pay], .@pay < 4 ? 2 : 1);
+	getitem $@CryptJar[.@want], 1;
+	mes "There. They're empty, before you ask.";
+	close;
+
+// S_Oil <state of 92031>
+S_Oil:
+	mes "[Brother Halim]";
+	if (getarg(0) == -1) {
+		mes "You put one down, and half an hour later it's up again. Have you noticed? There's only one thing that " +
+			"works, and it's what they're soaked in. ^0000FFBurn them.^000000";
+		mes "^0000FF20 Crypt Mummies^000000, with Fire. And ^0000FF3 of the Embalmed^000000 with Fire or Holy, " +
+			"before their wraps find somebody else to wear them.";
+		next;
+		if (select("I'll burn them:Not now") == 2)
+			close;
+		setquest 92031;
+		questinfo_refresh;
+		mes "[Brother Halim]";
+		mes "It's the ^0000FFlast blow^000000 that has to burn. If you've got no fire of your own, I sell it.";
+		close;
+	}
+	if (A2Burned < 20 || A2Unwrapped < 3) {
+		mes "Crypt Mummies burned: ^0000FF" + A2Burned + " of 20^000000.";
+		mes "Embalmed burned with Fire or Holy: ^0000FF" + A2Unwrapped + " of 3^000000.";
+		mes "It's the ^0000FFlast blow^000000 that has to burn.";
+		close;
+	}
+	callfunc "F_SideDone", 92031, "#LocksLegacy", 2, 100, "Oil and Fire";
+	getitem 60617, 1;	// Sun Priest's Censer
+	getexp 20000, 15000;
+	mes "I can smell it from here. That's cedar, that is. They used the good stuff.";
+	mes "This was mine. I stopped carrying it when they stopped letting me in. ^0000FFSwing it at something.^000000";
+	questinfo_refresh;
+	close;
+
+//===== Light the Crypt
+// S_Lamps <state of 92002>: four braziers around the crypt, each lit once (bits 0 to 3 of A2Lamps, the number after
+// each brazier's #). All four must burn within .Time seconds of the first (A2LampsEnd), or the lit ones go out.
+// Lighting one wakes three Crypt Mummies around it.
+S_Lamps:
+	mes "[Brother Halim]";
+	if (getarg(0) == -1) {
+		mes "This crypt had four great braziers once, and while they burned, the dead stayed in their wraps. The " +
+			"Embalmer let them go cold. He says the heat's bad for the linen.";
+		mes "Light them again, all four, before the first burns out. A quarter of an hour, no more. The dead won't " +
+			"like it.";
+		next;
+		if (select("I'll light them:Not now") == 2)
+			close;
+		setquest 92002;
+		questinfo_refresh;
+		mes "[Brother Halim]";
+		mes "They stand in the far corners of the crypt. Be quick once you start.";
+		close;
+	}
+	if (A2Lamps != 15 && A2Lamps && gettimetick(2) > A2LampsEnd) {
+		mes "The braziers you lit have burned out. You'll have to light all four again, and be quicker.";
+		close;
+	}
+	if (A2Lamps != 15) {
+		mes "The crypt's still dark. You've lit " + callfunc("F_BitCount", A2Lamps) + " of the 4 braziers. Still " +
+			"unlit: " + callfunc("F_PiecesLeft", 92002) + ".";
+		close;
+	}
+	completequest 92002;
+	mes "I can see the glow from here. The dead will sleep easier, and so will I. Take these, from the crypt's old " +
+		"offerings.";
+	getexp 15000, 10000;
+	Zeny += 8000;
+	getitem 60006, 3;	// Shard Dust
+	getitem 60001, 2;	// Awakening Shard
+	questinfo_refresh;
+	close;
+
+OnInit:
+	setarray .Gear, 61264, 61265, 61173;	// Jackal Lord's Morning Star, Guardian's Falchion, Embalmer's Wrappings
+	setarray .Recipe$, "60613 5 60079 20", "60614 5 60078 20", "60615 5 60079 20 60080 20";
+	setarray .Quest, 92026, 92027, 92028, 92029;
+	// What a jar costs: two of another, or a Broken Collar, a Khopesh Shard or a Bent Embalming Hook
+	setarray .Pay, 60609, 60610, 60611, 60612, 60613, 60614, 60615;
+	setarray .Exp, 9000, 14000, 20000;
+	setarray .Job, 7000, 10500, 15000;
+	setarray $@CryptPage$, "\"Lungs to the baboon. He's the only one of the four who'd know what to do with them.\"",
+		"\"The cook came in heavier than anybody I've ever had on the table. I've made a note for his replacement.\"",
+		"\"Liver to the human. It's the one part of them that ever did any work.\"",
+		"\"The flute player's sister asked me if it hurts. I said I'd never had a complaint.\"",
+		"\"Bowels to the falcon. He'll complain. They all complain.\"",
+		"\"The king's order came today. Seven chambers. I asked who the seventh is for, and was told to leave it " +
+		"open.\"";
+	setarray .Offer$, "Mind the step. There isn't one, that's the trouble with it. Halim. I was a priest of the sun, " +
+			"right up until I asked where the king's ^0000FFbody^000000 went. Eleven years of singing, and that was " +
+			"the one question you weren't supposed to ask.",
+		"Stomach, jackal. That's one. There are three more jars, and nobody ever told me what goes in them. The " +
+			"Embalmer wrote everything down, though. He was that sort.",
+		"So now we know as much as he does. Every door has somebody carved over it, and a line about them. Work out " +
+			"what they'd have ^0000FFmissed the most^000000, and give the door the jar that keeps it.",
+		"There's one person left who'd know who the seventh was for, and he's still at work. One of each jar on his " +
+			"altar, and he'll come to see who's touching his things.";
+	setarray .More$, "I think the answer's in here. There are seven chambers along the top of the crypt, all sealed, " +
+			"and every lock wants a jar. The ones they put the insides in. ^0000FFThe right one.^000000",
+		"His acolytes carry his ledger around in pieces. I don't think they can read it. I'd like to.",
+		"There are six left, and I'd like to know who's behind every one of them. One of them might be a king.",
+		"Then I want you to put him down, and I want you to ^0000FFlisten^000000. People say things at the end.";
+	setarray .Hint$, "Take this. ^0000FFThe jackal keeps the stomach^000000, every novice knows that. Try it on the " +
+			"^0000FFfirst door^000000, at the west end of the top corridor, and read me what's on the tablet inside.",
+		"^0000FFSix pages^000000 of his ledger. The acolytes have them, in the embalming rooms in the " +
+			"^0000FFsouthwest^000000.",
+		"The doors you haven't been behind are marked on your map. A wrong jar is a broken jar, and something comes " +
+			"out of the wall to complain. The ^0000FFshackled servants in the east^000000 carry more jars, and I'll " +
+			"give you one for two of another kind.",
+		"The ^0000FFaltar^000000 is north of the great hall. Somebody in armor comes first, and fire won't bother " +
+			"him. Then the Embalmer.";
+	setarray .Done$, "A brewer! They gave a brewer his own chamber, with a lock. That's more than I'd have gotten. " +
+			"So the locks work, and they work the way I thought.",
+		"Lungs, liver, bowels. And look what he says about the cook! I'm very glad I'll never be one of his customers.",
+		"Empty? No name, no bones, no dust? Then it was ready for somebody, and they never put him in it. I don't " +
+			"like that at all.";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 33 && (checkquest(92026) == -1 || checkquest(92026) == 2 && " +
+		"checkquest(92027) == -1 || checkquest(92027) == 2 && checkquest(92028) == -1 || checkquest(92028) == 2 && " +
+		"checkquest(92029) == -1)";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 33 && checkquest(92031) == -1";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(92002) == -1 && Power >= 700";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(92026) == 1 && A2CryptRead & 1 || checkquest(92027) == 1 && " +
+		"A2Pages == 6 || checkquest(92028) == 1 && A2CryptRead == 127 || checkquest(92029, HUNTING) == 2 && " +
+		"checkquest(92029) == 1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(92031) == 1 && A2Burned == 20 && A2Unwrapped == 3";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(92002) == 1 && A2Lamps == 15";
+	end;
+}
+
+-	script	CryptBrazier	-1,{
+	.@bit = atoi(strnpcinfo(2));
+	if (checkquest(92002) != 1) {
+		mes "A great iron brazier, cold and full of old ash.";
+		close;
+	}
+	if (A2Lamps != 15 && A2Lamps && gettimetick(2) > A2LampsEnd) {
+		A2Lamps = 0;
+		questinfo_refresh;
+		mes "The braziers you lit have burned out. You'll have to start again.";
+		next;
+	}
+	if (A2Lamps & 1 << .@bit) {
+		mes "The brazier burns bright.";
+		close;
+	}
+	mes "A great iron brazier, cold and full of old ash.";
+	next;
+	if (select("Light it:Leave it") == 2)
+		close;
+	if (!A2Lamps)
+		A2LampsEnd = gettimetick(2) + .Time;
+	A2Lamps |= 1 << .@bit;
+	questinfo_refresh;
+	close2;
+	.@lit = callfunc("F_BitCount", A2Lamps);
+	if (.@lit == 4) {
+		dispbottom "All four braziers burn. Return to Brother Halim.";
+	} else {
+		.@left = (A2LampsEnd - gettimetick(2) + 59) / 60;
+		dispbottom "Braziers lit: " + .@lit + " of 4, with " + .@left + " minute" + (.@left == 1 ? "" : "s") +
+			" left.";
+		dispbottom "Still unlit: " + callfunc("F_PiecesLeft", 92002) + ".";
+	}
+	getmapxy(.@map$, .@x, .@y, BL_NPC);
+	areamonster .@map$, .@x - 3, .@y - 3, .@x + 3, .@y + 3, "--ja--", 31074, 3;	// Crypt Mummy
+	end;
+
+OnInit:
+	// A mark over each brazier still to light, and over all of them once the lit ones burn out (the template
+	// itself has no place on a map).
+	if (strnpcinfo(2) != "")
+		questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(92002) == 1 && (!(A2Lamps & " + (1 << atoi(strnpcinfo(2)))
+			+ ") || A2Lamps != 15 && gettimetick(2) > A2LampsEnd)";
+	.Time = 900;
+	end;
+}
+
+// They stand among the dead on purpose: lighting them is meant to be a race.
+a2_crypt,40,61,4	duplicate(CryptBrazier)	Crypt Brazier#0	4_ENERGY_RED
+a2_crypt,200,42,4	duplicate(CryptBrazier)	Crypt Brazier#1	4_ENERGY_RED
+a2_crypt,40,213,4	duplicate(CryptBrazier)	Crypt Brazier#2	4_ENERGY_RED
+a2_crypt,200,213,4	duplicate(CryptBrazier)	Crypt Brazier#3	4_ENERGY_RED
+
+//===== Lost Memories ========================================
+// Sefu's quest (92030): five of his things, in five of the sealed chambers (A2Sefu has a bit for each). The one in the
+// fourth chamber, how he died, can only be understood once the other four are found.
+a2_crypt,149,165,4	script	Sefu#ec	4_GHOST_STAND,{
+	mes "[Sefu]";
+	switch (checkquest(92030)) {
+	case -1:
+		mes "Were you calling me? Somebody was. It's Sefu, I think. I had a broom.";
+		mes "There were ^0000FFfive things^000000 I always had with me, and I can't remember a single one. I think " +
+			"they're behind the doors at the top. I can't go in. I don't know why I can't go in.";
+		mes "^777777(" + callfunc("F_PowerLine", 35, 40) + ")^000000";
+		next;
+		if (select("I'll look for them:Not now") == 2)
+			close;
+		setquest 92030;
+		questinfo_refresh;
+		mes "[Sefu]";
+		mes "Thank you. If you see somebody in there, tell them I'm sorry. I don't know what for.";
+		close;
+	case 1:
+		if (A2Sefu != 31) {
+			.@n = callfunc("F_BitCount", A2Sefu);
+			mes .@n ? "That's mine! That's... " + .@n + " of the five. It's coming back. I ran everywhere. Did I run " +
+				"everywhere?" : "They'll be behind the doors at the top. Five things. I'd know them if I saw them.";
+			close;
+		}
+		if (!callfunc("F_QuestRoom")) {
+			mes "I want to give you something, and you've got no hands left. Come back?";
+			close;
+		}
+		mes "The bolt. I shot it myself. I remember.";
+		mes "They were going to put somebody in the ^0000FFseventh^000000, and wake him up again when they were " +
+			"ready. They needed all of them, all in their places. So I got into the fourth, and I shut the door.";
+		next;
+		mes "[Sefu]";
+		mes "I thought somebody would knock.";
+		mes "^777777He looks at his hands. He's a little easier to see through than he was.^000000";
+		mes "It worked, though. Didn't it? They never put him in. You can have this. My mother gave it to me, and " +
+			"it's supposed to keep you ^0000FFsafe^000000. It's a bit late for me.";
+		callfunc "F_SideDone", 92030, "#LocksLegacy", 4, 100, "Lost Memories";
+		getitem 60616, 1;	// Sefu's Scarab Amulet
+		getexp 22000, 17000;
+		questinfo_refresh;
+		close;
+	}
+	mes "I've remembered where I left the broom. I think I'll sweep up a bit before I go.";
+	close;
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 33 && checkquest(92030) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(92030) == 1 && A2Sefu == 31";
+	end;
+}
+
+-	script	SefuThing	-1,{
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	if (checkquest(92030) != 1 || A2Sefu & 1 << .@k) {
+		dispbottom .Plain$[.@k], 0xE8D9A0;
+		end;
+	}
+	if (!(A2Locks & 1 << .Chamber[.@k])) {
+		dispbottom "You didn't come in by the door, so it doesn't count.", 0xE8D9A0;
+		end;
+	}
+	if (.@k == 4 && A2Sefu != 15) {
+		dispbottom "The bolt of the door, shot from the inside. It means nothing to you yet. Find his other things " +
+			"first.", 0xE8D9A0;
+		end;
+	}
+	A2Sefu |= 1 << .@k;
+	specialeffect2 EF_POTION_CON;
+	dispbottom .Memory$[.@k] + " (" + callfunc("F_BitCount", A2Sefu) + " of 5)", 0xE8D9A0;
+	questinfo_refresh;
+	end;
+
+OnInit:
+	setarray .Chamber, 0, 1, 2, 4, 3;
+	setarray .Plain$, "One small sandal, worn through at the toe.", "A reed whistle, chewed at one end.",
+		"Half a honey cake. It's as hard as the wall.", "A little bronze hook, with a name scratched on it.",
+		"A door bolt, shot from the inside.";
+	setarray .Memory$, "One small sandal, worn through at the toe. He ran everywhere. In a crypt, nobody minds the " +
+		"noise.",
+		"A reed whistle. He played it under the table while the acolytes sang. He was very bad at it.",
+		"Half a honey cake. His mother sent one every month, to \"my son the priest.\" He never told her he swept " +
+		"the floor.",
+		"A little bronze hook. The first time they let him hold it, the man on the table opened his eyes. Nobody " +
+			"else said they'd seen.",
+		"The bolt of the fourth door. He heard who the seventh was for, and he shut himself in here so there'd be " +
+			"one they couldn't use.";
+	if (strnpcinfo(2) != "") {
+		.@k = atoi(charat(strnpcinfo(2), 2));
+		questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(92030) == 1 && !(A2Sefu & " + (1 << .@k) + ")" +
+			(.@k == 4 ? " && A2Sefu == 15" : "");
+	}
+	end;
+}
+a2_crypt,15,225,4	duplicate(SefuThing)	Small Sandal#et0	4_WOODBOX
+a2_crypt,51,225,4	duplicate(SefuThing)	Reed Whistle#et1	4_WOODBOX
+a2_crypt,87,225,4	duplicate(SefuThing)	Honey Cake#et2	4_WOODBOX
+a2_crypt,159,225,4	duplicate(SefuThing)	Bronze Hook#et3	4_WOODBOX
+a2_crypt,123,225,4	duplicate(SefuThing)	Door Bolt#et4	4_WOODBOX

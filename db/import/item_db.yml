@@ -3315,6 +3315,92 @@ Body:
     Weight: 5
     Flags:
       BuyingStore: true
+  # The Embalmer's Crypt (#222, npc/custom/embalmers_crypt.txt).
+  - Id: 60609
+    AegisName: Jackal_Jar
+    Name: Jackal Jar
+    Type: Etc
+    Buy: 200
+    Weight: 20
+    Flags:
+      BuyingStore: true
+  - Id: 60610
+    AegisName: Falcon_Jar
+    Name: Falcon Jar
+    Type: Etc
+    Buy: 200
+    Weight: 20
+    Flags:
+      BuyingStore: true
+  - Id: 60611
+    AegisName: Baboon_Jar
+    Name: Baboon Jar
+    Type: Etc
+    Buy: 200
+    Weight: 20
+    Flags:
+      BuyingStore: true
+  - Id: 60612
+    AegisName: Human_Jar
+    Name: Human Jar
+    Type: Etc
+    Buy: 200
+    Weight: 20
+    Flags:
+      BuyingStore: true
+  - Id: 60613
+    AegisName: Broken_Collar
+    Name: Broken Collar
+    Type: Etc
+    Buy: 3000
+    Weight: 30
+    Flags:
+      BuyingStore: true
+  - Id: 60614
+    AegisName: Khopesh_Shard
+    Name: Khopesh Shard
+    Type: Etc
+    Buy: 3000
+    Weight: 30
+    Flags:
+      BuyingStore: true
+  - Id: 60615
+    AegisName: Bent_Embalming_Hook
+    Name: Bent Embalming Hook
+    Type: Etc
+    Buy: 6000
+    Weight: 20
+    Flags:
+      BuyingStore: true
+  - Id: 60616
+    AegisName: Sefus_Scarab_Amulet
+    Name: "Sefu's Scarab Amulet"
+    Type: Armor
+    Buy: 4000
+    Sell: 50
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    Script: |
+      bonus bVit,1;
+      bonus bMdef,2;
+      bonus2 bSubEle,Ele_Holy,5;
+      bonus2 bSubEle,Ele_Dark,5;
+  - Id: 60617
+    AegisName: Sun_Priests_Censer
+    Name: "Sun Priest's Censer"
+    Type: Armor
+    Buy: 4000
+    Sell: 50
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    Script: |
+      bonus bInt,1;
+      bonus bDex,1;
+      bonus3 bAutoSpell,"MG_FIREBOLT",3,30;
   - Id: 60535
     AegisName: Grief_Knot
     Name: Grief Knot

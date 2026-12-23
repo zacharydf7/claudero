@@ -87,18 +87,38 @@ function	script	F_BossRise	{
 	return;
 }
 
+// F_EliteName <monster>, <word>: puts an area's word for its elites before the monster's name ("Sunscorched Crawler").
+// Returns false when it's there already. A monster keeps its GID when it respawns, but not this name, so one without it
+// is new.
+function	script	F_EliteName	{
+	.@word$ = getarg(1) + " ";
+	if (strpos(getunitname(getarg(0)), .@word$) == 0)
+		return false;
+	getunitdata getarg(0), .@mob;
+	.@name$ = getmonsterinfo(.@mob[UMOB_MOBID], MOB_NAME);
+	// Names stop at 23 characters, so a long one keeps only its last word.
+	if (getstrlen(.@word$ + .@name$) > 23) {
+		explode(.@part$, .@name$, " ");
+		.@name$ = .@part$[getarraysize(.@part$) - 1];
+	}
+	setunitname getarg(0), .@word$ + .@name$;
+	return true;
+}
+
 // F_BroodCall <boss>, <map>, <monster>, <count>{, <target>}: the boss calls <count> monsters to its side, after its
-// target or the one given.
+// target or the one given, if there is one.
 function	script	F_BroodCall	{
 	getunitdata getarg(0), .@boss;
 	.@x = .@boss[UMOB_X];
 	.@y = .@boss[UMOB_Y];
 	areamonster getarg(1), .@x - 3, .@y - 3, .@x + 3, .@y + 3, "--ja--", getarg(2), getarg(3);
 	.@n = getarraysize($@BroodGid);
+	.@after = getarg(4, .@boss[UMOB_TARGETID]);
 	for (.@i = 0; .@i < getarg(3); .@i++) {
 		$@BroodGid[.@n + .@i] = $@mobid[.@i];
 		$@BroodBoss[.@n + .@i] = getarg(0);
-		unitattack $@mobid[.@i], getarg(4, .@boss[UMOB_TARGETID]);
+		if (.@after)
+			unitattack $@mobid[.@i], .@after;
 	}
 	return;
 }

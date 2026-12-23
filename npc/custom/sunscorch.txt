@@ -841,12 +841,10 @@ S_Menu:
 		close;
 	case 2:
 		// Three Shimmer Draughts or three Fire Breath Scrolls
-		setarray .@make, 60601, 60602;
-		setarray .@cost$, "60596 5", "60598 1";
-		.@g = callfunc("F_TradeFor", "Archivist Nasrin", .@make, .@cost$, 3);
+		.@g = callfunc("F_TradeFor", "Archivist Nasrin", .Gear, .Recipe$, 3);
 		if (.@g < 0)
 			close;
-		getitem .@make[.@g], 3;
+		getitem .Gear[.@g], 3;
 		mes "[Archivist Nasrin]";
 		mes "There. Careful, it's still warm. Everything here is.";
 		close;
@@ -961,6 +959,8 @@ S_Mirror:
 	close;
 
 OnInit:
+	setarray .Gear, 60601, 60602;	// Shimmer Draught, Fire Breath Scroll
+	setarray .Recipe$, "60596 5", "60598 1";
 	setarray .Quest, 92017, 92018, 92019, 92020, 92021;
 	setarray .Found, 3, 0, 5, 2, 4, 1;
 	setarray $@SunPlate$, "Traveler, the Sun King was never buried,", "for he would not die when he was told to.",
@@ -1437,9 +1437,7 @@ a2_fild01,352,214,4	script	Caravan Master Odile#ss	4_F_DESERT,{
 			"It'll have moved. It's a wyrm.";
 		close;
 	case 3:
-		setarray .@make, 61612;
-		setarray .@cost$, "60599 5 60595 20 60597 30";
-		if (callfunc("F_TradeFor", "Caravan Master Odile", .@make, .@cost$) < 0)
+		if (callfunc("F_TradeFor", "Caravan Master Odile", .Gear, .Recipe$) < 0)
 			close;
 		callfunc "F_GetUnique", 61612;
 		mes "[Caravan Master Odile]";
@@ -1450,6 +1448,8 @@ a2_fild01,352,214,4	script	Caravan Master Odile#ss	4_F_DESERT,{
 	close;
 
 OnInit:
+	setarray .Gear, 61612;	// Wyrmtooth Spear
+	setarray .Recipe$, "60599 5 60595 20 60597 30";
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 33 && (checkquest(92024) == -1 || checkquest(92024) == 2 && " +
 		"A2WyrmDay != gettime(DT_YYYYMMDD))";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(92024) == 1 && checkquest(92024, HUNTING) == 2";

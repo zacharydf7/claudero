@@ -253,9 +253,8 @@
 31091,Sky Wolf@NPC_COMBOATTACK,attack,171,2,500,500,5000,no,target,always,0,,,,,,,
 
 // Act 2's bosses (db/import/mob_db.yml). None teleports, and each calls its followers once at spawn and once more at
-// half HP, except the Sun King, who keeps calling Mummies while he has one or none.
-31003,Embalmer@NPC_SUMMONSLAVE,idle,196,3,10000,0,0,no,self,onspawn,0,31074,,,,,,
-31003,Embalmer@NPC_SUMMONSLAVE,anytarget,196,2,10000,1000,600000,no,self,myhpltmaxrate,50,31074,,,,,6,
+// half HP, except the Sun King, who keeps calling Mummies while he has one or none, and the Embalmer, whose help comes
+// from npc/custom/embalmers_crypt.txt.
 31003,Embalmer@NPC_UNDEADATTACK,attack,347,2,500,500,5000,no,target,always,0,,,,,,,
 31003,Embalmer@NPC_CURSEATTACK,attack,181,2,500,0,5000,no,target,always,0,,,,,,9,
 31004,Hive Mother@NPC_SUMMONSLAVE,idle,196,3,10000,0,0,no,self,onspawn,0,31201,,,,,,
@@ -290,6 +289,8 @@
 31075,Bound Servant@NPC_PROVOCATION,chase,194,1,200,0,5000,yes,target,always,0,,,,,,19,
 31076,Crypt Ghoul@NPC_POISON,attack,176,3,500,800,5000,no,target,always,0,,,,,,,
 31076,Crypt Ghoul@NPC_POISON,angry,176,3,500,800,5000,no,target,always,0,,,,,,,
+31076,Crypt Ghoul@NPC_GUIDEDATTACK,attack,172,1,5000,0,5000,no,target,always,0,,,,,,,
+31076,Crypt Ghoul@NPC_GUIDEDATTACK,angry,172,1,5000,0,5000,no,target,always,0,,,,,,,
 31078,Royal Mummy@AL_TELEPORT,idle,26,1,10000,0,0,yes,self,rudeattacked,,,,,,,,
 31078,Royal Mummy@NPC_UNDEADATTACK,attack,347,1,500,500,5000,no,target,always,0,,,,,,,
 31078,Royal Mummy@NPC_DARKBREATH,attack,202,3,500,800,5000,no,target,always,0,,,,,,7,
@@ -616,8 +617,6 @@
 31184,Embalmer's Acolyte@NPC_CURSEATTACK,attack,181,1,500,0,5000,yes,target,always,0,,,,,,,
 31184,Embalmer's Acolyte@NPC_DARKNESSATTACK,attack,190,1,1000,0,5000,yes,target,always,0,,,,,,,
 31184,Embalmer's Acolyte@NPC_CURSEATTACK,angry,181,1,500,0,5000,yes,target,always,0,,,,,,,
-31184,Embalmer's Acolyte@NPC_GUIDEDATTACK,attack,172,1,5000,0,5000,no,target,always,0,,,,,,,
-31184,Embalmer's Acolyte@NPC_GUIDEDATTACK,angry,172,1,5000,0,5000,no,target,always,0,,,,,,,
 31185,Jackal Warden@NPC_COMBOATTACK,attack,171,1,500,0,5000,yes,target,always,0,,,,,,,
 31185,Jackal Warden@NPC_DARKNESSATTACK,attack,190,1,1000,0,5000,yes,target,always,0,,,,,,,
 31186,Asp Matron@NPC_POISON,attack,176,3,1000,0,5000,yes,target,always,0,,,,,,,
@@ -625,10 +624,9 @@
 31187,Sun Priest@MG_FIREBOLT,attack,19,3,1000,0,5000,yes,target,always,0,,,,,,,
 31187,Sun Priest@MG_FIREBOLT,chase,19,3,500,0,5000,yes,target,always,0,,,,,,,
 31187,Sun Priest@NPC_FIREATTACK,attack,186,1,1000,0,5000,yes,target,always,0,,,,,,,
-// The Embalmer's Crypt's rare monsters (npc/custom/act2.txt).
+// The Embalmer's Crypt's rare monsters (npc/custom/embalmers_crypt.txt).
 31188,Jackal Lord@NPC_DARKNESSATTACK,attack,190,2,1000,0,5000,yes,target,always,0,,,,,,,
 31188,Jackal Lord@NPC_DARKNESSATTACK,angry,190,2,1000,0,5000,yes,target,always,0,,,,,,,
-31188,Jackal Lord@NPC_SUMMONSLAVE,anytarget,196,3,10000,1000,600000,no,self,myhpltmaxrate,50,31185,,,,,,
 31189,Tomb Guardian@SM_BASH,attack,5,5,1000,0,5000,yes,target,always,0,,,,,,,
 31189,Tomb Guardian@SM_BASH,angry,5,5,1000,0,5000,yes,target,always,0,,,,,,,
 31189,Tomb Guardian@SM_MAGNUM,attack,7,5,1000,0,5000,yes,self,always,0,,,,,,,

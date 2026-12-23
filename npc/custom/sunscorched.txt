@@ -89,18 +89,8 @@ S_Find:
 			continue;
 		setd ".Elite" + .@m + "[" + .@found + "]", .@gids[.@i];
 		.@found++;
-		// A monster keeps its GID when it respawns, but not this name, so one without it is new.
-		if (strpos(getunitname(.@gids[.@i]), "Sunscorched ") == 0)
-			continue;
-		setd ".Cell" + .@gids[.@i], 0;
-		// Names stop at 23 characters, so a long one keeps only its last word.
-		.@name$ = getmonsterinfo(.@mob[UMOB_MOBID], MOB_NAME);
-		if (getstrlen(.@name$) > 11) {
-			deletearray .@word$;
-			explode(.@word$, .@name$, " ");
-			.@name$ = .@word$[getarraysize(.@word$) - 1];
-		}
-		setunitname .@gids[.@i], "Sunscorched " + .@name$;
+		if (callfunc("F_EliteName", .@gids[.@i], "Sunscorched"))
+			setd ".Cell" + .@gids[.@i], 0;
 	}
 	setd ".Elites" + .@m, .@found;
 	return;

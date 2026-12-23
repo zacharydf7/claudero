@@ -392,9 +392,7 @@ a2_fild06,200,250,4	script	Tarek#ws	4_M_ORIENT01,{
 			"something much bigger came to see why it was so quiet.";
 		close;
 	case 2:
-		setarray .@make, 61613, 60022;	// Spireleap Boots, Bronze Key
-		setarray .@cost$, "60608 5 60077 25 60076 15", "60608 1";	// Roost Feather, Whirlwind Grit, Glass Barb
-		.@g = callfunc("F_TradeFor", "Tarek", .@make, .@cost$);
+		.@g = callfunc("F_TradeFor", "Tarek", .Gear, .Recipe$);
 		if (.@g < 0)
 			close;
 		mes "[Tarek]";
@@ -418,6 +416,8 @@ S_Lines:
 	return;
 
 OnInit:
+	setarray .Gear, 61613, 60022;	// Spireleap Boots, Bronze Key
+	setarray .Recipe$, "60608 5 60077 25 60076 15", "60608 1";	// Roost Feather, Whirlwind Grit, Glass Barb
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 33 && checkquest(92025) == -1";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(92025) == 1 && A2Nests == 15";
 	end;

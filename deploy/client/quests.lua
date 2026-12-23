@@ -962,7 +962,7 @@ QuestInfoList[92001] = {
 QuestInfoList[92002] = {
 	Title = "Light the Crypt",
 	Description = {
-		"The Embalmer's dead shun the light. Light all four old braziers in the Embalmer's Crypt within 15 minutes, then return to the Crypt Keeper."
+		"The Embalmer's dead shun the light. Light all four old braziers in the Embalmer's Crypt within 15 minutes, then return to Brother Halim."
 	},
 	Summary = "Embalmer's Crypt"
 }
@@ -1130,6 +1130,56 @@ QuestInfoList[92025] = {
 		"Tarek, a caravan scout on the Whistling Spires, is drawing a map of them and is missing four old nests. All he has is a line about each: 'Where the wind runs west, and turns back.' 'At the end of the long road northeast, where there's nothing left but the view.' 'In the crook of the eastern rocks, a little south of that road.' 'Follow the sunrise from the lowest roost, and climb until the ground runs out.' Find all four, then go back to him, south of the way in from the flats."
 	},
 	Summary = "Whistling Spires"
+}
+-- The Embalmer's Crypt (npc/custom/embalmers_crypt.txt)
+QuestInfoList[92026] = {
+	Title = "The Seven Locks: The Brewer",
+	Description = {
+		"Brother Halim, at the way into the crypt, was a priest of the sun until he asked where the king's body went. Seven chambers along the top of the crypt are sealed, and each lock wants the right canopic jar. The jackal keeps the stomach. Try the Jackal Jar he gave you on the first door, at the west end of the top corridor, and tell him what the tablet inside says."
+	},
+	Summary = "Embalmer's Crypt"
+}
+QuestInfoList[92027] = {
+	Title = "The Seven Locks: Loose Pages",
+	Description = {
+		"The Embalmer wrote down which jar keeps what. Find six pages of his ledger. His acolytes carry them, in the embalming rooms in the southwest of the crypt. Then go back to Brother Halim."
+	},
+	Summary = "Embalmer's Crypt"
+}
+QuestInfoList[92028] = {
+	Title = "The Seven Locks: Seven Doors",
+	Description = {
+		"Open the other sealed doors, read every tablet, and go back to Brother Halim. Each door has somebody carved over it. Work out what they'd have missed the most, and give the door the jar that keeps it. A wrong jar breaks. Bound Servants in the east carry jars, and Halim swaps two of one for one of another.",
+		"- \"A brewer. He tasted every cask himself.\"",
+		"- \"A flute player. She played until nothing was left to play with.\"",
+		"- \"A cook. He never sent out a dish he hadn't finished first.\"",
+		"- \"A cupbearer. He drank what the king would not.\"",
+		"- \"A pearl diver. He stayed under longer than any man.\"",
+		"- \"A miser. When the robbers came, he swallowed his rings.\"",
+		"- \"A general. They said his courage sat below his ribs.\""
+	},
+	Summary = "Embalmer's Crypt"
+}
+QuestInfoList[92029] = {
+	Title = "The Seven Locks: For Return",
+	Description = {
+		"Put one of each canopic jar on the altar north of the great hall. The Tomb Guardian comes first, and Fire does nothing to him. Then comes the Embalmer. Defeat him, and tell Brother Halim the last thing he says."
+	},
+	Summary = "Embalmer's Crypt"
+}
+QuestInfoList[92030] = {
+	Title = "Lost Memories",
+	Description = {
+		"Sefu, a ghost northeast of the altar, can't remember who he was. Five of his things are behind five of the sealed doors in the north. Find them all, then go back to him. The one behind the fourth door only makes sense once you have the others."
+	},
+	Summary = "Embalmer's Crypt"
+}
+QuestInfoList[92031] = {
+	Title = "Oil and Fire",
+	Description = {
+		"Brother Halim says the dead only stay down if they burn. Finish 20 Crypt Mummies with a Fire attack, and 3 Embalmed elites with Fire or Holy. Only the last blow counts. Halim sells Flame Converters."
+	},
+	Summary = "Embalmer's Crypt"
 }
 
 -- Act 3's side quests (npc/custom/act3_side.txt)
@@ -1569,7 +1619,7 @@ QuestInfoList[95029] = {
 QuestInfoList[90101] = {
 	Title = "The Embalmer",
 	Description = {
-		"Something in the crypt below Sunscorch Flats keeps wrapping the dead and sending them out. Find the Embalmer at the far end of the crypt and defeat it, then return to the Sheriff of Dunewatch."
+		"Something in the crypt below Sunscorch Flats keeps wrapping the dead and sending them out. Put one of each canopic jar on the altar north of the great hall. The Tomb Guardian comes first, and then the Embalmer. The Sheriff of Dunewatch gives you the first four jars. Defeat the Embalmer, then go back to the Sheriff."
 	},
 	Summary = "Embalmer's Crypt"
 }
@@ -2435,4 +2485,18 @@ QuestInfoList[97026] = {
 		"- \"for he would not die when he was told to.\""
 	},
 	Summary = "Sunscorch Flats"
+}
+QuestInfoList[97027] = {
+	Title = "The Seven Locks: The Ledger",
+	Description = {
+		"What Brother Halim says: \"The jackal keeps the stomach.\"",
+		"The Embalmer's ledger, six pages of it:",
+		"- \"Lungs to the baboon. He's the only one of the four who'd know what to do with them.\"",
+		"- \"The cook came in heavier than anybody I've ever had on the table. I've made a note for his replacement.\"",
+		"- \"Liver to the human. It's the one part of them that ever did any work.\"",
+		"- \"The flute player's sister asked me if it hurts. I said I'd never had a complaint.\"",
+		"- \"Bowels to the falcon. He'll complain. They all complain.\"",
+		"- \"The king's order came today. Seven chambers. I asked who the seventh is for, and was told to leave it open.\""
+	},
+	Summary = "Embalmer's Crypt"
 }

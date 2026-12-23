@@ -1176,11 +1176,10 @@ to the next, so a new player always knows where to go and never has to look up a
   act feels new. The Sheriff's quests send players after the act's four bosses, each with a unique of its own: the
   Embalmer for a skill point, the Hive Mother for a unique, Old Sawtooth for a set item, and the Sun King.
 - Act 2's side quests (npc/custom/act2_side.txt) follow Act 1's, harder and better paid: grit and hair for the Well
-  Digger (potions and wings), four crypt braziers to light within a quarter hour (Shard Dust and shards), hides for the
-  Tanner (gear with bonuses), a tomb robber tracked from tomb to tomb (better gear), a daily bounty on five Act 2
+  Digger (potions and wings), hides for the Tanner (gear with bonuses), a tomb robber tracked from tomb to tomb (better gear), a daily bounty on five Act 2
   elites from Dunewatch's own Bounty Board, three waves and the Oasis Lurker at the Mirage Oasis (Turmoil and Radiant
   Shards), four survey cairns across the fields (zeny and a Socket Shard) and the Sun King's chronicle tablets, which
-  lead to his sealed vault (a unique, once per account). The Well Digger, Crypt Keeper, Tanner, Cartographer and Tomb
+  lead to his sealed vault (a unique, once per account). The Well Digger, Tanner, Cartographer and Tomb
   Warden stand by their maps' waypoints.
 - Act 2's own coin is the Sun Coin (#217, npc/custom/mirage_oasis.txt): Sunscorched elites pay it on the six maps the Sun
   King's fire still reaches (sunscorched.txt), and so does the Mirage Oasis's bounty board, three jobs a day picked by
@@ -1225,18 +1224,31 @@ to the next, so a new player always knows where to go and never has to look up a
   Feathers go into the Spireleap Boots, which it also drops, and the Glass Scorpions drop the Glass Stinger. The Glass
   Scorpion and Carrion Bat cards are the map's chase cards. The Desert Walker set takes the Dune Crawler and Sunscale
   Lizard cards from the flats and the Dust Devil card from here.
-- The Embalmer's Crypt (levels 35 to 40) has seven monsters of its own, each with a card: Embalmer's Acolytes and
-  Bound Servants that curse, Jackal Wardens that come to each other's aid, Crypt Mummies that strike twice, Asp
-  Matrons and Crypt Ghouls that poison, and Sun Priests that cast Fire Bolt. The Jackal Warden and Asp Matron cards
-  are the crypt's chase cards, and the Embalmer's Acolyte, Sun Priest and Bound Servant cards make the Rites of the
-  Embalmer set, for casters. The crypt's monsters also drop Sunstone Chips, Embalming Resin and Binding Cords, which
-  Arrow Crafting turns into Silver Arrows, Arrows of Shadow and Cursed Arrows. Two rare monsters respawn slowly: the
-  Jackal Lord every 10 minutes and the Tomb Guardian every 15. The Jackal Lord calls Jackal Wardens at
-  half HP, and the Tomb Guardian bashes and swings Magnum Break. Each has a card of its own, and so does the Embalmer,
-  the crypt's boss. Besides the Embalmer's Wrappings, seven more uniques drop only in the crypt: the Myrrh-Soaked
-  Biretta from the Embalmer's Acolytes, the Jackal-Hide Boots from the Jackal Wardens, the Coiled Asp Necklace from the
-  Asp Matrons, the Sun Priest's Wand from the Sun Priests, the Jackal Lord's Morning Star from the Jackal Lord, the
-  Guardian's Falchion from the Tomb Guardian and the Gravecloth Coat from the Crypt Ghouls.
+- The Embalmer's Crypt (levels 35 to 40, #222, npc/custom/embalmers_crypt.txt) is a workshop of the dead that players
+  open one chamber at a time. Its seven monsters each have a card and a room: 22 Embalmer's Acolytes, which curse, in
+  the embalming rooms, 18 Bound Servants, which curse too, in the east, 14 Jackal Wardens, which come to each other's
+  aid, in the great hall, 14 Crypt Ghouls, which poison, in the ossuary, 12 Sun Priests, which cast Fire Bolt, in the
+  chapel, and 10 Asp Matrons, which poison, in the sealed chambers. The 42 Crypt Mummies, which strike twice, are
+  everywhere. Seven chambers in the north are walled off (setwall) and each opens for good, per character, to the right
+  one of four canopic jars. A carving over the door is the clue, and a wrong jar breaks and has two Asp Matrons come
+  out of the wall. A chamber has a tablet and a chest, which opens free once and then for one more jar a day. Jars come
+  from Bound Servants (12%), from every Embalmed elite, one for each player who helped, and from Brother Halim, who
+  swaps two for one. An Embalmed elite's wraps crawl to the nearest ordinary monster, which then takes 40% less damage
+  and drops one more Embalming Resin, unless Fire or Holy did the killing. One of each jar on the altar starts the
+  ritual, at most every 20 minutes: the Tomb Guardian comes, and then the Embalmer, who fights in three stages that
+  nobody skips (UMOB_HPMARK). In the last he spills oil, which slows players and, once lit by a Fire hit on him or at a
+  torch, burns them and him alike. The Jackal Lord respawns in the great hall every 10 minutes and leaps at whoever is
+  farthest away. Brother Halim's The Seven Locks is four tasks: one lock learned, six pages of the Embalmer's ledger,
+  the other six doors, and the ritual. The clues stay in the quest log word for word. The seventh chamber was made for the Sun King and
+  never used. The side quests are Oil and Fire and Light the Crypt, from Halim, and Lost Memories, from Sefu, a ghost
+  who died keeping the fourth chamber's door shut. Each boss always drops a material that Halim takes for any jar or,
+  five at a time, for that boss's own unique. The Jackal Warden and Asp Matron cards are the crypt's chase cards, and
+  the Embalmer's Acolyte, Sun Priest and Bound Servant cards make the Rites of the Embalmer set, for casters. The
+  monsters also drop Sunstone Chips, Embalming Resin and Binding Cords, which Arrow Crafting turns into Silver Arrows,
+  Arrows of Shadow and Cursed Arrows. Besides the Embalmer's Wrappings, seven more uniques drop only in the crypt: the
+  Myrrh-Soaked Biretta from the Embalmer's Acolytes, the Jackal-Hide Boots from the Jackal Wardens, the Coiled Asp
+  Necklace from the Asp Matrons, the Sun Priest's Wand from the Sun Priests, the Jackal Lord's Morning Star from the
+  Jackal Lord, the Guardian's Falchion from the Tomb Guardian and the Gravecloth Coat from the Crypt Ghouls.
 - Chittering Canyon (levels 38 to 43) has seven monsters of its own, each with a card: Canyon Chitterers that come to
   each other's aid, Spine Cacti that never move but shoot needles at whoever comes near, Cliff Hornets that poison,
   Shellback Beetles that strike the ground, Canyon Striders that breathe fire,

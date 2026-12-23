@@ -2,12 +2,11 @@
 //= Optional quests around Dunewatch (act2.txt), once per character except the daily bounty, each paying a different
 //= mix of EXP, zeny, gear, shards and potions, scaled up from Act 1's (act1_side.txt). Their text is in
 //= deploy/client/quests.lua, and the Tomb Robber's kill and drop are in db/import/quest_db.yml. The Sun King's vault
-//= gives a unique once per account (F_QuestReward in acts.txt). The Well Digger, the Crypt Keeper, the Tanner, the
-//= Cartographer, the Tomb Warden and, in the Glassfall, the Glasswright and the Stormwatcher wait by the waypoints of
+//= gives a unique once per account (F_QuestReward in acts.txt). The Well Digger, the Tanner, the Cartographer,
+//= the Tomb Warden and, in the Glassfall, the Glasswright and the Stormwatcher wait by the waypoints of
 //= their maps; the Archivist and the Bounty Board are in Dunewatch.
 //=
-//= The Silted Well (Well Digger, Sunscorch Flats), Light the Crypt (Crypt Keeper, Embalmer's Crypt), The Tanner's
-//= Hides (Tanner, Chittering Canyon), The Tomb Robber (Tomb Warden, Valley of Kings), Wanted: Elites (Bounty Board,
+//= The Silted Well (Well Digger, Sunscorch Flats), The Tanner's Hides (Tanner, Chittering Canyon), The Tomb Robber (Tomb Warden, Valley of Kings), Wanted: Elites (Bounty Board,
 //= daily), Hold the Oasis (Mirage Oasis), The Surveyor's Cairns (Cartographer, Windswept Wastes and the fields around
 //= it), The Sun King's Chronicle (Archivist, Sun King's Descent), Glass From the Sky (Glasswright Nadim, Glassrain
 //= Flats), and Eye of the Storm and The Sealed Door (Stormwatcher Samira, Glasstorm Wastes)
@@ -59,109 +58,6 @@ OnInit:
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(92001) == 1 && F_Have(1056, 1) >= 20 && F_Have(1034, 1) >= 15";
 	end;
 }
-
-//===== Light the Crypt ======================================
-// Four braziers around the Embalmer's Crypt, each lit once (bits 0 to 3 of A2Lamps, the number after each brazier's
-// #). All four must burn within .Time seconds of the first (A2LampsEnd), or the lit ones go out. Lighting one wakes
-// three Crypt Mummies around it.
-
-a2_crypt,127,15,3	script	Crypt Keeper	1_M_PASTOR,{
-	mes "[Crypt Keeper]";
-	switch (checkquest(92002)) {
-	case -1:
-		mes "This crypt had four great braziers once, and while they burned, the dead stayed in their wraps. The " +
-			"Embalmer let them go cold.";
-		mes "Light them again, all four, before the first burns out. A quarter of an hour, no more. The dead won't " +
-			"like it.";
-		mes "^777777(" + callfunc("F_PowerLine", 35, 40) + ")^000000";
-		next;
-		if (select("I'll light them:Not now") == 2)
-			close;
-		setquest 92002;
-		mes "[Crypt Keeper]";
-		mes "They stand in the far corners of the crypt. Be quick once you start.";
-		close;
-	case 1:
-		if (A2Lamps != 15 && A2Lamps && gettimetick(2) > A2LampsEnd) {
-			mes "The braziers you lit have burned out. You'll have to light all four again, and be quicker.";
-			close;
-		}
-		if (A2Lamps != 15) {
-			mes "The crypt's still dark. You've lit " + callfunc("F_BitCount", A2Lamps) + " of the 4 braziers. " +
-				"Still unlit: " + callfunc("F_PiecesLeft", 92002) + ".";
-			close;
-		}
-		completequest 92002;
-		mes "I can see the glow from here. The dead will sleep easier, and so will I. Take these, from the crypt's " +
-			"old offerings.";
-		getexp 15000, 10000;
-		Zeny += 8000;
-		getitem 60006, 3;	// Shard Dust
-		getitem 60001, 2;	// Awakening Shard
-		close;
-	default:
-		mes "The braziers still burn. Thank you.";
-		close;
-	}
-
-OnInit:
-	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(92002) == -1 && Power >= 700";
-	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(92002) == 1 && A2Lamps == 15";
-	end;
-}
-
--	script	CryptBrazier	-1,{
-	.@bit = atoi(strnpcinfo(2));
-	if (checkquest(92002) != 1) {
-		mes "A great iron brazier, cold and full of old ash.";
-		close;
-	}
-	if (A2Lamps != 15 && A2Lamps && gettimetick(2) > A2LampsEnd) {
-		A2Lamps = 0;
-		questinfo_refresh;
-		mes "The braziers you lit have burned out. You'll have to start again.";
-		next;
-	}
-	if (A2Lamps & 1 << .@bit) {
-		mes "The brazier burns bright.";
-		close;
-	}
-	mes "A great iron brazier, cold and full of old ash.";
-	next;
-	if (select("Light it:Leave it") == 2)
-		close;
-	if (!A2Lamps)
-		A2LampsEnd = gettimetick(2) + .Time;
-	A2Lamps |= 1 << .@bit;
-	questinfo_refresh;	// the Crypt Keeper's marker, on the same map
-	close2;
-	.@lit = callfunc("F_BitCount", A2Lamps);
-	if (.@lit == 4) {
-		dispbottom "All four braziers burn. Return to the Crypt Keeper.";
-	} else {
-		.@left = (A2LampsEnd - gettimetick(2) + 59) / 60;
-		dispbottom "Braziers lit: " + .@lit + " of 4, with " + .@left + " minute" + (.@left == 1 ? "" : "s") +
-			" left.";
-		dispbottom "Still unlit: " + callfunc("F_PiecesLeft", 92002) + ".";
-	}
-	getmapxy(.@map$, .@x, .@y, BL_NPC);
-	areamonster .@map$, .@x - 3, .@y - 3, .@x + 3, .@y + 3, "--ja--", 31074, 3;	// Crypt Mummy
-	end;
-
-OnInit:
-	// A mark over each brazier still to light, and over all of them once the lit ones burn out (the template
-	// itself has no place on a map).
-	if (strnpcinfo(2) != "")
-		questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(92002) == 1 && (!(A2Lamps & " + (1 << atoi(strnpcinfo(2)))
-			+ ") || A2Lamps != 15 && gettimetick(2) > A2LampsEnd)";
-	.Time = 900;
-	end;
-}
-
-a2_crypt,40,61,4	duplicate(CryptBrazier)	Crypt Brazier#0	4_ENERGY_RED
-a2_crypt,200,42,4	duplicate(CryptBrazier)	Crypt Brazier#1	4_ENERGY_RED
-a2_crypt,40,213,4	duplicate(CryptBrazier)	Crypt Brazier#2	4_ENERGY_RED
-a2_crypt,200,213,4	duplicate(CryptBrazier)	Crypt Brazier#3	4_ENERGY_RED
 
 //===== The Tanner's Hides ===================================
 
