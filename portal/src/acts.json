@@ -7757,6 +7757,57 @@
      "targets": [],
      "items": [],
      "counters": []
+    },
+    {
+     "id": 95027,
+     "title": "Nobody's Hammer: What She Was Told",
+     "kind": "side",
+     "daily": false,
+     "giver": "Smith",
+     "place": "The Forge's Heart",
+     "area": "The Forge's Heart",
+     "description": "The one with the hammer is in the west chamber of the Forge's Heart, down the pit in the Restless Hall. She thinks the Allfather gave her orders, and you know that they were Memory's. Tell her, or don't: you can't change it later. Then keep what the Heart brings away from her for nine strokes, 20 seconds each, and talk to her again. If one gets within 2 cells of her, she starts that stroke again.",
+     "targets": [],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 95028,
+     "title": "Nobody's Hammer: The Last Order",
+     "kind": "side",
+     "daily": false,
+     "giver": "Smith",
+     "place": "The Forge's Heart",
+     "area": "The Forge's Heart",
+     "description": "The forge made a king for a war nobody's coming to. Beat the Last Order in the northwest of the Forge's Heart, in the upper chamber, then talk to the one with the hammer in the west chamber. The king's own anvil glows every 12 seconds. Strike it while it glows, and the stroke goes right through him. He's back about an hour after he falls.",
+     "targets": [
+      {
+       "count": 1,
+       "mob": 31674
+      }
+     ],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 95029,
+     "title": "Cold Footprints",
+     "kind": "side",
+     "daily": false,
+     "giver": "Egil",
+     "place": "The Forge's Heart",
+     "area": "The Forge's Heart",
+     "description": "Orm left the Restless Hall without waiting for the hammer. He leaves cold ground where he's stood, and you only see the next patch once you've found the last. Start north of the way into the Forge's Heart, past the anvil, where the cave turns east. Each patch tells you where the next one is, and your quest log keeps the latest clue. When you find Orm, talk to him.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A5Cold",
+       "count": 2,
+       "label": "cold",
+       "bits": true
+      }
+     ]
     }
    ],
    "respawns": [
@@ -8118,6 +8169,16 @@
      "minutes": [
       30,
       30
+     ]
+    },
+    {
+     "map": "a5_heart",
+     "place": "The Forge's Heart",
+     "mob": 31674,
+     "amount": 1,
+     "minutes": [
+      60,
+      60
      ]
     }
    ]

@@ -1,7 +1,7 @@
 # The Forge's Heart
 
 A year after the Valkyrie Queen fell, somebody is hammering under the old Einherjar Forge. This is Act 5's third part,
-for third classes from level 185. Two of its maps are open so far, and one more is on the way.
+for third classes from level 185, in three maps.
 
 A stair has fallen open at the south end of the Einherjar Forge. It lets you in from level 185, once you've beaten the
 Valkyrie Queen. Nothing spawns where you come in, but everything down there attacks on sight.
@@ -126,10 +126,66 @@ Five of them, in the north, about every 30 minutes. They were a party once, and 
 Only one of them can fall every 14 seconds. They don't fight during the Feast, and while they fight nobody can pour the
 first cup. They pay once, when the last one falls, and everybody who landed the last hit on one of them gets a share.
 
+## The Forge's Heart
+
+Levels 195 to 200. Down the pit in the middle of the Restless Hall is the anvil that everything up there came from. It's
+as big as a house, it hangs over the lava, and it's still beating.
+
+The pit lets you down from level 194, once you've finished **Who Vouches for the Living**. Nothing spawns in the south
+hall, where you come in. Nothing down here runs on a clock, either: you are the clock.
+
+**Beat the Heart.** Five chambers lie in a ring: Lower, West, Upper, East and the Sink. There's a valve between each
+two, and two of the five are always shut. Your mini-map shows them, green for open and red for shut, and an anvil in
+each chamber in yellow. Strike the anvil you're at, and the two shut valves open and two open ones shut.
+
+- **What's in the next chamber comes straight at you.** One stroke brings 4 of them, two bring 8 and three bring 12, so
+  you choose how many you can take. The valves only turn over once, however many you pick. The monsters were there anyway,
+  so beating faster doesn't make more of them.
+- **Stand in the doorway.** All but one of the valves are only 2 or 3 cells wide, which makes them the best places to meet
+  a crowd.
+- **Each anvil rests for 20 seconds** after a stroke. If nobody strikes, nothing changes.
+- **You can't get locked in.** There's always another chamber open to yours, and Fly Wings still work.
+
+**It's hot.** Nearly everything here hits with fire, so fire resistance is worth more than anywhere else: Ashproof broth,
+armor bonuses, a fire-property armor or this map's cards.
+
+What the forge threw away:
+
+- **Everywhere:** Misforged Reavers, who strike twice, and Misforged Flensers, who make you bleed.
+- **The Lower and Upper chambers:** Cinder Hoops, one at a time. They breathe fire, and don't come when an anvil calls.
+- **The West and Upper chambers:** Misforged Maws. They jump at you from 6 cells away.
+- **The East chamber and the Sink:** Coalpaws. They're Earth, not Fire.
+- **By the valves:** Walking Crucibles. They're the big ones.
+
+They're all Formless but the Coalpaws, who are Brutes, so gear made against the Demi-Humans upstairs does less here.
+
+### The Last Order
+
+It's the last thing the forge was told to make: a king for a war nobody came to. It's in the northwest, in the Upper
+chamber, about every hour, and there are **two ways to beat it, which add up:**
+
+- **Hit it,** like any boss.
+- **Strike its anvil.** It glows for 4 seconds out of every 12. Click it while it glows and stand still for a second and a
+  half: the stroke takes **4% of its HP**, whoever you are, and holds it for 2 seconds. One stroke for each glow.
+
+Look out for:
+
+- **The ring.** After each glow, heat runs out from the anvil and takes 20% of your HP. Stand beside the anvil, or in the
+  one gap, which a cold light shows you while the anvil glows.
+- **The wide cut.** It warns you and draws back for 2 seconds, then cuts everybody in front of it for 40% of their HP.
+  Get behind it.
+- **Four blades** that come down on marked spots, for 30% of your HP.
+
+Each quarter of its HP takes at least 25 seconds: hits stop at 75%, 50% and 25% until that time is up. At half, the side
+you took in [Skyfall](/guide/sky) comes down the pit and holds the blades up for 20 seconds.
+
+Everybody in the chamber when it falls, dead or alive, gets **6 Heartsparks** for their account. Nobody knows what
+they're for yet, but they add up.
+
 ## Quests
 
 **Nobody's Hammer** is the Forge's Heart's story. The Skyward Seer in Skyreach starts it at level 185, once you've
-finished [An Empty Chair](/guide/sky). Four parts are in so far:
+finished [An Empty Chair](/guide/sky). It has six parts:
 
 - **A Name on the Board:** read the three order boards on the outer road, then tell Brokka where the hammering comes
   from.
@@ -139,6 +195,20 @@ finished [An Empty Chair](/guide/sky). Four parts are in so far:
 - **The Empty Bed:** on the night the hammering started, somebody in the Restless Hall got up and never lay down again.
   Aslaug knows three things about her. Look at the four empty beds, and find hers.
 - **Who Vouches for the Living:** beat the Third Bench, so the slain will let you go down the pit.
+- **What She Was Told:** she's in the west chamber, with the hammer, and she thinks the Allfather gave her orders. You know
+  better. Tell her, or don't. **You can't change it later,** and each answer earns you something permanent once the story's
+  over. Then keep monsters more than 2 cells away from her for nine strokes, 20 seconds each. Whoever helps, it counts for
+  them too.
+- **The Last Order:** beat it, either way.
+
+What your answer pays:
+
+| You | From then on |
+| --- | --- |
+| Told her it was Memory | The Heart's anvils rest 15 seconds for you, not 20 |
+| Let her think it was the Allfather | Once an hour, a blow in the Forge's Heart's three maps that would've killed you takes you back to the way in instead. Every 30 minutes if you stood with the wardens in Skyfall |
+
+Whichever it was, a crack between the West and the East chamber lets you through from then on.
 
 **Brokka's Hoist** is a side quest. Brokka needs a chain from any treasure chest in the works, a wheel from anything you
 finish at the crucible, and a hook from Piecework. When it's done, every character on your account can ride the hoist
@@ -151,10 +221,16 @@ you, with stories of their own. There's no wrong choice.
 **Six Full Cups** is Egil's, in the south hall. Carry six cups to the high table in 75 seconds. Every hit you take spills
 one, and they want at least four.
 
+**Cold Footprints** is Egil's too, by the way into the Forge's Heart. His neighbor Orm left without waiting for the hammer.
+He leaves cold ground where he's stood, and you only see the next patch once you've found the last. Nothing marks them:
+finding them is the quest. You'll have to beat the Heart to get through after him.
+
 ## What it's good for
 
 - **Forgeheart Tempering Stones** from any of its monsters, for refining past +10 and for [re-forging gear into the
   Forge's Heart](/guide/crafting).
-- **Rich spots:** every monster can drop a material for Forging in the Unlit Forge, and for Cooking in the Restless Hall.
+- **Rich spots:** every monster can drop a material for Forging in the Unlit Forge, for Cooking in the Restless Hall
+  and for Elements in the Forge's Heart.
 - **Two dishes** at Skyreach's [Camp Cook](/guide/camp), once you've finished Down the Line: Ashproof broth against Fire
-  and burning, and Hearth loaf for natural recovery. They take materials from both maps.
+  and burning, and Hearth loaf for natural recovery. They take materials from the first two maps.
+- **A hat:** the [Hatter](/guide/hatter) in Skyreach sews a Small Loud Heart, once you've finished The Last Order.

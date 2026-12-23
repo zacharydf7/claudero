@@ -57,6 +57,13 @@ class NpcLookTests(unittest.TestCase):
 
         self.assertEqual(missing, {})
 
+    def test_monster_looks_should_have_hair_and_colors_only_on_a_job_when_given_every_custom_monster(self):
+        entries = (ROOT / 'db/import/mob_avail.yml').read_text(encoding='utf-8').split('  - Mob: ')[1:]
+        self.assertGreater(len(entries), 100)
+        for entry in entries:
+            if re.search(r'^    (Sex|HairStyle|HairColor|ClothColor|Weapon):', entry, re.M):
+                self.assertRegex(entry, r'\n    Sprite: JOB_')
+
     def test_monster_pictures_should_be_ones_the_client_knows_when_given_every_custom_monster(self):
         ids = {look.removeprefix('JT_'): number for look, number in server_looks().items()}
         for path in ('db/re/mob_db.yml', 'db/import/mob_db.yml'):

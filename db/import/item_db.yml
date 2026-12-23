@@ -1502,6 +1502,15 @@ Body:
       bonus bAtkRate,3;
       bonus bMatkRate,3;
       bonus2 bSubEle,Ele_Neutral,8;
+  - Id: 15920
+    Name: Small Loud Heart
+    Weight: 100
+    Script: |
+      bonus bAllStats,2;
+      bonus bMaxHPrate,5;
+      bonus bAtkRate,3;
+      bonus bMatkRate,3;
+      bonus2 bSubRace,RC_Formless,8;
   # Bangungot Hospital's official rewards, which its relics buy (npc/custom/relics.txt, #193), scaled to its level. The
   # boots officially quicken at +12; here at +9, which a player of their level reaches.
   - Id: 2492
@@ -2477,6 +2486,31 @@ Body:
   - Id: 60586
     AegisName: Shared_Cup
     Name: Shared Cup
+    Type: Etc
+    Buy: 1000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  # The Forge's Heart's materials (#237)
+  - Id: 60583
+    AegisName: Hoop_Ash
+    Name: Hoop Ash
+    Type: Etc
+    Buy: 1000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60584
+    AegisName: Heart_Slag
+    Name: Heart Slag
+    Type: Etc
+    Buy: 1000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60587
+    AegisName: Severed_Link
+    Name: Severed Link
     Type: Etc
     Buy: 1000
     Weight: 10
@@ -6767,6 +6801,15 @@ Body:
       Costume_Head_Mid: true
     ArmorLevel: 1
     View: 1035
+  - Id: 60593
+    AegisName: C_Small_Loud_Heart_Sewn
+    Name: Costume Small Loud Heart
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Low: true
+    ArmorLevel: 1
+    View: 1261
   - Id: 60574
     AegisName: C_Smiths_Mask
     Name: Costume Smith's Mask
@@ -13604,6 +13647,101 @@ Body:
       bonus bAllStats,3;
       bonus bMaxHPrate,7;
       bonus bMaxSPrate,7;
+  - Id: 63326
+    AegisName: Misforged_Reaver_Card
+    Name: Misforged Reaver Card
+    Type: Card
+    Buy: 58800
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bBaseAtk,35;
+      bonus bDelayrate,-4;
+  - Id: 63327
+    AegisName: Misforged_Flenser_Card
+    Name: Misforged Flenser Card
+    Type: Card
+    Buy: 59200
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubEle,Ele_Fire,15;
+      bonus bFlee,10;
+      bonus2 bResEff,Eff_Bleeding,5000;
+  - Id: 63328
+    AegisName: Cinder_Hoop_Card
+    Name: Cinder Hoop Card
+    Type: Card
+    Buy: 59600
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bMagicAtkEle,Ele_Fire,12;
+      bonus bDex,4;
+  - Id: 63329
+    AegisName: Misforged_Maw_Card
+    Name: Misforged Maw Card
+    Type: Card
+    Buy: 60000
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,8;
+      bonus2 bSubEle,Ele_Fire,8;
+  - Id: 63330
+    AegisName: Coalpaw_Card
+    Name: Coalpaw Card
+    Type: Card
+    Buy: 60400
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bSpeedAddRate,4;
+      bonus bAgi,4;
+      bonus bMaxHPrate,3;
+  - Id: 63331
+    AegisName: Walking_Crucible_Card
+    Name: Walking Crucible Card
+    Type: Card
+    Buy: 60800
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bDef,15;
+      bonus2 bSubEle,Ele_Fire,12;
+      bonus2 bResEff,Eff_Burning,5000;
+  - Id: 63332
+    AegisName: The_Last_Order_Card
+    Name: The Last Order Card
+    Type: Card
+    Buy: 61200
+    Weight: 10
+    Locations:
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAtkRate,4;
+      bonus bMatkRate,4;
+      bonus bDelayrate,-5;
   - Id: 63280
     AegisName: Cloudmane_Cub_Card
     Name: Cloudmane Cub Card
@@ -97170,6 +97308,115 @@ Body:
       bonus bAllStats,4;
       bonus bMaxHPrate,8;
       bonus bMaxSPrate,8;
+  - Id: 73326
+    AegisName: Foil_Misforged_Reaver_Card
+    Name: Foil Misforged Reaver Card
+    Original: Misforged_Reaver_Card
+    Type: Card
+    Buy: 58800
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bBaseAtk,42;
+      bonus bDelayrate,-5;
+  - Id: 73327
+    AegisName: Foil_Misforged_Flenser_Card
+    Name: Foil Misforged Flenser Card
+    Original: Misforged_Flenser_Card
+    Type: Card
+    Buy: 59200
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Fire,18;
+      bonus bFlee,12;
+      bonus2 bResEff,Eff_Bleeding,6000;
+  - Id: 73328
+    AegisName: Foil_Cinder_Hoop_Card
+    Name: Foil Cinder Hoop Card
+    Original: Cinder_Hoop_Card
+    Type: Card
+    Buy: 59600
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bMagicAtkEle,Ele_Fire,14;
+      bonus bDex,5;
+  - Id: 73329
+    AegisName: Foil_Misforged_Maw_Card
+    Name: Foil Misforged Maw Card
+    Original: Misforged_Maw_Card
+    Type: Card
+    Buy: 60000
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHPrate,9;
+      bonus2 bSubEle,Ele_Fire,9;
+  - Id: 73330
+    AegisName: Foil_Coalpaw_Card
+    Name: Foil Coalpaw Card
+    Original: Coalpaw_Card
+    Type: Card
+    Buy: 60400
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bSpeedAddRate,5;
+      bonus bAgi,5;
+      bonus bMaxHPrate,4;
+  - Id: 73331
+    AegisName: Foil_Walking_Crucible_Card
+    Name: Foil Walking Crucible Card
+    Original: Walking_Crucible_Card
+    Type: Card
+    Buy: 60800
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bDef,18;
+      bonus2 bSubEle,Ele_Fire,14;
+      bonus2 bResEff,Eff_Burning,6000;
+  - Id: 73332
+    AegisName: Foil_The_Last_Order_Card
+    Name: Foil The Last Order Card
+    Original: The_Last_Order_Card
+    Type: Card
+    Buy: 61200
+    Weight: 10
+    Locations:
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAtkRate,5;
+      bonus bMatkRate,5;
+      bonus bDelayrate,-6;
   - Id: 73786
     AegisName: Foil_Withered_Willow_Card
     Name: Foil Withered Willow Card
@@ -112525,6 +112772,99 @@ Body:
       bonus bMaxHPrate,11;
       bonus bAgi,5;
       bonus bNoKnockback;
+  - Id: 83326
+    AegisName: Elite_Misforged_Reaver_Card
+    Name: Elite Misforged Reaver Card
+    Original: Misforged_Reaver_Card
+    Type: Card
+    Buy: 58800
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bBaseAtk,49;
+      bonus bDelayrate,-6;
+  - Id: 83327
+    AegisName: Elite_Misforged_Flenser_Card
+    Name: Elite Misforged Flenser Card
+    Original: Misforged_Flenser_Card
+    Type: Card
+    Buy: 59200
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Fire,21;
+      bonus bFlee,14;
+      bonus2 bResEff,Eff_Bleeding,7000;
+  - Id: 83328
+    AegisName: Elite_Cinder_Hoop_Card
+    Name: Elite Cinder Hoop Card
+    Original: Cinder_Hoop_Card
+    Type: Card
+    Buy: 59600
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bMagicAtkEle,Ele_Fire,16;
+      bonus bDex,6;
+  - Id: 83329
+    AegisName: Elite_Misforged_Maw_Card
+    Name: Elite Misforged Maw Card
+    Original: Misforged_Maw_Card
+    Type: Card
+    Buy: 60000
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,11;
+      bonus2 bSubEle,Ele_Fire,11;
+  - Id: 83330
+    AegisName: Elite_Coalpaw_Card
+    Name: Elite Coalpaw Card
+    Original: Coalpaw_Card
+    Type: Card
+    Buy: 60400
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bSpeedAddRate,6;
+      bonus bAgi,6;
+      bonus bMaxHPrate,5;
+  - Id: 83331
+    AegisName: Elite_Walking_Crucible_Card
+    Name: Elite Walking Crucible Card
+    Original: Walking_Crucible_Card
+    Type: Card
+    Buy: 60800
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDef,21;
+      bonus2 bSubEle,Ele_Fire,16;
+      bonus2 bResEff,Eff_Burning,7000;
   - Id: 83786
     AegisName: Elite_Withered_Willow_Card
     Name: Elite Withered Willow Card
@@ -116351,6 +116691,16 @@ Body:
       BuyingStore: true
     Script: |
       callfunc "F_AlbBook", 2, 62;
+  - Id: 62113
+    AegisName: Album_TheForgeSHeart
+    Name: The Forge's Heart Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 63;
   # End of card albums.
 
 

@@ -1046,6 +1046,13 @@ Skyfall, Act 5's areas for third classes (#236), has cards a step above Soulfall
 | Slain Cutthroat | The Restless Hall | Garment | Damage taken from Dark attacks -15%; FLEE +12; Resistance to Blind +50% |
 | Slain Outrider | The Restless Hall | Armor | Max HP +8%; AGI +3; Can't be knocked back |
 | The Third Bench | The Restless Hall | Headgear | All stats +3; Max HP +7%; Max SP +7% |
+| Misforged Reaver | The Forge's Heart | Weapon | ATK +35; After-cast delay -4% |
+| Misforged Flenser | The Forge's Heart | Garment | Damage taken from Fire attacks -15%; FLEE +10; Resistance to Bleeding +50% |
+| Cinder Hoop | The Forge's Heart | Accessory | Fire magic damage +12%; DEX +4 |
+| Misforged Maw | The Forge's Heart | Armor | Max HP +8%; Damage taken from Fire attacks -8% |
+| Coalpaw | The Forge's Heart | Footgear | Movement speed +4%; AGI +4; Max HP +3% |
+| Walking Crucible | The Forge's Heart | Shield | DEF +15; Damage taken from Fire attacks -12%; Resistance to Burning +50% |
+| The Last Order | The Forge's Heart | Headgear | ATK +4%; MATK +4%; After-cast delay -5% |
 
 The endgame's guardians (ENDGAME.md) drop cards of their own, a step above the act bosses' cards:
 
@@ -1119,6 +1126,7 @@ cards and the bonus.
 | Sworn | Allfather's Vault F2 | Hearsay Raven, Oathfang, Runewheel | Max HP +5%, damage against Dragon monsters +10% |
 | Assembled | The Unlit Forge | Nameless Blade, Nameless Hammer, Nameless Shield | Max HP +5%, damage against Demi-Human monsters +8%, 3% chance to stun with physical attacks |
 | Drinking Song | The Restless Hall | Slain Templar, Slain Piper, Slain Warlock | Variable cast time -8%, Max SP +8%, after-cast delay -4% |
+| Hot Metal | The Forge's Heart | Misforged Reaver, Misforged Maw, Walking Crucible | Damage taken from Fire attacks -15%; while you burn, ATK and MATK +5% |
 
 ## Next
 

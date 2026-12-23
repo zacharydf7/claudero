@@ -80,7 +80,8 @@ AREA_SCRIPTS = {1: ('greenwood.txt', 'fallowfield.txt', 'mossgate.txt', 'spore_h
                 3: ('tidefall.txt',),
                 4: ('soulfall.txt', 'pale_crypt.txt'),
                 5: ('windscar_adrift.txt', 'cloudbreak_coil.txt', 'rimeholt_asunder.txt', 'allfathers_vault.txt',
-                    'vault_orders.txt', 'unlit_forge.txt', 'restless_hall.txt')}
+                    'vault_orders.txt', 'unlit_forge.txt', 'restless_hall.txt',
+                    'forges_heart.txt')}
 
 
 def npcs(act):

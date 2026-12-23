@@ -538,6 +538,13 @@ function	script	F_StarData	{
 	$@StarChests[85] = 2;
 	setarray $@StarSpotX[680], 192, 265, 33, 35; setarray $@StarSpotY[680], 261, 48, 83, 254; $@StarSpots[170] = 4;
 	setarray $@StarSpotX[684], 266, 103, 240; setarray $@StarSpotY[684], 240, 263, 277; $@StarSpots[171] = 3;
+	$@StarMaps$[86] = "a5_heart"; $@StarNames$[86] = "The Forge's Heart";
+	$@StarRegion[86] = 12; $@StarHunt[86] = 500; $@StarTier[86] = 3;
+	$@StarMobs$[86] = " 31668 31669 31671 31672 31670 31673 ";
+	$@StarBosses$[86] = " 31674 ";
+	$@StarChests[86] = 2;
+	setarray $@StarSpotX[688], 81, 254, 51, 213; setarray $@StarSpotY[688], 258, 38, 77, 180; $@StarSpots[172] = 4;
+	setarray $@StarSpotX[692], 241, 173, 202; setarray $@StarSpotY[692], 249, 230, 112; $@StarSpots[173] = 3;
 	return;
 }
 
@@ -675,3 +682,5 @@ a5_works,114,82,0	duplicate(StarChest)	Treasure Chest#a5_works_0	1324,8,8
 a5_works,185,107,0	duplicate(StarChest)	Treasure Chest#a5_works_1	1324,8,8
 a5_beds,192,261,0	duplicate(StarChest)	Treasure Chest#a5_beds_0	1324,8,8
 a5_beds,266,240,0	duplicate(StarChest)	Treasure Chest#a5_beds_1	1324,8,8
+a5_heart,81,258,0	duplicate(StarChest)	Treasure Chest#a5_heart_0	1324,8,8
+a5_heart,241,249,0	duplicate(StarChest)	Treasure Chest#a5_heart_1	1324,8,8

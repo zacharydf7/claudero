@@ -347,6 +347,7 @@ CLONES += rift_clones(7)
 CLONES += [
     ("a5_works", "1@mcd", "The Unlit Forge", 160),
     ("a5_beds", "jor_tmple2", "The Restless Hall", 202),
+    ("a5_heart", "bl_lava", "The Forge's Heart", 106),
 ]
 
 BEGIN = "// --- Custom maps, written by deploy/maps.py ---"

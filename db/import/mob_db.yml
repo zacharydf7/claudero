@@ -24126,6 +24126,300 @@ Body:
     AegisName: HALL_CUP
     Name: Cup
     Level: 190
+  # The Forge's Heart's (forges_heart.txt), level 195 to 200: six kinds of what the forge threw away, and the Last Order.
+  - Id: 31668
+    AegisName: A5_MISFORGED_REAVER
+    Name: Misforged Reaver
+    Level: 195
+    Hp: 464000
+    BaseExp: 109400
+    JobExp: 141100
+    Attack: 4298
+    Attack2: 397
+    Defense: 233
+    MagicDefense: 121
+    Str: 192
+    Agi: 195
+    Vit: 122
+    Int: 90
+    Dex: 239
+    Luk: 90
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Formless
+    Element: Fire
+    ElementLevel: 2
+    WalkSpeed: 150
+    AttackDelay: 1150
+    AttackMotion: 700
+    ClientAttackMotion: 480
+    DamageMotion: 360
+    Ai: 13
+    Drops:
+      - Item: Heart_Slag
+        Rate: 3000
+      - Item: Misforged_Reaver_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31669
+    AegisName: A5_MISFORGED_FLENSER
+    Name: Misforged Flenser
+    Level: 196
+    Hp: 489000
+    BaseExp: 115100
+    JobExp: 148500
+    Attack: 4326
+    Attack2: 399
+    Defense: 234
+    MagicDefense: 122
+    Str: 192
+    Agi: 195
+    Vit: 122
+    Int: 90
+    Dex: 240
+    Luk: 90
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Formless
+    Element: Fire
+    ElementLevel: 2
+    WalkSpeed: 150
+    AttackDelay: 1150
+    AttackMotion: 700
+    ClientAttackMotion: 480
+    DamageMotion: 360
+    Ai: 13
+    Drops:
+      - Item: Heart_Slag
+        Rate: 3000
+      - Item: Misforged_Flenser_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31670
+    AegisName: A5_CINDER_HOOP
+    Name: Cinder Hoop
+    Level: 197
+    Hp: 382000
+    BaseExp: 97900
+    JobExp: 126300
+    Attack: 4020
+    Attack2: 1729
+    Defense: 200
+    MagicDefense: 171
+    Str: 156
+    Agi: 149
+    Vit: 110
+    Int: 198
+    Dex: 265
+    Luk: 92
+    AttackRange: 9
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Formless
+    Element: Fire
+    ElementLevel: 2
+    WalkSpeed: 170
+    AttackDelay: 1200
+    AttackMotion: 900
+    ClientAttackMotion: 480
+    DamageMotion: 420
+    Ai: 05
+    Drops:
+      - Item: Hoop_Ash
+        Rate: 3000
+      - Item: Cinder_Hoop_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31671
+    AegisName: A5_MISFORGED_MAW
+    Name: Misforged Maw
+    Level: 198
+    Hp: 480000
+    BaseExp: 120900
+    JobExp: 156000
+    Attack: 4639
+    Attack2: 472
+    Defense: 249
+    MagicDefense: 135
+    Str: 206
+    Agi: 216
+    Vit: 126
+    Int: 80
+    Dex: 254
+    Luk: 96
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Formless
+    Element: Fire
+    ElementLevel: 2
+    WalkSpeed: 140
+    AttackDelay: 1000
+    AttackMotion: 600
+    ClientAttackMotion: 480
+    DamageMotion: 300
+    Ai: 13
+    Drops:
+      - Item: Heart_Slag
+        Rate: 3000
+      - Item: Misforged_Maw_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31672
+    AegisName: A5_COALPAW
+    Name: Coalpaw
+    Level: 196
+    Hp: 320000
+    BaseExp: 115100
+    JobExp: 148500
+    Attack: 4580
+    Attack2: 466
+    Defense: 247
+    MagicDefense: 133
+    Str: 206
+    Agi: 216
+    Vit: 126
+    Int: 80
+    Dex: 251
+    Luk: 96
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Brute
+    Element: Earth
+    ElementLevel: 2
+    WalkSpeed: 130
+    AttackDelay: 1000
+    AttackMotion: 600
+    ClientAttackMotion: 480
+    DamageMotion: 300
+    Ai: 13
+    Drops:
+      - Item: Hoop_Ash
+        Rate: 3000
+      - Item: Coalpaw_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31673
+    AegisName: A5_WALKING_CRUCIBLE
+    Name: Walking Crucible
+    Level: 199
+    Hp: 260000
+    BaseExp: 155400
+    JobExp: 200500
+    Attack: 4872
+    Attack2: 353
+    Defense: 297
+    MagicDefense: 133
+    Str: 236
+    Agi: 106
+    Vit: 174
+    Int: 64
+    Dex: 231
+    Luk: 68
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Formless
+    Element: Fire
+    ElementLevel: 2
+    WalkSpeed: 190
+    AttackDelay: 1900
+    AttackMotion: 1200
+    ClientAttackMotion: 900
+    DamageMotion: 480
+    Ai: 13
+    Drops:
+      - Item: Hoop_Ash
+        Rate: 3000
+      - Item: Walking_Crucible_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31674
+    AegisName: A5_LAST_ORDER
+    Name: The Last Order
+    Level: 200
+    Hp: 20000000
+    BaseExp: 800000
+    JobExp: 1032000
+    Attack: 5100
+    Attack2: 1850
+    Defense: 290
+    MagicDefense: 170
+    Str: 256
+    Agi: 170
+    Vit: 188
+    Int: 172
+    Dex: 242
+    Luk: 112
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Fire
+    ElementLevel: 4
+    WalkSpeed: 180
+    AttackDelay: 1000
+    AttackMotion: 864
+    ClientAttackMotion: 800
+    DamageMotion: 480
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Severed_Link
+        Rate: 10000
+      - Item: Gold_Chest_Key
+        Rate: 3000
+      - Item: Elunium
+        Rate: 1500
+      - Item: Oridecon
+        Rate: 1000
+      - Item: The_Last_Order_Card
+        Rate: 1
+        StealProtected: true
+  # The Heart's anvils: the client draws an NPC by a monster's name.
+  - Id: 31675
+    AegisName: HEART_ANVIL
+    Name: Anvil
+    Level: 190
+  # The client's looks for those, and for the Heart: their official entries are empty in db/re.
+  - Id: 21559
+    AegisName: ECO_LAVA_GOLEM
+    Name: Lava Golem
+    Level: 199
+  - Id: 22447
+    AegisName: CH1_FIRELOOP
+    Name: Fire Loop
+    Level: 199
+  - Id: 22460
+    AegisName: CH1_IMMORTAL_CORPS1
+    Name: Immortal Corps
+    Level: 199
+  - Id: 22461
+    AegisName: CH1_IMMORTAL_CORPS2
+    Name: Immortal Corps
+    Level: 199
+  - Id: 22462
+    AegisName: CH1_IMMORTAL_CORPS3
+    Name: Immortal Corps
+    Level: 199
+  - Id: 22496
+    AegisName: CH1_MD_HEMEL
+    Name: Hemel
+    Level: 199
+  - Id: 22682
+    AegisName: SOLLITH
+    Name: Sollith
+    Level: 199
   # The client's look for the Slain Outrider: the official entry is empty in db/re.
   - Id: 21652
     AegisName: GH_WHITEKNIGHT

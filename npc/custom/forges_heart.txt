@@ -1,0 +1,999 @@
+//===== EvermoreRO Script ====================================
+//= The Forge's Heart (a5_heart, act5.txt, #237), the last of the area's three maps: five chambers in a ring around the
+//= forge's biggest anvil. Two of the five valves between them are always shut, and a stroke on any chamber's anvil
+//= turns them over and brings monsters from the next chamber at whoever struck it (HeartValves). The Last Order can be
+//= fought or struck down with its own anvil (LastOrder). Parts 5 and 6 of Nobody's Hammer (95027, 95028) and Cold
+//= Footprints (95029) are here too. What the area's trail, story and legacy keep: A5Queen (1 if the player told her
+//= whose orders they were, 2 if not), A5Bonds (her nine strokes are done), A5Cold (footprints found) and #ForgeLegacy.
+//============================================================
+
+//===== The valves ===========================================
+// The chambers are Lower, West, Upper, East and the Sink, 0 to 4, and valve i joins chamber i to the next one around.
+// $@HeartShut and the valve two after it are shut. A beat moves both one on, so the two that were shut open, and the
+// map is always in two parts with an anvil in each of their chambers: nobody can be locked in. Two valves are two gates
+// each: $@GateValve is each gate's valve, with the first of its cells and how many it has, east or (.GateUp) north.
+-	script	HeartValves	-1,{
+OnInit:
+	$@HeartMap$ = "a5_heart";
+	setarray $@Chamber$, "Lower", "West", "Upper", "East", "Sink";
+	setarray $@AnvilX, 152, 127, 118, 231, 250;
+	setarray $@AnvilY, 43, 161, 241, 193, 81;
+	setarray $@GateValve, 0, 0, 1, 1, 2, 3, 4;
+	setarray $@GateX, 65, 138, 78, 110, 221, 242, 218;
+	setarray $@GateY, 52, 98, 187, 185, 210, 102, 33;
+	setarray $@GateWide, 3, 2, 3, 14, 3, 2, 3;
+	setarray $@GateUp, 0, 0, 0, 0, 0, 0, 1;
+	setarray $@GateBars, 0, 1, 2, 3, 8, 9, 10, 11;	// the first of each gate's barricades (#hv), and one past the last
+	setarray $@GateOffX, 67, 139, 79, 120, 221, 242, 215;	// where a gate puts whoever stands in it
+	setarray $@GateOffY, 49, 95, 184, 183, 213, 105, 34;
+	// Two ways to each chamber's anvil, from behind the valve before it and from behind its own: where what a stroke
+	// calls comes from, and the points it walks by, no more than 14 steps apart (F_WalkOn).
+	setarray $@RunFromX, 223, 136, 139, 112, 122, 223, 221, 243, 241, 213;
+	setarray $@RunFromY, 34, 103, 93, 187, 183, 205, 215, 97, 107, 34;
+	setarray $@RunFirst, 0, 10, 16, 23, 26, 32, 47, 50, 60, 63, 70;
+	setarray $@RunX, 213, 203, 197, 187, 177, 167, 157, 151, 152, 152, 140, 145, 151, 151, 152, 152, 136, 134, 132,
+		125, 121, 121, 127, 122, 127, 127, 120, 120, 120, 118, 118, 118, 219, 217, 214, 213, 208, 198, 188, 182, 172,
+		162, 152, 142, 132, 122, 118, 225, 231, 231, 242, 248, 250, 250, 250, 245, 242, 241, 233, 231, 243, 250, 250,
+		223, 233, 243, 247, 250, 250, 250;
+	setarray $@RunY, 35, 41, 51, 61, 66, 66, 66, 60, 50, 43, 93, 83, 73, 63, 53, 43, 103, 113, 123, 132, 142, 152,
+		161, 177, 167, 161, 193, 203, 213, 223, 233, 241, 215, 225, 235, 245, 255, 255, 245, 235, 226, 232, 242, 241,
+		241, 241, 241, 205, 195, 193, 107, 117, 127, 137, 147, 157, 167, 177, 187, 193, 97, 87, 81, 35, 38, 46, 56,
+		66, 76, 81;
+	freeloop(1);
+	setwall $@HeartMap$, 190, 175, 3, 0, false, "heartslit";	// the crack, which only Nib knows the way through
+	for (.@i = 0; .@i < $@GateBars[7]; .@i++)
+		hideonnpc "Valve#hv" + .@i;
+	callfunc "F_HeartValve", 0, true;
+	callfunc "F_HeartValve", 2, true;
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	.Beat++;
+	callsub S_Run;
+	if (.Beat % 2)
+		end;
+	.@n = getmapunits(BL_PC, $@HeartMap$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		attachrid .@aids[.@i];
+		if (checkquest(95029) == 1 && A5Cold < 5)
+			specialeffect EF_FROSTDIVER2, SELF, "#cold" + A5Cold;
+		detachrid;
+	}
+	end;
+
+// S_Run: what a stroke called goes on to the anvil, until it sees somebody.
+S_Run:
+	freeloop(1);
+	for (.@i = getarraysize($@RunGid) - 1; .@i >= 0; .@i--) {
+		deletearray .@mob;
+		if (unitexists($@RunGid[.@i]))
+			getunitdata $@RunGid[.@i], .@mob;
+		.@leg = $@RunLeg[.@i];
+		if (.@mob[UMOB_HP] > 0 && distance(.@mob[UMOB_X], .@mob[UMOB_Y], $@RunX[.@leg], $@RunY[.@leg]) <= 2)
+			$@RunLeg[.@i] = ++.@leg;
+		if (.@mob[UMOB_HP] <= 0 || .@mob[UMOB_TARGETID] || .@leg >= $@RunEnd[.@i]) {
+			deletearray $@RunGid[.@i], 1;
+			deletearray $@RunLeg[.@i], 1;
+			deletearray $@RunEnd[.@i], 1;
+			deletearray $@RunWas[.@i], 1;
+			continue;
+		}
+		$@RunWas[.@i] = callfunc("F_WalkOn", $@RunGid[.@i], .@mob[UMOB_X], .@mob[UMOB_Y], $@RunX[.@leg],
+			$@RunY[.@leg], $@RunWas[.@i]);
+	}
+	return;
+
+OnPCLoadMapEvent:
+	if (strcharinfo(3) != $@HeartMap$)
+		end;
+	for (.@i = 0; .@i < 7; .@i++)
+		viewpoint 1, $@GateX[.@i] + ($@GateUp[.@i] ? 0 : $@GateWide[.@i] / 2), $@GateY[.@i], 41 + .@i,
+			callfunc("F_ValveShut", $@GateValve[.@i]) ? 0xFF5544 : 0x66FF66;
+	for (.@i = 0; .@i < 5; .@i++)
+		viewpoint 1, $@AnvilX[.@i], $@AnvilY[.@i], 51 + .@i, 0xFFCC44;
+	callfunc "F_ColdHint";
+	end;
+}
+
+// F_ValveShut <valve>: whether it is.
+function	script	F_ValveShut	{
+	return getarg(0) == $@HeartShut || getarg(0) == ($@HeartShut + 2) % 5;
+}
+
+// F_HeartValve <valve>, <shut>: opens or shuts its gates. Whoever stands in one that shuts is put beside it.
+function	script	F_HeartValve	{
+	for (.@g = 0; .@g < 7; .@g++) {
+		if ($@GateValve[.@g] != getarg(0))
+			continue;
+		.@x = $@GateX[.@g];
+		.@y = $@GateY[.@g];
+		.@wide = $@GateWide[.@g];
+		.@up = $@GateUp[.@g];
+		if (getarg(1)) {
+			.@n = getareaunits(BL_PC | BL_MOB, $@HeartMap$, .@x, .@y, .@x + (.@up ? 0 : .@wide - 1),
+				.@y + (.@up ? .@wide - 1 : 0), .@gids);
+			for (.@i = 0; .@i < .@n; .@i++)
+				unitwarp .@gids[.@i], $@HeartMap$, $@GateOffX[.@g], $@GateOffY[.@g];
+			setwall $@HeartMap$, .@x, .@y, .@wide, .@up ? 0 : 6, false, "heart" + .@g;
+		} else
+			delwall "heart" + .@g;
+		for (.@i = $@GateBars[.@g]; .@i < $@GateBars[.@g + 1]; .@i++) {
+			if (getarg(1))
+				hideoffnpc "Valve#hv" + .@i;
+			else
+				hideonnpc "Valve#hv" + .@i;
+		}
+		viewpointmap $@HeartMap$, 1, .@x + (.@up ? 0 : .@wide / 2), .@y, 41 + .@g, getarg(1) ? 0xFF5544 : 0x66FF66;
+	}
+	return;
+}
+
+// F_Chamber <x>, <y>: which chamber that is.
+function	script	F_Chamber	{
+	.@x = getarg(0);
+	.@y = getarg(1);
+	if (.@x >= 218 && .@y < 102)
+		return 4;
+	if (.@x > 190 && .@y >= 90 && (.@y < 206 || (.@x >= 218 && .@y < 210)))
+		return 3;
+	if (.@y > 187 || (.@x >= 100 && .@y > 185))
+		return 2;
+	return .@y > 98 || (.@x <= 86 && .@y > 52) || (.@x <= 90 && .@y > 95);
+}
+
+// F_HeartBeat <chamber>, <how many>: a stroke on that chamber's anvil: the valves turn over, and that many monsters
+// come at it out of the chamber behind the one that opened, or the one that's still open. They were there anyway.
+// Cinder Hoops (31670) stay, since they'd shoot at the anvil from afar.
+function	script	F_HeartBeat	{
+	freeloop(1);
+	.@was = $@HeartShut;
+	$@HeartShut = (.@was + 1) % 5;
+	callfunc "F_HeartValve", .@was, false;
+	callfunc "F_HeartValve", (.@was + 2) % 5, false;
+	callfunc "F_HeartValve", $@HeartShut, true;
+	callfunc "F_HeartValve", ($@HeartShut + 2) % 5, true;
+	specialeffect EF_SUI_EXPLOSION, AREA, "Heart#fh";
+	.@c = getarg(0);
+	.@own = !callfunc("F_ValveShut", .@c);
+	.@from = (.@c + (.@own ? 1 : 4)) % 5;
+	.@way = .@c * 2 + .@own;
+	for (.@n = getmapunits(BL_MOB, $@HeartMap$, .@gids); .@n && .@come < getarg(1); .@n--) {
+		.@i = rand(.@n);
+		.@gid = .@gids[.@i];
+		.@gids[.@i] = .@gids[.@n - 1] + 0;
+		getunitdata .@gid, .@mob;
+		if (.@mob[UMOB_MOBID] < 31668 || .@mob[UMOB_MOBID] > 31673 || .@mob[UMOB_MOBID] == 31670
+			|| .@mob[UMOB_HP] <= 0 || .@mob[UMOB_TARGETID]
+			|| callfunc("F_Chamber", .@mob[UMOB_X], .@mob[UMOB_Y]) != .@from)
+			continue;
+		unitwarp .@gid, $@HeartMap$, $@RunFromX[.@way], $@RunFromY[.@way];
+		.@r = getarraysize($@RunGid);
+		$@RunGid[.@r] = .@gid;
+		$@RunLeg[.@r] = $@RunFirst[.@way];
+		$@RunEnd[.@r] = $@RunFirst[.@way + 1];
+		$@RunWas[.@r] = $@RunFromX[.@way] * 1000 + $@RunFromY[.@way];
+		.@come++;
+	}
+	return .@from;
+}
+
+a5_heart,160,195,4	script	Heart#fh	22682,{
+	end;
+}
+
+-	script	HeartAnvil	-1,{
+	.@c = atoi(replacestr(strnpcinfo(2), "ha", ""));
+	mes "[" + $@Chamber$[.@c] + " Anvil]";
+	if (.@c == 1 && $@BondsOn) {
+		mes "^777777She's using it.^000000";
+		close;
+	}
+	.@rest = $@AnvilStruck[.@c] + callfunc("F_AnvilRest") - gettimetick(2);
+	if (.@rest > 0) {
+		mes "^777777It's still ringing from the last stroke: " + callfunc("F_WaitText", .@rest) + ".^000000";
+		close;
+	}
+	mes "Strike it, and the Heart beats: ^0000FFthe two shut valves open, and two open ones shut.^000000";
+	mes "What's in the next chamber comes through the open valve, ^0000FFstraight at you^000000. The more strokes, " +
+		"the more of them hear it, but the valves only turn over once.";
+	next;
+	.@hard = select("One stroke - 4 of them:Two strokes - 8 of them:Three strokes - 12 of them:Leave it alone");
+	if (.@hard == 4)
+		close;
+	if ($@AnvilStruck[.@c] + callfunc("F_AnvilRest") > gettimetick(2) || (.@c == 1 && $@BondsOn)) {
+		mes "[" + $@Chamber$[.@c] + " Anvil]";
+		mes "^777777Somebody was faster than you.^000000";
+		close;
+	}
+	$@AnvilStruck[.@c] = gettimetick(2);
+	specialeffect2 EF_BASH;
+	.@from = callfunc("F_HeartBeat", .@c, .@hard * 4);
+	dispbottom "The Heart beats. Something's coming out of the " + $@Chamber$[.@from] + (.@from == 4 ? "" :
+		" chamber") + ".", 0xFFB366;
+	close2;
+	end;
+}
+a5_heart,152,43,4	duplicate(HeartAnvil)	Anvil#ha0	31675
+a5_heart,127,161,4	duplicate(HeartAnvil)	Anvil#ha1	31675
+a5_heart,118,241,4	duplicate(HeartAnvil)	Anvil#ha2	31675
+a5_heart,231,193,4	duplicate(HeartAnvil)	Anvil#ha3	31675
+a5_heart,250,81,4	duplicate(HeartAnvil)	Anvil#ha4	31675
+
+// F_AnvilRest: how many seconds the Heart's anvils rest after a stroke, for the attached player: fewer once they've
+// told her the truth and finished the story.
+function	script	F_AnvilRest	{
+	return A5Queen == 1 && checkquest(95028) == 2 ? 15 : 20;
+}
+
+-	script	HeartValve	-1,{
+	mes "[Valve]";
+	mes "^777777It's shut, and it's too hot to climb. The next beat of the Heart opens it.^000000";
+	close;
+}
+a5_heart,66,52,4	duplicate(HeartValve)	Valve#hv0	1905
+a5_heart,138,98,4	duplicate(HeartValve)	Valve#hv1	1905
+a5_heart,79,187,4	duplicate(HeartValve)	Valve#hv2	1905
+a5_heart,111,185,4	duplicate(HeartValve)	Valve#hv3	1905
+a5_heart,114,185,4	duplicate(HeartValve)	Valve#hv4	1905
+a5_heart,117,185,4	duplicate(HeartValve)	Valve#hv5	1905
+a5_heart,120,185,4	duplicate(HeartValve)	Valve#hv6	1905
+a5_heart,122,185,4	duplicate(HeartValve)	Valve#hv7	1905
+a5_heart,222,210,4	duplicate(HeartValve)	Valve#hv8	1905
+a5_heart,242,102,4	duplicate(HeartValve)	Valve#hv9	1905
+a5_heart,218,34,6	duplicate(HeartValve)	Valve#hv10	1905
+
+// The crack between the West and the East chamber: it opens for whoever finished the story (Nib shows them).
+-	script	HeartSlit	-1,{
+	mes "[Crack]";
+	if (checkquest(95028) != 2) {
+		mes "^777777It healed that way. There's light on the other side, and no way through that you can see.^000000";
+		close;
+	}
+	mes "^777777Breathe out first.^000000";
+	if (select("Squeeze through:Stay here") == 2)
+		close;
+	warp $@HeartMap$, strnpcinfo(2) == "hs0" ? 195 : 185, 176;
+	end;
+
+OnInit:
+	if (strnpcinfo(2) != "")
+		questinfo QTYPE_CLICKME, QMARK_GREEN, "checkquest(95028) == 2";
+	end;
+}
+a5_heart,187,176,4	duplicate(HeartSlit)	Crack#hs0	4_CRACK
+a5_heart,193,176,4	duplicate(HeartSlit)	Crack#hs1	4_CRACK
+
+// F_HeartKill (a kill hook, killhook.txt): the Last Order leaves 6 Heartsparks to the account of everybody in its
+// chamber (F_Chamber), dead or alive, since whoever only strikes its anvil may not be in the killer's party.
+// They can't be used yet: a mythic unique will cost them (#237), and they count from the day the Heart opened.
+function	script	F_HeartKill	{
+	if (getarg(0) != 31674 || strcharinfo(3) != "a5_heart" || !getarg(1))
+		return;
+	.@killer = getcharid(3);
+	.@n = getmapunits(BL_PC, "a5_heart", .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		attachrid .@aids[.@i];
+		getmapxy .@map$, .@x, .@y, BL_PC;
+		if (callfunc("F_Chamber", .@x, .@y) != 2 && .@aids[.@i] != .@killer)
+			continue;
+		#Heartsparks += 6;
+		dispbottom "6 Heartsparks jump from it to you. Your account has " + #Heartsparks + ". Nobody knows what " +
+			"they're for yet.", 0xFFB366;
+	}
+	attachrid .@killer;
+	return;
+}
+
+//===== The Last Order =======================================
+// The king the forge made. There are two ways to beat it, and they add up: hit it, or strike its own anvil while that
+// glows ($@OrderGlow, .Glows seconds of every .Cycle): one stroke for each glow and player takes 4% of its HP
+// and holds it for 2 seconds. Between glows a ring of heat runs out from the anvil, with a gap (S_Ring), it cuts a wide
+// strip in front of itself, and four blades come down on marked spots. .Mark is the percent of its HP that each stage's
+// hits stop at (UMOB_HPMARK), for at least .StageFor seconds. At half its HP help comes and holds the blades up.
+-	script	LastOrder	-1,{
+OnInit:
+	.Map$ = "a5_heart";
+	.Mob = 31674;
+	.X = 84;
+	.Y = 247;
+	.AnvilX = 84;
+	.AnvilY = 252;
+	.Range = 20;
+	setarray .Mark, 75, 50, 25, 0;
+	.StageFor = 25;
+	.Cycle = 12;
+	.Glows = 4;
+	.HelpFor = 20;
+	.IdleFor = 60;
+	setarray .DirX, 0, 1, 1, 1, 0, -1, -1, -1;
+	setarray .DirY, 1, 1, 0, -1, -1, -1, 0, 1;
+	setarray .Chat$, "One. To whoever put her down.", "Not started. Starting.", "Filled when you stop moving.",
+		"There was going to be a war. There's you.";
+	callsub S_HelpGone;
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	callsub S_Fight;
+	end;
+
+S_Fight:
+	freeloop(1);
+	.@last = .Boss;
+	.Boss = callfunc("F_Boss", .Map$, .Mob, .@last);
+	if (.Boss)
+		getunitdata .Boss, .@mob;
+	if (.@mob[UMOB_HP] <= 0)
+		.Boss = 0;
+	if (.Boss != .@last)
+		callsub S_Rested;
+	$@OrderBoss = .Boss;
+	if (!.Boss)
+		return;
+	.@now = gettimetick(2);
+	if (distance(.@mob[UMOB_X], .@mob[UMOB_Y], .X, .Y) > .Range + 2)
+		unitslide .Boss, .X, .Y;
+	.@near = callfunc("F_Living", .Map$, .X, .Y, .Range);
+	if (!.At) {
+		if (!.@mob[UMOB_TARGETID])
+			return;
+		.At = .StageAt = .@now;
+		mapannounce .Map$, "The Last Order gets up. \"One. To whoever put her down.\" Hit it, or strike its anvil " +
+			"while it glows!", bc_map, 0xFFB366;
+	}
+	if (!.@near) {
+		if (++.Idle >= .IdleFor) {
+			setunitdata .Boss, UMOB_HP, .@mob[UMOB_MAXHP];
+			unitslide .Boss, .X, .Y;
+			callsub S_Rested;
+		}
+		return;
+	}
+	.Idle = 0;
+	if (.HeldTo && .@now >= .HeldTo) {
+		.HeldTo = 0;
+		setunitdata .Boss, UMOB_MODE, getmonsterinfo(.Mob, MOB_MODE);
+	}
+	if (!.HeldTo && !.@mob[UMOB_TARGETID])
+		unitattack .Boss, .@near;
+	if (.@now >= .StageAt + .StageFor && .@mob[UMOB_HP] <= callsub(S_Mark, .@mob[UMOB_MAXHP])) {
+		.Stage++;
+		.StageAt = .@now;
+		setunitdata .Boss, UMOB_HPMARK, .Stage < 4 ? callsub(S_Mark, .@mob[UMOB_MAXHP]) : 0;
+	}
+	if (!.HelpTo && .@mob[UMOB_HP] <= .@mob[UMOB_MAXHP] / 2)
+		callsub S_Help, .@near;
+	if (.HelpTo && .@now >= .HelpTo)
+		callsub S_HelpGone;
+	.@beat = .Beat++ % .Cycle;
+	if (.@beat < .Glows)
+		callsub S_Glow, .@beat;
+	else
+		$@OrderGlow = 0;
+	if (.@beat >= .Glows && .@beat < .Glows + 3)
+		callsub S_Ring, .@beat - .Glows;
+	if (.@beat == 7)
+		callsub S_Aim, .@mob[UMOB_X], .@mob[UMOB_Y], .@mob[UMOB_TARGETID];
+	else if (.@beat == 9 && .Cutting) {
+		.Cutting = false;
+		for (.@i = 0; .@i < 3; .@i++)
+			specialeffect EF_FIREPILLARBOMB, AREA, "#lomark" + .@i;
+		callfunc "F_Burst", .Map$, .CutX, .CutY, 3, 40, "The Last Order cuts through you. Get behind it when it draws " +
+			"back!";
+	}
+	if (.@beat == 9 && .@now >= .HelpTo)
+		callsub S_Blades;
+	else if (.@beat == 11) {
+		for (.@i = 0; .@i < .Blades; .@i++) {
+			specialeffect EF_LORD, AREA, "#loblade" + .@i;
+			callfunc "F_Burst", .Map$, .BladeX[.@i], .BladeY[.@i], 1, 30, "A blade comes down on you. Keep off the " +
+				"spots it marks!";
+		}
+		.Blades = 0;
+	}
+	if (.Beat % 20 == 10)
+		unittalk .Boss, .Chat$[rand(4)];
+	return;
+
+// S_Mark <max HP>: the HP that this stage's hits stop at.
+S_Mark:
+	return max(1, getarg(0) / 100 * .Mark[.Stage]);
+
+// S_Glow <second>: the anvil glows, and a cool light shows where the gap in the ring after it will be.
+S_Glow:
+	if (!getarg(0)) {
+		$@OrderGlow = ++.Glow;
+		do {
+			.Gap = rand(8);
+		} while (!checkcell(.Map$, .AnvilX + .DirX[.Gap] * 7, .AnvilY + .DirY[.Gap] * 7, cell_chkpass));
+		movenpc "#logap", .AnvilX + .DirX[.Gap] * 4, .AnvilY + .DirY[.Gap] * 4;
+	}
+	specialeffect EF_FIREPILLAR, AREA, "Last Anvil#lo";
+	specialeffect EF_ICECRASH, AREA, "#logap";
+	return;
+
+// S_Ring <second>: heat runs out from the anvil, four cells a second. It passes whoever is in the gap, or beside the
+// anvil, and hits nobody twice (@OrderRing).
+S_Ring:
+	.@from = 2 + getarg(0) * 4;
+	for (.@i = 0; .@i < 8; .@i++) {
+		if (.@i == .Gap)
+			continue;
+		movenpc "#loring" + .@i, .AnvilX + .DirX[.@i] * (.@from + 2), .AnvilY + .DirY[.@i] * (.@from + 2);
+		specialeffect EF_FIRESPLASHHIT, AREA, "#loring" + .@i;
+	}
+	.@to = .@from + 3;
+	.@n = getareaunits(BL_PC, .Map$, .AnvilX - .@to, .AnvilY - .@to, .AnvilX + .@to, .AnvilY + .@to, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		attachrid .@aids[.@i];
+		getmapxy .@map$, .@x, .@y, BL_PC;
+		.@x -= .AnvilX;
+		.@y -= .AnvilY;
+		.@w = max(.@x, 0 - .@x);
+		.@h = max(.@y, 0 - .@y);
+		.@dx = .@w * 2 < .@h ? 0 : (.@x > 0 ? 1 : -1);
+		.@dy = .@h * 2 < .@w ? 0 : (.@y > 0 ? 1 : -1);
+		if (max(.@w, .@h) >= .@from && @OrderRing != .Glow && Hp && (.@dx != .DirX[.Gap] || .@dy != .DirY[.Gap])) {
+			@OrderRing = .Glow;
+			specialeffect2 EF_FIREHIT;
+			percentheal -20, 0;
+			dispbottom "The heat goes through you. Stand beside the anvil, or in the gap that it shows you.", 0xFFAA66;
+		}
+		detachrid;
+	}
+	return;
+
+// S_Aim <x>, <y>, <target>: it draws back to cut the seven by seven cells in front of it, 2 seconds from now.
+S_Aim:
+	if (!getarg(2) || .HeldTo)
+		return;
+	getmapxy .@map$, .@x, .@y, BL_PC, getarg(2);
+	.@dx = .@x == getarg(0) ? 0 : (.@x > getarg(0) ? 1 : -1);
+	.@dy = .@y == getarg(1) ? 0 : (.@y > getarg(1) ? 1 : -1);
+	if (!.@dx && !.@dy)
+		.@dy = -1;
+	.CutX = getarg(0) + .@dx * 4;
+	.CutY = getarg(1) + .@dy * 4;
+	.Cutting = true;
+	.HeldTo = gettimetick(2) + 2;
+	callfunc "F_BossHold", .Boss;
+	unittalk .Boss, "Hold still. This is the wide one.";
+	for (.@i = 0; .@i < 3; .@i++) {
+		movenpc "#lomark" + .@i, .CutX + (.@i - 1) * 3 * .@dy, .CutY - (.@i - 1) * 3 * .@dx;
+		specialeffect EF_LOCKON, AREA, "#lomark" + .@i;
+	}
+	return;
+
+// S_Blades: up to three players and as many spots around the first of them as make four are marked, none of them close
+// enough together to be hit by two.
+S_Blades:
+	.Blades = callfunc("F_MarkPlayers", .Map$, .X, .Y, .Range, "#loblade", .BladeX, .BladeY);
+	if (!.Blades)
+		return;
+	for (.@try = 0; .@try < 30 && .Blades < 4; .@try++) {
+		.@x = .BladeX[0] + rand(-6, 6);
+		.@y = .BladeY[0] + rand(-6, 6);
+		.@ok = checkcell(.Map$, .@x, .@y, cell_chkpass);
+		for (.@i = 0; .@i < .Blades; .@i++)
+			.@ok &= distance(.@x, .@y, .BladeX[.@i], .BladeY[.@i]) > 2;
+		if (!.@ok)
+			continue;
+		.BladeX[.Blades] = .@x;
+		.BladeY[.Blades] = .@y;
+		movenpc "#loblade" + .Blades, .@x, .@y;
+		specialeffect EF_LOCKON, AREA, "#loblade" + .Blades;
+		.Blades++;
+	}
+	return;
+
+// S_Help <account ID>: the side that player took in Skyfall comes, and Brandr if he left the crater (emberfall.txt).
+S_Help:
+	.HelpTo = gettimetick(2) + .HelpFor;
+	attachrid getarg(0);
+	.@giants = A5Side == 1;
+	.@brandr = A1Brandr;
+	detachrid;
+	.@who$ = .@giants ? "Bergthora#lo" : "Captain Sunniva#lo";
+	hideoffnpc .@who$;
+	npctalk .@giants ? "You left the gate open, little one! We brought our hands." : "She taught me that cut. Get up. " +
+		"We'll hold it.", .@who$;
+	if (.@brandr == 2) {
+		hideoffnpc "Brandr#lo";
+		npctalk "I found rain. Then I heard a hammer, and I thought, that's not rain.", "Brandr#lo";
+	}
+	mapannounce .Map$, (.@giants ? "The giants" : "The wardens") + (.@brandr == 2 ? " and Brandr" : "") + " come " +
+		"down the pit, and hold its blades up for " + .HelpFor + " seconds!", bc_map, 0x99CCFF;
+	return;
+
+S_HelpGone:
+	hideonnpc "Bergthora#lo";
+	hideonnpc "Captain Sunniva#lo";
+	hideonnpc "Brandr#lo";
+	return;
+
+// S_Rested: the fight is over, or a new one is still to come.
+S_Rested:
+	.At = .Idle = .Beat = .Stage = .HeldTo = .HelpTo = .Cutting = .Blades = $@OrderGlow = 0;
+	callsub S_HelpGone;
+	if (!.Boss)
+		return;
+	getunitdata .Boss, .@mob;
+	setunitdata .Boss, UMOB_MODE, getmonsterinfo(.Mob, MOB_MODE);
+	setunitdata .Boss, UMOB_HPMARK, callsub(S_Mark, .@mob[UMOB_MAXHP]);
+	return;
+
+// Somebody struck its anvil in time: it's held for 2 seconds.
+OnStruck:
+	if (!.Boss)
+		end;
+	.HeldTo = gettimetick(2) + 2;
+	callfunc "F_BossHold", .Boss;
+	end;
+}
+
+// The stroke takes a second and a half, and one that starts in time counts.
+a5_heart,84,252,4	script	Last Anvil#lo	31675,{
+	if (!$@OrderBoss || !$@OrderGlow) {
+		dispbottom $@OrderBoss ? "It's gone dull. Strike it while it glows." : "It's cold. What was made on it isn't " +
+			"here.", 0xCCCCCC;
+		end;
+	}
+	if (@OrderStroke == $@OrderGlow) {
+		dispbottom "You've struck it. Wait for the next glow.", 0xCCCCCC;
+		end;
+	}
+	.@glow = $@OrderGlow;
+	.@boss = $@OrderBoss;
+	getmapxy .@map$, .@x, .@y, BL_PC;
+	specialeffect2 EF_BEGINSPELL3;
+	sleep2 1500;
+	getmapxy .@map$, .@nowX, .@nowY, BL_PC;
+	if (.@nowX != .@x || .@nowY != .@y || isdead()) {
+		dispbottom "You let go of the hammer. Stand still while you swing.", 0xFF8888;
+		end;
+	}
+	if ($@OrderBoss != .@boss || @OrderStroke == .@glow || !unitexists(.@boss))
+		end;
+	@OrderStroke = .@glow;
+	getunitdata .@boss, .@mob;
+	if (.@mob[UMOB_HP] <= 0)
+		end;
+	specialeffect EF_HIT5;
+	unitdamage .@boss, .@mob[UMOB_MAXHP] / 25;
+	dispbottom "The stroke goes right through it.", 0xFFE070;
+	donpcevent "LastOrder::OnStruck";
+	end;
+
+OnInit:
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(95028) == 1 && checkquest(95028, HUNTING) != 2";
+	end;
+}
+a5_heart,1,1,0	script	#lomark0	HIDDEN_NPC,{
+	end;
+}
+a5_heart,1,1,0	duplicate(#lomark0)	#lomark1	HIDDEN_NPC
+a5_heart,1,1,0	duplicate(#lomark0)	#lomark2	HIDDEN_NPC
+a5_heart,1,1,0	duplicate(#lomark0)	#loblade0	HIDDEN_NPC
+a5_heart,1,1,0	duplicate(#lomark0)	#loblade1	HIDDEN_NPC
+a5_heart,1,1,0	duplicate(#lomark0)	#loblade2	HIDDEN_NPC
+a5_heart,1,1,0	duplicate(#lomark0)	#loblade3	HIDDEN_NPC
+a5_heart,1,1,0	duplicate(#lomark0)	#logap	HIDDEN_NPC
+a5_heart,1,1,0	duplicate(#lomark0)	#loring0	HIDDEN_NPC
+a5_heart,1,1,0	duplicate(#lomark0)	#loring1	HIDDEN_NPC
+a5_heart,1,1,0	duplicate(#lomark0)	#loring2	HIDDEN_NPC
+a5_heart,1,1,0	duplicate(#lomark0)	#loring3	HIDDEN_NPC
+a5_heart,1,1,0	duplicate(#lomark0)	#loring4	HIDDEN_NPC
+a5_heart,1,1,0	duplicate(#lomark0)	#loring5	HIDDEN_NPC
+a5_heart,1,1,0	duplicate(#lomark0)	#loring6	HIDDEN_NPC
+a5_heart,1,1,0	duplicate(#lomark0)	#loring7	HIDDEN_NPC
+a5_heart,78,252,6	duplicate(#lomark0)	Bergthora#lo	4_GIGANTES_SMALL
+a5_heart,78,252,6	duplicate(#lomark0)	Captain Sunniva#lo	4_F_VALKYRIE2
+a5_heart,90,252,2	duplicate(#lomark0)	Brandr#lo	4_M_KNIGHT_SILVER
+
+//===== Nobody's Hammer, parts 5 and 6 =======================
+// What She Was Told (95027): the player tells her whose orders she obeyed, or doesn't (A5Queen), and then keeps
+// monsters off her for .Strokes strokes, .Every seconds apart, each of them a beat of the Heart that brings .Come of
+// them. One that gets within .Reach cells makes her start that stroke again. It counts for everybody there who's made
+// the choice (A5Bonds). The Last Order (95028): beat it. She's only called Svava once she has said so.
+a5_heart,125,163,5	script	Smith#fh	4_F_VALKYRIE2,{
+	.@name$ = checkquest(95028) == 2 ? "[Svava]" : "[Smith]";
+	mes .@name$;
+	if (checkquest(95024) != 2) {
+		mes "You're not on my list. ^777777One stroke, and a chain falls off somebody who isn't in the room.^000000 " +
+			"Go back up. It's nicer up there. There's a baker.";
+		close;
+	}
+	switch (checkquest(95027)) {
+	case -1:
+		mes "Don't stand there, the next one's coming. ^777777She doesn't turn around. One stroke, and a chain falls " +
+			"off somebody who isn't in the room.^000000";
+		mes "... I know that step. I heard it come up my stairs, once. No, I won't fight you. I'd only wake up in " +
+			"that bed again.";
+		next;
+		mes .@name$;
+		mes "I chose them. All of them. The Allfather gave the order, and I obeyed it. And then I woke up in room " +
+			"21, and there was a baker in the next bed, and he was crying.";
+		mes "So I found a hammer. One stroke takes one bond off, and then that one can go. I've done four thousand. " +
+			"I'm not sorry. I was told to. But I can count.";
+		next;
+		mes "^777777You know something she doesn't. The Allfather left long ago, and for years after that his orders " +
+			"came from Memory, a raven who'd run out of last things to repeat, and made some up.^000000";
+		mes "^777777Tell her, and she'll know that nobody wanted any of it. Let her think so, and she'll go on being " +
+			"somebody who obeyed. ^0000FFYou can't change this later.^777777 (" + callfunc("F_PowerLine", 194, 200) +
+			")^000000";
+		next;
+		.@pick = select("Tell her it was Memory:Let her think it was the Allfather:Not now");
+		if (.@pick == 3)
+			close;
+		A5Queen = .@pick;
+		A5Bonds = 0;
+		setquest 95027;
+		mes .@name$;
+		if (.@pick == 1) {
+			mes "^777777The hammer stops. It's the first time it has since you came down the hatch. You count to " +
+				"forty.^000000";
+			mes "A bird. ... It was a bird, and it was lonely.";
+			next;
+			mes .@name$;
+			mes "Then they weren't even owed. Then I'm late, and I've been standing here talking. Can you hold a door?";
+		} else {
+			mes "^777777You tell her that he'd have been proud of how she carried it out.^000000 Thank you. Nobody's " +
+				"said that to me.";
+			mes "^777777Nib's up on a pipe. She looks at you, and then at her, and then at something else, for a " +
+				"long time.^000000";
+			next;
+			mes .@name$;
+			mes "I'd like to finish it properly, then. Can you hold a door?";
+		}
+		questinfo_refresh;
+		next;
+		mes .@name$;
+	case 1:
+		if (A5Bonds) {
+			mes "Nine. That's nine who went up past you, and you didn't even see them. ^777777She's still holding " +
+				"the hammer. She doesn't seem to know what to do with it.^000000";
+			next;
+			if (!callfunc("F_ChairReward", "Smith", 60578))
+				close;
+			completequest 95027;
+			questinfo_refresh;
+			mes .@name$;
+			mes "And now it's noticed. ^777777Somewhere in the north, something that was hammering stops, and stands " +
+				"up.^000000 ^0000FFTalk to me when you've got your breath back.^000000";
+			close;
+		}
+		mes "Nine more, and the west hall's empty. But ^0000FFevery stroke makes the Heart beat^000000, and " +
+			getvariableofnpc(.Come, "HeartBonds") + " of the things out there come to see why, by one " +
+			"valve or the other.";
+		mes "^0000FFKeep them more than " + getvariableofnpc(.Reach, "HeartBonds") + " cells away from me.^000000 If " +
+			"one gets here, I have to start that stroke again.";
+		if ($@BondsOn) {
+			mes "^777777She's in the middle of it. Whoever helps her, it counts for them too.^000000";
+			close;
+		}
+		next;
+		if (select("I'm ready:Not yet") == 2 || $@BondsOn)
+			close;
+		donpcevent "HeartBonds::OnStart";
+		close;
+	}
+	switch (checkquest(95028)) {
+	case -1:
+		mes "The forge had one order left on its board. ^0000FF\"One, to whoever put her down. Not started.\"^000000 " +
+			"That's you. It's been trying to make you ever since, and it couldn't. You're not that kind of thing.";
+		mes "So it's made a king instead, for a war nobody's coming to. ^0000FFHe's in the northwest, in the upper " +
+			"chamber.^000000";
+		next;
+		mes .@name$;
+		mes "You can hit him. You're good at it. Or ^0000FFhit his anvil when it glows^000000. A stroke goes right " +
+			"through him then, whoever's holding the hammer. That's how you unmake a thing: the same way you made it.";
+		mes "^777777(" + callfunc("F_PowerLine", 195, 200) + ")^000000";
+		next;
+		if (select("I'll go:Not now") == 2)
+			close;
+		setquest 95028;
+		questinfo_refresh;
+		mes .@name$;
+		mes "Don't bow. He'll want you to.";
+		close;
+	case 1:
+		if (checkquest(95028, HUNTING) != 2) {
+			mes "^0000FFThe northwest, in the upper chamber.^000000 If he isn't there, they're still making him, and " +
+				"that takes about an hour. ^0000FFStrike his anvil when it glows^000000, and mind the heat after it.";
+			close;
+		}
+		callsub S_End, .@name$;
+	}
+	if (A5Queen == 2 && !rand(3)) {
+		mes "The raven was here. Not the one with the hat, his brother. He told me. He cried all over my anvil.";
+		mes "You knew, didn't you? ^777777She thinks about it.^000000 You should've said. ... I'd have done the same.";
+		close;
+	}
+	mes "There are always more of them. But nobody's bringing me any new ones. ^777777One stroke. She looks up to " +
+		"watch somebody go.^000000";
+	mes A5Queen == 1 ? "I wrote to the baker's daughter. I said it wasn't an order. I don't know if that helps." :
+		"I asked one of them what he'd do first. He said, \"Sit in a chair by a window.\" I didn't know you could " +
+		"want that.";
+	close;
+
+// S_End <name>: the end of the story, its reward and what it changes for good.
+S_End:
+	mes "Listen. ^777777No hammer. And then, up above, feet. Hundreds of them, out through the works, past the " +
+		"boards. Nobody's in line.^000000";
+	mes "Nib's wiping the boards. She says she'll keep the third one, because it's her handwriting on it now.";
+	next;
+	mes getarg(0);
+	setarray .@item, 60006, 60578;	// Shard Dust, Heart Tempering Stone
+	setarray .@count, 20, 6;
+	if (!checkweight2(.@item, .@count)) {
+		mes "I have something for you, and you can't carry it. Put something down and come back.";
+		close;
+	}
+	completequest 95028;
+	getitem 60006, 20;
+	getitem 60578, 6;
+	getexp NextBaseExp / 10, NextJobExp / 10;
+	callfunc "F_AreaLegacy", "#ForgeLegacy", 16, 350, "Nobody's Hammer";
+	questinfo_refresh;
+	mes "I had a name, before anybody made me a queen of anything. ^0000FFSvava.^000000 It's short. You can shout it " +
+		"across a field.";
+	next;
+	mes "[Svava]";
+	mes A5Queen == 1 ? "You told me the truth, and I hated it. ^0000FFThe Heart's anvils rest 15 seconds for you " +
+		"now^000000, not 20. They know you don't waste anybody's time." : "You were kind to me. I choose who gets " +
+		"up, remember? ^0000FFOnce " + (A5Side == 2 ? "every 30 minutes" : "an hour") + ", a blow in the works, " +
+		"the hall or down here that would've killed you^000000 only takes you back to the way in.";
+	mes "And ^0000FFNib^000000, by the way in, has found a hole. She's very proud of it.";
+	mes "The ^0000FFHatter^000000 heard about the Heart, too. She wants to know if it'd fit on a head.";
+	next;
+	mes "[Svava]";
+	mes "The line won't stop. It doesn't know how, and neither does your friend with the bucket. But nobody's coming " +
+		"down those stairs anymore who was told to.";
+	close;
+
+OnInit:
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "(checkquest(95027) == 1 && A5Bonds) || (checkquest(95028) == 1 && " +
+		"checkquest(95028, HUNTING) == 2)";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "(checkquest(95024) == 2 && checkquest(95027) == -1) || (checkquest(95027) " +
+		"== 2 && checkquest(95028) == -1)";
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(95027) == 1 && !A5Bonds";
+	end;
+}
+
+-	script	HeartBonds	-1,{
+OnInit:
+	.X = 125;
+	.Y = 163;
+	.Strokes = 9;
+	.Every = 20;
+	.Come = 4;
+	.Reach = 2;
+	.Around = 30;	// how far from her somebody can be and still be helping
+	setarray .Say$, "That's one. Go on, it's upstairs and then left.", "Two. Mind the step.", "Three. She only had " +
+		"one boot. She ran anyway.", "Four. He said thank you. I put him here.", "Five. Don't watch me, watch the " +
+		"door!",
+		"Six. I remember this one's horse.", "Seven. He wouldn't go without his brother, so that's --", "-- eight.",
+		"Nine. ... Nine.";
+	end;
+
+OnStart:
+	$@BondsOn = true;
+	.Done = .Alone = 0;
+	.Left = .Every;
+	mapannounce $@HeartMap$, "She lifts the hammer. Keep them away from her for " + .Strokes + " strokes!", bc_map,
+		0xFFE070;
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	freeloop(1);
+	.@n = getareaunits(BL_PC, $@HeartMap$, .X - .Around, .Y - .Around, .X + .Around, .Y + .Around, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		attachrid .@aids[.@i];
+		if (!isdead() && checkquest(95027) == 1)
+			.@with[getarraysize(.@with)] = .@aids[.@i];
+		detachrid;
+	}
+	if (getarraysize(.@with))
+		.Alone = 0;
+	else if (++.Alone >= 10) {
+		callsub S_Stop;
+		mapannounce $@HeartMap$, "She lowers the hammer. There's nobody at the door.", bc_map, 0xFF8866;
+		end;
+	}
+	.@n = getareaunits(BL_MOB, $@HeartMap$, .X - .Reach, .Y - .Reach, .X + .Reach, .Y + .Reach, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_HP] > 0 && .@mob[UMOB_MOBID] >= 31668 && .@mob[UMOB_MOBID] <= 31673)
+			.@at = true;
+	}
+	if (.@at) {
+		if (.Left < .Every)
+			npctalk "Get it off me! Now I have to start again!", "Smith#fh";
+		.Left = .Every;
+		end;
+	}
+	if (--.Left > 0)
+		end;
+	.Left = .Every;
+	specialeffect EF_HIT5, AREA, "Anvil#ha1";
+	npctalk .Say$[.Done], "Smith#fh";
+	if (++.Done < .Strokes) {
+		callfunc "F_HeartBeat", 1, .Come;
+		end;
+	}
+	callsub S_Stop;
+	for (.@i = 0; .@i < getarraysize(.@with); .@i++) {
+		attachrid .@with[.@i];
+		A5Bonds = 1;
+		questinfo_refresh;
+		dispbottom "That's all nine. Talk to her.", 0xFFE070;
+		detachrid;
+	}
+	end;
+
+S_Stop:
+	stopnpctimer;
+	$@BondsOn = false;
+	return;
+}
+
+a5_heart,170,18,4	script	Nib#fh	20939,{
+	mes "[Nib]";
+	if (checkquest(95028) != 2) {
+		mes "I don't like it down here. The floor goes up and down. It's breathing, isn't it? ^777777(It is.)^000000";
+		mes "She's in the ^0000FFwest chamber^000000. " + (checkquest(95027) == -1 ? "Be careful what you tell her. " +
+			"You can't put it back." : (A5Queen == 1 ? "You told her. I couldn't have." : "I heard what you said. " +
+			"I'd have told her. ... No, I wouldn't."));
+		close;
+	}
+	mes "I found a hole! It's between the ^0000FFwest and the east chamber^000000, and it's always open, whatever " +
+		"the Heart does. Your map has it.";
+	mes "You've got to breathe out first. Brokka can't do it. We tried. He's all right.";
+	close;
+}
+
+//===== The way in, once in a while ==========================
+// Whoever let her think so and finished Nobody's Hammer: once an hour (ForgeWatch), or every 30 minutes for those who
+// have the wardens' watch in Skyfall too (WardensWatch in vault_orders.txt), a blow that kills them on one of the
+// Forge's Heart's maps leaves them at half HP by that map's way in.
+-	script	QueensChoice	-1,{
+OnPCDieEvent:
+	if (A5Queen != 2 || checkquest(95028) != 2 || ForgeWatch > gettimetick(2) || inarray(.Map$, strcharinfo(3)) < 0)
+		end;
+	addtimer 1500, strnpcinfo(3) + "::OnUp";
+	end;
+
+OnUp:
+	.@k = inarray(.Map$, strcharinfo(3));
+	if (!isdead() || .@k < 0)
+		end;
+	.@wait = A5Side == 2 && checkquest(95016) == 2 ? 1800 : 3600;
+	ForgeWatch = gettimetick(2) + .@wait;
+	recovery 0, getcharid(0);
+	percentheal -50, 0;
+	warp .Map$[.@k], .X[.@k], .Y[.@k];
+	dispbottom "Svava chooses you, and you get up by the way in. She can do that again in " +
+		callfunc("F_WaitText", .@wait) + ".", 0x99CCFF;
+	end;
+
+OnInit:
+	setarray .Map$, "a5_works", "a5_beds", "a5_heart";
+	setarray .X, 27, 150, 159;
+	setarray .Y, 268, 24, 21;
+	end;
+}
+
+//===== Cold Footprints ======================================
+// Orm didn't wait for the hammer (95029). A5Cold is how many of his five patches of cold ground have been found. Only
+// the next one shows (HeartValves), and the last one found says where it is (F_ColdHint). Nothing marks them, since
+// following them is the puzzle.
+a5_heart,155,15,6	script	Egil#fh	4_M_JOB_KNIGHT1,{
+	mes "[Egil]";
+	switch (checkquest(95029)) {
+	case -1:
+		mes "They let me bring her a cup. She doesn't drink it. She says thank you, though, so I keep bringing it.";
+		if (BaseLevel < 194)
+			close;
+		mes "You could look for somebody for me. ^0000FFOrm.^000000 He had the place next to mine. He got up one " +
+			"night, and he didn't wait for the hammer, and he took the whole chill of the hall with him.";
+		next;
+		mes "[Egil]";
+		mes "He leaves ^0000FFcold ground^000000 where he's stood. It won't melt, not even here. Follow it: you'll " +
+			"only see the next one when you've found the last. And you'll have to ^0000FFbeat the Heart^000000 to " +
+			"get through after him.";
+		mes "^777777(" + callfunc("F_PowerLine", 194, 200) + ")^000000";
+		next;
+		if (select("I'll look for him:Not now") == 2)
+			close;
+		setquest 95029;
+		A5Cold = 0;
+		callfunc "F_ColdHint";
+		questinfo_refresh;
+		mes "[Egil]";
+		mes "He went out ^0000FFnorth from here, past the anvil, to the wide place where the cave turns east^000000. " +
+			"Tell him I've kept his cup. Tell him there's no hurry.";
+		close;
+	case 1:
+		mes A5Cold ? "You've found " + A5Cold + " of them? Then you're ahead of me. ^0000FFThe last one " +
+			"you found shows you which way he went.^000000" : "^0000FFNorth from here, past the anvil, to the wide " +
+			"place where the cave turns east.^000000";
+		callfunc "F_ColdHint";
+		close;
+	}
+	mes "He's sitting down, you say? With his boots off? ^777777He looks into the cup for a while, and then he " +
+		"drinks it.^000000 Good. That's good.";
+	close;
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(95029) == -1 && BaseLevel >= 194";
+	end;
+}
+
+-	script	ColdGround	-1,2,2,{
+	end;
+
+OnTouch:
+	.@k = atoi(replacestr(strnpcinfo(2), "cold", ""));
+	if (checkquest(95029) != 1 || A5Cold != .@k)
+		end;
+	A5Cold++;
+	specialeffect2 EF_COLDHIT;
+	callfunc "F_ColdHint";
+	end;
+}
+a5_heart,172,76,0	duplicate(ColdGround)	#cold0	HIDDEN_NPC,2,2
+a5_heart,244,55,0	duplicate(ColdGround)	#cold1	HIDDEN_NPC,2,2
+a5_heart,256,128,0	duplicate(ColdGround)	#cold2	HIDDEN_NPC,2,2
+a5_heart,202,176,0	duplicate(ColdGround)	#cold3	HIDDEN_NPC,2,2
+a5_heart,200,262,0	duplicate(ColdGround)	#cold4	HIDDEN_NPC,2,2
+
+// F_ColdHint: where Orm went from the last patch the attached player found, if they're looking. The quest log keeps it
+// too, word for word (97020 to 97024, one for each patch).
+function	script	F_ColdHint	{
+	.@looking = checkquest(95029) == 1;
+	for (.@i = 1; .@i <= 5; .@i++)
+		callfunc "F_ClueNotes", 97019 + .@i, .@looking && A5Cold == .@i;
+	if (!.@looking)
+		return;
+	setarray .@hint$, "Cold Footprints: north from where you come in, past the anvil, where the cave turns east.",
+		"Boot prints, going east. They go on around the bend, and then through the low valve in the southeast.",
+		"The prints go right past the anvil in the Sink. Then north, up the narrow passage, and along the wall on " +
+			"his right.",
+		"He walked all the way around the lake, by the top. The prints go back down on the other side, to where the " +
+			"wall has a crack in it.",
+		"He put his hand on the crack, and turned around. Then it's back past the anvil, out by the valve at the very " +
+			"top, and northwest until there's no more cave.",
+		"He sat down here for a bit. The last ones go east, along the top wall, for as long as there's cave.";
+	dispbottom .@hint$[A5Cold], 0x99DDFF;
+	return;
+}
+
+a5_heart,261,256,2	script	Orm#fh	4_M_NFDEADSWDMAN,{
+	mes "[Orm]";
+	if (checkquest(95029) != 1 || A5Cold < 5) {
+		mes checkquest(95029) == 2 ? "Still here. Still no hurry. Sit down, if you like. It's warm, if you put your " +
+			"feet there." : "^777777He's sitting with his back to the wall and his boots beside him. He nods at you, " +
+			"and goes back to not doing anything.^000000";
+		close;
+	}
+	mes "Did Egil send you? He would. He can't stand an empty chair.";
+	mes "I'm not lost. I heard somebody say we could go, and I thought, I'll go now, then, before there's a line. " +
+		"And I got this far, and it was quiet, and I took my boots off.";
+	next;
+	callfunc "F_SideDone", 95029, "#ForgeLegacy", 8, 200, "Cold Footprints";
+	callfunc "F_ColdHint";
+	callfunc "F_SkySidePay", 60578;
+	mes "[Orm]";
+	mes "Two hundred years, and nobody ever asked me to sit down. Tell him it's good. Tell him to try it.";
+	mes "I'll go on up in a while. You take these. I've got no pockets.";
+	close;
+
+OnInit:
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(95029) == 1 && A5Cold == 5";
+	end;
+}

@@ -32,9 +32,9 @@ item on the board.
   dishes and the fifth re-forging step, then Rimeholt Asunder and the Allfather's Vault, where monsters slide, halls
   have rules and a voice gives orders, with the rest of its story, five side quests in all and a hat, then the Sky
   Fortress and the Temple of the Demon God as Memory Instances, and the Atlas tree for Waystone runs. Then the Forge's
-  Heart (levels 185 to 200), so far with the Unlit Forge, a line of machines players break piece by piece, and the
-  Restless Hall, where the dead leave their weapons standing and sit down to a truce, with their bosses, the first four
-  parts of the story, three side quests and the sixth re-forging step.
+  Heart (levels 185 to 200): the Unlit Forge, a line of machines players break piece by piece, the Restless Hall, where
+  the dead leave their weapons standing and sit down to a truce, and the Heart itself, whose doors turn over when a player
+  strikes an anvil, with their bosses, the whole story, four side quests, a hat and the sixth re-forging step.
 
 ## Next
 

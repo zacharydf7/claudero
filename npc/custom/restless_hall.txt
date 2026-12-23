@@ -283,7 +283,8 @@ OnInit:
 	.For = 240;
 	.Every = 3600;
 	.Stand = 5;
-	setarray $@FeastGoods, 60579, 60580, 60581, 60582;	// Casting Sand, Cold Rivet, Mead Dregs, Frayed Banner
+	// Casting Sand, Cold Rivet, Mead Dregs, Frayed Banner, Hoop Ash, Heart Slag
+	setarray $@FeastGoods, 60579, 60580, 60581, 60582, 60583, 60584;
 	for (.@i = 0; .@i < 7; .@i++)
 		disablenpc "Guest#hg" + .@i;
 	initnpctimer;
@@ -307,9 +308,9 @@ OnTimer1000:
 		$@FeastStage = 2;
 		.At = gettimetick(2) + .For;
 		for (.@i = 0; .@i < 12; .@i++) {
-			$@FeastWant[.@i] = $@FeastGoods[rand(4)];
+			$@FeastWant[.@i] = $@FeastGoods[rand(6)];
 			do {
-				$@FeastGive[.@i] = $@FeastGoods[rand(4)];
+				$@FeastGive[.@i] = $@FeastGoods[rand(6)];
 			} while ($@FeastGive[.@i] == $@FeastWant[.@i]);
 			if (.@i < 7)
 				enablenpc "Guest#hg" + .@i;
@@ -580,6 +581,8 @@ OnInit:
 		"You know which side I was on. It's on the list. You wrote me down anyway.",
 		"I've sat here all this time without saying where I'm from. I didn't want to spoil it for the others.",
 		"I told them, tonight. Do you know what they said? \"Which side was that?\" None of them could remember.";
+	if (strnpcinfo(2) == "")
+		end;
 	.@g = atoi(replacestr(strnpcinfo(2), "hg", ""));
 	if (.@g < 7) {
 		questinfo QTYPE_CLICKME, QMARK_GREEN, "$@FeastStage == 2";
@@ -839,8 +842,8 @@ a5_beds,140,28,5	script	Aslaug#rh	4_F_CRU,{
 		completequest 95024;
 		questinfo_refresh;
 		mes "[Aslaug]";
-		mes "So the pit's open to you. As soon as somebody's found the ladder. ^777777(The story goes on in a later " +
-			"update.)^000000";
+		mes "So the pit's open to you. It's in the middle of the hall, and there's a ladder. ^0000FFShe's at the bottom, " +
+			"in the west chamber.^000000 Mind the anvils. Everything down there comes when you hit one.";
 		close;
 	}
 	mes "You can hear her now, can't you, now that you know? One stroke, and then she waits. I think she's reading " +
@@ -919,10 +922,25 @@ a5_beds,150,134,4	script	Pit#rh	HIDDEN_NPC,{
 	mes "[Pit]";
 	mes "^777777You can't see the bottom. A hammer falls down there: one stroke, and a long wait, and then another " +
 		"one.^000000";
-	mes checkquest(95024) == 2 ? "^777777Five of the slain stand back from the edge for you. There's no ladder yet. " +
-		"(The way down comes in a later update.)^000000" : "^777777Every one of the slain who walks by looks at you, " +
-		"and then at the edge, and shakes their head.^000000";
+	.@area = inarray($@A5Maps$, "a5_heart");
+	if (checkquest(95024) != 2)
+		mes "^777777Every one of the slain who walks by looks at you, and then at the edge, and shakes their head.^000000";
+	else if (callfunc("F_ActLocked", 5, .@area))
+		mes "^777777Five of the slain stand back from the edge for you. The ladder's so hot that you can't hold it. You " +
+			"need to be ^0000FFlevel " + $@A5EnterLevel[.@area] + "^777777 to go down there.^000000";
+	else {
+		mes "^777777Five of the slain stand back from the edge for you. The ladder's warm.^000000";
+		if (select("Climb down to the Forge's Heart:Stay here") == 1) {
+			warp "a5_heart", 159, 21;
+			end;
+		}
+	}
 	close;
+
+OnInit:
+	// The way to Nobody's Hammer's last two parts (forges_heart.txt).
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(95024) == 2 && checkquest(95028) != 2";
+	end;
 }
 
 //===== The Third Bench ======================================

@@ -1659,3 +1659,17 @@ Body:
     HairColor: 5
     ClothColor: 2
     Weapon: Jamadhar
+  - Mob: A5_MISFORGED_REAVER
+    Sprite: CH1_IMMORTAL_CORPS1
+  - Mob: A5_MISFORGED_FLENSER
+    Sprite: CH1_IMMORTAL_CORPS2
+  - Mob: A5_CINDER_HOOP
+    Sprite: CH1_FIRELOOP
+  - Mob: A5_MISFORGED_MAW
+    Sprite: CH1_IMMORTAL_CORPS3
+  - Mob: A5_COALPAW
+    Sprite: EP18_HOT_MOLAR
+  - Mob: A5_WALKING_CRUCIBLE
+    Sprite: ECO_LAVA_GOLEM
+  - Mob: A5_LAST_ORDER
+    Sprite: CH1_MD_HEMEL

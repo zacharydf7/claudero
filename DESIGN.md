@@ -924,6 +924,12 @@ to the next, so a new player always knows where to go and never has to look up a
   trade the area's materials and tell stories, five of them named by each player (95025).
 - Its boss, the Third Bench (ThirdBench), is a party of five. The boss monster itself waits hidden while they fight, and
   dies in equal parts to everybody who brought one of them down, so its tomb, trophy, EXP and drops work as ever.
+- The Forge's Heart (levels 195 to 200, npc/custom/forges_heart.txt) is its third, down the hall's pit, for a character
+  the Third Bench has let through. Five chambers lie in a ring with a valve between each two (HeartValves), and two valves
+  are always shut (setwall), so the map is always in two parts and nobody is ever alone in one. A stroke on a chamber's
+  anvil turns both on (F_HeartBeat) and walks 4, 8 or 12 of the monsters from behind the valve that opens to that anvil.
+- Its boss, the Last Order, falls to hits or to strokes on its own anvil, each 4% of its HP for every class. Whoever is in
+  its chamber then gets 6 Heartsparks on the account (#Heartsparks), which a mythic unique will cost.
 - Every act map is a clone of an official map with its own name, monsters and NPCs, so official content stays where
   it was and can be replaced piece by piece. deploy/maps.py builds the clones on the server and in the client.
 - Each area shows its name and recommended power when a player walks in.

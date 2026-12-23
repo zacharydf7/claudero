@@ -1470,6 +1470,27 @@ QuestInfoList[95026] = {
 	},
 	Summary = "The Restless Hall"
 }
+QuestInfoList[95027] = {
+	Title = "Nobody's Hammer: What She Was Told",
+	Description = {
+		"The one with the hammer is in the west chamber of the Forge's Heart, down the pit in the Restless Hall. She thinks the Allfather gave her orders, and you know that they were Memory's. Tell her, or don't: you can't change it later. Then keep what the Heart brings away from her for nine strokes, 20 seconds each, and talk to her again. If one gets within 2 cells of her, she starts that stroke again."
+	},
+	Summary = "The Forge's Heart"
+}
+QuestInfoList[95028] = {
+	Title = "Nobody's Hammer: The Last Order",
+	Description = {
+		"The forge made a king for a war nobody's coming to. Beat the Last Order in the northwest of the Forge's Heart, in the upper chamber, then talk to the one with the hammer in the west chamber. The king's own anvil glows every 12 seconds. Strike it while it glows, and the stroke goes right through him. He's back about an hour after he falls."
+	},
+	Summary = "The Forge's Heart"
+}
+QuestInfoList[95029] = {
+	Title = "Cold Footprints",
+	Description = {
+		"Orm left the Restless Hall without waiting for the hammer. He leaves cold ground where he's stood, and you only see the next patch once you've found the last. Start north of the way into the Forge's Heart, past the anvil, where the cave turns east. Each patch tells you where the next one is, and your quest log keeps the latest clue. When you find Orm, talk to him."
+	},
+	Summary = "The Forge's Heart"
+}
 
 -- Act 2 (npc/custom/act2_quests.txt)
 QuestInfoList[90101] = {
@@ -2078,6 +2099,13 @@ QuestInfoList[96066] = {
 	},
 	Summary = "Act 5"
 }
+QuestInfoList[96067] = {
+	Title = "Hat: Small Loud Heart",
+	Description = {
+		"The Hatter in the Act 5 camp will make you a Small Loud Heart for 30 Cold Rivet, 30 Frayed Banner, 40 Heart Slag, 5 Spare Part, 5 Shared Cup, 5 Severed Link and 400,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "Act 5"
+}
 QuestInfoList[97001] = {
 	Title = "Notes: The Gardener's Journal",
 	Description = {
@@ -2274,4 +2302,44 @@ QuestInfoList[97019] = {
 		"- Aslaug: \"She never took her boots off. She brought nothing with her. She didn't sleep.\""
 	},
 	Summary = "The Restless Hall"
+}
+QuestInfoList[97020] = {
+	Title = "Cold Footprints: Patch 1",
+	Description = {
+		"What you saw at the last patch you found:",
+		"Boot prints, going east. They go on around the bend, and then through the low valve in the southeast."
+	},
+	Summary = "The Forge's Heart"
+}
+QuestInfoList[97021] = {
+	Title = "Cold Footprints: Patch 2",
+	Description = {
+		"What you saw at the last patch you found:",
+		"The prints go right past the anvil in the Sink. Then north, up the narrow passage, and along the wall on his right."
+	},
+	Summary = "The Forge's Heart"
+}
+QuestInfoList[97022] = {
+	Title = "Cold Footprints: Patch 3",
+	Description = {
+		"What you saw at the last patch you found:",
+		"He walked all the way around the lake, by the top. The prints go back down on the other side, to where the wall has a crack in it."
+	},
+	Summary = "The Forge's Heart"
+}
+QuestInfoList[97023] = {
+	Title = "Cold Footprints: Patch 4",
+	Description = {
+		"What you saw at the last patch you found:",
+		"He put his hand on the crack, and turned around. Then it's back past the anvil, out by the valve at the very top, and northwest until there's no more cave."
+	},
+	Summary = "The Forge's Heart"
+}
+QuestInfoList[97024] = {
+	Title = "Cold Footprints: Patch 5",
+	Description = {
+		"What you saw at the last patch you found:",
+		"He sat down here for a bit. The last ones go east, along the top wall, for as long as there's cave."
+	},
+	Summary = "The Forge's Heart"
 }

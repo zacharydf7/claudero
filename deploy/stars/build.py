@@ -75,12 +75,12 @@ def map_cells(name):
     raise SystemExit('%s is in no map cache' % name)
 
 
-def walk_steps(name, start):
-    """{cell: steps} for every cell of the map that can be walked to from start."""
+def walk_steps(name, start, walls=()):
+    """{cell: steps} for every cell of the map that can be walked to from start, with walls on some of its cells."""
     width, _, cells = map_cells(name)
 
     def walkable(x, y):
-        return cells[y * width + x] in (0, 3, 6)
+        return cells[y * width + x] in (0, 3, 6) and (x, y) not in walls
     found, queue = {start: 0}, deque([start])
     while queue:
         x, y = queue.popleft()

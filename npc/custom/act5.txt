@@ -7,7 +7,7 @@
 //= Adrift (windscar_adrift.txt) and Cloudbreak Coil (cloudbreak_coil.txt), the heights and the ridge broken loose, then
 //= Rimeholt Asunder (rimeholt_asunder.txt) and the Allfather's Vault (allfathers_vault.txt and vault_orders.txt). Under
 //= the old forge, the Forge's Heart (#237) starts with the Unlit Forge (unlit_forge.txt) and goes on below it with the
-//= Restless Hall (restless_hall.txt).
+//= Restless Hall (restless_hall.txt), and down its pit with the Forge's Heart itself (forges_heart.txt).
 //=
 //= Skyreach > Windscar Heights > Cloudbreak Ridge > Rimeholt F1 to F3 > Allfather's Temple F1 to F3 > Einherjar Forge
 //= > Hall of the Slain, with side ways: the Wyrm's Roost below Cloudbreak Ridge, and the hall's back door to the
@@ -35,6 +35,7 @@ a5_coil	mapflag	loadevent
 a5_rime	mapflag	loadevent
 a5_works	mapflag	loadevent
 a5_beds	mapflag	loadevent
+a5_heart	mapflag	loadevent
 
 //===== Warps ================================================
 // As in the other acts, each warp sits where the original map's own warp was, and exits whose original neighbors
@@ -679,6 +680,175 @@ a5_beds,194,159,3,3	monster	Slain Warlock	31652,1,25000,10000
 a5_beds,150,205,0,0	boss_monster	The Third Bench	31655,1,1800000
 a5_beds,150,19,0	warp	a5_beds_works	1,1,a5_works,243,30
 
+// The Forge's Heart (195-200): five chambers in a ring, with valves between them that the anvils turn over
+// (forges_heart.txt). Reavers and Flensers are everywhere, Maws in the West and Upper chambers, Coalpaws in the East one
+// and the Sink, Hoops in the Lower and Upper ones, one to a screen, and Crucibles by the valves. Nothing spawns in the
+// south hall, where the way back up is, or around the Last Order in the northwest.
+a5_heart,86,41,6,6	monster	Misforged Reaver	31668,1
+a5_heart,144,74,6,6	monster	Misforged Reaver	31668,1
+a5_heart,190,55,6,6	monster	Misforged Reaver	31668,1
+a5_heart,121,39,6,6	monster	Misforged Reaver	31668,1
+a5_heart,57,25,6,6	monster	Misforged Reaver	31668,1
+a5_heart,117,66,6,6	monster	Misforged Reaver	31668,1
+a5_heart,203,29,6,6	monster	Misforged Reaver	31668,1
+a5_heart,173,79,6,6	monster	Misforged Reaver	31668,1
+a5_heart,140,48,6,6	monster	Misforged Reaver	31668,1
+a5_heart,103,37,6,6	monster	Misforged Reaver	31668,1
+a5_heart,70,173,6,6	monster	Misforged Reaver	31668,1
+a5_heart,96,125,6,6	monster	Misforged Reaver	31668,1
+a5_heart,118,175,6,6	monster	Misforged Reaver	31668,1
+a5_heart,156,132,6,6	monster	Misforged Reaver	31668,1
+a5_heart,50,70,6,6	monster	Misforged Reaver	31668,1
+a5_heart,44,133,6,6	monster	Misforged Reaver	31668,1
+a5_heart,170,176,6,6	monster	Misforged Reaver	31668,1
+a5_heart,39,164,6,6	monster	Misforged Reaver	31668,1
+a5_heart,60,102,6,6	monster	Misforged Reaver	31668,1
+a5_heart,125,131,6,6	monster	Misforged Reaver	31668,1
+a5_heart,144,158,6,6	monster	Misforged Reaver	31668,1
+a5_heart,98,150,6,6	monster	Misforged Reaver	31668,1
+a5_heart,85,100,6,6	monster	Misforged Reaver	31668,1
+a5_heart,141,107,6,6	monster	Misforged Reaver	31668,1
+a5_heart,171,154,6,6	monster	Misforged Reaver	31668,1
+a5_heart,85,216,6,6	monster	Misforged Reaver	31668,1
+a5_heart,126,213,6,6	monster	Misforged Reaver	31668,1
+a5_heart,142,253,6,6	monster	Misforged Reaver	31668,1
+a5_heart,182,227,6,6	monster	Misforged Reaver	31668,1
+a5_heart,233,252,6,6	monster	Misforged Reaver	31668,1
+a5_heart,45,234,6,6	monster	Misforged Reaver	31668,1
+a5_heart,199,261,6,6	monster	Misforged Reaver	31668,1
+a5_heart,85,187,6,6	monster	Misforged Reaver	31668,1
+a5_heart,154,225,6,6	monster	Misforged Reaver	31668,1
+a5_heart,214,224,6,6	monster	Misforged Reaver	31668,1
+a5_heart,116,186,6,6	monster	Misforged Reaver	31668,1
+a5_heart,45,257,6,6	monster	Misforged Reaver	31668,1
+a5_heart,170,203,6,6	monster	Misforged Reaver	31668,1
+a5_heart,65,220,6,6	monster	Misforged Reaver	31668,1
+a5_heart,202,116,6,6	monster	Misforged Reaver	31668,1
+a5_heart,244,118,6,6	monster	Misforged Reaver	31668,1
+a5_heart,211,173,6,6	monster	Misforged Reaver	31668,1
+a5_heart,251,158,6,6	monster	Misforged Reaver	31668,1
+a5_heart,243,190,6,6	monster	Misforged Reaver	31668,1
+a5_heart,212,142,6,6	monster	Misforged Reaver	31668,1
+a5_heart,223,108,6,6	monster	Misforged Reaver	31668,1
+a5_heart,243,36,6,6	monster	Misforged Reaver	31668,1
+a5_heart,230,76,6,6	monster	Misforged Reaver	31668,1
+a5_heart,262,75,6,6	monster	Misforged Reaver	31668,1
+a5_heart,241,56,6,6	monster	Misforged Reaver	31668,1
+a5_heart,101,52,6,6	monster	Misforged Flenser	31669,1
+a5_heart,158,72,6,6	monster	Misforged Flenser	31669,1
+a5_heart,72,35,6,6	monster	Misforged Flenser	31669,1
+a5_heart,204,43,6,6	monster	Misforged Flenser	31669,1
+a5_heart,145,61,6,6	monster	Misforged Flenser	31669,1
+a5_heart,120,53,6,6	monster	Misforged Flenser	31669,1
+a5_heart,131,74,6,6	monster	Misforged Flenser	31669,1
+a5_heart,145,87,6,6	monster	Misforged Flenser	31669,1
+a5_heart,116,149,6,6	monster	Misforged Flenser	31669,1
+a5_heart,92,168,6,6	monster	Misforged Flenser	31669,1
+a5_heart,56,156,6,6	monster	Misforged Flenser	31669,1
+a5_heart,62,86,6,6	monster	Misforged Flenser	31669,1
+a5_heart,54,171,6,6	monster	Misforged Flenser	31669,1
+a5_heart,52,117,6,6	monster	Misforged Flenser	31669,1
+a5_heart,41,149,6,6	monster	Misforged Flenser	31669,1
+a5_heart,122,116,6,6	monster	Misforged Flenser	31669,1
+a5_heart,84,183,6,6	monster	Misforged Flenser	31669,1
+a5_heart,142,144,6,6	monster	Misforged Flenser	31669,1
+a5_heart,157,162,6,6	monster	Misforged Flenser	31669,1
+a5_heart,105,163,6,6	monster	Misforged Flenser	31669,1
+a5_heart,83,113,6,6	monster	Misforged Flenser	31669,1
+a5_heart,149,206,6,6	monster	Misforged Flenser	31669,1
+a5_heart,215,243,6,6	monster	Misforged Flenser	31669,1
+a5_heart,189,244,6,6	monster	Misforged Flenser	31669,1
+a5_heart,216,260,6,6	monster	Misforged Flenser	31669,1
+a5_heart,233,235,6,6	monster	Misforged Flenser	31669,1
+a5_heart,118,229,6,6	monster	Misforged Flenser	31669,1
+a5_heart,249,251,6,6	monster	Misforged Flenser	31669,1
+a5_heart,138,237,6,6	monster	Misforged Flenser	31669,1
+a5_heart,110,202,6,6	monster	Misforged Flenser	31669,1
+a5_heart,197,217,6,6	monster	Misforged Flenser	31669,1
+a5_heart,77,201,6,6	monster	Misforged Flenser	31669,1
+a5_heart,168,223,6,6	monster	Misforged Flenser	31669,1
+a5_heart,255,138,6,6	monster	Misforged Flenser	31669,1
+a5_heart,260,122,6,6	monster	Misforged Flenser	31669,1
+a5_heart,207,100,6,6	monster	Misforged Flenser	31669,1
+a5_heart,212,189,6,6	monster	Misforged Flenser	31669,1
+a5_heart,203,129,6,6	monster	Misforged Flenser	31669,1
+a5_heart,219,155,6,6	monster	Misforged Flenser	31669,1
+a5_heart,243,94,6,6	monster	Misforged Flenser	31669,1
+a5_heart,249,69,6,6	monster	Misforged Flenser	31669,1
+a5_heart,230,65,6,6	monster	Misforged Flenser	31669,1
+a5_heart,44,133,6,6	monster	Misforged Maw	31671,1,20000,10000
+a5_heart,170,176,6,6	monster	Misforged Maw	31671,1,20000,10000
+a5_heart,39,164,6,6	monster	Misforged Maw	31671,1,20000,10000
+a5_heart,60,102,6,6	monster	Misforged Maw	31671,1,20000,10000
+a5_heart,125,131,6,6	monster	Misforged Maw	31671,1,20000,10000
+a5_heart,144,158,6,6	monster	Misforged Maw	31671,1,20000,10000
+a5_heart,98,150,6,6	monster	Misforged Maw	31671,1,20000,10000
+a5_heart,85,100,6,6	monster	Misforged Maw	31671,1,20000,10000
+a5_heart,141,107,6,6	monster	Misforged Maw	31671,1,20000,10000
+a5_heart,171,154,6,6	monster	Misforged Maw	31671,1,20000,10000
+a5_heart,116,149,6,6	monster	Misforged Maw	31671,1,20000,10000
+a5_heart,92,168,6,6	monster	Misforged Maw	31671,1,20000,10000
+a5_heart,56,156,6,6	monster	Misforged Maw	31671,1,20000,10000
+a5_heart,45,234,6,6	monster	Misforged Maw	31671,1,20000,10000
+a5_heart,199,261,6,6	monster	Misforged Maw	31671,1,20000,10000
+a5_heart,85,187,6,6	monster	Misforged Maw	31671,1,20000,10000
+a5_heart,154,225,6,6	monster	Misforged Maw	31671,1,20000,10000
+a5_heart,214,224,6,6	monster	Misforged Maw	31671,1,20000,10000
+a5_heart,116,186,6,6	monster	Misforged Maw	31671,1,20000,10000
+a5_heart,45,257,6,6	monster	Misforged Maw	31671,1,20000,10000
+a5_heart,170,203,6,6	monster	Misforged Maw	31671,1,20000,10000
+a5_heart,65,220,6,6	monster	Misforged Maw	31671,1,20000,10000
+a5_heart,149,206,6,6	monster	Misforged Maw	31671,1,20000,10000
+a5_heart,215,243,6,6	monster	Misforged Maw	31671,1,20000,10000
+a5_heart,189,244,6,6	monster	Misforged Maw	31671,1,20000,10000
+a5_heart,216,260,6,6	monster	Misforged Maw	31671,1,20000,10000
+a5_heart,211,173,6,6	monster	Coalpaw	31672,1,20000,10000
+a5_heart,251,158,6,6	monster	Coalpaw	31672,1,20000,10000
+a5_heart,243,190,6,6	monster	Coalpaw	31672,1,20000,10000
+a5_heart,212,142,6,6	monster	Coalpaw	31672,1,20000,10000
+a5_heart,223,108,6,6	monster	Coalpaw	31672,1,20000,10000
+a5_heart,255,138,6,6	monster	Coalpaw	31672,1,20000,10000
+a5_heart,260,122,6,6	monster	Coalpaw	31672,1,20000,10000
+a5_heart,207,100,6,6	monster	Coalpaw	31672,1,20000,10000
+a5_heart,212,189,6,6	monster	Coalpaw	31672,1,20000,10000
+a5_heart,262,75,6,6	monster	Coalpaw	31672,1,20000,10000
+a5_heart,241,56,6,6	monster	Coalpaw	31672,1,20000,10000
+a5_heart,243,94,6,6	monster	Coalpaw	31672,1,20000,10000
+a5_heart,249,69,6,6	monster	Coalpaw	31672,1,20000,10000
+a5_heart,230,65,6,6	monster	Coalpaw	31672,1,20000,10000
+a5_heart,60,28,3,3	monster	Cinder Hoop	31670,1,25000,10000
+a5_heart,108,27,3,3	monster	Cinder Hoop	31670,1,25000,10000
+a5_heart,108,60,3,3	monster	Cinder Hoop	31670,1,25000,10000
+a5_heart,140,48,3,3	monster	Cinder Hoop	31670,1,25000,10000
+a5_heart,151,82,3,3	monster	Cinder Hoop	31670,1,25000,10000
+a5_heart,184,65,3,3	monster	Cinder Hoop	31670,1,25000,10000
+a5_heart,209,32,3,3	monster	Cinder Hoop	31670,1,25000,10000
+a5_heart,49,253,3,3	monster	Cinder Hoop	31670,1,25000,10000
+a5_heart,78,193,3,3	monster	Cinder Hoop	31670,1,25000,10000
+a5_heart,116,224,3,3	monster	Cinder Hoop	31670,1,25000,10000
+a5_heart,119,188,3,3	monster	Cinder Hoop	31670,1,25000,10000
+a5_heart,148,259,3,3	monster	Cinder Hoop	31670,1,25000,10000
+a5_heart,163,224,3,3	monster	Cinder Hoop	31670,1,25000,10000
+a5_heart,197,218,3,3	monster	Cinder Hoop	31670,1,25000,10000
+a5_heart,197,254,3,3	monster	Cinder Hoop	31670,1,25000,10000
+a5_heart,231,255,3,3	monster	Cinder Hoop	31670,1,25000,10000
+a5_heart,50,68,4,4	monster	Walking Crucible	31673,1,20000,10000
+a5_heart,80,38,4,4	monster	Walking Crucible	31673,1,20000,10000
+a5_heart,138,114,4,4	monster	Walking Crucible	31673,1,20000,10000
+a5_heart,144,83,4,4	monster	Walking Crucible	31673,1,20000,10000
+a5_heart,71,179,4,4	monster	Walking Crucible	31673,1,20000,10000
+a5_heart,80,195,4,4	monster	Walking Crucible	31673,1,20000,10000
+a5_heart,110,193,4,4	monster	Walking Crucible	31673,2,20000,10000
+a5_heart,116,177,4,4	monster	Walking Crucible	31673,2,20000,10000
+a5_heart,216,226,4,4	monster	Walking Crucible	31673,1,20000,10000
+a5_heart,221,194,4,4	monster	Walking Crucible	31673,1,20000,10000
+a5_heart,237,115,4,4	monster	Walking Crucible	31673,2,20000,10000
+a5_heart,244,92,4,4	monster	Walking Crucible	31673,2,20000,10000
+a5_heart,205,32,4,4	monster	Walking Crucible	31673,1,20000,10000
+a5_heart,234,35,4,4	monster	Walking Crucible	31673,1,20000,10000
+a5_heart,84,247,0,0	boss_monster	The Last Order	31674,1,3600000
+a5_heart,159,7,0	warp	a5_heart_beds	1,1,a5_beds,150,130
+
 //===== Areas ================================================
 // Act 5's areas and waypoints, for the area banners and waypoints in acts.txt.
 
@@ -689,24 +859,26 @@ OnInit:
 	setarray $@A5Maps$, "a5_camp", "a5_fild01", "a5_fild02", "a5_wyrm01", "a5_wyrm02", "a5_ice01", "a5_ice02",
 		"a5_ice03", "a5_tem01", "a5_tem02", "a5_tem03", "a5_forge", "a5_dun04",
 		"a5_isles", "a5_coil", "a5_rime", "a5_vault01", "a5_vault02",
-		"a5_works", "a5_beds";
+		"a5_works", "a5_beds", "a5_heart";
 	setarray $@A5Names$, "Skyreach", "Windscar Heights", "Cloudbreak Ridge", "Wyrm's Roost F1", "Wyrm's Roost F2",
 		"Rimeholt F1", "Rimeholt F2", "Rimeholt F3", "Allfather's Temple F1", "Allfather's Temple F2",
 		"Allfather's Temple F3", "Einherjar Forge", "Hall of the Slain",
 		"Windscar Adrift", "Cloudbreak Coil", "Rimeholt Asunder", "Allfather's Vault F1", "Allfather's Vault F2",
-		"The Unlit Forge", "The Restless Hall";
-	setarray $@A5MinLevel, 0, 87, 88, 91, 93, 89, 90, 91, 92, 93, 94, 96, 98, 160, 165, 170, 175, 180, 185, 190;
-	setarray $@A5MaxLevel, 0, 89, 90, 93, 95, 91, 92, 93, 94, 95, 96, 98, 99, 164, 169, 174, 179, 185, 189, 194;
+		"The Unlit Forge", "The Restless Hall", "The Forge's Heart";
+	setarray $@A5MinLevel, 0, 87, 88, 91, 93, 89, 90, 91, 92, 93, 94, 96, 98, 160, 165, 170, 175, 180, 185, 190, 195;
+	setarray $@A5MaxLevel, 0, 89, 90, 93, 95, 91, 92, 93, 94, 95, 96, 98, 99, 164, 169, 174, 179, 185, 189, 194, 200;
 	// The quest a character must have finished to travel to an area, 0 for none (F_ActLocked in acts.txt): Skyfall
 	// and the Forge's Heart open with the Valkyrie Queen's. The Forge's Heart's maps ask for a level too, since each
 	// pays more EXP than a character below it should get.
-	setarray $@A5Unlock[13], 90404, 90404, 90404, 90404, 90404, 90404, 95021;
-	setarray $@A5EnterLevel[18], 185, 189;
+	setarray $@A5Unlock[13], 90404, 90404, 90404, 90404, 90404, 90404, 95021, 95024;
+	setarray $@A5EnterLevel[18], 185, 189, 194;
 	setarray $@A5WaypointMaps$, "a5_camp", "a5_fild01", "a5_fild02", "a5_wyrm01", "a5_wyrm02", "a5_ice01",
 		"a5_ice02", "a5_ice03", "a5_tem01", "a5_tem02", "a5_tem03", "a5_forge", "a5_dun04", "a5_isles",
-		"a5_coil", "a5_rime", "a5_vault01", "a5_vault02", "a5_works", "a5_beds";
-	setarray $@A5WaypointX, 100, 200, 347, 271, 115, 157, 151, 149, 100, 28, 120, 140, 48, 197, 66, 218, 143, 151, 27, 135;
-	setarray $@A5WaypointY, 160, 367, 130, 270, 30, 15, 139, 24, 146, 180, 54, 133, 11, 148, 323, 288, 30, 130, 268, 30;
+		"a5_coil", "a5_rime", "a5_vault01", "a5_vault02", "a5_works", "a5_beds", "a5_heart";
+	setarray $@A5WaypointX, 100, 200, 347, 271, 115, 157, 151, 149, 100, 28, 120, 140, 48, 197, 66, 218, 143, 151, 27,
+		135, 165;
+	setarray $@A5WaypointY, 160, 367, 130, 270, 30, 15, 139, 24, 146, 180, 54, 133, 11, 148, 323, 288, 30, 130, 268, 30,
+		24;
 	end;
 }
 
@@ -732,6 +904,7 @@ a5_vault01,146,30,4	duplicate(Waypoint)	Waypoint#416	1_JOURNEY_STONE_D,3,3
 a5_vault02,148,130,4	duplicate(Waypoint)	Waypoint#417	1_JOURNEY_STONE_D,3,3
 a5_works,30,268,4	duplicate(Waypoint)	Waypoint#418	1_JOURNEY_STONE_D,3,3
 a5_beds,135,34,4	duplicate(Waypoint)	Waypoint#419	1_JOURNEY_STONE_D,3,3
+a5_heart,165,28,4	duplicate(Waypoint)	Waypoint#420	1_JOURNEY_STONE_D,3,3
 
 //===== Skyreach =============================================
 // Every service Hunter's Rest has (starter_camp.txt and the files it names), in small groups: the Kafra, Healer and

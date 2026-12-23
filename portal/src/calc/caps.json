@@ -295,7 +295,7 @@
    "band": "forge",
    "name": "The Forge's Heart",
    "minLevel": 185,
-   "maxLevel": 194,
+   "maxLevel": 200,
    "caps": {
     "race": 215,
     "size": 235,

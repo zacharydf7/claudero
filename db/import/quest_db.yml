@@ -737,6 +737,15 @@ Body:
     Title: Names for the Nameless
   - Id: 95026
     Title: Six Full Cups
+  - Id: 95027
+    Title: "Nobody's Hammer: What She Was Told"
+  - Id: 95028
+    Title: "Nobody's Hammer: The Last Order"
+    Targets:
+      - Mob: A5_LAST_ORDER
+        Count: 1
+  - Id: 95029
+    Title: Cold Footprints
   - Id: 90101
     Title: The Embalmer
     Targets:
@@ -969,6 +978,8 @@ Body:
     Title: "Hat: Octopus Hat"
   - Id: 96065
     Title: "Hat: Valkyrie Feather Band"
+  - Id: 96067
+    Title: "Hat: Small Loud Heart"
   - Id: 96066
     Title: "Hat: Gossip Raven"
   # Notes: what a quest's clues say, in the quest log from the last clue until the quest is done (F_ClueNotes).
@@ -1010,3 +1021,13 @@ Body:
     Title: "Where Next: The Forge's Heart"
   - Id: 97019
     Title: "Nobody's Hammer: Four Beds"
+  - Id: 97020
+    Title: "Cold Footprints: Patch 1"
+  - Id: 97021
+    Title: "Cold Footprints: Patch 2"
+  - Id: 97022
+    Title: "Cold Footprints: Patch 3"
+  - Id: 97023
+    Title: "Cold Footprints: Patch 4"
+  - Id: 97024
+    Title: "Cold Footprints: Patch 5"

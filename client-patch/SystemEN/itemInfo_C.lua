@@ -766,6 +766,39 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[60583] = {
+		unidentifiedDisplayName = "Hoop Ash",
+		unidentifiedResourceName = "가짜영혼의고리",
+		unidentifiedDescriptionName = { "It's still trying to roll. From the Cinder Hoops, Coalpaws and Walking Crucibles of the Forge's Heart.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Hoop Ash",
+		identifiedResourceName = "가짜영혼의고리",
+		identifiedDescriptionName = { "It's still trying to roll. From the Cinder Hoops, Coalpaws and Walking Crucibles of the Forge's Heart.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60584] = {
+		unidentifiedDisplayName = "Heart Slag",
+		unidentifiedResourceName = "단단한철조각",
+		unidentifiedDescriptionName = { "It was going to be somebody, and then it wasn't. Still warm. From the Misforged of the Forge's Heart.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Heart Slag",
+		identifiedResourceName = "단단한철조각",
+		identifiedDescriptionName = { "It was going to be somebody, and then it wasn't. Still warm. From the Misforged of the Forge's Heart.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60587] = {
+		unidentifiedDisplayName = "Severed Link",
+		unidentifiedResourceName = "태엽",
+		unidentifiedDescriptionName = { "One clean stroke went through it. From the Last Order.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Severed Link",
+		identifiedResourceName = "태엽",
+		identifiedDescriptionName = { "One clean stroke went through it. From the Last Order.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[60556] = {
 		unidentifiedDisplayName = "Skyfall Tempering Stone",
 		unidentifiedResourceName = "파란색보석",
@@ -15952,6 +15985,17 @@ tbl_custom = {
 		identifiedDescriptionName = { "The crucible of the Unlit Forge made it. It fits you. It would fit anybody.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Middle, Lower^000000", "Weight:^009900 0^000000" },
 		slotCount = 0,
 		ClassNum = 79,
+		costume = true
+	},
+	[60593] = {
+		unidentifiedDisplayName = "Costume Small Loud Heart",
+		unidentifiedResourceName = "챰오브프레임하트",
+		unidentifiedDescriptionName = { "A costume the Hatter made from a Small Loud Heart.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Lower^000000", "Weight:^009900 0^000000" },
+		identifiedDisplayName = "Costume Small Loud Heart",
+		identifiedResourceName = "챰오브프레임하트",
+		identifiedDescriptionName = { "A costume the Hatter made from a Small Loud Heart.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Lower^000000", "Weight:^009900 0^000000" },
+		slotCount = 0,
+		ClassNum = 1261,
 		costume = true
 	},
 	[60573] = {
@@ -48793,6 +48837,83 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[73326] = {
+		unidentifiedDisplayName = "Foil Misforged Reaver Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "ATK +42", "After-cast delay -5%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Misforged Reaver Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "ATK +42", "After-cast delay -5%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73327] = {
+		unidentifiedDisplayName = "Foil Misforged Flenser Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Fire attacks -18%", "FLEE +12", "Resistance to Bleeding +60%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Misforged Flenser Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Fire attacks -18%", "FLEE +12", "Resistance to Bleeding +60%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73328] = {
+		unidentifiedDisplayName = "Foil Cinder Hoop Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Fire magic damage +14%", "DEX +5", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Cinder Hoop Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Fire magic damage +14%", "DEX +5", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73329] = {
+		unidentifiedDisplayName = "Foil Misforged Maw Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +9%", "Damage taken from Fire attacks -9%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Misforged Maw Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +9%", "Damage taken from Fire attacks -9%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73330] = {
+		unidentifiedDisplayName = "Foil Coalpaw Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Movement speed +5%", "AGI +5", "Max HP +4%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Coalpaw Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Movement speed +5%", "AGI +5", "Max HP +4%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73331] = {
+		unidentifiedDisplayName = "Foil Walking Crucible Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "DEF +18", "Damage taken from Fire attacks -14%", "Resistance to Burning +60%", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Walking Crucible Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "DEF +18", "Damage taken from Fire attacks -14%", "Resistance to Burning +60%", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73332] = {
+		unidentifiedDisplayName = "Foil The Last Order Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "ATK +5%", "MATK +5%", "After-cast delay -6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil The Last Order Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "ATK +5%", "MATK +5%", "After-cast delay -6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[73786] = {
 		unidentifiedDisplayName = "Foil Withered Willow Card",
 		unidentifiedResourceName = "이름없는카드",
@@ -63086,6 +63207,72 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[83326] = {
+		unidentifiedDisplayName = "Elite Misforged Reaver Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "ATK +49", "After-cast delay -6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Misforged Reaver Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "ATK +49", "After-cast delay -6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[83327] = {
+		unidentifiedDisplayName = "Elite Misforged Flenser Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Fire attacks -21%", "FLEE +14", "Resistance to Bleeding +70%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Misforged Flenser Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Fire attacks -21%", "FLEE +14", "Resistance to Bleeding +70%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[83328] = {
+		unidentifiedDisplayName = "Elite Cinder Hoop Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Fire magic damage +16%", "DEX +6", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Cinder Hoop Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Fire magic damage +16%", "DEX +6", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[83329] = {
+		unidentifiedDisplayName = "Elite Misforged Maw Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +11%", "Damage taken from Fire attacks -11%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Misforged Maw Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +11%", "Damage taken from Fire attacks -11%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[83330] = {
+		unidentifiedDisplayName = "Elite Coalpaw Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Movement speed +6%", "AGI +6", "Max HP +5%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Coalpaw Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Movement speed +6%", "AGI +6", "Max HP +5%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[83331] = {
+		unidentifiedDisplayName = "Elite Walking Crucible Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "DEF +21", "Damage taken from Fire attacks -16%", "Resistance to Burning +70%", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Walking Crucible Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "DEF +21", "Damage taken from Fire attacks -16%", "Resistance to Burning +70%", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[83786] = {
 		unidentifiedDisplayName = "Elite Withered Willow Card",
 		unidentifiedResourceName = "이름없는카드",
@@ -66168,6 +66355,17 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[62113] = {
+		unidentifiedDisplayName = "The Forge's Heart Album",
+		unidentifiedResourceName = "낡은카드첩",
+		unidentifiedDescriptionName = { "A card album from The Forge's Heart with one card still tucked inside.", "Opens into a random regular card from the Forge's Heart set. If your album already holds the card, a second one is rolled and you keep the one you pick.", "Weight:^009900 2^000000" },
+		identifiedDisplayName = "The Forge's Heart Album",
+		identifiedResourceName = "낡은카드첩",
+		identifiedDescriptionName = { "A card album from The Forge's Heart with one card still tucked inside.", "Opens into a random regular card from the Forge's Heart set. If your album already holds the card, a second one is rolled and you keep the one you pick.", "Weight:^009900 2^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	-- End of card albums.
 }
 
@@ -67346,6 +67544,17 @@ tbl_override = {
 		identifiedDescriptionName = { "The cap of the last nurse to leave Bangungot Hospital, or the first to come back. The Act 1 camp's Hatter can sew one.", "INT +2", "Max SP +5%", "ATK +3%, MATK +3%", "Damage taken from Dark attacks -15%", "When hit, 10% chance to cast Heal Lv 5 on yourself", "Class:^6666CC Headgear^000000", "Defense:^0000FF 4^000000", "Position:^6666CC Upper^000000", "Weight:^009900 10^000000", "Jobs:^6666CC All^000000" },
 		slotCount = 1,
 		ClassNum = 64,
+		costume = false
+	},
+	[15920] = {
+		unidentifiedDisplayName = "Hat",
+		unidentifiedResourceName = "챰오브프레임하트",
+		unidentifiedDescriptionName = { "" },
+		identifiedDisplayName = "Small Loud Heart",
+		identifiedResourceName = "챰오브프레임하트",
+		identifiedDescriptionName = { "It floats by your cheek and beats when you're about to do something stupid. The Act 5 camp's Hatter can sew one.", "All stats +2", "Max HP +5%", "ATK +3%, MATK +3%", "Damage taken from Formless monsters -8%", "Class:^6666CC Headgear^000000", "Position:^6666CC Lower^000000", "Weight:^009900 10^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 1261,
 		costume = false
 	},
 	[18913] = {
@@ -69585,6 +69794,83 @@ tbl_override = {
 		identifiedDisplayName = "The Third Bench Card",
 		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = { "All stats +3", "Max HP +7%", "Max SP +7%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63326] = {
+		unidentifiedDisplayName = "Misforged Reaver Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "ATK +35", "After-cast delay -4%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Misforged Reaver Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "ATK +35", "After-cast delay -4%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63327] = {
+		unidentifiedDisplayName = "Misforged Flenser Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Fire attacks -15%", "FLEE +10", "Resistance to Bleeding +50%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Misforged Flenser Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Fire attacks -15%", "FLEE +10", "Resistance to Bleeding +50%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63328] = {
+		unidentifiedDisplayName = "Cinder Hoop Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Fire magic damage +12%", "DEX +4", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Cinder Hoop Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Fire magic damage +12%", "DEX +4", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63329] = {
+		unidentifiedDisplayName = "Misforged Maw Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +8%", "Damage taken from Fire attacks -8%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Misforged Maw Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +8%", "Damage taken from Fire attacks -8%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63330] = {
+		unidentifiedDisplayName = "Coalpaw Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Movement speed +4%", "AGI +4", "Max HP +3%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Coalpaw Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Movement speed +4%", "AGI +4", "Max HP +3%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63331] = {
+		unidentifiedDisplayName = "Walking Crucible Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "DEF +15", "Damage taken from Fire attacks -12%", "Resistance to Burning +50%", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Walking Crucible Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "DEF +15", "Damage taken from Fire attacks -12%", "Resistance to Burning +50%", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63332] = {
+		unidentifiedDisplayName = "The Last Order Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "ATK +4%", "MATK +4%", "After-cast delay -5%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "The Last Order Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "ATK +4%", "MATK +4%", "After-cast delay -5%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false

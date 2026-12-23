@@ -1480,3 +1480,14 @@ Body:
       bonus bCastrate,-8;
       bonus bMaxSPrate,8;
       bonus bDelayrate,-4;
+  - Combos:
+      - Combo:
+          - Misforged_Reaver_Card
+          - Misforged_Maw_Card
+          - Walking_Crucible_Card
+    Script: |
+      bonus2 bSubEle,Ele_Fire,15;
+      if (getstatus(SC_BURNING)) {
+        bonus bAtkRate,5;
+        bonus bMatkRate,5;
+      }

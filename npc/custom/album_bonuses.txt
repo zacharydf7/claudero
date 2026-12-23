@@ -1097,6 +1097,13 @@ OnInit:
 	callsub S_Card, 63323, 101, 2, 3, 5, 6, 8, 30, 2, 3, 4, 5, 6, 128, 500, 1000, 1500, 2000, 2500;	// Slain Cutthroat Card
 	callsub S_Card, 63324, 8, 1, 2, 3, 4, 5, 1, 1, 2, 3, 3, 3, 28, 1, 2, 3, 4, 5;	// Slain Outrider Card
 	callsub S_Card, 63325, 6, 1, 2, 3, 3, 3, 8, 1, 2, 3, 4, 5, 10, 1, 2, 3, 4, 5;	// The Third Bench Card
+	callsub S_Card, 63326, 13, 4, 7, 11, 14, 18, 26, -1, -2, -3, -4, -4;	// Misforged Reaver Card
+	callsub S_Card, 63327, 103, 2, 3, 5, 6, 8, 30, 1, 2, 3, 4, 5, 127, 500, 1000, 1500, 2000, 2500;	// Misforged Flenser Card
+	callsub S_Card, 63328, 95, 2, 3, 4, 5, 6, 4, 1, 2, 3, 4, 4;	// Cinder Hoop Card
+	callsub S_Card, 63329, 8, 1, 2, 3, 4, 5, 103, 1, 2, 3, 4, 5;	// Misforged Maw Card
+	callsub S_Card, 63330, 37, 1, 2, 3, 4, 4, 1, 1, 2, 3, 4, 4, 8, 1, 2, 3, 3, 3;	// Coalpaw Card
+	callsub S_Card, 63331, 28, 2, 3, 5, 6, 8, 103, 2, 3, 4, 5, 6, 129, 500, 1000, 1500, 2000, 2500;	// Walking Crucible Card
+	callsub S_Card, 63332, 14, 1, 2, 3, 4, 4, 16, 1, 2, 3, 4, 4, 26, -1, -2, -3, -4, -5;	// The Last Order Card
 	callsub S_Card, 63786, 8, 2, 3, 4, 5, 6, 2, 1, 2, 2, 2, 2;	// Withered Willow Card
 	callsub S_Card, 63787, 83, 4, 7, 11, 14, 18, 7, 30, 60, 90, 120, 150;	// Lost Woodsman Card
 	callsub S_Card, 63788, 13, 2, 4, 6, 8, 10, 144, 150, 300, 450, 600, 750;	// Grave Spore Card
