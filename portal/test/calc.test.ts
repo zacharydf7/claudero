@@ -10,7 +10,7 @@ import {
 import { type mythicPowers, MYTHICS } from "../src/calc/mythics.ts";
 import { selfBuffs, withSelfBuffs } from "../src/calc/buffs.ts";
 import { capsYaml } from "../src/calc/capsFile.ts";
-import { buildCheck, characterBand } from "../src/calc/check.ts";
+import { buildCheck, characterBand, characterBuild } from "../src/calc/check.ts";
 import { slotOf } from "../src/calc/character.ts";
 import { Game } from "../src/calc/game.ts";
 import { marksIncome } from "../src/calc/marks.ts";
@@ -24,7 +24,7 @@ import { loadItemUses } from "../src/items.ts";
 import { loadRelics } from "../src/relics.ts";
 import { loadRuns, runMinutes } from "../src/calc/runs.ts";
 import {
-  Bonuses, type Build, computeStatus, ownMastery, savedAccountLayer, type Status, trainedClass,
+  Bonuses, type Build, collectBonuses, computeStatus, ownMastery, savedAccountLayer, type Status, trainedClass,
 } from "../src/calc/status.ts";
 
 const game = Game.load();
@@ -1069,11 +1069,26 @@ test("characterBand_ShouldPickABandThatBenchmarksTheClass_WhenTheLevelFitsTwo", 
   assert.equal(characterBand(game, 4061, 99).key, "emberfall");
 });
 
+test("characterBuild_ShouldRaiseAUniquesOwnBonuses_WhenTheAccountHasRankedItUp", () => {
+  // The Toadskin Sandals give Max HP +200.
+  const maxHp = (uniqueRanks: number[]) => {
+    const build = characterBuild(game, { classId: 7, baseLevel: 60, jobLevel: 50, stats: [30, 30, 30, 30, 30, 30],
+      items: [{ itemId: 61288, equip: 0x40, refine: 0, step: 0, broken: false, cards: [0, 0, 0, 0], options: [] }],
+      skills: new Map(), jobTrained: 1, mastery: [], uniqueRanks });
+    return collectBonuses(game, build, {}).sums.get("bMaxHP");
+  };
+  const ranks = Array(289).fill(0);
+  assert.equal(maxHp(ranks), 200);
+  ranks[288] = 5;
+  assert.equal(maxHp(ranks), 220);
+});
+
 test("buildCheck_ShouldMeasureTheCharacterAndItsBenchmarks_WhenGivenEveryPlayableClass", () => {
   for (const job of game.jobs.values()) {
     const band = characterBand(game, job.id, 60);
     const check = buildCheck(game, { classId: job.id, baseLevel: band.maxLevel, jobLevel: 50,
-      stats: [30, 30, 30, 30, 30, 30], items: [], skills: new Map(), jobTrained: 1, mastery: [] });
+      stats: [30, 30, 30, 30, 30, 30], items: [], skills: new Map(), jobTrained: 1, mastery: [],
+      uniqueRanks: [] });
     for (const row of [...check.entry, ...check.reference]) {
       assert.ok(row.power.dps > 0 && row.power.ehp > 0 && Number.isFinite(row.power.ehp), `${job.name} ${row.label}`);
     }

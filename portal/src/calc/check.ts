@@ -26,6 +26,8 @@ export type SavedCharacter = {
   jobTrained: number;
   /** The account's class mastery ranks (#Mastery). */
   mastery: number[];
+  /** The account's rank for each unique (#UniqueRank). */
+  uniqueRanks: number[];
   /** What the account layer adds, as the game last saved it (AccountLayer), or nothing before its next login. */
   account?: AccountLayer;
 };
@@ -72,7 +74,7 @@ export function characterBuild(game: Game, character: SavedCharacter): Build {
   });
   const build = buildFromRows(game, row, inventory, [...character.skills].map(([id, lv]) => ({ id, lv })));
   return { ...build, trained: (character.jobTrained & 1) + (character.jobTrained & 2) / 2, mastery: character.mastery,
-    account: character.account, caps: capsFor(character.baseLevel) };
+    uniqueRanks: character.uniqueRanks, account: character.account, caps: capsFor(character.baseLevel) };
 }
 
 /**

@@ -1716,6 +1716,15 @@ function	script	F_ItemBonuses	{
 	return .@n;
 }
 
+// callfunc("F_EntryUsed", <entry>): whether inventory entry <entry> (from getinventorylist) is worn, marked as a
+// favorite, refined, re-forged, carded or rented, which keeps it from being used up.
+function	script	F_EntryUsed	{
+	.@e = getarg(0);
+	return @inventorylist_equip[.@e] || @inventorylist_favorite[.@e] || @inventorylist_refine[.@e]
+		|| @inventorylist_card1[.@e] || @inventorylist_card2[.@e] || @inventorylist_card3[.@e]
+		|| @inventorylist_card4[.@e] || @inventorylist_expire[.@e] || @inventorylist_enchantgrade[.@e];
+}
+
 // callfunc("F_SalvageYield", <entry>{, <bulk>}): the Shard Dust the Salvager gives for inventory entry <entry> (from
 // getinventorylist), or 0 if it can't be salvaged. With <bulk> 1 a Masterwork gives 0 too, since the Salvager takes
 // those one at a time. pc_loot_dust (src/map/pc.cpp) repeats this for @lootfilter.
@@ -1740,10 +1749,7 @@ function	script	F_SalvageYield	{
 	}
 	.@e = getarg(0);
 	.@id = originalitem(@inventorylist_id[.@e]);	// a socketed Masterwork as its piece (sockets.txt)
-	if (!.Base[.@id] || (getarg(1, 0) && .Base[.@id] == 2) || @inventorylist_equip[.@e] || @inventorylist_favorite[.@e]
-		|| @inventorylist_refine[.@e] || @inventorylist_card1[.@e] || @inventorylist_card2[.@e]
-		|| @inventorylist_card3[.@e] || @inventorylist_card4[.@e] || @inventorylist_expire[.@e]
-		|| @inventorylist_enchantgrade[.@e])
+	if (!.Base[.@id] || (getarg(1, 0) && .Base[.@id] == 2) || callfunc("F_EntryUsed", .@e))
 		return 0;
 	return callfunc("F_ItemTier", .@id) * .Base[.@id] * (1 + callfunc("F_ItemBonuses", .@e));
 }

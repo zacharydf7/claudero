@@ -129,14 +129,28 @@ class CraftingTests(unittest.TestCase):
         self.assertIn('scale = 100 + 10 * min( refine, 10 ) + ( rolled ? 0 : 5 * max( refine - 10, 0 ) );', engine)
         self.assertIn('endgame = nameid < 62000 && sd->inventory_data[index]->elv >= 100;', engine)
         self.assertIn('if( rolled && endgame )\n\t\t\t\treturn 100;', engine)
-        self.assertIn('return scale * ( 100 + step->bonus - ( endgame && first != nullptr ? first->bonus : 0 ) ) / 100;',
-                      engine)
+        self.assertIn('int32 steps = 100 + UNIQUE_RANK_BONUS * pc_unique_rank( *sd, nameid );', engine)
+        self.assertIn('steps += step->bonus - ( endgame && first != nullptr ? first->bonus : 0 );', engine)
+        self.assertIn('return scale * steps / 100;', engine)
         scripts = (crafting.CUSTOM / 'bonuses.txt').read_text(encoding='utf-8')
         self.assertIn('return 100 + 10 * min(.@refine, 10) + 5 * max(.@refine - 10, 0);', scripts)
         self.assertIn('.@id < 62000 && getiteminfo(.@id, ITEMINFO_EQUIPLEVELMIN) >= 100;', scripts)
         portal = (crafting.ROOT / 'portal/src/calc/status.ts').read_text(encoding='utf-8')
         self.assertIn('100 + 10 * Math.min(level, 10) + 5 * Math.max(level - 10, 0);', portal)
         self.assertIn('itemId < 62000 && equipLevel >= 100 ? 100 : 200;', portal)
+
+    def test_unique_ranks_should_agree_in_the_engine_the_scripts_and_the_portal_when_given_their_settings(self):
+        engine = (crafting.ROOT / 'src/map/pc.cpp').read_text(encoding='utf-8')
+        bonus = int(re.search(r'UNIQUE_RANK_BONUS = (\d+);', engine)[1])
+        most = int(re.search(r'UNIQUE_RANK_MOST = (\d+);', engine)[1])
+        self.assertIn(f'100 + {bonus} * callfunc("F_UniqueRank", getarg(0));',
+                      (crafting.CUSTOM / 'bonuses.txt').read_text(encoding='utf-8'))
+        collector = (crafting.CUSTOM / 'collections.txt').read_text(encoding='utf-8')
+        self.assertIn(f'callfunc("F_UniqueRank", .@id) < {most};', collector)
+        self.assertIn(f"raises the unique's own bonuses by {bonus}%", collector)
+        self.assertIn(f'{bonus} * .@rank + "% on every copy', collector)
+        self.assertIn(f'UNIQUE_RANKS = {{ most: {most}, bonus: {bonus} }};',
+                      (crafting.ROOT / 'portal/src/calc/status.ts').read_text(encoding='utf-8'))
 
     def test_gear_steps_should_take_their_bands_stone_and_level_when_given_the_steps_file(self):
         steps = self.DATA['steps']

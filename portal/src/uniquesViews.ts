@@ -1,9 +1,12 @@
 // The Uniques page: every unique with its effect and bonuses, the skills it supports and its price, the shadow gear
-// sets, and the page that asks before buying one with Marks.
+// sets, a character's spare uniques that can raise a rank, and the pages that ask before either is spent.
 
 import { html, raw } from "hono/html";
+import { optionText } from "./accountViews.ts";
+import { UNIQUE_RANKS } from "./calc/status.ts";
+import { type RankSpare, spareKey } from "./crafting.ts";
 import { DATABASE_RESULTS, descriptionLine, itemIcon, itemLink } from "./databaseViews.ts";
-import type { DbItem } from "./database.ts";
+import type { Database, DbItem } from "./database.ts";
 import type { AccountCharacter } from "./store.ts";
 import { type ShadowSet, UNIQUE_TIERS, type UniqueData, type UniquePick, type UniqueRow } from "./uniques.ts";
 import { count } from "./views.ts";
@@ -32,9 +35,64 @@ function shadowSets(sets: (ShadowSet & { pieces: DbItem[] })[], canBuy: boolean)
         ? html`<br><a href="/uniques/buy?item=${item.id}">Buy</a>` : ""}</td></tr>`))}</tbody></table></div>`;
 }
 
-/** The list of uniques, then the shadow gear sets. `marks` is the account's balance, or null for a visitor. */
-export function uniquesPage(data: UniqueData, pick: UniquePick, rows: UniqueRow[],
-  shadow: (ShadowSet & { pieces: DbItem[] })[], marks: number | null) {
+/** What a signed-in account's Uniques page adds: its Marks, a unique's rank by ID, and the character shown with the
+ * uniques it carries that can raise a rank. */
+export interface UniquesAccount {
+  marks: number;
+  rank: (id: number) => number;
+  characters: AccountCharacter[];
+  character: AccountCharacter | null;
+  spares: RankSpare[];
+}
+
+const spareBonuses = (db: Database, { stack }: RankSpare) =>
+  stack.options.map(([option, value]) => optionText(db, option, value)).join(", ");
+
+/** The spare uniques of the character shown, with what each one's next rank takes. */
+function rankCard(db: Database, { characters, character, spares }: UniquesAccount) {
+  return html`<div class="card" id="ranks"><h2>Rank up your uniques</h2>
+    <p>Every unique has a rank for your whole account, from 0 to ${UNIQUE_RANKS.most}. A spare copy and some Shard Dust
+      raise it by one, and each rank raises the unique's own bonuses by ${UNIQUE_RANKS.bonus}% on any copy your
+      characters wear. The <a href="/guide/loot">Loot guide</a> has the details.</p>
+    ${characters.length ? html`<nav class="journal-filters" aria-label="Character">${characters.map((ch) =>
+      html`<a href="${`/uniques?char=${ch.charId}#ranks`}"${ch.charId === character?.charId
+        ? raw(' class="here" aria-current="page"') : ""}>${ch.name}</a>`)}</nav>` : ""}
+    ${spares.length ? html`<table class="data"><thead><tr><th></th><th>Spare copy</th><th>Next rank</th><th></th></tr>
+      </thead><tbody>${spares.map((spare) => {
+        const item = db.item.get(spare.stack.itemId);
+        return html`<tr><td class="pic">${item ? itemIcon(item) : ""}</td>
+          <td><strong>${item ? itemLink(item) : `Item ${spare.stack.itemId}`}</strong>
+            <div class="desc">${spareBonuses(db, spare)}</div></td>
+          <td>Rank ${spare.rank}, ${count(spare.dust)} Shard Dust</td>
+          <td><a href="${`/uniques/rank?char=${character!.charId}&spare=${encodeURIComponent(spareKey(spare))}`}">Rank
+            up</a></td></tr>`;
+      })}</tbody></table>`
+      : character ? html`<p class="muted">${character.name} isn't carrying a spare unique that can raise a rank. One
+        that's unidentified, worn, marked as a favorite, refined, re-forged or carded doesn't count, and neither does one
+        already at rank ${UNIQUE_RANKS.most}.</p>` : html`<p class="muted">Make a character in the game first.</p>`}</div>`;
+}
+
+/** The page that asks before a character's spare unique is used up for a rank. `dust` is the Shard Dust it can
+ * spend. */
+export function uniqueRankPage(db: Database, character: AccountCharacter, spare: RankSpare, dust: number) {
+  const item = db.item.get(spare.unique);
+  return html`<div class="card"><h2>Raise the ${item?.name ?? `item ${spare.unique}`} to rank ${spare.rank}?</h2>
+    <p>This uses up the spare copy in ${character.name}'s bag for good. It also costs ${count(spare.dust)} Shard Dust,
+      and you have ${count(dust)}. That brings its rank bonus to ${UNIQUE_RANKS.bonus * spare.rank}% on every copy your
+      characters wear. The game does it within seconds while ${character.name} is online, or when ${character.name} next
+      logs in.</p>
+    ${spare.stack.options.length ? html`<p>Its bonuses: ${spareBonuses(db, spare)}</p>` : ""}
+    ${dust < spare.dust ? html`<p class="muted">You need ${count(spare.dust - dust)} more Shard Dust.</p>`
+      : html`<form method="post" action="/uniques/rank" class="actions">
+        <input type="hidden" name="char" value="${character.charId}">
+        <input type="hidden" name="spare" value="${spareKey(spare)}">
+        <button type="submit">Use it up</button></form>`}
+    <p><a href="${`/uniques?char=${character.charId}#ranks`}">Back to the uniques</a></p></div>`;
+}
+
+/** The list of uniques, then the shadow gear sets. `account` is null for a visitor. */
+export function uniquesPage(data: UniqueData, db: Database, pick: UniquePick, rows: UniqueRow[],
+  shadow: (ShadowSet & { pieces: DbItem[] })[], account: UniquesAccount | null) {
   return html`<div class="card">
     <p>Uniques are rare drops that change how you play. Each one's name links to the monsters that drop it. The
       <a href="/guide/loot">Loot guide</a> has the chances, and the <a href="/guide/crafting">Crafting guide</a> explains
@@ -52,15 +110,18 @@ export function uniquesPage(data: UniqueData, pick: UniquePick, rows: UniqueRow[
       : rows.length > DATABASE_RESULTS ? `${count(rows.length)} uniques match. Showing the first ${DATABASE_RESULTS}: `
         + "pick a tier or class, or search, to narrow it down."
       : `${count(rows.length)} ${rows.length === 1 ? "unique matches" : "uniques match"}.`}
-      ${marks === null ? "" : ` You have ${count(marks)} Marks.`}</p>
+      ${account ? ` You have ${count(account.marks)} Marks.` : ""}</p>
   </div>
+  ${account ? rankCard(db, account) : ""}
   ${rows.length ? html`<div class="card"><table class="data">
     <thead><tr><th></th><th>Unique</th><th>Skills</th><th>Price</th></tr></thead>
     <tbody>${rows.slice(0, DATABASE_RESULTS).map((row) => html`<tr><td class="pic">${itemIcon(row.item)}</td>
-      <td><strong>${itemLink(row.item)}</strong><div class="desc">${row.item.description.map(descriptionLine)}</div></td>
+      <td><strong>${itemLink(row.item)}</strong>${account?.rank(row.id)
+        ? html` <span class="badge">Rank ${account.rank(row.id)}</span>` : ""}
+        <div class="desc">${row.item.description.map(descriptionLine)}</div></td>
       <td>${row.skills.length ? row.skills.join(", ") : html`<span class="muted">Any</span>`}</td>
-      <td>${price(row, marks !== null)}</td></tr>`)}</tbody></table></div>` : ""}
-  ${shadow.length ? shadowSets(shadow, marks !== null) : ""}`;
+      <td>${price(row, account !== null)}</td></tr>`)}</tbody></table></div>` : ""}
+  ${shadow.length ? shadowSets(shadow, account !== null) : ""}`;
 }
 
 /** The page that asks which character gets a unique before it's bought for `cost` of the account's `marks`. */

@@ -41,6 +41,8 @@ export type Build = {
   trained?: number;
   /** The account's class mastery ranks by job line, as #Mastery holds them (npc/custom/mastery.txt). */
   mastery?: number[];
+  /** The account's rank for each unique it has raised, by the unique's ID less 61000 (#UniqueRank). */
+  uniqueRanks?: number[];
   /** Buffs that are up, by SC_ name, with their level (buffs.ts). */
   buffs?: Record<string, number>;
   /** Spirit spheres or Gunslinger coins held: each adds 3 mastery ATK. */
@@ -108,11 +110,14 @@ export const refineScale = (level: number): number => 100 + 10 * Math.min(level,
 export const rolledScaleMax = (itemId: number, equipLevel: number): number =>
   itemId < 62000 && equipLevel >= 100 ? 100 : 200;
 
-/** The percentage of its own bonuses a unique gives at a gear step, on top of refining (F_StepScale): an endgame unique
- * starts at step 1, so it gets what a later step gives beyond that. */
-export const stepScale = (steps: GearStep[], itemId: number, equipLevel: number, step = 0): number =>
-  step && refineScales(itemId) ? 100 + steps[step - 1].bonus
-    - (itemId < 62000 && equipLevel >= 100 ? steps[0].bonus : 0) : 100;
+/** The highest rank a unique can have, and the percentage each adds to the unique's own bonuses (collections.txt). */
+export const UNIQUE_RANKS = { most: 5, bonus: 2 };
+
+/** The percentage of its own bonuses a unique gives at a gear step and a rank, on top of refining (F_StepScale): an
+ * endgame unique starts at step 1, so it gets what a later step gives beyond that. */
+export const stepScale = (steps: GearStep[], itemId: number, equipLevel: number, step = 0, rank = 0): number =>
+  refineScales(itemId) ? 100 + UNIQUE_RANKS.bonus * rank + (step ? steps[step - 1].bonus
+    - (itemId < 62000 && equipLevel >= 100 ? steps[0].bonus : 0) : 0) : 100;
 
 /** Bonus totals by bonus name and target, as "bAddRace|RC_Demon" or "bStr", the way the game adds them up. */
 export class Bonuses {
@@ -360,7 +365,8 @@ export function collectBonuses(game: Game, build: Build, params: Record<string, 
     const item = game.item(piece.item);
     worn.add(item.aegis);
     const ctx = { ...base, refine: piece.refine ?? 0 };
-    const stepped = stepScale(game.data.gearSteps, item.id, item.equipLevel ?? 0, piece.step);
+    const stepped = stepScale(game.data.gearSteps, item.id, item.equipLevel ?? 0, piece.step,
+      build.uniqueRanks?.[item.id - 61000]);
     const scale = refineScales(item.id) ? Math.trunc(refineScale(piece.refine ?? 0) * stepped / 100) : 0;
     const rolledMax = rolledScaleMax(item.id, item.equipLevel ?? 0);
     const arrow = piece.slot === "EQI_AMMO";

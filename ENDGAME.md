@@ -648,6 +648,10 @@ their value, and progress should belong to the item's identity rather than one c
 - **Rank 5, Awakened:** the item gains an awakened line. For build-defining uniques, it's an alternate or added
   signature designed by hand. For the rest, it raises the top of every range by 10%. The awakened line is added to
   every copy the account owns, so swapping to a better-rolled copy loses nothing.
+- **Built first (#205): plain ranks.** Every unique has ranks 0 to 5 at the Collector and on the portal
+  (npc/custom/collections.txt). A rank takes a spare copy and 20 Shard Dust for each of the unique's tier and rank, and
+  adds 2% to its own bonuses in pc_refine_scale. It works the same for rolled and fixed uniques, so the rank effects
+  above and the Reliquary are left for later.
 - **Paid by the World Root.** Rank 5 needs World Root milestone materials, which gives the descent a lasting purpose.
 
 ### Ancient uniques

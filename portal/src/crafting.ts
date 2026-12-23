@@ -1,10 +1,11 @@
 import { readFileSync } from "node:fs";
 import { slotCards } from "./accountViews.ts";
 import type { GearStep } from "./calc/game.ts";
-import { refineScale as scaleAt, rolledScaleMax, stepScale } from "./calc/status.ts";
+import { refineScale as scaleAt, rolledScaleMax, stepScale, UNIQUE_RANKS } from "./calc/status.ts";
 import type { Database, DbItem } from "./database.ts";
 import { GEAR_LOCKER } from "./lockers.ts";
 import type { AccountCharacter, ItemHolding, ItemStack } from "./store.ts";
+import type { UniqueEntry } from "./uniques.ts";
 
 /** A family of bonuses as bonuses.txt adds it. */
 export interface AffixFamily {
@@ -65,6 +66,8 @@ export interface CraftingData {
   /** What moving a bonus into gear that rolls its own costs: this many first locks' zeny, and this much Shard Dust for
    * each of its tiers (F_FusePrice, F_FuseDust). */
   move: { locks: number; dust: number };
+  /** The Shard Dust a unique's next rank takes, for each of its tier and rank (F_RankDust). */
+  rankDust: number;
   /** The [first, last] item IDs whose power is set (uniques, set items, mythics and Waystones). */
   fixedPower: [number, number][];
   /** The [first, last] option IDs of the corruptions, which a Corruption Shard writes. */
@@ -116,6 +119,8 @@ export interface GearReview {
    * or fused ones by. */
   scale: number;
   rolledScale: number;
+  /** The account's rank for a unique, which both count; 0 for none. */
+  rank: number;
   /** The corruption's [option, value], when it has one. */
   corruption: [number, number] | null;
   canSocket: boolean;
@@ -143,8 +148,9 @@ export const rollTier = (data: CraftingData, tier: number, level: number, step =
 
 /** A worn item's tier, bonuses, corruption and card slots, as the Artisan's menus read them (crafting.txt), for a
  * character of level `playerLevel` (with none, its bonuses roll at the item's own tier, as F_RollTier's do with no
- * player). */
-export function reviewGear(data: CraftingData, db: Database, stack: ItemStack, playerLevel = Infinity): GearReview {
+ * player) whose account has the unique at `rank`. */
+export function reviewGear(data: CraftingData, db: Database, stack: ItemStack, playerLevel = Infinity, rank = 0):
+  GearReview {
   const original = originalOf(data, stack.itemId);
   const fixed = isFixed(data, original);
   const tier = fixed ? null : itemTier(data, db, original, stack.step);
@@ -157,13 +163,37 @@ export function reviewGear(data: CraftingData, db: Database, stack: ItemStack, p
     return { option, value, best };
   });
   const level = db.item.get(original)?.level ?? 0;
-  const stepped = stepScale(data.steps, original, level, stack.step);
+  const stepped = stepScale(data.steps, original, level, stack.step, rank);
   const scale = Math.trunc((refineScale(data, stack.itemId, stack.refine) || (stepped > 100 ? 100 : 0)) * stepped / 100);
   const most = rolledScaleMax(original, level);
   return { fixed, unique: within(original, data.uniques), tier, rolls, bonuses, corruption,
     scale, rolledScale: Math.min(scale, most === 100 ? 100 : Math.trunc(most * stepped / 100)),
-    canSocket: data.socketable.includes(stack.itemId) };
+    rank, canSocket: data.socketable.includes(stack.itemId) };
 }
+
+/** An account's rank for a unique or a copy of one, from its #UniqueRank (F_UniqueRank). */
+export const uniqueRank = (data: CraftingData, ranks: number[], itemId: number) =>
+  ranks[originalOf(data, itemId) - data.uniques[0]] ?? 0;
+
+/** A carried unique that can be given up for its next rank: the unique, that rank and the Shard Dust it takes. */
+export interface RankSpare { stack: ItemStack; unique: number; rank: number; dust: number }
+
+/** The carried uniques that can raise a rank (F_RankSpare), one of any that are alike. `uniques` has their tiers. */
+export function rankSpares(data: CraftingData, uniques: UniqueEntry[], inventory: ItemStack[], ranks: number[]) {
+  const spares = inventory.flatMap((stack): RankSpare[] => {
+    const unique = originalOf(data, stack.itemId);
+    const rank = uniqueRank(data, ranks, unique) + 1;
+    const tier = uniques.find((entry) => entry.id === unique)?.tier;
+    return tier && stack.identified && !isUsed(stack) && rank <= UNIQUE_RANKS.most
+      ? [{ stack, unique, rank, dust: data.rankDust * tier * rank }] : [];
+  });
+  return [...new Map(spares.map((spare) => [spareKey(spare), spare])).values()];
+}
+
+/** What tells a spare unique from others: the item, the rank it raises to and its bonuses, as F_WebUniqueRank takes
+ * them. */
+export const spareKey = ({ stack, rank }: Pick<RankSpare, "stack" | "rank">) =>
+  `${stack.itemId},${rank},${entryBonuses(stack)}`;
 
 /** The percentage refining to +`level` scales an item's own bonuses by on a unique or mythic (pc_refine_scale); 0 at +0
  * or on other gear. */
@@ -247,7 +277,8 @@ export const isTrade = (kind: string): kind is TradeKind =>
 /** Whether a web request's kind is one the Crafting page lists: a trade, a unique bought with Marks, a refine, a fusion,
  * a re-forge, a card pull, a salvage or a shard spent on gear. */
 export const isCrafting = (kind: string) => isTrade(kind) || kind === "UniqueBuy"
-  || ["Reforge", "Refine", "Fuse", "PullCards", "Salvage", "SalvageOne", "Craft", "CraftKeep"].includes(kind);
+  || ["UniqueRank", "Reforge", "Refine", "Fuse", "PullCards", "Salvage", "SalvageOne", "Craft", "CraftKeep"]
+    .includes(kind);
 
 // The weapon types whose bonuses roll from the ranged and the magic weapons' pools, and the shadow slots in the order
 // of the charms' pools (F_AffixPool), as the item database names them.
@@ -386,6 +417,11 @@ export function craftChoices(data: CraftingData, db: Database, stack: ItemStack,
   };
 }
 
+/** Whether an item is worn, a favorite, refined, re-forged, carded or rented, which keeps it from being used up
+ * (F_EntryUsed). */
+const isUsed = (stack: ItemStack) => Boolean(stack.equip || stack.favorite || stack.refine || stack.cards.some(Boolean)
+  || stack.rental || stack.step);
+
 /**
  * The Shard Dust the Salvager gives for a carried item (F_SalvageYield): its tier times 1 plus its bonuses, twice that
  * for a Masterwork; 0 when it isn't the loot's or is worn, a favorite, refined, re-forged, carded or rented. With
@@ -394,8 +430,7 @@ export function craftChoices(data: CraftingData, db: Database, stack: ItemStack,
 export function salvageYield(data: CraftingData, db: Database, stack: ItemStack, bulk = false) {
   const id = originalOf(data, stack.itemId); // a socketed Masterwork as its piece
   const base = data.salvage.masterworks.includes(id) ? 2 : data.salvage.bases.includes(id) ? 1 : 0;
-  if (!base || (bulk && base === 2) || stack.equip || stack.favorite || stack.refine || stack.cards.some(Boolean)
-    || stack.rental || stack.step) return 0;
+  if (!base || (bulk && base === 2) || isUsed(stack)) return 0;
   return itemTier(data, db, id, 0) * base * (1 + stack.options.length);
 }
 
@@ -499,7 +534,8 @@ export interface ReforgeReview { to: GearStep; stones: number; half: boolean; st
  * Re-forging a worn item (F_Reforge) on an account whose best step by kind of slot is `best`: null when the Artisan
  * can't. Gear needs a rolled bonus. An Act unique's rolls grow with its own bonuses, so only other gear's are listed.
  */
-export function reforgeReview(data: CraftingData, db: Database, stack: ItemStack, best: number[]): ReforgeReview | null {
+export function reforgeReview(data: CraftingData, db: Database, stack: ItemStack, best: number[], rank = 0):
+  ReforgeReview | null {
   const to = nextStep(data, db, stack);
   const item = db.item.get(stack.itemId);
   if (!to || !item) return null;
@@ -508,7 +544,7 @@ export function reforgeReview(data: CraftingData, db: Database, stack: ItemStack
   if (!fixed && !bonuses.length) return null;
   const half = (best[gearKind(item)] ?? 0) >= to.step;
   const tier = itemTier(data, db, original, stack.step);
-  const own = (step: number) => stepScale(data.steps, original, item.level ?? 0, step);
+  const own = (step: number) => stepScale(data.steps, original, item.level ?? 0, step, rank);
   return { to, half, level: Math.max(item.level ?? 0, to.level), stones: half ? Math.trunc(to.stones / 2) : to.stones,
     stats: [data.steps[stack.step - 1]?.stats ?? 0, to.stats], own: fixed ? [own(stack.step), own(to.step)] : null,
     bonuses: fixed && !isEndgame(data, db, original) ? [] : stack.options.map(([option, value]) =>

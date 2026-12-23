@@ -18,7 +18,7 @@ import { savedAccountLayer } from "./calc/status.ts";
 import { COMMUNITY_PLAYERS, communityPage } from "./communityViews.ts";
 import {
   catalystKey, craftChoices, craftOffer, craftTrade, fuseChoices, haveIn, isCrafting, isTrade, materialIds, POOLS,
-  pullCost, reforgeReview, refineTry, salvageAll, salvageYield, type CraftingData,
+  pullCost, rankSpares, reforgeReview, refineTry, salvageAll, salvageYield, spareKey, type CraftingData, uniqueRank,
 } from "./crafting.ts";
 import {
   corruptConfirmPage, craftingPage, fuseConfirmPage, fuseValue, pullConfirmPage, salvageConfirmPage, type BenchView,
@@ -34,7 +34,7 @@ import { monsterYou } from "./drops.ts";
 import type { ItemUses } from "./items.ts";
 import type { Obtainable } from "./obtainable.ts";
 import { findUniques, shadowSetRows, UNIQUE_TIERS, type UniqueData, uniquePrice } from "./uniques.ts";
-import { uniqueBuyPage, uniquesPage } from "./uniquesViews.ts";
+import { uniqueBuyPage, uniqueRankPage, uniquesPage } from "./uniquesViews.ts";
 import { DATABASE_KINDS, databasePage, itemPage, mapPage, monsterPage } from "./databaseViews.ts";
 import {
   decodeSession, encodeSession, FailedLoginLimiter, generatePassword, GM_GROUP, md5Hex, passwordMatches,
@@ -369,16 +369,17 @@ export function createApp(options: AppOptions): Hono<Env> {
       store.accountMarks(account.accountId)]);
     const character = characters.find((ch) => ch.charId === charId) ?? chosenCharacter(c, characters);
     const inventory = character ? await store.characterItems(account.accountId, character.charId, "inventory") : [];
-    const [fails, quests, best, offer] = await Promise.all([
+    const [fails, quests, best, offer, ranks] = await Promise.all([
       store.refineFails(inventory.filter((s) => s.equip).map((s) => s.uniqueId)),
       character ? store.characterQuests(account.accountId, character.charId) : [],
-      store.accountReforged(account.accountId), character ? waitingOffer(account.accountId, character.charId) : null]);
+      store.accountReforged(account.accountId), character ? waitingOffer(account.accountId, character.charId) : null,
+      uniqueRanks(account.accountId)]);
     const forge = { opened: quests.some((q) => q.questId === VALKYRIE_QUEST && q.state === 2), best };
     const mine = requests.filter((r) => isCrafting(r.kind) && r.charId === character?.charId);
     // A refused post's page stays put, since reloading it would post again.
     const reload = !error && character?.online && mine.some(settling) ? PENDING_REFRESH_SECONDS : 0;
     return page(c, "Crafting", craftingPage(crafting, database, pick, holdings,
-      { characters, character, inventory, requests: mine, fails, forge, marks, looks, offer },
+      { characters, character, inventory, requests: mine, fails, forge, marks, ranks, looks, offer },
       hallBonus(hall, record.levels, hall.refineBonus),
       view, reload, error),
     error ? 400 : 200, reload);
@@ -415,7 +416,23 @@ export function createApp(options: AppOptions): Hono<Env> {
 
   app.get("/relics", (c) => showRelics(c));
 
-  // Every unique, Celestial ones first shown: ?tier= (0 for all), ?class= and ?q= narrow the list.
+  /** The account's rank for each unique it has raised (#UniqueRank). */
+  const uniqueRanks = async (accountId: number) =>
+    (await store.accountNumbers(accountId, ["#UniqueRank"])).get("#UniqueRank") ?? [];
+
+  /** The account's own character with an ID or, with none asked for, the one chosenCharacter picks, with the uniques it
+   * carries that can raise a rank. */
+  const loadSpares = async (c: Context<Env>, accountId: number, charId?: number | null) => {
+    const [characters, ranks] = await Promise.all([store.accountCharacters(accountId), uniqueRanks(accountId)]);
+    const character = charId === undefined ? chosenCharacter(c, characters)
+      : characters.find((ch) => ch.charId === charId) ?? null;
+    const inventory = character ? await store.characterItems(accountId, character.charId, "inventory") : [];
+    return { characters, character, spares: rankSpares(crafting, uniques.uniques, inventory, ranks),
+      rank: (id: number) => uniqueRank(crafting, ranks, id) };
+  };
+
+  // Every unique, Celestial ones first shown: ?tier= (0 for all), ?class= and ?q= narrow the list. Signed in, it also
+  // shows the ranks and the spares of a character (chosenCharacter).
   app.get("/uniques", async (c) => {
     const account = c.get("account");
     const tier = wholeNumber(c.req.query("tier")) ?? UNIQUE_TIERS.length;
@@ -426,8 +443,8 @@ export function createApp(options: AppOptions): Hono<Env> {
     // tier's uniques unless a class narrows the list.
     const shadow = !pick.className && [0, UNIQUE_TIERS.length].includes(pick.tier)
       ? shadowSetRows(uniques, database, (id) => obtainable.isHidden("items", id), pick.search) : [];
-    return page(c, "Uniques", uniquesPage(uniques, pick, rows, shadow,
-      account ? await store.accountMarks(account.accountId) : null));
+    return page(c, "Uniques", uniquesPage(uniques, database, pick, rows, shadow, account
+      ? { marks: await store.accountMarks(account.accountId), ...await loadSpares(c, account.accountId) } : null));
   });
 
   // Everything below requires a signed-in account.
@@ -691,10 +708,10 @@ export function createApp(options: AppOptions): Hono<Env> {
       store.characterItems(accountId, character.charId, "inventory"), store.characterSkills(accountId, character.charId),
       store.characterNumbers(accountId, character.charId, ["JobTrained"]),
       store.characterArrays(accountId, character.charId, ["AccountLayer"]),
-      store.accountNumbers(accountId, ["#Mastery"])]);
+      store.accountNumbers(accountId, ["#Mastery", "#UniqueRank"])]);
     const game = Game.load();
     const check = buildCheck(game, { ...character, items, skills: learned, jobTrained: numbers.get("JobTrained") ?? 0,
-      mastery: account.get("#Mastery") ?? [],
+      mastery: account.get("#Mastery") ?? [], uniqueRanks: account.get("#UniqueRank") ?? [],
       account: savedAccountLayer(arrays.get("AccountLayer")) });
     return page(c, `${character.name}'s build`, buildCheckPage(game, character, check, database.mapNames));
   });
@@ -1171,6 +1188,28 @@ export function createApp(options: AppOptions): Hono<Env> {
       return showCrafting(c, charId, "That purchase isn't valid. Reload the Uniques page and try again.", { tab: "marks" });
     }
     return sendCrafting(c, accountId, character.charId, "UniqueBuy", `${item},${price}`, { tab: "marks" });
+  });
+
+  // A Rank up link by a spare unique: the page that asks, then the rank.
+  app.get("/uniques/rank", async (c) => {
+    const { accountId } = me(c);
+    const { character, spares } = await loadSpares(c, accountId, wholeNumber(c.req.query("char")));
+    const spare = spares.find((s) => spareKey(s) === c.req.query("spare"));
+    if (!character || !spare) return c.redirect("/uniques");
+    const have = haveIn(await store.itemHoldings(accountId, [crafting.materials.dust]), character);
+    return page(c, "Uniques", uniqueRankPage(database, character, spare, have(crafting.materials.dust)));
+  });
+
+  app.post("/uniques/rank", async (c) => {
+    const { accountId } = me(c);
+    const form = await c.req.parseBody();
+    const charId = wholeNumber(form.char);
+    const { character, spares } = await loadSpares(c, accountId, charId);
+    const spare = spares.find((s) => spareKey(s) === form.spare);
+    if (!character || !spare) {
+      return showCrafting(c, charId, "That copy can't raise a rank anymore. Reload the Uniques page and try again.");
+    }
+    return sendCrafting(c, accountId, character.charId, "UniqueRank", spareKey(spare), {});
   });
 
   // A Refine button on a worn item: the game refines it as the Refiner does.

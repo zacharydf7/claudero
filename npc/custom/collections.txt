@@ -9,9 +9,13 @@
 //= - set items: 3 Marks each and 15 more for a set's last piece; Item Find +3% for each full set (loot.txt adds it)
 //= - cards: 1 Mark each; ATK and MATK +1% for every 25
 //=
+//= A unique also has a rank, 0 to 5 (F_UniqueRank): spare copies and Shard Dust raise it, and each rank adds 2% to the
+//= unique's own bonuses on every copy the account's characters wear (F_StepScale, bonuses.txt).
+//=
 //= The log is kept in account variables: the bit fields #CollU, #CollS and #CollC (31 entries a word, numbered from the
 //= first unique and set item, and by F_CardBit in album.txt for cards) and the counts #CollUN, #CollSN, #CollCN and
-//= #CollSets. OnPCStatCalcEvent (see mastery.txt) runs without an NPC, so it reads only the counts.
+//= #CollSets, and the ranks in #UniqueRank, by the unique's ID less 61000. OnPCStatCalcEvent (see mastery.txt) runs
+//= without an NPC, so it reads only the counts.
 //=
 //= The Collector in each camp shows the log; act2.txt duplicates this one. The events are in the Collection NPC below,
 //= so that a duplicate doesn't run them twice, and the settings in its $@Coll arrays, which the functions share.
@@ -31,7 +35,7 @@ a1_camp,70,150,4	script	Collector	4_M_EINOLD,{
 			+ #CollSets + " full sets, Item Find +" + (3 * #CollSets) + "%.";
 		mes "Cards: ^0000FF" + #CollCN + "^000000, ATK and MATK +" + (#CollCN / 25) + "%.";
 		next;
-		switch (select("The sets:The rewards:Leave")) {
+		switch (select("The sets:The rewards:Rank up a unique:Leave")) {
 		case 1:
 			mes "[Collector]";
 			for (.@s = 0; .@s < $@CollSets; .@s++)
@@ -48,10 +52,80 @@ a1_camp,70,150,4	script	Collector	4_M_EINOLD,{
 			mes "Every character on your account shares the record and its bonuses. A card counts loose or slotted.";
 			next;
 			break;
+		case 3:
+			callsub S_Rank;
+			break;
 		default:
 			close;
 		}
 	}
+
+S_Rank:
+	// Listing a full inventory takes more loop steps than the script engine's runaway-loop guard allows.
+	freeloop(1);
+	mes "[Collector]";
+	mes "I keep a rank for each unique, from 0 to 5. Each rank takes a spare copy from your bag and some Shard Dust.";
+	mes "Each one raises the unique's own bonuses by 2%, on any copy your characters wear. The spare's rolls "
+		+ "don't matter.";
+	next;
+	// .@listed counts the entries: appending at getarraysize(.@pick) would lose the bag's first item, as an element set
+	// to 0 isn't stored.
+	getinventorylist;
+	for (.@i = 0; .@i < @inventorylist_count; .@i++) {
+		if (!callfunc("F_RankSpare", .@i))
+			continue;
+		.@pick[.@listed] = .@i;
+		.@listed++;
+		.@bonuses = callfunc("F_ItemBonuses", .@i);
+		.@menu$ += getitemname(@inventorylist_id[.@i]) + " (rank " + callfunc("F_UniqueRank", @inventorylist_id[.@i])
+			+ (.@bonuses ? ", " + .@bonuses + (.@bonuses == 1 ? " bonus" : " bonuses") : "") + "):";
+	}
+	mes "[Collector]";
+	if (!.@listed) {
+		mes "You aren't carrying a spare unique I can use. It has to be identified, and I leave alone any that are "
+			+ "worn, marked as a favorite, refined, re-forged or carded, and those at rank 5 already.";
+		next;
+		return;
+	}
+	mes "Which copy do I take?";
+	next;
+	.@choice = select(.@menu$ + "Never mind") - 1;
+	if (.@choice == .@listed)
+		return;
+	.@e = .@pick[.@choice];
+	.@id = @inventorylist_id[.@e];
+	.@idx = @inventorylist_idx[.@e];
+	.@bonuses$ = callfunc("F_EntryBonuses", .@e);
+	.@rank = callfunc("F_UniqueRank", .@id) + 1;
+	mes "[Collector]";
+	mes "Your " + getitemname(.@id) + (.@bonuses$ != "" ? ", with:" : ".");
+	for (.@k = 1; .@k <= 5; .@k++) {
+		.@option = getd("@inventorylist_option_id" + .@k + "[" + .@e + "]");
+		if (.@option)
+			mes "- " + callfunc("F_OptionText", .@option, getd("@inventorylist_option_value" + .@k + "[" + .@e + "]"));
+	}
+	mes "I keep it for good, with " + callfunc("F_RankDust", .@id) + " Shard Dust (you have " + F_Have(60006)
+		+ "). That brings its rank bonus to " + 2 * .@rank + "% on every copy your characters wear.";
+	next;
+	if (select("Raise it to rank " + .@rank + ":Never mind") == 2)
+		return;
+	mes "[Collector]";
+	// The bag, or the rank through the portal, may have changed while the menu was open.
+	getinventorylist;
+	for (.@e = 0; .@e < @inventorylist_count; .@e++) {
+		if (@inventorylist_idx[.@e] == .@idx && @inventorylist_id[.@e] == .@id
+			&& callfunc("F_EntryBonuses", .@e) == .@bonuses$)
+			break;
+	}
+	if (.@e == @inventorylist_count)
+		.@error$ = "That one isn't in your bag anymore.";
+	else if (callfunc("F_UniqueRank", .@id) != .@rank - 1)
+		.@error$ = "Its rank has changed since. Let's start over.";
+	else
+		.@error$ = callfunc("F_RankUp", .@e);
+	mes .@error$ != "" ? .@error$ : getitemname(originalitem(.@id)) + " is at rank " + .@rank + " now.";
+	next;
+	return;
 }
 
 -	script	Collection	-1,{
@@ -188,4 +262,73 @@ function	script	F_CollSetFound	{
 	for (.@id = $@CollSetFirst[getarg(0)]; .@id < $@CollSetFirst[getarg(0) + 1]; .@id++)
 		.@found += callfunc("F_CollHas", 1, .@id);
 	return .@found;
+}
+
+// callfunc("F_UniqueRank", <item ID>): the attached player's account's rank for a unique, 0 to 5, and 0 for anything
+// else. pc_unique_rank in src/map/pc.cpp repeats it.
+function	script	F_UniqueRank	{
+	.@id = originalitem(getarg(0));
+	if (.@id < 61000 || .@id >= 62000)
+		return 0;
+	return #UniqueRank[.@id - 61000];
+}
+
+// callfunc("F_RankDust", <unique>): the Shard Dust the unique's next rank takes: 20 for each of its tier (the one its
+// description shows, $@LootGear in loot.txt) and rank.
+function	script	F_RankDust	{
+	return 20 * $@LootGear[originalitem(getarg(0))] * (callfunc("F_UniqueRank", getarg(0)) + 1);
+}
+
+// callfunc("F_RankSpare", <entry>): whether inventory entry <entry> (from getinventorylist) is a unique that can be
+// given up for its next rank.
+function	script	F_RankSpare	{
+	.@id = originalitem(@inventorylist_id[getarg(0)]);
+	return .@id >= 61000 && .@id < 62000 && @inventorylist_identify[getarg(0)] && !callfunc("F_EntryUsed", getarg(0))
+		&& callfunc("F_UniqueRank", .@id) < 5;
+}
+
+// callfunc("F_RankUp", <entry>): gives up inventory entry <entry> (from getinventorylist) and the Shard Dust, from the
+// bag and then Kafra storage, to raise its unique's rank. Returns "", or why it did nothing.
+function	script	F_RankUp	{
+	if (!callfunc("F_RankSpare", getarg(0)))
+		return "That item can't raise a rank.";
+	.@id = originalitem(@inventorylist_id[getarg(0)]);
+	.@dust = callfunc("F_RankDust", .@id);
+	// The engine can't count or take from a storage window that's open.
+	if (storagecountitem(60006) < 0)
+		return "Close your Kafra storage first.";
+	if (F_Have(60006) < .@dust)
+		return "That takes " + .@dust + " Shard Dust, and you have " + F_Have(60006) + ".";
+	// The entry goes first: taking the dust can move the bag's entries.
+	delitemidx @inventorylist_idx[getarg(0)], 1;
+	F_Take(60006, .@dust);
+	#UniqueRank[.@id - 61000]++;
+	recalculatestat;
+	return "";
+}
+
+// F_WebUniqueRank "<item>,<rank>,<bonuses>": raises a unique to <rank> with an <item> in the attached player's bag that
+// has exactly those bonuses (F_EntryBonuses). Copies alike in these are alike, so the first is used. For the portal
+// (webrequests.txt).
+function	script	F_WebUniqueRank	{
+	// A full inventory takes more loop steps than the script engine's runaway-loop guard allows.
+	freeloop(1);
+	explode(.@arg$, getarg(0), ",");
+	.@id = atoi(.@arg$[0]);
+	.@name$ = getitemname(originalitem(.@id));
+	if (callfunc("F_UniqueRank", .@id) != atoi(.@arg$[1]) - 1)
+		return "The rank of your " + .@name$ + " has changed since. Go back to the Uniques page and try again.";
+	getinventorylist;
+	for (.@i = 0; .@i < @inventorylist_count; .@i++) {
+		if (@inventorylist_id[.@i] != .@id || !callfunc("F_RankSpare", .@i))
+			continue;
+		if (callfunc("F_EntryBonuses", .@i) != .@arg$[2])
+			continue;
+		.@error$ = callfunc("F_RankUp", .@i);
+		if (.@error$ != "")
+			return .@error$;
+		@web_ok = 1;
+		return .@name$ + " is at rank " + callfunc("F_UniqueRank", .@id) + " now.";
+	}
+	return strcharinfo(0) + " isn't carrying that spare copy anymore.";
 }

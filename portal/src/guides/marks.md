@@ -32,7 +32,8 @@ talk to the Collector, so a card left in storage counts once a character takes i
 - **Set items:** 3 Marks for each new one and 15 more for a set's last piece, and Item Find +3% for each full set.
 - **Cards:** 1 Mark for each new one, and ATK and MATK +1% for every 25 in the log.
 
-The log's bonuses go to every character on your account. Talk to the Collector to see how far along each set is.
+The log's bonuses go to every character on your account. Talk to the Collector to see how far along each set is. The
+Collector also takes spare copies of uniques to raise their [ranks](/guide/loot).
 
 ## Selling shards
 

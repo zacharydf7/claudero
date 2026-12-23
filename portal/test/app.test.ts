@@ -1467,6 +1467,25 @@ test("uniques_ShouldAskWhoGetsItAndSendThePurchase_WhenTheAccountHasTheMarks", a
   assert.match(await (await get("/crafting", cookie)).text(), /Shade&#39;s Mantle for 525 Marks/);
 });
 
+test("uniques_ShouldAskThenRaiseARankWithASpare_WhenACharacterCarriesOne", async () => {
+  const { get, post, signIn, store } = setup();
+  const cookie = await signIn();
+  store.characters = [{ ...CHARACTER, accountId: 2000000 }];
+  store.inventories.set(150000, [{ ...STACK, itemId: 61010, options: [[1, 5]] }]);
+  store.accountNumberVars.set(2000000, new Map([["#UniqueRank", [...Array(10).fill(0), 1]]]));
+  const listed = await (await get("/uniques?tier=1", cookie)).text();
+  assert.match(listed, /<span class="badge">Rank 1<\/span>/);
+  assert.match(listed, /Rank 2, 40 Shard Dust/);
+  const link = /href="(\/uniques\/rank[^"]+)"/.exec(listed)![1].replaceAll("&amp;", "&");
+  assert.match(await (await get(link, cookie)).text(), /You need 40 more Shard Dust/);
+  store.storages.set(2000000, [{ ...STACK, itemId: CRAFTING.materials.dust, amount: 40 }]);
+  assert.match(await (await get(link, cookie)).text(), /rank bonus to 4% on every copy[^]*<button type="submit">Use it up/);
+  assert.equal((await post("/uniques/rank", { char: "150000", spare: "61010,3,1:5 " }, cookie)).status, 400);
+  await post("/uniques/rank", { char: "150000", spare: "61010,2,1:5 " }, cookie);
+  assert.deepEqual(store.requests.map((r) => [r.kind, r.arg]), [["UniqueRank", "61010,2,1:5 "]]);
+  assert.match(await (await get("/crafting", cookie)).text(), /Raise the [^<]+ to rank 2 with a spare copy/);
+});
+
 test("uniques_ShouldSellAShadowGearPieceAtItsSetPrice_WhenTheAccountHasTheMarks", async () => {
   const { get, post, signIn, store } = setup();
   const cookie = await signIn();

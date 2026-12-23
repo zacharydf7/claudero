@@ -139,6 +139,23 @@ Your account keeps count for each tier. If no unique of a tier has dropped for y
 would take, the chance doubles, and at three times one drops for certain. For Tier 1, that's 20,000 and 30,000 kills of
 monsters that roll it. Finding a unique of the tier starts the count over.
 
+### Unique ranks
+
+A second copy of a unique is worth keeping. Every unique has a rank for your whole account, from 0 to 5, and a spare
+copy raises it by one. Each rank raises the unique's own bonuses by 2%, on top of what refining and re-forging give, on
+any copy that any of your characters wears. At rank 5, that's 10%.
+
+- **Where:** talk to the Collector in any act's camp, or use the [Uniques page](/uniques), which shows your ranks too.
+- **What it takes:** the spare, which has to be identified and in your bag, and Shard Dust from your bag or Kafra
+  storage: 20 times the unique's tier, times the rank you're going to. The first rank of a Tier 1 unique takes 20, and
+  the fifth rank of a Celestial unique takes 500.
+- **Which copy:** its rolls and card slots don't matter, so give up the worst one. A copy that's worn, marked as a
+  favorite, refined, re-forged or carded is never taken.
+- **What grows:** the unique's fixed and rolled bonuses, drawbacks included. Fused bonuses, and the chances of its
+  effects, stay the same.
+
+Mythics and set items have no ranks.
+
 ### Exclusive uniques
 
 Some uniques drop only from their own monster, though you can also trade [relics](/guide/relics) for the ones from
@@ -194,13 +211,13 @@ dust as it picks it up.
   monsters drop. Loot gear, charms, Masterworks and other gear each have their own setting: keep them all (the default),
   keep only the pieces with at least 1 to 4 bonuses, or keep none, and turn the rest into Shard Dust or leave it on the
   ground. Loot gear is the Normal, Magic and Rare gear monsters drop; other gear is the rest, rare official drops
-  included. **Everything** sets all four at once. **Uniques & sets** can turn the uniques and set items your account has
-  already logged at the Collector into Shard Dust, 20 for each tier, and keep the rest. Pieces you click yourself follow
-  these settings too, but are turned into Shard Dust instead of left behind, unless you set **Clicked loot** to keep
-  them. The **Keep list** holds up to 20 bonuses you're hunting, such as Cart Cannon damage, each with an optional
-  minimum value. Loot gear, charms, Masterworks and other gear with one of them are picked up whatever their kind's
-  setting says. You can also change the list on your character's page on this site. Mythics and refined or carded gear
-  are always picked up. Each character has its own settings.
+  included. **Everything** sets all four at once. **Uniques & sets** can turn the uniques your account has at rank 5 and
+  the set items it has logged at the Collector into Shard Dust, 20 for each tier, and keep the rest. Pieces you click
+  yourself follow these settings too, but are turned into Shard Dust instead of left behind, unless you set **Clicked
+  loot** to keep them. The **Keep list** holds up to 20 bonuses you're hunting, such as Cart Cannon damage, each with an
+  optional minimum value. Loot gear, charms, Masterworks and other gear with one of them are picked up whatever their
+  kind's setting says. You can also change the list on your character's page on this site. Mythics and refined or carded
+  gear are always picked up. Each character has its own settings.
 - `@rareloot`: turns on or off a chat line for each item you get that drops less than 1% of the time, with its chance.
 - `@magnify`: identifies everything you carry, using a Magnifier each and paying zeny for any you're short of.
 - `@drops`: what raises your drops on this map, and your card luck for the monster you last killed.

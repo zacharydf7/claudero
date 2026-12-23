@@ -13,6 +13,7 @@ It reads:
   make of them for moving a bonus, the Salvager's Shard Dust and dust prices, the Shard Exchange's line,
   F_WebTradeMost, the Essences, the item ranges of F_FixedPower, the option range of F_IsCorrupted and the uniques'
   range, which F_Corrupt rerolls with F_RollUnique;
+- npc/custom/collections.txt: what F_RankDust asks for a unique's next rank;
 - npc/custom/refiner.txt: the chances, stone tiers, stones, fee and Warding Seal;
 - db/re/refine.yml: the ATK or DEF each refine level adds (#137);
 - npc/custom/bonuses.txt's F_RefineScales: the items whose bonuses refining raises too;
@@ -168,9 +169,9 @@ def tier_levels():
     return sorted(int(n) for n in re.findall(r'\.@level >= (\d+)', function_body('F_ItemTier')))
 
 
-def function_body(name):
-    """The body of the bonuses.txt function <name>."""
-    body = (CUSTOM / 'bonuses.txt').read_text(encoding='utf-8')
+def function_body(name, file='bonuses.txt'):
+    """The body of the function <name> in <file>."""
+    body = (CUSTOM / file).read_text(encoding='utf-8')
     return re.search(r'function\tscript\t%s\t\{(.*?)\n\}' % name, body, re.S)[1]
 
 
@@ -377,6 +378,8 @@ def render():
         'move': {'locks': int(re.search(r'"F_IsEndgame", getarg\(0\)\) \? \.@price : \.@price \* (\d+);', script)[1]),
                  'dust': int(re.search(r'\? 0 : callfunc\("F_ItemTier", getarg\(0\), getarg\(1\)\) \* (\d+);',
                                        script)[1])},
+        # Each rank of a unique takes this much Shard Dust for each of its tier and rank.
+        'rankDust': int(re.search(r'return (\d+) \* \$@LootGear', function_body('F_RankDust', 'collections.txt'))[1]),
         'refine': {'chance': array(refiner, 'Chance'), 'stoneTier': array(refiner, 'StoneTier'),
                    'stoneCount': array(refiner, 'StoneCount'), 'bonus': refine_bonuses(),
                    'scales': scales, 'options': scaled_options, 'amounts': scaled_amounts,

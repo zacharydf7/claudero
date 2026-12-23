@@ -709,14 +709,18 @@ function	script	F_RefineScale	{
 	return 100 + 10 * min(.@refine, 10) + 5 * max(.@refine - 10, 0);
 }
 
-// callfunc("F_StepScale", <item ID>, <step>): the percentage of its own bonuses a unique gives at a gear step, which
-// multiplies what refining gives (F_RefineScale), as pc_refine_scale in src/map/pc.cpp works it out. An endgame unique
-// starts at step 1, so it gets what a later step gives beyond that.
+// callfunc("F_StepScale", <item ID>, <step>): the percentage of its own bonuses a unique gives at a gear step and the
+// attached player's rank for it (F_UniqueRank), which multiplies what refining gives (F_RefineScale). It's what
+// pc_refine_scale in src/map/pc.cpp works out. An endgame unique starts at step 1, so it gets what a later step gives
+// beyond that.
 function	script	F_StepScale	{
-	if (!getarg(1) || !callfunc("F_RefineScales", getarg(0)))
+	if (!callfunc("F_RefineScales", getarg(0)))
 		return 100;
-	return 100 + getgearstep(getarg(1), "Bonus")
-		- (callfunc("F_IsEndgame", getarg(0)) ? getgearstep(1, "Bonus") : 0);
+	.@scale = 100 + 2 * callfunc("F_UniqueRank", getarg(0));
+	if (getarg(1))
+		.@scale += getgearstep(getarg(1), "Bonus")
+			- (callfunc("F_IsEndgame", getarg(0)) ? getgearstep(1, "Bonus") : 0);
+	return .@scale;
 }
 
 // callfunc("F_IsEndgame", <item ID>): whether the item is an endgame unique, one that needs level 100 or more. Those
@@ -727,8 +731,8 @@ function	script	F_IsEndgame	{
 }
 
 // callfunc("F_RolledScale", <item ID>, <refine level>{, <step>}): the same percentage for the item's rolled bonuses, its
-// gear step included (F_StepScale): on a unique or mythic they stop growing with refining at +10, an endgame unique's
-// fused ones never grow, and other gear's keep their values.
+// gear step and rank included (F_StepScale): on a unique or mythic they stop growing with refining at +10, an endgame
+// unique's fused ones never grow, and other gear's keep their values.
 function	script	F_RolledScale	{
 	if (!callfunc("F_RefineScales", getarg(0)) || callfunc("F_IsEndgame", getarg(0)))
 		return 100;

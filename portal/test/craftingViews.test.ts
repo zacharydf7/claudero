@@ -6,7 +6,7 @@ import { loadDatabase } from "../src/database.ts";
 
 const DATA = loadCrafting();
 const REVIEW: GearReview = { fixed: false, unique: false, tier: 1, rolls: 1, bonuses: [], corruption: null, scale: 0, rolledScale: 0,
-  canSocket: false };
+  rank: 0, canSocket: false };
 const bonuses = (n: number) => Array.from({ length: n }, (_, i) => ({ option: i + 1, value: 1, best: null }));
 const [AWAKENING, GROWTH, ASCENSION, TURMOIL, RADIANT, CORRUPTION, SOCKET] = DATA.materials.shards;
 

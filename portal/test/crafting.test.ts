@@ -3,9 +3,9 @@ import { test } from "node:test";
 import { BANDS } from "../src/calc/benchmark.ts";
 import {
   affixPool, catalystGroup, craftChoices, craftedRange, craftOffer, entryBonuses, fuseChoices, loadCrafting, openOptions,
-  ownEffects, poolShares, pullCost,
+  ownEffects, poolShares, pullCost, rankSpares,
   refinedOption, reforgeReview, refineGain, refineScale, refineTry, reviewGear, rollTier, stepValue,
-  salvageAll, salvageYield, scaleAmount, craftTrade, tierStones,
+  salvageAll, salvageYield, scaleAmount, craftTrade, tierStones, uniqueRank,
   type AffixFamily, type CraftingData,
 } from "../src/crafting.ts";
 import { indexDatabase } from "../src/database.ts";
@@ -69,7 +69,7 @@ test("poolShares_ShouldCountOnlyTheJobsBonuses_WhenGivenAJob", () => {
 test("reviewGear_ShouldTierByPriceAndGiveEachBonusItsShardBest_WhenGivenLootGear", () => {
   const review = reviewGear(DATA, DB, { ...STACK, options: [[3, 12], [999, 5]] });
   assert.deepEqual({ ...review, bonuses: undefined }, { fixed: false, unique: false, tier: 1, rolls: 1,
-    bonuses: undefined, corruption: null, scale: 0, rolledScale: 0, canSocket: true });
+    bonuses: undefined, corruption: null, scale: 0, rolledScale: 0, rank: 0, canSocket: true });
   // B's tier 1 drop range is 10 to 20, so shards reach 25; option 999 is in no family.
   assert.deepEqual(review.bonuses, [{ option: 3, value: 12, best: 25 }, { option: 999, value: 5, best: null }]);
 });
@@ -77,7 +77,8 @@ test("reviewGear_ShouldTierByPriceAndGiveEachBonusItsShardBest_WhenGivenLootGear
 test("reviewGear_ShouldFollowTheCopyToItsOriginal_WhenGivenACorruptedSocketedUnique", () => {
   const review = reviewGear(DATA, DB, { ...STACK, itemId: 680012, refine: 4, options: [[3, 5], [246, 4]] });
   assert.deepEqual(review, { fixed: true, unique: true, tier: null, rolls: null,
-    bonuses: [{ option: 3, value: 5, best: null }], corruption: [246, 4], scale: 140, rolledScale: 140, canSocket: false });
+    bonuses: [{ option: 3, value: 5, best: null }], corruption: [246, 4], scale: 140, rolledScale: 140, rank: 0,
+    canSocket: false });
 });
 
 test("reviewGear_ShouldTierByEquipLevelAndCapTheRollByTheCharactersLevel_WhenGivenLevel120Gear", () => {
@@ -208,6 +209,29 @@ test("reviewGear_ShouldStopRolledBonusesAtTheirMost_WhenGivenAPlus20Unique", () 
   const endgame = new Map(DB.item).set(61001, { ...DB.item.get(680012)!, id: 61001, level: 105 });
   assert.equal(reviewGear(DATA, { ...DB, item: act }, worn).rolledScale, 200);
   assert.equal(reviewGear(DATA, { ...DB, item: endgame }, worn).rolledScale, 100);
+});
+
+test("reviewGear_ShouldAddTheRankToTheGearStep_WhenGivenARankedUnique", () => {
+  // A copy with more card slots has its unique's rank, here 3: 6% more, on the doubled bonuses of a +10.
+  const ranks = [0, 3];
+  assert.equal(uniqueRank(DATA, ranks, 680012), 3);
+  assert.equal(uniqueRank(DATA, ranks, 2201), 0);
+  const plain = reviewGear(DATA, DB, { ...STACK, itemId: 680012 }, 50, 3);
+  assert.deepEqual([plain.scale, plain.rolledScale], [106, 106]);
+  assert.equal(reviewGear(DATA, DB, { ...STACK, itemId: 680012, refine: 10 }, 50, 3).scale, 212);
+});
+
+test("rankSpares_ShouldListEachDifferentUnusedUniqueBelowTheTopRank_WhenGivenABag", () => {
+  const spare = { ...STACK, equip: 0, itemId: 61001 };
+  const rolled = { ...spare, options: [[3, 5]] as [number, number][] };
+  const bag = [spare, spare, rolled, { ...spare, itemId: 680012 }, { ...spare, equip: 4 }, { ...spare, favorite: true },
+    { ...spare, refine: 1 }, { ...spare, identified: false }, { ...spare, itemId: 2201 }];
+  // The dust goes by the unique's own tier, not the tier 1 its price gives it.
+  const uniques = [{ id: 61001, tier: 4, skills: [], classes: [] }];
+  assert.deepEqual(rankSpares(DATA, uniques, bag, [0, 2]).map(({ stack, unique, rank, dust }) =>
+    [stack.itemId, stack.options.length, unique, rank, dust]),
+  [[61001, 0, 61001, 3, 240], [61001, 1, 61001, 3, 240], [680012, 0, 61001, 3, 240]]);
+  assert.deepEqual(rankSpares(DATA, uniques, bag, [0, 5]), []);
 });
 
 test("ownEffects_ShouldRefineTheAmountsItsBonusesRaise_WhenGivenARefinedUnique", () => {

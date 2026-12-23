@@ -3,7 +3,7 @@ import { lookPicture, optionText, slotCards, slotName, slotOrder } from "./accou
 import {
   catalystGroup, catalystKey, catalystThirds, craftChoices, craftedRange, dropRange, ELEMENTS, entryBonuses, fuseChoices,
   gearStepName, haveIn, isTrade, materialGroups, materialIds, POOLS, poolShares, craftTrade, ownEffects, pullCost,
-  refinedOption, refineGain, refinerGoods, refineTry, reviewGear, salvageAll, salvageYield, tierStones,
+  refinedOption, refineGain, refinerGoods, refineTry, reviewGear, salvageAll, salvageYield, tierStones, uniqueRank,
   type TradeKind,
   type AffixFamily, type CatalystChoice, type CraftChoices, type CraftingData, type CraftOffer, type EffectPart,
   type FuseChoices, type FusePlace, type FuseSource, type GearReview, reforgeReview, type ReforgeReview,
@@ -277,6 +277,8 @@ export interface ArsenalView {
   forge: ForgeState;
   /** The account's Marks. */
   marks: number;
+  /** The account's rank for each unique (#UniqueRank). */
+  ranks: number[];
   /** The site's character pictures, for the paper doll. */
   looks: LooksData;
   /** The pick of three waiting for the character's choice, or null. */
@@ -319,9 +321,11 @@ const wornName = (db: Database, stack: ItemStack) =>
   `${stack.refine ? `+${stack.refine} ` : ""}${itemName(db, stack.itemId)}${stack.step
     ? ` (${gearStepName(stack.step)})` : ""}`;
 
-/** What raises a worn item's bonuses: refining, re-forging or both. */
-const gainSource = ({ refine, step }: ItemStack) =>
-  step ? `${refine ? "refining and " : ""}re-forging` : "refining";
+/** What raises a worn item's bonuses: refining, re-forging and a unique's rank, those it has. The British list format
+ * leaves out the comma before "and", as the rest of the site does. */
+const gainSource = ({ refine, step }: ItemStack, rank: number) =>
+  new Intl.ListFormat("en-GB").format([refine ? "refining" : "", step ? "re-forging" : "", rank ? `rank ${rank}` : ""]
+    .filter(Boolean));
 
 /** What `source` adds to an amount, after it, such as "(+3 from refining)" or "(+32% from refining)"; nothing when it
  * adds none. */
@@ -349,11 +353,12 @@ function itemPane(data: CraftingData, db: Database, stack: ItemStack, review: Ge
   const tier = review.rolls === review.tier ? `Tier ${review.tier}`
     : `Tier ${review.tier} (rolls as tier ${review.rolls})`;
   const tags = [review.fixed ? "Set power" : tier, slotName(stack.equip),
-    review.fixed ? null : rarity(review.bonuses.length), stack.step ? gearStepName(stack.step) : null].filter(Boolean);
+    review.fixed ? null : rarity(review.bonuses.length), stack.step ? gearStepName(stack.step) : null,
+    review.rank ? `Rank ${review.rank}` : null].filter(Boolean);
   const cards = slotCards(stack).flatMap((id) => db.item.get(id) ?? []);
   const slots = item?.slots ?? 0;
   const effects = item ? ownEffects(data, item, review.scale) : [];
-  const source = gainSource(stack);
+  const source = gainSource(stack, review.rank);
   return html`<section class="bench-item">
     <div class="bench-title">${item ? itemIcon(item) : ""}<div><h3>${stack.refine ? `+${stack.refine} ` : ""}${item
       ? itemLink(item) : `Item ${stack.itemId}`}</h3>
@@ -673,7 +678,7 @@ function jobs(data: CraftingData, db: Database, stack: ItemStack, character: Acc
       icon: data.materials.stones[data.refine.stoneTier[one.to]],
       pane: refineJob(data, db, stack, character.charId, have, one, hallBonus, fails) });
   }
-  const reforge = reforgeReview(data, db, stack, forge.best);
+  const reforge = reforgeReview(data, db, stack, forge.best, review.rank);
   if (reforge) {
     list.push({ key: "reforge", label: `Re-forge to ${reforge.to.name}`, icon: reforge.to.stone,
       pane: reforgeJob(db, stack, character, have, reforge, forge.opened) });
@@ -690,8 +695,8 @@ function jobs(data: CraftingData, db: Database, stack: ItemStack, character: Acc
  * showing. Gives the pane and its jobs' radio IDs. */
 function benchPane(data: CraftingData, db: Database, stack: ItemStack, character: AccountCharacter,
   inventory: ItemStack[], have: (id: number) => number, hallBonus: number, fails: number, forge: ForgeState,
-  job: string | null) {
-  const review = reviewGear(data, db, stack, character.baseLevel);
+  rank: number, job: string | null) {
+  const review = reviewGear(data, db, stack, character.baseLevel, rank);
   const list = jobs(data, db, stack, character, inventory, have, review, hallBonus, fails, forge);
   const group = `job-${stack.equip}`;
   const on = list.find(({ key }) => key === job) ?? list[0];
@@ -733,7 +738,8 @@ function arsenalCard(data: CraftingData, db: Database, pick: CraftingPick, arsen
   const on = worn.find((stack) => stack.equip === view.gear) ?? worn[0];
   const have = character ? haveIn(holdings, character) : () => 0;
   const panes = character ? worn.map((stack) => benchPane(data, db, stack, character, inventory, have, hallBonus,
-    arsenal.fails.get(stack.uniqueId) ?? 0, arsenal.forge, stack === on ? view.job : null)) : [];
+    arsenal.fails.get(stack.uniqueId) ?? 0, arsenal.forge, uniqueRank(data, arsenal.ranks, stack.itemId),
+    stack === on ? view.job : null)) : [];
   const ids = ["equip-list", "equip-doll", ...worn.map((stack) => `gear-${stack.equip}`),
     ...panes.flatMap((pane) => pane.ids)];
   // A doll slot picks what's worn there, as the list does; an item that fills two slots shows in both.
@@ -843,6 +849,7 @@ function requestText(data: CraftingData, db: Database, request: WebRequest) {
     return `Re-forge the ${itemName(db, item)} to ${gearStepName(step)}`;
   }
   const [item, amount] = request.arg.split(",").map(Number);
+  if (request.kind === "UniqueRank") return `Raise the ${itemName(db, item)} to rank ${amount} with a spare copy`;
   if (request.kind === "UniqueBuy") return `${itemName(db, item)} for ${count(amount)} Marks`;
   const trade = isTrade(request.kind) ? craftTrade(data, request.kind, item, amount) : null;
   if (!trade) return `A trade the Artisan no longer makes (${request.arg})`;

@@ -57,7 +57,7 @@ export interface WebRequest {
     | "StatUp"
     | "SkillUp" | "SkillPlan" | "AlbumRegister" | "AlbumRank" | "AlbumTrade" | "AlbumSalvage"
     | "LockerBuy" | "LockerGrow" | "LockerName" | "LockerKinds" | "RestockBuy" | "LootKeep" | "RelicBuy" | "RelicDust"
-    | "RelicBoots" | "CaneDust" | "Repair";
+    | "RelicBoots" | "CaneDust" | "UniqueRank" | "Repair";
   arg: string;
   createdAt: Date;
   state: "pending" | "done" | "refused";
