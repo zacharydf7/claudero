@@ -21,7 +21,7 @@ Gear can carry up to 4 random bonuses. An item is **Normal** with none, **Magic*
 Gear comes in six tiers: better base items are a higher tier and roll bigger bonuses. Gear that needs level 170 or more
 is tier 6, gear that needs level 100 or more is tier 5, and the rest is tier 1 to 4 by its shop price. Your level caps
 the tier your bonuses roll at: tier 1 up to level 40, tier 2 up to 70, tier 3 up to 98, tier 4 up to 149, tier 5 up to
-199 and tier 6 from 200. When a shard adds or rerolls a bonus, its value lands between the middle of the drop range and
+169 and tier 6 from 170. When a shard adds or rerolls a bonus, its value lands between the middle of the drop range and
 a quarter above its top, so only crafting can go past the best a drop rolls.
 
 From level 105 on, you don't have to replace gear to keep up: the Artisan can
@@ -278,7 +278,8 @@ It starts once you've beaten the Valkyrie Queen in Act 5:
 Each step replaces the one before, and wearing the piece then takes that level.
 
 - **Cost:** 6 of the area's own Tempering Stones and no zeny. It's 3 once your account has taken gear for the same slot
-  that far, so replacing a piece later costs half.
+  that far, so replacing a piece later costs half. If you side with the giants in [Skyfall's story](/guide/sky) and
+  finish it, the first piece for each slot takes 5 for Skyfall's step instead of 6.
 - **What works:** weapons, shields, armor, garments, shoes, headgear and accessories with at least 1 random bonus,
   Masterworks included, and Celestial uniques. Corrupted pieces work too. Gear from any act goes
   straight to Emberfall.

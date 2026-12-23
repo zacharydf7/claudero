@@ -530,6 +530,9 @@ export function stepValue(data: Pick<CraftingData, "families" | "steps">, tier: 
 export interface ReforgeReview { to: GearStep; stones: number; half: boolean; stats: [number, number];
   own: [number, number] | null; bonuses: [option: number, from: number, to: number][]; level: number }
 
+/** Skyfall's gear step, which takes one stone fewer (F_ReforgeStones) on an account the giants favor: #ReforgeBest[7]. */
+const GIANTS = { step: 5, favor: 7 };
+
 /**
  * Re-forging a worn item (F_Reforge) on an account whose best step by kind of slot is `best`: null when the Artisan
  * can't. Gear needs a rolled bonus. An Act unique's rolls grow with its own bonuses, so only other gear's are listed.
@@ -543,9 +546,10 @@ export function reforgeReview(data: CraftingData, db: Database, stack: ItemStack
   const { fixed, bonuses } = reviewGear(data, db, stack);
   if (!fixed && !bonuses.length) return null;
   const half = (best[gearKind(item)] ?? 0) >= to.step;
+  const full = to.stones - (to.step === GIANTS.step && best[GIANTS.favor] ? 1 : 0);
   const tier = itemTier(data, db, original, stack.step);
   const own = (step: number) => stepScale(data.steps, original, item.level ?? 0, step, rank);
-  return { to, half, level: Math.max(item.level ?? 0, to.level), stones: half ? Math.trunc(to.stones / 2) : to.stones,
+  return { to, half, level: Math.max(item.level ?? 0, to.level), stones: half ? Math.trunc(to.stones / 2) : full,
     stats: [data.steps[stack.step - 1]?.stats ?? 0, to.stats], own: fixed ? [own(stack.step), own(to.step)] : null,
     bonuses: fixed && !isEndgame(data, db, original) ? [] : stack.options.map(([option, value]) =>
       [option, value, stepValue(data, tier, stack.step, to.step, option, value)]) };

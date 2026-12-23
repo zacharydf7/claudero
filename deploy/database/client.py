@@ -223,8 +223,8 @@ def sprite_frames(data, palette=None):
 
 
 def first_frame(data):
-    """The first palette image of a .spr sprite as RGBA, or None (not a sprite, or one without palette images)."""
-    return next((image for kind, image in sprite_frames(data) if kind == 0), None)
+    """The first image of a .spr sprite as RGBA: a palette image if it has any. None if it isn't a sprite."""
+    return next((image for _, image in sprite_frames(data)), None)
 
 
 def act_standing(data):

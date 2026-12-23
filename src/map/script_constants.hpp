@@ -2031,6 +2031,7 @@
 	export_constant(SC_CAMP_LIGHT);
 	export_constant(SC_CAMP_GALE);
 	export_constant(SC_CAMP_CLOUD);
+	export_constant(SC_RELIC_RULE);
 
 /// Do not modify code below this, until the end of the API hook, since it will be automatically generated again
 /// @APIHOOK_START(EFST_CONST)

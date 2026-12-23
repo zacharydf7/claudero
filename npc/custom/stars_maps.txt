@@ -504,6 +504,26 @@ function	script	F_StarData	{
 	$@StarBosses$[80] = " 31616 ";
 	$@StarChests[80] = 1;
 	setarray $@StarSpotX[640], 245, 116, 203, 256; setarray $@StarSpotY[640], 343, 74, 181, 234; $@StarSpots[160] = 4;
+	$@StarMaps$[81] = "a5_rime"; $@StarNames$[81] = "Rimeholt Asunder";
+	$@StarRegion[81] = 11; $@StarHunt[81] = 500; $@StarTier[81] = 3;
+	$@StarMobs$[81] = " 31617 31618 31619 31620 31621 ";
+	$@StarBosses$[81] = " 31622 ";
+	$@StarChests[81] = 2;
+	setarray $@StarSpotX[648], 275, 50, 112, 215; setarray $@StarSpotY[648], 71, 283, 111, 224; $@StarSpots[162] = 4;
+	setarray $@StarSpotX[652], 218, 230, 250; setarray $@StarSpotY[652], 53, 81, 47; $@StarSpots[163] = 3;
+	$@StarMaps$[82] = "a5_vault01"; $@StarNames$[82] = "Allfather's Vault F1";
+	$@StarRegion[82] = 11; $@StarHunt[82] = 500; $@StarTier[82] = 3;
+	$@StarMobs$[82] = " 31623 31624 31626 31627 31625 ";
+	$@StarBosses$[82] = " 31628 ";
+	$@StarChests[82] = 2;
+	setarray $@StarSpotX[656], 134, 29, 248, 149; setarray $@StarSpotY[656], 234, 122, 130, 102; $@StarSpots[164] = 4;
+	setarray $@StarSpotX[660], 50, 229, 122; setarray $@StarSpotY[660], 156, 157, 195; $@StarSpots[165] = 3;
+	$@StarMaps$[83] = "a5_vault02"; $@StarNames$[83] = "Allfather's Vault F2";
+	$@StarRegion[83] = 11; $@StarHunt[83] = 500; $@StarTier[83] = 3;
+	$@StarMobs$[83] = " 31629 31630 31632 31633 31631 ";
+	$@StarChests[83] = 2;
+	setarray $@StarSpotX[664], 36, 240, 260, 142; setarray $@StarSpotY[664], 258, 63, 254, 252; $@StarSpots[166] = 4;
+	setarray $@StarSpotX[668], 85, 35, 90; setarray $@StarSpotY[668], 209, 192, 275; $@StarSpots[167] = 3;
 	return;
 }
 
@@ -631,3 +651,9 @@ a4_crypt02,122,188,0	duplicate(StarChest)	Treasure Chest#a4_crypt02_0	1324,8,8
 a4_crypt02,181,212,0	duplicate(StarChest)	Treasure Chest#a4_crypt02_1	1324,8,8
 a5_isles,38,242,0	duplicate(StarChest)	Treasure Chest#a5_isles_0	1324,8,8
 a5_coil,245,343,0	duplicate(StarChest)	Treasure Chest#a5_coil_0	1324,8,8
+a5_rime,275,71,0	duplicate(StarChest)	Treasure Chest#a5_rime_0	1324,8,8
+a5_rime,218,53,0	duplicate(StarChest)	Treasure Chest#a5_rime_1	1324,8,8
+a5_vault01,134,234,0	duplicate(StarChest)	Treasure Chest#a5_vault01_0	1324,8,8
+a5_vault01,50,156,0	duplicate(StarChest)	Treasure Chest#a5_vault01_1	1324,8,8
+a5_vault02,36,258,0	duplicate(StarChest)	Treasure Chest#a5_vault02_0	1324,8,8
+a5_vault02,85,209,0	duplicate(StarChest)	Treasure Chest#a5_vault02_1	1324,8,8

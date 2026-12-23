@@ -80,6 +80,9 @@ AREAS = [
     (9, 'Pale Crypt F2', 'Weighed Fairly', ['a4_crypt02'], ('race', 'Angel', 8)),
     (10, 'Windscar Adrift', 'Islander', ['a5_isles'], ('race', 'Brute', 8)),
     (10, 'Cloudbreak Coil', 'Truce-Bearer', ['a5_coil'], ('size', 'Large', 6)),
+    (10, 'Rimeholt Asunder', 'Surefooted', ['a5_rime'], ('race', 'Formless', 8)),
+    (10, "Allfather's Vault F1", 'Cataloguer', ['a5_vault01'], ('critdmg', None, 5)),
+    (10, "Allfather's Vault F2", 'Unbidden', ['a5_vault02'], ('cast', None, 4)),
 ]
 
 # Each act's set, done when every area set of the act is full: its name, title and bonuses.
@@ -115,6 +118,7 @@ BONUSES = {
     'flee': ('FLEE +{v}', [(1, 'bFlee', None)], 1),
     'hit': ('HIT +{v}', [(1, 'bHit', None)], 1),
     'crit': ('Critical +{v}', [(1, 'bCritical', None)], 1),
+    'critdmg': ('critical damage +{v}%', [(1, 'bCritAtkRate', None)], 1),
     'aspd': ('ASPD +{v}%', [(1, 'bAspdRate', None)], 1),
     'atk': ('ATK +{v}%', [(1, 'bAtkRate', None)], 1),
     'matk': ('MATK +{v}%', [(1, 'bMatkRate', None)], 1),

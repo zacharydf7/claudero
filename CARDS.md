@@ -1014,6 +1014,24 @@ Skyfall, Act 5's areas for third classes (#236), has cards a step above Soulfall
 | Boltstone Brute | Cloudbreak Coil | Shield | DEF +10; Damage taken from Wind attacks -15%; Max HP +6% |
 | Riven Jotun | Cloudbreak Coil | Weapon | ATK +30; Critical damage +14% |
 | Hollowhorn | Cloudbreak Coil | Accessory | ATK +5%; MATK +5%; Damage taken from bosses -5% |
+| Frostfoal | Rimeholt Asunder | Armor | Max HP +10%; Damage taken from Water attacks -12%; STR +3 |
+| Glimmerdrift | Rimeholt Asunder | Garment | Damage taken from Water attacks -20%; Max HP +5%; Resistance to Freeze +30% |
+| Hoarhorn | Rimeholt Asunder | Accessory | INT +4; Water magic damage +15%; SP costs -5% |
+| Snowbell Angler | Rimeholt Asunder | Headgear | DEX +5; Max HP +5%; Resistance to Freeze +50% |
+| Avalanche Ape | Rimeholt Asunder | Shield | DEF +10; Damage taken from Water attacks -15%; Max HP +5% |
+| The Coldest Guest | Rimeholt Asunder | Armor | Max HP +12%; Resistance to Freeze +100%; ATK +5%; MATK +5% |
+| Vault Pilferer | Allfather's Vault F1 | Footgear | Max HP +9%; LUK +5; CRIT +6 |
+| Gnashing Heirloom | Allfather's Vault F1 | Weapon | ATK +35; Critical damage +12% |
+| Keyhole Sentry | Allfather's Vault F1 | Accessory | INT +4; Fire magic damage +15%; Cast time -5% |
+| Gluttonous Coffer | Allfather's Vault F1 | Garment | Damage taken from Dark attacks -20%; Max HP +5%; VIT +4 |
+| Halberd Reeve | Allfather's Vault F1 | Shield | DEF +10; Damage taken from Neutral attacks -6%; Max HP +5% |
+| The Armsbearer | Allfather's Vault F1 | Weapon | ATK +5%; MATK +5%; Damage against bosses +5% |
+| Dying Star | Allfather's Vault F2 | Headgear | All stats +3; Max HP +5% |
+| Hearsay Raven | Allfather's Vault F2 | Footgear | Max HP +8%; DEX +5; Ranged damage +8% |
+| Runewheel | Allfather's Vault F2 | Accessory | INT +4; Holy magic damage +15%; Max HP +4% |
+| Unread Fate | Allfather's Vault F2 | Headgear | INT +5; Neutral magic damage +15%; Resistance to Silence +50% |
+| Oathfang | Allfather's Vault F2 | Weapon | ATK +35; Damage against Brute monsters +12% |
+| The Seat-Taker | Allfather's Vault F2 | Headgear | ATK +5%; MATK +5%; Max HP +8% |
 
 The endgame's guardians (ENDGAME.md) drop cards of their own, a step above the act bosses' cards:
 
@@ -1082,6 +1100,9 @@ cards and the bonus.
 | Weighed | Pale Crypt F2 | Pardoned Pilgrim, Condemned Pair, Condemned Butcher | Max HP +6%, damage taken from Holy attacks -10%, damage against Angel monsters +12% |
 | Adrift | Windscar Adrift | Cloudmane Cub, Skymare, Driftpetal Moth | Max HP +5%, can't be knocked back |
 | Embattled | Cloudbreak Coil | Skerry Ogre, Boltfeather, Storm Scrivener | Max HP +5%, damage against Large monsters +10% |
+| Surefooted | Rimeholt Asunder | Frostfoal, Snowbell Angler, Hoarhorn | Max HP +5%, resistance to Freeze +50% |
+| Catalogued | Allfather's Vault F1 | Vault Pilferer, Gnashing Heirloom, Halberd Reeve | Max HP +5%, damage taken from Neutral attacks -8% |
+| Sworn | Allfather's Vault F2 | Hearsay Raven, Oathfang, Runewheel | Max HP +5%, damage against Dragon monsters +10% |
 
 ## Next
 

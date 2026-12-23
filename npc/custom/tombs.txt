@@ -125,9 +125,12 @@ OnInit:
 	setarray .Cost31584, 60536, 20;	// Captain Hark
 	setarray .Cost31590, 60541, 20;	// The Black Broker
 	setarray .Cost31596, 60543, 20;	// The False Chooser
-	// Skyfall (a5_isles and a5_coil): Skerry Wool, Storm Barley
+	// Skyfall (a5_isles, a5_coil, a5_rime and a5_vault01): Skerry Wool, Storm Barley, Slipshard, Heirloom Tooth. The
+	// Seat-Taker has none, since anybody who sits in its chair calls it (vault_orders.txt).
 	setarray .Cost31609, 60558, 20;	// The Unmoored
 	setarray .Cost31616, 60560, 20;	// Hollowhorn
+	setarray .Cost31622, 60562, 20;	// The Coldest Guest
+	setarray .Cost31628, 60564, 20;	// The Armsbearer
 	// a4_fild01: Cleaver Shard, Hallowed Earth, Lantern Wick
 	setarray .Cost31030, 60136, 15;	// Headless Rider
 	setarray .Cost31399, 60134, 10;	// Gallows Shroud

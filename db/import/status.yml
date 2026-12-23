@@ -286,6 +286,27 @@ Body:
     Script: |
       bonus bUseSPrate, -getstatus(SC_CAMP_CLOUD, 1);
       bonus2 bResEff,Eff_Freeze, getstatus(SC_CAMP_CLOUD, 2) * 100;
+  # The rules of the Allfather's Vault (npc/custom/allfathers_vault.txt), a bit for each relic. The Spear's (1) are here,
+  # and the Hammer's, Ring's and Cloak's in battle_relic_damage: nothing misses, and everyone's armor counts 20% less.
+  - Status: Relic_Rule
+    Flags:
+      NoSave: true
+      NoDispell: true
+      NoClearance: true
+      NoBanishingBuster: true
+      RemoveOnMapWarp: true
+    Script: |
+      if (getstatus(SC_RELIC_RULE, 1) & 1) {
+        bonus bPerfectHitRate, 100;
+        bonus bFleeRate, -100;
+        bonus bFlee2Rate, -100;
+        bonus bDefRate, -20;
+        bonus bDef2Rate, -20;
+        bonus bMdefRate, -20;
+        bonus bMdef2Rate, -20;
+        bonus2 bIgnoreDefRaceRate, RC_All, 20;
+        bonus2 bIgnoreMdefRaceRate, RC_All, 20;
+      }
   # Each Light only works in its own stance or Universe Stance, so it must not end them. db/re/status.yml marks its own
   # lists as incorrect: with them, Light of Moon ends the Lunar Stance that the moon kicks it strengthens need.
   - Status: Lightofmoon

@@ -1,0 +1,610 @@
+//===== Rimeholt Asunder =====================================
+//= Skyfall's third map (a5_rime, act5.txt, #236): Rimeholt with the roof gone, where nothing keeps its footing. Its
+//= monsters (Footing in db/import/mob_db.yml) slip at half HP, and the next hit sends them sliding into walls, each
+//= other or the sea (RimeSlide). The Coldest Guest is a tug of war along its ledge (ColdestGuest). The third part of An
+//= Empty Chair (95013) and The Rimesmith's Blocks (95017) are both about sliding too.
+//============================================================
+
+//===== Sliding ==============================================
+// A slide ended (mob_slide in src/map/mob.cpp): @SlideGid is the monster, and @SlideInto what stopped it: 0 nothing, -1 a
+// wall, or another monster's GID. A wall costs it .WallHurt percent of its Max HP and stuns it, another monster costs
+// both .MobHurt percent, and at the edges in .SeaX1 on, where the cracked ice is, it's gone. That damage is the player's,
+// so the kill, EXP and loot are too. Bosses take nothing from what slides into them.
+-	script	RimeSlide	-1,{
+OnNPCSlideEvent:
+	if (strcharinfo(3) != .Map$ || !@SlideInto)
+		end;
+	.@gid = @SlideGid;
+	.@into = @SlideInto;
+	getunitdata .@gid, .@mob;
+	.@x = .@mob[UMOB_X];
+	.@y = .@mob[UMOB_Y];
+	if (.@into > 0) {
+		getunitdata .@into, .@other;
+		callsub S_Splinter, .WallShare, .@x, .@y;
+		unitdamage .@gid, .@mob[UMOB_MAXHP] / 100 * .MobHurt;
+		if ((.@other[UMOB_MODE] & $@BossModes) != $@BossModes)
+			unitdamage .@into, .@other[UMOB_MAXHP] / 100 * .MobHurt;
+		end;
+	}
+	if (callfunc("F_SealHit", .@x, .@y))
+		dispbottom "The ice over the seal cracks from top to bottom.", 0x99DDFF;
+	for (.@i = 0; .@i < getarraysize(.SeaX1); .@i++) {
+		if (.@x < .SeaX1[.@i] || .@x > .SeaX2[.@i] || .@y < .SeaY1[.@i] || .@y > .SeaY2[.@i])
+			continue;
+		dispbottom "Over the edge it goes.", 0x99DDFF;
+		callsub S_Splinter, .SeaShare, .@x, .@y;
+		unitdamage .@gid, .@mob[UMOB_HP];
+		end;
+	}
+	callsub S_Splinter, .WallShare, .@x, .@y;
+	sc_start SC_STUN, 2000, 0, 10000, SCSTART_NOAVOID | SCSTART_NOTICKDEF | SCSTART_NORATEDEF, .@gid;
+	unitdamage .@gid, .@mob[UMOB_MAXHP] / 100 * .WallHurt;
+	end;
+
+// S_Splinter <percent>, <x>, <y>: that chance of an Everfrost Splinter on the ground there, for the attached player.
+S_Splinter:
+	if (rand(100) < getarg(0))
+		makeitem 60567, 1, .Map$, getarg(1), getarg(2), true, getcharid(0);
+	return;
+
+OnInit:
+	.Map$ = "a5_rime";
+	.WallHurt = 25;
+	.MobHurt = 15;
+	.WallShare = 2;
+	.SeaShare = 6;
+	setarray .SeaX1, 249, 220, 210, 49, 148, 45, 200, 214, 226, 237;
+	setarray .SeaY1, 252, 85, 128, 131, 72, 135, 55, 119, 40, 244;
+	setarray .SeaX2, 251, 230, 212, 62, 160, 48, 209, 219, 234, 243;
+	setarray .SeaY2, 275, 94, 145, 134, 73, 146, 58, 126, 41, 245;
+	end;
+}
+a5_rime,250,258,4	script	Cracked Ice#ar0	4_CRACK,{
+	mes "^777777The ice is cracked all along here, and there's dark water under it.^000000";
+	mes "Whatever slides over it won't be back.";
+	close;
+}
+a5_rime,250,268,4	duplicate(Cracked Ice#ar0)	Cracked Ice#ar1	4_CRACK
+a5_rime,226,92,4	duplicate(Cracked Ice#ar0)	Cracked Ice#ar2	4_CRACK
+a5_rime,211,131,4	duplicate(Cracked Ice#ar0)	Cracked Ice#ar3	4_CRACK
+a5_rime,211,141,4	duplicate(Cracked Ice#ar0)	Cracked Ice#ar4	4_CRACK
+a5_rime,152,73,4	duplicate(Cracked Ice#ar0)	Cracked Ice#ar5	4_CRACK
+a5_rime,205,56,4	duplicate(Cracked Ice#ar0)	Cracked Ice#ar6	4_CRACK
+a5_rime,217,122,4	duplicate(Cracked Ice#ar0)	Cracked Ice#ar7	4_CRACK
+a5_rime,230,41,4	duplicate(Cracked Ice#ar0)	Cracked Ice#ar8	4_CRACK
+a5_rime,240,245,4	duplicate(Cracked Ice#ar0)	Cracked Ice#ar9	4_CRACK
+
+//===== Three Seals ==========================================
+// The third part of An Empty Chair (95013): only a monster that slides into the wall beside one of the giants' three
+// seals breaks it, for everybody nearby who's on the quest (F_SealHit). A5Seals has a bit for each seal, by the number
+// after #as, and 8 once the door they held has been read.
+function	script	F_SealHit	{
+	setarray .@sealX, 228, 78, 216;
+	setarray .@sealY, 225, 157, 112;
+	for (.@k = 0; .@k < 3 && distance(getarg(0), getarg(1), .@sealX[.@k], .@sealY[.@k]) > 4; .@k++)
+		continue;
+	if (.@k == 3)
+		return false;
+	.@me = getcharid(3);
+	.@n = getareaunits(BL_PC, "a5_rime", getarg(0) - 14, getarg(1) - 14, getarg(0) + 14, getarg(1) + 14, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		attachrid .@aids[.@i];
+		if (checkquest(95013) == 1 && !(A5Seals & 1 << .@k)) {
+			A5Seals |= 1 << .@k;
+			questinfo_refresh;
+			dispbottom "Seals broken: " + callfunc("F_BitCount", A5Seals & 7) + " of 3." + (A5Seals == 7 ? " The door " +
+				"in the basin is free." : ""), 0x99DDFF;
+			.@broke = true;
+		}
+	}
+	attachrid .@me;
+	return .@broke;
+}
+
+-	script	GiantSeal	-1,{
+	mes "^777777A face as tall as you are, under a hand's width of ice. The giants put it here to look at " +
+		"something, and it's still looking.^000000";
+	if (checkquest(95013) == 1)
+		mes A5Seals & 1 << atoi(replacestr(strnpcinfo(2), "as", "")) ? "This one's broken." :
+			"It doesn't so much as chip when you hit it. ^0000FFSomething heavy would have to come sliding into the " +
+			"wall here.^000000";
+	close;
+
+OnInit:
+	if (strnpcinfo(2) != "")
+		questinfo QTYPE_CLICKME, QMARK_PURPLE,
+			"checkquest(95013) == 1 && !(A5Seals & " + (1 << atoi(replacestr(strnpcinfo(2), "as", ""))) + ")";
+	end;
+}
+a5_rime,228,225,2	duplicate(GiantSeal)	Giants' Seal#as0	2938
+a5_rime,78,157,4	duplicate(GiantSeal)	Giants' Seal#as1	2938
+a5_rime,216,112,2	duplicate(GiantSeal)	Giants' Seal#as2	2938
+
+a5_rime,173,122,4	script	Giants' Door#ar	4_RUNESTONE,{
+	if (checkquest(95013) != 1 || A5Seals < 7) {
+		mes "^777777A slab of stone as tall as a ship. Three ropes of ice run away from it across the basin, to the " +
+			"northeast, the west and the east.^000000";
+		if (checkquest(95013) == 1)
+			mes "It's held by the giants' three seals. " + (3 - callfunc("F_BitCount", A5Seals)) + " to go.";
+		close;
+	}
+	mes "^777777It isn't a door. It never opened. It's the back of a letter, cut into stone.^000000";
+	next;
+	mes "^0000FFWE SHUT A VOICE IN HERE. IT HAS NO HANDS AND NO OWNER. IT TOLD US WHAT TO DO, AND WE DID IT, AND THEN " +
+		"WE WENT TO ASK HIM WHY. THERE WAS NOBODY TO ASK.^000000";
+	mes "^0000FFIF IT KNOWS YOUR NAME, DON'T ANSWER.^000000";
+	mes "^777777Lower down, in smaller letters: The other door is on the high side. We couldn't reach it.^000000";
+	if (A5Seals == 7) {
+		A5Seals = 15;
+		questinfo_refresh;
+		mes "^777777The Rune-Reader will want to hear this, word for word.^000000";
+	}
+	close;
+
+OnInit:
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(95013) == 1 && A5Seals == 7";
+	end;
+}
+
+a5_rime,200,234,4	script	Rune-Reader#ar	4_M_SAGE_A,{
+	mes "[Rune-Reader]";
+	if (checkquest(95010) != 2) {
+		mes "Rimeholt used to have a roof. I miss it. The runes were drier.";
+		close;
+	}
+	switch (checkquest(95013)) {
+	case -1:
+		mes "It's you! You opened a vault for me once, on the third floor down. I read the walls for months. The " +
+			"giants sealed it, I told you that. I never told you why, because I didn't know.";
+		next;
+		mes "[Rune-Reader]";
+		mes "I think that was only the cellar. There's a slab of stone in ^0000FFthe basin, south of here^000000, " +
+			"with giants' runes on it, and three seals holding the ice over it. ^0000FFNothing I've got will break " +
+			"them.^000000 But I saw a Frostfoal slip and go into one, and that ice rang like a bell.";
+		mes "^777777(" + callfunc("F_PowerLine", 170, 174) + ")^000000";
+		next;
+		if (select("I'll break the seals:Not now") == 2)
+			close;
+		setquest 95013;
+		A5Seals = 0;
+		mes "[Rune-Reader]";
+		mes "They lose their footing when they're half dead. The next blow sends them ^0000FFdirectly away from " +
+			"you^000000. So stand on the far side of one, with the seal behind it. I've marked all three on your map.";
+		mes "Keep out of the way of the apes. They don't slide. Things slide into them.";
+		close;
+	case 2:
+		mes "\"There was nobody to ask.\" I keep thinking about that. A whole people did as they were told, and then " +
+			"went to see who was telling them.";
+		mes "The high door is ^0000FFin the southeast, past the thing on the ledge^000000. Go on up. I'll be along. " +
+			"I've got a lot to write down.";
+		close;
+	}
+	if (A5Seals != 15) {
+		mes A5Seals == 7 ? "All three? Then the door's free. It's in the basin. Read it to me when you get back. " +
+			"Every word, please." : "Seals broken: " + callfunc("F_BitCount", A5Seals) + " of 3. A monster that's " +
+			"slipped goes ^0000FFdirectly away from you^000000.";
+		close;
+	}
+	mes "\"We went to ask him why. There was nobody to ask.\"";
+	next;
+	mes "[Rune-Reader]";
+	mes "So that's what the vault was. They didn't lock up a treasure. They locked up somebody's orders.";
+	mes "And it's still talking. Everybody I meet up here has been told to do something, and nobody can say who told " +
+		"them.";
+	next;
+	if (!callfunc("F_ChairReward", "Rune-Reader"))
+		close;
+	completequest 95013;
+	mes "[Rune-Reader]";
+	mes "The other door is ^0000FFon the high side, in the southeast^000000, and something very large and very cold is " +
+		"crawling up the ledge to it. It was frozen in under here for a long time. I don't think it likes the draft " +
+		"either.";
+	mes "I'll meet you in the Vault's middle hall, if I ever finish this page.";
+	close;
+
+OnInit:
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(95013) == 1 && A5Seals == 15";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(95010) == 2 && checkquest(95013) == -1";
+	end;
+}
+
+//===== The Rimesmith ========================================
+// He makes Skyfall Tempering Stones from Everfrost Splinters, .Price each, and has lost three ingots: The Rimesmith's
+// Blocks (95017). A5Blocks is 1 once they're all on their marks.
+a5_rime,196,231,4	script	Rimesmith#ar	4_M_DWARF,{
+	mes "[Rimesmith]";
+	if (checkquest(95017) == 1 && A5Blocks) {
+		mes "I heard them drop from here. Clunk, clunk, clunk. Best sound in the world.";
+		next;
+		callfunc "F_SideDone", 95017, "#SkyLegacy", 4, 200, "The Rimesmith's Blocks";
+		mes "[Rimesmith]";
+		mes "They'll thaw out where they are, right over the melt holes, and run down the channels, and then I've got " +
+			"steel again. You don't carry an ingot in Rimeholt. You aim it.";
+		callfunc "F_SkySidePay";
+		close;
+	}
+	mes "You were down on the first floor once. So was my forge. Now the first floor's up here, and I've got no roof " +
+		"and the best ice I've ever had.";
+	next;
+	.@pick = select("Make stones from splinters:" + (checkquest(95017) == 2 ? "How are the ingots?" : "Is something " +
+		"wrong?") + ":Leave");
+	if (.@pick == 3)
+		close;
+	mes "[Rimesmith]";
+	if (.@pick == 1) {
+		.@has = callfunc("F_Have", 60567);
+		.@most = .@has / .Price;
+		mes "^0000FF" + .Price + " Everfrost Splinters^000000 make a Skyfall Tempering Stone. You've got " + .@has +
+			". They come off things that land hard, and off the ones that go in the water most of all.";
+		if (!.@most)
+			close;
+		next;
+		.@most = min(.@most, 100);
+		mes "[Rimesmith]";
+		mes "How many stones? I can make you " + .@most + ".";
+		input .@n, 0, .@most;
+		if (!.@n)
+			close;
+		mes "[Rimesmith]";
+		if (!checkweight(60556, .@n)) {
+			mes "You can't carry them. Put something down first.";
+			close;
+		}
+		if (callfunc("F_Have", 60567) < .@n * .Price)
+			close;
+		callfunc "F_Take", 60567, .@n * .Price;
+		getitem 60556, .@n;	// Skyfall Tempering Stone
+		mes "Mind your fingers. It's colder than it looks, and it looks cold.";
+		close;
+	}
+	switch (checkquest(95017)) {
+	case -1:
+		mes "I had three ingots on a sled. Then the lake went out from under the sled. They're frozen in blocks, on " +
+			"^0000FFthe round pool in the west^000000, and they won't lift.";
+		mes "But they slide. ^0000FFGive one a shove and it goes directly away from you^000000, till it hits something " +
+			"or runs out of push. I've put three marks down over the melt holes. ^0000FFOne block on each.^000000";
+		mes "^777777(" + callfunc("F_PowerLine", 170, 174) + ")^000000";
+		next;
+		if (select("I'll slide them home:Not now") == 2)
+			close;
+		setquest 95017;
+		A5Blocks = 0;
+		mes "[Rimesmith]";
+		mes "There's a bell on the sled. Ring it if you get one stuck, and they'll slide back to where they started. " +
+			"Don't ask me how. It's my bell.";
+		close;
+	case 1:
+		mes "Three blocks, three marks, on the pool in the west. A shove sends one directly away from you. If you " +
+			"make a mess of it, ring the bell on the sled.";
+		close;
+	}
+	mes "Melted, poured, hammered and sold. Turns out it's a very good way to sort them, too. The bad one never " +
+		"stopped straight.";
+	close;
+
+OnInit:
+	.Price = 12;
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(95017) == 1 && A5Blocks";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90404) == 2 && checkquest(95017) == -1 && BaseLevel >= 160";
+	end;
+}
+
+// The blocks, shared by everybody at the pool: a click shoves one up to .Far cells straight away from the player, to a
+// wall or another block. With one within a cell of each mark, everybody there on the quest has done it. They go back to
+// .StartX and .StartY for the bell, after .Idle seconds alone, or .After seconds after they're all home.
+-	script	IceBlock	-1,{
+	if (checkquest(95017) != 1 || A5Blocks) {
+		mes "^777777There's an ingot in there, right in the middle, like a fly in amber.^000000";
+		close;
+	}
+	if (.Solved)
+		end;
+	.@k = atoi(replacestr(strnpcinfo(2), "ab", ""));
+	getmapxy .@map$, .@px, .@py, BL_PC;
+	.@dir = callfunc("F_Dir", .X[.@k] - .@px, .Y[.@k] - .@py);
+	.@x = .X[.@k];
+	.@y = .Y[.@k];
+	for (.@i = 0; .@i < .Far; .@i++) {
+		.@nx = .@x + $@RimeDirX[.@dir];
+		.@ny = .@y + $@RimeDirY[.@dir];
+		if (!checkcell(.Map$, .@nx, .@ny, cell_chkpass) || callsub(S_At, .@nx, .@ny))
+			break;
+		.@x = .@nx;
+		.@y = .@ny;
+	}
+	if (!.@i) {
+		dispbottom "It won't go that way.", 0x99DDFF;
+		end;
+	}
+	.X[.@k] = .@x;
+	.Y[.@k] = .@y;
+	.Last = gettimetick(2);
+	unitslide getnpcid(0), .@x, .@y;
+	for (.@i = 0; .@i < 3; .@i++)
+		.@home += callsub(S_Near, .MarkX[.@i], .MarkY[.@i]);
+	if (.@home < 3) {
+		dispbottom "Blocks on their marks: " + .@home + " of 3.", 0x99DDFF;
+		end;
+	}
+	.Solved = true;
+	.@n = getareaunits(BL_PC, .Map$, 40, 125, 82, 165, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		attachrid .@aids[.@i];
+		if (checkquest(95017) == 1) {
+			A5Blocks = 1;
+			questinfo_refresh;
+			dispbottom "All three are home. The Rimesmith will want to know.", 0x99DDFF;
+		}
+	}
+	end;
+
+// S_At <x>, <y>: whether a block is there.
+S_At:
+	for (.@j = 0; .@j < 3; .@j++)
+		if (.X[.@j] == getarg(0) && .Y[.@j] == getarg(1))
+			return true;
+	return false;
+
+// S_Near <x>, <y>: whether a block is within a cell of there.
+S_Near:
+	for (.@j = 0; .@j < 3; .@j++)
+		if (distance(.X[.@j], .Y[.@j], getarg(0), getarg(1)) <= 1)
+			return true;
+	return false;
+
+OnTimer5000:
+	initnpctimer;
+	.@since = gettimetick(2) - .Last;
+	if (.Last && .@since >= (.Solved ? .After : .Idle))
+		callsub S_Back;
+	end;
+
+OnBell:
+	callsub S_Back;
+	end;
+
+S_Back:
+	.Last = .Solved = 0;
+	for (.@i = 0; .@i < 3; .@i++) {
+		.X[.@i] = .StartX[.@i];
+		.Y[.@i] = .StartY[.@i];
+		unitslide getnpcid(0, "Frozen Ingot#ab" + .@i), .X[.@i], .Y[.@i];
+	}
+	return;
+
+OnInit:
+	if (strnpcinfo(2) != "") {
+		questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(95017) == 1 && !A5Blocks";
+		end;
+	}
+	.Map$ = "a5_rime";
+	setarray .StartX, 54, 62, 56;
+	setarray .StartY, 143, 143, 136;
+	setarray .MarkX, 45, 52, 64;
+	setarray .MarkY, 140, 147, 139;
+	setarray $@RimeDirX, 0, -1, -1, -1, 0, 1, 1, 1;	// by DIR_ constant
+	setarray $@RimeDirY, 1, 1, 0, -1, -1, -1, 0, 1;
+	copyarray .X, .StartX, 3;
+	copyarray .Y, .StartY, 3;
+	.Far = 8;
+	.Idle = 300;
+	.After = 30;
+	initnpctimer;
+	end;
+}
+a5_rime,54,143,4	duplicate(IceBlock)	Frozen Ingot#ab0	1789
+a5_rime,62,143,4	duplicate(IceBlock)	Frozen Ingot#ab1	1789
+a5_rime,56,136,4	duplicate(IceBlock)	Frozen Ingot#ab2	1789
+
+-	script	BlockMark	-1,{
+	mes "^777777There's a hole melted in the ice here, and a channel cut away from it, down to where the forge " +
+		"is.^000000";
+	close;
+
+OnInit:
+	if (strnpcinfo(2) != "")
+		questinfo QTYPE_CLICKME, QMARK_YELLOW, "checkquest(95017) == 1 && !A5Blocks";
+	end;
+}
+a5_rime,45,140,4	duplicate(BlockMark)	Melt Hole#ab0	4_ENERGY_BLUE
+a5_rime,52,147,4	duplicate(BlockMark)	Melt Hole#ab1	4_ENERGY_BLUE
+a5_rime,64,139,4	duplicate(BlockMark)	Melt Hole#ab2	4_ENERGY_BLUE
+
+a5_rime,67,152,4	script	Rimesmith's Sled#ar	4_BOARD3,{
+	mes "[Rimesmith's Sled]";
+	mes "Shove a block and it slides directly away from you. One on each melt hole. Ring if stuck. - R.";
+	if (checkquest(95017) != 1)
+		close;
+	next;
+	if (select("Ring the bell:Leave it") == 2)
+		close;
+	donpcevent "IceBlock::OnBell";
+	mes "^777777It has a very small, very stern sound. All three blocks slide back to where they started.^000000";
+	close;
+}
+
+//===== The Coldest Guest ====================================
+// It was frozen in under Rimeholt, and it's crawling up its ledge (.StepX and .StepY, from the water to the warm) into
+// the draft from the Vault. It starts in the middle. Every .Shove percent of its HP it loses knocks it a step back down,
+// once every .ShoveEvery seconds at most, and no hit takes more than that before then (UMOB_HPMARK). Every .CrawlEvery
+// seconds it crawls a step up. Knocked off the last step it's gone, whatever HP it has left. At the top it warms itself,
+// .Warm percent of its HP each time, and after .Warms times it has settled in: it stays there, and has to be beaten the
+// plain way. Every .Cycle seconds it throws ice in a line at the one it's after, and breathes on everybody close to it,
+// both shown ahead. After .IdleFor seconds with nobody to fight it's back where it started.
+-	script	ColdestGuest	-1,{
+OnInit:
+	.Map$ = "a5_rime";
+	.Mob = 31622;
+	setarray .StepX, 206, 215, 224, 233, 242, 251, 260, 269, 278, 284, 284;
+	setarray .StepY, 79, 70, 67, 67, 67, 67, 67, 67, 71, 79, 88;
+	.Start = 5;
+	.Top = getarraysize(.StepX) - 1;
+	.Shove = 6;
+	.ShoveEvery = 9;
+	.CrawlEvery = 20;
+	.Warm = 5;
+	.Warms = 3;
+	.IdleFor = 90;
+	.Cycle = 12;
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	callsub S_Fight;
+	end;
+
+S_Fight:
+	.@last = .Boss;
+	.Boss = callfunc("F_Boss", .Map$, .Mob, .@last);
+	if (.Boss)
+		getunitdata .Boss, .@mob;
+	if (.@mob[UMOB_HP] <= 0)
+		.Boss = 0;
+	if (.Boss != .@last) {
+		if (.Boss)
+			callsub S_Rested, .@mob[UMOB_MAXHP];
+	}
+	if (!.Boss)
+		return;
+	.@now = gettimetick(2);
+	.@aid = .@mob[UMOB_TARGETID];
+	// It can't follow somebody who shoots it from out of its reach, so once it's hurt anybody near it will do.
+	if (!.@aid && .@mob[UMOB_HP] < .@mob[UMOB_MAXHP])
+		.@aid = callfunc("F_Living", .Map$, .@mob[UMOB_X], .@mob[UMOB_Y], 14);
+	if (!.@aid) {
+		if (.At && ++.Idle >= .IdleFor) {
+			setunitdata .Boss, UMOB_HP, .@mob[UMOB_MAXHP];
+			callsub S_Rested, .@mob[UMOB_MAXHP];
+		}
+		return;
+	}
+	.Idle = 0;
+	if (!.At) {
+		.At = .@now;
+		.CrawlAt = .@now + .CrawlEvery;
+	}
+	if (.@mob[UMOB_HP] <= .Mark && .@now >= .At + .ShoveEvery) {
+		.At = .@now;
+		if (!.Settled && !.Step) {
+			callsub S_Fall, .@aid, .@mob[UMOB_HP];
+			return;
+		}
+		if (.Mark <= 1) {
+			setunitdata .Boss, UMOB_HPMARK, 0;
+			return;
+		}
+		callsub S_Mark, .@mob[UMOB_HP], .@mob[UMOB_MAXHP];
+		if (!.Settled) {
+			.Step--;
+			callsub S_Move, EF_ICECRASH;
+			unittalk .Boss, "The Coldest Guest : *slides back down*";
+			if (!.Step)
+				mapannounce .Map$, "The Coldest Guest is on its last step. One more shove!", bc_map, 0x99DDFF;
+		}
+	} else if (!.Settled && .@now >= .CrawlAt) {
+		.CrawlAt = .@now + .CrawlEvery;
+		if (.Step < .Top) {
+			.Step++;
+			callsub S_Move, EF_FROSTDIVER2;
+		} else
+			callsub S_Warm, .@mob[UMOB_HP], .@mob[UMOB_MAXHP];
+	}
+	.@beat = ++.Beat % .Cycle;
+	if (.@beat == 3)
+		callsub S_Aim, .@aid;
+	else if (.@beat == 5) {
+		for (.@i = 0; .@i < 4; .@i++) {
+			specialeffect EF_ICEMINE, AREA, "#arspire" + .@i;
+			callfunc "F_Burst", .Map$, .SpireX[.@i], .SpireY[.@i], 1, 25, "Ice comes up in a line. Step out of it " +
+				"when the marks show!";
+		}
+	} else if (.@beat == 9)
+		unittalk .Boss, "The Coldest Guest : *breathes in, for a long time*";
+	else if (.@beat == 11)
+		callsub S_Breathe;
+	return;
+
+// S_Rested <max HP>: a new fight, from the middle of the ledge.
+S_Rested:
+	.At = .Idle = .Beat = .Warmed = .Settled = 0;
+	.Step = .Start;
+	callsub S_Mark, getarg(0), getarg(0);
+	callsub S_Move, EF_FROSTDIVER2;
+	return;
+
+// S_Mark <HP>, <max HP>: the HP that hits stop at until the next shove, 1 at the least.
+S_Mark:
+	.Mark = max(1, getarg(0) - getarg(1) / 100 * .Shove);
+	setunitdata .Boss, UMOB_HPMARK, .Mark;
+	return;
+
+// S_Move <effect>: it slides to its step.
+S_Move:
+	unitslide .Boss, .StepX[.Step], .StepY[.Step];
+	movenpc "#arguest", .StepX[.Step], .StepY[.Step];
+	specialeffect getarg(0), AREA, "#arguest";
+	return;
+
+// S_Fall <target>, <HP>: it goes over the edge, and that's the target's kill, or anybody's if the target isn't a player.
+S_Fall:
+	.@killer = getunittype(getarg(0)) == BL_PC ? getarg(0) : callfunc("F_Living", .Map$, .StepX[0], .StepY[0], 14);
+	if (!.@killer)
+		return;
+	mapannounce .Map$, "The Coldest Guest loses its grip, and the water has it back.", bc_map, 0x99DDFF;
+	setunitdata .Boss, UMOB_HPMARK, 0;
+	callsub S_Move, EF_ICECRASH;
+	attachrid .@killer;
+	unitdamage .Boss, getarg(1);
+	detachrid;
+	return;
+
+// S_Warm <HP>, <max HP>: it's at the top, and warms itself.
+S_Warm:
+	.@max = getarg(1) + 0;	// min() would scan the rest of the array it comes from
+	.@hp = min(.@max, getarg(0) + .@max / 100 * .Warm);
+	setunitdata .Boss, UMOB_HP, .@hp;
+	callsub S_Mark, .@hp, getarg(1);
+	.Warmed++;
+	.Settled = .Warmed >= .Warms;
+	mapannounce .Map$, .Settled ? "The Coldest Guest has settled in, and nothing will shift it now. Beat it where it is!"
+		: "The Coldest Guest warms itself in the draft. Knock it back down before it settles in!", bc_map, 0x99DDFF;
+	return;
+
+// S_Aim <target>: marks four spots in a line from it to the target, three cells apart.
+S_Aim:
+	getunitdata .Boss, .@at;
+	getmapxy .@map$, .@x, .@y, getunittype(getarg(0)), getarg(0);
+	.@dir = callfunc("F_Dir", .@x - .@at[UMOB_X], .@y - .@at[UMOB_Y]);
+	for (.@i = 0; .@i < 4; .@i++) {
+		.SpireX[.@i] = .@at[UMOB_X] + $@RimeDirX[.@dir] * (2 + 3 * .@i);
+		.SpireY[.@i] = .@at[UMOB_Y] + $@RimeDirY[.@dir] * (2 + 3 * .@i);
+		movenpc "#arspire" + .@i, .SpireX[.@i], .SpireY[.@i];
+		specialeffect EF_LOCKON, AREA, "#arspire" + .@i;
+	}
+	return;
+
+// S_Breathe: everybody within 5 cells is slowed for 5 seconds and loses 10% of their Max HP.
+S_Breathe:
+	getunitdata .Boss, .@at;
+	specialeffect EF_STORMGUST, AREA, "#arguest";
+	.@n = getareaunits(BL_PC, .Map$, .@at[UMOB_X] - 5, .@at[UMOB_Y] - 5, .@at[UMOB_X] + 5, .@at[UMOB_Y] + 5, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		attachrid .@aids[.@i];
+		if (Hp) {
+			percentheal -10, 0;
+			sc_start SC_SLOWDOWN, 5000, 50;
+			dispbottom "Its breath gets into your bones. Stay back when it breathes in!", 0xFFAA66;
+		}
+		detachrid;
+	}
+	return;
+}
+a5_rime,1,1,0	script	#arguest	HIDDEN_NPC,{
+	end;
+}
+a5_rime,1,1,0	duplicate(#arguest)	#arspire0	HIDDEN_NPC
+a5_rime,1,1,0	duplicate(#arguest)	#arspire1	HIDDEN_NPC
+a5_rime,1,1,0	duplicate(#arguest)	#arspire2	HIDDEN_NPC
+a5_rime,1,1,0	duplicate(#arguest)	#arspire3	HIDDEN_NPC

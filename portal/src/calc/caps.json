@@ -273,7 +273,7 @@
     "element": 205,
     "boss": 30,
     "skill": 390,
-    "atkRate": 50,
+    "atkRate": 40,
     "range": 110,
     "critDamage": 60,
     "magicRace": 165,

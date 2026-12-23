@@ -419,3 +419,6 @@ a4_ring
 garden
 a5_isles
 a5_coil
+a5_rime
+a5_vault01
+a5_vault02

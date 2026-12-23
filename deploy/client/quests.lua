@@ -1372,6 +1372,55 @@ QuestInfoList[95012] = {
 	},
 	Summary = "Cloudbreak Coil"
 }
+QuestInfoList[95013] = {
+	Title = "An Empty Chair: Three Seals",
+	Description = {
+		"The Rune-Reader in Rimeholt Asunder has found a slab with giants' runes in the basin, behind three seals of ice. Only something that slips and slides into a seal can break it. Frostfoals, Glimmerdrifts, Hoarhorns and Snowbell Anglers slip once they've lost half their HP: your next hit sends them directly away from you. Break all three, read the slab and tell the Rune-Reader what it says. Your mini-map marks the seals."
+	},
+	Summary = "Rimeholt Asunder"
+}
+QuestInfoList[95014] = {
+	Title = "An Empty Chair: Under Whose Rules",
+	Description = {
+		"The Armsbearer in the middle hall of the Allfather's Vault keeps his master's order book. He hands it over to whoever beats him after he has taken at least two relics, so leave at least two of the four shutters up. He doesn't start the fight, you do. Then go back to the Rune-Reader, in the same hall."
+	},
+	Summary = "Allfather's Vault F1"
+}
+QuestInfoList[95015] = {
+	Title = "An Empty Chair: Say It Yourself",
+	Description = {
+		"On the Vault's second floor, a voice tells everybody which three kinds of monster should fall next. Obey it once, by killing them from first to last. Then defy it once, by killing them from last to first. Type @another for a different order. When you've done both, find Thought in the garden past the four courts."
+	},
+	Summary = "Allfather's Vault F2"
+}
+QuestInfoList[95016] = {
+	Title = "An Empty Chair",
+	Description = {
+		"Sit in the empty chair at the top of the Allfather's Vault for a few seconds, and beat whoever comes to ask you to get up. Do what it says until it's down to half its HP. After that, only do what \"The Allfather says\". Then tell Thought in the garden."
+	},
+	Summary = "Allfather's Vault F2"
+}
+QuestInfoList[95017] = {
+	Title = "The Rimesmith's Blocks",
+	Description = {
+		"The Rimesmith in Rimeholt Asunder lost three ingots, frozen in blocks on the round pool in the west. Click a block to shove it directly away from you, until it hits something or has gone 8 cells. Get one block onto each of the three marks. Everybody at the pool shoves the same blocks. The bell on the sled puts them back where they started."
+	},
+	Summary = "Rimeholt Asunder"
+}
+QuestInfoList[95018] = {
+	Title = "Six Fakes",
+	Description = {
+		"Each of the Allfather's six relics hangs in two of the Vault's halls, and one of the two is a copy. Real relics hang on bronze nails and copies on iron ones. Read the four plaques and the two nails that can still be read, then tell the Cataloguer in the middle hall which of each pair is the copy. Your mini-map marks all six, and your quest log keeps what they say once you've read them all."
+	},
+	Summary = "Allfather's Vault F1"
+}
+QuestInfoList[95019] = {
+	Title = "Where the Ravens Sit",
+	Description = {
+		"Memory whispered the last thing the Allfather told him to five old ravens, a few words each. They like corners: look where you'd only go if you were lost, on the Vault's second floor. Your quest log keeps the words once you've heard all five. Then say them to Thought in the garden."
+	},
+	Summary = "Allfather's Vault F2"
+}
 
 -- Act 2 (npc/custom/act2_quests.txt)
 QuestInfoList[90101] = {
@@ -1973,6 +2022,13 @@ QuestInfoList[96065] = {
 	},
 	Summary = "Act 4"
 }
+QuestInfoList[96066] = {
+	Title = "Hat: Gossip Raven",
+	Description = {
+		"The Hatter in the Act 5 camp will make you a Gossip Raven for 40 Everfrost Splinter, 20 Updraft Feather, 20 Storm Barley, 20 Bronze Nail, 20 Star Ash and 350,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "Act 5"
+}
 QuestInfoList[97001] = {
 	Title = "Notes: The Gardener's Journal",
 	Description = {
@@ -2091,4 +2147,35 @@ QuestInfoList[97013] = {
 		"Scratched next to the ring, very small: sorry."
 	},
 	Summary = "Windscar Adrift"
+}
+QuestInfoList[97014] = {
+	Title = "Six Fakes: Plaques and Nails",
+	Description = {
+		"What the plaques and nails in the Vault say. One of each pair of relics is a copy.",
+		"- \"Of the four halls that touch the middle one, two hold real relics.\"",
+		"- \"The west arm holds one real relic.\"",
+		"- \"The north arm holds one real relic.\"",
+		"- \"The last relic you pass on the way to the stairs is a copy.\"",
+		"- An iron nail holds up the Cup in the hall by the entrance. Copies hang on iron.",
+		"- A bronze nail holds up the Ring in the middle hall of the east arm. Real relics hang on bronze.",
+		"The Spear hangs in the south arm by the middle hall, and in the middle of the north arm.",
+		"The Hammer hangs in the middle of the south arm, and in the east arm by the middle hall.",
+		"The Cup hangs in the south arm by the entrance, and at the end of the east arm.",
+		"The Ring hangs in the west arm by the middle hall, and in the middle of the east arm.",
+		"The Horn hangs in the middle of the west arm, and in the north arm by the stairs.",
+		"The Cloak hangs at the end of the west arm, and in the north arm by the middle hall."
+	},
+	Summary = "Allfather's Vault F1"
+}
+QuestInfoList[97015] = {
+	Title = "The Ravens: What They Remember",
+	Description = {
+		"What the five old ravens said, from the way in to the garden:",
+		"\"I'm tired.\"",
+		"\"Mind the\"",
+		"\"chair. You\"",
+		"\"needn't say\"",
+		"\"anything.\""
+	},
+	Summary = "Allfather's Vault F2"
 }

@@ -1759,6 +1759,43 @@ bool battle_status_block_damage(block_list *src, block_list *target, status_chan
 }
 
 /**
+ * Custom: a hit between a player under the Vault's rules (SC_RELIC_RULE, npc/custom/allfathers_vault.txt) and anything
+ * else. The status's first value has a bit for each relic: the Hammer (2) adds half to what hits anyone under a third of
+ * their HP, the Ring (8) doubles every ninth blow the player takes, and the Cloak (32) doubles the player's first blow
+ * on a monster that hasn't noticed anyone, which @UnseenBlows counts. The other relics' rules are bonuses or the
+ * script's.
+ */
+static int64 battle_relic_damage(block_list& src, block_list& bl, int64 damage)
+{
+	status_change* sc = status_get_sc(&bl);
+	status_change_entry* taken = bl.type == BL_PC && sc != nullptr ? sc->getSCE(SC_RELIC_RULE) : nullptr;
+	block_list* master = battle_get_master(&src);
+	map_session_data* sd = BL_CAST(BL_PC, master != nullptr ? master : &src);
+	status_change_entry* dealt = sd != nullptr ? sd->sc.getSCE(SC_RELIC_RULE) : nullptr;
+
+	if (damage <= 0 || (taken == nullptr && dealt == nullptr))
+		return damage;
+
+	const int32 rules = (taken != nullptr ? taken->val1 : 0) | (dealt != nullptr ? dealt->val1 : 0);
+	const status_data& status = *status_get_status_data(bl);
+
+	if (rules & 2 && status.hp < status.max_hp / 3)
+		damage += damage / 2;
+	if (taken != nullptr && taken->val1 & 8 && ++taken->val2 % 9 == 0)
+		damage *= 2;
+	if (dealt != nullptr && dealt->val1 & 32 && bl.type == BL_MOB && status.hp == status.max_hp
+		&& static_cast<mob_data&>(bl).target_id == 0) {
+		damage *= 2;
+		// A blow with each hand, or a second one before the first lands, still strikes one monster.
+		if (dealt->val3 != bl.id) {
+			dealt->val3 = bl.id;
+			pc_setreg(sd, add_str("@UnseenBlows"), pc_readreg(sd, add_str("@UnseenBlows")) + 1);
+		}
+	}
+	return damage;
+}
+
+/**
  * Check damage through status.
  * ATK may be MISS, BLOCKED FAIL, reduc, increase, end status.
  * After this we apply bg/gvg reduction
@@ -2160,6 +2197,7 @@ int64 battle_calc_damage(block_list *src,block_list *bl,struct Damage *d,int64 d
 		if (ed != nullptr && ed->db->damagetaken != 100)
 			damage = i64max(damage * ed->db->damagetaken / 100, 1);
 	}
+	damage = battle_relic_damage(*src, *bl, damage);
 
 	if (tsc != nullptr && !tsc->empty()) {
 		if (!battle_status_block_damage(src, bl, tsc, d, damage, skill_id, skill_lv)) // Statuses that reduce damage to 0.

@@ -121,6 +121,43 @@ function	script	F_BroodLeft	{
 	return .@left;
 }
 
+// F_Living <map>, <x>, <y>, <range>: the account ID of a random living player within <range> cells of the point, or 0.
+function	script	F_Living	{
+	.@n = getareaunits(BL_PC, getarg(0), getarg(1) - getarg(3), getarg(2) - getarg(3), getarg(1) + getarg(3),
+		getarg(2) + getarg(3), .@aids);
+	while (.@n) {
+		.@k = rand(.@n);
+		attachrid .@aids[.@k];
+		.@alive = !isdead();
+		detachrid;
+		if (.@alive)
+			return .@aids[.@k];
+		deletearray .@aids[.@k], 1;
+		.@n--;
+	}
+	return 0;
+}
+
+// F_MarkPlayers <map>, <x>, <y>, <range>, <marker>, <x array>, <y array>: marks where up to three random players within
+// <range> cells of the point stand, for an attack that lands there later: it fills the arrays with the spots, moves the
+// NPCs named <marker> plus 0 to 2 onto them and returns how many there are.
+function	script	F_MarkPlayers	{
+	.@n = getareaunits(BL_PC, getarg(0), getarg(1) - getarg(3), getarg(2) - getarg(3), getarg(1) + getarg(3),
+		getarg(2) + getarg(3), .@aids);
+	while (.@n && .@marks < 3) {
+		.@k = rand(.@n);
+		getmapxy .@map$, .@x, .@y, BL_PC, .@aids[.@k];
+		deletearray .@aids[.@k], 1;
+		.@n--;
+		set getelementofarray(getarg(5), .@marks), .@x;
+		set getelementofarray(getarg(6), .@marks), .@y;
+		movenpc getarg(4) + .@marks, .@x, .@y;
+		specialeffect EF_LOCKON, AREA, getarg(4) + .@marks;
+		.@marks++;
+	}
+	return .@marks;
+}
+
 // F_Burst <map>, <x>, <y>, <range>, <percent>, <text>: an attack that hits every living player within <range> cells of
 // the point for <percent> of their Max HP, and tells them why.
 function	script	F_Burst	{

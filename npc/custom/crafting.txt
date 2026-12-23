@@ -1360,10 +1360,14 @@ function	script	F_GearKind	{
 }
 
 // callfunc("F_ReforgeStones", <item>, <step>): how many of its band's Tempering Stones re-forging an item to <step>
-// takes: half once the account has taken gear for the same kind of slot that far (#ReforgeBest).
+// takes: half once the account has taken gear for the same kind of slot that far (#ReforgeBest), and otherwise one fewer
+// for Skyfall's step once a character of the account has finished An Empty Chair on the giants' side (#ReforgeBest[7],
+// vault_orders.txt).
 function	script	F_ReforgeStones	{
 	.@stones = getgearstep(getarg(1), "Stones");
-	return #ReforgeBest[callfunc("F_GearKind", getarg(0))] >= getarg(1) ? .@stones / 2 : .@stones;
+	if (#ReforgeBest[callfunc("F_GearKind", getarg(0))] >= getarg(1))
+		return .@stones / 2;
+	return getarg(1) == 5 && #ReforgeBest[7] ? .@stones - 1 : .@stones;
 }
 
 // callfunc("F_StepValue", <item>, <step>, <next step>, <option>, <value>): the value a rolled or fused bonus has once
@@ -1496,8 +1500,9 @@ OnTalk:
 	.@stone = getgearstep(.@next, "Stone");
 	.@stones = callfunc("F_ReforgeStones", .@item, .@next);
 	mes "Re-forging your " + getequipname(.@slot) + " to " + callfunc("F_StepName", .@next) + " takes " + .@stones + " "
-		+ getitemname(.@stone) + "s" + (.@stones < getgearstep(.@next, "Stones") ? ", half price because your "
-		+ "account has already taken gear for this slot that far" : "") + ". You have " + F_Have(.@stone) + ".";
+		+ getitemname(.@stone) + "s" + (.@stones == getgearstep(.@next, "Stones") / 2 ? ", half price because your "
+		+ "account has already taken gear for this slot that far" : (.@stones < getgearstep(.@next, "Stones") ? ", one "
+		+ "fewer because Bergthora's giants have put in a word for you" : "")) + ". You have " + F_Have(.@stone) + ".";
 	mes "Its base ATK, MATK and DEF go from +" + getgearstep(.@step, "Stats") + "% to +" + getgearstep(.@next, "Stats")
 		+ "%.";
 	.@fixed = callfunc("F_FixedPower", originalitem(.@item));

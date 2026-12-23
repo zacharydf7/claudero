@@ -7528,6 +7528,125 @@
      "targets": [],
      "items": [],
      "counters": []
+    },
+    {
+     "id": 95013,
+     "title": "An Empty Chair: Three Seals",
+     "kind": "side",
+     "daily": false,
+     "giver": "Rune-Reader",
+     "place": "Rimeholt Asunder",
+     "area": "Rimeholt Asunder",
+     "description": "The Rune-Reader in Rimeholt Asunder has found a slab with giants' runes in the basin, behind three seals of ice. Only something that slips and slides into a seal can break it. Frostfoals, Glimmerdrifts, Hoarhorns and Snowbell Anglers slip once they've lost half their HP: your next hit sends them directly away from you. Break all three, read the slab and tell the Rune-Reader what it says. Your mini-map marks the seals.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A5Seals",
+       "count": 4,
+       "label": "seals",
+       "bits": true
+      }
+     ]
+    },
+    {
+     "id": 95014,
+     "title": "An Empty Chair: Under Whose Rules",
+     "kind": "side",
+     "daily": false,
+     "giver": "Rune-Reader",
+     "place": "Allfather's Vault F1",
+     "area": "Allfather's Vault F1",
+     "description": "The Armsbearer in the middle hall of the Allfather's Vault keeps his master's order book. He hands it over to whoever beats him after he has taken at least two relics, so leave at least two of the four shutters up. He doesn't start the fight, you do. Then go back to the Rune-Reader, in the same hall.",
+     "targets": [],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 95015,
+     "title": "An Empty Chair: Say It Yourself",
+     "kind": "side",
+     "daily": false,
+     "giver": "Thought",
+     "place": "Allfather's Vault F2",
+     "area": "Allfather's Vault F2",
+     "description": "On the Vault's second floor, a voice tells everybody which three kinds of monster should fall next. Obey it once, by killing them from first to last. Then defy it once, by killing them from last to first. Type @another for a different order. When you've done both, find Thought in the garden past the four courts.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A5Word",
+       "count": 2,
+       "label": "word",
+       "bits": true
+      }
+     ]
+    },
+    {
+     "id": 95016,
+     "title": "An Empty Chair",
+     "kind": "side",
+     "daily": false,
+     "giver": "Thought",
+     "place": "Allfather's Vault F2",
+     "area": "Allfather's Vault F2",
+     "description": "Sit in the empty chair at the top of the Allfather's Vault for a few seconds, and beat whoever comes to ask you to get up. Do what it says until it's down to half its HP. After that, only do what \"The Allfather says\". Then tell Thought in the garden.",
+     "targets": [],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 95017,
+     "title": "The Rimesmith's Blocks",
+     "kind": "side",
+     "daily": false,
+     "giver": "Rimesmith",
+     "place": "Rimeholt Asunder",
+     "area": "Rimeholt Asunder",
+     "description": "The Rimesmith in Rimeholt Asunder lost three ingots, frozen in blocks on the round pool in the west. Click a block to shove it directly away from you, until it hits something or has gone 8 cells. Get one block onto each of the three marks. Everybody at the pool shoves the same blocks. The bell on the sled puts them back where they started.",
+     "targets": [],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 95018,
+     "title": "Six Fakes",
+     "kind": "side",
+     "daily": false,
+     "giver": "Cataloguer",
+     "place": "Allfather's Vault F1",
+     "area": "Allfather's Vault F1",
+     "description": "Each of the Allfather's six relics hangs in two of the Vault's halls, and one of the two is a copy. Real relics hang on bronze nails and copies on iron ones. Read the four plaques and the two nails that can still be read, then tell the Cataloguer in the middle hall which of each pair is the copy. Your mini-map marks all six, and your quest log keeps what they say once you've read them all.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A5Fakes",
+       "count": 6,
+       "label": "fakes",
+       "bits": true
+      }
+     ]
+    },
+    {
+     "id": 95019,
+     "title": "Where the Ravens Sit",
+     "kind": "side",
+     "daily": false,
+     "giver": "Thought",
+     "place": "Allfather's Vault F2",
+     "area": "Allfather's Vault F2",
+     "description": "Memory whispered the last thing the Allfather told him to five old ravens, a few words each. They like corners: look where you'd only go if you were lost, on the Vault's second floor. Your quest log keeps the words once you've heard all five. Then say them to Thought in the garden.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A5Roosts",
+       "count": 5,
+       "label": "roosts",
+       "bits": true
+      }
+     ]
     }
    ],
    "respawns": [
@@ -7819,6 +7938,26 @@
      "minutes": [
       20,
       25
+     ]
+    },
+    {
+     "map": "a5_rime",
+     "place": "Rimeholt Asunder",
+     "mob": 31622,
+     "amount": 1,
+     "minutes": [
+      20,
+      25
+     ]
+    },
+    {
+     "map": "a5_vault01",
+     "place": "Allfather's Vault F1",
+     "mob": 31628,
+     "amount": 1,
+     "minutes": [
+      25,
+      30
      ]
     }
    ]

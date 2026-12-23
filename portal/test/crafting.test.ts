@@ -92,7 +92,7 @@ test("reviewGear_ShouldTierByEquipLevelAndCapTheRollByTheCharactersLevel_WhenGiv
 });
 
 test("rollTier_ShouldCapTheTierByLevel_WhenGivenEachBandsEdges", () => {
-  assert.deepEqual([40, 41, 70, 71, 98, 99, 149, 150, 199, 200].map((level) => rollTier(DATA, 6, level)),
+  assert.deepEqual([40, 41, 70, 71, 98, 99, 149, 150, 169, 170].map((level) => rollTier(DATA, 6, level)),
     [1, 2, 2, 3, 3, 4, 4, 5, 5, 6]);
   assert.equal(rollTier(DATA, 2, 200), 2);
 });
@@ -139,6 +139,16 @@ test("reforgeReview_ShouldHalveTheStones_WhenTheAccountHasTakenTheSameSlotThatFa
   accessory[6] = 1;
   assert.deepEqual(price(accessory), [3, true]);
   assert.deepEqual(price(accessory, 1), [6, false]);
+});
+
+test("reforgeReview_ShouldTakeOneStoneFewerIntoSkyfall_WhenTheGiantsFavorTheAccount", () => {
+  const favored: number[] = [];
+  favored[7] = 1;
+  const stones = (step: number, best: number[]) =>
+    reforgeReview(STEPPED, DB, { ...STACK, step, options: [[3, 12]] }, best)!.stones;
+  assert.deepEqual([stones(4, []), stones(4, favored), stones(3, favored)], [6, 5, 6]);
+  favored[6] = 5;
+  assert.equal(stones(4, favored), 3);  // the half price stays half of the full one
 });
 
 test("reforgeReview_ShouldGiveNothing_WhenTheItemCantBeReforged", () => {

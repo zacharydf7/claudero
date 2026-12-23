@@ -4,7 +4,8 @@
 //= (deploy/maps.py), and the camp has every service Hunter's Rest has.
 //=
 //= After the Valkyrie Queen, Windscar Heights also has the portal to Skyfall, for levels 160 to 185 (#236): Windscar
-//= Adrift (windscar_adrift.txt) and Cloudbreak Coil (cloudbreak_coil.txt), the heights and the ridge broken loose.
+//= Adrift (windscar_adrift.txt) and Cloudbreak Coil (cloudbreak_coil.txt), the heights and the ridge broken loose, then
+//= Rimeholt Asunder (rimeholt_asunder.txt) and the Allfather's Vault (allfathers_vault.txt and vault_orders.txt).
 //=
 //= Skyreach > Windscar Heights > Cloudbreak Ridge > Rimeholt F1 to F3 > Allfather's Temple F1 to F3 > Einherjar Forge
 //= > Hall of the Slain, with side ways: the Wyrm's Roost below Cloudbreak Ridge, and the hall's back door to the
@@ -29,6 +30,7 @@ a5_forge	mapflag	loadevent
 a5_dun04	mapflag	loadevent
 a5_isles	mapflag	loadevent
 a5_coil	mapflag	loadevent
+a5_rime	mapflag	loadevent
 
 //===== Warps ================================================
 // As in the other acts, each warp sits where the original map's own warp was, and exits whose original neighbors
@@ -104,6 +106,12 @@ OnInit:
 a5_isles,142,23,0	warp	a5_isles_fild01	1,1,a5_fild01,183,345
 a5_isles,228,240,0	warp	a5_isles_coil	1,1,a5_coil,58,312
 a5_coil,53,312,0	warp	a5_coil_isles	1,1,a5_isles,222,234
+a5_coil,251,360,0	warp	a5_coil_rime	1,1,a5_rime,216,290
+a5_rime,206,293,0	warp	a5_rime_coil	1,1,a5_coil,251,354
+a5_rime,286,95,0	warp	a5_rime_vault01	1,1,a5_vault01,140,27
+a5_vault01,140,24,0	warp	a5_vault01_rime	1,1,a5_rime,282,91
+a5_vault01,140,254,0	warp	a5_vault01_vault02	1,1,a5_vault02,36,183
+a5_vault02,31,184,0	warp	a5_vault02_vault01	1,1,a5_vault01,140,246
 
 // Signs at both ends, so the gate's portals read as the way to and from camp.
 a5_dun04,44,87,4	script	To Skyreach#a5	2_BOARD1,{
@@ -308,6 +316,174 @@ a5_coil,225,305,12,12	monster	Boltstone Brute	31614,1,25000,10000
 a5_coil,278,305,12,12	monster	Boltstone Brute	31614,1,25000,10000
 a5_coil,252,284,0,0	boss_monster	Hollowhorn	31616,1,1200000,300000
 
+// Rimeholt Asunder (170-174): Rimeholt's caves with the roof gone (rimeholt_asunder.txt). Frostfoals run in twos and
+// threes everywhere, Glimmerdrifts drift through the west, and one Hoarhorn stands at each narrow place, where whatever
+// slides ends up against it. Snowbell Anglers hang over the water in the south, and the Avalanche Apes, too heavy to
+// slide, hold the glacial basin. The Coldest Guest sits at the far end of the lake.
+a5_rime,240,262,10,14	monster	Frostfoal	31617,5
+a5_rime,212,258,7,12	monster	Frostfoal	31617,3
+a5_rime,176,240,8,12	monster	Frostfoal	31617,4
+a5_rime,150,262,20,12	monster	Frostfoal	31617,5
+a5_rime,135,225,14,12	monster	Frostfoal	31617,4
+a5_rime,142,192,6,20	monster	Frostfoal	31617,4
+a5_rime,228,200,10,16	monster	Frostfoal	31617,4
+a5_rime,212,165,8,14	monster	Frostfoal	31617,4
+a5_rime,120,110,20,10	monster	Frostfoal	31617,4
+a5_rime,175,80,25,8	monster	Frostfoal	31617,4
+a5_rime,80,225,18,12	monster	Frostfoal	31617,4
+a5_rime,60,240,12,22	monster	Glimmerdrift	31618,6,12000,8000
+a5_rime,95,270,14,14	monster	Glimmerdrift	31618,6,12000,8000
+a5_rime,103,235,6,20	monster	Glimmerdrift	31618,4,12000,8000
+a5_rime,75,215,12,10	monster	Glimmerdrift	31618,4,12000,8000
+a5_rime,150,245,14,14	monster	Glimmerdrift	31618,5,12000,8000
+a5_rime,172,262,12,8	monster	Glimmerdrift	31618,3,12000,8000
+a5_rime,121,209,3,3	monster	Hoarhorn	31619,1,25000,10000
+a5_rime,158,213,4,4	monster	Hoarhorn	31619,1,25000,10000
+a5_rime,66,262,3,3	monster	Hoarhorn	31619,1,25000,10000
+a5_rime,102,260,3,3	monster	Hoarhorn	31619,1,25000,10000
+a5_rime,151,262,3,3	monster	Hoarhorn	31619,1,25000,10000
+a5_rime,176,222,3,3	monster	Hoarhorn	31619,1,25000,10000
+a5_rime,206,247,3,3	monster	Hoarhorn	31619,1,25000,10000
+a5_rime,206,183,3,3	monster	Hoarhorn	31619,1,25000,10000
+a5_rime,70,185,3,3	monster	Hoarhorn	31619,1,25000,10000
+a5_rime,116,170,3,3	monster	Hoarhorn	31619,1,25000,10000
+a5_rime,122,137,3,3	monster	Hoarhorn	31619,1,25000,10000
+a5_rime,208,140,3,3	monster	Hoarhorn	31619,1,25000,10000
+a5_rime,195,112,4,4	monster	Hoarhorn	31619,1,25000,10000
+a5_rime,197,85,3,3	monster	Hoarhorn	31619,1,25000,10000
+a5_rime,135,92,3,3	monster	Hoarhorn	31619,1,25000,10000
+a5_rime,68,176,8,12	monster	Snowbell Angler	31620,5,15000,8000
+a5_rime,95,147,12,8	monster	Snowbell Angler	31620,5,15000,8000
+a5_rime,115,125,14,10	monster	Snowbell Angler	31620,4,15000,8000
+a5_rime,150,90,20,10	monster	Snowbell Angler	31620,6,15000,8000
+a5_rime,170,80,20,6	monster	Snowbell Angler	31620,5,15000,8000
+a5_rime,105,182,12,8	monster	Snowbell Angler	31620,3,15000,8000
+a5_rime,230,50,18,8	monster	Snowbell Angler	31620,4,15000,8000
+a5_rime,160,122,6,12	monster	Avalanche Ape	31621,3,25000,10000
+a5_rime,187,122,6,12	monster	Avalanche Ape	31621,4,25000,10000
+a5_rime,195,145,8,10	monster	Avalanche Ape	31621,3,25000,10000
+a5_rime,95,147,12,8	monster	Avalanche Ape	31621,3,25000,10000
+a5_rime,130,98,10,8	monster	Avalanche Ape	31621,3,25000,10000
+a5_rime,90,183,12,6	monster	Avalanche Ape	31621,2,25000,10000
+a5_rime,251,67,0,0	boss_monster	The Coldest Guest	31622,1,1200000,300000
+
+// Allfather's Vault F1 (175-179): the twelve halls around the middle one, each under a relic's rule (allfathers_vault.txt).
+// Every hall has Vault Pilferers, a Halberd Reeve and a Keyhole Sentry, the inner eight have Gnashing Heirlooms and the
+// four at the ends Gluttonous Coffers. The middle hall holds only the Armsbearer.
+a5_vault01,140,102,14,12	monster	Vault Pilferer	31623,4,8000,4000
+a5_vault01,140,70,14,12	monster	Vault Pilferer	31623,4,8000,4000
+a5_vault01,140,44,14,6	monster	Vault Pilferer	31623,3,8000,4000
+a5_vault01,103,140,12,14	monster	Vault Pilferer	31623,4,8000,4000
+a5_vault01,71,140,12,14	monster	Vault Pilferer	31623,4,8000,4000
+a5_vault01,44,140,7,14	monster	Vault Pilferer	31623,3,8000,4000
+a5_vault01,176,140,12,14	monster	Vault Pilferer	31623,4,8000,4000
+a5_vault01,208,140,12,14	monster	Vault Pilferer	31623,4,8000,4000
+a5_vault01,236,140,7,14	monster	Vault Pilferer	31623,3,8000,4000
+a5_vault01,140,176,14,12	monster	Vault Pilferer	31623,4,8000,4000
+a5_vault01,140,208,14,12	monster	Vault Pilferer	31623,4,8000,4000
+a5_vault01,140,234,14,7	monster	Vault Pilferer	31623,3,8000,4000
+a5_vault01,140,102,14,12	monster	Gnashing Heirloom	31624,5,15000,8000
+a5_vault01,140,70,14,12	monster	Gnashing Heirloom	31624,4,15000,8000
+a5_vault01,103,140,12,14	monster	Gnashing Heirloom	31624,5,15000,8000
+a5_vault01,71,140,12,14	monster	Gnashing Heirloom	31624,4,15000,8000
+a5_vault01,176,140,12,14	monster	Gnashing Heirloom	31624,5,15000,8000
+a5_vault01,208,140,12,14	monster	Gnashing Heirloom	31624,4,15000,8000
+a5_vault01,140,176,14,12	monster	Gnashing Heirloom	31624,5,15000,8000
+a5_vault01,140,208,14,12	monster	Gnashing Heirloom	31624,4,15000,8000
+a5_vault01,140,44,14,6	monster	Gluttonous Coffer	31626,5,20000,10000
+a5_vault01,44,140,7,14	monster	Gluttonous Coffer	31626,5,20000,10000
+a5_vault01,236,140,7,14	monster	Gluttonous Coffer	31626,5,20000,10000
+a5_vault01,140,234,14,7	monster	Gluttonous Coffer	31626,5,20000,10000
+a5_vault01,140,102,14,12	monster	Halberd Reeve	31627,1,30000,10000
+a5_vault01,140,70,14,12	monster	Halberd Reeve	31627,1,30000,10000
+a5_vault01,140,44,14,6	monster	Halberd Reeve	31627,2,30000,10000
+a5_vault01,103,140,12,14	monster	Halberd Reeve	31627,1,30000,10000
+a5_vault01,71,140,12,14	monster	Halberd Reeve	31627,2,30000,10000
+a5_vault01,44,140,7,14	monster	Halberd Reeve	31627,2,30000,10000
+a5_vault01,176,140,12,14	monster	Halberd Reeve	31627,1,30000,10000
+a5_vault01,208,140,12,14	monster	Halberd Reeve	31627,2,30000,10000
+a5_vault01,236,140,7,14	monster	Halberd Reeve	31627,2,30000,10000
+a5_vault01,140,176,14,12	monster	Halberd Reeve	31627,1,30000,10000
+a5_vault01,140,208,14,12	monster	Halberd Reeve	31627,1,30000,10000
+a5_vault01,140,234,14,7	monster	Halberd Reeve	31627,2,30000,10000
+a5_vault01,140,102,14,12	monster	Keyhole Sentry	31625,1,25000,10000
+a5_vault01,140,70,14,12	monster	Keyhole Sentry	31625,2,25000,10000
+a5_vault01,140,44,14,6	monster	Keyhole Sentry	31625,1,25000,10000
+a5_vault01,103,140,12,14	monster	Keyhole Sentry	31625,1,25000,10000
+a5_vault01,71,140,12,14	monster	Keyhole Sentry	31625,1,25000,10000
+a5_vault01,44,140,7,14	monster	Keyhole Sentry	31625,1,25000,10000
+a5_vault01,176,140,12,14	monster	Keyhole Sentry	31625,1,25000,10000
+a5_vault01,208,140,12,14	monster	Keyhole Sentry	31625,1,25000,10000
+a5_vault01,236,140,7,14	monster	Keyhole Sentry	31625,1,25000,10000
+a5_vault01,140,176,14,12	monster	Keyhole Sentry	31625,1,25000,10000
+a5_vault01,140,208,14,12	monster	Keyhole Sentry	31625,2,25000,10000
+a5_vault01,140,234,14,7	monster	Keyhole Sentry	31625,1,25000,10000
+a5_vault01,139,145,0,0	boss_monster	The Armsbearer	31628,1,1500000,300000
+
+// Allfather's Vault F2 (180-185): four courts and the bridges between them (vault_orders.txt). Dying Stars and Hearsay
+// Ravens are everywhere, Unread Fates and a few Runewheels keep the courts, and Oathfangs the bridges' ends and the last
+// two courts. All five kinds live in every court, so no order means a long walk. The garden and the summit are empty.
+a5_vault02,62,247,12,13	monster	Dying Star	31629,5
+a5_vault02,62,265,28,10	monster	Dying Star	31629,5
+a5_vault02,62,215,28,8	monster	Dying Star	31629,4
+a5_vault02,36,240,4,28	monster	Dying Star	31629,2
+a5_vault02,140,253,60,3	monster	Dying Star	31629,5
+a5_vault02,252,232,12,12	monster	Dying Star	31629,3
+a5_vault02,215,235,8,24	monster	Dying Star	31629,4
+a5_vault02,245,256,20,4	monster	Dying Star	31629,2
+a5_vault02,258,160,3,40	monster	Dying Star	31629,3
+a5_vault02,236,72,12,12	monster	Dying Star	31629,3
+a5_vault02,235,46,28,4	monster	Dying Star	31629,3
+a5_vault02,150,65,54,3	monster	Dying Star	31629,3
+a5_vault02,62,104,12,12	monster	Dying Star	31629,3
+a5_vault02,62,65,28,7	monster	Dying Star	31629,3
+a5_vault02,62,265,28,10	monster	Hearsay Raven	31630,4,8000,4000
+a5_vault02,62,215,28,8	monster	Hearsay Raven	31630,4,8000,4000
+a5_vault02,87,240,4,28	monster	Hearsay Raven	31630,3,8000,4000
+a5_vault02,140,253,60,3	monster	Hearsay Raven	31630,4,8000,4000
+a5_vault02,215,235,8,24	monster	Hearsay Raven	31630,4,8000,4000
+a5_vault02,240,206,18,4	monster	Hearsay Raven	31630,2,8000,4000
+a5_vault02,252,232,12,12	monster	Hearsay Raven	31630,2,8000,4000
+a5_vault02,258,160,3,40	monster	Hearsay Raven	31630,3,8000,4000
+a5_vault02,210,90,4,20	monster	Hearsay Raven	31630,2,8000,4000
+a5_vault02,236,72,12,12	monster	Hearsay Raven	31630,2,8000,4000
+a5_vault02,261,75,4,28	monster	Hearsay Raven	31630,2,8000,4000
+a5_vault02,150,65,54,3	monster	Hearsay Raven	31630,3,8000,4000
+a5_vault02,62,65,28,7	monster	Hearsay Raven	31630,2,8000,4000
+a5_vault02,36,85,4,26	monster	Hearsay Raven	31630,2,8000,4000
+a5_vault02,100,109,22,3	monster	Hearsay Raven	31630,1,8000,4000
+a5_vault02,62,247,12,13	monster	Unread Fate	31632,3,12000,6000
+a5_vault02,62,215,28,8	monster	Unread Fate	31632,2,12000,6000
+a5_vault02,87,240,4,28	monster	Unread Fate	31632,2,12000,6000
+a5_vault02,252,232,12,12	monster	Unread Fate	31632,4,12000,6000
+a5_vault02,215,235,8,24	monster	Unread Fate	31632,3,12000,6000
+a5_vault02,240,206,18,4	monster	Unread Fate	31632,2,12000,6000
+a5_vault02,236,72,12,12	monster	Unread Fate	31632,4,12000,6000
+a5_vault02,210,90,4,20	monster	Unread Fate	31632,2,12000,6000
+a5_vault02,261,75,4,28	monster	Unread Fate	31632,2,12000,6000
+a5_vault02,62,104,12,12	monster	Unread Fate	31632,4,12000,6000
+a5_vault02,87,82,4,18	monster	Unread Fate	31632,2,12000,6000
+a5_vault02,62,265,28,10	monster	Oathfang	31633,1,25000,10000
+a5_vault02,87,240,4,28	monster	Oathfang	31633,1,25000,10000
+a5_vault02,215,235,8,24	monster	Oathfang	31633,2,25000,10000
+a5_vault02,245,256,20,4	monster	Oathfang	31633,1,25000,10000
+a5_vault02,258,160,3,40	monster	Oathfang	31633,2,25000,10000
+a5_vault02,236,72,12,12	monster	Oathfang	31633,3,25000,10000
+a5_vault02,261,75,4,28	monster	Oathfang	31633,1,25000,10000
+a5_vault02,235,46,28,4	monster	Oathfang	31633,2,25000,10000
+a5_vault02,62,104,12,12	monster	Oathfang	31633,3,25000,10000
+a5_vault02,62,65,28,7	monster	Oathfang	31633,1,25000,10000
+a5_vault02,100,109,22,3	monster	Oathfang	31633,1,25000,10000
+a5_vault02,62,247,12,13	monster	Runewheel	31631,2,30000,10000
+a5_vault02,62,265,28,10	monster	Runewheel	31631,1,30000,10000
+a5_vault02,87,240,4,28	monster	Runewheel	31631,1,30000,10000
+a5_vault02,252,232,12,12	monster	Runewheel	31631,2,30000,10000
+a5_vault02,215,235,8,24	monster	Runewheel	31631,2,30000,10000
+a5_vault02,236,72,12,12	monster	Runewheel	31631,2,30000,10000
+a5_vault02,235,46,28,4	monster	Runewheel	31631,1,30000,10000
+a5_vault02,62,104,12,12	monster	Runewheel	31631,2,30000,10000
+a5_vault02,62,65,28,7	monster	Runewheel	31631,1,30000,10000
+
 //===== Areas ================================================
 // Act 5's areas and waypoints, for the area banners and waypoints in acts.txt.
 
@@ -317,21 +493,21 @@ a5_coil,252,284,0,0	boss_monster	Hollowhorn	31616,1,1200000,300000
 OnInit:
 	setarray $@A5Maps$, "a5_camp", "a5_fild01", "a5_fild02", "a5_wyrm01", "a5_wyrm02", "a5_ice01", "a5_ice02",
 		"a5_ice03", "a5_tem01", "a5_tem02", "a5_tem03", "a5_forge", "a5_dun04",
-		"a5_isles", "a5_coil";
+		"a5_isles", "a5_coil", "a5_rime", "a5_vault01", "a5_vault02";
 	setarray $@A5Names$, "Skyreach", "Windscar Heights", "Cloudbreak Ridge", "Wyrm's Roost F1", "Wyrm's Roost F2",
 		"Rimeholt F1", "Rimeholt F2", "Rimeholt F3", "Allfather's Temple F1", "Allfather's Temple F2",
 		"Allfather's Temple F3", "Einherjar Forge", "Hall of the Slain",
-		"Windscar Adrift", "Cloudbreak Coil";
-	setarray $@A5MinLevel, 0, 87, 88, 91, 93, 89, 90, 91, 92, 93, 94, 96, 98, 160, 165;
-	setarray $@A5MaxLevel, 0, 89, 90, 93, 95, 91, 92, 93, 94, 95, 96, 98, 99, 164, 169;
+		"Windscar Adrift", "Cloudbreak Coil", "Rimeholt Asunder", "Allfather's Vault F1", "Allfather's Vault F2";
+	setarray $@A5MinLevel, 0, 87, 88, 91, 93, 89, 90, 91, 92, 93, 94, 96, 98, 160, 165, 170, 175, 180;
+	setarray $@A5MaxLevel, 0, 89, 90, 93, 95, 91, 92, 93, 94, 95, 96, 98, 99, 164, 169, 174, 179, 185;
 	// The quest a character must have finished to travel to an area, 0 for none (F_ActLocked in acts.txt): Skyfall
 	// opens with the Valkyrie Queen's.
-	setarray $@A5Unlock[13], 90404, 90404;
+	setarray $@A5Unlock[13], 90404, 90404, 90404, 90404, 90404;
 	setarray $@A5WaypointMaps$, "a5_camp", "a5_fild01", "a5_fild02", "a5_wyrm01", "a5_wyrm02", "a5_ice01",
 		"a5_ice02", "a5_ice03", "a5_tem01", "a5_tem02", "a5_tem03", "a5_forge", "a5_dun04", "a5_isles",
-		"a5_coil";
-	setarray $@A5WaypointX, 100, 200, 347, 271, 115, 157, 151, 149, 100, 28, 120, 140, 48, 197, 66;
-	setarray $@A5WaypointY, 160, 367, 130, 270, 30, 15, 139, 24, 146, 180, 54, 133, 11, 148, 323;
+		"a5_coil", "a5_rime", "a5_vault01", "a5_vault02";
+	setarray $@A5WaypointX, 100, 200, 347, 271, 115, 157, 151, 149, 100, 28, 120, 140, 48, 197, 66, 218, 143, 151;
+	setarray $@A5WaypointY, 160, 367, 130, 270, 30, 15, 139, 24, 146, 180, 54, 133, 11, 148, 323, 288, 30, 130;
 	end;
 }
 
@@ -352,6 +528,9 @@ a5_forge,141,129,4	duplicate(Waypoint)	Waypoint#411	1_JOURNEY_STONE_D,3,3
 a5_dun04,50,13,4	duplicate(Waypoint)	Waypoint#412	1_JOURNEY_STONE_D,3,3
 a5_isles,194,148,4	duplicate(Waypoint)	Waypoint#413	1_JOURNEY_STONE_F,3,3
 a5_coil,63,323,4	duplicate(Waypoint)	Waypoint#414	1_JOURNEY_STONE_F,3,3
+a5_rime,215,288,4	duplicate(Waypoint)	Waypoint#415	1_JOURNEY_STONE_F,3,3
+a5_vault01,146,30,4	duplicate(Waypoint)	Waypoint#416	1_JOURNEY_STONE_D,3,3
+a5_vault02,148,130,4	duplicate(Waypoint)	Waypoint#417	1_JOURNEY_STONE_D,3,3
 
 //===== Skyreach =============================================
 // Every service Hunter's Rest has (starter_camp.txt and the files it names), in small groups: the Kafra, Healer and

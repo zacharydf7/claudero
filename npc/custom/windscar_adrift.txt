@@ -416,7 +416,7 @@ S_Fight:
 	}
 	.@beat = ++.Beat % .Cycle;
 	if (.@beat == 3)
-		callsub S_Petals, .@mob[UMOB_X], .@mob[UMOB_Y];
+		.Petals = callfunc("F_MarkPlayers", .Map$, .@mob[UMOB_X], .@mob[UMOB_Y], 12, "#sfpetal", .PetalX, .PetalY);
 	else if (.@beat == 5) {
 		for (.@i = 0; .@i < .Petals; .@i++) {
 			specialeffect EF_SAKURA, AREA, "#sfpetal" + .@i;
@@ -475,21 +475,6 @@ S_Down:
 	viewpointmap .Map$, 2, 0, 0, 42, 0xFFB3D9;
 	setunitdata .Boss, UMOB_DMGIMMUNE, 0;
 	setunitdata .Boss, UMOB_MODE, getmonsterinfo(.Mob, MOB_MODE);
-	return;
-
-// S_Petals <x>, <y>: marks where up to three of the players near it stand.
-S_Petals:
-	.@n = getareaunits(BL_PC, .Map$, getarg(0) - 12, getarg(1) - 12, getarg(0) + 12, getarg(1) + 12, .@aids);
-	.Petals = 0;
-	while (.@n && .Petals < 3) {
-		.@k = rand(.@n);
-		getmapxy .@map$, .PetalX[.Petals], .PetalY[.Petals], BL_PC, .@aids[.@k];
-		deletearray .@aids[.@k], 1;
-		.@n--;
-		movenpc "#sfpetal" + .Petals, .PetalX[.Petals], .PetalY[.Petals];
-		specialeffect EF_LOCKON, AREA, "#sfpetal" + .Petals;
-		.Petals++;
-	}
 	return;
 
 // S_Beat <x>, <y>: its wings push everybody within 7 cells on the side it was facing (.AimX, .AimY) 6 cells away. Off a
@@ -551,8 +536,8 @@ a5_isles,202,133,4	script	Thought#sf	20782,{
 	default:
 		if (checkquest(95010) == 2) {
 			mes "I heard the horn. You've picked, then. I won't say which I'd have picked. Nobody ever asks the raven.";
-			mes "The way on is through Rimeholt, and it's frozen shut. ^777777(The story goes on in a later " +
-				"update.)^000000";
+			mes "The way on is through Rimeholt. There's somebody up there already, ^0000FFreading the walls^000000. " +
+				"Tell him what the rings looked like. No, don't. Tell him about the voice.";
 		} else {
 			mes "There's a voice in the Vault. I know whose it isn't. Go through the pass, to ^0000FFCloudbreak " +
 				"Coil^000000, and talk to the two captains ^0000FFby the parley stone^000000.";

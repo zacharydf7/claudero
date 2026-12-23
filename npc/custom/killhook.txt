@@ -24,7 +24,7 @@ OnInit:
 		"F_HerbKill", "F_RebirthBossKill", "F_RebirthSphere", "F_MemKill",
 		"F_GreenKill", "F_HollowKill", "F_WoodsKill", "F_WolfKill", "F_DenKill", "F_FarmKill", "F_MossKill",
 		"F_GulchKill", "F_FenKill", "F_HollowsKill", "F_EmberKill", "F_TideKill", "F_SoulKill", "F_CryptKill",
-		"F_GardenKill", "F_CoilKill";
+		"F_GardenKill", "F_CoilKill", "F_VaultKill", "F_OrderKill";
 	end;
 
 OnNPCKillEvent:

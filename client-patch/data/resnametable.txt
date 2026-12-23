@@ -4092,4 +4092,15 @@ garden.gnd#job3_gen01.gnd#
 a5_coil.rsw#que_qsch01.rsw#
 a5_coil.gat#que_qsch01.gat#
 a5_coil.gnd#que_qsch01.gnd#
+a5_rime.rsw#jor_tail.rsw#
+a5_rime.gat#jor_tail.gat#
+a5_rime.gnd#jor_tail.gnd#
+유저인터페이스\map\a5_rime.bmp#유저인터페이스\map\jor_tail.bmp#
+a5_vault01.rsw#hero_ent1.rsw#
+a5_vault01.gat#hero_ent1.gat#
+a5_vault01.gnd#hero_ent1.gnd#
+유저인터페이스\map\a5_vault01.bmp#유저인터페이스\map\hero_ent1.bmp#
+a5_vault02.gat#herosria.gat#
+a5_vault02.gnd#herosria.gnd#
+유저인터페이스\map\a5_vault02.bmp#유저인터페이스\map\herosria.bmp#
 // --- End of custom maps ---

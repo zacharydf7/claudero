@@ -79,10 +79,10 @@ export function capFor(invested: number): number {
   return Math.round(invested * 1.5 / 5) * 5;
 }
 
-/** The item tier a character's rolls use (F_RollTier): tier 1 to level 40, then 70, 98, 149 and 199. */
+/** The item tier a character's rolls use (F_RollTier): tier 1 to level 40, then 70, 98, 149 and 169. */
 export function rollTier(level: number): number {
   let tier = 1;
-  for (const top of [40, 70, 98, 149, 199]) if (level > top) tier++;
+  for (const top of [40, 70, 98, 149, 169]) if (level > top) tier++;
   return Math.min(tier, 6);
 }
 

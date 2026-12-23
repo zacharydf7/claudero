@@ -120,9 +120,10 @@ OnInit:
 		31587, 31589, 2371, 2919, 3155, 3250, 3255, 31588, 31590, 31591, 31594, 3248, 3451, 3741,
 		31592, 31593, 31595, 2916, 3490, 31596, 31604, 31605, 20649, 31606, 2917, 3153, 31607, 20359,
 		20650, 31608, 31609, 2918, 3154, 20356, 20651, 20652, 31610, 20653, 31611, 31612, 31613, 2920,
-		2921, 3156, 20358, 20648, 31614, 31615, 31616, 2923, 3074, 3249, 20362, 20381, 20366, 20641,
-		3227, 3231, 3232, 20364, 20682, 3209, 3210, 3212, 3226, 3228, 3229, 3230, 20360, 3208,
-		3211, 3213, 20637, 20639, 20691, 20693, 20694, 20692;
+		2921, 3156, 20358, 20648, 31614, 31615, 31616, 2923, 3074, 31617, 3249, 31618, 31619, 20362,
+		31620, 20381, 31621, 31622, 20366, 20641, 31623, 3227, 3231, 3232, 20364, 20682, 31624, 3209,
+		3210, 3212, 31625, 3226, 3228, 3229, 3230, 20360, 31626, 3208, 3211, 3213, 31627, 31628,
+		31629, 31630, 31631, 31632, 31633, 31635, 20637, 31634, 20639, 20691, 20693, 20694, 20692;
 	$@BestMaps$[1002] = " sec_in02 prt_maze01 xmas_dun01 gef_fild00 gef_fild07 pay_fild01 pay_fild03 pay_fild04 prt_fild01 prt_fild06 prt_fild08 a1_rift a1_rift001 a1_rift002 a1_rift003 a1_rift005 a1_rift010 a1_rift017 a1_rift034 a1_rift044 a1_rift073 ";
 	$@BestMaps$[2398] = " prt_fild08 a1_rift ";
 	$@BestMaps$[2696] = " lhz_fild01 prt_fild08 a1_rift a1_rift088 ";
@@ -1897,12 +1898,20 @@ OnInit:
 	$@BestBoss[2923] = 1;
 	$@BestMaps$[3074] = " c_tower3_ ";
 	$@BestBoss[3074] = 1;
+	$@BestMaps$[31617] = " a5_rime ";
 	$@BestMaps$[3249] = " verus01 verus02 ";
+	$@BestMaps$[31618] = " a5_rime ";
+	$@BestMaps$[31619] = " a5_rime ";
 	$@BestMaps$[20362] = " sp_rudus2 sp_rudus3 ";
+	$@BestMaps$[31620] = " a5_rime ";
 	$@BestMaps$[20381] = " sp_rudus2 ";
 	$@BestBoss[20381] = 1;
+	$@BestMaps$[31621] = " a5_rime ";
+	$@BestMaps$[31622] = " a5_rime ";
+	$@BestBoss[31622] = 1;
 	$@BestMaps$[20366] = " sp_rudus3 ";
 	$@BestMaps$[20641] = " ba_2whs01 ba_2whs02 ";
+	$@BestMaps$[31623] = " a5_vault01 ";
 	$@BestMaps$[3227] = " lhz_dun_n ";
 	$@BestBoss[3227] = 1;
 	$@BestMaps$[3231] = " lhz_dun_n ";
@@ -1911,12 +1920,14 @@ OnInit:
 	$@BestBoss[3232] = 1;
 	$@BestMaps$[20364] = " sp_rudus3 ";
 	$@BestMaps$[20682] = " ba_2whs01 ";
+	$@BestMaps$[31624] = " a5_vault01 ";
 	$@BestMaps$[3209] = " lhz_dun_n ";
 	$@BestBoss[3209] = 1;
 	$@BestMaps$[3210] = " lhz_dun_n ";
 	$@BestBoss[3210] = 1;
 	$@BestMaps$[3212] = " lhz_dun_n ";
 	$@BestBoss[3212] = 1;
+	$@BestMaps$[31625] = " a5_vault01 ";
 	$@BestMaps$[3226] = " lhz_dun_n ";
 	$@BestBoss[3226] = 1;
 	$@BestMaps$[3228] = " lhz_dun_n ";
@@ -1926,13 +1937,23 @@ OnInit:
 	$@BestMaps$[3230] = " lhz_dun_n ";
 	$@BestBoss[3230] = 1;
 	$@BestMaps$[20360] = " sp_rudus3 ";
+	$@BestMaps$[31626] = " a5_vault01 ";
 	$@BestMaps$[3208] = " lhz_dun_n ";
 	$@BestBoss[3208] = 1;
 	$@BestMaps$[3211] = " lhz_dun_n ";
 	$@BestBoss[3211] = 1;
 	$@BestMaps$[3213] = " lhz_dun_n ";
 	$@BestBoss[3213] = 1;
+	$@BestMaps$[31627] = " a5_vault01 ";
+	$@BestMaps$[31628] = " a5_vault01 ";
+	$@BestBoss[31628] = 1;
+	$@BestMaps$[31629] = " a5_vault02 ";
+	$@BestMaps$[31630] = " a5_vault02 ";
+	$@BestMaps$[31631] = " a5_vault02 ";
+	$@BestMaps$[31632] = " a5_vault02 ";
+	$@BestMaps$[31633] = " a5_vault02 ";
 	$@BestMaps$[20637] = " ba_2whs02 ";
+	$@BestBoss[31634] = 1;
 	$@BestMaps$[20639] = " ba_2whs01 ba_2whs02 ";
 	$@BestMaps$[20691] = " ba_pw03 ";
 	$@BestMaps$[20693] = " ba_pw03 ";

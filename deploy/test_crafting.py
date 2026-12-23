@@ -30,7 +30,7 @@ class CraftingTests(unittest.TestCase):
     def test_render_should_read_the_artisans_tables_when_given_the_crafting_scripts(self):
         self.assertEqual(self.DATA['tierPrices'], [5000, 20000, 45000])
         self.assertEqual(self.DATA['tierLevels'], [100, 170])
-        self.assertEqual(self.DATA['rollLevels'], [40, 70, 98, 149, 199])
+        self.assertEqual(self.DATA['rollLevels'], [40, 70, 98, 149, 169])
         self.assertEqual(self.DATA['catalysts'][0], [60186, [97, 107, 87]])
         self.assertEqual(self.DATA['offering'],
                          {'options': [242, 243, 244, 238],

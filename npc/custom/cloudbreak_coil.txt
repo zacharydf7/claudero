@@ -371,8 +371,8 @@ function	script	F_Captain	{
 		A5Side = .@army;
 		completequest 95010;
 		mes "[" + .@name$ + "]";
-		mes "The road up to Rimeholt is behind the duelist's ring. It's iced over so hard that not even we can shift " +
-			"it yet.";
+		mes "The road up to Rimeholt is ^0000FFbehind the duelist's ring^000000. There's a Rune-Reader up there who " +
+			"talks to walls. Talk to him first. He'll be glad of the change.";
 		close;
 	}
 	if (checkquest(95010) == 1 && !A5March) {
@@ -387,8 +387,7 @@ function	script	F_Captain	{
 			"guarded until He returns. ^0000FFSide with us and we'll pin down whatever's in there for you at the " +
 			"end, and somebody will be watching over you up here from then on.^000000";
 		mes "Take our banner from the stone, blow the horn, and bring one march through. That's how you say it out " +
-			"loud. ^777777(You can only side with one of them. What they promise you comes with the rest of the " +
-			"story, in a later update.)^000000";
+			"loud. ^777777(You can only side with one of them.)^000000";
 		next;
 	} else {
 		mes .@army == 1 ? "Mind your head. No, wait, you're fine." : "State your business. Briefly, there's a war on.";

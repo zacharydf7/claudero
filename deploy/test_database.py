@@ -90,6 +90,11 @@ class SpriteFramesTests(unittest.TestCase):
         self.assertEqual([kind for kind, _ in images], [0, 1])
         self.assertEqual(list(images[1][1].get_flattened_data()), [(0, 0, 255, 128), (255, 0, 0, 255)])
 
+    def test_first_frame_should_take_the_true_color_image_when_given_a_sprite_without_palette_images(self):
+        data = b'SP' + bytes([0, 2]) + struct.pack('<HHHH', 0, 1, 1, 1) + bytes([255, 0, 0, 255]) + bytes(1024)
+
+        self.assertEqual(list(first_frame(data).get_flattened_data()), [(255, 0, 0, 255)])
+
     def test_first_frame_should_decode_only_the_first_image_when_given_a_sprite(self):
         # A sprite claiming a true-color image it doesn't hold: its header would be read from the palette's unused
         # first entry, as 200x200, and decoding it would fail for want of data.

@@ -21,8 +21,11 @@ class ClueTests(unittest.TestCase):
         notes = re.findall(r'^  - Id: (97\d{3})$', (ROOT / 'db/import/quest_db.yml').read_text(encoding='utf-8'), re.M)
         self.assertGreaterEqual(len(notes), 5)
         for quest in notes:
-            # The first line says what the notes are.
-            for sentence in (s for line in lines(quest)[1:] for s in re.split(r'(?<=\.) ', line)):
+            # The first line says what the notes are. Notes with other lines of their own give each clue a "- ".
+            notes_lines = lines(quest)[1:]
+            quoted = [line for line in notes_lines if line.startswith('- ')] or notes_lines
+            said = (re.sub(r'^(?:- )?(?:\\")?|\\"$', '', line) for line in quoted)
+            for sentence in (s for line in said for s in re.split(r'(?<=\.) ', line)):
                 self.assertIn(sentence, scripts, quest)
 
     def test_garden_quests_should_list_what_each_seed_likes_when_given_the_almanac(self):

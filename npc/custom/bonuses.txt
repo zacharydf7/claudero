@@ -651,7 +651,7 @@ function	script	F_ItemTier	{
 function	script	F_RollTier	{
 	if (!playerattached())
 		return getarg(0);
-	setarray .@top, 40, 70, 98, 149, 199;
+	setarray .@top, 40, 70, 98, 149, 169;
 	.@cap = 1;
 	while (.@cap < 6 && BaseLevel > .@top[.@cap - 1])
 		.@cap++;

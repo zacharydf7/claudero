@@ -23867,7 +23867,7 @@ Body:
     AegisName: A5_BOLTSTONE_BRUTE
     Name: Boltstone Brute
     Level: 168
-    Hp: 510000
+    Hp: 470000
     BaseExp: 105800
     JobExp: 136500
     Attack: 3730
@@ -23982,6 +23982,722 @@ Body:
       - Item: Hollowhorn_Card
         Rate: 1
         StealProtected: true
+  # Rimeholt Asunder's and the Allfather's Vault's (rimeholt_asunder.txt, allfathers_vault.txt and vault_orders.txt),
+  # level 170 to 185: five and a boss for each map, and the Oathcutter that comes for whoever defies the voice.
+  - Id: 31617
+    AegisName: A5_FROSTFOAL
+    Name: Frostfoal
+    Level: 170
+    Hp: 385000
+    BaseExp: 81100
+    JobExp: 104600
+    Attack: 3430
+    Attack2: 320
+    Defense: 213
+    MagicDefense: 99
+    Str: 192
+    Agi: 178
+    Vit: 122
+    Int: 90
+    Dex: 204
+    Luk: 90
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Brute
+    Element: Water
+    ElementLevel: 2
+    WalkSpeed: 150
+    AttackDelay: 1150
+    AttackMotion: 700
+    ClientAttackMotion: 480
+    DamageMotion: 360
+    Ai: 13
+    Footing: true
+    Drops:
+      - Item: Slipshard
+        Rate: 3000
+      - Item: Frostfoal_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31618
+    AegisName: A5_GLIMMERDRIFT
+    Name: Glimmerdrift
+    Level: 171
+    Hp: 405000
+    BaseExp: 85300
+    JobExp: 110000
+    Attack: 3450
+    Attack2: 320
+    Defense: 213
+    MagicDefense: 100
+    Str: 192
+    Agi: 179
+    Vit: 122
+    Int: 90
+    Dex: 206
+    Luk: 90
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Insect
+    Element: Water
+    ElementLevel: 2
+    WalkSpeed: 170
+    AttackDelay: 1150
+    AttackMotion: 700
+    ClientAttackMotion: 480
+    DamageMotion: 360
+    Ai: 13
+    Footing: true
+    Drops:
+      - Item: Slipshard
+        Rate: 3000
+      - Item: Glimmerdrift_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31619
+    AegisName: A5_HOARHORN
+    Name: Hoarhorn
+    Level: 172
+    Hp: 316000
+    BaseExp: 72500
+    JobExp: 93500
+    Attack: 3210
+    Attack2: 1380
+    Defense: 182
+    MagicDefense: 140
+    Str: 156
+    Agi: 138
+    Vit: 110
+    Int: 198
+    Dex: 227
+    Luk: 92
+    AttackRange: 9
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Brute
+    Element: Water
+    ElementLevel: 3
+    WalkSpeed: 170
+    AttackDelay: 1200
+    AttackMotion: 900
+    ClientAttackMotion: 480
+    DamageMotion: 420
+    Ai: 05
+    Footing: true
+    Drops:
+      - Item: Lily_Ice
+        Rate: 3000
+      - Item: Hoarhorn_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31620
+    AegisName: A5_SNOWBELL_ANGLER
+    Name: Snowbell Angler
+    Level: 173
+    Hp: 425000
+    BaseExp: 89600
+    JobExp: 115600
+    Attack: 3710
+    Attack2: 380
+    Defense: 228
+    MagicDefense: 111
+    Str: 192
+    Agi: 202
+    Vit: 122
+    Int: 90
+    Dex: 217
+    Luk: 90
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Fish
+    Element: Water
+    ElementLevel: 2
+    WalkSpeed: 150
+    AttackDelay: 1150
+    AttackMotion: 700
+    ClientAttackMotion: 480
+    DamageMotion: 360
+    Ai: 13
+    Footing: true
+    Drops:
+      - Item: Lily_Ice
+        Rate: 3000
+      - Item: Snowbell_Angler_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31621
+    AegisName: A5_AVALANCHE_APE
+    Name: Avalanche Ape
+    Level: 174
+    Hp: 567000
+    BaseExp: 119500
+    JobExp: 154200
+    Attack: 3900
+    Attack2: 280
+    Defense: 271
+    MagicDefense: 110
+    Str: 236
+    Agi: 99
+    Vit: 174
+    Int: 64
+    Dex: 198
+    Luk: 68
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Brute
+    Element: Earth
+    ElementLevel: 2
+    WalkSpeed: 230
+    AttackDelay: 1900
+    AttackMotion: 1200
+    ClientAttackMotion: 900
+    DamageMotion: 480
+    Ai: 13
+    Drops:
+      - Item: Slipshard
+        Rate: 3000
+      - Item: Everfrost_Splinter
+        Rate: 300
+      - Item: Avalanche_Ape_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31622
+    AegisName: A5_THE_COLDEST_GUEST
+    Name: The Coldest Guest
+    Level: 174
+    Hp: 10000000
+    BaseExp: 350000
+    JobExp: 451500
+    Attack: 4600
+    Attack2: 1800
+    Defense: 271
+    MagicDefense: 157
+    Str: 232
+    Agi: 170
+    Vit: 172
+    Int: 170
+    Dex: 226
+    Luk: 110
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Brute
+    Element: Water
+    ElementLevel: 4
+    WalkSpeed: 200
+    AttackDelay: 1000
+    AttackMotion: 864
+    ClientAttackMotion: 800
+    DamageMotion: 480
+    Ai: 21
+    Class: Boss
+    Modes:
+      CanMove: false
+    Drops:
+      - Item: Guests_Rime
+        Rate: 10000
+      - Item: Gold_Chest_Key
+        Rate: 3000
+      - Item: Elunium
+        Rate: 1500
+      - Item: Oridecon
+        Rate: 1000
+      - Item: The_Coldest_Guest_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31623
+    AegisName: A5_VAULT_PILFERER
+    Name: Vault Pilferer
+    Level: 175
+    Hp: 360000
+    BaseExp: 85800
+    JobExp: 110700
+    Attack: 3560
+    Attack2: 330
+    Defense: 217
+    MagicDefense: 104
+    Str: 192
+    Agi: 184
+    Vit: 122
+    Int: 90
+    Dex: 211
+    Luk: 90
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Neutral
+    ElementLevel: 2
+    WalkSpeed: 150
+    AttackDelay: 1150
+    AttackMotion: 700
+    ClientAttackMotion: 480
+    DamageMotion: 360
+    Ai: 13
+    Modes:
+      Looter: true
+    Drops:
+      - Item: Bronze_Nail
+        Rate: 3000
+      - Item: Vault_Pilferer_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31624
+    AegisName: A5_GNASHING_HEIRLOOM
+    Name: Gnashing Heirloom
+    Level: 176
+    Hp: 380000
+    BaseExp: 90300
+    JobExp: 116500
+    Attack: 3590
+    Attack2: 330
+    Defense: 217
+    MagicDefense: 105
+    Str: 192
+    Agi: 185
+    Vit: 122
+    Int: 90
+    Dex: 213
+    Luk: 90
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Formless
+    Element: Neutral
+    ElementLevel: 2
+    WalkSpeed: 150
+    AttackDelay: 1150
+    AttackMotion: 700
+    ClientAttackMotion: 480
+    DamageMotion: 360
+    Ai: 13
+    Drops:
+      - Item: Heirloom_Tooth
+        Rate: 3000
+      - Item: Gnashing_Heirloom_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31625
+    AegisName: A5_KEYHOLE_SENTRY
+    Name: Keyhole Sentry
+    Level: 177
+    Hp: 327000
+    BaseExp: 76800
+    JobExp: 99100
+    Attack: 3330
+    Attack2: 1430
+    Defense: 186
+    MagicDefense: 146
+    Str: 156
+    Agi: 143
+    Vit: 110
+    Int: 198
+    Dex: 235
+    Luk: 92
+    AttackRange: 9
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Formless
+    Element: Fire
+    ElementLevel: 2
+    WalkSpeed: 180
+    AttackDelay: 1200
+    AttackMotion: 900
+    ClientAttackMotion: 480
+    DamageMotion: 420
+    Ai: 05
+    Drops:
+      - Item: Bronze_Nail
+        Rate: 3000
+      - Item: Keyhole_Sentry_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31626
+    AegisName: A5_GLUTTONOUS_COFFER
+    Name: Gluttonous Coffer
+    Level: 178
+    Hp: 400000
+    BaseExp: 94800
+    JobExp: 122300
+    Attack: 3850
+    Attack2: 390
+    Defense: 232
+    MagicDefense: 116
+    Str: 192
+    Agi: 208
+    Vit: 122
+    Int: 90
+    Dex: 225
+    Luk: 90
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demon
+    Element: Dark
+    ElementLevel: 2
+    WalkSpeed: 170
+    AttackDelay: 1150
+    AttackMotion: 700
+    ClientAttackMotion: 480
+    DamageMotion: 360
+    Ai: 13
+    Drops:
+      - Item: Heirloom_Tooth
+        Rate: 3000
+      - Item: Gluttonous_Coffer_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31627
+    AegisName: A5_HALBERD_REEVE
+    Name: Halberd Reeve
+    Level: 179
+    Hp: 480000
+    BaseExp: 126500
+    JobExp: 163200
+    Attack: 4050
+    Attack2: 290
+    Defense: 276
+    MagicDefense: 115
+    Str: 236
+    Agi: 103
+    Vit: 174
+    Int: 64
+    Dex: 205
+    Luk: 68
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Demihuman
+    Element: Neutral
+    ElementLevel: 3
+    WalkSpeed: 220
+    AttackDelay: 1900
+    AttackMotion: 1200
+    ClientAttackMotion: 900
+    DamageMotion: 480
+    Ai: 13
+    Drops:
+      - Item: Bronze_Nail
+        Rate: 3000
+      - Item: Halberd_Reeve_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31628
+    AegisName: A5_THE_ARMSBEARER
+    Name: The Armsbearer
+    Level: 179
+    Hp: 12000000
+    BaseExp: 400000
+    JobExp: 516000
+    Attack: 4750
+    Attack2: 1800
+    Defense: 276
+    MagicDefense: 160
+    Str: 240
+    Agi: 170
+    Vit: 176
+    Int: 170
+    Dex: 230
+    Luk: 110
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Neutral
+    ElementLevel: 4
+    WalkSpeed: 140
+    AttackDelay: 1000
+    AttackMotion: 864
+    ClientAttackMotion: 800
+    DamageMotion: 480
+    Ai: 21
+    Class: Boss
+    Modes:
+      NoRandomWalk: true
+    Drops:
+      - Item: Borrowed_Hilt
+        Rate: 10000
+      - Item: Gold_Chest_Key
+        Rate: 3000
+      - Item: Elunium
+        Rate: 1500
+      - Item: Oridecon
+        Rate: 1000
+      - Item: The_Armsbearer_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31629
+    AegisName: A5_DYING_STAR
+    Name: Dying Star
+    Level: 180
+    Hp: 370000
+    BaseExp: 91600
+    JobExp: 118200
+    Attack: 3690
+    Attack2: 340
+    Defense: 221
+    MagicDefense: 108
+    Str: 192
+    Agi: 190
+    Vit: 122
+    Int: 90
+    Dex: 218
+    Luk: 90
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Neutral
+    ElementLevel: 2
+    WalkSpeed: 160
+    AttackDelay: 1150
+    AttackMotion: 700
+    ClientAttackMotion: 480
+    DamageMotion: 360
+    Ai: 13
+    Drops:
+      - Item: Star_Ash
+        Rate: 3000
+      - Item: Dying_Star_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31630
+    AegisName: A5_HEARSAY_RAVEN
+    Name: Hearsay Raven
+    Level: 181
+    Hp: 390000
+    BaseExp: 96500
+    JobExp: 124500
+    Attack: 3720
+    Attack2: 340
+    Defense: 221
+    MagicDefense: 109
+    Str: 206
+    Agi: 191
+    Vit: 126
+    Int: 80
+    Dex: 219
+    Luk: 96
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Brute
+    Element: Neutral
+    ElementLevel: 2
+    WalkSpeed: 130
+    AttackDelay: 1000
+    AttackMotion: 600
+    ClientAttackMotion: 480
+    DamageMotion: 300
+    Ai: 13
+    Drops:
+      - Item: Torn_Order
+        Rate: 3000
+      - Item: Hearsay_Raven_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31631
+    AegisName: A5_RUNEWHEEL
+    Name: Runewheel
+    Level: 182
+    Hp: 300000
+    BaseExp: 82000
+    JobExp: 105800
+    Attack: 3460
+    Attack2: 1490
+    Defense: 189
+    MagicDefense: 153
+    Str: 156
+    Agi: 147
+    Vit: 110
+    Int: 198
+    Dex: 242
+    Luk: 92
+    AttackRange: 9
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Holy
+    ElementLevel: 3
+    WalkSpeed: 190
+    AttackDelay: 1200
+    AttackMotion: 900
+    ClientAttackMotion: 480
+    DamageMotion: 420
+    Ai: 05
+    Drops:
+      - Item: Star_Ash
+        Rate: 3000
+      - Item: Runewheel_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31632
+    AegisName: A5_UNREAD_FATE
+    Name: Unread Fate
+    Level: 183
+    Hp: 400000
+    BaseExp: 101300
+    JobExp: 130700
+    Attack: 3990
+    Attack2: 410
+    Defense: 236
+    MagicDefense: 121
+    Str: 192
+    Agi: 215
+    Vit: 122
+    Int: 90
+    Dex: 232
+    Luk: 90
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Neutral
+    ElementLevel: 2
+    WalkSpeed: 170
+    AttackDelay: 1150
+    AttackMotion: 700
+    ClientAttackMotion: 480
+    DamageMotion: 360
+    Ai: 13
+    Drops:
+      - Item: Torn_Order
+        Rate: 3000
+      - Item: Unread_Fate_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31633
+    AegisName: A5_OATHFANG
+    Name: Oathfang
+    Level: 184
+    Hp: 480000
+    BaseExp: 125400
+    JobExp: 161800
+    Attack: 4190
+    Attack2: 300
+    Defense: 281
+    MagicDefense: 119
+    Str: 236
+    Agi: 106
+    Vit: 174
+    Int: 64
+    Dex: 212
+    Luk: 68
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Brute
+    Element: Neutral
+    ElementLevel: 3
+    WalkSpeed: 180
+    AttackDelay: 1900
+    AttackMotion: 1200
+    ClientAttackMotion: 900
+    DamageMotion: 480
+    Ai: 13
+    Drops:
+      - Item: Torn_Order
+        Rate: 3000
+      - Item: Oathfang_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31634
+    AegisName: A5_THE_SEAT_TAKER
+    Name: The Seat-Taker
+    Level: 185
+    Hp: 18000000
+    BaseExp: 600000
+    JobExp: 774000
+    Attack: 4900
+    Attack2: 1800
+    Defense: 282
+    MagicDefense: 165
+    Str: 250
+    Agi: 170
+    Vit: 182
+    Int: 190
+    Dex: 236
+    Luk: 110
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Neutral
+    ElementLevel: 4
+    WalkSpeed: 140
+    AttackDelay: 1000
+    AttackMotion: 864
+    ClientAttackMotion: 800
+    DamageMotion: 480
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Chair_Splinter
+        Rate: 10000
+      - Item: Gold_Chest_Key
+        Rate: 3000
+      - Item: Elunium
+        Rate: 1500
+      - Item: Oridecon
+        Rate: 1000
+      - Item: The_Seat_Taker_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31635
+    AegisName: A5_OATHCUTTER
+    Name: Oathcutter
+    Level: 184
+    Hp: 554000
+    BaseExp: 125400
+    JobExp: 161800
+    Attack: 4190
+    Attack2: 300
+    Defense: 281
+    MagicDefense: 119
+    Str: 236
+    Agi: 106
+    Vit: 174
+    Int: 64
+    Dex: 212
+    Luk: 68
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Neutral
+    ElementLevel: 2
+    WalkSpeed: 170
+    AttackDelay: 1900
+    AttackMotion: 1200
+    ClientAttackMotion: 900
+    DamageMotion: 480
+    Ai: 13
+    Drops:
+      - Item: Star_Ash
+        Rate: 3000
   # The Poring King's Feast (npc/custom/ventures.txt): the Poring families gorging on Mossbrook's harvest, the
   # clutches that hatch more of them, and the Poring King, who splits into kinglets and eats the ones that reach him.
   - Id: 31426
@@ -29300,6 +30016,42 @@ Body:
   - Id: 20782
     AegisName: CROW_DUKE
     Name: Crow Duke
+  - Id: 22318
+    AegisName: EP21_ICESEAHORSE
+    Name: Ice Sea Horse
+  - Id: 21970
+    AegisName: EP20_MELIBE_ICESLUG
+    Name: Melibe Ice Slug
+  - Id: 22362
+    AegisName: EP21_ICEHORN
+    Name: Ice Horn
+  - Id: 21521
+    AegisName: EP19_UNFROST_FLOWER
+    Name: Unfrost Flower
+  - Id: 21982
+    AegisName: MD_EP20_FALLENANGEL
+    Name: Fallen Angel
+  - Id: 20613
+    AegisName: TREASURE_MIMIC
+    Name: Treasure Mimic
+  - Id: 20995
+    AegisName: MD_G_DEADSOUL
+    Name: Dead Soul
+  - Id: 21966
+    AegisName: EP20_ICEWIND1
+    Name: Rgan Ice Wind
+  - Id: 21531
+    AegisName: EP19_MD_AQUILA
+    Name: Aquila
+  - Id: 22678
+    AegisName: VARG
+    Name: Varg
+  - Id: 21979
+    AegisName: EP20_DEMIGOD_LASGAND
+    Name: Lasgand
+  - Id: 20606
+    AegisName: HOLY_FRUS
+    Name: Holy Frus
   - Id: 22317
     AegisName: EP21_ROCKSTRIKER
     Name: Rock Striker

@@ -884,8 +884,19 @@ to the next, so a new player always knows where to go and never has to look up a
   (UMOB_HPMARK), so a strong build can't skip the fight. The Unmoored flies on to another island at each mark and is winded
   if somebody lands beside it. Hollowhorn fights one challenger at a time (UMOB_DUELIST), over three rounds with three
   stances to read.
-- An Empty Chair (95009 on) is Skyfall's story quest: who cut Skyreach loose, and whose voice gives the orders in the
-  Allfather's Vault. Its second part is a choice of sides, kept in A5Side, that the ending will look at.
+- Rimeholt Asunder (levels 170 to 174) and the two floors of the Allfather's Vault (175 to 179 and 180 to 185) follow, a
+  roofless Rimeholt and two halls of a temple kept for a hero's quests. Their scripts are rimeholt_asunder.txt,
+  allfathers_vault.txt and vault_orders.txt in npc/custom. Rimeholt's monsters have Footing (mob_db.yml): at half HP one
+  slips, and the next hit slides it (mob_slide), which the RimeSlide script turns into damage. On the Vault's first floor
+  each hall puts its relic's rule on everybody in it (SC_RELIC_RULE, read in battle.cpp), and on the second a voice gives
+  each player orders to obey or defy (VaultOrders).
+- Their bosses: The Coldest Guest is a tug of war, a step back for each 6% of its HP and a step forward every 20 seconds.
+  The Armsbearer takes on the rules of the halls whose shutters are up. The Seat-Taker comes when somebody sits in the
+  empty chair and gives orders of its own, half of them false from half HP on.
+- An Empty Chair (95009 on) is Skyfall's story quest, six parts over its five maps: who cut Skyreach loose, and whose
+  voice gives the orders in the Allfather's Vault. Its second part is a choice of sides, kept in A5Side, and that side
+  comes to the last fight. Afterward the giants take a stone off re-forging into Skyfall for the account, and the wardens
+  save that character from one death an hour (WardensWatch).
 - Every act map is a clone of an official map with its own name, monsters and NPCs, so official content stays where
   it was and can be replaced piece by piece. deploy/maps.py builds the clones on the server and in the client.
 - Each area shows its name and recommended power when a player walks in.

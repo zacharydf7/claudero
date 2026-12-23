@@ -697,7 +697,7 @@ Body:
     Title: The Valkyrie's Feathers
   - Id: 95008
     Title: The Allfather's Questions
-  # An Empty Chair and Skyfall's side quests (npc/custom/windscar_adrift.txt and cloudbreak_coil.txt)
+  # An Empty Chair and Skyfall's side quests, from npc/custom/windscar_adrift.txt to vault_orders.txt
   - Id: 95009
     Title: "An Empty Chair: Cut From Above"
   - Id: 95010
@@ -706,6 +706,20 @@ Body:
     Title: Letters to the Cut-Off
   - Id: 95012
     Title: Truce Supper
+  - Id: 95013
+    Title: "An Empty Chair: Three Seals"
+  - Id: 95014
+    Title: "An Empty Chair: Under Whose Rules"
+  - Id: 95015
+    Title: "An Empty Chair: Say It Yourself"
+  - Id: 95016
+    Title: "An Empty Chair"
+  - Id: 95017
+    Title: The Rimesmith's Blocks
+  - Id: 95018
+    Title: Six Fakes
+  - Id: 95019
+    Title: Where the Ravens Sit
   - Id: 90101
     Title: The Embalmer
     Targets:
@@ -938,6 +952,8 @@ Body:
     Title: "Hat: Octopus Hat"
   - Id: 96065
     Title: "Hat: Valkyrie Feather Band"
+  - Id: 96066
+    Title: "Hat: Gossip Raven"
   # Notes: what a quest's clues say, in the quest log from the last clue until the quest is done (F_ClueNotes).
   - Id: 97001
     Title: "Notes: The Gardener's Journal"
@@ -965,3 +981,7 @@ Body:
     Title: "Where Next: Skyfall"
   - Id: 97013
     Title: "Cut From Above: The Rings"
+  - Id: 97014
+    Title: "Six Fakes: Plaques and Nails"
+  - Id: 97015
+    Title: "The Ravens: What They Remember"

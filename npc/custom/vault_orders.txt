@@ -1,0 +1,763 @@
+//===== Allfather's Vault, floor 2 ===========================
+//= Skyfall's fifth map (a5_vault02, act5.txt, #236): four courts, long bridges, a garden and an open summit. A voice
+//= tells every player which three kinds of monster should fall next, and they can obey or do it backward (VaultOrders).
+//= Whoever sits in the empty chair at the top meets The Seat-Taker, who gives orders of its own (SeatTaker). The last two
+//= parts of An Empty Chair (95015 and 95016) and Where the Ravens Sit (95019) are here.
+//============================================================
+
+//===== The voice ============================================
+// Each player's order is @Order, three kinds of monster by their place in $@OrderMob. Killing the first one first obeys
+// it, and killing the last one first defies it and goes backward (@OrderWay 1 and 2, @OrderAt how many are down). Other
+// kills never spoil it. A finished order pays (S_Pay), and the next one comes .Pause seconds later. "@another" gets a
+// different one, once every .Another seconds.
+-	script	VaultOrders	-1,{
+OnInit:
+	$@OrdersMap$ = "a5_vault02";
+	setarray $@OrderMob, 31629, 31630, 31632, 31633, 31631;	// the rare one last
+	setarray .Name$, "the star", "the raven", "the book", "the wolf", "the wheel";
+	setarray .Place$, "First ", "Then ", "Then ";
+	.Pause = 5;
+	.Another = 60;
+	bindatcmd "another", strnpcinfo(3) + "::OnAnother";
+	initnpctimer;
+	end;
+
+OnPCLoadMapEvent:
+	if (strcharinfo(3) == $@OrdersMap$)
+		@OrderNext = gettimetick(2) + 3;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	callsub S_Stars;
+	.@n = getmapunits(BL_PC, $@OrdersMap$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		attachrid .@aids[.@i];
+		if (@OrderNext && gettimetick(2) >= @OrderNext)
+			callsub S_Order;
+		detachrid;
+	}
+	for (.@i = getarraysize($@CutterGid) - 1; .@i >= 0; .@i--) {
+		if (unitexists($@CutterGid[.@i]) && gettimetick(2) < $@CutterTill[.@i])
+			continue;
+		if (unitexists($@CutterGid[.@i]))
+			removemonster $@CutterGid[.@i];
+		deletearray $@CutterGid[.@i], 1;
+		deletearray $@CutterTill[.@i], 1;
+	}
+	end;
+
+OnAnother:
+	if (strcharinfo(3) != $@OrdersMap$) {
+		dispbottom "Nobody's giving you orders here.";
+		end;
+	}
+	.@wait = @OrderAsked + .Another - gettimetick(2);
+	if (.@wait > 0) {
+		dispbottom "A voice : I've only just told you. Ask me again in " + .@wait + " second" + (.@wait == 1 ? "" :
+			"s") + ".", 0xC8A2FF;
+		end;
+	}
+	@OrderAsked = gettimetick(2);
+	callsub S_Order;
+	end;
+
+// The voice knows the player's name once they've both obeyed it and defied it (F_OrderStep).
+OnKnows1:
+	callsub S_Voice, "...";
+	end;
+
+OnKnows2:
+	callsub S_Voice, strcharinfo(0) + ".";
+	dispbottom "Thought will want to hear about this. The raven is in the garden, past the four courts.", 0xFFE070;
+	end;
+
+// S_Voice "<text>": the voice says it to the attached player.
+S_Voice:
+	announce "A voice : " + getarg(0), bc_self, 0xC8A2FF;
+	dispbottom "A voice : " + getarg(0), 0xC8A2FF;
+	return;
+
+// S_Order: a new order for the attached player.
+S_Order:
+	@OrderNext = @OrderWay = @OrderAt = 0;
+	.@kinds = rand(100) < 30 ? 5 : 4;
+	setarray .@k, 0, 1, 2, 3, 4;
+	for (.@o = 0; .@o < 3; .@o++) {
+		.@r = rand(.@kinds - .@o);
+		@Order[.@o] = .@k[.@r];
+		deletearray .@k[.@r], 1;
+	}
+	.@text$ = checkquest(95016) == 2 && rand(4) == 0 ? strcharinfo(0) + ". " : "";
+	for (.@o = 0; .@o < 3; .@o++)
+		.@text$ += .Place$[.@o] + .Name$[@Order[.@o]] + ". ";
+	callsub S_Voice, .@text$;
+	callfunc "F_OrderMarks";
+	return;
+
+// S_Stars: Dying Stars burst a second after they fall ($@StarX and $@StarY, up to four at a time).
+S_Stars:
+	for (.@i = 0; .@i < .Falling; .@i++) {
+		specialeffect EF_HOLYHIT, AREA, "#aostar" + .@i;
+		callfunc "F_Burst", $@OrdersMap$, .StarX[.@i], .StarY[.@i], 2, 12, "The star burns out all at once. Step " +
+			"away when one falls!";
+	}
+	.Falling = min(4, 0 + getarraysize($@StarX));
+	for (.@i = 0; .@i < .Falling; .@i++) {
+		.StarX[.@i] = $@StarX[.@i];
+		.StarY[.@i] = $@StarY[.@i];
+		movenpc "#aostar" + .@i, .StarX[.@i], .StarY[.@i];
+		specialeffect EF_LOCKON, AREA, "#aostar" + .@i;
+	}
+	deletearray $@StarX;
+	deletearray $@StarY;
+	return;
+}
+a5_vault02	mapflag	loadevent
+a5_vault02,1,1,0	script	#aostar0	HIDDEN_NPC,{
+	end;
+}
+a5_vault02,1,1,0	duplicate(#aostar0)	#aostar1	HIDDEN_NPC
+a5_vault02,1,1,0	duplicate(#aostar0)	#aostar2	HIDDEN_NPC
+a5_vault02,1,1,0	duplicate(#aostar0)	#aostar3	HIDDEN_NPC
+
+// F_OrderMarks: marks the kinds the attached player could fell next, where they're within 25 cells, on their mini-map
+// for 15 seconds: the first and the last until they've chosen a way.
+function	script	F_OrderMarks	{
+	getmapxy .@map$, .@x, .@y, BL_PC;
+	setarray .@want, @Order[0], @Order[2];
+	if (@OrderWay) {
+		deletearray .@want[1], 1;
+		.@want = @Order[@OrderWay == 1 ? @OrderAt : 2 - @OrderAt];
+	}
+	.@n = getareaunits(BL_MOB, .@map$, .@x - 25, .@y - 25, .@x + 25, .@y + 25, .@gids);
+	for (.@i = 0; .@i < .@n && .@shown < 8; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		.@k = inarray($@OrderMob, .@mob[UMOB_MOBID]);
+		if (.@mob[UMOB_HP] <= 0 || .@k < 0 || inarray(.@want, .@k) < 0)
+			continue;
+		viewpoint 0, .@mob[UMOB_X], .@mob[UMOB_Y], 60 + .@shown, .@k == @Order[0] || @OrderWay ? 0xC8A2FF : 0xFFAA66;
+		.@shown++;
+	}
+	return;
+}
+
+// F_OrderKill (a kill hook, killhook.txt): everybody who shares the kill counts it toward their own order. The Oathcutter
+// drops a bag, a Dying Star is about to burst, and The Seat-Taker's fall ends An Empty Chair.
+function	script	F_OrderKill	{
+	if (strcharinfo(3) != "a5_vault02" || !getarg(1))
+		return;
+	.@mob = getarg(0);
+	if (.@mob == 31634) {
+		callfunc "F_SeatEmpty";
+		return;
+	}
+	if (.@mob == 31635) {
+		callfunc "F_OrderBag", getarg(1), getarg(2);
+		return;
+	}
+	if (.@mob == 31629) {
+		.@at = getarraysize($@StarX);
+		$@StarX[.@at] = getarg(1);
+		$@StarY[.@at] = getarg(2);
+	}
+	.@k = inarray($@OrderMob, .@mob);
+	if (.@k < 0)
+		return;
+	.@me = getcharid(3);
+	copyarray .@aids, getarg(4), getarg(5);
+	for (.@i = 0; .@i < getarg(5); .@i++) {
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		if (strcharinfo(3) == "a5_vault02" && !@OrderNext && getarraysize(@Order))
+			callfunc "F_OrderStep", .@k, getarg(1), getarg(2);
+	}
+	attachrid .@me;
+	return;
+}
+
+// F_OrderStep <kind>, <x>, <y>: the attached player's order after a kill of that kind there.
+function	script	F_OrderStep	{
+	if (!@OrderWay) {
+		if (getarg(0) == @Order[0])
+			@OrderWay = 1;
+		else if (getarg(0) == @Order[2])
+			@OrderWay = 2;
+		else
+			return;
+	} else if (getarg(0) != @Order[@OrderWay == 1 ? @OrderAt : 2 - @OrderAt])
+		return;
+	@OrderAt++;
+	if (@OrderAt < 3) {
+		dispbottom (@OrderWay == 1 ? "As you were told: " : "Not as you were told: ") + @OrderAt + " of 3.",
+			0xC8A2FF;
+		callfunc "F_OrderMarks";
+		return;
+	}
+	.@way = @OrderWay;
+	@OrderNext = gettimetick(2) + 5;
+	for (.@i = 0; .@i < 3; .@i++) {
+		.@base += getmonsterinfo($@OrderMob[@Order[.@i]], MOB_BASEEXP) / 3;
+		.@job += getmonsterinfo($@OrderMob[@Order[.@i]], MOB_JOBEXP) / 3;
+	}
+	getexp .@base, .@job;
+	specialeffect2 EF_BLESSING;
+	announce "A voice : " + (.@way == 1 ? "Good." : "I said it the other way around."), bc_self, 0xC8A2FF;
+	if (rand(100) < (.@way == 1 ? 10 : 20))
+		callfunc "F_OrderBag", getarg(1), getarg(2);
+	if (.@way == 2) {
+		if (rand(100) < 1)
+			makeitem 60556, 1, "a5_vault02", getarg(1), getarg(2), true, getcharid(0);	// Skyfall Tempering Stone
+		getmapxy .@map$, .@x, .@y, BL_PC;
+		areamonster .@map$, .@x - 4, .@y - 4, .@x + 4, .@y + 4, "--ja--", 31635, 1;
+		.@gid = $@mobid[0];
+		.@at = getarraysize($@CutterGid);
+		$@CutterGid[.@at] = .@gid;
+		$@CutterTill[.@at] = gettimetick(2) + 120;
+		unittalk .@gid, "Oathcutter : That was an order.";
+		unitattack .@gid, getcharid(3);
+	}
+	if (checkquest(95015) == 1 && !(A5Word & .@way)) {
+		A5Word |= .@way;
+		dispbottom A5Word == 3 ? "You've done as you were told, and you haven't. It's gone quiet." : "Now try it the " +
+			"other way.", 0xFFE070;
+		if (A5Word == 3) {
+			@OrderNext = gettimetick(2) + 12;
+			addtimer 4000, "VaultOrders::OnKnows1";
+			addtimer 8000, "VaultOrders::OnKnows2";
+		}
+		questinfo_refresh;
+	}
+	return;
+}
+
+// F_OrderBag <x>, <y>: a bag of rune materials (F_TradePick) on the ground there, for the attached player.
+function	script	F_OrderBag	{
+	for (.@i = 0; .@i < 6; .@i++)
+		makeitem callfunc("F_TradePick", 3), 1, "a5_vault02", getarg(0), getarg(1), true, getcharid(0);
+	return;
+}
+
+//===== Say It Yourself and An Empty Chair ===================
+// The last two parts of An Empty Chair. Thought waits by the way in, and again in the garden. For Say It Yourself
+// (95015) the player obeys one order and defies one (A5Word, a bit each), and then the voice says their name. For the
+// last part (95016) they beat The Seat-Taker (A5Chair).
+a5_vault02,40,185,4	script	Thought#ao	20782,{
+	mes "[Thought]";
+	if (checkquest(95014) != 2) {
+		mes "You can hear it too, then? I'd hoped it was only me.";
+		close;
+	}
+	switch (checkquest(95015)) {
+	case -1:
+		mes "I read the last forty pages over the Rune-Reader's shoulder. I'd know that hand anywhere. It's a very " +
+			"good copy. He practiced every night.";
+		next;
+		mes "[Thought]";
+		mes "It's Memory. That's all it is up there, my brother and a chair. He repeated the last thing he'd been " +
+			"told, and when he ran out of last things, he made some up.";
+		mes "He'll give you orders. Everybody gets them. ^0000FFDo what he says, once. Then don't, once.^000000 I " +
+			"never tried the second one. I'd like to know what happens. ^777777(" +
+			callfunc("F_PowerLine", 180, 185) + ")^000000";
+		next;
+		if (select("I'll try both:Not now") == 2)
+			close;
+		setquest 95015;
+		A5Word = 0;
+		mes "[Thought]";
+		mes "He names three. ^0000FFFirst to last is doing as you're told. Last to first isn't.^000000 If you don't " +
+			"like the order, say ^0000FF@another^000000 out loud. I'll be ^0000FFin the garden^000000, past the four " +
+			"courts. I fly badly when I'm nervous, so I'm going now.";
+		close;
+	case 1:
+		mes A5Word == 3 ? "He said your name? He's never done that. ^0000FFCome to the garden.^000000 I don't want " +
+			"to talk about it out here, where he's listening." : "First to last, once. Last to first, once. " +
+			"^0000FFThen come and find me in the garden.^000000";
+		close;
+	}
+	mes "I still come down here sometimes. It's a good place to pretend you've only just arrived.";
+	close;
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(95014) == 2 && checkquest(95015) == -1";
+	end;
+}
+
+a5_vault02,150,144,4	script	Thought#ag	20782,{
+	mes "[Thought]";
+	if (checkquest(95016) == 1 && A5Chair)
+		callsub S_End;
+	if (checkquest(95016) == 2) {
+		mes "He answers to his own name now, if you say it. He's not very good at it yet. He says it back to you, " +
+			"and then he says, \"Yes?\"";
+		mes A5Side == 1 ? "The giants have taken the door off. Bergthora says a door that nobody's behind is only a " +
+			"wall with ideas." : (A5Side == 2 ? "Captain Sunniva still posts a guard at the door. She says it's for " +
+			"whoever comes up here next, so there's somebody to say good morning to." : "It's quieter.");
+		callsub S_Ravens;
+		close;
+	}
+	if (checkquest(95015) == 1 && A5Word == 3) {
+		mes "Your name. He doesn't know any names. He never had to. He was told things, and he told them on.";
+		next;
+		mes "[Thought]";
+		mes "I think he's been waiting for somebody to say no. I should have done it. I got a file instead.";
+		next;
+		if (!callfunc("F_ChairReward", "Thought"))
+			close;
+		completequest 95015;
+		setquest 95016;
+		A5Chair = 0;
+		mes "[Thought]";
+		callsub S_Sit;
+		close;
+	}
+	if (checkquest(95015) == 2) {
+		if (checkquest(95016) == -1) {	// the last part never started
+			setquest 95016;
+			A5Chair = 0;
+		}
+		callsub S_Sit;
+		callsub S_Ravens;
+		close;
+	}
+	mes "It's the only place up here he doesn't talk over. He used to sit in that tree and listen to the bees.";
+	callsub S_Ravens;
+	close;
+
+S_Sit:
+	mes "There's a chair at the top. ^0000FFSit in it. Just for a moment.^000000 Somebody will come and ask you to " +
+		"get up, and I don't think it will be him. I think it's what's been answering all this time, instead of him.";
+	mes "It gives orders too, only faster. ^0000FFDo as it says until it's hurt. Then listen to who's " +
+		"talking.^000000 If it starts with \"The Allfather says\", it's one he really gave. If it doesn't, don't you " +
+		"dare.";
+	if (A5Side)
+		mes "And " + (A5Side == 1 ? "Bergthora's people are" : "the captain's people are") + " on the stairs. They " +
+			"said they'd come.";
+	return;
+
+S_End:
+	mes "You sat in it. I watched from the hedge. Nobody has sat in that chair since...";
+	next;
+	mes "[Thought]";
+	mes "It wasn't anybody, you know. It was only the room left over. If you leave a chair empty long enough, with " +
+		"orders coming out from behind it, something sits down.";
+	next;
+	mes "[Thought]";
+	mes "I " + (checkquest(95019) == 2 ? "told" : "asked") + " Memory what the last thing was. The real last thing, " +
+		"before all the rest. He said he'd put it down somewhere, and he'd forgotten where. ^777777The raven looks " +
+		"at the sky for a while.^000000 He's Memory. He thought that was very funny.";
+	next;
+	mes "[Thought]";
+	setarray .@item, 60006, 60556;	// Shard Dust, Skyfall Tempering Stone
+	setarray .@count, 20, 6;
+	if (!checkweight2(.@item, .@count)) {
+		mes "I've got something for you, but you can't carry it. Put something down and come back.";
+		close;
+	}
+	completequest 95016;
+	getitem 60006, 20;
+	getitem 60556, 6;
+	getexp NextBaseExp / 10, NextJobExp / 10;
+	callfunc "F_AreaLegacy", "#SkyLegacy", 32, 350, "An Empty Chair";
+	if (A5Side == 1)
+		#ReforgeBest[7] = 1;	// F_ReforgeStones in crafting.txt
+	questinfo_refresh;
+	mes "This is from both of us. He picked it, and I carried it.";
+	mes A5Side == 1 ? "^0000FFThe giants say thank you.^000000 They've told every smith they know, so re-forging " +
+		"your gear into Skyfall takes ^0000FF5 Tempering Stones^000000 now, not 6." : "^0000FFThe wardens say thank " +
+		"you.^000000 They're watching over you up here now: ^0000FFonce an hour, a blow in Skyfall that would have " +
+		"killed you^000000 only gets you carried back to the way in.";
+	mes "And the ^0000FFHatter^000000 has been asking after my hat. I told her how it's made. You might want one, " +
+		"before everybody does.";
+	callfunc "F_NibLetter";
+	next;
+	mes "[Thought]";
+	mes "I'll have to put the islands back, I suppose. It took me two winters to cut them loose. I'd forgotten how " +
+		"nice it is when nobody tells you to.";
+	close;
+
+// S_Ravens: Where the Ravens Sit (95019): find the five old ravens (A5Roosts, a bit each), who each remember a few words.
+// Nothing marks them, since finding them is the puzzle. Quest 97015 keeps the words in the log once all five are known.
+S_Ravens:
+	if (checkquest(90404) != 2 || BaseLevel < 160)
+		return;
+	next;
+	mes "[Thought]";
+	switch (checkquest(95019)) {
+	case -1:
+		mes "Memory keeps things in other ravens. There were always a few about, too old to fly. He'd whisper to " +
+			"them, so he wouldn't have to carry it all. ^0000FFThere are five.^000000";
+		mes "I think they've got the last thing the Allfather told him. He split it up. ^0000FFThey like corners. " +
+			"Somewhere on this floor, where you'd only go if you were lost.^000000 I can't mark them for you. I've " +
+			"looked. ^777777(" + callfunc("F_PowerLine", 180, 185) + ")^000000";
+		next;
+		if (select("I'll find them:Not now") == 2)
+			return;
+		setquest 95019;
+		A5Roosts = 0;
+		mes "[Thought]";
+		mes "They're a bit deaf. Lean in.";
+		return;
+	case 1:
+		if (A5Roosts != 31) {
+			mes "Ravens found: " + callfunc("F_BitCount", A5Roosts) + " of 5. They'll be somewhere out of the wind.";
+			return;
+		}
+		mes "All five? Then say it to me. In order, please. From the way in to the garden.";
+		next;
+		mes "^777777You say it.^000000";
+		mes "^0000FF\"I'm tired. Mind the chair. You needn't say anything.\"^000000";
+		next;
+		callfunc "F_SideDone", 95019, "#SkyLegacy", 16, 200, "Where the Ravens Sit";
+		callfunc "F_ClueNotes", 97015, false;
+		mes "[Thought]";
+		mes "^777777The raven doesn't say anything at all for a long time.^000000";
+		mes "\"You needn't say anything.\" And he never stopped talking. Oh, you silly bird. You silly, silly bird.";
+		callfunc "F_SkySidePay";
+		return;
+	}
+	mes "I've told him what it was. He's been quiet all day. I think he's minding the chair.";
+	return;
+
+OnInit:
+	questinfo QTYPE_QUEST2, QMARK_YELLOW,
+		"(checkquest(95015) == 1 && A5Word == 3) || (checkquest(95016) == 1 && A5Chair) || " +
+		"(checkquest(95019) == 1 && A5Roosts == 31)";
+	questinfo QTYPE_QUEST, QMARK_YELLOW,
+		"(checkquest(95015) == 2 && checkquest(95016) == -1) || " +
+		"(checkquest(90404) == 2 && checkquest(95019) == -1 && BaseLevel >= 160)";
+	end;
+}
+
+// F_NibLetter: Nib writes, whatever happened to the list (A4List, pale_crypt.txt).
+function	script	F_NibLetter	{
+	.@body$ = "Dear " + strcharinfo(0) + ",\r\nThe mail doesn't come down here, so I'm giving this to a raven in a hat. " +
+		"I heard it was never Her Majesty's idea. It was only what she'd been told. I ought to have asked her.\r\n";
+	switch (A4List) {
+	case 1:
+		.@body$ += "I'm still reading them out my way. We're on the S's. They ask me things now.\r\n";
+		break;
+	case 2:
+		.@body$ += "Nobody's got a list anymore, and nobody's gotten lost yet. I go for walks.\r\n";
+		break;
+	case 3:
+		.@body$ += "The Ferryman lets me do the vowels. He says I've got the voice for it.\r\n";
+		break;
+	default:
+		.@body$ += "Somebody's still got my list, I think. If you see it, it's the one with the names.\r\n";
+	}
+	mail getcharid(0), "Nib", "From Nib", .@body$ + "I've never written a letter that wasn't about somebody dying. " +
+		"I think I like it.\r\nNib (clerk, retired)";
+	return;
+}
+
+-	script	OldRaven	-1,{
+	.@k = atoi(replacestr(strnpcinfo(2), "ar", ""));
+	mes "[Old Raven]";
+	if (checkquest(95019) != 1) {
+		mes "^777777It's very old, and very fast asleep.^000000";
+		close;
+	}
+	mes "^777777You lean in. It doesn't open its eyes, and the voice isn't its own. It sounds like somebody's " +
+		"grandfather.^000000";
+	mes "^0000FF\"" + .Word$[.@k] + "\"^000000";
+	if (!(A5Roosts & 1 << .@k)) {
+		A5Roosts |= 1 << .@k;
+		if (A5Roosts == 31) {
+			callfunc "F_ClueNotes", 97015, true;
+			questinfo_refresh;
+			mes "^777777That's all five. Your quest log has the words. Thought is in the garden.^000000";
+		} else
+			mes "^777777Ravens found: " + callfunc("F_BitCount", A5Roosts) + " of 5.^000000";
+	}
+	close;
+
+OnInit:	// no marks on the map: finding them is the puzzle
+	setarray .Word$, "I'm tired.", "Mind the", "chair. You", "needn't say", "anything.";
+	end;
+}
+a5_vault02,36,273,6	duplicate(OldRaven)	Old Raven#ar0	20782
+a5_vault02,209,204,6	duplicate(OldRaven)	Old Raven#ar1	20782
+a5_vault02,263,70,2	duplicate(OldRaven)	Old Raven#ar2	20782
+a5_vault02,36,62,6	duplicate(OldRaven)	Old Raven#ar3	20782
+a5_vault02,130,94,6	duplicate(OldRaven)	Old Raven#ar4	20782
+
+//===== The Seat-Taker =======================================
+// Sitting in the empty chair for .SitFor seconds calls it, and once it's down or has left, nobody can call it again for
+// .Again seconds. Every .Cycle half-seconds it gives an order, and .Think half-seconds later it looks: 1 kneel (sit
+// down), 2 stand (don't move for the last second), 3 come (within 3 cells) and 4 go (more than 8 away). Getting it wrong
+// costs .Wrong percent of Max HP, and if anybody gets it right it takes 20% more damage for 4 seconds. From half HP on,
+// half its orders are somebody else's (.False$), and following those is what's wrong. No hit takes it past half, or
+// kills it, before it has given .Least orders in that half (UMOB_HPMARK). In between it sweeps around itself and drops
+// stars on marked spots. At half HP the side each player stood with in Whose Side of the Door comes up the stairs
+// (S_Sides). After .IdleFor half-seconds with nobody to fight it leaves.
+-	script	SeatTaker	-1,{
+OnInit:
+	.Map$ = "a5_vault02";
+	.Mob = 31634;
+	.X = 149;
+	.Y = 184;
+	.SitFor = 5;
+	.Again = 3600;
+	.Cycle = 18;
+	.Think = 5;
+	.Wrong = 25;
+	.Least = 5;
+	.IdleFor = 120;
+	setarray .Order$[1], "Kneel.", "Stand still.", "Come here.", "Go away.";
+	setarray .False$, "The raven says", "Somebody says", "The chair says", "They all say", "I say";
+	setarray .Hint$[1], "It said kneel. Sit down for that one.", "It said stand still. Don't move at all.",
+		"It said come here. Three steps from it, no more.", "It said go away. More than eight steps.";
+	initnpctimer;
+	end;
+
+OnTimer500:
+	initnpctimer;
+	callsub S_Fight;
+	end;
+
+S_Fight:
+	.@last = .Boss;
+	.Boss = callfunc("F_Boss", .Map$, .Mob, .@last);
+	if (.Boss)
+		getunitdata .Boss, .@mob;
+	if (.@mob[UMOB_HP] <= 0)
+		.Boss = 0;
+	if (.Boss != .@last) {
+		if (.@last)
+			$@ChairNext = gettimetick(2) + .Again;
+		callsub S_Rested;
+	}
+	if (!.Boss) {
+		callsub S_Chair;
+		return;
+	}
+	.@aid = .@mob[UMOB_TARGETID];
+	if (!.@aid && !.Asked) {
+		if (++.Idle >= .IdleFor) {
+			removemonster .Boss;
+			mapannounce .Map$, "The Seat-Taker sinks back into the chair, and the chair is empty.", bc_map, 0xC8A2FF;
+		}
+		return;
+	}
+	if (.@aid) {
+		.Idle = 0;
+		.Prey = .@aid;
+	}
+	callsub S_Taken;
+	if (.Given >= .Least) {
+		if (!.Half && .@mob[UMOB_HP] <= .@mob[UMOB_MAXHP] / 2) {
+			.Half = true;
+			.Given = 0;
+			setunitdata .Boss, UMOB_HPMARK, 1;
+			mapannounce .Map$, "The Seat-Taker flickers, and there's more than one voice coming out of it.", bc_map,
+				0xC8A2FF;
+			callsub S_Sides;
+		} else if (.Half)
+			setunitdata .Boss, UMOB_HPMARK, 0;
+	}
+	.@beat = ++.Beat % .Cycle;
+	if (.@beat == 2)
+		callsub S_Ask;
+	else if (.@beat == .Think)
+		callsub S_Where;
+	else if (.@beat == .Think + 2)
+		callsub S_Look, .@mob[UMOB_X], .@mob[UMOB_Y];
+	else if (.@beat == 10) {
+		.SweepX = .@mob[UMOB_X];
+		.SweepY = .@mob[UMOB_Y];
+		movenpc "#aoseat", .SweepX, .SweepY;
+		specialeffect EF_LOCKON, AREA, "#aoseat";
+		unittalk .Boss, "The Seat-Taker : *the snake uncoils*";
+	} else if (.@beat == 13) {
+		specialeffect EF_CARTREVOLUTION, AREA, "#aoseat";
+		callfunc "F_Burst", .Map$, .SweepX, .SweepY, 3, 30, "The snake whips around once, very fast. Step back when it " +
+			"uncoils!";
+	} else if (.@beat == 14)
+		.Stars = callfunc("F_MarkPlayers", .Map$, .@mob[UMOB_X], .@mob[UMOB_Y], 14, "#aofall", .StarX, .StarY);
+	else if (.@beat == 0) {
+		for (.@i = 0; .@i < .Stars; .@i++) {
+			specialeffect EF_HOLYHIT, AREA, "#aofall" + .@i;
+			callfunc "F_Burst", .Map$, .StarX[.@i], .StarY[.@i], 1, 25, "A star comes down on the mark. Step off it!";
+		}
+		.Stars = 0;
+	}
+	return;
+
+// S_Rested: a new fight, or none.
+S_Rested:
+	.Idle = .Beat = .Given = .Half = .Asked = .Stars = .Sat = .OpenTill = .PinTill = .Prey = 0;
+	if (!.Boss)
+		return;
+	getunitdata .Boss, .@mob;
+	setunitdata .Boss, UMOB_HPMARK, .@mob[UMOB_MAXHP] / 2;
+	return;
+
+// S_Chair: whether somebody has sat in the chair for long enough.
+S_Chair:
+	if ($@ChairNext > gettimetick(2))
+		return;
+	.@n = getareaunits(BL_PC, .Map$, 148, 192, 150, 194, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		attachrid .@aids[.@i];
+		.@sits |= Sitting && !isdead();
+		detachrid;
+	}
+	.Sat = .@sits ? .Sat + 1 : 0;
+	if (.Sat < .SitFor * 2)
+		return;
+	monster .Map$, .X, .Y, "--ja--", .Mob, 1;
+	unittalk $@mobid[0], "The Seat-Taker : That's taken.";
+	mapannounce .Map$, "Somebody has sat in the empty chair, and somebody has come to ask them to get up.", bc_map,
+		0xC8A2FF;
+	return;
+
+// S_Ask: it stands still and gives an order.
+S_Ask:
+	.Asked = (.LastAsked + rand(3)) % 4 + 1;	// never the same one twice in a row
+	.LastAsked = .Asked;
+	.Given++;
+	.IsFalse = .Half && rand(2);
+	.@said$ = (.Half ? (.IsFalse ? .False$[rand(getarraysize(.False$))] : "The Allfather says") + ": " : "") +
+		.Order$[.Asked];
+	unitstopattack .Boss;
+	unitstopwalk .Boss, USW_FORCE_STOP;
+	setunitdata .Boss, UMOB_MODE, 0;
+	unittalk .Boss, "The Seat-Taker : " + .@said$;
+	mapannounce .Map$, .@said$, bc_map, 0xFFE070;
+	return;
+
+// S_Where: a second before it looks, where everybody around it is.
+S_Where:
+	.Seen = getareaunits(BL_PC, .Map$, 116, 150, 183, 219, .Who);
+	for (.@i = 0; .@i < .Seen; .@i++)
+		getmapxy .@map$, .WhoX[.@i], .WhoY[.@i], BL_PC, .Who[.@i];
+	return;
+
+// S_Look <x>, <y>: it looks who did as it said. A giants' friend's first mistake after they've come costs nothing
+// (@ChairGrace).
+S_Look:
+	for (.@i = 0; .@i < .Seen; .@i++) {
+		if (!attachrid(.Who[.@i]))
+			continue;
+		getmapxy .@map$, .@x, .@y, BL_PC;
+		if (isdead() || .@map$ != .Map$) {
+			detachrid;
+			continue;
+		}
+		.@away = distance(.@x, .@y, getarg(0), getarg(1));
+		.@did = .Asked == 1 ? Sitting : (.Asked == 2 ? .@x == .WhoX[.@i] && .@y == .WhoY[.@i] :
+			(.Asked == 3 ? .@away <= 3 : .@away > 8));
+		if (.@did != .IsFalse) {
+			.@right = true;
+			specialeffect2 EF_BLESSING;
+		} else if (@ChairGrace == .Boss) {
+			@ChairGrace = 0;
+			dispbottom "The giants put a shoulder in the way. That one cost you nothing.", 0xFFB366;
+		} else {
+			specialeffect2 EF_BASH;
+			percentheal -.Wrong, 0;
+			dispbottom .IsFalse ? "That wasn't his order. Only do what \"The Allfather says\"." : .Hint$[.Asked],
+				0xFFAA66;
+		}
+		detachrid;
+	}
+	.Asked = 0;
+	setunitdata .Boss, UMOB_MODE, getmonsterinfo(.Mob, MOB_MODE);
+	if (.Prey && unitexists(.Prey))
+		unitattack .Boss, .Prey;
+	if (.@right) {
+		.OpenTill = gettimetick(2) + 4;
+		callsub S_Taken;
+	}
+	return;
+
+// S_Sides: whoever each player stood with has come: the giants take the next blow for a wrong answer, and the wardens pin
+// it down for 10 seconds, in which it takes 30% more damage.
+S_Sides:
+	.@n = getareaunits(BL_PC, .Map$, 116, 150, 183, 219, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		attachrid .@aids[.@i];
+		if (A5Side == 1) {
+			@ChairGrace = .Boss;
+			dispbottom "Horns on the stairs! Bergthora's giants hold the walls. The next order you get wrong costs " +
+				"you nothing.", 0xFFB366;
+		} else if (A5Side == 2) {
+			.PinTill = gettimetick(2) + 10;
+			dispbottom "Horns on the stairs! Captain Sunniva's wardens pin it down. It takes 30% more damage for 10 " +
+				"seconds.", 0x99CCFF;
+		}
+		detachrid;
+	}
+	callsub S_Taken;
+	return;
+
+// S_Taken: the damage it takes, 20% more until .OpenTill and 30% more until .PinTill.
+S_Taken:
+	setunitdata .Boss, UMOB_DAMAGETAKEN, 100 + 20 * (.OpenTill > gettimetick(2)) + 30 * (.PinTill > gettimetick(2));
+	return;
+}
+a5_vault02,1,1,0	duplicate(#aostar0)	#aoseat	HIDDEN_NPC
+a5_vault02,1,1,0	duplicate(#aostar0)	#aofall0	HIDDEN_NPC
+a5_vault02,1,1,0	duplicate(#aostar0)	#aofall1	HIDDEN_NPC
+a5_vault02,1,1,0	duplicate(#aostar0)	#aofall2	HIDDEN_NPC
+
+a5_vault02,149,194,4	script	Empty Chair#ao	HIDDEN_WARP_NPC,{
+	mes "^777777It's a plain wooden chair, worn smooth at the arms. It's facing the view.^000000";
+	.@minutes = ($@ChairNext - gettimetick(2)) / 60 + 1;
+	if ($@ChairNext > gettimetick(2))
+		mes "^777777It's still warm. Whatever sat here last won't be back for another " + .@minutes + " minute" +
+			(.@minutes == 1 ? "" : "s") + ".^000000";
+	else
+		mes "^777777There's nobody in it. ^0000FFYou could sit down right here for a moment^777777 (Insert, or " +
+			"/sit).^000000";
+	close;
+
+OnInit:
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(95016) == 1 && !A5Chair";
+	end;
+}
+
+// F_SeatEmpty: The Seat-Taker is beaten: everybody on the summit on the last part of An Empty Chair has done it.
+function	script	F_SeatEmpty	{
+	.@me = getcharid(3);
+	.@n = getareaunits(BL_PC, "a5_vault02", 116, 150, 183, 219, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		attachrid .@aids[.@i];
+		if (checkquest(95016) == 1) {
+			A5Chair = 1;
+			questinfo_refresh;
+			dispbottom "The chair is empty. It's only a chair. Thought is waiting in the garden.", 0xFFE070;
+		}
+	}
+	attachrid .@me;
+	return;
+}
+
+//===== The wardens' watch ===================================
+// Whoever stood with the wardens and finished An Empty Chair: once an hour (SkyWatch), a blow that kills them on one of
+// Skyfall's five maps leaves them at half HP by that map's way in.
+-	script	WardensWatch	-1,{
+OnPCDieEvent:
+	if (A5Side != 2 || checkquest(95016) != 2 || SkyWatch > gettimetick(2) || inarray(.Map$, strcharinfo(3)) < 0)
+		end;
+	addtimer 1500, strnpcinfo(3) + "::OnCarried";
+	end;
+
+OnCarried:
+	.@k = inarray(.Map$, strcharinfo(3));
+	if (!isdead() || .@k < 0)
+		end;
+	SkyWatch = gettimetick(2) + 3600;
+	recovery 0, getcharid(0);
+	percentheal -50, 0;
+	warp .Map$[.@k], .X[.@k], .Y[.@k];
+	dispbottom "The wardens carry you back to the way in. They can do that once an hour.", 0x99CCFF;
+	end;
+
+OnInit:
+	setarray .Map$, "a5_isles", "a5_coil", "a5_rime", "a5_vault01", "a5_vault02";
+	setarray .X, 142, 58, 216, 140, 36;
+	setarray .Y, 28, 312, 290, 27, 183;
+	end;
+}

@@ -1436,3 +1436,28 @@ Body:
       bonus bMaxHPrate,5;
       bonus2 bAddSize,Size_Large,10;
       bonus2 bMagicAddSize,Size_Large,10;
+  - Combos:
+      - Combo:
+          - Frostfoal_Card
+          - Snowbell_Angler_Card
+          - Hoarhorn_Card
+    Script: |
+      bonus bMaxHPrate,5;
+      bonus2 bResEff,Eff_Freeze,5000;
+  - Combos:
+      - Combo:
+          - Vault_Pilferer_Card
+          - Gnashing_Heirloom_Card
+          - Halberd_Reeve_Card
+    Script: |
+      bonus bMaxHPrate,5;
+      bonus2 bSubEle,Ele_Neutral,8;
+  - Combos:
+      - Combo:
+          - Hearsay_Raven_Card
+          - Oathfang_Card
+          - Runewheel_Card
+    Script: |
+      bonus bMaxHPrate,5;
+      bonus2 bAddRace,RC_Dragon,10;
+      bonus2 bMagicAddRace,RC_Dragon,10;

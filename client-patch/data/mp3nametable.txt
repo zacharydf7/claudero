@@ -1911,4 +1911,7 @@ a4_ring.rsw#bgm\\138.mp3#
 garden.rsw#bgm\\90.mp3#
 a5_isles.rsw#bgm\\44.mp3#
 a5_coil.rsw#bgm\\99.mp3#
+a5_rime.rsw#bgm\\187.mp3#
+a5_vault01.rsw#bgm\\123.mp3#
+a5_vault02.rsw#bgm\\182.mp3#
 // --- End of custom maps ---

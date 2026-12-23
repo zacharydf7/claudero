@@ -20,7 +20,7 @@ a4_soul03.rsw is nameless_n.rsw with low amber light, a4_crypt01.rsw is nif_dun0
 a4_crypt02.rsw is nif_dun02.rsw in cold gray light.
 a5_isles.rsw is gld2_ald.rsw without its 73 bridge models, a5_isles.gnd is gld2_ald.gnd without the nine ground tiles that
 joined islands beside two bridges, and a5_isles.gat is gld2_ald.gat with every cell that has no ground under it closed.
-The minimaps of a5_isles and a5_coil are drawn from their ground's textures.
+a5_vault02.rsw is herosria.rsw with a chair at the summit. The minimaps of a5_isles and a5_coil are drawn from their ground's textures.
 """
 import struct
 import zlib
@@ -323,11 +323,15 @@ CLONES += [("a4_ring", "1@pop3", "The Reckoning Ring", None)]
 # The Gathering Garden (npc/custom/garden.txt, #231): the Geneticists' greenhouse, for growing crafting materials, with
 # the original's music. Last for the same reason.
 CLONES += [("garden", "job3_gen01", "The Gathering Garden", None)]
-# Skyfall (npc/custom/act5.txt, #236): the islands torn off Windscar, and the winding pass two armies fight over, for third
-# classes. The pass plays Cloudbreak Ridge's music. Last so that the maps before them keep their IDs.
+# Skyfall (npc/custom/act5.txt, #236), for third classes: the islands torn off Windscar, the winding pass two armies fight
+# over, Rimeholt's caves with the roof gone, and the Vault's halls and courts. The pass plays Cloudbreak Ridge's music. Last
+# so that the maps before them keep their IDs.
 CLONES += [
     ("a5_isles", "gld2_ald", "Windscar Adrift", None),
     ("a5_coil", "que_qsch01", "Cloudbreak Coil", 99),
+    ("a5_rime", "jor_tail", "Rimeholt Asunder", 187),
+    ("a5_vault01", "hero_ent1", "Allfather's Vault F1", 123),
+    ("a5_vault02", "herosria", "Allfather's Vault F2", 182),
 ]
 
 BEGIN = "// --- Custom maps, written by deploy/maps.py ---"

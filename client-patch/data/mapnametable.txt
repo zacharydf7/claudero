@@ -1764,4 +1764,7 @@ a4_ring.rsw#The Reckoning Ring#
 garden.rsw#The Gathering Garden#
 a5_isles.rsw#Windscar Adrift#
 a5_coil.rsw#Cloudbreak Coil#
+a5_rime.rsw#Rimeholt Asunder#
+a5_vault01.rsw#Allfather's Vault F1#
+a5_vault02.rsw#Allfather's Vault F2#
 // --- End of custom maps ---

@@ -105,6 +105,8 @@ Every hat also carries bonuses of its own; the site's Database shows them.
   zeny.
 - **Helm of Dragon:** 80 Dragon Scale, 60 Hatchling Tooth, 50 Goldscale Pearl and 5 Tyrant Scale, plus 400,000 zeny.
 - **Valkyrie Circlet:** 50 Crystal Mirror, 50 Winter Tear, 50 Fallen Memory and 2 Frozen Rose, plus 420,000 zeny.
+- **Gossip Raven:** 40 Everfrost Splinter, 20 Updraft Feather, 20 Storm Barley, 20 Bronze Nail and 20 Star Ash, plus
+  350,000 zeny. Its materials drop in Skyfall, and the Hatter offers it once you've finished **An Empty Chair**.
 
 ## Costumes
 

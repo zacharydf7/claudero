@@ -1713,6 +1713,16 @@ static int32 mob_ai_sub_hard_activesearch(block_list *bl,va_list ap)
 		!status_has_mode(&md->status,MD_STATUSIMMUNE))
 		return 0; //Gangster paradise protection.
 
+	// Custom: under the Cloak of No One (SC_RELIC_RULE's 32, npc/custom/allfathers_vault.txt), nothing notices a player
+	const block_list* seen = bl->type == BL_PC ? bl : battle_get_master(bl);
+
+	if (seen != nullptr && seen->type == BL_PC) {
+		const status_change_entry* rule = static_cast<const map_session_data*>(seen)->sc.getSCE(SC_RELIC_RULE);
+
+		if (rule != nullptr && rule->val1 & 32)
+			return 0;
+	}
+
 	if (battle_config.hom_setting&HOMSET_FIRST_TARGET &&
 		(*target) != nullptr && (*target)->type == BL_HOM && bl->type != BL_HOM)
 		return 0; //For some reason Homun targets are never overridden.

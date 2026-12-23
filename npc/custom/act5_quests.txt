@@ -58,7 +58,10 @@ a5_camp,97,168,4	script	Skyward Seer#a5	4_F_HUGRANMA,{
 			"the battles. She takes the living now, and remakes them in her forge for a war of her own. Someone has " +
 			"to climb up there and stop her.";
 		next;
-	} else
+	} else if (checkquest(95016) == 2)
+		mes "It's gone quiet up there. You did that, I think. And last night I heard a hammer, from the ruined forge. " +
+			"Nobody lit it.";
+	else
 		mes "The wind is in your favor today, " + strcharinfo(0) + ".";
 	while (1) {
 		.@task$ = .@next < getarraysize(.@quests) ? "Your task (" + .@names$[.@next] + ")" : "";

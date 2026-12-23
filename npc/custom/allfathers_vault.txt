@@ -1,0 +1,797 @@
+//===== Allfather's Vault, floor 1 ===========================
+//= Skyfall's fourth map (a5_vault01, act5.txt, #236): a middle hall and four arms of three halls, and in each of the
+//= twelve hangs one of the Allfather's six relics, whose rule holds for everybody in the hall, monsters too (VaultRules).
+//= The catalogue is six feats, one for each relic (F_VaultFeat). The Armsbearer keeps the relics and fights with them,
+//= taking one from each hall whose shutter is up (Armsbearer). The fourth part of An Empty Chair (95014) and Six Fakes
+//= (95018) are here.
+//============================================================
+
+//===== The relics' rules ====================================
+// Every second, each hall with a player in it applies its relic's rule: SC_RELIC_RULE carries most of them, with a bit
+// for each relic (db/import/status.yml and battle_relic_damage in src/map/battle.cpp), and the Cup's healing and the
+// monsters the Horn calls are done here. Halls are numbered from the middle one, 0, outward: 1 to 3 south, 4 to 6 west,
+// 7 to 9 east and 10 to 12 north (F_VaultHall).
+-	script	VaultRules	-1,{
+OnInit:
+	$@VaultMap$ = "a5_vault01";
+	setarray $@RelicName$, "The Spear That Can't Miss", "The Hammer That Finishes", "The Cup That Fills Itself",
+		"The Ring That Counts to Nine", "The Horn That's Answered", "The Cloak of No One";
+	setarray $@RelicRule$, "Nothing misses in here, yours or theirs, and everybody's armor counts 20% less.",
+		"Anybody under a third of their HP takes 50% more damage.",
+		"Everybody gets back 2% of their Max HP a second, monsters too.",
+		"Every ninth monster you kill drops its usual loot eight times over. Every ninth blow you take lands twice.",
+		"Whatever dies calls the nearest monster from the next hall.",
+		"Nothing notices you until you touch it, and your first blow on it does double damage.";
+	setarray $@HallRelic[1], 0, 1, 2, 3, 4, 5, 1, 3, 2, 5, 0, 4;	// the relic in each hall, by its place above
+	setarray $@HallX[1], 140, 140, 140, 103, 71, 39, 176, 208, 240, 140, 140, 140;	// the halls' centers
+	setarray $@HallY[1], 102, 70, 38, 140, 140, 140, 140, 140, 140, 176, 208, 240;
+	initnpctimer;
+	end;
+
+OnPCLoadMapEvent:
+	if (strcharinfo(3) == $@VaultMap$)
+		@VaultHall = -1;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	.@n = getmapunits(BL_PC, $@VaultMap$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		attachrid .@aids[.@i];
+		getmapxy .@map$, .@x, .@y, BL_PC;
+		.@hall = callfunc("F_VaultHall", .@x, .@y);
+		.@live[.@hall] = true;
+		.@rules = .@hall ? 1 << $@HallRelic[.@hall] : $@ArmsRules;
+		if (@VaultHall != .@hall)
+			callsub S_Enter, .@hall;
+		if (getstatus(SC_RELIC_RULE, 1) != .@rules) {
+			sc_end SC_RELIC_RULE;
+			if (.@rules)
+				sc_start SC_RELIC_RULE, INFINITE_TICK, .@rules;
+		}
+		if (.@rules & 4 && Hp)
+			percentheal 2, 0;
+		if (.@rules & 2 && Hp * 3 < MaxHp)
+			@HammerKills = 0;
+		if (.@hall && .@rules & 32 && @UnseenBlows >= 12) {
+			@UnseenBlows = 0;
+			callfunc "F_VaultFeat", 5;
+		}
+		detachrid;
+	}
+	if (.@live[3])
+		callsub S_Fill, 3;
+	if (.@live[9])
+		callsub S_Fill, 9;
+	if (.@live[0])
+		callsub S_Clear;
+	end;
+
+// S_Enter <hall>: the attached player has walked into it.
+S_Enter:
+	@VaultHall = getarg(0);
+	@HornCalls = @HammerKills = @RingKills = @UnseenBlows = 0;
+	if (getarg(0)) {
+		.@relic = $@HallRelic[getarg(0)];
+		dispbottom $@RelicName$[.@relic] + ": " + $@RelicRule$[.@relic], 0xE0C080;
+	}
+	return;
+
+// S_Fill <hall>: the Cup's monsters get their 2% back. .Reeve remembers since when each Halberd Reeve there is hurt,
+// for the Cup's feat.
+S_Fill:
+	.@x = $@HallX[getarg(0)];
+	.@y = $@HallY[getarg(0)];
+	.@n = getareaunits(BL_MOB, $@VaultMap$, .@x - 15, .@y - 19, .@x + 15, .@y + 19, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		.@listed = inarray($@ReeveGid, .@gids[.@i]);
+		if (.@mob[UMOB_HP] <= 0 || .@mob[UMOB_HP] >= .@mob[UMOB_MAXHP]) {
+			if (.@listed >= 0) {
+				deletearray $@ReeveGid[.@listed], 1;
+				deletearray $@ReeveAt[.@listed], 1;
+			}
+			continue;
+		}
+		.@max = .@mob[UMOB_MAXHP];	// min() would scan the rest of the array
+		setunitdata .@gids[.@i], UMOB_HP, min(.@max, .@mob[UMOB_HP] + .@max / 50);
+		if (.@mob[UMOB_MOBID] == 31627 && .@listed < 0) {
+			.@at = getarraysize($@ReeveGid);
+			$@ReeveGid[.@at] = .@gids[.@i];
+			$@ReeveAt[.@at] = gettimetick(2);
+		}
+	}
+	return;
+
+// S_Clear: a monster that has strolled into the middle hall with nobody to fight goes back to one of the four beside it.
+S_Clear:
+	.@n = getareaunits(BL_MOB, $@VaultMap$, 121, 120, 158, 158, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_MOBID] == 31628 || .@mob[UMOB_HP] <= 0 || .@mob[UMOB_TARGETID])
+			continue;
+		.@hall = 1 + 3 * rand(4);
+		unitslide .@gids[.@i], $@HallX[.@hall], $@HallY[.@hall];
+	}
+	return;
+}
+a5_vault01	mapflag	loadevent
+
+// F_VaultHall <x>, <y>: the hall a spot is in, numbered as above.
+function	script	F_VaultHall	{
+	if (getarg(1) <= 118)
+		return 1 + (118 - getarg(1)) / 32;
+	if (getarg(1) >= 160)
+		return 10 + (getarg(1) - 160) / 32;
+	if (getarg(0) <= 119)
+		return 4 + (119 - getarg(0)) / 32;
+	return getarg(0) >= 160 ? 7 + (getarg(0) - 160) / 32 : 0;
+}
+
+// F_VaultKill (a kill hook, killhook.txt): what a kill in one of the halls does under its relic.
+function	script	F_VaultKill	{
+	if (strcharinfo(3) != "a5_vault01" || !getarg(1))
+		return;
+	.@mob = getarg(0);
+	.@x = getarg(1);
+	.@y = getarg(2);
+	if (.@mob == 31628) {
+		callfunc "F_ArmsDown";
+		return;
+	}
+	.@hall = callfunc("F_VaultHall", .@x, .@y);
+	if (!.@hall)
+		return;
+	switch ($@HallRelic[.@hall]) {
+	case 0:
+		if (.@mob == 31625 && ++@SpearKills >= 5) {
+			@SpearKills = 0;
+			callfunc "F_VaultFeat", 0;
+		}
+		break;
+	case 1:
+		if (++@HammerKills >= 20) {
+			@HammerKills = 0;
+			callfunc "F_VaultFeat", 1;
+		}
+		break;
+	case 2:
+		if (.@mob != 31627)
+			break;
+		.@slow = false;
+		for (.@i = getarraysize($@ReeveGid) - 1; .@i >= 0; .@i--) {
+			if (unitexists($@ReeveGid[.@i])) {
+				getunitdata $@ReeveGid[.@i], .@reeve;
+				if (.@reeve[UMOB_HP] > 0)
+					continue;
+			}
+			if ($@ReeveGid[.@i] == killedgid && gettimetick(2) - $@ReeveAt[.@i] > 60)
+				.@slow = true;
+			deletearray $@ReeveGid[.@i], 1;
+			deletearray $@ReeveAt[.@i], 1;
+		}
+		if (!.@slow)
+			callfunc "F_VaultFeat", 2;
+		break;
+	case 3:
+		if (++@RingKills % 9)
+			break;
+		makeitem $@VaultLoot[.@mob - 31623], 8, "a5_vault01", .@x, .@y, true, getcharid(0);
+		specialeffect2 EF_BLESSING;
+		dispbottom "Nine. The Ring pays out.", 0xE0C080;
+		if (++@RingNinths >= 3) {
+			@RingNinths = 0;
+			callfunc "F_VaultFeat", 3;
+		}
+		break;
+	case 4:
+		if (callfunc("F_HornCall", .@hall, .@x, .@y) && ++@HornCalls >= 15) {
+			@HornCalls = 0;
+			callfunc "F_VaultFeat", 4;
+		}
+		break;
+	}
+	return;
+}
+
+// F_HornCall <hall>, <x>, <y>: the monster of the next hall nearest to there that isn't fighting anybody comes for the
+// attached player. Returns whether there was one.
+function	script	F_HornCall	{
+	// the next hall outward, or inward from the last one of an arm
+	.@next = getarg(0) % 3 ? getarg(0) + 1 : getarg(0) - 1;
+	.@n = getareaunits(BL_MOB, "a5_vault01", $@HallX[.@next] - 15, $@HallY[.@next] - 15, $@HallX[.@next] + 15,
+		$@HallY[.@next] + 15, .@gids);
+	.@near = 99;
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		.@away = distance(getarg(1), getarg(2), .@mob[UMOB_X], .@mob[UMOB_Y]);
+		if (.@mob[UMOB_HP] <= 0 || .@mob[UMOB_TARGETID] || .@away >= .@near)
+			continue;
+		.@near = .@away;
+		.@gid = .@gids[.@i];
+	}
+	if (!.@gid)
+		return false;
+	unitslide .@gid, getarg(1), getarg(2);
+	unitattack .@gid, getcharid(3);
+	return true;
+}
+
+// The relics, one in each hall by the number after #av. Some also have a plaque or a nail that Six Fakes (95018) asks
+// about: A5Fakes has a bit for each of those six once it's been read, and quest 97014 keeps them in the log word for
+// word when they all have.
+-	script	VaultRelic	-1,{
+	.@hall = atoi(replacestr(strnpcinfo(2), "av", ""));
+	.@relic = $@HallRelic[.@hall];
+	mes "[" + $@RelicName$[.@relic] + "]";
+	mes "^0000FF" + $@RelicRule$[.@relic] + "^000000";
+	.@k = inarray($@FakeHall, .@hall);
+	if (checkquest(95018) == 1 && .@k >= 0) {
+		next;
+		mes .@k < 4 ? "^777777Someone has screwed a small plaque to the wall under it:^000000" : "^777777You look at " +
+			"what it's hanging from:^000000";
+		mes "^0000FF" + $@FakeFact$[.@k] + "^000000";
+		if (!(A5Fakes & 1 << .@k)) {
+			A5Fakes |= 1 << .@k;
+			questinfo_refresh;
+			if (A5Fakes == 63) {
+				callfunc "F_ClueNotes", 97014, true;
+				mes "^777777That's all six. Your quest log has them, word for word. The Cataloguer is in the middle " +
+					"hall.^000000";
+			}
+		}
+	}
+	close;
+
+OnInit:
+	// In every copy, since theirs can run before this one's.
+	setarray $@FakeHall, 10, 5, 9, 1, 3, 8;
+	if (strnpcinfo(2) == "") {
+		setarray $@FakeFact$, "Of the four halls that touch the middle one, two hold real relics.",
+			"The west arm holds one real relic.", "The north arm holds one real relic.",
+			"The last relic you pass on the way to the stairs is a copy.",
+			"An iron nail holds up the Cup in the hall by the entrance. Copies hang on iron.",
+			"A bronze nail holds up the Ring in the middle hall of the east arm. Real relics hang on bronze.";
+		end;
+	}
+	.@k = inarray($@FakeHall, atoi(replacestr(strnpcinfo(2), "av", "")));
+	if (.@k >= 0)
+		questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(95018) == 1 && !(A5Fakes & " + (1 << .@k) + ")";
+	end;
+}
+a5_vault01,124,102,6	duplicate(VaultRelic)	The Spear#av1	4_EP17_TABLET
+a5_vault01,124,70,6	duplicate(VaultRelic)	The Hammer#av2	4_EP17_TABLET
+a5_vault01,124,41,6	duplicate(VaultRelic)	The Cup#av3	4_EP17_TABLET
+a5_vault01,103,124,4	duplicate(VaultRelic)	The Ring#av4	4_EP17_TABLET
+a5_vault01,71,124,4	duplicate(VaultRelic)	The Horn#av5	4_EP17_TABLET
+a5_vault01,39,124,4	duplicate(VaultRelic)	The Cloak#av6	4_EP17_TABLET
+a5_vault01,176,124,4	duplicate(VaultRelic)	The Hammer#av7	4_EP17_TABLET
+a5_vault01,208,124,4	duplicate(VaultRelic)	The Ring#av8	4_EP17_TABLET
+a5_vault01,240,124,4	duplicate(VaultRelic)	The Cup#av9	4_EP17_TABLET
+a5_vault01,124,176,6	duplicate(VaultRelic)	The Cloak#av10	4_EP17_TABLET
+a5_vault01,124,208,6	duplicate(VaultRelic)	The Spear#av11	4_EP17_TABLET
+a5_vault01,124,240,6	duplicate(VaultRelic)	The Horn#av12	4_EP17_TABLET
+
+a5_vault01,134,30,4	script	Notice#av	4_BOARD3,{
+	mes "[Notice]";
+	mes "TWELVE HALLS. SIX RELICS. EACH ONE'S RULE HOLDS FOR EVERYBODY IN ITS HALL.";
+	mes "^777777Under it, in chalk:^000000 That means them too. Lead them where the rule suits you.";
+	close;
+}
+
+//===== The catalogue ========================================
+// F_VaultFeat <relic>: the attached player has done its feat. #VaultFeats has a bit for each, and each pays once per
+// account. After all six, the relic the Cataloguer names for the day ($@VaultToday) pays again, once a day (#VaultDay).
+// The Spear's is five Keyhole Sentries, the Hammer's 20 kills without dropping under a third of their HP, the Cup's a
+// Halberd Reeve within a minute, the Ring's three ninth kills, the Horn's 15 calls and the Cloak's 12 unseen blows, the
+// last four without leaving the hall except the Ring's.
+function	script	F_VaultFeat	{
+	.@relic = getarg(0);
+	.@day = atoi(gettimestr("%Y%m%d", 9));
+	if (!(#VaultFeats & 1 << .@relic)) {
+		#VaultFeats |= 1 << .@relic;
+		.@count = 2;
+		dispbottom "Catalogued: " + $@RelicName$[.@relic] + " (" + callfunc("F_BitCount", #VaultFeats) + " of 6).",
+			0xFFE070;
+		dispbottom $@RelicPage$[.@relic], 0xE0C080;
+		if (#VaultFeats == 63)
+			dispbottom "That's the whole catalogue. The Allfather's own case is open to you, in the middle hall.",
+				0xFFE070;
+	} else if (#VaultFeats == 63 && .@relic == gettime(DT_DAYOFYEAR) % 6 && #VaultDay != .@day) {
+		#VaultDay = .@day;
+		.@count = 1;
+		dispbottom "That's today's entry: " + $@RelicName$[.@relic] + ".", 0xFFE070;
+	} else
+		return;
+	questinfo_refresh;
+	specialeffect2 EF_BLESSING;
+	getmapxy .@map$, .@x, .@y, BL_PC;
+	if (checkweight(60556, .@count))
+		getitem 60556, .@count;	// Skyfall Tempering Stone
+	else
+		makeitem 60556, .@count, .@map$, .@x, .@y, true, getcharid(0);
+	return;
+}
+
+a5_vault01,143,128,4	script	Cataloguer#av	1_F_LIBRARYGIRL,{
+	mes "[Cataloguer]";
+	if (checkquest(95018) == 1 && A5Fakes == 63)
+		callsub S_Judge;
+	mes "I'm writing down everything in the Vault. Twelve halls, six relics. You'd think that would be a short list.";
+	next;
+	.@pick = select("The catalogue:" + (checkquest(95018) == 2 ? "About the copies" : "Twelve halls and six relics?") +
+		":Leave");
+	if (.@pick == 3)
+		close;
+	mes "[Cataloguer]";
+	if (.@pick == 1) {
+		mes "I know what each of them does. I don't know what they're like to use. ^0000FFYou try them, and I'll " +
+			"write it down.^000000 Two Skyfall Tempering Stones for every page.";
+		for (.@i = 0; .@i < 6; .@i++)
+			mes (#VaultFeats & 1 << .@i ? "^008800Done^000000 - " : "^0000FFTo do^000000 - ") + $@RelicName$[.@i] +
+				": " + .Feat$[.@i];
+		if (#VaultFeats == 63) {
+			.@today = gettime(DT_DAYOFYEAR) % 6;
+			mes "Today I'm checking ^0000FF" + $@RelicName$[.@today] + "^000000. " + (#VaultDay ==
+				atoi(gettimestr("%Y%m%d", 9)) ? "You've done that one already." : "Do it again and it's a stone.");
+		}
+		if (!#VaultFeats)
+			close;
+		next;
+		mes "[The Catalogue]";
+		for (.@i = 0; .@i < 6; .@i++)
+			if (#VaultFeats & 1 << .@i)
+				mes "^777777" + $@RelicPage$[.@i] + "^000000";
+		close;
+	}
+	switch (checkquest(95018)) {
+	case -1:
+		mes "Each relic hangs in two halls. There weren't two of each. He had one spear. Everybody knows about the " +
+			"spear.";
+		next;
+		mes "[Cataloguer]";
+		mes "So ^0000FFone of every pair is a copy^000000, and I can't put \"probably\" in a catalogue. Whoever made " +
+			"them kept notes. There are ^0000FFfour plaques^000000. And real relics hang on bronze nails, and copies " +
+			"on iron ones. ^0000FFOn two of the nails^000000, you can still tell which it is.";
+		mes "^777777(" + callfunc("F_PowerLine", 175, 179) + ")^000000";
+		next;
+		if (select("I'll find out which is which:Not now") == 2)
+			close;
+		setquest 95018;
+		A5Fakes = 0;
+		mes "[Cataloguer]";
+		mes "I've marked the six halls on your map. Read what's there, and then we'll sit down and think. That's the " +
+			"best part.";
+		close;
+	case 1:
+		mes "You've read " + callfunc("F_BitCount", A5Fakes) + " of 6. Four plaques, two nails. Look closely at the " +
+			"relics I've marked.";
+		close;
+	}
+	mes "The copies do everything the real ones do. I've thought about that a lot. Nobody ever told them they were " +
+		"copies.";
+	close;
+
+// S_Judge: the player says which hall holds the copy of each relic.
+S_Judge:
+	mes "All six? Then let's see. ^777777She pulls up a chair for you.^000000 I'll go relic by relic. ^0000FFWhich " +
+		"one's the copy?^000000 It's all in your quest log, if you want to look first.";
+	next;
+	if (select("I know which:Let me look first") == 2)
+		close;
+	for (.@i = 0; .@i < 6; .@i++) {
+		mes "[Cataloguer]";
+		mes $@RelicName$[.@i] + ". The copy hangs in...";
+		next;
+		.@said = select(.Hall$[.@i * 2], .Hall$[.@i * 2 + 1]);
+		.@right += .@said == .Copy[.@i];
+	}
+	mes "[Cataloguer]";
+	if (.@right < 6) {
+		mes "^777777She writes it all down, and counts on her fingers, and stops.^000000 No. That can't be it. One " +
+			"of the things you read would have to be wrong, and I don't think whoever wrote them was ever wrong.";
+		close;
+	}
+	mes "^777777She writes it all down, and counts on her fingers, and starts to smile.^000000 It fits. Every word " +
+		"of it fits, and nothing else would.";
+	next;
+	callfunc "F_SideDone", 95018, "#SkyLegacy", 8, 200, "Six Fakes";
+	callfunc "F_ClueNotes", 97014, false;
+	mes "[Cataloguer]";
+	mes "So the real spear hung on one side of his hall and the real cloak on the other. The rest he hid from " +
+		"everybody, himself too, I think. Here. You've earned a line in the catalogue.";
+	callfunc "F_SkySidePay";
+	close;
+
+OnInit:
+	setarray .Feat$, "beat five Keyhole Sentries in its halls.",
+		"beat 20 monsters in one of its halls, and never drop under a third of your HP.",
+		"beat a Halberd Reeve in one of its halls within a minute of hurting it.",
+		"make three ninth kills.", "have it answered 15 times without leaving the hall.",
+		"strike 12 monsters that haven't noticed you, without leaving the hall.";
+	setarray $@RelicPage$, "The Spear. It always hits. He stopped throwing it, near the end. He said it took the point " +
+			"out of aiming.",
+		"The Hammer. Lent to the giants for a winter, to finish a wall. They finished it.",
+		"The Cup. Nobody has ever seen the bottom. He kept it by the door, for guests.",
+		"The Ring. It counts to nine and starts again. He wore it on the hand he didn't use.",
+		"The Horn. Blow it and somebody comes. It doesn't say who.",
+		"The Cloak. He wore it more and more. After a while nobody could say when they'd last seen him.";
+	setarray .Hall$, "the south arm, by the middle hall", "the north arm, in the middle", "the south arm, in the middle",
+		"the east arm, by the middle hall", "the south arm, by the entrance", "the east arm, at the end",
+		"the west arm, by the middle hall", "the east arm, in the middle", "the west arm, in the middle",
+		"the north arm, by the stairs", "the west arm, at the end", "the north arm, by the middle hall";
+	setarray .Copy, 2, 2, 1, 1, 2, 1;	// which of the two
+	setarray $@VaultLoot, 60563, 60564, 60563, 60564, 60563;	// each monster's usual loot, from 31623 on (mob_db.yml)
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(95018) == 1 && A5Fakes == 63";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90404) == 2 && checkquest(95018) == -1 && BaseLevel >= 160";
+	end;
+}
+
+// The Allfather's own case: one of three things, once per account, for the whole catalogue (#VaultCase).
+a5_vault01,149,139,4	script	Allfather's Case#av	4_TREASURE_BOX,{
+	mes "[Allfather's Case]";
+	if (#VaultCase) {
+		mes "^777777It's open. The velvet still has the shape of what you took.^000000";
+		close;
+	}
+	if (#VaultFeats != 63) {
+		mes "^777777Six keyholes, and no keys. There's a word under each one: SPEAR, HAMMER, CUP, RING, HORN, " +
+			"CLOAK.^000000";
+		mes "Pages in the catalogue: " + callfunc("F_BitCount", #VaultFeats) + " of 6.";
+		close;
+	}
+	mes "^777777All six locks are open. There's room in it for three things, and it looks as if he expected you to " +
+		"take one.^000000";
+	next;
+	setarray .@item, 60556, 60024, 19924;	// Skyfall Tempering Stone, Gold Key, Costume Odin Mask
+	setarray .@count, 6, 3, 1;
+	.@pick = select("6 Skyfall Tempering Stones:3 Gold Keys:The Allfather's mask (a costume):Leave it") - 1;
+	if (.@pick == 3)
+		close;
+	mes "[Allfather's Case]";
+	if (!checkweight(.@item[.@pick], .@count[.@pick])) {
+		mes "You don't have room for it. Put something down and come back.";
+		close;
+	}
+	#VaultCase = 1;
+	getitem .@item[.@pick], .@count[.@pick];
+	questinfo_refresh;
+	mes "^777777The lid stays up. Nobody comes to ask what you're doing.^000000";
+	close;
+
+OnInit:
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "#VaultFeats == 63 && !#VaultCase";
+	end;
+}
+
+//===== Under Whose Rules ====================================
+// The fourth part of An Empty Chair (95014): beat the Armsbearer after he has taken at least two relics (A5Arms), and
+// bring the Rune-Reader his order book.
+a5_vault01,139,130,4	script	Rune-Reader#av	4_M_SAGE_A,{
+	mes "[Rune-Reader]";
+	if (checkquest(95013) != 2) {
+		mes "Don't touch anything. No, that's silly. Everything in here touches you.";
+		close;
+	}
+	switch (checkquest(95014)) {
+	case -1:
+		mes "There you are. It's quiet in this hall. It's the only one without a rule, and it has him in it instead.";
+		next;
+		mes "[Rune-Reader]";
+		mes "^0000FFThe Armsbearer.^000000 He kept the Allfather's weapons. He still does. He's got a book of orders " +
+			"on his belt, and I'd give my good eye to read it, and he says he'll hand it over to somebody who beats " +
+			"him ^0000FFunder his master's rules^000000.";
+		mes "He takes a relic from each hall whose shutter's up, one after another. The levers are by the four " +
+			"doors. ^0000FFLeave at least two of them open^000000, or he won't call it a fight.";
+		mes "^777777(" + callfunc("F_PowerLine", 175, 179) + ")^000000";
+		next;
+		if (select("I'll get you the book:Not now") == 2)
+			close;
+		setquest 95014;
+		A5Arms = 0;
+		mes "[Rune-Reader]";
+		mes "Pick rules you can live under. He's had longer to practice.";
+		close;
+	case 1:
+		if (!A5Arms) {
+			mes "Two relics at least, or he keeps the book. He won't start it. He'll stand there with his sword on " +
+				"the floor till you do.";
+			close;
+		}
+		break;
+	default:
+		mes "I've been through it twice now. Up to a point it's all \"mend that\" and \"feed those\" and \"tell them " +
+			"I'm proud\". Then the handwriting changes, and it's all \"take\".";
+		mes "^0000FFThe stairs are at the end of the north arm.^000000 There's a voice up there. You'll have heard " +
+			"it by now, I think, if you've been listening.";
+		close;
+	}
+	mes "Is that it? Give it here. ^777777He opens it at the back, and turns pages, and turns more pages.^000000";
+	next;
+	mes "[Rune-Reader]";
+	mes "Three hundred pages. I know his hand, I've read it on every wall in Rimeholt. And ^0000FFthe last forty " +
+		"aren't his^000000. It's very good. It's nearly perfect. But the Allfather crossed his runes from the left, and whoever wrote these didn't.";
+	mes "Somebody up there has been writing orders for a dead man. Or a gone one.";
+	next;
+	if (!callfunc("F_ChairReward", "Rune-Reader"))
+		close;
+	completequest 95014;
+	mes "[Rune-Reader]";
+	mes "The last order in the book has no name on it, only \"whoever comes next\". I'm fairly sure that's you. " +
+		"^0000FFThe stairs are at the end of the north arm.^000000";
+	close;
+
+OnInit:
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(95014) == 1 && A5Arms";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(95013) == 2 && checkquest(95014) == -1";
+	end;
+}
+
+//===== The Armsbearer =======================================
+// He keeps the relics and fights with them. At 75, 50 and 25% of his HP, once a stage has lasted .StageFor seconds
+// (UMOB_HPMARK), he takes one from an inner hall whose shutter is up ($@Shutters has a bit for each one that's down: 1
+// south, 2 west, 4 east, 8 north), and its rule holds in the middle hall too for the rest of the fight ($@ArmsRules).
+// With none left to take he hits .Bare percent harder each time. He sweeps everything around him every .Cycle seconds,
+// shown ahead, and under the Cloak he fades and comes back beside somebody (S_Fade). He doesn't start a fight, and after
+// .IdleFor seconds without one he's rested and the shutters are up again.
+-	script	Armsbearer	-1,{
+OnInit:
+	.Map$ = "a5_vault01";
+	.Mob = 31628;
+	.X = 139;
+	.Y = 145;
+	setarray .Mark, 75, 50, 25, 0;
+	setarray .Take$, "\"Then nothing misses.\" The Armsbearer takes the Spear.",
+		"\"Then we count.\" The Armsbearer takes the Ring.", "\"Then it ends quickly.\" The Armsbearer takes the Hammer.",
+		"\"Then you won't see me.\" The Armsbearer takes the Cloak.";
+	.StageFor = 15;
+	.Bare = 30;
+	.Cycle = 10;
+	.SweepHurt = 30;
+	.IdleFor = 60;
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	callsub S_Fight;
+	end;
+
+S_Fight:
+	.@last = .Boss;
+	.Boss = callfunc("F_Boss", .Map$, .Mob, .@last);
+	if (.Boss)
+		getunitdata .Boss, .@mob;
+	if (.@mob[UMOB_HP] <= 0)
+		.Boss = 0;
+	if (.Boss != .@last) {
+		callsub S_Rested;
+	}
+	if (!.Boss)
+		return;
+	.@now = gettimetick(2);
+	.@aid = .@mob[UMOB_TARGETID];
+	if (.@aid)
+		.Prey = .@aid;
+	if (.Hidden) {
+		callsub S_Fade, .@now - .Hidden;
+		return;
+	}
+	if (callfunc("F_VaultHall", .@mob[UMOB_X], .@mob[UMOB_Y])) {
+		unittalk .Boss, "The Armsbearer : My post is in the middle.";
+		unitslide .Boss, .X, .Y;
+	}
+	if (!.@aid && !.Sweeping) {	// drawing his blade back loses him his target
+		if (.At && ++.Idle >= .IdleFor) {
+			setunitdata .Boss, UMOB_HP, .@mob[UMOB_MAXHP];
+			unitslide .Boss, .X, .Y;
+			callsub S_Rested;
+		}
+		return;
+	}
+	.Idle = 0;
+	if (!.At) {
+		.At = .StageAt = .@now;
+		callsub S_Ready;
+		mapannounce .Map$, "The Armsbearer lifts his sword off the floor. \"Under whose rules?\"", bc_map, 0xE0C080;
+	}
+	if (.@now >= .StageAt + .StageFor && .@mob[UMOB_HP] <= callsub(S_Mark, .@mob[UMOB_MAXHP])) {
+		if (.Stage == 3) {
+			setunitdata .Boss, UMOB_HPMARK, 0;
+			return;
+		}
+		.Stage++;
+		.StageAt = .@now;
+		setunitdata .Boss, UMOB_HPMARK, callsub(S_Mark, .@mob[UMOB_MAXHP]);
+		callsub S_Take;
+	}
+	.@beat = ++.Beat % (2 * .Cycle);
+	if (.@beat % .Cycle == 3) {
+		.Sweeping = true;
+		unitstopattack .Boss;
+		unitstopwalk .Boss, USW_FORCE_STOP;
+		setunitdata .Boss, UMOB_MODE, 0;
+		.SweepX = .@mob[UMOB_X];
+		.SweepY = .@mob[UMOB_Y];
+		movenpc "#avarms", .SweepX, .SweepY;
+		specialeffect EF_LOCKON, AREA, "#avarms";
+		unittalk .Boss, "The Armsbearer : *draws the blade all the way back*";
+	} else if (.@beat % .Cycle == 5) {
+		specialeffect EF_CARTREVOLUTION, AREA, "#avarms";
+		callfunc "F_Burst", .Map$, .SweepX, .SweepY, 3, .SweepHurt, "The blade comes all the way around. Get out of " +
+			"reach when he draws it back!";
+		.Sweeping = false;
+		callsub S_Ready;
+		if (.Prey && unitexists(.Prey))
+			unitattack .Boss, .Prey;
+	} else if (.@beat == 8 && $@ArmsRules & 32) {
+		.Hidden = .@now;
+		unittalk .Boss, "The Armsbearer : *pulls the Cloak around him*";
+		callfunc "F_BossHide", .Boss, .Map$, .X, .Y;
+	}
+	return;
+
+// S_Fade <seconds>: under the Cloak: gone for 3 seconds, then beside one of the players in the hall with his sword up,
+// taking double damage, and 2 seconds later (.Risen on) it comes down. The timer can skip a second, so none is counted on.
+S_Fade:
+	if (!.Risen) {
+		if (getarg(0) < 3)
+			return;
+		.Risen = gettimetick(2);
+		.SweepX = .X;
+		.SweepY = .Y;
+		.Prey = callfunc("F_Living", .Map$, .X, .Y - 6, 19);
+		if (.Prey)
+			getmapxy .@map$, .SweepX, .SweepY, BL_PC, .Prey;
+		callfunc "F_BossShow", .Boss, .Map$, .SweepX, .SweepY;
+		setunitdata .Boss, UMOB_MODE, 0;
+		setunitdata .Boss, UMOB_DAMAGETAKEN, 200;
+		movenpc "#avarms", .SweepX, .SweepY;
+		specialeffect EF_LOCKON, AREA, "#avarms";
+		unittalk .Boss, "The Armsbearer : Behind you.";
+	} else if (gettimetick(2) >= .Risen + 2) {
+		.Hidden = .Risen = 0;
+		specialeffect EF_BASH, AREA, "#avarms";
+		callfunc "F_Burst", .Map$, .SweepX, .SweepY, 2, .SweepHurt * 2, "He was there the whole time. When he comes " +
+			"back, step away, and hit him while his sword's up!";
+		setunitdata .Boss, UMOB_DAMAGETAKEN, 100;
+		callsub S_Ready;
+		if (.Prey && unitexists(.Prey))
+			unitattack .Boss, .Prey;
+	}
+	return;
+
+// S_Mark <max HP>: the HP that this stage's hits stop at.
+S_Mark:
+	return max(1, getarg(0) / 100 * .Mark[.Stage]);
+
+// S_Ready: he fights as he does.
+S_Ready:
+	setunitdata .Boss, UMOB_MODE, getmonsterinfo(.Mob, MOB_MODE);
+	return;
+
+// S_Take: he takes a relic, or hits harder.
+S_Take:
+	for (.@i = 0; .@i < 4; .@i++)
+		if (!(($@Shutters | .Took) & 1 << .@i))
+			.@left[getarraysize(.@left)] = .@i + 1;
+	.@n = getarraysize(.@left);
+	if (!.@n) {
+		.Bared++;
+		setunitdata .Boss, UMOB_ATKMIN, .AtkMin * (100 + .Bare * .Bared) / 100;
+		setunitdata .Boss, UMOB_ATKMAX, .AtkMax * (100 + .Bare * .Bared) / 100;
+		mapannounce .Map$, "\"Then no rules at all.\" There's nothing left for the Armsbearer to take, and he hits " +
+			.Bare + "% harder.", bc_map, 0xE0C080;
+		return;
+	}
+	.@k = .@left[rand(.@n)] - 1;
+	.Took |= 1 << .@k;
+	$@ArmsTaken++;
+	.@relic = $@HallRelic[1 + 3 * .@k];
+	$@ArmsRules |= 1 << .@relic;
+	mapannounce .Map$, .Take$[.@k] + " " + $@RelicRule$[.@relic], bc_map, 0xE0C080;
+	return;
+
+// S_Rested: the fight is over, or a new one is still to come: he waits for somebody to start it, and the shutters go up.
+S_Rested:
+	.At = .Idle = .Beat = .Stage = .Took = .Bared = .Hidden = .Risen = .Sweeping = .Prey = $@ArmsRules = 0;
+	if ($@Shutters)
+		donpcevent "VaultLever::OnUp";
+	if (!.Boss)
+		return;
+	$@ArmsTaken = 0;
+	getunitdata .Boss, .@mob;
+	if (!.AtkMin) {
+		.AtkMin = .@mob[UMOB_ATKMIN];
+		.AtkMax = .@mob[UMOB_ATKMAX];
+	}
+	setunitdata .Boss, UMOB_ATKMIN, .AtkMin;
+	setunitdata .Boss, UMOB_ATKMAX, .AtkMax;
+	setunitdata .Boss, UMOB_DAMAGETAKEN, 100;
+	setunitdata .Boss, UMOB_HPMARK, callsub(S_Mark, .@mob[UMOB_MAXHP]);
+	setunitdata .Boss, UMOB_MODE, getmonsterinfo(.Mob, MOB_MODE) & ~MD_AGGRESSIVE;
+	return;
+}
+a5_vault01,1,1,0	script	#avarms	HIDDEN_NPC,{
+	end;
+}
+
+// F_ArmsDown: the Armsbearer is beaten. Everybody in the middle hall on the quest has his book if he'd taken two relics.
+function	script	F_ArmsDown	{
+	.@me = getcharid(3);
+	.@n = getareaunits(BL_PC, "a5_vault01", 120, 119, 159, 159, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		attachrid .@aids[.@i];
+		if (checkquest(95014) != 1 || A5Arms)
+			continue;
+		if ($@ArmsTaken < 2) {
+			dispbottom "The Armsbearer keeps his book. \"That was a fight. It wasn't his.\" (He has to take at least " +
+				"two relics.)", 0xE0C080;
+			continue;
+		}
+		A5Arms = 1;
+		questinfo_refresh;
+		dispbottom "\"Under his rules, then.\" The Armsbearer hands you his order book.", 0xFFE070;
+	}
+	attachrid .@me;
+	return;
+}
+
+// The levers beside the four doors, by the shutters' bits: each shows or hides its hall's shutter, two barricades in the
+// doorway. They keep the Armsbearer from the relic. Players can climb over.
+-	script	VaultLever	-1,{
+	.@k = atoi(replacestr(strnpcinfo(2), "al", ""));
+	.@down = $@Shutters & 1 << .@k;
+	mes "[Lever]";
+	mes "It works the shutter of the hall " + .Side$[.@k] + ", where ^0000FF" + $@RelicName$[$@HallRelic[1 + 3 * .@k]] +
+		"^000000 hangs. The shutter is " + (.@down ? "down." : "up.");
+	mes "^777777With it down, the Armsbearer can't take the relic. They all go up again after his fight.^000000";
+	next;
+	if (select(.@down ? "Raise it" : "Lower it", "Leave it") == 2)
+		close;
+	if ($@Shutters & 1 << .@k)
+		$@Shutters &= ~(1 << .@k);
+	else
+		$@Shutters |= 1 << .@k;
+	callsub S_Show, .@k;
+	specialeffect2 EF_BASH;
+	close;
+
+OnUp:
+	$@Shutters = 0;
+	for (.@i = 0; .@i < 4; .@i++)
+		callsub S_Show, .@i;
+	end;
+
+S_Show:
+	for (.@j = 0; .@j < 2; .@j++) {
+		.@name$ = "Shutter#ah" + (getarg(0) * 2 + .@j);
+		if ($@Shutters & 1 << getarg(0))
+			hideoffnpc .@name$;
+		else
+			hideonnpc .@name$;
+	}
+	return;
+
+OnInit:
+	if (strnpcinfo(2) != "")
+		end;
+	setarray .Side$, "to the south", "to the west", "to the east", "to the north";
+	donpcevent strnpcinfo(3) + "::OnUp";
+	end;
+}
+a5_vault01,134,126,4	duplicate(VaultLever)	Lever#al0	4_MACHINE_DEVICE
+a5_vault01,126,145,4	duplicate(VaultLever)	Lever#al1	4_MACHINE_DEVICE
+a5_vault01,154,134,4	duplicate(VaultLever)	Lever#al2	4_MACHINE_DEVICE
+a5_vault01,145,154,4	duplicate(VaultLever)	Lever#al3	4_MACHINE_DEVICE
+-	script	VaultShutter	-1,{
+	end;
+}
+a5_vault01,138,119,4	duplicate(VaultShutter)	Shutter#ah0	1905
+a5_vault01,141,119,4	duplicate(VaultShutter)	Shutter#ah1	1905
+a5_vault01,120,138,6	duplicate(VaultShutter)	Shutter#ah2	1905
+a5_vault01,120,141,6	duplicate(VaultShutter)	Shutter#ah3	1905
+a5_vault01,160,138,2	duplicate(VaultShutter)	Shutter#ah4	1905
+a5_vault01,160,141,2	duplicate(VaultShutter)	Shutter#ah5	1905
+a5_vault01,138,160,4	duplicate(VaultShutter)	Shutter#ah6	1905
+a5_vault01,141,160,4	duplicate(VaultShutter)	Shutter#ah7	1905

@@ -656,9 +656,11 @@ test("power_ShouldTakeInvestedBuildsOverSixSecondsOnlyInKnownCases_WhenGivenEach
       if (seconds > WINDOW.invested.maxSeconds) slow.push(`${map} ${job}`);
     }
   }
-  // The benchmarks wear no uniques, and each of these maps has a monster that resists what the class deals.
+  // The benchmarks wear no uniques. On these maps a monster resists what the class deals, or lives through a Cloud Kill,
+  // which a Sorcerer casts every 5.4 seconds.
   assert.deepEqual(slow, ["a1_ember03 Sorcerer", "a2_sealed Sorcerer", "a3_tide01 Sorcerer", "a3_tide01 Arch_Bishop",
-    "a4_soul01 Sorcerer", "a4_soul02 Sorcerer", "a4_soul02 Wanderer"]);
+    "a4_soul01 Sorcerer", "a4_soul02 Sorcerer", "a4_soul02 Wanderer", "a5_coil Sorcerer", "a5_vault01 Sorcerer",
+    "a5_vault02 Sorcerer", "a5_vault02 Arch_Bishop"]);
 });
 
 test("secondsToDie_ShouldStayAboveFifteenOrBarelyDrop_WhenFieldMonstersHaveGuidedAttack", () => {
@@ -1051,9 +1053,9 @@ test("marksIncome_ShouldBeASteadyStreamThatMakesPurchasesAChoice_WhenGivenTheSav
   const rows = marksIncome(game, readJson("./benchmarks.json"));
   assert.equal(rows.length, BANDS.length);
   for (const { band, perHour, chase, wantsOverIncome } of rows) {
-    // A 20-Mark Battle Manual takes about an hour. Soulfall pays the most, with the most cards to find
-    // of the third-class bands.
-    assert.ok(perHour >= 15 && perHour <= 23, `${band}: ${perHour} Marks an hour`);
+    // A 20-Mark Battle Manual takes about an hour, give or take a fifth. Skyfall is at the top, with the most cards to
+    // find of the third-class bands: a band past it needs lower pay, not a higher limit.
+    assert.ok(perHour >= 15 && perHour <= 24, `${band}: ${perHour} Marks an hour`);
     // About 40 hours, but less in the first acts, which have the lowest prices.
     assert.ok(chase.hours <= 40 * 1.1, `${band}: ${chase.hours} hours to its dearest unique`);
     assert.ok(wantsOverIncome >= 2, `${band}: ${wantsOverIncome} times its income`);

@@ -94,7 +94,8 @@ OnInit:
 		31032, 31033, 31052, 31053, 31054, 31055, 31081, 31082, 31083, 31084, 31085, 31086, 31087, 31088, 31089,
 		31090, 31091, 31113, 31114, 31130, 31142, 31152, 31172, 31183, 31200, 31220, 31241, 31064, 31065,
 		31395, 31396, 31397, 31398, 31430, 31438, 31440, 31444, 31462, 31468, 31477, 31485, 31499, 31502, 31503,
-		31517, 31520, 31525, 31540, 31543, 31548, 31572, 31578, 31584, 31590, 31596, 31609, 31616;
+		31517, 31520, 31525, 31540, 31543, 31548, 31572, 31578, 31584, 31590, 31596, 31609, 31616,
+		31622, 31628, 31634;
 	setarray .TrophyWhere$, "in Wolfrun Hills", "in the Moonlit Hollows F1", "in the Moonlit Hollows F4",
 		"in the Embalmer's Crypt", "in the Burrow F2", "in the Mirage Oasis", "in the Sun King's Sanctum",
 		"in the Rootdeep F2", "in the Deep Jungle", "in Smugglers' Cove", "in the Tyrant's Throne",
@@ -117,7 +118,8 @@ OnInit:
 		"in Emberfall Hollow", "in Forgefall Crater", "on Glassrain Flats", "in the Glasstorm Wastes",
 		"in the Sealed Tomb", "in the Rotmire Mangrove", "on the Stormtide Coast", "in the Coral Sanctum",
 		"on the Wakeful Heath", "in the Burdened Fields", "on the Listening Shore",
-		"in the Pale Crypt F1", "in the Pale Crypt F2", "on Windscar Adrift", "on Cloudbreak Coil";
+		"in the Pale Crypt F1", "in the Pale Crypt F2", "on Windscar Adrift", "on Cloudbreak Coil",
+		"in Rimeholt Asunder", "in the Allfather's Vault F1", "in the Allfather's Vault F2";
 	bindatcmd "hall", strnpcinfo(3) + "::OnHallCommand";
 	bindatcmd "sethall", strnpcinfo(3) + "::OnSetHall", 99, 99;
 	// Last, since a boss missing from .Trophy would make inarray -1, which ends the script.
@@ -903,6 +905,9 @@ guild_hall,269,92,4	duplicate(HallTrophy)	The Black Broker#ht66	3757
 guild_hall,264,92,4	duplicate(HallTrophy)	The False Chooser#ht67	21315
 guild_hall,259,92,4	duplicate(HallTrophy)	The Unmoored#ht68	22177
 guild_hall,254,92,4	duplicate(HallTrophy)	Hollowhorn#ht69	2018
+guild_hall,259,96,4	duplicate(HallTrophy)	The Coldest Guest#ht70	21982
+guild_hall,259,88,4	duplicate(HallTrophy)	The Armsbearer#ht71	3659
+guild_hall,259,84,4	duplicate(HallTrophy)	The Seat-Taker#ht72	21979
 
 // The Ventures' bosses, along the hall's south wall below the east room
 guild_hall,268,76,0	duplicate(HallTrophy)	Poring King#ht46	1090
