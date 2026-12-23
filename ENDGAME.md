@@ -392,11 +392,13 @@ without being expensive.
   Cloudbreak Ridge, Rimeholt and Allfather's Temple, and the rifts' Glast Heim Churchyard, Payon Cave, Clock Tower,
   Pyramid, Sunken Ship and Geffen Dungeon, each with its area's or floor's monsters and its boss (an MVP where the floor
   has one). Monsters are raised to level 98 + 4 per tier with HIT and FLEE raised in proportion, and HP and attack that
-  follow the power curve. The eight modifiers are Swarming, Hardened, Savage, Hasty, Evasive, Armored, Accurate and
-  Timed: an Elite modifier would need the engine, which rolls elites only for a map's own spawns, so Accurate (more HIT)
-  took its place. Timed works with any objective, and its record waits for the portal's records. World drops are 1 in
-  1,000 for ordinary monsters, 1 in 40 for elites, 1 in 10 for bosses and 1 in 4 for MVPs. The Map Star drop bonus
-  doesn't reach the runs yet.
+  follow the power curve. The map's boss has between 300,000 and 1.2 million HP at level 99, raised to the tier
+  (F_WayBoss): the maps' own bosses go from 40,000 HP to an MVP's 1.2 million at level 68, which made a Tier 2 Osiris's
+  3 million. Before modifiers, the band's guardian has at least as much HP as any boss under it. The eight modifiers are
+  Swarming, Hardened, Savage, Hasty, Evasive, Armored, Accurate and Timed: an Elite modifier would need the engine,
+  which rolls elites only for a map's own spawns, so Accurate (more HIT) took its place. Timed works with any objective,
+  and its record waits for the portal's records. World drops are 1 in 1,000 for ordinary monsters, 1 in 40 for elites, 1
+  in 10 for bosses and 1 in 4 for MVPs. The Map Star drop bonus doesn't reach the runs yet.
 - **Built (phase 2): the Hell band, tiers 6 to 10.** Opened by killing the Dread guardian (F_WayMax), at level 98 + 4
   per tier as below. One monster in ten is an elite with three modifiers: a custom UMOB_ELITE setter runs the engine's
   own elite roll on a script spawn. A third of the run's kinds of monster, picked when it starts, resist one of Fire,
@@ -411,8 +413,8 @@ without being expensive.
   of four MVP skills, which any elite near a player casts at the ground (F_WayCast), so a champion pack is an elite with
   an MVP's skill and the pack it came in. Its ordinary monsters get 2.5 times the curve's HP and 1.9 times its ATK,
   since third-class gear outgrows a curve drawn from the acts: the middle class kills one in about 1.4 seconds fresh and
-  1.1 invested at Tier 11, and 1.7 and 1.2 at Tier 15. Bosses stay on the curve. Ancient uniques aren't built, so the
-  band pays in Tempering Stones and the maps' own uniques instead. Its guardian is in section 8.
+  1.1 invested at Tier 11, and 1.7 and 1.2 at Tier 15. Its bosses get the HP but not the ATK. Ancient uniques aren't
+  built, so the band pays in Tempering Stones and the maps' own uniques instead. Its guardian is in section 8.
 - **Built (phase 1): Waystone crafting.** The Star Atlas works a Waystone from the bag, since no one can wear one and
   the Artisan works only worn gear. Awakening Shards (two for each tier), a Growth Shard and an Ascension Shard add
   the first, second, and third or fourth modifier; Turmoil rerolls the modifiers and Radiant their values. A catalyst

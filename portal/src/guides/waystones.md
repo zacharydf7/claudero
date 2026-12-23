@@ -40,7 +40,7 @@ objectives:
 - **Hold the ward** against waves of monsters.
 - **Bring back five star shards** scattered across the map.
 - **Light the beacons** in the right order.
-- **Kill the map's boss.**
+- **Kill the map's boss.** Its HP follows the tier. Before modifiers, it never has more than the band's guardian.
 - **Fill the rift:** kill monsters until it's full, then kill the guardian that comes through.
 
 The Waykeeper inside can send you back to the Guild Hall, or give up the run for everyone in it. A run given up has no

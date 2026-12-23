@@ -749,6 +749,8 @@ function	script	F_DeepBoss	{
 		'Boss = $@mobid[0];
 		if ('WayTier)
 			callfunc "F_WayScale", 1;
+		if ('Way && !'Guard)
+			callfunc "F_WayBoss";
 		getunitdata 'Boss, .@b;
 		.@hp = .@b[UMOB_MAXHP] * 'BossMult / 10;
 		setunitdata 'Boss, UMOB_MAXHP, .@hp;

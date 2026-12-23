@@ -7,7 +7,8 @@ What this server is aiming for, so changes can be checked against it. Revise it 
 A private server for a few friends, built for solo and small-party play rather than a populated world. The War of
 Emperium is off: its castles and schedule don't load (npc/pre-re/scripts_main.conf), though guilds themselves work.
 
-- Every class should be able to play solo from the early game through the endgame, MVPs included.
+- Every class should be able to play solo from the early game through the endgame, MVPs included. Official MVPs take
+  full damage here, not the tenth that renewal gives them (db/import/mob_db.yml).
 - Parties can earn a bonus (more experience or better drops per extra member), but the solo rate is the baseline:
   playing alone should never feel like a penalty.
 - In a party, a kill's drops (official and custom) are rolled once, for the killer, as in official play (#206; it was

@@ -87,10 +87,14 @@ OnInit:
 	setarray $@WayInfernoExp[11], 9000000, 12000000, 16000000, 22000000, 30000000;
 	setarray $@WayInfernoStones[11], 3, 4, 5, 6, 7;
 	// Third-class gear outgrows the power curve, which comes from the acts' monsters, so an Inferno run's monsters get
-	// this percent of its HP and ATK (F_WayScale). Bosses stay on it, since theirs start far higher, and so does MATK,
-	// since elites cast MVP skills with theirs.
+	// this percent of its HP and ATK (F_WayScale). A map's boss gets the HP but not the ATK, since its own starts far
+	// higher, and MATK stays on the curve, since elites cast MVP skills with theirs.
 	$@WayInfernoHp = 250;
 	$@WayInfernoAtk = 190;
+	// The least and most HP a map's boss has at level 99, raised along the power curve to the run's (F_WayBoss). The
+	// most is the Dread guardian's, and what an Inferno run adds to it makes the Inferno guardian's.
+	$@WayBossLow = 300000;
+	$@WayBossHigh = 1200000;
 	end;
 }
 
@@ -393,6 +397,21 @@ function	script	F_WayScale	{
 			setunitdata .@gid, UMOB_ADELAY, .@u[UMOB_ADELAY] * 100 / (100 + 'WaySpeed);
 		}
 	}
+	return;
+}
+
+// F_WayBoss: keeps the HP of a map's boss ('Boss), just raised by F_WayScale, between $@WayBossLow and $@WayBossHigh.
+// The maps' own bosses go from 40,000 HP to an MVP's 1.2 million at level 68, so some would fall before they could
+// call for help, and others would outlast the band's guardian.
+function	script	F_WayBoss	{
+	getunitdata 'Boss, .@b;
+	.@raise = $@PowerCurve['WayLevel] * (100 + 'WayHp);
+	.@hp = cap_value(.@b[UMOB_MAXHP], $@WayBossLow * .@raise / $@PowerCurve[99] / 100,
+		$@WayBossHigh * .@raise / $@PowerCurve[99] / 100);
+	if ('WayTier > 10)
+		.@hp = .@hp * $@WayInfernoHp / 100;
+	setunitdata 'Boss, UMOB_MAXHP, .@hp;
+	setunitdata 'Boss, UMOB_HP, .@hp;
 	return;
 }
 

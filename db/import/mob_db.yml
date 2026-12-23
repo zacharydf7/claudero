@@ -28559,6 +28559,7 @@ Body:
   # An official MVP whose MVP EXP rAthena doesn't know, so it wouldn't count as one. Half its base EXP, as the Scaraba
   # Queen's is.
   - Id: 3741  # Spider Chariot, in the Tidefall's rift
+    DamageTaken: 100  # as the other official MVPs, at the end
     MvpExp: 1575447
   # The last boss of each Memory Instance: the instance's unique, which its relics also buy (npc/custom/relics.txt,
   # #193). Bangungot Hospital's is the Pillar of Spirit (npc/re/instances/BangungotHospital.txt).
@@ -28613,3 +28614,131 @@ Body:
   - Id: 22300
     AegisName: EP21_NPC_SERPENT
     Name: Serpent
+  # Renewal has its official MVPs take a tenth of all damage, for its parties and its later gear. Here one player should
+  # be able to kill each of them (DESIGN.md), as they can our own MVPs, so they take all of it.
+  - Id: 1038  # Osiris
+    DamageTaken: 100
+  - Id: 1039  # Baphomet
+    DamageTaken: 100
+  - Id: 1046  # Doppelganger
+    DamageTaken: 100
+  - Id: 1059  # Mistress
+    DamageTaken: 100
+  - Id: 1086  # Golden Thief Bug
+    DamageTaken: 100
+  - Id: 1087  # Orc Hero
+    DamageTaken: 100
+  - Id: 1112  # Drake
+    DamageTaken: 100
+  - Id: 1115  # Eddga
+    DamageTaken: 100
+  - Id: 1147  # Maya
+    DamageTaken: 100
+  - Id: 1150  # Moonlight Flower
+    DamageTaken: 100
+  - Id: 1157  # Pharaoh
+    DamageTaken: 100
+  - Id: 1159  # Phreeoni
+    DamageTaken: 100
+  - Id: 1190  # Orc Lord
+    DamageTaken: 100
+  - Id: 1251  # Stormy Knight
+    DamageTaken: 100
+  - Id: 1252  # Hatii
+    DamageTaken: 100
+  - Id: 1272  # Dark Lord
+    DamageTaken: 100
+  - Id: 1312  # Turtle General
+    DamageTaken: 100
+  - Id: 1373  # Lord of the Dead
+    DamageTaken: 100
+  - Id: 1389  # Dracula
+    DamageTaken: 100
+  - Id: 1418  # Evil Snake Lord
+    DamageTaken: 100
+  - Id: 1492  # Samurai Specter
+    DamageTaken: 100
+  - Id: 1511  # Amon Ra
+    DamageTaken: 100
+  - Id: 1583  # Tao Gunka
+    DamageTaken: 100
+  - Id: 1623  # RSX-0806
+    DamageTaken: 100
+  - Id: 1630  # White Lady
+    DamageTaken: 100
+  - Id: 1685  # Vesper
+    DamageTaken: 100
+  - Id: 1688  # Lady Tanee
+    DamageTaken: 100
+  - Id: 1708  # Thanatos Phantom
+    DamageTaken: 100
+  - Id: 1719  # Detardeurus
+    DamageTaken: 100
+  - Id: 1734  # Kiel D-01
+    DamageTaken: 100
+  - Id: 1751  # Valkyrie Randgris
+    DamageTaken: 100
+  - Id: 1768  # Gloom Under Night
+    DamageTaken: 100
+  - Id: 1779  # Ktullanux
+    DamageTaken: 100
+  - Id: 1785  # Atroce
+    DamageTaken: 100
+  - Id: 1832  # Ifrit
+    DamageTaken: 100
+  - Id: 1871  # Falling Bishop
+    DamageTaken: 100
+  - Id: 1874  # Beelzebub
+    DamageTaken: 100
+  - Id: 1885  # Gopinich
+    DamageTaken: 100
+  - Id: 1917  # Wounded Morocc
+    DamageTaken: 100
+  - Id: 2068  # Boitata
+    DamageTaken: 100
+  - Id: 2087  # Scaraba Queen
+    DamageTaken: 100
+  - Id: 2156  # Leak
+    DamageTaken: 100
+  - Id: 2165  # Gold Queen Scaraba
+    DamageTaken: 100
+  - Id: 2202  # Kraken
+    DamageTaken: 100
+  - Id: 2249  # Angry Student Pyuriel
+    DamageTaken: 100
+  - Id: 2251  # Gioia
+    DamageTaken: 100
+  - Id: 2253  # General Daehyun
+    DamageTaken: 100
+  - Id: 2255  # Dark Guardian Kades
+    DamageTaken: 100
+  - Id: 2362  # Amon Ra (Nightmare)
+    DamageTaken: 100
+  - Id: 3074  # Time Holder
+    DamageTaken: 100
+  - Id: 3633  # Venomous Chimera
+    DamageTaken: 100
+  - Id: 20381  # R48-85-Bestia
+    DamageTaken: 100
+  - Id: 20419  # Rigid Muspellskoll
+    DamageTaken: 100
+  - Id: 20421  # Corrupted Spider Queen
+    DamageTaken: 100
+  - Id: 20422  # Corrupted Dark Lord
+    DamageTaken: 100
+  - Id: 20601  # Jewel Ungoliant
+    DamageTaken: 100
+  - Id: 20648  # Boss Meow
+    DamageTaken: 100
+  - Id: 20928  # The One
+    DamageTaken: 100
+  - Id: 20934  # R001-Bestia
+    DamageTaken: 100
+  - Id: 20943  # Death Witch
+    DamageTaken: 100
+  - Id: 21301  # Burning Fang
+    DamageTaken: 100
+  - Id: 21316  # Schulang
+    DamageTaken: 100
+  - Id: 21317  # Twisted God Freyja
+    DamageTaken: 100

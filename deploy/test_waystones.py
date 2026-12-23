@@ -169,6 +169,20 @@ class WaystoneTiersTest(unittest.TestCase):
             values = re.search(r'setarray \$@%s\[1\], ([\d,\s]+);' % name, power)[1].split(',')
             self.assertGreaterEqual(len(values), level, name)
 
+    def test_guardians_should_outlast_every_map_boss_of_their_band_when_called(self):
+        instances = (ROOT / 'npc/custom/instances.txt').read_text(encoding='utf-8')
+        self.assertRegex(instances, r"callfunc \"F_WayScale\", 1;\n\t\tif \('Way && !'Guard\)\n\t\t\tcallfunc \"F_WayBoss\";")
+        stones = (ROOT / 'npc/custom/waystones.txt').read_text(encoding='utf-8')
+        most = int(re.search(r'\$@WayBossHigh = (\d+);', stones)[1])
+        inferno = int(re.search(r'\$@WayInfernoHp = (\d+);', stones)[1])
+        guardians = re.search(r'setarray \$@WayGuardian\[1\], ([\d, ]+);', stones)[1].split(', ')
+        mobs = (ROOT / 'db/import/mob_db.yml').read_text(encoding='utf-8')
+        for band, mob in enumerate(guardians, 1):
+            with self.subTest(guardian=mob):
+                level, hp = re.search(r'- Id: %s\n.*?Level: (\d+)\n\s+Hp: (\d+)' % mob, mobs, re.S).groups()
+                self.assertEqual(int(level), 99)  # the level F_WayBoss raises $@WayBossHigh from
+                self.assertGreaterEqual(int(hp), most * (inferno if band == 3 else 100) // 100)
+
     def test_afflictions_should_leave_healing_and_script_damage_working_when_called(self):
         stones = (ROOT / 'npc/custom/waystones.txt').read_text(encoding='utf-8')
         # It blocks every heal and percentheal, the runs' own hazards (F_Burst) included, not just natural recovery.
