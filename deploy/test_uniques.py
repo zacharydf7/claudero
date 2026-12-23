@@ -253,6 +253,14 @@ class EffectTests(unittest.TestCase):
 
         self.assertEqual(sorted(plain), sorted(self.EXCEPTIONS))
 
+    def test_kill_effects_should_leave_the_killed_monsters_data_alone_when_they_look_at_others(self):
+        # Every unique's kill effect runs in one event, and the later ones read what it learned of the kill (.@unit).
+        script = uniques.UNIQUES_NPC.read_text(encoding='utf-8')
+        event = script[script.index('\nOnNPCKillEvent:'):]
+        event = event[:event.index('\n\tend;')]
+
+        self.assertEqual(event.count('.@unit;'), 1)
+
 
 class ThirdClassUniqueTests(unittest.TestCase):
     # Each third class's group in TARGETS, with the job its gear names (item_db has no third classes of its own).

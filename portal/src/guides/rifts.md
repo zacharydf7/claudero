@@ -85,7 +85,10 @@ opens its own:
   whose deep-sea monsters are level 145 to 155, from base level 140 once you've beaten her too.
 - **Lanternhold (Act 4):** the Horror Toy Factory, whose monsters are level 140 to 160, from base level 140; and the Isle of
   Bios, whose monsters are level 158 and 159, from base level 160. Both open once you've beaten the Valkyrie Queen.
-- **Skyreach (Act 5):** Endless Tower, from base level 50.
+- **Skyreach (Act 5):** Endless Tower, from base level 50; the Sky Fortress, whose monsters are level 165 to 170, from
+  base level 160; and the Temple of the Demon God, whose monsters are level 132 to 175, from base level 170. The last
+  two open once you've beaten the Valkyrie Queen, and their long scenes on the way are skipped once your account has
+  cleared them.
 
 They only open for a party, so if you're on your own, the NPC offers to make you a party of one. The party leader
 opens the instance, and the rest of the party steps in through the same NPC. No classic quests are needed first.
@@ -96,6 +99,9 @@ relics. Trade them for a unique found nowhere else, among other rewards (see the
 
 Apart from the relics and uniques, the monsters and drops are the classic ones, with two changes because you can go in
 as often as you like. Only the last boss gives a boss's extra loot, and the MVPs and mini-bosses on the way up the
-Endless Tower have a fifth of their usual drop chances. The extra loot falls off from 6 levels past the last boss's level
-(see the [Loot guide](/guide/loot)). The first time any of your characters is there when an instance is cleared, your
-account gets 1,000 Legacy XP (see the [Legacy guide](/guide/legacy)).
+Endless Tower have a fifth of their usual drop chances. The Sky Fortress and the Temple of the Demon God are also
+adjusted so one player can clear them, and the HP of the fortress's last boss and of every boss in the temple grows with
+the party. The fortress's monsters are a higher level than the classic ones, and its treasure boxes hold card albums a
+fifth as often. The extra loot falls off from 6 levels past the last boss's level (see the [Loot guide](/guide/loot)).
+The first time any of your characters is there when an instance is cleared, your account gets 1,000 Legacy XP (see the
+[Legacy guide](/guide/legacy)).

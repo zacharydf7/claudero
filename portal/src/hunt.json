@@ -46828,6 +46828,52 @@
    ]
   },
   {
+   "id": 61610,
+   "name": "Stormcoal Sabatons",
+   "kind": "unique",
+   "tier": 6,
+   "monsters": [
+    {
+     "name": "Stefan.J.E.Wolf",
+     "level": 170,
+     "chance": 2.0,
+     "boss": true,
+     "places": [
+      {
+       "map": "1@sthd",
+       "name": "the Sky Fortress",
+       "act": null,
+       "power": null
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61611,
+   "name": "Mantle of the Unnamed",
+   "kind": "unique",
+   "tier": 6,
+   "monsters": [
+    {
+     "name": "Despair God Morroc",
+     "level": 175,
+     "chance": 2.0,
+     "boss": true,
+     "places": [
+      {
+       "map": "1@eom",
+       "name": "the Temple of the Demon God",
+       "act": null,
+       "power": null
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
    "id": 62001,
    "name": "Wanderer's Hat",
    "kind": "set",

@@ -229,3 +229,5 @@ There are five side quests, all from level 160:
 - **Rich spots:** each map's monsters drop one trade's materials: Brewing on Windscar Adrift, Cooking on Cloudbreak
   Coil, Elements in Rimeholt Asunder, Forging on the Vault's first floor and Runes on its second.
 - **The Camp Cook** in Skyreach makes a [stew and a tart](/guide/camp) from their drops.
+- **The Wyrm Hunter** in Skyreach opens the Sky Fortress and the Temple of the Demon God, two
+  [Memory Instances](/guide/rifts) with uniques of their own.

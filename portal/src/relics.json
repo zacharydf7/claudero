@@ -482,5 +482,67 @@
    }
   ],
   "hats": []
+ },
+ {
+  "instance": "Sky Fortress",
+  "guide": "Wyrm Hunter in Skyreach",
+  "boss": 3473,
+  "bossLevel": 170,
+  "run": "Mem10",
+  "pays": [
+   6960,
+   3
+  ],
+  "chest": 5,
+  "relics": [
+   {
+    "id": 6960,
+    "dust": 3,
+    "perClear": 5.6
+   }
+  ],
+  "rewards": [
+   {
+    "id": 61610,
+    "price": [
+     [
+      6960,
+      335
+     ]
+    ]
+   }
+  ],
+  "hats": []
+ },
+ {
+  "instance": "Temple of the Demon God",
+  "guide": "Wyrm Hunter in Skyreach",
+  "boss": 3097,
+  "bossLevel": 175,
+  "run": "Mem11",
+  "pays": [
+   25212,
+   3
+  ],
+  "chest": 5,
+  "relics": [
+   {
+    "id": 25212,
+    "dust": 5,
+    "perClear": 3
+   }
+  ],
+  "rewards": [
+   {
+    "id": 61611,
+    "price": [
+     [
+      25212,
+      180
+     ]
+    ]
+   }
+  ],
+  "hats": []
  }
 ]

@@ -49,7 +49,7 @@ The act instances (instances.txt) and Waystones (waystones.txt) already provide 
   through UMOB_KILLEVENT.
 - **Around the runs:** the power score and recommended power per area, the hunt planner (portal and @hunt), Map Stars,
   the Bestiary, Legacy, Paragon, the mercenaries and the Guild Hall.
-- **Memory Instances:** eight official instances, opened from the camps' instance guides (section 4).
+- **Memory Instances:** twelve official instances, opened from the camps' instance guides (section 4).
 
 What was missing has since been built (section 17): runs with more than one stage, scripted scenes, escorts, choices
 that change the run, and a way to find all of it. Allies (Rescue) are still to come.
@@ -74,8 +74,8 @@ Venture. One who wants to grind a tier or a map picks a Waystone.
 
 ## 4. Official instances: what to borrow (questions 1 and 3)
 
-Ventures borrow ideas, not scripts: the official instances assume party compositions we don't have. Eight of them are also
-open as they are, as Memory Instances (below). The client already has every official instance map, renewal ones
+Ventures borrow ideas, not scripts: the official instances assume party compositions we don't have. Twelve of them are
+also open as they are, as Memory Instances (below). The client already has every official instance map, renewal ones
 included, and the server's map cache has them too, so any of them can be copied for a Venture at no client cost.
 
 | Official instance | The idea worth keeping | Fits our server? |
@@ -101,7 +101,7 @@ included, and the server's map cache has them too, so any of them can be copied 
 What translates best: story in short scenes, stages that change what you do, bosses that summon or split, things to
 destroy or defend, and choices. What doesn't: mechanics that need four specific classes, and long walking puzzles.
 
-**Memory Instances (#173).** Ten official instances are open as they are, from the camps' instance guides
+**Memory Instances (#173).** Twelve official instances are open as they are, from the camps' instance guides
 (npc/custom/memory_instances.txt). Each has a lowest base level and the party size it was built for:
 
 - **Hunter's Rest:** Bangungot Hospital (level 100, party of 3)
@@ -110,7 +110,8 @@ destroy or defend, and choices. What doesn't: mechanics that need four specific 
   has fallen, Buwaya Cave (130, 4) and the Malangdo Culvert's hard service (140, 4), the Tidefall's (#205)
 - **Lanternhold:** once the Valkyrie Queen has fallen, the Horror Toy Factory (140, 4) and the Isle of Bios (160, 4),
   Soulfall's (#205)
-- **Skyreach:** the Endless Tower (50, 4)
+- **Skyreach:** the Endless Tower (50, 4) and, once the Valkyrie Queen has fallen, the Sky Fortress (160, 4) and the
+  Temple of the Demon God (170, 4), Skyfall's (#236)
 
 They need a party, even a party of one, but skip the official prerequisite quests. They keep the official monsters,
 drops and time limits (except in the Horror Toy Factory, where Kimi and her phantom meet halfway when they share HP, only
@@ -121,14 +122,29 @@ chances. An account's first clear of each pays 1,000 Legacy XP, like an MVP's fi
 pays the 7 Ancient Grudge its official quest gives, though not that quest's 500,000 EXP. They aren't Ventures: they have
 no tiers, party scaling, stars or Adventure Board entry.
 
+The two in Skyreach are changed more (#236), as their official numbers are for a party of geared fourth classes. The
+changes are marked Custom in npc/re/instances/SkyFortress.txt and TempleOfDemonGod.txt:
+
+- **Bosses.** Each takes the middle third class 1 to 3 minutes alone. The fortress keeps its official 20 million HP. The
+  temple's four go from 56 to 120 million down to 13 to 22, and what they do at certain HP goes by share, not amount.
+  The fortress's last boss and every boss of the temple, its apostles included, get half as much HP again for each
+  player after the first (F_MemBossHp).
+- **What a player alone couldn't beat.** The temple's bosses heal 3% at most every 20 seconds, Morroc of the Sabbath may
+  die up to 10 seconds before Morroc of the Genesis, and the Demigod is Neutral, since on Holy one class took 15 times
+  as long as another. The fortress's bombs take 40 to 60% of a player's HP instead of all of it, and its last fight has
+  at most 8 soldiers.
+- **Runs back to back.** The long scenes on the way play only until the account's first clear, the fortress's gold boxes
+  hold a fifth of the official card albums, and each of its side rooms costs a relic, the Sky Fortress Key.
+
 **Relics (#193).** Bangungot Hospital was the pilot for PROGRESSION.md's relic exchanges, and phase 6 gave the other
-five theirs: 3 relics for every clear (12 in the Endless Tower, less what its brazier skips), 5 more in the last boss's
-locked chest (20), and a unique the boss drops 2% of the time and the relics always buy. A hospital run ends when
-Bangungot's Pillar of Spirit breaks, not when he falls: a pillar left standing brings him back, and after his first fall
-he leaves nothing. The pillar takes 20 hits for each player inside, up to the official 250, which few classes land alone
-in its 30 seconds. Each clear pays everyone inside 3 Ancient Grudge, his locked chest holds 5 more and a targeted cache
-for a Fortune charge, and the pillar drops the hospital's unique, the Night Nurse's Lamp, 2% of the time. The guides
-trade relics (npc/custom/relics.txt, F_WebRelicBuy), and so does the portal's Relics page:
+five theirs, as every one added since has its own: 3 relics for every clear (12 in the Endless Tower, less what its
+brazier skips), 5 more in the last boss's locked chest (20), and a unique the boss drops 2% of the time and the relics
+always buy. A hospital run ends when Bangungot's Pillar of Spirit breaks, not when he falls: a pillar left standing
+brings him back, and after his first fall he leaves nothing. The pillar takes 20 hits for each player inside, up to the
+official 250, which few classes land alone in its 30 seconds. Each clear pays everyone inside 3 Ancient Grudge, his
+locked chest holds 5 more and a targeted cache for a Fortune charge, and the pillar drops the hospital's unique, the
+Night Nurse's Lamp, 2% of the time. The guides trade relics (npc/custom/relics.txt, F_WebRelicBuy), and so does the
+portal's Relics page:
 
 | Reward | Price | Clears alone, near the boss's level |
 | --- | --- | --- |
@@ -142,6 +158,8 @@ trade relics (npc/custom/relics.txt, F_WebRelicBuy), and so does the portal's Re
 | Wrathtide Treads (Malangdo Culvert) | 215 Sea God's Wrath | 60 |
 | Packer's Smock (Horror Toy Factory) | 180 Kimi's Button | 60 |
 | Hood of the Last Hour (Isle of Bios) | 240 Token Of Hero | 60 |
+| Stormcoal Sabatons (Sky Fortress) | 335 Sky Fortress Key | 60 |
+| Mantle of the Unnamed (Temple of the Demon God) | 180 Condensed Magic Blood | 60 |
 | Night Nurse's Lamp | 300 Ancient Grudge | 52 |
 | Bayani Bangungot Boots of Nightmare | 60 Ancient Grudge, 2 Piece of Bangungot's Spirit, the plain boots | 11 |
 | Bangungot Agimat Tattoo | 60 Ancient Grudge, 3 Bangungot Doll | 11 |
@@ -169,7 +187,7 @@ and Speed of Light's ASPD and FLEE are cut too, by eye.
 - **Monsters.** Every official sprite is in the client. Official monsters work as they are, and a Venture's are clones
   with our stats. The Biolab's job-sprite monsters (Seyren, Eremes, Howard and the rest) give class-looking opponents
   without new sprites.
-- **Scripts.** The official instance scripts (npc/instances and npc/re/instances) are loaded, but only the eight Memory
+- **Scripts.** The official instance scripts (npc/instances and npc/re/instances) are loaded, but only the twelve Memory
   Instances have a way in. All are worth reading for how each mechanic was done: spawn timing, NPC movement, phase
   triggers.
 - **Effects.** Every client effect (specialeffect, misceffect and skill animations cast by a hidden unit) is

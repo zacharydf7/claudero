@@ -83,6 +83,16 @@ class RelicTests(unittest.TestCase):
                 self.assertGreater(min(relic['dust'] for relic in run['relics']), 0)
                 self.assertIn(run['pays'][0], {relic['id'] for relic in run['relics']})
 
+    def test_uniques_should_fit_every_third_class_when_bought_with_relics(self):
+        # Wrathtide Treads and the Hood of the Last Hour leave out Super Novices, as their bases do.
+        items = {item['Id']: item for item in yaml.safe_load((ROOT / 'db/import/item_db.yml').read_text(
+            encoding='utf-8'))['Body']}
+        for run in self.DATA:
+            jobs = items[run['rewards'][0]['id']].get('Jobs', {'All': True})
+            with self.subTest(run['instance']):
+                self.assertTrue(jobs.get('All'))
+                self.assertLessEqual({job for job, fits in jobs.items() if not fits}, {'Novice', 'SuperNovice'})
+
     def test_prices_should_take_only_the_instances_own_relics_when_given_each_reward(self):
         for run in self.DATA:
             with self.subTest(run['instance']):
@@ -132,7 +142,7 @@ class RelicTests(unittest.TestCase):
         for path in ('instances/OrcsMemory', 'instances/EndlessTower', 'instances/SealedShrine',
                      'instances/NydhoggsNest', 're/instances/BangungotHospital', 're/instances/OldGlastHeim',
                      're/instances/BuwayaCave', 're/instances/MalangdoCulvert', 're/instances/HorrorToyFactory',
-                     're/instances/IsleOfBios'):
+                     're/instances/IsleOfBios', 're/instances/SkyFortress', 're/instances/TempleOfDemonGod'):
             text = (ROOT / f'npc/{path}.txt').read_text(encoding='utf-8')
             exits.update(re.findall(r'\b(?:instance_warpall|warp)\s*\(?\s*"([a-z]\w*)"|\twarp2?\t[^\t\n]*\t\d+,\d+,([a-z]\w*),', text))
         exits = {a or b for a, b in exits}
@@ -239,6 +249,41 @@ class RelicTests(unittest.TestCase):
         self.assertRegex(script, r"if \(!'Token\[getcharid\(0\)\]\) \{\n\t+'Token\[getcharid\(0\)\] = 1;\n"
                                  r'\t+getitem 6684,1;')
         self.assertEqual(script.count('getitem 6684'), 1)
+
+    def test_last_bosses_should_run_the_kill_hooks_when_they_spawn_in_skyfalls_instances(self):
+        for path, name, spawn in (('SkyFortress', 'Sky Fortress', r'"Stefan\.J\.E\.Wolf",(\d+),1, [^\n]*Last_Boss"'),
+                                  ('TempleOfDemonGod', 'Temple of the Demon God',
+                                   r'"F_EomBoss", (\d+), "Despair God Morroc"')):
+            with self.subTest(name):
+                script = (ROOT / f'npc/re/instances/{path}.txt').read_text(encoding='utf-8')
+                spawned = re.search(spawn, script)
+
+                self.assertEqual(spawned[1], tables()['MemBoss'][tables()['MemLabel$'].index(name)])
+                self.assertIn('UMOB_KILLEVENT, 1;', script[spawned.end():spawned.end() + 400])
+
+    def test_temple_should_heal_its_bosses_3_percent_every_20_seconds_when_a_script_heals_them(self):
+        script = (ROOT / 'npc/re/instances/TempleOfDemonGod.txt').read_text(encoding='utf-8')
+        heal = script[script.index('function\tscript\tF_EomHeal'):]
+        heal = heal[:heal.index('\n}')]
+
+        # Officially each heal gives back more than a player alone takes off, so only F_EomHeal may raise a boss's HP.
+        self.assertIn("'boss_heal = gettimetick(2) + 20;", heal)
+        self.assertIn('.@data[UMOB_MAXHP] / 100 * 3;', heal)
+        self.assertEqual(script.count('"AL_HEAL"'), 1)
+        self.assertLessEqual(set(re.findall(r"setunitdata 'boss_id, UMOB_HP, ([^;]+);", script)), {"'boss_hp", '2000000'})
+        self.assertLessEqual(set(re.findall(r"'boss_hp = ([^;]+);", script.replace(heal, ''))),
+                             {'0', '.@hp', '.@data[UMOB_HP]', 'getarg(5)', "callfunc(\"F_MemBossHp\", 'boss_id, 'map_eom$)"})
+
+    def test_fortress_should_leave_a_player_alone_a_chance_when_the_last_boss_falls_below_a_quarter(self):
+        script = (ROOT / 'npc/re/instances/SkyFortress.txt').read_text(encoding='utf-8')
+        bombs = script[script.index('script\t#pantheon_damage1'):]
+        bombs = bombs[:bombs.index('\n}')]
+
+        self.assertNotIn('unitkill', bombs)
+        self.assertIn('percentheal -rand(40, 60), 0;', bombs)
+        # Every soldier of the last fight but its first eight comes through the cap.
+        fight = script[script.index('L_Fight:'):]
+        self.assertEqual(re.findall(r'34(?:76|85),([^,]+),', fight), ['8', '.@n', '.@n', '.@n'])
 
     def test_gates_should_each_be_a_real_quest_when_an_instance_waits_for_one(self):
         quests = {entry['Id'] for entry in yaml.safe_load((ROOT / 'db/import/quest_db.yml').read_text(

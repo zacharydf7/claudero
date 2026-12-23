@@ -871,7 +871,8 @@ to the next, so a new player always knows where to go and never has to look up a
   fourth re-forging step (db/gear_steps.yml), the last with a badge of its own in the client. Lanternhold's cook makes
   a soup against Undead and Demon monsters and pretzels that give HP and SP for each kill from their drops, and Act 4's
   Hatter the Valkyrie Feather Band. Its instance guide opens the Horror Toy Factory and the Isle of Bios as Memory
-  Instances (INSTANCES.md), whose relics buy the Packer's Smock and the Hood of the Last Hour.
+  Instances (INSTANCES.md), whose relics buy the Packer's Smock and the Hood of the Last Hour. Skyreach's opens
+  Skyfall's, the Sky Fortress and the Temple of the Demon God, for the Stormcoal Sabatons and the Mantle of the Unnamed.
 - Skyfall (#236) is Act 5's second part, for third classes at levels 160 to 185. Skyreach has broken loose, and Windscar
   Adrift (levels 160 to 164) and Cloudbreak Coil (165 to 169) are its first two maps, Aldebaran's Guild Dungeon without
   its bridges and the coil of an endless tower's quest map, both hanging in open sky. A portal on Windscar Heights leads

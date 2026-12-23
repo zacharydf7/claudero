@@ -3,6 +3,7 @@
 //===== Description: =========================================
 //= [Official Conversion]
 //= Sky Fortress Invasion Instance
+//= The changes marked Custom fit it to one player, as a Memory Instance (npc/custom/memory_instances.txt, #236).
 //===== Changelogs: ==========================================
 //= 1.0 First version. [Capuche]
 //============================================================
@@ -672,6 +673,11 @@ OnTimer7000:
 OnTouch:
 	disablenpc instance_npcname("#sthd_event_1");
 	.@stefan$ = instance_npcname("Stefan.J.E.Wolf#sthd_01");
+	// Custom: whoever has cleared the fortress before goes straight to the fight, here and at the scenes below.
+	if (callfunc("F_MemSeen", "Sky Fortress Invasion")) {
+		donpcevent instance_npcname("#sthd_event_1_boss") + "::OnStefanHp";
+		end;
+	}
 	setpcblock PCBLOCK_NPC, true;
 	unittalk getcharid(3), "" + strcharinfo(0) + " : Is this what caused the invasion into Prontera? Inside the Sky Fortress?";
 	sleep2 2000;
@@ -704,7 +710,7 @@ OnStefanHp:
 	end;
 OnTimer2000:
 	getunitdata 'boss_id, .@data;
-	if (.@data[UMOB_HP] >= 19000000)
+	if (.@data[UMOB_HP] > .@data[UMOB_MAXHP] / 100 * 95)	// Custom: a share of his HP, not an amount, as below
 		end;
 	// fall through
 OnMobDead:
@@ -811,6 +817,8 @@ OnMobDead:
 	end;
 OnTouch:
 	disablenpc instance_npcname("#Stefan_Action1");
+	if (callfunc("F_MemSeen", "Sky Fortress Invasion"))
+		goto L_Open;
 	setpcblock PCBLOCK_NPC, true;
 	sleep2 1000;
 	cutin "stephan_j_e_w.bmp",2;
@@ -827,7 +835,7 @@ OnTouch:
 	specialeffect2 EF_LOCKON;
 	specialeffect EF_BAKU,AREA, instance_npcname("Stefan.J.E.Wolf#sthd_02");
 	cutin "",255;
-
+L_Open:
 	disablenpc instance_npcname("Stefan.J.E.Wolf#sthd_02");
 	for ( .@i = 1; .@i <= 6; .@i++ ) {
 		enablenpc instance_npcname("Deactivated Warp#sthd_mov_" + .@i);
@@ -1134,28 +1142,29 @@ OnTouch:
 		end;
 	disablenpc();
 	mes "- In that treasure box, -";
-	.@r = rand(100);
-	if (.@r < 32) {
+	// Custom: the card albums come a fifth as often as officially, since runs have no wait.
+	.@r = rand(500);
+	if (.@r < 172) {
 		.@item_id = 985;	// Oridecon
 		specialeffect EF_ENHANCE;
 	}
-	else if (.@r < 64) {
+	else if (.@r < 344) {
 		.@item_id = 984;	// Elunium
 		specialeffect EF_ENHANCE;
 	}
-	else if (.@r < 84) {
+	else if (.@r < 444) {
 		.@item_id = 608;	// Seed_Of_Yggdrasil
 		specialeffect EF_ENHANCE;
 	}
-	else if (.@r < 94) {
+	else if (.@r < 494) {
 		.@item_id = 607;	// Yggdrasilberry
 		specialeffect EF_ENHANCE;
 	}
-	else if (.@r < 99) {
+	else if (.@r < 499) {
 		.@item_id = 616;	// Old_Card_Album
 		specialeffect EF_ENHANCE;
 	}
-	else if (.@r  == 99) {
+	else {
 		.@item_id = 12246;	// Magic_Card_Album
 		specialeffect EF_GUMGANG2;
 		specialeffect EF_VOLCANO;
@@ -1230,7 +1239,7 @@ OnEvent:
 	initnpctimer;
 	end;
 OnTimer2000:
-	if (mobcount('sthd_map$, instance_npcname("Immortal Cursed Knight#") + "::OnKnightB") < 1) {
+	if (mobcount('sthc_map$, instance_npcname("Immortal Cursed Knight#") + "::OnKnightB") < 1) {
 		stopnpctimer;
 		'cursed_knight = 0;
 		mapannounce 'sthc_map$, "Stefan Jack Earnest Wolf: Fell down... Immortal Cursed Knight... Sad... Will kill... The intruder...", bc_map,0xEBFF;
@@ -1302,7 +1311,7 @@ OnEvent:
 	initnpctimer;
 	end;
 OnTimer2000:
-	if (mobcount('sthd_map$, instance_npcname("Immortal Wind Ghost#01") + "::OnWindDead") < 1) {
+	if (mobcount('sthc_map$, instance_npcname("Immortal Wind Ghost#01") + "::OnWindDead") < 1) {
 		stopnpctimer;
 		'wind_ghost = 0;
 		mapannounce 'sthc_map$, "Stefan Jack Earnest Wolf: Experiment... Became stronger... Immortal Wind Ghost...is dead...Death to all...", bc_map,0xEBFF;
@@ -1482,6 +1491,8 @@ OnTouch:
 	end;
 OnTouch:
 	disablenpc instance_npcname("#Stefan_Action2");
+	if (callfunc("F_MemSeen", "Sky Fortress Invasion"))
+		goto L_Open;
 	setpcblock PCBLOCK_NPC, true;
 	sleep2 1000;
 	cutin "stephan_j_e_w.bmp",2;
@@ -1500,6 +1511,7 @@ OnTouch:
 	mapannounce 'sthb_map$, "Stefan Jack Earnest Wolf: Holy fortress...Intruders...How wicked...Stop them...", bc_map,0xEBFF;
 	cutin "",255;
 	specialeffect2 EF_LOCKON;
+L_Open:
 	disablenpc instance_npcname("Stefan.J.E.Wolf#sthd_03");
 	enablenpc instance_npcname("#Stefan for display3");
 	enablenpc instance_npcname("Stefan.J.E.Wolf#sthd_04");
@@ -1517,6 +1529,8 @@ OnTouch:
 OnTouch:
 	.@stephan$ = instance_npcname("Stefan.J.E.Wolf#sthd_04");
 	disablenpc instance_npcname("#Stefan for display3");
+	if (callfunc("F_MemSeen", "Sky Fortress Invasion"))
+		goto L_Fight;
 	setpcblock PCBLOCK_NPC, true;
 	unittalk getcharid(3), "" + strcharinfo(0) + " : So this is finally the last...I suppose he must be the cause of Prontera Invasion, isn't he?";
 	sleep2 2000;
@@ -1539,15 +1553,18 @@ OnTouch:
 	specialeffect EF_LOCKON;
 	sleep2 2000;
 	setpcblock PCBLOCK_NPC, false;
-	disablenpc .@stephan$;
+L_Fight:
+	disablenpc instance_npcname("Stefan.J.E.Wolf#sthd_04");
 	donpcevent instance_npcname("#Last_Boss") + "::OnStart";
-	areamonster 'sthd_map$,84,76,124,116,"Zombie Soldier of Bijou",3476,10, instance_npcname("#Stefan for display3") + "::OnMobDead";	// AS_ZOMBIE
+	areamonster 'sthd_map$,84,76,124,116,"Zombie Soldier of Bijou",3476,8, instance_npcname("#Stefan for display3") + "::OnMobDead";	// AS_ZOMBIE
 	initnpctimer;
 	end;
 OnTimer30000:
 	stopnpctimer;
 	mapannounce 'sthd_map$, "Stefan Jack Earnest Wolf: Cursed soldiers...Come...Bring it on...", bc_map,0xEBFF;
-	monster 'sthd_map$,0,0,"Cursed Soldier of Bijou",3485,5, instance_npcname("#Stefan for display3") + "::OnMobDead";	// AS_D_CURSED_SOLDIER
+	.@n = callfunc("F_FortRoom", 5);
+	if (.@n)
+		monster 'sthd_map$,0,0,"Cursed Soldier of Bijou",3485,.@n, instance_npcname("#Stefan for display3") + "::OnMobDead";	// AS_D_CURSED_SOLDIER
 	end;
 OnStop:
 	killmonster 'sthd_map$, instance_npcname("#Stefan for display3") + "::OnMobDead";
@@ -1557,11 +1574,23 @@ OnMobDead:
 	end;
 }
 
+// F_FortRoom <n>: Custom: how many of <n> more soldiers may join the last fight, which never has more than 8 at once.
+function	script	F_FortRoom	{
+	setarray .@npc$, "#Stefan for display3", "#Last_Boss2_Monster", "#Last_Boss_Monster";
+	.@room = 8;
+	for (.@i = 0; .@i < 3; .@i++)
+		.@room -= mobcount('sthd_map$, instance_npcname(.@npc$[.@i]) + "::OnMobDead");
+	return max(0, min(getarg(0) + 0, .@room));
+}
+
 1@sthd,96,127,0	script	#Last_Boss	HIDDEN_WARP_NPC,{
 	end;
 OnStart:
 	monster 'sthd_map$,103,115,"Stefan.J.E.Wolf",3473,1, instance_npcname("#Last_Boss") + "::OnBossDead";		// AS_RAGGED_GOLEM
 	'boss_id = $@mobid[0];
+	// Custom: the kill hooks count him (memory_instances.txt), and his HP grows with the party.
+	setunitdata 'boss_id, UMOB_KILLEVENT, 1;
+	callfunc "F_MemBossHp", 'boss_id, 'sthd_map$;
 	initnpctimer;
 	end;
 OnBossDead:
@@ -1580,18 +1609,18 @@ OnTimer1000:
 		end;
 	}
 	getunitdata 'boss_id, .@data;
-	.@hp = .@data[UMOB_HP];
+	.@hp = .@data[UMOB_HP] / (.@data[UMOB_MAXHP] / 100);	// Custom: in percent
 
-	if (.@hp > 6000000 && .@hp < 14000000) {
+	if (.@hp > 30 && .@hp < 70) {
 		if ('pantheon_event[0] == 0) {
 			'pantheon_event[0] = 1;
 			donpcevent instance_npcname("#Last_Boss2_Monster") + "::OnStart";
 			mapannounce 'sthd_map$, "Stefan Jack Earnest Wolf: Strong...Adventurer... ~Growls~ My... soliders... Get out...", bc_map,0xEBFF;
 		}
 	}
-	else if (.@hp > 5000000 && .@hp < 6000001)
+	else if (.@hp > 25 && .@hp <= 30)
 		mapannounce 'sthd_map$, "Stefan Jack Earnest Wolf: I'll destroy you...I'll be smashing you...Come, the Cursed Soldiers...Ground-shaking...", bc_map,0xEBFF;
-	else if (.@hp < 5000001) {
+	else if (.@hp <= 25) {
 		if ('pantheon_event[1] == 0) {
 			'pantheon_event[1] = 1;
 			donpcevent instance_npcname("#Last_Boss2_Monster") + "::OnReset";
@@ -1893,7 +1922,7 @@ OnLastWord:
 	end;
 }
 
-// hp > 6000000 && hp < 14000000
+// From 70% to 30% of his HP
 1@sthd,99,128,0	script	#Last_Boss2_Monster	HIDDEN_WARP_NPC,{
 	end;
 OnStart:
@@ -1901,8 +1930,9 @@ OnTimer10000:
 	initnpctimer;
 	end;
 OnTimer1000:
-	if (mobcount( 'sthd_map$, instance_npcname("#Last_Boss2_Monster") + "::OnMobDead" ) < 8)
-		areamonster 'sthd_map$,89,81,119,111,"Zombie Soldier of Bijou",3476,3, instance_npcname("#Last_Boss2_Monster") + "::OnMobDead";	// AS_ZOMBIE
+	.@n = callfunc("F_FortRoom", 3);
+	if (.@n)
+		areamonster 'sthd_map$,89,81,119,111,"Zombie Soldier of Bijou",3476,.@n, instance_npcname("#Last_Boss2_Monster") + "::OnMobDead";	// AS_ZOMBIE
 	end;
 OnReset:
 	killmonster 'sthd_map$, instance_npcname("#Last_Boss2_Monster") + "::OnMobDead";
@@ -1912,7 +1942,7 @@ OnMobDead:
 	end;
 }
 
-// hp < 5000001
+// At 25% of his HP
 1@sthd,99,127,0	script	#Last_Boss_Monster	HIDDEN_WARP_NPC,{
 	end;
 OnStart:
@@ -1928,8 +1958,9 @@ OnTimer8000:
 OnTimer16000:
 OnTimer24000:
 OnTimer32000:
-	// no count check
-	areamonster 'sthd_map$,84,76,124,116,"Cursed Soldier of Bijou",3485,2, instance_npcname("#Last_Boss_Monster") + "::OnMobDead";	// AS_D_CURSED_SOLDIER
+	.@n = callfunc("F_FortRoom", 2);
+	if (.@n)
+		areamonster 'sthd_map$,84,76,124,116,"Cursed Soldier of Bijou",3485,.@n, instance_npcname("#Last_Boss_Monster") + "::OnMobDead";	// AS_D_CURSED_SOLDIER
 	end;
 OnTimer33000:
 	stopnpctimer;
@@ -1938,11 +1969,14 @@ OnMobDead:
 	end;
 }
 
-// Kill the player
+// Custom: 40 to 60% of the player's max HP at most every 2 seconds, never the last of it. Officially these kill.
 1@sthd,94,119,0	script	#pantheon_damage1	HIDDEN_WARP_NPC,6,5,{
 	end;
 OnTouch:
-	unitkill getcharid(3);
+	if (gettimetick(2) < @FortBomb)
+		end;
+	@FortBomb = gettimetick(2) + 2;
+	percentheal -rand(40, 60), 0;
 	end;
 OnEvent:
 	specialeffect EF_GUMGANG4;

@@ -873,6 +873,33 @@ OnNPCKillEvent:
 			uniquecastpos "RA_CLUSTERBOMB", max(1, getskilllv("RA_CLUSTERBOMB")), .@x, .@y;
 		}
 	}
+	// Stormcoal Sabatons
+	if (isequipped(61610)) {
+		if (++@stormkills >= 15) {
+			@stormkills = 0;
+			@stormsteps = 8 + 4 * callfunc("F_UniqueStep", 61610);
+			deltimer "Uniques::OnStormcoal";
+			addtimer 100, "Uniques::OnStormcoal";
+		}
+	}
+	// Mantle of the Unnamed
+	if (isequipped(61611)) {
+		.@n = callfunc("F_UniqueFoes", .@x, .@y, 7, 50, 1, .@gid, killedgid);
+		.@best = 99;
+		for (.@i = 0; .@i < .@n; .@i++) {
+			getunitdata .@gid[.@i], .@foe;
+			.@d = distance(.@x, .@y, .@foe[UMOB_X], .@foe[UMOB_Y]);
+			if (.@d < .@best) {
+				.@best = .@d;
+				.@near = .@gid[.@i];
+			}
+		}
+		if (.@n) {
+			getunitdata .@near, .@foe;
+			.@hp = .@foe[UMOB_HP] - .@foe[UMOB_MAXHP] / 100 * (25 + 10 * callfunc("F_UniqueStep", 61611));
+			setunitdata .@near, UMOB_HP, max(1, .@hp);
+		}
+	}
 	// Tinderbox Pouch
 	if (isequipped(61193)) {
 		if (rand(100) < 25)
@@ -1336,6 +1363,19 @@ OnComet:
 	getmapxy(.@map$, .@x, .@y);
 	if (!isdead() && isequipped(61606) && .@map$ == @cometmap$)
 		uniquecastpos "WL_COMET", 2 + 3 * callfunc("F_UniqueStep", 61606), @cometx, @comety;
+	end;
+
+// Stormcoal Sabatons: once a second, fire and lightning in turn where the wearer stands.
+OnStormcoal:
+	if (!isequipped(61610) || isdead())
+		end;
+	getmapxy(.@map$, .@x, .@y);
+	if (@stormsteps & 1)
+		uniquecastpos "MG_THUNDERSTORM", 10, .@x, .@y;
+	else
+		uniquecastpos "AM_DEMONSTRATION", 5, .@x, .@y;
+	if (--@stormsteps)
+		addtimer 1000, "Uniques::OnStormcoal";
 	end;
 
 // Apothecary's Bandolier: drinks the biggest healing potion in the bag.

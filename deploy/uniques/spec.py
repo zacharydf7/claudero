@@ -4515,7 +4515,8 @@ OnPillar:
     # The other Memory Instances' uniques (npc/custom/relics.txt), each on its instance's own trick: Orc's Memory's
     # crowds, the Endless Tower's climb, the Sealed Shrine's seals, Nidhogg's shadow, Old Glast Heim's turned-back
     # time, Buwaya Cave's crocodile, who drags its prey under, the Malangdo Culvert's angry sea god, the Horror Toy
-    # Factory's presents and the Isle of Bios's laughing reaper (#205).
+    # Factory's presents and the Isle of Bios's laughing reaper (#205). The Sky Fortress's and the Temple of the Demon
+    # God's are with the Tier 6 ones (#236).
     Unique(61543, 'Warband Drape', 2501, 50, [], 'Cut from a banner that never once stood alone.', [
         ('For each monster within 5 cells, up to 8: ATK and MATK +2%, and damage taken from monsters -1%',
          'bonus bAtkRate,2*@horde; bonus bMatkRate,2*@horde; bonus2 bSubRace,RC_All,@horde;'),
@@ -5010,6 +5011,50 @@ showscript .@name$[.@i], getcharid(3), SELF;''', exclusive=True),
 .@n = callfunc("F_UniqueFoes", .@x, .@y, 3, 5, 0, .@gid);
 for (.@i = 0; .@i < .@n; .@i++)
 	sc_start SC_STUN, .@ms, 0, 10000, SCSTART_NORATEDEF | SCSTART_NOTICKDEF, .@gid[.@i];''', exclusive=True),
+    # The Sky Fortress's golem walks in fire and lightning, and the god of the Temple took everything he had from others
+    # (npc/custom/relics.txt).
+    Unique(61610, 'Stormcoal Sabatons', 2401, 170, [], 'Four sets of footprints, all his, all still smoking.', [
+        ('All stats +11, ATK +11%, MATK +11%', 'bonus bAllStats,11; bonus bAtkRate,11; bonus bMatkRate,11;'),
+        ('Every 15 kills, you walk in fire and lightning for 8 seconds: Bomb Lv 5 and Thunderstorm Lv 10 take turns '
+         'striking where you stand, once a second', None),
+        ('Movement speed +10%', 'bonus bSpeedRate,10;'),
+    ], step='12 seconds', kill='''if (++@stormkills >= 15) {
+	@stormkills = 0;
+	@stormsteps = 8 + 4 * callfunc("F_UniqueStep", 61610);
+	deltimer "Uniques::OnStormcoal";
+	addtimer 100, "Uniques::OnStormcoal";
+}''',
+        labels='''// Stormcoal Sabatons: once a second, fire and lightning in turn where the wearer stands.
+OnStormcoal:
+	if (!isequipped(61610) || isdead())
+		end;
+	getmapxy(.@map$, .@x, .@y);
+	if (@stormsteps & 1)
+		uniquecastpos "MG_THUNDERSTORM", 10, .@x, .@y;
+	else
+		uniquecastpos "AM_DEMONSTRATION", 5, .@x, .@y;
+	if (--@stormsteps)
+		addtimer 1000, "Uniques::OnStormcoal";
+	end;''', exclusive=True, look=2405),
+    Unique(61611, 'Mantle of the Unnamed', 2501, 170, [], 'It was made for a god. It is still waiting for one.', [
+        ('All stats +11, ATK +11%, MATK +11%', 'bonus bAllStats,11; bonus bAtkRate,11; bonus bMatkRate,11;'),
+        ('When you kill a monster, the nearest other one within 7 cells loses 25% of its max HP, but this can\'t '
+         "kill it. Bosses and monsters that can't move are immune", None),
+    ], step='35%', kill='''.@n = callfunc("F_UniqueFoes", .@x, .@y, 7, 50, 1, .@gid, killedgid);
+.@best = 99;
+for (.@i = 0; .@i < .@n; .@i++) {
+	getunitdata .@gid[.@i], .@foe;
+	.@d = distance(.@x, .@y, .@foe[UMOB_X], .@foe[UMOB_Y]);
+	if (.@d < .@best) {
+		.@best = .@d;
+		.@near = .@gid[.@i];
+	}
+}
+if (.@n) {
+	getunitdata .@near, .@foe;
+	.@hp = .@foe[UMOB_HP] - .@foe[UMOB_MAXHP] / 100 * (25 + 10 * callfunc("F_UniqueStep", 61611));
+	setunitdata .@near, UMOB_HP, max(1, .@hp);
+}''', exclusive=True, look=2505),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),

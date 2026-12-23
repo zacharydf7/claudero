@@ -30,7 +30,8 @@ item on the board.
   Horror Toy Factory and the Isle of Bios as Memory Instances. Then Skyfall (levels 160 to 185):
   Windscar Adrift and Cloudbreak Coil, islands to fly between and a pass two armies fight over, with new monsters, cards
   and bosses, two dishes and the fifth re-forging step, then Rimeholt Asunder and the Allfather's Vault, where monsters
-  slide, halls have rules and a voice gives orders, with the rest of its story, five side quests in all and a hat.
+  slide, halls have rules and a voice gives orders, with the rest of its story, five side quests in all and a hat, then
+  the Sky Fortress and the Temple of the Demon God as Memory Instances.
 
 ## Next
 

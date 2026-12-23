@@ -16,18 +16,21 @@ OnInit:
 	// Orc's Memory: Heroic Emblem; Endless Tower: Ashes of Darkness; Sealed Shrine: Cursed Baphomet Doll; Nidhogg's
 	// Nest: Darkred Scale Piece; Bangungot Hospital: Ancient Grudge, Bangungot Doll, Piece of Bangungot's Spirit; Old
 	// Glast Heim: Temporal Crystal, Coagulated Spell; Buwaya Cave: Buwaya Doll; the Culvert: Sea God's Wrath; the Horror
-	// Toy Factory: Kimi's Button; the Isle of Bios: Token Of Hero.
-	setarray .Relics, 968, 6000, 6004, 6091, 6499, 6517, 6524, 6607, 6608, 6518, 6423, 60544, 6684;
-	setarray .RelicOf, 0, 1, 2, 3, 4, 4, 4, 5, 5, 6, 7, 8, 9;
-	setarray .Dust, 5, 4, 5, 5, 1, 5, 15, 2, 1, 5, 5, 5, 4;
+	// Toy Factory: Kimi's Button; the Isle of Bios: Token Of Hero; the Sky Fortress: Sky Fortress Key, which also opens
+	// its side rooms; the Temple of the Demon God: Condensed Magic Blood.
+	setarray .Relics, 968, 6000, 6004, 6091, 6499, 6517, 6524, 6607, 6608, 6518, 6423, 60544, 6684, 6960, 25212;
+	setarray .RelicOf, 0, 1, 2, 3, 4, 4, 4, 5, 5, 6, 7, 8, 9, 10, 11;
+	setarray .Dust, 5, 4, 5, 5, 1, 5, 15, 2, 1, 5, 5, 5, 4, 3, 5;
 	// What the guides trade for them: each reward, its instance, its price as "relic,amount,...", and the plain item
 	// it's made from, if any. The instances' uniques, with the hospital's Bayani Bangungot Boots of Nightmare and
 	// Bangungot Agimat Tattoo, and Old Glast Heim's Temporal Boots, which its guide then upgrades (temporal_boots.txt).
-	setarray .Rewards, 61543, 61544, 61545, 61546, 61517, 2492, 2911, 61547, 2499, 61567, 61568, 61583, 61584;
-	setarray .RewardOf, 0, 1, 2, 3, 4, 4, 4, 5, 5, 6, 7, 8, 9;
+	setarray .Rewards, 61543, 61544, 61545, 61546, 61517, 2492, 2911, 61547, 2499, 61567, 61568, 61583, 61584,
+		61610, 61611;
+	setarray .RewardOf, 0, 1, 2, 3, 4, 4, 4, 5, 5, 6, 7, 8, 9, 10, 11;
 	setarray .Price$, "968,180", "6000,240", "6004,180", "6091,190", "6499,300", "6499,60,6524,2", "6499,60,6517,3",
-		"6607,360", "6607,60", "6518,190", "6423,215", "60544,180", "6684,240";
-	setarray .Base, 0, 0, 0, 0, 0, 2491, 0, 0, 0, 0, 0, 0, 0;
+		"6607,360", "6607,60", "6518,190", "6423,215", "60544,180", "6684,240", "6960,335",
+		"25212,180";
+	setarray .Base, 0, 0, 0, 0, 0, 2491, 0, 0, 0, 0, 0, 0, 0, 0, 0;
 	.BootsOf = 5;	// the instance whose guide upgrades the boots
 	end;
 }

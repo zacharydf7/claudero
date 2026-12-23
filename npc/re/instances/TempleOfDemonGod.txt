@@ -3,6 +3,7 @@
 //===== Description: =========================================
 //= [Official Conversion]
 //= Temple of Demon God Instance (part of episode 14.3)
+//= The changes marked Custom fit it to one player, as a Memory Instance (npc/custom/memory_instances.txt, #236).
 //===== Changelogs: ==========================================
 //= 1.0 First version. [Capuche]
 //============================================================
@@ -194,11 +195,43 @@ moro_cav,45,75,0	script	Yggdrasil Lookalike#eom_gate	CLEAR_NPC,{
 	}
 }
 
+// F_EomBoss <monster>, "<name>", <x>, <y>, "<event>"{, <hp>}: Custom: spawns the current boss, with the HP its party
+// gives it (F_MemBossHp), or with what it had left before it moved.
+function	script	F_EomBoss	{
+	monster 'map_eom$, getarg(2), getarg(3), getarg(1), getarg(0), 1, getarg(4);
+	'boss_id = $@mobid[0];
+	'boss_hp = callfunc("F_MemBossHp", 'boss_id, 'map_eom$);
+	if (getarg(5, 0)) {
+		'boss_hp = getarg(5);
+		setunitdata 'boss_id, UMOB_HP, 'boss_hp;
+	}
+	return;
+}
+
+// F_EomHeal: Custom: the current boss heals 3% of its max HP, at most once every 20 seconds. Officially each of these
+// heals gives back more than one player can take off.
+function	script	F_EomHeal	{
+	if (!'boss_id || gettimetick(2) < 'boss_heal)
+		return;
+	getunitdata 'boss_id, .@data;
+	if (.@data[UMOB_HP] < 1)
+		return;
+	'boss_heal = gettimetick(2) + 20;
+	'boss_hp = .@data[UMOB_HP] + .@data[UMOB_MAXHP] / 100 * 3;
+	if ('boss_hp > .@data[UMOB_MAXHP])
+		'boss_hp = .@data[UMOB_MAXHP];
+	setunitdata 'boss_id, UMOB_HP, 'boss_hp;
+	unitskilluseid 'boss_id, "AL_HEAL",1;	// for its looks
+	return;
+}
+
 1@eom,1,1,0	script	#demon_god_variables	-1,{
 	end;
 OnVariableReset:
 	'boss_id = 0;
 	'boss_hp = 0;
+	'boss_heal = 0;
+	'boss_stage = 0;
 	'bossx = 'bossy = 0;
 	'boss_phase = 0;
 	'icestunami = false;
@@ -287,6 +320,9 @@ OnInstanceInit:
 		close3;
 	}
 	.@ahat$ = instance_npcname("Demon God's Apostle Aha#ahat");
+	// Custom: whoever has cleared the temple before gets only the last page.
+	if (callfunc("F_MemSeen", "Temple of the Demon God"))
+		goto L_Door;
 	mes "[Ahat]";
 	mes "So, you've come.";
 	mes "Gosh, you're so persistent.";
@@ -314,6 +350,7 @@ OnInstanceInit:
 	mes "you're mistaken.";
 	npctalk "Ahat: If you think you've come this far on your own, you're mistaken.", .@ahat$;
 	next;
+L_Door:
 	mes "[Ahat]";
 	mes "Everything is as the Master has planned.";
 	mes "For now, let's see if you can open this door.";
@@ -341,7 +378,7 @@ OnStart:
 	enablenpc instance_npcname("#door_mobmaster");
 	.@label$ = instance_npcname("#door_mobmaster") + "::OnMyMobDead";
 	monster 'map_eom$,102,30, "Demon God's Apostle Ahat",3105,1, .@label$;	// MM_GB_MOROCC_1
-	setunitdata $@mobid[0], UMOB_HP, 5000000;
+	callfunc "F_MemBossHp", $@mobid[0], 'map_eom$;
 	monster 'map_eom$, 98,30, "Demon God Fragment",1918,1, .@label$;
 	monster 'map_eom$,100,30, "Demon God Fragment",1918,1, .@label$;
 	monster 'map_eom$,104,30, "Demon God Fragment",1918,1, .@label$;
@@ -349,7 +386,7 @@ OnStart:
 	sleep 2000;
 	mapannounce 'map_eom$, "Eliminate the Demon God's Apostles, Ahat and Shnaim, and collect their souls.", bc_map, 0x00ff00;
 	monster 'map_eom$,102,40, "Demon God's Apostle Shnaim",3106,1, .@label$;	// MM_GB_MOROCC_4
-	setunitdata $@mobid[0], UMOB_HP, 5000000;
+	callfunc "F_MemBossHp", $@mobid[0], 'map_eom$;
 	monster 'map_eom$, 98,40, "Demon God Fragment",1921,1, .@label$;
 	monster 'map_eom$,100,40, "Demon God Fragment",1921,1, .@label$;
 	monster 'map_eom$,104,40, "Demon God Fragment",1921,1, .@label$;
@@ -440,6 +477,10 @@ OnTouch_:
 		mes "How dare you lay a hand on a god-in-waiting?!";
 		close;
 	}
+	// Custom: whoever has cleared the temple before skips the scene.
+	.@seen = callfunc("F_MemSeen", "Temple of the Demon God");
+	if (.@seen)
+		goto L_Scene;
 	cutin "morocc_kid.bmp",2;
 	mes "[Boy]";
 	mes "First, let me applaud you for coming this far.";
@@ -487,6 +528,7 @@ OnTouch_:
 	mes "How'd you like to follow me and watch the birth of a new world?";
 	npctalk "Morocc: How'd you like to follow me and watch the birth of a new world?";
 	close2;
+L_Scene:
 	setpcblock PCBLOCK_NPC, true;
 	cutin "",255;
 	sleep2 1000;
@@ -494,6 +536,8 @@ OnTouch_:
 	.@nidhogg$ = instance_npcname("Nidhogg#eomnyd01");
 	enablenpc .@loki$;
 	enablenpc .@nidhogg$;
+	if (.@seen)
+		goto L_Gate;
 	npctalk "Loki: Enough with your nonsense. Just say you like destroying things.", .@loki$;
 	sleep2 5000;
 	npctalk "Loki: Create a new world and become its Creator? If this is the new world you're talking about, then I'm disappointed.", .@loki$;
@@ -522,6 +566,7 @@ OnTouch_:
 	sleep2 6000;
 	npctalk "Morroc: Behold the Frost of Audhumla I brought back to life, into this world.";
 	sleep2 3000;
+L_Gate:
 	specialeffect EF_ENTRY;
 	if ('step == 3) {
 		'step = 4;
@@ -678,10 +723,7 @@ OnTimer5000:
 	end;
 OnSpawn:
 	enablenpc instance_npcname("#ice_hpcheck");
-	monster 'map_eom$,38,123, "Brinaranea",3091,1, instance_npcname("#ice_hpcheck") + "::OnMyMobDead";	// MM_BRINARANEA
-	'boss_id = $@mobid[0];
-	getunitdata 'boss_id, .@data;
-	'boss_hp = .@data[UMOB_MAXHP];
+	callfunc "F_EomBoss", 3091, "Brinaranea", 38, 123, instance_npcname("#ice_hpcheck") + "::OnMyMobDead";	// MM_BRINARANEA
 	unitskilluseid 'boss_id, "NPC_WIDEFREEZE",5;
 	end;
 OnStart:
@@ -696,7 +738,9 @@ OnTimer3000:
 		initnpctimer;
 		end;
 	}
-	if (('boss_hp - .@hp) > 2000000) {
+	// Custom: shares of her HP, not amounts, as for the other bosses below.
+	.@pct = .@hp / (.@data[UMOB_MAXHP] / 100);
+	if ('boss_hp - .@hp > .@data[UMOB_MAXHP] / 40 && gettimetick(2) >= 'boss_heal) {
 		'boss_hp = .@hp;
 		donpcevent instance_npcname("#super_heal") + "::OnStart";
 		initnpctimer;
@@ -704,19 +748,14 @@ OnTimer3000:
 	}
 	'boss_hp = .@hp;
 
-	if (.@hp > 69500000 && .@hp < 70000000) {
-		unittalk 'boss_id, "Come out, my children. An exquisite feast has delivered itself to us!";
+	setarray .@call$, "Come out, my children. An exquisite feast has delivered itself to us!",
+		"Children, it's time for dinner!", "Have all of you fed yet? Come out now!";
+	if ('boss_stage < 3 && .@pct < 85 - 12 * 'boss_stage) {
+		unittalk 'boss_id, .@call$['boss_stage];
+		'boss_stage++;
 		donpcevent instance_npcname("#ice_hpcheck") + "::OnCallBaby";
 	}
-	else if (.@hp > 59500000 && .@hp < 60000000) {
-		unittalk 'boss_id, "Children, it's time for dinner!";
-		donpcevent instance_npcname("#ice_hpcheck") + "::OnCallBaby";
-	}
-	else if (.@hp > 49500000 && .@hp < 50000000) {
-		unittalk 'boss_id, "Have all of you fed yet? Come out now!";
-		donpcevent instance_npcname("#ice_hpcheck") + "::OnCallBaby";
-	}
-	else if (.@hp < 22200000 && 'icestunami == false)
+	else if (.@pct < 27 && 'icestunami == false)
 		donpcevent instance_npcname("#icestunami") + "::OnStart";
 	initnpctimer;
 	end;
@@ -753,11 +792,8 @@ OnCallBaby:
 	if ('boss_id == 0)
 		end;
 	getunitdata 'boss_id, .@data;
-	'boss_hp = .@data[UMOB_HP];
 	killmonster 'map_eom$, instance_npcname("#ice_hpcheck") + "::OnMyMobDead";
-	monster 'map_eom$,38,123, "Brinaranea",3091,1, instance_npcname("#ice_hpcheck") + "::OnMyMobDead";	// MM_BRINARANEA
-	'boss_id = $@mobid[0];
-	setunitdata 'boss_id, UMOB_HP, 'boss_hp;
+	callfunc "F_EomBoss", 3091, "Brinaranea", 38, 123, instance_npcname("#ice_hpcheck") + "::OnMyMobDead", .@data[UMOB_HP];	// MM_BRINARANEA
 	if ('spawn == true)
 		end;
 	'spawn = true;
@@ -883,16 +919,10 @@ OnStart:
 	unittalk 'boss_id, "Hah hah...";
 	end;
 OnTimer1000:
-	unitskilluseid 'boss_id,"AL_HEAL",11;
-	end;
-OnTimer2000:
-	unitskilluseid 'boss_id,"AL_HEAL",11;
+	callfunc "F_EomHeal";
 	end;
 OnTimer3000:
 	stopnpctimer;
-	unitskilluseid 'boss_id,"AL_HEAL",11;
-	getunitdata 'boss_id, .@data;
-	'boss_hp = .@data[UMOB_HP];
 	donpcevent instance_npcname("#ice_combo") + "::OnStart";
 	end;
 }
@@ -902,13 +932,11 @@ OnTimer3000:
 OnStart:
 	initnpctimer;
 	unittalk 'boss_id, "You're annoying! Don't mess with the Frost of Audhumla!";
-	unitskilluseid 'boss_id, "NPC_ALLHEAL",1;
-	getunitdata 'boss_id, .@data;
-	'boss_hp = .@data[UMOB_HP];
+	callfunc "F_EomHeal";
 	end;
 OnTimer2000:
 	stopnpctimer;
-	mapannounce 'map_eom$, "Nidhogg: No... She's regenerated herself perfectly.", bc_map, 0x00ff00;
+	mapannounce 'map_eom$, "Nidhogg: No... She's closing her wounds.", bc_map, 0x00ff00;
 	end;
 }
 
@@ -992,6 +1020,9 @@ OnTouch_:
 	if ('step != 6 || is_party_leader() == false || checkquest(7593,HUNTING) != 1)
 		end;
 	cutin "morocc_kid.bmp",2;
+	// Custom: as at the door
+	if (callfunc("F_MemSeen", "Temple of the Demon God"))
+		goto L_Watch;
 	mes "[Morroc]";
 	mes "You're good.";
 	mes "Can you take on the wolf that swallowed the sun?";
@@ -1001,6 +1032,7 @@ OnTouch_:
 	mes "If you can't handle him, then you can't handle a god now, can you?";
 	npctalk "Morroc: If you can't handle him, then you can't handle a god now, can you?";
 	next;
+L_Watch:
 	mes "[Morroc]";
 	mes "I'll watch you. Mwa hah hah!";
 	npctalk "Morroc: I'll watch you. Mwa hah hah!";
@@ -1076,10 +1108,7 @@ OnStart:
 	enablenpc instance_npcname("#lavazone22");
 	'flowing_lava_deactivate[0] = 'flowing_lava_deactivate[1] = false;
 
-	monster 'map_eom$,148,98, "Muspellskoll",3092,1, instance_npcname("#skollmaster") + "::OnMobDead";	// MM_MUSPELLSKOLL
-	'boss_id = $@mobid[0];
-	getunitdata 'boss_id, .@data;
-	'boss_hp = .@data[UMOB_MAXHP];
+	callfunc "F_EomBoss", 3092, "Muspellskoll", 148, 98, instance_npcname("#skollmaster") + "::OnMobDead";	// MM_MUSPELLSKOLL
 	sleep 1000;
 	if ('boss_id)
 		unittalk 'boss_id, "You're the ones... Grr... Good, I'll crush your bones! Grr...";
@@ -1112,23 +1141,13 @@ OnTimer6000:
 	end;
 S_ReSpawn:
 	getunitdata 'boss_id, .@data;
-	'boss_hp = .@data[UMOB_HP];
 	killmonster 'map_eom$, instance_npcname("#skollmaster") + "::OnMobDead";
-	monster 'map_eom$,getarg(0),getarg(1), "Muspellskoll",3092,1, instance_npcname("#skollmaster") + "::OnMobDead";	// MM_MUSPELLSKOLL
-	'boss_id = $@mobid[0];
-	setunitdata 'boss_id, UMOB_HP, 'boss_hp;
+	callfunc "F_EomBoss", 3092, "Muspellskoll", getarg(0), getarg(1), instance_npcname("#skollmaster") + "::OnMobDead", .@data[UMOB_HP];	// MM_MUSPELLSKOLL
 	return;
 S_Event:
 	callsub S_ReSpawn, getarg(1),getarg(2);
-	if ('flowing_lava_deactivate[ getarg(0) ] == false) {
-		for ( .@i = 0; .@i < 8; .@i++ ) {
-			unitskilluseid 'boss_id, "AL_HEAL",11;
-			sleep 100;
-			if ('boss_id == 0)
-				end;
-		}
-		unitskilluseid 'boss_id, "AL_HEAL",11;
-	}
+	if ('flowing_lava_deactivate[ getarg(0) ] == false)
+		callfunc "F_EomHeal";
 	mapannounce 'map_eom$, "Nidhogg: Muspellskoll is trying to regenerate itself using the lava!", bc_map, 0x00ff00;
 	getunitdata 'boss_id, .@data;
 	'boss_hp = .@data[UMOB_HP];
@@ -1136,6 +1155,7 @@ S_Event:
 	return;
 
 OnMobDead:
+	stopnpctimer instance_npcname("#skollmaster");	// Custom: or a move he died during would bring a new one
 	stopnpctimer instance_npcname("#fire_hpcheck");
 	stopnpctimer instance_npcname("#muspellskoll_event_1");
 	stopnpctimer instance_npcname("#muspellskoll_event_2");
@@ -1172,16 +1192,17 @@ OnTimer3000:
 		initnpctimer;
 		end;
 	}
-	if (('boss_hp - .@hp) > 1000000) {
+	if ('boss_hp - .@hp > .@data[UMOB_MAXHP] / 50 && gettimetick(2) >= 'boss_heal) {
 		'boss_hp = .@hp;
-		donpcevent instance_npcname("#fire_hpcheck") + "::OnHeal";	// the event can stack and the boss can stay in this state until it demise
+		donpcevent instance_npcname("#fire_hpcheck") + "::OnHeal";
 		initnpctimer;
 		end;
 	}
 	'boss_hp = .@hp;
 
-	if ('lava_heal == false) {
-		if (.@hp > 29500000 && .@hp < 30000000 || .@hp > 35500000 && .@hp < 36000000 || .@hp > 39500000 && .@hp < 40000000 || .@hp > 44500000 && .@hp < 45000000) {
+	if ('lava_heal == false && 'boss_stage < 4) {
+		if (.@hp / (.@data[UMOB_MAXHP] / 100) < 80 - 8 * 'boss_stage) {
+			'boss_stage++;
 			unittalk 'boss_id, "I'm not going down without a fight!";
 			donpcevent instance_npcname("#skollmaster") + "::OnLava_heal";
 		}
@@ -1193,30 +1214,20 @@ OnHeal:
 	if ('fire_combo)
 		donpcevent instance_npcname("#fire_combo") + "::OnEnd";
 	unittalk 'boss_id, "Do I look easy to you? I'll burn you to ashes!";
+	callfunc "F_EomHeal";
 	sleep 2000;
 	if ('boss_id == 0)
 		end;
 	getunitdata 'boss_id, .@data;
 	unitskillusepos 'boss_id,"WZ_METEOR",11,.@data[UMOB_X],.@data[UMOB_Y],-50;
-	sleep 1000;
+	sleep 4600;
 	if ('boss_id == 0)
 		end;
-	for ( .@i = 0; .@i < 18; .@i++ ) {
-		unitskilluseid 'boss_id, "AL_HEAL",11;
-		sleep 200;
-		if ('boss_id == 0)
-			end;
-	}
 	getunitdata 'boss_id, .@data;
 	unitskillusepos 'boss_id,"WZ_METEOR",11,.@data[UMOB_X],.@data[UMOB_Y],-50;
-	for ( .@i = 0; .@i < 18; .@i++ ) {
-		unitskilluseid 'boss_id, "AL_HEAL",11;
-		sleep 200;
-		if ('boss_id == 0)
-			end;
-	}
-	getunitdata 'boss_id, .@data;
-	'boss_hp = .@data[UMOB_HP];
+	sleep 3600;
+	if ('boss_id == 0)
+		end;
 	if (!'fire_combo)
 		donpcevent instance_npcname("#fire_combo") + "::OnEvent";
 	end;
@@ -1603,10 +1614,7 @@ OnStart:
 	enablenpc instance_npcname("#despair_god_main");
 	'boss_phase = 1;
 
-	monster 'map_eom$,101,194, "Demigod",3096,1, instance_npcname("#despair_god_main") + "::OnMobDead";	// MM_MOROCC_KID
-	'boss_id = $@mobid[0];
-	getunitdata 'boss_id, .@data;
-	'boss_hp = .@data[UMOB_MAXHP];
+	callfunc "F_EomBoss", 3096, "Demigod", 101, 194, instance_npcname("#despair_god_main") + "::OnMobDead";	// MM_MOROCC_KID
 
 	unitskillusepos 'boss_id,"WZ_METEOR",11,101,194,-50;
 
@@ -1629,11 +1637,10 @@ OnPhase02:
 	if ('boss_id == 0)
 		end;
 	getunitdata 'boss_id, .@data;
-	'boss_hp = .@data[UMOB_HP];
 	killmonster 'map_eom$, instance_npcname("#despair_god_main") + "::OnMobDead";
-	monster 'map_eom$,101,207, "Demigod",3096,1, instance_npcname("#despair_god_main") + "::OnMobDead";	// MM_MOROCC_KID
-	'boss_id = $@mobid[0];
-	setunitdata 'boss_id, UMOB_HP, 'boss_hp;
+	callfunc "F_EomBoss", 3096, "Demigod", 101, 207, instance_npcname("#despair_god_main") + "::OnMobDead",
+		.@data[UMOB_HP];	// MM_MOROCC_KID
+	setunitdata 'boss_id, UMOB_DMGIMMUNE, 1;	// Custom: until his two Morrocs fall, or killing him now would skip them
 	setunitdata 'boss_id, UMOB_MODE, (MD_MVP|MD_STATUSIMMUNE|MD_KNOCKBACKIMMUNE|MD_MVP|MD_DETECTOR);	// todo: MD_SKILL_IMMUNE ?
 	sleep 2000;
 	if ('boss_id == 0)
@@ -1646,12 +1653,9 @@ OnPhase03:
 		end;
 	'boss_phase = 3;
 	getunitdata 'boss_id, .@data;
-	.@hp = .@data[UMOB_HP] + ('boss_hp - .@data[UMOB_HP]) * 10;
-	'boss_hp = min(80000000,.@hp);
 	killmonster 'map_eom$, instance_npcname("#despair_god_main") + "::OnMobDead";
-	monster 'map_eom$,101,194, "Demigod",3096,1, instance_npcname("#despair_god_main") + "::OnMobDead";	// MM_MOROCC_KID
-	'boss_id = $@mobid[0];
-	setunitdata 'boss_id, UMOB_HP, 'boss_hp;
+	callfunc "F_EomBoss", 3096, "Demigod", 101, 194, instance_npcname("#despair_god_main") + "::OnMobDead",
+		.@data[UMOB_HP];	// MM_MOROCC_KID; Custom: he keeps what he lost
 	unittalk 'boss_id, "Stop being so persistent!";
 	sleep 2000;
 	if ('boss_id == 0)
@@ -1721,17 +1725,11 @@ OnTimer6000:
 		initnpctimer;
 		end;
 	}
-	.@hp_a = 'boss_hp - .@hp;
-	if (.@hp_a > 1000000) {
-		if (.@hp_a > 200000) {
-			.@hp_b = .@hp + (.@hp_a - 200000) * 3;
-			.@hp_b = min(80000000, .@hp_b);
-			setunitdata 'boss_id, UMOB_HP, .@hp_b;
-			mapannounce 'map_eom$, "Nidhogg: Wow, his regenerative power is unheard of! Don't let him regenerate again!", bc_map, 0x00ff00;
-		}
-		unitskilluseid 'boss_id, "AL_HEAL",11;
-		getunitdata 'boss_id, .@data;
-		'boss_hp = .@data[UMOB_HP];
+	.@pct = .@hp / (.@data[UMOB_MAXHP] / 100);
+	// Custom: only those who take 2.5% in these 6 seconds make him heal, or he'd undo most of what a slow class does.
+	if ('boss_hp - .@hp > .@data[UMOB_MAXHP] / 40 && gettimetick(2) >= 'boss_heal) {
+		callfunc "F_EomHeal";
+		mapannounce 'map_eom$, "Nidhogg: Wow, his regenerative power is unheard of!", bc_map, 0x00ff00;
 		initnpctimer;
 		end;
 	}
@@ -1739,13 +1737,13 @@ OnTimer6000:
 
 	switch( 'boss_phase ) {	// process by phase instead of (officially) hp, just in case
 	case 1:
-		if (.@hp < 40000000)
+		if (.@pct < 50)
 			donpcevent instance_npcname("#despair_god_main") + "::OnPhase02";
 		break;
 	case 2:
 		break;
 	case 3:
-		if (.@hp > 100000 && .@hp < 30000000)
+		if (.@pct < 37)
 			donpcevent instance_npcname("#mk_trap") + "::OnTrap";
 		break;
 	}
@@ -1872,6 +1870,8 @@ OnEnable:
 	monster 'map_eom$,114,198, "Morroc of the Genesis", 3098,1, instance_npcname("#moc_origin") + "::OnMobDead1";	// MM_MOROCC_ORIGIN
 	'miniboss_id[0] = $@mobid[0];
 	'miniboss_id[1] = 0;
+	'miniboss_back = 0;
+	callfunc "F_MemBossHp", 'miniboss_id[0], 'map_eom$;
 	initnpctimer;
 	end;
 OnTimer1000:
@@ -1879,10 +1879,20 @@ OnTimer1000:
 	if ('miniboss_id[0] < 1)
 		end;
 	getunitdata 'miniboss_id[0], .@data;
-	if (.@data[UMOB_HP] < 2200000) {
+	// Custom: when the second falls first, there are 10 seconds to finish the first before it heals.
+	if ('miniboss_back) {
+		if (gettimetick(2) < 'miniboss_back)
+			end;
+		'miniboss_back = 0;
+		unittalk 'miniboss_id[0], "---!!!";
+		setunitdata 'miniboss_id[0], UMOB_HP, .@data[UMOB_MAXHP] / 100 * 92;
+		end;
+	}
+	if (.@data[UMOB_HP] < .@data[UMOB_MAXHP] / 100 * 67) {
 		if ('miniboss_id[1] == 0) {
 			monster 'map_eom$,86,199, "Morroc of the Sabbath", 3099,1, instance_npcname("#moc_origin") + "::OnMobDead2";	// MM_MOROCC_REST
 			'miniboss_id[1] = $@mobid[0];
+			callfunc "F_MemBossHp", 'miniboss_id[1], 'map_eom$;
 		}
 	}
 	end;
@@ -1891,12 +1901,7 @@ OnTimer2000:
 	end;
 
 OnOriginheal:
-	for ( .@i = 0; .@i < 11; .@i++ ) {
-		unitskilluseid 'boss_id, "AL_HEAL",11;
-		sleep 200;
-		if ('boss_id == 0)
-			end;
-	}
+	callfunc "F_EomHeal";
 	end;
 
 OnMobDead1:
@@ -1907,8 +1912,7 @@ OnMobDead2:
 	callsub S_Dead;
 S_Dead:
 	if ('miniboss_id[1] == 0 && 'miniboss_id[0] > 0) {	// todo, custom text
-		unittalk 'miniboss_id[0], "---!!!";
-		setunitdata 'miniboss_id[0], UMOB_HP, 3000000;
+		'miniboss_back = gettimetick(2) + 10;
 		stopnpctimer instance_npcname("#moc_meddling");
 	}
 	else if ('miniboss_id[1] == 0 && 'miniboss_id[0] == 0) {
@@ -1918,7 +1922,8 @@ S_Dead:
 	}
 	else {
 		unittalk 'miniboss_id[1], "I'll put you to rest. It's my mercy!!!"; // todo, custom text
-		setunitdata 'miniboss_id[1], UMOB_HP, 1000000;
+		getunitdata 'miniboss_id[1], .@data;
+		setunitdata 'miniboss_id[1], UMOB_HP, .@data[UMOB_MAXHP] / 100 * 69;
 		donpcevent instance_npcname("#moc_meddling") + "::OnStart";
 	}
 	end;
@@ -1999,8 +2004,8 @@ OnTimer17000:
 	end;
 OnStart:
 	enablenpc instance_npcname("#despair_main");
-	monster 'map_eom$,101,194, "Despair God Morroc",3097,1, instance_npcname("#despair_main") + "::OnMobDead";	// MM_MOROCC_ADT
-	'boss_id = $@mobid[0];
+	callfunc "F_EomBoss", 3097, "Despair God Morroc", 101, 194, instance_npcname("#despair_main") + "::OnMobDead";	// MM_MOROCC_ADT
+	setunitdata 'boss_id, UMOB_KILLEVENT, 1;	// Custom: the kill hooks count him (memory_instances.txt)
 	end;
 OnMobDead:
 	disablenpc instance_npcname("#despair_main");

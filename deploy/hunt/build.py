@@ -68,7 +68,8 @@ INSTANCE_MOBS.update({1984: ('2@orcs', "Orc's Memory"), 1956: ('6@tower', 'the E
                       2327: ('1@ma_h', 'Bangungot Hospital'), 2476: ('2@gl_k', 'Old Glast Heim'),
                       2319: ('1@ma_c', 'Buwaya Cave'), 2189: ('2@pump', 'Malangdo Culvert'),
                       2190: ('2@pump', 'Malangdo Culvert'), 2996: ('1@xm_d', 'the Horror Toy Factory'),
-                      3029: ('1@dth3', 'the Isle of Bios')})
+                      3029: ('1@dth3', 'the Isle of Bios'), 3473: ('1@sthd', 'the Sky Fortress'),
+                      3097: ('1@eom', 'the Temple of the Demon God')})
 # The Tournament of Champions' final champions, each of which drops its own unique.
 INSTANCE_MOBS.update({mob_id: ('tou_ring', 'the Tournament of Champions') for mob_id in range(31454, 31462)})
 CRAFTED = {item_id: ("Made by the Woods Hermit in the Haunted Woods from the Hollow King's shards and the woods'"

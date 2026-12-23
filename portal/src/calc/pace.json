@@ -4194,6 +4194,24 @@
    "p90": 11.26
   },
   {
+   "item": 61610,
+   "name": "Stormcoal Sabatons",
+   "kind": "exclusive",
+   "source": "Stefan.J.E.Wolf (L170), 2.00% a kill, once a run",
+   "median": 8.46,
+   "p90": 27.55,
+   "sure": 14.5
+  },
+  {
+   "item": 61611,
+   "name": "Mantle of the Unnamed",
+   "kind": "exclusive",
+   "source": "Despair God Morroc (L175), 2.00% a kill, once a run",
+   "median": 8.46,
+   "p90": 27.55,
+   "sure": 14.5
+  },
+  {
    "item": 66001,
    "name": "Last Rite",
    "kind": "mythic",
@@ -4306,6 +4324,20 @@
    "item": 61584,
    "name": "Hood of the Last Hour",
    "instance": "Isle of Bios",
+   "clears": 60,
+   "hours": 14.5
+  },
+  {
+   "item": 61610,
+   "name": "Stormcoal Sabatons",
+   "instance": "Sky Fortress",
+   "clears": 60,
+   "hours": 14.5
+  },
+  {
+   "item": 61611,
+   "name": "Mantle of the Unnamed",
+   "instance": "Temple of the Demon God",
    "clears": 60,
    "hours": 14.5
   }

@@ -30103,6 +30103,86 @@ Body:
     Drops:
       - Item: Hood_of_the_Last_Hour
         Rate: 200
+  # The Sky Fortress and the Temple of the Demon God, set to Skyfall's levels and to one player: their other monsters are
+  # official. The fortress's fight like Skyfall's own of their level. The temple's bosses had up to 120,000,000 HP.
+  - Id: 3476  # Immortal Zombie Soldier
+    Level: 165
+    Attack: 3200
+  - Id: 3485  # Cursed Soldier of Bijou
+    Level: 167
+    Attack: 3200
+  - Id: 3477  # Immortal Fortress Legionnaire
+    Level: 166
+    BaseExp: 78400
+    JobExp: 101100
+    Attack: 3300
+  - Id: 3479  # Immortal Zombie Assault
+    Level: 166
+    BaseExp: 78400
+    JobExp: 101100
+    Attack: 3300
+  - Id: 3480  # Immortal Cursed Zombie
+    Level: 167
+    BaseExp: 80000
+    JobExp: 103200
+    Attack: 3300
+  - Id: 3481  # Immortal Nightmare Shadow
+    Level: 168
+    BaseExp: 82000
+    JobExp: 105800
+    Attack: 3300
+  - Id: 3482  # Immortal Angry Shadow
+    Level: 168
+    BaseExp: 82000
+    JobExp: 105800
+    Attack: 3300
+  - Id: 3483  # Immortal Death Shadow
+    Level: 169
+    BaseExp: 84000
+    JobExp: 108400
+    Attack: 3300
+  - Id: 3478  # Sky Fortress Key Keeper
+    Level: 168
+    BaseExp: 100000
+    JobExp: 129000
+    Attack: 3300
+  - Id: 3474  # Immortal Cursed Knight
+    Level: 169
+    BaseExp: 330000
+    JobExp: 425700
+  - Id: 3475  # Immortal Wind Ghost
+    Level: 169
+    BaseExp: 330000
+    JobExp: 425700
+  - Id: 3484  # Stefan.J.E.Wolf, at the entrance
+    Level: 170
+  - Id: 3473  # Stefan.J.E.Wolf, the last boss
+    Level: 170
+    BaseExp: 600000
+    JobExp: 774000
+    MvpExp: 300000
+    Drops:
+      - Item: Stormcoal_Sabatons
+        Rate: 200
+  - Id: 3091  # Brinaranea
+    Hp: 14000000
+    BaseExp: 450000
+    JobExp: 580500
+  - Id: 3092  # Muspellskoll
+    Hp: 13000000
+    BaseExp: 450000
+    JobExp: 580500
+  - Id: 3096  # Demigod: Neutral, as half of an Arch Bishop's skills do nothing to Holy
+    Hp: 14000000
+    Element: Neutral
+  - Id: 3097  # Despair God Morroc
+    Hp: 22000000
+    BaseExp: 700000
+    JobExp: 903000
+    MvpExp: 350000
+    Drops:
+      - Item: Mantle_of_the_Unnamed
+        Rate: 200
   # Newer official monsters that only lend their looks (mob_avail.yml): db/re/mob_db.yml has them commented out or leaves
   # them out.
   - Id: 21969

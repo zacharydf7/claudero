@@ -7345,6 +7345,28 @@ tbl_custom = {
 		ClassNum = 45,
 		costume = false
 	},
+	[61610] = {
+		unidentifiedDisplayName = "Unique Shoes",
+		unidentifiedResourceName = "»÷µé",
+		unidentifiedDescriptionName = { "An unidentified ^C2386BTier 6 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Stormcoal Sabatons",
+		identifiedResourceName = "ºÎÃ÷",
+		identifiedDescriptionName = { "^C2386BTier 6 Empyrean Unique^000000", "Four sets of footprints, all his, all still smoking.", "^C47A00All stats +11, ATK +11%, MATK +11%^000000", "^C47A00Every 15 kills, you walk in fire and lightning for 8 seconds: Bomb Lv 5 and Thunderstorm Lv 10 take turns striking where you stand, once a second^000000", "^C47A00Movement speed +10%^000000", "^2E8B57At +15: 12 seconds^000000", "^C47A00Tier bonus: Max HP +17%^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "Class:^6666CC Footgear^000000", "Defense:^0000FF 41^000000", "Weight:^009900 20^000000", "Level Requirement:^009900 170^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61611] = {
+		unidentifiedDisplayName = "Unique Garment",
+		unidentifiedResourceName = "ÈÄµå",
+		unidentifiedDescriptionName = { "An unidentified ^C2386BTier 6 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Mantle of the Unnamed",
+		identifiedResourceName = "¸ÁÅä",
+		identifiedDescriptionName = { "^C2386BTier 6 Empyrean Unique^000000", "It was made for a god. It is still waiting for one.", "^C47A00All stats +11, ATK +11%, MATK +11%^000000", "^C47A00When you kill a monster, the nearest other one within 7 cells loses 25% of its max HP, but this can't kill it. Bosses and monsters that can't move are immune^000000", "^2E8B57At +15: 35%^000000", "^C47A00Tier bonus: Max HP +10%^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "Class:^6666CC Garment^000000", "Defense:^0000FF 46^000000", "Weight:^009900 20^000000", "Level Requirement:^009900 170^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[61192] = {
 		unidentifiedDisplayName = "Unique Garment",
 		unidentifiedResourceName = "ÈÄµå",
@@ -29429,6 +29451,50 @@ tbl_custom = {
 		identifiedDescriptionName = { "^C2386BTier 6 Empyrean Unique^000000", "It fits. That should worry you.", "^C47A00All stats +11, ATK +11%, MATK +11%^000000", "^C47A00When you're hit, an 8% chance to bring up to 5 monsters within 3 cells to their knees, stunned for 2 seconds. Bosses are immune^000000", "^2E8B57At +15: 3 seconds^000000", "^C47A00Tier bonus: Max HP +7%^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "INT +2", "Class:^6666CC Headgear^000000", "Defense:^0000FF 23^000000", "Position:^6666CC Upper^000000", "Weight:^009900 40^000000", "Level Requirement:^009900 170^000000", "Jobs:^6666CC All except Novice^000000" },
 		slotCount = 2,
 		ClassNum = 45,
+		costume = false
+	},
+	[686101] = {
+		unidentifiedDisplayName = "Unique Shoes",
+		unidentifiedResourceName = "»÷µé",
+		unidentifiedDescriptionName = { "An unidentified ^C2386BTier 6 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Stormcoal Sabatons",
+		identifiedResourceName = "ºÎÃ÷",
+		identifiedDescriptionName = { "^C2386BTier 6 Empyrean Unique^000000", "Four sets of footprints, all his, all still smoking.", "^C47A00All stats +11, ATK +11%, MATK +11%^000000", "^C47A00Every 15 kills, you walk in fire and lightning for 8 seconds: Bomb Lv 5 and Thunderstorm Lv 10 take turns striking where you stand, once a second^000000", "^C47A00Movement speed +10%^000000", "^2E8B57At +15: 12 seconds^000000", "^C47A00Tier bonus: Max HP +17%^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "Class:^6666CC Footgear^000000", "Defense:^0000FF 41^000000", "Weight:^009900 20^000000", "Level Requirement:^009900 170^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[686102] = {
+		unidentifiedDisplayName = "Unique Shoes",
+		unidentifiedResourceName = "»÷µé",
+		unidentifiedDescriptionName = { "An unidentified ^C2386BTier 6 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Stormcoal Sabatons",
+		identifiedResourceName = "ºÎÃ÷",
+		identifiedDescriptionName = { "^C2386BTier 6 Empyrean Unique^000000", "Four sets of footprints, all his, all still smoking.", "^C47A00All stats +11, ATK +11%, MATK +11%^000000", "^C47A00Every 15 kills, you walk in fire and lightning for 8 seconds: Bomb Lv 5 and Thunderstorm Lv 10 take turns striking where you stand, once a second^000000", "^C47A00Movement speed +10%^000000", "^2E8B57At +15: 12 seconds^000000", "^C47A00Tier bonus: Max HP +17%^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "Class:^6666CC Footgear^000000", "Defense:^0000FF 41^000000", "Weight:^009900 20^000000", "Level Requirement:^009900 170^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 2,
+		ClassNum = 0,
+		costume = false
+	},
+	[686111] = {
+		unidentifiedDisplayName = "Unique Garment",
+		unidentifiedResourceName = "ÈÄµå",
+		unidentifiedDescriptionName = { "An unidentified ^C2386BTier 6 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Mantle of the Unnamed",
+		identifiedResourceName = "¸ÁÅä",
+		identifiedDescriptionName = { "^C2386BTier 6 Empyrean Unique^000000", "It was made for a god. It is still waiting for one.", "^C47A00All stats +11, ATK +11%, MATK +11%^000000", "^C47A00When you kill a monster, the nearest other one within 7 cells loses 25% of its max HP, but this can't kill it. Bosses and monsters that can't move are immune^000000", "^2E8B57At +15: 35%^000000", "^C47A00Tier bonus: Max HP +10%^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "Class:^6666CC Garment^000000", "Defense:^0000FF 46^000000", "Weight:^009900 20^000000", "Level Requirement:^009900 170^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[686112] = {
+		unidentifiedDisplayName = "Unique Garment",
+		unidentifiedResourceName = "ÈÄµå",
+		unidentifiedDescriptionName = { "An unidentified ^C2386BTier 6 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Mantle of the Unnamed",
+		identifiedResourceName = "¸ÁÅä",
+		identifiedDescriptionName = { "^C2386BTier 6 Empyrean Unique^000000", "It was made for a god. It is still waiting for one.", "^C47A00All stats +11, ATK +11%, MATK +11%^000000", "^C47A00When you kill a monster, the nearest other one within 7 cells loses 25% of its max HP, but this can't kill it. Bosses and monsters that can't move are immune^000000", "^2E8B57At +15: 35%^000000", "^C47A00Tier bonus: Max HP +10%^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "Class:^6666CC Garment^000000", "Defense:^0000FF 46^000000", "Weight:^009900 20^000000", "Level Requirement:^009900 170^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 2,
+		ClassNum = 0,
 		costume = false
 	},
 	[681921] = {

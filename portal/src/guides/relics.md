@@ -4,7 +4,7 @@ What each Memory Instance pays at every clear, and what its relics buy.
 
 ## Earning relics
 
-The ten Memory Instances open from the camps' instance guides, with no cooldowns (see the
+The twelve Memory Instances open from the camps' instance guides, with no cooldowns (see the
 [Rifts guide](/guide/rifts)). Every clear pays each player on the last boss's map, even if they've fallen, at any
 level:
 
@@ -25,6 +25,11 @@ level:
 - **Horror Toy Factory:** 3 Kimi's Button. Celine Kimi and her phantom both have to fall, but only Kimi drops anything.
   Lanternhold's guide opens the factory and the Isle of Bios once you've beaten the Valkyrie Queen.
 - **Isle of Bios:** 3 Token Of Hero. Vrid hands you another once the reaper is beaten.
+- **Sky Fortress:** 3 Sky Fortress Key. Each Key Keeper inside drops one more, and a Key Keeper always comes with the
+  third wave of soldiers. A key also opens one of the six sealed rooms, so you choose what to spend it on: four rooms
+  hold a treasure box, and the other two hide a boss. Skyreach's guide opens the fortress and the Temple of the Demon
+  God once you've beaten the Valkyrie Queen.
+- **Temple of the Demon God:** 3 Condensed Magic Blood.
 
 Bosses drop fewer relics the further your level is from theirs, down to half from 16 levels away.
 
@@ -82,6 +87,11 @@ Spirit) drops it 2% of the time, less often from 6 levels past the boss and neve
   kills: some HP and SP back, or 15 seconds of more damage, more speed or less damage taken.
 - **Hood of the Last Hour**, from the Isle of Bios: 240 Token Of Hero. Headgear that laughs every 8 kills. It raises your
   ATK and MATK for a few seconds and curses the monsters around you, so they crawl and hit softer.
+- **Stormcoal Sabatons**, from the Sky Fortress: 335 Sky Fortress Key. Shoes that set your steps alight every 15
+  kills: for 8 seconds, fire and lightning take turns wherever you stand.
+- **Mantle of the Unnamed**, from the Temple of the Demon God: 180 Condensed Magic Blood. A garment that makes the
+  nearest other monster lose 25% of its max HP each time you kill one. It can't finish a monster off, and bosses are
+  immune.
 
 The hospital's relics also buy official gear:
 
