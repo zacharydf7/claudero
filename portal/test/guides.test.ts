@@ -351,6 +351,19 @@ test("craftingGuide_ShouldMatchTheRefinersPrices_WhenStonesSellForMarks", () => 
     + `Tidefall's from ${third} and Soulfall's from ${fourth}.`));
 });
 
+test("lootGuide_ShouldGiveTheGamesOverLevelSteps_WhenMaterialsDropLess", () => {
+  const script = readFileSync(new URL("../../npc/custom/loot.txt", import.meta.url), "utf8")
+    .split("function\tscript\tF_OverLevel")[1];
+  const steps = (name: string) =>
+    script.match(new RegExp(`setarray \\.@${name}, ([\\d, ]+);`))![1].split(", ").map(Number).reverse();
+  const [over, keep] = [steps("over"), steps("keep")];
+  assert.equal(over.length, keep.length);
+  const loot = readFileSync(new URL("../src/guides/loot.md", import.meta.url), "utf8").replace(/\s+/g, " ");
+  const listed = loot.slice(loot.indexOf("They drop 90%"), loot.indexOf("In a party, the highest level"));
+  assert.deepEqual([...listed.matchAll(/(\d+)%\D*?from (\d+)/g)].map(([, percent, level]) => [+level, +percent]),
+    over.map((level, i) => [level, keep[i]]));
+});
+
 test("ascendancyGuide_ShouldMatchTheGamesBoard_WhenGivenItsParagonData", () => {
   const data = loadParagon();
   const text = readFileSync(new URL("../src/guides/ascendancy.md", import.meta.url), "utf8").replaceAll("\r\n", "\n");

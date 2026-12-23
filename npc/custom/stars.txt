@@ -433,7 +433,7 @@ function	script	F_StarKeys	{
 	}
 	// An elite (not a minion) may drop a key a tier above its map's chests, and an MVP drops a Gold Key (less often for
 	// an over-leveled party).
-	if (getarg(2) == 1 && rand(100) < $@StarEliteKey * .@rare / 100) {
+	if (getarg(2) == 1 && rand(10000) < $@StarEliteKey * .@rare) {
 		.@i = callfunc("F_StarAt", strcharinfo(3));
 		// An if rather than ?:, because the engine evaluates both branches of ?: and -1 isn't a valid index.
 		if (.@i < 0)

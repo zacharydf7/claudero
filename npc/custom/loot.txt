@@ -104,12 +104,12 @@ function	script	F_MemHere	{
 	return -1;
 }
 
-// F_OverLevel <levels over>: the percent of its usual chance that rare loot keeps (#175) for a character that many
-// levels above the monster, or above an instance's act: renewal's own drop penalty (db/re/level_penalty.yml) up to 16
-// levels over, then less, but never nothing.
+// F_OverLevel <levels over>: the percent of their usual chance that rare loot and crafting materials keep (#175, #235)
+// for a character that many levels above the monster, or above an instance's act: renewal's own drop penalty
+// (db/re/level_penalty.yml) up to 16 levels over, then less, but never nothing.
 function	script	F_OverLevel	{
-	setarray .@over, 40, 25, 16, 13, 10, 7, 4;
-	setarray .@keep, 10, 25, 50, 60, 70, 80, 90;
+	setarray .@over, 80, 60, 40, 25, 16, 13, 10, 7, 4;
+	setarray .@keep, 2, 5, 10, 25, 50, 60, 70, 80, 90;
 	for (.@i = 0; .@i < getarraysize(.@over); .@i++)
 		if (getarg(0) >= .@over[.@i])
 			return .@keep[.@i];
@@ -237,9 +237,9 @@ OnNPCKillEvent:
 
 // S_Roll <monster>, <level>, <x>, <y>, <elite>, <modifiers>, <exorcised>, <drop rate>, <rare>, <vows>: rolls the kill's
 // loot for the attached player. <drop rate> is the percent of its chances the monster keeps (UMOB_DROPRATE: an Echo's
-// 50, #99), and <rare> the percent its rare loot keeps for an over-leveled party (F_OverLevel): every shard from the
-// Ascension Shard up, Warding Seals, the third-class areas' Tempering Stones, catalysts and Silver and Gold Keys.
-// <vows> is the percent of their chances it drops its own uniques at.
+// 50, #99), and <rare> the percent its rare loot keeps for an over-leveled party (F_OverLevel): crafting shards,
+// Tempering Stones, Warding Seals, catalysts and Silver and Gold Keys. The materials roll out of 1000000, so what's left
+// of a small chance isn't rounded away. <vows> is the percent of their chances it drops its own uniques at.
 S_Roll:
 	.@mob = getarg(0);
 	.@level = getarg(1);
@@ -339,12 +339,10 @@ S_Roll:
 	}
 
 	for (.@i = 0; .@i < getarraysize(.Supplies); .@i++) {
-		.@chance = .SupplyChance[.@i] * .@boost / 100;
+		.@chance = .SupplyChance[.@i] * .@boost;	// out of 1000000
 		if (.Supplies[.@i] >= 60001 && .Supplies[.@i] <= 60008)
-			.@chance = .SupplyChance[.@i] * .@shardboost / 100;
-		if (.Supplies[.@i] >= 60003 && .Supplies[.@i] <= 60008)
-			.@chance = .@chance * .@rare / 100;
-		if (.@level >= .SupplyMinLevel[.@i] && .@level <= .SupplyMaxLevel[.@i] && rand(10000) < .@chance)
+			.@chance = .SupplyChance[.@i] * .@shardboost / 100 * .@rare;
+		if (.@level >= .SupplyMinLevel[.@i] && .@level <= .SupplyMaxLevel[.@i] && rand(1000000) < .@chance)
 			makeitem .Supplies[.@i], 1, "this", .@x, .@y, true, .@owner, .SupplyChance[.@i];
 	}
 
@@ -432,7 +430,7 @@ S_Roll:
 	.@stones = checkquest(90404) == 2 ? getarraysize(.RefineStones) : .@band + 1;
 	for (.@i = 0; .@i < getarraysize(.RefineStones) && .@i < .@stones; .@i++) {
 		.@chance = .RefineStoneChance[.@i] * .MaterialRate[.@band] / 100;
-		if (rand(10000) < .@chance * .@findboost / 100)
+		if (rand(1000000) < .@chance * .@findboost / 100 * .@rare)
 			makeitem .RefineStones[.@i], 1, "this", .@x, .@y, true, .@owner, .@chance;
 	}
 	if (.BandStones[.@band]) {
@@ -441,7 +439,7 @@ S_Roll:
 			.@chance = .BandStoneBossChance;
 		if (.@mvp)
 			.@chance = .BandStoneMvpChance;
-		if (rand(10000) < .@chance * .@findboost / 100 * .@rare / 100)
+		if (rand(1000000) < .@chance * .@findboost / 100 * .@rare)
 			makeitem .BandStones[.@band], 1, "this", .@x, .@y, true, .@owner, .@chance;
 	}
 	.@chance = .SealChance * .SealRate[.@band] / 100;
@@ -451,7 +449,7 @@ S_Roll:
 		.@chance = .SealBossChance;
 	if (.@mvp)
 		.@chance = .SealMvpChance;
-	if (rand(10000) < .@chance * .@findboost / 100 * .@rare / 100)
+	if (rand(1000000) < .@chance * .@findboost / 100 * .@rare)
 		makeitem .SealItem, 1, "this", .@x, .@y, true, .@owner, .@chance;
 
 	// Catalysts (crafting.txt): one for the monster's race and one for its element, each far more often from elites,
@@ -463,12 +461,12 @@ S_Roll:
 		.@chance = .CatalystBossChance;
 	if (.@mvp)
 		.@chance = .CatalystMvpChance;
-	if (rand(10000) < .@chance * .@shardboost / 100 * .@rare / 100)
+	if (rand(1000000) < .@chance * .@shardboost / 100 * .@rare)
 		makeitem 60186 + getmonsterinfo(.@mob, MOB_RACE), 1, "this", .@x, .@y, true, .@owner, .@chance;
-	if (rand(10000) < .@chance * .@shardboost / 100 * .@rare / 100)
+	if (rand(1000000) < .@chance * .@shardboost / 100 * .@rare)
 		makeitem 60196 + getmonsterinfo(.@mob, MOB_ELEMENT), 1, "this", .@x, .@y, true, .@owner, .@chance;
 	// Skill Catalysts (#183): Force or Flow, only from elites, mini-bosses and MVPs, as often as their race's catalyst.
-	if ((.@elite == 1 || .@boss || .@mvp) && rand(10000) < .@chance * .@shardboost / 100 * .@rare / 100)
+	if ((.@elite == 1 || .@boss || .@mvp) && rand(1000000) < .@chance * .@shardboost / 100 * .@rare)
 		makeitem 60406 + rand(2), 1, "this", .@x, .@y, true, .@owner, .@chance;
 
 	// Gear: one piece at most, plus one from an elite for the Prospector's Hood, one from a Possessed elite whose
